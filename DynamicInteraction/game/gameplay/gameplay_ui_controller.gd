@@ -320,6 +320,17 @@ func build_cloth_controls()->void:
     var parent:VBoxContainer=sections["Personalizações"]
     game.button(parent,"Tecidos",func():panel_.visible=not panel_.visible)
     parent.add_child(panel_);panel_.hide()
+    var wardrobe:Dictionary=game.cloth.wardrobe_state()
+    var ids:Array=wardrobe.outfits.keys()
+    if not ids.is_empty():
+        var selector:OptionButton=game.dropdown(panel_,ids.map(func(id):return wardrobe.outfits[id].label),func(i):
+            if game.cloth.set_outfit(ids[i]):game.save_preferences())
+        selector.select(ids.find(wardrobe.active))
+        game.button(panel_,"Restaurar figurino original",func():
+            game.cloth.set_outfit(game.cloth.default_outfit)
+            game.cloth.worn.reset()
+            selector.select(ids.find(game.cloth.default_outfit))
+            game.save_preferences())
     game.checkbox(panel_,"Simular pano independente",game.cloth.accessory_enabled,func(value):
         game.cloth.set_accessory_enabled(value)
         game.save_preferences())

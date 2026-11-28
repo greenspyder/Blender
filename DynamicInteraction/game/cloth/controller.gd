@@ -22,25 +22,118 @@ var selected_accessory:=false
 var selected_worn:=false
 var camera:Camera3D
 var preset_index:=1
+const Outfit=preload("res://cloth/outfit_profile.gd")
+const Piece=preload("res://cloth/garment_profile.gd")
+var outfit_id:=""
+var outfits:Dictionary={}
+var sources:Dictionary={}
+var garment_nodes:Dictionary={}
+var wardrobe_picker
+var default_outfit:=""
+
+func prepare_outfits(picker)->void:
+    wardrobe_picker=picker
+    var choices:Array=game.profile.outfits.duplicate()
+    if choices.is_empty():
+        var legacy:=Outfit.new()
+        legacy.id="original";legacy.label="Original"
+        for key in ["upper_clothes","lower_clothes"]:
+            var piece:=Piece.new()
+            piece.id=key
+            piece.meshes=PackedStringArray(game.profile.mesh_roles.get(key,[]))
+            if not piece.meshes.is_empty():legacy.pieces.append(piece)
+        choices.append(legacy)
+    var slots:Dictionary={}
+    for outfit in choices:
+        if not outfit is Outfit:continue
+        for piece in outfit.pieces:
+            if piece is Piece:
+                for slot in piece.meshes:slots[slot]=true
+    for surface in picker.surfaces:
+        var node:MeshInstance3D=surface.node
+        var slot:=str(node.name)
+        if not slots.has(slot) or sources.has(slot):continue
+        sources[slot]=node.mesh
+        garment_nodes[slot]=node
+    for outfit in choices:
+        if outfit is Outfit and outfit.compatible(game.profile.character_id,sources):
+            outfits[outfit.id]=outfit
+    if not outfits.is_empty():
+        default_outfit=outfits.keys()[0]
+        set_outfit(default_outfit)
+
+func set_outfit(id:String,rebuild:=false)->bool:
+    if not outfits.has(id):return false
+    if id==outfit_id and not rebuild:return true
+    var outfit:Resource=outfits[id]
+    var pieces:Dictionary=outfit.by_mesh()
+    var fit_state:Dictionary={}
+    var velocities:Dictionary={}
+    if rebuild:
+        for region in worn.regions:
+            fit_state[region.label+str(region.center)]=[region.rest_offset,region.adjusted,region.bias]
+        velocities=worn.capture_motion()
+    release(false)
+    if game.interaction_mode!=null:game.gesture_id=-2
+    # Restaurar o bind de autoria antes de registrar as superfícies da nova peça.
+    wardrobe_picker.surfaces=wardrobe_picker.surfaces.filter(func(s):return not garment_nodes.has(str(s.node.name)))
+    for slot in garment_nodes:
+        var node:MeshInstance3D=garment_nodes[slot]
+        node.visible=pieces.has(slot)
+        node.mesh=sources[slot]
+        if not node.visible:continue
+        var piece:Resource=pieces[slot]
+        var original:ArrayMesh=piece.replacements.get(slot,sources[slot])
+        node.mesh=piece.variant(original)
+        for j in node.mesh.get_surface_count():wardrobe_picker.register(node,j)
+    worn=Worn.new()
+    worn.build(wardrobe_picker,game.profile,game.core.leg,pieces,quality)
+    worn.solver.iterations=[2,3,4][quality]
+    worn.set_material(material)
+    worn.update_targets()
+    for region in worn.regions:
+        var key:=region.label+str(region.center)
+        if fit_state.has(key):
+            var previous:Array=fit_state[key]
+            region.rest_offset=previous[0];region.offset=previous[0];region.adjusted=previous[1];region.bias=previous[2]
+    worn.restore_motion(velocities)
+    outfit_id=id
+    return true
+
+func wardrobe_state()->Dictionary:
+    var result:Dictionary={}
+    for id in outfits:
+        var pieces:Array=[]
+        for p in outfits[id].pieces:
+            pieces.append({"id":p.id,"meshes":p.meshes.duplicate(),"support_band":p.support_band,"cell_width":p.cell_width[quality],"travel":p.travel,"colliders":p.collider_roles.duplicate()})
+        result[id]={"label":outfits[id].label,"pieces":pieces}
+    var properties:Dictionary={}
+    for field in Profile.FIELDS:properties[field]=material.get(field)
+    return {"active":outfit_id,"default":default_outfit,"outfits":result,"quality":quality,"material":properties,"accessory":accessory_enabled}
+
 func configure(owner,picker)->void:
     game=owner;camera=game.camera
     add_child(accessory);accessory.build(Vector3(.82,1.32,.05)*game.core.leg,game.core.leg)
-    worn.build(picker,game.profile,game.core.leg)
+    prepare_outfits(picker)
     ground=game.get_node("Ground")
-    for body in game.core.bodies.values():cache_shape(body.get_child(0))
-    cache_shape(game.seat.get_child(0))
+    for role in game.core.bodies:cache_shape(game.core.bodies[role].get_child(0),role)
+    cache_shape(game.seat.get_child(0),"seat")
     set_quality(quality)
     load_custom()
     set_profile(material)
 func set_profile(value:Resource)->void:
     if not value.valid():return
-    material=value;worn.solver.set_material(value);accessory.solver.set_material(value)
+    material=value;worn.set_material(value);accessory.solver.set_material(value)
 func set_quality(index:int)->void:
-    quality=clampi(index,0,2)
+    var next:=clampi(index,0,2)
+    if next!=quality and not outfit_id.is_empty():
+        quality=next
+        set_outfit(outfit_id,true)
+    quality=next
     accessory.solver.iterations=[3,4,6][quality];worn.solver.iterations=[2,3,4][quality]
-func cache_shape(shape:CollisionShape3D)->void:
+func cache_shape(shape:CollisionShape3D,role:String)->void:
     var geometry:=shape.shape
-    var c:={"source":shape}
+    var c:={"source":shape,"role":role}
     if geometry is CapsuleShape3D:
         c.merge({"kind":"capsule","half":geometry.height*.5-geometry.radius,"r":geometry.radius,"radius":geometry.height*.5+.04})
     elif geometry is SphereShape3D:
@@ -51,7 +144,7 @@ func cache_shape(shape:CollisionShape3D)->void:
     body_shapes.append(c)
 
 func collision_shapes()->Array:
-    var result:Array=[{"kind":"plane","center":ground.global_position,"normal":ground.global_basis.y}]
+    var result:Array=[{"kind":"plane","role":"ground","center":ground.global_position,"normal":ground.global_basis.y}]
     for c in body_shapes:
         var source:CollisionShape3D=c.source
         if source.disabled:continue

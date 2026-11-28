@@ -16,6 +16,14 @@ var edge_keys:Dictionary={}
 var pins:Dictionary={}
 var targets:=PackedVector3Array()
 var tether_radius:=0.
+var radii:=PackedFloat32Array()
+var rest_share:=PackedFloat32Array()
+var collider_roles:Array=[]
+var particle_materials:Array[Resource]=[]
+var particle_damping:=PackedFloat32Array()
+var particle_friction:=PackedFloat32Array()
+var edge_compliance:=PackedFloat32Array()
+var edge_strain:=PackedFloat32Array()
 var iterations:=4
 var hold:Dictionary={}
 var quiet_steps:=0
@@ -48,7 +56,20 @@ func join(a:int,b:int,bend_:bool)->void:
 func set_material(profile:Resource)->void:
     if not profile.valid():return
     material=profile
-    for i in areas.size():inverse_mass[i]=0. if pins.has(i) else 1./maxf(.00001,areas[i]*material.density*.001)
+    particle_damping.resize(areas.size())
+    particle_friction.resize(areas.size())
+    for i in areas.size():
+        var mat:Resource=material if particle_materials.is_empty() else particle_materials[i]
+        inverse_mass[i]=0. if pins.has(i) else 1./maxf(.00001,areas[i]*mat.density*.001)
+        particle_damping[i]=mat.damping
+        particle_friction[i]=mat.friction
+    edge_compliance.resize(edges.size())
+    edge_strain.resize(edges.size())
+    for j in edges.size():
+        var edge:Array=edges[j]
+        var mat:Resource=material if particle_materials.is_empty() else particle_materials[edge[0]]
+        edge_compliance[j]=mat.bend if edge[3] else mat.stretch
+        edge_strain[j]=mat.strain_limit
     wake()
 func wake()->void:
     sleeping=false;quiet_steps=0
@@ -91,18 +112,22 @@ func step(h:float,colliders:Array=[])->void:
         if not bounds.grow(radius).has_point(center):continue
         var range_sq:=(radius+padding)*(radius+padding)
         for i in position.size():
+            if not collider_roles.is_empty() and not collider_roles[i].is_empty() and not collider.get("role","") in collider_roles[i]:continue
             if position[i].distance_squared_to(center)<range_sq or (not targets.is_empty() and targets[i].distance_squared_to(center)<range_sq):nearby[i].append(collider)
     var damp:=exp(-material.damping*h)
     for i in position.size():
         if pins.has(i):position[i]=pins[i];velocity[i]=Vector3.ZERO;continue
-        velocity[i]=velocity[i]*damp+Vector3.DOWN*9.81*h
+        velocity[i]=velocity[i]*(damp if particle_materials.is_empty() else exp(-particle_damping[i]*h))+Vector3.DOWN*9.81*h
         position[i]+=velocity[i]*h
     var stretch_alpha:float=material.stretch/(h*h)
     var bend_alpha:float=material.bend/(h*h)
     for j in edges.size():
         var e:Array=edges[j]
         e[4]=0.
-        lengths[j]=targets[e[0]].distance_to(targets[e[1]]) if not targets.is_empty() else e[2]
+        if targets.is_empty():lengths[j]=e[2]
+        else:
+            var posed:=targets[e[0]].distance_to(targets[e[1]])
+            lengths[j]=lerpf(posed,e[2],rest_share[e[0]]) if not rest_share.is_empty() else posed
     if not hold.is_empty():hold.lambda=Vector3.ZERO
     for pass_ in iterations:
         if not hold.is_empty():solve_hold(h)
@@ -112,7 +137,7 @@ func step(h:float,colliders:Array=[])->void:
             var delta:=position[b]-position[a];var length_:=delta.length()
             if length_<.000001:continue
             var rest_length:=lengths[j]
-            var alpha:=bend_alpha if e[3] else stretch_alpha
+            var alpha:float=edge_compliance[j]/(h*h) if not particle_materials.is_empty() else (bend_alpha if e[3] else stretch_alpha)
             var w:=inverse_mass[a]+inverse_mass[b]
             if w<=0.:continue
             var dl:=(-(length_-rest_length)-alpha*float(e[4]))/(w+alpha)
@@ -121,7 +146,7 @@ func step(h:float,colliders:Array=[])->void:
             position[a]-=correction*inverse_mass[a];position[b]+=correction*inverse_mass[b]
             if not e[3]:
                 delta=position[b]-position[a];length_=delta.length()
-                var maximum:=rest_length*(1.+material.strain_limit)
+                var maximum:=rest_length*(1.+edge_strain[j])
                 if length_>maximum:
                     correction=delta/length_*(length_-maximum)/w
                     position[a]+=correction*inverse_mass[a];position[b]-=correction*inverse_mass[b]
@@ -129,7 +154,7 @@ func step(h:float,colliders:Array=[])->void:
             for i in position.size():
                 # Coupling to fitted clothing; no modification of rigid-body bones.
                 var offset:=position[i]-targets[i]
-                position[i]=targets[i]+offset.limit_length(tether_radius)
+                position[i]=targets[i]+offset.limit_length(radii[i] if not radii.is_empty() else tether_radius)
         contacts=0
         for i in position.size():
             if pins.has(i):continue
@@ -145,7 +170,7 @@ func step(h:float,colliders:Array=[])->void:
             if normal.length_squared()>1e-12:
                 normal=normal.normalized()
                 var tangent:=v.slide(normal)
-                v=v-tangent*material.friction-normal*minf(v.dot(normal),0.)
+                v=v-tangent*particle_friction[i]-normal*minf(v.dot(normal),0.)
         velocity[i]=v if not pins.has(i) else Vector3.ZERO
         peak_speed=maxf(peak_speed,velocity[i].length())
     quiet_steps=quiet_steps+1 if peak_speed<.012 and hold.is_empty() else 0

@@ -41,6 +41,7 @@ func _ready()->void:
     interface.refresh_customizations()
     framing.apply(camera)
     if preferences.load("user://gameplay_ui.cfg")==OK:
+        cloth.set_outfit(str(preferences.get_value("cloth","outfit",cloth.default_outfit)))
         cloth.set_accessory_enabled(bool(preferences.get_value("cloth","accessory",true)))
         interface.set_minimal(bool(preferences.get_value("ui","minimal",false)))
         var angles:Vector2=preferences.get_value("camera","angles",Vector2(26,12))
@@ -215,6 +216,7 @@ func restore_original()->void:
     pose_editor.hide()
 
 func save_preferences()->void:
+    preferences.set_value("cloth","outfit",cloth.outfit_id)
     preferences.set_value("cloth","accessory",cloth.accessory_enabled)
     preferences.set_value("ui","mode",interaction_mode.mode)
     preferences.set_value("camera","angles",Vector2(framing.yaw,framing.pitch))

@@ -24,26 +24,41 @@ var radius:=.012
 var visual_peak:=0.
 var visual_rms:=0.
 var max_offset:=0.
-func build(source_picker,profile:Resource,length_:float)->void:
-    picker=source_picker;radius=length_*.028
-    var names:Array=profile.mesh_roles.upper_clothes+profile.mesh_roles.lower_clothes
+var particle_pieces:Array[Resource]=[]
+var bind_points:=PackedVector3Array()
+var springs:=PackedFloat32Array()
+var piece_map:Dictionary={}
+
+func build(source_picker,profile:Resource,length_:float,pieces:Dictionary,quality:int)->void:
+    picker=source_picker
+    piece_map=pieces
+    radius=length_*.028
     var points:=PackedVector3Array();var faces:=PackedInt32Array();var bins:Dictionary={}
-    var cell:=length_*.18
     for s in picker.surfaces:
-        if not str(s.node.name) in names:continue
+        var slot:=str(s.node.name)
+        if not pieces.has(slot):continue
+        var piece:Resource=pieces[slot]
+        var cell:float=length_*piece.cell_width[quality]
+        if not bins.has(piece):bins[piece]={}
+        var piece_bins:Dictionary=bins[piece]
+        radius=maxf(radius,length_*piece.travel)
         picker.update_surface(s)
         var source_arrays:Array=s.node.mesh.surface_get_arrays(s.surface_index)
         var mapping:=PackedInt32Array()
         for i in s.vertices.size():
-            var p:Vector3=picker.vertex(s,i)
-            var key:=Vector3i((p/cell).floor())
-            if not bins.has(key):
-                bins[key]=points.size();points.append(p);representatives.append([s,i,source_arrays[Mesh.ARRAY_NORMAL][i]])
-            mapping.append(bins[key])
+            var bind:Vector3=s.vertices[i]
+            var key:=Vector3i((bind/cell).floor())
+            if not piece_bins.has(key):
+                piece_bins[key]=points.size()
+                points.append(picker.vertex(s,i,false))
+                bind_points.append(bind)
+                particle_pieces.append(piece)
+                representatives.append([s,i,source_arrays[Mesh.ARRAY_NORMAL][i]])
+            mapping.append(piece_bins[key])
         for f in range(0,s.indices.size(),3):
             var a:=mapping[s.indices[f]];var b:=mapping[s.indices[f+1]];var c:=mapping[s.indices[f+2]]
             if a!=b and a!=c and b!=c:faces.append_array(PackedInt32Array([a,b,c]))
-        records.append({"surface":s,"arrays":source_arrays,"material":s.node.get_active_material(s.surface_index),"original":s.node.mesh,"mapping":mapping,"binding":[],"boundary":{},"rest_normals":PackedVector3Array()})
+        records.append({"piece":piece,"surface":s,"arrays":source_arrays,"material":s.node.get_active_material(s.surface_index),"original":s.node.mesh,"mapping":mapping,"binding":[],"boundary":{},"rest_normals":PackedVector3Array()})
     for record in records:
         var arrays:Array=record.arrays
         var ids:PackedInt32Array=record.surface.indices
@@ -63,7 +78,8 @@ func build(source_picker,profile:Resource,length_:float)->void:
                 counts[key].vertices.append_array(e)
         for key in counts:
             if counts[key].count==1:
-                for id in counts[key].vertices:record.boundary[id]=true
+                for id in counts[key].vertices:
+                    if record.piece.free_weight(vertices[id])<.08:record.boundary[id]=true
         for i in geometry.size():geometry[i]=geometry[i].normalized()
         record.rest_normals=geometry
     var seam_groups:Dictionary={}
@@ -89,6 +105,14 @@ func build(source_picker,profile:Resource,length_:float)->void:
     add_fit_regions(profile,length_,points)
     if points.is_empty():return
     solver.build(points,faces);solver.targets=points.duplicate();solver.tether_radius=radius
+    for i in points.size():
+        var piece:Resource=particle_pieces[i]
+        var free:float=piece.free_weight(bind_points[i])
+        solver.radii.append(length_*lerpf(piece.support_travel,piece.travel,free) if i<grid_count else length_*.028)
+        springs.append(lerpf(1400.,piece.loose_spring,free) if i<grid_count else 450.)
+        solver.rest_share.append(piece.authored_rest*free)
+        solver.collider_roles.append(piece.collider_roles)
+    for edge in solver.edges:edge[2]=bind_points[edge[0]].distance_to(bind_points[edge[1]])
     solver.areas.fill(0.)
     for record in records:
         var s:Dictionary=record.surface
@@ -106,11 +130,13 @@ func build(source_picker,profile:Resource,length_:float)->void:
     for record in records:
         var s:Dictionary=record.surface
         for i in s.vertices.size():
-            var p:Vector3=picker.vertex(s,i)
-            var ids:=Vector3i.ZERO
+            var p:Vector3=s.vertices[i]
+            var own:int=record.mapping[i]
+            var ids:=Vector3i(own,own,own)
             var d:=Vector3(INF,INF,INF)
             for j in grid_count:
-                var dist:=p.distance_squared_to(points[j])
+                if particle_pieces[j]!=record.piece:continue
+                var dist:=p.distance_squared_to(bind_points[j])
                 if dist<d.x:
                     d=Vector3(dist,d.x,d.y);ids=Vector3i(j,ids.x,ids.y)
                 elif dist<d.y:
@@ -121,6 +147,44 @@ func build(source_picker,profile:Resource,length_:float)->void:
             record.binding.append([ids,weights/(weights.x+weights.y+weights.z)])
 
     prepare_meshes()
+
+func set_material(material:Resource)->void:
+    solver.particle_materials.clear()
+    var fabrics:Dictionary={}
+    for piece in particle_pieces:
+        if not fabrics.has(piece):
+            var effective:Resource=material.duplicate()
+            if piece.fabric!=null:
+                var natural=solver.Profile.new()
+                for field in solver.Profile.FIELDS:
+                    var limits:Array=solver.Profile.FIELDS[field]
+                    effective.set(field,clampf(material.get(field)*piece.fabric.get(field)/natural.get(field),limits[1],limits[2]))
+            fabrics[piece]=effective
+        solver.particle_materials.append(fabrics[piece])
+    solver.set_material(material)
+
+func capture_motion()->Dictionary:
+    var result:Dictionary={}
+    for i in grid_count:
+        var key:String=particle_pieces[i].id
+        if not result.has(key):result[key]=[]
+        result[key].append([bind_points[i],local_offsets[i],solver.velocity[i]])
+    return result
+
+func restore_motion(state:Dictionary)->void:
+    for i in representatives.size():
+        var offset:=Vector3.ZERO
+        if i<grid_count and state.has(particle_pieces[i].id):
+            var closest:=INF
+            for sample in state[particle_pieces[i].id]:
+                var distance:=bind_points[i].distance_squared_to(sample[0])
+                if distance<closest:
+                    closest=distance
+                    offset=rest_to_world[i]*Vector3(sample[1])
+                    solver.velocity[i]=sample[2]
+        solver.position[i]=solver.targets[i]+offset.limit_length(solver.radii[i])
+    update_offsets()
+    last_rendered.clear()
 
 func prepare_meshes()->void:
     for record in records:
@@ -159,7 +223,9 @@ func add_fit_regions(profile:Resource,length_:float,points:PackedVector3Array)->
             var region:=FitRegion.new()
             region.piece=spec.get("piece","")
             region.label=spec.get("label",region.piece)
-            region.center=Vector3(spec.center)*Vector3(side,1.,1.)
+            if not piece_map.has(region.piece):continue
+            var piece:Resource=piece_map[region.piece]
+            region.center=piece.cut(Vector3(spec.center)*Vector3(side,1.,1.))
             region.extent=spec.extent
             region.travel=clampf(spec.get("travel",.02),.001,.05)*length_
             var best:=0.
@@ -178,6 +244,8 @@ func add_fit_regions(profile:Resource,length_:float,points:PackedVector3Array)->
             region.particle=points.size()
             points.append(picker.vertex(anchor[0],anchor[1],false))
             representatives.append(anchor)
+            particle_pieces.append(piece)
+            bind_points.append(anchor[0].vertices[anchor[1]])
             regions.append(region)
 
 func fit_at(hit:Dictionary)->FitRegion:
@@ -268,15 +336,17 @@ func step(h:float,colliders:Array)->void:
     update_targets()
     # Elastic fitted support acts only on worn particles. Keep independent cloth unchanged.
     for i in solver.position.size():
-        solver.velocity[i]+=(solver.targets[i]-solver.position[i])*450.*h
+        solver.velocity[i]+=(solver.targets[i]-solver.position[i])*springs[i]*h
     solver.step(h,colliders)
     max_offset=0.
     for i in solver.position.size():
         var delta:=solver.position[i]-solver.targets[i]
         var n:=normals[i]
-        delta=(delta.slide(n).limit_length(radius*.75)+n*clampf(delta.dot(n),0.,radius)).limit_length(radius)
-        solver.position[i]=solver.targets[i]+delta
-        solver.velocity[i]=(solver.position[i]-solver.previous[i])/h
+        var cap:=solver.radii[i]
+        var bounded:Vector3=(delta.slide(n).limit_length(cap*.90)+n*clampf(delta.dot(n),0.,cap)).limit_length(cap)
+        solver.velocity[i]+=(bounded-delta)/h
+        solver.position[i]=solver.targets[i]+bounded
+        delta=bounded
         max_offset=maxf(max_offset,delta.length())
     update_offsets()
     for region in regions:

@@ -1,0 +1,50 @@
+[gd_resource type="Resource" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://cloth/outfit_profile.gd" id="1"]
+[ext_resource type="Script" path="res://cloth/garment_profile.gd" id="2"]
+[ext_resource type="Script" path="res://cloth/material_profile.gd" id="3"]
+
+[sub_resource type="Resource" id="top_fabric"]
+script = ExtResource("3")
+density = 110.0
+bend = 0.045
+stretch = 0.000035
+
+[sub_resource type="Resource" id="bottom_fabric"]
+script = ExtResource("3")
+density = 190.0
+bend = 0.012
+stretch = 0.000014
+
+[sub_resource type="Resource" id="top"]
+script = ExtResource("2")
+id = "blusa"
+meshes = PackedStringArray("Dress", "Ribbon")
+fabric = SubResource("top_fabric")
+support_band = Vector2(1.44, 1.60)
+cell_width = Vector3(0.18, 0.15, 0.125)
+travel = 0.045
+support_travel = 0.012
+loose_spring = 75.0
+authored_rest = 0.30
+collider_roles = PackedStringArray("pelvis", "lumbar", "chest", "upper_l", "upper_r", "fore_l", "fore_r", "palm_l", "palm_r", "thigh_l", "thigh_r", "seat", "ground")
+
+[sub_resource type="Resource" id="bottom"]
+script = ExtResource("2")
+id = "short"
+meshes = PackedStringArray("Shorts", "PocketL", "PocketR")
+fabric = SubResource("bottom_fabric")
+support_band = Vector2(0.98, 1.102)
+cell_width = Vector3(0.17, 0.145, 0.123)
+travel = 0.037
+support_travel = 0.009
+loose_spring = 140.0
+authored_rest = 0.20
+collider_roles = PackedStringArray("pelvis", "lumbar", "thigh_l", "thigh_r", "shin_l", "shin_r", "palm_l", "palm_r", "seat", "ground")
+
+[resource]
+script = ExtResource("1")
+id = "original"
+label = "Original · blusa e short"
+compatible_characters = PackedStringArray("rose")
+pieces = Array[Resource]([SubResource("top"), SubResource("bottom")])
