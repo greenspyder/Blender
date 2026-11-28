@@ -1,5 +1,9 @@
 # Rosé Mobile · Godot no Android
 
+**Versão 1.3.3.2.3** · Extraia o projeto em uma pasta nova e importe o arquivo `project.godot` da raiz. [Abrir o guia de ações adaptativas e figurinos](game/GUIA_ACOES_TECIDOS_1_3_3_2_3.md)
+
+## Histórico das versões anteriores
+
 ## Instalar no celular
 
 1. Extraia o ZIP completo da versão 1.1. Ele contém a pasta **game** com project.godot e assets/rig11.glb. Duplique essa pasta para trabalhar em uma cópia.

@@ -1,17 +1,10 @@
-# ROSE 1.3.3.2.2 · Foundation Refinement
+# ROSE 1.3.3.2.3 · Adaptive Actions & Cloth Integration
 
-Importe `project.godot` e execute o projeto para entrar diretamente no jogo.
+Extraia o ZIP, importe `project.godot` e execute o projeto. A personagem abre vestida na cena principal. Para testar a atualização, escolha **Ações → Sentada → Agachar** e ligue **Ativar**. Para trocar de roupa, abra **Personalizações → Tecidos**.
 
-- [Guia desta versão para jogar no Android e no PC](GUIA_FOUNDATION_1_3_3_2_2.md)
-- [Auditoria, medições e capturas antes/depois](AUDITORIA_FOUNDATION_1_3_3_2_2.md)
-- [Tutorial da interface, ações e personalizações](GUIA_GAMEPLAY_1_3_3_2.md)
-- [Resultados de validação e limitações](VALIDACAO_1_3_3_2.md)
-- [Referências posturais da 1.3.3.1](GUIA_POSTURAS_1_3_3_1.md)
-- [Active Ragdoll da 1.3.3](GUIA_ACTIVE_RAGDOLL_1_3_3.md)
-
-As instruções antigas de acesso a bancadas são históricas. A experiência principal agora inicia em `gameplay/main.tscn`; ferramentas técnicas ficam ocultas em Preferências → Mostrar ferramentas de desenvolvimento.
-
-- [Tecidos físicos e personalizações](GUIA_TECIDOS_1_3_3_2_1.md)
-- [Validação dos tecidos](VALIDACAO_TECIDOS_1_3_3_2_1.md)
-
-- [Hotfix da resposta das roupas: diagnóstico e validação](HOTFIX_CLOTH_RESPONSE.md)
+- [Guia de ações, figurinos e toque para Android e PC](GUIA_ACOES_TECIDOS_1_3_3_2_3.md)
+- [Auditoria, comparação com a Foundation e capturas no Godot](AUDITORIA_ADAPTATIVA_1_3_3_2_3.md)
+- [Contratos para a próxima interface e o controlador comportamental](ARQUITETURA_ADAPTATIVA_1_3_3_2_3.md)
+- [Resultados da regressão](validation_adaptive/results.json)
+- [Guia da Foundation Refinement 1.3.3.2.2](GUIA_FOUNDATION_1_3_3_2_2.md)
+- [Índice dos tutoriais anteriores](TUTORIAIS.md)

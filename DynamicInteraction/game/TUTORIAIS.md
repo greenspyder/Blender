@@ -1,5 +1,9 @@
 # Rosé no Godot · interação com o pirulito
 
+**Versão 1.3.3.2.3** · Extraia o projeto em uma pasta nova e importe o arquivo `project.godot` da raiz. [Abrir o guia de ações adaptativas e figurinos](GUIA_ACOES_TECIDOS_1_3_3_2_3.md)
+
+## Histórico das versões anteriores
+
 **Versão 1.3.3.2.2** · [Agachamento, ajustes das alças, câmera e teste no celular](GUIA_FOUNDATION_1_3_3_2_2.md)
 
 > Para a versão 1.3.3.2, comece pelo [tutorial da interface de jogo](GUIA_GAMEPLAY_1_3_3_2.md). Este documento preserva as instruções das cenas anteriores, disponíveis em Desenvolvimento.
