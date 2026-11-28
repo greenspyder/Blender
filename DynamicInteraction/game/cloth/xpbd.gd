@@ -24,6 +24,10 @@ var particle_damping:=PackedFloat32Array()
 var particle_friction:=PackedFloat32Array()
 var edge_compliance:=PackedFloat32Array()
 var edge_strain:=PackedFloat32Array()
+var damping_factor:=PackedFloat32Array()
+var edge_alpha:=PackedFloat32Array()
+var cached_step:=-1.
+var candidates_by_role:Dictionary={}
 var iterations:=4
 var hold:Dictionary={}
 var quiet_steps:=0
@@ -56,6 +60,8 @@ func join(a:int,b:int,bend_:bool)->void:
 func set_material(profile:Resource)->void:
     if not profile.valid():return
     material=profile
+    cached_step=-1.
+    candidates_by_role.clear()
     particle_damping.resize(areas.size())
     particle_friction.resize(areas.size())
     for i in areas.size():
@@ -111,13 +117,24 @@ func step(h:float,colliders:Array=[])->void:
         var radius:float=collider.radius
         if not bounds.grow(radius).has_point(center):continue
         var range_sq:=(radius+padding)*(radius+padding)
-        for i in position.size():
-            if not collider_roles.is_empty() and not collider_roles[i].is_empty() and not collider.get("role","") in collider_roles[i]:continue
+        var role:String=collider.get("role","")
+        if not candidates_by_role.has(role):
+            var indices:=PackedInt32Array()
+            for i in position.size():
+                if collider_roles.is_empty() or collider_roles[i].is_empty() or role in collider_roles[i]:indices.append(i)
+            candidates_by_role[role]=indices
+        for i in candidates_by_role[role]:
             if position[i].distance_squared_to(center)<range_sq or (not targets.is_empty() and targets[i].distance_squared_to(center)<range_sq):nearby[i].append(collider)
     var damp:=exp(-material.damping*h)
+    if not particle_materials.is_empty() and cached_step!=h:
+        cached_step=h
+        damping_factor.resize(position.size())
+        edge_alpha.resize(edges.size())
+        for i in position.size():damping_factor[i]=exp(-particle_damping[i]*h)
+        for j in edges.size():edge_alpha[j]=edge_compliance[j]/(h*h)
     for i in position.size():
         if pins.has(i):position[i]=pins[i];velocity[i]=Vector3.ZERO;continue
-        velocity[i]=velocity[i]*(damp if particle_materials.is_empty() else exp(-particle_damping[i]*h))+Vector3.DOWN*9.81*h
+        velocity[i]=velocity[i]*(damp if particle_materials.is_empty() else damping_factor[i])+Vector3.DOWN*9.81*h
         position[i]+=velocity[i]*h
     var stretch_alpha:float=material.stretch/(h*h)
     var bend_alpha:float=material.bend/(h*h)
@@ -137,7 +154,7 @@ func step(h:float,colliders:Array=[])->void:
             var delta:=position[b]-position[a];var length_:=delta.length()
             if length_<.000001:continue
             var rest_length:=lengths[j]
-            var alpha:float=edge_compliance[j]/(h*h) if not particle_materials.is_empty() else (bend_alpha if e[3] else stretch_alpha)
+            var alpha:float=edge_alpha[j] if not particle_materials.is_empty() else (bend_alpha if e[3] else stretch_alpha)
             var w:=inverse_mass[a]+inverse_mass[b]
             if w<=0.:continue
             var dl:=(-(length_-rest_length)-alpha*float(e[4]))/(w+alpha)

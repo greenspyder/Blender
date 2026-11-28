@@ -144,7 +144,7 @@ func cache_shape(shape:CollisionShape3D,role:String)->void:
     body_shapes.append(c)
 
 func collision_shapes()->Array:
-    var result:Array=[{"kind":"plane","role":"ground","center":ground.global_position,"normal":ground.global_basis.y}]
+    var result:Array=[{"kind":"plane","role":"ground","transform":ground.global_transform,"center":ground.global_position,"normal":ground.global_basis.y}]
     for c in body_shapes:
         var source:CollisionShape3D=c.source
         if source.disabled:continue

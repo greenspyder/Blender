@@ -28,10 +28,16 @@ var particle_pieces:Array[Resource]=[]
 var bind_points:=PackedVector3Array()
 var springs:=PackedFloat32Array()
 var piece_map:Dictionary={}
+var quiet_steps:=0
+var skipped_steps:=0
+var settled_targets:=PackedVector3Array()
+var settled_frames:Array[Transform3D]=[]
+var economical:=false
 
 func build(source_picker,profile:Resource,length_:float,pieces:Dictionary,quality:int)->void:
     picker=source_picker
     piece_map=pieces
+    economical=quality==0
     radius=length_*.028
     var points:=PackedVector3Array();var faces:=PackedInt32Array();var bins:Dictionary={}
     for s in picker.surfaces:
@@ -149,6 +155,7 @@ func build(source_picker,profile:Resource,length_:float,pieces:Dictionary,qualit
     prepare_meshes()
 
 func set_material(material:Resource)->void:
+    quiet_steps=0
     solver.particle_materials.clear()
     var fabrics:Dictionary={}
     for piece in particle_pieces:
@@ -331,14 +338,29 @@ func update_targets()->void:
     for region in regions:
         solver.targets[region.particle]+=rest_to_world[region.particle]*region.rest_offset
 
+func still_at_rest(colliders:Array)->bool:
+    if settled_targets.size()!=solver.targets.size() or settled_frames.size()!=colliders.size():return false
+    for i in solver.targets.size():
+        if settled_targets[i].distance_squared_to(solver.targets[i])>.00000009:return false
+    for i in colliders.size():
+        var frame:Transform3D=colliders[i].transform
+        var saved:=settled_frames[i]
+        if frame.origin.distance_squared_to(saved.origin)>.00000009:return false
+        if frame.basis.x.distance_squared_to(saved.basis.x)>.000004 or frame.basis.y.distance_squared_to(saved.basis.y)>.000004:return false
+    return true
+
 func step(h:float,colliders:Array)->void:
     if representatives.is_empty():return
     update_targets()
+    if economical and quiet_steps>=20 and solver.hold.is_empty() and still_at_rest(colliders):
+        skipped_steps+=1
+        return
     # Elastic fitted support acts only on worn particles. Keep independent cloth unchanged.
     for i in solver.position.size():
         solver.velocity[i]+=(solver.targets[i]-solver.position[i])*springs[i]*h
     solver.step(h,colliders)
     max_offset=0.
+    var motion:=0.
     for i in solver.position.size():
         var delta:=solver.position[i]-solver.targets[i]
         var n:=normals[i]
@@ -346,8 +368,14 @@ func step(h:float,colliders:Array)->void:
         var bounded:Vector3=(delta.slide(n).limit_length(cap*.90)+n*clampf(delta.dot(n),0.,cap)).limit_length(cap)
         solver.velocity[i]+=(bounded-delta)/h
         solver.position[i]=solver.targets[i]+bounded
+        motion=maxf(motion,solver.position[i].distance_squared_to(solver.previous[i]))
         delta=bounded
         max_offset=maxf(max_offset,delta.length())
+    quiet_steps=quiet_steps+1 if economical and motion<.00000006 and solver.hold.is_empty() else 0
+    if quiet_steps>=20:
+        settled_targets=solver.targets.duplicate()
+        settled_frames.clear()
+        for collider in colliders:settled_frames.append(collider.transform)
     update_offsets()
     for region in regions:
         if not region.adjusted:continue
@@ -432,6 +460,7 @@ func render()->void:
         else:append_surface(part.mesh,record,arrays)
     visual_rms=sqrt(square/maxi(1,vertex_count))
 func reset()->void:
+    quiet_steps=0
     release_grip()
     for region in regions:
         region.adjusted=false
