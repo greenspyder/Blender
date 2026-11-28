@@ -17,6 +17,8 @@ const MASS_SEGMENTS := [
  ["thigh_r","shin_r","thigh"], ["shin_r","foot_r","shin"], ["foot_r","foot_r","foot"],
 ]
 
+@export var display_name:String
+@export var thumbnail:Texture2D
 @export var character_id:String
 @export var outfits:Array[Resource]=[]
 @export var model:PackedScene

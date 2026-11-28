@@ -24,6 +24,7 @@ var transition:Tween
 var clock:=0.
 var actions=preload("res://gameplay/ui/actions_view.gd").new()
 var wardrobe=preload("res://gameplay/ui/wardrobe_view.gd").new()
+var options=preload("res://gameplay/ui/player_options.gd").new()
 var last_state:Dictionary={}
 
 func label(parent:Control,caption:String,points:=14)->Label:
@@ -65,6 +66,7 @@ func slider(parent:Control,title:String,lo:float,hi:float,step_:float,changed:Ca
 func bind_game()->void:
     actions.build(self,sections["Ações"])
     wardrobe.build(self,sections["Vestuário"])
+    options.build(self)
     refresh_actions()
 
 func create(owner)->VBoxContainer:
@@ -149,6 +151,7 @@ func set_minimal(value:bool)->void:
     brand.visible=not value
     status.visible=not value
     restore.visible=value
+    game.save_preferences()
     layout()
 
 func layout()->void:

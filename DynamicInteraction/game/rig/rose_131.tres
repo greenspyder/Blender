@@ -1,4 +1,4 @@
-[gd_resource type="Resource" load_steps=5 format=3]
+[gd_resource type="Resource" load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://rig/character_profile.gd" id="1"]
 [ext_resource type="PackedScene" path="res://assets/rig121.glb" id="2"]
@@ -6,9 +6,13 @@
 [ext_resource type="Resource" path="res://cloth/outfits/original.tres" id="3"]
 [ext_resource type="Resource" path="res://cloth/outfits/passeio.tres" id="4"]
 
+[ext_resource type="Texture2D" path="res://gameplay/ui/rose.jpg" id="5"]
+
 [resource]
 script = ExtResource("1")
 character_id = "rose"
+display_name = "Rosé"
+thumbnail = ExtResource("5")
 outfits = Array[Resource]([ExtResource("3"), ExtResource("4")])
 model = ExtResource("2")
 add_legacy_rose_bones = true

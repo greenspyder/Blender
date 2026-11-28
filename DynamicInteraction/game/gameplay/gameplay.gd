@@ -24,7 +24,17 @@ var performance_visible:=false
 var base_speed:=1.
 var base_paused:=false
 
+@export var character_catalog:Resource=preload("res://gameplay/ui/characters.tres")
+var graphics_quality:=0 if OS.get_name()=="Android" else 1
+var camera_sensitivity:=1.
+var next_character:=""
+const PREF_PATH="user://gameplay_ui.cfg"
+
 func _ready()->void:
+    preferences.load(PREF_PATH)
+    var registered:Dictionary=character_catalog.entries()
+    var desired=str(preferences.get_value("player","character",profile.character_id))
+    if registered.has(desired):profile=registered[desired]
     super()
     if not ready_to_pose:return
     get_window().title="ROSE · Player Experience"
@@ -38,10 +48,21 @@ func _ready()->void:
     cloth.configure(self,interaction_mode.picker)
     interaction_mode.cloth=cloth
     customizations.load_all()
-    if preferences.load("user://gameplay_ui.cfg")==OK:
+    if not preferences.get_sections().is_empty():
         cloth.set_outfit(str(preferences.get_value("cloth","outfit",cloth.default_outfit)))
         cloth.set_accessory_enabled(bool(preferences.get_value("cloth","accessory",true)))
+        interaction_mode.mode=1 if preferences.get_value("ui","mode",0)==1 else 0
+        cloth.set_quality(clampi(int(preferences.get_value("player","physics",cloth.quality)),0,2))
+        var angles=preferences.get_value("camera","angles",Vector2(26,12))
+        if angles is Vector2 and angles.is_finite():
+            framing.yaw=wrapf(angles.x,-180.,180.)
+            framing.pitch=clampf(angles.y,-65.,65.)
+        framing.zoom=read_number("camera","zoom",2.62,1.,5.)
+        camera_sensitivity=read_number("camera","sensitivity",1.,.5,2.)
+        graphics_quality=clampi(int(preferences.get_value("player","graphics",graphics_quality)),0,2)
+    apply_graphics()
     interface.bind_game()
+    if preferences.get_value("ui","minimal",false)==true:interface.set_minimal(true)
     get_window().size_changed.connect(resize_game)
     resize_game()
     interface.refresh_actions()
@@ -212,23 +233,73 @@ func select_reference_mode(value:int)->void:
 func restore_original()->void:
     select_base(0)
 
+func read_number(section:String,key:String,fallback:float,lo:float,hi:float)->float:
+    var value=preferences.get_value(section,key,fallback)
+    return clampf(value,lo,hi) if (value is float or value is int) and is_finite(float(value)) else fallback
+
+func select_character(id:String)->bool:
+    if not character_catalog.entries().has(id):return false
+    if id==profile.character_id:return true
+    if get_tree().current_scene!=self:return false
+    next_character=id
+    save_preferences()
+    var error:=get_tree().reload_current_scene()
+    if error!=OK:
+        next_character=""
+        save_preferences()
+    return error==OK
+
+func apply_graphics()->void:
+    get_viewport().msaa_3d=[Viewport.MSAA_DISABLED,Viewport.MSAA_2X,Viewport.MSAA_4X][graphics_quality]
+
+func set_graphics(value:int)->void:
+    graphics_quality=clampi(value,0,2)
+    apply_graphics()
+    save_preferences()
+
+func set_physics_quality(value:int)->void:
+    cloth.set_quality(value)
+    save_preferences()
+
+func set_sensitivity(value:float)->void:
+    camera_sensitivity=clampf(value,.5,2.)
+    save_preferences()
+
+func restore_preferences()->void:
+    camera_sensitivity=1.
+    graphics_quality=0 if OS.get_name()=="Android" else 1
+    apply_graphics()
+    cloth.set_quality(0 if OS.get_name()=="Android" else 1)
+    cloth.set_outfit(cloth.default_outfit)
+    cloth.set_accessory_enabled(true)
+    set_interaction(0)
+    recenter()
+    interface.set_minimal(false)
+    save_preferences()
+
 func save_preferences()->void:
+    if not ready_to_pose:return
+    preferences.set_value("player","character",next_character if next_character!="" else profile.character_id)
+    preferences.set_value("player","graphics",graphics_quality)
+    preferences.set_value("player","physics",cloth.quality)
+    preferences.set_value("camera","sensitivity",camera_sensitivity)
+    preferences.set_value("ui","minimal",interface.minimal)
     preferences.set_value("cloth","outfit",cloth.outfit_id)
     preferences.set_value("cloth","accessory",cloth.accessory_enabled)
     preferences.set_value("ui","mode",interaction_mode.mode)
     preferences.set_value("camera","angles",Vector2(framing.yaw,framing.pitch))
     preferences.set_value("camera","zoom",framing.zoom)
-    preferences.save("user://gameplay_ui.cfg")
+    preferences.save(PREF_PATH)
 
 func _exit_tree()->void:
     save_preferences()
     # RefCounted UI closures do not retain the complete scene after switching.
     interface.actions.ui=null
     interface.wardrobe.ui=null
+    interface.options.ui=null
     interface.game=null
     super()
 
-var ui_elapsed:=0.
 
 func needs_diagnostics()->bool:
     return performance_visible or draw.bone or draw.com or draw.ik or draw.limit or draw_reference or display_forces or display_torque
@@ -340,7 +411,7 @@ func _input(event:InputEvent)->void:
         else:
             var previous:Vector2=camera_gestures[id]
             if camera_gestures.size()==1:
-                framing.orbit(pixel-previous)
+                framing.orbit((pixel-previous)*camera_sensitivity)
                 framing.apply(camera)
             else:
                 for other in camera_gestures:
