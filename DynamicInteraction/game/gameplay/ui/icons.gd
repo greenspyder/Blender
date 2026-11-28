@@ -1,0 +1,25 @@
+extends RefCounted
+## Pictogramas vetoriais rasterizados uma vez por identificador.
+const PATHS={
+    "Personagem":"M5 21c0-5 3-7 7-7s7 2 7 7 M16 7a4 4 0 1 1-8 0a4 4 0 1 1 8 0",
+    "Ações":"M4 13h4l3-8 3 14 3-8h4",
+    "Vestuário":"M8 4l-6 4 3 5 3-2v9h8v-9l3 2 3-5-6-4c-1 4-7 4-8 0",
+    "Ajustes":"M3 6h5m5 0h8M3 17h10m5 0h3 M12 6a2 2 0 1 1-4 0a2 2 0 1 1 4 0 M17 17a2 2 0 1 1-4 0a2 2 0 1 1 4 0",
+    "center":"M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5 M15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0",
+    "close":"M6 6l12 12M18 6L6 18", "more":"M7 10l5 5 5-5","on":"M4 12l5 5 11-12",
+    "Em pé":"M12 3v2m0 3v6m-5-3 5-3 5 3m-5 3-3 7m3-7 3 7",
+    "Sentada":"M10 3v2m0 3v5h7v7M5 10v7h8",
+    "Agachada":"M15 3v2m-1 3-5 5 8 2-5 5H7",
+    "Inclinação":"M17 3v2m-2 3-6 5-2 7m2-7 5 7m-2-10 6 1",
+    "Caminhada":"M14 3v2m-1 3-3 6-5 6m5-6 5 2 2 5m-5-12 5 3 3-1",
+    "Personalizada":"M5 20l4-1 12-12-4-4L5 15z",
+    "menu":"M4 7h16M4 12h16M4 17h16"
+}
+static var cache:Dictionary={}
+static func get_icon(key:String)->Texture2D:
+    if not cache.has(key):
+        var img:=Image.new()
+        var path:String=PATHS.get(key,PATHS["Ações"])
+        img.load_svg_from_string('<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path d="%s" fill="none" stroke="#f5d6e7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'%path,2.)
+        cache[key]=ImageTexture.create_from_image(img)
+    return cache[key]

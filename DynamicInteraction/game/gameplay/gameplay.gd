@@ -27,7 +27,7 @@ var base_paused:=false
 func _ready()->void:
     super()
     if not ready_to_pose:return
-    get_window().title="ROSE · Adaptive Actions & Cloth Integration"
+    get_window().title="ROSE · Player Experience"
     for key in draw:draw[key]=false
     draw_reference=false
     display_forces=false
@@ -38,27 +38,32 @@ func _ready()->void:
     cloth.configure(self,interaction_mode.picker)
     interaction_mode.cloth=cloth
     customizations.load_all()
-    interface.refresh_customizations()
-    framing.apply(camera)
     if preferences.load("user://gameplay_ui.cfg")==OK:
         cloth.set_outfit(str(preferences.get_value("cloth","outfit",cloth.default_outfit)))
         cloth.set_accessory_enabled(bool(preferences.get_value("cloth","accessory",true)))
-        interface.set_minimal(bool(preferences.get_value("ui","minimal",false)))
-        var angles:Vector2=preferences.get_value("camera","angles",Vector2(26,12))
-        framing.yaw=clampf(angles.x,-180.,180.)
-        framing.pitch=clampf(angles.y,-65.,65.)
-        framing.zoom=clampf(float(preferences.get_value("camera","zoom",2.62)),1.,5.)
-        interaction_mode.mode=clampi(int(preferences.get_value("ui","mode",0)),0,2)
-        interface.mode_menu.select(interaction_mode.mode)
-        framing.apply(camera)
-    interface.build_cloth_controls()
     get_window().size_changed.connect(resize_game)
     resize_game()
+    interface.refresh_actions()
+
+func mobile_layout()->bool:
+    var viewport_size:=get_window().size
+    return interface.mobile_override or OS.get_name()=="Android" or viewport_size.y>viewport_size.x or viewport_size.y<570
 
 func resize_game()->void:
     var window:=get_window()
-    window.content_scale_size=Vector2i(600,950) if window.size.y>window.size.x else Vector2i(1000,600)
+    var physical:=Vector2(window.size)
+    if physical.x<=0 or physical.y<=0:return
+    var factor:=1.
+    if mobile_layout():factor=minf(physical.x,physical.y)/400.
+    else:factor=clampf(physical.y/740.,.85,1.65)
+    var logical:=Vector2i((physical/factor).round())
+    if window.content_scale_size!=logical:window.content_scale_size=logical
     interface.call_deferred("layout")
+
+func recenter()->void:
+    framing.reset()
+    update_camera()
+    save_preferences()
 
 func create_panel()->VBoxContainer:
     return interface.create(self)
@@ -199,21 +204,12 @@ func action_state()->Dictionary:
 func select_reference_mode(value:int)->void:
     super(value)
     observation_time=0.
-    move_menu.hide()
     if value==ReferenceMode.CUSTOM:composer.select_base(5)
     elif value==ReferenceMode.AUTOMATIC and composer.base==5:composer.base=1 if automatic_movement==6 else (4 if automatic_movement==1 else 0)
-    if interface.base_menu!=null:
-        interface.base_menu.select(composer.base)
-        interface.refresh_actions()
-
-func save_pose(title:String)->Error:
-    var result:=super(title)
-    if result==OK:interface.refresh_customizations()
-    return result
+    interface.refresh_actions()
 
 func restore_original()->void:
     select_base(0)
-    pose_editor.hide()
 
 func save_preferences()->void:
     preferences.set_value("cloth","outfit",cloth.outfit_id)
@@ -239,20 +235,9 @@ func _physics_process(dt:float)->void:
     if not ready_to_pose:return
     stimulus.step(core,dt)
     cloth.step(dt)
-    ui_elapsed+=dt
-    if ui_elapsed<.10:return
-    ui_elapsed=0.
-    var active_names:=composer.active_text()
-    interface.cloth_readout.visible=performance_visible
-    if performance_visible:interface.cloth_readout.text="Tecidos · física %.2f ms · malha %.2f ms"%[cloth.physics_us*.001,cloth.render_us*.001]
-    var status_text:=cloth.feedback if not cloth.feedback.is_empty() else active_names
-    if mode==ReferenceMode.FREE and not active_names.is_empty():status_text="Livre · ações em espera"
-    interface.status.text=Library.BASES[composer.base]+" · "+Muscle.STATES[core.state]+"\n"+status_text
-    interface.active_list.text="Ativas: "+active_names if not active_names.is_empty() else "Nenhuma ação complementar ativa"
-    readout.visible=performance_visible
-    if interface.action_widgets.enabled.button_pressed!=composer.actions[interface.chosen_action].enabled:interface.refresh_actions()
-    interface.refresh_action_reason()
-    if interface.camera_box.is_visible_in_tree():interface.sync_camera()
+
+func _process(dt:float)->void:
+    if ready_to_pose:interface.update(dt)
 
 func set_interaction(index:int)->void:
     cancel_gestures()

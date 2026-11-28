@@ -99,8 +99,8 @@ func _ready()->void:
     create_seat()
     pose_reference.configure(solver,muscles,balance.length_scale)
     pose_library_error=pose_library.load_all()
-    pose_editor.update_saved()
-    if pose_library_error!=OK:pose_editor.message.text="Arquivo de poses indisponível · "+error_string(pose_library_error)
+    if pose_editor!=null:pose_editor.update_saved()
+    if pose_library_error!=OK and pose_editor!=null:pose_editor.message.text="Arquivo de poses indisponível · "+error_string(pose_library_error)
 
 func configure_space()->void:
     if ProjectSettings.get_setting("physics/3d/physics_engine","DEFAULT")=="Jolt Physics":return
@@ -136,7 +136,7 @@ func set_seat_visible(value:bool)->void:
 func select_move(value:int)->void:
     automatic_movement=value
     movement=value
-    move_menu.select(value)
+    if move_menu!=null:move_menu.select(value)
     elapsed=0.
     fall_started=false
     set_seat_visible(value==6)
@@ -144,7 +144,7 @@ func select_move(value:int)->void:
 
 func select_state(value:int)->void:
     core.select_state(value)
-    state_menu.select(value)
+    if state_menu!=null:state_menu.select(value)
 
 func adjust_reference(dt:float)->void:
     # A referência de pé compensa parte da deflexão estática da mola das solas.
@@ -198,7 +198,7 @@ func add_controls(content:VBoxContainer)->void:
     pose_editor=PoseEditor.new()
     content.add_child(pose_editor)
     pose_editor.build(self)
-    pose_editor.hide()
+    if pose_editor!=null:pose_editor.hide()
     var advanced:=VBoxContainer.new()
     button(content,"Músculos e diagnóstico",func():advanced.visible=not advanced.visible)
     content.add_child(advanced)
@@ -258,9 +258,9 @@ func edit_value(value:float,index:int)->void:
     values[editor_group]=value
     muscles.set(key,values)
     custom=muscles.duplicate(true)
-    preset_menu.select(3)
+    if preset_menu!=null:preset_menu.select(3)
     if index==4:refresh_limits()
-    pose_editor.refresh()
+    if pose_editor!=null:pose_editor.refresh()
     sync_controls()
 
 func refresh_limits()->void:
@@ -274,7 +274,7 @@ func apply_preset(index:int)->void:
     core.settings=muscles
     pose_reference.muscles=muscles
     refresh_limits()
-    pose_editor.refresh()
+    if pose_editor!=null:pose_editor.refresh()
     sync_controls()
 
 func save_custom(path:String=CUSTOM_PATH)->void:
@@ -466,15 +466,15 @@ func select_reference_mode(value:int)->void:
     elif value==ReferenceMode.CUSTOM and pose_draft.is_empty():
         pose_draft=pose_reference.capture(reference_world_bone,seat.visible)
     mode=value
-    reference_menu.select(mode)
-    move_menu.visible=mode==ReferenceMode.AUTOMATIC
+    if reference_menu!=null:reference_menu.select(mode)
+    if move_menu!=null:move_menu.visible=mode==ReferenceMode.AUTOMATIC
     if mode==ReferenceMode.AUTOMATIC:
         balance.contacts.clear()
         balance.velocity=0.
         balance.height=$Model.position.y
         select_move(automatic_movement)
     elif mode==ReferenceMode.CUSTOM:set_seat_visible(pose_draft.seat)
-    pose_editor.refresh()
+    if pose_editor!=null:pose_editor.refresh()
 
 func capture_custom_pose(from_body:bool)->void:
     if not ready_to_pose:return
@@ -484,7 +484,7 @@ func capture_custom_pose(from_body:bool)->void:
     select_reference_mode(ReferenceMode.CUSTOM)
     start_pose_transition()
     set_seat_visible(pose_draft.seat)
-    pose_editor.refresh()
+    if pose_editor!=null:pose_editor.refresh()
 
 func edit_joint(role:String,axis:int,value:float)->void:
     if not ready_to_pose:return
@@ -512,7 +512,7 @@ func edit_seat(value:bool)->void:
 func edit_pose()->void:
     pose_title="Postura editada"
     start_pose_transition()
-    pose_editor.refresh()
+    if pose_editor!=null:pose_editor.refresh()
 
 func save_pose(title:String)->Error:
     if pose_library_error!=OK:return pose_library_error
@@ -527,12 +527,12 @@ func load_pose(title:String)->bool:
     select_reference_mode(ReferenceMode.CUSTOM)
     start_pose_transition()
     set_seat_visible(pose_draft.seat)
-    pose_editor.refresh()
+    if pose_editor!=null:pose_editor.refresh()
     return true
 
 func restore_original()->void:
     select_reference_mode(ReferenceMode.AUTOMATIC)
-    pose_editor.hide()
+    if pose_editor!=null:pose_editor.hide()
 
 func recover_standing()->void:
     restore_original()
