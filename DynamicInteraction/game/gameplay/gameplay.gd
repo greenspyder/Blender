@@ -41,6 +41,7 @@ func _ready()->void:
     if preferences.load("user://gameplay_ui.cfg")==OK:
         cloth.set_outfit(str(preferences.get_value("cloth","outfit",cloth.default_outfit)))
         cloth.set_accessory_enabled(bool(preferences.get_value("cloth","accessory",true)))
+    interface.bind_game()
     get_window().size_changed.connect(resize_game)
     resize_game()
     interface.refresh_actions()
@@ -222,6 +223,8 @@ func save_preferences()->void:
 func _exit_tree()->void:
     save_preferences()
     # RefCounted UI closures do not retain the complete scene after switching.
+    interface.actions.ui=null
+    interface.wardrobe.ui=null
     interface.game=null
     super()
 

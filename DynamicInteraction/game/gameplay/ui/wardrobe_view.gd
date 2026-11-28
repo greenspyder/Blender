@@ -1,0 +1,40 @@
+extends RefCounted
+var ui
+var game
+var mode:Button
+var accessory:Button
+var options:Dictionary={}
+func build(owner,parent:Control)->void:
+    ui=owner
+    game=ui.game
+    var state:Dictionary=game.cloth.wardrobe_state()
+    ui.label(parent,"Figurino",16)
+    for id in state.outfits:
+        var b:Button=ui.button(parent,state.outfits[id].label,"Vestuário",func():
+            if game.cloth.set_outfit(id):game.save_preferences()
+            refresh())
+        b.toggle_mode=true
+        b.alignment=HORIZONTAL_ALIGNMENT_LEFT
+        options[id]=b
+    mode=ui.button(parent,"Ajustar tecido por toque","Personalizada",func():
+        game.set_interaction(0 if game.interaction_mode.mode==1 else 1)
+        refresh()
+        if game.interaction_mode.mode==1:ui.open_tab(""))
+    mode.toggle_mode=true
+    ui.button(parent,"Alisar ajustes","",game.interaction_mode.reset)
+    accessory=ui.button(parent,"Pano independente","",func():
+        game.cloth.set_accessory_enabled(not game.cloth.accessory_enabled)
+        game.save_preferences()
+        refresh())
+    accessory.toggle_mode=true
+    ui.button(parent,"Restaurar figurino","",func():
+        game.cloth.set_outfit(game.cloth.default_outfit)
+        game.interaction_mode.reset()
+        game.save_preferences()
+        refresh())
+    refresh()
+func refresh()->void:
+    var state:Dictionary=game.cloth.wardrobe_state()
+    for id in options:options[id].set_pressed_no_signal(id==state.active)
+    mode.set_pressed_no_signal(game.interaction_mode.mode==1)
+    accessory.set_pressed_no_signal(state.accessory)

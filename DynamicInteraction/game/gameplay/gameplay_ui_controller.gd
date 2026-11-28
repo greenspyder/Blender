@@ -22,6 +22,8 @@ var compact:=false
 var mobile_override:=false
 var transition:Tween
 var clock:=0.
+var actions=preload("res://gameplay/ui/actions_view.gd").new()
+var wardrobe=preload("res://gameplay/ui/wardrobe_view.gd").new()
 var last_state:Dictionary={}
 
 func label(parent:Control,caption:String,points:=14)->Label:
@@ -42,6 +44,28 @@ func button(parent:Control,caption:String,icon_key:String,action:Callable)->Butt
     node.pressed.connect(action)
     parent.add_child(node)
     return node
+
+func slider(parent:Control,title:String,lo:float,hi:float,step_:float,changed:Callable)->Dictionary:
+    var box:=VBoxContainer.new()
+    parent.add_child(box)
+    var line:=HBoxContainer.new()
+    box.add_child(line)
+    var caption:=label(line,title,13)
+    caption.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+    var value:=label(line,"",13)
+    var range_:=HSlider.new()
+    range_.custom_minimum_size.y=44
+    range_.min_value=lo
+    range_.max_value=hi
+    range_.step=step_
+    range_.value_changed.connect(func(v):value.text=str(snappedf(v,.01));changed.call(v))
+    box.add_child(range_)
+    return {"row":box,"slider":range_,"value":value}
+
+func bind_game()->void:
+    actions.build(self,sections["Ações"])
+    wardrobe.build(self,sections["Vestuário"])
+    refresh_actions()
 
 func create(owner)->VBoxContainer:
     game=owner
@@ -187,10 +211,18 @@ func layout()->void:
 func refresh_actions()->void:
     if not game.ready_to_pose:return
     last_state=game.action_state()
-    status.text=game.Library.BASES[last_state.base]
+    var active:=0
+    for item in last_state.actions.values():
+        if item.enabled:active+=1
+    var caption:String=game.Library.BASES[last_state.base]
+    if active>0:caption+=" · %d %s"%[active,"ação" if active==1 else "ações"]
+    if game.interaction_mode.mode==1:caption+=" · Tecido"
+    status.text=caption
+    if current=="Ações" and not actions.cards.is_empty():actions.refresh(last_state)
+    if current=="Vestuário" and wardrobe.mode!=null:wardrobe.refresh()
 
 func update(dt:float)->void:
     clock+=dt
     if clock<.20 or minimal:return
     clock=0.
-    if current=="Ações":refresh_actions()
+    if current=="Ações" or " · " in status.text:refresh_actions()
