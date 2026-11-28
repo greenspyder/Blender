@@ -255,80 +255,118 @@ func _physics_process(dt:float)->void:
     if interface.camera_box.is_visible_in_tree():interface.sync_camera()
 
 func set_interaction(index:int)->void:
+    cancel_gestures()
+    interaction_mode.mode=1 if index==1 else 0
+    save_preferences()
+
+func cancel_gestures()->void:
     end_drag()
     interaction_mode.release(false)
     gesture_id=-2
     camera_gestures.clear()
-    interaction_mode.mode=index
-    save_preferences()
 
 func _unhandled_input(event:InputEvent)->void:
-    if not ready_to_pose:return
-    if interaction_mode.mode==0:
-        super(event)
-        return
-    if event is InputEventScreenTouch and event.pressed:
+    if not ready_to_pose or event.device==InputEvent.DEVICE_ID_EMULATION:return
+    if event is InputEventScreenTouch and event.pressed and not event.canceled:
         start_gesture(event.index,event.position)
-    elif event is InputEventMouseButton and event.device!=InputEvent.DEVICE_ID_EMULATION:
-        if event.button_index==MOUSE_BUTTON_LEFT and event.pressed:start_gesture(-1,event.position)
-        if interaction_mode.mode==2 and event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
-            framing.zoom=clampf(framing.zoom*(.90 if event.button_index==MOUSE_BUTTON_WHEEL_UP else 1.1),1.,5.)
-            framing.apply(camera)
+    elif event is InputEventMouseButton and event.pressed:
+        match event.button_index:
+            MOUSE_BUTTON_LEFT:start_gesture(-1,event.position)
+            MOUSE_BUTTON_RIGHT:start_gesture(-4,event.position,true)
+            MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN:
+                zoom_view(.90 if event.button_index==MOUSE_BUTTON_WHEEL_UP else 1./.90)
+                save_preferences()
+                get_viewport().set_input_as_handled()
 
-func start_gesture(id:int,pixel:Vector2)->void:
-    if interaction_mode.mode==2:
-        if camera_gestures.size()<2:camera_gestures[id]=pixel
-    elif gesture_id==-2 and interaction_mode.begin(camera,pixel):
-        gesture_id=id
-        gesture_previous=pixel
+func zoom_view(factor:float)->void:
+    framing.zoom=clampf(framing.zoom*factor,1.,5.)
+    framing.apply(camera)
+
+func start_gesture(id:int,pixel:Vector2,force_camera:=false)->void:
+    if drag_id!=-2 or gesture_id!=-2 or camera_gestures.has(id):return
+    if camera_gestures.is_empty() and not force_camera:
+        if interaction_mode.mode==1 and interaction_mode.begin(camera,pixel):
+            gesture_id=id
+        else:
+            var hit:=interaction_mode.picker.cast(camera,pixel,0.)
+            if not hit.is_empty():
+                if interaction_mode.mode==1:return
+                begin_drag(pixel,id)
+                pick_drag()
+                if drag_id==-2:
+                    # Um acessório ou cabelo pode se estender além da cápsula do osso.
+                    var closest:=INF
+                    for role in core.bodies:
+                        var distance:float=core.bodies[role].global_position.distance_squared_to(hit.p)
+                        if distance<closest:
+                            closest=distance
+                            drag_role=role
+                    drag_id=id
+                    drag_local=core.bodies[drag_role].to_local(hit.p)
+                    drag_goal=hit.p
+                    drag_plane=Plane(camera.global_basis.z.normalized(),drag_goal)
+    if drag_id==-2 and gesture_id==-2:
+        if camera_gestures.size()>=2:return
+        if not camera_gestures.is_empty() and (id<0 or camera_gestures.keys()[0]<0):return
+        camera_gestures[id]=pixel
+    get_viewport().set_input_as_handled()
 
 func _input(event:InputEvent)->void:
-    if interaction_mode.mode==0:
-        super(event)
-        return
-    var id:=-3
-    var position_:Vector2
-    var release:=false
+    if event.device==InputEvent.DEVICE_ID_EMULATION:return
+    var id:int
+    var pixel:Vector2
+    var ended:=false
+    var commit:=true
     if event is InputEventScreenTouch:
+        if event.pressed and not event.canceled:return
         id=event.index
-        position_=event.position
-        release=not event.pressed
+        pixel=event.position
+        ended=true
+        commit=not event.canceled
     elif event is InputEventScreenDrag:
         id=event.index
-        position_=event.position
-    elif event is InputEventMouseMotion and event.device!=InputEvent.DEVICE_ID_EMULATION:
-        id=-1
-        position_=event.position
-    elif event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and event.device!=InputEvent.DEVICE_ID_EMULATION:
-        id=-1
-        position_=event.position
-        release=not event.pressed
+        pixel=event.position
+    elif event is InputEventMouseButton:
+        if event.pressed or event.button_index not in [MOUSE_BUTTON_LEFT,MOUSE_BUTTON_RIGHT]:return
+        id=-4 if event.button_index==MOUSE_BUTTON_RIGHT else -1
+        pixel=event.position
+        ended=true
+    elif event is InputEventMouseMotion:
+        id=-4 if camera_gestures.has(-4) else -1
+        pixel=event.position
     else:return
-    if camera_gestures.has(id):
-        if release:camera_gestures.erase(id)
+    if id==drag_id:
+        if ended:release_drag(commit)
+        else:
+            super(event)
+            return
+    elif id==gesture_id:
+        if ended:
+            interaction_mode.release(commit)
+            gesture_id=-2
+        else:interaction_mode.drag(pixel)
+    elif camera_gestures.has(id):
+        if ended:
+            camera_gestures.erase(id)
+            if camera_gestures.is_empty():save_preferences()
         else:
             var previous:Vector2=camera_gestures[id]
-            if camera_gestures.size()==1:framing.orbit(position_-previous)
+            if camera_gestures.size()==1:
+                framing.orbit(pixel-previous)
+                framing.apply(camera)
             else:
-                var other_id= camera_gestures.keys().filter(func(key):return key!=id)[0]
-                var other:Vector2=camera_gestures[other_id]
-                framing.zoom=clampf(framing.zoom*maxf(10.,previous.distance_to(other))/maxf(10.,position_.distance_to(other)),1.,5.)
-            camera_gestures[id]=position_
-            framing.apply(camera)
-        get_viewport().set_input_as_handled()
-    elif id==gesture_id:
-        if release:
-            interaction_mode.release(not (event is InputEventScreenTouch and event.canceled))
-            gesture_id=-2
-        else:interaction_mode.drag(position_)
-        get_viewport().set_input_as_handled()
+                for other in camera_gestures:
+                    if other==id:continue
+                    var anchor:Vector2=camera_gestures[other]
+                    zoom_view(maxf(10.,previous.distance_to(anchor))/maxf(10.,pixel.distance_to(anchor)))
+            camera_gestures[id]=pixel
+    else:return
+    get_viewport().set_input_as_handled()
 
 func _notification(what:int)->void:
     super(what)
-    if what==NOTIFICATION_APPLICATION_FOCUS_OUT:
-        camera_gestures.clear()
-        interaction_mode.release(false)
-        gesture_id=-2
+    if what in [NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_WM_WINDOW_FOCUS_OUT]:
+        cancel_gestures()
 
 func reference_time_delta(dt:float)->float:
     return 0. if base_paused else dt*base_speed
