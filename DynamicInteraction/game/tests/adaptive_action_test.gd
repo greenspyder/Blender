@@ -70,6 +70,19 @@ func run()->void:
     var actual:Dictionary=game.pose_reference.snapshot()
     check(Vector3(expected.pelvis).distance_to(actual.pelvis)<.002,"raiz da referência restaurada")
     for key in actual.rotations:check(Quaternion(expected.rotations[key]).angle_to(actual.rotations[key])<.004,"restauração "+str(key))
+    var composed:=0
+    for next_base in [3,4]:
+        game.select_base(next_base)
+        await ticks(280)
+        var accepted:Dictionary=game.request_action("squat",true,{"repeat":true,"intensity":.65})
+        check(accepted.accepted,"ação adaptada à base " + str(next_base) + " " + str(accepted.reason))
+        for i in 200:
+            await physics_frame
+            if game.composer.actions.squat.weight>.8 and game.composer.squat_travel.length()>.012:composed+=1
+        check(game.core.max_gap<.03,"juntas na base adicional "+str(next_base))
+    print("Inclinação e caminhada · contribuição com apoio em ",composed,"/400 passos")
+    check(composed>220,"composição física nas duas bases adicionais")
+    game.request_action("squat",false)
     game.select_state(3)
     await ticks(100)
     var result:Dictionary=game.request_action("squat",true)

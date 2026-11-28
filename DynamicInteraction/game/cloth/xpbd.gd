@@ -163,7 +163,7 @@ func step(h:float,colliders:Array=[])->void:
             position[a]-=correction*inverse_mass[a];position[b]+=correction*inverse_mass[b]
             if not e[3]:
                 delta=position[b]-position[a];length_=delta.length()
-                var maximum:=rest_length*(1.+edge_strain[j])
+                var maximum:=rest_length*(1.+(material.strain_limit if particle_materials.is_empty() else edge_strain[j]))
                 if length_>maximum:
                     correction=delta/length_*(length_-maximum)/w
                     position[a]+=correction*inverse_mass[a];position[b]-=correction*inverse_mass[b]
@@ -187,7 +187,8 @@ func step(h:float,colliders:Array=[])->void:
             if normal.length_squared()>1e-12:
                 normal=normal.normalized()
                 var tangent:=v.slide(normal)
-                v=v-tangent*particle_friction[i]-normal*minf(v.dot(normal),0.)
+                var friction:float=material.friction if particle_materials.is_empty() else particle_friction[i]
+                v=v-tangent*friction-normal*minf(v.dot(normal),0.)
         velocity[i]=v if not pins.has(i) else Vector3.ZERO
         peak_speed=maxf(peak_speed,velocity[i].length())
     quiet_steps=quiet_steps+1 if peak_speed<.012 and hold.is_empty() else 0

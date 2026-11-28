@@ -4,11 +4,13 @@ var cloth
 var mode:=0
 var picker:=Picker.new()
 var materials:Dictionary={}
-func configure(model:Node,core,profile:Resource)->void:
+func configure(model:Node,core)->void:
     picker.configure(model,core.skin,[])
-    var names:Array=profile.mesh_roles.upper_clothes+profile.mesh_roles.lower_clothes
+func sync_garments(visible_pieces:Dictionary)->void:
+    materials.clear()
     for surface in picker.surfaces:
-        if str(surface.node.name) in names:materials[surface.node]=surface.node.get_active_material(surface.surface_index)
+        if visible_pieces.has(str(surface.node.name)):
+            materials[surface.node]=surface.node.get_active_material(surface.surface_index)
 func begin(camera:Camera3D,pixel:Vector2)->bool:
     var query:=picker.prepare_query()
     var hit:=picker.cast(camera,pixel,0.,query)

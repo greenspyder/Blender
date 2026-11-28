@@ -97,6 +97,7 @@ func set_outfit(id:String,rebuild:=false)->bool:
             var previous:Array=fit_state[key]
             region.rest_offset=previous[0];region.offset=previous[0];region.adjusted=previous[1];region.bias=previous[2]
     worn.restore_motion(velocities)
+    game.interaction_mode.sync_garments(pieces)
     outfit_id=id
     return true
 
@@ -105,7 +106,13 @@ func wardrobe_state()->Dictionary:
     for id in outfits:
         var pieces:Array=[]
         for p in outfits[id].pieces:
-            pieces.append({"id":p.id,"meshes":p.meshes.duplicate(),"support_band":p.support_band,"cell_width":p.cell_width[quality],"travel":p.travel,"colliders":p.collider_roles.duplicate()})
+            var authored:Dictionary={}
+            if p.fabric!=null:
+                for field in Profile.FIELDS:authored[field]=p.fabric.get(field)
+            pieces.append({"id":p.id,"meshes":p.meshes.duplicate(),"support_band":p.support_band,
+                "cell_width":p.cell_width[quality],"quality_cell_widths":p.cell_width,"travel":p.travel,
+                "support_travel":p.support_travel,"loose_spring":p.loose_spring,"authored_rest":p.authored_rest,
+                "fabric":authored,"colliders":p.collider_roles.duplicate()})
         result[id]={"label":outfits[id].label,"pieces":pieces}
     var properties:Dictionary={}
     for field in Profile.FIELDS:properties[field]=material.get(field)

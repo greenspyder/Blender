@@ -32,7 +32,10 @@ func run()->void:
     await ticks(310)
     await photo("roupa_caminhada")
     if game.cloth.has_method("set_outfit"):
-        game.cloth.set_outfit("passeio")
+        if not game.cloth.set_outfit("passeio"):
+            push_error("Falha ao vestir o conjunto Passeio")
+            quit(1)
+            return
         await ticks(180)
         await photo("figurino_passeio")
     game.free()

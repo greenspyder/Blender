@@ -10,7 +10,7 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "validation_foundation"
+OUTPUT = ROOT / os.environ.get("ROSE_AUDIT_OUTPUT", "validation_foundation")
 OUTPUT.mkdir(exist_ok=True)
 paths = sorted(p for p in ROOT.rglob("*") if p.is_file() and ".godot" not in p.parts)
 paths = [p for p in paths if not p.relative_to(ROOT).parts[0].startswith("validation")]

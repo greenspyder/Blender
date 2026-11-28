@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-LOGS = ROOT / 'validation_foundation'
+LOGS = ROOT / 'validation_adaptive'
 LOGS.mkdir(exist_ok=True)
 
 def run(args, env):
@@ -33,7 +33,9 @@ with tempfile.TemporaryDirectory(prefix='rose-validation-') as data_dir:
     (LOGS / 'syntax.json').write_text(json.dumps(syntax, indent=2))
     results = []
     for path in sorted((ROOT / 'tests').glob('*.gd')):
-        ok, log = run(['--fixed-fps', '60', '--script', str(path)], env)
+        # A cena salva preferências ao sair. Cada cenário começa com um jogador novo.
+        test_env = dict(env, XDG_DATA_HOME=str(Path(data_dir) / path.stem))
+        ok, log = run(['--fixed-fps', '60', '--script', str(path)], test_env)
         (LOGS / (path.stem + '.log')).write_text(log)
         results.append({'test':path.stem, 'passed':ok})
         print(path.stem, 'PASS' if ok else 'FAIL', flush=True)

@@ -33,7 +33,7 @@ func _ready()->void:
     display_forces=false
     display_torque=false
     visualization.build(core)
-    interaction_mode.configure(core.skin.get_parent(),core,profile)
+    interaction_mode.configure(core.skin.get_parent(),core)
     add_child(cloth)
     cloth.configure(self,interaction_mode.picker)
     interaction_mode.cloth=cloth

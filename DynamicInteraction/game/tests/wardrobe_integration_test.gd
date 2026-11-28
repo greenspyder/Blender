@@ -40,10 +40,22 @@ func run()->void:
     var economical:int=cloth.worn.grid_count
     check(not cloth.set_outfit("inexistente") and cloth.outfit_id==original,"troca inválida atômica")
     check(cloth.set_outfit("passeio"),"troca de conjunto")
+    var description:Dictionary=cloth.wardrobe_state()
+    check(description.active=="passeio" and description.outfits.passeio.pieces[0].fabric.has("bend"),"perfil de peça consultável")
     var changed:Dictionary={}
     for record in cloth.worn.records:
         var slot:=str(record.surface.node.name)+str(record.surface.surface_index)
         if record.arrays[Mesh.ARRAY_VERTEX]!=reference[slot]:changed[record.piece.id]=true
+        var authored:ArrayMesh=cloth.sources[str(record.surface.node.name)]
+        var index:int=record.surface.surface_index
+        var original_arrays:=authored.surface_get_arrays(index)
+        var drawn:Array=record.surface.node.mesh.surface_get_arrays(index)
+        for channel in [Mesh.ARRAY_TEX_UV,Mesh.ARRAY_TEX_UV2,Mesh.ARRAY_INDEX,Mesh.ARRAY_BONES,Mesh.ARRAY_WEIGHTS]:
+            check(original_arrays[channel]==drawn[channel],"integridade do canal %d · %s"%[channel,slot])
+        var mat=record.surface.node.mesh.surface_get_material(index)
+        var source_mat=authored.surface_get_material(index)
+        if mat is BaseMaterial3D and source_mat is BaseMaterial3D:
+            check(mat.albedo_texture==source_mat.albedo_texture,"textura de autoria "+slot)
     check(changed.size()==2,"duas peças mudaram de corte")
     cloth.set_quality(2)
     check(cloth.worn.grid_count>economical,"densidade dos níveis de qualidade")
