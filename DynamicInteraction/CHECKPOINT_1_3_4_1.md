@@ -5,3 +5,5 @@ Base 567f1e2. O controlador 1.3.4 sempre reinsere as peças do conjunto antes de
 O figurino agora trata peças externas e íntimas individualmente. O teste de entrada vertical retirou blusa e short da Rosé e blusa e calça da BUBUROSTO, preservou as peças íntimas, cancelou o arraste sem remover e verificou a peça solta na cena. A túnica saiu do catálogo. A suíte completa segue em execução.
 
 A importação da BUBUROSTO aplica material provisório às íris sem textura, remove o cabelo inacabado e ajusta as quatro peças no bind da personagem. O validador profundo aprovou ambos os perfis. Foi incluído um atalho para deixar somente as peças íntimas e feedback da distância de tração no HUD.
+
+Regressão em Linux Godot 4.7.2 com 44 cenários aprovados e 126 scripts verificados. Os seis cenários mais afetados foram executados outra vez após fechar os recortes. Onze capturas de jogo documentam as verificações visuais. As fontes externas dos dois PNGs e a execução em aparelho Android físico continuam pendentes.

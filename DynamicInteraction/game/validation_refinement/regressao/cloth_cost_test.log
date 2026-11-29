@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Qualidade -1 · 0.546 ms/tick host · física tecido 0.000 ms · reconstrução visual 0.000 ms
+Qualidade 0 · 3.662 ms/tick host · física tecido 2.048 ms · reconstrução visual 7.489 ms
+Qualidade 1 · 5.577 ms/tick host · física tecido 3.622 ms · reconstrução visual 7.478 ms
+Qualidade 2 · 9.481 ms/tick host · física tecido 6.585 ms · reconstrução visual 8.247 ms

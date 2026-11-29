@@ -1,6 +1,10 @@
-# ROSE 1.3.4 · Modular Model Integration
+# ROSE 1.3.4.1 · Character & Clothing Refinement
 
-[Projeto Godot completo](ROSE_1_3_4_Modular_Model_Integration.zip) · [Rose_Mobile_Update.zip](Rose_Mobile_Update.zip)
+[Baixar o projeto completo](ROSE_1_3_4_1_Character_Clothing_Refinement.zip) · [Guia e limitações](game/REFINAMENTO_1_3_4_1.md) · [Capturas](game/validation_refinement/capturas/) · [Checkpoint](CHECKPOINT_1_3_4_1.md)
+
+## Histórico · ROSE 1.3.4 · Modular Model Integration
+
+[Projeto Godot completo](ROSE_1_3_4_Modular_Model_Integration.zip)
 
 Extraia um dos dois pacotes e importe o arquivo `project.godot`. Abra **Personagem** para alternar entre Rosé e BUBUROSTO. Os ZIPs contêm o mesmo projeto. A fidelidade da íris e do rosto da BUBUROSTO depende de duas texturas externas ausentes na autoria.
 

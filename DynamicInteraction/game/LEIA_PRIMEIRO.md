@@ -1,4 +1,8 @@
-# ROSE 1.3.4 · Modular Model Integration
+# ROSE 1.3.4.1 · Personagens e vestuário
+
+Extraia e importe `project.godot`. Abra **Vestuário** para escolher as peças, usar **Só roupa íntima** ou ativar a remoção por arraste. [Guia da versão e testes](REFINAMENTO_1_3_4_1.md)
+
+## Histórico da integração modular 1.3.4
 
 Abra `project.godot`, execute o projeto e selecione Rosé ou BUBUROSTO em **Personagem**. Em **Vestuário**, a calcinha e o sutiã têm controles individuais.
 
