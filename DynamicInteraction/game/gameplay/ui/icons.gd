@@ -13,6 +13,7 @@ const PATHS={
     "Inclinação":"M17 3v2m-2 3-6 5-2 7m2-7 5 7m-2-10 6 1",
     "Caminhada":"M14 3v2m-1 3-3 6-5 6m5-6 5 2 2 5m-5-12 5 3 3-1",
     "Personalizada":"M5 20l4-1 12-12-4-4L5 15z",
+    "play":"M7 4l12 8-12 8z",
     "menu":"M4 7h16M4 12h16M4 17h16"
 }
 static var cache:Dictionary={}

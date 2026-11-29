@@ -1,0 +1,21 @@
+{
+  "godot": "4.7.2 Linux x86_64 headless",
+  "base": "64a5fff5f05b65c219a83f17ffa68eee3480cb7f",
+  "cenario": "Cena principal, painéis recolhidos, dados limpos, 240 ticks de aquecimento e 720 de medição, 3 pares alternados",
+  "host_ms_por_tick": {
+    "anterior": [
+      3.758,
+      3.748,
+      3.663
+    ],
+    "atual": [
+      3.644,
+      3.679,
+      3.716
+    ]
+  },
+  "medianas": {
+    "anterior": 3.748,
+    "atual": 3.679
+  }
+}

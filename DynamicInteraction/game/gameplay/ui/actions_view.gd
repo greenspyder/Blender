@@ -15,7 +15,7 @@ var state:Dictionary={}
 func build(owner,parent:Control)->void:
     ui=owner
     game=owner.game
-    pose_button=ui.button(parent,"Postura","Em pé",func():pose_grid.visible=not pose_grid.visible)
+    pose_button=ui.button(parent,"Postura","Em pé",func():pose_grid.visible=not pose_grid.visible;ui.call_deferred("layout"))
     pose_button.alignment=HORIZONTAL_ALIGNMENT_LEFT
     parent.add_child(pose_grid)
     pose_grid.columns=2
@@ -45,6 +45,7 @@ func build(owner,parent:Control)->void:
 func choose_pose(index:int)->void:
     game.select_base(index)
     pose_grid.hide()
+    ui.call_deferred("layout")
     sync_pose()
 
 func sync_pose()->void:
@@ -68,12 +69,15 @@ func make_card(parent:Control,key:String,entry:Dictionary)->void:
     var row:=HBoxContainer.new()
     parent.add_child(row)
     var toggle:Button=ui.button(row,entry.name,"",func():command(key,not state.actions[key].enabled))
+    toggle.add_theme_constant_override("icon_max_width",18)
     toggle.alignment=HORIZONTAL_ALIGNMENT_LEFT
     toggle.size_flags_horizontal=Control.SIZE_EXPAND_FILL
     toggle.toggle_mode=true
     var more:Button=ui.button(row,"","more",func():
         expanded="" if expanded==key else key
+        ui.call_deferred("layout")
         refresh(game.action_state()))
+    more.theme_type_variation="ToolIcon"
     more.accessibility_name="Parâmetros · "+entry.name
     more.custom_minimum_size.x=44
     var reason:Label=ui.label(parent,"",13)
@@ -108,7 +112,7 @@ func refresh(snapshot:Dictionary)->void:
         var item:Dictionary=state.actions[key]
         var card:Dictionary=cards[key]
         card.toggle.set_pressed_no_signal(item.enabled)
-        card.toggle.icon=ui.Icons.get_icon("on") if item.enabled else null
+        card.toggle.icon=ui.Icons.get_icon("on") if item.enabled else ui.Icons.get_icon("play")
         card.toggle.disabled=not item.available and not item.enabled
         card.toggle.tooltip_text=item.reason
         card.details.visible=key==expanded

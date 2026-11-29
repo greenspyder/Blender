@@ -42,7 +42,7 @@ func run()->void:
     check(g.ready_to_pose and g.core.bodies.size()==16,"jogo inicia com corpo articulado")
     check(not g.interface.panel.visible and not g.draw_reference and not g.draw.bone,"diagnóstico desativado e menu recolhido")
     check(g.interaction_mode.materials.size()>=2,"roupas do CharacterProfile reconhecidas")
-    check(not g.interface.sections["Preferências"].visible,"desenvolvimento fechado")
+    check(not g.interface.sections.has("Desenvolvimento"),"desenvolvimento fechado")
     var rate:=Engine.physics_ticks_per_second
     var physics_id:int=g.core.get_instance_id()
     var chest_before:Vector3=g.core.bodies.chest.global_position
@@ -74,7 +74,7 @@ func run()->void:
     check(g.core.get_instance_id()==physics_id and g.composer.actions.flex.enabled,"vestuário mantém corpo e ações")
     g.set_interaction(2)
     var before:Transform3D=g.camera.global_transform
-    g.start_gesture(8,Vector2(400,300))
+    g.start_gesture(8,Vector2(780,90))
     var motion:=InputEventScreenDrag.new()
     motion.index=8
     motion.position=Vector2(450,320)
@@ -98,7 +98,7 @@ func run()->void:
     var poses:Dictionary=g.pose_library.entries.duplicate(true)
     poses["Cópia"]=poses["Sentada personalizada"].duplicate(true)
     check(g.pose_library.replace_entries(poses)==OK,"duplicar postura")
-    check(g.interface.pose_management.item_count==2,"menu atualizado após salvar")
+    check(g.pose_library.entries.has("Sentada personalizada") and g.pose_library.entries.has("Cópia"),"biblioteca técnica conserva as duas poses")
     g.edit_joint("head",1,170.)
     var composed:Dictionary=g.compose_custom_reference(g.pose_draft)
     check(composed.angles.head==g.pose_reference.clamp_angles("head",composed.angles.head),"composição respeita anatomia")
@@ -125,20 +125,25 @@ func run()->void:
         print("Base %d · COM %.3f · RMS %.4f · folga %.4f"%[base,g.core.com.y,g.core.rms,g.core.max_gap])
         check(g.core.com.is_finite() and g.core.rms<.09 and g.core.max_gap<.04,"estabilidade base %d"%base)
     # Consulta real da malha skinned para toque no tecido, sem simular resultado visual.
+    g.set_interaction(1)
     var found:=false
-    for surface in g.interaction_mode.picker.surfaces:
+    var picker=g.interaction_mode.picker
+    var query:Array=picker.prepare_query()
+    for surface in picker.surfaces:
         if not g.interaction_mode.materials.has(surface.node):continue
-        var pixel:Vector2=g.camera.unproject_position(surface.node.global_position+Vector3(0,1.1,0))
-        for y in range(220,410,5):
-            for x in range(410,590,5):
-                if g.interaction_mode.begin(g.camera,Vector2(x,y)):
-                    var selected_physical:bool=g.cloth.selected_worn or g.cloth.selected_accessory
-                    g.interaction_mode.drag(Vector2(x,y-100))
-                    check(selected_physical and (not g.cloth.worn.solver.hold.is_empty() or not g.cloth.accessory.solver.hold.is_empty()),"toque aplica vínculo ao tecido físico")
-                    g.interaction_mode.release()
-                    found=true
-                    break
-            if found:break
+        for face in range(0,surface.indices.size(),3):
+            var point:=Vector3.ZERO
+            for j in 3:point+=Vector3(picker.vertex(surface,surface.indices[face+j]))/3.
+            var pixel:Vector2=g.camera.unproject_position(point)
+            var hit:Dictionary=picker.cast(g.camera,pixel,0.,query)
+            if hit.is_empty() or not is_same(hit.surface,surface):continue
+            if not g.interaction_mode.begin(g.camera,pixel):continue
+            var selected_physical:bool=g.cloth.selected_worn or g.cloth.selected_accessory
+            g.interaction_mode.drag(pixel+Vector2.UP*100.)
+            check(selected_physical and (not g.cloth.worn.solver.hold.is_empty() or not g.cloth.accessory.solver.hold.is_empty()),"toque aplica vínculo ao tecido físico")
+            g.interaction_mode.release()
+            found=true
+            break
         if found:break
     check(found,"toque encontra roupa vestida")
     g.interaction_mode.reset()

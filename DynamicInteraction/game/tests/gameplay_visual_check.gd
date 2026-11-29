@@ -13,13 +13,12 @@ func run()->void:
     if DisplayServer.get_name()!="headless":
         await RenderingServer.frame_post_draw
         root.get_texture().get_image().save_png("user://rose-game-landscape.png")
-    game.interface.panel.show()
-    game.interface.sections["Ações"].show()
+    game.interface.open_tab("Ações")
     root.size=Vector2i(600,950)
     for i in 15:await process_frame
     var panel:Rect2=game.interface.panel.get_global_rect()
-    var camera_panel:Rect2=game.interface.camera_panel.get_global_rect()
-    if panel.intersects(camera_panel) or panel.end.y>950:quit(1);return
+    var camera_panel:Rect2=game.interface.center.get_global_rect()
+    if panel.intersects(camera_panel) or panel.end.y>game.interface.hud.size.y:quit(1);return
     if DisplayServer.get_name()!="headless":
         await RenderingServer.frame_post_draw
         root.get_texture().get_image().save_png("user://rose-game-portrait.png")

@@ -92,6 +92,7 @@ func create(owner)->VBoxContainer:
     rail.add_child(nav)
     for title in TABS:
         var item:=button(nav,title,title,open_tab.bind(title))
+        item.theme_type_variation="NavTab"
         item.toggle_mode=true
         item.size_flags_horizontal=Control.SIZE_EXPAND_FILL
         tabs[title]=item
@@ -109,6 +110,7 @@ func create(owner)->VBoxContainer:
     header=label(row,"",20)
     header.size_flags_horizontal=Control.SIZE_EXPAND_FILL
     var close:=button(row,"","close",open_tab.bind(""))
+    close.theme_type_variation="ToolIcon"
     close.accessibility_name="Fechar painel"
     body.add_child(scroll)
     scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
@@ -124,8 +126,10 @@ func create(owner)->VBoxContainer:
     panel.hide()
     return content
 
-func build(_unused:VBoxContainer)->void:
-    pass
+func blocks_input(pixel:Vector2)->bool:
+    for node in [panel,rail,center,restore]:
+        if node.is_visible_in_tree() and node.get_global_rect().has_point(pixel):return true
+    return false
 
 func open_tab(id:String)->void:
     current="" if current==id else id
@@ -142,6 +146,7 @@ func open_tab(id:String)->void:
         transition=hud.create_tween()
         transition.tween_property(panel,"modulate:a",1.,.13)
     refresh_actions()
+    call_deferred("layout")
 
 func set_minimal(value:bool)->void:
     minimal=value
@@ -155,7 +160,7 @@ func set_minimal(value:bool)->void:
     layout()
 
 func layout()->void:
-    if not hud.is_inside_tree():return
+    if not is_instance_valid(hud) or not hud.is_inside_tree():return
     var v:=hud.size
     if v.x<1. or v.y<1.:return
     var portrait:=v.y>v.x
@@ -197,6 +202,11 @@ func layout()->void:
     else:
         var y:=rail.position.y
         bounds=Rect2(rail.position.x+rail.size.x+9.,y,clampf(area.size.x*.265,275.,340.),minf(520.,bottom-y))
+    if panel.visible and sections.has(current):
+        var required:float=sections[current].get_combined_minimum_size().y+panel.get_theme_stylebox("panel").get_minimum_size().y+header.get_parent().size.y+10.
+        var height:=clampf(required,120.,bounds.size.y)
+        if compact and portrait:bounds.position.y+=bounds.size.y-height
+        bounds.size.y=height
     panel.position=bounds.position
     panel.size=bounds.size
     brand.visible=not minimal and not (compact and not portrait and panel.visible)
@@ -205,10 +215,13 @@ func layout()->void:
     game.framing.vertical_share=0.
     game.framing.scale_factor=1.
     if panel.visible and portrait:
-        game.framing.vertical_share=-.20
-        game.framing.scale_factor=1.48
+        game.framing.vertical_share=-.5*(area.end.y-bounds.position.y)/v.y
+        game.framing.scale_factor=1.72
     elif panel.visible:
         game.framing.horizontal_share=-.5*bounds.end.x/v.x
+        if compact:
+            game.framing.vertical_share=-.06
+            game.framing.scale_factor=1.15
     game.update_camera()
 
 func refresh_actions()->void:

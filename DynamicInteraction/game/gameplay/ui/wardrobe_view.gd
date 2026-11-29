@@ -2,6 +2,7 @@ extends RefCounted
 var ui
 var game
 var mode:Button
+var fabric:=OptionButton.new()
 var accessory:Button
 var options:Dictionary={}
 func build(owner,parent:Control)->void:
@@ -16,6 +17,11 @@ func build(owner,parent:Control)->void:
         b.toggle_mode=true
         b.alignment=HORIZONTAL_ALIGNMENT_LEFT
         options[id]=b
+    ui.label(parent,"Tecido",14)
+    parent.add_child(fabric)
+    fabric.custom_minimum_size.y=44
+    for i in 4:fabric.add_item(game.cloth.Profile.NAMES[i],i)
+    fabric.item_selected.connect(func(index):game.select_fabric(fabric.get_item_id(index)))
     mode=ui.button(parent,"Ajustar tecido por toque","Personalizada",func():
         game.set_interaction(0 if game.interaction_mode.mode==1 else 1)
         refresh()
@@ -37,4 +43,10 @@ func refresh()->void:
     var state:Dictionary=game.cloth.wardrobe_state()
     for id in options:options[id].set_pressed_no_signal(id==state.active)
     mode.set_pressed_no_signal(game.interaction_mode.mode==1)
+    mode.text="Voltar ao corpo" if game.interaction_mode.mode==1 else "Ajustar tecido por toque"
+    var preset:int=game.cloth.preset_index
+    if preset==4 and fabric.get_item_index(4)<0:
+        fabric.add_item("Personalizado",4)
+        fabric.set_item_disabled(fabric.get_item_index(4),true)
+    fabric.select(fabric.get_item_index(preset))
     accessory.set_pressed_no_signal(state.accessory)

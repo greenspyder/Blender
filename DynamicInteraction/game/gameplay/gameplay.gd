@@ -5,7 +5,6 @@ const Stimulus=preload("res://gameplay/external_stimulus_controller.gd")
 const Customizations=preload("res://gameplay/customization_manager.gd")
 const CameraOverlay=preload("res://gameplay/camera_overlay.gd")
 const Interaction=preload("res://gameplay/interaction_mode_manager.gd")
-const Visualization=preload("res://gameplay/visualization_manager.gd")
 const UI=preload("res://gameplay/gameplay_ui_controller.gd")
 const Cloth=preload("res://cloth/controller.gd")
 var cloth:=Cloth.new()
@@ -14,13 +13,11 @@ var stimulus:=Stimulus.new()
 var customizations:=Customizations.new()
 var framing:=CameraOverlay.new()
 var interaction_mode:=Interaction.new()
-var visualization:=Visualization.new()
 var interface:=UI.new()
 var gesture_id:=-2
 var gesture_previous:=Vector2.ZERO
 var camera_gestures:Dictionary={}
 var preferences:=ConfigFile.new()
-var performance_visible:=false
 var base_speed:=1.
 var base_paused:=false
 
@@ -42,7 +39,6 @@ func _ready()->void:
     draw_reference=false
     display_forces=false
     display_torque=false
-    visualization.build(core)
     interaction_mode.configure(core.skin.get_parent(),core)
     add_child(cloth)
     cloth.configure(self,interaction_mode.picker)
@@ -51,6 +47,10 @@ func _ready()->void:
     if not preferences.get_sections().is_empty():
         cloth.set_outfit(str(preferences.get_value("cloth","outfit",cloth.default_outfit)))
         cloth.set_accessory_enabled(bool(preferences.get_value("cloth","accessory",true)))
+        var preset=int(preferences.get_value("player","fabric",cloth.preset_index))
+        if preset>=0 and preset<4 and preferences.has_section_key("player","fabric"):
+            cloth.set_profile(cloth.Profile.preset(preset))
+            cloth.preset_index=preset
         interaction_mode.mode=1 if preferences.get_value("ui","mode",0)==1 else 0
         cloth.set_quality(clampi(int(preferences.get_value("player","physics",cloth.quality)),0,2))
         var angles=preferences.get_value("camera","angles",Vector2(26,12))
@@ -90,8 +90,9 @@ func recenter()->void:
 func create_panel()->VBoxContainer:
     return interface.create(self)
 
-func add_controls(content:VBoxContainer)->void:
-    interface.build(content)
+func add_controls(_content:VBoxContainer)->void:
+    # Player panels bind after the body and wardrobe are initialized.
+    pass
 
 func update_camera()->void:
     if camera!=null:framing.apply(camera)
@@ -216,6 +217,7 @@ func request_action(key:String,enabled:bool,parameters:Dictionary={})->Dictionar
             return {"accepted":false,"reason":"Parâmetro inválido: "+str(field)}
     var accepted:=composer.enable(key,enabled)
     if not accepted:composer.actions[key]=before
+    interface.refresh_actions()
     return {"accepted":accepted,"reason":composer.blocked_reason}
 
 func action_state()->Dictionary:
@@ -261,6 +263,12 @@ func set_physics_quality(value:int)->void:
     cloth.set_quality(value)
     save_preferences()
 
+func select_fabric(index:int)->void:
+    if index<0 or index>=4:return
+    cloth.set_profile(cloth.Profile.preset(index))
+    cloth.preset_index=index
+    save_preferences()
+
 func set_sensitivity(value:float)->void:
     camera_sensitivity=clampf(value,.5,2.)
     save_preferences()
@@ -271,6 +279,7 @@ func restore_preferences()->void:
     apply_graphics()
     cloth.set_quality(0 if OS.get_name()=="Android" else 1)
     cloth.set_outfit(cloth.default_outfit)
+    select_fabric(1)
     cloth.set_accessory_enabled(true)
     set_interaction(0)
     recenter()
@@ -282,6 +291,7 @@ func save_preferences()->void:
     preferences.set_value("player","character",next_character if next_character!="" else profile.character_id)
     preferences.set_value("player","graphics",graphics_quality)
     preferences.set_value("player","physics",cloth.quality)
+    preferences.set_value("player","fabric",cloth.preset_index)
     preferences.set_value("camera","sensitivity",camera_sensitivity)
     preferences.set_value("ui","minimal",interface.minimal)
     preferences.set_value("cloth","outfit",cloth.outfit_id)
@@ -302,7 +312,7 @@ func _exit_tree()->void:
 
 
 func needs_diagnostics()->bool:
-    return performance_visible or draw.bone or draw.com or draw.ik or draw.limit or draw_reference or display_forces or display_torque
+    return false
 
 func _physics_process(dt:float)->void:
     super(dt)
@@ -316,6 +326,7 @@ func _process(dt:float)->void:
 func set_interaction(index:int)->void:
     cancel_gestures()
     interaction_mode.mode=1 if index==1 else 0
+    interface.refresh_actions()
     save_preferences()
 
 func cancel_gestures()->void:
@@ -326,6 +337,7 @@ func cancel_gestures()->void:
 
 func _unhandled_input(event:InputEvent)->void:
     if not ready_to_pose or event.device==InputEvent.DEVICE_ID_EMULATION:return
+    if (event is InputEventScreenTouch or event is InputEventMouseButton) and interface.blocks_input(event.position):return
     if event is InputEventScreenTouch and event.pressed and not event.canceled:
         start_gesture(event.index,event.position)
     elif event is InputEventMouseButton and event.pressed:
@@ -348,7 +360,7 @@ func start_gesture(id:int,pixel:Vector2,force_camera:=false)->void:
             gesture_id=id
         else:
             var hit:=interaction_mode.picker.cast(camera,pixel,0.)
-            if not hit.is_empty():
+            if not hit.is_empty() and body_point_visible(pixel,hit.p):
                 if interaction_mode.mode==1:return
                 begin_drag(pixel,id)
                 pick_drag()
@@ -369,6 +381,11 @@ func start_gesture(id:int,pixel:Vector2,force_camera:=false)->void:
         if not camera_gestures.is_empty() and (id<0 or camera_gestures.keys()[0]<0):return
         camera_gestures[id]=pixel
     get_viewport().set_input_as_handled()
+
+func body_point_visible(pixel:Vector2,point:Vector3)->bool:
+    var eye:=camera.project_ray_origin(pixel)
+    var query:=PhysicsRayQueryParameters3D.create(eye,point,profile.ground_mask)
+    return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
 
 func _input(event:InputEvent)->void:
     if event.device==InputEvent.DEVICE_ID_EMULATION:return
