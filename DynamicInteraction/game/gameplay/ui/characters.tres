@@ -2,6 +2,7 @@
 [ext_resource type="Script" path="res://gameplay/ui/character_catalog.gd" id="1"]
 [ext_resource type="Script" path="res://rig/character_profile.gd" id="2"]
 [ext_resource type="Resource" path="res://rig/rose_131.tres" id="3"]
+[ext_resource type="Resource" path="res://rig/buburosto.tres" id="4"]
 [resource]
 script = ExtResource("1")
-characters = Array[ExtResource("2")]([ExtResource("3")])
+characters = Array[ExtResource("2")]([ExtResource("3"),ExtResource("4")])

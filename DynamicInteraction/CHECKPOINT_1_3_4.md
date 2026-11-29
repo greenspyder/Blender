@@ -41,3 +41,13 @@ Cada personagem dispõe de calcinha e sutiã com controles independentes. Os rec
 `tests/modular_body_test.gd` passou nas duas personagens. Houve contato com ambos os pés em pé, execução simultânea de ações, justificativa em estado passivo e recuperação progressiva. O erro máximo entre juntas na amostra ao final da recuperação foi de 0,062 mm na Rosé e 1,465 mm na BUBUROSTO. Os dois perfis passaram na validação profunda. Resultados em `validation_modular/corpo_e_figurinos.log` e `perfis_etapa4.log`. O deslocamento de vértices registrado inclui o movimento corporal no espaço do jogo.
 
 Pendentes as etapas 5–7. Próxima ação: ativar a seleção dos dois perfis, a recuperação de falhas e as preferências por figurino.
+
+## 5/7 · Character Manager e seletor
+
+Concluída. O catálogo contém os dois perfis com retratos reais. A miniatura da BUBUROSTO foi capturada no jogo por X11/OpenGL. `gameplay/character_manager.gd` prepara o modelo, valida o bind e as capacidades antes da troca, entrega a instância preparada à nova cena e mantém a atual quando o perfil falha. O menu Personagem continua gerado por catálogo. O modelo corporal é carregado por caminho de recurso quando selecionado. Câmera, qualidades, tecido e sensibilidade são globais. Cada perfil retém seu conjunto e suas camadas. O arquivo legado de preferências continua legível.
+
+Arquivos principais desta etapa: `gameplay/gameplay.gd`, `gameplay/ui/character_catalog.gd`, `characters.tres`, `player_options.gd`, `wardrobe_view.gd`, `rig/full_body_lab.gd`, os perfis e o retrato `gameplay/ui/buburosto.jpg`. A preparação das peças adicionais agora antecede a normalização do modelo. O bind da peça é convertido entre as bases de repouso dos ossos correspondentes.
+
+`player_interface_test`, `character_validator_test` e `character_lifecycle_test` aprovados no Godot 4.7.2. Dez trocas pelos cartões liberaram as referências fracas à cena, corpo e esqueleto anteriores. Sempre houve 16 corpos físicos ativos. Seleção inválida na abertura e durante o jogo, preferências por personagem e cadastro dinâmico de um terceiro perfil foram exercitados. Resultados em `validation_modular/trocas.log` e `perfis_catalogo.log`.
+
+Pendentes as etapas 6–7. Próxima ação: executar a regressão completa, comparar custos com a base e registrar as capturas do jogo.

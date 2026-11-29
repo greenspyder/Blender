@@ -34,7 +34,13 @@ func build(owner)->void:
         if id==game.profile.character_id:
             var selected:Label=ui.label(stack,"✓  Em jogo",14)
             selected.modulate=Color("#f1b5d2")
-        else:ui.button(stack,"Selecionar","",game.select_character.bind(id))
+        else:
+            var status:Label=ui.label(stack,"",13)
+            status.hide()
+            ui.button(stack,"Selecionar","",func():
+                if not game.select_character(id):
+                    status.text="Não foi possível carregar."
+                    status.show())
         character_cards[id]=card
     var panel:Control=ui.sections["Ajustes"]
     selection(panel,"Qualidade gráfica",graphics,["Econômica","Equilibrada","Detalhada"],game.set_graphics)

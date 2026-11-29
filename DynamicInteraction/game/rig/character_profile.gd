@@ -26,7 +26,11 @@ const MASS_SEGMENTS := [
 ## Dimensões de caixas em comprimentos de perna, no referencial anatômico do jogo.
 @export var collider_boxes:Dictionary={}
 @export var camera_height:=1.04
-@export var model:PackedScene
+@export_file("*.glb","*.tscn","*.scn") var model_path:String
+@export var model:PackedScene:
+ get:
+  if model!=null or model_path.is_empty():return model
+  return load(model_path) as PackedScene if ResourceLoader.exists(model_path) else null
 # Compatibilidade com perfis salvos até a versão 1.3.3.2.4.
 var add_legacy_rose_bones:bool:
  get:return bind_adapter!=null
@@ -89,6 +93,9 @@ var add_legacy_rose_bones:bool:
 
 func sole_for(side:String)->Vector3:
  return sole_offsets.get(side,sole_offset)
+
+func has_model()->bool:
+ return ResourceLoader.exists(model_path) if not model_path.is_empty() else model!=null
 
 func capabilities()->Dictionary:
  return {"body":true,"outfits":not outfits.is_empty(),"facial":facial_channels.keys(),"hair":not hair_parts.is_empty()}

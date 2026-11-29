@@ -7,6 +7,7 @@ const CameraOverlay=preload("res://gameplay/camera_overlay.gd")
 const Interaction=preload("res://gameplay/interaction_mode_manager.gd")
 const UI=preload("res://gameplay/gameplay_ui_controller.gd")
 const Cloth=preload("res://cloth/controller.gd")
+var character_manager:=preload("res://gameplay/character_manager.gd").new()
 var cloth:=Cloth.new()
 var composer:=Composer.new()
 var stimulus:=Stimulus.new()
@@ -31,7 +32,12 @@ func _ready()->void:
     preferences.load(PREF_PATH)
     var registered:Dictionary=character_catalog.entries()
     var desired=str(preferences.get_value("player","character",profile.character_id))
-    if registered.has(desired):profile=registered[desired]
+    if prepared_character.is_empty():prepared_character=character_manager.initial($Model,registered,desired,profile)
+    if prepared_character.is_empty():
+        show_message(create_panel(),"Nenhum personagem disponível.")
+        return
+    profile=prepared_character.profile
+    character_manager.capabilities=profile.capabilities()
     framing.height=profile.camera_height
     framing.target.y=framing.height
     super()
@@ -47,7 +53,13 @@ func _ready()->void:
     interaction_mode.cloth=cloth
     customizations.load_all()
     if not preferences.get_sections().is_empty():
-        cloth.set_outfit(str(preferences.get_value("cloth","outfit",cloth.default_outfit)))
+        var section:="figurino/"+profile.character_id
+        var previous=preferences.get_value("cloth","outfit",cloth.default_outfit) if not preferences.has_section("figurinos") else cloth.default_outfit
+        cloth.set_outfit(str(preferences.get_value(section,"conjunto",previous)))
+        var saved_layers=preferences.get_value(section,"camadas",{})
+        if saved_layers is Dictionary:
+            for id in cloth.layers:
+                if saved_layers.get(id) is bool:cloth.set_layer_enabled(id,saved_layers[id])
         cloth.set_accessory_enabled(bool(preferences.get_value("cloth","accessory",true)))
         var preset=int(preferences.get_value("player","fabric",cloth.preset_index))
         if preset>=0 and preset<4 and preferences.has_section_key("player","fabric"):
@@ -242,16 +254,7 @@ func read_number(section:String,key:String,fallback:float,lo:float,hi:float)->fl
     return clampf(value,lo,hi) if (value is float or value is int) and is_finite(float(value)) else fallback
 
 func select_character(id:String)->bool:
-    if not character_catalog.entries().has(id):return false
-    if id==profile.character_id:return true
-    if get_tree().current_scene!=self:return false
-    next_character=id
-    save_preferences()
-    var error:=get_tree().reload_current_scene()
-    if error!=OK:
-        next_character=""
-        save_preferences()
-    return error==OK
+    return character_manager.switch_to(self,id)
 
 func apply_graphics()->void:
     get_viewport().msaa_3d=[Viewport.MSAA_DISABLED,Viewport.MSAA_2X,Viewport.MSAA_4X][graphics_quality]
@@ -280,7 +283,7 @@ func restore_preferences()->void:
     graphics_quality=0 if OS.get_name()=="Android" else 1
     apply_graphics()
     cloth.set_quality(0 if OS.get_name()=="Android" else 1)
-    cloth.set_outfit(cloth.default_outfit)
+    cloth.reset_outfit()
     select_fabric(1)
     cloth.set_accessory_enabled(true)
     set_interaction(0)
@@ -296,7 +299,10 @@ func save_preferences()->void:
     preferences.set_value("player","fabric",cloth.preset_index)
     preferences.set_value("camera","sensitivity",camera_sensitivity)
     preferences.set_value("ui","minimal",interface.minimal)
-    preferences.set_value("cloth","outfit",cloth.outfit_id)
+    preferences.set_value("figurinos","versao",1)
+    var section:="figurino/"+profile.character_id
+    preferences.set_value(section,"conjunto",cloth.outfit_id)
+    preferences.set_value(section,"camadas",cloth.layer_enabled.duplicate())
     preferences.set_value("cloth","accessory",cloth.accessory_enabled)
     preferences.set_value("ui","mode",interaction_mode.mode)
     preferences.set_value("camera","angles",Vector2(framing.yaw,framing.pitch))

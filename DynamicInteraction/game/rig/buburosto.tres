@@ -1,15 +1,16 @@
 [gd_resource type="Resource" load_steps=7 format=3]
 [ext_resource type="Script" path="res://rig/character_profile.gd" id="1"]
-[ext_resource type="PackedScene" path="res://assets/buburosto.glb" id="2"]
 [ext_resource type="Resource" path="res://rig/active/buburosto_muscles.tres" id="3"]
 [ext_resource type="Resource" path="res://cloth/outfits/bubu_sutia.tres" id="sutia"]
 [ext_resource type="Resource" path="res://cloth/outfits/bubu_calcinha.tres" id="calcinha"]
 [ext_resource type="Resource" path="res://cloth/outfits/bubu_original.tres" id="outfit"]
+[ext_resource type="Texture2D" path="res://gameplay/ui/buburosto.jpg" id="portrait"]
 [resource]
 script = ExtResource("1")
 character_id = "buburosto"
 display_name = "BUBUROSTO"
-model = ExtResource("2")
+thumbnail = ExtResource("portrait")
+model_path = "res://assets/buburosto.glb"
 skeleton_path = NodePath("ArmatureJogo/Skeleton3D")
 muscle_settings = ExtResource("3")
 bones = {"pelvis":"root_x","lumbar":"spine_02_x","chest":"spine_03_x","head":"head_x","upper_l":"c_arm_twist_offset_l","upper_r":"c_arm_twist_offset_r","fore_l":"forearm_stretch_l","fore_r":"forearm_stretch_r","palm_l":"hand_l","palm_r":"hand_r","thigh_l":"thigh_twist_l","thigh_r":"thigh_twist_r","shin_l":"leg_stretch_l","shin_r":"leg_stretch_r","foot_l":"foot_l","foot_r":"foot_r"}

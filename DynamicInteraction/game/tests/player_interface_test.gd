@@ -47,14 +47,14 @@ func run()->void:
     ui.actions.cards.head.fields.paused.pressed.emit()
     check(is_equal_approx(g.action_state().actions.head.speed,1.8) and g.action_state().actions.head.paused and not g.action_state().actions.arms.paused,"controles individuais")
     ui.open_tab("Personagem")
-    check(ui.options.character_cards.keys()==["rose"],"apenas a personagem registrada")
+    check(ui.options.character_cards.keys()==["rose","buburosto"],"dois perfis reais registrados")
     var previous:Resource=g.character_catalog
     var catalog=previous.duplicate()
     catalog.characters=previous.characters.duplicate()
     var fixture=g.profile.duplicate()
     fixture.character_id="teste"
     catalog.characters.append(fixture)
-    check(catalog.entries().size()==2 and previous.entries().size()==1,"registro dinâmico isolado")
+    check(catalog.entries().size()==3 and previous.entries().size()==2,"registro dinâmico isolado")
     check(not g.select_character("ausente"),"seleção inválida preservada")
     ui.set_minimal(true)
     check(not ui.rail.visible and not ui.panel.visible and ui.restore.visible,"recolher")

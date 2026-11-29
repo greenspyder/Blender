@@ -119,6 +119,10 @@ func set_layer_enabled(id:String,enabled:bool)->bool:
     layer_enabled[id]=enabled
     return set_outfit(outfit_id,true)
 
+func reset_outfit()->void:
+    for id in layers:layer_enabled[id]=layers[id].enabled_by_default
+    set_outfit(default_outfit,true)
+
 func wardrobe_state()->Dictionary:
     var result:Dictionary={}
     for id in outfits:

@@ -1,7 +1,6 @@
 [gd_resource type="Resource" load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://rig/character_profile.gd" id="1"]
-[ext_resource type="PackedScene" path="res://assets/rig121.glb" id="2"]
 
 [ext_resource type="Resource" path="res://cloth/outfits/original.tres" id="3"]
 [ext_resource type="Resource" path="res://cloth/outfits/passeio.tres" id="4"]
@@ -20,7 +19,7 @@ character_id = "rose"
 display_name = "Rosé"
 thumbnail = ExtResource("5")
 outfits = Array[Resource]([ExtResource("3"), ExtResource("4")])
-model = ExtResource("2")
+model_path = "res://assets/rig121.glb"
 bind_adapter = ExtResource("6")
 muscle_settings = ExtResource("7")
 neutral_morphs = PackedStringArray("idle_knees")

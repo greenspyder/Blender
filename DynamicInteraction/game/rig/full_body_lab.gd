@@ -17,6 +17,7 @@ const COLORS:={"bone":Color("#bce9f1"),"com":Color("#ffd681"),"mass":Color("#d6a
 @onready var camera:Camera3D=$Camera3D
 var sk:Skeleton3D
 var solver:=FullBody.new()
+var prepared_character:Dictionary={}
 var ready_to_pose:=false
 var preview:Dictionary={}
 var plant:=Vector2.ONE
@@ -33,19 +34,25 @@ var interval:=0.
 func _ready()->void:
  var content:=create_panel()
  update_camera()
- if profile==null or profile.model==null:
-  show_message(content,"Escolha um modelo no perfil de personagem.")
-  return
- var model:=profile.model.instantiate() as Node3D
- if model==null:
-  show_message(content,"O modelo precisa de uma raiz Node3D.")
-  return
- $Model.add_child(model)
- var prepared:=Validator.prepare(model,profile)
- if not prepared.erros.is_empty():
-  show_message(content,"\n".join(prepared.erros))
-  return
- sk=prepared.skeleton
+ var model:Node3D
+ if prepared_character.is_empty():
+  if profile==null or not profile.has_model():
+   show_message(content,"Escolha um modelo no perfil de personagem.")
+   return
+  model=profile.model.instantiate() as Node3D
+  if model==null:
+   show_message(content,"O modelo precisa de uma raiz Node3D.")
+   return
+  $Model.add_child(model)
+  var prepared:=Validator.prepare(model,profile)
+  if not prepared.erros.is_empty():
+   show_message(content,"\n".join(prepared.erros))
+   return
+  sk=prepared.skeleton
+ else:
+  model=prepared_character.model
+  sk=prepared_character.skeleton
+  prepared_character={}
  var errors:=solver.configure(sk,profile)
  if not errors.is_empty():
   show_message(content,"\n".join(errors))

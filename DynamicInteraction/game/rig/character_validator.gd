@@ -29,6 +29,7 @@ static func prepare(model:Node3D,profile:Profile,deep:=false)->Dictionary:
         if not profile.bind_adapter.has_method("prepare") or not profile.bind_adapter.prepare(model,sk,profile):
             result.erros.append("O adaptador de bind é incompatível. Confira o modelo e o perfil selecionados.")
             return result
+    attach_garments(model,sk,profile,result)
     var mount:=model.get_parent_node_3d()
     var frame:=mount.global_transform.affine_inverse()*sk.global_transform if mount!=null else sk.global_transform
     var scales:=frame.basis.get_scale()
@@ -70,7 +71,6 @@ static func prepare(model:Node3D,profile:Profile,deep:=false)->Dictionary:
         var box=profile.collider_boxes[role]
         if not ids.has(role) or not box is Vector3 or not box.is_finite() or box[box.min_axis_index()]<=0.:
             result.erros.append("Revise as dimensões do colisor de "+str(role))
-    attach_garments(model,sk,profile,result)
     if deep:inspect_meshes(model,sk,profile,result)
     result.skeleton=sk
     return result
@@ -117,6 +117,7 @@ static func attach_garments(model:Node3D,sk:Skeleton3D,profile:Profile,result:Di
                 result.erros.append("Exporte a peça com skin · "+str(node.name))
                 continue
             var matches:=true
+            var binds:=node.skin.duplicate() as Skin
             for i in node.skin.get_bind_count():
                 var bone:=str(node.skin.get_bind_name(i))
                 var a:=source.find_bone(bone)
@@ -124,9 +125,11 @@ static func attach_garments(model:Node3D,sk:Skeleton3D,profile:Profile,result:Di
                 if a<0 or b<0 or not source.get_bone_global_rest(a).origin.is_equal_approx(sk.get_bone_global_rest(b).origin):
                     matches=false
                     break
+                binds.set_bind_pose(i,sk.get_bone_global_rest(b).affine_inverse()*source.get_bone_global_rest(a)*node.skin.get_bind_pose(i))
             if not matches:
                 result.erros.append("Exporte a peça sobre o rig e a pose de bind do personagem · "+str(node.name))
                 continue
+            node.skin=binds
             node.reparent(sk,true)
             node.skeleton=node.get_path_to(sk)
         clothes.free()

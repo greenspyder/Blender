@@ -42,7 +42,7 @@ func build(owner,parent:Control)->void:
         refresh())
     accessory.toggle_mode=true
     ui.button(parent,"Restaurar figurino","",func():
-        game.cloth.set_outfit(game.cloth.default_outfit)
+        game.cloth.reset_outfit()
         game.interaction_mode.reset()
         game.save_preferences()
         refresh())
