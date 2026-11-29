@@ -1,4 +1,10 @@
-# ROSE 1.3.3.2.4 · Player Experience UI/UX
+# ROSE 1.3.4 · Modular Model Integration
+
+Abra `project.godot`, execute o projeto e selecione Rosé ou BUBUROSTO em **Personagem**. Em **Vestuário**, a calcinha e o sutiã têm controles individuais.
+
+[Guia de uso e integração](GUIA_MODULAR_1_3_4.md) · [Relatório e limitações](RELATORIO_MODULAR_1_3_4.md) · [Capturas do jogo](validation_modular/capturas/)
+
+## Interface anterior · 1.3.3.2.4 · Player Experience UI/UX
 
 Extraia o projeto e importe `project.godot`. Arraste sobre Rosé para interagir ou sobre o cenário para mover a câmera. Em **Ações**, toque nos movimentos que deseja combinar.
 

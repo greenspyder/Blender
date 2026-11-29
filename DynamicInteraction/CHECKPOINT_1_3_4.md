@@ -59,3 +59,11 @@ Concluída. 43 cenários de 43 aprovados, incluindo os 39 da base, e 123 scripts
 Arquivos desta etapa em `game/validation_modular/`: regressão e logs, oito capturas gráficas e dados de desempenho. As ferramentas são `tools/modular_benchmark.gd`, `tools/modular_capture.gd` e `tools/validate_gameplay.py`. As comparações de desktop usaram a base e2167ed no mesmo host. Também foram executados 36.000 passos contínuos por personagem, cinco minutos simulados em cada uma. A contagem de objetos se manteve constante durante essas sessões. Toque injetado no software, Linux headless e execução gráfica X11 foram registrados separadamente. Android físico continua sem medição. A falta das duas texturas de autoria continua visível nas capturas.
 
 Próxima ação: fechar os guias, montar os dois ZIPs, extrair e validar a distribuição.
+
+## 7/7 · Ferramentas, documentação e distribuição
+
+Distribuição da implementação modular na mesma branch. O projeto abre pela cena habitual. A versão em `project.godot` é 1.3.4 e o identificador usado nas preferências continua compatível. O guia `GUIA_MODULAR_1_3_4.md` cobre uso, Blender, mapeamento, física, roupas, face, cabelos e diagnóstico. O `RELATORIO_MODULAR_1_3_4.md` detalha os custos, limites das verificações, procedência das peças e evidências dos dois modelos. O README aponta aos pacotes e o arquivo LEIA_PRIMEIRO acompanha o projeto.
+
+Os pacotes ROSE_1_3_4_Modular_Model_Integration.zip e Rose_Mobile_Update.zip têm conteúdo idêntico. Contêm o projeto completo, GLBs, cópia Blender derivada, ferramentas, perfis, testes, documentação e capturas. A conferência da distribuição extraída está registrada em DISTRIBUICAO_1_3_4.md, junto aos pacotes no repositório.
+
+Pendências externas: recuperar as duas texturas faciais da BUBUROSTO para comparar sua aparência final à autoria e testar em um dispositivo Android físico para medir desempenho e entrada nativa. Com as imagens disponíveis, executar a receita com --textures, repetir a inspeção facial e atualizar o retrato. Para validação móvel, abrir o pacote em aparelho físico e repetir seleção, tração, alternância das camadas e medição das duas personagens.
