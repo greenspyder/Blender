@@ -25,6 +25,12 @@ func build(owner,parent:Control)->void:
             refresh())
         button.toggle_mode=true
         layer_buttons[id]=button
+    if not game.profile.layers.is_empty():
+        ui.button(parent,"Só roupa íntima","Vestuário",func():
+            game.cloth.wear_underlayers()
+            game.save_preferences()
+            refresh())
+    ui.label(parent,"Arraste a peça e solte quando aparecer “Solte para retirar”.",14)
     ui.label(parent,"Tecido",14)
     parent.add_child(fabric)
     fabric.custom_minimum_size.y=44

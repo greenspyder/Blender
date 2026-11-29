@@ -232,7 +232,8 @@ func refresh_actions()->void:
         if item.enabled:active+=1
     var caption:String=game.Library.BASES[last_state.base]
     if active>0:caption+=" · %d %s"%[active,"ação" if active==1 else "ações"]
-    if game.interaction_mode.mode==1:caption+=" · Tecido"
+    if game.interaction_mode.mode==1:
+        caption+=" · "+(game.cloth.feedback if game.cloth.feedback!="" else "Tecido")
     status.text=caption
     if current=="Ações" and not actions.cards.is_empty():actions.refresh(last_state)
     if current=="Vestuário" and wardrobe.mode!=null:wardrobe.refresh()

@@ -127,6 +127,15 @@ func set_layer_enabled(id:String,enabled:bool)->bool:
     layer_enabled[id]=enabled
     return set_outfit(outfit_id,true)
 
+func wear_underlayers()->void:
+    for id in layers:
+        var enabled:bool=layers[id] in game.profile.layers
+        layer_enabled[id]=enabled
+        if enabled and dropped.has(id):
+            dropped[id].queue_free()
+            dropped.erase(id)
+    set_outfit(outfit_id,true)
+
 func reset_outfit()->void:
     for item in dropped.values():item.queue_free()
     dropped.clear()

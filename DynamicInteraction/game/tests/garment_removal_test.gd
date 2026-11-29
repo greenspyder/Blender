@@ -63,6 +63,10 @@ func run()->void:
                 if game.cloth.garment_nodes[slot].visible!=(id in ["sutia","calcinha"]):errors.append(model+" visibilidade "+slot)
         game.cloth.reset_outfit()
         if not game.cloth.dropped.is_empty():errors.append("duplicação após restaurar")
+        game.cloth.set_layer_enabled("sutia",false)
+        game.cloth.wear_underlayers()
+        for id in game.cloth.layers:
+            if game.cloth.layer_enabled[id]!=(id in ["sutia","calcinha"]):errors.append("atalho "+model+" "+id)
     game.free()
     print("Remoção por toque · ",errors)
     quit(0 if errors.is_empty() else 1)
