@@ -32,6 +32,8 @@ func _ready()->void:
     var registered:Dictionary=character_catalog.entries()
     var desired=str(preferences.get_value("player","character",profile.character_id))
     if registered.has(desired):profile=registered[desired]
+    framing.height=profile.camera_height
+    framing.target.y=framing.height
     super()
     if not ready_to_pose:return
     get_window().title="ROSE · Player Experience"
@@ -191,7 +193,7 @@ func compose_custom_reference(target:Dictionary)->Dictionary:
         for side in ["l","r"]:
             if not "foot_"+side in core.active_support:continue
             var foot:=solver.pose("foot_"+side)
-            custom_soles[side]=Transform3D(foot.basis,foot*profile.sole_offset)
+            custom_soles[side]=Transform3D(foot.basis,foot*profile.sole_for(side))
         result.travel=(Vector3(target.travel)+travel).clamp(Pose.TRAVEL_MIN,Pose.TRAVEL_MAX)
         custom_ik_weight=smoothstep(0.,.04,travel.length())
     for role in additions:

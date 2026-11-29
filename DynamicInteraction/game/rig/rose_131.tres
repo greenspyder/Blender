@@ -1,4 +1,4 @@
-[gd_resource type="Resource" load_steps=8 format=3]
+[gd_resource type="Resource" load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://rig/character_profile.gd" id="1"]
 [ext_resource type="PackedScene" path="res://assets/rig121.glb" id="2"]
@@ -11,6 +11,9 @@
 [ext_resource type="Script" path="res://rig/legacy_rose_skin.gd" id="6"]
 [ext_resource type="Resource" path="res://rig/active/natural.tres" id="7"]
 
+[ext_resource type="Resource" path="res://cloth/outfits/rose_sutia.tres" id="sutia"]
+[ext_resource type="Resource" path="res://cloth/outfits/rose_calcinha.tres" id="calcinha"]
+[ext_resource type="PackedScene" path="res://assets/rose_layers.glb" id="layers_model"]
 [resource]
 script = ExtResource("1")
 character_id = "rose"
@@ -44,3 +47,5 @@ garment_fit_regions = Array[Dictionary]([{
 }, {
 "piece": "Shorts", "label": "Cós", "center": Vector3(0.158, 1.116, 0.012), "extent": Vector3(0.176, 0.081, 0.29), "mirror": true, "travel": 0.02
 }])
+layers = Array[Resource]([ExtResource("calcinha"), ExtResource("sutia")])
+garment_models = Array[PackedScene]([ExtResource("layers_model")])

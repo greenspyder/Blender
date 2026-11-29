@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+res://rig/rose_131.tres {"avisos":[],"erros":[],"opcionais":["Osso opcional ausente · neck","Osso opcional ausente · clavicle_l","Osso opcional ausente · clavicle_r","Osso opcional ausente · toe_l","Osso opcional ausente · toe_r","Canal facial indisponível · gaze","Canal facial indisponível · emotion"],"recomendacoes":[]}
+res://rig/buburosto.tres {"avisos":["Reponha kobeni_eyes.png e Avatar_Girl_Sword_Furina_Tex_Face_Diffuse.png na preparação para reproduzir os materiais faciais originais."],"erros":[],"opcionais":[],"recomendacoes":["Capture um retrato do modelo para o seletor."]}

@@ -6,6 +6,7 @@ const SIDES:=["l","r"]
 var profile:Resource
 var sk:Skeleton3D
 var bones:Dictionary
+var left_sign:float=-1.
 var arms:=Posture.new()
 var enabled:Dictionary={"pelvis":true,"spine":true,"head":true,"arms":true,"legs":true,"feet":true}
 var smoothed:Dictionary={}
@@ -22,6 +23,7 @@ func configure(skeleton:Skeleton3D,character:Resource)->PackedStringArray:
  if not issues.is_empty():return issues
  sk=skeleton
  bones=profile.resolve(sk)
+ left_sign=signf(sk.get_bone_global_rest(bones.upper_l).origin.x-sk.get_bone_global_rest(bones.upper_r).origin.x)
  return issues
 
 func apply(request:Dictionary,plant:Vector2,dt:float)->void:
@@ -58,7 +60,7 @@ func apply(request:Dictionary,plant:Vector2,dt:float)->void:
    for j in roles.size():
     var idx:int=bones[roles[j]]
     sk.set_bone_pose_rotation(idx,free_poses[j].slerp(sk.get_bone_pose_rotation(idx),support_weights[i]))
-   contacts[side].actual=pose(roles[2])*profile.sole_offset
+   contacts[side].actual=pose(roles[2])*profile.sole_for(side)
    contacts[side].limited=contacts[side].actual.distance_to(contacts[side].target)>.025
    contacts[side].weight=support_weights[i]
  calculate_mass()
@@ -68,7 +70,8 @@ func apply_arm(i:int,side:String,dt:float)->void:
  var options:Vector3=smoothed.get("arm_"+side,profile.arm_rest_angles)
  var elevation:=deg_to_rad(clampf(options.x,0.,profile.shoulder_limit))
  var flexion:=clampf(options.y,profile.elbow_limit.x,profile.elbow_limit.y)
- var direction:=Vector3((-1. if i==0 else 1.)*sin(elevation)*.85,-cos(elevation),.12+.25*sin(elevation)).normalized()
+ var lateral:=left_sign if i==0 else -left_sign
+ var direction:=Vector3(lateral*sin(elevation)*.85,-cos(elevation),.12+.25*sin(elevation)).normalized()
  var chest_frame:Basis=(pose("chest").basis*sk.get_bone_global_rest(bones.chest).basis.inverse()).orthonormalized()
  var swing:Vector3=smoothed.get("swing_"+side,Vector3.ZERO)
  direction=chest_frame*direction.rotated(Vector3.RIGHT,-deg_to_rad(swing.x))
@@ -83,7 +86,7 @@ func apply_arm(i:int,side:String,dt:float)->void:
  arms.elbow_max=profile.elbow_limit.y
  arms.wrist_limit=profile.wrist_limit
  arms.pose_wrist[i]=options.z
- arms.solve_arm(sk,i,[],dt,1.,key,chest_frame,profile.elbow_pole)
+ arms.solve_arm(sk,i,[],dt,1.,key,chest_frame,profile.elbow_pole,lateral)
 
 func bend_knee(roles:Array,degrees:float)->void:
  var thigh:=pose(roles[0])
@@ -109,12 +112,12 @@ func solve_leg(side:String,relative_goal:Variant=null)->void:
  var floor_offset:Vector3=smoothed.get("target_"+side,Vector3.ZERO)
  var target:=rest_foot.origin+floor_offset
  var sole_basis:=rest_foot.basis
- var desired_sole:Vector3=rest_foot*profile.sole_offset+floor_offset
+ var desired_sole:Vector3=rest_foot*profile.sole_for(side)+floor_offset
  if relative_goal!=null or foot_goals.has(side):
   var goal_pose:Transform3D=relative_goal if relative_goal!=null else foot_goals[side]
   sole_basis=goal_pose.basis
   desired_sole=goal_pose.origin
-  target=desired_sole-sole_basis*profile.sole_offset
+  target=desired_sole-sole_basis*profile.sole_for(side)
  var requested:=target-hip
  var low:=Posture.reach_for_bend(l1,l2,profile.knee_limit.y)
  var high:=Posture.reach_for_bend(l1,l2,profile.knee_limit.x)
@@ -138,14 +141,14 @@ func solve_leg(side:String,relative_goal:Variant=null)->void:
  var blend:=1. if angle<.001 else minf(1.,deg_to_rad(profile.ankle_limit.x)/angle)
  ankle.basis=Basis(current.slerp(goal,blend))
  sk.set_bone_global_pose(bones[foot_role],ankle)
- var sole:Vector3=ankle*profile.sole_offset
+ var sole:Vector3=ankle*profile.sole_for(side)
  contacts[side]={
   "target":desired_sole, "actual":sole, "knee":knee,
   "limited":sole.distance_to(desired_sole)>.025,
  }
 
 func angles(role:String,limit:Vector3)->Vector3:
- return Vector3(smoothed.get(role,Vector3.ZERO)).clamp(-limit,limit)
+ return (Vector3(smoothed.get(role,Vector3.ZERO))+Vector3(profile.reference_angles.get(role,Vector3.ZERO))).clamp(-limit,limit)
 
 func pose(role:String)->Transform3D:
  return sk.get_bone_global_pose(bones[role])

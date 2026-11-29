@@ -21,6 +21,11 @@ const MASS_SEGMENTS := [
 @export var thumbnail:Texture2D
 @export var character_id:String
 @export var outfits:Array[Resource]=[]
+@export var layers:Array[Resource]=[]
+@export var garment_models:Array[PackedScene]=[]
+## Dimensões de caixas em comprimentos de perna, no referencial anatômico do jogo.
+@export var collider_boxes:Dictionary={}
+@export var camera_height:=1.04
 @export var model:PackedScene
 # Compatibilidade com perfis salvos até a versão 1.3.3.2.4.
 var add_legacy_rose_bones:bool:

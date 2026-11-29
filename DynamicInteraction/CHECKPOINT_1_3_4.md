@@ -31,3 +31,13 @@ Concluída. A receita em `game/authoring/prepare_buburosto.py` prepara `BUBUROST
 Os morphs corporais ativos e a transformação facial de autoria foram incorporados ao repouso. Os alvos faciais e os pesos deformadores válidos foram conservados na derivada. O GLB admite até oito influências por vértice. A preparação converteu curvas em malhas e corrigiu pesos de mão em 757 vértices da calça. Na calcinha foi identificada a peça fonte EUNJI. O sutiã é uma derivada curta do top de alça, pois a fonte não contém um sutiã isolado. A fonte da Rosé contém uma calcinha EUNJI preta. Ambas exigem registro individual e validação física na etapa 4.
 
 O original continua no blob registrado na etapa 1. A captura do bind confirma o impacto das duas texturas faciais ausentes, principalmente na íris. O exportador aceita os arquivos de autoria via `--textures`. Pendentes as etapas 4–7. Próxima ação: configurar músculos, solas, figurinos e validar a resposta das duas personagens.
+
+## 4/7 · Integração física e vestuário
+
+Concluída no Godot 4.7.2. O mesmo Active Ragdoll de 16 segmentos usa proporções, músculos, solas, colisor pélvico e lateralidade da personagem. Os pontos de apoio são locais a cada pé. Os parâmetros específicos estão nos perfis e em `rig/active/buburosto_muscles.tres`. Foram ajustados o rig, a referência, o Ground Contact, a câmera, o controlador XPBD, o perfil de peça e a tela de vestuário.
+
+Cada personagem dispõe de calcinha e sutiã com controles independentes. Os recursos estão em `cloth/outfits/`. A receita `authoring/prepare_rose_layers.py` exporta a calcinha rendada de autoria e um sutiã derivado do top da Rosé em `assets/rose_layers.glb`. O importador reaproveita o esqueleto corporal. A BUBUROSTO usa Forro e Sutia da derivada da etapa 3. O teste alternou as peças separadamente e juntas, conferiu skin, materiais, deslocamento de vértices nas seis bases e resposta física. A reconstrução da malha de tecido passou a preservar os atributos extras de UV encontrados na roupa original.
+
+`tests/modular_body_test.gd` passou nas duas personagens. Houve contato com ambos os pés em pé, execução simultânea de ações, justificativa em estado passivo e recuperação progressiva. O erro máximo entre juntas na amostra ao final da recuperação foi de 0,062 mm na Rosé e 1,465 mm na BUBUROSTO. Os dois perfis passaram na validação profunda. Resultados em `validation_modular/corpo_e_figurinos.log` e `perfis_etapa4.log`. O deslocamento de vértices registrado inclui o movimento corporal no espaço do jogo.
+
+Pendentes as etapas 5–7. Próxima ação: ativar a seleção dos dois perfis, a recuperação de falhas e as preferências por figurino.

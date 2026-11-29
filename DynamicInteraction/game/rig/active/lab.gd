@@ -59,6 +59,7 @@ var reference_strength:=1.
 var position_support:=1.
 
 func _ready()->void:
+    if profile!=null and profile.muscle_settings!=null:muscles=profile.muscle_settings
     if muscles==null or not muscles.valid():
         show_message(create_panel(),"Perfil muscular inválido.")
         return
@@ -555,7 +556,7 @@ func tick_reference(dt:float)->void:
     if mode!=ReferenceMode.AUTOMATIC:
         solver.calculate_mass()
         for side in ["l","r"]:
-            var sole:Vector3=sk.to_global(solver.pose("foot_"+side)*profile.sole_offset)
+            var sole:Vector3=sk.to_global(solver.pose("foot_"+side)*profile.sole_for(side))
             balance.sense(get_world_3d().direct_space_state,side,sole,false)
             balance.verify_support(side,sole)
 

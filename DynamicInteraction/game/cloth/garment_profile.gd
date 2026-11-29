@@ -2,6 +2,8 @@ extends Resource
 ## Padrão em coordenadas de bind da malha compatível. Distâncias físicas em comprimentos de perna.
 const Fabric=preload("res://cloth/material_profile.gd")
 @export var id:String
+@export var label:String
+@export var enabled_by_default:=false
 @export var meshes:PackedStringArray
 @export var replacements:Dictionary={}
 @export var fabric:Fabric
@@ -26,6 +28,11 @@ func cut(point:Vector3)->Vector3:
 func valid()->bool:
     return not id.is_empty() and not meshes.is_empty() and support_band.y>support_band.x and cell_width[cell_width.min_axis_index()]>.045 and support_travel>0. and travel>=support_travel and travel<=.15 and loose_spring>0. and (fabric==null or fabric.valid())
 
+static func skin_and_attribute_flags(mesh:ArrayMesh,index:int)->int:
+    var format:=mesh.surface_get_format(index)
+    var custom:=((1<<Mesh.ARRAY_COMPRESS_FLAGS_BASE)-1) & ~((1<<Mesh.ARRAY_FORMAT_CUSTOM_BASE)-1)
+    return format & (custom | Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS)
+
 func variant(source:ArrayMesh)->ArrayMesh:
     if extra_length==0. and flare==0. and tint==Color.WHITE:return source
     var mesh:=ArrayMesh.new()
@@ -42,7 +49,7 @@ func variant(source:ArrayMesh)->ArrayMesh:
             shape[Mesh.ARRAY_VERTEX]=morph
         for i in verts.size():verts[i]=cut(verts[i])
         arrays[Mesh.ARRAY_VERTEX]=verts
-        mesh.add_surface_from_arrays(source.surface_get_primitive_type(j),arrays,shapes,{},source.surface_get_format(j)&Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS)
+        mesh.add_surface_from_arrays(source.surface_get_primitive_type(j),arrays,shapes,{},skin_and_attribute_flags(source,j))
         var mat:=source.surface_get_material(j)
         if mat is BaseMaterial3D and tint!=Color.WHITE:
             mat=mat.duplicate()

@@ -1,7 +1,10 @@
-[gd_resource type="Resource" load_steps=4 format=3]
+[gd_resource type="Resource" load_steps=7 format=3]
 [ext_resource type="Script" path="res://rig/character_profile.gd" id="1"]
 [ext_resource type="PackedScene" path="res://assets/buburosto.glb" id="2"]
-[ext_resource type="Resource" path="res://rig/active/natural.tres" id="3"]
+[ext_resource type="Resource" path="res://rig/active/buburosto_muscles.tres" id="3"]
+[ext_resource type="Resource" path="res://cloth/outfits/bubu_sutia.tres" id="sutia"]
+[ext_resource type="Resource" path="res://cloth/outfits/bubu_calcinha.tres" id="calcinha"]
+[ext_resource type="Resource" path="res://cloth/outfits/bubu_original.tres" id="outfit"]
 [resource]
 script = ExtResource("1")
 character_id = "buburosto"
@@ -18,3 +21,13 @@ facial_channels = {"smile":["Rosto/Mouth_Smile01"],"blink_l":["Rosto/Eye_WinkA_L
 textured_materials = {"Corpo":["BUBU_CanB"],"Blusa":["BUBU_Material"],"Calca":["BUBU_Material_001"],"Forro":["BUBU_eunjis_underwear","BUBU_eunjis_underwear_lace"],"Sutia":["BUBU_Material"]}
 source_warnings = PackedStringArray("Reponha kobeni_eyes.png e Avatar_Girl_Sword_Furina_Tex_Face_Diffuse.png na preparação para reproduzir os materiais faciais originais.")
 sole_offsets = {"l":Vector3(0.000282,0.04514,-0.034884),"r":Vector3(-0.000282,0.04514,-0.034884)}
+camera_height = 0.82
+mass_kg = 46.0
+mass_proportions = {"pelvis":0.16,"abdomen":0.095,"chest":0.18,"head":0.102,"arm":0.024,"forearm":0.014,"hand":0.006,"thigh":0.12,"shin":0.05,"foot":0.014}
+sole_half_width = 0.055
+sole_half_length = 0.136
+arm_rest_angles = Vector3(18,26,0)
+collider_boxes = {"pelvis":Vector3(0.28,0.16,0.205)}
+layers = Array[Resource]([ExtResource("calcinha"), ExtResource("sutia")])
+outfits = Array[Resource]([ExtResource("outfit")])
+garment_fit_regions = Array[Dictionary]([{"piece":"Blusa","label":"Alça","center":Vector3(0.111,1.27,-0.025),"extent":Vector3(0.075,0.071,0.16),"mirror":true,"travel":0.024},{"piece":"Calca","label":"Cós","center":Vector3(0.106,0.982,-0.025),"extent":Vector3(0.102,0.070,0.18),"mirror":true,"travel":0.020}])

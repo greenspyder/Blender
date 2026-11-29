@@ -216,7 +216,7 @@ func prepare_meshes()->void:
 
 func append_surface(mesh:ArrayMesh,record:Dictionary,arrays:Array)->void:
     var flags:=Mesh.ARRAY_FLAG_USE_DYNAMIC_UPDATE
-    if record.surface.influences==8:flags|=Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS
+    flags|=record.piece.skin_and_attribute_flags(record.original,record.surface.surface_index)
     mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays,record.shapes,{},flags)
     var index:=mesh.get_surface_count()-1
     mesh.surface_set_material(index,record.material)

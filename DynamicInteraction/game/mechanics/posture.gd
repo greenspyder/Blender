@@ -68,9 +68,9 @@ func constrain_axis(ray:Vector3,side:float)->Vector3:
   return Vector3.DOWN*cos(deg_to_rad(raise))+horizontal*sin(deg_to_rad(raise))
  return direction
 
-func solve_arm(sk:Skeleton3D,i:int,contacts:Array,dt:float,influence:float,chain:=Vector3i(-1,-1,-1),torso:=Basis.IDENTITY,anatomical_pole:=Vector3.ZERO)->void:
+func solve_arm(sk:Skeleton3D,i:int,contacts:Array,dt:float,influence:float,chain:=Vector3i(-1,-1,-1),torso:=Basis.IDENTITY,anatomical_pole:=Vector3.ZERO,lateral:=0.)->void:
  var suffix:="L" if i==0 else "R"
- var sign_:=-1. if i==0 else 1.
+ var sign_:=lateral if lateral!=0. else (-1. if i==0 else 1.)
  var upper:=chain.x if chain.x>=0 else sk.find_bone("Upper"+suffix)
  var fore:=chain.y if chain.y>=0 else sk.find_bone("Fore"+suffix)
  var palm:=chain.z if chain.z>=0 else sk.find_bone("Palm"+suffix)

@@ -5,6 +5,7 @@ var mode:Button
 var fabric:=OptionButton.new()
 var accessory:Button
 var options:Dictionary={}
+var layer_buttons:Dictionary={}
 func build(owner,parent:Control)->void:
     ui=owner
     game=ui.game
@@ -17,6 +18,13 @@ func build(owner,parent:Control)->void:
         b.toggle_mode=true
         b.alignment=HORIZONTAL_ALIGNMENT_LEFT
         options[id]=b
+    for id in game.cloth.layers:
+        var layer=game.cloth.layers[id]
+        var button:Button=ui.button(parent,layer.label,"Vestuário",func():
+            if game.cloth.set_layer_enabled(id,not game.cloth.layer_enabled[id]):game.save_preferences()
+            refresh())
+        button.toggle_mode=true
+        layer_buttons[id]=button
     ui.label(parent,"Tecido",14)
     parent.add_child(fabric)
     fabric.custom_minimum_size.y=44
@@ -42,6 +50,7 @@ func build(owner,parent:Control)->void:
 func refresh()->void:
     var state:Dictionary=game.cloth.wardrobe_state()
     for id in options:options[id].set_pressed_no_signal(id==state.active)
+    for id in layer_buttons:layer_buttons[id].set_pressed_no_signal(state.layers[id])
     mode.set_pressed_no_signal(game.interaction_mode.mode==1)
     mode.text="Voltar ao corpo" if game.interaction_mode.mode==1 else "Ajustar tecido por toque"
     var preset:int=game.cloth.preset_index

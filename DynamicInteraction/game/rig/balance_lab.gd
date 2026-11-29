@@ -22,7 +22,7 @@ func _ready()->void:
   var thigh:=sk.get_bone_global_rest(solver.bones["thigh_"+side]).origin
   var shin:=sk.get_bone_global_rest(solver.bones["shin_"+side]).origin
   var foot:=sk.get_bone_global_rest(solver.bones["foot_"+side])
-  rest_soles[side]=foot*profile.sole_offset
+  rest_soles[side]=foot*profile.sole_for(side)
   leg_length+=(thigh.distance_to(shin)+shin.distance_to(foot.origin))*.5
  balance.configure(profile,leg_length)
  solver.calculate_mass()
@@ -87,7 +87,7 @@ func tick(dt:float)->void:
  if walk:travel.x=sin(TAU*cycle)*size_*.065
  if movement==2:travel.y-=size_*squat_depth(elapsed*2.)
  if movement==3:lean=17.*(.5-.5*cos(elapsed*1.8))
- if movement==4:travel.x=-size_*.13
+ if movement==4:travel.x=solver.left_sign*size_*.13
  if movement==5:travel.x=size_*.55*sin(PI*clampf(elapsed/1.8,0.,1.))
  travel+=Vector3(balance.correction.x,0.,balance.correction.y)
  preview.travel=travel
@@ -122,7 +122,7 @@ func tick(dt:float)->void:
  adjust_reference(dt)
  solver.apply(preview,Vector2.ONE,dt)
  for side in ["l","r"]:
-  balance.verify_support(side,sk.to_global(solver.pose("foot_"+side)*profile.sole_offset))
+  balance.verify_support(side,sk.to_global(solver.pose("foot_"+side)*profile.sole_for(side)))
  balance.integrate(sk.to_global(solver.center_of_mass),dt)
 
 func adjust_reference(_dt:float)->void:

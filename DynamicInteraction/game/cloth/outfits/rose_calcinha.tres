@@ -1,0 +1,21 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+[ext_resource type="Script" path="res://cloth/garment_profile.gd" id="1"]
+[ext_resource type="Script" path="res://cloth/material_profile.gd" id="2"]
+[sub_resource type="Resource" id="fabric"]
+script = ExtResource("2")
+density = 115.0
+bend = 0.035
+[resource]
+script = ExtResource("1")
+id = "calcinha"
+label = "Calcinha"
+enabled_by_default = false
+meshes = PackedStringArray("CalcinhaRose")
+fabric = SubResource("fabric")
+support_band = Vector2(0.98, 1.105)
+cell_width = Vector3(0.19,0.15,0.12)
+travel = 0.018
+support_travel = 0.004
+loose_spring = 180.0
+authored_rest = 0.38
+collider_roles = PackedStringArray("pelvis","thigh_l","thigh_r","shin_l","shin_r","seat","ground")

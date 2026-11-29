@@ -1,0 +1,8 @@
+[gd_resource type="Resource" format=3]
+[ext_resource type="Script" path="res://rig/active/muscle_profile.gd" id="1"]
+[resource]
+script = ExtResource("1")
+radius_factor = {"pelvis":0.51,"abdomen":0.46,"chest":0.36,"head":0.145,"arm":0.155,"forearm":0.125,"hand":0.047,"thigh":0.185,"shin":0.109}
+max_force = PackedFloat32Array(550,500,135,129,96,68,480,410,790)
+max_torque = PackedFloat32Array(113,79,18,34,22,9,105,81,57)
+damping = PackedFloat32Array(1.0,1.0,0.96,0.95,1.0,1.0,1.04,1.04,1.02)

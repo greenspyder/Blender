@@ -66,6 +66,11 @@ static func prepare(model:Node3D,profile:Profile,deep:=false)->Dictionary:
     for role in profile.reference_angles:
         if not ids.has(role) or not profile.reference_angles[role] is Vector3 or not profile.reference_angles[role].is_finite():
             result.erros.append("Revise os ângulos de referência do papel "+str(role))
+    for role in profile.collider_boxes:
+        var box=profile.collider_boxes[role]
+        if not ids.has(role) or not box is Vector3 or not box.is_finite() or box[box.min_axis_index()]<=0.:
+            result.erros.append("Revise as dimensões do colisor de "+str(role))
+    attach_garments(model,sk,profile,result)
     if deep:inspect_meshes(model,sk,profile,result)
     result.skeleton=sk
     return result
@@ -98,6 +103,34 @@ static func normalize_skin(model:Node3D,sk:Skeleton3D,frame:Transform3D)->void:
         sk.set_bone_rest(i,canonical[i] if parent<0 else canonical[parent].affine_inverse()*canonical[i])
     sk.reset_bone_poses()
 
+static func attach_garments(model:Node3D,sk:Skeleton3D,profile:Profile,result:Dictionary)->void:
+    for asset in profile.garment_models:
+        if asset==null:
+            result.erros.append("Selecione a cena das peças adicionais.")
+            continue
+        var clothes=asset.instantiate()
+        model.add_child(clothes)
+        var parts=clothes.find_children("*","MeshInstance3D",true,false)
+        for node:MeshInstance3D in parts:
+            var source:=node.get_node_or_null(node.skeleton) as Skeleton3D
+            if source==null or node.skin==null:
+                result.erros.append("Exporte a peça com skin · "+str(node.name))
+                continue
+            var matches:=true
+            for i in node.skin.get_bind_count():
+                var bone:=str(node.skin.get_bind_name(i))
+                var a:=source.find_bone(bone)
+                var b:=sk.find_bone(bone)
+                if a<0 or b<0 or not source.get_bone_global_rest(a).origin.is_equal_approx(sk.get_bone_global_rest(b).origin):
+                    matches=false
+                    break
+            if not matches:
+                result.erros.append("Exporte a peça sobre o rig e a pose de bind do personagem · "+str(node.name))
+                continue
+            node.reparent(sk,true)
+            node.skeleton=node.get_path_to(sk)
+        clothes.free()
+
 static func inspect_meshes(model:Node3D,sk:Skeleton3D,profile:Profile,result:Dictionary)->void:
     var meshes:Dictionary={}
     var materials:Dictionary={}
@@ -122,6 +155,14 @@ static func inspect_meshes(model:Node3D,sk:Skeleton3D,profile:Profile,result:Dic
     for outfit in profile.outfits:
         if not outfit is Outfit or not outfit.compatible(profile.character_id,meshes):
             result.erros.append("Associe um figurino compatível com este personagem, suas malhas e zonas de apoio.")
+    var layer_ids:Dictionary={}
+    for layer in profile.layers:
+        if not layer is Outfit.Piece or not layer.valid() or layer_ids.has(layer.id):
+            result.erros.append("Revise o identificador e os parâmetros da camada de vestuário.")
+            continue
+        layer_ids[layer.id]=true
+        for slot in layer.meshes:
+            if not meshes.has(slot):result.erros.append("Associe a camada a uma malha existente · "+slot)
     for role in profile.optional_bones:
         if sk.find_bone(profile.optional_bones[role])<0:result.opcionais.append("Osso opcional ausente · "+str(role))
     for channel in ["smile","blink_l","blink_r","brows","jaw","gaze","emotion"]:

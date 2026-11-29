@@ -49,9 +49,15 @@ func make_segment(segment:Array)->void:
  var center:Vector3=(frame.origin+tip)*0.5
  var rotation:=Basis.IDENTITY
  var shape:Shape3D
- if kind=="foot":
+ if profile.collider_boxes.has(role):
   var box:=BoxShape3D.new()
-  var sole:Vector3=frame*profile.sole_offset
+  box.size=Vector3(profile.collider_boxes[role])*leg
+  center=frame.origin
+  span=box.size.length()
+  shape=box
+ elif kind=="foot":
+  var box:=BoxShape3D.new()
+  var sole:Vector3=frame*profile.sole_for(role.get_slice("_",1))
   var height:=maxf(absf(sole.y-frame.origin.y),leg*0.035)
   box.size=Vector3(profile.sole_half_width*leg*2,height,profile.sole_half_length*leg*2)
   center=sole+Vector3.UP*height*0.5

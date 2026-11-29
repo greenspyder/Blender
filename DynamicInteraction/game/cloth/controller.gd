@@ -30,6 +30,8 @@ var sources:Dictionary={}
 var garment_nodes:Dictionary={}
 var wardrobe_picker
 var default_outfit:=""
+var layers:Dictionary={}
+var layer_enabled:Dictionary={}
 
 func prepare_outfits(picker)->void:
     wardrobe_picker=picker
@@ -49,6 +51,11 @@ func prepare_outfits(picker)->void:
         for piece in outfit.pieces:
             if piece is Piece:
                 for slot in piece.meshes:slots[slot]=true
+    for layer in game.profile.layers:
+        if not layer is Piece or not layer.valid():continue
+        layers[layer.id]=layer
+        layer_enabled[layer.id]=layer.enabled_by_default
+        for slot in layer.meshes:slots[slot]=true
     for surface in picker.surfaces:
         var node:MeshInstance3D=surface.node
         var slot:=str(node.name)
@@ -67,6 +74,9 @@ func set_outfit(id:String,rebuild:=false)->bool:
     if id==outfit_id and not rebuild:return true
     var outfit:Resource=outfits[id]
     var pieces:Dictionary=outfit.by_mesh()
+    for id_ in layers:
+        if layer_enabled[id_]:
+            for slot in layers[id_].meshes:pieces[slot]=layers[id_]
     var fit_state:Dictionary={}
     var velocities:Dictionary={}
     if rebuild:
@@ -101,6 +111,14 @@ func set_outfit(id:String,rebuild:=false)->bool:
     outfit_id=id
     return true
 
+func set_layer_enabled(id:String,enabled:bool)->bool:
+    if not layers.has(id) or outfit_id.is_empty():return false
+    if layer_enabled[id]==enabled:return true
+    for slot in layers[id].meshes:
+        if not garment_nodes.has(slot):return false
+    layer_enabled[id]=enabled
+    return set_outfit(outfit_id,true)
+
 func wardrobe_state()->Dictionary:
     var result:Dictionary={}
     for id in outfits:
@@ -116,7 +134,7 @@ func wardrobe_state()->Dictionary:
         result[id]={"label":outfits[id].label,"pieces":pieces}
     var properties:Dictionary={}
     for field in Profile.FIELDS:properties[field]=material.get(field)
-    return {"active":outfit_id,"default":default_outfit,"outfits":result,"quality":quality,"material":properties,"accessory":accessory_enabled}
+    return {"layers":layer_enabled.duplicate(),"active":outfit_id,"default":default_outfit,"outfits":result,"quality":quality,"material":properties,"accessory":accessory_enabled}
 
 func configure(owner,picker)->void:
     game=owner;camera=game.camera
