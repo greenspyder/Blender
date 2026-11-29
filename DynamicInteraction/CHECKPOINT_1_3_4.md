@@ -51,3 +51,11 @@ Arquivos principais desta etapa: `gameplay/gameplay.gd`, `gameplay/ui/character_
 `player_interface_test`, `character_validator_test` e `character_lifecycle_test` aprovados no Godot 4.7.2. Dez trocas pelos cartões liberaram as referências fracas à cena, corpo e esqueleto anteriores. Sempre houve 16 corpos físicos ativos. Seleção inválida na abertura e durante o jogo, preferências por personagem e cadastro dinâmico de um terceiro perfil foram exercitados. Resultados em `validation_modular/trocas.log` e `perfis_catalogo.log`.
 
 Pendentes as etapas 6–7. Próxima ação: executar a regressão completa, comparar custos com a base e registrar as capturas do jogo.
+
+## 6/7 · Regressão, desempenho e capturas
+
+Concluída. 43 cenários de 43 aprovados, incluindo os 39 da base, e 123 scripts aprovados na análise de sintaxe. O ensaio de vestuário passou a usar uma cópia isolada do catálogo para garantir a execução nos dois modelos. A deformação local máxima medida foi de 15,00 e 12,53 mm para calcinha e sutiã da Rosé, e 15,04 e 12,14 mm para a BUBUROSTO. Ambos tiveram toque contextual, skin, materiais e colisores verificados. O teste do corpo usa a mesma precaução de isolamento.
+
+Arquivos desta etapa em `game/validation_modular/`: regressão e logs, oito capturas gráficas e dados de desempenho. As ferramentas são `tools/modular_benchmark.gd`, `tools/modular_capture.gd` e `tools/validate_gameplay.py`. As comparações de desktop usaram a base e2167ed no mesmo host. Também foram executados 36.000 passos contínuos por personagem, cinco minutos simulados em cada uma. A contagem de objetos se manteve constante durante essas sessões. Toque injetado no software, Linux headless e execução gráfica X11 foram registrados separadamente. Android físico continua sem medição. A falta das duas texturas de autoria continua visível nas capturas.
+
+Próxima ação: fechar os guias, montar os dois ZIPs, extrair e validar a distribuição.

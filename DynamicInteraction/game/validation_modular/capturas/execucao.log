@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+01_rose · (1100, 720) · rose · Em pé
+02_seletor · (1100, 720) · rose · Em pé
+03_rose_sentada · (1100, 720) · rose · Sentada
+04_buburosto · (1100, 720) · buburosto · Em pé
+05_buburosto_sentada · (1100, 720) · buburosto · Sentada
+06_acoes_simultaneas · (1100, 720) · buburosto · Em pé · 2 ações
+07_vertical · (486, 864) · buburosto · Em pé · 2 ações
+08_horizontal_figurinos · (950, 500) · buburosto · Em pé · 2 ações

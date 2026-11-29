@@ -1,0 +1,22 @@
+{
+  "aquecimento": 180,
+  "carga_ms": 871.544,
+  "corpos": 16,
+  "engine": "4.7.2-stable (official)",
+  "fps_fixo": 60,
+  "junta_max_m": 0.0013212354388088,
+  "memoria_final_bytes": 102939135,
+  "memoria_inicial_bytes": 102939499,
+  "objetos_fim": 2510,
+  "objetos_inicio": 2510,
+  "passos": 720,
+  "passos_s": 120,
+  "personagem": "buburosto",
+  "plataforma": "Linux",
+  "processador": "AMD EPYC 9V45 96-Core Processor",
+  "renderizador": "headless",
+  "tecido_fisica_us": 2922.59305555556,
+  "tecido_ultima_atualizacao_visual_us": 8527.46814404432,
+  "tempo_passo_ms": 5.00332916666667,
+  "valores_finitos": true
+}

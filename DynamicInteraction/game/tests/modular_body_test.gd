@@ -32,6 +32,7 @@ func exercise(p)->void:
     var game=Game.instantiate()
     game.profile=p
     game.character_catalog=game.character_catalog.duplicate()
+    game.character_catalog.characters=game.character_catalog.characters.duplicate()
     game.character_catalog.characters.assign([p])
     root.add_child(game)
     var tag:String=p.display_name+" · "

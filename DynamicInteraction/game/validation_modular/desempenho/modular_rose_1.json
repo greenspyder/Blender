@@ -1,0 +1,22 @@
+{
+  "aquecimento": 180,
+  "carga_ms": 923.626,
+  "corpos": 16,
+  "engine": "4.7.2-stable (official)",
+  "fps_fixo": 60,
+  "junta_max_m": 0.00141500763129443,
+  "memoria_final_bytes": 70275566,
+  "memoria_inicial_bytes": 70275614,
+  "objetos_fim": 2587,
+  "objetos_inicio": 2587,
+  "passos": 720,
+  "passos_s": 120,
+  "personagem": "rose",
+  "plataforma": "Linux",
+  "processador": "AMD EPYC 9V45 96-Core Processor",
+  "renderizador": "headless",
+  "tecido_fisica_us": 2559.58194444444,
+  "tecido_ultima_atualizacao_visual_us": 5096.82825484765,
+  "tempo_passo_ms": 4.05943055555556,
+  "valores_finitos": true
+}

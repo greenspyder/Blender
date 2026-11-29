@@ -1,13 +1,17 @@
 """Run from the project: python3 tools/validate_gameplay.py. Requires Godot on PATH."""
 from pathlib import Path
+import argparse
 import json
 import os
 import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-LOGS = ROOT / 'validation_player'
-LOGS.mkdir(exist_ok=True)
+parser = argparse.ArgumentParser()
+parser.add_argument('--output', type=Path, default=Path('validation_player'))
+args = parser.parse_args()
+LOGS = ROOT / args.output
+LOGS.mkdir(exist_ok=True, parents=True)
 
 def run(args, env):
     proc = subprocess.run(['godot', '--headless', '--path', str(ROOT), *args],
