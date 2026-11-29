@@ -1,5 +1,7 @@
 # Rosé no Godot · interação com o pirulito
 
+**Versão 1.3.3.2.4** · [Abrir o guia da interface do jogador](GUIA_JOGADOR_1_3_3_2_4.md). A seleção de corpo e câmera agora é feita pelo início do gesto.
+
 **Versão 1.3.3.2.3** · Extraia o projeto em uma pasta nova e importe o arquivo `project.godot` da raiz. [Abrir o guia de ações adaptativas e figurinos](GUIA_ACOES_TECIDOS_1_3_3_2_3.md)
 
 ## Histórico das versões anteriores
