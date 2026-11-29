@@ -1,0 +1,31 @@
+{
+  "blender": "5.1.2",
+  "fonte_blob": "42a1f73abd91dd2de1cd3b81c09c1fb943acfcc7",
+  "glb_sha256": "6177729532aea7619514604d0392861f56f73b4c55ef2a7288e11c78d74b87b1",
+  "blend_sha256": "af4ad43f5649017011708c755e5a47a44eb4cf5f3e7489253e0c3aafcbfaf5f3",
+  "ossos": 124,
+  "malhas": 16,
+  "imagens_embutidas": 7,
+  "alvos_por_malha": {
+    "Blusa": 0,
+    "Cabelo": 0,
+    "Calca": 0,
+    "Corpo": 23,
+    "Forro": 3,
+    "Mecha1": 0,
+    "Mecha2": 0,
+    "Mecha3": 0,
+    "Mecha4": 0,
+    "Mecha5": 0,
+    "Olhos": 0,
+    "Pescoco": 0,
+    "Quadril": 23,
+    "Rosto": 33,
+    "Sobrancelhas": 15,
+    "Sutia": 0
+  },
+  "arquivos_externos_ausentes": [
+    "kobeni_eyes.png",
+    "Avatar_Girl_Sword_Furina_Tex_Face_Diffuse.png"
+  ]
+}

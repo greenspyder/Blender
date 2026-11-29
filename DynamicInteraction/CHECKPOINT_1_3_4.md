@@ -17,3 +17,17 @@ Concluída. `rig/character_profile.gd` e `rig/rose_131.tres` separam os dados da
 Validação em Godot 4.7.2 headless. Perfil real da Rosé com zero erros e zero avisos. Os opcionais ausentes foram classificados separadamente. `tests/character_validator_test.gd` passou com perfis inválidos e conversão de escala. `tests/full_body_rig_test.gd` passou carregando explicitamente o perfil real, com os mesmos limites anteriores. Identificadas duas texturas externas do rosto da BUBUROSTO que não estão empacotadas nos arquivos Blender do repositório.
 
 Próxima ação: exportar a derivada em metros e validar seus dados reais na importação. Pendentes as etapas 3–7.
+
+### Complemento solicitado durante a etapa 3
+
+Durante a integração da BUBUROSTO, valide também a calcinha e o sutiã dos modelos existentes, garantindo que ambas as peças estejam disponíveis individualmente no sistema modular de figurinos da ROSE e da BUBUROSTO, com rigging, materiais, deformações e compatibilidade física adequados.
+
+Caso já estejam integradas, apenas valide e documente.
+
+## 3/7 · Pipeline Blender–Godot
+
+Concluída. A receita em `game/authoring/prepare_buburosto.py` prepara `BUBUROSTO_Jogo.blend` e `assets/buburosto.glb`. A derivada editável reabriu no Blender 5.1.2. A importação no Godot 4.7.2 contém uma armature, 124 ossos, 16 malhas com skin e sete imagens incorporadas. O perfil em `rig/buburosto.tres` passou no Character Validator. A leitura gráfica do bind foi feita em X11/OpenGL. Contagens e hashes estão em `validation_modular/importacao.json`.
+
+Os morphs corporais ativos e a transformação facial de autoria foram incorporados ao repouso. Os alvos faciais e os pesos deformadores válidos foram conservados na derivada. O GLB admite até oito influências por vértice. A preparação converteu curvas em malhas e corrigiu pesos de mão em 757 vértices da calça. Na calcinha foi identificada a peça fonte EUNJI. O sutiã é uma derivada curta do top de alça, pois a fonte não contém um sutiã isolado. A fonte da Rosé contém uma calcinha EUNJI preta. Ambas exigem registro individual e validação física na etapa 4.
+
+O original continua no blob registrado na etapa 1. A captura do bind confirma o impacto das duas texturas faciais ausentes, principalmente na íris. O exportador aceita os arquivos de autoria via `--textures`. Pendentes as etapas 4–7. Próxima ação: configurar músculos, solas, figurinos e validar a resposta das duas personagens.
