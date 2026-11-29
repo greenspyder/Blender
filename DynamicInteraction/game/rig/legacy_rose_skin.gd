@@ -3,6 +3,9 @@ extends RefCounted
 
 const HipSkin=preload("res://mechanics/hip_skin.gd")
 
+static func prepare(model:Node3D,sk:Skeleton3D,profile:Resource)->bool:
+ return add_limbs(model,sk,profile)
+
 static func add_limbs(model:Node3D,sk:Skeleton3D,profile:Resource)->bool:
  var body:=model.find_child(profile.mesh_roles.skin,true,false) as MeshInstance3D
  if sk.get_bone_count()!=9 or body==null or body.skin==null:return false

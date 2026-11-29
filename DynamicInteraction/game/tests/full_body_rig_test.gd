@@ -1,6 +1,6 @@
 extends SceneTree
 
-const Profile=preload("res://rig/character_profile.gd")
+const Rose=preload("res://rig/rose_131.tres")
 const Controller=preload("res://rig/full_body_pose.gd")
 const LAB=preload("res://rig/full_body_lab.tscn")
 const LEGACY=preload("res://assets/rig121.glb")
@@ -82,7 +82,7 @@ func run()->void:
  var authored:Skeleton3D=model.find_child("Skeleton3D",true,false)
  if authored==null:
   authored=model.find_children("*","Skeleton3D",true,false).front()
- var profile:=Profile.new()
+ var profile:=Rose.duplicate(true)
  check(authored.get_bone_count()==9 and profile.validate(authored).size()==7,"GLB 1.2.12 tem nove ossos e sete funções ausentes")
  scene=LAB.instantiate()
  root.add_child(scene)
@@ -163,7 +163,7 @@ func run()->void:
  step()
  check(scene.sk.get_bone_pose_rotation(rig.bones.shin_l).is_equal_approx(scene.sk.get_bone_rest(rig.bones.shin_l).basis.get_rotation_quaternion()),"controle das pernas pode ser desligado")
 
- var mapped:=Profile.new()
+ var mapped:=Rose.duplicate(true)
  var index:int=rig.bones.foot_l
  scene.sk.set_bone_name(index,"CustomFoot")
  mapped.bones.foot_l="CustomFoot"

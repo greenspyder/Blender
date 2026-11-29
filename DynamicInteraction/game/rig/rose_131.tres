@@ -1,4 +1,4 @@
-[gd_resource type="Resource" load_steps=6 format=3]
+[gd_resource type="Resource" load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://rig/character_profile.gd" id="1"]
 [ext_resource type="PackedScene" path="res://assets/rig121.glb" id="2"]
@@ -8,6 +8,9 @@
 
 [ext_resource type="Texture2D" path="res://gameplay/ui/rose.jpg" id="5"]
 
+[ext_resource type="Script" path="res://rig/legacy_rose_skin.gd" id="6"]
+[ext_resource type="Resource" path="res://rig/active/natural.tres" id="7"]
+
 [resource]
 script = ExtResource("1")
 character_id = "rose"
@@ -15,7 +18,25 @@ display_name = "Rosé"
 thumbnail = ExtResource("5")
 outfits = Array[Resource]([ExtResource("3"), ExtResource("4")])
 model = ExtResource("2")
-add_legacy_rose_bones = true
+bind_adapter = ExtResource("6")
+muscle_settings = ExtResource("7")
+neutral_morphs = PackedStringArray("idle_knees")
+bones = {
+ "pelvis":"Base", "lumbar":"Lumbar", "chest":"Spine", "head":"Head",
+ "upper_l":"UpperL", "fore_l":"ForeL", "palm_l":"PalmL",
+ "upper_r":"UpperR", "fore_r":"ForeR", "palm_r":"PalmR",
+ "thigh_l":"ThighL", "shin_l":"ShinL", "foot_l":"FootL",
+ "thigh_r":"ThighR", "shin_r":"ShinR", "foot_r":"FootR",
+}
+optional_bones = {"neck":"Neck", "clavicle_l":"ClavicleL", "clavicle_r":"ClavicleR", "toe_l":"ToeL", "toe_r":"ToeR"}
+shape_keys = PackedStringArray("blink_l", "blink_r", "smile", "brow_up", "mouth_open", "chest_press", "hip_press")
+mesh_roles = {
+ "skin":"Body", "face":"Face", "upper_clothes":["Dress","Ribbon"],
+ "lower_clothes":["Shorts","PocketL","PocketR"], "shoes":["Slipper","Slipper_001"],
+}
+facial_channels = {"smile":["Face/smile"],"blink_l":["Eyes/blink_l","Face/blink_l"],"blink_r":["Eyes/blink_r","Face/blink_r"],"brows":["Face/brow_up"],"jaw":["Face/mouth_open"]}
+hair_parts = PackedStringArray("Hair","Locks")
+hair_attachment = "head"
 garment_fit_regions = Array[Dictionary]([{
 "piece": "Dress", "label": "Alça", "center": Vector3(0.122, 1.656, 0), "extent": Vector3(0.086, 0.089, 0.23), "mirror": true, "travel": 0.038
 }, {

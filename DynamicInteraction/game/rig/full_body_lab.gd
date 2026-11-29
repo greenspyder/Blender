@@ -1,7 +1,7 @@
 extends Node3D
 
 const Profile=preload("res://rig/character_profile.gd")
-const Legacy=preload("res://rig/legacy_rose_skin.gd")
+const Validator=preload("res://rig/character_validator.gd")
 const FullBody=preload("res://rig/full_body_pose.gd")
 const POSES:=["Em pé", "Transferência E", "Transferência D", "Inclinar", "Sentar · referência", "Suspender", "Reclinar · referência"]
 const JOINTS:={
@@ -41,27 +41,19 @@ func _ready()->void:
   show_message(content,"O modelo precisa de uma raiz Node3D.")
   return
  $Model.add_child(model)
- var skeletons:=model.find_children("*","Skeleton3D",true,false)
- if not profile.skeleton_path.is_empty():
-  sk=model.get_node_or_null(profile.skeleton_path) as Skeleton3D
- elif skeletons.size()==1:sk=skeletons[0]
- elif skeletons.size()>1:
-  show_message(content,"Escolha o Skeleton3D do personagem no perfil.")
+ var prepared:=Validator.prepare(model,profile)
+ if not prepared.erros.is_empty():
+  show_message(content,"\n".join(prepared.erros))
   return
- if sk==null:
-  show_message(content,"O modelo precisa de um Skeleton3D.")
-  return
- if profile.add_legacy_rose_bones and not profile.validate(sk).is_empty():
-  if not Legacy.add_limbs(model,sk,profile):
-   show_message(content,"O adaptador serve para o rig legado específico da Rosé.")
-   return
+ sk=prepared.skeleton
  var errors:=solver.configure(sk,profile)
  if not errors.is_empty():
   show_message(content,"\n".join(errors))
   return
  for mesh:MeshInstance3D in model.find_children("*","MeshInstance3D",true,false):
-  var index:=mesh.find_blend_shape_by_name("idle_knees")
-  if index>=0:mesh.set_blend_shape_value(index,0.)
+  for morph in profile.neutral_morphs:
+   var index:=mesh.find_blend_shape_by_name(morph)
+   if index>=0:mesh.set_blend_shape_value(index,0.)
  create_overlay()
  add_controls(content)
  choose_pose(0)

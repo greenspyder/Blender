@@ -22,23 +22,34 @@ const MASS_SEGMENTS := [
 @export var character_id:String
 @export var outfits:Array[Resource]=[]
 @export var model:PackedScene
-@export var add_legacy_rose_bones:=false
+# Compatibilidade com perfis salvos até a versão 1.3.3.2.4.
+var add_legacy_rose_bones:bool:
+ get:return bind_adapter!=null
+ set(value):bind_adapter=load("res://rig/legacy_rose_skin.gd") if value else null
 @export_node_path("Skeleton3D") var skeleton_path:NodePath
 ## Região elipsoidal no bind da peça, curso em comprimentos de perna.
 @export var garment_fit_regions:Array[Dictionary]=[]
-@export var bones:Dictionary={
- "pelvis":"Base", "lumbar":"Lumbar", "chest":"Spine", "head":"Head",
- "upper_l":"UpperL", "fore_l":"ForeL", "palm_l":"PalmL",
- "upper_r":"UpperR", "fore_r":"ForeR", "palm_r":"PalmR",
- "thigh_l":"ThighL", "shin_l":"ShinL", "foot_l":"FootL",
- "thigh_r":"ThighR", "shin_r":"ShinR", "foot_r":"FootR",
-}
-@export var optional_bones:Dictionary={"neck":"Neck", "clavicle_l":"ClavicleL", "clavicle_r":"ClavicleR", "toe_l":"ToeL", "toe_r":"ToeR"}
-@export var shape_keys:PackedStringArray=["blink_l", "blink_r", "smile", "brow_up", "mouth_open", "chest_press", "hip_press"]
-@export var mesh_roles:Dictionary={
- "skin":"Body", "face":"Face", "upper_clothes":["Dress","Ribbon"],
- "lower_clothes":["Shorts","PocketL","PocketR"], "shoes":["Slipper","Slipper_001"],
-}
+@export var bones:Dictionary={}
+@export var optional_bones:Dictionary={}
+@export var shape_keys:PackedStringArray
+@export var mesh_roles:Dictionary={}
+@export var bind_adapter:Script
+@export var model_scale:=1.0
+@export var model_orientation_degrees:=Vector3.ZERO
+@export var muscle_settings:Resource
+## Offsets no referencial local de cada pé, em metros após normalização.
+@export var sole_offsets:Dictionary={}
+@export var neutral_morphs:PackedStringArray
+## Cada canal contém entradas Malha/Morph ou @nome_de_osso.
+@export var facial_channels:Dictionary={}
+@export var hair_parts:PackedStringArray
+@export var hair_attachment:String
+@export var hair_auxiliary_bones:PackedStringArray
+## Malha → nomes dos materiais que exigem textura de cor.
+@export var textured_materials:Dictionary={}
+@export var source_warnings:PackedStringArray
+## Ângulos de repouso por papel, no referencial anatômico da pose.
+@export var reference_angles:Dictionary={}
 @export_group("Limites articulares · graus")
 @export var pelvis_limit:=Vector3(28.,32.,20.)
 @export var lumbar_limit:=Vector3(26.,24.,18.)
@@ -71,9 +82,16 @@ const MASS_SEGMENTS := [
 @export_range(0.,1.,.05) var balance_gain:=.65
 @export_flags_3d_physics var ground_mask:=1
 
+func sole_for(side:String)->Vector3:
+ return sole_offsets.get(side,sole_offset)
+
+func capabilities()->Dictionary:
+ return {"body":true,"outfits":not outfits.is_empty(),"facial":facial_channels.keys(),"hair":not hair_parts.is_empty()}
+
 func resolve(sk:Skeleton3D)->Dictionary:
  var ids:Dictionary={}
- for role in bones:ids[role]=sk.find_bone(bones[role])
+ for role in PARENTS.keys()+["pelvis"]:
+  ids[role]=sk.find_bone(bones[role]) if bones.has(role) else -1
  return ids
 
 func validate(sk:Skeleton3D)->PackedStringArray:
