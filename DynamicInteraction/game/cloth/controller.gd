@@ -20,6 +20,9 @@ var hold_plane:=Plane()
 var hold_origin:=Vector3.ZERO
 var selected_accessory:=false
 var selected_worn:=false
+var held_piece: String
+var pull_offset := Vector3.ZERO
+var dropped: Dictionary = {}
 var camera:Camera3D
 var preset_index:=1
 const Outfit=preload("res://cloth/outfit_profile.gd")
@@ -50,6 +53,8 @@ func prepare_outfits(picker)->void:
         if not outfit is Outfit:continue
         for piece in outfit.pieces:
             if piece is Piece:
+                layers[piece.id]=piece
+                layer_enabled[piece.id]=true
                 for slot in piece.meshes:slots[slot]=true
     for layer in game.profile.layers:
         if not layer is Piece or not layer.valid():continue
@@ -73,10 +78,10 @@ func set_outfit(id:String,rebuild:=false)->bool:
     if not outfits.has(id):return false
     if id==outfit_id and not rebuild:return true
     var outfit:Resource=outfits[id]
-    var pieces:Dictionary=outfit.by_mesh()
-    for id_ in layers:
-        if layer_enabled[id_]:
-            for slot in layers[id_].meshes:pieces[slot]=layers[id_]
+    var pieces:Dictionary={}
+    for piece in outfit.pieces + game.profile.layers:
+        if layer_enabled.get(piece.id,false):
+            for slot in piece.meshes:pieces[slot]=piece
     var fit_state:Dictionary={}
     var velocities:Dictionary={}
     if rebuild:
@@ -116,11 +121,16 @@ func set_layer_enabled(id:String,enabled:bool)->bool:
     if layer_enabled[id]==enabled:return true
     for slot in layers[id].meshes:
         if not garment_nodes.has(slot):return false
+    if enabled and dropped.has(id):
+        dropped[id].queue_free()
+        dropped.erase(id)
     layer_enabled[id]=enabled
     return set_outfit(outfit_id,true)
 
 func reset_outfit()->void:
-    for id in layers:layer_enabled[id]=layers[id].enabled_by_default
+    for item in dropped.values():item.queue_free()
+    dropped.clear()
+    for id in layers:layer_enabled[id]=not layers[id] in game.profile.layers or layers[id].enabled_by_default
     set_outfit(default_outfit,true)
 
 func wardrobe_state()->Dictionary:
@@ -224,6 +234,8 @@ func begin(pixel:Vector2,garment_hit:Dictionary)->bool:
     if garment_hit.is_empty():return false
     if not worn.begin_grip(garment_hit):return false
     selected_worn=true
+    held_piece=worn.piece_map[str(garment_hit.surface.node.name)].id
+    pull_offset=Vector3.ZERO
     hold_origin=garment_hit.p
     hold_plane=Plane(camera.global_basis.z,hold_origin)
     feedback=worn.held_region.label if worn.held_region else "Tecido"
@@ -231,14 +243,61 @@ func begin(pixel:Vector2,garment_hit:Dictionary)->bool:
 func drag(pixel:Vector2)->void:
     var target=hold_plane.intersects_ray(camera.project_ray_origin(pixel),camera.project_ray_normal(pixel))
     if target==null:return
-    if selected_worn:worn.move_grip(target-hold_origin)
+    if selected_worn:
+        pull_offset=target-hold_origin
+        worn.move_grip(pull_offset)
+        feedback="Solte para retirar" if pull_offset.length()>=game.core.leg*.32 else layers[held_piece].label
     elif selected_accessory:accessory.solver.hold.goal=hold_origin+(target-hold_origin).limit_length(game.core.leg*.55)
 func release(commit:=true)->void:
     if selected_accessory:accessory.solver.release()
-    if selected_worn:worn.release_grip(commit)
+    var remove_piece:bool=selected_worn and commit and pull_offset.length()>=game.core.leg*.32
+    if selected_worn:worn.release_grip(commit and not remove_piece)
     selected_accessory=false
     selected_worn=false
     feedback=""
+    if remove_piece:
+        drop_garment(held_piece)
+        set_layer_enabled(held_piece,false)
+        game.save_preferences()
+
+func drop_garment(id:String)->void:
+    # Congela a pose exibida na soltura. O item removido deixa de influenciar o ragdoll.
+    var mesh:=ArrayMesh.new()
+    for record in worn.records:
+        if record.piece.id!=id:continue
+        var surface:Dictionary=record.surface
+        wardrobe_picker.update_surface(surface)
+        var arrays:Array=[]
+        arrays.resize(Mesh.ARRAY_MAX)
+        var vertices:=PackedVector3Array()
+        for i in surface.vertices.size():
+            vertices.append(wardrobe_picker.vertex(surface,i)-hold_origin)
+        arrays[Mesh.ARRAY_VERTEX]=vertices
+        arrays[Mesh.ARRAY_TEX_UV]=record.arrays[Mesh.ARRAY_TEX_UV]
+        arrays[Mesh.ARRAY_INDEX]=surface.indices
+        var st:=SurfaceTool.new()
+        st.create_from_arrays(arrays)
+        st.generate_normals()
+        st.set_material(record.material)
+        st.commit(mesh)
+    if mesh.get_surface_count()==0:return
+    var body:=RigidBody3D.new()
+    body.collision_layer=0
+    body.collision_mask=game.profile.ground_mask
+    body.mass=.15
+    var visual:=MeshInstance3D.new()
+    visual.mesh=mesh
+    body.add_child(visual)
+    var collider:=CollisionShape3D.new()
+    var shape:=BoxShape3D.new()
+    shape.size=mesh.get_aabb().size.max(Vector3.ONE*.008)
+    collider.shape=shape
+    collider.position=mesh.get_aabb().get_center()
+    body.add_child(collider)
+    add_child(body)
+    body.global_position=hold_origin+pull_offset.limit_length(game.core.leg*.6)
+    dropped[id]=body
+
 func reset()->void:
     release()
     worn.reset()

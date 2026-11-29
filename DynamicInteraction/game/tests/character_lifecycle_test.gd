@@ -31,8 +31,8 @@ func run()->void:
     game.set_sensitivity(1.6)
     game.framing.yaw=41.
     game.set_physics_quality(0)
-    game.cloth.set_outfit("passeio")
-    game.cloth.set_layer_enabled("sutia",true)
+    game.cloth.set_layer_enabled("blusa",false)
+    game.cloth.set_layer_enabled("sutia",false)
     game.request_action("head",true)
     game.save_preferences()
     var loads:=PackedInt32Array()
@@ -62,9 +62,9 @@ func run()->void:
         check(game.composer.base==0 and not game.composer.actions.head.enabled,"estado físico novo "+id)
         check(is_equal_approx(game.framing.yaw,41.) and is_equal_approx(game.camera_sensitivity,1.6) and game.cloth.quality==0,"preferências globais "+id)
         if id=="rose":
-            check(game.cloth.outfit_id=="passeio" and game.cloth.layer_enabled.sutia,"figurino da Rosé restaurado")
+            check(not game.cloth.layer_enabled.blusa and not game.cloth.layer_enabled.sutia,"figurino da Rosé restaurado")
         else:
-            check(not game.cloth.layer_enabled.sutia,"sutiã independente por perfil")
+            check(game.cloth.layer_enabled.sutia,"sutiã independente por perfil")
     print("Ciclo de vida · trocas em ms ",loads," · objetos vivos ",objects," · ",errors)
     game.free()
     quit(0 if errors.is_empty() else 1)

@@ -19,6 +19,7 @@ stretch = 0.000014
 [sub_resource type="Resource" id="top"]
 script = ExtResource("2")
 id = "blusa"
+label = "Blusa"
 meshes = PackedStringArray("Dress", "Ribbon")
 fabric = SubResource("top_fabric")
 support_band = Vector2(1.44, 1.60)
@@ -32,6 +33,7 @@ collider_roles = PackedStringArray("pelvis", "lumbar", "chest", "upper_l", "uppe
 [sub_resource type="Resource" id="bottom"]
 script = ExtResource("2")
 id = "short"
+label = "Short"
 meshes = PackedStringArray("Shorts", "PocketL", "PocketR")
 fabric = SubResource("bottom_fabric")
 support_band = Vector2(0.98, 1.102)

@@ -3,7 +3,6 @@
 [ext_resource type="Script" path="res://rig/character_profile.gd" id="1"]
 
 [ext_resource type="Resource" path="res://cloth/outfits/original.tres" id="3"]
-[ext_resource type="Resource" path="res://cloth/outfits/passeio.tres" id="4"]
 
 [ext_resource type="Texture2D" path="res://gameplay/ui/rose.jpg" id="5"]
 
@@ -18,7 +17,7 @@ script = ExtResource("1")
 character_id = "rose"
 display_name = "Rosé"
 thumbnail = ExtResource("5")
-outfits = Array[Resource]([ExtResource("3"), ExtResource("4")])
+outfits = Array[Resource]([ExtResource("3")])
 model_path = "res://assets/rig121.glb"
 bind_adapter = ExtResource("6")
 muscle_settings = ExtResource("7")

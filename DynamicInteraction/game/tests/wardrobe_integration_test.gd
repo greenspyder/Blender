@@ -39,6 +39,9 @@ func run()->void:
         reference[slot]=record.arrays[Mesh.ARRAY_VERTEX]
     var economical:int=cloth.worn.grid_count
     check(not cloth.set_outfit("inexistente") and cloth.outfit_id==original,"troca inválida atômica")
+    check(not cloth.outfits.has("passeio"),"túnica ausente do catálogo")
+    # O recurso arquivado ainda exercita substituição do corte em catálogo de teste.
+    cloth.outfits["passeio"]=load("res://cloth/outfits/passeio.tres")
     check(cloth.set_outfit("passeio"),"troca de conjunto")
     var description:Dictionary=cloth.wardrobe_state()
     check(description.active=="passeio" and description.outfits.passeio.pieces[0].fabric.has("bend"),"perfil de peça consultável")

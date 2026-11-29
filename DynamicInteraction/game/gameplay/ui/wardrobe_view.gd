@@ -20,7 +20,7 @@ func build(owner,parent:Control)->void:
         options[id]=b
     for id in game.cloth.layers:
         var layer=game.cloth.layers[id]
-        var button:Button=ui.button(parent,layer.label,"Vestuário",func():
+        var button:Button=ui.button(parent,layer.label if not layer.label.is_empty() else layer.id.capitalize(),"Vestuário",func():
             if game.cloth.set_layer_enabled(id,not game.cloth.layer_enabled[id]):game.save_preferences()
             refresh())
         button.toggle_mode=true
