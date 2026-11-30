@@ -567,7 +567,7 @@ func tick_reference(dt:float)->void:
 
 func custom_support()->float:
     # A sustentação cede quando a referência desloca o peso para fora dos apoios.
-    var points:=core.support_outline(seat,true)
+    var points:=core.support_outline(seat,not core.floor_pose)
     if points.is_empty():return 0.
     var hull:=Geometry2D.convex_hull(points)
     var target:=sk.to_global(solver.center_of_mass)

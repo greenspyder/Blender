@@ -114,16 +114,85 @@ func add_controls(_content:VBoxContainer)->void:
 func update_camera()->void:
     if camera!=null:framing.apply(camera)
 
+var floor_entry_time:=0.
+var rise_from_knees:=0.
+
 func select_base(index:int)->void:
+    floor_entry_time=0.
+    rise_from_knees=1.15 if composer.base==6 and index in [7,8] else 0.
     if ready_to_pose:start_pose_transition()
     observation_time=0.
     composer.select_base(index)
+    if index==0 and ready_to_pose and core.state in [0,1] and core.bodies.pelvis.global_position.y<core.leg*.58:
+        select_state(4)
     if index==5:
         select_reference_mode(ReferenceMode.CUSTOM)
     else:
         select_reference_mode(ReferenceMode.AUTOMATIC)
         select_move(6 if index==1 else (1 if index==4 else 0))
+    if ready_to_pose and (index>=6 or core.floor_pose):
+        transition_duration=maxf(transition_seconds,1.15)
     interface.refresh_actions()
+
+func tick(dt:float)->void:
+    if rise_from_knees>0.:
+        rise_from_knees=maxf(0.,rise_from_knees-dt)
+        super(dt)
+        if rise_from_knees==0.:
+            start_pose_transition()
+            transition_duration=1.2
+        return
+    if composer.base<6:
+        super(dt)
+        return
+    # Reutiliza o rig e o compositor. A referência global pode girar no chão;
+    # os limites relativos de ombro, quadril, joelho e coluna continuam ativos.
+    $Model.position=Vector3.ZERO
+    floor_entry_time+=dt
+    var unloading:=1.-smoothstep(.8,1.85,floor_entry_time)
+    var kneeling:=composer.base==6
+    var prone:=composer.base==8
+    var request:=preview.duplicate()
+    for key in request:request[key]=Vector3.ZERO
+    for side in ["l","r"]:
+        request["arm_"+side]=Vector3(24.,48. if prone else 20.,0.)
+        request["swing_"+side]=Vector3(42. if prone else 0.,0.,0.)
+        request["hip_"+side]=Vector3(-12. if kneeling else -4.-(12. if prone else 52.)*unloading,0.,0.)
+        request["knee_"+side]=Vector3(108. if kneeling else 8.+56.*unloading,0.,0.)
+        request["ankle_"+side]=Vector3(-20. if kneeling else 0.,0.,0.)
+    request.head=Vector3(-8.,20. if prone else 0.,0.)
+    composer.apply(request,core.leg)
+    solver.apply(request,Vector2.ZERO,dt)
+    var pelvis:=solver.pose("pelvis")
+    if not kneeling:
+        var lying:=Basis(Vector3.RIGHT,-PI*.5)
+        if prone:lying=Basis(Vector3.BACK,PI)*lying
+        pelvis.basis=lying*pelvis.basis
+        sk.set_bone_global_pose(solver.bones.pelvis,pelvis)
+    var lowest:=INF
+    for role in core.bodies:
+        if kneeling and role not in ["shin_l","shin_r","thigh_l","thigh_r"]:continue
+        if not kneeling and role not in ["head","pelvis","lumbar","chest"]:continue
+        var shape:CollisionShape3D=core.bodies[role].get_child(0)
+        var frame:Transform3D=sk.global_transform*solver.pose(role)*core.offsets[role]*shape.transform
+        var extent:=0.
+        if shape.shape is CapsuleShape3D:
+            extent=shape.shape.radius+absf(frame.basis.y.y)*(shape.shape.height*.5-shape.shape.radius)
+        elif shape.shape is BoxShape3D:
+            var size_:Vector3=shape.shape.size
+            extent=.5*Vector3(frame.basis.x.y,frame.basis.y.y,frame.basis.z.y).abs().dot(size_)
+        elif shape.shape is SphereShape3D:extent=shape.shape.radius
+        lowest=minf(lowest,frame.origin.y-extent)
+    var normal:Vector3=$Ground.global_basis.y
+    var current:=sk.to_global(pelvis.origin)
+    var floor_y:float=$Ground.global_position.y-(normal.x*(current.x-$Ground.global_position.x)+normal.z*(current.z-$Ground.global_position.z))/maxf(.1,normal.y)
+    var clearance:=0.
+    if not transition_from.is_empty() and not kneeling:
+        clearance=sin(PI*clampf(transition_elapsed/transition_duration,0.,1.))*.16*core.leg
+    pelvis.origin+=sk.global_basis.inverse()*Vector3.UP*(floor_y-lowest-core.leg*.025+clearance)
+    sk.set_bone_global_pose(solver.bones.pelvis,pelvis)
+    balance.contacts.clear()
+    solver.calculate_mass()
 
 func adjust_reference(dt:float)->void:
     super(dt)
@@ -197,6 +266,8 @@ func step_adjustment(side:String)->Vector3:
     return core.support_response.feet[side] if core.adaptive_stance else Vector3.ZERO
 
 func tick_reference(dt:float)->void:
+    var low_custom:bool=mode==ReferenceMode.CUSTOM and not pose_draft.is_empty() and absf(pose_draft.angles.pelvis.x)>48.
+    core.floor_pose=low_custom or (mode==ReferenceMode.AUTOMATIC and composer.base>=6) or (core.floor_pose and not transition_from.is_empty())
     core.adaptive_stance=mode==ReferenceMode.AUTOMATIC and composer.base in [0,2,3] and movement==0
     observation_time-=dt
     if observation_time<=0.:

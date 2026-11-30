@@ -1,6 +1,6 @@
 extends RefCounted
 
-const BASES := ["Em pé","Sentada","Agachada","Inclinação","Caminhada","Personalizada"]
+const BASES := ["Em pé","Sentada","Agachada","Inclinação","Caminhada","Personalizada","Ajoelhada","Deitada","De bruços"]
 const PARAMETERS := {"intensity":Vector2(0,1), "amplitude":Vector2(0,1), "speed":Vector2(.1,3)}
 # Limites da pelve em comprimentos de perna, rotações em graus. Maior prioridade recebe a margem primeiro.
 const ACTIONS := {

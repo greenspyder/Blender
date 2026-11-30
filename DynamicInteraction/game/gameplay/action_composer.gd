@@ -13,7 +13,7 @@ func _init()->void:
     order=Library.ACTIONS.keys()
     order.sort_custom(func(a,b):return Library.ACTIONS[a].priority>Library.ACTIONS[b].priority)
     for key in order:
-        actions[key]={"enabled":false,"paused":false,"repeat":true,"speed":1.,"intensity":1.,"amplitude":1.,"phase":0.,"weight":0.}
+        actions[key]={"enabled":false,"paused":false,"repeat":true,"speed":1.,"intensity":1.,"amplitude":1.,"phase":0.,"weight":0.,"drive":1.}
 
 func select_base(index:int)->void:
     base=clampi(index,0,Library.BASES.size()-1)
@@ -57,6 +57,7 @@ func advance(dt:float)->void:
     lateral_share=move_toward(lateral_share,support*control,dt*3.)
     for key in order:
         var a:Dictionary=actions[key]
+        a.drive=move_toward(a.drive,float(a.intensity)*float(a.amplitude),dt*3.)
         var running:bool=a.enabled and reason(key).is_empty()
         a.weight=move_toward(a.weight,1. if running else 0.,dt*3.)
         if running and not a.paused:
@@ -69,7 +70,7 @@ func advance(dt:float)->void:
 
 func value(key:String)->float:
     var a:Dictionary=actions[key]
-    return sin(a.phase)*a.weight*a.intensity*a.amplitude
+    return sin(a.phase)*a.weight*a.drive
 
 func active_text()->String:
     var names:=PackedStringArray()
@@ -88,7 +89,7 @@ func offsets()->Dictionary:
         match spec.strategy:
             "leg_travel":
                 var cycle:float=GroundMotion.squat_depth(a.phase)/float(spec.limit)
-                contributions.pelvis=squat_travel*cycle*float(a.weight)*float(a.intensity)*float(a.amplitude)
+                contributions.pelvis=squat_travel*cycle*float(a.weight)*float(a.drive)
             "flexion":
                 var used:Vector3=result.get("pelvis",Vector3.ZERO)
                 var budget:=maxf(0.,float(context.down)+minf(0.,used.y))

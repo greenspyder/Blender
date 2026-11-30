@@ -188,7 +188,7 @@ func drive(dt:float,stance:Dictionary,support_fraction:float=1.,reference_streng
   var f:=Vector3.ZERO
   if not active_support.is_empty():
    f=(delta*k-b.linear_velocity*d+Vector3.UP*gravity*settings.weight_assist*minf(gain[role],1.))*b.mass
-   if role.begins_with("foot_") and not stance.has(role.right(1)):
+   if not floor_pose and role.begins_with("foot_") and not stance.has(role.right(1)):
     var side:String=role.right(1)
     var swing_mass:float=b.mass+bodies["shin_"+side].mass+0.5*bodies["thigh_"+side].mass
     f=(delta*k-b.linear_velocity*d+Vector3.UP*gravity*minf(gain[role],1.))*swing_mass
@@ -225,6 +225,16 @@ func drive(dt:float,stance:Dictionary,support_fraction:float=1.,reference_streng
    torque=torque.limit_length(settings.max_torque[g]*authority)
   if parent!=null:parent.apply_torque(-torque)
   elif active_support.is_empty():torque=Vector3.ZERO
+  if floor_pose and not active_support.is_empty() and role in ["pelvis","chest","lumbar"]:
+   # O contato permite um momento externo. Limite pela carga, braço de
+   # alavanca corporal e orçamento do grupo; os pares articulares permanecem internos.
+   var world_error:Quaternion=(target_basis*b.global_basis.inverse()).orthonormalized().get_rotation_quaternion()
+   if world_error.w<0.:world_error=-world_error
+   var direction:=Vector3(world_error.x,world_error.y,world_error.z)
+   var angle:=2.*atan2(direction.length(),world_error.w)
+   var moment:float=minf(settings.max_torque[g],b.mass*gravity*leg)
+   var effort:Vector3=(direction.normalized()*angle*2.4-b.angular_velocity*.34)*moment*authority
+   torque=(torque+effort).limit_length(settings.max_torque[g]*authority)
   if parent==null:torque*=support_response.traction
   b.apply_torque(torque)
   applied_torque[role]=torque
