@@ -1,0 +1,11 @@
+# ROSE 1.3.5 · controle corporal adaptativo
+
+Base publicada a106218. A validação da base ocorreu no Godot 4.7.2 em Linux.
+
+## Auditoria e plano anterior à implementação
+
+1. ActiveBody.drive já aplica torques relativos em pares no ar. A força de translação depende de contato, mas qualquer contato ativa molas para todos os segmentos e o mesmo ganho disputa o membro puxado. Preservar juntas, massas, malha e integração. Distribuir a influência da pega por segmento, suavizar soltura e limitar a reação do apoio sob desequilíbrio.
+2. GroundBalance estima solas e usa IK da referência. ActiveBody mede contatos físicos e centro de massa. Unificar a decisão de passo sobre a projeção prevista do centro de massa e a geometria real do apoio. Aplicar compensações à referência antes de calcular torques, mantendo a capacidade de queda e os estados relaxados.
+3. O modo de corpo da cena principal aceita apenas um drag_id. A câmera, o tecido e o contato local já possuem rotas distintas. Reutilizar a força e a identificação de superfície do primeiro vínculo para uma segunda pega independente. Tratar cancelamento e perda de foco.
+4. As bases públicas não incluem joelhos ou decúbito. PoseReference interpola poses e limita ângulos relativos, mas a atitude global da pelve tem um limite pensado para ficar em pé. Permitir orientação global para posturas no chão e manter limites das articulações. ActionComposer continua dono das ações e das fases.
+5. Validar as duas personagens em condições equivalentes à base, gerar vídeos da cena principal, inspecionar imagens e reimportar o ZIP. Documentar medições e limites.
