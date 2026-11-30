@@ -15,3 +15,5 @@ Etapa 1 validada. Duas pegas independentes e liberação em ordem inversa no vie
 Etapa 2 validada. Em cada perfil, o impulso lateral de 0,50 × √(gravidade × perna) acionou um passo com elevação contínua do alvo e retorno ao apoio dos dois pés. O ensaio usa o motor físico real e mede contatos na cena.
 
 Etapa 3 validada. A sequência sentada → agachada → ajoelhada → deitada → de bruços → personalizada → em pé manteve contato físico e a orientação esperada nas duas personagens. O ensaio percorre as bases com olhar e braços ativos e verifica a separação das juntas e a altura final da pelve.
+
+Etapa 4 validada. A primeira gravação expôs rotação livre em suspensão por um pino na pelve. Para o gesto do jogador, a pega no tronco agora transmite momento limitado conforme o peso sustentado e o estado muscular. O novo ensaio mede a orientação física da cabeça em relação à pelve por 209 ticks sem chão. Rosé e BUBUROSTO ficaram acima de 0,99 no eixo vertical durante a janela estável.

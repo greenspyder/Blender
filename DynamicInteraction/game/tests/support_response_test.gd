@@ -19,7 +19,7 @@ func run()->void:
             peak=maxf(peak,g.core.support_response.brace)
             for offset in g.core.support_response.feet.values():lift=maxf(lift,offset.y)
         print(profile.character_id," · passos ",g.core.support_response.steps-steps," · proteção ",peak," · apoios finais ",g.core.active_support," · altura pelve/perna ",g.core.bodies.pelvis.global_position.y/g.core.leg)
-        if g.core.support_response.steps==steps or peak<=0. or lift<.08 or not g.core.com.is_finite():errors.append(profile.character_id)
+        if g.core.support_response.steps==steps or peak<=0. or lift<.08 or not g.core.com.is_finite() or "foot_l" not in g.core.active_support or "foot_r" not in g.core.active_support:errors.append(profile.character_id)
         g.free()
     print("Perturbação e apoios · ",errors)
     quit(int(not errors.is_empty()))

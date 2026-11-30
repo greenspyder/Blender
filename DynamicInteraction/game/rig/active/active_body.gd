@@ -256,7 +256,20 @@ func apply_grip(role:String,local_point:Vector3,goal:Vector3,dt:float)->Dictiona
  var d:float=2.*sqrt(k)*settings.damping[group]
  var acceleration:=((goal-body.global_position-arm)*k-velocity*d)/(1.+dt*d)
  var force:Vector3=(acceleration*profile.mass_kg).limit_length(settings.max_force[group])
- var torque:=arm.cross(force).limit_length(settings.max_torque[group])
+ var torque:=arm.cross(force)
+ if role in ["chest","lumbar","pelvis"] and targets.has(role):
+  # A mão que sustenta o tronco também transmite um momento de reação limitado.
+  # O peso apoiado na mão controla a transição entre tração pontual e sustentação.
+  var weight_share:=smoothstep(.35,.92,force.y/(profile.mass_kg*gravity))
+  var grip_authority:float=weight_share*minf(1.,settings.state_strength[state])
+  var goal_basis:Basis=targets[role].basis.orthonormalized()
+  var error:Quaternion=(goal_basis*body.global_basis.inverse()).orthonormalized().get_rotation_quaternion()
+  if error.w<0.:error=-error
+  var direction:=Vector3(error.x,error.y,error.z)
+  var turn:=direction.normalized()*2.*atan2(direction.length(),error.w)
+  var restoring:Vector3=(turn*1.5-body.angular_velocity*.30)*settings.max_torque[group]
+  torque=torque.lerp(restoring.limit_length(settings.max_torque[group]),grip_authority)
+ torque=torque.limit_length(settings.max_torque[group])
  body.apply_central_force(force)
  body.apply_torque(torque)
  return {"force":force,"torque":torque}
