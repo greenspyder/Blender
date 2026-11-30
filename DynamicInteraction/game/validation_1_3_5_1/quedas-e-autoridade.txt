@@ -1,4 +1,3 @@
-
 ## Base rose
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
@@ -489,4 +488,3 @@ WARNING: Referência abaixo do apoio medido: 0.604 m
          [5] _physics_process (res://gameplay/gameplay.gd:538)
 buburosto referência reconciliada, altura -0.01719329739415 correções 1
 Ciclos · []
-

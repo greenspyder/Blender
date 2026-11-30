@@ -35,3 +35,43 @@ buburosto minuto 12 tempo_host_s 5.747602 memoria 80742461 objetos 2498 nos 342 
 buburosto minuto 13 tempo_host_s 10.32092 memoria 82126353 objetos 2502 nos 342 orfaos 0 cloth_us 532 mesh_us 2821
 buburosto minuto 14 tempo_host_s 5.750738 memoria 80742461 objetos 2498 nos 342 orfaos 0 cloth_us 138 mesh_us 3
 buburosto minuto 15 tempo_host_s 10.524947 memoria 82126353 objetos 2502 nos 342 orfaos 0 cloth_us 486 mesh_us 2755
+
+## after · rose
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rose minuto 1 tempo_host_s 60.065946 memoria 68797279 objetos 2582 nos 360 orfaos 0 cloth_us 3255 mesh_us 6531
+rose minuto 2 tempo_host_s 60.002821 memoria 63807293 objetos 2575 nos 360 orfaos 0 cloth_us 837 mesh_us 171
+rose minuto 3 tempo_host_s 60.073666 memoria 68802359 objetos 2582 nos 360 orfaos 0 cloth_us 1882 mesh_us 182
+rose minuto 4 tempo_host_s 60.001176 memoria 63808749 objetos 2575 nos 360 orfaos 0 cloth_us 838 mesh_us 157
+rose minuto 5 tempo_host_s 60.070512 memoria 68800175 objetos 2582 nos 360 orfaos 0 cloth_us 1825 mesh_us 153
+rose minuto 6 tempo_host_s 60.00097 memoria 63811661 objetos 2575 nos 360 orfaos 0 cloth_us 879 mesh_us 151
+rose minuto 7 tempo_host_s 60.068518 memoria 68801631 objetos 2582 nos 360 orfaos 0 cloth_us 1797 mesh_us 157
+rose minuto 8 tempo_host_s 59.998156 memoria 63810933 objetos 2575 nos 360 orfaos 0 cloth_us 824 mesh_us 152
+rose minuto 9 tempo_host_s 60.090442 memoria 68802359 objetos 2582 nos 360 orfaos 0 cloth_us 2036 mesh_us 5902
+rose minuto 10 tempo_host_s 60.000806 memoria 63810933 objetos 2575 nos 360 orfaos 0 cloth_us 831 mesh_us 160
+rose minuto 11 tempo_host_s 60.06528 memoria 68800175 objetos 2582 nos 360 orfaos 0 cloth_us 1771 mesh_us 162
+rose minuto 12 tempo_host_s 60.002701 memoria 63810933 objetos 2575 nos 360 orfaos 0 cloth_us 826 mesh_us 158
+rose minuto 13 tempo_host_s 60.102266 memoria 68802359 objetos 2582 nos 360 orfaos 0 cloth_us 1759 mesh_us 165
+rose minuto 14 tempo_host_s 59.999197 memoria 63810933 objetos 2575 nos 360 orfaos 0 cloth_us 840 mesh_us 151
+rose minuto 15 tempo_host_s 60.058034 memoria 68802359 objetos 2582 nos 360 orfaos 0 cloth_us 1773 mesh_us 161
+Sessão concluída: 900.600564 s de relógio, 900 s físicos; []
+
+## after · buburosto
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+buburosto minuto 1 tempo_host_s 60.038536 memoria 83146842 objetos 2505 nos 342 orfaos 0 cloth_us 546 mesh_us 3456
+buburosto minuto 2 tempo_host_s 59.98467 memoria 81796866 objetos 2501 nos 342 orfaos 0 cloth_us 140 mesh_us 3
+buburosto minuto 3 tempo_host_s 60.019192 memoria 83146410 objetos 2505 nos 342 orfaos 0 cloth_us 585 mesh_us 3309
+buburosto minuto 4 tempo_host_s 59.991457 memoria 81797066 objetos 2501 nos 342 orfaos 0 cloth_us 141 mesh_us 4
+buburosto minuto 5 tempo_host_s 60.01508 memoria 83146778 objetos 2505 nos 342 orfaos 0 cloth_us 530 mesh_us 2958
+buburosto minuto 6 tempo_host_s 60.011366 memoria 81797066 objetos 2501 nos 342 orfaos 0 cloth_us 138 mesh_us 3
+buburosto minuto 7 tempo_host_s 60.021913 memoria 83146778 objetos 2505 nos 342 orfaos 0 cloth_us 558 mesh_us 2878
+buburosto minuto 8 tempo_host_s 59.99375 memoria 81797066 objetos 2501 nos 342 orfaos 0 cloth_us 136 mesh_us 3
+buburosto minuto 9 tempo_host_s 60.011311 memoria 83146778 objetos 2505 nos 342 orfaos 0 cloth_us 493 mesh_us 2893
+buburosto minuto 10 tempo_host_s 60.01081 memoria 81797066 objetos 2501 nos 342 orfaos 0 cloth_us 137 mesh_us 3
+buburosto minuto 11 tempo_host_s 60.006015 memoria 83146778 objetos 2505 nos 342 orfaos 0 cloth_us 508 mesh_us 2899
+buburosto minuto 12 tempo_host_s 59.997809 memoria 81797066 objetos 2501 nos 342 orfaos 0 cloth_us 233 mesh_us 5
+buburosto minuto 13 tempo_host_s 60.037785 memoria 83146778 objetos 2505 nos 342 orfaos 0 cloth_us 781 mesh_us 3256
+buburosto minuto 14 tempo_host_s 59.984129 memoria 81797066 objetos 2501 nos 342 orfaos 0 cloth_us 142 mesh_us 3
+buburosto minuto 15 tempo_host_s 60.02041 memoria 83146778 objetos 2505 nos 342 orfaos 0 cloth_us 547 mesh_us 2888
+Sessão concluída: 900.144357 s de relógio, 900 s físicos; []

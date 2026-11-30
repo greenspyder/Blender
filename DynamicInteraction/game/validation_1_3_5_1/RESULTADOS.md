@@ -54,7 +54,14 @@ A contagem de alocações usa uma quarta janela com uma sonda de `malloc`, `call
 
 ## Sessões prolongadas
 
-A base completou 900 segundos físicos acelerados por perfil. A medição da candidata em tempo real está em andamento.
+A base completou 900 segundos físicos acelerados por personagem. Na candidata, cada personagem completou 900 segundos físicos em tempo real, com ação procedural, ajuste de figurino e manipulação do antebraço a cada minuto. A tabela compara o minuto 1 ao 15, com o mesmo figurino.
+
+| Perfil | Versão | Minutos de relógio | Memória estática inicial → final, MiB | Objetos iniciais → finais | Nós órfãos no último minuto |
+|---|---|---:|---:|---:|---:|
+| rose | 1.3.5 | 3,73 | 65,39 → 65,39 | 2582 → 2582 | 0 |
+| buburosto | 1.3.5 | 2,06 | 78,32 → 78,32 | 2502 → 2502 | 0 |
+| rose | 1.3.5.1 | 15,01 | 65,61 → 65,62 | 2582 → 2582 | 0 |
+| buburosto | 1.3.5.1 | 15,00 | 79,30 → 79,29 | 2505 → 2505 | 0 |
 
 [Memória, instâncias e custo por minuto](sessoes-prolongadas.txt)
 

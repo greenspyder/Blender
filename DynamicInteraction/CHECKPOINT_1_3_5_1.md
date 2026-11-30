@@ -19,3 +19,10 @@ O vídeo revelou que a primeira correção ainda dava volume demais à peça no 
 Uma segunda reprodução com a instalação limpa encontrou falha no ciclo 12 da Rosé. A referência do Ground Balance passou de −0,75 m a −27,95 m enquanto o corpo já tinha contato. As sondas passavam a começar sob o piso e o motor ativo exercia força para baixo. O controle passou a reconciliar a altura da referência com o ponto e a normal de um apoio físico quando faltam os contatos da IK. A posição dos corpos permanece sob o solver. A reprodução isolada da perda da sonda e 20 novos ciclos ininterruptos por perfil passaram, incluindo toque durante a recuperação. O HUD também considera suporte pelos pés e velocidade vertical ao indicar “Em pé”.
 
 A suíte desktop, a entrada emulada e as capturas de ambas as personagens foram verificadas. Quatro vídeos registram a comparação entre a distribuição 1.3.5 e a candidata. Os relatórios incluem FPS, tempos, partículas, restrições, alocações instrumentadas, memória e limites de medição. A cena opcional de telemetria gravou CSV durante a troca entre personagens e observou dois contatos no ensaio desktop.
+
+## Distribuição para validação em aparelho
+
+- Rosé completou 15 minutos de física em 900.60 s de relógio no Linux. Nós órfãos no último minuto: 0.
+- BUBUROSTO completou 15 minutos de física em 900.14 s de relógio no Linux. Nós órfãos no último minuto: 0.
+
+O ZIP contém o projeto importável, o GLB autônomo, a derivada Blender de jogo, o relatório, o tutorial, quatro vídeos e os registros de regressão. O histórico de confirmação do CRC, tamanho e SHA-256 fica em DISTRIBUICAO_1_3_5_1.md, junto ao checkpoint no repositório. Hardware Android ainda pendente. A cena opcional tools/medir_sessao.tscn permite coletar medições no aparelho.

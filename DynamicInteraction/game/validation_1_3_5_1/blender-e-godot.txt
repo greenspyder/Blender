@@ -1,4 +1,3 @@
-
 ## Arquivo original, Blender
 00:00.193  blend            | Read blend: "/workspace/scratch/f44fe0391b30/refinement/BUBUROSTO.blend"
 00:00.508  object.modifier  | WARNING Object: "POPO", Modifier: "Cage Physics POPO", Vertices changed from 728 to 542
@@ -67,4 +66,3 @@ WARNING: Velocidade excepcional em upper_l
          [0] _integrate_forces (res://rig/active/segment.gd:21)
 Após soltura: (-0.054801, 0.944036, -0.076424)  apoios ["foot_l", "foot_r"]
 Fim do ensaio de tecido: [P: (-0.193478, 0.0406, -0.20297), S: (0.38622, 0.960941, 0.366631)]
-
