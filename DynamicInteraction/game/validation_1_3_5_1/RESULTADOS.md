@@ -72,11 +72,11 @@ O difuso facial de Furina e a imagem externa de íris referenciados no estúdio 
 
 ## Cobertura e limites
 
-- **Desktop Linux**. 50 scripts de regressão passaram em modo headless, além dos ensaios novos de queda e integridade por perfil. Os 19 ensaios que exercitam o corpo e a cena principal passaram novamente após a reconciliação do piso. A suíte cobre marcha, apoio unilateral, combinação de ações, posturas personalizadas, repouso, colisões, ciclo de vida e dez trocas de personagem. A bancada herdada mediu pico de penetração da caixa do pé de 20,9 mm, também presente na base. Nos ensaios de queda, o limitador local registrou ocorrências de velocidade excepcional. Os registros foram preservados para comparação.
+- **Desktop Linux**. 50 scripts de regressão passaram em modo headless, além dos ensaios de queda, integridade têxtil e isolamento de segmento nos dois perfis. Os 19 ensaios que exercitam o corpo e a cena principal passaram novamente após a reconciliação do piso. A suíte cobre marcha, apoio unilateral, combinação de ações, posturas personalizadas, repouso, colisões, ciclo de vida e dez trocas de personagem. A bancada herdada mediu pico de penetração da caixa do pé de 20,9 mm, também presente na base. Nos ensaios de queda, o limitador local registrou ocorrências de velocidade excepcional. A injeção controlada de 150 rad/s em um antebraço também acionou o diagnóstico local nas duas personagens. A pega seguinte, a soltura e o catálogo continuaram funcionais. Os registros foram preservados para comparação.
 - **Desktop gráfico e touchscreen emulado**. Cinco scripts passaram em X11. Entrada, câmera, interface, encaixe do figurino e renderização de tecido foram exercitados. Os testes de dois contatos injetam eventos `InputEventScreenTouch` e `InputEventScreenDrag` com índices distintos na cena principal. Os vídeos são capturas do renderizador desktop a 15 quadros por segundo de tempo do jogo.
 - **Android físico**. Nesta edição não houve aparelho conectado. FPS, temperatura, comportamento do driver, precisão do toque capacitivo e resistência a travamentos no telefone continuam sem medição. O teste em aparelho está pendente para homologação móvel. O tutorial explica como produzir o CSV da própria sessão.
 
-[Resultados individuais da suíte](regressao.txt) · [Tutorial e medição em aparelho](../REFINAMENTO_1_3_5_1.md)
+[Verificação do pacote e do GLB autônomo](pacote-extraido.txt) · [CSV do medidor no Linux](medidor-desktop.csv) · [Resultados individuais da suíte](regressao.txt) · [Tutorial e medição em aparelho](../REFINAMENTO_1_3_5_1.md)
 
 ## Reproduzir
 

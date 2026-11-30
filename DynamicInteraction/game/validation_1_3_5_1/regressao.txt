@@ -423,3 +423,18 @@ OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Devi
 (900, 450) · painel [P: (10.0, 10.0), S: (302.0, 297.0)] · navegação [P: (170.0, 315.0), S: (460.0, 75.0)]
 (1280, 800) · painel [P: (170.0, 75.0), S: (313.76, 401.0)] · navegação [P: (18.0, 75.0), S: (143.0, 198.0)]
 Interface do jogador · []
+
+## Falha de segmento físico · ambos os perfis
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+WARNING: Velocidade excepcional em fore_l
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _integrate_forces (res://rig/active/segment.gd:21)
+rose falhas locais detectadas 1 velocidade final 1.75057244300842 estado Em pé
+WARNING: Velocidade excepcional em fore_l
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _integrate_forces (res://rig/active/segment.gd:21)
+buburosto falhas locais detectadas 1 velocidade final 2.27280759811401 estado Em pé
+Isolamento de segmento · []
