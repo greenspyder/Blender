@@ -1,0 +1,9 @@
+# ROSE 1.3.5.1 · Auditoria e planejamento
+
+Base cee9b5214c9d557b0d18926fe98149b174e5744e. O escopo original está em ESCOPO_1_3_5_1.md.
+
+1. Reproduzir soltura, queda inclinada e arraste prolongado de uma peça nas duas personagens. Medir o estado corporal e o erro das arestas da superfície, além do custo dos controladores.
+2. O ActiveBody tem força condicionada ao contato. O tronco conserva torque em suspensão. A recuperação explícita só entra na seleção de uma base e o HUD lê apenas o índice do compositor. Introduzir observação física e recuperação por fases na mesma referência, com interrupção por toque, limite de tentativas e preservação do relaxamento.
+3. A peça solta agrupa vértices em células fixas, exclui faces colapsadas e mantém deslocamentos em eixos globais durante a rotação. O renderizador recalcula normais de toda a malha e cria ArrayMesh a cada atualização. Usar um proxy com vizinhança e suporte para todos os pontos, conservar detalhes em referencial local e reutilizar os buffers. O catálogo reconstrói os vínculos durante uma remoção; separar cancelamento, descarte do recurso e seleção do conjunto.
+4. Comparar as coordenadas originais de hair11.002 com a cabeça importada, os materiais do corpo e os do rosto. Corrigir no importador de autoria, preservar UV, rig e expressões. Conferir vistas equivalentes antes e depois.
+5. Medir com o mesmo roteiro na base e na candidata. Exercitar 20 solturas e ao menos 15 minutos de física por perfil, anexar provas visuais e testar o pacote extraído. Diferenciar execução Linux, toque emulado e Android físico.
