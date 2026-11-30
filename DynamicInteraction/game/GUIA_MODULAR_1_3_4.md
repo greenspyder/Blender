@@ -58,3 +58,16 @@ python3 tools/validate_gameplay.py --output validation_modular/regressao
 ~~~
 
 Um erro impeditivo produz saída diferente de zero. Para um osso ausente, confira o nome no Skeleton3D importado. Para hierarquia inválida, confira o ancestral semântico ou corrija a derivada preservando o bind global. Para peso inválido, inspecione a malha e o índice de vértice identificados. Para roupa ausente, compare os nomes de malha do perfil, o esqueleto de destino e os materiais nas superfícies. Declare em `textured_materials` os albedos obrigatórios. Avisos registram limitações como a textura ausente na fonte. Recomendações orientam a apresentação do catálogo. Opcionais identificam canais e ossos auxiliares indisponíveis. Esses diagnósticos ficam fora da interface do jogador.
+
+## Contrato da 1.3.5.1
+
+| Recurso | Convenção de integração | Evidência de aceitação |
+|---|---|---|
+| Geometria e escala | Usar a pose de bind e coordenadas do modelo. O perfil fornece dimensões corporais e o comprimento de perna para os limites físicos. | Conferir altura, repouso, rotação dos ossos e contatos na cena principal. |
+| Rig e expressões | Preservar a skin, nomes de binds, morphs e canais de rosto usados pelo perfil. O observador de recuperação recebe papéis anatômicos pelo rig. | Exercitar cabeça, pescoço, posturas e troca de personagem. |
+| Cabelo da BUBUROSTO | A peça de origem é `hair11.002`. O importador da derivada aplica o ajuste no espaço de bind. O módulo exportado usa o osso da cabeça, herda a cadeia do pescoço e conserva os UVs e o atlas de cabelo. | 9.845 triângulos, atlas de 256 px e erro de acompanhamento abaixo de 0,1 mm no ensaio de rotação. |
+| Materiais | Usar materiais PBR simples, iluminação da cena e imagens incorporáveis. O rosto aproveita o difuso disponível no Blender e a íris tem textura substituta autorada. | Comparar rosto, orelhas, pescoço, ombros e sobrancelhas no mesmo enquadramento e iluminação. |
+| Figurino | Cada perfil registra peças, malhas, banda de sustentação e propriedades de tecido. Após o desprendimento, a geometria é amostrada em espaço de mundo. | Preservar índices e canais UV da peça vestida. Conferir contato com o chão, cancelamento e restauração pelo catálogo. |
+| Distribuição | O projeto Godot inclui GLB de entrada, módulos, textura facial, íris e configuração de pós-importação. O GLB autônomo preparado fica em `authoring/BUBUROSTO_1_3_5_1.glb` no ZIP. | Importar o projeto com cache vazio. No GLB autônomo conferir skin e bufferViews das imagens. |
+
+Para reconstruir o GLB autônomo a partir da cena refinada, importe o projeto e execute `godot --headless --path . -s res://tools/export_buburosto.gd -- /caminho/BUBUROSTO_1_3_5_1.glb`. Os arquivos de estúdio originais continuam disponíveis na raiz do repositório. A derivada editável de jogo acompanha a pasta `authoring` da distribuição.

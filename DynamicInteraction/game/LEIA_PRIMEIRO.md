@@ -1,4 +1,10 @@
-# ROSE 1.3.5 · Adaptive Character Control
+# ROSE 1.3.5.1 · Character, Physics & Stability Refinement
+
+Abra `project.godot` no Godot 4.7.2. A versão atualiza a recuperação após quedas, o figurino e a apresentação da BUBUROSTO.
+
+[Tutorial em português](REFINAMENTO_1_3_5_1.md) · [Resultados, fotos e vídeos](validation_1_3_5_1/RESULTADOS.md)
+
+## ROSE 1.3.5 · Adaptive Character Control
 
 Importe o `project.godot` desta pasta. [Tutorial e arquitetura](CONTROLE_1_3_5.md) · [Resultados, capturas e vídeos](validation_1_3_5/RESULTADOS.md)
 

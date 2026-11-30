@@ -1,0 +1,70 @@
+
+## Arquivo original, Blender
+00:00.193  blend            | Read blend: "/workspace/scratch/f44fe0391b30/refinement/BUBUROSTO.blend"
+00:00.508  object.modifier  | WARNING Object: "POPO", Modifier: "Cage Physics POPO", Vertices changed from 728 to 542
+Object hair11.002 MESH parent rig matrix <Matrix 4x4 (0.1047,  0.0000, 0.0000, -0.6736)
+            (0.0000,  0.1047, 0.0000,  0.0875)
+            (0.0000, -0.0000, 0.1047,  1.5727)
+            (0.0000,  0.0000, 0.0000,  1.0000)>
+bounds [-0.84745926 -0.04390674  1.43508196] [-0.50199878  0.23106666  1.70560265] vertices 6995 uv maps 1 materials ['Material.002'] groups 117 mods [('Armature', 'ARMATURE')]
+Object _Body MESH parent rig matrix <Matrix 4x4 (1.0097, 0.0000, 0.0000, -0.0384)
+            (0.0000, 1.0097, 0.0000,  0.0255)
+            (0.0000, 0.0000, 1.0097,  0.3175)
+            (0.0000, 0.0000, 0.0000,  1.0000)>
+bounds [-0.52870083 -0.07901221  0.32504714] [0.45183676 0.1383826  1.69861364] vertices 12737 uv maps 1 materials ['CanB', 'Line.001'] groups 275 mods [('SurfaceDeform', 'SURFACE_DEFORM'), ('骨架', 'ARMATURE'), ('细分', 'SUBSURF'), ('实体化', 'SOLIDIFY')]
+Object Head_Funingna ARMATURE parent None matrix <Matrix 4x4 (1.0410, 0.0000, 0.0000, 0.0000)
+            (0.0000, 1.0410, 0.0000, 0.0007)
+            (0.0000, 0.0000, 1.0410, 0.0000)
+            (0.0000, 0.0000, 0.0000, 1.0000)>
+Images [('Avatar_Girl_Pole_Chevreuse_Tex_Face_Diffuse.png', True), ('Avatar_Girl_Sword_Furina_Tex_Face_Diffuse.png', False), ('Avatar_Girl_Tex_FaceLightmap.png', True), ('genshin_body_R18.png.002', True), ('kobeni_eyes.png', False)]
+
+
+## Rotação da cabeça e do pescoço
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+hair11 · triângulos 9845 · textura (256.0, 256.0) · erro após girar cabeça e pescoço 0.00000028137657 m
+
+
+## before · rose
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Após soltura: (-0.022086, 0.095484, -0.194463)  apoios ["pelvis", "chest", "head", "palm_l", "upper_r", "palm_r", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+Fim do ensaio de tecido: [P: (0.615432, -0.013338, -0.101902), S: (0.731961, 0.290807, 0.574321)]
+
+
+## before · buburosto
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Após soltura: (-0.055861, 0.101713, -0.078637)  apoios ["pelvis", "chest", "head", "upper_l", "palm_l", "palm_r", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+Fim do ensaio de tecido: [P: (-0.360986, -0.005866, -0.346641), S: (0.633494, 0.483421, 0.684832)]
+
+
+## after · rose
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Após soltura: (0.000233, 0.937076, -0.180878)  apoios ["foot_l", "foot_r"]
+Fim do ensaio de tecido: [P: (-0.311267, 0.662527, -0.240859), S: (0.634712, 0.438018, 0.399261)]
+
+
+## after · buburosto
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+WARNING: Velocidade excepcional em upper_l
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _integrate_forces (res://rig/active/segment.gd:21)
+Após soltura: (-0.054801, 0.944036, -0.076424)  apoios ["foot_l", "foot_r"]
+Fim do ensaio de tecido: [P: (-0.193478, 0.0406, -0.20297), S: (0.38622, 0.960941, 0.366631)]
+

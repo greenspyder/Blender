@@ -1,0 +1,37 @@
+## before · rose
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rose minuto 1 tempo_host_s 18.513532 memoria 68564106 objetos 2582 nos 360 orfaos 0 cloth_us 1856 mesh_us 152
+rose minuto 2 tempo_host_s 12.024238 memoria 63515264 objetos 2575 nos 360 orfaos 0 cloth_us 940 mesh_us 238
+rose minuto 3 tempo_host_s 18.680709 memoria 68564106 objetos 2582 nos 360 orfaos 0 cloth_us 1753 mesh_us 5
+rose minuto 4 tempo_host_s 10.723519 memoria 63515992 objetos 2575 nos 360 orfaos 0 cloth_us 780 mesh_us 142
+rose minuto 5 tempo_host_s 18.19693 memoria 68566290 objetos 2582 nos 360 orfaos 0 cloth_us 1974 mesh_us 144
+rose minuto 6 tempo_host_s 11.243148 memoria 63514620 objetos 2575 nos 360 orfaos 0 cloth_us 772 mesh_us 142
+rose minuto 7 tempo_host_s 18.302678 memoria 68564834 objetos 2582 nos 360 orfaos 0 cloth_us 1716 mesh_us 148
+rose minuto 8 tempo_host_s 11.356998 memoria 63515264 objetos 2575 nos 360 orfaos 0 cloth_us 804 mesh_us 140
+rose minuto 9 tempo_host_s 18.175095 memoria 68564834 objetos 2582 nos 360 orfaos 0 cloth_us 1730 mesh_us 151
+rose minuto 10 tempo_host_s 10.962776 memoria 63515992 objetos 2575 nos 360 orfaos 0 cloth_us 813 mesh_us 143
+rose minuto 11 tempo_host_s 18.318793 memoria 68564834 objetos 2582 nos 360 orfaos 0 cloth_us 1723 mesh_us 142
+rose minuto 12 tempo_host_s 10.901828 memoria 63515992 objetos 2575 nos 360 orfaos 0 cloth_us 802 mesh_us 143
+rose minuto 13 tempo_host_s 17.735205 memoria 68564834 objetos 2582 nos 360 orfaos 0 cloth_us 1711 mesh_us 144
+rose minuto 14 tempo_host_s 10.806116 memoria 63515264 objetos 2575 nos 360 orfaos 0 cloth_us 816 mesh_us 151
+rose minuto 15 tempo_host_s 17.959241 memoria 68564834 objetos 2582 nos 360 orfaos 0 cloth_us 1686 mesh_us 167
+
+## before · buburosto
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+buburosto minuto 1 tempo_host_s 10.344189 memoria 82126769 objetos 2502 nos 342 orfaos 0 cloth_us 519 mesh_us 3
+buburosto minuto 2 tempo_host_s 5.86752 memoria 80742261 objetos 2498 nos 342 orfaos 0 cloth_us 135 mesh_us 2
+buburosto minuto 3 tempo_host_s 11.437622 memoria 82126353 objetos 2502 nos 342 orfaos 0 cloth_us 808 mesh_us 4576
+buburosto minuto 4 tempo_host_s 6.393467 memoria 80742461 objetos 2498 nos 342 orfaos 0 cloth_us 141 mesh_us 3
+buburosto minuto 5 tempo_host_s 10.673148 memoria 82126353 objetos 2502 nos 342 orfaos 0 cloth_us 503 mesh_us 2753
+buburosto minuto 6 tempo_host_s 5.548555 memoria 80742461 objetos 2498 nos 342 orfaos 0 cloth_us 142 mesh_us 2
+buburosto minuto 7 tempo_host_s 10.040555 memoria 82126353 objetos 2502 nos 342 orfaos 0 cloth_us 488 mesh_us 2705
+buburosto minuto 8 tempo_host_s 5.67228 memoria 80742461 objetos 2498 nos 342 orfaos 0 cloth_us 135 mesh_us 2
+buburosto minuto 9 tempo_host_s 9.805847 memoria 82126353 objetos 2502 nos 342 orfaos 0 cloth_us 500 mesh_us 2725
+buburosto minuto 10 tempo_host_s 5.425514 memoria 80742461 objetos 2498 nos 342 orfaos 0 cloth_us 135 mesh_us 2
+buburosto minuto 11 tempo_host_s 10.222414 memoria 82126353 objetos 2502 nos 342 orfaos 0 cloth_us 484 mesh_us 2722
+buburosto minuto 12 tempo_host_s 5.747602 memoria 80742461 objetos 2498 nos 342 orfaos 0 cloth_us 135 mesh_us 2
+buburosto minuto 13 tempo_host_s 10.32092 memoria 82126353 objetos 2502 nos 342 orfaos 0 cloth_us 532 mesh_us 2821
+buburosto minuto 14 tempo_host_s 5.750738 memoria 80742461 objetos 2498 nos 342 orfaos 0 cloth_us 138 mesh_us 3
+buburosto minuto 15 tempo_host_s 10.524947 memoria 82126353 objetos 2502 nos 342 orfaos 0 cloth_us 486 mesh_us 2755

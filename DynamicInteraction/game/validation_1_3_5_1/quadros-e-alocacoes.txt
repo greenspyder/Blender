@@ -1,0 +1,131 @@
+## before · rose · janela 1
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+rose frames 40 segundos 6.017924 FPS 6.64681042831382 frame_ms p50 150.26 p95 165.93 fisica_ms 44.964375 processo_ms 104.055225 cloth_ms 5.85155 mesh_ms 1.846725 detach_ms 86.1 memoria_inicial_final 62319785.0 62439085.0 recursos_inicial_final 179.0 179.0
+
+## before · rose · janela 2
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+rose frames 40 segundos 6.044054 FPS 6.61807455724254 frame_ms p50 144.979 p95 211.352 fisica_ms 45.166375 processo_ms 107.6961 cloth_ms 5.79365 mesh_ms 1.9703 detach_ms 86.022 memoria_inicial_final 62319785.0 62438981.0 recursos_inicial_final 179.0 179.0
+
+## before · rose · janela 3
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+rose frames 40 segundos 6.009308 FPS 6.65634046382712 frame_ms p50 149.695 p95 184.254 fisica_ms 43.313375 processo_ms 104.33855 cloth_ms 5.792125 mesh_ms 2.095625 detach_ms 82.111 memoria_inicial_final 62319785.0 62439933.0 recursos_inicial_final 179.0 179.0
+
+## before · rose · janela alloc
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+rose chamadas_malloc_calloc_realloc 326024 chamadas_por_frame 8359.58974358974
+rose frames 39 segundos 6.056902 FPS 6.43893528407757 frame_ms p50 154.426 p95 175.312 fisica_ms 45.0610512820513 processo_ms 112.462153846154 cloth_ms 5.87728205128205 mesh_ms 2.01810256410256 detach_ms 86.47 memoria_inicial_final 62325069.0 62445129.0 recursos_inicial_final 179.0 179.0
+
+## after · rose · janela 1
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+rose frames 52 segundos 6.114247 FPS 8.50472674721842 frame_ms p50 116.695 p95 128.889 fisica_ms 35.0838653846153 processo_ms 101.043980769231 cloth_ms 0.96536538461538 mesh_ms 1.48771153846154 detach_ms 54.274 memoria_inicial_final 61817894.0 61930410.0 recursos_inicial_final 179.0 179.0
+
+## after · rose · janela 2
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+rose frames 49 segundos 6.04163 FPS 8.11039404928802 frame_ms p50 121.949 p95 144.896 fisica_ms 37.6641428571428 processo_ms 111.847326530612 cloth_ms 0.97912244897959 mesh_ms 1.48114285714286 detach_ms 53.889 memoria_inicial_final 61817894.0 61930410.0 recursos_inicial_final 179.0 179.0
+
+## after · rose · janela 3
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+rose frames 51 segundos 6.092859 FPS 8.37045465847806 frame_ms p50 117.959 p95 136.137 fisica_ms 35.2269215686275 processo_ms 104.311392156863 cloth_ms 0.89205882352941 mesh_ms 1.58845098039216 detach_ms 54.651 memoria_inicial_final 61817894.0 61930410.0 recursos_inicial_final 179.0 179.0
+
+## after · rose · janela alloc
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+rose chamadas_malloc_calloc_realloc 382065 chamadas_por_frame 7959.6875
+rose frames 48 segundos 6.016721 FPS 7.97776729218456 frame_ms p50 124.25 p95 143.351 fisica_ms 40.7744583333333 processo_ms 115.593916666667 cloth_ms 0.99577083333333 mesh_ms 1.65783333333333 detach_ms 61.709 memoria_inicial_final 61823178.0 61936510.0 recursos_inicial_final 179.0 179.0
+
+## before · buburosto · janela 1
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+buburosto frames 27 segundos 6.075169 FPS 4.4443208081948 frame_ms p50 226.042 p95 266.646 fisica_ms 48.0261851851852 processo_ms 63.7727777777778 cloth_ms 21.2232592592593 mesh_ms 4.50418518518519 detach_ms 100.835 memoria_inicial_final 61812492.0 62081340.0 recursos_inicial_final 168.0 168.0
+
+## before · buburosto · janela 2
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+buburosto frames 27 segundos 6.068444 FPS 4.44924596815922 frame_ms p50 226.489 p95 256.258 fisica_ms 49.7661851851852 processo_ms 55.9286296296296 cloth_ms 21.6528148148148 mesh_ms 4.69188888888889 detach_ms 103.255 memoria_inicial_final 61812492.0 62074908.0 recursos_inicial_final 168.0 168.0
+
+## before · buburosto · janela 3
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+buburosto frames 26 segundos 6.107067 FPS 4.25736282244816 frame_ms p50 239.645 p95 272.131 fisica_ms 56.7980384615384 processo_ms 60.3962307692308 cloth_ms 21.8625769230769 mesh_ms 4.72807692307692 detach_ms 105.88 memoria_inicial_final 61812492.0 62078436.0 recursos_inicial_final 168.0 168.0
+
+## before · buburosto · janela alloc
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+buburosto chamadas_malloc_calloc_realloc 638640 chamadas_por_frame 25545.6
+buburosto frames 25 segundos 6.209087 FPS 4.02635685407533 frame_ms p50 246.475 p95 279.764 fisica_ms 57.6516 processo_ms 66.06392 cloth_ms 22.5082 mesh_ms 4.60968 detach_ms 117.643 memoria_inicial_final 61817776.0 62086776.0 recursos_inicial_final 168.0 168.0
+
+## after · buburosto · janela 1
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+buburosto frames 90 segundos 6.061117 FPS 14.848748176285 frame_ms p50 66.589 p95 76.534 fisica_ms 28.2177777777778 processo_ms 61.3895222222221 cloth_ms 0.70885555555556 mesh_ms 2.29365555555556 detach_ms 74.276 memoria_inicial_final 59830057.0 60006485.0 recursos_inicial_final 170.0 170.0
+
+## after · buburosto · janela 2
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+buburosto frames 90 segundos 6.054379 FPS 14.8652735482863 frame_ms p50 66.772 p95 74.152 fisica_ms 30.1238444444444 processo_ms 56.7762333333333 cloth_ms 0.66844444444444 mesh_ms 2.3817 detach_ms 80.665 memoria_inicial_final 59830057.0 60006685.0 recursos_inicial_final 170.0 170.0
+
+## after · buburosto · janela 3
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+buburosto frames 88 segundos 6.050829 FPS 14.5434617306158 frame_ms p50 67.506 p95 81.128 fisica_ms 26.8402386363636 processo_ms 59.0013409090909 cloth_ms 1.16796590909091 mesh_ms 2.53771590909091 detach_ms 74.066 memoria_inicial_final 59830057.0 60005865.0 recursos_inicial_final 170.0 170.0
+
+## after · buburosto · janela alloc
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+buburosto chamadas_malloc_calloc_realloc 564900 chamadas_por_frame 6347.19101123595
+buburosto frames 89 segundos 6.040165 FPS 14.7346968170572 frame_ms p50 67.478 p95 74.492 fisica_ms 30.7518314606742 processo_ms 56.316595505618 cloth_ms 1.15456179775281 mesh_ms 2.39151685393258 detach_ms 79.105 memoria_inicial_final 59835341.0 60012093.0 recursos_inicial_final 170.0 170.0

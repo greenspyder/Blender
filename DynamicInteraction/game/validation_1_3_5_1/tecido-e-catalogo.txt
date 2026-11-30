@@ -1,0 +1,44 @@
+
+## Base rose
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rose particles 427 edges 2405 stretch p99 2.08956003786049 max 10.1197473920311 cloth_us 6313.03461538462 mesh_us 2173.95384615385 host_us/tick 7685.17307692308 peak_speed 0.12999099493027 detach_ms 88.46
+Catálogo: vestida false solta true
+
+
+## Base buburosto
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+buburosto particles 910 edges 5391 stretch p99 3.89593063201308 max 15.4342354881929 cloth_us 14984.5076923077 mesh_us 4792.58461538462 host_us/tick 16856.4576923077 peak_speed 0.07911103218794 detach_ms 117.271
+Catálogo: vestida false solta true
+
+
+## Candidata final rose
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rose piso_min_m 0.00399997830391 grip_travel 1.27903294563293 colisao_us_ultimo_passo 668.607692307692 tetras 186 particles 109 edges 470 stretch p99 1.08700087494883 max 1.1249478049301 cloth_us 1977.15 mesh_us 1340.83076923077 host_us/tick 2962.34230769231 peak_speed 0.09514766186476 detach_ms 55.677
+WARNING: XPBD · partícula inválida 0 (1)
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] diagnose (res://cloth/xpbd.gd:52)
+         [1] step (res://cloth/xpbd.gd:128)
+         [2] step (res://cloth/loose_garment.gd:194)
+         [3] run (res://tests/loose_integrity_test.gd:66)
+Catálogo: vestida true solta false
+Integridade, isolamento e catálogo: true
+
+
+## Candidata final buburosto
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+buburosto piso_min_m 0.00400000810623 grip_travel 1.11515367031097 colisao_us_ultimo_passo 659.2 tetras 191 particles 83 edges 360 stretch p99 1.08147900881969 max 1.16741085070155 cloth_us 1505.69615384615 mesh_us 2146.96923076923 host_us/tick 2638.05384615385 peak_speed 0.02512723393738 detach_ms 80.535
+WARNING: XPBD · partícula inválida 0 (1)
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] diagnose (res://cloth/xpbd.gd:52)
+         [1] step (res://cloth/xpbd.gd:128)
+         [2] step (res://cloth/loose_garment.gd:194)
+         [3] run (res://tests/loose_integrity_test.gd:66)
+Catálogo: vestida true solta false
+Integridade, isolamento e catálogo: true
+

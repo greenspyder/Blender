@@ -1,0 +1,492 @@
+
+## Base rose
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rose ciclo 1 ar 118 altura mínima 0.11398423339619 estável 0 apoios ["pelvis", "chest", "palm_l", "upper_r", "palm_r", "thigh_l", "foot_l", "thigh_r", "foot_r"] motor 1 ganho 1.0 fases ["Em pé"]
+Ciclos · ["recuperar 1"]
+
+
+## Base buburosto
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+buburosto ciclo 1 ar 106 altura mínima 0.09795967470836 estável 0 apoios ["pelvis", "chest", "head", "fore_l", "palm_l", "fore_r", "palm_r", "thigh_l", "foot_l", "thigh_r", "foot_r"] motor 1 ganho 1.0 fases ["Em pé"]
+Ciclos · ["recuperar 1"]
+
+
+## Falha intermediária da Rosé rose
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rose ciclo 1 tick 0 estado Em queda altura/perna 1.58913686467189 vertical 0.99959653615952 ganho_cabeca 0.70083333333333 motor 1 apoios []
+rose ciclo 1 tick 61 estado No chão altura/perna 0.18523887613807 vertical -0.02823580801487 ganho_cabeca 1.0 motor 1 apoios ["chest", "head"]
+rose ciclo 1 tick 83 estado Reorganizando apoios altura/perna 0.12244450423297 vertical 0.08261376619339 ganho_cabeca 0.97833333412806 motor 4 apoios ["chest", "head", "palm_l", "palm_r", "thigh_l", "thigh_r"]
+rose ciclo 1 tick 161 estado Recuperando postura altura/perna 0.11615182676909 vertical 0.25361898541451 ganho_cabeca 0.35336167254015 motor 4 apoios ["pelvis", "palm_l", "palm_r", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+rose ciclo 1 tick 162 estado Em manipulação altura/perna 0.1173505109494 vertical 0.26658052206039 ganho_cabeca 0.37502833841209 motor 1 apoios ["palm_l", "palm_r", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+rose ciclo 1 tick 170 estado No chão altura/perna 0.14437977938749 vertical 0.3364936709404 ganho_cabeca 0.5483616653876 motor 1 apoios ["thigh_l", "foot_l", "thigh_r", "foot_r"]
+rose ciclo 1 tick 191 estado Reorganizando apoios altura/perna 0.20502234391951 vertical 0.72309821844101 ganho_cabeca 0.96002831695442 motor 4 apoios ["thigh_l", "foot_l", "thigh_r", "foot_r"]
+rose ciclo 1 tick 269 estado Recuperando postura altura/perna 0.1328775704528 vertical 0.48228856921196 ganho_cabeca 0.35336167254015 motor 4 apoios ["palm_l", "palm_r", "thigh_l", "thigh_r"]
+rose ciclo 1 ar 118 ganho_min_suspensa 0.68 altura mínima 0.11381800352009 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Em queda", "No chão", "Reorganizando apoios", "Recuperando postura", "Em manipulação", "No chão", "Reorganizando apoios", "Recuperando postura"]
+rose ciclo 2 tick 0 estado Sem apoio altura/perna 1.74514183404402 vertical 0.99810642004013 ganho_cabeca 0.70083333333333 motor 1 apoios []
+rose ciclo 2 tick 5 estado Em queda altura/perna 1.7422897647107 vertical 0.97803342342377 ganho_cabeca 0.805 motor 1 apoios []
+rose ciclo 2 tick 66 estado No chão altura/perna 0.11581499043534 vertical 0.08007337152958 ganho_cabeca 1.0 motor 1 apoios ["chest", "head", "upper_l", "upper_r"]
+rose ciclo 2 tick 88 estado Reorganizando apoios altura/perna 0.13192087290322 vertical 0.33829107880592 ganho_cabeca 0.97833333412806 motor 4 apoios ["palm_l", "palm_r", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+rose ciclo 2 tick 166 estado Recuperando postura altura/perna 0.14279364740705 vertical 0.39841178059578 ganho_cabeca 0.35336167254015 motor 4 apoios ["palm_l", "palm_r", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+rose ciclo 2 ar 111 ganho_min_suspensa 0.68 altura mínima 0.07651963468184 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura"]
+rose ciclo 3 tick 0 estado Sem apoio altura/perna 1.9791331722989 vertical 0.99793434143066 ganho_cabeca 0.70083333333333 motor 1 apoios []
+rose ciclo 3 tick 5 estado Em queda altura/perna 1.97809862329681 vertical 0.98299205303192 ganho_cabeca 0.805 motor 1 apoios []
+rose ciclo 3 tick 65 estado No chão altura/perna 0.48335194732386 vertical -0.00860412139446 ganho_cabeca 1.0 motor 1 apoios ["upper_r", "fore_r", "palm_r"]
+WARNING: Velocidade excepcional em upper_r
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _integrate_forces (res://rig/active/segment.gd:20)
+WARNING: Velocidade excepcional em fore_r
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _integrate_forces (res://rig/active/segment.gd:20)
+WARNING: Velocidade excepcional em palm_r
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _integrate_forces (res://rig/active/segment.gd:20)
+rose ciclo 3 tick 78 estado Sem apoio altura/perna 0.17490147967319 vertical 0.06496978551149 ganho_cabeca 1.0 motor 1 apoios []
+rose ciclo 3 tick 79 estado No chão altura/perna 0.17799136406869 vertical 0.04743385314941 ganho_cabeca 1.0 motor 1 apoios ["fore_r", "palm_r"]
+rose ciclo 3 tick 90 estado Reorganizando apoios altura/perna 0.21807341703948 vertical -0.03963395953178 ganho_cabeca 0.97833333412806 motor 4 apoios ["head", "palm_r"]
+rose ciclo 3 tick 168 estado Recuperando postura altura/perna 0.1871569954495 vertical 0.1967338770628 ganho_cabeca 0.35336167254015 motor 4 apoios ["palm_r", "shin_l", "foot_l", "thigh_r"]
+rose ciclo 3 ar 127 ganho_min_suspensa 0.68 altura mínima 0.16107877333351 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Sem apoio", "No chão", "Reorganizando apoios", "Recuperando postura"]
+rose ciclo 4 tick 0 estado Sem apoio altura/perna 1.491112419708 vertical 0.99927759170532 ganho_cabeca 0.70083333333333 motor 1 apoios []
+rose ciclo 4 tick 2 estado Em queda altura/perna 1.48793518195384 vertical 0.99936938285828 ganho_cabeca 0.7425 motor 1 apoios []
+rose ciclo 4 tick 29 estado Em pé altura/perna 1.13555430020262 vertical 0.99997746944427 ganho_cabeca 1.0 motor 1 apoios ["foot_r"]
+rose ciclo 4 ar 109 ganho_min_suspensa 0.68 altura mínima 1.03388254945163 estável 60 apoios ["foot_l", "foot_r"] motor 1 ganho 1.0 fases ["Sem apoio", "Em queda", "Em pé"]
+rose ciclo 5 tick 0 estado Sem apoio altura/perna 1.8018021461401 vertical 0.99986052513123 ganho_cabeca 0.70083333333333 motor 1 apoios []
+rose ciclo 5 tick 1 estado Em queda altura/perna 1.79982546442394 vertical 0.99904543161392 ganho_cabeca 0.72166666666667 motor 1 apoios []
+rose ciclo 5 tick 64 estado No chão altura/perna 0.35085537121897 vertical -0.31443616747856 ganho_cabeca 1.0 motor 1 apoios ["head"]
+rose ciclo 5 tick 66 estado Em queda altura/perna 0.27155547523008 vertical -0.23470057547092 ganho_cabeca 1.0 motor 1 apoios []
+rose ciclo 5 tick 67 estado No chão altura/perna 0.24816764742502 vertical -0.16282625496387 ganho_cabeca 1.0 motor 1 apoios ["chest"]
+rose ciclo 5 tick 89 estado Reorganizando apoios altura/perna 0.11347603294812 vertical 0.42932286858559 ganho_cabeca 0.97833333412806 motor 4 apoios ["pelvis", "palm_l", "palm_r", "thigh_l", "thigh_r", "foot_r"]
+rose ciclo 5 tick 167 estado Recuperando postura altura/perna 0.11465888656058 vertical 0.45752611756325 ganho_cabeca 0.35336167254015 motor 4 apoios ["pelvis", "palm_l", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+rose ciclo 5 ar 116 ganho_min_suspensa 0.68 altura mínima 0.10433798027055 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura"]
+rose ciclo 6 tick 0 estado Sem apoio altura/perna 1.97791179407255 vertical 0.99339854717255 ganho_cabeca 0.70083333333333 motor 1 apoios []
+rose ciclo 6 tick 7 estado Em queda altura/perna 1.98047377894623 vertical 0.94956833124161 ganho_cabeca 0.84666666666667 motor 1 apoios []
+rose ciclo 6 tick 70 estado No chão altura/perna 0.22933255188326 vertical -0.13300509750843 ganho_cabeca 1.0 motor 1 apoios ["upper_l"]
+rose ciclo 6 tick 92 estado Reorganizando apoios altura/perna 0.12115555194416 vertical 0.30618515610695 ganho_cabeca 0.97833333412806 motor 4 apoios ["fore_l", "palm_l", "palm_r", "thigh_l", "foot_r"]
+rose ciclo 6 tick 170 estado Recuperando postura altura/perna 0.11944951410853 vertical 0.45395770668983 ganho_cabeca 0.35336167254015 motor 4 apoios ["palm_l", "thigh_l", "thigh_r", "foot_r"]
+rose ciclo 6 tick 184 estado Sem apoio altura/perna 0.14968768143649 vertical 0.68060177564621 ganho_cabeca 0.45506239302309 motor 4 apoios []
+rose ciclo 6 tick 185 estado Recuperando postura altura/perna 0.15177556932641 vertical 0.69702458381653 ganho_cabeca 0.46237360129295 motor 4 apoios ["foot_r"]
+rose ciclo 6 ar 120 ganho_min_suspensa 0.68 altura mínima 0.10913834147847 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura", "Sem apoio", "Recuperando postura"]
+rose ciclo 7 tick 0 estado Sem apoio altura/perna 1.52962034732836 vertical 0.99933236837387 ganho_cabeca 0.70083333333333 motor 1 apoios []
+rose ciclo 7 tick 2 estado Em queda altura/perna 1.52596248782936 vertical 0.9952472448349 ganho_cabeca 0.7425 motor 1 apoios []
+rose ciclo 7 tick 45 estado No chão altura/perna 0.73143577117898 vertical 0.28040370345116 ganho_cabeca 1.0 motor 1 apoios ["foot_r"]
+rose ciclo 7 tick 67 estado Em queda altura/perna 0.18137693066967 vertical 0.04367121309042 ganho_cabeca 0.97833333412806 motor 4 apoios []
+rose ciclo 7 tick 68 estado Reorganizando apoios altura/perna 0.1723539170173 vertical 0.05155861005187 ganho_cabeca 0.95666666825612 motor 4 apoios ["fore_r"]
+rose ciclo 7 tick 145 estado Recuperando postura altura/perna 0.21192033559092 vertical 0.19583141803741 ganho_cabeca 0.35336167254015 motor 4 apoios ["thigh_r", "foot_r"]
+rose ciclo 7 tick 222 estado Sem apoio altura/perna 0.79483662497428 vertical 0.98024922609329 ganho_cabeca 0.84183545269897 motor 4 apoios []
+rose ciclo 7 tick 223 estado Recuperando postura altura/perna 0.80290807531528 vertical 0.98129469156265 ganho_cabeca 0.84561152434373 motor 4 apoios ["foot_r"]
+rose ciclo 7 ar 119 ganho_min_suspensa 0.68 altura mínima 0.17001307875879 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Em queda", "Reorganizando apoios", "Recuperando postura", "Sem apoio", "Recuperando postura"]
+rose ciclo 8 tick 0 estado Sem apoio altura/perna 1.76602748728527 vertical 0.99897581338882 ganho_cabeca 0.70083333333333 motor 1 apoios []
+rose ciclo 8 tick 2 estado Em queda altura/perna 1.76380279333935 vertical 0.99910533428192 ganho_cabeca 0.7425 motor 1 apoios []
+rose ciclo 8 tick 41 estado Em pé altura/perna 1.09819744026849 vertical 0.99924737215042 ganho_cabeca 1.0 motor 1 apoios ["foot_l", "foot_r"]
+rose ciclo 8 tick 74 estado Sem apoio altura/perna 0.9984867545924 vertical 0.99924659729004 ganho_cabeca 1.0 motor 1 apoios []
+rose ciclo 8 tick 78 estado Em pé altura/perna 1.00426455531578 vertical 0.99936074018478 ganho_cabeca 1.0 motor 1 apoios ["foot_l"]
+rose ciclo 8 ar 121 ganho_min_suspensa 0.68 altura mínima 0.93811374648073 estável 60 apoios ["foot_l", "foot_r"] motor 1 ganho 1.0 fases ["Sem apoio", "Em queda", "Em pé", "Sem apoio", "Em pé"]
+rose ciclo 9 tick 0 estado Sem apoio altura/perna 2.00632595196264 vertical 0.99992418289185 ganho_cabeca 0.70083333333333 motor 1 apoios []
+rose ciclo 9 tick 1 estado Em queda altura/perna 2.00481391880573 vertical 0.99988532066345 ganho_cabeca 0.72166666666667 motor 1 apoios []
+rose ciclo 9 tick 68 estado No chão altura/perna 0.46375826808453 vertical -0.4791322350502 ganho_cabeca 1.0 motor 1 apoios ["head"]
+rose ciclo 9 tick 71 estado Em queda altura/perna 0.33601421385329 vertical -0.33159264922142 ganho_cabeca 1.0 motor 1 apoios []
+rose ciclo 9 tick 74 estado No chão altura/perna 0.24233492104896 vertical -0.13444130122662 ganho_cabeca 1.0 motor 1 apoios ["chest"]
+rose ciclo 9 tick 96 estado Reorganizando apoios altura/perna 0.16809519120117 vertical 0.38923114538193 ganho_cabeca 0.97833333412806 motor 4 apoios ["palm_l", "palm_r", "thigh_l", "thigh_r"]
+rose ciclo 9 tick 174 estado Recuperando postura altura/perna 0.11475530505861 vertical 0.4633162021637 ganho_cabeca 0.35336167254015 motor 4 apoios ["pelvis", "palm_l", "palm_r", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+rose ciclo 9 ar 123 ganho_min_suspensa 0.68 altura mínima 0.10364057066487 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura"]
+rose ciclo 10 tick 0 estado Sem apoio altura/perna 1.51134203139843 vertical 0.99831056594849 ganho_cabeca 0.70083333333333 motor 1 apoios []
+rose ciclo 10 tick 3 estado Em queda altura/perna 1.50776746065284 vertical 0.98865336179733 ganho_cabeca 0.76333333333333 motor 1 apoios []
+rose ciclo 10 tick 60 estado No chão altura/perna 0.16609114470836 vertical -0.01281278487295 ganho_cabeca 1.0 motor 1 apoios ["chest", "head", "upper_l", "thigh_l"]
+rose ciclo 10 tick 82 estado Reorganizando apoios altura/perna 0.14651483809108 vertical 0.05435868725181 ganho_cabeca 0.97833333412806 motor 4 apoios ["palm_l", "upper_r", "palm_r", "foot_l", "thigh_r", "foot_r"]
+rose ciclo 10 tick 160 estado Recuperando postura altura/perna 0.13827313783675 vertical 0.29002922773361 ganho_cabeca 0.35336167254015 motor 4 apoios ["thigh_l", "foot_l", "thigh_r", "foot_r"]
+rose ciclo 10 ar 105 ganho_min_suspensa 0.68 altura mínima 0.10921413388753 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura"]
+rose ciclo 11 tick 0 estado Sem apoio altura/perna 1.76626309177265 vertical 0.99969708919525 ganho_cabeca 0.70083333333333 motor 1 apoios []
+rose ciclo 11 tick 2 estado Em queda altura/perna 1.7636245211788 vertical 0.99627029895782 ganho_cabeca 0.7425 motor 1 apoios []
+rose ciclo 11 tick 55 estado No chão altura/perna 0.60122221967095 vertical 0.10270398110151 ganho_cabeca 1.0 motor 1 apoios ["palm_r"]
+rose ciclo 11 tick 77 estado Reorganizando apoios altura/perna 0.22644896403195 vertical 0.06709811091423 ganho_cabeca 0.97833333412806 motor 4 apoios ["palm_r", "thigh_r"]
+rose ciclo 11 tick 155 estado Recuperando postura altura/perna 0.24807540940915 vertical 0.21751187741756 ganho_cabeca 0.35336167254015 motor 4 apoios ["foot_l", "thigh_r", "foot_r"]
+rose ciclo 11 ar 126 ganho_min_suspensa 0.68 altura mínima 0.19891131687363 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura"]
+rose ciclo 12 tick 0 estado Sem apoio altura/perna 1.95620951171826 vertical 0.99456113576889 ganho_cabeca 0.70083333333333 motor 1 apoios []
+rose ciclo 12 tick 4 estado Em queda altura/perna 1.95340350791122 vertical 0.99450069665909 ganho_cabeca 0.78416666666667 motor 1 apoios []
+rose ciclo 12 tick 49 estado Em pé altura/perna 1.06420735704962 vertical 0.9997798204422 ganho_cabeca 1.0 motor 1 apoios ["foot_r"]
+rose ciclo 12 tick 64 estado Ajustando postura altura/perna 0.79697995550612 vertical 0.99596065282822 ganho_cabeca 1.0 motor 1 apoios ["foot_r"]
+rose ciclo 12 tick 71 estado Em queda altura/perna 0.75812888963113 vertical 0.99423569440842 ganho_cabeca 1.0 motor 1 apoios []
+rose ciclo 12 tick 72 estado Ajustando postura altura/perna 0.75280532637283 vertical 0.99404358863831 ganho_cabeca 1.0 motor 1 apoios ["foot_r"]
+rose ciclo 12 tick 83 estado Sem apoio altura/perna 0.76401828872702 vertical 0.99400967359543 ganho_cabeca 1.0 motor 1 apoios []
+rose ciclo 12 tick 85 estado Ajustando postura altura/perna 0.76939126902824 vertical 0.99414974451065 ganho_cabeca 1.0 motor 1 apoios ["foot_r"]
+rose ciclo 12 tick 92 estado Em pé altura/perna 0.80005686168833 vertical 0.99513339996338 ganho_cabeca 1.0 motor 1 apoios ["foot_l"]
+rose ciclo 12 tick 100 estado Sem apoio altura/perna 0.82669507231503 vertical 0.99649035930634 ganho_cabeca 1.0 motor 1 apoios []
+rose ciclo 12 tick 104 estado Em pé altura/perna 0.82370573341809 vertical 0.99703019857407 ganho_cabeca 1.0 motor 1 apoios ["foot_l"]
+rose ciclo 12 tick 110 estado Ajustando postura altura/perna 0.79477408710035 vertical 0.99779558181763 ganho_cabeca 1.0 motor 1 apoios ["foot_l", "foot_r"]
+rose ciclo 12 tick 121 estado No chão altura/perna 0.65256075123033 vertical 0.9988152384758 ganho_cabeca 1.0 motor 1 apoios ["foot_l", "foot_r"]
+WARNING: Velocidade excepcional em foot_l
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _integrate_forces (res://rig/active/segment.gd:20)
+rose ciclo 12 tick 149 estado Reorganizando apoios altura/perna 0.45645374457821 vertical 0.97493821382523 ganho_cabeca 0.97833333412806 motor 4 apoios ["shin_l", "foot_l", "foot_r"]
+rose ciclo 12 tick 227 estado Recuperando postura altura/perna 0.48454023823721 vertical 0.50565683841705 ganho_cabeca 0.35336167254015 motor 4 apoios ["palm_r", "shin_l", "foot_l", "foot_r"]
+rose ciclo 12 tick 809 estado No chão altura/perna 0.14445928877109 vertical 0.03139310702682 ganho_cabeca 0.92166664203008 motor 1 apoios ["chest", "upper_l", "palm_l", "upper_r", "palm_r", "shin_l", "foot_l", "thigh_r", "foot_r"]
+rose ciclo 12 tick 831 estado Reorganizando apoios altura/perna 0.15064724916786 vertical 0.01605432666838 ganho_cabeca 0.97833333412806 motor 4 apoios ["chest", "upper_l", "palm_l", "upper_r", "palm_r", "shin_l", "foot_l", "thigh_r", "foot_r"]
+rose ciclo 12 tick 909 estado Recuperando postura altura/perna 0.16043009442292 vertical 0.00286252726801 ganho_cabeca 0.35336167254015 motor 4 apoios ["chest", "upper_l", "palm_l", "upper_r", "palm_r", "shin_l", "foot_l", "thigh_r", "foot_r"]
+rose ciclo 12 ar 117 ganho_min_suspensa 0.68 altura mínima 0.14032438188407 estável 0 apoios ["upper_l", "fore_l", "palm_l", "upper_r", "palm_r", "shin_l", "foot_l", "thigh_r", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "Em pé", "Ajustando postura", "Em queda", "Ajustando postura", "Sem apoio", "Ajustando postura", "Em pé", "Sem apoio", "Em pé", "Ajustando postura", "No chão", "Reorganizando apoios", "Recuperando postura", "No chão", "Reorganizando apoios", "Recuperando postura"]
+Ciclos · ["recuperar 12"]
+
+
+## Candidata final rose
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rose ciclo 1 tick 0 estado Em queda altura/perna 1.58962404683224 vertical 0.99958044290543 ganho_cabeca 0.70083333333333 motor 1 apoios []
+rose ciclo 1 tick 61 estado No chão altura/perna 0.18474190683611 vertical -0.02723244205117 ganho_cabeca 1.0 motor 1 apoios ["chest", "head"]
+rose ciclo 1 tick 83 estado Reorganizando apoios altura/perna 0.12037751875387 vertical 0.08194520324469 ganho_cabeca 0.97833333412806 motor 4 apoios ["chest", "head", "palm_l", "thigh_l", "foot_l", "thigh_r"]
+rose ciclo 1 tick 161 estado Recuperando postura altura/perna 0.11785855986614 vertical 0.24498990178108 ganho_cabeca 0.35336167254015 motor 4 apoios ["palm_l", "palm_r", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+rose ciclo 1 tick 162 estado Em manipulação altura/perna 0.11905294768739 vertical 0.25837621092796 ganho_cabeca 0.37502833841209 motor 1 apoios ["palm_r", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+rose ciclo 1 tick 170 estado No chão altura/perna 0.14191530047202 vertical 0.34644317626953 ganho_cabeca 0.5483616653876 motor 1 apoios ["thigh_l", "foot_l", "thigh_r", "foot_r"]
+rose ciclo 1 tick 191 estado Reorganizando apoios altura/perna 0.20511823651467 vertical 0.74022591114044 ganho_cabeca 0.96002831695442 motor 4 apoios ["thigh_l", "foot_l", "thigh_r", "foot_r"]
+rose ciclo 1 tick 269 estado Recuperando postura altura/perna 0.13206386500319 vertical 0.4965595304966 ganho_cabeca 0.35336167254015 motor 4 apoios ["palm_l", "palm_r", "thigh_l", "thigh_r"]
+rose ciclo 1 ar 118 ganho_min_suspensa 0.68 altura mínima 0.11327506674153 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Em queda", "No chão", "Reorganizando apoios", "Recuperando postura", "Em manipulação", "No chão", "Reorganizando apoios", "Recuperando postura"]
+rose ciclo 2 tick 0 estado Sem apoio altura/perna 1.76445712347743 vertical 0.99793130159378 ganho_cabeca 0.70083333333333 motor 1 apoios []
+rose ciclo 2 tick 5 estado Em queda altura/perna 1.76237476202449 vertical 0.97757625579834 ganho_cabeca 0.805 motor 1 apoios []
+rose ciclo 2 tick 66 estado No chão altura/perna 0.13919089183287 vertical 0.03413652256131 ganho_cabeca 1.0 motor 1 apoios ["chest"]
+rose ciclo 2 tick 88 estado Reorganizando apoios altura/perna 0.11401995913717 vertical 0.15105299651623 ganho_cabeca 0.97833333412806 motor 4 apoios ["pelvis", "upper_l", "palm_l", "palm_r", "thigh_l"]
+rose ciclo 2 tick 166 estado Recuperando postura altura/perna 0.13555603835618 vertical 0.31581434607506 ganho_cabeca 0.35336167254015 motor 4 apoios ["palm_l", "palm_r", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+rose ciclo 2 ar 114 ganho_min_suspensa 0.68 altura mínima 0.09604220115632 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura"]
+rose ciclo 3 tick 0 estado Sem apoio altura/perna 2.00741583664337 vertical 0.99933570623398 ganho_cabeca 0.70083333333333 motor 1 apoios []
+rose ciclo 3 tick 3 estado Em queda altura/perna 2.004924590163 vertical 0.9926078915596 ganho_cabeca 0.76333333333333 motor 1 apoios []
+WARNING: Velocidade excepcional em fore_r
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _integrate_forces (res://rig/active/segment.gd:21)
+rose ciclo 3 tick 62 estado No chão altura/perna 0.60308801610325 vertical -0.02870299108326 ganho_cabeca 1.0 motor 1 apoios ["fore_r", "palm_r"]
+rose ciclo 3 tick 84 estado Reorganizando apoios altura/perna 0.19545454837173 vertical 0.0760733038187 ganho_cabeca 0.97833333412806 motor 4 apoios ["palm_r"]
+rose ciclo 3 tick 162 estado Recuperando postura altura/perna 0.18969122334778 vertical 0.22099858522415 ganho_cabeca 0.35336167254015 motor 4 apoios ["palm_r", "shin_l", "foot_l", "thigh_r"]
+rose ciclo 3 ar 131 ganho_min_suspensa 0.68 altura mínima 0.14479189114103 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura"]
+rose ciclo 4 tick 0 estado Sem apoio altura/perna 1.52990158948885 vertical 0.99919849634171 ganho_cabeca 0.70083333333333 motor 1 apoios []
+rose ciclo 4 tick 2 estado Em queda altura/perna 1.52666958652696 vertical 0.99930584430695 ganho_cabeca 0.7425 motor 1 apoios []
+rose ciclo 4 tick 31 estado Ajustando postura altura/perna 1.12834454617684 vertical 0.99982440471649 ganho_cabeca 1.0 motor 1 apoios ["foot_l", "foot_r"]
+rose ciclo 4 tick 38 estado Em pé altura/perna 1.0535349158862 vertical 0.99844419956207 ganho_cabeca 1.0 motor 1 apoios ["foot_l", "foot_r"]
+rose ciclo 4 ar 112 ganho_min_suspensa 0.68 altura mínima 1.04084421993879 estável 60 apoios ["foot_l", "foot_r"] motor 1 ganho 1.0 fases ["Sem apoio", "Em queda", "Ajustando postura", "Em pé"]
+rose ciclo 5 tick 0 estado Sem apoio altura/perna 1.79673579395503 vertical 0.99994504451752 ganho_cabeca 0.70083333333333 motor 1 apoios []
+rose ciclo 5 tick 1 estado Em queda altura/perna 1.79487320642162 vertical 0.99903976917267 ganho_cabeca 0.72166666666667 motor 1 apoios []
+rose ciclo 5 tick 64 estado No chão altura/perna 0.34255922664681 vertical -0.30906102061272 ganho_cabeca 1.0 motor 1 apoios ["head"]
+WARNING: Velocidade excepcional em palm_l
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _integrate_forces (res://rig/active/segment.gd:21)
+rose ciclo 5 tick 86 estado Reorganizando apoios altura/perna 0.11297072942265 vertical 0.36150294542313 ganho_cabeca 0.97833333412806 motor 4 apoios ["pelvis", "thigh_l", "foot_l", "thigh_r"]
+rose ciclo 5 tick 164 estado Recuperando postura altura/perna 0.11589186139097 vertical 0.38077571988106 ganho_cabeca 0.35336167254015 motor 4 apoios ["thigh_l", "foot_l", "thigh_r", "foot_r"]
+rose ciclo 5 ar 122 ganho_min_suspensa 0.68 altura mínima 0.10477699329312 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura"]
+rose ciclo 6 tick 0 estado Sem apoio altura/perna 1.98638899185097 vertical 0.99404066801071 ganho_cabeca 0.70083333333333 motor 1 apoios []
+rose ciclo 6 tick 7 estado Em queda altura/perna 1.98675338014713 vertical 0.95059210062027 ganho_cabeca 0.84666666666667 motor 1 apoios []
+rose ciclo 6 tick 70 estado No chão altura/perna 0.2333507707276 vertical -0.14642676711082 ganho_cabeca 1.0 motor 1 apoios ["upper_r"]
+rose ciclo 6 tick 92 estado Reorganizando apoios altura/perna 0.13454417448652 vertical 0.2811124920845 ganho_cabeca 0.97833333412806 motor 4 apoios ["palm_l", "fore_r", "palm_r", "thigh_l", "foot_l", "thigh_r"]
+rose ciclo 6 tick 170 estado Recuperando postura altura/perna 0.13846980768427 vertical 0.35921111702919 ganho_cabeca 0.35336167254015 motor 4 apoios ["palm_l", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+rose ciclo 6 ar 123 ganho_min_suspensa 0.68 altura mínima 0.10523648087332 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura"]
+rose ciclo 7 tick 0 estado Sem apoio altura/perna 1.51501757549576 vertical 0.99951976537704 ganho_cabeca 0.70083333333333 motor 1 apoios []
+rose ciclo 7 tick 1 estado Em queda altura/perna 1.51347544999815 vertical 0.99810272455215 ganho_cabeca 0.72166666666667 motor 1 apoios []
+rose ciclo 7 tick 48 estado No chão altura/perna 0.59239860343016 vertical 0.23567919433117 ganho_cabeca 1.0 motor 1 apoios ["foot_r"]
+rose ciclo 7 tick 70 estado Reorganizando apoios altura/perna 0.15557246328342 vertical 0.17459873855114 ganho_cabeca 0.97833333412806 motor 4 apoios ["fore_r", "thigh_r"]
+rose ciclo 7 tick 148 estado Recuperando postura altura/perna 0.19339910601503 vertical 0.24978837370872 ganho_cabeca 0.35336167254015 motor 4 apoios ["palm_r", "shin_l", "foot_l", "thigh_r", "foot_r"]
+rose ciclo 7 ar 120 ganho_min_suspensa 0.68 altura mínima 0.1445154801561 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura"]
+rose ciclo 8 tick 0 estado Sem apoio altura/perna 1.75341337705803 vertical 0.99906843900681 ganho_cabeca 0.70083333333333 motor 1 apoios []
+rose ciclo 8 tick 3 estado Em queda altura/perna 1.74902445908305 vertical 0.99936294555664 ganho_cabeca 0.76333333333333 motor 1 apoios []
+rose ciclo 8 tick 39 estado Ajustando postura altura/perna 1.14824328473729 vertical 0.9994353055954 ganho_cabeca 1.0 motor 1 apoios ["foot_r"]
+rose ciclo 8 tick 50 estado Em pé altura/perna 0.96739459230654 vertical 0.99744027853012 ganho_cabeca 1.0 motor 1 apoios ["foot_l", "foot_r"]
+rose ciclo 8 ar 119 ganho_min_suspensa 0.68 altura mínima 0.95369123917835 estável 60 apoios ["foot_l", "foot_r"] motor 1 ganho 1.0 fases ["Sem apoio", "Em queda", "Ajustando postura", "Em pé"]
+rose ciclo 9 tick 0 estado Sem apoio altura/perna 1.97818619058207 vertical 0.99966776371002 ganho_cabeca 0.70083333333333 motor 1 apoios []
+rose ciclo 9 tick 1 estado Em queda altura/perna 1.97665604497364 vertical 0.99997353553772 ganho_cabeca 0.72166666666667 motor 1 apoios []
+rose ciclo 9 tick 68 estado No chão altura/perna 0.45056894490406 vertical -0.47556695342064 ganho_cabeca 1.0 motor 1 apoios ["head"]
+rose ciclo 9 tick 71 estado Em queda altura/perna 0.32298373116786 vertical -0.32013401389122 ganho_cabeca 1.0 motor 1 apoios []
+rose ciclo 9 tick 73 estado No chão altura/perna 0.28067283050981 vertical -0.2104070186615 ganho_cabeca 1.0 motor 1 apoios ["chest"]
+rose ciclo 9 tick 95 estado Reorganizando apoios altura/perna 0.13123847381346 vertical 0.36648792028427 ganho_cabeca 0.97833333412806 motor 4 apoios ["palm_l", "palm_r", "thigh_l", "thigh_r"]
+rose ciclo 9 tick 173 estado Recuperando postura altura/perna 0.11664254763183 vertical 0.44173315167427 ganho_cabeca 0.35336167254015 motor 4 apoios ["thigh_l", "foot_l", "thigh_r", "foot_r"]
+rose ciclo 9 ar 120 ganho_min_suspensa 0.68 altura mínima 0.11453026319674 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura"]
+rose ciclo 10 tick 0 estado Sem apoio altura/perna 1.51406560215843 vertical 0.99805068969727 ganho_cabeca 0.70083333333333 motor 1 apoios []
+rose ciclo 10 tick 3 estado Em queda altura/perna 1.50979648307534 vertical 0.98822611570358 ganho_cabeca 0.76333333333333 motor 1 apoios []
+rose ciclo 10 tick 59 estado No chão altura/perna 0.17446738696226 vertical -0.0349397584796 ganho_cabeca 1.0 motor 1 apoios ["upper_l"]
+rose ciclo 10 tick 81 estado Reorganizando apoios altura/perna 0.11639388470868 vertical 0.20125059783459 ganho_cabeca 0.97833333412806 motor 4 apoios ["upper_l", "palm_l", "palm_r", "thigh_l", "foot_l", "foot_r"]
+rose ciclo 10 tick 159 estado Recuperando postura altura/perna 0.13671456673233 vertical 0.33820730447769 ganho_cabeca 0.35336167254015 motor 4 apoios ["palm_l", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+rose ciclo 10 ar 109 ganho_min_suspensa 0.68 altura mínima 0.10760917636693 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura"]
+rose ciclo 11 tick 0 estado Sem apoio altura/perna 1.76134948317474 vertical 0.99941432476044 ganho_cabeca 0.70083333333333 motor 1 apoios []
+rose ciclo 11 tick 2 estado Em queda altura/perna 1.758812741639 vertical 0.99528574943542 ganho_cabeca 0.7425 motor 1 apoios []
+rose ciclo 11 tick 54 estado No chão altura/perna 0.64287094621586 vertical 0.11496793478727 ganho_cabeca 1.0 motor 1 apoios ["palm_r"]
+WARNING: Velocidade excepcional em palm_r
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _integrate_forces (res://rig/active/segment.gd:21)
+rose ciclo 11 tick 63 estado Em queda altura/perna 0.25149909059805 vertical 0.23354844748974 ganho_cabeca 1.0 motor 1 apoios []
+rose ciclo 11 tick 65 estado No chão altura/perna 0.2323521970475 vertical 0.16567941009998 ganho_cabeca 1.0 motor 1 apoios ["thigh_r"]
+rose ciclo 11 tick 82 estado Reorganizando apoios altura/perna 0.19644636553694 vertical 0.08693931251764 ganho_cabeca 0.97833333412806 motor 4 apoios ["fore_r", "thigh_r"]
+rose ciclo 11 tick 160 estado Recuperando postura altura/perna 0.19040973146365 vertical 0.19487616419792 ganho_cabeca 0.35336167254015 motor 4 apoios ["fore_r", "thigh_r"]
+rose ciclo 11 tick 189 estado Sem apoio altura/perna 0.2968906589809 vertical 0.6135094165802 ganho_cabeca 0.56364456006852 motor 4 apoios []
+rose ciclo 11 tick 190 estado Recuperando postura altura/perna 0.30262943592834 vertical 0.63306939601898 ganho_cabeca 0.57073197537556 motor 4 apoios ["foot_r"]
+rose ciclo 11 ar 124 ganho_min_suspensa 0.68 altura mínima 0.163942572975 estável 60 apoios ["foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura", "Sem apoio", "Recuperando postura"]
+rose ciclo 12 tick 0 estado Sem apoio altura/perna 1.98461268804326 vertical 0.99850106239319 ganho_cabeca 0.70083333333333 motor 1 apoios []
+rose ciclo 12 tick 4 estado Em queda altura/perna 1.98333740031556 vertical 0.99847966432571 ganho_cabeca 0.78416666666667 motor 1 apoios []
+rose ciclo 12 tick 52 estado Ajustando postura altura/perna 1.00391942041296 vertical 0.9999218583107 ganho_cabeca 1.0 motor 1 apoios ["foot_l", "foot_r"]
+rose ciclo 12 tick 70 estado No chão altura/perna 0.65953625563714 vertical 0.99984592199326 ganho_cabeca 1.0 motor 1 apoios ["foot_l", "foot_r"]
+rose ciclo 12 tick 80 estado Ajustando postura altura/perna 0.66266122399384 vertical 0.99823385477066 ganho_cabeca 1.0 motor 1 apoios ["foot_l", "foot_r"]
+rose ciclo 12 tick 111 estado Sem apoio altura/perna 0.95708518457087 vertical 0.99985635280609 ganho_cabeca 1.0 motor 1 apoios []
+rose ciclo 12 tick 115 estado Em pé altura/perna 0.9723067034183 vertical 0.99993163347244 ganho_cabeca 1.0 motor 1 apoios ["foot_r"]
+rose ciclo 12 ar 123 ganho_min_suspensa 0.68 altura mínima 0.64398543245475 estável 60 apoios ["foot_l", "foot_r"] motor 1 ganho 1.0 fases ["Sem apoio", "Em queda", "Ajustando postura", "No chão", "Ajustando postura", "Sem apoio", "Em pé"]
+rose ciclo 13 tick 0 estado Em queda altura/perna 1.57344435077629 vertical 0.999551653862 ganho_cabeca 0.70083333333333 motor 1 apoios []
+rose ciclo 13 tick 60 estado No chão altura/perna 0.22681638295484 vertical -0.1087604612112 ganho_cabeca 1.0 motor 1 apoios ["palm_r"]
+WARNING: Referência abaixo do apoio medido: 9.788 m
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] reconcile_ground_reference (res://gameplay/gameplay.gd:183)
+         [1] tick (res://gameplay/gameplay.gd:263)
+         [2] tick_reference (res://rig/active/lab.gd:550)
+         [3] tick_reference (res://gameplay/gameplay.gd:402)
+         [4] _physics_process (res://rig/active/lab.gd:305)
+         [5] _physics_process (res://gameplay/gameplay.gd:538)
+rose ciclo 13 tick 82 estado Reorganizando apoios altura/perna 0.12659169407185 vertical 0.07711360603571 ganho_cabeca 0.97833333412806 motor 4 apoios ["chest", "head", "palm_l", "fore_r", "palm_r", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+rose ciclo 13 tick 160 estado Recuperando postura altura/perna 0.12167711389067 vertical 0.24243275821209 ganho_cabeca 0.35336167254015 motor 4 apoios ["palm_l", "palm_r", "thigh_l", "thigh_r", "foot_r"]
+rose ciclo 13 ar 102 ganho_min_suspensa 0.68 altura mínima 0.08629283541301 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Em queda", "No chão", "Reorganizando apoios", "Recuperando postura"]
+rose ciclo 14 tick 0 estado Sem apoio altura/perna 1.74707687138348 vertical 0.99756675958633 ganho_cabeca 0.70083333333333 motor 1 apoios []
+rose ciclo 14 tick 4 estado Em queda altura/perna 1.74253321317314 vertical 0.98218768835068 ganho_cabeca 0.78416666666667 motor 1 apoios []
+rose ciclo 14 tick 65 estado No chão altura/perna 0.14627081915773 vertical 0.01598756760359 ganho_cabeca 1.0 motor 1 apoios ["chest", "head", "upper_l", "upper_r"]
+rose ciclo 14 tick 87 estado Reorganizando apoios altura/perna 0.12091188064151 vertical 0.28816315531731 ganho_cabeca 0.97833333412806 motor 4 apoios ["palm_l", "palm_r", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+rose ciclo 14 tick 165 estado Recuperando postura altura/perna 0.13982275967872 vertical 0.37541002035141 ganho_cabeca 0.35336167254015 motor 4 apoios ["palm_r", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+rose ciclo 14 ar 115 ganho_min_suspensa 0.68 altura mínima 0.10602501429386 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura"]
+rose ciclo 15 tick 0 estado Sem apoio altura/perna 1.98220915146587 vertical 0.99908941984177 ganho_cabeca 0.70083333333333 motor 1 apoios []
+rose ciclo 15 tick 5 estado Em queda altura/perna 1.9794390873264 vertical 0.9846231341362 ganho_cabeca 0.805 motor 1 apoios []
+rose ciclo 15 tick 62 estado No chão altura/perna 0.63505670694809 vertical -0.00461846450344 ganho_cabeca 1.0 motor 1 apoios ["palm_r"]
+WARNING: Velocidade excepcional em upper_r
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _integrate_forces (res://rig/active/segment.gd:21)
+rose ciclo 15 tick 82 estado Sem apoio altura/perna 0.18065335962444 vertical 0.17459607124329 ganho_cabeca 1.0 motor 1 apoios []
+rose ciclo 15 tick 88 estado Em queda altura/perna 0.18497990017044 vertical 0.11962781846523 ganho_cabeca 1.0 motor 1 apoios []
+rose ciclo 15 tick 90 estado No chão altura/perna 0.17513162903246 vertical 0.11097714304924 ganho_cabeca 1.0 motor 1 apoios ["thigh_r"]
+rose ciclo 15 tick 108 estado Reorganizando apoios altura/perna 0.16134935481879 vertical 0.0582102201879 ganho_cabeca 0.97833333412806 motor 4 apoios ["head", "palm_l", "upper_r", "thigh_l", "thigh_r"]
+rose ciclo 15 tick 186 estado Recuperando postura altura/perna 0.16250477234574 vertical 0.20651935040951 ganho_cabeca 0.35336167254015 motor 4 apoios ["palm_r", "shin_l", "foot_l", "thigh_r"]
+rose ciclo 15 ar 131 ganho_min_suspensa 0.68 altura mínima 0.13924337515693 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Sem apoio", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura"]
+rose ciclo 16 tick 0 estado Sem apoio altura/perna 1.5261933859317 vertical 0.99932789802551 ganho_cabeca 0.70083333333333 motor 1 apoios []
+rose ciclo 16 tick 1 estado Em queda altura/perna 1.52467650377202 vertical 0.99935072660446 ganho_cabeca 0.72166666666667 motor 1 apoios []
+rose ciclo 16 tick 31 estado Ajustando postura altura/perna 1.113439923922 vertical 0.99975502490997 ganho_cabeca 1.0 motor 1 apoios ["foot_r"]
+rose ciclo 16 tick 39 estado Em pé altura/perna 1.02176974053985 vertical 0.99863249063492 ganho_cabeca 1.0 motor 1 apoios ["foot_l", "foot_r"]
+rose ciclo 16 ar 111 ganho_min_suspensa 0.68 altura mínima 1.01097892666183 estável 60 apoios ["foot_l", "foot_r"] motor 1 ganho 1.0 fases ["Sem apoio", "Em queda", "Ajustando postura", "Em pé"]
+rose ciclo 17 tick 0 estado Em queda altura/perna 1.78812767310191 vertical 0.99970424175262 ganho_cabeca 0.70083333333333 motor 1 apoios []
+rose ciclo 17 tick 64 estado No chão altura/perna 0.33170662363795 vertical -0.30750685930252 ganho_cabeca 1.0 motor 1 apoios ["head"]
+rose ciclo 17 tick 86 estado Reorganizando apoios altura/perna 0.11665409075422 vertical 0.32545125484467 ganho_cabeca 0.97833333412806 motor 4 apoios ["palm_l", "palm_r", "thigh_l", "foot_l", "thigh_r"]
+rose ciclo 17 tick 164 estado Recuperando postura altura/perna 0.11642501102792 vertical 0.36820322275162 ganho_cabeca 0.35336167254015 motor 4 apoios ["thigh_l", "foot_l", "thigh_r", "foot_r"]
+rose ciclo 17 ar 116 ganho_min_suspensa 0.68 altura mínima 0.11294755404178 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Em queda", "No chão", "Reorganizando apoios", "Recuperando postura"]
+rose ciclo 18 tick 0 estado Sem apoio altura/perna 1.98429222600746 vertical 0.99421316385269 ganho_cabeca 0.70083333333333 motor 1 apoios []
+rose ciclo 18 tick 6 estado Em queda altura/perna 1.98655756600598 vertical 0.95972174406052 ganho_cabeca 0.82583333333333 motor 1 apoios []
+rose ciclo 18 tick 70 estado No chão altura/perna 0.22306282696006 vertical -0.13322886824608 ganho_cabeca 1.0 motor 1 apoios ["upper_r"]
+rose ciclo 18 tick 92 estado Reorganizando apoios altura/perna 0.13323571922334 vertical 0.25708442926407 ganho_cabeca 0.97833333412806 motor 4 apoios ["palm_l", "fore_r", "palm_r", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+rose ciclo 18 tick 170 estado Recuperando postura altura/perna 0.13944462659898 vertical 0.33376157283783 ganho_cabeca 0.35336167254015 motor 4 apoios ["palm_l", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+rose ciclo 18 ar 122 ganho_min_suspensa 0.68 altura mínima 0.09479996508718 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura"]
+rose ciclo 19 tick 0 estado Sem apoio altura/perna 1.5168757418796 vertical 0.99942231178284 ganho_cabeca 0.70083333333333 motor 1 apoios []
+rose ciclo 19 tick 2 estado Em queda altura/perna 1.51358769015043 vertical 0.99538195133209 ganho_cabeca 0.7425 motor 1 apoios []
+rose ciclo 19 tick 42 estado No chão altura/perna 0.81686022507074 vertical 0.37340378761292 ganho_cabeca 1.0 motor 1 apoios ["foot_r"]
+rose ciclo 19 tick 43 estado Em queda altura/perna 0.78487584627577 vertical 0.35314929485321 ganho_cabeca 1.0 motor 1 apoios []
+rose ciclo 19 tick 44 estado No chão altura/perna 0.75330669899715 vertical 0.33313676714897 ganho_cabeca 1.0 motor 1 apoios ["foot_r"]
+rose ciclo 19 tick 66 estado Reorganizando apoios altura/perna 0.22933875575445 vertical 0.04120592027903 ganho_cabeca 0.97833333412806 motor 4 apoios ["upper_r", "fore_r", "thigh_r"]
+rose ciclo 19 tick 144 estado Recuperando postura altura/perna 0.26133670106083 vertical 0.18783988058567 ganho_cabeca 0.35336167254015 motor 4 apoios ["palm_r", "foot_l", "thigh_r", "foot_r"]
+rose ciclo 19 ar 120 ganho_min_suspensa 0.68 altura mínima 0.22691883596551 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura"]
+rose ciclo 20 tick 0 estado Sem apoio altura/perna 1.76313106383841 vertical 0.99957549571991 ganho_cabeca 0.70083333333333 motor 1 apoios []
+rose ciclo 20 tick 3 estado Em queda altura/perna 1.75913263320389 vertical 0.99974304437637 ganho_cabeca 0.76333333333333 motor 1 apoios []
+rose ciclo 20 tick 41 estado Ajustando postura altura/perna 1.10535535274998 vertical 0.99919176101685 ganho_cabeca 1.0 motor 1 apoios ["foot_l", "foot_r"]
+rose ciclo 20 tick 54 estado Em pé altura/perna 0.88059352079103 vertical 0.99834072589874 ganho_cabeca 1.0 motor 1 apoios ["foot_l", "foot_r"]
+rose ciclo 20 ar 114 ganho_min_suspensa 0.68 altura mínima 0.87452535037254 estável 60 apoios ["foot_l", "foot_r"] motor 1 ganho 1.0 fases ["Sem apoio", "Em queda", "Ajustando postura", "Em pé"]
+WARNING: Referência abaixo do apoio medido: 0.597 m
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] reconcile_ground_reference (res://gameplay/gameplay.gd:183)
+         [1] tick (res://gameplay/gameplay.gd:263)
+         [2] tick_reference (res://rig/active/lab.gd:550)
+         [3] tick_reference (res://gameplay/gameplay.gd:402)
+         [4] _physics_process (res://rig/active/lab.gd:305)
+         [5] _physics_process (res://gameplay/gameplay.gd:538)
+rose referência reconciliada, altura -0.01819332978967 correções 3
+Ciclos · []
+
+
+## Candidata final buburosto
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+buburosto ciclo 1 tick 0 estado Sem apoio altura/perna 1.54292884185993 vertical 0.99984526634216 ganho_cabeca 0.70083333333333 motor 1 apoios []
+buburosto ciclo 1 tick 1 estado Em queda altura/perna 1.54118604327352 vertical 0.99894618988037 ganho_cabeca 0.72166666666667 motor 1 apoios []
+buburosto ciclo 1 tick 59 estado No chão altura/perna 0.10018953533503 vertical -0.06463247537613 ganho_cabeca 1.0 motor 1 apoios ["head"]
+buburosto ciclo 1 tick 81 estado Reorganizando apoios altura/perna 0.10984322580492 vertical 0.17446410655975 ganho_cabeca 0.97833333412806 motor 4 apoios ["pelvis", "palm_l", "palm_r", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+WARNING: Velocidade excepcional em lumbar
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _integrate_forces (res://rig/active/segment.gd:21)
+buburosto ciclo 1 tick 159 estado Recuperando postura altura/perna 0.1149323741694 vertical 0.35665678977966 ganho_cabeca 0.35336167254015 motor 4 apoios ["pelvis", "palm_l", "palm_r", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+buburosto ciclo 1 tick 160 estado Em manipulação altura/perna 0.11674706425434 vertical 0.37312686443329 ganho_cabeca 0.37502833841209 motor 1 apoios ["pelvis", "palm_r", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+buburosto ciclo 1 tick 168 estado No chão altura/perna 0.13645298812967 vertical 0.46651849150658 ganho_cabeca 0.5483616653876 motor 1 apoios ["thigh_l", "foot_l", "thigh_r", "foot_r"]
+buburosto ciclo 1 tick 189 estado Reorganizando apoios altura/perna 0.22188096095938 vertical 0.78025943040848 ganho_cabeca 0.96002831695442 motor 4 apoios ["thigh_l", "foot_l", "thigh_r", "foot_r"]
+buburosto ciclo 1 tick 267 estado Recuperando postura altura/perna 0.15356201987017 vertical 0.74923932552338 ganho_cabeca 0.35336167254015 motor 4 apoios ["palm_r", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+buburosto ciclo 1 ar 106 ganho_min_suspensa 0.68 altura mínima 0.09795967470836 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura", "Em manipulação", "No chão", "Reorganizando apoios", "Recuperando postura"]
+buburosto ciclo 2 tick 0 estado Sem apoio altura/perna 1.76283837464797 vertical 0.99698114395142 ganho_cabeca 0.70083333333333 motor 1 apoios []
+buburosto ciclo 2 tick 3 estado Em queda altura/perna 1.75985935581589 vertical 0.98561197519302 ganho_cabeca 0.76333333333333 motor 1 apoios []
+WARNING: Velocidade excepcional em palm_r
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _integrate_forces (res://rig/active/segment.gd:21)
+buburosto ciclo 2 tick 63 estado No chão altura/perna 0.14026742968121 vertical -0.10865114629269 ganho_cabeca 1.0 motor 1 apoios ["fore_r", "palm_r"]
+buburosto ciclo 2 tick 85 estado Reorganizando apoios altura/perna 0.17886425171237 vertical 0.06756599992514 ganho_cabeca 0.97833333412806 motor 4 apoios ["palm_l", "palm_r", "thigh_l", "foot_l", "foot_r"]
+buburosto ciclo 2 tick 163 estado Recuperando postura altura/perna 0.18030676700417 vertical 0.38370299339294 ganho_cabeca 0.35336167254015 motor 4 apoios ["palm_r", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+buburosto ciclo 2 ar 110 ganho_min_suspensa 0.68 altura mínima 0.14026742968121 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura"]
+buburosto ciclo 3 tick 0 estado Sem apoio altura/perna 1.99792158445587 vertical 0.99852728843689 ganho_cabeca 0.70083333333333 motor 1 apoios []
+buburosto ciclo 3 tick 4 estado Em queda altura/perna 1.99439385461994 vertical 0.98476165533066 ganho_cabeca 0.78416666666667 motor 1 apoios []
+WARNING: Velocidade excepcional em palm_l
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _integrate_forces (res://rig/active/segment.gd:21)
+WARNING: Velocidade excepcional em fore_l
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _integrate_forces (res://rig/active/segment.gd:21)
+buburosto ciclo 3 tick 63 estado No chão altura/perna 0.47098420192466 vertical -0.1374554336071 ganho_cabeca 1.0 motor 1 apoios ["palm_l"]
+WARNING: Velocidade excepcional em upper_l
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _integrate_forces (res://rig/active/segment.gd:21)
+buburosto ciclo 3 tick 85 estado Reorganizando apoios altura/perna 0.21629408528394 vertical -0.00260032666847 ganho_cabeca 0.97833333412806 motor 4 apoios ["head", "palm_l", "thigh_l", "foot_l"]
+buburosto ciclo 3 tick 163 estado Recuperando postura altura/perna 0.18455010039534 vertical 0.1853549182415 ganho_cabeca 0.35336167254015 motor 4 apoios ["fore_l", "palm_l", "thigh_l"]
+buburosto ciclo 3 ar 135 ganho_min_suspensa 0.68 altura mínima 0.17100855326528 estável 60 apoios ["foot_l"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura"]
+buburosto ciclo 4 tick 0 estado Sem apoio altura/perna 1.49974032575841 vertical 0.9999822974205 ganho_cabeca 0.70083333333333 motor 1 apoios []
+buburosto ciclo 4 tick 1 estado Em queda altura/perna 1.49818522184512 vertical 0.99997264146805 ganho_cabeca 0.72166666666667 motor 1 apoios []
+buburosto ciclo 4 tick 30 estado Ajustando postura altura/perna 1.11721083179336 vertical 0.99974822998047 ganho_cabeca 1.0 motor 1 apoios ["foot_l", "foot_r"]
+buburosto ciclo 4 tick 38 estado Em pé altura/perna 1.02718911286349 vertical 0.99883085489273 ganho_cabeca 1.0 motor 1 apoios ["foot_l", "foot_r"]
+buburosto ciclo 4 ar 108 ganho_min_suspensa 0.68 altura mínima 1.01855706021105 estável 60 apoios ["foot_l", "foot_r"] motor 1 ganho 1.0 fases ["Sem apoio", "Em queda", "Ajustando postura", "Em pé"]
+buburosto ciclo 5 tick 0 estado Sem apoio altura/perna 1.75680903555393 vertical 0.99971979856491 ganho_cabeca 0.70083333333333 motor 1 apoios []
+buburosto ciclo 5 tick 4 estado Em queda altura/perna 1.75260267392692 vertical 0.98917907476425 ganho_cabeca 0.78416666666667 motor 1 apoios []
+buburosto ciclo 5 tick 64 estado No chão altura/perna 0.21298822126095 vertical -0.22111354768276 ganho_cabeca 1.0 motor 1 apoios ["head"]
+buburosto ciclo 5 tick 86 estado Reorganizando apoios altura/perna 0.15815167952473 vertical -0.03510838747025 ganho_cabeca 0.97833333412806 motor 4 apoios ["pelvis", "fore_l", "palm_l", "palm_r", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+buburosto ciclo 5 tick 164 estado Recuperando postura altura/perna 0.1395592240016 vertical 0.22388011217117 ganho_cabeca 0.35336167254015 motor 4 apoios ["pelvis", "palm_r", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+buburosto ciclo 5 tick 212 estado Sem apoio altura/perna 0.52073336550235 vertical 0.89443999528885 ganho_cabeca 0.69174296982611 motor 4 apoios []
+buburosto ciclo 5 tick 213 estado Recuperando postura altura/perna 0.53393589617469 vertical 0.89727258682251 ganho_cabeca 0.69799251484285 motor 4 apoios ["foot_r"]
+buburosto ciclo 5 ar 113 ganho_min_suspensa 0.68 altura mínima 0.10075465377017 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura", "Sem apoio", "Recuperando postura"]
+buburosto ciclo 6 tick 0 estado Sem apoio altura/perna 1.99815112996826 vertical 0.99705725908279 ganho_cabeca 0.70083333333333 motor 1 apoios []
+buburosto ciclo 6 tick 5 estado Em queda altura/perna 1.995160556359 vertical 0.96987110376358 ganho_cabeca 0.805 motor 1 apoios []
+buburosto ciclo 6 tick 68 estado No chão altura/perna 0.15653964719707 vertical -0.11956631392241 ganho_cabeca 1.0 motor 1 apoios ["upper_l", "fore_l"]
+buburosto ciclo 6 tick 90 estado Reorganizando apoios altura/perna 0.17374937811608 vertical 0.0232534725219 ganho_cabeca 0.97833333412806 motor 4 apoios ["palm_l", "fore_r", "palm_r", "thigh_l", "foot_l", "foot_r"]
+buburosto ciclo 6 tick 168 estado Recuperando postura altura/perna 0.17815433747576 vertical 0.2262002825737 ganho_cabeca 0.35336167254015 motor 4 apoios ["palm_l", "palm_r", "thigh_l", "foot_l", "foot_r"]
+buburosto ciclo 6 ar 117 ganho_min_suspensa 0.68 altura mínima 0.10731242135904 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura"]
+buburosto ciclo 7 tick 0 estado Sem apoio altura/perna 1.48920786454067 vertical 0.99947226047516 ganho_cabeca 0.70083333333333 motor 1 apoios []
+buburosto ciclo 7 tick 2 estado Em queda altura/perna 1.4858538790981 vertical 0.99507409334183 ganho_cabeca 0.7425 motor 1 apoios []
+buburosto ciclo 7 tick 45 estado No chão altura/perna 0.61831310645517 vertical 0.26923182606697 ganho_cabeca 1.0 motor 1 apoios ["foot_l"]
+buburosto ciclo 7 tick 67 estado Reorganizando apoios altura/perna 0.20093822676972 vertical -0.08319192379713 ganho_cabeca 0.97833333412806 motor 4 apoios ["head", "fore_l", "thigh_l", "foot_l"]
+buburosto ciclo 7 tick 145 estado Recuperando postura altura/perna 0.20162200184577 vertical 0.21598859131336 ganho_cabeca 0.35336167254015 motor 4 apoios ["palm_l", "thigh_l", "shin_l", "foot_l"]
+buburosto ciclo 7 ar 117 ganho_min_suspensa 0.68 altura mínima 0.19210252116959 estável 60 apoios ["foot_l"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura"]
+buburosto ciclo 8 tick 0 estado Sem apoio altura/perna 1.74815605748185 vertical 0.99946051836014 ganho_cabeca 0.70083333333333 motor 1 apoios []
+buburosto ciclo 8 tick 3 estado Em queda altura/perna 1.74504739968635 vertical 0.9988911151886 ganho_cabeca 0.76333333333333 motor 1 apoios []
+buburosto ciclo 8 tick 41 estado Ajustando postura altura/perna 1.1037444435569 vertical 0.99341398477554 ganho_cabeca 1.0 motor 1 apoios ["foot_l", "foot_r"]
+buburosto ciclo 8 tick 51 estado Em pé altura/perna 0.95483493005617 vertical 0.99542731046677 ganho_cabeca 1.0 motor 1 apoios ["foot_l", "foot_r"]
+buburosto ciclo 8 tick 60 estado Sem apoio altura/perna 0.95675161394785 vertical 0.99628341197968 ganho_cabeca 1.0 motor 1 apoios []
+buburosto ciclo 8 tick 65 estado Em pé altura/perna 0.95477990395268 vertical 0.99619299173355 ganho_cabeca 1.0 motor 1 apoios ["foot_r"]
+buburosto ciclo 8 tick 73 estado Sem apoio altura/perna 0.96602791588369 vertical 0.99598270654678 ganho_cabeca 1.0 motor 1 apoios []
+buburosto ciclo 8 tick 77 estado Em pé altura/perna 0.96782898154767 vertical 0.99585515260696 ganho_cabeca 1.0 motor 1 apoios ["foot_r"]
+buburosto ciclo 8 tick 81 estado Sem apoio altura/perna 0.97350604084984 vertical 0.99581027030945 ganho_cabeca 1.0 motor 1 apoios []
+buburosto ciclo 8 tick 83 estado Em pé altura/perna 0.97510785706353 vertical 0.99578976631165 ganho_cabeca 1.0 motor 1 apoios ["foot_r"]
+buburosto ciclo 8 ar 114 ganho_min_suspensa 0.68 altura mínima 0.94863903307652 estável 60 apoios ["foot_l", "foot_r"] motor 1 ganho 1.0 fases ["Sem apoio", "Em queda", "Ajustando postura", "Em pé", "Sem apoio", "Em pé", "Sem apoio", "Em pé", "Sem apoio", "Em pé"]
+buburosto ciclo 9 tick 0 estado Sem apoio altura/perna 1.97092159299865 vertical 0.99967533349991 ganho_cabeca 0.70083333333333 motor 1 apoios []
+buburosto ciclo 9 tick 6 estado Em queda altura/perna 1.97297876607133 vertical 0.97979205846786 ganho_cabeca 0.82583333333333 motor 1 apoios []
+buburosto ciclo 9 tick 70 estado No chão altura/perna 0.30025303376752 vertical -0.36507028341293 ganho_cabeca 1.0 motor 1 apoios ["head"]
+buburosto ciclo 9 tick 73 estado Em queda altura/perna 0.16303508768376 vertical -0.10179786384106 ganho_cabeca 1.0 motor 1 apoios []
+buburosto ciclo 9 tick 75 estado No chão altura/perna 0.16386086674392 vertical -0.15503059327602 ganho_cabeca 1.0 motor 1 apoios ["pelvis"]
+buburosto ciclo 9 tick 97 estado Reorganizando apoios altura/perna 0.13540477960892 vertical -0.06993173062801 ganho_cabeca 0.97833333412806 motor 4 apoios ["pelvis", "palm_r", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+buburosto ciclo 9 tick 175 estado Recuperando postura altura/perna 0.13674598803957 vertical 0.19822208583355 ganho_cabeca 0.35336167254015 motor 4 apoios ["palm_l", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+buburosto ciclo 9 ar 121 ganho_min_suspensa 0.68 altura mínima 0.11814845088044 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura"]
+buburosto ciclo 10 tick 0 estado Sem apoio altura/perna 1.52281887948429 vertical 0.99646335840225 ganho_cabeca 0.70083333333333 motor 1 apoios []
+buburosto ciclo 10 tick 2 estado Em queda altura/perna 1.51955493675653 vertical 0.98925882577896 ganho_cabeca 0.7425 motor 1 apoios []
+buburosto ciclo 10 tick 56 estado No chão altura/perna 0.14838722348128 vertical 0.00767579395324 ganho_cabeca 1.0 motor 1 apoios ["upper_r", "fore_r"]
+buburosto ciclo 10 tick 78 estado Reorganizando apoios altura/perna 0.16152718926258 vertical -0.1740757226944 ganho_cabeca 0.97833333412806 motor 4 apoios ["head", "palm_l", "fore_r", "palm_r", "foot_l", "thigh_r"]
+buburosto ciclo 10 tick 156 estado Recuperando postura altura/perna 0.14492150369572 vertical 0.21538349986076 ganho_cabeca 0.35336167254015 motor 4 apoios ["palm_l", "palm_r", "foot_l", "thigh_r", "foot_r"]
+WARNING: Velocidade excepcional em shin_r
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _integrate_forces (res://rig/active/segment.gd:21)
+buburosto ciclo 10 tick 192 estado Sem apoio altura/perna 0.34565457152165 vertical 0.87897306680679 ganho_cabeca 0.61259472661032 motor 4 apoios []
+buburosto ciclo 10 tick 199 estado Recuperando postura altura/perna 0.36972169279952 vertical 0.94230669736862 ganho_cabeca 0.65963638148394 motor 4 apoios ["foot_r"]
+buburosto ciclo 10 tick 243 estado Sem apoio altura/perna 0.83713944933913 vertical 0.9830704331398 ganho_cabeca 0.87439347787815 motor 4 apoios []
+buburosto ciclo 10 tick 244 estado Recuperando postura altura/perna 0.84528718773369 vertical 0.98230546712875 ganho_cabeca 0.87698192846062 motor 4 apoios ["foot_r"]
+buburosto ciclo 10 ar 94 ganho_min_suspensa 0.68 altura mínima 0.12410441009384 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura", "Sem apoio", "Recuperando postura", "Sem apoio", "Recuperando postura"]
+buburosto ciclo 11 tick 0 estado Sem apoio altura/perna 1.74341592151418 vertical 0.99950963258743 ganho_cabeca 0.70083333333333 motor 1 apoios []
+buburosto ciclo 11 tick 4 estado Em queda altura/perna 1.74005305862085 vertical 0.99114221334457 ganho_cabeca 0.78416666666667 motor 1 apoios []
+buburosto ciclo 11 tick 62 estado No chão altura/perna 0.2546618814154 vertical 0.04781300574541 ganho_cabeca 1.0 motor 1 apoios ["upper_l", "fore_l"]
+buburosto ciclo 11 tick 84 estado Reorganizando apoios altura/perna 0.16788670259157 vertical -0.13252735137939 ganho_cabeca 0.97833333412806 motor 4 apoios ["pelvis", "head", "upper_l", "palm_l", "palm_r", "foot_l"]
+buburosto ciclo 11 tick 162 estado Recuperando postura altura/perna 0.171784273367 vertical 0.17599830031395 ganho_cabeca 0.35336167254015 motor 4 apoios ["palm_l", "thigh_l", "foot_l", "foot_r"]
+buburosto ciclo 11 ar 123 ganho_min_suspensa 0.68 altura mínima 0.14495820244304 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura"]
+buburosto ciclo 12 tick 0 estado Sem apoio altura/perna 1.99094827643149 vertical 0.99912703037262 ganho_cabeca 0.70083333333333 motor 1 apoios []
+buburosto ciclo 12 tick 4 estado Em queda altura/perna 1.98903426986622 vertical 0.99866628646851 ganho_cabeca 0.78416666666667 motor 1 apoios []
+buburosto ciclo 12 tick 50 estado Ajustando postura altura/perna 1.08215849930922 vertical 0.99703812599182 ganho_cabeca 1.0 motor 1 apoios ["foot_r"]
+buburosto ciclo 12 tick 62 estado Em pé altura/perna 0.85782355731958 vertical 0.99736928939819 ganho_cabeca 1.0 motor 1 apoios ["foot_l", "foot_r"]
+buburosto ciclo 12 tick 65 estado Em queda altura/perna 0.84684856222727 vertical 0.99617010354996 ganho_cabeca 1.0 motor 1 apoios []
+buburosto ciclo 12 tick 66 estado Em pé altura/perna 0.84379380323993 vertical 0.99569118022919 ganho_cabeca 1.0 motor 1 apoios ["foot_r"]
+buburosto ciclo 12 tick 68 estado Em queda altura/perna 0.8385278544549 vertical 0.99463301897049 ganho_cabeca 1.0 motor 1 apoios []
+buburosto ciclo 12 tick 69 estado Em pé altura/perna 0.83627241831534 vertical 0.99406456947327 ganho_cabeca 1.0 motor 1 apoios ["foot_r"]
+buburosto ciclo 12 tick 82 estado Ajustando postura altura/perna 0.86850510334524 vertical 0.98964071273804 ganho_cabeca 1.0 motor 1 apoios ["foot_r"]
+buburosto ciclo 12 tick 97 estado Em pé altura/perna 0.9660439798422 vertical 0.99438637495041 ganho_cabeca 1.0 motor 1 apoios ["foot_r"]
+buburosto ciclo 12 tick 98 estado Sem apoio altura/perna 0.97097434689749 vertical 0.99471670389175 ganho_cabeca 1.0 motor 1 apoios []
+buburosto ciclo 12 tick 100 estado Em pé altura/perna 0.9791360355718 vertical 0.99528795480728 ganho_cabeca 1.0 motor 1 apoios ["foot_r"]
+buburosto ciclo 12 ar 120 ganho_min_suspensa 0.68 altura mínima 0.83383548762701 estável 60 apoios ["foot_l", "foot_r"] motor 1 ganho 1.0 fases ["Sem apoio", "Em queda", "Ajustando postura", "Em pé", "Em queda", "Em pé", "Em queda", "Em pé", "Ajustando postura", "Em pé", "Sem apoio", "Em pé"]
+buburosto ciclo 13 tick 0 estado Sem apoio altura/perna 1.52579437551846 vertical 0.99958372116089 ganho_cabeca 0.70083333333333 motor 1 apoios []
+buburosto ciclo 13 tick 1 estado Em queda altura/perna 1.52369549251841 vertical 0.99905002117157 ganho_cabeca 0.72166666666667 motor 1 apoios []
+buburosto ciclo 13 tick 59 estado No chão altura/perna 0.11919465140638 vertical -0.10128628462553 ganho_cabeca 1.0 motor 1 apoios ["head", "upper_l", "foot_l"]
+buburosto ciclo 13 tick 81 estado Reorganizando apoios altura/perna 0.13027572675101 vertical -0.09196368604898 ganho_cabeca 0.97833333412806 motor 4 apoios ["pelvis", "thigh_l", "foot_l", "thigh_r"]
+buburosto ciclo 13 tick 159 estado Recuperando postura altura/perna 0.11935928936711 vertical 0.21988081932068 ganho_cabeca 0.35336167254015 motor 4 apoios ["pelvis", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+buburosto ciclo 13 ar 106 ganho_min_suspensa 0.68 altura mínima 0.10587439763458 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura"]
+buburosto ciclo 14 tick 0 estado Sem apoio altura/perna 1.75392625956098 vertical 0.99681901931763 ganho_cabeca 0.70083333333333 motor 1 apoios []
+buburosto ciclo 14 tick 3 estado Em queda altura/perna 1.75034174222261 vertical 0.98424983024597 ganho_cabeca 0.76333333333333 motor 1 apoios []
+buburosto ciclo 14 tick 62 estado No chão altura/perna 0.18106793795049 vertical -0.18961092829704 ganho_cabeca 1.0 motor 1 apoios ["upper_r", "fore_r"]
+buburosto ciclo 14 tick 84 estado Reorganizando apoios altura/perna 0.15870731282648 vertical -0.10712789744139 ganho_cabeca 0.97833333412806 motor 4 apoios ["fore_l", "palm_l", "palm_r", "foot_l", "foot_r"]
+buburosto ciclo 14 tick 162 estado Recuperando postura altura/perna 0.18051545755288 vertical 0.13231733441353 ganho_cabeca 0.35336167254015 motor 4 apoios ["palm_l", "palm_r", "foot_l", "thigh_r", "foot_r"]
+buburosto ciclo 14 ar 110 ganho_min_suspensa 0.68 altura mínima 0.15192418304775 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura"]
+buburosto ciclo 15 tick 0 estado Sem apoio altura/perna 1.98584303768751 vertical 0.99945670366287 ganho_cabeca 0.70083333333333 motor 1 apoios []
+buburosto ciclo 15 tick 4 estado Em queda altura/perna 1.98287078262743 vertical 0.99219703674316 ganho_cabeca 0.78416666666667 motor 1 apoios []
+buburosto ciclo 15 tick 65 estado No chão altura/perna 0.37263839333642 vertical -0.15622220933437 ganho_cabeca 1.0 motor 1 apoios ["palm_l"]
+buburosto ciclo 15 tick 87 estado Reorganizando apoios altura/perna 0.18445278310283 vertical -0.21453155577183 ganho_cabeca 0.97833333412806 motor 4 apoios ["head", "upper_l", "thigh_l", "foot_l"]
+buburosto ciclo 15 tick 165 estado Recuperando postura altura/perna 0.18708808254197 vertical 0.09291303902864 ganho_cabeca 0.35336167254015 motor 4 apoios ["palm_l", "thigh_l", "foot_l", "foot_r"]
+buburosto ciclo 15 ar 135 ganho_min_suspensa 0.68 altura mínima 0.16895469162264 estável 60 apoios ["foot_l"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura"]
+buburosto ciclo 16 tick 0 estado Sem apoio altura/perna 1.52470089904445 vertical 0.99891650676727 ganho_cabeca 0.70083333333333 motor 1 apoios []
+buburosto ciclo 16 tick 1 estado Em queda altura/perna 1.5231621409135 vertical 0.99885451793671 ganho_cabeca 0.72166666666667 motor 1 apoios []
+buburosto ciclo 16 tick 31 estado Ajustando postura altura/perna 1.11701024367986 vertical 0.9984267950058 ganho_cabeca 1.0 motor 1 apoios ["foot_l"]
+buburosto ciclo 16 tick 39 estado Em pé altura/perna 1.02500378040252 vertical 0.9971781373024 ganho_cabeca 1.0 motor 1 apoios ["foot_l", "foot_r"]
+buburosto ciclo 16 ar 104 ganho_min_suspensa 0.68 altura mínima 1.01572550569984 estável 60 apoios ["foot_l", "foot_r"] motor 1 ganho 1.0 fases ["Sem apoio", "Em queda", "Ajustando postura", "Em pé"]
+buburosto ciclo 17 tick 0 estado Sem apoio altura/perna 1.76939387883918 vertical 0.99981290102005 ganho_cabeca 0.70083333333333 motor 1 apoios []
+buburosto ciclo 17 tick 3 estado Em queda altura/perna 1.76537042088012 vertical 0.99457180500031 ganho_cabeca 0.76333333333333 motor 1 apoios []
+buburosto ciclo 17 tick 64 estado No chão altura/perna 0.16450846268534 vertical -0.12379769980907 ganho_cabeca 1.0 motor 1 apoios ["head"]
+buburosto ciclo 17 tick 86 estado Reorganizando apoios altura/perna 0.13779278744115 vertical -0.12531243264675 ganho_cabeca 0.97833333412806 motor 4 apoios ["pelvis", "chest", "palm_r", "foot_l", "thigh_r", "foot_r"]
+buburosto ciclo 17 tick 164 estado Recuperando postura altura/perna 0.12080699197885 vertical 0.19887778162956 ganho_cabeca 0.35336167254015 motor 4 apoios ["pelvis", "palm_l", "palm_r", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+buburosto ciclo 17 ar 113 ganho_min_suspensa 0.68 altura mínima 0.11242282100197 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura"]
+buburosto ciclo 18 tick 0 estado Sem apoio altura/perna 2.01439517390776 vertical 0.99580401182175 ganho_cabeca 0.70083333333333 motor 1 apoios []
+buburosto ciclo 18 tick 4 estado Em queda altura/perna 2.01032549684001 vertical 0.97578990459442 ganho_cabeca 0.78416666666667 motor 1 apoios []
+WARNING: Velocidade excepcional em fore_r
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _integrate_forces (res://rig/active/segment.gd:21)
+buburosto ciclo 18 tick 68 estado No chão altura/perna 0.16776083302193 vertical -0.26973989605904 ganho_cabeca 1.0 motor 1 apoios ["upper_l", "fore_l"]
+buburosto ciclo 18 tick 90 estado Reorganizando apoios altura/perna 0.15293573685615 vertical -0.10481210052967 ganho_cabeca 0.97833333412806 motor 4 apoios ["head", "palm_r", "thigh_l", "foot_l", "foot_r"]
+buburosto ciclo 18 tick 168 estado Recuperando postura altura/perna 0.16093851211636 vertical 0.22324021160603 ganho_cabeca 0.35336167254015 motor 4 apoios ["palm_l", "palm_r", "thigh_l", "foot_l", "foot_r"]
+buburosto ciclo 18 ar 124 ganho_min_suspensa 0.68 altura mínima 0.13299161019255 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura"]
+buburosto ciclo 19 tick 0 estado Sem apoio altura/perna 1.50196588857161 vertical 0.99969029426575 ganho_cabeca 0.70083333333333 motor 1 apoios []
+buburosto ciclo 19 tick 1 estado Em queda altura/perna 1.50025268148772 vertical 0.99833589792252 ganho_cabeca 0.72166666666667 motor 1 apoios []
+buburosto ciclo 19 tick 49 estado No chão altura/perna 0.47823415526961 vertical 0.10138896107674 ganho_cabeca 1.0 motor 1 apoios ["foot_l"]
+buburosto ciclo 19 tick 71 estado Reorganizando apoios altura/perna 0.21349428879598 vertical -0.12577994167805 ganho_cabeca 0.97833333412806 motor 4 apoios ["palm_l", "foot_l"]
+buburosto ciclo 19 tick 149 estado Recuperando postura altura/perna 0.18319965342714 vertical 0.16088360548019 ganho_cabeca 0.35336167254015 motor 4 apoios ["palm_l", "thigh_l", "foot_l", "foot_r"]
+buburosto ciclo 19 ar 115 ganho_min_suspensa 0.68 altura mínima 0.1775575931223 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura"]
+buburosto ciclo 20 tick 0 estado Sem apoio altura/perna 1.75295551736647 vertical 0.99941855669022 ganho_cabeca 0.70083333333333 motor 1 apoios []
+buburosto ciclo 20 tick 3 estado Em queda altura/perna 1.74886399895162 vertical 0.99924445152283 ganho_cabeca 0.76333333333333 motor 1 apoios []
+buburosto ciclo 20 tick 41 estado Ajustando postura altura/perna 1.09660049120133 vertical 0.99982714653015 ganho_cabeca 1.0 motor 1 apoios ["foot_l", "foot_r"]
+buburosto ciclo 20 tick 51 estado Em pé altura/perna 0.95439317119715 vertical 0.99932605028152 ganho_cabeca 1.0 motor 1 apoios ["foot_l", "foot_r"]
+buburosto ciclo 20 tick 57 estado Sem apoio altura/perna 0.94794095544092 vertical 0.99855273962021 ganho_cabeca 1.0 motor 1 apoios []
+buburosto ciclo 20 tick 59 estado Em queda altura/perna 0.94477226916889 vertical 0.99808996915817 ganho_cabeca 1.0 motor 1 apoios []
+buburosto ciclo 20 tick 61 estado Em pé altura/perna 0.9398810051705 vertical 0.99750906229019 ganho_cabeca 1.0 motor 1 apoios ["foot_l"]
+buburosto ciclo 20 ar 113 ganho_min_suspensa 0.68 altura mínima 0.93899882611566 estável 60 apoios ["foot_l", "foot_r"] motor 1 ganho 1.0 fases ["Sem apoio", "Em queda", "Ajustando postura", "Em pé", "Sem apoio", "Em queda", "Em pé"]
+WARNING: Referência abaixo do apoio medido: 0.604 m
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] reconcile_ground_reference (res://gameplay/gameplay.gd:183)
+         [1] tick (res://gameplay/gameplay.gd:263)
+         [2] tick_reference (res://rig/active/lab.gd:550)
+         [3] tick_reference (res://gameplay/gameplay.gd:402)
+         [4] _physics_process (res://rig/active/lab.gd:305)
+         [5] _physics_process (res://gameplay/gameplay.gd:538)
+buburosto referência reconciliada, altura -0.01719329739415 correções 1
+Ciclos · []
+
