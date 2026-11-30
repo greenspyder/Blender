@@ -12,6 +12,8 @@ var inverse_offsets:Dictionary={}
 var groups:Dictionary={}
 var joints:Dictionary={}
 var gain:Dictionary={}
+var held_roles:Dictionary={}
+var local_strength:Dictionary={}
 var applied_force:Dictionary={}
 var applied_torque:Dictionary={}
 var targets:Dictionary={}
@@ -97,6 +99,7 @@ func make_segment(segment:Array)->void:
  inverse_offsets[role]=Transform3D(offsets[role]).affine_inverse()
  groups[role]=settings.group(role)
  gain[role]=settings.state_strength[state]
+ local_strength[role]=1.
 
 func make_joint(role:String)->void:
  var parent:RigidBody3D=bodies[profile.PARENTS[role]]
@@ -159,7 +162,16 @@ func drive(dt:float,stance:Dictionary,support_fraction:float=1.,reference_streng
  for role in bodies:
   var b:Segment=bodies[role]
   var g:int=groups[role]
-  var strength:float=settings.state_strength[state]*reference_strength
+  var influence:=1.
+  if held_roles.has(role):influence=.38
+  elif held_roles.has(profile.PARENTS.get(role,"")):influence=.68
+  else:
+   for held in held_roles:
+    if profile.PARENTS.get(held,"")==role:
+     influence=.78
+     break
+  local_strength[role]=move_toward(local_strength[role],influence,dt*(4.5 if influence<local_strength[role] else 2.5))
+  var strength:float=settings.state_strength[state]*reference_strength*float(local_strength[role])
   if state==4:strength*=smoothstep(0.,1.,recovery_phase)
   gain[role]=move_toward(gain[role],strength,dt*settings.recovery_speed[g])
   var authority:=clampf(gain[role],0.,1.)
@@ -190,6 +202,11 @@ func drive(dt:float,stance:Dictionary,support_fraction:float=1.,reference_streng
    var parent_goal:Transform3D=targets[profile.PARENTS[role]]
    rel=parent.global_basis*parent_goal.basis.orthonormalized().inverse()*rel
    spin-=parent.angular_velocity
+   if role=="head" and active_support.is_empty():
+    # A reação oposta segue para o tórax, inclusive durante suspensão.
+    var upright_error:=target_basis*b.global_basis.inverse()
+    rel=rel.orthonormalized().slerp(upright_error.orthonormalized(),.24)
+    spin+=parent.angular_velocity*.24
   var q:=rel.orthonormalized().get_rotation_quaternion()
   if q.w<0.:q=-q
   var axis:=Vector3(q.x,q.y,q.z)

@@ -9,3 +9,5 @@ Base publicada a106218. A validação da base ocorreu no Godot 4.7.2 em Linux.
 3. O modo de corpo da cena principal aceita apenas um drag_id. A câmera, o tecido e o contato local já possuem rotas distintas. Reutilizar a força e a identificação de superfície do primeiro vínculo para uma segunda pega independente. Tratar cancelamento e perda de foco.
 4. As bases públicas não incluem joelhos ou decúbito. PoseReference interpola poses e limita ângulos relativos, mas a atitude global da pelve tem um limite pensado para ficar em pé. Permitir orientação global para posturas no chão e manter limites das articulações. ActionComposer continua dono das ações e das fases.
 5. Validar as duas personagens em condições equivalentes à base, gerar vídeos da cena principal, inspecionar imagens e reimportar o ZIP. Documentar medições e limites.
+
+Etapa 1 validada. Duas pegas independentes e liberação em ordem inversa no viewport vertical. As duas personagens mantiveram torque cervical durante 200 ticks sem contatos em suspensão por vínculo externo. Regressões de ragdoll, entrada contextual e contato local aprovadas.

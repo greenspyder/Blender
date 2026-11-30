@@ -19,6 +19,7 @@ var hip_contact:=preload("res://gameplay/hip_contact.gd").new()
 var gesture_id:=-2
 var gesture_previous:=Vector2.ZERO
 var camera_gestures:Dictionary={}
+var second_grip:Dictionary={}
 var preferences:=ConfigFile.new()
 var base_speed:=1.
 var base_paused:=false
@@ -341,6 +342,7 @@ func set_interaction(index:int)->void:
     save_preferences()
 
 func cancel_gestures()->void:
+    second_grip.clear()
     end_drag()
     interaction_mode.release(false)
     gesture_id=-2
@@ -366,7 +368,8 @@ func zoom_view(factor:float)->void:
     framing.apply(camera)
 
 func start_gesture(id:int,pixel:Vector2,force_camera:=false)->void:
-    if drag_id!=-2 or gesture_id!=-2 or camera_gestures.has(id):return
+    if gesture_id!=-2 or camera_gestures.has(id) or id==drag_id:return
+    if drag_id!=-2 and (force_camera or id<0 or drag_id<0 or not second_grip.is_empty()):return
     if camera_gestures.is_empty() and not force_camera:
         if interaction_mode.mode==1 and interaction_mode.begin(camera,pixel):
             gesture_id=id
@@ -378,26 +381,60 @@ func start_gesture(id:int,pixel:Vector2,force_camera:=false)->void:
                     get_viewport().set_input_as_handled()
                     return
                 if not hip_contact.held.is_empty():return
-                begin_drag(pixel,id)
-                pick_drag()
+                var role:=body_role_at(pixel,hit.p)
                 if drag_id==-2:
-                    # Um acessório ou cabelo pode se estender além da cápsula do osso.
-                    var closest:=INF
-                    for role in core.bodies:
-                        var distance:float=core.bodies[role].global_position.distance_squared_to(hit.p)
-                        if distance<closest:
-                            closest=distance
-                            drag_role=role
                     drag_id=id
-                    drag_local=core.bodies[drag_role].to_local(hit.p)
+                    drag_role=role
+                    drag_local=core.bodies[role].to_local(hit.p)
                     drag_goal=hit.p
                     drag_plane=Plane(camera.global_basis.z.normalized(),drag_goal)
+                elif role!=drag_role:
+                    second_grip={"id":id,"role":role,"local":core.bodies[role].to_local(hit.p),"goal":hit.p,
+                        "plane":Plane(camera.global_basis.z.normalized(),Vector3(hit.p))}
     if not hip_contact.held.is_empty():return
     if drag_id==-2 and gesture_id==-2:
         if camera_gestures.size()>=2:return
         if not camera_gestures.is_empty() and (id<0 or camera_gestures.keys()[0]<0):return
         camera_gestures[id]=pixel
     get_viewport().set_input_as_handled()
+
+func body_role_at(pixel:Vector2,point:Vector3)->String:
+    var origin:=camera.project_ray_origin(pixel)
+    var ray:=camera.project_ray_normal(pixel)
+    var query:=PhysicsRayQueryParameters3D.create(origin,point+ray*core.leg*.12,muscles.segment_layer)
+    var hit:=get_world_3d().direct_space_state.intersect_ray(query)
+    if not hit.is_empty():
+        var role=core.bodies.find_key(hit.collider)
+        if role!=null:return role
+    var nearest:=""
+    var distance:=INF
+    for role in core.bodies:
+        var d:float=core.bodies[role].global_position.distance_squared_to(point)
+        if d<distance:
+            nearest=role
+            distance=d
+    return nearest
+
+func update_held_roles()->void:
+    super()
+    if not second_grip.is_empty():core.held_roles[second_grip.role]=true
+
+func pull_segment(dt:float)->void:
+    super(dt)
+    if not second_grip.is_empty():
+        var response:=core.apply_grip(second_grip.role,second_grip.local,second_grip.goal,dt)
+        grab_force+=Vector3(response.force)
+
+func release_drag(allow_capture:bool)->void:
+    if second_grip.is_empty():
+        super(allow_capture)
+    else:
+        drag_id=second_grip.id
+        drag_role=second_grip.role
+        drag_local=second_grip.local
+        drag_goal=second_grip.goal
+        drag_plane=second_grip.plane
+        second_grip.clear()
 
 func body_point_visible(pixel:Vector2,point:Vector3)->bool:
     var eye:=camera.project_ray_origin(pixel)
@@ -431,6 +468,11 @@ func _input(event:InputEvent)->void:
     if hip_contact.held.has(id):
         if ended:hip_contact.release(id,commit)
         else:hip_contact.motion(id,pixel)
+    elif not second_grip.is_empty() and id==second_grip.id:
+        if ended:second_grip.clear()
+        else:
+            var point=second_grip.plane.intersects_ray(camera.project_ray_origin(pixel),camera.project_ray_normal(pixel))
+            if point!=null:second_grip.goal=point
     elif id==drag_id:
         if ended:release_drag(commit)
         else:

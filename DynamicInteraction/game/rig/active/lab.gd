@@ -304,6 +304,7 @@ func _physics_process(dt:float)->void:
     var steps:=maxi(1,ceili(dt*120.-.00001))
     for i in steps:tick_reference(dt/steps)
     if drag_id!=-2 and drag_role.is_empty():pick_drag()
+    update_held_roles()
     var borne_weight:=clampf(grab_force.y/(profile.mass_kg*balance.gravity),0.,1.)
     var wanted_strength:=.12 if mode==ReferenceMode.FREE else 1.
     reference_strength=move_toward(reference_strength,wanted_strength,dt/maxf(transition_seconds,.15))
@@ -437,6 +438,10 @@ func end_drag()->void:
 
 func _notification(what:int)->void:
     if what==NOTIFICATION_APPLICATION_FOCUS_OUT:end_drag()
+
+func update_held_roles()->void:
+    core.held_roles.clear()
+    if not drag_role.is_empty():core.held_roles[drag_role]=true
 
 func pull_segment(dt:float)->void:
     if drag_role.is_empty():return
