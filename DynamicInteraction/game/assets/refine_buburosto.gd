@@ -2,6 +2,7 @@
 extends EditorScenePostImport
 ## Ajuste no bind da própria BUBUROSTO, aplicado uma vez ao importar a derivada.
 const Piece = preload("res://cloth/garment_profile.gd")
+const FaceColor=preload("res://assets/buburosto_face.png")
 const Iris = preload("res://assets/iris_provisoria.svg")
 
 func _post_import(scene:Node)->Object:
@@ -14,29 +15,43 @@ func _post_import(scene:Node)->Object:
         eye_material=eye_material.duplicate()
         eye_material.albedo_color=Color.WHITE
         eye_material.albedo_texture=Iris
-        eye_material.roughness=.78
+        eye_material.roughness=.72
+        eye_material.metallic_specular=.16
         eyes.mesh.surface_set_material(0,eye_material)
     attach_hair(scene)
     close_scalp(scene)
     var face:=scene.find_child("Rosto",true,false) as MeshInstance3D
-    # The fallback atlas gives the ears blue texels. Keep facial geometry and
-    # expression shapes, and use a continuous skin colour on the skin surface.
+    # Atlas obtido da imagem incorporada ao .blend original.
     var skin_material:=face.mesh.surface_get_material(0).duplicate() as StandardMaterial3D
-    skin_material.albedo_texture=null
-    skin_material.albedo_color=Color("#f2c4ad")
+    skin_material.albedo_texture=FaceColor
+    skin_material.transparency=BaseMaterial3D.TRANSPARENCY_DISABLED
+    skin_material.metallic=0.
+    skin_material.metallic_specular=.18
+    skin_material.albedo_color=Color("#ead1c6")
     skin_material.roughness=.91
     face.mesh.surface_set_material(0,skin_material)
     var neck:=scene.find_child("Pescoco",true,false) as MeshInstance3D
-    neck.mesh.surface_set_material(0,skin_material)
+    var neck_color:=skin_material.duplicate() as StandardMaterial3D
+    neck_color.albedo_texture=null
+    neck_color.albedo_color=Color("#dec0b1")
+    neck.mesh.surface_set_material(0,neck_color)
     var roots:=StandardMaterial3D.new()
     roots.albedo_color=Color("#413044")
     roots.roughness=.88
     scene.find_child("CouroCabeludo",true,false).mesh.surface_set_material(0,roots)
     var brows:=scene.find_child("Sobrancelhas",true,false) as MeshInstance3D
     var brow_material:=brows.mesh.surface_get_material(0).duplicate() as StandardMaterial3D
-    brow_material.albedo_color=Color("#684459")
+    brow_material.albedo_texture=null
+    brow_material.transparency=BaseMaterial3D.TRANSPARENCY_DISABLED
+    brow_material.albedo_color=Color("#594050")
     brows.mesh.surface_set_material(0,brow_material)
     var body:=scene.find_child("Corpo",true,false) as MeshInstance3D
+    var body_color:=body.mesh.surface_get_material(0).duplicate() as StandardMaterial3D
+    body_color.albedo_color=Color("#e0c5b7")
+    body_color.roughness=.89
+    body_color.metallic_specular=.18
+    body.mesh.surface_set_material(0,body_color)
+    scene.find_child("Quadril",true,false).mesh.surface_set_material(0,body_color)
     var skin:Array=body.mesh.surface_get_arrays(0)
     var vertices:PackedVector3Array=skin[Mesh.ARRAY_VERTEX]
     var indices:PackedInt32Array=skin[Mesh.ARRAY_INDEX]
@@ -415,9 +430,18 @@ func attach_hair(scene:Node)->void:
     var mesh:=ArrayMesh.new()
     for k in source.get_surface_count():
         var arrays:=source.surface_get_arrays(k)
+        var vertices:PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
+        var normals:PackedVector3Array=arrays[Mesh.ARRAY_NORMAL]
+        var fit:=Vector3(1.01,.958,1.025)
+        var pivot:=Vector3(0.,1.488,-.025)
+        for i in vertices.size():
+            vertices[i]=pivot+(vertices[i]-pivot)*fit+Vector3(0.,-.023,.004)
+            normals[i]=(normals[i]/fit).normalized()
+        arrays[Mesh.ARRAY_VERTEX]=vertices
+        arrays[Mesh.ARRAY_NORMAL]=normals
         var joints:=PackedInt32Array()
         var weights:=PackedFloat32Array()
-        for i in arrays[Mesh.ARRAY_VERTEX].size():
+        for i in vertices.size():
             joints.append_array([head,0,0,0])
             weights.append_array([1.,0.,0.,0.])
         arrays[Mesh.ARRAY_BONES]=joints
