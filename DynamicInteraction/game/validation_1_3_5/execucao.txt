@@ -1,0 +1,399 @@
+
+### active_cost_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+res://rig/balance_lab.tscn · 60 Hz · 0.616 ms/tick · 37.0 ms host/s simulado
+res://rig/active/lab.tscn · 120 Hz · 0.890 ms/tick · 106.8 ms host/s simulado
+
+### active_integration_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Arrasto sintético · 288/320 ticks sem contato
+Integração · falhas 0 []
+
+### active_ragdoll_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Repouso COM 0.990 m; RMS 24.7 mm; 316 ticks bilaterais
+Marcha E 201 D 200; avanço máximo 0.539 m
+Após queda 0.135 m; após Recovery 0.982 m; RMS 62.1 mm
+Pico de penetração da caixa do pé 20.9 mm; desvio pele/junta 12.1 mm; energia máxima 107.4 J; controle mediana 0.282 ms p95 0.403 ms
+Active Ragdoll · falhas 0 []
+
+### adaptive_action_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Em pé · excursão 23.83 cm · retorno 1.80 mm · passo 1.91 mm · apoio 445/445 · banco 0 · joelho 100.08° · junta 0.36 mm
+Sentada · excursão 6.98 cm · retorno 1.61 mm · passo 1.58 mm · apoio 445/445 · banco 157 · joelho 115.88° · junta 0.23 mm
+Agachada · excursão 8.30 cm · retorno 0.04 mm · passo 0.99 mm · apoio 445/445 · banco 0 · joelho 117.30° · junta 0.42 mm
+Personalizada · excursão 23.88 cm · retorno 0.50 mm · passo 1.94 mm · apoio 445/445 · banco 0 · joelho 104.26° · junta 0.29 mm
+Inclinação e caminhada · contribuição com apoio em 369/400 passos
+Ações adaptativas · []
+
+### adaptive_pose_control_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rose · Sentada · pelve/perna 0.742 · eixo vertical 0.994 · face Y 0.030 · folga/perna 0.000 · ["foot_l", "foot_r"]
+rose · Agachada · pelve/perna 0.850 · eixo vertical 1.000 · face Y -0.007 · folga/perna 0.000 · ["foot_l", "foot_r"]
+rose · Ajoelhada · pelve/perna 0.620 · eixo vertical 1.000 · face Y -0.036 · folga/perna 0.008 · ["shin_l", "shin_r", "foot_r"]
+rose · Deitada · pelve/perna 0.127 · eixo vertical 0.004 · face Y 0.988 · folga/perna 0.010 · ["chest", "upper_l", "thigh_r"]
+rose · De bruços · pelve/perna 0.145 · eixo vertical 0.022 · face Y -1.000 · folga/perna 0.009 · ["chest", "fore_l", "palm_l", "fore_r", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+rose · Personalizada · pelve/perna 0.186 · eixo vertical -0.066 · face Y -0.670 · folga/perna 0.008 · ["chest", "fore_l", "palm_l", "upper_r", "fore_r", "palm_r", "shin_l", "foot_l", "thigh_r", "foot_r"]
+rose · Em pé · pelve/perna 1.117 · eixo vertical 0.999 · face Y -0.017 · folga/perna 0.002 · ["foot_l", "foot_r"]
+buburosto · Sentada · pelve/perna 0.795 · eixo vertical 0.995 · face Y -0.019 · folga/perna 0.000 · ["pelvis", "foot_l", "foot_r"]
+buburosto · Agachada · pelve/perna 0.845 · eixo vertical 0.997 · face Y -0.016 · folga/perna 0.001 · ["foot_l", "foot_r"]
+buburosto · Ajoelhada · pelve/perna 0.636 · eixo vertical 0.995 · face Y -0.049 · folga/perna 0.020 · ["shin_l", "foot_l", "foot_r"]
+buburosto · Deitada · pelve/perna 0.298 · eixo vertical -0.256 · face Y 0.865 · folga/perna 0.020 · ["thigh_l", "foot_l", "foot_r"]
+buburosto · De bruços · pelve/perna 0.167 · eixo vertical -0.045 · face Y -0.968 · folga/perna 0.022 · ["head", "fore_l", "palm_l", "palm_r", "thigh_l", "foot_l", "foot_r"]
+buburosto · Personalizada · pelve/perna 0.137 · eixo vertical 0.016 · face Y -0.962 · folga/perna 0.025 · ["pelvis", "head", "fore_l", "palm_l", "palm_r", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+buburosto · Em pé · pelve/perna 1.029 · eixo vertical 0.993 · face Y -0.146 · folga/perna 0.034 · ["foot_r"]
+Posturas físicas · []
+
+### articulation_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Puxada pela mão D · punho subiu 97.8 cm · maior passo 3.3 cm
+Articulações e IK · falhas: 0
+
+### balance_frame_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Ciclo da engine · 180 ticks de marcha · 147 unilaterais · true
+
+### balance_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Erro horizontal máximo da sola 0.00 mm · maior tick medido 0.58 ms
+30 Hz · 548.8 N · deriva 0.000 mm · penetração 0.00 mm · 0.52 ms/tick (ensaio)
+Erro horizontal máximo da sola 0.00 mm · maior tick medido 0.44 ms
+60 Hz · 548.8 N · deriva 0.000 mm · penetração 0.00 mm · 0.25 ms/tick (ensaio)
+Erro horizontal máximo da sola 0.00 mm · maior tick medido 1.48 ms
+120 Hz · 548.8 N · deriva 0.000 mm · penetração 0.00 mm · 0.14 ms/tick (ensaio)
+Equilíbrio · falhas 0
+
+### character_lifecycle_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Ciclo de vida · trocas em ms [736, 537, 572, 539, 565, 519, 550, 572, 537, 535] · objetos vivos [2606, 2637, 2608, 2639, 2610, 2641, 2611, 2641, 2611, 2641] · []
+
+### character_validator_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Validador · []
+
+### cloth_contact_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Contato e atrito · deslocamentos [0.1278299331665, 0.05715649724007] · falhas []
+
+### cloth_cost_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Qualidade -1 · 0.700 ms/tick host · física tecido 0.000 ms · reconstrução visual 0.000 ms
+Qualidade 0 · 2.191 ms/tick host · física tecido 1.136 ms · reconstrução visual 2.454 ms
+Qualidade 1 · 3.065 ms/tick host · física tecido 1.698 ms · reconstrução visual 2.619 ms
+Qualidade 2 · 3.903 ms/tick host · física tecido 2.444 ms · reconstrução visual 2.469 ms
+
+### cloth_gameplay_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Partículas: acessório 88 roupa 62
+Base 0 · roupa 0.0150 m · junta 0.0010 m · tecido 1.859 ms/tick
+Base 1 · roupa 0.0150 m · junta 0.0003 m · tecido 1.991 ms/tick
+Base 2 · roupa 0.0150 m · junta 0.0004 m · tecido 1.933 ms/tick
+Base 3 · roupa 0.0150 m · junta 0.0003 m · tecido 1.761 ms/tick
+Base 4 · roupa 0.0150 m · junta 0.0007 m · tecido 1.365 ms/tick
+Cloth Gameplay · falhas 0 []
+
+### cloth_physics_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Pano 30 FPS · extensão pico 0.1606 · velocidade final 0.0030
+Pano 60 FPS · extensão pico 0.1606 · velocidade final 0.0030
+Pano 120 FPS · extensão pico 0.1611 · velocidade final 0.0030
+Cloth XPBD · falhas 0 []
+
+### cloth_settling_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Passos pulados com corpo estático: 499
+Salto após deslocar colisor: 0
+
+### cloth_visual_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Visual tecido/posturas · headless
+
+### constraint_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Bancada rígida e articulada · falhas: 0
+
+### cooperative_control_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rose · suspensão 200 ticks · torque máximo de cabeça 1.53862571716309 N·m
+buburosto · suspensão 200 ticks · torque máximo de cabeça 1.95781898498535 N·m
+Controle cooperativo · []
+
+### direct_touch_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Cubo · toque, índice, arraste, profundidade e soltura aprovados
+Rosé · integração com cena principal concluída
+Toque e resistência 1.2.4 · falhas: 0
+
+### dynamic_pose_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Em pé · COM 0.990–0.990 m · RMS máx. 24.7 mm · apoio 150/150
+Agachada · COM 0.787–0.787 m · RMS máx. 25.8 mm · apoio 150/150
+Inclinada · COM 0.976–0.976 m · RMS máx. 24.4 mm · apoio 150/150
+Sentada · COM 0.711–0.711 m · RMS máx. 44.4 mm · apoio 150/150
+Agachada recarregada · COM 0.787–0.788 m · RMS máx. 25.4 mm · apoio 150/150
+Captura ao soltar · COM 0.987 → 0.913 m
+Referência fora da base · COM 0.112 m · assistência 0.000
+Dynamic Pose Reference · falhas 0 []
+
+### dynamic_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: simultâneo, espelho, braços, expressão, modos, estabilidade, retorno, encaixe, zoom
+
+### fabric_profiles_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Algodão leve · massa 130 g/m² · extensão máxima 21.1% · resíduo 0.004 m/s · CPU média 1.201 ms/subpasso
+Algodão pesado · massa 265 g/m² · extensão máxima 16.0% · resíduo 0.001 m/s · CPU média 1.337 ms/subpasso
+Seda · massa 65 g/m² · extensão máxima 26.6% · resíduo 0.032 m/s · CPU média 1.220 ms/subpasso
+Tecido elástico · massa 175 g/m² · extensão máxima 33.4% · resíduo 0.001 m/s · CPU média 1.233 ms/subpasso
+Perfis de tecidos · falhas: 0
+
+### foundation_contract_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Contrato de integração · []
+
+### foundation_fit_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Alça · malha 7.39 mm · guia 7.39 mm · após soltar 3.44 mm · costura 0.000 mm · diferença de leitura 0.000 mm
+Cós · malha 16.72 mm · guia 16.72 mm · após soltar 16.72 mm · costura 0.000 mm · diferença de leitura 0.000 mm
+Malhas em atualização parcial 0/7 · headless
+Ajustes físicos · []
+
+### foundation_motion_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Pesos distais 155 · erro máximo 0.00001525878906
+Agachar · descida 23.8 cm · retorno 10.0 mm · joelho 42.3→99.9° · pés 405/405 · deriva 8.3 mm · junta 0.4 mm
+Movimento · []
+
+### full_body_rig_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Body · pior razão de aresta da área medida 1.83
+Shorts · pior razão de aresta da área medida 1.93
+Joelho E em pé 27.4° · sentado 83.0° · suspensão +28.3 cm · maior passo 3.2 cm
+Rig corporal · falhas: 0
+
+### gameplay_cost_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+res://rig/active/lab.tscn · 720 ticks · 0.681 ms/tick host · 81.7 ms/segundo simulado
+res://gameplay/main.tscn · 720 ticks · 2.811 ms/tick host · 337.3 ms/segundo simulado
+
+### gameplay_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Sentada + flexão + olhar · RMS máx 0.0422 m · folga 0.0004 m · apoio banco 360/360
+Base 2 · COM 0.802 · RMS 0.0529 · folga 0.0003
+Base 3 · COM 0.974 · RMS 0.0446 · folga 0.0000
+Base 0 · COM 0.990 · RMS 0.0444 · folga 0.0001
+Gameplay 1.3.3.2 · falhas 0 []
+
+### garment_removal_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rose · blusa · vestida false · no chão true
+rose · short · vestida false · no chão true
+buburosto · blusa · vestida false · no chão true
+buburosto · calca · vestida false · no chão true
+Remoção por toque · []
+
+### hair11_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+hair11 · triângulos 9845 · textura (256.0, 256.0) · erro após girar cabeça e pescoço 0.0000002691506 m
+
+### hip_contact_gameplay_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Corpo · pressão unilateral 19.57 mm · impacto 10.77 mm · []
+
+### interaction_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASSOU: pegar, aproximar, encaixar, girar, retirar, botão, reiniciar e piscada sincronizada.
+
+### mechanics_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Mecânica 1.2.1 · falhas: 0
+
+### mesh_integrity_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Repouso · maior aresta antes 1.065x / depois 1.020x · menor 0.960x · área 0.994x
+Braços elevados + inclinação · maior aresta antes 2.372x / depois 1.080x · menor 0.906x · área 0.993x
+Rotação de tronco aplicada · maior aresta antes 2.430x / depois 1.111x · menor 0.879x · área 0.992x
+Flexão visual dos joelhos + morphs · maior aresta antes 2.464x / depois 1.091x · menor 0.873x · área 0.987x
+Recuperação · maior aresta antes 1.071x / depois 1.020x · menor 0.960x · área 0.994x
+Integridade da malha · falhas: 0
+
+### mobile_touch_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+mobile touch checks, failures = 0
+
+### modular_body_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Rosé · apoio ["foot_l", "foot_r"] junta 0.00008001149399
+Rosé · deslocamento medido em metros { "CalcinhaRose0": 0.47057148814201, "CalcinhaRose1": 0.45249450206757, "SutiaRose0": 0.43613550066948, "SutiaRose1": 0.43803343176842 } · recuperação 4 · erro das juntas 0.00011105310841
+BUBUROSTO · apoio ["foot_l", "foot_r"] junta 0.00004803535921
+BUBUROSTO · deslocamento medido em metros { "Forro0": 0.46995449066162, "Forro1": 0.46856808662415, "Sutia0": 0.46027162671089 } · recuperação 4 · erro das juntas 0.00009853989468
+Integração corporal · []
+
+### modular_garment_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rose · calcinha · deslocamento local do tecido em metros { 0: 0.01492767035961, 1: 0.01051464490592 }
+rose · sutia · deslocamento local do tecido em metros { 0: 0.01253041531891, 1: 0.00984574481845 }
+buburosto · calcinha · deslocamento local do tecido em metros { 0: 0.01512513402849, 1: 0.01330221164972 }
+buburosto · sutia · deslocamento local do tecido em metros { 0: 0.01244855020195 }
+Vestuário e toque contextual · []
+
+### platform_controls_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PC e Android · controles unificados · falhas: 0
+
+### player_input_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Entrada contextual · []
+
+### player_interface_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+(360, 640) · painel [P: (10.0, 321.38), S: (380.0, 298.62)] · navegação [P: (10.0, 626.0), S: (380.0, 75.0)]
+(486, 864) · painel [P: (10.0, 321.38), S: (380.0, 298.62)] · navegação [P: (10.0, 626.0), S: (380.0, 75.0)]
+(900, 450) · painel [P: (10.0, 10.0), S: (302.0, 297.0)] · navegação [P: (170.0, 315.0), S: (460.0, 75.0)]
+(1280, 800) · painel [P: (170.0, 75.0), S: (313.76, 401.0)] · navegação [P: (18.0, 75.0), S: (143.0, 198.0)]
+Interface do jogador · []
+
+### precision_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: simultâneo, espelho, braços, expressão, modos, estabilidade, retorno, encaixe, zoom
+
+### prolonged_control_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rose · 90 s físicos · 12/12 pegas · folga máxima/perna 0.00030270452695
+buburosto · 90 s físicos · 12/12 pegas · folga máxima/perna 0.00200423945611
+Interações prolongadas · []
+
+### responsiveness_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Trilho aos 167 ms (m): { "Leve": 0.14080325986843, "Natural": 0.09073977553075, "Resistente": 0.04105709488502 }
+Punho aos 167 ms (m): { "Leve": 0.10669197887182, "Natural": 0.06427999585867, "Resistente": 0.03000142425299 }
+Amostra aos 167 ms (m): { "Leve": 0.13402582705021, "Natural": 0.09275940805674, "Resistente": 0.05030559748411 }
+Responsividade e perfis · falhas: 0
+
+### short_pull_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Retirada do short · falhas: 0
+
+### strap_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Gesto da alça · falhas: 0
+
+### support_response_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rose · passos 1 · proteção 0.04166666666667 · apoios finais ["foot_l", "foot_r"] · altura pelve/perna 1.12546266973827
+buburosto · passos 1 · proteção 0.08333333333333 · apoios finais ["foot_l", "foot_r"] · altura pelve/perna 1.12156740552362
+Perturbação e apoios · []
+
+### tissue_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Deslocamento local dianteiro: 24.1 mm
+Deslocamento local traseiro: 35.0 mm
+Deformação de contato · falhas: 0
+
+### torso_suspension_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rose · sem chão 209 · eixo médio 0.99959549749867 · desvio médio da cabeça (graus) 0.16540783917044 · mínimo 0.99837011098862 · torque 3.94106292724609 · apoios []
+buburosto · sem chão 209 · eixo médio 0.99858067936874 · desvio médio da cabeça (graus) 0.83283915346619 · mínimo 0.99768859148026 · torque 3.01494979858398 · apoios []
+Suspensão por toque · []
+
+### wardrobe_integration_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Material 0 · malha nas áreas soltas RMS 8.657 mm · pico 19.795 mm
+Material 3 · malha nas áreas soltas RMS 8.240 mm · pico 18.755 mm
+Figurinos e malha · []
+
+### worn_response_test
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+RESPONSE peak_m=0.033973 rms_m=0.008199 change_m=0.051401 render_ms=6.252
+Seam displacement difference: 0.0
+Resposta visual mensurável: true
+
+### Comparação 1.3.4.1
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rose | unilateral 140/160 | controle mediano 0.258 ms, p95 0.314 ms | apoios finais ["foot_l", "foot_r"]
+buburosto | unilateral 142/160 | controle mediano 0.279 ms, p95 0.366 ms | apoios finais ["foot_l", "foot_r"]
+
+### Comparação 1.3.5
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rose | unilateral 140/160 | controle mediano 0.299 ms, p95 0.364 ms | apoios finais ["foot_l", "foot_r"]
+buburosto | unilateral 142/160 | controle mediano 0.308 ms, p95 0.375 ms | apoios finais ["foot_l", "foot_r"]
+
+### Suspensão 1.3.4.1
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rose pega chest
+sem chão 209 · eixo médio 0.82957696857635 · desvio cervical ° 71.5427941406325 · mínimo 0.77852147817612 · torque 0.50393402576447 · apoios []
+buburosto pega chest
+sem chão 209 · eixo médio 0.77321470896023 · desvio cervical ° 71.5911558996369 · mínimo 0.66449218988419 · torque 1.30508935451508 · apoios []
+
+### X11 · layout
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Layout portrait/landscape validado; renderização: X11
+
+### X11 · entrada
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Entrada contextual · []
+
+### Metadados dos vídeos
+stream|codec_name=h264|width=448|height=608|r_frame_rate=15/1|duration=31.600000|nb_frames=474
+stream|codec_name=h264|width=448|height=608|r_frame_rate=15/1|duration=31.600000|nb_frames=474

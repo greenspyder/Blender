@@ -40,7 +40,7 @@ func garment_test(label_:String,number:int)->void:
     check(g.cloth.worn.held_region==selected.region,"captura da região "+label_)
     var motion:=InputEventScreenDrag.new()
     motion.index=number
-    motion.position=selected.pixel+Vector2(48,9)
+    motion.position=g.camera.unproject_position(g.cloth.hold_origin+g.camera.global_basis.x*g.core.leg*.044)
     g._input(motion)
     await ticks(60)
     var region=selected.region
@@ -86,6 +86,8 @@ func garment_test(label_:String,number:int)->void:
 func run()->void:
     g=Game.instantiate()
     root.add_child(g)
+    g.cloth.set_layer_enabled("blusa",true)
+    g.cloth.set_layer_enabled("short",true)
     g.set_interaction(1)
     g.framing.yaw=0.;g.framing.pitch=6.;g.framing.zoom=2.1;g.framing.apply(g.camera)
     g.cloth.set_quality(0)

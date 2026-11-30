@@ -2,6 +2,8 @@ extends SceneTree
 func _initialize()->void:call_deferred("run")
 func run()->void:
     var g=load("res://gameplay/main.tscn").instantiate();root.add_child(g)
+    g.cloth.set_layer_enabled("blusa",true)
+    g.cloth.set_layer_enabled("short",true)
     g.cloth.set_quality(0)
     var peak:=0.;var square:=0.;var count_:=0;var variation:=0.;var costs:=0.;var last:Dictionary={}
     for base in [0,1,4]:

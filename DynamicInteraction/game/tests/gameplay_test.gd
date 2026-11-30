@@ -38,6 +38,8 @@ func run()->void:
     g.pose_library=Poses.new(test_path+"-poses.cfg")
     g.customizations.path=test_path+"-muscles.cfg"
     root.add_child(g)
+    g.cloth.set_layer_enabled("blusa",true)
+    g.cloth.set_layer_enabled("short",true)
     await occupy(260)
     check(g.ready_to_pose and g.core.bodies.size()==16,"jogo inicia com corpo articulado")
     check(not g.interface.panel.visible and not g.draw_reference and not g.draw.bone,"diagnóstico desativado e menu recolhido")
@@ -139,7 +141,7 @@ func run()->void:
             if hit.is_empty() or not is_same(hit.surface,surface):continue
             if not g.interaction_mode.begin(g.camera,pixel):continue
             var selected_physical:bool=g.cloth.selected_worn or g.cloth.selected_accessory
-            g.interaction_mode.drag(pixel+Vector2.UP*100.)
+            g.interaction_mode.drag(g.camera.unproject_position(g.cloth.hold_origin+g.camera.global_basis.x*g.core.leg*.04))
             check(selected_physical and (not g.cloth.worn.solver.hold.is_empty() or not g.cloth.accessory.solver.hold.is_empty()),"toque aplica vínculo ao tecido físico")
             g.interaction_mode.release()
             found=true
