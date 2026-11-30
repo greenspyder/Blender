@@ -19,10 +19,13 @@ func run()->void:
             touch(15,p,true)
             check(g.drag_id==15,"pega "+str(n))
             var air:=0
+            var suspended_gain_min:=INF
             for i in 190:
                 motion(15,g.camera.unproject_position(start+Vector3.UP*g.core.leg*(.63+(n%3)*.26)*smoothstep(0.,1.,i/105.)))
                 await physics_frame
-                if g.core.active_support.is_empty():air+=1
+                if g.core.active_support.is_empty():
+                    air+=1
+                    suspended_gain_min=minf(suspended_gain_min,g.core.gain.head)
             touch(15,p,false)
             var axis:Vector3=[Vector3.RIGHT,Vector3.LEFT,Vector3.FORWARD,Vector3.ZERO][n%4]
             var omega:=axis*3.8
@@ -48,18 +51,28 @@ func run()->void:
                     interrupted=g.drag_id==21
                     release_tick=i+8
                 if i==release_tick:touch(21,Vector2.ZERO,false)
-                if stages.is_empty() or stages[-1]!=state:stages.append(state)
+                if stages.is_empty() or stages[-1]!=state:
+                    stages.append(state)
+                    print(profile.character_id," ciclo ",n+1," tick ",i," estado ",state," altura/perna ",h," vertical ",up," ganho_cabeca ",g.core.gain.head," motor ",g.core.state," apoios ",g.core.active_support)
                 low=minf(low,h)
                 stable=stable+1 if up>.82 and h>.84 and ("foot_l" in g.core.active_support or "foot_r" in g.core.active_support) else 0
                 if stable>=60:break
-            print(profile.character_id," ciclo ",n+1," ar ",air," altura mínima ",low," estável ",stable," apoios ",g.core.active_support," motor ",g.core.state," ganho ",g.core.gain.head," fases ",stages)
+            print(profile.character_id," ciclo ",n+1," ar ",air," ganho_min_suspensa ",suspended_gain_min," altura mínima ",low," estável ",stable," apoios ",g.core.active_support," motor ",g.core.state," ganho ",g.core.gain.head," fases ",stages)
             if n==0:check(interrupted,"interação durante recuperação")
-            check(air>32 and stable>=60,"recuperar "+str(n+1))
+            check(air>32 and suspended_gain_min>.05 and stable>=60,"recuperar "+str(n+1))
             if stable<60:break
             # A câmera de ensaio acompanha a aterrissagem para a próxima seleção por raycast.
             g.framing.target.x=g.core.bodies.pelvis.global_position.x
             g.framing.target.z=g.core.bodies.pelvis.global_position.z
             g.framing.apply(g.camera)
+        # Reproduz a perda da sonda da IK com a pelve e os pés físicos intactos.
+        g.balance.contacts.clear()
+        g.balance.height-=g.core.leg*.7
+        g.balance.velocity=-g.core.leg
+        var corrections:int=g.reference_floor_corrections
+        for i in 100:await physics_frame
+        check(g.reference_floor_corrections>corrections and absf(g.balance.height)<g.core.leg*.2,"recuperar a sonda do solo")
+        print(profile.character_id," referência reconciliada, altura ",g.balance.height," correções ",g.reference_floor_corrections)
         g.free()
     print("Ciclos · ",failures)
     quit(int(not failures.is_empty()))

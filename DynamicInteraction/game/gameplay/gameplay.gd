@@ -125,6 +125,7 @@ var recovery_attempts:=0
 var recovering:=false
 var recovery_blocked:=false
 var prior_motor_state:=1
+var reference_floor_corrections:=0
 
 func stop_recovery()->void:
     if recovering and core.state==4:select_state(prior_motor_state)
@@ -144,7 +145,9 @@ func posture_status()->String:
     if composer.base<6 and composer.base!=5 and (up<.50 or (composer.base==0 and low)):return "No chão"
     if not transition_from.is_empty():return "Em transição"
     var relative_height:float=(pelvis.y-$Ground.global_position.y)/core.leg
-    if composer.base==0 and (up<.8 or relative_height<.80):return "Ajustando postura"
+    if composer.base==0:
+        var on_foot:bool="foot_l" in supports or "foot_r" in supports
+        if not on_foot or up<.8 or relative_height<.80 or absf(core.bodies.pelvis.linear_velocity.y)>.7*core.leg:return "Ajustando postura"
     if composer.base in [1,2] and (up<.65 or relative_height>.96):return "Ajustando postura"
     if composer.base==6 and (relative_height>.86 or up<.6):return "Ajustando postura"
     if composer.base==5 and core.rms>core.leg*.18:return "Ajustando postura"
@@ -152,6 +155,32 @@ func posture_status()->String:
         var face:=core.physical_pose("pelvis").basis*core.rest("pelvis").basis.inverse()*Vector3.BACK
         if absf(up)>.60 or face.y*(1. if composer.base==7 else -1.)<.40:return "Em transição"
     return Library.BASES[composer.base]
+
+# A altura do Ground Balance é relativa à cena. Se a IK perde um apoio, o
+# integrador virtual pode descer mesmo com o pé físico apoiado. Reancorar só a
+# referência antes que os raios das solas comecem abaixo da superfície real.
+func reconcile_ground_reference()->void:
+    if core.active_support.is_empty() or not balance.contacts.is_empty():return
+    var model:Node3D=$Model
+    var sole:Vector3=sk.to_global((Vector3(rest_soles.l)+Vector3(rest_soles.r))*.5)
+    sole.y+=balance.height-model.position.y
+    var nearest:=INF
+    var floor_y:float=sole.y
+    for role in core.active_support:
+        var body=core.bodies[role]
+        var normal:Vector3=body.support_normal
+        if not is_instance_valid(body.support_body) or normal.y<.65:continue
+        var offset:Vector3=sole-body.support_point
+        var horizontal:=Vector2(offset.x,offset.z).length_squared()
+        if horizontal>=nearest:continue
+        nearest=horizontal
+        floor_y=body.support_point.y-(offset.x*normal.x+offset.z*normal.z)/normal.y
+    var depth:float=floor_y-sole.y
+    if depth<=core.leg*profile.contact_band:return
+    balance.height+=depth
+    balance.velocity=maxf(0.,balance.velocity)
+    reference_floor_corrections+=1
+    if depth>core.leg*.5:push_warning("Referência abaixo do apoio medido: %.3f m"%depth)
 
 func observe_recovery(dt:float)->void:
     var held:=drag_id!=-2 or not second_grip.is_empty()
@@ -195,6 +224,7 @@ func observe_recovery(dt:float)->void:
     var shift:=pelvis-sk.to_global(sk.get_bone_global_rest(solver.bones.pelvis).origin)
     shift.y=0.
     sk.global_position+=shift
+    balance.contacts.clear()
     start_pose_transition()
     transition_from.pelvis=core.physical_pose("pelvis").origin
     for role in core.ids:
@@ -230,6 +260,7 @@ func tick(dt:float)->void:
             transition_duration=1.2
         return
     if composer.base<6:
+        reconcile_ground_reference()
         super(dt)
         return
     # Reutiliza o rig e o compositor. A referência global pode girar no chão;
