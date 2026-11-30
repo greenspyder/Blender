@@ -1,124 +1,225 @@
 extends MeshInstance3D
-## A mesma superfície visível passa do skin para partículas em coordenadas de mundo.
+## A superfície de autoria acompanha um reticulado tetraédrico no espaço da peça.
 const Solver=preload("res://cloth/xpbd.gd")
 const Picker=preload("res://direct/surface_picker.gd")
+const Stream=preload("res://cloth/dynamic_surface.gd")
 var solver:=Solver.new()
 var panels:Array[Dictionary]=[]
 var grip_ids:=PackedInt32Array()
 var grip_weights:=PackedFloat32Array()
 var grip_point:=Vector3.ZERO
+var stream_enabled:=false
+var grid:Dictionary={}
+var tetra:Dictionary={}
+var origin:=Vector3.ZERO
+var spacing:=.1
+var faults:=0
+var last_fault:=""
+var update_count:=0
+var build_us:=0
+var last_bounds:=AABB()
+var sleeping_time:=0.
+var clock:=0.
+var seal:=PackedVector3Array()
+
+func node_at(cell:Vector3i,points:PackedVector3Array)->int:
+    if not grid.has(cell):
+        grid[cell]=points.size()
+        points.append(origin+Vector3(cell)*spacing)
+    return grid[cell]
+
+func bind(point:Vector3,points:PackedVector3Array)->Array:
+    var coord:=(point-origin)/spacing
+    var cell:=Vector3i(coord.floor())
+    var f:=coord-Vector3(cell)
+    var axes:=[0,1,2]
+    axes.sort_custom(func(a,b):return f[a]>f[b])
+    var mid:=cell
+    mid[axes[0]]+=1
+    var far:=mid
+    far[axes[1]]+=1
+    var ids:=Vector4i(node_at(cell,points),node_at(mid,points),node_at(far,points),node_at(cell+Vector3i.ONE,points))
+    if not tetra.has(ids):tetra[ids]=Basis(points[ids.y]-points[ids.x],points[ids.z]-points[ids.x],points[ids.w]-points[ids.x]).inverse()
+    return [ids,Vector4(1.-f[axes[0]],f[axes[0]]-f[axes[1]],f[axes[1]]-f[axes[2]],f[axes[2]])]
 
 func build(worn,id:String,hit:Dictionary)->void:
+    var start:=Time.get_ticks_usec()
+    top_level=true
+    global_transform=Transform3D.IDENTITY
+    var bounds:=AABB()
     var points:=PackedVector3Array()
-    var faces:=PackedInt32Array()
     var velocities:=PackedVector3Array()
-    var clusters:Dictionary={}
+    var material_profile:Resource
+    var area:=0.
     for rec in worn.records:
         if rec.piece.id!=id:continue
         var s:Dictionary=rec.surface
+        material_profile=worn.solver.particle_materials[rec.mapping[0]]
         worn.picker.update_surface(s)
         var vertices:=PackedVector3Array()
-        var mapping:=PackedInt32Array()
         for i in s.vertices.size():
             var pos:Vector3=worn.picker.vertex(s,i)
+            bounds=AABB(pos,Vector3.ZERO) if panels.is_empty() and i==0 else bounds.expand(pos)
             vertices.append(pos)
-            # Use smaller cells for released garments so the two leg openings survive.
-            var key:=Vector3i((Vector3(s.vertices[i])/.034).round())
-            if not clusters.has(key):
-                clusters[key]=points.size()
-                points.append(pos)
-                velocities.append(worn.solver.velocity[rec.mapping[i]])
-            mapping.append(clusters[key])
-        var neighbours:=PackedInt32Array()
-        var fractions:=PackedVector3Array()
-        for i in vertices.size():
-            var key:=Vector3i((Vector3(s.vertices[i])/.034).round())
-            var ids_local:=Vector3i(mapping[i],mapping[i],mapping[i])
-            var distances:=Vector3(INF,INF,INF)
-            for offset in [Vector3i.ZERO,Vector3i.UP,Vector3i.DOWN,Vector3i.LEFT,Vector3i.RIGHT,Vector3i.FORWARD,Vector3i.BACK]:
-                var candidate:int=clusters.get(key+Vector3i(offset),-1)
-                if candidate<0:continue
-                var d:=vertices[i].distance_squared_to(points[candidate])
-                if d<distances.x:
-                    distances=Vector3(d,distances.x,distances.y)
-                    ids_local=Vector3i(candidate,ids_local.x,ids_local.y)
-                elif d<distances.y:
-                    distances=Vector3(distances.x,d,distances.y)
-                    ids_local=Vector3i(ids_local.x,candidate,ids_local.y)
-                elif d<distances.z:
-                    distances.z=d
-                    ids_local.z=candidate
-            var w:=Vector3.ONE/(distances+Vector3.ONE*.00008)
-            fractions.append(w/(w.x+w.y+w.z))
-            neighbours.append_array([ids_local.x,ids_local.y,ids_local.z])
-        var ids:PackedInt32Array=s.indices
-        for f in range(0,ids.size(),3):
-            var a:=mapping[ids[f]]
-            var b:=mapping[ids[f+1]]
-            var c:=mapping[ids[f+2]]
-            if a!=b and b!=c and c!=a:faces.append_array([a,b,c])
-        if is_same(s,hit.surface):
-            for k in 3:
-                grip_ids.append(mapping[ids[hit.face+k]])
-                grip_weights.append(hit.bary[k])
         var arrays:Array=[]
         arrays.resize(Mesh.ARRAY_MAX)
-        arrays[Mesh.ARRAY_INDEX]=ids
-        arrays[Mesh.ARRAY_TEX_UV]=rec.arrays[Mesh.ARRAY_TEX_UV]
-        panels.append({"arrays":arrays,"vertices":vertices,"map":mapping,"neighbours":neighbours,"fractions":fractions,"material":rec.material})
-    solver.build(points,faces)
-    solver.velocity=velocities
-    # Keep the garment's effective density/friction. A full-hand grip can
-    # support the complete panel after its fitted support has been released.
-    var piece_material:Resource=worn.solver.particle_materials[worn.particle_pieces.find(worn.piece_map[str(hit.surface.node.name)])].duplicate()
-    piece_material.grab_force=minf(30.,piece_material.grab_force*3.)
-    solver.set_material(piece_material)
+        arrays[Mesh.ARRAY_VERTEX]=vertices.duplicate()
+        arrays[Mesh.ARRAY_INDEX]=s.indices
+        for channel in [Mesh.ARRAY_TEX_UV,Mesh.ARRAY_TEX_UV2,Mesh.ARRAY_COLOR]:arrays[channel]=rec.arrays[channel]
+        panels.append({"vertices":vertices,"arrays":arrays,"material":rec.material,"source":rec})
+    # Limite espacial proporcional à dimensão real da peça e à qualidade atual.
+    spacing=maxf(bounds.size.length()/(6.5 if worn.economical else 8.),.055*worn.radius/.05)
+    origin=bounds.position-Vector3.ONE*spacing*.43
+    var sums:Dictionary={}
+    for panel in panels:
+        var rec:Dictionary=panel.source
+        var s:Dictionary=rec.surface
+        var binding:Array[Vector4i]=[]
+        var weights:Array[Vector4]=[]
+        var normals:=PackedVector3Array()
+        normals.resize(panel.vertices.size())
+        for i in panel.vertices.size():
+            var link:=bind(panel.vertices[i],points)
+            var ids:Vector4i=link[0]
+            var w:Vector4=link[1]
+            binding.append(ids)
+            weights.append(w)
+            for k in 4:
+                var motion:Vector4=sums.get(ids[k],Vector4.ZERO)
+                var v:Vector3=worn.solver.velocity[rec.mapping[i]]
+                sums[ids[k]]=motion+Vector4(v.x,v.y,v.z,1.)*w[k]
+        for f in range(0,s.indices.size(),3):
+            var a:int=s.indices[f]
+            var b:int=s.indices[f+1]
+            var c:int=s.indices[f+2]
+            var n:Vector3=(panel.vertices[c]-panel.vertices[a]).cross(panel.vertices[b]-panel.vertices[a])
+            area+=n.length()*.5
+            normals[a]+=n
+            normals[b]+=n
+            normals[c]+=n
+        for i in normals.size():normals[i]=normals[i].normalized()
+        panel.binding=binding
+        panel.weights=weights
+        panel.normals=normals
+        panel.arrays[Mesh.ARRAY_NORMAL]=normals.duplicate()
+        if is_same(s,hit.surface):
+            var grip:=bind_hit(panel,hit.face,hit.bary)
+            grip_ids=grip.ids
+            grip_weights=grip.weights
+        panel.erase("source")
+    solver.build(points,PackedInt32Array())
+    solver.self_distance=spacing*.30
+    for ids:Vector4i in tetra:
+        var a0:=points[ids.x]
+        solver.volume_cells.append(ids)
+        solver.rest_volumes.append((points[ids.y]-a0).dot((points[ids.z]-a0).cross(points[ids.w]-a0)))
+        for a in 4:
+            for b in range(a+1,4):solver.join(ids[a],ids[b],false)
+    # Liga também vizinhos de células ocupadas por superfícies distintas da mesma costura.
+    for cell:Vector3i in grid:
+        for step in [Vector3i.RIGHT,Vector3i.UP,Vector3i.BACK]:
+            if grid.has(cell+step):solver.join(grid[cell],grid[cell+step],false)
+    solver.lengths.resize(solver.edges.size())
+    solver.areas.fill(maxf(.001,area)/points.size())
+    for i in points.size():
+        var motion:Vector4=sums.get(i,Vector4.ZERO)
+        solver.velocity[i]=Vector3(motion.x,motion.y,motion.z)/maxf(.001,motion.w)
+    var fabric:Resource=material_profile.duplicate()
+    fabric.grab_force=minf(30.,fabric.grab_force*3.)
     solver.iterations=4
+    solver.set_material(fabric)
+    seal=points.duplicate()
     grip_point=solver.grip_position(grip_ids,grip_weights)
     solver.begin_weighted_hold(grip_ids,grip_weights,grip_point)
-    render()
+    mesh=ArrayMesh.new()
+    stream_enabled=DisplayServer.get_name()!="headless"
+    for panel in panels:
+        var index:=mesh.get_surface_count()
+        mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,panel.arrays,[],{},Mesh.ARRAY_FLAG_USE_DYNAMIC_UPDATE)
+        mesh.surface_set_material(index,panel.material)
+        var stream:=Stream.new()
+        if stream_enabled:stream_enabled=stream.configure(mesh,index,panel.vertices.size())
+        panel.stream=stream
+    last_bounds=bounds
+    custom_aabb=bounds.grow(spacing)
+    build_us=Time.get_ticks_usec()-start
+
+func bind_hit(panel:Dictionary,face:int,bary:Vector3)->Dictionary:
+    var values:Dictionary={}
+    for k in 3:
+        var vert:int=panel.arrays[Mesh.ARRAY_INDEX][face+k]
+        var ids:Vector4i=panel.binding[vert]
+        var w:Vector4=panel.weights[vert]
+        for j in 4:values[ids[j]]=float(values.get(ids[j],0.))+w[j]*bary[k]
+    return {"ids":PackedInt32Array(values.keys()),"weights":PackedFloat32Array(values.values())}
 
 func pick(camera:Camera3D,pixel:Vector2)->Dictionary:
     var ray:=camera.project_ray_normal(pixel)
-    var origin:=camera.project_ray_origin(pixel)
+    var eye:=camera.project_ray_origin(pixel)
+    if not last_bounds.grow(.02).intersects_ray(eye,ray) is Vector3:return {}
     var best:=INF
     var hit:Dictionary={}
     for panel in panels:
         var indices:PackedInt32Array=panel.arrays[Mesh.ARRAY_INDEX]
         var drawn:PackedVector3Array=panel.arrays[Mesh.ARRAY_VERTEX]
         for f in range(0,indices.size(),3):
-            var a:=indices[f]
-            var b:=indices[f+1]
-            var c:=indices[f+2]
-            var crossing:=Picker.intersection(origin,ray,drawn[a],drawn[b],drawn[c])
+            var crossing:=Picker.intersection(eye,ray,drawn[indices[f]],drawn[indices[f+1]],drawn[indices[f+2]])
             if crossing.x<=0. or crossing.x>=best:continue
             best=crossing.x
-            hit={"distance":best,"point":origin+ray*best,"ids":PackedInt32Array([panel.map[a],panel.map[b],panel.map[c]]),"weights":PackedFloat32Array([1.-crossing.y-crossing.z,crossing.y,crossing.z])}
+            hit=bind_hit(panel,f,Vector3(1.-crossing.y-crossing.z,crossing.y,crossing.z))
+            hit.merge({"point":eye+ray*best,"distance":best})
     return hit
 
+func step(dt:float,colliders:Array)->void:
+    if solver.sleeping:return
+    # O solver solto avança a 60 Hz. O ragdoll conserva seu relógio a 120 Hz.
+    clock+=dt
+    if clock+.000001<1./60.:return
+    var h:=minf(clock,1./60.)
+    clock-=h
+    var before_faults:=solver.fault_count
+    solver.step(h,colliders)
+    if solver.fault_count!=before_faults:
+        faults+=solver.fault_count-before_faults
+        last_fault=solver.last_fault
+    for i in solver.position.size():
+        if not solver.position[i].is_finite() or not solver.velocity[i].is_finite() or solver.velocity[i].length()>35.:
+            faults+=1
+            last_fault="Estado inválido na partícula "+str(i)
+            solver.position=seal.duplicate()
+            solver.velocity.fill(Vector3.ZERO)
+            solver.release()
+            solver.sleeping=true
+            push_warning("Tecido solto interrompido: "+last_fault)
+            return
+    seal=solver.position.duplicate()
+
 func render()->void:
-    var result:=ArrayMesh.new()
+    var affine:Dictionary={}
+    var normals:Dictionary={}
+    for ids:Vector4i in tetra:
+        var r:=solver.rest
+        var p:=solver.position
+        var frame:=Basis(p[ids.y]-p[ids.x],p[ids.z]-p[ids.x],p[ids.w]-p[ids.x])*Basis(tetra[ids])
+        affine[ids]=Transform3D(frame,p[ids.x]-frame*r[ids.x])
+        normals[ids]=frame.inverse().transposed() if absf(frame.determinant())>.001 else Basis.IDENTITY
+    var fallback:ArrayMesh
     for panel in panels:
-        var points:PackedVector3Array=panel.vertices.duplicate()
-        var normals:=PackedVector3Array()
-        normals.resize(points.size())
-        for i in points.size():
-            var w:Vector3=panel.fractions[i]
-            for k in 3:
-                var proxy:int=panel.neighbours[3*i+k]
-                points[i]+=(solver.position[proxy]-solver.rest[proxy])*w[k]
-        var indices:PackedInt32Array=panel.arrays[Mesh.ARRAY_INDEX]
-        for f in range(0,indices.size(),3):
-            var a:=indices[f]
-            var b:=indices[f+1]
-            var c:=indices[f+2]
-            var n:=(points[c]-points[a]).cross(points[b]-points[a])
-            normals[a]+=n
-            normals[b]+=n
-            normals[c]+=n
-        for i in normals.size():normals[i]=normals[i].normalized()
-        panel.arrays[Mesh.ARRAY_VERTEX]=points
-        panel.arrays[Mesh.ARRAY_NORMAL]=normals
-        result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,panel.arrays)
-        result.surface_set_material(result.get_surface_count()-1,panel.material)
-    mesh=result
+        var draw:PackedVector3Array=panel.arrays[Mesh.ARRAY_VERTEX]
+        var ns:PackedVector3Array=panel.arrays[Mesh.ARRAY_NORMAL]
+        for i in draw.size():
+            var ids:Vector4i=panel.binding[i]
+            draw[i]=affine[ids]*Vector3(panel.vertices[i])
+            ns[i]=(Basis(normals[ids])*Vector3(panel.normals[i])).normalized()
+        panel.arrays[Mesh.ARRAY_VERTEX]=draw
+        panel.arrays[Mesh.ARRAY_NORMAL]=ns
+        if stream_enabled:panel.stream.upload(draw,ns)
+        elif DisplayServer.get_name()!="headless":
+            if not fallback:fallback=ArrayMesh.new()
+            fallback.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,panel.arrays)
+            fallback.surface_set_material(fallback.get_surface_count()-1,panel.material)
+    if fallback:mesh=fallback
+    last_bounds=AABB(solver.position[0],Vector3.ZERO)
+    for p in solver.position:last_bounds=last_bounds.expand(p)
+    custom_aabb=last_bounds.grow(spacing)
+    update_count+=1

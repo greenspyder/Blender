@@ -13,7 +13,7 @@ func build(owner,parent:Control)->void:
     ui.label(parent,"Figurino",16)
     for id in state.outfits:
         var b:Button=ui.button(parent,state.outfits[id].label,"Vestuário",func():
-            if game.cloth.set_outfit(id):game.save_preferences()
+            if game.cloth.select_catalog_outfit(id):game.save_preferences()
             refresh())
         b.toggle_mode=true
         b.alignment=HORIZONTAL_ALIGNMENT_LEFT
@@ -56,7 +56,9 @@ func build(owner,parent:Control)->void:
 func refresh()->void:
     var state:Dictionary=game.cloth.wardrobe_state()
     for id in options:options[id].set_pressed_no_signal(id==state.active)
-    for id in layer_buttons:layer_buttons[id].set_pressed_no_signal(state.layers[id])
+    for id in layer_buttons:
+        layer_buttons[id].set_pressed_no_signal(state.layers[id])
+        layer_buttons[id].text=game.cloth.layers[id].label+(" · solta" if game.cloth.dropped.has(id) else "")
     mode.set_pressed_no_signal(game.interaction_mode.mode==1)
     mode.text="Voltar ao corpo" if game.interaction_mode.mode==1 else "Ajustar tecido por toque"
     var preset:int=game.cloth.preset_index

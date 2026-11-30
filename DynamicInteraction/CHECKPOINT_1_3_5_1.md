@@ -9,3 +9,5 @@ Base cee9b5214c9d557b0d18926fe98149b174e5744e. O escopo original está em ESCOPO
 5. Medir com o mesmo roteiro na base e na candidata. Exercitar 20 solturas e ao menos 15 minutos de física por perfil, anexar provas visuais e testar o pacote extraído. Diferenciar execução Linux, toque emulado e Android físico.
 
 Recuperação corporal validada. Na base, ambas ficaram caídas no primeiro impacto inclinado mesmo em Active com ganho cervical de 1,0. A interface manteve “Em pé”. Na candidata, cada perfil completou 20 ciclos consecutivos de suspensão, soltura e recuperação com inclinações dorsais, ventrais e laterais. Um novo toque durante a reorganização interrompeu a tentativa e a recuperação prosseguiu após a soltura.
+
+Tecido e catálogo validados no Linux com eventos de toque do Godot. Em 260 ticks, as razões P99 de comprimento de aresta foram de 2,090 para 1,020 no short e de 3,896 para 1,020 na calça. Índices e canais UV coincidem com os da peça vestida. A injeção de NaN em uma partícula ficou restrita ao solver da peça. A seleção do conjunto recolocou a peça e removeu a instância solta nas duas personagens.

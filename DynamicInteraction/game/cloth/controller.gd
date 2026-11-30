@@ -119,14 +119,33 @@ func set_outfit(id:String,rebuild:=false)->bool:
     outfit_id=id
     return true
 
+func discard_loose(id:String)->void:
+    if not dropped.has(id):return
+    var item:MeshInstance3D=dropped[id]
+    dropped.erase(id)
+    if loose_hold==item:
+        loose_hold=null
+        fresh_release=false
+        game.gesture_id=-2
+    item.queue_free()
+
+func select_catalog_outfit(id:String)->bool:
+    if not outfits.has(id):return false
+    release(false)
+    for key in dropped.keys():discard_loose(key)
+    for piece in outfits[id].pieces:layer_enabled[piece.id]=true
+    return set_outfit(id,true)
+
+func piece_state(id:String)->String:
+    if dropped.has(id):return "Em manipulação" if loose_hold==dropped[id] else "Solta"
+    return "Vestida" if layer_enabled.get(id,false) else "Guardada"
+
 func set_layer_enabled(id:String,enabled:bool)->bool:
     if not layers.has(id) or outfit_id.is_empty():return false
     if layer_enabled[id]==enabled:return true
     for slot in layers[id].meshes:
         if not garment_nodes.has(slot):return false
-    if enabled and dropped.has(id):
-        dropped[id].queue_free()
-        dropped.erase(id)
+    if enabled:discard_loose(id)
     layer_enabled[id]=enabled
     return set_outfit(outfit_id,true)
 
@@ -134,14 +153,12 @@ func wear_underlayers()->void:
     for id in layers:
         var enabled:bool=layers[id] in game.profile.layers
         layer_enabled[id]=enabled
-        if enabled and dropped.has(id):
-            dropped[id].queue_free()
-            dropped.erase(id)
+        if enabled:discard_loose(id)
     set_outfit(outfit_id,true)
 
 func reset_outfit()->void:
-    for item in dropped.values():item.queue_free()
-    dropped.clear()
+    release(false)
+    for id in dropped.keys():discard_loose(id)
     for id in layers:layer_enabled[id]=layers[id].enabled_by_default
     set_outfit(default_outfit,true)
 
@@ -225,7 +242,7 @@ func step(dt:float)->void:
     for i in count_:
         if accessory_enabled:accessory.solver.step(dt/count_,colliders)
         worn.step(dt/count_,colliders)
-        for item in dropped.values():item.solver.step(dt/count_,colliders)
+        for item in dropped.values():item.step(dt/count_,colliders)
     physics_us=Time.get_ticks_usec()-start
 func _process(dt:float)->void:
     if game==null or not active:return

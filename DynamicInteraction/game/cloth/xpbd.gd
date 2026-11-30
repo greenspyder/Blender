@@ -34,6 +34,17 @@ var quiet_steps:=0
 var sleeping:=false
 var peak_speed:=0.
 var contacts:=0
+var volume_cells:Array[Vector4i]=[]
+var rest_volumes:=PackedFloat32Array()
+var self_distance:=0.
+var collision_us:=0
+var fault_count:=0
+var last_fault:=""
+func diagnose(reason:String)->void:
+    fault_count+=1
+    last_fault=reason
+    if fault_count==1 or fault_count%120==0:push_warning("XPBD · %s (%d)"%[reason,fault_count])
+
 func build(points:PackedVector3Array,faces:PackedInt32Array)->void:
     position=points.duplicate();rest=points.duplicate();triangles=faces.duplicate()
     velocity.resize(points.size());areas.resize(points.size());inverse_mass.resize(points.size())
@@ -96,13 +107,26 @@ func grip_position(ids:PackedInt32Array,weights:PackedFloat32Array)->Vector3:
 func release()->void:
     hold.clear();wake()
 func step(h:float,colliders:Array=[])->void:
+    if not is_finite(h) or h<=0.:
+        diagnose("passo de tempo inválido")
+        return
+    if not hold.is_empty() and not Vector3(hold.goal).is_finite():
+        diagnose("alvo da pega inválido")
+        release()
     if sleeping and targets.is_empty() and hold.is_empty():return
     if position.is_empty():return
-    previous=position.duplicate()
-    var bounds:=AABB(position[0],Vector3.ZERO)
+    var start_contacts:=Time.get_ticks_usec()
+    var bounds:=AABB()
     for i in position.size():
+        if not position[i].is_finite() or not velocity[i].is_finite() or velocity[i].length_squared()>1225.:
+            diagnose("partícula inválida "+str(i))
+            position[i]=previous[i] if previous.size()==position.size() and previous[i].is_finite() else rest[i]
+            velocity[i]=Vector3.ZERO
+        if not targets.is_empty() and not targets[i].is_finite():
+            diagnose("referência inválida "+str(i))
+            targets[i]=position[i]
         nearby[i].clear()
-        bounds=bounds.expand(position[i])
+        bounds=AABB(position[i],Vector3.ZERO) if i==0 else bounds.expand(position[i])
         if not targets.is_empty():bounds=bounds.expand(targets[i])
     var padding:=.12+peak_speed*h+tether_radius
     bounds=bounds.grow(padding)
@@ -125,6 +149,8 @@ func step(h:float,colliders:Array=[])->void:
             candidates_by_role[role]=indices
         for i in candidates_by_role[role]:
             if position[i].distance_squared_to(center)<range_sq or (not targets.is_empty() and targets[i].distance_squared_to(center)<range_sq):nearby[i].append(collider)
+    collision_us=Time.get_ticks_usec()-start_contacts
+    previous=position.duplicate()
     var damp:=exp(-material.damping*h)
     if not particle_materials.is_empty() and cached_step!=h:
         cached_step=h
@@ -167,17 +193,22 @@ func step(h:float,colliders:Array=[])->void:
                 if length_>maximum:
                     correction=delta/length_*(length_-maximum)/w
                     position[a]+=correction*inverse_mass[a];position[b]-=correction*inverse_mass[b]
+        if not volume_cells.is_empty():
+            solve_volumes()
+            if pass_==iterations-1:separate_folds()
         if not targets.is_empty():
             for i in position.size():
                 # Coupling to fitted clothing; no modification of rigid-body bones.
                 var offset:=position[i]-targets[i]
                 position[i]=targets[i]+offset.limit_length(radii[i] if not radii.is_empty() else tether_radius)
+        start_contacts=Time.get_ticks_usec()
         contacts=0
         for i in position.size():
             if pins.has(i):continue
             for collider in nearby[i]:
                 var p:=project(position[i],collider,material.thickness)
                 if not p.is_equal_approx(position[i]):contacts+=1;position[i]=p
+        collision_us+=Time.get_ticks_usec()-start_contacts
     peak_speed=0.
     for i in position.size():
         var v:Vector3=(position[i]-previous[i])/h
@@ -193,6 +224,47 @@ func step(h:float,colliders:Array=[])->void:
         peak_speed=maxf(peak_speed,velocity[i].length())
     quiet_steps=quiet_steps+1 if peak_speed<.012 and hold.is_empty() else 0
     sleeping=quiet_steps>120 and targets.is_empty()
+func solve_volumes()->void:
+    for j in volume_cells.size():
+        var t:=volume_cells[j]
+        var a:=position[t.x]
+        var b:=position[t.y]-a
+        var c:=position[t.z]-a
+        var d:=position[t.w]-a
+        var rest_v:=rest_volumes[j]
+        var residual:=b.dot(c.cross(d))-rest_v*clampf(b.dot(c.cross(d))/rest_v,.70,1.25)
+        if absf(residual)<.0000001:continue
+        var gb:=c.cross(d)
+        var gc:=d.cross(b)
+        var gd:=b.cross(c)
+        var ga:=-(gb+gc+gd)
+        var denom:=ga.length_squared()+gb.length_squared()+gc.length_squared()+gd.length_squared()
+        var lambda:=-residual/maxf(denom,.000000001)
+        position[t.x]+=ga*lambda
+        position[t.y]+=gb*lambda
+        position[t.z]+=gc*lambda
+        position[t.w]+=gd*lambda
+
+func separate_folds()->void:
+    if self_distance<=0.:return
+    var bins:Dictionary={}
+    for i in position.size():
+        var cell:=Vector3i((position[i]/self_distance).floor())
+        for x in range(-1,2):
+            for y in range(-1,2):
+                for z in range(-1,2):
+                    var bucket:=cell+Vector3i(x,y,z)
+                    if not bins.has(bucket):continue
+                    for j:int in bins[bucket]:
+                        var delta:=position[i]-position[j]
+                        var d:=delta.length()
+                        if d>=self_distance or d<.000001 or edge_keys.has(Vector3i(j,i,0)):continue
+                        var correction:=delta*(.5*(self_distance-d)/d)
+                        position[i]+=correction
+                        position[j]-=correction
+        if not bins.has(cell):bins[cell]=[]
+        bins[cell].append(i)
+
 func solve_hold(h:float)->void:
     var ids:PackedInt32Array=hold.ids
     var weights:PackedFloat32Array=hold.weights
