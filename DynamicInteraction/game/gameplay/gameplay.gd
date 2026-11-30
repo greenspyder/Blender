@@ -127,6 +127,15 @@ func select_base(index:int)->void:
 
 func adjust_reference(dt:float)->void:
     super(dt)
+    if core.adaptive_stance:
+        var response=core.support_response
+        var shift:Vector3=sk.global_basis.inverse()*response.offset
+        preview.travel+=shift*core.leg
+        preview.travel.y-=response.brace*.065*core.leg
+        preview.chest+=Vector3(shift.z,0.,-shift.x)*24.
+        preview.head+=Vector3(-shift.z,0.,shift.x)*12.
+        for side in ["l","r"]:
+            preview["arm_"+side]+=Vector3(28.,25.,0.)*response.brace
     if composer.base==2:preview.travel.y-=balance.length_scale*.27
     if composer.base==3:
         preview.lumbar=Vector3(17.,0.,0.)
@@ -184,7 +193,11 @@ func observe_actions()->void:
     if core.state==4:authority*=core.recovery_phase
     composer.context={"feet":feet,"seat":seated,"authority":authority,"upright":upright,"outside":outside,"down":maxf(0.,down),"up":maxf(0.,up),"free":mode==ReferenceMode.FREE}
 
+func step_adjustment(side:String)->Vector3:
+    return core.support_response.feet[side] if core.adaptive_stance else Vector3.ZERO
+
 func tick_reference(dt:float)->void:
+    core.adaptive_stance=mode==ReferenceMode.AUTOMATIC and composer.base in [0,2,3] and movement==0
     observation_time-=dt
     if observation_time<=0.:
         observe_actions()

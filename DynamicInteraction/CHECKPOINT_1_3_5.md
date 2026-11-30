@@ -11,3 +11,5 @@ Base publicada a106218. A validação da base ocorreu no Godot 4.7.2 em Linux.
 5. Validar as duas personagens em condições equivalentes à base, gerar vídeos da cena principal, inspecionar imagens e reimportar o ZIP. Documentar medições e limites.
 
 Etapa 1 validada. Duas pegas independentes e liberação em ordem inversa no viewport vertical. As duas personagens mantiveram torque cervical durante 200 ticks sem contatos em suspensão por vínculo externo. Regressões de ragdoll, entrada contextual e contato local aprovadas.
+
+Etapa 2 validada. Em cada perfil, o impulso lateral de 0,50 × √(gravidade × perna) acionou um passo com elevação contínua do alvo e retorno ao apoio dos dois pés. O ensaio usa o motor físico real e mede contatos na cena.

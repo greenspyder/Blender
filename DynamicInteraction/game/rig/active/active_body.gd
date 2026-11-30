@@ -12,6 +12,9 @@ var inverse_offsets:Dictionary={}
 var groups:Dictionary={}
 var joints:Dictionary={}
 var gain:Dictionary={}
+var support_response:=preload("res://rig/active/support_response.gd").new()
+var adaptive_stance:=false
+var floor_pose:=false
 var held_roles:Dictionary={}
 var local_strength:Dictionary={}
 var applied_force:Dictionary={}
@@ -151,6 +154,7 @@ func measure()->void:
 
 func drive(dt:float,stance:Dictionary,support_fraction:float=1.,reference_strength:float=1.)->void:
  measure()
+ support_response.advance(self,dt,adaptive_stance and state in [0,1,4],adaptive_stance and state in [0,1])
  recovery_phase=move_toward(recovery_phase,1.,dt*0.65)
  var error_sq:=0.
  for role in bodies:
@@ -192,7 +196,7 @@ func drive(dt:float,stance:Dictionary,support_fraction:float=1.,reference_streng
   forces[role]=f
   reaction+=f
   var target_basis:=target.basis.orthonormalized()
-  if role=="pelvis":
+  if role=="pelvis" and not floor_pose:
    var bounds:=settings.bounds(role,profile)
    target_basis=Basis.from_euler(target_basis.get_euler().clamp(Vector3(bounds[0])*PI/180.,Vector3(bounds[1])*PI/180.))
   var rel:=target_basis*b.global_basis.inverse()
@@ -221,11 +225,12 @@ func drive(dt:float,stance:Dictionary,support_fraction:float=1.,reference_streng
    torque=torque.limit_length(settings.max_torque[g]*authority)
   if parent!=null:parent.apply_torque(-torque)
   elif active_support.is_empty():torque=Vector3.ZERO
+  if parent==null:torque*=support_response.traction
   b.apply_torque(torque)
   applied_torque[role]=torque
  var factor:=minf(1.,support_capacity/maxf(reaction.length(),0.0001))
  for role in bodies:
-  var f:=Vector3(forces[role])*factor*support_fraction
+  var f:=Vector3(forces[role])*factor*support_fraction*support_response.traction
   bodies[role].apply_central_force(f)
   applied_force[role]=f
  rms=sqrt(error_sq/bodies.size())

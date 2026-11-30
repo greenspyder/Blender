@@ -113,7 +113,9 @@ func tick(dt:float)->void:
   if movement==4 and i==1:
    point.y+=size_*.18*smoothstep(0.,.4,elapsed)
    swing=true
-  balance.sense(space,side,point,swing)
+  var adjustment:=step_adjustment(side)
+  point+=adjustment*size_
+  balance.sense(space,side,point,swing or adjustment.y>.005)
   var target:Dictionary=balance.targets[side]
   var rest_basis:=sk.get_bone_global_rest(solver.bones["foot_"+side]).basis
   var normal:Vector3=(sk.global_basis.inverse()*balance.foot_normal(side,dt)).normalized()
@@ -124,6 +126,9 @@ func tick(dt:float)->void:
  for side in ["l","r"]:
   balance.verify_support(side,sk.to_global(solver.pose("foot_"+side)*profile.sole_for(side)))
  balance.integrate(sk.to_global(solver.center_of_mass),dt)
+
+func step_adjustment(_side:String)->Vector3:
+ return Vector3.ZERO
 
 func adjust_reference(_dt:float)->void:
  pass
