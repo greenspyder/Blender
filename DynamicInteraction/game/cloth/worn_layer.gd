@@ -34,7 +34,7 @@ var settled_targets:=PackedVector3Array()
 var settled_frames:Array[Transform3D]=[]
 var economical:=false
 
-func build(source_picker,profile:Resource,length_:float,pieces:Dictionary,quality:int)->void:
+func build(source_picker,profile:Resource,length_:float,pieces:Dictionary,quality:int,topology:Dictionary)->void:
     picker=source_picker
     piece_map=pieces
     economical=quality==0
@@ -69,44 +69,34 @@ func build(source_picker,profile:Resource,length_:float,pieces:Dictionary,qualit
         var arrays:Array=record.arrays
         var ids:PackedInt32Array=record.surface.indices
         var vertices:PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
-        var counts:Dictionary={}
-        var geometry:=PackedVector3Array();geometry.resize(vertices.size())
-        for f in range(0,ids.size(),3):
-            var a:=ids[f];var b:=ids[f+1];var c:=ids[f+2]
-            var normal:Vector3=(vertices[b]-vertices[a]).cross(vertices[c]-vertices[a])
-            geometry[a]+=normal;geometry[b]+=normal;geometry[c]+=normal
-            for e in [[a,b],[b,c],[c,a]]:
-                var pa:=Vector3i((vertices[e[0]]*100000.).round())
-                var pb:=Vector3i((vertices[e[1]]*100000.).round())
-                var key:String=(str(pa)+":"+str(pb)) if str(pa)<str(pb) else (str(pb)+":"+str(pa))
-                if not counts.has(key):counts[key]={"count":0,"vertices":[]}
-                counts[key].count+=1
-                counts[key].vertices.append_array(e)
-        for key in counts:
-            if counts[key].count==1:
-                for id in counts[key].vertices:
-                    if record.piece.free_weight(vertices[id])<.08:record.boundary[id]=true
-        for i in geometry.size():geometry[i]=geometry[i].normalized()
-        record.rest_normals=geometry
+        var key:=[record.piece,record.surface.node.name,record.surface.surface_index,record.piece.support_band,record.piece.flare,record.piece.extra_length]
+        if not topology.has(key):
+            topology[key]=authored_topology(vertices,ids,record.piece)
+        record.boundary=topology[key].boundary
+        record.rest_normals=topology[key].normals
     var seam_groups:Dictionary={}
     for record in records:
+        var slot:StringName=record.surface.node.name
+        if not seam_groups.has(slot):seam_groups[slot]={}
+        var groups:Dictionary=seam_groups[slot]
         var vertices:PackedVector3Array=record.arrays[Mesh.ARRAY_VERTEX]
         for i in vertices.size():
-            var key:String=str(record.surface.node.get_instance_id())+str(Vector3i((vertices[i]*100000.).round()))
-            if not seam_groups.has(key):seam_groups[key]=[]
-            seam_groups[key].append([record,i])
-    for group in seam_groups.values():
-        if group.size()<=1:continue
-        var locked:=false
-        var directions:Array[Vector3]=[]
-        for entry in group:
-            locked=locked or entry[0].boundary.has(entry[1])
-            var n:Vector3=entry[0].arrays[Mesh.ARRAY_NORMAL][entry[1]]
-            var unique:=true
-            for direction in directions:
-                if direction.dot(n)>.9999:unique=false;break
-            if unique:directions.append(n)
-        seams.append({"vertices":group,"locked":locked,"directions":directions})
+            var key:=Vector3i((vertices[i]*100000.).round())
+            if not groups.has(key):groups[key]=[]
+            groups[key].append([record,i])
+    for groups:Dictionary in seam_groups.values():
+        for group in groups.values():
+            if group.size()<=1:continue
+            var locked:=false
+            var directions:Array[Vector3]=[]
+            for entry in group:
+                locked=locked or entry[0].boundary.has(entry[1])
+                var n:Vector3=entry[0].arrays[Mesh.ARRAY_NORMAL][entry[1]]
+                var unique:=true
+                for direction in directions:
+                    if direction.dot(n)>.9999:unique=false;break
+                if unique:directions.append(n)
+            seams.append({"vertices":group,"locked":locked,"directions":directions})
     grid_count=points.size()
     add_fit_regions(profile,length_,points)
     if points.is_empty():return
@@ -153,6 +143,39 @@ func build(source_picker,profile:Resource,length_:float,pieces:Dictionary,qualit
             record.binding.append([ids,weights/(weights.x+weights.y+weights.z)])
 
     prepare_meshes()
+
+# Cache por cena e peça. Não retém superfícies, nós, posições simuladas ou pegas.
+func authored_topology(vertices:PackedVector3Array,ids:PackedInt32Array,piece:Resource)->Dictionary:
+    var counts:Dictionary={}
+    var quantized:Dictionary={}
+    var canonical:=PackedInt32Array()
+    var geometry:=PackedVector3Array()
+    geometry.resize(vertices.size())
+    for p in vertices:
+        var position:=Vector3i((p*100000.).round())
+        if not quantized.has(position):quantized[position]=quantized.size()
+        canonical.append(quantized[position])
+    for f in range(0,ids.size(),3):
+        var a:=ids[f]
+        var b:=ids[f+1]
+        var c:=ids[f+2]
+        var normal:=(vertices[b]-vertices[a]).cross(vertices[c]-vertices[a])
+        geometry[a]+=normal
+        geometry[b]+=normal
+        geometry[c]+=normal
+        for i in 3:
+            var u:=ids[f+i]
+            var v:=ids[f+(i+1)%3]
+            var edge:=Vector2i(mini(canonical[u],canonical[v]),maxi(canonical[u],canonical[v]))
+            # Uma segunda ocorrência torna a aresta interna, mesmo em uma costura UV.
+            counts[edge]=Vector2i(-1,-1) if counts.has(edge) else Vector2i(u,v)
+    var boundary:Dictionary={}
+    for pair:Vector2i in counts.values():
+        if pair.x<0:continue
+        for i:int in [pair.x,pair.y]:
+            if piece.free_weight(vertices[i])<.08:boundary[i]=true
+    for i in geometry.size():geometry[i]=geometry[i].normalized()
+    return {"boundary":boundary,"normals":geometry}
 
 func set_material(material:Resource)->void:
     quiet_steps=0

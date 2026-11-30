@@ -43,12 +43,14 @@ func run()->void:
         render+=g.cloth.render_us
     item.render()
     var ratios:Array[float]=[]
+    var floor_min:=INF
     var panel_number:=0
     for panel in item.panels:
         var idx:PackedInt32Array=panel.arrays[Mesh.ARRAY_INDEX]
         var drawn:PackedVector3Array=panel.arrays[Mesh.ARRAY_VERTEX]
         passed=passed and panel.arrays[Mesh.ARRAY_TEX_UV]==channels[panel_number][0] and idx==channels[panel_number][1]
         panel_number+=1
+        for v in drawn:floor_min=minf(floor_min,v.y-g.cloth.ground.global_position.y)
         var orig:PackedVector3Array=panel.vertices
         for f in range(0,idx.size(),3):
             for k in 3:
@@ -57,8 +59,8 @@ func run()->void:
                 var length:=orig[a].distance_to(orig[b])
                 if length>.001:ratios.append(drawn[a].distance_to(drawn[b])/length)
     ratios.sort()
-    print(model," grip_travel ",travel," colisao_us_ultimo_passo ",collision_us/260.," tetras ",item.solver.volume_cells.size()," particles ",item.solver.position.size()," edges ",item.solver.edges.size()," stretch p99 ",ratios[int(ratios.size()*.99)]," max ",ratios[-1]," cloth_us ",phys/260.," mesh_us ",render/260.," host_us/tick ",(Time.get_ticks_usec()-time)/260.," peak_speed ",item.solver.peak_speed," detach_ms ",detach*.001)
-    passed=passed and ratios[-1]<1.5 and ratios[int(ratios.size()*.99)]<1.12 and travel>.08
+    print(model," piso_min_m ",floor_min," grip_travel ",travel," colisao_us_ultimo_passo ",collision_us/260.," tetras ",item.solver.volume_cells.size()," particles ",item.solver.position.size()," edges ",item.solver.edges.size()," stretch p99 ",ratios[int(ratios.size()*.99)]," max ",ratios[-1]," cloth_us ",phys/260.," mesh_us ",render/260.," host_us/tick ",(Time.get_ticks_usec()-time)/260.," peak_speed ",item.solver.peak_speed," detach_ms ",detach*.001)
+    passed=passed and floor_min>=-.0001 and ratios[-1]<1.5 and ratios[int(ratios.size()*.99)]<1.12 and travel>.08
     item.solver.wake()
     item.solver.position[0]=Vector3(NAN,0,0)
     item.step(1./60.,g.cloth.colliders)

@@ -38,6 +38,12 @@ var volume_cells:Array[Vector4i]=[]
 var rest_volumes:=PackedFloat32Array()
 var self_distance:=0.
 var collision_us:=0
+var sample_ids:Array[Vector4i]=[]
+var sample_weights:Array[Vector4]=[]
+var sample_margin:=0.
+var surface_weights:Dictionary={}
+var plane_distances:=PackedFloat32Array()
+var contact_normals:=PackedVector3Array()
 var fault_count:=0
 var last_fault:=""
 func diagnose(reason:String)->void:
@@ -128,7 +134,7 @@ func step(h:float,colliders:Array=[])->void:
         nearby[i].clear()
         bounds=AABB(position[i],Vector3.ZERO) if i==0 else bounds.expand(position[i])
         if not targets.is_empty():bounds=bounds.expand(targets[i])
-    var padding:=.12+peak_speed*h+tether_radius
+    var padding:=.12+peak_speed*h+tether_radius+sample_margin
     bounds=bounds.grow(padding)
     for collider in colliders:
         var center:Vector3=collider.center
@@ -181,6 +187,8 @@ func step(h:float,colliders:Array=[])->void:
             if length_<.000001:continue
             var rest_length:=lengths[j]
             var alpha:float=edge_alpha[j] if not particle_materials.is_empty() else (bend_alpha if e[3] else stretch_alpha)
+            if e[3] and not volume_cells.is_empty():
+                rest_length=clampf(length_,rest_length*.92,rest_length*1.01)
             var w:=inverse_mass[a]+inverse_mass[b]
             if w<=0.:continue
             var dl:=(-(length_-rest_length)-alpha*float(e[4]))/(w+alpha)
@@ -203,27 +211,84 @@ func step(h:float,colliders:Array=[])->void:
                 position[i]=targets[i]+offset.limit_length(radii[i] if not radii.is_empty() else tether_radius)
         start_contacts=Time.get_ticks_usec()
         contacts=0
-        for i in position.size():
-            if pins.has(i):continue
-            for collider in nearby[i]:
-                var p:=project(position[i],collider,material.thickness)
-                if not p.is_equal_approx(position[i]):contacts+=1;position[i]=p
+        if not sample_ids.is_empty():
+            solve_surface_contacts()
+            if pass_==iterations-1:
+                for collider in colliders:
+                    if collider.kind=="plane":solve_surface_plane(collider)
+        else:
+            for i in position.size():
+                if pins.has(i):continue
+                for collider in nearby[i]:
+                    var p:=project(position[i],collider,material.thickness)
+                    if not p.is_equal_approx(position[i]):contacts+=1;position[i]=p
         collision_us+=Time.get_ticks_usec()-start_contacts
     peak_speed=0.
     for i in position.size():
         var v:Vector3=(position[i]-previous[i])/h
-        for collider in nearby[i]:
-            var p:=project(position[i],collider,material.thickness+.0002)
-            var normal:Vector3=p-position[i]
-            if normal.length_squared()>1e-12:
-                normal=normal.normalized()
-                var tangent:=v.slide(normal)
-                var friction:float=material.friction if particle_materials.is_empty() else particle_friction[i]
-                v=v-tangent*friction-normal*minf(v.dot(normal),0.)
+        if not sample_ids.is_empty():
+            var n:=contact_normals[i].normalized()
+            if not n.is_zero_approx():v-=v.slide(n)*material.friction+n*minf(v.dot(n),0.)
+        else:
+            for collider in nearby[i]:
+                var p:=project(position[i],collider,material.thickness+.0002)
+                var normal:Vector3=p-position[i]
+                if normal.length_squared()>1e-12:
+                    normal=normal.normalized()
+                    var tangent:=v.slide(normal)
+                    var friction:float=material.friction if particle_materials.is_empty() else particle_friction[i]
+                    v=v-tangent*friction-normal*minf(v.dot(normal),0.)
         velocity[i]=v if not pins.has(i) else Vector3.ZERO
         peak_speed=maxf(peak_speed,velocity[i].length())
     quiet_steps=quiet_steps+1 if peak_speed<.012 and hold.is_empty() else 0
     sleeping=quiet_steps>120 and targets.is_empty()
+# Resolve o contato no tecido visível, inclusive quando os nós do reticulado
+# ficam fora da malha. A correção é distribuída pelos pesos do ponto tocado.
+func solve_surface_contacts()->void:
+    contact_normals.fill(Vector3.ZERO)
+    for i in sample_ids.size():
+        if nearby[i].is_empty():continue
+        var ids:=sample_ids[i]
+        var weights:=sample_weights[i]
+        var point:=Vector3.ZERO
+        var denom:=0.
+        for k in 4:
+            point+=position[ids[k]]*weights[k]
+            denom+=inverse_mass[ids[k]]*weights[k]*weights[k]
+        if denom<.000001:continue
+        for collider in nearby[i]:
+            var correction:=project(point,collider,material.thickness)-point
+            if correction.length_squared()<1.e-12:continue
+            contacts+=1
+            point+=correction
+            var normal:=correction.normalized()
+            for k in 4:
+                position[ids[k]]+=correction*(inverse_mass[ids[k]]*weights[k]/denom)
+                contact_normals[ids[k]]+=normal*weights[k]
+
+# Um nó do reticulado pode ficar abaixo do piso enquanto a superfície está acima.
+# A menor distância baricêntrica em cada tetraedro usa todos os vértices de desenho.
+func solve_surface_plane(plane:Dictionary)->void:
+    var normal:Vector3=plane.normal
+    plane_distances.resize(position.size())
+    for i in position.size():
+        plane_distances[i]=(position[i]-Vector3(plane.center)).dot(normal)-material.thickness
+    for ids:Vector4i in surface_weights:
+        var d:=Vector4(plane_distances[ids.x],plane_distances[ids.y],plane_distances[ids.z],plane_distances[ids.w])
+        if d[d.min_axis_index()]>=0.:continue
+        for w:Vector4 in surface_weights[ids]:
+            var depth:=-d.dot(w)
+            if depth<=.00005:continue
+            var denom:=0.
+            for k in 4:denom+=inverse_mass[ids[k]]*w[k]*w[k]
+            if denom<=.000001:continue
+            for k in 4:
+                var delta:=depth*inverse_mass[ids[k]]*w[k]/denom
+                position[ids[k]]+=normal*delta
+                plane_distances[ids[k]]+=delta
+                d[k]+=delta
+                contact_normals[ids[k]]+=normal*w[k]
+
 func solve_volumes()->void:
     for j in volume_cells.size():
         var t:=volume_cells[j]
@@ -232,7 +297,7 @@ func solve_volumes()->void:
         var c:=position[t.z]-a
         var d:=position[t.w]-a
         var rest_v:=rest_volumes[j]
-        var residual:=b.dot(c.cross(d))-rest_v*clampf(b.dot(c.cross(d))/rest_v,.70,1.25)
+        var residual:=b.dot(c.cross(d))-rest_v*clampf(b.dot(c.cross(d))/rest_v,.68,1.20)
         if absf(residual)<.0000001:continue
         var gb:=c.cross(d)
         var gc:=d.cross(b)

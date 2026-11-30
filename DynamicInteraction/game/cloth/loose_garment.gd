@@ -71,6 +71,7 @@ func build(worn,id:String,hit:Dictionary)->void:
     spacing=maxf(bounds.size.length()/(6.5 if worn.economical else 8.),.055*worn.radius/.05)
     origin=bounds.position-Vector3.ONE*spacing*.43
     var sums:Dictionary={}
+    var contact_samples:Dictionary={}
     for panel in panels:
         var rec:Dictionary=panel.source
         var s:Dictionary=rec.surface
@@ -84,7 +85,12 @@ func build(worn,id:String,hit:Dictionary)->void:
             var w:Vector4=link[1]
             binding.append(ids)
             weights.append(w)
+            if not solver.surface_weights.has(ids):solver.surface_weights[ids]=[]
+            solver.surface_weights[ids].append(w)
             for k in 4:
+                var distance:float=points[ids[k]].distance_squared_to(panel.vertices[i])
+                if not contact_samples.has(ids[k]) or distance<contact_samples[ids[k]][0]:
+                    contact_samples[ids[k]]=[distance,ids,w]
                 var motion:Vector4=sums.get(ids[k],Vector4.ZERO)
                 var v:Vector3=worn.solver.velocity[rec.mapping[i]]
                 sums[ids[k]]=motion+Vector4(v.x,v.y,v.z,1.)*w[k]
@@ -109,12 +115,19 @@ func build(worn,id:String,hit:Dictionary)->void:
         panel.erase("source")
     solver.build(points,PackedInt32Array())
     solver.self_distance=spacing*.30
+    solver.sample_margin=spacing*1.74
+    for i in points.size():
+        solver.sample_ids.append(contact_samples[i][1])
+        solver.sample_weights.append(contact_samples[i][2])
+    solver.contact_normals.resize(points.size())
     for ids:Vector4i in tetra:
         var a0:=points[ids.x]
         solver.volume_cells.append(ids)
         solver.rest_volumes.append((points[ids.y]-a0).dot((points[ids.z]-a0).cross(points[ids.w]-a0)))
         for a in 4:
-            for b in range(a+1,4):solver.join(ids[a],ids[b],false)
+            for b in range(a+1,4):
+                var diagonal:=points[ids[a]].distance_squared_to(points[ids[b]])>1.1*spacing*spacing
+                solver.join(ids[a],ids[b],diagonal)
     # Liga também vizinhos de células ocupadas por superfícies distintas da mesma costura.
     for cell:Vector3i in grid:
         for step in [Vector3i.RIGHT,Vector3i.UP,Vector3i.BACK]:

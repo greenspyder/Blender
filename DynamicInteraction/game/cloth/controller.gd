@@ -34,6 +34,8 @@ var outfit_id:=""
 var outfits:Dictionary={}
 var sources:Dictionary={}
 var garment_nodes:Dictionary={}
+# Só dados de autoria; os nós e estados físicos continuam pertencendo à cena.
+var topology_by_piece:Dictionary={}
 var wardrobe_picker
 var default_outfit:=""
 var layers:Dictionary={}
@@ -105,7 +107,7 @@ func set_outfit(id:String,rebuild:=false)->bool:
         node.mesh=piece.variant(original)
         for j in node.mesh.get_surface_count():wardrobe_picker.register(node,j)
     worn=Worn.new()
-    worn.build(wardrobe_picker,game.profile,game.core.leg,pieces,quality)
+    worn.build(wardrobe_picker,game.profile,game.core.leg,pieces,quality,topology_by_piece)
     worn.solver.iterations=[2,3,4][quality]
     worn.set_material(material)
     worn.update_targets()
@@ -314,6 +316,7 @@ func drag(pixel:Vector2)->void:
         loose_hold.solver.hold.goal=goal
     elif selected_accessory:accessory.solver.hold.goal=hold_origin+(target-hold_origin).limit_length(game.core.leg*.55)
 func release(commit:=true)->void:
+    garment_contact={}
     if selected_accessory:accessory.solver.release()
     if selected_worn:worn.release_grip(commit)
     selected_accessory=false
