@@ -117,7 +117,94 @@ func update_camera()->void:
 var floor_entry_time:=0.
 var rise_from_knees:=0.
 
+# O compositor guarda a intenção. Estas fases observam o corpo real e só alteram a referência.
+var recovery_time:=0.
+var down_time:=0.
+var upright_time:=0.
+var recovery_attempts:=0
+var recovering:=false
+var recovery_blocked:=false
+var prior_motor_state:=1
+
+func stop_recovery()->void:
+    if recovering and core.state==4:select_state(prior_motor_state)
+    recovering=false
+    recovery_time=0.
+    down_time=0.
+
+func posture_status()->String:
+    var supports:Array=core.active_support
+    var pelvis:Vector3=core.bodies.pelvis.global_position
+    var up:float=(core.bodies.chest.global_position-pelvis).normalized().y
+    var low:bool=pelvis.y-$Ground.global_position.y<core.leg*.66
+    if drag_id!=-2:return "Em manipulação" if not supports.is_empty() else "Suspensa"
+    if supports.is_empty():return "Em queda" if core.bodies.pelvis.linear_velocity.y<-.18*core.leg else "Sem apoio"
+    if recovering:return "Reorganizando apoios" if recovery_time<.65 else "Recuperando postura"
+    if recovery_blocked:return "Aguardando apoio"
+    if composer.base<6 and composer.base!=5 and (up<.50 or (composer.base==0 and low)):return "No chão"
+    if not transition_from.is_empty():return "Em transição"
+    var relative_height:float=(pelvis.y-$Ground.global_position.y)/core.leg
+    if composer.base==0 and (up<.8 or relative_height<.80):return "Ajustando postura"
+    if composer.base in [1,2] and (up<.65 or relative_height>.96):return "Ajustando postura"
+    if composer.base==6 and (relative_height>.86 or up<.6):return "Ajustando postura"
+    if composer.base==5 and core.rms>core.leg*.18:return "Ajustando postura"
+    if composer.base in [7,8]:
+        var face:=core.physical_pose("pelvis").basis*core.rest("pelvis").basis.inverse()*Vector3.BACK
+        if absf(up)>.60 or face.y*(1. if composer.base==7 else -1.)<.40:return "Em transição"
+    return Library.BASES[composer.base]
+
+func observe_recovery(dt:float)->void:
+    var held:=drag_id!=-2 or not second_grip.is_empty()
+    var pelvis:Vector3=core.bodies.pelvis.global_position
+    var height:float=(pelvis.y-$Ground.global_position.y)/core.leg
+    var up:float=(core.bodies.chest.global_position-pelvis).normalized().y
+    var target_upright:=composer.base<6
+    if mode==ReferenceMode.CUSTOM:
+        target_upright=not pose_draft.is_empty() and absf(pose_draft.angles.pelvis.x)<45. and pose_draft.travel.y>-.56
+    if held or not target_upright or mode==ReferenceMode.FREE or core.state in [2,3] or movement==7:
+        stop_recovery()
+        if held:
+            recovery_attempts=0
+            recovery_blocked=false
+        return
+    var grounded:=not core.active_support.is_empty()
+    var foot:bool="foot_l" in core.active_support or "foot_r" in core.active_support
+    var low:bool=up<.52 or (height<.56 and composer.base in [0,3,4])
+    var settled:bool=grounded and foot and up>.85 and height>.80 and core.bodies.pelvis.linear_velocity.length()<core.leg*.55
+    upright_time=upright_time+dt if settled else maxf(0.,upright_time-2.*dt)
+    if upright_time>.45:
+        if recovering and recovery_time>.75:stop_recovery()
+        if not recovering:
+            recovery_blocked=false
+            recovery_attempts=0
+    if recovering:
+        recovery_time+=dt
+        if recovery_time>5.5:
+            stop_recovery()
+            recovery_blocked=recovery_attempts>=2
+        return
+    down_time=down_time+dt if grounded and low else maxf(0.,down_time-2.*dt)
+    if down_time<.18 or recovery_blocked:return
+    upright_time=0.
+    recovering=true
+    recovery_time=0.
+    recovery_attempts+=1
+    prior_motor_state=core.state
+    select_state(4)
+    # Reposicionar só o esqueleto de referência na região onde ocorreu o impacto.
+    var shift:=pelvis-sk.to_global(sk.get_bone_global_rest(solver.bones.pelvis).origin)
+    shift.y=0.
+    sk.global_position+=shift
+    start_pose_transition()
+    transition_from.pelvis=core.physical_pose("pelvis").origin
+    for role in core.ids:
+        transition_from.rotations[role]=core.skin.get_bone_pose_rotation(core.ids[role])
+    transition_duration=1.25
+
 func select_base(index:int)->void:
+    if ready_to_pose:stop_recovery()
+    recovery_attempts=0
+    recovery_blocked=false
     floor_entry_time=0.
     rise_from_knees=1.15 if composer.base==6 and index in [7,8] else 0.
     if ready_to_pose:start_pose_transition()
@@ -209,6 +296,12 @@ func adjust_reference(dt:float)->void:
     if composer.base==3:
         preview.lumbar=Vector3(17.,0.,0.)
         preview.chest=Vector3(12.,0.,0.)
+    if recovering:
+        var flex:=1.-smoothstep(.35,1.75,recovery_time)
+        preview.travel.y-=core.leg*.28*flex
+        preview.lumbar.x+=16.*flex
+        preview.arm_l+=Vector3(26.,32.,0.)*flex
+        preview.arm_r+=Vector3(26.,32.,0.)*flex
     var base_height:float=preview.travel.y
     composer.apply(preview,balance.length_scale)
     last_action_height=(preview.travel.y-base_height)/balance.length_scale
@@ -266,9 +359,10 @@ func step_adjustment(side:String)->Vector3:
     return core.support_response.feet[side] if core.adaptive_stance else Vector3.ZERO
 
 func tick_reference(dt:float)->void:
+    observe_recovery(dt)
     var low_custom:bool=mode==ReferenceMode.CUSTOM and not pose_draft.is_empty() and absf(pose_draft.angles.pelvis.x)>48.
-    core.floor_pose=low_custom or (mode==ReferenceMode.AUTOMATIC and composer.base>=6) or (core.floor_pose and not transition_from.is_empty())
-    core.adaptive_stance=mode==ReferenceMode.AUTOMATIC and composer.base in [0,2,3] and movement==0
+    core.floor_pose=(recovering and (core.bodies.chest.global_position-core.bodies.pelvis.global_position).normalized().y<.78) or low_custom or (mode==ReferenceMode.AUTOMATIC and composer.base>=6) or (core.floor_pose and not transition_from.is_empty())
+    core.adaptive_stance=not recovering and mode==ReferenceMode.AUTOMATIC and composer.base in [0,2,3] and movement==0
     observation_time-=dt
     if observation_time<=0.:
         observe_actions()

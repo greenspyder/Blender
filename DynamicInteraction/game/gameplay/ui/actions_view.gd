@@ -103,7 +103,7 @@ func refresh(snapshot:Dictionary)->void:
     state=snapshot
     var base:int=state.base
     var name_:String=game.Library.BASES[base]
-    pose_button.text="Postura  ·  "+name_
+    pose_button.text="Postura desejada  ·  "+name_
     pose_button.icon=ui.Icons.get_icon(name_)
     for i in poses.size():poses[i].set_pressed_no_signal(i==base)
     if base==5 and not edit.visible:sync_pose()

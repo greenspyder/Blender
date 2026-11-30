@@ -230,7 +230,7 @@ func refresh_actions()->void:
     var active:=0
     for item in last_state.actions.values():
         if item.enabled:active+=1
-    var caption:String=game.Library.BASES[last_state.base]
+    var caption:String=game.posture_status()
     if active>0:caption+=" · %d %s"%[active,"ação" if active==1 else "ações"]
     if game.interaction_mode.mode==1:
         caption+=" · "+(game.cloth.feedback if game.cloth.feedback!="" else "Tecido")
@@ -242,4 +242,4 @@ func update(dt:float)->void:
     clock+=dt
     if clock<.20 or minimal:return
     clock=0.
-    if current=="Ações" or " · " in status.text:refresh_actions()
+    if current=="Ações" or current=="Vestuário" or not status.text.begins_with(game.posture_status()):refresh_actions()
