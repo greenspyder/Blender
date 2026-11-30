@@ -21,7 +21,7 @@ func build(owner,parent:Control)->void:
     for id in game.cloth.layers:
         var layer=game.cloth.layers[id]
         var button:Button=ui.button(parent,layer.label if not layer.label.is_empty() else layer.id.capitalize(),"Vestuário",func():
-            if game.cloth.set_layer_enabled(id,not game.cloth.layer_enabled[id]):game.save_preferences()
+            if game.cloth.toggle_catalog_piece(id):game.save_preferences()
             refresh())
         button.toggle_mode=true
         layer_buttons[id]=button
@@ -48,17 +48,20 @@ func build(owner,parent:Control)->void:
         refresh())
     accessory.toggle_mode=true
     ui.button(parent,"Restaurar figurino","",func():
-        game.cloth.reset_outfit()
+        game.cloth.select_catalog_outfit(game.cloth.outfit_id)
         game.interaction_mode.reset()
         game.save_preferences()
         refresh())
     refresh()
 func refresh()->void:
-    var state:Dictionary=game.cloth.wardrobe_state()
-    for id in options:options[id].set_pressed_no_signal(id==state.active)
+    for id in options:options[id].set_pressed_no_signal(game.cloth.catalog_complete(id))
     for id in layer_buttons:
-        layer_buttons[id].set_pressed_no_signal(state.layers[id])
-        layer_buttons[id].text=game.cloth.layers[id].label+(" · solta" if game.cloth.dropped.has(id) else "")
+        var state:String=game.cloth.piece_state(id)
+        var label:String=game.cloth.layers[id].label
+        if label.is_empty():label=str(id).capitalize()
+        layer_buttons[id].set_pressed_no_signal(state=="Vestida")
+        layer_buttons[id].text=label+" · "+state.to_lower()
+        layer_buttons[id].tooltip_text="Guardar "+label if state=="Vestida" else "Vestir "+label
     mode.set_pressed_no_signal(game.interaction_mode.mode==1)
     mode.text="Voltar ao corpo" if game.interaction_mode.mode==1 else "Ajustar tecido por toque"
     var preset:int=game.cloth.preset_index
@@ -66,4 +69,4 @@ func refresh()->void:
         fabric.add_item("Personalizado",4)
         fabric.set_item_disabled(fabric.get_item_index(4),true)
     fabric.select(fabric.get_item_index(preset))
-    accessory.set_pressed_no_signal(state.accessory)
+    accessory.set_pressed_no_signal(game.cloth.accessory_enabled)

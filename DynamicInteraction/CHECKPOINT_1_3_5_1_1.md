@@ -11,3 +11,7 @@ A 1.3.5.1 mediu extensão das arestas e distância ao piso. O teste de restaura�
 3. Manter o XPBD e o rig existentes. Ajustar os volumes à pele de cada perfil e usar movimento relativo e margem de material para os contatos. Reaproveitar geometria de contato e distribuir as correções pelos pesos da peça. Comparar custo e extensão na malha desenhada.
 4. Concentrar no controlador de vestuário a reconciliação entre seleção, visibilidade e instância solta. A interface deve ler o estado efetivo. Validar toque real no controle da cena por eventos emulados, cancelamento, persistência e dez trocas de personagem.
 5. Gravar o Godot, executar regressões e uma sessão prolongada, empacotar e verificar a importação a partir da extração. Registrar separadamente resultados Linux, toque emulado e disponibilidade de dispositivo Android.
+
+## Catálogo
+
+Na base, a seleção do conjunto descartava uma camada solta sem reativá-la. “Restaurar figurino” retornava ao padrão de criação, que desliga as peças externas. Cada personagem passou apenas 2/4 operações de toque representativas. O controlador agora reconcilia peças do conjunto e camadas individuais, verifica as malhas efetivamente visíveis e retira imediatamente da árvore a instância solta descartada. O botão de restauração usa o conjunto selecionado. A suíte na cena principal, em orientação vertical, verificou os controles por toque, liberação da instância, skin, material e visibilidade em 20/20 ciclos para cada perfil.

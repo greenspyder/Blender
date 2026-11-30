@@ -129,22 +129,40 @@ func discard_loose(id:String)->void:
         loose_hold=null
         fresh_release=false
         game.gesture_id=-2
+    item.hide()
+    remove_child(item)
     item.queue_free()
 
 func select_catalog_outfit(id:String)->bool:
     if not outfits.has(id):return false
     release(false)
+    var selected:Dictionary={}
+    for piece in outfits[id].pieces+game.profile.layers:selected[piece.id]=true
     for key in dropped.keys():discard_loose(key)
-    for piece in outfits[id].pieces:layer_enabled[piece.id]=true
+    for key in layers:layer_enabled[key]=selected.has(key)
     return set_outfit(id,true)
 
 func piece_state(id:String)->String:
     if dropped.has(id):return "Em manipulação" if loose_hold==dropped[id] else "Solta"
-    return "Vestida" if layer_enabled.get(id,false) else "Guardada"
+    if not layer_enabled.get(id,false):return "Guardada"
+    for slot in layers[id].meshes:
+        var node:MeshInstance3D=garment_nodes.get(slot)
+        if not is_instance_valid(node) or not node.visible or node.mesh==null:return "Guardada"
+    return "Vestida"
+
+func catalog_complete(id:String)->bool:
+    if id!=outfit_id or not outfits.has(id):return false
+    for piece in outfits[id].pieces+game.profile.layers:
+        if piece_state(piece.id)!="Vestida":return false
+    return true
+
+func toggle_catalog_piece(id:String)->bool:
+    if not layers.has(id):return false
+    return set_layer_enabled(id,piece_state(id)!="Vestida")
 
 func set_layer_enabled(id:String,enabled:bool)->bool:
     if not layers.has(id) or outfit_id.is_empty():return false
-    if layer_enabled[id]==enabled:return true
+    if layer_enabled[id]==enabled and (not enabled or piece_state(id)=="Vestida"):return true
     for slot in layers[id].meshes:
         if not garment_nodes.has(slot):return false
     if enabled:discard_loose(id)
