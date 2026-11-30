@@ -19,6 +19,7 @@ func run()->void:
         var upright:=0.
         var low:=1.
         var cervical:=0.
+        var deviation:=0.
         for i in 360:
             var goal:Vector2=g.camera.unproject_position(start+Vector3.UP*g.core.leg*.80*smoothstep(0.,1.,i/120.))
             motion(15,goal)
@@ -26,11 +27,14 @@ func run()->void:
             if i>150 and g.core.active_support.is_empty():
                 air+=1
                 var alignment:float=(g.core.bodies.head.global_position-g.core.bodies.pelvis.global_position).normalized().y
+                var physical:Quaternion=g.core.bodies.head.global_basis.orthonormalized().get_rotation_quaternion()
+                var desired:Quaternion=g.core.targets.head.basis.orthonormalized().get_rotation_quaternion()
+                deviation+=physical.angle_to(desired)
                 upright+=alignment
                 low=minf(low,alignment)
                 cervical=maxf(cervical,g.core.applied_torque.head.length())
-        check(air>190 and low>.90 and cervical>.00001,"orientação ativa em suspensão "+profile.character_id)
-        print(profile.character_id," · sem chão ",air," · eixo médio ",upright/maxi(air,1)," · mínimo ",low," · torque ",cervical," · apoios ",g.core.active_support)
+        check(air>190 and low>.90 and rad_to_deg(deviation/maxi(1,air))<8. and cervical>.00001,"orientação ativa em suspensão "+profile.character_id)
+        print(profile.character_id," · sem chão ",air," · eixo médio ",upright/maxi(air,1)," · desvio médio da cabeça (graus) ",rad_to_deg(deviation/maxi(1,air))," · mínimo ",low," · torque ",cervical," · apoios ",g.core.active_support)
         touch(15,p,false)
         g.free()
     print("Suspensão por toque · ",failures)

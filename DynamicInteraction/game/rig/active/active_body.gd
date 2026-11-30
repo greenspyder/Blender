@@ -163,6 +163,7 @@ func drive(dt:float,stance:Dictionary,support_fraction:float=1.,reference_streng
  var reaction:=Vector3.ZERO
  var forces:Dictionary={}
  var support_capacity:=0.
+ var held_in_air:=active_support.is_empty() and (held_roles.has("chest") or held_roles.has("lumbar") or held_roles.has("pelvis"))
  for role in bodies:
   var b:Segment=bodies[role]
   var g:int=groups[role]
@@ -222,6 +223,16 @@ func drive(dt:float,stance:Dictionary,support_fraction:float=1.,reference_streng
   var torque:=Vector3.ZERO
   if absf(inverse_inertia.determinant())>0.000001:
    torque=inverse_inertia.inverse()*((rot*k-spin*d)/(1.+d*dt+k*dt*dt))
+   torque=torque.limit_length(settings.max_torque[g]*authority)
+  if parent!=null and held_in_air:
+   var lever:Vector3=b.global_position-physical_pose(role).origin
+   torque+=lever.cross(Vector3.UP*gravity*b.mass)*authority
+   if role=="head":
+    var gaze:Quaternion=(target_basis*b.global_basis.inverse()).orthonormalized().get_rotation_quaternion()
+    if gaze.w<0.:gaze=-gaze
+    var turn:=Vector3(gaze.x,gaze.y,gaze.z)
+    var effort:Vector3=turn.normalized()*2.*atan2(turn.length(),gaze.w)-b.angular_velocity*.15
+    torque+=effort*settings.max_torque[g]*authority
    torque=torque.limit_length(settings.max_torque[g]*authority)
   if parent!=null:parent.apply_torque(-torque)
   elif active_support.is_empty():torque=Vector3.ZERO

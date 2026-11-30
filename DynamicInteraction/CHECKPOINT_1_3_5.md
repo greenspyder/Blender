@@ -17,3 +17,5 @@ Etapa 2 validada. Em cada perfil, o impulso lateral de 0,50 × √(gravidade × 
 Etapa 3 validada. A sequência sentada → agachada → ajoelhada → deitada → de bruços → personalizada → em pé manteve contato físico e a orientação esperada nas duas personagens. O ensaio percorre as bases com olhar e braços ativos e verifica a separação das juntas e a altura final da pelve.
 
 Etapa 4 validada. A primeira gravação expôs rotação livre em suspensão por um pino na pelve. Para o gesto do jogador, a pega no tronco agora transmite momento limitado conforme o peso sustentado e o estado muscular. O novo ensaio mede a orientação física da cabeça em relação à pelve por 209 ticks sem chão. Rosé e BUBUROSTO ficaram acima de 0,99 no eixo vertical durante a janela estável.
+
+A revisão do vídeo mostrou flexão cervical mesmo com o tronco vertical. A pega externa agora permite compensar o peso dos segmentos por pares de torque. Na cabeça, o controlador amortece o desvio angular em relação à referência. Comparadas à 1.3.4.1, as médias do desvio durante a sustentação pelo tórax passaram de 71,54° para 0,17° na Rosé e de 71,59° para 0,83° na BUBUROSTO.
