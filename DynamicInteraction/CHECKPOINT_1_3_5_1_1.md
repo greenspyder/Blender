@@ -15,3 +15,7 @@ A 1.3.5.1 mediu extensão das arestas e distância ao piso. O teste de restaura�
 ## Catálogo
 
 Na base, a seleção do conjunto descartava uma camada solta sem reativá-la. “Restaurar figurino” retornava ao padrão de criação, que desliga as peças externas. Cada personagem passou apenas 2/4 operações de toque representativas. O controlador agora reconcilia peças do conjunto e camadas individuais, verifica as malhas efetivamente visíveis e retira imediatamente da árvore a instância solta descartada. O botão de restauração usa o conjunto selecionado. A suíte na cena principal, em orientação vertical, verificou os controles por toque, liberação da instância, skin, material e visibilidade em 20/20 ciclos para cada perfil.
+
+## Instrumentação na cena principal
+
+O ensaio compara os vértices desenhados com os triângulos deformados da superfície corporal principal de cada perfil. Duas direções de raio classificam pontos interiores. Para estes, a distância mínima aos triângulos candidatos é calculada numa grade espacial independente do XPBD. O ensaio mede entradas acima de 5 mm, tempo do controlador e razão de comprimento das arestas. Os cenários exercitam arraste lento, inversão rápida com joelhos flexionados e perturbação de queda. A sessão prolongada alterna peças e restaurações com o mesmo controlador da cena. A captura grava os quadros do viewport e só termina após confirmar a peça restaurada e visível.

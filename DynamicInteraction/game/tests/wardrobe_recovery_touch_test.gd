@@ -42,7 +42,7 @@ func visible(id:String)->bool:
     return true
 func run()->void:
     var args:=OS.get_cmdline_user_args()
-    var model:=args[0]
+    var model:=args[0] if args.size() else "rose"
     var cycles:=int(args[1]) if args.size()>1 else 20
     var profile=load("res://rig/"+("rose_131" if model=="rose" else "buburosto")+".tres")
     root.size=Vector2i(480,800)
