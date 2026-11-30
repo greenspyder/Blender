@@ -15,6 +15,7 @@ var customizations:=Customizations.new()
 var framing:=CameraOverlay.new()
 var interaction_mode:=Interaction.new()
 var interface:=UI.new()
+var hip_contact:=preload("res://gameplay/hip_contact.gd").new()
 var gesture_id:=-2
 var gesture_previous:=Vector2.ZERO
 var camera_gestures:Dictionary={}
@@ -51,6 +52,7 @@ func _ready()->void:
     add_child(cloth)
     cloth.configure(self,interaction_mode.picker)
     interaction_mode.cloth=cloth
+    hip_contact.configure(core.skin.get_parent())
     customizations.load_all()
     if not preferences.get_sections().is_empty():
         var section:="figurino/"+profile.character_id
@@ -326,6 +328,7 @@ func _physics_process(dt:float)->void:
     super(dt)
     if not ready_to_pose:return
     stimulus.step(core,dt)
+    hip_contact.step(dt)
     cloth.step(dt)
 
 func _process(dt:float)->void:
@@ -342,6 +345,7 @@ func cancel_gestures()->void:
     interaction_mode.release(false)
     gesture_id=-2
     camera_gestures.clear()
+    hip_contact.held.clear()
 
 func _unhandled_input(event:InputEvent)->void:
     if not ready_to_pose or event.device==InputEvent.DEVICE_ID_EMULATION:return
@@ -370,6 +374,10 @@ func start_gesture(id:int,pixel:Vector2,force_camera:=false)->void:
             var hit:=interaction_mode.picker.cast(camera,pixel,0.)
             if not hit.is_empty() and body_point_visible(pixel,hit.p):
                 if interaction_mode.mode==1:return
+                if hip_contact.begin(id,pixel,hit):
+                    get_viewport().set_input_as_handled()
+                    return
+                if not hip_contact.held.is_empty():return
                 begin_drag(pixel,id)
                 pick_drag()
                 if drag_id==-2:
@@ -384,6 +392,7 @@ func start_gesture(id:int,pixel:Vector2,force_camera:=false)->void:
                     drag_local=core.bodies[drag_role].to_local(hit.p)
                     drag_goal=hit.p
                     drag_plane=Plane(camera.global_basis.z.normalized(),drag_goal)
+    if not hip_contact.held.is_empty():return
     if drag_id==-2 and gesture_id==-2:
         if camera_gestures.size()>=2:return
         if not camera_gestures.is_empty() and (id<0 or camera_gestures.keys()[0]<0):return
@@ -419,7 +428,10 @@ func _input(event:InputEvent)->void:
         id=-4 if camera_gestures.has(-4) else -1
         pixel=event.position
     else:return
-    if id==drag_id:
+    if hip_contact.held.has(id):
+        if ended:hip_contact.release(id,commit)
+        else:hip_contact.motion(id,pixel)
+    elif id==drag_id:
         if ended:release_drag(commit)
         else:
             super(event)

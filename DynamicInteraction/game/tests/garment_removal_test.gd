@@ -44,6 +44,7 @@ func run()->void:
         game.interface.open_tab("")
         for i in 40:await physics_frame
         for id in ["blusa","short" if model=="rose" else "calca"]:
+            game.cloth.set_layer_enabled(id,true)
             for cancel in [true,false]:
                 var p:=locate(game,id)
                 if not p.is_finite():

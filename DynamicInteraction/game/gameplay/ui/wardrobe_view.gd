@@ -30,7 +30,7 @@ func build(owner,parent:Control)->void:
             game.cloth.wear_underlayers()
             game.save_preferences()
             refresh())
-    ui.label(parent,"Arraste a peça e solte quando aparecer “Solte para retirar”.",14)
+    ui.label(parent,"Puxe pela borda. Solte para largar o tecido ou toque nele de novo para continuar.",14)
     ui.label(parent,"Tecido",14)
     parent.add_child(fabric)
     fabric.custom_minimum_size.y=44

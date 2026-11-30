@@ -25,6 +25,8 @@ func run()->void:
     var game=Game.instantiate()
     root.add_child(game)
     var cloth=game.cloth
+    cloth.set_layer_enabled("short",true)
+    cloth.set_layer_enabled("blusa",true)
     cloth.set_quality(0)
     var original:String=cloth.default_outfit
     check(cloth.set_outfit(original),"figurino original instalado")

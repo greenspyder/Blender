@@ -16,7 +16,26 @@ func _post_import(scene:Node)->Object:
         eye_material.albedo_texture=Iris
         eye_material.roughness=.78
         eyes.mesh.surface_set_material(0,eye_material)
+    attach_hair(scene)
     close_scalp(scene)
+    var face:=scene.find_child("Rosto",true,false) as MeshInstance3D
+    # The fallback atlas gives the ears blue texels. Keep facial geometry and
+    # expression shapes, and use a continuous skin colour on the skin surface.
+    var skin_material:=face.mesh.surface_get_material(0).duplicate() as StandardMaterial3D
+    skin_material.albedo_texture=null
+    skin_material.albedo_color=Color("#f2c4ad")
+    skin_material.roughness=.91
+    face.mesh.surface_set_material(0,skin_material)
+    var neck:=scene.find_child("Pescoco",true,false) as MeshInstance3D
+    neck.mesh.surface_set_material(0,skin_material)
+    var roots:=StandardMaterial3D.new()
+    roots.albedo_color=Color("#413044")
+    roots.roughness=.88
+    scene.find_child("CouroCabeludo",true,false).mesh.surface_set_material(0,roots)
+    var brows:=scene.find_child("Sobrancelhas",true,false) as MeshInstance3D
+    var brow_material:=brows.mesh.surface_get_material(0).duplicate() as StandardMaterial3D
+    brow_material.albedo_color=Color("#684459")
+    brows.mesh.surface_set_material(0,brow_material)
     var body:=scene.find_child("Corpo",true,false) as MeshInstance3D
     var skin:Array=body.mesh.surface_get_arrays(0)
     var vertices:PackedVector3Array=skin[Mesh.ARRAY_VERTEX]
@@ -38,6 +57,8 @@ func _post_import(scene:Node)->Object:
             fit_shell(garment,body,skin)
         else:
             fit_lining(garment,body,surface,lookup,skin)
+    for slot in ["Corpo","Quadril","Forro","Calca"]:
+        add_pressure_shapes(scene.find_child(slot,true,false))
     return scene
 
 func fit_lining(garment:MeshInstance3D,body:MeshInstance3D,surface:TriangleMesh,lookup:PackedInt32Array,skin:Array)->void:
@@ -299,7 +320,7 @@ func close_scalp(scene:Node)->void:
         for k in ring.size():
             var v:=ring[k]
             var offset:=v-center
-            var point:=center+offset*cos(angle)+Vector3(0.,.076,-.075)*sin(angle)
+            var point:=center+offset*cos(angle)+Vector3(0.,.063,-.060)*sin(angle)
             pos.append(point)
             normals.append((point-center).normalized())
             tex.append(uv_at[start])
@@ -337,3 +358,74 @@ func close_scalp(scene:Node)->void:
     face.get_parent().add_child(scalp)
     scalp.owner=scene
     scalp.skeleton=face.skeleton
+
+func add_pressure_shapes(node:MeshInstance3D)->void:
+    var source:=node.mesh as ArrayMesh
+    var mesh:=ArrayMesh.new()
+    mesh.blend_shape_mode=source.blend_shape_mode
+    for k in source.get_blend_shape_count():mesh.add_blend_shape(source.get_blend_shape_name(k))
+    for label_ in ["contact_left","contact_right"]:mesh.add_blend_shape(label_)
+    for j in source.get_surface_count():
+        var arrays:=source.surface_get_arrays(j)
+        var points:PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
+        var shapes:=source.surface_get_blend_shape_arrays(j)
+        for side:float in [-1.,1.]:
+            var deltas:=PackedVector3Array()
+            for v in points:
+                var d:=(v-Vector3(side*.084,.925,-.133))/Vector3(.09,.125,.082)
+                var weight:=1.-smoothstep(0.,1.,d.length())
+                var delta:=Vector3(-side*.006,-.004,.029)*weight
+                deltas.append(delta if mesh.blend_shape_mode==Mesh.BLEND_SHAPE_MODE_RELATIVE else v+delta)
+            var shape:Array=[]
+            shape.resize(Mesh.ARRAY_MAX)
+            shape[Mesh.ARRAY_VERTEX]=deltas
+            if arrays[Mesh.ARRAY_NORMAL]!=null:
+                var normals:PackedVector3Array=arrays[Mesh.ARRAY_NORMAL].duplicate()
+                if mesh.blend_shape_mode==Mesh.BLEND_SHAPE_MODE_RELATIVE:normals.fill(Vector3.ZERO)
+                shape[Mesh.ARRAY_NORMAL]=normals
+            if arrays[Mesh.ARRAY_TANGENT]!=null:
+                var tangents:PackedFloat32Array=arrays[Mesh.ARRAY_TANGENT].duplicate()
+                if mesh.blend_shape_mode==Mesh.BLEND_SHAPE_MODE_RELATIVE:tangents.fill(0.)
+                shape[Mesh.ARRAY_TANGENT]=tangents
+            shapes.append(shape)
+        mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays,shapes,{},Piece.skin_and_attribute_flags(source,j))
+        mesh.surface_set_material(j,source.surface_get_material(j))
+    node.mesh=mesh
+
+func attach_hair(scene:Node)->void:
+    # A standalone export may already carry the module and its skin.
+    for child in scene.find_children("*","MeshInstance3D",true,false):
+        if str(child.name).begins_with("hair11"):return
+    var face:=scene.find_child("Rosto",true,false) as MeshInstance3D
+    var head:=-1
+    for k in face.skin.get_bind_count():
+        if face.skin.get_bind_name(k)=="Bip001_Head":head=k
+    if head<0:
+        push_error("BUBUROSTO: vínculo facial ausente para hair11.002")
+        return
+    var document:=GLTFDocument.new()
+    var state:=GLTFState.new()
+    state.handle_binary_image=GLTFState.HANDLE_BINARY_EMBED_AS_UNCOMPRESSED
+    if document.append_from_file("res://assets/hair11.glb",state)!=OK:
+        push_error("Falha ao abrir o módulo hair11")
+        return
+    var source:ArrayMesh=state.get_meshes()[0].mesh.get_mesh()
+    var hair:=MeshInstance3D.new()
+    hair.name="hair11_002"
+    var mesh:=ArrayMesh.new()
+    for k in source.get_surface_count():
+        var arrays:=source.surface_get_arrays(k)
+        var joints:=PackedInt32Array()
+        var weights:=PackedFloat32Array()
+        for i in arrays[Mesh.ARRAY_VERTEX].size():
+            joints.append_array([head,0,0,0])
+            weights.append_array([1.,0.,0.,0.])
+        arrays[Mesh.ARRAY_BONES]=joints
+        arrays[Mesh.ARRAY_WEIGHTS]=weights
+        mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+        mesh.surface_set_material(k,source.surface_get_material(k))
+    hair.mesh=mesh
+    hair.skin=face.skin
+    face.get_parent().add_child(hair)
+    hair.owner=scene
+    hair.skeleton=face.skeleton

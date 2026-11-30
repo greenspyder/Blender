@@ -23,6 +23,9 @@ var selected_worn:=false
 var held_piece: String
 var pull_offset := Vector3.ZERO
 var dropped: Dictionary = {}
+var loose_hold:MeshInstance3D
+var garment_contact:Dictionary={}
+var fresh_release:=false
 var camera:Camera3D
 var preset_index:=1
 const Outfit=preload("res://cloth/outfit_profile.gd")
@@ -54,7 +57,7 @@ func prepare_outfits(picker)->void:
         for piece in outfit.pieces:
             if piece is Piece:
                 layers[piece.id]=piece
-                layer_enabled[piece.id]=true
+                layer_enabled[piece.id]=piece.enabled_by_default
                 for slot in piece.meshes:slots[slot]=true
     for layer in game.profile.layers:
         if not layer is Piece or not layer.valid():continue
@@ -139,7 +142,7 @@ func wear_underlayers()->void:
 func reset_outfit()->void:
     for item in dropped.values():item.queue_free()
     dropped.clear()
-    for id in layers:layer_enabled[id]=not layers[id] in game.profile.layers or layers[id].enabled_by_default
+    for id in layers:layer_enabled[id]=layers[id].enabled_by_default
     set_outfit(default_outfit,true)
 
 func wardrobe_state()->Dictionary:
@@ -222,6 +225,7 @@ func step(dt:float)->void:
     for i in count_:
         if accessory_enabled:accessory.solver.step(dt/count_,colliders)
         worn.step(dt/count_,colliders)
+        for item in dropped.values():item.solver.step(dt/count_,colliders)
     physics_us=Time.get_ticks_usec()-start
 func _process(dt:float)->void:
     if game==null or not active:return
@@ -231,10 +235,27 @@ func _process(dt:float)->void:
     var start:=Time.get_ticks_usec()
     if accessory_enabled and not accessory.solver.sleeping:accessory.render()
     worn.render()
+    for item in dropped.values():
+        if not item.solver.sleeping:item.render()
     render_us=Time.get_ticks_usec()-start
 func begin(pixel:Vector2,garment_hit:Dictionary)->bool:
     var hit:=accessory.pick(camera,pixel) if accessory_enabled else {}
     var cloth_distance:float=INF if garment_hit.is_empty() else camera.project_ray_origin(pixel).distance_to(garment_hit.p)
+    var closest:=minf(cloth_distance,hit.get("distance",INF))
+    for key in dropped:
+        var candidate:Dictionary=dropped[key].pick(camera,pixel)
+        if candidate.is_empty() or candidate.distance>=closest:continue
+        closest=candidate.distance
+        held_piece=key
+        loose_hold=dropped[key]
+        garment_contact=candidate
+    if loose_hold:
+        hold_origin=garment_contact.point
+        hold_plane=Plane(camera.global_basis.z,hold_origin)
+        loose_hold.grip_point=loose_hold.solver.grip_position(garment_contact.ids,garment_contact.weights)
+        loose_hold.solver.begin_weighted_hold(garment_contact.ids,garment_contact.weights,loose_hold.grip_point)
+        feedback=layers[held_piece].label
+        return true
     if not hit.is_empty() and hit.distance<cloth_distance:
         feedback="Tecido independente"
         selected_accessory=true;hold_origin=hit.point;hold_plane=Plane(camera.global_basis.z,hold_origin)
@@ -242,6 +263,7 @@ func begin(pixel:Vector2,garment_hit:Dictionary)->bool:
         return true
     if garment_hit.is_empty():return false
     if not worn.begin_grip(garment_hit):return false
+    garment_contact=garment_hit
     selected_worn=true
     held_piece=worn.piece_map[str(garment_hit.surface.node.name)].id
     pull_offset=Vector3.ZERO
@@ -254,58 +276,39 @@ func drag(pixel:Vector2)->void:
     if target==null:return
     if selected_worn:
         pull_offset=target-hold_origin
-        worn.move_grip(pull_offset)
-        feedback="Solte para retirar" if pull_offset.length()>=game.core.leg*.32 else layers[held_piece].label
+        if pull_offset.length()>game.core.leg*.09:
+            var item:=preload("res://cloth/loose_garment.gd").new()
+            add_child(item)
+            item.build(worn,held_piece,garment_contact)
+            var pointer:int=game.gesture_id
+            selected_worn=false
+            worn.release_grip()
+            set_layer_enabled(held_piece,false)
+            game.gesture_id=pointer
+            dropped[held_piece]=item
+            loose_hold=item
+            fresh_release=true
+            loose_hold.solver.hold.goal=item.grip_point+pull_offset
+        else:worn.move_grip(pull_offset)
+        feedback=layers[held_piece].label
+    elif loose_hold:
+        var goal:Vector3=loose_hold.grip_point+target-hold_origin
+        goal.y=maxf(goal.y,ground.global_position.y+material.thickness)
+        loose_hold.solver.hold.goal=goal
     elif selected_accessory:accessory.solver.hold.goal=hold_origin+(target-hold_origin).limit_length(game.core.leg*.55)
 func release(commit:=true)->void:
     if selected_accessory:accessory.solver.release()
-    var remove_piece:bool=selected_worn and commit and pull_offset.length()>=game.core.leg*.32
-    if selected_worn:worn.release_grip(commit and not remove_piece)
+    if selected_worn:worn.release_grip(commit)
     selected_accessory=false
     selected_worn=false
     feedback=""
-    if remove_piece:
-        drop_garment(held_piece)
-        set_layer_enabled(held_piece,false)
-        game.save_preferences()
-
-func drop_garment(id:String)->void:
-    # Congela a pose exibida na soltura. O item removido deixa de influenciar o ragdoll.
-    var mesh:=ArrayMesh.new()
-    for record in worn.records:
-        if record.piece.id!=id:continue
-        var surface:Dictionary=record.surface
-        wardrobe_picker.update_surface(surface)
-        var arrays:Array=[]
-        arrays.resize(Mesh.ARRAY_MAX)
-        var vertices:=PackedVector3Array()
-        for i in surface.vertices.size():
-            vertices.append(wardrobe_picker.vertex(surface,i)-hold_origin)
-        arrays[Mesh.ARRAY_VERTEX]=vertices
-        arrays[Mesh.ARRAY_TEX_UV]=record.arrays[Mesh.ARRAY_TEX_UV]
-        arrays[Mesh.ARRAY_INDEX]=surface.indices
-        var st:=SurfaceTool.new()
-        st.create_from_arrays(arrays)
-        st.generate_normals()
-        st.set_material(record.material)
-        st.commit(mesh)
-    if mesh.get_surface_count()==0:return
-    var body:=RigidBody3D.new()
-    body.collision_layer=0
-    body.collision_mask=game.profile.ground_mask
-    body.mass=.15
-    var visual:=MeshInstance3D.new()
-    visual.mesh=mesh
-    body.add_child(visual)
-    var collider:=CollisionShape3D.new()
-    var shape:=BoxShape3D.new()
-    shape.size=mesh.get_aabb().size.max(Vector3.ONE*.008)
-    collider.shape=shape
-    collider.position=mesh.get_aabb().get_center()
-    body.add_child(collider)
-    add_child(body)
-    body.global_position=hold_origin+pull_offset.limit_length(game.core.leg*.6)
-    dropped[id]=body
+    if loose_hold:
+        loose_hold.solver.release()
+        loose_hold=null
+        var restore:=fresh_release and not commit
+        fresh_release=false
+        if restore:set_layer_enabled(held_piece,true)
+        elif commit:game.save_preferences()
 
 func reset()->void:
     release()

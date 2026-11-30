@@ -7,3 +7,5 @@ O figurino agora trata peças externas e íntimas individualmente. O teste de en
 A importação da BUBUROSTO aplica material provisório às íris sem textura, remove o cabelo inacabado e ajusta as quatro peças no bind da personagem. O validador profundo aprovou ambos os perfis. Foi incluído um atalho para deixar somente as peças íntimas e feedback da distância de tração no HUD.
 
 Regressão em Linux Godot 4.7.2 com 44 cenários aprovados e 126 scripts verificados. Os seis cenários mais afetados foram executados outra vez após fechar os recortes. Onze capturas de jogo documentam as verificações visuais. As fontes externas dos dois PNGs e a execução em aparelho Android físico continuam pendentes.
+
+Revisão na mesma branch. Cabelo original hair11.002 integrado com textura própria, figurino inicial ajustado, peça solta simulada com XPBD e pressão bilateral da BUBUROSTO na cena principal. Capturas e vídeos em validation_refinement.
