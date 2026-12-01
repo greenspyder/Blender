@@ -1,0 +1,67 @@
+name: ROSE 1.3.5.2 floor close-up
+on:
+  push:
+    branches: [rose/adaptive-physical-cloth-refinement-1.3.5.2]
+    paths: [.github/workflows/rose-refinement-leg-capture.yml]
+permissions:
+  contents: read
+
+jobs:
+  floor-view:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [base, candidate]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Render the release probe with the whole body in view
+        shell: bash
+        env:
+          EDITION: ${{ matrix.edition }}
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP"
+          godot="$RUNNER_TEMP/Godot_v4.7.2-stable_linux.x86_64"
+          project="$GITHUB_WORKSPACE/DynamicInteraction/game"
+          if [[ "$EDITION" == base ]]; then
+            git fetch --depth 1 origin 6cad99403ea010c144c78a20a0d3ba2a3907d4b3
+            git worktree add --detach "$RUNNER_TEMP/base" FETCH_HEAD
+            project="$RUNNER_TEMP/base/DynamicInteraction/game"
+            cp DynamicInteraction/game/tests/unsupported_leg_release_test.gd "$project/tests/"
+          fi
+          cat > "$RUNNER_TEMP/capture.gd" <<'GD'
+          extends "res://tests/unsupported_leg_release_test.gd"
+
+          func save_frame(directory: String, model: String, posture: int, phase: String) -> void:
+              var camera: Camera3D = g.camera
+              var zoom: float = g.framing.zoom
+              var target: Vector3 = g.framing.target
+              var head: Vector3 = g.core.bodies.head.global_position
+              var foot_l: Vector3 = g.core.bodies.foot_l.global_position
+              var foot_r: Vector3 = g.core.bodies.foot_r.global_position
+              g.framing.zoom = zoom * 1.62
+              g.framing.target = head.lerp((foot_l + foot_r) * .5, .5)
+              g.framing.apply(camera)
+              await process_frame
+              await super(directory, model, posture, phase)
+              g.framing.zoom = zoom
+              g.framing.target = target
+              g.framing.apply(camera)
+          GD
+          "$godot" --headless --path "$project" --import > "$RUNNER_TEMP/import.log" 2>&1
+          export XDG_DATA_HOME="$RUNNER_TEMP/release-data"
+          export ROSE_RELEASE_CAPTURE="$RUNNER_TEMP/foot-photos"
+          mkdir -p "$ROSE_RELEASE_CAPTURE"
+          xvfb-run -a "$godot" --path "$project" --audio-driver Dummy --rendering-method gl_compatibility --fixed-fps 30 -s "$RUNNER_TEMP/capture.gd" -- "$EDITION"
+          test "$(find "$ROSE_RELEASE_CAPTURE" -name '*.png' | wc -l)" -eq 8
+      - name: Publish the full-body release sequence
+        uses: actions/upload-artifact@v7
+        with:
+          name: ROSE_1_3_5_2_pes_${{ matrix.edition }}
+          path: ${{ runner.temp }}/foot-photos/
+          if-no-files-found: error
