@@ -121,7 +121,8 @@ func create_seat()->void:
     seat=StaticBody3D.new()
     seat.collision_layer=profile.ground_mask
     var box:=BoxShape3D.new()
-    box.size=Vector3(0.75,0.10,0.48)*length_
+    # A borda dianteira fica atrás das coxas quando os pés estão apoiados.
+    box.size=Vector3(0.75,0.10,0.36)*length_
     var shape:=CollisionShape3D.new()
     shape.shape=box
     seat.add_child(shape)
@@ -132,7 +133,7 @@ func create_seat()->void:
     seat.add_child(mesh)
     add_child(seat)
     var hip:Vector3=core.rest("pelvis").origin
-    seat.global_position=hip+Vector3(0.,-0.52,-0.45)*length_
+    seat.global_position=hip+Vector3(0.,-0.52,-0.48)*length_
     seat.visible=false
     shape.disabled=true
 

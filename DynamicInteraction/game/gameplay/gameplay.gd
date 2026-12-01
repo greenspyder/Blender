@@ -404,10 +404,16 @@ func align_seated_reference()->void:
     var pelvis:=solver.pose("pelvis")
     var shape:CollisionShape3D=core.bodies.pelvis.get_child(0)
     var frame:Transform3D=sk.global_transform*pelvis*core.offsets.pelvis*shape.transform
-    var seat_local:=seat_shape.to_local(frame.origin)
-    if absf(seat_local.x)>seat_box.size.x*.5 or absf(seat_local.z)>seat_box.size.z*.5:return
     var normal:=seat_shape.global_basis.y.normalized()
-    var top:=normal.dot(seat_shape.to_global(Vector3.UP*seat_box.size.y*.5))
+    var lateral:=seat_shape.global_basis.x.normalized()
+    var forward:=seat_shape.global_basis.z.normalized()
+    # O centro da pelve pode ficar à frente do assento com a pele ainda apoiada.
+    var seat_center:=seat_shape.global_position
+    if core.support_coordinate(shape.shape,frame,forward)>forward.dot(seat_center)+seat_box.size.z*.5:return
+    if core.support_coordinate(shape.shape,frame,-forward)>(-forward).dot(seat_center)+seat_box.size.z*.5:return
+    if core.support_coordinate(shape.shape,frame,lateral)>lateral.dot(seat_center)+seat_box.size.x*.5:return
+    if core.support_coordinate(shape.shape,frame,-lateral)>(-lateral).dot(seat_center)+seat_box.size.x*.5:return
+    var top:=normal.dot(seat_center)+seat_box.size.y*.5
     var bottom:float=core.support_coordinate(shape.shape,frame,normal)
     var shift:=clampf(top-bottom-core.leg*.002,0.,core.leg*.20)
     if shift<.0001:return
