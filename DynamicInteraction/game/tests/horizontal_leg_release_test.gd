@@ -26,12 +26,14 @@ func measure(profile: Resource, posture: int, observe_only: bool) -> void:
     g.interface.set_minimal(true)
     g.set_interaction(0)
     g.framing.yaw = 0.
-    g.framing.pitch = -48.
+    g.framing.pitch = 55.
     g.framing.apply(g.camera)
     g.select_base(posture)
     await settle(360)
     if absf((g.core.bodies.chest.global_position - g.core.bodies.pelvis.global_position).normalized().y) > .5:
         check(false, profile.character_id + " tronco não horizontal")
+    g.framing.target = g.core.com
+    g.framing.apply(g.camera)
     var pixel := leg_touch("l")
     if not pixel.is_finite():
         check(false, profile.character_id + " sem pega da perna")
