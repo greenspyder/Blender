@@ -36,15 +36,26 @@ func bind(point:Vector3,points:PackedVector3Array,region:int)->Array:
     var coord:=(point-origin)/spacing
     var cell:=Vector3i(coord.floor())
     var f:=coord-Vector3(cell)
-    var axes:=[0,1,2]
-    axes.sort_custom(func(a,b):return f[a]>f[b])
+    var first:=0
+    var second:=1
+    var third:=2
+    if f[first]<f[second]:
+        first=1
+        second=0
+    if f[second]<f[third]:
+        third=second
+        second=2
+    if f[first]<f[second]:
+        var swap:=first
+        first=second
+        second=swap
     var mid:=cell
-    mid[axes[0]]+=1
+    mid[first]+=1
     var far:=mid
-    far[axes[1]]+=1
+    far[second]+=1
     var ids:=Vector4i(node_at(cell,points,region),node_at(mid,points,region),node_at(far,points,region),node_at(cell+Vector3i.ONE,points,region))
     if not tetra.has(ids):tetra[ids]=Basis(points[ids.y]-points[ids.x],points[ids.z]-points[ids.x],points[ids.w]-points[ids.x]).inverse()
-    return [ids,Vector4(1.-f[axes[0]],f[axes[0]]-f[axes[1]],f[axes[1]]-f[axes[2]],f[axes[2]])]
+    return [ids,Vector4(1.-f[first],f[first]-f[second],f[second]-f[third],f[third])]
 
 func build(worn,id:String,hit:Dictionary)->void:
     var start:=Time.get_ticks_usec()
@@ -52,14 +63,14 @@ func build(worn,id:String,hit:Dictionary)->void:
     global_transform=Transform3D.IDENTITY
     var bounds:=AABB()
     var points:=PackedVector3Array()
-    var velocities:=PackedVector3Array()
     var material_profile:Resource
     var area:=0.
+    var skin_frames:Dictionary={}
     for rec in worn.records:
         if rec.piece.id!=id:continue
         var s:Dictionary=rec.surface
         material_profile=worn.solver.particle_materials[rec.mapping[0]]
-        worn.picker.update_surface(s)
+        worn.picker.update_surface(s,skin_frames)
         var vertices:=PackedVector3Array()
         for i in s.vertices.size():
             var pos:Vector3=worn.picker.vertex(s,i)

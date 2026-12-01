@@ -40,6 +40,7 @@ func build(source_picker,profile:Resource,length_:float,pieces:Dictionary,qualit
     economical=quality==0
     radius=length_*.028
     var points:=PackedVector3Array();var faces:=PackedInt32Array();var bins:Dictionary={}
+    var skin_frames:Dictionary={}
     for s in picker.surfaces:
         var slot:=str(s.node.name)
         if not pieces.has(slot):continue
@@ -48,7 +49,7 @@ func build(source_picker,profile:Resource,length_:float,pieces:Dictionary,qualit
         if not bins.has(piece):bins[piece]={}
         var piece_bins:Dictionary=bins[piece]
         radius=maxf(radius,length_*piece.travel)
-        picker.update_surface(s)
+        picker.update_surface(s,skin_frames)
         var source_arrays:Array=s.node.mesh.surface_get_arrays(s.surface_index)
         var mapping:=PackedInt32Array()
         for i in s.vertices.size():
@@ -112,8 +113,14 @@ func build(source_picker,profile:Resource,length_:float,pieces:Dictionary,qualit
     solver.areas.fill(0.)
     for record in records:
         var s:Dictionary=record.surface
+        # Cada vértice deformado é avaliado uma vez, mesmo se pertencer a várias faces.
+        var posed:=PackedVector3Array()
+        posed.resize(s.vertices.size())
+        for i in posed.size():posed[i]=picker.vertex(s,i)
         for f in range(0,s.indices.size(),3):
-            var a:Vector3=picker.vertex(s,s.indices[f]);var b:Vector3=picker.vertex(s,s.indices[f+1]);var c:Vector3=picker.vertex(s,s.indices[f+2])
+            var a:=posed[s.indices[f]]
+            var b:=posed[s.indices[f+1]]
+            var c:=posed[s.indices[f+2]]
             var area:float=(b-a).cross(c-a).length()/6.
             for j in 3:solver.areas[record.mapping[s.indices[f+j]]]+=area
     for region in regions:
@@ -123,6 +130,11 @@ func build(source_picker,profile:Resource,length_:float,pieces:Dictionary,qualit
     local_offsets.resize(points.size());normals.resize(points.size());frames.resize(points.size())
     base_targets=points.duplicate();rest_to_world.resize(points.size())
     # Os pontos de ajuste não participam da interpolação neutra.
+    var grids:Dictionary={}
+    for i in grid_count:
+        var piece:Resource=particle_pieces[i]
+        if not grids.has(piece):grids[piece]=[]
+        grids[piece].append(i)
     for record in records:
         var s:Dictionary=record.surface
         for i in s.vertices.size():
@@ -130,8 +142,7 @@ func build(source_picker,profile:Resource,length_:float,pieces:Dictionary,qualit
             var own:int=record.mapping[i]
             var ids:=Vector3i(own,own,own)
             var d:=Vector3(INF,INF,INF)
-            for j in grid_count:
-                if particle_pieces[j]!=record.piece:continue
+            for j:int in grids[record.piece]:
                 var dist:=p.distance_squared_to(bind_points[j])
                 if dist<d.x:
                     d=Vector3(dist,d.x,d.y);ids=Vector3i(j,ids.x,ids.y)

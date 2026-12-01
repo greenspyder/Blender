@@ -39,6 +39,7 @@ var contacts:=0
 var volume_cells:Array[Vector4i]=[]
 var cell_rotation:Array[Basis]=[]
 var cell_inverse:Array[Basis]=[]
+var shape_rest_centers:=PackedVector3Array()
 var stitches:Array=[]
 var rest_volumes:=PackedFloat32Array()
 var self_distance:=0.
@@ -221,7 +222,13 @@ func step(h:float,colliders:Array=[])->void:
             restrain_shape()
             solve_stitches()
             solve_volumes()
-            if pass_==iterations-1:separate_folds()
+            if pass_==iterations-1:
+                separate_folds()
+                # O relaxamento interior antecede o último contato. Caso contrário
+                # pode cancelar a separação recém-aplicada ao tecido.
+                for relax in (6 if not stitches.is_empty() else 4):
+                    restrain_shape()
+                    solve_stitches()
         if not targets.is_empty():
             for i in position.size():
                 # Coupling to fitted clothing; no modification of rigid-body bones.
@@ -244,12 +251,6 @@ func step(h:float,colliders:Array=[])->void:
                     else:p=project(position[i],collider,particle_thickness[i])
                     if not p.is_equal_approx(position[i]):contacts+=1;position[i]=p
         collision_us+=Time.get_ticks_usec()-start_contacts
-    if not cell_inverse.is_empty():
-        for relax in (6 if not stitches.is_empty() else 4):
-            restrain_shape()
-            solve_stitches()
-        for collider in colliders:
-            if collider.kind=="plane":solve_surface_plane(collider)
     # Impulsos de restrição internos não criam energia cinética líquida.
     var available:=0.
     var kinetic:=0.
@@ -386,20 +387,25 @@ func restrain_shape()->void:
     if cell_rotation.size()!=cell_inverse.size():
         cell_rotation.resize(cell_inverse.size())
         cell_rotation.fill(Basis.IDENTITY)
+        shape_rest_centers.resize(cell_inverse.size())
+        for j in volume_cells.size():
+            var t:=volume_cells[j]
+            shape_rest_centers[j]=(rest[t.x]+rest[t.y]+rest[t.z]+rest[t.w])*.25
     for j in cell_inverse.size():
         var t:=volume_cells[j]
         var a:=position[t.x]
         var frame:=Basis(position[t.y]-a,position[t.z]-a,position[t.w]-a)*cell_inverse[j]
         var strain:=frame.transposed()*frame
-        if strain.x.distance_squared_to(Vector3.RIGHT)<.01 and strain.y.distance_squared_to(Vector3.UP)<.01 and strain.z.distance_squared_to(Vector3.BACK)<.01 and frame.determinant()>0.:continue
+        var determinant:=frame.determinant()
+        if strain.x.distance_squared_to(Vector3.RIGHT)<.01 and strain.y.distance_squared_to(Vector3.UP)<.01 and strain.z.distance_squared_to(Vector3.BACK)<.01 and determinant>0.:continue
         var rot:=cell_rotation[j]
-        if frame.determinant()>.06:
+        if determinant>.06:
             # Projeção polar com continuidade de orientação no impacto.
             var inv:=frame.inverse().transposed()
             rot=Basis(frame.x+inv.x,frame.y+inv.y,frame.z+inv.z).orthonormalized()
             cell_rotation[j]=rot
         var center:=(a+position[t.y]+position[t.z]+position[t.w])*.25
-        var rest_center:=(rest[t.x]+rest[t.y]+rest[t.z]+rest[t.w])*.25
+        var rest_center:=shape_rest_centers[j]
         for k in 4:
             var target:=center+rot*(rest[t[k]]-rest_center)
             position[t[k]]=position[t[k]].lerp(target,.82)
@@ -412,9 +418,10 @@ func solve_volumes()->void:
         var c:=position[t.z]-a
         var d:=position[t.w]-a
         var rest_v:=rest_volumes[j]
-        var residual:=b.dot(c.cross(d))-rest_v*clampf(b.dot(c.cross(d))/rest_v,.68,1.20)
-        if absf(residual)<.0000001:continue
         var gb:=c.cross(d)
+        var volume:=b.dot(gb)
+        var residual:=volume-rest_v*clampf(volume/rest_v,.68,1.20)
+        if absf(residual)<.0000001:continue
         var gc:=d.cross(b)
         var gd:=b.cross(c)
         var ga:=-(gb+gc+gd)

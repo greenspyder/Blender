@@ -78,6 +78,8 @@ func update(dt:float)->void:
     for c in volumes:
         var current:=frame(c.bone)
         var inv:=current.affine_inverse()
+        c.previous_frame=c.get("prior_frame",c.transform)
+        c.prior_frame=c.transform
         c.older_inverse=c.previous_inverse
         c.previous_inverse=c.inverse
         c.transform=current
@@ -90,6 +92,7 @@ func update(dt:float)->void:
                 low=low.min(point)
                 high=high.max(point)
             c.box=AABB(low,high-low)
+            c.rest_radius=(high-low).length()*.5+.012
             c.local_center=(high+low)*.5
             var radii:Vector3=(high-low).max(Vector3.ONE*.003)*.5
             var axis:=radii.max_axis_index()
@@ -101,9 +104,8 @@ func update(dt:float)->void:
             c.shaft=shaft
             c.axis=axis
         c.center=current*Vector3(c.local_center)
-        c.previous_frame=c.older_inverse.affine_inverse()
         var past:Vector3=c.previous_frame*Vector3(c.local_center)
-        c.radius=Vector3(c.box.size).length()*.5+.012+past.distance_to(c.center)
+        c.radius=float(c.rest_radius)+past.distance_to(c.center)
     initialized=true
 
 ## Interseção contínua em espaço relativo. Preserva a componente tangente.

@@ -9,6 +9,8 @@ var game
 var quality:=0 if OS.get_name()=="Android" else 1
 var render_clock:=0.
 var physics_us:=0
+var envelope_us:=0
+var worn_us:=0
 var render_us:=0
 var colliders:Array=[]
 var active:=true
@@ -38,6 +40,7 @@ var sources:Dictionary={}
 var garment_nodes:Dictionary={}
 # Só dados de autoria; os nós e estados físicos continuam pertencendo à cena.
 var topology_by_piece:Dictionary={}
+var authored_surfaces:Dictionary={}
 var wardrobe_picker
 var default_outfit:=""
 var layers:Dictionary={}
@@ -106,8 +109,19 @@ func set_outfit(id:String,rebuild:=false)->bool:
         if not node.visible:continue
         var piece:Resource=pieces[slot]
         var original:ArrayMesh=piece.replacements.get(slot,sources[slot])
-        node.mesh=piece.variant(original)
-        for j in node.mesh.get_surface_count():wardrobe_picker.register(node,j)
+        var key:=[piece,slot,original]
+        if not authored_surfaces.has(key):
+            node.mesh=piece.variant(original)
+            var first:int=wardrobe_picker.surfaces.size()
+            for j in node.mesh.get_surface_count():wardrobe_picker.register(node,j)
+            authored_surfaces[key]={"mesh":node.mesh,"surfaces":wardrobe_picker.surfaces.slice(first)}
+        else:
+            var authored:Dictionary=authored_surfaces[key]
+            node.mesh=authored.mesh
+            for surface:Dictionary in authored.surfaces:
+                surface.erase("display_vertices")
+                surface.erase("display_margin")
+                wardrobe_picker.surfaces.append(surface)
     worn=Worn.new()
     worn.build(wardrobe_picker,game.profile,game.core.leg,pieces,quality,topology_by_piece)
     worn.solver.iterations=[2,3,4][quality]
@@ -267,6 +281,8 @@ func step(dt:float)->void:
     var start:=Time.get_ticks_usec()
     envelope.update(dt)
     colliders=collision_shapes()
+    envelope_us=Time.get_ticks_usec()-start
+    worn_us=0
     if accessory_enabled and accessory.solver.sleeping:
         var bounds:=AABB(accessory.solver.position[0],Vector3.ZERO)
         for p in accessory.solver.position:bounds=bounds.expand(p)
@@ -276,7 +292,9 @@ func step(dt:float)->void:
     var count_:=maxi(1,ceili(dt*120.-.00001))
     for i in count_:
         if accessory_enabled:accessory.solver.step(dt/count_,colliders)
+        var worn_start:=Time.get_ticks_usec()
         worn.step(dt/count_,colliders)
+        worn_us+=Time.get_ticks_usec()-worn_start
         for item in dropped.values():item.step(dt/count_,colliders)
     physics_us=Time.get_ticks_usec()-start
 func _process(dt:float)->void:
