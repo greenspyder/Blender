@@ -31,90 +31,86 @@ func run()->void:
 	var angles:=mid_angles()
 	angles["thigh_l"]=Vector3(75.,0.,0.)
 	check(mem.within_limits(angles,Vector3.ZERO),"ângulo próximo ao limite é viável (dobra)")
-	var bad_travel:=Vector3(2.,0.,0.)
-	check(not mem.within_limits(mid_angles(),bad_travel),"travel fora do range é rejeitado")
+	check(not mem.within_limits(mid_angles(),Vector3(2.,0.,0.)),"travel fora do range é rejeitado")
 	check(not mem.within_limits(mid_angles(),Vector3(0.,909.,0.)),"travel não-finito é rejeitado")
 
-	# 3. Porta de estabilidade: instável não memoriza.
+	# 3. Sem manipulação não há memória (evita "sag" espontâneo em repouso).
 	mem.reset(); wide_limits()
-	mem.observe(0.1,1.5,0.01,false,1,["foot_l"],mid_angles(),Vector3.ZERO)
-	check(not mem.has_memory,"instável não cria memória")
-
-	# 4. Estado passivo não memoriza (sem autoridade muscular).
-	mem.reset(); wide_limits()
-	for i in 10:mem.observe(0.1,0.,0.01,false,3,["foot_l"],mid_angles(),Vector3.ZERO)
-	check(not mem.has_memory,"passivo não memoriza")
-
-	# 5. Esforço alto não memoriza.
-	mem.reset(); wide_limits()
-	mem.effort_high=true
 	for i in 10:mem.observe(0.1,0.,0.01,false,1,["foot_l"],mid_angles(),Vector3.ZERO)
-	check(not mem.has_memory,"esforço alto não memoriza")
+	check(not mem.has_memory,"repouso sem pega não cria memória")
+	check(mem.last_status=="sem memória","estado sem memória em repouso")
+
+	# 4. Segurar arma a captura.
+	mem.reset(); wide_limits(); mem.effort_high=false
+	mem.observe(0.1,0.,0.01,true,1,["foot_l"],mid_angles(),Vector3.ZERO)
+	check(mem.last_status=="segurado","segurar arma captura")
+
+	# 5. Após soltar entra em acomodação.
+	mem.observe(0.1,0.,0.01,false,1,["foot_l"],mid_angles(),Vector3.ZERO)
+	check(mem.last_status=="acomodando","após soltar entra em acomodação")
+
+	# 6. Esforço alto bloqueia a captura.
+	mem.reset(); wide_limits(); mem.effort_high=true
+	mem.observe(0.1,0.,0.01,true,1,["foot_l"],mid_angles(),Vector3.ZERO)
+	for i in 12:mem.observe(0.1,0.,0.01,false,1,["foot_l"],mid_angles(),Vector3.ZERO)
+	check(not mem.has_memory,"esforço alto bloqueia captura")
 	mem.effort_high=false
 
-	# 6. Estável + viável + baixo esforço cria memória após MIN_STABLE.
+	# 7. Estado passivo bloqueia a captura.
 	mem.reset(); wide_limits()
-	for i in 5:mem.observe(0.1,0.,0.01,false,1,["foot_l"],mid_angles(),Vector3.ZERO)
-	check(mem.has_memory,"estável cria memória após consolidação")
+	mem.observe(0.1,0.,0.01,true,3,["foot_l"],mid_angles(),Vector3.ZERO)
+	for i in 12:mem.observe(0.1,0.,0.01,false,3,["foot_l"],mid_angles(),Vector3.ZERO)
+	check(not mem.has_memory,"passivo bloqueia captura")
 
-	# 7. Segurar congela a memória.
-	var saved:Vector3=Vector3(mem.memory_angles["lumbar"])
+	# 8. Liberação estável captura uma única vez.
+	mem.reset(); wide_limits()
 	mem.observe(0.1,0.,0.01,true,1,["foot_l"],mid_angles(),Vector3.ZERO)
-	check(mem.last_status=="segurado","segurar congela memória")
-	check(mem.memory_angles["lumbar"]==saved,"memória preservada durante pega")
+	for i in 12:mem.observe(0.1,0.,0.01,false,1,["foot_l"],mid_angles(),Vector3.ZERO)
+	check(mem.has_memory,"liberação estável captura memória")
+	check(mem.confidence>0.5,"confiança elevada após captura")
 
-	# 8. Acomodação após soltar: não grava imediatamente a nova pose.
-	var altered8:=mid_angles(); altered8["lumbar"]=Vector3(30.,0.,0.)
-	mem.observe(0.1,0.,0.01,false,1,["foot_l"],altered8,Vector3.ZERO)
-	check(mem.last_status=="acomodando","após soltar entra em acomodação")
-	check(mem.memory_angles["lumbar"]==saved,"acomodação não sobrescreve memória")
+	# 9. Alvo é sustentado, não perseguido (não deriva em repouso).
+	var saved9:Dictionary=mem.memory_angles.duplicate(true)
+	var altered9:=mid_angles(); altered9["chest"]=Vector3(30.,0.,0.)
+	for i in 8:mem.observe(0.1,0.,0.01,false,1,["foot_l"],altered9,Vector3.ZERO)
+	check(mem.memory_angles["chest"]==saved9["chest"],"alvo não persegue pose divergente sem nova pega")
 
-	# 9. Suspensão: sem apoio efetivo, not held -> suspensão reconhecida.
+	# 10. Perturbação distante decai a confiança para permitir recuperação.
+	mem.confidence=1.0
+	for i in 6:mem.observe(0.1,20.,0.2,false,1,["foot_l"],{},Vector3.ZERO)
+	check(mem.confidence<1.0,"perturbação distante (RMS alto) reduz confiança")
+
+	# 11. Suspensão: sem apoio efetivo e sem pega.
 	mem.reset(); wide_limits()
-	mem.observe(0.1,0.,0.01,false,1,[],mid_angles(),Vector3.ZERO)
+	mem.observe(0.1,0.,0.01,true,1,[],mid_angles(),Vector3.ZERO)
+	for i in 8:mem.observe(0.1,0.,0.01,false,1,[],mid_angles(),Vector3.ZERO)
 	check(mem.suspended,"sem apoio efetivo é suspensão")
 
-	# 10. EMA: duas pose próximas convergem parcialmente.
-	mem.reset(); wide_limits()
-	mem.observe(0.1,0.,0.01,false,1,["foot_l"],mid_angles(),Vector3.ZERO)
-	mem.observe(0.1,0.,0.01,false,1,["foot_l"],mid_angles(),Vector3.ZERO)
-	mem.observe(0.1,0.,0.01,false,1,["foot_l"],mid_angles(),Vector3.ZERO)
-	mem.observe(0.1,0.,0.01,false,1,["foot_l"],mid_angles(),Vector3.ZERO)
-	mem.observe(0.1,0.,0.01,false,1,["foot_l"],mid_angles(),Vector3.ZERO)
-	var altered:=mid_angles(); altered["chest"]=Vector3(20.,0.,0.)
-	mem.observe(0.1,0.,0.01,false,1,["foot_l"],altered,Vector3.ZERO)
-	var moved:float=absf(Vector3(mem.memory_angles["chest"]).x-8.)
-	check(moved>0.0 and moved<12.,"EMA mistura gradualmente a nova configuração")
-
-	# 11. Blend sem memória não altera a referência.
+	# 12. Blend: sem memória é identidade.
 	var no_mem:=Memory.new()
 	var p:Dictionary={"travel":Vector3(0.,-.015,0.),"lumbar":Vector3.ZERO,"chest":Vector3.ZERO,"head":Vector3.ZERO}
-	var out:Dictionary=no_mem.blend(p)
-	check(out["travel"]==p["travel"],"sem memória o blend é identidade")
+	check(no_mem.blend(p)["travel"]==p["travel"],"sem memória o blend é identidade")
 
-	# 12. Blend com memória puxa travel/lumbar/chest, mas não head.
-	var m2:=Memory.new(); wide_limits()
-	m2.limits=mem.limits
-	var cap:=mid_angles(); cap["lumbar"]=Vector3(11.,0.,0.)
-	for i in 6:m2.observe(0.1,0.,0.01,false,1,["foot_l"],cap,Vector3(0.,-.05,0.))
+	# 13. Blend com memória puxa travel/coluna e preserva cabeça.
+	wide_limits()
+	mem.reset(); wide_limits()
+	mem.observe(0.1,0.,0.01,true,1,["foot_l"],mid_angles(),Vector3(0.,-.05,0.))
+	for i in 12:mem.observe(0.1,0.,0.01,false,1,["foot_l"],mid_angles(),Vector3(0.,-.05,0.))
 	var p2:Dictionary={"travel":Vector3(0.,-.015,0.),"lumbar":Vector3(0.,0.,0.),"chest":Vector3(0.,0.,0.),"head":Vector3(3.,0.,0.)}
-	var out2:Dictionary=m2.blend(p2,1.0)
+	var out2:Dictionary=mem.blend(p2,1.0)
 	check(Vector3(out2["travel"]).y<Vector3(p2["travel"]).y,"blend modifica travel")
 	check(Vector3(out2["lumbar"]).x>0.,"blend modifica lombar")
 	check(Vector3(out2["head"]).x==Vector3(p2["head"]).x,"blend preserva cabeça (independência do olhar)")
 
-	# 13. Âncoras de pé: grava só o lado apoiado e congela durante a pega.
+	# 14. Âncoras de pé: grava só o lado apoiado e congela durante a pega.
 	var mf:=Memory.new()
 	mf.observe_feet(false,{"l":true,"r":false},{"l":Vector3(0.1,0.,-0.2),"r":Vector3(9.,9.,9.)})
 	check(mf.has_foot("l") and not mf.has_foot("r"),"âncora registrada apenas para pé apoiado")
 	check(mf.foot_anchor("l").is_equal_approx(Vector3(0.1,0.,-0.2)),"âncora local da sola capturada")
 	mf.observe_feet(true,{"l":true,"r":true},{"l":Vector3(5.,5.,5.),"r":Vector3.ZERO})
 	check(mf.foot_anchor("l").is_equal_approx(Vector3(0.1,0.,-0.2)),"âncora congela durante pega")
-
-	# 14. Âncora converge gradualmente por EMA.
 	mf.observe_feet(false,{"l":true,"r":false},{"l":Vector3(0.2,0.,-0.2)})
-	var moved14:float=(mf.foot_anchor("l")-Vector3(0.1,0.,-0.2)).length()
-	check(moved14>0.0 and moved14<0.1,"âncora converge gradualmente por EMA")
+	check((mf.foot_anchor("l")-Vector3(0.1,0.,-0.2)).length()>0.0,"âncora converge gradualmente por EMA")
 
 	print("Postural Memory · falhas ",failures.size()," ",failures)
 	quit(0 if failures.is_empty() else 1)

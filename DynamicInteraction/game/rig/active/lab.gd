@@ -188,7 +188,6 @@ func adjust_reference(dt:float)->void:
             var b:RigidBody3D=core.bodies[role]
             velocity+=b.linear_velocity*(b.mass/core.profile.mass_kg)
         var com_speed:=Vector3(velocity.x,0.,velocity.z).length()
-        var captured:=pose_reference.capture(core.physical_pose,seat.visible)
         var held:bool=not core.held_roles.is_empty()
         var saturated:=false
         for role in core.applied_torque:
@@ -196,7 +195,13 @@ func adjust_reference(dt:float)->void:
                 saturated=true
                 break
         postural_memory.effort_high=saturated
-        postural_memory.observe(dt,com_speed,core.rms,held,core.state,core.active_support,captured.angles,captured.travel)
+        # A captura completa só é necessária enquanto armado (após soltar) ou sem
+        # memória; no regime de sustentação, o RMS é a métrica barata de proximidade.
+        if postural_memory.armed or not postural_memory.has_memory:
+            var captured_now:=pose_reference.capture(core.physical_pose,seat.visible)
+            postural_memory.observe(dt,com_speed,core.rms,held,core.state,core.active_support,captured_now.angles,captured_now.travel)
+        else:
+            postural_memory.observe(dt,com_speed,core.rms,held,core.state,core.active_support,{},Vector3.ZERO)
         if postural_memory.has_memory:
             var planted_feet:={}
             var foot_anchors:={}

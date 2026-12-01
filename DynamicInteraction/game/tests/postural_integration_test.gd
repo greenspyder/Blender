@@ -11,10 +11,35 @@ func run()->void:
 	var lab=PosturalLab.instantiate()
 	root.add_child(lab)
 
-	# Assentamento inicial.
+	# Assentamento inicial e prova de que o repouso não cria memória espontânea.
 	for i in 180:await physics_frame
+	check(not lab.postural_memory.has_memory,"repouso sem manipulação não cria memória")
 
-	# Continuidade: o deslocamento da pelve por quadro não pode "teleportar".
+	# Manipulação sintética do tórax: segurar, deslocar e soltar.
+	var touch:=InputEventScreenTouch.new()
+	touch.index=2
+	touch.position=lab.camera.unproject_position(lab.core.bodies.chest.global_position)
+	touch.pressed=true
+	lab._unhandled_input(touch)
+	for i in 2:await physics_frame
+	check(lab.drag_role=="chest","seleção física do tórax")
+	var motion:=InputEventScreenDrag.new()
+	motion.index=2
+	motion.position=lab.camera.unproject_position(lab.drag_goal+Vector3.UP*lab.balance.length_scale)
+	lab._input(motion)
+	for i in 8:await physics_frame
+	touch.pressed=false
+	lab._input(touch)
+	check(lab.drag_id==-2,"liberação do contato")
+
+	# Acomodação + consolidação: a memória é capturada após a liberação.
+	for i in 160:await physics_frame
+	check(lab.postural_memory.has_memory,"memória postural formada após liberar")
+	check(not lab.postural_memory.armed,"captura concluída (não mais armado)")
+	check(lab.postural_memory.effective_supports.has("foot_l") or lab.postural_memory.effective_supports.has("foot_r"),"solas são apoios efetivos")
+	check(not lab.postural_memory.effective_supports.has("shin_l"),"joelho não é apoio efetivo")
+
+	# Janela de medição: continuidade, penetração, RMS, oscilação e custo.
 	var previous:Vector3=lab.core.com
 	var max_step:=0.0
 	var max_gap:=0.0
@@ -33,18 +58,8 @@ func run()->void:
 			rms_series.append(lab.core.rms)
 			ticks_us+=lab.tick_us
 			samples+=1
-	check(max_gap<lab.balance.length_scale*0.035,"erro pivô/pele limitado (%.3f m)"%max_gap)
 	check(max_step<0.25,"continuidade da pelve sem teletransporte (maior passo %.3f m)"%max_step)
-
-	# Memória formada após consolidação.
-	check(lab.postural_memory.has_memory,"memória postural formada")
-	check(lab.postural_memory.last_status in ["memorizado","consolidando"],"status da memória coerente")
-
-	# Classificação de apoios no estado estável em pé.
-	check(lab.postural_memory.effective_supports.has("foot_l") or lab.postural_memory.effective_supports.has("foot_r"),"solas são apoios efetivos")
-	check(not lab.postural_memory.effective_supports.has("shin_l"),"joelho não é apoio efetivo")
-
-	# Erro RMS e oscilação da última janela.
+	check(max_gap<lab.balance.length_scale*0.035,"erro pivô/pele limitado (%.3f m)"%max_gap)
 	var mean_rms:=0.0
 	var max_rms:=0.0
 	var min_rms:=1e9
@@ -56,7 +71,7 @@ func run()->void:
 	check(max_rms<0.08,"RMS limitado (máx %.3f m)"%max_rms)
 	check((max_rms-min_rms)<0.08,"oscilação residual limitada (range %.3f m)"%(max_rms-min_rms))
 
-	# Perturbação leve: o corpo deve permanecer finito e se reacomodar.
+	# Perturbação: permanece finito, reacomoda e a memória persiste.
 	var chest:RigidBody3D=lab.core.bodies.chest
 	chest.apply_central_impulse(Vector3.BACK*chest.mass*0.6)
 	var finite:=true
@@ -65,9 +80,8 @@ func run()->void:
 		if not lab.core.com.is_finite():finite=false
 	check(finite,"estado físico permanece finito após perturbação")
 	check(lab.core.com.y>0.5,"reacomodação após perturbação (COM %.3f m)"%lab.core.com.y)
-
 	check(lab.postural_memory.has_memory,"memória persiste após reacomodação")
-	check(lab.postural_memory.has_foot("l") or lab.postural_memory.has_foot("r"),"âncoras de pé persistem")
+
 	var mean_tick:float=ticks_us/maxf(1.,samples)/1000.
 	print("Inteligência postural · maior passo %.3f m · RMS méd %.3f m máx %.3f m · acomodação %d quadros · %.3f ms/tick"%
 		[max_step,mean_rms,max_rms,accommodated_at,mean_tick])

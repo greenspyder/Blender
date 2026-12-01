@@ -28,6 +28,7 @@ var memory_angles:Dictionary = {}
 var memory_travel := Vector3.ZERO
 var foot_anchors:Dictionary = {}  # "l"/"r" -> Vector3 local da sola
 var has_memory := false
+var armed := false
 var confidence := 0.0
 var stable_time := 0.0
 var settle_time := 0.0
@@ -39,6 +40,7 @@ var last_status := "sem memória"
 
 func reset()->void:
 	has_memory = false
+	armed = false
 	memory_angles.clear()
 	memory_travel = Vector3.ZERO
 	confidence = 0.0
@@ -65,40 +67,52 @@ func observe(dt:float, com_speed:float, rms:float, held:bool, state:int, active_
 	classify_supports(active_support)
 	suspended = false
 	if held:
+		armed = true
 		settle_time = SETTLE_AFTER_RELEASE
 		stable_time = 0.0
 		confidence = maxf(0.0, confidence - dt * 0.6)
 		last_status = "segurado"
 		return
-	if settle_time > 0.0:
-		settle_time = maxf(0.0, settle_time - dt)
-		last_status = "acomodando"
-		return
-	if effective_supports.is_empty():
-		suspended = true
-	var stable:bool = com_speed < MAX_COM_SPEED and rms < MAX_RMS
-	var viable:bool = within_limits(captured_angles, captured_travel)
-	var low_effort:bool = (not effort_high) and state in [0, 1, 2]
-	if not (stable and viable and low_effort):
-		stable_time = 0.0
-		confidence = maxf(0.0, confidence - dt * 1.2)
-		last_status = "instável" if not stable else ("inviável" if not viable else "esforço alto")
-		return
-	stable_time += dt
-	if stable_time < MIN_STABLE:
-		last_status = "consolidando"
-		return
-	if not has_memory:
+	if armed:
+		if settle_time > 0.0:
+			settle_time = maxf(0.0, settle_time - dt)
+			last_status = "acomodando"
+			return
+		if effective_supports.is_empty():
+			suspended = true
+		var stable:bool = com_speed < MAX_COM_SPEED and rms < MAX_RMS
+		var viable:bool = within_limits(captured_angles, captured_travel)
+		var low_effort:bool = (not effort_high) and state in [0, 1, 2]
+		if not (stable and viable and low_effort):
+			stable_time = 0.0
+			last_status = "instável" if not stable else ("inviável" if not viable else "esforço alto")
+			return
+		stable_time += dt
+		if stable_time < MIN_STABLE:
+			last_status = "consolidando"
+			return
+		# Captura única após a liberação: o alvo é congelado, não persegue o corpo.
 		memory_angles = captured_angles.duplicate(true)
 		memory_travel = captured_travel
 		has_memory = true
+		armed = false
+		stable_time = 0.0
+		confidence = minf(1.0, confidence + 0.8)
+		last_status = "memorizado"
+		return
+	# Fora de manipulação e sem nova captura: sustenta o alvo memorizado. O RMS é
+	# a medida barata de proximidade; perturbações distantes reduzem a confiança.
+	if has_memory:
+		if effective_supports.is_empty():
+			suspended = true
+		if rms < MAX_RMS * 0.6:
+			confidence = minf(1.0, confidence + dt * 0.5)
+			last_status = "sustentado"
+		else:
+			confidence = maxf(0.0, confidence - dt * 0.8)
+			last_status = "longe do alvo"
 	else:
-		for role in ROLES:
-			if memory_angles.has(role):
-				memory_angles[role] = Vector3(memory_angles[role]).lerp(captured_angles[role], COMMIT_ALPHA)
-		memory_travel = memory_travel.lerp(captured_travel, COMMIT_ALPHA)
-	confidence = minf(1.0, confidence + dt * 0.8)
-	last_status = "memorizado"
+		last_status = "sem memória"
 
 func within_limits(angles:Dictionary, travel:Vector3)->bool:
 	# Os limites articulares já são impostos pelo clamp de captura e pelas juntas
