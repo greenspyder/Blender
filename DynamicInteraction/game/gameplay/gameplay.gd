@@ -42,6 +42,7 @@ func _ready()->void:
     character_manager.capabilities=profile.capabilities()
     framing.height=profile.camera_height
     framing.target.y=framing.height
+    postural_intelligence=true
     super()
     if not ready_to_pose:return
     get_window().title="ROSE · Player Experience"
