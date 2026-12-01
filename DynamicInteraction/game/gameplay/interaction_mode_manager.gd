@@ -9,7 +9,7 @@ func configure(model:Node,core)->void:
 func sync_garments(visible_pieces:Dictionary)->void:
     materials.clear()
     for surface in picker.surfaces:
-        if visible_pieces.has(str(surface.node.name)):
+        if surface.node.visible and visible_pieces.has(str(surface.node.name)):
             materials[surface.node]=surface.node.get_active_material(surface.surface_index)
 func begin(camera:Camera3D,pixel:Vector2)->bool:
     var query:=picker.prepare_query()

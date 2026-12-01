@@ -6,8 +6,12 @@ on:
 permissions:
   contents: read
 jobs:
-  full-contact-experiment:
-    timeout-minutes: 9
+  textile-prototypes:
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [rebuild, active, coarser]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,13 +23,26 @@ jobs:
           unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP"
           ln -s "$RUNNER_TEMP/Godot_v4.7.2-stable_linux.x86_64" "$RUNNER_TEMP/godot"
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
-      - name: Geometry and physical controls
+      - name: Profile the same gesture with a fixed body revision
         working-directory: DynamicInteraction/game
         shell: bash
+        env:
+          VARIANT: ${{ matrix.variant }}
         run: |
-          godot --headless --import 2>&1 | tee "$RUNNER_TEMP/import.log"
+          case "$VARIANT" in
+            rebuild) git fetch --depth 1 origin a5a01916ae1b2480273da51a00a07bfa86ee513c
+              for script in xpbd.gd worn_layer.gd controller.gd; do
+                git show "FETCH_HEAD:DynamicInteraction/game/cloth/$script" > "cloth/$script"
+              done
+              git show FETCH_HEAD:DynamicInteraction/game/gameplay/interaction_mode_manager.gd > gameplay/interaction_mode_manager.gd ;;
+            coarser) sed -i 's/(6.5 if worn.economical else 8.)/(5.3 if worn.economical else 8.)/' cloth/loose_garment.gd ;;
+          esac
+          godot --headless --import > "$RUNNER_TEMP/import.log" 2>&1 || { cat "$RUNNER_TEMP/import.log"; exit 1; }
           if grep -E 'SCRIPT ERROR|^ERROR:' "$RUNNER_TEMP/import.log"; then exit 1; fi
-          for test in full_body_contact_test horizontal_leg_release_test; do
-            XDG_DATA_HOME="$RUNNER_TEMP/user-$test" godot --headless --fixed-fps 60 -s "res://tests/$test.gd" 2>&1 | tee "$RUNNER_TEMP/$test.log"
-            if grep -E 'SCRIPT ERROR|^ERROR:' "$RUNNER_TEMP/$test.log"; then exit 1; fi
+          result=0
+          for profile in rose buburosto; do
+            XDG_DATA_HOME="$RUNNER_TEMP/profile-$profile" godot --headless --fixed-fps 60 -s res://tools/mobile_physics_profile.gd -- "$profile" 2>&1 | tee "$RUNNER_TEMP/profile-$profile.log" || result=1
+            XDG_DATA_HOME="$RUNNER_TEMP/skin-$profile" godot --headless --fixed-fps 60 -s res://tests/cloth_skin_sweep_test.gd -- "$profile" 2>&1 | tee "$RUNNER_TEMP/skin-$profile.log" || result=1
           done
+          if grep -E 'SCRIPT ERROR|^ERROR:' "$RUNNER_TEMP/"*.log; then exit 1; fi
+          exit "$result"

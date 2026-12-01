@@ -205,9 +205,29 @@ func set_material(material:Resource)->void:
         solver.particle_materials.append(fabrics[piece])
     solver.set_material(material)
 
+## Retira apenas os proxies da peça transferida. Os demais preservam offset e velocidade.
+func retire_piece(id:String,length_:float)->void:
+    var active:=PackedInt32Array()
+    for i in solver.particle_ids:
+        if particle_pieces[i].id!=id:active.append(i)
+    solver.select_particles(active)
+    records=records.filter(func(record):return record.piece.id!=id)
+    regions.assign(regions.filter(func(region):return particle_pieces[region.particle].id!=id))
+    seams=seams.filter(func(seam):return seam.vertices[0][0].piece.id!=id)
+    for node in part_meshes.keys():
+        if not node.visible:
+            part_meshes.erase(node)
+            piece_map.erase(str(node.name))
+    radius=length_*.028
+    for record in records:radius=maxf(radius,length_*record.piece.travel)
+    solver.tether_radius=radius
+    quiet_steps=0
+    last_rendered.clear()
+
 func capture_motion()->Dictionary:
     var result:Dictionary={}
-    for i in grid_count:
+    for i in solver.particle_ids:
+        if i>=grid_count:continue
         var key:String=particle_pieces[i].id
         if not result.has(key):result[key]=[]
         result[key].append([bind_points[i],local_offsets[i],solver.velocity[i]])
@@ -355,7 +375,7 @@ func release_grip(commit:=true)->void:
 func update_targets()->void:
     var skin_frames:Dictionary={}
     for record in records:picker.update_surface(record.surface,skin_frames)
-    for i in representatives.size():
+    for i in solver.particle_ids:
         var s:Dictionary=representatives[i][0];var id:int=representatives[i][1]
         base_targets[i]=picker.vertex(s,id,false)
         solver.targets[i]=base_targets[i]
@@ -375,7 +395,7 @@ func update_targets()->void:
 
 func still_at_rest(colliders:Array)->bool:
     if settled_targets.size()!=solver.targets.size() or settled_frames.size()!=colliders.size():return false
-    for i in solver.targets.size():
+    for i in solver.particle_ids:
         if settled_targets[i].distance_squared_to(solver.targets[i])>.00000009:return false
     for i in colliders.size():
         var frame:Transform3D=colliders[i].transform
@@ -385,18 +405,18 @@ func still_at_rest(colliders:Array)->bool:
     return true
 
 func step(h:float,colliders:Array)->void:
-    if representatives.is_empty():return
+    if solver.particle_ids.is_empty():return
     update_targets()
     if economical and quiet_steps>=20 and solver.hold.is_empty() and still_at_rest(colliders):
         skipped_steps+=1
         return
     # Elastic fitted support acts only on worn particles. Keep independent cloth unchanged.
-    for i in solver.position.size():
+    for i in solver.particle_ids:
         solver.velocity[i]+=(solver.targets[i]-solver.position[i])*springs[i]*h
     solver.step(h,colliders)
     max_offset=0.
     var motion:=0.
-    for i in solver.position.size():
+    for i in solver.particle_ids:
         var delta:=solver.position[i]-solver.targets[i]
         var n:=normals[i]
         var cap:=solver.radii[i]
@@ -418,11 +438,12 @@ func step(h:float,colliders:Array)->void:
         var displacement:=rest_to_world[i]*(local_offsets[i]-region.bias)
         region.offset=frames[i]*region.limited(displacement,normals[i])
 func update_offsets()->void:
-    for i in representatives.size():local_offsets[i]=frames[i]*(solver.position[i]-base_targets[i])
+    for i in solver.particle_ids:local_offsets[i]=frames[i]*(solver.position[i]-base_targets[i])
 func needs_upload()->bool:
     if last_rendered.size()!=local_offsets.size():return not local_offsets.is_empty()
     var tolerance:=radius*.008
-    for i in grid_count:
+    for i in solver.particle_ids:
+        if i>=grid_count:continue
         if local_offsets[i].distance_squared_to(last_rendered[i])>tolerance*tolerance:return true
     for i in regions.size():
         if regions[i].offset.distance_squared_to(last_fit[i])>tolerance*tolerance:return true

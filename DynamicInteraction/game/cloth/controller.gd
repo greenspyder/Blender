@@ -362,11 +362,12 @@ func drag(pixel:Vector2)->void:
             var item:=preload("res://cloth/loose_garment.gd").new()
             add_child(item)
             item.build(worn,held_piece,garment_contact)
-            var pointer:int=game.gesture_id
             selected_worn=false
             worn.release_grip()
-            set_layer_enabled(held_piece,false)
-            game.gesture_id=pointer
+            layer_enabled[held_piece]=false
+            for slot in layers[held_piece].meshes:garment_nodes[slot].hide()
+            worn.retire_piece(held_piece,game.core.leg)
+            game.interaction_mode.sync_garments(worn.piece_map)
             dropped[held_piece]=item
             loose_hold=item
             fresh_release=true

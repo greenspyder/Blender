@@ -13,6 +13,8 @@ var areas:=PackedFloat32Array()
 var inverse_mass:=PackedFloat32Array()
 var triangles:=PackedInt32Array()
 var edges:Array=[]
+var particle_ids:=PackedInt32Array()
+var edge_ids:=PackedInt32Array()
 var edge_keys:Dictionary={}
 var pins:Dictionary={}
 var targets:=PackedVector3Array()
@@ -77,7 +79,10 @@ func build(points:PackedVector3Array,faces:PackedInt32Array)->void:
             if opposites.has(key):join(opposites[key],pair[2],true)
             else:opposites[key]=pair[2]
     nearby.clear()
-    for i in points.size():nearby.append([])
+    particle_ids.resize(points.size())
+    for i in points.size():
+        particle_ids[i]=i
+        nearby.append([])
     lengths.resize(edges.size())
     set_material(material)
 func join(a:int,b:int,bend_:bool)->void:
@@ -85,7 +90,21 @@ func join(a:int,b:int,bend_:bool)->void:
     var key:=Vector3i(mini(a,b),maxi(a,b),int(bend_))
     if edge_keys.has(key):return
     edge_keys[key]=true
+    edge_ids.append(edges.size())
     edges.append([a,b,rest[a].distance_to(rest[b]),bend_,0.])
+## A seleção é usada pelas roupas vestidas. As peças soltas mantêm todos os nós.
+func select_particles(ids:PackedInt32Array)->void:
+    particle_ids=ids
+    var included:=PackedByteArray()
+    included.resize(position.size())
+    for id in ids:included[id]=1
+    edge_ids.clear()
+    for j in edges.size():
+        var edge:Array=edges[j]
+        if included[edge[0]] and included[edge[1]]:edge_ids.append(j)
+    candidates_by_role.clear()
+    wake()
+
 func set_material(profile:Resource)->void:
     if not profile.valid():return
     material=profile
@@ -134,12 +153,12 @@ func step(h:float,colliders:Array=[])->void:
         diagnose("alvo da pega inválido")
         release()
     if sleeping and targets.is_empty() and hold.is_empty():return
-    if position.is_empty():return
+    if particle_ids.is_empty():return
     var start_contacts:=Time.get_ticks_usec()
     contact_bounds.clear()
     var skin_margin:=material.thickness+minf(.024,sample_margin*.10)
     var bounds:=AABB()
-    for i in position.size():
+    for i in particle_ids:
         if not position[i].is_finite() or not velocity[i].is_finite() or velocity[i].length_squared()>1225.:
             diagnose("partícula inválida "+str(i))
             position[i]=previous[i] if previous.size()==position.size() and previous[i].is_finite() else rest[i]
@@ -148,7 +167,7 @@ func step(h:float,colliders:Array=[])->void:
             diagnose("referência inválida "+str(i))
             targets[i]=position[i]
         nearby[i].clear()
-        bounds=AABB(position[i],Vector3.ZERO) if i==0 else bounds.expand(position[i])
+        bounds=AABB(position[i],Vector3.ZERO) if i==particle_ids[0] else bounds.expand(position[i])
         if not targets.is_empty():bounds=bounds.expand(targets[i])
     var padding:=.12+peak_speed*h+tether_radius+sample_margin
     bounds=bounds.grow(padding)
@@ -157,7 +176,7 @@ func step(h:float,colliders:Array=[])->void:
         if collider.kind=="plane":
             var normal:Vector3=collider.normal
             if (bounds.get_center()-center).dot(normal)>bounds.size.dot(normal.abs())*.5:continue
-            for i in position.size():
+            for i in particle_ids:
                 if (position[i]-center).dot(normal)<padding or (not targets.is_empty() and (targets[i]-center).dot(normal)<padding):nearby[i].append(collider)
             continue
         var radius:float=collider.radius
@@ -169,7 +188,7 @@ func step(h:float,colliders:Array=[])->void:
             contact_bounds[role]=proxy_frame*AABB(collider.box).grow(skin_margin+.00005)
         if not candidates_by_role.has(role):
             var indices:=PackedInt32Array()
-            for i in position.size():
+            for i in particle_ids:
                 if collider_roles.is_empty() or collider_roles[i].is_empty() or role in collider_roles[i]:indices.append(i)
             candidates_by_role[role]=indices
         for i in candidates_by_role[role]:
@@ -181,15 +200,15 @@ func step(h:float,colliders:Array=[])->void:
         cached_step=h
         damping_factor.resize(position.size())
         edge_alpha.resize(edges.size())
-        for i in position.size():damping_factor[i]=exp(-particle_damping[i]*h)
-        for j in edges.size():edge_alpha[j]=edge_compliance[j]/(h*h)
-    for i in position.size():
+        for i in particle_ids:damping_factor[i]=exp(-particle_damping[i]*h)
+        for j in edge_ids:edge_alpha[j]=edge_compliance[j]/(h*h)
+    for i in particle_ids:
         if pins.has(i):position[i]=pins[i];velocity[i]=Vector3.ZERO;continue
         velocity[i]=velocity[i]*(damp if particle_materials.is_empty() else damping_factor[i])+Vector3.DOWN*9.81*h
         position[i]+=velocity[i]*h
     var stretch_alpha:float=material.stretch/(h*h)
     var bend_alpha:float=material.bend/(h*h)
-    for j in edges.size():
+    for j in edge_ids:
         var e:Array=edges[j]
         e[4]=0.
         if targets.is_empty():lengths[j]=e[2]
@@ -205,7 +224,7 @@ func step(h:float,colliders:Array=[])->void:
         contact_weights.fill(0.)
     for pass_ in iterations:
         if not hold.is_empty():solve_hold(h)
-        for j in edges.size():
+        for j in edge_ids:
             var e:Array=edges[j]
             var a:int=e[0];var b:int=e[1]
             var delta:=position[b]-position[a];var length_:=delta.length()
@@ -238,7 +257,7 @@ func step(h:float,colliders:Array=[])->void:
                     restrain_shape()
                     solve_stitches()
         if not targets.is_empty():
-            for i in position.size():
+            for i in particle_ids:
                 # Coupling to fitted clothing; no modification of rigid-body bones.
                 var offset:=position[i]-targets[i]
                 position[i]=targets[i]+offset.limit_length(radii[i] if not radii.is_empty() else tether_radius)
@@ -255,7 +274,7 @@ func step(h:float,colliders:Array=[])->void:
                 for collider in colliders:
                     if collider.kind=="plane":solve_surface_plane(collider)
         else:
-            for i in position.size():
+            for i in particle_ids:
                 if pins.has(i):continue
                 for collider in nearby[i]:
                     var p:Vector3
@@ -276,7 +295,7 @@ func step(h:float,colliders:Array=[])->void:
                 var speed:=contact_velocities[i]/contact_weights[i]
                 surface_speed=maxf(surface_speed,speed.length())
     peak_speed=0.
-    for i in position.size():
+    for i in particle_ids:
         var v:Vector3=(position[i]-previous[i])/h
         if not sample_ids.is_empty():
             var n:=contact_normals[i].normalized()
