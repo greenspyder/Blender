@@ -190,16 +190,15 @@ func floor_leg_reference(dt: float, core, reference) -> void:
 			if not supported:continue
 			floor_grips.erase(side)
 			floor_legs.erase(side)
-			if supported:
-				if captured.is_empty():
-					captured = reference.capture(core.physical_pose, false).angles
-				var angles: Dictionary = {}
-				for role in roles:
-					var value: Vector3 = captured[role]
-					if value.is_finite():
-						angles[role] = value
-				if angles.size() == roles.size():
-					floor_legs[side] = angles
+			if captured.is_empty():
+				captured = reference.capture(core.physical_pose, false).angles
+			var angles: Dictionary = {}
+			for role in roles:
+				var value: Vector3 = captured[role]
+				if value.is_finite():
+					angles[role] = value
+			if angles.size() == roles.size():
+				floor_legs[side] = angles
 		if not floor_legs.has(side):
 			continue
 		var target_weight := 1. if supported else 0.

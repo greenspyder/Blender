@@ -149,6 +149,43 @@ func exercise(profile: Resource) -> void:
         if absf(inverse.determinant()) > .000001:body.apply_torque_impulse(inverse.inverse() * omega)
     await sample_window("queda",240)
     g.free()
+    await exercise_platform(profile)
+
+func exercise_platform(profile: Resource) -> void:
+    g = load("res://gameplay/main.tscn").instantiate()
+    g.profile = profile
+    g.character_catalog = g.character_catalog.duplicate(true)
+    g.character_catalog.characters.assign([profile])
+    root.add_child(g)
+    current_scene = g
+    var ground: Node3D = g.get_node("Ground")
+    ground.global_position.y -= .22
+    var platform := StaticBody3D.new()
+    platform.collision_layer = profile.ground_mask
+    var box := BoxShape3D.new()
+    box.size = Vector3(3., .14, 3.)
+    var platform_shape := CollisionShape3D.new()
+    platform_shape.shape = box
+    platform.add_child(platform_shape)
+    g.add_child(platform)
+    platform.global_position = Vector3(0., -.07, 0.)
+    normal = Vector3.UP
+    plane_height = platform.global_position.y + box.size.y * .5
+    surface_nodes.clear()
+    var included: Array = [profile.mesh_roles.skin,profile.mesh_roles.get("face","")]
+    for piece in profile.collision_skin_parts:included.append(piece)
+    for surface: Dictionary in g.interaction_mode.picker.surfaces:
+        if surface.node.visible and String(surface.node.name) in included:surface_nodes.append(surface)
+    g.cloth.set_quality(0)
+    await settle(180)
+    g.select_base(8)
+    await settle(244)
+    await sample_window("plataforma",120)
+    var supported := false
+    for role in g.core.active_support:
+        if g.core.bodies[role].support_body == platform:supported = true
+    check(supported,model_name + " suporte real na plataforma elevada")
+    g.free()
 
 func run() -> void:
     root.size = Vector2i(480,800)

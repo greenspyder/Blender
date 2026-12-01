@@ -37,7 +37,7 @@ func build(game,source_picker)->void:
             for role in weights:
                 if weights[role]<.12:continue
                 if not clouds.has(role):clouds[role]=[]
-                clouds[role].append([point,surf,i])
+                clouds[role].append([point,surf,i,weights[role]])
     for role in clouds:
         var bone:int=rig.ids[role]
         var inverse:=frame(bone).affine_inverse()
@@ -48,20 +48,36 @@ func build(game,source_picker)->void:
         for sample in samples:bounds=bounds.expand(inverse*Vector3(sample[0]))
         var longest:=bounds.size.max_axis_index()
         var groups:=[{}, {}, {}]
+        var owned:=[{}, {}, {}]
         for sample in samples:
             var point:Vector3=inverse*Vector3(sample[0])
             var band:=clampi(int(3.*(point[longest]-bounds.position[longest])/maxf(.001,bounds.size[longest])),0,2)
+            var weighting:float=sample[3]
             var extremes:Dictionary=groups[band]
+            var rigid:Dictionary=owned[band]
             for j in AXES.size():
                 var coord:float=point.dot(AXES[j])
                 if not extremes.has(2*j) or coord<extremes[2*j][0]:extremes[2*j]=[coord,sample]
                 if not extremes.has(2*j+1) or coord>extremes[2*j+1][0]:extremes[2*j+1]=[coord,sample]
+                # Os volumes rígidos seguem a pele dominada pelo segmento.
+                # Pontos de transição continuam na envoltória têxtil.
+                if weighting >= .57:
+                    if not rigid.has(2*j) or coord<rigid[2*j][0]:rigid[2*j]=[coord,sample]
+                    if not rigid.has(2*j+1) or coord>rigid[2*j+1][0]:rigid[2*j+1]=[coord,sample]
+        var rigid_points:=PackedVector3Array()
+        var seen:Dictionary={}
+        for band:Dictionary in owned:
+            for entry in band.values():
+                var point:Vector3=entry[1][0]
+                if not seen.has(point):
+                    seen[point]=true
+                    rigid_points.append(point)
         var unique:Dictionary={}
         for group:Dictionary in groups:
             for entry in group.values():
                 var sample:Array=entry[1]
                 unique[Vector3i(sample[1].node.get_instance_id(),sample[1].surface_index,sample[2])]=sample
-        var c:={"role":role,"kind":"skin","bone":bone,"witnesses":unique.values(),"transform":frame(bone),"inverse":inverse,"previous_inverse":inverse,"older_inverse":inverse}
+        var c:={"role":role,"kind":"skin","bone":bone,"witnesses":unique.values(),"rigid_points":rigid_points,"transform":frame(bone),"inverse":inverse,"previous_inverse":inverse,"older_inverse":inverse}
         volumes.append(c)
     update(0.)
 

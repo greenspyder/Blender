@@ -194,6 +194,9 @@ func drive(dt:float,stance:Dictionary,support_fraction:float=1.,reference_streng
     var swing_mass:float=b.mass+bodies["shin_"+side].mass+0.5*bodies["thigh_"+side].mass
     f=(delta*k-b.linear_velocity*d+Vector3.UP*gravity*minf(gain[role],1.))*swing_mass
    f=f.limit_length(settings.max_force[g]*authority)
+  if floor_pose and b.grounded:
+   var normal:=b.support_normal
+   f-=normal*minf(0.,f.dot(normal))
   forces[role]=f
   reaction+=f
   var target_basis:=target.basis.orthonormalized()
@@ -330,8 +333,8 @@ func fit_skin_contact(volumes: Array) -> void:
   var collider: CollisionShape3D = bodies[role].get_child(0)
   var to_shape := collider.global_transform.affine_inverse()
   var points := PackedVector3Array()
-  for witness: Array in volume.witnesses:
-   points.append(to_shape * Vector3(witness[0]))
+  for point: Vector3 in volume.rigid_points:
+   points.append(to_shape * point)
   if points.size()<8:continue
   var fitted := ConvexPolygonShape3D.new()
   fitted.points = points
