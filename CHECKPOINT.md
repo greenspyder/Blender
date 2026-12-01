@@ -20,8 +20,8 @@ A cena principal ganhou alternância de perspectiva, recentralização existente
 
 Godot 4.7.2 headless, Linux:
 
-- `tests/immersive_contracts_test.gd` — 0 falhas. Inclui carga dos scripts novos e de `gameplay.gd`.
-- `tests/player_interface_test.gd` — `Interface do jogador · []`.
+- `tests/immersive_contracts_test.gd` — 0 falhas, incluindo classificação de câmera, pinça, toque e arraste. Repetido após a articulação das mãos.
+- `tests/player_interface_test.gd` — `Interface do jogador · []`, inclusive em 360×640, 486×864, 900×450 e 1280×800.
 - `tests/unsupported_leg_release_test.gd` — `Pernas suspensas · []`.
 - `tests/horizontal_leg_release_test.gd` — `Horizontal · []`.
 
@@ -30,7 +30,8 @@ Não executados nesta sessão: a bateria completa de 65 testes, comparação de 
 ## Limitações
 
 - A recusa comportamental desta etapa cobre apenas pega de cabeça sem apoio ou em recuperação. Não é personalidade nem planejamento.
-- As mãos são volumes simples, não um rig de dedos.
+- As mãos têm palma, quatro dedos de duas falanges e polegar. O fechamento segue o deslocamento do contato. A palma fica 4,5 cm à frente da superfície e fora do plano próximo da câmera. Não há colisor.
+- A publicação no GitHub desta sessão recebeu HTTP 403: a integração não tem permissão de escrita. O commit local foi preservado. Sem force push.
 - A primeira pessoa ainda não foi exercitada pelos ensaios de toque emulado, que seguem na orbital no Linux.
 - Dívida de tecido da 1.3.5.2.1 permanece registrada e não foi reaberta.
 

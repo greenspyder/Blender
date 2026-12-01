@@ -37,7 +37,11 @@ func _initialize()->void:
 	var phone:Dictionary=platform.recommend("Android")
 	var desk:Dictionary=platform.recommend("Linux")
 	expect(failures,phone.graphics==0 and phone.physics==0 and desk.graphics==1,"perfis sem bifurcação")
-	for path in ["res://gameplay/gameplay.gd","res://gameplay/procedural_hands.gd","res://gameplay/gameplay_ui_controller.gd","res://gameplay/ui/player_options.gd","res://gameplay/camera_rig.gd"]:
+	var kinds=load("res://gameplay/gesture_kind.gd").new()
+	expect(failures,kinds.classify(false,1,4.)==kinds.CAMERA,"gesto de câmera")
+	expect(failures,kinds.classify(false,2,20.)==kinds.PINCH,"gesto de pinça")
+	expect(failures,kinds.classify(true,1,4.)==kinds.PRESS and kinds.classify(true,1,30.)==kinds.DRAG,"toque curto e arraste")
+	for path in ["res://gameplay/gameplay.gd","res://gameplay/procedural_hands.gd","res://gameplay/gesture_kind.gd","res://gameplay/gameplay_ui_controller.gd","res://gameplay/ui/player_options.gd","res://gameplay/camera_rig.gd"]:
 		var script=load(path)
 		expect(failures,script!=null,"script "+path)
 	print("Contratos imersivos · ",failures.size())

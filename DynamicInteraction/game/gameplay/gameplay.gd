@@ -9,6 +9,7 @@ const InputContract=preload("res://gameplay/input_contract.gd")
 const Intent=preload("res://gameplay/behavioral_intent.gd")
 const PlatformProfile=preload("res://gameplay/platform_profile.gd")
 const Hands=preload("res://gameplay/procedural_hands.gd")
+const Gesture=preload("res://gameplay/gesture_kind.gd")
 const Interaction=preload("res://gameplay/interaction_mode_manager.gd")
 const UI=preload("res://gameplay/gameplay_ui_controller.gd")
 const Cloth=preload("res://cloth/controller.gd")
@@ -24,11 +25,13 @@ var hip_contact:=preload("res://gameplay/hip_contact.gd").new()
 var pointer:=InputContract.new()
 var camera_rig:=CameraRig.new()
 var intent:=Intent.new()
+var gestures:=Gesture.new()
 var hands:Node3D
 var haptics_enabled:=false
 var layout_known:=false
 var layout_portrait:=false
 var contact_pixels:Dictionary={}
+var contact_travel:Dictionary={}
 var gesture_id:=-2
 var gesture_previous:=Vector2.ZERO
 var camera_gestures:Dictionary={}
@@ -654,6 +657,7 @@ func cancel_gestures()->void:
     camera_gestures.clear()
     hip_contact.held.clear()
     contact_pixels.clear()
+    contact_travel.clear()
     if hands!=null:hands.clear()
 
 func _unhandled_input(event:InputEvent)->void:
@@ -816,6 +820,7 @@ func _input(event:InputEvent)->void:
                     zoom_view(maxf(10.,previous.distance_to(anchor))/maxf(10.,pixel.distance_to(anchor)))
             camera_gestures[id]=pixel
     else:return
+    note_travel(id,pixel)
     contact_pixels[id]=pixel
     get_viewport().set_input_as_handled()
 
@@ -832,13 +837,42 @@ func intent_snapshot(role:String)->Dictionary:
 func hand_contacts()->Array:
     var found:Array=[]
     if drag_id!=-2 and core.bodies.has(drag_role):
-        found.append({"id":drag_id,"pixel":pointer_pixel(drag_id),"point":core.bodies[drag_role].to_global(drag_local),"on_surface":true})
+        var point:Vector3=core.bodies[drag_role].to_global(drag_local)
+        found.append(hand_item(drag_id,point))
     if not second_grip.is_empty() and core.bodies.has(second_grip.role):
-        found.append({"id":second_grip.id,"pixel":pointer_pixel(second_grip.id),"point":second_grip.goal,"on_surface":true})
+        found.append(hand_item(second_grip.id,second_grip.goal))
     for id in hip_contact.held:
         var contact:Dictionary=hip_contact.held[id]
-        found.append({"id":id,"pixel":contact.pixel,"point":framing.target,"on_surface":not camera_rig.first()})
+        found.append(hand_item(id,surface_from_pixel(contact.pixel,framing.target)))
     return found
+
+func hand_item(id:int,point:Vector3)->Dictionary:
+    var curl:=clampf(float(contact_travel.get(id,0.))/80.,0.22,1.)
+    var normal:=Vector3.UP
+    if camera!=null:
+        normal=camera.global_position-point
+        if normal.length_squared()<0.0001:normal=-camera.global_basis.z
+    return {"id":id,"pixel":pointer_pixel(id),"point":point,"on_surface":true,"curl":curl,"normal":normal}
+
+func surface_from_pixel(pixel:Vector2,fallback:Vector3)->Vector3:
+    if camera==null:return fallback
+    var origin:=camera.project_ray_origin(pixel)
+    var direction:=camera.project_ray_normal(pixel)
+    return origin+direction*maxf(0.2,origin.distance_to(fallback))
+
+func note_travel(id:int,pixel:Vector2)->void:
+    if contact_pixels.has(id):contact_travel[id]=float(contact_travel.get(id,0.))+contact_pixels[id].distance_to(pixel)
+    elif not contact_travel.has(id):contact_travel[id]=0.
+
+func active_gesture()->String:
+    var on_body:bool=drag_id!=-2 or not second_grip.is_empty() or not hip_contact.held.is_empty() or gesture_id!=-2
+    var count:=camera_gestures.size()
+    if drag_id!=-2:count+=1
+    if not second_grip.is_empty():count+=1
+    count+=hip_contact.held.size()
+    var travel:=0.
+    for value in contact_travel.values():travel=maxf(travel,float(value))
+    return gestures.classify(on_body and camera_gestures.is_empty(),count,travel)
 
 func pointer_pixel(id:int)->Vector2:
     if contact_pixels.has(id):return contact_pixels[id]

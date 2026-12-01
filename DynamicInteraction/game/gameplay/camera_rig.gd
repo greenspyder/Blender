@@ -52,15 +52,16 @@ func separate(eye:Vector3,center:Vector3,clearance:float)->Vector3:
 
 func place_hand(camera:Camera3D,pixel:Vector2,surface:Vector3,use_surface:bool)->Vector3:
 	if camera==null:return surface
-	if first() or not use_surface:
-		var origin:=camera.project_ray_origin(pixel)
-		var direction:=camera.project_ray_normal(pixel)
-		var depth:=0.38 if first() else 0.55
-		var point:=origin+direction*depth
-		return push_from_camera(camera,point,camera.near+0.14)
-	var toward:=(camera.global_position-surface)
-	if toward.length_squared()<0.0001:toward=-camera.global_basis.z
-	return push_from_camera(camera,surface+toward.normalized()*0.07,camera.near+0.1)
+	var origin:=camera.project_ray_origin(pixel)
+	var direction:=camera.project_ray_normal(pixel)
+	var point:Vector3
+	if use_surface:
+		var toward:=origin-surface
+		if toward.length_squared()<0.0001:toward=-direction
+		point=surface+toward.normalized()*0.045
+	else:
+		point=origin+direction*(0.42 if first() else 0.7)
+	return push_from_camera(camera,point,camera.near+0.12)
 
 func push_from_camera(camera:Camera3D,point:Vector3,minimum:float)->Vector3:
 	var offset:=point-camera.global_position
