@@ -6,6 +6,7 @@ const PATHS={
     "Vestuário":"M8 4l-6 4 3 5 3-2v9h8v-9l3 2 3-5-6-4c-1 4-7 4-8 0",
     "Ajustes":"M3 6h5m5 0h8M3 17h10m5 0h3 M12 6a2 2 0 1 1-4 0a2 2 0 1 1 4 0 M17 17a2 2 0 1 1-4 0a2 2 0 1 1 4 0",
     "center":"M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5 M15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0",
+    "camera":"M4 8h3l2-2h6l2 2h3v10H4z M12 16a3 3 0 1 1 0-6a3 3 0 1 1 0 6",
     "close":"M6 6l12 12M18 6L6 18", "more":"M7 10l5 5 5-5","on":"M4 12l5 5 11-12",
     "Em pé":"M12 3v2m0 3v6m-5-3 5-3 5 3m-5 3-3 7m3-7 3 7",
     "Sentada":"M10 3v2m0 3v5h7v7M5 10v7h8",

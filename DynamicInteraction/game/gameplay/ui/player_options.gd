@@ -4,6 +4,9 @@ var game
 var graphics:=OptionButton.new()
 var physics:=OptionButton.new()
 var sensitivity:Dictionary
+var eye:Dictionary
+var distance:Dictionary
+var haptics:=CheckButton.new()
 var character_cards:Dictionary={}
 
 func build(owner)->void:
@@ -46,6 +49,11 @@ func build(owner)->void:
     selection(panel,"Qualidade gráfica",graphics,["Econômica","Equilibrada","Detalhada"],game.set_graphics)
     selection(panel,"Qualidade física",physics,["Econômica","Equilibrada","Detalhada"],game.set_physics_quality)
     sensitivity=ui.slider(panel,"Sensibilidade da câmera",.5,2.,.1,game.set_sensitivity)
+    eye=ui.slider(panel,"Altura da vista",.45,1.8,.05,game.set_eye_height)
+    distance=ui.slider(panel,"Distância da vista",.55,2.2,.05,game.set_view_distance)
+    haptics.text="Vibração"
+    haptics.toggled.connect(game.set_haptics)
+    panel.add_child(haptics)
     ui.button(panel,"Recolher controles","menu",func():ui.set_minimal(true))
     ui.button(panel,"Restaurar padrões","",func():game.restore_preferences();refresh())
     refresh()
@@ -62,3 +70,8 @@ func refresh()->void:
     physics.select(game.cloth.quality)
     sensitivity.slider.set_value_no_signal(game.camera_sensitivity)
     sensitivity.value.text="%.1f×"%game.camera_sensitivity
+    eye.slider.set_value_no_signal(game.camera_rig.eye_height)
+    eye.value.text="%.2f"%game.camera_rig.eye_height
+    distance.slider.set_value_no_signal(game.camera_rig.distance)
+    distance.value.text="%.2f"%game.camera_rig.distance
+    haptics.set_pressed_no_signal(game.haptics_enabled)

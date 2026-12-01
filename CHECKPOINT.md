@@ -1,3 +1,50 @@
+# ROSE 1.3.6 · Immersive Interaction & Gameplay
+
+Branch `rose/immersive-interaction-gameplay-1.3.6`. Base `e0337c03c783002110df7ce85184e20788b4e48e`.
+
+Esta etapa adiciona a fundação de interação imersiva sem alterar a autoridade motora do Active Body e sem retomar o solver de vestuário.
+
+## O que entrou
+
+| Módulo | Responsabilidade |
+|---|---|
+| `gameplay/input_contract.gd` | Traduz toque e mouse para um contrato comum. Não lê pressão física. |
+| `gameplay/camera_rig.gd` | Primeira pessoa em posição fixa (altura, distância, orientação) e preservação da orbital. A câmera é afastada de um volume mínimo ao redor do alvo. |
+| `gameplay/procedural_hands.gd` | Mãos só visuais, estilo simplificado, durante o contato. Sem colisor e sem escrita em ossos. |
+| `gameplay/behavioral_intent.gd` | Recusa complementar. Interrompe a pega da cabeça sem apoio. Não aplica força. |
+| `gameplay/platform_profile.gd` | Recomenda qualidade gráfica e física por sistema, sem bifurcar a simulação. |
+
+A cena principal ganhou alternância de perspectiva, recentralização existente preservada, vibração opcional e cancelamento de contatos ao perder foco, pausar, voltar, trocar de personagem ou mudar a orientação da tela. No Android, a primeira pessoa é o padrão quando não há preferência salva. No desktop de teste, a orbital continua o padrão para manter os raios dos ensaios já validados. O vestuário continua pelo controlador atual.
+
+## Verificação nesta sessão
+
+Godot 4.7.2 headless, Linux:
+
+- `tests/immersive_contracts_test.gd` — 0 falhas. Inclui carga dos scripts novos e de `gameplay.gd`.
+- `tests/player_interface_test.gd` — `Interface do jogador · []`.
+- `tests/unsupported_leg_release_test.gd` — `Pernas suspensas · []`.
+- `tests/horizontal_leg_release_test.gd` — `Horizontal · []`.
+
+Não executados nesta sessão: a bateria completa de 65 testes, comparação de desempenho com a 1.3.5.2, capturas de viewport, ZIP de distribuição e qualquer execução no Galaxy S25. Não declarar validação física no Android.
+
+## Limitações
+
+- A recusa comportamental desta etapa cobre apenas pega de cabeça sem apoio ou em recuperação. Não é personalidade nem planejamento.
+- As mãos são volumes simples, não um rig de dedos.
+- A primeira pessoa ainda não foi exercitada pelos ensaios de toque emulado, que seguem na orbital no Linux.
+- Dívida de tecido da 1.3.5.2.1 permanece registrada e não foi reaberta.
+
+## Como retomar
+
+```bash
+cd DynamicInteraction/game
+godot --headless --import
+godot --headless -s res://tests/immersive_contracts_test.gd
+godot --headless --fixed-fps 60 -s res://tests/player_interface_test.gd
+```
+
+---
+
 # ROSE 1.3.5.2 · Adaptive Physical & Cloth Refinement
 
 Branch `rose/adaptive-physical-cloth-refinement-1.3.5.2`. Base `6cad99403ea010c144c78a20a0d3ba2a3907d4b3`. O teste físico da 1.3.5.1.5 no Galaxy S25 reportou roupa atravessando o corpo durante o arraste e pés suspensos após a soltura. [Checkpoint da baseline](https://github.com/greenspyder/Blender/blob/6cad99403ea010c144c78a20a0d3ba2a3907d4b3/CHECKPOINT.md)

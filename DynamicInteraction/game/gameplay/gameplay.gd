@@ -4,6 +4,11 @@ const Library=preload("res://gameplay/action_library.gd")
 const Stimulus=preload("res://gameplay/external_stimulus_controller.gd")
 const Customizations=preload("res://gameplay/customization_manager.gd")
 const CameraOverlay=preload("res://gameplay/camera_overlay.gd")
+const CameraRig=preload("res://gameplay/camera_rig.gd")
+const InputContract=preload("res://gameplay/input_contract.gd")
+const Intent=preload("res://gameplay/behavioral_intent.gd")
+const PlatformProfile=preload("res://gameplay/platform_profile.gd")
+const Hands=preload("res://gameplay/procedural_hands.gd")
 const Interaction=preload("res://gameplay/interaction_mode_manager.gd")
 const UI=preload("res://gameplay/gameplay_ui_controller.gd")
 const Cloth=preload("res://cloth/controller.gd")
@@ -16,6 +21,14 @@ var framing:=CameraOverlay.new()
 var interaction_mode:=Interaction.new()
 var interface:=UI.new()
 var hip_contact:=preload("res://gameplay/hip_contact.gd").new()
+var pointer:=InputContract.new()
+var camera_rig:=CameraRig.new()
+var intent:=Intent.new()
+var hands:Node3D
+var haptics_enabled:=false
+var layout_known:=false
+var layout_portrait:=false
+var contact_pixels:Dictionary={}
 var gesture_id:=-2
 var gesture_previous:=Vector2.ZERO
 var camera_gestures:Dictionary={}
@@ -25,7 +38,7 @@ var base_speed:=1.
 var base_paused:=false
 
 @export var character_catalog:Resource=preload("res://gameplay/ui/characters.tres")
-var graphics_quality:=0 if OS.get_name()=="Android" else 1
+var graphics_quality:=int(PlatformProfile.recommend(OS.get_name()).graphics)
 var camera_sensitivity:=1.
 var next_character:=""
 const PREF_PATH="user://gameplay_ui.cfg"
@@ -79,6 +92,18 @@ func _ready()->void:
         framing.zoom=read_number("camera","zoom",2.62,1.,5.)
         camera_sensitivity=read_number("camera","sensitivity",1.,.5,2.)
         graphics_quality=clampi(int(preferences.get_value("player","graphics",graphics_quality)),0,2)
+        haptics_enabled=bool(preferences.get_value("player","haptics",PlatformProfile.recommend(OS.get_name()).haptics))
+        camera_rig.set_mode(int(preferences.get_value("camera","view",CameraRig.FIRST if OS.get_name()=="Android" else CameraRig.ORBITAL)))
+        camera_rig.eye_height=read_number("camera","eye",1.15,0.45,1.8)
+        camera_rig.distance=read_number("camera","distance",1.15,0.55,2.2)
+    else:
+        haptics_enabled=bool(PlatformProfile.recommend(OS.get_name()).haptics)
+        camera_rig.set_mode(CameraRig.FIRST if OS.get_name()=="Android" else CameraRig.ORBITAL)
+    if camera!=null:
+        camera_rig.captured_near=camera.near
+        camera_rig.captured_far=camera.far
+    hands=Hands.new()
+    add_child(hands)
     apply_graphics()
     interface.bind_game()
     if preferences.get_value("ui","minimal",false)==true:interface.set_minimal(true)
@@ -94,6 +119,10 @@ func resize_game()->void:
     var window:=get_window()
     var physical:=Vector2(window.size)
     if physical.x<=0 or physical.y<=0:return
+    var portrait:=physical.y>physical.x
+    if layout_known and portrait!=layout_portrait and ready_to_pose:cancel_gestures()
+    layout_portrait=portrait
+    layout_known=true
     var factor:=1.
     if mobile_layout():factor=minf(physical.x,physical.y)/400.
     else:factor=clampf(physical.y/740.,.85,1.65)
@@ -103,7 +132,32 @@ func resize_game()->void:
 
 func recenter()->void:
     framing.reset()
+    camera_rig.reset_stand()
     update_camera()
+    save_preferences()
+
+func set_view_mode(next:int)->void:
+    if not ready_to_pose:return
+    cancel_gestures()
+    camera_rig.set_mode(next)
+    update_camera()
+    save_preferences()
+
+func toggle_view()->void:
+    set_view_mode(CameraRig.ORBITAL if camera_rig.first() else CameraRig.FIRST)
+
+func set_eye_height(value:float)->void:
+    camera_rig.eye_height=clampf(value,0.45,1.8)
+    update_camera()
+    save_preferences()
+
+func set_view_distance(value:float)->void:
+    camera_rig.distance=clampf(value,0.55,2.2)
+    update_camera()
+    save_preferences()
+
+func set_haptics(enabled:bool)->void:
+    haptics_enabled=enabled
     save_preferences()
 
 func create_panel()->VBoxContainer:
@@ -114,7 +168,7 @@ func add_controls(_content:VBoxContainer)->void:
     pass
 
 func update_camera()->void:
-    if camera!=null:framing.apply(camera)
+    if camera!=null:camera_rig.apply(camera,framing,framing.target)
 
 var floor_entry_time:=0.
 var rise_from_knees:=0.
@@ -498,6 +552,7 @@ func read_number(section:String,key:String,fallback:float,lo:float,hi:float)->fl
     return clampf(value,lo,hi) if (value is float or value is int) and is_finite(float(value)) else fallback
 
 func select_character(id:String)->bool:
+    if ready_to_pose:cancel_gestures()
     return character_manager.switch_to(self,id)
 
 func apply_graphics()->void:
@@ -527,6 +582,9 @@ func restore_preferences()->void:
     graphics_quality=0 if OS.get_name()=="Android" else 1
     apply_graphics()
     cloth.set_quality(0 if OS.get_name()=="Android" else 1)
+    haptics_enabled=bool(PlatformProfile.recommend(OS.get_name()).haptics)
+    camera_rig.set_mode(CameraRig.FIRST if OS.get_name()=="Android" else CameraRig.ORBITAL)
+    camera_rig.reset_stand()
     cloth.reset_outfit()
     select_fabric(1)
     cloth.set_accessory_enabled(true)
@@ -541,7 +599,11 @@ func save_preferences()->void:
     preferences.set_value("player","graphics",graphics_quality)
     preferences.set_value("player","physics",cloth.quality)
     preferences.set_value("player","fabric",cloth.preset_index)
+    preferences.set_value("player","haptics",haptics_enabled)
     preferences.set_value("camera","sensitivity",camera_sensitivity)
+    preferences.set_value("camera","view",camera_rig.mode)
+    preferences.set_value("camera","eye",camera_rig.eye_height)
+    preferences.set_value("camera","distance",camera_rig.distance)
     preferences.set_value("ui","minimal",interface.minimal)
     preferences.set_value("figurinos","versao",1)
     var section:="figurino/"+profile.character_id
@@ -574,7 +636,9 @@ func _physics_process(dt:float)->void:
     cloth.step(dt)
 
 func _process(dt:float)->void:
-    if ready_to_pose:interface.update(dt)
+    if ready_to_pose:
+        interface.update(dt)
+        if hands!=null:hands.sync(camera,camera_rig,hand_contacts(),dt)
 
 func set_interaction(index:int)->void:
     cancel_gestures()
@@ -589,6 +653,8 @@ func cancel_gestures()->void:
     gesture_id=-2
     camera_gestures.clear()
     hip_contact.held.clear()
+    contact_pixels.clear()
+    if hands!=null:hands.clear()
 
 func _unhandled_input(event:InputEvent)->void:
     if not ready_to_pose or event.device==InputEvent.DEVICE_ID_EMULATION:return
@@ -605,8 +671,9 @@ func _unhandled_input(event:InputEvent)->void:
                 get_viewport().set_input_as_handled()
 
 func zoom_view(factor:float)->void:
-    framing.zoom=clampf(framing.zoom*factor,1.,5.)
-    framing.apply(camera)
+    if camera_rig.first():camera_rig.distance=clampf(camera_rig.distance/factor,0.55,2.2)
+    else:framing.zoom=clampf(framing.zoom*factor,1.,5.)
+    update_camera()
 
 func start_gesture(id:int,pixel:Vector2,force_camera:=false)->void:
     if gesture_id!=-2 or camera_gestures.has(id) or id==drag_id:return
@@ -619,16 +686,22 @@ func start_gesture(id:int,pixel:Vector2,force_camera:=false)->void:
             if not hit.is_empty() and body_point_visible(pixel,hit.p):
                 if interaction_mode.mode==1:return
                 if hip_contact.begin(id,pixel,hit):
+                    contact_pixels[id]=pixel
+                    pulse_haptic()
                     get_viewport().set_input_as_handled()
                     return
                 if not hip_contact.held.is_empty():return
                 var role:=body_role_at(pixel,hit.p)
+                if intent.evaluate(intent_snapshot(role)).refuse:
+                    get_viewport().set_input_as_handled()
+                    return
                 if drag_id==-2:
                     drag_id=id
                     drag_role=role
                     drag_local=core.bodies[role].to_local(hit.p)
                     drag_goal=hit.p
                     drag_plane=Plane(camera.global_basis.z.normalized(),drag_goal)
+                    pulse_haptic()
                 elif role!=drag_role:
                     second_grip={"id":id,"role":role,"local":core.bodies[role].to_local(hit.p),"goal":hit.p,
                         "plane":Plane(camera.global_basis.z.normalized(),Vector3(hit.p))}
@@ -637,6 +710,7 @@ func start_gesture(id:int,pixel:Vector2,force_camera:=false)->void:
         if camera_gestures.size()>=2:return
         if not camera_gestures.is_empty() and (id<0 or camera_gestures.keys()[0]<0):return
         camera_gestures[id]=pixel
+    contact_pixels[id]=pixel
     get_viewport().set_input_as_handled()
 
 func body_role_at(pixel:Vector2,point:Vector3)->String:
@@ -708,7 +782,9 @@ func _input(event:InputEvent)->void:
     else:return
     if hip_contact.held.has(id):
         if ended:hip_contact.release(id,commit)
-        else:hip_contact.motion(id,pixel)
+        else:
+            hip_contact.held[id].pixel=pixel
+            hip_contact.motion(id,pixel)
     elif not second_grip.is_empty() and id==second_grip.id:
         if ended:second_grip.clear()
         else:
@@ -740,12 +816,38 @@ func _input(event:InputEvent)->void:
                     zoom_view(maxf(10.,previous.distance_to(anchor))/maxf(10.,pixel.distance_to(anchor)))
             camera_gestures[id]=pixel
     else:return
+    contact_pixels[id]=pixel
     get_viewport().set_input_as_handled()
 
 func _notification(what:int)->void:
     super(what)
-    if what in [NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_WM_WINDOW_FOCUS_OUT]:
+    if what in [NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_WM_WINDOW_FOCUS_OUT,NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_WM_GO_BACK_REQUEST]:
         cancel_gestures()
+
+func intent_snapshot(role:String)->Dictionary:
+    var supports:int=core.active_support.size() if ready_to_pose else 1
+    var falling:bool=ready_to_pose and supports==0 and core.bodies.pelvis.linear_velocity.y<-.18*core.leg
+    return {"role":role,"supports":supports,"recovering":recovering or core.state==4,"falling":falling}
+
+func hand_contacts()->Array:
+    var found:Array=[]
+    if drag_id!=-2 and core.bodies.has(drag_role):
+        found.append({"id":drag_id,"pixel":pointer_pixel(drag_id),"point":core.bodies[drag_role].to_global(drag_local),"on_surface":true})
+    if not second_grip.is_empty() and core.bodies.has(second_grip.role):
+        found.append({"id":second_grip.id,"pixel":pointer_pixel(second_grip.id),"point":second_grip.goal,"on_surface":true})
+    for id in hip_contact.held:
+        var contact:Dictionary=hip_contact.held[id]
+        found.append({"id":id,"pixel":contact.pixel,"point":framing.target,"on_surface":not camera_rig.first()})
+    return found
+
+func pointer_pixel(id:int)->Vector2:
+    if contact_pixels.has(id):return contact_pixels[id]
+    if camera_gestures.has(id):return camera_gestures[id]
+    return get_viewport().get_mouse_position()
+
+func pulse_haptic()->void:
+    if haptics_enabled and OS.has_feature("mobile"):
+        Input.vibrate_handheld(12)
 
 func reference_time_delta(dt:float)->float:
     return 0. if base_paused else dt*base_speed
