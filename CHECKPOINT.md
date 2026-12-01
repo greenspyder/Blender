@@ -1,62 +1,81 @@
-# ROSE 1.3.5.1.3 · Physics & Postural Integration
+# ROSE 1.3.5.1.4 · Mobile Physics Stabilization
 
-## Referências e integração
+Base `1ab4ec7bdd707abdcce3f68da570a73e640d3625`. Branch `rose/mobile-physics-stabilization-1.3.5.1.4`. Esta edição trata o relato de abertura da perna em postura horizontal e os picos de processamento durante o arraste do vestuário.
 
-| Origem | Commit confirmado |
-|---|---|
-| Codex · conteúdo da 1.3.5.1.1 | `95ceff2ea54780a3a372f2374cf5386c26ffe62f` |
-| Codex · documentação e ponta remota | `4cd6a372104c98dc3e820e761b325e1f159f906b` |
-| DeepSeek · implementação 1.3.5.1.2.3 | `138f298f5cd86a9183eb0484542f3a07860f14a5` |
-| DeepSeek · checkpoint e ponta remota | `2f071122967fc0b53695d81b571cdb537a9bf0a2` |
-| Merge com os dois pais | `bd521fbb9460f0c6f40a07d4092223320e9df999` |
+## Posturas horizontais
 
-O ancestral comum `87cad7877e9697491f61c9712237569c3312031a` já continha a restauração do figurino. O merge foi limpo, sem conflitos textuais. O diff da integração confirma que `cloth/`, `assets/` e o perfil da BUBUROSTO são idênticos aos da referência Codex. `lab.gd`, `gameplay.gd`, `pose_reference.gd` e `validate_gameplay.py` mantêm a implementação DeepSeek e a parametrização das regressões de vestuário.
+O teste da 1.3.5.1.3 exercitava a pega no tórax após sentar. O teste desta edição arrasta a perna na cena principal e mede o afastamento real dos pés. Na base, o Floor Pose voltava a escrever a referência a cada tick, enquanto a memória global aguardava RMS baixo e esforço abaixo do limite. A perna retornava para perto da abertura original antes de estabilizar a memória.
 
-A cena principal ativa a memória postural em `gameplay.gd`. A referência é aplicada no Active Ragdoll existente. O tecido recebe os volumes do esqueleto após `core.present()`. O teste de integração exerce pega e liberação com toque emulado, mudança para a postura sentada, atualização do colisor do tronco, continuidade da roupa solta, restauração pelo catálogo, troca de personagem e reinicialização da cena. As duas personagens passaram com 16 segmentos físicos e um controlador de vestuário por personagem.
+Ao soltar no chão, a referência postural guarda os ângulos locais da perna manipulada e os devolve continuamente ao Active Ragdoll, com transição gradual e condicionada aos contatos físicos. A autoridade muscular, os limites articulares e o Floor Pose do tronco continuam no mesmo controlador. A captura global durante espera ociosa foi removida.
 
-## Validação
+| Personagem | Postura | Abertura sob arraste, mm | Abertura 2 s após soltar, mm | Maior passo do pé após soltar, mm |
+|---|---|---:|---:|---:|
+| rose | De costas | 316,8 | -2,9 → 382,4 | 9,3 → 5,4 |
+| rose | De bruços | 277,8 | 29,0 → 314,5 | 4,8 → 3,6 |
+| buburosto | De costas | 371,8 | 17,1 → 404,5 | 10,4 → 7,6 |
+| buburosto | De bruços | 243,9 | 31,6 → 241,8 | 5,9 → 4,6 |
 
-| Ensaio | Resultado |
-|---|---|
-| Regressão completa no Godot 4.7.2 Linux | 61/61 execuções e 157/157 verificações de scripts |
-| Ensaio combinado na cena principal | Rosé e BUBUROSTO passaram. Memória formada após soltar, colisor acompanhou a transição, tecido continuou ativo, catálogo restaurou a blusa e a troca e o reinício liberaram as instâncias anteriores |
-| Toque emulado no catálogo | 20/20 restaurações em cada personagem |
-| Ciclo de vida | Dez trocas de personagem com descarte do corpo e da cena anteriores |
-| Sessão prolongada | 90 segundos de física por personagem, 12/12 pegas por perfil, sem falhas registradas |
+[Reprodução da base no Godot](https://github.com/greenspyder/Blender/actions/runs/46642612617) · [Correção postural e ensaio](https://github.com/greenspyder/Blender/actions/runs/46642892054)
 
-Execute a suíte com `python3 DynamicInteraction/game/tools/validate_gameplay.py --output /tmp/rose-regressao`. O ensaio combinado rodou separadamente porque foi adicionado após o início da suíte. Para repeti-lo, use `godot --headless --path DynamicInteraction/game --fixed-fps 60 --script res://tests/physics_postural_integration_test.gd` após a importação e com um diretório de dados novo, por exemplo `XDG_DATA_HOME=$(mktemp -d)`.
+## Vestuário e desempenho
 
-## Pacote e verificação
+O desprendimento executava a construção da malha solta e reconstruía o vestuário vestido no mesmo evento de toque. A preparação do vestuário recalculava vértices deformados por face, refazia as superfícies registradas e procurava vizinhos na grade inteira. A fase estreita chamava o teste volumétrico em muitas combinações que já podiam ser descartadas geometricamente.
 
-| Item | Valor |
-|---|---|
-| Arquivo | `ROSE_1_3_5_1_3_Physics_Postural_Integration.zip` |
-| Conteúdo | 223 arquivos, `project.godot` na raiz |
-| Tamanho | 40.439.633 bytes |
-| SHA-256 | `1a4529471eafcc5e517b3159d86447f044fb9e1ecf9a7d2db6e916e47ea7053d` |
+O controlador reutiliza as malhas de autoria e as superfícies registradas por conjunto. O cálculo das áreas avalia cada vértice deformado uma vez por montagem. As cápsulas conservam os transforms dos dois ticks anteriores. Caixas mundiais descartam contatos discretos impossíveis antes da fase estreita, preservando a varredura contínua. A separação por células usa um buffer de encadeamento reutilizável. A última passagem do solver redistribui as correções de contato antes de resolver novamente o chão. A configuração conserva as quantidades de partículas, volumes, iterações e substeps do ensaio.
 
-CRC, nomes únicos e bytes de todas as entradas extraídas foram conferidos. A importação em pasta limpa e a abertura da cena com Rosé e BUBUROSTO passaram no Godot 4.7.2 em Linux, em modo headless e com OpenGL Compatibility. A geração a partir do commit publicado no GitHub produziu um ZIP idêntico. O pacote inclui os recursos usados pelo jogo. O repositório preserva os arquivos de autoria, os testes, as ferramentas e os relatórios.
+Seis gestos e restaurações por personagem, 720 ticks amostrados por edição e personagem, no mesmo executor Linux, com rastreamento de entrada headless.
 
-## Reprodução no Codespaces
+| Personagem | Desprendimento máximo, ms | P95 do tick, ms | P95 do tecido, ms/tick | P95 da colisão, ms | P95 do ragdoll, ms | Maior passo de partícula, mm |
+|---|---:|---:|---:|---:|---:|---:|
+| rose | 243,49 → 101,00 | 26,25 → 23,43 | 25,06 → 22,23 | 15,99 → 13,61 | 0,70 → 0,77 | 59,19 → 59,71 |
+| buburosto | 254,56 → 99,51 | 44,77 → 36,16 | 43,63 → 35,07 | 31,82 → 24,95 | 0,87 → 0,80 | 98,59 → 96,40 |
 
-A sessão desta entrega encontrou a página de autenticação do GitHub. O arquivo foi entregue pelo link privado da conversa. Em um Codespace autenticado para este repositório, confirme que a porta 8765 está livre e mantenha a visibilidade **Private** na aba **Ports**. Os comandos abaixo geram o arquivo numa pasta temporária e mantêm o checkout atual do Codespace.
+A candidata registrou P95 de 1,57 ms para atualizar volumes na Rosé e 2,48 ms na BUBUROSTO. O tecido vestido registrou 3,30 e 2,17 ms, respectivamente. Neste ensaio, as maiores peças soltas usaram 114 e 196 partículas, 504 e 804 restrições de distância e 238 e 379 tetraedros, os mesmos máximos da base. As leituras de memória estática antes e após seis gestos subiram aproximadamente 1,32 MB na Rosé e 1,42 MB na BUBUROSTO na candidata. As leituras representam a memória alocada nesses instantes.
 
-```bash
-rose_temp=$(mktemp -d)
-rose_ref=bd521fbb9460f0c6f40a07d4092223320e9df999
-git fetch origin "$rose_ref"
-git worktree add --detach "$rose_temp/source" "$rose_ref"
-python3 "$rose_temp/source/DynamicInteraction/package_integration.py" \
-  "$rose_temp/download/ROSE_1_3_5_1_3_Physics_Postural_Integration.zip"
-python3 -m http.server 8765 --bind 127.0.0.1 --directory "$rose_temp/download"
-```
+| Personagem | Cenário | Amostras com penetração >5 mm | Profundidade máxima, mm | Tempo médio da física de tecido, ms/tick | Pior P99 de alongamento |
+|---|---|---:|---:|---:|---:|
+| rose | lento | 394 → 385 | 92,3 → 91,3 | 12,69 → 9,72 | 1,10 → 1,16 |
+| rose | rápido | 270 → 172 | 35,0 → 35,6 | 13,91 → 10,56 | 1,11 → 1,15 |
+| rose | queda | 378 → 392 | 77,3 → 87,9 | 12,38 → 9,76 | 1,54 → 1,64 |
+| buburosto | lento | 97 → 119 | 24,3 → 27,6 | 13,15 → 9,52 | 1,14 → 1,21 |
+| buburosto | rápido | 145 → 128 | 62,1 → 63,9 | 17,28 → 11,90 | 1,23 → 1,25 |
+| buburosto | queda | 93 → 77 | 45,2 → 45,4 | 10,43 → 7,68 | 1,26 → 1,29 |
 
-Abra a URL autenticada da porta 8765 e selecione o ZIP na listagem.
+O P99 de alongamento é a razão do comprimento da aresta pelo comprimento inicial. O tempo médio da física na sonda de colisão tem medições por executor Linux. A tabela de P95 do tick usa o ensaio pareado separado. A comparação histórica de 8,96 ms por tick da 1.3.5.1.3 foi obtida em outro host.
 
-[Encaminhamento de portas no GitHub Codespaces](https://docs.github.com/pt/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace)
+[Ensaios de colisão e geometria](https://github.com/greenspyder/Blender/actions/runs/46643792018) · [Perfil pareado, distribuição e regressão](https://github.com/greenspyder/Blender/actions/runs/46644279345)
 
-## Limitações preservadas
+No ensaio gráfico separado, durante seis segundos de arraste e soltura com Mesa llvmpipe, o contador de `malloc`, `calloc` e `realloc` do processo mediu **14.648 → 9.739 chamadas por quadro** na Rosé e **10.731 → 8.327** na BUBUROSTO. O contador inclui o renderizador e a física e cobre as chamadas interceptadas na libc do Linux. [Contagem de alocações no mesmo executor](https://github.com/greenspyder/Blender/actions/runs/46645105125)
 
-- O arraste rápido da calça da BUBUROSTO ainda registrou 62,1 mm de penetração máxima e 8,96 ms por tick de física têxtil neste host Linux. O resultado geométrico coincidiu com a 1.3.5.1.1. A aceitação do ensaio de regressão mede preservação da referência de colisão. A penetração residual continua registrada.
-- A acomodação regional dos braços em pé passa a atuar após a manipulação e a liberação, conforme o checkpoint da 1.3.5.1.2.3.
-- Android físico sem execução nesta entrega. Validação no aparelho permanece pendente.
+## Validação final
+
+O Godot 4.7.2 aprovou **63/63 execuções da regressão completa** e **160/160 verificações de scripts** no Linux. A suíte preservou os testes existentes e incluiu a prova horizontal. Passaram os testes de integridade do tecido, colisão, toque emulado, vinte remoções e restaurações por personagem, dez trocas de personagem, reinicialização e a sessão prolongada de 90 s físicos por personagem. A suíte completa foi executada uma vez nesta revisão. O limite de execução do processo no runner foi ajustado para 240 s por teste, com os critérios físicos dos testes preservados.
+
+Os vídeos foram capturados no viewport do Godot em Linux. Cada gravação contém 232 quadros com toque emulado, arraste, soltura, restauração pelo catálogo e transições na cena principal.
+
+## Distribuição
+
+[Baixar ROSE_1_3_5_1_4_Mobile_Physics_Stabilization.zip](https://github.com/greenspyder/Blender/actions/runs/46644279345/artifacts/15486143959)
+
+O pacote foi gerado do commit `7aafc41d8e8489e6e3302921b28be464da490201`. O Godot 4.7.2 importou o projeto extraído do zero e iniciou Rosé e BUBUROSTO com o catálogo e a memória postural ativos. CRC, nomes únicos e bytes extraídos foram conferidos em 223 entradas. O tamanho é **40.444.241 bytes**. SHA-256 conferido no arquivo e no artefato publicado:
+
+`55984bd70b50d897400f5a84421797a9b773dcf0680513c106f67125cf52d45a`
+
+Abra o `project.godot` na raiz. O ZIP contém os modelos, recursos e scripts de jogo. As evidências e ferramentas ficam no repositório e nos artefatos dos ensaios.
+
+[Vídeo da Rosé](https://github.com/greenspyder/Blender/actions/runs/46644379461/artifacts/15486149094) · [Vídeo da BUBUROSTO](https://github.com/greenspyder/Blender/actions/runs/46644379461/artifacts/15486312978)
+
+## Limitações de aprovação
+
+- A penetração residual continua. O máximo no arraste rápido da calça da BUBUROSTO foi **63,9 mm**. A contagem de entradas caiu de 24 para 22 nesse cenário, e a profundidade máxima passou de 62,1 para 63,9 mm. Em alguns cenários o pior alongamento P99 subiu ligeiramente.
+- A latência de desprendimento e o P95 do tick caíram. O P95 ainda excedeu 16,67 ms no ensaio Linux. FPS e a percepção de travamento em Android dependem de teste em aparelho.
+- A validação em dispositivo Android físico permanece pendente.
+
+## Commits da edição
+
+- `2192331` e `37a83c5` registram as reproduções da base no Godot.
+- `349b5d9` corrige a referência postural regional.
+- `6b28de3` reutiliza os dados têxteis e revê a ordem de resolução.
+- `8c537ab` limita a fase estreita e ajusta a redistribuição das correções.
+- `7aafc41` gera a distribuição e executa os ensaios.
+- `3717bca` e `abbf603` registram os ensaios gráficos e o perfil de alocação.
