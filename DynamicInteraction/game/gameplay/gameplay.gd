@@ -395,6 +395,28 @@ func tick_reference(dt:float)->void:
         observation_time=.05
     composer.advance(dt)
     super(dt)
+    if mode==ReferenceMode.AUTOMATIC and composer.base==1 and seat.visible:
+        align_seated_reference()
+
+func align_seated_reference()->void:
+    var seat_shape:CollisionShape3D=seat.get_child(0)
+    var seat_box:BoxShape3D=seat_shape.shape
+    var pelvis:=solver.pose("pelvis")
+    var shape:CollisionShape3D=core.bodies.pelvis.get_child(0)
+    var frame:Transform3D=sk.global_transform*pelvis*core.offsets.pelvis*shape.transform
+    var seat_local:=seat_shape.to_local(frame.origin)
+    if absf(seat_local.x)>seat_box.size.x*.5 or absf(seat_local.z)>seat_box.size.z*.5:return
+    var normal:=seat_shape.global_basis.y.normalized()
+    var top:=normal.dot(seat_shape.to_global(Vector3.UP*seat_box.size.y*.5))
+    var bottom:float=core.support_coordinate(shape.shape,frame,normal)
+    var shift:=clampf(top-bottom-core.leg*.002,0.,core.leg*.20)
+    if shift<.0001:return
+    pelvis.origin+=sk.global_basis.inverse()*normal*shift
+    sk.set_bone_global_pose(solver.bones.pelvis,pelvis)
+    for side in ["l","r"]:
+        var foot:Transform3D=solver.foot_goals[side]
+        solver.solve_leg(side,foot)
+    solver.calculate_mass()
 
 func compose_custom_reference(target:Dictionary)->Dictionary:
     custom_soles.clear()

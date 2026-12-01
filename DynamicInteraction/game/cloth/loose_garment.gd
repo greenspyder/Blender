@@ -83,8 +83,11 @@ func build(worn,id:String,hit:Dictionary)->void:
         for channel in [Mesh.ARRAY_TEX_UV,Mesh.ARRAY_TEX_UV2,Mesh.ARRAY_COLOR]:arrays[channel]=rec.arrays[channel]
         panels.append({"vertices":vertices,"arrays":arrays,"material":rec.material,"source":rec})
     # Limite espacial proporcional à dimensão real da peça e à qualidade atual.
-    spacing=maxf(bounds.size.length()/(6.5 if worn.economical else 8.),.055*worn.radius/.05)
     var piece:Resource=panels[0].source.piece
+    var needs_leg_clearance:bool="thigh_l" in piece.collider_roles or "thigh_r" in piece.collider_roles
+    var resolution:=8.
+    if worn.economical:resolution=6.5 if needs_leg_clearance else 5.3
+    spacing=maxf(bounds.size.length()/resolution,.055*worn.radius/.05)
     var cross_section:=minf(bounds.size.x,bounds.size.z)
     var separate_legs:bool="shin_l" in piece.collider_roles and bounds.size.y>cross_section*1.35
     if separate_legs:spacing*=.81

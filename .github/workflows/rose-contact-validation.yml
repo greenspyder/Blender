@@ -6,8 +6,12 @@ on:
 permissions:
   contents: read
 jobs:
-  dominant-contact:
-    timeout-minutes: 9
+  seated-and-cloth:
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [capsules, torso_planes]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,21 +23,23 @@ jobs:
           unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP"
           ln -s "$RUNNER_TEMP/Godot_v4.7.2-stable_linux.x86_64" "$RUNNER_TEMP/godot"
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
-      - name: Physical contacts, platform and retained posture
+      - name: Compare contact quality with identical preparation and poses
         working-directory: DynamicInteraction/game
         shell: bash
+        env:
+          SHELL_MODEL: ${{ matrix.shell }}
         run: |
-          godot --headless --import 2>&1 | tee "$RUNNER_TEMP/import.log"
+          if [ "$SHELL_MODEL" = capsules ]; then
+            sed -i 's/if c.role in \["chest","lumbar","pelvis"\]:/if false:/' cloth/body_envelope.gd
+          fi
+          godot --headless --import > "$RUNNER_TEMP/import.log" 2>&1 || { cat "$RUNNER_TEMP/import.log"; exit 1; }
           if grep -E 'SCRIPT ERROR|^ERROR:' "$RUNNER_TEMP/import.log"; then exit 1; fi
           result=0
-          for test in full_body_contact_test horizontal_leg_release_test physics_postural_integration_test fall_cycle_test; do
-            if [ "$test" = fall_cycle_test ]; then
-              for profile in rose buburosto; do
-                XDG_DATA_HOME="$RUNNER_TEMP/$test-$profile" godot --headless --fixed-fps 60 -s "res://tests/$test.gd" -- "$profile" 5 2>&1 | tee "$RUNNER_TEMP/$test-$profile.log" || result=1
-              done
-            else
-              XDG_DATA_HOME="$RUNNER_TEMP/$test" godot --headless --fixed-fps 60 -s "res://tests/$test.gd" 2>&1 | tee "$RUNNER_TEMP/$test.log" || result=1
-            fi
+          XDG_DATA_HOME="$RUNNER_TEMP/integrated" godot --headless --fixed-fps 60 -s res://tests/physics_postural_integration_test.gd 2>&1 | tee "$RUNNER_TEMP/integrated.log" || result=1
+          for profile in rose buburosto; do
+            for test in cloth_skin_sweep_test loose_integrity_test; do
+              XDG_DATA_HOME="$RUNNER_TEMP/$test-$profile" godot --headless --fixed-fps 60 -s "res://tests/$test.gd" -- "$profile" 2>&1 | tee "$RUNNER_TEMP/$test-$profile.log" || result=1
+            done
           done
           if grep -E 'SCRIPT ERROR|^ERROR:' "$RUNNER_TEMP/"*.log; then exit 1; fi
           exit "$result"

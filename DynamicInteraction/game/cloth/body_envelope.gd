@@ -103,10 +103,19 @@ func update(dt:float)->void:
         if refit:
             var low:=Vector3.INF
             var high:=-Vector3.INF
+            var plane_bounds:=PackedVector2Array()
+            if c.role in ["chest","lumbar","pelvis"]:
+                plane_bounds.resize(AXES.size())
+                plane_bounds.fill(Vector2(INF,-INF))
             for sample:Array in c.witnesses:
                 var point:Vector3=inv*picker.vertex(sample[1],sample[2])
                 low=low.min(point)
                 high=high.max(point)
+                for i in plane_bounds.size():
+                    var value:=point.dot(AXES[i])
+                    var range_:=plane_bounds[i]
+                    plane_bounds[i]=Vector2(minf(range_.x,value),maxf(range_.y,value))
+            c.plane_bounds=plane_bounds
             c.box=AABB(low,high-low)
             c.rest_radius=(high-low).length()*.5+.012
             c.local_center=(high+low)*.5
@@ -131,6 +140,8 @@ static func contact(p:Vector3,old:Vector3,c:Dictionary,thickness:float,swept:boo
     if swept:from=c.previous_inverse*old if one_tick else c.older_inverse*old
     var box:AABB=c.box.grow(thickness)
     if not box.has_point(local) and (not swept or not box.intersects_segment(from,local)):return p
+    if not c.plane_bounds.is_empty():
+        return torso_contact(p,local,from,c,thickness,swept)
     var radii:Vector3=c.radii+Vector3.ONE*thickness
     var center:Vector3=c.local_center
     var u:Vector3=(local-center)/radii
@@ -185,7 +196,55 @@ static func ray_entry(origin:Vector3,direction:Vector3,c:Dictionary,margin:float
     var ray:Vector3=c.inverse.basis*direction
     var start:Vector3=c.inverse*origin
     if not c.box.grow(margin).intersects_ray(start,ray) is Vector3:return INF
+    if not c.plane_bounds.is_empty():
+        return torso_interval(start,ray,c.plane_bounds,margin,INF).x
     var radii:Vector3=c.radii+Vector3.ONE*margin
     var axis:int=c.axis
     var reach:float=origin.distance_to(c.center)+c.radius+margin
     return capsule_entry((start-Vector3(c.local_center))/radii,ray*reach/radii,axis,c.shaft[axis]/radii[axis])*reach
+
+## Interseção de semiespaços do torso. O reticulado continua usando a
+## projeção de cápsula nos membros, onde a seção é aproximadamente circular.
+static func torso_interval(origin:Vector3,direction:Vector3,planes:PackedVector2Array,margin:float,length_:float)->Vector3:
+    var enter:=0.
+    var leave:=length_
+    var entering_plane:=-1.
+    for i in planes.size():
+        var axis:Vector3=AXES[i]
+        var coordinate:=origin.dot(axis)
+        var velocity:=direction.dot(axis)
+        var lo:=planes[i].x-margin
+        var hi:=planes[i].y+margin
+        if absf(velocity)<.000001:
+            if coordinate<lo or coordinate>hi:return Vector3(INF,-1.,0.)
+            continue
+        var a:=(lo-coordinate)/velocity
+        var b:=(hi-coordinate)/velocity
+        if minf(a,b)>enter:
+            enter=minf(a,b)
+            entering_plane=float(i*2+int(velocity<0.))
+        leave=minf(leave,maxf(a,b))
+        if leave<enter:return Vector3(INF,-1.,0.)
+    return Vector3(enter,entering_plane,leave)
+
+static func torso_contact(world:Vector3,point:Vector3,old:Vector3,c:Dictionary,margin:float,swept:bool)->Vector3:
+    var planes:PackedVector2Array=c.plane_bounds
+    if swept:
+        var interval:=torso_interval(old,point-old,planes,margin,1.)
+        if interval.x<INF and interval.y>=0.:
+            var index:=int(interval.y)
+            var normal:Vector3=AXES[index/2]*(-1. if index%2==0 else 1.)
+            var hit:=old.lerp(point,interval.x)
+            return c.transform*(point+normal*maxf(0.,normal.dot(hit-point)))
+    var depth:=INF
+    var outward:=Vector3.ZERO
+    for i in planes.size():
+        var axis:Vector3=AXES[i]
+        var value:=point.dot(axis)
+        var lower:=value-planes[i].x+margin
+        var upper:=planes[i].y+margin-value
+        if lower<0. or upper<0.:return world
+        if minf(lower,upper)<depth:
+            depth=minf(lower,upper)
+            outward=-axis if lower<upper else axis
+    return c.transform*(point+outward*depth)
