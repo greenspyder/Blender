@@ -46,10 +46,14 @@ func exercise_release(profile: Resource, posture: int, observe_only: bool) -> vo
     if not capture.is_empty():
         await save_frame(capture, profile.character_id, posture, "released")
     var residual := foot.global_position.y - rest_height
-    print("LEG_RELEASE ", JSON.stringify({"profile": profile.character_id, "pose": posture, "lift_mm": lift * 1000., "residual_mm": residual * 1000., "max_step_mm": max_step * 1000., "supports": g.core.active_support, "memory": g.postural_memory.last_status}))
+    var collider: CollisionShape3D = foot.get_child(0)
+    var floor_y: float = g.get_node("Ground").global_position.y
+    var foot_gap: float = g.core.support_coordinate(collider.shape, collider.global_transform, Vector3.UP) - floor_y
+    print("LEG_RELEASE ", JSON.stringify({"profile": profile.character_id, "pose": posture, "lift_mm": lift * 1000., "residual_mm": residual * 1000., "floor_gap_mm": foot_gap * 1000., "max_step_mm": max_step * 1000., "supports": g.core.active_support, "memory": g.postural_memory.last_status}))
     check(lift > g.core.leg * .12 and max_step < g.core.leg * .10, profile.character_id + " levantamento e continuidade")
     if not observe_only:
         check(residual < maxf(.06 * g.core.leg, .30 * lift), profile.character_id + " pé se acomoda após soltar")
+        check(foot_gap < .065 * g.core.leg and foot_gap > -.015, profile.character_id + " calcanhar perto do piso")
     g.free()
 
 func save_frame(directory: String, model: String, posture: int, phase: String) -> void:

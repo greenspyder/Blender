@@ -378,6 +378,7 @@ func _physics_process(dt:float)->void:
     for i in steps:tick_reference(dt/steps)
     if drag_id!=-2 and drag_role.is_empty():pick_drag()
     update_held_roles()
+    core.accommodating_legs.clear()
     if postural_intelligence and mode==ReferenceMode.AUTOMATIC:postural_region(dt)
     var borne_weight:=clampf(grab_force.y/(profile.mass_kg*balance.gravity),0.,1.)
     var wanted_strength:=.12 if mode==ReferenceMode.FREE else 1.

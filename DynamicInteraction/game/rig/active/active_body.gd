@@ -16,6 +16,7 @@ var support_response:=preload("res://rig/active/support_response.gd").new()
 var adaptive_stance:=false
 var floor_pose:=false
 var held_roles:Dictionary={}
+var accommodating_legs:Dictionary={}
 var local_strength:Dictionary={}
 var applied_force:Dictionary={}
 var applied_torque:Dictionary={}
@@ -175,6 +176,7 @@ func drive(dt:float,stance:Dictionary,support_fraction:float=1.,reference_streng
     if profile.PARENTS.get(held,"")==role:
      influence=.78
      break
+  if accommodating_legs.has(role):influence=minf(influence,float(accommodating_legs[role]))
   local_strength[role]=move_toward(local_strength[role],influence,dt*(4.5 if influence<local_strength[role] else 2.5))
   var strength:float=settings.state_strength[state]*reference_strength*float(local_strength[role])
   if state==4:strength*=smoothstep(0.,1.,recovery_phase)

@@ -6,7 +6,9 @@ Branch `rose/adaptive-physical-cloth-refinement-1.3.5.2`. Base `6cad99403ea010c1
 
 A memória horizontal da baseline gravava a cadeia inteira quando qualquer parte do corpo estava apoiada. Uma perna sustentada no ar pela pega podia permanecer sustentada pela referência depois de soltar. Agora cada perna tem uma memória provisória própria. A confirmação exige baixa velocidade e apoio distal, ou abertura perto da altura da referência atual com o corpo apoiado. Diante de elevação, a memória verifica apoio distal e o esforço de joelho. Apoio insuficiente persistente reduz gradualmente a influência da captura. O Active Body continua fornecendo forças e torques pelo alvo corrente, com gravidade e limites articulares do rig. As poses personalizadas continuam guiadas pela Dynamic Pose Reference.
 
-O teste de toque emulado elevou a perna com a personagem de costas e de bruços. Em quatro combinações, o pé da baseline permaneceu 347–433 mm acima da altura inicial após 3,5 s. A candidata ficou a menos de 4 mm da altura inicial em cada combinação. O maior deslocamento por tick ficou entre 7,5 e 11,6 mm. A abertura lateral intencional foi preservada nas quatro combinações do teste existente. Também passaram a integração de postura e vestuário e a sonda de contato da pele e dos volumes no chão.
+Em um segundo ensaio, só voltar à altura de referência deixava a Rosé de costas com o pé no ar, pois essa referência já ficava acima do piso. Na perna deliberadamente elevada pelo jogador, o Active Body reduz temporariamente a autoridade apenas daquela cadeia, com sua rampa normal de ganho. A gravidade acomoda o membro e a memória recaptura a configuração quando o contato distal está estável. Ao fim da janela de acomodação, a cadeia retoma a autoridade prevista pela postura atual.
+
+O teste de toque emulado elevou a perna nas posturas de costas e de bruços. A candidata terminou com folga de até 4,1 mm entre colisor do pé e piso nas quatro combinações. O maior passo do pé foi 12,8 mm por tick. A abertura lateral intencional foi preservada nos quatro cenários do ensaio existente, e passou a sonda de contato da pele e dos volumes.
 
 ## Contato e arraste do vestuário
 

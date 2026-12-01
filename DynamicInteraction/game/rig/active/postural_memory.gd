@@ -21,6 +21,7 @@ const MIN_STABLE := 0.40         # s contínuos estáveis antes de memorizar
 const SETTLE_AFTER_RELEASE := 0.35  # s de acomodação após soltar
 const COMMIT_ALPHA := 0.08       # suavização EMA ao gravar
 const MARGIN := 1.0
+const REGIONAL_RELEASE_STRENGTH := .22
 const STRENGTH := 0.85           # quanto a memória pesa sobre a referência
 
 var limits:Dictionary = {}       # role -> [Vector3 lower, Vector3 upper]
@@ -206,12 +207,29 @@ func floor_leg_reference(dt: float, core, reference) -> void:
 				if value.is_finite():
 					angles[role] = value
 			if angles.size() == roles.size():
-				floor_legs[side] = {"angles": angles, "weight": .65, "age": 0., "stable": 0., "unsupported": 0.}
+				floor_legs[side] = {"angles": angles, "weight": .65, "age": 0., "stable": 0., "unsupported": 0., "lowering": elevated and not distal_support}
 		if not floor_legs.has(side):
 			continue
 
 		var memory: Dictionary = floor_legs[side]
 		memory.age += dt
+		if memory.lowering:
+			# O Active Body reduz a autoridade nesta cadeia enquanto a gravidade
+			# assenta o membro. A captura seguinte usa apenas apoio da própria perna.
+			memory.weight = move_toward(memory.weight, 0., dt * 3.)
+			for role in roles:core.accommodating_legs[role] = REGIONAL_RELEASE_STRENGTH
+			if memory.weight > 0.:reference.apply_roles(memory, roles, memory.weight)
+			memory.stable = memory.stable + dt if distal_support and quiet and within_budget else 0.
+			if memory.stable > .14:
+				if captured.is_empty():
+					captured = reference.capture(core.physical_pose, false).angles
+				for role in roles:memory.angles[role] = captured[role]
+				memory.lowering = false
+				memory.age = 0.
+			elif memory.age > 2.4:
+				floor_legs.erase(side)
+			last_status = "perna cedendo ao peso"
+			continue
 		memory.unsupported = 0. if supported and within_budget else memory.unsupported + dt
 		memory.stable = minf(.16, memory.stable + dt) if supported and quiet and within_budget else 0.
 		var confirmed: bool = memory.stable >= .08 or memory.weight >= .99
