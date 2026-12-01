@@ -8,6 +8,7 @@ from pathlib import Path, PurePosixPath
 
 PROJECT = "DynamicInteraction/game"
 PACKAGE_NAME = "ROSE_1_3_5_1_3_Physics_Postural_Integration.zip"
+MOBILE_PACKAGE_NAME = "ROSE_1_3_5_1_4_Mobile_Physics_Stabilization.zip"
 EXCLUDED_DIRECTORIES = {"authoring", "tests", "tools", "tutorial", ".godot"}
 EXCLUDED_EXTENSIONS = {".blend", ".blend1", ".mp4", ".mkv", ".mov", ".ogv", ".webm", ".py"}
 PROJECT_NOTICE = """# ROSE 1.3.5.1.3 · Physics & Postural Integration
@@ -23,10 +24,23 @@ da 1.3.5.1.1, em especial no arraste rápido da calça da BUBUROSTO.
 """
 
 
+MOBILE_NOTICE = """# ROSE 1.3.5.1.4 · Mobile Physics Stabilization
+
+Importe este ZIP no Godot 4.7.2 ou abra o project.godot após a extração.
+Use o menu Personagem para trocar entre Rosé e BUBUROSTO. Em Vestuário,
+selecione a peça ou o conjunto para restaurar o figurino.
+
+As medições desta edição usam Linux e toque emulado. A validação em Android
+físico segue pendente. Consulte o checkpoint da edição para as medições e
+limitações de colisão.
+"""
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("output", nargs="?", type=Path, default=Path(PACKAGE_NAME))
+    parser.add_argument("output", nargs="?", type=Path)
     parser.add_argument("--ref", default="HEAD")
+    parser.add_argument("--mobile", action="store_true")
     args = parser.parse_args()
     repo = Path(__file__).resolve().parents[1]
 
@@ -58,13 +72,15 @@ def main():
             with zipfile.ZipFile(archive_path) as archive:
                 archive.extractall(scratch, group)
 
-        output = args.output.resolve()
+        filename = MOBILE_PACKAGE_NAME if args.mobile else PACKAGE_NAME
+        output = (args.output or Path(filename)).resolve()
+        notice = MOBILE_NOTICE if args.mobile else PROJECT_NOTICE
         output.parent.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_STORED) as bundle:
             for filename in paths:
                 relative = str(PurePosixPath(filename).relative_to(PROJECT))
                 bundle.writestr(relative_info(relative), (Path(scratch) / filename).read_bytes())
-            bundle.writestr(relative_info("LEIA_PRIMEIRO.md"), PROJECT_NOTICE)
+            bundle.writestr(relative_info("LEIA_PRIMEIRO.md"), notice)
 
         with zipfile.ZipFile(output) as bundle:
             assert bundle.testzip() is None

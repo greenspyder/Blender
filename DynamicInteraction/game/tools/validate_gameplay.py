@@ -9,6 +9,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
 parser.add_argument('--output', type=Path, default=Path('validation_player'))
+parser.add_argument('--test-timeout', type=int, default=120, help='Host watchdog in seconds per test')
 args = parser.parse_args()
 LOGS = ROOT / args.output
 LOGS.mkdir(exist_ok=True, parents=True)
@@ -54,7 +55,7 @@ with tempfile.TemporaryDirectory(prefix='rose-validation-') as data_dir:
             cmd = ['--fixed-fps', '60', '--script', str(path)]
             if extra:
                 cmd += ['--', *list(extra)]
-            ok, log = run(cmd, test_env)
+            ok, log = run(cmd, test_env, timeout=args.test_timeout)
             label = path.stem if not extra else '%s(%s)' % (path.stem, ','.join(extra))
             (LOGS / (label + '.log')).write_text(log)
             results.append({'test':label, 'passed':ok})
