@@ -14,8 +14,12 @@ A borda dianteira do assento apoiava os volumes mais largos das coxas da Rosé a
 
 Godot 4.7.2 no Linux aprovou `adaptive_action_test`, `adaptive_pose_control_test`, `gameplay_test`, `physics_postural_integration_test`, `horizontal_leg_release_test` e `full_body_contact_test`. O ensaio de flexão sentado da Rosé passou de 0 para 360 ticks de apoio físico da pelve no assento. Também passaram a sequência ajoelhada–de costas–de bruços nos dois perfis e a retenção da abertura da perna depois de soltar.
 
+## Integridade do vestuário no piso
+
+A projeção final identifica a maior penetração na malha visível usando os pesos baricêntricos já armazenados. Distribui uma parte do deslocamento pelo reticulado antes da projeção local dos pontos que ainda tocam o piso. A peça usa o mesmo XPBD, as mesmas partículas e as mesmas costuras. O ajuste vestido parte da mola de autoria, sensível à densidade do material ativo, preservando o comportamento de referência no material Natural.
+
+Passaram `loose_integrity_test` e `cloth_skin_sweep_test` nos dois perfis e `wardrobe_integration_test`. Na calça da BUBUROSTO, o alongamento máximo final passou de 1,804× para 1,326×, o P99 ficou em 1,111× e o tecido manteve 4 mm de distância mínima do piso. A diferença de caimento medido entre os materiais Leve e Rígido passou de 0,189 mm para 0,269 mm. O catálogo restaurou 20/20 peças por perfil nos gestos emulados.
+
 ## Continuação
 
-1. Corrigir as duas falhas têxteis restantes. A calça solta da BUBUROSTO excedeu o alongamento máximo da malha (1,804× para um limite de 1,5×). A diferença de caimento entre os materiais leve e rígido ficou em 0,189 mm para um mínimo de 0,200 mm.
-2. Comparar colisão da roupa com a pele, geometria e perfil com a 1.3.5.1.4. Nos ensaios já feitos, a Rosé melhorou a frequência de interseção no arraste lento e na queda, com picos residuais maiores nesses cenários. A BUBUROSTO melhorou a profundidade no arraste rápido.
-3. Consolidar regressões automatizadas, capturas do Godot, comparação pareada e ZIP íntegro com SHA-256. Validar a extração e a inicialização dos dois perfis. A validação no Samsung Galaxy S25 fica com Lucas.
+Consolidar a regressão, as capturas em Godot, o perfil pareado contra a 1.3.5.1.4 e a validação do ZIP final. Conferir a frequência e os picos de penetração residual por cenário, o custo físico, as alocações e a integridade do pacote extraído nos dois perfis. A validação no Samsung Galaxy S25 fica com Lucas.

@@ -2,6 +2,7 @@ extends RefCounted
 ## Distâncias XPBD, massa por área, dobra por vértices opostos e contato analítico.
 const BodyEnvelope=preload("res://cloth/body_envelope.gd")
 const Profile=preload("res://cloth/material_profile.gd")
+const FLOOR_TRANSLATION_SHARE:=.46
 var material:=Profile.new()
 var position:=PackedVector3Array()
 var previous:=PackedVector3Array()
@@ -399,6 +400,20 @@ func solve_surface_plane(plane:Dictionary)->void:
     plane_distances.resize(position.size())
     for i in position.size():
         plane_distances[i]=(position[i]-Vector3(plane.center)).dot(normal)-material.thickness
+    var deepest:=0.
+    for ids:Vector4i in surface_weights:
+        var distances:=Vector4(plane_distances[ids.x],plane_distances[ids.y],plane_distances[ids.z],plane_distances[ids.w])
+        if distances[distances.min_axis_index()]>=0.:continue
+        for weights:Vector4 in surface_weights[ids]:
+            deepest=maxf(deepest,-distances.dot(weights))
+    if deepest<=.00005:return
+
+    # Compartilha parte da correção no reticulado inteiro antes da projeção
+    # local. A malha preserva as costuras quando poucos vértices tocam o piso.
+    var shift:=deepest*FLOOR_TRANSLATION_SHARE
+    for i in position.size():
+        position[i]+=normal*shift
+        plane_distances[i]+=shift
     for ids:Vector4i in surface_weights:
         var d:=Vector4(plane_distances[ids.x],plane_distances[ids.y],plane_distances[ids.z],plane_distances[ids.w])
         if d[d.min_axis_index()]>=0.:continue

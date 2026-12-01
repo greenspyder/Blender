@@ -27,6 +27,7 @@ var max_offset:=0.
 var particle_pieces:Array[Resource]=[]
 var bind_points:=PackedVector3Array()
 var springs:=PackedFloat32Array()
+var fabric_support:=1.
 var piece_map:Dictionary={}
 var quiet_steps:=0
 var skipped_steps:=0
@@ -191,12 +192,14 @@ func authored_topology(vertices:PackedVector3Array,ids:PackedInt32Array,piece:Re
 func set_material(material:Resource)->void:
     quiet_steps=0
     solver.particle_materials.clear()
+    var natural=solver.Profile.new()
+    # Mantém o ajuste de autoria no material Natural e modula o caimento pela massa.
+    fabric_support=sqrt(natural.density/material.density)
     var fabrics:Dictionary={}
     for piece in particle_pieces:
         if not fabrics.has(piece):
             var effective:Resource=material.duplicate()
             if piece.fabric!=null:
-                var natural=solver.Profile.new()
                 effective.thickness=clampf(material.thickness*piece.fabric.thickness/natural.thickness,.0001,.0299)
                 for field in solver.Profile.FIELDS:
                     var limits:Array=solver.Profile.FIELDS[field]
@@ -411,8 +414,9 @@ func step(h:float,colliders:Array)->void:
         skipped_steps+=1
         return
     # Elastic fitted support acts only on worn particles. Keep independent cloth unchanged.
+    var spring_step:=fabric_support*h
     for i in solver.particle_ids:
-        solver.velocity[i]+=(solver.targets[i]-solver.position[i])*springs[i]*h
+        solver.velocity[i]+=(solver.targets[i]-solver.position[i])*springs[i]*spring_step
     solver.step(h,colliders)
     max_offset=0.
     var motion:=0.
