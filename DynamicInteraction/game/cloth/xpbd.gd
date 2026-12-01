@@ -30,6 +30,9 @@ var damping_factor:=PackedFloat32Array()
 var edge_alpha:=PackedFloat32Array()
 var cached_step:=-1.
 var candidates_by_role:Dictionary={}
+var contact_bounds:Dictionary={}
+var constraint_bins:Dictionary={}
+var bin_next:=PackedInt32Array()
 var iterations:=4
 var hold:Dictionary={}
 var quiet_steps:=0
@@ -133,6 +136,8 @@ func step(h:float,colliders:Array=[])->void:
     if sleeping and targets.is_empty() and hold.is_empty():return
     if position.is_empty():return
     var start_contacts:=Time.get_ticks_usec()
+    contact_bounds.clear()
+    var skin_margin:=material.thickness+minf(.024,sample_margin*.10)
     var bounds:=AABB()
     for i in position.size():
         if not position[i].is_finite() or not velocity[i].is_finite() or velocity[i].length_squared()>1225.:
@@ -159,6 +164,9 @@ func step(h:float,colliders:Array=[])->void:
         if not bounds.grow(radius).has_point(center):continue
         var range_sq:=(radius+padding)*(radius+padding)
         var role:String=collider.get("role","")
+        if collider.kind=="skin" and not sample_ids.is_empty():
+            var proxy_frame:Transform3D=collider.transform
+            contact_bounds[role]=proxy_frame*AABB(collider.box).grow(skin_margin+.00005)
         if not candidates_by_role.has(role):
             var indices:=PackedInt32Array()
             for i in position.size():
@@ -226,7 +234,7 @@ func step(h:float,colliders:Array=[])->void:
                 separate_folds()
                 # O relaxamento interior antecede o último contato. Caso contrário
                 # pode cancelar a separação recém-aplicada ao tecido.
-                for relax in (6 if not stitches.is_empty() else 4):
+                for relax in (4 if not stitches.is_empty() else 2):
                     restrain_shape()
                     solve_stitches()
         if not targets.is_empty():
@@ -237,8 +245,13 @@ func step(h:float,colliders:Array=[])->void:
         start_contacts=Time.get_ticks_usec()
         contacts=0
         if not sample_ids.is_empty():
-            solve_surface_contacts(pass_==0,h)
+            solve_surface_contacts(pass_==0,h,skin_margin)
             if pass_==iterations-1:
+                # A última correção pode ser localizada demais para uma célula.
+                # As duas passagens restantes distribuem a deformação na costura.
+                for relax in 2:
+                    restrain_shape()
+                    solve_stitches()
                 for collider in colliders:
                     if collider.kind=="plane":solve_surface_plane(collider)
         else:
@@ -304,7 +317,7 @@ func step(h:float,colliders:Array=[])->void:
     sleeping=quiet_steps>120 and targets.is_empty()
 # Resolve o contato no tecido visível, inclusive quando os nós do reticulado
 # ficam fora da malha. A correção é distribuída pelos pesos do ponto tocado.
-func solve_surface_contacts(swept:bool,h:float)->void:
+func solve_surface_contacts(swept:bool,h:float,skin_margin:float)->void:
     for i in sample_ids.size():
         var candidates:Array=nearby[sample_nearest[i]]
         if candidates.is_empty():continue
@@ -316,11 +329,13 @@ func solve_surface_contacts(swept:bool,h:float)->void:
             point+=position[ids[k]]*weights[k]
             denom+=inverse_mass[ids[k]]*weights[k]*weights[k]
         if denom<.000001:continue
-        var old:=previous[ids.x]*weights.x+previous[ids.y]*weights.y+previous[ids.z]*weights.z+previous[ids.w]*weights.w
+        var old:=Vector3.ZERO
+        if swept:old=previous[ids.x]*weights.x+previous[ids.y]*weights.y+previous[ids.z]*weights.z+previous[ids.w]*weights.w
         for collider in candidates:
             var correction:=Vector3.ZERO
             if collider.kind=="skin":
-                correction=BodyEnvelope.contact(point,old,collider,material.thickness+minf(.024,sample_margin*.10),swept)-point
+                if not swept and not AABB(contact_bounds[collider.role]).has_point(point):continue
+                correction=BodyEnvelope.contact(point,old,collider,skin_margin,swept)-point
             else:correction=project(point,collider,material.thickness)-point
             if correction.length_squared()<1.e-12:continue
             contacts+=1
@@ -434,23 +449,30 @@ func solve_volumes()->void:
 
 func separate_folds()->void:
     if self_distance<=0.:return
-    var bins:Dictionary={}
+    constraint_bins.clear()
+    bin_next.resize(position.size())
+    bin_next.fill(-1)
+    var separation_sq:=self_distance*self_distance
     for i in position.size():
         var cell:=Vector3i((position[i]/self_distance).floor())
         for x in range(-1,2):
             for y in range(-1,2):
                 for z in range(-1,2):
                     var bucket:=cell+Vector3i(x,y,z)
-                    if not bins.has(bucket):continue
-                    for j:int in bins[bucket]:
+                    var chain:Vector2i=constraint_bins.get(bucket,Vector2i(-1,-1))
+                    var j:=chain.x
+                    while j>=0:
                         var delta:=position[i]-position[j]
-                        var d:=delta.length()
-                        if d>=self_distance or d<.000001 or edge_keys.has(Vector3i(j,i,0)) or rest[j].distance_squared_to(rest[i])<self_distance*self_distance:continue
-                        var correction:=delta*(.5*(self_distance-d)/d)
-                        position[i]+=correction
-                        position[j]-=correction
-        if not bins.has(cell):bins[cell]=[]
-        bins[cell].append(i)
+                        var squared:=delta.length_squared()
+                        if squared<separation_sq and squared>=1.e-12 and not edge_keys.has(Vector3i(j,i,0)) and rest[j].distance_squared_to(rest[i])>=separation_sq:
+                            var d:=sqrt(squared)
+                            var correction:=delta*(.5*(self_distance-d)/d)
+                            position[i]+=correction
+                            position[j]-=correction
+                        j=bin_next[j]
+        var own:Vector2i=constraint_bins.get(cell,Vector2i(i,-1))
+        if own.y>=0:bin_next[own.y]=i
+        constraint_bins[cell]=Vector2i(own.x,i)
 
 func solve_hold(h:float)->void:
     var ids:PackedInt32Array=hold.ids
