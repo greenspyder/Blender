@@ -88,7 +88,7 @@ func make_segment(segment:Array)->void:
  body.ground_mask=profile.ground_mask
  body.max_contacts_reported=8
  body.can_sleep=false
- body.continuous_cd=kind in ["foot","head","hand"]
+ body.continuous_cd=kind in ["foot","head","hand","forearm","shin"]
  body.linear_damp=settings.linear_drag
  body.angular_damp=settings.angular_drag
  var collider:=CollisionShape3D.new()
@@ -320,3 +320,37 @@ func present()->void:
   skin.set_bone_pose_rotation(id,target.basis.orthonormalized().get_rotation_quaternion())
   if role=="pelvis":skin.set_bone_pose_position(id,target.origin)
   max_gap=maxf(max_gap,physical.origin.distance_to(skin.to_global(skin.get_bone_global_pose(id).origin)))
+
+## Ajusta o volume físico ao bind apresentado usando amostras de pele do perfil.
+## Mantém os rigid bodies, máscaras e limites existentes.
+func fit_skin_contact(volumes: Array) -> void:
+ for volume: Dictionary in volumes:
+  var role: String = volume.role
+  if role not in ["pelvis","lumbar","chest","head"]:continue
+  var collider: CollisionShape3D = bodies[role].get_child(0)
+  var to_shape := collider.global_transform.affine_inverse()
+  var points := PackedVector3Array()
+  for witness: Array in volume.witnesses:
+   points.append(to_shape * Vector3(witness[0]))
+  if points.size()<8:continue
+  var fitted := ConvexPolygonShape3D.new()
+  fitted.points = points
+  fitted.margin = leg * .002
+  collider.shape = fitted
+
+## Extremo do volume na direção oposta à normal no mundo.
+static func support_coordinate(shape: Shape3D, frame: Transform3D, normal: Vector3) -> float:
+ var local := frame.basis.transposed() * normal
+ var origin := normal.dot(frame.origin)
+ if shape is ConvexPolygonShape3D:
+  var lowest := INF
+  for point: Vector3 in shape.points:
+   lowest = minf(lowest,local.dot(point))
+  return origin+lowest
+ if shape is CapsuleShape3D:
+  return origin-shape.radius*local.length()-absf(local.y)*(shape.height*.5-shape.radius)
+ if shape is BoxShape3D:
+  return origin-local.abs().dot(shape.size)*.5
+ if shape is SphereShape3D:
+  return origin-shape.radius*local.length()
+ return origin

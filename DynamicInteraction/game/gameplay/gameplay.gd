@@ -53,6 +53,7 @@ func _ready()->void:
     interaction_mode.configure(core.skin.get_parent(),core)
     add_child(cloth)
     cloth.configure(self,interaction_mode.picker)
+    core.fit_skin_contact(cloth.envelope.volumes)
     interaction_mode.cloth=cloth
     hip_contact.configure(core.skin.get_parent())
     customizations.load_all()
@@ -289,26 +290,19 @@ func tick(dt:float)->void:
         pelvis.basis=lying*pelvis.basis
         sk.set_bone_global_pose(solver.bones.pelvis,pelvis)
     var lowest:=INF
+    var ground:Node3D=$Ground
+    var normal:=ground.global_basis.y.normalized()
     for role in core.bodies:
         if kneeling and role not in ["shin_l","shin_r","thigh_l","thigh_r"]:continue
         if not kneeling and role not in ["head","pelvis","lumbar","chest"]:continue
         var shape:CollisionShape3D=core.bodies[role].get_child(0)
         var frame:Transform3D=sk.global_transform*solver.pose(role)*core.offsets[role]*shape.transform
-        var extent:=0.
-        if shape.shape is CapsuleShape3D:
-            extent=shape.shape.radius+absf(frame.basis.y.y)*(shape.shape.height*.5-shape.shape.radius)
-        elif shape.shape is BoxShape3D:
-            var size_:Vector3=shape.shape.size
-            extent=.5*Vector3(frame.basis.x.y,frame.basis.y.y,frame.basis.z.y).abs().dot(size_)
-        elif shape.shape is SphereShape3D:extent=shape.shape.radius
-        lowest=minf(lowest,frame.origin.y-extent)
-    var normal:Vector3=$Ground.global_basis.y
-    var current:=sk.to_global(pelvis.origin)
-    var floor_y:float=$Ground.global_position.y-(normal.x*(current.x-$Ground.global_position.x)+normal.z*(current.z-$Ground.global_position.z))/maxf(.1,normal.y)
+        lowest=minf(lowest,core.support_coordinate(shape.shape,frame,normal))
+    var floor_coordinate:=normal.dot(ground.global_position)
     var clearance:=0.
     if not transition_from.is_empty() and not kneeling:
         clearance=sin(PI*clampf(transition_elapsed/transition_duration,0.,1.))*.16*core.leg
-    pelvis.origin+=sk.global_basis.inverse()*Vector3.UP*(floor_y-lowest-core.leg*.025+clearance)
+    pelvis.origin+=sk.global_basis.inverse()*normal*(floor_coordinate-lowest-core.leg*.002+clearance)
     sk.set_bone_global_pose(solver.bones.pelvis,pelvis)
     balance.contacts.clear()
     solver.calculate_mass()

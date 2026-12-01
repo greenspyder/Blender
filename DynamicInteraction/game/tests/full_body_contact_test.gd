@@ -3,7 +3,6 @@ extends "res://tests/horizontal_leg_release_test.gd"
 
 var model_name := ""
 var surface_nodes: Array = []
-var bounds_from_picker := {}
 var normal := Vector3.UP
 var plane_height := 0.
 var skin_depths := PackedFloat32Array()
@@ -23,7 +22,11 @@ func shape_depth(collider: CollisionShape3D) -> float:
     var frame := collider.global_transform
     var n := frame.basis.transposed() * normal
     var radius := 0.
-    if collider.shape is CapsuleShape3D:
+    if collider.shape is ConvexPolygonShape3D:
+        var minimum := INF
+        for vertex: Vector3 in collider.shape.points:minimum = minf(minimum,n.dot(vertex))
+        radius = -minimum
+    elif collider.shape is CapsuleShape3D:
         radius = collider.shape.radius * n.length() + absf(n.y) * (collider.shape.height * .5 - collider.shape.radius)
     elif collider.shape is BoxShape3D:
         radius = n.abs().dot(collider.shape.size) * .5
