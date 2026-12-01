@@ -4,6 +4,7 @@ const Muscle=preload("res://rig/active/muscle_profile.gd")
 const Pose=preload("res://rig/active/pose_reference.gd")
 const PoseLibrary=preload("res://rig/active/pose_library.gd")
 const PoseEditor=preload("res://rig/active/pose_editor.gd")
+const PosturalMemory=preload("res://rig/active/postural_memory.gd")
 enum ReferenceMode { AUTOMATIC, CUSTOM, FREE }
 const REFERENCE_MODES:=["Automático","Personalizado","Livre"]
 const CUSTOM_PATH:="user://active_ragdoll.cfg"
@@ -12,6 +13,7 @@ const NAMES:=["Rigidez (s⁻²)","Amortecimento relativo","Força máxima (N)","
 @export var muscles:Muscle
 @export_enum("Animated","Active","Relaxed","Passive","Recovery") var initial_state:=1
 @export_enum("Completo","Econômico") var quality:=0
+@export var postural_intelligence:=false
 var core:=Core.new()
 var original:Muscle
 var custom:Muscle
@@ -41,6 +43,7 @@ var previous_hz:int
 var physical_support:="Sem apoio"
 var mode:=ReferenceMode.AUTOMATIC
 var pose_reference:=Pose.new()
+var postural_memory:=PosturalMemory.new()
 var pose_library:=PoseLibrary.new()
 var pose_draft:Dictionary={}
 var pose_title:="Postura atual"
@@ -99,6 +102,8 @@ func _ready()->void:
     configure_space()
     create_seat()
     pose_reference.configure(solver,muscles,balance.length_scale)
+    if postural_intelligence:
+        for role in Pose.ROLES:postural_memory.limits[role]=pose_reference.limits(role)
     pose_library_error=pose_library.load_all()
     if pose_editor!=null:pose_editor.update_saved()
     if pose_library_error!=OK and pose_editor!=null:pose_editor.message.text="Arquivo de poses indisponível · "+error_string(pose_library_error)
@@ -177,6 +182,25 @@ func adjust_reference(dt:float)->void:
         if movement==1:swing=profile.walk_arm_swing*sin(TAU*(elapsed/.98+i*.5))
         elif movement==6:swing=12.*smoothstep(0.,1.2,elapsed)
         preview["swing_"+side]=Vector3(swing,0.,0.)
+    if postural_intelligence and mode==ReferenceMode.AUTOMATIC and movement==0:
+        var velocity:=Vector3.ZERO
+        for role in core.bodies:
+            var b:RigidBody3D=core.bodies[role]
+            velocity+=b.linear_velocity*(b.mass/core.profile.mass_kg)
+        var com_speed:=Vector3(velocity.x,0.,velocity.z).length()
+        var captured:=pose_reference.capture(core.physical_pose,seat.visible)
+        var held:bool=not core.held_roles.is_empty()
+        var saturated:=false
+        for role in core.applied_torque:
+            if (core.applied_torque[role] as Vector3).length()>muscles.max_torque[muscles.group(role)]*.9:
+                saturated=true
+                break
+        postural_memory.effort_high=saturated
+        postural_memory.observe(dt,com_speed,core.rms,held,core.state,core.active_support,captured.angles,captured.travel)
+        var blended:=postural_memory.blend(preview)
+        preview.travel=blended.travel
+        preview.lumbar=blended.lumbar
+        preview.chest=blended.chest
     if movement==7 and not fall_started and elapsed>1.:
         fall_started=true
         select_state(3)
