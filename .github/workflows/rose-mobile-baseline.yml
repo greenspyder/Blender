@@ -2,7 +2,7 @@ name: ROSE 1.3.5.1.4 baseline
 on:
   push:
     branches: [rose/mobile-physics-stabilization-1.3.5.1.4]
-    paths: [.github/workflows/rose-mobile-baseline.yml]
+    paths: [.github/workflows/rose-mobile-baseline.yml, DynamicInteraction/game/tests/horizontal_leg_release_test.gd]
 permissions:
   contents: read
 jobs:
