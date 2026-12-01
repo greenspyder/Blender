@@ -79,6 +79,24 @@ func apply(pose:Dictionary)->void:
             current.origin=skeleton.to_local(origin*pelvis_in_origin)
         skeleton.set_bone_global_pose(id,current)
 
+## Escreve apenas as funções regionais (braços/pernas), interpolando do estado
+## atual em direção à pose memorizada. Preserva o tronco/pelve do floor_pose.
+func apply_roles(pose:Dictionary,roles:Array,factor:float)->void:
+    var skeleton:Skeleton3D=solver.sk
+    for role in roles:
+        if not pose.angles.has(role):continue
+        var id:int=solver.bones[role]
+        var rest:Transform3D=rests[role]
+        var current:=skeleton.get_bone_global_pose(id)
+        var frame:=joint_basis(role)
+        var target_basis:=frame*Basis.from_euler(clamp_angles(role,pose.angles[role])*PI/180.)*frame.inverse()*rest.basis
+        if solver.profile.PARENTS.has(role):
+            var parent:String=solver.profile.PARENTS[role]
+            var parent_pose:Transform3D=solver.pose(parent)
+            target_basis=parent_pose.basis.orthonormalized()*Transform3D(rests[parent]).basis.orthonormalized().inverse()*target_basis
+        current.basis=Basis(current.basis.orthonormalized().get_rotation_quaternion().slerp(target_basis.orthonormalized().get_rotation_quaternion(),factor))
+        skeleton.set_bone_global_pose(id,current)
+
 func snapshot()->Dictionary:
     var skeleton:Skeleton3D=solver.sk
     var rotations:Dictionary={}

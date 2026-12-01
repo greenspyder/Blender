@@ -1,0 +1,87 @@
+"""Generate the reproducible ROSE gameplay ZIP from a committed branch revision."""
+import argparse
+import hashlib
+import subprocess
+import tempfile
+import zipfile
+from pathlib import Path, PurePosixPath
+
+PROJECT = "DynamicInteraction/game"
+PACKAGE_NAME = "ROSE_1_3_5_1_3_Physics_Postural_Integration.zip"
+EXCLUDED_DIRECTORIES = {"authoring", "tests", "tools", "tutorial", ".godot"}
+EXCLUDED_EXTENSIONS = {".blend", ".blend1", ".mp4", ".mkv", ".mov", ".ogv", ".webm", ".py"}
+PROJECT_NOTICE = """# ROSE 1.3.5.1.3 · Physics & Postural Integration
+
+Importe este ZIP no Godot 4.7.2 ou extraia a pasta e abra o `project.godot`.
+Execute a cena principal. Os menus **Personagem** e **Vestuário** dão acesso
+às duas personagens e à restauração das peças. A memória postural funciona
+na experiência principal e é reiniciada junto com a cena.
+
+A validação foi realizada no Linux, com toque emulado. A homologação em
+Android físico está pendente. A versão mantém limitações de colisão têxtil
+da 1.3.5.1.1, em especial no arraste rápido da calça da BUBUROSTO.
+"""
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", nargs="?", type=Path, default=Path(PACKAGE_NAME))
+    parser.add_argument("--ref", default="HEAD")
+    args = parser.parse_args()
+    repo = Path(__file__).resolve().parents[1]
+
+    # O conteúdo vem de uma revisão identificável e exclui arquivos não rastreados.
+    with tempfile.TemporaryDirectory() as scratch:
+        listing = subprocess.check_output(
+            ["git", "ls-tree", "-rz", "--name-only", args.ref, "--", PROJECT],
+            cwd=repo,
+        ).decode("utf-8").split("\0")
+        paths = []
+        for filename in sorted(filter(None, listing)):
+            relative = PurePosixPath(filename).relative_to(PROJECT)
+            if (relative.parts[0] in EXCLUDED_DIRECTORIES
+                    or relative.parts[0].startswith("validation")
+                    or relative.suffix in EXCLUDED_EXTENSIONS
+                    or relative.suffix == ".md"):
+                continue
+            paths.append(filename)
+
+        if f"{PROJECT}/project.godot" not in paths:
+            parser.error("project.godot ausente da revisão solicitada")
+        for directory in range(0, len(paths), 100):
+            group = paths[directory:directory + 100]
+            archive_path = Path(scratch) / "source.zip"
+            subprocess.run(
+                ["git", "archive", "--format=zip", "-o", str(archive_path), args.ref, *group],
+                cwd=repo, check=True,
+            )
+            with zipfile.ZipFile(archive_path) as archive:
+                archive.extractall(scratch, group)
+
+        output = args.output.resolve()
+        output.parent.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_STORED) as bundle:
+            for filename in paths:
+                relative = str(PurePosixPath(filename).relative_to(PROJECT))
+                bundle.writestr(relative_info(relative), (Path(scratch) / filename).read_bytes())
+            bundle.writestr(relative_info("LEIA_PRIMEIRO.md"), PROJECT_NOTICE)
+
+        with zipfile.ZipFile(output) as bundle:
+            assert bundle.testzip() is None
+            for filename in paths:
+                relative = str(PurePosixPath(filename).relative_to(PROJECT))
+                assert bundle.read(relative) == (Path(scratch) / filename).read_bytes()
+            print(f"{len(bundle.namelist())} arquivos · {output.stat().st_size} bytes")
+        print(f"{hashlib.sha256(output.read_bytes()).hexdigest()}  {output}")
+
+
+def relative_info(name):
+    # O mesmo commit gera os mesmos bytes em outro Codespace.
+    entry = zipfile.ZipInfo(name, (2026, 12, 1, 0, 0, 0))
+    entry.create_system = 3
+    entry.external_attr = 0o100644 << 16
+    return entry
+
+
+if __name__ == "__main__":
+    main()

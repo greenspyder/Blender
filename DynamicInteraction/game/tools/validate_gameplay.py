@@ -13,10 +13,21 @@ args = parser.parse_args()
 LOGS = ROOT / args.output
 LOGS.mkdir(exist_ok=True, parents=True)
 
-def run(args, env):
-    proc = subprocess.run(['godot', '--headless', '--path', str(ROOT), *args],
-                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                          text=True, timeout=120, env=env)
+# Testes parametrizados: chave = stem, valores = tuplas de argumentos após "--".
+# Os demais testes são executados uma única vez, sem argumentos, como antes.
+PARAMETRIZED = {
+    'wardrobe_recovery_touch_test': [('rose', '20'), ('buburosto', '20')],
+    'loose_integrity_test': [('rose',), ('buburosto',)],
+    'cloth_skin_sweep_test': [('rose',), ('buburosto',)],
+}
+
+def run(args, env, timeout=120):
+    try:
+        proc = subprocess.run(['godot', '--headless', '--path', str(ROOT), *args],
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                              text=True, timeout=timeout, env=env)
+    except subprocess.TimeoutExpired:
+        return False, '(TimeoutExpired após %ds)' % timeout
     return proc.returncode == 0 and 'SCRIPT ERROR' not in proc.stdout and '\nERROR:' not in proc.stdout, proc.stdout
 
 with tempfile.TemporaryDirectory(prefix='rose-validation-') as data_dir:
@@ -37,11 +48,16 @@ with tempfile.TemporaryDirectory(prefix='rose-validation-') as data_dir:
     (LOGS / 'syntax.json').write_text(json.dumps(syntax, indent=2))
     results = []
     for path in sorted((ROOT / 'tests').glob('*.gd')):
-        # A cena salva preferências ao sair. Cada cenário começa com um jogador novo.
         test_env = dict(env, XDG_DATA_HOME=str(Path(data_dir) / path.stem))
-        ok, log = run(['--fixed-fps', '60', '--script', str(path)], test_env)
-        (LOGS / (path.stem + '.log')).write_text(log)
-        results.append({'test':path.stem, 'passed':ok})
-        print(path.stem, 'PASS' if ok else 'FAIL', flush=True)
+        arg_sets = PARAMETRIZED.get(path.stem, [()])
+        for extra in arg_sets:
+            cmd = ['--fixed-fps', '60', '--script', str(path)]
+            if extra:
+                cmd += ['--', *list(extra)]
+            ok, log = run(cmd, test_env)
+            label = path.stem if not extra else '%s(%s)' % (path.stem, ','.join(extra))
+            (LOGS / (label + '.log')).write_text(log)
+            results.append({'test':label, 'passed':ok})
+            print(label, 'PASS' if ok else 'FAIL', flush=True)
     (LOGS / 'results.json').write_text(json.dumps(results, indent=2))
     raise SystemExit(0 if all(r['passed'] for r in results + syntax) else 1)
