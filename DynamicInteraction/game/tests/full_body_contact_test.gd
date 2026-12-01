@@ -1,0 +1,130 @@
+extends "res://tests/horizontal_leg_release_test.gd"
+## Compara casco de contato e pele apresentada contra o mesmo plano real.
+
+var model_name := ""
+var surface_nodes: Array = []
+var bounds_from_picker := {}
+var normal := Vector3.UP
+var plane_height := 0.
+var skin_depths := PackedFloat32Array()
+var shape_depths := PackedFloat32Array()
+var deepest_shapes := {}
+var deepest_meshes := {}
+var tick_cost := PackedFloat32Array()
+
+func new_scenario() -> void:
+    skin_depths.clear()
+    shape_depths.clear()
+    deepest_shapes.clear()
+    deepest_meshes.clear()
+    tick_cost.clear()
+
+func shape_depth(collider: CollisionShape3D) -> float:
+    var frame := collider.global_transform
+    var n := frame.basis.transposed() * normal
+    var radius := 0.
+    if collider.shape is CapsuleShape3D:
+        radius = collider.shape.radius * n.length() + absf(n.y) * (collider.shape.height * .5 - collider.shape.radius)
+    elif collider.shape is BoxShape3D:
+        radius = n.abs().dot(collider.shape.size) * .5
+    elif collider.shape is SphereShape3D:
+        radius = collider.shape.radius * n.length()
+    return maxf(0., plane_height - normal.dot(frame.origin) + radius)
+
+func sample() -> void:
+    var physical := 0.
+    for role: String in g.core.bodies:
+        for collider in g.core.bodies[role].get_children():
+            if collider is CollisionShape3D and not collider.disabled:
+                var d := shape_depth(collider)
+                physical = maxf(physical,d)
+                deepest_shapes[role] = maxf(deepest_shapes.get(role,0.),d * 1000.)
+    shape_depths.append(physical * 1000.)
+    var frames := {}
+    var visual := 0.
+    for surface: Dictionary in surface_nodes:
+        g.interaction_mode.picker.update_surface(surface,frames)
+        var mesh := 0.
+        for vertex in surface.vertices.size():
+            var point: Vector3 = g.interaction_mode.picker.vertex(surface,vertex)
+            mesh = maxf(mesh,plane_height - normal.dot(point))
+        var name_: String = surface.node.name
+        deepest_meshes[name_] = maxf(deepest_meshes.get(name_,0.),mesh * 1000.)
+        visual = maxf(visual,mesh)
+    skin_depths.append(visual * 1000.)
+
+func sample_window(label: String, ticks: int) -> void:
+    new_scenario()
+    for tick in ticks:
+        await physics_frame
+        tick_cost.append(g.tick_us)
+        if tick % 12 == 0:sample()
+    report(label)
+
+func report(label: String) -> void:
+    skin_depths.sort()
+    shape_depths.sort()
+    tick_cost.sort()
+    var count := skin_depths.size()
+    var v95 := skin_depths[ceili(count * .95) - 1]
+    var s95 := shape_depths[ceili(count * .95) - 1]
+    print("CONTACT ", JSON.stringify({"perfil":model_name,"cenario":label,"amostras":count,"visual_max_mm":skin_depths[-1],"visual_p95_mm":v95,"volume_max_mm":shape_depths[-1],"volume_p95_mm":s95,"malhas":deepest_meshes,"segmentos":deepest_shapes,"ragdoll_p95_us":tick_cost[ceili(tick_cost.size() * .95) - 1],"postura":g.posture_status()}))
+    check(g.core.com.is_finite() and is_finite(v95) and is_finite(s95), model_name + " estado finito " + label)
+
+func exercise(profile: Resource) -> void:
+    model_name = profile.character_id
+    g = load("res://gameplay/main.tscn").instantiate()
+    g.profile = profile
+    g.character_catalog = g.character_catalog.duplicate(true)
+    g.character_catalog.characters.assign([profile])
+    root.add_child(g)
+    current_scene = g
+    g.interface.set_minimal(true)
+    g.set_interaction(0)
+    g.cloth.set_quality(0)
+    normal = g.get_node("Ground").global_basis.y.normalized()
+    plane_height = normal.dot(g.get_node("Ground").global_position)
+    surface_nodes.clear()
+    var included: Array = [profile.mesh_roles.skin,profile.mesh_roles.get("face","")]
+    for piece in profile.collision_skin_parts:included.append(piece)
+    for surface: Dictionary in g.interaction_mode.picker.surfaces:
+        if surface.node.visible and String(surface.node.name) in included:surface_nodes.append(surface)
+    check(not surface_nodes.is_empty(), model_name + " superfície corporal")
+    await settle(180)
+    await sample_window("em_pe",90)
+    for posture in [7,8]:
+        g.select_base(posture)
+        await sample_window("transicao_" + str(posture),210)
+        await sample_window("repouso_" + str(posture),120)
+    g.framing.yaw = 0.
+    g.framing.pitch = 55.
+    g.framing.target = g.core.com
+    g.framing.apply(g.camera)
+    var point := leg_touch("l")
+    if point.is_finite():
+        new_scenario()
+        for tick in 120:
+            motion(12, point + Vector2(-60., 24.) * smoothstep(0.,1.,tick / 55.))
+            await physics_frame
+            tick_cost.append(g.tick_us)
+            if tick % 12 == 0:sample()
+        touch(12,point,false)
+        report("arraste_perto_do_chao")
+    else:
+        check(false,model_name + " sem pega para o gesto junto ao piso")
+    g.select_base(0)
+    await settle(240)
+    var omega := Vector3.RIGHT * 3.
+    for body: RigidBody3D in g.core.bodies.values():
+        body.apply_central_impulse((Vector3.UP * 1.5 + omega.cross(body.global_position-g.core.com)) * body.mass)
+        var inverse := body.get_inverse_inertia_tensor()
+        if absf(inverse.determinant()) > .000001:body.apply_torque_impulse(inverse.inverse() * omega)
+    await sample_window("queda",240)
+    g.free()
+
+func run() -> void:
+    root.size = Vector2i(480,800)
+    for profile: Resource in load("res://gameplay/ui/characters.tres").characters:
+        await exercise(profile)
+    print("Corpo e piso · ", failures)
+    quit(int(not failures.is_empty()))
