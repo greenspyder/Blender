@@ -67,7 +67,7 @@ func classify_supports(active_support:Array)->void:
 		else:
 			contacts_only.append(role)
 
-func observe(dt:float, com_speed:float, rms:float, held:bool, state:int, active_support:Array, captured_angles:Dictionary, captured_travel:Vector3)->void:
+func observe(dt:float, com_speed:float, rms:float, held:bool, state:int, active_support:Array, captured_angles:Dictionary, captured_travel:Vector3, settled_on_seat:bool=false)->void:
 	classify_supports(active_support)
 	suspended = false
 	if held:
@@ -84,7 +84,8 @@ func observe(dt:float, com_speed:float, rms:float, held:bool, state:int, active_
 			return
 		if effective_supports.is_empty():
 			suspended = true
-		var stable:bool = com_speed < MAX_COM_SPEED and rms < MAX_RMS
+		# Uma postura quieta sobre o assento pode divergir da referência livre.
+		var stable:bool = com_speed < MAX_COM_SPEED and (rms < MAX_RMS or settled_on_seat)
 		var viable:bool = within_limits(captured_angles, captured_travel)
 		var low_effort:bool = (not effort_high) and state in [0, 1, 2]
 		if not (stable and viable and low_effort):

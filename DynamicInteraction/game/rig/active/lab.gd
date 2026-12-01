@@ -238,7 +238,14 @@ func postural_region(dt:float)->void:
     # sustentação o RMS é a métrica barata de proximidade.
     if postural_memory.armed and not held:
         var c:=pose_reference.capture(core.physical_pose,seat.visible)
-        postural_memory.observe(dt,com_speed,core.rms,held,core.state,core.active_support,c.angles,c.travel)
+        var settled_on_seat:=false
+        if seat.visible and core.bodies.pelvis.support_body==seat:
+            settled_on_seat=true
+            for body:RigidBody3D in core.bodies.values():
+                if body.linear_velocity.length_squared()>.0625 or body.angular_velocity.length_squared()>1.:
+                    settled_on_seat=false
+                    break
+        postural_memory.observe(dt,com_speed,core.rms,held,core.state,core.active_support,c.angles,c.travel,settled_on_seat)
     else:
         postural_memory.observe(dt,com_speed,core.rms,held,core.state,core.active_support,{},Vector3.ZERO)
     # Acomodação regional de braços e pernas em direção à memória, 'throttled' para

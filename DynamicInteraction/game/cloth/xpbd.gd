@@ -53,6 +53,8 @@ var sample_ids:Array[Vector4i]=[]
 var sample_weights:Array[Vector4]=[]
 var sample_nearest:=PackedInt32Array()
 var sample_margin:=0.
+var sample_mass:Array[float]=[]
+var stitch_mass:Array[float]=[]
 var surface_weights:Dictionary={}
 var plane_distances:=PackedFloat32Array()
 var contact_velocities:=PackedVector3Array()
@@ -126,6 +128,7 @@ func set_material(profile:Resource)->void:
         var mat:Resource=material if particle_materials.is_empty() else particle_materials[edge[0]]
         edge_compliance[j]=mat.bend if edge[3] else mat.stretch
         edge_strain[j]=mat.strain_limit
+    prepare_contact_masses()
     wake()
 func wake()->void:
     sleeping=false;quiet_steps=0
@@ -336,6 +339,25 @@ func step(h:float,colliders:Array=[])->void:
     sleeping=quiet_steps>120 and targets.is_empty()
 # Resolve o contato no tecido visível, inclusive quando os nós do reticulado
 # ficam fora da malha. A correção é distribuída pelos pesos do ponto tocado.
+func prepare_contact_masses()->void:
+    sample_mass.resize(sample_ids.size())
+    for i in sample_ids.size():
+        var ids:=sample_ids[i]
+        var weights:=sample_weights[i]
+        var denominator:=0.
+        for k in 4:denominator+=inverse_mass[ids[k]]*weights[k]*weights[k]
+        sample_mass[i]=denominator
+    stitch_mass.resize(stitches.size())
+    for i in stitches.size():
+        var stitch:Array=stitches[i]
+        var a:Vector4i=stitch[0]
+        var wa:Vector4=stitch[1]
+        var b:Vector4i=stitch[2]
+        var wb:Vector4=stitch[3]
+        var denominator:=0.
+        for k in 4:denominator+=inverse_mass[a[k]]*wa[k]*wa[k]+inverse_mass[b[k]]*wb[k]*wb[k]
+        stitch_mass[i]=denominator
+
 func solve_surface_contacts(swept:bool,h:float,skin_margin:float)->void:
     for i in sample_ids.size():
         var candidates:Array=nearby[sample_nearest[i]]
@@ -343,10 +365,8 @@ func solve_surface_contacts(swept:bool,h:float,skin_margin:float)->void:
         var ids:=sample_ids[i]
         var weights:=sample_weights[i]
         var point:=Vector3.ZERO
-        var denom:=0.
-        for k in 4:
-            point+=position[ids[k]]*weights[k]
-            denom+=inverse_mass[ids[k]]*weights[k]*weights[k]
+        var denom:=sample_mass[i]
+        for k in 4:point+=position[ids[k]]*weights[k]
         if denom<.000001:continue
         var old:=Vector3.ZERO
         if swept:old=previous[ids.x]*weights.x+previous[ids.y]*weights.y+previous[ids.z]*weights.z+previous[ids.w]*weights.w
@@ -398,16 +418,15 @@ func solve_surface_plane(plane:Dictionary)->void:
 
 # Continuidade do tecido nos limites dos reticulados de cada perna.
 func solve_stitches()->void:
-    for stitch in stitches:
+    for i in stitches.size():
+        var stitch:Array=stitches[i]
         var a:Vector4i=stitch[0]
         var wa:Vector4=stitch[1]
         var b:Vector4i=stitch[2]
         var wb:Vector4=stitch[3]
         var rel:=Vector3.ZERO
-        var denom:=0.
-        for k in 4:
-            rel+=position[a[k]]*wa[k]-position[b[k]]*wb[k]
-            denom+=inverse_mass[a[k]]*wa[k]*wa[k]+inverse_mass[b[k]]*wb[k]*wb[k]
+        var denom:=stitch_mass[i]
+        for k in 4:rel+=position[a[k]]*wa[k]-position[b[k]]*wb[k]
         var length_:=rel.length()
         if length_<.000001 or denom<.000001:continue
         var corr:=rel*((length_-float(stitch[4]))/(length_*denom))

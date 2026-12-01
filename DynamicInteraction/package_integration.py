@@ -8,6 +8,7 @@ from pathlib import Path, PurePosixPath
 
 PROJECT = "DynamicInteraction/game"
 PACKAGE_NAME = "ROSE_1_3_5_1_3_Physics_Postural_Integration.zip"
+CONTACT_PACKAGE_NAME = "ROSE_1_3_5_1_5_Physical_Contact_Cloth_Architecture.zip"
 MOBILE_PACKAGE_NAME = "ROSE_1_3_5_1_4_Mobile_Physics_Stabilization.zip"
 EXCLUDED_DIRECTORIES = {"authoring", "tests", "tools", "tutorial", ".godot"}
 EXCLUDED_EXTENSIONS = {".blend", ".blend1", ".mp4", ".mkv", ".mov", ".ogv", ".webm", ".py"}
@@ -36,11 +37,24 @@ limitações de colisão.
 """
 
 
+CONTACT_NOTICE = """# ROSE 1.3.5.1.5 · Physical Contact & Cloth Architecture
+
+Importe este ZIP no Godot 4.7.2 ou abra o project.godot após a extração.
+Rosé e BUBUROSTO estão disponíveis no menu Personagem. Use Vestuário
+para selecionar e restaurar peças.
+
+O checkpoint da edição detalha a colisão física e visual, os ensaios de
+vestuário e as limitações. A homologação em Android físico segue pendente.
+"""
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", nargs="?", type=Path)
     parser.add_argument("--ref", default="HEAD")
-    parser.add_argument("--mobile", action="store_true")
+    edition = parser.add_mutually_exclusive_group()
+    edition.add_argument("--mobile", action="store_true")
+    edition.add_argument("--contact", action="store_true")
     args = parser.parse_args()
     repo = Path(__file__).resolve().parents[1]
 
@@ -72,9 +86,12 @@ def main():
             with zipfile.ZipFile(archive_path) as archive:
                 archive.extractall(scratch, group)
 
-        filename = MOBILE_PACKAGE_NAME if args.mobile else PACKAGE_NAME
+        filename, notice = PACKAGE_NAME, PROJECT_NOTICE
+        if args.mobile:
+            filename, notice = MOBILE_PACKAGE_NAME, MOBILE_NOTICE
+        elif args.contact:
+            filename, notice = CONTACT_PACKAGE_NAME, CONTACT_NOTICE
         output = (args.output or Path(filename)).resolve()
-        notice = MOBILE_NOTICE if args.mobile else PROJECT_NOTICE
         output.parent.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_STORED) as bundle:
             for filename in paths:
