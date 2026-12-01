@@ -20,6 +20,12 @@ A projeção final identifica a maior penetração na malha visível usando os p
 
 Passaram `loose_integrity_test` e `cloth_skin_sweep_test` nos dois perfis e `wardrobe_integration_test`. Na calça da BUBUROSTO, o alongamento máximo final passou de 1,804× para 1,326×, o P99 ficou em 1,111× e o tecido manteve 4 mm de distância mínima do piso. A diferença de caimento medido entre os materiais Leve e Rígido passou de 0,189 mm para 0,269 mm. O catálogo restaurou 20/20 peças por perfil nos gestos emulados.
 
+## Transições no chão
+
+A [regressão da revisão anterior](https://github.com/greenspyder/Blender/actions/runs/46697432852) aprovou 63/64 execuções. A BUBUROSTO ainda podia travar na transição para de bruços quando já vinha da sequência ajoelhada e de costas. A orientação intermediária mudava o extremo do colisor após o primeiro ajuste ao piso. O compositor agora recalcula a altura de apoio depois da interpolação das posturas deitadas, antes do Active Body aplicar as forças. A segunda correção só eleva o necessário, aproveitando a folga já prevista na primeira passagem.
+
+A sequência original passou em Linux na revisão corrigida. Também foram executadas variações de fase inicial, o teste de retenção regional da perna e o ensaio separado da pele e dos volumes no piso. As próximas capturas usam uma grade visual de 25 cm no piso da cena e ocultam o acessório que bloqueava parte do enquadramento. Essa apresentação só é ativada no script de captura.
+
 ## Continuação
 
 Consolidar a regressão, as capturas em Godot, o perfil pareado contra a 1.3.5.1.4 e a validação do ZIP final. Conferir a frequência e os picos de penetração residual por cenário, o custo físico, as alocações e a integridade do pacote extraído nos dois perfis. A validação no Samsung Galaxy S25 fica com Lucas.

@@ -113,6 +113,18 @@ func report(label: String) -> void:
         check(v95 < 35., model_name + " pele abaixo de 35 mm " + label)
     check(g.core.com.is_finite() and is_finite(v95) and is_finite(s95), model_name + " estado finito " + label)
 
+func prepare_capture(ground: MeshInstance3D) -> void:
+    var grid := Image.create_empty(64, 64, false, Image.FORMAT_RGB8)
+    grid.fill(Color("#484453"))
+    grid.fill_rect(Rect2i(0, 0, 64, 2), Color("#746d81"))
+    grid.fill_rect(Rect2i(0, 0, 2, 64), Color("#746d81"))
+    var material := StandardMaterial3D.new()
+    material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    material.albedo_texture = ImageTexture.create_from_image(grid)
+    material.uv1_scale = Vector3(32.,32.,1.)
+    ground.material_override = material
+    g.cloth.accessory.hide()
+
 func exercise(profile: Resource) -> void:
     model_name = profile.character_id
     g = load("res://gameplay/main.tscn").instantiate()
@@ -124,8 +136,11 @@ func exercise(profile: Resource) -> void:
     g.interface.set_minimal(true)
     g.set_interaction(0)
     g.cloth.set_quality(0)
-    normal = g.get_node("Ground").global_basis.y.normalized()
-    plane_height = normal.dot(g.get_node("Ground").global_position)
+    var ground: MeshInstance3D = g.get_node("Ground")
+    normal = ground.global_basis.y.normalized()
+    plane_height = normal.dot(ground.global_position)
+    if OS.has_environment("ROSE_CONTACT_CAPTURE"):
+        prepare_capture(ground)
     surface_nodes.clear()
     var included: Array = [profile.mesh_roles.skin,profile.mesh_roles.get("face","")]
     for piece in profile.collision_skin_parts:included.append(piece)

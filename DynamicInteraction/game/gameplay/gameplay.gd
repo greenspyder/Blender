@@ -289,6 +289,11 @@ func tick(dt:float)->void:
         if prone:lying=Basis(Vector3.BACK,PI)*lying
         pelvis.basis=lying*pelvis.basis
         sk.set_bone_global_pose(solver.bones.pelvis,pelvis)
+    fit_floor_reference(kneeling)
+    balance.contacts.clear()
+
+func fit_floor_reference(kneeling:bool,lift_only:=false)->void:
+    var pelvis:=solver.pose("pelvis")
     var lowest:=INF
     var ground:Node3D=$Ground
     var normal:=ground.global_basis.y.normalized()
@@ -300,11 +305,12 @@ func tick(dt:float)->void:
         lowest=minf(lowest,core.support_coordinate(shape.shape,frame,normal))
     var floor_coordinate:=normal.dot(ground.global_position)
     var clearance:=0.
-    if not transition_from.is_empty() and not kneeling:
+    if not transition_from.is_empty() and not kneeling and not lift_only:
         clearance=sin(PI*clampf(transition_elapsed/transition_duration,0.,1.))*.16*core.leg
-    pelvis.origin+=sk.global_basis.inverse()*normal*(floor_coordinate-lowest-core.leg*.002+clearance)
+    var shift:=floor_coordinate-lowest-core.leg*.002+clearance
+    if lift_only:shift=maxf(0.,shift)
+    pelvis.origin+=sk.global_basis.inverse()*normal*shift
     sk.set_bone_global_pose(solver.bones.pelvis,pelvis)
-    balance.contacts.clear()
     solver.calculate_mass()
 
 func adjust_reference(dt:float)->void:
@@ -395,6 +401,9 @@ func tick_reference(dt:float)->void:
         observation_time=.05
     composer.advance(dt)
     super(dt)
+    # A rotação intermediária muda o ponto mais baixo do volume no piso.
+    if mode==ReferenceMode.AUTOMATIC and composer.base in [7,8] and rise_from_knees==0. and not transition_from.is_empty():
+        fit_floor_reference(false,true)
     if mode==ReferenceMode.AUTOMATIC and composer.base==1 and seat.visible:
         align_seated_reference()
 
