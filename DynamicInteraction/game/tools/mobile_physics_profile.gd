@@ -104,6 +104,10 @@ func run() -> void:
         expect(visible(id) and old_item.get_ref() == null,"restauração em " + id)
         await close_menu()
     expect(detach.size() == 6 and maximum_step<game.core.leg*.35,"continuidade após desprender")
+    if not "base" in args:
+        # Passos máximos medidos com os mesmos gestos na 1.3.5.1.5.
+        var baseline_steps := {"rose": .095961, "buburosto": .084220}
+        expect(maximum_step <= float(baseline_steps[model]), "passo máximo frente à 1.3.5.1.5")
     print("MOBILE_PROFILE ",JSON.stringify({"perfil":model,"amostras":cloth_us.size(),"tick_media_ms":mean(tick_us)*.001,"tick_p95_ms":percentile(tick_us,.95)*.001,"tick_p99_ms":percentile(tick_us,.99)*.001,"cloth_p50_ms":percentile(cloth_us,.50)*.001,"cloth_p95_ms":percentile(cloth_us,.95)*.001,"ragdoll_p95_ms":percentile(body_us,.95)*.001,"volumes_p95_ms":percentile(envelope_us,.95)*.001,"worn_p95_ms":percentile(worn_us,.95)*.001,"colisao_p95_ms":percentile(solve_us,.95)*.001,"desprender_mediana_ms":percentile(detach,.5),"desprender_max_ms":percentile(detach,1.),"preparacao_p95_ms":percentile(prepare,.95),"vestida_particulas_max":worn_nodes,"vestida_restricoes_max":live_constraints,"particulas_max":particles,"distancias_max":distances,"tetraedros_max":volumes,"passo_max_mm":maximum_step*1000.,"memoria_amostrada_inicial":memory_before,"memoria_amostrada_final":Performance.get_monitor(Performance.MEMORY_STATIC),"falhas":issues}))
     game.free()
     quit(int(not issues.is_empty()))

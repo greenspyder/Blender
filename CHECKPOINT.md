@@ -86,3 +86,12 @@ SHA-256 do ZIP
 As evidências acima pertencem à primeira candidata da 1.3.5.2. A memória postural, a regressão de contato corporal e as capturas dos pés já foram verificadas. A candidata têxtil permanece aberta porque houve dois picos maiores e o maior deslocamento das partículas aumentou. O pacote com o SHA-256 acima é o da candidata anterior.
 
 O perfil de continuidade localizou o maior deslocamento da Rosé na blusa em contato com o tronco e o da BUBUROSTO na calça em contato próximo do piso. A troca isolada do histórico temporal dos proxies, a projeção do dedo pela malha apresentada e um limite cumulativo para a translação comum reproduziram os picos com variação pequena. Subtrair toda a translação comum da velocidade reduziu parte da resposta, mas aumentou a frequência de interseções. A etapa seguinte restringe a propagação do movimento e mede novamente os mesmos gestos.
+
+
+### Continuidade da peça solta
+
+A integração agora limita quanto o reticulado todo pode avançar em um tick, antes de reconstruir as velocidades, a partir da escala espacial da peça. Se um ponto excede esse curso, todos os pontos avançam pela mesma fração do deslocamento. Isso preserva uma trajetória contínua e evita cortar apenas a partícula mais rápida ou esconder a correção no desenho.
+
+Ensaios locais de cena principal passaram nos dois perfis. O maior passo caiu para 92,60 mm na Rosé e 71,26 mm na BUBUROSTO, abaixo de 95,96 mm e 84,22 mm da 1.3.5.1.5. As contagens acima de 5 mm foram 340/440 (candidata/base) na Rosé e 314/386 na BUBUROSTO. Passaram também a integridade das peças e 20 restaurações de catálogo por perfil. A solução com subpassos sob carga aumentou o passo máximo e o custo em parte dos ensaios e foi descartada.
+
+Pendente na revisão publicada: executar a suíte final do código e capturar a cena com o novo tratamento. Os picos transitórios de profundidade continuam documentados abaixo da prioridade de continuidade e frequência. Comparar o novo pacote e registrar a revisão validada depois do CI.

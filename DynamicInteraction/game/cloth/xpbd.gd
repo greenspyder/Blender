@@ -5,6 +5,9 @@ const Profile=preload("res://cloth/material_profile.gd")
 const FLOOR_TRANSLATION_SHARE:=.46
 const SKIN_TRANSLATION_GAIN:=1.5
 const SURFACE_CORRECTION_LIMIT:=.052
+# A travessia máxima do reticulado corresponde a cerca de meia célula por
+# tick solto de 60 Hz. sample_margin é o comprimento de uma diagonal da célula.
+const SURFACE_TRAVEL_RATE:=.34*60.
 var material:=Profile.new()
 var position:=PackedVector3Array()
 var previous:=PackedVector3Array()
@@ -289,6 +292,8 @@ func step(h:float,colliders:Array=[])->void:
                     else:p=project(position[i],collider,particle_thickness[i])
                     if not p.is_equal_approx(position[i]):contacts+=1;position[i]=p
         collision_us+=Time.get_ticks_usec()-start_contacts
+    if not sample_ids.is_empty():
+        limit_surface_travel(h)
     # Impulsos de restrição internos não criam energia cinética líquida.
     var available:=0.
     var kinetic:=0.
@@ -340,6 +345,19 @@ func step(h:float,colliders:Array=[])->void:
             peak_speed*=scale_
     quiet_steps=quiet_steps+1 if peak_speed<.012 and hold.is_empty() else 0
     sleeping=quiet_steps>120 and targets.is_empty()
+# Uma correção em uma partícula pode cruzar uma região inteira da pele no
+# tick seguinte. Avança a configuração toda pela mesma fração, antes de
+# reconstruir as velocidades. A malha recebe o próprio estado do solver.
+func limit_surface_travel(h:float)->void:
+    var longest_step_sq:=0.
+    for i in particle_ids:
+        longest_step_sq=maxf(longest_step_sq,position[i].distance_squared_to(previous[i]))
+    var travel_limit:=sample_margin*SURFACE_TRAVEL_RATE*h
+    if longest_step_sq<=travel_limit*travel_limit:return
+    var progress:=travel_limit/sqrt(longest_step_sq)
+    for i in particle_ids:
+        position[i]=previous[i].lerp(position[i],progress)
+
 # Resolve o contato no tecido visível, inclusive quando os nós do reticulado
 # ficam fora da malha. A correção é distribuída pelos pesos do ponto tocado.
 func prepare_contact_masses()->void:

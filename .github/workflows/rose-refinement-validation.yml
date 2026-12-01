@@ -48,6 +48,7 @@ jobs:
           for probe in unsupported_leg_release_test cloth_skin_sweep_test; do
             cp "DynamicInteraction/game/tests/$probe.gd" "$RUNNER_TEMP/base/DynamicInteraction/game/tests/"
           done
+          cp DynamicInteraction/game/tools/mobile_physics_profile.gd "$RUNNER_TEMP/base/DynamicInteraction/game/tools/"
       - name: Measure both versions on the same runner
         shell: bash
         run: |
@@ -60,7 +61,7 @@ jobs:
             XDG_DATA_HOME="$RUNNER_TEMP/leg-$edition" godot --headless --path "$project" --fixed-fps 60 -s res://tests/unsupported_leg_release_test.gd -- "$edition" | tee "$RUNNER_TEMP/comparison/leg-$edition.log"
             for profile in rose buburosto; do
               XDG_DATA_HOME="$RUNNER_TEMP/cloth-$edition-$profile" godot --headless --path "$project" --fixed-fps 60 -s res://tests/cloth_skin_sweep_test.gd -- "$profile" "$edition" | tee "$RUNNER_TEMP/comparison/cloth-$edition-$profile.log"
-              XDG_DATA_HOME="$RUNNER_TEMP/perf-$edition-$profile" godot --headless --path "$project" --fixed-fps 60 -s res://tools/mobile_physics_profile.gd -- "$profile" | tee "$RUNNER_TEMP/comparison/perf-$edition-$profile.log"
+              XDG_DATA_HOME="$RUNNER_TEMP/perf-$edition-$profile" godot --headless --path "$project" --fixed-fps 60 -s res://tools/mobile_physics_profile.gd -- "$profile" "$edition" | tee "$RUNNER_TEMP/comparison/perf-$edition-$profile.log"
             done
           done
       - name: Publish comparative measurements
