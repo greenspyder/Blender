@@ -172,6 +172,15 @@ func run()->void:
         print("MED ",JSON.stringify({"perfil":model,"caso":config[0],"amostras":sampled,"dentro_5mm":deep,"entradas":crossings,"max_mm":max_depth*1000.,"quadros_dentro":deep_frames,"quadros":sampled_frames,"arestas_max":max_edge,"arestas_p99":rest_p99,"fisica_us":cost/maxi(n,1),"mesh_us":mesh/maxi(n,1),"particulas":item.solver.position.size(),"estado":game.posture_status()}))
         if sampled_frames<25 or not is_finite(max_edge) or item.solver.fault_count>0:
             failures.append("Cobertura ou integridade: "+config[0])
+        # A base registrada pode ser executada em modo observacional com -- perfil base.
+        if not "base" in args:
+            var reference:Dictionary={
+                "rose":{"lento":[1669./12214.,134.45],"rápido":[775./35296.,115.27],"queda":[803./12608.,132.80]},
+                "buburosto":{"lento":[716./3751.,74.83],"rápido":[149./3872.,70.00],"queda":[133./3872.,55.92]}
+            }
+            var target:Array=reference[model][config[0]]
+            if float(deep)/maxi(sampled,1)>float(target[0])+.002 or max_depth*1000.>float(target[1])+1.:
+                failures.append("Regressão frente à 1.3.5.1: "+config[0])
         game.request_action("arms",false)
     print("Falhas de execução: ",failures)
     game.free();quit(int(not failures.is_empty()))

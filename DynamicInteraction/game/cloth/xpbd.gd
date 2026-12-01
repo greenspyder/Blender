@@ -1,5 +1,6 @@
 extends RefCounted
 ## Distâncias XPBD, massa por área, dobra por vértices opostos e contato analítico.
+const BodyEnvelope=preload("res://cloth/body_envelope.gd")
 const Profile=preload("res://cloth/material_profile.gd")
 var material:=Profile.new()
 var position:=PackedVector3Array()
@@ -21,6 +22,7 @@ var rest_share:=PackedFloat32Array()
 var collider_roles:Array=[]
 var particle_materials:Array[Resource]=[]
 var particle_damping:=PackedFloat32Array()
+var particle_thickness:=PackedFloat32Array()
 var particle_friction:=PackedFloat32Array()
 var edge_compliance:=PackedFloat32Array()
 var edge_strain:=PackedFloat32Array()
@@ -35,14 +37,20 @@ var sleeping:=false
 var peak_speed:=0.
 var contacts:=0
 var volume_cells:Array[Vector4i]=[]
+var cell_rotation:Array[Basis]=[]
+var cell_inverse:Array[Basis]=[]
+var stitches:Array=[]
 var rest_volumes:=PackedFloat32Array()
 var self_distance:=0.
 var collision_us:=0
 var sample_ids:Array[Vector4i]=[]
 var sample_weights:Array[Vector4]=[]
+var sample_nearest:=PackedInt32Array()
 var sample_margin:=0.
 var surface_weights:Dictionary={}
 var plane_distances:=PackedFloat32Array()
+var contact_velocities:=PackedVector3Array()
+var contact_weights:=PackedFloat32Array()
 var contact_normals:=PackedVector3Array()
 var fault_count:=0
 var last_fault:=""
@@ -80,12 +88,14 @@ func set_material(profile:Resource)->void:
     cached_step=-1.
     candidates_by_role.clear()
     particle_damping.resize(areas.size())
+    particle_thickness.resize(areas.size())
     particle_friction.resize(areas.size())
     for i in areas.size():
         var mat:Resource=material if particle_materials.is_empty() else particle_materials[i]
         inverse_mass[i]=0. if pins.has(i) else 1./maxf(.00001,areas[i]*mat.density*.001)
         particle_damping[i]=mat.damping
         particle_friction[i]=mat.friction
+        particle_thickness[i]=mat.thickness
     edge_compliance.resize(edges.size())
     edge_strain.resize(edges.size())
     for j in edges.size():
@@ -178,6 +188,12 @@ func step(h:float,colliders:Array=[])->void:
             var posed:=targets[e[0]].distance_to(targets[e[1]])
             lengths[j]=lerpf(posed,e[2],rest_share[e[0]]) if not rest_share.is_empty() else posed
     if not hold.is_empty():hold.lambda=Vector3.ZERO
+    if not sample_ids.is_empty():
+        contact_normals.fill(Vector3.ZERO)
+        contact_velocities.resize(position.size())
+        contact_weights.resize(position.size())
+        contact_velocities.fill(Vector3.ZERO)
+        contact_weights.fill(0.)
     for pass_ in iterations:
         if not hold.is_empty():solve_hold(h)
         for j in edges.size():
@@ -202,6 +218,8 @@ func step(h:float,colliders:Array=[])->void:
                     correction=delta/length_*(length_-maximum)/w
                     position[a]+=correction*inverse_mass[a];position[b]-=correction*inverse_mass[b]
         if not volume_cells.is_empty():
+            restrain_shape()
+            solve_stitches()
             solve_volumes()
             if pass_==iterations-1:separate_folds()
         if not targets.is_empty():
@@ -212,7 +230,7 @@ func step(h:float,colliders:Array=[])->void:
         start_contacts=Time.get_ticks_usec()
         contacts=0
         if not sample_ids.is_empty():
-            solve_surface_contacts()
+            solve_surface_contacts(pass_==0,h)
             if pass_==iterations-1:
                 for collider in colliders:
                     if collider.kind=="plane":solve_surface_plane(collider)
@@ -220,18 +238,43 @@ func step(h:float,colliders:Array=[])->void:
             for i in position.size():
                 if pins.has(i):continue
                 for collider in nearby[i]:
-                    var p:=project(position[i],collider,material.thickness)
+                    var p:Vector3
+                    if pass_==0 and targets.is_empty() and collider.kind=="skin":
+                        p=BodyEnvelope.contact(position[i],previous[i],collider,particle_thickness[i],true,true)
+                    else:p=project(position[i],collider,particle_thickness[i])
                     if not p.is_equal_approx(position[i]):contacts+=1;position[i]=p
         collision_us+=Time.get_ticks_usec()-start_contacts
+    if not cell_inverse.is_empty():
+        for relax in (6 if not stitches.is_empty() else 4):
+            restrain_shape()
+            solve_stitches()
+        for collider in colliders:
+            if collider.kind=="plane":solve_surface_plane(collider)
+    # Impulsos de restrição internos não criam energia cinética líquida.
+    var available:=0.
+    var kinetic:=0.
+    var surface_speed:=0.
+    if not cell_inverse.is_empty():
+        for i in velocity.size():
+            var mass:=1./maxf(.00001,inverse_mass[i])
+            available+=mass*velocity[i].length_squared()
+            if contact_weights[i]>0.:
+                var speed:=contact_velocities[i]/contact_weights[i]
+                surface_speed=maxf(surface_speed,speed.length())
     peak_speed=0.
     for i in position.size():
         var v:Vector3=(position[i]-previous[i])/h
         if not sample_ids.is_empty():
             var n:=contact_normals[i].normalized()
-            if not n.is_zero_approx():v-=v.slide(n)*material.friction+n*minf(v.dot(n),0.)
+            if not n.is_zero_approx():
+                # A correção de penetração não injeta velocidade de rebote.
+                var surface:=contact_velocities[i]/maxf(contact_weights[i],.00001)
+                var relative:=v-surface
+                var outward:=maxf(0.,(velocity[i]-surface).dot(n))
+                v=surface+relative.slide(n)*(1.-material.friction)+n*clampf(relative.dot(n),0.,outward)
         else:
             for collider in nearby[i]:
-                var p:=project(position[i],collider,material.thickness+.0002)
+                var p:=project(position[i],collider,particle_thickness[i]+.0002)
                 var normal:Vector3=p-position[i]
                 if normal.length_squared()>1e-12:
                     normal=normal.normalized()
@@ -240,14 +283,30 @@ func step(h:float,colliders:Array=[])->void:
                     v=v-tangent*friction-normal*minf(v.dot(normal),0.)
         velocity[i]=v if not pins.has(i) else Vector3.ZERO
         peak_speed=maxf(peak_speed,velocity[i].length())
+    if not cell_inverse.is_empty():
+        var moving_mass:=0.
+        for i in velocity.size():
+            var mass:=1./maxf(.00001,inverse_mass[i])
+            moving_mass+=mass
+            kinetic+=mass*velocity[i].length_squared()
+        var work:=moving_mass*surface_speed*surface_speed
+        if not hold.is_empty():
+            var current:=grip_position(hold.ids,hold.weights)
+            var last:=Vector3.ZERO
+            for i in hold.ids.size():last+=previous[hold.ids[i]]*float(hold.weights[i])
+            work+=2.*material.grab_force*current.distance_to(last)
+        if kinetic>available+work and kinetic>.000001:
+            var scale_:=sqrt((available+work)/kinetic)
+            for i in velocity.size():velocity[i]*=scale_
+            peak_speed*=scale_
     quiet_steps=quiet_steps+1 if peak_speed<.012 and hold.is_empty() else 0
     sleeping=quiet_steps>120 and targets.is_empty()
 # Resolve o contato no tecido visível, inclusive quando os nós do reticulado
 # ficam fora da malha. A correção é distribuída pelos pesos do ponto tocado.
-func solve_surface_contacts()->void:
-    contact_normals.fill(Vector3.ZERO)
+func solve_surface_contacts(swept:bool,h:float)->void:
     for i in sample_ids.size():
-        if nearby[i].is_empty():continue
+        var candidates:Array=nearby[sample_nearest[i]]
+        if candidates.is_empty():continue
         var ids:=sample_ids[i]
         var weights:=sample_weights[i]
         var point:=Vector3.ZERO
@@ -256,15 +315,27 @@ func solve_surface_contacts()->void:
             point+=position[ids[k]]*weights[k]
             denom+=inverse_mass[ids[k]]*weights[k]*weights[k]
         if denom<.000001:continue
-        for collider in nearby[i]:
-            var correction:=project(point,collider,material.thickness)-point
+        var old:=previous[ids.x]*weights.x+previous[ids.y]*weights.y+previous[ids.z]*weights.z+previous[ids.w]*weights.w
+        for collider in candidates:
+            var correction:=Vector3.ZERO
+            if collider.kind=="skin":
+                correction=BodyEnvelope.contact(point,old,collider,material.thickness+minf(.024,sample_margin*.10),swept)-point
+            else:correction=project(point,collider,material.thickness)-point
             if correction.length_squared()<1.e-12:continue
             contacts+=1
+            # Limita a correção distribuída para preservar a vizinhança do contato.
+            correction=correction.limit_length(sample_margin*.052)
             point+=correction
             var normal:=correction.normalized()
+            var surface_velocity:=Vector3.ZERO
+            if collider.kind=="skin":
+                var local:Vector3=collider.inverse*point
+                surface_velocity=(point-Vector3(collider.previous_frame*local))/h
             for k in 4:
                 position[ids[k]]+=correction*(inverse_mass[ids[k]]*weights[k]/denom)
                 contact_normals[ids[k]]+=normal*weights[k]
+                contact_velocities[ids[k]]+=surface_velocity*weights[k]
+                contact_weights[ids[k]]+=weights[k]
 
 # Um nó do reticulado pode ficar abaixo do piso enquanto a superfície está acima.
 # A menor distância baricêntrica em cada tetraedro usa todos os vértices de desenho.
@@ -288,6 +359,50 @@ func solve_surface_plane(plane:Dictionary)->void:
                 plane_distances[ids[k]]+=delta
                 d[k]+=delta
                 contact_normals[ids[k]]+=normal*w[k]
+                contact_weights[ids[k]]+=w[k]
+
+# Continuidade do tecido nos limites dos reticulados de cada perna.
+func solve_stitches()->void:
+    for stitch in stitches:
+        var a:Vector4i=stitch[0]
+        var wa:Vector4=stitch[1]
+        var b:Vector4i=stitch[2]
+        var wb:Vector4=stitch[3]
+        var rel:=Vector3.ZERO
+        var denom:=0.
+        for k in 4:
+            rel+=position[a[k]]*wa[k]-position[b[k]]*wb[k]
+            denom+=inverse_mass[a[k]]*wa[k]*wa[k]+inverse_mass[b[k]]*wb[k]*wb[k]
+        var length_:=rel.length()
+        if length_<.000001 or denom<.000001:continue
+        var corr:=rel*((length_-float(stitch[4]))/(length_*denom))
+        for k in 4:
+            position[a[k]]-=corr*(wa[k]*inverse_mass[a[k]])
+            position[b[k]]+=corr*(wb[k]*inverse_mass[b[k]])
+
+# Limita deformações locais excessivas com uma rotação própria por célula.
+# O centro de massa é conservado e células adjacentes podem dobrar entre si.
+func restrain_shape()->void:
+    if cell_rotation.size()!=cell_inverse.size():
+        cell_rotation.resize(cell_inverse.size())
+        cell_rotation.fill(Basis.IDENTITY)
+    for j in cell_inverse.size():
+        var t:=volume_cells[j]
+        var a:=position[t.x]
+        var frame:=Basis(position[t.y]-a,position[t.z]-a,position[t.w]-a)*cell_inverse[j]
+        var strain:=frame.transposed()*frame
+        if strain.x.distance_squared_to(Vector3.RIGHT)<.01 and strain.y.distance_squared_to(Vector3.UP)<.01 and strain.z.distance_squared_to(Vector3.BACK)<.01 and frame.determinant()>0.:continue
+        var rot:=cell_rotation[j]
+        if frame.determinant()>.06:
+            # Projeção polar com continuidade de orientação no impacto.
+            var inv:=frame.inverse().transposed()
+            rot=Basis(frame.x+inv.x,frame.y+inv.y,frame.z+inv.z).orthonormalized()
+            cell_rotation[j]=rot
+        var center:=(a+position[t.y]+position[t.z]+position[t.w])*.25
+        var rest_center:=(rest[t.x]+rest[t.y]+rest[t.z]+rest[t.w])*.25
+        for k in 4:
+            var target:=center+rot*(rest[t[k]]-rest_center)
+            position[t[k]]=position[t[k]].lerp(target,.82)
 
 func solve_volumes()->void:
     for j in volume_cells.size():
@@ -323,7 +438,7 @@ func separate_folds()->void:
                     for j:int in bins[bucket]:
                         var delta:=position[i]-position[j]
                         var d:=delta.length()
-                        if d>=self_distance or d<.000001 or edge_keys.has(Vector3i(j,i,0)):continue
+                        if d>=self_distance or d<.000001 or edge_keys.has(Vector3i(j,i,0)) or rest[j].distance_squared_to(rest[i])<self_distance*self_distance:continue
                         var correction:=delta*(.5*(self_distance-d)/d)
                         position[i]+=correction
                         position[j]-=correction
@@ -343,6 +458,7 @@ func solve_hold(h:float)->void:
     for j in ids.size():
         position[ids[j]]+=delta*inverse_mass[ids[j]]*weights[j]
 static func project(p:Vector3,c:Dictionary,thickness:float)->Vector3:
+    if c.kind=="skin":return BodyEnvelope.contact(p,p,c,thickness,false)
     if c.kind=="plane":
         var signed:float=(p-Vector3(c.center)).dot(c.normal)
         return p+Vector3(c.normal)*maxf(0.,thickness-signed)

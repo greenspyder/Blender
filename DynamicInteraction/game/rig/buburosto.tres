@@ -27,6 +27,7 @@ mass_proportions = {"pelvis":0.16,"abdomen":0.095,"chest":0.18,"head":0.102,"arm
 sole_half_width = 0.055
 sole_half_length = 0.136
 arm_rest_angles = Vector3(18,26,0)
+collision_skin_parts = PackedStringArray("Quadril","Pescoco")
 collider_boxes = {"pelvis":Vector3(0.28,0.16,0.205)}
 layers = Array[Resource]([ExtResource("calcinha"), ExtResource("sutia")])
 outfits = Array[Resource]([ExtResource("outfit")])

@@ -25,6 +25,7 @@ const MASS_SEGMENTS := [
 @export var garment_models:Array[PackedScene]=[]
 ## Dimensões de caixas em comprimentos de perna, no referencial anatômico do jogo.
 @export var collider_boxes:Dictionary={}
+@export var collision_skin_parts:PackedStringArray=PackedStringArray()
 @export var camera_height:=1.04
 @export_file("*.glb","*.tscn","*.scn") var model_path:String
 @export var model:PackedScene:

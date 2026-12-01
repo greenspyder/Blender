@@ -246,6 +246,7 @@ func fit_shell(garment:MeshInstance3D,body:MeshInstance3D,skin:Array)->void:
     arrays[Mesh.ARRAY_BONES]=bone_list
     arrays[Mesh.ARRAY_WEIGHTS]=weight_list
     arrays[Mesh.ARRAY_INDEX]=faces
+    if pants:arrays=preload("res://assets/buburosto_gusset.gd").rebuild(arrays)
     var result:=ArrayMesh.new()
     result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays,[],{},Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS)
     var fabric:=garment.mesh.surface_get_material(0) as StandardMaterial3D

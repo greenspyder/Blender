@@ -22,13 +22,17 @@ var sleeping_time:=0.
 var clock:=0.
 var seal:=PackedVector3Array()
 
-func node_at(cell:Vector3i,points:PackedVector3Array)->int:
-    if not grid.has(cell):
-        grid[cell]=points.size()
-        points.append(origin+Vector3(cell)*spacing)
-    return grid[cell]
+func grid_key(cell:Vector3i,region:int)->Vector4i:
+    return Vector4i(cell.x,cell.y,cell.z,region)
 
-func bind(point:Vector3,points:PackedVector3Array)->Array:
+func node_at(cell:Vector3i,points:PackedVector3Array,region:int)->int:
+    var key:=grid_key(cell,region)
+    if not grid.has(key):
+        grid[key]=points.size()
+        points.append(origin+Vector3(cell)*spacing)
+    return grid[key]
+
+func bind(point:Vector3,points:PackedVector3Array,region:int)->Array:
     var coord:=(point-origin)/spacing
     var cell:=Vector3i(coord.floor())
     var f:=coord-Vector3(cell)
@@ -38,7 +42,7 @@ func bind(point:Vector3,points:PackedVector3Array)->Array:
     mid[axes[0]]+=1
     var far:=mid
     far[axes[1]]+=1
-    var ids:=Vector4i(node_at(cell,points),node_at(mid,points),node_at(far,points),node_at(cell+Vector3i.ONE,points))
+    var ids:=Vector4i(node_at(cell,points,region),node_at(mid,points,region),node_at(far,points,region),node_at(cell+Vector3i.ONE,points,region))
     if not tetra.has(ids):tetra[ids]=Basis(points[ids.y]-points[ids.x],points[ids.z]-points[ids.x],points[ids.w]-points[ids.x]).inverse()
     return [ids,Vector4(1.-f[axes[0]],f[axes[0]]-f[axes[1]],f[axes[1]]-f[axes[2]],f[axes[2]])]
 
@@ -69,7 +73,21 @@ func build(worn,id:String,hit:Dictionary)->void:
         panels.append({"vertices":vertices,"arrays":arrays,"material":rec.material,"source":rec})
     # Limite espacial proporcional à dimensão real da peça e à qualidade atual.
     spacing=maxf(bounds.size.length()/(6.5 if worn.economical else 8.),.055*worn.radius/.05)
+    var piece:Resource=panels[0].source.piece
+    var cross_section:=minf(bounds.size.x,bounds.size.z)
+    var separate_legs:bool="shin_l" in piece.collider_roles and bounds.size.y>cross_section*1.35
+    if separate_legs:spacing*=.81
     origin=bounds.position-Vector3.ONE*spacing*.43
+    var hip_line:=0.
+    var mirror:=0.
+    if separate_legs:
+        # A malha de autoria define onde as pernas se unem. Nós próximos nas duas
+        # pernas continuam distintos abaixo do quadril mesmo com os joelhos juntos.
+        var source_box:=AABB(Vector3(panels[0].source.surface.vertices[0]),Vector3.ZERO)
+        for panel in panels:
+            for v in panel.source.surface.vertices:source_box=source_box.expand(v)
+        mirror=source_box.get_center().x
+        hip_line=source_box.position.y+.76*source_box.size.y
     var sums:Dictionary={}
     var contact_samples:Dictionary={}
     for panel in panels:
@@ -77,10 +95,14 @@ func build(worn,id:String,hit:Dictionary)->void:
         var s:Dictionary=rec.surface
         var binding:Array[Vector4i]=[]
         var weights:Array[Vector4]=[]
+        var charts:=PackedInt32Array()
         var normals:=PackedVector3Array()
         normals.resize(panel.vertices.size())
         for i in panel.vertices.size():
-            var link:=bind(panel.vertices[i],points)
+            var region:=0
+            if separate_legs and s.vertices[i].y<hip_line:region=1 if s.vertices[i].x<mirror else 2
+            charts.append(region)
+            var link:=bind(panel.vertices[i],points,region)
             var ids:Vector4i=link[0]
             var w:Vector4=link[1]
             binding.append(ids)
@@ -94,10 +116,17 @@ func build(worn,id:String,hit:Dictionary)->void:
                 var motion:Vector4=sums.get(ids[k],Vector4.ZERO)
                 var v:Vector3=worn.solver.velocity[rec.mapping[i]]
                 sums[ids[k]]=motion+Vector4(v.x,v.y,v.z,1.)*w[k]
+        var stitched:Dictionary={}
         for f in range(0,s.indices.size(),3):
             var a:int=s.indices[f]
             var b:int=s.indices[f+1]
             var c:int=s.indices[f+2]
+            for pair:Vector2i in [Vector2i(a,b),Vector2i(b,c),Vector2i(c,a)]:
+                if charts[pair.x]==charts[pair.y]:continue
+                var key:=Vector2i(mini(pair.x,pair.y),maxi(pair.x,pair.y))
+                if stitched.has(key):continue
+                stitched[key]=true
+                solver.stitches.append([binding[key.x],weights[key.x],binding[key.y],weights[key.y],panel.vertices[key.x].distance_to(panel.vertices[key.y])])
             var n:Vector3=(panel.vertices[c]-panel.vertices[a]).cross(panel.vertices[b]-panel.vertices[a])
             area+=n.length()*.5
             normals[a]+=n
@@ -117,21 +146,35 @@ func build(worn,id:String,hit:Dictionary)->void:
     solver.self_distance=spacing*.30
     solver.sample_margin=spacing*1.74
     for i in points.size():
+        solver.sample_nearest.append(i)
         solver.sample_ids.append(contact_samples[i][1])
         solver.sample_weights.append(contact_samples[i][2])
+    # Uma amostra interna por tetraedro cobre painéis que passam entre nós.
+    for ids:Vector4i in solver.surface_weights:
+        var cloud:Array=solver.surface_weights[ids]
+        var mean:=Vector4.ZERO
+        for w:Vector4 in cloud:mean+=w
+        mean/=float(cloud.size())
+        var nearest:=ids[mean.max_axis_index()]
+        solver.sample_nearest.append(nearest)
+        solver.sample_ids.append(ids)
+        solver.sample_weights.append(mean)
     solver.contact_normals.resize(points.size())
     for ids:Vector4i in tetra:
         var a0:=points[ids.x]
         solver.volume_cells.append(ids)
+        solver.cell_inverse.append(tetra[ids])
         solver.rest_volumes.append((points[ids.y]-a0).dot((points[ids.z]-a0).cross(points[ids.w]-a0)))
         for a in 4:
             for b in range(a+1,4):
                 var diagonal:=points[ids[a]].distance_squared_to(points[ids[b]])>1.1*spacing*spacing
                 solver.join(ids[a],ids[b],diagonal)
     # Liga também vizinhos de células ocupadas por superfícies distintas da mesma costura.
-    for cell:Vector3i in grid:
+    for key:Vector4i in grid:
+        var cell:=Vector3i(key.x,key.y,key.z)
         for step in [Vector3i.RIGHT,Vector3i.UP,Vector3i.BACK]:
-            if grid.has(cell+step):solver.join(grid[cell],grid[cell+step],false)
+            var neighbor:=grid_key(cell+step,key.w)
+            if grid.has(neighbor):solver.join(grid[key],grid[neighbor],false)
     solver.lengths.resize(solver.edges.size())
     solver.areas.fill(maxf(.001,area)/points.size())
     for i in points.size():
@@ -184,14 +227,34 @@ func pick(camera:Camera3D,pixel:Vector2)->Dictionary:
     return hit
 
 func step(dt:float,colliders:Array)->void:
-    if solver.sleeping:return
+    if solver.sleeping:
+        if faults>0:return
+        var bounds:=last_bounds.grow(solver.material.thickness)
+        for c in colliders:
+            if c.kind!="skin":continue
+            var world_box: AABB=c.transform*c.box
+            if bounds.intersects(world_box) and not c.transform.is_equal_approx(c.previous_frame):
+                solver.wake()
+                break
+        if solver.sleeping:return
     # O solver solto avança a 60 Hz. O ragdoll conserva seu relógio a 120 Hz.
     clock+=dt
     if clock+.000001<1./60.:return
     var h:=minf(clock,1./60.)
     clock-=h
     var before_faults:=solver.fault_count
+    var requested:=Vector3.ZERO
+    var held:=not solver.hold.is_empty()
+    if held:
+        requested=solver.hold.goal
+        var start:=solver.grip_position(solver.hold.ids,solver.hold.weights)
+        var goal:=start.move_toward(requested,spacing*.55)
+        for c in colliders:
+            if c.kind=="skin":
+                goal=Solver.BodyEnvelope.contact(goal,start,c,solver.material.thickness,true)
+        solver.hold.goal=goal
     solver.step(h,colliders)
+    if held and not solver.hold.is_empty():solver.hold.goal=requested
     if solver.fault_count!=before_faults:
         faults+=solver.fault_count-before_faults
         last_fault=solver.last_fault

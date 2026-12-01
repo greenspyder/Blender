@@ -15,6 +15,8 @@ var active:=true
 var accessory_enabled:=true
 var feedback:=""
 var body_shapes:Array=[]
+var envelope:=preload("res://cloth/body_envelope.gd").new()
+var frame_colliders:Array=[]
 var ground:Node3D
 var hold_plane:=Plane()
 var hold_origin:=Vector3.ZERO
@@ -204,7 +206,11 @@ func configure(owner,picker)->void:
     add_child(accessory);accessory.build(Vector3(.82,1.32,.05)*game.core.leg,game.core.leg)
     prepare_outfits(picker)
     ground=game.get_node("Ground")
-    for role in game.core.bodies:cache_shape(game.core.bodies[role].get_child(0),role)
+    envelope.build(game,picker)
+    var covered:Dictionary={}
+    for c in envelope.volumes:covered[c.role]=true
+    for role in game.core.bodies:
+        if not covered.has(role):cache_shape(game.core.bodies[role].get_child(0),role)
     cache_shape(game.seat.get_child(0),"seat")
     set_quality(quality)
     load_custom()
@@ -232,7 +238,14 @@ func cache_shape(shape:CollisionShape3D,role:String)->void:
     body_shapes.append(c)
 
 func collision_shapes()->Array:
-    var result:Array=[{"kind":"plane","role":"ground","transform":ground.global_transform,"center":ground.global_position,"normal":ground.global_basis.y}]
+    if frame_colliders.is_empty():frame_colliders.append({"kind":"plane","role":"ground"})
+    frame_colliders.resize(1)
+    var plane:Dictionary=frame_colliders[0]
+    plane.transform=ground.global_transform
+    plane.center=ground.global_position
+    plane.normal=ground.global_basis.y
+    var result:=frame_colliders
+    result.append_array(envelope.volumes)
     for c in body_shapes:
         var source:CollisionShape3D=c.source
         if source.disabled:continue
@@ -251,7 +264,9 @@ func set_accessory_enabled(value:bool)->void:
 
 func step(dt:float)->void:
     if not active:return
-    var start:=Time.get_ticks_usec();colliders=collision_shapes()
+    var start:=Time.get_ticks_usec()
+    envelope.update(dt)
+    colliders=collision_shapes()
     if accessory_enabled and accessory.solver.sleeping:
         var bounds:=AABB(accessory.solver.position[0],Vector3.ZERO)
         for p in accessory.solver.position:bounds=bounds.expand(p)
@@ -311,6 +326,18 @@ func begin(pixel:Vector2,garment_hit:Dictionary)->bool:
 func drag(pixel:Vector2)->void:
     var target=hold_plane.intersects_ray(camera.project_ray_origin(pixel),camera.project_ray_normal(pixel))
     if target==null:return
+    if selected_worn or loose_hold:
+        # O ponto indicado pelo dedo desliza sobre a primeira superfície visível.
+        # O alvo é uma restrição de força do XPBD; a malha não é reposicionada.
+        var ray:=camera.project_ray_normal(pixel)
+        var origin:=camera.project_ray_origin(pixel)
+        var distance:=origin.distance_to(target)
+        var margin:float=material.thickness
+        if loose_hold:margin=loose_hold.solver.material.thickness
+        for c in envelope.volumes:
+            var entry:=envelope.ray_entry(origin,ray,c,margin)
+            distance=minf(distance,entry)
+        target=origin+ray*distance
     if selected_worn:
         pull_offset=target-hold_origin
         if pull_offset.length()>game.core.leg*.09:

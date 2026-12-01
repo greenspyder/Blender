@@ -186,6 +186,7 @@ func set_material(material:Resource)->void:
             var effective:Resource=material.duplicate()
             if piece.fabric!=null:
                 var natural=solver.Profile.new()
+                effective.thickness=clampf(material.thickness*piece.fabric.thickness/natural.thickness,.0001,.0299)
                 for field in solver.Profile.FIELDS:
                     var limits:Array=solver.Profile.FIELDS[field]
                     effective.set(field,clampf(material.get(field)*piece.fabric.get(field)/natural.get(field),limits[1],limits[2]))
