@@ -1,0 +1,44 @@
+name: ROSE 1.3.5.1.4 gameplay capture
+on:
+  push:
+    branches: [rose/mobile-physics-stabilization-1.3.5.1.4]
+    paths: [.github/workflows/rose-mobile-evidence.yml]
+permissions:
+  contents: read
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [rose, buburosto]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare Godot and video codec
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP"
+          ln -s "$RUNNER_TEMP/Godot_v4.7.2-stable_linux.x86_64" "$RUNNER_TEMP/godot"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+          command -v ffmpeg || { sudo apt-get update && sudo apt-get install -y ffmpeg; }
+      - name: Record the running main scene
+        working-directory: DynamicInteraction/game
+        shell: bash
+        env:
+          PROFILE: ${{ matrix.profile }}
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          mkdir -p "$RUNNER_TEMP/frames"
+          godot --headless --import > "$RUNNER_TEMP/capture-import.log" 2>&1 || { cat "$RUNNER_TEMP/capture-import.log"; exit 1; }
+          xvfb-run -a godot --audio-driver Dummy --rendering-method gl_compatibility --fixed-fps 15 -s res://tools/cloth_wardrobe_recording.gd -- "$PROFILE" "$RUNNER_TEMP/frames"
+          ffmpeg -y -loglevel error -framerate 15 -i "$RUNNER_TEMP/frames/%04d.jpg" -c:v libx264 -pix_fmt yuv420p -movflags +faststart "$RUNNER_TEMP/rose-1.3.5.1.4-$PROFILE.mp4"
+          ffprobe -v error -show_entries stream=nb_frames,width,height -of default=nw=1 "$RUNNER_TEMP/rose-1.3.5.1.4-$PROFILE.mp4"
+      - name: Preserve the Godot recording as a single file
+        uses: actions/upload-artifact@v7
+        with:
+          path: ${{ runner.temp }}/rose-1.3.5.1.4-${{ matrix.profile }}.mp4
+          archive: false
+          if-no-files-found: error
