@@ -217,6 +217,11 @@ func perturb()->void:
 ## Observa e aplica a memória postural uma vez por quadro, em qualquer postura
 ## (em pé, agachada, sentada ou no chão), como alvo único após o solver de pose.
 func postural_region(dt:float)->void:
+    if core.floor_pose and core.state in [0,1,2]:
+        postural_memory.floor_leg_reference(dt,core,pose_reference)
+        return
+    if not postural_memory.floor_legs.is_empty() or not postural_memory.floor_grips.is_empty():
+        postural_memory.clear_floor_legs()
     var velocity:=Vector3.ZERO
     for role in core.bodies:
         var b:RigidBody3D=core.bodies[role]
@@ -231,7 +236,7 @@ func postural_region(dt:float)->void:
     postural_memory.effort_high=saturated
     # Captura completa só enquanto armado (após soltar) ou sem memória; no regime de
     # sustentação o RMS é a métrica barata de proximidade.
-    if postural_memory.armed or not postural_memory.has_memory:
+    if postural_memory.armed and not held:
         var c:=pose_reference.capture(core.physical_pose,seat.visible)
         postural_memory.observe(dt,com_speed,core.rms,held,core.state,core.active_support,c.angles,c.travel)
     else:

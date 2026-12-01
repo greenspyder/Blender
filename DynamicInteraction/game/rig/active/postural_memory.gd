@@ -37,8 +37,12 @@ var suspended := false
 var effective_supports:Array[String] = []
 var contacts_only:Array[String] = []
 var last_status := "sem memória"
+var floor_grips: Dictionary = {}
+var floor_legs: Dictionary = {}
+var floor_blend: Dictionary = {}
 
 func reset()->void:
+	clear_floor_legs()
 	has_memory = false
 	armed = false
 	memory_angles.clear()
@@ -158,3 +162,44 @@ func blend(preview:Dictionary, strength:float = STRENGTH)->Dictionary:
 		if out.has(key) and memory_angles.has(key):
 			out[key] = Vector3(out[key]).lerp(memory_angles[key], s)
 	return out
+
+func clear_floor_legs() -> void:
+	floor_grips.clear()
+	floor_legs.clear()
+	floor_blend.clear()
+
+## Em apoio horizontal, a pose do tronco pode divergir da referência sem
+## invalidar uma perna que ficou estável depois da interação.
+func floor_leg_reference(dt: float, core, reference) -> void:
+	classify_supports(core.active_support)
+	var supported: bool = not core.active_support.is_empty()
+	var captured: Dictionary = {}
+	for side in ["l", "r"]:
+		var roles := ["thigh_" + side, "shin_" + side, "foot_" + side]
+		var held := false
+		for role in roles:
+			held = held or core.held_roles.has(role)
+		if held:
+			floor_grips[side] = true
+			floor_blend[side] = 0.
+			last_status = "perna em manipulação"
+			continue
+		if floor_grips.erase(side):
+			floor_legs.erase(side)
+			if supported:
+				if captured.is_empty():
+					captured = reference.capture(core.physical_pose, false).angles
+				var angles: Dictionary = {}
+				for role in roles:
+					var value: Vector3 = captured[role]
+					if value.is_finite():
+						angles[role] = value
+				if angles.size() == roles.size():
+					floor_legs[side] = angles
+		if not floor_legs.has(side):
+			continue
+		var target_weight := 1. if supported else 0.
+		var strength := move_toward(float(floor_blend[side]), target_weight, dt * 8.)
+		floor_blend[side] = strength
+		reference.apply_roles({"angles": floor_legs[side]}, roles, strength)
+		last_status = "perna acomodada" if supported else "perna sem apoio"
