@@ -184,7 +184,11 @@ func floor_leg_reference(dt: float, core, reference) -> void:
 			floor_blend[side] = 0.
 			last_status = "perna em manipulação"
 			continue
-		if floor_grips.erase(side):
+		if floor_grips.has(side):
+			# O contato usa a amostra física anterior. Aguarde a recomposição
+			# do apoio quando a soltura acontecer entre dois contatos.
+			if not supported:continue
+			floor_grips.erase(side)
 			floor_legs.erase(side)
 			if supported:
 				if captured.is_empty():

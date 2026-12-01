@@ -326,7 +326,7 @@ func present()->void:
 func fit_skin_contact(volumes: Array) -> void:
  for volume: Dictionary in volumes:
   var role: String = volume.role
-  if role not in ["pelvis","lumbar","chest","head"]:continue
+  if role.begins_with("foot_"):continue
   var collider: CollisionShape3D = bodies[role].get_child(0)
   var to_shape := collider.global_transform.affine_inverse()
   var points := PackedVector3Array()

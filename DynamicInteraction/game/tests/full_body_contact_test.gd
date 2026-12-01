@@ -9,6 +9,7 @@ var skin_depths := PackedFloat32Array()
 var shape_depths := PackedFloat32Array()
 var deepest_shapes := {}
 var deepest_meshes := {}
+var deepest_roles := {}
 var tick_cost := PackedFloat32Array()
 
 func new_scenario() -> void:
@@ -16,6 +17,7 @@ func new_scenario() -> void:
     shape_depths.clear()
     deepest_shapes.clear()
     deepest_meshes.clear()
+    deepest_roles.clear()
     tick_cost.clear()
 
 func shape_depth(collider: CollisionShape3D) -> float:
@@ -48,13 +50,36 @@ func sample() -> void:
     for surface: Dictionary in surface_nodes:
         g.interaction_mode.picker.update_surface(surface,frames)
         var mesh := 0.
+        var index := 0
         for vertex in surface.vertices.size():
             var point: Vector3 = g.interaction_mode.picker.vertex(surface,vertex)
-            mesh = maxf(mesh,plane_height - normal.dot(point))
+            var depth := plane_height - normal.dot(point)
+            if depth > mesh:
+                mesh = depth
+                index = vertex
         var name_: String = surface.node.name
-        deepest_meshes[name_] = maxf(deepest_meshes.get(name_,0.),mesh * 1000.)
+        if mesh * 1000. > float(deepest_meshes.get(name_,-1.)):
+            deepest_meshes[name_] = mesh * 1000.
+            deepest_roles[name_] = deepest_role(surface,index)
         visual = maxf(visual,mesh)
     skin_depths.append(visual * 1000.)
+
+func deepest_role(surface: Dictionary,index: int) -> String:
+    var largest := 0.
+    var role := ""
+    for i in surface.influences:
+        var k: int = index * surface.influences + i
+        var amount: float = surface.weights[k]
+        if amount <= largest:continue
+        largest = amount
+        var bone: int = surface.slots[surface.joints[k]][0]
+        while bone >= 0:
+            var candidate = g.core.ids.find_key(bone)
+            if candidate != null:
+                role = candidate
+                break
+            bone = g.core.skin.get_bone_parent(bone)
+    return role
 
 func sample_window(label: String, ticks: int) -> void:
     new_scenario()
@@ -71,7 +96,7 @@ func report(label: String) -> void:
     var count := skin_depths.size()
     var v95 := skin_depths[ceili(count * .95) - 1]
     var s95 := shape_depths[ceili(count * .95) - 1]
-    print("CONTACT ", JSON.stringify({"perfil":model_name,"cenario":label,"amostras":count,"visual_max_mm":skin_depths[-1],"visual_p95_mm":v95,"volume_max_mm":shape_depths[-1],"volume_p95_mm":s95,"malhas":deepest_meshes,"segmentos":deepest_shapes,"ragdoll_p95_us":tick_cost[ceili(tick_cost.size() * .95) - 1],"postura":g.posture_status()}))
+    print("CONTACT ", JSON.stringify({"perfil":model_name,"cenario":label,"amostras":count,"visual_max_mm":skin_depths[-1],"visual_p95_mm":v95,"volume_max_mm":shape_depths[-1],"volume_p95_mm":s95,"malhas":deepest_meshes,"segmentos":deepest_shapes,"regioes_visuais":deepest_roles,"desvio_junta_mm":g.core.max_gap*1000.,"ragdoll_p95_us":tick_cost[ceili(tick_cost.size() * .95) - 1],"postura":g.posture_status()}))
     check(g.core.com.is_finite() and is_finite(v95) and is_finite(s95), model_name + " estado finito " + label)
 
 func exercise(profile: Resource) -> void:
