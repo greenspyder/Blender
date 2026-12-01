@@ -17,6 +17,8 @@ func run()->void:
 	# Continuidade: o deslocamento da pelve por quadro não pode "teleportar".
 	var previous:Vector3=lab.core.com
 	var max_step:=0.0
+	var max_gap:=0.0
+	var accommodated_at:=-1
 	var ticks_us:=0.0
 	var samples:=0
 	var rms_series:=PackedFloat32Array()
@@ -24,11 +26,14 @@ func run()->void:
 		await physics_frame
 		var now:Vector3=lab.core.com
 		max_step=maxf(max_step,(now-previous).length())
+		max_gap=maxf(max_gap,lab.core.max_gap)
+		if accommodated_at<0 and lab.core.rms<0.045:accommodated_at=i
 		previous=now
 		if i>=140:
 			rms_series.append(lab.core.rms)
 			ticks_us+=lab.tick_us
 			samples+=1
+	check(max_gap<lab.balance.length_scale*0.035,"erro pivô/pele limitado (%.3f m)"%max_gap)
 	check(max_step<0.25,"continuidade da pelve sem teletransporte (maior passo %.3f m)"%max_step)
 
 	# Memória formada após consolidação.
@@ -61,9 +66,11 @@ func run()->void:
 	check(finite,"estado físico permanece finito após perturbação")
 	check(lab.core.com.y>0.5,"reacomodação após perturbação (COM %.3f m)"%lab.core.com.y)
 
+	check(lab.postural_memory.has_memory,"memória persiste após reacomodação")
+	check(lab.postural_memory.has_foot("l") or lab.postural_memory.has_foot("r"),"âncoras de pé persistem")
 	var mean_tick:float=ticks_us/maxf(1.,samples)/1000.
-	print("Inteligência postural · maior passo %.3f m · RMS méd %.3f m máx %.3f m · %.3f ms/tick"%
-		[max_step,mean_rms,max_rms,mean_tick])
+	print("Inteligência postural · maior passo %.3f m · RMS méd %.3f m máx %.3f m · acomodação %d quadros · %.3f ms/tick"%
+		[max_step,mean_rms,max_rms,accommodated_at,mean_tick])
 	lab.free()
 	print("Integração postural · falhas ",failures.size()," ",failures)
 	quit(0 if failures.is_empty() else 1)

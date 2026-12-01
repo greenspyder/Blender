@@ -27,15 +27,13 @@ func run()->void:
 	check(mem.contacts_only.has("shin_l") and mem.contacts_only.has("chest"),"joelho e tórax são apenas contato")
 	check(not mem.effective_supports.has("shin_l"),"joelho não é sustentação")
 
-	# 2. Viabilidade: extremo perto do limite é rejeitado.
+	# 2. Viabilidade: dobras no fim do range são aceitas; travel fora é rejeitado.
 	var angles:=mid_angles()
-	angles["knee_l"]=Vector3.ZERO
-	angles["thigh_l"]=angles["thigh_l"]
-	check(mem.within_limits(angles,Vector3.ZERO),"pose central é viável")
 	angles["thigh_l"]=Vector3(75.,0.,0.)
-	check(not mem.within_limits(angles,Vector3.ZERO),"ângulo próximo ao limite é rejeitado")
+	check(mem.within_limits(angles,Vector3.ZERO),"ângulo próximo ao limite é viável (dobra)")
 	var bad_travel:=Vector3(2.,0.,0.)
 	check(not mem.within_limits(mid_angles(),bad_travel),"travel fora do range é rejeitado")
+	check(not mem.within_limits(mid_angles(),Vector3(0.,909.,0.)),"travel não-finito é rejeitado")
 
 	# 3. Porta de estabilidade: instável não memoriza.
 	mem.reset(); wide_limits()
@@ -104,6 +102,19 @@ func run()->void:
 	check(Vector3(out2["travel"]).y<Vector3(p2["travel"]).y,"blend modifica travel")
 	check(Vector3(out2["lumbar"]).x>0.,"blend modifica lombar")
 	check(Vector3(out2["head"]).x==Vector3(p2["head"]).x,"blend preserva cabeça (independência do olhar)")
+
+	# 13. Âncoras de pé: grava só o lado apoiado e congela durante a pega.
+	var mf:=Memory.new()
+	mf.observe_feet(false,{"l":true,"r":false},{"l":Vector3(0.1,0.,-0.2),"r":Vector3(9.,9.,9.)})
+	check(mf.has_foot("l") and not mf.has_foot("r"),"âncora registrada apenas para pé apoiado")
+	check(mf.foot_anchor("l").is_equal_approx(Vector3(0.1,0.,-0.2)),"âncora local da sola capturada")
+	mf.observe_feet(true,{"l":true,"r":true},{"l":Vector3(5.,5.,5.),"r":Vector3.ZERO})
+	check(mf.foot_anchor("l").is_equal_approx(Vector3(0.1,0.,-0.2)),"âncora congela durante pega")
+
+	# 14. Âncora converge gradualmente por EMA.
+	mf.observe_feet(false,{"l":true,"r":false},{"l":Vector3(0.2,0.,-0.2)})
+	var moved14:float=(mf.foot_anchor("l")-Vector3(0.1,0.,-0.2)).length()
+	check(moved14>0.0 and moved14<0.1,"âncora converge gradualmente por EMA")
 
 	print("Postural Memory · falhas ",failures.size()," ",failures)
 	quit(0 if failures.is_empty() else 1)

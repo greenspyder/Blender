@@ -20,12 +20,13 @@ const MAX_RMS := 0.075           # m, erro RMS do corpo
 const MIN_STABLE := 0.40         # s contínuos estáveis antes de memorizar
 const SETTLE_AFTER_RELEASE := 0.35  # s de acomodação após soltar
 const COMMIT_ALPHA := 0.08       # suavização EMA ao gravar
-const MARGIN := 0.85             # fração do range admitida (evita extremos)
+const MARGIN := 1.0
 const STRENGTH := 0.85           # quanto a memória pesa sobre a referência
 
 var limits:Dictionary = {}       # role -> [Vector3 lower, Vector3 upper]
 var memory_angles:Dictionary = {}
 var memory_travel := Vector3.ZERO
+var foot_anchors:Dictionary = {}  # "l"/"r" -> Vector3 local da sola
 var has_memory := false
 var confidence := 0.0
 var stable_time := 0.0
@@ -100,22 +101,36 @@ func observe(dt:float, com_speed:float, rms:float, held:bool, state:int, active_
 	last_status = "memorizado"
 
 func within_limits(angles:Dictionary, travel:Vector3)->bool:
+	# Os limites articulares já são impostos pelo clamp de captura e pelas juntas
+	# físicas. Aqui, a viabilidade rejeita apenas estados não-finitos e travel
+	# fora do alcance anatômico da raiz — não restringe dobras no fim do range.
 	if not is_finite_vector(travel):return false
 	if (travel - travel.clamp(TRAVEL_MIN, TRAVEL_MAX)).length_squared() > 1e-10:return false
 	for role in ROLES:
-		if not angles.has(role) or not limits.has(role):continue
-		var lo:Vector3 = limits[role][0]
-		var hi:Vector3 = limits[role][1]
-		var v:Vector3 = angles[role]
-		if not is_finite_vector(v):return false
-		for a in 3:
-			var mid:float = (lo[a] + hi[a]) * 0.5
-			var half:float = (hi[a] - lo[a]) * 0.5
-			if absf(v[a] - mid) > half * MARGIN:return false
+		if angles.has(role) and not is_finite_vector(angles[role]):return false
 	return true
 
 static func is_finite_vector(v:Vector3)->bool:
 	return v.is_finite()
+
+## Grava as âncoras das solas apenas quando o pé está efetivamente apoiado e o
+## corpo não está sendo manipulado. Isso permite sustentar uma perna flexionada
+## com o pé plantado que o IK, a partir da âncora, reconstrói em vez de esticar.
+func observe_feet(held:bool, planted:Dictionary, anchors:Dictionary)->void:
+	if held:return
+	for side in ["l", "r"]:
+		if not planted.get(side, false):continue
+		var a:Vector3 = anchors.get(side, Vector3.ZERO)
+		if foot_anchors.has(side):
+			foot_anchors[side] = Vector3(foot_anchors[side]).lerp(a, COMMIT_ALPHA)
+		else:
+			foot_anchors[side] = a
+
+func has_foot(side:String)->bool:
+	return foot_anchors.has(side)
+
+func foot_anchor(side:String)->Vector3:
+	return foot_anchors.get(side, Vector3.ZERO)
 
 ## Aplica a memória à referência procedural (travel + coluna). Cabeça/pescoço
 ## permanecem guiados pela referência de olhar, mantendo sua independência.

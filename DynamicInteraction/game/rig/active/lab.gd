@@ -197,6 +197,22 @@ func adjust_reference(dt:float)->void:
                 break
         postural_memory.effort_high=saturated
         postural_memory.observe(dt,com_speed,core.rms,held,core.state,core.active_support,captured.angles,captured.travel)
+        if postural_memory.has_memory:
+            var planted_feet:={}
+            var foot_anchors:={}
+            for side in ["l","r"]:
+                planted_feet[side]=core.active_support.has("foot_"+side)
+                if planted_feet[side]:
+                    foot_anchors[side]=sk.to_local(core.physical_pose("foot_"+side)*profile.sole_for(side))
+            postural_memory.observe_feet(held,planted_feet,foot_anchors)
+        if postural_memory.confidence>0.7:
+            for side in ["l","r"]:
+                if postural_memory.has_foot(side):
+                    var goal:Transform3D=solver.foot_goals[side]
+                    var anchor:Vector3=postural_memory.foot_anchor(side)
+                    if (Vector3(goal.origin)-anchor).length()<balance.length_scale*0.15:
+                        goal.origin=Vector3(goal.origin).lerp(anchor,0.25)
+                        solver.foot_goals[side]=goal
         var blended:=postural_memory.blend(preview)
         preview.travel=blended.travel
         preview.lumbar=blended.lumbar
