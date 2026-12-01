@@ -8,6 +8,33 @@ A memória horizontal da baseline gravava a cadeia inteira quando qualquer parte
 
 O teste de toque emulado elevou a perna com a personagem de costas e de bruços. Em quatro combinações, o pé da baseline permaneceu 347–433 mm acima da altura inicial após 3,5 s. A candidata ficou a menos de 4 mm da altura inicial em cada combinação. O maior deslocamento por tick ficou entre 7,5 e 11,6 mm. A abertura lateral intencional foi preservada nas quatro combinações do teste existente. Também passaram a integração de postura e vestuário e a sonda de contato da pele e dos volumes no chão.
 
-## Próxima etapa
+## Contato e arraste do vestuário
 
-A sonda têxtil da baseline reproduz até 104 mm de interseção na Rosé e 46 mm na BUBUROSTO. O XPBD varre o movimento relativo na primeira iteração e termina com redistribuição de forma e costuras. Experimentos com varredura após a última redistribuição reduziram entradas, mas elevaram o alongamento P99 acima de 2× em vários cenários. Avaliar o percurso da pega e a resolução de contato mantendo a estabilidade da malha, depois consolidar a comparação, capturas, regressão e ZIP.
+O alvo do dedo já era limitado pelo raio da câmera, mas a passagem para peça solta recolocava um deslocamento calculado em relação à posição do toque inicial. O controlador agora passa o alvo no mundo para a pega baricêntrica do XPBD e respeita a normal do piso e a espessura do material. A transferência continua usando a superfície apresentada e a velocidade da peça vestida.
+
+Cada iteração do XPBD ainda distribui a correção local pelos pesos da superfície. Agora os vetores de contato com a pele também produzem uma pequena translação comum do reticulado. Direções opostas se cancelam. O limite por iteração usa o mesmo comprimento relativo ao reticulado que a correção localizada. A translação conserva a forma já resolvida. A ordem de acabamento de costura e projeção no piso e a quantidade de iterações foram conservadas.
+
+Passaram os ensaios direcionados de pele, integridade e 20 restaurações por perfil. A contagem combinada acima de 5 mm caiu de 440 para 336 na Rosé e de 386 para 332 na BUBUROSTO. Os picos ainda subiram na queda da Rosé e no arraste rápido da calça da BUBUROSTO. A matriz pareada registra frequência, profundidade e desempenho por cenário.
+
+### Alternativas testadas
+
+- Varredura contínua após a última redistribuição reduziu interseções, mas o alongamento P99 excedeu 2× em vários cenários. Manteve-se a varredura em espaço relativo na primeira iteração.
+- Reduzir apenas a velocidade da pega aumentou o pico de penetração em parte dos casos. Aumentar a frequência de reajuste das cápsulas de 18 para 30 ou 60 Hz teve resultados mistos. A etapa mantém o relógio existente, sem aumentar substeps ou a densidade da malha.
+- A solução usa aproximações elípticas por região, ajustadas por amostras da superfície skinned. Picos residuais pedem cobertura geométrica melhor ou uma prova de contato local baseada na malha apresentada, avaliada com o mesmo ensaio antes de ampliar o contato para o corpo inteiro.
+
+## Contratos para continuidade
+
+| Módulo | Responsabilidade |
+|---|---|
+| `rig/active/active_body.gd` e `segment.gd` | Contactos físicos e limites dos segmentos. O Active Body aplica forças e torques e publica o esqueleto apresentado. |
+| `gameplay/gameplay.gd`, Action Composer e Dynamic Pose Reference | Selecionam e compõem a referência postural. A memória regional ajusta apenas a referência automática após o compositor. A pose personalizada segue a intenção selecionada. |
+| `rig/active/postural_memory.gd` | Confirma ou reduz o peso de uma referência de perna por lado. Usa altura em relação à intenção atual, contato, velocidade e esforço. Os ângulos passam pelos limites de captura e aplicação. |
+| `cloth/body_envelope.gd` | Usa a pele apresentada para atualizar os volumes têxteis. Mantém transform atual e histórico para a varredura relativa. Os volumes rígidos do corpo são ajustados na inicialização. |
+| `cloth/controller.gd`, `worn_layer.gd` e `loose_garment.gd` | Mantêm estados vestido, solto e restaurado. A mesma pega do usuário acompanha a transição. Apenas a peça desprendida é retirada da simulação vestida. |
+| `cloth/xpbd.gd` | Integra partículas, massa por área, arestas, volumes, costuras e contatos. Resolve tecido vestido e solto sem escrever nos ossos. |
+
+Para estender, mantenha entrada e perfil independentes do personagem. Exercite `unsupported_leg_release_test`, `horizontal_leg_release_test`, `full_body_contact_test`, `cloth_skin_sweep_test`, `loose_integrity_test` e `wardrobe_recovery_touch_test`. O perfil `mobile_physics_profile.gd` usa toque emulado e mede tempo de CPU do host. FPS e coerência percebida no S25 exigem validação física.
+
+## Estado da entrega
+
+Próxima verificação é a suíte integral seguida da comparação pareada e das capturas reais. Gerar um único ZIP desta versão a partir do commit validado e registrar seu SHA-256.

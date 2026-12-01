@@ -3,6 +3,8 @@ extends RefCounted
 const BodyEnvelope=preload("res://cloth/body_envelope.gd")
 const Profile=preload("res://cloth/material_profile.gd")
 const FLOOR_TRANSLATION_SHARE:=.46
+const SKIN_TRANSLATION_GAIN:=1.5
+const SURFACE_CORRECTION_LIMIT:=.052
 var material:=Profile.new()
 var position:=PackedVector3Array()
 var previous:=PackedVector3Array()
@@ -360,6 +362,9 @@ func prepare_contact_masses()->void:
         stitch_mass[i]=denominator
 
 func solve_surface_contacts(swept:bool,h:float,skin_margin:float)->void:
+    var skin_shift:=Vector3.ZERO
+    var skin_contacts:=0
+    var correction_limit:=sample_margin*SURFACE_CORRECTION_LIMIT
     for i in sample_ids.size():
         var candidates:Array=nearby[sample_nearest[i]]
         if candidates.is_empty():continue
@@ -380,7 +385,10 @@ func solve_surface_contacts(swept:bool,h:float,skin_margin:float)->void:
             if correction.length_squared()<1.e-12:continue
             contacts+=1
             # Limita a correção distribuída para preservar a vizinhança do contato.
-            correction=correction.limit_length(sample_margin*.052)
+            correction=correction.limit_length(correction_limit)
+            if collider.kind=="skin":
+                skin_shift+=correction
+                skin_contacts+=1
             point+=correction
             var normal:=correction.normalized()
             var surface_velocity:=Vector3.ZERO
@@ -392,6 +400,11 @@ func solve_surface_contacts(swept:bool,h:float,skin_margin:float)->void:
                 contact_normals[ids[k]]+=normal*weights[k]
                 contact_velocities[ids[k]]+=surface_velocity*weights[k]
                 contact_weights[ids[k]]+=weights[k]
+    if skin_contacts>0:
+        # Deslocamento comum das amostras que tocam a pele. Vetores opostos se
+        # cancelam. A translação conserva arestas e costuras do reticulado.
+        var shift:Vector3=(skin_shift*(SKIN_TRANSLATION_GAIN/float(skin_contacts))).limit_length(correction_limit)
+        for i in particle_ids:position[i]+=shift
 
 # Um nó do reticulado pode ficar abaixo do piso enquanto a superfície está acima.
 # A menor distância baricêntrica em cada tetraedro usa todos os vértices de desenho.

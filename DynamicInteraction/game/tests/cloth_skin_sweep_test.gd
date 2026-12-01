@@ -118,9 +118,19 @@ func measure(item,tick:int)->void:
     if not ratios.is_empty():rest_p99=maxf(rest_p99,ratios[floori(ratios.size()*.99)])
     if before<deep:deep_frames+=1
     audit.append([tick,deep-before,max_depth])
+func save_capture(directory: String, model: String, scenario: String, tick: int) -> void:
+    await RenderingServer.frame_post_draw
+    var name_ := "%s-%s-%03d.png" % [model, scenario, tick]
+    if root.get_texture().get_image().save_png(directory.path_join(name_)) != OK:
+        failures.append("Falha na captura " + name_)
+
 func run()->void:
+    var capture := OS.get_environment("ROSE_CLOTH_CAPTURE")
     var args:=OS.get_cmdline_user_args()
     var model:=args[0] if args.size() else "rose"
+    var pierced_total := 0
+    var sampled_total := 0
+    var reference_13515 := {"rose": 440. / 59724., "buburosto": 386. / 11623.}
     var profile=load("res://rig/"+("rose_131" if model=="rose" else "buburosto")+".tres")
     root.size=Vector2i(480,800)
     game=load("res://gameplay/main.tscn").instantiate()
@@ -168,8 +178,12 @@ func run()->void:
             if item:
                 cost+=game.cloth.physics_us;mesh+=game.cloth.render_us;n+=1
                 if i%8==0:measure(item,i)
+                if not capture.is_empty() and i in [32, 72]:
+                    await save_capture(capture, model, config[0], i)
         if not item:quit(1);return
         print("MED ",JSON.stringify({"perfil":model,"caso":config[0],"amostras":sampled,"dentro_5mm":deep,"entradas":crossings,"max_mm":max_depth*1000.,"quadros_dentro":deep_frames,"quadros":sampled_frames,"arestas_max":max_edge,"arestas_p99":rest_p99,"fisica_us":cost/maxi(n,1),"mesh_us":mesh/maxi(n,1),"particulas":item.solver.position.size(),"estado":game.posture_status()}))
+        pierced_total += deep
+        sampled_total += sampled
         if sampled_frames<25 or not is_finite(max_edge) or item.solver.fault_count>0:
             failures.append("Cobertura ou integridade: "+config[0])
         # A base registrada pode ser executada em modo observacional com -- perfil base.
@@ -182,5 +196,7 @@ func run()->void:
             if float(deep)/maxi(sampled,1)>float(target[0])+.002 or max_depth*1000.>float(target[1])+1.:
                 failures.append("Regressão frente à 1.3.5.1: "+config[0])
         game.request_action("arms",false)
+    if not "base" in args and float(pierced_total) / maxi(1, sampled_total) >= float(reference_13515[model]) * .90:
+        failures.append("Frequência total de interseções frente à 1.3.5.1.5: " + model)
     print("Falhas de execução: ",failures)
     game.free();quit(int(not failures.is_empty()))

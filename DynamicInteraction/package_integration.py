@@ -8,6 +8,7 @@ from pathlib import Path, PurePosixPath
 
 PROJECT = "DynamicInteraction/game"
 PACKAGE_NAME = "ROSE_1_3_5_1_3_Physics_Postural_Integration.zip"
+REFINEMENT_PACKAGE_NAME = "ROSE_1_3_5_2_Adaptive_Physical_Cloth_Refinement.zip"
 CONTACT_PACKAGE_NAME = "ROSE_1_3_5_1_5_Physical_Contact_Cloth_Architecture.zip"
 MOBILE_PACKAGE_NAME = "ROSE_1_3_5_1_4_Mobile_Physics_Stabilization.zip"
 EXCLUDED_DIRECTORIES = {"authoring", "tests", "tools", "tutorial", ".godot"}
@@ -48,6 +49,17 @@ vestuário e as limitações. A homologação em Android físico segue pendente.
 """
 
 
+REFINEMENT_NOTICE = """# ROSE 1.3.5.2 · Adaptive Physical & Cloth Refinement
+
+Importe o ZIP no Godot 4.7.2 ou extraia e abra o project.godot na raiz.
+Na cena principal, o menu Personagem alterna entre Rosé e BUBUROSTO.
+O menu Vestuário permite restaurar as peças depois de um arraste.
+
+O checkpoint traz a comparação com a 1.3.5.1.5, o procedimento de ensaio
+e as limitações. A validação em Android físico desta edição fica pendente.
+"""
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", nargs="?", type=Path)
@@ -55,6 +67,7 @@ def main():
     edition = parser.add_mutually_exclusive_group()
     edition.add_argument("--mobile", action="store_true")
     edition.add_argument("--contact", action="store_true")
+    edition.add_argument("--refinement", action="store_true")
     args = parser.parse_args()
     repo = Path(__file__).resolve().parents[1]
 
@@ -91,6 +104,8 @@ def main():
             filename, notice = MOBILE_PACKAGE_NAME, MOBILE_NOTICE
         elif args.contact:
             filename, notice = CONTACT_PACKAGE_NAME, CONTACT_NOTICE
+        elif args.refinement:
+            filename, notice = REFINEMENT_PACKAGE_NAME, REFINEMENT_NOTICE
         output = (args.output or Path(filename)).resolve()
         output.parent.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_STORED) as bundle:

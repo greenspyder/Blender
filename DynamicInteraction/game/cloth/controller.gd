@@ -322,8 +322,8 @@ func begin(pixel:Vector2,garment_hit:Dictionary)->bool:
     if loose_hold:
         hold_origin=garment_contact.point
         hold_plane=Plane(camera.global_basis.z,hold_origin)
-        loose_hold.grip_point=loose_hold.solver.grip_position(garment_contact.ids,garment_contact.weights)
-        loose_hold.solver.begin_weighted_hold(garment_contact.ids,garment_contact.weights,loose_hold.grip_point)
+        var grip_point:Vector3=loose_hold.solver.grip_position(garment_contact.ids,garment_contact.weights)
+        loose_hold.solver.begin_weighted_hold(garment_contact.ids,garment_contact.weights,grip_point)
         feedback=layers[held_piece].label
         return true
     if not hit.is_empty() and hit.distance<cloth_distance:
@@ -371,14 +371,19 @@ func drag(pixel:Vector2)->void:
             dropped[held_piece]=item
             loose_hold=item
             fresh_release=true
-            loose_hold.solver.hold.goal=item.grip_point+pull_offset
+            set_loose_goal(target)
         else:worn.move_grip(pull_offset)
         feedback=layers[held_piece].label
     elif loose_hold:
-        var goal:Vector3=loose_hold.grip_point+target-hold_origin
-        goal.y=maxf(goal.y,ground.global_position.y+material.thickness)
-        loose_hold.solver.hold.goal=goal
+        set_loose_goal(target)
     elif selected_accessory:accessory.solver.hold.goal=hold_origin+(target-hold_origin).limit_length(game.core.leg*.55)
+func set_loose_goal(target:Vector3)->void:
+    # O alvo da pinça já foi limitado pelo raio. O ponto baricêntrico pode
+    # ter se movido desde que o dedo tocou a roupa vestida.
+    var normal:=ground.global_basis.y.normalized()
+    var gap:float=(target-ground.global_position).dot(normal)
+    loose_hold.solver.hold.goal=target+normal*maxf(0.,loose_hold.solver.material.thickness-gap)
+
 func release(commit:=true)->void:
     garment_contact={}
     if selected_accessory:accessory.solver.release()

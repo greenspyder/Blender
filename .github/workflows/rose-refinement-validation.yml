@@ -1,0 +1,125 @@
+name: ROSE 1.3.5.2 validation
+on:
+  push:
+    branches: [rose/adaptive-physical-cloth-refinement-1.3.5.2]
+    paths: [.github/workflows/rose-refinement-validation.yml, "DynamicInteraction/game/**"]
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare Godot
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP"
+          ln -s "$RUNNER_TEMP/Godot_v4.7.2-stable_linux.x86_64" "$RUNNER_TEMP/godot"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Run gameplay and script regressions
+        run: |
+          python3 DynamicInteraction/game/tools/validate_gameplay.py --test-timeout 240 --output "$RUNNER_TEMP/rose-suite"
+      - name: Publish regression logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ROSE_1_3_5_2_regressao
+          path: ${{ runner.temp }}/rose-suite/
+
+  comparison:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare matching projects
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP"
+          ln -s "$RUNNER_TEMP/Godot_v4.7.2-stable_linux.x86_64" "$RUNNER_TEMP/godot"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+          git fetch --depth 1 origin 6cad99403ea010c144c78a20a0d3ba2a3907d4b3
+          git worktree add --detach "$RUNNER_TEMP/base" FETCH_HEAD
+          for probe in unsupported_leg_release_test cloth_skin_sweep_test; do
+            cp "DynamicInteraction/game/tests/$probe.gd" "$RUNNER_TEMP/base/DynamicInteraction/game/tests/"
+          done
+      - name: Measure both versions on the same runner
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/comparison"
+          for edition in base candidate; do
+            project="$GITHUB_WORKSPACE/DynamicInteraction/game"
+            if [[ "$edition" == base ]]; then project="$RUNNER_TEMP/base/DynamicInteraction/game"; fi
+            godot --headless --path "$project" --import > "$RUNNER_TEMP/import-$edition.log" 2>&1
+            if grep -E 'SCRIPT ERROR|^ERROR:' "$RUNNER_TEMP/import-$edition.log"; then exit 1; fi
+            XDG_DATA_HOME="$RUNNER_TEMP/leg-$edition" godot --headless --path "$project" --fixed-fps 60 -s res://tests/unsupported_leg_release_test.gd -- "$edition" | tee "$RUNNER_TEMP/comparison/leg-$edition.log"
+            for profile in rose buburosto; do
+              XDG_DATA_HOME="$RUNNER_TEMP/cloth-$edition-$profile" godot --headless --path "$project" --fixed-fps 60 -s res://tests/cloth_skin_sweep_test.gd -- "$profile" "$edition" | tee "$RUNNER_TEMP/comparison/cloth-$edition-$profile.log"
+              XDG_DATA_HOME="$RUNNER_TEMP/perf-$edition-$profile" godot --headless --path "$project" --fixed-fps 60 -s res://tools/mobile_physics_profile.gd -- "$profile" | tee "$RUNNER_TEMP/comparison/perf-$edition-$profile.log"
+            done
+          done
+      - name: Publish comparative measurements
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ROSE_1_3_5_2_comparacao
+          path: ${{ runner.temp }}/comparison/
+
+  screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [base, candidate]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare the project and renderer
+        shell: bash
+        env:
+          EDITION: ${{ matrix.edition }}
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP"
+          ln -s "$RUNNER_TEMP/Godot_v4.7.2-stable_linux.x86_64" "$RUNNER_TEMP/godot"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+          project="$GITHUB_WORKSPACE/DynamicInteraction/game"
+          if [[ "$EDITION" == base ]]; then
+            git fetch --depth 1 origin 6cad99403ea010c144c78a20a0d3ba2a3907d4b3
+            git worktree add --detach "$RUNNER_TEMP/base" FETCH_HEAD
+            project="$RUNNER_TEMP/base/DynamicInteraction/game"
+            for probe in unsupported_leg_release_test cloth_skin_sweep_test; do
+              cp "DynamicInteraction/game/tests/$probe.gd" "$project/tests/"
+            done
+          fi
+          echo "ROSE_PROJECT=$project" >> "$GITHUB_ENV"
+      - name: Capture main-scene interaction
+        shell: bash
+        env:
+          EDITION: ${{ matrix.edition }}
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          mkdir -p "$RUNNER_TEMP/photos/legs" "$RUNNER_TEMP/photos/cloth"
+          godot --headless --path "$ROSE_PROJECT" --import > "$RUNNER_TEMP/import.log" 2>&1
+          export XDG_DATA_HOME="$RUNNER_TEMP/capture-data"
+          export ROSE_RELEASE_CAPTURE="$RUNNER_TEMP/photos/legs"
+          xvfb-run -a godot --path "$ROSE_PROJECT" --audio-driver Dummy --rendering-method gl_compatibility --fixed-fps 60 -s res://tests/unsupported_leg_release_test.gd -- "$EDITION"
+          export ROSE_CLOTH_CAPTURE="$RUNNER_TEMP/photos/cloth"
+          for profile in rose buburosto; do
+            XDG_DATA_HOME="$RUNNER_TEMP/capture-$profile" xvfb-run -a godot --path "$ROSE_PROJECT" --audio-driver Dummy --rendering-method gl_compatibility --fixed-fps 60 -s res://tests/cloth_skin_sweep_test.gd -- "$profile" base
+          done
+          test "$(find "$ROSE_RELEASE_CAPTURE" -name '*.png' | wc -l)" -eq 8
+          test "$(find "$ROSE_CLOTH_CAPTURE" -name '*.png' | wc -l)" -ge 6
+      - name: Publish captured viewports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ROSE_1_3_5_2_capturas_${{ matrix.edition }}
+          path: ${{ runner.temp }}/photos/

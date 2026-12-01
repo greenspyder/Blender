@@ -7,7 +7,6 @@ var solver:=Solver.new()
 var panels:Array[Dictionary]=[]
 var grip_ids:=PackedInt32Array()
 var grip_weights:=PackedFloat32Array()
-var grip_point:=Vector3.ZERO
 var stream_enabled:=false
 var grid:Dictionary={}
 var tetra:Dictionary={}
@@ -199,7 +198,7 @@ func build(worn,id:String,hit:Dictionary)->void:
     solver.iterations=4
     solver.set_material(fabric)
     seal=points.duplicate()
-    grip_point=solver.grip_position(grip_ids,grip_weights)
+    var grip_point:=solver.grip_position(grip_ids,grip_weights)
     solver.begin_weighted_hold(grip_ids,grip_weights,grip_point)
     mesh=ArrayMesh.new()
     stream_enabled=DisplayServer.get_name()!="headless"
