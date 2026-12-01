@@ -25,7 +25,11 @@ Godot 4.7.2 headless, Linux:
 - `tests/unsupported_leg_release_test.gd` — `Pernas suspensas · []`.
 - `tests/horizontal_leg_release_test.gd` — `Horizontal · []`.
 
-Não executados nesta sessão: a bateria completa de 65 testes, comparação de desempenho com a 1.3.5.2, capturas de viewport, ZIP de distribuição e qualquer execução no Galaxy S25. Não declarar validação física no Android.
+Não executados nesta sessão: comparação pareada de tempo de tick contra a 1.3.5.2, capturas de viewport, ZIP de distribuição e qualquer execução no Galaxy S25. Não declarar validação física no Android.
+
+A bateria de gameplay, no Godot 4.7.2 headless em Linux, fechou 65/66. A única falha foi `adaptive_pose_control_test`: Rosé de bruços, folga/perna 0.185, acima do limite 0.18. A mesma cena na baseline `e0337c0`, neste host, produziu o mesmo valor 0.185 e a mesma falha. Não é regressão da 1.3.6. Sintaxe: 169/169 scripts. Importação concluída. O runner oficial marca erro por uma mensagem do adaptador de depuração do Godot (`Malformed message`); a importação em si termina com código 0.
+
+A escrita no GitHub continua indisponível. `github___create_branch` respondeu HTTP 403 mesmo depois de reconectar o conector. Não houve force push. Os commits locais são `e1ec169` e `b2f5f1b`.
 
 ## Limitações
 
