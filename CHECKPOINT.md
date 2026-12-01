@@ -37,6 +37,52 @@ Passaram os ensaios direcionados de pele, integridade e 20 restaurações por pe
 
 Para estender, mantenha entrada e perfil independentes do personagem. Exercite `unsupported_leg_release_test`, `horizontal_leg_release_test`, `full_body_contact_test`, `cloth_skin_sweep_test`, `loose_integrity_test` e `wardrobe_recovery_touch_test`. O perfil `mobile_physics_profile.gd` usa toque emulado e mede tempo de CPU do host. FPS e coerência percebida no S25 exigem validação física.
 
-## Estado da entrega
+## Comparação no Godot 4.7.2
 
-Próxima verificação é a suíte integral seguida da comparação pareada e das capturas reais. Gerar um único ZIP desta versão a partir do commit validado e registrar seu SHA-256.
+A comparação executou a 1.3.5.1.5 e o código `e675d86c0e78b64c9999e247b45fa8256d5cfd38` no mesmo runner Linux. Os gestos foram emulados pela entrada de tela da cena principal. [Execução e dados brutos](https://github.com/greenspyder/Blender/actions/runs/46720790802)
+
+A folga mede a distância assinada do colisor do pé ao piso, 3,5 s após soltar. Valor negativo indica penetração. O maior passo mede o deslocamento do pé entre ticks de física durante a acomodação.
+
+| Personagem | Postura | Folga final, mm | Maior passo, mm |
+|---|---|---:|---:|
+| Rosé | De costas | 480,14 → -1,67 | 6,44 → 11,11 |
+| Rosé | De bruços | 422,37 → 0,85 | 6,32 → 12,72 |
+| BUBUROSTO | De costas | 364,53 → -1,80 | 7,93 → 12,00 |
+| BUBUROSTO | De bruços | 405,88 → 4,04 | 5,75 → 11,91 |
+
+No tecido, frequência é a contagem de amostras acima de 5 mm sobre a superfície skinned. A coluna de entradas conta transições de amostras previamente fora da pele. O alongamento é o pior P99 da razão entre o comprimento da aresta desenhada e o seu comprimento inicial.
+
+| Personagem | Gesto | Amostras acima de 5 mm | Quadros acima de 5 mm | Entradas | Pico, mm | Alongamento P99 |
+|---|---|---:|---:|---:|---:|---:|
+| Rosé | lento | 104 → 97 / 11820 | 5 → 3 / 30 | 43 → 38 | 104,35 → 95,69 | 1,12 → 1,12 |
+| Rosé | rápido | 175 → 142 / 35296 | 32 → 32 / 32 | 21 → 18 | 36,30 → 33,36 | 1,15 → 1,15 |
+| Rosé | queda | 161 → 97 / 12608 | 6 → 4 / 32 | 100 → 42 | 93,62 → 98,69 | 1,19 → 1,13 |
+| BUBUROSTO | lento | 186 → 166 / 3751 | 31 → 31 / 31 | 25 → 14 | 22,47 → 22,21 | 1,18 → 1,17 |
+| BUBUROSTO | rápido | 116 → 89 / 4000 | 17 → 9 / 32 | 19 → 10 | 46,04 → 51,61 | 1,28 → 1,27 |
+| BUBUROSTO | queda | 84 → 77 / 3872 | 16 → 18 / 32 | 29 → 30 | 41,63 → 30,80 | 1,14 → 1,14 |
+
+Os números de tempo são em ms, medidos em 720 amostras por perfil com seis gestos e restaurações. O passo máximo da partícula está em mm. Os valores abrangem trabalho do host Linux e a atualização da física com toque emulado.
+
+| Personagem | Tick médio | Tick P95 | Tick P99 | Tecido P95 | Contato P95 | Desprendimento máximo | Maior passo da partícula, mm |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Rosé | 11,55 → 11,38 | 21,42 → 21,52 | 22,43 → 22,28 | 20,41 → 20,53 | 11,56 → 11,60 | 43,51 → 46,87 | 95,96 → 115,41 |
+| BUBUROSTO | 14,93 → 13,62 | 39,53 → 36,73 | 42,12 → 39,79 | 37,66 → 35,02 | 27,34 → 24,94 | 43,10 → 42,41 | 84,22 → 87,81 |
+
+## Entrega e limitações
+
+- **Automatizada em Linux.** 65/65 execuções e 162/162 verificações de scripts. Inclui sessão prolongada, contato com piso e plataforma, toque emulado, retenção da abertura e restauração do catálogo. [Relatórios](https://github.com/greenspyder/Blender/actions/runs/46720790802/artifacts/15527114682)
+- **Visual em Linux.** Capturas reais da cena principal durante o arraste e antes/depois de soltar a perna. [Pés na 1.3.5.1.5](https://github.com/greenspyder/Blender/actions/runs/46722491528/artifacts/15529290306) · [Pés na 1.3.5.2](https://github.com/greenspyder/Blender/actions/runs/46722491528/artifacts/15528465144) · [Vestuário na 1.3.5.1.5](https://github.com/greenspyder/Blender/actions/runs/46720790802/artifacts/15527541205) · [Vestuário na 1.3.5.2](https://github.com/greenspyder/Blender/actions/runs/46720790802/artifacts/15527470743)
+- **Pacote.** O ZIP de `e675d86c0e78b64c9999e247b45fa8256d5cfd38` tem 223 arquivos e 40.455.640 bytes. Conferi CRC, bytes e importação em um projeto extraído do zero. A cena principal abriu nos dois perfis. O `project.godot` fica na raiz. Para reproduzir, execute `python3 DynamicInteraction/package_integration.py --refinement --ref e675d86c0e78b64c9999e247b45fa8256d5cfd38`.
+- **Android físico.** A revisão 1.3.5.1.5 recebeu teste físico em um Galaxy S25. A validação desta edição fica com Lucas.
+
+O pico de tecido aumentou na queda da Rosé (93,62 → 98,69 mm) e no arraste rápido da BUBUROSTO (46,04 → 51,61 mm). A BUBUROSTO registrou mais quadros com interseção na queda, com pico menor. O maior passo de uma partícula aumentou nos dois perfis. O P95 físico da BUBUROSTO no runner Linux foi 36,73 ms. A coerência visual e a percepção de resposta no S25 permanecem critérios de aprovação.
+
+SHA-256 do ZIP
+
+`f1f4f27a329b883108fc8edb57a7e0ef8a2b9d5cc32b79b297fd0c08a781e0a0`
+
+## Retomada da validação de vestuário
+
+As evidências acima pertencem à primeira candidata da 1.3.5.2. A memória postural, a regressão de contato corporal e as capturas dos pés já foram verificadas. A candidata têxtil permanece aberta porque houve dois picos maiores e o maior deslocamento das partículas aumentou. O pacote com o SHA-256 acima é o da candidata anterior.
+
+O perfil de continuidade localizou o maior deslocamento da Rosé na blusa em contato com o tronco e o da BUBUROSTO na calça em contato próximo do piso. A troca isolada do histórico temporal dos proxies, a projeção do dedo pela malha apresentada e um limite cumulativo para a translação comum reproduziram os picos com variação pequena. Subtrair toda a translação comum da velocidade reduziu parte da resposta, mas aumentou a frequência de interseções. A etapa seguinte restringe a propagação do movimento e mede novamente os mesmos gestos.
