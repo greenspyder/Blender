@@ -16,19 +16,20 @@ O alvo do dedo já era limitado pelo raio da câmera, mas a passagem para peça 
 
 Cada iteração do XPBD ainda distribui a correção local pelos pesos da superfície. Agora os vetores de contato com a pele também produzem uma pequena translação comum do reticulado. Direções opostas se cancelam. O limite por iteração usa o mesmo comprimento relativo ao reticulado que a correção localizada. A translação conserva a forma já resolvida. A ordem de acabamento de costura e projeção no piso e a quantidade de iterações foram conservadas.
 
-Passaram os ensaios direcionados de pele, integridade e 20 restaurações por perfil. A contagem combinada acima de 5 mm caiu de 440 para 336 na Rosé e de 386 para 332 na BUBUROSTO. Os picos ainda subiram na queda da Rosé e no arraste rápido da calça da BUBUROSTO. A matriz pareada registra frequência, profundidade e desempenho por cenário.
+A etapa final limita o avanço conjunto do reticulado solto antes da reconstrução das velocidades. A escala é proporcional à margem de amostragem da peça e ao intervalo de integração. Se o ponto mais rápido excede o limite, todos os pontos avançam pela mesma fração. O desenho usa o próprio estado do solver. Passaram os ensaios de contato com a pele, integridade do tecido e 20 restaurações por perfil.
 
 ### Alternativas testadas
 
 - Varredura contínua após a última redistribuição reduziu interseções, mas o alongamento P99 excedeu 2× em vários cenários. Manteve-se a varredura em espaço relativo na primeira iteração.
 - Reduzir apenas a velocidade da pega aumentou o pico de penetração em parte dos casos. Aumentar a frequência de reajuste das cápsulas de 18 para 30 ou 60 Hz teve resultados mistos. A etapa mantém o relógio existente, sem aumentar substeps ou a densidade da malha.
-- A solução usa aproximações elípticas por região, ajustadas por amostras da superfície skinned. Picos residuais pedem cobertura geométrica melhor ou uma prova de contato local baseada na malha apresentada, avaliada com o mesmo ensaio antes de ampliar o contato para o corpo inteiro.
+- Ajustar apenas o histórico dos volumes, projetar a pega pela malha apresentada e limitar a translação comum tiveram pouco efeito no maior passo. Subtrair toda a translação comum da velocidade aumentou a frequência de interseções. Subpassos sob carga aumentaram o maior passo ou o custo. Aumentar a pressão profunda elevou a penetração em cenários da Rosé.
+- A aproximação elíptica por região usa amostras da superfície skinned. Se os picos residuais aparecerem no Android, o ensaio de triângulos permite avaliar mudanças locais na cobertura do contato antes de ampliar a malha de colisão para o corpo inteiro.
 
 ## Contratos para continuidade
 
 | Módulo | Responsabilidade |
 |---|---|
-| `rig/active/active_body.gd` e `segment.gd` | Contactos físicos e limites dos segmentos. O Active Body aplica forças e torques e publica o esqueleto apresentado. |
+| `rig/active/active_body.gd` e `segment.gd` | Contatos físicos e limites dos segmentos. O Active Body aplica forças e torques e publica o esqueleto apresentado. |
 | `gameplay/gameplay.gd`, Action Composer e Dynamic Pose Reference | Selecionam e compõem a referência postural. A memória regional ajusta apenas a referência automática após o compositor. A pose personalizada segue a intenção selecionada. |
 | `rig/active/postural_memory.gd` | Confirma ou reduz o peso de uma referência de perna por lado. Usa altura em relação à intenção atual, contato, velocidade e esforço. Os ângulos passam pelos limites de captura e aplicação. |
 | `cloth/body_envelope.gd` | Usa a pele apresentada para atualizar os volumes têxteis. Mantém transform atual e histórico para a varredura relativa. Os volumes rígidos do corpo são ajustados na inicialização. |
@@ -37,11 +38,38 @@ Passaram os ensaios direcionados de pele, integridade e 20 restaurações por pe
 
 Para estender, mantenha entrada e perfil independentes do personagem. Exercite `unsupported_leg_release_test`, `horizontal_leg_release_test`, `full_body_contact_test`, `cloth_skin_sweep_test`, `loose_integrity_test` e `wardrobe_recovery_touch_test`. O perfil `mobile_physics_profile.gd` usa toque emulado e mede tempo de CPU do host. FPS e coerência percebida no S25 exigem validação física.
 
+## Execução e migração
+
+A entrada da aplicação é `DynamicInteraction/game/gameplay/main.tscn`. O tick da cena passa pela pose de referência e pela memória regional, depois pelo Active Body. O Active Body aplica as forças aos segmentos e apresenta o esqueleto físico. O controlador têxtil consome essa pose e seus volumes de contato, ajustando a malha do tecido depois do corpo. Alterações de gesto devem passar pelo controlador ou pela referência apropriada antes de chegar ao solver.
+
+Na roupa vestida, as partículas são conduzidas pelo ajuste ao esqueleto. No desprendimento, a malha apresentada e as velocidades dos pontos vestíveis alimentam o reticulado tetraédrico. O toque continua pela mesma amostra baricêntrica. O XPBD resolve pega, distâncias, forma, costuras, volume e colisões. O acabamento verifica o piso, limita o avanço conjunto e reconstrói velocidades. A restauração pelo catálogo encerra a peça solta e reativa a peça vestida.
+
+Aplique novas restrições na fase correspondente e compare penetração, frequência, alongamento e deslocamento no ensaio inteiro. Uma redução de penetração acompanhada de deformação maior pode deslocar o problema para a malha visível. Os ensaios de contato sobre triângulos reais são sondas de diagnóstico executadas separadamente do tick de gameplay.
+
+A partir da raiz do repositório, com Godot 4.7.2 disponível em `PATH`:
+
+```bash
+cd DynamicInteraction/game
+godot --headless --import
+godot --headless --fixed-fps 60 -s res://tests/unsupported_leg_release_test.gd
+godot --headless --fixed-fps 60 -s res://tests/horizontal_leg_release_test.gd
+godot --headless --fixed-fps 60 -s res://tests/full_body_contact_test.gd
+for profile in rose buburosto; do
+    godot --headless --fixed-fps 60 -s res://tests/cloth_skin_sweep_test.gd -- "$profile"
+    godot --headless --fixed-fps 60 -s res://tests/loose_integrity_test.gd -- "$profile"
+    godot --headless --fixed-fps 60 -s res://tests/wardrobe_recovery_touch_test.gd -- "$profile" 20
+    godot --headless --fixed-fps 60 -s res://tools/mobile_physics_profile.gd -- "$profile"
+done
+python3 tools/validate_gameplay.py --test-timeout 240 --output /tmp/rose-1352-regression
+```
+
+Para a comparação pareada, execute os probes em cópias separadas da baseline e da candidata e use um `XDG_DATA_HOME` novo por execução. Os probes de tecido e desempenho aceitam `base` depois do perfil para registrar a baseline sem os critérios da candidata. O workflow registra as mesmas sequências e os logs brutos. Para capturas do viewport, siga as variáveis de ambiente dos workflows e use o renderizador GL Compatibility.
+
 ## Comparação no Godot 4.7.2
 
-A comparação executou a 1.3.5.1.5 e o código `e675d86c0e78b64c9999e247b45fa8256d5cfd38` no mesmo runner Linux. Os gestos foram emulados pela entrada de tela da cena principal. [Execução e dados brutos](https://github.com/greenspyder/Blender/actions/runs/46720790802)
+Execução pareada da 1.3.5.1.5 e do código validado `01f09b9ca5677fd463e94a5564d156b7ae24b016` no mesmo runner Linux, com os gestos emulados pela entrada de tela da cena principal. [Execução](https://github.com/greenspyder/Blender/actions/runs/46747914538) · [Medições](https://github.com/greenspyder/Blender/actions/runs/46747914538/artifacts/15540917107)
 
-A folga mede a distância assinada do colisor do pé ao piso, 3,5 s após soltar. Valor negativo indica penetração. O maior passo mede o deslocamento do pé entre ticks de física durante a acomodação.
+A folga é a distância assinada entre o colisor do pé e o piso 3,5 s após soltar. Valor negativo indica sobreposição. O passo é o maior deslocamento do pé entre ticks durante a acomodação.
 
 | Personagem | Postura | Folga final, mm | Maior passo, mm |
 |---|---|---:|---:|
@@ -50,48 +78,33 @@ A folga mede a distância assinada do colisor do pé ao piso, 3,5 s após soltar
 | BUBUROSTO | De costas | 364,53 → -1,80 | 7,93 → 12,00 |
 | BUBUROSTO | De bruços | 405,88 → 4,04 | 5,75 → 11,91 |
 
-No tecido, frequência é a contagem de amostras acima de 5 mm sobre a superfície skinned. A coluna de entradas conta transições de amostras previamente fora da pele. O alongamento é o pior P99 da razão entre o comprimento da aresta desenhada e o seu comprimento inicial.
+A sonda de vestuário mede as interseções entre a superfície desenhada da peça e os triângulos da pele. A frequência conta amostras com mais de 5 mm de penetração. Entradas contam transições de amostras antes fora da pele. Alongamento é o pior P99 da razão entre a aresta e a sua medida original.
 
 | Personagem | Gesto | Amostras acima de 5 mm | Quadros acima de 5 mm | Entradas | Pico, mm | Alongamento P99 |
 |---|---|---:|---:|---:|---:|---:|
-| Rosé | lento | 104 → 97 / 11820 | 5 → 3 / 30 | 43 → 38 | 104,35 → 95,69 | 1,12 → 1,12 |
+| Rosé | lento | 104 → 100 / 11820 | 5 → 4 / 30 | 43 → 41 | 104,35 → 95,69 | 1,12 → 1,12 |
 | Rosé | rápido | 175 → 142 / 35296 | 32 → 32 / 32 | 21 → 18 | 36,30 → 33,36 | 1,15 → 1,15 |
-| Rosé | queda | 161 → 97 / 12608 | 6 → 4 / 32 | 100 → 42 | 93,62 → 98,69 | 1,19 → 1,13 |
-| BUBUROSTO | lento | 186 → 166 / 3751 | 31 → 31 / 31 | 25 → 14 | 22,47 → 22,21 | 1,18 → 1,17 |
-| BUBUROSTO | rápido | 116 → 89 / 4000 | 17 → 9 / 32 | 19 → 10 | 46,04 → 51,61 | 1,28 → 1,27 |
-| BUBUROSTO | queda | 84 → 77 / 3872 | 16 → 18 / 32 | 29 → 30 | 41,63 → 30,80 | 1,14 → 1,14 |
+| Rosé | queda | 161 → 98 / 12608 | 6 → 4 / 32 | 100 → 42 | 93,62 → 98,69 | 1,19 → 1,13 |
+| BUBUROSTO | lento | 186 → 168 / 3751 | 31 → 31 / 31 | 25 → 15 | 22,47 → 22,21 | 1,18 → 1,17 |
+| BUBUROSTO | rápido | 116 → 93 / 4000 | 17 → 9 / 32 | 19 → 14 | 46,04 → 49,98 | 1,28 → 1,27 |
+| BUBUROSTO | queda | 84 → 53 / 3872 | 16 → 13 / 32 | 29 → 23 | 41,63 → 44,57 | 1,14 → 1,15 |
 
-Os números de tempo são em ms, medidos em 720 amostras por perfil com seis gestos e restaurações. O passo máximo da partícula está em mm. Os valores abrangem trabalho do host Linux e a atualização da física com toque emulado.
+O perfil executa seis gestos e restaurações com 720 amostras por personagem. Os tempos são em milissegundos de trabalho do host Linux. O passo máximo da partícula é em milímetros.
 
-| Personagem | Tick médio | Tick P95 | Tick P99 | Tecido P95 | Contato P95 | Desprendimento máximo | Maior passo da partícula, mm |
+| Personagem | Tick médio | Tick P95 | Tick P99 | Tecido P95 | Contato P95 | Desprendimento máximo | Passo máximo |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Rosé | 11,55 → 11,38 | 21,42 → 21,52 | 22,43 → 22,28 | 20,41 → 20,53 | 11,56 → 11,60 | 43,51 → 46,87 | 95,96 → 115,41 |
-| BUBUROSTO | 14,93 → 13,62 | 39,53 → 36,73 | 42,12 → 39,79 | 37,66 → 35,02 | 27,34 → 24,94 | 43,10 → 42,41 | 84,22 → 87,81 |
+| Rosé | 11,50 → 11,28 | 21,33 → 21,39 | 22,33 → 21,94 | 20,30 → 20,39 | 11,72 → 11,41 | 43,33 → 43,21 | 95,96 → 92,60 |
+| BUBUROSTO | 14,22 → 13,63 | 36,81 → 36,78 | 39,50 → 39,60 | 35,08 → 34,91 | 25,30 → 24,89 | 41,99 → 42,66 | 84,22 → 71,26 |
 
 ## Entrega e limitações
 
-- **Automatizada em Linux.** 65/65 execuções e 162/162 verificações de scripts. Inclui sessão prolongada, contato com piso e plataforma, toque emulado, retenção da abertura e restauração do catálogo. [Relatórios](https://github.com/greenspyder/Blender/actions/runs/46720790802/artifacts/15527114682)
-- **Visual em Linux.** Capturas reais da cena principal durante o arraste e antes/depois de soltar a perna. [Pés na 1.3.5.1.5](https://github.com/greenspyder/Blender/actions/runs/46722491528/artifacts/15529290306) · [Pés na 1.3.5.2](https://github.com/greenspyder/Blender/actions/runs/46722491528/artifacts/15528465144) · [Vestuário na 1.3.5.1.5](https://github.com/greenspyder/Blender/actions/runs/46720790802/artifacts/15527541205) · [Vestuário na 1.3.5.2](https://github.com/greenspyder/Blender/actions/runs/46720790802/artifacts/15527470743)
-- **Pacote.** O ZIP de `e675d86c0e78b64c9999e247b45fa8256d5cfd38` tem 223 arquivos e 40.455.640 bytes. Conferi CRC, bytes e importação em um projeto extraído do zero. A cena principal abriu nos dois perfis. O `project.godot` fica na raiz. Para reproduzir, execute `python3 DynamicInteraction/package_integration.py --refinement --ref e675d86c0e78b64c9999e247b45fa8256d5cfd38`.
-- **Android físico.** A revisão 1.3.5.1.5 recebeu teste físico em um Galaxy S25. A validação desta edição fica com Lucas.
+- **Automatizada em Linux.** 65/65 execuções de gameplay e 162/162 verificações de scripts. Inclui sessão prolongada, contato com piso e plataforma, toque emulado, retenção de abertura intencional e restauração do catálogo. [Relatório](https://github.com/greenspyder/Blender/actions/runs/46747914538/artifacts/15540688348)
+- **Visual em Linux.** Capturas do viewport do Godot na cena principal, durante o arraste e na soltura de perna. [Vestuário na 1.3.5.1.5](https://github.com/greenspyder/Blender/actions/runs/46747914538/artifacts/15542381035) · [Vestuário na 1.3.5.2](https://github.com/greenspyder/Blender/actions/runs/46747914538/artifacts/15541462382) · [Pernas na 1.3.5.1.5](https://github.com/greenspyder/Blender/actions/runs/46722491528/artifacts/15529290306) · [Pernas na 1.3.5.2](https://github.com/greenspyder/Blender/actions/runs/46722491528/artifacts/15528465144)
+- **Pacote.** 223 entradas e 40.456.571 bytes. CRC, conteúdo em relação ao commit e extração conferidos. A importação limpa no Godot 4.7.2 abriu a cena principal de Rosé e BUBUROSTO. O `project.godot` fica na raiz. Para reproduzir, execute `python3 DynamicInteraction/package_integration.py --refinement --ref 01f09b9ca5677fd463e94a5564d156b7ae24b016`.
+- **Android físico.** A baseline teve teste físico no Galaxy S25. A revisão final ainda depende do teste de Lucas no aparelho.
 
-O pico de tecido aumentou na queda da Rosé (93,62 → 98,69 mm) e no arraste rápido da BUBUROSTO (46,04 → 51,61 mm). A BUBUROSTO registrou mais quadros com interseção na queda, com pico menor. O maior passo de uma partícula aumentou nos dois perfis. O P95 físico da BUBUROSTO no runner Linux foi 36,73 ms. A coerência visual e a percepção de resposta no S25 permanecem critérios de aprovação.
+Todos os seis ensaios tiveram menos amostras de interseção acima de 5 mm. O total foi de 440 para 340 na Rosé e de 386 para 314 na BUBUROSTO. O maior passo das partículas também caiu nos dois perfis. Três cenários tiveram picos isolados maiores, mesmo com menos amostras e quadros penetrados. São a queda da Rosé (93,62 → 98,69 mm), o arraste rápido da BUBUROSTO (46,04 → 49,98 mm) e a queda da BUBUROSTO (41,63 → 44,57 mm). No arraste rápido da Rosé houve interseções em todos os quadros amostrados nas duas edições. O perfil Linux mede custo comparativo e deixa a responsividade e a aceitação visual no S25 para o teste físico.
 
 SHA-256 do ZIP
 
-`f1f4f27a329b883108fc8edb57a7e0ef8a2b9d5cc32b79b297fd0c08a781e0a0`
-
-## Retomada da validação de vestuário
-
-As evidências acima pertencem à primeira candidata da 1.3.5.2. A memória postural, a regressão de contato corporal e as capturas dos pés já foram verificadas. A candidata têxtil permanece aberta porque houve dois picos maiores e o maior deslocamento das partículas aumentou. O pacote com o SHA-256 acima é o da candidata anterior.
-
-O perfil de continuidade localizou o maior deslocamento da Rosé na blusa em contato com o tronco e o da BUBUROSTO na calça em contato próximo do piso. A troca isolada do histórico temporal dos proxies, a projeção do dedo pela malha apresentada e um limite cumulativo para a translação comum reproduziram os picos com variação pequena. Subtrair toda a translação comum da velocidade reduziu parte da resposta, mas aumentou a frequência de interseções. A etapa seguinte restringe a propagação do movimento e mede novamente os mesmos gestos.
-
-
-### Continuidade da peça solta
-
-A integração agora limita quanto o reticulado todo pode avançar em um tick, antes de reconstruir as velocidades, a partir da escala espacial da peça. Se um ponto excede esse curso, todos os pontos avançam pela mesma fração do deslocamento. Isso preserva uma trajetória contínua e evita cortar apenas a partícula mais rápida ou esconder a correção no desenho.
-
-Ensaios locais de cena principal passaram nos dois perfis. O maior passo caiu para 92,60 mm na Rosé e 71,26 mm na BUBUROSTO, abaixo de 95,96 mm e 84,22 mm da 1.3.5.1.5. As contagens acima de 5 mm foram 340/440 (candidata/base) na Rosé e 314/386 na BUBUROSTO. Passaram também a integridade das peças e 20 restaurações de catálogo por perfil. A solução com subpassos sob carga aumentou o passo máximo e o custo em parte dos ensaios e foi descartada.
-
-Pendente na revisão publicada: executar a suíte final do código e capturar a cena com o novo tratamento. Os picos transitórios de profundidade continuam documentados abaixo da prioridade de continuidade e frequência. Comparar o novo pacote e registrar a revisão validada depois do CI.
+`b4cdce8e7e70c4149c02066d6683bbf58b32edc1c9fa044d3a308b620b8bf409`
