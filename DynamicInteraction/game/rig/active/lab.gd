@@ -44,6 +44,7 @@ var physical_support:="Sem apoio"
 var mode:=ReferenceMode.AUTOMATIC
 var pose_reference:=Pose.new()
 var postural_memory:=PosturalMemory.new()
+var postural_frame:=0
 var pose_library:=PoseLibrary.new()
 var pose_draft:Dictionary={}
 var pose_title:="Postura atual"
@@ -182,26 +183,8 @@ func adjust_reference(dt:float)->void:
         if movement==1:swing=profile.walk_arm_swing*sin(TAU*(elapsed/.98+i*.5))
         elif movement==6:swing=12.*smoothstep(0.,1.2,elapsed)
         preview["swing_"+side]=Vector3(swing,0.,0.)
-    if postural_intelligence and mode==ReferenceMode.AUTOMATIC and movement==0:
-        var velocity:=Vector3.ZERO
-        for role in core.bodies:
-            var b:RigidBody3D=core.bodies[role]
-            velocity+=b.linear_velocity*(b.mass/core.profile.mass_kg)
-        var com_speed:=Vector3(velocity.x,0.,velocity.z).length()
+    if postural_intelligence and mode==ReferenceMode.AUTOMATIC and movement in [0,6]:
         var held:bool=not core.held_roles.is_empty()
-        var saturated:=false
-        for role in core.applied_torque:
-            if (core.applied_torque[role] as Vector3).length()>muscles.max_torque[muscles.group(role)]*.9:
-                saturated=true
-                break
-        postural_memory.effort_high=saturated
-        # A captura completa só é necessária enquanto armado (após soltar) ou sem
-        # memória; no regime de sustentação, o RMS é a métrica barata de proximidade.
-        if postural_memory.armed or not postural_memory.has_memory:
-            var captured_now:=pose_reference.capture(core.physical_pose,seat.visible)
-            postural_memory.observe(dt,com_speed,core.rms,held,core.state,core.active_support,captured_now.angles,captured_now.travel)
-        else:
-            postural_memory.observe(dt,com_speed,core.rms,held,core.state,core.active_support,{},Vector3.ZERO)
         if postural_memory.has_memory:
             var planted_feet:={}
             var foot_anchors:={}
@@ -230,6 +213,38 @@ func adjust_reference(dt:float)->void:
 func perturb()->void:
     var trunk:RigidBody3D=core.bodies.chest
     trunk.apply_central_impulse(Vector3.BACK*trunk.mass*sqrt(balance.gravity*balance.length_scale)*.95)
+
+## Observa e aplica a memória postural uma vez por quadro, em qualquer postura
+## (em pé, agachada, sentada ou no chão), como alvo único após o solver de pose.
+func postural_region(dt:float)->void:
+    var velocity:=Vector3.ZERO
+    for role in core.bodies:
+        var b:RigidBody3D=core.bodies[role]
+        velocity+=b.linear_velocity*(b.mass/core.profile.mass_kg)
+    var com_speed:=Vector3(velocity.x,0.,velocity.z).length()
+    var held:bool=not core.held_roles.is_empty()
+    var saturated:=false
+    for role in core.applied_torque:
+        if (core.applied_torque[role] as Vector3).length()>muscles.max_torque[muscles.group(role)]*.9:
+            saturated=true
+            break
+    postural_memory.effort_high=saturated
+    # Captura completa só enquanto armado (após soltar) ou sem memória; no regime de
+    # sustentação o RMS é a métrica barata de proximidade.
+    if postural_memory.armed or not postural_memory.has_memory:
+        var c:=pose_reference.capture(core.physical_pose,seat.visible)
+        postural_memory.observe(dt,com_speed,core.rms,held,core.state,core.active_support,c.angles,c.travel)
+    else:
+        postural_memory.observe(dt,com_speed,core.rms,held,core.state,core.active_support,{},Vector3.ZERO)
+    # Acomodação regional de braços e pernas em direção à memória, 'throttled' para
+    # não onerar sessões prolongadas; a memória do tronco e as âncoras seguem por quadro.
+    if postural_memory.has_memory and not held and postural_memory.confidence>0.5:
+        postural_frame+=1
+        if postural_frame%2==0:
+            var f:float=clampf(postural_memory.confidence,0.,1.)*0.8
+            pose_reference.apply_roles({"angles":postural_memory.memory_angles,"travel":postural_memory.memory_travel,\
+                "seat":seat.visible},["upper_l","fore_l","palm_l","upper_r","fore_r","palm_r",\
+                "thigh_l","shin_l","foot_l","thigh_r","shin_r","foot_r"],f)
 
 func add_controls(content:VBoxContainer)->void:
     show_message(content,"Active Ragdoll · 1.3.3.1")
@@ -350,6 +365,7 @@ func _physics_process(dt:float)->void:
     for i in steps:tick_reference(dt/steps)
     if drag_id!=-2 and drag_role.is_empty():pick_drag()
     update_held_roles()
+    if postural_intelligence and mode==ReferenceMode.AUTOMATIC:postural_region(dt)
     var borne_weight:=clampf(grab_force.y/(profile.mass_kg*balance.gravity),0.,1.)
     var wanted_strength:=.12 if mode==ReferenceMode.FREE else 1.
     reference_strength=move_toward(reference_strength,wanted_strength,dt/maxf(transition_seconds,.15))
