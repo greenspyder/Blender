@@ -62,6 +62,47 @@ func run()->void:
     await close_menu()
     game.interface.set_minimal(true)
     await frames(22,"Figurino restaurado pelo toque")
+    game.select_base(2)
+    await frames(18,"Joelhos flexionados")
+    var lower:="short" if model=="rose" else "calca"
+    p=locate(game,lower)
+    if not p.is_finite():push_error("Pega ausente na peça inferior");quit(1);return
+    for offset:Vector2 in [Vector2(95,8),Vector2(113,15),Vector2(-94,19)]:
+        var quick:=InputEventScreenDrag.new()
+        quick.index=3
+        quick.position=p+offset
+        root.push_input(quick,true)
+        await frames(3,"Inversão rápida do arraste")
+    if not game.cloth.dropped.has(lower):push_error("Peça inferior não se soltou");quit(1);return
+    touch(p+Vector2(-94,19),false)
+    game.set_interaction(0)
+    game.select_base(0)
+    await frames(14,"Peça em contato com os membros")
+    var start:Vector3=game.core.bodies.chest.global_position
+    var chest:Vector2=game.camera.unproject_position(start)
+    touch(chest,true)
+    if game.drag_id!=3:push_error("Sem pega no tronco");quit(1);return
+    for i in 20:
+        var lift:=InputEventScreenDrag.new()
+        lift.index=3
+        lift.position=game.camera.unproject_position(start+Vector3.UP*game.core.leg*.8*smoothstep(0.,1.,(i+1)/18.))
+        root.push_input(lift,true)
+        await frames(1,"Suspensão pelo tronco")
+    await frames(7,"Suspensão pelo tronco")
+    touch(chest,false)
+    var omega:=Vector3.RIGHT*3.8
+    for body in game.core.bodies.values():
+        body.apply_central_impulse(omega.cross(body.global_position-game.core.com)*body.mass)
+        var inv:Basis=body.get_inverse_inertia_tensor()
+        if absf(inv.determinant())>.000001:body.apply_torque_impulse(inv.inverse()*omega)
+    var states:Dictionary={}
+    var min_height:=INF
+    for i in 65:
+        var state:String=game.posture_status()
+        states[state]=true
+        min_height=minf(min_height,game.core.bodies.pelvis.global_position.y)
+        await frames(1,"Após soltura  ·  "+state)
+    print("Estados após a soltura ",states.keys()," menor altura da pelve ",min_height)
     print(profile.character_id," ",serial," quadros do Godot · ",game.cloth.piece_state(id))
     game.free()
     caption.free()

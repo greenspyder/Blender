@@ -19,3 +19,9 @@ Na base, a seleção do conjunto descartava uma camada solta sem reativá-la. �
 ## Instrumentação na cena principal
 
 O ensaio compara os vértices desenhados com os triângulos deformados da superfície corporal principal de cada perfil. Duas direções de raio classificam pontos interiores. Para estes, a distância mínima aos triângulos candidatos é calculada numa grade espacial independente do XPBD. O ensaio mede entradas acima de 5 mm, tempo do controlador e razão de comprimento das arestas. Os cenários exercitam arraste lento, inversão rápida com joelhos flexionados e perturbação de queda. A sessão prolongada alterna peças e restaurações com o mesmo controlador da cena. A captura grava os quadros do viewport e só termina após confirmar a peça restaurada e visível.
+
+## Distribuição para teste
+
+A correção física está no commit `db99e4f8de32da645f0eff9849c9f25cca40754f` da branch dedicada. As 22 execuções de regressão passaram no Linux. Houve dez trocas de personagem e 20/20 restaurações por perfil com toque emulado. A sessão de cinco minutos de física por perfil terminou sem falhas registradas. Os vídeos documentam a remoção, a restauração, o arraste rápido, a suspensão, a queda e a recuperação na cena principal.
+
+As medições da malha desenhada contra a pele, repetidas a partir do projeto extraído, passaram de 5,93% para 1,93% de amostras mais de 5 mm dentro do corpo. Ainda há penetração nos seis cenários. Na calça da BUBUROSTO em arraste rápido, a profundidade máxima foi 62,1 mm e a física do tecido consumiu 9,04 ms por tick neste host. A versão está disponível para importação e teste. A aprovação plena da colisão e a homologação em aparelho físico permanecem abertas. Consulte `game/validation_1_3_5_1_1/RESULTADOS.md` e o registro de distribuição que acompanha este checkpoint no GitHub.

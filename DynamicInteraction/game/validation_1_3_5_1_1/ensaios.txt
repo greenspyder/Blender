@@ -1,0 +1,476 @@
+release-status.txt
+cloth_contact_test-desktop 0 True
+cloth_physics_test-desktop 0 True
+fabric_profiles_test-desktop 0 True
+foundation_fit_test-desktop 0 True
+cloth_settling_test-desktop 0 True
+cloth_visual_test-desktop 0 True
+cloth_gameplay_test-desktop 0 True
+player_input_test-desktop 0 True
+mobile_touch_test-desktop 0 True
+active_ragdoll_test-desktop 0 True
+character_lifecycle_test-desktop 0 True
+garment_removal_test-desktop 0 True
+worn_response_test-desktop 0 True
+wardrobe_integration_test-desktop 0 True
+cooperative_control_test-desktop 0 True
+fall_cycle_test-buburosto-5 0 True
+fall_cycle_test-rose-5 0 True
+adaptive_action_test-desktop 0 True
+loose_integrity_test-rose 0 True
+loose_integrity_test-buburosto 0 True
+wardrobe_recovery_touch_test-rose 0 True
+wardrobe_recovery_touch_test-buburosto 0 True
+
+
+release-active_ragdoll_test-desktop.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Repouso COM 0.990 m; RMS 24.7 mm; 316 ticks bilaterais
+Marcha E 201 D 200; avanço máximo 0.539 m
+Após queda 0.135 m; após Recovery 0.982 m; RMS 62.1 mm
+Pico de penetração da caixa do pé 20.9 mm; desvio pele/junta 12.1 mm; energia máxima 107.4 J; controle mediana 0.271 ms p95 0.397 ms
+Active Ragdoll · falhas 0 []
+
+
+release-adaptive_action_test-desktop.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Em pé · excursão 23.86 cm · retorno 1.74 mm · passo 1.92 mm · apoio 445/445 · banco 0 · joelho 99.79° · junta 0.36 mm
+Sentada · excursão 6.97 cm · retorno 1.84 mm · passo 1.44 mm · apoio 445/445 · banco 165 · joelho 114.93° · junta 0.22 mm
+Agachada · excursão 8.34 cm · retorno 0.04 mm · passo 0.99 mm · apoio 445/445 · banco 0 · joelho 117.27° · junta 0.43 mm
+Personalizada · excursão 23.88 cm · retorno 0.48 mm · passo 1.94 mm · apoio 445/445 · banco 0 · joelho 104.26° · junta 0.30 mm
+Inclinação e caminhada · contribuição com apoio em 369/400 passos
+WARNING: Velocidade excepcional em palm_r
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _integrate_forces (res://rig/active/segment.gd:21)
+Ações adaptativas · []
+
+
+release-character_lifecycle_test-desktop.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Ciclo de vida · trocas em ms [817, 717, 788, 528, 649, 557, 752, 642, 672, 520] · objetos vivos [2611, 2639, 2613, 2641, 2615, 2643, 2616, 2643, 2616, 2643] · []
+
+
+release-cloth_contact_test-desktop.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Contato e atrito · deslocamentos [0.1278299331665, 0.05715649724007] · falhas []
+
+
+release-cloth_gameplay_test-desktop.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Partículas: acessório 88 roupa 62
+Base 0 · roupa 0.0150 m · junta 0.0010 m · tecido 2.780 ms/tick
+Base 1 · roupa 0.0150 m · junta 0.0003 m · tecido 3.186 ms/tick
+Base 2 · roupa 0.0150 m · junta 0.0004 m · tecido 3.405 ms/tick
+Base 3 · roupa 0.0150 m · junta 0.0003 m · tecido 2.889 ms/tick
+Base 4 · roupa 0.0150 m · junta 0.0007 m · tecido 2.952 ms/tick
+Cloth Gameplay · falhas 0 []
+
+
+release-cloth_physics_test-desktop.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Pano 30 FPS · extensão pico 0.1606 · velocidade final 0.0030
+Pano 60 FPS · extensão pico 0.1606 · velocidade final 0.0030
+Pano 120 FPS · extensão pico 0.1611 · velocidade final 0.0030
+Cloth XPBD · falhas 0 []
+
+
+release-cloth_settling_test-desktop.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Passos pulados com corpo estático: 500
+Salto após deslocar colisor: 0
+
+
+release-cloth_visual_test-desktop.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Visual tecido/posturas · headless
+
+
+release-cooperative_control_test-desktop.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rose · suspensão 200 ticks · torque máximo de cabeça 1.43196725845337 N·m
+buburosto · suspensão 200 ticks · torque máximo de cabeça 1.95781898498535 N·m
+Controle cooperativo · []
+
+
+release-fabric_profiles_test-desktop.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Algodão leve · massa 130 g/m² · extensão máxima 21.1% · resíduo 0.004 m/s · CPU média 1.570 ms/subpasso
+Algodão pesado · massa 265 g/m² · extensão máxima 16.0% · resíduo 0.001 m/s · CPU média 1.385 ms/subpasso
+Seda · massa 65 g/m² · extensão máxima 26.6% · resíduo 0.032 m/s · CPU média 1.344 ms/subpasso
+Tecido elástico · massa 175 g/m² · extensão máxima 33.4% · resíduo 0.001 m/s · CPU média 1.342 ms/subpasso
+Perfis de tecidos · falhas: 0
+
+
+release-fall_cycle_test-buburosto-5.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+buburosto ciclo 1 tick 0 estado Sem apoio altura/perna 1.54292884185993 vertical 0.99984526634216 ganho_cabeca 0.70083333333333 motor 1 apoios []
+buburosto ciclo 1 tick 1 estado Em queda altura/perna 1.54118604327352 vertical 0.99894618988037 ganho_cabeca 0.72166666666667 motor 1 apoios []
+buburosto ciclo 1 tick 59 estado No chão altura/perna 0.10018953533503 vertical -0.06463247537613 ganho_cabeca 1.0 motor 1 apoios ["head"]
+buburosto ciclo 1 tick 81 estado Reorganizando apoios altura/perna 0.10984322580492 vertical 0.17446410655975 ganho_cabeca 0.97833333412806 motor 4 apoios ["pelvis", "palm_l", "palm_r", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+WARNING: Velocidade excepcional em lumbar
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _integrate_forces (res://rig/active/segment.gd:21)
+buburosto ciclo 1 tick 159 estado Recuperando postura altura/perna 0.1149323741694 vertical 0.35665678977966 ganho_cabeca 0.35336167254015 motor 4 apoios ["pelvis", "palm_l", "palm_r", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+buburosto ciclo 1 tick 160 estado Em manipulação altura/perna 0.11674706425434 vertical 0.37312686443329 ganho_cabeca 0.37502833841209 motor 1 apoios ["pelvis", "palm_r", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+buburosto ciclo 1 tick 168 estado No chão altura/perna 0.13645298812967 vertical 0.46651849150658 ganho_cabeca 0.5483616653876 motor 1 apoios ["thigh_l", "foot_l", "thigh_r", "foot_r"]
+buburosto ciclo 1 tick 189 estado Reorganizando apoios altura/perna 0.22188096095938 vertical 0.78025943040848 ganho_cabeca 0.96002831695442 motor 4 apoios ["thigh_l", "foot_l", "thigh_r", "foot_r"]
+buburosto ciclo 1 tick 267 estado Recuperando postura altura/perna 0.15356201987017 vertical 0.74923932552338 ganho_cabeca 0.35336167254015 motor 4 apoios ["palm_r", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+buburosto ciclo 1 ar 106 ganho_min_suspensa 0.68 altura mínima 0.09795967470836 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura", "Em manipulação", "No chão", "Reorganizando apoios", "Recuperando postura"]
+buburosto ciclo 2 tick 0 estado Sem apoio altura/perna 1.76283837464797 vertical 0.99698114395142 ganho_cabeca 0.70083333333333 motor 1 apoios []
+buburosto ciclo 2 tick 3 estado Em queda altura/perna 1.75985935581589 vertical 0.98561197519302 ganho_cabeca 0.76333333333333 motor 1 apoios []
+WARNING: Velocidade excepcional em palm_r
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _integrate_forces (res://rig/active/segment.gd:21)
+buburosto ciclo 2 tick 63 estado No chão altura/perna 0.14026742968121 vertical -0.10865114629269 ganho_cabeca 1.0 motor 1 apoios ["fore_r", "palm_r"]
+buburosto ciclo 2 tick 85 estado Reorganizando apoios altura/perna 0.17886425171237 vertical 0.06756599992514 ganho_cabeca 0.97833333412806 motor 4 apoios ["palm_l", "palm_r", "thigh_l", "foot_l", "foot_r"]
+buburosto ciclo 2 tick 163 estado Recuperando postura altura/perna 0.18030676700417 vertical 0.38370299339294 ganho_cabeca 0.35336167254015 motor 4 apoios ["palm_r", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+buburosto ciclo 2 ar 110 ganho_min_suspensa 0.68 altura mínima 0.14026742968121 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura"]
+buburosto ciclo 3 tick 0 estado Sem apoio altura/perna 1.99792158445587 vertical 0.99852728843689 ganho_cabeca 0.70083333333333 motor 1 apoios []
+buburosto ciclo 3 tick 4 estado Em queda altura/perna 1.99439385461994 vertical 0.98476165533066 ganho_cabeca 0.78416666666667 motor 1 apoios []
+WARNING: Velocidade excepcional em palm_l
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _integrate_forces (res://rig/active/segment.gd:21)
+WARNING: Velocidade excepcional em fore_l
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _integrate_forces (res://rig/active/segment.gd:21)
+buburosto ciclo 3 tick 63 estado No chão altura/perna 0.47098420192466 vertical -0.1374554336071 ganho_cabeca 1.0 motor 1 apoios ["palm_l"]
+WARNING: Velocidade excepcional em upper_l
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _integrate_forces (res://rig/active/segment.gd:21)
+buburosto ciclo 3 tick 85 estado Reorganizando apoios altura/perna 0.21629408528394 vertical -0.00260032666847 ganho_cabeca 0.97833333412806 motor 4 apoios ["head", "palm_l", "thigh_l", "foot_l"]
+buburosto ciclo 3 tick 163 estado Recuperando postura altura/perna 0.18455010039534 vertical 0.1853549182415 ganho_cabeca 0.35336167254015 motor 4 apoios ["fore_l", "palm_l", "thigh_l"]
+buburosto ciclo 3 ar 135 ganho_min_suspensa 0.68 altura mínima 0.17100855326528 estável 60 apoios ["foot_l"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura"]
+buburosto ciclo 4 tick 0 estado Sem apoio altura/perna 1.49974032575841 vertical 0.9999822974205 ganho_cabeca 0.70083333333333 motor 1 apoios []
+buburosto ciclo 4 tick 1 estado Em queda altura/perna 1.49818522184512 vertical 0.99997264146805 ganho_cabeca 0.72166666666667 motor 1 apoios []
+buburosto ciclo 4 tick 30 estado Ajustando postura altura/perna 1.11721083179336 vertical 0.99974822998047 ganho_cabeca 1.0 motor 1 apoios ["foot_l", "foot_r"]
+buburosto ciclo 4 tick 38 estado Em pé altura/perna 1.02718911286349 vertical 0.99883085489273 ganho_cabeca 1.0 motor 1 apoios ["foot_l", "foot_r"]
+buburosto ciclo 4 ar 108 ganho_min_suspensa 0.68 altura mínima 1.01855706021105 estável 60 apoios ["foot_l", "foot_r"] motor 1 ganho 1.0 fases ["Sem apoio", "Em queda", "Ajustando postura", "Em pé"]
+buburosto ciclo 5 tick 0 estado Sem apoio altura/perna 1.75680903555393 vertical 0.99971979856491 ganho_cabeca 0.70083333333333 motor 1 apoios []
+buburosto ciclo 5 tick 4 estado Em queda altura/perna 1.75260267392692 vertical 0.98917907476425 ganho_cabeca 0.78416666666667 motor 1 apoios []
+buburosto ciclo 5 tick 64 estado No chão altura/perna 0.21298822126095 vertical -0.22111354768276 ganho_cabeca 1.0 motor 1 apoios ["head"]
+buburosto ciclo 5 tick 86 estado Reorganizando apoios altura/perna 0.15815167952473 vertical -0.03510838747025 ganho_cabeca 0.97833333412806 motor 4 apoios ["pelvis", "fore_l", "palm_l", "palm_r", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+buburosto ciclo 5 tick 164 estado Recuperando postura altura/perna 0.1395592240016 vertical 0.22388011217117 ganho_cabeca 0.35336167254015 motor 4 apoios ["pelvis", "palm_r", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+buburosto ciclo 5 tick 212 estado Sem apoio altura/perna 0.52073336550235 vertical 0.89443999528885 ganho_cabeca 0.69174296982611 motor 4 apoios []
+buburosto ciclo 5 tick 213 estado Recuperando postura altura/perna 0.53393589617469 vertical 0.89727258682251 ganho_cabeca 0.69799251484285 motor 4 apoios ["foot_r"]
+buburosto ciclo 5 ar 113 ganho_min_suspensa 0.68 altura mínima 0.10075465377017 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura", "Sem apoio", "Recuperando postura"]
+WARNING: Referência abaixo do apoio medido: 0.604 m
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] reconcile_ground_reference (res://gameplay/gameplay.gd:183)
+         [1] tick (res://gameplay/gameplay.gd:263)
+         [2] tick_reference (res://rig/active/lab.gd:550)
+         [3] tick_reference (res://gameplay/gameplay.gd:402)
+         [4] _physics_process (res://rig/active/lab.gd:305)
+         [5] _physics_process (res://gameplay/gameplay.gd:538)
+buburosto referência reconciliada, altura -0.01719345793778 correções 1
+Ciclos · []
+
+
+release-fall_cycle_test-rose-5.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rose ciclo 1 tick 0 estado Em queda altura/perna 1.58962404683224 vertical 0.99958044290543 ganho_cabeca 0.70083333333333 motor 1 apoios []
+rose ciclo 1 tick 61 estado No chão altura/perna 0.18474190683611 vertical -0.02723244205117 ganho_cabeca 1.0 motor 1 apoios ["chest", "head"]
+rose ciclo 1 tick 83 estado Reorganizando apoios altura/perna 0.12037751875387 vertical 0.08194520324469 ganho_cabeca 0.97833333412806 motor 4 apoios ["chest", "head", "palm_l", "thigh_l", "foot_l", "thigh_r"]
+rose ciclo 1 tick 161 estado Recuperando postura altura/perna 0.11785855986614 vertical 0.24498990178108 ganho_cabeca 0.35336167254015 motor 4 apoios ["palm_l", "palm_r", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+rose ciclo 1 tick 162 estado Em manipulação altura/perna 0.11905294768739 vertical 0.25837621092796 ganho_cabeca 0.37502833841209 motor 1 apoios ["palm_r", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+rose ciclo 1 tick 170 estado No chão altura/perna 0.14191530047202 vertical 0.34644317626953 ganho_cabeca 0.5483616653876 motor 1 apoios ["thigh_l", "foot_l", "thigh_r", "foot_r"]
+rose ciclo 1 tick 191 estado Reorganizando apoios altura/perna 0.20511823651467 vertical 0.74022591114044 ganho_cabeca 0.96002831695442 motor 4 apoios ["thigh_l", "foot_l", "thigh_r", "foot_r"]
+rose ciclo 1 tick 269 estado Recuperando postura altura/perna 0.13206386500319 vertical 0.4965595304966 ganho_cabeca 0.35336167254015 motor 4 apoios ["palm_l", "palm_r", "thigh_l", "thigh_r"]
+rose ciclo 1 ar 118 ganho_min_suspensa 0.68 altura mínima 0.11327506674153 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Em queda", "No chão", "Reorganizando apoios", "Recuperando postura", "Em manipulação", "No chão", "Reorganizando apoios", "Recuperando postura"]
+rose ciclo 2 tick 0 estado Sem apoio altura/perna 1.76445712347743 vertical 0.99793130159378 ganho_cabeca 0.70083333333333 motor 1 apoios []
+rose ciclo 2 tick 5 estado Em queda altura/perna 1.76237476202449 vertical 0.97757625579834 ganho_cabeca 0.805 motor 1 apoios []
+rose ciclo 2 tick 66 estado No chão altura/perna 0.13919089183287 vertical 0.03413652256131 ganho_cabeca 1.0 motor 1 apoios ["chest"]
+rose ciclo 2 tick 88 estado Reorganizando apoios altura/perna 0.11401995913717 vertical 0.15105299651623 ganho_cabeca 0.97833333412806 motor 4 apoios ["pelvis", "upper_l", "palm_l", "palm_r", "thigh_l"]
+rose ciclo 2 tick 166 estado Recuperando postura altura/perna 0.13555603835618 vertical 0.31581434607506 ganho_cabeca 0.35336167254015 motor 4 apoios ["palm_l", "palm_r", "thigh_l", "foot_l", "thigh_r", "foot_r"]
+rose ciclo 2 ar 114 ganho_min_suspensa 0.68 altura mínima 0.09604220115632 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura"]
+rose ciclo 3 tick 0 estado Sem apoio altura/perna 2.00741583664337 vertical 0.99933570623398 ganho_cabeca 0.70083333333333 motor 1 apoios []
+rose ciclo 3 tick 3 estado Em queda altura/perna 2.004924590163 vertical 0.9926078915596 ganho_cabeca 0.76333333333333 motor 1 apoios []
+WARNING: Velocidade excepcional em fore_r
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _integrate_forces (res://rig/active/segment.gd:21)
+rose ciclo 3 tick 62 estado No chão altura/perna 0.60308801610325 vertical -0.02870299108326 ganho_cabeca 1.0 motor 1 apoios ["fore_r", "palm_r"]
+rose ciclo 3 tick 84 estado Reorganizando apoios altura/perna 0.19545454837173 vertical 0.0760733038187 ganho_cabeca 0.97833333412806 motor 4 apoios ["palm_r"]
+rose ciclo 3 tick 162 estado Recuperando postura altura/perna 0.18969122334778 vertical 0.22099858522415 ganho_cabeca 0.35336167254015 motor 4 apoios ["palm_r", "shin_l", "foot_l", "thigh_r"]
+rose ciclo 3 ar 131 ganho_min_suspensa 0.68 altura mínima 0.14479189114103 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura"]
+rose ciclo 4 tick 0 estado Sem apoio altura/perna 1.52990158948885 vertical 0.99919849634171 ganho_cabeca 0.70083333333333 motor 1 apoios []
+rose ciclo 4 tick 2 estado Em queda altura/perna 1.52666958652696 vertical 0.99930584430695 ganho_cabeca 0.7425 motor 1 apoios []
+rose ciclo 4 tick 31 estado Ajustando postura altura/perna 1.12834454617684 vertical 0.99982440471649 ganho_cabeca 1.0 motor 1 apoios ["foot_l", "foot_r"]
+rose ciclo 4 tick 38 estado Em pé altura/perna 1.0535349158862 vertical 0.99844419956207 ganho_cabeca 1.0 motor 1 apoios ["foot_l", "foot_r"]
+rose ciclo 4 ar 112 ganho_min_suspensa 0.68 altura mínima 1.04084421993879 estável 60 apoios ["foot_l", "foot_r"] motor 1 ganho 1.0 fases ["Sem apoio", "Em queda", "Ajustando postura", "Em pé"]
+rose ciclo 5 tick 0 estado Sem apoio altura/perna 1.79673579395503 vertical 0.99994504451752 ganho_cabeca 0.70083333333333 motor 1 apoios []
+rose ciclo 5 tick 1 estado Em queda altura/perna 1.79487320642162 vertical 0.99903976917267 ganho_cabeca 0.72166666666667 motor 1 apoios []
+rose ciclo 5 tick 64 estado No chão altura/perna 0.34255922664681 vertical -0.30906102061272 ganho_cabeca 1.0 motor 1 apoios ["head"]
+WARNING: Velocidade excepcional em palm_l
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _integrate_forces (res://rig/active/segment.gd:21)
+rose ciclo 5 tick 86 estado Reorganizando apoios altura/perna 0.11297072942265 vertical 0.36150294542313 ganho_cabeca 0.97833333412806 motor 4 apoios ["pelvis", "thigh_l", "foot_l", "thigh_r"]
+rose ciclo 5 tick 164 estado Recuperando postura altura/perna 0.11589186139097 vertical 0.38077571988106 ganho_cabeca 0.35336167254015 motor 4 apoios ["thigh_l", "foot_l", "thigh_r", "foot_r"]
+rose ciclo 5 ar 122 ganho_min_suspensa 0.68 altura mínima 0.10477699329312 estável 60 apoios ["foot_l", "foot_r"] motor 4 ganho 0.89999997615814 fases ["Sem apoio", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura"]
+WARNING: Referência abaixo do apoio medido: 0.597 m
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] reconcile_ground_reference (res://gameplay/gameplay.gd:183)
+         [1] tick (res://gameplay/gameplay.gd:263)
+         [2] tick_reference (res://rig/active/lab.gd:550)
+         [3] tick_reference (res://gameplay/gameplay.gd:402)
+         [4] _physics_process (res://rig/active/lab.gd:305)
+         [5] _physics_process (res://gameplay/gameplay.gd:538)
+rose referência reconciliada, altura -0.01819335224255 correções 2
+Ciclos · []
+
+
+release-foundation_fit_test-desktop.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Alça · malha 12.37 mm · guia 12.37 mm · após soltar 15.50 mm · costura 0.000 mm · diferença de leitura 0.000 mm
+Cós · malha 16.72 mm · guia 16.72 mm · após soltar 15.82 mm · costura 0.000 mm · diferença de leitura 0.000 mm
+Malhas em atualização parcial 0/7 · headless
+Ajustes físicos · []
+
+
+release-garment_removal_test-desktop.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rose · blusa · vestida false · no chão true
+rose · short · vestida false · no chão true
+buburosto · blusa · vestida false · no chão true
+buburosto · calca · vestida false · no chão true
+Remoção por toque · []
+
+
+release-loose_integrity_test-buburosto.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+buburosto piso_min_m 0.00399998575449 grip_travel 0.77891969680786 colisao_us_ultimo_passo 8749.19230769231 tetras 313 particles 167 edges 672 stretch p99 1.04554382281314 max 1.16180805103739 cloth_us 8109.92307692308 mesh_us 1903.22692307692 host_us/tick 9225.36153846154 peak_speed 0.50319802761078 detach_ms 72.635
+WARNING: XPBD · partícula inválida 0 (1)
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] diagnose (res://cloth/xpbd.gd:60)
+         [1] step (res://cloth/xpbd.gd:138)
+         [2] step (res://cloth/loose_garment.gd:256)
+         [3] run (res://tests/loose_integrity_test.gd:66)
+Catálogo: vestida true solta false
+Integridade, isolamento e catálogo: true
+
+
+release-loose_integrity_test-rose.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rose piso_min_m 0.00399994850159 grip_travel 0.74719774723053 colisao_us_ultimo_passo 5898.06538461538 tetras 192 particles 115 edges 494 stretch p99 1.03414088131462 max 1.05426759263539 cloth_us 5380.31538461538 mesh_us 1706.86923076923 host_us/tick 6398.65 peak_speed 0.32465246319771 detach_ms 58.375
+WARNING: XPBD · partícula inválida 0 (1)
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] diagnose (res://cloth/xpbd.gd:60)
+         [1] step (res://cloth/xpbd.gd:138)
+         [2] step (res://cloth/loose_garment.gd:256)
+         [3] run (res://tests/loose_integrity_test.gd:66)
+Catálogo: vestida true solta false
+Integridade, isolamento e catálogo: true
+
+
+release-mobile_touch_test-desktop.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+mobile touch checks, failures = 0
+
+
+release-player_input_test-desktop.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Entrada contextual · []
+
+
+release-wardrobe_integration_test-desktop.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Material 0 · malha nas áreas soltas RMS 17.617 mm · pico 37.360 mm
+Material 3 · malha nas áreas soltas RMS 17.819 mm · pico 37.283 mm
+Figurinos e malha · []
+
+
+release-wardrobe_recovery_touch_test-buburosto.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+buburosto ciclo 1 sutia conjunto estado Vestida visível true
+buburosto ciclo 2 calcinha peça estado Vestida visível true
+buburosto ciclo 3 blusa restaurar estado Vestida visível true
+buburosto ciclo 4 calca peça estado Vestida visível true
+buburosto ciclo 5 sutia conjunto estado Vestida visível true
+buburosto ciclo 6 calcinha peça estado Vestida visível true
+buburosto ciclo 7 blusa restaurar estado Vestida visível true
+buburosto ciclo 8 calca peça estado Vestida visível true
+buburosto ciclo 9 sutia conjunto estado Vestida visível true
+buburosto ciclo 10 calcinha peça estado Vestida visível true
+buburosto ciclo 11 blusa restaurar estado Vestida visível true
+buburosto ciclo 12 calca peça estado Vestida visível true
+buburosto ciclo 13 sutia conjunto estado Vestida visível true
+buburosto ciclo 14 calcinha peça estado Vestida visível true
+buburosto ciclo 15 blusa restaurar estado Vestida visível true
+buburosto ciclo 16 calca peça estado Vestida visível true
+buburosto ciclo 17 sutia conjunto estado Vestida visível true
+buburosto ciclo 18 calcinha peça estado Vestida visível true
+buburosto ciclo 19 blusa restaurar estado Vestida visível true
+buburosto ciclo 20 calca peça estado Vestida visível true
+Catálogo buburosto 20/20 falhas []
+
+
+release-wardrobe_recovery_touch_test-rose.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rose ciclo 1 sutia conjunto estado Vestida visível true
+rose ciclo 2 calcinha peça estado Vestida visível true
+rose ciclo 3 blusa restaurar estado Vestida visível true
+rose ciclo 4 short peça estado Vestida visível true
+rose ciclo 5 sutia conjunto estado Vestida visível true
+rose ciclo 6 calcinha peça estado Vestida visível true
+rose ciclo 7 blusa restaurar estado Vestida visível true
+rose ciclo 8 short peça estado Vestida visível true
+rose ciclo 9 sutia conjunto estado Vestida visível true
+rose ciclo 10 calcinha peça estado Vestida visível true
+rose ciclo 11 blusa restaurar estado Vestida visível true
+rose ciclo 12 short peça estado Vestida visível true
+rose ciclo 13 sutia conjunto estado Vestida visível true
+rose ciclo 14 calcinha peça estado Vestida visível true
+rose ciclo 15 blusa restaurar estado Vestida visível true
+rose ciclo 16 short peça estado Vestida visível true
+rose ciclo 17 sutia conjunto estado Vestida visível true
+rose ciclo 18 calcinha peça estado Vestida visível true
+rose ciclo 19 blusa restaurar estado Vestida visível true
+rose ciclo 20 short peça estado Vestida visível true
+Catálogo rose 20/20 falhas []
+
+
+release-worn_response_test-desktop.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+RESPONSE peak_m=0.037614 rms_m=0.014941 change_m=0.051995 render_ms=7.458
+Seam displacement difference: 0.0
+Resposta visual mensurável: true
+
+
+base-catalog-rose.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rose ciclo 1 sutia conjunto estado Guardada visível false
+rose ciclo 2 calcinha peça estado Vestida visível true
+rose ciclo 3 blusa restaurar estado Guardada visível false
+rose ciclo 4 short peça estado Vestida visível true
+Catálogo rose 2/4 falhas ["restauração conjunto sutia", "restauração restaurar blusa"]
+
+
+base-catalog-buburosto.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+buburosto ciclo 1 sutia conjunto estado Guardada visível false
+buburosto ciclo 2 calcinha peça estado Vestida visível true
+buburosto ciclo 3 blusa restaurar estado Guardada visível false
+buburosto ciclo 4 calca peça estado Vestida visível true
+Catálogo buburosto 2/4 falhas ["restauração conjunto sutia", "restauração restaurar blusa"]
+
+
+continuous-rose.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rose minuto 1 relógio_s 45.467 nós 360 órfãos 0.0 instâncias soltas 0 memória 72295205.0 falhas []
+rose minuto 2 relógio_s 77.413 nós 360 órfãos 0.0 instâncias soltas 0 memória 72301261.0 falhas []
+rose minuto 3 relógio_s 118.207 nós 360 órfãos 0.0 instâncias soltas 0 memória 72298825.0 falhas []
+rose minuto 4 relógio_s 142.821 nós 360 órfãos 0.0 instâncias soltas 0 memória 72303517.0 falhas []
+rose minuto 5 relógio_s 183.744 nós 360 órfãos 0.0 instâncias soltas 0 memória 72300353.0 falhas []
+
+
+continuous-buburosto.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+buburosto minuto 1 relógio_s 40.235 nós 342 órfãos 0.0 instâncias soltas 0 memória 86221430.0 falhas []
+buburosto minuto 2 relógio_s 69.496 nós 342 órfãos 0.0 instâncias soltas 0 memória 86219738.0 falhas []
+buburosto minuto 3 relógio_s 105.092 nós 342 órfãos 0.0 instâncias soltas 0 memória 86220086.0 falhas []
+buburosto minuto 4 relógio_s 130.016 nós 342 órfãos 0.0 instâncias soltas 0 memória 86221194.0 falhas []
+buburosto minuto 5 relógio_s 166.312 nós 342 órfãos 0.0 instâncias soltas 0 memória 86220086.0 falhas []
+
+
+film-rose.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Estados após a soltura ["Sem apoio", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura", "Em pé"] menor altura da pelve 0.09454128146172
+rose 232 quadros do Godot · Vestida
+
+
+film-buburosto.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+WARNING: Velocidade excepcional em palm_l
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _integrate_forces (res://rig/active/segment.gd:21)
+Estados após a soltura ["Sem apoio", "Em queda", "No chão", "Reorganizando apoios", "Recuperando postura", "Em pé"] menor altura da pelve 0.08787374943495
+buburosto 232 quadros do Godot · Vestida
+
+
+distribution-rose.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+MED {"amostras":11820,"arestas_max":1.24360310541284,"arestas_p99":1.10436165332794,"caso":"lento","dentro_5mm":394,"entradas":81,"estado":"Em pé","fisica_us":6770.18106995885,"max_mm":92.2916702716488,"mesh_us":4793.80658436214,"particulas":113,"perfil":"rose","quadros":30,"quadros_dentro":26}
+MED {"amostras":35296,"arestas_max":1.18004660147384,"arestas_p99":1.10946822166443,"caso":"rápido","dentro_5mm":270,"entradas":40,"estado":"Agachada","fisica_us":7531.7027027027,"max_mm":35.0168611252948,"mesh_us":6477.82239382239,"particulas":106,"perfil":"rose","quadros":32,"quadros_dentro":32}
+MED {"amostras":12608,"arestas_max":1.78884692951925,"arestas_p99":1.54055500030518,"caso":"queda","dentro_5mm":378,"entradas":187,"estado":"Recuperando postura","fisica_us":6625.92248062015,"max_mm":77.3290272165851,"mesh_us":5586.10852713178,"particulas":111,"perfil":"rose","quadros":32,"quadros_dentro":17}
+Falhas de execução: []
+
+
+distribution-buburosto.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+MED {"amostras":3751,"arestas_max":1.2245932553747,"arestas_p99":1.14383018016815,"caso":"lento","dentro_5mm":97,"entradas":17,"estado":"Em pé","fisica_us":7085.81224489796,"max_mm":24.3312521361359,"mesh_us":2014.35510204082,"particulas":117,"perfil":"buburosto","quadros":31,"quadros_dentro":28}
+MED {"amostras":4000,"arestas_max":1.64927077157451,"arestas_p99":1.23341190814972,"caso":"rápido","dentro_5mm":145,"entradas":24,"estado":"Agachada","fisica_us":9043.82558139535,"max_mm":62.1000340623127,"mesh_us":2503.36046511628,"particulas":194,"perfil":"buburosto","quadros":32,"quadros_dentro":17}
+WARNING: Velocidade excepcional em lumbar
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _integrate_forces (res://rig/active/segment.gd:21)
+MED {"amostras":3872,"arestas_max":1.54225876106458,"arestas_p99":1.2625298500061,"caso":"queda","dentro_5mm":93,"entradas":27,"estado":"Recuperando postura","fisica_us":5647.98449612403,"max_mm":45.2052564528865,"mesh_us":4455.99224806202,"particulas":120,"perfil":"buburosto","quadros":32,"quadros_dentro":15}
+Falhas de execução: []
+
+
+realbase-rose.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+MED {"amostras":12214,"arestas_max":1.60453530688854,"arestas_p99":1.36211311817169,"caso":"lento","dentro_5mm":1669,"entradas":343,"estado":"Em pé","fisica_us":3133.91836734694,"max_mm":134.443734853518,"mesh_us":2456.64489795918,"particulas":108,"perfil":"rose","quadros":31,"quadros_dentro":29}
+MED {"amostras":35296,"arestas_max":2.55615356693923,"arestas_p99":1.74369668960571,"caso":"rápido","dentro_5mm":775,"entradas":293,"estado":"Agachada","fisica_us":3137.68604651163,"max_mm":115.269124047372,"mesh_us":2577.29457364341,"particulas":107,"perfil":"rose","quadros":32,"quadros_dentro":10}
+MED {"amostras":12608,"arestas_max":1.90206020015711,"arestas_p99":1.66061949729919,"caso":"queda","dentro_5mm":803,"entradas":283,"estado":"Recuperando postura","fisica_us":3064.59302325581,"max_mm":132.797059740232,"mesh_us":5599.33333333333,"particulas":107,"perfil":"rose","quadros":32,"quadros_dentro":18}
+Falhas de execução: []
+
+
+realbase-buburosto.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+MED {"amostras":3751,"arestas_max":2.52451071861879,"arestas_p99":1.9540708065033,"caso":"lento","dentro_5mm":716,"entradas":149,"estado":"Em pé","fisica_us":3257.3306122449,"max_mm":74.8285570482664,"mesh_us":2480.78775510204,"particulas":117,"perfil":"buburosto","quadros":31,"quadros_dentro":28}
+MED {"amostras":3872,"arestas_max":1.84272971831263,"arestas_p99":1.43608736991882,"caso":"rápido","dentro_5mm":149,"entradas":63,"estado":"Agachada","fisica_us":2243.62790697674,"max_mm":69.9986474776447,"mesh_us":2446.87209302326,"particulas":94,"perfil":"buburosto","quadros":32,"quadros_dentro":28}
+WARNING: Velocidade excepcional em lumbar
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _integrate_forces (res://rig/active/segment.gd:21)
+MED {"amostras":3872,"arestas_max":2.85701143336388,"arestas_p99":2.19667458534241,"caso":"queda","dentro_5mm":133,"entradas":95,"estado":"Recuperando postura","fisica_us":2508.0,"max_mm":55.9115573101533,"mesh_us":5375.29069767442,"particulas":124,"perfil":"buburosto","quadros":32,"quadros_dentro":15}
+Falhas de execução: []
