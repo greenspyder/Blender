@@ -1,4 +1,4 @@
-name: ROSE 1.3.5.1.5 contact validation
+name: ROSE 1.3.5.1.5 validation
 on:
   push:
     branches: [rose/physical-contact-cloth-architecture-1.3.5.1.5]
@@ -6,13 +6,147 @@ on:
 permissions:
   contents: read
 jobs:
-  contact-quality:
-    timeout-minutes: 12
+  regression:
+    timeout-minutes: 20
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Prepare Godot 4.7.2
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP"
+          ln -s "$RUNNER_TEMP/Godot_v4.7.2-stable_linux.x86_64" "$RUNNER_TEMP/godot"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Run the complete test suite
+        shell: bash
+        run: |
+          set +e
+          PYTHONUNBUFFERED=1 python3 DynamicInteraction/game/tools/validate_gameplay.py --test-timeout 240 --output "$RUNNER_TEMP/rose-suite"
+          result=$?
+          python3 - "$RUNNER_TEMP/rose-suite" <<'PY'
+          import json, pathlib, sys
+          directory = pathlib.Path(sys.argv[1])
+          for f in ('syntax.json','results.json'):
+              entries = json.loads((directory / f).read_text())
+              print(f, sum(row['passed'] for row in entries), '/', len(entries))
+              for row in entries:
+                  if not row['passed']:
+                      print(row)
+                      log = directory / (row.get('test','') + '.log')
+                      if log.is_file(): print(log.read_text())
+          PY
+          exit "$result"
+      - name: Preserve regression evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ROSE_1_3_5_1_5_regressao
+          path: ${{ runner.temp }}/rose-suite/
+  profiling:
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare Godot 4.7.2
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP"
+          ln -s "$RUNNER_TEMP/Godot_v4.7.2-stable_linux.x86_64" "$RUNNER_TEMP/godot"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Measure baseline and candidate on the same runner
+        shell: bash
+        run: |
+          git fetch --depth 1 origin a5a01916ae1b2480273da51a00a07bfa86ee513c
+          git worktree add --detach "$RUNNER_TEMP/rose-base" FETCH_HEAD
+          cp DynamicInteraction/game/tools/mobile_physics_profile.gd "$RUNNER_TEMP/rose-base/DynamicInteraction/game/tools/"
+          cp DynamicInteraction/game/tests/full_body_contact_test.gd "$RUNNER_TEMP/rose-base/DynamicInteraction/game/tests/"
+          for edition in base candidate; do
+            project="$GITHUB_WORKSPACE/DynamicInteraction/game"
+            if [ "$edition" = base ]; then project="$RUNNER_TEMP/rose-base/DynamicInteraction/game"; fi
+            godot --headless --path "$project" --import > "$RUNNER_TEMP/import-$edition.log" 2>&1 || { cat "$RUNNER_TEMP/import-$edition.log"; exit 1; }
+            if grep -E 'SCRIPT ERROR|^ERROR:' "$RUNNER_TEMP/import-$edition.log"; then exit 1; fi
+            XDG_DATA_HOME="$RUNNER_TEMP/contact-$edition" godot --headless --path "$project" --fixed-fps 60 -s res://tests/full_body_contact_test.gd -- "$edition"
+            for profile in rose buburosto; do
+              echo "Profiling $edition $profile"
+              XDG_DATA_HOME="$RUNNER_TEMP/$edition-$profile" timeout 100s godot --headless --path "$project" --fixed-fps 60 -s res://tools/mobile_physics_profile.gd -- "$profile"
+              XDG_DATA_HOME="$RUNNER_TEMP/skin-$edition-$profile" timeout 100s godot --headless --path "$project" --fixed-fps 60 -s res://tests/cloth_skin_sweep_test.gd -- "$profile"
+            done
+          done
+  distribution:
+    timeout-minutes: 8
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare Godot 4.7.2
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP"
+          ln -s "$RUNNER_TEMP/Godot_v4.7.2-stable_linux.x86_64" "$RUNNER_TEMP/godot"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Generate and verify the exact playable ZIP
+        shell: bash
+        run: |
+          export ROSE_PACKAGE="$RUNNER_TEMP/ROSE_1_3_5_1_5_Physical_Contact_Cloth_Architecture.zip"
+          export ROSE_EXTRACTED="$RUNNER_TEMP/extracted"
+          python3 DynamicInteraction/package_integration.py --contact "$ROSE_PACKAGE"
+          python3 - <<'PY'
+          import os, zipfile
+          from pathlib import Path
+          bundle = os.environ['ROSE_PACKAGE']
+          out = Path(os.environ['ROSE_EXTRACTED'])
+          with zipfile.ZipFile(bundle) as release:
+              files = release.namelist()
+              assert release.testzip() is None and len(set(files)) == len(files)
+              assert {'project.godot','gameplay/main.tscn','assets/buburosto.glb','rig/active/postural_memory.gd'} <= set(files)
+              assert not any(name.startswith(('.git/','.godot/','authoring/','tools/','tests/','validation')) for name in files)
+              release.extractall(out)
+              assert all(release.read(name) == (out / name).read_bytes() for name in files)
+              print(f'CRC e bytes extraídos verificados para {len(files)} entradas')
+          PY
+          export XDG_DATA_HOME="$RUNNER_TEMP/rose-startup"
+          godot --headless --path "$ROSE_EXTRACTED" --import 2>&1 | tee "$RUNNER_TEMP/clean-import.log"
+          if grep -E 'SCRIPT ERROR|^ERROR:' "$RUNNER_TEMP/clean-import.log"; then exit 1; fi
+          cat > "$RUNNER_TEMP/smoke.gd" <<'GD'
+          extends SceneTree
+          func _initialize() -> void:
+              call_deferred("run")
+          func run() -> void:
+              if change_scene_to_file("res://gameplay/main.tscn") != OK:
+                  quit(1)
+                  return
+              await scene_changed
+              for model in ["rose", "buburosto"]:
+                  if current_scene.profile.character_id != model:
+                      if not current_scene.select_character(model):
+                          quit(1)
+                          return
+                      await scene_changed
+                  var game = current_scene
+                  game.cloth.select_catalog_outfit(game.cloth.outfit_id)
+                  for tick in 120:
+                      await physics_frame
+                  if not game.postural_intelligence or not game.core.com.is_finite() or game.cloth.piece_state("blusa") != "Vestida":
+                      quit(1)
+                      return
+                  print(model, " · projeto extraído, memória postural e catálogo ativos")
+              quit()
+          GD
+          godot --headless --path "$ROSE_EXTRACTED" --fixed-fps 60 -s "$RUNNER_TEMP/smoke.gd" 2>&1 | tee "$RUNNER_TEMP/smoke.log"
+          if grep -E 'SCRIPT ERROR|^ERROR:' "$RUNNER_TEMP/smoke.log"; then exit 1; fi
+      - name: Publish the single ZIP without a wrapper
+        uses: actions/upload-artifact@v7
+        with:
+          path: ${{ runner.temp }}/ROSE_1_3_5_1_5_Physical_Contact_Cloth_Architecture.zip
+          archive: false
+          if-no-files-found: error
+  contact-quality:
+    timeout-minutes: 8
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -33,7 +167,7 @@ jobs:
           result=0
           XDG_DATA_HOME="$RUNNER_TEMP/integrated" godot --headless --fixed-fps 60 -s res://tests/physics_postural_integration_test.gd 2>&1 | tee "$RUNNER_TEMP/integrated.log" || result=1
           for profile in rose buburosto; do
-            for test in full_body_contact_test cloth_skin_sweep_test loose_integrity_test; do
+            for test in cloth_skin_sweep_test loose_integrity_test; do
               XDG_DATA_HOME="$RUNNER_TEMP/$test-$profile" godot --headless --fixed-fps 60 -s "res://tests/$test.gd" -- "$profile" 2>&1 | tee "$RUNNER_TEMP/$test-$profile.log" || result=1
             done
           done

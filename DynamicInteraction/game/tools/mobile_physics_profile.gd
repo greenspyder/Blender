@@ -6,6 +6,11 @@ func percentile(values: PackedFloat32Array, fraction: float) -> float:
     values.sort()
     return values[mini(values.size() - 1, ceili(fraction * values.size()) - 1)]
 
+func mean(values: PackedFloat32Array) -> float:
+    var total := 0.
+    for v in values:total += v
+    return total / maxi(1,values.size())
+
 func run() -> void:
     var args := OS.get_cmdline_user_args()
     var model := args[0] if not args.is_empty() else "rose"
@@ -28,6 +33,9 @@ func run() -> void:
     var worn_us := PackedFloat32Array()
     var solve_us := PackedFloat32Array()
     var detach := PackedFloat32Array()
+    var prepare := PackedFloat32Array()
+    var worn_nodes := 0
+    var live_constraints := 0
     var maximum_step := 0.
     var particles := 0
     var distances := 0
@@ -54,6 +62,14 @@ func run() -> void:
             issues.append("sem peça solta " + id)
             touch(motion.position,false,true)
             continue
+        prepare.append(item.build_us * .001)
+        var fit = game.cloth.worn.solver
+        if "particle_ids" in fit:
+            worn_nodes = maxi(worn_nodes,fit.particle_ids.size())
+            live_constraints = maxi(live_constraints,fit.edge_ids.size())
+        else:
+            worn_nodes = maxi(worn_nodes,fit.position.size())
+            live_constraints = maxi(live_constraints,fit.edges.size())
         particles = maxi(particles,item.solver.position.size())
         distances = maxi(distances,item.solver.edges.size())
         volumes = maxi(volumes,item.solver.volume_cells.size())
@@ -88,6 +104,6 @@ func run() -> void:
         expect(visible(id) and old_item.get_ref() == null,"restauração em " + id)
         await close_menu()
     expect(detach.size() == 6 and maximum_step<game.core.leg*.35,"continuidade após desprender")
-    print("MOBILE_PROFILE ",JSON.stringify({"perfil":model,"amostras":cloth_us.size(),"tick_p95_ms":percentile(tick_us,.95)*.001,"cloth_p50_ms":percentile(cloth_us,.50)*.001,"cloth_p95_ms":percentile(cloth_us,.95)*.001,"ragdoll_p95_ms":percentile(body_us,.95)*.001,"volumes_p95_ms":percentile(envelope_us,.95)*.001,"worn_p95_ms":percentile(worn_us,.95)*.001,"colisao_p95_ms":percentile(solve_us,.95)*.001,"desprender_mediana_ms":percentile(detach,.5),"desprender_max_ms":percentile(detach,1.),"particulas_max":particles,"distancias_max":distances,"tetraedros_max":volumes,"passo_max_mm":maximum_step*1000.,"memoria_amostrada_inicial":memory_before,"memoria_amostrada_final":Performance.get_monitor(Performance.MEMORY_STATIC),"falhas":issues}))
+    print("MOBILE_PROFILE ",JSON.stringify({"perfil":model,"amostras":cloth_us.size(),"tick_media_ms":mean(tick_us)*.001,"tick_p95_ms":percentile(tick_us,.95)*.001,"tick_p99_ms":percentile(tick_us,.99)*.001,"cloth_p50_ms":percentile(cloth_us,.50)*.001,"cloth_p95_ms":percentile(cloth_us,.95)*.001,"ragdoll_p95_ms":percentile(body_us,.95)*.001,"volumes_p95_ms":percentile(envelope_us,.95)*.001,"worn_p95_ms":percentile(worn_us,.95)*.001,"colisao_p95_ms":percentile(solve_us,.95)*.001,"desprender_mediana_ms":percentile(detach,.5),"desprender_max_ms":percentile(detach,1.),"preparacao_p95_ms":percentile(prepare,.95),"vestida_particulas_max":worn_nodes,"vestida_restricoes_max":live_constraints,"particulas_max":particles,"distancias_max":distances,"tetraedros_max":volumes,"passo_max_mm":maximum_step*1000.,"memoria_amostrada_inicial":memory_before,"memoria_amostrada_final":Performance.get_monitor(Performance.MEMORY_STATIC),"falhas":issues}))
     game.free()
     quit(int(not issues.is_empty()))

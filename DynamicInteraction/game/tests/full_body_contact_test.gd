@@ -88,6 +88,16 @@ func sample_window(label: String, ticks: int) -> void:
         tick_cost.append(g.tick_us)
         if tick % 12 == 0:sample()
     report(label)
+    if OS.has_environment("ROSE_CONTACT_CAPTURE") and label.begins_with("repouso_"):
+        g.framing.yaw = 22.
+        g.framing.pitch = 24.
+        g.framing.target = g.core.com
+        g.framing.apply(g.camera)
+        await process_frame
+        await RenderingServer.frame_post_draw
+        var output := OS.get_environment("ROSE_CONTACT_CAPTURE")
+        var name_ := model_name + "-" + label + ".png"
+        check(root.get_texture().get_image().save_png(output.path_join(name_)) == OK, name_)
 
 func report(label: String) -> void:
     skin_depths.sort()
@@ -97,6 +107,10 @@ func report(label: String) -> void:
     var v95 := skin_depths[ceili(count * .95) - 1]
     var s95 := shape_depths[ceili(count * .95) - 1]
     print("CONTACT ", JSON.stringify({"perfil":model_name,"cenario":label,"amostras":count,"visual_max_mm":skin_depths[-1],"visual_p95_mm":v95,"volume_max_mm":shape_depths[-1],"volume_p95_mm":s95,"malhas":deepest_meshes,"segmentos":deepest_shapes,"regioes_visuais":deepest_roles,"desvio_junta_mm":g.core.max_gap*1000.,"ragdoll_p95_us":tick_cost[ceili(tick_cost.size() * .95) - 1],"postura":g.posture_status()}))
+    if "base" not in OS.get_cmdline_user_args() and not OS.has_environment("ROSE_CONTACT_CAPTURE"):
+        # Um casco pequeno não basta: a pele e o volume são verificados à parte.
+        check(s95 < 15., model_name + " volume abaixo de 15 mm " + label)
+        check(v95 < 35., model_name + " pele abaixo de 35 mm " + label)
     check(g.core.com.is_finite() and is_finite(v95) and is_finite(s95), model_name + " estado finito " + label)
 
 func exercise(profile: Resource) -> void:
@@ -124,6 +138,9 @@ func exercise(profile: Resource) -> void:
         g.select_base(posture)
         await sample_window("transicao_" + str(posture),210)
         await sample_window("repouso_" + str(posture),120)
+    if OS.has_environment("ROSE_CONTACT_CAPTURE"):
+        g.free()
+        return
     g.framing.yaw = 0.
     g.framing.pitch = 55.
     g.framing.target = g.core.com
@@ -190,6 +207,9 @@ func exercise_platform(profile: Resource) -> void:
 func run() -> void:
     root.size = Vector2i(480,800)
     for profile: Resource in load("res://gameplay/ui/characters.tres").characters:
+        var args := OS.get_cmdline_user_args()
+        if "rose" in args or "buburosto" in args:
+            if profile.character_id not in args:continue
         await exercise(profile)
     print("Corpo e piso · ", failures)
     quit(int(not failures.is_empty()))

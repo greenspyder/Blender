@@ -1,0 +1,64 @@
+name: ROSE 1.3.5.1.5 allocations
+on:
+  push:
+    branches: [rose/physical-contact-cloth-architecture-1.3.5.1.5]
+    paths: [.github/workflows/rose-contact-allocations.yml]
+permissions:
+  contents: read
+jobs:
+  native-allocation-profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare Godot and allocation counter
+        shell: bash
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP"
+          cat > "$RUNNER_TEMP/allocation-counter.c" <<'C'
+          #include <fcntl.h>
+          #include <stdint.h>
+          #include <stdlib.h>
+          #include <sys/mman.h>
+          #include <unistd.h>
+          extern void *__libc_malloc(size_t);
+          extern void *__libc_calloc(size_t, size_t);
+          extern void *__libc_realloc(void *, size_t);
+          static uint64_t *count;
+          __attribute__((constructor)) static void connect_counter(void) {
+              const char *path = getenv("ROSE_ALLOC_FILE");
+              if (!path) return;
+              int fd = open(path, O_RDWR | O_CREAT | O_TRUNC, 0600);
+              if (fd < 0) return;
+              if (ftruncate(fd, sizeof(uint64_t)) == 0) {
+                  void *mapping = mmap(0, sizeof(uint64_t), PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+                  if (mapping != MAP_FAILED) count = mapping;
+              }
+              close(fd);
+          }
+          static void increment(void) {
+              if (count) __atomic_add_fetch(count, 1, __ATOMIC_RELAXED);
+          }
+          void *malloc(size_t size) { increment(); return __libc_malloc(size); }
+          void *calloc(size_t count_, size_t size) { increment(); return __libc_calloc(count_, size); }
+          void *realloc(void *ptr, size_t size) { increment(); return __libc_realloc(ptr, size); }
+          C
+          gcc -shared -fPIC -O2 -o "$RUNNER_TEMP/allocation-counter.so" "$RUNNER_TEMP/allocation-counter.c"
+      - name: Compare allocations during the main-scene gesture
+        shell: bash
+        run: |
+          godot="$RUNNER_TEMP/Godot_v4.7.2-stable_linux.x86_64"
+          git fetch --depth 1 origin a5a01916ae1b2480273da51a00a07bfa86ee513c
+          git worktree add --detach "$RUNNER_TEMP/rose-base" FETCH_HEAD
+          for edition in base candidate; do
+            project="$GITHUB_WORKSPACE/DynamicInteraction/game"
+            if [ "$edition" = base ]; then project="$RUNNER_TEMP/rose-base/DynamicInteraction/game"; fi
+            "$godot" --headless --path "$project" --import > "$RUNNER_TEMP/allocation-import-$edition.log" 2>&1 || { cat "$RUNNER_TEMP/allocation-import-$edition.log"; exit 1; }
+            for profile in rose buburosto; do
+              echo "Allocations $edition $profile"
+              LIBGL_ALWAYS_SOFTWARE=1 XDG_DATA_HOME="$RUNNER_TEMP/user-$edition-$profile" timeout 90s xvfb-run -a env LD_PRELOAD="$RUNNER_TEMP/allocation-counter.so" ROSE_ALLOC_FILE="$RUNNER_TEMP/count-$edition-$profile" "$godot" --path "$project" --audio-driver Dummy --rendering-method gl_compatibility -s res://tools/frame_cost.gd -- "$profile"
+            done
+          done
