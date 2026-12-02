@@ -32,6 +32,8 @@ var layout_known:=false
 var layout_portrait:=false
 var contact_pixels:Dictionary={}
 var contact_travel:Dictionary={}
+var contact_delta:Dictionary={}
+var contact_age:Dictionary={}
 var gesture_id:=-2
 var gesture_previous:=Vector2.ZERO
 var camera_gestures:Dictionary={}
@@ -96,12 +98,10 @@ func _ready()->void:
         camera_sensitivity=read_number("camera","sensitivity",1.,.5,2.)
         graphics_quality=clampi(int(preferences.get_value("player","graphics",graphics_quality)),0,2)
         haptics_enabled=bool(preferences.get_value("player","haptics",PlatformProfile.recommend(OS.get_name()).haptics))
-        camera_rig.set_mode(int(preferences.get_value("camera","view",CameraRig.FIRST if OS.get_name()=="Android" else CameraRig.ORBITAL)))
-        camera_rig.eye_height=read_number("camera","eye",1.15,0.45,1.8)
-        camera_rig.distance=read_number("camera","distance",1.15,0.55,2.2)
+        camera_rig.set_mode(CameraRig.ORBITAL)
     else:
         haptics_enabled=bool(PlatformProfile.recommend(OS.get_name()).haptics)
-        camera_rig.set_mode(CameraRig.FIRST if OS.get_name()=="Android" else CameraRig.ORBITAL)
+        camera_rig.set_mode(CameraRig.ORBITAL)
     if camera!=null:
         camera_rig.captured_near=camera.near
         camera_rig.captured_far=camera.far
@@ -135,29 +135,15 @@ func resize_game()->void:
 
 func recenter()->void:
     framing.reset()
-    camera_rig.reset_stand()
     update_camera()
     save_preferences()
 
-func set_view_mode(next:int)->void:
-    if not ready_to_pose:return
-    cancel_gestures()
-    camera_rig.set_mode(next)
+func set_view_mode(_next:int)->void:
+    camera_rig.set_mode(CameraRig.ORBITAL)
     update_camera()
-    save_preferences()
 
 func toggle_view()->void:
-    set_view_mode(CameraRig.ORBITAL if camera_rig.first() else CameraRig.FIRST)
-
-func set_eye_height(value:float)->void:
-    camera_rig.eye_height=clampf(value,0.45,1.8)
-    update_camera()
-    save_preferences()
-
-func set_view_distance(value:float)->void:
-    camera_rig.distance=clampf(value,0.55,2.2)
-    update_camera()
-    save_preferences()
+    set_view_mode(CameraRig.ORBITAL)
 
 func set_haptics(enabled:bool)->void:
     haptics_enabled=enabled
@@ -586,8 +572,7 @@ func restore_preferences()->void:
     apply_graphics()
     cloth.set_quality(0 if OS.get_name()=="Android" else 1)
     haptics_enabled=bool(PlatformProfile.recommend(OS.get_name()).haptics)
-    camera_rig.set_mode(CameraRig.FIRST if OS.get_name()=="Android" else CameraRig.ORBITAL)
-    camera_rig.reset_stand()
+    camera_rig.set_mode(CameraRig.ORBITAL)
     cloth.reset_outfit()
     select_fabric(1)
     cloth.set_accessory_enabled(true)
@@ -604,9 +589,6 @@ func save_preferences()->void:
     preferences.set_value("player","fabric",cloth.preset_index)
     preferences.set_value("player","haptics",haptics_enabled)
     preferences.set_value("camera","sensitivity",camera_sensitivity)
-    preferences.set_value("camera","view",camera_rig.mode)
-    preferences.set_value("camera","eye",camera_rig.eye_height)
-    preferences.set_value("camera","distance",camera_rig.distance)
     preferences.set_value("ui","minimal",interface.minimal)
     preferences.set_value("figurinos","versao",1)
     var section:="figurino/"+profile.character_id
@@ -642,6 +624,8 @@ func _process(dt:float)->void:
     if ready_to_pose:
         interface.update(dt)
         if hands!=null:hands.sync(camera,camera_rig,hand_contacts(),dt)
+        for id in contact_pixels.keys():
+            contact_age[id]=float(contact_age.get(id,0.))+dt
 
 func set_interaction(index:int)->void:
     cancel_gestures()
@@ -658,6 +642,8 @@ func cancel_gestures()->void:
     hip_contact.held.clear()
     contact_pixels.clear()
     contact_travel.clear()
+    contact_delta.clear()
+    contact_age.clear()
     if hands!=null:hands.clear()
 
 func _unhandled_input(event:InputEvent)->void:
@@ -675,8 +661,7 @@ func _unhandled_input(event:InputEvent)->void:
                 get_viewport().set_input_as_handled()
 
 func zoom_view(factor:float)->void:
-    if camera_rig.first():camera_rig.distance=clampf(camera_rig.distance/factor,0.55,2.2)
-    else:framing.zoom=clampf(framing.zoom*factor,1.,5.)
+    framing.zoom=clampf(framing.zoom*factor,1.,5.)
     update_camera()
 
 func start_gesture(id:int,pixel:Vector2,force_camera:=false)->void:
@@ -795,7 +780,9 @@ func _input(event:InputEvent)->void:
             var point=second_grip.plane.intersects_ray(camera.project_ray_origin(pixel),camera.project_ray_normal(pixel))
             if point!=null:second_grip.goal=point
     elif id==drag_id:
-        if ended:release_drag(commit)
+        if ended:
+            var brief:=float(contact_age.get(id,1.))<0.16 and float(contact_travel.get(id,0.))<14.
+            release_drag(commit and not brief)
         else:
             super(event)
             return
@@ -846,13 +833,30 @@ func hand_contacts()->Array:
         found.append(hand_item(id,surface_from_pixel(contact.pixel,framing.target)))
     return found
 
+func touching()->bool:
+    return drag_id!=-2 or gesture_id!=-2 or not second_grip.is_empty() or not hip_contact.held.is_empty()
+
 func hand_item(id:int,point:Vector3)->Dictionary:
-    var curl:=clampf(float(contact_travel.get(id,0.))/80.,0.22,1.)
+    var travel:=float(contact_travel.get(id,0.))
+    var age:=float(contact_age.get(id,0.))
+    var curl:=clampf(0.06+minf(age,0.4)/0.4*0.22+clampf(travel/120.,0.,0.66),0.04,0.94)
     var normal:=Vector3.UP
+    var body:RigidBody3D=null
+    if id==drag_id and core.bodies.has(drag_role):body=core.bodies[drag_role]
+    elif not second_grip.is_empty() and int(second_grip.get("id",-99))==id and core.bodies.has(second_grip.role):
+        body=core.bodies[second_grip.role]
+        point=second_grip.goal
+    if body!=null:normal=point-body.global_position
+    elif camera!=null:normal=camera.global_position-point
+    if normal.length_squared()<0.0001:normal=Vector3.UP
+    normal=normal.normalized()
+    var slide:=Vector3.ZERO
+    var tangent:=Vector3.RIGHT
     if camera!=null:
-        normal=camera.global_position-point
-        if normal.length_squared()<0.0001:normal=-camera.global_basis.z
-    return {"id":id,"pixel":pointer_pixel(id),"point":point,"on_surface":true,"curl":curl,"normal":normal}
+        var step:Vector2=contact_delta.get(id,Vector2.ZERO)
+        slide=camera.global_basis.x*step.x+camera.global_basis.y*(-step.y)
+        tangent=camera.global_basis.x
+    return {"id":id,"pixel":pointer_pixel(id),"point":point,"on_surface":true,"curl":curl,"normal":normal,"slide":slide,"tangent":tangent}
 
 func surface_from_pixel(pixel:Vector2,fallback:Vector3)->Vector3:
     if camera==null:return fallback
@@ -861,8 +865,12 @@ func surface_from_pixel(pixel:Vector2,fallback:Vector3)->Vector3:
     return origin+direction*maxf(0.2,origin.distance_to(fallback))
 
 func note_travel(id:int,pixel:Vector2)->void:
-    if contact_pixels.has(id):contact_travel[id]=float(contact_travel.get(id,0.))+contact_pixels[id].distance_to(pixel)
-    elif not contact_travel.has(id):contact_travel[id]=0.
+    if contact_pixels.has(id):
+        var step:Vector2=pixel-contact_pixels[id]
+        contact_travel[id]=float(contact_travel.get(id,0.))+step.length()
+        if step.length_squared()>1.:contact_delta[id]=step
+    elif not contact_travel.has(id):
+        contact_travel[id]=0.
 
 func active_gesture()->String:
     var on_body:bool=drag_id!=-2 or not second_grip.is_empty() or not hip_contact.held.is_empty() or gesture_id!=-2

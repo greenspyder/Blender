@@ -9,7 +9,6 @@ var rail:=PanelContainer.new()
 var brand:=Label.new()
 var status:=Label.new()
 var center:Button
-var view:Button
 var restore:Button
 var header:Label
 var scroll:=ScrollContainer.new()
@@ -100,9 +99,6 @@ func create(owner)->VBoxContainer:
     center=button(hud,"","center",func():game.recenter())
     center.tooltip_text="Recentralizar câmera"
     center.accessibility_name="Recentralizar câmera"
-    view=button(hud,"","camera",func():game.toggle_view())
-    view.tooltip_text="Alternar perspectiva"
-    view.accessibility_name="Alternar perspectiva"
     restore=button(hud,"","menu",func():set_minimal(false))
     restore.accessibility_name="Mostrar controles"
     restore.hide()
@@ -131,7 +127,7 @@ func create(owner)->VBoxContainer:
     return content
 
 func blocks_input(pixel:Vector2)->bool:
-    for node in [panel,rail,center,view,restore]:
+    for node in [panel,rail,center,restore]:
         if node!=null and node.is_visible_in_tree() and node.get_global_rect().has_point(pixel):return true
     return false
 
@@ -157,7 +153,6 @@ func set_minimal(value:bool)->void:
     if value:open_tab("")
     rail.visible=not value
     center.visible=true
-    if view!=null:view.visible=true
     brand.visible=not value
     status.visible=not value
     restore.visible=value
@@ -195,9 +190,6 @@ func layout()->void:
     status.position=Vector2(left,top+30.)
     center.size=Vector2(44,44)
     center.position=Vector2(right-44,top)
-    if view!=null:
-        view.size=Vector2(44,44)
-        view.position=Vector2(right-44,top+52)
     restore.position=Vector2(left,top)
     restore.size=Vector2(44,44)
     var bounds:=Rect2()
@@ -217,8 +209,8 @@ func layout()->void:
         bounds.size.y=height
     panel.position=bounds.position
     panel.size=bounds.size
-    brand.visible=not minimal and not (compact and not portrait and panel.visible)
-    status.visible=brand.visible
+    brand.visible=not minimal and not compact
+    status.visible=not minimal and (current!="" or game.touching())
     game.framing.horizontal_share=0.
     game.framing.vertical_share=0.
     game.framing.scale_factor=1.

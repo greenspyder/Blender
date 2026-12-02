@@ -1,47 +1,30 @@
 extends RefCounted
-## Primeira pessoa em posição fixa, ou a câmera orbital já existente.
+## A perspectiva do jogador é a orbital. O afastamento mínimo continua disponível.
 const ORBITAL:=0
 const FIRST:=1
 const MIN_CLEARANCE:=0.48
 var mode:=ORBITAL
-var eye_height:=1.15
-var distance:=1.15
 var captured_near:=0.05
 var captured_far:=40.
 
 func first()->bool:
-	return mode==FIRST
+	return false
 
-func set_mode(next:int)->void:
-	mode=FIRST if next==FIRST else ORBITAL
+func set_mode(_next:int)->void:
+	mode=ORBITAL
 
 func toggle()->void:
-	set_mode(ORBITAL if first() else FIRST)
+	mode=ORBITAL
 
 func reset_stand()->void:
-	eye_height=1.15
-	distance=1.15
+	pass
 
-func apply(camera:Camera3D,framing,look_at_point:Vector3)->void:
+func apply(camera:Camera3D,framing,_look_at_point:Vector3)->void:
 	if camera==null:return
-	if not first():
-		camera.projection=Camera3D.PROJECTION_ORTHOGONAL
-		camera.near=captured_near
-		camera.far=captured_far
-		framing.apply(camera)
-		return
-	var yaw:=deg_to_rad(framing.yaw)
-	var pitch:=deg_to_rad(clampf(framing.pitch,-35.,35.))
-	var back:=Vector3(sin(yaw),0.,cos(yaw))
-	var look:=look_at_point+Vector3(0.,sin(pitch)*0.12,0.)
-	var eye:=Vector3(look.x,look_at_point.y+eye_height-look_at_point.y,look.z)+back*clampf(distance,0.55,2.2)
-	eye=separate(eye,look_at_point,MIN_CLEARANCE)
-	camera.projection=Camera3D.PROJECTION_PERSPECTIVE
-	camera.fov=58.
-	camera.near=0.08
-	camera.far=maxf(captured_far,24.)
-	camera.global_position=eye
-	if eye.distance_squared_to(look)>0.0001:camera.look_at(look)
+	camera.projection=Camera3D.PROJECTION_ORTHOGONAL
+	camera.near=captured_near
+	camera.far=captured_far
+	framing.apply(camera)
 
 func separate(eye:Vector3,center:Vector3,clearance:float)->Vector3:
 	var offset:=eye-center
@@ -58,9 +41,9 @@ func place_hand(camera:Camera3D,pixel:Vector2,surface:Vector3,use_surface:bool)-
 	if use_surface:
 		var toward:=origin-surface
 		if toward.length_squared()<0.0001:toward=-direction
-		point=surface+toward.normalized()*0.045
+		point=surface+toward.normalized()*0.03
 	else:
-		point=origin+direction*(0.42 if first() else 0.7)
+		point=origin+direction*0.7
 	return push_from_camera(camera,point,camera.near+0.12)
 
 func push_from_camera(camera:Camera3D,point:Vector3,minimum:float)->Vector3:
