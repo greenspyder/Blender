@@ -36,6 +36,8 @@ Commit `4e3c917`, Godot 4.7.2 headless em Linux, execução verde em todos os pa
 
 O artefato expira em 02/03/2027. O ensaio é headless; continua sem validação no aparelho.
 
+Reexecução a pedido em `d1990e1` (mesmo código de `4e3c917`, sem mudança de byte): [execução](https://github.com/greenspyder/Blender/actions/runs/46902398325) · pacote 40.593.696 bytes, artefato `15615694076`, SHA-256 `a389ff03ce54bc71b830b1f23d316b27750130ba6367c31730ee45470d0140b9`, idêntico ao primeiro.
+
 ---
 
 # ROSE 1.4.6 · Under-Desk Eye Line
