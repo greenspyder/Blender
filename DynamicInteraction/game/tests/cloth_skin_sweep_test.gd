@@ -16,6 +16,17 @@ var deep_frames:=0
 var sampled_frames:=0
 var trajectory:={}
 var crossings:=0
+var detailed := false
+var lattice_inside := 0
+var lattice_samples := 0
+var strain_sum := 0.
+var strain_edges := 0
+var longest_run := 0
+var consecutive := 0
+var phases := {}
+var max_step := 0.
+var last_positions := PackedVector3Array()
+
 
 func bake_skin()->void:
     var picker=game.interaction_mode.picker
@@ -91,6 +102,10 @@ func measure(item,tick:int)->void:
     var before:=deep
     var panel_id:=0
     var ratios:=PackedFloat32Array()
+    if detailed:
+        for point in item.solver.position:
+            lattice_samples += 1
+            lattice_inside += int(depth(point) > .005)
     for panel in item.panels:
         var pts:PackedVector3Array=panel.arrays[Mesh.ARRAY_VERTEX]
         var ids:PackedInt32Array=panel.arrays[Mesh.ARRAY_INDEX]
@@ -111,12 +126,21 @@ func measure(item,tick:int)->void:
                 var rest:float=panel.vertices[a].distance_to(panel.vertices[b])
                 if rest>.001:
                     var ratio:=pts[a].distance_to(pts[b])/rest
+                    if detailed:
+                        strain_sum += absf(ratio - 1.)
+                        strain_edges += 1
                     ratios.append(ratio)
                     max_edge=maxf(max_edge,ratio)
         panel_id+=1
     ratios.sort()
     if not ratios.is_empty():rest_p99=maxf(rest_p99,ratios[floori(ratios.size()*.99)])
     if before<deep:deep_frames+=1
+    if detailed:
+        consecutive = consecutive + 1 if deep > before else 0
+        longest_run = maxi(longest_run, consecutive)
+        var phase := "arraste" if tick < 120 else ("sustentado" if tick < 172 else "liberado")
+        var counts: Vector2i = phases.get(phase, Vector2i.ZERO)
+        phases[phase] = counts + Vector2i(int(deep > before), 1)
     audit.append([tick,deep-before,max_depth])
 func save_capture(directory: String, model: String, scenario: String, tick: int) -> void:
     await RenderingServer.frame_post_draw
@@ -127,6 +151,7 @@ func save_capture(directory: String, model: String, scenario: String, tick: int)
 func run()->void:
     var capture := OS.get_environment("ROSE_CLOTH_CAPTURE")
     var args:=OS.get_cmdline_user_args()
+    detailed = "integration" in args
     var model:=args[0] if args.size() else "rose"
     var pierced_total := 0
     var sampled_total := 0
@@ -149,6 +174,17 @@ func run()->void:
         game.cloth.select_catalog_outfit(game.cloth.outfit_id)
         var id:String=config[2]
         for i in 160:await physics_frame
+        if detailed and not capture.is_empty():
+            await save_capture(capture, model, config[0] + "-repouso", 0)
+        lattice_inside=0
+        lattice_samples=0
+        strain_sum=0.
+        strain_edges=0
+        longest_run=0
+        consecutive=0
+        phases.clear()
+        max_step=0.
+        last_positions.clear()
         var p:=locate(game,id)
         if not p.is_finite():print("SEM PEGA ",config);quit(1);return
         rest_p99=0.;sampled=0;deep=0;max_depth=0.;max_edge=0.;crossings=0;sampled_frames=0;deep_frames=0;trajectory.clear();audit.clear()
@@ -177,11 +213,22 @@ func run()->void:
             item=game.cloth.dropped.get(id)
             if item:
                 cost+=game.cloth.physics_us;mesh+=game.cloth.render_us;n+=1
+                if detailed:
+                    var nodes: PackedVector3Array = item.solver.position
+                    if last_positions.size() == nodes.size():
+                        for k in nodes.size():max_step=maxf(max_step,nodes[k].distance_to(last_positions[k]))
+                    last_positions=nodes.duplicate()
                 if i%8==0:measure(item,i)
-                if not capture.is_empty() and i in [32, 72]:
+                if not capture.is_empty() and (i in [32, 72] or (detailed and i in [48, 56, 64, 144, 184, 248])):
                     await save_capture(capture, model, config[0], i)
         if not item:quit(1);return
         print("MED ",JSON.stringify({"perfil":model,"caso":config[0],"amostras":sampled,"dentro_5mm":deep,"entradas":crossings,"max_mm":max_depth*1000.,"quadros_dentro":deep_frames,"quadros":sampled_frames,"arestas_max":max_edge,"arestas_p99":rest_p99,"fisica_us":cost/maxi(n,1),"mesh_us":mesh/maxi(n,1),"particulas":item.solver.position.size(),"estado":game.posture_status()}))
+        if detailed:
+            print("CONTACT ", JSON.stringify({"case":config[0],"lattice_deep":lattice_inside,"lattice_samples":lattice_samples,"mean_absolute_strain":strain_sum/maxi(1,strain_edges),"longest_sample_run":longest_run,"phase_frames":phases,"max_step_mm":1000.*max_step,"faults":item.solver.fault_count}))
+            if not capture.is_empty():
+                game.cloth.select_catalog_outfit(game.cloth.outfit_id)
+                for frame in 12:await physics_frame
+                await save_capture(capture, model, config[0]+"-restaurada", 260)
         pierced_total += deep
         sampled_total += sampled
         if sampled_frames<25 or not is_finite(max_edge) or item.solver.fault_count>0:
