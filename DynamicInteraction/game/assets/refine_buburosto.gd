@@ -30,6 +30,7 @@ func _post_import(scene:Node)->Object:
     skin_material.albedo_color=Color("#ead1c6")
     skin_material.roughness=.91
     face.mesh.surface_set_material(0,skin_material)
+    restore_morphs(face,"res://assets/buburosto_face_morphs.bin")
     var neck:=scene.find_child("Pescoco",true,false) as MeshInstance3D
     var neck_color:=skin_material.duplicate() as StandardMaterial3D
     neck_color.albedo_texture=null
@@ -45,6 +46,7 @@ func _post_import(scene:Node)->Object:
     brow_material.transparency=BaseMaterial3D.TRANSPARENCY_DISABLED
     brow_material.albedo_color=Color("#594050")
     brows.mesh.surface_set_material(0,brow_material)
+    restore_morphs(brows,"res://assets/buburosto_brow_morphs.bin")
     var body:=scene.find_child("Corpo",true,false) as MeshInstance3D
     var body_color:=body.mesh.surface_get_material(0).duplicate() as StandardMaterial3D
     body_color.albedo_color=Color("#e0c5b7")
@@ -454,3 +456,60 @@ func attach_hair(scene:Node)->void:
     face.get_parent().add_child(hair)
     hair.owner=scene
     hair.skeleton=face.skeleton
+
+## O importador do Godot zera os morphs esparsos. O arquivo guarda o delta original.
+func restore_morphs(node:MeshInstance3D,path:String)->void:
+    var source:=node.mesh as ArrayMesh
+    if source==null or source.get_surface_count()<1:return
+    var file:=FileAccess.open(path,FileAccess.READ)
+    if file==null:return
+    if file.get_buffer(4).get_string_from_ascii()!="ROMF":return
+    if file.get_16()!=2:return
+    var shapes:=file.get_16()
+    var vertices:=file.get_32()
+    var base_arrays:Array=source.surface_get_arrays(0)
+    var base:PackedVector3Array=base_arrays[Mesh.ARRAY_VERTEX]
+    if base.size()!=vertices:return
+    var lookup:Dictionary={}
+    for v in vertices:
+        var point:=Vector3(file.get_float(),file.get_float(),file.get_float())
+        lookup["%.4f,%.4f,%.4f"%[point.x,point.y,point.z]]=v
+    var order:=PackedInt32Array()
+    order.resize(vertices)
+    var missed:=0
+    for v in vertices:
+        var point:Vector3=base[v]
+        var key:String="%.4f,%.4f,%.4f"%[point.x,point.y,point.z]
+        if not lookup.has(key):
+            missed+=1
+            order[v]=-1
+        else:order[v]=int(lookup[key])
+    if missed>0:push_warning("BUBUROSTO %s: %d vértices sem morph correspondente"%[node.name,missed])
+    var names:PackedStringArray=[]
+    var deltas:Array=[]
+    for i in shapes:
+        var label:=file.get_buffer(file.get_16()).get_string_from_utf8()
+        var raw:=PackedVector3Array()
+        raw.resize(vertices)
+        for v in vertices:raw[v]=Vector3(file.get_float(),file.get_float(),file.get_float())
+        var points:=PackedVector3Array()
+        points.resize(vertices)
+        for v in vertices:
+            var from:int=order[v]
+            var delta:Vector3=raw[from] if from>=0 else Vector3.ZERO
+            points[v]=base[v]+delta
+        var shape:=[]
+        shape.resize(Mesh.ARRAY_MAX)
+        shape[Mesh.ARRAY_VERTEX]=points
+        if base_arrays[Mesh.ARRAY_NORMAL]!=null:shape[Mesh.ARRAY_NORMAL]=base_arrays[Mesh.ARRAY_NORMAL]
+        if base_arrays[Mesh.ARRAY_TANGENT]!=null:shape[Mesh.ARRAY_TANGENT]=base_arrays[Mesh.ARRAY_TANGENT]
+        names.append(label)
+        deltas.append(shape)
+    var mesh:=ArrayMesh.new()
+    mesh.blend_shape_mode=Mesh.BLEND_SHAPE_MODE_NORMALIZED
+    for label in names:mesh.add_blend_shape(label)
+    mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,base_arrays,deltas,{},Piece.skin_and_attribute_flags(source,0))
+    if mesh.get_surface_count()<1:return
+    mesh.surface_set_material(0,source.surface_get_material(0))
+    node.mesh=mesh
+

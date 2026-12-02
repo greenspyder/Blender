@@ -1,3 +1,42 @@
+# ROSE 1.4.9 · BUBUROSTO — checkpoint facial
+
+Branch `rose/buburosto-character-quality-1.4.9`. Base `81dcd2a` (`rose/experience-refinement-1.4.8`). A 1.4.8 permanece estável. Sem pacote e sem etapa 5: expressão, piscada, olhar, corpo e materiais esperam aprovação deste teste.
+
+## O que o importador perdia
+
+O GLB guarda os morphs do rosto em accessors esparsos. O Godot 4.7.2 conserva o nome e devolve a malha base no lugar do delta. `restore_morphs` em [refine_buburosto.gd](DynamicInteraction/game/assets/refine_buburosto.gd) reescreve o `ArrayMesh` a partir de `buburosto_face_morphs.bin` e `buburosto_brow_morphs.bin` (formato ROMF v2, ordem do glTF). O vértice do Godot não segue o índice do glTF; o encaixe é pela posição a 0,1 mm. 1078 vértices do rosto e os da sobrancelha casaram, sem sobra. Os pares coincidentes têm o mesmo delta, então o último vértice do par não troca a deformação.
+
+O shape entra em `BLEND_SHAPE_MODE_NORMALIZED`: posição absoluta (base + delta autoral) e normal/tangente copiadas da base. Delta relativo com normal zerada rasgava a testa e as bochechas mesmo com 2 mm de movimento. Não houve escala artificial de vértice.
+
+## O que o modelo realmente abre
+
+| Shape | Vértices não nulos | Pico | Lábios (z>0,05, \|x\|<0,03, y 1,36–1,44) |
+|---|---:|---:|---|
+| `Mouth_Open01` | 75 | 1,9 mm | +1,9 / −1,9 mm, separação 3,8 mm |
+| `Mouth_A01` | 256 | 13,7 mm | +6,0 / −13,1 mm, separação 19,0 mm |
+| `Mouth_Smile01` | 163 | 4,8 mm | separação 3,5 mm |
+| `Mouth_Smile02` | 270 | 17,8 mm | separação 23,2 mm |
+| `Mouth_Fury01` | 258 | 20,6 mm | separação 25,4 mm |
+| `Mouth_BigTongue01` | 0 | 0 | alvo vazio no GLB |
+
+`Mouth_Open01` é o canal de maxilar em `rig/buburosto.tres`. A 100% a boca continua fechada: o arquivo original não abre mais que isso. `Mouth_A01` é o “ah” autoral. O jogo ainda não foi religado; mexer no canal alteraria a oral, e isso fica para depois da aprovação.
+
+Não há malha de dentes nem de língua. `ToothBone_D_A01` e `ToothBone_U_A01` existem, filhos da cabeça, com peso zero. A boca aberta é um furo na malha do rosto: o fundo cinza da cena aparece dentro. O perfil quase não muda a silhueta porque o vão é frontal (13 mm para baixo, 4 mm para trás no lábio inferior), não uma dobradiça que avance o queixo.
+
+## Capturas
+
+Cena neutra, sem ragdoll, cabelo e roupa escondidos, 640×760, Godot 4.7.2, X11 + llvmpipe. Não é validação no Galaxy S25.
+
+`diagnostics/buburosto_face.tscn` tem dois sliders: `Mouth_A01` e `Mouth_Open01`.
+
+Trinta quadros em `captures/1.4.9/face/`: 0, 25, 50, 75 e 100% de cada shape, em frente, lado e três quartos. Folhas `sheet_open.jpg` e `sheet_a01.jpg`. A série `Mouth_Open01` é visualmente a cara neutra. A série `Mouth_A01` abre um oval contínuo, sem costura na testa e sem buraco na bochecha.
+
+## Fora deste checkpoint
+
+Rosé intocada. hair11 intocado. Mecânica sexual, XPBD, contato, agachar e soltar olhar intocados. Sem ZIP.
+
+---
+
 # ROSE 1.4.8 · Experience & Camera Independence
 
 Branch `rose/experience-refinement-1.4.8`. Base `949cab4`. A 1.4.7 permanece na branch `rose/adult-gameplay`.
