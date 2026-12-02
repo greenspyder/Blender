@@ -1691,9 +1691,24 @@ func _presentation(dt:float)->void:
 	if core==null or sk==null:return
 	var pose:=_present_pose()
 	if pose=="":
+		_nudge_pose=""
+		_nudge_age=0.
+		_nudge_goal.clear()
 		_rest_chest()
 		return
+	if pose!=_nudge_pose:
+		_nudge_pose=pose
+		_nudge_age=0.
+		_nudge_goal.clear()
 	if pose!="chest" and pose!="surface":_rest_chest()
+	elif pose=="chest":_show_chest(.28)
+	else:_show_chest(.16)
+	# O passeio não é alvo. A pose só puxa com a câmera de volta no quadro.
+	if _viewing_free():return
+	_nudge_age+=dt
+	# O viés espera a troca de base começar e, a partir daí, fica num ponto
+	# do mundo. Sem isso o deslocamento é somado de novo e o corpo caminha.
+	if _nudge_goal.is_empty() and _nudge_age<.45:return
 	var ahead:=_flat(sk.global_basis.z)
 	var posterior:=_flat((anchor("glute_l")+anchor("glute_r"))*.5-anchor("vaginal"))
 	match pose:
@@ -1713,13 +1728,22 @@ func _presentation(dt:float)->void:
 		"chest":
 			_lean_chest(dt,.06)
 			_glance_lens(dt,.02)
-			_show_chest(.28)
 		"surface":
 			_lean_along(dt,ahead,.06)
 			_glance(dt,-Vector3.UP,.04,ahead,.02)
-			_show_chest(.16)
 		"low":
 			_glance_lens(dt,.015)
+
+var _nudge_pose:=""
+var _nudge_age:=0.
+var _nudge_goal:={}
+
+func _nudge(role:String,local:Vector3,extra:Vector3,dt:float,gain:float)->void:
+	var body=core.bodies.get(role,null)
+	if body==null:return
+	var point:Vector3=body.global_position+body.global_basis*local
+	if not _nudge_goal.has(role):_nudge_goal[role]=point+extra
+	core.apply_grip(role,local,_nudge_goal[role],dt*gain)
 
 func _flat(v:Vector3)->Vector3:
 	v.y=0.
@@ -1730,8 +1754,7 @@ func _lift_pelvis(dt:float,meters:float)->void:
 	var id:int=int(core.ids.get("pelvis",-1))
 	if id<0:return
 	var local:=Vector3(0.,.02,0.)*float(core.leg)
-	var point:Vector3=sk.global_transform*sk.get_bone_global_pose(id)*local
-	core.apply_grip("pelvis",local,point+Vector3.UP*meters*float(core.leg),dt*.22)
+	_nudge("pelvis",local,Vector3.UP*meters*float(core.leg),dt,.22)
 
 func _open_thighs(dt:float,amount:float)->void:
 	var right:=sk.global_basis.x.normalized()
@@ -1740,36 +1763,29 @@ func _open_thighs(dt:float,amount:float)->void:
 		var id:int=int(core.ids.get(role,-1))
 		if id<0:continue
 		var local:=Vector3(0.,-.04,0.)*float(core.leg)
-		var point:Vector3=sk.global_transform*sk.get_bone_global_pose(id)*local
-		core.apply_grip(role,local,point+right*side*amount*float(core.leg),dt*.16)
+		_nudge(role,local,right*side*amount*float(core.leg),dt,.16)
 
 func _lean_along(dt:float,dir:Vector3,meters:float)->void:
-	var id:int=int(core.ids.get("chest",-1))
-	if id<0:return
-	var local:=Vector3(0.,.08,0.)*float(core.leg)
-	var point:Vector3=sk.global_transform*sk.get_bone_global_pose(id)*local
 	if dir.length_squared()<.0001:return
-	core.apply_grip("chest",local,point+dir.normalized()*meters*float(core.leg)+Vector3.DOWN*meters*.55*float(core.leg),dt*.24)
+	var local:=Vector3(0.,.08,0.)*float(core.leg)
+	_nudge("chest",local,dir.normalized()*meters*float(core.leg)+Vector3.DOWN*meters*.55*float(core.leg),dt,.24)
 
 func _lean_chest(dt:float,meters:float)->void:
 	if camera==null:return
-	var id:int=int(core.ids.get("chest",-1))
-	if id<0:return
 	var local:=Vector3(0.,.06,0.)*float(core.leg)
-	var point:Vector3=sk.global_transform*sk.get_bone_global_pose(id)*local
+	var point:Vector3=sk.to_global(sk.get_bone_global_pose(int(core.ids.get("chest",-1)))*local) if int(core.ids.get("chest",-1))>=0 else Vector3.ZERO
 	var toward:Vector3=_view_anchor()-point
 	toward.y=minf(toward.y,.02)
 	if toward.length_squared()<.0001:return
-	core.apply_grip("chest",local,point+toward.normalized()*meters*float(core.leg),dt*.24)
+	_nudge("chest",local,toward.normalized()*meters*float(core.leg),dt,.24)
 
 func _glance(dt:float,primary:Vector3,primary_m:float,secondary:Vector3,secondary_m:float)->void:
 	var id:int=int(core.ids.get("head",-1))
 	if id<0:return
 	if primary.length_squared()<.0001 or secondary.length_squared()<.0001:return
 	var local:=Vector3(0.,.14,0.)*float(core.leg)
-	var crown:Vector3=sk.global_transform*sk.get_bone_global_pose(id)*local
 	var pull:Vector3=primary.normalized()*primary_m+secondary.normalized()*secondary_m
-	core.apply_grip("head",local,crown+pull*float(core.leg),dt*.16)
+	_nudge("head",local,pull*float(core.leg),dt,.16)
 
 func _glance_lens(dt:float,lift:float)->void:
 	if camera==null:return
@@ -1779,7 +1795,7 @@ func _glance_lens(dt:float,lift:float)->void:
 	var crown:Vector3=_bone_frame("head")*local
 	var toward:Vector3=_view_anchor()-crown
 	if toward.length_squared()<.0001:return
-	core.apply_grip("head",local,crown+toward.normalized()*.035*float(core.leg)+Vector3.UP*lift*float(core.leg),dt*.16)
+	_nudge("head",local,toward.normalized()*.035*float(core.leg)+Vector3.UP*lift*float(core.leg),dt,.16)
 
 func _show_chest(amount:float)->void:
 	for name in CHEST_MORPHS:

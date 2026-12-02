@@ -32,6 +32,21 @@ func stroll(g,frames:int)->void:
 	g.stick_wish=Vector2.ZERO
 	g.player.lift=0.
 
+func until_quiet(g,least:int,most:int)->void:
+	var prev:Vector3=g.core.bodies.pelvis.global_position
+	var calm:=0
+	for i in most:
+		await physics_frame
+		var now:Vector3=g.core.bodies.pelvis.global_position
+		if i>=least and now.distance_to(prev)<.0015:
+			calm+=1
+			if calm>=45:
+				print("assentou ",i)
+				return
+		else:calm=0
+		prev=now
+	print("assentou limite ",most)
+
 func cycles(g,count:int)->void:
 	for i in count:
 		if not g.observation.detached:g.toggle_observation()
@@ -73,7 +88,7 @@ func run()->void:
 		check(mouth>=0. and mouth<.12,id+" não abre a boca sozinha (%.3f)"%mouth)
 		check(g.composer.base==int(g.positions.POSITIONS[id].base),id+" continua na base pedida")
 	g.select_position("chest_close")
-	await occupy(80)
+	await until_quiet(g,60,480)
 	var posed:Vector3=g.core.bodies.pelvis.global_position
 	var head:Vector3=g.core.bodies.head.global_position
 	await cycles(g,20)

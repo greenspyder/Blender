@@ -39,28 +39,10 @@ func release(game)->bool:
 
 func restore(game)->bool:
 	if game==null or not detached:return false
-	if returning>0.:
-		_finish(game)
-		return true
-	if game.positions.active():
-		# A estação continua dona da lente. O passeio guardado volta, senão o
-		# yaw da estação fica grudado e o próximo ciclo herda o giro.
-		_restore_orbit(game)
-		detached=false
-		game.framing.view_free=false
-		returning=0.
-		return true
-	returning=.45
+	# A volta é imediata. O blend de 0,45 s deixava `detached` preso e o
+	# próximo Soltar olhar gravava o passeio por cima do quadro.
+	_finish(game)
 	return true
-
-func _restore_orbit(game)->void:
-	var framing=game.framing
-	framing.yaw=saved_yaw
-	framing.pitch=saved_pitch
-	framing.zoom=saved_zoom
-	framing.distance=saved_distance
-	framing.target=saved_target
-	framing.height=saved_height
 
 func bind(game)->void:
 	detached=false
