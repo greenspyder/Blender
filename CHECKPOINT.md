@@ -26,7 +26,15 @@ O quadro foi conferido no `tests/oral_frame_diag.gd` a 960×720: glans na boca, 
 
 ## Limitações
 
-A peça é larga para a boca do modelo; o glans cobre o lábio superior. A profundidade e o ganho de abertura são constantes em metros e precisam de revisão em modelo de escala muito diferente. Sem validação no Galaxy S25. A falha de câmera da traseira continua.
+A peça é larga para a boca do modelo; o glans cobre o lábio superior. A profundidade e o ganho de abertura são constantes em metros e precisam de revisão em modelo de escala muito diferente. Sem validação no Galaxy S25. A falha de câmera da traseira continua. `adult_present_test` e `player_interface_test` falharam uma vez e passaram na repetição, sem relação com a oral.
+
+## Pacote
+
+Um pacote só, `ROSE_1_4_7_Under_Desk_Oral.zip`, gerado por `.github/workflows/rose-adult-positions.yml` (`ROSE 1.4.7 under-desk oral package`). O workflow antigo da autonomia foi apagado; o mesmo `--positions` cobre tudo e `--underdesk` continua aceito como apelido. A publicação recusa o ZIP se a importação limpa ou a sonda falharem, e o arquivo vai sem pasta de embrulho no artefato. O SHA-256 está no log do passo de geração.
+
+Commit `4e3c917`, Godot 4.7.2 headless em Linux, execução verde em todos os passos (checkout, Godot, geração com CRC e bytes extraídos conferidos nas 251 entradas, importação limpa, sonda e publicação): [execução](https://github.com/greenspyder/Blender/actions/runs/46901250875) · pacote 40.593.696 bytes, artefato `15615443426`, SHA-256 `a389ff03ce54bc71b830b1f23d316b27750130ba6367c31730ee45470d0140b9`. A sonda cobra introdução, boca aberta, barra só com o tip dentro, autonomia, saliva, olho no fundo, traseira e detach.
+
+O artefato expira em 02/03/2027. O ensaio é headless; continua sem validação no aparelho.
 
 ---
 
