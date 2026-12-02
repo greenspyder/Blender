@@ -239,10 +239,6 @@ func run()->void:
                 for phase in ["sustentado","liberado"]:
                     var frames:Vector2i=phases[phase]
                     if frames.x==frames.y:failures.append("Penetração persistente: "+phase)
-            if not capture.is_empty():
-                game.cloth.select_catalog_outfit(game.cloth.outfit_id)
-                for frame in 12:await physics_frame
-                await save_capture(capture, model, config[0]+"-restaurada", 260)
         pierced_total += deep
         sampled_total += sampled
         if sampled_frames<25 or not is_finite(max_edge) or item.solver.fault_count>0:
@@ -256,6 +252,10 @@ func run()->void:
             var target:Array=reference[model][config[0]]
             if float(deep)/maxi(sampled,1)>float(target[0])+.002 or max_depth*1000.>float(target[1])+1.:
                 failures.append("Regressão frente à 1.3.5.1: "+config[0])
+        if detailed and not capture.is_empty():
+            game.cloth.select_catalog_outfit(game.cloth.outfit_id)
+            for frame in 12:await physics_frame
+            await save_capture(capture, model, config[0]+"-restaurada", 260)
         game.request_action("arms",false)
     if not "base" in args and float(pierced_total) / maxi(1, sampled_total) >= float(reference_13515[model]) * .90:
         failures.append("Frequência total de interseções frente à 1.3.5.1.5: " + model)

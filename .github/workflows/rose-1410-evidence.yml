@@ -3,6 +3,9 @@ on:
   push:
     branches: [rose/final-cloth-contact-integration-1.4.10]
     paths: [.github/workflows/rose-1410-evidence.yml, DynamicInteraction/game/cloth/**]
+concurrency:
+  group: rose-1410-cloth-evidence
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -39,7 +42,7 @@ jobs:
             if grep -E 'SCRIPT ERROR|^ERROR:' "$out/import.log"; then exit 1; fi
             XDG_DATA_HOME="$RUNNER_TEMP/headless-$edition" "$engine" --headless --path "$project" --fixed-fps 60 -s "res://$probe" -- buburosto base integration | tee "$out/contact.log"
             XDG_DATA_HOME="$RUNNER_TEMP/profile-$edition" "$engine" --headless --path "$project" --fixed-fps 60 -s res://tools/mobile_physics_profile.gd -- buburosto base | tee "$out/performance.log"
-            ROSE_CLOTH_CAPTURE="$out" XDG_DATA_HOME="$RUNNER_TEMP/render-$edition" xvfb-run -a "$engine" --path "$project" --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 -s "res://$probe" -- buburosto base integration | tee "$out/render.log"
+            ROSE_CLOTH_CAPTURE="$out" XDG_DATA_HOME="$RUNNER_TEMP/render-$edition" timeout 240 xvfb-run -a "$engine" --path "$project" --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 -s "res://$probe" -- buburosto base integration | tee "$out/render.log"
             test "$(find "$out" -name '*.png' | wc -l)" -eq 30
           done
       - uses: actions/upload-artifact@v7
