@@ -1,3 +1,40 @@
+# ROSE 1.3.6.1 · Interactive Gameplay Refinement
+
+Branch `rose/interactive-gameplay-refinement-1.3.6.1`. Base `287bba097fcd91fd220a806fb3298147f502d114`.
+
+A 1.3.6 foi executada no Galaxy S25 e a experiência ainda parecia a anterior. Esta etapa não adiciona sistemas. Tira a primeira pessoa do jogador e melhora o contato que já existia.
+
+## O que mudou
+
+- A perspectiva do jogador voltou a ser só a orbital. Zoom, órbita e recentralização continuam. O botão de alternar câmera e os controles de altura e distância da primeira pessoa saíram.
+- O contrato de afastamento da câmera permanece. `apply` não entra mais em projeção perspectiva.
+- As mãos deixaram de ser caixas. Palma, polegar e três segmentos por dedo usam cápsulas, com fechamento progressivo, palma alinhada à normal da superfície e sumiço gradual.
+- Um toque muito curto, abaixo de 0,16 s e 14 px, não captura uma pose nova. O arraste continua entregando o objetivo ao Active Body, que segue como única autoridade motora.
+- No telefone a marca some. O estado só aparece com o painel aberto ou durante um contato.
+
+## Verificação
+
+Godot 4.7.2 headless, Linux. Sintaxe 169/169. Gameplay 65/66. A única falha continua `adaptive_pose_control_test`, Rosé de bruços, folga/perna 0,185 contra 0,18. O limite não foi alterado. Não houve execução desta edição no Galaxy S25.
+
+Tempos do host, 720 amostras, não FPS do aparelho. O passo máximo da partícula ficou igual ao da 1.3.6.
+
+| Personagem | Revisão | Tick médio, ms | Tick P95 | Tick P99 | Desprendimento máximo | Passo máximo, mm |
+|---|---|---:|---:|---:|---:|---:|
+| Rosé | 1.3.6 | 10,798 | 20,381 | 21,201 | 43,466 | 92,604 |
+| Rosé | 1.3.6.1 | 10,871 | 20,206 | 21,754 | 42,983 | 92,604 |
+| BUBUROSTO | 1.3.6 | 13,363 | 34,639 | 37,009 | 42,572 | 70,817 |
+| BUBUROSTO | 1.3.6.1 | 13,351 | 34,732 | 38,396 | 42,254 | 70,817 |
+
+Quatro capturas reais, com a mão sobre o corpo durante o arraste, nas duas personagens e nas duas orientações. A primeira pessoa não aparece.
+
+## Limitações
+
+- A mão ainda é procedural, não um modelo esculpido. De longe os dedos se aproximam.
+- O toque continua movendo o segmento pelo grip existente. A diferença do toque curto é não gravar pose.
+- A dívida de tecido da 1.3.5.2.1 não foi reaberta.
+
+---
+
 # ROSE 1.3.6 · Immersive Interaction & Gameplay
 
 Branch `rose/immersive-interaction-gameplay-1.3.6`. Base `e0337c03c783002110df7ce85184e20788b4e48e`.

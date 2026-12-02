@@ -10,6 +10,7 @@ PROJECT = "DynamicInteraction/game"
 PACKAGE_NAME = "ROSE_1_3_5_1_3_Physics_Postural_Integration.zip"
 REFINEMENT_PACKAGE_NAME = "ROSE_1_3_5_2_Adaptive_Physical_Cloth_Refinement.zip"
 IMMERSIVE_PACKAGE_NAME = "ROSE_1_3_6_Immersive_Interaction.zip"
+INTERACTIVE_PACKAGE_NAME = "ROSE_1_3_6_1_Interactive_Gameplay_Refinement.zip"
 CONTACT_PACKAGE_NAME = "ROSE_1_3_5_1_5_Physical_Contact_Cloth_Architecture.zip"
 MOBILE_PACKAGE_NAME = "ROSE_1_3_5_1_4_Mobile_Physics_Stabilization.zip"
 EXCLUDED_DIRECTORIES = {"authoring", "tests", "tools", "tutorial", ".godot"}
@@ -72,6 +73,17 @@ O Active Body permanece a única autoridade motora. A validação em
 Android físico desta edição fica pendente.
 """
 
+INTERACTIVE_NOTICE = """# ROSE 1.3.6.1 · Interactive Gameplay Refinement
+
+Importe o ZIP no Godot 4.7.2 ou extraia e abra o project.godot na raiz.
+A câmera é orbital. Zoom, rotação e recentralização continuam.
+Não há primeira pessoa.
+
+As mãos aparecem durante o contato, sem aplicar força.
+Personagem, ações, posturas e vestuário seguem no menu.
+A validação em Android físico desta edição fica pendente.
+"""
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -82,6 +94,7 @@ def main():
     edition.add_argument("--contact", action="store_true")
     edition.add_argument("--refinement", action="store_true")
     edition.add_argument("--immersive", action="store_true")
+    edition.add_argument("--interactive", action="store_true")
     args = parser.parse_args()
     repo = Path(__file__).resolve().parents[1]
 
@@ -122,6 +135,8 @@ def main():
             filename, notice = REFINEMENT_PACKAGE_NAME, REFINEMENT_NOTICE
         elif args.immersive:
             filename, notice = IMMERSIVE_PACKAGE_NAME, IMMERSIVE_NOTICE
+        elif args.interactive:
+            filename, notice = INTERACTIVE_PACKAGE_NAME, INTERACTIVE_NOTICE
         output = (args.output or Path(filename)).resolve()
         output.parent.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_STORED) as bundle:
