@@ -19,23 +19,25 @@ var station_pitch:=0.
 # Desvio vertical da lente na estação, em unidades de mundo. Desce o quadro
 # para o rosto inteiro entrar sem tirar o tip de cima da boca.
 var station_shift:=0.
+# Distância da lente ao tip na estação; a peça é cravada no ponto por ela.
+var station_push:=0.
 const STATION_YAW:=14.
-const STATION_PITCH:=10.
+# Olhar para baixo mostra o quadril e a peça inteira; para cima basta pouco.
+const STATION_PITCH_DOWN:=58.
+const STATION_PITCH_UP:=12.
 func _init()->void:
     eye=home_eye()
 func apply(camera:Camera3D)->void:
     if station:
         var to_target:=station_look-station_eye
-        var direction:=Vector3.FORWARD if to_target.length_squared()<.000001 else to_target.normalized()
-        var offset:=station_eye-station_look
-        offset=Basis(Vector3.UP,deg_to_rad(station_yaw))*offset
-        var right:=direction.cross(Vector3.UP)
-        if right.length_squared()<.0001:right=Vector3.RIGHT
-        offset=Basis(right.normalized(),deg_to_rad(station_pitch))*offset
-        eye=station_look+offset
-        distance=maxf(offset.length(),.08)
-        camera.global_position=eye
-        camera.look_at(station_look,Vector3.UP)
+        var base:=Basis.looking_at(Vector3.FORWARD if to_target.length_squared()<.000001 else to_target.normalized(),Vector3.UP)
+        # Giro no próprio eixo: a lente inclina sem sair do lugar e a peça, presa
+        # ao quadril, fica para trás do olhar em vez de colada na tela.
+        var turned:=Basis(Vector3.UP,deg_to_rad(station_yaw))*base
+        turned=Basis(turned.x,deg_to_rad(-station_pitch))*turned
+        eye=station_eye
+        distance=maxf(to_target.length(),.08)
+        camera.global_transform=Transform3D(turned,eye)
         camera.fov=station_field_of_view()
         camera.h_offset=0.
         camera.v_offset=station_shift
@@ -59,7 +61,8 @@ func aim_view(delta:Vector2)->void:
         orbit(delta)
         return
     station_yaw=clampf(station_yaw-delta.x*.12,-STATION_YAW,STATION_YAW)
-    station_pitch=clampf(station_pitch+delta.y*.10,-STATION_PITCH,STATION_PITCH)
+    # Arrastar para baixo olha para baixo, igual à órbita livre.
+    station_pitch=clampf(station_pitch+delta.y*.10,-STATION_PITCH_UP,STATION_PITCH_DOWN)
 func look_direction()->Vector3:
     return Vector3(-sin(deg_to_rad(yaw))*cos(deg_to_rad(pitch)),-sin(deg_to_rad(pitch)),-cos(deg_to_rad(yaw))*cos(deg_to_rad(pitch)))
 func home_eye()->Vector3:
@@ -72,6 +75,7 @@ func reset()->void:
     station_yaw=0.
     station_pitch=0.
     station_shift=0.
+    station_push=0.
     yaw=26.
     pitch=12.
     zoom=2.62

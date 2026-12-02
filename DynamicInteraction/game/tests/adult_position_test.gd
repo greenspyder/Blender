@@ -44,7 +44,7 @@ func run()->void:
 	var zone:Dictionary=adult._zone("oral")
 	print("depurar oral · estado ",adult.state," · sensor ",adult.sensor.get_overlapping_bodies().size()," · lateral ",zone.lateral," · prof ",zone.depth," · tip ",tip," · boca ",mouth," · olho ",g.camera.global_position)
 	check(g.camera.global_position.distance_to(tip)<1.02,"a câmera enquadra o tip sem colar nele")
-	check(g.camera.global_position.distance_to(mouth)>.42,"a câmera fica afastada da boca")
+	check(g.camera.global_position.distance_to(mouth)>.30,"a câmera fica afastada da boca")
 	check(tip.distance_to(mouth)<.12,"o tip cai na boca")
 	check(zone.lateral<adult._zone_radius("oral"),"o tip entra no raio favorecido da boca")
 	check(zone.depth>-.12 and zone.depth<adult.ZONE_DEPTH+.02,"o tip fica na profundidade útil")
@@ -64,13 +64,27 @@ func run()->void:
 	check(adult.satisfaction>before,"a satisfação sobe no contato da posição")
 	check(g.core.ids.has("chest") and g.sk.get_bone_pose_scale(int(g.core.ids["chest"])).x>1.001,"o peito respira no oral")
 
+	# O tip fica na boca, não na testa, e a base sai do quadro ------------
+	var view:Vector2=g.get_viewport().get_visible_rect().size
+	var tip_px:Vector2=g.camera.unproject_position(tip)
+	var eye_px:Vector2=g.camera.unproject_position(adult._bone_point("head",Vector3(0.,.25,0.)*g.core.leg))
+	var chin_px:Vector2=g.camera.unproject_position(adult._bone_point("head",Vector3.ZERO))
+	check(tip_px.y>eye_px.y+view.y*.12,"o tip fica abaixo dos olhos")
+	check(tip_px.y<chin_px.y,"o tip fica acima do queixo")
+	check(g.camera.unproject_position(adult.pivot.global_position).y>view.y,"a base fica abaixo do quadro, presa no quadril")
+	g.framing.station_pitch=g.framing.STATION_PITCH_DOWN
+	await occupy(3)
+	check(g.camera.unproject_position(adult.pivot.global_position).y<view.y,"olhar para baixo mostra a base")
+	g.framing.station_pitch=0.
+	await occupy(3)
+
 	# Soltar a peça com a posição oral ativa ------------------------------
 	var parked:Vector3=adult.pivot.global_position
 	adult.toggle_attach()
 	check(adult.state==adult.State.DETACHED,"soltar funciona na posição oral")
 	check(adult.pivot.global_position.distance_to(parked)<.02,"soltar deixa a peça à frente da boca")
 	await occupy(8)
-	check(g.camera.global_position.distance_to(adult.pivot.global_position)>.40,"a peça solta sai de cima da câmera")
+	check(g.camera.global_position.distance_to(adult.pivot.global_position)>.20,"a peça solta sai de cima da câmera")
 	adult.toggle_attach()
 	await occupy(14)
 	check(adult.state==adult.State.ATTACHED,"soltar de novo reata a peça na posição")
@@ -79,7 +93,12 @@ func run()->void:
 	check(is_equal_approx(g.framing.station_yaw,-g.framing.STATION_YAW),"o ajuste de mira é limitado")
 	g.framing.aim_view(Vector2(-2000.,0.))
 	check(is_equal_approx(g.framing.station_yaw,g.framing.STATION_YAW),"o ajuste volta ao outro limite")
-	check(g.framing.station_pitch<=g.framing.STATION_PITCH+.001,"o ajuste vertical é limitado")
+	check(g.framing.station_pitch<=g.framing.STATION_PITCH_DOWN+.001,"o ajuste vertical é limitado")
+	g.framing.aim_view(Vector2(0.,2000.))
+	check(is_equal_approx(g.framing.station_pitch,g.framing.STATION_PITCH_DOWN),"arrastar para baixo olha para baixo")
+	g.framing.aim_view(Vector2(0.,-4000.))
+	check(is_equal_approx(g.framing.station_pitch,-g.framing.STATION_PITCH_UP),"o ajuste para cima é limitado")
+	g.framing.station_pitch=0.
 	g.framing.station_yaw=0.
 	g.update_camera()
 
@@ -119,7 +138,8 @@ func run()->void:
 	check(adult.state==adult.State.DETACHED,"a posição não quebra o detach")
 	check(adult.pivot.global_position.distance_to(held_point)<.02,"soltar não joga a peça para o chão na posição")
 	await occupy(6)
-	check(adult.tip.global_position.distance_to(adult.anchor("vaginal"))<.20,"a peça solta continua dentro do quadro")
+	check(adult.tip.global_position.distance_to(adult.anchor("vaginal"))<.20,"a peça solta continua no encaixe")
+	print("depurar solta · estado ",adult.state," · dist vagina ",adult.tip.global_position.distance_to(adult.anchor("vaginal")))
 	adult.reattach()
 	await occupy(6)
 	check(adult.state==adult.State.ATTACHED and adult.pivot.get_parent()==g.camera,"a posição permite reatar a peça")

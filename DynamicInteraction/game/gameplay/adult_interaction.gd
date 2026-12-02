@@ -30,6 +30,16 @@ enum State { ATTACHED, DETACHED, PRESENTED }
 
 const REST_OFFSET:=Vector3(0.,-.075,-.52)
 const REST_TILT:=18.
+# Com posição oral ativa a peça sai do quadril: base abaixo da lente e eixo para
+# cima, então o quadro mostra a haste entrando por baixo e só ao olhar para
+# baixo o conjunto inteiro aparece. Fora dela vale o repouso da visão livre.
+const REST_POSED:=Vector3(0.,-.20,-.16)
+const TILT_POSED:=47.
+# Comprimento do marcador e altura fixa do tip na estação oral. O tip fica
+# sempre à mesma altura no quadro, então a ereção não passeia o glans pelo
+# rosto; só o ângulo se ajusta ao comprimento.
+const TIP_LENGTH:=.262
+const TIP_RISE:=.15
 const DROPPED_HEIGHT:=.78
 const AIM_LIMIT:=Vector2(30.,30.)
 const HIDE_UP:=.52
@@ -155,6 +165,9 @@ var default_eye:=false
 # queixo, então o deslocamento fixo cairia no pescoço e não nos lábios.
 var oral_local:=ANCHORS.oral
 var oral_jaw:=Vector3(0.,-.025,0.)
+# O morph abre lábios e filtrum; o centro da região medida cai no filtrum. O
+# tip desce estes metros para cair na abertura da boca.
+const MOUTH_DROP:=.009
 # Autonomia e canais de feedback da posição oral.
 var auto_near:=0.
 var auto_idle:=0.
@@ -295,8 +308,9 @@ func _bind_mouth()->void:
 		for surface in mesh.mesh.get_surface_count():
 			var point:Vector3=_mouth_point(mesh,surface,int(item.index),inverse)
 			if point!=Vector3.ZERO:
-				oral_local=point
-				oral_jaw=point+Vector3(0.,-.03,0.)
+				var drop:=MOUTH_DROP/maxf(core.leg,.01)
+				oral_local=point+Vector3(0.,-drop,0.)
+				oral_jaw=oral_local+Vector3(0.,-.030,0.)
 				return
 
 ## Centro da região que o morph de boca move numa superfície, já no espaço do
@@ -346,18 +360,21 @@ func _build_mesh()->void:
 		_build_procedural(skin_material)
 	tip=Marker3D.new()
 	tip.name="Tip"
-	tip.position=Vector3(0.,0.,-.255)
+	tip.position=Vector3(0.,0.,-TIP_LENGTH)
 	pivot.add_child(tip)
 	spray=_make_spray()
 	tip.add_child(spray)
 	_erect()
 	_place_attached()
 
-## A ereção é só escala visual do conjunto. Ossos e colisores não mudam.
+## A ereção é só escala visual do conjunto. Ossos e colisores não mudam. O
+## marcador do tip acompanha o comprimento, senão a malha cresce por baixo dele
+## e o glans passeia pelo rosto na estação.
 func _erect()->void:
 	if form==null:return
 	var length:=lerpf(ERECTION_MIN,ERECTION_MAX,erection)
 	form.scale=Vector3(1.+erection*.06,1.+erection*.10,length)
+	if tip!=null:tip.position=Vector3(0.,0.,-TIP_LENGTH*length)
 	tip.position=Vector3(0.,0.,-.255*length)
 
 func _make_spray()->GPUParticles3D:
@@ -637,17 +654,57 @@ func _build_procedural(skin_material:StandardMaterial3D)->void:
 		stone.position=Vector3(.030*side,-.024,-.018)
 		pivot.add_child(stone)
 
+## Repouso e inclinação correntes. A posição oral prende a peça ao quadril.
+func _posed()->bool:
+	return enabled and game!=null and "positions" in game and game.positions!=null and game.positions.id=="oral"
+
+func _rest()->Vector3:
+	return REST_POSED if _posed() else REST_OFFSET
+
+func _rest_tilt()->float:
+	return TILT_POSED if _posed() else REST_TILT
+
+## Inclinação corrente da peça. Presa na posição oral ela resolve a altura fixa
+## do tip a partir do comprimento vigente, então a ereção não mexe no quadro.
+func _tip_basis()->Basis:
+	var tilt:=deg_to_rad(REST_TILT+aim.y)
+	if _posed():
+		var reach:=lerpf(ERECTION_MIN,ERECTION_MAX,erection)*TIP_LENGTH
+		if reach>.01:tilt=asin(clampf(TIP_RISE/reach,-1.,1.))
+	return Basis.from_euler(Vector3(tilt,deg_to_rad(aim.x),0.))
+
+func _tip_reach()->float:
+	return lerpf(ERECTION_MIN,ERECTION_MAX,erection)*TIP_LENGTH
+
 func _place_attached()->void:
 	if camera==null:return
-	pivot.transform=Transform3D(Basis.from_euler(Vector3(deg_to_rad(REST_TILT+aim.y),deg_to_rad(aim.x),0.)),REST_OFFSET)
+	var rest_basis:=_tip_basis()
+	var reach:=_tip_reach()
+	# Na estação a peça sai do quadril, no mundo: o tip é cravado no ponto e a
+	# base fica abaixo da lente. Inclinar a lente não arrasta a peça.
+	if _station() and _posed() and game.framing.station_push>0.:
+		var back:Vector3=game.framing.station_look-game.framing.station_eye
+		if back.length_squared()>.000001:
+			var base:=Basis.looking_at(back.normalized(),Vector3.UP)
+			var pivot_cam:=Vector3(0.,0.,-game.framing.station_push)-rest_basis*Vector3(0.,0.,-reach)
+			pivot.global_transform=Transform3D(base*rest_basis,base*pivot_cam+camera.global_position)
+			return
+	pivot.transform=Transform3D(rest_basis,_rest())
+
+## Estação de posição ativa: o quadro manda e a peça responde ao quadril.
+func _station()->bool:
+	return enabled and game!=null and "framing" in game and game.framing!=null and game.framing.station
+
+## Comprimento do tip até a base, sem a câmera. A estação posiciona a lente por
+## esta distância e crava o tip no ponto, então o quadro não depende do repouso.
+func cam_reach()->float:
+	return _tip_reach()
 
 ## Posição do tip no espaço da câmera para a ereção corrente. A estação da
 ## posição usa este ponto mesmo com a peça solta, então o quadro não pula no
 ## detach.
 func cam_tip()->Vector3:
-	var length:=lerpf(ERECTION_MIN,ERECTION_MAX,erection)
-	var basis:=Basis.from_euler(Vector3(deg_to_rad(REST_TILT+aim.y),deg_to_rad(aim.x),0.))
-	return REST_OFFSET+basis*Vector3(0.,0.,-.255*length)
+	return _rest()+_tip_basis()*Vector3(0.,0.,-_tip_reach())
 
 func attach_to(camera_:Camera3D,keep_global:=false)->void:
 	camera=camera_
@@ -1007,10 +1064,14 @@ func _ejaculate()->void:
 
 func step(dt:float)->void:
 	if not enabled or camera==null:return
-	var moved:=tip.global_position.distance_to(last_tip)
+	var moved_point:=tip.global_position
+	# Presa à câmera, a peça anda junto com ela: medir o tip no mundo faria a
+	# lente alimentar velocidade e puxão da cabeça, e o rosto tremia ao mirar.
+	if state==State.ATTACHED:moved_point=camera.global_transform*tip.position
+	var moved:=moved_point.distance_to(last_tip)
 	speed=lerpf(speed,moved/maxf(dt,.001),.25)
-	tip_velocity=tip_velocity.lerp((tip.global_position-last_tip)/maxf(dt,.001),clampf(dt*9.,0.,1.))
-	last_tip=tip.global_position
+	tip_velocity=tip_velocity.lerp((moved_point-last_tip)/maxf(dt,.001),clampf(dt*9.,0.,1.))
+	last_tip=moved_point
 	climax=maxf(0.,climax-dt)
 	# O acompanhamento da cabeça cresce com a profundidade e a velocidade reais.
 	var follow_want:=0.
@@ -1174,8 +1235,13 @@ func _lean(kind:String,zone:Dictionary,dt:float)->void:
 	var gain:=.30+.16*follow*near
 	# A posição já enquadra o tip; a cabeça não precisa correr atrás com força.
 	if zone_mode!="":gain*=.55
+	# Na estação o puxão por velocidade só devolve tremor, então ele sai e o
+	# ganho fica mais macio.
+	if _posed():
+		lead=Vector3.ZERO
+		gain*=.60
 	core.apply_grip("head",local,crown+toward*.02*core.leg*lean+lead,dt*gain*lean)
-	if kind=="oral":_oral_track(zone,dt)
+	if kind=="oral" and not _posed():_oral_track(zone,dt)
 
 ## O queixo procura o eixo da haste. Dá torção lateral e vertical à boca para o
 ## tip não escapar no vaivém; só `apply_grip`, nada de osso.
@@ -1578,4 +1644,3 @@ func _morph_scale(role:String,scale_:Vector3)->void:
 func _restore_scale(role:String)->void:
 	extra_scale.erase(role)
 	if rest_scale.has(role):_compose_scale(role)
-

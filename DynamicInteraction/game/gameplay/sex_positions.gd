@@ -11,7 +11,7 @@ extends RefCounted
 
 const POSITIONS:={
 	"free":{"name":"Livre","primary":"","base":-1,"zoom":2.62,"reach":.52,"height":.10,"floor":.06,"push":.045},
-	"oral":{"name":"Oral / Frontal","primary":"oral","base":6,"zoom":1.20,"reach":.58,"height":.0,"floor":.05,"push":.03,"shift":.15},
+	"oral":{"name":"Oral / Frontal","primary":"oral","base":6,"zoom":.85,"reach":.58,"height":.0,"floor":.05,"push":.018,"lens":.13,"shift":.05,"hip":true},
 	"rear":{"name":"Traseira / Nádegas","primary":"vaginal","base":3,"zoom":1.50,"reach":.60,"height":.16,"floor":.10,"push":.045},
 }
 const ORDER:=["free","oral","rear"]
@@ -59,6 +59,7 @@ func leave()->void:
 	game.framing.station_yaw=0.
 	game.framing.station_pitch=0.
 	game.framing.station_shift=0.
+	game.framing.station_push=0.
 	id="free"
 	blend=0.
 
@@ -87,12 +88,18 @@ func want()->void:
 	var to_point:=look_target-hint
 	var direction:=back if to_point.length_squared()<.000001 else to_point.normalized()
 	var basis:=Basis.looking_at(direction,up)
-	# O tip em espaço de câmera já inclui a ereção corrente da peça. Fora do
-	# estado preso ele vem do comprimento, então o quadro não pula no detach.
-	var cam_tip:Vector3=adult.cam_tip()
-	# O tip cai exatamente no ponto; o desvio vertical da lente desce o quadro
-	# para o rosto inteiro entrar, sem mexer na mira.
-	want_eye=_floor(point-basis*cam_tip-direction*float(spec.push),float(spec.floor))
+	# O tip em espaço de câmera já inclui a ereção corrente da peça. Na posição
+	# do quadril a lente sai por uma distância fixa e o tip é cravado no ponto;
+	# nas outras a peça continua em frente à lente, como antes.
+	if bool(spec.get("hip",false)):
+		var distance:float=adult.cam_reach()+float(spec.push)+float(spec.get("lens",0.))
+		want_eye=_floor(point-direction*distance,float(spec.floor))
+		game.framing.station_push=distance
+	else:
+		want_eye=_floor(point-basis*adult.cam_tip()-direction*float(spec.push),float(spec.floor))
+		game.framing.station_push=-1.
+	# O desvio vertical da lente desce o quadro para o rosto inteiro entrar, sem
+	# mexer na mira.
 	want_look=look_target
 	game.framing.station_shift=float(spec.get("shift",0.))
 
