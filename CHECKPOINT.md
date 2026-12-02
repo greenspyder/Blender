@@ -16,6 +16,14 @@ Barra de profundidade abaixo da barra de satisfação, visível só no modo apre
 
 Verificação nesta sessão, Godot 4.7.2 headless em Windows. `adult_present_test` (novo) 0 falhas: apresentação oral centrada e à frente, gesto na haste, profundidade crescente, contato oral, inclinação da cabeça, boca aberta, ereção crescente e limitada, apresentação para os seios, saída sem reposicionar, retorno à câmera e mira limitada. `player_height_test`, `player_move_test`, `contact_persist_test`, `immersive_contracts_test` e `player_interface_test` passaram. `adult_gameplay_test` passa em tudo menos "objeto inteiro entra na visão normal"; a mesma cena no `bc709fd` falha igual neste host porque a janela headless tem 400×400 e a base fica abaixo do quadro com a inclinação de 10°. `hip_contact_gameplay_test` mantém as três falhas da base neste host (multitoque, soltura independente, impacto 0,00 mm).
 
+Pacote gerado com `tar.exe`, 244 entradas e 19.022.006 bytes. Sem `.godot`, sem `tests`, `tools` ou `validation*`; `project.godot` na raiz; nenhuma barra invertida nos caminhos internos. Extraído em pasta temporária limpa, importado no Godot 4.7.2 sem erro, cena principal aberta por `run/main_scene` e sonda no pacote extraído repetiu apresentação, gesto, profundidade, ereção e retorno. O teste de pacote não é ensaio no aparelho.
+
+SHA-256
+
+`9a3a980bd8a8ad1189b97129ebc27e6262a848c18c4a708cd4eaaa186c166458`
+
+Arquivo: `C:\Users\Lucas Conti\Downloads\ROSE_1_4_2_Presented_Prop.zip`. Commit do código `c47b387`.
+
 Limitações: `adult_gameplay_test` falha no enquadramento quadrado deste host, como na base. Sem validação no Android nem captura renderizada. O rubor não existe na malha da Rose. A ereção é escala, não blendshape. O raio de apresentação é fixo em metros por osso e precisa de ajuste em modelo novo. A sinergia com o vestuário no aparelho continua sem ensaio.
 
 ---
