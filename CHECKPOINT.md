@@ -25,18 +25,37 @@ Godot 4.7.2 headless, Linux:
 - `tests/unsupported_leg_release_test.gd` — `Pernas suspensas · []`.
 - `tests/horizontal_leg_release_test.gd` — `Horizontal · []`.
 
-Não executados nesta sessão: comparação pareada de tempo de tick contra a 1.3.5.2, capturas de viewport, ZIP de distribuição e qualquer execução no Galaxy S25. Não declarar validação física no Android.
+Não executados nesta sessão: qualquer execução no Galaxy S25. Não declarar validação física no Android.
 
-A bateria de gameplay, no Godot 4.7.2 headless em Linux, fechou 65/66. A única falha foi `adaptive_pose_control_test`: Rosé de bruços, folga/perna 0.185, acima do limite 0.18. A mesma cena na baseline `e0337c0`, neste host, produziu o mesmo valor 0.185 e a mesma falha. Não é regressão da 1.3.6. Sintaxe: 169/169 scripts. Importação concluída. O runner oficial marca erro por uma mensagem do adaptador de depuração do Godot (`Malformed message`); a importação em si termina com código 0.
+A bateria de gameplay, no Godot 4.7.2 headless em Linux, fechou 65/66. A única falha foi `adaptive_pose_control_test`: Rosé de bruços, folga/perna 0.185, acima do limite 0.18. A mesma cena na baseline `e0337c0`, neste host, produziu o mesmo valor 0.185 e a mesma falha. O limite do teste não foi alterado. Sintaxe: 169/169 scripts.
 
-A escrita no GitHub continua indisponível. `github___create_branch` respondeu HTTP 403 mesmo depois de reconectar o conector. Não houve force push. Os commits locais são `e1ec169` e `b2f5f1b`.
+## Tempo de tick no mesmo host
+
+`mobile_physics_profile.gd`, 720 amostras, argumento `base`, Godot 4.7.2 headless. Os tempos são trabalho do host Linux, não FPS do Galaxy S25. O passo máximo da partícula foi idêntico nas duas revisões.
+
+| Personagem | Revisão | Tick médio, ms | Tick P95 | Tick P99 | Tecido P95 | Desprendimento máximo | Passo máximo, mm |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Rosé | 1.3.5.2 | 10,771 | 20,402 | 22,807 | 19,234 | 43,865 | 92,604 |
+| Rosé | 1.3.6 | 10,754 | 20,139 | 21,214 | 18,903 | 43,672 | 92,604 |
+| BUBUROSTO | 1.3.5.2 | 13,270 | 33,612 | 36,701 | 31,895 | 42,004 | 70,817 |
+| BUBUROSTO | 1.3.6 | 13,302 | 34,337 | 36,444 | 32,411 | 46,596 | 70,817 |
+
+Na Rosé a 1.3.6 ficou no mesmo patamar ou um pouco abaixo. Na BUBUROSTO a média subiu 0,032 ms e o P95 0,725 ms. O desprendimento máximo da BUBUROSTO subiu de 42,004 para 46,596 ms.
+
+## Capturas
+
+Oito quadros reais do viewport, com GL Compatibility e llvmpipe, em 480×800 e 800×480, orbital e primeira pessoa, Rosé e BUBUROSTO. Os botões de menu, perspectiva e recentralização aparecem. Essas capturas não incluem uma mão em contato. Não são teste físico no S25.
+
+## Publicação
+
+Branch [rose/immersive-interaction-gameplay-1.3.6](https://github.com/greenspyder/Blender/tree/rose/immersive-interaction-gameplay-1.3.6). HEAD remoto conferido em `faec488042906e4a23a5f1d5b123ab71c9a25de2`, pai de `b2f5f1b` e `e1ec169`, sem force push.
 
 ## Limitações
 
 - A recusa comportamental desta etapa cobre apenas pega de cabeça sem apoio ou em recuperação. Não é personalidade nem planejamento.
 - As mãos têm palma, quatro dedos de duas falanges e polegar. O fechamento segue o deslocamento do contato. A palma fica 4,5 cm à frente da superfície e fora do plano próximo da câmera. Não há colisor.
-- A publicação no GitHub desta sessão recebeu HTTP 403: a integração não tem permissão de escrita. O commit local foi preservado. Sem force push.
-- A primeira pessoa ainda não foi exercitada pelos ensaios de toque emulado, que seguem na orbital no Linux.
+- A escrita no GitHub passou a funcionar depois da instalação do app. A branch foi publicada sem force push. O registro anterior de HTTP 403 refere-se às sessões anteriores.
+- A primeira pessoa foi capturada no viewport. Os ensaios de toque emulado continuam na orbital no Linux.
 - Dívida de tecido da 1.3.5.2.1 permanece registrada e não foi reaberta.
 
 ## Como retomar

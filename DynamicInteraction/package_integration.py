@@ -9,6 +9,7 @@ from pathlib import Path, PurePosixPath
 PROJECT = "DynamicInteraction/game"
 PACKAGE_NAME = "ROSE_1_3_5_1_3_Physics_Postural_Integration.zip"
 REFINEMENT_PACKAGE_NAME = "ROSE_1_3_5_2_Adaptive_Physical_Cloth_Refinement.zip"
+IMMERSIVE_PACKAGE_NAME = "ROSE_1_3_6_Immersive_Interaction.zip"
 CONTACT_PACKAGE_NAME = "ROSE_1_3_5_1_5_Physical_Contact_Cloth_Architecture.zip"
 MOBILE_PACKAGE_NAME = "ROSE_1_3_5_1_4_Mobile_Physics_Stabilization.zip"
 EXCLUDED_DIRECTORIES = {"authoring", "tests", "tools", "tutorial", ".godot"}
@@ -59,6 +60,18 @@ O checkpoint traz a comparação com a 1.3.5.1.5, o procedimento de ensaio
 e as limitações. A validação em Android físico desta edição fica pendente.
 """
 
+IMMERSIVE_NOTICE = """# ROSE 1.3.6 · Immersive Interaction & Gameplay
+
+Importe o ZIP no Godot 4.7.2 ou extraia e abra o project.godot na raiz.
+A cena principal abre Rosé. O botão de câmera alterna a primeira pessoa
+e a vista orbital. O outro botão recentraliza. O menu continua com
+personagem, ações, posturas e vestuário.
+
+As mãos procedurais aparecem só durante o contato e não aplicam força.
+O Active Body permanece a única autoridade motora. A validação em
+Android físico desta edição fica pendente.
+"""
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -68,6 +81,7 @@ def main():
     edition.add_argument("--mobile", action="store_true")
     edition.add_argument("--contact", action="store_true")
     edition.add_argument("--refinement", action="store_true")
+    edition.add_argument("--immersive", action="store_true")
     args = parser.parse_args()
     repo = Path(__file__).resolve().parents[1]
 
@@ -106,6 +120,8 @@ def main():
             filename, notice = CONTACT_PACKAGE_NAME, CONTACT_NOTICE
         elif args.refinement:
             filename, notice = REFINEMENT_PACKAGE_NAME, REFINEMENT_NOTICE
+        elif args.immersive:
+            filename, notice = IMMERSIVE_PACKAGE_NAME, IMMERSIVE_NOTICE
         output = (args.output or Path(filename)).resolve()
         output.parent.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_STORED) as bundle:
