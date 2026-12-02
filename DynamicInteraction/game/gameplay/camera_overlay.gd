@@ -16,6 +16,9 @@ var station_eye:=Vector3.ZERO
 var station_look:=Vector3.ZERO
 var station_yaw:=0.
 var station_pitch:=0.
+# Desvio vertical da lente na estação, em unidades de mundo. Desce o quadro
+# para o rosto inteiro entrar sem tirar o tip de cima da boca.
+var station_shift:=0.
 const STATION_YAW:=14.
 const STATION_PITCH:=10.
 func _init()->void:
@@ -35,7 +38,7 @@ func apply(camera:Camera3D)->void:
         camera.look_at(station_look,Vector3.UP)
         camera.fov=station_field_of_view()
         camera.h_offset=0.
-        camera.v_offset=0.
+        camera.v_offset=station_shift
         return
     camera.global_position=eye
     camera.look_at(eye+look_direction(),Vector3.UP)
@@ -68,6 +71,7 @@ func reset()->void:
     station=false
     station_yaw=0.
     station_pitch=0.
+    station_shift=0.
     yaw=26.
     pitch=12.
     zoom=2.62

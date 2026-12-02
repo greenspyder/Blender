@@ -1,3 +1,53 @@
+# ROSE 1.4.5 · Under-Desk Autonomy
+
+Branch `rose/adult-gameplay`. Base `1.4.4`. A 1.4.4 permanece intacta.
+
+## Enquadramento, boca e detach
+
+A âncora da boca estava no pescoço. `ANCHORS.oral` ficava 4,5 cm abaixo e 8,5 cm atrás da origem do osso `head`; nestes rigs o `head` fica no queixo e a frente do modelo é +Z, então o tip era cravado na garganta, a estação era calculada em cima dele e o rosto saía inteiro acima do quadro. Agora a boca é medida na própria malha em `_bind_mouth`: a média dos vértices que o morph de abertura (`mouth_open` / `Mouth_Open01`) desloca, levada para o espaço do osso. Sem morph utilizável o valor fixo antigo continua valendo, então malha nova degrada e não quebra. O queixo do rastreio e as manchas de climax usam a mesma medição e a frente +Z.
+
+A peça recuou e cresce menos: o repouso foi de −0,34 m para −0,52 m à frente da câmera e a ereção máxima caiu de 1,34 para 1,18. A estação oral abriu de 32° para 41° (zoom 1,20), o tip fica 3 cm à frente dos lábios e a lente desce o quadro em 0,15 unidade (`station_shift`). O rosto inteiro entra e o pênis fica no terço de baixo, na boca, em vez de colado na tela.
+
+A boca abre pela chegada do tip, não só pela profundidade: `_oral_near` soma até 0,26 à abertura e a base subiu de 0,16 para 0,26. Parada na posição a abertura fica perto de 0,45; autonomia, língua, aperto de olho, saliva e balanço seguem iguais.
+
+O detach deixou de cair para o chão com posição ativa: a peça fica onde está, à frente da boca, dentro do quadro, e `P` / Soltar alterna soltar e reatar. A estação usa `cam_tip()` nos dois estados, então o quadro não pula ao soltar.
+
+A ejaculação só rende com contato real: `_real_contact` exige o tip no miolo da zona (80% do raio e até 9 cm à frente da âncora) para a barra subir. Na borda larga a boca ainda reage, mas a barra decai e não dispara no ar. O contato com a peça solta também fechou de 1,6 para 1,25 raio.
+
+Testes atualizados: `adult_position_test` cobra a câmera afastada, a boca abrindo de forma visível, a ereção abaixo de 1,20, o detach sem queda e o reatar dentro da posição. `adult_oral_climax_test` aceita a boca relaxada abaixo de 0,62, porque o contato da posição mantém a boca aberta. Verificação desta sessão, Godot 4.7.2 headless: `adult_position_test` com 0 falhas (câmera a 0,79 m da boca, tip a 0,03 m dela, lateral 0,0009, boca em 0,44, detach e reatar), `adult_oral_climax_test`, `adult_present_test`, `adult_underdesk_test`, `adult_gameplay_test` (agora inteiro, sem a falha de enquadramento), `contact_persist_test`, `direct_touch_test`, `full_body_contact_test`, `immersive_contracts_test`, `player_height_test`, `player_move_test` e `player_interface_test` com 0 falhas. A BUBUROSTO foi medida à parte: boca em (0; 0,050; 0,111) na cabeça, contato oral, boca em 0,43.
+
+Limitações novas: a âncora medida depende do morph de abertura existir na malha; só a boca foi convertida para medição (vagina, seios e nádegas seguem nos valores fixos) e a estação traseira continua com a orientação anterior. O desvio de lente é um valor fixo em metros e precisa de ajuste se a distância do quadro mudar muito.
+
+## Entrega
+
+Dois pacotes saem dos workflows desta branch, com a mesma revisão: `.github/workflows/rose-adult-positions.yml` gera `ROSE_1_4_5_Sexual_Positions.zip` e `.github/workflows/rose-adult-underdesk.yml` gera `ROSE_1_4_5_Under_Desk_Autonomy.zip`. Ambos rejeitam o ZIP se a importação limpa ou a sonda de fumaça falharem, e publicam o arquivo sem pasta de embrulho no artefato da execução. O SHA-256 de cada arquivo está no log do passo de geração.
+
+## Autonomia
+
+Na posição Oral / Frontal, com o tip dentro do alcance da boca e o jogador sem estocar, a personagem toma iniciativa. A proximidade é medida pela zona oral (raio favorecido × 2,2, com queda fora da faixa de profundidade). Ela acumula até 2,1 s de vontade, avança a cabeça em ondas curtas em direção ao tip e, depois de 0,85 s, lambe de vez em quando: a cada 2,7 s a língua sobe por 0,55 s junto de um avanço de 12 mm. Passados 2,1 s de proximidade, as duas mãos procuram a haste e sobem pelo eixo, com os dedos fechando. São só `apply_grip` e pontos das mãos visuais; nenhum osso é escrito.
+
+O gesto forte corta a iniciativa: acima de 0,18 m/s de velocidade do tip, ou com a peça agarrada ou em toque, a vontade cai a zero em poucos décimos e o tempo de iniciativa é esquecido. O limiar fica abaixo do vaivém normal para o jogador não precisar parar por completo.
+
+## Rosto
+
+A profundidade acima de 55% da zona intensifica boca e língua. Acima de 60% o olho esquerdo fecha progressivamente até 95% e a piscada periódica continua no direito. O canal `brow_tension` tenta `Brow_Squeeze_L/R`, `Brow_Down_L/R` e `brow_down`; onde não existe, a sobrancelha existente (`brow_up`) sobe mais forte no fundo, o que dá a leitura de aperto na Rose. O olhar para cima ganhou peso quadrático na profundidade, de 0,40 a 0,98.
+
+## Seios e saliva
+
+Os seios ganharam balanço: escala visual em X/Z com achatamento inverso em Y, oscilando pelo vaivém e pela lambida e pesada pela satisfação. A escala é composta com o repouso, o volume do toque e a respiração, então nada se atropela. Só o `chest` muda de escala.
+
+Saliva: 22 partículas em cápsulas curtas, sem colisão, emitidas entre a boca e o tip enquanto houver contato oral e velocidade. O emissor fica no meio do contato e se alinha ao eixo da haste; a intensidade sobe com a profundidade. Parada, a emissão cessa.
+
+## Integração
+
+Tudo depende de `zone_mode=="oral"` e contato oral. Sair da posição zera autonomia, saliva, aperto de olho e balanço. Câmera por posição, detach, satisfação, ejaculação, manchas e traseira continuam iguais. O pacote ganhou a edição `--underdesk` (`ROSE_1_4_5_Under_Desk_Autonomy.zip`) e a edição `--positions` passou a 1.4.5 (`ROSE_1_4_5_Sexual_Positions.zip`), porque o enquadramento oral mudou nesta edição.
+
+Verificação nesta sessão, Godot 4.7.2 headless em Windows. `adult_underdesk_test` (novo) 0 falhas: proximidade, tempo de iniciativa, avanço espontâneo, encaixe oral mantido, satisfação passiva, lambida com língua e cabeça, duas mãos na haste, corte pelo gesto, olho esquerdo e sobrancelha por profundidade, balanço dos seios nos dois sentidos, saliva no caminho da boca e cessada parada, corpo íntegro, traseira sem saliva nem autonomia, detach e retorno à livre. `adult_oral_climax_test` 0 falhas após reequilibrar a abertura da boca para não saturar a onda de sucção. `adult_present_test`, `adult_position_test`, `contact_persist_test`, `direct_touch_test`, `full_body_contact_test` e `immersive_contracts_test` 0 falhas. `adult_gameplay_test` mantém a falha conhecida de enquadramento na janela headless de 400×400 e `player_interface_test` a falha conhecida do toque de navegação em 64×64.
+
+Limitações: sem validação no Android nem captura renderizada. A Rose não tem língua, olhar, rubor nem sobrancelha de aperto, então nela a lambida aparece só pela abertura e pelo avanço, e o aperto só pelo `brow_up`. A saliva são cápsulas sem textura e sem colisão. O balanço é escala do osso `chest`, não deformação de tecido.
+
+---
+
 # ROSE 1.4.4 · Sexual Positions & Per-Position Camera
 
 Branch `rose/adult-gameplay`. Base `1.4.3`. A 1.4.3 permanece intacta.

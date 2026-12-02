@@ -21,7 +21,8 @@ ADAPTIVE_PACKAGE_NAME = "ROSE_1_3_7_Adaptive_Physical_Response.zip"
 HEIGHT_PACKAGE_NAME = "ROSE_Player_Height_Crouch.zip"
 PRESENT_PACKAGE_NAME = "ROSE_1_4_2_Presented_Prop.zip"
 ORAL_PACKAGE_NAME = "ROSE_1_4_3_Oral_Climax.zip"
-POSITIONS_PACKAGE_NAME = "ROSE_1_4_4_Sexual_Positions.zip"
+POSITIONS_PACKAGE_NAME = "ROSE_1_4_5_Sexual_Positions.zip"
+UNDERDESK_PACKAGE_NAME = "ROSE_1_4_5_Under_Desk_Autonomy.zip"
 CONTACT_PACKAGE_NAME = "ROSE_1_3_5_1_5_Physical_Contact_Cloth_Architecture.zip"
 MOBILE_PACKAGE_NAME = "ROSE_1_3_5_1_4_Mobile_Physics_Stabilization.zip"
 EXCLUDED_DIRECTORIES = {"authoring", "tests", "tools", "tutorial", ".godot"}
@@ -196,7 +197,7 @@ Não houve validação desta edição no Android.
 """
 
 
-POSITIONS_NOTICE = """# ROSE 1.4.4 · Sexual Positions & Per-Position Camera
+POSITIONS_NOTICE = """# ROSE 1.4.5 · Sexual Positions & Per-Position Camera
 
 Importe o ZIP no Godot 4.7.2 ou extraia e abra o project.godot na raiz.
 Em Ações, o botão Posição abre Oral / Frontal e Traseira / Nádegas. Cada
@@ -204,6 +205,23 @@ posição leva a câmera ao enquadramento dela e a personagem reage na zona
 principal: boca e respiração no oral; nádegas abertas, olhar por cima do
 ombro e quadril na traseira. A mira continua ajustável em poucos graus;
 Voltar ou P soltam a peça.
+
+No oral a boca é medida na própria malha e o tip fica à frente dos lábios,
+com o rosto inteiro no quadro. A peça solta com posição ativa fica na frente
+da boca, e P alterna soltar e reatar.
+
+Não houve validação desta edição no Android.
+"""
+
+
+UNDERDESK_NOTICE = """# ROSE 1.4.5 · Under-Desk Autonomy
+
+Importe o ZIP no Godot 4.7.2 ou extraia e abra o project.godot na raiz.
+Na posição Oral / Frontal, com o jogador parado e o tip perto da boca, ela
+procura a peça sozinha, lambe de vez em quando e as mãos passam a segurar a
+haste. O olho esquerdo fecha, a sobrancelha aperta e a língua e o olhar
+crescem no fundo. Os seios balançam e fios de saliva acompanham o vaivém.
+Qualquer gesto forte corta a iniciativa. Tudo só na posição oral.
 
 Não houve validação desta edição no Android.
 """
@@ -230,6 +248,7 @@ def main():
     edition.add_argument("--present", action="store_true")
     edition.add_argument("--oral", action="store_true")
     edition.add_argument("--positions", action="store_true")
+    edition.add_argument("--underdesk", action="store_true")
     args = parser.parse_args()
     repo = Path(__file__).resolve().parents[1]
 
@@ -294,6 +313,8 @@ def main():
             filename, notice = ORAL_PACKAGE_NAME, ORAL_NOTICE
         elif args.positions:
             filename, notice = POSITIONS_PACKAGE_NAME, POSITIONS_NOTICE
+        elif args.underdesk:
+            filename, notice = UNDERDESK_PACKAGE_NAME, UNDERDESK_NOTICE
         output = (args.output or Path(filename)).resolve()
         output.parent.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_STORED) as bundle:

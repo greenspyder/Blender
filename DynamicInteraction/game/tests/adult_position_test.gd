@@ -43,13 +43,15 @@ func run()->void:
 	var tip:Vector3=adult.tip.global_position
 	var zone:Dictionary=adult._zone("oral")
 	print("depurar oral · estado ",adult.state," · sensor ",adult.sensor.get_overlapping_bodies().size()," · lateral ",zone.lateral," · prof ",zone.depth," · tip ",tip," · boca ",mouth," · olho ",g.camera.global_position)
-	check(g.camera.global_position.distance_to(tip)<.70,"a câmera enquadra o tip")
+	check(g.camera.global_position.distance_to(tip)<1.02,"a câmera enquadra o tip sem colar nele")
+	check(g.camera.global_position.distance_to(mouth)>.42,"a câmera fica afastada da boca")
 	check(tip.distance_to(mouth)<.12,"o tip cai na boca")
 	check(zone.lateral<adult._zone_radius("oral"),"o tip entra no raio favorecido da boca")
 	check(zone.depth>-.12 and zone.depth<adult.ZONE_DEPTH+.02,"o tip fica na profundidade útil")
 	check(adult.contact=="oral","há contato oral na posição")
 	check(adult.lean>.02,"a cabeça se inclina para o eixo")
-	check(morph_value(g,["mouth_open","Mouth_Open01"])>.08,"a boca abre no oral")
+	check(morph_value(g,["mouth_open","Mouth_Open01"])>.24,"a boca abre de forma visível no oral")
+	check(g.adult.form.scale.z<1.20,"a ereção não incha a peça na tela")
 	var before:float=adult.satisfaction
 	var held:=0
 	var widest:=0.
@@ -61,6 +63,18 @@ func run()->void:
 	check(widest<adult._zone_radius("oral"),"o encaixe não escapa do raio")
 	check(adult.satisfaction>before,"a satisfação sobe no contato da posição")
 	check(g.core.ids.has("chest") and g.sk.get_bone_pose_scale(int(g.core.ids["chest"])).x>1.001,"o peito respira no oral")
+
+	# Soltar a peça com a posição oral ativa ------------------------------
+	var parked:Vector3=adult.pivot.global_position
+	adult.toggle_attach()
+	check(adult.state==adult.State.DETACHED,"soltar funciona na posição oral")
+	check(adult.pivot.global_position.distance_to(parked)<.02,"soltar deixa a peça à frente da boca")
+	await occupy(8)
+	check(g.camera.global_position.distance_to(adult.pivot.global_position)>.40,"a peça solta sai de cima da câmera")
+	adult.toggle_attach()
+	await occupy(14)
+	check(adult.state==adult.State.ATTACHED,"soltar de novo reata a peça na posição")
+	check(adult.contact=="oral","o encaixe oral volta depois de reatar")
 	g.framing.aim_view(Vector2(2000.,0.))
 	check(is_equal_approx(g.framing.station_yaw,-g.framing.STATION_YAW),"o ajuste de mira é limitado")
 	g.framing.aim_view(Vector2(-2000.,0.))
@@ -100,8 +114,15 @@ func run()->void:
 	check(is_finite(g.core.rms) and g.core.bodies.size()==16,"o corpo continua íntegro")
 
 	# Desprender continua funcionando -----------------------------------
+	var held_point:Vector3=adult.pivot.global_position
 	adult.detach()
 	check(adult.state==adult.State.DETACHED,"a posição não quebra o detach")
+	check(adult.pivot.global_position.distance_to(held_point)<.02,"soltar não joga a peça para o chão na posição")
+	await occupy(6)
+	check(adult.tip.global_position.distance_to(adult.anchor("vaginal"))<.20,"a peça solta continua dentro do quadro")
+	adult.reattach()
+	await occupy(6)
+	check(adult.state==adult.State.ATTACHED and adult.pivot.get_parent()==g.camera,"a posição permite reatar a peça")
 	g.select_position("free")
 	await occupy(4)
 	check(adult.state==adult.State.ATTACHED,"voltar à posição livre reanexa a peça")

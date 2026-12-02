@@ -1,0 +1,160 @@
+extends SceneTree
+## Under-desk da posição oral: iniciativa própria, reação facial à
+## profundidade, balanço dos seios e saliva. Direcionado, headless.
+## Não valida Android nem imagem final.
+
+const Game=preload("res://gameplay/main.tscn")
+var failures:=PackedStringArray()
+func _initialize()->void:call_deferred("run")
+func check(ok:bool,title:String)->void:
+	if not ok:failures.append(title)
+func occupy(ticks:int)->void:
+	for i in ticks:await physics_frame
+func morph_value(g,channels:Array)->float:
+	var best:=0.
+	for mesh in g.get_node("Model").find_children("*","MeshInstance3D",true,false):
+		if mesh.mesh==null:continue
+		for channel in channels:
+			var index:int=mesh.find_blend_shape_by_name(channel)
+			if index>=0:best=maxf(best,mesh.get_blend_shape_value(index))
+	return best
+func eye_left(g)->float:return morph_value(g,["blink_l","Eye_WinkA_L"])
+func eye_right(g)->float:return morph_value(g,["blink_r","Eye_WinkA_R"])
+func brow(g)->float:return morph_value(g,["brow_up","Brow_Up_L"])
+func run()->void:
+	var g=Game.instantiate()
+	var test_path:="user://adult-underdesk-%d"%OS.get_process_id()
+	g.pose_library=preload("res://rig/active/pose_library.gd").new(test_path+"-poses.cfg")
+	g.customizations.path=test_path+"-muscles.cfg"
+	root.add_child(g)
+	await occupy(220)
+	check(g.ready_to_pose,"jogo inicia")
+	var adult:Node=g.adult
+	g.select_position("oral")
+	await occupy(240)
+	check(g.positions.id=="oral","a posição oral está ativa")
+	check(adult.zone_mode=="oral","o adulto conhece a zona oral")
+	check(adult.contact=="oral","há contato oral antes da autonomia")
+
+	# 1 · Autonomia parada ------------------------------------------------
+	var peak_nudge:=0.
+	var peak_near:=0.
+	var peak_idle:=0.
+	var held:=0
+	var before_sat:float=adult.satisfaction
+	for i in 240:
+		await physics_frame
+		if adult.contact=="oral":held+=1
+		peak_nudge=maxf(peak_nudge,adult.auto_nudge)
+		peak_near=maxf(peak_near,adult.auto_near)
+		peak_idle=maxf(peak_idle,adult.auto_idle)
+	check(peak_near>.30,"ela se sente perto do tip")
+	check(peak_idle>.40,"a proximidade acumula tempo de iniciativa")
+	check(peak_nudge>.03,"a cabeça procura o tip sozinha")
+	check(held>=190,"a iniciativa não perde o encaixe oral")
+	check(adult.satisfaction>before_sat,"o contato passivo continua rendendo")
+
+	# Lamber: a lambida usa a língua e um avanço curto de cabeça.
+	adult.auto_idle=3.
+	var peak_lick:=0.
+	var peak_tongue:=0.
+	var peak_nudge_lick:=0.
+	for i in 220:
+		adult._autonomy(1./60.)
+		adult._reactions(1./60.)
+		peak_lick=maxf(peak_lick,adult.auto_lick)
+		peak_tongue=maxf(peak_tongue,adult._face_value("tongue",0.))
+		peak_nudge_lick=maxf(peak_nudge_lick,adult.auto_nudge)
+	check(peak_lick>.40,"ela lambe o tip de vez em quando")
+	check(peak_nudge_lick>.02,"a lambida vem com avanço de cabeça")
+	if adult.face.has("tongue"):check(peak_tongue>.30,"a língua acompanha a lambida")
+
+	# As mãos procuram a haste sem o jogador tocar.
+	adult.auto_hold=0.
+	var rest_hands:Array=adult.hand_points()
+	adult.auto_hold=1.
+	var grip_hands:Array=adult.hand_points()
+	check(grip_hands.size()==2,"as duas mãos vão à haste")
+	if rest_hands.size()==2 and grip_hands.size()==2:
+		var rest_reach:float=rest_hands[0].point.distance_to(adult.pivot.global_position)
+		var grip_reach:float=grip_hands[0].point.distance_to(adult.pivot.global_position)
+		check(grip_reach>rest_reach+.04,"a mão avança no eixo quando segura")
+
+	# O gesto forte interrompe a iniciativa.
+	adult.auto_nudge=1.
+	adult.auto_hold=1.
+	adult.auto_idle=2.
+	adult.speed=.9
+	for i in 70:adult._autonomy(1./60.)
+	check(adult.auto_nudge<.12,"o gesto corta o avanço espontâneo")
+	check(adult.auto_hold<.35,"o gesto solta as mãos")
+	adult.speed=0.
+
+	# 2 · Reação facial à profundidade -----------------------------------
+	adult.contact="oral"
+	adult.climax=0.
+	adult.blink_clock=0.
+	adult.depth=adult.ZONE_DEPTH*.15
+	adult.auto_lick=0.
+	for i in 90:adult._reactions(1./60.)
+	var shallow_eye:=eye_left(g)
+	var shallow_brow:=brow(g)
+	adult.blink_clock=0.
+	adult.depth=adult.ZONE_DEPTH*.95
+	for i in 90:adult._reactions(1./60.)
+	var deep_eye:=eye_left(g)
+	var deep_brow:=brow(g)
+	check(deep_eye>shallow_eye+.15,"o olho esquerdo fecha com a profundidade")
+	check(deep_eye>eye_right(g)+.05,"o olho esquerdo fecha mais que o direito")
+	check(deep_brow>shallow_brow+.03,"a sobrancelha aperta no fundo")
+	check(adult.eye_shut>.60,"o canal de aperto acompanha o fundo")
+
+	# 3 · Balanço dos seios -----------------------------------------------
+	var chest_id:int=int(g.core.ids.get("chest",-1))
+	check(chest_id>=0,"o peito existe")
+	adult.depth=adult.ZONE_DEPTH*.6
+	adult.speed=.55
+	var swing_low:=10.
+	var swing_high:=-10.
+	for i in 160:
+		adult._chest_jiggle(1./60.)
+		swing_low=minf(swing_low,adult.chest_jiggle_value)
+		swing_high=maxf(swing_high,adult.chest_jiggle_value)
+	check(adult.chest_jiggle>.20,"o balanço liga com o vaivém")
+	check(swing_high-swing_low>.008,"o balanço oscila nos dois sentidos")
+	if chest_id>=0:
+		var scale_x:float=g.sk.get_bone_pose_scale(chest_id).x
+		check(is_finite(scale_x) and scale_x>0.,"a escala do peito continua finita")
+
+	# 4 · Saliva ----------------------------------------------------------
+	adult.contact="oral"
+	adult.depth=adult.ZONE_DEPTH*.7
+	adult.speed=.45
+	for i in 4:adult._saliva_step(1./60.)
+	check(adult.saliva.emitting,"a saliva aparece com o movimento oral")
+	check(adult.saliva.amount_ratio>.50,"a saliva sobe com a profundidade")
+	var mid:Vector3=adult.saliva.global_position
+	check(mid.distance_to(adult.anchor("oral"))<.25,"a saliva fica no caminho da boca")
+	adult.speed=0.
+	adult._saliva_step(1./60.)
+	check(not adult.saliva.emitting,"parada, a saliva cessa")
+
+	# 5 · Integração e segurança -----------------------------------------
+	check(is_finite(g.core.rms) and g.core.bodies.size()==16,"o corpo segue íntegro")
+	g.select_position("rear")
+	await occupy(200)
+	check(g.positions.id=="rear","a traseira continua entrando")
+	adult._saliva_step(1./60.)
+	check(not adult.saliva.emitting,"a saliva é só da posição oral")
+	check(adult.auto_near<.40,"a autonomia não morde a traseira")
+	adult.detach()
+	check(adult.state==adult.State.DETACHED,"o detach continua funcionando")
+	g.select_position("free")
+	await occupy(4)
+	check(adult.state==adult.State.ATTACHED,"voltar à livre reata a peça")
+	check(is_finite(g.core.rms) and g.core.bodies.size()==16,"o corpo termina íntegro")
+	g.free()
+	for suffix in ["-poses.cfg","-muscles.cfg"]:DirAccess.remove_absolute(test_path+suffix)
+	print("Under-desk · falhas ",failures.size()," ",failures)
+	for item in failures:print(" - ",item)
+	quit(0 if failures.is_empty() else 1)

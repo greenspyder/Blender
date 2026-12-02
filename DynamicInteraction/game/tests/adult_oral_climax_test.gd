@@ -1,0 +1,108 @@
+extends SceneTree
+## Oral dinâmico, respiração e climax da 1.4.3. Direcionado, headless.
+## Não valida Android nem imagem final.
+
+const Game=preload("res://gameplay/main.tscn")
+var failures:=PackedStringArray()
+func _initialize()->void:call_deferred("run")
+func check(ok:bool,title:String)->void:
+	if not ok:failures.append(title)
+func occupy(ticks:int)->void:
+	for i in ticks:await physics_frame
+func morph_value(g,channel:String)->float:
+	for mesh in g.get_node("Model").find_children("*","MeshInstance3D",true,false):
+		if mesh.mesh==null:continue
+		var index:int=mesh.find_blend_shape_by_name(channel)
+		if index>=0:return mesh.get_blend_shape_value(index)
+	return 0.
+func mouth(g)->float:
+	return maxf(morph_value(g,"mouth_open"),morph_value(g,"Mouth_Open01"))
+func run()->void:
+	var g=Game.instantiate()
+	var test_path:="user://adult-oral-%d"%OS.get_process_id()
+	g.pose_library=preload("res://rig/active/pose_library.gd").new(test_path+"-poses.cfg")
+	g.customizations.path=test_path+"-muscles.cfg"
+	root.add_child(g)
+	await occupy(220)
+	check(g.ready_to_pose,"jogo inicia")
+	var adult:Node=g.adult
+	var chest_id:int=int(g.core.ids.get("chest",-1))
+	var rest_chest:float=adult._pose_scale("chest").x if chest_id>=0 else 1.
+	adult.present("oral")
+	await occupy(50)
+	check(adult.contact=="oral","o encaixe oral acontece")
+	check(adult.oral_follow>0.,"a cabeça acompanha o eixo no oral")
+	# A boca cresce com a profundidade real do contato.
+	adult.speed=.2
+	adult.depth=.01
+	for i in 80:adult._reactions(1./60.)
+	var shallow:=mouth(g)
+	adult.depth=adult.ZONE_DEPTH
+	for i in 80:adult._reactions(1./60.)
+	var deep:=mouth(g)
+	check(deep>shallow+.12,"a boca abre com a profundidade")
+	# Com movimento, a abertura pulsa no ritmo da sucção.
+	adult.speed=.9
+	var low:=1.
+	var high:=0.
+	for i in 150:
+		adult._reactions(1./60.)
+		var value:=mouth(g)
+		low=minf(low,value)
+		high=maxf(high,value)
+	check(high-low>.02,"a boca varia no ritmo da sucção")
+	check(high<=1.001,"a boca não estoura")
+	adult.speed=0.
+	# Respiração: o peito incha, oscila e a boca entreabre com a barra alta.
+	adult.satisfaction=80.
+	var small:=10.
+	var large:=0.
+	for i in 100:
+		adult.step(1./60.)
+		await physics_frame
+		var swell:float=g.sk.get_bone_pose_scale(chest_id).x
+		small=minf(small,swell)
+		large=maxf(large,swell)
+	check(adult.breath>0. and adult.breath_value>=0.,"a respiração está ativa")
+	check(large>rest_chest*1.008,"o peito expande")
+	check(large-small>rest_chest*.008,"a respiração oscila")
+	check(is_finite(g.core.rms) and g.core.bodies.size()==16,"o corpo continua íntegro")
+	# Climax.
+	adult.ejaculation=0.
+	adult.climax=0.
+	adult.satisfaction=0.
+	adult.contact="oral"
+	adult._ejaculate()
+	check(adult.climax>0. and adult.shudder>0.,"o climax arma expressão e tremor")
+	check(adult.spray.emitting,"o jato de partículas liga")
+	var marks:=0
+	for drop in adult.cum_drops:
+		if drop.node.visible:marks+=1
+	check(marks>6,"há manchas de climax no corpo")
+	var low_marks:=0
+	for i in 70:adult._reactions(1./60.)
+	check(mouth(g)>.7,"a boca escancara no climax")
+	var before_pelvis:Vector3=g.core.bodies.pelvis.global_position
+	for i in 40:
+		adult.step(1./60.)
+		await physics_frame
+	check(g.core.bodies.pelvis.global_position.distance_to(before_pelvis)<.6,"o tremor não arremessa o corpo")
+	check(is_finite(g.core.rms),"o corpo segue finito no climax")
+	for i in 250:
+		adult.step(1./60.)
+		await physics_frame
+	check(adult.climax<=0. and adult.ejaculation<=0.,"o climax termina")
+	var left:=0
+	for drop in adult.cum_drops:
+		if drop.node.visible:left+=1
+	check(left==0,"as manchas somem")
+	check(mouth(g)<.62,"a boca relaxa depois")
+	adult.set_enabled(false)
+	await occupy(2)
+	check(absf(g.sk.get_bone_pose_scale(chest_id).x-rest_chest)<.01,"desligar devolve a escala do peito")
+	check(is_finite(g.core.rms) and g.core.bodies.size()==16,"o corpo termina íntegro")
+	g.free()
+	for suffix in ["-poses.cfg","-muscles.cfg"]:DirAccess.remove_absolute(test_path+suffix)
+	print("Oral e climax · falhas ",failures.size()," ",failures)
+	for item in failures:print(" - ",item)
+	quit(0 if failures.is_empty() else 1)

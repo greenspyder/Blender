@@ -11,7 +11,7 @@ extends RefCounted
 
 const POSITIONS:={
 	"free":{"name":"Livre","primary":"","base":-1,"zoom":2.62,"reach":.52,"height":.10,"floor":.06,"push":.045},
-	"oral":{"name":"Oral / Frontal","primary":"oral","base":6,"zoom":1.55,"reach":.58,"height":.0,"floor":.05,"push":.055},
+	"oral":{"name":"Oral / Frontal","primary":"oral","base":6,"zoom":1.20,"reach":.58,"height":.0,"floor":.05,"push":.03,"shift":.15},
 	"rear":{"name":"Traseira / Nádegas","primary":"vaginal","base":3,"zoom":1.50,"reach":.60,"height":.16,"floor":.10,"push":.045},
 }
 const ORDER:=["free","oral","rear"]
@@ -58,6 +58,7 @@ func leave()->void:
 	game.framing.station=false
 	game.framing.station_yaw=0.
 	game.framing.station_pitch=0.
+	game.framing.station_shift=0.
 	id="free"
 	blend=0.
 
@@ -81,17 +82,19 @@ func want()->void:
 		if horizontal.length_squared()<.0001:horizontal=Vector3.BACK
 		back=(horizontal.normalized()+up*.12).normalized()
 	else:back=frame.basis.z.normalized()
-	var hint:Vector3=point+back*float(spec.reach)+up*float(spec.height)
-	var to_point:=point-hint
+	var look_target:Vector3=point
+	var hint:Vector3=look_target+back*float(spec.reach)+up*float(spec.height)
+	var to_point:=look_target-hint
 	var direction:=back if to_point.length_squared()<.000001 else to_point.normalized()
 	var basis:=Basis.looking_at(direction,up)
-	# O tip em espaço de câmera já inclui a ereção corrente da peça.
-	var cam_tip:=Vector3(0.,-.16,-.60)
-	if adult.pivot!=null and adult.tip!=null and adult.state==adult.State.ATTACHED:
-		cam_tip=adult.pivot.transform*adult.tip.position
+	# O tip em espaço de câmera já inclui a ereção corrente da peça. Fora do
+	# estado preso ele vem do comprimento, então o quadro não pula no detach.
+	var cam_tip:Vector3=adult.cam_tip()
+	# O tip cai exatamente no ponto; o desvio vertical da lente desce o quadro
+	# para o rosto inteiro entrar, sem mexer na mira.
 	want_eye=_floor(point-basis*cam_tip-direction*float(spec.push),float(spec.floor))
-	# Olhar no próprio ponto: o tip fica exatamente nele, sem desvio de ângulo.
-	want_look=point
+	want_look=look_target
+	game.framing.station_shift=float(spec.get("shift",0.))
 
 func _floor(point:Vector3,clearance:float)->Vector3:
 	if game==null or game.camera==null:return point
