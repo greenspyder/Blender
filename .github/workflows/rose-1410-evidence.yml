@@ -2,7 +2,7 @@ name: ROSE 1.4.10 cloth evidence
 on:
   push:
     branches: [rose/final-cloth-contact-integration-1.4.10]
-    paths: [.github/workflows/rose-1410-evidence.yml, DynamicInteraction/game/cloth/**]
+    paths: [.github/workflows/rose-1410-evidence.yml, DynamicInteraction/game/cloth/**, DynamicInteraction/game/tests/cloth_skin_sweep_test.gd]
 concurrency:
   group: rose-1410-cloth-evidence
   cancel-in-progress: true

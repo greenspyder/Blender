@@ -142,10 +142,31 @@ func measure(item,tick:int)->void:
         var counts: Vector2i = phases.get(phase, Vector2i.ZERO)
         phases[phase] = counts + Vector2i(int(deep > before), 1)
     audit.append([tick,deep-before,max_depth])
+var observer: SubViewport
+var diagnostic_camera: Camera3D
+
 func save_capture(directory: String, model: String, scenario: String, tick: int) -> void:
+    if observer == null:
+        observer = SubViewport.new()
+        observer.size = Vector2i(540, 720)
+        observer.world_3d = root.world_3d
+        root.add_child(observer)
+        diagnostic_camera = Camera3D.new()
+        observer.add_child(diagnostic_camera)
+        diagnostic_camera.fov = 46.
+    var pelvis: Vector3 = game.core.bodies.pelvis.global_position
+    var chest: Vector3 = game.core.bodies.chest.global_position
+    var focus := pelvis.lerp(chest, .35)
+    var forward: Vector3 = game.sk.global_basis.z
+    forward.y = 0.
+    forward = forward.normalized()
+    var side := Vector3.UP.cross(forward)
+    diagnostic_camera.global_position = focus + forward * 1.55 + side * 1.15 + Vector3.UP * .55
+    diagnostic_camera.look_at(focus)
+    observer.render_target_update_mode = SubViewport.UPDATE_ONCE
     await RenderingServer.frame_post_draw
     var name_ := "%s-%s-%03d.png" % [model, scenario, tick]
-    if root.get_texture().get_image().save_png(directory.path_join(name_)) != OK:
+    if observer.get_texture().get_image().save_png(directory.path_join(name_)) != OK:
         failures.append("Falha na captura " + name_)
 
 func run()->void:
