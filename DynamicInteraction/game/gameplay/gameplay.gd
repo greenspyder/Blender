@@ -787,7 +787,7 @@ func start_gesture(id:int,pixel:Vector2,force_camera:=false)->void:
     if gesture_id!=-2 or camera_gestures.has(id) or (drag_id>=-1 and id==drag_id):return
     if drag_id>=-1 and (force_camera or id<0 or drag_id<0 or second_live()):return
     if camera_gestures.is_empty() and not force_camera:
-        if adult!=null and adult.begin_touch(id,pixel):
+        if adult!=null and adult.begin_penis_touch(id,pixel):
             contact_pixels[id]=pixel
             get_viewport().set_input_as_handled()
             return
@@ -904,7 +904,7 @@ func _input(event:InputEvent)->void:
         return
     if adult!=null and adult.has_touch(id):
         if ended:adult.end_touch(id,commit)
-        else:adult.drag_touch(id,pixel)
+        else:adult.drag_penis(id,pixel)
         note_travel(id,pixel)
         contact_pixels[id]=pixel
         get_viewport().set_input_as_handled()

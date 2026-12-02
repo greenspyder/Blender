@@ -20,6 +20,8 @@ func run()->void:
     for i in 180:await physics_frame
     var ui=g.interface
     await tap(ui.tabs["Ações"])
+    var button_rect:Rect2=g.adult.present_button.get_global_rect()
+    print("depurar toque · alvo ",ui.tabs["Ações"].get_global_rect()," · botão ",button_rect," · tela ",g.get_window().size)
     check(ui.current=="Ações" and ui.panel.visible,"toque na navegação abre painel")
     for screen in [Vector2i(360,640),Vector2i(486,864),Vector2i(900,450),Vector2i(1280,800)]:
         root.size=screen

@@ -48,6 +48,7 @@ func run()->void:
 	var view:Vector2=g.camera.get_viewport().get_visible_rect().size
 	var tip_px:Vector2=g.camera.unproject_position(adult.tip.global_position)
 	var base_px:Vector2=g.camera.unproject_position(adult.pivot.global_position)
+	print("depurar visão · tip ",tip_px," · base ",base_px," · view ",view," · escala ",adult.form.scale)
 	check(tip_px.y>8. and tip_px.y<view.y-8. and base_px.y>8. and base_px.y<view.y-8.,"objeto inteiro entra na visão normal")
 	check(absf(tip_px.y-base_px.y)>view.y*.06,"não resta só uma fatia na tela")
 	var anchor:Vector3=adult.anchor("breast_l")

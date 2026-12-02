@@ -7,15 +7,24 @@ extends Node3D
 ## - Bocas/seios/nádegas: as âncoras usam os ossos de `profile.bones`. A boca é
 ##   relativa a `head`, a vagina/ânus a `pelvis`, os seios a `chest` e as nádegas
 ##   a `pelvis`. Ajuste `ANCHORS` em metros por osso se o modelo mudar.
-## - Reações faciais: `profile.facial_channels` (jaw, smile, blink) é lido aqui.
+## - Reações faciais: canais de boca, sorriso, língua, olhar e rubor com apelidos
+##   (Rose usa `mouth_open`/`smile`/`brow_up`; BUBUROSTO usa `Mouth_Open01`,
+##   `Mouth_Pero01`, `Eye_WUp` e os `Wink` para piscar).
 ## - Seios/nádegas: formatos `chest_press` e `hip_press` da personagem.
 ## - A personagem continua sob o Active Body: só forças via `core.apply_grip`.
 ## - A barra de satisfação é própria; a mão visual reusa `procedural_hands`.
+##
+## Controle da peça por estado:
+## - ATTACHED: arrastar a haste mira; a mira é suavizada e limitada.
+## - DETACHED: arrastar a haste leva a peça pelo espaço; o gesto preso define a
+##   profundidade e o ângulo e o desprendimento mantém a pose até o próximo arraste.
+## - PRESENTED: a peça fica fixa à frente da boca (`oral`) ou entregue entre os
+##   seios (`chest`). A personagem se inclina pelo `apply_grip`, nunca por osso.
 
 signal satisfaction_full
 signal ejaculated
 
-enum State { ATTACHED, DETACHED }
+enum State { ATTACHED, DETACHED, PRESENTED }
 
 @export var model_scene:PackedScene
 
@@ -30,6 +39,20 @@ const RATE_BASE:=5.
 const RATE_DEPTH:=26.
 const DECAY:=7.
 const PULL_RANGE:=.30
+const AIM_EASE:=9.
+const AIM_GAIN:=.30
+const GRAB_EASE:=14.
+const DEPTH_GRAIN:=60.
+const DEPTH_MIN:=-.06
+const DEPTH_MAX:=.26
+const DEPTH_REST:=.59
+const BASE_REACH:=.13
+const REACH_MAX:=.85
+const ERECTION_MIN:=.90
+const ERECTION_MAX:=1.34
+const ERECTION_RATE:=.55
+const PRESENT_EASE:=7.
+const LEAN_EASE:=2.2
 
 # Deslocamento local por tipo de âncora, já escalado por `core.leg`.
 const ANCHORS:={
@@ -42,6 +65,19 @@ const ANCHORS:={
 }
 const CHEST_MORPHS:=["chest_press","Breast fix","BreastsSize"]
 const HIP_MORPHS:=["hip_press","Butt fix","GlutesSize"]
+# Primeiro apelido existente na malha vence. Cada personagem tem seu conjunto.
+const FACE_GROUPS:={
+	"mouth":["mouth_open","Mouth_Open01"],
+	"smile":["smile","Mouth_Smile01"],
+	"tongue":["Mouth_Pero01","Mouth_BigTongue01","Mouth_Pero02"],
+	"eye_up":["Eye_WUp","eyes_up"],
+	"brow":["brow_up","Brow_Up_L","Brow_Up_R"],
+	"blush":["blush","Blush"],
+}
+const BLINK_GROUPS:={
+	"blink_l":["blink_l","Eye_WinkA_L"],
+	"blink_r":["blink_r","Eye_WinkA_R"],
+}
 
 var game
 var camera:Camera3D
@@ -57,11 +93,23 @@ var ejaculation:=0.
 var contact:=""
 var depth:=0.
 var aim:=Vector2.ZERO
+var aim_target:=Vector2.ZERO
 var last_tip:=Vector3.ZERO
 var speed:=0.
 var sway:=0.
+var present_kind:=""
+var present_anchor:=Vector3.ZERO
+var grip_pull:=0.
+var grip_active:=false
+var grip_local:=Vector3.ZERO
+var erection:=0.
+var lean:=0.
+var face:Dictionary={}
+var default_open:=false
+var default_eye:=false
 
 var pivot:Node3D
+var form:Node3D
 var tip:Marker3D
 var sensor:Area3D
 var spray:GPUParticles3D
@@ -79,8 +127,10 @@ var aim_grab:=false
 
 var hud:CanvasLayer
 var bar:ProgressBar
+var depth_bar:ProgressBar
 var caption:Label
 var detach_button:Button
+var present_button:Button
 var mode_button:Button
 var flash:=0.
 
@@ -105,17 +155,36 @@ func configure(owner,camera_:Camera3D,body,skin:Skeleton3D,character,settings)->
 					var key:String=shape_name
 					morph_cache[key]=morph_cache.get(key,[])
 					morph_cache[key].append({"mesh":mesh,"index":id})
+	_bind_face()
+
+func _bind_face()->void:
+	face.clear()
+	for logical in FACE_GROUPS:
+		for name in FACE_GROUPS[logical]:
+			if morph_cache.has(name):
+				face[logical]=name
+				break
+	for side in BLINK_GROUPS:
+		for name in BLINK_GROUPS[side]:
+			if morph_cache.has(name):
+				face[side]=name
+				break
+	default_open=morph_cache.has("Mouth_Default")
+	default_eye=morph_cache.has("Eye_Default")
 
 func _build_mesh()->void:
 	pivot=Node3D.new()
 	pivot.name="Penis"
 	add_child(pivot)
+	form=Node3D.new()
+	form.name="Form"
+	pivot.add_child(form)
 	var skin_material:=StandardMaterial3D.new()
 	skin_material.albedo_color=Color(.93,.72,.66)
 	skin_material.roughness=.52
 	if model_scene!=null:
 		var custom:=model_scene.instantiate()
-		pivot.add_child(custom)
+		form.add_child(custom)
 	if model_scene==null:
 		_build_procedural(skin_material)
 	tip=Marker3D.new()
@@ -124,7 +193,15 @@ func _build_mesh()->void:
 	pivot.add_child(tip)
 	spray=_make_spray()
 	tip.add_child(spray)
+	_erect()
 	_place_attached()
+
+## A ereção é só escala visual do conjunto. Ossos e colisores não mudam.
+func _erect()->void:
+	if form==null:return
+	var length:=lerpf(ERECTION_MIN,ERECTION_MAX,erection)
+	form.scale=Vector3(1.+erection*.06,1.+erection*.10,length)
+	tip.position=Vector3(0.,0.,-.255*length)
 
 func _make_spray()->GPUParticles3D:
 	var node:=GPUParticles3D.new()
@@ -180,7 +257,7 @@ func _build_hud()->void:
 	var box:=VBoxContainer.new()
 	box.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	box.position=Vector2(0.,12.)
-	box.size=Vector2(220.,44.)
+	box.size=Vector2(220.,60.)
 	box.anchor_left=.5
 	box.anchor_right=.5
 	box.offset_left=-110.
@@ -206,18 +283,30 @@ func _build_hud()->void:
 	bar.add_theme_stylebox_override("background",back)
 	bar.add_theme_stylebox_override("fill",fill)
 	box.add_child(bar)
+	depth_bar=ProgressBar.new()
+	depth_bar.min_value=0.
+	depth_bar.max_value=100.
+	depth_bar.show_percentage=false
+	depth_bar.custom_minimum_size=Vector2(220.,6.)
+	depth_bar.visible=false
+	depth_bar.add_theme_stylebox_override("background",back.duplicate())
+	var depth_fill:=fill.duplicate()
+	depth_fill.bg_color=Color(.98,.74,.44,.95)
+	depth_bar.add_theme_stylebox_override("fill",depth_fill)
+	box.add_child(depth_bar)
 	var buttons:=HBoxContainer.new()
 	buttons.position=Vector2(-8.,-96.)
 	buttons.anchor_left=1.
 	buttons.anchor_top=1.
 	buttons.anchor_right=1.
 	buttons.anchor_bottom=1.
-	buttons.offset_left=-152.
+	buttons.offset_left=-226.
 	buttons.offset_top=-172.
 	buttons.offset_right=-8.
 	buttons.offset_bottom=-90.
 	holder.add_child(buttons)
 	detach_button=_hud_button(buttons,"Soltar",func():toggle_attach())
+	present_button=_hud_button(buttons,"Apresentar",func():cycle_present())
 	mode_button=_hud_button(buttons,"Adulto",func():set_enabled(not enabled))
 
 func _hud_button(parent:Control,text_:String,action:Callable)->Button:
@@ -229,7 +318,7 @@ func _hud_button(parent:Control,text_:String,action:Callable)->Button:
 	return node
 
 func blocks_input(pixel:Vector2)->bool:
-	return enabled and hud!=null and (detach_button.get_global_rect().has_point(pixel) or mode_button.get_global_rect().has_point(pixel))
+	return enabled and hud!=null and (detach_button.get_global_rect().has_point(pixel) or mode_button.get_global_rect().has_point(pixel) or present_button.get_global_rect().has_point(pixel))
 
 func set_enabled(value:bool)->void:
 	enabled=value
@@ -240,11 +329,18 @@ func set_enabled(value:bool)->void:
 		contact=""
 		satisfaction=0.
 		bar.value=0.
+		present_kind=""
+		if camera!=null:attach_to(camera)
 		Reseta()
+	_update_present_hud()
 
 func Reseta()->void:
-	_apply_morph("mouth_open",0.)
 	ease_morphs.clear()
+	for logical in face:
+		if not logical.begins_with("blink"):_apply_morph(face[logical],0.)
+	for side in ["blink_l","blink_r"]:
+		if face.has(side):_apply_morph(face[side],0.)
+	_apply_defaults()
 
 func _build_procedural(skin_material:StandardMaterial3D)->void:
 	var shaft:=MeshInstance3D.new()
@@ -284,12 +380,21 @@ func attach_to(camera_:Camera3D,keep_global:=false)->void:
 	if pivot.get_parent()!=camera:pivot.reparent(camera,keep_global)
 	state=State.ATTACHED
 	aim=Vector2.ZERO
+	aim_target=Vector2.ZERO
+	present_kind=""
+	grip_active=false
+	grip_local=Vector3.ZERO
+	grip_pull=0.
 	_place_attached()
-	if detach_button!=null:detach_button.text="Soltar"
+	_update_present_hud()
 
 func detach()->void:
 	if state==State.DETACHED:return
 	cancel_touch()
+	present_kind=""
+	grip_active=false
+	grip_local=Vector3.ZERO
+	grip_pull=0.
 	var world:=pivot.global_transform
 	var scene:Node=game.get_tree().current_scene
 	if scene==null:scene=game.get_parent()
@@ -301,7 +406,7 @@ func detach()->void:
 	pivot.global_transform=world
 	state=State.DETACHED
 	contact=""
-	if detach_button!=null:detach_button.text="Voltar"
+	_update_present_hud()
 
 func _dropped_y(point:Vector3)->float:
 	var ground:=0.
@@ -313,6 +418,46 @@ func _dropped_y(point:Vector3)->float:
 		var hit:Dictionary=game.get_viewport().world_3d.direct_space_state.intersect_ray(query)
 		if not hit.is_empty():ground=hit.position.y
 	return ground+DROPPED_HEIGHT
+
+## Modo de apresentação: a peça fica presa e confortável à frente da boca ou
+## entregue entre os seios. A personagem vai até ela pelo `apply_grip`.
+func present(kind:="oral")->void:
+	if not enabled or camera==null:return
+	cancel_touch()
+	grip_active=false
+	grip_local=Vector3.ZERO
+	if state!=State.DETACHED:detach()
+	present_kind=kind if kind in ["oral","chest"] else "oral"
+	grip_pull=DEPTH_REST
+	present_anchor=anchor("oral")
+	if present_kind=="chest":present_anchor=(anchor("breast_l")+anchor("breast_r"))*.5
+	state=State.PRESENTED
+	pivot.global_position=_present_point(present_kind)
+	var toward:Vector3=present_anchor-pivot.global_position
+	if toward.length_squared()>.0001:pivot.global_basis=Basis.looking_at(toward.normalized(),Vector3.UP).orthonormalized()
+	contact=""
+	_update_present_hud()
+
+func cycle_present()->void:
+	match present_kind:
+		"":present("oral")
+		"oral":present("chest")
+		_:present("oral")
+
+func leave_present()->void:
+	if state!=State.PRESENTED:return
+	present_kind=""
+	grip_active=false
+	grip_local=Vector3.ZERO
+	state=State.DETACHED
+	contact=""
+	_update_present_hud()
+
+func _update_present_hud()->void:
+	if detach_button!=null:detach_button.text="Voltar" if state!=State.ATTACHED else "Soltar"
+	if present_button!=null:present_button.text="Trocar" if state==State.PRESENTED else "Apresentar"
+	if depth_bar!=null:depth_bar.visible=state==State.PRESENTED
+	if caption!=null:caption.text="Satisfação · profundidade" if state!=State.ATTACHED else "Satisfação"
 
 func reattach()->void:
 	if state==State.ATTACHED:return
@@ -332,6 +477,24 @@ func reattach()->void:
 func toggle_attach()->void:
 	if state==State.ATTACHED:detach()
 	else:reattach()
+
+func _bone_frame(role:String)->Transform3D:
+	var id:int=int(core.ids.get(role,-1))
+	if id<0:return core.bodies[role].global_transform
+	return sk.global_transform*sk.get_bone_global_pose(id)
+
+func _present_point(kind:String)->Vector3:
+	if kind=="chest":
+		var contact:Vector3=(anchor("breast_l")+anchor("breast_r"))*.5
+		var forward:Vector3=-_bone_frame("chest").basis.z.normalized()
+		return contact+Vector3.UP*.17*core.leg+forward*.10*core.leg
+	var mouth:=anchor("oral")
+	var away:Vector3=(camera.global_position-mouth).normalized()
+	return mouth+away*.30*core.leg+Vector3.UP*.09*core.leg
+
+func _follow_present(dt:float)->void:
+	if present_kind=="":return
+	pivot.global_position=pivot.global_position.lerp(_present_point(present_kind),clampf(dt*PRESENT_EASE,0.,1.))
 
 func _bone_point(role:String,local:Vector3)->Vector3:
 	var id:int=int(core.ids.get(role,-1))
@@ -374,10 +537,18 @@ func part_at(pixel:Vector2)->String:
 	return nearest
 
 func _penis_hit(pixel:Vector2)->bool:
-	if pivot==null or not pivot.visible:return false
+	if pivot==null or not pivot.visible or camera==null:return false
+	if camera.is_position_behind(tip.global_position) and camera.is_position_behind(pivot.global_position):return false
 	var tip_px:=camera.unproject_position(tip.global_position)
 	var base_px:=camera.unproject_position(pivot.global_position)
 	return pixel.distance_to(Geometry2D.get_closest_point_to_segment(pixel,tip_px,base_px))<34.
+
+## A haste ganha do corpo: o controle da peça é a prioridade desta etapa.
+func begin_penis_touch(id:int,pixel:Vector2)->bool:
+	if not enabled:return false
+	if _penis_hit(pixel):return begin_grab(id,pixel)
+	if state!=State.ATTACHED:return false
+	return begin_touch(id,pixel)
 
 func begin_touch(id:int,pixel:Vector2)->bool:
 	if not enabled or state!=State.ATTACHED:return false
@@ -389,29 +560,53 @@ func begin_touch(id:int,pixel:Vector2)->bool:
 		touch_last=pixel
 		touch_pull=0.
 		return true
-	if aim_grab==false and _penis_hit(pixel):
-		touch_id=id
-		touch_part=""
-		aim_grab=true
-		touch_start=pixel
-		touch_last=pixel
-		return true
 	return false
+
+func begin_grab(id:int,pixel:Vector2)->bool:
+	if touch_id!=-99:return false
+	touch_id=id
+	touch_part=""
+	touch_start=pixel
+	touch_last=pixel
+	touch_pull=0.
+	aim_grab=state==State.ATTACHED
+	aim_target=aim
+	if not aim_grab:
+		grip_active=true
+		grip_local=Vector3.ZERO
+	return true
 
 func has_touch(id:int)->bool:
 	return touch_id==id
 
 func drag_touch(id:int,pixel:Vector2)->void:
+	drag_penis(id,pixel)
+
+func drag_penis(id:int,pixel:Vector2)->void:
 	if id!=touch_id:return
-	var step:=pixel-touch_last
+	var delta:=pixel-touch_last
 	touch_last=pixel
 	if aim_grab:
-		aim.x=clampf(aim.x+step.x*.22,-AIM_LIMIT.x,AIM_LIMIT.x)
-		aim.y=clampf(aim.y+step.y*.22,-AIM_LIMIT.y,AIM_LIMIT.y)
-		_place_attached()
+		aim_target=Vector2(clampf(aim_target.x+delta.x*AIM_GAIN,-AIM_LIMIT.x,AIM_LIMIT.x),clampf(aim_target.y+delta.y*AIM_GAIN,-AIM_LIMIT.y,AIM_LIMIT.y))
 		return
-	touch_pull=clampf((pixel-touch_start).length()/85.,0.,1.)
-	_set_part_morph(touch_part,touch_pull)
+	if touch_part!="":
+		touch_pull=clampf((pixel-touch_start).length()/85.,0.,1.)
+		return
+	if not grip_active:return
+	var depth_axis:=_depth_axis()
+	grip_pull=clampf(grip_pull+delta.dot(depth_axis)/DEPTH_GRAIN,0.,1.)
+	var along:=delta-depth_axis*delta.dot(depth_axis)
+	var grain:=clampf(camera.global_position.distance_to(pivot.global_position),.12,.70)/BASE_REACH*.0011
+	var slide:Vector3=camera.global_basis*Vector3(along.x,-along.y,0.)
+	grip_local=(grip_local+slide*grain).limit_length(REACH_MAX)
+
+## Arrastar para longe do corpo aprofunda; para junto do corpo afasta.
+func _depth_axis()->Vector2:
+	var host:Vector2=camera.get_viewport().get_visible_rect().size*.5
+	var kind:=_grip_kind()
+	if kind!="":host=camera.unproject_position(anchor(kind))
+	var axis:=(host-touch_start).normalized()
+	return axis if axis.length_squared()>.0001 else Vector2(0.,-1.)
 
 func _set_part_morph(part:String,value:float)->void:
 	var names:=CHEST_MORPHS if part.begins_with("breast") else HIP_MORPHS
@@ -426,6 +621,8 @@ func end_touch(id:int,commit:=true)->void:
 	touch_id=-99
 	touch_part=""
 	aim_grab=false
+	grip_active=false
+	grip_local=Vector3.ZERO
 	_clear_part_morphs()
 	_restore_scale("chest")
 	_restore_scale("pelvis")
@@ -435,6 +632,8 @@ func cancel_touch()->void:
 	touch_id=-99
 	touch_part=""
 	aim_grab=false
+	grip_active=false
+	grip_local=Vector3.ZERO
 	_clear_part_morphs()
 	_restore_scale("chest")
 	_restore_scale("pelvis")
@@ -465,7 +664,7 @@ func _zone(kind:String)->Dictionary:
 	var id:int=int(core.ids.get(role,-1))
 	if id<0:return {}
 	var local:Vector3=ANCHORS[kind] if ANCHORS.has(kind) else (ANCHORS.breast_l+ANCHORS.breast_r)*.5
-	var frame:=sk.global_transform*sk.get_bone_global_pose(id)
+	var frame:=_bone_frame(role)
 	var forward:=-frame.basis.z.normalized()
 	var point:Vector3=frame*local*core.leg
 	var offset:=tip.global_position-point
@@ -502,78 +701,208 @@ func step(dt:float)->void:
 			satisfaction=0.
 			contact=""
 			spray.emitting=false
-			if state==State.DETACHED:reattach()
+			if state!=State.ATTACHED:reattach()
+	if state==State.ATTACHED:
+		aim=aim.lerp(aim_target,clampf(dt*AIM_EASE,0.,1.))
+		_place_attached()
+	elif state==State.PRESENTED or grip_active:
+		if state==State.PRESENTED and not grip_active and pivot.global_position.distance_to(_present_point(present_kind))>.25:
+			_follow_present(dt)
+		else:
+			_grip_goal(dt)
 	depth=0.
 	var found:=""
-	if state==State.ATTACHED and ejaculation<=0.:
-		var kind:=_overlap_kind()
-		if kind!="":
-			var zone:=_zone(kind)
-			if not zone.is_empty() and zone.lateral<ZONE_RADIUS and zone.depth>-.045 and zone.depth<ZONE_DEPTH+.06:
-				found=kind
-				depth=clampf(zone.depth,0.,ZONE_DEPTH)
-				if touch_id==-99:
-					var weight:=clampf(1.-absf(zone.depth)/PULL_RANGE,0.,1.)
-					var goal:Vector3=tip.global_position
-					if kind=="oral":
-						var point:Vector3=zone.point
-						var direction:Vector3=(tip.global_position-point).normalized()
-						goal=point+Vector3(0.,-.02,0.)*core.leg
-					core.apply_grip(zone.role,zone.local*core.leg,goal,dt*weight)
+	if ejaculation<=0.:
+		if state==State.ATTACHED:found=_attached_contact(dt)
+		else:found=_held_contact(dt)
 	contact=found
 	if contact!="":stimulate(contact,depth,dt)
 	elif ejaculation<=0.:satisfaction=maxf(0.,satisfaction-DECAY*dt)
 	if touch_id!=-99 and touch_part!="":_drag_part(dt)
+	var target_erection:=1. if ejaculation>0. else clampf(satisfaction/100.,0.,1.)
+	if absf(erection-target_erection)>.001:
+		erection=move_toward(erection,target_erection,ERECTION_RATE*dt)
+		_erect()
+	if contact=="" and not grip_active:lean=move_toward(lean,0.,dt)
 	if bar!=null:bar.value=satisfaction
+	if depth_bar!=null:
+		depth_bar.visible=state==State.PRESENTED or grip_active
+		depth_bar.value=clampf(depth/ZONE_DEPTH,0.,1.)*100.
 	if flash>0.:
 		flash=maxf(0.,flash-dt*2.)
 		bar.modulate=Color(1.,1.-flash*.45,1.-flash*.35,1.)
 	elif bar!=null:bar.modulate=Color.WHITE
 	_reactions(dt)
 
+func _attached_contact(dt:float)->String:
+	var kind:=_overlap_kind()
+	if kind=="":return ""
+	var zone:=_zone(kind)
+	if zone.is_empty() or zone.lateral>=ZONE_RADIUS or zone.depth<=-.045 or zone.depth>=ZONE_DEPTH+.06:return ""
+	depth=clampf(zone.depth,0.,ZONE_DEPTH)
+	if touch_id==-99:
+		var weight:=clampf(1.-absf(zone.depth)/PULL_RANGE,0.,1.)
+		var goal:Vector3=tip.global_position
+		if kind=="oral":goal=zone.point+Vector3(0.,-.02,0.)*core.leg
+		core.apply_grip(zone.role,zone.local*core.leg,goal,dt*weight)
+	return kind
+
+## Peça solta ou apresentada: o tip é medido contra a âncora mais próxima.
+func _held_contact(dt:float)->String:
+	var best:=""
+	var best_distance:=INF
+	for kind in _contact_kinds():
+		var zone:=_zone(kind)
+		if zone.is_empty():continue
+		if zone.lateral>ZONE_RADIUS*1.6 or zone.depth<=-.09 or zone.depth>=ZONE_DEPTH+.09:continue
+		if zone.lateral<best_distance:
+			best_distance=zone.lateral
+			best=kind
+			depth=clampf(zone.depth,0.,ZONE_DEPTH)
+	if best=="":return ""
+	var zone:=_zone(best)
+	_lean(best,zone,dt)
+	_grip_host(zone,dt)
+	return best
+
+func _contact_kinds()->Array:
+	match present_kind:
+		"oral":return ["oral"]
+		"chest":return ["breast_l","breast_r"]
+	return ["oral","vaginal","breast_l","breast_r"]
+
+## Fora da boca, a personagem é levada até o eixo. Dentro, o puxão cessa.
+func _grip_host(zone:Dictionary,dt:float)->void:
+	if grip_active:return
+	var outside:=clampf((zone.depth-.05)/.12,0.,1.)
+	if outside<=0.:return
+	var goal:Vector3=tip.global_position
+	if zone.kind=="oral":goal=zone.point+Vector3(0.,-.02,0.)*core.leg
+	core.apply_grip(zone.role,zone.local*core.leg,goal,dt*outside*(.35 if present_kind!="" else .7))
+
+## Inclinação da cabeça: a coroa é puxada para o eixo, sem escrever no osso.
+func _lean(kind:String,zone:Dictionary,dt:float)->void:
+	lean=move_toward(lean,1. if kind=="oral" else .45,dt*LEAN_EASE)
+	if lean<=.01:return
+	var id:int=int(core.ids.get("head",-1))
+	if id<0:return
+	var local:Vector3=Vector3(0.,.16,0.)*float(core.leg)
+	var crown:Vector3=sk.global_transform*sk.get_bone_global_pose(id)*local
+	var toward:Vector3=(tip.global_position-crown).normalized()
+	if toward.length_squared()<.0001:return
+	core.apply_grip("head",local,crown+toward*.02*core.leg*lean,dt*.30*lean)
+
+## O tip vai de encontro ao alvo com a base atrás. O ângulo nasce dessa linha.
+func _grip_goal(dt:float)->void:
+	var kind:=_grip_kind()
+	if kind=="":return
+	var zone:=_zone(kind)
+	if zone.is_empty():return
+	var point:Vector3=zone.point
+	var away:Vector3=(camera.global_position-point).normalized()
+	var goal:Vector3=point+away*lerpf(DEPTH_MAX,DEPTH_MIN,grip_pull)*core.leg+camera.global_basis*grip_local
+	var direction:Vector3=(goal-pivot.global_position).normalized()
+	if direction.length_squared()<.0001:return
+	var reach:float=maxf(tip.position.length(),.02)
+	var wanted:=goal-direction*reach
+	pivot.global_basis=Basis.looking_at(direction,Vector3.UP).orthonormalized()
+	pivot.global_position=pivot.global_position.lerp(wanted,clampf(dt*GRAB_EASE,0.,1.))
+
+func _grip_kind()->String:
+	if present_kind!="":return present_kind
+	var best:=""
+	var best_distance:=INF
+	for kind in ["oral","vaginal","breast_l","breast_r"]:
+		var distance:=tip.global_position.distance_to(anchor(kind))
+		if distance<.16 and distance<best_distance:
+			best_distance=distance
+			best=kind
+	return best
+
 func _drag_part(dt:float)->void:
-	var opens:=touch_pull
+	var opens:=clampf(pow(maxf(touch_pull,.001),.85),0.,1.)
+	_set_part_morph(touch_part,touch_pull)
 	if touch_part.begins_with("breast"):
 		var side:=-1. if touch_part.ends_with("l") else 1.
 		var point:=anchor(touch_part)
-		var goal:=point-camera.global_basis.z*.045*opens+camera.global_basis.x*.012*side*opens
+		var goal:=point-camera.global_basis.z*.060*opens+camera.global_basis.x*.020*side*opens
 		core.apply_grip("chest",ANCHORS[touch_part]*core.leg,goal,dt*.8)
-		_morph_scale("chest",Vector3(1.+opens*.05,1.,1.+opens*.09))
+		_morph_scale("chest",Vector3(1.+opens*.09,1.,1.+opens*.14))
 		_restore_scale("pelvis")
 	else:
 		var side:=-1. if touch_part.ends_with("l") else 1.
 		var thigh:="thigh_l" if side<0 else "thigh_r"
 		var point:=anchor(touch_part)
-		var goal:=point+camera.global_basis.x*side*.055*opens-camera.global_basis.z*.02*opens
+		var goal:=point+camera.global_basis.x*side*.105*opens-camera.global_basis.z*.030*opens
 		core.apply_grip(thigh,Vector3.ZERO,goal,dt*.7)
-		core.bodies.pelvis.apply_central_force(camera.global_basis.x*side*opens*12.)
-		_morph_scale("pelvis",Vector3(1.+opens*.04,1.,1.+opens*.05))
+		core.bodies.pelvis.apply_central_force(camera.global_basis.x*side*opens*18.)
+		_morph_scale("pelvis",Vector3(1.+opens*.07,1.,1.+opens*.09))
 		_restore_scale("chest")
 
+func _mood(logical:String,value:float)->void:
+	if face.has(logical):ease_morphs[face[logical]]=value
+
+## Expressões exageradas do contato. A boca acompanha a profundidade e a posse
+## do eixo; a língua e o olhar só existem nas malhas que têm o canal.
 func _reactions(dt:float)->void:
-	var target_mouth:=0.
-	var target_smile:=0.
-	if contact=="oral":target_mouth=.32+clampf(depth/ZONE_DEPTH,0.,1.)*.45
-	elif contact!="":target_mouth=.10+clampf(depth/ZONE_DEPTH,0.,1.)*.18
-	if contact!="" or touch_id!=-99:target_smile=.22
-	ease_morphs["mouth_open"]=target_mouth
-	ease_morphs["smile"]=target_smile
+	var t:=clampf(depth/ZONE_DEPTH,0.,1.)
+	var mouth:=0.
+	var smile:=0.
+	var tongue:=0.
+	var eye_up:=0.
+	var brow:=0.
+	var blush:=0.
+	if contact=="oral":
+		mouth=.42+.42*t
+		tongue=.30+.50*t
+		eye_up=.45+.35*t
+		brow=.35+.35*t
+		blush=.50+.40*t
+		smile=.10*t
+	elif contact!="":
+		mouth=.14+.24*t
+		eye_up=.20+.30*t
+		brow=.18*t
+		blush=.30+.25*t
+	if grip_active or touch_part!="":blush=maxf(blush,.32)
+	if satisfaction>60.:blush=maxf(blush,.30+(satisfaction-60.)/40.*.45)
+	if touch_pull>.5 and touch_part.begins_with("breast"):mouth=maxf(mouth,.28)
+	_mood("mouth",mouth)
+	_mood("smile",smile)
+	_mood("tongue",tongue)
+	_mood("eye_up",eye_up)
+	_mood("brow",brow)
+	_mood("blush",blush)
 	for name in ease_morphs:
 		var values:Array=morph_cache.get(name,[])
 		if values.is_empty():continue
 		var actual:float=values[0].mesh.get_blend_shape_value(int(values[0].index))
 		var next:=move_toward(actual,float(ease_morphs[name]),dt*3.5)
 		for item in values:item.mesh.set_blend_shape_value(int(item.index),next)
+	_apply_defaults()
 	blink(dt)
+
+## Malhas MMD desligam a boca e o olho base quando outra expressão entra.
+func _apply_defaults()->void:
+	var busy:=0.
+	if default_open:
+		for logical in ["mouth","smile","tongue"]:
+			busy=maxf(busy,_face_value(logical,0.))
+		_apply_morph("Mouth_Default",clampf(1.-busy,0.,1.))
+	if default_eye:_apply_morph("Eye_Default",clampf(1.-_face_value("eye_up",0.),0.,1.))
+
+func _face_value(logical:String,fallback:float)->float:
+	if not face.has(logical):return fallback
+	return float(ease_morphs.get(face[logical],fallback))
 
 var blink_clock:=0.
 func blink(dt:float)->void:
 	blink_clock=fmod(blink_clock+dt,4.3)
 	var value:=clampf(1.-absf(blink_clock-4.0)/.09,0.,1.)
-	_apply_morph("blink_l",value*.8)
-	_apply_morph("blink_r",value*.8)
+	for side in ["blink_l","blink_r"]:
+		if face.has(side):_apply_morph(face[side],value*.8)
 
-## Mãos visuais sobre o pênis e sobre a parte segurada. Reusa procedural_hands.
+## Mãos visuais: seguram a haste solta e ajudam na oral; nos seios apertam as laterais.
 func hand_points()->Array:
 	var result:Array=[]
 	if not enabled or camera==null:return result
@@ -581,11 +910,23 @@ func hand_points()->Array:
 		var held:=anchor(touch_part)
 		result.append(_hand(held,(camera.global_position-held).normalized(),.62))
 		return result
-	if contact=="":return result
 	var forward:Vector3=-pivot.global_basis.z.normalized()
 	var base:Vector3=pivot.global_position+forward*.13
+	if state!=State.ATTACHED:
+		var curl:=.72 if grip_active else .58
+		for side in [-1.,1.]:
+			var point:Vector3=base+forward*.02+camera.global_basis.x*side*.031
+			result.append(_hand(point,(camera.global_position-point).normalized(),curl))
+		return result
+	if contact=="":return result
 	if contact=="oral":
 		result.append(_hand(base,(camera.global_position-base).normalized(),.5))
+		return result
+	if contact.begins_with("breast"):
+		for side in [-1.,1.]:
+			var kind:="breast_l" if side<0 else "breast_r"
+			var point:Vector3=anchor(kind)+camera.global_basis.x*side*.030
+			result.append(_hand(point,(camera.global_position-point).normalized(),.78))
 		return result
 	for side in [-1.,1.]:
 		var point:Vector3=base+camera.global_basis.x*side*.030+forward*.035

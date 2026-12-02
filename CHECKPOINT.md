@@ -1,4 +1,26 @@
-# ROSE 1.4.1 · Player Height & Crouch
+# ROSE 1.4.2 · Presented Prop & Facial Response
+
+Branch `rose/adult-gameplay`. Base `bc709fd` (HEAD remoto conferido antes da alteração; o clone local estava um commit atrás e foi avançado sem force push). A 1.4.1 permanece intacta.
+
+Causa do controle ruim: a peça só aceitava toque presa à câmera e a mira era escrita direto no transform, sem amortecimento. Solta, ela não aceitava toque nenhum, então não havia como levá-la.
+
+Agora a peça é o primeiro alvo do gesto. Presa, arrastar a haste move a mira até um alvo limitado e o transform segue o alvo com suavização; a mira continua restrita a 30° nos dois eixos. Solta ou apresentada, o gesto começa na haste, o dedo preso empurra o conjunto e a distância do dedo ao corpo define a profundidade. O gesto preso, no sentido do corpo, aprofunda; no sentido oposto, afasta. O tip é o ponto medido contra a âncora, não a base: a profundidade é a do glans. A distância da base fica presa ao comprimento do eixo, por isso a peça não estica. A amplitude lateral é limitada e a peça gira livre para apontar o tip ao alvo. Soltar o dedo conserva o encaixe; a peça não volta sozinha para a câmera. O botão Voltar, `P` e o fim da ejaculação continuam devolvendo à câmera.
+
+O botão Apresentar leva a peça ao modo entregue. O primeiro toque põe a peça à frente da boca; Trocar passa para entre os seios. A posição sai de uma âncora amortecida, não do vivo da cabeça: a cabeça é puxada pelo `apply_grip` só depois que o tip sai da boca, o que evita o vaivém entre os dois. Sair do modo devolve a peça solta no mesmo ponto. O corpo continua sob o Active Body e recebe só `apply_grip`, incluindo o puxão da coroa que inclina a cabeça para o eixo. Nenhum osso é escrito.
+
+A ereção é escala visual do conjunto: `1,00 → 1,34` no comprimento e até 6% na grossura, com o tip acompanhando o comprimento. Sobe com a barra e fica no máximo durante a ejaculação. No repouso o comprimento fica em 90% para o modelo caber no quadro da 1.4.1.
+
+As reações lêem canais por apelido. A Rose só tem boca, sorriso, sobrancelha e piscada, então o rubor fica sem efeito nela. A BUBUROSTO tem `Eye_WUp`, `Mouth_Pero01` e `Mouth_BigTongue01`; nela o olhar sobe e a língua sai. Nas malhas MMD a boca e o olho base são reduzidos proporcionalmente. Boca, língua, olhar e rubor crescem com a profundidade, e o rubor também com a barra alta. Na apresentação para os seios o tip fica entre eles e as mãos visuais apertam as laterais; fora da apresentação, as mãos seguram a haste solta. A separação de nádega subiu de 55 para 105 mm e a compressão do seio de 45 para 60 mm, com volume visual maior.
+
+Barra de profundidade abaixo da barra de satisfação, visível só no modo apresentado e durante o gesto na peça.
+
+Verificação nesta sessão, Godot 4.7.2 headless em Windows. `adult_present_test` (novo) 0 falhas: apresentação oral centrada e à frente, gesto na haste, profundidade crescente, contato oral, inclinação da cabeça, boca aberta, ereção crescente e limitada, apresentação para os seios, saída sem reposicionar, retorno à câmera e mira limitada. `player_height_test`, `player_move_test`, `contact_persist_test`, `immersive_contracts_test` e `player_interface_test` passaram. `adult_gameplay_test` passa em tudo menos "objeto inteiro entra na visão normal"; a mesma cena no `bc709fd` falha igual neste host porque a janela headless tem 400×400 e a base fica abaixo do quadro com a inclinação de 10°. `hip_contact_gameplay_test` mantém as três falhas da base neste host (multitoque, soltura independente, impacto 0,00 mm).
+
+Limitações: `adult_gameplay_test` falha no enquadramento quadrado deste host, como na base. Sem validação no Android nem captura renderizada. O rubor não existe na malha da Rose. A ereção é escala, não blendshape. O raio de apresentação é fixo em metros por osso e precisa de ajuste em modelo novo. A sinergia com o vestuário no aparelho continua sem ensaio.
+
+---
+
+
 
 Branch `rose/adult-gameplay`. Base `f236a98`.
 
