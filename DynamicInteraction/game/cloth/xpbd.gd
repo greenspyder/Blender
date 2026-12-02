@@ -58,6 +58,7 @@ var collision_us:=0
 var sample_ids:Array[Vector4i]=[]
 var sample_weights:Array[Vector4]=[]
 var sample_nearest:=PackedInt32Array()
+var skin_planes := 0
 var sample_margin:=0.
 var sample_mass:Array[float]=[]
 var stitch_mass:Array[float]=[]
@@ -398,7 +399,10 @@ func solve_surface_contacts(swept:bool,h:float,skin_margin:float)->void:
             var correction:=Vector3.ZERO
             if collider.kind=="skin":
                 if not swept and not AABB(contact_bounds[collider.role]).has_point(point):continue
-                correction=BodyEnvelope.contact(point,old,collider,skin_margin,swept)-point
+                if skin_planes:
+                    correction = BodyEnvelope.garment_contact(point, old, collider, skin_margin, swept, skin_planes) - point
+                else:
+                    correction = BodyEnvelope.contact(point, old, collider, skin_margin, swept) - point
             else:correction=project(point,collider,material.thickness)-point
             if correction.length_squared()<1.e-12:continue
             contacts+=1

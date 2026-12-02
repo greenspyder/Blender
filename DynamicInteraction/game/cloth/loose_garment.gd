@@ -83,6 +83,7 @@ func build(worn,id:String,hit:Dictionary)->void:
         panels.append({"vertices":vertices,"arrays":arrays,"material":rec.material,"source":rec})
     # Limite espacial proporcional à dimensão real da peça e à qualidade atual.
     var piece:Resource=panels[0].source.piece
+    solver.skin_planes = piece.loose_contact
     var needs_leg_clearance:bool="shin_l" in piece.collider_roles or "shin_r" in piece.collider_roles
     var resolution:=8.
     if worn.economical:resolution=6.5 if needs_leg_clearance else 5.3

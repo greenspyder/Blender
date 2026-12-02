@@ -15,3 +15,13 @@ godot --headless --fixed-fps 60 -s res://tests/cloth_skin_sweep_test.gd -- bubur
 ```
 
 Próxima etapa: comparar a resposta localizada do tecido, conferir integridade, custo e capturas pareadas antes de empacotar.
+
+## Contato integrado e medição local
+
+Na 1.4.9, a sonda triangular encontrou 425/425 amostras penetradas do arraste rápido já dentro das cápsulas, 309 delas junto às coxas. A projeção pela borda e difusão entre vizinhos baixou a contagem para 351, mas manteve todos os 32 quadros afetados e elevou o pico. A distribuição mais intensa também aumentou o estiramento. Por isso a intervenção final altera a direção e a superfície de projeção disponíveis ao XPBD.
+
+Cada peça pode selecionar um invólucro convexo para o tecido solto. Os extremos da pele apresentada definem planos no espaço normalizado de cada osso. O reajuste da caixa acompanha a pose. O solver recorta o segmento entre duas poses contra os mesmos planos usados para resolver a penetração no fim do movimento. A correção mantém as componentes tangentes e continua a ser distribuída pelos pesos baricêntricos originais.
+
+A calça usa nove direções (18 planos) e a blusa, treze (26 planos). Na calça, nove direções permitiram a saída do contato durante a sustentação e a soltura. Na blusa, acrescentar as diagonais melhorou a cobertura nos ombros. Os planos são preparados sob demanda e reutilizados até o próximo reajuste. A calibração é declarada nos recursos dessas duas peças. Não há novos nós do reticulado ou iterações do solver.
+
+Nos três ensaios locais, as contagens passaram a 37, 156 e 266 amostras acima de 5 mm. Os quadros afetados foram 19, 10 e 32. A queda da blusa continua exigindo inspeção visual. Regressões, comparação de tempos, importação do pacote e publicação em andamento.
