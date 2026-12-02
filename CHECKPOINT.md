@@ -48,7 +48,7 @@ Oito quadros reais do viewport, com GL Compatibility e llvmpipe, em 480×800 e 8
 
 ## Publicação
 
-Branch [rose/immersive-interaction-gameplay-1.3.6](https://github.com/greenspyder/Blender/tree/rose/immersive-interaction-gameplay-1.3.6). HEAD remoto conferido em `faec488042906e4a23a5f1d5b123ab71c9a25de2`, pai de `b2f5f1b` e `e1ec169`, sem force push.
+Branch [rose/immersive-interaction-gameplay-1.3.6](https://github.com/greenspyder/Blender/tree/rose/immersive-interaction-gameplay-1.3.6). HEAD remoto `4bad0842a2a2f49f2ea92f3e167677c3d26acd3c`, acima de `faec488`, `b2f5f1b` e `e1ec169`, sem force push.
 
 ## Limitações
 
