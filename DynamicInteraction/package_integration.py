@@ -197,16 +197,22 @@ Não houve validação desta edição no Android.
 """
 
 
-POSITIONS_NOTICE = """# ROSE 1.4.9 · BUBUROSTO character quality
+POSITIONS_NOTICE = """# ROSE 1.4.9 · posições de apresentação corporal
 
 Importe o ZIP no Godot 4.7.2 ou extraia e abra o project.godot na raiz.
-A BUBUROSTO em repouso pisca pelo relógio que já existia, sorri pouco,
-mexe a sobrancelha e desvia o olhar. A pelve pede um balanço curto ao
-Active Body. Isso para numa posição, no contato, no agarre ou com a peça
-apresentada. Dentes, língua, cavidade e o Mouth_Open01 continuam os da
-fundação facial. hair11 não foi trocado. A mecânica sexual não mudou.
+O seletor ganhou seis posições: cadeira inclinada, de bruços elevada,
+frontal aproximada, frontal baixa, em pé inclinada e sobre superfície.
+Cada uma reusa uma base e uma estação de câmera. A peça nasce na zona
+principal e pode ser solta e reatada. O ajuste fino é grip e morph.
+A oral e a traseira continuam como estavam. A barra de satisfação e as
+partículas não mudaram de fórmula.
 
-O pacote único segue o mesmo `--positions`. Não houve validação no Android.
+A BUBUROSTO em repouso ainda pisca pelo relógio que já existia, sorri pouco,
+mexe a sobrancelha e desvia o olhar. Isso para numa posição, no contato,
+no agarre ou com a peça apresentada. Dentes, língua, cavidade e o
+Mouth_Open01 continuam os da fundação facial. hair11 não foi trocado.
+
+Não houve validação no Android.
 """
 
 
