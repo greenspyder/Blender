@@ -13,7 +13,9 @@ Cada uma escolhe uma base do compositor, uma estação de câmera e a zona onde 
 | Em pé inclinada | Em pé | pelve posterior | atrás, altura média; tronco puxado para a frente |
 | Sobre superfície | Inclinação | centro do tórax | frontal, média-baixa; cabeça baixa, mãos à frente |
 
-A zona principal fica mais larga (peito 1,6×, como a boca e a vagina já eram). Soltar e reatar a peça vale em qualquer uma delas. `presentation_position_test` e `adult_position_test`: 0 falhas. Sem prova no Android. Não houve pacote novo.
+A zona principal fica mais larga (peito 1,6×, como a boca e a vagina já eram). Soltar e reatar a peça vale em qualquer uma delas. `presentation_position_test` e `adult_position_test`: 0 falhas. Sem prova no Android.
+
+Pacote `ROSE_1_4_9_Character_Quality.zip`, pelo `package_integration.py --positions`, árvore de jogo de `297e321`. 41.088.856 bytes, SHA-256 `4ab19d40cd6409732890d72554a67f3a1f707e46743030954c6520cfca715c97`. A release `v1.4.9` (41.079.979 bytes, `1c6b39b7fc3a3172285243851f2e0c583f18986fecf2d861b71e68b37053db49`) continua a da vitalidade. Esta edição é `v1.4.9.1`.
 
 ---
 
