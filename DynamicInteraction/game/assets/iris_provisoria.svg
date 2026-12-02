@@ -1,3 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
-<defs><radialGradient id="iris"><stop stop-color="#342927"/><stop offset=".60" stop-color="#936d54"/><stop offset=".87" stop-color="#735346"/><stop offset="1" stop-color="#332d30"/></radialGradient></defs>
-<rect width="192" height="192" fill="#eee5df"/><ellipse cx="95" cy="90" rx="64" ry="70" fill="url(#iris)"/><ellipse cx="95" cy="88" rx="25" ry="34" fill="#272429"/><ellipse cx="80" cy="84" rx="10" ry="8" fill="#ffffff"/><circle cx="113" cy="109" r="4" fill="#d4b9a2"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs>
+<radialGradient id="iris" cx="50%" cy="48%" r="55%">
+<stop offset="0" stop-color="#b57256"/>
+<stop offset=".62" stop-color="#d49270"/>
+<stop offset=".88" stop-color="#6a3d32"/>
+<stop offset="1" stop-color="#241c1e"/>
+</radialGradient>
+</defs>
+<rect width="256" height="256" fill="#f7f0ea"/>
+<circle cx="128" cy="122" r="78" fill="url(#iris)"/>
+<circle cx="128" cy="122" r="78" fill="none" stroke="#2c2224" stroke-width="4"/>
+<circle cx="128" cy="123" r="6" fill="#140f11"/>
+<ellipse cx="120" cy="116" rx="3.2" ry="2.2" fill="#ffffff"/>
+</svg>

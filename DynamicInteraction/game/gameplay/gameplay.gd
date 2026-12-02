@@ -18,11 +18,13 @@ const UI=preload("res://gameplay/gameplay_ui_controller.gd")
 const Cloth=preload("res://cloth/controller.gd")
 const Positions=preload("res://gameplay/sex_positions.gd")
 const Observation=preload("res://gameplay/observation.gd")
+const Vitality=preload("res://gameplay/buburosto_vitality.gd")
 var character_manager:=preload("res://gameplay/character_manager.gd").new()
 var cloth:=Cloth.new()
 var composer:=Composer.new()
 var positions:=Positions.new()
 var observation:=Observation.new()
+var vitality:=Vitality.new()
 var stimulus:=Stimulus.new()
 var customizations:=Customizations.new()
 var framing:=CameraOverlay.new()
@@ -735,6 +737,7 @@ func _physics_process(dt:float)->void:
     player.position.y=framing.eye.y
     observation.step(self,dt)
     observation.rest(self,dt)
+    vitality.step(self,dt)
     if moved or changed or observation.detached or observation.returning>0.:update_camera()
 
 func keyboard_wish()->Vector2:

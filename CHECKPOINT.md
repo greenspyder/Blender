@@ -1,6 +1,51 @@
-# ROSE 1.4.9 · BUBUROSTO — hotfix da fundação facial
+# ROSE 1.4.9 · BUBUROSTO — qualidade do personagem
 
-Branch `rose/buburosto-character-quality-1.4.9`. Continua em `d289460`. A etapa 5 não começou. Sem pacote. Rosé, gameplay, XPBD e hair11 intocados.
+Branch `rose/buburosto-character-quality-1.4.9`. A fundação facial aprovada em `d8c1236` permanece: morphs esparsos, `Mouth_Open01` com mandíbula, dentes, língua e cavidade. Esta etapa não reabriu essa auditoria. Rosé, hair11, XPBD e a mecânica sexual não foram alterados.
+
+## Expressão e Vitality
+
+[buburosto_vitality.gd](DynamicInteraction/game/gameplay/buburosto_vitality.gd) só corre com a BUBUROSTO fora de posição, contato, agarre, clímax e peça apresentada. Entra depois do humor adulto.
+
+- `Mouth_Smile01` oscila entre cerca de 0,06 e 0,38. É o canal que o adulto já zera no repouso, então a posição recupera a boca sem herdar o sorriso.
+- `Brow_Up_L/R` sobem pouco e assimétricas. `Eye_Tired` fica abaixo de 0,06 para a pálpebra não parecer sono.
+- A piscada continua no relógio que já existia. Não houve segundo escritor.
+- O olhar compõe `EyeBone_L_A01` e `EyeBone_R_A01` sobre a rotação importada. O pose desses ossos não é identidade: substituí-lo jogava o olho para fora da órbita. O desvio máximo é 0,13 rad na horizontal e 0,08 na vertical. Numa posição o osso volta ao repouso. Não é segmento do Active Body.
+- A pelve pede um balanço de cerca de 7 mm por `apply_grip`. Some se a ação de olhar da cabeça estiver acima de 0,2, para não brigar com o jogador.
+
+## Materiais
+
+No import da BUBUROSTO, em [refine_buburosto.gd](DynamicInteraction/game/assets/refine_buburosto.gd):
+
+- O rosto saiu de roughness 0,91 para 0,52, com specular 0,42 e um rim curto. O pescoço acompanha essa resposta e a cor `#dcb39e`, mais perto do atlas do queixo. O corpo, que já tinha textura, foi a 0,55 / 0,36.
+- A íris provisória foi recentrada: pupila pequena, anel castanho e um ponto de luz. O material do olho ficou mais especular e com emissão baixa (0,08), senão o buraco continuava preto. O vão da pálpebra ainda é estreito; o castanho aparece na borda da pupila, não como um olho grande.
+
+hair11 não foi substituído.
+
+## Capturas
+
+Godot 4.7.2, X11 + llvmpipe, 640×760. Não é o Galaxy S25.
+
+`captures/1.4.9/presence/`: repouso em frente, lado e três quartos; piscada; olhar no fim do curso; corpo em três quartos com o cabelo e a roupa. Folha `sheet_presence.jpg`. A série da boca em `captures/1.4.9/face/` continua a da fundação, não foi refeita.
+
+## Verificação
+
+`vitality_test`: 0 falhas. Repouso aplica sorriso, desvia o olho e pede grip na pelve. Oral, contato e Rosé não recebem isso; o sorriso adulto não é apagado. O import repetiu `queda_labio_mm -15.8` e `verts_boca 435`.
+
+## Limites
+
+O dente segue bloco chanfrado. A língua não sai nos canais de lambida. O olhar é só o osso do olho, poucos graus, para a pupila não sair do vão. O balanço da pelve é curto de propósito. Sem prova no Android. A câmera atrás das nádegas não entrou nesta edição.
+
+## Pacote
+
+Um ZIP, `ROSE_1_4_9_Character_Quality.zip`, pelo `package_integration.py --positions`. O workflow desta branch aponta esse nome e continua disparando só em `rose/adult-gameplay`; a publicação desta edição é a release do commit.
+
+---
+
+# ROSE 1.4.9 · fundação facial aprovada
+
+O texto abaixo é o hotfix de `d8c1236`, preservado. A etapa seguinte não o refez.
+
+
 
 O importador dos morphs esparsos continua o mesmo: `restore_morphs` reescreve o `ArrayMesh` a partir do ROMF v2 antes de qualquer correção. A fundação entra depois, em [buburosto_oral.gd](DynamicInteraction/game/assets/buburosto_oral.gd), chamada por [refine_buburosto.gd](DynamicInteraction/game/assets/refine_buburosto.gd).
 
@@ -33,7 +78,7 @@ Dente é bloco chanfrado, não um arco dental. A língua não sai no `Mouth_Pero
 
 ## Fora deste hotfix
 
-Rosé intocada. Mecânica sexual, contato, câmera e tecido intocados. Sem ZIP. A etapa 5 espera aprovação.
+Rosé intocada. Mecânica sexual, contato, câmera e tecido intocados neste hotfix. A etapa seguinte está no topo deste arquivo.
 
 ---
 

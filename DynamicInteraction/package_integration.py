@@ -21,7 +21,7 @@ ADAPTIVE_PACKAGE_NAME = "ROSE_1_3_7_Adaptive_Physical_Response.zip"
 HEIGHT_PACKAGE_NAME = "ROSE_Player_Height_Crouch.zip"
 PRESENT_PACKAGE_NAME = "ROSE_1_4_2_Presented_Prop.zip"
 ORAL_PACKAGE_NAME = "ROSE_1_4_3_Oral_Climax.zip"
-POSITIONS_PACKAGE_NAME = "ROSE_1_4_8_Experience_Refinement.zip"
+POSITIONS_PACKAGE_NAME = "ROSE_1_4_9_Character_Quality.zip"
 UNDERDESK_PACKAGE_NAME = POSITIONS_PACKAGE_NAME
 CONTACT_PACKAGE_NAME = "ROSE_1_3_5_1_5_Physical_Contact_Cloth_Architecture.zip"
 MOBILE_PACKAGE_NAME = "ROSE_1_3_5_1_4_Mobile_Physics_Stabilization.zip"
@@ -197,18 +197,16 @@ Não houve validação desta edição no Android.
 """
 
 
-POSITIONS_NOTICE = """# ROSE 1.4.8 · Experience & Camera Independence
+POSITIONS_NOTICE = """# ROSE 1.4.9 · BUBUROSTO character quality
 
 Importe o ZIP no Godot 4.7.2 ou extraia e abra o project.godot na raiz.
-Em Ações, Soltar olhar separa a câmera da estação. A ação autônoma continua,
-o agachar e o andar seguem, e Voltar ao quadro devolve o enquadramento.
-Isso não é a posição Livre, que interrompe a ação. Em repouso, fora de uma
-posição, o peito respira e o olhar desvia um pouco, só por força do Active Body.
+A BUBUROSTO em repouso pisca pelo relógio que já existia, sorri pouco,
+mexe a sobrancelha e desvia o olhar. A pelve pede um balanço curto ao
+Active Body. Isso para numa posição, no contato, no agarre ou com a peça
+apresentada. Dentes, língua, cavidade e o Mouth_Open01 continuam os da
+fundação facial. hair11 não foi trocado. A mecânica sexual não mudou.
 
-O restante desta build é o pacote único da 1.4.7. `--positions` e `--underdesk`
-geram o mesmo arquivo.
-
-Não houve validação desta edição no Android.
+O pacote único segue o mesmo `--positions`. Não houve validação no Android.
 """
 
 

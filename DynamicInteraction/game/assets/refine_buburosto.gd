@@ -10,14 +10,17 @@ func _post_import(scene:Node)->Object:
         var hair:=scene.find_child(name_,true,false)
         if hair:hair.free()
     var eyes:=scene.find_child("Olhos",true,false) as MeshInstance3D
-    var eye_material:=eyes.mesh.surface_get_material(0) as StandardMaterial3D
+    var eye_material:=eyes.mesh.surface_get_material(0).duplicate() as StandardMaterial3D
     if not eye_material.albedo_texture:
-        eye_material=eye_material.duplicate()
         eye_material.albedo_color=Color.WHITE
         eye_material.albedo_texture=Iris
-        eye_material.roughness=.72
-        eye_material.metallic_specular=.16
-        eyes.mesh.surface_set_material(0,eye_material)
+    eye_material.roughness=.32
+    eye_material.metallic_specular=.58
+    eye_material.emission_enabled=true
+    eye_material.emission=Color.WHITE
+    eye_material.emission_energy_multiplier=.08
+    eye_material.emission_texture=eye_material.albedo_texture
+    eyes.mesh.surface_set_material(0,eye_material)
     attach_hair(scene)
     close_scalp(scene)
     var face:=scene.find_child("Rosto",true,false) as MeshInstance3D
@@ -26,16 +29,19 @@ func _post_import(scene:Node)->Object:
     skin_material.albedo_texture=FaceColor
     skin_material.transparency=BaseMaterial3D.TRANSPARENCY_DISABLED
     skin_material.metallic=0.
-    skin_material.metallic_specular=.18
+    skin_material.metallic_specular=.42
     skin_material.albedo_color=Color("#ead1c6")
-    skin_material.roughness=.91
+    skin_material.roughness=.52
+    skin_material.rim_enabled=true
+    skin_material.rim=.12
+    skin_material.rim_tint=.2
     face.mesh.surface_set_material(0,skin_material)
     restore_morphs(face,"res://assets/buburosto_face_morphs.bin")
     preload("res://assets/buburosto_oral.gd").apply(face)
     var neck:=scene.find_child("Pescoco",true,false) as MeshInstance3D
     var neck_color:=skin_material.duplicate() as StandardMaterial3D
     neck_color.albedo_texture=null
-    neck_color.albedo_color=Color("#dec0b1")
+    neck_color.albedo_color=Color("#dcb39e")
     neck.mesh.surface_set_material(0,neck_color)
     var roots:=StandardMaterial3D.new()
     roots.albedo_color=Color("#413044")
@@ -51,8 +57,11 @@ func _post_import(scene:Node)->Object:
     var body:=scene.find_child("Corpo",true,false) as MeshInstance3D
     var body_color:=body.mesh.surface_get_material(0).duplicate() as StandardMaterial3D
     body_color.albedo_color=Color("#e0c5b7")
-    body_color.roughness=.89
-    body_color.metallic_specular=.18
+    body_color.roughness=.55
+    body_color.metallic_specular=.36
+    body_color.rim_enabled=true
+    body_color.rim=.08
+    body_color.rim_tint=.16
     body.mesh.surface_set_material(0,body_color)
     scene.find_child("Quadril",true,false).mesh.surface_set_material(0,body_color)
     var skin:Array=body.mesh.surface_get_arrays(0)

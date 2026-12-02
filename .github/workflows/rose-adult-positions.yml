@@ -1,4 +1,4 @@
-name: ROSE 1.4.8 experience package
+name: ROSE 1.4.9 character package
 on:
   workflow_dispatch:
   push:
@@ -33,7 +33,7 @@ jobs:
       - name: Generate and verify the under-desk oral ZIP
         shell: bash
         run: |
-          export ROSE_PACKAGE="$RUNNER_TEMP/ROSE_1_4_8_Experience_Refinement.zip"
+          export ROSE_PACKAGE="$RUNNER_TEMP/ROSE_1_4_9_Character_Quality.zip"
           export ROSE_EXTRACTED="$RUNNER_TEMP/extracted"
           python3 DynamicInteraction/package_integration.py --positions "$ROSE_PACKAGE"
           python3 - <<'PY'
@@ -154,6 +154,6 @@ jobs:
       - name: Publish the single ZIP without a wrapper
         uses: actions/upload-artifact@v7
         with:
-          path: ${{ runner.temp }}/ROSE_1_4_8_Experience_Refinement.zip
+          path: ${{ runner.temp }}/ROSE_1_4_9_Character_Quality.zip
           archive: false
           if-no-files-found: error
