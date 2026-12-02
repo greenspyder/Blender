@@ -1,3 +1,22 @@
+# ROSE 1.4.9 · posições de apresentação corporal
+
+Branch `rose/buburosto-character-quality-1.4.9`. As seis posições entram no seletor que já existia, em [sex_positions.gd](DynamicInteraction/game/gameplay/sex_positions.gd). A oral e a traseira continuam como estavam. A barra de satisfação e as partículas não mudaram de fórmula.
+
+Cada uma escolhe uma base do compositor, uma estação de câmera e a zona onde a peça nasce. O ajuste fino é `apply_grip` e morph. Nenhum osso é escrito por essa camada.
+
+| Posição | Base | Zona | Câmera |
+|---|---|---|---|
+| Cadeira inclinada | Inclinação | pelve posterior | atrás e acima; quadril sobe, pernas abrem, cabeça olha para trás |
+| De bruços elevada | De bruços | pelve | atrás e baixa; quadril sobe, mãos nas nádegas |
+| Frontal aproximada | Inclinação | centro do tórax | frontal baixa, olhando para cima; olhar na lente |
+| Frontal baixa | Agachada | boca | frontal, um pouco acima; mãos junto da peça |
+| Em pé inclinada | Em pé | pelve posterior | atrás, altura média; tronco puxado para a frente |
+| Sobre superfície | Inclinação | centro do tórax | frontal, média-baixa; cabeça baixa, mãos à frente |
+
+A zona principal fica mais larga (peito 1,6×, como a boca e a vagina já eram). Soltar e reatar a peça vale em qualquer uma delas. `presentation_position_test` e `adult_position_test`: 0 falhas. Sem prova no Android. Não houve pacote novo.
+
+---
+
 # ROSE 1.4.9 · BUBUROSTO — qualidade do personagem
 
 Branch `rose/buburosto-character-quality-1.4.9`. A fundação facial aprovada em `d8c1236` permanece: morphs esparsos, `Mouth_Open01` com mandíbula, dentes, língua e cavidade. Esta etapa não reabriu essa auditoria. Rosé, hair11, XPBD e a mecânica sexual não foram alterados.

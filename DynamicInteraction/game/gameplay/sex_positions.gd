@@ -16,8 +16,16 @@ const POSITIONS:={
 	# na entrada dos lábios e o avanço da peça o introduz a partir daí.
 	"oral":{"name":"Oral / Frontal","primary":"oral","base":6,"zoom":.62,"reach":.58,"height":.17,"floor":.05,"push":.018,"lens":.235,"shift":.09,"gap":.022,"hip":true},
 	"rear":{"name":"Traseira / Nádegas","primary":"vaginal","base":3,"zoom":1.50,"reach":.60,"height":.16,"floor":.10,"push":.045},
+	# Apresentação corporal. A base é a do compositor. `face` escolhe o lado da
+	# estação e `pose` pede o ajuste por grip, sem escrever osso.
+	"chair":{"name":"Cadeira inclinada","primary":"vaginal","base":3,"zoom":1.05,"reach":.52,"height":.22,"floor":.08,"push":.035,"face":"back","pose":"chair"},
+	"low_front":{"name":"Frontal baixa","primary":"oral","base":2,"zoom":.92,"reach":.44,"height":.11,"floor":.06,"push":.02,"shift":.03,"face":"front","pose":"low"},
+	"prone":{"name":"De bruços elevada","primary":"vaginal","base":8,"zoom":1.15,"reach":.42,"height":.02,"floor":.04,"push":.04,"face":"back","pose":"prone"},
+	"stand_lean":{"name":"Em pé inclinada","primary":"vaginal","base":0,"zoom":1.15,"reach":.56,"height":.10,"floor":.10,"push":.035,"face":"back","pose":"stand"},
+	"chest_close":{"name":"Frontal aproximada","primary":"chest","base":3,"zoom":.72,"reach":.34,"height":-.14,"floor":.06,"push":.025,"shift":.02,"face":"front","pose":"chest"},
+	"surface":{"name":"Sobre superfície","primary":"chest","base":3,"zoom":.95,"reach":.46,"height":.04,"floor":.07,"push":.03,"face":"front","pose":"surface"},
 }
-const ORDER:=["free","oral","rear"]
+const ORDER:=["free","oral","rear","chair","low_front","prone","stand_lean","chest_close","surface"]
 const BLEND:=2.4
 const TRACK:=7.
 
@@ -74,12 +82,33 @@ func want()->void:
 	var kind:=primary()
 	if kind=="":return
 	var point:Vector3=adult.anchor(kind)
-	if point.is_equal_approx(Vector3.ZERO):return
 	var spec:Dictionary=POSITIONS[id]
+	if str(spec.get("pose",""))!="" and kind=="chest":
+		point=(adult.anchor("breast_l")+adult.anchor("breast_r"))*.5
+	if point.is_equal_approx(Vector3.ZERO):return
 	var up:=Vector3.UP
 	var frame:Transform3D=adult._bone_frame("head" if kind=="oral" else "pelvis")
 	var back:Vector3
-	if kind=="oral":
+	var pose:=str(spec.get("pose",""))
+	if pose!="":
+		if str(spec.get("face","back"))=="front":
+			var horizontal:Vector3=game.sk.global_basis.z
+			horizontal.y=0.
+			if horizontal.length_squared()<.0001:horizontal=Vector3.BACK
+			back=horizontal.normalized()
+		elif pose=="prone":
+			# De bruços o eixo da pelve aponta para o chão. Atrás fica na horizontal do modelo.
+			var rear:Vector3=-game.sk.global_basis.z
+			rear.y=0.
+			if rear.length_squared()<.0001:rear=Vector3.FORWARD
+			back=rear.normalized()
+		else:
+			# Lado das nádegas. O eixo da pelve em pé aponta para a barriga.
+			var posterior:Vector3=(adult.anchor("glute_l")+adult.anchor("glute_r"))*.5-adult.anchor("vaginal")
+			posterior.y=0.
+			if posterior.length_squared()<.0001:posterior=adult._bone_frame("pelvis").basis.z
+			back=posterior.normalized()
+	elif kind=="oral":
 		# Em frente ao rosto, um pouco acima. A horizontal do modelo evita que o
 		# olhar caia no alto da cabeça quando ela está com o queixo baixo.
 		var horizontal:Vector3=game.sk.global_basis.z

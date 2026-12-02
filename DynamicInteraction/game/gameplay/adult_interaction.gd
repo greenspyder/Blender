@@ -1026,7 +1026,7 @@ func touching()->bool:
 ## mais larga e rende mais; as outras continuam aceitando o jogador forçar.
 func set_zone(kind:String)->void:
 	var before:=zone_mode
-	zone_mode=kind if kind in ["oral","vaginal"] else ""
+	zone_mode=kind if kind in ["oral","vaginal","chest"] else ""
 	if zone_mode=="":
 		spread=0.
 		jiggle_phase=0.
@@ -1051,8 +1051,16 @@ func _zone_matches(kind:String)->bool:
 
 func _zone_radius(kind:String)->float:
 	if zone_mode=="":return ZONE_RADIUS
-	if _zone_matches(kind):return ZONE_RADIUS*(1.8 if zone_mode=="oral" else 1.45)
+	if _favored(kind):
+		if zone_mode=="oral":return ZONE_RADIUS*1.8
+		if zone_mode=="chest":return ZONE_RADIUS*1.6
+		return ZONE_RADIUS*1.45
 	return ZONE_RADIUS*.92
+
+## A zona do peito entra só no alcance. A taxa de satisfação continua em `_zone_matches`.
+func _favored(kind:String)->bool:
+	if _zone_matches(kind):return true
+	return zone_mode=="chest" and (kind=="breast" or kind.begins_with("breast"))
 
 func _overlap_kind()->String:
 	var tip_point:=tip.global_position
@@ -1067,7 +1075,7 @@ func _overlap_kind()->String:
 		elif role=="chest":kind="breast"
 		if kind=="":continue
 		var distance:=tip_point.distance_to(anchor(kind))
-		if _zone_matches(kind):distance*=.6
+		if _zone_matches(kind) or (zone_mode=="chest" and kind=="breast"):distance*=.6
 		if distance<best_distance:
 			best_distance=distance
 			best=kind
@@ -1177,6 +1185,7 @@ func step(dt:float)->void:
 	_chest_jiggle(dt)
 	_position_pose(dt)
 	_position_look(dt)
+	_presentation(dt)
 	_autonomy(dt)
 	_cum_step(dt)
 	_reactions(dt)
@@ -1263,6 +1272,7 @@ func _contact_kinds()->Array:
 		"oral":return ["oral"]
 		"chest":return ["breast_l","breast_r"]
 	var kinds:=["oral","vaginal","breast_l","breast_r"]
+	if zone_mode=="chest":return ["breast","breast_l","breast_r","oral","vaginal"]
 	# A zona da posição vai primeiro: em caso de empate, ela vence.
 	if zone_mode in ["oral","vaginal"]:
 		kinds.erase(zone_mode)
@@ -1629,6 +1639,144 @@ func _position_look(dt:float)->void:
 	var side:=sk.global_basis.x.normalized()
 	core.apply_grip("head",local,crown+(back*.045+side*.05)*core.leg,dt*.16*clampf(.6+spread*.4,0.,1.))
 
+## Apresentação corporal. A base do compositor já deixou o tronco; aqui só
+## força, morph e a câmera. Não escreve osso e não mexe na oral nem na traseira.
+func _present_pose()->String:
+	if game==null or not ("positions" in game) or game.positions==null:return ""
+	return str(game.positions.POSITIONS.get(game.positions.id,{}).get("pose",""))
+
+func _presentation(dt:float)->void:
+	if core==null or sk==null:return
+	var pose:=_present_pose()
+	if pose=="":return
+	if pose!="chest" and pose!="surface":_rest_chest()
+	var ahead:=_flat(sk.global_basis.z)
+	var posterior:=_flat((anchor("glute_l")+anchor("glute_r"))*.5-anchor("vaginal"))
+	match pose:
+		"chair":
+			_lift_pelvis(dt,.04)
+			_open_thighs(dt,.06)
+			_lean_along(dt,ahead,.05)
+			_glance(dt,posterior,.05,sk.global_basis.x,.04)
+		"prone":
+			_lift_pelvis(dt,.05)
+			_open_thighs(dt,.07)
+			_glance(dt,posterior,.03,sk.global_basis.x,.045)
+		"stand":
+			_lean_along(dt,ahead,.07)
+			_open_thighs(dt,.035)
+			_glance(dt,ahead,.025,-Vector3.UP,.03)
+		"chest":
+			_lean_chest(dt,.06)
+			_glance_lens(dt,.02)
+			_show_chest(.28)
+		"surface":
+			_lean_along(dt,ahead,.06)
+			_glance(dt,-Vector3.UP,.04,ahead,.02)
+			_show_chest(.16)
+		"low":
+			_glance_lens(dt,.015)
+
+func _flat(v:Vector3)->Vector3:
+	v.y=0.
+	if v.length_squared()<.0001:return Vector3.BACK
+	return v.normalized()
+
+func _lift_pelvis(dt:float,meters:float)->void:
+	var id:int=int(core.ids.get("pelvis",-1))
+	if id<0:return
+	var local:=Vector3(0.,.02,0.)*float(core.leg)
+	var point:Vector3=sk.global_transform*sk.get_bone_global_pose(id)*local
+	core.apply_grip("pelvis",local,point+Vector3.UP*meters*float(core.leg),dt*.22)
+
+func _open_thighs(dt:float,amount:float)->void:
+	var right:=sk.global_basis.x.normalized()
+	for side in [-1.,1.]:
+		var role:="thigh_l" if side<0. else "thigh_r"
+		var id:int=int(core.ids.get(role,-1))
+		if id<0:continue
+		var local:=Vector3(0.,-.04,0.)*float(core.leg)
+		var point:Vector3=sk.global_transform*sk.get_bone_global_pose(id)*local
+		core.apply_grip(role,local,point+right*side*amount*float(core.leg),dt*.16)
+
+func _lean_along(dt:float,dir:Vector3,meters:float)->void:
+	var id:int=int(core.ids.get("chest",-1))
+	if id<0:return
+	var local:=Vector3(0.,.08,0.)*float(core.leg)
+	var point:Vector3=sk.global_transform*sk.get_bone_global_pose(id)*local
+	if dir.length_squared()<.0001:return
+	core.apply_grip("chest",local,point+dir.normalized()*meters*float(core.leg)+Vector3.DOWN*meters*.55*float(core.leg),dt*.24)
+
+func _lean_chest(dt:float,meters:float)->void:
+	if camera==null:return
+	var id:int=int(core.ids.get("chest",-1))
+	if id<0:return
+	var local:=Vector3(0.,.06,0.)*float(core.leg)
+	var point:Vector3=sk.global_transform*sk.get_bone_global_pose(id)*local
+	var toward:Vector3=camera.global_position-point
+	toward.y=minf(toward.y,.02)
+	if toward.length_squared()<.0001:return
+	core.apply_grip("chest",local,point+toward.normalized()*meters*float(core.leg),dt*.24)
+
+func _glance(dt:float,primary:Vector3,primary_m:float,secondary:Vector3,secondary_m:float)->void:
+	var id:int=int(core.ids.get("head",-1))
+	if id<0:return
+	if primary.length_squared()<.0001 or secondary.length_squared()<.0001:return
+	var local:=Vector3(0.,.14,0.)*float(core.leg)
+	var crown:Vector3=sk.global_transform*sk.get_bone_global_pose(id)*local
+	var pull:Vector3=primary.normalized()*primary_m+secondary.normalized()*secondary_m
+	core.apply_grip("head",local,crown+pull*float(core.leg),dt*.16)
+
+func _glance_lens(dt:float,lift:float)->void:
+	if camera==null:return
+	var id:int=int(core.ids.get("head",-1))
+	if id<0:return
+	var local:=Vector3(0.,.14,0.)*float(core.leg)
+	var crown:Vector3=_bone_frame("head")*local
+	var toward:Vector3=camera.global_position-crown
+	if toward.length_squared()<.0001:return
+	core.apply_grip("head",local,crown+toward.normalized()*.035*float(core.leg)+Vector3.UP*lift*float(core.leg),dt*.16)
+
+func _show_chest(amount:float)->void:
+	for name in CHEST_MORPHS:
+		if morph_cache.has(name):ease_morphs[name]=maxf(float(ease_morphs.get(name,0.)),amount)
+
+func _rest_chest()->void:
+	if touch_part!="":return
+	for name in CHEST_MORPHS:
+		if ease_morphs.has(name):ease_morphs[name]=0.
+
+func _presentation_hands()->Array:
+	if not enabled or camera==null or state!=State.ATTACHED:return []
+	var pose:=_present_pose()
+	if pose=="":return []
+	var result:Array=[]
+	var right:=sk.global_basis.x.normalized()
+	var ahead:=_flat(sk.global_basis.z)
+	match pose:
+		"prone":
+			for side in [-1.,1.]:
+				var kind:="glute_l" if side<0. else "glute_r"
+				var point:Vector3=anchor(kind)+right*side*.03*float(core.leg)
+				result.append(_hand(point,(camera.global_position-point).normalized(),.55))
+		"low":
+			var mouth:Vector3=anchor("oral")
+			for side in [-1.,1.]:
+				var point:Vector3=mouth+right*side*.055*float(core.leg)+Vector3.DOWN*.015*float(core.leg)
+				result.append(_hand(point,(camera.global_position-point).normalized(),.5))
+		"chest","surface":
+			for side in [-1.,1.]:
+				var kind:="breast_l" if side<0. else "breast_r"
+				var drop:float=.02 if pose=="chest" else .08
+				var point:Vector3=anchor(kind)+right*side*.08*float(core.leg)+ahead*(.04 if pose=="chest" else .12)*float(core.leg)+Vector3.DOWN*drop*float(core.leg)
+				result.append(_hand(point,(point-camera.global_position).normalized(),.4))
+		"chair","stand":
+			var hip:Vector3=anchor("vaginal")
+			for side in [-1.,1.]:
+				var point:Vector3=hip+ahead*.18*float(core.leg)+Vector3.DOWN*(.06 if pose=="chair" else .12)*float(core.leg)+right*side*.11*float(core.leg)
+				result.append(_hand(point,Vector3.DOWN,.34))
+	return result
+
 ## Tremor curto do corpo na ejaculação. Força central e torque pequenos.
 func _shudder(dt:float)->void:
 	shudder=maxf(0.,shudder-dt*1.65)
@@ -1685,6 +1833,8 @@ func hand_points()->Array:
 			var point:Vector3=base+forward*.02+camera.global_basis.x*side*.031
 			result.append(_hand(point,(camera.global_position-point).normalized(),curl))
 		return result
+	var shown:=_presentation_hands()
+	if not shown.is_empty():return shown
 	if contact=="":return result
 	if contact=="oral":
 		# Repouso perto da base; a autonomia leva as duas mãos para a haste.
