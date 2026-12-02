@@ -16,9 +16,11 @@ const Gesture=preload("res://gameplay/gesture_kind.gd")
 const Interaction=preload("res://gameplay/interaction_mode_manager.gd")
 const UI=preload("res://gameplay/gameplay_ui_controller.gd")
 const Cloth=preload("res://cloth/controller.gd")
+const Positions=preload("res://gameplay/sex_positions.gd")
 var character_manager:=preload("res://gameplay/character_manager.gd").new()
 var cloth:=Cloth.new()
 var composer:=Composer.new()
+var positions:=Positions.new()
 var stimulus:=Stimulus.new()
 var customizations:=Customizations.new()
 var framing:=CameraOverlay.new()
@@ -125,12 +127,15 @@ func _ready()->void:
     add_child(adult)
     adult.configure(self,camera,core,sk,profile,muscles)
     adult.attach_to(camera)
+    positions.configure(self)
     apply_graphics()
     interface.bind_game()
     if preferences.get_value("ui","minimal",false)==true:interface.set_minimal(true)
     get_window().size_changed.connect(resize_game)
     resize_game()
     interface.refresh_actions()
+    var saved_position:=str(preferences.get_value("camera","position","free"))
+    if saved_position!="free" and positions.POSITIONS.has(saved_position):select_position(saved_position)
 
 func mobile_layout()->bool:
     var viewport_size:=get_window().size
@@ -151,7 +156,31 @@ func resize_game()->void:
     if window.content_scale_size!=logical:window.content_scale_size=logical
     interface.call_deferred("layout")
 
+func select_position(next:String)->void:
+    if not ready_to_pose or not positions.POSITIONS.has(next):return
+    cancel_gestures()
+    if adult!=null and adult.state!=adult.State.ATTACHED:adult.reattach()
+    positions.select(next)
+    if next=="free":
+        positions.leave()
+        adult.set_zone("")
+        player.position=framing.eye
+        player.height=clampf(framing.eye.y,player.crouch_height,player.stand_height)
+        player.velocity=Vector3.ZERO
+        update_camera()
+    else:
+        framing.zoom=float(positions.POSITIONS[next].zoom)
+        framing.station_yaw=0.
+        framing.station_pitch=0.
+        adult.set_zone(positions.primary())
+        var target_base:=int(positions.POSITIONS[next].base)
+        if composer.base!=target_base:select_base(target_base)
+        update_camera()
+    save_preferences()
+    interface.refresh_actions()
+
 func recenter()->void:
+    select_position("free")
     framing.reset()
     player.adopt(framing.eye.y)
     player.position=framing.eye
@@ -200,6 +229,7 @@ func stop_recovery()->void:
     down_time=0.
 
 func posture_status()->String:
+    if positions.active():return positions.name_of(positions.id)
     var supports:Array=core.active_support
     var pelvis:Vector3=core.bodies.pelvis.global_position
     var up:float=(core.bodies.chest.global_position-pelvis).normalized().y
@@ -398,6 +428,12 @@ func adjust_reference(dt:float)->void:
         preview.lumbar.x+=16.*flex
         preview.arm_l+=Vector3(26.,32.,0.)*flex
         preview.arm_r+=Vector3(26.,32.,0.)*flex
+    # Na posição traseira o tronco desce e a bacia sobe; a câmera fica atrás.
+    if positions.id=="rear" and not recovering:
+        preview.lumbar+=Vector3(15.,0.,0.)
+        preview.chest+=Vector3(24.,0.,0.)
+        preview.head+=Vector3(-14.,0.,0.)
+        preview.travel+=Vector3(0.,-.03,.06)*core.leg
     var base_height:float=preview.travel.y
     composer.apply(preview,balance.length_scale)
     last_action_height=(preview.travel.y-base_height)/balance.length_scale
@@ -619,6 +655,7 @@ func save_preferences()->void:
     preferences.set_value("ui","mode",interaction_mode.mode)
     preferences.set_value("camera","angles",Vector2(framing.yaw,framing.pitch))
     preferences.set_value("camera","zoom",framing.zoom)
+    preferences.set_value("camera","position",positions.id)
     preferences.save(PREF_PATH)
 
 func _exit_tree()->void:
@@ -637,6 +674,16 @@ func needs_diagnostics()->bool:
 func _physics_process(dt:float)->void:
     super(dt)
     if not ready_to_pose:return
+    if positions.active():
+        # A posição manda no quadro: a câmera segue a âncora e o jogador não anda.
+        positions.step(dt)
+        update_camera()
+        player.position=framing.eye
+        stimulus.step(core,dt)
+        hip_contact.step(dt)
+        cloth.step(dt)
+        adult.step(dt)
+        return
     stimulus.step(core,dt)
     hip_contact.step(dt)
     cloth.step(dt)
@@ -959,7 +1006,7 @@ func _input(event:InputEvent)->void:
         else:
             var previous:Vector2=camera_gestures[id]
             if camera_gestures.size()==1:
-                framing.orbit((pixel-previous)*camera_sensitivity)
+                framing.aim_view((pixel-previous)*camera_sensitivity)
                 framing.apply(camera)
             else:
                 for other in camera_gestures:

@@ -53,6 +53,18 @@ const ERECTION_MAX:=1.34
 const ERECTION_RATE:=.55
 const PRESENT_EASE:=7.
 const LEAN_EASE:=2.2
+# Ritmo de sucção, respiração e climax. Tudo visual, sem escrita nos ossos.
+const SUCK_BASE:=2.2
+const SUCK_SPEED:=8.5
+const BREATH_BASE:=1.30
+const BREATH_HEAT:=2.10
+const BREATH_TENSE:=1.60
+const BREATH_EASE:=1.7
+const FOLLOW_EASE:=2.8
+const TRACK_GAIN:=.18
+const CLIMAX_TIME:=2.4
+const CUM_LIFE:=4.4
+const SPURT_GAP:=.26
 
 # Deslocamento local por tipo de âncora, já escalado por `core.leg`.
 const ANCHORS:={
@@ -104,6 +116,23 @@ var grip_active:=false
 var grip_local:=Vector3.ZERO
 var erection:=0.
 var lean:=0.
+# Movimento do tip e acompanhamento da cabeça no contato oral.
+var tip_velocity:=Vector3.ZERO
+var oral_follow:=0.
+var suck_phase:=0.
+# Respiração: envelope, fase e altura da inspiração corrente.
+var breath:=0.
+var breath_phase:=0.
+var breath_value:=0.
+# Climax: expressão forçada, tremor e jatos.
+var climax:=0.
+var climax_age:=0.
+var shudder:=0.
+var spurt_clock:=0.
+# Posição sexual corrente: "oral" ou "vaginal". Muda o peso da zona e a reação.
+var zone_mode:=""
+var spread:=0.
+var jiggle_phase:=0.
 var face:Dictionary={}
 var default_open:=false
 var default_eye:=false
@@ -116,7 +145,12 @@ var spray:GPUParticles3D
 var morph_meshes:Array[MeshInstance3D]=[]
 var morph_cache:Dictionary={}
 var bone_scale:Dictionary={}
+var rest_scale:Dictionary={}
+var extra_scale:Dictionary={}
 var ease_morphs:Dictionary={}
+var cum_root:Node3D
+var cum_drops:Array=[]
+var cum_life:=0.
 
 var touch_id:=-99
 var touch_part:=""
@@ -156,6 +190,10 @@ func configure(owner,camera_:Camera3D,body,skin:Skeleton3D,character,settings)->
 					morph_cache[key]=morph_cache.get(key,[])
 					morph_cache[key].append({"mesh":mesh,"index":id})
 	_bind_face()
+	for role in ["chest","pelvis"]:
+		var id:int=int(core.ids.get(role,-1))
+		if id>=0:rest_scale[role]=sk.get_bone_pose_scale(id)
+	_build_cum()
 
 func _bind_face()->void:
 	face.clear()
@@ -205,31 +243,116 @@ func _erect()->void:
 
 func _make_spray()->GPUParticles3D:
 	var node:=GPUParticles3D.new()
-	node.amount=18
-	node.lifetime=.55
+	node.amount=46
+	node.lifetime=1.15
 	node.one_shot=true
-	node.explosiveness=1.
+	node.explosiveness=.92
 	node.emitting=false
+	node.local_coords=false
 	var process:=ParticleProcessMaterial.new()
-	process.direction=Vector3(0.,0.,-1.)
-	process.spread=16.
-	process.initial_velocity_min=.8
-	process.initial_velocity_max=1.7
-	process.gravity=Vector3(0.,-3.2,0.)
-	process.scale_min=.5
-	process.scale_max=1.4
+	process.direction=Vector3(0.,-.10,-1.)
+	process.spread=13.
+	process.initial_velocity_min=1.0
+	process.initial_velocity_max=2.4
+	process.damping_min=.20
+	process.damping_max=.60
+	# Gravidade global: com local_coords desligado a queda continua para baixo.
+	process.gravity=Vector3(0.,-6.4,0.)
+	process.scale_min=.35
+	process.scale_max=1.25
+	process.angle_min=0.
+	process.angle_max=360.
+	process.angular_velocity_min=-180.
+	process.angular_velocity_max=180.
 	node.process_material=process
 	var drop:=SphereMesh.new()
-	drop.radius=.011
-	drop.height=.022
+	drop.radius=.010
+	drop.height=.026
+	drop.radial_segments=6
+	drop.rings=3
 	var mat:=StandardMaterial3D.new()
 	mat.albedo_color=Color(.98,.97,.92)
-	mat.roughness=.25
+	mat.roughness=.22
 	mat.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.albedo_color.a=.9
+	mat.albedo_color.a=.92
 	drop.material=mat
 	node.draw_pass_1=drop
 	return node
+
+## Manchas de ejaculação: gotas presas ao rosto e ao peito. O ponto sai do
+## quadro do osso a cada tick, então o efeito acompanha a cabeça e o tórax.
+func _build_cum()->void:
+	if cum_root!=null or sk==null:return
+	cum_root=Node3D.new()
+	cum_root.name="Cum"
+	sk.add_child(cum_root)
+	for i in 26:
+		var on_face:=i<16
+		var node:=MeshInstance3D.new()
+		var mesh:=SphereMesh.new()
+		mesh.radius=1.
+		mesh.height=2.
+		mesh.radial_segments=6
+		mesh.rings=3
+		node.mesh=mesh
+		var mat:=StandardMaterial3D.new()
+		mat.albedo_color=Color(.99,.98,.94)
+		mat.roughness=.18
+		mat.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+		mat.albedo_color.a=0.
+		node.material_override=mat
+		node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		node.visible=false
+		cum_root.add_child(node)
+		var spread:=.052 if on_face else .085
+		var local:Vector3
+		if on_face:
+			local=Vector3(randf_range(-spread,spread),randf_range(-.075,.055),-.070+randf_range(-.014,.010))
+		else:
+			local=Vector3(randf_range(-spread,spread)*1.35,randf_range(-.020,.075),-.100+randf_range(-.012,.014))
+		cum_drops.append({"node":node,"role":"head" if on_face else "chest","local":local,"size":randf_range(.0035,.0095),"life":0.,"on":false})
+
+## Escolhe onde o climax suja conforme o contato corrente.
+func _cum_burst()->void:
+	if cum_root==null:return
+	cum_life=CUM_LIFE
+	var face:bool=not contact.begins_with("breast")
+	var chest:bool=contact.begins_with("breast") or contact==""
+	var seen:={"head":0,"chest":0}
+	for drop in cum_drops:
+		var cap:int=13 if drop.role=="head" else 9
+		var wanted:bool=(drop.role=="head" and face) or (drop.role=="chest" and chest)
+		drop.on=wanted and int(seen[drop.role])<cap
+		if drop.on:
+			seen[drop.role]=int(seen[drop.role])+1
+			drop.life=CUM_LIFE-randf_range(0.,.45)
+			drop.node.visible=true
+		else:
+			drop.node.visible=false
+			drop.life=0.
+
+func _cum_step(dt:float)->void:
+	if cum_root==null or cum_life<=0.:return
+	cum_life=maxf(0.,cum_life-dt)
+	for drop in cum_drops:
+		if not drop.on:continue
+		drop.life=maxf(0.,float(drop.life)-dt)
+		if drop.life<=0.:
+			drop.on=false
+			drop.node.visible=false
+			continue
+		var id:int=int(core.ids.get(drop.role,-1))
+		if id<0:continue
+		var frame:=sk.global_transform*sk.get_bone_global_pose(id)
+		var fade:=clampf(drop.life/.9,0.,1.)
+		var grow:=clampf((CUM_LIFE-float(drop.life))/.14,0.,1.)
+		var squash:=Basis.from_euler(Vector3(randf_range(-.4,.4),randf_range(-.4,.4),0.))
+		var size:float=float(drop.size)*(.35+.65*grow)
+		drop.node.global_transform=Transform3D(frame.basis*squash.scaled(Vector3(size,size*.62,size)),frame*Vector3(drop.local)*core.leg)
+		var mat:StandardMaterial3D=drop.node.material_override
+		mat.albedo_color=Color(.99,.98,.94,.94*fade)
+	if cum_life<=0.:
+		for drop in cum_drops:drop.node.visible=false
 
 func _build_sensor()->void:
 	sensor=Area3D.new()
@@ -330,6 +453,19 @@ func set_enabled(value:bool)->void:
 		satisfaction=0.
 		bar.value=0.
 		present_kind=""
+		climax=0.
+		climax_age=0.
+		shudder=0.
+		breath=0.
+		breath_value=0.
+		oral_follow=0.
+		spread=0.
+		jiggle_phase=0.
+		cum_life=0.
+		_restore_scale("chest")
+		_restore_scale("pelvis")
+		if cum_root!=null:
+			for drop in cum_drops:drop.node.visible=false
 		if camera!=null:attach_to(camera)
 		Reseta()
 	_update_present_hud()
@@ -503,7 +639,8 @@ func _bone_point(role:String,local:Vector3)->Vector3:
 
 func anchor(kind:String)->Vector3:
 	var role:="head" if kind=="oral" else ("chest" if kind.begins_with("breast") else "pelvis")
-	return _bone_point(role,ANCHORS[kind]*core.leg)
+	var local:Vector3=ANCHORS[kind] if ANCHORS.has(kind) else (ANCHORS.breast_l+ANCHORS.breast_r)*.5
+	return _bone_point(role,local*core.leg)
 
 func anchors()->Dictionary:
 	var result:Dictionary={}
@@ -641,6 +778,25 @@ func cancel_touch()->void:
 func touching()->bool:
 	return touch_id!=-99
 
+## A posição da cena diz qual zona é a principal. A âncora correspondente fica
+## mais larga e rende mais; as outras continuam aceitando o jogador forçar.
+func set_zone(kind:String)->void:
+	var before:=zone_mode
+	zone_mode=kind if kind in ["oral","vaginal"] else ""
+	if zone_mode=="":
+		spread=0.
+		jiggle_phase=0.
+		ease_morphs.erase("hip_press")
+	if before=="vaginal" and zone_mode!="vaginal":_restore_scale("pelvis")
+
+func _zone_matches(kind:String)->bool:
+	return zone_mode=="oral" and kind=="oral" or zone_mode=="vaginal" and kind=="vaginal"
+
+func _zone_radius(kind:String)->float:
+	if zone_mode=="":return ZONE_RADIUS
+	if _zone_matches(kind):return ZONE_RADIUS*(1.8 if zone_mode=="oral" else 1.45)
+	return ZONE_RADIUS*.92
+
 func _overlap_kind()->String:
 	var tip_point:=tip.global_position
 	var best:=""
@@ -654,6 +810,7 @@ func _overlap_kind()->String:
 		elif role=="chest":kind="breast"
 		if kind=="":continue
 		var distance:=tip_point.distance_to(anchor(kind))
+		if _zone_matches(kind):distance*=.6
 		if distance<best_distance:
 			best_distance=distance
 			best=kind
@@ -666,7 +823,7 @@ func _zone(kind:String)->Dictionary:
 	var local:Vector3=ANCHORS[kind] if ANCHORS.has(kind) else (ANCHORS.breast_l+ANCHORS.breast_r)*.5
 	var frame:=_bone_frame(role)
 	var forward:=-frame.basis.z.normalized()
-	var point:Vector3=frame*local*core.leg
+	var point:Vector3=frame*(local*core.leg)
 	var offset:=tip.global_position-point
 	var lateral:=(offset-forward*offset.dot(forward)).length()
 	return {"kind":kind,"role":role,"local":local,"point":point,"forward":forward,"depth":offset.dot(forward),"lateral":lateral}
@@ -676,16 +833,22 @@ func stimulate(kind:String,depth_m:float,dt:float)->void:
 	var rate:=RATE_BASE+clampf(depth_m/ZONE_DEPTH,0.,1.)*RATE_DEPTH
 	if kind=="oral":rate*=1.15
 	elif kind=="breast":rate*=.9
+	if _zone_matches(kind):rate*=1.25
 	rate*=clampf(.55+speed*6.,.55,1.7)
 	satisfaction=minf(100.,satisfaction+rate*dt)
 	if satisfaction>=100.:_ejaculate()
 
 func _ejaculate()->void:
-	ejaculation=1.15
+	ejaculation=1.30
+	climax=CLIMAX_TIME
+	climax_age=0.
+	shudder=1.
+	spurt_clock=0.
 	flash=1.
 	satisfaction=100.
 	spray.restart()
 	spray.emitting=true
+	_cum_burst()
 	satisfaction_full.emit()
 	ejaculated.emit()
 
@@ -693,10 +856,20 @@ func step(dt:float)->void:
 	if not enabled or camera==null:return
 	var moved:=tip.global_position.distance_to(last_tip)
 	speed=lerpf(speed,moved/maxf(dt,.001),.25)
+	tip_velocity=tip_velocity.lerp((tip.global_position-last_tip)/maxf(dt,.001),clampf(dt*9.,0.,1.))
 	last_tip=tip.global_position
+	climax=maxf(0.,climax-dt)
+	# O acompanhamento da cabeça cresce com a profundidade e a velocidade reais.
+	var follow_want:=0.
+	if contact=="oral":follow_want=clampf(.25+clampf(depth/ZONE_DEPTH,0.,1.)*.55+clampf(speed*.9,0.,.60),0.,1.)
+	oral_follow=move_toward(oral_follow,follow_want,dt*FOLLOW_EASE)
 	if pivot!=null:pivot.visible=enabled and not (state==State.ATTACHED and (-camera.global_basis.z).y>HIDE_UP)
 	if ejaculation>0.:
 		ejaculation=maxf(0.,ejaculation-dt)
+		spurt_clock-=dt
+		if spurt_clock<=0.:
+			spurt_clock=SPURT_GAP
+			spray.restart()
 		if ejaculation==0.:
 			satisfaction=0.
 			contact=""
@@ -732,19 +905,44 @@ func step(dt:float)->void:
 		flash=maxf(0.,flash-dt*2.)
 		bar.modulate=Color(1.,1.-flash*.45,1.-flash*.35,1.)
 	elif bar!=null:bar.modulate=Color.WHITE
+	_shudder(dt)
+	_breathing(dt)
+	_position_pose(dt)
+	_position_look(dt)
+	_cum_step(dt)
 	_reactions(dt)
 
+func _zone_ok(kind:String,zone:Dictionary)->bool:
+	if zone.is_empty():return false
+	if zone.depth<=-.12 or zone.depth>=ZONE_DEPTH+.06:return false
+	return zone.lateral<_zone_radius(kind)
+
+## Encosta pelo sensor físico; se ele pega um órgão vizinho, a zona medida manda.
 func _attached_contact(dt:float)->String:
 	var kind:=_overlap_kind()
+	if kind!="" and not _zone_ok(kind,_zone(kind)):kind=""
+	if kind=="":
+		var best:=""
+		var best_lateral:=INF
+		for candidate in _contact_kinds():
+			var probe:=_zone(candidate)
+			if not _zone_ok(candidate,probe):continue
+			if probe.lateral>=_zone_radius(candidate)*.9 or probe.lateral>=best_lateral:continue
+			best_lateral=probe.lateral
+			best=candidate
+		kind=best
 	if kind=="":return ""
 	var zone:=_zone(kind)
-	if zone.is_empty() or zone.lateral>=ZONE_RADIUS or zone.depth<=-.045 or zone.depth>=ZONE_DEPTH+.06:return ""
-	depth=clampf(zone.depth,0.,ZONE_DEPTH)
+	if zone.is_empty():return ""
+	depth=clampf(absf(zone.depth),0.,ZONE_DEPTH)
 	if touch_id==-99:
 		var weight:=clampf(1.-absf(zone.depth)/PULL_RANGE,0.,1.)
 		var goal:Vector3=tip.global_position
-		if kind=="oral":goal=zone.point+Vector3(0.,-.02,0.)*core.leg
+		if kind=="oral":
+			# A coroa persegue o tip com uma pequena antecipação do movimento.
+			goal=zone.point+Vector3(0.,-.02,0.)*core.leg+(tip_velocity*.035*oral_follow).limit_length(.02*core.leg)
 		core.apply_grip(zone.role,zone.local*core.leg,goal,dt*weight)
+	_lean(kind,zone,dt)
 	return kind
 
 ## Peça solta ou apresentada: o tip é medido contra a âncora mais próxima.
@@ -754,11 +952,11 @@ func _held_contact(dt:float)->String:
 	for kind in _contact_kinds():
 		var zone:=_zone(kind)
 		if zone.is_empty():continue
-		if zone.lateral>ZONE_RADIUS*1.6 or zone.depth<=-.09 or zone.depth>=ZONE_DEPTH+.09:continue
+		if zone.lateral>_zone_radius(kind)*1.6 or zone.depth<=-.09 or zone.depth>=ZONE_DEPTH+.09:continue
 		if zone.lateral<best_distance:
 			best_distance=zone.lateral
 			best=kind
-			depth=clampf(zone.depth,0.,ZONE_DEPTH)
+			depth=clampf(absf(zone.depth),0.,ZONE_DEPTH)
 	if best=="":return ""
 	var zone:=_zone(best)
 	_lean(best,zone,dt)
@@ -769,7 +967,12 @@ func _contact_kinds()->Array:
 	match present_kind:
 		"oral":return ["oral"]
 		"chest":return ["breast_l","breast_r"]
-	return ["oral","vaginal","breast_l","breast_r"]
+	var kinds:=["oral","vaginal","breast_l","breast_r"]
+	# A zona da posição vai primeiro: em caso de empate, ela vence.
+	if zone_mode in ["oral","vaginal"]:
+		kinds.erase(zone_mode)
+		kinds.push_front(zone_mode)
+	return kinds
 
 ## Fora da boca, a personagem é levada até o eixo. Dentro, o puxão cessa.
 func _grip_host(zone:Dictionary,dt:float)->void:
@@ -777,12 +980,18 @@ func _grip_host(zone:Dictionary,dt:float)->void:
 	var outside:=clampf((zone.depth-.05)/.12,0.,1.)
 	if outside<=0.:return
 	var goal:Vector3=tip.global_position
-	if zone.kind=="oral":goal=zone.point+Vector3(0.,-.02,0.)*core.leg
+	if zone.kind=="oral":goal=zone.point+Vector3(0.,-.02,0.)*core.leg+(tip_velocity*.035*oral_follow).limit_length(.02*core.leg)
 	core.apply_grip(zone.role,zone.local*core.leg,goal,dt*outside*(.35 if present_kind!="" else .7))
 
+## Perto, o puxão trabalha inteiro; a 0,55 m ele cede para o puxão do corpo.
+func _follow_near(zone:Dictionary)->float:
+	return clampf(1.30-pivot.global_position.distance_to(zone.point)/.55,0.,1.)
+
 ## Inclinação da cabeça: a coroa é puxada para o eixo, sem escrever no osso.
+## O ganho e a antecipação crescem com o movimento real, para a boca acompanhar.
 func _lean(kind:String,zone:Dictionary,dt:float)->void:
-	lean=move_toward(lean,1. if kind=="oral" else .45,dt*LEAN_EASE)
+	var want_lean:=1. if kind=="oral" else (.18 if zone_mode=="vaginal" else .45)
+	lean=move_toward(lean,want_lean,dt*LEAN_EASE)
 	if lean<=.01:return
 	var id:int=int(core.ids.get("head",-1))
 	if id<0:return
@@ -790,7 +999,31 @@ func _lean(kind:String,zone:Dictionary,dt:float)->void:
 	var crown:Vector3=sk.global_transform*sk.get_bone_global_pose(id)*local
 	var toward:Vector3=(tip.global_position-crown).normalized()
 	if toward.length_squared()<.0001:return
-	core.apply_grip("head",local,crown+toward*.02*core.leg*lean,dt*.30*lean)
+	var follow:=oral_follow if kind=="oral" else 0.
+	var near:=_follow_near(zone) if kind=="oral" else 1.
+	var lead:Vector3=(tip_velocity*.055*follow).limit_length(.035*core.leg)
+	var gain:=.30+.16*follow*near
+	# A posição já enquadra o tip; a cabeça não precisa correr atrás com força.
+	if zone_mode!="":gain*=.55
+	core.apply_grip("head",local,crown+toward*.02*core.leg*lean+lead,dt*gain*lean)
+	if kind=="oral":_oral_track(zone,dt)
+
+## O queixo procura o eixo da haste. Dá torção lateral e vertical à boca para o
+## tip não escapar no vaivém; só `apply_grip`, nada de osso.
+func _oral_track(zone:Dictionary,dt:float)->void:
+	if oral_follow<=.02 or grip_active:return
+	# Fora da boca o puxão do corpo já leva a cabeça; o queixo só entra no encaixe.
+	if clampf((zone.depth-.05)/.12,0.,1.)>.08:return
+	var id:int=int(core.ids.get("head",-1))
+	if id<0:return
+	var local:Vector3=Vector3(0.,-.085,-.045)*core.leg
+	var jaw:Vector3=sk.global_transform*sk.get_bone_global_pose(id)*local
+	var axis_origin:=pivot.global_position
+	var axis:=-pivot.global_basis.z.normalized()
+	var offset:=jaw-axis_origin
+	var closest:=axis_origin+axis*offset.dot(axis)
+	var near:=_follow_near(zone)
+	core.apply_grip("head",local,jaw+(closest-jaw)*.34*oral_follow*near,dt*TRACK_GAIN*oral_follow*near)
 
 ## O tip vai de encontro ao alvo com a base atrás. O ângulo nasce dessa linha.
 func _grip_goal(dt:float)->void:
@@ -842,8 +1075,8 @@ func _drag_part(dt:float)->void:
 func _mood(logical:String,value:float)->void:
 	if face.has(logical):ease_morphs[face[logical]]=value
 
-## Expressões exageradas do contato. A boca acompanha a profundidade e a posse
-## do eixo; a língua e o olhar só existem nas malhas que têm o canal.
+## Expressões exageradas do contato. A boca acompanha a profundidade real e
+## pulsa no ritmo da sucção; a língua e o olhar crescem com velocidade e barra.
 func _reactions(dt:float)->void:
 	var t:=clampf(depth/ZONE_DEPTH,0.,1.)
 	var mouth:=0.
@@ -853,34 +1086,128 @@ func _reactions(dt:float)->void:
 	var brow:=0.
 	var blush:=0.
 	if contact=="oral":
-		mouth=.42+.42*t
-		tongue=.30+.50*t
-		eye_up=.45+.35*t
-		brow=.35+.35*t
-		blush=.50+.40*t
+		suck_phase+=dt*(SUCK_BASE+clampf(speed,0.,1.6)*SUCK_SPEED)
+		var suck:=1.+.14*sin(suck_phase)+.05*sin(suck_phase*2.3+.7)
+		var fast:=clampf(speed*.45,0.,.28)
+		mouth=clampf((.18+.74*t)*suck*(1.+fast),0.,1.)
+		tongue=clampf(.22+.50*t+.26*clampf(speed*.55,0.,1.)+.10*satisfaction/100.,0.,1.)
+		eye_up=clampf(.42+.38*t,0.,1.)
+		brow=clampf(.32+.40*t,0.,1.)
+		blush=.55+.40*t
 		smile=.10*t
-	elif contact!="":
-		mouth=.14+.24*t
-		eye_up=.20+.30*t
-		brow=.18*t
-		blush=.30+.25*t
+	else:
+		suck_phase+=dt*.7
+		if contact!="":
+			mouth=.14+.24*t
+			eye_up=.20+.30*t
+			brow=.18*t
+			blush=.30+.25*t
+		# Sem contato a respiração alta ainda entreabre a boca.
+		mouth=maxf(mouth,breath_value*.12)
 	if grip_active or touch_part!="":blush=maxf(blush,.32)
 	if satisfaction>60.:blush=maxf(blush,.30+(satisfaction-60.)/40.*.45)
+	if breath_value>.55 and satisfaction>70.:
+		mouth=maxf(mouth,.10+breath_value*.16)
+		tongue=maxf(tongue,.10*breath_value)
 	if touch_pull>.5 and touch_part.begins_with("breast"):mouth=maxf(mouth,.28)
-	_mood("mouth",mouth)
-	_mood("smile",smile)
-	_mood("tongue",tongue)
-	_mood("eye_up",eye_up)
-	_mood("brow",brow)
-	_mood("blush",blush)
+	if climax>0.:
+		# O climax vence o contato: boca escancarada, língua fora e rubor no teto.
+		climax_age+=dt
+		var peak:=clampf(climax/1.7,0.,1.)
+		var surge:=clampf(climax_age/.10,0.,1.)
+		mouth=maxf(mouth,(.86+.14*peak+.08*sin(climax*24.))*surge)
+		tongue=maxf(tongue,.90*surge)
+		eye_up=maxf(eye_up,peak*surge)
+		brow=maxf(brow,.72*surge)
+		blush=maxf(blush,surge)
+		smile=maxf(smile,.30*surge)
+	_mood("mouth",clampf(mouth,0.,1.))
+	_mood("smile",clampf(smile,0.,1.))
+	_mood("tongue",clampf(tongue,0.,1.))
+	_mood("eye_up",clampf(eye_up,0.,1.))
+	_mood("brow",clampf(brow,0.,1.))
+	_mood("blush",clampf(blush,0.,1.))
+	var rate:=3.5 if climax<=0. else 8.
 	for name in ease_morphs:
 		var values:Array=morph_cache.get(name,[])
 		if values.is_empty():continue
 		var actual:float=values[0].mesh.get_blend_shape_value(int(values[0].index))
-		var next:=move_toward(actual,float(ease_morphs[name]),dt*3.5)
+		var next:=move_toward(actual,float(ease_morphs[name]),dt*rate)
 		for item in values:item.mesh.set_blend_shape_value(int(item.index),next)
 	_apply_defaults()
 	blink(dt)
+
+## Respiração visual: o peito incha e sobe. Fica rápida e irregular com a barra
+## alta ou a boca ocupada. Só escala visual e um grip leve; o Active Body segue.
+func _breathing(dt:float)->void:
+	var t:=clampf(depth/ZONE_DEPTH,0.,1.)
+	var busy:=0.
+	if contact=="oral":busy=clampf(.30+t*.70,0.,1.)
+	var want:=clampf(.26+satisfaction*.010,0.,1.)
+	want=maxf(want,busy*.92)
+	if climax>0.:want=1.
+	breath=move_toward(breath,want,dt*BREATH_EASE)
+	var rate:=BREATH_BASE+satisfaction*.003+BREATH_HEAT*busy+BREATH_TENSE*(climax/CLIMAX_TIME)
+	if climax<=0.:rate*=1.+.16*sin(breath_phase*.37)+.10*sin(breath_phase*1.9)
+	breath_phase+=dt*rate
+	breath_value=breath*(.5-.5*cos(breath_phase))
+	_compose_scale("chest")
+	if breath_value<=.02 or core==null:return
+	var id:int=int(core.ids.get("chest",-1))
+	if id<0:return
+	var local:Vector3=Vector3(0.,.10,0.)*core.leg
+	var point:Vector3=sk.global_transform*sk.get_bone_global_pose(id)*local
+	core.apply_grip("chest",local,point+Vector3.UP*.008*core.leg*breath_value,dt*.10*breath_value)
+
+## Reação da posição traseira: abre as nádegas e afasta as coxas pelo grip,
+## rebola o quadril e mantém o volume visual do pelvis. Nada de osso escrito.
+func _position_pose(dt:float)->void:
+	var want:=0.
+	if zone_mode=="vaginal":
+		want=.26
+		if contact=="vaginal":want=clampf(.52+clampf(depth/ZONE_DEPTH,0.,1.)*.34,0.,1.)
+		if ejaculation>0.:want=1.
+	elif zone_mode=="oral" and contact=="oral":want=.48
+	spread=move_toward(spread,want,dt*2.2)
+	if spread<=.01:return
+	for name in HIP_MORPHS:
+		if morph_cache.has(name):ease_morphs[name]=maxf(float(ease_morphs.get(name,0.)),spread)
+	if zone_mode!="vaginal":return
+	var right:=sk.global_basis.x.normalized()
+	for side in [-1.,1.]:
+		var role:="thigh_l" if side<0 else "thigh_r"
+		var id:int=int(core.ids.get(role,-1))
+		if id<0:continue
+		var local:Vector3=Vector3(0.,-.05,0.)*core.leg
+		var point:Vector3=sk.global_transform*sk.get_bone_global_pose(id)*local
+		core.apply_grip(role,local,point+right*side*.075*core.leg*spread,dt*.16*spread)
+	_morph_scale("pelvis",Vector3(1.+spread*.045,1.,1.+spread*.055))
+	jiggle_phase+=dt*(3.4+clampf(speed,0.,1.5)*2.4)
+	var pelvis:RigidBody3D=core.bodies.get("pelvis")
+	if pelvis!=null:pelvis.apply_central_force(right*sin(jiggle_phase)*pelvis.mass*core.gravity*.010*spread)
+
+## Na posição traseira ela olha por cima do ombro para quem está atrás.
+func _position_look(dt:float)->void:
+	if zone_mode!="vaginal" or contact!="vaginal" or climax>0.:return
+	var id:int=int(core.ids.get("head",-1))
+	if id<0:return
+	var local:Vector3=Vector3(0.,.15,0.)*core.leg
+	var crown:Vector3=sk.global_transform*sk.get_bone_global_pose(id)*local
+	var back:=sk.global_basis.z.normalized()
+	var side:=sk.global_basis.x.normalized()
+	core.apply_grip("head",local,crown+(back*.045+side*.05)*core.leg,dt*.16*clampf(.6+spread*.4,0.,1.))
+
+## Tremor curto do corpo na ejaculação. Força central e torque pequenos.
+func _shudder(dt:float)->void:
+	shudder=maxf(0.,shudder-dt*1.65)
+	if shudder<=0. or core==null:return
+	var amp:=shudder*shudder
+	for role in ["pelvis","chest"]:
+		var body:RigidBody3D=core.bodies.get(role)
+		if body==null:continue
+		var push:Vector3=Vector3(randf_range(-1.,1.),randf_range(-.55,.55),randf_range(-1.,1.))*body.mass*core.gravity*.11*amp
+		body.apply_central_force(push)
+		body.apply_torque(Vector3(randf_range(-1.,1.),randf_range(-.5,.5),randf_range(-1.,1.))*body.mass*.022*amp)
 
 ## Malhas MMD desligam a boca e o olho base quando outra expressão entra.
 func _apply_defaults()->void:
@@ -899,6 +1226,10 @@ var blink_clock:=0.
 func blink(dt:float)->void:
 	blink_clock=fmod(blink_clock+dt,4.3)
 	var value:=clampf(1.-absf(blink_clock-4.0)/.09,0.,1.)
+	# No fim do climax os olhos fecham e demoram a abrir.
+	if climax>0.:
+		var shut:=clampf((climax-1.35)/.65,0.,1.)*.72
+		value=maxf(value,shut)
 	for side in ["blink_l","blink_r"]:
 		if face.has(side):_apply_morph(face[side],value*.8)
 
@@ -943,14 +1274,27 @@ func _apply_morph(name:String,value:float)->void:
 		var mesh:MeshInstance3D=item.mesh
 		if is_instance_valid(mesh):mesh.set_blend_shape_value(int(item.index),value)
 
-func _morph_scale(role:String,scale_:Vector3)->void:
+func _pose_scale(role:String)->Vector3:
+	var id:int=int(core.ids.get(role,-1))
+	if id<0:return Vector3.ONE
+	if not rest_scale.has(role):rest_scale[role]=sk.get_bone_pose_scale(id)
+	return rest_scale[role]
+
+## Escala visual sobre o repouso. O volume do toque e a respiração dividem o osso.
+func _compose_scale(role:String)->void:
 	var id:int=int(core.ids.get(role,-1))
 	if id<0:return
-	if not bone_scale.has(role):bone_scale[role]=sk.get_bone_pose_scale(id)
-	sk.set_bone_pose_scale(id,scale_)
+	var base:=_pose_scale(role)
+	var extra:Vector3=extra_scale.get(role,Vector3.ONE)
+	var swell:=1.+breath_value*.052 if role=="chest" else 1.
+	sk.set_bone_pose_scale(id,Vector3(base.x*extra.x*swell,base.y*extra.y*(1.+breath_value*.018),base.z*extra.z*swell))
+
+func _morph_scale(role:String,scale_:Vector3)->void:
+	if int(core.ids.get(role,-1))<0:return
+	extra_scale[role]=scale_
+	_compose_scale(role)
 
 func _restore_scale(role:String)->void:
-	if not bone_scale.has(role):return
-	var id:int=int(core.ids.get(role,-1))
-	if id>=0:sk.set_bone_pose_scale(id,bone_scale[role])
+	extra_scale.erase(role)
+	if rest_scale.has(role):_compose_scale(role)
 

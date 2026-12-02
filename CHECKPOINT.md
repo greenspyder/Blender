@@ -1,3 +1,65 @@
+# ROSE 1.4.4 · Sexual Positions & Per-Position Camera
+
+Branch `rose/adult-gameplay`. Base `1.4.3`. A 1.4.3 permanece intacta.
+
+## Seletor
+
+A aba Ações deixou de listar posturas de teste. O botão agora é **Posição** e abre três posições sexuais: Livre, Oral / Frontal e Traseira / Nádegas. A postura base e o editor de juntas continuam ali, em **Base do corpo**, para ajuste fino. A posição escolhida fica no status e é lembrada entre sessões (`camera/position`). Recentralizar volta para Livre.
+
+## Câmera
+
+Cada posição tem uma estação própria. A câmera não é fixa: o quadro é calculado a partir do próprio tip a cada tique, então o pênis sai enquadrado e o tip cai na âncora da posição, mesmo com a personagem se mexendo. Oral fica em frente ao rosto, com a horizontal do modelo e 12% de elevação; traseira fica atrás e acima, no eixo da pelve. A estação tem piso próprio para não afundar no chão. O jogador ainda inclina ±14° na horizontal e ±10° na vertical; a roda continua aproximando. Entrar numa posição reata a peça se ela estiver solta.
+
+## Zona principal
+
+`adult_interaction.set_zone` marca a zona da posição. Ela ganha raio 1,8 (oral) e 1,45 (vaginal) contra 0,92 das outras, rende 25% mais satisfação e vai primeiro na escolha do contato. A profundidade aceita do encaixe preso foi a -0,045 para -0,12, porque a posição já entrega o tip dentro da âncora. Quando o sensor da haste não toca nada — ou pega um órgão vizinho — a própria zona medida decide; ele cobre só o terço de trás da haste e sozinho nunca alcançava o encaixe das posições. Fora de uma posição os números continuam os de 1.4.3.
+
+## Reação
+
+Na posição traseira a personagem abre as nádegas por `hip_press`/`Butt fix`/`GlutesSize`, afasta as coxas por `apply_grip`, rebola o quadril e olha por cima do ombro para a câmera; o volume do pelvis sobe com leve escala visual. Na oral o peito respira e a boca, a língua e o olhar seguem o contato como em 1.4.3, mas o puxão da cabeça cai à metade para não disputar o enquadramento. O tronco da traseira desce 15° na lombar e 24° no tórax pela referência.
+
+## Integração
+
+A posição não muda o detach: `P` solta a peça e Voltar reata. Satisfação, barra de profundidade, ejaculação, manchas e tremor continuam iguais. As âncoras fora da zona principal continuam aceitando o gesto do jogador.
+
+Verificação nesta sessão, Godot 4.7.2 headless. `adult_position_test` (novo) 0 falhas: entrada nas duas posições, base correta, estação, tip na âncora, contato estável por 60 quadros, satisfação subindo, boca abrindo, peito respirando, limites de mira, raio favorecido maior, nádegas abrindo com a câmera atrás, quadril reagindo, corpo íntegro, detach preservado e câmera parando ao voltar para Livre. `adult_present_test` e `adult_oral_climax_test` 0 falhas. `contact_persist_test`, `direct_touch_test`, `full_body_contact_test` e `player_interface_test` passaram. `adult_gameplay_test` falhou uma vez só no enquadramento da janela headless de 400×400 e `player_interface_test` falhou uma vez no toque da navegação em janela de 64×64; as duas passam em repetição e são conhecidas.
+
+Limitações: sem validação no Android nem captura renderizada. A traseira usa a base inclinada em pé, não quatro apoios; a boca do oral chega ao tip pelo grip da cabeça, com oscilação residual de alguns centímetros. O enquadramento depende de `core.ids` ter `head` e `pelvis`. Só a zona oral/traseira tem reação própria; sentada/titjob continua fora.
+
+---
+
+# ROSE 1.4.3 · Oral Response & Climax
+
+Branch `rose/adult-gameplay`. Base `c47b387` (1.4.2). A 1.4.2 permanece intacta.
+
+## Oral
+
+A cabeça só inclinava por um alvo fixo. Agora o contato oral mede a velocidade do tip e a profundidade, e o ganho do puxão da coroa cresce com os dois. A coroa persegue o tip com uma antecipação limitada a 3,5 cm, e o queixo (ponto local do osso `head`) procura o ponto mais próximo do eixo da haste, o que dá torção lateral e vertical à boca. Tudo continua por `apply_grip`, com o `dt` pesado pelo acompanhamento; nenhum osso é escrito. A antecipação e o rastreio cessam durante o gesto na peça, para o dedo não brigar com a cabeça.
+
+A boca abre de 0,18 a 0,92 com a profundidade real do contato e é multiplicada por uma onda de sucção (2,2 rad/s parado, mais até 8,5 rad/s por unidade de velocidade), limitada a 1. Língua e olhar sobem com a velocidade e com a barra; o rubor acompanha. Com a barra acima de 70% a respiração também entreabre a boca.
+
+## Respiração
+
+O peito incha em escala visual (até 5,2% em X/Z e 1,8% em Y sobre a escala de repouso) e um `apply_grip` leve levanta 8 mm o ponto do tórax. A frequência base é de 1,3 rad/s e sobe com a satisfação, com a boca ocupada e no climax, com modulação irregular por seno. A escala do peito passou a ser composta: repouso × volume do toque × respiração, então segurar o seio e respirar não se atropelam. Desligar o modo restaura a escala de repouso. O `chest` continua sob o Active Body.
+
+## Ejaculação
+
+O jato foi de 18 para 46 partículas, com gravidade global (coordenadas locais desligadas), amortecimento, dispersão menor, velocidade maior e rotação. São cinco pulsos de 0,26 s durante 1,3 s.
+
+Manchas de climax: 22 gotas achatadas presas ao quadro do osso. Treze no rosto, quando o contato não é de seios; nove no peito, no contato de seios ou sem contato. Cada gota sai do `head`/`chest` a cada tick, então acompanha a cabeça e o tórax, cresce em 0,14 s e some em 4,4 s.
+
+Durante 2,4 s a expressão é forçada acima do contato: boca perto de 1, língua fora, olhar no teto, rubor no máximo e testa erguida; os olhos fecham no último terço. O tremor dura cerca de 0,6 s com força central e torque pequenos em pelve e tórax, proporcionais à massa e à gravidade.
+
+Ajustes de teste: o limite de entrega entre os seios subiu de 1,4 para 1,5 raio de zona porque a respiração separa os seios e a peça continua no miolo. Uma linha de depuração dos seios foi mantida.
+
+Verificação nesta sessão, Godot 4.7.2 headless em Windows. `adult_oral_climax_test` (novo) 0 falhas: contato oral, acompanhamento da cabeça, boca por profundidade, variação de sucção sem estouro, respiração com expansão e oscilação do peito, corpo íntegro, climax com expressão, jato e manchas, tremor sem arremesso, fim do climax, manchas removidas, boca relaxada e escala do peito restaurada ao desligar. `adult_present_test` 0 falhas. `adult_gameplay_test` alternou no enquadramento da janela headless de 400×400: uma execução passou inteira e outra falhou só em "objeto inteiro entra na visão normal", como na base. `contact_persist_test`, `immersive_contracts_test`, `player_height_test`, `player_move_test` e `player_interface_test` passaram.
+
+O pacote ganhou a edição `--oral` (`ROSE_1_4_3_Oral_Climax.zip`). Não houve geração de pacote nem commit nesta sessão.
+
+Limitações: sem validação no Android nem captura renderizada. A Rose não tem canais de rubor nem de olhar para cima, então nela a expressão do climax aparece só na boca, no sorriso e na sobrancelha, e o fechar de olhos depende dos `Wink`. As manchas são esferas achatadas sem colisão e sem textura. A respiração é escala visual mais grip, não movimento de costelas. O rastreio da cabeça depende de `core.ids` ter `head` e pode precisar de ajuste em modelo novo.
+
+---
+
 # ROSE 1.4.2 · Presented Prop & Facial Response
 
 Branch `rose/adult-gameplay`. Base `bc709fd` (HEAD remoto conferido antes da alteração; o clone local estava um commit atrás e foi avançado sem force push). A 1.4.1 permanece intacta.

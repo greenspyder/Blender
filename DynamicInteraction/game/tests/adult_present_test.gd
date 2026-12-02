@@ -66,7 +66,9 @@ func run()->void:
 	await occupy(60)
 	var best:=INF
 	for kind in ["breast_l","breast_r"]:best=minf(best,adult._zone(kind).lateral)
-	check(best<adult.ZONE_RADIUS*1.4,"a peça é entregue entre os seios")
+	print("depurar seios · estado ",adult.state," · modo ",adult.present_kind," · ejac ",adult.ejaculation," · lateral ",best," · satisf ",adult.satisfaction)
+	# O peito respira e separa os seios; 1,5 raio ainda é o miolo entre eles.
+	check(best<adult.ZONE_RADIUS*1.5,"a peça é entregue entre os seios")
 	check(adult.contact in ["breast_l","breast_r"],"há contato de seios na apresentação")
 	check(adult.erection<=1.001,"a ereção não estoura")
 	var parked:Vector3=adult.pivot.global_position

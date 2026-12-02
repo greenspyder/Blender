@@ -20,6 +20,8 @@ FREELOOK_PACKAGE_NAME = "ROSE_1_3_6_7_Free_Look_Contact_UI.zip"
 ADAPTIVE_PACKAGE_NAME = "ROSE_1_3_7_Adaptive_Physical_Response.zip"
 HEIGHT_PACKAGE_NAME = "ROSE_Player_Height_Crouch.zip"
 PRESENT_PACKAGE_NAME = "ROSE_1_4_2_Presented_Prop.zip"
+ORAL_PACKAGE_NAME = "ROSE_1_4_3_Oral_Climax.zip"
+POSITIONS_PACKAGE_NAME = "ROSE_1_4_4_Sexual_Positions.zip"
 CONTACT_PACKAGE_NAME = "ROSE_1_3_5_1_5_Physical_Contact_Cloth_Architecture.zip"
 MOBILE_PACKAGE_NAME = "ROSE_1_3_5_1_4_Mobile_Physics_Stabilization.zip"
 EXCLUDED_DIRECTORIES = {"authoring", "tests", "tools", "tutorial", ".godot"}
@@ -182,6 +184,31 @@ Não houve validação desta edição no Android.
 """
 
 
+ORAL_NOTICE = """# ROSE 1.4.3 · Oral Response & Climax
+
+Importe o ZIP no Godot 4.7.2 ou extraia e abra o project.godot na raiz.
+No oral, a cabeça acompanha o vaivém e o queixo procura o eixo da peça.
+A boca abre pela profundidade e pulsa no ritmo da sucção. O peito respira,
+mais rápido com a barra alta. No climax há mais jato, tremor curto, manchas
+no rosto e nos seios e expressão forçada. Nenhum osso é escrito pela peça.
+
+Não houve validação desta edição no Android.
+"""
+
+
+POSITIONS_NOTICE = """# ROSE 1.4.4 · Sexual Positions & Per-Position Camera
+
+Importe o ZIP no Godot 4.7.2 ou extraia e abra o project.godot na raiz.
+Em Ações, o botão Posição abre Oral / Frontal e Traseira / Nádegas. Cada
+posição leva a câmera ao enquadramento dela e a personagem reage na zona
+principal: boca e respiração no oral; nádegas abertas, olhar por cima do
+ombro e quadril na traseira. A mira continua ajustável em poucos graus;
+Voltar ou P soltam a peça.
+
+Não houve validação desta edição no Android.
+"""
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", nargs="?", type=Path)
@@ -201,6 +228,8 @@ def main():
     edition.add_argument("--adaptive", action="store_true")
     edition.add_argument("--height", action="store_true")
     edition.add_argument("--present", action="store_true")
+    edition.add_argument("--oral", action="store_true")
+    edition.add_argument("--positions", action="store_true")
     args = parser.parse_args()
     repo = Path(__file__).resolve().parents[1]
 
@@ -261,6 +290,10 @@ def main():
             filename, notice = HEIGHT_PACKAGE_NAME, HEIGHT_NOTICE
         elif args.present:
             filename, notice = PRESENT_PACKAGE_NAME, PRESENT_NOTICE
+        elif args.oral:
+            filename, notice = ORAL_PACKAGE_NAME, ORAL_NOTICE
+        elif args.positions:
+            filename, notice = POSITIONS_PACKAGE_NAME, POSITIONS_NOTICE
         output = (args.output or Path(filename)).resolve()
         output.parent.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_STORED) as bundle:

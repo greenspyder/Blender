@@ -2,8 +2,11 @@ extends RefCounted
 var ui
 var game
 var poses:Array[Button]=[]
+var positions:Array[Button]=[]
 var pose_grid:=GridContainer.new()
+var pos_grid:=VBoxContainer.new()
 var pose_button:Button
+var base_button:Button
 var edit:=VBoxContainer.new()
 var role:="head"
 var joint_menu:=OptionButton.new()
@@ -15,8 +18,19 @@ var state:Dictionary={}
 func build(owner,parent:Control)->void:
     ui=owner
     game=owner.game
-    pose_button=ui.button(parent,"Postura","Em pé",func():pose_grid.visible=not pose_grid.visible;ui.call_deferred("layout"))
+    pose_button=ui.button(parent,"Posição","Livre",func():pos_grid.visible=not pos_grid.visible;ui.call_deferred("layout"))
     pose_button.alignment=HORIZONTAL_ALIGNMENT_LEFT
+    parent.add_child(pos_grid)
+    pos_grid.hide()
+    for key in game.positions.list():
+        var title:String=game.positions.name_of(key)
+        var b:Button=ui.button(pos_grid,title,title,select_position.bind(key))
+        b.toggle_mode=true
+        b.alignment=HORIZONTAL_ALIGNMENT_LEFT
+        b.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+        positions.append(b)
+    base_button=ui.button(parent,"Base do corpo","",func():pose_grid.visible=not pose_grid.visible;ui.call_deferred("layout"))
+    base_button.alignment=HORIZONTAL_ALIGNMENT_LEFT
     parent.add_child(pose_grid)
     pose_grid.columns=2
     pose_grid.hide()
@@ -41,6 +55,12 @@ func build(owner,parent:Control)->void:
     state=game.action_state()
     for key in state.actions:make_card(parent,key,state.actions[key])
     refresh(state)
+
+func select_position(key:String)->void:
+    if game!=null:game.select_position(key)
+    pos_grid.hide()
+    ui.call_deferred("layout")
+    sync_pose()
 
 func choose_pose(index:int)->void:
     game.select_base(index)
@@ -103,8 +123,13 @@ func refresh(snapshot:Dictionary)->void:
     state=snapshot
     var base:int=state.base
     var name_:String=game.Library.BASES[base]
-    pose_button.text="Postura desejada  ·  "+name_
-    pose_button.icon=ui.Icons.get_icon(name_)
+    var current:String=game.positions.id
+    var keys:Array=game.positions.list()
+    pose_button.text="Posição desejada  ·  "+game.positions.name_of(current)
+    pose_button.icon=ui.Icons.get_icon(game.positions.name_of(current))
+    for i in positions.size():positions[i].set_pressed_no_signal(keys[i]==current)
+    base_button.text="Base do corpo  ·  "+name_
+    base_button.icon=ui.Icons.get_icon(name_)
     for i in poses.size():poses[i].set_pressed_no_signal(i==base)
     if base==5 and not edit.visible:sync_pose()
     edit.visible=base==5
