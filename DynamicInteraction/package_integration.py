@@ -197,20 +197,14 @@ Não houve validação desta edição no Android.
 """
 
 
-POSITIONS_NOTICE = """# ROSE 1.4.9 · posições de apresentação corporal
+POSITIONS_NOTICE = """# ROSE 1.4.9.2 · estabilidade
 
 Importe o ZIP no Godot 4.7.2 ou extraia e abra o project.godot na raiz.
-O seletor ganhou seis posições: cadeira inclinada, de bruços elevada,
-frontal aproximada, frontal baixa, em pé inclinada e sobre superfície.
-Cada uma reusa uma base e uma estação de câmera. A peça nasce na zona
-principal e pode ser solta e reatada. O ajuste fino é grip e morph.
-A oral e a traseira continuam como estavam. A barra de satisfação e as
-partículas não mudaram de fórmula.
-
-A BUBUROSTO em repouso ainda pisca pelo relógio que já existia, sorri pouco,
-mexe a sobrancelha e desvia o olhar. Isso para numa posição, no contato,
-no agarre ou com a peça apresentada. Dentes, língua, cavidade e o
-Mouth_Open01 continuam os da fundação facial. hair11 não foi trocado.
+Soltar olhar guarda o quadro e devolve o mesmo passeio. A altura em pé não
+sobe com a lente. A personagem não acompanha o jogador enquanto a câmera
+anda. As seis apresentações continuam no seletor. Elas alinham a peça sem
+abrir a boca nem herdar o vaivém da oral ou da traseira. A fórmula da barra
+é a mesma e só corre quando a peça se move. hair11 não foi trocado.
 
 Não houve validação no Android.
 """

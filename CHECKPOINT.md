@@ -1,3 +1,17 @@
+# ROSE 1.4.9.2 · estabilidade
+
+Branch `rose/stability-hotfix-1.4.9.2`. A 1.4.9.1 (`c466d39`) foi reprovada no uso real. Sem funcionalidade nova. Referência estável `7c42147`. Sem merge da investigação de colisão do vestuário. XPBD, colisores e a estrutura do Active Body não mudaram.
+
+O que quebrava: Soltar olhar subia a altura em pé a cada ciclo e, numa posição, arrastava o corpo atrás da câmera que passeia. O yaw da estação ficava grudado. Martelar Voltar reiniciava a mistura de 0,45 s. As apresentações herdavam as máquinas da oral e da traseira: a boca abria, as coxas afastavam e a barra enchia parada. Isso brigava com o compositor.
+
+O que fica: a câmera livre não escreve o corpo. A respiração e a vitalidade pausam com o olhar solto; o olho volta ao repouso e o sorriso não é apagado. A peça permanece na lente da estação. A altura em pé só muda no `adopt`. Vinte ciclos não movem a pelve nem sobem o teto. Nas apresentações `Mouth_Open01` fica em 0 e a base pedida permanece. Puxão sexual, abertura de coxas e alimentação oral não correm nessas poses. Os números da barra não mudaram; ela só corre quando a peça se move. Oral e traseira continuam. A fundação facial não foi reaberta. Nenhum osso é escrito.
+
+Verificação no Godot 4.7.2, cena principal, sem dispositivo. `observation_test` 0 (20 ciclos de estação e 20 livres). `stability_hotfix_test` 0 (pelve livre 9 mm, apresentação 10 mm, boca 0 nas seis poses, altura 1,776 dos dois lados). `presentation_position_test` 0. `vitality_test` 0. `adult_position_test` manteve a falha conhecida da câmera traseira; o olho medido ficou em z −0,65, atrás do quadril; a oral abre a boca a 0,76 com a ponta nos lábios. Capturas em `captures/1.4.9.2/`. O peito fica com a boca fechada. O olhar solto deixa o corpo (deriva da pelve 11 mm). Sem prova no Android.
+
+Pacote `ROSE_1_4_9_2_Stability_Hotfix.zip`. O hash entra no commit seguinte. Não substitui `v1.4.9` nem `v1.4.9.1`.
+
+---
+
 # ROSE 1.4.9 · posições de apresentação corporal
 
 Branch `rose/buburosto-character-quality-1.4.9`. As seis posições entram no seletor que já existia, em [sex_positions.gd](DynamicInteraction/game/gameplay/sex_positions.gd). A oral e a traseira continuam como estavam. A barra de satisfação e as partículas não mudaram de fórmula.

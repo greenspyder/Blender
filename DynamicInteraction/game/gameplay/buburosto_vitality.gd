@@ -37,6 +37,10 @@ func glance(time: float) -> Vector2:
 func step(game, dt: float) -> void:
 	if game == null or game.profile == null: return
 	if str(game.profile.character_id) != "buburosto": return
+	# A câmera livre não alimenta sorriso, olhar nem balanço. O osso do olho volta ao repouso.
+	if game.get("observation") != null and bool(game.observation.detached):
+		_eyes(game, Vector2.ZERO)
+		return
 	if not resting(game):
 		_eyes(game, Vector2.ZERO)
 		return

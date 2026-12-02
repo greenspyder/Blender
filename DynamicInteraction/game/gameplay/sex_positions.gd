@@ -151,11 +151,22 @@ func _floor(point:Vector3,clearance:float)->Vector3:
 	return point
 
 func step(dt:float)->void:
+	var parked:=id!="free" and game!=null and game.get("observation")!=null and bool(game.observation.detached)
+	var held_eye:=eye
+	var held_look:=look
 	if id=="free":
 		blend=move_toward(blend,0.,dt*BLEND)
 		if blend<=0.:return
 	else:blend=move_toward(blend,1.,dt*BLEND)
 	want()
+	# Soltar o olhar congela o quadro. A estação não persegue o corpo nem o passeio.
+	if parked:
+		eye=held_eye
+		look=held_look
+		game.framing.station=true
+		game.framing.station_eye=eye
+		game.framing.station_look=look
+		return
 	var ease:=clampf(dt*lerpf(BLEND,TRACK,blend),0.,1.)
 	eye=eye.lerp(want_eye,ease)
 	look=look.lerp(want_look,ease)

@@ -719,7 +719,28 @@ func _place_attached()->void:
 		var basis:=base*rest_basis
 		pivot.global_transform=Transform3D(basis,tip_at-basis*Vector3(0.,0.,-reach))
 		return
+	# Com o olhar solto a peça fica na estação, não na lente que passeia.
+	if _station() and _viewing_free():
+		pivot.global_transform=_lens_transform()*Transform3D(rest_basis,_rest())
+		return
 	pivot.transform=Transform3D(rest_basis,_rest())
+
+## A câmera livre não arrasta a peça. Chamado depois que a lente se move.
+func pin_station_piece()->void:
+	if state!=State.ATTACHED:return
+	if not _viewing_free() or not _station():return
+	_place_attached()
+
+func _viewing_free()->bool:
+	return game!=null and game.framing!=null and bool(game.framing.view_free)
+
+## Ponto que a pose pode olhar. No passeio livre é a estação, nunca a lente.
+func _view_anchor()->Vector3:
+	if _viewing_free() and _station():return game.framing.station_eye
+	return camera.global_position if camera!=null else Vector3.ZERO
+
+func _presenting()->bool:
+	return _present_pose()!=""
 
 ## Avanço corrente do tip além do ponto de chegada, em metros. Positivo é dentro
 ## da boca; a posição soma isto ao `gap` para a peça deslizar sem mexer a lente.
@@ -1162,8 +1183,10 @@ func step(dt:float)->void:
 	if contact!="":
 		# Só rende com o tip de fato encostado: a borda larga da zona ainda
 		# reage, mas não enche a barra sozinha no ar. No oral a borda não basta:
-		# o tip tem de estar passado dos lábios.
-		if _real_contact(contact):stimulate(contact,depth,dt)
+		# o tip tem de estar passado dos lábios. A apresentação alinha a peça;
+		# isso não é vaivém, então a fórmula só corre quando o jogador move.
+		var stroking:=speed>.08 or touch_id!=-99 or grip_active
+		if _real_contact(contact) and (not _presenting() or stroking):stimulate(contact,depth,dt)
 		elif ejaculation<=0.:satisfaction=maxf(0.,satisfaction-DECAY*dt*.5)
 	elif ejaculation<=0.:satisfaction=maxf(0.,satisfaction-DECAY*dt)
 	if touch_id!=-99 and touch_part!="":_drag_part(dt)
@@ -1200,6 +1223,12 @@ func _zone_ok(kind:String,zone:Dictionary)->bool:
 ## vaivém curto; sem contato ele recua até a entrada. A lente não se mexe, só a
 ## peça. `oral_inside` guarda a profundidade assinada para a boca e para a barra.
 func _oral_feeding(dt:float)->void:
+	if _presenting():
+		oral_feed=move_toward(oral_feed,0.,dt*ORAL_FEED_BACK)
+		oral_stroke=move_toward(oral_stroke,0.,dt*ORAL_FEED_BACK)
+		return
+	# O passeio não acumula vaivém. O avanço fica onde o quadro foi solto.
+	if _viewing_free():return
 	var zone:Dictionary=_zone("oral") if zone_mode=="oral" else {}
 	oral_inside=float(zone.get("depth",0.))
 	var want_feed:=0.
@@ -1239,7 +1268,7 @@ func _attached_contact(dt:float)->String:
 	var zone:=_zone(kind)
 	if zone.is_empty():return ""
 	depth=clampf(absf(zone.depth),0.,ZONE_DEPTH)
-	if touch_id==-99:
+	if touch_id==-99 and not _presenting() and not _viewing_free():
 		var weight:=clampf(1.-absf(zone.depth)/PULL_RANGE,0.,1.)
 		var goal:Vector3=tip.global_position
 		if kind=="oral":
@@ -1281,7 +1310,7 @@ func _contact_kinds()->Array:
 
 ## Fora da boca, a personagem é levada até o eixo. Dentro, o puxão cessa.
 func _grip_host(zone:Dictionary,dt:float)->void:
-	if grip_active:return
+	if grip_active or _presenting() or _viewing_free():return
 	var outside:=clampf((zone.depth-.05)/.12,0.,1.)
 	if outside<=0.:return
 	var goal:Vector3=tip.global_position
@@ -1295,6 +1324,9 @@ func _follow_near(zone:Dictionary)->float:
 ## Inclinação da cabeça: a coroa é puxada para o eixo, sem escrever no osso.
 ## O ganho e a antecipação crescem com o movimento real, para a boca acompanhar.
 func _lean(kind:String,zone:Dictionary,dt:float)->void:
+	if _presenting() or _viewing_free():
+		lean=move_toward(lean,0.,dt*LEAN_EASE)
+		return
 	var want_lean:=1. if kind=="oral" else (.18 if zone_mode=="vaginal" else .45)
 	lean=move_toward(lean,want_lean,dt*LEAN_EASE)
 	if lean<=.01:return
@@ -1389,6 +1421,11 @@ func _mood(logical:String,value:float)->void:
 ## procura o tip, lambe de vez em quando e as mãos passam a segurar a haste.
 ## O gesto com intensidade corta tudo em poucos décimos.
 func _autonomy(dt:float)->void:
+	if _presenting() or _viewing_free():
+		auto_near=move_toward(auto_near,0.,dt*AUTO_EASE)
+		auto_nudge=move_toward(auto_nudge,0.,dt*AUTO_CUT_EASE)
+		auto_lick=maxf(0.,auto_lick-dt/maxf(AUTO_LICK_TIME,.001))
+		return
 	var near:=0.
 	if enabled and zone_mode=="oral" and state!=State.DETACHED:
 		var zone:=_zone("oral")
@@ -1486,7 +1523,9 @@ func _reactions(dt:float)->void:
 	var brow:=0.
 	var blush:=0.
 	eye_shut=0.
-	if contact=="oral":
+	# A apresentação alinha a peça. Isso não é um estocada: a boca fica neutra.
+	var shown:=contact if not _presenting() else ""
+	if shown=="oral":
 		suck_phase+=dt*(SUCK_BASE+clampf(speed,0.,1.6)*SUCK_SPEED)
 		var suck:=1.+.14*sin(suck_phase)+.05*sin(suck_phase*2.3+.7)
 		var fast:=clampf(speed*.45,0.,.28)
@@ -1512,13 +1551,13 @@ func _reactions(dt:float)->void:
 	else:
 		suck_phase+=dt*.7
 		oral_gape=maxf(0.,oral_gape-dt*3.)
-		if contact!="":
+		if shown!="":
 			mouth=.14+.24*t
 			eye_up=.20+.30*t
 			brow=.18*t
 			blush=.30+.25*t
-		# Sem contato a respiração alta ainda entreabre a boca.
-		mouth=maxf(mouth,breath_value*.12)
+		# Sem contato a respiração alta ainda entreabre a boca. Na apresentação, não.
+		if not _presenting():mouth=maxf(mouth,breath_value*.12)
 	if grip_active or touch_part!="":blush=maxf(blush,.32)
 	if satisfaction>60.:blush=maxf(blush,.30+(satisfaction-60.)/40.*.45)
 	if breath_value>.55 and satisfaction>70.:
@@ -1543,7 +1582,7 @@ func _reactions(dt:float)->void:
 	_mood("brow",clampf(brow,0.,1.))
 	_mood("brow_tension",clampf((t-.55)/.45,0.,1.) if contact=="oral" else 0.)
 	_mood("blush",clampf(blush,0.,1.))
-	if oral_gape>.30 and contact=="oral":_oral_jaw(dt)
+	if oral_gape>.30 and shown=="oral":_oral_jaw(dt)
 	var rate:=3.5 if climax<=0. else 8.
 	for name in ease_morphs:
 		var values:Array=morph_cache.get(name,[])
@@ -1590,6 +1629,9 @@ func _breathing(dt:float)->void:
 ## Reação da posição traseira: abre as nádegas e afasta as coxas pelo grip,
 ## rebola o quadril e mantém o volume visual do pelvis. Nada de osso escrito.
 func _position_pose(dt:float)->void:
+	if _presenting():
+		spread=move_toward(spread,0.,dt*2.2)
+		return
 	var want:=0.
 	if zone_mode=="vaginal":
 		want=.26
@@ -1619,7 +1661,7 @@ func _position_pose(dt:float)->void:
 ## coroa volta e sobe um pouco, devolvendo o queixo erguido. Só `apply_grip`.
 ## Na posição traseira ela olha por cima do ombro para quem está atrás.
 func _position_look(dt:float)->void:
-	if climax>0.:return
+	if _presenting() or _viewing_free() or climax>0.:return
 	var id:int=int(core.ids.get("head",-1))
 	if id<0:return
 	if zone_mode=="oral" and contact=="oral":
@@ -1648,7 +1690,9 @@ func _present_pose()->String:
 func _presentation(dt:float)->void:
 	if core==null or sk==null:return
 	var pose:=_present_pose()
-	if pose=="":return
+	if pose=="":
+		_rest_chest()
+		return
 	if pose!="chest" and pose!="surface":_rest_chest()
 	var ahead:=_flat(sk.global_basis.z)
 	var posterior:=_flat((anchor("glute_l")+anchor("glute_r"))*.5-anchor("vaginal"))
@@ -1713,7 +1757,7 @@ func _lean_chest(dt:float,meters:float)->void:
 	if id<0:return
 	var local:=Vector3(0.,.06,0.)*float(core.leg)
 	var point:Vector3=sk.global_transform*sk.get_bone_global_pose(id)*local
-	var toward:Vector3=camera.global_position-point
+	var toward:Vector3=_view_anchor()-point
 	toward.y=minf(toward.y,.02)
 	if toward.length_squared()<.0001:return
 	core.apply_grip("chest",local,point+toward.normalized()*meters*float(core.leg),dt*.24)
@@ -1733,7 +1777,7 @@ func _glance_lens(dt:float,lift:float)->void:
 	if id<0:return
 	var local:=Vector3(0.,.14,0.)*float(core.leg)
 	var crown:Vector3=_bone_frame("head")*local
-	var toward:Vector3=camera.global_position-crown
+	var toward:Vector3=_view_anchor()-crown
 	if toward.length_squared()<.0001:return
 	core.apply_grip("head",local,crown+toward.normalized()*.035*float(core.leg)+Vector3.UP*lift*float(core.leg),dt*.16)
 
@@ -1758,18 +1802,18 @@ func _presentation_hands()->Array:
 			for side in [-1.,1.]:
 				var kind:="glute_l" if side<0. else "glute_r"
 				var point:Vector3=anchor(kind)+right*side*.03*float(core.leg)
-				result.append(_hand(point,(camera.global_position-point).normalized(),.55))
+				result.append(_hand(point,(_view_anchor()-point).normalized(),.55))
 		"low":
 			var mouth:Vector3=anchor("oral")
 			for side in [-1.,1.]:
 				var point:Vector3=mouth+right*side*.055*float(core.leg)+Vector3.DOWN*.015*float(core.leg)
-				result.append(_hand(point,(camera.global_position-point).normalized(),.5))
+				result.append(_hand(point,(_view_anchor()-point).normalized(),.5))
 		"chest","surface":
 			for side in [-1.,1.]:
 				var kind:="breast_l" if side<0. else "breast_r"
 				var drop:float=.02 if pose=="chest" else .08
 				var point:Vector3=anchor(kind)+right*side*.08*float(core.leg)+ahead*(.04 if pose=="chest" else .12)*float(core.leg)+Vector3.DOWN*drop*float(core.leg)
-				result.append(_hand(point,(point-camera.global_position).normalized(),.4))
+				result.append(_hand(point,(point-_view_anchor()).normalized(),.4))
 		"chair","stand":
 			var hip:Vector3=anchor("vaginal")
 			for side in [-1.,1.]:

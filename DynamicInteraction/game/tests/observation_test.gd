@@ -43,6 +43,36 @@ func _initialize()->void:
 	var yaw_before:float=framing.yaw
 	framing.aim_view(Vector2(80.,0.))
 	expect(failures,absf(framing.station_yaw)>.01 and is_equal_approx(framing.yaw,yaw_before),"presa, a mira não gira o passeio")
+	var stand0:float=player.stand_height
+	var orbit_yaw:float=framing.yaw
+	var orbit_eye:Vector3=framing.eye
+	for cycle in 20:
+		expect(failures,obs.release(self),"ciclo %d solta"%cycle)
+		framing.eye+=Vector3(.35,.55,-.25)
+		framing.yaw+=28.
+		player.position=framing.eye
+		player.height=framing.eye.y
+		expect(failures,obs.restore(self),"ciclo %d volta"%cycle)
+		expect(failures,is_equal_approx(player.stand_height,stand0),"ciclo %d não sobe a altura em pé"%cycle)
+		expect(failures,is_equal_approx(framing.yaw,orbit_yaw),"ciclo %d devolve o yaw"%cycle)
+		expect(failures,not obs.detached and not framing.view_free,"ciclo %d fecha o passeio"%cycle)
+	framing.station=false
+	positions.id="free"
+	obs.bind(self)
+	framing.eye=orbit_eye
+	framing.yaw=orbit_yaw
+	for cycle in 20:
+		var before:Vector3=framing.eye
+		var before_yaw:float=framing.yaw
+		expect(failures,obs.release(self),"livre %d solta"%cycle)
+		framing.eye+=Vector3(.2,.4,.15)
+		framing.yaw-=22.
+		player.height=3.4
+		expect(failures,obs.restore(self),"livre %d volta"%cycle)
+		for _i in 40:obs.step(self,.05)
+		expect(failures,not obs.detached and framing.eye.distance_to(before)<.05,"livre %d volta ao quadro"%cycle)
+		expect(failures,absf(wrapf(framing.yaw-before_yaw,-180.,180.))<1.,"livre %d devolve o giro"%cycle)
+		expect(failures,is_equal_approx(player.stand_height,stand0),"livre %d conserva a altura"%cycle)
 	print("Observação · ",failures.size())
 	for item in failures:print(" - ",item)
 	quit(0 if failures.is_empty() else 1)

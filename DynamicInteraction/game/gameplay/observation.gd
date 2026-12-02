@@ -31,7 +31,6 @@ func release(game)->bool:
 			framing.pitch=clampf(-rad_to_deg(asin(clampf(dir.y,-1.,1.))),-65.,65.)
 		framing.eye=framing.station_eye
 		game.player.position=framing.eye
-		if framing.eye.y>game.player.stand_height:game.player.stand_height=framing.eye.y
 		game.player.height=clampf(framing.eye.y,game.player.crouch_height,game.player.stand_height)
 	detached=true
 	framing.view_free=true
@@ -40,13 +39,28 @@ func release(game)->bool:
 
 func restore(game)->bool:
 	if game==null or not detached:return false
+	if returning>0.:
+		_finish(game)
+		return true
 	if game.positions.active():
+		# A estação continua dona da lente. O passeio guardado volta, senão o
+		# yaw da estação fica grudado e o próximo ciclo herda o giro.
+		_restore_orbit(game)
 		detached=false
 		game.framing.view_free=false
 		returning=0.
 		return true
 	returning=.45
 	return true
+
+func _restore_orbit(game)->void:
+	var framing=game.framing
+	framing.yaw=saved_yaw
+	framing.pitch=saved_pitch
+	framing.zoom=saved_zoom
+	framing.distance=saved_distance
+	framing.target=saved_target
+	framing.height=saved_height
 
 func bind(game)->void:
 	detached=false
@@ -55,9 +69,10 @@ func bind(game)->void:
 
 func step(game,dt:float)->void:
 	if game==null or returning<=0.:return
-	returning=maxf(0.,returning-dt)
+	var tick:=dt if dt>0. else 1./60.
+	returning=maxf(0.,returning-tick)
 	var framing=game.framing
-	var blend:=1.-exp(-dt*7.)
+	var blend:=1.-exp(-tick*7.)
 	framing.eye=framing.eye.lerp(saved_eye,blend)
 	framing.yaw=lerp_angle(deg_to_rad(framing.yaw),deg_to_rad(saved_yaw),blend)
 	framing.yaw=rad_to_deg(framing.yaw)
@@ -65,22 +80,28 @@ func step(game,dt:float)->void:
 	framing.zoom=lerpf(framing.zoom,saved_zoom,blend)
 	game.player.position=framing.eye
 	game.player.height=framing.eye.y
-	if returning==0.:
-		detached=false
-		framing.view_free=false
-		framing.eye=saved_eye
-		framing.yaw=saved_yaw
-		framing.pitch=saved_pitch
-		framing.zoom=saved_zoom
-		framing.distance=saved_distance
-		framing.target=saved_target
-		framing.height=saved_height
-		game.player.position=framing.eye
-		game.player.height=clampf(framing.eye.y,game.player.crouch_height,game.player.stand_height)
+	if returning==0.:_finish(game)
 
-## Respiração e olhar só fora de uma posição. O Active Body aplica a força.
+func _finish(game)->void:
+	var framing=game.framing
+	returning=0.
+	detached=false
+	framing.view_free=false
+	framing.eye=saved_eye
+	framing.yaw=saved_yaw
+	framing.pitch=saved_pitch
+	framing.zoom=saved_zoom
+	framing.distance=saved_distance
+	framing.target=saved_target
+	framing.height=saved_height
+	game.player.position=framing.eye
+	game.player.height=clampf(framing.eye.y,game.player.crouch_height,game.player.stand_height)
+	game.player.velocity=Vector3.ZERO
+
+## Respiração e olhar só fora de uma posição e com a câmera no quadro.
+## Soltar o olhar não puxa o corpo: a lente livre não é um alvo.
 func rest(game,dt:float)->void:
-	if game==null or game.positions.active():return
+	if game==null or detached or game.positions.active():return
 	if game.core==null or game.core.bodies.is_empty():return
 	breath_phase+=dt*1.15
 	var wave:=.5-.5*cos(breath_phase)

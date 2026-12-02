@@ -710,9 +710,12 @@ func _physics_process(dt:float)->void:
     hip_contact.step(dt)
     cloth.step(dt)
     adult.step(dt)
-    var wish:=stick_wish if stick_wish.length_squared()>0.0001 else keyboard_wish()
+    var wish:=Vector2.ZERO
+    if observation.returning<=0.:
+        wish=stick_wish if stick_wish.length_squared()>0.0001 else keyboard_wish()
     var space=get_world_3d().direct_space_state
     var mask:int=profile.ground_mask if profile!=null else 1
+    if observation.returning>0.:player.velocity=Vector3.ZERO
     var moved:=player.step(space,mask,wish,framing.yaw,dt)
     if moved:
         framing.eye.x=player.position.x
@@ -732,13 +735,15 @@ func _physics_process(dt:float)->void:
         if framing.eye.y<floor_y+player.floor_clearance:
             framing.eye.y=floor_y+player.floor_clearance
             changed=true
-        if framing.eye.y>player.stand_height:player.stand_height=framing.eye.y
+        # A lente não promove a altura em pé. Estação e Soltar olhar acumulavam
+        # esse teto e, no ciclo seguinte, o corpo ia atrás do passeio.
         player.height=clampf(framing.eye.y,player.crouch_height,player.stand_height)
     player.position.y=framing.eye.y
     observation.step(self,dt)
     observation.rest(self,dt)
     vitality.step(self,dt)
     if moved or changed or observation.detached or observation.returning>0.:update_camera()
+    if observation.detached and framing.station and adult!=null:adult.pin_station_piece()
 
 func keyboard_wish()->Vector2:
     var wish:=Vector2.ZERO
