@@ -8,7 +8,39 @@ O que fica: a câmera livre não escreve o corpo. A respiração e a vitalidade 
 
 Verificação no Godot 4.7.2, cena principal, sem dispositivo. `observation_test` 0 (20 ciclos de estação e 20 livres). `stability_hotfix_test` 0 (pelve livre 9 mm, apresentação 10 mm, boca 0 nas seis poses, altura 1,776 dos dois lados). `presentation_position_test` 0. `vitality_test` 0. `adult_position_test` manteve a falha conhecida da câmera traseira; o olho medido ficou em z −0,65, atrás do quadril; a oral abre a boca a 0,76 com a ponta nos lábios. Capturas em `captures/1.4.9.2/`. O peito fica com a boca fechada. O olhar solto deixa o corpo (deriva da pelve 11 mm). Sem prova no Android.
 
-Pacote `ROSE_1_4_9_2_Stability_Hotfix.zip`. O hash entra no commit seguinte. Não substitui `v1.4.9` nem `v1.4.9.1`.
+Pacote `ROSE_1_4_9_2_Stability_Hotfix.zip`, pelo `package_integration.py --positions`, árvore de jogo de `c202e83`. 41.091.858 bytes, SHA-256 `abb2e65708136f27f2253f29aac634930586d82095b820885cf10720dcb3a50d`. Não substitui `v1.4.9` nem `v1.4.9.1`.
+
+---
+
+# ROSE 1.4.9.2 · estabilidade
+
+Branch `rose/stability-hotfix-1.4.9.2`. Base `c466d39` (`v1.4.9.1`). A 1.4.9.1 foi reprovada no Android. Esta edição não acrescenta pose. Não mexe em XPBD, na colisão do vestuário, nos colisores nem na estrutura do Active Body.
+
+## Soltar olhar
+
+O passeio guardava a lente e, no ciclo seguinte, tratava essa lente como altura em pé. A estação acompanhava o corpo, a peça continuava filha da câmera que andava, e o puxão de contato levava a personagem atrás do jogador.
+
+Agora [observation.gd](DynamicInteraction/game/gameplay/observation.gd) devolve o yaw, a altura e a posição do quadro. A velocidade do passeio zera na volta, para o quadro não escorregar. A altura em pé não sobe com a lente. Enquanto o olhar está solto, a respiração e a vitalidade não puxam o corpo; o olho volta ao repouso importado. A estação fica no quadro em que foi solta. A peça é recolocada nessa lente depois que a câmera anda, não no passeio.
+
+## Apresentação
+
+A boca não abre só porque a peça está alinhada. O vaivém oral, o olhar de posição e o espalhar da zona vaginal não entram nessas seis poses. O morph de peito volta a zero ao sair delas, sem apagar um toque que esteja em curso. A fórmula da barra não mudou; na apresentação ela só corre se a peça se mover, se houver toque ou se a haste estiver agarrada. Oral e traseira seguem como estavam.
+
+## Verificação
+
+Godot 4.7.2, Linux, sem aparelho.
+
+`observation_test`, `stability_observation_test`, `presentation_position_test` e `vitality_test`: 0 falhas. O de estabilidade alterna Soltar olhar vinte vezes no livre e vinte na cadeira, com deslocamento, giro e altura. O corpo não acompanha o passeio, a estação não anda e a peça fica na zona. `adult_position_test` continua com a falha já conhecida da câmera atrás das nádegas; o eixo medido é o do esqueleto e a estação traseira ainda usa o da pelve. Não foi mexida.
+
+Capturas da cena principal em `captures/1.4.9.2/corrigido/` e, no commit `7c42147`, em `captures/1.4.9.2/antes/`. Na corrigida, repouso e cadeira ficam com `Mouth_Open01` em 0. No olhar solto a deriva da pelve foi 0; depois de oito idas e voltas, 5 mm, e o quadro voltou. Não é o Galaxy S25.
+
+## Limites
+
+Sem validação no Android. O dente, a língua, o hair11 e a Rosé não entraram. O olhar de vitalidade continua no osso do olho, só no repouso com a câmera no quadro.
+
+## Pacote
+
+`ROSE_1_4_9_2_Stability_Hotfix.zip`, pelo `package_integration.py --positions`. O hash entra no commit seguinte. As releases `v1.4.9` e `v1.4.9.1` permanecem.
 
 ---
 
