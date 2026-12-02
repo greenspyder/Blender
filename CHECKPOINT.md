@@ -12,38 +12,6 @@ Pacote `ROSE_1_4_9_2_Stability_Hotfix.zip`, pelo `package_integration.py --posit
 
 ---
 
-# ROSE 1.4.9.2 · estabilidade
-
-Branch `rose/stability-hotfix-1.4.9.2`. Base `c466d39` (`v1.4.9.1`). A 1.4.9.1 foi reprovada no Android. Esta edição não acrescenta pose. Não mexe em XPBD, na colisão do vestuário, nos colisores nem na estrutura do Active Body.
-
-## Soltar olhar
-
-O passeio guardava a lente e, no ciclo seguinte, tratava essa lente como altura em pé. A estação acompanhava o corpo, a peça continuava filha da câmera que andava, e o puxão de contato levava a personagem atrás do jogador.
-
-Agora [observation.gd](DynamicInteraction/game/gameplay/observation.gd) devolve o yaw, a altura e a posição do quadro. A velocidade do passeio zera na volta, para o quadro não escorregar. A altura em pé não sobe com a lente. Enquanto o olhar está solto, a respiração e a vitalidade não puxam o corpo; o olho volta ao repouso importado. A estação fica no quadro em que foi solta. A peça é recolocada nessa lente depois que a câmera anda, não no passeio.
-
-## Apresentação
-
-A boca não abre só porque a peça está alinhada. O vaivém oral, o olhar de posição e o espalhar da zona vaginal não entram nessas seis poses. O morph de peito volta a zero ao sair delas, sem apagar um toque que esteja em curso. A fórmula da barra não mudou; na apresentação ela só corre se a peça se mover, se houver toque ou se a haste estiver agarrada. Oral e traseira seguem como estavam.
-
-## Verificação
-
-Godot 4.7.2, Linux, sem aparelho.
-
-`observation_test`, `stability_observation_test`, `presentation_position_test` e `vitality_test`: 0 falhas. O de estabilidade alterna Soltar olhar vinte vezes no livre e vinte na cadeira, com deslocamento, giro e altura. O corpo não acompanha o passeio, a estação não anda e a peça fica na zona. `adult_position_test` continua com a falha já conhecida da câmera atrás das nádegas; o eixo medido é o do esqueleto e a estação traseira ainda usa o da pelve. Não foi mexida.
-
-Capturas da cena principal em `captures/1.4.9.2/corrigido/` e, no commit `7c42147`, em `captures/1.4.9.2/antes/`. Na corrigida, repouso e cadeira ficam com `Mouth_Open01` em 0. No olhar solto a deriva da pelve foi 0; depois de oito idas e voltas, 5 mm, e o quadro voltou. Não é o Galaxy S25.
-
-## Limites
-
-Sem validação no Android. O dente, a língua, o hair11 e a Rosé não entraram. O olhar de vitalidade continua no osso do olho, só no repouso com a câmera no quadro.
-
-## Pacote
-
-`ROSE_1_4_9_2_Stability_Hotfix.zip`, pelo `package_integration.py --positions`. O hash entra no commit seguinte. As releases `v1.4.9` e `v1.4.9.1` permanecem.
-
----
-
 # ROSE 1.4.9 · posições de apresentação corporal
 
 Branch `rose/buburosto-character-quality-1.4.9`. As seis posições entram no seletor que já existia, em [sex_positions.gd](DynamicInteraction/game/gameplay/sex_positions.gd). A oral e a traseira continuam como estavam. A barra de satisfação e as partículas não mudaram de fórmula.
