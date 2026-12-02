@@ -11,10 +11,14 @@ var scale_factor:=1.
 func apply(camera:Camera3D)->void:
     camera.global_position=eye_position()
     camera.look_at(target)
-    camera.size=zoom*scale_factor*height/1.04
+    camera.fov=field_of_view()
     var rect:=camera.get_viewport().get_visible_rect().size
-    camera.h_offset=horizontal_share*camera.size*rect.aspect()
-    camera.v_offset=vertical_share*camera.size
+    var span:=zoom*scale_factor*height/1.04
+    camera.h_offset=horizontal_share*span*rect.aspect()
+    camera.v_offset=vertical_share*span
+func field_of_view()->float:
+    var span:=zoom*scale_factor*height/1.04
+    return rad_to_deg(2.*atan((span*.5)/maxf(distance,.2)))
 func eye_position()->Vector3:
     var direction:=Vector3(sin(deg_to_rad(yaw))*cos(deg_to_rad(pitch)),sin(deg_to_rad(pitch)),cos(deg_to_rad(yaw))*cos(deg_to_rad(pitch)))
     return target+direction*distance

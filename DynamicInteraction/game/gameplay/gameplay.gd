@@ -145,9 +145,6 @@ func resize_game()->void:
 func recenter()->void:
     framing.reset()
     player.position=framing.target
-    player.distance=framing.distance
-    player.slide=0.
-    player.approach=0.
     player.velocity=Vector3.ZERO
     update_camera()
     save_preferences()
@@ -639,12 +636,10 @@ func _physics_process(dt:float)->void:
     if player.step(space,mask,wish,framing.yaw,dt):
         framing.target.x=player.position.x
         framing.target.z=player.position.z
-        framing.distance=player.distance
         update_camera()
     else:
         player.position.x=framing.target.x
         player.position.z=framing.target.z
-        player.distance=framing.distance
     player.position.y=framing.target.y
 
 func keyboard_wish()->Vector2:

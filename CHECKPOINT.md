@@ -1,3 +1,15 @@
+# ROSE 1.3.6.6 · Perspective Navigation Refinement
+
+Branch `rose/perspective-navigation-1.3.6.6`. Base `5d49e3f02c3554c5f80fdb07acbe122c058c3302`. A 1.3.6.5 permanece na branch anterior.
+
+A câmera orbital passou de ortográfica para perspectiva, com cerca de 32° de campo vertical no enquadramento inicial. O stick anda no chão: para cima avança, para baixo recua, o lado escorrega e a diagonal soma os dois. A altura não muda. O raio da órbita não é o limite do passeio. Aproximar aumenta a personagem porque a câmera chega perto, sem alterar o campo de visão. Zoom, órbita e recentralização continuam. E e D seguem com a identidade da 1.3.6.5.
+
+Testes de navegação, raio central, identidade e interface passaram. Sem validação no Android.
+
+Limitações: o campo estreita ou abre só pelo zoom e pelo painel, não pelo stick. Não há primeira pessoa. A colisão do passeio continua sendo só o chão.
+
+---
+
 # ROSE 1.3.6.5 · Movement Correction & Contact Identity
 
 Branch `rose/movement-contact-identity-1.3.6.5`. Base `dfb9fb8aafe498cfd9eedd986c736e8f0f3eb621`.

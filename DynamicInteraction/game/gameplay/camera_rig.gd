@@ -21,7 +21,8 @@ func reset_stand()->void:
 
 func apply(camera:Camera3D,framing,_look_at_point:Vector3)->void:
 	if camera==null:return
-	camera.projection=Camera3D.PROJECTION_ORTHOGONAL
+	camera.projection=Camera3D.PROJECTION_PERSPECTIVE
+	camera.keep_aspect=Camera3D.KEEP_HEIGHT
 	camera.near=captured_near
 	camera.far=captured_far
 	framing.apply(camera)
