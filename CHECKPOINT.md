@@ -12,6 +12,8 @@ Barra de satisfação sobe com contato, profundidade e velocidade; no máximo h�
 
 Limitações: malha procedural sem textura; âncoras fixas em metros por osso (ajustar em modelo novo); sem colisão sólida do pênis, só Area/grip; sinergia com vestuário não testada no aparelho.
 
+O ZIP é gerado com separadores `/` (não `\`) para o leitor do Godot manter as pastas. Importação limpa e boot da cena principal sem erros a partir do pacote extraído.
+
 ---
 
 
