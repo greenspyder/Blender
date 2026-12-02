@@ -9,6 +9,7 @@ const InputContract=preload("res://gameplay/input_contract.gd")
 const Intent=preload("res://gameplay/behavioral_intent.gd")
 const PlatformProfile=preload("res://gameplay/platform_profile.gd")
 const Hands=preload("res://gameplay/procedural_hands.gd")
+const Adult=preload("res://gameplay/adult_interaction.gd")
 const Player=preload("res://gameplay/player_controller.gd")
 const Persist=preload("res://gameplay/contact_persist.gd")
 const Gesture=preload("res://gameplay/gesture_kind.gd")
@@ -29,6 +30,7 @@ var camera_rig:=CameraRig.new()
 var intent:=Intent.new()
 var gestures:=Gesture.new()
 var hands:Node3D
+var adult:Node3D
 var player:=Player.new()
 var contacts:=Persist.new()
 var stick_id:=-99
@@ -117,6 +119,10 @@ func _ready()->void:
         camera_rig.captured_far=camera.far
     hands=Hands.new()
     add_child(hands)
+    adult=Adult.new()
+    add_child(adult)
+    adult.configure(self,camera,core,sk,profile,muscles)
+    adult.attach_to(camera)
     apply_graphics()
     interface.bind_game()
     if preferences.get_value("ui","minimal",false)==true:interface.set_minimal(true)
@@ -631,6 +637,7 @@ func _physics_process(dt:float)->void:
     stimulus.step(core,dt)
     hip_contact.step(dt)
     cloth.step(dt)
+    adult.step(dt)
     var wish:=stick_wish if stick_wish.length_squared()>0.0001 else keyboard_wish()
     var space=get_world_3d().direct_space_state
     var mask:int=profile.ground_mask if profile!=null else 1
@@ -678,6 +685,7 @@ func cancel_gestures()->void:
     contact_age.clear()
     release_stick()
     if hands!=null:hands.clear()
+    if adult!=null:adult.cancel_touch()
     if interface!=null:interface.refresh_lock()
 
 func toggle_contact_lock(side:int)->void:
@@ -733,6 +741,12 @@ func retarget_contact(old_id:int,new_id:int)->void:
 func _unhandled_input(event:InputEvent)->void:
     if not ready_to_pose or event.device==InputEvent.DEVICE_ID_EMULATION:return
     if (event is InputEventScreenTouch or event is InputEventMouseButton) and interface.blocks_input(event.position):return
+    if (event is InputEventScreenTouch or event is InputEventMouseButton) and adult!=null and adult.blocks_input(event.position):return
+    if event is InputEventKey and event.pressed and not event.echo:
+        if event.physical_keycode==KEY_P and adult!=null:
+            adult.toggle_attach()
+            get_viewport().set_input_as_handled()
+            return
     if event is InputEventScreenTouch and event.pressed and not event.canceled:
         if claim_stick(event.index,event.position):
             get_viewport().set_input_as_handled()
@@ -755,6 +769,10 @@ func start_gesture(id:int,pixel:Vector2,force_camera:=false)->void:
     if gesture_id!=-2 or camera_gestures.has(id) or (drag_id>=-1 and id==drag_id):return
     if drag_id>=-1 and (force_camera or id<0 or drag_id<0 or second_live()):return
     if camera_gestures.is_empty() and not force_camera:
+        if adult!=null and adult.begin_touch(id,pixel):
+            contact_pixels[id]=pixel
+            get_viewport().set_input_as_handled()
+            return
         if interaction_mode.mode==1 and interaction_mode.begin(camera,pixel):
             gesture_id=id
         else:
@@ -866,6 +884,13 @@ func _input(event:InputEvent)->void:
         else:move_stick(pixel)
         get_viewport().set_input_as_handled()
         return
+    if adult!=null and adult.has_touch(id):
+        if ended:adult.end_touch(id,commit)
+        else:adult.drag_touch(id,pixel)
+        note_travel(id,pixel)
+        contact_pixels[id]=pixel
+        get_viewport().set_input_as_handled()
+        return
     if hip_contact.held.has(id):
         if ended:
             if contacts.retain(int(hip_contact.held[id].get("identity",-1)),commit):hip_contact.held[id].pinned=true
@@ -953,6 +978,8 @@ func hand_contacts()->Array:
         var span:float=Vector3(found[0].point).distance_to(Vector3(found[1].point))
         var open:=clampf(span/.14,.28,1.)
         for item in found:item.aperture=open
+    if adult!=null:
+        found.append_array(adult.hand_points())
     return found
 
 func claim_stick(id:int,pixel:Vector2)->bool:
@@ -976,7 +1003,7 @@ func release_stick()->void:
     if interface!=null:interface.set_knob(Vector2.ZERO)
 
 func touching()->bool:
-    return drag_id!=-2 or gesture_id!=-2 or not second_grip.is_empty() or not hip_contact.held.is_empty()
+    return drag_id!=-2 or gesture_id!=-2 or not second_grip.is_empty() or not hip_contact.held.is_empty() or (adult!=null and adult.touching())
 
 func hand_item(id:int,point:Vector3)->Dictionary:
     var travel:=float(contact_travel.get(id,0.))

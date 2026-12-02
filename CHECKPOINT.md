@@ -1,3 +1,20 @@
+# ROSE 1.4.0 · Adult Gameplay
+
+Branch `rose/adult-gameplay`. Base `f071743` (tag `v1.3.7`). A 1.3.7 permanece intacta.
+
+Visão em primeira pessoa com pênis preso à câmera no rodapé da tela. `P` (PC) ou o botão “Soltar” desprendem o mesh para a raiz mantendo a transformação global; “Voltar” leva a câmera ao ponto deixado e reanexa. O pênis some só quando o olhar sobe.
+
+O tip tem Area/ray contra os segmentos. Boca (`head`) e vagina (`pelvis`) puxam a personagem pelo `apply_grip` do Active Body com profundidade limitada; olhos piscam, a boca abre e as mãos procedurais seguram o eixo. Aproximar do seio também puxa o tórax. Toques no centro de um seio ou de uma nádega seguram aquela parte, separam coxa ou comprimem o volume e o formato (`chest_press`/`Breast fix`, `hip_press`/`Butt fix`). O toque de quadril da 1.3.5 continua ganhando fora do centro da nádega.
+
+Barra de satisfação sobe com contato, profundidade e velocidade; no máximo há partículas no tip e a barra reinicia. Tudo em GDScript; nenhum osso é escrito, só forças e formas visuais.
+
+`adult_gameplay_test` passou, `contact_persist_test` e `immersive_contracts_test` passaram. `hip_contact_gameplay_test` continua falhando só no “impacto” (0,00 mm) mesmo com o sistema adulto desligado; o teste também precisou recalcular `framing.eye` ao virar a câmera. Sem validação no Android e sem captura renderizada.
+
+Limitações: malha procedural sem textura; âncoras fixas em metros por osso (ajustar em modelo novo); sem colisão sólida do pênis, só Area/grip; sinergia com vestuário não testada no aparelho.
+
+---
+
+
 # ROSE 1.3.7 · Adaptive Physical Response
 
 Branch `rose/adaptive-physical-response-1.3.7`. Base `45163ee`.

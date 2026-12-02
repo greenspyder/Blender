@@ -67,6 +67,7 @@ func run()->void:
     g.framing.yaw=180.
     g.framing.zoom=.90
     g.framing.target=g.core.bodies.pelvis.global_position
+    g.framing.eye=g.framing.home_eye()
     g.framing.apply(g.camera)
     await ticks(12)
     var a:=locate(0)
