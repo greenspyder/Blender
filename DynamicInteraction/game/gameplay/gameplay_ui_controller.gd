@@ -12,7 +12,7 @@ var center:Button
 var restore:Button
 var stick:Panel
 var knob:Panel
-var lock_button:Button
+var side_buttons:Array[Button]=[]
 var header:Label
 var scroll:=ScrollContainer.new()
 var content:=VBoxContainer.new()
@@ -121,10 +121,11 @@ func create(owner)->VBoxContainer:
     stick.add_child(knob)
     hud.add_child(stick)
     stick.hide()
-    lock_button=button(hud,"","lock_open",func():game.toggle_contact_lock())
-    lock_button.tooltip_text="Prender contato"
-    lock_button.accessibility_name="Prender contato"
-    lock_button.modulate=Color(1,1,1,.78)
+    for index in 2:
+        var caption:String="E" if index==0 else "D"
+        var side_button:=button(hud,caption,"",Callable(game,"toggle_contact_lock").bind(index))
+        side_button.custom_minimum_size=Vector2(46,46)
+        side_buttons.append(side_button)
     hud.add_child(panel)
     var body:=VBoxContainer.new()
     panel.add_child(body)
@@ -150,7 +151,9 @@ func create(owner)->VBoxContainer:
     return content
 
 func blocks_input(pixel:Vector2)->bool:
-    for node in [panel,rail,center,restore,lock_button]:
+    for node in [panel,rail,center,restore]:
+        if node!=null and node.is_visible_in_tree() and node.get_global_rect().has_point(pixel):return true
+    for node in side_buttons:
         if node!=null and node.is_visible_in_tree() and node.get_global_rect().has_point(pixel):return true
     return false
 
@@ -216,7 +219,7 @@ func layout()->void:
     restore.position=Vector2(left,top)
     restore.size=Vector2(44,44)
     place_stick(left,bottom,portrait)
-    place_lock(left,bottom)
+    place_sides(left,bottom)
     var bounds:=Rect2()
     if compact and portrait:
         var h:=minf(area.size.y*.42,380.)
@@ -269,30 +272,41 @@ func set_knob(wish:Vector2)->void:
     var shown:=Vector2(wish.x,-wish.y)
     knob.position=stick.size*.5-knob.size*.5+shown.limit_length(1.)*radius
 
-func place_lock(left:float,bottom:float)->void:
-    if lock_button==null:return
+func place_sides(left:float,bottom:float)->void:
+    if side_buttons.is_empty():return
     var show:=not panel.visible
-    lock_button.visible=show
-    if not show:return
     var side:=46.
-    lock_button.size=Vector2(side,side)
+    var gap:=8.
+    var width:=side*2.+gap
     var x:=left
     var y:=bottom-side
     if stick!=null and stick.visible:
-        x=stick.position.x+(stick.size.x-side)*.5
+        x=stick.position.x+(stick.size.x-width)*.5
         y=stick.position.y-8.-side
-    lock_button.position=Vector2(x,maxf(y,0.))
-    if Rect2(lock_button.position,lock_button.size).intersects(Rect2(rail.position,rail.size)):
-        lock_button.position.y=maxf(rail.position.y-8.-side,0.)
+    for index in side_buttons.size():
+        var node:Button=side_buttons[index]
+        node.visible=show
+        node.size=Vector2(side,side)
+        node.position=Vector2(x+index*(side+gap),maxf(y,0.))
+    var occupied:=Rect2(side_buttons[0].position,Vector2(width,side))
+    if occupied.intersects(Rect2(rail.position,rail.size)):
+        var lifted:=maxf(rail.position.y-8.-side,0.)
+        for node in side_buttons:node.position.y=lifted
     refresh_lock()
 
 func refresh_lock()->void:
-    if lock_button==null or game==null:return
-    var closed:bool=game.contacts.armed
-    lock_button.icon=Icons.get_icon("lock" if closed else "lock_open")
-    lock_button.modulate=Color(1,.76,.84,1) if closed else Color(1,1,1,.78)
-    lock_button.tooltip_text="Soltar contato" if closed else "Prender contato"
-    lock_button.accessibility_name=lock_button.tooltip_text
+    if side_buttons.is_empty() or game==null:return
+    for index in side_buttons.size():
+        var node:Button=side_buttons[index]
+        var armed:bool=game.contacts.armed[index]
+        var busy:bool=game.side_busy(index)
+        var letter:String="E" if index==0 else "D"
+        node.text=letter
+        if busy:node.modulate=Color(1,.45,.62,1)
+        elif armed:node.modulate=Color(1,.82,.9,.95)
+        else:node.modulate=Color(1,1,1,.5)
+        node.tooltip_text=("Soltar " if armed else "Prender ")+letter
+        node.accessibility_name=node.tooltip_text
 
 func refresh_actions()->void:
     if not game.ready_to_pose:return

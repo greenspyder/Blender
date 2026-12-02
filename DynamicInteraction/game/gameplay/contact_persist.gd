@@ -1,13 +1,14 @@
 extends RefCounted
-## Cadeado aberto repete o gesto. Cadeado fechado segura o contato solto.
-var armed:=false
+## E e D prendem lados diferentes. Um não solta o outro.
+var armed:=[false,false]
 
-func toggle()->bool:
-	armed=not armed
-	return armed
+func toggle(side:int)->bool:
+	armed[side]=not armed[side]
+	return armed[side]
 
-func retain(commit:bool)->bool:
-	return armed and commit
+func retain(side:int,commit:bool)->bool:
+	return side>=0 and side<2 and armed[side] and commit
 
 func disarm()->void:
-	armed=false
+	armed[0]=false
+	armed[1]=false

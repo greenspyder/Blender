@@ -13,6 +13,7 @@ IMMERSIVE_PACKAGE_NAME = "ROSE_1_3_6_Immersive_Interaction.zip"
 INTERACTIVE_PACKAGE_NAME = "ROSE_1_3_6_1_Interactive_Gameplay_Refinement.zip"
 MOVEMENT_PACKAGE_NAME = "ROSE_Player_Movement_Controller.zip"
 PERSISTENT_PACKAGE_NAME = "ROSE_1_3_6_3_Movement_Persistent_Contact.zip"
+REFINED_PACKAGE_NAME = "ROSE_1_3_6_4_Movement_Contact_Refinement.zip"
 CONTACT_PACKAGE_NAME = "ROSE_1_3_5_1_5_Physical_Contact_Cloth_Architecture.zip"
 MOBILE_PACKAGE_NAME = "ROSE_1_3_5_1_4_Mobile_Physics_Stabilization.zip"
 EXCLUDED_DIRECTORIES = {"authoring", "tests", "tools", "tutorial", ".godot"}
@@ -106,6 +107,15 @@ Outro toque no cadeado solta. Trocar de personagem ou sair do app também solta.
 Não houve validação desta edição no Android.
 """
 
+REFINED_NOTICE = """# ROSE 1.3.6.4 · Movement & Independent Contact Refinement
+
+Importe o ZIP no Godot 4.7.2 ou extraia e abra o project.godot na raiz.
+O stick para cima avança no plano, na direção horizontal da câmera, sem mudar a altura.
+E e D prendem contatos diferentes. Um não solta o outro.
+
+Não houve validação desta edição no Android.
+"""
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -119,6 +129,7 @@ def main():
     edition.add_argument("--interactive", action="store_true")
     edition.add_argument("--movement", action="store_true")
     edition.add_argument("--persistent", action="store_true")
+    edition.add_argument("--refined", action="store_true")
     args = parser.parse_args()
     repo = Path(__file__).resolve().parents[1]
 
@@ -165,6 +176,8 @@ def main():
             filename, notice = MOVEMENT_PACKAGE_NAME, MOVEMENT_NOTICE
         elif args.persistent:
             filename, notice = PERSISTENT_PACKAGE_NAME, PERSISTENT_NOTICE
+        elif args.refined:
+            filename, notice = REFINED_PACKAGE_NAME, REFINED_NOTICE
         output = (args.output or Path(filename)).resolve()
         output.parent.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_STORED) as bundle:

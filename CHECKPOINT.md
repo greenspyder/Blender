@@ -1,3 +1,15 @@
+# ROSE 1.3.6.4 · Movement & Independent Contact Refinement
+
+Branch `rose/movement-contact-refinement-1.3.6.4`. Base `d5c50aa84f4e2459daa88a6afe18269c1de94c4b`.
+
+O stick para cima anda no plano, na direção horizontal da câmera. A altura do jogador não muda. O teste mede o deslocamento no mundo, não o desenho do knob. E e D substituem o cadeado: cada um prende e solta o próprio lado. O outro lado continua. Personagem, pausa e rotação ainda soltam os dois. Corpo e vestuário não mudaram.
+
+`contact_persist_test`, `player_move_test` e a interface passaram. Sem validação no Android.
+
+Limitações: o lado segue o eixo lateral da pelve. Dois contatos no mesmo lado compartilham o mesmo botão. Um toque curto ainda não fica preso.
+
+---
+
 # ROSE 1.3.6.3 · Movement & Persistent Contact
 
 Branch `rose/movement-persistent-contact-1.3.6.3`. Base `31c2537ebb613920752301ddaae50c671833a024`.

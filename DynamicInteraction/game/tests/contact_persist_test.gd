@@ -1,29 +1,35 @@
 extends SceneTree
-## O cadeado decide se o contato solto continua. Não usa o corpo.
+## E e D são independentes. O avanço do stick muda o mundo, não a altura.
 
 func _initialize()->void:
 	var failures:PackedStringArray=[]
 	var lock=load("res://gameplay/contact_persist.gd").new()
-	expect(failures,not lock.retain(true),"aberto solta o contato")
-	expect(failures,lock.toggle(),"primeiro toque fecha")
-	expect(failures,lock.retain(true),"fechado segura o contato")
-	expect(failures,not lock.retain(false),"toque cancelado não fica preso")
-	expect(failures,not lock.toggle(),"novo toque abre e libera")
-	expect(failures,not lock.armed,"liberado volta ao gesto comum")
-	lock.toggle()
+	expect(failures,lock.toggle(0) and not lock.armed[1],"E fecha sem prender D")
+	expect(failures,lock.retain(0,true) and not lock.retain(1,true),"só o lado armado segura")
+	expect(failures,lock.toggle(1) and lock.armed[0],"D não abre o E")
+	expect(failures,not lock.retain(0,false),"toque cancelado não fica preso")
+	expect(failures,not lock.toggle(0) and lock.armed[1],"soltar E preserva D")
 	lock.disarm()
-	expect(failures,not lock.armed,"troca de personagem desarma")
+	expect(failures,not lock.armed[0] and not lock.armed[1],"interrupção solta os dois")
 	var player=load("res://gameplay/player_controller.gd").new()
-	var up:Vector2=player.from_screen(Vector2(0,-1),1)
-	var forward:Vector3=player.planar(0,Vector2(0,1))
-	var stick:Vector3=player.planar(0,up)
-	expect(failures,is_equal_approx(up.x,0.) and up.y>0.9,"joystick para cima avança")
-	expect(failures,stick.dot(forward)>0.99,"o avanço acompanha o W")
-	var down:Vector2=player.from_screen(Vector2(0,1),1)
-	expect(failures,down.y<-0.9,"joystick para baixo recua")
-	var right:Vector2=player.from_screen(Vector2(1,0),1)
-	expect(failures,is_equal_approx(right.x,1.) and is_equal_approx(right.y,0.),"horizontal preservado")
-	print("Contato persistente · ",failures.size())
+	player.position=Vector3(0,1.4,0)
+	var moved:bool=player.step(null,1,player.from_screen(Vector2(0,-1),1),35.,0.6)
+	var delta:Vector3=player.position-Vector3(0,1.4,0)
+	var yaw:=deg_to_rad(35.)
+	var depth:=Vector3(-sin(yaw),0,-cos(yaw))
+	expect(failures,moved and delta.length()>0.4,"para cima avança no mundo")
+	expect(failures,is_equal_approx(player.position.y,1.4),"a altura não muda")
+	expect(failures,delta.normalized().dot(depth)>0.99,"o avanço segue a guinada, não a tela")
+	player.position=Vector3.ZERO
+	player.velocity=Vector3.ZERO
+	player.step(null,1,player.from_screen(Vector2(0,1),1),35.,0.6)
+	var back:Vector3=player.position
+	expect(failures,back.normalized().dot(depth)<-0.99,"para baixo recua")
+	player.position=Vector3.ZERO
+	player.velocity=Vector3.ZERO
+	player.step(null,1,player.from_screen(Vector2(1,0),1),0.,0.6)
+	expect(failures,player.position.x>0.4 and is_equal_approx(player.position.z,0.),"a lateral não vira profundidade")
+	print("Refino de movimento e contato · ",failures.size())
 	for item in failures:print(" - ",item)
 	quit(0 if failures.is_empty() else 1)
 
