@@ -24,12 +24,12 @@ Limitações novas: a âncora medida depende do morph de abertura existir na mal
 
 Dois pacotes saem dos workflows desta branch, com a mesma revisão: `.github/workflows/rose-adult-positions.yml` gera `ROSE_1_4_5_Sexual_Positions.zip` e `.github/workflows/rose-adult-underdesk.yml` gera `ROSE_1_4_5_Under_Desk_Autonomy.zip`. Ambos rejeitam o ZIP se a importação limpa ou a sonda de fumaça falharem, e publicam o arquivo sem pasta de embrulho no artefato da execução. O SHA-256 de cada arquivo está no log do passo de geração.
 
-Commit `a632b85`, Godot 4.7.2 headless em Linux, as duas execuções verdes em todos os passos (checkout, Godot, geração do ZIP com CRC e bytes extraídos conferidos, importação limpa, sonda de fumaça e publicação):
+Commit `9e6e522`, Godot 4.7.2 headless em Linux, as duas execuções verdes em todos os passos (checkout, Godot, geração do ZIP com CRC e bytes extraídos conferidos, importação limpa, sonda de fumaça e publicação):
 
-- [Enquadramento e posições](https://github.com/greenspyder/Blender/actions/runs/46876516903) · pacote `ROSE_1_4_5_Sexual_Positions.zip`, 40.583.240 bytes, artefato `15600729078`. A sonda percorre oral e traseira, cobra enquadramento e contato firme nas duas.
-- [Autonomia sob a mesa](https://github.com/greenspyder/Blender/actions/runs/46876517023) · pacote `ROSE_1_4_5_Under_Desk_Autonomy.zip`, 40.583.064 bytes, artefato `15600313028`. A sonda cobra contato oral, proximidade, avanço, saliva e olho no fundo, e a traseira sem saliva.
+- [Enquadramento e posições](https://github.com/greenspyder/Blender/actions/runs/46884349854) · pacote `ROSE_1_4_5_Sexual_Positions.zip`, 40.587.434 bytes, artefato `15604831076`. A sonda percorre oral e traseira, cobra enquadramento e contato firme nas duas.
+- [Autonomia sob a mesa](https://github.com/greenspyder/Blender/actions/runs/46884350223) · pacote `ROSE_1_4_5_Under_Desk_Autonomy.zip`, 40.587.258 bytes, artefato `15605555394`. A sonda cobra contato oral, proximidade, avanço, saliva e olho no fundo, e a traseira sem saliva.
 
-Os artefatos expiram em 02/03/2027. O ensaio é headless; continua sem validação no aparelho.
+Os artefatos expiram em 02/03/2027. O ensaio é headless; continua sem validação no aparelho. O `project.godot` foi reescrito pelo editor 4.7.2 nesta sessão (marcador de versão e configuração de esqueleto); a importação limpa do pacote passou com ele.
 
 ## Autonomia
 
