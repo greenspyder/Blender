@@ -17,10 +17,12 @@ const Interaction=preload("res://gameplay/interaction_mode_manager.gd")
 const UI=preload("res://gameplay/gameplay_ui_controller.gd")
 const Cloth=preload("res://cloth/controller.gd")
 const Positions=preload("res://gameplay/sex_positions.gd")
+const Observation=preload("res://gameplay/observation.gd")
 var character_manager:=preload("res://gameplay/character_manager.gd").new()
 var cloth:=Cloth.new()
 var composer:=Composer.new()
 var positions:=Positions.new()
+var observation:=Observation.new()
 var stimulus:=Stimulus.new()
 var customizations:=Customizations.new()
 var framing:=CameraOverlay.new()
@@ -159,6 +161,7 @@ func resize_game()->void:
 func select_position(next:String)->void:
     if not ready_to_pose or not positions.POSITIONS.has(next):return
     cancel_gestures()
+    observation.bind(self)
     if adult!=null and adult.state!=adult.State.ATTACHED:adult.reattach()
     positions.select(next)
     if next=="free":
@@ -681,12 +684,19 @@ func _exit_tree()->void:
 func needs_diagnostics()->bool:
     return false
 
+func toggle_observation()->void:
+    if observation.detached:observation.restore(self)
+    else:observation.release(self)
+    update_camera()
+    interface.refresh_actions()
+
 func _physics_process(dt:float)->void:
     super(dt)
     if not ready_to_pose:return
     if positions.active():
-        # A posição manda no quadro: a câmera segue a âncora e o jogador não anda.
         positions.step(dt)
+    if positions.active() and not observation.detached:
+        framing.view_free=false
         update_camera()
         player.position=framing.eye
         stimulus.step(core,dt)
@@ -723,7 +733,9 @@ func _physics_process(dt:float)->void:
         if framing.eye.y>player.stand_height:player.stand_height=framing.eye.y
         player.height=clampf(framing.eye.y,player.crouch_height,player.stand_height)
     player.position.y=framing.eye.y
-    if moved or changed:update_camera()
+    observation.step(self,dt)
+    observation.rest(self,dt)
+    if moved or changed or observation.detached or observation.returning>0.:update_camera()
 
 func keyboard_wish()->Vector2:
     var wish:=Vector2.ZERO

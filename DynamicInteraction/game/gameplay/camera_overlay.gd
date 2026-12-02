@@ -24,6 +24,8 @@ var station_push:=0.
 # Deslocamento do tip a partir dos lábios na estação, em metros (positivo é
 # fora). Negativo já é introdução: a peça desliza sem mexer a lente.
 var station_gap:=0.
+# O olhar saiu da estação. A estação continua existindo para a ação.
+var view_free:=false
 const STATION_YAW:=14.
 # Olhar para baixo mostra o quadril e a peça inteira; para cima basta pouco.
 const STATION_PITCH_DOWN:=58.
@@ -31,7 +33,7 @@ const STATION_PITCH_UP:=12.
 func _init()->void:
     eye=home_eye()
 func apply(camera:Camera3D)->void:
-    if station:
+    if station and not view_free:
         var to_target:=station_look-station_eye
         var base:=Basis.looking_at(Vector3.FORWARD if to_target.length_squared()<.000001 else to_target.normalized(),Vector3.UP)
         # Giro no próprio eixo: a lente inclina sem sair do lugar e a peça, presa
@@ -60,7 +62,7 @@ func field_of_view()->float:
 func station_field_of_view()->float:
     return rad_to_deg(2.*atan(tan(deg_to_rad(24.))/maxf(zoom,.2)))
 func aim_view(delta:Vector2)->void:
-    if not station:
+    if not station or view_free:
         orbit(delta)
         return
     station_yaw=clampf(station_yaw-delta.x*.12,-STATION_YAW,STATION_YAW)
@@ -80,6 +82,7 @@ func reset()->void:
     station_shift=0.
     station_push=0.
     station_gap=0.
+    view_free=false
     yaw=26.
     pitch=12.
     zoom=2.62

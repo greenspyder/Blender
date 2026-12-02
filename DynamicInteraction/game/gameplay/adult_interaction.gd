@@ -704,7 +704,8 @@ func _place_attached()->void:
 		# cabeça se mexendo. O eixo mistura a normal do rosto com a direção da
 		# lente para a haste entrar de frente sem ficar de perfil.
 		var mouth:Vector3=anchor("oral")
-		var out:Vector3=(camera.global_position-mouth).normalized()
+		var lens:Vector3=_lens_transform().origin
+		var out:Vector3=(lens-mouth).normalized()
 		var normal:Vector3=_bone_frame("head").basis.z.normalized()
 		var facing:Vector3=(normal*.55+out*.45).normalized()
 		if facing.length_squared()<.000001:facing=out
@@ -724,6 +725,14 @@ func _place_attached()->void:
 ## da boca; a posição soma isto ao `gap` para a peça deslizar sem mexer a lente.
 func oral_advance()->float:
 	return oral_feed+oral_stroke
+
+func _lens_transform()->Transform3D:
+	if camera==null:return Transform3D.IDENTITY
+	if game!=null and game.framing!=null and game.framing.view_free and game.framing.station:
+		var to:Vector3=game.framing.station_look-game.framing.station_eye
+		var dir:Vector3=Vector3.FORWARD if to.length_squared()<.000001 else to.normalized()
+		return Transform3D(Basis.looking_at(dir,Vector3.UP),game.framing.station_eye)
+	return camera.global_transform
 
 ## Estação de posição ativa: o quadro manda e a peça responde ao quadril.
 func _station()->bool:
@@ -1105,7 +1114,7 @@ func step(dt:float)->void:
 	var moved_point:=tip.global_position
 	# Presa à câmera, a peça anda junto com ela: medir o tip no mundo faria a
 	# lente alimentar velocidade e puxão da cabeça, e o rosto tremia ao mirar.
-	if state==State.ATTACHED:moved_point=camera.global_transform*tip.position
+	if state==State.ATTACHED:moved_point=_lens_transform()*tip.position
 	var moved:=moved_point.distance_to(last_tip)
 	speed=lerpf(speed,moved/maxf(dt,.001),.25)
 	tip_velocity=tip_velocity.lerp((moved_point-last_tip)/maxf(dt,.001),clampf(dt*9.,0.,1.))
@@ -1115,7 +1124,7 @@ func step(dt:float)->void:
 	var follow_want:=0.
 	if contact=="oral":follow_want=clampf(.25+clampf(depth/ZONE_DEPTH,0.,1.)*.55+clampf(speed*.9,0.,.60),0.,1.)
 	oral_follow=move_toward(oral_follow,follow_want,dt*FOLLOW_EASE)
-	if pivot!=null:pivot.visible=enabled and not (state==State.ATTACHED and (-camera.global_basis.z).y>HIDE_UP)
+	if pivot!=null:pivot.visible=enabled and not (state==State.ATTACHED and (-_lens_transform().basis.z).y>HIDE_UP)
 	if ejaculation>0.:
 		ejaculation=maxf(0.,ejaculation-dt)
 		spurt_clock-=dt

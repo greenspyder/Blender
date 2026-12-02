@@ -1,4 +1,4 @@
-name: ROSE 1.4.7 under-desk oral package
+name: ROSE 1.4.8 experience package
 on:
   workflow_dispatch:
   push:
@@ -9,6 +9,7 @@ on:
       - DynamicInteraction/game/gameplay/adult_interaction.gd
       - DynamicInteraction/game/gameplay/gameplay.gd
       - DynamicInteraction/game/gameplay/camera_overlay.gd
+      - DynamicInteraction/game/gameplay/observation.gd
       - DynamicInteraction/game/gameplay/ui/actions_view.gd
       - DynamicInteraction/game/gameplay/ui/icons.gd
       - DynamicInteraction/game/tests/adult_underdesk_test.gd
@@ -32,7 +33,7 @@ jobs:
       - name: Generate and verify the under-desk oral ZIP
         shell: bash
         run: |
-          export ROSE_PACKAGE="$RUNNER_TEMP/ROSE_1_4_7_Under_Desk_Oral.zip"
+          export ROSE_PACKAGE="$RUNNER_TEMP/ROSE_1_4_8_Experience_Refinement.zip"
           export ROSE_EXTRACTED="$RUNNER_TEMP/extracted"
           python3 DynamicInteraction/package_integration.py --positions "$ROSE_PACKAGE"
           python3 - <<'PY'
@@ -153,6 +154,6 @@ jobs:
       - name: Publish the single ZIP without a wrapper
         uses: actions/upload-artifact@v7
         with:
-          path: ${{ runner.temp }}/ROSE_1_4_7_Under_Desk_Oral.zip
+          path: ${{ runner.temp }}/ROSE_1_4_8_Experience_Refinement.zip
           archive: false
           if-no-files-found: error

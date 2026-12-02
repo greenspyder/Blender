@@ -21,7 +21,7 @@ ADAPTIVE_PACKAGE_NAME = "ROSE_1_3_7_Adaptive_Physical_Response.zip"
 HEIGHT_PACKAGE_NAME = "ROSE_Player_Height_Crouch.zip"
 PRESENT_PACKAGE_NAME = "ROSE_1_4_2_Presented_Prop.zip"
 ORAL_PACKAGE_NAME = "ROSE_1_4_3_Oral_Climax.zip"
-POSITIONS_PACKAGE_NAME = "ROSE_1_4_7_Under_Desk_Oral.zip"
+POSITIONS_PACKAGE_NAME = "ROSE_1_4_8_Experience_Refinement.zip"
 UNDERDESK_PACKAGE_NAME = POSITIONS_PACKAGE_NAME
 CONTACT_PACKAGE_NAME = "ROSE_1_3_5_1_5_Physical_Contact_Cloth_Architecture.zip"
 MOBILE_PACKAGE_NAME = "ROSE_1_3_5_1_4_Mobile_Physics_Stabilization.zip"
@@ -197,29 +197,16 @@ Não houve validação desta edição no Android.
 """
 
 
-POSITIONS_NOTICE = """# ROSE 1.4.7 · Under-Desk Oral
+POSITIONS_NOTICE = """# ROSE 1.4.8 · Experience & Camera Independence
 
 Importe o ZIP no Godot 4.7.2 ou extraia e abra o project.godot na raiz.
-Em Ações, o botão Posição abre Oral / Frontal e Traseira / Nádegas. Cada
-posição leva a câmera ao enquadramento dela: no oral a lente fica sentada,
-na altura dos olhos e olhando para baixo, com o rosto inteiro e o queixo
-erguido; na traseira, atrás das nádegas abertas. A mira continua ajustável
-em poucos graus; Voltar ou P soltam a peça.
+Em Ações, Soltar olhar separa a câmera da estação. A ação autônoma continua,
+o agachar e o andar seguem, e Voltar ao quadro devolve o enquadramento.
+Isso não é a posição Livre, que interrompe a ação. Em repouso, fora de uma
+posição, o peito respira e o olhar desvia um pouco, só por força do Active Body.
 
-No oral a boca é medida na própria malha, abre com a chegada e escancara
-quando a peça entra. O tip chega à entrada dos lábios e desliza para dentro
-sozinho, com vaivém curto, sem a lente se mexer. A barra só sobe com o tip
-passado dos lábios; fora deles ela segura e recua. Soltar a peça não move o
-quadro e P alterna soltar e reatar.
-
-Com o jogador parado e o tip perto, ela procura a peça sozinha, lambe de vez
-em quando e as mãos passam a segurar a haste. O olho esquerdo fecha, a
-sobrancelha aperta e a língua e o olhar crescem no fundo. Os seios balançam
-e fios de saliva acompanham o vaivém. Qualquer gesto forte corta a
-iniciativa. Tudo só na posição oral.
-
-Esta edição junta os dois pacotes anteriores numa só build: `--positions` e
-`--underdesk` geram o mesmo arquivo.
+O restante desta build é o pacote único da 1.4.7. `--positions` e `--underdesk`
+geram o mesmo arquivo.
 
 Não houve validação desta edição no Android.
 """

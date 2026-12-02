@@ -6,6 +6,7 @@ var positions:Array[Button]=[]
 var pose_grid:=GridContainer.new()
 var pos_grid:=VBoxContainer.new()
 var pose_button:Button
+var look_button:Button
 var base_button:Button
 var edit:=VBoxContainer.new()
 var role:="head"
@@ -20,6 +21,10 @@ func build(owner,parent:Control)->void:
     game=owner.game
     pose_button=ui.button(parent,"Posição","Livre",func():pos_grid.visible=not pos_grid.visible;ui.call_deferred("layout"))
     pose_button.alignment=HORIZONTAL_ALIGNMENT_LEFT
+    look_button=ui.button(parent,"Soltar olhar","",func():
+        game.toggle_observation()
+        refresh(game.action_state()))
+    look_button.alignment=HORIZONTAL_ALIGNMENT_LEFT
     parent.add_child(pos_grid)
     pos_grid.hide()
     for key in game.positions.list():
@@ -127,6 +132,8 @@ func refresh(snapshot:Dictionary)->void:
     var keys:Array=game.positions.list()
     pose_button.text="Posição desejada  ·  "+game.positions.name_of(current)
     pose_button.icon=ui.Icons.get_icon(game.positions.name_of(current))
+    look_button.text="Voltar ao quadro" if game.observation.detached else "Soltar olhar"
+    look_button.tooltip_text="A ação continua. Isto só solta ou devolve a câmera."
     for i in positions.size():positions[i].set_pressed_no_signal(keys[i]==current)
     base_button.text="Base do corpo  ·  "+name_
     base_button.icon=ui.Icons.get_icon(name_)

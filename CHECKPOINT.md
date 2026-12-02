@@ -1,3 +1,15 @@
+# ROSE 1.4.8 · Experience & Camera Independence
+
+Branch `rose/experience-refinement-1.4.8`. Base `949cab4`. A 1.4.7 permanece na branch `rose/adult-gameplay`.
+
+Soltar olhar guarda o quadro e deixa a câmera andar, agachar e girar. A ação autônoma segue com a mesma fase. Voltar ao quadro devolve o enquadramento. A posição Livre continua sendo o que interrompe. Numa estação, a câmera solta não apaga o vão nem o identificador da posição; a peça segue a lente da estação, não o passeio.
+
+Fora de uma posição, o peito respira e a cabeça desvia devagar. Os dois passam por `apply_grip`. Nenhum osso é escrito.
+
+`observation_test` passou. A falha conhecida da câmera atrás das nádegas não foi alterada: o teste mede o eixo Z do esqueleto e a estação traseira ainda usa o eixo da pelve, que muda na inclinação. Sem validação no Android.
+
+---
+
 # ROSE 1.4.7 · Under-Desk Oral
 
 Branch `rose/adult-gameplay`. Base `c9a081c`. A 1.4.6 permanece intacta como histórico, e os dois pacotes dela viram um só a partir daqui.
