@@ -949,6 +949,10 @@ func hand_contacts()->Array:
     for id in hip_contact.held:
         var contact:Dictionary=hip_contact.held[id]
         found.append(hand_item(id,surface_from_pixel(contact.pixel,framing.target)))
+    if found.size()>=2:
+        var span:float=Vector3(found[0].point).distance_to(Vector3(found[1].point))
+        var open:=clampf(span/.14,.28,1.)
+        for item in found:item.aperture=open
     return found
 
 func claim_stick(id:int,pixel:Vector2)->bool:
@@ -994,7 +998,7 @@ func hand_item(id:int,point:Vector3)->Dictionary:
         var step:Vector2=contact_delta.get(id,Vector2.ZERO)
         slide=camera.global_basis.x*step.x+camera.global_basis.y*(-step.y)
         tangent=camera.global_basis.x
-    return {"id":id,"pixel":pointer_pixel(id),"point":point,"on_surface":true,"curl":curl,"normal":normal,"slide":slide,"tangent":tangent}
+    return {"id":id,"pixel":pointer_pixel(id),"point":point,"on_surface":true,"curl":curl,"aperture":clampf(1.-curl*.55,.3,1.),"normal":normal,"slide":slide,"tangent":tangent}
 
 func surface_from_pixel(pixel:Vector2,fallback:Vector3)->Vector3:
     if camera==null:return fallback

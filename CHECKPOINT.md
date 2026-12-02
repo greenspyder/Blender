@@ -1,3 +1,15 @@
+# ROSE 1.3.7 · Adaptive Physical Response
+
+Branch `rose/adaptive-physical-response-1.3.7`. Base `45163ee`.
+
+O pescoço caía porque, sem apoio, a correção da cabeça ficava presa em 24% e o tom muscular não subia com o erro. Agora cabeça, tórax e lombar recebem um torque proporcional ao desvio, com limite e amortecimento. O tom sobe devagar e solta depois que a força some. Sem chão, a parcela do pescoço fica entre 46% e 74%, então a inteligência postural não desliga. Quem aplica o torque continua sendo o Active Body.
+
+As mãos visuais ganharam palma, dedos de comprimentos diferentes e polegar oponível. Cada dedo dobra com atraso próprio, a abertura segue o tamanho entre os contatos, o punho continua na normal da superfície e as juntas têm limite. A malha não guarda o identificador E/D.
+
+Teste de tom, dedos e interface passou. As capturas em `game/captures/1.3.7` mostram a mão aberta e fechada e a curva do pescoço. Este ambiente não tem tela, então não há frame do personagem renderizado. Sem validação no Android.
+
+---
+
 # ROSE 1.3.6.7 · Free Look & Contact UI Refinement
 
 Branch `rose/free-look-contact-ui-1.3.6.7`. Base `8777fc8f7ab79a9ead197596f56d63365948fe59`. A 1.3.6.6 publicada permanece na branch anterior.

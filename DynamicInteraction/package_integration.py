@@ -17,6 +17,7 @@ REFINED_PACKAGE_NAME = "ROSE_1_3_6_4_Movement_Contact_Refinement.zip"
 IDENTITY_PACKAGE_NAME = "ROSE_1_3_6_5_Movement_Contact_Identity.zip"
 PERSPECTIVE_PACKAGE_NAME = "ROSE_1_3_6_6_Perspective_Navigation.zip"
 FREELOOK_PACKAGE_NAME = "ROSE_1_3_6_7_Free_Look_Contact_UI.zip"
+ADAPTIVE_PACKAGE_NAME = "ROSE_1_3_7_Adaptive_Physical_Response.zip"
 CONTACT_PACKAGE_NAME = "ROSE_1_3_5_1_5_Physical_Contact_Cloth_Architecture.zip"
 MOBILE_PACKAGE_NAME = "ROSE_1_3_5_1_4_Mobile_Physics_Stabilization.zip"
 EXCLUDED_DIRECTORIES = {"authoring", "tests", "tools", "tutorial", ".godot"}
@@ -148,6 +149,15 @@ E e D pintam só o próprio contato.
 Não houve validação desta edição no Android.
 """
 
+ADAPTIVE_NOTICE = """# ROSE 1.3.7 · Adaptive Physical Response
+
+Importe o ZIP no Godot 4.7.2 ou extraia e abra o project.godot na raiz.
+A cabeça e o tronco sustentam o desvio sem desligar quando o chão some.
+As mãos articulam e abrem conforme o contato. E e D continuam separados.
+
+Não houve validação desta edição no Android.
+"""
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -165,6 +175,7 @@ def main():
     edition.add_argument("--identity", action="store_true")
     edition.add_argument("--perspective", action="store_true")
     edition.add_argument("--freelook", action="store_true")
+    edition.add_argument("--adaptive", action="store_true")
     args = parser.parse_args()
     repo = Path(__file__).resolve().parents[1]
 
@@ -219,6 +230,8 @@ def main():
             filename, notice = PERSPECTIVE_PACKAGE_NAME, PERSPECTIVE_NOTICE
         elif args.freelook:
             filename, notice = FREELOOK_PACKAGE_NAME, FREELOOK_NOTICE
+        elif args.adaptive:
+            filename, notice = ADAPTIVE_PACKAGE_NAME, ADAPTIVE_NOTICE
         output = (args.output or Path(filename)).resolve()
         output.parent.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_STORED) as bundle:

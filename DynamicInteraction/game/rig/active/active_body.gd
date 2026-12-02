@@ -13,6 +13,7 @@ var groups:Dictionary={}
 var joints:Dictionary={}
 var gain:Dictionary={}
 var support_response:=preload("res://rig/active/support_response.gd").new()
+var postural_hold:=preload("res://rig/active/postural_hold.gd").new()
 var adaptive_stance:=false
 var floor_pose:=false
 var held_roles:Dictionary={}
@@ -213,10 +214,11 @@ func drive(dt:float,stance:Dictionary,support_fraction:float=1.,reference_streng
    rel=parent.global_basis*parent_goal.basis.orthonormalized().inverse()*rel
    spin-=parent.angular_velocity
    if role=="head" and active_support.is_empty():
-    # A reação oposta segue para o tórax, inclusive durante suspensão.
+    # Sem o chão o pescoço continua ativo, mas o tom sobe devagar.
     var upright_error:=target_basis*b.global_basis.inverse()
-    rel=rel.orthonormalized().slerp(upright_error.orthonormalized(),.24)
-    spin+=parent.angular_velocity*.24
+    var share:float=postural_hold.air_share(role)
+    rel=rel.orthonormalized().slerp(upright_error.orthonormalized(),share)
+    spin+=parent.angular_velocity*share
   var q:=rel.orthonormalized().get_rotation_quaternion()
   if q.w<0.:q=-q
   var axis:=Vector3(q.x,q.y,q.z)
@@ -239,6 +241,10 @@ func drive(dt:float,stance:Dictionary,support_fraction:float=1.,reference_streng
     var effort:Vector3=turn.normalized()*2.*atan2(turn.length(),gaze.w)-b.angular_velocity*.15
     torque+=effort*settings.max_torque[g]*authority
    torque=torque.limit_length(settings.max_torque[g]*authority)
+  if role in ["head","chest","lumbar"]:
+   var gap:Vector3=b.global_basis.y.cross(target_basis.y)
+   var extra:Vector3=postural_hold.effort(role,gap,b.angular_velocity,settings.max_torque[g]*authority,dt)
+   torque=(torque+extra).limit_length(settings.max_torque[g]*authority)
   if parent!=null:parent.apply_torque(-torque)
   elif active_support.is_empty():torque=Vector3.ZERO
   if floor_pose and not active_support.is_empty() and role in ["pelvis","chest","lumbar"]:
