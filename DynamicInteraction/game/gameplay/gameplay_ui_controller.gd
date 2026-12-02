@@ -121,11 +121,8 @@ func create(owner)->VBoxContainer:
     stick.add_child(knob)
     hud.add_child(stick)
     stick.hide()
-    for index in 2:
-        var caption:String="E" if index==0 else "D"
-        var side_button:=button(hud,caption,"",Callable(game,"toggle_contact_lock").bind(index))
-        side_button.custom_minimum_size=Vector2(46,46)
-        side_buttons.append(side_button)
+    add_side_button(0)
+    add_side_button(1)
     hud.add_child(panel)
     var body:=VBoxContainer.new()
     panel.add_child(body)
@@ -266,6 +263,16 @@ func place_stick(left:float,bottom:float,portrait_layout:bool)->void:
         stick.position.y=maxf(rail.position.y-8.-side,0.)
     set_knob(Vector2.ZERO)
 
+func add_side_button(index:int)->void:
+    var caption:String="E" if index==0 else "D"
+    var node:=button(hud,caption,"",_press_side.bind(index))
+    node.set_meta("contact_side",index)
+    node.custom_minimum_size=Vector2(46,46)
+    side_buttons.append(node)
+
+func _press_side(index:int)->void:
+    if game!=null:game.toggle_contact_lock(index)
+
 func set_knob(wish:Vector2)->void:
     if knob==null or stick==null:return
     var radius:=stick.size.x*.32
@@ -296,8 +303,8 @@ func place_sides(left:float,bottom:float)->void:
 
 func refresh_lock()->void:
     if side_buttons.is_empty() or game==null:return
-    for index in side_buttons.size():
-        var node:Button=side_buttons[index]
+    for node in side_buttons:
+        var index:int=int(node.get_meta("contact_side"))
         var armed:bool=game.contacts.armed[index]
         var busy:bool=game.side_busy(index)
         var letter:String="E" if index==0 else "D"

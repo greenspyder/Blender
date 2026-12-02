@@ -68,7 +68,8 @@ func _ready()->void:
     profile=prepared_character.profile
     character_manager.capabilities=profile.capabilities()
     framing.height=profile.camera_height
-    framing.target.y=framing.height
+    framing.target=Vector3(0.,framing.height,0.)
+    framing.eye=framing.home_eye()
     postural_intelligence=true
     super()
     if not ready_to_pose:return
@@ -144,7 +145,7 @@ func resize_game()->void:
 
 func recenter()->void:
     framing.reset()
-    player.position=framing.target
+    player.position=framing.eye
     player.velocity=Vector3.ZERO
     update_camera()
     save_preferences()
@@ -634,13 +635,13 @@ func _physics_process(dt:float)->void:
     var space=get_world_3d().direct_space_state
     var mask:int=profile.ground_mask if profile!=null else 1
     if player.step(space,mask,wish,framing.yaw,dt):
-        framing.target.x=player.position.x
-        framing.target.z=player.position.z
+        framing.eye.x=player.position.x
+        framing.eye.z=player.position.z
         update_camera()
     else:
-        player.position.x=framing.target.x
-        player.position.z=framing.target.z
-    player.position.y=framing.target.y
+        player.position.x=framing.eye.x
+        player.position.z=framing.eye.z
+    player.position.y=framing.eye.y
 
 func keyboard_wish()->Vector2:
     var wish:=Vector2.ZERO

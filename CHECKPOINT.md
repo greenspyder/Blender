@@ -1,3 +1,13 @@
+# ROSE 1.3.6.7 · Free Look & Contact UI Refinement
+
+Branch `rose/free-look-contact-ui-1.3.6.7`. Base `8777fc8f7ab79a9ead197596f56d63365948fe59`. A 1.3.6.6 publicada permanece na branch anterior.
+
+A câmera gira no próprio lugar. Arrastar uma área livre muda a visão, não uma órbita em volta da personagem. O stick continua andando no chão conforme a guinada, e a aproximação continua aumentando a personagem pela perspectiva. O botão D deixava o E vermelho porque os dois gestos nasciam no mesmo laço. Cada botão agora carrega o próprio índice. O estado visual lê esse índice, não a posição na tela nem a posição do corpo.
+
+Testes de visão livre, identidade e interface passaram. Sem validação no Android.
+
+---
+
 # ROSE 1.3.6.6 · Perspective Navigation Refinement
 
 Branch `rose/perspective-navigation-1.3.6.6`. Base `5d49e3f02c3554c5f80fdb07acbe122c058c3302`. A 1.3.6.5 permanece na branch anterior.
