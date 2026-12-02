@@ -1,0 +1,6 @@
+chair base 1 tronco 0.99 pelve_y 0.691 apoios palm_l:chão,thigh_l:assento,foot_l:chão,thigh_r:assento,foot_r:chão
+surface base 7 tronco -0.03 pelve_y 0.148 apoios pelvis:chão
+prone base 8 tronco 0.18 pelve_y 0.108 apoios fore_l:chão,palm_l:chão,foot_l:chão,foot_r:chão
+chest_close base 3 tronco 0.96 pelve_y 0.917 apoios foot_l:chão
+low_front base 2 tronco 0.99 pelve_y 0.679 apoios foot_l:chão,foot_r:chão
+stand_lean base 0 tronco 0.98 pelve_y 0.922 apoios foot_l:chão,foot_r:chão

@@ -4,12 +4,12 @@ extends SceneTree
 
 const Game=preload("res://gameplay/main.tscn")
 const SPECS=[
-	{"id":"chair","zone":"vaginal","base":3,"face":"back","above":true},
+	{"id":"chair","zone":"vaginal","base":1,"face":"back","above":true},
 	{"id":"prone","zone":"vaginal","base":8,"face":"back","above":"low"},
 	{"id":"chest_close","zone":"chest","base":3,"face":"front","above":false},
 	{"id":"low_front","zone":"oral","base":2,"face":"front","above":true},
 	{"id":"stand_lean","zone":"vaginal","base":0,"face":"back","above":true},
-	{"id":"surface","zone":"chest","base":3,"face":"front","above":false},
+	{"id":"surface","zone":"chest","base":7,"face":"front","above":true},
 ]
 var failures:=PackedStringArray()
 

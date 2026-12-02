@@ -173,16 +173,62 @@ func select_position(next:String)->void:
         player.height=clampf(framing.eye.y,player.crouch_height,player.stand_height)
         player.velocity=Vector3.ZERO
         update_camera()
+        set_seat_visible(false)
     else:
         framing.zoom=float(positions.POSITIONS[next].zoom)
         framing.station_yaw=0.
         framing.station_pitch=0.
         adult.set_zone(positions.primary())
         var target_base:=int(positions.POSITIONS[next].base)
-        if composer.base!=target_base:select_base(target_base)
+        # A recuperação da cadeira não pode continuar na pose seguinte: o
+        # motor fraco para no meio do giro e o quadril fica no ar.
+        if core!=null and core.state==4 and target_base!=0:
+            recovering=false
+            recovery_time=0.
+            select_state(1)
+        select_base(target_base)
+        place_pose_support(next)
         update_camera()
+    if adult!=null:adult.clear_pose_residual()
     save_preferences()
     interface.refresh_actions()
+
+## A cadeira é o assento que já existe. A altura é a do chão, não a da pelve:
+## copiar a pelve enterrava o banco quando o corpo ainda estava deitado.
+## As outras poses apagam o assento para não herdar um apoio invisível.
+func place_pose_support(next:String)->void:
+    if str(positions.POSITIONS.get(next,{}).get("pose",""))!="chair":
+        set_seat_visible(false)
+        return
+    var length_:=core.leg
+    var face:=sk.global_basis.z
+    face.y=0.
+    if face.length_squared()<.0001:face=Vector3.BACK
+    face=face.normalized()
+    var hip:Vector3=core.bodies.pelvis.global_position
+    var ground_y:float=$Ground.global_position.y
+    # Altura fixa do banco. Usar a pelve atual enterrava o assento quando o
+    # corpo ainda estava no chão.
+    seat.global_position=Vector3(hip.x,ground_y,hip.z)+Vector3.UP*0.50*length_-face*0.18*length_
+    set_seat_visible(true)
+
+## Sentar a partir do chão não desce até o banco: o banco está na altura de
+## quem já está em pé. Enquanto a pelve está baixa a base volta a ser em pé;
+## ao subir, a cadeira recomeça.
+func _raise_before_chair()->void:
+    if positions.id!="chair" or core==null or not ready_to_pose:return
+    var hip_y:float=core.bodies.pelvis.global_position.y
+    if composer.base==1 and hip_y<0.45:
+        var previous:=core.state
+        select_base(0)
+        if not recovering:
+            prior_motor_state=previous if previous in [0,1] else 1
+            recovering=true
+            recovery_time=0.
+        return
+    if composer.base!=1 and hip_y>0.75:
+        select_base(1)
+        place_pose_support("chair")
 
 func recenter()->void:
     select_position("free")
@@ -349,10 +395,16 @@ func select_base(index:int)->void:
         select_reference_mode(ReferenceMode.AUTOMATIC)
         select_move(6 if index==1 else (1 if index==4 else 0))
     if ready_to_pose and (index>=6 or core.floor_pose):
-        transition_duration=maxf(transition_seconds,1.15)
+        var seconds:=1.15
+        # Deitada e de bruços, vindas de pé, precisam de tempo para soltar
+        # os pés. Sem isso o tronco para dobrado e a pelve não chega ao chão.
+        if positions.id=="surface":seconds=3.4
+        elif positions.id=="prone":seconds=2.6
+        transition_duration=maxf(transition_seconds,seconds)
     interface.refresh_actions()
 
 func tick(dt:float)->void:
+    _raise_before_chair()
     if rise_from_knees>0.:
         rise_from_knees=maxf(0.,rise_from_knees-dt)
         super(dt)
@@ -385,6 +437,16 @@ func tick(dt:float)->void:
         # limite do pescoço; o grip da estação só refina por cima da referência.
         request.chest=Vector3(-3.,0.,0.)
         request.head=Vector3(-30.,0.,0.)
+    elif positions.id=="surface":
+        # Deitada no chão, pernas quase retas. O encolhimento genérico do
+        # deitar, somado à cadeira, deixava o quadril dobrado fora do chão.
+        request.head=Vector3(-18.,0.,0.)
+        request["arm_l"]=Vector3(40.,16.,0.)
+        request["arm_r"]=Vector3(40.,16.,0.)
+        request["hip_l"]=Vector3(-6.,0.,0.)
+        request["hip_r"]=Vector3(-6.,0.,0.)
+        request["knee_l"]=Vector3(4.,0.,0.)
+        request["knee_r"]=Vector3(4.,0.,0.)
     composer.apply(request,core.leg)
     solver.apply(request,Vector2.ZERO,dt)
     var pelvis:=solver.pose("pelvis")
@@ -410,7 +472,17 @@ func fit_floor_reference(kneeling:bool,lift_only:=false)->void:
     var floor_coordinate:=normal.dot(ground.global_position)
     var clearance:=0.
     if not transition_from.is_empty() and not kneeling and not lift_only:
-        clearance=sin(PI*clampf(transition_elapsed/transition_duration,0.,1.))*.16*core.leg
+        var amplitude:=.16
+        if positions.id=="surface":amplitude=.58
+        elif positions.id=="prone":amplitude=.42
+        clearance=sin(PI*clampf(transition_elapsed/transition_duration,0.,1.))*amplitude*core.leg
+    # Se ainda está de bruços quando a pose pedida é de costas, um segundo
+    # alívio curto deixa o giro acabar. Não fica ligado depois que o tronco deita.
+    if positions.id=="surface" and not kneeling and floor_entry_time>transition_duration and floor_entry_time<6.4:
+        var hip:Vector3=core.bodies.pelvis.global_position
+        var chest:Vector3=core.bodies.chest.global_position
+        if (chest-hip).normalized().dot(Vector3.UP)>0.02:
+            clearance=maxf(clearance,.32*core.leg)
     var shift:=floor_coordinate-lowest-core.leg*.002+clearance
     if lift_only:shift=maxf(0.,shift)
     pelvis.origin+=sk.global_basis.inverse()*normal*shift
@@ -449,6 +521,14 @@ func adjust_reference(dt:float)->void:
     if positions.id=="oral" and not recovering:
         preview.chest+=Vector3(-3.,0.,0.)
         preview.head+=Vector3(-30.,0.,0.)
+    # Distinção das apresentações em pé e inclinada. Só a referência do
+    # compositor: nenhum deslocamento que tire os pés do chão.
+    if positions.id=="stand_lean" and not recovering:
+        preview.lumbar+=Vector3(16.,0.,0.)
+        preview.chest+=Vector3(18.,0.,0.)
+        preview.head+=Vector3(-6.,0.,0.)
+    elif positions.id=="chest_close" and not recovering:
+        preview.head+=Vector3(-14.,0.,0.)
     var base_height:float=preview.travel.y
     composer.apply(preview,balance.length_scale)
     last_action_height=(preview.travel.y-base_height)/balance.length_scale

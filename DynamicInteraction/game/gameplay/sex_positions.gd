@@ -16,14 +16,16 @@ const POSITIONS:={
 	# na entrada dos lábios e o avanço da peça o introduz a partir daí.
 	"oral":{"name":"Oral / Frontal","primary":"oral","base":6,"zoom":.62,"reach":.58,"height":.17,"floor":.05,"push":.018,"lens":.235,"shift":.09,"gap":.022,"hip":true},
 	"rear":{"name":"Traseira / Nádegas","primary":"vaginal","base":3,"zoom":1.50,"reach":.60,"height":.16,"floor":.10,"push":.045},
-	# Apresentação corporal. A base é a do compositor. `face` escolhe o lado da
-	# estação e `pose` pede o ajuste por grip, sem escrever osso.
-	"chair":{"name":"Cadeira inclinada","primary":"vaginal","base":3,"zoom":1.05,"reach":.52,"height":.22,"floor":.08,"push":.035,"face":"back","pose":"chair"},
+	# Apresentação corporal. A base é a do compositor e precisa ser a que o
+	# corpo consegue sustentar. Cadeira usa o assento. De bruços e deitada
+	# usam o chão. Inclinação e agachada ficam nos pés. `pose` só pede morph
+	# e mãos; não levanta o corpo no ar.
+	"chair":{"name":"Cadeira inclinada","primary":"vaginal","base":1,"zoom":1.05,"reach":.52,"height":.22,"floor":.08,"push":.035,"face":"back","pose":"chair"},
 	"low_front":{"name":"Frontal baixa","primary":"oral","base":2,"zoom":.92,"reach":.44,"height":.11,"floor":.06,"push":.02,"shift":.03,"face":"front","pose":"low"},
 	"prone":{"name":"De bruços elevada","primary":"vaginal","base":8,"zoom":1.15,"reach":.42,"height":.02,"floor":.04,"push":.04,"face":"back","pose":"prone"},
 	"stand_lean":{"name":"Em pé inclinada","primary":"vaginal","base":0,"zoom":1.15,"reach":.56,"height":.10,"floor":.10,"push":.035,"face":"back","pose":"stand"},
 	"chest_close":{"name":"Frontal aproximada","primary":"chest","base":3,"zoom":.72,"reach":.34,"height":-.14,"floor":.06,"push":.025,"shift":.02,"face":"front","pose":"chest"},
-	"surface":{"name":"Sobre superfície","primary":"chest","base":3,"zoom":.95,"reach":.46,"height":.04,"floor":.07,"push":.03,"face":"front","pose":"surface"},
+	"surface":{"name":"Sobre superfície","primary":"chest","base":7,"zoom":.95,"reach":.46,"height":.20,"floor":.08,"push":.03,"face":"front","pose":"surface"},
 }
 const ORDER:=["free","oral","rear","chair","low_front","prone","stand_lean","chest_close","surface"]
 const BLEND:=2.4

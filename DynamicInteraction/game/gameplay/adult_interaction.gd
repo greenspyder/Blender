@@ -1681,58 +1681,36 @@ func _position_look(dt:float)->void:
 	var side:=sk.global_basis.x.normalized()
 	core.apply_grip("head",local,crown+(back*.045+side*.05)*core.leg,dt*.16*clampf(.6+spread*.4,0.,1.))
 
-## Apresentação corporal. A base do compositor já deixou o tronco; aqui só
-## força, morph e a câmera. Não escreve osso e não mexe na oral nem na traseira.
+## Apresentação corporal. A postura é a base do compositor e o apoio real
+## (assento ou chão). Aqui só morph e mãos. Um grip para cima deixava a
+## cadeira, a superfície e o de bruços suspensos, e o alvo travado no meio
+## da transição contaminava a pose seguinte.
 func _present_pose()->String:
 	if game==null or not ("positions" in game) or game.positions==null:return ""
 	return str(game.positions.POSITIONS.get(game.positions.id,{}).get("pose",""))
 
-func _presentation(dt:float)->void:
+func clear_pose_residual()->void:
+	_nudge_pose=""
+	_nudge_age=0.
+	_nudge_goal.clear()
+	_rest_chest()
+	spread=0.
+	lean=0.
+
+func _presentation(_dt:float)->void:
 	if core==null or sk==null:return
 	var pose:=_present_pose()
-	if pose=="":
-		_nudge_pose=""
-		_nudge_age=0.
-		_nudge_goal.clear()
-		_rest_chest()
-		return
 	if pose!=_nudge_pose:
-		_nudge_pose=pose
+		if _nudge_pose!="" or pose=="":_rest_chest()
+		spread=0.
+		lean=0.
 		_nudge_age=0.
 		_nudge_goal.clear()
-	if pose!="chest" and pose!="surface":_rest_chest()
-	elif pose=="chest":_show_chest(.28)
-	else:_show_chest(.16)
-	# O passeio não é alvo. A pose só puxa com a câmera de volta no quadro.
-	if _viewing_free():return
-	_nudge_age+=dt
-	# O viés espera a troca de base começar e, a partir daí, fica num ponto
-	# do mundo. Sem isso o deslocamento é somado de novo e o corpo caminha.
-	if _nudge_goal.is_empty() and _nudge_age<.45:return
-	var ahead:=_flat(sk.global_basis.z)
-	var posterior:=_flat((anchor("glute_l")+anchor("glute_r"))*.5-anchor("vaginal"))
-	match pose:
-		"chair":
-			_lift_pelvis(dt,.04)
-			_open_thighs(dt,.06)
-			_lean_along(dt,ahead,.05)
-			_glance(dt,posterior,.05,sk.global_basis.x,.04)
-		"prone":
-			_lift_pelvis(dt,.05)
-			_open_thighs(dt,.07)
-			_glance(dt,posterior,.03,sk.global_basis.x,.045)
-		"stand":
-			_lean_along(dt,ahead,.07)
-			_open_thighs(dt,.035)
-			_glance(dt,ahead,.025,-Vector3.UP,.03)
-		"chest":
-			_lean_chest(dt,.06)
-			_glance_lens(dt,.02)
-		"surface":
-			_lean_along(dt,ahead,.06)
-			_glance(dt,-Vector3.UP,.04,ahead,.02)
-		"low":
-			_glance_lens(dt,.015)
+		_nudge_pose=pose
+	if pose=="":return
+	if pose=="chest":_show_chest(.28)
+	elif pose=="surface":_show_chest(.16)
+	else:_rest_chest()
 
 var _nudge_pose:=""
 var _nudge_age:=0.
