@@ -11,7 +11,10 @@ extends RefCounted
 
 const POSITIONS:={
 	"free":{"name":"Livre","primary":"","base":-1,"zoom":2.62,"reach":.52,"height":.10,"floor":.06,"push":.045},
-	"oral":{"name":"Oral / Frontal","primary":"oral","base":6,"zoom":.85,"reach":.58,"height":.0,"floor":.05,"push":.018,"lens":.13,"shift":.05,"hip":true},
+	# Quadro sob a mesa: sentado, olhando para baixo na cara dela. O `height`
+	# eleva a lente acima da boca e o `shift` desce o quadro. O `gap` deixa o tip
+	# a poucos centímetros dos lábios, nunca cravado neles na chegada.
+	"oral":{"name":"Oral / Frontal","primary":"oral","base":6,"zoom":.62,"reach":.58,"height":.125,"floor":.05,"push":.018,"lens":.190,"shift":.100,"gap":.050,"hip":true},
 	"rear":{"name":"Traseira / Nádegas","primary":"vaginal","base":3,"zoom":1.50,"reach":.60,"height":.16,"floor":.10,"push":.045},
 }
 const ORDER:=["free","oral","rear"]
@@ -94,7 +97,10 @@ func want()->void:
 	if bool(spec.get("hip",false)):
 		var distance:float=adult.cam_reach()+float(spec.push)+float(spec.get("lens",0.))
 		want_eye=_floor(point-direction*distance,float(spec.floor))
-		game.framing.station_push=distance
+		# O tip nasce à frente dos lábios, na distância de conforto; sem isso ele
+		# é cravado na âncora e parece colado. O quadro não depende disso: a
+		# lente continua na mesma distância da boca.
+		game.framing.station_push=maxf(distance-float(spec.get("gap",0.)),.05)
 	else:
 		want_eye=_floor(point-basis*adult.cam_tip()-direction*float(spec.push),float(spec.floor))
 		game.framing.station_push=-1.

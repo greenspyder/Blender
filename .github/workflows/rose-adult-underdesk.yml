@@ -1,4 +1,4 @@
-name: ROSE 1.4.5 under-desk package
+name: ROSE 1.4.6 under-desk package
 on:
   workflow_dispatch:
   push:
@@ -27,7 +27,7 @@ jobs:
       - name: Generate and verify the under-desk ZIP
         shell: bash
         run: |
-          export ROSE_PACKAGE="$RUNNER_TEMP/ROSE_1_4_5_Under_Desk_Autonomy.zip"
+          export ROSE_PACKAGE="$RUNNER_TEMP/ROSE_1_4_6_Under_Desk_Eye_Line.zip"
           export ROSE_EXTRACTED="$RUNNER_TEMP/extracted"
           python3 DynamicInteraction/package_integration.py --underdesk "$ROSE_PACKAGE"
           python3 - <<'PY'
@@ -115,6 +115,6 @@ jobs:
       - name: Publish the single ZIP without a wrapper
         uses: actions/upload-artifact@v7
         with:
-          path: ${{ runner.temp }}/ROSE_1_4_5_Under_Desk_Autonomy.zip
+          path: ${{ runner.temp }}/ROSE_1_4_6_Under_Desk_Eye_Line.zip
           archive: false
           if-no-files-found: error

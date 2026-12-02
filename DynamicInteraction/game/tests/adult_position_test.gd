@@ -25,6 +25,9 @@ func run()->void:
 	root.add_child(g)
 	await occupy(220)
 	check(g.ready_to_pose,"jogo inicia")
+	if g.positions.id!="free":
+		g.select_position("free")
+		await occupy(30)
 	var adult:Node=g.adult
 	check(adult.zone_mode=="" and g.positions.id=="free","o adulto começa livre")
 	check(not g.framing.station,"a câmera começa sem estação")
@@ -42,15 +45,18 @@ func run()->void:
 	var mouth:Vector3=adult.anchor("oral")
 	var tip:Vector3=adult.tip.global_position
 	var zone:Dictionary=adult._zone("oral")
-	print("depurar oral · estado ",adult.state," · sensor ",adult.sensor.get_overlapping_bodies().size()," · lateral ",zone.lateral," · prof ",zone.depth," · tip ",tip," · boca ",mouth," · olho ",g.camera.global_position)
+	print("depurar oral · estado ",adult.state," · sensor ",adult.sensor.get_overlapping_bodies().size()," · lateral ",zone.lateral," · prof ",zone.depth," · tip ",tip," · boca ",mouth," · olho ",g.camera.global_position," · cara ",(adult._bone_frame("head").basis.z.normalized().y))
 	check(g.camera.global_position.distance_to(tip)<1.02,"a câmera enquadra o tip sem colar nele")
 	check(g.camera.global_position.distance_to(mouth)>.30,"a câmera fica afastada da boca")
 	check(tip.distance_to(mouth)<.12,"o tip cai na boca")
+	check(tip.distance_to(mouth)>.025 and tip.distance_to(mouth)<.065,"o tip nasce a 3–6 cm dos lábios")
 	check(zone.lateral<adult._zone_radius("oral"),"o tip entra no raio favorecido da boca")
 	check(zone.depth>-.12 and zone.depth<adult.ZONE_DEPTH+.02,"o tip fica na profundidade útil")
 	check(adult.contact=="oral","há contato oral na posição")
 	check(adult.lean>.02,"a cabeça se inclina para o eixo")
-	check(morph_value(g,["mouth_open","Mouth_Open01"])>.24,"a boca abre de forma visível no oral")
+	check(morph_value(g,["mouth_open","Mouth_Open01"])>.45,"a boca abre de forma visível no oral")
+	var face_up:float=adult._bone_frame("head").basis.z.normalized().y
+	check(face_up>.08,"o rosto aponta para cima, para o tip")
 	check(g.adult.form.scale.z<1.20,"a ereção não incha a peça na tela")
 	var before:float=adult.satisfaction
 	var held:=0
@@ -68,7 +74,9 @@ func run()->void:
 	var view:Vector2=g.get_viewport().get_visible_rect().size
 	var tip_px:Vector2=g.camera.unproject_position(tip)
 	var eye_px:Vector2=g.camera.unproject_position(adult._bone_point("head",Vector3(0.,.25,0.)*g.core.leg))
-	var chin_px:Vector2=g.camera.unproject_position(adult._bone_point("head",Vector3.ZERO))
+	# O osso `head` fica no meio do rosto; o queixo visível é ~5 cm abaixo da
+	# boca, então o teste mede o queixo real e não a origem do osso.
+	var chin_px:Vector2=g.camera.unproject_position(adult._bone_point("head",adult._jaw_local()+Vector3(0.,-.024,0.)*g.core.leg))
 	check(tip_px.y>eye_px.y+view.y*.12,"o tip fica abaixo dos olhos")
 	check(tip_px.y<chin_px.y,"o tip fica acima do queixo")
 	check(g.camera.unproject_position(adult.pivot.global_position).y>view.y,"a base fica abaixo do quadro, presa no quadril")

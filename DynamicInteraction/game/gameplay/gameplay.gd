@@ -375,6 +375,11 @@ func tick(dt:float)->void:
         request["knee_"+side]=Vector3(108. if kneeling else 8.+56.*unloading,0.,0.)
         request["ankle_"+side]=Vector3(-20. if kneeling else 0.,0.,0.)
     request.head=Vector3(-8.,20. if prone else 0.,0.)
+    if positions.id=="oral":
+        # Sob a mesa: o tronco recua um pouco para o queixo poder subir até o
+        # limite do pescoço; o grip da estação só refina por cima da referência.
+        request.chest=Vector3(-2.,0.,0.)
+        request.head=Vector3(-24.,0.,0.)
     composer.apply(request,core.leg)
     solver.apply(request,Vector2.ZERO,dt)
     var pelvis:=solver.pose("pelvis")
@@ -434,6 +439,11 @@ func adjust_reference(dt:float)->void:
         preview.chest+=Vector3(24.,0.,0.)
         preview.head+=Vector3(-14.,0.,0.)
         preview.travel+=Vector3(0.,-.03,.06)*core.leg
+    # Mesma inclinação da oral quando a base não é de piso (a base 6 já a
+    # resolve em `tick`). Mantida aqui para a referência não brigar com o grip.
+    if positions.id=="oral" and not recovering:
+        preview.chest+=Vector3(-2.,0.,0.)
+        preview.head+=Vector3(-24.,0.,0.)
     var base_height:float=preview.travel.y
     composer.apply(preview,balance.length_scale)
     last_action_height=(preview.travel.y-base_height)/balance.length_scale

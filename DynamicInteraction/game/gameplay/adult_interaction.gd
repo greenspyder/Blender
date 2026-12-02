@@ -1419,7 +1419,7 @@ func _reactions(dt:float)->void:
 		# A simples chegada do tip à zona já abre a boca: parada na posição, a
 		# profundidade fica perto de zero e só ela deixaria a boca fechada.
 		var near:=_oral_near()
-		mouth=clampf((.26+.52*t)*suck*(1.+fast*.8)+deep*.06+maxf(near-.45,0.)*.26,0.,1.)
+		mouth=clampf((.28+.38*t)*suck*(1.+fast*.8)+deep*.06+clampf(near-.25,0.,1.)*.35*(1.-.5*t),0.,1.)
 		tongue=clampf(.22+.50*t+.26*clampf(speed*.55,0.,1.)+.10*satisfaction/100.+deep*.22,0.,1.)
 		tongue=maxf(tongue,auto_lick*.88)
 		mouth=maxf(mouth,auto_lick*.30)
@@ -1520,11 +1520,25 @@ func _position_pose(dt:float)->void:
 	var pelvis:RigidBody3D=core.bodies.get("pelvis")
 	if pelvis!=null:pelvis.apply_central_force(right*sin(jiggle_phase)*pelvis.mass*core.gravity*.010*spread)
 
+## Na posição oral ela olha para cima, na direção da peça. O `_lean` leva a
+## coroa para o eixo, que fica abaixo dos olhos, então o rosto baixaria; aqui a
+## coroa volta e sobe um pouco, devolvendo o queixo erguido. Só `apply_grip`.
 ## Na posição traseira ela olha por cima do ombro para quem está atrás.
 func _position_look(dt:float)->void:
-	if zone_mode!="vaginal" or contact!="vaginal" or climax>0.:return
+	if climax>0.:return
 	var id:int=int(core.ids.get("head",-1))
 	if id<0:return
+	if zone_mode=="oral" and contact=="oral":
+		var local:Vector3=Vector3(0.,.16,0.)*core.leg
+		var frame:Transform3D=_bone_frame("head")
+		var crown:Vector3=frame*local
+		var back:Vector3=-frame.basis.z.normalized()
+		core.apply_grip("head",local,crown+(back*.070+Vector3.UP*.030)*core.leg,dt*.17)
+		var lip:Vector3=_mouth_local()
+		var face:Vector3=frame*lip
+		core.apply_grip("head",lip,face+Vector3.UP*.016*core.leg,dt*.10)
+		return
+	if zone_mode!="vaginal" or contact!="vaginal":return
 	var local:Vector3=Vector3(0.,.15,0.)*core.leg
 	var crown:Vector3=sk.global_transform*sk.get_bone_global_pose(id)*local
 	var back:=sk.global_basis.z.normalized()

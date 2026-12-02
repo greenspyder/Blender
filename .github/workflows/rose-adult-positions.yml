@@ -1,4 +1,4 @@
-name: ROSE 1.4.5 positions package
+name: ROSE 1.4.6 positions package
 on:
   workflow_dispatch:
   push:
@@ -31,7 +31,7 @@ jobs:
       - name: Generate and verify the position ZIP
         shell: bash
         run: |
-          export ROSE_PACKAGE="$RUNNER_TEMP/ROSE_1_4_5_Sexual_Positions.zip"
+          export ROSE_PACKAGE="$RUNNER_TEMP/ROSE_1_4_6_Eye_Line_Framing.zip"
           export ROSE_EXTRACTED="$RUNNER_TEMP/extracted"
           python3 DynamicInteraction/package_integration.py --positions "$ROSE_PACKAGE"
           python3 - <<'PY'
@@ -80,6 +80,12 @@ jobs:
                       print(key, " · contato instável: ", held)
                       quit(1)
                       return
+                  if key == "oral":
+                      var gap: float = game.adult.tip.global_position.distance_to(game.adult.anchor("oral"))
+                      if gap < 0.02 or gap > 0.07:
+                          print("oral · tip a %.3f da boca" % gap)
+                          quit(1)
+                          return
                   print(key, " · enquadramento e contato ativos")
               game.select_position("free")
               quit()
@@ -89,6 +95,6 @@ jobs:
       - name: Publish the single ZIP without a wrapper
         uses: actions/upload-artifact@v7
         with:
-          path: ${{ runner.temp }}/ROSE_1_4_5_Sexual_Positions.zip
+          path: ${{ runner.temp }}/ROSE_1_4_6_Eye_Line_Framing.zip
           archive: false
           if-no-files-found: error

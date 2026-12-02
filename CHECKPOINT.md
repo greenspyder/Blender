@@ -1,3 +1,46 @@
+# ROSE 1.4.6 · Under-Desk Eye Line
+
+Branch `rose/adult-gameplay`. Base `af893cf`. A 1.4.5 permanece intacta.
+
+## Enquadramento da oral
+
+O quadro da oral estava quase nivelado (6,8°) e o tip era cravado na boca: a peça nascia a 6 mm dos lábios e cobria o nariz, a personagem parecia de pé de frente e o rosto saía escondido atrás da haste. A estação foi refeita como visão sentada sob a mesa:
+
+| Valor | 1.4.5 | 1.4.6 |
+|---|---:|---:|
+| `reach` (horizontal do gancho) | 0,580 | 0,580 |
+| `height` (elevação da lente) | 0,000 | 0,125 |
+| `shift` (desvio vertical do quadro) | 0,050 | 0,100 |
+| `zoom` | 0,850 | 0,620 |
+| `lens` (afastamento extra da lente) | 0,130 | 0,190 |
+| `push` | 0,018 | 0,018 |
+| `gap` (tip à frente dos lábios) | — | 0,050 |
+| Pitch resultante | 6,8° | 18,6° |
+
+`want()` agora separa a lente do ponto de encaixe: a câmera fica a 0,466 m da boca e `station_push` nasce `distance - gap`, então o tip aparece a 52,9 mm dos lábios sem que a lente se aproxime. O tip cai em 0,675 da altura do quadro, no terço inferior, com 0,503 de crânio, 0,642 de boca e base em 1,35. O peito e os ombros entram no rodapé. A lente mais larga (71,4° na estação) reduziu a espessura aparente da haste sem colar a câmera nela.
+
+A âncora continua a mesma de 1.4.5: `_bind_mouth` mede a boca na malha pelos vértices que o morph de abertura desloca, com `MOUTH_DROP` de 9 mm até a abertura dos lábios. Nada no endpoint mudou; só o ponto onde o tip é cravado, que agora fica 5 cm à frente dele.
+
+## Cabeça e expressão
+
+O `head` destes rigs é conduzido pela referência de pose, não pelo grip: na base de piso 6 o `tick` usa um ramo próprio e nem passa por `adjust_reference`, então empurrar a coroa só rendia 0,5°. A oral ganhou a referência dela nesse ramo: tórax em −2° e cabeça em −24° (limite do pescoço), o que ergueu o rosto em 25,9° medidos. O mesmo par foi repetido em `adjust_reference` para quando a base não for de piso. `_position_look` ganhou o ramo oral, com o puxão da coroa no sentido contrário ao `_lean`, e a boca abre por proximidade de forma fixa o bastante para ficar entre 0,51 e 0,60 parada. Língua, olhar, sobrancelha e rubor continuam por `_mood`.
+
+## Detach, contato e autonomia
+
+Soltar mantém a peça onde está e a estação na mesma distância: o deslocamento medido da câmera no detach foi 0,51 mm e o reatar devolve o contato oral. A zona continua aceitando a profundidade de −0,05, dentro de `_real_contact` (−0,09), então a barra só sobe com o tip à frente dos lábios. Autonomia, lambida, mãos, saliva, balanço dos seios e reação por profundidade não foram tocados.
+
+## Verificação
+
+Godot 4.7.2 headless em Windows. `adult_position_test` 0 falhas na última execução: câmera a 0,466 m da boca, tip a 0,053 m dos lábios, lateral 0,012, boca 0,45+, rosto para cima, base fora do quadro parada e visível no olhar baixo, detach sem queda e reatar. `adult_oral_climax_test` 0, `adult_underdesk_test` 0, `adult_present_test` 0 na repetição, `contact_persist_test`, `direct_touch_test`, `full_body_contact_test`, `immersive_contracts_test`, `player_height_test`, `player_move_test` e `player_interface_test` 0. `adult_gameplay_test` mantém a falha conhecida de enquadramento em 400×400. A falha `a câmera fica atrás das nádegas` do `adult_position_test` é anterior a esta edição e alternou nas execuções. Nenhum dos 66 ensaios da bateria completa foi rodado de uma vez. Sintaxe conferida nos sete scripts tocados, todos com código 0.
+
+O quadro de referência foi salvo pelo `tests/oral_frame_diag.gd` em `user://oral_frame.png`, com GL Compatibility, a 960×720. Não é validação no aparelho. A BUBUROSTO foi medida no mesmo quadro: tip a 52,2 mm dos lábios, lateral 2,0 mm, boca 0,51–0,54, rosto 8,7° para cima, detach a 0,51 mm, com as mesmas frações de crânio (0,37), boca (0,64) e tip (0,67).
+
+## Limitações
+
+A cabeça física sai da referência por alguns graus conforme a corrida; a âncora e a câmera leem a referência (`sk`), então a boca pode desviar da âncora nesse intervalo. O ganho do grip é pequeno de propósito para não brigar com o pescoço. A abertura parada depende do morph `mouth_open` / `Mouth_Open01` existir na malha — Rose e BUBUROSTO têm. A estação traseira continua como estava, inclusive a falha de câmera acima. Sem validação no Galaxy S25.
+
+---
+
 # ROSE 1.4.5 · Under-Desk Autonomy
 
 Branch `rose/adult-gameplay`. Base `1.4.4`. A 1.4.4 permanece intacta.

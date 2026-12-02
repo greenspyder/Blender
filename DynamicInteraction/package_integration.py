@@ -21,8 +21,8 @@ ADAPTIVE_PACKAGE_NAME = "ROSE_1_3_7_Adaptive_Physical_Response.zip"
 HEIGHT_PACKAGE_NAME = "ROSE_Player_Height_Crouch.zip"
 PRESENT_PACKAGE_NAME = "ROSE_1_4_2_Presented_Prop.zip"
 ORAL_PACKAGE_NAME = "ROSE_1_4_3_Oral_Climax.zip"
-POSITIONS_PACKAGE_NAME = "ROSE_1_4_5_Sexual_Positions.zip"
-UNDERDESK_PACKAGE_NAME = "ROSE_1_4_5_Under_Desk_Autonomy.zip"
+POSITIONS_PACKAGE_NAME = "ROSE_1_4_6_Eye_Line_Framing.zip"
+UNDERDESK_PACKAGE_NAME = "ROSE_1_4_6_Under_Desk_Eye_Line.zip"
 CONTACT_PACKAGE_NAME = "ROSE_1_3_5_1_5_Physical_Contact_Cloth_Architecture.zip"
 MOBILE_PACKAGE_NAME = "ROSE_1_3_5_1_4_Mobile_Physics_Stabilization.zip"
 EXCLUDED_DIRECTORIES = {"authoring", "tests", "tools", "tutorial", ".godot"}
@@ -197,7 +197,7 @@ Não houve validação desta edição no Android.
 """
 
 
-POSITIONS_NOTICE = """# ROSE 1.4.5 · Sexual Positions & Per-Position Camera
+POSITIONS_NOTICE = """# ROSE 1.4.6 · Under-Desk Eye Line
 
 Importe o ZIP no Godot 4.7.2 ou extraia e abra o project.godot na raiz.
 Em Ações, o botão Posição abre Oral / Frontal e Traseira / Nádegas. Cada
@@ -206,15 +206,17 @@ principal: boca e respiração no oral; nádegas abertas, olhar por cima do
 ombro e quadril na traseira. A mira continua ajustável em poucos graus;
 Voltar ou P soltam a peça.
 
-No oral a boca é medida na própria malha e o tip fica à frente dos lábios,
-com o rosto inteiro no quadro. A peça solta com posição ativa fica na frente
-da boca, e P alterna soltar e reatar.
+No oral a lente fica sentada, na altura dos olhos e olhando para baixo: o
+rosto inteiro entra no quadro, o queixo sobe e a boca fica aberta. A boca é
+medida na própria malha e o tip nasce a cinco centímetros dos lábios, sem
+ficar cravado. A peça solta com posição ativa fica na frente da boca, e P
+alterna soltar e reatar sem o quadro pular.
 
 Não houve validação desta edição no Android.
 """
 
 
-UNDERDESK_NOTICE = """# ROSE 1.4.5 · Under-Desk Autonomy
+UNDERDESK_NOTICE = """# ROSE 1.4.6 · Under-Desk Eye Line
 
 Importe o ZIP no Godot 4.7.2 ou extraia e abra o project.godot na raiz.
 Na posição Oral / Frontal, com o jogador parado e o tip perto da boca, ela
@@ -222,6 +224,10 @@ procura a peça sozinha, lambe de vez em quando e as mãos passam a segurar a
 haste. O olho esquerdo fecha, a sobrancelha aperta e a língua e o olhar
 crescem no fundo. Os seios balançam e fios de saliva acompanham o vaivém.
 Qualquer gesto forte corta a iniciativa. Tudo só na posição oral.
+
+O quadro agora é de quem está sentado: a câmera desce o olhar para a cara
+erguida, com a boca aberta e o tip a cinco centímetros dos lábios. Soltar a
+peça não move a câmera e reatar devolve o contato.
 
 Não houve validação desta edição no Android.
 """
