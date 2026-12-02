@@ -22,6 +22,13 @@ Limitações novas: a âncora medida depende do morph de abertura existir na mal
 
 Dois pacotes saem dos workflows desta branch, com a mesma revisão: `.github/workflows/rose-adult-positions.yml` gera `ROSE_1_4_5_Sexual_Positions.zip` e `.github/workflows/rose-adult-underdesk.yml` gera `ROSE_1_4_5_Under_Desk_Autonomy.zip`. Ambos rejeitam o ZIP se a importação limpa ou a sonda de fumaça falharem, e publicam o arquivo sem pasta de embrulho no artefato da execução. O SHA-256 de cada arquivo está no log do passo de geração.
 
+Commit `a632b85`, Godot 4.7.2 headless em Linux, as duas execuções verdes em todos os passos (checkout, Godot, geração do ZIP com CRC e bytes extraídos conferidos, importação limpa, sonda de fumaça e publicação):
+
+- [Enquadramento e posições](https://github.com/greenspyder/Blender/actions/runs/46876516903) · pacote `ROSE_1_4_5_Sexual_Positions.zip`, 40.583.240 bytes, artefato `15600729078`. A sonda percorre oral e traseira, cobra enquadramento e contato firme nas duas.
+- [Autonomia sob a mesa](https://github.com/greenspyder/Blender/actions/runs/46876517023) · pacote `ROSE_1_4_5_Under_Desk_Autonomy.zip`, 40.583.064 bytes, artefato `15600313028`. A sonda cobra contato oral, proximidade, avanço, saliva e olho no fundo, e a traseira sem saliva.
+
+Os artefatos expiram em 02/03/2027. O ensaio é headless; continua sem validação no aparelho.
+
 ## Autonomia
 
 Na posição Oral / Frontal, com o tip dentro do alcance da boca e o jogador sem estocar, a personagem toma iniciativa. A proximidade é medida pela zona oral (raio favorecido × 2,2, com queda fora da faixa de profundidade). Ela acumula até 2,1 s de vontade, avança a cabeça em ondas curtas em direção ao tip e, depois de 0,85 s, lambe de vez em quando: a cada 2,7 s a língua sobe por 0,55 s junto de um avanço de 12 mm. Passados 2,1 s de proximidade, as duas mãos procuram a haste e sobem pelo eixo, com os dedos fechando. São só `apply_grip` e pontos das mãos visuais; nenhum osso é escrito.
