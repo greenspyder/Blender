@@ -411,6 +411,8 @@ func end_touch(id:int,commit:=true)->void:
 	touch_part=""
 	aim_grab=false
 	_clear_part_morphs()
+	_restore_scale("chest")
+	_restore_scale("pelvis")
 
 func cancel_touch()->void:
 	if touch_id==-99:return
@@ -418,6 +420,8 @@ func cancel_touch()->void:
 	touch_part=""
 	aim_grab=false
 	_clear_part_morphs()
+	_restore_scale("chest")
+	_restore_scale("pelvis")
 
 func touching()->bool:
 	return touch_id!=-99
