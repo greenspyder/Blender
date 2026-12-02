@@ -7,6 +7,39 @@ var acceleration:=7.
 var deceleration:=9.
 var radius:=0.28
 var body_height:=0.85
+var stand_height:=1.7
+var crouch_height:=0.62
+var height:=1.7
+var lift:=0.
+var height_rate:=0.95
+var floor_clearance:=0.42
+
+func adopt(standing:float)->void:
+	stand_height=maxf(standing,floor_clearance+.35)
+	crouch_height=clampf(stand_height*.38,floor_clearance,stand_height-.35)
+	height=stand_height
+	lift=0.
+
+func at_top()->bool:
+	return height>=stand_height-.02
+
+func at_bottom()->bool:
+	return height<=crouch_height+.02
+
+func adjust_height(dt:float)->bool:
+	if absf(lift)<.01:return false
+	var goal:=stand_height if lift>0. else crouch_height
+	var before:=height
+	height=move_toward(height,goal,height_rate*dt)
+	return not is_equal_approx(height,before)
+
+func ground_y(space,mask:int,point:Vector3)->float:
+	if space==null:return 0.
+	var query:=PhysicsRayQueryParameters3D.create(point+Vector3.UP*3.,Vector3(point.x,-6.,point.z),mask)
+	query.collide_with_areas=false
+	var hit:Dictionary=space.intersect_ray(query)
+	if hit.is_empty():return 0.
+	return hit.position.y
 
 func planar(yaw_degrees:float,wish:Vector2)->Vector3:
 	var yaw:=deg_to_rad(yaw_degrees)

@@ -13,6 +13,7 @@ var restore:Button
 var stick:Panel
 var knob:Panel
 var side_buttons:Array[Button]=[]
+var height_buttons:Array[Button]=[]
 var header:Label
 var scroll:=ScrollContainer.new()
 var content:=VBoxContainer.new()
@@ -123,6 +124,8 @@ func create(owner)->VBoxContainer:
     stick.hide()
     add_side_button(0)
     add_side_button(1)
+    add_height_button("↑",1.)
+    add_height_button("↓",-1.)
     hud.add_child(panel)
     var body:=VBoxContainer.new()
     panel.add_child(body)
@@ -151,6 +154,8 @@ func blocks_input(pixel:Vector2)->bool:
     for node in [panel,rail,center,restore]:
         if node!=null and node.is_visible_in_tree() and node.get_global_rect().has_point(pixel):return true
     for node in side_buttons:
+        if node!=null and node.is_visible_in_tree() and node.get_global_rect().has_point(pixel):return true
+    for node in height_buttons:
         if node!=null and node.is_visible_in_tree() and node.get_global_rect().has_point(pixel):return true
     return false
 
@@ -217,6 +222,7 @@ func layout()->void:
     restore.size=Vector2(44,44)
     place_stick(left,bottom,portrait)
     place_sides(left,bottom)
+    place_height(left,bottom,portrait)
     var bounds:=Rect2()
     if compact and portrait:
         var h:=minf(area.size.y*.42,380.)
@@ -272,6 +278,52 @@ func add_side_button(index:int)->void:
 
 func _press_side(index:int)->void:
     if game!=null:game.toggle_contact_lock(index)
+
+func add_height_button(caption:String,direction:float)->void:
+    var node:=button(hud,caption,"",func():pass)
+    node.custom_minimum_size=Vector2(44,44)
+    node.focus_mode=Control.FOCUS_NONE
+    node.button_down.connect(_height_down.bind(direction))
+    node.button_up.connect(_height_up.bind(direction))
+    height_buttons.append(node)
+
+func _height_down(direction:float)->void:
+    if game!=null:game.player.lift=direction
+
+func _height_up(direction:float)->void:
+    if game!=null and is_equal_approx(game.player.lift,direction):game.player.lift=0.
+
+func place_height(left:float,bottom:float,portrait_layout:bool)->void:
+    if height_buttons.size()<2:return
+    var show:=not panel.visible
+    var side:=112.
+    var y:=bottom-side
+    if compact and portrait_layout:y=minf(y,rail.position.y-8.-side)
+    var anchor:=Vector2(left,maxf(y,0.))
+    if stick!=null and stick.visible:anchor=stick.position
+    elif Rect2(anchor,Vector2(side,side)).intersects(Rect2(rail.position,rail.size)):
+        anchor.y=maxf(rail.position.y-8.-side,0.)
+    var button:=44.
+    var x:=anchor.x+side+8.
+    if x+button>hud.size.x-8.:x=maxf(anchor.x-8.-button,0.)
+    var top:=anchor.y+(side-button*2.-6.)*.5
+    for index in height_buttons.size():
+        var node:Button=height_buttons[index]
+        node.visible=show
+        node.size=Vector2(button,button)
+        node.position=Vector2(x,maxf(top+index*(button+6.),0.))
+    refresh_height()
+
+func refresh_height()->void:
+    if height_buttons.size()<2 or game==null:return
+    var topped:bool=game.player.at_top()
+    var bottomed:bool=game.player.at_bottom()
+    height_buttons[0].disabled=topped
+    height_buttons[1].disabled=bottomed
+    height_buttons[0].modulate=Color(1,1,1,.28 if topped else .82)
+    height_buttons[1].modulate=Color(1,1,1,.28 if bottomed else .82)
+    if topped and game.player.lift>0.:game.player.lift=0.
+    if bottomed and game.player.lift<0.:game.player.lift=0.
 
 func set_knob(wish:Vector2)->void:
     if knob==null or stick==null:return
@@ -330,6 +382,7 @@ func refresh_actions()->void:
     if current=="Vestuário" and wardrobe.mode!=null:wardrobe.refresh()
 
 func update(dt:float)->void:
+    refresh_height()
     clock+=dt
     if clock<.20 or minimal:return
     clock=0.

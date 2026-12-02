@@ -26,7 +26,8 @@ func run()->void:
 	var attached:Transform3D=adult.pivot.global_transform
 	adult.detach()
 	check(adult.state==adult.State.DETACHED and adult.pivot.get_parent()==root,"desprender move para a raiz")
-	check(adult.pivot.global_transform.origin.distance_to(attached.origin)<.0001,"desprender preserva a posição global")
+	check(absf(adult.pivot.global_position.x-attached.origin.x)<.02 and absf(adult.pivot.global_position.z-attached.origin.z)<.02,"desprender conserva o plano")
+	check(adult.pivot.global_position.y<attached.origin.y-.45,"desprender desce da altura da visão")
 	g.framing.eye+=Vector3(.8,0.,.6)
 	g.update_camera()
 	await occupy(3)
@@ -44,6 +45,11 @@ func run()->void:
 	g.update_camera()
 	adult.step(.016)
 	check(adult.pivot.visible,"olhar à frente mantém o pênis visível")
+	var view:Vector2=g.camera.get_viewport().get_visible_rect().size
+	var tip_px:Vector2=g.camera.unproject_position(adult.tip.global_position)
+	var base_px:Vector2=g.camera.unproject_position(adult.pivot.global_position)
+	check(tip_px.y>8. and tip_px.y<view.y-8. and base_px.y>8. and base_px.y<view.y-8.,"objeto inteiro entra na visão normal")
+	check(absf(tip_px.y-base_px.y)>view.y*.06,"não resta só uma fatia na tela")
 	var anchor:Vector3=adult.anchor("breast_l")
 	g.framing.yaw=180.
 	g.framing.pitch=10.

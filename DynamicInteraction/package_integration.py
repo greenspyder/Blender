@@ -18,6 +18,7 @@ IDENTITY_PACKAGE_NAME = "ROSE_1_3_6_5_Movement_Contact_Identity.zip"
 PERSPECTIVE_PACKAGE_NAME = "ROSE_1_3_6_6_Perspective_Navigation.zip"
 FREELOOK_PACKAGE_NAME = "ROSE_1_3_6_7_Free_Look_Contact_UI.zip"
 ADAPTIVE_PACKAGE_NAME = "ROSE_1_3_7_Adaptive_Physical_Response.zip"
+HEIGHT_PACKAGE_NAME = "ROSE_Player_Height_Crouch.zip"
 CONTACT_PACKAGE_NAME = "ROSE_1_3_5_1_5_Physical_Contact_Cloth_Architecture.zip"
 MOBILE_PACKAGE_NAME = "ROSE_1_3_5_1_4_Mobile_Physics_Stabilization.zip"
 EXCLUDED_DIRECTORIES = {"authoring", "tests", "tools", "tutorial", ".godot"}
@@ -158,6 +159,15 @@ As mãos articulam e abrem conforme o contato. E e D continuam separados.
 Não houve validação desta edição no Android.
 """
 
+HEIGHT_NOTICE = """# ROSE 1.4.1 · Player Height & Crouch
+
+Importe o ZIP no Godot 4.7.2 ou extraia e abra o project.godot na raiz.
+↑ e ↓, ao lado do joystick, mudam a altura enquanto estão pressionados.
+Soltar guarda a altura. O objeto solto desce; fixo, ele entra na visão.
+
+Não houve validação desta edição no Android.
+"""
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -176,6 +186,7 @@ def main():
     edition.add_argument("--perspective", action="store_true")
     edition.add_argument("--freelook", action="store_true")
     edition.add_argument("--adaptive", action="store_true")
+    edition.add_argument("--height", action="store_true")
     args = parser.parse_args()
     repo = Path(__file__).resolve().parents[1]
 
@@ -232,6 +243,8 @@ def main():
             filename, notice = FREELOOK_PACKAGE_NAME, FREELOOK_NOTICE
         elif args.adaptive:
             filename, notice = ADAPTIVE_PACKAGE_NAME, ADAPTIVE_NOTICE
+        elif args.height:
+            filename, notice = HEIGHT_PACKAGE_NAME, HEIGHT_NOTICE
         output = (args.output or Path(filename)).resolve()
         output.parent.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_STORED) as bundle:

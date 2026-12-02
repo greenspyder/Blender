@@ -72,6 +72,8 @@ func _ready()->void:
     framing.height=profile.camera_height
     framing.target=Vector3(0.,framing.height,0.)
     framing.eye=framing.home_eye()
+    player.adopt(framing.eye.y)
+    player.position=framing.eye
     postural_intelligence=true
     super()
     if not ready_to_pose:return
@@ -151,6 +153,7 @@ func resize_game()->void:
 
 func recenter()->void:
     framing.reset()
+    player.adopt(framing.eye.y)
     player.position=framing.eye
     player.velocity=Vector3.ZERO
     update_camera()
@@ -641,14 +644,29 @@ func _physics_process(dt:float)->void:
     var wish:=stick_wish if stick_wish.length_squared()>0.0001 else keyboard_wish()
     var space=get_world_3d().direct_space_state
     var mask:int=profile.ground_mask if profile!=null else 1
-    if player.step(space,mask,wish,framing.yaw,dt):
+    var moved:=player.step(space,mask,wish,framing.yaw,dt)
+    if moved:
         framing.eye.x=player.position.x
         framing.eye.z=player.position.z
-        update_camera()
     else:
         player.position.x=framing.eye.x
         player.position.z=framing.eye.z
+    var floor_y:float=player.ground_y(space,mask,framing.eye)
+    var changed:=false
+    if absf(player.lift)>.01:
+        changed=player.adjust_height(dt)
+        player.height=maxf(player.height,floor_y+player.floor_clearance)
+        if absf(framing.eye.y-player.height)>.0001:
+            framing.eye.y=player.height
+            changed=true
+    else:
+        if framing.eye.y<floor_y+player.floor_clearance:
+            framing.eye.y=floor_y+player.floor_clearance
+            changed=true
+        if framing.eye.y>player.stand_height:player.stand_height=framing.eye.y
+        player.height=clampf(framing.eye.y,player.crouch_height,player.stand_height)
     player.position.y=framing.eye.y
+    if moved or changed:update_camera()
 
 func keyboard_wish()->Vector2:
     var wish:=Vector2.ZERO

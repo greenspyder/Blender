@@ -1,3 +1,17 @@
+# ROSE 1.4.1 · Player Height & Crouch
+
+Branch `rose/adult-gameplay`. Base `f236a98`.
+
+Dois botões ao lado do joystick, ↑ e ↓, sobem e descem a câmera enquanto estão pressionados. Soltar guarda a altura. Há posições intermediárias. No topo o ↑ fica apagado; embaixo o ↓ fica apagado. Andar, a guinada e a inclinação não mudam. A câmera não atravessa o chão.
+
+O objeto preso à câmera ficava abaixo do quadro, então a visão normal só mostrava um pedaço. O descanso agora entra no quadro. Ao soltar, a altura desce para perto do chão em vez de continuar na altura dos olhos.
+
+`player_height_test`, `player_move_test`, `adult_gameplay_test` e a interface passaram. Sem validação no Android.
+
+Limitações: o agachar é da câmera livre, não da postura do corpo. O chão é o primeiro raio para baixo; um piso irregular pode cortar o limite.
+
+---
+
 # ROSE 1.4.0 · Adult Gameplay
 
 Branch `rose/adult-gameplay`. Base `f071743` (tag `v1.3.7`). A 1.3.7 permanece intacta.

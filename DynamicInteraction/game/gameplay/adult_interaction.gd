@@ -19,8 +19,9 @@ enum State { ATTACHED, DETACHED }
 
 @export var model_scene:PackedScene
 
-const REST_OFFSET:=Vector3(0.,-.205,-.36)
-const REST_TILT:=-20.
+const REST_OFFSET:=Vector3(0.,-.08,-.34)
+const REST_TILT:=18.
+const DROPPED_HEIGHT:=.78
 const AIM_LIMIT:=Vector2(30.,30.)
 const HIDE_UP:=.52
 const ZONE_RADIUS:=.075
@@ -293,10 +294,25 @@ func detach()->void:
 	var scene:Node=game.get_tree().current_scene
 	if scene==null:scene=game.get_parent()
 	pivot.reparent(scene,false)
+	var dropped:=world.origin
+	var low:=_dropped_y(world.origin)
+	if world.origin.y>low+.05:dropped.y=low
+	world.origin=dropped
 	pivot.global_transform=world
 	state=State.DETACHED
 	contact=""
 	if detach_button!=null:detach_button.text="Voltar"
+
+func _dropped_y(point:Vector3)->float:
+	var ground:=0.
+	if game!=null and game.get_viewport()!=null and game.get_viewport().world_3d!=null:
+		var mask:int=1
+		if "profile" in game and game.profile!=null:mask=int(game.profile.ground_mask)
+		var query:=PhysicsRayQueryParameters3D.create(point+Vector3.UP*4.,Vector3(point.x,-6.,point.z),mask)
+		query.collide_with_areas=false
+		var hit:Dictionary=game.get_viewport().world_3d.direct_space_state.intersect_ray(query)
+		if not hit.is_empty():ground=hit.position.y
+	return ground+DROPPED_HEIGHT
 
 func reattach()->void:
 	if state==State.ATTACHED:return
