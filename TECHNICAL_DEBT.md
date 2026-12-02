@@ -75,17 +75,10 @@ Problemas conhecidos na ponta `b0f218c` / entrega `d848ab9`. Hipótese não é c
 - Descartado. Editar o corte para calar o aviso.
 - Critério. Ou o aviso some sem aumentar a folga da referência, ou fica documentado como esperado na transição.
 
-## Colisão do vestuário, investigação parada
+## Contato residual do vestuário
 
-- Descrição. Pano solto e contato com a pele da BUBUROSTO foram medidos fora desta linha. Não entrou na 1.4.9.2 nem na 1.4.9.3.
-- Gravidade. Alta para o vestuário, nula para a postura desta entrega.
-- Sistema. `cloth/xpbd.gd`, `cloth/controller.gd`, envelope e colisores do corpo.
-- Evidência. Branch remota `rose/final-cloth-contact-integration-1.4.9.1`, ponta `1695463`, dois commits acima de `7c42147`: registro de baseline e "Fit swept loose-cloth contact to BUBUROSTO skin witnesses". Nada além desses dois commits está nesta workspace.
-- Causa. Não consolidada. Não tratar o título do commit como prova de que o contato está resolvido.
-- Tentativas. A branch existe e não foi mergeada. Motivo do não-merge, registrado na 1.4.9.2: a edição de estabilidade não misturava essa investigação.
-- Descartado. Merge cego por cima de `b0f218c`.
-- Dependência. Sessão original do Codex. A 1.4.9.3 já divergiu em `gameplay.gd`, `adult_interaction.gd` e `sex_positions.gd`.
-- Critério. Antes de integrar: a pose da 1.4.9.3 continua apoiada, a boca das apresentações continua em 0, e o pano não atravessa o corpo no arraste que a branch media. Sem isso, não entra no pacote.
+Na 1.4.10, a blusa e a calça soltas da BUBUROSTO usam planos ajustados à pele. A calça ainda apresenta interseções no início do arraste rápido e o pico medido supera 50 mm. A blusa continua penetrada em parte da superfície durante a queda. Compare as fases de arraste, sustentação e soltura no CHECKPOINT.md e nas capturas da edição. A avaliação espacial e postural da 1.4.9.3 constitui uma dívida independente.
+
 
 ## Rótulos velhos
 

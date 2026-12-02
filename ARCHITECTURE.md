@@ -90,6 +90,8 @@ O figurino de jogo da BUBUROSTO usado nas capturas neutras tem malhas `Blusa` e 
 
 A investigação de contato do pano solto não está nesta branch. Ver [TECHNICAL_DEBT.md](TECHNICAL_DEBT.md).
 
+Na 1.4.10, `garment_profile.loose_contact` seleciona o contato da blusa e da calça soltas da BUBUROSTO. O envelope usa os extremos da pele no referencial do osso e reajusta seus planos quando a caixa da pele é atualizada. Durante a varredura, o ponto anterior é transformado com o histórico do osso e o atual com a pose apresentada. O XPBD mantém as restrições de costura, forma e pega. A sonda triangular mede a superfície desenhada fora do tick de gameplay.
+
 ## Personagens
 
 `gameplay/ui/characters.tres` aponta para `rig/rose_131.tres` e `rig/buburosto.tres`. `character_manager.gd` instancia um modelo, valida com `rig/character_validator.gd` e troca a cena. Falha de modelo não derruba a cena atual. A prioridade de produto é BUBUROSTO. Rosé continua carregável e não recebe Vitality.

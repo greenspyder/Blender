@@ -12,7 +12,35 @@ O XPBD usa os extremos medidos na pele apresentada para ajustar planos convexos 
 
 Na cena da 1.4.9.3 a sonda detalhada falhou nas fases de sustentação e liberação da calça. Com a integração, registrou 0/7 e 0/11 quadros penetrados nessas fases, respectivamente. A blusa ainda apresentou clipping durante a queda. A regressão de integridade passou, inclusive a injeção deliberada de uma partícula inválida. O ensaio de catálogo toca a parte exposta do botão porque outro controle cobre seu centro em retrato.
 
-# ROSE · checkpoint mestre
+## Validação comparativa
+
+Godot 4.7.2, BUBUROSTO, mesma cena principal, gesto de tela e relógio de física. Cada par mostra 1.4.9.3 → 1.4.10. A sonda verifica a posição desenhada contra triângulos da pele a cada oito ticks. A coluna de nós conta ocorrências repetidas no reticulado ao longo do tempo.
+
+| Gesto | Amostras visuais >5 mm | Quadros >5 mm /32 | Pico (mm) | Nós >5 mm | Série consecutiva máxima | Deformação absoluta média | Razão P99 | Maior passo (mm) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| lento | 61 → 37 | 23 → 19 | 24,99 → 18,34 | 153 → 155 | 21 → 18 | 2,16% → 2,06% | 1,140 → 1,104 | 40,91 → 40,41 |
+| rápido | 425 → 156 | 32 → 10 | 56,34 → 52,62 | 568 → 206 | 32 → 10 | 4,30% → 2,20% | 1,268 → 1,278 | 50,27 → 69,99 |
+| queda | 315 → 266 | 32 → 32 | 31,19 → 25,49 | 198 → 238 | 32 → 32 | 2,52% → 2,42% | 1,215 → 1,205 | 48,15 → 51,21 |
+
+Perfil pareado em Linux, 720 ticks por edição. Tempos em ms.
+
+| Métrica | Base | Integração |
+|---|---:|---:|
+| Tick médio | 11,17 | 10,83 |
+| Tick P95 | 25,45 | 27,46 |
+| Tick P99 | 27,17 | 29,46 |
+| Tecido P95 | 23,78 | 25,86 |
+| Contato P95 | 17,30 | 19,91 |
+
+A calça ainda atravessa a pele durante parte do arraste, com pico superior a 50 mm. O maior passo medido da calça subiu de 50,27 para 69,99 mm. Na queda da blusa, todos os quadros amostrados ainda contêm alguma penetração. O tempo do runner e o contato amostrado deixam a resposta no Galaxy S25 pendente. As avaliações postural e de câmera da 1.4.9.3 continuam abertas.
+
+Regressões locais: teste que reproduzia a falha passou na candidata, integridade de tecido e contato de corpo inteiro com o piso passaram, catálogo completou 20/20 restaurações por toque, remoção passou nos dois perfis e Cloth Gameplay terminou com zero falhas. Capturas em GL Compatibility, com a personagem vestida, incluem repouso, sequência do arraste, sustentação, soltura e restauração. [Capturas e logs pareados](https://github.com/greenspyder/Blender/actions/runs/46973649867)
+
+O primeiro enquadramento de gameplay encobriu a roupa. Uma câmera de diagnóstico em viewport separado acompanha pelve e tórax na mesma cena. Na sequência rápida, o quadro 056 da base mostra a coxa exposta através da calça. Na candidata, a calça cobre essa região nesse quadro e se separa das pernas no quadro 144. O quadro de restauração volta a mostrar a peça vestida. [Sequências renderizadas](https://github.com/greenspyder/Blender/actions/runs/46974621839)
+
+ZIP determinístico com 265 arquivos, 41.100.221 bytes e project.godot na raiz. CRC, separadores, extração, importação limpa e inicialização nos dois perfis conferidos. SHA-256 `2cfc7e997fb5e2e45126420f090cc6bcf108bdc7d32f996a0ca3163913775212`.
+
+## Histórico · checkpoint mestre da 1.4.9.3
 
 Estado de publicação em 2026-12-02. Implementação publicada não é experiência aprovada. A 1.4.9.3 ainda aguarda o usuário no Android (Galaxy S25).
 

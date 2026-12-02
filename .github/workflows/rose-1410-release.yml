@@ -1,0 +1,39 @@
+name: Publish ROSE v1.4.10
+on:
+  push:
+    branches: [rose/final-cloth-contact-integration-1.4.10]
+    paths: [.github/workflows/rose-1410-release.yml]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify package and evidence, then publish a new release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVIDENCE_RUN: "46974621839"
+          EVIDENCE_SHA: f1f509a91cd3437e153a70e4b757163d9dff5100
+          PACKAGE: ROSE_1_4_10_Final_Cloth_Contact.zip
+          DIGEST: 2cfc7e997fb5e2e45126420f090cc6bcf108bdc7d32f996a0ca3163913775212
+        run: |
+          set -euo pipefail
+          test "$(gh run view "$EVIDENCE_RUN" --json conclusion --jq .conclusion)" = success
+          test "$(gh run view "$EVIDENCE_RUN" --json headSha --jq .headSha)" = "$EVIDENCE_SHA"
+          gh run download "$EVIDENCE_RUN" -n ROSE_1410_cloth_comparison -D "$RUNNER_TEMP/evidence"
+          gh run download 46973649867 -n ROSE_1410_cloth_comparison -D "$RUNNER_TEMP/first-run"
+          for edition in baseline candidate; do
+            cp "$RUNNER_TEMP/first-run/$edition/performance.log" "$RUNNER_TEMP/evidence/$edition/performance-checkpoint.log"
+          done
+          python3 DynamicInteraction/package_integration.py --final-cloth "$RUNNER_TEMP/$PACKAGE"
+          cd "$RUNNER_TEMP"
+          echo "$DIGEST  $PACKAGE" | sha256sum -c -
+          python3 -m zipfile -c ROSE_1_4_10_Capturas_e_medicoes.zip evidence
+          cd "$GITHUB_WORKSPACE"
+          gh release create v1.4.10 "$RUNNER_TEMP/$PACKAGE" "$RUNNER_TEMP/ROSE_1_4_10_Capturas_e_medicoes.zip" --target "$GITHUB_SHA" --title 'ROSE 1.4.10 · Final Cloth Contact' --notes 'Projeto Godot 4.7.2 com capturas comparativas da BUBUROSTO e medições em Linux. Aguardando validação no Galaxy S25. Resultados e limitações no CHECKPOINT.md desta revisão.'
+          gh release download v1.4.10 --pattern "$PACKAGE" --dir "$RUNNER_TEMP/published"
+          cd "$RUNNER_TEMP/published"
+          echo "$DIGEST  $PACKAGE" | sha256sum -c -
