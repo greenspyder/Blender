@@ -1,3 +1,11 @@
+# ROSE 1.4.10 · Final Cloth Contact Integration
+
+A 1.4.9.3 recebeu avaliação insatisfatória no Android. A base desta integração é fc8f76d, que acrescenta somente documentação ao tag v1.4.9.3 (d848ab9). O commit de jogo b0f218c, o tag e essa ponta têm a mesma subárvore DynamicInteraction/game, 97a567a70bd1b0bff4ef6f2d53a3c29bfe809dcd.
+
+Recuperação da investigação. A ponta publicada da 1.4.9.1 experimental é 1695463, sobre 7c42147. Os arquivos locais preservavam a seleção do contato conforme a flexão na retirada, o descarte antecipado de planos e a correção do ponto de toque no ensaio de catálogo. O ensaio local de integridade já passava nessa revisão. A branch 1.3.5.2.1 ficou em e0337c03. A correção concentrada na borda do tecido reduziu os quadros penetrados, mas chegou a 1,85× no P99 da blusa. A difusão pelos vizinhos ainda deixava a calça penetrada durante toda a sustentação. A integração reaproveita o contato convexo calibrado por peça.
+
+As alterações paralelas em pose, Vitality e câmera mudam a geometria apresentada e o enquadramento. Nenhum arquivo do solver têxtil divergiu entre 7c42147 e fc8f76d. Os testes antigos mediam frequência agregada contra versões anteriores ou cobriam apenas a integridade após soltar. A nova sonda mede a pele apresentada e exige pelo menos um quadro livre em cada fase de sustentação e soltura da calça no arraste rápido. Exercita também um segundo toque durante a pega. Na 1.4.9.3 a sonda observacional terminou sem falhas, apesar de 425/4000 amostras acima de 5 mm e 32/32 quadros afetados no gesto rápido.
+
 # ROSE · checkpoint mestre
 
 Estado de publicação em 2026-12-02. Implementação publicada não é experiência aprovada. A 1.4.9.3 ainda aguarda o usuário no Android (Galaxy S25).
