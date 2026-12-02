@@ -1,3 +1,36 @@
+# ROSE 1.4.9.3 · postura
+
+Branch `rose/postural-experience-refinement-1.4.9.3`, a partir de `afb4f41` (a 1.4.9.2 publicada). O commit citado no pedido, `361eeab`, não tem a volta imediata da câmera; esta edição não volta para ele. Sem posição nova. BUBUROSTO apenas. Rosé, hair11, a fundação facial e a Vitality não foram reabertos. XPBD, os colisores do corpo, a colisão do vestuário e a estrutura do Active Body não mudaram.
+
+O que quebrava: cadeira, frontal aproximada e superfície pediam a mesma base, a inclinação. O grip que levantava a pelve e puxava o tronco deixava o corpo no ar e o alvo travado no meio do caminho entrava na pose seguinte. O banco existia, mas ficava atrás das coxas ou enterrado quando ela vinha do chão.
+
+O que fica:
+
+| Posição | Base | Apoio medido |
+|---|---|---|
+| Cadeira inclinada | Sentada | coxas no banco, pés no chão, pelve cerca de 0,69 m |
+| Sobre superfície | Deitada | pelve no chão, cerca de 0,15 m, tronco para cima |
+| De bruços | De bruços | antebraços, mãos e pés no chão, pelve cerca de 0,11 m |
+| Frontal baixa | Agachada | os dois pés, pelve cerca de 0,68 m |
+| Em pé inclinada | Em pé | os dois pés, pelve cerca de 0,92 m |
+| Frontal aproximada | Inclinação | pés no chão, pelve cerca de 0,91 m |
+
+A cadeira vinda do chão volta a ficar em pé até a pelve passar de 0,75 m e só então senta. A altura final coincide com a sentada direta. Trocar de pose zera o afastamento, a inclinação, o alvo do grip e os morphs de peito da pose anterior. A boca das seis apresentações continua em 0. A câmera livre não escreve o corpo: a volta do olhar é imediata, a estação fica presa e a altura em pé não sobe com a lente.
+
+O botão Adulto permanece. É o único interruptor em execução: esconde a peça e limpa o estado sexual. Não há outra trava de idade por baixo dele. Tirá-lo da tela removeria a proteção, não um controle repetido.
+
+Verificação no Godot 4.7.2, cena principal, sem dispositivo. `postural_fidelity_test` 0: as seis poses e as trinta trocas, na mesma cena, sem reiniciar. A cadeira volta ao banco. Superfície e de bruços voltam ao chão, com diferença de altura abaixo de 12 cm. `presentation_position_test` 0, vãos de 0,032 a 0,076. `stability_hotfix_test` 0: pelve livre 8 mm, altura 1,776, boca 0 nas seis; depois de assentar, vinte ciclos na frontal aproximada movem a pelve 45 mm e a cabeça 48 mm. `observation_test` 0. `adult_position_test` não foi reaberto; a falha antiga da câmera atrás das nádegas continua (olho em z cerca de −0,65). Capturas em `captures/1.4.9.3`, vestuário neutro, depois de assentar. Sem prova no Android.
+
+## Limites
+
+De bruços não fica com o quadril suspenso. Subir a pelve tira o apoio. A pose estável é de barriga no chão, com pés e antebraços apoiados; o quadril fica pouco acima do peito. Sobre superfície é o próprio chão. Não foi adicionada uma mesa. Em pé inclinada e frontal aproximada continuam parecidas: a referência pede mais flexão na inclinada, e o motor do Active Body não chega nesse ângulo. Não foi mascarado com a câmera. A deitada e o de bruços sobem um pouco só durante a transição, para soltar os pés, e terminam no chão.
+
+## Pacote
+
+`ROSE_1_4_9_3_Postural_Experience.zip`, pelo `package_integration.py --positions`, árvore de jogo de `b0f218c`. 41.094.889 bytes, SHA-256 `1674b7aeeee1af2e7dca2d3e603d2c9e7730a7fda0c05ec0541011e64e93f2a9`. Não substitui `v1.4.9`, `v1.4.9.1` nem `v1.4.9.2`.
+
+---
+
 # ROSE 1.4.9.2 · estabilidade
 
 Branch `rose/stability-hotfix-1.4.9.2`. A 1.4.9.1 (`c466d39`) foi reprovada no uso real. Sem funcionalidade nova. Referência estável `7c42147`. Sem merge da investigação de colisão do vestuário. XPBD, colisores e a estrutura do Active Body não mudaram.
