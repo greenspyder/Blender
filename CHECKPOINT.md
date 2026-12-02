@@ -8,7 +8,7 @@ O que fica: voltar ao quadro é imediato. A câmera livre não escreve o corpo. 
 
 Verificação no Godot 4.7.2, cena principal, sem dispositivo. `observation_test` 0. `stability_observation_test` 0. `stability_hotfix_test` 0: pelve livre 8 mm, altura 1,776, boca 0 nas seis bases; depois da pose assentar, vinte ciclos na frontal aproximada movem a pelve 12 mm e a cabeça 35 mm. `presentation_position_test` 0 (vãos de 0,033 a 0,113). `vitality_test` 0, com o aviso antigo do stub fora da árvore. `adult_position_test` manteve a única falha conhecida, a câmera atrás das nádegas (olho em z −0,65); a oral abre a boca a 0,76 com a ponta nos lábios. Capturas em `captures/1.4.9.2/antes` (`7c42147`) e `captures/1.4.9.2/corrigido`. No corrigido a boca neutra fica em 0,031, as apresentações em 0, o olhar solto deriva 5 mm e oito ciclos fecham em 8 mm. Sem prova no Android.
 
-Pacote `ROSE_1_4_9_2_Stability_Hotfix.zip`, pelo `package_integration.py --positions`. O hash entra no registro seguinte, a partir do commit do código. Não substitui `v1.4.9` nem `v1.4.9.1`. A release `v1.4.9.2` publicada antes deste snap não é este pacote.
+Pacote `ROSE_1_4_9_2_Stability_Hotfix.zip`, pelo `package_integration.py --positions`, árvore de jogo de `0c284f3`. 41.091.880 bytes, SHA-256 `8bad54e4b6405862c7f749caddc68f8f7308719b826dd62b5e538287983cfe2d`. Não substitui `v1.4.9` nem `v1.4.9.1`. A release `v1.4.9.2` publicada em `361eeab` era o pacote anterior, sem a volta imediata e sem o alvo travado; não usar aquele arquivo.
 
 ---
 
