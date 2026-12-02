@@ -37,7 +37,7 @@ O dente segue bloco chanfrado. A língua não sai nos canais de lambida. O olhar
 
 ## Pacote
 
-Um ZIP, `ROSE_1_4_9_Character_Quality.zip`, pelo `package_integration.py --positions`. O workflow desta branch aponta esse nome e continua disparando só em `rose/adult-gameplay`; a publicação desta edição é a release do commit.
+Um ZIP, `ROSE_1_4_9_Character_Quality.zip`, pelo `package_integration.py --positions`. 41.079.979 bytes, SHA-256 `1c6b39b7fc3a3172285243851f2e0c583f18986fecf2d861b71e68b37053db49`. O workflow desta branch aponta esse nome e continua disparando só em `rose/adult-gameplay`; a publicação desta edição é a release do commit.
 
 ---
 
