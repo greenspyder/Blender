@@ -13,8 +13,8 @@ const POSITIONS:={
 	"free":{"name":"Livre","primary":"","base":-1,"zoom":2.62,"reach":.52,"height":.10,"floor":.06,"push":.045},
 	# Quadro sob a mesa: sentado, olhando para baixo na cara dela. O `height`
 	# eleva a lente acima da boca e o `shift` desce o quadro. O `gap` deixa o tip
-	# a poucos centímetros dos lábios, nunca cravado neles na chegada.
-	"oral":{"name":"Oral / Frontal","primary":"oral","base":6,"zoom":.62,"reach":.58,"height":.125,"floor":.05,"push":.018,"lens":.190,"shift":.100,"gap":.050,"hip":true},
+	# na entrada dos lábios e o avanço da peça o introduz a partir daí.
+	"oral":{"name":"Oral / Frontal","primary":"oral","base":6,"zoom":.62,"reach":.58,"height":.17,"floor":.05,"push":.018,"lens":.235,"shift":.09,"gap":.022,"hip":true},
 	"rear":{"name":"Traseira / Nádegas","primary":"vaginal","base":3,"zoom":1.50,"reach":.60,"height":.16,"floor":.10,"push":.045},
 }
 const ORDER:=["free","oral","rear"]
@@ -63,6 +63,7 @@ func leave()->void:
 	game.framing.station_pitch=0.
 	game.framing.station_shift=0.
 	game.framing.station_push=0.
+	game.framing.station_gap=0.
 	id="free"
 	blend=0.
 
@@ -99,11 +100,14 @@ func want()->void:
 		want_eye=_floor(point-direction*distance,float(spec.floor))
 		# O tip nasce à frente dos lábios, na distância de conforto; sem isso ele
 		# é cravado na âncora e parece colado. O quadro não depende disso: a
-		# lente continua na mesma distância da boca.
-		game.framing.station_push=maxf(distance-float(spec.get("gap",0.)),.05)
+		# lente continua na mesma distância da boca. O avanço da peça soma ao gap
+		# e o portão da barra só libera depois dos lábios.
+		game.framing.station_push=maxf(distance-float(spec.get("gap",0.))+adult.oral_advance(),.05)
+		game.framing.station_gap=float(spec.get("gap",0.))-adult.oral_advance()
 	else:
 		want_eye=_floor(point-basis*adult.cam_tip()-direction*float(spec.push),float(spec.floor))
 		game.framing.station_push=-1.
+		game.framing.station_gap=0.
 	# O desvio vertical da lente desce o quadro para o rosto inteiro entrar, sem
 	# mexer na mira.
 	want_look=look_target

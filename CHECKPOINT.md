@@ -1,3 +1,35 @@
+# ROSE 1.4.7 · Under-Desk Oral
+
+Branch `rose/adult-gameplay`. Base `c9a081c`. A 1.4.6 permanece intacta como histórico, e os dois pacotes dela viram um só a partir daqui.
+
+## Introdução e boca
+
+A 1.4.6 deixava o tip parado cinco centímetros à frente dos lábios: a boca abria sozinha, mas nada entrava e a barra subia com a peça no ar. Agora o tip chega à entrada (`gap` de 22 mm) e é levado para dentro pela própria posição, com avanço de até 50 mm e vaivém de 12 mm a 0,33 Hz. A lente não se mexe: `station_gap` anda no lugar do `station_push` e o `gap` só marca a chegada.
+
+A peça é presa à boca, não à lente: `_place_attached` calcula o tip em `anchor("oral")` ao longo de uma direção que mistura a normal do rosto (55%) com a direção da lente (45%) e desce 11° para entrar por baixo. Assim o tip acompanha a cabeça no vaivém e a haste cobre menos os lábios.
+
+A boca abre na chegada (`ORAL_GAPE_SOFT` 0,34 mais a proximidade) e escancara com a peça dentro: piso de 0,62 subindo até 0,88 em 5,5 cm de profundidade, mais a sucção. O maxilar desce até 15 mm pelo grip no queixo, então a abertura é de mandíbula e não só de lábios. A referência oral foi de −24° para −30° de cabeça e de −2° para −3° de tórax.
+
+O vão dos lábios passou a ser o portão da barra: `_real_contact` exige `zone.depth > 0,010` no oral. Com o tip fora a barra segura e recua; dentro, ela rende. O resto da mecânica segue igual.
+
+A haste em ereção ficou mais fina (0,84/0,86 + 0,02/0,04) para não engolir o quadro, e a lente foi a 0,235 de afastamento com o `shift` em 0,09.
+
+## Um pacote só
+
+Os workflows `rose-adult-positions.yml` e `rose-adult-underdesk.yml` foram fundidos no primeiro, agora `ROSE 1.4.7 under-desk oral package`, com uma sonda que cobre introdução, boca, portão da barra, autonomia, saliva, olho no fundo, traseira e detach. `package_integration.py` tem um nome só, `ROSE_1_4_7_Under_Desk_Oral.zip`, e `--underdesk` virou apelido de `--positions`.
+
+## Verificação
+
+Godot 4.7.2 headless em Windows. `adult_position_test` 0 falhas, exceto a `a câmera fica atrás das nádegas` (anterior a esta edição e flaky): dentro 38 mm, lateral 0,005, boca 0,72–0,81, rosto 13,6° para cima. Com o avanço forçado a zero o tip recua para fora, `_real_contact` nega e a barra fica abaixo de 0,5; devolvido o avanço, ela volta a subir. `adult_underdesk_test`, `adult_oral_climax_test` e `adult_present_test` 0. A sonda do pacote roda verde local. `adult_gameplay_test` mantém a falha conhecida em 400×400.
+
+O quadro foi conferido no `tests/oral_frame_diag.gd` a 960×720: glans na boca, lábios abertos em volta, olhos no jogador, haste saindo pelo rodapé. Não é validação no aparelho.
+
+## Limitações
+
+A peça é larga para a boca do modelo; o glans cobre o lábio superior. A profundidade e o ganho de abertura são constantes em metros e precisam de revisão em modelo de escala muito diferente. Sem validação no Galaxy S25. A falha de câmera da traseira continua.
+
+---
+
 # ROSE 1.4.6 · Under-Desk Eye Line
 
 Branch `rose/adult-gameplay`. Base `af893cf`. A 1.4.5 permanece intacta.

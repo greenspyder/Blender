@@ -72,6 +72,16 @@ const BREATH_TENSE:=1.60
 const BREATH_EASE:=1.7
 const FOLLOW_EASE:=2.8
 const TRACK_GAIN:=.18
+# Introdução oral: o tip nasce fora dos lábios e é levado para dentro sozinho,
+# num vaivém curto. A barra só rende com o tip passado dos lábios.
+const ORAL_ENTRY:=.010
+const ORAL_FEED_MAX:=.050
+const ORAL_FEED_RATE:=.26
+const ORAL_FEED_BACK:=.55
+const ORAL_STROKE:=.012
+const ORAL_STROKE_RATE:=2.1
+const ORAL_GAPE_MIN:=.62
+const ORAL_GAPE_SOFT:=.34
 const CLIMAX_TIME:=2.4
 const CUM_LIFE:=4.4
 const SPURT_GAP:=.26
@@ -165,6 +175,13 @@ var default_eye:=false
 # queixo, então o deslocamento fixo cairia no pescoço e não nos lábios.
 var oral_local:=ANCHORS.oral
 var oral_jaw:=Vector3(0.,-.025,0.)
+# Avanço do tip dentro da boca e o vaivém que o acompanha, em metros. O quadro
+# não depende deles: a lente fica parada e só a peça desliza.
+var oral_feed:=0.
+var oral_stroke:=0.
+var oral_stroke_phase:=0.
+var oral_inside:=0.
+var oral_gape:=0.
 # O morph abre lábios e filtrum; o centro da região medida cai no filtrum. O
 # tip desce estes metros para cair na abertura da boca.
 const MOUTH_DROP:=.009
@@ -373,7 +390,7 @@ func _build_mesh()->void:
 func _erect()->void:
 	if form==null:return
 	var length:=lerpf(ERECTION_MIN,ERECTION_MAX,erection)
-	form.scale=Vector3(1.+erection*.06,1.+erection*.10,length)
+	form.scale=Vector3(.84+erection*.02,.86+erection*.04,length)
 	if tip!=null:tip.position=Vector3(0.,0.,-TIP_LENGTH*length)
 	tip.position=Vector3(0.,0.,-.255*length)
 
@@ -683,13 +700,30 @@ func _place_attached()->void:
 	# Na estação a peça sai do quadril, no mundo: o tip é cravado no ponto e a
 	# base fica abaixo da lente. Inclinar a lente não arrasta a peça.
 	if _station() and _posed() and game.framing.station_push>0.:
-		var back:Vector3=game.framing.station_look-game.framing.station_eye
-		if back.length_squared()>.000001:
-			var base:=Basis.looking_at(back.normalized(),Vector3.UP)
-			var pivot_cam:=Vector3(0.,0.,-game.framing.station_push)-rest_basis*Vector3(0.,0.,-reach)
-			pivot.global_transform=Transform3D(base*rest_basis,base*pivot_cam+camera.global_position)
-			return
+		# O tip segue a boca, não a lente: assim ele entra nos lábios mesmo com a
+		# cabeça se mexendo. O eixo mistura a normal do rosto com a direção da
+		# lente para a haste entrar de frente sem ficar de perfil.
+		var mouth:Vector3=anchor("oral")
+		var out:Vector3=(camera.global_position-mouth).normalized()
+		var normal:Vector3=_bone_frame("head").basis.z.normalized()
+		var facing:Vector3=(normal*.55+out*.45).normalized()
+		if facing.length_squared()<.000001:facing=out
+		# Entra um pouco por baixo: a haste cobre menos a boca e os lábios
+		# aparecem em volta do glans.
+		facing=(facing-Vector3.UP*.20).normalized()
+		# O -Z da peça é o tip: a base fica para fora e o tip entra.
+		var direction:Vector3=-facing
+		var tip_at:Vector3=mouth+facing*game.framing.station_gap-Vector3.UP*.004*core.leg
+		var base:=Basis.looking_at(direction,Vector3.UP)
+		var basis:=base*rest_basis
+		pivot.global_transform=Transform3D(basis,tip_at-basis*Vector3(0.,0.,-reach))
+		return
 	pivot.transform=Transform3D(rest_basis,_rest())
+
+## Avanço corrente do tip além do ponto de chegada, em metros. Positivo é dentro
+## da boca; a posição soma isto ao `gap` para a peça deslizar sem mexer a lente.
+func oral_advance()->float:
+	return oral_feed+oral_stroke
 
 ## Estação de posição ativa: o quadro manda e a peça responde ao quadril.
 func _station()->bool:
@@ -996,6 +1030,10 @@ func set_zone(kind:String)->void:
 		eye_shut=0.
 		chest_jiggle=0.
 		chest_jiggle_value=0.
+		oral_feed=0.
+		oral_stroke=0.
+		oral_inside=0.
+		oral_gape=0.
 		if saliva!=null:saliva.emitting=false
 	if before=="vaginal" and zone_mode!="vaginal":_restore_scale("pelvis")
 
@@ -1103,9 +1141,11 @@ func step(dt:float)->void:
 		if state==State.ATTACHED:found=_attached_contact(dt)
 		else:found=_held_contact(dt)
 	contact=found
+	_oral_feeding(dt)
 	if contact!="":
 		# Só rende com o tip de fato encostado: a borda larga da zona ainda
-		# reage, mas não enche a barra sozinha no ar.
+		# reage, mas não enche a barra sozinha no ar. No oral a borda não basta:
+		# o tip tem de estar passado dos lábios.
 		if _real_contact(contact):stimulate(contact,depth,dt)
 		elif ejaculation<=0.:satisfaction=maxf(0.,satisfaction-DECAY*dt*.5)
 	elif ejaculation<=0.:satisfaction=maxf(0.,satisfaction-DECAY*dt)
@@ -1138,12 +1178,28 @@ func _zone_ok(kind:String,zone:Dictionary)->bool:
 	if zone.depth<=-.12 or zone.depth>=ZONE_DEPTH+.06:return false
 	return zone.lateral<_zone_radius(kind)
 
+## Introdução: com contato oral o tip desliza para dentro dos lábios e passa ao
+## vaivém curto; sem contato ele recua até a entrada. A lente não se mexe, só a
+## peça. `oral_inside` guarda a profundidade assinada para a boca e para a barra.
+func _oral_feeding(dt:float)->void:
+	var zone:Dictionary=_zone("oral") if zone_mode=="oral" else {}
+	oral_inside=float(zone.get("depth",0.))
+	var want_feed:=0.
+	if zone_mode=="oral" and contact=="oral" and state!=State.DETACHED and not grip_active and ejaculation<=0.:
+		want_feed=ORAL_FEED_MAX
+	oral_feed=move_toward(oral_feed,want_feed,dt*(ORAL_FEED_RATE if want_feed>oral_feed else ORAL_FEED_BACK))
+	oral_stroke_phase+=dt*ORAL_STROKE_RATE
+	# O vaivém só acorda depois de metade da entrada, para a chegada ser limpa.
+	var moving:=clampf((oral_feed-ORAL_FEED_MAX*.45)/ORAL_FEED_MAX,0.,1.)
+	oral_stroke=sin(oral_stroke_phase)*ORAL_STROKE*moving
+
 ## Contato de verdade para a barra: o tip tem de estar no miolo da zona. A
 ## tolerância larga de `_zone_ok` ainda faz a boca reagir, mas sem contar como
-## estocada.
+## estocada. No oral, fora dos lábios, não conta.
 func _real_contact(kind:String)->bool:
 	var zone:=_zone(kind)
 	if zone.is_empty():return false
+	if kind=="oral" and zone.depth<ORAL_ENTRY:return false
 	if zone.depth<=-.09 or zone.depth>=ZONE_DEPTH+.05:return false
 	return zone.lateral<_zone_radius(kind)*.8
 
@@ -1388,6 +1444,7 @@ func _saliva_step(_dt:float)->void:
 	if not saliva.emitting:return
 	var tip_point:=tip.global_position
 	saliva.global_position=(mouth+tip_point)*.5
+	if oral_inside>0.:saliva.global_position=mouth+Vector3(0.,-.012,0.)*core.leg
 	var direction:=mouth-tip_point
 	if direction.length_squared()>.0001:
 		saliva.global_basis=Basis.looking_at(direction.normalized(),Vector3.UP)
@@ -1416,10 +1473,15 @@ func _reactions(dt:float)->void:
 		var fast:=clampf(speed*.45,0.,.28)
 		# Passando de 60% da zona, boca, língua e olhar apertam a resposta.
 		var deep:=smoothstep(.55,1.,t)
-		# A simples chegada do tip à zona já abre a boca: parada na posição, a
-		# profundidade fica perto de zero e só ela deixaria a boca fechada.
+		# A simples chegada do tip à zona já abre a boca; passado o lábio, o
+		# maxilar cai e a abertura fica grande, presa ao vaivém.
 		var near:=_oral_near()
-		mouth=clampf((.28+.38*t)*suck*(1.+fast*.8)+deep*.06+clampf(near-.25,0.,1.)*.35*(1.-.5*t),0.,1.)
+		var gape:=ORAL_GAPE_SOFT+clampf(near-.15,0.,1.)*.34
+		mouth=clampf(gape*suck*(1.+fast*.8)+deep*.06,0.,1.)
+		# A abertura cresce na escala da boca (uns 5,5 cm), não na da zona.
+		var gap_t:=clampf(oral_inside/.055,0.,1.)
+		if oral_inside>ORAL_ENTRY:mouth=maxf(mouth,ORAL_GAPE_MIN+.26*gap_t)
+		oral_gape=maxf(gape,mouth)
 		tongue=clampf(.22+.50*t+.26*clampf(speed*.55,0.,1.)+.10*satisfaction/100.+deep*.22,0.,1.)
 		tongue=maxf(tongue,auto_lick*.88)
 		mouth=maxf(mouth,auto_lick*.30)
@@ -1430,6 +1492,7 @@ func _reactions(dt:float)->void:
 		eye_shut=smoothstep(.60,1.,t)
 	else:
 		suck_phase+=dt*.7
+		oral_gape=maxf(0.,oral_gape-dt*3.)
 		if contact!="":
 			mouth=.14+.24*t
 			eye_up=.20+.30*t
@@ -1461,6 +1524,7 @@ func _reactions(dt:float)->void:
 	_mood("brow",clampf(brow,0.,1.))
 	_mood("brow_tension",clampf((t-.55)/.45,0.,1.) if contact=="oral" else 0.)
 	_mood("blush",clampf(blush,0.,1.))
+	if oral_gape>.30 and contact=="oral":_oral_jaw(dt)
 	var rate:=3.5 if climax<=0. else 8.
 	for name in ease_morphs:
 		var values:Array=morph_cache.get(name,[])
@@ -1470,6 +1534,17 @@ func _reactions(dt:float)->void:
 		for item in values:item.mesh.set_blend_shape_value(int(item.index),next)
 	_apply_defaults()
 	blink(dt)
+
+## O maxilar cai junto da abertura: o queixo desce alguns milímetros pelo grip,
+## então a boca abre de verdade e não só nos lábios. O ganho é macio para não
+## brigar com o queixo erguido da posição.
+func _oral_jaw(dt:float)->void:
+	var id:int=int(core.ids.get("head",-1))
+	if id<0:return
+	var local:=_jaw_local()
+	var jaw:Vector3=sk.global_transform*sk.get_bone_global_pose(id)*local
+	var drop:float=clampf(oral_gape-.30,0.,.7)*.022*core.leg
+	core.apply_grip("head",local,jaw-Vector3.UP*drop,dt*.11)
 
 ## Respiração visual: o peito incha e sobe. Fica rápida e irregular com a barra
 ## alta ou a boca ocupada. Só escala visual e um grip leve; o Active Body segue.

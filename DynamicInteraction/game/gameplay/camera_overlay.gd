@@ -21,6 +21,9 @@ var station_pitch:=0.
 var station_shift:=0.
 # Distância da lente ao tip na estação; a peça é cravada no ponto por ela.
 var station_push:=0.
+# Deslocamento do tip a partir dos lábios na estação, em metros (positivo é
+# fora). Negativo já é introdução: a peça desliza sem mexer a lente.
+var station_gap:=0.
 const STATION_YAW:=14.
 # Olhar para baixo mostra o quadril e a peça inteira; para cima basta pouco.
 const STATION_PITCH_DOWN:=58.
@@ -76,6 +79,7 @@ func reset()->void:
     station_pitch=0.
     station_shift=0.
     station_push=0.
+    station_gap=0.
     yaw=26.
     pitch=12.
     zoom=2.62

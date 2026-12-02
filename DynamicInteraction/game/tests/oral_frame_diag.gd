@@ -45,7 +45,12 @@ func run()->void:
 	print("tip→lábios mm ",tip.distance_to(mouth)*1000.," · lateral mm ",zone.lateral*1000.," · prof mm ",zone.depth*1000.)
 	print("quadro · crânio ",frac(g,crown)," · boca ",frac(g,mouth)," · queixo ósseo ",frac(g,head)," · tip ",frac(g,tip)," · base ",frac(g,base))
 	print("horiz olho→boca ",Vector2(eye.x,eye.z).distance_to(Vector2(mouth.x,mouth.z))," · rosto para cima ",face_up(g),"°")
+	print("mira · look→boca mm ",mouth.distance_to(g.framing.station_look)*1000.," · look→tip mm ",tip.distance_to(g.framing.station_look)*1000.," · olho→boca ",eye.distance_to(mouth)," · olho→tip ",eye.distance_to(tip))
+	var head_fwd:Vector3=adult._bone_frame("head").basis.z.normalized()
+	var cam_fwd:Vector3=(mouth-eye).normalized()
+	print("yaw cabeça→lente ° ",rad_to_deg(Vector2(head_fwd.x,head_fwd.z).angle_to(Vector2(cam_fwd.x,cam_fwd.z))))
 	print("ereção ",adult.erection," · escala z ",adult.form.scale.z," · contato ",adult.contact)
+	print("avanço mm ",adult.oral_advance()*1000.," · feed mm ",adult.oral_feed*1000.," · vaivém mm ",adult.oral_stroke*1000.," · dentro ",adult.oral_inside*1000.," · boca alvo ",adult.oral_gape)
 	var lo:=1.
 	var hi:=0.
 	for i in 150:

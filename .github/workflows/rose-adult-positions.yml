@@ -1,4 +1,4 @@
-name: ROSE 1.4.6 positions package
+name: ROSE 1.4.7 under-desk oral package
 on:
   workflow_dispatch:
   push:
@@ -11,6 +11,7 @@ on:
       - DynamicInteraction/game/gameplay/camera_overlay.gd
       - DynamicInteraction/game/gameplay/ui/actions_view.gd
       - DynamicInteraction/game/gameplay/ui/icons.gd
+      - DynamicInteraction/game/tests/adult_underdesk_test.gd
       - DynamicInteraction/package_integration.py
 permissions:
   contents: read
@@ -28,10 +29,10 @@ jobs:
           unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP"
           ln -s "$RUNNER_TEMP/Godot_v4.7.2-stable_linux.x86_64" "$RUNNER_TEMP/godot"
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
-      - name: Generate and verify the position ZIP
+      - name: Generate and verify the under-desk oral ZIP
         shell: bash
         run: |
-          export ROSE_PACKAGE="$RUNNER_TEMP/ROSE_1_4_6_Eye_Line_Framing.zip"
+          export ROSE_PACKAGE="$RUNNER_TEMP/ROSE_1_4_7_Under_Desk_Oral.zip"
           export ROSE_EXTRACTED="$RUNNER_TEMP/extracted"
           python3 DynamicInteraction/package_integration.py --positions "$ROSE_PACKAGE"
           python3 - <<'PY'
@@ -55,6 +56,14 @@ jobs:
           extends SceneTree
           func _initialize() -> void:
               call_deferred("run")
+          func fail(why: String) -> void:
+              print(why)
+              quit(1)
+          func mouth(game) -> float:
+              var values: Array = game.adult.morph_cache.get(String(game.adult.face.get("mouth", "")), [])
+              if values.is_empty():
+                  return 0.
+              return values[0].mesh.get_blend_shape_value(int(values[0].index))
           func run() -> void:
               if change_scene_to_file("res://gameplay/main.tscn") != OK:
                   quit(1)
@@ -63,31 +72,80 @@ jobs:
               var game = current_scene
               for tick in 240:
                   await physics_frame
-              for key in ["oral", "rear"]:
-                  game.select_position(key)
-                  for tick in 240:
-                      await physics_frame
-                  if game.positions.id != key or not game.framing.station:
-                      print(key, " · enquadramento ausente")
-                      quit(1)
-                      return
-                  var held := 0
-                  for tick in 60:
-                      await physics_frame
-                      if game.adult.contact != "":
-                          held += 1
-                  if held < 30:
-                      print(key, " · contato instável: ", held)
-                      quit(1)
-                      return
-                  if key == "oral":
-                      var gap: float = game.adult.tip.global_position.distance_to(game.adult.anchor("oral"))
-                      if gap < 0.02 or gap > 0.07:
-                          print("oral · tip a %.3f da boca" % gap)
-                          quit(1)
-                          return
-                  print(key, " · enquadramento e contato ativos")
+              game.select_position("oral")
+              for tick in 240:
+                  await physics_frame
+              if game.positions.id != "oral" or not game.framing.station:
+                  fail("oral · enquadramento ausente")
+                  return
+              if game.adult.contact != "oral":
+                  fail("oral · contato ausente")
+                  return
+              if game.adult.oral_inside <= game.adult.ORAL_ENTRY:
+                  fail("oral · tip não introduzido: %.3f" % game.adult.oral_inside)
+                  return
+              if mouth(game) < 0.50:
+                  fail("oral · boca fechada: %.2f" % mouth(game))
+                  return
+              if game.adult.satisfaction <= 0.:
+                  fail("oral · barra parada com o tip dentro")
+                  return
+              for tick in 24:
+                  game.adult.oral_feed = 0.
+                  game.adult.oral_stroke = 0.
+                  game.adult.satisfaction = 0.
+                  await physics_frame
+              if game.adult._real_contact("oral") or game.adult.satisfaction > 0.5:
+                  fail("oral · a barra rende com o tip fora")
+                  return
+              for tick in 40:
+                  await physics_frame
+              if game.adult.satisfaction <= 0.5:
+                  fail("oral · a barra não volta com a introdução")
+                  return
+              var near := 0.0
+              var nudge := 0.0
+              var idle := 0.0
+              for tick in 240:
+                  await physics_frame
+                  near = maxf(near, game.adult.auto_near)
+                  nudge = maxf(nudge, game.adult.auto_nudge)
+                  idle = maxf(idle, game.adult.auto_idle)
+              if near < 0.30 or nudge < 0.03 or idle < 0.40:
+                  fail("oral · autonomia fraca: %.2f %.3f %.2f" % [near, nudge, idle])
+                  return
+              game.adult.contact = "oral"
+              game.adult.depth = game.adult.ZONE_DEPTH * 0.7
+              game.adult.speed = 0.45
+              for tick in 4:
+                  game.adult._saliva_step(1.0 / 60.0)
+              if not game.adult.saliva.emitting:
+                  fail("oral · saliva ausente")
+                  return
+              game.adult.speed = 0.0
+              game.adult.blink_clock = 0.0
+              game.adult.depth = game.adult.ZONE_DEPTH
+              for tick in 90:
+                  game.adult._reactions(1.0 / 60.0)
+              if game.adult.eye_shut < 0.60:
+                  fail("oral · olho não fecha no fundo")
+                  return
+              game.select_position("rear")
+              for tick in 120:
+                  await physics_frame
+              if game.adult.contact != "vaginal":
+                  fail("traseira · contato ausente")
+                  return
+              game.adult._saliva_step(1.0 / 60.0)
+              if game.adult.saliva.emitting:
+                  fail("traseira · saliva ligada")
+                  return
+              game.adult.detach()
+              if game.adult.state != game.adult.State.DETACHED:
+                  fail("detach quebrado")
+                  return
               game.select_position("free")
+              print("oral · introdução, boca, barra, autonomia e rosto ativos; traseira e detach preservados")
               quit()
           GD
           godot --headless --path "$ROSE_EXTRACTED" --fixed-fps 60 -s "$RUNNER_TEMP/smoke.gd" 2>&1 | tee "$RUNNER_TEMP/smoke.log"
@@ -95,6 +153,6 @@ jobs:
       - name: Publish the single ZIP without a wrapper
         uses: actions/upload-artifact@v7
         with:
-          path: ${{ runner.temp }}/ROSE_1_4_6_Eye_Line_Framing.zip
+          path: ${{ runner.temp }}/ROSE_1_4_7_Under_Desk_Oral.zip
           archive: false
           if-no-files-found: error

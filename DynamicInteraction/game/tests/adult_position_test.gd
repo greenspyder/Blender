@@ -45,16 +45,18 @@ func run()->void:
 	var mouth:Vector3=adult.anchor("oral")
 	var tip:Vector3=adult.tip.global_position
 	var zone:Dictionary=adult._zone("oral")
-	print("depurar oral · estado ",adult.state," · sensor ",adult.sensor.get_overlapping_bodies().size()," · lateral ",zone.lateral," · prof ",zone.depth," · tip ",tip," · boca ",mouth," · olho ",g.camera.global_position," · cara ",(adult._bone_frame("head").basis.z.normalized().y))
+	print("depurar oral · estado ",adult.state," · sensor ",adult.sensor.get_overlapping_bodies().size()," · lateral ",zone.lateral," · prof ",zone.depth," · dentro ",adult.oral_inside," · avanço ",adult.oral_advance()," · boca ",adult.oral_gape," · tip ",tip," · boca ",mouth," · olho ",g.camera.global_position," · cara ",(adult._bone_frame("head").basis.z.normalized().y))
 	check(g.camera.global_position.distance_to(tip)<1.02,"a câmera enquadra o tip sem colar nele")
 	check(g.camera.global_position.distance_to(mouth)>.30,"a câmera fica afastada da boca")
 	check(tip.distance_to(mouth)<.12,"o tip cai na boca")
-	check(tip.distance_to(mouth)>.025 and tip.distance_to(mouth)<.065,"o tip nasce a 3–6 cm dos lábios")
+	check(tip.distance_to(mouth)>.02 and tip.distance_to(mouth)<.075,"o tip entra nos lábios, sem sumir")
 	check(zone.lateral<adult._zone_radius("oral"),"o tip entra no raio favorecido da boca")
 	check(zone.depth>-.12 and zone.depth<adult.ZONE_DEPTH+.02,"o tip fica na profundidade útil")
+	check(zone.depth>adult.ORAL_ENTRY,"o tip passa dos lábios")
 	check(adult.contact=="oral","há contato oral na posição")
+	check(adult._real_contact("oral"),"a barra aceita o tip introduzido")
 	check(adult.lean>.02,"a cabeça se inclina para o eixo")
-	check(morph_value(g,["mouth_open","Mouth_Open01"])>.45,"a boca abre de forma visível no oral")
+	check(morph_value(g,["mouth_open","Mouth_Open01"])>.55,"a boca abre de forma visível no oral")
 	var face_up:float=adult._bone_frame("head").basis.z.normalized().y
 	check(face_up>.08,"o rosto aponta para cima, para o tip")
 	check(g.adult.form.scale.z<1.20,"a ereção não incha a peça na tela")
@@ -68,7 +70,21 @@ func run()->void:
 	check(held>=54,"o encaixe oral se mantém estável")
 	check(widest<adult._zone_radius("oral"),"o encaixe não escapa do raio")
 	check(adult.satisfaction>before,"a satisfação sobe no contato da posição")
+	check(morph_value(g,["mouth_open","Mouth_Open01"])>.60,"a boca fica aberta com o tip dentro")
 	check(g.core.ids.has("chest") and g.sk.get_bone_pose_scale(int(g.core.ids["chest"])).x>1.001,"o peito respira no oral")
+
+	# Fora dos lábios a barra não sobe -----------------------------------
+	for i in 26:
+		adult.oral_feed=0.
+		adult.oral_stroke=0.
+		adult.satisfaction=0.
+		await physics_frame
+	var outside:Dictionary=adult._zone("oral")
+	check(outside.depth<-.008,"o tip recua para fora dos lábios")
+	check(not adult._real_contact("oral"),"fora dos lábios a barra não aceita")
+	check(adult.satisfaction<.5,"a barra não sobe com o tip fora")
+	for i in 40:await physics_frame
+	check(adult.satisfaction>.8,"a barra volta a subir quando o tip entra")
 
 	# O tip fica na boca, não na testa, e a base sai do quadro ------------
 	var view:Vector2=g.get_viewport().get_visible_rect().size
@@ -79,7 +95,7 @@ func run()->void:
 	var chin_px:Vector2=g.camera.unproject_position(adult._bone_point("head",adult._jaw_local()+Vector3(0.,-.024,0.)*g.core.leg))
 	check(tip_px.y>eye_px.y+view.y*.12,"o tip fica abaixo dos olhos")
 	check(tip_px.y<chin_px.y,"o tip fica acima do queixo")
-	check(g.camera.unproject_position(adult.pivot.global_position).y>view.y,"a base fica abaixo do quadro, presa no quadril")
+	check(g.camera.unproject_position(adult.pivot.global_position).y>view.y*.78,"a base fica baixa no quadro, presa no quadril")
 	g.framing.station_pitch=g.framing.STATION_PITCH_DOWN
 	await occupy(3)
 	check(g.camera.unproject_position(adult.pivot.global_position).y<view.y,"olhar para baixo mostra a base")
