@@ -10,6 +10,8 @@ var brand:=Label.new()
 var status:=Label.new()
 var center:Button
 var restore:Button
+var stick:Panel
+var knob:Panel
 var header:Label
 var scroll:=ScrollContainer.new()
 var content:=VBoxContainer.new()
@@ -102,6 +104,22 @@ func create(owner)->VBoxContainer:
     restore=button(hud,"","menu",func():set_minimal(false))
     restore.accessibility_name="Mostrar controles"
     restore.hide()
+    stick=Panel.new()
+    stick.mouse_filter=Control.MOUSE_FILTER_IGNORE
+    var base_style:=StyleBoxFlat.new()
+    base_style.bg_color=Color(1,1,1,.14)
+    base_style.set_corner_radius_all(56)
+    stick.add_theme_stylebox_override("panel",base_style)
+    knob=Panel.new()
+    knob.mouse_filter=Control.MOUSE_FILTER_IGNORE
+    knob.size=Vector2(46,46)
+    var knob_style:=StyleBoxFlat.new()
+    knob_style.bg_color=Color(1,1,1,.42)
+    knob_style.set_corner_radius_all(23)
+    knob.add_theme_stylebox_override("panel",knob_style)
+    stick.add_child(knob)
+    hud.add_child(stick)
+    stick.hide()
     hud.add_child(panel)
     var body:=VBoxContainer.new()
     panel.add_child(body)
@@ -192,6 +210,7 @@ func layout()->void:
     center.position=Vector2(right-44,top)
     restore.position=Vector2(left,top)
     restore.size=Vector2(44,44)
+    place_stick(left,bottom,portrait)
     var bounds:=Rect2()
     if compact and portrait:
         var h:=minf(area.size.y*.42,380.)
@@ -223,6 +242,25 @@ func layout()->void:
             game.framing.vertical_share=-.06
             game.framing.scale_factor=1.15
     game.update_camera()
+
+func place_stick(left:float,bottom:float,portrait_layout:bool)->void:
+    if stick==null:return
+    var show:=compact and not panel.visible
+    stick.visible=show
+    if not show:return
+    var side:=112.
+    stick.size=Vector2(side,side)
+    var y:=bottom-side
+    if compact and portrait_layout:y=minf(y,rail.position.y-8.-side)
+    stick.position=Vector2(left,maxf(y,0.))
+    if Rect2(stick.position,stick.size).intersects(Rect2(rail.position,rail.size)):
+        stick.position.y=maxf(rail.position.y-8.-side,0.)
+    set_knob(Vector2.ZERO)
+
+func set_knob(wish:Vector2)->void:
+    if knob==null or stick==null:return
+    var radius:=stick.size.x*.32
+    knob.position=stick.size*.5-knob.size*.5+wish.limit_length(1.)*radius
 
 func refresh_actions()->void:
     if not game.ready_to_pose:return

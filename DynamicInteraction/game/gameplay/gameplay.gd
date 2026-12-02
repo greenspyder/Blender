@@ -9,6 +9,7 @@ const InputContract=preload("res://gameplay/input_contract.gd")
 const Intent=preload("res://gameplay/behavioral_intent.gd")
 const PlatformProfile=preload("res://gameplay/platform_profile.gd")
 const Hands=preload("res://gameplay/procedural_hands.gd")
+const Player=preload("res://gameplay/player_controller.gd")
 const Gesture=preload("res://gameplay/gesture_kind.gd")
 const Interaction=preload("res://gameplay/interaction_mode_manager.gd")
 const UI=preload("res://gameplay/gameplay_ui_controller.gd")
@@ -27,6 +28,9 @@ var camera_rig:=CameraRig.new()
 var intent:=Intent.new()
 var gestures:=Gesture.new()
 var hands:Node3D
+var player:=Player.new()
+var stick_id:=-99
+var stick_wish:=Vector2.ZERO
 var haptics_enabled:=false
 var layout_known:=false
 var layout_portrait:=false
@@ -135,6 +139,8 @@ func resize_game()->void:
 
 func recenter()->void:
     framing.reset()
+    player.position=framing.target
+    player.velocity=Vector3.ZERO
     update_camera()
     save_preferences()
 
@@ -619,6 +625,24 @@ func _physics_process(dt:float)->void:
     stimulus.step(core,dt)
     hip_contact.step(dt)
     cloth.step(dt)
+    var wish:=stick_wish if stick_wish.length_squared()>0.0001 else keyboard_wish()
+    var space=get_world_3d().direct_space_state
+    var mask:int=profile.ground_mask if profile!=null else 1
+    if player.step(space,mask,wish,framing.yaw,dt):
+        framing.target.x=player.position.x
+        framing.target.z=player.position.z
+        update_camera()
+    else:
+        player.position.x=framing.target.x
+        player.position.z=framing.target.z
+
+func keyboard_wish()->Vector2:
+    var wish:=Vector2.ZERO
+    if Input.is_key_pressed(KEY_W):wish.y+=1.
+    if Input.is_key_pressed(KEY_S):wish.y-=1.
+    if Input.is_key_pressed(KEY_D):wish.x+=1.
+    if Input.is_key_pressed(KEY_A):wish.x-=1.
+    return wish.limit_length(1.)
 
 func _process(dt:float)->void:
     if ready_to_pose:
@@ -644,12 +668,16 @@ func cancel_gestures()->void:
     contact_travel.clear()
     contact_delta.clear()
     contact_age.clear()
+    release_stick()
     if hands!=null:hands.clear()
 
 func _unhandled_input(event:InputEvent)->void:
     if not ready_to_pose or event.device==InputEvent.DEVICE_ID_EMULATION:return
     if (event is InputEventScreenTouch or event is InputEventMouseButton) and interface.blocks_input(event.position):return
     if event is InputEventScreenTouch and event.pressed and not event.canceled:
+        if claim_stick(event.index,event.position):
+            get_viewport().set_input_as_handled()
+            return
         start_gesture(event.index,event.position)
     elif event is InputEventMouseButton and event.pressed:
         match event.button_index:
@@ -769,6 +797,11 @@ func _input(event:InputEvent)->void:
         id=-4 if camera_gestures.has(-4) else -1
         pixel=event.position
     else:return
+    if id==stick_id:
+        if ended:release_stick()
+        else:move_stick(pixel)
+        get_viewport().set_input_as_handled()
+        return
     if hip_contact.held.has(id):
         if ended:hip_contact.release(id,commit)
         else:
@@ -832,6 +865,26 @@ func hand_contacts()->Array:
         var contact:Dictionary=hip_contact.held[id]
         found.append(hand_item(id,surface_from_pixel(contact.pixel,framing.target)))
     return found
+
+func claim_stick(id:int,pixel:Vector2)->bool:
+    if interface.stick==null or not interface.stick.visible:return false
+    if not interface.stick.get_global_rect().has_point(pixel):return false
+    stick_id=id
+    move_stick(pixel)
+    return true
+
+func move_stick(pixel:Vector2)->void:
+    var rect:=interface.stick.get_global_rect()
+    var radius:=rect.size.x*.36
+    var offset:=pixel-rect.get_center()
+    if offset.length()>radius:offset=offset.normalized()*radius
+    stick_wish=Vector2(offset.x/radius,-offset.y/radius)
+    interface.set_knob(stick_wish)
+
+func release_stick()->void:
+    stick_id=-99
+    stick_wish=Vector2.ZERO
+    if interface!=null:interface.set_knob(Vector2.ZERO)
 
 func touching()->bool:
     return drag_id!=-2 or gesture_id!=-2 or not second_grip.is_empty() or not hip_contact.held.is_empty()

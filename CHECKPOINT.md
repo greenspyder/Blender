@@ -1,3 +1,15 @@
+# ROSE · Player Movement Controller
+
+Branch `rose/player-movement-controller`. Base `353d5f28b158d7a887cf7ee78a5af31f9f26f289`.
+
+O jogador se desloca no plano, relativo à guinada da câmera orbital. O joystick virtual fica no canto inferior esquerdo no layout compacto. WASD cobre o desktop. O arraste livre e o toque no corpo continuam os de antes. A física do corpo e do vestuário não foi alterada.
+
+`tests/player_move_test.gd` passou. Interface e contratos imersivos também. Não houve ensaio no Galaxy S25.
+
+Limitações: a colisão usa o `ground_mask` e uma esfera; cenas só com piso não têm parede. O joystick some com o painel aberto. Não há corrida, pulo nem câmera em primeira pessoa.
+
+---
+
 # ROSE 1.3.6.1 · Interactive Gameplay Refinement
 
 Branch `rose/interactive-gameplay-refinement-1.3.6.1`. Base `287bba097fcd91fd220a806fb3298147f502d114`.
