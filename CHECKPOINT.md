@@ -1,3 +1,17 @@
+# ROSE 1.3.6.5 · Movement Correction & Contact Identity
+
+Branch `rose/movement-contact-identity-1.3.6.5`. Base `dfb9fb8aafe498cfd9eedd986c736e8f0f3eb621`.
+
+Causa do movimento: o stick vertical arrastava o pivô orbital. A câmera ia junto, a personagem saía do centro e, com a câmera inclinada, isso aparecia como subir e descer na tela. A distância até o ponto olhado não mudava.
+
+Agora o stick vertical altera essa distância. Para cima aproxima, para baixo afasta, sem zoom e sem girar a câmera. O pivô não escorrega. A lateral continua no chão e a altura do alvo fica. A câmera segue ortográfica: aproximar não aumenta a personagem na imagem.
+
+Causa dos E/D: o lado nascia da posição na pelve e dois contatos podiam cair no mesmo botão. Agora cada contato recebe E ou D na criação e guarda esse índice. Mexer o ponto não troca o índice. Soltar um não solta o outro.
+
+Testes de distância, identidade, movimento e interface passaram. Sem validação no Android.
+
+---
+
 # ROSE 1.3.6.4 · Movement & Independent Contact Refinement
 
 Branch `rose/movement-contact-refinement-1.3.6.4`. Base `d5c50aa84f4e2459daa88a6afe18269c1de94c4b`.

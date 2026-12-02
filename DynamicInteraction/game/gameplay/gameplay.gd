@@ -145,6 +145,9 @@ func resize_game()->void:
 func recenter()->void:
     framing.reset()
     player.position=framing.target
+    player.distance=framing.distance
+    player.slide=0.
+    player.approach=0.
     player.velocity=Vector3.ZERO
     update_camera()
     save_preferences()
@@ -636,12 +639,13 @@ func _physics_process(dt:float)->void:
     if player.step(space,mask,wish,framing.yaw,dt):
         framing.target.x=player.position.x
         framing.target.z=player.position.z
-        player.position.y=framing.target.y
+        framing.distance=player.distance
         update_camera()
     else:
         player.position.x=framing.target.x
-        player.position.y=framing.target.y
         player.position.z=framing.target.z
+        player.distance=framing.distance
+    player.position.y=framing.target.y
 
 func keyboard_wish()->Vector2:
     var wish:=Vector2.ZERO
@@ -689,9 +693,14 @@ func toggle_contact_lock(side:int)->void:
 
 func release_side(side:int)->void:
     for id in hip_contact.held.keys():
-        if int(hip_contact.held[id].side)==side:hip_contact.held.erase(id)
-    if not second_grip.is_empty() and int(second_grip.get("side",-1))==side:second_grip.clear()
+        if int(hip_contact.held[id].get("identity",-1))==side:
+            contacts.release_contact(int(id))
+            hip_contact.held.erase(id)
+    if not second_grip.is_empty() and int(second_grip.get("identity",-1))==side:
+        contacts.release_contact(int(second_grip.id))
+        second_grip.clear()
     if drag_id!=-2 and drag_side==side:
+        contacts.release_contact(drag_id)
         if second_grip.is_empty():end_drag()
         else:
             drag_id=second_grip.id
@@ -699,21 +708,16 @@ func release_side(side:int)->void:
             drag_local=second_grip.local
             drag_goal=second_grip.goal
             drag_plane=second_grip.plane
-            drag_side=int(second_grip.get("side",0))
+            drag_side=int(second_grip.get("identity",0))
             second_grip.clear()
     if hands!=null:hands.clear()
 
 func side_busy(side:int)->bool:
     if drag_id!=-2 and drag_side==side:return true
-    if not second_grip.is_empty() and int(second_grip.get("side",-1))==side:return true
+    if not second_grip.is_empty() and int(second_grip.get("identity",-1))==side:return true
     for item in hip_contact.held.values():
-        if int(item.side)==side:return true
+        if int(item.get("identity",-1))==side:return true
     return false
-
-func contact_side(point:Vector3)->int:
-    if not core.bodies.has("pelvis"):return 0
-    var pelvis:RigidBody3D=core.bodies.pelvis
-    return 1 if (point-pelvis.global_position).dot(pelvis.global_basis.x)>0. else 0
 
 func second_live()->bool:
     return not second_grip.is_empty() and int(second_grip.id)>=-1
@@ -762,6 +766,7 @@ func start_gesture(id:int,pixel:Vector2,force_camera:=false)->void:
             if not hit.is_empty() and body_point_visible(pixel,hit.p):
                 if interaction_mode.mode==1:return
                 if hip_contact.begin(id,pixel,hit):
+                    hip_contact.held[id].identity=contacts.claim(id,contacts.preferred())
                     contact_pixels[id]=pixel
                     pulse_haptic()
                     get_viewport().set_input_as_handled()
@@ -774,13 +779,13 @@ func start_gesture(id:int,pixel:Vector2,force_camera:=false)->void:
                 if drag_id==-2:
                     drag_id=id
                     drag_role=role
-                    drag_side=contact_side(hit.p)
+                    drag_side=contacts.claim(id,contacts.preferred())
                     drag_local=core.bodies[role].to_local(hit.p)
                     drag_goal=hit.p
                     drag_plane=Plane(camera.global_basis.z.normalized(),drag_goal)
                     pulse_haptic()
                 elif role!=drag_role:
-                    second_grip={"id":id,"role":role,"side":contact_side(hit.p),"local":core.bodies[role].to_local(hit.p),"goal":hit.p,
+                    second_grip={"id":id,"role":role,"identity":contacts.claim(id,contacts.preferred()),"local":core.bodies[role].to_local(hit.p),"goal":hit.p,
                         "plane":Plane(camera.global_basis.z.normalized(),Vector3(hit.p))}
     if hip_live():return
     if drag_id<0 and not second_live() and gesture_id==-2:
@@ -818,7 +823,9 @@ func pull_segment(dt:float)->void:
         grab_force+=Vector3(response.force)
 
 func release_drag(allow_capture:bool)->void:
+    contacts.release_contact(drag_id)
     if second_grip.is_empty():
+        drag_side=-1
         super(allow_capture)
     else:
         drag_id=second_grip.id
@@ -826,7 +833,7 @@ func release_drag(allow_capture:bool)->void:
         drag_local=second_grip.local
         drag_goal=second_grip.goal
         drag_plane=second_grip.plane
-        drag_side=int(second_grip.get("side",drag_side))
+        drag_side=int(second_grip.get("identity",drag_side))
         second_grip.clear()
 
 func body_point_visible(pixel:Vector2,point:Vector3)->bool:
@@ -865,8 +872,10 @@ func _input(event:InputEvent)->void:
         return
     if hip_contact.held.has(id):
         if ended:
-            if contacts.retain(int(hip_contact.held[id].get("side",0)),commit):hip_contact.held[id].pinned=true
-            else:hip_contact.release(id,commit)
+            if contacts.retain(int(hip_contact.held[id].get("identity",-1)),commit):hip_contact.held[id].pinned=true
+            else:
+                contacts.release_contact(id)
+                hip_contact.release(id,commit)
         else:
             hip_contact.held[id].pixel=pixel
             hip_contact.motion(id,pixel)
@@ -874,10 +883,13 @@ func _input(event:InputEvent)->void:
         if ended:
             note_travel(id,pixel)
             contact_pixels[id]=pixel
-            if contacts.retain(int(second_grip.get("side",0)),commit):
+            if contacts.retain(int(second_grip.get("identity",-1)),commit):
+                contacts.transfer(id,PINNED_SECOND)
                 retarget_contact(id,PINNED_SECOND)
                 second_grip.id=PINNED_SECOND
-            else:second_grip.clear()
+            else:
+                contacts.release_contact(id)
+                second_grip.clear()
             get_viewport().set_input_as_handled()
             return
         var point=second_grip.plane.intersects_ray(camera.project_ray_origin(pixel),camera.project_ray_normal(pixel))
@@ -888,6 +900,7 @@ func _input(event:InputEvent)->void:
             contact_pixels[id]=pixel
             var brief:=float(contact_age.get(id,1.))<0.16 and float(contact_travel.get(id,0.))<14.
             if contacts.retain(drag_side,commit) and not brief:
+                contacts.transfer(id,PINNED_DRAG)
                 retarget_contact(id,PINNED_DRAG)
                 drag_id=PINNED_DRAG
             else:release_drag(commit and not brief)

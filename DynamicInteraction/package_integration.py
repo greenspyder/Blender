@@ -14,6 +14,7 @@ INTERACTIVE_PACKAGE_NAME = "ROSE_1_3_6_1_Interactive_Gameplay_Refinement.zip"
 MOVEMENT_PACKAGE_NAME = "ROSE_Player_Movement_Controller.zip"
 PERSISTENT_PACKAGE_NAME = "ROSE_1_3_6_3_Movement_Persistent_Contact.zip"
 REFINED_PACKAGE_NAME = "ROSE_1_3_6_4_Movement_Contact_Refinement.zip"
+IDENTITY_PACKAGE_NAME = "ROSE_1_3_6_5_Movement_Contact_Identity.zip"
 CONTACT_PACKAGE_NAME = "ROSE_1_3_5_1_5_Physical_Contact_Cloth_Architecture.zip"
 MOBILE_PACKAGE_NAME = "ROSE_1_3_5_1_4_Mobile_Physics_Stabilization.zip"
 EXCLUDED_DIRECTORIES = {"authoring", "tests", "tools", "tutorial", ".godot"}
@@ -116,6 +117,16 @@ E e D prendem contatos diferentes. Um não solta o outro.
 Não houve validação desta edição no Android.
 """
 
+IDENTITY_NOTICE = """# ROSE 1.3.6.5 · Movement Correction & Contact Identity
+
+Importe o ZIP no Godot 4.7.2 ou extraia e abra o project.godot na raiz.
+O stick para cima aproxima a câmera da personagem. Para baixo afasta.
+O enquadramento não escorrega na vertical e o zoom não muda.
+E e D identificam o contato na criação e não mudam enquanto ele existe.
+
+Não houve validação desta edição no Android.
+"""
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -130,6 +141,7 @@ def main():
     edition.add_argument("--movement", action="store_true")
     edition.add_argument("--persistent", action="store_true")
     edition.add_argument("--refined", action="store_true")
+    edition.add_argument("--identity", action="store_true")
     args = parser.parse_args()
     repo = Path(__file__).resolve().parents[1]
 
@@ -178,6 +190,8 @@ def main():
             filename, notice = PERSISTENT_PACKAGE_NAME, PERSISTENT_NOTICE
         elif args.refined:
             filename, notice = REFINED_PACKAGE_NAME, REFINED_NOTICE
+        elif args.identity:
+            filename, notice = IDENTITY_PACKAGE_NAME, IDENTITY_NOTICE
         output = (args.output or Path(filename)).resolve()
         output.parent.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_STORED) as bundle:
