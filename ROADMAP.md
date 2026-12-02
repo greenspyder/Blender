@@ -8,16 +8,16 @@ Inteligência corporal, equilíbrio, física, manipulação, contato e adaptaç�
 
 ## 1.4 · Vitality & Experience
 
-Estabilidade da experiência, qualidade visual, expressão, naturalidade e presença. A 1.4.9 publicou a Vitality da BUBUROSTO. A 1.4.9.1 acrescentou seis apresentações. A 1.4.9.2 separou a câmera do corpo. A 1.4.9.3 apoiou essas poses. Nenhuma delas foi aprovada como experiência no Galaxy S25. A Vitality não está concluída.
+Estabilidade da experiência, qualidade visual, expressão, naturalidade e presença. A 1.4.9 publicou a Vitality da BUBUROSTO. A 1.4.9.1 acrescentou seis apresentações. A 1.4.9.2 separou a câmera do corpo. A 1.4.9.3 apoiou essas poses no editor. A 1.4.10 integrou o contato varrido da roupa solta e ainda deixa penetração residual. Nenhuma foi aprovada como experiência no Galaxy S25. A Vitality não está concluída. O tecido mole de seio e nádega descrito no guideline não existe no código.
 
 Próximas prioridades, nesta ordem:
 
-1. Validação da 1.4.9.3 no Android pelo usuário.
-2. Correções que essa sessão de aparelho pedir. Sem antecipar o diagnóstico.
-3. Retomada da investigação de vestuário pelo Codex, na branch `rose/final-cloth-contact-integration-1.4.9.1`, sem merge até o critério em [TECHNICAL_DEBT.md](TECHNICAL_DEBT.md).
-4. Integração seletiva do que essa investigação medir de fato, em branch nova a partir da ponta então publicada.
-5. Auditoria arquitetural pelo Astra, contra [ARCHITECTURE.md](ARCHITECTURE.md), não contra um desenho futuro.
-6. Advanced Vitality: presença no repouso e nas poses, sem reabrir a fundação facial `d8c1236` salvo pedido.
+1. Uso da 1.4.10 no Android pelo usuário. Não antecipar o diagnóstico.
+2. O defeito que essa sessão mostrar, com baseline medido como em [VALIDATION.md](VALIDATION.md).
+3. Se o defeito for o contato que já está medido: calça no arraste rápido e blusa na queda. Sem repetir as abordagens descartadas em [TECHNICAL_DEBT.md](TECHNICAL_DEBT.md).
+4. A postura da 1.4.9.3 continua aberta no aparelho. Não misturar essa correção com o tecido no mesmo commit se os dois defeitos forem independentes.
+5. Auditoria arquitetural contra [ARCHITECTURE.md](ARCHITECTURE.md), não contra um desenho futuro.
+6. Advanced Vitality, sem reabrir a fundação facial `d8c1236` salvo pedido.
 
 ## 1.5 · Behavioral Intelligence
 

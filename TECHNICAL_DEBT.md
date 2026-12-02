@@ -1,6 +1,6 @@
 # ROSE · dívida técnica
 
-Problemas conhecidos na ponta `b0f218c` / entrega `d848ab9`. Hipótese não é causa comprovada. Validação de editor não é aprovação no Android.
+Problemas conhecidos na ponta `dc66ecb`. Hipótese não é causa comprovada. Número de Linux não é aprovação no Galaxy S25. Medições da 1.4.10 estão no [CHECKPOINT.md](CHECKPOINT.md). Método em [VALIDATION.md](VALIDATION.md).
 
 ## 1.4.9.3 sem aprovação no aparelho
 
@@ -77,7 +77,19 @@ Problemas conhecidos na ponta `b0f218c` / entrega `d848ab9`. Hipótese não é c
 
 ## Contato residual do vestuário
 
-Na 1.4.10, a blusa e a calça soltas da BUBUROSTO usam planos ajustados à pele. A calça ainda apresenta interseções no início do arraste rápido e o pico medido supera 50 mm. A blusa continua penetrada em parte da superfície durante a queda. Compare as fases de arraste, sustentação e soltura no CHECKPOINT.md e nas capturas da edição. A avaliação espacial e postural da 1.4.9.3 constitui uma dívida independente.
+- Descrição. Na 1.4.10 a calça ainda entra na pele no arraste rápido. Pico 52,62 mm. O maior passo medido subiu de 50,27 mm para 69,99 mm. A blusa segue penetrada nos 32 quadros amostrados da queda. Sustentação e soltura da calça, na sonda detalhada, foram a 0/7 e 0/11.
+- Gravidade. Alta para o vestuário. A postura da 1.4.9.3 é outra dívida, abaixo.
+- Sistema. `cloth/xpbd.gd`, `cloth/controller.gd`, `garment_profile.loose_contact`, envelope da pele.
+- Evidência. Tabela do checkpoint. Capturas do quadro 056 e 144 no [run 46974621839](https://github.com/greenspyder/Blender/actions/runs/46974621839).
+- Causa. Não fechada. Confirmado só o sintoma e o que a integração mudou: planos convexos pelos extremos da pele, varredura entre a pose anterior e a atual, nove ou treze direções na calça conforme o joelho na retirada.
+- Tentativas que não se repetem sem dado novo. Correção só na borda do tecido: baixou quadros penetrados e chegou a 1,85× no P99 da blusa. Difundir a correção pelos vizinhos: a calça seguia penetrada durante toda a sustentação. Sonda antiga de integridade: passava na 1.4.9.3 com 32/32 quadros ruins no gesto rápido.
+- Descartado. Tratar o commit `1695463` como prova de contato resolvido. Merge cego desse experimento sem medir a pele desenhada.
+- Dependência. Custo no S25 não medido. Tick P99 no Linux subiu de 27,17 ms para 29,46 ms.
+- Critério. O gesto rápido e a queda mostram a pele coberta no quadro, pico e passo não piores que a base, e o P99 do tick cabe no que o S25 sustentar. Sem isso, não é a próxima release.
+
+## Postura e câmera ainda abertas
+
+A 1.4.9.3 não foi aprovada no aparelho. A 1.4.10 não refez essa validação. Permanecem, com o detalhe já escrito nas seções seguintes: de bruços sem quadril suspenso, superfície igual ao chão, em pé inclinada parecida com a frontal aproximada, `adult_position_test` vermelho na câmera traseira, grips de levantamento sem chamador, aviso de velocidade na transição. Não reabrir a fundação facial `d8c1236` nem a volta imediata da câmera da 1.4.9.2 sem um defeito novo.
 
 
 ## Rótulos velhos
