@@ -1,0 +1,107 @@
+# ROSE · dívida técnica
+
+Problemas conhecidos na ponta `b0f218c` / entrega `d848ab9`. Hipótese não é causa comprovada. Validação de editor não é aprovação no Android.
+
+## 1.4.9.3 sem aprovação no aparelho
+
+- Descrição. A postura foi corrigida no Godot de editor e nas capturas llvmpipe. O usuário ainda não aprovou no Galaxy S25. A 1.4.9.2 foi reprovada nesse aparelho.
+- Gravidade. Alta para o produto. O código publicado não está em disputa; a experiência está.
+- Sistema. Apresentações e percepção no Android.
+- Evidência. Testes headless em 0 e capturas em `captures/1.4.9.3`. Nenhuma sessão neste dispositivo.
+- Causa. Não há causa de falha no aparelho porque a build não foi executada lá. A reprovação anterior era flutuação e pose que não chegava, no código da 1.4.9.2.
+- Tentativas. 1.4.9.3 tirou o grip de levantamento e separou as bases. Ver [CHECKPOINT.md](CHECKPOINT.md).
+- Descartado. Mascarar com câmera. Reescrever o solver do Active Body nesta edição.
+- Dependência. O usuário, com o ZIP `v1.4.9.3`, no Galaxy S25.
+- Critério. As seis poses, nas duas ordens (direto e depois de outra), sem flutuar e com apoio visível. Boca fechada. Câmera livre sem arrastar o corpo.
+
+## De bruços não eleva o quadril
+
+- Descrição. "De bruços elevada" fica de barriga no chão. Pelve cerca de 0,11 m. Antebraços, mãos e pés apoiam. O quadril fica pouco acima do peito.
+- Gravidade. Média. A pose é estável e distinta da deitada, mas não é a elevação pedida no nome.
+- Sistema. `gameplay.tick` base 8 e `fit_floor_reference`.
+- Evidência. `postural_fidelity_test` e `captures/1.4.9.3/prone_lado.png`. Apoios no `apoios.txt` dessa pasta.
+- Causa confirmada até aqui. Subir a referência da pelve no ar zera o apoio. O chão não empurra um quadril que não o toca, e o motor não segura essa carga.
+- Descartado. Pitch extra na referência (afundava o rosto ou apoiava o quadril nas mãos). Grip `_lift_pelvis` (flutuava e contaminava a pose seguinte).
+- Dependência. Um apoio real sob a pelve, que não existe na cena, ou uma mudança de motor que esta edição proibiu.
+- Critério. Quadril claramente acima do peito, com pés ou antebraços ainda no chão, estável por 10 s, igual na entrada direta e depois de outra pose.
+
+## Sobre superfície é o chão
+
+- Descrição. Não há mesa. A deitada usa o `Ground`.
+- Gravidade. Média, de expectativa. O corpo não flutua.
+- Sistema. Base 7 em `gameplay.tick`. Durante a transição, `fit_floor_reference` soma uma folga senoidal (0,58 comprimentos de perna na superfície, 3,4 s; de bruços usa 0,42 e 2,6 s) para soltar os pés. Se, depois disso, o tronco ainda aponta para cima (`dot` com `UP` maior que 0,02) e `floor_entry_time` é menor que 6,4 s, há uma segunda folga de 0,32 comprimentos de perna. Ela desliga quando o tronco deita.
+- Evidência. Pelve no chão nas trocas do `postural_fidelity_test` e em `surface_lado.png`.
+- Causa. Decisão de produto: não criar geometria nova. A folga é transição, não a pose.
+- Descartado. Deixar a base na inclinação (era a mesma pose da frontal aproximada).
+- Critério. Se uma mesa entrar no escopo, ela precisa existir como corpo estático, a pelve ou as costas têm de apoiar nela, e a troca com as outras cinco poses não pode herdar o banco da cadeira.
+
+## Em pé inclinada e frontal aproximada parecidas
+
+- Descrição. As duas ficam de pé, pés no chão, pelve cerca de 0,91 m. A inclinada pede lombar +16°, tórax +18° e cabeça −6° em `adjust_reference`. A frontal pede cabeça −14°. O corpo não chega numa flexão funda.
+- Gravidade. Média. São poses distintas de apoio (uma olha a pelve por trás, a outra o peito pela frente), mas a silhueta é próxima.
+- Sistema. Referência do compositor e `active_body.drive`.
+- Evidência. Capturas `stand_lean_lado.png` e `chest_close_lado.png`. Tronco medido cerca de 0,96 a 0,98 nos dois.
+- Causa. Não comprovada no interior do motor. Confirmado só o sintoma: a referência pede mais flexão do que a pose física mostra. Hipótese: contato dos pés e o limite de torque seguram o tronco antes do ângulo pedido. Não foi medido o torque na junta.
+- Descartado. Grip `_lean_along` / `_lean_chest`, que flutuavam. Reescrever o solver.
+- Critério. Duas silhuetas separáveis de lado, pés no chão, sem força artificial, iguais na entrada direta e depois de outra pose.
+
+## Câmera da traseira no teste automático
+
+- Descrição. `adult_position_test` falha em "a câmera fica atrás das nádegas". Olho em z cerca de −0,65. A oral do mesmo teste, na 1.4.9.2, abria a boca a cerca de 0,76 com a ponta nos lábios.
+- Gravidade. Baixa no teste, desconhecida no aparelho. A 1.4.9.3 não reabriu o teste de propósito, para não enfraquecer a asserção.
+- Sistema. `sex_positions.want` na traseira usa a horizontal entre nádegas e vagina. O teste compara com o +Z do esqueleto.
+- Evidência. Falha estável nas edições 1.4.9.1 e 1.4.9.2. Não há captura de aparelho desta câmera na 1.4.9.3.
+- Causa confirmada do vermelho no teste. Os dois referenciais não são o mesmo. Não está confirmado qual dos dois o jogador deveria ver.
+- Descartado. Afrouxar o teste para ficar verde.
+- Critério. Ou o teste passa com o referencial da estação e a imagem mostra a câmera atrás, ou o quadro muda e o teste continua no referencial antigo, com captura dos dois.
+
+## Grips de levantamento ainda no arquivo
+
+- Descrição. `_lift_pelvis`, `_open_thighs`, `_lean_along` e `_lean_chest` em `adult_interaction.gd` não têm chamador. Um agente pode religá-los e repetir a flutuação da 1.4.9.2.
+- Gravidade. Média, de regressão futura.
+- Sistema. Apresentação.
+- Evidência. Busca no jogo: só as definições.
+- Causa. Foram deixados para não apagar código morto no meio da correção.
+- Descartado. Chamá-los com ganho menor. O alvo travado no mundo ainda contaminava a pose seguinte.
+- Critério. Nenhuma apresentação chama esses quatro. Se a função sair, os testes de fidelidade e de boca continuam em 0.
+
+## Aviso de velocidade nos pés e nas mãos
+
+- Descrição. Nas trocas de pose o log mostra "Velocidade excepcional" em pé, mão ou antebraço.
+- Gravidade. Baixa. O segmento corta o pico e a pose seguinte ainda assenta.
+- Sistema. `rig/active/segment.gd`.
+- Evidência. Log do `postural_fidelity_test` na 1.4.9.3, com o teste em 0 mesmo assim.
+- Causa. Não investigada além do corte. Hipótese: a referência de piso gira mais rápido do que o limite de velocidade do segmento.
+- Descartado. Editar o corte para calar o aviso.
+- Critério. Ou o aviso some sem aumentar a folga da referência, ou fica documentado como esperado na transição.
+
+## Colisão do vestuário, investigação parada
+
+- Descrição. Pano solto e contato com a pele da BUBUROSTO foram medidos fora desta linha. Não entrou na 1.4.9.2 nem na 1.4.9.3.
+- Gravidade. Alta para o vestuário, nula para a postura desta entrega.
+- Sistema. `cloth/xpbd.gd`, `cloth/controller.gd`, envelope e colisores do corpo.
+- Evidência. Branch remota `rose/final-cloth-contact-integration-1.4.9.1`, ponta `1695463`, dois commits acima de `7c42147`: registro de baseline e "Fit swept loose-cloth contact to BUBUROSTO skin witnesses". Nada além desses dois commits está nesta workspace.
+- Causa. Não consolidada. Não tratar o título do commit como prova de que o contato está resolvido.
+- Tentativas. A branch existe e não foi mergeada. Motivo do não-merge, registrado na 1.4.9.2: a edição de estabilidade não misturava essa investigação.
+- Descartado. Merge cego por cima de `b0f218c`.
+- Dependência. Sessão original do Codex. A 1.4.9.3 já divergiu em `gameplay.gd`, `adult_interaction.gd` e `sex_positions.gd`.
+- Critério. Antes de integrar: a pose da 1.4.9.3 continua apoiada, a boca das apresentações continua em 0, e o pano não atravessa o corpo no arraste que a branch media. Sem isso, não entra no pacote.
+
+## Rótulos velhos
+
+- Descrição. `project.godot` diz versão 1.4.0 e nome de janela da 1.2.6. `TUTORIAL_ANDROID.md` ensina a cena `mobile_lab.tscn` e um ZIP da 1.1. O pacote atual abre `main.tscn`.
+- Gravidade. Baixa para o jogador, alta para um agente que siga o tutorial antigo.
+- Sistema. Empacotamento e documentação histórica.
+- Evidência. Leitura desses arquivos na ponta `b0f218c`.
+- Causa. Os arquivos não foram atualizados quando a cena principal mudou.
+- Descartado. Nada nesta consolidação. Não é correção de jogo.
+- Critério. Um agente novo instala pelo `package_integration.py` e por [AGENTS.md](AGENTS.md), não pelo tutorial 1.1.
+
+## Teste de Vitality com aviso de árvore
+
+- Descrição. `vitality_test` termina em 0 falhas e ainda avisa `!is_inside_tree` num stub.
+- Gravidade. Baixa.
+- Sistema. Teste, não o relógio de Vitality no jogo.
+- Evidência. Checkpoint da 1.4.9.2. Não reexecutado na 1.4.9.3; a Vitality não foi editada.
+- Causa. Não reaberta. O aviso já existia com o teste verde.
+- Critério. O teste continua em 0 e o aviso some, sem mudar o resultado visual do repouso.

@@ -1,0 +1,99 @@
+# ROSE · arquitetura em 1.4.9.3
+
+O que o código faz na ponta `b0f218c`. Não descreve sistemas planejados. Árvore de jogo: `DynamicInteraction/game`. Cena principal: `res://gameplay/main.tscn`. `gameplay.gd` estende `rig/active/lab.gd`.
+
+Dois solvers distintos. O corpo é um ragdoll de corpos rígidos com juntas e um motor PD em `active_body.drive`. O tecido solto é XPBD em `cloth/xpbd.gd`. Não são o mesmo código.
+
+## Ordem de um quadro
+
+`lab._physics_process` roda primeiro, porque `gameplay._physics_process` chama `super`:
+
+1. `tick_reference`, um subpasso por quadro quando a física está em 120 Hz. `lab` grava `Engine.physics_ticks_per_second` com `muscles.physics_hz` (120 no perfil). O laço interno também usa 120, então o padrão não empilha subpassos.
+2. `gameplay.tick_reference`: `observe_recovery`, marca `floor_pose` e `adaptive_stance`, `observe_actions` a cada 0,05 s, `composer.advance`, `super.tick_reference` (blend da transição e `adjust_reference`), replanta a referência de deitada/de bruços se a transição ainda corre.
+3. `core.drive`: mede centro de massa e apoios, persegue a referência com força e torque limitados.
+4. `pull_segment` e `core.present` (o esqueleto visual segue os corpos).
+
+Depois, ainda em `gameplay._physics_process`:
+
+5. Se há posição sexual, `positions.step`.
+6. `stimulus`, `hip_contact`, `cloth.step`, `adult.step`.
+7. Se a posição está ativa e o olhar não está solto, a câmera vira estação e o jogador não anda. O quadro termina.
+8. Senão, `player.step` (só com `observation.returning == 0`), altura sem deixar a lente subir o teto em pé, `observation.step` / `rest`, `vitality.step`, `update_camera`. Com olhar solto e estação, `adult.pin_station_piece`.
+
+`_process` só atualiza a interface e `hands.sync`. `apply_grip` aplica força e torque no corpo rígido na hora, dentro de `adult.step`, depois de `core.drive` e antes da integração do quadro. Não espera o `drive` seguinte.
+
+## Active Body
+
+| Peça | Arquivo | Função |
+|---|---|---|
+| Corpos, juntas, motor | `rig/active/active_body.gd` | `build`, `make_segment`, `make_joint`, `drive`, `apply_grip`, `measure` |
+| Segmento rígido | `rig/active/segment.gd` | integra força; avisa "Velocidade excepcional" e corta o pico |
+| Perfil muscular | `rig/active/muscle_profile.gd` | `STATES`: Animated, Active, Relaxed, Passive, Recovery. Forças em `state_strength` |
+| Laboratório / cena de jogo | `rig/active/lab.gd` | referência, assento, transição, recuperação |
+| Resposta de apoio | `rig/active/support_response.gd` | desloca a referência quando o apoio some, só em estado 0, 1 ou 4 conforme o caso |
+
+Papéis: pelve, lombar, tórax, cabeça, braços, antebraços, mãos, coxas, canelas, pés. Cada um é um `RigidBody3D` com forma. As juntas são `Generic6DOFJoint3D` (ou dobradiça na canela), limites vindos do perfil. O osso visual não é o corpo físico: `present` copia o corpo para o esqueleto.
+
+Estados motores, índice usado no código: 0 Animated (força 1,35), 1 Active (1), 2 Relaxed (0,32), 3 Passive (0), 4 Recovery (0,90, escalado por `recovery_phase`). `select_state` em `active_body.gd` zera a fase ao entrar em 4. O jogo também chama `select_state` em `lab.gd` / `gameplay.gd`.
+
+`floor_pose` muda o motor: não trata o pé como perna de passo e tira a componente da força que empurra o corpo contra o chão. A referência de deitada/de bruços gira a pelve em `gameplay.tick` e `fit_floor_reference` planta o mais baixo entre cabeça, pelve, lombar e tórax.
+
+O assento é um `StaticBody3D` criado em `lab.create_seat`. `set_seat_visible` mostra o mesh e liga a forma. Fora da cadeira a forma fica desligada.
+
+## Compositor e referência dinâmica
+
+`gameplay/action_library.gd` define as bases, nesta ordem: Em pé, Sentada, Agachada, Inclinação, Caminhada, Personalizada, Ajoelhada, Deitada, De bruços. Índices 0 a 8.
+
+`gameplay/action_composer.gd` guarda a base e as ações cíclicas (agachar, flexão, balanço, braços, olhar). `select_base` só grava o índice. `reason` recusa ação cíclica sem pé ou assento, com tronco caído, ou com o centro de massa fora do polígono de apoio. `advance` soma a ação na prévia.
+
+`rig/active/pose_reference.gd` é a referência dinâmica: viagem da pelve em comprimentos de perna e ângulos no referencial de repouso, com limites do perfil. `gameplay.adjust_reference` escreve essa prévia (agachamento, inclinação, recuperação, oral, traseira, em pé inclinada, frontal aproximada) e chama `composer.apply`. Não escreve osso de jogo por fora do motor.
+
+`gameplay.select_base` troca a base, arma a transição (`start_pose_transition`, 0,60 s; piso pede pelo menos 1,15 s; superfície 3,4 s; de bruços 2,6 s) e, ao voltar a ficar em pé com a pelve baixa, entra no estado Recovery.
+
+`rig/active/postural_memory.gd` observa apoios e, se a pose assenta, devolve um blend curto para a prévia. `pose_library.gd` grava poses customizadas. Não é memória de personalidade.
+
+## Câmera e jogador
+
+O jogador não é o corpo da personagem. `gameplay/player_controller.gd` move um ponto de câmera no plano, com agachar/em pé (`adopt`, `adjust_height`, `stand_height`, `crouch_height`). A altura em pé só muda em `adopt`. O laço de jogo impede que a lente suba esse teto.
+
+`gameplay/camera_rig.gd` tem constantes orbital e primeira pessoa. `set_mode` não troca o modo: `gameplay.set_view_mode` força o orbital. O enquadramento útil é outro:
+
+- Livre: órbita em torno do alvo. `camera_rig.apply` recentraliza. Um olho escrito à mão no mesmo quadro é perdido se o processo continuar.
+- Estação: `sex_positions.gd` calcula olho e alvo a partir da âncora (boca, vagina ou meio do peito) e do lado pedido (`face`). `framing.station` congela esse quadro. O jogador ainda aplica poucos graus por cima.
+- Olhar solto: `gameplay/observation.gd`. `release` guarda o quadro e marca `detached`. `restore` chama `_finish` no mesmo quadro. O blend de 0,45 s foi removido porque deixava `detached` preso. Com `detached`, Vitality e o vaivém oral não puxam o corpo, e a peça fica na lente da estação (`pin_station_piece`).
+
+## Interação adulta e posições
+
+`gameplay/adult_interaction.gd`, nó na cena. Estados da peça: `ATTACHED`, `DETACHED`, `PRESENTED`. `set_enabled` é o botão Adulto: esconde a peça e limpa o estado. Não há segunda checagem de idade.
+
+`step` conduz zona, oral, barra, respiração, morphs e `_position_pose`. Apresentação (`_presentation`) só pede morph de peito e as mãos em `_presentation_hands`. `clear_pose_residual` zera spread, lean e o alvo de nudge. `_lift_pelvis`, `_lean_along`, `_lean_chest` e `_open_thighs` existem e não são chamados.
+
+`gameplay/sex_positions.gd` lista `free`, `oral`, `rear` e as seis apresentações. `select` liga a estação. `gameplay.select_position` escolhe a base de novo mesmo se o índice já for o mesmo, coloca ou esconde o banco (`place_pose_support`) e limpa o resíduo. `_raise_before_chair` impede sentar com a pelve ainda no chão.
+
+A peça nasce na câmera. O vão até a âncora é consequência do quadro, não um osso escrito pela peça. A barra de satisfação só corre quando a peça se move. Oral (base ajoelhada, `hip: true`) e traseira (base inclinação) continuam como estavam na 1.4.9.1, com os ajustes de referência em `adjust_reference` e `tick`.
+
+Toque: `gameplay.gd` lê toque e mouse, `hip_contact.gd` segura o quadril, `contact_persist.gd` separa contato esquerdo e direito, `procedural_hands.gd` desenha as mãos. O laboratório `mobile/touch_lab.gd` não é a cena principal.
+
+## Rostos, morphs, Vitality
+
+Importação da BUBUROSTO: `assets/refine_buburosto.gd`. A fundação aprovada em `d8c1236` mantém `Mouth_Open01` com mandíbula, dentes, língua e cavidade. No import atual o log repete `queda_labio_mm -15.8` e `verts_boca 435`.
+
+`adult_interaction` escreve a boca, o queixo, a língua e o rubor quando a posição ou o contato pedem. `blink` é o relógio de piscada desse nó.
+
+`gameplay/buburosto_vitality.gd` só corre com `character_id == buburosto`, fora de posição, contato, agarre, clímax, ejaculação, peça apresentada e zona. Escreve `Mouth_Smile01`, `Eye_Tired`, `Brow_Up_L/R` e compõe `EyeBone_L_A01` / `EyeBone_R_A01` sobre a rotação importada. Esses ossos não são segmentos do Active Body. Substituir o pose pela identidade tira o olho da órbita. O balanço do corpo, quando corre, é `apply_grip` curto na pelve. Com olhar solto, a função devolve o olho ao repouso e não pede o grip.
+
+## Vestuário
+
+`cloth/controller.gd` prepara o figurino (`outfit_profile.gd`, `garment_profile.gd`), a camada vestida (`worn_layer.gd`) e o pano solto. `cloth/xpbd.gd` resolve distância, dobra e contato contra `body_envelope.gd` e os colisores do corpo. `gameplay` chama `cloth.step` depois do `drive`.
+
+O figurino de jogo da BUBUROSTO usado nas capturas neutras tem malhas `Blusa` e `Calca` por cima de sutiã e calcinha. hair11 não foi substituído (`assets/hair11.glb`).
+
+A investigação de contato do pano solto não está nesta branch. Ver [TECHNICAL_DEBT.md](TECHNICAL_DEBT.md).
+
+## Personagens
+
+`gameplay/ui/characters.tres` aponta para `rig/rose_131.tres` e `rig/buburosto.tres`. `character_manager.gd` instancia um modelo, valida com `rig/character_validator.gd` e troca a cena. Falha de modelo não derruba a cena atual. A prioridade de produto é BUBUROSTO. Rosé continua carregável e não recebe Vitality.
+
+## O que não é o jogo principal
+
+`direct/`, `mobile/`, `mechanics/`, `precision/`, `dynamic/` e `authoring/` são laboratórios. `tutorial/` e `tests/` não entram no ZIP. O pacote é `DynamicInteraction/package_integration.py`: `git archive` de `DynamicInteraction/game`, barras POSIX, sem `.godot`, `tests`, `tools`, `authoring`, `tutorial`, `.py` e `.md`. `project.godot` fica na raiz do ZIP. `LEIA_PRIMEIRO.md` é escrito na hora do pacote.
