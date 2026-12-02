@@ -1,0 +1,49 @@
+name: ROSE 1.4.10 cloth evidence
+on:
+  push:
+    branches: [rose/final-cloth-contact-integration-1.4.10]
+    paths: [.github/workflows/rose-1410-evidence.yml, DynamicInteraction/game/cloth/**]
+permissions:
+  contents: read
+jobs:
+  comparison:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compare presented cloth in the two main scenes
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL -o engine.zip https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
+          unzip -q engine.zip
+          engine="$RUNNER_TEMP/Godot_v4.7.2-stable_linux.x86_64"
+          cd "$GITHUB_WORKSPACE"
+          git fetch --depth 1 origin d848ab97f520f3ceb93de4b7010bee99aeec1311
+          git worktree add --detach "$RUNNER_TEMP/baseline" FETCH_HEAD
+          probe=tests/cloth_skin_sweep_test.gd
+          for edition in baseline candidate; do
+            project="$GITHUB_WORKSPACE/DynamicInteraction/game"
+            if [[ "$edition" == baseline ]]; then
+              project="$RUNNER_TEMP/baseline/DynamicInteraction/game"
+              cp "DynamicInteraction/game/$probe" "$project/$probe"
+              cp DynamicInteraction/game/tests/wardrobe_recovery_touch_test.gd "$project/tests/"
+            fi
+            out="$RUNNER_TEMP/evidence/$edition"
+            mkdir -p "$out"
+            "$engine" --headless --path "$project" --import > "$out/import.log" 2>&1
+            if grep -E 'SCRIPT ERROR|^ERROR:' "$out/import.log"; then exit 1; fi
+            XDG_DATA_HOME="$RUNNER_TEMP/headless-$edition" "$engine" --headless --path "$project" --fixed-fps 60 -s "res://$probe" -- buburosto base integration | tee "$out/contact.log"
+            XDG_DATA_HOME="$RUNNER_TEMP/profile-$edition" "$engine" --headless --path "$project" --fixed-fps 60 -s res://tools/mobile_physics_profile.gd -- buburosto base | tee "$out/performance.log"
+            ROSE_CLOTH_CAPTURE="$out" XDG_DATA_HOME="$RUNNER_TEMP/render-$edition" xvfb-run -a "$engine" --path "$project" --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 -s "res://$probe" -- buburosto base integration | tee "$out/render.log"
+            test "$(find "$out" -name '*.png' | wc -l)" -eq 30
+          done
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ROSE_1410_cloth_comparison
+          path: ${{ runner.temp }}/evidence/

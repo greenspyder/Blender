@@ -1,5 +1,6 @@
 extends MeshInstance3D
 ## A superfície de autoria acompanha um reticulado tetraédrico no espaço da peça.
+const Garment=preload("res://cloth/garment_profile.gd")
 const Solver=preload("res://cloth/xpbd.gd")
 const Picker=preload("res://direct/surface_picker.gd")
 const Stream=preload("res://cloth/dynamic_surface.gd")
@@ -56,7 +57,24 @@ func bind(point:Vector3,points:PackedVector3Array,region:int)->Array:
     if not tetra.has(ids):tetra[ids]=Basis(points[ids.y]-points[ids.x],points[ids.z]-points[ids.x],points[ids.w]-points[ids.x]).inverse()
     return [ids,Vector4(1.-f[first],f[first]-f[second],f[second]-f[third],f[third])]
 
-func build(worn,id:String,hit:Dictionary)->void:
+# A folded knee brings two long surfaces into the same joint space. Keep
+# the selected support topology throughout this grab, including release.
+func support_plane_count(piece:Resource,volumes:Array)->int:
+    if piece.loose_contact==Garment.SkinContact.CAPSULE:return 0
+    if piece.loose_contact==Garment.SkinContact.LEG_SLEEVE:
+        var joints:Dictionary={}
+        for volume in volumes:joints[volume.role]=volume.transform.origin
+        for side in ["_l","_r"]:
+            var hip:String="thigh"+side
+            var knee:String="shin"+side
+            var ankle:String="foot"+side
+            if joints.has(hip) and joints.has(knee) and joints.has(ankle):
+                var upper:Vector3=joints[knee]-joints[hip]
+                var lower:Vector3=joints[ankle]-joints[knee]
+                if upper.dot(lower)<0.:return 9
+    return 13
+
+func build(worn,id:String,hit:Dictionary,volumes:Array=[])->void:
     var start:=Time.get_ticks_usec()
     top_level=true
     global_transform=Transform3D.IDENTITY
@@ -83,6 +101,7 @@ func build(worn,id:String,hit:Dictionary)->void:
         panels.append({"vertices":vertices,"arrays":arrays,"material":rec.material,"source":rec})
     # Limite espacial proporcional à dimensão real da peça e à qualidade atual.
     var piece:Resource=panels[0].source.piece
+    solver.skin_planes = support_plane_count(piece,volumes)
     var needs_leg_clearance:bool="shin_l" in piece.collider_roles or "shin_r" in piece.collider_roles
     var resolution:=8.
     if worn.economical:resolution=6.5 if needs_leg_clearance else 5.3

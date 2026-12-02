@@ -2,16 +2,23 @@ extends RefCounted
 ## Volumes convexos no espaço dos ossos apresentados pelo Active Body.
 ## Cápsulas elípticas acompanham a pele e os morphs nos ossos apresentados.
 static var AXES:=[Vector3.RIGHT,Vector3.UP,Vector3.BACK,Vector3(1,1,0).normalized(),Vector3(1,-1,0).normalized(),Vector3(1,0,1).normalized(),Vector3(1,0,-1).normalized(),Vector3(0,1,1).normalized(),Vector3(0,1,-1).normalized()]
+static var HULL_AXES:=AXES+[Vector3(1,1,1).normalized(),Vector3(1,1,-1).normalized(),Vector3(1,-1,1).normalized(),Vector3(-1,1,1).normalized()]
 var volumes:Array[Dictionary]=[]
 var surfaces:Array=[]
 var picker
 var rig
 var clock:=0.
 var initialized:=false
+var fit_loose_support := false
 
 func build(game,source_picker)->void:
     picker=source_picker
     rig=game.core
+    for layer in game.profile.layers:
+        if layer.loose_contact:fit_loose_support = true
+    for outfit in game.profile.outfits:
+        for piece in outfit.pieces:
+            if piece.loose_contact:fit_loose_support = true
     var names:Array=[game.profile.mesh_roles.skin,game.profile.mesh_roles.face]
     names.append_array(game.profile.collision_skin_parts)
     var bones:Dictionary={}
@@ -101,10 +108,12 @@ func update(dt:float)->void:
         c.transform=current
         c.inverse=inv
         if refit:
+            var witnesses:=PackedVector3Array()
             var low:=Vector3.INF
             var high:=-Vector3.INF
             for sample:Array in c.witnesses:
                 var point:Vector3=inv*picker.vertex(sample[1],sample[2])
+                if fit_loose_support and not initialized:witnesses.append(point)
                 low=low.min(point)
                 high=high.max(point)
             c.box=AABB(low,high-low)
@@ -116,6 +125,9 @@ func update(dt:float)->void:
             var shaft:=Vector3.ZERO
             shaft[axis]=radii[axis]-cap
             radii[axis]=cap
+            if fit_loose_support:
+                if not initialized:c.support = measure_support(witnesses, c.box)
+                c.planes = PackedVector3Array()
             c.radii=radii
             c.shaft=shaft
             c.axis=axis
@@ -189,3 +201,87 @@ static func ray_entry(origin:Vector3,direction:Vector3,c:Dictionary,margin:float
     var axis:int=c.axis
     var reach:float=origin.distance_to(c.center)+c.radius+margin
     return capsule_entry((start-Vector3(c.local_center))/radii,ray*reach/radii,axis,c.shaft[axis]/radii[axis])*reach
+
+# Signed supporting distances in the normalized, bone-local skin box. The
+# first nine directions also form the coarser hull used on long leg panels.
+static func measure_support(witnesses:PackedVector3Array,box:AABB)->PackedFloat32Array:
+    var points:=PackedVector3Array()
+    var size:=box.size.max(Vector3.ONE*.0001)
+    for witness in witnesses:points.append((witness-box.get_center())/size)
+    var extents:=PackedFloat32Array()
+    for direction:Vector3 in HULL_AXES:
+        var lower:=INF
+        var upper:=-INF
+        for point in points:
+            var coordinate:=direction.dot(point)
+            lower=minf(lower,coordinate)
+            upper=maxf(upper,coordinate)
+        extents.append(lower)
+        extents.append(upper)
+    return extents
+
+# Reuse the fitted planes until the next skin box refit. Bone motion between
+# refits is handled by the current and previous world-to-bone transforms.
+static func prepare_planes(c:Dictionary)->void:
+    var normals:=PackedVector3Array()
+    var bounds:=PackedFloat32Array()
+    var size:Vector3=c.box.size.max(Vector3.ONE*.0001)
+    for j in HULL_AXES.size():
+        var plane:Vector3=HULL_AXES[j]/size
+        var scale_factor:=1./plane.length()
+        normals.append(plane*scale_factor)
+        bounds.append(c.support[2*j]*scale_factor)
+        bounds.append(c.support[2*j+1]*scale_factor)
+    c.planes=normals
+    c.intervals=bounds
+
+# Regional convex support measured on the presented skin. The swept segment
+# and its endpoint use the same planes, expressed in the current bone frame.
+static func garment_contact(p:Vector3,old:Vector3,c:Dictionary,margin:float,swept:bool,plane_count:int)->Vector3:
+    var end:Vector3=c.inverse*p
+    var start:Vector3=c.older_inverse*old if swept else end
+    var box:AABB=c.box.grow(margin)
+    if not box.has_point(end) and (not swept or not box.intersects_segment(start,end)):return p
+    end-=Vector3(c.local_center)
+    start-=Vector3(c.local_center)
+    var first:=0.
+    var last:=1.
+    var enter_normal:=Vector3.ZERO
+    var separation:=-INF
+    var normal:=Vector3.ZERO
+    if c.planes.is_empty():prepare_planes(c)
+    var planes:PackedVector3Array=c.planes
+    var bounds:PackedFloat32Array=c.intervals
+    for j in plane_count:
+        var n:=planes[j]
+        var x:=n.dot(end)
+        var lo:=bounds[2*j]-margin
+        var hi:=bounds[2*j+1]+margin
+        if lo-x>separation:
+            separation=lo-x
+            normal=-n
+        if x-hi>separation:
+            separation=x-hi
+            normal=n
+        if not swept:
+            if separation>=0.:return p
+            continue
+        var y:=n.dot(start)
+        if x>=lo and x<=hi and y>=lo and y<=hi:continue
+        if (x<lo and y<lo) or (x>hi and y>hi):return p
+        var motion:=x-y
+        if absf(motion)<1.e-8:
+            if y<lo or y>hi:return p
+            continue
+        var t0:=(lo-y)/motion
+        var t1:=(hi-y)/motion
+        var entry:=minf(t0,t1)
+        if entry>first:
+            first=entry
+            enter_normal=-n if motion>0. else n
+        last=minf(last,maxf(t0,t1))
+        if first>last:return p
+    if swept and first>0.:
+        var residual:=enter_normal.dot((end-start)*(1.-first))
+        return p-c.transform.basis*enter_normal*minf(0.,residual)
+    return p-c.transform.basis*normal*minf(0.,separation)

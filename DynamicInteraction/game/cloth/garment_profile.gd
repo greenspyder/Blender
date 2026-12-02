@@ -13,6 +13,9 @@ const Fabric=preload("res://cloth/material_profile.gd")
 @export var support_travel:=.009
 @export var loose_spring:=90.
 @export_range(0.,1.) var authored_rest:=.28
+## Contact proxy for detached cloth. LEG_SLEEVE uses the fitted leg geometry at detachment.
+enum SkinContact { CAPSULE, LEG_SLEEVE, HULL_26 }
+@export var loose_contact: SkinContact = SkinContact.CAPSULE
 @export var collider_roles:PackedStringArray
 @export var extra_length:=0.
 @export var flare:=0.

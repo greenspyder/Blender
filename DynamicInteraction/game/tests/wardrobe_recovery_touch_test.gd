@@ -12,6 +12,9 @@ func tap_control(c:Control)->void:
     var rect:=c.get_global_rect()
     var area:Rect2=ui.scroll.get_global_rect().intersection(rect) if ui.scroll.is_ancestor_of(c) else rect
     var p:=area.get_center()
+    # The portrait overlay covers the centre of some wide wardrobe buttons.
+    # Tap the exposed label inside the clipped button, as a player can.
+    if ui.scroll.is_ancestor_of(c):p.x=area.position.x+minf(18.,area.size.x*.5)
     for pressed in [true,false]:
         var e:=InputEventScreenTouch.new()
         e.index=0

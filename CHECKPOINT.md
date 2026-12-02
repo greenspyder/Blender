@@ -6,6 +6,12 @@ Recuperação da investigação. A ponta publicada da 1.4.9.1 experimental é 16
 
 As alterações paralelas em pose, Vitality e câmera mudam a geometria apresentada e o enquadramento. Nenhum arquivo do solver têxtil divergiu entre 7c42147 e fc8f76d. Os testes antigos mediam frequência agregada contra versões anteriores ou cobriam apenas a integridade após soltar. A nova sonda mede a pele apresentada e exige pelo menos um quadro livre em cada fase de sustentação e soltura da calça no arraste rápido. Exercita também um segundo toque durante a pega. Na 1.4.9.3 a sonda observacional terminou sem falhas, apesar de 425/4000 amostras acima de 5 mm e 32/32 quadros afetados no gesto rápido.
 
+## Integração seletiva
+
+O XPBD usa os extremos medidos na pele apresentada para ajustar planos convexos no referencial do osso. O segmento varrido entre as poses anterior e atual resolve a componente normal. As restrições existentes distribuem a resposta pelos pesos baricêntricos. A blusa usa treze direções. Na calça, a flexão dos joelhos na retirada seleciona nove direções para a dobra fechada ou treze para a perna estendida. Essa escolha permanece estável durante a manipulação. Os recursos das peças habilitam a calibração. O Active Body continua sendo o único controlador motor.
+
+Na cena da 1.4.9.3 a sonda detalhada falhou nas fases de sustentação e liberação da calça. Com a integração, registrou 0/7 e 0/11 quadros penetrados nessas fases, respectivamente. A blusa ainda apresentou clipping durante a queda. A regressão de integridade passou, inclusive a injeção deliberada de uma partícula inválida. O ensaio de catálogo toca a parte exposta do botão porque outro controle cobre seu centro em retrato.
+
 # ROSE · checkpoint mestre
 
 Estado de publicação em 2026-12-02. Implementação publicada não é experiência aprovada. A 1.4.9.3 ainda aguarda o usuário no Android (Galaxy S25).

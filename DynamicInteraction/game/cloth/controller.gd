@@ -361,7 +361,7 @@ func drag(pixel:Vector2)->void:
         if pull_offset.length()>game.core.leg*.09:
             var item:=preload("res://cloth/loose_garment.gd").new()
             add_child(item)
-            item.build(worn,held_piece,garment_contact)
+            item.build(worn,held_piece,garment_contact,envelope.volumes)
             selected_worn=false
             worn.release_grip()
             layer_enabled[held_piece]=false

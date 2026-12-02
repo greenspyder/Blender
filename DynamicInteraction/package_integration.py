@@ -230,6 +230,7 @@ def main():
     edition.add_argument("--oral", action="store_true")
     edition.add_argument("--positions", action="store_true")
     edition.add_argument("--underdesk", action="store_true")
+    edition.add_argument("--final-cloth", action="store_true")
     args = parser.parse_args()
     repo = Path(__file__).resolve().parents[1]
 
@@ -262,7 +263,14 @@ def main():
                 archive.extractall(scratch, group)
 
         filename, notice = PACKAGE_NAME, PROJECT_NOTICE
-        if args.mobile:
+        if args.final_cloth:
+            filename = "ROSE_1_4_10_Final_Cloth_Contact.zip"
+            notice = """# ROSE 1.4.10 · Final Cloth Contact
+
+Abra project.godot na raiz com Godot 4.7.2. Use Vestuário para manipular e
+restaurar as peças. Esta versão aguarda a avaliação no Samsung Galaxy S25.
+"""
+        elif args.mobile:
             filename, notice = MOBILE_PACKAGE_NAME, MOBILE_NOTICE
         elif args.contact:
             filename, notice = CONTACT_PACKAGE_NAME, CONTACT_NOTICE

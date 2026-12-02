@@ -18,4 +18,5 @@ travel = 0.026
 support_travel = 0.004
 loose_spring = 180.0
 authored_rest = 0.38
+loose_contact = 2
 collider_roles = PackedStringArray("chest","lumbar","upper_l","upper_r","palm_l","palm_r")
