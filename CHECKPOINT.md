@@ -37,7 +37,18 @@ O quadro de referência foi salvo pelo `tests/oral_frame_diag.gd` em `user://ora
 
 ## Limitações
 
-A cabeça física sai da referência por alguns graus conforme a corrida; a âncora e a câmera leem a referência (`sk`), então a boca pode desviar da âncora nesse intervalo. O ganho do grip é pequeno de propósito para não brigar com o pescoço. A abertura parada depende do morph `mouth_open` / `Mouth_Open01` existir na malha — Rose e BUBUROSTO têm. A estação traseira continua como estava, inclusive a falha de câmera acima. Sem validação no Galaxy S25.
+A cabeça física sai da referência por alguns graus conforme a corrida; a âncora e a câmera leem a referência (`sk`), então a boca pode desviar da âncora nesse intervalo. O ganho do grip é pequeno de propósito para não brigar com o pescoço. A abertura parada depende do morph `mouth_open` / `Mouth_Open01` existir na malha — Rose e BUBUROSTO têm. A estação traseira continua como estava, inclusive a falha de câmera acima. Sem validação no Galaxy S25. O pacote tira `tests/` e `.godot`; o `oral_frame_diag.gd` só roda a partir do repositório. O ganho máximo de abertura e a folga de 5 cm são constantes em metros e precisam de revisão em modelo de escala muito diferente.
+
+## Pacote
+
+Dois pacotes saem dos workflows desta branch, com a mesma revisão `c9a081c`: `.github/workflows/rose-adult-positions.yml` gera `ROSE_1_4_6_Eye_Line_Framing.zip` e `.github/workflows/rose-adult-underdesk.yml` gera `ROSE_1_4_6_Under_Desk_Eye_Line.zip`. Ambos rejeitam o ZIP se a importação limpa ou a sonda de fumaça falharem, e publicam o arquivo sem pasta de embrulho no artefato da execução. A sonda de posições também mede o tip a 2–7 cm da boca dentro do pacote, além do enquadramento e do contato. O SHA-256 de cada arquivo está no log do passo de geração.
+
+Commit `c9a081c`, Godot 4.7.2 headless em Linux, as duas execuções verdes em todos os passos (checkout, Godot, geração do ZIP com CRC e bytes extraídos conferidos nas 251 entradas, importação limpa, sonda de fumaça e publicação):
+
+- [Enquadramento e posições](https://github.com/greenspyder/Blender/actions/runs/46892747303) · pacote `ROSE_1_4_6_Eye_Line_Framing.zip`, 40.589.310 bytes, artefato `15610941096`, SHA-256 `8f985518a09bc649ec17448f3d6fa91869003e5c2af0b087fdabf6fcb52bad95`. A sonda percorre oral e traseira, cobra enquadramento, contato firme e o tip a 2–7 cm da boca no oral.
+- [Autonomia sob a mesa](https://github.com/greenspyder/Blender/actions/runs/46892747469) · pacote `ROSE_1_4_6_Under_Desk_Eye_Line.zip`, 40.589.211 bytes, artefato `15609313774`, SHA-256 `62a3ee24d2a52515a74d4103c8640a4e970527176a81df43f087d0f7c2870e2d`. A sonda cobra contato oral, proximidade, avanço, saliva e olho no fundo, e a traseira sem saliva.
+
+Os artefatos expiram em 02/03/2027. O ensaio é headless; continua sem validação no aparelho.
 
 ---
 
