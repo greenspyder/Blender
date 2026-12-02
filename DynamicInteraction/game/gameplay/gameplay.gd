@@ -10,6 +10,7 @@ const Intent=preload("res://gameplay/behavioral_intent.gd")
 const PlatformProfile=preload("res://gameplay/platform_profile.gd")
 const Hands=preload("res://gameplay/procedural_hands.gd")
 const Player=preload("res://gameplay/player_controller.gd")
+const Persist=preload("res://gameplay/contact_persist.gd")
 const Gesture=preload("res://gameplay/gesture_kind.gd")
 const Interaction=preload("res://gameplay/interaction_mode_manager.gd")
 const UI=preload("res://gameplay/gameplay_ui_controller.gd")
@@ -29,8 +30,11 @@ var intent:=Intent.new()
 var gestures:=Gesture.new()
 var hands:Node3D
 var player:=Player.new()
+var contacts:=Persist.new()
 var stick_id:=-99
 var stick_wish:=Vector2.ZERO
+const PINNED_DRAG:=-3
+const PINNED_SECOND:=-5
 var haptics_enabled:=false
 var layout_known:=false
 var layout_portrait:=false
@@ -658,6 +662,7 @@ func set_interaction(index:int)->void:
     save_preferences()
 
 func cancel_gestures()->void:
+    contacts.disarm()
     second_grip.clear()
     end_drag()
     interaction_mode.release(false)
@@ -670,6 +675,36 @@ func cancel_gestures()->void:
     contact_age.clear()
     release_stick()
     if hands!=null:hands.clear()
+    if interface!=null:interface.refresh_lock()
+
+func toggle_contact_lock()->void:
+    if contacts.toggle():
+        if interface!=null:interface.refresh_lock()
+        return
+    second_grip.clear()
+    end_drag()
+    hip_contact.held.clear()
+    contact_pixels.clear()
+    contact_travel.clear()
+    contact_delta.clear()
+    contact_age.clear()
+    if hands!=null:hands.clear()
+    if interface!=null:interface.refresh_lock()
+
+func second_live()->bool:
+    return not second_grip.is_empty() and int(second_grip.id)>=-1
+
+func hip_live()->bool:
+    for item in hip_contact.held.values():
+        if not bool(item.get("pinned",false)):return true
+    return false
+
+func retarget_contact(old_id:int,new_id:int)->void:
+    if old_id==new_id:return
+    for table in [contact_pixels,contact_travel,contact_delta,contact_age]:
+        if table.has(old_id):
+            table[new_id]=table[old_id]
+            table.erase(old_id)
 
 func _unhandled_input(event:InputEvent)->void:
     if not ready_to_pose or event.device==InputEvent.DEVICE_ID_EMULATION:return
@@ -693,8 +728,8 @@ func zoom_view(factor:float)->void:
     update_camera()
 
 func start_gesture(id:int,pixel:Vector2,force_camera:=false)->void:
-    if gesture_id!=-2 or camera_gestures.has(id) or id==drag_id:return
-    if drag_id!=-2 and (force_camera or id<0 or drag_id<0 or not second_grip.is_empty()):return
+    if gesture_id!=-2 or camera_gestures.has(id) or (drag_id>=-1 and id==drag_id):return
+    if drag_id>=-1 and (force_camera or id<0 or drag_id<0 or second_live()):return
     if camera_gestures.is_empty() and not force_camera:
         if interaction_mode.mode==1 and interaction_mode.begin(camera,pixel):
             gesture_id=id
@@ -707,7 +742,7 @@ func start_gesture(id:int,pixel:Vector2,force_camera:=false)->void:
                     pulse_haptic()
                     get_viewport().set_input_as_handled()
                     return
-                if not hip_contact.held.is_empty():return
+                if hip_live():return
                 var role:=body_role_at(pixel,hit.p)
                 if intent.evaluate(intent_snapshot(role)).refuse:
                     get_viewport().set_input_as_handled()
@@ -722,8 +757,8 @@ func start_gesture(id:int,pixel:Vector2,force_camera:=false)->void:
                 elif role!=drag_role:
                     second_grip={"id":id,"role":role,"local":core.bodies[role].to_local(hit.p),"goal":hit.p,
                         "plane":Plane(camera.global_basis.z.normalized(),Vector3(hit.p))}
-    if not hip_contact.held.is_empty():return
-    if drag_id==-2 and gesture_id==-2:
+    if hip_live():return
+    if drag_id<0 and not second_live() and gesture_id==-2:
         if camera_gestures.size()>=2:return
         if not camera_gestures.is_empty() and (id<0 or camera_gestures.keys()[0]<0):return
         camera_gestures[id]=pixel
@@ -803,22 +838,37 @@ func _input(event:InputEvent)->void:
         get_viewport().set_input_as_handled()
         return
     if hip_contact.held.has(id):
-        if ended:hip_contact.release(id,commit)
+        if ended:
+            if contacts.retain(commit):hip_contact.held[id].pinned=true
+            else:hip_contact.release(id,commit)
         else:
             hip_contact.held[id].pixel=pixel
             hip_contact.motion(id,pixel)
-    elif not second_grip.is_empty() and id==second_grip.id:
-        if ended:second_grip.clear()
-        else:
-            var point=second_grip.plane.intersects_ray(camera.project_ray_origin(pixel),camera.project_ray_normal(pixel))
-            if point!=null:second_grip.goal=point
-    elif id==drag_id:
+    elif not second_grip.is_empty() and id==int(second_grip.id):
         if ended:
-            var brief:=float(contact_age.get(id,1.))<0.16 and float(contact_travel.get(id,0.))<14.
-            release_drag(commit and not brief)
-        else:
-            super(event)
+            note_travel(id,pixel)
+            contact_pixels[id]=pixel
+            if contacts.retain(commit):
+                retarget_contact(id,PINNED_SECOND)
+                second_grip.id=PINNED_SECOND
+            else:second_grip.clear()
+            get_viewport().set_input_as_handled()
             return
+        var point=second_grip.plane.intersects_ray(camera.project_ray_origin(pixel),camera.project_ray_normal(pixel))
+        if point!=null:second_grip.goal=point
+    elif id==drag_id and drag_id>=-1:
+        if ended:
+            note_travel(id,pixel)
+            contact_pixels[id]=pixel
+            var brief:=float(contact_age.get(id,1.))<0.16 and float(contact_travel.get(id,0.))<14.
+            if contacts.retain(commit) and not brief:
+                retarget_contact(id,PINNED_DRAG)
+                drag_id=PINNED_DRAG
+            else:release_drag(commit and not brief)
+            get_viewport().set_input_as_handled()
+            return
+        super(event)
+        return
     elif id==gesture_id:
         if ended:
             interaction_mode.release(commit)
@@ -877,8 +927,8 @@ func move_stick(pixel:Vector2)->void:
     var rect:=interface.stick.get_global_rect()
     var radius:=rect.size.x*.36
     var offset:=pixel-rect.get_center()
-    if offset.length()>radius:offset=offset.normalized()*radius
-    stick_wish=Vector2(offset.x/radius,-offset.y/radius)
+    if offset.length()>radius:offset=offset.limit_length(radius)
+    stick_wish=player.from_screen(offset,radius)
     interface.set_knob(stick_wish)
 
 func release_stick()->void:

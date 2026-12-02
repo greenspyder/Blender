@@ -11,6 +11,8 @@ PACKAGE_NAME = "ROSE_1_3_5_1_3_Physics_Postural_Integration.zip"
 REFINEMENT_PACKAGE_NAME = "ROSE_1_3_5_2_Adaptive_Physical_Cloth_Refinement.zip"
 IMMERSIVE_PACKAGE_NAME = "ROSE_1_3_6_Immersive_Interaction.zip"
 INTERACTIVE_PACKAGE_NAME = "ROSE_1_3_6_1_Interactive_Gameplay_Refinement.zip"
+MOVEMENT_PACKAGE_NAME = "ROSE_Player_Movement_Controller.zip"
+PERSISTENT_PACKAGE_NAME = "ROSE_1_3_6_3_Movement_Persistent_Contact.zip"
 CONTACT_PACKAGE_NAME = "ROSE_1_3_5_1_5_Physical_Contact_Cloth_Architecture.zip"
 MOBILE_PACKAGE_NAME = "ROSE_1_3_5_1_4_Mobile_Physics_Stabilization.zip"
 EXCLUDED_DIRECTORIES = {"authoring", "tests", "tools", "tutorial", ".godot"}
@@ -84,6 +86,26 @@ Personagem, ações, posturas e vestuário seguem no menu.
 A validação em Android físico desta edição fica pendente.
 """
 
+MOVEMENT_NOTICE = """# ROSE · Player Movement Controller
+
+Importe o ZIP no Godot 4.7.2 ou extraia e abra o project.godot na raiz.
+A câmera continua orbital. WASD ou o joystick do canto inferior esquerdo
+deslocam o ponto de vista no plano, sem alterar o corpo nem o vestuário.
+
+O joystick aparece no layout compacto e some com o painel aberto.
+Não houve validação desta edição no Galaxy S25.
+"""
+
+PERSISTENT_NOTICE = """# ROSE 1.3.6.3 · Movement & Persistent Contact
+
+Importe o ZIP no Godot 4.7.2 ou extraia e abra o project.godot na raiz.
+O joystick para cima avança no mesmo sentido do W. O knob acompanha o dedo.
+O cadeado, acima do joystick, prende o contato depois que o dedo sai.
+Outro toque no cadeado solta. Trocar de personagem ou sair do app também solta.
+
+Não houve validação desta edição no Android.
+"""
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -95,6 +117,8 @@ def main():
     edition.add_argument("--refinement", action="store_true")
     edition.add_argument("--immersive", action="store_true")
     edition.add_argument("--interactive", action="store_true")
+    edition.add_argument("--movement", action="store_true")
+    edition.add_argument("--persistent", action="store_true")
     args = parser.parse_args()
     repo = Path(__file__).resolve().parents[1]
 
@@ -137,6 +161,10 @@ def main():
             filename, notice = IMMERSIVE_PACKAGE_NAME, IMMERSIVE_NOTICE
         elif args.interactive:
             filename, notice = INTERACTIVE_PACKAGE_NAME, INTERACTIVE_NOTICE
+        elif args.movement:
+            filename, notice = MOVEMENT_PACKAGE_NAME, MOVEMENT_NOTICE
+        elif args.persistent:
+            filename, notice = PERSISTENT_PACKAGE_NAME, PERSISTENT_NOTICE
         output = (args.output or Path(filename)).resolve()
         output.parent.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_STORED) as bundle:

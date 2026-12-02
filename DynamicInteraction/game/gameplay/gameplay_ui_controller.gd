@@ -12,6 +12,7 @@ var center:Button
 var restore:Button
 var stick:Panel
 var knob:Panel
+var lock_button:Button
 var header:Label
 var scroll:=ScrollContainer.new()
 var content:=VBoxContainer.new()
@@ -120,6 +121,10 @@ func create(owner)->VBoxContainer:
     stick.add_child(knob)
     hud.add_child(stick)
     stick.hide()
+    lock_button=button(hud,"","lock_open",func():game.toggle_contact_lock())
+    lock_button.tooltip_text="Prender contato"
+    lock_button.accessibility_name="Prender contato"
+    lock_button.modulate=Color(1,1,1,.78)
     hud.add_child(panel)
     var body:=VBoxContainer.new()
     panel.add_child(body)
@@ -145,7 +150,7 @@ func create(owner)->VBoxContainer:
     return content
 
 func blocks_input(pixel:Vector2)->bool:
-    for node in [panel,rail,center,restore]:
+    for node in [panel,rail,center,restore,lock_button]:
         if node!=null and node.is_visible_in_tree() and node.get_global_rect().has_point(pixel):return true
     return false
 
@@ -211,6 +216,7 @@ func layout()->void:
     restore.position=Vector2(left,top)
     restore.size=Vector2(44,44)
     place_stick(left,bottom,portrait)
+    place_lock(left,bottom)
     var bounds:=Rect2()
     if compact and portrait:
         var h:=minf(area.size.y*.42,380.)
@@ -260,7 +266,33 @@ func place_stick(left:float,bottom:float,portrait_layout:bool)->void:
 func set_knob(wish:Vector2)->void:
     if knob==null or stick==null:return
     var radius:=stick.size.x*.32
-    knob.position=stick.size*.5-knob.size*.5+wish.limit_length(1.)*radius
+    var shown:=Vector2(wish.x,-wish.y)
+    knob.position=stick.size*.5-knob.size*.5+shown.limit_length(1.)*radius
+
+func place_lock(left:float,bottom:float)->void:
+    if lock_button==null:return
+    var show:=not panel.visible
+    lock_button.visible=show
+    if not show:return
+    var side:=46.
+    lock_button.size=Vector2(side,side)
+    var x:=left
+    var y:=bottom-side
+    if stick!=null and stick.visible:
+        x=stick.position.x+(stick.size.x-side)*.5
+        y=stick.position.y-8.-side
+    lock_button.position=Vector2(x,maxf(y,0.))
+    if Rect2(lock_button.position,lock_button.size).intersects(Rect2(rail.position,rail.size)):
+        lock_button.position.y=maxf(rail.position.y-8.-side,0.)
+    refresh_lock()
+
+func refresh_lock()->void:
+    if lock_button==null or game==null:return
+    var closed:bool=game.contacts.armed
+    lock_button.icon=Icons.get_icon("lock" if closed else "lock_open")
+    lock_button.modulate=Color(1,.76,.84,1) if closed else Color(1,1,1,.78)
+    lock_button.tooltip_text="Soltar contato" if closed else "Prender contato"
+    lock_button.accessibility_name=lock_button.tooltip_text
 
 func refresh_actions()->void:
     if not game.ready_to_pose:return

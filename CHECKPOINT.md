@@ -1,3 +1,15 @@
+# ROSE 1.3.6.3 · Movement & Persistent Contact
+
+Branch `rose/movement-persistent-contact-1.3.6.3`. Base `31c2537ebb613920752301ddaae50c671833a024`.
+
+O joystick para cima avança no mesmo sentido do W. O knob, que descia quando o dedo subia, agora sobe junto. WASD não mudou. O cadeado acima do joystick prende o contato ao soltar o dedo e a câmera pode orbitar com esse contato preso. Outro toque no cadeado, troca de personagem, pausa ou rotação da tela solta na hora. O corpo e o vestuário não foram alterados.
+
+Testes: `contact_persist_test.gd`, `player_move_test.gd`, interface e contratos. Sem validação no Android.
+
+Limitações: um toque curto não fica preso. Com o cadeado fechado, um novo toque no corpo pode abrir uma segunda pegada. Não há validação no aparelho.
+
+---
+
 # ROSE · Player Movement Controller
 
 Branch `rose/player-movement-controller`. Base `353d5f28b158d7a887cf7ee78a5af31f9f26f289`.

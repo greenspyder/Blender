@@ -16,6 +16,12 @@ func planar(yaw_degrees:float,wish:Vector2)->Vector3:
 	if intensity<0.001:return Vector3.ZERO
 	return (right*wish.x+look*wish.y).normalized()*intensity
 
+func from_screen(offset:Vector2,radius:float)->Vector2:
+	if radius<=0.001:return Vector2.ZERO
+	var clamped:=offset.limit_length(radius)
+	# Y da tela cresce para baixo. Para cima avança, no mesmo sentido do W.
+	return Vector2(clamped.x/radius,-clamped.y/radius)
+
 func step(space,mask:int,wish:Vector2,yaw_degrees:float,dt:float)->bool:
 	var desired:=planar(yaw_degrees,wish)*max_speed
 	var rate:=acceleration if desired.length_squared()>0.0001 else deceleration

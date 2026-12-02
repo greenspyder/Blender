@@ -15,7 +15,9 @@ const PATHS={
     "Caminhada":"M14 3v2m-1 3-3 6-5 6m5-6 5 2 2 5m-5-12 5 3 3-1",
     "Personalizada":"M5 20l4-1 12-12-4-4L5 15z",
     "play":"M7 4l12 8-12 8z",
-    "menu":"M4 7h16M4 12h16M4 17h16"
+    "menu":"M4 7h16M4 12h16M4 17h16",
+    "lock_open":"M9 11V8a4 4 0 0 1 7.2-2.2M6 11h12v9H6z",
+    "lock":"M8 11V8a4 4 0 0 1 8 0v3M6 11h12v9H6z"
 }
 static var cache:Dictionary={}
 static func get_icon(key:String)->Texture2D:
