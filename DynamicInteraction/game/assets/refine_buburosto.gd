@@ -31,6 +31,7 @@ func _post_import(scene:Node)->Object:
     skin_material.roughness=.91
     face.mesh.surface_set_material(0,skin_material)
     restore_morphs(face,"res://assets/buburosto_face_morphs.bin")
+    preload("res://assets/buburosto_oral.gd").apply(face)
     var neck:=scene.find_child("Pescoco",true,false) as MeshInstance3D
     var neck_color:=skin_material.duplicate() as StandardMaterial3D
     neck_color.albedo_texture=null

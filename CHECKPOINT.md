@@ -1,6 +1,45 @@
-# ROSE 1.4.9 · BUBUROSTO — checkpoint facial
+# ROSE 1.4.9 · BUBUROSTO — hotfix da fundação facial
 
-Branch `rose/buburosto-character-quality-1.4.9`. Base `81dcd2a` (`rose/experience-refinement-1.4.8`). A 1.4.8 permanece estável. Sem pacote e sem etapa 5: expressão, piscada, olhar, corpo e materiais esperam aprovação deste teste.
+Branch `rose/buburosto-character-quality-1.4.9`. Continua em `d289460`. A etapa 5 não começou. Sem pacote. Rosé, gameplay, XPBD e hair11 intocados.
+
+O importador dos morphs esparsos continua o mesmo: `restore_morphs` reescreve o `ArrayMesh` a partir do ROMF v2 antes de qualquer correção. A fundação entra depois, em [buburosto_oral.gd](DynamicInteraction/game/assets/buburosto_oral.gd), chamada por [refine_buburosto.gd](DynamicInteraction/game/assets/refine_buburosto.gd).
+
+## Mandíbula
+
+`Mouth_Open01` deixou de ser o delta autoral de 3,8 mm. A 100% o lábio inferior desce 16,4 mm e o superior sobe 4,6 mm: separação de 20,9 mm. O queixo da frente acompanha (cerca de 11 mm), com queda extra só no lábio, para a abertura não ser uma membrana esticada. A costura com o pescoço fica no lugar. `Mouth_A01` conserva o lábio superior autoral e passa a usar a mesma mandíbula embaixo; a separação medida foi 22,2 mm (5,8 / −16,4). Olho, testa e o resto dos canais não foram reescritos.
+
+Não é um osso de maxilar. É um peso contínuo em cima dos vértices que o `Mouth_A01` já marcava como lábio inferior, mais o volume do queixo. Godot 4.7.2, `BLEND_SHAPE_MODE_NORMALIZED`, normais da base preservadas.
+
+## Boca por dentro
+
+A mesma malha do rosto ganhou uma segunda superfície, 435 vértices, peso total em `Bip001_Head`, material opaco com cor de vértice. Não há shader novo.
+
+- Seis dentes superiores presos ao crânio, logo atrás do lábio fechado.
+- Seis dentes inferiores com o mesmo deslocamento da mandíbula. Acompanham `Mouth_Open01`, `Mouth_A01` e qualquer outro canal que mova o lábio de referência, na proporção dessa queda.
+- Língua no assoalho, com uma fração do movimento da mandíbula, para não furar o lábio nem tapar a fileira de baixo.
+- Cavidade: palato, assoalho, paredes e fundo da garganta. No quadro a 100% o interior é esse fundo escuro, não o cinza da cena. Não houve pixel de fundo vazando na janela da boca.
+
+A 0% a boca fechada não mostra a fileira de dentes. A 25% o vão já é escuro. A 100% a ordem na frente é dente superior, garganta, língua e dente inferior.
+
+## Capturas
+
+Mesma cena de antes: sem ragdoll, cabelo e roupa escondidos, 640×760, Godot 4.7.2, X11 + llvmpipe. Não é validação no Galaxy S25.
+
+Trinta quadros refeitos em `captures/1.4.9/face/`: 0, 25, 50, 75 e 100% de `Mouth_Open01` e de `Mouth_A01`, em frente, lado e três quartos. Folhas `sheet_open.jpg` e `sheet_a01.jpg`.
+
+## Limites
+
+Dente é bloco chanfrado, não um arco dental. A língua não sai no `Mouth_Pero01` nem no `Mouth_BigTongue01` — esses canais continuam como estavam. A mandíbula não avança o queixo para a câmera; ela desce e recua pouco, para não abrir fresta no pescoço. Sem prova no Android.
+
+## Fora deste hotfix
+
+Rosé intocada. Mecânica sexual, contato, câmera e tecido intocados. Sem ZIP. A etapa 5 espera aprovação.
+
+---
+
+# ROSE 1.4.9 · diagnóstico anterior
+
+Branch `rose/buburosto-character-quality-1.4.9`. Base `81dcd2a` (`rose/experience-refinement-1.4.8`). O texto abaixo é o diagnóstico que este hotfix fechou. A 1.4.8 permanece estável.
 
 ## O que o importador perdia
 
