@@ -14,14 +14,14 @@ const POSITIONS:={
 	# Quadro sob a mesa: sentado, olhando para baixo na cara dela. O `height`
 	# eleva a lente acima da boca e o `shift` desce o quadro. O `gap` deixa o tip
 	# na entrada dos lábios e o avanço da peça o introduz a partir daí.
-	"oral":{"name":"Oral / Frontal","primary":"oral","base":6,"zoom":.62,"reach":.58,"height":.17,"floor":.05,"push":.018,"lens":.235,"shift":.09,"gap":.055,"hip":true},
+	"oral":{"name":"Oral / Frontal","primary":"oral","base":6,"zoom":.62,"reach":.58,"height":.14,"floor":.05,"push":.018,"lens":.235,"shift":.085,"gap":.055,"hip":true},
 	"rear":{"name":"Traseira / Nádegas","primary":"vaginal","base":3,"zoom":1.50,"reach":.60,"height":.16,"floor":.10,"push":.090},
 	# Apresentação corporal. A base é a do compositor e precisa ser a que o
 	# corpo consegue sustentar. Cadeira usa o assento. De bruços e deitada
 	# usam o chão. Inclinação e agachada ficam nos pés. `pose` só pede morph
 	# e mãos; não levanta o corpo no ar.
 	"chair":{"name":"Cadeira inclinada","primary":"vaginal","base":1,"zoom":1.05,"reach":.52,"height":.22,"floor":.08,"push":.085,"face":"back","pose":"chair"},
-	"low_front":{"name":"Frontal baixa","primary":"oral","base":2,"zoom":.92,"reach":.44,"height":.11,"floor":.06,"push":.085,"shift":.03,"face":"front","pose":"low"},
+	"low_front":{"name":"Frontal baixa","primary":"oral","base":2,"zoom":.92,"reach":.44,"height":.05,"floor":.06,"push":.085,"shift":.02,"face":"front","pose":"low"},
 	"prone":{"name":"De bruços elevada","primary":"vaginal","base":8,"zoom":1.15,"reach":.42,"height":.02,"floor":.04,"push":.085,"face":"back","pose":"prone"},
 	"stand_lean":{"name":"Em pé inclinada","primary":"vaginal","base":0,"zoom":1.15,"reach":.56,"height":.10,"floor":.10,"push":.085,"face":"back","pose":"stand"},
 	"chest_close":{"name":"Frontal aproximada","primary":"chest","base":3,"zoom":.72,"reach":.34,"height":-.14,"floor":.06,"push":.075,"shift":.02,"face":"front","pose":"chest"},

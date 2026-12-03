@@ -43,6 +43,8 @@ func run()->void:
 	var adult:Node=g.adult
 
 	# 1. Estado inicial não inserido, alinhado ao alvo e sem satisfação ----
+	check(adult.model_scene!=null,"peça usa geometria customizada (dih.glb)")
+	check(adult.form.get_child_count()>0,"malha da peça foi instanciada em Form")
 	for pos in ["oral","low_front","rear","chair","stand_lean","prone"]:
 		adult.satisfaction=0.
 		g.select_position(pos)
@@ -133,6 +135,24 @@ func run()->void:
 	print("AUTO ORAL depth=",snapped(float(adult._zone("oral").depth),0.001)," real=",adult._real_contact("oral")," sat=",snapped(adult.satisfaction,0.01))
 	check(adult._real_contact("oral"),"autonomia oral insere automaticamente")
 	check(adult.satisfaction>0.5,"autonomia oral contabiliza satisfação após entrar")
+
+	# 5. Bloqueio de região dos olhos/nariz na oral (não aceita contato/satisfação acima da boca)
+	adult.satisfaction=0.
+	g.select_position("free")
+	await occupy(20)
+	adult.present("oral")
+	await occupy(60)
+	adult.grip_active=true
+	adult.grip_pull=0.85
+	adult.grip_local=Vector3(0.,.08,0.)
+	await occupy(35)
+	var z_eye:Dictionary=adult._zone("oral")
+	print("EYE REGION TEST up=",snapped(float(z_eye.get("up",0.)),0.001)," depth=",snapped(float(z_eye.depth),0.001)," contact=",adult.contact," real=",adult._real_contact("oral")," sat=",snapped(adult.satisfaction,0.01))
+	check(not adult._real_contact("oral"),"região dos olhos não conta como penetração oral")
+	check(adult.contact!="oral","região dos olhos não ativa contato oral")
+	check(adult.satisfaction==0.,"região dos olhos não acumula satisfação")
+	adult.reattach()
+	await occupy(10)
 
 	g.select_position("free")
 	g.free()

@@ -26,7 +26,8 @@ signal ejaculated
 
 enum State { ATTACHED, DETACHED, PRESENTED }
 
-@export var model_scene:PackedScene
+const DefaultPieceScene=preload("res://assets/dih.glb")
+@export var model_scene:PackedScene=DefaultPieceScene
 
 const REST_OFFSET:=Vector3(0.,-.075,-.52)
 const REST_TILT:=18.
@@ -38,7 +39,7 @@ const TILT_POSED:=47.
 # Comprimento do marcador e altura fixa do tip na estação oral. O tip fica
 # sempre à mesma altura no quadro, então a ereção não passeia o glans pelo
 # rosto; só o ângulo se ajusta ao comprimento.
-const TIP_LENGTH:=.262
+const TIP_LENGTH:=.255
 const TIP_RISE:=.15
 const DROPPED_HEIGHT:=.78
 const AIM_LIMIT:=Vector2(30.,30.)
@@ -199,9 +200,13 @@ var oral_stroke:=0.
 var oral_stroke_phase:=0.
 var oral_inside:=0.
 var oral_gape:=0.
-# O morph abre lábios e filtrum; o centro da região medida cai no filtrum. O
-# tip desce estes metros para cair na abertura da boca.
-const MOUTH_DROP:=.009
+# O morph abre lábios e filtrum; o centro da região medida cai acima da boca. O
+# centro da abertura real dos lábios em repouso/aberto fica abaixo disso.
+const MOUTH_DROP:=.008
+const ORAL_EYE_CLEARANCE:=.038
+const ORAL_UP_LIMIT:=.026
+const ORAL_DOWN_LIMIT:=.028
+const ORAL_SIDE_LIMIT:=.034
 # Autonomia e canais de feedback da posição oral.
 var auto_near:=0.
 var auto_idle:=0.
@@ -325,9 +330,9 @@ func _bind_face()->void:
 	default_open=morph_cache.has("Mouth_Default")
 	default_eye=morph_cache.has("Eye_Default")
 
-## O ponto da boca sai do próprio morph de abertura: a média dos vértices que o
-## morph move fica nos lábios. Sem morph utilizável, o valor fixo de `ANCHORS`
-## continua valendo, então nada quebra em malha nova.
+## O ponto da boca sai do próprio morph de abertura: quando há abertura clara de
+## mandíbula/lábio inferior e superior, usa o vão entre os lábios (e não a
+## média total que sobe para o nariz/olhos). Sem morph utilizável, vale `ANCHORS`.
 func _bind_mouth()->void:
 	var head:int=int(core.ids.get("head",-1))
 	if head<0:return
@@ -347,8 +352,8 @@ func _bind_mouth()->void:
 				oral_jaw=oral_local+Vector3(0.,-.030,0.)
 				return
 
-## Centro da região que o morph de boca move numa superfície, já no espaço do
-## osso e em unidades de referência. Devolve zero quando não serve.
+## Centro da abertura da boca numa superfície, já no espaço do osso e em
+## unidades de referência. Devolve zero quando não serve.
 func _mouth_point(mesh:MeshInstance3D,surface:int,index:int,inverse:Transform3D)->Vector3:
 	var base:PackedVector3Array=mesh.mesh.surface_get_arrays(surface)[Mesh.ARRAY_VERTEX]
 	var shaped:Array=mesh.mesh.surface_get_blend_shape_arrays(surface)
@@ -358,15 +363,39 @@ func _mouth_point(mesh:MeshInstance3D,surface:int,index:int,inverse:Transform3D)
 	var peak:=0.
 	for i in base.size():peak=maxf(peak,base[i].distance_to(moved[i]))
 	if peak<=.0005:return Vector3.ZERO
+	var xform:Transform3D=inverse*mesh.global_transform
 	var limit:=peak*.25
+	var front_z:=-INF
+	for i in base.size():
+		if base[i].distance_to(moved[i])<limit:continue
+		var p:Vector3=xform*base[i]
+		front_z=maxf(front_z,p.z)
+	var upper_y:=INF
+	var lower_y:=-INF
+	var lip_z:=0.
+	var lip_count:=0
 	var sum:=Vector3.ZERO
 	var count:=0
 	for i in base.size():
 		if base[i].distance_to(moved[i])<limit:continue
-		sum+=inverse*mesh.global_transform*base[i]
+		var p0:Vector3=xform*base[i]
+		var p1:Vector3=xform*moved[i]
+		sum+=p0
 		count+=1
-	if count==0:return Vector3.ZERO
-	var point:Vector3=sum/count/maxf(core.leg,.01)
+		if absf(p0.x)<.010 and p0.z>front_z-.016:
+			var dy:float=p1.y-p0.y
+			if dy>.0008 and p0.y<upper_y:
+				upper_y=p0.y
+				lip_z+=p0.z
+				lip_count+=1
+			elif dy<-peak*.35 and p0.y>lower_y:
+				lower_y=p0.y
+				lip_z+=p0.z
+				lip_count+=1
+	var point:Vector3=sum/max(count,1)
+	if upper_y<INF and lower_y>-INF and lip_count>0 and upper_y>=lower_y-.004:
+		point=Vector3(0.,(upper_y+lower_y)*.5,lip_z/lip_count)
+	point/=maxf(core.leg,.01)
 	if point.length()<.02 or point.length()>.30:return Vector3.ZERO
 	return point
 
@@ -407,9 +436,8 @@ func _build_mesh()->void:
 func _erect()->void:
 	if form==null:return
 	var length:=lerpf(ERECTION_MIN,ERECTION_MAX,erection)
-	form.scale=Vector3(.84+erection*.02,.86+erection*.04,length)
+	form.scale=Vector3(.94+erection*.04,.94+erection*.04,length)
 	if tip!=null:tip.position=Vector3(0.,0.,-TIP_LENGTH*length)
-	tip.position=Vector3(0.,0.,-.255*length)
 
 func _make_spray()->GPUParticles3D:
 	var node:=GPUParticles3D.new()
@@ -714,6 +742,7 @@ func _tip_basis()->Basis:
 	if _posed():
 		var reach:=lerpf(ERECTION_MIN,ERECTION_MAX,erection)*TIP_LENGTH
 		if reach>.01:tilt=asin(clampf(TIP_RISE/reach,-1.,1.))
+		return Basis.from_euler(Vector3(tilt+deg_to_rad(aim.y*.35),deg_to_rad(aim.x),0.))
 	return Basis.from_euler(Vector3(tilt,deg_to_rad(aim.x),0.))
 
 func _tip_reach()->float:
@@ -726,23 +755,22 @@ func _place_attached()->void:
 	# Na estação a peça sai do quadril, no mundo: o tip é cravado no ponto e a
 	# base fica abaixo da lente. Inclinar a lente não arrasta a peça.
 	if _station() and _posed() and game.framing.station_push>0.:
-		# O tip segue a boca, não a lente: assim ele entra nos lábios mesmo com a
-		# cabeça se mexendo. O eixo mistura a normal do rosto com a direção da
-		# lente para a haste entrar de frente sem ficar de perfil.
+		# O tip entra alinhado ao plano dos lábios: mistura a normal do rosto com
+		# a câmera de frente e desce um pouco para a glande entrar dentro da boca,
+		# nunca subir para o nariz ou para os olhos.
 		var mouth:Vector3=anchor("oral")
+		var head_frame:Transform3D=_bone_frame("head")
 		var lens:Vector3=_lens_transform().origin
 		var out:Vector3=(lens-mouth).normalized()
-		var normal:Vector3=_bone_frame("head").basis.z.normalized()
-		var facing:Vector3=(normal*.55+out*.45).normalized()
+		var normal:Vector3=head_frame.basis.z.normalized()
+		var facing:Vector3=(normal*.72+out*.28).normalized()
 		if facing.length_squared()<.000001:facing=out
-		# Entra um pouco por baixo: a haste cobre menos a boca e os lábios
-		# aparecem em volta do glans.
-		facing=(facing-Vector3.UP*.20).normalized()
-		# O -Z da peça é o tip: a base fica para fora e o tip entra.
+		facing=(facing-Vector3.UP*.14).normalized()
 		var direction:Vector3=-facing
-		var tip_at:Vector3=mouth+facing*game.framing.station_gap-Vector3.UP*.004*core.leg
+		var tip_at:Vector3=mouth+facing*game.framing.station_gap-head_frame.basis.y.normalized()*.003*core.leg
 		var base:=Basis.looking_at(direction,Vector3.UP)
-		var basis:=base*rest_basis
+		var steer:=Basis.from_euler(Vector3(deg_to_rad(aim.y*.25),deg_to_rad(aim.x),0.))
+		var basis:=base*steer
 		pivot.global_transform=Transform3D(basis,tip_at-basis*Vector3(0.,0.,-reach))
 		return
 	# Nas demais posições de estação, a peça nasce fora do volume alvo, alinhada
@@ -1230,7 +1258,9 @@ func _zone(kind:String)->Dictionary:
 	var point:Vector3=frame*(local*core.leg)
 	var offset:=tip.global_position-point
 	var lateral:=(offset-forward*offset.dot(forward)).length()
-	return {"kind":kind,"role":role,"local":local,"point":point,"forward":forward,"depth":offset.dot(forward),"lateral":lateral}
+	var up_offset:float=offset.dot(frame.basis.y.normalized())
+	var side_offset:float=offset.dot(frame.basis.x.normalized())
+	return {"kind":kind,"role":role,"local":local,"point":point,"forward":forward,"depth":offset.dot(forward),"lateral":lateral,"up":up_offset,"side":side_offset}
 
 func stimulate(kind:String,depth_m:float,dt:float)->void:
 	if ejaculation>0.:return
@@ -1341,9 +1371,17 @@ func step(dt:float)->void:
 	_reactions(dt)
 	_saliva_step(dt)
 
+func _oral_box_ok(zone:Dictionary,scale_lim:=1.)->bool:
+	if zone.is_empty():return false
+	var up:=float(zone.get("up",0.))
+	var side:=absf(float(zone.get("side",0.)))
+	var lim_scale:=scale_lim*maxf(core.leg,.5)
+	return up<=ORAL_UP_LIMIT*lim_scale and up>=-ORAL_DOWN_LIMIT*lim_scale and side<=ORAL_SIDE_LIMIT*lim_scale
+
 func _zone_ok(kind:String,zone:Dictionary)->bool:
 	if zone.is_empty():return false
 	if zone.depth<=-.12 or zone.depth>=ZONE_DEPTH+.06:return false
+	if kind=="oral":return _oral_box_ok(zone,1.35)
 	return zone.lateral<_zone_radius(kind)
 
 ## Introdução: a peça nasce fora dos lábios e só desliza para dentro quando
@@ -1369,6 +1407,10 @@ func _oral_feeding(dt:float)->void:
 	# O vaivém só acorda depois de metade da entrada, para a chegada ser limpa.
 	var moving:=clampf((oral_feed-ORAL_FEED_MAX*.45)/ORAL_FEED_MAX,0.,1.)
 	oral_stroke=sin(oral_stroke_phase)*ORAL_STROKE*moving
+	# No oral preso, a cabeça da personagem acompanha a profundidade da peça sem
+	# empurrar para fora da linha da boca.
+	if _posed() and contact=="oral" and state==State.ATTACHED and _oral_box_ok(zone,1.0):
+		oral_inside=float(zone.get("depth",0.))
 
 ## Inserção automática por ação/animação da personagem nas posições de estação
 ## fora da oral embutida (low_front, rear, chair, prone, stand_lean).
@@ -1391,12 +1433,14 @@ func _auto_insertion(dt:float)->void:
 	auto_stroke=sin(auto_stroke_phase)*AUTO_STROKE_AMP*active
 
 ## Contato efetivo dentro do volume alvo para contabilizar satisfação: a peça
-## precisa estar inserida na cavidade (oral ou genital), nunca no ar à frente.
+## precisa estar inserida na cavidade (oral ou genital), nunca no ar à frente
+## nem acima da boca (região dos olhos/nariz).
 func _real_contact(kind:String)->bool:
 	var zone:=_zone(kind)
 	if zone.is_empty():return false
 	if kind=="oral":
 		if zone.depth<ORAL_ENTRY or zone.depth>=ZONE_DEPTH+.05:return false
+		return _oral_box_ok(zone,1.0)
 	elif kind=="vaginal":
 		if zone.depth<VAGINAL_ENTRY or zone.depth>=VAGINAL_DEPTH_MAX:return false
 	else:
@@ -1420,13 +1464,16 @@ func _attached_contact(dt:float)->String:
 	if kind=="":return ""
 	var zone:=_zone(kind)
 	if zone.is_empty():return ""
+	# O tip pode ficar acima da boca antes de encaixar ou por mira manual:
+	# bloqueia contato/satisfação se estiver na região do nariz/olhos.
+	if kind=="oral" and not _oral_box_ok(zone,1.15):return ""
 	depth=clampf(absf(zone.depth),0.,ZONE_DEPTH)
 	if touch_id==-99 and not _presenting() and not _viewing_free() and zone.depth>=-.015:
 		var weight:=clampf(1.-absf(zone.depth)/PULL_RANGE,0.,1.)
 		var goal:Vector3=tip.global_position
 		if kind=="oral":
-			# A coroa persegue o tip com uma pequena antecipação do movimento.
-			goal=zone.point+Vector3(0.,-.02,0.)*core.leg+(tip_velocity*.035*oral_follow).limit_length(.02*core.leg)
+			# A coroa persegue o tip alinhada à boca sem empurrar o rosto para baixo.
+			goal=zone.point+(tip_velocity*.035*oral_follow).limit_length(.016*core.leg)
 		core.apply_grip(zone.role,zone.local*core.leg,goal,dt*weight)
 	_lean(kind,zone,dt)
 	return kind
@@ -1439,6 +1486,7 @@ func _held_contact(dt:float)->String:
 		var zone:=_zone(kind)
 		if zone.is_empty():continue
 		if zone.lateral>_zone_radius(kind)*1.25 or zone.depth<=-.10 or zone.depth>=ZONE_DEPTH+.09:continue
+		if kind=="oral" and not _oral_box_ok(zone,1.25):continue
 		if zone.lateral<best_distance:
 			best_distance=zone.lateral
 			best=kind
@@ -1467,7 +1515,7 @@ func _grip_host(zone:Dictionary,dt:float)->void:
 	var outside:=clampf((zone.depth-.05)/.12,0.,1.)
 	if outside<=0.:return
 	var goal:Vector3=tip.global_position
-	if zone.kind=="oral":goal=zone.point+Vector3(0.,-.02,0.)*core.leg+(tip_velocity*.035*oral_follow).limit_length(.02*core.leg)
+	if zone.kind=="oral":goal=zone.point+(tip_velocity*.035*oral_follow).limit_length(.016*core.leg)
 	core.apply_grip(zone.role,zone.local*core.leg,goal,dt*outside*(.35 if present_kind!="" else .7))
 
 ## Perto, o puxão trabalha inteiro; a 0,55 m ele cede para o puxão do corpo.
@@ -1830,10 +1878,10 @@ func _position_look(dt:float)->void:
 		var frame:Transform3D=_bone_frame("head")
 		var crown:Vector3=frame*local
 		var back:Vector3=-frame.basis.z.normalized()
-		core.apply_grip("head",local,crown+(back*.070+Vector3.UP*.030)*core.leg,dt*.17)
+		core.apply_grip("head",local,crown+(back*.055+Vector3.UP*.020)*core.leg,dt*.14)
 		var lip:Vector3=_mouth_local()
 		var face:Vector3=frame*lip
-		core.apply_grip("head",lip,face+Vector3.UP*.016*core.leg,dt*.10)
+		core.apply_grip("head",lip,face+Vector3.UP*.010*core.leg,dt*.08)
 		return
 	if zone_mode!="vaginal" or contact!="vaginal":return
 	var local:Vector3=Vector3(0.,.15,0.)*core.leg
