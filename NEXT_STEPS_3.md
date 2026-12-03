@@ -108,7 +108,7 @@ O plano acima não foi reescrito. Relatório: [VALIDATION_1_4_10_PHASE_1.md](VAL
 - `BUBUROSTO_ANCHORS.vaginal` era `(0, 0.315, -0.010)` e caía abaixo de `Quadril`. Passou a `(0, 0.111, 0)`, origem do osso `vag` no repouso de `root_x` dividida por `core.leg` 0,846. Glúteos e seios ficaram: erro de cerca de 3 cm, dentro do volume, lado `l` = −X.
 - Referencial de `rear`: `adult.rear_horizontal()`, horizontal de (meio dos glúteos − vagina). Não é `sk.global_basis.z`. Na BUBUROSTO em pé os dois são opostos (produto −1). O limiar 0,25 não mudou e a asserção continuou passando.
 - 11 testes: 5 PASS, 6 FAIL, 0 BLOCKED. `adult_position_test` 4→2. `adult_present_test` 8→5. `postural_fidelity_test` 9→8, com o conjunto de alturas trocado. `adult_gameplay_test` 0→1 (`breast_r` no lugar de `breast_l`). `adult_oral_climax_test` continua em 3, mas trocou escala do peito por encaixe oral. Capturas em `validation_1_4_10_phase_1/captures/`. Sem S25.
-- Fase 2 não iniciada. A postura livre perdeu o puxão acidental para `sk`; isso é dela, não um motivo para devolver `rest()` ao esqueleto numérico.
+- Fase 2 medida à parte, parcial. A postura livre perdeu o puxão acidental para `sk`; isso não foi desfeito. Ver [VALIDATION_1_4_10_PHASE_2.md](VALIDATION_1_4_10_PHASE_2.md).
 
 ## 3. Pontos Não Confirmados no Estado Atual
 
@@ -135,6 +135,19 @@ Confirmar explicitamente antes de assumir como verdade:
 - **Critérios objetivos de aceitação:** `rear` sustenta inclinação estável por ≥10 s sem `core.state == 4` e sem colapso; todas as 6 apresentações passam na entrada direta e em todas as transições (`src -> dst`) em `postural_fidelity_test.gd` sem flutuar; `stability_hotfix_test.gd` com 0 falhas.
 - **Testes necessários:** `postural_fidelity_test.gd`, `stability_hotfix_test.gd`, `fall_cycle_test.gd`, `balance_test.gd`, `active_ragdoll_test.gd`, `support_response_test.gd`, `segment_fault_test.gd`, `postural_integration_test.gd`, `posture_capture.gd`.
 - **Condição para avançar:** 0 falhas em `postural_fidelity_test.gd` e `stability_hotfix_test.gd` + capturas comprovando `rear` e `chair` apoiados.
+
+### Fase 2 — medição sobre `9549e4a`
+
+O plano acima não foi reescrito. Relatório: [VALIDATION_1_4_10_PHASE_2.md](VALIDATION_1_4_10_PHASE_2.md). Estado: parcial.
+
+- Dobradiça da canela no X do nó (−4°…+116°). O yaw de 90° foi medido de novo e deixava a cadeira em pé (pelve 0,83–0,92 m). Não voltou.
+- `support_scale` 6,5 / 4,5. Piso 0,82 só em pose de chão. Parcela 0,16 do torque nas pernas: sem ela a BUBUROSTO livre andava ~0,18 m; com ela, 0,018 m no hotfix.
+- Banco no meio dos glúteos, posterior `rear_horizontal()`, não `sk.z`.
+- `rear`: grip lateral das coxas desligado nessa estação; contato vaginal a 12% do peso. 720 quadros, dois pés, estado 1. Dobra rasa.
+- Bruços +20° e superfície −12° em X, depois de `Rx(−90°)`. Entradas diretas apoiadas e troncos diferentes.
+- 11 testes: 5 PASS, 6 FAIL. `postural_fidelity_test` 8→4. `adult_oral_climax_test` 3→1. `adult_present_test` 5→3. `stability_hotfix_test` 0. Pioraram `stability_observation_test` (16), `presentation_position_test` (1) e `piece_initial_entry_test` (24). `adult_gameplay_test` continua 1 (`breast_r`). Sem capturas novas. Sem S25.
+- A cadeira física para cerca de 0,71 m; a referência fica em 0,484 m. Não está aceita como sentada completa.
+- Fase 3 não iniciada.
 
 ---
 

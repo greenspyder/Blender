@@ -30,6 +30,14 @@ var active_support:Array=[]
 var leg:float
 var gravity:float
 var recovery_phase:=1.
+## Fração da força linear ainda admitida pelo chão. Desce devagar para um
+## micro-salto da sola não cortar o tronco no mesmo quadro.
+var support_scale:=1.
+## Estação em pé ou sentada que precisa da mola mesmo se um pé soltar.
+var hold_stance:=false
+## Cadeira e frontal baixa pedem flexão de joelho no eixo da dobradiça.
+## O reforço genérico de 0,16 não dobra esse eixo; um ganho alto fora dele estica o joelho.
+var fold_knees:=false
 
 func build(output:Skeleton3D,reference_:Skeleton3D,character:Resource,muscles:Muscle,length_:float)->void:
  skin=output
@@ -114,7 +122,14 @@ func make_joint(role:String)->void:
  joint.name="Joint_"+role
  add_child(joint)
  joint.global_transform=Transform3D(Basis.from_euler(Vector3(settings.joint_axes_degrees.get(role,Vector3.ZERO))*PI/180.),rest(role).origin)
- if hinge:joint.rotate_object_local(Vector3.UP,PI/2.)
+ if hinge:
+  # HingeJoint3D gira no X local. A flexão que o compositor pede, na Rosé,
+  # acompanha +X no mundo quando o joelho está em pé. O yaw de 90° põe esse
+  # eixo em -Z: a cadeira fica em pé (pelve ~0,85 m, erro de joelho ~0) porque
+  # a dobradiça não é mais o eixo que a referência dobra.
+  if joint.global_basis.x.dot(Vector3.RIGHT)<0.:
+   joint.rotate_object_local(Vector3.UP,PI)
+ joint.set_meta("axis_in_parent",parent.global_basis.inverse()*joint.global_basis.x)
  joint.node_a=joint.get_path_to(parent)
  joint.node_b=joint.get_path_to(child)
  joint.exclude_nodes_from_collision=true
@@ -126,8 +141,12 @@ func update_limits(role:String)->void:
  if joints[role] is HingeJoint3D:
   var hinge:HingeJoint3D=joints[role]
   hinge.set_flag(HingeJoint3D.FLAG_USE_LIMIT,true)
-  hinge.set_param(HingeJoint3D.PARAM_LIMIT_LOWER,deg_to_rad(-bounds[1].x))
-  hinge.set_param(HingeJoint3D.PARAM_LIMIT_UPPER,deg_to_rad(-bounds[0].x))
+  # HingeJoint3D gira no próprio X, o mesmo sinal da flexão do compositor
+  # (`bend_knee` leva o pé para -Z). A janela negada do 6DOF deixa esse lado
+  # com 4°: na Rosé, ~70 N·m em +X paravam no batente e o joelho geométrico
+  # ficava abaixo de 20° com a referência da cadeira em ~110°.
+  hinge.set_param(HingeJoint3D.PARAM_LIMIT_LOWER,deg_to_rad(bounds[0].x))
+  hinge.set_param(HingeJoint3D.PARAM_LIMIT_UPPER,deg_to_rad(bounds[1].x))
   return
  for i in 3:
   var axis:String=["x","y","z"][i]
@@ -156,7 +175,7 @@ func measure()->void:
 
 func drive(dt:float,stance:Dictionary,support_fraction:float=1.,reference_strength:float=1.)->void:
  measure()
- support_response.advance(self,dt,adaptive_stance and state in [0,1,4],adaptive_stance and state in [0,1])
+ support_response.advance(self,dt,adaptive_stance and state in [0,1,4],adaptive_stance and state in [0,1] and not hold_stance)
  recovery_phase=move_toward(recovery_phase,1.,dt*0.65)
  var error_sq:=0.
  for role in bodies:
@@ -190,7 +209,11 @@ func drive(dt:float,stance:Dictionary,support_fraction:float=1.,reference_streng
   var k:float=settings.stiffness[g]*gain[role]
   var d:float=2.*sqrt(k)*settings.damping[g]
   var f:=Vector3.ZERO
-  if not active_support.is_empty():
+  var suspended:=active_support.is_empty()
+  # A mola de pose continua durante um intervalo curto sem contato. A escala
+  # abaixo a leva a zero se o chão não volta. A mão que segura o tronco não
+  # recebe essa mola: o grip é o apoio.
+  if not suspended or (support_scale>0.02 and not held_in_air):
    f=(delta*k-b.linear_velocity*d+Vector3.UP*gravity*settings.weight_assist*minf(gain[role],1.))*b.mass
    if not floor_pose and role.begins_with("foot_") and not stance.has(role.right(1)):
     var side:String=role.right(1)
@@ -241,6 +264,23 @@ func drive(dt:float,stance:Dictionary,support_fraction:float=1.,reference_streng
     var effort:Vector3=turn.normalized()*2.*atan2(turn.length(),gaze.w)-b.angular_velocity*.15
     torque+=effort*settings.max_torque[g]*authority
    torque=torque.limit_length(settings.max_torque[g]*authority)
+  if not floor_pose and (role.begins_with("shin_") or role.begins_with("thigh_")):
+   # Parcela curta no mesmo erro da mola. 0,55 do teto esticava o joelho e
+   # a pelve livre da BUBUROSTO andava ~0,18 m sem ela. 0,16 segura o ciclo
+   # de olhar sem travar a flexão da cadeira.
+   var leg_share:=clampf(rot.length()/1.2,0.,1.)
+   torque=(torque+rot.limit_length(1.)*settings.max_torque[g]*authority*0.16*leg_share).limit_length(settings.max_torque[g]*authority)
+  if not floor_pose and parent!=null and (role.begins_with("shin_") or role.begins_with("thigh_")) and joints[role].has_meta("axis_in_parent"):
+   # O X do corpo não é o eixo articular. Na cadeira o torque da canela caía
+   # fora da dobradiça (~6 N·m no eixo livre) e o quadril, sem o mesmo reforço,
+   # não deixava a pelve descer até o banco. Só flexão, só neste eixo.
+   var hinge_axis:Vector3=parent.global_basis*joints[role].get_meta("axis_in_parent")
+   if hinge_axis.length_squared()>0.0001:
+    hinge_axis=hinge_axis.normalized()
+    var flex_error:float=rot.dot(hinge_axis)
+    if fold_knees and flex_error>0.25:
+     var bend:float=clampf((flex_error-0.25)/0.9,0.,1.)
+     torque=(torque+hinge_axis*settings.max_torque[g]*authority*0.50*bend).limit_length(settings.max_torque[g]*authority)
   if role in ["head","chest","lumbar"]:
    var gap:Vector3=b.global_basis.y.cross(target_basis.y)
    var extra:Vector3=postural_hold.effort(role,gap,b.angular_velocity,settings.max_torque[g]*authority,dt)
@@ -260,7 +300,17 @@ func drive(dt:float,stance:Dictionary,support_fraction:float=1.,reference_streng
   if parent==null:torque*=support_response.traction
   b.apply_torque(torque)
   applied_torque[role]=torque
- var factor:=minf(1.,support_capacity/maxf(reaction.length(),0.0001))
+ var raw_support:=0.
+ if support_capacity>0. and reaction.length()>0.0001:
+  raw_support=minf(1.,support_capacity/reaction.length())
+ elif not active_support.is_empty():
+  raw_support=1.
+ # Deitar tira os pés do chão de propósito. Sem este piso a mola cai a zero
+ # no meio do giro e o corpo desaba antes de alcançar a referência no chão.
+ if floor_pose:raw_support=maxf(raw_support,.82)
+ var support_rate:=6.5 if raw_support>support_scale else 4.5
+ support_scale=move_toward(support_scale,raw_support,dt*support_rate)
+ var factor:=support_scale
  for role in bodies:
   var f:=Vector3(forces[role])*factor*support_fraction*support_response.traction
   bodies[role].apply_central_force(f)

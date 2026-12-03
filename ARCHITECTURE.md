@@ -40,6 +40,8 @@ Estados motores, índice usado no código: 0 Animated (força 1,35), 1 Active (1
 
 O assento é um `StaticBody3D` criado em `lab.create_seat`. `set_seat_visible` mostra o mesh e liga a forma. Fora da cadeira a forma fica desligada.
 
+Na Fase 2 o banco, quando a pose é cadeira, fica no meio dos glúteos de `core.skin`, na altura `chão + 0,50×comprimento da perna`, com +Z no posterior de `adult.rear_horizontal()` — não em `sk.global_basis.z`. A dobradiça da canela usa o X do próprio nó (sem yaw de 90°) e a janela do perfil no mesmo sinal (−4°…+116° na Rosé). `drive` não corta a mola num quadro: `support_scale` aproxima o apoio cru a 6,5/s ou 4,5/s; em pose de chão o cru não desce de 0,82. Recovery continua no estado 4. Estação ativa não conta como queda só porque o tronco pedido é baixo; a subida do chão até a cadeira ainda usa esse estado e, ao passar da altura do banco, volta ao motor ativo.
+
 ## Compositor e referência dinâmica
 
 `gameplay/action_library.gd` define as bases, nesta ordem: Em pé, Sentada, Agachada, Inclinação, Caminhada, Personalizada, Ajoelhada, Deitada, De bruços. Índices 0 a 8.

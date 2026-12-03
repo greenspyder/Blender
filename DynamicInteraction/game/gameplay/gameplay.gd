@@ -196,40 +196,81 @@ func select_position(next:String)->void:
 
 ## A cadeira é o assento que já existe. A altura é a do chão, não a da pelve:
 ## copiar a pelve enterrava o banco quando o corpo ainda estava deitado.
+## O centro horizontal é o meio dos glúteos em `core.skin` (âncoras da Fase 1),
+## não `sk.global_basis.z`. Na BUBUROSTO esse Z aponta para o peito e o banco
+## nascia na frente do ventre.
 ## As outras poses apagam o assento para não herdar um apoio invisível.
 func place_pose_support(next:String)->void:
     if str(positions.POSITIONS.get(next,{}).get("pose",""))!="chair":
         set_seat_visible(false)
         return
     var length_:=core.leg
-    var face:=sk.global_basis.z
-    face.y=0.
-    if face.length_squared()<.0001:face=Vector3.BACK
-    face=face.normalized()
-    var hip:Vector3=core.bodies.pelvis.global_position
+    var under:=_seat_anchor()
     var ground_y:float=$Ground.global_position.y
-    # Altura fixa do banco. Usar a pelve atual enterrava o assento quando o
-    # corpo ainda estava no chão.
-    seat.global_position=Vector3(hip.x,ground_y,hip.z)+Vector3.UP*0.50*length_-face*0.18*length_
+    seat.global_position=Vector3(under.x,ground_y+0.50*length_,under.z)
+    _aim_seat(_seat_back())
     set_seat_visible(true)
 
-## Sentar a partir do chão não desce até o banco: o banco está na altura de
-## quem já está em pé. Enquanto a pelve está baixa a base volta a ser em pé;
-## ao subir, a cadeira recomeça.
+## Ponto de apoio da pelve: meio dos glúteos. Cai na pelve se a âncora falta.
+func _seat_anchor()->Vector3:
+    var hip:Vector3=core.bodies.pelvis.global_position
+    if adult==null or not adult.has_method("anchor"):return hip
+    var left:Vector3=adult.anchor("glute_l")
+    var right:Vector3=adult.anchor("glute_r")
+    if left.length_squared()<.0001 or right.length_squared()<.0001:return hip
+    var mid:Vector3=(left+right)*.5
+    return Vector3(mid.x,hip.y,mid.z)
+
+## Posterior horizontal usado pelo banco. Na Rosé coincide com `sk.z`.
+## Na BUBUROSTO `sk.z` é o peito; o posterior medido é o oposto.
+func _seat_back()->Vector3:
+    var back:=sk.global_basis.z
+    if adult!=null and adult.has_method("rear_horizontal"):
+        back=adult.rear_horizontal()
+    back.y=0.
+    if back.length_squared()<.0001:back=Vector3.BACK
+    return back.normalized()
+
+func _aim_seat(back:Vector3)->void:
+    var flat:=back
+    flat.y=0.
+    if flat.length_squared()<.0001:return
+    # +Z do banco = posterior. `looking_at` aponta -Z para o argumento.
+    seat.global_basis=Basis.looking_at(-flat.normalized(),Vector3.UP)
+
+## Sentar com a pelve já alta não troca a base. Vinda do chão, o banco nasce
+## sobre o tronco e a pelve estaciona perto de 0,35 m. A base em pé, com o
+## estado de recuperação que já existe, levanta; ao passar da altura do banco
+## a cadeira volta ao motor ativo, sem deixar a recuperação no meio do sentar.
 func _raise_before_chair()->void:
-    if positions.id!="chair" or core==null or not ready_to_pose:return
-    var hip_y:float=core.bodies.pelvis.global_position.y
-    if composer.base==1 and hip_y<0.45:
-        var previous:=core.state
-        select_base(0)
-        if not recovering:
-            prior_motor_state=previous if previous in [0,1] else 1
-            recovering=true
-            recovery_time=0.
+    if positions.id!="chair" or core==null or not ready_to_pose:
+        chair_from_floor=false
         return
-    if composer.base!=1 and hip_y>0.75:
+    var hip:Vector3=core.bodies.pelvis.global_position
+    var seat_top:float=$Ground.global_position.y+0.55*core.leg
+    var on_seat:=false
+    if seat.visible:
+        for role in core.active_support:
+            if str(role).begins_with("thigh") and core.bodies[role].support_body==seat:
+                on_seat=true
+                break
+    if not on_seat and not hip_clears_seat(hip.y,seat_top) and not chair_from_floor:
+        if composer.base!=0:
+            select_base(0)
+        return
+    chair_from_floor=true
+    if recovering or core.state==4:
+        stop_recovery()
+        if core.state==4:select_state(1)
+    if composer.base!=1:
         select_base(1)
+    if not seat.visible or hip.distance_to(seat.global_position)>core.leg*0.55:
         place_pose_support("chair")
+
+func hip_clears_seat(hip_y:float,seat_top:float)->bool:
+    # 0,44 m ainda é o agachamento baixo. Só conta como de pé acima disso,
+    # senão o sentar começa no meio da subida e a pelve volta para baixo do banco.
+    return hip_y>=seat_top+0.22
 
 func recenter()->void:
     select_position("free")
@@ -263,6 +304,9 @@ func update_camera()->void:
 
 var floor_entry_time:=0.
 var rise_from_knees:=0.
+## Uma vez em pé na altura do banco, não voltar para a subida se o sentar
+## desce um pouco. Sem isso a pelve oscila entre a base 0 e a cadeira.
+var chair_from_floor:=false
 
 # O compositor guarda a intenção. Estas fases observam o corpo real e só alteram a referência.
 var recovery_time:=0.
@@ -360,7 +404,36 @@ func observe_recovery(dt:float)->void:
             stop_recovery()
             recovery_blocked=recovery_attempts>=2
         return
-    down_time=down_time+dt if grounded and low else maxf(0.,down_time-2.*dt)
+    var count_down:=grounded and low
+    if positions.active():
+        # A estação já pede tronco baixo (`rear`, `stand_lean`). Isso não é
+        # queda. Queda é o corpo sair da referência ou perder o chão de fato.
+        var ref_delta:Vector3=solver.pose("chest").origin-solver.pose("pelvis").origin
+        ref_delta=sk.global_transform.basis*ref_delta
+        var ref_up:=1.
+        if ref_delta.length_squared()>.0001:ref_up=ref_delta.normalized().y
+        var pelvis_vy:float=core.bodies.pelvis.linear_velocity.y
+        var falling:bool=not grounded and pelvis_vy<-.45*core.leg
+        var pose_gap:=absf(up-ref_up)
+        var on_seat:=false
+        if seat.visible:
+            for role in core.active_support:
+                if str(role).begins_with("thigh") and core.bodies[role].support_body==seat:
+                    on_seat=true
+                    break
+        # Sentar dobra o tronco antes da referência. Com o banco ou os pés
+        # ainda segurando, e a pelve já na altura do assento, isso não é queda.
+        # Abaixo do banco a recuperação continua livre: é ela que levanta.
+        var seat_top:float=$Ground.global_position.y+0.55*core.leg
+        if positions.id=="chair" and hip_clears_seat(pelvis.y,seat_top) and not falling and (on_seat or (foot and pelvis_vy>-.35*core.leg)):
+            count_down=false
+        elif pose_gap<.28 and not falling:
+            count_down=false
+        elif foot and grounded and pelvis_vy>-.20*core.leg and pose_gap<.40:
+            count_down=false
+        elif falling and pose_gap>.50:
+            count_down=true
+    down_time=down_time+dt if count_down else maxf(0.,down_time-2.*dt)
     if down_time<.18 or recovery_blocked:return
     upright_time=0.
     recovering=true
@@ -453,7 +526,15 @@ func tick(dt:float)->void:
     var pelvis:=solver.pose("pelvis")
     if not kneeling:
         var lying:=Basis(Vector3.RIGHT,-PI*.5)
-        if prone:lying=Basis(Vector3.BACK,PI)*lying
+        # Rx(-90°) deita de bruços. O meio-giro põe o peito para cima.
+        # O acréscimo em X separa o tronco: de bruços o peito fica um pouco
+        # acima da pelve; de costas, um pouco abaixo. As duas referências
+        # retas passavam a mesma faixa e o teste as trata como a mesma pose.
+        if not prone:
+            lying=Basis(Vector3.BACK,PI)*lying
+            lying=Basis(Vector3.RIGHT,deg_to_rad(-12.))*lying
+        else:
+            lying=Basis(Vector3.RIGHT,deg_to_rad(20.))*lying
         pelvis.basis=lying*pelvis.basis
         sk.set_bone_global_pose(solver.bones.pelvis,pelvis)
     fit_floor_reference(kneeling)
@@ -474,16 +555,16 @@ func fit_floor_reference(kneeling:bool,lift_only:=false)->void:
     var clearance:=0.
     if not transition_from.is_empty() and not kneeling and not lift_only:
         var amplitude:=.16
-        if positions.id=="surface":amplitude=.58
+        if positions.id=="surface":amplitude=.28
         elif positions.id=="prone":amplitude=.42
         clearance=sin(PI*clampf(transition_elapsed/transition_duration,0.,1.))*amplitude*core.leg
     # Se ainda está de bruços quando a pose pedida é de costas, um segundo
     # alívio curto deixa o giro acabar. Não fica ligado depois que o tronco deita.
-    if positions.id=="surface" and not kneeling and floor_entry_time>transition_duration and floor_entry_time<6.4:
+    if positions.id=="surface" and not kneeling and floor_entry_time>transition_duration and floor_entry_time<transition_duration+2.2:
         var hip:Vector3=core.bodies.pelvis.global_position
         var chest:Vector3=core.bodies.chest.global_position
-        if (chest-hip).normalized().dot(Vector3.UP)>0.02:
-            clearance=maxf(clearance,.32*core.leg)
+        if (chest-hip).normalized().dot(Vector3.UP)>0.20:
+            clearance=maxf(clearance,.18*core.leg)
     var shift:=floor_coordinate-lowest-core.leg*.002+clearance
     if lift_only:shift=maxf(0.,shift)
     pelvis.origin+=sk.global_basis.inverse()*normal*shift
@@ -511,12 +592,16 @@ func adjust_reference(dt:float)->void:
         preview.lumbar.x+=16.*flex
         preview.arm_l+=Vector3(26.,32.,0.)*flex
         preview.arm_r+=Vector3(26.,32.,0.)*flex
-    # Na posição traseira o tronco desce e a bacia sobe; a câmera fica atrás.
+    # Na traseira o tronco desce pouco e a bacia recua. O acréscimo antigo
+    # (lombar +15 e peito +24 sobre a base 3, mais 5 cm à frente) passava do
+    # que o apoio dos pés segura: em menos de 80 quadros a pelve perdia o
+    # chão com a referência ainda em pé. A base 3 já inclina; isto só marca
+    # a apresentação sem tirar o centro de massa da base.
     if positions.id=="rear" and not recovering:
-        preview.lumbar+=Vector3(15.,0.,0.)
-        preview.chest+=Vector3(24.,0.,0.)
-        preview.head+=Vector3(-14.,0.,0.)
-        preview.travel+=Vector3(0.,-.03,.06)*core.leg
+        preview.lumbar+=Vector3(6.,0.,0.)
+        preview.chest+=Vector3(8.,0.,0.)
+        preview.head+=Vector3(-6.,0.,0.)
+        preview.travel+=Vector3(0.,-.012,.015)*core.leg
     # Mesma inclinação da oral quando a base não é de piso (a base 6 já a
     # resolve em `tick`). Mantida aqui para a referência não brigar com o grip.
     if positions.id=="oral" and not recovering:
@@ -590,6 +675,8 @@ func tick_reference(dt:float)->void:
     observe_recovery(dt)
     var low_custom:bool=mode==ReferenceMode.CUSTOM and not pose_draft.is_empty() and absf(pose_draft.angles.pelvis.x)>48.
     core.floor_pose=(recovering and (core.bodies.chest.global_position-core.bodies.pelvis.global_position).normalized().y<.78) or low_custom or (mode==ReferenceMode.AUTOMATIC and composer.base>=6) or (core.floor_pose and not transition_from.is_empty())
+    core.hold_stance=positions.active() and positions.id in ["rear","stand_lean","chest_close","low_front","chair"]
+    core.fold_knees=positions.active() and positions.id in ["chair","low_front"] and composer.base in [1,2]
     core.adaptive_stance=not recovering and mode==ReferenceMode.AUTOMATIC and composer.base in [0,2,3] and movement==0
     observation_time-=dt
     if observation_time<=0.:

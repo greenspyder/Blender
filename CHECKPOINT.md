@@ -116,3 +116,10 @@ Em `9c4a1db`, Godot 4.7.2, sem mudar código de jogo: 6 PASS, 5 FAIL, 0 BLOCKED.
 O parágrafo anterior fica como estava. Esta fase alterou referenciais, não a postura.
 
 Sobre `cc4c690`: `observation.rest()` lê `core.skin`; a vagina da BUBUROSTO foi para o osso `vag`; o elipsoide de `hip_contact.begin()` ficou o da Rosé, medido; `rear` usa `rear_horizontal()`. 11 testes de novo: 5 PASS, 6 FAIL, 0 BLOCKED. `adult_gameplay_test` passou a falhar (1): o toque no seio esquerdo acerta `breast_r` porque o corpo livre não é mais puxado para `sk`. Relatório: [VALIDATION_1_4_10_PHASE_1.md](VALIDATION_1_4_10_PHASE_1.md). Capturas novas em `validation_1_4_10_phase_1/captures/`. Sem Galaxy S25. A Fase 2 não começou.
+
+## Fase 2 medida sobre `9549e4a`
+
+O parágrafo anterior fica como estava. Esta fase não devolveu `rest()` para `sk`.
+
+Sobre `9549e4a`: a dobradiça da canela ficou no próprio X (−4°…+116°), sem o yaw de 90°. A mola desce com `support_scale` (6,5 / 4,5) e, no chão, não cai abaixo de 0,82. O banco usa o meio dos glúteos e `rear_horizontal()`, não `sk.z`. `rear` segurou os dois pés por 720 quadros, estado 1. As seis apresentações entram apoiadas; `postural_fidelity_test` foi de 8 para 4 falhas, todas de altura. `stability_hotfix_test` continuou em 0 (pelve livre da BUBUROSTO 0,018 m). Pioraram `stability_observation_test` (16), `presentation_position_test` (1) e `piece_initial_entry_test` (24). A cadeira física para ~0,71 m com a referência em 0,484 m. Sem capturas novas. Sem Galaxy S25. Relatório: [VALIDATION_1_4_10_PHASE_2.md](VALIDATION_1_4_10_PHASE_2.md). A Fase 3 não começou.
+

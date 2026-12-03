@@ -1551,6 +1551,10 @@ func _attached_contact(dt:float)->String:
 	depth=clampf(absf(zone.depth),0.,ZONE_DEPTH)
 	if touch_id==-99 and not _presenting() and not _viewing_free() and zone.depth>=-.015:
 		var weight:=clampf(1.-absf(zone.depth)/PULL_RANGE,0.,1.)
+		# Na traseira o tip nasce na âncora. O grip em peso cheio puxa a pelve
+		# para trás e, em ~10 s, solta um pé. O toque leve mantém o contato.
+		if kind=="vaginal" and game!=null and str(game.positions.id)=="rear":
+			weight*=.12
 		var goal:Vector3=tip.global_position
 		if kind=="oral":
 			# A coroa persegue o tip alinhada à boca sem empurrar o rosto para baixo.
@@ -1940,7 +1944,12 @@ func _position_pose(dt:float)->void:
 		if id<0:continue
 		var local:Vector3=Vector3(0.,-.05,0.)*core.leg
 		var point:Vector3=_bone_point(role,local)
-		core.apply_grip(role,local,point+right*side*.075*core.leg*spread,dt*.16*spread)
+		# O grip de 7,5 cm a ganho 0,16 tirava os dois pés em ~40 quadros
+		# (Rosé, estação rear, estado ainda 1). 2,8 cm ainda soltava um pé
+		# ao longo de 8 s. O morph continua abrindo o volume; a força lateral
+		# não entra nesta estação.
+		if game==null or str(game.positions.id)!="rear":
+			core.apply_grip(role,local,point+right*side*.075*core.leg*spread,dt*.16*spread)
 	_morph_scale("pelvis",Vector3(1.+spread*.045,1.,1.+spread*.055))
 	jiggle_phase+=dt*(3.4+clampf(speed,0.,1.5)*2.4)
 	var pelvis:RigidBody3D=core.bodies.get("pelvis")
