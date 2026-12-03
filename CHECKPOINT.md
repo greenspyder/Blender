@@ -73,11 +73,37 @@ O usuário no Galaxy S25, com o ZIP da 1.4.10. Sem antecipar o defeito que ele e
 
 ## Branch de trabalho · `rose/piece-initial-entry-1.4.10`
 
-Alteração incremental sobre `rose/final-cloth-contact-integration-1.4.10` (`91d837b`), sem geração de pacote/release e sem execução no Android (Galaxy S25).
+Alteração incremental sobre `rose/final-cloth-contact-integration-1.4.10` (`91d837b`), sem pacote/release e sem execução no Galaxy S25.
 
-- Estado inicial da peça: usa a malha exportada de `Dih.blend11.blend` (`assets/dih.glb`, com textura procedural assada e escala ajustada para caber na cavidade oral da BUBUROSTO: glande ~2,46 cm × 2,26 cm, comprimento 0,255 m); começa fora do volume alvo (`gap` 0,055 m na `oral` e `push` 0,075–0,090 m nas demais posições de estação), alinhada e apontando na direção da cavidade oral ou genital conforme a pose.
-- Oral e bloqueio de região ocular/nasal: `_mouth_point` mede o centro real entre lábio superior e inferior (corrigindo o desvio que puxava o alvo para o filtrum/nariz), `_place_attached` alinha o eixo da peça diretamente ao plano labial sem inclinar para os olhos (`rest_basis` de 38,5° removida no encaixe oral), `height`/`shift` das câmeras `oral` e `low_front` ajustados, e `_oral_box_ok` impede contato e ganho de satisfação quando o `tip` sobe para nariz/olhos.
-- Inserção dinâmica: arraste manual do jogador ao longo do eixo de profundidade (`ATTACHED`, `DETACHED` e `PRESENTED`, sem salto ao agarrar peça solta) ou inserção automática pela personagem (autonomia após `AUTO_DELAY` de 0,45 s com a pose assentada, ou ação cíclica ativa no compositor como `flex`/`squat`/`sway`).
-- Trava de satisfação: `_real_contact` exige entrada efetiva dentro do volume alvo (`zone.depth >= ORAL_ENTRY` na oral e dentro de `_oral_box_ok`, `zone.depth >= VAGINAL_ENTRY` e `< VAGINAL_DEPTH_MAX` na vaginal), bloqueando progresso no ar antes da entrada, na região dos olhos ou durante a transição de pose.
-- Medição headless Windows (Godot 4.7.2 estável, BUBUROSTO): `tests/piece_initial_entry_test.gd` (0 falhas, incluindo geometria `dih.glb` e bloqueio ocular), `tests/adult_present_test.gd` (0 falhas), `tests/adult_underdesk_test.gd` (0 falhas), `tests/adult_oral_climax_test.gd` (0 falhas), `tests/presentation_position_test.gd` (0 falhas), `tests/stability_hotfix_test.gd` (0 falhas) e `tests/stability_observation_test.gd` (0 falhas). `tests/adult_position_test.gd` fechou com 1 falha conhecida pré-existente (`a câmera fica atrás das nádegas`, conforme [TECHNICAL_DEBT.md](TECHNICAL_DEBT.md)).
-- Não validado no Android (Galaxy S25). Nenhuma alteração no solver `cloth/xpbd.gd`, nos colisores de segmento ou na estrutura do Active Body.
+### Implementado e já commitado (`f95452e`..`cf6af50`)
+
+- **Estado inicial e inserção dinâmica (`f95452e`):** peça nasce fora do volume alvo (`gap` 0,055 m na `oral`; `push` 0,075–0,090 m nas demais posições de estação), alinhada ao alvo, com inserção por arraste manual (`ATTACHED`/`DETACHED`/`PRESENTED`) ou automática (`_oral_feeding`, `_auto_insertion`); `_real_contact` trava satisfação fora da cavidade e na transição.
+- **Geometria inicial `dih.glb` e trava ocular (`3d21b9a`):** `adult_interaction.gd` passou a usar `assets/dih.glb` (`DefaultPieceScene`, exportado de `Dih.blend11.blend`), `_mouth_point` calculado entre lábios superior/inferior e `_oral_box_ok` bloqueando nariz/olhos.
+
+### Diagnóstico comprovado nesta sessão (documentado, NÃO implementado)
+
+1. **Geometria/aparência da peça (`Dih.blend11.blend` vs `assets/dih.glb`):**
+   - No `.blend`, `dih body` tem 1.154 polígonos base (`use_smooth=False`) + `Subdivision` (3/2) + `Armature.001` (rest pose) + 2 materiais procedurais, totalizando 72.710 vértices avaliados (dimensões `8,51 × 8,66 × 22,24`, Z `-6,61..+15,62`).
+   - O `assets/dih.glb` atual (5.405 vértices / 9.088 triângulos; AABB `[-0.0229,-0.0342,-0.2550]..[0.0214,0.0108,0.1080]`, comprimento `0,363 m` com base indo até `+0,108 m`) ficou fino/esticado e visualmente estranho pela desproporção de escala na exportação e sombreamento assado simples.
+
+2. **Causa-raiz das posições bugadas (`sk` numérico de referência vs `core.skin` físico):**
+   - `lab.gd` (85–97) troca `sk` pelo `Skeleton3D` numérico de referência; a malha visível do Active Body segue `core.skin` (`BUBUROSTO_Jogo/ArmatureJogo/Skeleton3D`).
+   - `adult_interaction.gd` (`_bone_frame`, `_bone_point`, `anchor`, `hand_points`, `cum_root`) e `sex_positions.gd` ainda leem `sk` (referência). Medido em headless nas 8 posições: o desvio entre `ref_sk` e `core.skin` varia de **4,9 cm a 17,7 cm** (`oral` head 4,9 cm / pelvis 7,3 cm; `rear` pelvis 17,7 cm; `prone` pelvis 17,5 cm; `stand_lean` head 12,2 cm). Em `oral`, o alvo em `ref` ficou em `(-0.000, 0.955, 0.039)` enquanto a boca física real estava em `(0.010, 0.907, 0.019)` (~5,2 cm de erro), mantendo a peça fora da boca visível mesmo com `_zone("oral").depth = 0.048 m`.
+
+3. **Causa-raiz das âncoras erradas na BUBUROSTO (`ANCHORS` da Rosé):**
+   - Em rest pose, `Rosé` (`rig121.glb`) tem `Y=+UP, Z=+FRONT`; `BUBUROSTO` (`buburosto.glb`, `leg=0,846 m`) tem `pelvis` (`root_x`) invertido (`Y≈-UP, Z≈-FRONT`), `chest` inclinado (`Y=(0,0.902,-0.432)`) e `head` inclinado (`Y=(0,0.954,0.300)`).
+   - Medido na malha `Corpo`: `vaginal` cai à frente da pelve em vez do entrepernas (`pelvis_local/leg ≈ (0, 0.31..0.33, -0.03..0.01)`), `breast_l/r` cai nas costas (`Z=-0.115` vs pico real `+0.130`), e `glute_l/r` cai na frente (`glute` real em `(-0.112, 0.145, +0.173)` em `pelvis_local/leg`, `-Z` no mundo).
+
+4. **Testes executados nesta sessão (Godot 4.7.2 headless, Windows, BUBUROSTO):**
+   - `piece_initial_entry_test.gd`: **4 falhas** (`rear manual` recuou `0.053->0.023` sem sair; `low_front manual` atingiu `depth 0.043` com `real=false`).
+   - `adult_present_test.gd`: **5 falhas** (`PRESENT oral` fora da câmera inicial: `tip_px=(-938.8,-446.5)`, `tip_behind=true`).
+   - `adult_gameplay_test.gd`: **1 falha** (`objeto inteiro entra na visão normal`: `base_px.y=520.6` no viewport `400x400`).
+   - `adult_position_test.gd`: **1 falha conhecida** (`a câmera fica atrás das nádegas`, já em [TECHNICAL_DEBT.md](TECHNICAL_DEBT.md)).
+   - `adult_underdesk_test.gd`, `adult_oral_climax_test.gd`, `presentation_position_test.gd`, `stability_hotfix_test.gd`: **0 falhas** (com avisos de `Velocidade excepcional` nas transições).
+   - Não concluído/não executado: `stability_observation_test.gd` (abortado antes da saída final), `vitality_test.gd`, `postural_fidelity_test.gd`, Android (S25).
+
+### Pendente para retomar (próximos passos)
+
+1. Reexportar `Dih.blend11.blend` → `assets/dih.glb` com escala uniforme reduzida (preservando proporção e suavização originais) e ajustar `TIP_LENGTH`/pivot para caber na visão normal e na boca.
+2. Migrar `adult_interaction.gd` e `sex_positions.gd` para ler `core.skin` (ossos físicos reais) mantendo compatibilidade com Rosé, e recalibrar `ANCHORS` da BUBUROSTO por personagem/osso.
+3. Corrigir entrada oral visível (`oral`/`low_front`), recuo completo em `rear` e câmera/posição de `present("oral")`; revalidar toda a suíte headless e no Galaxy S25; decidir sobre `Dih.blend11.blend` e limpar `*.uid` soltos.

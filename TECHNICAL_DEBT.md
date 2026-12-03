@@ -87,6 +87,19 @@ Problemas conhecidos na ponta `dc66ecb`. Hipótese não é causa comprovada. Nú
 - Dependência. Custo no S25 não medido. Tick P99 no Linux subiu de 27,17 ms para 29,46 ms.
 - Critério. O gesto rápido e a queda mostram a pele coberta no quadro, pico e passo não piores que a base, e o P99 do tick cabe no que o S25 sustentar. Sem isso, não é a próxima release.
 
+## Desalinhamento de esqueleto e âncoras na branch `rose/piece-initial-entry-1.4.10`
+
+- Descrição. Na branch de trabalho `rose/piece-initial-entry-1.4.10` (`cf6af50`), a peça (`assets/dih.glb`) ficou desproporcional/estranha visualmente, não entra na boca visível da BUBUROSTO, e as posições apresentam câmera/peça deslocadas.
+- Gravidade. Alta para a interação adulta nessa branch (não afeta a tag publicada `v1.4.10`).
+- Sistema. `gameplay/adult_interaction.gd`, `gameplay/sex_positions.gd`, `rig/active/lab.gd` (`sk` vs `core.skin`) e asset `assets/dih.glb`.
+- Causas-raiz comprovadas nesta sessão:
+  1. `adult_interaction.gd` e `sex_positions.gd` consultam `sk` (esqueleto numérico de referência criado em `lab.gd`), não `core.skin` (esqueleto físico visível). O desvio medido entre os dois esqueletos chega a 4,9–17,7 cm nas 8 posições (em `oral`, boca `ref` em `(-0.000, 0.955, 0.039)` vs boca física em `(0.010, 0.907, 0.019)`).
+  2. `ANCHORS` de `adult_interaction.gd` foram definidos no referencial da Rosé (`Y=+UP, Z=+FRONT`), mas na BUBUROSTO `pelvis` (`root_x`) está invertido (`Y≈-UP, Z≈-FRONT`) e `chest`/`head` têm inclinação local diferente, jogando `vaginal`, `breast_l/r` e `glute_l/r` para o lado oposto da anatomia real.
+  3. `assets/dih.glb` foi exportado de `Dih.blend11.blend` com desproporção de eixos (`0,363 m` totais, base até `+0,108 m`) e sombreamento/textura simples, quebrando também o enquadramento em `adult_gameplay_test.gd` (`base_px.y=520.6` em viewport `400x400`).
+- Evidência. Inspeção em Blender 5.1.2 (`Dih.blend11.blend`), leitura de `dih.glb` e execução headless no Godot 4.7.2: `piece_initial_entry_test.gd` (4 falhas: recuo no `rear` e `_oral_box_ok` no `low_front`), `adult_present_test.gd` (5 falhas: `tip_behind=true` em `present("oral")`), `adult_gameplay_test.gd` (1 falha: base fora da visão normal), `adult_position_test.gd` (1 falha conhecida).
+- Hipóteses ainda não confirmadas em código. Se o ajuste de `_oral_box_ok` sozinho ou com `core.skin` resolve `low_front`, e qual fator exato de escala uniforme de `Dih.blend11.blend` preserva a silhueta original cabendo na boca sem estourar o viewport `400x400`.
+- Pendente (não implementado). Reexportar `dih.glb` com escala uniforme fiel ao `.blend`, migrar leituras anatômicas para `core.skin`, calibrar `ANCHORS` por personagem para BUBUROSTO, e revalidar os testes headless e no Galaxy S25.
+
 ## Postura e câmera ainda abertas
 
 A 1.4.9.3 não foi aprovada no aparelho. A 1.4.10 não refez essa validação. Permanecem, com o detalhe já escrito nas seções seguintes: de bruços sem quadril suspenso, superfície igual ao chão, em pé inclinada parecida com a frontal aproximada, `adult_position_test` vermelho na câmera traseira, grips de levantamento sem chamador, aviso de velocidade na transição. Não reabrir a fundação facial `d8c1236` nem a volta imediata da câmera da 1.4.9.2 sem um defeito novo.
