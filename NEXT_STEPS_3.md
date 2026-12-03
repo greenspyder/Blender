@@ -147,7 +147,18 @@ O plano acima não foi reescrito. Relatório: [VALIDATION_1_4_10_PHASE_2.md](VAL
 - Bruços +20° e superfície −12° em X, depois de `Rx(−90°)`. Entradas diretas apoiadas e troncos diferentes.
 - 11 testes: 5 PASS, 6 FAIL. `postural_fidelity_test` 8→4. `adult_oral_climax_test` 3→1. `adult_present_test` 5→3. `stability_hotfix_test` 0. Pioraram `stability_observation_test` (16), `presentation_position_test` (1) e `piece_initial_entry_test` (24). `adult_gameplay_test` continua 1 (`breast_r`). Sem capturas novas. Sem S25.
 - A cadeira física para cerca de 0,71 m; a referência fica em 0,484 m. Não está aceita como sentada completa.
-- Fase 3 não iniciada.
+- Fase 3 não iniciada. A condição de 0 falhas em postura e hotfix não foi atingida.
+
+### Fase 2.1 — eixo da dobradiça sobre `e2b3f90`
+
+O plano da Fase 2 não foi reescrito. Relatório: [VALIDATION_1_4_10_PHASE_2_1.md](VALIDATION_1_4_10_PHASE_2_1.md). Estado: parcial. A Fase 3 não começou.
+
+- A dobradiça do Godot Physics gira no Z do nó. A Fase 2 tinha alinhado o X e a perna dobrava de lado. O yaw de 90° voltou: o Z vai para +X. Medido num par de corpos, sem o personagem, e no repouso da Rosé e da BUBUROSTO. Não houve cópia de torque nem de `joint_axes_degrees`.
+- A janela da dobradiça voltou ao sinal negado (−116°…+4° na Rosé). É a janela em que a cadeira direta dobrou o joelho.
+- O banco fica escondido enquanto a pelve passa de `seat_top + 0,36`. Com ele visível nessa altura, uma sonda ia a y 0,92 e joelhos ~165°. Sem ele, `stand_lean` → cadeira desceu a y 0,652, banco verdadeiro, joelhos 95°/103° (referência 66°).
+- `stability_observation_test` 16→2 (0,145 m e 0,138 m; limite 0,12). `stability_hotfix_test` 0: pelve livre da BUBUROSTO 0,020 m. `postural_fidelity_test` 4→11. As seis entradas diretas continuam apoiadas; a cadeira direta ficou em y 0,670. A superfície vinda de outra pose para perto de 0,35 m. A cadeira vinda de bruços ou de perto do peito fica em pé sobre o banco.
+- Oito testes não foram repetidos neste código. Sem capturas. Sem Galaxy S25. A fundação física não está pronta para a Fase 3.
+
 
 ---
 

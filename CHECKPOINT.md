@@ -123,3 +123,10 @@ O parágrafo anterior fica como estava. Esta fase não devolveu `rest()` para `s
 
 Sobre `9549e4a`: a dobradiça da canela ficou no próprio X (−4°…+116°), sem o yaw de 90°. A mola desce com `support_scale` (6,5 / 4,5) e, no chão, não cai abaixo de 0,82. O banco usa o meio dos glúteos e `rear_horizontal()`, não `sk.z`. `rear` segurou os dois pés por 720 quadros, estado 1. As seis apresentações entram apoiadas; `postural_fidelity_test` foi de 8 para 4 falhas, todas de altura. `stability_hotfix_test` continuou em 0 (pelve livre da BUBUROSTO 0,018 m). Pioraram `stability_observation_test` (16), `presentation_position_test` (1) e `piece_initial_entry_test` (24). A cadeira física para ~0,71 m com a referência em 0,484 m. Sem capturas novas. Sem Galaxy S25. Relatório: [VALIDATION_1_4_10_PHASE_2.md](VALIDATION_1_4_10_PHASE_2.md). A Fase 3 não começou.
 
+## Fase 2.1 medida sobre `e2b3f90`
+
+O parágrafo anterior fica como estava. A Fase 2 não foi reaberta do zero.
+
+Sobre `e2b3f90`: a dobradiça do Godot Physics gira no Z do nó, não no X. O yaw de 90° voltou para levar esse Z a +X, medido num par de corpos e no repouso dos dois esqueletos. A janela voltou ao sinal negado. O banco fica escondido enquanto a pelve está acima de `seat_top + 0,36`, senão empurra o corpo para o joelho reto. `stability_observation_test` foi de 16 para 2. `stability_hotfix_test` continuou em 0 (pelve livre da BUBUROSTO 0,020 m). `postural_fidelity_test` piorou de 4 para 11; as seis entradas diretas seguem apoiadas. Oito testes não foram repetidos neste código. Sem capturas. Sem Galaxy S25. Relatório: [VALIDATION_1_4_10_PHASE_2_1.md](VALIDATION_1_4_10_PHASE_2_1.md). A Fase 3 não começou.
+
+

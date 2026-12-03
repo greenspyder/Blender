@@ -264,6 +264,13 @@ func _raise_before_chair()->void:
         if core.state==4:select_state(1)
     if composer.base!=1:
         select_base(1)
+    # Com a pelve ainda alta o banco nasce dentro das coxas e empurra o corpo
+    # para cima: o joelho vai a ~165° e ~70 N·m não destravam. O banco só
+    # aparece depois que a pelve desce.
+    if not on_seat and hip.y>seat_top+0.36:
+        if seat.visible:
+            set_seat_visible(false)
+        return
     if not seat.visible or hip.distance_to(seat.global_position)>core.leg*0.55:
         place_pose_support("chair")
 

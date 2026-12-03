@@ -123,30 +123,49 @@ func make_joint(role:String)->void:
  add_child(joint)
  joint.global_transform=Transform3D(Basis.from_euler(Vector3(settings.joint_axes_degrees.get(role,Vector3.ZERO))*PI/180.),rest(role).origin)
  if hinge:
-  # HingeJoint3D gira no X local. A flexão que o compositor pede, na Rosé,
-  # acompanha +X no mundo quando o joelho está em pé. O yaw de 90° põe esse
-  # eixo em -Z: a cadeira fica em pé (pelve ~0,85 m, erro de joelho ~0) porque
-  # a dobradiça não é mais o eixo que a referência dobra.
-  if joint.global_basis.x.dot(Vector3.RIGHT)<0.:
+  # Godot Physics gira a dobradiça no Z do nó, não no X (`m_rbAFrame` assume Z).
+  # O yaw de 90° leva esse Z a +X, o eixo lateral dos dois esqueletos medidos
+  # (osso X da Rosé, osso Z da BUBUROSTO). Sem ele o Z fica no eixo do mundo
+  # e o joelho dobra de lado: a pelve da Rosé cai de ~0,96 m para ~0,68 m
+  # enquanto o torque é aplicado no X, que está travado.
+  joint.rotate_object_local(Vector3.UP,PI/2.)
+  if joint.global_basis.z.dot(Vector3.RIGHT)<0.:
    joint.rotate_object_local(Vector3.UP,PI)
- joint.set_meta("axis_in_parent",parent.global_basis.inverse()*joint.global_basis.x)
+ var axis_world:Vector3=joint.global_basis.z
+ if role.begins_with("thigh_"):
+  # O 6DOF do quadril não gira num Z privilegiado. O eixo lateral é o do
+  # osso mais alinhado a +X, medido no repouso de cada esqueleto.
+  axis_world=_lateral_axis(role)
+ joint.set_meta("axis_in_parent",parent.global_basis.inverse()*axis_world)
  joint.node_a=joint.get_path_to(parent)
  joint.node_b=joint.get_path_to(child)
  joint.exclude_nodes_from_collision=true
  joints[role]=joint
  update_limits(role)
 
+func _lateral_axis(role:String)->Vector3:
+ var basis_:=rest(role).basis
+ var best:Vector3=basis_.x
+ var score:=absf(best.dot(Vector3.RIGHT))
+ for column in [basis_.y,basis_.z]:
+  var next:float=absf(column.dot(Vector3.RIGHT))
+  if next>score:
+   best=column
+   score=next
+ if best.dot(Vector3.RIGHT)<0.:best=-best
+ if best.length_squared()<0.0001:return Vector3.RIGHT
+ return best.normalized()
+
 func update_limits(role:String)->void:
  var bounds:=settings.bounds(role,profile)
  if joints[role] is HingeJoint3D:
   var hinge:HingeJoint3D=joints[role]
   hinge.set_flag(HingeJoint3D.FLAG_USE_LIMIT,true)
-  # HingeJoint3D gira no próprio X, o mesmo sinal da flexão do compositor
-  # (`bend_knee` leva o pé para -Z). A janela negada do 6DOF deixa esse lado
-  # com 4°: na Rosé, ~70 N·m em +X paravam no batente e o joelho geométrico
-  # ficava abaixo de 20° com a referência da cadeira em ~110°.
-  hinge.set_param(HingeJoint3D.PARAM_LIMIT_LOWER,deg_to_rad(bounds[0].x))
-  hinge.set_param(HingeJoint3D.PARAM_LIMIT_UPPER,deg_to_rad(bounds[1].x))
+  # O ângulo da dobradiça cresce para o lado oposto ao do perfil: com o Z do
+  # nó em +X, a janela direta (+116°) é hiperextensão e o joelho não dobra
+  # para a cadeira. A janela negada deixa 4° para trás e 116° de flexão.
+  hinge.set_param(HingeJoint3D.PARAM_LIMIT_LOWER,deg_to_rad(-bounds[1].x))
+  hinge.set_param(HingeJoint3D.PARAM_LIMIT_UPPER,deg_to_rad(-bounds[0].x))
   return
  for i in 3:
   var axis:String=["x","y","z"][i]
@@ -271,9 +290,10 @@ func drive(dt:float,stance:Dictionary,support_fraction:float=1.,reference_streng
    var leg_share:=clampf(rot.length()/1.2,0.,1.)
    torque=(torque+rot.limit_length(1.)*settings.max_torque[g]*authority*0.16*leg_share).limit_length(settings.max_torque[g]*authority)
   if not floor_pose and parent!=null and (role.begins_with("shin_") or role.begins_with("thigh_")) and joints[role].has_meta("axis_in_parent"):
-   # O X do corpo não é o eixo articular. Na cadeira o torque da canela caía
-   # fora da dobradiça (~6 N·m no eixo livre) e o quadril, sem o mesmo reforço,
-   # não deixava a pelve descer até o banco. Só flexão, só neste eixo.
+   # Godot Physics gira a dobradiça no Z do nó. `axis_in_parent` guarda esse Z
+   # (ou o eixo lateral do quadril). Na cadeira o reforço entra só nesse eixo.
+   # Reservar o teto à extensão (0,50/0,28, ou o teto inteiro) esticava o joelho
+   # ou piorava o olhar; ficou só o reforço de flexão que a Fase 2 já tinha.
    var hinge_axis:Vector3=parent.global_basis*joints[role].get_meta("axis_in_parent")
    if hinge_axis.length_squared()>0.0001:
     hinge_axis=hinge_axis.normalized()
