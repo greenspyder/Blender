@@ -73,11 +73,11 @@ Falhas que restam:
 
 ## 6. Os 11 testes
 
-Godot 4.7.2 headless, `--fixed-fps 60`, um processo, `HOME` limpo. Sem `--quit-after`.
+Godot 4.7.2 headless, `--fixed-fps 60`, um processo, `HOME` limpo. Sem `--quit-after`. A postura é a corrida que fechou em 6. As outras dez foram repetidas no mesmo código, com o mesmo checksum dos dois arquivos.
 
 | Teste | Fase 2.1 | Fase 2.1.1 |
 |---|---|---|
-| `piece_initial_entry_test` | FAIL 20 | FAIL 3 |
+| `piece_initial_entry_test` | FAIL 20 | FAIL 24 |
 | `adult_present_test` | FAIL 4 | FAIL 4 |
 | `adult_gameplay_test` | FAIL 1 | FAIL 1 |
 | `adult_position_test` | FAIL 2 | FAIL 1 |
@@ -89,19 +89,21 @@ Godot 4.7.2 headless, `--fixed-fps 60`, um processo, `HOME` limpo. Sem `--quit-a
 | `vitality_test` | PASS | PASS |
 | `postural_fidelity_test` | FAIL 11 | FAIL 6 |
 
-Contagem: **4 PASS, 7 FAIL**. Igual à Fase 2.1 no número de suítes. O conteúdo melhorou na postura, na entrada da peça e na posição.
+Contagem: **4 PASS, 7 FAIL**. Igual à Fase 2.1 no número de suítes. A postura melhorou. A entrada da peça piorou.
 
-`piece_initial_entry_test`: as três que restam são a peça solta (salto ao agarrar, inserção manual, satisfação). `rear`, `chair` e `stand_lean` não nascem mais fora.
+`piece_initial_entry_test`: 24. `rear` 0,086, `chair` 0,082 e `stand_lean` 0,083 ainda nascem fora, mais os manuais que já falhavam. Uma corrida intermediária, com outro ganho no chão, chegou a 3; esse ganho não é o deste código e a postura dele não era a de 6 falhas. Não conta.
 
-`adult_position_test`: só “o rosto aponta para cima, para o tip”. Na Fase 2.1 eram o tip abaixo dos olhos e a base presa no quadril.
+`adult_position_test`: 1 — “a base fica baixa no quadro, presa no quadril”. Saiu “o tip fica abaixo dos olhos”.
 
-`adult_present_test`: 4, outro conjunto — encaixe oral com peça solta, profundidade mostrada, boca no encaixe, arrastar a peça. Não é o conjunto de mira da Fase 2.1.
+`adult_present_test`: 4, o mesmo conjunto da Fase 2.1 — entrega entre os seios, contato de seios, mira ao agarrar a haste presa, mira suavizada.
 
 `adult_gameplay_test`: 1, seio esquerdo classificado como `breast_r`. `rest()` não voltou para `sk`.
 
 `adult_oral_climax_test`: 1, “a boca abre com a profundidade”.
 
 `stability_observation_test`: os mesmos ciclos 7 e 8, 0,145 m e 0,138 m. As outras voltas e o fecho passaram. Não é regressão desta etapa.
+
+`stability_hotfix_test`: pelve livre 0,020 m, peito 0,022 m, cabeça 0,024 m, assentou no quadro 182. `Estabilidade · 0`.
 
 `presentation_position_test`, `vitality_test`, `adult_underdesk_test`: 0.
 
@@ -111,7 +113,8 @@ Contagem: **4 PASS, 7 FAIL**. Igual à Fase 2.1 no número de suítes. O conteú
 - `prone→surface` e `low_front→prone` faltam 6 mm e 7 mm para a faixa.
 - `surface→low_front` para em 0,485 m, 14 cm abaixo da visita direta.
 - Os dois ciclos de olhar. A causa provável continua o passeio livre da pelve, não estas transições. Aumentar extensão já foi medido como pior.
-- Seio esquerdo, boca com a profundidade, e o rosto que não aponta para o tip. Fora desta etapa.
+- `piece_initial_entry_test` voltou a 24. A pose física mudou o encaixe. Não é motivo para devolver `rest()` a `sk`.
+- Seio esquerdo, boca com a profundidade, e a base presa no quadril. Fora desta etapa.
 - Capturas e qualquer número no Galaxy S25.
 
 A Fase 3 não começa com este relatório.

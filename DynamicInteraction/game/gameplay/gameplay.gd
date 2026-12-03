@@ -534,11 +534,11 @@ func tick(dt:float)->void:
     if not kneeling:
         var lying:=Basis(Vector3.RIGHT,-PI*.5)
         # Rx(-90°) deita de bruços. O meio-giro põe o peito para cima.
-        # −8° deixa o tronco de costas perto de −0,14 e a pelve na faixa.
+        # −8° deixa o tronco de costas perto de −0,22 e a pelve na faixa.
         # −12° punha a referência em 0,28 m e o corpo oscilava até ~0,35 m.
         if not prone:
             lying=Basis(Vector3.BACK,PI)*lying
-            lying=Basis(Vector3.RIGHT,deg_to_rad(-12.))*lying
+            lying=Basis(Vector3.RIGHT,deg_to_rad(-8.))*lying
         else:
             lying=Basis(Vector3.RIGHT,deg_to_rad(20.))*lying
         pelvis.basis=lying*pelvis.basis
@@ -683,7 +683,6 @@ func tick_reference(dt:float)->void:
     core.floor_pose=(recovering and (core.bodies.chest.global_position-core.bodies.pelvis.global_position).normalized().y<.78) or low_custom or (mode==ReferenceMode.AUTOMATIC and composer.base>=6) or (core.floor_pose and not transition_from.is_empty())
     core.hold_stance=positions.active() and positions.id in ["rear","stand_lean","chest_close","low_front","chair"]
     core.fold_knees=positions.active() and positions.id in ["chair","low_front"] and composer.base in [1,2]
-    core.floor_extend=positions.active() and positions.id=="surface"
     core.adaptive_stance=not recovering and mode==ReferenceMode.AUTOMATIC and composer.base in [0,2,3] and movement==0
     observation_time-=dt
     if observation_time<=0.:

@@ -133,6 +133,6 @@ Sobre `e2b3f90`: a dobradiça do Godot Physics gira no Z do nó, não no X. O ya
 
 O parágrafo anterior fica como estava. O yaw de 90° e o hotfix de 0,020 m não foram desfeitos.
 
-Sobre `877e0ce`: o banco sai mesmo se a coxa o tocou com a pelve alta. De costas o pitch foi para −8°. No chão, 0,22 do teto segue o eixo livre e o tronco amortece a 0,85. `postural_fidelity_test` foi de 11 para 6. A cadeira vinda do peito ou de bruços senta; a superfície vinda de pé não para mais em 0,35 m. Na BUBUROSTO, peito→cadeira ficou em 0,702 m com coxa no banco e em pé→superfície em 0,153 m. `piece_initial_entry_test` foi de 20 para 3. O olhar livre continua em 2 (0,145 m e 0,138 m). Sem capturas. Sem Galaxy S25. Relatório: [VALIDATION_1_4_10_PHASE_2_1_1.md](VALIDATION_1_4_10_PHASE_2_1_1.md). A Fase 3 não começou.
+Sobre `877e0ce`: o banco sai mesmo se a coxa o tocou com a pelve alta. De costas o pitch foi para −8°. No chão, 0,22 do teto segue o eixo livre e o tronco amortece a 0,85. `postural_fidelity_test` foi de 11 para 6. A cadeira vinda do peito ou de bruços senta; a superfície vinda de pé não para mais em 0,35 m. Na BUBUROSTO, peito→cadeira ficou em 0,702 m com coxa no banco e em pé→superfície em 0,153 m. O olhar livre continua em 2 (0,145 m e 0,138 m). A pelve livre continua em 0,020 m. `piece_initial_entry_test` foi de 20 para 24. Sem capturas. Sem Galaxy S25. Relatório: [VALIDATION_1_4_10_PHASE_2_1_1.md](VALIDATION_1_4_10_PHASE_2_1_1.md). A Fase 3 não começou.
 
 

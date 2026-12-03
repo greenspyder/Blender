@@ -38,7 +38,6 @@ var hold_stance:=false
 ## Cadeira e frontal baixa pedem flexão de joelho no eixo da dobradiça.
 ## O reforço genérico de 0,16 não dobra esse eixo; um ganho alto fora dele estica o joelho.
 var fold_knees:=false
-var floor_extend:=false
 
 func build(output:Skeleton3D,reference_:Skeleton3D,character:Resource,muscles:Muscle,length_:float)->void:
  skin=output
@@ -302,16 +301,11 @@ func drive(dt:float,stance:Dictionary,support_fraction:float=1.,reference_streng
     if not floor_pose and fold_knees and flex_error>0.25:
      var bend:float=clampf((flex_error-0.25)/0.9,0.,1.)
      torque=(torque+hinge_axis*settings.max_torque[g]*authority*0.50*bend).limit_length(settings.max_torque[g]*authority)
-    elif floor_extend and absf(flex_error)>0.20:
-     # Na superfície a perna dobrada segura a pelve perto de 0,35 m. Só com o
-     # tronco já deitado, só neste eixo, no máximo 0,36 do teto. No bruços o
-     # mesmo reforço, com o corpo ainda em pé, travava a descida.
-     var lying:=false
-     if bodies.has("chest") and bodies.has("pelvis"):
-      lying=absf((bodies.chest.global_position-bodies.pelvis.global_position).normalized().dot(Vector3.UP))<0.45
-     if lying:
-      var hold:float=clampf((absf(flex_error)-0.20)/0.8,0.,1.)
-      torque=(torque+hinge_axis*signf(flex_error)*settings.max_torque[g]*authority*0.36*hold).limit_length(settings.max_torque[g]*authority)
+    elif floor_pose and absf(flex_error)>0.20:
+     # No chão a perna dobrada segura a pelve perto de 0,35 m. Só o eixo
+     # livre, no máximo 0,22 do teto. 0,36 derrubava o bruços vindo de pé.
+     var hold:float=clampf((absf(flex_error)-0.20)/0.8,0.,1.)
+     torque=(torque+hinge_axis*signf(flex_error)*settings.max_torque[g]*authority*0.22*hold).limit_length(settings.max_torque[g]*authority)
   if role in ["head","chest","lumbar"]:
    var gap:Vector3=b.global_basis.y.cross(target_basis.y)
    var extra:Vector3=postural_hold.effort(role,gap,b.angular_velocity,settings.max_torque[g]*authority,dt)
