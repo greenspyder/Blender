@@ -74,6 +74,15 @@ Este plano mestre cruza [CHECKPOINT.md](CHECKPOINT.md), [ARCHITECTURE.md](ARCHIT
 - **Testes necessários:** os 11 scripts listados acima + captura visual em `gl_compatibility`.
 - **Condição para avançar:** baseline numérico e visual pós-`29853c4` documentado (qualquer falha remanescente separada entre bug de código vs. asserção antiga em `g.sk`).
 
+### Fase 0 — medição em `9c4a1db` (não substitui o plano acima)
+
+Executada sem alterar código. Relatório: [VALIDATION_1_4_10_PHASE_0.md](VALIDATION_1_4_10_PHASE_0.md).
+
+- 6 PASS, 5 FAIL, 0 BLOCKED. FAIL: `piece_initial_entry_test` 18, `adult_present_test` 8, `adult_position_test` 4, `adult_oral_climax_test` 3, `postural_fidelity_test` 9.
+- A asserção "a câmera fica atrás das nádegas" não falhou. O quadro de `rear` falha. O teste ainda lê `g.sk`.
+- Capturas em `validation_1_4_10_phase_0/captures/reference_clean_userdata/`, `gl_compatibility`, llvmpipe. Sem S25.
+- Fase 1 não iniciada.
+
 ---
 
 ### Fase 1 — Referenciais anatômicos, âncoras e coerência física
