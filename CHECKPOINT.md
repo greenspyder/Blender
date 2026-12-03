@@ -70,3 +70,13 @@ A `v1.4.9.2` chegou a apontar para `361eeab`. Esse ZIP foi trocado pelo de `afb4
 ## Próxima etapa
 
 O usuário no Galaxy S25, com o ZIP da 1.4.10. Sem antecipar o defeito que ele encontrar. O contato residual da calça e da queda da blusa continua medido e não resolvido.
+
+## Branch de trabalho · `rose/piece-initial-entry-1.4.10`
+
+Alteração incremental sobre `rose/final-cloth-contact-integration-1.4.10` (`91d837b`), sem geração de pacote/release e sem execução no Android (Galaxy S25).
+
+- Estado inicial da peça: começa fora do volume alvo (`gap` 0,055 m na `oral` e `push` 0,075–0,090 m nas demais posições de estação), alinhada e apontando na direção da cavidade oral ou genital conforme a pose.
+- Inserção dinâmica: arraste manual do jogador ao longo do eixo de profundidade (`ATTACHED`, `DETACHED` e `PRESENTED`, sem salto ao agarrar peça solta) ou inserção automática pela personagem (autonomia após `AUTO_DELAY` de 0,45 s com a pose assentada, ou ação cíclica ativa no compositor como `flex`/`squat`/`sway`).
+- Trava de satisfação: `_real_contact` exige entrada efetiva dentro do volume alvo (`zone.depth >= ORAL_ENTRY` na oral, `zone.depth >= VAGINAL_ENTRY` e `< VAGINAL_DEPTH_MAX` na vaginal), bloqueando progresso no ar antes da entrada ou durante a transição de pose.
+- Medição headless Windows (Godot 4.7.2 estável, BUBUROSTO): `tests/piece_initial_entry_test.gd` (0 falhas), `tests/adult_present_test.gd` (0 falhas), `tests/adult_underdesk_test.gd` (0 falhas), `tests/adult_oral_climax_test.gd` (0 falhas), `tests/presentation_position_test.gd` (0 falhas), `tests/stability_hotfix_test.gd` (0 falhas) e `tests/stability_observation_test.gd` (0 falhas). `tests/adult_position_test.gd` fechou com 1 falha conhecida pré-existente (`a câmera fica atrás das nádegas`, conforme [TECHNICAL_DEBT.md](TECHNICAL_DEBT.md)). Em `tests/postural_fidelity_test.gd`, `direta surface` marcou `tronco 0.0` (abaixo do limiar `-0.02`) tanto na configuração limpa quanto no estado prévio analisado, enquanto todas as 30 transições (`volta`) passaram.
+- Não validado no Android (Galaxy S25). Nenhuma alteração no solver `cloth/xpbd.gd`, nos colisores de segmento ou na estrutura do Active Body.
