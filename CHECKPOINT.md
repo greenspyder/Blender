@@ -103,4 +103,4 @@ Alteração incremental sobre `rose/final-cloth-contact-integration-1.4.10` (`91
 - **Não reexecutados após as alterações finais:** suíte de testes headless (`piece_initial_entry_test.gd`, `adult_present_test.gd`, `adult_gameplay_test.gd`, `adult_position_test.gd`, `adult_underdesk_test.gd`, `adult_oral_climax_test.gd`, `presentation_position_test.gd`, `stability_hotfix_test.gd`, `stability_observation_test.gd`, `vitality_test.gd`, `postural_fidelity_test.gd`) e verificação visual por capturas no Godot 4.7.2.
 - **Não validado no Android (Samsung Galaxy S25)** e sem pacote ZIP gerado.
 - Árvore mantém `Dih.blend11.blend` (não versionado) e `*.uid` soltos gerados pelo Godot; não incluídos no commit.
-- Plano detalhado de retomada em [NEXT_STEPS.md](NEXT_STEPS.md).
+- Plano detalhado de retomada em [NEXT_STEPS.md](NEXT_STEPS.md), detalhamento de realismo em [next_steps_2.md](next_steps_2.md) e estratégia mestre por fases em [NEXT_STEPS_3.md](NEXT_STEPS_3.md).

@@ -2,7 +2,7 @@
 
 Estado atual na branch `rose/piece-initial-entry-1.4.10` (`29853c4`). Este arquivo consolida a retomada após a migração para `core.skin`, a separação de `BUBUROSTO_ANCHORS` e a reexportação uniforme de `DynamicInteraction/game/assets/dih.glb` a partir de `Dih.blend11.blend`.
 
-Documentos de referência: [CHECKPOINT.md](CHECKPOINT.md) · [ARCHITECTURE.md](ARCHITECTURE.md) · [TECHNICAL_DEBT.md](TECHNICAL_DEBT.md) · [VALIDATION.md](VALIDATION.md) · [ROADMAP.md](ROADMAP.md) · [AGENTS.md](AGENTS.md).
+Documentos de referência: [CHECKPOINT.md](CHECKPOINT.md) · [ARCHITECTURE.md](ARCHITECTURE.md) · [TECHNICAL_DEBT.md](TECHNICAL_DEBT.md) · [VALIDATION.md](VALIDATION.md) · [ROADMAP.md](ROADMAP.md) · [AGENTS.md](AGENTS.md) · [next_steps_2.md](next_steps_2.md) · [NEXT_STEPS_3.md](NEXT_STEPS_3.md).
 
 ## 1. Validação headless imediata no Godot 4.7.2
 

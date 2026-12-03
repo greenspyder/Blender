@@ -1,6 +1,6 @@
 # ROSE · arquitetura em 1.4.9.3
 
-O que o código faz na ponta `b0f218c` (com atualizações da branch `rose/piece-initial-entry-1.4.10` em `29853c4`; próximos passos em [NEXT_STEPS.md](NEXT_STEPS.md)). Não descreve sistemas planejados. Árvore de jogo: `DynamicInteraction/game`. Cena principal: `res://gameplay/main.tscn`. `gameplay.gd` estende `rig/active/lab.gd`.
+O que o código faz na ponta `b0f218c` (com atualizações da branch `rose/piece-initial-entry-1.4.10` em `29853c4`; próximos passos em [NEXT_STEPS.md](NEXT_STEPS.md), [next_steps_2.md](next_steps_2.md) e [NEXT_STEPS_3.md](NEXT_STEPS_3.md)). Não descreve sistemas planejados. Árvore de jogo: `DynamicInteraction/game`. Cena principal: `res://gameplay/main.tscn`. `gameplay.gd` estende `rig/active/lab.gd`.
 
 Dois solvers distintos. O corpo é um ragdoll de corpos rígidos com juntas e um motor PD em `active_body.drive`. O tecido solto é XPBD em `cloth/xpbd.gd`. Não são o mesmo código.
 

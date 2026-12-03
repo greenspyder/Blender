@@ -1,0 +1,232 @@
+# ROSE · NEXT_STEPS_3: Estratégia Mestre de Implementação
+
+**Repositório:** `greenspyder/Blender` · **Branch atual:** `rose/piece-initial-entry-1.4.10` (`d5adc7e`, pós-`29853c4`) · **Motor:** Godot 4.7.2 (`gl_compatibility`) · **Personagem prioritária:** BUBUROSTO (`rig/buburosto.tres`; Rosé `rig121.glb` legada) · **Referência alvo:** Samsung Galaxy S25.
+
+Este plano mestre cruza [CHECKPOINT.md](CHECKPOINT.md), [ARCHITECTURE.md](ARCHITECTURE.md), [TECHNICAL_DEBT.md](TECHNICAL_DEBT.md), [VALIDATION.md](VALIDATION.md), [ROADMAP.md](ROADMAP.md), [NEXT_STEPS.md](NEXT_STEPS.md) e [next_steps_2.md](next_steps_2.md) sem repetir os diagnósticos detalhados já registrados neles.
+
+---
+
+## 1. Regras e Estratégia de Desenvolvimento
+
+1. **Uma responsabilidade por branch:** nunca misturar física/ragdoll, geometria de contato, modos de apresentação e efeitos visuais no mesmo commit/branch.
+2. **Ordem rígida de dependência:** não implementar efeitos visuais (`wetness`, suor, gotículas extras, olho ativo) nem calibrar ritmo de clímax antes de fechar:
+   - a validação do baseline `29853c4` (Fase 0);
+   - a estabilidade estrutural do ragdoll e juntas (Fase 2);
+   - a ancoragem no quadril e a geometria de contato dos 3 modos (Fases 3 e 4).
+3. **Sem refatoração ao redor:** preservar Active Body como única autoridade motora (`active_body.drive`), não alterar `cloth/xpbd.gd`, os colisores de `active_body.make_segment`, `EyeBone_*_A01` (sempre compor sobre `eye_rest`), a fundação facial `d8c1236`, nem o botão Adulto (`set_enabled`). Não chamar `_lift_pelvis`, `_lean_along`, `_lean_chest`, `_open_thighs`.
+4. **Sem repetir diagnósticos nem abordagens descartadas:** não reabrir falhas descartadas de [TECHNICAL_DEBT.md](TECHNICAL_DEBT.md) (correção só de borda ou difusão têxtil, grips de levantamento, afrouxamento de asserções como `adult_position_test` traseira sem decisão de referencial).
+5. **Regra de validação ([VALIDATION.md](VALIDATION.md)):** um processo Godot por vez em `DynamicInteraction/game` (sem `--quit-after 1` em `SceneTree`), comparar sempre baseline vs. candidata no mesmo gesto/relógio, manter `queda_labio_mm -15.8` / `verts_boca 435` no import e **nunca declarar aprovação Android sem execução pelo usuário no Galaxy S25**.
+
+---
+
+## 2. Mapa de Dependências entre Fases
+
+```text
+[Fase 0: Validação da fundação 1.4.10 + branch atual (29853c4)]
+        │
+        ▼
+[Fase 1: Coerência de referenciais anatômicos, âncoras e testes]
+        │
+        ▼
+[Fase 2: Estabilidade física/postural (juntas, Recovery, drive, rear, chair, floor)]
+        │
+        ▼
+[Fase 3: Ancoragem ao quadril do jogador (sem prender na tela)]
+        │
+        ▼
+[Fase 4: Unificação dos 3 modos (oral, vaginal, chest) + "Apresentar" + contato real]
+        │
+        ├──────────────────┬──────────────────┐
+        ▼                  ▼                  ▼
+[Fase 5: Mãos      [Fase 6: Wetness   [Fase 7: Clímax 25-45s +
+ procedurais e      em DihSkin pós-    jiggle estendido +
+ olhar ativo]       penetração]        háptica + suor leve]
+ (paralelo F4+)     (paralelo F4+)     (paralelo F4+; final após F6)
+        │                  │                  │
+        └──────────────────┼──────────────────┘
+                           ▼
+        [Fase 8: Higiene, pacote ZIP e aceite no Galaxy S25]
+```
+
+### Paralelismo seguro vs. bloqueios reais
+- **Estritamente sequenciais:** `Fase 0 → Fase 1 → Fase 2 → Fase 3 → Fase 4 → Fase 8`.
+  - Ajustar peça/contato em `rear`/`chair` (Fases 3–4) antes de estabilizar o ragdoll (Fase 2) mascara bugs de postura.
+  - Unificar `cycle_present()` e contatos `chest`/`vaginal` (Fase 4) antes da ancoragem ao quadril (Fase 3) duplica código de posicionamento.
+- **Paralelizáveis após a Fase 4** (branches separadas a partir da ponta estabilizada da Fase 4):
+  - **Fase 5** (Mãos procedurais + Olhar ativo `EyeBone_*_A01`).
+  - **Fase 6** (`wetness` / `wet_depth` em `DihSkin` + gotículas/fios na retirada).
+  - **Fase 7** (Ritmo de clímax 25–45 s + `_chest_jiggle` estendido + háptica + `roughness`/suor).
+- **Fora do caminho crítico atual (pós-aceite ou escopo separado):** contato residual do vestuário 1.4.10 (`cloth/controller.gd` / `garment_profile.loose_contact`, pico `52,62 mm` na calça e queda da blusa, ver [TECHNICAL_DEBT.md](TECHNICAL_DEBT.md)).
+
+---
+
+---
+
+## 4. Definição das Fases
+
+### Fase 0 — Validação da fundação 1.4.10 e do estado `29853c4`
+- **Objetivo:** estabelecer o baseline real (testes + capturas PC) do que já foi commitado em `rose/piece-initial-entry-1.4.10` (`29853c4`) sobre a base `1.4.10`, sem alterar código.
+- **Arquivos/funções envolvidos:** `DynamicInteraction/game/tests/` (`piece_initial_entry_test.gd`, `adult_present_test.gd`, `adult_gameplay_test.gd`, `adult_position_test.gd`, `adult_underdesk_test.gd`, `adult_oral_climax_test.gd`, `presentation_position_test.gd`, `stability_hotfix_test.gd`, `stability_observation_test.gd`, `vitality_test.gd`, `postural_fidelity_test.gd`, `posture_capture.gd`, `gameplay_visual_check.gd`), `assets/buburosto.glb`, `assets/dih.glb`.
+- **Pré-requisitos:** árvore limpa de edições temporárias; um único processo Godot 4.7.2 por vez.
+- **Implementação esperada:** nenhuma alteração de código; apenas execução sequencial dos testes, verificação do log de import da BUBUROSTO (`queda_labio_mm -15.8`, `verts_boca 435`), geração de capturas das 8 posições + `present("oral")` / `present("chest")` e registro dos números em [CHECKPOINT.md](CHECKPOINT.md).
+- **Riscos de regressão:** confundir falha de referência em teste antigo (`g.sk`) com bug novo de jogo; misturar métricas da Rosé com BUBUROSTO.
+- **Critérios objetivos de aceitação:** tabela completa de pass/fail de todas as 11 suítes e capturas salvas para `oral`, `rear`, `low_front`, `chair`, `prone`, `stand_lean`, `chest_close`, `surface` e visão livre, com regressão de `rig121.glb` conferida.
+- **Testes necessários:** os 11 scripts listados acima + captura visual em `gl_compatibility`.
+- **Condição para avançar:** baseline numérico e visual pós-`29853c4` documentado (qualquer falha remanescente separada entre bug de código vs. asserção antiga em `g.sk`).
+
+---
+
+### Fase 1 — Referenciais anatômicos, âncoras e coerência física
+- **Objetivo:** eliminar leituras residuais no esqueleto numérico `sk` ou coordenadas legadas da Rosé em módulos físicos/visuais da BUBUROSTO e alinhar os testes ao referencial físico (`core.skin`).
+- **Arquivos/funções envolvidos:**
+  - `gameplay/observation.gd` (`rest()` — usa `game.sk` nas linhas `93`, `100-101`).
+  - `gameplay/hip_contact.gd` (`begin()` — usa `Vector3(0.084*sign, 0.925, -0.133)` calibrado na Rosé, linha `18`).
+  - `gameplay/adult_interaction.gd` (`BUBUROSTO_ANCHORS`, `_bone_frame`, `_bone_point`, `anchor`, `_model_basis`).
+  - `tests/adult_position_test.gd`, `tests/presentation_position_test.gd`, `tests/hip_contact_gameplay_test.gd` (revisar leituras de `g.sk` / coordenadas Rosé e decidir explicitamente o referencial da câmera de `rear`).
+- **Pré-requisitos:** Fase 0 concluída (para saber exatamente o que falhou por causa de `g.sk`).
+- **Implementação esperada:** migrar `observation.rest()` para `core.skin`; medir na malha `Corpo`/`Quadril` da BUBUROSTO a zona de `hip_contact.begin()` mantendo compatibilidade com Rosé; validar coordenadas de `BUBUROSTO_ANCHORS` (`vaginal`, `breast_l/r`, `glute_l/r`) contra a malha em repouso/pose; atualizar testes que leem `g.sk` sem afrouxar critérios de câmera/posição.
+- **Riscos de regressão:** quebrar `observation_test.gd` / `stability_observation_test.gd` / `hip_contact_gameplay_test.gd` ou desviar câmeras da Rosé legada (`rig121.glb`).
+- **Critérios objetivos de aceitação:** toque unilateral e bilateral de nádega funcionando na BUBUROSTO (`hip_contact_gameplay_test`), zero deslocamento por `observation.rest()` entre `sk` e `core.skin`, e decisão fechada para a câmera traseira (`rear`).
+- **Testes necessários:** `observation_test.gd`, `stability_observation_test.gd`, `hip_contact_gameplay_test.gd`, `adult_position_test.gd`, `presentation_position_test.gd`.
+- **Condição para avançar:** 0 falhas nessas suítes (ou única pendência conhecida explicitamente documentada) e âncoras da BUBUROSTO confirmadas visualmente.
+
+
+## 3. Pontos Não Confirmados no Estado Atual
+
+Confirmar explicitamente antes de assumir como verdade:
+1. **Baseline pós-`29853c4`:** os 11 testes e as capturas em `gl_compatibility` listados em [NEXT_STEPS.md](NEXT_STEPS.md) **não foram executados** após `29853c4` (não há medição atual das 4 falhas de `piece_initial_entry_test`, 5 de `adult_present_test`, 1 de `adult_gameplay_test` e 1 de `adult_position_test`).
+2. **Desempenho e experiência no Samsung Galaxy S25:** `v1.4.10` (`dc66ecb`) e `rose/piece-initial-entry-1.4.10` **não têm nenhuma medição ou aceite no aparelho**.
+3. **Referencial oficial da câmera traseira (`rear`):** aberto em [TECHNICAL_DEBT.md](TECHNICAL_DEBT.md) se vale `glute -> vaginal` (`sex_positions.want`) ou `+Z` do esqueleto (`adult_position_test.gd:145-147`).
+
+---
+
+### Fase 2 — Estabilidade física e postural (`rear`, `chair`, pisos e motor)
+- **Objetivo:** impedir colapso do ragdoll em `rear` e demais estações, corrigir o referencial do banco em `chair`, evitar falso disparo de `Recovery` e suavizar cortes bruscos de suporte em `active_body.drive()`.
+- **Arquivos/funções envolvidos:**
+  - `rig/buburosto.tres` (`lumbar_limit`, `chest_limit`, `pelvis_limit`), `rig/active/buburosto_muscles.tres` (`joint_axes_degrees`, `max_torque`).
+  - `rig/active/active_body.gd` (`make_joint()`, `update_limits()`, `drive()` linha `263` `support_capacity`, `support_response.gd`).
+  - `gameplay/gameplay.gd` (`observe_recovery()` linhas `333-380`, `adjust_reference()` linhas `505-532`, `place_pose_support()` linha `205`, `_raise_before_chair()` linhas `219-232`, `tick()` / `fit_floor_reference()` linhas `422-491`).
+- **Pré-requisitos:** Fases 0 e 1 concluídas.
+- **Implementação esperada:**
+  1. Auditar frames locais de `Generic6DOFJoint3D` em `make_joint()` vs. `pose_reference.gd`, calibrando `joint_axes_degrees`, limites e torques da BUBUROSTO para suportar `rear` sem bater em batente.
+  2. Blindar `observe_recovery()` contra poses intencionais quando `positions.active()` (sem desligar recuperação em quedas reais fora de estação).
+  3. Suavizar transições de `support_capacity` em `active_body.drive()` (histerese/amortecimento contra perda instantânea de contato plantar).
+  4. Corrigir `place_pose_support("chair")` para usar `core.skin` / `_model_basis()` em vez de `sk.global_basis.z`, e revisar cinemática estável de `rear`, `stand_lean`, `chest_close`, `low_front` e transições de `prone`/`surface` (respeitando que não há geometria de mesa, conforme [TECHNICAL_DEBT.md](TECHNICAL_DEBT.md)).
+- **Riscos de regressão:** instabilidade em queda livre (`fall_cycle_test.gd`), flutuação em `chair`/`prone`/`surface`, estouro de velocidade (`segment_fault_test.gd`) ou quebra da Rosé. **Proibido:** alterar `make_segment` sem defeito medido ou chamar `_lift_pelvis`/`_lean_*`.
+- **Critérios objetivos de aceitação:** `rear` sustenta inclinação estável por ≥10 s sem `core.state == 4` e sem colapso; todas as 6 apresentações passam na entrada direta e em todas as transições (`src -> dst`) em `postural_fidelity_test.gd` sem flutuar; `stability_hotfix_test.gd` com 0 falhas.
+- **Testes necessários:** `postural_fidelity_test.gd`, `stability_hotfix_test.gd`, `fall_cycle_test.gd`, `balance_test.gd`, `active_ragdoll_test.gd`, `support_response_test.gd`, `segment_fault_test.gd`, `postural_integration_test.gd`, `posture_capture.gd`.
+- **Condição para avançar:** 0 falhas em `postural_fidelity_test.gd` e `stability_hotfix_test.gd` + capturas comprovando `rear` e `chair` apoiados.
+
+---
+
+### Fase 3 — Ancoragem anatômica ao quadril do jogador (descolar da lente/HUD)
+- **Objetivo:** transformar a peça em `State.ATTACHED` em parte do corpo do jogador ancorada na altura pélvica abaixo da câmera, seguindo o `yaw` horizontal sem parecer colada na tela.
+- **Arquivos/funções envolvidos:**
+  - `gameplay/adult_interaction.gd` (`REST_OFFSET`, `REST_POSED`, `TILT_POSED`, `_place_attached()`, `pin_station_piece()`, `_station_lens_transform()`, `cam_tip()`, `cam_reach()`, `attach_to()`, `reattach()`).
+  - `gameplay/camera_overlay.gd` (`station_push`, `station_gap`, `station_shift`, `apply()`, `aim_view()`).
+  - `gameplay/sex_positions.gd` (`want()` linhas `140-156`, tabela `POSITIONS`).
+  - `gameplay/gameplay.gd` (`_physics_process` linha `827`).
+- **Pré-requisitos:** Fase 2 concluída (estabilidade postural garante alvos físicos parados durante o alinhamento).
+- **Implementação esperada:**
+  1. Em `State.ATTACHED` livre, posicionar a base da peça abaixo do olho (altura pélvica real adaptada à altura do `player`, pequeno avanço frontal) seguindo o `yaw` horizontal da câmera com acoplamento mínimo de `pitch` — olhando para a frente/rosto a peça sai do topo da tela; olhando para baixo aparece inteira.
+  2. Nas estações, remover a lógica de "peça cravada como elemento de tela" (`station_push` / `pin_station_piece` acoplando na lente): `sex_positions.want()` posiciona o olho do jogador para que o vetor natural quadril → zona alinhe a peça com margem de `aim`, e o avanço manual/autônomo ocorra no eixo real do corpo.
+- **Riscos de regressão:** peça sumir do quadro na `oral` quando o jogador espera vê-la entrando por baixo, quebra de `detach`/`reattach` ou `aim_view`, ou perda de contato em `piece_initial_entry_test.gd`.
+- **Critérios objetivos de aceitação:** em visão livre horizontal, o centro da tela fica desobstruído e olhar para baixo revela a base e haste completas; em estações (`oral`, `rear`, `chair`, etc.), soltar o olhar (`observation.release`) mantém a peça fixa no espaço do quadril da estação sem acompanhar a câmera livre; captura visual confirma aspecto natural não-HUD.
+- **Testes necessários:** `adult_gameplay_test.gd`, `piece_initial_entry_test.gd`, `adult_position_test.gd`, `adult_underdesk_test.gd`, `stability_observation_test.gd`.
+- **Condição para avançar:** comportamento validado em todas as estações sem regressão de câmera/olhar solto.
+
+4. **Torque medido nas juntas em `stand_lean` vs `chest_close`:** causa exata da pouca flexão (torque vs. apoio plantar) ainda não instrumentada.
+5. **Morphs auxiliares em `buburosto_face_morphs.bin`:** não foi confirmado quais blend shapes de sucção/protrusão labial existem além de `Mouth_Open01`, `Mouth_A01`, `Mouth_Smile01` e `Mouth_Pero01`.
+6. **Destino de `Dih.blend11.blend`** (não versionado na raiz) e avisos já abertos (`vitality_test` `!is_inside_tree`, `segment.gd` `"Velocidade excepcional"`).
+
+
+---
+
+### Fase 4 — Unificação dos 3 modos (`oral`, `vaginal`, `chest`), "Apresentar" e contato real
+- **Objetivo:** consolidar toda a interação adulta em exatamente 3 modos canônicos (`oral`, `vaginal`, `chest`), corrigir `cycle_present()`, iniciar toda estação com seu modo ativo/alinhado e corrigir a geometria de contato de `chest` (*titjob*) e `vaginal`.
+- **Arquivos/funções envolvidos:**
+  - `gameplay/adult_interaction.gd` (`cycle_present()`, `present()`, `_present_point()`, `_zone_matches()`, `_favored()`, `_contact_kinds()`, `_zone()`, `_real_contact()`, `_attached_contact()`, `_held_contact()`, `_auto_insertion()`, `_posed()`, `CHEST_MORPHS`).
+  - `gameplay/sex_positions.gd` (`POSITIONS`: `oral`/`low_front` → `oral`, `rear`/`chair`/`prone`/`stand_lean` → `vaginal`, `chest_close`/`surface` → `chest`).
+  - `gameplay/gameplay.gd` (`select_position()` linha `182`).
+- **Pré-requisitos:** Fases 2 e 3 concluídas.
+- **Implementação esperada:**
+  1. `cycle_present()` passa a ciclar os 3 modos (`oral` → `vaginal` → `chest` → `oral`) mantendo coerência com a ancoragem da Fase 3.
+  2. Unificar ramificações divergentes entre `_posed()`, `_auto_insertion()` e `State.PRESENTED`.
+  3. **`chest` (*titjob*):** definir canal longitudinal ao longo do esterno (`chest.y`) centrado entre `anchor("breast_l")` e `anchor("breast_r")`, medir lateralidade entre os dois seios sem exigir penetração perpendicular em `-chest.z`, ativar `CHEST_MORPHS` (`chest_press`/`Breast fix`) para compressão bilateral e habilitar `_zone_matches("chest"/"breast")` e `_real_contact`.
+  4. **`vaginal`:** validar eixo de entrada e sensores (`z = -0.065, -0.135`) nas 4 posições (`rear`, `chair`, `prone`, `stand_lean`) sem colisão espúria com `thigh_l`/`thigh_r` e sem saída da caixa de tolerância.
+  5. Garantir que toda estação já inicie com seu modo ativo, fora do volume alvo e alinhado para inserção manual ou autônoma.
+- **Riscos de regressão:** quebrar `oral` (já funcional), misturar contato de `breast_l/r` com `chest` central no toque direto com mão, ou disparar satisfação antes da entrada real.
+- **Critérios objetivos de aceitação:** `oral`, `vaginal` e `chest` entram e saem por arraste manual e autonomia com `_real_contact` fiel (`false` antes da entrada, `true` no volume); `cycle_present()` percorre os 3 modos sem falha; em `chest_close` e `surface`, os seios comprimem ao redor da haste sem perfurar o tórax.
+- **Testes necessários:** `piece_initial_entry_test.gd`, `adult_present_test.gd`, `adult_position_test.gd`, `presentation_position_test.gd`, `adult_underdesk_test.gd`, `adult_gameplay_test.gd`.
+- **Condição para avançar:** 0 falhas nas suítes de entrada, apresentação e contato nos 3 modos (este é o marco que libera em paralelo as Fases 5, 6 e 7).
+
+---
+
+### Fase 5 — Mãos procedurais e olhar ativo (`EyeBone_L_A01` / `EyeBone_R_A01`) *(paralela pós-Fase 4)*
+- **Objetivo:** aprimorar envolvimento/pose das mãos visuais nos 3 modos e ativar o olhar da BUBUROSTO durante aproximação, apresentação e contato sem quebrar o repouso importado.
+- **Arquivos/funções envolvidos:**
+  - `gameplay/procedural_hands.gd` (`sync()`, `orient()`, `pose()`).
+  - `gameplay/adult_interaction.gd` (`hand_points()`, `_presentation_hands()`, `_reactions()`, `Reseta()`, `blink()`).
+  - `gameplay/buburosto_vitality.gd` (padrão `eye_rest` em `_eyes()`, `resting()`).
+- **Pré-requisitos:** Fase 4 concluída (âncoras, haste e zona de `chest`/`oral`/`vaginal` estabilizadas).
+- **Implementação esperada:**
+  1. Ajustar `hand_points()` / `_presentation_hands()` e curvatura em `procedural_hands.gd` para envolver haste/seios/glúteos conforme geometria real de cada um dos 3 modos (inclusive transição `ATTACHED` ↔ `DETACHED`/`PRESENTED`).
+  2. Compor rotação de `EyeBone_L_A01` / `EyeBone_R_A01` **sobre o repouso importado (`eye_rest`)** (nunca substituir por identidade!) durante interação adulta: acompanhar `tip` na aproximação de `oral`/`chest`, contato visual breve com a câmera em `oral` e por cima do ombro em `rear`, além de elevação sutil perto do clímax (`Eye_WUp`), restaurando exatamente `eye_rest` ao sair ou soltar olhar.
+- **Riscos de regressão:** olho sair da órbita se `eye_rest` não for capturado antes da escrita (violação de regra crítica de `AGENTS.md`), conflito de escrita entre `buburosto_vitality.gd` e `adult_interaction.gd`, mãos atravessando seios/câmera.
+- **Critérios objetivos de aceitação:** `vitality_test.gd` verde; ao entrar e sair de `oral`/`rear`/`chest`, `EyeBone_*_A01` retorna ao `eye_rest` exato; capturas mostram mãos apoiadas sem flutuação grosseira e olhar alinhado à glande/câmera.
+- **Testes necessários:** `vitality_test.gd`, `hand_capture.gd`, `adult_underdesk_test.gd`, `adult_present_test.gd`.
+- **Condição para avançar:** capturas aprovadas e regressão zero em `vitality_test.gd`.
+
+
+---
+
+### Fase 6 — Wetness pós-penetração e efeitos visuais da peça *(paralela pós-Fase 4)*
+- **Objetivo:** tornar a superfície da peça (`dih.glb` / `DihSkin`) visivelmente molhada na porção penetrada após contato `oral`, `vaginal` ou `chest` (com secagem lenta fora de contato e micro-fios na retirada), mantendo orçamento mobile em `gl_compatibility`.
+- **Arquivos/funções envolvidos:**
+  - `gameplay/adult_interaction.gd` (`_build_mesh()`, `step()`, `set_enabled()`, `_saliva_step()`, `_ejaculate()`, `wetness`, `wet_depth`).
+  - `assets/dih.glb` (leitura de `DihSkin`, `dih_albedo`, `dih_roughness` — sem precisar reexportar se `VERTEX.z` já vai de `0` a `-0.146`).
+  - Novo shader leve ou duplicação dinâmica de `StandardMaterial3D` (`clearcoat_enabled`) em `form`.
+- **Pré-requisitos:** Fase 4 concluída (`_real_contact` e `depth` confiáveis nos 3 modos).
+- **Implementação esperada:**
+  1. Rastrear `wetness` (`0.0 → 1.0`) e `wet_depth` (profundidade máxima alcançada em `-Z` local durante `_real_contact` ou pós-ejaculação), com secagem gradual (~25–45 s fora de contato) e reset imediato ao desabilitar `Adulto` (`set_enabled(false)`).
+  2. Aplicar no material de `form` (preservando `dih_albedo` e `dih_roughness`) brilho úmido localizado da ponta até `wet_depth` (via `clearcoat` dinâmico em `StandardMaterial3D` ou shader espacial leve em `VERTEX.z` compatível com `gl_compatibility`).
+  3. Emitir fios/gotículas curtas na retirada lenta de `oral`/`vaginal` quando `wetness > 0.4`.
+- **Riscos de regressão:** queda de frame-rate / compilação de shader no Galaxy S25 (`gl_compatibility`), aspecto plástico/metálico exagerado violando [GUIDELINE.md](GUIDELINE.md), ou perda da textura `dih_albedo` quando `model_scene` for instanciada.
+- **Critérios objetivos de aceitação:** penetração rasa molha só glande; penetraç��o profunda molha haste até `wet_depth`; fora de contato seca gradualmente; `set_enabled(false)` limpa umidade; sem erros de shader em `gl_compatibility` e custo de frame sem degradação relevante (`gameplay_cost_test.gd`).
+- **Testes necessários:** teste unitário/direcionado de `wetness` / `wet_depth` + `gameplay_cost_test.gd` + captura visual em close antes/depois da penetração (em `oral`, `vaginal` e `chest`).
+- **Condição para avançar:** capturas comprovando transição seca → molhada localizada e zero erro no renderer `gl_compatibility`.
+
+---
+
+### Fase 7 — Ritmo realista até o clímax, respostas secundárias e háptica *(pós-Fase 4; ajuste fino após Fase 6)*
+- **Objetivo:** calibrar o ritmo de satisfação para ~25–45 s de estímulo contínuo, estender inércia secundária de peito/quadril e micro-respostas de pele/lábios, e ampliar feedback tátil no Android.
+- **Arquivos/funções envolvidos:**
+  - `gameplay/adult_interaction.gd` (`RATE_BASE`, `RATE_DEPTH`, `DECAY`, `stimulate()`, `_breathing()`, `_chest_jiggle()`, `_compose_scale()`, `_reactions()`, `_shudder()`).
+  - `gameplay/gameplay.gd` (`pulse_haptic()` linhas `1235-1237`), `assets/refine_buburosto.gd` / materiais de pele (`roughness` dinâmica sutil no calor/rubor), `assets/buburosto_face_morphs.bin` (auditoria opcional de morph labial para suc��ão).
+  - `tests/adult_oral_climax_test.gd` e `.github/workflows/rose-adult-positions.yml` (atualizar contagens de ticks apenas após fechar constantes finais).
+- **Pré-requisitos:** Fase 4 concluída (e idealmente após Fase 6 para sincronizar umidade + clímax).
+- **Implementação esperada:**
+  1. Ajustar curva de `stimulate()` para progressão não-linear (~25–45 s até 100%) e `DECAY` moderado (~1,5–2,2 %/s) para pausas e troca em `Apresentar`.
+  2. Estender `_chest_jiggle()` com inércia pós-movimento (0,3–0,6 s após parar, como pede [GUIDELINE.md](GUIDELINE.md)) para `chest` (*titjob*) e impactos em `vaginal` (`rear`, `prone`, `chair`).
+  3. Acoplar redução sutil de `roughness` com `blush` em satisfação alta, verificar morph labial auxiliar (sem reabrir `buburosto_oral.gd` nem `d8c1236`) e disparar `pulse_haptic()` curto (respeitando `haptics_enabled`) no encaixe inicial, batida de fundo em ritmo alto e ejaculação.
+- **Riscos de regressão:** quebrar `adult_oral_climax_test.gd` ou o workflow `.github/workflows/rose-adult-positions.yml` por expectativa de tempo curto; oscilação infinita em `_chest_jiggle`; vibração excessiva no mobile.
+- **Critérios objetivos de aceitação:** tempo medido de 0 a 100% entre 25 e 45 s em estímulo típico; jiggle decai suavemente em 0,3–0,6 s ao parar; `adult_oral_climax_test.gd` e `adult_underdesk_test.gd` verdes com os novos parâmetros.
+- **Testes necessários:** `adult_oral_climax_test.gd`, `adult_underdesk_test.gd`, `adult_gameplay_test.gd`, `gameplay_cost_test.gd`, `active_cost_test.gd`.
+
+---
+
+### Fase 8 — Higiene, empacotamento ZIP e aceite no Samsung Galaxy S25
+- **Objetivo:** preparar release candidata limpa, verificar extração/import/arranque conforme [AGENTS.md](AGENTS.md) e submeter ao teste real do usuário no Samsung Galaxy S25.
+- **Arquivos/funções envolvidos:** `DynamicInteraction/package_integration.py`, `DynamicInteraction/game/project.godot` (atualizar `config/version` e `config/description` apenas ao definir nova versão), `CHECKPOINT.md`, `TECHNICAL_DEBT.md`, raiz (`Dih.blend11.blend`, `.uid` soltos).
+- **Pré-requisitos:** Fases 0 a 7 concluídas e todas as suítes headless + capturas PC aprovadas.
+- **Implementação esperada:**
+  1. Limpar árvore (sem `.godot`, `__pycache__`, `*.uid` soltos, sondas temporárias ou `desktop.ini`), decidir arquivamento de `Dih.blend11.blend`.
+  2. Gerar ZIP a partir de commit limpo via `DynamicInteraction/package_integration.py` (sem `--dirty`, sem tocar nas tags/ZIPs intocáveis `v1.4.9`..`v1.4.10`).
+  3. Validar ZIP extraído com `--import --quit` (conferindo `queda_labio_mm -15.8` e `verts_boca 435`) e subida de `res://gameplay/main.tscn`.
+  4. Registrar commit, tamanho, SHA-256 e URL de release em [CHECKPOINT.md](CHECKPOINT.md) em commit textual separado (para não alterar o hash do ZIP).
+- **Riscos de regressão:** arquivo faltando no `git archive` (ex.: novo shader/recurso fora de `DynamicInteraction/game`), caminho case-sensitive no Android, queda de FPS no S25 por `clearcoat`/partículas/roupa.
+- **Critérios objetivos de aceitação:** pacote validado em extração limpa + **aprovação explícita do usuário no Samsung Galaxy S25** cobrindo postura (`rear`, `chair`, pisos), ancoragem no quadril, os 3 modos (`oral`, `vaginal`, `chest`), `wetness`, ritmo de clímax e estabilidade geral.
+- **Testes necessários:** verificação completa de pacote (`package_integration.py` + `--import --quit` + arranque) e bateria completa de regressão antes do corte da tag.
+- **Condição para avançar:** aceite registrado no Galaxy S25; defeitos encontrados nessa sessão abrem novo ciclo com baseline medido antes de editar.
+
+- **Condição para avançar:** suítes e workflow de posições verdes e ritmo validado em sessão interativa no PC.

@@ -2,7 +2,7 @@
 
 Complemento técnico de [NEXT_STEPS.md](NEXT_STEPS.md) na branch `rose/piece-initial-entry-1.4.10` (base pós-`a8f6bd0`). Reúne o aprofundamento dos defeitos diagnosticados nos scripts e os novos requisitos de realismo (incluindo brilho/umidade da peça após penetração, contato físico, olhar/microexpressões, háptica e materiais compatíveis com GL Compatibility no Galaxy S25).
 
-Documentos de referência: [NEXT_STEPS.md](NEXT_STEPS.md) · [GUIDELINE.md](GUIDELINE.md) · [ARCHITECTURE.md](ARCHITECTURE.md) · [TECHNICAL_DEBT.md](TECHNICAL_DEBT.md) · [VALIDATION.md](VALIDATION.md).
+Documentos de referência: [NEXT_STEPS.md](NEXT_STEPS.md) · [NEXT_STEPS_3.md](NEXT_STEPS_3.md) · [GUIDELINE.md](GUIDELINE.md) · [ARCHITECTURE.md](ARCHITECTURE.md) · [TECHNICAL_DEBT.md](TECHNICAL_DEBT.md) · [VALIDATION.md](VALIDATION.md).
 
 ---
 
