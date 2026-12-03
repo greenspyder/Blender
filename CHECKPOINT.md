@@ -2,7 +2,7 @@
 
 Publicado não é aprovado. A 1.4.10 está na release e ainda não foi aceita no Galaxy S25.
 
-Estado aqui. Direção de produto em [GUIDELINE.md](GUIDELINE.md). Sistemas em [ARCHITECTURE.md](ARCHITECTURE.md). Como medir em [VALIDATION.md](VALIDATION.md). O que não repetir em [TECHNICAL_DEBT.md](TECHNICAL_DEBT.md). Entrada do agente em [AGENTS.md](AGENTS.md).
+Estado aqui. Direção de produto em [GUIDELINE.md](GUIDELINE.md). Sistemas em [ARCHITECTURE.md](ARCHITECTURE.md). Como medir em [VALIDATION.md](VALIDATION.md). O que não repetir em [TECHNICAL_DEBT.md](TECHNICAL_DEBT.md). Próximos passos da branch em [NEXT_STEPS.md](NEXT_STEPS.md). Entrada do agente em [AGENTS.md](AGENTS.md).
 
 ## Publicado agora
 
@@ -103,3 +103,4 @@ Alteração incremental sobre `rose/final-cloth-contact-integration-1.4.10` (`91
 - **Não reexecutados após as alterações finais:** suíte de testes headless (`piece_initial_entry_test.gd`, `adult_present_test.gd`, `adult_gameplay_test.gd`, `adult_position_test.gd`, `adult_underdesk_test.gd`, `adult_oral_climax_test.gd`, `presentation_position_test.gd`, `stability_hotfix_test.gd`, `stability_observation_test.gd`, `vitality_test.gd`, `postural_fidelity_test.gd`) e verificação visual por capturas no Godot 4.7.2.
 - **Não validado no Android (Samsung Galaxy S25)** e sem pacote ZIP gerado.
 - Árvore mantém `Dih.blend11.blend` (não versionado) e `*.uid` soltos gerados pelo Godot; não incluídos no commit.
+- Plano detalhado de retomada em [NEXT_STEPS.md](NEXT_STEPS.md).

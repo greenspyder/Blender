@@ -27,4 +27,4 @@ Teste verde não é experiência aprovada.
 
 ## Pacote
 
-O método de distribuição está em [AGENTS.md](AGENTS.md). Conferir extração, importação e arranque faz parte da validação do ZIP, e também não substitui o aparelho.
+O método de distribuição está em [AGENTS.md](AGENTS.md). Conferir extração, importação e arranque faz parte da validação do ZIP, e também não substitui o aparelho. Para a sequência pendente de validação da branch `rose/piece-initial-entry-1.4.10`, ver [NEXT_STEPS.md](NEXT_STEPS.md).

@@ -95,7 +95,7 @@ Problemas conhecidos na ponta `dc66ecb`. Hipótese não é causa comprovada. Nú
 - Estado atual após implementação:
   - Aplicado: `_phys_sk()` (`core.skin`), `_model_basis()`, `BUBUROSTO_ANCHORS` separados de `ANCHORS` legado, `_zone()` por eixo anatômico real, reexportação uniforme de `assets/dih.glb` com `Subdivision` nível 2 e texturas assadas, ajuste de `present("oral")`, `_place_attached` e câmeras de estação.
   - Pendente de validação: os testes automáticos (`piece_initial_entry_test.gd`, `adult_present_test.gd`, `adult_gameplay_test.gd`, `adult_position_test.gd`, `presentation_position_test.gd`, etc.) **ainda não foram executados após estas alterações**, nem houve captura visual ou teste no Galaxy S25. Além disso, `adult_position_test.gd` e `presentation_position_test.gd` ainda consultam `g.sk` em suas asserções.
-- Critério. Reexecutar os testes headless no Godot 4.7.2 (verificando se `piece_initial_entry_test`, `adult_present_test` e `adult_gameplay_test` zeram as falhas e se `adult_position_test` acompanha a mudança para `core.skin`) e validar no Galaxy S25 antes de gerar pacote.
+- Critério. Reexecutar os testes headless no Godot 4.7.2 (verificando se `piece_initial_entry_test`, `adult_present_test` e `adult_gameplay_test` zeram as falhas e se `adult_position_test` acompanha a mudança para `core.skin`) e validar no Galaxy S25 antes de gerar pacote. Roteiro detalhado em [NEXT_STEPS.md](NEXT_STEPS.md).
 
 ## Postura e câmera ainda abertas
 

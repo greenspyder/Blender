@@ -1,6 +1,6 @@
 # ROSE · direção
 
-A numeração não significa etapa encerrada. Versão intermediária só avança com validação do usuário, em primeiro lugar no Android.
+A numeração não significa etapa encerrada. Versão intermediária só avança com validação do usuário, em primeiro lugar no Android. Para a retomada específica da branch `rose/piece-initial-entry-1.4.10`, ver [NEXT_STEPS.md](NEXT_STEPS.md).
 
 ## 1.3 · Physical Intelligence
 
