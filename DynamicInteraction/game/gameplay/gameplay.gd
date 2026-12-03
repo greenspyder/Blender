@@ -165,6 +165,7 @@ func select_position(next:String)->void:
     cancel_gestures()
     observation.bind(self)
     if adult!=null and adult.state!=adult.State.ATTACHED:adult.reattach()
+    if adult!=null:adult.clear_pose_residual()
     positions.select(next)
     if next=="free":
         positions.leave()
