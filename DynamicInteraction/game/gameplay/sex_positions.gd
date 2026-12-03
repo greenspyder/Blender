@@ -14,16 +14,16 @@ const POSITIONS:={
 	# Quadro sob a mesa: sentado, olhando para baixo na cara dela. O `height`
 	# eleva a lente acima da boca e o `shift` desce o quadro. O `gap` deixa o tip
 	# na entrada dos lábios e o avanço da peça o introduz a partir daí.
-	"oral":{"name":"Oral / Frontal","primary":"oral","base":6,"zoom":.62,"reach":.58,"height":.14,"floor":.05,"push":.018,"lens":.235,"shift":.085,"gap":.055,"hip":true},
-	"rear":{"name":"Traseira / Nádegas","primary":"vaginal","base":3,"zoom":1.50,"reach":.60,"height":.16,"floor":.10,"push":.090},
+	"oral":{"name":"Oral / Frontal","primary":"oral","base":6,"zoom":.62,"reach":.58,"height":.10,"floor":.05,"push":.018,"lens":.235,"shift":.085,"gap":.055,"hip":true},
+	"rear":{"name":"Traseira / Nádegas","primary":"vaginal","base":3,"zoom":1.50,"reach":.60,"height":.10,"floor":.10,"push":.090},
 	# Apresentação corporal. A base é a do compositor e precisa ser a que o
 	# corpo consegue sustentar. Cadeira usa o assento. De bruços e deitada
 	# usam o chão. Inclinação e agachada ficam nos pés. `pose` só pede morph
 	# e mãos; não levanta o corpo no ar.
-	"chair":{"name":"Cadeira inclinada","primary":"vaginal","base":1,"zoom":1.05,"reach":.52,"height":.22,"floor":.08,"push":.085,"face":"back","pose":"chair"},
-	"low_front":{"name":"Frontal baixa","primary":"oral","base":2,"zoom":.92,"reach":.44,"height":.05,"floor":.06,"push":.085,"shift":.02,"face":"front","pose":"low"},
-	"prone":{"name":"De bruços elevada","primary":"vaginal","base":8,"zoom":1.15,"reach":.42,"height":.02,"floor":.04,"push":.085,"face":"back","pose":"prone"},
-	"stand_lean":{"name":"Em pé inclinada","primary":"vaginal","base":0,"zoom":1.15,"reach":.56,"height":.10,"floor":.10,"push":.085,"face":"back","pose":"stand"},
+	"chair":{"name":"Cadeira inclinada","primary":"vaginal","base":1,"zoom":1.05,"reach":.52,"height":.10,"floor":.08,"push":.085,"face":"back","pose":"chair"},
+	"low_front":{"name":"Frontal baixa","primary":"oral","base":2,"zoom":.92,"reach":.44,"height":.02,"floor":.06,"push":.085,"shift":.02,"face":"front","pose":"low"},
+	"prone":{"name":"De bruços elevada","primary":"vaginal","base":8,"zoom":1.15,"reach":.42,"height":-.06,"floor":.04,"push":.085,"face":"back","pose":"prone"},
+	"stand_lean":{"name":"Em pé inclinada","primary":"vaginal","base":0,"zoom":1.15,"reach":.56,"height":.04,"floor":.10,"push":.085,"face":"back","pose":"stand"},
 	"chest_close":{"name":"Frontal aproximada","primary":"chest","base":3,"zoom":.72,"reach":.34,"height":-.14,"floor":.06,"push":.075,"shift":.02,"face":"front","pose":"chest"},
 	"surface":{"name":"Sobre superfície","primary":"chest","base":7,"zoom":.95,"reach":.46,"height":.20,"floor":.08,"push":.075,"face":"front","pose":"surface"},
 }
@@ -96,31 +96,39 @@ func want()->void:
 	var back:Vector3
 	var pose:=str(spec.get("pose",""))
 	if pose!="":
+		var model_basis:Basis=adult._model_basis() if adult.has_method("_model_basis") else game.sk.global_basis
 		if str(spec.get("face","back"))=="front":
-			var horizontal:Vector3=game.sk.global_basis.z
+			var horizontal:Vector3=model_basis.z
 			horizontal.y=0.
 			if horizontal.length_squared()<.0001:horizontal=Vector3.BACK
 			back=horizontal.normalized()
 		elif pose=="prone":
 			# De bruços o eixo da pelve aponta para o chão. Atrás fica na horizontal do modelo.
-			var rear:Vector3=-game.sk.global_basis.z
+			var rear:Vector3=-model_basis.z
 			rear.y=0.
 			if rear.length_squared()<.0001:rear=Vector3.FORWARD
 			back=rear.normalized()
 		else:
-			# Lado das nádegas. O eixo da pelve em pé aponta para a barriga.
+			# Lado das nádegas. O vetor vaginal->nádegas fica no referencial físico.
 			var posterior:Vector3=(adult.anchor("glute_l")+adult.anchor("glute_r"))*.5-adult.anchor("vaginal")
 			posterior.y=0.
-			if posterior.length_squared()<.0001:posterior=adult._bone_frame("pelvis").basis.z
+			if posterior.length_squared()<.0001:posterior=-model_basis.z
 			back=posterior.normalized()
 	elif kind=="oral":
 		# Em frente ao rosto, um pouco acima. A horizontal do modelo evita que o
 		# olhar caia no alto da cabeça quando ela está com o queixo baixo.
-		var horizontal:Vector3=game.sk.global_basis.z
+		var model_basis:Basis=adult._model_basis() if adult.has_method("_model_basis") else game.sk.global_basis
+		var horizontal:Vector3=model_basis.z
 		horizontal.y=0.
 		if horizontal.length_squared()<.0001:horizontal=Vector3.BACK
 		back=(horizontal.normalized()+up*.12).normalized()
-	else:back=frame.basis.z.normalized()
+	else:
+		var posterior:Vector3=(adult.anchor("glute_l")+adult.anchor("glute_r"))*.5-adult.anchor("vaginal")
+		posterior.y=0.
+		if posterior.length_squared()>.0001:back=posterior.normalized()
+		else:
+			var model_basis:Basis=adult._model_basis() if adult.has_method("_model_basis") else game.sk.global_basis
+			back=-model_basis.z.normalized()
 	var look_target:Vector3=point
 	var hint:Vector3=look_target+back*float(spec.reach)+up*float(spec.height)
 	var to_point:=look_target-hint

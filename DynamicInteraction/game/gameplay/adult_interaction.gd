@@ -29,18 +29,18 @@ enum State { ATTACHED, DETACHED, PRESENTED }
 const DefaultPieceScene=preload("res://assets/dih.glb")
 @export var model_scene:PackedScene=DefaultPieceScene
 
-const REST_OFFSET:=Vector3(0.,-.075,-.52)
+const REST_OFFSET:=Vector3(0.,-.048,-.52)
 const REST_TILT:=18.
 # Com posição oral ativa a peça sai do quadril: base abaixo da lente e eixo para
 # cima, então o quadro mostra a haste entrando por baixo e só ao olhar para
 # baixo o conjunto inteiro aparece. Fora dela vale o repouso da visão livre.
-const REST_POSED:=Vector3(0.,-.20,-.16)
+const REST_POSED:=Vector3(0.,-.15,-.16)
 const TILT_POSED:=47.
 # Comprimento do marcador e altura fixa do tip na estação oral. O tip fica
 # sempre à mesma altura no quadro, então a ereção não passeia o glans pelo
 # rosto; só o ângulo se ajusta ao comprimento.
-const TIP_LENGTH:=.255
-const TIP_RISE:=.15
+const TIP_LENGTH:=.146
+const TIP_RISE:=.10
 const DROPPED_HEIGHT:=.78
 const AIM_LIMIT:=Vector2(30.,30.)
 const HIDE_UP:=.52
@@ -87,7 +87,7 @@ const AUTO_INSERT_RATE:=.22
 const AUTO_STROKE_AMP:=.016
 const AUTO_STROKE_RATE:=3.2
 const MANUAL_INSERT_GAIN:=.0011
-const INSERT_PAST:=.065
+const INSERT_PAST:=.068
 const ORAL_GAPE_MIN:=.62
 const ORAL_GAPE_SOFT:=.34
 const CLIMAX_TIME:=2.4
@@ -116,6 +116,14 @@ const ANCHORS:={
 	"breast_r":Vector3(.095,-.005,-.115),
 	"glute_l":Vector3(-.092,.020,.090),
 	"glute_r":Vector3(.092,.020,.090),
+}
+const BUBUROSTO_ANCHORS:={
+	"oral":Vector3(0.,-.045,-.085),
+	"vaginal":Vector3(0.,.315,-.010),
+	"breast_l":Vector3(-.060,-.006,.130),
+	"breast_r":Vector3(.060,-.006,.130),
+	"glute_l":Vector3(-.112,.145,.173),
+	"glute_r":Vector3(.112,.145,.173),
 }
 const CHEST_MORPHS:=["chest_press","Breast fix","BreastsSize"]
 const HIP_MORPHS:=["hip_press","Butt fix","GlutesSize"]
@@ -204,9 +212,9 @@ var oral_gape:=0.
 # centro da abertura real dos lábios em repouso/aberto fica abaixo disso.
 const MOUTH_DROP:=.008
 const ORAL_EYE_CLEARANCE:=.038
-const ORAL_UP_LIMIT:=.026
-const ORAL_DOWN_LIMIT:=.028
-const ORAL_SIDE_LIMIT:=.034
+const ORAL_UP_LIMIT:=.034
+const ORAL_DOWN_LIMIT:=.034
+const ORAL_SIDE_LIMIT:=.038
 # Autonomia e canais de feedback da posição oral.
 var auto_near:=0.
 var auto_idle:=0.
@@ -275,9 +283,10 @@ func configure(owner,camera_:Camera3D,body,skin:Skeleton3D,character,settings)->
 					morph_cache[key].append({"mesh":mesh,"index":id})
 	_bind_face()
 	_bind_mouth()
+	var phys_sk:Skeleton3D=_phys_sk()
 	for role in ["chest","pelvis"]:
 		var id:int=int(core.ids.get(role,-1))
-		if id>=0:rest_scale[role]=sk.get_bone_pose_scale(id)
+		if id>=0 and phys_sk!=null:rest_scale[role]=phys_sk.get_bone_pose_scale(id)
 	_build_cum()
 	_build_saliva()
 
@@ -336,7 +345,8 @@ func _bind_face()->void:
 func _bind_mouth()->void:
 	var head:int=int(core.ids.get("head",-1))
 	if head<0:return
-	var frame:Transform3D=sk.global_transform*sk.get_bone_global_rest(head)
+	var phys_sk:Skeleton3D=_phys_sk()
+	var frame:Transform3D=phys_sk.global_transform*phys_sk.get_bone_global_rest(head)
 	var inverse:=frame.affine_inverse()
 	for logical in FACE_GROUPS.mouth:
 		var values:Array=morph_cache.get(logical,[])
@@ -480,10 +490,10 @@ func _make_spray()->GPUParticles3D:
 ## Manchas de ejaculação: gotas presas ao rosto e ao peito. O ponto sai do
 ## quadro do osso a cada tick, então o efeito acompanha a cabeça e o tórax.
 func _build_cum()->void:
-	if cum_root!=null or sk==null:return
+	if cum_root!=null or _phys_sk()==null:return
 	cum_root=Node3D.new()
 	cum_root.name="Cum"
-	sk.add_child(cum_root)
+	_phys_sk().add_child(cum_root)
 	for i in 26:
 		var on_face:=i<16
 		var node:=MeshInstance3D.new()
@@ -542,7 +552,7 @@ func _cum_step(dt:float)->void:
 			continue
 		var id:int=int(core.ids.get(drop.role,-1))
 		if id<0:continue
-		var frame:=sk.global_transform*sk.get_bone_global_pose(id)
+		var frame:=_bone_frame(drop.role)
 		var fade:=clampf(drop.life/.9,0.,1.)
 		var grow:=clampf((CUM_LIFE-float(drop.life))/.14,0.,1.)
 		var squash:=Basis.from_euler(Vector3(randf_range(-.4,.4),randf_range(-.4,.4),0.))
@@ -559,7 +569,7 @@ func _build_sensor()->void:
 	sensor.collision_mask=muscles.segment_layer if muscles!=null else 8
 	sensor.monitoring=true
 	sensor.monitorable=false
-	for z in [-.10,-.20]:
+	for z in [-.065,-.135]:
 		var shape:=CollisionShape3D.new()
 		var sphere:=SphereShape3D.new()
 		sphere.radius=.042
@@ -756,8 +766,7 @@ func _place_attached()->void:
 	# base fica abaixo da lente. Inclinar a lente não arrasta a peça.
 	if _station() and _posed() and game.framing.station_push>0.:
 		# O tip entra alinhado ao plano dos lábios: mistura a normal do rosto com
-		# a câmera de frente e desce um pouco para a glande entrar dentro da boca,
-		# nunca subir para o nariz ou para os olhos.
+		# a câmera de frente e aponta direto para o vão bucal visível.
 		var mouth:Vector3=anchor("oral")
 		var head_frame:Transform3D=_bone_frame("head")
 		var lens:Vector3=_lens_transform().origin
@@ -765,9 +774,8 @@ func _place_attached()->void:
 		var normal:Vector3=head_frame.basis.z.normalized()
 		var facing:Vector3=(normal*.72+out*.28).normalized()
 		if facing.length_squared()<.000001:facing=out
-		facing=(facing-Vector3.UP*.14).normalized()
 		var direction:Vector3=-facing
-		var tip_at:Vector3=mouth+facing*game.framing.station_gap-head_frame.basis.y.normalized()*.003*core.leg
+		var tip_at:Vector3=mouth+facing*game.framing.station_gap
 		var base:=Basis.looking_at(direction,Vector3.UP)
 		var steer:=Basis.from_euler(Vector3(deg_to_rad(aim.y*.25),deg_to_rad(aim.x),0.))
 		var basis:=base*steer
@@ -782,6 +790,18 @@ func _place_attached()->void:
 		var toward:=target-base_rest
 		if toward.length_squared()>.000001 and not target.is_equal_approx(Vector3.ZERO):
 			var approach:=toward.normalized()
+			if zone_mode=="oral":
+				var head_frame:Transform3D=_bone_frame("head")
+				var out:Vector3=(lens.origin-target).normalized()
+				var facing:Vector3=(head_frame.basis.z.normalized()*.72+out*.28).normalized()
+				if facing.length_squared()>.000001:approach=-facing
+			elif zone_mode=="vaginal" and _is_buburosto():
+				# Em trás/cadeira/de bruços, entra ao longo do eixo pélvico/traseiro sem bater nas nádegas.
+				var pelvis_frame:Transform3D=_bone_frame("pelvis")
+				var inward:Vector3=-pelvis_frame.basis.y.normalized()
+				var horiz_toward:=Vector3(toward.x,0.,toward.z)
+				if horiz_toward.length_squared()>.0001:
+					approach=(inward*.45+horiz_toward.normalized()*.55).normalized()
 			var standoff:=_pose_standoff()
 			var advance:=_pose_advance()
 			var tip_at:=target-approach*(standoff-advance)
@@ -942,6 +962,15 @@ func present(kind:="oral")->void:
 	present_anchor=anchor("oral")
 	if present_kind=="chest":present_anchor=(anchor("breast_l")+anchor("breast_r"))*.5
 	state=State.PRESENTED
+	if present_kind=="oral" and game!=null and not (game.positions!=null and game.positions.active()):
+		var eye_pos:Vector3=present_anchor+_bone_frame("head").basis.z.normalized()*.52*core.leg+Vector3.UP*.05*core.leg
+		var dir:Vector3=(present_anchor-eye_pos).normalized()
+		game.framing.eye=eye_pos
+		game.framing.yaw=rad_to_deg(atan2(-dir.x,-dir.z))
+		game.framing.pitch=clampf(-rad_to_deg(asin(clampf(dir.y,-1.,1.))),-65.,65.)
+		game.framing.target=eye_pos+dir*game.framing.distance
+		if game.player!=null:game.player.position=eye_pos
+		game.update_camera()
 	pivot.global_position=_present_point(present_kind)
 	var toward:Vector3=present_anchor-pivot.global_position
 	if toward.length_squared()>.0001:pivot.global_basis=Basis.looking_at(toward.normalized(),Vector3.UP).orthonormalized()
@@ -988,19 +1017,47 @@ func toggle_attach()->void:
 	if state==State.ATTACHED:detach()
 	else:reattach()
 
+## Esqueleto físico visível (`core.skin`) quando disponível; cai para `sk` em stubs.
+func _phys_sk()->Skeleton3D:
+	if core!=null and core.get("skin")!=null:return core.skin
+	return sk
+
+func _is_buburosto()->bool:
+	return profile!=null and str(profile.character_id)=="buburosto"
+
+func _anchor_local(kind:String)->Vector3:
+	if _is_buburosto() and BUBUROSTO_ANCHORS.has(kind):return BUBUROSTO_ANCHORS[kind]
+	return ANCHORS.get(kind,(ANCHORS.breast_l+ANCHORS.breast_r)*.5)
+
+func _model_basis()->Basis:
+	var phys_sk:Skeleton3D=_phys_sk()
+	if phys_sk==null:return Basis.IDENTITY
+	if _is_buburosto():
+		var pf:=_bone_frame("pelvis")
+		var forward:=-pf.basis.z
+		forward.y=0.
+		if forward.length_squared()>.0001:
+			var f:=forward.normalized()
+			var r:=f.cross(Vector3.UP).normalized()
+			return Basis(-r,Vector3.UP,f)
+	return phys_sk.global_basis
+
 func _bone_frame(role:String)->Transform3D:
 	var id:int=int(core.ids.get(role,-1))
-	if id<0:return core.bodies[role].global_transform
-	return sk.global_transform*sk.get_bone_global_pose(id)
+	var phys_sk:Skeleton3D=_phys_sk()
+	if id<0 or phys_sk==null:return core.bodies[role].global_transform
+	return phys_sk.global_transform*phys_sk.get_bone_global_pose(id)
 
 func _present_point(kind:String)->Vector3:
 	if kind=="chest":
 		var contact:Vector3=(anchor("breast_l")+anchor("breast_r"))*.5
-		var forward:Vector3=-_bone_frame("chest").basis.z.normalized()
+		var forward:Vector3=_bone_frame("chest").basis.z.normalized() if _is_buburosto() else -_bone_frame("chest").basis.z.normalized()
 		return contact+Vector3.UP*.17*core.leg+forward*.10*core.leg
 	var mouth:=anchor("oral")
-	var away:Vector3=(camera.global_position-mouth).normalized()
-	return mouth+away*.30*core.leg+Vector3.UP*.05*core.leg
+	var face_fwd:Vector3=_bone_frame("head").basis.z.normalized()
+	var away:Vector3=face_fwd
+	if away.length_squared()<.0001 and camera!=null:away=(camera.global_position-mouth).normalized()
+	return mouth+away*.28*core.leg+Vector3.UP*.03*core.leg
 
 func _follow_present(dt:float)->void:
 	if present_kind=="":return
@@ -1008,12 +1065,13 @@ func _follow_present(dt:float)->void:
 
 func _bone_point(role:String,local:Vector3)->Vector3:
 	var id:int=int(core.ids.get(role,-1))
-	if id<0:return core.bodies[role].global_position
-	return sk.global_transform*sk.get_bone_global_pose(id)*local
+	var phys_sk:Skeleton3D=_phys_sk()
+	if id<0 or phys_sk==null:return core.bodies[role].global_position
+	return phys_sk.global_transform*phys_sk.get_bone_global_pose(id)*local
 
 func anchor(kind:String)->Vector3:
 	var role:="head" if kind=="oral" else ("chest" if kind.begins_with("breast") else "pelvis")
-	var local:Vector3=_mouth_local() if kind=="oral" else (ANCHORS[kind] if ANCHORS.has(kind) else (ANCHORS.breast_l+ANCHORS.breast_r)*.5)
+	var local:Vector3=_mouth_local() if kind=="oral" else _anchor_local(kind)
 	if kind!="oral":local*=core.leg
 	return _bone_point(role,local)
 
@@ -1110,7 +1168,7 @@ func drag_penis(id:int,pixel:Vector2)->void:
 		if _station() and zone_mode!="":
 			var depth_axis:=_depth_axis()
 			var forward_px:=delta.dot(depth_axis)
-			var view_h:float=maxf(camera.get_viewport().get_visible_rect().size.y*.25,100.) if camera!=null else 140.
+			var view_h:float=maxf(camera.get_viewport().get_visible_rect().size.y*.22,90.) if camera!=null else 120.
 			var gain:float=_max_insert()/view_h
 			if manual_insert==0. and not manual_override:
 				manual_insert_target=clampf(oral_feed if _posed() else auto_insert,0.,_max_insert())
@@ -1252,15 +1310,26 @@ func _zone(kind:String)->Dictionary:
 	var role:="head" if kind=="oral" else ("chest" if kind=="breast" else "pelvis")
 	var id:int=int(core.ids.get(role,-1))
 	if id<0:return {}
-	var local:Vector3=oral_local if kind=="oral" else ANCHORS.get(kind,(ANCHORS.breast_l+ANCHORS.breast_r)*.5)
+	var local:Vector3=oral_local if kind=="oral" else _anchor_local(kind)
 	var frame:=_bone_frame(role)
-	var forward:=-frame.basis.z.normalized()
+	# Eixo para dentro da cavidade/região, no mundo:
+	# - oral: face aponta +Z em head, então para dentro é -head.z
+	# - vaginal na BUBUROSTO: pelvis +Y aponta para baixo/fora, então para dentro é -pelvis.y
+	# - seios na BUBUROSTO: frente do peito é +chest.z, então para dentro é -chest.z
+	# - Rosé legada: frente é -Z do osso (salvo head, cuja face também é +Z)
+	var inward:Vector3
+	if kind=="oral":
+		inward=-frame.basis.z.normalized()
+	elif _is_buburosto():
+		inward=-frame.basis.y.normalized() if kind=="vaginal" else -frame.basis.z.normalized()
+	else:
+		inward=frame.basis.z.normalized()
 	var point:Vector3=frame*(local*core.leg)
 	var offset:=tip.global_position-point
-	var lateral:=(offset-forward*offset.dot(forward)).length()
+	var lateral:=(offset-inward*offset.dot(inward)).length()
 	var up_offset:float=offset.dot(frame.basis.y.normalized())
 	var side_offset:float=offset.dot(frame.basis.x.normalized())
-	return {"kind":kind,"role":role,"local":local,"point":point,"forward":forward,"depth":offset.dot(forward),"lateral":lateral,"up":up_offset,"side":side_offset}
+	return {"kind":kind,"role":role,"local":local,"point":point,"forward":inward,"depth":offset.dot(inward),"lateral":lateral,"up":up_offset,"side":side_offset}
 
 func stimulate(kind:String,depth_m:float,dt:float)->void:
 	if ejaculation>0.:return
@@ -1424,7 +1493,7 @@ func _auto_insertion(dt:float)->void:
 	var pose_ready:bool=game==null or game.get("transition_from")==null or game.transition_from.is_empty()
 	var want_auto:=0.
 	if zone_mode in ["oral","vaginal"] and pose_ready and not manual_override and not grip_active and not touching() and ejaculation<=0. and (acting or auto_idle>=AUTO_DELAY):
-		var target_past:=.042 if zone_mode=="oral" else .055
+		var target_past:=.052 if zone_mode=="oral" else .055
 		want_auto=_pose_standoff()+target_past
 	auto_insert=move_toward(auto_insert,want_auto,dt*(AUTO_INSERT_RATE if want_auto>auto_insert else ORAL_FEED_BACK))
 	auto_stroke_phase+=dt*AUTO_STROKE_RATE
@@ -1534,7 +1603,7 @@ func _lean(kind:String,zone:Dictionary,dt:float)->void:
 	var id:int=int(core.ids.get("head",-1))
 	if id<0:return
 	var local:Vector3=Vector3(0.,.16,0.)*float(core.leg)
-	var crown:Vector3=sk.global_transform*sk.get_bone_global_pose(id)*local
+	var crown:Vector3=_bone_point("head",local)
 	var toward:Vector3=(tip.global_position-crown).normalized()
 	if toward.length_squared()<.0001:return
 	var follow:=oral_follow if kind=="oral" else 0.
@@ -1560,7 +1629,7 @@ func _oral_track(zone:Dictionary,dt:float)->void:
 	var id:int=int(core.ids.get("head",-1))
 	if id<0:return
 	var local:Vector3=_jaw_local()
-	var jaw:Vector3=sk.global_transform*sk.get_bone_global_pose(id)*local
+	var jaw:Vector3=_bone_point("head",local)
 	var axis_origin:=pivot.global_position
 	var axis:=-pivot.global_basis.z.normalized()
 	var offset:=jaw-axis_origin
@@ -1602,7 +1671,7 @@ func _drag_part(dt:float)->void:
 		var side:=-1. if touch_part.ends_with("l") else 1.
 		var point:=anchor(touch_part)
 		var goal:=point-camera.global_basis.z*.060*opens+camera.global_basis.x*.020*side*opens
-		core.apply_grip("chest",ANCHORS[touch_part]*core.leg,goal,dt*.8)
+		core.apply_grip("chest",_anchor_local(touch_part)*core.leg,goal,dt*.8)
 		_morph_scale("chest",Vector3(1.+opens*.09,1.,1.+opens*.14))
 		_restore_scale("pelvis")
 	else:
@@ -1675,7 +1744,7 @@ func _auto_head(dt:float)->void:
 	var zone:=_zone("oral")
 	if zone.is_empty():return
 	var local:Vector3=Vector3(0.,.135,0.)*core.leg
-	var crown:Vector3=sk.global_transform*sk.get_bone_global_pose(id)*local
+	var crown:Vector3=_bone_point("head",local)
 	var toward:Vector3=zone.point+Vector3(0.,-.012,0.)*core.leg-crown
 	if toward.length_squared()<.00001:return
 	var push:float=(.011*auto_nudge+.012*auto_lick)*core.leg
@@ -1809,7 +1878,7 @@ func _oral_jaw(dt:float)->void:
 	var id:int=int(core.ids.get("head",-1))
 	if id<0:return
 	var local:=_jaw_local()
-	var jaw:Vector3=sk.global_transform*sk.get_bone_global_pose(id)*local
+	var jaw:Vector3=_bone_point("head",local)
 	var drop:float=clampf(oral_gape-.30,0.,.7)*.022*core.leg
 	core.apply_grip("head",local,jaw-Vector3.UP*drop,dt*.11)
 
@@ -1832,7 +1901,7 @@ func _breathing(dt:float)->void:
 	var id:int=int(core.ids.get("chest",-1))
 	if id<0:return
 	var local:Vector3=Vector3(0.,.10,0.)*core.leg
-	var point:Vector3=sk.global_transform*sk.get_bone_global_pose(id)*local
+	var point:Vector3=_bone_point("chest",local)
 	core.apply_grip("chest",local,point+Vector3.UP*.008*core.leg*breath_value,dt*.10*breath_value)
 
 ## Reação da posição traseira: abre as nádegas e afasta as coxas pelo grip,
@@ -1852,13 +1921,13 @@ func _position_pose(dt:float)->void:
 	for name in HIP_MORPHS:
 		if morph_cache.has(name):ease_morphs[name]=maxf(float(ease_morphs.get(name,0.)),spread)
 	if zone_mode!="vaginal":return
-	var right:=sk.global_basis.x.normalized()
+	var right:=_model_basis().x.normalized()
 	for side in [-1.,1.]:
 		var role:="thigh_l" if side<0 else "thigh_r"
 		var id:int=int(core.ids.get(role,-1))
 		if id<0:continue
 		var local:Vector3=Vector3(0.,-.05,0.)*core.leg
-		var point:Vector3=sk.global_transform*sk.get_bone_global_pose(id)*local
+		var point:Vector3=_bone_point(role,local)
 		core.apply_grip(role,local,point+right*side*.075*core.leg*spread,dt*.16*spread)
 	_morph_scale("pelvis",Vector3(1.+spread*.045,1.,1.+spread*.055))
 	jiggle_phase+=dt*(3.4+clampf(speed,0.,1.5)*2.4)
@@ -1885,9 +1954,10 @@ func _position_look(dt:float)->void:
 		return
 	if zone_mode!="vaginal" or contact!="vaginal":return
 	var local:Vector3=Vector3(0.,.15,0.)*core.leg
-	var crown:Vector3=sk.global_transform*sk.get_bone_global_pose(id)*local
-	var back:=sk.global_basis.z.normalized()
-	var side:=sk.global_basis.x.normalized()
+	var crown:Vector3=_bone_point("head",local)
+	var model_basis:=_model_basis()
+	var back:=model_basis.z.normalized()
+	var side:=model_basis.x.normalized()
 	core.apply_grip("head",local,crown+(back*.045+side*.05)*core.leg,dt*.16*clampf(.6+spread*.4,0.,1.))
 
 ## Apresentação corporal. A postura é a base do compositor e o apoio real
@@ -1955,7 +2025,7 @@ func _lift_pelvis(dt:float,meters:float)->void:
 	_nudge("pelvis",local,Vector3.UP*meters*float(core.leg),dt,.22)
 
 func _open_thighs(dt:float,amount:float)->void:
-	var right:=sk.global_basis.x.normalized()
+	var right:=_model_basis().x.normalized()
 	for side in [-1.,1.]:
 		var role:="thigh_l" if side<0. else "thigh_r"
 		var id:int=int(core.ids.get(role,-1))
@@ -1971,7 +2041,7 @@ func _lean_along(dt:float,dir:Vector3,meters:float)->void:
 func _lean_chest(dt:float,meters:float)->void:
 	if camera==null:return
 	var local:=Vector3(0.,.06,0.)*float(core.leg)
-	var point:Vector3=sk.to_global(sk.get_bone_global_pose(int(core.ids.get("chest",-1)))*local) if int(core.ids.get("chest",-1))>=0 else Vector3.ZERO
+	var point:Vector3=_bone_point("chest",local) if int(core.ids.get("chest",-1))>=0 else Vector3.ZERO
 	var toward:Vector3=_view_anchor()-point
 	toward.y=minf(toward.y,.02)
 	if toward.length_squared()<.0001:return
@@ -2009,8 +2079,9 @@ func _presentation_hands()->Array:
 	var pose:=_present_pose()
 	if pose=="":return []
 	var result:Array=[]
-	var right:=sk.global_basis.x.normalized()
-	var ahead:=_flat(sk.global_basis.z)
+	var basis:=_model_basis()
+	var right:=basis.x.normalized()
+	var ahead:=_flat(basis.z)
 	match pose:
 		"prone":
 			for side in [-1.,1.]:
@@ -2127,20 +2198,22 @@ func _apply_morph(name:String,value:float)->void:
 
 func _pose_scale(role:String)->Vector3:
 	var id:int=int(core.ids.get(role,-1))
-	if id<0:return Vector3.ONE
-	if not rest_scale.has(role):rest_scale[role]=sk.get_bone_pose_scale(id)
+	var phys_sk:Skeleton3D=_phys_sk()
+	if id<0 or phys_sk==null:return Vector3.ONE
+	if not rest_scale.has(role):rest_scale[role]=phys_sk.get_bone_pose_scale(id)
 	return rest_scale[role]
 
 ## Escala visual sobre o repouso. O volume do toque e a respiração dividem o osso.
 func _compose_scale(role:String)->void:
 	var id:int=int(core.ids.get(role,-1))
-	if id<0:return
+	var phys_sk:Skeleton3D=_phys_sk()
+	if id<0 or phys_sk==null:return
 	var base:=_pose_scale(role)
 	var extra:Vector3=extra_scale.get(role,Vector3.ONE)
 	var swell:=1.+breath_value*.052 if role=="chest" else 1.
 	var jig:=1.+chest_jiggle_value if role=="chest" else 1.
 	var squash:=1.-chest_jiggle_value*.38 if role=="chest" else 1.
-	sk.set_bone_pose_scale(id,Vector3(base.x*extra.x*swell*jig,base.y*extra.y*(1.+breath_value*.018)*squash,base.z*extra.z*swell*jig))
+	phys_sk.set_bone_pose_scale(id,Vector3(base.x*extra.x*swell*jig,base.y*extra.y*(1.+breath_value*.018)*squash,base.z*extra.z*swell*jig))
 
 func _morph_scale(role:String,scale_:Vector3)->void:
 	if int(core.ids.get(role,-1))<0:return

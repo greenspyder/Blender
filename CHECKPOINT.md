@@ -80,30 +80,26 @@ Alteração incremental sobre `rose/final-cloth-contact-integration-1.4.10` (`91
 - **Estado inicial e inserção dinâmica (`f95452e`):** peça nasce fora do volume alvo (`gap` 0,055 m na `oral`; `push` 0,075–0,090 m nas demais posições de estação), alinhada ao alvo, com inserção por arraste manual (`ATTACHED`/`DETACHED`/`PRESENTED`) ou automática (`_oral_feeding`, `_auto_insertion`); `_real_contact` trava satisfação fora da cavidade e na transição.
 - **Geometria inicial `dih.glb` e trava ocular (`3d21b9a`):** `adult_interaction.gd` passou a usar `assets/dih.glb` (`DefaultPieceScene`, exportado de `Dih.blend11.blend`), `_mouth_point` calculado entre lábios superior/inferior e `_oral_box_ok` bloqueando nariz/olhos.
 
-### Diagnóstico comprovado nesta sessão (documentado, NÃO implementado)
+### Implementado nesta etapa (sem reexecução completa de testes nem validação no S25)
 
-1. **Geometria/aparência da peça (`Dih.blend11.blend` vs `assets/dih.glb`):**
-   - No `.blend`, `dih body` tem 1.154 polígonos base (`use_smooth=False`) + `Subdivision` (3/2) + `Armature.001` (rest pose) + 2 materiais procedurais, totalizando 72.710 vértices avaliados (dimensões `8,51 × 8,66 × 22,24`, Z `-6,61..+15,62`).
-   - O `assets/dih.glb` atual (5.405 vértices / 9.088 triângulos; AABB `[-0.0229,-0.0342,-0.2550]..[0.0214,0.0108,0.1080]`, comprimento `0,363 m` com base indo até `+0,108 m`) ficou fino/esticado e visualmente estranho pela desproporção de escala na exportação e sombreamento assado simples.
+1. **Referencial anatômico físico (`core.skin` vs `sk` numérico) em `adult_interaction.gd` e `sex_positions.gd`:**
+   - Adicionado `_phys_sk()` (retorna `core.skin` quando disponível, com fallback para `sk` em stubs) e `_model_basis()` (corrige o referencial horizontal da BUBUROSTO a partir do osso físico da pelve).
+   - Atualizados `_bind_mouth()`, `_build_cum()`, `_cum_step()`, `_bone_frame()`, `_bone_point()`, `_lean()`, `_oral_track()`, `_auto_head()`, `_oral_jaw()`, `_breathing()`, `_position_pose()`, `_position_look()`, `_presentation_hands()`, `_open_thighs()`, `_lean_chest()`, `_pose_scale()`, `_compose_scale()` e `configure()` para ler/aplicar transformações visuais sobre `core.skin` (mantendo `sk` intacto no motor numérico de `lab.gd`).
+   - `sex_positions.gd` passou a usar `_model_basis()` e as âncoras físicas para direção de câmera (`front`, `prone`, `oral`, `rear` e demais estações), além de ajustar `height` de `oral` (`0.10`), `rear` (`0.10`), `chair` (`0.10`), `low_front` (`0.02`), `prone` (`-0.06`) e `stand_lean` (`0.04`).
 
-2. **Causa-raiz das posições bugadas (`sk` numérico de referência vs `core.skin` físico):**
-   - `lab.gd` (85–97) troca `sk` pelo `Skeleton3D` numérico de referência; a malha visível do Active Body segue `core.skin` (`BUBUROSTO_Jogo/ArmatureJogo/Skeleton3D`).
-   - `adult_interaction.gd` (`_bone_frame`, `_bone_point`, `anchor`, `hand_points`, `cum_root`) e `sex_positions.gd` ainda leem `sk` (referência). Medido em headless nas 8 posições: o desvio entre `ref_sk` e `core.skin` varia de **4,9 cm a 17,7 cm** (`oral` head 4,9 cm / pelvis 7,3 cm; `rear` pelvis 17,7 cm; `prone` pelvis 17,5 cm; `stand_lean` head 12,2 cm). Em `oral`, o alvo em `ref` ficou em `(-0.000, 0.955, 0.039)` enquanto a boca física real estava em `(0.010, 0.907, 0.019)` (~5,2 cm de erro), mantendo a peça fora da boca visível mesmo com `_zone("oral").depth = 0.048 m`.
+2. **Âncoras por personagem (`BUBUROSTO_ANCHORS` vs `ANCHORS` legado) em `adult_interaction.gd`:**
+   - Adicionado `BUBUROSTO_ANCHORS` (`vaginal: (0, 0.315, -0.010)`, `breast_l/r: (±0.060, -0.006, 0.130)`, `glute_l/r: (±0.112, 0.145, 0.173)`) selecionado via `_is_buburosto()` e `_anchor_local()`, preservando `ANCHORS` para Rosé legada.
+   - `_zone()` atualizado para medir `depth` ao longo do eixo anatômico real de entrada por personagem (`-head.z` na oral, `-pelvis.y` na vaginal da BUBUROSTO, `-chest.z` nos seios da BUBUROSTO, e `+bone.z` na Rosé).
 
-3. **Causa-raiz das âncoras erradas na BUBUROSTO (`ANCHORS` da Rosé):**
-   - Em rest pose, `Rosé` (`rig121.glb`) tem `Y=+UP, Z=+FRONT`; `BUBUROSTO` (`buburosto.glb`, `leg=0,846 m`) tem `pelvis` (`root_x`) invertido (`Y≈-UP, Z≈-FRONT`), `chest` inclinado (`Y=(0,0.902,-0.432)`) e `head` inclinado (`Y=(0,0.954,0.300)`).
-   - Medido na malha `Corpo`: `vaginal` cai à frente da pelve em vez do entrepernas (`pelvis_local/leg ≈ (0, 0.31..0.33, -0.03..0.01)`), `breast_l/r` cai nas costas (`Z=-0.115` vs pico real `+0.130`), e `glute_l/r` cai na frente (`glute` real em `(-0.112, 0.145, +0.173)` em `pelvis_local/leg`, `-Z` no mundo).
+3. **Geometria `assets/dih.glb` reexportada de `Dih.blend11.blend`:**
+   - Aplicado `Subdivision` nível 2 com `use_smooth = True`, bake de `dih_albedo` (1024×1024) e `dih_roughness` (512×512) em `BakeUV` não sobreposto (`DihSkin`), rotação para Godot (`+Y` dorsal, `-Z` ponta) com pivô na base (`z_blend = -3.6`) e **escala uniforme** `s = 0.0076` (19.842 vértices / 6.614 triângulos, AABB `[-0.0309, -0.0456, -0.1461]` a `[0.0337, 0.0202, 0.0229]`, sem achatamento ou esticamento desigual). Reimportado no Godot 4.7.2 (`--import --quit`).
+   - Ajustados em `adult_interaction.gd`: `TIP_LENGTH = 0.146`, `TIP_RISE = 0.10`, `REST_OFFSET = (0, -0.048, -0.52)`, `REST_POSED = (0, -0.15, -0.16)`, sensores em `z = -0.065, -0.135`.
 
-4. **Testes executados nesta sessão (Godot 4.7.2 headless, Windows, BUBUROSTO):**
-   - `piece_initial_entry_test.gd`: **4 falhas** (`rear manual` recuou `0.053->0.023` sem sair; `low_front manual` atingiu `depth 0.043` com `real=false`).
-   - `adult_present_test.gd`: **5 falhas** (`PRESENT oral` fora da câmera inicial: `tip_px=(-938.8,-446.5)`, `tip_behind=true`).
-   - `adult_gameplay_test.gd`: **1 falha** (`objeto inteiro entra na visão normal`: `base_px.y=520.6` no viewport `400x400`).
-   - `adult_position_test.gd`: **1 falha conhecida** (`a câmera fica atrás das nádegas`, já em [TECHNICAL_DEBT.md](TECHNICAL_DEBT.md)).
-   - `adult_underdesk_test.gd`, `adult_oral_climax_test.gd`, `presentation_position_test.gd`, `stability_hotfix_test.gd`: **0 falhas** (com avisos de `Velocidade excepcional` nas transições).
-   - Não concluído/não executado: `stability_observation_test.gd` (abortado antes da saída final), `vitality_test.gd`, `postural_fidelity_test.gd`, Android (S25).
+4. **Integração e correções de entrada/enquadramento em `adult_interaction.gd`:**
+   - `_place_attached` alinha a peça diretamente ao vão bucal em `oral` e `low_front` sem desvio artificial, e em posições vaginais da BUBUROSTO combina o eixo pélvico físico (`-pelvis.y`) com a direção horizontal; `INSERT_PAST = 0.068`, `target_past = 0.052` na oral, `ORAL_UP/DOWN/SIDE_LIMIT` calibrados (`0.034/0.034/0.038`), ganho de arraste manual ajustado (`0.22`/`90.0`) para entrada e recuo completos, e `present("oral")` reposiciona a câmera livre em frente à boca física antes de posicionar a peça.
 
-### Pendente para retomar (próximos passos)
+### Pendente / sem validação após esta implementação
 
-1. Reexportar `Dih.blend11.blend` → `assets/dih.glb` com escala uniforme reduzida (preservando proporção e suavização originais) e ajustar `TIP_LENGTH`/pivot para caber na visão normal e na boca.
-2. Migrar `adult_interaction.gd` e `sex_positions.gd` para ler `core.skin` (ossos físicos reais) mantendo compatibilidade com Rosé, e recalibrar `ANCHORS` da BUBUROSTO por personagem/osso.
-3. Corrigir entrada oral visível (`oral`/`low_front`), recuo completo em `rear` e câmera/posição de `present("oral")`; revalidar toda a suíte headless e no Galaxy S25; decidir sobre `Dih.blend11.blend` e limpar `*.uid` soltos.
+- **Não reexecutados após as alterações finais:** suíte de testes headless (`piece_initial_entry_test.gd`, `adult_present_test.gd`, `adult_gameplay_test.gd`, `adult_position_test.gd`, `adult_underdesk_test.gd`, `adult_oral_climax_test.gd`, `presentation_position_test.gd`, `stability_hotfix_test.gd`, `stability_observation_test.gd`, `vitality_test.gd`, `postural_fidelity_test.gd`) e verificação visual por capturas no Godot 4.7.2.
+- **Não validado no Android (Samsung Galaxy S25)** e sem pacote ZIP gerado.
+- Árvore mantém `Dih.blend11.blend` (não versionado) e `*.uid` soltos gerados pelo Godot; não incluídos no commit.
