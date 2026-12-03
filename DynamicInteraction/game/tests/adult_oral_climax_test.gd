@@ -60,7 +60,7 @@ func run()->void:
 	for i in 100:
 		adult.step(1./60.)
 		await physics_frame
-		var swell:float=g.sk.get_bone_pose_scale(chest_id).x
+		var swell:float=g.core.skin.get_bone_pose_scale(chest_id).x
 		small=minf(small,swell)
 		large=maxf(large,swell)
 	check(adult.breath>0. and adult.breath_value>=0.,"a respiração está ativa")
@@ -99,7 +99,7 @@ func run()->void:
 	check(mouth(g)<.62,"a boca relaxa depois")
 	adult.set_enabled(false)
 	await occupy(2)
-	check(absf(g.sk.get_bone_pose_scale(chest_id).x-rest_chest)<.01,"desligar devolve a escala do peito")
+	check(absf(g.core.skin.get_bone_pose_scale(chest_id).x-rest_chest)<.01,"desligar devolve a escala do peito")
 	check(is_finite(g.core.rms) and g.core.bodies.size()==16,"o corpo termina íntegro")
 	g.free()
 	for suffix in ["-poses.cfg","-muscles.cfg"]:DirAccess.remove_absolute(test_path+suffix)

@@ -85,18 +85,22 @@ func _finish(game)->void:
 func rest(game,dt:float)->void:
 	if game==null or detached or game.positions.active():return
 	if game.core==null or game.core.bodies.is_empty():return
+	# O esqueleto visível é `core.skin`. `game.sk` é a cópia numérica sob `$Model`
+	# e não acompanha o corpo físico; o alvo é recalculado a cada quadro.
+	var skel:Skeleton3D=game.sk
+	if game.core.get("skin")!=null:skel=game.core.skin
 	breath_phase+=dt*1.15
 	var wave:=.5-.5*cos(breath_phase)
 	var chest:int=int(game.core.ids.get("chest",-1))
 	if chest>=0:
 		var local:Vector3=Vector3(0.,.08,0.)*game.core.leg
-		var point:Vector3=game.sk.global_transform*game.sk.get_bone_global_pose(chest)*local
+		var point:Vector3=skel.global_transform*skel.get_bone_global_pose(chest)*local
 		game.core.apply_grip("chest",local,point+Vector3.UP*.005*game.core.leg*wave,dt*.06*wave)
 	if float(game.composer.actions.head.weight)>.2:return
 	gaze_phase+=dt*.37
 	var head:int=int(game.core.ids.get("head",-1))
 	if head<0:return
 	var crown_local:Vector3=Vector3(0.,.12,0.)*game.core.leg
-	var crown:Vector3=game.sk.global_transform*game.sk.get_bone_global_pose(head)*crown_local
-	var side:Vector3=game.sk.global_basis.x.normalized()*sin(gaze_phase)*.03*game.core.leg
+	var crown:Vector3=skel.global_transform*skel.get_bone_global_pose(head)*crown_local
+	var side:Vector3=skel.global_basis.x.normalized()*sin(gaze_phase)*.03*game.core.leg
 	game.core.apply_grip("head",crown_local,crown+side+Vector3.UP*.004*game.core.leg,dt*.05)

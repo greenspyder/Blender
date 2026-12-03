@@ -109,11 +109,8 @@ func want()->void:
 			if rear.length_squared()<.0001:rear=Vector3.FORWARD
 			back=rear.normalized()
 		else:
-			# Lado das nádegas. O vetor vaginal->nádegas fica no referencial físico.
-			var posterior:Vector3=(adult.anchor("glute_l")+adult.anchor("glute_r"))*.5-adult.anchor("vaginal")
-			posterior.y=0.
-			if posterior.length_squared()<.0001:posterior=-model_basis.z
-			back=posterior.normalized()
+			# Lado das nádegas. Um único referencial: meio dos glúteos menos a vagina.
+			back=adult.rear_horizontal() if adult.has_method("rear_horizontal") else -model_basis.z.normalized()
 	elif kind=="oral":
 		# Em frente ao rosto, um pouco acima. A horizontal do modelo evita que o
 		# olhar caia no alto da cabeça quando ela está com o queixo baixo.
@@ -123,12 +120,7 @@ func want()->void:
 		if horizontal.length_squared()<.0001:horizontal=Vector3.BACK
 		back=(horizontal.normalized()+up*.12).normalized()
 	else:
-		var posterior:Vector3=(adult.anchor("glute_l")+adult.anchor("glute_r"))*.5-adult.anchor("vaginal")
-		posterior.y=0.
-		if posterior.length_squared()>.0001:back=posterior.normalized()
-		else:
-			var model_basis:Basis=adult._model_basis() if adult.has_method("_model_basis") else game.sk.global_basis
-			back=-model_basis.z.normalized()
+		back=adult.rear_horizontal() if adult.has_method("rear_horizontal") else -adult._model_basis().z.normalized()
 	var look_target:Vector3=point
 	var hint:Vector3=look_target+back*float(spec.reach)+up*float(spec.height)
 	var to_point:=look_target-hint

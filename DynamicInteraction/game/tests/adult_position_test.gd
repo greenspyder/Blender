@@ -71,7 +71,7 @@ func run()->void:
 	check(widest<adult._zone_radius("oral"),"o encaixe não escapa do raio")
 	check(adult.satisfaction>before,"a satisfação sobe no contato da posição")
 	check(morph_value(g,["mouth_open","Mouth_Open01"])>.60,"a boca fica aberta com o tip dentro")
-	check(g.core.ids.has("chest") and g.sk.get_bone_pose_scale(int(g.core.ids["chest"])).x>1.001,"o peito respira no oral")
+	check(g.core.ids.has("chest") and g.core.skin.get_bone_pose_scale(int(g.core.ids["chest"])).x>1.001,"o peito respira no oral")
 
 	# Fora dos lábios a barra não sobe -----------------------------------
 	for i in 26:
@@ -142,7 +142,7 @@ func run()->void:
 	var hip:Vector3=(adult.anchor("glute_l")+adult.anchor("glute_r"))*.5
 	var top:Vector3=adult.anchor("vaginal")
 	var zone_rear:Dictionary=adult._zone("vaginal")
-	var back:Vector3=g.sk.global_basis.z.normalized()
+	var back:Vector3=adult.rear_horizontal()
 	print("depurar traseira · estado ",adult.state," · lateral ",zone_rear.lateral," · prof ",zone_rear.depth," · tip ",adult.tip.global_position," · vagina ",top," · olho ",g.camera.global_position," · espalhar ",adult.spread)
 	check((g.camera.global_position-hip).dot(back)>.25,"a câmera fica atrás das nádegas")
 	check(g.camera.global_position.y>hip.y,"a câmera olha de cima")
@@ -152,7 +152,7 @@ func run()->void:
 	check(morph_value(g,["hip_press","Butt fix","GlutesSize"])>.15,"os morfos de nádega respondem")
 	await occupy(70)
 	check(adult.contact=="vaginal","há contato vaginal na traseira")
-	var pelvis_scale:Vector3=g.sk.get_bone_pose_scale(int(g.core.ids.get("pelvis",0)))
+	var pelvis_scale:Vector3=g.core.skin.get_bone_pose_scale(int(g.core.ids.get("pelvis",0)))
 	check(pelvis_scale.x>1.001,"o volume do quadril sobe")
 	check(is_finite(g.core.rms) and g.core.bodies.size()==16,"o corpo continua íntegro")
 

@@ -67,8 +67,8 @@ func run()->void:
 		for i in 24:
 			adult.drag_touch(77,pixel+Vector2(80.,10.))
 			await physics_frame
-		print("depurar seio · morfo ",morph_value(g,"Breast fix")," · escala ",g.sk.get_bone_pose_scale(int(g.core.ids.chest)).x)
-		check(morph_value(g,"chest_press")>.05 or morph_value(g,"Breast fix")>.05 or g.sk.get_bone_pose_scale(int(g.core.ids.chest)).x>1.005,"segurar o seio aciona o formato ou o volume")
+		print("depurar seio · morfo ",morph_value(g,"Breast fix")," · escala ",g.core.skin.get_bone_pose_scale(int(g.core.ids.chest)).x)
+		check(morph_value(g,"chest_press")>.05 or morph_value(g,"Breast fix")>.05 or g.core.skin.get_bone_pose_scale(int(g.core.ids.chest)).x>1.005,"segurar o seio aciona o formato ou o volume")
 		adult.end_touch(77,true)
 	var pelvis_before:Vector3=g.core.bodies.pelvis.global_position
 	for i in 900:adult.stimulate("vaginal",.15,1./60.)

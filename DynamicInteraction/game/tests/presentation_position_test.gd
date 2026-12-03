@@ -51,11 +51,11 @@ func run()->void:
 		check(gap<.16,id+" alinha a peça à zona (%.3f)"%gap)
 		var side:Vector3=cam-point
 		if spec.face=="front":
-			var forward:Vector3=g.sk.global_basis.z
+			var forward:Vector3=g.adult._model_basis().z
 			forward.y=0.
 			check(side.dot(forward)>.05,id+" põe a câmera na frente")
 		elif id=="prone":
-			var rear:Vector3=-g.sk.global_basis.z
+			var rear:Vector3=-g.adult._model_basis().z
 			rear.y=0.
 			check(side.dot(rear)>.2,id+" põe a câmera atrás, na horizontal")
 			check(cam.y<.55,id+" mantém a câmera baixa")

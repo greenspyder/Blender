@@ -110,3 +110,9 @@ Alteração incremental sobre `rose/final-cloth-contact-integration-1.4.10` (`91
 O bloco "não reexecutados" acima é o estado anterior a esta medição. Não foi reescrito.
 
 Em `9c4a1db`, Godot 4.7.2, sem mudar código de jogo: 6 PASS, 5 FAIL, 0 BLOCKED. FAIL: `piece_initial_entry_test` (18), `adult_present_test` (8), `adult_position_test` (4), `adult_oral_climax_test` (3), `postural_fidelity_test` (9). A asserção antiga da câmera traseira não falhou; o quadro de `rear` continua ruim. Capturas `gl_compatibility` em `validation_1_4_10_phase_0/captures/reference_clean_userdata/`. Sem Galaxy S25. Relatório: [VALIDATION_1_4_10_PHASE_0.md](VALIDATION_1_4_10_PHASE_0.md). A Fase 1 não começou.
+
+## Fase 1 medida sobre `cc4c690`
+
+O parágrafo anterior fica como estava. Esta fase alterou referenciais, não a postura.
+
+Sobre `cc4c690`: `observation.rest()` lê `core.skin`; a vagina da BUBUROSTO foi para o osso `vag`; o elipsoide de `hip_contact.begin()` ficou o da Rosé, medido; `rear` usa `rear_horizontal()`. 11 testes de novo: 5 PASS, 6 FAIL, 0 BLOCKED. `adult_gameplay_test` passou a falhar (1): o toque no seio esquerdo acerta `breast_r` porque o corpo livre não é mais puxado para `sk`. Relatório: [VALIDATION_1_4_10_PHASE_1.md](VALIDATION_1_4_10_PHASE_1.md). Capturas novas em `validation_1_4_10_phase_1/captures/`. Sem Galaxy S25. A Fase 2 não começou.

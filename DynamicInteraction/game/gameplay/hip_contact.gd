@@ -15,6 +15,9 @@ func begin(id:int,pixel:Vector2,hit:Dictionary)->bool:
     var point:=Vector3.ZERO
     for k in 3:point+=Vector3(s.vertices[s.indices[hit.face+k]])*float(hit.bary[k])
     var side:=int(point.x>0.)
+    # Elipsoide medido na malha Body da Rosé (espaço da malha, antes do skin):
+    # 33 e 35 vértices, vértice mais próximo a 9,5 mm. O mesmo volume cobre
+    # Butt_L e Butt_R em Corpo/Quadril da BUBUROSTO. Não é um número novo.
     var distance:=(point-Vector3(.084*signf(point.x),.925,-.133))/Vector3(.103,.132,.085)
     if distance.length()>1.:return false
     for contact in held.values():

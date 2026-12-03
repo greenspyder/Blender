@@ -119,7 +119,10 @@ const ANCHORS:={
 }
 const BUBUROSTO_ANCHORS:={
 	"oral":Vector3(0.,-.045,-.085),
-	"vaginal":Vector3(0.,.315,-.010),
+	# Origem do osso `vag` no repouso de `root_x`, (0, 0.094, 0), dividida por
+	# `core.leg` 0.846. O valor anterior 0.315 seguia +Y do osso, que aponta
+	# para o chão, e caía fora de Quadril.
+	"vaginal":Vector3(0.,.111,0.),
 	"breast_l":Vector3(-.060,-.006,.130),
 	"breast_r":Vector3(.060,-.006,.130),
 	"glute_l":Vector3(-.112,.145,.173),
@@ -1074,6 +1077,15 @@ func anchor(kind:String)->Vector3:
 	var local:Vector3=_mouth_local() if kind=="oral" else _anchor_local(kind)
 	if kind!="oral":local*=core.leg
 	return _bone_point(role,local)
+
+## Atrás das nádegas, na horizontal: meio dos glúteos menos a vagina.
+## Degenerado, cai para -Z do modelo. Não usa `game.sk`.
+func rear_horizontal()->Vector3:
+	var posterior:Vector3=(anchor("glute_l")+anchor("glute_r"))*.5-anchor("vaginal")
+	posterior.y=0.
+	if posterior.length_squared()<=.0001:posterior=-_model_basis().z
+	if posterior.length_squared()<.0001:return Vector3.FORWARD
+	return posterior.normalized()
 
 func anchors()->Dictionary:
 	var result:Dictionary={}

@@ -123,7 +123,7 @@ func run()->void:
 	check(adult.chest_jiggle>.20,"o balanço liga com o vaivém")
 	check(swing_high-swing_low>.008,"o balanço oscila nos dois sentidos")
 	if chest_id>=0:
-		var scale_x:float=g.sk.get_bone_pose_scale(chest_id).x
+		var scale_x:float=g.core.skin.get_bone_pose_scale(chest_id).x
 		check(is_finite(scale_x) and scale_x>0.,"a escala do peito continua finita")
 
 	# 4 · Saliva ----------------------------------------------------------

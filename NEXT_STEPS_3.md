@@ -99,13 +99,23 @@ Executada sem alterar código. Relatório: [VALIDATION_1_4_10_PHASE_0.md](VALIDA
 - **Testes necessários:** `observation_test.gd`, `stability_observation_test.gd`, `hip_contact_gameplay_test.gd`, `adult_position_test.gd`, `presentation_position_test.gd`.
 - **Condição para avançar:** 0 falhas nessas suítes (ou única pendência conhecida explicitamente documentada) e âncoras da BUBUROSTO confirmadas visualmente.
 
+### Fase 1 — medição e implementação sobre `cc4c690`
+
+O plano acima não foi reescrito. Relatório: [VALIDATION_1_4_10_PHASE_1.md](VALIDATION_1_4_10_PHASE_1.md).
+
+- `observation.rest()` lê `core.skin`. No arranque o peito da Rosé diferia 98 mm de `sk`; 90 quadros depois, 184 mm. O alvo passa a ser recalculado na pele visível.
+- `hip_contact.begin()` mantém o elipsoide da Rosé. Na `Body`, 33/35 vértices e 9,5 mm até o mais próximo. Em `Corpo`, `Butt_L` e `Butt_R` caem dentro do mesmo volume.
+- `BUBUROSTO_ANCHORS.vaginal` era `(0, 0.315, -0.010)` e caía abaixo de `Quadril`. Passou a `(0, 0.111, 0)`, origem do osso `vag` no repouso de `root_x` dividida por `core.leg` 0,846. Glúteos e seios ficaram: erro de cerca de 3 cm, dentro do volume, lado `l` = −X.
+- Referencial de `rear`: `adult.rear_horizontal()`, horizontal de (meio dos glúteos − vagina). Não é `sk.global_basis.z`. Na BUBUROSTO em pé os dois são opostos (produto −1). O limiar 0,25 não mudou e a asserção continuou passando.
+- 11 testes: 5 PASS, 6 FAIL, 0 BLOCKED. `adult_position_test` 4→2. `adult_present_test` 8→5. `postural_fidelity_test` 9→8, com o conjunto de alturas trocado. `adult_gameplay_test` 0→1 (`breast_r` no lugar de `breast_l`). `adult_oral_climax_test` continua em 3, mas trocou escala do peito por encaixe oral. Capturas em `validation_1_4_10_phase_1/captures/`. Sem S25.
+- Fase 2 não iniciada. A postura livre perdeu o puxão acidental para `sk`; isso é dela, não um motivo para devolver `rest()` ao esqueleto numérico.
 
 ## 3. Pontos Não Confirmados no Estado Atual
 
 Confirmar explicitamente antes de assumir como verdade:
 1. **Baseline pós-`29853c4`:** os 11 testes e as capturas em `gl_compatibility` listados em [NEXT_STEPS.md](NEXT_STEPS.md) **não foram executados** após `29853c4` (não há medição atual das 4 falhas de `piece_initial_entry_test`, 5 de `adult_present_test`, 1 de `adult_gameplay_test` e 1 de `adult_position_test`).
 2. **Desempenho e experiência no Samsung Galaxy S25:** `v1.4.10` (`dc66ecb`) e `rose/piece-initial-entry-1.4.10` **não têm nenhuma medição ou aceite no aparelho**.
-3. **Referencial oficial da câmera traseira (`rear`):** aberto em [TECHNICAL_DEBT.md](TECHNICAL_DEBT.md) se vale `glute -> vaginal` (`sex_positions.want`) ou `+Z` do esqueleto (`adult_position_test.gd:145-147`).
+3. **Referencial oficial da câmera traseira (`rear`):** aberto em [TECHNICAL_DEBT.md](TECHNICAL_DEBT.md) se vale `glute -> vaginal` (`sex_positions.want`) ou `+Z` do esqueleto (`adult_position_test.gd:145-147`). A Fase 1 fechou esta pergunta: vale `adult.rear_horizontal()` (horizontal de glúteos − vagina). O texto da pergunta permanece.
 
 ---
 
