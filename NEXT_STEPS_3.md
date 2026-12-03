@@ -156,8 +156,9 @@ O plano da Fase 2 não foi reescrito. Relatório: [VALIDATION_1_4_10_PHASE_2_1.m
 - A dobradiça do Godot Physics gira no Z do nó. A Fase 2 tinha alinhado o X e a perna dobrava de lado. O yaw de 90° voltou: o Z vai para +X. Medido num par de corpos, sem o personagem, e no repouso da Rosé e da BUBUROSTO. Não houve cópia de torque nem de `joint_axes_degrees`.
 - A janela da dobradiça voltou ao sinal negado (−116°…+4° na Rosé). É a janela em que a cadeira direta dobrou o joelho.
 - O banco fica escondido enquanto a pelve passa de `seat_top + 0,36`. Com ele visível nessa altura, uma sonda ia a y 0,92 e joelhos ~165°. Sem ele, `stand_lean` → cadeira desceu a y 0,652, banco verdadeiro, joelhos 95°/103° (referência 66°).
-- `stability_observation_test` 16→2 (0,145 m e 0,138 m; limite 0,12). `stability_hotfix_test` 0: pelve livre da BUBUROSTO 0,020 m. `postural_fidelity_test` 4→11. As seis entradas diretas continuam apoiadas; a cadeira direta ficou em y 0,670. A superfície vinda de outra pose para perto de 0,35 m. A cadeira vinda de bruços ou de perto do peito fica em pé sobre o banco.
-- Oito testes não foram repetidos neste código. Sem capturas. Sem Galaxy S25. A fundação física não está pronta para a Fase 3.
+- `stability_observation_test` 16→2 (0,145 m e 0,138 m; limite 0,12). `presentation_position_test` 1→0 (câmera de bruços y 0,333). `stability_hotfix_test` 0: pelve livre da BUBUROSTO 0,020 m, peito 0,038 m, cabeça 0,021 m, assentou no quadro 200. `postural_fidelity_test` 4→11. As seis entradas diretas continuam apoiadas; a cadeira direta ficou em y 0,670. A superfície vinda de outra pose para perto de 0,35 m. A cadeira vinda de bruços ou de perto do peito fica em pé sobre o banco.
+- `piece_initial_entry_test` 24→20. `rear` 0,085, `chair` 0,082 e `stand_lean` 0,085 ainda nascem fora. `adult_gameplay_test` continua 1 (`breast_r`). `adult_oral_climax_test` continua 1. `adult_present_test` 3→4. `adult_position_test` continua 2.
+- Sem capturas. Sem Galaxy S25. A fundação física não está pronta para a Fase 3.
 
 
 ---
