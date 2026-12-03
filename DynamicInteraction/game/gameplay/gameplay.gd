@@ -264,10 +264,10 @@ func _raise_before_chair()->void:
         if core.state==4:select_state(1)
     if composer.base!=1:
         select_base(1)
-    # Com a pelve ainda alta o banco nasce dentro das coxas e empurra o corpo
-    # para cima: o joelho vai a ~165° e ~70 N·m não destravam. O banco só
-    # aparece depois que a pelve desce.
-    if not on_seat and hip.y>seat_top+0.36:
+    # Um toque da coxa com a pelve ainda alta não mantém o banco. O volume
+    # nasce dentro da perna, um joelho vai ao batente reto e a pelve fica
+    # em pé sobre o assento com a referência já sentada.
+    if hip.y>seat_top+0.36:
         if seat.visible:
             set_seat_visible(false)
         return
@@ -534,9 +534,8 @@ func tick(dt:float)->void:
     if not kneeling:
         var lying:=Basis(Vector3.RIGHT,-PI*.5)
         # Rx(-90°) deita de bruços. O meio-giro põe o peito para cima.
-        # O acréscimo em X separa o tronco: de bruços o peito fica um pouco
-        # acima da pelve; de costas, um pouco abaixo. As duas referências
-        # retas passavam a mesma faixa e o teste as trata como a mesma pose.
+        # −8° deixa o tronco de costas perto de −0,14 e a pelve na faixa.
+        # −12° punha a referência em 0,28 m e o corpo oscilava até ~0,35 m.
         if not prone:
             lying=Basis(Vector3.BACK,PI)*lying
             lying=Basis(Vector3.RIGHT,deg_to_rad(-12.))*lying
@@ -684,6 +683,7 @@ func tick_reference(dt:float)->void:
     core.floor_pose=(recovering and (core.bodies.chest.global_position-core.bodies.pelvis.global_position).normalized().y<.78) or low_custom or (mode==ReferenceMode.AUTOMATIC and composer.base>=6) or (core.floor_pose and not transition_from.is_empty())
     core.hold_stance=positions.active() and positions.id in ["rear","stand_lean","chest_close","low_front","chair"]
     core.fold_knees=positions.active() and positions.id in ["chair","low_front"] and composer.base in [1,2]
+    core.floor_extend=positions.active() and positions.id=="surface"
     core.adaptive_stance=not recovering and mode==ReferenceMode.AUTOMATIC and composer.base in [0,2,3] and movement==0
     observation_time-=dt
     if observation_time<=0.:

@@ -160,6 +160,17 @@ O plano da Fase 2 não foi reescrito. Relatório: [VALIDATION_1_4_10_PHASE_2_1.m
 - `piece_initial_entry_test` 24→20. `rear` 0,085, `chair` 0,082 e `stand_lean` 0,085 ainda nascem fora. `adult_gameplay_test` continua 1 (`breast_r`). `adult_oral_climax_test` continua 1. `adult_present_test` 3→4. `adult_position_test` continua 2.
 - Sem capturas. Sem Galaxy S25. A fundação física não está pronta para a Fase 3.
 
+### Fase 2.1.1 — transições da BUBUROSTO sobre `877e0ce`
+
+O plano da Fase 2 não foi reescrito. Relatório: [VALIDATION_1_4_10_PHASE_2_1_1.md](VALIDATION_1_4_10_PHASE_2_1_1.md). Estado: parcial. A Fase 3 não começou.
+
+- O yaw de 90° e a janela negada ficaram. A parcela de 0,16 no erro da perna, fora do chão, ficou. A pelve livre da BUBUROSTO continuou em 0,020 m.
+- O banco não permanece visível só porque uma coxa o tocou com a pelve ainda acima de `seat_top + 0,36`. Esse toque deixava um joelho a ~177° e o corpo em pé sobre o assento.
+- De costas, o acréscimo em X passou de −12° para −8°. No chão, o erro no eixo livre da perna recebe no máximo 0,22 do teto de cada personagem. O momento do tronco no chão amortece a 0,85, não a 0,34. 0,36 do teto foi medido e desfeito: o bruços vindo de pé parava perto de 0,39 m.
+- Na Rosé, `postural_fidelity_test` 11→6. As seis entradas diretas seguem apoiadas. Cadeira vinda do peito y 0,660; vinda de bruços y 0,744. Superfície vinda de pé ou da cadeira fica em 0,23–0,26 m, não em 0,35 m. Ainda falham `chair→prone` (y 0,356), `prone→surface` (y 0,286), `low_front→prone` (y 0,227) e `surface→low_front` (dy 0,144).
+- Na BUBUROSTO (perna 0,846 m): peito→cadeira y 0,702 com coxa no banco; bruços incompleto→cadeira y 0,685, pés 0; em pé→superfície y 0,153, tronco −0,17.
+- `stability_observation_test` continua em 2 (0,145 m e 0,138 m). Subir o torque de extensão já tinha piorado esse teste na Fase 2.1. `piece_initial_entry_test` 20→3. `adult_position_test` 2→1. `adult_present_test` continua em 4, com outro conjunto. Sem capturas. Sem Galaxy S25.
+
 
 ---
 

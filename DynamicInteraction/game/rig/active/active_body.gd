@@ -38,6 +38,7 @@ var hold_stance:=false
 ## Cadeira e frontal baixa pedem flexão de joelho no eixo da dobradiça.
 ## O reforço genérico de 0,16 não dobra esse eixo; um ganho alto fora dele estica o joelho.
 var fold_knees:=false
+var floor_extend:=false
 
 func build(output:Skeleton3D,reference_:Skeleton3D,character:Resource,muscles:Muscle,length_:float)->void:
  skin=output
@@ -289,7 +290,7 @@ func drive(dt:float,stance:Dictionary,support_fraction:float=1.,reference_streng
    # de olhar sem travar a flexão da cadeira.
    var leg_share:=clampf(rot.length()/1.2,0.,1.)
    torque=(torque+rot.limit_length(1.)*settings.max_torque[g]*authority*0.16*leg_share).limit_length(settings.max_torque[g]*authority)
-  if not floor_pose and parent!=null and (role.begins_with("shin_") or role.begins_with("thigh_")) and joints[role].has_meta("axis_in_parent"):
+  if parent!=null and (role.begins_with("shin_") or role.begins_with("thigh_")) and joints[role].has_meta("axis_in_parent"):
    # Godot Physics gira a dobradiça no Z do nó. `axis_in_parent` guarda esse Z
    # (ou o eixo lateral do quadril). Na cadeira o reforço entra só nesse eixo.
    # Reservar o teto à extensão (0,50/0,28, ou o teto inteiro) esticava o joelho
@@ -298,9 +299,19 @@ func drive(dt:float,stance:Dictionary,support_fraction:float=1.,reference_streng
    if hinge_axis.length_squared()>0.0001:
     hinge_axis=hinge_axis.normalized()
     var flex_error:float=rot.dot(hinge_axis)
-    if fold_knees and flex_error>0.25:
+    if not floor_pose and fold_knees and flex_error>0.25:
      var bend:float=clampf((flex_error-0.25)/0.9,0.,1.)
      torque=(torque+hinge_axis*settings.max_torque[g]*authority*0.50*bend).limit_length(settings.max_torque[g]*authority)
+    elif floor_extend and absf(flex_error)>0.20:
+     # Na superfície a perna dobrada segura a pelve perto de 0,35 m. Só com o
+     # tronco já deitado, só neste eixo, no máximo 0,36 do teto. No bruços o
+     # mesmo reforço, com o corpo ainda em pé, travava a descida.
+     var lying:=false
+     if bodies.has("chest") and bodies.has("pelvis"):
+      lying=absf((bodies.chest.global_position-bodies.pelvis.global_position).normalized().dot(Vector3.UP))<0.45
+     if lying:
+      var hold:float=clampf((absf(flex_error)-0.20)/0.8,0.,1.)
+      torque=(torque+hinge_axis*signf(flex_error)*settings.max_torque[g]*authority*0.36*hold).limit_length(settings.max_torque[g]*authority)
   if role in ["head","chest","lumbar"]:
    var gap:Vector3=b.global_basis.y.cross(target_basis.y)
    var extra:Vector3=postural_hold.effort(role,gap,b.angular_velocity,settings.max_torque[g]*authority,dt)
@@ -315,7 +326,10 @@ func drive(dt:float,stance:Dictionary,support_fraction:float=1.,reference_streng
    var direction:=Vector3(world_error.x,world_error.y,world_error.z)
    var angle:=2.*atan2(direction.length(),world_error.w)
    var moment:float=minf(settings.max_torque[g],b.mass*gravity*leg)
-   var effort:Vector3=(direction.normalized()*angle*2.4-b.angular_velocity*.34)*moment*authority
+   # 2,4 com amortecimento 0,34 passava do alvo: o tronco ia a −0,31 e a
+   # pelve subia para ~0,31 m, depois voltava. 0,85 segura o deitar em volta
+   # da referência sem aumentar o teto.
+   var effort:Vector3=(direction.normalized()*angle*2.4-b.angular_velocity*.85)*moment*authority
    torque=(torque+effort).limit_length(settings.max_torque[g]*authority)
   if parent==null:torque*=support_response.traction
   b.apply_torque(torque)
