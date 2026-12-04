@@ -171,6 +171,10 @@ O plano da Fase 2 não foi reescrito. Relatório: [VALIDATION_1_4_10_PHASE_2_1_1
 - Na BUBUROSTO (perna 0,846 m): peito→cadeira y 0,702 com coxa no banco; bruços incompleto→cadeira y 0,685, pés 0; em pé→superfície y 0,153, tronco −0,17.
 - `stability_observation_test` continua em 2 (0,145 m e 0,138 m). Subir o torque de extensão já tinha piorado esse teste na Fase 2.1. `stability_hotfix_test` 0: pelve livre 0,020 m, peito 0,022 m, cabeça 0,024 m. `piece_initial_entry_test` 20→24 (`rear` 0,086, `chair` 0,082, `stand_lean` 0,083 ainda fora). `adult_position_test` 2→1 (resta a base presa no quadril). `adult_present_test` continua em 4, o mesmo conjunto de seio e mira. Sem capturas. Sem Galaxy S25.
 
+### Fase 2.2 — R1: Surface depreciada (decisão D5)
+
+Decisão de produto (2026-12-04): a Surface está depreciada e fora da experiência jogável; o botão aparece desabilitado como "depreciada" no menu "Posição". Implementada na branch `rose/buburosto-phase-2-2-refinement` a partir de `5802b16a` (commits `797efa2`..`a7c107d`): flag `"deprecated":true` no registro, `list_playable()` com 8 posições, `list()` intacto com 9, guardas em `select()`, `select_position`, restauração de save e `save_preferences()`. Código, configurações, identificadores e histórico da Surface preservados; base 7 ("Deitada") intacta. Teste novo `surface_deprecation_test.gd` em 0. Regressão sem regressão de produto confirmada (entrada 24/24 igual ao baseline; `postural_fidelity_test` 8/6 com 5 poses — sequência alterada pela remoção, sem mudança de física). A Fase 3 não começou. Pendente: D1–D4.
+
 
 ---
 

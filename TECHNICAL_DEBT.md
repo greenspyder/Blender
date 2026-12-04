@@ -120,3 +120,13 @@ A 1.4.9.3 não foi aprovada no aparelho. A 1.4.10 não refez essa validação. P
 - Evidência. Checkpoint da 1.4.9.2. Não reexecutado na 1.4.9.3; a Vitality não foi editada.
 - Causa. Não reaberta. O aviso já existia com o teste verde.
 - Critério. O teste continua em 0 e o aviso some, sem mudar o resultado visual do repouso.
+
+## Surface depreciada (Fase 2.2, R1)
+
+- Descrição. Decisão de produto (2026-12-04, D5): a Surface está fora da experiência jogável; o botão aparece desabilitado como "depreciada". O registro, o código específico (`gameplay.gd:482,521,564,569`, `adult_interaction.gd:2023,2117`), as configurações e o histórico estão preservados para uma possível retomada. A base 7 ("Deitada") sobrevive, independente da posição.
+- Gravidade. Baixa para o jogador; o risco era esquecer o guarda do save ou apagar a base 7 por engano — nenhum dos dois aconteceu.
+- Sistema. `gameplay/sex_positions.gd` (`"deprecated":true`, `is_deprecated()`, `list_playable()`), `gameplay/gameplay.gd` (guardas), `gameplay/ui/actions_view.gd` (botão desabilitado), 4 suítes atualizadas, teste novo `surface_deprecation_test.gd`.
+- Evidência. Regressão headless, Godot 4.7.2, duas corridas por suíte, na branch `rose/buburosto-phase-2-2-refinement` (commits `797efa2`..`a7c107d`): import e boot exit 0; depreciação 0/0; entrada 24/24 igual ao baseline.
+- Causa. A Surface nunca resolveu o tronco (medido +0,09 no `5802b16a`, fora da faixa) e a decisão de produto foi retirá-la temporariamente em vez de reinterpretá-la.
+- Não confundir. "Remover a surface" não remove o assistente de joelho de chão (0,22): ele vive no ramo `floor_pose` e também sustenta o prone. A remoção também não resolve o tronco da surface nem o prone.
+- Critério. Surface inacessível ao jogador por qualquer caminho (menu, seleção direta, save, transição automática); base 7 funciona; nenhum outro teste quebra por causa da depreciação.
