@@ -21,6 +21,10 @@ func run()->void:
 	root.add_child(g)
 	await occupy(220)
 	check(g.ready_to_pose,"jogo inicia")
+	# O boot pode restaurar a posição de um save anterior; partir de livre.
+	g.select_position("free")
+	await occupy(20)
+	check(g.positions.id=="free","o teste parte de livre")
 	# Registro preservado: list() continua completo, com a surface.
 	var keys:Array=g.positions.list()
 	check(keys.size()==9,"o registro continua com as nove posições")
