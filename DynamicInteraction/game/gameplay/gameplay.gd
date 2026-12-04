@@ -64,6 +64,19 @@ var graphics_quality:=int(PlatformProfile.recommend(OS.get_name()).graphics)
 var camera_sensitivity:=1.
 var next_character:=""
 const PREF_PATH="user://gameplay_ui.cfg"
+# Sinal da frente do rig no espaço do esqueleto (+1: frente = +Z,
+# BUBUROSTO; -1: frente = -Z, Rosé). O osso da pelve tem +Z para trás
+# nos dois rigs (medido no repouso: BUBUROSTO z.z -0,99; Rosé z.z
+# +1,0), então a frente é o oposto desse sinal. Cache por personagem.
+var _front_sign:=0.
+var _front_sign_for:=""
+func rig_front_sign()->float:
+    var who:=str(profile.character_id)
+    if _front_sign==0. or _front_sign_for!=who:
+        var rest_z:float=sk.get_bone_global_rest(solver.bones.pelvis).basis.z.z
+        _front_sign=-1. if rest_z>=0. else 1.
+        _front_sign_for=who
+    return _front_sign
 
 func _ready()->void:
     preferences.load(PREF_PATH)
@@ -504,15 +517,41 @@ func tick(dt:float)->void:
     var unloading:=1.-smoothstep(.8,1.85,floor_entry_time)
     var kneeling:=composer.base==6
     var prone:=composer.base==8
+    # A referência de bruços com apoio nos próprios joelhos (D1/R2) é da
+    # BUBUROSTO; na Rosé (legada) a referência fica a original — os
+    # sinais de quadril, coluna e balanço de braço invertem com a frente
+    # do rig, e espelhar cada um arriscaria a pose legada.
+    var bubu:=rig_front_sign()>0.
     var request:=preview.duplicate()
     for key in request:request[key]=Vector3.ZERO
     for side in ["l","r"]:
         request["arm_"+side]=Vector3(24.,48. if prone else 20.,0.)
-        request["swing_"+side]=Vector3(42. if prone else 0.,0.,0.)
-        request["hip_"+side]=Vector3(-12. if kneeling else -4.-(12. if prone else 52.)*unloading,0.,0.)
-        request["knee_"+side]=Vector3(108. if kneeling else 8.+56.*unloading,0.,0.)
-        request["ankle_"+side]=Vector3(-20. if kneeling else 0.,0.,0.)
+        # De bruços a BUBUROSTO tem o peito a ~136° da vertical: com o
+        # balanço de 42° os braços apontavam para baixo-trás (palmas a
+        # 0,25 m, atrás dos ombros). 120° os põe retos para baixo, mãos
+        # no chão sob os ombros, escorando o peito.
+        request["swing_"+side]=Vector3(((120. if bubu else 42.) if prone else 0.),0.,0.)
+        # De bruços com apoio nos próprios joelhos (D1/R2, BUBUROSTO):
+        # coxas como escora da pelve, joelhos no chão, canelas deitadas
+        # atrás. A referência antiga (perna quase reta, joelho ≈8°)
+        # brigava com a geometria que o corpo encontra (joelho assentado
+        # ~112°, flex_error −1,82 rad).
+        if bubu:
+            request["hip_"+side]=Vector3(-12. if kneeling else (-86. if prone else -4.-52.*unloading),0.,0.)
+            request["knee_"+side]=Vector3(108. if kneeling else ((108.-44.*unloading) if prone else 8.+56.*unloading),0.,0.)
+            request["ankle_"+side]=Vector3(-20. if kneeling or prone else 0.,0.,0.)
+        else:
+            request["hip_"+side]=Vector3(-12. if kneeling else -4.-(12. if prone else 52.)*unloading,0.,0.)
+            request["knee_"+side]=Vector3(108. if kneeling else 8.+56.*unloading,0.,0.)
+            request["ankle_"+side]=Vector3(-20. if kneeling else 0.,0.,0.)
     request.head=Vector3(-8.,20. if prone else 0.,0.)
+    if prone and bubu:
+        # Tronco estendido para a frente e para baixo, peito apoiado: a
+        # coluna desce do quadril elevado até o chão, sem dobra de quadril.
+        # Lombar e peito vão ao limite (26°/29°) para o peito chegar
+        # perto do chão com a pelve a 0,45 m.
+        request.lumbar=Vector3(26.,0.,0.)
+        request.chest=Vector3(29.,0.,0.)
     if positions.id=="oral":
         # Sob a mesa: o tronco recua um pouco para o queixo poder subir até o
         # limite do pescoço; o grip da estação só refina por cima da referência.
@@ -540,7 +579,21 @@ func tick(dt:float)->void:
             lying=Basis(Vector3.BACK,PI)*lying
             lying=Basis(Vector3.RIGHT,deg_to_rad(-8.))*lying
         else:
-            lying=Basis(Vector3.RIGHT,deg_to_rad(20.))*lying
+            # O Rx(-90°) foi autorado para a Rosé, cuja frente no
+            # esqueleto é -Z: nela ele deita de bruços, cabeça para a
+            # frente. Na BUBUROSTO a frente é +Z — o mesmo giro a deita
+            # de costas, cabeça para trás (medido: peito_alvo_z para
+            # cima, cabeça-pelve z -0,33), a origem do corpo "enrolado"
+            # do P0. O ramo de bruços espelha o giro pelo sinal da
+            # frente do rig (Rosé fica idêntico a antes); o ramo de
+            # deitada (base 7) fica como está.
+            var s:=rig_front_sign()
+            lying=Basis(Vector3.RIGHT,s*PI*.5)
+            # A Rosé deita com o tronco 20° acima da horizontal (Rx-70°);
+            # na BUBUROSTO o tronco parte da horizontal (Rx+90°) para a
+            # flexão da coluna levar o peito ao chão sem baixar a pelve.
+            var pitch_deg:=0. if s>0. else 20.
+            lying=Basis(Vector3.RIGHT,s*deg_to_rad(-pitch_deg))*lying
         pelvis.basis=lying*pelvis.basis
         sk.set_bone_global_pose(solver.bones.pelvis,pelvis)
     fit_floor_reference(kneeling)
@@ -551,9 +604,15 @@ func fit_floor_reference(kneeling:bool,lift_only:=false)->void:
     var lowest:=INF
     var ground:Node3D=$Ground
     var normal:=ground.global_basis.y.normalized()
+    var prone_fit:=positions.id=="prone" and rig_front_sign()>0.
     for role in core.bodies:
         if kneeling and role not in ["shin_l","shin_r","thigh_l","thigh_r"]:continue
-        if not kneeling and role not in ["head","pelvis","lumbar","chest"]:continue
+        # De bruços com apoio nos joelhos (D1/R2, só BUBUROSTO): a altura
+        # da pelve de referência segue as pernas (canelas no chão), não o
+        # tronco — a escora de coxa sustenta o quadril elevado e o peito
+        # desce por flexão da coluna, não por baixar a pelve.
+        if not kneeling and prone_fit and role not in ["pelvis","shin_l","shin_r"]:continue
+        if not kneeling and not prone_fit and role not in ["head","pelvis","lumbar","chest"]:continue
         var shape:CollisionShape3D=core.bodies[role].get_child(0)
         var frame:Transform3D=sk.global_transform*solver.pose(role)*core.offsets[role]*shape.transform
         lowest=minf(lowest,core.support_coordinate(shape.shape,frame,normal))

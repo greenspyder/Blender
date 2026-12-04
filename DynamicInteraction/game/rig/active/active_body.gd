@@ -304,8 +304,13 @@ func drive(dt:float,stance:Dictionary,support_fraction:float=1.,reference_streng
     elif floor_pose and absf(flex_error)>0.20:
      # No chão a perna dobrada segura a pelve perto de 0,35 m. Só o eixo
      # livre, no máximo 0,22 do teto. 0,36 derrubava o bruços vindo de pé.
-     var hold:float=clampf((absf(flex_error)-0.20)/0.8,0.,1.)
-     torque=(torque+hinge_axis*signf(flex_error)*settings.max_torque[g]*authority*0.22*hold).limit_length(settings.max_torque[g]*authority)
+     # O assistente só segura o joelho com o tronco deitado (D1/R2): com
+     # o tronco ainda em pé ele empurra a pelve para cima e dobra o corpo
+     # em vez de deixar o joelho acompanhar a descida.
+     var trunk_up:float=maxf(bodies["pelvis"].global_basis.y.dot(Vector3.UP),bodies["chest"].global_basis.y.dot(Vector3.UP))
+     if trunk_up<0.70:
+      var hold:float=clampf((absf(flex_error)-0.20)/0.8,0.,1.)
+      torque=(torque+hinge_axis*signf(flex_error)*settings.max_torque[g]*authority*0.22*hold).limit_length(settings.max_torque[g]*authority)
   if role in ["head","chest","lumbar"]:
    var gap:Vector3=b.global_basis.y.cross(target_basis.y)
    var extra:Vector3=postural_hold.effort(role,gap,b.angular_velocity,settings.max_torque[g]*authority,dt)
@@ -389,6 +394,10 @@ func support_outline(seat:StaticBody3D,load_bearing_only:bool)->PackedVector2Arr
    var support:=Vector2(body.support_point.x,body.support_point.z)
    for x in [-1.,1.]:
     for z in [-1.,1.]:points.append(support+Vector2(.13*x,.10*z)*leg)
+  elif load_bearing_only and floor_pose and role.begins_with("shin_"):
+   # De bruços com apoio nos joelhos (D1/R2): a canela/joelho no chão é
+   # apoio efetivo, não só contato — entra no casco de apoio.
+   points.append(Vector2(body.support_point.x,body.support_point.z))
   elif not load_bearing_only:points.append(Vector2(body.support_point.x,body.support_point.z))
  return points
 
