@@ -87,6 +87,11 @@ func run()->void:
 		print("boca ",id," ",snapped(mouth,0.001)," base ",g.composer.base)
 		check(mouth>=0. and mouth<.12,id+" não abre a boca sozinha (%.3f)"%mouth)
 		check(g.composer.base==int(g.positions.POSITIONS[id].base),id+" continua na base pedida")
+	# Entrada definida para a medição de seguimento: antes da R1 o loop
+	# terminava em surface (deitada); sem ela, terminava em stand_lean
+	# (em pé) e o seguimento media outro estado de entrada.
+	g.select_position("free")
+	await occupy(40)
 	g.select_position("chest_close")
 	await until_quiet(g,60,480)
 	var posed:Vector3=g.core.bodies.pelvis.global_position
