@@ -25,7 +25,7 @@ const POSITIONS:={
 	"prone":{"name":"De bruços elevada","primary":"vaginal","base":8,"zoom":1.15,"reach":.42,"height":-.06,"floor":.04,"push":.085,"face":"back","pose":"prone"},
 	"stand_lean":{"name":"Em pé inclinada","primary":"vaginal","base":0,"zoom":1.15,"reach":.56,"height":.04,"floor":.10,"push":.085,"face":"back","pose":"stand"},
 	"chest_close":{"name":"Frontal aproximada","primary":"chest","base":3,"zoom":.72,"reach":.34,"height":-.14,"floor":.06,"push":.075,"shift":.02,"face":"front","pose":"chest"},
-	"surface":{"name":"Sobre superfície","primary":"chest","base":7,"zoom":.95,"reach":.46,"height":.20,"floor":.08,"push":.075,"face":"front","pose":"surface"},
+	"surface":{"name":"Sobre superfície","primary":"chest","base":7,"zoom":.95,"reach":.46,"height":.20,"floor":.08,"push":.075,"face":"front","pose":"surface","deprecated":true},
 }
 const ORDER:=["free","oral","rear","chair","low_front","prone","stand_lean","chest_close","surface"]
 const BLEND:=2.4
@@ -46,6 +46,17 @@ func configure(owner)->void:
 
 func list()->Array:return ORDER
 
+## Registro completo, incluindo posições depreciadas (histórico).
+## A lista jogável é list_playable().
+func is_deprecated(key:String)->bool:
+	return bool(POSITIONS.get(key,{}).get("deprecated",false))
+
+func list_playable()->Array:
+	var out:Array=[]
+	for key in ORDER:
+		if not is_deprecated(key):out.append(key)
+	return out
+
 func name_of(key:String)->String:
 	return String(POSITIONS.get(key,POSITIONS.free).name)
 
@@ -55,7 +66,7 @@ func primary()->String:
 func active()->bool:return id!="free"
 
 func select(next:String)->void:
-	if not POSITIONS.has(next) or next==id:return
+	if not POSITIONS.has(next) or next==id or is_deprecated(next):return
 	id=next
 	blend=0.
 	want()
