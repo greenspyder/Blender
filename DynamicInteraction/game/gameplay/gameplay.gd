@@ -139,7 +139,7 @@ func _ready()->void:
     resize_game()
     interface.refresh_actions()
     var saved_position:=str(preferences.get_value("camera","position","free"))
-    if saved_position!="free" and positions.POSITIONS.has(saved_position):select_position(saved_position)
+    if saved_position!="free" and positions.POSITIONS.has(saved_position) and not positions.is_deprecated(saved_position):select_position(saved_position)
 
 func mobile_layout()->bool:
     var viewport_size:=get_window().size
@@ -161,7 +161,7 @@ func resize_game()->void:
     interface.call_deferred("layout")
 
 func select_position(next:String)->void:
-    if not ready_to_pose or not positions.POSITIONS.has(next):return
+    if not ready_to_pose or not positions.POSITIONS.has(next) or positions.is_deprecated(next):return
     cancel_gestures()
     observation.bind(self)
     if adult!=null and adult.state!=adult.State.ATTACHED:adult.reattach()
@@ -844,7 +844,7 @@ func save_preferences()->void:
     preferences.set_value("ui","mode",interaction_mode.mode)
     preferences.set_value("camera","angles",Vector2(framing.yaw,framing.pitch))
     preferences.set_value("camera","zoom",framing.zoom)
-    preferences.set_value("camera","position",positions.id)
+    preferences.set_value("camera","position","free" if positions.is_deprecated(positions.id) else positions.id)
     preferences.save(PREF_PATH)
 
 func _exit_tree()->void:
