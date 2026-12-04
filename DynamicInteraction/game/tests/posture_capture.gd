@@ -58,7 +58,7 @@ func run()->void:
 	g.interface.set_minimal(true)
 	hide_outer(g)
 	var file:=FileAccess.open(folder.path_join("apoios.txt"),FileAccess.WRITE)
-	for id in ["chair","surface","prone","chest_close","low_front","stand_lean"]:
+	for id in ["chair","prone","chest_close","low_front","stand_lean"]:
 		g.select_position(id)
 		await occupy(780)
 		hide_outer(g)

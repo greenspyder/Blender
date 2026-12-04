@@ -1,10 +1,10 @@
 extends SceneTree
-## 1.4.9.3: as seis apresentações ficam apoiadas.
+## 1.4.9.3: as cinco apresentações ficam apoiadas.
 ## A segunda visita, vinda de cada outra pose, repete a primeira.
 ## Uma cena só. Não valida Android.
 
 const Game=preload("res://gameplay/main.tscn")
-const POSES=["chair","surface","prone","chest_close","low_front","stand_lean"]
+const POSES=["chair","prone","chest_close","low_front","stand_lean"]
 var failures:=PackedStringArray()
 var direct:Dictionary={}
 
@@ -36,7 +36,6 @@ func pose_ok(id:String,sig:Dictionary)->bool:
 	var base:=int(sig.base)
 	match id:
 		"chair":return sig.seat and sig.y>0.55 and sig.y<0.82 and base==1
-		"surface":return sig.y>0.08 and sig.y<0.28 and base==7 and sig.trunk<-0.02 and sig.trunk>-0.5
 		"prone":return sig.y>0.04 and sig.y<0.22 and not sig.seat and base==8 and sig.trunk>-0.06 and sig.trunk<0.45
 		"low_front":return sig.feet==2 and sig.y>0.45 and sig.y<0.82 and base==2
 		"stand_lean":return sig.feet>=1 and sig.y>0.80 and base==0
@@ -70,7 +69,6 @@ func run()->void:
 		direct[id]=sig
 		print("direta ",id," y ",snapped(sig.y,0.001)," tronco ",snapped(sig.trunk,0.01)," pes ",sig.feet," maos ",sig.hands," assento ",sig.seat," chao ",sig.floor," base ",sig.base)
 		check(pose_ok(id,sig),id+" apoia na visita direta")
-	check(absf(direct.prone.trunk-direct.surface.trunk)>0.2,"de bruços e deitada não são a mesma pose")
 	check(direct.low_front.y<direct.chest_close.y-0.08,"a frontal baixa fica abaixo da inclinada")
 	for src in POSES:
 		for dst in POSES:

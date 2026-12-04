@@ -80,7 +80,7 @@ func run()->void:
 	check(not g.observation.detached,"vinte ciclos livres fecham o olhar")
 	check(absf(g.player.stand_height-stand0)<.02,"vinte ciclos livres não sobem a altura em pé")
 	check(drift<.08,"vinte ciclos livres não levam a pelve (%.3f)"%drift)
-	for id in ["chair","prone","chest_close","low_front","stand_lean","surface"]:
+	for id in ["chair","prone","chest_close","low_front","stand_lean"]:
 		g.select_position(id)
 		await occupy(90)
 		var mouth:float=morph(g,"Rosto","Mouth_Open01")

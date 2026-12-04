@@ -9,7 +9,6 @@ const SPECS=[
 	{"id":"chest_close","zone":"chest","base":3,"face":"front","above":false},
 	{"id":"low_front","zone":"oral","base":2,"face":"front","above":true},
 	{"id":"stand_lean","zone":"vaginal","base":0,"face":"back","above":true},
-	{"id":"surface","zone":"chest","base":7,"face":"front","above":true},
 ]
 var failures:=PackedStringArray()
 
@@ -33,7 +32,7 @@ func run()->void:
 	root.add_child(g)
 	await occupy(220)
 	check(g.ready_to_pose,"jogo inicia")
-	check(g.positions.list().size()==9,"o seletor lista as seis apresentações e as três anteriores")
+	check(g.positions.list().size()==9,"o registro lista as cinco apresentações, as três anteriores e a depreciada")
 	for spec in SPECS:
 		var id:String=spec.id
 		g.select_position(id)
