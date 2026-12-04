@@ -33,6 +33,10 @@ func build(owner,parent:Control)->void:
         b.toggle_mode=true
         b.alignment=HORIZONTAL_ALIGNMENT_LEFT
         b.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+        if game.positions.is_deprecated(key):
+            b.text=title+" (depreciada)"
+            b.tooltip_text="Posição depreciada — indisponível."
+            b.disabled=true
         positions.append(b)
     base_button=ui.button(parent,"Base do corpo","",func():pose_grid.visible=not pose_grid.visible;ui.call_deferred("layout"))
     base_button.alignment=HORIZONTAL_ALIGNMENT_LEFT
