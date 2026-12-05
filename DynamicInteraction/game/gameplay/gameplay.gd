@@ -568,7 +568,18 @@ func tick(dt:float)->void:
         request["knee_l"]=Vector3(4.,0.,0.)
         request["knee_r"]=Vector3(4.,0.,0.)
     composer.apply(request,core.leg)
-    solver.apply(request,Vector2.ZERO,dt)
+    # C4/R2 — pé no chão por IK, TENTADO e REVERTIDO (três variantes
+    # medidas): o IK de perna (solve_leg) foi feito para pelve ereta e
+    # com a pelve a ~90° a solução de pitch vira de forma assimétrica
+    # (sola REF 0,22/−0,20, pé físico esquerdo a 0,20 m) ou estica o
+    # joelho a 4° e derruba a pelve a 0,16 m (peso 1,0). Com peso 0,3 a
+    # janela direta melhora, mas o chest_close→prone fica com os pés
+    # a 0,20 m e a referência de joelho cai para ~81° (alvo 108°). FK
+    # puro + memória de perna (postural_memory) ficam; o alvo de pé no
+    # chão precisa de um solver de cadeia fechada de verdade, fora do
+    # escopo da R2.
+    var plant:=Vector2.ZERO
+    solver.apply(request,plant,dt)
     var pelvis:=solver.pose("pelvis")
     if not kneeling:
         var lying:=Basis(Vector3.RIGHT,-PI*.5)

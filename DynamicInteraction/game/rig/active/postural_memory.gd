@@ -172,6 +172,12 @@ func clear_floor_legs() -> void:
 ## permite a acomodação, mas não torna sustentável uma perna no ar.
 func floor_leg_reference(dt: float, core, reference) -> void:
 	var captured: Dictionary = {}
+	# C4/R2: a memória é do apoio de joelho deitado — só semeia com o
+	# tronco deitado. No ajoelhado ereto (oral) a pelve de referência
+	# fica acima da física e os ângulos capturados empurram a sola de
+	# referência para baixo do chão (−0,24 m).
+	var trunk_up: float = (core.bodies["chest"].global_position - core.bodies["pelvis"].global_position).normalized().dot(Vector3.UP)
+	var lying: bool = absf(trunk_up) < .5
 	for side in ["l", "r"]:
 		var roles := ["thigh_" + side, "shin_" + side, "foot_" + side]
 		var held := false
@@ -183,7 +189,6 @@ func floor_leg_reference(dt: float, core, reference) -> void:
 			last_status = "perna em manipulação"
 			continue
 
-		if not floor_grips.has(side) and not floor_legs.has(side):continue
 		var foot = core.bodies[roles[2]]
 		var shin = core.bodies[roles[1]]
 		var desired_height: float = reference.solver.sk.to_global(reference.solver.pose(roles[2]).origin).y
@@ -197,6 +202,38 @@ func floor_leg_reference(dt: float, core, reference) -> void:
 		var quiet: bool = foot.linear_velocity.length() < speed_scale * .14 and shin.angular_velocity.length() < 2.
 		var effort: Vector3 = core.applied_torque.get(roles[1], Vector3.ZERO)
 		var within_budget: bool = not elevated or effort.length() < core.settings.max_torque[core.groups[roles[1]]] * .90
+
+		if not floor_grips.has(side) and not floor_legs.has(side):
+			# C4/R2: sem manipulação a memória nunca nascia — o grip só
+			# existe ao arrastar — e a perna assentada não era sustentada.
+			# Semeia a memória na perna quieta e com apoio distal real
+			# (pé ou canela no chão), com os ângulos físicos atuais; a
+			# lógica abaixo a mantém ou solta. Só "corpo apoiado" não
+			# basta: a perna dobrada sem apoio distal seria congelada
+			# dobrada.
+			if distal_support and quiet and within_budget and not elevated and lying:
+				if captured.is_empty():
+					captured = reference.capture(core.physical_pose, false).angles
+				# Semeia no primeiro apoio distal (ainda na transição,
+				# joelho ~73°): é o que mantém os pés no chão. Limite
+				# conhecido: a captura lê o esqueleto (que segue a
+				# referência), então a referência de joelho fica em
+				# ~73–84° em vez dos 108° do alvo — o físico assenta a
+				# ~102–107° mesmo assim, porque a geometria (pés
+				# plantados + coxas verticais) não deixa a perna
+				# esticar. Recapturar não resolve (a captura veria os
+				# mesmos 74°); corrigir a referência exigiria ler o
+				# ângulo articular dos corpos rígidos, fora da R2.
+				var angles: Dictionary = {}
+				for role in roles:
+					var value: Vector3 = captured[role]
+					if value.is_finite():
+						angles[role] = value
+				if angles.size() == roles.size():
+					floor_legs[side] = {"angles": angles, "weight": .65, "age": 0., "stable": 0., "unsupported": 0., "lowering": false}
+					last_status = "perna assentada memorizada"
+			if not floor_legs.has(side):
+				continue
 
 		if floor_grips.erase(side):
 			if captured.is_empty():
