@@ -1549,7 +1549,11 @@ func _attached_contact(dt:float)->String:
 	# bloqueia contato/satisfação se estiver na região do nariz/olhos.
 	if kind=="oral" and not _oral_box_ok(zone,1.15):return ""
 	depth=clampf(absf(zone.depth),0.,ZONE_DEPTH)
-	if touch_id==-99 and not _presenting() and not _viewing_free() and zone.depth>=-.015:
+	# Grip suspenso durante a transicao de pose (R3): na saida do chao
+	# para stand_lean o torque do grip inclinava a pelve (~43°) enquanto
+	# o corpo ainda estava dobrado, e a inclinacao ficava. A peca segue
+	# a ancora pela estacao durante a transicao; o grip volta ao assentar.
+	if touch_id==-99 and not _presenting() and not _viewing_free() and zone.depth>=-.015 and (game==null or game.get("transition_from")==null or game.transition_from.is_empty()):
 		var weight:=clampf(1.-absf(zone.depth)/PULL_RANGE,0.,1.)
 		# Na traseira o grip da pelve segura o corpo para baixo (R3): com
 		# peso 0,12 a pelve assentava em 0,64 m e o laco grip->estacao->tip

@@ -339,7 +339,10 @@ var prior_motor_state:=1
 var reference_floor_corrections:=0
 
 func stop_recovery()->void:
-    if recovering and core.state==4:select_state(prior_motor_state)
+    # O prior pode ja ser 4: select_base(0) forca estado 4 com a pelve
+    # baixa antes de observe_recovery capturar o prior (R3). Restaurar 4
+    # trava o motor em Recovery para sempre; 1 e o estado ativo.
+    if recovering and core.state==4:select_state(1 if prior_motor_state==4 else prior_motor_state)
     recovering=false
     recovery_time=0.
     down_time=0.
@@ -418,6 +421,10 @@ func observe_recovery(dt:float)->void:
         if not recovering:
             recovery_blocked=false
             recovery_attempts=0
+            # Estado 4 forcado por select_base(0) com a pelve baixa (R3):
+            # sem Recovery ativa, ninguem o devolve — com o corpo assentado
+            # em pe, o estado 4 forcado e obsoleto e sai para o ativo.
+            if core.state==4:select_state(1)
     if recovering:
         recovery_time+=dt
         if recovery_time>5.5:
@@ -425,6 +432,17 @@ func observe_recovery(dt:float)->void:
             recovery_blocked=recovery_attempts>=2
         return
     var count_down:=grounded and low
+    # Saida do chao (R3): durante a transicao para uma base de pe, o corpo
+    # ainda esta deitado e o gap de pose e grande por construcao — nao e
+    # queda, e a Recovery nao pode reiniciar a transicao. A origem e o
+    # chao quando a pelve fotografada no inicio da transicao estava baixa
+    # (mesmo limiar que forca o estado 4 em select_base); o flag
+    # floor_pose nao serve aqui, porque o latch ja o limpou na saida.
+    var _from_floor:=false
+    if not transition_from.is_empty() and transition_from.has("pelvis"):
+        _from_floor=(Vector3(transition_from.pelvis).y-$Ground.global_position.y)<core.leg*.58
+    if _from_floor:
+        count_down=false
     if positions.active():
         # A estação já pede tronco baixo (`rear`, `stand_lean`). Isso não é
         # queda. Queda é o corpo sair da referência ou perder o chão de fato.
@@ -750,7 +768,7 @@ func step_adjustment(side:String)->Vector3:
 func tick_reference(dt:float)->void:
     observe_recovery(dt)
     var low_custom:bool=mode==ReferenceMode.CUSTOM and not pose_draft.is_empty() and absf(pose_draft.angles.pelvis.x)>48.
-    core.floor_pose=(recovering and (core.bodies.chest.global_position-core.bodies.pelvis.global_position).normalized().y<.78) or low_custom or (mode==ReferenceMode.AUTOMATIC and composer.base>=6) or (core.floor_pose and not transition_from.is_empty())
+    core.floor_pose=(recovering and (core.bodies.chest.global_position-core.bodies.pelvis.global_position).normalized().y<.78) or low_custom or (mode==ReferenceMode.AUTOMATIC and composer.base>=6) or (core.floor_pose and not transition_from.is_empty() and composer.base>=6)
     core.hold_stance=positions.active() and positions.id in ["rear","stand_lean","chest_close","low_front","chair"]
     core.fold_knees=positions.active() and positions.id in ["chair","low_front"] and composer.base in [1,2]
     core.adaptive_stance=not recovering and mode==ReferenceMode.AUTOMATIC and composer.base in [0,2,3] and movement==0
