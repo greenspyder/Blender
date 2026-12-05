@@ -40,9 +40,12 @@ var recovery_phase:=1.
 ## +Z da R2 era da referencia de prone, nao do momento gravitacional).
 ## O ganho 1,0 foi medido a 60 Hz no sandbox; aqui o `drive()` roda
 ## por passo de fisica e o torque e por passo, nao por segundo — nao
-## ha fator dt no feedforward. O ramo de joelho de chao foi REMOVIDO
-## (ver `_gravity_compensation()`): a formula do kneel nao serve ao
-## prone; a carga passa pela rampa, nao por torque no joelho.
+## ha fator dt no feedforward. O ramo de joelho de chao foi
+## REMOVIDO em port-31 e RELIGADO em 1x em port-47: a quebra
+## medida com ele (joelho -3 graus em low_front->prone) era o
+## artefato da chamada 16x por quadro. A carga passa pela rampa
+## (o `weight_assist` some) E pelo torque no joelho (0,6–5,6 N.m
+## assentado).
 const GRAVITY_COMP_GAIN:=1.0
 const GRAVITY_COMP_COP_MARGIN:=0.01
 const GRAVITY_COMP_COP_LATERAL:=0.5
@@ -427,8 +430,13 @@ func drive(dt:float,stance:Dictionary,support_fraction:float=1.,reference_streng
   var f:=Vector3(forces[role])*factor*support_fraction*support_response.traction
   bodies[role].apply_central_force(f)
   applied_force[role]=f
-  _gravity_compensation()
-  rms=sqrt(error_sq/bodies.size())
+ # P1/P2: UMA vez por `drive()`, fora do laco. Dentro do laco (como
+ # estava ate 95513c9) o feedforward era aplicado 16x por quadro
+ # (uma vez por corpo) — foi isso que travou o passeio e destruiu
+ # a postural nas medicoes com o ramo ereto ligado (port-33), nao
+ # o mecanismo em si. Ver PORT_IMPLEMENTATION.md.
+ _gravity_compensation()
+ rms=sqrt(error_sq/bodies.size())
 
 ## P1 — feedforward de carga por perna (porte S2, `mannequin.gd:1021-1101`).
 ## Momento gravitacional da massa que cada junta suporta na configuracao
@@ -540,29 +548,44 @@ func _gravity_compensation()->void:
  gravity_comp_capped.clear()
  var upper:=_upper_body_roles()
  if floor_pose:
-  # Pose de chao: NENHUM feedforward de joelho. A formula do
-  # kneel do sandbox (coxa + metade do tronco no joelho) pertence
-  # a pose de ajoelhar ERETA; em prone ela estica o joelho ate
-  # -3 graus na transicao low_front->prone (port-29/30) e some
-  # zerada a transicao volta a 102-103 graus (port-31). O
-  # mecanismo do sandbox para poses de contato (maos-e-joelhos,
-  # analogo do prone) e outro: `_apply_contact_gravity_comp`,
-  # distribuicao de carga virtual sobre os pontos de contato
-  # reais — nao portado neste passo. A carga passa para as
-  # pernas pela rampa (`floor_load_ramp` desliga o
-  # `weight_assist` no `drive()`), nao por torque no joelho.
+  # Joelho de chao RELIGADO em 1x (port-47). A quebra medida com
+  # ele (joelho -3 graus em low_front->prone, port-29/30) era o
+  # artefato da chamada 16x por quadro — a 1x ele precisa ser
+  # remedido antes de qualquer conclusao. D1: joelhos no chao
+  # carregam a coxa + metade da PELVE cada — nao o tronco. No
+  # sandbox o kneel carrega metade do tronco no joelho porque la
+  # o tronco e ereto e se apoia nos quadris/joelhos; em prone o
+  # tronco e horizontal e se apoia no peito e nas maos no chao.
+  # A carga que chega ao joelho e a pelve, via quadril: forca
+  # vertical (metade do peso da pelve) no ponto do quadril, mais
+  # o momento da propria coxa.
+  for side in ["l","r"]:
+   if _segment_bottom_y("shin_"+side)>GRAVITY_COMP_SHIN_CONTACT:continue
+   var knee_p:=_joint_point("shin_"+side)
+   var hip_p:=_joint_point("thigh_"+side)
+   var pelvis_w:float=bodies["pelvis"].mass*0.5
+   var gk:=((hip_p-knee_p).cross(Vector3(0.,-gravity*pelvis_w,0.))+_gravity_moment(knee_p,["thigh_"+side]))*GRAVITY_COMP_GAIN
+   # O joelho da ROSE e dobradica de um eixo (HingeJoint3D): o
+   # momento gravitacional tem componente de rolamento (eixo Z) que a
+   # dobradica nao transmite — aplicado ao corpo, ele abre a perna
+   # para o lado, o braco lateral cresce e o torque cresce junto
+   # (medido a 16x: perna a x -0,35, joelho -2,8 graus). So o
+   # componente no eixo da dobradica e carga do joelho; o resto e
+   # da cadeia do quadril/pelve, nao do joelho.
+   var hinge_axis:Vector3=(bodies["thigh_"+side].global_basis*joints["shin_"+side].get_meta("axis_in_parent")).normalized()
+   gk=hinge_axis*gk.dot(hinge_axis)
+   # Rampa de carga: so com o corpo assentado e deitado.
+   _apply_load_torque("thigh_"+side,"shin_"+side,gk*floor_load_ramp)
   return
- # Ramo ereto (tronco + quadris): DESLIGADO por bissecao
- # (port-33). Com ele, a regressao explodiu: observacao 2 -> 18
- # falhas (o corpo nao sai do lugar no passeio), postural 6 -> 28
- # (o corpo apoia onde nao devia e a altura nao repete),
- # hotfix 0 -> 2, presentation 0 -> 1. O feedforward de tronco
- # trava o passeio e briga com a mola de pose — na ROSE a mola
- # ja segura a postura assentada contra a gravidade, e o torque
- # cheio duplica a compensacao. No sandbox o PD e a compensacao
- # foram ajustados juntos; aqui o ganho 1,0 nao transfere direto.
- # A P1 que fica e a rampa de chao; o ramo ereto volta a ser
- # medido na P2 (o XCoM/PI mexe nos mesmos torques).
+ # Ramo ereto (tronco + quadris): DESLIGADO. Remedido a 1x depois
+ # da correcao do call-site (port-46): total 45 falhas/corrida
+ # contra 40 da R3 — postural 6 -> 10, buburosto 0 -> 2, present
+ # 4 -> 5, contra ganhos de entrada 24 -> 23 e position 2 -> 1.
+ # Os torques de tronco/quadril deslocam as alturas assentadas
+ # entre visitas e quebram a repetibilidade (limite 0,12 m). A
+ # regressao de port-33 (observacao 18, postural 28) era o
+ # artefato 16x; a 1x o efeito e menor mas ainda liquido
+ # negativo. Ver PORT_IMPLEMENTATION.md.
  return
  # Juntas do tronco: cada uma segura a subarvore filha.
  for child in ["lumbar","chest","head","upper_l","upper_r","fore_l","fore_r"]:
