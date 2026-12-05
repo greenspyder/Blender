@@ -194,6 +194,14 @@ func select_position(next:String)->void:
         framing.station_pitch=0.
         adult.set_zone(positions.primary())
         var target_base:=int(positions.POSITIONS[next].base)
+        # R3: re-selecionar a cadeira vindo do chao nao pode herdar o estado
+        # de chao — o chair_from_floor do estagio anterior pulava o
+        # levantar-primeiro e o sentar rodava em modo chao, com a pelve
+        # flutuando. So limpa quando o modo chao esta travado na selecao:
+        # a re-selecao sentada normal nao levanta a personagem.
+        if next=="chair" and core!=null and core.floor_pose:
+            core.floor_pose=false
+            chair_from_floor=false
         # A recuperação da cadeira não pode continuar na pose seguinte: o
         # motor fraco para no meio do giro e o quadril fica no ar.
         if core!=null and core.state==4 and target_base!=0:
@@ -280,12 +288,17 @@ func _raise_before_chair()->void:
     # Um toque da coxa com a pelve ainda alta não mantém o banco. O volume
     # nasce dentro da perna, um joelho vai ao batente reto e a pelve fica
     # em pé sobre o assento com a referência já sentada.
+    # Histerese (R3): esconder acima de +0,36 e so repor abaixo de +0,30.
+    # Com a pelve bobando sobre o limiar, o assento piscava e o colisor
+    # (desligado enquanto escondido) nunca podia ser tocado. O re-place e
+    # avaliado por si, nao como o `else` do esconder: entre os dois
+    # limiares a visibilidade fica como esta.
     if hip.y>seat_top+0.36:
         if seat.visible:
             set_seat_visible(false)
-        return
-    if not seat.visible or hip.distance_to(seat.global_position)>core.leg*0.55:
-        place_pose_support("chair")
+    elif hip.y<seat_top+0.30:
+        if not seat.visible or hip.distance_to(seat.global_position)>core.leg*0.55:
+            place_pose_support("chair")
 
 func hip_clears_seat(hip_y:float,seat_top:float)->bool:
     # 0,44 m ainda é o agachamento baixo. Só conta como de pé acima disso,
