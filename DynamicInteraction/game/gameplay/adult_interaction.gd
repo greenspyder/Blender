@@ -1917,8 +1917,6 @@ func _reactions(dt:float)->void:
 	# inserção) não é engajamento — sem isso a boca abria sozinha
 	# (0,23–0,46) nas poses orais (hotfix 1.4.9.2). O arraste manual
 	# engaja (`manual_insert`/`_real_contact`) e a boca reage a ele.
-	# O maxilar (`_oral_jaw`) não segue a boca: ele puxa a cabeça para
-	# a peça desde o contato e o assentamento da pose depende dele.
 	var shown:=contact if ((not _presenting() and not _pose_active()) or _pose_engaged()) else ""
 	if shown=="oral":
 		suck_phase+=dt*(SUCK_BASE+clampf(speed,0.,1.6)*SUCK_SPEED)
@@ -1944,26 +1942,13 @@ func _reactions(dt:float)->void:
 		smile=.10*t
 		eye_shut=smoothstep(.60,1.,t)
 	else:
+		suck_phase+=dt*.7
+		oral_gape=maxf(0.,oral_gape-dt*3.)
 		if contact=="oral":
 			# O maxilar acompanha o contato mesmo com a boca fechada: o
-			# puxão da cabeça assenta a pose (sem ele o low_front depois
-			# de prone e o prone após perturbação perdem o apoio). A boca
-			# (morph) continua fechada até o engajamento; só o `oral_gape`
-			# — a força do maxilar — usa a abertura calculada, como quando
-			# a reação mostrava o contato desde o nascimento.
-			suck_phase+=dt*(SUCK_BASE+clampf(speed,0.,1.6)*SUCK_SPEED)
-			var suck_jaw:=1.+.14*sin(suck_phase)+.05*sin(suck_phase*2.3+.7)
-			var fast_jaw:=clampf(speed*.45,0.,.28)
-			var deep_jaw:=smoothstep(.55,1.,t)
-			var near_jaw:=_oral_near()
-			var gape_jaw:=ORAL_GAPE_SOFT+clampf(near_jaw-.15,0.,1.)*.34
-			var mouth_jaw:=clampf(gape_jaw*suck_jaw*(1.+fast_jaw*.8)+deep_jaw*.06,0.,1.)
-			var gap_t_jaw:=clampf(oral_inside/.055,0.,1.)
-			if oral_inside>ORAL_ENTRY:mouth_jaw=maxf(mouth_jaw,ORAL_GAPE_MIN+.26*gap_t_jaw)
-			oral_gape=maxf(gape_jaw,mouth_jaw)
-		else:
-			suck_phase+=dt*.7
-			oral_gape=maxf(0.,oral_gape-dt*3.)
+			# puxão da cabeça assenta a pose. A boca (morph) continua
+			# fechada até o engajamento; só o `oral_gape` se mantém.
+			oral_gape=maxf(oral_gape,ORAL_GAPE_SOFT+clampf(_oral_near()-.15,0.,1.)*.34)
 		if shown!="":
 			mouth=.14+.24*t
 			eye_up=.20+.30*t
