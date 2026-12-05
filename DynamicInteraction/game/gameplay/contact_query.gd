@@ -205,6 +205,30 @@ static func query_point(p: Vector3, radius: float, shapes: Dictionary) -> Dictio
 			best = hit
 	return best
 
+## Axial depth of point p inside the cavity (m, from the portal plane,
+## >0), or -1 when outside the tube. The dent driver uses it: the portal
+## stretch grows with the piece in.
+static func cavity_depth(p: Vector3, radius: float, shapes: Dictionary) -> float:
+	var cavity: Dictionary = shapes.get("cavity", {})
+	var portal: Dictionary = shapes.get("portal", {})
+	if cavity.is_empty() or portal.is_empty():
+		return -1.0
+	var a: Vector3 = cavity["a"]
+	var b: Vector3 = cavity["b"]
+	var ab: Vector3 = b - a
+	var denom: float = ab.length_squared()
+	if denom < 1e-12:
+		return -1.0
+	var dir: Vector3 = ab / sqrt(denom)
+	var closest: Vector3 = _closest_on_segment(p, a, b)
+	if p.distance_to(closest) > radius + 0.002:
+		return -1.0
+	var axial: float = (p - Vector3(portal["center"])).dot(dir)
+	var max_axial: float = ab.length() - CAVITY_MOUTH
+	if axial < 0.0 or axial > max_axial:
+		return -1.0
+	return axial
+
 ## Swept segment a->b (radius), in substeps <= SWEEP_STEP.
 ## Returns {"blocked": bool, "t": float, "point": Vector3 (last free point),
 ## "hit": Dictionary}. t=0 means a itself is already blocked.

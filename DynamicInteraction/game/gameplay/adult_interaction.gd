@@ -132,6 +132,16 @@ const BUBUROSTO_ANCHORS:={
 }
 const CHEST_MORPHS:=["chest_press","Breast fix","BreastsSize"]
 const HIP_MORPHS:=["hip_press","Butt fix","GlutesSize"]
+## R5 dent (P1 da S4/S5, tecnica): a profundidade da consulta alimenta os
+## morphs de pressao da regiao. Cap re-medido na BUBUROSTO: o maior
+## estiramento do portal e o do tip vaginal (37-16=21 mm); a haste estira
+## 15 mm, o tip oral 19 mm. Dinamica estilo S4/S5: entrada rapida (25 mm/s),
+## saida lenta (7 mm/s). So escreve morphs — a fisica e identica com o dent
+## ligado ou desligado (G7). Nao ha morph localizado de dent na malha: os
+## canais sao os de pressao existentes (VaginaOpen, boca, Breast/Butt fix).
+const DENT_CAP:=0.021
+const DENT_IN_RATE:=0.025
+const DENT_OUT_RATE:=0.007
 # Primeiro apelido existente na malha vence. Cada personagem tem seu conjunto.
 const FACE_GROUPS:={
 	"mouth":["mouth_open","Mouth_Open01"],
@@ -190,6 +200,10 @@ var contact_resolve_blocked:=0
 var contact_resolve_pushed:=0
 var contact_resolve_pushed_mm:=0.0
 var contact_resolve_clamped:=0
+# R5 dent: alvos por tick (m, recomputados em _resolve_piece) e valores
+# suavizados (m) por regiao ("oral","vaginal","breast","glute").
+var dent_targets:Dictionary={}
+var dent_values:Dictionary={}
 var suck_phase:=0.
 # Respiração: envelope, fase e altura da inspiração corrente.
 var breath:=0.
@@ -1459,6 +1473,7 @@ func _resolve_reset()->void:
 	_resolve_position_id=""
 
 func _resolve_piece()->void:
+	dent_targets.clear()
 	if not enabled or camera==null or pivot==null or tip==null:return
 	if game==null or game.get("cloth")==null:return
 	if game.cloth.envelope.volumes.is_empty():return
@@ -1513,11 +1528,40 @@ func _resolve_piece()->void:
 	var tip_now:=tip.global_position
 	var base:=pivot.global_position
 	var deepest:=ContactQuery.query_point(tip_now,ContactQuery.TIP_RADIUS,shapes)
-	for i in range(1,5):
-		var p:Vector3=tip_now.lerp(base,float(i)/4.)
-		var hit2:=ContactQuery.query_point(p,ContactQuery.SHAFT_RADIUS,shapes)
+	var samples:=[
+		{"p": tip_now, "r": ContactQuery.TIP_RADIUS},
+		{"p": tip_now.lerp(base, .25), "r": ContactQuery.SHAFT_RADIUS},
+		{"p": tip_now.lerp(base, .50), "r": ContactQuery.SHAFT_RADIUS},
+		{"p": tip_now.lerp(base, .75), "r": ContactQuery.SHAFT_RADIUS},
+		{"p": base, "r": ContactQuery.SHAFT_RADIUS},
+	]
+	for s in samples:
+		var p:Vector3=s["p"]
+		var r:float=s["r"]
+		var hit2:=ContactQuery.query_point(p,r,shapes)
 		if not hit2.is_empty() and (deepest.is_empty() or float(hit2["penetration"])>float(deepest["penetration"])):
 			deepest=hit2
+		# Dent (R5): o estiramento do portal e o raio da peca menos o raio
+		# do portal em repouso, quando a amostra esta dentro da cavidade.
+		var target:=String(shapes.get("target",""))
+		if target in ["oral","vaginal"] and ContactQuery.cavity_depth(p,r,shapes)>=0.0:
+			var portal_r:float=float(Dictionary(shapes.get("portal",{})).get("radius",0.))
+			var stretch:float=r-portal_r
+			if stretch>float(dent_targets.get(target,0.)):
+				dent_targets[target]=stretch
+	# Dent de pressao: o tip desejado (antes do clamp) dentro de um volume
+	# de regiao e o quanto a peca empurraria o tecido — a haste real fica
+	# na superficie, o morph mostra a pressao pretendida.
+	var press:=ContactQuery.query_point(desired,ContactQuery.TIP_RADIUS,shapes)
+	if not press.is_empty():
+		var region:=String(press.get("region",""))
+		var pen:float=float(press.get("penetration",0.))
+		if region.begins_with("breast"):
+			dent_targets["breast"]=maxf(float(dent_targets.get("breast",0.)),pen)
+		elif region.begins_with("glute"):
+			dent_targets["glute"]=maxf(float(dent_targets.get("glute",0.)),pen)
+		elif region=="chest":
+			dent_targets["breast"]=maxf(float(dent_targets.get("breast",0.)),pen)
 	if not deepest.is_empty():
 		var out:float=minf(float(deepest["penetration"]),ContactQuery.STEP_BUDGET)
 		contact_resolve_pushed+=1
@@ -2063,6 +2107,7 @@ func _reactions(dt:float)->void:
 	_mood("brow_tension",clampf((t-.55)/.45,0.,1.) if contact=="oral" else 0.)
 	_mood("blush",clampf(blush,0.,1.))
 	if oral_gape>.30 and contact=="oral":_oral_jaw(dt)
+	_dent(dt)
 	var rate:=3.5 if climax<=0. else 8.
 	for name in ease_morphs:
 		var values:Array=morph_cache.get(name,[])
@@ -2072,6 +2117,46 @@ func _reactions(dt:float)->void:
 		for item in values:item.mesh.set_blend_shape_value(int(item.index),next)
 	_apply_defaults()
 	blink(dt)
+
+## R5 dent: os alvos da consulta (dent_targets, em _resolve_piece) viram
+## morphs de pressao da regiao, com entrada rapida e saida lenta. O peso e
+## o maximo com os outros donos do morph — mas com os valores frescos deles,
+## nao com o alvo acumulado: `maxf` com o alvo acumulado e catraca (o morph
+## ficava no pico depois da peca sair — medido em R5-11). So escreve morphs.
+func _dent(dt:float)->void:
+	for region in ["oral","vaginal","breast","glute"]:
+		var target:float=float(dent_targets.get(region,0.))
+		var value:float=float(dent_values.get(region,0.))
+		var rate:float=DENT_IN_RATE if target>value else DENT_OUT_RATE
+		dent_values[region]=move_toward(value,target,dt*rate)
+	_dent_write("vaginal","VaginaOpen")
+	if face.has("mouth"):_dent_write("oral",String(face["mouth"]))
+	_dent_write("breast","Breast fix")
+	_dent_write("glute","Butt fix")
+
+func _dent_write(region:String,morph:String)->void:
+	if not morph_cache.has(morph):return
+	var w:float=clampf(float(dent_values.get(region,0.))/DENT_CAP,0.,1.)
+	match morph:
+		"VaginaOpen":
+			# Dono unico: atribui direto, sem catraca.
+			ease_morphs[morph]=w
+		"Breast fix":
+			# Pose (0,28 peito / 0,16 superficie) e toque, frescos.
+			var pose_amt:=0.
+			match _present_pose():
+				"chest":pose_amt=.28
+				"surface":pose_amt=.16
+			var touch:=touch_pull if touch_part.begins_with("breast") else 0.
+			ease_morphs[morph]=maxf(maxf(pose_amt,touch),w)
+		"Butt fix":
+			# Spread (variavel suavizada) e toque, frescos.
+			var touch2:=touch_pull if touch_part!="" and not touch_part.begins_with("breast") else 0.
+			ease_morphs[morph]=maxf(maxf(spread,touch2),w)
+		_:
+			# A boca: o humor atribui fresco todo tick em _reactions,
+			# entao o maxf com o alvo corrente nao e catraca.
+			ease_morphs[morph]=maxf(float(ease_morphs.get(morph,0.)),w)
 
 ## O maxilar cai junto da abertura: o queixo desce alguns milímetros pelo grip,
 ## então a boca abre de verdade e não só nos lábios. O ganho é macio para não
