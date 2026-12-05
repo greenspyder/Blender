@@ -1,14 +1,12 @@
 # ROSE 1.4.10 — Roadmap orientado por referências de vídeo
 
-Status: **planejamento e auditoria apenas — nada foi implementado, nenhuma
-branch criada, nenhum commit feito, nenhum teste alterado, nenhum ZIP gerado.**
-A Fase 3 não começou. Este documento é local (não está no repositório).
+Status: **planejamento e auditoria, atualizado em 2026-12-04 com o estado real da Fase 2.2 — R0, R1 e R2 concluídas, R3 em andamento.** A Fase 3 não começou. Este documento está no repositório (`docs/roadmap/` na branch `rose/buburosto-phase-2-2-refinement`, commit `c5c75b4`, empurrado para o remoto em 2026-12-04).
 
 | | |
 |---|---|
 | Repositório | `greenspyder/Blender` |
-| Branch | `rose/piece-initial-entry-1.4.10` |
-| Baseline | `5802b16a6c809e783c8920ce2d5dcc06bd31a9b3` |
+| Branch | `rose/buburosto-phase-2-2-refinement` (HEAD `3f6f607`, empurrada para o remoto em 2026-12-04) |
+| Baseline da fase | `5802b16a6c809e783c8920ce2d5dcc06bd31a9b3` |
 | Motor | Godot `4.7.2.stable.official.ed1daf0bf` |
 | Personagem prioritária | BUBUROSTO |
 | Fase atual | Phase 2.2 — BUBUROSTO Postural & Interaction Refinement |
@@ -18,6 +16,16 @@ A Fase 3 não começou. Este documento é local (não está no repositório).
 | Decisões pendentes | `phase-2-2/DECISIONS_D1_D5.md` (D1–D5) |
 | Referência de prone | `phase-2-2/PRONE_REFERENCE.md` + `prone-reference.jpg` |
 | Aparelho de referência | Samsung Galaxy S25 |
+
+## Atualização 2026-12-04 — estado da Fase 2.2
+
+- **R0, R1 e R2 concluídas; R3 em andamento; R4/R5/R6/R7 pendentes.** Branch `rose/buburosto-phase-2-2-refinement` criada a partir de `5802b16a`, 16 commits acima da baseline (8 da R1, 4 da R2, 4 de documentação), HEAD `3f6f607`, empurrada para o remoto.
+- **D1–D5 todas decididas por Lucas em 2026-12-04** (D1 joelhos, D2 correção na peça, D3 (c)+(d), D4 oral, D5 botão desabilitado). Ver §8.1.
+- **V4 confirma D1 (joelhos)** — a "divergência V4 vs. D1" da primeira versão estava errada e foi corrigida; ver §1 V4 e §1.10 item 6.
+- **Varredura em fps nativo (2026-12-04):** V3 com 4 pulsos de jato medidos; peça sem reação observável no clímax (R4-S8); frequências por regime (R4-S9); ciclo da peça com quadril quase parado em prone (R5-C6). Ver §6.1.
+- **Varredura de medição (2026-12-05):** lacunas G21, G16, G22+G18, G12+G15, G24, G23+G7 fechadas (áudio G1 fora por decisão do usuário). **V6-B ~3,0 Hz, C ~1,6 Hz, D ~2,78 Hz** (G21 — não há um único "~2 Hz"); **V5 quadril por trecho** (T1 ~1,03 s, T2 parado, T3 ~1,37 s, T4-close 0,50 s, T5/T6 deriva lenta — sem "~1,0 Hz constante" do quadril); **V8 pausa sem oscilação periódica** (patamar + recuo); **V5-T2 onset ~18,7 s**; **V6-E2 onset ~440,2 s** com filetes finos em voo (única gramática aérea de V6); **V6-A5 sem depósito** — [NÃO OBSERVÁVEL] a 360p; **expressão em dois regimes** (snap 1–3 q vs. rampa 0,6–1,0 s — R4-S3); **V8 sem travamento boca↔quadril, V7 com travamento em lag zero** (G15); **deformação aparente ~11–13%** da largura local (G24); **ponta de V3 com degrau único de −11,8%** através de P1, sem pulsação rítmica (G23); **marca abdominal de V1: anel oval estático** (G7 — desenho, não fluido; espiral vs. anel [NÃO OBSERVÁVEL]). Ver §6.1 e a spec §§6–7 (itens 25–33).
+- **Sandbox S2 entregue** (merge `ca6021d`): modelo de carga, estratégia de quadril, faixas por perfil; ajoelhar 3/8 ordem-dependente — não portar ainda. O porte para a ROSE entra como refinamento da R3/R5, quando o código chegar.
+- **Limite da R3 orientado por Lucas:** não implementar na ROSE o que o Claude Code fará no sandbox — mecanismo de ajoelhar/levantar, contato com CCD e modelo de carga ficam fora da R3; a R3 cobre só o específico da ROSE.
 
 ## O que este documento é — e o que não é
 
@@ -121,9 +129,7 @@ de transição: nenhuma corporal — só corte de câmera.
 meias longas pretas. **Uma única tomada, câmera fixa**, vista traseira de
 três-quartos, os 28,8 s inteiros — os 12 quadros são praticamente
 idênticos. Tronco inclinado para a frente, **mãos segurando o topo do
-encosto da cadeira** (dedos visíveis sobre o encosto), tronco próximo da
-horizontal, quadril elevado, pernas estendidas para trás com joelhos
-levemente flexionados; pés fora do enquadramento. Oscilação rítmica de
+encosto da cadeira** (dedos visíveis sobre o encosto), tronco inclinado para a frente sobre o encosto, quadril e coxas sobre o assento, joelhos bastante flexionados; pés fora do enquadramento. (Correção 2026-12-04: a personagem está **sentada/ajoelhada sobre o assento da cadeira, de frente para o encosto** — as formas pálidas alongadas na borda esquerda, lidas antes como pernas dela, são as pernas do parceiro em POV; a hipótese "pernas estendidas para trás" é refutada.) Oscilação rítmica de
 pequena amplitude centrada no quadril; as mãos **não soltam o encosto**;
 a cabeça permanece virada de lado. Não há entrada na pose, saída dela,
 troca de câmera ou segundo personagem visível (o parceiro/peça aparece
@@ -260,9 +266,9 @@ transições (`chest_close→prone`, `low_front→prone`) com o corpo dobrado,
 vs. pelve 0,177 m na prone direta (dentro da faixa do teste, mas sem
 demonstrar o elevado). O vídeo mostra **quadril elevado + tronco
 horizontal + corpo estendido** simultaneamente — os três juntos, não um de
-cada vez. Apoios: peito/abdômen/coxas apoiados na superfície; braços
+cada vez. Apoios: joelhos apoiados na superfície sustentando o quadril, peito apoiado; braços
 estendidos para a frente com as mãos no lençol (apoio secundário,
-estabiliza o ombro e impede rolamento lateral); pernas estendidas atrás.
+estabiliza o ombro e impede rolamento lateral); canelas estendidas para trás a partir dos joelhos.
 Sem os joelhos como apoio, o alvo elevado é inalcançável
 só por referência (diagnóstico H-P0-2) — este vídeo é a evidência visual
 de que o apoio nos joelhos é parte da pose, não um detalhe. Articulações
@@ -272,13 +278,11 @@ flexão à frente (~180°, braços estendidos); cervical com rotação lateral
 mantida (rosto de lado). Contato: peça em eixo horizontal traseiro,
 alinhada ao quadril elevado; o ponto de contato acompanha a oscilação
 vertical do quadril. Regiões de colisão críticas: nádegas/quadril ↔ peça;
-coxas ↔ cama; peito ↔ cama. Estabilidade: o corpo não deriva lateralmente
+joelhos ↔ cama; peito ↔ cama. Estabilidade: o corpo não deriva lateralmente
 nem gira sobre o eixo longitudinal — a cabeça virada de lado e os braços
 estendidos funcionam como estabilizadores anti-rolamento.
 
-**(d) Confirmações necessárias.** **D1 restante:** o que sustenta
-fisicamente o quadril elevado (corpo de apoio novo, cunha, travesseiro) e
-os valores-alvo de altura da pelve e orientação do tronco. O vídeo mostra
+**(d) Confirmações necessárias.** **D1 — apoio decidido em 2026-12-04 (joelhos); valores-alvo medidos na R2** (pelve 0,400 m, tronco −0,493, joelho 108°). Resta a ancoragem de cadeia fechada que faz os joelhos carregarem o peso de fato (na R2 eles pairam ~0,10 m). O vídeo mostra
 *que* o quadril está elevado, não *quanto* em metros nem *sobre o quê*.
 Altura do quadril em relação ao peito (diferença vertical peito↔quadril)
 — não extraível sem escala; medir no projeto com a BUBUROSTO como
@@ -289,18 +293,13 @@ e este vídeo não as cobre.
 
 **Critérios verificáveis.** Tronco horizontal (±10° do plano da cama) ao
 longo de toda a pose. Quadril: ponto mais alto do corpo; pelve acima do
-peito (diferença a quantificar em `leg`). Extensão: pernas alinhadas ao
-tronco (joelho ~0–10° de flexão); sem enrolamento. Braços: estendidos para
+peito (diferença a quantificar em `leg`). Extensão: tronco estendido, coxas em ângulo acentuado do quadril até os joelhos (joelho ~108°), canelas estendidas para trás sobre a cama; sem enrolamento. (Correção 2026-12-04: a primeira versão dizia joelho ~0–10° — errado; o joelho flexionado é o que sustenta o quadril.) Braços: estendidos para
 a frente, mãos no lençol, sem flutuação. Rolamento: sem rotação lateral do
 tronco durante a oscilação. Contato peça: eixo horizontal traseiro; sem
 penetração visível peça↔quadril; sem teletransporte. Deriva: sem
 deslocamento líquido do corpo em 27 s.
 
-**Mapeamento ROSE.** Existe: `prone` (posição) — mas o **alvo visual não
-é atingido** hoje (corpo dobrado/enrolado nas transições; prone direta
-"passa" no teste da Rosé sem ser prone). Não existe: corpo de apoio sob
-peito/quadril; transição de entrada que preserve a extensão (P0 da Fase
-2.2). Exige do contato: ponto de contato da peça acompanhando a oscilação
+**Mapeamento ROSE.** **R2 concluída em 2026-12-04:** o alvo visual foi atingido — causa raiz era o giro `Rx(−90°)` autorado para a Rosé (frente −Z) deitando a BUBUROSTO (frente +Z) de costas; corrigido espelhando o giro por rig. Prone direto: pelve 0,45–0,47 m, tronco −0,25 a −0,39, `peito_up` −0,57 a −0,73; suíte própria da BUBUROSTO 0/0 (8 falhas com o código antigo revertido). Limitação: joelhos pairam ~0,10 m sem carregar peso. Não existe: transição de entrada que preserve a extensão em todos os casos (prone de retorno ainda falha no teste da Rosé — ver §3.2). Exige do contato: ponto de contato da peça acompanhando a oscilação
 vertical do quadril; colisão quadril↔peça sem penetração; apoio
 nos joelhos e no peito (joelhos↔cama, peito↔cama). Exige de transição: entrada em prone (não
 coberta pelo vídeo) e saída (`prone→stand_lean`, que hoje se recupera
@@ -669,7 +668,7 @@ com gestos. Exige de transição: nenhuma.
    (V6-E, N4, backlog).
 6. **V4 é o alvo de prone, confirmado como cena inteira** (não só um quadro):
    tronco horizontal, quadril como ponto mais alto, corpo estendido, braços
-   à frente, apoio nos joelhos. Ele confirma D1 (joelhos); faltam os valores-alvo e as transições de entrada.
+   à frente, apoio nos joelhos. Ele confirma D1 (joelhos); os valores-alvo foram medidos na R2 (pelve 0,400 m, tronco −0,493, joelho 108°). Faltam as transições de entrada em todos os casos e a ancoragem dos joelhos (na R2 eles pairam ~0,10 m sem carregar peso).
 7. **Apoios são o ponto mais fraco da evidência.** Em V2 (pés), V3 (tudo
    abaixo do tronco), V5 (braços), V8 (joelhos/mãos) os apoios não são
    visíveis. Nenhuma especificação de apoio pode ser fechada só com estes
@@ -695,23 +694,23 @@ parâmetros/dados específicos dela.
 
 | Experiência (vídeos) | Sistema ROSE | Estado | O que falta / dependência |
 |---|---|---|---|
-| Prone horizontal deitada, quadril mais alto, corpo estendido (V4) | Base 8, `tick()` de piso, `fit_floor_reference`, transição 2,6 s, `pose:"prone"` | **Corrigir** | Apoio físico sob peito/quadril (D1); cadeia de deitado só aplica orientação na pelve; joelho de chão 0,22 sem gate segura a pelve alta nas transições; pernas em FK sem alvo de pé; teste não mede orientação do tronco. Depende de D1. |
+| Prone horizontal deitada, quadril mais alto, corpo estendido (V4) | Base 8, `tick()` de piso, `fit_floor_reference`, transição 2,6 s, `pose:"prone"` | **Corrigir** | R2 concluída (2026-12-04): giro espelhado por rig (causa raiz); pelve direta 0,45–0,47 m; suíte própria 0/0. Falta: ancoragem de cadeia fechada — joelhos pairam ~0,10 m sem carregar peso; joelho de chão com gate na orientação do tronco (R2); pernas com memória semeada (R2); IK de pé no chão tentada em 3 variantes e revertida (não serve para bruços). |
 | Prone: peça em eixo horizontal acompanhando oscilação vertical do quadril (V4) | Peça analítica (`tip` vs âncora), `_place_attached`, `approach` | **Não existe** (como contato) | Contato peça–corpo não existe; ponto fixo vs. segmento que oscila. Depende de D2/D3 (R5). |
 | Inclinada em pé, mãos nas coxas, oscilação do quadril (V1) | `stand_lean` (base 0), `adjust_reference` (lombar +16°, peito +18°, cabeça −6°) | **Existe** (direta) / **Corrigir** (transição) | Direta correta no headless da BUBUROSTO (tronco 0,977, pés no chão). Defeito é de transição: `floor_pose` travado, Recovery, raiz virtual/`foot_goals` (H-P1-1–H-P1-5). Mãos nas coxas: apoio ou repouso — a confirmar. |
 | Inclinada sobre encosto, tronco horizontal, mãos agarradas (V2) | `chair` (sentada) + `place_pose_support` (só assento) | **Não existe** (variante) | Variante nova de `chair` ou pose nova (N3). Exige encosto como corpo estático com altura/posição conhecidas (alvo de IK das mãos) + trava de deriva da pelve (caso de teste mínimo). |
-| Oral em POV frontal, cabeça ao longo do eixo da peça (V3, V7) | `low_front` + zona oral; `_mouth_point` medido na malha; `_place_attached`; `_oral_track`; autonomia oral | **Corrigir** | Modo oral é o mais completo do jogo; defeitos pontuais: toque na haste falha no 5802 (H-P4-1), `manual_override` permanente (H-P4-2), caixas de contato vs. `_real_contact` diferentes (H-P4-3), harness do teste de clímax sem `zone_mode` (H-P4-4). Altura do alvo da cabeça em `low_front` precisa virar parâmetro. |
+| Oral em POV frontal, cabeça ao longo do eixo da peça (V3, V7) | `low_front` + zona oral; `_mouth_point` medido na malha; `_place_attached`; `_oral_track`; autonomia oral | **Corrigir** | Modo oral é o mais completo do jogo; defeitos pontuais: H-P4-1 **resolvido na R2** (3 falhas orais sumiram; entrada 24→21); `manual_override` permanente (H-P4-2), caixas de contato vs. `_real_contact` diferentes (H-P4-3), harness do teste de clímax sem `zone_mode` (H-P4-4). Altura do alvo da cabeça em `low_front` precisa virar parâmetro. |
 | Oral de perfil, mesmo pose, outra câmera (V9) | Mesma `low_front` + zona oral; câmera de estação (`want()`) | **Ampliar** (teste) | Nada de pose — mas o perfil como enquadramento de referência para validar alinhamento é requisito de teste (o POV frontal esconde desvios de eixo). Teste de troca de câmera no loop. |
 | Apresentação do tronco para a câmera (V1, V3, V6-A, V7) | `present("chest")`, `_present_point`, `_show_chest(.28)`, `_presentation_hands`, morphs `CHEST_MORPHS` | **Corrigir** | Existe e passa no teste, mas `_present_point("chest")` está fora do canal mamário (C15: teste e diagnóstico divergem sobre "entre os seios"). Apresentação como gesto sobreposto (inclinação reversível) vs. troca de pose — especificar. |
-| Curvada em quatro apoios, POV traseiro, rosto visível (V5, V6-C) | `rear` (base 3), `rear_horizontal()`, câmera traseira, `hold_stance` | **Corrigir** | Rear assenta com os dois pés por 720 quadros, estado 1. Falta: estabilidade (deriva 5 cm) + gesto de cabeça virada (~180° de yaw cervical — medir o limite do rig; N2) + desacoplamento cabeça↔tronco (olhar fixo na câmera durante a oscilação). |
+| Curvada em quatro apoios, POV traseiro, rosto visível (V5, V6-C) | `rear` (base 3), `rear_horizontal()`, câmera traseira, `hold_stance` | **Corrigir** | Rear assenta com os dois pés por 720 quadros, estado 1. Falta: estabilidade (deriva 5 cm) — em correção na R3; gesto de cabeça virada (~180° de yaw cervical — R0 mediu: máximo +51,05°, cadeia ~128°, fallback N2 necessário) + desacoplamento cabeça↔tronco (olhar fixo na câmera durante a oscilação). |
 | Curvada sobre cama com espelho mostrando o rosto (V8) | `rear` + câmera traseira | **Não existe** (face-cam) | Espelho/face-cam simultânea ao `rear` (N2: segunda câmera vs. cabeça virada vs. corte). Contato transitório de mão externa no quadril (entra, toca, sai). Pico de velocidade da oscilação do quadril sem perda de contato. |
-| Supina de pernas para cima (V6-D) | Base 7 (`tick()` de piso, pitch −8°) — mas `surface` será depreciada | **Não existe** (pose nova) | Pose inteiramente nova (N1: 2.2 ou backlog?). Exige sustentar pernas no ar (torque de quadril mantido contra a gravidade, sem apoio) — problema inverso ao de prone. A base 7 sobrevive via menu "Base do corpo", mas não é esta pose. |
+| Supina de pernas para cima (V6-D) | Base 7 (`tick()` de piso, pitch −8°) — `surface` foi depreciada na R1 | **Não existe** (pose nova) | Pose inteiramente nova (N1: 2.2 ou backlog?). Exige sustentar pernas no ar (torque de quadril mantido contra a gravidade, sem apoio) — problema inverso ao de prone. A base 7 sobrevive via menu "Base do corpo", mas não é esta pose. |
 | Mão segurando a peça, pegada contínua (V7) | `procedural_hands` (visuais, sem força); `_drag_part` / `apply_grip` | **Ampliar** | Mãos são visuais; a pegada ativa exige IK da mão com alvo móvel na peça + coordenação mão–cabeça (N5). A mão é contato da personagem, não da peça. |
 | Mão na cabeça, contato contínuo que acompanha (V9) | `procedural_hands` (visuais) | **Ampliar** | Ponto de contato mão↔cabeça acompanhando a cabeça (mesmo padrão "todo contato mantido acompanha o segmento que toca"). Mão livre com gestos próprios (dedo levantado → repouso). |
 | Contato de mão externa breve no quadril (V8 q.5) | `hip_contact.gd` (toque de quadril por elipsoide) | **Corrigir** | Elipsoide medido na Rosé, reutilizado na BUBUROSTO sem re-medição. Contato transitório (entra/toca/sai) não existe como conceito. Ambiguidade: mão externa ou da própria personagem (incerteza 9). |
-| Transições entre poses (nenhum vídeo cobre) | `start_pose_transition` / `blend_from`, durações por posição, `postural_memory`, `observe_recovery` | **Corrigir** | Transições `chest_close→prone` e `low_front→prone` são o problema medido (pelve 0,446–0,459 m, corpo dobrado); saída do chão para `stand_lean` é defeito de transição. **Nenhuma referência nos vídeos** — especificar por decisão de produto + medição, não por vídeo. |
+| Transições entre poses (nenhum vídeo cobre) | `start_pose_transition` / `blend_from`, durações por posição, `postural_memory`, `observe_recovery` | **Corrigir** | R2 corrigiu `chest_close→prone` e `low_front→prone` (pelve 0,43–0,45 m, tronco −0,25 a −0,34); prone de retorno ainda falha no teste da Rosé. Saída do chão para `stand_lean` é defeito de transição — em correção na R3. **Nenhuma referência nos vídeos** — especificar por decisão de produto + medição, não por vídeo. |
 | Troca de câmera sem tocar na pose (V1, V3, V5, V6, V7, V9) | Câmera de estação (`want()`), `camera_overlay.gd` (`framing`, `station_push`/`station_gap`), `attach_to` | **Corrigir** | `attach_to` reparenteia o `pivot` da peça à **câmera**: qualquer movimento de câmera arrasta a peça junto — o oposto do que os vídeos exigem. Invariante nova: câmera ≠ pose (teste: trocar a câmera no meio de um loop, pose idêntica). |
 | Expressão facial acoplada à intensidade (V1, V3, V6-A, V7, V9) | `_reactions`, morphs, `buburosto_vitality.gd`, `observation.gd` | **Corrigir** | Reações existem, mas leem `oral_inside`/`depth`, que falham quando a zona está errada (H-P4-4). A expressão só será confiável quando o estado lógico corresponder ao físico (P4). Canal expressão↔intensidade separado do rig corporal. |
-| Contato contínuo sem clipping, em qualquer pose | XPBD (tecido, varrido) + corpos rígidos + peça analítica (ponto vs âncora) | **Não existe** (peça–corpo) | Três sistemas que não se falam; peça sem volume/varredura/resolução; autoridade invertida (contato puxa o corpo até a peça). Ver §5. Depende de D2/D3. |
+| Contato contínuo sem clipping, em qualquer pose | XPBD (tecido, varrido) + corpos rígidos + peça analítica (ponto vs âncora) | **Não existe** (peça–corpo) | Três sistemas que não se falam; peça sem volume/varredura/resolução; autoridade invertida (contato puxa o corpo até a peça). Ver §5. D2/D3 decididas em 2026-12-04 (correção na peça; (c)+(d)). R5 por último, após R2–R4 estáveis. |
 | Duas peças simultâneas (V6-E) | Peça única (`pivot`/`tip`/`base`) | **Não existe** | Fora de escopo da Fase 2.2 (N4, backlog explícito). Exigiria duas instâncias de contato com alvos distintos. |
 | Estabilidade durante a oscilação, sem deriva (V2, V5, V8) | `support_response`, `postural_memory`, Recovery, `hold_stance` | **Corrigir** | Deriva de rear medida (5 cm em 600 quadros, sem decaimento). Hipóteses H-P2E-1–H-P2E-6, nenhuma confirmada. V2 é o caso de teste mínimo (câmera fixa, pose única). |
 | Recuperação após manipulação | Recovery (estado 4), `postural_hold`, `postural_memory` | **Corrigir** | Recovery sequestra a saída do chão (H-P1-2); memória nunca resetada em `select_position` (H-P2E-2). Nenhum vídeo mostra recuperação corporal — especificar por medição. |
@@ -748,6 +747,8 @@ medida, não de ausência de sistema.** Nada foi validado no Galaxy S25:
 diagnóstico, que dizia "em branco": o arquivo tem 2.438 bytes, está
 não-preenchido); a única evidência de aparelho é a foto do prone enrolado.
 
+**Atualização 2026-12-04:** os parágrafos acima são o retrato da auditoria no `5802b16a`. Desde então: branch `rose/buburosto-phase-2-2-refinement` criada, R0/R1/R2 concluídas, HEAD `3f6f607`, empurrada para o remoto. A suíte própria da BUBUROSTO existe (`tests/buburosto_postural_fidelity_test.gd`, 0/0); a evidência de aparelho continua sendo só a foto do prone enrolado — nada foi validado no S25.
+
 ### 3.2 Problemas estruturais (do diagnóstico, confirmados pela auditoria)
 
 1. **Prone não deita (P0, o mais grave).** Nas transições a pelve
@@ -760,7 +761,7 @@ não-preenchido); a única evidência de aparelho é a foto do prone enrolado.
    normal quando apoiada; torque de pelve 113 N·m vs 150 padrão); pernas em
    FK puro sem alvo de pé + memória de perna que solta. V4 mostra o que
    falta: apoio nos joelhos (joelhos na cama sustentando o quadril) + braços à
-   frente como anti-rolamento.
+   frente como anti-rolamento. **Resolvido na R2 (2026-12-04):** a causa raiz era o giro `Rx(−90°)` autorado para a Rosé (frente −Z) deitando a BUBUROSTO (frente +Z) de costas; corrigido espelhando o giro por rig. Prone direto: pelve 0,45–0,47 m, tronco −0,25 a −0,39, `peito_up` −0,57 a −0,73; suíte própria 0/0 (8 falhas com o código antigo revertido). Limitação: joelhos pairam ~0,10 m sem carregar peso; ancoragem de cadeia fechada é trabalho futuro.
 2. **Contato peça–corpo não existe.** A peça é um `Node3D` cinemático com
    um ponto (`tip`) medido contra âncoras; sem volume, varredura, normal
    ou resolução. O único sensor é um `Area3D` de detecção (duas esferas
@@ -772,16 +773,15 @@ não-preenchido); a única evidência de aparelho é a foto do prone enrolado.
    superfície corporal (`mechanics/moving_contact.gd`,
    `dynamic/contact.gd`, `mechanics/soft_tissue.gd`) sem uso no caminho
    peça–corpo.
-3. **A autoridade do contato está invertida (D2).** Hoje o contato puxa o
-   corpo até a peça. Cada opção de arquitetura pressupõe uma resposta
+3. **A autoridade do contato está invertida (D2 — decidida em 2026-12-04: a correção age na peça; remover o puxão do corpo).** Hoje o contato puxa o
+   corpo até a peça — o código ainda puxa; a remoção é a R5. Cada opção de arquitetura pressupõe uma resposta
    diferente para "a correção age na peça, no corpo, ou em ambos, e em que
    ordem" — e a inversão atual contamina qualquer medição de contato.
-4. **A evidência quantitativa é da personagem errada.** 9 das 11 suítes
+4. **A evidência quantitativa é da personagem errada.** 11 das 13 suítes
    rodam na Rosé por omissão (perfil padrão `rig/rose_131.tres`); só
-   `hip_contact_gameplay_test` e `stability_hotfix_test` rodam na
-   BUBUROSTO. Postura 15→7, entrada 21→24, 3 orais novas — tudo medido na
+   `stability_hotfix_test` e a suíte própria da BUBUROSTO rodam nela. Postura 15→7, entrada 21→24, 3 orais novas — tudo medido na
    Rosé. A sonda da fase 2.2 é a primeira medição direta das 6 poses na
-   BUBUROSTO no 5802.
+   BUBUROSTO no 5802. **Atualização 2026-12-04 (R2):** a suíte própria da BUBUROSTO existe e passa 0/0, com faixas medidas nela (prone pelve 0,38–0,52 m, `chest_up < −0,40`). As outras 11 suítes continuam rodando na Rosé por omissão.
 5. **Estados de interação não correspondem ao físico (P3/P4).**
    `_presenting()` é verdadeiro em toda posição com chave `pose`, mesmo
    sem apresentação — zera `oral_feed` e desliga grip/`_lean`/autonomia
@@ -795,8 +795,8 @@ não-preenchido); a única evidência de aparelho é a foto do prone enrolado.
    5,0 cm em x e 5,1 cm em z em 600 quadros após assentar, sem decaimento
    (limit-cycle ou deriva sustentada). Stand lean: direta correta, saída
    do chão quebrada (`floor_pose` travado durante a transição, Recovery
-   sequestrando a virada, raiz virtual/`foot_goals` obsoletos).
-7. **Surface será depreciada — e o tronco dela não se resolve removendo-a.**
+   sequestrando a virada, raiz virtual/`foot_goals` obsoletos). **Em correção na R3 (2026-12-04).**
+7. **Surface depreciada na R1 (botão desabilitado como "depreciada") — e o tronco dela não se resolve removendo-a.**
    Tronco direto fora da faixa nos dois commits (+0,09 no 5802, faixa <
    −0,02), indistinguível do prone (diferença 0,01, precisa > 0,2). O
    assistente 0,22 do 5802 **não** é exclusivo da surface (vive no ramo
@@ -810,10 +810,10 @@ não-preenchido); a única evidência de aparelho é a foto do prone enrolado.
 ### 3.3 Dependências (ordem em que as coisas travam)
 
 ```
-D1 (prone: alvo + apoio) ──→ R2 prone ──→ R2 suíte BUBUROSTO ──→ R7
-D4 (low_front: oral/vaginal) ──→ R4 low front
-D5 (Surface: omitir/desabilitado) ──→ R1 depreciação ──→ R2 suíte, roteiro S25, rascunho da suíte
-D2 (autoridade do contato) ──→ D3 (arquitetura) ──→ R5 contato (por último)
+D1 (prone: alvo + apoio) ──→ R2 prone ──→ R2 suíte BUBUROSTO ──→ R7  [D1 decidida 2026-12-04; R2 concluída]
+D4 (low_front: oral) ──→ R4 low front  [D4 decidida 2026-12-04]
+D5 (Surface: desabilitado) ──→ R1 depreciação ──→ R2 suíte, roteiro S25, rascunho da suíte  [D5 decidida; R1 concluída]
+D2 (autoridade: peça) ──→ D3 (arquitetura (c)+(d)) ──→ R5 contato (por último)  [D2/D3 decididas 2026-12-04]
 R0 instrumentação ──→ R2/R3/R4 (sondas apontam o motor antes de mexer)
 R2 (prone) ──→ R4 rear-alinhamento (âncoras giram com o tronco) e H-P4-1 (oral depende da geometria do corpo)
 R4 (low_front: _presenting) ──→ apresentação/grip/_lean/autonomia/reações em TODAS as posições com pose
@@ -823,25 +823,24 @@ R5 (contato) ──→ R2–R4 estáveis primeiro (não misturar causas)
 
 Dependências transversais: o motor de chão é compartilhado por
 surface/oral/prone — mudar o joelho de chão move a regressão oral e a
-postura; medir as 11 suítes a cada commit, não só no fim.
+postura; medir as 13 suítes a cada commit, não só no fim.
 `_presenting()` é lido em 8 lugares — mudar sua semântica exige regressão
 de apresentação em todas as posições com `pose`. `fit_skin_contact` é
 one-shot no `_ready`: morphs depois da inicialização não realimentam o
 colisor físico. A peça roda por último no tick: o corpo se move no tick
 seguinte sem consultar a peça. Uma única corrida por commit em todas as
 fases até aqui — repetir as suítes-chave duas vezes na 2.2 para estimar
-variação entre execuções.
+variação entre execuções. **Medido na R2: 13 suítes × 2 corridas com logs byte-idênticos — determinístico, sem flakiness.**
 
 ### 3.4 Riscos
 
 - **Motor de chão compartilhado:** corrigir o joelho de chão para o prone
-  pode mover a regressão oral e a postura. Mitigação: 11 suítes a cada
+  pode mover a regressão oral e a postura. Mitigação: 13 suítes a cada
   commit + sonda de prone por quadro.
 - **A suíte nova da BUBUROSTO pode mostrar que ela nunca passou nos
   critérios da Rosé.** Tratar como achado, não como motivo para afrouxar
-  faixas (VALIDATION.md: não afrouxar asserção para ficar verde).
-- **Contato sem D2/D3 vira retrabalho.** A inversão de autoridade precisa
-  de decisão antes do código.
+  faixas (VALIDATION.md: não afrouxar asserção para ficar verde). **Resolvido (R2, 2026-12-04): a suíte existe, 0/0, com faixas medidas na BUBUROSTO.**
+- **Contato sem D2/D3 vira retrabalho.** **D2/D3 decididas em 2026-12-04 (correção na peça; (c)+(d)).**
 - **Generalizar o contato cedo demais.** Provar primeiro na BUBUROSTO,
   depois extrair o compartilhado.
 - **Desempenho no S25 desconhecido.** Nenhuma medição no aparelho de
@@ -852,11 +851,8 @@ variação entre execuções.
   headless (SIGTERM após ~28 min, `snap()` aguarda `frame_post_draw` sem
   renderização). Capturas posturais headless precisam de outro caminho
   (sonda numérica + S25).
-- **Variação entre execuções desconhecida.** Diferenças de 1–3 falhas
-  entre commits podem ser ruído; nenhuma suíte foi repetida.
-- **Yaw cervical pode não alcançar a cabeça virada (V5/V6-C).** Medir o
-  limite do rig antes de prometer o gesto; fallback é face-cam ou corte
-  (N2).
+- **Variação entre execuções desconhecida.** **Medida na R2: regressão 13 suítes × 2 corridas com logs byte-idênticos — determinística.**
+- **Yaw cervical pode não alcançar a cabeça virada (V5/V6-C).** **Medido na R0: yaw máximo cabeça-vs-peito +51,05°, cadeia total ~128° contra ~180° necessários — o fallback (N2) é necessário.**
 - **Supina de pernas para cima (V6-D) é pose nova com sustentação de
   membros no ar.** Se entrar na 2.2, é trabalho de porte parecido com o
   do prone, no sentido inverso.
@@ -887,6 +883,7 @@ no Galaxy S25.
 | Aceite | D1–D5 respondidas por escrito; sondas reproduzem os números-base; yaw cervical medido; ganho de arraste medido |
 | Risco | Baixo — nada de jogo muda |
 | Validação | Headless |
+| Status (2026-12-04) | **Concluída.** D1–D5 decididas por Lucas; sondas medidas (yaw cervical máximo +51,05°, cadeia ~128° vs ~180° — fallback N2 necessário; ganho de arraste rear 1,755 mm/px, oral 0,921 mm/px; joelhos assentam ~110–115° com torque ~31% do teto — bloqueio geométrico, não de torque). |
 
 ### R1 — Depreciação da Surface + higiene documental
 
@@ -898,10 +895,11 @@ no Galaxy S25.
 | Sistemas | `gameplay/sex_positions.gd`, `gameplay/ui/actions_view.gd`, `gameplay/gameplay.gd` (select_position, save), `tests/postural_fidelity_test.gd`, `tests/presentation_position_test.gd`, `tests/stability_hotfix_test.gd`, `tests/posture_capture.gd` |
 | Dependências | D5 (omitir botão ou desabilitado); R0 (decisão) |
 | Implementação | Flag `"deprecated":true` na entrada `"surface"` (`sex_positions.gd:28`); `list_playable()` filtrado (não mudar `list()`, que continua o registro completo); `actions_view.gd:30,132` usa `list_playable()`; guardas em `select_position` e em `select()`; guarda na restauração de save (sem ele, um save antigo ressuscita a posição); `save_preferences()` grava `"free"` se depreciado. **Não tocar:** `ORDER`, `BASES[7]`, ramos `gameplay.gd:482,521,564,569` e `adult_interaction.gd:2023,2117` (código morto, inofensivo, útil se revertida). Atualizar os 4 arquivos de teste que referenciam surface; `adaptive_pose_control_test.gd` **não** muda (testa a base 7, que sobrevive). Atualizar o roteiro S25 (item 1: "Surface direta") e o rascunho da suíte (que mantém o critério de tronco negativo da surface e o check surface≠prone). Registrar a decisão em CHECKPOINT.md (hoje em zero arquivos) |
-| Testes | Teste novo de depreciação: surface fora do menu, rejeitada por `select_position`, rejeitada na restauração de save, base 7 intacta, demais poses intactas. 11 suítes sem regressão (repetir 2×) |
+| Testes | Teste novo de depreciação: surface fora do menu, rejeitada por `select_position`, rejeitada na restauração de save, base 7 intacta, demais poses intactas. 12 suítes (11 + depreciação) sem regressão (repetir 2×) |
 | Aceite | Surface não acessível pelo jogador nem acionada indiretamente; base 7 funciona; nenhum outro teste quebra |
 | Risco | Baixo — mecanismo mapeado; o maior risco é esquecer o guarda do save ou apagar a base 7 por engano |
 | Validação | Headless + S25 (menu sem a posição) |
+| Status (2026-12-04) | **Concluída.** 8 commits acima de `5802b16a` (HEAD `e5d7cdd`); botão renderizado desabilitado como "depreciada" (D5); `surface_deprecation_test` 0/0; sem regressão de produto confirmada. |
 
 ### R2 — Prone fundamental + suíte postural própria da BUBUROSTO
 
@@ -911,12 +909,13 @@ no Galaxy S25.
 | Objetivo | A BUBUROSTO deita de bruços como em V4 — tronco horizontal, quadril como ponto mais alto, corpo estendido, pernas acompanhando, postura estável depois de soltar os controles — e isso é provado por uma suíte própria dela, não pela da Rosé |
 | Referências | V4 (alvo canônico); `prone-reference.jpg`; diagnóstico §§2, 9, 13 |
 | Sistemas | `gameplay/gameplay.gd:487-577` (`tick()`, `fit_floor_reference()`), `rig/active/active_body.gd:304-308` (joelho de chão), `rig/active/postural_memory.gd:173-246` (pernas no chão), `rig/full_body_pose.gd:101` (IK de perna), `tests/buburosto_postural_fidelity_test.gd` (novo) |
-| Dependências | D1 (apoio físico + altura/tronco-alvo); R0 (sondas); R1 (suíte sem surface) |
-| Implementação | Conforme D1: se elevado, inclui o corpo de apoio físico (novo corpo estático na cena — decisão de arquitetura, não só parâmetro; o apoio precisa elevar a pelve em relação ao apoio do peito, não só elevar o corpo inteiro — em V4 o peito está apoiado na cama e o quadril acima dela). Corrigir a cadeia de deitado: orientação aplicada além da pelve; pernas com alvo de pé no chão (IK de perna no chão); memória de perna sem soltar. **Não** resolver só elevando a referência espacial; não chamar os grips proibidos. Suíte nova seguindo `BUBUROSTO_POSTURAL_SUITE_DESIGN.md`: 6 poses (5 após R1, sem surface), visita direta + 30 transições, assentamento, assinatura (y, tronco, apoio, pés, mãos, base), repetição `dy < 0,12` / `dtrunk < 0,28`, troca de personagem padrão de `stability_hotfix_test.gd`, falha explícita se não for BUBUROSTO. **Faixas medidas na BUBUROSTO, não copiadas da Rosé** — inclui medir o alvo de prone (D1) e a orientação real do tronco (`pelve_up`/`peito_up`, direção peito→pelve vs chão), não só altura da pelve. Transições cobertas: `chest_close→prone`, `low_front→prone`, `prone→stand_lean` |
-| Testes | Suíte nova roda na BUBUROSTO, concorda com o aparelho, repetição (duas corridas no mesmo commit). Critérios de V4: tronco horizontal (±10° do plano da cama); quadril ponto mais alto (pelve acima do peito, diferença quantificada em `leg`); pernas alinhadas ao tronco (joelho ~0–10°); braços estendidos à frente, mãos no lençol; sem rolamento lateral; sem deriva em 27 s |
+| Dependências | D1 decidida (joelhos + valores-alvo medidos na R2); R0 (sondas); R1 (suíte sem surface) |
+| Implementação | Conforme D1 (decidida em 2026-12-04: os próprios joelhos, sem corpo externo): causa raiz encontrada e corrigida — o giro `Rx(−90°)` era da Rosé (frente −Z) e deitava a BUBUROSTO (frente +Z) de costas; espelhado por rig. Joelho de chão com gate na orientação do tronco; memória de perna semeada; IK de pé no chão tentada em 3 variantes e revertida (não serve para bruços — ver R2_C4). Corrigir a cadeia de deitado: orientação aplicada além da pelve; pernas com alvo de pé no chão (IK de perna no chão); memória de perna sem soltar. **Não** resolver só elevando a referência espacial; não chamar os grips proibidos. Suíte nova seguindo `BUBUROSTO_POSTURAL_SUITE_DESIGN.md`: 5 poses (sem surface), visita direta + 20 transições, assentamento, assinatura (y, tronco, apoio, pés, mãos, base), repetição `dy < 0,12` / `dtrunk < 0,28`, troca de personagem padrão de `stability_hotfix_test.gd`, falha explícita se não for BUBUROSTO. **Faixas medidas na BUBUROSTO, não copiadas da Rosé** — inclui medir o alvo de prone (D1) e a orientação real do tronco (`pelve_up`/`peito_up`, direção peito→pelve vs chão), não só altura da pelve. Transições cobertas: `chest_close→prone`, `low_front→prone`, `prone→stand_lean` |
+| Testes | Suíte nova roda na BUBUROSTO, concorda com o aparelho, repetição (duas corridas no mesmo commit). Critérios de V4: tronco horizontal (±10° do plano da cama); quadril ponto mais alto (pelve acima do peito, diferença quantificada em `leg`); tronco estendido, coxas em ângulo acentuado até os joelhos (joelho ~108°), canelas para trás; braços estendidos à frente, mãos no lençol; sem rolamento lateral; sem deriva em 27 s |
 | Aceite | Prone direta e após `chest_close`/`low_front` atingem o alvo de V4 na BUBUROSTO, medidas pela suíte nova; captura S25 em ângulo equivalente a V4 (lateral-traseira, levemente elevada) confirma o mesmo corpo |
 | Risco | Alto — mecanismo central do P0, toca o motor de chão compartilhado com surface/oral; regressão postural é o modo de falha esperado. A suíte nova pode expor que a BUBUROSTO nunca passou nos critérios da Rosé — tratar como achado |
 | Validação | Headless (sonda + suíte, 2×) + S25 (captura em ângulo equivalente a V4) |
+| Status (2026-12-04) | **Concluída.** 4 commits (`67e7ad2`, `5494378`, `e832a02`, `d1766ca`); prone direto pelve 0,45–0,47 m, tronco −0,25 a −0,39, `peito_up` −0,57 a −0,73 (referência: pelve 0,400 m, tronco −0,493, joelho 108°); suíte nova 0/0 nas 2 corridas, 8 falhas com o código antigo revertido; entrada da peça 24→21 (3 orais sumiram; 1 falha nova: "ação cíclica aceita na cadeira"); regressão 39 falhas/corrida, determinística. **Limitação:** joelhos pairam ~0,10 m sem carregar peso — ancoragem de cadeia fechada é trabalho futuro. Sem validação no S25. |
 
 ### R3 — Estabilidade e transições: rear não deriva, stand_lean sobrevive à saída do chão
 
@@ -926,12 +925,13 @@ no Galaxy S25.
 | Objetivo | Rear mantém a pose sem deriva contínua; transições de saída do chão chegam a `stand_lean` com a postura correta; câmera muda sem tocar na pose |
 | Referências | V1 (stand_lean mantida), V2 (caso de teste mínimo de deriva), V5/V8 (rear com oscilação sem deriva), diagnóstico §§3–4 |
 | Sistemas | `rig/active/support_response.gd`, `rig/active/postural_memory.gd`, `gameplay/gameplay.gd:384-460,471-472,547,580-611,683`, `rig/full_body_pose.gd:101-148`, `rig/ground_balance.gd`, `gameplay/adult_interaction.gd:1552-1563,1926-1962`, `gameplay/adult_interaction.gd:906-917` (`attach_to`), `gameplay/camera_overlay.gd` |
-| Dependências | R0 (sondas apontam o motor: passo repetido? memória defasada? laço de referência? Recovery?); R2 (prone estável antes de medir rear) |
+| Dependências | R0 (sondas apontam o motor: passo repetido? memória defasada? laço de referência? Recovery?); R2 (prone estável antes de medir rear) | **Limite orientado por Lucas (2026-12-04): não implementar na ROSE o que o Claude Code fará no sandbox — mecanismo de ajoelhar/levantar, contato com CCD e modelo de carga ficam fora da R3; a R3 cobre só o específico da ROSE (rear, transição do stand_lean, câmera≠pose, falha da cadeira).** |
 | Implementação | Conforme a sonda indicar: passo de apoio repetido (`support_response`, cooldown), `reset()` da memória postural em `select_position` (lifecycle, não ganho), laço referência↔mola, Recovery redisparando. Para `stand_lean`: `floor_pose` travado durante a transição, Recovery sequestrando a virada, raiz virtual/`foot_goals` obsoletos, alcance de `solve_leg`. Invariante câmera ≠ pose: desacoplar o `pivot` da peça da câmera (o `attach_to` atual reparenteia à câmera) — a peça acompanha o corpo, não a câmera. Teste de troca de câmera no meio de um loop |
 | Testes | Série temporal de rear com amplitude decaindo após a transição; `stability_observation_test` sem regressão; transições chão→`stand_lean` por origem, com postura correta após assentar; teste de câmera: trocar traseira↔frontal no loop, pose idêntica. Critérios de V2: tronco próximo da horizontal, mãos com pegada contínua, pelve sem deriva líquida em 30 s. Critérios de V5: tronco ~45°, cabeça virada mantida, quadril sem deriva em 100 s |
 | Aceite | Rear sem deriva líquida em 600 quadros após assentar; `stand_lean` correta após transição de cada origem de chão; trocar de câmera não altera pose, apoios nem fase |
 | Risco | Médio-alto — `support_response` e memória postural são compartilhados por todas as poses em pé; a transição chão→pé é compartilhada por todas as saídas do chão |
 | Validação | Headless (séries temporais, 2×) + S25 (loop de rear e de stand_lean) |
+| Status (2026-12-04) | **Em andamento.** Coordenador despachado; sem resultado ainda. |
 
 ### R4 — Peça e estados de interação: o alvo certo, o estado certo
 
@@ -941,12 +941,12 @@ no Galaxy S25.
 | Objetivo | Low front seleciona a peça e o alvo corretos; as interações orais atualizam corretamente suas condições; a peça nasce fora da cavidade e o arraste tem o sinal certo — o estado lógico corresponde ao estado físico real |
 | Referências | V3/V7/V9 (oral), V6-A/E (apresentação), diagnóstico §§5–6 |
 | Sistemas | `gameplay/adult_interaction.gd` (`_presenting`, `present_kind`, `_contact_kinds`, `_grip_kind`, `manual_override`, `oral_feed`, `_real_contact`, `_place_attached`, `_auto_insertion`, `_depth_axis`, `_presentation`), `gameplay/sex_positions.gd` (`low_front.primary`), `gameplay/hip_contact.gd` |
-| Dependências | D4 (low front: oral ou vaginal); R0 (medição H-P4-1: geometria do toque em oral em 523 vs 5802); R2 (prone muda as âncoras — rear-alinhamento após R2) |
+| Dependências | D4 decidida em 2026-12-04 (oral — confirmado pelos vídeos V3/V6/V7/V9); R0 (medição H-P4-1: geometria do toque em oral em 523 vs 5802 — H-P4-1 resolvido na R2); R2 (prone muda as âncoras — rear-alinhamento após R2) |
 | Implementação | `_presenting()`: distinguir "posição com `pose`" de "peça apresentada" (reformulação de invariante, lida em 8 lugares — regressão de apresentação em todas as posições com `pose`). `clear_pose_residual`: resetar `present_kind`/`state` na troca de posição. Reavaliar `manual_override`/`oral_feed` a partir de `zone.depth` medida, não só de `manual_insert_target ≤ 0,005`; alinhar as caixas de contato e de `_real_contact`; corrigir o harness de `adult_oral_climax_test.gd` (roda sem `zone_mode`). Rear: eixo de entrada, autonomia de inserção, sinal do arraste — correção de modelo, **não** offsets arbitrários; `hip_contact`: re-medir o elipsoide na BUBUROSTO, não copiar o da Rosé. Altura do alvo da cabeça em `low_front` vira parâmetro (V3: a altura da câmera define a altura da cabeça). Critérios de V9: perfil como enquadramento de validação do alinhamento boca–peça |
-| Testes | Teste de transição `chest_close → low_front` (peça/alvo corretos); `low_front` ATTACHED sem apresentação (`oral_feed` e contato funcionam); arraste oral registra condição e satisfação após soltar; `adult_oral_climax_test` passa sem afrouxar a asserção; profundidades iniciais dentro do esperado; arraste manual com sinal correto; confirmação visual no S25. Critérios de V3/V7: alinhamento boca–eixo mantido, profundidade máxima sem interpenetração, pegada da mão contínua (se N5 incluída — ver R5) |
-| Aceite | Low front com o alvo da zona decidida (D4); oral registra condição e satisfação após soltar o arraste; peça nasce fora da cavidade em rear/chair/stand_lean; arraste com sinal correto |
+| Testes | Teste de transição `chest_close → low_front` (peça/alvo corretos); `low_front` ATTACHED sem apresentação (`oral_feed` e contato funcionam); arraste oral registra condição e satisfação após soltar; `adult_oral_climax_test` passa sem afrouxar a asserção; profundidades iniciais dentro do esperado; arraste manual com sinal correto; confirmação visual no S25. Critérios de V3/V7: alinhamento boca–eixo mantido, profundidade máxima sem interpenetração, pegada da mão contínua (se N5 incluída — ver R5). Novos critérios da varredura em fps nativo (2026-12-04): R4-S8 — a peça **não** reage no clímax (sem pulsação/latejo/contração observável; não afirmar pulsação); R4-S9 — frequências por regime (traseiro acoplado ~1,0–1,5 Hz; oral ~0,5–0,7 Hz; V6 rápido B ~3,0 Hz, C ~1,6 Hz, D ~2,78 Hz — corrigido em 2026-12-05, G21) |
+| Aceite | Low front com o alvo oral (D4 decidida em 2026-12-04); oral registra condição e satisfação após soltar o arraste; peça nasce fora da cavidade em rear/chair/stand_lean; arraste com sinal correto |
 | Risco | Médio — o fluxo oral é o mais ramificado do jogo; mudar `manual_override` afeta autonomia e satisfação; `_presenting()` afeta 8 leitores |
-| Validação | Headless (11 suítes, 2×) + S25 (oral em POV e em perfil — V9 prova que o perfil revela desvios que o POV esconde) |
+| Validação | Headless (13 suítes, 2×) + S25 (oral em POV e em perfil — V9 prova que o perfil revela desvios que o POV esconde) |
 
 ### R5 — Contato físico peça–corpo
 
@@ -956,9 +956,9 @@ no Galaxy S25.
 | Objetivo | A peça respeita a superfície e a geometria corporal da BUBUROSTO: contato contínuo (não só detecção por ponto), sem penetração perceptível, sem vibração, teletransporte ou separação artificial, com deslizamento coerente — inclusive em movimentos rápidos |
 | Referências | V1/V2/V4/V5/V8 (ponto de contato que acompanha o segmento); V7 (pegada mão–peça); V9 (mão–cabeça); diagnóstico §8 |
 | Sistemas | Conforme a opção (ver §5): `cloth/body_envelope.gd`, `cloth/controller.gd`, `cloth/xpbd.gd` (via API pública), `mechanics/moving_contact.gd`, `gameplay/adult_interaction.gd` (peça, `apply_grip`), `rig/active/active_body.gd` (`fit_skin_contact`) |
-| Dependências | D2 (autoridade) e D3 (arquitetura); R0 (sonda §8.5: tunelamento, penetração ao longo da haste, corpo movendo-se após a peça, estabilidade parada, defasagem do envelope, custo, cobertura de proxies); R2–R4 estáveis primeiro (não misturar causas) |
+| Dependências | D2/D3 decididas em 2026-12-04 (correção na peça; (c) compartilhado + (d) CCD); R0 (sonda §8.5: tunelamento, penetração ao longo da haste, corpo movendo-se após a peça, estabilidade parada, defasagem do envelope, custo, cobertura de proxies); R2–R4 estáveis primeiro (não misturar causas) |
 | Implementação | Ver §5: caminho recomendado (c) — sistema compartilhado de consulta de contato com dados por personagem, provado primeiro na BUBUROSTO, implementado como (a) generalizada (consulta analítica contra volumes do envelope + volumes de cavidade/região autorados e medidos para a BUBUROSTO), com (d) CCD/subpassos como complemento obrigatório para movimentos rápidos. Inclui: volumes de cavidade/região para BUBUROSTO (autoria medida — seio, nádega, boca, vagina, hoje inexistentes como volume); portais de entrada (cavidades precisam de portal, não só volume de exclusão); regra de despenetração para o estado "já penetrando" (estação com tip cravado); telemetria de penetração; mão como ponto de contato da personagem (N5, se incluída aqui). **Não fazer:** segundo solver redundante sem justificativa medida; forças arbitrárias; deslocamentos fixos para mascarar penetração; teletransporte como correção |
-| Testes | Sonda de penetração (§8.5): tunelamento por arraste rápido (deslocamento do tip por tick vs 0,042 m / 0,037 m); penetração ao longo da haste (N pontos tip→base contra os volumes, como sonda); corpo movendo-se após a peça (deslocamento atribuível a `apply_grip`); estabilidade com usuário parado (jitter do tip, deriva de `manual_insert`/`auto_insert`/`oral_feed`, satisfação sem entrada); arraste rápido sem tunelamento; S25: sem clipping perceptível, sem vibração, sem teletransporte, em arraste, pressão, mudança de direção e liberação |
+| Testes | Sonda de penetração (§8.5): tunelamento por arraste rápido (deslocamento do tip por tick vs 0,042 m / 0,037 m); penetração ao longo da haste (N pontos tip→base contra os volumes, como sonda); corpo movendo-se após a peça (deslocamento atribuível a `apply_grip`); estabilidade com usuário parado (jitter do tip, deriva de `manual_insert`/`auto_insert`/`oral_feed`, satisfação sem entrada); arraste rápido sem tunelamento; S25: sem clipping perceptível, sem vibração, sem teletransporte, em arraste, pressão, mudança de direção e liberação. Novo critério R5-C6 (2026-12-04): em `prone` o ciclo é da peça com o quadril quase parado (pelve com amplitude vertical próxima de zero) — oscilar o quadril como em `stand_lean`/`rear` quebra a pose. **[Adendo 2026-12-05, G16]** O contraste medido: em `rear` (V5) o quadril oscila por trecho (T1 repetição ~1,03 s, T3 ~1,37 s, T4-close 0,50 s; T2 parado; T5/T6 deriva lenta) e em V8 a pausa é patamar + recuo sem periodicidade — a série temporal da pelve é trem de impulsos irregulares, não senoide única; o "driver da oscilação lenta do rear" não tem correspondente periódico lento nos vídeos |
 | Aceite | Zero penetração perceptível da peça em qualquer posição corporal testada, inclusive em arraste rápido; peça acompanha o corpo sem atravessá-lo; estabilidade com o usuário parado; custo medido no S25 dentro do orçamento |
 | Risco | Alto — maior trabalho da fase, toca três sistemas, desempenho no S25 desconhecido. Fazer por último, com R2–R4 estáveis |
 | Validação | Headless (sonda de penetração, 2×) + S25 (obrigatório — clipping é visual malha-vs-malha, nenhum proxy mede) |
@@ -987,7 +987,7 @@ no Galaxy S25.
 | Referências | Diagnóstico §12 (C12); este roadmap |
 | Sistemas | Todas as suítes; `CHECKPOINT.md`, `TECHNICAL_DEBT.md`, `NEXT_STEPS_3.md` (ou próximo sequencial); `DynamicInteraction/package_integration.py` |
 | Dependências | R1–R6 concluídos |
-| Implementação | Rodar as 11 suítes na baseline 5802 vs ponta da branch (repetir 2× para estimar variação), a nova suíte da BUBUROSTO, o teste de depreciação (R1) e os testes novos de R2–R6; revisar logs/warnings/erros; atualizar CHECKPOINT.md (incluir a seção 2.1.2 que falta e a 2.2), TECHNICAL_DEBT.md, NEXT_STEPS_3.md (ou próximo sequencial), relatório de validação da Phase 2.2 e documentação dos testes da BUBUROSTO; corrigir os conflitos C1–C18 (§8) ou registrá-los como débitos abertos. Gerar ZIP de validação Android só com `package_integration.py`, com SHA-256, sem anexar a release antiga |
+| Implementação | Rodar as 13 suítes (11 + depreciação + BUBUROSTO) na baseline 5802 vs ponta da branch (repetir 2×; a R2 já mediu 13 suítes × 2 corridas, logs byte-idênticos, 39 falhas/corrida), a nova suíte da BUBUROSTO, o teste de depreciação (R1) e os testes novos de R2–R6; revisar logs/warnings/erros; atualizar CHECKPOINT.md (incluir a seção 2.1.2 que falta e a 2.2), TECHNICAL_DEBT.md, NEXT_STEPS_3.md (ou próximo sequencial), relatório de validação da Phase 2.2 e documentação dos testes da BUBUROSTO; corrigir os conflitos C1–C18 (§8) ou registrá-los como débitos abertos. Gerar ZIP de validação Android só com `package_integration.py`, com SHA-256, sem anexar a release antiga |
 | Testes | Matriz completa de regressão + sonda de penetração + suíte da BUBUROSTO |
 | Aceite | Regressão documentada (não escondida); ZIP íntegro, importa e sobe a cena principal; nada declarado resolvido sem prova; aprovação headless não é homologação Android |
 | Risco | Baixo |
@@ -1022,7 +1022,7 @@ solver**. O corpo físico não segue a referência porque o contato decide
    só cria/mostra assento para `chair`. Prone elevado (D1) exige os joelhos
    como apoio (joelhos na cama sustentando o quadril, peito apoiado); V4
    mostra que o apoio nos joelhos é parte da pose, não um detalhe. O apoio
-   é dado da pose, não parâmetro de tuning.
+   é dado da pose, não parâmetro de tuning. **R2 (2026-12-04):** a referência de joelhos foi implementada e o gate do assistente passou a exigir orientação real do tronco; a pelve direta foi a 0,45–0,47 m. Resta a ancoragem: os joelhos pairam ~0,10 m sem carregar peso — cadeia fechada é trabalho futuro (o porte do modelo de carga do sandbox é o caminho).
 2. **Cadeia de deitado completa.** Orientação aplicada à cadeia
    (pelve→lombar→peito), não só à pelve; pernas com alvo de pé no chão
    (IK de perna no chão, hoje FK puro); memória de perna sem soltar.
@@ -1055,10 +1055,7 @@ invariantes, extraídos dos problemas medidos:
 
 ### 5.3 Contato: comparação das opções e recomendação
 
-Pré-requisito (D2), anterior a qualquer opção: decidir se a correção age
-na peça, no corpo, ou em ambos, e em que ordem. Hoje o contato puxa o
-corpo até a peça (`apply_grip`); cada opção pressupõe uma resposta
-diferente, e a inversão atual contamina qualquer medição.
+**Decidido em 2026-12-04 (D2/D3): a correção age na peça (remover o puxão do corpo); arquitetura (c) compartilhada + (d) CCD.** Hoje o contato ainda puxa o corpo até a peça (`apply_grip`); a inversão atual contamina qualquer medição — a remoção é a R5.
 
 | | (a) Estender proxies existentes | (b) Peça como partícula/corpo no XPBD | (c) Sistema compartilhado, parâmetros por personagem | (d) CCD / subpassos |
 |---|---|---|---|---|
@@ -1126,6 +1123,9 @@ precisa ser limitada, contínua e medida).
   (V7/V9), coordenação mão–cabeça; mão livre com gestos próprios.
 - Expressão facial como canal separado, lido do estado lógico correto
   (só confiável após R4).
+- **R4-S8 (2026-12-04):** a peça **não** reage no clímax — sem pulsação, latejo ou contração observável em nenhum vídeo; o clímax é fluido + face. Não afirmar pulsação.
+- **R4-S9 (2026-12-04; corrigido 2026-12-05, G21):** frequências por regime medidas — traseiro acoplado ~1,0–1,5 Hz (V1-R1 1,3; V2 1,0; V4 1,5; V5 1,0); oral ~0,5–0,7 Hz (V3 0,5; V6-A 0,7); V6 rápido B ~3,0 Hz, C ~1,6 Hz, D ~2,78 Hz (não um único "~2 Hz": B e D estavam aliased a 5 fps). V5: ritmo do quadril por trecho, não "~1,0 Hz constante" (G16, 2026-12-05).
+- **R5-C6 (2026-12-04):** em `prone` o ciclo é da peça com o quadril quase parado (amplitude vertical da pelve próxima de zero).
 
 ---
 
@@ -1134,11 +1134,11 @@ precisa ser limitada, contínua e medida).
 ### 6.1 Automatizados (perfil explícito da BUBUROSTO)
 
 - **Suíte postural própria da BUBUROSTO** (`tests/buburosto_postural_fidelity_test.gd`,
-  nova, R2): 6 poses (5 após R1), visita direta + 30 transições,
+  **concluída na R2 (2026-12-04), 0/0 nas 2 corridas**): 5 poses (sem surface), visita direta + 20 transições,
   assentamento, assinatura, repetição `dy < 0,12` / `dtrunk < 0,28`, troca
   de personagem padrão de `stability_hotfix_test.gd`, falha explícita se
   não for BUBUROSTO. Faixas medidas nela — inclui orientação real do
-  tronco (`pelve_up`/`peito_up`), não só altura da pelve. Transições
+  tronco (`pelve_up`/`peito_up`), não só altura da pelve. Medidas: prone pelve 0,38–0,52 m, `chest_up < −0,40` (não 0,04–0,22 m da Rosé). Prova contra o comportamento antigo: 8 falhas com o código antigo revertido. Transições
   cobertas: `chest_close→prone`, `low_front→prone`, `prone→stand_lean`,
   chão→`stand_lean` por origem, estabilidade em rear.
 - **Depreciação de Surface** (R1): surface fora do menu, rejeitada por
@@ -1150,8 +1150,8 @@ precisa ser limitada, contínua e medida).
   satisfação após soltar; profundidades iniciais; sinal do arraste em
   estações vaginais; `adult_oral_climax_test` sem afrouxar a asserção.
 - **Estados de interação** (R4/R5 — critérios observáveis em
-  `phase-2-2/video-state-analysis.md`, seção consolidada, itens R4-S1–S7
-  e R5-C1–C5): pausa pré-clímax; fluido como estado
+  `phase-2-2/video-state-analysis.md`, seção consolidada, itens R4-S1–S9
+  e R5-C1–C6): pausa pré-clímax **medida** (V7 ~1,8 s, V9 ~4 s, V8 ~5 s, V3 8 s; V1 sem pausa como contra-exemplo); **V3 com 4 pulsos de jato medidos** (74,80–75,75; 76,67–77,08; 79,03–79,97; 80,80–81,30 s; ~2,8 s de jato em 6,5 s; oral retomada entre P3 e P4); **peça sem reação no clímax (R4-S8)**; **frequências por regime (R4-S9)**; **ciclo da peça com quadril quase parado em prone (R5-C6)**; fluido como estado
   (aparecer → persistir → limpar → reaparecer) com resíduo persistente;
   expressão por estágios cumulativos discretos, lida do estado lógico
   correto; retirada como evento de estado; mão livre com estado próprio;
@@ -1173,10 +1173,8 @@ precisa ser limitada, contínua e medida).
   defasagem do envelope (idade da caixa vs deslocamento do osso); (6)
   custo (`adult.step` e `cloth.step` µs/tick); (7) cobertura de proxies
   (distância âncora→superfície do envelope/colisor por região).
-- **Regressões:** as 11 suítes em baseline 5802 vs ponta da branch, a
-  cada commit (não só no fim) e **repetidas 2×** para estimar variação
-  entre execuções — uma única corrida por commit em todas as fases até
-  aqui, e diferenças de 1–3 falhas podem ser ruído. Não afrouxar
+- **Regressões:** as 13 suítes (11 + depreciação + BUBUROSTO) em baseline 5802 vs ponta da branch, a cada commit (não só no fim) e **repetidas 2×** para estimar variação
+  entre execuções — **a R2 mediu 13 suítes × 2 corridas com logs byte-idênticos (39 falhas/corrida): determinístico, sem flakiness.** Não afrouxar
   asserção para ficar verde; não alterar critérios de testes para passar.
 - **Repetibilidade:** duas corridas no mesmo commit para as suítes-chave
   (`postural_fidelity_test` da BUBUROSTO, `piece_initial_entry_test`,
@@ -1186,7 +1184,7 @@ precisa ser limitada, contínua e medida).
 
 | Vídeo | Ângulo de referência | O que comparar |
 |---|---|---|
-| V4 (prone) | Lateral-traseira, levemente elevada, câmera fixa | Tronco horizontal, quadril ponto mais alto, corpo estendido, braços à frente, pernas estendidas; peça em eixo horizontal traseiro; sem penetração peça↔quadril |
+| V4 (prone) | Lateral-traseira, levemente elevada, câmera fixa | Tronco horizontal, quadril ponto mais alto, corpo estendido, braços à frente, coxas em ângulo até os joelhos, canelas estendidas para trás; peça em eixo horizontal traseiro; sem penetração peça↔quadril |
 | V9 (oral) | Perfil lateral fixo | Alinhamento boca–peça em eixo horizontal; extensão cervical mantida; mão na cabeça acompanhando; o perfil revela desvios que o POV frontal esconde |
 | V1 (stand_lean) | Traseira ↔ frontal por corte | Mesma pose nos dois enquadramentos; tronco 45–70°, mãos nas coxas, quadril ponto mais alto |
 | V2 (chair inclinada) | Traseira de três-quartos, câmera fixa | Tronco horizontal, mãos com pegada no encosto, pelve sem deriva em 30 s |
@@ -1299,28 +1297,27 @@ produto, §6 lacunas). **Headless verde não é homologação.**
 
 ### 8.1 D1–D5 — já existem, não são novas (status em 2026-12-04)
 
-Ver `phase-2-2/DECISIONS_D1_D5.md` (folha de uma página). Resumo do
-status — **não repeti-las como se fossem novas**:
+Ver `phase-2-2/DECISIONS_D1_D5.md`. Resumo do status em 2026-12-04 — **D1–D5 todas decididas; não repeti-las como se fossem novas**:
 
 | # | Decisão | Status |
 |---|---|---|
-| D1 | Prone: alvo baixo ou elevado? Se elevado, qual apoio físico sob pelve/peito e qual altura/tronco-alvo? | **Parcialmente respondida:** alvo visual travado por V4/`prone-reference.jpg` (deitada de bruços, horizontal, quadril ponto mais alto, peito apoiado). Em aberto: o que sustenta fisicamente o quadril e os valores-alvo. Bloqueia R2 |
-| D2 | Contato: a correção age na peça, no corpo, ou em ambos, e em que ordem? | Em aberto. Bloqueia R5. Uma preferência provisória + "medir primeiro" (§8.5) é resposta válida |
-| D3 | Contato: opção (a), (b), (c) ou (d) — ou combinação? | Em aberto. Recomendação deste documento: (c) como direção, (a) generalizada como implementação, (d) como complemento, (b) rejeitada salvo medição em contrário (§5.3). Bloqueia R5 |
-| D4 | Low front deve favorecer zona oral ou vaginal? | Em aberto. Bloqueia R4. Nota: há dois defeitos de código independentes desta decisão (H-P3-1/H-P3-2), corrigidos de qualquer forma |
-| D5 | Surface: omitir o botão ou renderizá-lo desabilitado como "depreciada"? | Em aberto. O diagnóstico indica omitir como mínimo e mais seguro. Bloqueia R1 |
+| D1 | Prone: alvo baixo ou elevado? Se elevado, qual apoio físico sob pelve/peito e qual altura/tronco-alvo? | **Decidida por Lucas em 2026-12-04: os próprios joelhos** (joelhos na superfície, coxas sustentando a altura da pelve, tronco horizontal, peito apoiado; sem corpo externo, cunha ou travesseiro). Valores-alvo medidos na R2 (pelve 0,400 m, tronco −0,493, joelho 108°). Resta a ancoragem de cadeia fechada (joelhos pairam ~0,10 m sem carregar peso). V4 confirma D1 — a "divergência V4 vs. D1" da primeira versão estava errada. |
+| D2 | Contato: a correção age na peça, no corpo, ou em ambos, e em que ordem? | **Decidida por Lucas em 2026-12-04: a correção age na peça; remover o puxão do corpo** (`apply_grip`). O corpo mantém a autonomia; a peça é contida pelo contato. Implementação na R5. |
+| D3 | Contato: opção (a), (b), (c) ou (d) — ou combinação? | **Decidida por Lucas em 2026-12-04: fazer o recomendado** — (c) sistema compartilhado com parâmetros por personagem + (d) CCD/subpassos como complemento obrigatório. Implementação na R5. |
+| D4 | Low front deve favorecer zona oral ou vaginal? | **Decidida por Lucas em 2026-12-04: oral** — confirmado pelos vídeos (V3, V6, V7, V9 mapeiam `low_front` para a zona oral). Restam os dois defeitos de código independentes (H-P3-1/H-P3-2), corrigidos na R4. |
+| D5 | Surface: omitir o botão ou renderizá-lo desabilitado como "depreciada"? | **Decidida por Lucas em 2026-12-04: botão desabilitado como "depreciada"** (não omitido — contra a recomendação do diagnóstico). R1 concluída. |
 
 ### 8.2 Decisões novas criadas pelos vídeos (só estas dependem do usuário)
 
 | # | Decisão | Opções | Bloqueia | Contexto |
 |---|---|---|---|---|
 | N1 | Supina de pernas para cima (V6-D) é requisito da Fase 2.2 ou backlog? | 2.2 / backlog | R6 | Única pose inteiramente nova do conjunto. Se entrar na 2.2, é trabalho de porte parecido com o do prone, no sentido inverso (sustentar pernas no ar). Não há menção a ela no diagnóstico |
-| N2 | Rosto visível durante `rear`: cabeça virada, espelho/face-cam ou corte para close frontal? | Cabeça virada (V5/V6-C) / face-cam ou espelho (V8) / corte (V1/V7) | R6 | Cabeça virada depende do yaw cervical medido (R0) — pode exceder o rig. Face-cam custa uma segunda câmera no S25. Corte é o mais barato e já existe como linguagem (V1/V7) |
+| N2 | Rosto visível durante `rear`: cabeça virada, espelho/face-cam ou corte para close frontal? | Cabeça virada (V5/V6-C) / face-cam ou espelho (V8) / corte (V1/V7) | R6 | Cabeça virada: R0 mediu yaw máximo +51,05° (cadeia ~128° vs ~180°) — **não alcança; fallback necessário**. Face-cam custa uma segunda câmera no S25. Corte é o mais barato e já existe como linguagem (V1/V7) |
 | N3 | Variante chair inclinada sobre encosto (V2): pose nova ou variante de `chair`? | Pose nova / variante de `chair` / fora de escopo | R6 | Afeta menu e transições. O encosto como corpo estático é requisito em qualquer variante |
 | N4 | Duas peças simultâneas (V6-E): entra em algum momento? | Backlog explícito / fora de escopo | Nada na 2.2 | Registrado como backlog; exigiria duas instâncias de contato com alvos distintos |
 | N5 | Mão ativa na peça (V7) e na cabeça (V9): escopo da 2.2? | Incluir em R5 (IK com alvo móvel + coordenação mão–cabeça) / visual apenas / deferir | R5/R6 | A mão é contato da personagem, não da peça. Sem decisão, a mão continua visual e o movimento da cabeça parecerá desconectado da peça |
 | N6 | Convenções de apoio por pose onde os vídeos não mostram os apoios (V2 pés; V3 postura inferior; V5 braços; V8 joelhos/mãos; V9 postura inferior) | Decisão registrada por pose / material complementar | R2/R6 | Nenhuma especificação de apoio pode ser fechada só com estes vídeos |
-| N7 | Se o yaw cervical não alcançar a cabeça virada (V5/V6-C): qual fallback? | Face-cam / corte para close / gesto reduzido | R6 | Medição em R0 decide se a pergunta existe; se o limite for suficiente, N7 some |
+| N7 | Se o yaw cervical não alcançar a cabeça virada (V5/V6-C): qual fallback? | Face-cam / corte para close / gesto reduzido | R6 | **Medido na R0 (2026-12-04): yaw máximo cabeça-vs-peito +51,05°, cadeia total ~128° contra ~180° necessários — o fallback é necessário.** Resta decidir qual (N2). |
 
 ### 8.3 Conflitos registrados (documentação × testes × implementação)
 
@@ -1331,7 +1328,7 @@ completa: auditoria §14, C1–C18):
   quadril alto"; `POSITIONS["prone"].name = "De bruços elevada"`; o teste
   aceita bruços baixo (y 0,04–0,22, tronco −0,06–0,45). **Parcialmente
   resolvido por V4 + `prone-reference.jpg`:** o alvo visual é deitada de
-  bruços com quadril alto. Falta D1 restante (apoio físico e valores-alvo).
+  bruços com quadril alto. **Resolvido em 2026-12-04:** D1 decidida (joelhos) e valores-alvo medidos na R2 (pelve 0,400 m, tronco −0,493); a suíte da BUBUROSTO aceita pelve 0,38–0,52 m com `chest_up < −0,40` e reprova o corpo dobrado (8 falhas com o código antigo). Resta a ancoragem dos joelhos.
 - **C13 — Surface = chão vs cena de referência.** TECHNICAL_DEBT.md:
   "Sobre superfície é o chão"; a depreciação tira a "mesa" de escopo, mas
   o prone elevado (D1) reabre a mesma pergunta com outro nome — V4 mostra
@@ -1394,6 +1391,8 @@ se algum for desejado, é decisão de produto separada, após a Fase 2.2.
 
 ## 9. Próximo passo recomendado
 
+**Status em 2026-12-04: R0, R1 e R2 concluídas; R3 em andamento (rear, stand_lean, câmera≠pose). O texto abaixo é o plano original, mantido como registro — os itens 1–5 já aconteceram.**
+
 **A primeira implementação a executar após a aprovação do usuário é R0 +
 R1: responder D1–D5 (e, com elas, N1–N7 onde bloqueiam) e, na mesma
 entrega, depreciar a Surface.**
@@ -1412,7 +1411,7 @@ Ordem concreta:
 4. **R1 — depreciação da Surface** (C1 do diagnóstico): flag + filtro +
    guardas (menu, `select_position`, save) + ajuste dos 4 testes +
    registro da decisão em CHECKPOINT.md. Verificação: teste novo de
-   depreciação + 11 suítes repetidas 2×.
+   depreciação + 12 suítes repetidas 2×.
 5. **R2 — prone (V4) + suíte da BUBUROSTO**, com o apoio físico decidido
    em D1.
 
@@ -1428,6 +1427,8 @@ contato (R5) antes de D2/D3 e das sondas; não criar a pose supina (R6)
 antes de N1; não prometer a cabeça virada (V5) antes de medir o yaw
 cervical; não declarar nada resolvido sem prova no S25.
 
+**Estado atual (2026-12-04):** D1–D5 decididas; branch criada e empurrada (HEAD `3f6f607`); R2 verificada (regressão 13 suítes × 2 corridas, 39 falhas/corrida, determinística). Próximo: concluir a R3 com o limite orientado por Lucas (sem ajoelhar/levantar, sem contato com CCD, sem modelo de carga — o específico da ROSE apenas; o porte do sandbox entra como refinamento quando o código da S2/S3 chegar), depois R4 (low front, oral, alinhamento do rear — D4 decidida: oral), R5 (contato (c)+(d) — D2/D3 decididas), R6 (só com N1/N2/N3/N5) e R7 (regressão + docs + ZIP). N2 segue aberta (qual fallback, já que o yaw não alcança); N1, N3, N5 seguem abertas.
+
 ---
 
 ## Apêndice — fontes e arquivos
@@ -1437,11 +1438,11 @@ cervical; não declarar nada resolvido sem prova no S25.
   `~/workspace/user/media_library/video/{49,77,c0,9d,e6,69,23,25,c8}/…mp4`;
   quadros extras descartáveis em `/tmp/vrefs/`).
 - Análise de estados: `phase-2-2/video-state-analysis.md` (respiração, toque,
-  reações, progressão/clímax, interação — 2.240 linhas).
+  reações, progressão/clímax, interação — 2.566 linhas após a varredura em fps nativo de 2026-12-04).
 - Especificação de reprodução: `phase-2-2/VIDEO_REPRODUCTION_SPEC.md` (por
   cena: postura, linha do tempo de estados, respiração, toque, reações,
   progressão/clímax, interação, câmera, critérios verificáveis; §3 máquinas
-  de estado; §4 índice cena → fase; §5 decisões de produto; §6 lacunas).
+  de estado; §4 índice cena → fase; §5 decisões de produto; §6 lacunas; 3.177 linhas após a varredura em fps nativo de 2026-12-04).
 - Diagnóstico: `phase-2-2/DIAGNOSIS_2_2.md` (§§0–13 + apêndice).
 - Auditoria: `phase-2-2/repo-audit.md` (§§0–17).
 - Decisões: `phase-2-2/DECISIONS_D1_D5.md`; referência de prone:
@@ -1454,7 +1455,9 @@ cervical; não declarar nada resolvido sem prova no S25.
   `phase-2-1-2/S25_RESULTADO_2_1_2.md` (modelo, não-preenchido).
 - Sonda da fase 2.2: `phase-2-2/probe_buburosto.gd`,
   `phase-2-2/probe-5802-buburosto.log`.
-- Checkout verificado: `phase-2-1-2/proj-5802/` (HEAD `5802b16a`).
+- Checkout verificado: `phase-2-1-2/proj-5802/` (branch `rose/buburosto-phase-2-2-refinement`, HEAD `3f6f607`, empurrada para o remoto em 2026-12-04 — https://github.com/greenspyder/Blender/tree/rose/buburosto-phase-2-2-refinement).
+- R2: `phase-2-2/r2-logs/R2_C3.md`, `R2_C4.md`, `R2_C5.md`, `REGRESSION_R2.md` (regressão 13 suítes × 2 corridas, 39 falhas/corrida).
+- Sandbox S2: modelo de carga, estratégia de quadril, faixas por perfil (merge `ca6021d` no main do sandbox; ajoelhar 3/8 ordem-dependente — código não está neste disco).
   Correção: `phase-2-2/proj-5802/` não existe no disco.
 - ZIP candidato: `phase-2-1-2/ROSE_1_4_10_Phase_2_1_2_Candidate_5802b16a.zip`
   (43.871.966 bytes, SHA-256

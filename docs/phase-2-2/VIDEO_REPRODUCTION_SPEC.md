@@ -22,13 +22,33 @@ em `phase-2-2/video-refs/v1-sheet.jpg … v9-sheet.jpg`.
   peça: não observável em nenhum vídeo** (V3/V7: ponta visível sem mudança
   detectável; V8: peça nunca visível 36–52 s; V9: pixel-art impede resolver);
   frequências medidas por FFT/contagem (V1-R1 ~1,3 Hz; V2 ~1,0 Hz; V4
-  ~1,5 Hz; V5 ~1,0 Hz; V6-A ~0,7 Hz, B/C/D ~2 Hz, E sem vaivém); pausa
+  ~1,5 Hz; V5 ~1,0 Hz; V6-A ~0,7 Hz, B ~3,0 Hz, C ~1,6 Hz, D ~2,78 Hz (G21 resolvida, 2026-12-05), E sem vaivém); pausa
   pré-clímax medida (V7 ~1,8 s; V9 ~4 s; V8 ~5 s; **V1 não tem pausa**);
   V6-D corrigido (fluido começa ~358,6 s, não ~364 s; retirada total da peça
   360,8–364,0 s durante o escorrimento); V5 com fase limpa longa
   (~68–87,6 s) e retorno abrupto pela peça (~87,6 s). Lacunas resolvidas:
   G5, G6, G8 (V3), G10, G13; parcialmente: G3, G7, G14, G15, G18; novas:
   G21–G26. Correções consolidadas: §7.1 itens 14–24.
+- **2026-12-05 — Varredura de medição (lacunas importantes).** Seis frentes
+  quadro a quadro para fechar G21, G16, G22+G18, G12+G15, G24, G23+G7 (áudio
+  G1 fora por decisão do usuário — sem caminho de desenvolvimento de áudio na
+  ROSE). Achados incorporados nas seções correspondentes e no consolidado
+  (§§1, 2, 3, 5, 6, 7): **V6-B ~3,0 Hz, C ~1,6 Hz, D ~2,78 Hz** (B e D
+  estavam aliased a 5 fps — não há um único "~2 Hz"); **V5 quadril por
+  trecho** (T1 ~1,03 s, T2 parado, T3 ~1,37 s, T4-close 0,50 s, T5/T6 deriva
+  lenta — não há "~1,0 Hz constante" do quadril); **V8 pausa sem oscilação
+  periódica** (patamar + recuo, não período ~2 s); **V5-T2 onset ~18,7 s**;
+  **V6-E2 onset ~440,2 s** com filetes finos em voo (única gramática aérea
+  de V6); **V6-A5 sem depósito** — [NÃO OBSERVÁVEL] a 360p; **expressão em
+  dois regimes** (snap 1–3 q vs. rampa 0,6–1,0 s); **V8 sem travamento
+  boca↔quadril, V7 com travamento em lag zero**; **deformação aparente
+  ~11–13%** da largura local (dent da R5 compatível em ordem de grandeza);
+  **ponta de V3 com degrau único de −11,8%** através de P1, sem pulsação
+  rítmica; **marca abdominal de V1 confirmada como anel estático**
+  (desenho, não fluido). Lacunas resolvidas: G7 (marca), G12, G15, G16
+  (período/amplitude), G18 (onset E2), G21, G22, G23 (V3); parcialmente: G16
+  (velocidade de pico), G18 (A5), G24. Correções consolidadas: §7.1 itens
+  25–33.
 
 ## 0. Como ler este documento — e o que "reproduzir" significa aqui
 
@@ -160,7 +180,7 @@ expressão/efeito, não a juntas.
 ### 1.4 Fluido como estado com ciclo próprio
 
 **[FATO, transversal]** O fluido tem gramática própria por vídeo e ciclo
-próprio: aparecer → persistir → limpar → reaparecer. Em V5 aparece (15–18 s],
+próprio: aparecer → persistir → limpar → reaparecer. Em V5 aparece ~18,7 s,
 some (~68–87,6 s — fase limpa longa, ~17 s ou mais, com o contato continuando)
 e volta **abrupto em ~87,6–88,0 s, começando pela peça** (correntes espessas
 na haste e nas coxas do POV) e só depois nas nádegas; **nunca há jato em V5**
@@ -169,7 +189,12 @@ por segmento com limpeza no meio (C1 limpa em ~288–290 s; D2 começa
 **~358,6 s**, não ~364 s, dura ~6,1 s, com a peça fora de quadro em
 360,8–364,0 s durante o escorrimento, e flashes brancos em ~357,6 s e
 ~364,4 s marcando abertura/fechamento); em V4 há evento único → retirada →
-escorrimento; em V3, V7, V8 e V9 há evento único + resíduo persistente. A
+escorrimento; em V3, V7, V8 e V9 há evento único + resíduo persistente. Em
+V6-E há a única gramática aérea de V6: **filetes finos em voo** — arcos
+brancos finos no ar sobre o cabelo/rosto a partir de ~440,2 s, que pousam e
+viram depósito denso em ~0,8 s (distinto do jato espesso em arco de V3 e do
+filamento esticado de V6-C1). Em V5-T2 e V6-A não há componente aérea: T2 é
+escorrimento (filete depositado) e A5 não tem evento resolvível. A
 limpeza entre ciclos não exige parada do contato (V6-C).
 **[HIPÓTESE]** Implementar fluido com transições explícitas
 aparecer/persistir/limpar/reaparecer, ligadas ao loop e não só ao clímax.
@@ -193,8 +218,9 @@ quadro a quadro: V7 — boca fora da peça **~1,8 s (53,2–55,0 s)**, um olho
 aberto de lado + outro fechado (não ambos fechados), lábios fechados, cabeça
 estática; V9 — boca aberta fora da peça **~4 s (s 30–33)**, fio de saliva
 pendendo do queixo sem tocar a peça; V8 — peça oculta **~5 s (36–41,7 s)**,
-com **oscilação lenta residual do quadril** continuando durante a pausa
-(período ~2 s, amplitude de poucos %). Em todos, o fluido aparece **no
+com o quadril em patamar perto + recuo, **sem oscilação periódica** durante
+a pausa (G16, 2026-12-05 — a estimativa de "período ~2 s" era amostragem
+esparsa). Em todos, o fluido aparece **no
 quadro seguinte ao fim da pausa** (V7 55,07 s; V9 34,08 s; V8 41,7–41,8 s).
 A pausa é um estado próprio ("pausa") entre o loop e o fluido — máquina de
 estados do clímax em três fases: pausa → fluido → resíduo. **Ressalva
@@ -465,9 +491,15 @@ o close pós-clímax (T6). Dentro de cada bloco, o movimento é estacionário.
   contínuo e estacionário até o fade (escurecimento ~107,6 s), sem
   afrouxamento, afastamento, desaceleração ou mudança de pegada — a transição
   para o clímax é puramente editorial. A marca circular pálida no abdômen de
-  A (~93 s) é, em 100–108 s, uma marca estática em espiral/anel — leitura
-  mais provável: desenho deliberado, não fluido (a confirmar em quadro
-  individual ~95 s). Nenhuma mão toca a peça em F/R; em E1 as mãos de B
+  A (~93 s) é, em 95–107 s, uma marca estática em **anel** — [FATO,
+  confirmado 2026-12-05 em quadro individual em resolução original]:
+  contorno rosa-pálido em oval (~53×47 px, centro ~(255,425)), bbox
+  51–55 × 52–54 px e área 1097–1211 px estáveis (±5%) em
+  95/96/100/102/104/106 s, sem movimento, crescimento ou escorrimento até o
+  fade a 107,6 s — **desenho deliberado, não fluido**. [NÃO OBSERVÁVEL] se o
+  contorno é espiral ou anel simples (a resolução pixel-art não resolve a
+  estrutura interna); [HIPÓTESE] é o umbigo estilizado em anel (nenhum outro
+  umbigo visível no abdômen em 90–107 s). Nenhuma mão toca a peça em F/R; em E1 as mãos de B
   ficam fixas no quadril/abdômen de A sem deslizamento. **[NÃO OBSERVÁVEL]**
   a natureza da faixa escura em arco na base da peça em R1 (alça? mão de B?
   detalhe de desenho?) e a fase quadril↔peça em R1 (método: correlação
@@ -477,11 +509,10 @@ o close pós-clímax (T6). Dentro de cada bloco, o movimento é estacionário.
   estado posterior persistente** (fluido presente como estado do corpo/roupa,
   pose mantida, sem retorno automático). Se a ROSE mostrar o jato, isso é uma
   decisão de produto que **vai além** do que V1 demonstra.
-- **[NÃO OBSERVÁVEL]** A marca circular pálida no abdômen de A visível a
-  partir de ~93 s em E1 (anel claro sobre o baixo-abdômen, junto à mão de B):
-  fluido? Detalhe de desenho (umbigo)? Artefato de compressão? Verificar em
-  quadro individual em resolução original em ~95 s antes de usar como
-  referência.
+- **[FATO, resolvido 2026-12-05]** A marca circular pálida no abdômen de A
+  em E1 (anel claro sobre o baixo-abdômen, junto à mão de B) é um desenho
+  estático (anel), não fluido — ver acima. Resta [HIPÓTESE] se é o umbigo
+  estilizado; [NÃO OBSERVÁVEL] espiral vs. anel simples.
 
 #### 2.1.7 Interação entre as personagens
 
@@ -781,7 +812,7 @@ PeachyPop34 (Patreon). Cenário quarto rosa, porta ao fundo.
 | M1 | ~20–25,1 s | Plano médio; rosto de volta, olhos na câmera, corações rosa flutuando junto ao rosto a ~21–22 s. **Corte a 25,1 s** | Zoom-out + corte |
 | M2 | 25,1–~33 s | Plano mais aberto; ela olha para a câmera e para os lados, boca abrindo/fechando (movimento de lábios, ~30–31 s língua visível); coração flutuante a ~28–29 s | Corte |
 | B2 | ~33–36 s | Boca em "o"; ponta da peça reaparece entre os seios | Transição de modo |
-| O3 | 36–61,1 s | Oral retomada; olhos fechando progressivamente; filetes de saliva da boca para o peito a partir de ~37 s; olhos quase sempre fechados a 48–60 s. **Corte a 61,1 s** | Retorno ao modo oral |
+| O3 | 36–61,1 s | Oral retomada; olhos fechando ciclicamente com o vaivém (~2 s); a 48–50 s semicerrados (não confirmado "quase sempre fechados"); filetes de saliva da boca para o peito a partir de ~37 s. **Corte a 61,1 s** | Retorno ao modo oral |
 | B3 | 61,1–~63 s | **Close do tronco** (corte): boca no topo do quadro, peça entre os seios com filete de fluido, dedos nas laterais dos seios | Corte duro |
 | P1 | ~63–71 s | **Pausa:** plano médio afastado, oral interrompida, respiração visível, olhos semicerrados, boca pequena entreaberta, mãos fora de quadro | Afastamento da cabeça |
 | O4 | ~71–75 s | Reaproximação: cabeça desce em direção à peça, olhos bem abertos, boca aberta | Reaproximação lenta |
@@ -849,9 +880,10 @@ PeachyPop34 (Patreon). Cenário quarto rosa, porta ao fundo.
   bem abertos, olhando para a câmera. O2 (8,5–18 s): olhos semicerrados, olhar
   alternando câmera/para baixo; a 13 s olhos fechados por um instante. M1–M2
   (20–33 s): olhos bem abertos, olhar direto na câmera e para os lados;
-  sobrancelhas levantadas. O3 (36–61 s): fechamento progressivo — semicerrados
-  a 36–40 s, quase sempre fechados a 48–60 s; reaberturas breves (~51 s,
-  ~57 s). P1 (63–71 s): semicerrados, olhar na câmera, pálpebras pesadas.
+  sobrancelhas levantadas. O3 (36–61 s): fechamento cíclico com o vaivém
+  (~2 s) — semicerrados a 36–40 s; a 48–50 s semicerrados (o "quase sempre
+  fechados a 48–60 s" não se confirma); reaberturas breves (~51 s, ~57 s).
+  P1 (63–71 s): semicerrados, olhar na câmera, pálpebras pesadas.
   O4–K (71–79 s): bem abertos (71–74 s) → apertados no jato (75–76 s) → bem
   abertos olhando para cima (79–82 s). M3 (83–88 s): semicerrados, olhar na
   câmera.
@@ -929,11 +961,22 @@ PeachyPop34 (Patreon). Cenário quarto rosa, porta ao fundo.
 - **[FATO] Reação da peça (o ponto central da medição):** só a ponta da peça
   é visível (no decote, entre os seios); o corpo da peça nunca aparece.
   Comparando a ponta antes (74,77 s), durante (75,63–75,70 s; 76,67 s) e
-  entre os jatos (76,60 s): **nenhuma mudança detectável de tamanho, posição
-  ou rigidez**. **[NÃO OBSERVÁVEL]** Pulsação/latejo/contração da peça como
-  um todo: o corpo está fora de quadro; pulsação sutil da ponta abaixo de
-  ~5–10% de variação de tamanho também não é resolúvel (720×720, ponta com
-  ~50 px). **Não afirmar pulsação da peça.**
+  entre os jatos (76,60 s): **nenhuma mudança rítmica detectável de tamanho,
+  posição ou rigidez** — confirmado por medição a 30 fps em resolução
+  original (2026-12-05, G23): largura aparente da ponta (maior corrida rosa
+  saturada) — pré-P1 (74,00–74,77 s) média 105,4 px (n=15, DP 3,4);
+  I2 (77,08–79,03 s) média 93,0 px (n=44, DP 1,8); pós-P4 (81,30–84,00 s)
+  média 93,4 px (n=36). Há um **degrau único de −11,8% (105,4 → 93,0 px)
+  através de P1** — o instante exato não é observável (ponta ocluída pelo
+  jato em P1 e coberta de fluido em I1); **sem oscilação em fase com os
+  jatos**: I2→pós-P4 +0,5%, desenho da ponta pixel-idêntico entre I2 e
+  pós-P4 (diferença média 7,3 px na região da ponta, com P3/P4 entre elas),
+  estável dentro de I2 (DP 1,8 px). Altura da ponta acompanha o degrau
+  (~114–120 px pré-P1 → ~98–110 px I2); escala de referência (distância
+  inter-areolar) constante ~261 px (±1%) — o degrau não é zoom. [HIPÓTESE]
+  redesenho em ~0,89× coincidente com o recuo da cabeça e o reenquadramento
+  em P1 — não mudança de tamanho da peça. **Não há pulsação, latejo ou
+  contração rítmica. Não afirmar pulsação da peça.**
 - **[FATO] Reação dela durante o clímax:** P1 — olhos bem abertos pré-jato →
   apertados/fechados durante o jato (74,8–75,5) → semiabertos no fim; boca
   em "o" pequeno → aberta; **a cabeça recua para cima/para trás no início do
@@ -1342,7 +1385,7 @@ não em repouso.
 - **[FATO] Proxies observáveis (progressão ao longo do vídeo):** 1. boca: "o"
   pequeno → aberta → aberta com língua para fora (a partir de ~31 s,
   frequente em T3–T6); 2. rubor: leve → moderado → forte (bochechas e nariz);
-  3. suor: ausente até ~63 s → gotas visíveis no rosto/cabelo de ~64 s até o
+  3. suor: entrada em 55–63 s (não medida) → gotas visíveis no rosto/cabelo de ~63 s até o
   fim; 4. corações rosa flutuantes: ausentes até ~31 s → presentes de ~33 s em
   diante, junto à cabeça; 5. nuvens brancas de "sopro": só em T5–T6 (~70 s em
   diante), junto à cabeça — marcador gráfico de respiração ofegante/exaustão.
@@ -1428,11 +1471,11 @@ Progressão facial **[FATO]**, lida quadro a quadro:
 #### 2.5.6 Progressão e clímax (sem clímax delimitável)
 
 - **[FATO] Progressão:** rampa longa (~100 s) em estágios marcados por
-  **entrada de marcadores** (fluido ~18 s → corações ~33 s → suor ~64 s →
+  **entrada de marcadores** (fluido ~18,7 s → corações ~33 s → suor ~63 s →
   sopro ~70 s → grade rosa ~78 s). Cada marcador é um degrau de intensidade
   que não regride (exceto o fluido, que some em T5 e volta em T6).
 - **[FATO] Clímax (ejaculação do POV):** **não há um único evento
-  delimitável.** O fluido aparece pela primeira vez em (15–18 s] e
+  delimitável.** O fluido aparece pela primeira vez em ~18,7 s e
   persiste/recorre por todo o resto do vídeo, sem um jato, uma retirada ou
   uma mudança corporal que marque "o" momento. Não há quadro de ejaculação
   em jato nem de retirada pós-clímax. **[INTERPRETAÇÃO]** O vídeo é um loop
@@ -1440,7 +1483,7 @@ Progressão facial **[FATO]**, lida quadro a quadro:
   loop, não um evento. (Contrastar com V4, onde há retirada + escorrimento
   delimitados, e com V6-E, onde há jato facial delimitado.)
 - **[FATO, adendo 2026-12-04 — medição em fps nativo]** Ciclo completo do
-  fluido: seco (≤15 s) → aparece (15–18 s] → fino e crescente (18–28 s) →
+  fluido: seco (≤18,6 s) → aparece **~18,7 s** (último quadro limpo 18,6 s, primeiro filete 18,7 s, 10 fps, 2026-12-05 — corrige o (15–18 s] da leitura a 1 fps) → fino e crescente (18–28 s) →
   pesado e estável (55–64 s) → **limpo (70–87,6 s)** → retorno abrupto pela
   peça (87,6–88,0 s) → pesado (88,2 s até o fim). A fase limpa dura ~17 s
   ou mais — muito mais longa do que a 1 fps sugeria — e o contato continua
@@ -1452,21 +1495,26 @@ Progressão facial **[FATO]**, lida quadro a quadro:
   [NÃO OBSERVÁVEL] se é fluido ou suor/brilho desenhado). O retorno em
   87,6 s é súbito (de zero a correntes espessas em ≤0,4 s), incompatível com
   escorrimento gradual — **[HIPÓTESE]** o fluido é um overlay de estado com
-  três níveis (ausente/fino/pesado) e transições discretas. Ritmo:
-  **~1,0 Hz em todos os trechos, sem aceleração** (ponta da peça + pulsos
-  da língua; T1: língua a cada ~1,0 s). **[FATO, novo]** A **língua pulsa a
-  ~1,0 Hz em T1, em fase com o ciclo** (visível a cada ~1,0 s) — o marcador
-  de fase mais limpo do vídeo. A progressão de V5 é de **duty cycle facial +
-  marcadores, não de velocidade**: língua fora em pulsos breves em T1
-  (~20% dos quadros) → rajadas em T3 (~60%) → quase contínua em T5 (~90%),
-  com a frequência constante. Acoplamento quadril↔peça **total e em fase**
+  três níveis (ausente/fino/pesado) e transições discretas. Ritmo do quadril
+  por trecho **[FATO, série por quadro, G16 2026-12-05]**: T1 repetição
+  ~1,03 s, impulsos ~0,60 s; T3 repetição ~1,37 s, impulsos ~0,63 s;
+  T4-close período 0,50 s; T2 quadril parado; T5/T6 deriva lenta sem ciclo —
+  **não há ~1,0 Hz constante do quadril**. **[CORREÇÃO 2026-12-05]** A
+  **língua NÃO pulsa a ~1,0 Hz em T1**: está continuamente para fora (fração
+  rosa mediana 0,047, 3–18 s; sem pico de FFT a 1,05 Hz). A progressão é de
+  comprimento da língua (T3: 0,06–0,086) e de duty de boca aberta, não de
+  pulso; o "duty cycle facial ~20% → ~60% → ~90%" não se confirma para a
+  língua em T1 (~100% dos quadros amostrados com a língua visível) —
+  re-medir o duty por trecho com o critério "língua estendida além dos
+  lábios" antes de manter os números. Acoplamento quadril↔peça **total e em fase**
   (quadril para trás = profundo = ponta oculta; quadril para frente =
   retirada = ponta visível), sem atraso visível a 5 fps (<0,2 s); a cabeça
   fica fora de fase por desenho (fixa na câmera). **Nenhuma saliva visível
   em V5**; a "lubrificação" visível é o próprio fluido branco do ciclo.
-  **[NÃO OBSERVÁVEL]** deformação das nádegas em mm/% (método: tracking da
-  largura aparente a 30 fps em 35–45 s); início exato do fluido em T2
-  (método: 15–18 s a 10 fps).
+  **[FATO, G24 2026-12-05]** deformação das nádegas: largura aparente varia
+  ~12,8% em 35–45 s (G24); indentação local ≤ ~7% da largura local; divisão
+  entre perspectiva e espalhamento lateral [NÃO OBSERVÁVEL] numa única vista
+  2D. Início exato do fluido em T2: **~18,7 s** (G22, 2026-12-05).
 - **[FATO] Depois:** não há "depois" — o vídeo termina em T6, em contato, no
   auge dos marcadores (suor + sopro + grade rosa + fluido).
 - **[NÃO OBSERVÁVEL]** Áudio: não avaliável por quadros (trilha AAC presente,
@@ -1517,7 +1565,9 @@ Progressão facial **[FATO]**, lida quadro a quadro:
 | V5-C5 | Contato peça | Eixo horizontal traseiro; sem penetração; sem perda de alinhamento quando o quadril recua; contínuo por trechos de ~15–35 s | Inspeção S25 |
 | V5-C6 | Escada de marcadores | Rubor → língua → corações (~33 s) → suor (~64 s) → sopro (~70 s) → grade rosa (~78 s); cada marcador entra e não sai (exceto o fluido, que some em T5 (~68–87,6 s) e volta em T6 (~87,6 s, abrupto, pela peça)) | Estágios cumulativos; captura S25 comparada aos tempos |
 | V5-C7 | Sem clímax delimitável | Fluido como estado do loop, sem jato, retirada ou mudança corporal marcando "o" momento; vídeo termina em contato | Teste de estado: fluido aparece/persiste/limpa/reaparece sem evento único |
-| V5-C9 | Ritmo constante, progressão de duty cycle | Vaivém ~1,0 Hz constante do início ao fim, sem aceleração; a progressão é de duty cycle facial (língua ~20% → ~60% → ~90% dos quadros) e de marcadores, não de velocidade; língua pulsa em fase com o ciclo (~1,0 Hz) | Frequência por contagem de picos em janela de 10 s; duty cycle da língua por trecho |
+| V5-C9 | Ritmo por trecho, não constante | T1: repetição ~1,0 s, impulsos ~0,6 s, amp. 31 px mediana (7,0%); T2: quadril parado; T3: repetição ~1,4 s, impulsos ~0,6 s, amp. 80 px mediana (18,2%); T4-close: período 0,50 s; T5/T6: deriva lenta sem ciclo (~105 px em ~10 s). A progressão é de duty cycle facial + marcadores, não de velocidade do quadril — e o quadril nem sempre oscila | Série pelve por trecho (G16, 2026-12-05); V5-C9 anterior ("~1,0 Hz constante") refutado para o quadril — o ~1,0 Hz é da língua/ponta da peça |
+
+Série temporal da pelve em `rear` (alvo medido, G16 2026-12-05): trem de impulsos irregulares, não senoide única — espaçamento entre impulsos 0,5–1,4 s conforme o trecho; amplitude vertical aparente 13–30% da altura do quadro por ciclo (V5 T1 12,7%, T3 21,1%; V8 27–30%); largura aparente 7–20%; regimes de pausa (quadril parado, V5 T2) e de deriva lenta (~10 s por excursão, V5 T5/T6; V8 pausa sem periodicidade). O "driver da oscilação lenta do rear" não tem correspondente periódico lento nos vídeos.
 | V5-C10 | Acoplamento quadril↔peça | Quadril avança/recua em fase com o comprimento visível da peça; cabeça fora de fase por desenho (fixa na câmera) | Série pelve z × comprimento visível da peça; atraso <0,2 s |
 | V5-C8 | Câmera como ação do parceiro | Push-ins/wipe acoplados à intensidade, sem mudança de pose | Teste de câmera: push-in no loop, pose idêntica |
 
@@ -1577,7 +1627,7 @@ distinguível no enquadramento) — **[NÃO OBSERVÁVEL]** se sentada ou ajoelha
 | A2 — aproximação / flerte | ~20–~30 s | Close do rosto: um olho piscando/fechado, sorriso leve, rubor; ainda vestida; sem peça visível no quadro | Flerte |
 | A3 — apresentação do tronco + oral | ~31–~65 s | POV frontal: tronco apresentado, peça entre os seios; mãos dela segurando as laterais do tronco; cabeça se aproxima/afasta; olhos semicerrados, boca aberta; corte para close extremo do tronco em ~66 s | Apresentação |
 | A4 — loop frontal | ~66–~148 s | Alternância de planos: close do tronco com a peça entre os seios ↔ close do rosto (olhos semicerrados, boca aberta, língua para fora às vezes, suor); mãos seguem nas laterais do tronco; rubor forte | Cortes de plano |
-| A5 — fluido / fim de A | ~149–~155 s | Gotas/filetes brancos de fluido sobre o rosto, o cabelo e o tronco; peça entre os seios; olhos semicerrados, boca entreaberta; em ~156–157 s quadros pretos cortam para B | Fluido depositado |
+| A5 — fluido / fim de A | ~149–~155 s | **[CORREÇÃO 2026-12-05, 10 fps]** nenhum depósito de fluido aparece em 145,0–155,2 s: as marcas brancas no cabelo são sparkles estáticos (presentes desde ≤145,0 s, inalterados); nenhum jato em voo. O "fluido depositado" da leitura a 1 fps não se confirma — **[NÃO OBSERVÁVEL]** a 360p. Peça entre os seios; olhos semicerrados, boca entreaberta; fade para preto começa em ~154,8 s, quadros pretos em 155,4–155,6 s, B começa em ~155,7 s | — |
 
 **Respiração.** **[FATO]** Tórax visível em A3–A5, mas a 1 fps não há ciclo
 respiratório resolvível: o movimento do tronco é dominado pela
@@ -1606,12 +1656,11 @@ segmento de V6 com **arco emocional completo** (ela muda de atitude em relação
 ao POV). Os olhos são o marcador principal: bem abertos (A1) → piscando (A2)
 → semicerrados (A3–A5). O rubor cresce monotonicamente de A1 a A5.
 
-**Progressão e clímax.** **[FATO]** Fluido branco visível sobre
-rosto/cabelo/tronco em ~149–155 s (A5), seguido de corte para preto. Não há
-jato visível em curso nem retirada: o fluido já está depositado nos quadros de
-A5. **[INTERPRETAÇÃO]** Ejaculação do POV sobre ela, marcando o fim do
-segmento A — mas o instante do jato não está nos quadros de 1 fps (pode estar
-entre amostras). Depois: nada — corte direto para B.
+**Progressão e clímax.** **[FATO, correção 2026-12-05, 10 fps]** Nenhum fluido é visível em A5 em
+145,0–155,2 s: não há jato em curso, nem retirada, nem depósito — as
+marcas brancas são sparkles/brilho estáticos do desenho. O "fluido
+depositado" da leitura a 1 fps **não se confirma**; A5 é **[NÃO
+OBSERVÁVEL]** a 360p. O segmento termina em fade para preto (~154,8 s).
 
 **Interação.** **[FATO]** Em A0–A2 **ela** conduz (repreende, reage, flerta — o
 POV é passivo, só olha). Em A3–A5 o POV conduz (a peça é o agente) e ela
@@ -1641,12 +1690,13 @@ dela o trecho inteiro (pegada de apresentação, sem tocar a peça); no close
 (44,4–47,4 s) a haste fica presa entre os seios e eles se abaúlam nas
 laterais da haste. Olhos acoplados à fase: **abertos quando a cabeça está em
 cima, fechados/semicerrados quando está embaixo** (em contato). Fluido em
-A5 (~149–155 s): **não se confirma como filetes** a 360p/5 fps — só
-pontinhos brancos no cabelo e brilho nos seios, indistinguíveis de
-brilho/sparkle desenhado; nenhum jato em voo, nenhum escorrimento em curso.
+A5: **[CORREÇÃO 2026-12-05, 10 fps]** nenhum depósito aparece em
+145,0–155,2 s — os pontinhos brancos no cabelo são sparkles estáticos desde
+≤145,0 s; nenhum jato em voo, nenhum escorrimento em curso. Confirmado a 10
+fps em 145,0–155,2 s (2026-12-05): os pontinhos são estáticos desde ≤145,0 s;
+nenhum depósito novo aparece em momento algum; onset [NÃO OBSERVÁVEL].
 Fade para preto começa em **~154,8 s** (não ~156–157 s). **[NÃO OBSERVÁVEL]**
-saliva a 360p (método: zoom da boca a 50 fps, 40–45 s); onset do fluido em
-A5 (método: 145–150 s a 10 fps).
+saliva a 360p (método: zoom da boca a 50 fps, 40–45 s).
 
 #### 2.6.2 Segmento B — Reclinada de pernas elevadas, com legendas (~158–231 s)
 
@@ -1713,10 +1763,8 @@ como gramática de câmera (rosto + contato simultâneos).
 é **só resíduo** — gotículas/pontos brancos estáticos sobre a haste e na
 pele ao redor, sem jato nem escorrimento em curso; o evento fresco é B2
 (~206–223 s). Escurecimento começa em **~229,8 s** (o corte para C é
-precedido de fade). Ritmo **~2,0–2,5 Hz** (picos de engajamento a cada
-~0,4 s) — **[ESTIMATIVA fraca]**: 5 fps amostrando ~2 Hz está perto do
-Nyquist (2,5 Hz), com risco de aliasing; confirmar por tracking da ponta da
-peça a 50 fps nativos em 180–190 s + FFT. Profundidade parcial e contínua,
+precedido de fade). Ritmo **~3,0 Hz** (picos de engajamento a cada
+~0,33 s), medido a 50 fps em 2026-12-05 — a estimativa a 5 fps estava aliased (3,0 Hz → aparente 2,0 Hz). Profundidade parcial e contínua,
 sem separação; nos closes a pele ao redor do ponto de entrada **indenta
 levemente** no engajamento e relaxa na retirada. **Acoplamento ausente:**
 pernas elevadas, pelve e tronco imóveis; só a peça entra/sai — o oposto de
@@ -1794,8 +1842,8 @@ esticado até ~283 s) — não é jato em voo livre (sem gotas projetadas), e si
 filamento esticado ligando o contato à altura da mão. **A limpeza de C1
 completa-se em ~288–290 s** (não ~291 s, início de C2): os filetes diminuem
 em 286,2–288,0 s e as nádegas estão praticamente limpas em 288,0–289,8 s,
-com o contato continuando. Ritmo **~2 Hz ±0,5** (picos de haste longa a cada
-~0,6 s; incerteza alta por aliasing a 5 fps — confirmar a 50 fps).
+com o contato continuando. Ritmo **~1,6 Hz ±0,2** (picos de haste longa a cada
+~0,6 s), medido a 50 fps em 2026-12-05 — sem aliasing (1,6 Hz < Nyquist 2,5 Hz); energia de oscilação do quadril até ~2,0 Hz na FFT por pixel, ver g21.md §2.3.
 **[CORREÇÃO]** O "aceno" **não é um movimento repetido de levantar/abaixar**:
 a mão fica **levantada e parada** (palma aberta, dedos espalhados) durante
 toda a janela 240–250 s e também 278–290 s — é uma **pose de mão
@@ -1886,8 +1934,7 @@ com a peça fora de quadro. **[HIPÓTESE]** A gramática do evento é **flash �
 fluido → flash → retomada**; os flashes marcam as transições de estado.
 **[NÃO OBSERVÁVEL]** a origem do fluido (dela vs. resíduo da peça) — nenhum
 quadro mostra um jato com origem visível (método: 358–361 s a 50 fps,
-primeiro quadro do fluido). Ritmo **~2,1 Hz ±0,3** — a estimativa mais
-sólida de V6 (9 picos de haste longa em 3,8 s). **Olhos acoplados à fase do
+primeiro quadro do fluido). Ritmo **~2,78 Hz ±0,15** (período 0,36 s; 9 picos em 2,96 s no trecho limpo 351,0–354,5 s), medido a 50 fps em 2026-12-05 — a estimativa a 5 fps estava aliased (2,78 Hz → aparente 2,22 Hz). **Olhos acoplados à fase do
 ciclo — novo:** olhos **fechados na fase longa/profunda** e **abertos na
 fase curta/retirada** (ex.: 365,4/366,4/367,4 fechados; 365,2/366,2/367,2
 abertos e sorrindo) — igual em estrutura ao de A. Pernas **não se movem**
@@ -1909,7 +1956,7 @@ concentração. **Pose ROSE:** `low_front` oral (igual a V3/V7), com duas peças
 |---|---|---|---|
 | E0 — entrada | ~396–~405 s | Corte; nova personagem: cabelo escuro, óculos, top azul escuro; POV frontal; **duas peças em quadro**; face: sobrancelhas franzidas, olhos semicerrados, concentração | Corte + cartela |
 | E1 — loop oral duplo | ~406–~442 s | A peça clara move-se junto à boca (aproximação/afastamento, língua para fora em muitos quadros, lambendo); a mão esquerda dela segura a peça clara pela base em alguns quadros; a mão direita segura a peça escura continuamente (dedos com unhas vermelhas, pegada firme); formas rosadas nas bordas superiores do quadro, compatíveis com dedos/mãos do POV segurando a cabeça dela (identidade não resolvível); face: sobrancelhas franzidas, olhos semicerrados/desviados, boca ocupada, rubor | Loop |
-| E2 — fluido facial | ~443–~447 s | Fluido branco espirrado sobre o rosto, os óculos e o cabelo; olhos bem fechados, boca aberta, língua para fora; **as duas mãos seguem segurando as duas peças**; coraçõezinhos rosa junto à cabeça; corte para a cartela de Patreon em ~448 s | Fluido |
+| E2 — fluido facial | **~440–~447 s** | Fluido branco sobre o rosto, os óculos e o cabelo; **onset ~440,2 s ±0,1 s** (primeiro filete fino em arco no ar sobre o cabelo; filetes finos em voo em 440,2–440,9 s; depósito denso estabelecido em ~441,0 s); olhos bem fechados, boca aberta, língua para fora; **as duas mãos seguem segurando as duas peças**; coraçõezinhos rosa junto à cabeça; corte para a cartela de Patreon em ~448 s | Fluido |
 
 **Respiração.** **[FATO]** Tórax visível (top azul, decote) em E1–E2, sem ciclo
 resolvível a 1 fps. Proxies: sobrancelhas franzidas (esforço/concentração —
@@ -1964,11 +2011,16 @@ escura contínua, sem ciclo); coordenação mão–boca; esforço/concentração
 estado base (sobrancelhas franzidas); fluido facial delimitado com as mãos
 ainda segurando as peças.
 
-**Adendo 2026-12-04 — medição em fps nativo (E):** fluido em E2 (443–447 s)
-já depositado no primeiro quadro (respingo branco denso e estático sobre
-rosto, óculos e cabelo; respingos na peça clara e no peito/top); **nenhum
-jato em voo** em 443–447 s; o padrão não muda entre quadros. Onset ≤443,0 s
-(método para fechar: 440–443 s a 10 fps). As duas peças ficam **estáticas**
+**Adendo 2026-12-04 — medição em fps nativo (E):** fluido em E2: **onset medido ~440,2 s ±0,1 s a 10 fps (2026-12-05)** —
+primeiro filete fino em arco no ar sobre o cabelo em 440,2 s; filetes
+finos em voo multiplicando-se em 440,2–440,9 s; depósito denso e estático
+(respingo branco sobre rosto, óculos e cabelo; respingos na peça clara e
+no peito/top) estabelecido em ~441,0 s e persistindo sem mudança em
+443–447 s. **Há jato em voo, fino** (filetes em arco no ar) — não jato
+espesso como V3. Filete fino na boca em 439,7–439,9 s: **[NÃO RESOLVÍVEL]**
+saliva vs. fluido. Mudança abrupta de enquadramento entre 440,9 e 441,0 s
+(cabeça maior e centrada, peça fora da boca) — **[HIPÓTESE]** corte/
+punch-in. As duas peças ficam **estáticas**
 em 443–447 s, seguradas pelas mãos dela — não há ciclo oral nesta janela.
 Olhos bem fechados (apertados) o tempo todo; boca bem aberta com a **língua
 estendida para baixo** em 443,0–446,0 s, retraindo em ~446,2 s. **Não há
@@ -2092,7 +2144,10 @@ direito).
     s 6–11, s 27–35, s 48–53. O olhar desvia da câmera; a boca fecha em torno
     da peça sem o "o" aberto.
   - (c) **Olhos fechados + cabeça inclinada**, boca em torno da peça:
-    s 37–41. Único trecho prolongado de olhos fechados antes do clímax.
+    janelas medidas a 30 fps (2026-12-05): 14,9–15,3 / 24,7–26,0 / 30,0–31,3 /
+    34,2–36,1 / 40,5–43,0 / 50,2–52,7 / 59,3–60,7 s — o trecho 37–41 s da
+    leitura a 1 fps é a janela mais longa (40,5–43,0 s), não a única.
+    Transições (c)→(a) e (d)→(a) em **1 quadro** (snap).
   - (d) **Olhos apertados e fechados + boca fora da peça**, lábios em linha
     reta: s 54 (um segundo amostrado). Único estado com a boca
     voluntariamente fora da peça e os lábios fechados.
@@ -2109,10 +2164,11 @@ direito).
   parcimoniosa é que (a)/(b) são fases do ciclo de oscilação e (c)/(d) são
   marcadores de aproximação do clímax, não reações a estímulos distintos e
   identificáveis.
-- **[NÃO OBSERVÁVEL]** A alternância (a)↔(b) está em fase com a oscilação da
-  cabeça (ex.: olhos abertos no afastamento, fechados na aproximação)? A 1 fps
-  isso é aliasing — exige rastreamento da posição da cabeça e do estado dos
-  olhos a 30 fps.
+- **[FATO, 2026-12-05, G15]** A alternância (a)↔(b) **está travada em lag zero**
+  com a oscilação da cabeça: linha dos olhos × abertura dos olhos r = −0,79
+  em lag 0,0 ± 0,2 s (n=330, 1–12 s) — olhos abertos no topo da excursão da
+  cabeça, semicerrados embaixo, fora de quadro na profundidade máxima; como
+  função contínua (rampas de ~1 s), não como chaveamento numa fase fixa.
 
 #### 2.7.6 Progressão e clímax
 
@@ -2267,7 +2323,7 @@ quadros traseiros).
 | s 21–23 | Quadril de volta à posição de repouso; no espelho, boca aberta, olhos semicerrados | Retorno |
 | s 24–27 | Peça visível novamente; no espelho, boca bem aberta | Peça visível |
 | s 28–29 | Peça oculta (s 28) / visível (s 29) — alternância rápida | Alternância |
-| s 30–33 | Peça visível; no espelho, olhos fechados, boca pequena | Peça visível |
+| s 30–33 | Peça visível; no espelho, olhos fechados, boca em "o" | Peça visível |
 | s 34–35 | Peça oculta | Peça oculta |
 | s 36–40 | Peça oculta; quadril mantido; no espelho, boca em "o", olhos semicerrados | Pausa (5 s) |
 | s 41 | **Início do fluido:** pequena quantidade de fluido branco visível na borda inferior do quadro, entre as coxas/sobre a cama; peça ausente; no espelho, olhos abertos, boca fechada, leve sorriso | Fluido |
@@ -2338,29 +2394,32 @@ quadros traseiros).
   1 fps — boca e olhos mudam nos mesmos segundos em que o quadril muda de
   fase.
 - **[FATO] Estados de expressão no espelho:**
-  - (a) **Boca bem aberta, olhos semicerrados:** s 9–14, s 24–27 — coincide
+  - (a) **Boca bem aberta, olhos semicerrados:** 7,2–14,96 s, s 24–27 — coincide
     com os trechos de peça visível.
-  - (b) **Olhos fechados, boca fechada (leve sorriso):** s 15–17 — coincide
+  - (b) **Olhos fechados, boca fechada (leve sorriso):** 15,08–18,96 s — coincide
     com peça oculta / quadril afastado.
-  - (c) **Boca em "o", olhos fechados:** s 19–20 (inclui o blur de impulso).
-  - (d) **Olhos fechados, boca pequena:** s 30–33.
-  - (e) **Olhos abertos, boca fechada, leve sorriso:** ~41,3–43,0 s — durante
+  - (c) **Boca em "o", olhos fechados:** 19,00–33,96 s (medido a 24 fps,
+    2026-12-05 — inclui o blur de impulso; às 30–33,9 s a boca está em "o",
+    não "pequena").
+  - (d) **Olhos fechados, boca pequena:** 34,00–~41,29 s (medido a 24 fps,
+    2026-12-05).
+  - (e) **Olhos abertos, boca fechada, leve sorriso:** 41,42–43,12 s — durante
     **todo** o fluxo a boca está fechada com leve sorriso; os olhos abrem-se
-    **antes** do fluido (~41,3 s), não no momento dele.
+    **antes** do fluido (~41,4 s), não no momento dele.
   - (f) **Boca em "o" pequeno, olhos abertos para a câmera:** **[NÃO
-    CONFIRMADO como estado sustentado a 24 fps]** — a boca está fechada em
-    42,04 s e em 42,96–43,00 s; a transição é direta de (e) para (g) entre
-    43,00 e 43,13 s (no máximo 3 quadros). Um "o" transitório de 1–2 quadros
-    dentro de 43,00–43,13 s não pode ser excluído, mas não há estado (f)
-    observável.
+    EXISTE]** — a boca está fechada em 42,04 s e em 42,96–43,00 s; a transição
+    é direta de (e) para (g) entre os quadros 43,125 s (fechada) e 43,167 s
+    (aberta), 1 quadro a 24 fps (2026-12-05). Um "o" transitório de 1–2
+    quadros dentro de 43,00–43,13 s não pode ser excluído, mas não há estado
+    (f) observável.
   - (g) **Boca bem aberta, olhos bem abertos:** primeiro quadro confirmado
-    **43,13 s**; sustentado até ~50 s — o estado pós-clímax mais longo dos
+    **43,17 s**; sustentado até ~51,2 s — o estado pós-clímax mais longo dos
     três vídeos (V7–V9).
 - **[INTERPRETAÇÃO] Correlação expressão↔fase do quadril:** (a) acompanha peça
-  visível/quadril próximo; (b) acompanha peça oculta/quadril afastado. A 1 fps
-  isso é uma correlação entre amostras, não uma prova de travamento de fase —
-  exige verificação a 24 fps (estado da boca no espelho × largura do quadril
-  por quadro).
+  visível/quadril próximo; (b) acompanha peça oculta/quadril afastado. **[FATO,
+  2026-12-05, G15]** Sem travamento: a boca segura cada estado por 4–15 s
+  enquanto o quadril oscila a ~1 Hz; as 5 transições caem em fases mistas do
+  quadril (perto, longe, patamar-perto, longe): nenhuma fase preferencial.
 - **[FATO]** Rubor: presente nas bochechas do reflexo em toda a cena; não é
   mensurável se aprofunda (o reflexo é pequeno e a iluminação do espelho é
   estável).
@@ -2382,15 +2441,15 @@ quadros traseiros).
   o trecho 36–41,7 s é uma **pausa de peça oculta** (~5 s) antes do fluido —
   o equivalente, neste vídeo, da batida de boca fora da peça de V7 e do recuo
   de V9: um intervalo sem contato visível imediatamente antes do fluido.
-  **[CORREÇÃO]** O quadril **não** está estático na pausa: a largura aparente
-  das nádegas varia ciclicamente — maiores em ~36,75 s e ~38,75 s, menores
-  em ~36,0 s e ~39,75 s — uma **oscilação lenta residual de
-  aproximação/afastamento continua durante a "pausa"** (período ~2 s
-  [ESTIMATIVA fraca], amplitude de poucos %); "quadril mantido" só é verdade
-  na resolução de 1 fps. No espelho, durante 36,0–40,0 s: olhos semicerrados,
-  boca em "o" pequeno, expressão estável. **A peça não é visível em nenhum
-  quadro de 36 a 52 s** (verificado a 0,5 s, a 0,125 s e em quadros
-  individuais em resolução plena).
+  **[CORREÇÃO 2026-12-05, série por quadro a 24 fps]** Não há oscilação
+  periódica na pausa: a largura aparente das nádegas é patamar em ~0,93
+  (36,92–38,79 s) e recua para a base ~0,86 às 39,00 s, com excursões breves
+  de 0,08–0,33 s (FFT: sem pico; a estimativa de "período ~2 s" era
+  amostragem esparsa). Não há ciclo lento na pausa; "quadril mantido" só é
+  verdade na resolução de 1 fps. No espelho, durante 36,0–40,0 s: olhos
+  semicerrados, boca em "o" pequeno, expressão estável. **A peça não é
+  visível em nenhum quadro de 36 a 52 s** (verificado a 0,5 s, a 0,125 s e em
+  quadros individuais em resolução plena).
 - **[FATO] Durante:** primeira gota entre **41,67 e 41,79 s** (último quadro
   limpo 41,67 s; primeira gota branca na base da fenda entre as nádegas
   41,79 s). O fluido emerge **de entre as nádegas** (origem oclusa — a peça
@@ -2462,7 +2521,7 @@ quadros traseiros).
 | V8-C3 | Mão transitória | Contato breve no espelho junto ao rosto (< 2 s), sem tocar o quadril, sem deslocar a pose | Inspeção S25 quadro a quadro |
 | V8-C4 | Tronco | Inclinado, estável, sem rolamento lateral | Pitch/roll do tronco na série |
 | V8-C5 | Expressão no espelho | 6 estados confirmados (a)–(e) + (g); (f) NÃO confirmado como estado sustentado — transição direta (e)→(g) entre 43,00 e 43,13 s; (g) inicia ~43,1 s | Correlação estado × largura do quadril a 24 fps (verificação pendente) |
-| V8-C6 | Clímax | Pausa de peça oculta (36–41,7 s, ~5 s, com oscilação lenta residual do quadril) → primeira gota 41,7–41,8 s → filete único contínuo por gravidade ~1,3 s (41,75–43,08 s, sem pulsos, sem jato aéreo) → cessa 43,13 s → estado (g) sustentado até ~50 s; peça nunca visível em 36–52 s | Teste de estado pausa → fluido → resíduo (R4-S1/R4-S2) |
+| V8-C6 | Clímax | Pausa de peça oculta (36–41,7 s, ~5 s; patamar perto 36,92–38,79 s + recuo para a base às 39,00 s, sem periodicidade — G16 2026-12-05) → primeira gota 41,7–41,8 s → filete único contínuo por gravidade ~1,3 s (41,75–43,08 s, sem pulsos, sem jato aéreo) → cessa 43,13 s → estado (g) de 43,17 s até ~51,2 s; peça nunca visível em 36–52 s | Teste de estado pausa → fluido → resíduo (R4-S1/R4-S2) |
 | V8-C7 | Apoios | Tronco apoiado na cama (mãos/antebraços à frente — hipótese); pernas estendidas atrás — **[NÃO OBSERVÁVEL]** (convenção N6) | Decisão registrada por pose |
 
 ### 2.9 V9 — Cabelo verde, pixel-art, oral de perfil, mão na cabeça
@@ -2707,7 +2766,10 @@ V6-E: esforço/concentração).
 1. Os estágios são cumulativos: entram e não saem durante a progressão
    (exceto o fluido, que tem ciclo próprio — §3.2).
 2. As trocas são abruptas entre quadros amostrados; nenhuma transição gradual
-   é visível a 1 fps.
+   é visível a 1 fps. **Refinado a fps cheio (2026-12-05):** snap de 1–3
+   quadros (≤0,03–0,10 s) com a cabeça parada; rampa de 0,6–1,0 s para a
+   abertura dos olhos acoplada à profundidade da cabeça (V3 O3 fechar #1:
+   0,63 s; V7 (a)↔(b): 0,8–1,0 s).
 3. Os olhos são o canal principal: grau de abertura correlacionado com a
    profundidade/intensidade do contato (V3) ou com a fase do ciclo (V7).
 4. O rubor é o marcador cromático de intensidade; o suor, os corações, as
@@ -2718,11 +2780,16 @@ V6-E: esforço/concentração).
 
 **Critérios (R4-S3).** Estágios discretos que só avançam, sem retorno, durante
 a progressão; troca abrupta, não interpolação contínua acoplada à intensidade.
+**[FATO, 2026-12-05]** As trocas são **snaps de keyframe de 1–3 quadros
+(≤0,03–0,10 s)** quando a cabeça está parada: V3 O3 (1 q), V3 P1/P3 (2–7 q),
+V7 (c)→(a) e (d)→(a) (1 q), V8 (b)→(c), (c)→(d), (e)→(g) (1 q a 24 fps).
+**Rampa contínua de 0,6–1,0 s** para a abertura dos olhos acoplada à
+profundidade da cabeça: V3 O3 fechar #1 (0,63 s), V7 (a)↔(b) (0,8–1,0 s).
+**Latência do aperto dos olhos no jato de V3: ~0,33 s após o início do jato
+(P1), duração 0,10–0,23 s.** Velocidade real das transições **medida a fps
+cheio (G12, 2026-12-05)** — o [NÃO OBSERVÁVEL] anterior está resolvido.
 Verificação: fixar a intensidade e assertar o estágio (headless); captura no
 S25 comparada aos estágios de V5.
-**[NÃO OBSERVÁVEL]** A velocidade real das transições de expressão — medir a
-fps cheio (detecção de mudança de estado facial) antes de fechar o tempo de
-blend do canal de expressão.
 
 ### 3.2 Fluido — aparecer → persistir → limpar → reaparecer
 
@@ -2730,7 +2797,7 @@ blend do canal de expressão.
 (ciclo) ou `presente` → `resíduo` (evento único).
 
 **Transições observadas [FATO]:**
-- V5: aparece (15–18 s] → persiste → some ~68–87,6 s → volta ~87,6–88,0 s,
+- V5: aparece ~18,7 s → persiste → some ~68–87,6 s → volta ~87,6–88,0 s,
   abrupto, pela peça (ciclo completo, sem parada do contato; nunca há jato).
 - V6-C: dois eventos (C1 ~278–290 s, limpeza completa ~288–290 s; C3
   ~325–336 s) com limpeza no meio (C2 limpo, contato contínuo).
@@ -2751,9 +2818,11 @@ blend do canal de expressão.
   loop.
 - V1: clímax elidido — só o estado posterior (fluido já presente em 108,7 s,
   mantido ~17 s).
-- V6-A: fluido depositado em A5 (~149–155 s), sem jato visível em curso.
+- V6-A: **[NÃO OBSERVÁVEL]** — nenhum depósito em A5 em 145,0–155,2 s a
+  10 fps; marcas brancas são sparkles estáticos; sem jato em voo.
 - V6-B: fluido em B2 (~206–223 s), sem jato nem retirada.
-- V6-E: fluido facial em E2 (~443–447 s), o mais delimitado de V6.
+- V6-E: fluido facial em E2 (**~440–447 s; onset ~440,2 s**, filetes finos
+  em voo, depósito denso em ~441,0 s), o mais delimitado de V6.
 
 **Regras [FATO]:**
 1. A limpeza entre ciclos não exige parada do contato (V6-C).
@@ -2960,7 +3029,7 @@ dissolve perfil→frontal (V9, s 38); espelho (V8); moldura de live/celular
 | P-4 | Jato visível vs. elidido (V1 mostra só o estado posterior) | Mostrar o jato / elidir por fade-corte | R4 | V1 elide; V3 mostra arcos; V8 escorre sem projeção. A escolha muda a máquina de estados do clímax |
 | P-5 | Marcadores gráficos (corações, suor desenhado, linhas de velocidade, nuvens de sopro, grade de cor): entram como UI/efeito na ROSE? | Sim (efeito) / não / parcial | R4 | São camadas de apresentação separáveis do rig; V3 e V5 os usam como marcadores de estado |
 | P-6 | Apoio de prone | — (decidida e confirmada) | R2 | **Resolvido em 2026-12-04:** a primeira versão registrava divergência (V4 como apoio distribuído), mas a revisão dos quadros mostrou que V4 confirma D1 — joelhos na cama, quadril elevado. Sem divergência; R2 segue D1. |
-| P-7 | Função do pano branco de B (V1); marca circular no abdômen de A (~93 s) | Convenção / descartar como detalhe de cena | Nada | Não resolvível por vídeo; não afeta pose ou contato |
+| P-7 | Função do pano branco de B (V1); marca circular no abdômen de A (~93 s) | Convenção / descartar como detalhe de cena | Nada | Marca abdominal resolvida (2026-12-05, G7): anel oval estático, desenho deliberado, não fluido; espiral vs. anel [NÃO OBSERVÁVEL]; pano branco segue decisão de produto |
 
 **Decisões já tomadas (não re-decidir):** D1 (joelhos), D2 (peça), D3 ((c)+(d)),
 D4 (oral), D5 (botão desabilitado como "depreciada"). Ver
@@ -2978,24 +3047,24 @@ D4 (oral), D5 (botão desabilitado como "depreciada"). Ver
 | G4 | Apoios fora de quadro | Braços de V5, pernas de V4, mãos de V6-D, postura inferior de V3/V9, pés de V2, joelhos/mãos de V8 | Decisão de produto/convenção por pose (N6), não medição |
 | G5 | Contato boca↔peça em V6-A ("na boca" vs. "junto à boca") | **Resolvido (2026-12-04):** a 5 fps, o contato é **raso — ponta nos lábios**, não inserção; a boca não engole a ponta | — |
 | G6 | Mãos do POV na cabeça em V6-E | **Resolvido quanto à natureza (2026-12-04):** a 5 fps em close, as "formas rosadas" são **dedos com unhas vermelhas segurando a cabeça/cabelo**; a autoria (mãos do POV) segue [HIPÓTESE] — as duas mãos dela estão ocupadas com as peças | — |
-| G7 | Autoria do contato traseiro em V1-R; função do pano branco de B; marca no abdômen de A (~93 s) | B não é visível nos quadros traseiros; resolução insuficiente | Decisão de produto (P-7); **parcialmente resolvido (2026-12-04):** a marca abdominal é, em 100–108 s, uma marca estática em **espiral/anel** — leitura mais provável: desenho deliberado, não fluido; confirmar em quadro individual em resolução original a ~95 s |
+| G7 | Autoria do contato traseiro em V1-R; função do pano branco de B; marca no abdômen de A (~93 s) | B não é visível nos quadros traseiros; resolução insuficiente | Decisão de produto (P-7); **resolvido quanto à marca abdominal (2026-12-05):** [FATO] a marca é um **anel oval estático** — contorno rosa-pálido (~53×47 px, centro ~(255,425) no quadro 546×720), presente e inalterado de ~95 s a ~107 s (até o fade para preto a 107,6 s): bbox do componente 51–55 × 52–54 px, área 1097–1211 px (±5%), centroide (253±3, 425±3) px, luminância média da ROI ~208–209, em 95/96/100/102/104/106 s; não se move, não cresce, não escorre, não muda de forma — **desenho deliberado, não fluido**. Ausente a 90 s; visível a partir de ~93 s (parcial, com o abraço ainda se assentando) e estável a partir de ~95 s. **Espiral vs. anel simples: [NÃO OBSERVÁVEL]** — o contorno é um oval fechado; um pequeno segmento mais escuro na borda inferior-direita é compatível com a extremidade interna de uma espiral, mas a resolução pixel-art não resolve a estrutura interna. [HIPÓTESE] o anel é o umbigo estilizado (nenhum outro umbigo visível no abdômen em 90–107 s). Autoria do contato traseiro em V1-R e função do pano branco seguem em aberto (decisão de produto). Detalhes em sweep-2026-12-05/g23g7.md |
 | G8 | Duração/número de pulsos dos jatos (V3 75–79 s; V6-A/C/D) | **Resolvido para V3 (2026-12-04): 4 pulsos** (74,80–75,75; 76,67–77,08; 79,03–79,97; 80,80–81,30 s; ~2,8 s de jato em 6,5 s). V6-A/C/D: nenhum jato em voo capturado nas janelas medidas — eventos são resíduo/escorrimento; onsets em A5/E2 seguem abertos (G18) | V6: amostragem densa em torno de ~149 s e ~443 s (ver G18) |
 | G9 | Pós-clímax | Nenhum vídeo mostra recuperação | Decisão de produto registrada (P-1), não medição |
 | G10 | Frequência do ciclo de deformação (V2) | **Resolvido (2026-12-04): ~1,0 Hz** (FFT 1,043 Hz, 0–28,8 s a 30 fps; quadril e pernas do parceiro no mesmo pico) | — |
 | G11 | Picos de diferença entre quadros em V1 (40,6 s e 94,0 s) | Sem mudança de enquadramento visível na amostragem | Verificar faixa de 60 fps ao redor dos instantes (flash? micro-movimento?) |
-| G12 | Velocidade das transições de expressão | Discretas a 1 fps, duração real desconhecida | Detecção de mudança de estado facial a fps cheio |
+| G12 | Velocidade das transições de expressão | **Resolvido (2026-12-05):** dois regimes medidos a fps cheio. **Snap de keyframe: 1–3 quadros (≤0,03–0,10 s)** para trocas de estado com a cabeça parada — V3 O3 (1 q), V3 P1/P3 (2–7 q), V7 (c)→(a) e (d)→(a) (1 q), V8 (b)→(c), (c)→(d), (e)→(g) (1 q a 24 fps). **Rampa contínua: 0,6–1,0 s** para a abertura dos olhos acoplada à profundidade da cabeça — V3 O3 fechar #1 (0,63 s), V7 (a)↔(b) (0,8–1,0 s). Aperto dos olhos no jato de V3: latência ~0,33 s após o início do jato (P1), duração 0,10–0,23 s. Transições escondidas (cabeça fora de quadro ou corte): V3 P1→O4 (≤0,8 s), V7 (b)→(c), V5 T1→T3 (≤0,8 s) — [NÃO OBSERVÁVEL] em detalhe. Em V5 a língua é contínua em T1, sem pulso a 1 Hz. Detalhes em sweep-2026-12-05/g12g15.md | — |
 | G13 | Batida pré-clímax como estado próprio (hipótese §1.5) | **Resolvido quanto às durações (2026-12-04):** V7 ~1,8 s (53,2–55,0 s); V9 ~4 s (s 30–33); V8 ~5 s (36–41,7 s); fluido no quadro seguinte ao fim da pausa nos três; V1 é o contra-exemplo sem pausa. Resta a comparação sistemática com as separações normais do loop | Comparar a duração da pausa com as separações do loop quadro a quadro (V7/V9/V8) |
 | G14 | Mecanismo da alternância peça visível/oculta (V8) | **Parcialmente resolvido (2026-12-04):** a peça **nunca é visível em nenhum quadro de 36–52 s**; a forma rosada em 42,75–42,96 s é tecido da fenda, não a peça; a pausa tem oscilação lenta residual do quadril. O mecanismo fora da janela 36–52 s segue aberto | Classificar visibilidade da peça a 24 fps fora da janela 36–52 s |
-| G15 | Fase exata entre expressão no espelho e posição do quadril (V8); fase entre expressão (a)/(b) e posição da cabeça (V7) | **Parcialmente resolvido (2026-12-04):** o estado (f) de V8 **não é confirmado** como estado sustentado (transição direta (e)→(g) em 43,00–43,13 s); (g) inicia ~43,1 s. O travamento de fase expressão↔quadril segue sem prova | Rastreamento a 24 fps (estado da boca × largura do quadril; posição da cabeça × estado dos olhos) |
-| G16 | Período/amplitude da oscilação do quadril (V5 T1→T6; V8); velocidade de pico no blur de V8 (s 20) | Não extraível a 1 fps; o blur indica pico, não o quantifica | Série por quadro da pelve (V5, 30 fps); série a 24 fps (V8) |
+| G15 | Fase exata entre expressão no espelho e posição do quadril (V8); fase entre expressão (a)/(b) e posição da cabeça (V7) | **Resolvido (2026-12-05). V8: sem travamento.** A boca segura cada estado por 4–15 s — (a) 7,2–14,96 s; (b) 15,08–18,96 s; (c) 19,00–33,96 s; (d) 34,00–~41,29 s; (e) 41,42–43,12 s; (g) 43,17–~51,2 s — enquanto o quadril oscila a ~1 Hz (excursões breves e irregulares, base 0,862–0,863, perto 0,88–0,95). As 5 transições caem em fases mistas do quadril (perto, longe, patamar-perto, longe): nenhuma fase preferencial. O estado (f) **não existe**: (e)→(g) direto entre os quadros 43,125 s (fechada) e 43,167 s (aberta); (g) inicia às **43,17 s**. Limite do material: V8 tem só 498/1080 quadros distintos (~11,2 desenhos/s). A pausa 36–41,7 s é patamar perto (36,92–38,79 s) + recuo para a base às 39,00 s, não oscilação de ~2 s. **V7: travamento em lag zero.** Linha dos olhos × abertura dos olhos r = −0,79 em lag 0,0 ± 0,2 s (n=330, 1–12 s): olhos abertos no topo da excursão da cabeça, semicerrados embaixo, fora de quadro na profundidade máxima — como função contínua (rampas de ~1 s), não como chaveamento numa fase fixa. O mesmo acoplamento vale em V3 (r = −0,58 a −0,61, lag 0±0,2 s). Detalhes em sweep-2026-12-05/g12g15.md | — |
+| G16 | Período/amplitude da oscilação do quadril (V5 T1→T6; V8); velocidade de pico no blur de V8 (s 20) | **Resolvido para período/amplitude (2026-12-05, sweep G16):** V5 — T1 repetição ~1,03 s, impulsos ~0,60 s, amp. mediana 31 px (7,0% da altura); T2 quadril quase estático (±2 px, largo e close); T3 repetição ~1,37 s, impulsos ~0,63 s, amp. mediana 80 px (18,2%), holds em afastado até ~0,6 s; T4-close período 0,50 s, amp. mediana 47 px (10,7%); T5/T6 deriva lenta sem ciclo (excursão ~105 px em ~10 s); T6 85–100 s sem medição (dois push-ins parciais). V8 — loop inicial ciclo ~0,96 s, amp. mediana 187 px (26,0% da altura); loop tardio impulsos ~0,54 s, amp. mediana 151 px (21,0%); pausa sem oscilação periódica (uma excursão de ~27 px a ~37,1 s + deriva de ~14 px); pós-fluido estático (9 px). A velocidade de pico de V8 s 20 segue **[NÃO OBSERVÁVEL]** em px/s: blur confirmado 20,46–20,62 s (Laplaciano −19–24%, borrão de ~60–80 px na nádega direita), deslocamento do rastreador no evento −20 px (topo) / −31 px (centroide) em 0,12 s como limite inferior; estimativa via borrão ~1.400–1.900 px/s se o borrão for 1 quadro de movimento (hipótese não verificável). Detalhes em sweep-2026-12-05/g16.md | — |
 | G17 | Legendas de V6-B (condução narrativa) | Só o início foi lido ("That thing might bring your grades up…") | Transcrever as legendas a 5–10 fps em ~158–230 s |
-| G18 | Contato boca↔peça em V6-A: duração exata do jato em A5 | **Parcialmente resolvido (2026-12-04):** o evento de D foi corrigido — começa **~358,6 s** (não ~364 s), dura ~6,1 s, com retirada total da peça 360,8–364,0 s; C1 limpa em ~288–290 s. Segue aberto: onset do jato em A5 (~149 s) e em E2 (~443 s), cujas janelas começam com o fluido já depositado | Amostragem densa (A: 145–150 s; E: 440–443 s, a 10 fps) |
+| G18 | Contato boca↔peça em V6-A: duração exata do jato em A5 | **Parcialmente resolvido (2026-12-04):** o evento de D foi corrigido — começa **~358,6 s** (não ~364 s), dura ~6,1 s, com retirada total da peça 360,8–364,0 s; C1 limpa em ~288–290 s. **Resolvido quanto ao onset de E2 (2026-12-05, 10 fps): ~440,2 s ±0,1 s**, filetes finos em voo (não jato espesso), depósito denso em ~441,0 s. **A5 segue [NÃO OBSERVÁVEL]:** nenhum depósito em 145,0–155,2 s a 10 fps (ver G22) | Amostragem densa (A: 145–150 s; E: 440–443 s, a 10 fps) |
 | G19 | Se a mão de V8 (s 18) é dela (reflexo) ou de outra pessoa | O quadro não resolve; a posição favorece reflexo próprio, sem prova | Inspeção do quadro ampliado + quadros vizinhos a 24 fps (o gesto dura < 2 s) |
 | G20 | Se o rubor é animado por intensidade ou é um estado fixo com variação de enquadramento (V7) | Não medido por cor | Medição de cor por região ao longo do tempo |
-| G21 | Frequências exatas do vaivém rápido de V6-B/C/D (~2 Hz) | 5 fps perto do Nyquist (2,5 Hz) — risco de aliasing nas estimativas ~2,0–2,5 Hz (B), ~2 Hz (C), ~2,1 Hz (D) | Tracking da ponta da peça a 50 fps nativos (B 180–190 s, C 240–250 s, D 351–361 s) + FFT |
-| G22 | Início do fluido em V5-T2 e em V6-A5/E2 (há jato?) | Janelas medidas começam com o fluido já presente/depositado | V5: 15–18 s a 10 fps; V6-A: 145–150 s a 10 fps; V6-E: 440–443 s a 10 fps |
-| G23 | Reação da peça na ejaculação (pulsar/latejar/contrair) | **Parcialmente resolvido (2026-12-04):** V3 — só a ponta visível, sem mudança detectável; V7 — nenhuma reação observável (glande/haste constantes em 7+ quadros); V8 — peça nunca visível 36–52 s; V9 — pixel-art impede resolver. Não afirmar pulsação; o que existe é o fluido e o movimento da mão (só V7) | V3: medir a ponta em resolução original a 30 fps com tolerância <5%; V9: sem método por vídeo (limite do estilo) |
-| G24 | Deformação por pressão (nádegas V5/V6-C; ponto de contato V6-B; fenda V1-R1) | Sutil, sem escala, a 5 fps | Tracking de largura aparente/indentação por quadro em fps nativo (V5 35–45 s a 30 fps; V6-C 240–250 s e V6-B 185–187 s a 50 fps; V1-R1 a 60 fps) |
+| G21 | Frequências exatas do vaivém rápido de V6-B/C/D | **Resolvido (2026-12-05):** tracking da ponta da peça a 50 fps nativos + FFT/contagem de picos — **B ~3,0 Hz, C ~1,6 Hz, D ~2,78 Hz** (não um único ~2 Hz). B e D estavam aliased a 5 fps (3,0 Hz → aparente 2,0 Hz; 2,78 Hz → aparente 2,22 Hz); C não estava aliased (1,6 Hz < Nyquist 2,5 Hz), só impreciso. Detalhes em sweep-2026-12-05/g21.md | — |
+| G22 | Início do fluido em V5-T2 e em V6-A5/E2 (há jato?) | **Resolvido (2026-12-05, 10 fps): V5-T2 onset ~18,7 s ±0,1 s** (último quadro limpo 18,6 s; primeiro filete fino depositado na nádega esquerda em 18,7 s; sem jato em voo; espalha-se em filetes/gotas em 18,8–19,1 s) — corrige o intervalo (15–18 s] da leitura a 1 fps. **V6-E2 onset ~440,2 s ±0,1 s** (último quadro limpo 440,1 s; primeiro filete fino em arco no ar sobre o cabelo em 440,2 s; filetes finos em voo multiplicando-se quadro a quadro em 440,2–440,9 s; depósito denso estabelecido em ~441,0 s; persiste até ~447 s) — corrige o "~443–447 s". **V6-A5: [NÃO OBSERVÁVEL]** — nenhum depósito aparece em 145,0–155,2 s a 10 fps; as únicas marcas brancas (pontinhos no cabelo, brilho nos seios, highlight da peça) são elementos estáticos do desenho, presentes e inalterados desde ≤145,0 s; nenhum jato em voo; o evento, se existe, está abaixo do limiar de 360p. Detalhes em sweep-2026-12-05/g22.md | — |
+| G23 | Reação da peça na ejaculação (pulsar/latejar/contrair) | **Resolvido para V3 (2026-12-05):** ponta medida em resolução original a 30 fps, 74–85 s (330 quadros): largura aparente (maior corrida rosa saturada, R−G>95, S>90, fecho 9×9) — pré-P1 (74,00–74,77 s) média 105,4 px (n=15, DP 3,4, mediana 106); I2 (77,08–79,03 s) média 93,0 px (n=44, DP 1,8, mediana 92); pós-P4 (81,30–84,00 s) média 93,4 px (n=36, mediana 92). Variação máxima entre janelas limpas: **−11,8% (105,4 → 93,0 px)**, acima da tolerância de 5% — mas é um **degrau único** através de P1 (o instante exato não é observável: ponta ocluída pelo jato em P1 e coberta de fluido em I1), **sem oscilação em fase com os jatos**: I2→pós-P4 +0,5%; o desenho da ponta é pixel-idêntico entre I2 e pós-P4 (diferença média 7,3 px na região da ponta, com P3/P4 entre elas) e estável dentro de I2 (DP 1,8 px). Durante os jatos P1–P4 a ponta é ocluída pelo jato branco — [NÃO OBSERVÁVEL]; em I1 (75,75–76,67 s) e I3 (79,97–80,80 s, boca na ponta) a largura precisa também não é mensurável — [NÃO OBSERVÁVEL]. Altura da ponta acompanha o degrau (~114–120 px pré-P1 → ~98–110 px I2). Escala de referência (distância inter-areolar) constante ~261 px (±1%) de I1 ao pós-clímax; escala da cabeça constante — o degrau não é zoom. **Não há pulsação, latejo ou contração rítmica.** V7 — nenhuma reação observável (glande/haste constantes em 7+ quadros); V8 — peça nunca visível 36–52 s; V9 — pixel-art impede resolver. Não afirmar pulsação; o que existe é o fluido e o movimento da mão (só V7). Detalhes em sweep-2026-12-05/g23g7.md | V3: resolvido (ver status). V9: sem método por vídeo (limite do estilo) |
+| G24 | Deformação por pressão (nádegas V5/V6-C; ponto de contato V6-B; fenda V1-R1) | **Parcialmente resolvido (2026-12-05, sweep G24):** largura aparente varia ciclicamente ~11–13% da largura local (V5 35–45 s: 12,8% p5–p95 a ~0,8 Hz; V1-R1 10–20 s: 10,8% a 1,41 Hz); deformação local de silhueta no ponto de contato ≤ ~7% da largura local (V5, notch 0–7%, mediana ~5%); V6-C 14–15% mas acompanha deriva lenta de pose (~0,5 Hz), sem componente no ritmo de contato; V6-B [NÃO OBSERVÁVEL] (close extremo sem borda nem referência). A divisão entre escala (perspectiva) e espalhamento lateral segue [NÃO OBSERVÁVEL] numa única vista 2D. Sem escala em mm no vídeo. Cross-check do dent da R5 (cap 21 mm ≈ 19% da largura da nádega da BUBUROSTO, ~110 mm): compatível em ordem de grandeza com a variação cíclica total, mas sem confirmação de indentação localizada dessa profundidade — o dent segue como escolha de implementação, não valor medido. Detalhes em sweep-2026-12-05/g24.md | — |
 | G25 | Saliva em V6-A/C/E; filetes no cabelo/face em V5 (55–64 s) — fluido ou suor/brilho? | Abaixo do limiar de 360p (V6) ou de traço semelhante (V5) | V6: zoom da boca a 50 fps (A 40–45 s, E 410–415 s); V5: quadro individual em resolução original ~57–58 s, comparar cor/traço com os filetes das nádegas |
 | G26 | Origem do fluido de V6-D (dela vs. resíduo da peça); flash isolado em V6-D ~354,6 s; faixa escura na base da peça em V1-R1; mancha cinzenta transitória na nádega em V4 ~23,6–23,8 s | Nenhum quadro medido mostra a origem; eventos de 1 quadro | V6-D: 358–361 s a 50 fps (primeiro quadro do fluido) + série de luminância a 50 fps em 350–365 s; V1: quadro individual 12–14 s com zoom; V4: quadros a 20 fps em 23,2–24,0 s |
 
@@ -3118,6 +3187,71 @@ descoberta do comportamento.
     resolver. A "reação da peça" como comportamento observável **não
     existe nestas referências**; o que existe é o fluido (jatos/filete/
     massa) e o movimento da mão (só V7). Não afirmar pulsação da peça.
+25. **V6-B/C/D, frequências (2026-12-05, 50 fps, G21):** B **~3,0 Hz**
+    (picos a cada ~0,33 s), C **~1,6 Hz** (picos a cada ~0,6 s), D
+    **~2,78 Hz** (período 0,36 s) — não há um único "~2 Hz": B e D estavam
+    aliased a 5 fps (3,0 Hz → aparente 2,0 Hz; 2,78 Hz → aparente 2,22 Hz).
+    R4-S9 atualizado: regimes de vaivém rápido são B ~3,0 / C ~1,6 /
+    D ~2,78 Hz.
+26. **V5, ritmo do quadril (2026-12-05, 30 fps, G16):** não há "~1,0 Hz
+    constante" do quadril — T1 repetição ~1,03 s (impulsos ~0,60 s), T2
+    quadril parado, T3 repetição ~1,37 s (impulsos ~0,63 s), T4-close período
+    0,50 s, T5/T6 deriva lenta sem ciclo. O ~1,0 Hz é da língua/ponta da
+    peça, não do quadril. **A língua NÃO pulsa a ~1,0 Hz em T1** — está
+    continuamente para fora (fração rosa mediana 0,047, 3–18 s; sem pico de
+    FFT a 1,05 Hz); o "duty cycle facial ~20% → ~60% → ~90%" não se confirma
+    para a língua em T1 (~100% dos quadros amostrados com a língua visível)
+    — re-medir o duty por trecho com o critério "língua estendida além dos
+    lábios".
+27. **V8, pausa (2026-12-05, 24 fps, G16):** não há oscilação periódica na
+    pausa 36–41,7 s — patamar perto (36,92–38,79 s) + recuo para a base às
+    39,00 s, excursões breves de 0,08–0,33 s, FFT sem pico. A estimativa de
+    "período ~2 s" era amostragem esparsa. Não há ciclo lento na pausa.
+28. **V5-T2 / V6-A5 / V6-E2, inícios de fluido (2026-12-05, 10 fps,
+    G22/G18):** V5-T2 onset **~18,7 s** (último quadro limpo 18,6 s, primeiro
+    filete 18,7 s) — corrige o (15–18 s] da leitura a 1 fps. V6-E2 onset
+    **~440,2 s ±0,1 s**, filetes finos em voo (arcos no ar) — a única
+    gramática aérea de V6; depósito denso em ~441,0 s. V6-A5: **nenhum
+    depósito em 145,0–155,2 s** — as marcas brancas são sparkles estáticos;
+    [NÃO OBSERVÁVEL] a 360p.
+29. **Expressão, dois regimes (2026-12-05, G12):** snap de keyframe de 1–3
+    quadros (≤0,03–0,10 s) com a cabeça parada; rampa contínua de 0,6–1,0 s
+    para a abertura dos olhos acoplada à profundidade da cabeça; latência do
+    aperto dos olhos no jato de V3 ~0,33 s após o início do jato (P1),
+    duração 0,10–0,23 s. R4-S3 atualizado com os números medidos.
+30. **Fase expressão↔quadril (2026-12-05, G15):** V8 — **sem travamento**
+    (a boca segura cada estado 4–15 s enquanto o quadril oscila a ~1 Hz;
+    5 transições em fases mistas); estado (f) **não existe** — (e)→(g)
+    direto entre os quadros 43,125 s e 43,167 s; (g) inicia **43,17 s**.
+    V7 — **travamento em lag zero** (r = −0,79, lag 0,0 ± 0,2 s): olhos
+    abertos no topo da excursão da cabeça, semicerrados embaixo. V3 O3:
+    fechamento **cíclico** com o vaivém (~2 s), não progressivo monotônico —
+    "quase sempre fechados a 48–60 s" não se confirma (48–50 s semicerrados).
+31. **Deformação por pressão (2026-12-05, G24):** largura aparente varia
+    ~12,8% (V5, 35–45 s), ~11,5% (V6-C), ~11,1% (V6-B), ~12,9% (V1-R1);
+    indentação local ≤ ~7% da largura local. Divisão entre perspectiva e
+    espalhamento lateral [NÃO OBSERVÁVEL] numa única vista 2D. Ordem de
+    grandeza compatível com o dent da R5 (cap 21 mm na BUBUROSTO) — sem
+    conversão para mm no vídeo.
+32. **V3, ponta da peça no clímax (2026-12-05, 30 fps, G23):** largura
+    aparente da ponta (maior corrida rosa saturada) — pré-P1 média 105,4 px
+    (n=15, DP 3,4); I2 média 93,0 px (n=44, DP 1,8); pós-P4 média 93,4 px
+    (n=36). **Degrau único de −11,8% (105,4 → 93,0 px) através de P1** —
+    instante exato não observável (ponta ocluída pelo jato em P1, coberta de
+    fluido em I1); **sem oscilação em fase com os jatos** (I2→pós-P4 +0,5%;
+    desenho held, diferença 7,3 px, com P3/P4 entre elas). Altura acompanha
+    o degrau (~114–120 → ~98–110 px); escala inter-areolar constante ~261 px
+    (±1%) — não é zoom. [HIPÓTESE] redesenho em ~0,89× com o recuo da cabeça
+    e o reenquadramento em P1. **Não há pulsação rítmica.** G23 fecha como
+    [NÃO OBSERVÁVEL] definitivo quanto a reação da peça.
+33. **V1, marca abdominal (2026-12-05, G7):** **anel oval estático** —
+    contorno rosa-pálido (~53×47 px, centro ~(255,425)), bbox 51–55 × 52–54
+    px, área 1097–1211 px (±5%), centroide (253±3, 425±3) px, em
+    95/96/100/102/104/106 s; não se move, não cresce, não escorre, não muda
+    de forma até o fade a 107,6 s — **desenho deliberado, não fluido**.
+    [NÃO OBSERVÁVEL] espiral vs. anel simples (pixel-art não resolve a
+    estrutura interna); [HIPÓTESE] umbigo estilizado em anel. Para a ROSE,
+    decalque estático em forma de anel, não estado do fluido.
 
 ### 7.2 O que este documento acrescenta face às duas análises
 
