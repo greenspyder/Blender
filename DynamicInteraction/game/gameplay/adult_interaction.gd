@@ -202,6 +202,10 @@ var contact_resolve_pushed_mm:=0.0
 var contact_resolve_clamped:=0
 # R5 dent: alvos por tick (m, recomputados em _resolve_piece) e valores
 # suavizados (m) por regiao ("oral","vaginal","breast","glute").
+# dent_enabled desliga so a entrada (a consulta nao alimenta o dent); a
+# saida continua e os morphs voltam a zero. G7: a fisica e identica com o
+# dent ligado ou desligado — o dent so escreve morphs.
+var dent_enabled:=true
 var dent_targets:Dictionary={}
 var dent_values:Dictionary={}
 var suck_phase:=0.
@@ -1543,17 +1547,21 @@ func _resolve_piece()->void:
 			deepest=hit2
 		# Dent (R5): o estiramento do portal e o raio da peca menos o raio
 		# do portal em repouso, quando a amostra esta dentro da cavidade.
+		# Desligado (dent_enabled=false), a consulta nao alimenta o dent
+		# e os valores decaem a zero — a fisica nao muda (G7).
 		var target:=String(shapes.get("target",""))
-		if target in ["oral","vaginal"] and ContactQuery.cavity_depth(p,r,shapes)>=0.0:
+		if dent_enabled and target in ["oral","vaginal"] and ContactQuery.cavity_depth(p,r,shapes)>=0.0:
 			var portal_r:float=float(Dictionary(shapes.get("portal",{})).get("radius",0.))
 			var stretch:float=r-portal_r
 			if stretch>float(dent_targets.get(target,0.)):
 				dent_targets[target]=stretch
 	# Dent de pressao: o tip desejado (antes do clamp) dentro de um volume
 	# de regiao e o quanto a peca empurraria o tecido — a haste real fica
-	# na superficie, o morph mostra a pressao pretendida.
+	# na superficie, o morph mostra a pressao pretendida. O gradiente
+	# importa (um toque leve nao e um empurrao fundo), por isso a consulta
+	# e no desejado e nao no primeiro ponto bloqueado da varredura.
 	var press:=ContactQuery.query_point(desired,ContactQuery.TIP_RADIUS,shapes)
-	if not press.is_empty():
+	if dent_enabled and not press.is_empty():
 		var region:=String(press.get("region",""))
 		var pen:float=float(press.get("penetration",0.))
 		if region.begins_with("breast"):
