@@ -1,0 +1,160 @@
+extends SceneTree
+## R2: fidelidade postural da BUBUROSTO (não da Rosé).
+## As cinco poses sem surface (depreciada na R1): chair, prone,
+## chest_close, low_front, stand_lean. Visita direta + segunda visita
+## vinda de cada outra pose, com assentamento. As faixas foram MEDIDAS
+## na BUBUROSTO (R2, headless, perna 0,846 m) — nunca copiadas da Rosé:
+## o prone da BUBUROSTO fica com a pelve a 0,43–0,47 m (escora de
+## joelhos, D1), não a 0,04–0,22 m da faixa da Rosé.
+## O prone reprova o corpo dobrado da foto do S25: a pelve direta
+## dobrada fica a ~0,19 m (fora de 0,38–0,52) e nas transições o peito
+## dobrado fica a −0,25/−0,29 (fora de chest_up < −0,40).
+## Uma cena só. Não valida Android.
+
+const Game=preload("res://gameplay/main.tscn")
+const POSES=["chair","prone","chest_close","low_front","stand_lean"]
+var failures:=PackedStringArray()
+var direct:Dictionary={}
+
+func _initialize()->void:call_deferred("run")
+func check(ok:bool,title:String)->void:
+	if not ok:failures.append(title)
+func occupy(ticks:int)->void:
+	for i in ticks:await physics_frame
+
+func knee_angle_deg(g,role:String)->float:
+	var core=g.core
+	var side:String=role.right(1)
+	var thigh=core.bodies.get("thigh_"+side,null)
+	var shin=core.bodies.get(role,null)
+	if thigh==null or shin==null or not core.joints.has(role):
+		return NAN
+	var rel:Basis=(shin.global_basis*thigh.global_basis.inverse()).orthonormalized()
+	var q:Quaternion=rel.get_rotation_quaternion()
+	if q.w<0.:q=-q
+	var v:=Vector3(q.x,q.y,q.z)
+	if v.length()<0.000001:return 0.
+	var ang:float=2.*atan2(v.length(),q.w)
+	var joint=core.joints[role]
+	if not joint.has_meta("axis_in_parent"):
+		return rad_to_deg(ang)
+	var meta_v:Vector3=joint.get_meta("axis_in_parent")
+	var hinge_axis:Vector3=(thigh.global_basis*meta_v).normalized()
+	return rad_to_deg(ang*signf(v.dot(hinge_axis)))
+
+func signature(g)->Dictionary:
+	var pel:Vector3=g.core.bodies.pelvis.global_position
+	var chest:Vector3=g.core.bodies.chest.global_position
+	var trunk:float=(chest-pel).normalized().dot(Vector3.UP)
+	var seat_thigh:=false
+	var floor_pelvis:=false
+	var feet:=0
+	var hands:=0
+	for role in g.core.active_support:
+		var body=g.core.bodies[role]
+		var name:=str(role)
+		if name.begins_with("thigh") and body.support_body==g.seat:seat_thigh=true
+		if name=="pelvis" and body.support_body!=g.seat:floor_pelvis=true
+		if name.begins_with("foot"):feet+=1
+		if name.begins_with("palm") or name.begins_with("fore"):hands+=1
+	var knee_l:=knee_angle_deg(g,"shin_l")
+	var knee_r:=knee_angle_deg(g,"shin_r")
+	var knee_y:float=minf(g.core.bodies.shin_l.global_position.y,g.core.bodies.shin_r.global_position.y)
+	return {"y":pel.y,"trunk":trunk,
+		"chest_up":g.core.bodies.chest.global_basis.y.dot(Vector3.UP),
+		"pelvis_up":g.core.bodies.pelvis.global_basis.y.dot(Vector3.UP),
+		"seat":seat_thigh,"floor":floor_pelvis,"feet":feet,"hands":hands,
+		"knee_l":knee_l,"knee_r":knee_r,"knee_y":knee_y,"base":g.composer.base}
+func floating(sig:Dictionary)->bool:
+	if sig.y>0.5 and sig.feet==0 and not sig.seat and int(sig.hands)==0:return true
+	if sig.y>1.05:return true
+	return false
+func pose_ok(id:String,sig:Dictionary)->bool:
+	if floating(sig):return false
+	var base:=int(sig.base)
+	match id:
+		"chair":return sig.seat and sig.y>0.55 and sig.y<0.82 and base==1 and sig.trunk>0.85
+		"prone":return (not sig.seat and base==8
+			and sig.y>0.38 and sig.y<0.52
+			and sig.trunk>-0.55 and sig.trunk<-0.10
+			and sig.chest_up<-0.40
+			and sig.feet>=1 and sig.hands>=1
+			and sig.knee_l>85. and sig.knee_l<120.
+			and sig.knee_r>85. and sig.knee_r<120.
+			and sig.knee_y<0.20)
+		"low_front":return sig.feet==2 and sig.y>0.50 and sig.y<0.75 and base==2 and sig.trunk>0.70
+		"stand_lean":return sig.feet>=1 and sig.y>0.80 and sig.y<1.00 and base==0 and sig.trunk>0.85
+		"chest_close":return sig.feet>=1 and sig.y>0.85 and sig.y<1.05 and base==3 and sig.trunk>0.85
+	return false
+func settle(g,id:String,most:int)->Dictionary:
+	var last:=-999.0
+	var calm:=0
+	var sig:Dictionary={}
+	for _i in most:
+		await physics_frame
+		sig=signature(g)
+		var y:float=sig.y
+		if absf(y-last)<0.002 and pose_ok(id,sig):
+			calm+=1
+			if calm>=36:return sig
+		else:calm=0
+		last=y
+	return sig
+func run()->void:
+	var g=Game.instantiate()
+	var path:="user://buburosto-fidelity-%d"%OS.get_process_id()
+	g.pose_library=preload("res://rig/active/pose_library.gd").new(path+"-poses.cfg")
+	g.customizations.path=path+"-muscles.cfg"
+	root.add_child(g)
+	current_scene=g
+	for _i in 200:await physics_frame
+	check(g.ready_to_pose,"jogo inicia")
+	if str(g.profile.character_id)!="buburosto":
+		check(g.select_character("buburosto"),"entra na BUBUROSTO")
+		await occupy(30)
+		g=current_scene
+		await occupy(200)
+		check(g!=null and g.ready_to_pose and str(g.profile.character_id)=="buburosto","a BUBUROSTO ficou pronta")
+	check(g!=null and str(g.profile.character_id)=="buburosto","a suite roda na BUBUROSTO, nunca silenciosamente na Rose")
+	if g==null or str(g.profile.character_id)!="buburosto":
+		print("Postura BUBUROSTO · ",failures.size())
+		for item in failures:print(" - ",item)
+		quit(1)
+	for id in POSES:
+		g.select_position(id)
+		var sig:Dictionary=await settle(g,id,840)
+		direct[id]=sig
+		print("direta ",id," y ",snapped(sig.y,0.001)," tronco ",snapped(sig.trunk,0.01)," peito_up ",snapped(sig.chest_up,0.01)," pes ",sig.feet," maos ",sig.hands," joelho ",snapped(sig.knee_l,0.1),"/",snapped(sig.knee_r,0.1)," joelho_y ",snapped(sig.knee_y,0.001)," assento ",sig.seat," chao ",sig.floor," base ",sig.base)
+		check(pose_ok(id,sig),id+" apoia na visita direta")
+	check(direct.low_front.y<direct.chest_close.y-0.08,"a frontal baixa fica abaixo da inclinada")
+	for src in POSES:
+		for dst in POSES:
+			if src==dst:continue
+			g.select_position(src)
+			await settle(g,src,840)
+			g.select_position(dst)
+			var sig:Dictionary=await settle(g,dst,900)
+			var was:Dictionary=direct[dst]
+			var dy:float=absf(float(sig.y)-float(was.y))
+			var dtrunk:float=absf(float(sig.trunk)-float(was.trunk))
+			print("volta ",src,"→",dst," dy ",snapped(dy,0.001)," dtronco ",snapped(dtrunk,0.01)," y ",snapped(sig.y,0.001)," peito_up ",snapped(sig.chest_up,0.01)," pes ",sig.feet," assento ",sig.seat," base ",sig.base)
+			check(pose_ok(dst,sig),dst+" apoia depois de "+src)
+			check(dy<0.12,dst+" depois de "+src+" repete a altura (%.3f)"%dy)
+			check(dtrunk<0.28,dst+" depois de "+src+" repete o tronco (%.2f)"%dtrunk)
+	# Recuperação após perturbação: o prone volta à pose depois de um
+	# impulso no peito (o mesmo da suíte de estabilidade).
+	g.select_position("prone")
+	var before:Dictionary=await settle(g,"prone",840)
+	g.perturb()
+	var after:Dictionary=await settle(g,"prone",900)
+	var dy2:float=absf(float(after.y)-float(before.y))
+	var dtrunk2:float=absf(float(after.trunk)-float(before.trunk))
+	print("perturbacao prone dy ",snapped(dy2,0.001)," dtronco ",snapped(dtrunk2,0.01)," y ",snapped(after.y,0.001)," peito_up ",snapped(after.chest_up,0.01)," pes ",after.feet)
+	check(pose_ok("prone",after),"o prone volta a apoiar depois da perturbacao")
+	check(dy2<0.12,"o prone recupera a altura depois da perturbacao (%.3f)"%dy2)
+	check(dtrunk2<0.28,"o prone recupera o tronco depois da perturbacao (%.2f)"%dtrunk2)
+	for suffix in ["-poses.cfg","-muscles.cfg"]:
+		DirAccess.remove_absolute(path+suffix)
+	print("Postura BUBUROSTO · ",failures.size())
+	for item in failures:print(" - ",item)
+	quit(0 if failures.is_empty() else 1)
