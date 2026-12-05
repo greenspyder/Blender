@@ -194,14 +194,6 @@ func select_position(next:String)->void:
         framing.station_pitch=0.
         adult.set_zone(positions.primary())
         var target_base:=int(positions.POSITIONS[next].base)
-        # R3: re-selecionar a cadeira vindo do chao nao pode herdar o estado
-        # de chao — o chair_from_floor do estagio anterior pulava o
-        # levantar-primeiro e o sentar rodava em modo chao, com a pelve
-        # flutuando. So limpa quando o modo chao esta travado na selecao:
-        # a re-selecao sentada normal nao levanta a personagem.
-        if next=="chair" and core!=null and core.floor_pose:
-            core.floor_pose=false
-            chair_from_floor=false
         # A recuperação da cadeira não pode continuar na pose seguinte: o
         # motor fraco para no meio do giro e o quadril fica no ar.
         if core!=null and core.state==4 and target_base!=0:
