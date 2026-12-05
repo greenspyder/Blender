@@ -52,7 +52,12 @@ func run()->void:
 	for i in 80:adult._reactions(1./60.)
 	var deep:=mouth(g)
 	check(deep>shallow+.12,"a boca abre com a profundidade")
-	# Com movimento, a abertura pulsa no ritmo da sucção.
+	# Com movimento, a abertura pulsa no ritmo da sucção. Em profundidade
+	# máxima a boca fica presa no piso de abertura (.88, por desenho), sem
+	# margem para pulsar — o pulso é encenado em profundidade moderada,
+	# com oral_inside acompanhando (mesma invariante acima).
+	adult.depth=.03
+	adult.oral_inside=.03
 	adult.speed=.9
 	var low:=1.
 	var high:=0.
@@ -64,6 +69,13 @@ func run()->void:
 	check(high-low>.02,"a boca varia no ritmo da sucção")
 	check(high<=1.001,"a boca não estoura")
 	adult.speed=0.
+	# Fim do encenado: a boca volta ao estado medido pelo jogo, para as
+	# seções seguintes (respiração, climax, relaxar) não lerem o piso
+	# da medição de profundidade nem o engajamento encenado.
+	adult.oral_inside=0.
+	adult.depth=0.
+	adult.manual_insert=0.
+	adult.manual_insert_target=0.
 	# Respiração: o peito incha, oscila e a boca entreabre com a barra alta.
 	adult.satisfaction=80.
 	var small:=10.
@@ -107,6 +119,14 @@ func run()->void:
 	for drop in adult.cum_drops:
 		if drop.node.visible:left+=1
 	check(left==0,"as manchas somem")
+	# Com a posição oral real, o climax termina com a peça recolocada em
+	# contato oral real — e a boca fica aberta por desenho. O relaxar é
+	# medido com a peça fora, como o jogador a poria: sair da posição e
+	# soltar a peça (em livre ela cai para o chão), e só então medir.
+	g.select_position("free")
+	await occupy(20)
+	adult.detach()
+	await occupy(30)
 	check(mouth(g)<.62,"a boca relaxa depois")
 	adult.set_enabled(false)
 	await occupy(2)
