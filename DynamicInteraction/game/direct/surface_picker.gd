@@ -87,14 +87,19 @@ func update_surface(s:Dictionary,skin_frames:Dictionary={})->void:
   s.matrix.append(skeleton.global_transform*skeleton.get_bone_global_pose(slot[0])*slot[1])
  skin_frames[s.node.skin]=s.matrix
 
-func vertex(s:Dictionary,i:int,displayed:=true)->Vector3:
+## Vertice da pele com os morphs ativos. `overrides` (indice do morph ->
+## peso, R6 G7) troca o peso de um morph na avaliacao — o refit do
+## envelope passa os pesos so da pose, sem o dent; sem overrides o
+## comportamento e o de antes.
+func vertex(s:Dictionary,i:int,displayed:=true,overrides:=Dictionary())->Vector3:
  var base:Vector3=s.vertices[i]
  var p:=base
  if displayed and s.has("display_vertices"):p=s.display_vertices[i]
  var morph_base:=p
  for shape in s.active:
   var v:Vector3=s.shapes[shape[0]][i]
-  p+=(v if s.relative else v-morph_base)*float(shape[1])
+  var w:float=float(overrides.get(shape[0],shape[1])) if not overrides.is_empty() else float(shape[1])
+  p+=(v if s.relative else v-morph_base)*w
  if s.slots.is_empty():return s.node.global_transform*p
  var result:=Vector3.ZERO
  var sum:=0.

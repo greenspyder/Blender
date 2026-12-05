@@ -7,6 +7,7 @@ var volumes:Array[Dictionary]=[]
 var surfaces:Array=[]
 var picker
 var rig
+var adult
 var clock:=0.
 var initialized:=false
 var fit_loose_support := false
@@ -14,6 +15,7 @@ var fit_loose_support := false
 func build(game,source_picker)->void:
     picker=source_picker
     rig=game.core
+    adult=game.get("adult")
     for layer in game.profile.layers:
         if layer.loose_contact:fit_loose_support = true
     for outfit in game.profile.outfits:
@@ -98,6 +100,22 @@ func update(dt:float)->void:
         clock=0.
         var frames:Dictionary={}
         for s in surfaces:picker.update_surface(s,frames)
+    # R6 G7 (b): o refit le os vertices com os pesos so da pose, sem o
+    # dent — o dent visual nao alimenta o contato do tecido. Os overrides
+    # sao por superficie (o indice do morph muda por malha) e vem dos
+    # pesos de pose que o adulto publica em _dent_write; sem eles, o
+    # comportamento e o de antes.
+    var overrides_by_node:Dictionary={}
+    if refit and adult!=null and not Dictionary(adult.get("pose_morph_weights",{})).is_empty():
+        var pose_weights:Dictionary=adult.pose_morph_weights
+        for s in surfaces:
+            var node=s.node
+            if node==null:continue
+            var overrides:Dictionary={}
+            for morph_name in pose_weights:
+                var idx:int=node.find_blend_shape_by_name(String(morph_name))
+                if idx>=0:overrides[idx]=float(pose_weights[morph_name])
+            if not overrides.is_empty():overrides_by_node[node.get_instance_id()]=overrides
     for c in volumes:
         var current:=frame(c.bone)
         var inv:=current.affine_inverse()
@@ -112,7 +130,10 @@ func update(dt:float)->void:
             var low:=Vector3.INF
             var high:=-Vector3.INF
             for sample:Array in c.witnesses:
-                var point:Vector3=inv*picker.vertex(sample[1],sample[2])
+                var surf:Dictionary=sample[1]
+                var node=surf.get("node",null)
+                var overrides:Dictionary=overrides_by_node.get(node.get_instance_id(),{}) if node!=null else {}
+                var point:Vector3=inv*picker.vertex(surf,sample[2],true,overrides)
                 if fit_loose_support and not initialized:witnesses.append(point)
                 low=low.min(point)
                 high=high.max(point)

@@ -217,6 +217,12 @@ var contact_resolve_clamped:=0
 var dent_enabled:=true
 var dent_targets:Dictionary={}
 var dent_values:Dictionary={}
+## R6 G7 (b): peso so da pose por morph do dent (nome -> 0..1), publicado
+## para o refit do envelope. O dent escreve os mesmos morphs que a pose
+## (Breast/Butt fix, boca); o envelope usa estes pesos no lugar dos
+## pesos cheios, entao o dent visual nao alimenta o contato do tecido.
+## VaginaOpen nao tem dono de pose: 0. Atualizado em _dent_write.
+var pose_morph_weights:Dictionary={}
 var suck_phase:=0.
 # Respiração: envelope, fase e altura da inspiração corrente.
 var breath:=0.
@@ -2224,7 +2230,8 @@ func _dent_write(region:String,morph:String)->void:
 	var w:float=clampf(float(dent_values.get(region,0.))/DENT_CAP,0.,1.)
 	match morph:
 		"VaginaOpen":
-			# Dono unico: atribui direto, sem catraca.
+			# Dono unico: atribui direto, sem catraca. Sem dono de pose.
+			pose_morph_weights[morph]=0.
 			ease_morphs[morph]=w
 		"Breast fix":
 			# Pose (0,28 peito / 0,16 superficie) e toque, frescos.
@@ -2233,14 +2240,18 @@ func _dent_write(region:String,morph:String)->void:
 				"chest":pose_amt=.28
 				"surface":pose_amt=.16
 			var touch:=touch_pull if touch_part.begins_with("breast") else 0.
+			pose_morph_weights[morph]=maxf(pose_amt,touch)
 			ease_morphs[morph]=maxf(maxf(pose_amt,touch),w)
 		"Butt fix":
 			# Spread (variavel suavizada) e toque, frescos.
 			var touch2:=touch_pull if touch_part!="" and not touch_part.begins_with("breast") else 0.
+			pose_morph_weights[morph]=maxf(spread,touch2)
 			ease_morphs[morph]=maxf(maxf(spread,touch2),w)
 		_:
 			# A boca: o humor atribui fresco todo tick em _reactions,
-			# entao o maxf com o alvo corrente nao e catraca.
+			# entao o maxf com o alvo corrente nao e catraca. O peso so
+			# da pose e o do humor, lido antes do maxf com o dent.
+			pose_morph_weights[morph]=float(ease_morphs.get(morph,0.))
 			ease_morphs[morph]=maxf(float(ease_morphs.get(morph,0.)),w)
 
 ## O maxilar cai junto da abertura: o queixo desce alguns milímetros pelo grip,
