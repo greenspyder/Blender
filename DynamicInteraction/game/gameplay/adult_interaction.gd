@@ -1475,11 +1475,14 @@ func _ejaculate()->void:
 func _resolve_reset()->void:
 	_resolve_ready=false
 	_resolve_position_id=""
-	# Soltar a peca e um corte: o contato some de uma vez, o dent nao
-	# decai — os morphs voltam aos drivers sem dent no mesmo tick. O
-	# decaimento lento (7 mm/s) vale para a retirada gradual (a peca
-	# ainda presa, saindo aos poucos); aqui a peca ja foi embora.
-	dent_values.clear()
+	# Soltar a peca e um corte para a boca: o contato oral some de uma vez
+	# e a boca relaxa no mesmo tick (o teste de climax oral mede isso).
+	# So a boca limpa aqui — os morphs de peito/quadril/vagina decaem
+	# devagar (7 mm/s) como antes: eles alimentam o envelope (a pele
+	# morfada e lida no refit), e limpa-los de uma vez mudava o apoio do
+	# corpo (a BUBUROSTO ia 0->2 falhas). A boca (labios) quase nao pesa
+	# no envelope da cabeca.
+	dent_values.erase("oral")
 
 func _resolve_piece()->void:
 	dent_targets.clear()
