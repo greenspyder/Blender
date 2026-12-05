@@ -34,6 +34,15 @@ const POSITIONS:={
 const ORDER:=["free","oral","rear","chair","chair_lean","low_front","prone","stand_lean","chest_close","surface"]
 const BLEND:=2.4
 const TRACK:=7.
+# Corte para close frontal em rear (N2): a V1 corta rear<->frontal em 9,2 /
+# 31,2 / 45,6 / 54,3 s, sem travelling. O ciclo aqui e 20 s, com o corte
+# entre 9 s e 13 s de cada ciclo — o primeiro corte cai nos 9,2 s da V1.
+# O corte e so camera: `cut_active` no overlay, sem `view_free`, entao
+# `_lean`, `_position_look` e a lente da peca continuam iguais.
+const CUT_PERIOD:=20.
+const CUT_START:=9.
+const CUT_LENGTH:=4.
+const CUT_DISTANCE:=.45
 
 var game
 var adult
@@ -43,6 +52,7 @@ var eye:=Vector3.ZERO
 var look:=Vector3.ZERO
 var want_eye:=Vector3.ZERO
 var want_look:=Vector3.ZERO
+var cut_time:=0.
 
 func configure(owner)->void:
 	game=owner
@@ -179,6 +189,33 @@ func step(dt:float)->void:
 		if blend<=0.:return
 	else:blend=move_toward(blend,1.,dt*BLEND)
 	want()
+	# Corte para close frontal em rear (N2): o relogio so anda em rear e
+	# zera ao sair; o quadro do corte segue o rosto vivo para ele ficar
+	# centrado apesar da oscilacao. Fora de rear o corte desliga.
+	if id=="rear":
+		cut_time+=dt
+		var phase:=fmod(cut_time,CUT_PERIOD)
+		if phase>=CUT_START and phase<CUT_START+CUT_LENGTH:
+			# Mira no centro do rosto (meio da boca e da cabeca), nao na
+			# boca: a 0,45 m com o fov da estacao (33°) a cabeca ficava fora
+			# do quadro (sonda R6-5c: cabeca_px y~-220). O fov do corte e
+			# mais aberto (55°) e a mira no centro poe boca e cabeca a ~18°
+			# do eixo, dentro do quadro.
+			var mouth:Vector3=adult.anchor("mouth")
+			var head:Vector3=adult._bone_frame("head").origin
+			var face:Vector3=(mouth+head)*.5
+			var facing:Vector3=adult._bone_frame("head").basis*Vector3(0.,0.,1.)
+			facing.y=0.
+			if facing.length_squared()<.0001:facing=Vector3.FORWARD
+			facing=facing.normalized()
+			game.framing.cut_eye=face+facing*CUT_DISTANCE+Vector3.UP*.02
+			game.framing.cut_look=face
+			game.framing.cut_active=true
+		else:
+			game.framing.cut_active=false
+	else:
+		cut_time=0.
+		game.framing.cut_active=false
 	# Soltar o olhar congela o quadro. A estação não persegue o corpo nem o passeio.
 	if parked:
 		eye=held_eye

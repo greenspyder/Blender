@@ -26,13 +26,35 @@ var station_push:=0.
 var station_gap:=0.
 # O olhar saiu da estação. A estação continua existindo para a ação.
 var view_free:=false
+# Corte para close frontal (N2): a lente vai para a frente do rosto sem
+# mexer na estacao — o `station_eye` continua sendo a lente da peca e o
+# `view_free` continua falso, entao o corpo nao sente o corte. Quando
+# ativo, o `apply()` usa olho/alvo do corte em vez do quadro da estacao.
+var cut_active:=false
+var cut_eye:=Vector3.ZERO
+var cut_look:=Vector3.ZERO
 const STATION_YAW:=14.
+# FOV do corte para close frontal (N2): 55° — o fov da estacao (33°) nao
+# cabia o rosto inteiro a 0,45 m (a cabeca ficava fora do quadro).
+const CUT_FOV:=55.
 # Olhar para baixo mostra o quadril e a peça inteira; para cima basta pouco.
 const STATION_PITCH_DOWN:=58.
 const STATION_PITCH_UP:=12.
 func _init()->void:
     eye=home_eye()
 func apply(camera:Camera3D)->void:
+    if cut_active:
+        # Corte duro: a lente salta para o close e volta sem travelling.
+        # O quadro da estacao nao e tocado — a peca fica cravada nele.
+        var to_cut:=cut_look-cut_eye
+        var base:=Basis.looking_at(Vector3.FORWARD if to_cut.length_squared()<.000001 else to_cut.normalized(),Vector3.UP)
+        eye=cut_eye
+        distance=maxf(to_cut.length(),.08)
+        camera.global_transform=Transform3D(base,eye)
+        camera.fov=CUT_FOV
+        camera.h_offset=0.
+        camera.v_offset=0.
+        return
     if station and not view_free:
         var to_target:=station_look-station_eye
         var base:=Basis.looking_at(Vector3.FORWARD if to_target.length_squared()<.000001 else to_target.normalized(),Vector3.UP)
@@ -83,6 +105,9 @@ func reset()->void:
     station_push=0.
     station_gap=0.
     view_free=false
+    cut_active=false
+    cut_eye=Vector3.ZERO
+    cut_look=Vector3.ZERO
     yaw=26.
     pitch=12.
     zoom=2.62
