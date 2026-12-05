@@ -798,13 +798,28 @@ func _place_attached()->void:
 				var out:Vector3=(lens.origin-target).normalized()
 				var facing:Vector3=(head_frame.basis.z.normalized()*.72+out*.28).normalized()
 				if facing.length_squared()>.000001:approach=-facing
-			elif zone_mode=="vaginal" and _is_buburosto():
-				# Em trás/cadeira/de bruços, entra ao longo do eixo pélvico/traseiro sem bater nas nádegas.
+			elif zone_mode=="vaginal":
+				# O eixo de entrada é anatômico — o mesmo `inward` que
+				# `_zone` mede — misturado com a horizontal câmera→alvo,
+				# nas duas personagens. Na Rosé o `approach` guiado só
+				# pela câmera ficava 137–165° do `inward` (R4): arrastar
+				# para dentro tirava o tip, o flex empurrava para fora e
+				# a peça nascia dentro com avanço zero.
 				var pelvis_frame:Transform3D=_bone_frame("pelvis")
-				var inward:Vector3=-pelvis_frame.basis.y.normalized()
+				var inward:Vector3=-pelvis_frame.basis.y.normalized() if _is_buburosto() else -pelvis_frame.basis.z.normalized()
 				var horiz_toward:=Vector3(toward.x,0.,toward.z)
 				if horiz_toward.length_squared()>.0001:
-					approach=(inward*.45+horiz_toward.normalized()*.55).normalized()
+					var horiz_n:=horiz_toward.normalized()
+					# A horizontal só inclina o approach enquanto
+					# concorda com o canal: quando ela se opõe ao
+					# inward (prone em transição, câmera atrás contra
+					# o eixo pélvico), a mistura jogava o tip para o
+					# lado de dentro da âncora e a peça nascia dentro.
+					var oppose:=horiz_n.dot(inward)
+					if oppose<0.:
+						horiz_n-=inward*oppose
+					if horiz_n.length_squared()>.0001:
+						approach=(inward*.45+horiz_n.normalized()*.55).normalized()
 			var standoff:=_pose_standoff()
 			var advance:=_pose_advance()
 			var tip_at:=target-approach*(standoff-advance)
@@ -1131,10 +1146,18 @@ func part_at(pixel:Vector2)->String:
 	return nearest
 
 func _penis_hit(pixel:Vector2)->bool:
-	if pivot==null or not pivot.visible or camera==null:return false
+	if pivot==null or camera==null:return false
 	if camera.is_position_behind(tip.global_position) and camera.is_position_behind(pivot.global_position):return false
 	var tip_px:=camera.unproject_position(tip.global_position)
 	var base_px:=camera.unproject_position(pivot.global_position)
+	if not pivot.visible:
+		# A peça some quando a lente olha para cima (HIDE_UP), mas o tip
+		# continua no quadro: o toque vale se o tip estiver na tela
+		# (R4/C9 — trade-off da R3: a câmera oral a 24 q após rear+chair
+		# fica abaixo da boca com lens_up 0,549 e o toque falhava embora
+		# o ponto médio estivesse sobre a haste).
+		var rect:=camera.get_viewport().get_visible_rect()
+		if not rect.grow(34.).has_point(tip_px):return false
 	return pixel.distance_to(Geometry2D.get_closest_point_to_segment(pixel,tip_px,base_px))<34.
 
 ## A haste ganha do corpo: o controle da peça é a prioridade desta etapa.
@@ -1340,12 +1363,18 @@ func _zone(kind:String)->Dictionary:
 	# - oral: face aponta +Z em head, então para dentro é -head.z
 	# - vaginal na BUBUROSTO: pelvis +Y aponta para baixo/fora, então para dentro é -pelvis.y
 	# - seios na BUBUROSTO: frente do peito é +chest.z, então para dentro é -chest.z
-	# - Rosé legada: frente é -Z do osso (salvo head, cuja face também é +Z)
+	# - Rosé legada: frente é -Z do osso (salvo head, cuja face também é +Z);
+	#   vaginal para dentro é -pelvis.z, seios para dentro é +chest.z
 	var inward:Vector3
 	if kind=="oral":
 		inward=-frame.basis.z.normalized()
 	elif _is_buburosto():
 		inward=-frame.basis.y.normalized() if kind=="vaginal" else -frame.basis.z.normalized()
+	elif kind=="vaginal":
+		# O +pelvis.z apontava para trás, para fora: a profundidade
+		# vaginal da Rosé media "atrás da âncora" como "dentro" — arraste
+		# invertido, flex para fora, nascer-dentro (R4/C9, medido).
+		inward=-frame.basis.z.normalized()
 	else:
 		inward=frame.basis.z.normalized()
 	var point:Vector3=frame*(local*core.leg)
