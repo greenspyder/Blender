@@ -30,6 +30,48 @@ var active_support:Array=[]
 var leg:float
 var gravity:float
 var recovery_phase:=1.
+## P1 (porte S2): feedforward de carga por perna (compensacao de
+## gravidade, `mannequin.gd:1021-1101`). Torque estatico igual e oposto
+## nos dois corpos da junta, ganho 1,0, teto `settings.max_torque`.
+## Sem forca vertical na pelve nas poses de chao assentadas (o
+## `weight_assist` some com `floor_load_ramp` em `drive()`). Os
+## torques sao vetores no espaco do mundo, calculados a partir das
+## posicoes/massas atuais — nao ha eixo de rig para espelhar (o flip
+## +Z da R2 era da referencia de prone, nao do momento gravitacional).
+## O ganho 1,0 foi medido a 60 Hz no sandbox; aqui o `drive()` roda
+## por passo de fisica e o torque e por passo, nao por segundo — nao
+## ha fator dt no feedforward. O ramo de joelho de chao foi REMOVIDO
+## (ver `_gravity_compensation()`): a formula do kneel nao serve ao
+## prone; a carga passa pela rampa, nao por torque no joelho.
+const GRAVITY_COMP_GAIN:=1.0
+const GRAVITY_COMP_COP_MARGIN:=0.01
+const GRAVITY_COMP_COP_LATERAL:=0.5
+const GRAVITY_COMP_CONTACT:=0.05
+const GRAVITY_COMP_SHIN_CONTACT:=0.10
+## Telemetria do ultimo `drive()`: torque aplicado por papel e se o
+## teto cortou. Nao entra em `applied_torque` (o `postural_memory`
+## usa aquele dicionario como medidor de saturacao da mola).
+var gravity_comp_torque:Dictionary={}
+var gravity_comp_capped:Dictionary={}
+## P1: rampa de carga no chao. O `weight_assist` so some com o corpo
+## assentado e deitado: desligar no meio da descida (canela cruzando
+## 0,10 m com o corpo ainda em movimento) destravava o joelho ate o
+## limite (-2,8 graus) na transicao low_front->prone (serie port-20).
+## Sobe em ~0,5 s de quietude da pelve; zera no ato ao sair da pose
+## de chao (port-38). O gate de `reference_strength` foi removido:
+## em AUTOMATIC ele fica sempre em 1,0 (nunca sinaliza transicao;
+## port-30 reproduziu port-29 byte a byte).
+var floor_load_ramp:=0.
+## Tempo de quietude acumulado para a rampa: a quietude medida em
+## canelas/pes ou na velocidade angular da pelve pisca (picos de
+## impulso entre amostras mesmo assentado) e a rampa nunca abria
+## (port-25/27/28); a medida atual e so a velocidade linear da
+## pelve (< 0,5 m/s). A rampa exige 0,15 s de quietude acumulada
+## e decai devagar.
+var floor_quiet_time:=0.
+## P2 (porte S2): torque de tornozelo do balanco, somado a
+## compensacao de gravidade do tornozelo (zero ate a P2 medir).
+var _balance_foot_tau:Dictionary={"l":Vector3.ZERO,"r":Vector3.ZERO}
 ## Fração da força linear ainda admitida pelo chão. Desce devagar para um
 ## micro-salto da sola não cortar o tronco no mesmo quadro.
 var support_scale:=1.
@@ -194,6 +236,36 @@ func measure()->void:
 
 func drive(dt:float,stance:Dictionary,support_fraction:float=1.,reference_strength:float=1.)->void:
  measure()
+ # P1: a carga so passa para as pernas com o corpo assentado e
+ # deitado no chao (tronco |up| < 0,5, mesmo limiar da memoria de
+ # perna, e corpo quieto). Durante a descida o `weight_assist`
+ # continua segurando o corpo, como no HEAD.
+ var floor_trunk_up:float=0.
+ if bodies.has("chest") and bodies.has("pelvis"):
+  floor_trunk_up=(bodies["chest"].global_position-bodies["pelvis"].global_position).normalized().dot(Vector3.UP)
+ var quiet:=true
+ # Quietude medida so na velocidade linear da pelve: a velocidade
+ # angular da pelve tambem tem picos de impulso (a rampa nunca
+ # abria, port-28) e a pelve e o corpo pesado cujo assentamento
+ # importa.
+ var bp:Segment=bodies.get("pelvis")
+ if bp!=null and bp.linear_velocity.length()>0.5:
+  quiet=false
+ var want_ramp:=floor_pose and absf(floor_trunk_up)<0.5 and quiet
+ if not floor_pose or absf(floor_trunk_up)>=0.5:
+  # Saida da pose de chao: a rampa zera no ato. Com decaimento
+  # lento (1x) o lift ficava parcialmente fora por ~0,65 s dentro
+  # da transicao, e a saida do prone assentava as pernas de outro
+  # jeito (chest_close com joelhos 21 graus em vez de 39/65, e o
+  # prone depois de chest_close com o joelho direito a 74,5 graus
+  # — port-36). A transferencia de carga vale so para a pose
+  # assentada; na transicao o lift volta na hora, como no HEAD.
+  floor_quiet_time=0.
+ elif want_ramp:
+  floor_quiet_time+=dt
+ else:
+  floor_quiet_time=maxf(0.,floor_quiet_time-dt)
+ floor_load_ramp=clampf((floor_quiet_time-0.15)*2.,0.,1.)
  support_response.advance(self,dt,adaptive_stance and state in [0,1,4],adaptive_stance and state in [0,1] and not hold_stance)
  recovery_phase=move_toward(recovery_phase,1.,dt*0.65)
  var error_sq:=0.
@@ -232,8 +304,11 @@ func drive(dt:float,stance:Dictionary,support_fraction:float=1.,reference_streng
   # A mola de pose continua durante um intervalo curto sem contato. A escala
   # abaixo a leva a zero se o chão não volta. A mão que segura o tronco não
   # recebe essa mola: o grip é o apoio.
+  # P1: a forca vertical some nas poses de chao so quando a rampa
+  # de carga assentou (ver `floor_load_ramp` no inicio de `drive()`).
+  var weight_lift:=settings.weight_assist*(1.-floor_load_ramp) if floor_pose else settings.weight_assist
   if not suspended or (support_scale>0.02 and not held_in_air):
-   f=(delta*k-b.linear_velocity*d+Vector3.UP*gravity*settings.weight_assist*minf(gain[role],1.))*b.mass
+   f=(delta*k-b.linear_velocity*d+Vector3.UP*gravity*weight_lift*minf(gain[role],1.))*b.mass
    if not floor_pose and role.begins_with("foot_") and not stance.has(role.right(1)):
     var side:String=role.right(1)
     var swing_mass:float=b.mass+bodies["shin_"+side].mass+0.5*bodies["thigh_"+side].mass
@@ -302,11 +377,15 @@ func drive(dt:float,stance:Dictionary,support_fraction:float=1.,reference_streng
      var bend:float=clampf((flex_error-0.25)/0.9,0.,1.)
      torque=(torque+hinge_axis*settings.max_torque[g]*authority*0.50*bend).limit_length(settings.max_torque[g]*authority)
     elif floor_pose and absf(flex_error)>0.20:
-     # No chão a perna dobrada segura a pelve perto de 0,35 m. Só o eixo
-     # livre, no máximo 0,22 do teto. 0,36 derrubava o bruços vindo de pé.
-     # O assistente só segura o joelho com o tronco deitado (D1/R2): com
-     # o tronco ainda em pé ele empurra a pelve para cima e dobra o corpo
-     # em vez de deixar o joelho acompanhar a descida.
+     # P1: o assistente de joelho de chao (0,22 com gate, R2) FICA.
+     # Ele nao e um mecanismo de carga — e um hold de ANGULO contra
+     # a mola: a referencia de joelho em prone e ~71 graus e o fisico
+     # assenta a ~106 graus (geometria de pes plantados + coxas
+     # verticais, R2 C4). Sem o hold, a mola estica o joelho ate o
+     # limite (-2,8 graus, medido em P1c) e a perna desdobra. O
+     # mecanismo de carga e a rampa (o `weight_assist` some e as
+     # pernas passam a carregar via contato) + o feedforward de
+     # tronco/quadril em pe (`_gravity_compensation`).
      var trunk_up:float=maxf(bodies["pelvis"].global_basis.y.dot(Vector3.UP),bodies["chest"].global_basis.y.dot(Vector3.UP))
      if trunk_up<0.70:
       var hold:float=clampf((absf(flex_error)-0.20)/0.8,0.,1.)
@@ -348,7 +427,163 @@ func drive(dt:float,stance:Dictionary,support_fraction:float=1.,reference_streng
   var f:=Vector3(forces[role])*factor*support_fraction*support_response.traction
   bodies[role].apply_central_force(f)
   applied_force[role]=f
- rms=sqrt(error_sq/bodies.size())
+  _gravity_compensation()
+  rms=sqrt(error_sq/bodies.size())
+
+## P1 — feedforward de carga por perna (porte S2, `mannequin.gd:1021-1101`).
+## Momento gravitacional da massa que cada junta suporta na configuracao
+## atual, aplicado igual e oposto nos dois corpos da junta (torque
+## interno, sem forca externa resultante). Convivencia com a
+## `postural_memory`: a memoria age na REFERENCIA (angulos das pernas,
+## `floor_leg_reference`); isto age no TORQUE — nao duplica a memoria,
+## e nao escreve em `applied_torque` (medidor de saturacao da mola).
+func _gravity_moment(p:Vector3,roles:Array)->Vector3:
+ var m:=Vector3.ZERO
+ for role in roles:
+  var b:RigidBody3D=bodies.get(role)
+  if b==null:continue
+  m+=(b.global_position-p).cross(Vector3(0.,-gravity*b.mass,0.))
+ return m
+
+func _subtree_roles(child:String)->Array:
+ var out:Array=[child]
+ for role in bodies:
+  if profile.PARENTS.get(role,"")==child:
+   out.append_array(_subtree_roles(role))
+ return out
+
+## Papeis do tronco (o `UPPER_BODY` do sandbox, sem as maos).
+func _upper_body_roles()->Array:
+ return ["pelvis","lumbar","chest","head","upper_l","upper_r","fore_l","fore_r"]
+
+func _joint_point(child:String)->Vector3:
+ return physical_pose(child).origin
+
+func _segment_bottom_y(role:String)->float:
+ var body:RigidBody3D=bodies[role]
+ var col:CollisionShape3D=body.get_child(0)
+ return support_coordinate(col.shape,col.global_transform,Vector3.UP)
+
+## Momento da carga do tronco que uma perna carrega: forca vertical
+## (`share` x peso do tronco) no ponto do quadril daquela perna, mais
+## `share` x o momento do tronco em torno do ponto medio dos quadris.
+func _hip_load_moment(side:String,p:Vector3,share:float)->Vector3:
+ var upper:=_upper_body_roles()
+ var w:=0.
+ for role in upper:
+  var b:RigidBody3D=bodies.get(role)
+  if b!=null:w+=b.mass
+ var hip_p:=_joint_point("thigh_"+side)
+ var hip_mid:=(_joint_point("thigh_l")+_joint_point("thigh_r"))*0.5
+ return (hip_p-p).cross(Vector3(0.,-gravity*w*share,0.))+_gravity_moment(hip_mid,upper)*share
+
+## Pelve sobre o assento: a pelve esta apoiada e o ponto de apoio esta
+## bem acima do chao (o assento). Sem referencia ao `seat` aqui — o
+## `active_body` nao o conhece; o limiar 0,20 m separa chao (~0) de
+## assento (~0,5).
+func _pelvis_on_seat()->bool:
+ var pel:Segment=bodies.get("pelvis")
+ if pel==null or not pel.grounded:return false
+ return pel.support_point.y>0.20
+
+func _apply_load_torque(parent_role:String,child_role:String,tau:Vector3)->void:
+ var child:RigidBody3D=bodies.get(child_role)
+ if child==null:return
+ var budget:float=settings.max_torque[groups[child_role]]*clampf(float(gain.get(child_role,1.)),0.,1.)
+ var capped:=false
+ if budget>0. and tau.length()>budget:
+  tau=tau.normalized()*budget
+  capped=true
+ gravity_comp_torque[child_role]=tau
+ gravity_comp_capped[child_role]=capped
+ child.apply_torque(tau)
+ var parent:RigidBody3D=bodies.get(parent_role)
+ if parent!=null:parent.apply_torque(-tau)
+
+## Tornozelo limitado ao que a sola transmite: o centro de pressao
+## `r = (-tau.z, 0, tau.x) / F` e clampado ao retangulo da sola menos
+## a margem, com a lateral escalada por 0,5, e o torque e reconstruido
+## a partir do COP clampado (`mannequin.gd:1101`).
+func _apply_ankle_load_torque(side:String,tau:Vector3,load_n:float)->void:
+ if load_n<=1.:return
+ var foot:RigidBody3D=bodies["foot_"+side]
+ var shin:RigidBody3D=bodies["shin_"+side]
+ var a:=_joint_point("foot_"+side)
+ var r:=Vector3(-tau.z,0.,tau.x)/load_n
+ var b:=foot.global_transform.basis
+ var bx:=Vector3(b.x.x,0.,b.x.z)
+ var bz:=Vector3(b.z.x,0.,b.z.z)
+ if bx.length_squared()<0.0001 or bz.length_squared()<0.0001:return
+ bx=bx.normalized()
+ bz=bz.normalized()
+ var c:=foot.global_position
+ var d:=Vector3(a.x+r.x-c.x,0.,a.z+r.z-c.z)
+ var hx:float=maxf(profile.sole_half_width*leg-GRAVITY_COMP_COP_MARGIN,0.)*GRAVITY_COMP_COP_LATERAL
+ var hz:float=maxf(profile.sole_half_length*leg-GRAVITY_COMP_COP_MARGIN,0.)
+ var px:=clampf(d.dot(bx),-hx,hx)
+ var pz:=clampf(d.dot(bz),-hz,hz)
+ var p:=Vector3(c.x,0.,c.z)+bx*px+bz*pz
+ var r2:=Vector3(p.x-a.x,0.,p.z-a.z)
+ var tau2:=Vector3(r2.z*load_n,tau.y,-r2.x*load_n)
+ var budget:float=settings.max_torque[groups["foot_"+side]]*clampf(float(gain.get("foot_"+side,1.)),0.,1.)
+ var capped:=false
+ if budget>0. and tau2.length()>budget:
+  tau2=tau2.normalized()*budget
+  capped=true
+ gravity_comp_torque["foot_"+side]=tau2
+ gravity_comp_capped["foot_"+side]=capped
+ foot.apply_torque(tau2)
+ shin.apply_torque(-tau2)
+
+func _gravity_compensation()->void:
+ gravity_comp_torque.clear()
+ gravity_comp_capped.clear()
+ var upper:=_upper_body_roles()
+ if floor_pose:
+  # Pose de chao: NENHUM feedforward de joelho. A formula do
+  # kneel do sandbox (coxa + metade do tronco no joelho) pertence
+  # a pose de ajoelhar ERETA; em prone ela estica o joelho ate
+  # -3 graus na transicao low_front->prone (port-29/30) e some
+  # zerada a transicao volta a 102-103 graus (port-31). O
+  # mecanismo do sandbox para poses de contato (maos-e-joelhos,
+  # analogo do prone) e outro: `_apply_contact_gravity_comp`,
+  # distribuicao de carga virtual sobre os pontos de contato
+  # reais — nao portado neste passo. A carga passa para as
+  # pernas pela rampa (`floor_load_ramp` desliga o
+  # `weight_assist` no `drive()`), nao por torque no joelho.
+  return
+ # Ramo ereto (tronco + quadris): DESLIGADO por bissecao
+ # (port-33). Com ele, a regressao explodiu: observacao 2 -> 18
+ # falhas (o corpo nao sai do lugar no passeio), postural 6 -> 28
+ # (o corpo apoia onde nao devia e a altura nao repete),
+ # hotfix 0 -> 2, presentation 0 -> 1. O feedforward de tronco
+ # trava o passeio e briga com a mola de pose — na ROSE a mola
+ # ja segura a postura assentada contra a gravidade, e o torque
+ # cheio duplica a compensacao. No sandbox o PD e a compensacao
+ # foram ajustados juntos; aqui o ganho 1,0 nao transfere direto.
+ # A P1 que fica e a rampa de chao; o ramo ereto volta a ser
+ # medido na P2 (o XCoM/PI mexe nos mesmos torques).
+ return
+ # Juntas do tronco: cada uma segura a subarvore filha.
+ for child in ["lumbar","chest","head","upper_l","upper_r","fore_l","fore_r"]:
+  var parent:String=profile.PARENTS[child]
+  var g:=_gravity_moment(_joint_point(child),_subtree_roles(child))*GRAVITY_COMP_GAIN
+  _apply_load_torque(parent,child,-g)
+ # Quadris: metade do tronco cada.
+ for side in ["l","r"]:
+  var hip_p:=_joint_point("thigh_"+side)
+  _apply_load_torque("pelvis","thigh_"+side,_gravity_moment(hip_p,upper)*0.5*GRAVITY_COMP_GAIN)
+ # Perna ereta (joelho/tornozelo com o pe no chao): NAO portado.
+ # Medido: na ROSE o ramo desestabiliza o agachamento (low_front):
+ # o torque de joelho chega a 50 N.m e o de tornozelo a 32 N.m, o pe
+ # sai do chao (0,64 m) e a pelve cai de 0,62 m para 0,14 m em 600 q
+ # (serie port-18). No sandbox o agachamento equivalente (squat)
+ # tambem nao se sustenta (README S2) — e la o pe tem inercia
+ # rotacional x10 (`FOOT_INERTIA_SCALE`), que a ROSE nao tem e que
+ # nao se pode portar sem tocar `make_segment`. O ramo fica
+ # desligado; a carga em pe continua na mola + `weight_assist`.
+ # (Ver PORT_PROBE_RESULTS.md.)
+ return
 
 # Entrada comum ao toque e a futuros efetuadores. A posição é local ao segmento.
 func apply_grip(role:String,local_point:Vector3,goal:Vector3,dt:float)->Dictionary:
