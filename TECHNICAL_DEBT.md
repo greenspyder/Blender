@@ -130,3 +130,13 @@ A 1.4.9.3 não foi aprovada no aparelho. A 1.4.10 não refez essa validação. P
 - Causa. A Surface nunca resolveu o tronco (medido +0,09 no `5802b16a`, fora da faixa) e a decisão de produto foi retirá-la temporariamente em vez de reinterpretá-la.
 - Não confundir. "Remover a surface" não remove o assistente de joelho de chão (0,22): ele vive no ramo `floor_pose` e também sustenta o prone. A remoção também não resolve o tronco da surface nem o prone.
 - Critério. Surface inacessível ao jogador por qualquer caminho (menu, seleção direta, save, transição automática); base 7 funciona; nenhum outro teste quebra por causa da depreciação.
+
+## Prone de bruços com apoio nos joelhos (Fase 2.2, R2)
+
+- Descrição. Decisão de produto (2026-12-04, D1): a BUBUROSTO se apoia nos próprios joelhos no prone. A referência de "prone" estava de costas nela (o giro `Rx(−90°)` foi autorado para a Rosé, frente −Z; na BUBUROSTO a frente é +Z). Corrigido com flip rig-dependente + referência de escora de joelhos (C3) e memória de perna semeada no chão (C4); suíte postural própria da BUBUROSTO (C5).
+- Gravidade. Média para o jogador: o prone era a pose mais visivelmente errada (corpo enrolado, de costas). Resolvido no headless; sem validação no Galaxy S25.
+- Sistema. `gameplay/gameplay.gd` (prone BUBUROSTO-only, `rig_front_sign()`, `fit_floor_reference`), `rig/active/active_body.gd` (assistente de joelho com gate na orientação do tronco, joelhos como apoio), `rig/active/postural_memory.gd` (semeadura da memória de perna), `tests/buburosto_postural_fidelity_test.gd` (novo).
+- Evidência. Medições headless, Godot 4.7.2, na branch `rose/buburosto-phase-2-2-refinement` (commits `67e7ad2`, `5494378`, `e832a02`): prone direta pelve 0,453–0,474 m, tronco −0,25 a −0,39, joelho 102–112°, dois pés no chão; suíte nova 0/0 (2 corridas) e 8 falhas só no prone contra o comportamento antigo; entrada da peça 21/21 (era 24).
+- Causa. O giro de deitado era rig-dependente e a referência de perna quase reta lutava contra a geometria que o corpo já encontrava (joelhos a 110–115°, limite 116°).
+- Não confundir. Os joelhos pairam a ~0,10 m sem carregar peso — a pelve fica a Rx~75°, não Rx90°; a escora é referência + memória, não ancoragem de cadeia fechada. O pé no chão por IK foi tentado (3 variantes) e revertido: o `solve_leg` não serve para pelve a ~90°.
+- Critério. Suíte nova em 0; prone de bruços (barriga para baixo, peito apoiado, joelhos dobrados) na direta e nas transições; sem regressão na entrada da peça nem no oral (as 3 falhas orais do `5802b16a` sumiram; 1 falha nova, `ação cíclica aceita na cadeira`, para investigar).
