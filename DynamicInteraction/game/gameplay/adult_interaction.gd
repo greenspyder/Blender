@@ -52,7 +52,6 @@ const ZONE_DEPTH:=.18
 const RATE_BASE:=5.
 const RATE_DEPTH:=26.
 const DECAY:=7.
-const PULL_RANGE:=.30
 const AIM_EASE:=9.
 const AIM_GAIN:=.30
 const GRAB_EASE:=14.
@@ -1001,7 +1000,8 @@ func _dropped_y(point:Vector3)->float:
 	return ground+DROPPED_HEIGHT
 
 ## Modo de apresentação: a peça fica presa e confortável à frente da boca ou
-## entregue entre os seios. A personagem vai até ela pelo `apply_grip`.
+## entregue entre os seios. A peça vai até ela pela apresentação; o corpo
+## não é puxado para a peça (D2, R5).
 func present(kind:="oral")->void:
 	if not enabled or camera==null:return
 	cancel_touch()
@@ -1734,25 +1734,12 @@ func _attached_contact(dt:float)->String:
 	# bloqueia contato/satisfação se estiver na região do nariz/olhos.
 	if kind=="oral" and not _oral_box_ok(zone,1.15):return ""
 	depth=clampf(absf(zone.depth),0.,ZONE_DEPTH)
-	# Olho livre desliga o grip. A suspensao durante a transicao (C2)
-	# foi revertida (C6): a bisseccao mostrou efeito nulo — a sonda
-	# da cadeira com e sem a suspensao e byte-identica. O stand_lean
-	# se mantem pela guarda de Recovery (C2), nao pela suspensao.
-	if touch_id==-99 and not _pose_active() and not _viewing_free() and zone.depth>=-.015:
-		var weight:=clampf(1.-absf(zone.depth)/PULL_RANGE,0.,1.)
-		# Na traseira o grip da pelve segura o corpo para baixo (R3): com
-		# peso 0,12 a pelve assentava em 0,64 m e o laco grip->estacao->tip
-		# sustentava uma excursao lenta de ~0,10 m. D2: a correcao age na
-		# peca, o puxao do corpo sai — em rear o grip nao puxa a pelve; a
-		# peca segue a ancora pela estacao, sem puxar o corpo para ela.
-		if kind=="vaginal" and game!=null and str(game.positions.id)=="rear":
-			weight=0.
-		if weight>0.:
-			var goal:Vector3=tip.global_position
-			if kind=="oral":
-				# A coroa persegue o tip alinhada à boca sem empurrar o rosto para baixo.
-				goal=zone.point+(tip_velocity*.035*oral_follow).limit_length(.016*core.leg)
-			core.apply_grip(zone.role,zone.local*core.leg,goal,dt*weight)
+	# D2 (R5): o contato nao puxa o corpo para a peca. O grip de fechamento
+	# saiu: a peca e contida pela consulta compartilhada (contact_query.gd
+	# + _resolve_piece) e segue a ancora pela estacao. O que fica e o _lean
+	# (a personagem seguindo a peca com a cabeca), que e acao dela, nao
+	# correcao de contato. Historico: o grip de rear ja era peso 0 (R3); o
+	# de oral puxava a cabeca 1,6x mais e a pelve derivava 4,9x (R5-1).
 	_lean(kind,zone,dt)
 	return kind
 
@@ -1772,7 +1759,6 @@ func _held_contact(dt:float)->String:
 	if best=="":return ""
 	var zone:=_zone(best)
 	_lean(best,zone,dt)
-	_grip_host(zone,dt)
 	return best
 
 func _contact_kinds()->Array:
@@ -1786,16 +1772,6 @@ func _contact_kinds()->Array:
 		kinds.erase(zone_mode)
 		kinds.push_front(zone_mode)
 	return kinds
-
-## Fora da boca, a personagem é levada até o eixo. Dentro, o puxão cessa.
-func _grip_host(zone:Dictionary,dt:float)->void:
-	# REVERSAO R3 (C5): ver _attached_contact — o guard volta a valer.
-	if grip_active or _pose_active() or _viewing_free():return
-	var outside:=clampf((zone.depth-.05)/.12,0.,1.)
-	if outside<=0.:return
-	var goal:Vector3=tip.global_position
-	if zone.kind=="oral":goal=zone.point+(tip_velocity*.035*oral_follow).limit_length(.016*core.leg)
-	core.apply_grip(zone.role,zone.local*core.leg,goal,dt*outside*(.35 if present_kind!="" else .7))
 
 ## Perto, o puxão trabalha inteiro; a 0,55 m ele cede para o puxão do corpo.
 func _follow_near(zone:Dictionary)->float:
