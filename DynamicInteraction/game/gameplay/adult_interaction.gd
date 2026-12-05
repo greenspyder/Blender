@@ -1328,7 +1328,15 @@ func _depth_axis()->Vector2:
 		var shaft:=tip_px-base_px
 		if shaft.length_squared()>16.:return shaft.normalized()
 	var base_fallback:Vector2=camera.unproject_position(pivot.global_position) if pivot!=null and not camera.is_position_behind(pivot.global_position) else touch_start
-	var axis:=(host-touch_start) if host.distance_to(touch_start)>8. else (host-base_fallback)
+	# Sem toque ativo o `touch_start` e residuo do toque anterior: em
+	# low_front a haste fica de frente para a camera (3,3 px na tela, o
+	# ramo da haste nao dispara) e o fallback apontava da boca para o
+	# ponto do OUT da oral — 22,8° fora do eixo do agarrar. O arraste
+	# reto entao virava mira (aim -15°) e o tip acabava 48 mm ao lado
+	# da boca (R6/D2). Sem toque, o ponto de partida e a base da peca,
+	# que esta na tela e e atual — o eixo fica a ~1° do eixo do agarrar.
+	# Com toque ativo o `touch_start` e o do toque atual e se mantem.
+	var axis:Vector2=(host-base_fallback) if touch_id==-99 else ((host-touch_start) if host.distance_to(touch_start)>8. else (host-base_fallback))
 	return axis.normalized() if axis.length_squared()>.0001 else Vector2(0.,-1.)
 
 func _set_part_morph(part:String,value:float)->void:
