@@ -190,17 +190,17 @@ Implementado na branch `rose/buburosto-phase-2-2-refinement`, sobre a R3 (`66a61
 
 ---
 
-### Fase 2.2 · R6 — próximo passo (após a R5, `49f2175`)
+### Fase 2.2 · R6 parte 1 — concluída (HEAD `edfd5e7`); parte 2 pendente
 
-A R5 está concluída e medida (16 falhas/corrida contra 12 da R4; relatório em [phase-2-2/r5-logs/R5_IMPLEMENTATION.md](phase-2-2/r5-logs/R5_IMPLEMENTATION.md)). A R6 é poses e enquadramento; depende das decisões N1–N7 e P-1–P-7. Bloqueiam a R6: N1 (supina de pernas para cima, V6-D), N2 (rosto visível em rear), N3 (chair inclinada, V2) e N5 (mão ativa). Podem esperar: N4 (duas peças) e N6 (apoios não mostrados nos vídeos); N7 já respondida por medição (fallback necessário, resta escolher qual — N2). P-1 pós-clímax, P-2 respiração, P-3 clímax feminino, P-4 jato visível ou elidido, P-5 marcadores gráficos, P-7 pano branco da V1 e marca no abdômen. Também aberta: peça no clímax (congelar o avanço ou outra coisa, sem inventar pulsação).
+A R6 parte 1 está concluída e medida (14/16 falhas/corrida contra 16 da R5 — excluindo o ruído de carga do G6, 12/corrida; relatórios em [phase-2-2/r6-logs/R6_IMPLEMENTATION.md](phase-2-2/r6-logs/R6_IMPLEMENTATION.md), [phase-2-2/r6-logs/R6_PROBE_RESULTS.md](phase-2-2/r6-logs/R6_PROBE_RESULTS.md) e [phase-2-2/r6-logs/REGRESSION_R6.md](phase-2-2/r6-logs/REGRESSION_R6.md)). Decisões de Lucas (2026-12-05): N1 backlog; N2 corte para close frontal; N3 variante de `chair`; N5 adiado (esperar o Claude); D2 restaurar o alinhamento de boca sem o puxão; G7 autorizado, arquitetura por conta de Muse. Feito: prone re-mirado (5,4°/5,2 mm); `_lean` bissectado (em rear estabiliza — sem corte); D2 restaurada (entry 2 → 0); `chair_lean` criada (parcial — ver abaixo); corte para close frontal em rear (ciclo 20 s, 4 s a partir de 9 s); G7 separado por construção (b). N1 backlog e N5 adiado continuam sem nada a fazer. P-1–P-7 seguem abertas (pós-clímax, respiração, clímax feminino, jato, marcadores, pano branco da V1, peça no clímax).
 
-Itens que a R5 deixou para a R6 (medidos, não hipóteses):
-- Re-mirar a estação de prone (approach passando pela âncora vaginal) — o tip fica a ~164 mm da âncora, ~157 mm lateral (R5-12/R5-13).
-- Bissectar `_lean` (resíduo de movimento do corpo após a D2).
-- Separar o dent do envelope (G7 falha): o envelope ignorar os morphs transitórios do dent no refit — precisa de decisão (toca `direct/surface_picker.gd` / `cloth/body_envelope.gd`); `Breast fix`/`Butt fix` são compartilhados com a pose.
-- Decisão sobre o custo da D2 no entry (oral manual 10 mm mais raso; entry 0→2) — restaurar alinhamento de boca sem puxão, ou aceitar.
-- Otimização do custo do resolvedor por cache do envelope, se o S25 mostrar problema (hoje 126–149 µs/tick com o dent).
-- Validação no Galaxy S25 (nada da R5 é aprovação de aparelho) e comparação lado a lado com os vídeos de referência (a estimativa pós-R5 é 65–70%, não medição).
+Itens que a R6 parte 1 deixa para a parte 2 (medidos, não hipóteses):
+- Re-mirar rear/chair/stand_lean (estação ~35–50° fora do eixo da cavidade; só o prone foi re-mirado, por decisão medida).
+- N3 até a spec: tronco 31,6–34,5° (spec 0±10°), mãos a 0,30–0,40 m do topo do encosto, joelho esquerdo fora do assento. Exige mudar limite de junta (fora de escopo) ou outra geometria de apoio; entrada de free cai de lado (só chair → chair_lean é suportada).
+- Isolar o mecanismo do custo do hotfix (item 1: seguimento 0,079/0,100 → 0,137/0,173; a visita a prone é o elo, a supressão do empurrão está exonerada) e trazer o seguimento para <0,12/0,16 sem perder a re-mira.
+- G6 custo com margem fina (162–240 µs/tick em corridas carregadas, gate 160) — re-medir numa máquina quieta ou no S25; não afrouxar o gate.
+- Transição prone→chair (V1, espera o Claude — gap do ajoelhar/levantar) e mão ativa (N5, espera o Claude).
+- Validação no Galaxy S25 (nada da R6 é aprovação de aparelho) e comparação lado a lado com os vídeos de referência (a estimativa pós-R5 é 65–70%, não medição).
 
 ---
 

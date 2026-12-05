@@ -188,3 +188,53 @@ A 1.4.9.3 não foi aprovada no aparelho. A 1.4.10 não refez essa validação. P
 - Sistema. `gameplay/adult_interaction.gd` (grip removido no C3).
 - Evidência. `r5-logs/regression/piece_initial_entry_test-fix1.log` vs `piece_initial_entry_test-c2.log`; `R5_IMPLEMENTATION.md`.
 - Critério. Decisão de Lucas: restaurar um alinhamento de boca sem puxão, ou aceitar o entry em 2.
+
+## R6: G7 separado por construção (b) — atribuição da R5 confundida
+
+- Descrição. O refit do envelope passou a usar pesos só da pose, sem o dent (R6 item 6, `28db08c`): `_dent_write` publica `pose_morph_weights`, `surface_picker.vertex()` aceita `overrides` e `body_envelope.update()` os aplica no refit. Volumes idênticos a 0,0000 mm com o dent ligado/desligado (chair +800q, 16 volumes). O dent visual não muda.
+- Medição nova (R6-6). A reprodução do C3-vs-C4 NÃO se reproduz pelo dent no HEAD atual: dent ligado vs desligado (duas formas independentes) dá buburosto e oral_climax byte-idênticos, e precisos a 1e-6 m nas 5 poses diretas; a outra mudança do C4 (amostragem da haste, 4 → 5 amostras) também não move o corpo. A atribuição da R5 ("o dent move o corpo") está confundida — a causa da diferença C3/C4 não foi isolada. O mecanismo (dent → envelope) é real no código (caixa da pelve muda 0,4–0,8 mm), mas o corpo não sente o tecido (`fit_skin_contact` roda uma vez no boot; o `skin_shift` do XPBD move só as partículas do tecido).
+- Candidata (a) descartada. Não há canal de dent dedicado na malha (25 blend shapes, todos forma/pose/expressão) e (a) sozinha não funcionaria (o envelope lê todos os morphs ativos).
+- Gravidade. Baixa (o corpo já era idêntico a 1e-6 m); o fix é endurecimento arquitetural, com regressão zero medida.
+- Sistema. `gameplay/adult_interaction.gd` (`pose_morph_weights`), `direct/surface_picker.gd`, `cloth/body_envelope.gd`.
+- Evidência. `phase-2-2/r6-logs/R6_PROBE_RESULTS.md` §R6-6; `r6-logs/r6-6g-g7-preciso-on-run1.log` vs `r6-6g-g7-preciso-off-run1.log`; `r6-logs/r6-6i-g7-vol-on-run1.log` vs `r6-6i-g7-vol-off-run1.log`.
+- Critério. Refit do envelope independente do dent (volumes idênticos on/off), dent visual intacto. Atingido.
+
+## R6: prone re-mirado; rear/chair/stand_lean seguem fora do eixo
+
+- Descrição. A estação de prone foi re-mirada (R6 item 1, `03d9271`): ângulo 35,6° → 5,4°, lateral 31,9 → 5,2 mm, resolvedor 0/0/0. Rear/chair/stand_lean voltam ao desalinhamento de base (49°/42°/45°, lateral ~38–43 mm) — o peso 0,90 é só em prone (o peso global custou entry +1, por histórico de puxão da cabeça).
+- Gravidade. Média. O defeito de posicionamento persiste fora de prone.
+- Sistema. `gameplay/adult_interaction.gd` (`_place_attached`, `_resolve_piece`).
+- Evidência. `phase-2-2/r6-logs/R6_PROBE_RESULTS.md` §R6-1; `r6-logs/r6-1-prone-run5.log`.
+- Critério. O approach passa pela âncora vaginal em todas as vaginais. Para a R6 parte 2 / R7.
+
+## R6: custo da D2 no entry — resolvido
+
+- Descrição. O alinhamento de boca foi restaurado sem puxão (R6 item 3, `abe11f3`): o fallback de `_depth_axis()` sem toque ativo usa a base da peça, não o `touch_start` resíduo (22,8° de erro). Entry 2 → 0 (low_front manual depth 0,066, side 0,000, real=true, sat 6,05).
+- Gravidade. Resolvido. Entry 0/0 nas 2 corridas da regressão final.
+- Sistema. `gameplay/adult_interaction.gd` (`_depth_axis`).
+- Evidência. `phase-2-2/r6-logs/R6_PROBE_RESULTS.md` §R6-3; `r6-logs/r6-3j-entry-afterfix-run1.log`.
+- Critério. Atingido.
+
+## R6: custo do prone re-aim no hotfix (seguimento 0,137/0,173)
+
+- Descrição. A re-mira de prone (item 1) empurrou `stability_hotfix_test` de 0 para 2 falhas: o seguimento em chest_close após 20 ciclos vai de 0,079/0,100 (R5) para 0,137/0,173 (pelve/cabeça; limites 0,12/0,16). Bisseccão por commit: 49f2175 0 → 03d9271 2 (valores idênticos em todos os commits seguintes). Dentro do item 1, a supressão do empurrão não é a causa (sonda A, só o peso 0,90: mesmos 0,137/0,173); a visita a prone é o elo (sonda sem prone na lista do teste: 0,052/0,054 — melhor que a R5). O mecanismo exato (estado persistente da visita a prone) não foi isolado. Os limites NÃO foram afrouxados.
+- Gravidade. Média. É o custo medido do fix exigido (58° fora é defeito maior); o hotfix é um portão secundário.
+- Sistema. `gameplay/adult_interaction.gd` (`_place_attached`, peso do approach em prone).
+- Evidência. `/tmp/hotfix-49f2175.log`, `/tmp/hotfix-03d9271.log`, `/tmp/hotfix-A.log`, `/tmp/hotfix-noprone.log` (sondas; não versionadas); `phase-2-2/r6-logs/R6_IMPLEMENTATION.md` §Regressão final.
+- Critério. Isolar o estado persistente da visita a prone e trazer o seguimento para <0,12/0,16 sem perder a re-mira. Para a R6 parte 2.
+
+## R6: N3 parcial — tronco 31,6–34,5° (spec 0±10°)
+
+- Descrição. A variante `chair_lean` existe e funciona (ajoelha no assento, pelve travada no centro, peito/antebraços no encosto), mas não atinge a spec: tronco 31,6–34,5° (referência 46,2°), mãos a 0,30–0,40 m do topo do encosto, joelho esquerdo fora do assento (escorrega para z≈−0,68 e cruza para x≈+0,15). Causa raiz: os limites de junta (pelve 28° + lombar 26° + peito 29°) travam a referência do tronco em 46,2° e o físico só inclina ~14° além dela. A entrada de free (em pé → ajoelhar no assento) cai de lado; a entrada suportada é chair → chair_lean.
+- Gravidade. Média. A pose existe mas não é a da V2.
+- Sistema. `gameplay/gameplay.gd` (ramo de chão, `chair_lean`), `rig/active/lab.gd` (encosto), `gameplay/sex_positions.gd`.
+- Evidência. `phase-2-2/r6-logs/R6_PROBE_RESULTS.md` §R6-4; `r6-logs/r6-4r-n3-rampa-run1.log`.
+- Critério. Tronco 0±10°, antebraços no topo do encosto, os dois joelhos no assento. Exige mudar limite de junta (fora de escopo — estrutura de corpos/juntas) ou outra geometria de apoio. Para a R6 parte 2.
+
+## R6: G6 custo com margem fina (ruído de carga)
+
+- Descrição. O `piece_contact` marcou 2–5 falhas de G6 custo (162–240 µs/tick, gate 160) em várias corridas da R6, sempre só custo (penetração 0,0 mm, passos byte-idênticos). O mesmo código marca 0/0 em re-runs quietos (125–152 µs); quais posições falham muda a cada corrida. O `contact_us` mede só o resolvedor da peça — nem o corte da câmera nem o refit do envelope entram nele. A R5 já registrava margem fina (121–154 µs).
+- Gravidade. Baixa (artefato de medição, não física). A máquina é compartilhada e o parente rodava auditorias em paralelo.
+- Sistema. `tests/piece_contact_test.gd` (gate G6), medição de parede.
+- Evidência. `phase-2-2/r6-logs/REGRESSION_R6.md`; `r6-logs/r6-item5b-piece_contact_test-run1.log` (0/0) vs `r6-logs/regression/piece_contact_test-run2.log` (4 falhas).
+- Critério. Re-medir o G6 numa máquina quieta (ou no S25) antes de decidir se é defeito. Não afrouxar o gate.
