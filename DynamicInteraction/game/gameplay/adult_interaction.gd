@@ -75,6 +75,15 @@ const BREATH_TENSE:=1.60
 const BREATH_EASE:=1.7
 const FOLLOW_EASE:=2.8
 const TRACK_GAIN:=.18
+# Peso do eixo anatomico (`inward`) no approach vaginal da estacao de
+# prone (R6): a sonda R6-1 media o eixo da peca a 35,6° do `inward` em
+# prone (max 50,7°), tip 31,9 mm lateral a ancora em media — a estacao
+# mirava atraves da cavidade, nao ao longo dela. Com 0,45 o angulo
+# previsto era 36,2°; com 0,90 e 5,2° (lateral prevista 5,0 mm). A
+# horizontal camera→alvo fica com 10% so como amarra visual; quando ela
+# se opoe ao canal ja e removida. So prone: o peso global custou +1 no
+# entry (ver `_place_attached`).
+const APPROACH_INWARD_WEIGHT:=.90
 # Introdução oral e inserção dinâmica por pose: a peça começa fora, alinhada
 # ao volume alvo, e entra por arraste manual ou pela ação da personagem.
 const ORAL_ENTRY:=.010
@@ -855,7 +864,18 @@ func _place_attached()->void:
 					if oppose<0.:
 						horiz_n-=inward*oppose
 					if horiz_n.length_squared()>.0001:
-						approach=(inward*.45+horiz_n.normalized()*.55).normalized()
+						# R6: o peso de `inward` so vale em prone. A sonda
+						# R6-1 media 34-50° fora do `inward` em todas as
+						# vaginais, mas o peso global (0,90) custou +1 no
+						# entry (low_front manual 0,056 -> -0,025 m, via
+						# o historico de puxao de cabeca em rear/chair —
+						# bisseccao R6, r6-bisect-weight045.log) e as
+						# demais vaginais nao tem sintoma (resolvedor
+						# zerado, gates passam). O re-aim fica no prone,
+						# que e o escopo; o residuo nas demais fica
+						# registrado para a R6 parte 2 / R7.
+						var inward_w:float=APPROACH_INWARD_WEIGHT if _present_pose()=="prone" else .45
+						approach=(inward*inward_w+horiz_n.normalized()*(1.-inward_w)).normalized()
 			var standoff:=_pose_standoff()
 			var advance:=_pose_advance()
 			var tip_at:=target-approach*(standoff-advance)
@@ -1612,8 +1632,14 @@ func _resolve_piece()->void:
 			dent_targets["breast"]=maxf(float(dent_targets.get("breast",0.)),pen)
 	# Empurrao da haste so na estacao e so num alvo com cavidade (ver acima):
 	# solta, a haste pode encostar no envelope no caminho do portal; no
-	# peito, o contato e a apresentacao.
-	if not deepest.is_empty() and state==State.ATTACHED and cavity_target:
+	# peito, o contato e a apresentacao. E nunca enquanto `entering`: com o
+	# tip desejado na boca do portal a estacao esta levando a peca para
+	# dentro da cavidade, e o empurrao brigava com ela — medido em R6-1b
+	# (prone re-mirado: tip 130 mm fora do eixo, empurrado 480/480 ticks,
+	# e o clamp de 25 mm/tick nao conseguia traz-lo de volta). Sem o
+	# empurrao, o clamp traz o tip de volta a 25 mm/tick e continua sendo
+	# o limite de velocidade do retorno; a varredura ja e pulada em `entering`.
+	if not deepest.is_empty() and state==State.ATTACHED and cavity_target and not entering:
 		var out:float=minf(float(deepest["penetration"]),ContactQuery.STEP_BUDGET)
 		contact_resolve_pushed+=1
 		contact_resolve_pushed_mm+=out*1000.0
