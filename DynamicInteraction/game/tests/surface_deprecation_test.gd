@@ -27,17 +27,17 @@ func run()->void:
 	check(g.positions.id=="free","o teste parte de livre")
 	# Registro preservado: list() continua completo, com a surface.
 	var keys:Array=g.positions.list()
-	check(keys.size()==9,"o registro continua com as nove posições")
+	check(keys.size()==10,"o registro continua com as dez posições (nove + chair_lean, variante N3/R6)")
 	check(keys.has("surface"),"a surface continua no registro")
 	check(g.positions.is_deprecated("surface"),"a surface está marcada como depreciada")
 	for key in keys:
 		if key!="surface":check(not g.positions.is_deprecated(key),key+" não está depreciada")
 	var playable:Array=g.positions.list_playable()
-	check(playable.size()==8,"a lista jogável tem oito posições")
+	check(playable.size()==9,"a lista jogável tem nove posições (oito + chair_lean)")
 	check(not playable.has("surface"),"a lista jogável exclui a surface")
 	# Menu: o botão da surface existe, desabilitado e marcado.
 	var buttons:Array=g.interface.actions.positions
-	check(buttons.size()==9,"o menu tem os nove botões")
+	check(buttons.size()==10,"o menu tem os dez botões (nove + chair_lean)")
 	var idx:int=keys.find("surface")
 	check(idx>=0,"a surface tem botão no menu")
 	if idx>=0 and buttons.size()>idx:
