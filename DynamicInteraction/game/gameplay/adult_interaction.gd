@@ -1475,6 +1475,11 @@ func _ejaculate()->void:
 func _resolve_reset()->void:
 	_resolve_ready=false
 	_resolve_position_id=""
+	# Soltar a peca e um corte: o contato some de uma vez, o dent nao
+	# decai — os morphs voltam aos drivers sem dent no mesmo tick. O
+	# decaimento lento (7 mm/s) vale para a retirada gradual (a peca
+	# ainda presa, saindo aos poucos); aqui a peca ja foi embora.
+	dent_values.clear()
 
 func _resolve_piece()->void:
 	dent_targets.clear()
@@ -1502,19 +1507,51 @@ func _resolve_piece()->void:
 		_resolve_prev_tip=desired
 		_finish_resolve(t0)
 		return
-	# Varredura do tip (d): subpassos <= 10 mm, menores que a glande.
-	var sweep:=ContactQuery.sweep_segment(_resolve_prev_tip,desired,ContactQuery.TIP_RADIUS,shapes)
+	# Contencao (varredura + empurrao) so na estacao (ATTACHED) e so num
+	# alvo com cavidade (oral/vaginal): ali a peca esta dentro de um tubo
+	# e nao pode atravessar o corpo. No peito (chest) nao ha cavidade — o
+	# contato com a superficie E o ponto da apresentacao (chest_close) —
+	# e bloquear ali empurrava a peca para longe da zona (vao 0,357).
+	# Solta/apresentada (DETACHED/PRESENTED) a peca e movida pelo
+	# usuario/apresentacao em direcao ao corpo e PRECISA atravessar o
+	# envelope para chegar ao portal (a entrada manual) — bloquear ali
+	# quebra a entrada e a apresentacao (regressao medida: entry 0->3,
+	# present 1->5). Solta e no peito so vale o clamp do passo (o
+	# orcamento de velocidade do arraste).
+	var zone_target:=String(shapes.get("target",""))
+	var cavity_target:bool=zone_target in ["oral","vaginal"]
 	var clamped:=desired
-	if sweep["blocked"]:
-		contact_resolve_blocked+=1
-		clamped=Vector3(sweep["point"])
-		if float(sweep["t"])<=0.0:
-			# O tip ja nasce penetrando: sai ao longo da normal, limitado
-			# ao orcamento por tick — despenetracao continua, sem salto.
-			var hit:Dictionary=sweep["hit"]
-			var pen:float=minf(float(hit.get("penetration",0.)),ContactQuery.STEP_BUDGET)
-			clamped=_resolve_prev_tip+Vector3(hit.get("normal",Vector3.UP))*pen
-	else:
+	var sweep_blocked:=false
+	# Entrada: se o tip desejado ja esta na boca do portal (profundidade
+	# > 0 ao longo do inward e lateral dentro do raio do portal + o raio
+	# do tip), o movimento e a entrada pelo portal — nao a travessia do
+	# corpo. A varredura nao bloqueia. O teste e pelo portal (inward),
+	# nao pelo tubo do approach: o arraste entra ao longo do inward, e o
+	# tubo do approach (50° fora) nao cobre o caminho — bloquear ali
+	# deixava o tip 10 mm curto em low_front e quebrava a insercao manual.
+	# O clamp do passo continua valendo.
+	var entering:=false
+	var portal:Dictionary=shapes.get("portal",{})
+	if cavity_target and not portal.is_empty():
+		var anchor:Vector3=portal["center"]
+		var inward:Vector3=portal["normal"]
+		var rel:Vector3=desired-anchor
+		var dep:float=rel.dot(inward)
+		var lat:float=(rel-inward*dep).length()
+		entering=dep>0.0 and lat<float(portal.get("radius",0.0))+ContactQuery.TIP_RADIUS
+	if state==State.ATTACHED and cavity_target and not entering:
+		var sweep:=ContactQuery.sweep_segment(_resolve_prev_tip,desired,ContactQuery.TIP_RADIUS,shapes)
+		if sweep["blocked"]:
+			sweep_blocked=true
+			contact_resolve_blocked+=1
+			clamped=Vector3(sweep["point"])
+			if float(sweep["t"])<=0.0:
+				# O tip ja nasce penetrando: sai ao longo da normal, limitado
+				# ao orcamento por tick — despenetracao continua, sem salto.
+				var hit:Dictionary=sweep["hit"]
+				var pen:float=minf(float(hit.get("penetration",0.)),ContactQuery.STEP_BUDGET)
+				clamped=_resolve_prev_tip+Vector3(hit.get("normal",Vector3.UP))*pen
+	if not sweep_blocked:
 		# Movimento livre rapido: clamp do deslocamento por tick, so depois
 		# de assentar (durante a transicao a estacao/camera deslizam).
 		var settled:bool=game==null or game.get("transition_from")==null or game.transition_from.is_empty()
@@ -1570,7 +1607,10 @@ func _resolve_piece()->void:
 			dent_targets["glute"]=maxf(float(dent_targets.get("glute",0.)),pen)
 		elif region=="chest":
 			dent_targets["breast"]=maxf(float(dent_targets.get("breast",0.)),pen)
-	if not deepest.is_empty():
+	# Empurrao da haste so na estacao e so num alvo com cavidade (ver acima):
+	# solta, a haste pode encostar no envelope no caminho do portal; no
+	# peito, o contato e a apresentacao.
+	if not deepest.is_empty() and state==State.ATTACHED and cavity_target:
 		var out:float=minf(float(deepest["penetration"]),ContactQuery.STEP_BUDGET)
 		contact_resolve_pushed+=1
 		contact_resolve_pushed_mm+=out*1000.0
