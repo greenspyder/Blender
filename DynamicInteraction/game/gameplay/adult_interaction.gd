@@ -2497,6 +2497,17 @@ func _presentation_hands()->Array:
 			for side in [-1.,1.]:
 				var point:Vector3=hip+ahead*.18*float(core.leg)+Vector3.DOWN*(.06 if pose=="chair" else .12)*float(core.leg)+right*side*.11*float(core.leg)
 				result.append(_hand(point,Vector3.DOWN,.34))
+		"chair_lean":
+			# Maos no topo do encosto (N3): uma agarra a borda, a outra
+			# aberta em cima. O encosto e corpo estatico com topo conhecido.
+			var top:Vector3=game.backrest_top() if game!=null and game.has_method("backrest_top") else Vector3.ZERO
+			if top.length_squared()>.0001:
+				for side in [-1.,1.]:
+					var point:Vector3=top+right*side*.08*float(core.leg)
+					if side<0:
+						result.append(_hand(point,(_view_anchor()-point).normalized(),.55))
+					else:
+						result.append(_hand(point,Vector3.DOWN,.34))
 	return result
 
 ## Tremor curto do corpo na ejaculação. Força central e torque pequenos.

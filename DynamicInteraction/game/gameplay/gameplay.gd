@@ -213,16 +213,35 @@ func select_position(next:String)->void:
 ## não `sk.global_basis.z`. Na BUBUROSTO esse Z aponta para o peito e o banco
 ## nascia na frente do ventre.
 ## As outras poses apagam o assento para não herdar um apoio invisível.
+## A variante `chair_lean` (N3) soma o encosto na borda anterior do assento.
 func place_pose_support(next:String)->void:
-    if str(positions.POSITIONS.get(next,{}).get("pose",""))!="chair":
+    var pose:=str(positions.POSITIONS.get(next,{}).get("pose",""))
+    if pose!="chair" and pose!="chair_lean":
         set_seat_visible(false)
+        set_backrest_visible(false)
         return
     var length_:=core.leg
     var under:=_seat_anchor()
     var ground_y:float=$Ground.global_position.y
-    seat.global_position=Vector3(under.x,ground_y+0.50*length_,under.z)
-    _aim_seat(_seat_back())
+    # Vinda da cadeira o assento ja esta sob o corpo: move-lo sob a pelve
+    # assentada o deslocava 0,16 m e tirava o apoio no meio da transicao
+    # para o ajoelhar (R6/N3). So o posiciona quando ainda nao esta visivel.
+    if pose!="chair_lean" or not seat.visible:
+        seat.global_position=Vector3(under.x,ground_y+0.50*length_,under.z)
+        _aim_seat(_seat_back())
     set_seat_visible(true)
+    if pose!="chair_lean":
+        set_backrest_visible(false)
+        return
+    # Encosto na borda anterior do assento (lado dos joelhos), subindo do
+    # topo do assento; a face volta-se para a personagem. O centro fica
+    # meia-espessura alem da borda (0,18 meio-assento + 0,04 meia-espessura)
+    # e meia-altura acima do topo (0,55 topo + 0,29 meia-altura, topo a
+    # 1,13*leg — na altura da pelve ajoelhada, para os antebracos).
+    var anterior:=-_seat_back()
+    backrest.global_position=seat.global_position+Vector3(anterior.x,0.,anterior.z)*0.22*length_+Vector3.UP*0.34*length_
+    backrest.global_basis=seat.global_basis
+    set_backrest_visible(true)
 
 ## Ponto de apoio da pelve: meio dos glúteos. Cai na pelve se a âncora falta.
 func _seat_anchor()->Vector3:
@@ -536,7 +555,15 @@ func tick(dt:float)->void:
         return
     # Reutiliza o rig e o compositor. A referência global pode girar no chão;
     # os limites relativos de ombro, quadril, joelho e coluna continuam ativos.
-    $Model.position=Vector3.ZERO
+    # A referencia de piso ancora na origem do mundo — menos na variante
+    # `chair_lean`, onde o apoio e o assento: ancorar na origem arrastava o
+    # corpo 0,35 m para a frente do assento e ele caia sem apoio nenhum
+    # (sonda R6-4e: pelve -0,20 -> +0,03, apoios [] desde +120 q). Na variante
+    # a origem fica sob o centro do assento; a altura vem do `fit`.
+    if positions.id=="chair_lean":
+        $Model.position=Vector3(seat.global_position.x,0.,seat.global_position.z)
+    else:
+        $Model.position=Vector3.ZERO
     floor_entry_time+=dt
     var unloading:=1.-smoothstep(.8,1.85,floor_entry_time)
     var kneeling:=composer.base==6
@@ -576,6 +603,55 @@ func tick(dt:float)->void:
         # perto do chão com a pelve a 0,45 m.
         request.lumbar=Vector3(26.,0.,0.)
         request.chest=Vector3(29.,0.,0.)
+    if positions.id=="chair_lean":
+        # Variante da cadeira (N3/V2): ajoelhada, tronco quase horizontal
+        # sobre o encosto. O encosto segura os antebracos e o peito. Os
+        # bracos vao para a frente para alcancar o topo do encosto antes
+        # do tronco terminar de inclinar — sem eles o tronco balanca de
+        # volta a 69° porque nao ha apoio a frente (R6/N3).
+        # A inclinacao entra em rampa depois do ajoelhar assentar: com a
+        # inclinacao total desde a transicao, o tronco puxava os joelhos
+        # para tras do assento antes de eles plantarem (um joelho ficava
+        # fora, o corpo rolava). A rampa vai de 1 s a 3 s apos a entrada.
+        var lean_ramp:=smoothstep(1.0,3.0,floor_entry_time)
+        request.lumbar=Vector3(26.,0.,0.)*lean_ramp
+        request.chest=Vector3(29.,0.,0.)*lean_ramp
+        # A flexao da coluna sozinha inclina o eixo do tronco ~17° (a
+        # origem do peito se move pouco com a rotacao da lombar); para o
+        # tronco chegar perto da horizontal falta a inclinacao da pelve.
+        # A pelve vai ao limite (28°) e o quadril compensa (-12° -> -40°)
+        # para as coxas e os joelhos ficarem no assento. Soma: 28° de
+        # pelve + ~17° de coluna sobre os 74° do ajoelhar -> ~29° da
+        # horizontal na referencia; o corpo assenta alem dela sobre o
+        # encosto (gravidade + apoio). Medir na sonda R6-4.
+        request["pelvis"]=Vector3(28.,0.,0.)*lean_ramp
+        for side in ["l","r"]:
+            request["hip_"+side]=Vector3(-12.-28.*lean_ramp,0.,0.)
+        # Bracos para a frente e para baixo, sobre o topo do encosto. O
+        # `swing` gira a direcao do braco em torno do eixo direito do peito:
+        # com o tronco ereto, 120° (valor da de brucos) aponta os bracos
+        # para cima — na de brucos o tronco esta horizontal e o mesmo valor
+        # aponta para o chao; 75° aponta para a frente na horizontal e as
+        # maos passavam 0,2 m acima do topo. Aqui o tronco parte ereto:
+        # 45° aponta os bracos para a frente e para baixo (~31°), para o
+        # topo do encosto (R6/N3).
+        for side in ["l","r"]:
+            request["arm_"+side]=Vector3(24.,20.,0.)
+            request["swing_"+side]=Vector3(0.,0.,0.)
+        # Trava de deriva da pelve (N3): o tronco inclinado empurra a pelve
+        # fisica 0,17 m para tras do centro do assento e os joelhos
+        # escorregam para a borda traseira (sonda R6-4o: referencia em
+        # -0,336, fisica em -0,504). O `travel` puxa a referencia para a
+        # frente do quanto a pelve esta atras do centro do assento, no
+        # espaco do esqueleto; quando a pelve chega ao centro o erro zera.
+        # Alvo no centro do assento: um alvo 0,10*leg a frente nao
+        # adiantou (sonda R6-4s: pelve so chegou a -0,37, tronco 38,9°) —
+        # o atraso de rastreio absorve o deslocamento e o tronco fica
+        # pior. O centro e o melhor compromisso medido (R6-4r).
+        var seat_center:=Vector3(seat.global_position.x,0.,seat.global_position.z)
+        var pelvis_err:Vector3=seat_center-core.bodies.pelvis.global_position
+        pelvis_err.y=0.
+        request["travel"]=sk.global_basis.inverse()*pelvis_err.limit_length(0.20*core.leg)
     if positions.id=="oral":
         # Sob a mesa: o tronco recua um pouco para o queixo poder subir até o
         # limite do pescoço; o grip da estação só refina por cima da referência.
@@ -652,6 +728,11 @@ func fit_floor_reference(kneeling:bool,lift_only:=false)->void:
         var frame:Transform3D=sk.global_transform*solver.pose(role)*core.offsets[role]*shape.transform
         lowest=minf(lowest,core.support_coordinate(shape.shape,frame,normal))
     var floor_coordinate:=normal.dot(ground.global_position)
+    # Na variante `chair_lean` (N3) os joelhos assentam no topo do assento,
+    # nao no chao: a referencia sobe o que o assento sobe. O assento ja esta
+    # posicionado por `place_pose_support` quando o `tick` de piso roda.
+    if positions.id=="chair_lean" and seat.visible:
+        floor_coordinate=seat.global_position.y+0.05*core.leg
     var clearance:=0.
     if not transition_from.is_empty() and not kneeling and not lift_only:
         var amplitude:=.16

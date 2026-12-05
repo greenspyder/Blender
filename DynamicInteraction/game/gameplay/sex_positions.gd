@@ -21,13 +21,17 @@ const POSITIONS:={
 	# usam o chão. Inclinação e agachada ficam nos pés. `pose` só pede morph
 	# e mãos; não levanta o corpo no ar.
 	"chair":{"name":"Cadeira inclinada","primary":"vaginal","base":1,"zoom":1.05,"reach":.52,"height":.10,"floor":.08,"push":.085,"face":"back","pose":"chair"},
+	# Variante da cadeira (N3/V2): ajoelhada de frente para o encosto, tronco
+	# inclinado sobre ele. Mesma base de ajoelhar da oral (6), mesmo quadro
+	# da cadeira; o encosto e corpo estatico com altura/posicao conhecidas.
+	"chair_lean":{"name":"Cadeira no encosto","primary":"vaginal","base":6,"zoom":1.05,"reach":.52,"height":.10,"floor":.08,"push":.085,"face":"back","pose":"chair_lean","variant_of":"chair"},
 	"low_front":{"name":"Frontal baixa","primary":"oral","base":2,"zoom":.92,"reach":.44,"height":.02,"floor":.06,"push":.085,"shift":.02,"face":"front","pose":"low"},
 	"prone":{"name":"De bruços elevada","primary":"vaginal","base":8,"zoom":1.15,"reach":.42,"height":-.06,"floor":.04,"push":.085,"face":"back","pose":"prone"},
 	"stand_lean":{"name":"Em pé inclinada","primary":"vaginal","base":0,"zoom":1.15,"reach":.56,"height":.04,"floor":.10,"push":.085,"face":"back","pose":"stand"},
 	"chest_close":{"name":"Frontal aproximada","primary":"chest","base":3,"zoom":.72,"reach":.34,"height":-.14,"floor":.06,"push":.075,"shift":.02,"face":"front","pose":"chest"},
 	"surface":{"name":"Sobre superfície","primary":"chest","base":7,"zoom":.95,"reach":.46,"height":.20,"floor":.08,"push":.075,"face":"front","pose":"surface","deprecated":true},
 }
-const ORDER:=["free","oral","rear","chair","low_front","prone","stand_lean","chest_close","surface"]
+const ORDER:=["free","oral","rear","chair","chair_lean","low_front","prone","stand_lean","chest_close","surface"]
 const BLEND:=2.4
 const TRACK:=7.
 

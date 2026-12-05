@@ -26,6 +26,7 @@ var display_forces:=false
 var display_torque:=false
 var draw_reference:=true
 var seat:StaticBody3D
+var backrest:StaticBody3D
 var fall_started:=false
 var drag_role:=""
 var drag_local:=Vector3.ZERO
@@ -102,6 +103,7 @@ func _ready()->void:
     Engine.physics_ticks_per_second=muscles.physics_hz
     configure_space()
     create_seat()
+    create_backrest()
     pose_reference.configure(solver,muscles,balance.length_scale)
     if postural_intelligence:
         for role in Pose.ROLES:postural_memory.limits[role]=pose_reference.limits(role)
@@ -140,6 +142,39 @@ func create_seat()->void:
 func set_seat_visible(value:bool)->void:
     seat.visible=value
     seat.get_child(0).set_deferred("disabled",not value)
+
+## Encosto da variante `chair_lean` (N3): painel vertical na borda
+## anterior do assento, onde a personagem ajoelhada apoia os antebracos.
+## Mesma camada de colisao do assento; nasce escondido e sem colisao.
+func create_backrest()->void:
+    var length_:float=balance.length_scale
+    backrest=StaticBody3D.new()
+    backrest.collision_layer=profile.ground_mask
+    var box:=BoxShape3D.new()
+    box.size=Vector3(0.60,0.58,0.08)*length_
+    var shape:=CollisionShape3D.new()
+    shape.shape=box
+    backrest.add_child(shape)
+    var mesh:=MeshInstance3D.new()
+    var surface:=BoxMesh.new()
+    surface.size=box.size
+    mesh.mesh=surface
+    backrest.add_child(mesh)
+    add_child(backrest)
+    backrest.global_position=seat.global_position+Vector3(0.,0.20,0.30)*length_
+    backrest.visible=false
+    shape.disabled=true
+
+func set_backrest_visible(value:bool)->void:
+    backrest.visible=value
+    backrest.get_child(0).set_deferred("disabled",not value)
+
+## Centro da borda superior do encosto, em mundo. Alvo de IK das maos
+## da variante `chair_lean`; cai para o assento se o encosto falta.
+func backrest_top()->Vector3:
+    if backrest==null:return seat.global_position if seat!=null else Vector3.ZERO
+    var half:Vector3=Vector3(0.60,0.58,0.08)*balance.length_scale*.5
+    return backrest.global_position+Vector3.UP*half.y
 
 func select_move(value:int)->void:
     automatic_movement=value
