@@ -1551,15 +1551,19 @@ func _attached_contact(dt:float)->String:
 	depth=clampf(absf(zone.depth),0.,ZONE_DEPTH)
 	if touch_id==-99 and not _presenting() and not _viewing_free() and zone.depth>=-.015:
 		var weight:=clampf(1.-absf(zone.depth)/PULL_RANGE,0.,1.)
-		# Na traseira o tip nasce na âncora. O grip em peso cheio puxa a pelve
-		# para trás e, em ~10 s, solta um pé. O toque leve mantém o contato.
+		# Na traseira o grip da pelve segura o corpo para baixo (R3): com
+		# peso 0,12 a pelve assentava em 0,64 m e o laco grip->estacao->tip
+		# sustentava uma excursao lenta de ~0,10 m. D2: a correcao age na
+		# peca, o puxao do corpo sai — em rear o grip nao puxa a pelve; a
+		# peca segue a ancora pela estacao, sem puxar o corpo para ela.
 		if kind=="vaginal" and game!=null and str(game.positions.id)=="rear":
-			weight*=.12
-		var goal:Vector3=tip.global_position
-		if kind=="oral":
-			# A coroa persegue o tip alinhada à boca sem empurrar o rosto para baixo.
-			goal=zone.point+(tip_velocity*.035*oral_follow).limit_length(.016*core.leg)
-		core.apply_grip(zone.role,zone.local*core.leg,goal,dt*weight)
+			weight=0.
+		if weight>0.:
+			var goal:Vector3=tip.global_position
+			if kind=="oral":
+				# A coroa persegue o tip alinhada à boca sem empurrar o rosto para baixo.
+				goal=zone.point+(tip_velocity*.035*oral_follow).limit_length(.016*core.leg)
+			core.apply_grip(zone.role,zone.local*core.leg,goal,dt*weight)
 	_lean(kind,zone,dt)
 	return kind
 
@@ -1937,7 +1941,14 @@ func _position_pose(dt:float)->void:
 	for name in HIP_MORPHS:
 		if morph_cache.has(name):ease_morphs[name]=maxf(float(ease_morphs.get(name,0.)),spread)
 	if zone_mode!="vaginal":return
+	# O afastamento lateral das coxas e o rebolo sao horizontais (R3):
+	# com a pelve inclinada, o eixo lateral do modelo ganhava componente
+	# vertical e o grip/rebolo empurrava a pelve para baixo. Projetado no
+	# plano horizontal, o grip de coxa nao carrega peso vertical.
 	var right:=_model_basis().x.normalized()
+	right.y=0.
+	if right.length_squared()<.0001:right=Vector3.RIGHT
+	right=right.normalized()
 	for side in [-1.,1.]:
 		var role:="thigh_l" if side<0 else "thigh_r"
 		var id:int=int(core.ids.get(role,-1))
