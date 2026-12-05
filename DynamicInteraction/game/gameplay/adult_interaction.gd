@@ -251,6 +251,7 @@ var touch_id:=-99
 var touch_part:=""
 var touch_start:=Vector2.ZERO
 var touch_last:=Vector2.ZERO
+var touch_axis:=Vector2(0.,-1.)
 var touch_pull:=0.
 var aim_grab:=false
 
@@ -1175,6 +1176,7 @@ func begin_touch(id:int,pixel:Vector2)->bool:
 		touch_part=part
 		touch_start=pixel
 		touch_last=pixel
+		touch_axis=_depth_axis()
 		touch_pull=0.
 		return true
 	return false
@@ -1185,6 +1187,7 @@ func begin_grab(id:int,pixel:Vector2)->bool:
 	touch_part=""
 	touch_start=pixel
 	touch_last=pixel
+	touch_axis=_depth_axis()
 	touch_pull=0.
 	aim_grab=state==State.ATTACHED
 	aim_target=aim
@@ -1199,6 +1202,12 @@ func begin_grab(id:int,pixel:Vector2)->bool:
 					var away:Vector3=(camera.global_position-zone.point).normalized()
 					var dist:float=(tip.global_position-zone.point).dot(away)/maxf(core.leg,.01)
 					grip_pull=clampf(inverse_lerp(DEPTH_MAX,DEPTH_MIN,dist),0.,1.)
+					# A meta do grip nasce no tip: sem isso o
+					# `_grip_goal` apontava a base para o raio
+					# câmera→alvo (~30° da haste) e o tip saltava
+					# ~7 cm no primeiro quadro do agarrar.
+					var ray_point:Vector3=zone.point+away*lerpf(DEPTH_MAX,DEPTH_MIN,grip_pull)*core.leg
+					grip_local=camera.global_basis.inverse()*(tip.global_position-ray_point)
 	return true
 
 func has_touch(id:int)->bool:
@@ -1213,7 +1222,14 @@ func drag_penis(id:int,pixel:Vector2)->void:
 	touch_last=pixel
 	if aim_grab:
 		if _station() and zone_mode!="":
-			var depth_axis:=_depth_axis()
+			# Nas posições com `pose` o eixo do arraste é o do agarrar:
+			# a haste gira enquanto o corpo assenta e o eixo recomputado
+			# a cada passo realimentava a mira (um arraste reto acumulava
+			# ±20° e o `steer` tirava o tip da caixa oral em low_front).
+			# Sem `pose` (oral/rear) o eixo recomputado fica: o arraste
+			# ali move o corpo pelo grip/`_lean` e o eixo fixo mudava a
+			# trajetória da pelve a ponto de derrubar a cadeira (R4/C9).
+			var depth_axis:=touch_axis if (_pose_active() and touch_axis.length_squared()>.0001) else _depth_axis()
 			var forward_px:=delta.dot(depth_axis)
 			var view_h:float=maxf(camera.get_viewport().get_visible_rect().size.y*.22,90.) if camera!=null else 120.
 			var gain:float=_max_insert()/view_h
@@ -1231,7 +1247,10 @@ func drag_penis(id:int,pixel:Vector2)->void:
 		touch_pull=clampf((pixel-touch_start).length()/85.,0.,1.)
 		return
 	if not grip_active:return
-	var depth_axis:=_depth_axis()
+	# Mesmo eixo do agarrar no arraste inteiro: a âncora desce na tela
+	# enquanto o corpo assenta e o eixo recomputado virava (~90°), o que
+	# desmanchava o grip_pull e jogava o arraste para o slide.
+	var depth_axis:=touch_axis if touch_axis.length_squared()>.0001 else _depth_axis()
 	grip_pull=clampf(grip_pull+delta.dot(depth_axis)/DEPTH_GRAIN,0.,1.)
 	var along:=delta-depth_axis*delta.dot(depth_axis)
 	var grain:=clampf(camera.global_position.distance_to(pivot.global_position),.12,.70)/BASE_REACH*.0011
@@ -1730,7 +1749,11 @@ func _grip_goal(dt:float)->void:
 	if zone.is_empty():return
 	var point:Vector3=zone.point
 	var away:Vector3=(camera.global_position-point).normalized()
-	var goal:Vector3=point+away*lerpf(DEPTH_MAX,DEPTH_MIN,grip_pull)*core.leg+camera.global_basis*grip_local
+	# Solta, a meta converge para o raio câmera→alvo com a profundidade:
+	# o agarrar nasce no tip (sem salto) e o arraste para dentro centra
+	# a peça no eixo da zona em vez de viajar paralela a ele, 6 cm fora.
+	var local_scale:=1.-grip_pull if state==State.DETACHED else 1.
+	var goal:Vector3=point+away*lerpf(DEPTH_MAX,DEPTH_MIN,grip_pull)*core.leg+camera.global_basis*(grip_local*local_scale)
 	var direction:Vector3=(goal-pivot.global_position).normalized()
 	if direction.length_squared()<.0001:return
 	var reach:float=maxf(tip.position.length(),.02)
@@ -2086,6 +2109,12 @@ func clear_pose_residual()->void:
 	auto_near=0.
 	last_station_advance=0.
 	last_station_aim=Vector2.ZERO
+	# A mira é resíduo da estação anterior: o arraste OUT da oral
+	# deixava aim_target travado no limite (±30°) e o `steer` do
+	# `_place_attached` deslocava o tip ~10 cm na posição seguinte —
+	# em low_front o tip ficava 6–8 cm fora da caixa oral (R4/C9).
+	aim=Vector2.ZERO
+	aim_target=Vector2.ZERO
 
 func _presentation(_dt:float)->void:
 	if core==null or sk==null:return
