@@ -28,16 +28,27 @@ func run()->void:
 	var adult:Node=g.adult
 	var chest_id:int=int(g.core.ids.get("chest",-1))
 	var rest_chest:float=adult._pose_scale("chest").x if chest_id>=0 else 1.
+	# H-P4-4: o teste rodava sem zona (zone_mode=="", oral_inside nunca
+	# escrito). A posição oral real estabelece a zona; o engajamento
+	# encena o estado que o jogo produziria numa inserção real
+	# (manual_insert>0,015 => _pose_engaged(); oral_inside == depth,
+	# invariante que _oral_feeding mantém). A asserção não muda.
+	g.select_position("oral")
+	await occupy(300)
 	adult.present("oral")
 	await occupy(50)
 	check(adult.contact=="oral","o encaixe oral acontece")
 	check(adult.oral_follow>0.,"a cabeça acompanha o eixo no oral")
+	adult.manual_insert=.05
+	adult.manual_insert_target=.05
 	# A boca cresce com a profundidade real do contato.
 	adult.speed=.2
 	adult.depth=.01
+	adult.oral_inside=.01
 	for i in 80:adult._reactions(1./60.)
 	var shallow:=mouth(g)
 	adult.depth=adult.ZONE_DEPTH
+	adult.oral_inside=adult.ZONE_DEPTH
 	for i in 80:adult._reactions(1./60.)
 	var deep:=mouth(g)
 	check(deep>shallow+.12,"a boca abre com a profundidade")

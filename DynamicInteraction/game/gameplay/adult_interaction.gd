@@ -1492,6 +1492,13 @@ func _oral_feeding(dt:float)->void:
 	var want_feed:=0.
 	var acting:=_character_acting()
 	if acting and manual_override and manual_insert_target<=.005:manual_override=false
+	# Arraste para fora (R4/H-P4-2 fraco, medido): com a peça fora da boca
+	# e o gesto solto, o manual não segura mais nada — depth -0,055, sat
+	# 10,47→3,47, feed 0 com auto_idle 2,86. A autonomia retoma a partir
+	# da profundidade medida. Com a peça dentro o manual continua
+	# carregando o avanço (arraste fundo: depth 0,068, sat sobe).
+	if manual_override and not touching() and not zone.is_empty() and float(zone.get("depth",0.))<ORAL_ENTRY:
+		manual_override=false
 	var pose_ready:bool=game==null or game.get("transition_from")==null or game.transition_from.is_empty()
 	var auto_ready:bool=pose_ready and not manual_override and (acting or auto_idle>=AUTO_DELAY)
 	if zone_mode=="oral" and contact=="oral" and state==State.ATTACHED and not grip_active and ejaculation<=0. and auto_ready:
@@ -1516,6 +1523,13 @@ func _auto_insertion(dt:float)->void:
 		return
 	var acting:=_character_acting()
 	if acting and manual_override and manual_insert_target<=.005:manual_override=false
+	# Mesmo reset por profundidade medida (R4/H-P4-2 fraco): a peça fora
+	# da zona e o gesto solto liberam a inserção automática.
+	if manual_override and not touching() and zone_mode in ["oral","vaginal"]:
+		var z:Dictionary=_zone(zone_mode)
+		var entry:float=ORAL_ENTRY if zone_mode=="oral" else VAGINAL_ENTRY
+		if not z.is_empty() and float(z.get("depth",0.))<entry:
+			manual_override=false
 	var pose_ready:bool=game==null or game.get("transition_from")==null or game.transition_from.is_empty()
 	var want_auto:=0.
 	if zone_mode in ["oral","vaginal"] and pose_ready and not manual_override and not grip_active and not touching() and ejaculation<=0. and (acting or auto_idle>=AUTO_DELAY):
