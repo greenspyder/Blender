@@ -161,3 +161,30 @@ A 1.4.9.3 não foi aprovada no aparelho. A 1.4.10 não refez essa validação. P
 - Causa. P1: a pelve era segurada pelo `weight_assist` nas poses de chão, então as pernas não carregavam — a rampa transfere a carga para o contato. P2: o erro XCoM tem offset estático ~0,05 m dependente da pose (sem linha de base o PI saturaria); a referência do rear cicla (ação adulta), então a trava de pose assentada não segura e o controle desliga na excursão; o arrasto da observação é a referência seguindo o jogador, não um erro de XCoM.
 - Não confundir. O call-site 16x (`_gravity_compensation()` dentro do laço de corpos) não é um problema do mecanismo do sandbox — é um erro de integração desta branch, corrigido em `0917ab1`. O ramo ereto a 1x ainda regressa (+5/corrida) por deslocar as alturas assentadas entre visitas, não pelo artefato. O mecanismo correto do sandbox para poses de contato (`_apply_contact_gravity_comp`, carga virtual sobre os pontos de contato) não foi portado — é o próximo candidato se a rampa + joelho não bastarem no S25.
 - Critério. Joelhos a ~0 m em prone sem regressão na suíte da BUBUROSTO (atendido: fundo ~0,000 m, 0 falhas). Rear sem deriva líquida e observação 7/8 passando — **não atendidos pela P2**; seguem abertos para outro mecanismo.
+
+## R5: o dent alimenta o envelope (G7 falha)
+
+- Descrição. O dent da R5 escreve blend shapes (`Breast fix`, `Butt fix`, `VaginaOpen`, `Mouth_Open01`) e o envelope lê a pele *morfada*: `direct/surface_picker.gd::vertex(s, i, displayed:=true)` aplica os morphs ativos (`update_surface` lê `get_blend_shape_value`), e `cloth/body_envelope.gd::update` refaz witnesses/box/radii a cada 1/18 s a partir desses vértices. O contato têxtil (XPBD) muda e o corpo assenta diferente.
+- Gravidade. Média. O gate G7 (física idêntica com dent on/off, ≤1e-6 m) falha: comparação dos logs da regressão entre C3 (sem dent) e C4 (com dent) — 11/13 suítes byte-idênticas, mas a postural da BUBUROSTO difere por mm (y 0,851 vs 0,850; joelho 56,8/62,0 vs 50,3/63,1). A S4/S5 provou física idêntica porque lá o dent era *shader*; na ROSE é *blend shape*.
+- Sistema. `gameplay/adult_interaction.gd` (`_dent`), `direct/surface_picker.gd`, `cloth/body_envelope.gd`.
+- Evidência. `phase-2-2/r5-logs/regression/g7-c3/` vs `g7-c4/`; `phase-2-2/r5-logs/R5_IMPLEMENTATION.md` §G7.
+- Causa confirmada. O mecanismo acima, lido no código.
+- Descartado. Ignorar por nome (`Breast fix`/`Butt fix` são compartilhados com a pose — o valor é max(pose, dent) — e excluir o nome tiraria também a contribuição da pose).
+- Dependência. Decisão de produto/arquitetura: criar canais próprios de dent (não há morph localizado na malha) ou separar a contribuição da pose da do dent no refit.
+- Critério. A regressão C3-vs-C4 volta a ser byte-idêntica nas 13 suítes, com o dent visual intacto.
+
+## R5: prone mira fora da âncora vaginal
+
+- Descrição. Em prone a linha de aproximação da estação não passa pela âncora vaginal: o tip fica a ~164 mm da âncora, ~157 mm lateral; o vetor tip→âncora faz ~58° com o eixo da peça. O resolvedor contém a penetração em 0,0 mm, mas o tip oscila na superfície do envelope (varredura bloqueada 479/480 ticks, haste empurrada 219 vezes em 480q, depth [−0,034, +0,055]).
+- Gravidade. Média. É defeito de posicionamento da estação, pré-existente (a R5-1 já media penetração de envelope de 90,6–200,8 mm em prone). O amp de depth do G5 em prone é inflado por essa oscilação lateral e não é sinal limpo de "peça ciclando na cavidade".
+- Sistema. `gameplay/sex_positions.gd` (estação de prone), `gameplay/adult_interaction.gd` (`_place_attached`).
+- Evidência. Sondas R5-12/R5-13 (`r5-logs/r5-12-pronereg-run1.log`, `r5-13-axis-run1.log`); `R5_PROBE_RESULTS.md` §8.1.
+- Critério. O approach de prone passa pela âncora vaginal; o tip assenta na cavidade sem oscilar na superfície do envelope. Trabalho de posicionamento, para a R6.
+
+## R5: custo da D2 no entry (oral manual 10 mm mais raso)
+
+- Descrição. A remoção do grip de `_attached_contact` (D2) tirou o puxão da cabeça em oral: a boca não alinha mais com o tip e `_oral_box_ok` falha em `up`/`side`. A inserção oral manual em low_front foi de depth 0,066 (real=true, sat 6,05) para 0,056 (real=false, sat 1,47). Bissecção: em C2 (antes da D2) passa; em C3+ falha. A inserção solta (DETACHED) é marginal (passa numa partida limpa, falha após o histórico da seção 2 do teste).
+- Gravidade. Média. Entry 0→2 na regressão. D2 é decisão travada e não foi reaberta.
+- Sistema. `gameplay/adult_interaction.gd` (grip removido no C3).
+- Evidência. `r5-logs/regression/piece_initial_entry_test-fix1.log` vs `piece_initial_entry_test-c2.log`; `R5_IMPLEMENTATION.md`.
+- Critério. Decisão de Lucas: restaurar um alinhamento de boca sem puxão, ou aceitar o entry em 2.

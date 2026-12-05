@@ -190,6 +190,20 @@ Implementado na branch `rose/buburosto-phase-2-2-refinement`, sobre a R3 (`66a61
 
 ---
 
+### Fase 2.2 · R6 — próximo passo (após a R5, `49f2175`)
+
+A R5 está concluída e medida (16 falhas/corrida contra 12 da R4; relatório em [phase-2-2/r5-logs/R5_IMPLEMENTATION.md](phase-2-2/r5-logs/R5_IMPLEMENTATION.md)). A R6 é poses e enquadramento; depende das decisões N1–N7 e P-1–P-7. Bloqueiam a R6: N1 (supina de pernas para cima, V6-D), N2 (rosto visível em rear), N3 (chair inclinada, V2) e N5 (mão ativa). Podem esperar: N4 (duas peças) e N6 (apoios não mostrados nos vídeos); N7 já respondida por medição (fallback necessário, resta escolher qual — N2). P-1 pós-clímax, P-2 respiração, P-3 clímax feminino, P-4 jato visível ou elidido, P-5 marcadores gráficos, P-7 pano branco da V1 e marca no abdômen. Também aberta: peça no clímax (congelar o avanço ou outra coisa, sem inventar pulsação).
+
+Itens que a R5 deixou para a R6 (medidos, não hipóteses):
+- Re-mirar a estação de prone (approach passando pela âncora vaginal) — o tip fica a ~164 mm da âncora, ~157 mm lateral (R5-12/R5-13).
+- Bissectar `_lean` (resíduo de movimento do corpo após a D2).
+- Separar o dent do envelope (G7 falha): o envelope ignorar os morphs transitórios do dent no refit — precisa de decisão (toca `direct/surface_picker.gd` / `cloth/body_envelope.gd`); `Breast fix`/`Butt fix` são compartilhados com a pose.
+- Decisão sobre o custo da D2 no entry (oral manual 10 mm mais raso; entry 0→2) — restaurar alinhamento de boca sem puxão, ou aceitar.
+- Otimização do custo do resolvedor por cache do envelope, se o S25 mostrar problema (hoje 126–149 µs/tick com o dent).
+- Validação no Galaxy S25 (nada da R5 é aprovação de aparelho) e comparação lado a lado com os vídeos de referência (a estimativa pós-R5 é 65–70%, não medição).
+
+---
+
 ### Fase 3 — Ancoragem anatômica ao quadril do jogador (descolar da lente/HUD)
 - **Objetivo:** transformar a peça em `State.ATTACHED` em parte do corpo do jogador ancorada na altura pélvica abaixo da câmera, seguindo o `yaw` horizontal sem parecer colada na tela.
 - **Arquivos/funções envolvidos:**
