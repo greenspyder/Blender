@@ -1551,14 +1551,11 @@ func _attached_contact(dt:float)->String:
 	# bloqueia contato/satisfação se estiver na região do nariz/olhos.
 	if kind=="oral" and not _oral_box_ok(zone,1.15):return ""
 	depth=clampf(absf(zone.depth),0.,ZONE_DEPTH)
-	# Olho livre desliga o grip (C5 reverte o desacoplo da C3 — ver abaixo).
-	# olho solto dentro da estacao — arrastava o corpo: o tip e colocado
-	# em relacao a ancora que o grip puxa, entao o grip vira catraca e
-	# puxa a pelve ao longo do approach (observacao: cadeira 10-19,
-	# 0,207-0,462 m em 60 quadros). O defeito medido em rear ja estava
-	# corrigido na fonte pelo corte do grip de pelve (C1/D2); o guard
-	# volta a valer em toda parte.
-	if touch_id==-99 and not _presenting() and not _viewing_free() and zone.depth>=-.015 and (game==null or game.get("transition_from")==null or game.transition_from.is_empty()):
+	# Olho livre desliga o grip. A suspensao durante a transicao (C2)
+	# foi revertida (C6): a bisseccao mostrou efeito nulo — a sonda
+	# da cadeira com e sem a suspensao e byte-identica. O stand_lean
+	# se mantem pela guarda de Recovery (C2), nao pela suspensao.
+	if touch_id==-99 and not _presenting() and not _viewing_free() and zone.depth>=-.015:
 		var weight:=clampf(1.-absf(zone.depth)/PULL_RANGE,0.,1.)
 		# Na traseira o grip da pelve segura o corpo para baixo (R3): com
 		# peso 0,12 a pelve assentava em 0,64 m e o laco grip->estacao->tip
@@ -1954,14 +1951,13 @@ func _position_pose(dt:float)->void:
 	for name in HIP_MORPHS:
 		if morph_cache.has(name):ease_morphs[name]=maxf(float(ease_morphs.get(name,0.)),spread)
 	if zone_mode!="vaginal":return
-	# O afastamento lateral das coxas e o rebolo sao horizontais (R3):
-	# com a pelve inclinada, o eixo lateral do modelo ganhava componente
-	# vertical e o grip/rebolo empurrava a pelve para baixo. Projetado no
-	# plano horizontal, o grip de coxa nao carrega peso vertical.
+	# REVERSAO R3 (C6): a projecao horizontal do eixo lateral (C1) foi
+	# revertida — a bisseccao mostrou efeito nulo no assentar da
+	# cadeira (sonda byte-identica com e sem ela) e ela nao tinha
+	# medicao propria em rear. O defeito de rear esta corrigido na
+	# fonte pelo corte do grip de pelve (C1/D2); o eixo volta a ser o
+	# do modelo.
 	var right:=_model_basis().x.normalized()
-	right.y=0.
-	if right.length_squared()<.0001:right=Vector3.RIGHT
-	right=right.normalized()
 	for side in [-1.,1.]:
 		var role:="thigh_l" if side<0 else "thigh_r"
 		var id:int=int(core.ids.get(role,-1))

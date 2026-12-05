@@ -280,17 +280,18 @@ func _raise_before_chair()->void:
     # Um toque da coxa com a pelve ainda alta não mantém o banco. O volume
     # nasce dentro da perna, um joelho vai ao batente reto e a pelve fica
     # em pé sobre o assento com a referência já sentada.
-    # Histerese (R3): esconder acima de +0,36 e so repor abaixo de +0,30.
-    # Com a pelve bobando sobre o limiar, o assento piscava e o colisor
-    # (desligado enquanto escondido) nunca podia ser tocado. O re-place e
-    # avaliado por si, nao como o `else` do esconder: entre os dois
-    # limiares a visibilidade fica como esta.
+    # REVERSAO R3 (C6): a histerese da C4 (repor so abaixo de +0,30)
+    # escondia o assento na entrada normal da cadeira — a pelve chega
+    # a 0,78 subindo para o assento de 0,82 e nunca desce abaixo de
+    # 0,765, entao o assento nunca aparecia, as coxas flutuavam e o
+    # corpo derivava no passeio (observacao: cadeira 10-19). O limiar
+    # unico de +0,36 volta: a pelve assenta a 0,818, abaixo dele.
     if hip.y>seat_top+0.36:
         if seat.visible:
             set_seat_visible(false)
-    elif hip.y<seat_top+0.30:
-        if not seat.visible or hip.distance_to(seat.global_position)>core.leg*0.55:
-            place_pose_support("chair")
+        return
+    if not seat.visible or hip.distance_to(seat.global_position)>core.leg*0.55:
+        place_pose_support("chair")
 
 func hip_clears_seat(hip_y:float,seat_top:float)->bool:
     # 0,44 m ainda é o agachamento baixo. Só conta como de pé acima disso,
@@ -773,7 +774,15 @@ func step_adjustment(side:String)->Vector3:
 func tick_reference(dt:float)->void:
     observe_recovery(dt)
     var low_custom:bool=mode==ReferenceMode.CUSTOM and not pose_draft.is_empty() and absf(pose_draft.angles.pelvis.x)>48.
-    core.floor_pose=(recovering and (core.bodies.chest.global_position-core.bodies.pelvis.global_position).normalized().y<.78) or low_custom or (mode==ReferenceMode.AUTOMATIC and composer.base>=6) or (core.floor_pose and not transition_from.is_empty() and composer.base>=6)
+    # O latch de chao NAO se quebra na saida (C6 reverte a quebra da C2):
+    # com a base-alvo < 6 o latch mantem o motor em modo chao durante a
+    # transicao — o hold de chao segura os joelhos enquanto a referencia
+    # sobe — e a guarda de Recovery (observe_recovery) impede o restart.
+    # Quebrar o latch deslocava a fase do assentamento nas visitas de
+    # pose (hotfix: cabeca 0,081 -> 0,196) e deixava o sentar apos prone
+    # agachado (BUBUROSTO: chair 0,547). Com latch + guarda, o
+    # prone->stand_lean fica em pelve_up 0,987, melhor que com a quebra.
+    core.floor_pose=(recovering and (core.bodies.chest.global_position-core.bodies.pelvis.global_position).normalized().y<.78) or low_custom or (mode==ReferenceMode.AUTOMATIC and composer.base>=6) or (core.floor_pose and not transition_from.is_empty())
     core.hold_stance=positions.active() and positions.id in ["rear","stand_lean","chest_close","low_front","chair"]
     core.fold_knees=positions.active() and positions.id in ["chair","low_front"] and composer.base in [1,2]
     core.adaptive_stance=not recovering and mode==ReferenceMode.AUTOMATIC and composer.base in [0,2,3] and movement==0
