@@ -1483,8 +1483,11 @@ func step(dt:float)->void:
 	if contact!="" and not settling:
 		# Só rende depois que a peça está efetivamente dentro do volume alvo.
 		# Na apresentação a peça alinhada não conta parada: só quando há movimento.
+		# Em posição com `pose` o estímulo ocioso também não conta (hotfix
+		# 1.4.9.2): sem ele a satisfação subia sozinha no peito e as reações
+		# arrastavam a pelve atrás do jogador. Agir (`acting`/vaivém) libera.
 		var stroking:=speed>.02 or touch_id!=-99 or grip_active
-		if _real_contact(contact) and (not _presenting() or stroking):stimulate(contact,depth,dt)
+		if _real_contact(contact) and ((not _presenting() and not _pose_active()) or stroking):stimulate(contact,depth,dt)
 		elif ejaculation<=0.:satisfaction=maxf(0.,satisfaction-DECAY*dt*.5)
 	elif ejaculation<=0.:satisfaction=maxf(0.,satisfaction-DECAY*dt)
 	if touch_id!=-99 and touch_part!="":_drag_part(dt)
@@ -1909,8 +1912,12 @@ func _reactions(dt:float)->void:
 	var brow:=0.
 	var blush:=0.
 	eye_shut=0.
-	# A apresentação alinha a peça. Enquanto não há inserção, a boca fica neutra.
-	var shown:=contact if (not _presenting() or _pose_engaged()) else ""
+	# A boca só reage ao contato quando a peça está de fato engajada: em
+	# posição com `pose` o contato de nascimento (tip à entrada, sem
+	# inserção) não é engajamento — sem isso a boca abria sozinha
+	# (0,23–0,46) nas poses orais (hotfix 1.4.9.2). O arraste manual
+	# engaja (`manual_insert`/`_real_contact`) e a boca reage a ele.
+	var shown:=contact if ((not _presenting() and not _pose_active()) or _pose_engaged()) else ""
 	if shown=="oral":
 		suck_phase+=dt*(SUCK_BASE+clampf(speed,0.,1.6)*SUCK_SPEED)
 		var suck:=1.+.14*sin(suck_phase)+.05*sin(suck_phase*2.3+.7)
