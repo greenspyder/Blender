@@ -28,10 +28,13 @@ const SHAFT_RADIUS := 0.031
 const SWEEP_STEP := 0.010
 # Per-tick displacement budget for continuous motion (R5-1: max 22.5 mm).
 const STEP_BUDGET := 0.025
-# How far the cavity tube sticks out of the portal plane, so the
-# approach to the mouth is not blocked by the head envelope (the oral
-# anchor sits 5.6 mm inside it, R5-1).
-const CAVITY_MOUTH := 0.020
+# How far the cavity tube sticks out of the portal plane, along the
+# approach: the corridor must span the whole approach path, because the
+# pelvis envelope is fat and covers the air on it (R5-9: the approach
+# line in chair is inside the pelvis envelope from -160 to -60 mm, and
+# the station tip rests ~120-180 mm out). The corridor's radius is the
+# side wall; its length only follows the intended path.
+const CAVITY_MOUTH := 0.25
 
 # Region volumes, BUBUROSTO, bone-local, leg units (R5-3, perna 0.846 m):
 # seio: centroide (±62, 18, 106) mm, raios do AABB (54, 50, 35) mm.
@@ -82,9 +85,13 @@ static func _portal(adult, kind: String) -> Dictionary:
 ## The portal is {"center": Vector3, "normal": Vector3, "radius": float}.
 ## The cavity follows `axis` — the direction the piece actually travels.
 ## Pass Vector3.ZERO for the anatomical cavity (zone inward); the piece
-## resolver passes the piece axis (-pivot.z), because the settled vaginal
-## approach is 42-56 deg off the inward axis (R5-6) and the inward tube
-## would block the intended entry itself (tip 19-65 mm off-axis).
+## resolver passes the piece axis (-pivot.z) in station, where it equals
+## the station approach (_place_attached aligns the piece to it), because
+## the settled vaginal approach is 42-56 deg off the inward axis (R5-6)
+## and the inward tube would block the intended entry itself (tip 19-65 mm
+## off-axis). A held piece must NOT carve its own corridor: outside the
+## station the axis is the anatomical inward, so a loose piece pointed at
+## the hip from the side is blocked by the envelope.
 static func build(adult, axis: Vector3 = Vector3.ZERO) -> Dictionary:
 	var target := ""
 	if adult.zone_mode in ["oral", "vaginal"]:

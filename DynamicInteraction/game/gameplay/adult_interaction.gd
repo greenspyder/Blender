@@ -27,6 +27,9 @@ signal ejaculated
 enum State { ATTACHED, DETACHED, PRESENTED }
 
 const DefaultPieceScene=preload("res://assets/dih.glb")
+## R5 (D3): consulta compartilhada de contato (ponto/segmento vs capsula /
+## elipsoide, com dados por personagem). Geometria pura: nao move o corpo.
+const ContactQuery=preload("res://gameplay/contact_query.gd")
 @export var model_scene:PackedScene=DefaultPieceScene
 
 const REST_OFFSET:=Vector3(0.,-.048,-.52)
@@ -173,6 +176,21 @@ var lean:=0.
 # Movimento do tip e acompanhamento da cabeça no contato oral.
 var tip_velocity:=Vector3.ZERO
 var oral_follow:=0.
+# R5: resolvedor da peca (consulta compartilhada). O tip anterior, a posicao
+# corrente (o corte na troca de posicao reinicia a varredura) e a telemetria
+# da consulta (G6: media em us por tick, lida pela suite permanente).
+var _resolve_prev_tip:=Vector3.ZERO
+var _resolve_ready:=false
+var _resolve_position_id:=""
+var contact_us_sum:=0
+var contact_us_count:=0
+var contact_resolve_us_max:=0
+# Contadores do resolvedor (diagnostico): ticks em que a varredura bloqueou,
+# a haste empurrou (e o total em mm) e o clamp de deslocamento atuou.
+var contact_resolve_blocked:=0
+var contact_resolve_pushed:=0
+var contact_resolve_pushed_mm:=0.0
+var contact_resolve_clamped:=0
 var suck_phase:=0.
 # Respiração: envelope, fase e altura da inspiração corrente.
 var breath:=0.
@@ -942,6 +960,7 @@ func attach_to(camera_:Camera3D,keep_global:=false)->void:
 	grip_local=Vector3.ZERO
 	grip_pull=0.
 	_place_attached()
+	_resolve_reset()
 	_update_present_hud()
 
 func detach()->void:
@@ -967,6 +986,7 @@ func detach()->void:
 		pivot.global_transform=world
 	state=State.DETACHED
 	contact=""
+	_resolve_reset()
 	_update_present_hud()
 
 func _dropped_y(point:Vector3)->float:
@@ -1006,6 +1026,7 @@ func present(kind:="oral")->void:
 	var toward:Vector3=present_anchor-pivot.global_position
 	if toward.length_squared()>.0001:pivot.global_basis=Basis.looking_at(toward.normalized(),Vector3.UP).orthonormalized()
 	contact=""
+	_resolve_reset()
 	_update_present_hud()
 
 func cycle_present()->void:
@@ -1427,6 +1448,90 @@ func _ejaculate()->void:
 	satisfaction_full.emit()
 	ejaculated.emit()
 
+## R5 (D2/D3): a peca e contida pela consulta compartilhada — o corpo nao e
+## puxado para ela. Varredura do segmento do tip por subpassos (d) + clamp
+## do deslocamento por tick no movimento continuo + empurrao da haste para
+## fora do volume bloqueador. A troca de posicao e um corte (a peca e cravada
+## na nova estacao) e isenta a varredura no tick do corte; o clamp so vale
+## depois de assentar, para nao brigar com o deslizamento da estacao/camera.
+func _resolve_reset()->void:
+	_resolve_ready=false
+	_resolve_position_id=""
+
+func _resolve_piece()->void:
+	if not enabled or camera==null or pivot==null or tip==null:return
+	if game==null or game.get("cloth")==null:return
+	if game.cloth.envelope.volumes.is_empty():return
+	# Fora da estacao e presa a camera, a peca acompanha a lente: o clamp
+	# brigaria com a camera. O contato so acontece na estacao (ou solta).
+	if state==State.ATTACHED and not _station():return
+	var t0:=Time.get_ticks_usec()
+	# O eixo da cavidade e o approach da estacao (a peca e alinhada a ele
+	# por _place_attached). Fora da estacao a peca solta nao esculpe o
+	# proprio corredor: o eixo e o inward anatomico.
+	var axis:=Vector3.ZERO
+	if state==State.ATTACHED and _station():
+		axis=-pivot.global_transform.basis.z.normalized()
+	var shapes:=ContactQuery.build(self,axis)
+	var desired:=tip.global_position
+	var position_id:=""
+	if game.get("positions")!=null and game.positions!=null:
+		position_id=str(game.positions.id)
+	if not _resolve_ready or _resolve_position_id!=position_id:
+		_resolve_ready=true
+		_resolve_position_id=position_id
+		_resolve_prev_tip=desired
+		_finish_resolve(t0)
+		return
+	# Varredura do tip (d): subpassos <= 10 mm, menores que a glande.
+	var sweep:=ContactQuery.sweep_segment(_resolve_prev_tip,desired,ContactQuery.TIP_RADIUS,shapes)
+	var clamped:=desired
+	if sweep["blocked"]:
+		contact_resolve_blocked+=1
+		clamped=Vector3(sweep["point"])
+		if float(sweep["t"])<=0.0:
+			# O tip ja nasce penetrando: sai ao longo da normal, limitado
+			# ao orcamento por tick — despenetracao continua, sem salto.
+			var hit:Dictionary=sweep["hit"]
+			var pen:float=minf(float(hit.get("penetration",0.)),ContactQuery.STEP_BUDGET)
+			clamped=_resolve_prev_tip+Vector3(hit.get("normal",Vector3.UP))*pen
+	else:
+		# Movimento livre rapido: clamp do deslocamento por tick, so depois
+		# de assentar (durante a transicao a estacao/camera deslizam).
+		var settled:bool=game==null or game.get("transition_from")==null or game.transition_from.is_empty()
+		if settled:
+			var delta:=desired-_resolve_prev_tip
+			if delta.length()>ContactQuery.STEP_BUDGET:
+				contact_resolve_clamped+=1
+				clamped=_resolve_prev_tip+delta.normalized()*ContactQuery.STEP_BUDGET
+	if not clamped.is_equal_approx(desired):
+		pivot.global_position+=clamped-desired
+	# Haste: amostras tip->base contra a consulta; empurra o conjunto para
+	# fora do volume bloqueador, limitado ao orcamento por tick. Cinco
+	# amostras bastam: a haste tem ~0,20 m e o raio e 31 mm, entao as
+	# esferas se sobrepoem.
+	var tip_now:=tip.global_position
+	var base:=pivot.global_position
+	var deepest:=ContactQuery.query_point(tip_now,ContactQuery.TIP_RADIUS,shapes)
+	for i in range(1,5):
+		var p:Vector3=tip_now.lerp(base,float(i)/4.)
+		var hit2:=ContactQuery.query_point(p,ContactQuery.SHAFT_RADIUS,shapes)
+		if not hit2.is_empty() and (deepest.is_empty() or float(hit2["penetration"])>float(deepest["penetration"])):
+			deepest=hit2
+	if not deepest.is_empty():
+		var out:float=minf(float(deepest["penetration"]),ContactQuery.STEP_BUDGET)
+		contact_resolve_pushed+=1
+		contact_resolve_pushed_mm+=out*1000.0
+		pivot.global_position+=Vector3(deepest["normal"])*out
+	_resolve_prev_tip=tip.global_position
+	_finish_resolve(t0)
+
+func _finish_resolve(t0:int)->void:
+	var us:=Time.get_ticks_usec()-t0
+	contact_us_sum+=us
+	contact_us_count+=1
+	contact_resolve_us_max=maxi(contact_resolve_us_max,us)
+
 func step(dt:float)->void:
 	if not enabled or camera==null:return
 	var moved:=0.
@@ -1471,6 +1576,7 @@ func step(dt:float)->void:
 			_follow_present(dt)
 		else:
 			_grip_goal(dt)
+	_resolve_piece()
 	depth=0.
 	var found:=""
 	if ejaculation<=0.:
