@@ -834,7 +834,19 @@ func _view_anchor()->Vector3:
 	if _viewing_free() and _station():return game.framing.station_eye
 	return camera.global_position if camera!=null else Vector3.ZERO
 
+## Peça apresentada de verdade: só `present()` conta. A chave `pose` da
+## posição (mãos/morph) não é apresentação — em low_front/chair/prone a
+## peça ATTACHED sem nada apresentado desligava oral_feed, grip, `_lean`,
+## autonomia e satisfação por construção (R4/H-P3-1).
 func _presenting()->bool:
+	return present_kind!=""
+
+## Posição com chave `pose` ativa. NÃO é apresentação: é o guarda que
+## impede os puxões de corpo (grip/`_lean`/`_position_look`) de brigarem
+## com a pose da estação. Medido na C6: trocar este guarda pelo
+## `_presenting()` novo arrasta a pelve na cadeira/stand_lean (~-0,10 m
+## de profundidade) — o grip puxa o corpo para um tip desalinhado.
+func _pose_active()->bool:
 	return _present_pose()!=""
 
 ## Avanço corrente do tip além do ponto de chegada, em metros. Positivo é dentro
@@ -1555,7 +1567,7 @@ func _attached_contact(dt:float)->String:
 	# foi revertida (C6): a bisseccao mostrou efeito nulo — a sonda
 	# da cadeira com e sem a suspensao e byte-identica. O stand_lean
 	# se mantem pela guarda de Recovery (C2), nao pela suspensao.
-	if touch_id==-99 and not _presenting() and not _viewing_free() and zone.depth>=-.015:
+	if touch_id==-99 and not _pose_active() and not _viewing_free() and zone.depth>=-.015:
 		var weight:=clampf(1.-absf(zone.depth)/PULL_RANGE,0.,1.)
 		# Na traseira o grip da pelve segura o corpo para baixo (R3): com
 		# peso 0,12 a pelve assentava em 0,64 m e o laco grip->estacao->tip
@@ -1607,7 +1619,7 @@ func _contact_kinds()->Array:
 ## Fora da boca, a personagem é levada até o eixo. Dentro, o puxão cessa.
 func _grip_host(zone:Dictionary,dt:float)->void:
 	# REVERSAO R3 (C5): ver _attached_contact — o guard volta a valer.
-	if grip_active or _presenting() or _viewing_free():return
+	if grip_active or _pose_active() or _viewing_free():return
 	var outside:=clampf((zone.depth-.05)/.12,0.,1.)
 	if outside<=0.:return
 	var goal:Vector3=tip.global_position
@@ -1624,7 +1636,7 @@ func _lean(kind:String,zone:Dictionary,dt:float)->void:
 	# REVERSAO R3 (C5): ver _attached_contact. O _lean e catraca por
 	# desenho (o alvo e sempre a coroa + um offset para o tip): com o
 	# olho solto ele arrastou a cabeca 0,197 m em 20 ciclos no hotfix.
-	if _presenting() or _viewing_free():
+	if _pose_active() or _viewing_free():
 		lean=move_toward(lean,0.,dt*LEAN_EASE)
 		return
 	var want_lean:=1. if kind=="oral" else (.18 if zone_mode=="vaginal" else .45)
@@ -1937,7 +1949,9 @@ func _breathing(dt:float)->void:
 ## Reação da posição traseira: abre as nádegas e afasta as coxas pelo grip,
 ## rebola o quadril e mantém o volume visual do pelvis. Nada de osso escrito.
 func _position_pose(dt:float)->void:
-	if _presenting():
+	# O `spread` (abrir nádegas/coxas) é puxão de corpo: fica sob o
+	# guarda de pose, como o grip e o `_lean` — ver `_pose_active()`.
+	if _pose_active():
 		spread=move_toward(spread,0.,dt*2.2)
 		return
 	var want:=0.
@@ -1982,7 +1996,7 @@ func _position_pose(dt:float)->void:
 func _position_look(dt:float)->void:
 	# REVERSAO R3 (C5): ver _attached_contact; o alvo tambem e
 	# relativo a coroa (catraca), nao um ponto fixo.
-	if _presenting() or _viewing_free() or climax>0.:return
+	if _pose_active() or _viewing_free() or climax>0.:return
 	var id:int=int(core.ids.get("head",-1))
 	if id<0:return
 	if zone_mode=="oral" and contact=="oral":
