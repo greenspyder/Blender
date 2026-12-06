@@ -1,7 +1,7 @@
 extends SceneTree
 ## R2: fidelidade postural da BUBUROSTO (não da Rosé).
-## As cinco poses sem surface (depreciada na R1): chair, prone,
-## chest_close, low_front, stand_lean. Visita direta + segunda visita
+## As seis poses sem surface (depreciada na R1): chair, prone,
+## chest_close, low_front, stand_lean, rear. Visita direta + segunda visita
 ## vinda de cada outra pose, com assentamento. As faixas foram MEDIDAS
 ## na BUBUROSTO (R2, headless, perna 0,846 m) — nunca copiadas da Rosé:
 ## o prone da BUBUROSTO fica com a pelve a 0,43–0,47 m (escora de
@@ -9,10 +9,21 @@ extends SceneTree
 ## O prone reprova o corpo dobrado da foto do S25: a pelve direta
 ## dobrada fica a ~0,19 m (fora de 0,38–0,52) e nas transições o peito
 ## dobrado fica a −0,25/−0,29 (fora de chest_up < −0,40).
+## O rear (R6 parte 3 item (d)) tem faixas medidas na BUBUROSTO
+## (sonda r6p3-4-rear, 2 corridas, 6 visitas): pelve assentada a
+## 0,80–0,89 m, tronco quase vertical (dot 0,97–1,00, pitch 2–14°),
+## joelhos 54–75°/61–81°, joelho_y 0,20–0,26 m, apoio nos 2 pés,
+## base 3. As bandas abaixo descrevem o rear MEDIDO — não o da V5:
+## o vídeo pede tronco ~45° e joelhos em contato contínuo com o chão
+## (V5-C1/C4); o rear atual não tem alvo de pelve/tronco/joelho nem
+## chave `pose` em sex_positions.gd, e a geometria que falta é item
+## separado (ver R6P3_4_REAR_POSTURAL.md). A pelve oscila após o
+## assentamento (y amp 0,08–0,13 m, x amp 0,02–0,11 m, z amp 0,06–0,15 m
+## em 600 quadros); as bandas comportam a oscilação medida.
 ## Uma cena só. Não valida Android.
 
 const Game=preload("res://gameplay/main.tscn")
-const POSES=["chair","prone","chest_close","low_front","stand_lean"]
+const POSES=["chair","prone","chest_close","low_front","stand_lean","rear"]
 var failures:=PackedStringArray()
 var direct:Dictionary={}
 
@@ -85,6 +96,26 @@ func pose_ok(id:String,sig:Dictionary)->bool:
 		"low_front":return sig.feet==2 and sig.y>0.50 and sig.y<0.75 and base==2 and sig.trunk>0.70
 		"stand_lean":return sig.feet>=1 and sig.y>0.80 and sig.y<1.00 and base==0 and sig.trunk>0.85
 		"chest_close":return sig.feet>=1 and sig.y>0.85 and sig.y<1.05 and base==3 and sig.trunk>0.85
+		# rear: faixas medidas na BUBUROSTO (R6 parte 3 item (d), sonda
+		# r6p3-4-rear, 2 corridas). Pelve assentada 0,80–0,89 m (banda
+		# 0,75–0,95 comporta a oscilação medida, y até 0,916 em 600 q);
+		# tronco quase vertical, dot 0,97–1,00 no assentamento (mínimo
+		# 0,906 em 600 q) — longe dos ~45° da V5, e a banda registra o
+		# medido, não o alvo do vídeo. Joelhos 54–75°/61–81° no
+		# assentamento; joelho_y 0,20–0,26 m — os joelhos NÃO tocam o
+		# chão (V5-C4 pede contato), por isso knee_y NÃO é asserção
+		# aqui: não há alvo nem papel de apoio para ele no rear atual,
+		# e a amostra da sonda (máx 0,252) não capturou a faixa real
+		# (a suíte encontrou 0,261 depois de low_front) — um teto
+		# nisso seria precisão falsa e travaria o conserto futuro da
+		# geometria. O gap joelhos-fora-do-chão fica registrado no
+		# relatório R6P3_4_REAR_POSTURAL.md, não na banda.
+		"rear":return (not sig.seat and not sig.floor and base==3
+			and sig.y>0.75 and sig.y<0.95
+			and sig.trunk>0.90
+			and sig.feet==2
+			and sig.knee_l>50. and sig.knee_l<80.
+			and sig.knee_r>55. and sig.knee_r<85.)
 	return false
 func settle(g,id:String,most:int)->Dictionary:
 	var last:=-999.0

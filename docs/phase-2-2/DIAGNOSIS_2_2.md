@@ -1119,6 +1119,29 @@ para a BUBUROSTO; isso é o objetivo, não um fracasso. Verificação:
 roda na BUBUROSTO, concorda com o aparelho, repetição (duas corridas no
 mesmo commit).
 
+**Adendo 2026-12-06 (R6 parte 3 item (d)) — a "estabilidade em rear"
+agora existe como teste.** O `rear` entrou na suíte
+(`POSES` com 6 poses): visita direta + `rear` depois de cada outra
+pose + cada outra pose depois de `rear`, com `pose_ok` + repetição
+`dy < 0,12` / `dtrunk < 0,28`. Faixas medidas na BUBUROSTO (sonda
+`r6p3-4-rear`, 2 corridas): pelve assentada 0,80–0,89 m, tronco
+quase vertical (dot 0,97–1,00), joelhos 54–75°/61–81°, apoio nos
+2 pés, base 3 — bandas que descrevem o `rear` medido, não o da V5
+(tronco ~45°, joelhos em contato com o chão: sem alvo de
+pelve/tronco/joelho e sem chave `pose` em `sex_positions.gd`;
+geometria do `rear` é item separado, ver
+`r6-logs/R6P3_4_REAR_POSTURAL.md`). O `rear` passa em todas as
+visitas da suíte. Mas a inclusão dele expôs que o assentamento do
+`prone` depende do histórico: `prone` depois de `chair` (tronco
+−0,035, mãos 0, joelho_r −2,6°) e `prone` depois de `low_front`
+(pés 0) falham quando o `rear` está no histórico — 2 falhas
+medidas na suíte, sem afrouxamento de banda; isolado por sonda
+(`r6p3-4-hist`): sem o `rear` no histórico o `chair→prone` passa
+(tronco −0,334, mãos 2, joelhos 106,5/100,8°), com o `rear` falha
+com a mesma assinatura, embora o `settle` da `chair` convirja nos
+dois casos — o que o `rear` deixa para trás que o `settle` não
+apaga é causa aberta, não investigada neste item.
+
 **C6 — Low front: peça correta.**
 Arquivos: `adult_interaction.gd:837-838` (`_presenting()` — distinguir
 "posição com pose" de "peça apresentada"), `:2000-2010`
