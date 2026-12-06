@@ -629,12 +629,13 @@ func tick(dt:float)->void:
         # A flexao da coluna sozinha inclina o eixo do tronco ~17° (a
         # origem do peito se move pouco com a rotacao da lombar); para o
         # tronco chegar perto da horizontal falta a inclinacao da pelve.
-        # A pelve vai ao limite (28°) e o quadril compensa (-12° -> -40°)
-        # para as coxas e os joelhos ficarem no assento. Soma: 28° de
-        # pelve + ~17° de coluna sobre os 74° do ajoelhar -> ~29° da
-        # horizontal na referencia; o corpo assenta alem dela sobre o
-        # encosto (gravidade + apoio). Medir na sonda R6-4.
-        request["pelvis"]=Vector3(28.,0.,0.)*lean_ramp
+        # R6 parte 3 item 1 (a): a pelve vai ao novo limite da BUBUROSTO
+        # (58°, rig/buburosto.tres; a Rosé fica nos 28° do default) e o
+        # quadril compensa (-12° -> -70°) para as coxas e os joelhos
+        # ficarem no assento. Soma: 58° de pelve + ~17° de coluna sobre
+        # os 74° do ajoelhar -> ~-1° da horizontal na referencia, ou
+        # seja, tronco ~0° com a folga medida de ~6°. Medir na sonda.
+        request["pelvis"]=Vector3(58.,0.,0.)*lean_ramp
         # R6 parte 2 item 2: abertura lateral do quadril (+12 na
         # esquerda, -12 na direita: a BUBUROSTO olha para +Z, o lado
         # esquerdo e +X, e a rotacao em Z move o pe para +X). Medido:
@@ -645,7 +646,7 @@ func tick(dt:float)->void:
         # primeiros ~120q, antes da rampa.
         for side in ["l","r"]:
             var splay:=12. if side=="l" else -12.
-            request["hip_"+side]=Vector3(-12.-28.*lean_ramp,0.,splay)
+            request["hip_"+side]=Vector3(-12.-58.*lean_ramp,0.,splay)
         # Bracos para a frente e para baixo, sobre o topo do encosto. O
         # `swing` gira a direcao do braco em torno do eixo direito do peito:
         # com o tronco ereto, 120° (valor da de brucos) aponta os bracos
