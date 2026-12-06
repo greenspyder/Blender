@@ -114,7 +114,7 @@ func run()->void:
 	await until_quiet(g,60,480)
 	var posed:Vector3=g.core.bodies.pelvis.global_position
 	var head:Vector3=g.core.bodies.head.global_position
-	var measured:Array=cycles_measured(g,20,posed,head)
+	var measured:Array=await cycles_measured(g,20,posed,head)
 	var dps:PackedFloat32Array=measured[0]
 	var dhs:PackedFloat32Array=measured[1]
 	var pelvis_max:=0.0
