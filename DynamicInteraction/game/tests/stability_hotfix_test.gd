@@ -54,6 +54,24 @@ func cycles(g,count:int)->void:
 		g.toggle_observation()
 		await occupy(36)
 
+# R6 parte 4 item (b): o portão por endpoint media a fase de amostragem,
+# não a estabilidade — HEAD (falha) e variante B (passa) têm a mesma
+# distribuição (máx dp 0,143 nas duas; média 0,073 nas duas). A métrica
+# passa a ser máximo/média do seguimento ao longo dos 20 ciclos, com os
+# mesmos portões (pelve 0,12 m, cabeça 0,16 m) — sem afinar para passar:
+# máximo/média é mais estrita e mais honesta que uma amostra única.
+func cycles_measured(g,count:int,posed:Vector3,head:Vector3)->Array:
+	var dps:=PackedFloat32Array()
+	var dhs:=PackedFloat32Array()
+	for i in count:
+		if not g.observation.detached:g.toggle_observation()
+		await stroll(g,8)
+		g.toggle_observation()
+		await occupy(36)
+		dps.append(g.core.bodies.pelvis.global_position.distance_to(posed))
+		dhs.append(g.core.bodies.head.global_position.distance_to(head))
+	return [dps,dhs]
+
 func run()->void:
 	var g=Game.instantiate()
 	var test_path:="user://stability-%d"%OS.get_process_id()
@@ -96,12 +114,31 @@ func run()->void:
 	await until_quiet(g,60,480)
 	var posed:Vector3=g.core.bodies.pelvis.global_position
 	var head:Vector3=g.core.bodies.head.global_position
-	await cycles(g,20)
-	var pelvis_follow:float=g.core.bodies.pelvis.global_position.distance_to(posed)
-	var head_follow:float=g.core.bodies.head.global_position.distance_to(head)
-	print("peito pelve ",snapped(pelvis_follow,0.001)," cabeça ",snapped(head_follow,0.001)," altura ",snapped(g.player.stand_height,0.001))
-	check(pelvis_follow<.12,"a apresentação não segue o jogador (%.3f)"%pelvis_follow)
-	check(head_follow<.16,"a cabeça não segue o jogador (%.3f)"%head_follow)
+	var measured:Array=cycles_measured(g,20,posed,head)
+	var dps:PackedFloat32Array=measured[0]
+	var dhs:PackedFloat32Array=measured[1]
+	var pelvis_max:=0.0
+	var head_max:=0.0
+	var pelvis_sum:=0.0
+	var head_sum:=0.0
+	var pelvis_over:=0
+	var head_over:=0
+	for i in dps.size():
+		pelvis_max=maxf(pelvis_max,dps[i])
+		head_max=maxf(head_max,dhs[i])
+		pelvis_sum+=dps[i]
+		head_sum+=dhs[i]
+		if dps[i]>=.12:pelvis_over+=1
+		if dhs[i]>=.16:head_over+=1
+	var pelvis_mean:=pelvis_sum/dps.size()
+	var head_mean:=head_sum/dhs.size()
+	print("peito pelve max ",snapped(pelvis_max,0.001)," media ",snapped(pelvis_mean,0.001)," ciclos>=0.12 ",pelvis_over," cabeça max ",snapped(head_max,0.001)," media ",snapped(head_mean,0.001)," ciclos>=0.16 ",head_over," altura ",snapped(g.player.stand_height,0.001))
+	for i in dps.size():
+		print("ciclo ",i," dp ",snapped(dps[i],0.001)," dh ",snapped(dhs[i],0.001))
+	check(pelvis_max<.12,"a apresentação não segue o jogador (max %.3f, media %.3f)"%[pelvis_max,pelvis_mean])
+	check(head_max<.16,"a cabeça não segue o jogador (max %.3f, media %.3f)"%[head_max,head_mean])
+	check(pelvis_mean<.12,"a apresentação não segue o jogador em media (%.3f)"%pelvis_mean)
+	check(head_mean<.16,"a cabeça não segue o jogador em media (%.3f)"%head_mean)
 	check(absf(g.player.stand_height-stand0)<.02,"a apresentação não sobe a altura em pé")
 	check(morph(g,"Rosto","Mouth_Open01")<.12,"depois dos ciclos a boca continua fechada")
 	g.select_position("free")
