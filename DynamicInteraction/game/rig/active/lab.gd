@@ -241,6 +241,16 @@ func adjust_reference(dt:float)->void:
         preview.travel=blended.travel
         preview.lumbar=blended.lumbar
         preview.chest=blended.chest
+    # R6P2 item 4 (porte S2d): freeze da referência da trava de plantio.
+    # `balance.sense` acabou de reescrever `foot_goals` com as solas de
+    # repouso e `solver.apply` ainda não rodou: o pé travado volta ao
+    # goal da âncora (sola medida no engate), para a mola parar de
+    # arrastá-lo até a sola de repouso. Um quadro de atraso (o estado
+    # da trava vem do `drive()` anterior) a 120 Hz.
+    if core.foot_lock.enabled:
+        for side in ["l","r"]:
+            if core.foot_lock.locked(side) and solver.foot_goals.has(side):
+                solver.foot_goals[side]=core.foot_lock.anchor_goal(core,side,dt,solver.foot_goals[side])
     if movement==7 and not fall_started and elapsed>1.:
         fall_started=true
         select_state(3)
