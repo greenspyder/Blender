@@ -14,6 +14,7 @@ var joints:Dictionary={}
 var gain:Dictionary={}
 var support_response:=preload("res://rig/active/support_response.gd").new()
 var postural_hold:=preload("res://rig/active/postural_hold.gd").new()
+var foot_lock:=preload("res://rig/active/foot_lock.gd").new()
 var adaptive_stance:=false
 var floor_pose:=false
 var held_roles:Dictionary={}
@@ -80,6 +81,10 @@ var _balance_foot_tau:Dictionary={"l":Vector3.ZERO,"r":Vector3.ZERO}
 var support_scale:=1.
 ## Estação em pé ou sentada que precisa da mola mesmo se um pé soltar.
 var hold_stance:=false
+## Rota da trava de plantio (porte S2d): subir ajoelhado->em pé entrou
+## numa pose de pé vindo de uma base de piso. Marcada em
+## `gameplay.select_position`; a trava vale com `hold_stance` ou rota.
+var foot_lock_route:=false
 ## Cadeira e frontal baixa pedem flexão de joelho no eixo da dobradiça.
 ## O reforço genérico de 0,16 não dobra esse eixo; um ganho alto fora dele estica o joelho.
 var fold_knees:=false
@@ -89,6 +94,11 @@ func build(output:Skeleton3D,reference_:Skeleton3D,character:Resource,muscles:Mu
  reference=reference_
  profile=character
  settings=muscles
+ # Interruptor de teste da trava de plantio (R6P2 item 4):
+ # ROSE_FOOT_LOCK=1 liga a trava nas suítes existentes sem tocar
+ # nelas. Default desligado até a re-medição passar; o jogo nunca
+ # define esta variável.
+ foot_lock.enabled=OS.get_environment("ROSE_FOOT_LOCK")=="1"
  ids=profile.resolve(skin)
  leg=length_
  gravity=ProjectSettings.get_setting("physics/3d/default_gravity")
@@ -436,6 +446,12 @@ func drive(dt:float,stance:Dictionary,support_fraction:float=1.,reference_streng
  # a postural nas medicoes com o ramo ereto ligado (port-33), nao
  # o mecanismo em si. Ver PORT_IMPLEMENTATION.md.
  _gravity_compensation()
+ # R6P2 item 4 (porte S2d): trava de plantio do pé, 1x por `drive()`,
+ # depois da compensação de gravidade. Só corretivo horizontal capado
+ # por N + hold de orientação; nunca empurra para cima e nunca escreve
+ # em `targets[]`. O freeze da referência vive em
+ # `lab.adjust_reference`.
+ foot_lock.update(self,dt)
  rms=sqrt(error_sq/bodies.size())
 
 ## P1 — feedforward de carga por perna (porte S2, `mannequin.gd:1021-1101`).
