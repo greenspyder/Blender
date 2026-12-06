@@ -625,8 +625,17 @@ func tick(dt:float)->void:
         # horizontal na referencia; o corpo assenta alem dela sobre o
         # encosto (gravidade + apoio). Medir na sonda R6-4.
         request["pelvis"]=Vector3(28.,0.,0.)*lean_ramp
+        # R6 parte 2 item 2: abertura lateral do quadril (+12 na
+        # esquerda, -12 na direita: a BUBUROSTO olha para +Z, o lado
+        # esquerdo e +X, e a rotacao em Z move o pe para +X). Medido:
+        # sem ela o corpo tomba para a frente e colapsa (tronco ~2°,
+        # pelve 0,72, joelhos fora do assento); com ela os joelhos
+        # plantam separados e simetricos e a pelve fica em cima
+        # (0,97 m). Constante desde a entrada: a dobra acontece nos
+        # primeiros ~120q, antes da rampa.
         for side in ["l","r"]:
-            request["hip_"+side]=Vector3(-12.-28.*lean_ramp,0.,0.)
+            var splay:=12. if side=="l" else -12.
+            request["hip_"+side]=Vector3(-12.-28.*lean_ramp,0.,splay)
         # Bracos para a frente e para baixo, sobre o topo do encosto. O
         # `swing` gira a direcao do braco em torno do eixo direito do peito:
         # com o tronco ereto, 120° (valor da de brucos) aponta os bracos
@@ -648,10 +657,20 @@ func tick(dt:float)->void:
         # adiantou (sonda R6-4s: pelve so chegou a -0,37, tronco 38,9°) —
         # o atraso de rastreio absorve o deslocamento e o tronco fica
         # pior. O centro e o melhor compromisso medido (R6-4r).
+        # R6 parte 2 item 2: limite da trava 0,20*leg -> 0,35*leg,
+        # entrando com a rampa. O limite antigo satura (a referencia
+        # fica 0,25 m a frente da pelve fisica e nao puxa mais); um
+        # limite maior deixa a referencia ir mais a frente e a mola
+        # puxar a pelve com mais forca para cima do centro do assento.
+        # Com o limite forte desde a entrada o corpo cai de cara na
+        # transicao (tronco -71° a +360q: a referencia foge para a
+        # frente enquanto as pernas ainda dobram); entrar com a rampa
+        # segura a pelve depois do ajoelhar assentar (tronco minimo
+        # 24°, sem queda de cara).
         var seat_center:=Vector3(seat.global_position.x,0.,seat.global_position.z)
         var pelvis_err:Vector3=seat_center-core.bodies.pelvis.global_position
         pelvis_err.y=0.
-        request["travel"]=sk.global_basis.inverse()*pelvis_err.limit_length(0.20*core.leg)
+        request["travel"]=sk.global_basis.inverse()*pelvis_err.limit_length((0.20+0.15*lean_ramp)*core.leg)
     if positions.id=="oral":
         # Sob a mesa: o tronco recua um pouco para o queixo poder subir até o
         # limite do pescoço; o grip da estação só refina por cima da referência.
