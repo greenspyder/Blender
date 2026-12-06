@@ -880,7 +880,24 @@ func _place_attached()->void:
 						# zerado, gates passam). O re-aim fica no prone,
 						# que e o escopo; o residuo nas demais fica
 						# registrado para a R6 parte 2 / R7.
-						var inward_w:float=APPROACH_INWARD_WEIGHT if _present_pose()=="prone" else .45
+						# R6 parte 2 item 1: o peso 0,90 estende-se por
+						# estacao (rear, chair, stand_lean), medido um
+						# de cada vez com a entry depois de cada um.
+						# O escopo e o id da estacao (`positions.id`),
+						# nao `_present_pose()`: ele e a chave `pose`
+						# do morph/maos, e `rear` nao tem chave `pose`
+						# (retorna ""), `stand_lean` e "stand" — a
+						# forma da parte 1 nao expressa o rear.
+						# E so na BUBUROSTO: sem o portao, a Rosé
+						# (legada) ia de 4 para 5 falhas na postural
+						# (bisseccao r6p2-1: rear sozinho nao move;
+						# rear+chair troca a lista; as tres juntas
+						# viram o assentamento nas voltas via
+						# low_front, dy 0,097->0,140 e 0,095->0,179).
+						# Com o portao, a Rosé fica byte-identica a
+						# linha de base e a BUBUROSTO mede os mesmos
+						# numeros da forma sem portao.
+						var inward_w:float=APPROACH_INWARD_WEIGHT if str(game.positions.id)=="prone" or (_is_buburosto() and str(game.positions.id) in ["rear","chair","stand_lean"]) else .45
 						approach=(inward*inward_w+horiz_n.normalized()*(1.-inward_w)).normalized()
 			var standoff:=_pose_standoff()
 			var advance:=_pose_advance()
