@@ -2387,7 +2387,17 @@ func _position_pose(dt:float)->void:
 		# não entra nesta estação.
 		if game==null or str(game.positions.id)!="rear":
 			core.apply_grip(role,local,point+right*side*.075*core.leg*spread,dt*.16*spread)
-	_morph_scale("pelvis",Vector3(1.+spread*.045,1.,1.+spread*.055))
+	# A escala da pelve e volume visual: muda devagar (ease) em vez de
+	# seguir o spread no ato. Sem o ease, a escala mergulhava de ~1,02
+	# para 1,0 no primeiro tick do rear (o spread recomeça em 0) e o
+	# mergulho virava o ramo de yaw da transição rear->chair (a mira
+	# inicial da cadeira caía para dot 0,339 — R6P5). Com o ease, a
+	# escala acompanha o alvo sem o mergulho e converge em ~1 s, muito
+	# antes das medições assentadas da posição.
+	var target_scale:=Vector3(1.+spread*.045,1.,1.+spread*.055)
+	var cur_scale:Vector3=extra_scale.get("pelvis",Vector3.ONE)
+	cur_scale=cur_scale.move_toward(target_scale,dt*.02)
+	_morph_scale("pelvis",cur_scale)
 	jiggle_phase+=dt*(3.4+clampf(speed,0.,1.5)*2.4)
 	var pelvis:RigidBody3D=core.bodies.get("pelvis")
 	if pelvis!=null:pelvis.apply_central_force(right*sin(jiggle_phase)*pelvis.mass*core.gravity*.010*spread)
