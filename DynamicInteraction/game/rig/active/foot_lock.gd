@@ -81,6 +81,18 @@ const SLIP_COOLDOWN:=0.25
 ## código; 1,0 é o atrito default do Godot. Demanda medida: máx 1,95
 ## na subida, 2,04 em rear — o cap liga em transientes, por desenho.
 const MU:=1.0
+## Engate só com o pé sob o corpo: a âncora é onde o pé estava quando
+## engatou, e nas transições entre poses de pé o pé está em trânsito,
+## longe da projeção da pelve — ancorar ali congela o pé num ponto
+## largo/assimétrico (base de 0,64 m no fim do laço da suíte postural)
+## e a transição seguinte para o piso parte de uma base que o pé não
+## consegue desfazer em 2,6 s de blend: a memória de perna de chão
+## semeia com o pé ainda à frente e o corpo empoleira a pelve a
+## 0,69 m em vez de 0,42 m (diag2v3, r6p2-4-diag2-on-v3.log; a suíte
+## postural e o contato da peça regrediram por isso). Medido: pés
+## assentados ficam a 0,05–0,15 m da projeção da pelve; as âncoras
+## que quebraram o prone estavam a 0,32–0,33 m.
+const STANCE_MAX:=0.25
 ## Rolamento do ponto de contato ao longo da sola antes de mover a
 ## âncora: ~9% do comprimento da sola (0,230 m).
 const ROLL_M:=0.02
@@ -164,11 +176,13 @@ func update(core,dt:float)->void:
 		var cp:Vector3=_contact_point(foot)
 		var vp:Vector3=foot.linear_velocity+foot.angular_velocity.cross(cp-foot.global_position)
 		vp.y=0.0
+		var pelvis:Vector3=core.bodies.pelvis.global_position
+		var stance_d:float=Vector2(foot.global_position.x-pelvis.x,foot.global_position.z-pelvis.z).length()
 		if not bool(f["on"]):
 			if float(f["cool"])>0.0:
 				f["cool"]=maxf(0.0,float(f["cool"])-dt)
 				f["still"]=0.0
-			elif touch and n_avg>=N_MIN*weight and vp.length()<V_ENGAGE:
+			elif touch and n_avg>=N_MIN*weight and vp.length()<V_ENGAGE and stance_d<=STANCE_MAX:
 				f["still"]=float(f["still"])+dt
 			else:
 				f["still"]=0.0
