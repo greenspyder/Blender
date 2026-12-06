@@ -247,7 +247,18 @@ func adjust_reference(dt:float)->void:
     # goal da âncora (sola medida no engate), para a mola parar de
     # arrastá-lo até a sola de repouso. Um quadro de atraso (o estado
     # da trava vem do `drive()` anterior) a 120 Hz.
-    if core.foot_lock.enabled:
+    # Sem freeze durante a transição de pose (`transition_from` não
+    # vazio): a referência dos pés TEM de viajar com a pelve para a
+    # pose nova. Congelar os goals na transição segura os pés na
+    # âncora antiga enquanto o corpo muda de pose — a base abre
+    # (0,64 m no fim do laço da suíte postural) e a transição
+    # seguinte para o piso parte de pés que não chegam atrás em
+    # 2,6 s de blend: a memória de perna de chão semeia com o pé
+    # ainda à frente e o corpo empoleira a pelve a 0,69 m em vez de
+    # 0,42 m (diag2v3, r6p2-4-diag2-on-v3.log). O corretivo físico
+    # continua ativo na transição e solta por slip (a válvula de
+    # segurança do sandbox: o pé tem de viajar).
+    if core.foot_lock.enabled and transition_from.is_empty():
         for side in ["l","r"]:
             if core.foot_lock.locked(side) and solver.foot_goals.has(side):
                 solver.foot_goals[side]=core.foot_lock.anchor_goal(core,side,dt,solver.foot_goals[side])
