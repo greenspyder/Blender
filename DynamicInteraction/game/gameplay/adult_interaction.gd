@@ -899,6 +899,18 @@ func _place_attached()->void:
 						# numeros da forma sem portao.
 						var inward_w:float=APPROACH_INWARD_WEIGHT if str(game.positions.id)=="prone" or (_is_buburosto() and str(game.positions.id) in ["rear","chair","stand_lean"]) else .45
 						approach=(inward*inward_w+horiz_n.normalized()*(1.-inward_w)).normalized()
+					else:
+						# A horizontal restante e ruido (opunha-se ao
+						# inward e sumiu na projecao): sem ela o approach
+						# viraria o toward cru, quase vertical — cair para
+						# o eixo anatomico (R6 parte 4 item (c)).
+						approach=inward
+				else:
+					# Sem componente horizontal (toward quase vertical):
+					# o approach cru e a singularidade medida na parte 3
+					# (tip salta ~85 mm em 1 tick no prone) — cair para
+					# o eixo anatomico (R6 parte 4 item (c)).
+					approach=inward
 			var standoff:=_pose_standoff()
 			var advance:=_pose_advance()
 			var tip_at:=target-approach*(standoff-advance)
