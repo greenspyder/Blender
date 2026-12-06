@@ -2347,7 +2347,14 @@ func _breathing(dt:float)->void:
 func _position_pose(dt:float)->void:
 	# O `spread` (abrir nádegas/coxas) é puxão de corpo: fica sob o
 	# guarda de pose, como o grip e o `_lean` — ver `_pose_active()`.
-	if _pose_active():
+	# Exceção: o `rear` (R6 parte 5 item (b)). Antes da parte 4 o
+	# `rear` não tinha chave `pose` e o spread subia nele (0,527
+	# medido); a parte 4 deu-lhe `"pose":"rear"` e o guarda passou a
+	# zerar o spread e o volume do quadril no ajoelhar — os dois gaps
+	# da posição. No `rear` os grips de coxa já são pulados
+	# (`id!="rear"` abaixo) e só ficam morfos, escala da pelve e o
+	# rebolo — o mesmo que o `rear` em pé já tinha.
+	if _pose_active() and str(game.positions.id)!="rear":
 		spread=move_toward(spread,0.,dt*2.2)
 		return
 	var want:=0.

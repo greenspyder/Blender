@@ -136,7 +136,9 @@ func run()->void:
 	await occupy(240)
 	check(g.positions.id=="rear","traseira é a posição corrente")
 	check(adult.zone_mode=="vaginal","o adulto troca para a zona vaginal")
-	check(g.composer.base==3,"traseira usa a base inclinada")
+	# Base 6 e o caminho de piso de ajoelhar (R6 parte 4 item (d)), o
+	# mesmo do prone/chair_lean — a base 3 era do `rear` em pe.
+	check(g.composer.base==6,"traseira usa a base de ajoelhar")
 	check(g.framing.station,"a câmera fica na estação traseira")
 	check(adult._zone_radius("vaginal")>adult._zone_radius("oral"),"a zona da posição fica mais larga")
 	var hip:Vector3=(adult.anchor("glute_l")+adult.anchor("glute_r"))*.5
