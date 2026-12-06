@@ -86,6 +86,7 @@ func _post_import(scene:Node)->Object:
             fit_lining(garment,body,surface,lookup,skin)
     for slot in ["Corpo","Quadril","Forro","Calca"]:
         add_pressure_shapes(scene.find_child(slot,true,false))
+    add_breast_shapes(scene.find_child("Corpo",true,false))
     return scene
 
 func fit_lining(garment:MeshInstance3D,body:MeshInstance3D,surface:TriangleMesh,lookup:PackedInt32Array,skin:Array)->void:
@@ -388,11 +389,16 @@ func close_scalp(scene:Node)->void:
     scalp.skeleton=face.skeleton
 
 func add_pressure_shapes(node:MeshInstance3D)->void:
+    # Per-side dent (N5): contact_left/right (pressao, ja existiam) mais
+    # glute_shear_l/r (abrir lateral, delta so em x, mesmo envelope).
+    # Centros/raios em espaco da malha, medidos na BUBUROSTO (PSD1-P1.2):
+    # centroide da ndega (+-0.092, 0.910, -0.142); o centro autorado do
+    # contato (+-0.084, 0.925, -0.133) fica a ~19 mm dele, dentro do volume.
     var source:=node.mesh as ArrayMesh
     var mesh:=ArrayMesh.new()
     mesh.blend_shape_mode=source.blend_shape_mode
     for k in source.get_blend_shape_count():mesh.add_blend_shape(source.get_blend_shape_name(k))
-    for label_ in ["contact_left","contact_right"]:mesh.add_blend_shape(label_)
+    for label_ in ["contact_left","contact_right","glute_shear_l","glute_shear_r"]:mesh.add_blend_shape(label_)
     for j in source.get_surface_count():
         var arrays:=source.surface_get_arrays(j)
         var points:PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
@@ -403,6 +409,85 @@ func add_pressure_shapes(node:MeshInstance3D)->void:
                 var d:=(v-Vector3(side*.084,.925,-.133))/Vector3(.09,.125,.082)
                 var weight:=1.-smoothstep(0.,1.,d.length())
                 var delta:=Vector3(-side*.006,-.004,.029)*weight
+                deltas.append(delta if mesh.blend_shape_mode==Mesh.BLEND_SHAPE_MODE_RELATIVE else v+delta)
+            var shape:Array=[]
+            shape.resize(Mesh.ARRAY_MAX)
+            shape[Mesh.ARRAY_VERTEX]=deltas
+            if arrays[Mesh.ARRAY_NORMAL]!=null:
+                var normals:PackedVector3Array=arrays[Mesh.ARRAY_NORMAL].duplicate()
+                if mesh.blend_shape_mode==Mesh.BLEND_SHAPE_MODE_RELATIVE:normals.fill(Vector3.ZERO)
+                shape[Mesh.ARRAY_NORMAL]=normals
+            if arrays[Mesh.ARRAY_TANGENT]!=null:
+                var tangents:PackedFloat32Array=arrays[Mesh.ARRAY_TANGENT].duplicate()
+                if mesh.blend_shape_mode==Mesh.BLEND_SHAPE_MODE_RELATIVE:tangents.fill(0.)
+                shape[Mesh.ARRAY_TANGENT]=tangents
+            shapes.append(shape)
+        # Shear lateral da ndega: abrir = tecido para fora da linha media.
+        # 12 mm a peso 1.0, mesmo centro/raios do contato.
+        for side:float in [-1.,1.]:
+            var deltas:=PackedVector3Array()
+            for v in points:
+                var d:=(v-Vector3(side*.084,.925,-.133))/Vector3(.09,.125,.082)
+                var weight:=1.-smoothstep(0.,1.,d.length())
+                var delta:=Vector3(side*.012,0.,0.)*weight
+                deltas.append(delta if mesh.blend_shape_mode==Mesh.BLEND_SHAPE_MODE_RELATIVE else v+delta)
+            var shape:Array=[]
+            shape.resize(Mesh.ARRAY_MAX)
+            shape[Mesh.ARRAY_VERTEX]=deltas
+            if arrays[Mesh.ARRAY_NORMAL]!=null:
+                var normals:PackedVector3Array=arrays[Mesh.ARRAY_NORMAL].duplicate()
+                if mesh.blend_shape_mode==Mesh.BLEND_SHAPE_MODE_RELATIVE:normals.fill(Vector3.ZERO)
+                shape[Mesh.ARRAY_NORMAL]=normals
+            if arrays[Mesh.ARRAY_TANGENT]!=null:
+                var tangents:PackedFloat32Array=arrays[Mesh.ARRAY_TANGENT].duplicate()
+                if mesh.blend_shape_mode==Mesh.BLEND_SHAPE_MODE_RELATIVE:tangents.fill(0.)
+                shape[Mesh.ARRAY_TANGENT]=tangents
+            shapes.append(shape)
+        mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays,shapes,{},Piece.skin_and_attribute_flags(source,j))
+        mesh.surface_set_material(j,source.surface_get_material(j))
+    node.mesh=mesh
+
+# Per-side dent (N5) para os seios, so no Corpo: pressao e shear por lado.
+# Centroide em espaco da malha medido na BUBUROSTO (PSD1-P1.2, n=322/324):
+# (+-0.063, 1.209, 0.087); raios = semi-eixos do AABB medido +~15% de margem
+# (0.067, 0.043, 0.040). Pressao: 15 mm para dentro, em direcao ao ponto
+# (0, 1.209, 0.020) da linha media do torax. Shear: 12 mm para fora.
+func add_breast_shapes(node:MeshInstance3D)->void:
+    var source:=node.mesh as ArrayMesh
+    var mesh:=ArrayMesh.new()
+    mesh.blend_shape_mode=source.blend_shape_mode
+    for k in source.get_blend_shape_count():mesh.add_blend_shape(source.get_blend_shape_name(k))
+    for label_ in ["breast_press_l","breast_press_r","breast_shear_l","breast_shear_r"]:mesh.add_blend_shape(label_)
+    for j in source.get_surface_count():
+        var arrays:=source.surface_get_arrays(j)
+        var points:PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
+        var shapes:=source.surface_get_blend_shape_arrays(j)
+        for side:float in [-1.,1.]:
+            var deltas:=PackedVector3Array()
+            for v in points:
+                var d:=(v-Vector3(side*.063,1.209,.087))/Vector3(.067,.043,.040)
+                var weight:=1.-smoothstep(0.,1.,d.length())
+                var dir:=Vector3(-side*.063,0.,-.067).normalized()
+                var delta:=dir*.015*weight
+                deltas.append(delta if mesh.blend_shape_mode==Mesh.BLEND_SHAPE_MODE_RELATIVE else v+delta)
+            var shape:Array=[]
+            shape.resize(Mesh.ARRAY_MAX)
+            shape[Mesh.ARRAY_VERTEX]=deltas
+            if arrays[Mesh.ARRAY_NORMAL]!=null:
+                var normals:PackedVector3Array=arrays[Mesh.ARRAY_NORMAL].duplicate()
+                if mesh.blend_shape_mode==Mesh.BLEND_SHAPE_MODE_RELATIVE:normals.fill(Vector3.ZERO)
+                shape[Mesh.ARRAY_NORMAL]=normals
+            if arrays[Mesh.ARRAY_TANGENT]!=null:
+                var tangents:PackedFloat32Array=arrays[Mesh.ARRAY_TANGENT].duplicate()
+                if mesh.blend_shape_mode==Mesh.BLEND_SHAPE_MODE_RELATIVE:tangents.fill(0.)
+                shape[Mesh.ARRAY_TANGENT]=tangents
+            shapes.append(shape)
+        for side:float in [-1.,1.]:
+            var deltas:=PackedVector3Array()
+            for v in points:
+                var d:=(v-Vector3(side*.063,1.209,.087))/Vector3(.067,.043,.040)
+                var weight:=1.-smoothstep(0.,1.,d.length())
+                var delta:=Vector3(side*.012,0.,0.)*weight
                 deltas.append(delta if mesh.blend_shape_mode==Mesh.BLEND_SHAPE_MODE_RELATIVE else v+delta)
             var shape:Array=[]
             shape.resize(Mesh.ARRAY_MAX)
