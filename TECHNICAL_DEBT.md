@@ -199,13 +199,13 @@ A 1.4.9.3 não foi aprovada no aparelho. A 1.4.10 não refez essa validação. P
 - Evidência. `phase-2-2/r6-logs/R6_PROBE_RESULTS.md` §R6-6; `r6-logs/r6-6g-g7-preciso-on-run1.log` vs `r6-6g-g7-preciso-off-run1.log`; `r6-logs/r6-6i-g7-vol-on-run1.log` vs `r6-6i-g7-vol-off-run1.log`.
 - Critério. Refit do envelope independente do dent (volumes idênticos on/off), dent visual intacto. Atingido.
 
-## R6: prone re-mirado; rear/chair/stand_lean seguem fora do eixo
+## R6: prone re-mirado; rear/chair/stand_lean re-mirados na parte 2
 
-- Descrição. A estação de prone foi re-mirada (R6 item 1, `03d9271`): ângulo 35,6° → 5,4°, lateral 31,9 → 5,2 mm, resolvedor 0/0/0. Rear/chair/stand_lean voltam ao desalinhamento de base (49°/42°/45°, lateral ~38–43 mm) — o peso 0,90 é só em prone (o peso global custou entry +1, por histórico de puxão da cabeça).
-- Gravidade. Média. O defeito de posicionamento persiste fora de prone.
+- Descrição. A estação de prone foi re-mirada (R6 item 1, `03d9271`): ângulo 35,6° → 5,4°, lateral 31,9 → 5,2 mm, resolvedor 0/0/0. Na parte 2 (`dc05c21`), rear/chair/stand_lean foram re-mirados com a mesma técnica (peso 0,90 por estação, escopo pelo id da estação — `_present_pose()` não expressa o rear): rear 49,1° → 6,3° (lateral 37,9 → 5,5 mm), chair 42,0° → 5,5° (42,7 → 6,2 mm), stand_lean 45,0° → 6,1° (39,0 → 7,3 mm), sem custo de entry e sem o equilíbrio deslocado da parte 1 (pushed=0 em todas). A re-mira vale só para a BUBUROSTO (portão `_is_buburosto()`): a forma sem portão custa +1 na postural da Rosé (4 → 5, por histórico de assentamento — o estado persistente segue aberto, como o hotfix); com o portão a Rosé fica byte-idêntica à linha de base.
+- Gravidade. Resolvido para o approach (todas as vaginais ~5–6°).
 - Sistema. `gameplay/adult_interaction.gd` (`_place_attached`, `_resolve_piece`).
-- Evidência. `phase-2-2/r6-logs/R6_PROBE_RESULTS.md` §R6-1; `r6-logs/r6-1-prone-run5.log`.
-- Critério. O approach passa pela âncora vaginal em todas as vaginais. Para a R6 parte 2 / R7.
+- Evidência. `phase-2-2/r6-logs/R6_PROBE_RESULTS.md` §R6-1; `r6-logs/r6-1-prone-run5.log`; `phase-2-2/r6-logs/R6_PART2_IMPLEMENTATION.md` §1; `r6-logs/r6p2-1-probe-final-run1.log`.
+- Critério. O approach passa pela âncora vaginal em todas as vaginais. Atingido.
 
 ## R6: custo da D2 no entry — resolvido
 
@@ -215,26 +215,34 @@ A 1.4.9.3 não foi aprovada no aparelho. A 1.4.10 não refez essa validação. P
 - Evidência. `phase-2-2/r6-logs/R6_PROBE_RESULTS.md` §R6-3; `r6-logs/r6-3j-entry-afterfix-run1.log`.
 - Critério. Atingido.
 
-## R6: custo do prone re-aim no hotfix (seguimento 0,137/0,173)
+## R6: custo do prone re-aim no hotfix (seguimento 0,143/0,181) — mecanismo isolado na parte 2, sem fix
 
-- Descrição. A re-mira de prone (item 1) empurrou `stability_hotfix_test` de 0 para 2 falhas: o seguimento em chest_close após 20 ciclos vai de 0,079/0,100 (R5) para 0,137/0,173 (pelve/cabeça; limites 0,12/0,16). Bisseccão por commit: 49f2175 0 → 03d9271 2 (valores idênticos em todos os commits seguintes). Dentro do item 1, a supressão do empurrão não é a causa (sonda A, só o peso 0,90: mesmos 0,137/0,173); a visita a prone é o elo (sonda sem prone na lista do teste: 0,052/0,054 — melhor que a R5). O mecanismo exato (estado persistente da visita a prone) não foi isolado. Os limites NÃO foram afrouxados.
+- Descrição. A re-mira de prone (item 1) empurrou `stability_hotfix_test` de 0 para 2 falhas: o seguimento em chest_close após 20 ciclos vai de 0,079/0,100 (R5) para 0,137/0,173 (pelve/cabeça; limites 0,12/0,16). Bisseccão por commit: 49f2175 0 → 03d9271 2 (valores idênticos em todos os commits seguintes). Na parte 2 o mecanismo foi **isolado**: a causa é o peso 0,90 (a própria re-mira), não a supressão do empurrão — variante A (só peso) = HEAD 0,143/0,181, variante B (só supressão) = R5 0,079/0,100, com a "sonda A" re-executada com log sobrevivente; o peso só em prone custa +0,058/+0,073 e a extensão a rear/chair/stand_lean acrescenta só +0,006/+0,008. Nenhum resíduo escalar (tudo 0,0; corpo byte-idêntico após cada visita); o único resíduo é o tip mais fundo nas vaginais (profundidade de contato 0,085 vs 0,064–0,067 m). O seguimento não deriva — oscila, e o endpoint amostra a fase: o `until_quiet` muda 104 vs 171 ticks, os 20 ciclos começam 67 ticks depois, e o ciclo 19 cai no pico da 2ª elevação no HEAD e na descida com peso 0,45; a variante B, que passa, também viola o gate no meio da corrida (ciclo 14: dp 0,143) — passa/falha é sorte de fase. Não há fix no escopo: não há estado para zerar, reverter o peso desfaz o re-aim, e mudar a métrica do teste seria mudar o portão. Os limites NÃO foram afrouxados.
 - Gravidade. Média. É o custo medido do fix exigido (58° fora é defeito maior); o hotfix é um portão secundário.
 - Sistema. `gameplay/adult_interaction.gd` (`_place_attached`, peso do approach em prone).
-- Evidência. `/tmp/hotfix-49f2175.log`, `/tmp/hotfix-03d9271.log`, `/tmp/hotfix-A.log`, `/tmp/hotfix-noprone.log` (sondas; não versionadas); `phase-2-2/r6-logs/R6_IMPLEMENTATION.md` §Regressão final.
-- Critério. Isolar o estado persistente da visita a prone e trazer o seguimento para <0,12/0,16 sem perder a re-mira. Para a R6 parte 2.
+- Evidência. `phase-2-2/r6-logs/R6_PART2_IMPLEMENTATION.md` §3; `phase-2-2/r6-logs/R6P2_3_HOTFIX_MECHANISM.md`; `r6-logs/r6p2-3-varA-weight-only-run1.log` vs `r6-logs/r6p2-3-varB-*.log`.
+- Critério. Isolar o driver da elevação em `chest_close` e decidir se o gate por endpoint é o instrumento certo para um corpo que oscila assim. Para a R6 parte 3 / decisão do Lucas.
 
-## R6: N3 parcial — tronco 31,6–34,5° (spec 0±10°)
+## R6: N3 parcial — tronco 38,9° (spec 0±10° declarada inalcançável sem mudar limite de junta)
 
-- Descrição. A variante `chair_lean` existe e funciona (ajoelha no assento, pelve travada no centro, peito/antebraços no encosto), mas não atinge a spec: tronco 31,6–34,5° (referência 46,2°), mãos a 0,30–0,40 m do topo do encosto, joelho esquerdo fora do assento (escorrega para z≈−0,68 e cruza para x≈+0,15). Causa raiz: os limites de junta (pelve 28° + lombar 26° + peito 29°) travam a referência do tronco em 46,2° e o físico só inclina ~14° além dela. A entrada de free (em pé → ajoelhar no assento) cai de lado; a entrada suportada é chair → chair_lean.
-- Gravidade. Média. A pose existe mas não é a da V2.
+- Descrição. A variante `chair_lean` existe e funciona (ajoelha no assento, pelve travada no centro, peito/antebraços no encosto), mas não atinge a spec. Na parte 2 (`f4d1fb0`, trava de deriva da pelve fortalecida com rampa + splay de quadril ±12°): pelve (0,03, 0,96, −0,30), joelhos agora ambos na borda traseira, simétricos, canelas apoiadas (marginal: 0,01–0,04 m atrás da borda); tronco físico **38,9°** (mín 24,1°, máx 82,1° — balanço traseiro breve a +480q, depois estável); cotovelos a 0,27–0,36 m do topo, sem contato; palmas físicas a 0,34–0,45 m do topo; peito 0,14–0,19 m acima do topo. Geometria do encosto varrida (10 variantes, nenhuma puxa o tronco abaixo da referência); braços não tracionam (contato sem grip só empurra); rampa mais lenta piora. Causa raiz: os limites de junta (pelve 28° + lombar 26° + peito 29°) travam a referência do tronco em 46,2° (piso) e o físico só inclina ~14° além dela; o tronco real é 0,25 m (pelve→peito), não 0,45 m — o peito não alcança a borda a 10°. **Falta ~29° com a pelve em cima e os joelhos plantados; o que seria preciso é elevar o limite de inclinação da pelve de 28° para ~58° (ou equivalente) — mudança estrutural, fora de escopo.** A entrada de free (em pé → ajoelhar no assento) cai de lado; a entrada suportada é chair → chair_lean.
+- Gravidade. Média. A pose existe mas não é a da V2. Decisão do Lucas pendente: aceitar o parcial ou autorizar a mudança de limite.
 - Sistema. `gameplay/gameplay.gd` (ramo de chão, `chair_lean`), `rig/active/lab.gd` (encosto), `gameplay/sex_positions.gd`.
-- Evidência. `phase-2-2/r6-logs/R6_PROBE_RESULTS.md` §R6-4; `r6-logs/r6-4r-n3-rampa-run1.log`.
-- Critério. Tronco 0±10°, antebraços no topo do encosto, os dois joelhos no assento. Exige mudar limite de junta (fora de escopo — estrutura de corpos/juntas) ou outra geometria de apoio. Para a R6 parte 2.
+- Evidência. `phase-2-2/r6-logs/R6_PART2_IMPLEMENTATION.md` §2; `phase-2-2/r6-logs/R6P2_2_N3_IMPLEMENTATION.md`.
+- Critério. Tronco 0±10°, antebraços no topo do encosto, os dois joelhos no assento. Exige mudar limite de junta (decisão do Lucas) — sem isso, o parcial é o teto.
 
-## R6: G6 custo com margem fina (ruído de carga)
+## R6: G6 custo com margem fina (ruído de carga — re-medido quieto na parte 2)
 
-- Descrição. O `piece_contact` marcou 2–5 falhas de G6 custo (162–240 µs/tick, gate 160) em várias corridas da R6, sempre só custo (penetração 0,0 mm, passos byte-idênticos). O mesmo código marca 0/0 em re-runs quietos (125–152 µs); quais posições falham muda a cada corrida. O `contact_us` mede só o resolvedor da peça — nem o corte da câmera nem o refit do envelope entram nele. A R5 já registrava margem fina (121–154 µs).
+- Descrição. O `piece_contact` marcou 2–5 falhas de G6 custo (162–240 µs/tick, gate 160) em várias corridas da R6, sempre só custo (penetração 0,0 mm, passos byte-idênticos). O mesmo código marca 0/0 em re-runs quietos (125–152 µs); quais posições falham muda a cada corrida. O `contact_us` mede só o resolvedor da peça — nem o corte da câmera nem o refit do envelope entram nele. A R5 já registrava margem fina (121–154 µs). Na parte 2, re-medido quieto (load ~1,0–1,2): **119,8–137,7 µs em todas as 6 posições, 0 falhas nas 2 corridas**; carregado (2× `yes`, load 1,98): 2 falhas em cada corrida, posições mudando (run1: chair 551,5 e low_front 162,8; run2: prone 558,3 e rear 579,4), física idêntica (pen 0,0 mm, max_passo byte-idênticos). **G6 é ruído de carga da VM, não regressão** — o número headless não é aprovação; o que vale é o do S25.
 - Gravidade. Baixa (artefato de medição, não física). A máquina é compartilhada e o parente rodava auditorias em paralelo.
 - Sistema. `tests/piece_contact_test.gd` (gate G6), medição de parede.
-- Evidência. `phase-2-2/r6-logs/REGRESSION_R6.md`; `r6-logs/r6-item5b-piece_contact_test-run1.log` (0/0) vs `r6-logs/regression/piece_contact_test-run2.log` (4 falhas).
-- Critério. Re-medir o G6 numa máquina quieta (ou no S25) antes de decidir se é defeito. Não afrouxar o gate.
+- Evidência. `phase-2-2/r6-logs/REGRESSION_R6.md`; `phase-2-2/r6-logs/REGRESSION_R6_PART2.md` §G6; `r6-logs/regression-part2/piece_contact_test-load-run1.log` vs `piece_contact_test-run1.log`.
+- Critério. Re-medir o G6 no S25 antes de decidir se é defeito. Não afrouxar o gate.
+
+## R6 parte 2: trava de plantio do pé portada, default desligado — 2 regressões com ela ligada
+
+- Descrição. Porte do mecanismo da S2d como âncora de pé na camada de pose/IK (`rig/active/foot_lock.gd`, chamado 1× por `drive()` após `_gravity_compensation()`; sensor de N novo em `segment.gd`, só telemetria; interruptor `ROSE_FOOT_LOCK`, default desligado; escopo só na subida ajoelhado→em pé e nas poses de pé). Todos os limiares re-medidos na BUBUROSTO (peso 450,8 N, pé 0,649 kg, sola 0,093×0,230 m, 120 Hz): N_MIN 0,05× → 0,02×, LIFT_N 0,025× → 0,01×, V_ENGAGE 0,05 → 0,10 m/s, LIFT_TIME 33 ms → 0,08 s, BETA/GAMMA 0,2/0,1 → 0,05/0,025; MU 1,0 mantido (não medido). O fato decisivo: os pés carregam só 0,03–0,15× o peso por pé em pé (a mola segura 72%) — o N_MIN do sandbox quase nunca engataria; em chair/chair_lean os pés ficam a ~0,001× e a trava nunca engata. O freeze de `foot_goals` foi removido por medição (ancorava a pose na sola do engate e quebrava a repetibilidade, dy até 0,155 m). O que a trava faz de bom: deriva do pé assentado rear 0,056→0,000 m, low_front 0,073→0,027 m; pelve em rear 0,072→0,021 m; postural da Rosé 4→1 com ela ligada. **Com ela ligada há 2 regressões na BUBUROSTO**: prone depois de chair na postural (mecanismo não isolado) e penetração de **85,8 mm na pelvis na prone assentada** (a R5 tinha zerado isso) — por isso o default segue desligado. Não resolve a subida (pés arrastam 0,13–0,63 m com ou sem trava). **Mascaramento registrado**: a pelve oscila ~4,5–5 s, ~0,09–0,11 m pico-a-pico em stand_lean/rear, inalterada pela trava — ela esconde a deriva dos pés sem tocar na oscilação lenta.
+- Gravidade. Média (a trava existe e mede, mas não pode ligar por default).
+- Sistema. `rig/active/foot_lock.gd`, `rig/active/active_body.gd` (`drive()`), `rig/active/segment.gd` (telemetria de impulso).
+- Evidência. `phase-2-2/r6-logs/R6P2_FOOTLOCK_MAPPING.md`; `phase-2-2/r6-logs/R6P2_FOOTLOCK_REPORT.md`; `r6-logs/r6p2-4-off/on-*.log`.
+- Critério. Isolar o mecanismo da penetração de 85,8 mm da trava na prone com a peça inserida antes de qualquer uso da trava. Decisão do Lucas: manter o default desligado (recomendado) ou pedir a isolação.
