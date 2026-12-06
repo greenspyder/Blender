@@ -4,6 +4,12 @@ var grounded:=false
 var support_body:CollisionObject3D
 var support_point:=Vector3.ZERO
 var support_normal:=Vector3.UP
+## R6P2 item 4 (S0): telemetria de carga normal por passo — soma dos
+## impulsos verticais de contato com o chão (mesmo filtro do `grounded`)
+## e o ponto de contato ponderado pelo impulso. Só leitura: não muda
+## colisor, corpo ou junta. N = impulse_y / dt do passo.
+var impulse_y:=0.
+var impulse_point:=Vector3.ZERO
 var last_valid:=Transform3D.IDENTITY
 var has_valid:=false
 var fault_count:=0
@@ -26,6 +32,8 @@ func _integrate_forces(state:PhysicsDirectBodyState3D)->void:
  support_body=null
  support_point=Vector3.ZERO
  support_normal=Vector3.ZERO
+ impulse_y=0.
+ impulse_point=Vector3.ZERO
  var count_:=0
  for i in state.get_contact_count():
   var other:=state.get_contact_collider_object(i) as CollisionObject3D
@@ -34,8 +42,12 @@ func _integrate_forces(state:PhysicsDirectBodyState3D)->void:
   support_body=other
   support_point+=state.get_contact_collider_position(i)
   support_normal+=state.get_contact_local_normal(i)
+  var imp:=maxf(state.get_contact_impulse(i).y,0.)
+  impulse_y+=imp
+  impulse_point+=state.get_contact_collider_position(i)*imp
   count_+=1
  if count_>0:
   grounded=true
   support_point/=count_
   support_normal=support_normal.normalized()
+  if impulse_y>0.:impulse_point/=impulse_y
