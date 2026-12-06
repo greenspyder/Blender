@@ -15,7 +15,7 @@ const POSITIONS:={
 	# eleva a lente acima da boca e o `shift` desce o quadro. O `gap` deixa o tip
 	# na entrada dos lábios e o avanço da peça o introduz a partir daí.
 	"oral":{"name":"Oral / Frontal","primary":"oral","base":6,"zoom":.62,"reach":.58,"height":.10,"floor":.05,"push":.018,"lens":.235,"shift":.085,"gap":.055,"hip":true},
-	"rear":{"name":"Traseira / Nádegas","primary":"vaginal","base":3,"zoom":1.50,"reach":.60,"height":.10,"floor":.10,"push":.090},
+	"rear":{"name":"Traseira / Nádegas","primary":"vaginal","base":6,"zoom":1.50,"reach":.60,"height":.10,"floor":.10,"push":.090,"pose":"rear"},
 	# Apresentação corporal. A base é a do compositor e precisa ser a que o
 	# corpo consegue sustentar. Cadeira usa o assento. De bruços e deitada
 	# usam o chão. Inclinação e agachada ficam nos pés. `pose` só pede morph

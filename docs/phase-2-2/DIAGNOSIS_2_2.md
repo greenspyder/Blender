@@ -1142,6 +1142,33 @@ com a mesma assinatura, embora o `settle` da `chair` convirja nos
 dois casos — o que o `rear` deixa para trás que o `settle` não
 apaga é causa aberta, não investigada neste item.
 
+**Adendo 2026-12-06 (R6 parte 4 item (d)) — a geometria do `rear`
+foi entregue.** O `rear` agora é ajoelhado e curvado (base 6, chave
+`pose` em `sex_positions.gd`, pelve 30° + coluna 12°/14° em rampa
+de 1–3 s, quadril −42°; ramo em `gameplay.gd`, `tick()`): pelve
+assentada 0,44–0,56 m, tronco 28–35° no assentado (oscilação lenta
+até ~53°, média ~40°; o ~45° da V5 é atingido no pico/média, não
+no assentado), joelhos 106–113°, joelho_y 0,07–0,12 m (V5-C4
+atendido; asserção < 0,15 m na suíte), pés 2, base 6 — medido em
+12 visitas × 2 corridas (sonda `r6p4-4-rear2`). A suíte passa em
+5/6 visitas ao `rear`; `chest_close→rear` falha por 1 pé em apoio
+no instante do assentado (a oscilação levanta um pé por fase —
+banda pés==2 mantida, sem afrouxamento). O acoplamento
+`rear→prone` NÃO foi resolvido pela geometria: `chair→prone`
+falha com a mesma assinatura da parte 3 (joelho direito −2,9°,
+tronco −0,09; réplica exata em `r6p4-4-chairprone.gd`),
+`low_front→prone` passa e `chest_close→prone` falha — o fracasso
+é um assentamento marginal/caótico (corrida pé-desliza vs
+joelho-redobra), enviesado pela geometria de entrada, não um
+estado persistente; o conserto é trabalho de transição/planejador,
+item separado. Braços: pendurados sem apoio de peso (N6 parcial);
+a dobra à frente não foi alcançada — flexão de cotovelo sozinha
+(90°/120°) sobe as mãos 5–15 cm sem atravessá-las à frente do
+tronco (o alvo da mão fica na linha do braço; `fore_*` é ignorado
+por `apply_arm`), e subir a pelve para 38° alarga a oscilação sem
+centrar o assentado (variantes V2–V4 descartadas, ver
+`r6-logs/R6P4_4_REAR_GEOMETRY.md`).
+
 **C6 — Low front: peça correta.**
 Arquivos: `adult_interaction.gd:837-838` (`_presenting()` — distinguir
 "posição com pose" de "peça apresentada"), `:2000-2010`

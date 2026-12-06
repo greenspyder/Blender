@@ -682,6 +682,31 @@ func tick(dt:float)->void:
         var pelvis_err:Vector3=seat_center-core.bodies.pelvis.global_position
         pelvis_err.y=0.
         request["travel"]=sk.global_basis.inverse()*pelvis_err.limit_length((0.20+0.15*lean_ramp)*core.leg)
+    if positions.id=="rear":
+        # R6 parte 4 item (d): curvada sobre os joelhos (V5-C1/C4) —
+        # base 6 em vez de 3. Tronco ~45° com a pelve inclinada (30°)
+        # + coluna (12°/14°), joelhos no chão pelo `fit` de ajoelhar,
+        # braços no default do piso. A inclinação entra em rampa como
+        # no chair_lean (1–3 s), para os joelhos plantarem antes de o
+        # tronco inclinar; o quadril compensa (-12° -> -42°) para as
+        # coxas ficarem verticais com a pelve inclinada.
+        # Medido (sonda r6p4-4-rear2, 2 corridas, 12 visitas): tronco
+        # assentado 28–35°, oscilação lenta até ~53°, média ~40°
+        # (alvo ~45° no pico/média, não no assentado); joelhos
+        # 106–113°, joelho_y 0,07–0,12 m, pés 2, mãos 0.
+        # Variantes testadas e descartadas (ver R6P4_4_REAR_GEOMETRY.md):
+        # V2 `fore_*` ignorado (apply_arm não lê a chave); V3 cotovelo
+        # 90° sobe as mãos 5–15 cm mas não as dobra à frente (o alvo da
+        # mão fica na linha do braço); V4 pelve 38°/cotovelo 120°
+        # alarga a oscilação (assentado 32–47°) e levanta pés (pes 0–1
+        # em amostras) sem centrar o assentado em 45°.
+        var rear_ramp:=smoothstep(1.0,3.0,floor_entry_time)
+        request["pelvis"]=Vector3(30.,0.,0.)*rear_ramp
+        request.lumbar=Vector3(12.,0.,0.)*rear_ramp
+        request.chest=Vector3(14.,0.,0.)*rear_ramp
+        request.head=Vector3(-10.,0.,0.)*rear_ramp
+        for side in ["l","r"]:
+            request["hip_"+side]=Vector3(-12.-30.*rear_ramp,0.,0.)
     if positions.id=="oral":
         # Sob a mesa: o tronco recua um pouco para o queixo poder subir até o
         # limite do pescoço; o grip da estação só refina por cima da referência.
