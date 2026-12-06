@@ -302,6 +302,24 @@ var touch_part:=""
 var touch_start:=Vector2.ZERO
 var touch_last:=Vector2.ZERO
 var touch_axis:=Vector2(0.,-1.)
+# Orientacao de referencia do arraste recomputado (sem `pose`), e o
+# quadro de fisica em que foi fixada. R6 parte 5 item (a): na oral apos
+# o `rear` ajoelhado a camera converge para o enquadramento assentado
+# durante o arraste (sobe ~0,34 m) e a projecao do tip cruza a da base
+# na tela — o ramo da haste de `_depth_axis()` gira ~150° no meio do
+# arraste (passos 13-20 do IN: (-0,32,+0,95) -> (-0,26,-0,97), com a
+# haste curta, 12-25 px^2) e o arraste inverte; o OUT herda o eixo
+# virado e insere em vez de tirar. A peca nao virou; a projecao
+# cruzou. A ancora e o eixo do agarrar (`touch_axis`) e vale para o
+# toque inteiro e para o toque seguinte na mesma posicao se vier em
+# ate 60 quadros (~12 quadros entre o IN e o OUT): enquanto o eixo
+# novo aponta contra a ancora, usa-se a ancora — o arraste reto nao
+# acumula mira e a insercao segue o sentido do agarrar. A ancora
+# expira apos 60 quadros sem arraste e zera na troca de posicao, para
+# uma referencia velha nao virar um arraste novo. So vale no ramo
+# recomputado (sem `pose`): o ramo fixo nao usa nem atualiza a ancora.
+var drag_anchor:=Vector2.ZERO
+var drag_anchor_frame:=-1
 var touch_pull:=0.
 var aim_grab:=false
 
@@ -885,9 +903,10 @@ func _place_attached()->void:
 						# de cada vez com a entry depois de cada um.
 						# O escopo e o id da estacao (`positions.id`),
 						# nao `_present_pose()`: ele e a chave `pose`
-						# do morph/maos, e `rear` nao tem chave `pose`
-						# (retorna ""), `stand_lean` e "stand" — a
-						# forma da parte 1 nao expressa o rear.
+						# do morph/maos, e `stand_lean` e "stand" — a
+						# forma da parte 1 nao expressa a estacao.
+						# (O `rear` ganhou chave `pose` na R6 parte 4;
+						# o escopo continua sendo o id, nao a chave.)
 						# E so na BUBUROSTO: sem o portao, a Rosé
 						# (legada) ia de 4 para 5 falhas na postural
 						# (bisseccao r6p2-1: rear sozinho nao move;
@@ -1324,6 +1343,13 @@ func drag_penis(id:int,pixel:Vector2)->void:
 			# ali move o corpo pelo grip/`_lean` e o eixo fixo mudava a
 			# trajetória da pelve a ponto de derrubar a cadeira (R4/C9).
 			var depth_axis:=touch_axis if (_pose_active() and touch_axis.length_squared()>.0001) else _depth_axis()
+			if not _pose_active():
+				# Ancora de orientacao (R6 parte 5 item (a)): ver `drag_anchor`.
+				if drag_anchor.length_squared()<.0001 or Engine.get_physics_frames()-drag_anchor_frame>=60:
+					drag_anchor=touch_axis if touch_axis.length_squared()>.0001 else depth_axis
+				elif depth_axis.dot(drag_anchor)<0.:
+					depth_axis=drag_anchor
+				drag_anchor_frame=Engine.get_physics_frames()
 			var forward_px:=delta.dot(depth_axis)
 			var view_h:float=maxf(camera.get_viewport().get_visible_rect().size.y*.22,90.) if camera!=null else 120.
 			var gain:float=_max_insert()/view_h
@@ -2401,6 +2427,8 @@ func clear_pose_residual()->void:
 	_nudge_goal.clear()
 	_rest_chest()
 	spread=0.
+	drag_anchor=Vector2.ZERO
+	drag_anchor_frame=-1
 	lean=0.
 	manual_insert=0.
 	manual_insert_target=0.
