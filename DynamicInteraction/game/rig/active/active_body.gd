@@ -85,6 +85,12 @@ var hold_stance:=false
 ## numa pose de pé vindo de uma base de piso. Marcada em
 ## `gameplay.select_position`; a trava vale com `hold_stance` ou rota.
 var foot_lock_route:=false
+## Transição de pose em andamento (blend de `lab.transition_from`).
+## Mantida por `lab.tick_reference`; a trava de plantio solta durante
+## a transição para os pés viajarem com a pelve (medido: o corretivo
+## segurando os pés na transição muda a base da pose seguinte e o
+## prone depois de chair assenta a 0,508 m em vez de 0,42 m).
+var in_pose_transition:=false
 ## Cadeira e frontal baixa pedem flexão de joelho no eixo da dobradiça.
 ## O reforço genérico de 0,16 não dobra esse eixo; um ganho alto fora dele estica o joelho.
 var fold_knees:=false

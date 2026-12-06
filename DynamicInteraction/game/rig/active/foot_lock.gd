@@ -3,19 +3,23 @@ extends RefCounted
 ## Mecanismo, nunca código copiado: o sandbox trava o pé de um ragdoll
 ## com um freio de impulso de contato; aqui não há pé plantado dinâmico
 ## nem N medido, e um impulso no pé seria desfeito pela mola de pose no
-## quadro seguinte. O porte é uma âncora de pé em duas camadas:
-## (1) referência — congela `solver.foot_goals[side]` na sola medida no
-## engate (o atuador já existe; o freeze é aplicado em
-## `lab.adjust_reference`, depois que `balance.sense` reescreve os goals
-## e antes do `solver.apply`), para a mola parar de arrastar o pé até a
-## sola de repouso; (2) físico — corretivo horizontal capado por N
-## dentro de `drive()`, mais hold de orientação com cap de COP.
+## quadro seguinte. O porte é SÓ o corretivo físico: impulso horizontal
+## capado por N dentro de `drive()`, mais hold de orientação com cap
+## de COP, engatando quando o pé está quieto e carregado e soltando por
+## slip/lift/tip/roll (a válvula de segurança do sandbox). O freeze de
+## referência do plano original foi medido e REMOVIDO (ver `lab.gd`):
+## ele ancorava a pose na sola do engate e quebrava a repetibilidade.
+## A trava solta durante a transição de pose (`core.in_pose_transition`,
+## mantida por `lab.tick_reference`) para os pés viajarem com a pelve.
 ## Nunca empurra para cima (J.y = 0, sem tocar `weight_assist` nem
 ## `floor_load_ramp`); nunca escreve `targets[]` nem substitui
 ## `drive()` — a Active Body continua a única autoridade motora.
 ## Escopo: poses de pé (`core.hold_stance`) e subida ajoelhado→em pé
 ## (`core.foot_lock_route`, marcada em `gameplay.select_position`);
-## nunca em bases de piso (6/8) nem em pé livre.
+## nunca em bases de piso (6/8) nem em pé livre. Na prática a trava só
+## engata com a pose assentada (o blend da transição a mantém solta);
+## na subida ela não segura o arrasto dos pés (medido, S2: sem ganho
+## claro) — o ganho medido é a deriva assentada em rear/low_front.
 ##
 ## Limiares RE-MEDIDOS na BUBUROSTO (sondas S1/S1b/S1c, r6-logs/
 ## r6p2-4-s1*.log; peso 450,8 N, pé 0,649 kg, sola 0,093×0,230 m,
@@ -106,28 +110,8 @@ func _state(side:String)->Dictionary:
 		_feet[side]={"on":false,"still":0.0,"over":0.0,"low":0.0,"tip":0.0,
 			"anchor":Transform3D.IDENTITY,"local":Vector3.ZERO,"rot":Quaternion.IDENTITY,
 			"n_hist":[],"n_avg":0.0,"acc":Vector3.ZERO,"cool":0.0,
-			"local_smooth":Vector3.ZERO,"roll_time":0.0,
-			"goal_blend":Transform3D.IDENTITY,"has_goal_blend":false}
+			"local_smooth":Vector3.ZERO,"roll_time":0.0}
 	return _feet[side]
-
-## Âncora em espaço do esqueleto, para congelar `solver.foot_goals`.
-## (`Node3D.to_local` só aceita ponto; para Transform3D usa-se a
-## inversa afim do global — o mesmo que `foot_goals` já usa, via
-## `sk.to_local(ponto)` para a origem.)
-## O goal NÃO salta para a âncora: ele desliza até ela com tau 0,1 s.
-## O salto (S2 run1) mudava a referência de perna em até 0,30 m num
-## quadro e balançava a pelve; o blend chega ao mesmo lugar em ~0,25 s,
-## antes do arrasto da subida (~0,9 s).
-func anchor_goal(core,side:String,dt:float,current_goal:Transform3D)->Transform3D:
-	if not locked(side):return current_goal
-	var f:Dictionary=_state(side)
-	var anchor_sk:Transform3D=core.reference.global_transform.affine_inverse()*(_feet[side]["anchor"] as Transform3D)
-	if not bool(f["has_goal_blend"]):
-		f["goal_blend"]=current_goal
-		f["has_goal_blend"]=true
-	var w:float=1.0-exp(-maxf(dt,0.0001)/0.1)
-	f["goal_blend"]=(f["goal_blend"] as Transform3D).interpolate_with(anchor_sk,w)
-	return f["goal_blend"]
 
 static func _shortest(q:Quaternion)->Quaternion:
 	return -q if q.w<0.0 else q
@@ -138,7 +122,11 @@ func _contact_point(foot)->Vector3:
 
 func update(core,dt:float)->void:
 	if stats.is_empty():reset_stats()
-	var active:bool=enabled and (core.hold_stance or core.foot_lock_route)
+	# Solta durante a transição de pose: os pés têm de viajar com a
+	# pelve para a pose nova. Sem isso, o corretivo segura os pés na
+	# âncora antiga enquanto o corpo muda de pose e a base da pose
+	# seguinte sai errada (prone depois de chair a 0,508 m).
+	var active:bool=enabled and (core.hold_stance or core.foot_lock_route) and not core.in_pose_transition
 	var weight:float=float(core.profile.mass_kg)*float(core.gravity)
 	for side in SIDES:
 		var foot=core.bodies.get("foot_"+side)
@@ -184,7 +172,6 @@ func update(core,dt:float)->void:
 				f["local"]=foot.global_transform.affine_inverse()*cp
 				f["local_smooth"]=f["local"]
 				f["roll_time"]=0.0
-				f["has_goal_blend"]=false
 				st["engages"]=int(st["engages"])+1
 			continue
 		# Travado.

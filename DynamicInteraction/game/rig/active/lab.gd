@@ -241,27 +241,20 @@ func adjust_reference(dt:float)->void:
         preview.travel=blended.travel
         preview.lumbar=blended.lumbar
         preview.chest=blended.chest
-    # R6P2 item 4 (porte S2d): freeze da referência da trava de plantio.
-    # `balance.sense` acabou de reescrever `foot_goals` com as solas de
-    # repouso e `solver.apply` ainda não rodou: o pé travado volta ao
-    # goal da âncora (sola medida no engate), para a mola parar de
-    # arrastá-lo até a sola de repouso. Um quadro de atraso (o estado
-    # da trava vem do `drive()` anterior) a 120 Hz.
-    # Sem freeze durante a transição de pose (`transition_from` não
-    # vazio): a referência dos pés TEM de viajar com a pelve para a
-    # pose nova. Congelar os goals na transição segura os pés na
-    # âncora antiga enquanto o corpo muda de pose — a base abre
-    # (0,64 m no fim do laço da suíte postural) e a transição
-    # seguinte para o piso parte de pés que não chegam atrás em
-    # 2,6 s de blend: a memória de perna de chão semeia com o pé
-    # ainda à frente e o corpo empoleira a pelve a 0,69 m em vez de
-    # 0,42 m (diag2v3, r6p2-4-diag2-on-v3.log). O corretivo físico
-    # continua ativo na transição e solta por slip (a válvula de
-    # segurança do sandbox: o pé tem de viajar).
-    if core.foot_lock.enabled and transition_from.is_empty():
-        for side in ["l","r"]:
-            if core.foot_lock.locked(side) and solver.foot_goals.has(side):
-                solver.foot_goals[side]=core.foot_lock.anchor_goal(core,side,dt,solver.foot_goals[side])
+    # R6P2 item 4 (porte S2d): o freeze da referência NÃO existe.
+    # O plano original congelava `solver.foot_goals` na sola medida no
+    # engate, mas a medição mostrou que ele é o problema, não a
+    # solução: a âncora é onde o pé estava no engate (2–4 cm da sola
+    # de repouso, dependente do histórico da subida/transição), e a
+    # pose assentada herda essa geometria — a repetibilidade entre
+    # históricos quebra (dy até 0,155 m em stand_lean, entrada da peça
+    # falha) enquanto a deriva assentada quase não muda sem ele (S2
+    # run4, J-only: rear 0,001/0,007 m, low_front 0,023/0,045 m,
+    # stand_lean 0,001/0,010 m, contra 0,000/0,001, 0,027/0,019 e
+    # 0,001/0,008 m com freeze). A trava é só o corretivo físico
+    # (J capado por N) + hold de orientação; a mola de pose leva o pé
+    # à sola de repouso (independente do histórico) e o J resiste ao
+    # ratchet de deriva. `anchor_goal` foi removido com o freeze.
     if movement==7 and not fall_started and elapsed>1.:
         fall_started=true
         select_state(3)
@@ -689,6 +682,7 @@ func tick_reference(dt:float)->void:
         var fraction:=clampf(transition_elapsed/transition_duration,0.,1.)
         pose_reference.blend_from(transition_from,smoothstep(0.,1.,fraction))
         if fraction>=1.:transition_from.clear()
+    core.in_pose_transition=not transition_from.is_empty()
     if mode!=ReferenceMode.AUTOMATIC:
         solver.calculate_mass()
         for side in ["l","r"]:
