@@ -81,15 +81,26 @@ var _balance_foot_tau:Dictionary={"l":Vector3.ZERO,"r":Vector3.ZERO}
 var support_scale:=1.
 ## Estação em pé ou sentada que precisa da mola mesmo se um pé soltar.
 var hold_stance:=false
+## Escopo da trava de plantio (R6P3-3): as poses de pé, SEM a cadeira.
+## Na cadeira os pés penduram (N assentado ~0,001x) e a única carga é o
+## transiente do sentar: o pé planta no chão enquanto o corpo ainda
+## assenta, a trava engata nele e o corpo o arrasta para a frente — o
+## pé L escorrega com J a 15,95x o cap e termina ~160 mm à frente da
+## âncora, e na transição seguinte ele fica plantado e empoleira o
+## prone (pelve 0,511 m, joelho L -3°). Medido em r6p3-3-s5 (on2):
+## sem o engate na cadeira o prone depois de chair volta a 0,438 m.
+var foot_lock_stance:=false
 ## Rota da trava de plantio (porte S2d): subir ajoelhado->em pé entrou
 ## numa pose de pé vindo de uma base de piso. Marcada em
 ## `gameplay.select_position`; a trava vale com `hold_stance` ou rota.
 var foot_lock_route:=false
 ## Transição de pose em andamento (blend de `lab.transition_from`).
 ## Mantida por `lab.tick_reference`; a trava de plantio solta durante
-## a transição para os pés viajarem com a pelve (medido: o corretivo
-## segurando os pés na transição muda a base da pose seguinte e o
-## prone depois de chair assenta a 0,508 m em vez de 0,42 m).
+## a transição para os pés viajarem com a pelve. (R6P3-3: soltar na
+## transição NÃO basta — o prone depois de chair continuava a 0,508 m
+## porque o pé L já saía da cadeira ~160 mm à frente, plantado pelo
+## engate da trava no transiente do sentar; o fix é o escopo
+## `foot_lock_stance`, sem a cadeira.)
 var in_pose_transition:=false
 ## Cadeira e frontal baixa pedem flexão de joelho no eixo da dobradiça.
 ## O reforço genérico de 0,16 não dobra esse eixo; um ganho alto fora dele estica o joelho.

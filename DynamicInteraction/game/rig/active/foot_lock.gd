@@ -14,7 +14,8 @@ extends RefCounted
 ## Nunca empurra para cima (J.y = 0, sem tocar `weight_assist` nem
 ## `floor_load_ramp`); nunca escreve `targets[]` nem substitui
 ## `drive()` — a Active Body continua a única autoridade motora.
-## Escopo: poses de pé (`core.hold_stance`) e subida ajoelhado→em pé
+## Escopo: poses de pé (`core.foot_lock_stance` — as de `hold_stance`
+## menos a cadeira, R6P3-3) e subida ajoelhado→em pé
 ## (`core.foot_lock_route`, marcada em `gameplay.select_position`);
 ## nunca em bases de piso (6/8) nem em pé livre. Na prática a trava só
 ## engata com a pose assentada (o blend da transição a mantém solta);
@@ -126,7 +127,7 @@ func update(core,dt:float)->void:
 	# pelve para a pose nova. Sem isso, o corretivo segura os pés na
 	# âncora antiga enquanto o corpo muda de pose e a base da pose
 	# seguinte sai errada (prone depois de chair a 0,508 m).
-	var active:bool=enabled and (core.hold_stance or core.foot_lock_route) and not core.in_pose_transition
+	var active:bool=enabled and (core.foot_lock_stance or core.foot_lock_route) and not core.in_pose_transition
 	var weight:float=float(core.profile.mass_kg)*float(core.gravity)
 	for side in SIDES:
 		var foot=core.bodies.get("foot_"+side)
