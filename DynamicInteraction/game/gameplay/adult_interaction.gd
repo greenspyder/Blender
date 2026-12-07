@@ -212,6 +212,9 @@ var present_anchor:=Vector3.ZERO
 var grip_pull:=0.
 var grip_active:=false
 var grip_local:=Vector3.ZERO
+# Round 2: ponto do tip no instante do agarrar, para o arraste livre
+# (longe de qualquer zona) partir dele sem salto.
+var grip_free_origin:=Vector3.ZERO
 var erection:=0.
 var lean:=0.
 # Movimento do tip e acompanhamento da cabeça no contato oral.
@@ -1339,6 +1342,7 @@ func begin_grab(id:int,pixel:Vector2)->bool:
 	if not aim_grab:
 		grip_active=true
 		grip_local=Vector3.ZERO
+		grip_free_origin=tip.global_position
 		if state==State.DETACHED and camera!=null:
 			var kind:=_grip_kind()
 			if kind!="":
@@ -2060,16 +2064,27 @@ func _oral_track(zone:Dictionary,dt:float)->void:
 ## O tip vai de encontro ao alvo com a base atrás. O ângulo nasce dessa linha.
 func _grip_goal(dt:float)->void:
 	var kind:=_grip_kind()
-	if kind=="":return
-	var zone:=_zone(kind)
-	if zone.is_empty():return
-	var point:Vector3=zone.point
-	var away:Vector3=(camera.global_position-point).normalized()
 	# Solta, a meta converge para o raio câmera→alvo com a profundidade:
 	# o agarrar nasce no tip (sem salto) e o arraste para dentro centra
 	# a peça no eixo da zona em vez de viajar paralela a ele, 6 cm fora.
 	var local_scale:=1.-grip_pull if state==State.DETACHED else 1.
-	var goal:Vector3=point+away*lerpf(DEPTH_MAX,DEPTH_MIN,grip_pull)*core.leg+camera.global_basis*(grip_local*local_scale)
+	var goal:Vector3
+	if kind=="":
+		# Longe de qualquer zona e sem agarrar, nao ha meta: a peca
+		# apresentada fica onde esta. Mas com a peca solta agarrada
+		# (grip_active) o arraste TEM de move-la no espaco livre —
+		# sem isso o gesto nao fazia nada quando o tip estava a mais
+		# de 0,16 m da ancora mais proxima (a peca apresentada no
+		# peito estaciona a 0,21 m dos seios). A meta e o ponto do
+		# agarrar + o deslizamento acumulado, sem salto inicial.
+		if not grip_active:return
+		goal=grip_free_origin+camera.global_basis*(grip_local*local_scale)
+	else:
+		var zone:=_zone(kind)
+		if zone.is_empty():return
+		var point:Vector3=zone.point
+		var away:Vector3=(camera.global_position-point).normalized()
+		goal=point+away*lerpf(DEPTH_MAX,DEPTH_MIN,grip_pull)*core.leg+camera.global_basis*(grip_local*local_scale)
 	var direction:Vector3=(goal-pivot.global_position).normalized()
 	if direction.length_squared()<.0001:return
 	var reach:float=maxf(tip.position.length(),.02)
