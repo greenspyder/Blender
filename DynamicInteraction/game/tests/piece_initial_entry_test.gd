@@ -163,7 +163,8 @@ func run()->void:
 	g.select_position("free")
 	await wait_pose(g,"free")
 	await occupy(6)
-	adult.present("oral")
+	# S25 round 4: sem o modo de apresentação, a peça solta vem do detach.
+	adult.detach()
 	await occupy(60)
 	adult.grip_active=true
 	adult.grip_pull=0.85

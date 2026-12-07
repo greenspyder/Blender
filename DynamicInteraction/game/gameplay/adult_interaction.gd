@@ -18,13 +18,11 @@ extends Node3D
 ## - ATTACHED: arrastar a haste mira; a mira é suavizada e limitada.
 ## - DETACHED: arrastar a haste leva a peça pelo espaço; o gesto preso define a
 ##   profundidade e o ângulo e o desprendimento mantém a pose até o próximo arraste.
-## - PRESENTED: a peça fica fixa à frente da boca (`oral`) ou entregue entre os
-##   seios (`chest`). A personagem se inclina pelo `apply_grip`, nunca por osso.
 
 signal satisfaction_full
 signal ejaculated
 
-enum State { ATTACHED, DETACHED, PRESENTED }
+enum State { ATTACHED, DETACHED }
 
 const DefaultPieceScene=preload("res://assets/dih.glb")
 ## R5 (D3): consulta compartilhada de contato (ponto/segmento vs capsula /
@@ -223,8 +221,6 @@ var aim_target:=Vector2.ZERO
 var last_tip:=Vector3.ZERO
 var speed:=0.
 var sway:=0.
-var present_kind:=""
-var present_anchor:=Vector3.ZERO
 var grip_pull:=0.
 var grip_active:=false
 var grip_local:=Vector3.ZERO
@@ -377,7 +373,6 @@ var bar:ProgressBar
 var depth_bar:ProgressBar
 var caption:Label
 var detach_button:Button
-var present_button:Button
 var flash:=0.
 
 func configure(owner,camera_:Camera3D,body,skin:Skeleton3D,character,settings)->void:
@@ -758,7 +753,6 @@ func _build_hud()->void:
 	buttons.offset_bottom=-90.
 	holder.add_child(buttons)
 	detach_button=_hud_button(buttons,"Soltar",func():toggle_attach())
-	present_button=_hud_button(buttons,"Apresentar",func():cycle_present())
 
 func _hud_button(parent:Control,text_:String,action:Callable)->Button:
 	var node:=Button.new()
@@ -769,7 +763,7 @@ func _hud_button(parent:Control,text_:String,action:Callable)->Button:
 	return node
 
 func blocks_input(pixel:Vector2)->bool:
-	return hud!=null and (detach_button.get_global_rect().has_point(pixel) or present_button.get_global_rect().has_point(pixel))
+	return hud!=null and detach_button.get_global_rect().has_point(pixel)
 
 func Reseta()->void:
 	ease_morphs.clear()
@@ -979,17 +973,10 @@ func _view_anchor()->Vector3:
 	if _viewing_free() and _station():return game.framing.station_eye
 	return camera.global_position if camera!=null else Vector3.ZERO
 
-## Peça apresentada de verdade: só `present()` conta. A chave `pose` da
-## posição (mãos/morph) não é apresentação — em low_front/chair/prone a
-## peça ATTACHED sem nada apresentado desligava oral_feed, grip, `_lean`,
-## autonomia e satisfação por construção (R4/H-P3-1).
-func _presenting()->bool:
-	return present_kind!=""
-
-## Posição com chave `pose` ativa. NÃO é apresentação: é o guarda que
+## Posição com chave `pose` ativa. É o guarda que
 ## impede os puxões de corpo (grip/`_lean`/`_position_look`) de brigarem
-## com a pose da estação. Medido na C6: trocar este guarda pelo
-## `_presenting()` novo arrasta a pelve na cadeira/stand_lean (~-0,10 m
+## com a pose da estação. Medido na C6: trocar este guarda pelo estado
+## apresentado arrasta a pelve na cadeira/stand_lean (~-0,10 m
 ## de profundidade) — o grip puxa o corpo para um tip desalinhado.
 func _pose_active()->bool:
 	return _present_pose()!=""
@@ -1066,18 +1053,15 @@ func attach_to(camera_:Camera3D,keep_global:=false)->void:
 	state=State.ATTACHED
 	aim=Vector2.ZERO
 	aim_target=Vector2.ZERO
-	present_kind=""
 	grip_active=false
 	grip_local=Vector3.ZERO
 	grip_pull=0.
 	_place_attached()
 	_resolve_reset()
-	_update_present_hud()
 
 func detach()->void:
 	if state==State.DETACHED:return
 	cancel_touch()
-	present_kind=""
 	grip_active=false
 	grip_local=Vector3.ZERO
 	grip_pull=0.
@@ -1098,7 +1082,6 @@ func detach()->void:
 	state=State.DETACHED
 	contact=""
 	_resolve_reset()
-	_update_present_hud()
 
 func _dropped_y(point:Vector3)->float:
 	var ground:=0.
@@ -1110,64 +1093,6 @@ func _dropped_y(point:Vector3)->float:
 		var hit:Dictionary=game.get_viewport().world_3d.direct_space_state.intersect_ray(query)
 		if not hit.is_empty():ground=hit.position.y
 	return ground+DROPPED_HEIGHT
-
-## Modo de apresentação: a peça fica presa e confortável à frente da boca ou
-## entregue entre os seios. A peça vai até ela pela apresentação; o corpo
-## não é puxado para a peça (D2, R5).
-func present(kind:="oral")->void:
-	if camera==null:return
-	cancel_touch()
-	grip_active=false
-	grip_local=Vector3.ZERO
-	if state!=State.DETACHED:detach()
-	present_kind=kind if kind in ["oral","chest"] else "oral"
-	grip_pull=DEPTH_REST
-	present_anchor=anchor("oral")
-	if present_kind=="chest":present_anchor=(anchor("breast_l")+anchor("breast_r"))*.5
-	state=State.PRESENTED
-	if present_kind=="oral" and game!=null and not (game.positions!=null and game.positions.active()):
-		var eye_pos:Vector3=present_anchor+_bone_frame("head").basis.z.normalized()*.52*core.leg+Vector3.UP*.05*core.leg
-		var dir:Vector3=(present_anchor-eye_pos).normalized()
-		game.framing.eye=eye_pos
-		game.framing.yaw=rad_to_deg(atan2(-dir.x,-dir.z))
-		game.framing.pitch=clampf(-rad_to_deg(asin(clampf(dir.y,-1.,1.))),-65.,65.)
-		game.framing.target=eye_pos+dir*game.framing.distance
-		if game.player!=null:game.player.position=eye_pos
-		game.update_camera()
-	pivot.global_position=_present_point(present_kind)
-	var toward:Vector3=present_anchor-pivot.global_position
-	if toward.length_squared()>.0001:
-		if present_kind=="chest":
-			# A haste é quase vertical: o "up" do mundo é degenerado como
-			# hint (paralelo ao toward) — usar a frente do peito.
-			var fwd:Vector3=_bone_frame("chest").basis.z.normalized() if _is_buburosto() else -_bone_frame("chest").basis.z.normalized()
-			pivot.global_basis=Basis.looking_at(toward.normalized(),fwd).orthonormalized()
-		else:
-			pivot.global_basis=Basis.looking_at(toward.normalized(),Vector3.UP).orthonormalized()
-	contact=""
-	_resolve_reset()
-	_update_present_hud()
-
-func cycle_present()->void:
-	match present_kind:
-		"":present("oral")
-		"oral":present("chest")
-		_:present("oral")
-
-func leave_present()->void:
-	if state!=State.PRESENTED:return
-	present_kind=""
-	grip_active=false
-	grip_local=Vector3.ZERO
-	state=State.DETACHED
-	contact=""
-	_update_present_hud()
-
-func _update_present_hud()->void:
-	if detach_button!=null:detach_button.text="Voltar" if state!=State.ATTACHED else "Soltar"
-	if present_button!=null:present_button.text="Trocar" if state==State.PRESENTED else "Apresentar"
-	if depth_bar!=null:depth_bar.visible=state==State.PRESENTED
-	if caption!=null:caption.text="Satisfação · profundidade" if state!=State.ATTACHED else "Satisfação"
 
 func reattach()->void:
 	if state==State.ATTACHED:return
@@ -1218,27 +1143,6 @@ func _bone_frame(role:String)->Transform3D:
 	var phys_sk:Skeleton3D=_phys_sk()
 	if id<0 or phys_sk==null:return core.bodies[role].global_transform
 	return phys_sk.global_transform*phys_sk.get_bone_global_pose(id)
-
-func _present_point(kind:String)->Vector3:
-	if kind=="chest":
-		# S25 round 4: o ponto apresentado é o PIVÔ da peça encaixada —
-		# mesmo ajuste da estação (ver _place_attached): tip no decote
-		# acima do ponto médio dos seios, haste ao longo do "up" do
-		# peito. O ponto antigo (mundo UP + frente do peito) caía 0,209 m
-		# à frente do abdômen, fora dos seios, e falhava o teste de
-		# apresentação (lateral 0,122–0,209 m contra a barra 0,1125).
-		var mid:Vector3=(anchor("breast_l")+anchor("breast_r"))*.5
-		var up:Vector3=_bone_frame("chest").basis.y.normalized()
-		return mid+up*(CHEST_TIP_UP*core.leg-_tip_reach())
-	var mouth:=anchor("oral")
-	var face_fwd:Vector3=_bone_frame("head").basis.z.normalized()
-	var away:Vector3=face_fwd
-	if away.length_squared()<.0001 and camera!=null:away=(camera.global_position-mouth).normalized()
-	return mouth+away*.28*core.leg+Vector3.UP*.03*core.leg
-
-func _follow_present(dt:float)->void:
-	if present_kind=="":return
-	pivot.global_position=pivot.global_position.lerp(_present_point(present_kind),clampf(dt*PRESENT_EASE,0.,1.))
 
 func _bone_point(role:String,local:Vector3)->Vector3:
 	var id:int=int(core.ids.get(role,-1))
@@ -1663,11 +1567,10 @@ func _resolve_piece()->void:
 	# e nao pode atravessar o corpo. No peito (chest) nao ha cavidade — o
 	# contato com a superficie E o ponto da apresentacao (chest_close) —
 	# e bloquear ali empurrava a peca para longe da zona (vao 0,357).
-	# Solta/apresentada (DETACHED/PRESENTED) a peca e movida pelo
-	# usuario/apresentacao em direcao ao corpo e PRECISA atravessar o
-	# envelope para chegar ao portal (a entrada manual) — bloquear ali
-	# quebra a entrada e a apresentacao (regressao medida: entry 0->3,
-	# present 1->5). Solta e no peito so vale o clamp do passo (o
+	# Solta (DETACHED) a peca e movida pelo usuario em direcao ao corpo
+	# e PRECISA atravessar o envelope para chegar ao portal (a entrada
+	# manual) — bloquear ali quebra a entrada (regressao medida:
+	# entry 0->3). Solta e no peito so vale o clamp do passo (o
 	# orcamento de velocidade do arraste).
 	var zone_target:=String(shapes.get("target",""))
 	var cavity_target:bool=zone_target in ["oral","vaginal"]
@@ -1825,11 +1728,8 @@ func step(dt:float)->void:
 		aim=aim.lerp(aim_target,clampf(dt*AIM_EASE,0.,1.))
 		manual_insert=lerpf(manual_insert,manual_insert_target,clampf(dt*GRAB_EASE,0.,1.))
 		_place_attached()
-	elif state==State.PRESENTED or grip_active:
-		if state==State.PRESENTED and not grip_active and pivot.global_position.distance_to(_present_point(present_kind))>.25:
-			_follow_present(dt)
-		else:
-			_grip_goal(dt)
+	elif grip_active:
+		_grip_goal(dt)
 	_resolve_piece()
 	depth=0.
 	var found:=""
@@ -1842,12 +1742,11 @@ func step(dt:float)->void:
 	var settling:bool=_station() and game!=null and game.get("transition_from")!=null and not game.transition_from.is_empty() and touch_id==-99 and not grip_active and manual_insert<=.005
 	if contact!="" and not settling:
 		# Só rende depois que a peça está efetivamente dentro do volume alvo.
-		# Na apresentação a peça alinhada não conta parada: só quando há movimento.
 		# Em posição com `pose` o estímulo ocioso também não conta (hotfix
 		# 1.4.9.2): sem ele a satisfação subia sozinha no peito e as reações
 		# arrastavam a pelve atrás do jogador. Agir (`acting`/vaivém) libera.
 		var stroking:=speed>.02 or touch_id!=-99 or grip_active
-		if _real_contact(contact) and ((not _presenting() and not _pose_active()) or stroking):stimulate(contact,depth,dt)
+		if _real_contact(contact) and ((not _pose_active()) or stroking):stimulate(contact,depth,dt)
 		elif ejaculation<=0.:satisfaction=maxf(0.,satisfaction-DECAY*dt*.5)
 	elif ejaculation<=0.:satisfaction=maxf(0.,satisfaction-DECAY*dt)
 	if touch_id!=-99 and touch_part!="":_drag_part(dt)
@@ -1858,7 +1757,7 @@ func step(dt:float)->void:
 	if contact=="" and not grip_active:lean=move_toward(lean,0.,dt)
 	if bar!=null:bar.value=satisfaction
 	if depth_bar!=null:
-		depth_bar.visible=state==State.PRESENTED or grip_active
+		depth_bar.visible=grip_active
 		depth_bar.value=clampf(depth/ZONE_DEPTH,0.,1.)*100.
 	if flash>0.:
 		flash=maxf(0.,flash-dt*2.)
@@ -1892,10 +1791,6 @@ func _zone_ok(kind:String,zone:Dictionary)->bool:
 ## Introdução: a peça nasce fora dos lábios e só desliza para dentro quando
 ## a personagem inicia a ação (autonomia ou movimento) ou o jogador arrasta.
 func _oral_feeding(dt:float)->void:
-	if _presenting():
-		oral_feed=move_toward(oral_feed,0.,dt*ORAL_FEED_BACK)
-		oral_stroke=move_toward(oral_stroke,0.,dt*ORAL_FEED_BACK)
-		return
 	# O passeio não acumula vaivém. O avanço fica onde o quadro foi solto.
 	# Na estacao o olho livre nao zera a alimentacao (R3): a peca fica.
 	if _viewing_free() and not _station():return
@@ -2017,9 +1912,6 @@ func _held_contact(dt:float)->String:
 	return best
 
 func _contact_kinds()->Array:
-	match present_kind:
-		"oral":return ["oral"]
-		"chest":return ["breast_l","breast_r"]
 	var kinds:=["oral","vaginal","breast_l","breast_r"]
 	if zone_mode=="chest":return ["breast","breast_l","breast_r","oral","vaginal"]
 	# A zona da posição vai primeiro: em caso de empate, ela vence.
@@ -2113,7 +2005,6 @@ func _grip_goal(dt:float)->void:
 	pivot.global_position=pivot.global_position.lerp(wanted,clampf(dt*GRAB_EASE,0.,1.))
 
 func _grip_kind()->String:
-	if present_kind!="":return present_kind
 	var best:=""
 	var best_distance:=INF
 	for kind in ["oral","vaginal","breast_l","breast_r"]:
@@ -2175,10 +2066,9 @@ func _autonomy(dt:float)->void:
 	else:
 		auto_idle=maxf(0.,auto_idle-dt*2.4)
 		auto_lick_clock=0.
-	if zone_mode!="oral" or (_presenting() and not _pose_engaged()):
+	if zone_mode!="oral":
 		auto_nudge=move_toward(auto_nudge,0.,dt*AUTO_CUT_EASE)
 		auto_lick=maxf(0.,auto_lick-dt/maxf(AUTO_LICK_TIME,.001))
-		if _presenting():auto_hold=move_toward(auto_hold,0.,dt*AUTO_HOLD_CUT)
 		return
 	auto_phase+=dt*(1.4+auto_idle*.8)
 	# Pequenos avanços de cabeça em direção ao tip, em onda curta.
@@ -2265,7 +2155,7 @@ func _reactions(dt:float)->void:
 	# inserção) não é engajamento — sem isso a boca abria sozinha
 	# (0,23–0,46) nas poses orais (hotfix 1.4.9.2). O arraste manual
 	# engaja (`manual_insert`/`_real_contact`) e a boca reage a ele.
-	var shown:=contact if ((not _presenting() and not _pose_active()) or _pose_engaged()) else ""
+	var shown:=contact if ((not _pose_active()) or _pose_engaged()) else ""
 	if shown=="oral":
 		suck_phase+=dt*(SUCK_BASE+clampf(speed,0.,1.6)*SUCK_SPEED)
 		var suck:=1.+.14*sin(suck_phase)+.05*sin(suck_phase*2.3+.7)
@@ -2306,8 +2196,8 @@ func _reactions(dt:float)->void:
 			eye_up=.20+.30*t
 			brow=.18*t
 			blush=.30+.25*t
-		# Sem contato a respiração alta ainda entreabre a boca. Na apresentação, não.
-		if not _presenting():mouth=maxf(mouth,breath_value*.12)
+		# Sem contato a respiração alta ainda entreabre a boca.
+		mouth=maxf(mouth,breath_value*.12)
 	if grip_active or touch_part!="":blush=maxf(blush,.32)
 	if satisfaction>60.:blush=maxf(blush,.30+(satisfaction-60.)/40.*.45)
 	if breath_value>.55 and satisfaction>70.:

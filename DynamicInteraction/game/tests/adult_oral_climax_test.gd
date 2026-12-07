@@ -35,8 +35,6 @@ func run()->void:
 	# invariante que _oral_feeding mantém). A asserção não muda.
 	g.select_position("oral")
 	await occupy(300)
-	adult.present("oral")
-	await occupy(50)
 	check(adult.contact=="oral","o encaixe oral acontece")
 	check(adult.oral_follow>0.,"a cabeça acompanha o eixo no oral")
 	adult.manual_insert=.05

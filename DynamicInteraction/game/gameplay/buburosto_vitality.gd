@@ -1,5 +1,5 @@
 extends RefCounted
-## Repouso da BUBUROSTO. Some em posição, contato, agarre, clímax e peça apresentada.
+## Repouso da BUBUROSTO. Some em posição, contato, agarre e clímax.
 ## O sorriso e a sobrancelha entram depois do humor adulto, nos canais que ele já zera.
 ## O corpo só pede apply_grip. O olhar compõe o osso facial sobre o repouso importado.
 
@@ -17,7 +17,6 @@ func resting(game) -> bool:
 	if adult == null: return true
 	if str(adult.contact) != "": return false
 	if bool(adult.grip_active): return false
-	if str(adult.present_kind) != "": return false
 	if float(adult.ejaculation) > 0.: return false
 	if float(adult.climax) > 0.: return false
 	if str(adult.zone_mode) != "": return false
