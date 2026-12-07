@@ -14,7 +14,6 @@ var joints:Dictionary={}
 var gain:Dictionary={}
 var support_response:=preload("res://rig/active/support_response.gd").new()
 var postural_hold:=preload("res://rig/active/postural_hold.gd").new()
-var foot_lock:=preload("res://rig/active/foot_lock.gd").new()
 var adaptive_stance:=false
 var floor_pose:=false
 var held_roles:Dictionary={}
@@ -81,26 +80,10 @@ var _balance_foot_tau:Dictionary={"l":Vector3.ZERO,"r":Vector3.ZERO}
 var support_scale:=1.
 ## Estação em pé ou sentada que precisa da mola mesmo se um pé soltar.
 var hold_stance:=false
-## Escopo da trava de plantio (R6P3-3): as poses de pé, SEM a cadeira.
-## Na cadeira os pés penduram (N assentado ~0,001x) e a única carga é o
-## transiente do sentar: o pé planta no chão enquanto o corpo ainda
-## assenta, a trava engata nele e o corpo o arrasta para a frente — o
-## pé L escorrega com J a 15,95x o cap e termina ~160 mm à frente da
-## âncora, e na transição seguinte ele fica plantado e empoleira o
-## prone (pelve 0,511 m, joelho L -3°). Medido em r6p3-3-s5 (on2):
-## sem o engate na cadeira o prone depois de chair volta a 0,438 m.
-var foot_lock_stance:=false
-## Rota da trava de plantio (porte S2d): subir ajoelhado->em pé entrou
-## numa pose de pé vindo de uma base de piso. Marcada em
-## `gameplay.select_position`; a trava vale com `hold_stance` ou rota.
-var foot_lock_route:=false
 ## Transição de pose em andamento (blend de `lab.transition_from`).
-## Mantida por `lab.tick_reference`; a trava de plantio solta durante
-## a transição para os pés viajarem com a pelve. (R6P3-3: soltar na
-## transição NÃO basta — o prone depois de chair continuava a 0,508 m
-## porque o pé L já saía da cadeira ~160 mm à frente, plantado pelo
-## engate da trava no transiente do sentar; o fix é o escopo
-## `foot_lock_stance`, sem a cadeira.)
+## Mantida por `lab.tick_reference`. (R6P3-3: o prone depois de chair
+## continuava a 0,508 m porque o pé L já saía da cadeira ~160 mm à
+## frente, plantado no transiente do sentar.)
 var in_pose_transition:=false
 ## Cadeira e frontal baixa pedem flexão de joelho no eixo da dobradiça.
 ## O reforço genérico de 0,16 não dobra esse eixo; um ganho alto fora dele estica o joelho.
@@ -111,11 +94,6 @@ func build(output:Skeleton3D,reference_:Skeleton3D,character:Resource,muscles:Mu
  reference=reference_
  profile=character
  settings=muscles
- # Interruptor de teste da trava de plantio (R6P2 item 4):
- # ROSE_FOOT_LOCK=1 liga a trava nas suítes existentes sem tocar
- # nelas. Default desligado até a re-medição passar; o jogo nunca
- # define esta variável.
- foot_lock.enabled=OS.get_environment("ROSE_FOOT_LOCK")=="1"
  ids=profile.resolve(skin)
  leg=length_
  gravity=ProjectSettings.get_setting("physics/3d/default_gravity")
@@ -463,12 +441,6 @@ func drive(dt:float,stance:Dictionary,support_fraction:float=1.,reference_streng
  # a postural nas medicoes com o ramo ereto ligado (port-33), nao
  # o mecanismo em si. Ver PORT_IMPLEMENTATION.md.
  _gravity_compensation()
- # R6P2 item 4 (porte S2d): trava de plantio do pé, 1x por `drive()`,
- # depois da compensação de gravidade. Só corretivo horizontal capado
- # por N + hold de orientação; nunca empurra para cima e nunca escreve
- # em `targets[]`. O freeze da referência vive em
- # `lab.adjust_reference`.
- foot_lock.update(self,dt)
  rms=sqrt(error_sq/bodies.size())
 
 ## P1 — feedforward de carga por perna (porte S2, `mannequin.gd:1021-1101`).

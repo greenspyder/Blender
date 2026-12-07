@@ -246,7 +246,6 @@ func select_position(next:String)->void:
     _fade_switched=false
 
 func _apply_position(next:String)->void:
-    var prev_base:=composer.base
     cancel_gestures()
     observation.bind(self)
     if adult!=null and adult.state!=adult.State.ATTACHED:adult.reattach()
@@ -276,15 +275,6 @@ func _apply_position(next:String)->void:
         place_pose_support(next)
         update_camera()
     if adult!=null:adult.clear_pose_residual()
-    # R6P2 item 4 (porte S2d): rota da trava de plantio. Entrar numa
-    # pose de pé vindo de uma base de piso (ajoelhado/de bruços/deitada)
-    # marca a subida; ir para o piso ou para livre desmarca. Entre
-    # poses de pé a rota persiste como estava.
-    var route_base:=int(positions.POSITIONS.get(next,{}).get("base",-1))
-    if next=="free" or route_base>=6:
-        core.foot_lock_route=false
-    elif prev_base>=6:
-        core.foot_lock_route=true
     save_preferences()
     interface.refresh_actions()
 
@@ -1099,7 +1089,6 @@ func tick_reference(dt:float)->void:
     # prone->stand_lean fica em pelve_up 0,987, melhor que com a quebra.
     core.floor_pose=(recovering and (core.bodies.chest.global_position-core.bodies.pelvis.global_position).normalized().y<.78) or low_custom or (mode==ReferenceMode.AUTOMATIC and composer.base>=6) or (core.floor_pose and not transition_from.is_empty())
     core.hold_stance=positions.active() and positions.id in ["rear","stand_lean","chest_close","low_front","chair"]
-    core.foot_lock_stance=positions.active() and positions.id in ["rear","stand_lean","chest_close","low_front"]
     core.fold_knees=positions.active() and positions.id in ["chair","low_front"] and composer.base in [1,2]
     core.adaptive_stance=not recovering and mode==ReferenceMode.AUTOMATIC and composer.base in [0,2,3] and movement==0
     observation_time-=dt
