@@ -53,6 +53,10 @@ const TRACK:=7.
 # entre 9 s e 13 s de cada ciclo — o primeiro corte cai nos 9,2 s da V1.
 # O corte e so camera: `cut_active` no overlay, sem `view_free`, entao
 # `_lean`, `_position_look` e a lente da peca continuam iguais.
+# S25 round 4 (decisão do dono): o corte AUTOMÁTICO está DESLIGADO — a
+# câmera ia para a frente dela sozinha, sem controle do usuário. O
+# mecanismo (constantes + ramo do overlay) fica dormente para um gatilho
+# explícito futuro; nada mais liga `cut_active`.
 const CUT_PERIOD:=20.
 const CUT_START:=9.
 const CUT_LENGTH:=4.
@@ -205,33 +209,14 @@ func step(dt:float)->void:
 		if blend<=0.:return
 	else:blend=move_toward(blend,1.,dt*BLEND)
 	want()
-	# Corte para close frontal em rear (N2): o relogio so anda em rear e
-	# zera ao sair; o quadro do corte segue o rosto vivo para ele ficar
-	# centrado apesar da oscilacao. Fora de rear o corte desliga.
-	if id=="rear":
-		cut_time+=dt
-		var phase:=fmod(cut_time,CUT_PERIOD)
-		if phase>=CUT_START and phase<CUT_START+CUT_LENGTH:
-			# Mira no centro do rosto (meio da boca e da cabeca), nao na
-			# boca: a 0,45 m com o fov da estacao (33°) a cabeca ficava fora
-			# do quadro (sonda R6-5c: cabeca_px y~-220). O fov do corte e
-			# mais aberto (55°) e a mira no centro poe boca e cabeca a ~18°
-			# do eixo, dentro do quadro.
-			var mouth:Vector3=adult.anchor("mouth")
-			var head:Vector3=adult._bone_frame("head").origin
-			var face:Vector3=(mouth+head)*.5
-			var facing:Vector3=adult._bone_frame("head").basis*Vector3(0.,0.,1.)
-			facing.y=0.
-			if facing.length_squared()<.0001:facing=Vector3.FORWARD
-			facing=facing.normalized()
-			game.framing.cut_eye=face+facing*CUT_DISTANCE+Vector3.UP*.02
-			game.framing.cut_look=face
-			game.framing.cut_active=true
-		else:
-			game.framing.cut_active=false
-	else:
-		cut_time=0.
-		game.framing.cut_active=false
+	# S25 round 4 (decisão do dono): o corte automático para close frontal
+	# em rear (N2) está DESLIGADO — a câmera saltava para a frente dela
+	# sozinha, 4 s a cada 20 s, sem entrada do usuário. O `cut_active`
+	# fica sempre falso; o mecanismo (constantes + ramo do overlay) fica
+	# dormente para um gatilho explícito futuro. A variante do olhar para
+	# trás continua sendo a do V15 (~135°, cabeça + tronco), não o corte.
+	cut_time=0.
+	game.framing.cut_active=false
 	# Soltar o olhar congela o quadro. A estação não persegue o corpo nem o passeio.
 	if parked:
 		eye=held_eye
