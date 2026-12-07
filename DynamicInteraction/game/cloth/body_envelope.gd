@@ -8,11 +8,13 @@ var surfaces:Array=[]
 var picker
 var rig
 var adult
+var game
 var clock:=0.
 var initialized:=false
 var fit_loose_support := false
 
 func build(game,source_picker)->void:
+    self.game=game
     picker=source_picker
     rig=game.core
     adult=game.get("adult")
@@ -105,17 +107,26 @@ func update(dt:float)->void:
     # sao por superficie (o indice do morph muda por malha) e vem dos
     # pesos de pose que o adulto publica em _dent_write; sem eles, o
     # comportamento e o de antes.
+    # O build corre antes de o adulto existir (cloth.configure antes de
+    # Adult.new() em gameplay._ready), por isso `adult` ficava nulo; e a
+    # leitura original usava `get` com 2 argumentos (Object.get so aceita
+    # 1), o que errava a cada refit. Sem as duas correcoes os overrides
+    # nunca eram construidos e o dent alimentava o refit.
+    # Resolver com preguica aqui; vale tambem se o adulto for recriado.
+    if (adult==null or not is_instance_valid(adult)) and game!=null:
+        adult=game.get("adult")
     var overrides_by_node:Dictionary={}
-    if refit and adult!=null and not Dictionary(adult.get("pose_morph_weights",{})).is_empty():
-        var pose_weights:Dictionary=adult.pose_morph_weights
-        for s in surfaces:
-            var node=s.node
-            if node==null:continue
-            var overrides:Dictionary={}
-            for morph_name in pose_weights:
-                var idx:int=node.find_blend_shape_by_name(String(morph_name))
-                if idx>=0:overrides[idx]=float(pose_weights[morph_name])
-            if not overrides.is_empty():overrides_by_node[node.get_instance_id()]=overrides
+    if refit and adult!=null:
+        var pose_weights:Dictionary=adult.get("pose_morph_weights")
+        if not pose_weights.is_empty():
+            for s in surfaces:
+                var node=s.node
+                if node==null:continue
+                var overrides:Dictionary={}
+                for morph_name in pose_weights:
+                    var idx:int=node.find_blend_shape_by_name(String(morph_name))
+                    if idx>=0:overrides[idx]=float(pose_weights[morph_name])
+                if not overrides.is_empty():overrides_by_node[node.get_instance_id()]=overrides
     for c in volumes:
         var current:=frame(c.bone)
         var inv:=current.affine_inverse()
