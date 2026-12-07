@@ -4,6 +4,10 @@ var held:Dictionary={}
 var weight:=[0.,0.]
 var velocity:=[0.,0.]
 var meshes:Array[MeshInstance3D]=[]
+## Pressao por lado vinda do driver da mao (adult_interaction._hand_dent):
+## a saida e max(peso da mola do jogador, driver) — com o driver ocioso
+## (0,0) o comportamento e byte-identico ao anterior.
+var driver_press:=[0.,0.]
 
 func configure(model:Node)->void:
     for node:MeshInstance3D in model.find_children("*","MeshInstance3D",true,false):
@@ -45,7 +49,8 @@ func step(dt:float)->void:
     for side in 2:
         velocity[side]+=(230.*(targets[side]-weight[side])-18.*velocity[side])*dt
         weight[side]=clampf(weight[side]+velocity[side]*dt,-.12,1.)
+        var out:=maxf(weight[side],clampf(float(driver_press[side]),0.,1.))
         var channel:="contact_left" if side==0 else "contact_right"
         for node in meshes:
             var index:=node.find_blend_shape_by_name(channel)
-            if index>=0:node.set_blend_shape_value(index,weight[side])
+            if index>=0:node.set_blend_shape_value(index,out)

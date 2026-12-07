@@ -151,6 +151,29 @@ const HIP_MORPHS:=["hip_press","Butt fix","GlutesSize"]
 const DENT_CAP:=0.021
 const DENT_IN_RATE:=0.025
 const DENT_OUT_RATE:=0.007
+## Dent por lado dirigido pelas maos visuais (N5, PSD1).
+## Entradas: game.hand_contacts() (arraste + second_grip + hip_contact +
+## hand_points) e o arraste do jogador (touch_part/touch_pull).
+## Ponto de consulta: o centro da palma renderizada (point + normal *
+## (.02 + .018 * (1 - curl)), a mesma formula de procedural_hands.sync).
+## Pressao: banda em |u| da palma ao elipsoide da regiao mais proxima
+## (PSD1-P1.4b: prone |u| 0.50-0.97, chest re-mirado ~1.0, rear/oral >4).
+## Shear (abrir): deslocamento lateral da palma em relacao ao centro da
+## regiao, para fora da linha media; o arraste contribui com `opens`
+## (touch_pull), que e o comando dinamico de abrir/fechar — a mao do
+## arraste move-se com o osso, por isso a proximidade sozinha nao ve o
+## arraste crescer.
+const HAND_DENT_PRESS_LO:=0.90
+const HAND_DENT_PRESS_HI:=1.40
+const HAND_DENT_SHEAR_REF:=0.050
+const HAND_DENT_BREAST_CAP:=0.015
+const HAND_DENT_GLUTE_CAP:=0.030
+const HAND_DENT_SHEAR_IN:=1.7
+const HAND_DENT_SHEAR_OUT:=0.5
+const HAND_DENT_REGIONS:=["breast_l","breast_r","glute_l","glute_r"]
+const HAND_DENT_PRESS_MORPH:={"breast_l":"breast_press_l","breast_r":"breast_press_r","glute_l":"contact_left","glute_r":"contact_right"}
+const HAND_DENT_SHEAR_MORPH:={"breast_l":"breast_shear_l","breast_r":"breast_shear_r","glute_l":"glute_shear_l","glute_r":"glute_shear_r"}
+const HAND_DENT_ALL_MORPHS:=["contact_left","contact_right","breast_press_l","breast_press_r","breast_shear_l","breast_shear_r","glute_shear_l","glute_shear_r"]
 # Primeiro apelido existente na malha vence. Cada personagem tem seu conjunto.
 const FACE_GROUPS:={
 	"mouth":["mouth_open","Mouth_Open01"],
@@ -217,6 +240,12 @@ var contact_resolve_clamped:=0
 var dent_enabled:=true
 var dent_targets:Dictionary={}
 var dent_values:Dictionary={}
+## Dent por lado dirigido pelas maos (N5): alvos/valores por regiao.
+## Pressao em mm (cap por regiao em HAND_DENT_*_CAP); shear em 0..1.
+var hand_press_targets:Dictionary={}
+var hand_press_values:Dictionary={}
+var hand_shear_targets:Dictionary={}
+var hand_shear_values:Dictionary={}
 ## R6 G7 (b): peso so da pose por morph do dent (nome -> 0..1), publicado
 ## para o refit do envelope. O dent escreve os mesmos morphs que a pose
 ## (Breast/Butt fix, boca); o envelope usa estes pesos no lugar dos
@@ -2279,6 +2308,88 @@ func _dent(dt:float)->void:
 	if face.has("mouth"):_dent_write("oral",String(face["mouth"]))
 	_dent_write("breast","Breast fix")
 	_dent_write("glute","Butt fix")
+	# R6 G7: os morphs por lado nao alimentam o refit do envelope — peso
+	# so da pose 0, como VaginaOpen. Inclui contact_left/right, o que fecha
+	# o gap pre-existente do hip_contact (que escrevia direto, sem registro).
+	for morph in HAND_DENT_ALL_MORPHS:
+		if morph_cache.has(morph):
+			pose_morph_weights[morph]=0.
+	_hand_dent(dt)
+
+func _hand_dent(dt:float)->void:
+	for region in HAND_DENT_REGIONS:
+		hand_press_targets[region]=0.
+		hand_shear_targets[region]=0.
+	# Maos visuais (apresentacao + arraste + hip): proximidade da palma.
+	if game!=null and camera!=null and game.has_method("hand_contacts"):
+		var shapes:Dictionary=ContactQuery.build(self)
+		var ellips:Array=[]
+		for sh in shapes.get("blocking",[]):
+			if String(sh.get("kind",""))=="ellipsoid":
+				ellips.append(sh)
+		for h in game.hand_contacts():
+			var hp:Vector3=h["point"]
+			var normal:Vector3=h.get("normal",Vector3.UP)
+			if normal.length_squared()<0.0001:
+				normal=Vector3.UP
+			var curl:float=clampf(float(h.get("curl",0.)),0.,1.)
+			var palm:Vector3=hp+normal.normalized()*(0.02+0.018*(1.-curl))
+			var best:Dictionary={}
+			var best_u:=1e9
+			for e in ellips:
+				var basis:Basis=e["basis"]
+				var u:Vector3=(basis.transposed()*(palm-Vector3(e["center"])))/Vector3(e["radii"])
+				if u.length()<best_u:
+					best_u=u.length()
+					best=e
+			if best.is_empty() or best_u>=HAND_DENT_PRESS_HI:
+				continue
+			var region:=String(best.get("name",""))
+			if region not in HAND_DENT_REGIONS:
+				continue
+			var prox:=1.-smoothstep(HAND_DENT_PRESS_LO,HAND_DENT_PRESS_HI,best_u)
+			var cap:float=HAND_DENT_BREAST_CAP if region.begins_with("breast") else HAND_DENT_GLUTE_CAP
+			var press:float=prox*(0.5+0.5*curl)*cap
+			hand_press_targets[region]=maxf(float(hand_press_targets.get(region,0.)),press)
+			var rbasis:Basis=best["basis"]
+			var side_sign:=-1. if region.ends_with("_l") else 1.
+			var sx_out:float=(palm-Vector3(best["center"])).dot(rbasis.x)*side_sign
+			var shear:float=prox*clampf(sx_out/HAND_DENT_SHEAR_REF,0.,1.)
+			hand_shear_targets[region]=maxf(float(hand_shear_targets.get(region,0.)),shear)
+	# Arraste do jogador: o comando dinamico de abrir/fechar.
+	if touch_part in HAND_DENT_REGIONS:
+		var opens:=clampf(pow(maxf(touch_pull,.001),.85),0.,1.)
+		var cap2:float=HAND_DENT_BREAST_CAP if touch_part.begins_with("breast") else HAND_DENT_GLUTE_CAP
+		hand_press_targets[touch_part]=maxf(float(hand_press_targets.get(touch_part,0.)),opens*cap2)
+		hand_shear_targets[touch_part]=maxf(float(hand_shear_targets.get(touch_part,0.)),opens)
+	# Dinamica: mesma forma do dent da peca (entrada rapida, saida lenta),
+	# valores frescos a cada tick (sem catraca, como _dent_write).
+	for region in HAND_DENT_REGIONS:
+		var t_press:float=float(hand_press_targets.get(region,0.))
+		var v_press:float=float(hand_press_values.get(region,0.))
+		var r_press:float=DENT_IN_RATE if t_press>v_press else DENT_OUT_RATE
+		hand_press_values[region]=move_toward(v_press,t_press,dt*r_press)
+		var t_shear:float=float(hand_shear_targets.get(region,0.))
+		var v_shear:float=float(hand_shear_values.get(region,0.))
+		var r_shear:float=HAND_DENT_SHEAR_IN if t_shear>v_shear else HAND_DENT_SHEAR_OUT
+		hand_shear_values[region]=move_toward(v_shear,t_shear,dt*r_shear)
+	# Escrita: morphs novos via ease_morphs (dono unico, o driver); o
+	# contato da ndega vai pelo hip_contact (max com o toque do jogador),
+	# que e o unico escritor direto de contact_left/right.
+	var driver_press:=[0.,0.]
+	for region in HAND_DENT_REGIONS:
+		var cap3:float=HAND_DENT_BREAST_CAP if region.begins_with("breast") else HAND_DENT_GLUTE_CAP
+		var w:float=clampf(float(hand_press_values.get(region,0.))/cap3,0.,1.)
+		var morph:String=String(HAND_DENT_PRESS_MORPH[region])
+		if morph.begins_with("contact"):
+			driver_press[0 if region.ends_with("_l") else 1]=w
+		elif morph_cache.has(morph):
+			ease_morphs[morph]=w
+		var smorph:String=String(HAND_DENT_SHEAR_MORPH[region])
+		if morph_cache.has(smorph):
+			ease_morphs[smorph]=clampf(float(hand_shear_values.get(region,0.)),0.,1.)
+	if game!=null and game.get("hip_contact")!=null:
+		game.hip_contact.driver_press=driver_press
 
 func _dent_write(region:String,morph:String)->void:
 	if not morph_cache.has(morph):return
