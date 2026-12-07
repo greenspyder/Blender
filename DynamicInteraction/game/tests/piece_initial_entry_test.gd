@@ -130,7 +130,6 @@ func run()->void:
 	await wait_pose(g,"chair")
 	await occupy(100)
 	check(not adult._real_contact("vaginal"),"cadeira após transição ainda espera fora antes da ação")
-	check(not adult._real_contact("vaginal"),"cadeira após transição ainda espera fora antes da ação")
 	check(adult.satisfaction==0.,"satisfação segue zero antes da ação da personagem")
 	var act:Dictionary=g.request_action("flex",true)
 	check(bool(act.get("accepted",false)),"ação cíclica aceita na cadeira")

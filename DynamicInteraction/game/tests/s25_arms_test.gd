@@ -4,8 +4,12 @@ extends SceneTree
 ## partir de "free", com espera de calma, e a medida da palma no
 ## referencial do peito (lat/cima/frente) + a distancia ao alvo do video.
 ## rear (V5): bracos dobrados a frente, sem apoio de peso — maos a frente
-## do peito (>150 mm), acima da altura do joelho (cima > -250 mm) e no ar
-## (y > 0,25 m). A barra de cima foi calibrada pela variancia medida da
+## do peito (>150 mm), levantadas (cima > -250 mm) e no ar (y > 0,25 m).
+## O rotulo antigo ("acima da altura do joelho") estava errado: o joelho
+## mede -640/-695 mm abaixo do peito no mesmo referencial, muito abaixo
+## de -250 mm. A barra -250 mm nao mudou — ela separa as maos levantadas
+## das penduradas (~-380 mm), nao mede altura do joelho.
+## A barra de cima foi calibrada pela variancia medida da
 ## oscilacao lenta do rear: as maos levantadas medem -174/-179 mm (varredura
 ## S1), -200/-210 mm (com o compensador de piso) e -202/-209 mm (regressao
 ## S25); as penduradas ao lado medem ~-380 mm. A barra -250 mm separa as
@@ -69,7 +73,7 @@ func run()->void:
 		if pos=="rear":
 			print("rear L frente ",snapped(ol.z*1000.0,1.0)," cima ",snapped(ol.y*1000.0,1.0)," y ",snapped(hl.y,0.01)," | R frente ",snapped(orr.z*1000.0,1.0)," cima ",snapped(orr.y*1000.0,1.0)," y ",snapped(hr.y,0.01))
 			check(ol.z>0.15 and orr.z>0.15,"rear maos a frente do peito (>150 mm)")
-			check(ol.y>-0.25 and orr.y>-0.25,"rear maos acima da altura do joelho (cima > -250 mm)")
+			check(ol.y>-0.25 and orr.y>-0.25,"rear maos levantadas, nao penduradas (cima > -250 mm)")
 			check(hl.y>0.25 and hr.y>0.25,"rear maos no ar, sem apoio de peso (y > 0,25 m)")
 		elif pos=="oral":
 			var d:=hl.distance_to(g.adult.anchor("oral"))

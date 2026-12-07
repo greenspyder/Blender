@@ -97,9 +97,14 @@ func run()->void:
 		if axis.length_squared()<0.0001:axis=Vector2(0.,-1.)
 		var perp:=Vector2(-axis.y,axis.x)
 		# Arraste lateral puro: 200 px perpendiculares ao eixo, em passos.
+		# O lateral de repouso e a referencia: a barra vale para o
+		# DESLOCAMENTO durante o arraste, nao para o lateral absoluto.
+		var zone_rest:Dictionary=adult._zone(kind)
+		var lat_rest:=absf(float(zone_rest.get("lateral",0.)))*1000.0
 		var max_aim:=0.0
 		var max_shaft:=0.0
 		var max_lat:=0.0
+		var max_lat_delta:=0.0
 		if not adult.begin_penis_touch(91,start):
 			print("lateral ",pos," nao agarrou a haste; pulando")
 			g.queue_free()
@@ -116,13 +121,26 @@ func run()->void:
 			max_aim=maxf(max_aim,adult.aim_target.length())
 			max_shaft=maxf(max_shaft,shaft_angle_deg(adult,kind))
 			var zone:Dictionary=adult._zone(kind)
-			if not zone.is_empty():max_lat=maxf(max_lat,absf(float(zone.get("lateral",0.)))*1000.0)
+			if not zone.is_empty():
+				max_lat=maxf(max_lat,absf(float(zone.get("lateral",0.)))*1000.0)
+				max_lat_delta=maxf(max_lat_delta,absf(absf(float(zone.get("lateral",0.)))*1000.0-lat_rest))
 		adult.end_touch(91,true)
 		await occupy(60)
 		max_shaft=maxf(max_shaft,shaft_angle_deg(adult,kind))
-		print("lateral ",pos," zona ",kind," aim_max ",snapped(max_aim,0.01)," deg haste_max ",snapped(max_shaft,0.1)," deg lat_max ",snapped(max_lat,0.1)," mm")
+		print("lateral ",pos," zona ",kind," aim_max ",snapped(max_aim,0.01)," deg haste_max ",snapped(max_shaft,0.1)," deg lat_max ",snapped(max_lat,0.1)," mm lat_repouso ",snapped(lat_rest,0.1)," mm lat_delta_max ",snapped(max_lat_delta,0.1)," mm")
 		check(max_aim<=0.5,pos+" arraste lateral nao mira a peca (aim %.2f deg)"%max_aim)
 		check(max_shaft<=2.0,pos+" a haste fica no eixo do alvo (%.1f deg)"%max_shaft)
+		# Round 2: o deslocamento lateral do tip tambem tem barra — o
+		# "nunca para os lados" vale para a ponta, nao so para a mira e
+		# para a haste. A barra vale para o DESLOCAMENTO (delta do
+		# repouso): no chest_close o tip nasce a 95 mm do eixo da zona
+		# do peito — o alvo da estacao e o meio dos seios, ~95 mm acima
+		# do esterno no referencial do peito (side 2,5 mm: centrado) —
+		# e o arraste nao o move (delta ~0,2 mm medido). O lateral
+		# absoluto ali mede a geometria da estacao, nao o arraste.
+		# Teto absoluto medido nas demais poses: 5,3-25,8 mm; a barra
+		# e o teto + margem (40 mm), aplicada ao delta.
+		check(max_lat_delta<=40.0,pos+" o tip nao desloca para os lados (delta lat %.1f mm)"%max_lat_delta)
 		# Arraste axial puro: so profundidade. A lateral da zona aqui e
 		# contaminada pela oscilacao do corpo (item 2), entao o que se
 		# asserta e a mira e o eixo da haste, nao a lateral da zona.
