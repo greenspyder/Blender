@@ -42,8 +42,11 @@ func run()->void:
 	# engajada o dent oral prende o morph da boca em ~0,9 e mascara
 	# a variacao do humor. Limpar so o dent oral isola o canal
 	# medido, como o `_resolve_reset` faz na saida do oral; as barras
-	# (.12 / .02) nao mudam.
+	# (.12 / .02) nao mudam. O alvo tambem sai: sem ele o dent
+	# re-infla a partir do alvo parado (DENT_IN_RATE) durante as
+	# 80 chamadas encenadas — o `_resolve_piece` nao roda nelas.
 	adult.dent_values.erase("oral")
+	adult.dent_targets.erase("oral")
 	adult.manual_insert=.05
 	adult.manual_insert_target=.05
 	# A boca cresce com a profundidade real do contato.
