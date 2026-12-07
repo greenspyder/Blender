@@ -2723,35 +2723,6 @@ func _flat(v:Vector3)->Vector3:
 	if v.length_squared()<.0001:return Vector3.BACK
 	return v.normalized()
 
-func _lift_pelvis(dt:float,meters:float)->void:
-	var id:int=int(core.ids.get("pelvis",-1))
-	if id<0:return
-	var local:=Vector3(0.,.02,0.)*float(core.leg)
-	_nudge("pelvis",local,Vector3.UP*meters*float(core.leg),dt,.22)
-
-func _open_thighs(dt:float,amount:float)->void:
-	var right:=_model_basis().x.normalized()
-	for side in [-1.,1.]:
-		var role:="thigh_l" if side<0. else "thigh_r"
-		var id:int=int(core.ids.get(role,-1))
-		if id<0:continue
-		var local:=Vector3(0.,-.04,0.)*float(core.leg)
-		_nudge(role,local,right*side*amount*float(core.leg),dt,.16)
-
-func _lean_along(dt:float,dir:Vector3,meters:float)->void:
-	if dir.length_squared()<.0001:return
-	var local:=Vector3(0.,.08,0.)*float(core.leg)
-	_nudge("chest",local,dir.normalized()*meters*float(core.leg)+Vector3.DOWN*meters*.55*float(core.leg),dt,.24)
-
-func _lean_chest(dt:float,meters:float)->void:
-	if camera==null:return
-	var local:=Vector3(0.,.06,0.)*float(core.leg)
-	var point:Vector3=_bone_point("chest",local) if int(core.ids.get("chest",-1))>=0 else Vector3.ZERO
-	var toward:Vector3=_view_anchor()-point
-	toward.y=minf(toward.y,.02)
-	if toward.length_squared()<.0001:return
-	_nudge("chest",local,toward.normalized()*meters*float(core.leg),dt,.24)
-
 func _glance(dt:float,primary:Vector3,primary_m:float,secondary:Vector3,secondary_m:float)->void:
 	var id:int=int(core.ids.get("head",-1))
 	if id<0:return
