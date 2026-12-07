@@ -36,7 +36,10 @@ func run()->void:
     var other:=center+Vector2(60,40)
     touch(7,other,true)
     motion(7,center+(other-center)*1.6)
-    check(g.framing.zoom<old_zoom,"pinça aproxima")
+    # S25 round 3: o zoom do usuario foi removido — pinca e roda nao
+    # mudam mais o zoom (a distancia/FOV e fixa por pose). Ajuste a
+    # decisao do dono, nao afrouxamento.
+    check(g.framing.zoom==old_zoom,"pinça não muda mais o zoom")
     touch(6,center,false);touch(7,other,false)
     check(g.camera_gestures.is_empty(),"fim do multitouch")
     g.recenter()
@@ -45,7 +48,7 @@ func run()->void:
     mouse(center,MOUSE_BUTTON_RIGHT,false)
     old_zoom=g.framing.zoom
     mouse(empty,MOUSE_BUTTON_WHEEL_DOWN,true)
-    check(g.framing.zoom>old_zoom,"roda afasta")
+    check(g.framing.zoom==old_zoom,"roda não muda mais o zoom")
     g.interface.open_tab("Ações")
     for i in 4:await process_frame
     var panel:Vector2=g.interface.panel.get_global_rect().position+Vector2(10,10)

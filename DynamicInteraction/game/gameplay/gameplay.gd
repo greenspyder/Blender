@@ -1450,8 +1450,12 @@ func _unhandled_input(event:InputEvent)->void:
                 get_viewport().set_input_as_handled()
 
 func zoom_view(factor:float)->void:
-    framing.zoom=clampf(framing.zoom*factor,1.,5.)
-    update_camera()
+    # S25 round 3 (itens 2 e 3): o zoom do usuario foi removido — a
+    # distancia e o FOV de cada pose sao fixos na tabela de posicoes,
+    # e a camera solta tem FOV fixo no release(). A roda e a pinca nao
+    # mudam mais o zoom. A funcao fica como ponto unico (os gestos a
+    # chamam) para o fluxo de entrada nao quebrar.
+    return
 
 func start_gesture(id:int,pixel:Vector2,force_camera:=false)->void:
     if gesture_id!=-2 or camera_gestures.has(id) or (drag_id>=-1 and id==drag_id):return
