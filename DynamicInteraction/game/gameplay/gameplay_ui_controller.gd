@@ -42,7 +42,7 @@ func label(parent:Control,caption:String,points:=14)->Label:
 func button(parent:Control,caption:String,icon_key:String,action:Callable)->Button:
     var node:=Button.new()
     node.text=caption
-    node.custom_minimum_size.y=44
+    node.custom_minimum_size.y=48
     if icon_key!="":
         node.icon=Icons.get_icon(icon_key)
         node.add_theme_constant_override("icon_max_width",19)
@@ -59,7 +59,7 @@ func slider(parent:Control,title:String,lo:float,hi:float,step_:float,changed:Ca
     caption.size_flags_horizontal=Control.SIZE_EXPAND_FILL
     var value:=label(line,"",13)
     var range_:=HSlider.new()
-    range_.custom_minimum_size.y=44
+    range_.custom_minimum_size.y=48
     range_.min_value=lo
     range_.max_value=hi
     range_.step=step_
@@ -210,9 +210,9 @@ func layout()->void:
         tab.vertical_icon_alignment=VERTICAL_ALIGNMENT_TOP if compact else VERTICAL_ALIGNMENT_CENTER
         tab.alignment=HORIZONTAL_ALIGNMENT_CENTER if compact else HORIZONTAL_ALIGNMENT_LEFT
         tab.icon_alignment=HORIZONTAL_ALIGNMENT_CENTER if compact else HORIZONTAL_ALIGNMENT_LEFT
-        tab.add_theme_font_size_override("font_size",12 if compact else 14)
+        tab.add_theme_font_size_override("font_size",14)
     rail.reset_size()
-    rail.size=Vector2(minf(right-left,460.) if compact else 143.,rail.get_combined_minimum_size().y)
+    rail.size=Vector2(minf(right-left,640.) if compact else 143.,rail.get_combined_minimum_size().y)
     rail.position=Vector2((left+right-rail.size.x)*.5,bottom-rail.size.y) if compact else Vector2(left,top+57.)
     brand.position=Vector2(left,top)
     status.position=Vector2(left,top+30.)
@@ -225,7 +225,10 @@ func layout()->void:
     place_height(left,bottom,portrait)
     var bounds:=Rect2()
     if compact and portrait:
-        var h:=minf(area.size.y*.42,380.)
+        # No celular o painel era curto demais (42% / 380 px): o conteúdo
+        # das abas rolava muito e o menu parecia apertado. Sobe para 55% /
+        # 520 px para mostrar mais conteúdo sem rolar.
+        var h:=minf(area.size.y*.55,520.)
         bounds=Rect2(left,rail.position.y-6.-h,right-left,h)
     elif compact:
         var h:=rail.position.y-top-8.
