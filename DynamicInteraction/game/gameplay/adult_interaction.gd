@@ -2704,11 +2704,12 @@ func _presentation_hands()->Array:
 				var kind:="glute_l" if side<0. else "glute_r"
 				var point:Vector3=anchor(kind)+right*side*.03*float(core.leg)
 				result.append(_hand_actor(point,(_view_anchor()-point).normalized(),.55,side,partner_hands))
-		"low":
-			var mouth:Vector3=anchor("oral")
-			for side in [-1.,1.]:
-				var point:Vector3=mouth+right*side*.055*float(core.leg)+Vector3.DOWN*.015*float(core.leg)
-				result.append(_hand_side(point,(_view_anchor()-point).normalized(),.5,side))
+		# S25 feedback item 6: o ramo "low" FOI REMOVIDO — duas maos no
+		# anchor oral, uma de cada lado da peca, na low_front (Frontal
+		# baixa, contato oral). Nenhum video mostra duas maos na peca na
+		# oral (V7: uma mao, dela; V10: nenhuma). Sem o ramo, a low_front
+		# cai no ramo contato=="oral" de `hand_points()` — o grip de uma
+		# mao dela (L do jogo, curl ate 0,82 por `auto_hold`).
 		"chest","surface":
 			for side in [-1.,1.]:
 				var kind:="breast_l" if side<0. else "breast_r"
