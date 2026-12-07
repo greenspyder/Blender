@@ -879,8 +879,9 @@ func _place_attached()->void:
 		var direction:Vector3=-facing
 		var tip_at:Vector3=mouth+facing*game.framing.station_gap
 		var base:=Basis.looking_at(direction,Vector3.UP)
-		var steer:=Basis.from_euler(Vector3(deg_to_rad(aim.y*.25),deg_to_rad(aim.x),0.))
-		var basis:=base*steer
+		# S25 feedback item 1: sem `steer` de mira na estacao — a haste
+		# fica no eixo do alvo (ver drag_penis, ramo da estacao).
+		var basis:=base
 		pivot.global_transform=Transform3D(basis,tip_at-basis*Vector3(0.,0.,-reach))
 		return
 	# Nas demais posições de estação, a peça nasce fora do volume alvo, alinhada
@@ -964,8 +965,9 @@ func _place_attached()->void:
 			var advance:=_pose_advance()
 			var tip_at:=target-approach*(standoff-advance)
 			var align:=Basis.looking_at(approach,Vector3.UP)
-			var steer:=Basis.from_euler(Vector3(deg_to_rad(aim.y),deg_to_rad(aim.x),0.))
-			var basis:=align*steer
+			# S25 feedback item 1: sem `steer` de mira na estacao — a
+			# haste fica no eixo de entrada do alvo (ver drag_penis).
+			var basis:=align
 			var base_at:=tip_at-align*Vector3(0.,0.,-reach)
 			pivot.global_transform=Transform3D(basis,base_at)
 			return
@@ -1388,8 +1390,17 @@ func drag_penis(id:int,pixel:Vector2)->void:
 				manual_insert=manual_insert_target
 			manual_insert_target=clampf(manual_insert_target+forward_px*gain,0.,_max_insert())
 			manual_override=true
-			var side:=delta-depth_axis*forward_px
-			aim_target=Vector2(clampf(aim_target.x+side.x*AIM_GAIN,-AIM_LIMIT.x,AIM_LIMIT.x),clampf(aim_target.y+side.y*AIM_GAIN,-AIM_LIMIT.y,AIM_LIMIT.y))
+			# S25 feedback item 1: na estacao a peca so vai em reta ao
+			# alvo. O componente lateral do arraste NAO vira mira aqui:
+			# um arraste reto acumulava ±20-30 deg de aim (o eixo
+			# recomputado a cada passo realimentava o `steer`) e a haste
+			# saia do eixo do alvo (ate ~42 deg de aim, haste ate ~90
+			# deg fora da reta tip->alvo, medido no
+			# s25_piece_lateral_test). A mira livre continua existindo
+			# fora da estacao (ramo `else` abaixo, codificado no
+			# adult_present_test) — la nao ha alvo para desviar.
+			aim_target=Vector2.ZERO
+			aim=Vector2.ZERO
 		else:
 			aim_target=Vector2(clampf(aim_target.x+delta.x*AIM_GAIN,-AIM_LIMIT.x,AIM_LIMIT.x),clampf(aim_target.y+delta.y*AIM_GAIN,-AIM_LIMIT.y,AIM_LIMIT.y))
 		return
