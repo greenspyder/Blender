@@ -1715,8 +1715,14 @@ func hand_item(id:int,point:Vector3)->Dictionary:
     elif not second_grip.is_empty() and int(second_grip.get("id",-99))==id and core.bodies.has(second_grip.role):
         body=core.bodies[second_grip.role]
         point=second_grip.goal
-    if body!=null:normal=point-body.global_position
-    elif camera!=null:normal=camera.global_position-point
+    # S25 round 4: `normal` é a direção da PALMA — para DENTRO do corpo
+    # onde a mão agarra. O sentido antigo (do corpo para fora, em
+    # direção à câmera) virava a palma para a câmera (captura S25:
+    # mão no quadril com a palma para o espectador). A posição da mão
+    # não muda: `procedural_hands.sync` e `_hand_dent` usam o mesmo
+    # `normal` com o sinal do deslocamento invertido.
+    if body!=null:normal=body.global_position-point
+    elif camera!=null:normal=point-camera.global_position
     if normal.length_squared()<0.0001:normal=Vector3.UP
     normal=normal.normalized()
     var slide:=Vector3.ZERO

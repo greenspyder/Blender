@@ -2412,7 +2412,11 @@ func _hand_dent(dt:float)->void:
 			if normal.length_squared()<0.0001:
 				normal=Vector3.UP
 			var curl:float=clampf(float(h.get("curl",0.)),0.,1.)
-			var palm:Vector3=hp+normal.normalized()*(0.02+0.018*(1.-curl))
+			# S25 round 4: `normal` é a direção da palma (para dentro do
+			# corpo) — o centro da palma fica do lado de FORA da
+			# superfície, contra a normal. Só o sinal muda: o centro da
+			# palma (e o dent) fica byte-idêntico ao de antes.
+			var palm:Vector3=hp-normal.normalized()*(0.02+0.018*(1.-curl))
 			var best:Dictionary={}
 			var best_u:=1e9
 			for e in ellips:
@@ -2773,6 +2777,12 @@ func _presentation_hands()->Array:
 				for side in [-1.,1.]:
 					var kind:="glute_l" if side<0. else "glute_r"
 					var point:Vector3=anchor(kind)+right*side*.03*float(core.leg)
+					# S25 round 4: este sentido NAO se inverte — no prone a
+					# câmera fica na extremidade da cabeça, do lado oposto
+					# às mãos (olho a z=+0,58, nádegas a z=−0,08), então
+					# (_view_anchor()-point) já aponta para dentro do
+					# corpo (ponto→pelve, dot +0,55/+0,84 medido). A
+					# inversão aqui virava a palma para fora do corpo.
 					result.append(_hand_partner(point,(_view_anchor()-point).normalized(),.55,side))
 		# S25 feedback item 6: o ramo "low" FOI REMOVIDO — duas maos no
 		# anchor oral, uma de cada lado da peca, na low_front (Frontal
@@ -2927,7 +2937,10 @@ func hand_points()->Array:
 		var held:=anchor(touch_part)
 		# S25 round 3: o toque do jogador e a mao do parceiro (POV) —
 		# malha Sketchfab, nunca a geometrica.
-		var d:=_hand(held,(camera.global_position-held).normalized(),.62,HAND_ID_TOUCH,"l" if touch_part.ends_with("_l") else ("r" if touch_part.ends_with("_r") else ""))
+		# S25 round 4: a `normal` é a direção da palma — para DENTRO do
+		# corpo (ver hand_item). O sentido antigo (câmera→ponto) virava
+		# a palma para a câmera.
+		var d:=_hand(held,(held-camera.global_position).normalized(),.62,HAND_ID_TOUCH,"l" if touch_part.ends_with("_l") else ("r" if touch_part.ends_with("_r") else ""))
 		d["mesh"]="sketchfab"
 		result.append(d)
 		return result

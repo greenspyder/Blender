@@ -44,7 +44,11 @@ func sync(camera:Camera3D,rig,contacts:Array,dt:float)->void:
 		normal=normal.normalized()
 		var curl:=clampf(float(item.get("curl",0.12)),0.,1.)
 		var opening:=clampf(float(item.get("aperture",1.-curl*.5)),.25,1.)
-		var goal:Vector3=item.point+normal*(.02+.018*(1.-curl))
+		# S25 round 4: `normal` é a direção da palma (para dentro do
+		# corpo) — a mão fica do lado de FORA da superfície, então o
+		# deslocamento é contra a normal. Só o sinal muda: a posição da
+		# mão fica byte-idêntica à de antes (ponto − normal·distância).
+		var goal:Vector3=item.point-normal*(.02+.018*(1.-curl))
 		if rig!=null and camera!=null:goal=rig.push_from_camera(camera,goal,camera.near+0.1)
 		if float(fade[id])<=0.02:hand.global_position=goal
 		else:hand.global_position=hand.global_position.lerp(goal,step)
