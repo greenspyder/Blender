@@ -217,6 +217,11 @@ var speed:=0.
 var sway:=0.
 var erection:=0.
 var lean:=0.
+# Tamanho da peça (slider do usuário, 1,0 = normal, até 1,5): multiplica
+# comprimento e grossura proporcionalmente. Só escala visual; ossos e
+# colisores não mudam. Material da pele, para o brilho branco do aumento.
+var piece_size:=1.
+var skin_material:StandardMaterial3D=null
 # Movimento do tip e acompanhamento da cabeça no contato oral.
 var tip_velocity:=Vector3.ZERO
 var oral_follow:=0.
@@ -525,7 +530,7 @@ func _build_mesh()->void:
 	form=Node3D.new()
 	form.name="Form"
 	pivot.add_child(form)
-	var skin_material:=StandardMaterial3D.new()
+	skin_material=StandardMaterial3D.new()
 	skin_material.albedo_color=Color(.93,.72,.66)
 	skin_material.roughness=.52
 	if model_scene!=null:
@@ -545,11 +550,27 @@ func _build_mesh()->void:
 ## A ereção é só escala visual do conjunto. Ossos e colisores não mudam. O
 ## marcador do tip acompanha o comprimento, senão a malha cresce por baixo dele
 ## e o glans passeia pelo rosto na estação.
+## Tamanho da peça (slider): multiplica comprimento e grossura
+## proporcionalmente. Brilho branco (V10, P-7 — floreio no instante da
+## alteração de tamanho): ao aumentar a peça ela ganha um brilho branco,
+## proporcional ao aumento; no tamanho normal não há emissão.
 func _erect()->void:
 	if form==null:return
-	var length:=lerpf(ERECTION_MIN,ERECTION_MAX,erection)
-	form.scale=Vector3(.94+erection*.04,.94+erection*.04,length)
+	var length:=lerpf(ERECTION_MIN,ERECTION_MAX,erection)*piece_size
+	var girth:=(.94+erection*.04)*piece_size
+	form.scale=Vector3(girth,girth,length)
 	if tip!=null:tip.position=Vector3(0.,0.,-TIP_LENGTH*length)
+	if skin_material!=null:
+		var glow:=clampf(piece_size-1.,0.,.5)*2.
+		skin_material.emission_enabled=glow>0.
+		skin_material.emission=Color.WHITE
+		skin_material.emission_energy_multiplier=glow
+
+## Slider de tamanho da peça (1,0 = normal, até 1,5). Proporcional:
+## comprimento e grossura crescem juntos.
+func set_piece_size(v:float)->void:
+	piece_size=clampf(v,1.,1.5)
+	_erect()
 
 func _make_spray()->GPUParticles3D:
 	var node:=GPUParticles3D.new()
@@ -784,13 +805,13 @@ func _rest_tilt()->float:
 func _tip_basis()->Basis:
 	var tilt:=deg_to_rad(REST_TILT+aim.y)
 	if _posed():
-		var reach:=lerpf(ERECTION_MIN,ERECTION_MAX,erection)*TIP_LENGTH
+		var reach:=_tip_reach()
 		if reach>.01:tilt=asin(clampf(TIP_RISE/reach,-1.,1.))
 		return Basis.from_euler(Vector3(tilt+deg_to_rad(aim.y*.35),deg_to_rad(aim.x),0.))
 	return Basis.from_euler(Vector3(tilt,deg_to_rad(aim.x),0.))
 
 func _tip_reach()->float:
-	return lerpf(ERECTION_MIN,ERECTION_MAX,erection)*TIP_LENGTH
+	return lerpf(ERECTION_MIN,ERECTION_MAX,erection)*TIP_LENGTH*piece_size
 
 func _place_attached()->void:
 	if camera==null:return

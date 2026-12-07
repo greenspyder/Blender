@@ -4,6 +4,7 @@ var game
 var graphics:=OptionButton.new()
 var physics:=OptionButton.new()
 var sensitivity:Dictionary
+var piece_size:Dictionary
 var haptics:=CheckButton.new()
 var character_cards:Dictionary={}
 
@@ -47,6 +48,10 @@ func build(owner)->void:
     selection(panel,"Qualidade gráfica",graphics,["Econômica","Equilibrada","Detalhada"],game.set_graphics)
     selection(panel,"Qualidade física",physics,["Econômica","Equilibrada","Detalhada"],game.set_physics_quality)
     sensitivity=ui.slider(panel,"Sensibilidade da câmera",.5,2.,.1,game.set_sensitivity)
+    # Tamanho da peça (slider único, proporcional: comprimento e grossura
+    # juntos; com brilho branco ao aumentar, V10 P-7). Fica em Ajustes,
+    # meio escondido, fora da área principal de ações.
+    piece_size=ui.slider(panel,"Tamanho da peça",1.,1.5,.05,game.set_piece_size)
     haptics.text="Vibração"
     haptics.toggled.connect(game.set_haptics)
     panel.add_child(haptics)
@@ -66,4 +71,8 @@ func refresh()->void:
     physics.select(game.cloth.quality)
     sensitivity.slider.set_value_no_signal(game.camera_sensitivity)
     sensitivity.value.text="%.1f×"%game.camera_sensitivity
+    var ps:=1.
+    if game.adult!=null:ps=game.adult.piece_size
+    piece_size.slider.set_value_no_signal(ps)
+    piece_size.value.text="%.2f×"%ps
     haptics.set_pressed_no_signal(game.haptics_enabled)

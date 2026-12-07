@@ -1236,6 +1236,12 @@ func set_sensitivity(value:float)->void:
     camera_sensitivity=clampf(value,.5,2.)
     save_preferences()
 
+## Slider de tamanho da peça (1,0 = normal, até 1,5): comprimento e grossura
+## proporcionais, com brilho branco ao aumentar (V10, P-7).
+func set_piece_size(value:float)->void:
+    if adult!=null:adult.set_piece_size(value)
+    save_preferences()
+
 func restore_preferences()->void:
     camera_sensitivity=1.
     graphics_quality=0 if OS.get_name()=="Android" else 1
