@@ -1847,7 +1847,12 @@ func step(dt:float)->void:
 	var follow_want:=0.
 	if contact=="oral":follow_want=clampf(.25+clampf(depth/ZONE_DEPTH,0.,1.)*.55+clampf(speed*.9,0.,.60),0.,1.)
 	oral_follow=move_toward(oral_follow,follow_want,dt*FOLLOW_EASE)
-	if pivot!=null:pivot.visible=enabled and not (state==State.ATTACHED and (-_lens_transform().basis.z).y>HIDE_UP)
+	# S25 round 4 (decisão do dono): com o olhar solto ("Soltar olhar",
+	# observation.detached) a peça some — o sexo só ocorre se uma posição
+	# for escolhida. A visibilidade vive aqui, recalculada a cada passo:
+	# `step()` sobrescreve `pivot.visible` todo tick, então esconder só
+	# em `release()` seria desfeito no tick seguinte.
+	if pivot!=null:pivot.visible=enabled and not _viewing_free() and not (state==State.ATTACHED and (-_lens_transform().basis.z).y>HIDE_UP)
 	if ejaculation>0.:
 		ejaculation=maxf(0.,ejaculation-dt)
 		spurt_clock-=dt
