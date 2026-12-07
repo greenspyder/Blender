@@ -707,11 +707,41 @@ func tick(dt:float)->void:
         request.head=Vector3(-10.,0.,0.)*rear_ramp
         for side in ["l","r"]:
             request["hip_"+side]=Vector3(-12.-30.*rear_ramp,0.,0.)
+        # S25 item 2: bracos dobrados a frente (V5), sem apoio de peso. O
+        # default do piso (24,20,0)/swing 0 os deixava pendurados ao lado
+        # do corpo (maos 33-38 cm abaixo do peito, a altura do joelho;
+        # sonda s25-probe-arms2-rear-baseline). Varredura: S1 (60,45)
+        # maos 17-18 cm abaixo do peito, 26-32 cm a frente, no ar
+        # (y 0,34-0,35); S2 (90,90) maos 8 cm ACIMA do peito (alto
+        # demais); S3 (75,60) maos 8-9 cm abaixo do peito, 26-33 cm a
+        # frente. S3 e o melhor alvo, mas desloca o centro de massa para
+        # a frente e amplia a oscilacao lenta da traseira (pelve
+        # pico-a-pico 4,0 -> 15,5 mm, acima da barra de 15 mm do teste
+        # de tremor). Fica o S1: maos dobradas a frente, sem regredir o
+        # tremor.
+        for side in ["l","r"]:
+            request["arm_"+side]=Vector3(24.,60.,0.)
+            request["swing_"+side]=Vector3(45.,0.,0.)
     if positions.id=="oral":
         # Sob a mesa: o tronco recua um pouco para o queixo poder subir até o
         # limite do pescoço; o grip da estação só refina por cima da referência.
         request.chest=Vector3(-3.,0.,0.)
         request.head=Vector3(-30.,0.,0.)
+        # S25 item 2 (varredura): a mao dela na peca (V7, uma mao). O
+        # default do piso (24,20,0)/swing 0 deixava a mao L do jogo 48 cm
+        # da boca, pendurada ao lado do corpo (sonda
+        # s25-probe-arms2-oral-baseline). O1 (120,90,0)/swing 45 subiu a
+        # mao 22 cm acima do peito mas 10 cm para tras (o swing gira o
+        # braco para tras quando a elevacao e alta) — distancia 38 cm.
+        # O2 (150,120,0)/swing 0: mao 18 cm acima do peito, 7,5 cm a
+        # frente, 21 cm para o lado — distancia 21 cm (o alvo da mao nao
+        # alcanca a linha media: a direcao do braco sempre aponta para
+        # fora; 21 cm e o piso do mecanismo). O3 (150,90,0): alcance
+        # maior empurra a mao para fora (31 cm) — distancia 33 cm.
+        # So a mao L do jogo (= anatomica direita); a outra fica em
+        # repouso.
+        request["arm_l"]=Vector3(150.,120.,0.)
+        request["swing_l"]=Vector3(0.,0.,0.)
     elif positions.id=="surface":
         # Deitada no chão, pernas quase retas. O encolhimento genérico do
         # deitar, somado à cadeira, deixava o quadril dobrado fora do chão.
@@ -809,15 +839,17 @@ func fit_floor_reference(kneeling:bool,lift_only:=false)->void:
 
 func adjust_reference(dt:float)->void:
     super(dt)
-    if core.adaptive_stance:
-        var response=core.support_response
-        var shift:Vector3=sk.global_basis.inverse()*response.offset
-        preview.travel+=shift*core.leg
-        preview.travel.y-=response.brace*.065*core.leg
-        preview.chest+=Vector3(shift.z,0.,-shift.x)*24.
-        preview.head+=Vector3(-shift.z,0.,shift.x)*12.
-        for side in ["l","r"]:
-            preview["arm_"+side]+=Vector3(28.,25.,0.)*response.brace
+    # S25 feedback item 2: SEM o deslocamento da referencia pelo
+    # `support_response`. O bloco deslocava `preview.travel/chest/head`
+    # a cada quadro a partir do erro vivo do centro de massa (offset
+    # com lerp a 7/s, peito +-24 deg e cabeca +-12 deg por unidade):
+    # a referencia perseguia o proprio erro e o motor perseguia a
+    # referencia — realimentacao que bombeava as poses em pe
+    # (chest_close pelve 84 mm, low_front 25 mm, stand_lean 15 mm
+    # pico-a-pico em regime permanente; com o bloco desligado na sonda:
+    # 0,5 / 1,8 / 1,7 mm). O `support_response` continua avancando
+    # (tracao no drive e alvo dos pes, linhas abaixo) — so a
+    # referencia deixa de oscilar com ele.
     if composer.base==2:preview.travel.y-=balance.length_scale*.27
     if composer.base==3:
         preview.lumbar=Vector3(17.,0.,0.)
@@ -840,6 +872,8 @@ func adjust_reference(dt:float)->void:
         preview.travel+=Vector3(0.,-.012,.015)*core.leg
     # Mesma inclinação da oral quando a base não é de piso (a base 6 já a
     # resolve em `tick`). Mantida aqui para a referência não brigar com o grip.
+    # (A oral é base 6 — os braços dela vão no ramo de piso de `tick`, não
+    # aqui: um override de braço aqui não teria efeito.)
     if positions.id=="oral" and not recovering:
         preview.chest+=Vector3(-3.,0.,0.)
         preview.head+=Vector3(-30.,0.,0.)
@@ -851,6 +885,20 @@ func adjust_reference(dt:float)->void:
         preview.head+=Vector3(-6.,0.,0.)
     elif positions.id=="chest_close" and not recovering:
         preview.head+=Vector3(-14.,0.,0.)
+        # S25 item 2 (varredura): as maos dela nos seios (V11, titjob).
+        # O default de repouso as deixava 42 cm dos seios, penduradas ao
+        # lado do corpo. C1 (60,90,0)/swing 60 as subiu ate a altura do
+        # peito e 16 cm a frente, mas 34 cm para os lados (elevacao alta
+        # espalha os bracos) — distancia 40 cm. C2 (20,120,0)/swing 90:
+        # 17 cm para os lados, 4 cm acima, 17 cm a frente — distancia
+        # 25 cm. C3 (10,128,0)/swing 90: 15 cm para os lados, 3 cm acima,
+        # 16 cm a frente — distancia 23 cm (o piso do mecanismo: o
+        # ombro esta 15 cm para o lado e a direcao do braco sempre aponta
+        # para fora; as maos ficam nas laterais dos seios).
+        preview.arm_l=Vector3(10.,128.,0.)
+        preview.arm_r=Vector3(10.,128.,0.)
+        preview["swing_l"]=Vector3(90.,0.,0.)
+        preview["swing_r"]=Vector3(90.,0.,0.)
     var base_height:float=preview.travel.y
     composer.apply(preview,balance.length_scale)
     last_action_height=(preview.travel.y-base_height)/balance.length_scale

@@ -2459,13 +2459,27 @@ func _breathing(dt:float)->void:
 	if climax<=0.:rate*=1.+.16*sin(breath_phase*.37)+.10*sin(breath_phase*1.9)
 	breath_phase+=dt*rate
 	breath_value=breath*(.5-.5*cos(breath_phase))
+	# S25 feedback item 2: a respiracao NAO move o osso do peito. O
+	# inchaco por escala (+-5,2% a 0,21 Hz) e a subida por posicao
+	# (+8 mm) balancavam o corpo inteiro: o osso do peito vive no
+	# esqueleto que o Active Body le (ancoras e sincronizacao) — todo
+	# canal por osso vira motor. Medido: zerando so o inchaco, o
+	# chair_lean cai de 35 mm para 4,3 mm pico-a-pico (sonda
+	# s25-probe-clonly-noswell); a subida por posicao PIOROU (oral
+	# 34 mm, chair_lean 205 mm) e foi revertida. O peito volta a
+	# respirar por um canal so visual (morph) numa etapa propria —
+	# o `breath_value` continua calculado e as reacoes (boca/lingua)
+	# continuam lendo ele.
 	_compose_scale("chest")
-	if breath_value<=.02 or core==null:return
-	var id:int=int(core.ids.get("chest",-1))
-	if id<0:return
-	var local:Vector3=Vector3(0.,.10,0.)*core.leg
-	var point:Vector3=_bone_point("chest",local)
-	core.apply_grip("chest",local,point+Vector3.UP*.008*core.leg*breath_value,dt*.10*breath_value)
+	# S25 feedback item 2: SEM o grip no peito. O grip aplicava, a cada
+	# quadro, uma forca periodica no peito (alvo = ponto vivo do osso +
+	# UP, ganho do servo rigido): na frequencia da respiracao ele
+	# bombeava o modo de balanco do corpo — pelve 78/95/61 mm
+	# pico-a-pico na oral, 50-170 mm nas poses, por 30 s (a sonda
+	# desligando so este grip mede 21/8/7/13 mm; com os cinco grips
+	# de cabeca/peito desligados, 12/4/10/8 mm). A respiracao continua
+	# visivel pelo peito subindo e pelo `breath_value`, que as reacoes
+	# leem; o Active Body segura o corpo.
 
 ## Reação da posição traseira: abre as nádegas e afasta as coxas pelo grip,
 ## rebola o quadril e mantém o volume visual do pelvis. Nada de osso escrito.
@@ -2537,16 +2551,15 @@ func _position_look(dt:float)->void:
 	if _pose_active() or _viewing_free() or climax>0.:return
 	var id:int=int(core.ids.get("head",-1))
 	if id<0:return
-	if zone_mode=="oral" and contact=="oral":
-		var local:Vector3=Vector3(0.,.16,0.)*core.leg
-		var frame:Transform3D=_bone_frame("head")
-		var crown:Vector3=frame*local
-		var back:Vector3=-frame.basis.z.normalized()
-		core.apply_grip("head",local,crown+(back*.055+Vector3.UP*.020)*core.leg,dt*.14)
-		var lip:Vector3=_mouth_local()
-		var face:Vector3=frame*lip
-		core.apply_grip("head",lip,face+Vector3.UP*.010*core.leg,dt*.08)
-		return
+	# S25 feedback item 2: SEM o ramo oral. Na oral o `_lean` ja segura
+	# a cabeca na peca (ele roda no `_attached_contact`, antes daqui, e
+	# so existe contato oral quando ele rodou) — dois servos rigidos
+	# puxando a mesma cabeca para alvos diferentes brigavam e a cabeca
+	# oscilava: oral peito/cabeca 22,5/26,2 mm pico-a-pico em regime
+	# permanente; so com este ramo desligado, 3,2/8,7 mm (sonda
+	# s25-probe-oral-nolook). O ramo vaginal fica: em estacao ele
+	# nunca roda (o guarda `_pose_active` retorna antes) e o conflito
+	# medido e so o oral.
 	if zone_mode!="vaginal" or contact!="vaginal":return
 	var local:Vector3=Vector3(0.,.15,0.)*core.leg
 	var crown:Vector3=_bone_point("head",local)
@@ -2884,10 +2897,13 @@ func _compose_scale(role:String)->void:
 	if id<0 or phys_sk==null:return
 	var base:=_pose_scale(role)
 	var extra:Vector3=extra_scale.get(role,Vector3.ONE)
-	var swell:=1.+breath_value*.052 if role=="chest" else 1.
+	# S25 feedback item 2: SEM o inchaco da respiracao na escala do
+	# osso (ver _breathing). A escala vivia no esqueleto que o Active
+	# Body le e balancava o corpo a 0,21 Hz.
+	var swell:=1.
 	var jig:=1.+chest_jiggle_value if role=="chest" else 1.
 	var squash:=1.-chest_jiggle_value*.38 if role=="chest" else 1.
-	phys_sk.set_bone_pose_scale(id,Vector3(base.x*extra.x*swell*jig,base.y*extra.y*(1.+breath_value*.018)*squash,base.z*extra.z*swell*jig))
+	phys_sk.set_bone_pose_scale(id,Vector3(base.x*extra.x*swell*jig,base.y*extra.y*squash,base.z*extra.z*swell*jig))
 
 func _morph_scale(role:String,scale_:Vector3)->void:
 	if int(core.ids.get(role,-1))<0:return
