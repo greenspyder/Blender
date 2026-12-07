@@ -27,6 +27,10 @@ CONTACT_PACKAGE_NAME = "ROSE_1_3_5_1_5_Physical_Contact_Cloth_Architecture.zip"
 MOBILE_PACKAGE_NAME = "ROSE_1_3_5_1_4_Mobile_Physics_Stabilization.zip"
 EXCLUDED_DIRECTORIES = {"authoring", "tests", "tools", "tutorial", ".godot"}
 EXCLUDED_EXTENSIONS = {".blend", ".blend1", ".mp4", ".mkv", ".mov", ".ogv", ".webm", ".py"}
+# CC BY 4.0: a atribuicao da malha hands_vr.fbx (assets/hands/CREDITS.md)
+# tem de viajar no ZIP junto com a malha — a exclusao geral de .md nao
+# se aplica a ela. Sem isto a malha seria distribuida sem atribuicao.
+LICENSED_ATTRIBUTION = {"assets/hands/CREDITS.md"}
 PROJECT_NOTICE = """# ROSE 1.3.5.1.3 · Physics & Postural Integration
 
 Importe este ZIP no Godot 4.7.2 ou extraia a pasta e abra o `project.godot`.
@@ -246,7 +250,8 @@ def main():
             if (relative.parts[0] in EXCLUDED_DIRECTORIES
                     or relative.parts[0].startswith("validation")
                     or relative.suffix in EXCLUDED_EXTENSIONS
-                    or relative.suffix == ".md"):
+                    or (relative.suffix == ".md"
+                        and str(relative) not in LICENSED_ATTRIBUTION)):
                 continue
             paths.append(filename)
 
