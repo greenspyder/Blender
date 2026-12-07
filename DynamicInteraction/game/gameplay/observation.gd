@@ -12,6 +12,11 @@ var saved_target:=Vector3.ZERO
 var saved_height:=1.
 var gaze_phase:=0.
 var breath_phase:=0.
+## S25 round 3 (item 3): recuo do olho ao soltar o olhar a partir de
+## uma estacao, e o FOV fixo da camera solta (a personagem como assunto,
+## a peca fora do centro).
+const FREE_PULL:=0.9
+const FREE_FOV:=55.
 
 func release(game)->bool:
 	if game==null or detached:return false
@@ -25,17 +30,53 @@ func release(game)->bool:
 	saved_height=framing.height
 	if framing.station:
 		var to:Vector3=framing.station_look-framing.station_eye
+		var dir:=Vector3.FORWARD
 		if to.length_squared()>.000001:
-			var dir:=to.normalized()
+			dir=to.normalized()
 			framing.yaw=rad_to_deg(atan2(-dir.x,-dir.z))
 			framing.pitch=clampf(-rad_to_deg(asin(clampf(dir.y,-1.,1.))),-65.,65.)
 		framing.eye=framing.station_eye
+		# S25 round 3 (item 3): a camera solta nascia no olho da
+		# estacao, com o FOV e a distancia da estacao vazando — a peca
+		# ficava no centro da tela (sonda r3-cam-framing: boca e
+		# vaginal a (0,50, 0,50)). Ao soltar, o olho recua ao longo do
+		# eixo da estacao e mira no centro do corpo, com FOV fixo — a
+		# personagem e o assunto, a peca fica fora do centro. Sem
+		# corpo (mock de teste), cai no comportamento antigo.
+		var center:=_body_center(game)
+		if center!=Vector3.ZERO:
+			framing.eye=framing.station_eye-dir*FREE_PULL
+			var to_center:Vector3=center-framing.eye
+			if to_center.length_squared()>.000001:
+				var cdir:=to_center.normalized()
+				framing.yaw=rad_to_deg(atan2(-cdir.x,-cdir.z))
+				framing.pitch=clampf(-rad_to_deg(asin(clampf(cdir.y,-1.,1.))),-65.,65.)
+			framing.distance=to_center.length()
+			framing.target=center
+			# FOV fixo: o zoom e derivado da distancia, da altura e da
+			# escala correntes (o FOV livre e
+			# 2*atan(zoom*escala*altura/1.04*0.5/distancia)).
+			var denom:=maxf(framing.scale_factor*framing.height,0.01)
+			framing.zoom=2.*framing.distance*tan(deg_to_rad(FREE_FOV)*.5)*1.04/denom
 		game.player.position=framing.eye
 		game.player.height=clampf(framing.eye.y,game.player.crouch_height,game.player.stand_height)
 	detached=true
 	framing.view_free=true
 	returning=0.
 	return true
+
+## Centro do corpo (meio da pelve e do peito, corpos fisicos). ZERO
+## quando nao ha corpo — o release usa o quadro da estacao.
+func _body_center(game)->Vector3:
+	if game==null:return Vector3.ZERO
+	var core=game.get("core")
+	if core==null:return Vector3.ZERO
+	var bodies=core.get("bodies")
+	if bodies==null or not (bodies is Dictionary):return Vector3.ZERO
+	var pelvis=bodies.get("pelvis")
+	var chest=bodies.get("chest")
+	if pelvis==null or chest==null:return Vector3.ZERO
+	return (pelvis.global_position+chest.global_position)*.5
 
 func restore(game)->bool:
 	if game==null or not detached:return false
