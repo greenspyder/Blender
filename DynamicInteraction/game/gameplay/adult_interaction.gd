@@ -2679,12 +2679,12 @@ func _presentation_hands()->Array:
 			for side in [-1.,1.]:
 				var kind:="glute_l" if side<0. else "glute_r"
 				var point:Vector3=anchor(kind)+right*side*.03*float(core.leg)
-				result.append(_hand(point,(_view_anchor()-point).normalized(),.55))
+				result.append(_hand_side(point,(_view_anchor()-point).normalized(),.55,side))
 		"low":
 			var mouth:Vector3=anchor("oral")
 			for side in [-1.,1.]:
 				var point:Vector3=mouth+right*side*.055*float(core.leg)+Vector3.DOWN*.015*float(core.leg)
-				result.append(_hand(point,(_view_anchor()-point).normalized(),.5))
+				result.append(_hand_side(point,(_view_anchor()-point).normalized(),.5,side))
 		"chest","surface":
 			for side in [-1.,1.]:
 				var kind:="breast_l" if side<0. else "breast_r"
@@ -2698,12 +2698,12 @@ func _presentation_hands()->Array:
 				var lat:float=.03 if pose=="chest" else .08
 				var fwd:float=.01 if pose=="chest" else .12
 				var point:Vector3=anchor(kind)+right*side*lat*float(core.leg)+ahead*fwd*float(core.leg)+Vector3.DOWN*drop*float(core.leg)
-				result.append(_hand(point,(point-_view_anchor()).normalized(),.4))
+				result.append(_hand_side(point,(point-_view_anchor()).normalized(),.4,side))
 		"chair","stand":
 			var hip:Vector3=anchor("vaginal")
 			for side in [-1.,1.]:
 				var point:Vector3=hip+ahead*.18*float(core.leg)+Vector3.DOWN*(.06 if pose=="chair" else .12)*float(core.leg)+right*side*.11*float(core.leg)
-				result.append(_hand(point,Vector3.DOWN,.34))
+				result.append(_hand_side(point,Vector3.DOWN,.34,side))
 		"chair_lean":
 			# Maos no topo do encosto (N3): uma agarra a borda, a outra
 			# aberta em cima. O encosto e corpo estatico com topo conhecido.
@@ -2712,9 +2712,9 @@ func _presentation_hands()->Array:
 				for side in [-1.,1.]:
 					var point:Vector3=top+right*side*.08*float(core.leg)
 					if side<0:
-						result.append(_hand(point,(_view_anchor()-point).normalized(),.55))
+						result.append(_hand_side(point,(_view_anchor()-point).normalized(),.55,side))
 					else:
-						result.append(_hand(point,Vector3.DOWN,.34))
+						result.append(_hand_side(point,Vector3.DOWN,.34,side))
 	return result
 
 ## Tremor curto do corpo na ejaculação. Força central e torque pequenos.
@@ -2763,7 +2763,7 @@ func hand_points()->Array:
 	if not enabled or camera==null:return result
 	if touch_part!="":
 		var held:=anchor(touch_part)
-		result.append(_hand(held,(camera.global_position-held).normalized(),.62))
+		result.append(_hand(held,(camera.global_position-held).normalized(),.62,HAND_ID_TOUCH,"l" if touch_part.ends_with("_l") else ("r" if touch_part.ends_with("_r") else "")))
 		return result
 	var forward:Vector3=-pivot.global_basis.z.normalized()
 	var base:Vector3=pivot.global_position+forward*.13
@@ -2771,36 +2771,58 @@ func hand_points()->Array:
 		var curl:=.72 if grip_active else .58
 		for side in [-1.,1.]:
 			var point:Vector3=base+forward*.02+camera.global_basis.x*side*.031
-			result.append(_hand(point,(camera.global_position-point).normalized(),curl))
+			result.append(_hand_side(point,(camera.global_position-point).normalized(),curl,side))
 		return result
 	var shown:=_presentation_hands()
 	if not shown.is_empty():return shown
 	if contact=="":return result
 	if contact=="oral":
-		# Repouso perto da base; a autonomia leva as duas mãos para a haste.
+		# V7: so a mao L do jogo (= anatomica direita) segura a haste; a
+		# outra mao e [NAO OBSERVAVEL] no video e fica em repouso na base
+		# (curl .30, o valor de repouso do lado R), sem segundo grip.
 		var wrap:=0. if zone_mode!="oral" else clampf(auto_hold,0.,1.)
 		for side in [-1.,1.]:
 			var rest:Vector3=base+camera.global_basis.x*side*.030
-			var grip:Vector3=base+forward*.088+camera.global_basis.x*side*.024
-			var point:Vector3=rest.lerp(grip,wrap)
-			var curl:=lerpf(.42,.82,wrap) if side<0 else lerpf(.30,.64,wrap)
-			result.append(_hand(point,(camera.global_position-point).normalized(),curl))
+			if side<0.:
+				var grip:Vector3=base+forward*.088+camera.global_basis.x*side*.024
+				var point:Vector3=rest.lerp(grip,wrap)
+				var curl:=lerpf(.42,.82,wrap)
+				result.append(_hand_side(point,(camera.global_position-point).normalized(),curl,side))
+			else:
+				result.append(_hand_side(rest,(camera.global_position-rest).normalized(),.30,side))
 		return result
 	if contact.begins_with("breast"):
 		for side in [-1.,1.]:
 			var kind:="breast_l" if side<0 else "breast_r"
 			var point:Vector3=anchor(kind)+camera.global_basis.x*side*.030
-			result.append(_hand(point,(camera.global_position-point).normalized(),.78))
+			result.append(_hand_side(point,(camera.global_position-point).normalized(),.78,side))
 		return result
 	for side in [-1.,1.]:
 		var point:Vector3=base+camera.global_basis.x*side*.030+forward*.035
-		result.append(_hand(point,(camera.global_position-point).normalized(),.42))
+		result.append(_hand_side(point,(camera.global_position-point).normalized(),.42,side))
 	return result
 
 var hand_counter:=0
-func _hand(point:Vector3,normal:Vector3,curl:float)->Dictionary:
-	hand_counter=(hand_counter+1)%900
-	return {"id":-40-hand_counter,"point":point,"normal":normal,"curl":curl,"aperture":.8,"slide":Vector3.ZERO,"tangent":camera.global_basis.x,"on_surface":true,"pixel":camera.unproject_position(point)}
+## Seguidora de alvo (N5 item 2): as maos dela tem identidade estavel por
+## lado, para o `procedural_hands.sync` as seguir (lerp) em vez de criar um
+## no novo a cada quadro — o id novo a cada chamada zerava o fade (max
+## 0,117 medido) e fazia snap ao alvo. Ids fixos no espaco de ids de mao do
+## adulto; o lado segue a convencao do jogo (regiao/ancora): "l" = a mao que
+## pressiona breast_l/glute_l — que, medida na BUBUROSTO, e a mao anatomica
+## DIREITA (a nomeacao _l/_r do jogo e espelhada em relacao ao esqueleto).
+const HAND_ID_L:=-40
+const HAND_ID_R:=-41
+const HAND_ID_TOUCH:=-42
+func _hand(point:Vector3,normal:Vector3,curl:float,id:int=-1,side:String="")->Dictionary:
+	if id==-1:
+		hand_counter=(hand_counter+1)%900
+		id=-40-hand_counter
+	return {"id":id,"point":point,"normal":normal,"curl":curl,"aperture":.8,"slide":Vector3.ZERO,"tangent":camera.global_basis.x,"on_surface":true,"pixel":camera.unproject_position(point),"side":side}
+
+## Atalho para as maos dela: id estavel e lado nomeado a partir do `side`
+## do loop (-1 = L do jogo, +1 = R do jogo).
+func _hand_side(point:Vector3,normal:Vector3,curl:float,side:float)->Dictionary:
+	return _hand(point,normal,curl,HAND_ID_L if side<0. else HAND_ID_R,"l" if side<0. else "r")
 
 func _apply_morph(name:String,value:float)->void:
 	for item in morph_cache.get(name,[]):
