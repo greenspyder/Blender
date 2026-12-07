@@ -1,16 +1,20 @@
 extends Node3D
-## Mãos visuais. Sem colisor e sem escrita no esqueleto ou no Active Body.
-## As mãos flutuantes do parceiro (slots -50/-51) usam a malha do Sketchfab
+## Maos visuais flutuantes do parceiro (POV, V4/V11). Sem colisor e sem
+## escrita no esqueleto ou no Active Body. So a malha do Sketchfab
 ## (hands_vr.fbx, PolyOne Studio, CC BY 4.0 — ver assets/hands/CREDITS.md)
-## em vez da mão procedural; as mãos dela e as de apresentação dos outros
-## ramos continuam procedurais. A malha tem as DUAS mãos num único skinned
-## mesh; mostra-se uma só colapsando o osso raiz da outra (J_Left/J_Right)
-## para escala zero. O curl foi medido por sonda (s25_probe_hands_curl*.gd):
-## +30 deg por junta em torno do X local do osso enrola o dedo para a
-## palma, nos dois lados; o polegar fica no repouso (eixo não verificado).
+## e renderizada: o `sync` so cria slot para contato com
+## `mesh=="sketchfab"`; qualquer outro contato e ignorado (sem slot).
+## S25 round 3: a mao geometrica/procedural (`make_hand`, palma de
+## SphereMesh + dedos de CapsuleMesh) FOI DESCARTADA — nenhuma mao no
+## jogo renderiza como geometrica. As maos DELA nao passam por aqui: a
+## mao real dela vai ao alvo pelo esqueleto (`_follow_oral_grip`).
+## A malha tem as DUAS mãos num único skinned mesh; mostra-se uma só
+## colapsando o osso raiz da outra (J_Left/J_Right) para escala zero.
+## O curl foi medido por sonda (s25_probe_hands_curl*.gd): +30 deg por
+## junta em torno do X local do osso enrola o dedo para a palma, nos
+## dois lados; o polegar fica no repouso (eixo não verificado).
 
 const HAND_SCENE:="res://assets/hands/hands_vr.fbx"
-const PARTNER_IDS:=[-50,-51]
 const SKETCHFAB_SCALE:=0.9
 const CURL_PER_JOINT:=deg_to_rad(30.)
 
@@ -25,13 +29,13 @@ func sync(camera:Camera3D,rig,contacts:Array,dt:float)->void:
 	var step:=1.-exp(-11.*maxf(dt,0.001))
 	for item in contacts:
 		var id=item.id
+		# So contato com malha Sketchfab vira slot. Sem "mesh" nao ha
+		# slot — nunca renderizar uma mao geometrica como contorno.
+		if str(item.get("mesh",""))!="sketchfab":continue
 		alive[id]=true
 		var hand=slots.get(id)
 		if hand==null:
-			if int(id) in PARTNER_IDS:
-				hand=make_sketchfab_hand(str(item.get("side","l")))
-			else:
-				hand=make_hand()
+			hand=make_sketchfab_hand(str(item.get("side","l")))
 			add_child(hand)
 			slots[id]=hand
 			fade[id]=0.
@@ -85,36 +89,11 @@ func orient(hand:Node3D,item:Dictionary,blend:float)->void:
 
 func pose(hand:Node3D,curl:float,opening:float,blend:float)->void:
 	var shut:=smoothstep(0.,1.,clampf(curl,0.,1.))
-	if hand.has_meta("sketchfab"):
-		var sk:Skeleton3D=hand.get_meta("skeleton")
-		var target:=Quaternion(Vector3.RIGHT,CURL_PER_JOINT*shut)
-		for bone in hand.get_meta("finger_bones"):
-			var idx:=int(bone)
-			sk.set_bone_pose_rotation(idx,sk.get_bone_pose_rotation(idx).slerp(target,blend))
-		return
-	var spread:=lerpf(.05,.2,clampf(opening,0.,1.))*(1.-shut*.6)
-	for child in hand.get_children():
-		var finger:=str(child.name)
-		if not finger.begins_with("finger"):continue
-		if finger=="finger_thumb":
-			child.rotation.z=lerp_angle(child.rotation.z,deg_to_rad(lerpf(28.,52.,shut)),blend)
-			child.rotation.y=lerp_angle(child.rotation.y,deg_to_rad(lerpf(-16.,-48.,shut)),blend)
-			bend(child,deg_to_rad(lerpf(-8.,-46.,shut)),blend)
-			var thumb_tip:Node=child.get_node_or_null("middle")
-			if thumb_tip!=null:bend(thumb_tip,deg_to_rad(lerpf(-6.,-62.,shut)),blend)
-			continue
-		var index:=finger.right(1).to_int()
-		var local:=clampf(shut*lerpf(.86,1.05,float(index)/3.),0.,1.)
-		child.rotation.y=lerp_angle(child.rotation.y,(float(index)-1.5)*spread,blend)
-		child.rotation.y=clampf(child.rotation.y,deg_to_rad(-18.),deg_to_rad(18.))
-		bend(child,deg_to_rad(lerpf(-6.,-72.,local)),blend)
-		var middle:Node=child.get_node_or_null("middle")
-		if middle!=null:bend(middle,deg_to_rad(lerpf(-4.,-88.,local)),blend)
-		var outer:Node=middle.get_node_or_null("outer") if middle!=null else null
-		if outer!=null:bend(outer,deg_to_rad(lerpf(-2.,-70.,local)),blend)
-
-func bend(joint:Node3D,target:float,blend:float)->void:
-	joint.rotation.x=lerp_angle(joint.rotation.x,clampf(target,deg_to_rad(-95.),deg_to_rad(12.)),blend)
+	var sk:Skeleton3D=hand.get_meta("skeleton")
+	var target:=Quaternion(Vector3.RIGHT,CURL_PER_JOINT*shut)
+	for bone in hand.get_meta("finger_bones"):
+		var idx:=int(bone)
+		sk.set_bone_pose_rotation(idx,sk.get_bone_pose_rotation(idx).slerp(target,blend))
 
 func clear()->void:
 	for id in slots:slots[id].queue_free()
@@ -162,82 +141,6 @@ func make_sketchfab_hand(side:String)->Node3D:
 	model.transform=Transform3D(rot.scaled(Vector3.ONE*SKETCHFAB_SCALE),rot*(-palm)*SKETCHFAB_SCALE)
 	return root
 
-func make_hand()->Node3D:
-	var root:=Node3D.new()
-	var skin:=material(Color(0.99,0.76,0.69))
-	var nail:=material(Color(1.,0.86,0.84))
-	add_mesh(root,"palm",palm_mesh(),Vector3(0,-0.004,0.006),Vector3(1.35,0.42,1.05),skin)
-	var pad:=SphereMesh.new()
-	pad.radius=0.02
-	pad.height=0.04
-	add_mesh(root,"pad",pad,Vector3(0.012,-0.01,0.012),Vector3(1.1,0.55,1.15),skin)
-	var lengths:=[0.026,0.031,0.029,0.023]
-	var radii:=[0.0074,0.0076,0.0072,0.0064]
-	for i in 4:
-		var pivot:=Node3D.new()
-		pivot.name="finger%d"%i
-		pivot.position=Vector3(-0.03+float(i)*0.02,0.001,-0.038+absf(float(i)-1.5)*0.002)
-		root.add_child(pivot)
-		var length:float=lengths[i]
-		add_segment(pivot,"base",radii[i],length,skin)
-		var middle:=Node3D.new()
-		middle.name="middle"
-		middle.position=Vector3(0,0,-length)
-		pivot.add_child(middle)
-		var mid_length:=length*.86
-		add_segment(middle,"mid",radii[i]*.88,mid_length,skin)
-		var outer:=Node3D.new()
-		outer.name="outer"
-		outer.position=Vector3(0,0,-mid_length)
-		middle.add_child(outer)
-		add_segment(outer,"tip",radii[i]*.72,length*.7,nail)
-	var thumb:=Node3D.new()
-	thumb.name="finger_thumb"
-	thumb.position=Vector3(0.038,-0.004,0.01)
-	thumb.rotation.z=deg_to_rad(28.)
-	root.add_child(thumb)
-	add_segment(thumb,"base",0.0082,0.022,skin)
-	var thumb_mid:=Node3D.new()
-	thumb_mid.name="middle"
-	thumb_mid.position=Vector3(0.002,0,-0.022)
-	thumb.add_child(thumb_mid)
-	add_segment(thumb_mid,"tip",0.0066,0.018,nail)
-	return root
-
-func palm_mesh()->SphereMesh:
-	var mesh:=SphereMesh.new()
-	mesh.radius=0.034
-	mesh.height=0.068
-	return mesh
-
-func add_segment(pivot:Node3D,part_name:String,radius:float,length:float,skin:StandardMaterial3D)->void:
-	var mesh:=CapsuleMesh.new()
-	mesh.radius=radius
-	mesh.height=length+radius*2.
-	add_mesh(pivot,part_name,mesh,Vector3(0,0,-length*0.5),Vector3.ONE,skin,deg_to_rad(-90.))
-
-func add_mesh(root:Node3D,part_name:String,mesh:Mesh,at:Vector3,scale_value:Vector3,skin:StandardMaterial3D,pitch:=0.)->void:
-	var part:=MeshInstance3D.new()
-	part.name=part_name
-	part.mesh=mesh
-	part.position=at
-	part.scale=scale_value
-	part.rotation.x=pitch
-	part.material_override=skin.duplicate()
-	part.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	root.add_child(part)
-
-func material(color:Color)->StandardMaterial3D:
-	var surface:=StandardMaterial3D.new()
-	surface.albedo_color=Color(color.r,color.g,color.b,0.)
-	surface.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
-	surface.roughness=0.46
-	surface.metallic=0.
-	surface.rim_enabled=true
-	surface.rim=0.18
-	surface.rim_tint=0.35
-	return surface
-
 func reveal(root:Node3D,amount:float)->void:
 	var shown:=clampf(amount,0.,1.)
 	root.scale=Vector3.ONE*lerpf(0.84,1.,shown)
@@ -250,7 +153,5 @@ func paint(root:Node3D,amount:float)->void:
 func paint_node(node:Node,amount:float)->void:
 	if node is MeshInstance3D and node.material_override is StandardMaterial3D:
 		var color:Color=node.material_override.albedo_color
-		if node.name=="tip":color=Color(1.,0.86,0.84,amount)
-		else:color=Color(0.99,0.76,0.69,amount)
-		node.material_override.albedo_color=color
+		node.material_override.albedo_color=Color(color.r,color.g,color.b,amount)
 	for child in node.get_children():paint_node(child,amount)

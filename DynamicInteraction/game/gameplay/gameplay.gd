@@ -1721,7 +1721,13 @@ func hand_item(id:int,point:Vector3)->Dictionary:
         var step:Vector2=contact_delta.get(id,Vector2.ZERO)
         slide=camera.global_basis.x*step.x+camera.global_basis.y*(-step.y)
         tangent=camera.global_basis.x
-    return {"id":id,"pixel":pointer_pixel(id),"point":point,"on_surface":true,"curl":curl,"aperture":clampf(1.-curl*.55,.3,1.),"normal":normal,"slide":slide,"tangent":tangent}
+    # S25 round 3: a mao de toque e a do parceiro (POV, jogador) — malha
+    # Sketchfab, nunca a geometrica. O lado vem da metade da tela do
+    # toque (esquerda/direita do jogador).
+    var side:="l"
+    var half:float=get_viewport().get_visible_rect().size.x*0.5
+    if pointer_pixel(id).x>=half:side="r"
+    return {"id":id,"pixel":pointer_pixel(id),"point":point,"on_surface":true,"curl":curl,"aperture":clampf(1.-curl*.55,.3,1.),"normal":normal,"slide":slide,"tangent":tangent,"side":side,"mesh":"sketchfab"}
 
 func surface_from_pixel(pixel:Vector2,fallback:Vector3)->Vector3:
     if camera==null:return fallback
