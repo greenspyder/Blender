@@ -1,8 +1,9 @@
 extends SceneTree
 ## S25 feedback item 7: migrar a mao do Sketchfab para a ROSE e ligar as
-## flutuantes por padrao. Verifica: (a) `partner_hands` nasce true; (b) nas
-## poses `chest` (titjob V11) e `prone` (V4) as maos de apresentacao sao os
-## slots do parceiro (-50/-51); (c) os slots -50/-51 usam a malha importada
+## flutuantes por padrao. Verifica: (a) `partner_hands` nasce true; (b) na
+## pose `prone` (V4) as maos de apresentacao sao os slots do parceiro
+## (-50/-51) — chest_close NAO mostra maos por padrao (S25 round 4,
+## decisao do dono); (c) os slots -50/-51 usam a malha importada
 ## (hands_vr.fbx) — uma so mao por slot, a outra colapsada, dedos na
 ## direcao certa e curl nos ossos — e as maos dela (-40/-41) nao criam
 ## slot (round 3: nenhuma mao dela e flutuante).
@@ -57,8 +58,9 @@ func run()->void:
 	# (a) partner_hands nasce true.
 	print("partner partner_hands ",g.adult.partner_hands)
 	check(g.adult.partner_hands==true,"partner_hands nasce true")
-	# (b) chest_close e prone usam os slots do parceiro.
-	for pos in ["chest_close","prone"]:
+	# (b) prone usa os slots do parceiro; chest_close nao mostra maos
+	# por padrao (S25 round 4, decisao do dono).
+	for pos in ["prone"]:
 		await settle(g,pos)
 		print("partner ",pos," estado peca ",g.adult.state," (ATTACHED=0)")
 		check(g.adult.state==0,"peca engajada na "+pos+" para o teste valer")
@@ -68,6 +70,10 @@ func run()->void:
 			ids.append(int(p.get("id",0)))
 		print("partner ",pos," _presentation_hands ids ",ids)
 		check(ids.has(-50) and ids.has(-51),"poses "+pos+" usam os slots do parceiro (-50/-51)")
+	await settle(g,"chest_close")
+	var chest_shown:Array=g.adult._presentation_hands()
+	print("partner chest_close _presentation_hands ids ",chest_shown)
+	check(chest_shown.is_empty(),"chest_close sem maos por padrão (S25 round 4)")
 	g.queue_free()
 	await occupy(30)
 	# (c) os slots -50/-51 usam a malha importada; -40 nao cria slot.

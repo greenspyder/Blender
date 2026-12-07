@@ -112,10 +112,11 @@ func run()->void:
 		var pts:Array=g.adult.hand_points()
 		print("present ",pos," hand_points().size() ",pts.size())
 		check(pts.is_empty(),pos+" sem mao de apresentacao")
-	# Round 3: prone e chest_close com o parceiro on mostram as
-	# flutuantes DELE (V4/V11, ids -50/-51) — ficam; com o parceiro
-	# off nao ha maos (as dela liam como apresentacao).
-	for pos in ["prone","chest_close"]:
+	# Round 3: prone com o parceiro on mostra as flutuantes DELE (V4,
+	# ids -50/-51) — ficam. S25 round 4: chest_close NAO mostra maos
+	# por padrao (decisao do dono — as duas do parceiro liam como
+	# aleatorias); com o parceiro off nao ha maos em nenhuma das duas.
+	for pos in ["prone"]:
 		await settle(g,pos)
 		var partner_pts:Array=g.adult.hand_points()
 		var ids:Array=[]
@@ -127,6 +128,10 @@ func run()->void:
 		check(partner_pts.size()==2,pos+" mostra as duas maos do parceiro")
 		check(ids.has(-50) and ids.has(-51),pos+" usa os slots do parceiro (-50/-51)")
 		check(meshes[0]=="sketchfab" and meshes[1]=="sketchfab",pos+" maos do parceiro usam a malha Sketchfab")
+	await settle(g,"chest_close")
+	var chest_pts:Array=g.adult.hand_points()
+	print("present chest_close partner_on hand_points().size() ",chest_pts.size())
+	check(chest_pts.is_empty(),"chest_close sem maos por padrão (S25 round 4)")
 	g.adult.partner_hands=false
 	for pos in ["prone","chest_close"]:
 		await settle(g,pos)

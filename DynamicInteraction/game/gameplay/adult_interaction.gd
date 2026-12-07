@@ -44,6 +44,12 @@ const TILT_POSED:=47.
 # rosto; só o ângulo se ajusta ao comprimento.
 const TIP_LENGTH:=.146
 const TIP_RISE:=.10
+# Altura do tip no decote em chest_close (S25 round 4): fração de `leg`
+# acima do ponto médio dos seios, ao longo do "up" do peito. Com 0,08
+# (~0,068 m) o tip fica no decote alto (glande junto ao pescoço em fase
+# alta, V11) e a lateral ao seio é ~0,085 m — dentro da barra de contato
+# (0,108) e da do teste de apresentação (0,1125).
+const CHEST_TIP_UP:=.08
 const DROPPED_HEIGHT:=.78
 const AIM_LIMIT:=Vector2(30.,30.)
 const HIDE_UP:=.52
@@ -136,6 +142,10 @@ const BUBUROSTO_ANCHORS:={
 	"vaginal":Vector3(0.,.111,0.),
 	"breast_l":Vector3(-.060,-.006,.130),
 	"breast_r":Vector3(.060,-.006,.130),
+	# Ponto médio dos seios (S25 round 4): a zona genérica "breast" (e a
+	# "chest" de _grip_kind) caía no fallback da Rosé — ponto atrás do
+	# peito (profundidade −0,21) — e o contato do peito nunca validava.
+	"breast":Vector3(0.,-.006,.130),
 	"glute_l":Vector3(-.112,.145,.173),
 	"glute_r":Vector3(.112,.145,.173),
 }
@@ -890,6 +900,22 @@ func _place_attached()->void:
 	# Nas demais posições de estação, a peça nasce fora do volume alvo, alinhada
 	# e apontando diretamente para ele, e avança conforme a inserção corrente.
 	if _station() and zone_mode!="":
+		# S25 round 4 (correção do dono): em chest_close a peça fica na
+		# VERTICAL, encaixada entre os seios — o defeito era o afastamento
+		# (0,209 m à frente do abdômen), não a orientação. A haste segue o
+		# "up" do peito (o decote): o tip fica no decote acima do ponto
+		# médio dos seios e a base desce pelo decote; o avanço desliza o
+		# tip para baixo pelo decote. Sem este ramo o approach genérico
+		# (câmera→alvo) apontava a haste ao longo da câmera, fora dos seios.
+		if zone_mode=="chest":
+			var chest_frame:Transform3D=_bone_frame("chest")
+			var up:Vector3=chest_frame.basis.y.normalized()
+			var fwd:Vector3=chest_frame.basis.z.normalized() if _is_buburosto() else -chest_frame.basis.z.normalized()
+			var mid:Vector3=(anchor("breast_l")+anchor("breast_r"))*.5
+			var tip_at:Vector3=mid+up*(CHEST_TIP_UP*core.leg-_pose_advance())
+			var basis:=Basis.looking_at(up,fwd).orthonormalized()
+			pivot.global_transform=Transform3D(basis,tip_at-basis*Vector3(0.,0.,-reach))
+			return
 		var lens:=_station_lens_transform()
 		var target:=_station_target()
 		var base_rest:=lens*_rest()
@@ -1151,7 +1177,14 @@ func present(kind:="oral")->void:
 		game.update_camera()
 	pivot.global_position=_present_point(present_kind)
 	var toward:Vector3=present_anchor-pivot.global_position
-	if toward.length_squared()>.0001:pivot.global_basis=Basis.looking_at(toward.normalized(),Vector3.UP).orthonormalized()
+	if toward.length_squared()>.0001:
+		if present_kind=="chest":
+			# A haste é quase vertical: o "up" do mundo é degenerado como
+			# hint (paralelo ao toward) — usar a frente do peito.
+			var fwd:Vector3=_bone_frame("chest").basis.z.normalized() if _is_buburosto() else -_bone_frame("chest").basis.z.normalized()
+			pivot.global_basis=Basis.looking_at(toward.normalized(),fwd).orthonormalized()
+		else:
+			pivot.global_basis=Basis.looking_at(toward.normalized(),Vector3.UP).orthonormalized()
 	contact=""
 	_resolve_reset()
 	_update_present_hud()
@@ -1229,9 +1262,15 @@ func _bone_frame(role:String)->Transform3D:
 
 func _present_point(kind:String)->Vector3:
 	if kind=="chest":
-		var contact:Vector3=(anchor("breast_l")+anchor("breast_r"))*.5
-		var forward:Vector3=_bone_frame("chest").basis.z.normalized() if _is_buburosto() else -_bone_frame("chest").basis.z.normalized()
-		return contact+Vector3.UP*.17*core.leg+forward*.10*core.leg
+		# S25 round 4: o ponto apresentado é o PIVÔ da peça encaixada —
+		# mesmo ajuste da estação (ver _place_attached): tip no decote
+		# acima do ponto médio dos seios, haste ao longo do "up" do
+		# peito. O ponto antigo (mundo UP + frente do peito) caía 0,209 m
+		# à frente do abdômen, fora dos seios, e falhava o teste de
+		# apresentação (lateral 0,122–0,209 m contra a barra 0,1125).
+		var mid:Vector3=(anchor("breast_l")+anchor("breast_r"))*.5
+		var up:Vector3=_bone_frame("chest").basis.y.normalized()
+		return mid+up*(CHEST_TIP_UP*core.leg-_tip_reach())
 	var mouth:=anchor("oral")
 	var face_fwd:Vector3=_bone_frame("head").basis.z.normalized()
 	var away:Vector3=face_fwd
@@ -1546,7 +1585,17 @@ func _overlap_kind()->String:
 	return best
 
 func _zone(kind:String)->Dictionary:
-	var role:="head" if kind=="oral" else ("chest" if kind=="breast" else "pelvis")
+	# S25 round 4: os seios medem no quadro do PEITO, como `anchor()` —
+	# o local dos seios é do peito nas duas personagens (Y≈0, Z=frente
+	# do peito). O `role` antigo ("pelvis" para breast_l/r, só "breast"
+	# caía no peito) interpretava o mesmo local no osso da pelve e o
+	# ponto caía na altura da pelve, atrás (y=0,969, z=−0,144 em
+	# chest_close) — a peça encaixada no decote media lateral 0,206 m
+	# de um ponto que não é o seio, e o contato nunca lia breast_l/r.
+	# A zona "chest" (a que `_grip_kind` devolve no modo apresentado)
+	# é o mesmo ponto médio dos seios.
+	if kind=="chest":kind="breast"
+	var role:="head" if kind=="oral" else ("chest" if kind=="breast" or kind.begins_with("breast") else "pelvis")
 	var id:int=int(core.ids.get(role,-1))
 	if id<0:return {}
 	var local:Vector3=oral_local if kind=="oral" else _anchor_local(kind)
@@ -2731,20 +2780,14 @@ func _presentation_hands()->Array:
 		# oral (V7: uma mao, dela; V10: nenhuma). Sem o ramo, a low_front
 		# cai no seguidor de braco `_follow_oral_grip` — a mao real dela
 		# (L do jogo, curl por `auto_hold`), nunca uma flutuante.
-		# S25 round 3: no `chest` sem o parceiro nao ha maos — as dela
-		# nos seios (V11 mostra as do parceiro; V3, as dela, e escolha
-		# de produto F4, nao o padrao) liam como apresentacao. Com
-		# partner_hands on, as flutuantes do parceiro ficam (V11).
+		# S25 round 4 (decisão do dono): em chest_close NÃO há mãos por
+		# padrão — as duas flutuantes do parceiro nos seios (V11) liam
+		# como duas mãos aleatórias na frontal. O ramo "chest" FOI
+		# REMOVIDO. Pressionar os seios ao redor da haste continua
+		# possível como interação opcional do usuário (toque em breast_l/r
+		# → mão −42 + dent por lado, via begin_touch), não como padrão.
 		# `surface` esta depreciada e nao mostra maos: as dela ali eram
 		# flutuantes sem braco, proibidas pela diretiva do dono.
-		"chest":
-			if partner_hands:
-				for side in [-1.,1.]:
-					var kind:="breast_l" if side<0. else "breast_r"
-					var point:Vector3=anchor(kind)+right*side*.03*float(core.leg)+ahead*.01*float(core.leg)
-					# N5 item 3: no modo parceiro a pegada do titjob e das maos
-					# flutuantes (V11), nos mesmos alvos e curl.
-					result.append(_hand_partner(point,(point-_view_anchor()).normalized(),.4,side))
 		# S25 round 3: os ramos "chair"/"stand" (duas maos nos quadris)
 		# e "chair_lean" (duas maos no encosto) FORAM REMOVIDOS — nenhum
 		# video mostra essas maos flutuando. V2 mostra UMA mao dela no
