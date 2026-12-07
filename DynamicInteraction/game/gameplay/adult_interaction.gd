@@ -2679,7 +2679,7 @@ func _presentation_hands()->Array:
 			for side in [-1.,1.]:
 				var kind:="glute_l" if side<0. else "glute_r"
 				var point:Vector3=anchor(kind)+right*side*.03*float(core.leg)
-				result.append(_hand_side(point,(_view_anchor()-point).normalized(),.55,side))
+				result.append(_hand_actor(point,(_view_anchor()-point).normalized(),.55,side,partner_hands))
 		"low":
 			var mouth:Vector3=anchor("oral")
 			for side in [-1.,1.]:
@@ -2698,7 +2698,10 @@ func _presentation_hands()->Array:
 				var lat:float=.03 if pose=="chest" else .08
 				var fwd:float=.01 if pose=="chest" else .12
 				var point:Vector3=anchor(kind)+right*side*lat*float(core.leg)+ahead*fwd*float(core.leg)+Vector3.DOWN*drop*float(core.leg)
-				result.append(_hand_side(point,(point-_view_anchor()).normalized(),.4,side))
+				# N5 item 3: no modo parceiro a pegada do titjob e das maos
+				# flutuantes (V11), nos mesmos alvos e curl; `surface` fica
+				# sempre com ela (pose depreciada, fora da experiencia).
+				result.append(_hand_actor(point,(point-_view_anchor()).normalized(),.4,side,partner_hands and pose=="chest"))
 		"chair","stand":
 			var hip:Vector3=anchor("vaginal")
 			for side in [-1.,1.]:
@@ -2813,6 +2816,20 @@ var hand_counter:=0
 const HAND_ID_L:=-40
 const HAND_ID_R:=-41
 const HAND_ID_TOUCH:=-42
+## Maos flutuantes do parceiro (N5 item 3, modo POV): ids fixos no espaco
+## de ids de mao do adulto, sem colisao com os dela (-40/-41/-42) nem com
+## os ids de toque do jogador (>=0 ou -99). Ressalva (mesma classe do D7
+## do item 2): o fallback de _hand() cunharia -50 com hand_counter=10 —
+## hoje sem call site, como no item 2; se um dia voltar a ser usado, os
+## ids fixos tem de sair do alcance dele. O lado segue a convencao do
+## jogo, como o driver: "l" = a mao que pressiona breast_l/glute_l.
+const HAND_ID_PARTNER_L:=-50
+const HAND_ID_PARTNER_R:=-51
+## Modo POV do titjob (V11) e do prone (V4): com partner_hands=true, nas
+## poses `chest` e `prone` as maos de apresentacao sao as flutuantes do
+## parceiro, nao as dela — mesmos alvos e curls medidos; as maos dela
+## (malha, bracos fisicos) ficam onde estao (lados/chao). Default off = V3.
+var partner_hands:=false
 func _hand(point:Vector3,normal:Vector3,curl:float,id:int=-1,side:String="")->Dictionary:
 	if id==-1:
 		hand_counter=(hand_counter+1)%900
@@ -2823,6 +2840,19 @@ func _hand(point:Vector3,normal:Vector3,curl:float,id:int=-1,side:String="")->Di
 ## do loop (-1 = L do jogo, +1 = R do jogo).
 func _hand_side(point:Vector3,normal:Vector3,curl:float,side:float)->Dictionary:
 	return _hand(point,normal,curl,HAND_ID_L if side<0. else HAND_ID_R,"l" if side<0. else "r")
+
+## Atalho para as maos flutuantes do parceiro: mesmo `side` do loop, ids
+## proprios (-50/-51) para o `procedural_hands.sync` as seguir como slots
+## separados das dela — sem braco, sem gravidade, sem acoplamento.
+func _hand_partner(point:Vector3,normal:Vector3,curl:float,side:float)->Dictionary:
+	return _hand(point,normal,curl,HAND_ID_PARTNER_L if side<0. else HAND_ID_PARTNER_R,"l" if side<0. else "r")
+
+## Escolhe o ator da mao de apresentacao: parceiro (flutuante, V11/V4) ou
+## ela (V3), nos mesmos alvos e curls medidos. So as poses `chest` e
+## `prone` tem ator parceiro; `surface` (depreciada) fica sempre com ela.
+func _hand_actor(point:Vector3,normal:Vector3,curl:float,side:float,partner:bool)->Dictionary:
+	if partner:return _hand_partner(point,normal,curl,side)
+	return _hand_side(point,normal,curl,side)
 
 func _apply_morph(name:String,value:float)->void:
 	for item in morph_cache.get(name,[]):
