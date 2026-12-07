@@ -23,20 +23,16 @@ func run()->void:
 	check(g.ready_to_pose and g.core.bodies.size()==16,"jogo inicia com corpo articulado")
 	var adult:Node=g.adult
 	check(adult!=null and adult.pivot.get_parent()==g.camera,"pênis anexado à câmera")
-	var attached:Transform3D=adult.pivot.global_transform
-	adult.detach()
-	check(adult.state==adult.State.DETACHED and adult.pivot.get_parent()==root,"desprender move para a raiz")
-	check(absf(adult.pivot.global_position.x-attached.origin.x)<.02 and absf(adult.pivot.global_position.z-attached.origin.z)<.02,"desprender conserva o plano")
-	check(adult.pivot.global_position.y<attached.origin.y-.45,"desprender desce da altura da visão")
+	# S25 round 4: soltar/desengatar sumiu — a peça fica sempre engajada.
+	check(not adult.has_method("detach"),"sem detach()")
+	check(not adult.has_method("reattach"),"sem reattach()")
+	check(not adult.has_method("toggle_attach"),"sem toggle_attach()")
+	check(adult.get("detach_button")==null,"sem botão Soltar")
+	check(adult.pivot.get_parent()==g.camera,"a peça nasce presa à câmera")
 	g.framing.eye+=Vector3(.8,0.,.6)
 	g.update_camera()
 	await occupy(3)
-	var before:Vector3=g.camera.global_position
-	adult.reattach()
-	await occupy(2)
-	check(adult.pivot.get_parent()==g.camera,"reanexar devolve à câmera")
-	check(g.camera.global_position.distance_to(adult.pivot.global_position)<.8,"reanexar traz a câmera para junto do ponto solto")
-	check(g.camera.global_position.distance_to(before)>.05,"câmera realmente se deslocou no retorno")
+	check(adult.pivot.get_parent()==g.camera,"mover a câmera não solta a peça")
 	g.framing.pitch=-60.
 	g.update_camera()
 	adult.step(.016)

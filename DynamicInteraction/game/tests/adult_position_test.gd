@@ -53,7 +53,7 @@ func run()->void:
 	var mouth:Vector3=adult.anchor("oral")
 	var tip:Vector3=adult.tip.global_position
 	var zone:Dictionary=adult._zone("oral")
-	print("depurar oral · estado ",adult.state," · sensor ",adult.sensor.get_overlapping_bodies().size()," · lateral ",zone.lateral," · prof ",zone.depth," · dentro ",adult.oral_inside," · avanço ",adult.oral_advance()," · boca ",adult.oral_gape," · tip ",tip," · boca ",mouth," · olho ",g.camera.global_position," · cara ",(adult._bone_frame("head").basis.z.normalized().y))
+	print("depurar oral · sensor ",adult.sensor.get_overlapping_bodies().size()," · lateral ",zone.lateral," · prof ",zone.depth," · dentro ",adult.oral_inside," · avanço ",adult.oral_advance()," · boca ",adult.oral_gape," · tip ",tip," · boca ",mouth," · olho ",g.camera.global_position," · cara ",(adult._bone_frame("head").basis.z.normalized().y))
 	check(g.camera.global_position.distance_to(tip)<1.02,"a câmera enquadra o tip sem colar nele")
 	check(g.camera.global_position.distance_to(mouth)>.30,"a câmera fica afastada da boca")
 	check(tip.distance_to(mouth)<.12,"o tip cai na boca")
@@ -110,17 +110,16 @@ func run()->void:
 	g.framing.station_pitch=0.
 	await occupy(3)
 
-	# Soltar a peça com a posição oral ativa ------------------------------
+	# Soltar sumiu (S25 round 4): a peça fica engajada na posição oral.
+	check(not adult.has_method("toggle_attach"),"sem toggle_attach")
+	check(not adult.has_method("detach"),"sem detach()")
+	check(not adult.has_method("reattach"),"sem reattach()")
+	check(adult.get("detach_button")==null,"sem botão Soltar")
 	var parked:Vector3=adult.pivot.global_position
-	adult.toggle_attach()
-	check(adult.state==adult.State.DETACHED,"soltar funciona na posição oral")
-	check(adult.pivot.global_position.distance_to(parked)<.02,"soltar deixa a peça à frente da boca")
 	await occupy(8)
-	check(g.camera.global_position.distance_to(adult.pivot.global_position)>.20,"a peça solta sai de cima da câmera")
-	adult.toggle_attach()
-	await occupy(14)
-	check(adult.state==adult.State.ATTACHED,"soltar de novo reata a peça na posição")
-	check(adult.contact=="oral","o encaixe oral volta depois de reatar")
+	check(adult.pivot.global_position.distance_to(parked)<.02,"a peça engajada não sai do lugar")
+	check(adult.contact=="oral","o encaixe oral continua sem soltar")
+	check(adult.pivot.get_parent()==g.camera,"a peça continua presa à câmera")
 	g.framing.aim_view(Vector2(2000.,0.))
 	check(is_equal_approx(g.framing.station_yaw,-g.framing.STATION_YAW),"o ajuste de mira é limitado")
 	g.framing.aim_view(Vector2(-2000.,0.))
@@ -153,7 +152,7 @@ func run()->void:
 	var top:Vector3=adult.anchor("vaginal")
 	var zone_rear:Dictionary=adult._zone("vaginal")
 	var back:Vector3=adult.rear_horizontal()
-	print("depurar traseira · estado ",adult.state," · lateral ",zone_rear.lateral," · prof ",zone_rear.depth," · tip ",adult.tip.global_position," · vagina ",top," · olho ",g.camera.global_position," · espalhar ",adult.spread)
+	print("depurar traseira · lateral ",zone_rear.lateral," · prof ",zone_rear.depth," · tip ",adult.tip.global_position," · vagina ",top," · olho ",g.camera.global_position," · espalhar ",adult.spread)
 	check((g.camera.global_position-hip).dot(back)>.25,"a câmera fica atrás das nádegas")
 	check(g.camera.global_position.y>hip.y,"a câmera olha de cima")
 	check(adult.tip.global_position.distance_to(top)<.12,"o tip cai na vagina")
@@ -166,21 +165,17 @@ func run()->void:
 	check(pelvis_scale.x>1.001,"o volume do quadril sobe")
 	check(is_finite(g.core.rms) and g.core.bodies.size()==16,"o corpo continua íntegro")
 
-	# Desprender continua funcionando -----------------------------------
+	# Sem desprender (S25 round 4): a peça fica engajada na traseira.
 	var held_point:Vector3=adult.pivot.global_position
-	adult.detach()
-	check(adult.state==adult.State.DETACHED,"a posição não quebra o detach")
-	check(adult.pivot.global_position.distance_to(held_point)<.02,"soltar não joga a peça para o chão na posição")
 	await occupy(6)
-	check(adult.tip.global_position.distance_to(adult.anchor("vaginal"))<.20,"a peça solta continua no encaixe")
-	print("depurar solta · estado ",adult.state," · dist vagina ",adult.tip.global_position.distance_to(adult.anchor("vaginal")))
-	adult.reattach()
-	await occupy(6)
-	check(adult.state==adult.State.ATTACHED and adult.pivot.get_parent()==g.camera,"a posição permite reatar a peça")
+	check(adult.pivot.global_position.distance_to(held_point)<.02,"a peça engajada não sai do lugar na posição")
+	check(adult.tip.global_position.distance_to(adult.anchor("vaginal"))<.20,"a peça engajada continua no encaixe")
+	print("depurar engajada · dist vagina ",adult.tip.global_position.distance_to(adult.anchor("vaginal")))
+	check(adult.pivot.get_parent()==g.camera,"a peça continua presa à câmera")
 	g.select_position("free")
 	await wait_pose(g,"free")
 	await occupy(6)
-	check(adult.state==adult.State.ATTACHED,"voltar à posição livre reanexa a peça")
+	check(adult.pivot.get_parent()==g.camera,"voltar à posição livre mantém a peça na câmera")
 	check(g.positions.id=="free" and adult.zone_mode=="" and not g.framing.station,"livre limpa a estação e o modo")
 	check(g.composer.base==6 or g.composer.base==3,"sair mantém a base para ajuste")
 	var cam:Vector3=g.camera.global_position

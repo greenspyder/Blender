@@ -1,5 +1,5 @@
 extends SceneTree
-## Agachar conserva o plano e a visão. O objeto solto desce.
+## Agachar conserva o plano e a visão.
 
 func _initialize()->void:
 	var failures:PackedStringArray=[]
@@ -45,12 +45,9 @@ func _view(failures:PackedStringArray)->void:
 	expect(failures,tip.y>12. and tip.y<view.y-12. and base.y>12. and base.y<view.y-12.,"fixo, a base e a ponta cabem na visão")
 	expect(failures,absf(tip.y-base.y)>view.y*.05,"a visão normal mostra mais que uma fatia")
 	var before:float=adult.pivot.global_position.y
-	var holder:=Node3D.new()
-	root.add_child(holder)
-	current_scene=holder
-	adult.game=holder
-	adult.detach()
-	expect(failures,adult.pivot.global_position.y<before-.4,"solto fica abaixo da visão")
+	# S25 round 4: sem detach — a peça fica presa à câmera e não cai.
+	expect(failures,not adult.has_method("detach"),"sem detach()")
+	expect(failures,adult.pivot.global_position.y>=before-.01,"engajada, a peça não cai da visão")
 	print("Altura do jogador · ",failures.size())
 	for item in failures:print(" - ",item)
 	quit(0 if failures.is_empty() else 1)

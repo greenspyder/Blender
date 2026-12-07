@@ -69,8 +69,7 @@ func run()->void:
 		await occupy(200)
 	# low_front: o ramo "low" nao produz mais maos.
 	await settle(g,"low_front")
-	print("present low_front estado peca ",g.adult.state," (ATTACHED=0)")
-	check(g.adult.state==0,"peca engajada na low_front para o teste valer")
+	check(g.adult.pivot.get_parent()==g.camera,"peca engajada na low_front para o teste valer")
 	var shown:Array=g.adult._presentation_hands()
 	print("present low_front _presentation_hands().size() ",shown.size())
 	check(shown.is_empty(),"ramo low nao produz mais maos de apresentacao")
@@ -90,21 +89,15 @@ func run()->void:
 	var gap_oral:float=await palm_gap(g)
 	print("present oral palma real -> grip %.3f m"%gap_oral)
 	check(gap_oral>=0. and gap_oral<.10,"a palma real dela chega ao grip na oral")
-	# Round 3: oral SOLTA nao tem par ladeando nem grip flutuante —
-	# a mao real dela segue a haste solta. Nao e o que o dono viu desta
-	# vez (a peca estava engajada), mas o par solto e apresentacao pelo
-	# mesmo principio. A peca solta reengaja sozinha; o gap vale nos
-	# dois estados (o ponto segue o estado).
-	g.adult.detach()
-	await occupy(30)
+	# S25 round 4: sem peça solta — a palma real dela segue a haste
+	# engajada. A segunda janela do palm_gap media o MESMO estado
+	# engajado (a premissa dela — o ciclo soltar/reatar — sumiu com o
+	# detach); o mínimo numa janela varia 0,06–0,27 m entre janelas
+	# e a repetição não afirma nada novo. Fica a medida única acima.
+	check(not g.adult.has_method("detach"),"sem detach()")
 	var loose_oral:Array=g.adult.hand_points()
-	print("present oral solta hand_points().size() ",loose_oral.size()," estado ",g.adult.state)
-	check(loose_oral.is_empty(),"oral solta nao mostra mao flutuante")
-	var gap_loose:float=await palm_gap(g)
-	print("present oral solta palma real -> ponto %.3f m"%gap_loose)
-	check(gap_loose>=0. and gap_loose<.15,"a palma real dela segue a haste solta")
-	g.adult.reattach()
-	await occupy(30)
+	print("present oral hand_points().size() ",loose_oral.size())
+	check(loose_oral.is_empty(),"oral nao mostra mao flutuante")
 	# Round 3: demais poses de estacao nao tem mao legada — nenhum
 	# video mostra maos na peca em rear (V15/V5), chair ou stand_lean.
 	for pos in ["rear","chair","stand_lean"]:
@@ -139,30 +132,21 @@ func run()->void:
 		print("present ",pos," partner_off hand_points().size() ",off_pts.size())
 		check(off_pts.is_empty(),pos+" sem maos dela com partner_hands off")
 	g.adult.partner_hands=true
-	# Round 3: low_front solta, como a oral — nenhuma flutuante; a palma
-	# real dela segue a haste solta.
+	# S25 round 4: sem peça solta — nenhuma flutuante na low_front.
+	# A segunda janela do palm_gap media o mesmo estado engajado
+	# (premissa do ciclo soltar/reatar sumiu com o detach); fica a
+	# medida única da seção low_front acima.
 	await settle(g,"low_front")
-	g.adult.detach()
-	await occupy(30)
 	var loose_low:Array=g.adult.hand_points()
-	print("present low_front solta hand_points().size() ",loose_low.size())
-	check(loose_low.is_empty(),"low_front solta nao mostra mao flutuante")
-	var gap_low_loose:float=await palm_gap(g)
-	print("present low_front solta palma real -> ponto %.3f m"%gap_low_loose)
-	check(gap_low_loose>=0. and gap_low_loose<.15,"a palma real dela segue a haste solta na low_front")
-	g.adult.reattach()
-	await occupy(30)
+	print("present low_front hand_points().size() ",loose_low.size())
+	check(loose_low.is_empty(),"low_front nao mostra mao flutuante")
 	# Fora de pose (livre) nao ha mais par generico: nenhuma mao DELA
 	# e flutuante em nenhum estado.
 	g.select_position("free")
 	await occupy(60)
-	g.adult.detach()
-	await occupy(30)
 	var loose_free:Array=g.adult.hand_points()
-	print("present livre solta hand_points().size() ",loose_free.size())
-	check(loose_free.is_empty(),"livre solta nao mostra mao flutuante")
-	g.adult.reattach()
-	await occupy(30)
+	print("present livre hand_points().size() ",loose_free.size())
+	check(loose_free.is_empty(),"livre nao mostra mao flutuante")
 	g.queue_free()
 	await occupy(30)
 	for suffix in ["-poses.cfg","-muscles.cfg"]:

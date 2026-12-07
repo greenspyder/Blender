@@ -62,8 +62,7 @@ func run()->void:
 	# por padrao (S25 round 4, decisao do dono).
 	for pos in ["prone"]:
 		await settle(g,pos)
-		print("partner ",pos," estado peca ",g.adult.state," (ATTACHED=0)")
-		check(g.adult.state==0,"peca engajada na "+pos+" para o teste valer")
+		check(g.adult.pivot.get_parent()==g.camera,"peca engajada na "+pos+" para o teste valer")
 		var shown:Array=g.adult._presentation_hands()
 		var ids:Array=[]
 		for p in shown:

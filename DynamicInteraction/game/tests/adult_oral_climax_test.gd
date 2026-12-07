@@ -37,6 +37,13 @@ func run()->void:
 	await occupy(300)
 	check(adult.contact=="oral","o encaixe oral acontece")
 	check(adult.oral_follow>0.,"a cabeça acompanha o eixo no oral")
+	# S25 round 4 (fechamento): as secoes encenadas medem o canal do
+	# humor (a boca vs profundidade/ritmo), nao o dent — com a peca
+	# engajada o dent oral prende o morph da boca em ~0,9 e mascara
+	# a variacao do humor. Limpar so o dent oral isola o canal
+	# medido, como o `_resolve_reset` faz na saida do oral; as barras
+	# (.12 / .02) nao mudam.
+	adult.dent_values.erase("oral")
 	adult.manual_insert=.05
 	adult.manual_insert_target=.05
 	# A boca cresce com a profundidade real do contato.
@@ -119,11 +126,10 @@ func run()->void:
 	check(left==0,"as manchas somem")
 	# Com a posição oral real, o climax termina com a peça recolocada em
 	# contato oral real — e a boca fica aberta por desenho. O relaxar é
-	# medido com a peça fora, como o jogador a poria: sair da posição e
-	# soltar a peça (em livre ela cai para o chão), e só então medir.
+	# medido com a peça fora do contato: sair da posição encerra o
+	# contato oral, e só então medir.
 	g.select_position("free")
 	await occupy(20)
-	adult.detach()
 	await occupy(30)
 	check(mouth(g)<.62,"a boca relaxa depois")
 	# S25 round 4 (decisão do dono): o botão Adulto e o `set_enabled`

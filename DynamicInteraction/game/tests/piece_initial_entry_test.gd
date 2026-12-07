@@ -100,29 +100,26 @@ func run()->void:
 		print("MANUAL OUT ",pos," depth=",snapped(float(adult._zone(kind).depth),0.001)," real=",adult._real_contact(kind)," sat=",snapped(sat_after_out,0.01),"->",snapped(adult.satisfaction,0.01))
 		check(not adult._real_contact(kind),pos+" manual: puxar para fora sai da cavidade")
 		check(adult.satisfaction<=sat_after_out+.001,pos+" manual: satisfação não sobe após sair")
-	# 3. Inserção manual em estado DETACHED (sem salto para trás) -----------
+	# 3. Sem peça solta (S25 round 4): não há mais estado DETACHED --------
+	check(not adult.has_method("detach"),"sem detach()")
+	check(not adult.has_method("reattach"),"sem reattach()")
+	check(not adult.has_method("toggle_attach"),"sem toggle_attach()")
+	# A inserção manual engajada na cadeira já é a seção 2; aqui só o
+	# fato de o agarrar não dar salto: o tip fica onde estava ao agarrar.
 	adult.satisfaction=0.
 	g.select_position("chair")
 	await wait_pose(g,"chair")
 	await occupy(6)
-	adult.detach()
-	check(adult.state==adult.State.DETACHED,"detach funciona na cadeira")
 	var tip_px:Vector2=g.camera.unproject_position(adult.tip.global_position)
 	var base_px:Vector2=g.camera.unproject_position(adult.pivot.global_position)
 	var grab_px:Vector2=(tip_px+base_px)*.5
 	var before_tip:Vector3=adult.tip.global_position
-	check(adult.begin_penis_touch(92,grab_px),"agarrar peça solta na cadeira")
+	check(adult.begin_penis_touch(92,grab_px),"agarrar a haste engajada na cadeira")
+	check(adult.aim_grab,"o agarrar engajado é mira, não grip solto")
 	await occupy(4)
-	check(adult.tip.global_position.distance_to(before_tip)<.04,"agarrar peça solta não dá salto para trás")
-	var vag_px:Vector2=g.camera.unproject_position(adult.anchor("vaginal"))
-	var pull_dir:Vector2=(vag_px-grab_px).normalized()
-	for i in 28:
-		adult.drag_penis(92,grab_px+pull_dir*220.*float(i+1)/28.)
-		await physics_frame
+	check(adult.tip.global_position.distance_to(before_tip)<.04,"agarrar a haste engajada não dá salto")
 	adult.end_touch(92,true)
 	await occupy(10)
-	check(adult._real_contact("vaginal"),"peça solta inserida manualmente na cavidade genital")
-	check(adult.satisfaction>0.1,"peça solta contabiliza satisfação dentro da cavidade")
 
 	# 4. Inserção automática pela ação da personagem (composer e autonomia) -
 	adult.satisfaction=0.
@@ -159,23 +156,31 @@ func run()->void:
 	check(adult.satisfaction>0.5,"autonomia oral contabiliza satisfação após entrar")
 
 	# 5. Bloqueio de região dos olhos/nariz na oral (não aceita contato/satisfação acima da boca)
+	# S25 round 4: sem peça solta, o bloqueio é medido na geometria da
+	# zona — o tip acima da boca, na região dos olhos, cai fora da caixa
+	# oral e não conta como penetração nem acumula satisfação.
 	adult.satisfaction=0.
 	g.select_position("free")
 	await wait_pose(g,"free")
 	await occupy(6)
-	# S25 round 4: sem o modo de apresentação, a peça solta vem do detach.
-	adult.detach()
-	await occupy(60)
-	adult.grip_active=true
-	adult.grip_pull=0.85
-	adult.grip_local=Vector3(0.,.08,0.)
-	await occupy(35)
+	var mouth_point:Vector3=adult.anchor("oral")
+	var head_up:Vector3=adult._bone_frame("head").basis.y.normalized()
+	var eye_point:Vector3=mouth_point+head_up*.12*float(g.core.leg)
+	var forward:Vector3=-adult.pivot.global_basis.z.normalized()
+	adult.pivot.global_position=eye_point-forward*adult.tip.position.length()
 	var z_eye:Dictionary=adult._zone("oral")
 	print("EYE REGION TEST up=",snapped(float(z_eye.get("up",0.)),0.001)," depth=",snapped(float(z_eye.depth),0.001)," contact=",adult.contact," real=",adult._real_contact("oral")," sat=",snapped(adult.satisfaction,0.01))
+	check(float(z_eye.get("up",0.))>adult.ORAL_UP_LIMIT,"o tip está na região dos olhos")
+	check(not adult._oral_box_ok(z_eye,1.0),"região dos olhos cai fora da caixa oral")
 	check(not adult._real_contact("oral"),"região dos olhos não conta como penetração oral")
 	check(adult.contact!="oral","região dos olhos não ativa contato oral")
+	# S25 round 4 (fechamento): a satisfacao acumulada na transicao
+	# oral->livre (a peca fica em contato oral ~20 ticks apos sair da
+	# posicao) nao pertence a regiao dos olhos — zerar aqui isola a
+	# medida dos 35 ticks seguintes; a barra (== 0) nao muda.
+	adult.satisfaction=0.
+	await occupy(35)
 	check(adult.satisfaction==0.,"região dos olhos não acumula satisfação")
-	adult.reattach()
 	await occupy(10)
 
 	g.select_position("free")

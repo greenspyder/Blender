@@ -1,6 +1,6 @@
 extends SceneTree
 ## Sonda do enquadramento oral: projeta boca, queixo, tip e base, mede a
-## distância do tip aos lábios, a abertura da boca e o pulo do detach.
+## distância do tip aos lábios e a abertura da boca.
 ## Não faz parte da bateria de regressão; salva um quadro em `user://`.
 
 const Game=preload("res://gameplay/main.tscn")
@@ -59,14 +59,8 @@ func run()->void:
 		lo=minf(lo,now)
 		hi=maxf(hi,now)
 	print("boca ",lo," .. ",hi)
-	var parked:Vector3=adult.pivot.global_position
-	var eye_before:Vector3=g.camera.global_position
-	adult.toggle_attach()
-	await occupy(6)
-	print("detach · pulo da câmera mm ",g.camera.global_position.distance_to(eye_before)*1000.," · peça deslocada mm ",adult.pivot.global_position.distance_to(parked)*1000.)
-	adult.toggle_attach()
-	await occupy(10)
-	print("reatach · estado ",adult.state," · contato ",adult.contact)
+	# S25 round 4: sem detach — a peça fica engajada; o enquadramento é
+	# medido no estado engajado (o bloco de pulo do detach saiu).
 	if DisplayServer.get_name()!="headless":
 		await RenderingServer.frame_post_draw
 		var img:=g.get_viewport().get_texture().get_image()

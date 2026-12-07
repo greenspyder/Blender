@@ -26,14 +26,14 @@ func run()->void:
 	check(not adult.has_method("leave_present"),"sem leave_present()")
 	check(adult.get("present_button")==null,"sem botão Apresentar")
 	check(adult.get("present_kind")==null,"sem present_kind")
-	check(not adult.State.has("PRESENTED"),"sem estado PRESENTED")
-	check(adult.State.has("ATTACHED"),"ATTACHED continua")
+	# Sem enum de estado (S25 round 4: DETACHED sumiu junto com o botão
+	# Soltar) — o engajado é o pai do pivô ser a câmera.
+	check(adult.pivot.get_parent()==g.camera,"a peça nasce engajada")
 	var hud_buttons:Array=adult.hud.find_children("*","Button",true,false)
 	var presented_button:=false
 	for b in hud_buttons:
 		if str(b.text) in ["Apresentar","Trocar"]:presented_button=true
 	check(not presented_button,"o HUD não tem botão de apresentação")
-	check(adult.state==adult.State.ATTACHED,"a peça nasce engajada")
 	check(not adult.depth_bar.visible,"a barra de profundidade some sem agarre")
 	# O que sobrevive: a mira da peça engajada e a ereção por satisfação.
 	var aim_px:Vector2=g.camera.unproject_position(adult.tip.global_position)
