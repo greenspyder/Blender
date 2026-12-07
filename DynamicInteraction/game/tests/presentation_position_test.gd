@@ -32,7 +32,7 @@ func run()->void:
 	root.add_child(g)
 	await occupy(220)
 	check(g.ready_to_pose,"jogo inicia")
-	check(g.positions.list().size()==10,"o registro lista as cinco apresentações, a variante chair_lean (N3/R6), as três anteriores e a depreciada")
+	check(g.positions.list().size()==10,"o registro lista dez posições (oito jogáveis + surface e chair_lean depreciadas)")
 	for spec in SPECS:
 		var id:String=spec.id
 		g.select_position(id)

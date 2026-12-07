@@ -106,10 +106,8 @@ func run()->void:
 	g.adult.reattach()
 	await occupy(30)
 	# Round 3: demais poses de estacao nao tem mao legada — nenhum
-	# video mostra maos na peca em rear (V15/V5), chair, stand_lean
-	# ou chair_lean (V2 mostra UMA mao dela no encosto, que so existe
-	# com o braco alcancando — item aberto).
-	for pos in ["rear","chair","stand_lean","chair_lean"]:
+	# video mostra maos na peca em rear (V15/V5), chair ou stand_lean.
+	for pos in ["rear","chair","stand_lean"]:
 		await settle(g,pos)
 		var pts:Array=g.adult.hand_points()
 		print("present ",pos," hand_points().size() ",pts.size())

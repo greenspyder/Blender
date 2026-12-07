@@ -35,7 +35,10 @@ const POSITIONS:={
 	# Variante da cadeira (N3/V2): ajoelhada de frente para o encosto, tronco
 	# inclinado sobre ele. Mesma base de ajoelhar da oral (6), mesmo quadro
 	# da cadeira; o encosto e corpo estatico com altura/posicao conhecidas.
-	"chair_lean":{"name":"Cadeira no encosto","primary":"vaginal","base":6,"zoom":1.05,"reach":.52,"height":.10,"floor":.08,"push":.085,"face":"back","pose":"chair_lean","variant_of":"chair"},
+	# S25 round 4 (decisao do dono, ZIP e94a5d2): DEPRECIADA — "cadeira no
+	# encosto" toda bugada; trabalhar com o que ja temos. Mesmo padrao da
+	# D5/Surface: o registro a preserva, mas nao e jogavel por nenhum caminho.
+	"chair_lean":{"name":"Cadeira no encosto","primary":"vaginal","base":6,"zoom":1.05,"reach":.52,"height":.10,"floor":.08,"push":.085,"face":"back","pose":"chair_lean","variant_of":"chair","deprecated":true},
 	"low_front":{"name":"Frontal baixa","primary":"oral","base":2,"zoom":.92,"reach":.44,"height":.02,"floor":.06,"push":.085,"shift":.02,"face":"front","pose":"low"},
 	"prone":{"name":"De bruços elevada","primary":"vaginal","base":8,"zoom":1.15,"reach":.42,"height":-.06,"floor":.04,"push":.085,"face":"back","pose":"prone"},
 	"stand_lean":{"name":"Em pé inclinada","primary":"vaginal","base":0,"zoom":1.15,"reach":.56,"height":.04,"floor":.10,"push":.085,"face":"back","pose":"stand"},

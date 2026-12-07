@@ -31,17 +31,17 @@ func run()->void:
 	check(g.ready_to_pose,"jogo inicia")
 	# O boot pode restaurar a posição de um save anterior; partir de livre.
 	g.select_position("free")
-	await occupy(20)
+	await wait_pose(g,"free")
 	check(g.positions.id=="free","o teste parte de livre")
 	# Registro preservado: list() continua completo, com a surface.
 	var keys:Array=g.positions.list()
-	check(keys.size()==10,"o registro continua com as dez posições (nove + chair_lean, variante N3/R6)")
+	check(keys.size()==10,"o registro continua com as dez posições (oito jogáveis + surface e chair_lean depreciadas)")
 	check(keys.has("surface"),"a surface continua no registro")
 	check(g.positions.is_deprecated("surface"),"a surface está marcada como depreciada")
 	for key in keys:
-		if key!="surface":check(not g.positions.is_deprecated(key),key+" não está depreciada")
+		if key not in ["surface","chair_lean"]:check(not g.positions.is_deprecated(key),key+" não está depreciada")
 	var playable:Array=g.positions.list_playable()
-	check(playable.size()==9,"a lista jogável tem nove posições (oito + chair_lean)")
+	check(playable.size()==8,"a lista jogável tem oito posições (surface e chair_lean fora)")
 	check(not playable.has("surface"),"a lista jogável exclui a surface")
 	# Menu: o botão da surface existe, desabilitado e marcado.
 	var buttons:Array=g.interface.actions.positions
@@ -53,7 +53,7 @@ func run()->void:
 		check(b.disabled,"o botão da surface está desabilitado")
 		check(str(b.text).contains("depreciada"),"o botão da surface diz depreciada")
 		for i in buttons.size():
-			if i!=idx:check(not buttons[i].disabled,"o botão de "+str(keys[i])+" continua habilitado")
+			if keys[i] not in ["surface","chair_lean"]:check(not buttons[i].disabled,"o botão de "+str(keys[i])+" continua habilitado")
 	# Seleção direta rejeitada nos dois níveis, sem perturbar a corrente.
 	g.select_position("surface")
 	check(g.positions.id=="free","select_position rejeita a surface")

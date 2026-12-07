@@ -10,11 +10,11 @@ extends SceneTree
 ## `select_position` grava a pose em `user://gameplay_ui.cfg` e o `_ready`
 ## da cena seguinte a rele (a pose salva vira a pose de entrada). O
 ## assentamento espera a calma (pelve estavel numa janela de 120
-## quadros) antes de arrastar — a subida do chair_lean leva >12 s.
+## quadros) antes de arrastar.
 ## Nao valida Android.
 
 const Game=preload("res://gameplay/main.tscn")
-const POSES=["oral","rear","chair","chair_lean","low_front","prone","stand_lean","chest_close"]
+const POSES=["oral","rear","chair","low_front","prone","stand_lean","chest_close"]
 var failures:=PackedStringArray()
 
 func _initialize()->void:call_deferred("run")

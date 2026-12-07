@@ -11,12 +11,11 @@ extends SceneTree
 ## da cena seguinte a rele (a pose salva vira a pose de entrada) — sem
 ## apagar o arquivo, cada cena comecaria na pose anterior e a medida
 ## seria da transicao, nao do regime permanente. O assentamento espera
-## a calma (pelve y estavel a <2 mm em 60 quadros, ate 30 s): a subida
-## para o chair_lean leva mais de 12 s e um assentamento fixo a mediria
-## no meio da subida. O transiente da troca de pose e caotico (a mesma
-## troca da 0,5 mm numa corrida e 150 mm noutra — a troca em si e outro
-## defeito, nao o tremor em regime permanente) e a troca em si fica
-## escondida pelo fade (item 5) — aqui mede-se o regime permanente.
+## a calma (pelve y estavel a <2 mm em 60 quadros, ate 30 s). O transiente
+## da troca de pose e caotico (a mesma troca da 0,5 mm numa corrida e
+## 150 mm noutra — a troca em si e outro defeito, nao o tremor em regime
+## permanente) e a troca em si fica escondida pelo fade (item 5) — aqui
+## mede-se o regime permanente.
 ## Reproducao da baseline (cc9f95c): a pelve oscila dezenas de mm em
 ## regime permanente (o portao G5 mede a mesma oscilacao).
 ## A rotacao da pelve (tilt) e dado diagnostico, nao barra: o piso de
@@ -27,7 +26,7 @@ extends SceneTree
 ## Uma cena por pose. Nao valida Android.
 
 const Game=preload("res://gameplay/main.tscn")
-const POSES=["oral","rear","chair","chair_lean","low_front","prone","stand_lean","chest_close"]
+const POSES=["oral","rear","chair","low_front","prone","stand_lean","chest_close"]
 var failures:=PackedStringArray()
 
 func _initialize()->void:call_deferred("run")
@@ -115,9 +114,8 @@ func run()->void:
 		# oral balancaria +-14 mm a 0,5 Hz e contaminaria a medida.
 		g.adult.manual_override=true
 		# Espera a calma: pelve estavel numa janela de 120 quadros —
-		# y a <4 mm (a subida do chair_lean leva >12 s; o prone
-		# afunda devagar, ~1 mm/s, e passa) E x/z a <10 mm (o balanco
-		# horizontal do chair_lean depois que o y estabiliza). Teto 30 s.
+		# y a <4 mm (o prone afunda devagar, ~1 mm/s, e passa) E x/z a
+		# <10 mm. Teto 30 s.
 		var calm:=false
 		var win:Array=[]
 		for i in 1800:
