@@ -229,10 +229,15 @@ func select_position(next:String)->void:
             _fade_t=(1.-fade_alpha)*FADE_IN
         return
     _fade_pending=next
-    if _fade_phase==3:
-        # Ja clareando para a pose anterior: reescurece para a nova.
-        _fade_phase=1
-        _fade_t=fade_alpha*FADE_OUT
+    # Recomeca o escurecimento a partir do alfa atual, em qualquer fase.
+    # Na fase 2 a pose pendente anterior ja foi aplicada e `_fade_switched`
+    # esta true: sem o reinicio a nova pendente nunca seria aplicada (a
+    # fase 2 so troca se `_fade_switched` for false) e a troca se perdia
+    # em silencio — a suite postural media a pose antiga. Na fase 1 o
+    # reinicio e neutro (`fade_alpha*FADE_OUT` e o `_fade_t` atual).
+    _fade_phase=1
+    _fade_t=fade_alpha*FADE_OUT
+    _fade_switched=false
 
 func _apply_position(next:String)->void:
     var prev_base:=composer.base
@@ -835,7 +840,12 @@ func tick(dt:float)->void:
         # a frente e amplia a oscilacao lenta da traseira (pelve
         # pico-a-pico 4,0 -> 15,5 mm, acima da barra de 15 mm do teste
         # de tremor). Fica o S1: maos dobradas a frente, sem regredir o
-        # tremor.
+        # tremor. (G1 (40,30) foi tentado na regressao S25: nao recupera
+        # o tronco do rear apos transicao e deixa as maos baixas demais,
+        # -274/-305 mm — descartado. Bracos em repouso tambem foram
+        # testados: o tronco do rear apos transicao quase nao muda
+        # (0,21/0,00/0,11 contra 0,23/0,04/0,29) — o alvo de bracos nao
+        # e a causa da dobra.)
         for side in ["l","r"]:
             request["arm_"+side]=Vector3(24.,60.,0.)
             request["swing_"+side]=Vector3(45.,0.,0.)
@@ -956,17 +966,15 @@ func fit_floor_reference(kneeling:bool,lift_only:=false)->void:
 
 func adjust_reference(dt:float)->void:
     super(dt)
-    # S25 feedback item 2: SEM o deslocamento da referencia pelo
-    # `support_response`. O bloco deslocava `preview.travel/chest/head`
-    # a cada quadro a partir do erro vivo do centro de massa (offset
-    # com lerp a 7/s, peito +-24 deg e cabeca +-12 deg por unidade):
-    # a referencia perseguia o proprio erro e o motor perseguia a
-    # referencia — realimentacao que bombeava as poses em pe
-    # (chest_close pelve 84 mm, low_front 25 mm, stand_lean 15 mm
-    # pico-a-pico em regime permanente; com o bloco desligado na sonda:
-    # 0,5 / 1,8 / 1,7 mm). O `support_response` continua avancando
-    # (tracao no drive e alvo dos pes, linhas abaixo) — so a
-    # referencia deixa de oscilar com ele.
+    # S25 feedback item 2: o deslocamento da referencia pelo
+    # `support_response` foi desligado (ver o comentario original do item
+    # 2: realimentacao que bombeava as poses em pe). Uma restauracao
+    # escopada ao piso (base>=6) foi tentada na regressao S25 e
+    # descartada: o `adaptive_stance` so e true nas bases [0,2,3]
+    # (linha do `core.adaptive_stance=...`), entao o bloco nunca
+    # correria no piso — e a suite postural repetiu os mesmos valores.
+    # A dobra do tronco do rear apos transicao vem do alvo de bracos
+    # do rear (centro de massa para a frente), nao daqui.
     if composer.base==2:preview.travel.y-=balance.length_scale*.27
     if composer.base==3:
         preview.lumbar=Vector3(17.,0.,0.)

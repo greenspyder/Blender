@@ -74,17 +74,39 @@ func run()->void:
 	print("fade rear id ",g.positions.id," viu oral no meio: ",saw_oral)
 	check(g.positions.id=="rear","segundo pedido substitui a pendente (rear)")
 	check(clear_with_rear,"tela clara com rear apos o segundo fade")
+	# Segundo pedido NA FASE 2 (no preto, com a primeira pendente ja
+	# aplicada): o pedido nao pode se perder — a fase 2 so troca se
+	# `_fade_switched` for false, e ele ja esta true para a primeira
+	# pendente. Regressao S25: sem o reinicio da fase 1, a troca para
+	# chair sumia e a suite postural media a pose antiga (rear).
+	g.select_position("oral")
+	var in_phase2:=false
+	for i in 80:
+		await physics_frame
+		if g._fade_phase==2 and g.positions.id=="oral":
+			in_phase2=true
+			break
+	check(in_phase2,"fade chegou a fase 2 com oral aplicada")
+	g.select_position("chair")
+	var clear_with_chair:=false
+	for i in 200:
+		await physics_frame
+		if g.fade_alpha<0.05 and g.positions.id=="chair":
+			clear_with_chair=true
+	print("fade chair id ",g.positions.id)
+	check(g.positions.id=="chair","pedido na fase 2 nao se perde (chair)")
+	check(clear_with_chair,"tela clara com chair apos o fade da fase 2")
 	# Voltar para free tambem passa pelo fade.
 	g.select_position("free")
-	var black_with_rear:=false
+	var black_with_chair:=false
 	var clear_with_free:=false
 	for i in 150:
 		await physics_frame
-		if g.fade_alpha>=0.99 and g.positions.id=="rear":
-			black_with_rear=true
+		if g.fade_alpha>=0.99 and g.positions.id=="chair":
+			black_with_chair=true
 		if g.fade_alpha<0.05 and g.positions.id=="free":
 			clear_with_free=true
-	check(black_with_rear,"volta para free escurece com rear ainda ativa")
+	check(black_with_chair,"volta para free escurece com chair ainda ativa")
 	check(clear_with_free,"volta para free clareia com free ativa")
 	check(g.positions.id=="free","free aplicada apos o fade")
 	g.queue_free()
