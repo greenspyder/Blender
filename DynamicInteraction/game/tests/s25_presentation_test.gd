@@ -67,7 +67,9 @@ func run()->void:
 		if str(p.get("side",""))=="l":
 			has_l_grip=true
 	print("present low_front hand_points().size() ",points.size()," grip L: ",has_l_grip)
-	check(points.size()>=1,"mao dela continua na low_front (grip de uma mao)")
+	# Round 2: so o grip L — a mao R em repouso na base (id -41) foi
+	# removida do ramo oral de hand_points() (V7: uma mao; V10: nenhuma).
+	check(points.size()==1,"so uma mao na low_front (grip L, sem rest R)")
 	check(has_l_grip,"grip L do jogo (a mao dela, V7) continua")
 	# oral: o grip de uma mao dela continua (o ramo contato=="oral" nao
 	# foi tocado).
@@ -78,7 +80,7 @@ func run()->void:
 		if str(p.get("side",""))=="l":
 			has_l_oral=true
 	print("present oral hand_points().size() ",points_oral.size()," grip L: ",has_l_oral)
-	check(points_oral.size()>=1,"mao dela continua na oral")
+	check(points_oral.size()==1,"so uma mao na oral (grip L, sem rest R)")
 	check(has_l_oral,"grip L do jogo continua na oral")
 	g.queue_free()
 	await occupy(30)

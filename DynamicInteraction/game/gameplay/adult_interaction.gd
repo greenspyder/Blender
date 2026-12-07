@@ -2805,19 +2805,18 @@ func hand_points()->Array:
 	if not shown.is_empty():return shown
 	if contact=="":return result
 	if contact=="oral":
-		# V7: so a mao L do jogo (= anatomica direita) segura a haste; a
-		# outra mao e [NAO OBSERVAVEL] no video e fica em repouso na base
-		# (curl .30, o valor de repouso do lado R), sem segundo grip.
+		# V7: so a mao L do jogo (= anatomica direita) segura a haste;
+		# V10: nenhuma mao na peca. A mao R em repouso na base (curl
+		# .30, id -41) foi removida na round 2 do S25: era a segunda mao
+		# da captura oral, e nenhum video mostra duas maos na peca na
+		# oral. A low_front cai neste mesmo ramo (contato oral) e fica
+		# so com o grip L, como decidido no item 6 da round 1.
 		var wrap:=0. if zone_mode!="oral" else clampf(auto_hold,0.,1.)
-		for side in [-1.,1.]:
-			var rest:Vector3=base+camera.global_basis.x*side*.030
-			if side<0.:
-				var grip:Vector3=base+forward*.088+camera.global_basis.x*side*.024
-				var point:Vector3=rest.lerp(grip,wrap)
-				var curl:=lerpf(.42,.82,wrap)
-				result.append(_hand_side(point,(camera.global_position-point).normalized(),curl,side))
-			else:
-				result.append(_hand_side(rest,(camera.global_position-rest).normalized(),.30,side))
+		var rest:Vector3=base+camera.global_basis.x*-.030
+		var grip:Vector3=base+forward*.088+camera.global_basis.x*-.024
+		var point:Vector3=rest.lerp(grip,wrap)
+		var curl:=lerpf(.42,.82,wrap)
+		result.append(_hand_side(point,(camera.global_position-point).normalized(),curl,-1.))
 		return result
 	if contact.begins_with("breast"):
 		for side in [-1.,1.]:
