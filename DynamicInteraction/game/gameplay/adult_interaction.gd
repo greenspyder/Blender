@@ -2715,49 +2715,51 @@ func _presentation_hands()->Array:
 	var ahead:=_flat(basis.z)
 	match pose:
 		"prone":
-			for side in [-1.,1.]:
-				var kind:="glute_l" if side<0. else "glute_r"
-				var point:Vector3=anchor(kind)+right*side*.03*float(core.leg)
-				result.append(_hand_actor(point,(_view_anchor()-point).normalized(),.55,side,partner_hands))
+			# S25 round 3: sem o parceiro nao ha maos aqui. As maos DELA
+			# no quadril (V4 mostra as do parceiro) liam como
+			# apresentacao flutuando sem o braco. Com partner_hands on,
+			# as flutuantes do parceiro ficam (V4, ids -50/-51).
+			if partner_hands:
+				for side in [-1.,1.]:
+					var kind:="glute_l" if side<0. else "glute_r"
+					var point:Vector3=anchor(kind)+right*side*.03*float(core.leg)
+					result.append(_hand_actor(point,(_view_anchor()-point).normalized(),.55,side,partner_hands))
 		# S25 feedback item 6: o ramo "low" FOI REMOVIDO — duas maos no
 		# anchor oral, uma de cada lado da peca, na low_front (Frontal
 		# baixa, contato oral). Nenhum video mostra duas maos na peca na
 		# oral (V7: uma mao, dela; V10: nenhuma). Sem o ramo, a low_front
 		# cai no ramo contato=="oral" de `hand_points()` — o grip de uma
 		# mao dela (L do jogo, curl ate 0,82 por `auto_hold`).
+		# S25 round 3: no `chest` sem o parceiro nao ha maos — as dela
+		# nos seios (V11 mostra as do parceiro; V3, as dela, e escolha
+		# de produto F4, nao o padrao) liam como apresentacao. Com
+		# partner_hands on, as flutuantes do parceiro ficam (V11).
+		# `surface` esta depreciada e mantem as dela.
 		"chest","surface":
-			for side in [-1.,1.]:
-				var kind:="breast_l" if side<0. else "breast_r"
-				var drop:float=.0 if pose=="chest" else .08
-				# PSD1-P1.4: a mira antiga (lateral 0.08, a frente 0.04) deixava
-				# a palma 32-55 mm fora da superficie do seio (|u| 1.6-2.2) —
-				# o dent por lado nao tinha sinal em chest_close. A mira nova
-				# (lateral 0.03, a frente 0.01) poe a palma em |u| ~1.0, como
-				# as maos sobre as nadegas em prone. `surface` esta depreciada
-				# e mantem a mira antiga.
-				var lat:float=.03 if pose=="chest" else .08
-				var fwd:float=.01 if pose=="chest" else .12
-				var point:Vector3=anchor(kind)+right*side*lat*float(core.leg)+ahead*fwd*float(core.leg)+Vector3.DOWN*drop*float(core.leg)
-				# N5 item 3: no modo parceiro a pegada do titjob e das maos
-				# flutuantes (V11), nos mesmos alvos e curl; `surface` fica
-				# sempre com ela (pose depreciada, fora da experiencia).
-				result.append(_hand_actor(point,(point-_view_anchor()).normalized(),.4,side,partner_hands and pose=="chest"))
-		"chair","stand":
-			var hip:Vector3=anchor("vaginal")
-			for side in [-1.,1.]:
-				var point:Vector3=hip+ahead*.18*float(core.leg)+Vector3.DOWN*(.06 if pose=="chair" else .12)*float(core.leg)+right*side*.11*float(core.leg)
-				result.append(_hand_side(point,Vector3.DOWN,.34,side))
-		"chair_lean":
-			# Maos no topo do encosto (N3): uma agarra a borda, a outra
-			# aberta em cima. O encosto e corpo estatico com topo conhecido.
-			var top:Vector3=game.backrest_top() if game!=null and game.has_method("backrest_top") else Vector3.ZERO
-			if top.length_squared()>.0001:
+			if pose=="surface" or partner_hands:
 				for side in [-1.,1.]:
-					var point:Vector3=top+right*side*.08*float(core.leg)
-					if side<0:
-						result.append(_hand_side(point,(_view_anchor()-point).normalized(),.55,side))
-					else:
-						result.append(_hand_side(point,Vector3.DOWN,.34,side))
+					var kind:="breast_l" if side<0. else "breast_r"
+					var drop:float=.0 if pose=="chest" else .08
+					# PSD1-P1.4: a mira antiga (lateral 0.08, a frente 0.04) deixava
+					# a palma 32-55 mm fora da superficie do seio (|u| 1.6-2.2) —
+					# o dent por lado nao tinha sinal em chest_close. A mira nova
+					# (lateral 0.03, a frente 0.01) poe a palma em |u| ~1.0, como
+					# as maos sobre as nadegas em prone. `surface` esta depreciada
+					# e mantem a mira antiga.
+					var lat:float=.03 if pose=="chest" else .08
+					var fwd:float=.01 if pose=="chest" else .12
+					var point:Vector3=anchor(kind)+right*side*lat*float(core.leg)+ahead*fwd*float(core.leg)+Vector3.DOWN*drop*float(core.leg)
+					# N5 item 3: no modo parceiro a pegada do titjob e das maos
+					# flutuantes (V11), nos mesmos alvos e curl; `surface` fica
+					# sempre com ela (pose depreciada, fora da experiencia).
+					result.append(_hand_actor(point,(point-_view_anchor()).normalized(),.4,side,partner_hands and pose=="chest"))
+		# S25 round 3: os ramos "chair"/"stand" (duas maos nos quadris)
+		# e "chair_lean" (duas maos no encosto) FORAM REMOVIDOS — nenhum
+		# video mostra essas maos flutuando. V2 mostra UMA mao dela no
+		# encosto, que so existe com o braco alcancando (item aberto:
+		# alcance do braco, palm_l a 0,27 m do grip na oral). Sem ramo,
+		# essas poses caem no guarda de `hand_points()`: nenhuma mao em
+		# pose de estacao fora da oral.
 	return result
 
 ## Tremor curto do corpo na ejaculação. Força central e torque pequenos.
@@ -2812,6 +2814,15 @@ func hand_points()->Array:
 	var base:Vector3=pivot.global_position+forward*.13
 	if state!=State.ATTACHED:
 		var curl:=.72 if grip_active else .58
+		# S25 round 3: na zona oral a peca solta nao tem par ladeando —
+		# nenhum video mostra duas maos na peca na oral (V7: uma mao,
+		# dela; V10: nenhuma). So a mao L dela fica na haste solta.
+		# Nao e o que o dono viu desta vez (a peca estava engajada),
+		# mas o par solto e apresentacao pelo mesmo principio.
+		if zone_mode=="oral":
+			var point:Vector3=base+forward*.02+camera.global_basis.x*-.031
+			result.append(_hand_side(point,(camera.global_position-point).normalized(),curl,-1.))
+			return result
 		for side in [-1.,1.]:
 			var point:Vector3=base+forward*.02+camera.global_basis.x*side*.031
 			result.append(_hand_side(point,(camera.global_position-point).normalized(),curl,side))
@@ -2833,6 +2844,12 @@ func hand_points()->Array:
 		var curl:=lerpf(.42,.82,wrap)
 		result.append(_hand_side(point,(camera.global_position-point).normalized(),curl,-1.))
 		return result
+	# S25 round 3: em pose de estacao (zone_mode != "") so a oral tem
+	# mao — o grip L dela (V7). Nas demais zonas nenhum video mostra
+	# maos na peca (rear V15/V5, chair/stand, prone e chest com o
+	# parceiro off): sem o guarda, o ramo generico abaixo recolocava
+	# duas maos na base da haste. Fora de pose (livre) o generico fica.
+	if zone_mode!="":return result
 	if contact.begins_with("breast"):
 		for side in [-1.,1.]:
 			var kind:="breast_l" if side<0 else "breast_r"
