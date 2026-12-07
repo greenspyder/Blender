@@ -1855,6 +1855,7 @@ func step(dt:float)->void:
 	_cum_step(dt)
 	_reactions(dt)
 	_saliva_step(dt)
+	_follow_oral_grip(dt)
 
 func _oral_box_ok(zone:Dictionary,scale_lim:=1.)->bool:
 	if zone.is_empty():return false
@@ -2723,43 +2724,33 @@ func _presentation_hands()->Array:
 				for side in [-1.,1.]:
 					var kind:="glute_l" if side<0. else "glute_r"
 					var point:Vector3=anchor(kind)+right*side*.03*float(core.leg)
-					result.append(_hand_actor(point,(_view_anchor()-point).normalized(),.55,side,partner_hands))
+					result.append(_hand_partner(point,(_view_anchor()-point).normalized(),.55,side))
 		# S25 feedback item 6: o ramo "low" FOI REMOVIDO — duas maos no
 		# anchor oral, uma de cada lado da peca, na low_front (Frontal
 		# baixa, contato oral). Nenhum video mostra duas maos na peca na
 		# oral (V7: uma mao, dela; V10: nenhuma). Sem o ramo, a low_front
-		# cai no ramo contato=="oral" de `hand_points()` — o grip de uma
-		# mao dela (L do jogo, curl ate 0,82 por `auto_hold`).
+		# cai no seguidor de braco `_follow_oral_grip` — a mao real dela
+		# (L do jogo, curl por `auto_hold`), nunca uma flutuante.
 		# S25 round 3: no `chest` sem o parceiro nao ha maos — as dela
 		# nos seios (V11 mostra as do parceiro; V3, as dela, e escolha
 		# de produto F4, nao o padrao) liam como apresentacao. Com
 		# partner_hands on, as flutuantes do parceiro ficam (V11).
-		# `surface` esta depreciada e mantem as dela.
-		"chest","surface":
-			if pose=="surface" or partner_hands:
+		# `surface` esta depreciada e nao mostra maos: as dela ali eram
+		# flutuantes sem braco, proibidas pela diretiva do dono.
+		"chest":
+			if partner_hands:
 				for side in [-1.,1.]:
 					var kind:="breast_l" if side<0. else "breast_r"
-					var drop:float=.0 if pose=="chest" else .08
-					# PSD1-P1.4: a mira antiga (lateral 0.08, a frente 0.04) deixava
-					# a palma 32-55 mm fora da superficie do seio (|u| 1.6-2.2) —
-					# o dent por lado nao tinha sinal em chest_close. A mira nova
-					# (lateral 0.03, a frente 0.01) poe a palma em |u| ~1.0, como
-					# as maos sobre as nadegas em prone. `surface` esta depreciada
-					# e mantem a mira antiga.
-					var lat:float=.03 if pose=="chest" else .08
-					var fwd:float=.01 if pose=="chest" else .12
-					var point:Vector3=anchor(kind)+right*side*lat*float(core.leg)+ahead*fwd*float(core.leg)+Vector3.DOWN*drop*float(core.leg)
+					var point:Vector3=anchor(kind)+right*side*.03*float(core.leg)+ahead*.01*float(core.leg)
 					# N5 item 3: no modo parceiro a pegada do titjob e das maos
-					# flutuantes (V11), nos mesmos alvos e curl; `surface` fica
-					# sempre com ela (pose depreciada, fora da experiencia).
-					result.append(_hand_actor(point,(point-_view_anchor()).normalized(),.4,side,partner_hands and pose=="chest"))
+					# flutuantes (V11), nos mesmos alvos e curl.
+					result.append(_hand_partner(point,(point-_view_anchor()).normalized(),.4,side))
 		# S25 round 3: os ramos "chair"/"stand" (duas maos nos quadris)
 		# e "chair_lean" (duas maos no encosto) FORAM REMOVIDOS — nenhum
 		# video mostra essas maos flutuando. V2 mostra UMA mao dela no
 		# encosto, que so existe com o braco alcancando (item aberto:
 		# alcance do braco, palm_l a 0,27 m do grip na oral). Sem ramo,
-		# essas poses caem no guarda de `hand_points()`: nenhuma mao em
-		# pose de estacao fora da oral.
+		# `hand_points()` nao emite nada nessas poses: nenhuma mao.
 	return result
 
 ## Tremor curto do corpo na ejaculação. Força central e torque pequenos.
@@ -2802,75 +2793,113 @@ func blink(dt:float)->void:
 		if side=="blink_l":amount=maxf(amount,eye_shut*.95)
 		_apply_morph(face[side],amount)
 
-## Mãos visuais: seguram a haste solta e ajudam na oral; nos seios apertam as laterais.
+## S25 round 3: a mao dela na oral e a mao REAL dela (esqueleto), nunca
+## flutuante. O braco/mão dela e levado ao alvo com o grip do Active Body
+## (o mesmo mecanismo de _grip_goal, nao uma autoridade motora nova) e
+## os dedos flexionam nas rotacoes de pose do esqueleto visivel
+## (core.skin) — os ossos dos dedos nao tem corpo fisico, entao o sync
+## da pele nao sobrescreve a flexao. Eixo de flexao medido na BUBUROSTO
+## (sonda r3-finger-axis2): Z local, positivo (0,111 m -> 0,087 m a
+## 45 deg/junta); Y nao mexe (e o eixo longo do dedo). Ganho medido na
+## sonda r3-arm-reach (engajada): 0,5 leva a palma de 0,273 m para
+## 0,039 m do alvo em 10 s, com a pelve a deriva de 0,010 m. Na peca
+## solta o ponto e fixo e a palma para a ~0,08-0,11 m: a forca do grip
+## satura em max_force (duas chamadas por quadro chegam a 0,041 m, sonda
+## r3-arm-reach-det — o limite e o clamp, nao o ganho). Subir max_force
+## e decisao de fisica, fora desta rodada; a mao solta chega perto da
+## peca em vez de ficar a 0,27 m, e o estado solto reengaja sozinho.
+const GRIP_FOLLOW_GAIN:=0.5
+const GRIP_FINGER_CURL_DEG:=40.
+const GRIP_FINGERS:Dictionary={
+	"index":["index1_l","c_index2_l","c_index3_l"],
+	"middle":["middle1_l","c_middle2_l","c_middle3_l"],
+	"ring":["ring1_l","c_ring2_l","c_ring3_l"],
+	"pinky":["pinky1_l","c_pinky2_l","c_pinky3_l"],
+	"thumb":["thumb1_l","c_thumb2_l","c_thumb3_l"],
+}
+var _grip_finger_ids:Dictionary={}
+var _grip_finger_rest:Dictionary={}
+
+## Ponto-alvo do grip L na oral: o mesmo ponto que a mao flutuante
+## ocupava (repouso -> grip por auto_hold; na peca solta, o ponto solto).
+## Devolve ZERO quando nao ha grip (fora da oral, apresentada).
+func _oral_grip_point()->Vector3:
+	if not enabled or camera==null or pivot==null:return Vector3.ZERO
+	if zone_mode!="oral":return Vector3.ZERO
+	if state!=State.ATTACHED and state!=State.DETACHED:return Vector3.ZERO
+	var forward:Vector3=-pivot.global_basis.z.normalized()
+	var base:Vector3=pivot.global_position+forward*.13
+	if state==State.DETACHED:
+		return base+forward*.02+camera.global_basis.x*-.031
+	var wrap:=clampf(auto_hold,0.,1.)
+	var rest:Vector3=base+camera.global_basis.x*-.030
+	var grip:Vector3=base+forward*.088+camera.global_basis.x*-.024
+	return rest.lerp(grip,wrap)
+
+## A mao real dela segura a haste na oral (V7). Sem grip, os dedos
+## voltam ao repouso — o esqueleto nao esquece a rotacao sozinho.
+func _follow_oral_grip(dt:float)->void:
+	if core==null:return
+	var sk:Skeleton3D=core.skin
+	if sk==null:return
+	var point:=_oral_grip_point()
+	if point==Vector3.ZERO:
+		_set_grip_fingers(sk,0.,dt)
+		return
+	core.apply_grip("palm_l",Vector3.ZERO,point,dt*GRIP_FOLLOW_GAIN)
+	var shut:=lerpf(.45,.85,clampf(auto_hold,0.,1.))
+	_set_grip_fingers(sk,shut,dt)
+
+func _grip_finger_bones(sk:Skeleton3D)->Dictionary:
+	if _grip_finger_ids.is_empty():
+		for finger in GRIP_FINGERS:
+			var ids:=PackedInt32Array()
+			for bone_name in GRIP_FINGERS[finger]:
+				var id:=sk.find_bone(bone_name)
+				if id>=0:
+					ids.append(id)
+					if not _grip_finger_rest.has(id):
+						_grip_finger_rest[id]=sk.get_bone_rest(id).basis.get_rotation_quaternion()
+			_grip_finger_ids[finger]=ids
+	return _grip_finger_ids
+
+func _set_grip_fingers(sk:Skeleton3D,shut:float,dt:float)->void:
+	var bones:=_grip_finger_bones(sk)
+	var rate:=clampf(dt*6.,0.,1.)
+	for finger in bones:
+		var scale:=0.5 if finger=="thumb" else 1.
+		var want:=deg_to_rad(GRIP_FINGER_CURL_DEG*scale*shut)
+		for id in bones[finger]:
+			var rest:Quaternion=_grip_finger_rest.get(id,Quaternion.IDENTITY)
+			var target:Quaternion=rest*Quaternion(Vector3.BACK,want)
+			sk.set_bone_pose_rotation(id,sk.get_bone_pose_rotation(id).slerp(target,rate))
+
+## Maos visuais: so as flutuantes do parceiro (prone/chest, V4/V11) e a
+## mao de toque do jogador — ambas malha Sketchfab. As maos DELA nao
+## passam por aqui: a mao real dela vai ao alvo por _follow_oral_grip.
 func hand_points()->Array:
 	var result:Array=[]
 	if not enabled or camera==null:return result
 	if touch_part!="":
 		var held:=anchor(touch_part)
-		result.append(_hand(held,(camera.global_position-held).normalized(),.62,HAND_ID_TOUCH,"l" if touch_part.ends_with("_l") else ("r" if touch_part.ends_with("_r") else "")))
+		# S25 round 3: o toque do jogador e a mao do parceiro (POV) —
+		# malha Sketchfab, nunca a geometrica.
+		var d:=_hand(held,(camera.global_position-held).normalized(),.62,HAND_ID_TOUCH,"l" if touch_part.ends_with("_l") else ("r" if touch_part.ends_with("_r") else ""))
+		d["mesh"]="sketchfab"
+		result.append(d)
 		return result
-	var forward:Vector3=-pivot.global_basis.z.normalized()
-	var base:Vector3=pivot.global_position+forward*.13
-	if state!=State.ATTACHED:
-		var curl:=.72 if grip_active else .58
-		# S25 round 3: na zona oral a peca solta nao tem par ladeando —
-		# nenhum video mostra duas maos na peca na oral (V7: uma mao,
-		# dela; V10: nenhuma). So a mao L dela fica na haste solta.
-		# Nao e o que o dono viu desta vez (a peca estava engajada),
-		# mas o par solto e apresentacao pelo mesmo principio.
-		if zone_mode=="oral":
-			var point:Vector3=base+forward*.02+camera.global_basis.x*-.031
-			result.append(_hand_side(point,(camera.global_position-point).normalized(),curl,-1.))
-			return result
-		for side in [-1.,1.]:
-			var point:Vector3=base+forward*.02+camera.global_basis.x*side*.031
-			result.append(_hand_side(point,(camera.global_position-point).normalized(),curl,side))
-		return result
-	var shown:=_presentation_hands()
-	if not shown.is_empty():return shown
-	if contact=="":return result
-	if contact=="oral":
-		# V7: so a mao L do jogo (= anatomica direita) segura a haste;
-		# V10: nenhuma mao na peca. A mao R em repouso na base (curl
-		# .30, id -41) foi removida na round 2 do S25: era a segunda mao
-		# da captura oral, e nenhum video mostra duas maos na peca na
-		# oral. A low_front cai neste mesmo ramo (contato oral) e fica
-		# so com o grip L, como decidido no item 6 da round 1.
-		var wrap:=0. if zone_mode!="oral" else clampf(auto_hold,0.,1.)
-		var rest:Vector3=base+camera.global_basis.x*-.030
-		var grip:Vector3=base+forward*.088+camera.global_basis.x*-.024
-		var point:Vector3=rest.lerp(grip,wrap)
-		var curl:=lerpf(.42,.82,wrap)
-		result.append(_hand_side(point,(camera.global_position-point).normalized(),curl,-1.))
-		return result
-	# S25 round 3: em pose de estacao (zone_mode != "") so a oral tem
-	# mao — o grip L dela (V7). Nas demais zonas nenhum video mostra
-	# maos na peca (rear V15/V5, chair/stand, prone e chest com o
-	# parceiro off): sem o guarda, o ramo generico abaixo recolocava
-	# duas maos na base da haste. Fora de pose (livre) o generico fica.
-	if zone_mode!="":return result
-	if contact.begins_with("breast"):
-		for side in [-1.,1.]:
-			var kind:="breast_l" if side<0 else "breast_r"
-			var point:Vector3=anchor(kind)+camera.global_basis.x*side*.030
-			result.append(_hand_side(point,(camera.global_position-point).normalized(),.78,side))
-		return result
-	for side in [-1.,1.]:
-		var point:Vector3=base+camera.global_basis.x*side*.030+forward*.035
-		result.append(_hand_side(point,(camera.global_position-point).normalized(),.42,side))
-	return result
+	# S25 round 3: nenhuma mao DELA e flutuante. A mao dela na oral e
+	# a mao real dela, levada ao alvo por _follow_oral_grip — nao ha
+	# entrada aqui para ela. So as flutuantes do parceiro (prone/chest,
+	# V4/V11, malha Sketchfab) passam por _presentation_hands().
+	return _presentation_hands()
 
 var hand_counter:=0
-## Seguidora de alvo (N5 item 2): as maos dela tem identidade estavel por
-## lado, para o `procedural_hands.sync` as seguir (lerp) em vez de criar um
-## no novo a cada quadro — o id novo a cada chamada zerava o fade (max
-## 0,117 medido) e fazia snap ao alvo. Ids fixos no espaco de ids de mao do
-## adulto; o lado segue a convencao do jogo (regiao/ancora): "l" = a mao que
-## pressiona breast_l/glute_l — que, medida na BUBUROSTO, e a mao anatomica
+## S25 round 3: os ids -40/-41 (maos DELA flutuantes) foram removidos —
+## a mao dela e a mao real dela, sem id de slot visual. O lado segue a
+## convencao do jogo (regiao/ancora): "l" = a mao que pressiona
+## breast_l/glute_l — que, medida na BUBUROSTO, e a mao anatomica
 ## DIREITA (a nomeacao _l/_r do jogo e espelhada em relacao ao esqueleto).
-const HAND_ID_L:=-40
-const HAND_ID_R:=-41
 const HAND_ID_TOUCH:=-42
 ## Maos flutuantes do parceiro (N5 item 3, modo POV): ids fixos no espaco
 ## de ids de mao do adulto, sem colisao com os dela (-40/-41/-42) nem com
@@ -2893,23 +2922,17 @@ func _hand(point:Vector3,normal:Vector3,curl:float,id:int=-1,side:String="")->Di
 		id=-40-hand_counter
 	return {"id":id,"point":point,"normal":normal,"curl":curl,"aperture":.8,"slide":Vector3.ZERO,"tangent":camera.global_basis.x,"on_surface":true,"pixel":camera.unproject_position(point),"side":side}
 
-## Atalho para as maos dela: id estavel e lado nomeado a partir do `side`
-## do loop (-1 = L do jogo, +1 = R do jogo).
-func _hand_side(point:Vector3,normal:Vector3,curl:float,side:float)->Dictionary:
-	return _hand(point,normal,curl,HAND_ID_L if side<0. else HAND_ID_R,"l" if side<0. else "r")
-
 ## Atalho para as maos flutuantes do parceiro: mesmo `side` do loop, ids
 ## proprios (-50/-51) para o `procedural_hands.sync` as seguir como slots
-## separados das dela — sem braco, sem gravidade, sem acoplamento.
+## separados — sem braco, sem gravidade, sem acoplamento. A chave "mesh"
+## diz ao sync que o slot usa a malha do Sketchfab, nunca a geometrica.
+## (S25 round 3: nao ha mais atalho para as maos DELA — a mao dela e a
+## mao real dela, levada ao alvo por _follow_oral_grip; o caminho
+## flutuante para ela foi removido, nao so desativado.)
 func _hand_partner(point:Vector3,normal:Vector3,curl:float,side:float)->Dictionary:
-	return _hand(point,normal,curl,HAND_ID_PARTNER_L if side<0. else HAND_ID_PARTNER_R,"l" if side<0. else "r")
-
-## Escolhe o ator da mao de apresentacao: parceiro (flutuante, V11/V4) ou
-## ela (V3), nos mesmos alvos e curls medidos. So as poses `chest` e
-## `prone` tem ator parceiro; `surface` (depreciada) fica sempre com ela.
-func _hand_actor(point:Vector3,normal:Vector3,curl:float,side:float,partner:bool)->Dictionary:
-	if partner:return _hand_partner(point,normal,curl,side)
-	return _hand_side(point,normal,curl,side)
+	var d:=_hand(point,normal,curl,HAND_ID_PARTNER_L if side<0. else HAND_ID_PARTNER_R,"l" if side<0. else "r")
+	d["mesh"]="sketchfab"
+	return d
 
 func _apply_morph(name:String,value:float)->void:
 	for item in morph_cache.get(name,[]):
