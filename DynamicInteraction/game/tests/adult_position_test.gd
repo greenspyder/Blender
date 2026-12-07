@@ -9,6 +9,13 @@ func check(ok:bool,title:String)->void:
 	if not ok:failures.append(title)
 func occupy(ticks:int)->void:
 	for i in ticks:await physics_frame
+## S25 feedback item 5 (fade): a troca de pose so acontece no preto
+## (~36 ticks, fase 1 de 0,30 s a 120 Hz). Esperar a troca mantem as
+## assercoes — so a sincronizacao muda para o novo contrato do fade.
+func wait_pose(g,pos:String,most:int=120)->void:
+	for i in most:
+		if g.positions.id==pos:return
+		await physics_frame
 func morph_value(g,channels:Array)->float:
 	var best:=0.
 	for mesh in g.get_node("Model").find_children("*","MeshInstance3D",true,false):
@@ -35,7 +42,8 @@ func run()->void:
 
 	# Oral frontal ---------------------------------------------------------
 	g.select_position("oral")
-	await occupy(240)
+	await wait_pose(g,"oral")
+	await occupy(300)
 	check(g.positions.id=="oral","oral é a posição corrente")
 	check(adult.zone_mode=="oral","o adulto conhece a zona da posição")
 	check(g.composer.base==6,"oral usa a base ajoelhada")
@@ -170,7 +178,8 @@ func run()->void:
 	await occupy(6)
 	check(adult.state==adult.State.ATTACHED and adult.pivot.get_parent()==g.camera,"a posição permite reatar a peça")
 	g.select_position("free")
-	await occupy(4)
+	await wait_pose(g,"free")
+	await occupy(6)
 	check(adult.state==adult.State.ATTACHED,"voltar à posição livre reanexa a peça")
 	check(g.positions.id=="free" and adult.zone_mode=="" and not g.framing.station,"livre limpa a estação e o modo")
 	check(g.composer.base==6 or g.composer.base==3,"sair mantém a base para ajuste")

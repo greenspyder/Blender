@@ -13,6 +13,14 @@ func check(ok:bool,title:String)->void:
 func occupy(ticks:int)->void:
 	for i in ticks:await physics_frame
 
+## S25 feedback item 5 (fade): a troca de pose so acontece no preto
+## (~36 ticks, fase 1 de 0,30 s a 120 Hz). Esperar a troca mantem as
+## assercoes — so a sincronizacao muda para o novo contrato do fade.
+func wait_pose(g,pos:String,most:int=120)->void:
+	for i in most:
+		if g.positions.id==pos:return
+		await physics_frame
+
 func run()->void:
 	var g=Game.instantiate()
 	var test_path:="user://deprecation-%d"%OS.get_process_id()
@@ -52,6 +60,7 @@ func run()->void:
 	g.positions.select("surface")
 	check(g.positions.id=="free","o registro rejeita a surface")
 	g.select_position("chair")
+	await wait_pose(g,"chair")
 	check(g.positions.id=="chair","a cadeira continua selecionável")
 	g.select_position("surface")
 	check(g.positions.id=="chair","rejeitar a surface não troca a posição corrente")

@@ -13,6 +13,16 @@ func check(ok:bool,title:String)->void:
 func occupy(ticks:int)->void:
 	for i in ticks:await physics_frame
 
+## S25 feedback item 5 (fade): a troca de pose agora passa pelo fade e
+## so acontece no preto (~36 ticks, fase 1 de 0,30 s a 120 Hz). Os
+## `occupy(24)` originais mediam antes da troca (a pose antiga ainda
+## ativa) e reprovavam. Esperar a troca (positions.id == alvo) mantem as
+## assercoes — so a sincronizacao muda para o novo contrato do fade.
+func wait_pose(g,pos:String,most:int=120)->void:
+	for i in most:
+		if g.positions.id==pos:return
+		await physics_frame
+
 func drag_attached(g,adult,pixels:Vector2,steps:int)->void:
 	var tip_px:Vector2=g.camera.unproject_position(adult.tip.global_position)
 	var base_px:Vector2=g.camera.unproject_position(adult.pivot.global_position)
@@ -48,7 +58,8 @@ func run()->void:
 	for pos in ["oral","low_front","rear","chair","stand_lean","prone"]:
 		adult.satisfaction=0.
 		g.select_position(pos)
-		await occupy(24)
+		await wait_pose(g,pos)
+		await occupy(6)
 		var kind:String=g.positions.primary()
 		var z:Dictionary=adult._zone(kind)
 		var target:Vector3=adult.anchor(kind)
@@ -70,7 +81,8 @@ func run()->void:
 	for pos in ["rear","chair","oral","low_front"]:
 		adult.satisfaction=0.
 		g.select_position(pos)
-		await occupy(24)
+		await wait_pose(g,pos)
+		await occupy(6)
 		var kind:String=g.positions.primary()
 		check(not adult._real_contact(kind),pos+" manual: começa fora")
 		check(adult.satisfaction==0.,pos+" manual: satisfação zerada antes")
@@ -91,7 +103,8 @@ func run()->void:
 	# 3. Inserção manual em estado DETACHED (sem salto para trás) -----------
 	adult.satisfaction=0.
 	g.select_position("chair")
-	await occupy(30)
+	await wait_pose(g,"chair")
+	await occupy(6)
 	adult.detach()
 	check(adult.state==adult.State.DETACHED,"detach funciona na cadeira")
 	var tip_px:Vector2=g.camera.unproject_position(adult.tip.global_position)
@@ -114,7 +127,9 @@ func run()->void:
 	# 4. Inserção automática pela ação da personagem (composer e autonomia) -
 	adult.satisfaction=0.
 	g.select_position("chair")
+	await wait_pose(g,"chair")
 	await occupy(100)
+	check(not adult._real_contact("vaginal"),"cadeira após transição ainda espera fora antes da ação")
 	check(not adult._real_contact("vaginal"),"cadeira após transição ainda espera fora antes da ação")
 	check(adult.satisfaction==0.,"satisfação segue zero antes da ação da personagem")
 	var act:Dictionary=g.request_action("flex",true)
@@ -129,7 +144,8 @@ func run()->void:
 	# Autonomia parada na oral
 	adult.satisfaction=0.
 	g.select_position("oral")
-	await occupy(40)
+	await wait_pose(g,"oral")
+	await occupy(6)
 	check(not adult._real_contact("oral") and adult.satisfaction==0.,"oral começa fora e sem satisfação")
 	await occupy(280)
 	print("AUTO ORAL depth=",snapped(float(adult._zone("oral").depth),0.001)," real=",adult._real_contact("oral")," sat=",snapped(adult.satisfaction,0.01))
@@ -139,7 +155,8 @@ func run()->void:
 	# 5. Bloqueio de região dos olhos/nariz na oral (não aceita contato/satisfação acima da boca)
 	adult.satisfaction=0.
 	g.select_position("free")
-	await occupy(20)
+	await wait_pose(g,"free")
+	await occupy(6)
 	adult.present("oral")
 	await occupy(60)
 	adult.grip_active=true

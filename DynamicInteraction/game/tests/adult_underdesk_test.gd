@@ -10,6 +10,13 @@ func check(ok:bool,title:String)->void:
 	if not ok:failures.append(title)
 func occupy(ticks:int)->void:
 	for i in ticks:await physics_frame
+## S25 feedback item 5 (fade): a troca de pose so acontece no preto
+## (~36 ticks, fase 1 de 0,30 s a 120 Hz). Esperar a troca mantem as
+## assercoes — so a sincronizacao muda para o novo contrato do fade.
+func wait_pose(g,pos:String,most:int=120)->void:
+	for i in most:
+		if g.positions.id==pos:return
+		await physics_frame
 func morph_value(g,channels:Array)->float:
 	var best:=0.
 	for mesh in g.get_node("Model").find_children("*","MeshInstance3D",true,false):
@@ -150,7 +157,8 @@ func run()->void:
 	adult.detach()
 	check(adult.state==adult.State.DETACHED,"o detach continua funcionando")
 	g.select_position("free")
-	await occupy(4)
+	await wait_pose(g,"free")
+	await occupy(6)
 	check(adult.state==adult.State.ATTACHED,"voltar à livre reata a peça")
 	check(is_finite(g.core.rms) and g.core.bodies.size()==16,"o corpo termina íntegro")
 	g.free()
