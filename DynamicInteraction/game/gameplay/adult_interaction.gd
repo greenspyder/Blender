@@ -90,6 +90,13 @@ const TRACK_GAIN:=.18
 # se opoe ao canal ja e removida. So prone: o peso global custou +1 no
 # entry (ver `_place_attached`).
 const APPROACH_INWARD_WEIGHT:=.90
+# Peso de `inward` na cadeira (S25 round 4, defeito do dono: a peça
+# estava a 76,5° da horizontal, vertical, fazendo clipping com o
+# assento). Com 0,15 a haste fica ~10° acima da horizontal — a peça
+# entra em reta pelo canal, por cima do assento — e a profundidade ao
+# longo do `inward` no avanço máximo (~0,016 m) continua acima do
+# VAGINAL_ENTRY (0,005), então o contato real e a satisfação se mantêm.
+const CHAIR_INWARD_WEIGHT:=.15
 # Introdução oral e inserção dinâmica por pose: a peça começa fora, alinhada
 # ao volume alvo, e entra por arraste manual ou pela ação da personagem.
 const ORAL_ENTRY:=.010
@@ -976,7 +983,8 @@ func _place_attached()->void:
 						# Com o portao, a Rosé fica byte-identica a
 						# linha de base e a BUBUROSTO mede os mesmos
 						# numeros da forma sem portao.
-						var inward_w:float=APPROACH_INWARD_WEIGHT if str(game.positions.id)=="prone" or (_is_buburosto() and str(game.positions.id) in ["rear","chair","stand_lean"]) else .45
+						var inward_w:float=APPROACH_INWARD_WEIGHT if str(game.positions.id)=="prone" or (_is_buburosto() and str(game.positions.id) in ["rear","stand_lean"]) else .45
+						if str(game.positions.id)=="chair":inward_w=CHAIR_INWARD_WEIGHT
 						approach=(inward*inward_w+horiz_n.normalized()*(1.-inward_w)).normalized()
 					else:
 						# A horizontal restante e ruido (opunha-se ao
