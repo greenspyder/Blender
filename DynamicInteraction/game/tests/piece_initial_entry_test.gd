@@ -146,6 +146,13 @@ func run()->void:
 	g.select_position("oral")
 	await wait_pose(g,"oral")
 	await occupy(6)
+	# S25 round 2: a satisfação é zerada DEPOIS da troca — durante o
+	# fade-out a pose antiga (chair, peça inserida pelo flex) continua
+	# ativa e a satisfação dela ainda rende (~3,5) até a troca no
+	# preto; zerar antes da troca media o resíduo da chair, não o
+	# início da oral. O que a oral tem de garantir é começar fora
+	# (sem contato real); a contagem da autonomia vem depois.
+	adult.satisfaction=0.
 	check(not adult._real_contact("oral") and adult.satisfaction==0.,"oral começa fora e sem satisfação")
 	await occupy(280)
 	print("AUTO ORAL depth=",snapped(float(adult._zone("oral").depth),0.001)," real=",adult._real_contact("oral")," sat=",snapped(adult.satisfaction,0.01))

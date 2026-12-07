@@ -222,7 +222,13 @@ func select_position(next:String)->void:
     # Fade em curso: um segundo pedido substitui a pose pendente.
     if next==positions.id:
         # Voltar para a pose atual cancela a troca: clareia de volta
-        # a partir do alfa atual, sem trocar.
+        # a partir do alfa atual. A pose atual TEM de ser re-aplicada:
+        # sem o `_apply_position` o re-attach da peça (que só roda
+        # lá, `if adult.state != ATTACHED: reattach()`) nunca acontece
+        # e a peça fica DETACHED — re-selecionar "chair" no meio do
+        # fade deixava o AUTO ACAO sem inserir (depth −0,053, sat 0,0).
+        # O `clear_pose_residual` também roda lá dentro.
+        _apply_position(next)
         if _fade_phase in [1,2]:
             _fade_pending=""
             _fade_phase=3
