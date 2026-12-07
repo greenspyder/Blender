@@ -2348,7 +2348,11 @@ func _reactions(dt:float)->void:
 			# fechada até o engajamento; só o `oral_gape` se mantém.
 			oral_gape=maxf(oral_gape,ORAL_GAPE_SOFT+clampf(_oral_near()-.15,0.,1.)*.34)
 		if shown!="":
-			mouth=.14+.24*t
+			# S25 round 4: o contato de peito (chest_close) nao abre a
+			# boca em repouso — o piso 0,14 era do engajamento
+			# oral/vaginal; no peito a boca fica na respiracao.
+			if not shown.begins_with("breast"):
+				mouth=.14+.24*t
 			eye_up=.20+.30*t
 			brow=.18*t
 			blush=.30+.25*t
