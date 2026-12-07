@@ -1334,8 +1334,15 @@ func part_at(pixel:Vector2)->String:
 		if camera.is_position_behind(point):continue
 		var on_screen:=camera.unproject_position(point)
 		var distance:=on_screen.distance_to(pixel)
-		# A nádega divide espaço com o toque de quadril 1.3.5; só o centro dela a pega.
-		var limit:=14. if kind.begins_with("glute") else 26.
+		# S25 round 4: a nádega pega no mesmo raio que o seio (26 px). O
+		# raio antigo (14 px, "só o centro dela a pega") era menor que um
+		# dedo no aparelho (~25 px a 720 px de largura) e o toque caía no
+		# arraste do corpo — "não é possível agarrar uma nádega". A
+		# nádega divide espaço com o toque de quadril 1.3.5, mas o gesto
+		# tenta o toque adulto primeiro e os dois produzem um press por
+		# lado; o raio maior só converte mais da nádega em agarre por
+		# lado em vez de arraste da pelve.
+		var limit:=26.
 		if distance<minf(best,limit) and _ray_distance(point)<.12:
 			best=minf(best,limit)
 			nearest=kind
