@@ -55,6 +55,24 @@ var gesture_id:=-2
 var gesture_previous:=Vector2.ZERO
 var camera_gestures:Dictionary={}
 var second_grip:Dictionary={}
+# S25 feedback item 5: fade de tela nas trocas de pose (decidido em
+# 2026-12-06 pelo V1, nunca implementado). O `select_position` fazia
+# blend de camera de 2,4 s, nao fade — o re-assentamento do corpo ficava
+# visivel e parecia que ela nao segurava a pose. O fade esconde o corte:
+# 0,30 s para escurecer, troca da pose no preto, 0,50 s de espera e
+# 0,40 s para clarear (total 1,2 s). O blend de camera continua por
+# baixo do clarear. A camada fica acima do HUD adulto (camada 5).
+var _fade_armed:=false
+var _fade_phase:=0 # 0 parado, 1 escurecendo, 2 no preto, 3 clareando
+var _fade_t:=0.
+var _fade_pending:=""
+var _fade_switched:=false
+var fade_alpha:=0.
+var _fade_rect:ColorRect=null
+const FADE_OUT:=0.30
+const FADE_HOLD:=0.50
+const FADE_IN:=0.40
+const FADE_LAYER:=50
 var preferences:=ConfigFile.new()
 var base_speed:=1.
 var base_paused:=false
@@ -153,6 +171,18 @@ func _ready()->void:
     interface.refresh_actions()
     var saved_position:=str(preferences.get_value("camera","position","free"))
     if saved_position!="free" and positions.POSITIONS.has(saved_position) and not positions.is_deprecated(saved_position):select_position(saved_position)
+    # S25 feedback item 5: o fade nasce aqui, DEPOIS da restauracao da
+    # pose salva — armado so no fim do `_ready` para a abertura nao
+    # piscar preto. A troca inicial (boot) nao passa pelo fade.
+    var fade_layer:=CanvasLayer.new()
+    fade_layer.layer=FADE_LAYER
+    _fade_rect=ColorRect.new()
+    _fade_rect.color=Color(0.,0.,0.,0.)
+    _fade_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+    _fade_rect.mouse_filter=Control.MOUSE_FILTER_IGNORE
+    fade_layer.add_child(_fade_rect)
+    add_child(fade_layer)
+    _fade_armed=true
 
 func mobile_layout()->bool:
     var viewport_size:=get_window().size
@@ -175,6 +205,36 @@ func resize_game()->void:
 
 func select_position(next:String)->void:
     if not ready_to_pose or not positions.POSITIONS.has(next) or positions.is_deprecated(next):return
+    # S25 feedback item 5: a troca de pose passa pelo fade (a troca em
+    # si acontece no preto, em `_step_fade`). Sem fade armado (boot) ou
+    # repetindo a pose atual sem fade em curso, aplica direto.
+    if not _fade_armed or _fade_rect==null:
+        _apply_position(next)
+        return
+    if _fade_phase==0:
+        if next==positions.id:
+            _apply_position(next)
+            return
+        _fade_pending=next
+        _fade_phase=1
+        _fade_t=0.
+        return
+    # Fade em curso: um segundo pedido substitui a pose pendente.
+    if next==positions.id:
+        # Voltar para a pose atual cancela a troca: clareia de volta
+        # a partir do alfa atual, sem trocar.
+        if _fade_phase in [1,2]:
+            _fade_pending=""
+            _fade_phase=3
+            _fade_t=(1.-fade_alpha)*FADE_IN
+        return
+    _fade_pending=next
+    if _fade_phase==3:
+        # Ja clareando para a pose anterior: reescurece para a nova.
+        _fade_phase=1
+        _fade_t=fade_alpha*FADE_OUT
+
+func _apply_position(next:String)->void:
     var prev_base:=composer.base
     cancel_gestures()
     observation.bind(self)
@@ -216,6 +276,39 @@ func select_position(next:String)->void:
         core.foot_lock_route=true
     save_preferences()
     interface.refresh_actions()
+
+## S25 feedback item 5: a maquina do fade, avancada em `_physics_process`
+## (deterministica sob `physics_frame`). Fase 1 escurece em 0,30 s; no
+## preto troca a pose; fase 2 segura 0,50 s; fase 3 clareia em 0,40 s.
+## A troca acontece no PRIMEIRO quadro da fase 2 (e nao no ultimo da
+## fase 1): assim ha ao menos um quadro inteiro de tela preta com a pose
+## antiga ainda ativa antes do corte — o fade esconde o corte de fato,
+## em vez de trocar no mesmo passo em que o preto aparece.
+func _step_fade(dt:float)->void:
+    if _fade_phase==0 or _fade_rect==null:return
+    _fade_t+=dt
+    if _fade_phase==1:
+        fade_alpha=clampf(_fade_t/FADE_OUT,0.,1.)
+        if _fade_t>=FADE_OUT:
+            fade_alpha=1.
+            _fade_phase=2
+            _fade_t=0.
+            _fade_switched=false
+    elif _fade_phase==2:
+        fade_alpha=1.
+        if not _fade_switched and _fade_pending!="":
+            _fade_switched=true
+            _apply_position(_fade_pending)
+        if _fade_t>=FADE_HOLD:
+            _fade_phase=3
+            _fade_t=0.
+    else:
+        fade_alpha=1.-clampf(_fade_t/FADE_IN,0.,1.)
+        if _fade_t>=FADE_IN:
+            fade_alpha=0.
+            _fade_phase=0
+            _fade_pending=""
+    _fade_rect.color=Color(0.,0.,0.,fade_alpha)
 
 ## A cadeira é o assento que já existe. A altura é a do chão, não a da pelve:
 ## copiar a pelve enterrava o banco quando o corpo ainda estava deitado.
@@ -1180,6 +1273,7 @@ func toggle_observation()->void:
 func _physics_process(dt:float)->void:
     super(dt)
     if not ready_to_pose:return
+    _step_fade(dt)
     if positions.active():
         positions.step(dt)
     if positions.active() and not observation.detached:
