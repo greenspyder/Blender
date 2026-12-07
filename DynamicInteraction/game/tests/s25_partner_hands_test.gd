@@ -4,8 +4,8 @@ extends SceneTree
 ## poses `chest` (titjob V11) e `prone` (V4) as maos de apresentacao sao os
 ## slots do parceiro (-50/-51); (c) os slots -50/-51 usam a malha importada
 ## (hands_vr.fbx) — uma so mao por slot, a outra colapsada, dedos na
-## direcao certa e curl nos ossos — e as maos dela (-40/-41) continuam
-## procedurais.
+## direcao certa e curl nos ossos — e as maos dela (-40/-41) nao criam
+## slot (round 3: nenhuma mao dela e flutuante).
 const Game=preload("res://gameplay/main.tscn")
 const Hands=preload("res://gameplay/procedural_hands.gd")
 var failures:=0
@@ -35,8 +35,10 @@ func settle(g,pos:String)->void:
 			if hi.y-lo.y<0.004 and Vector2(hi.x-lo.x,hi.z-lo.z).length()<0.010:
 				break
 	await occupy(120)
-func contact(id:int,side:String)->Dictionary:
-	return {"id":id,"point":Vector3(0,1,0),"normal":Vector3.UP,"curl":0.4,"aperture":0.8,"slide":Vector3.ZERO,"tangent":Vector3.RIGHT,"on_surface":true,"pixel":Vector2.ZERO,"side":side}
+func contact(id:int,side:String,mesh:String="")->Dictionary:
+	var d:Dictionary={"id":id,"point":Vector3(0,1,0),"normal":Vector3.UP,"curl":0.4,"aperture":0.8,"slide":Vector3.ZERO,"tangent":Vector3.RIGHT,"on_surface":true,"pixel":Vector2.ZERO,"side":side}
+	if mesh!="":d["mesh"]=mesh
+	return d
 func run()->void:
 	DirAccess.remove_absolute("user://gameplay_ui.cfg")
 	var g=Game.instantiate()
@@ -68,14 +70,14 @@ func run()->void:
 		check(ids.has(-50) and ids.has(-51),"poses "+pos+" usam os slots do parceiro (-50/-51)")
 	g.queue_free()
 	await occupy(30)
-	# (c) os slots -50/-51 usam a malha importada; -40 continua procedural.
+	# (c) os slots -50/-51 usam a malha importada; -40 nao cria slot.
 	var hands:Node3D=Hands.new()
 	root.add_child(hands)
 	for i in 30:
-		hands.sync(null,null,[contact(-50,"l"),contact(-51,"r"),contact(-40,"l")],1./60.)
+		hands.sync(null,null,[contact(-50,"l","sketchfab"),contact(-51,"r","sketchfab"),contact(-40,"l")],1./60.)
 		await physics_frame
 	check(hands.slots.has(-50) and hands.slots.has(-51),"slots -50/-51 criados")
-	check(hands.slots.has(-40),"slot -40 (mao dela) criado")
+	check(not hands.slots.has(-40),"nenhum slot para a mao dela (-40)")
 	for id in [-50,-51]:
 		var hand:Node3D=hands.slots[id]
 		var side:String="l" if id==-50 else "r"
@@ -100,8 +102,6 @@ func run()->void:
 		var ang:float=sk.get_bone_pose_rotation(bone).get_angle()
 		print("partner slot ",id," angulo do osso do dedo (curl 0.4) ",rad_to_deg(ang)," deg")
 		check(ang>deg_to_rad(5.),"slot %d curl dobra os ossos dos dedos"%id)
-	var her:Node3D=hands.slots[-40]
-	check(not her.has_meta("sketchfab"),"slot -40 (mao dela) continua procedural")
 	hands.queue_free()
 	await occupy(30)
 	for suffix in ["-poses.cfg","-muscles.cfg"]:

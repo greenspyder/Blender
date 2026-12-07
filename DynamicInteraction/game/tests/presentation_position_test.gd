@@ -66,13 +66,14 @@ func run()->void:
 		elif id!="prone":check(cam.y<point.y+.12,id+" olha de baixo ou na altura")
 		var probe:String="breast_l" if spec.zone=="chest" else spec.zone
 		check(adult._zone_radius(probe)>adult.ZONE_RADIUS,id+" alarga a zona principal")
-		# Round 3: so a zona oral mostra mao (grip L dela, V7);
+		# Round 3: nenhuma zona mostra mao flutuante DELA — a mao real
+		# dela vai ao alvo pelo esqueleto (ver s25_presentation_test);
 		# chest_close e prone mostram as flutuantes do parceiro (V11/V4,
 		# partner_hands on por padrao); chair e stand_lean nao mostram
 		# nenhuma (ramos legados removidos). Ajuste a decisao do dono,
 		# nao afrouxamento: antes todas as zonas mostravam duas maos.
 		if spec.zone=="oral":
-			check(adult.hand_points().size()==1,id+" mostra uma mão (V7: só a dela na peça)")
+			check(adult.hand_points().is_empty(),id+" não mostra mão flutuante (a mão real dela segura a peça)")
 		elif id in ["chest_close","prone"]:
 			var pts:Array=adult.hand_points()
 			var ids:Array=[]

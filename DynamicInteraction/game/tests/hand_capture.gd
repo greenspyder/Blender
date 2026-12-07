@@ -1,17 +1,20 @@
 extends SceneTree
 ## Grava a pose local das mãos. Não depende de tela.
+## Round 3: a mão procedural foi descartada — captura a malha do
+## Sketchfab (posições dos ossos dos dedos), não mais os segmentos
+## geométricos. O deslocamento em x separa as duas mãos no arquivo.
 
 func _initialize()->void:
 	var folder:String=OS.get_cmdline_user_args()[0] if OS.get_cmdline_user_args().size()>0 else "/tmp/rose-hands"
 	DirAccess.make_dir_recursive_absolute(folder)
 	var hands=load("res://gameplay/procedural_hands.gd").new()
 	var lines:=PackedStringArray()
-	var open_hand=hands.make_hand()
-	var shut_hand=hands.make_hand()
+	var open_hand=hands.make_sketchfab_hand("l")
+	var shut_hand=hands.make_sketchfab_hand("l")
 	hands.pose(open_hand,.08,1.,1.)
 	hands.pose(shut_hand,.92,.35,1.)
-	chain(lines,"open",open_hand,Vector3(-.08,0,0),Basis.IDENTITY,"")
-	chain(lines,"shut",shut_hand,Vector3(.08,0,0),Basis.IDENTITY,"")
+	bones(lines,"open",open_hand,Vector3(-.08,0,0))
+	bones(lines,"shut",shut_hand,Vector3(.08,0,0))
 	FileAccess.open(folder.path_join("hand_points.txt"),FileAccess.WRITE).store_string("\n".join(lines))
 	var hold=load("res://rig/active/postural_hold.gd").new()
 	var curve:=PackedStringArray()
@@ -23,16 +26,8 @@ func _initialize()->void:
 	print("pontos ",lines.size()," tom ",curve.size())
 	quit(0)
 
-func chain(lines:PackedStringArray,label:String,node:Node,origin:Vector3,basis:Basis,path:String)->void:
-	var next_origin:=origin
-	var next_basis:=basis
-	var next_path:=path
-	if node is Node3D:
-		var body:=node as Node3D
-		next_basis=basis*body.transform.basis
-		next_origin=origin+basis*body.position
-		next_path=path+"/"+str(body.name)
-		if node is MeshInstance3D:
-			lines.append("%s %s %.4f %.4f %.4f"%[label,next_path,next_origin.x,next_origin.y,next_origin.z])
-	for child in node.get_children():
-		chain(lines,label,child,next_origin,next_basis,next_path)
+func bones(lines:PackedStringArray,label:String,hand:Node3D,offset:Vector3)->void:
+	var sk:Skeleton3D=hand.get_meta("skeleton")
+	for id in sk.get_bone_count():
+		var p:Vector3=sk.get_bone_global_pose(id).origin+offset
+		lines.append("%s %s %.4f %.4f %.4f"%[label,sk.get_bone_name(id),p.x,p.y,p.z])

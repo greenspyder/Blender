@@ -77,18 +77,25 @@ func run()->void:
 	if adult.face.has("tongue"):check(peak_tongue>.30,"a língua acompanha a lambida")
 
 	# A mão procura a haste sem o jogador tocar.
+	# Round 3: a mão dela na oral é a mão REAL dela (esqueleto), não uma
+	# flutuante — hand_points() não emite mais nada na oral. O que a
+	# autonomia tem de mostrar é a palma real avançando no eixo ao
+	# segurar: o seguidor leva a palma ao ponto do grip (sonda
+	# r3-verify-hands: 0,032-0,059 m). Conduzida pela própria autonomia
+	# (auto_idle alto -> hold_want 1 -> auto_hold 1) e medida depois que
+	# o braço converge; o ponto de repouso é lido na fórmula, sem
+	# quadros — não briga com a autonomia.
+	for i in 300:adult._autonomy(1./60.)
+	check(adult.auto_hold>.9,"a autonomia segura a haste")
+	await occupy(300)
+	var grip_point:Vector3=adult._oral_grip_point()
+	var palm:Vector3=g.core.bodies["palm_l"].global_position
+	check(palm.distance_to(grip_point)<.10,"a palma real dela fica no ponto do grip")
+	var saved_hold:float=adult.auto_hold
 	adult.auto_hold=0.
-	var rest_hands:Array=adult.hand_points()
-	adult.auto_hold=1.
-	var grip_hands:Array=adult.hand_points()
-	# Round 2: só a mão dela (L do jogo, V7) vai à haste na oral — o
-	# rest R foi removido do ramo oral de hand_points(). O que a
-	# autonomia tem de mostrar é a mão avançando no eixo ao segurar.
-	check(grip_hands.size()==1,"a mão dela vai à haste")
-	if rest_hands.size()==1 and grip_hands.size()==1:
-		var rest_reach:float=rest_hands[0].point.distance_to(adult.pivot.global_position)
-		var grip_reach:float=grip_hands[0].point.distance_to(adult.pivot.global_position)
-		check(grip_reach>rest_reach+.04,"a mão avança no eixo quando segura")
+	var rest_point:Vector3=adult._oral_grip_point()
+	adult.auto_hold=saved_hold
+	check(palm.distance_to(adult.pivot.global_position)>rest_point.distance_to(adult.pivot.global_position)+.04,"a mão avança no eixo quando segura")
 
 	# O gesto forte interrompe a iniciativa.
 	adult.auto_nudge=1.

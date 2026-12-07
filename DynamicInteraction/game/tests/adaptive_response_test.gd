@@ -1,5 +1,10 @@
 extends SceneTree
-## Tom do pescoço e articulação das mãos, sem o corpo inteiro.
+## Tom do pescoço, sem o corpo inteiro.
+## Round 3: a metade de articulacao das maos foi removida com a mao
+## procedural — ela exercitava o `pose()` da mao geometrica
+## (dedos de CapsuleMesh, `spread`, limites de junta), mecanismo
+## descartado por decisao do dono. O curl da malha Sketchfab (o unico
+## `pose()` que resta) e coberto por s25_partner_hands_test (c).
 
 func _initialize()->void:
 	var failures:PackedStringArray=[]
@@ -16,27 +21,6 @@ func _initialize()->void:
 	for i in 40:hold.effort("head",Vector3.ZERO,Vector3.ZERO,8.,0.05)
 	expect(failures,hold.tone["head"]<0.15,"a recuperação afrouxa")
 	expect(failures,hold.air_share("head")>0.4,"sem chão o pescoço não desliga")
-	var hands=load("res://gameplay/procedural_hands.gd").new()
-	root.add_child(hands)
-	var hand=hands.make_hand()
-	root.add_child(hand)
-	hands.pose(hand,0.05,1.,1.)
-	var open_index:float=hand.get_node("finger1").rotation.x
-	var open_pinky:float=hand.get_node("finger3").rotation.x
-	hands.pose(hand,1.,0.3,1.)
-	var shut_index:float=hand.get_node("finger1").rotation.x
-	var shut_middle:float=hand.get_node("finger1/middle").rotation.x
-	var shut_pinky:float=hand.get_node("finger3").rotation.x
-	expect(failures,shut_index<open_index-0.4,"fecha o indicador")
-	expect(failures,absf(shut_index-shut_pinky)>0.02,"os dedos não dobram iguais")
-	expect(failures,shut_middle<deg_to_rad(-40.),"a falange do meio articula")
-	expect(failures,shut_index>deg_to_rad(-95.) and shut_middle>deg_to_rad(-95.),"não passa do limite")
-	hands.pose(hand,0.2,1.,1.)
-	var wide:float=absf(hand.get_node("finger0").rotation.y-hand.get_node("finger3").rotation.y)
-	hands.pose(hand,0.2,0.3,1.)
-	var narrow:float=absf(hand.get_node("finger0").rotation.y-hand.get_node("finger3").rotation.y)
-	expect(failures,wide>narrow+0.05,"a abertura segue o tamanho")
-	expect(failures,hand.get_node_or_null("finger1")!=null and not hand.has_meta("contact_id"),"a malha não guarda o contato")
 	print("Resposta adaptativa · ",failures.size())
 	for item in failures:print(" - ",item)
 	quit(0 if failures.is_empty() else 1)
