@@ -1,5 +1,18 @@
 extends Node3D
 ## Mãos visuais. Sem colisor e sem escrita no esqueleto ou no Active Body.
+## As mãos flutuantes do parceiro (slots -50/-51) usam a malha do Sketchfab
+## (hands_vr.fbx, PolyOne Studio, CC BY 4.0 — ver assets/hands/CREDITS.md)
+## em vez da mão procedural; as mãos dela e as de apresentação dos outros
+## ramos continuam procedurais. A malha tem as DUAS mãos num único skinned
+## mesh; mostra-se uma só colapsando o osso raiz da outra (J_Left/J_Right)
+## para escala zero. O curl foi medido por sonda (s25_probe_hands_curl*.gd):
+## +30 deg por junta em torno do X local do osso enrola o dedo para a
+## palma, nos dois lados; o polegar fica no repouso (eixo não verificado).
+
+const HAND_SCENE:="res://assets/hands/hands_vr.fbx"
+const PARTNER_IDS:=[-50,-51]
+const SKETCHFAB_SCALE:=0.9
+const CURL_PER_JOINT:=deg_to_rad(30.)
 
 var slots:Dictionary={}
 var fade:Dictionary={}
@@ -15,7 +28,10 @@ func sync(camera:Camera3D,rig,contacts:Array,dt:float)->void:
 		alive[id]=true
 		var hand=slots.get(id)
 		if hand==null:
-			hand=make_hand()
+			if int(id) in PARTNER_IDS:
+				hand=make_sketchfab_hand(str(item.get("side","l")))
+			else:
+				hand=make_hand()
 			add_child(hand)
 			slots[id]=hand
 			fade[id]=0.
@@ -69,6 +85,13 @@ func orient(hand:Node3D,item:Dictionary,blend:float)->void:
 
 func pose(hand:Node3D,curl:float,opening:float,blend:float)->void:
 	var shut:=smoothstep(0.,1.,clampf(curl,0.,1.))
+	if hand.has_meta("sketchfab"):
+		var sk:Skeleton3D=hand.get_meta("skeleton")
+		var target:=Quaternion(Vector3.RIGHT,CURL_PER_JOINT*shut)
+		for bone in hand.get_meta("finger_bones"):
+			var idx:=int(bone)
+			sk.set_bone_pose_rotation(idx,sk.get_bone_pose_rotation(idx).slerp(target,blend))
+		return
 	var spread:=lerpf(.05,.2,clampf(opening,0.,1.))*(1.-shut*.6)
 	for child in hand.get_children():
 		var finger:=str(child.name)
@@ -97,6 +120,47 @@ func clear()->void:
 	for id in slots:slots[id].queue_free()
 	slots.clear()
 	fade.clear()
+
+## Mão flutuante do parceiro com a malha do Sketchfab. A raiz do nó é o
+## centro da palma (como na mão procedural), para o `sync` a colocar no
+## alvo; os dedos apontam para -Z da raiz e a palma para +Y (a normal).
+## Nomeação espelhada (N5 item 2): "l" do jogo = mão anatômica DIREITA —
+## o parceiro encara ela, então a mão que pressiona breast_l/glute_l é a
+## direita dele (J_Right); "r" é a esquerda dele (J_Left). A palma da mão
+## esquerda está para -X e a da direita para +X no FBX (palmas voltadas
+## uma para a outra), então a rotação modelo->raiz depende do lado.
+func make_sketchfab_hand(side:String)->Node3D:
+	var root:=Node3D.new()
+	root.set_meta("sketchfab",true)
+	var scene:PackedScene=load(HAND_SCENE)
+	var model:Node3D=scene.instantiate()
+	root.add_child(model)
+	var sk:Skeleton3D=model.get_node("Skeleton3D")
+	sk.reset_bone_poses()
+	var keep:String="J_Right" if side=="l" else "J_Left"
+	var drop:String="J_Left" if side=="l" else "J_Right"
+	sk.set_bone_pose_scale(sk.find_bone(drop),Vector3.ZERO)
+	var mesh_node:MeshInstance3D=sk.get_node("SM_HandsVR_Male")
+	var mat:StandardMaterial3D=mesh_node.mesh.surface_get_material(0).duplicate()
+	mat.albedo_color=Color(0.99,0.76,0.69,1.)
+	mat.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.roughness=0.8
+	mesh_node.material_override=mat
+	var fingers:Array=[]
+	for finger in ["Index","Middle","Ring","Pinky"]:
+		for joint in [1,2,3]:
+			fingers.append(sk.find_bone(keep+"_Hand"+finger+str(joint)))
+	root.set_meta("finger_bones",fingers)
+	root.set_meta("skeleton",sk)
+	var rot:=Basis(Vector3(0,1,0),Vector3(0,0,1),Vector3(1,0,0)) if side=="l" else Basis(Vector3(0,-1,0),Vector3(0,0,1),Vector3(-1,0,0))
+	var wrist:Vector3=sk.get_bone_global_rest(sk.find_bone(keep+"_Hand")).origin
+	var bases:=Vector3.ZERO
+	for finger in ["Index","Middle","Ring","Pinky"]:
+		bases+=sk.get_bone_global_rest(sk.find_bone(keep+"_Hand"+finger+"1")).origin
+	bases/=4.
+	var palm:Vector3=(wrist+bases)*0.5
+	model.transform=Transform3D(rot.scaled(Vector3.ONE*SKETCHFAB_SCALE),rot*(-palm)*SKETCHFAB_SCALE)
+	return root
 
 func make_hand()->Node3D:
 	var root:=Node3D.new()

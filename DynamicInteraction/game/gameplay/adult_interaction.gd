@@ -2853,8 +2853,9 @@ const HAND_ID_PARTNER_R:=-51
 ## Modo POV do titjob (V11) e do prone (V4): com partner_hands=true, nas
 ## poses `chest` e `prone` as maos de apresentacao sao as flutuantes do
 ## parceiro, nao as dela — mesmos alvos e curls medidos; as maos dela
-## (malha, bracos fisicos) ficam onde estao (lados/chao). Default off = V3.
-var partner_hands:=false
+## (malha, bracos fisicos) ficam onde estao (lados/chao). Default on = POV
+## flutuante (V11/V4); V3 (maos dela) e escolha de produto (F4).
+var partner_hands:=true
 func _hand(point:Vector3,normal:Vector3,curl:float,id:int=-1,side:String="")->Dictionary:
 	if id==-1:
 		hand_counter=(hand_counter+1)%900

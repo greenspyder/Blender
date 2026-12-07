@@ -1,0 +1,111 @@
+extends SceneTree
+## S25 feedback item 7: migrar a mao do Sketchfab para a ROSE e ligar as
+## flutuantes por padrao. Verifica: (a) `partner_hands` nasce true; (b) nas
+## poses `chest` (titjob V11) e `prone` (V4) as maos de apresentacao sao os
+## slots do parceiro (-50/-51); (c) os slots -50/-51 usam a malha importada
+## (hands_vr.fbx) — uma so mao por slot, a outra colapsada, dedos na
+## direcao certa e curl nos ossos — e as maos dela (-40/-41) continuam
+## procedurais.
+const Game=preload("res://gameplay/main.tscn")
+const Hands=preload("res://gameplay/procedural_hands.gd")
+var failures:=0
+func _initialize()->void:call_deferred("run")
+func occupy(frames:int)->void:
+	for i in frames:
+		await physics_frame
+func check(cond:bool,label:String)->void:
+	if cond:
+		print("PASS ",label)
+	else:
+		failures+=1
+		print("FAIL ",label)
+func settle(g,pos:String)->void:
+	g.select_position(pos)
+	var win:Array=[]
+	for i in 1800:
+		await physics_frame
+		win.append(g.core.bodies.pelvis.global_position)
+		if win.size()>120:win.remove_at(0)
+		if win.size()==120:
+			var lo:=Vector3(1e9,1e9,1e9)
+			var hi:=Vector3(-1e9,-1e9,-1e9)
+			for v in win:
+				lo=Vector3(minf(lo.x,v.x),minf(lo.y,v.y),minf(lo.z,v.z))
+				hi=Vector3(maxf(hi.x,v.x),maxf(hi.y,v.y),maxf(hi.z,v.z))
+			if hi.y-lo.y<0.004 and Vector2(hi.x-lo.x,hi.z-lo.z).length()<0.010:
+				break
+	await occupy(120)
+func contact(id:int,side:String)->Dictionary:
+	return {"id":id,"point":Vector3(0,1,0),"normal":Vector3.UP,"curl":0.4,"aperture":0.8,"slide":Vector3.ZERO,"tangent":Vector3.RIGHT,"on_surface":true,"pixel":Vector2.ZERO,"side":side}
+func run()->void:
+	DirAccess.remove_absolute("user://gameplay_ui.cfg")
+	var g=Game.instantiate()
+	var test_path:="user://s25-partner-test-%d"%OS.get_process_id()
+	g.pose_library=preload("res://rig/active/pose_library.gd").new(test_path+"-poses.cfg")
+	g.customizations.path=test_path+"-muscles.cfg"
+	g.preferences.clear()
+	root.add_child(g)
+	current_scene=g
+	await occupy(200)
+	if str(g.profile.character_id)!="buburosto":
+		g.select_character("buburosto")
+		await occupy(30)
+		g=current_scene
+		await occupy(200)
+	# (a) partner_hands nasce true.
+	print("partner partner_hands ",g.adult.partner_hands)
+	check(g.adult.partner_hands==true,"partner_hands nasce true")
+	# (b) chest_close e prone usam os slots do parceiro.
+	for pos in ["chest_close","prone"]:
+		await settle(g,pos)
+		print("partner ",pos," estado peca ",g.adult.state," (ATTACHED=0)")
+		check(g.adult.state==0,"peca engajada na "+pos+" para o teste valer")
+		var shown:Array=g.adult._presentation_hands()
+		var ids:Array=[]
+		for p in shown:
+			ids.append(int(p.get("id",0)))
+		print("partner ",pos," _presentation_hands ids ",ids)
+		check(ids.has(-50) and ids.has(-51),"poses "+pos+" usam os slots do parceiro (-50/-51)")
+	g.queue_free()
+	await occupy(30)
+	# (c) os slots -50/-51 usam a malha importada; -40 continua procedural.
+	var hands:Node3D=Hands.new()
+	root.add_child(hands)
+	for i in 30:
+		hands.sync(null,null,[contact(-50,"l"),contact(-51,"r"),contact(-40,"l")],1./60.)
+		await physics_frame
+	check(hands.slots.has(-50) and hands.slots.has(-51),"slots -50/-51 criados")
+	check(hands.slots.has(-40),"slot -40 (mao dela) criado")
+	for id in [-50,-51]:
+		var hand:Node3D=hands.slots[id]
+		var side:String="l" if id==-50 else "r"
+		print("partner slot ",id," lado ",side," sketchfab ",hand.has_meta("sketchfab"))
+		check(hand.has_meta("sketchfab"),"slot %d usa a malha do Sketchfab"%id)
+		var model:Node3D=hand.get_child(0)
+		var sk:Skeleton3D=model.get_node("Skeleton3D")
+		var mesh_node:MeshInstance3D=sk.get_node("SM_HandsVR_Male")
+		check(mesh_node!=null and mesh_node.mesh!=null,"slot %d tem a malha SM_HandsVR_Male"%id)
+		check(mesh_node.material_override is StandardMaterial3D,"slot %d tem material proprio (tom de pele + fade)"%id)
+		var keep:String="J_Right" if side=="l" else "J_Left"
+		var drop:String="J_Left" if side=="l" else "J_Right"
+		print("partner slot ",id," mao mantida ",keep," colapsada ",drop," escala ",sk.get_bone_pose_scale(sk.find_bone(drop)))
+		check(sk.get_bone_pose_scale(sk.find_bone(drop))==Vector3.ZERO,"slot %d colapsa a outra mao (%s)"%[id,drop])
+		var finger_dir:Vector3=(model.transform.basis*Vector3(0,-1,0)).normalized()
+		print("partner slot ",id," direcao dos dedos na raiz ",finger_dir)
+		check(finger_dir.distance_to(Vector3(0,0,-1))<0.01,"slot %d dedos apontam para -Z da raiz"%id)
+		var palm_dir:Vector3=(model.transform.basis*(Vector3(1,0,0) if side=="l" else Vector3(-1,0,0))).normalized()
+		print("partner slot ",id," direcao da palma na raiz ",palm_dir)
+		check(palm_dir.distance_to(Vector3.UP)<0.01,"slot %d palma aponta para +Y da raiz"%id)
+		var bone:int=int((hand.get_meta("finger_bones") as Array)[0])
+		var ang:float=sk.get_bone_pose_rotation(bone).get_angle()
+		print("partner slot ",id," angulo do osso do dedo (curl 0.4) ",rad_to_deg(ang)," deg")
+		check(ang>deg_to_rad(5.),"slot %d curl dobra os ossos dos dedos"%id)
+	var her:Node3D=hands.slots[-40]
+	check(not her.has_meta("sketchfab"),"slot -40 (mao dela) continua procedural")
+	hands.queue_free()
+	await occupy(30)
+	for suffix in ["-poses.cfg","-muscles.cfg"]:
+		DirAccess.remove_absolute(test_path+suffix)
+	DirAccess.remove_absolute("user://gameplay_ui.cfg")
+	print("RESULT failures=",failures)
+	quit(1 if failures>0 else 0)
