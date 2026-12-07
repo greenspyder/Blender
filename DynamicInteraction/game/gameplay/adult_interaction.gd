@@ -2574,8 +2574,16 @@ func _presentation_hands()->Array:
 		"chest","surface":
 			for side in [-1.,1.]:
 				var kind:="breast_l" if side<0. else "breast_r"
-				var drop:float=.02 if pose=="chest" else .08
-				var point:Vector3=anchor(kind)+right*side*.08*float(core.leg)+ahead*(.04 if pose=="chest" else .12)*float(core.leg)+Vector3.DOWN*drop*float(core.leg)
+				var drop:float=.0 if pose=="chest" else .08
+				# PSD1-P1.4: a mira antiga (lateral 0.08, a frente 0.04) deixava
+				# a palma 32-55 mm fora da superficie do seio (|u| 1.6-2.2) —
+				# o dent por lado nao tinha sinal em chest_close. A mira nova
+				# (lateral 0.03, a frente 0.01) poe a palma em |u| ~1.0, como
+				# as maos sobre as nadegas em prone. `surface` esta depreciada
+				# e mantem a mira antiga.
+				var lat:float=.03 if pose=="chest" else .08
+				var fwd:float=.01 if pose=="chest" else .12
+				var point:Vector3=anchor(kind)+right*side*lat*float(core.leg)+ahead*fwd*float(core.leg)+Vector3.DOWN*drop*float(core.leg)
 				result.append(_hand(point,(point-_view_anchor()).normalized(),.4))
 		"chair","stand":
 			var hip:Vector3=anchor("vaginal")
