@@ -14,15 +14,11 @@ extends Node3D
 ## - A personagem continua sob o Active Body: só forças via `core.apply_grip`.
 ## - A barra de satisfação é própria; a mão visual reusa `procedural_hands`.
 ##
-## Controle da peça por estado:
-## - ATTACHED: arrastar a haste mira; a mira é suavizada e limitada.
-## - DETACHED: arrastar a haste leva a peça pelo espaço; o gesto preso define a
-##   profundidade e o ângulo e o desprendimento mantém a pose até o próximo arraste.
+## Controle da peça: arrastar a haste mira; a mira é suavizada e limitada.
+## A peça fica sempre engajada na posição escolhida.
 
 signal satisfaction_full
 signal ejaculated
-
-enum State { ATTACHED, DETACHED }
 
 const DefaultPieceScene=preload("res://assets/dih.glb")
 ## R5 (D3): consulta compartilhada de contato (ponto/segmento vs capsula /
@@ -48,7 +44,6 @@ const TIP_RISE:=.10
 # alta, V11) e a lateral ao seio é ~0,085 m — dentro da barra de contato
 # (0,108) e da do teste de apresentação (0,1125).
 const CHEST_TIP_UP:=.08
-const DROPPED_HEIGHT:=.78
 const AIM_LIMIT:=Vector2(30.,30.)
 const HIDE_UP:=.52
 const ZONE_RADIUS:=.075
@@ -148,7 +143,7 @@ const BUBUROSTO_ANCHORS:={
 	"breast_l":Vector3(-.060,-.006,.130),
 	"breast_r":Vector3(.060,-.006,.130),
 	# Ponto médio dos seios (S25 round 4): a zona genérica "breast" (e a
-	# "chest" de _grip_kind) caía no fallback da Rosé — ponto atrás do
+	# "chest" de _nearest_kind) caía no fallback da Rosé — ponto atrás do
 	# peito (profundidade −0,21) — e o contato do peito nunca validava.
 	"breast":Vector3(0.,-.006,.130),
 	"glute_l":Vector3(-.112,.145,.173),
@@ -211,7 +206,6 @@ var sk:Skeleton3D
 var profile
 var muscles
 var root:Node
-var state:=State.ATTACHED
 var satisfaction:=0.
 var ejaculation:=0.
 var contact:=""
@@ -221,12 +215,6 @@ var aim_target:=Vector2.ZERO
 var last_tip:=Vector3.ZERO
 var speed:=0.
 var sway:=0.
-var grip_pull:=0.
-var grip_active:=false
-var grip_local:=Vector3.ZERO
-# Round 2: ponto do tip no instante do agarrar, para o arraste livre
-# (longe de qualquer zona) partir dele sem salto.
-var grip_free_origin:=Vector3.ZERO
 var erection:=0.
 var lean:=0.
 # Movimento do tip e acompanhamento da cabeça no contato oral.
@@ -372,7 +360,6 @@ var hud:CanvasLayer
 var bar:ProgressBar
 var depth_bar:ProgressBar
 var caption:Label
-var detach_button:Button
 var flash:=0.
 
 func configure(owner,camera_:Camera3D,body,skin:Skeleton3D,character,settings)->void:
@@ -741,29 +728,9 @@ func _build_hud()->void:
 	depth_fill.bg_color=Color(.98,.74,.44,.95)
 	depth_bar.add_theme_stylebox_override("fill",depth_fill)
 	box.add_child(depth_bar)
-	var buttons:=HBoxContainer.new()
-	buttons.position=Vector2(-8.,-96.)
-	buttons.anchor_left=1.
-	buttons.anchor_top=1.
-	buttons.anchor_right=1.
-	buttons.anchor_bottom=1.
-	buttons.offset_left=-226.
-	buttons.offset_top=-172.
-	buttons.offset_right=-8.
-	buttons.offset_bottom=-90.
-	holder.add_child(buttons)
-	detach_button=_hud_button(buttons,"Soltar",func():toggle_attach())
-
-func _hud_button(parent:Control,text_:String,action:Callable)->Button:
-	var node:=Button.new()
-	node.text=text_
-	node.custom_minimum_size=Vector2(70.,42.)
-	node.pressed.connect(action)
-	parent.add_child(node)
-	return node
 
 func blocks_input(pixel:Vector2)->bool:
-	return hud!=null and detach_button.get_global_rect().has_point(pixel)
+	return false
 
 func Reseta()->void:
 	ease_morphs.clear()
@@ -961,7 +928,6 @@ func _place_attached()->void:
 
 ## A câmera livre não arrasta a peça. Chamado depois que a lente se move.
 func pin_station_piece()->void:
-	if state!=State.ATTACHED:return
 	if not _viewing_free() or not _station():return
 	_place_attached()
 
@@ -1041,79 +1007,19 @@ func _station()->bool:
 func cam_reach()->float:
 	return _tip_reach()
 
-## Posição do tip no espaço da câmera para a ereção corrente. A estação da
-## posição usa este ponto mesmo com a peça solta, então o quadro não pula no
-## detach.
-func cam_tip()->Vector3:
-	return _rest()+_tip_basis()*Vector3(0.,0.,-_tip_reach())
-
 func attach_to(camera_:Camera3D,keep_global:=false)->void:
 	camera=camera_
 	if pivot.get_parent()!=camera:pivot.reparent(camera,keep_global)
-	state=State.ATTACHED
 	aim=Vector2.ZERO
 	aim_target=Vector2.ZERO
-	grip_active=false
-	grip_local=Vector3.ZERO
-	grip_pull=0.
 	_place_attached()
 	_resolve_reset()
 
-func detach()->void:
-	if state==State.DETACHED:return
-	cancel_touch()
-	grip_active=false
-	grip_local=Vector3.ZERO
-	grip_pull=0.
-	var world:=pivot.global_transform
-	var scene:Node=game.get_tree().current_scene
-	if scene==null:scene=game.get_parent()
-	pivot.reparent(scene,false)
-	pivot.global_transform=world
-	# Com uma posição ativa a peça fica onde está, à frente da boca, dentro do
-	# quadro da estação. Só na livre ela cai para perto do chão.
-	var posed:bool=("positions" in game) and game.positions!=null and game.positions.active()
-	if not posed:
-		var dropped:=world.origin
-		var low:=_dropped_y(world.origin)
-		if world.origin.y>low+.05:dropped.y=low
-		world.origin=dropped
-		pivot.global_transform=world
-	state=State.DETACHED
-	contact=""
-	_resolve_reset()
+## Posição do tip no espaço da câmera para a ereção corrente. A estação da
+## posição usa este ponto, então o quadro não pula na troca de posição.
+func cam_tip()->Vector3:
+	return _rest()+_tip_basis()*Vector3(0.,0.,-_tip_reach())
 
-func _dropped_y(point:Vector3)->float:
-	var ground:=0.
-	if game!=null and game.get_viewport()!=null and game.get_viewport().world_3d!=null:
-		var mask:int=1
-		if "profile" in game and game.profile!=null:mask=int(game.profile.ground_mask)
-		var query:=PhysicsRayQueryParameters3D.create(point+Vector3.UP*4.,Vector3(point.x,-6.,point.z),mask)
-		query.collide_with_areas=false
-		var hit:Dictionary=game.get_viewport().world_3d.direct_space_state.intersect_ray(query)
-		if not hit.is_empty():ground=hit.position.y
-	return ground+DROPPED_HEIGHT
-
-func reattach()->void:
-	if state==State.ATTACHED:return
-	var origin:=pivot.global_position
-	var forward:=-pivot.global_basis.z.normalized()
-	var eye:=origin-forward*.42+Vector3.UP*.08
-	var look:=origin+forward*.35
-	var direction:=(look-eye).normalized()
-	game.framing.eye=eye
-	game.framing.yaw=rad_to_deg(atan2(-direction.x,-direction.z))
-	game.framing.pitch=clampf(-rad_to_deg(asin(clampf(direction.y,-1.,1.))),-65.,65.)
-	game.framing.target=eye+direction*game.framing.distance
-	game.player.position=eye
-	game.update_camera()
-	attach_to(game.camera,true)
-
-func toggle_attach()->void:
-	if state==State.ATTACHED:detach()
-	else:reattach()
-
-## Esqueleto físico visível (`core.skin`) quando disponível; cai para `sk` em stubs.
 func _phys_sk()->Skeleton3D:
 	if core!=null and core.get("skin")!=null:return core.skin
 	return sk
@@ -1221,11 +1127,9 @@ func _penis_hit(pixel:Vector2)->bool:
 ## A haste ganha do corpo: o controle da peça é a prioridade desta etapa.
 func begin_penis_touch(id:int,pixel:Vector2)->bool:
 	if _penis_hit(pixel):return begin_grab(id,pixel)
-	if state!=State.ATTACHED:return false
 	return begin_touch(id,pixel)
 
 func begin_touch(id:int,pixel:Vector2)->bool:
-	if state!=State.ATTACHED:return false
 	var part:=part_at(pixel)
 	if part!="":
 		touch_id=id
@@ -1245,26 +1149,8 @@ func begin_grab(id:int,pixel:Vector2)->bool:
 	touch_last=pixel
 	touch_axis=_depth_axis()
 	touch_pull=0.
-	aim_grab=state==State.ATTACHED
+	aim_grab=true
 	aim_target=aim
-	if not aim_grab:
-		grip_active=true
-		grip_local=Vector3.ZERO
-		grip_free_origin=tip.global_position
-		if state==State.DETACHED and camera!=null:
-			var kind:=_grip_kind()
-			if kind!="":
-				var zone:=_zone(kind)
-				if not zone.is_empty():
-					var away:Vector3=(camera.global_position-zone.point).normalized()
-					var dist:float=(tip.global_position-zone.point).dot(away)/maxf(core.leg,.01)
-					grip_pull=clampf(inverse_lerp(DEPTH_MAX,DEPTH_MIN,dist),0.,1.)
-					# A meta do grip nasce no tip: sem isso o
-					# `_grip_goal` apontava a base para o raio
-					# câmera→alvo (~30° da haste) e o tip saltava
-					# ~7 cm no primeiro quadro do agarrar.
-					var ray_point:Vector3=zone.point+away*lerpf(DEPTH_MAX,DEPTH_MIN,grip_pull)*core.leg
-					grip_local=camera.global_basis.inverse()*(tip.global_position-ray_point)
 	return true
 
 func has_touch(id:int)->bool:
@@ -1319,24 +1205,14 @@ func drag_penis(id:int,pixel:Vector2)->void:
 	if touch_part!="":
 		touch_pull=clampf((pixel-touch_start).length()/85.,0.,1.)
 		return
-	if not grip_active:return
-	# Mesmo eixo do agarrar no arraste inteiro: a âncora desce na tela
-	# enquanto o corpo assenta e o eixo recomputado virava (~90°), o que
-	# desmanchava o grip_pull e jogava o arraste para o slide.
-	var depth_axis:=touch_axis if touch_axis.length_squared()>.0001 else _depth_axis()
-	grip_pull=clampf(grip_pull+delta.dot(depth_axis)/DEPTH_GRAIN,0.,1.)
-	var along:=delta-depth_axis*delta.dot(depth_axis)
-	var grain:=clampf(camera.global_position.distance_to(pivot.global_position),.12,.70)/BASE_REACH*.0011
-	var slide:Vector3=camera.global_basis*Vector3(along.x,-along.y,0.)
-	grip_local=(grip_local+slide*grain).limit_length(REACH_MAX)
 
 ## Arrastar para longe do corpo aprofunda; para junto do corpo afasta.
 func _depth_axis()->Vector2:
 	var host:Vector2=camera.get_viewport().get_visible_rect().size*.5
-	var kind:=_grip_kind()
+	var kind:=_nearest_kind()
 	if kind=="" and zone_mode!="":kind="breast" if zone_mode=="chest" else zone_mode
 	if kind!="":host=camera.unproject_position(anchor(kind)) if kind!="breast" else camera.unproject_position((anchor("breast_l")+anchor("breast_r"))*.5)
-	if state==State.ATTACHED and _station() and pivot!=null and tip!=null and not camera.is_position_behind(tip.global_position):
+	if _station() and pivot!=null and tip!=null and not camera.is_position_behind(tip.global_position):
 		var tip_px:=camera.unproject_position(tip.global_position)
 		var base_px:=camera.unproject_position(pivot.global_position) if not camera.is_position_behind(pivot.global_position) else tip_px+Vector2(0.,80.)
 		var shaft:=tip_px-base_px
@@ -1366,8 +1242,6 @@ func end_touch(id:int,commit:=true)->void:
 	touch_id=-99
 	touch_part=""
 	aim_grab=false
-	grip_active=false
-	grip_local=Vector3.ZERO
 	_clear_part_morphs()
 	_restore_scale("chest")
 	_restore_scale("pelvis")
@@ -1377,8 +1251,6 @@ func cancel_touch()->void:
 	touch_id=-99
 	touch_part=""
 	aim_grab=false
-	grip_active=false
-	grip_local=Vector3.ZERO
 	_clear_part_morphs()
 	_restore_scale("chest")
 	_restore_scale("pelvis")
@@ -1461,7 +1333,7 @@ func _zone(kind:String)->Dictionary:
 	# ponto caía na altura da pelve, atrás (y=0,969, z=−0,144 em
 	# chest_close) — a peça encaixada no decote media lateral 0,206 m
 	# de um ponto que não é o seio, e o contato nunca lia breast_l/r.
-	# A zona "chest" (a que `_grip_kind` devolve no modo apresentado)
+	# A zona "chest" (a que `_nearest_kind` devolve)
 	# é o mesmo ponto médio dos seios.
 	if kind=="chest":kind="breast"
 	var role:="head" if kind=="oral" else ("chest" if kind=="breast" or kind.begins_with("breast") else "pelvis")
@@ -1542,14 +1414,14 @@ func _resolve_piece()->void:
 	if game==null or game.get("cloth")==null:return
 	if game.cloth.envelope.volumes.is_empty():return
 	# Fora da estacao e presa a camera, a peca acompanha a lente: o clamp
-	# brigaria com a camera. O contato so acontece na estacao (ou solta).
-	if state==State.ATTACHED and not _station():return
+	# brigaria com a camera. O contato so acontece na estacao.
+	if not _station():return
 	var t0:=Time.get_ticks_usec()
 	# O eixo da cavidade e o approach da estacao (a peca e alinhada a ele
-	# por _place_attached). Fora da estacao a peca solta nao esculpe o
+	# por _place_attached). Fora da estacao a peca nao esculpe o
 	# proprio corredor: o eixo e o inward anatomico.
 	var axis:=Vector3.ZERO
-	if state==State.ATTACHED and _station():
+	if _station():
 		axis=-pivot.global_transform.basis.z.normalized()
 	var shapes:=ContactQuery.build(self,axis)
 	var desired:=tip.global_position
@@ -1562,16 +1434,16 @@ func _resolve_piece()->void:
 		_resolve_prev_tip=desired
 		_finish_resolve(t0)
 		return
-	# Contencao (varredura + empurrao) so na estacao (ATTACHED) e so num
-	# alvo com cavidade (oral/vaginal): ali a peca esta dentro de um tubo
-	# e nao pode atravessar o corpo. No peito (chest) nao ha cavidade — o
-	# contato com a superficie E o ponto da apresentacao (chest_close) —
-	# e bloquear ali empurrava a peca para longe da zona (vao 0,357).
-	# Solta (DETACHED) a peca e movida pelo usuario em direcao ao corpo
-	# e PRECISA atravessar o envelope para chegar ao portal (a entrada
-	# manual) — bloquear ali quebra a entrada (regressao medida:
-	# entry 0->3). Solta e no peito so vale o clamp do passo (o
-	# orcamento de velocidade do arraste).
+	# Contencao (varredura + empurrao) so na estacao e so num alvo com
+	# cavidade (oral/vaginal): ali a peca esta dentro de um tubo e nao
+	# pode atravessar o corpo. No peito (chest) nao ha cavidade — o
+	# contato com a superficie E o ponto do chest_close — e bloquear ali
+	# empurrava a peca para longe da zona (vao 0,357). Fora da estacao
+	# a peca e movida pelo usuario em direcao ao corpo e PRECISA
+	# atravessar o envelope para chegar ao portal (a entrada manual) —
+	# bloquear ali quebra a entrada (regressao medida: entry 0->3).
+	# Fora da estacao e no peito so vale o clamp do passo (o orcamento
+	# de velocidade do arraste).
 	var zone_target:=String(shapes.get("target",""))
 	var cavity_target:bool=zone_target in ["oral","vaginal"]
 	var clamped:=desired
@@ -1593,7 +1465,7 @@ func _resolve_piece()->void:
 		var dep:float=rel.dot(inward)
 		var lat:float=(rel-inward*dep).length()
 		entering=dep>0.0 and lat<float(portal.get("radius",0.0))+ContactQuery.TIP_RADIUS
-	if state==State.ATTACHED and cavity_target and not entering:
+	if cavity_target and not entering:
 		var sweep:=ContactQuery.sweep_segment(_resolve_prev_tip,desired,ContactQuery.TIP_RADIUS,shapes)
 		if sweep["blocked"]:
 			sweep_blocked=true
@@ -1670,7 +1542,7 @@ func _resolve_piece()->void:
 	# e o clamp de 25 mm/tick nao conseguia traz-lo de volta). Sem o
 	# empurrao, o clamp traz o tip de volta a 25 mm/tick e continua sendo
 	# o limite de velocidade do retorno; a varredura ja e pulada em `entering`.
-	if not deepest.is_empty() and state==State.ATTACHED and cavity_target and not entering:
+	if not deepest.is_empty() and cavity_target and not entering:
 		var out:float=minf(float(deepest["penetration"]),ContactQuery.STEP_BUDGET)
 		contact_resolve_pushed+=1
 		contact_resolve_pushed_mm+=out*1000.0
@@ -1687,7 +1559,7 @@ func _finish_resolve(t0:int)->void:
 func step(dt:float)->void:
 	if camera==null:return
 	var moved:=0.
-	if state==State.ATTACHED and _station():
+	if _station():
 		var adv:=manual_insert+(oral_stroke if _posed() else auto_stroke)
 		moved=absf(adv-last_station_advance)+(aim-last_station_aim).length()*.004
 		last_station_advance=adv
@@ -1696,8 +1568,7 @@ func step(dt:float)->void:
 		tip_velocity=tip_velocity.lerp((world_point-last_tip)/maxf(dt,.001),clampf(dt*9.,0.,1.))
 		last_tip=world_point
 	else:
-		var moved_point:=tip.global_position
-		if state==State.ATTACHED:moved_point=_lens_transform()*tip.position
+		var moved_point:=_lens_transform()*tip.position
 		moved=moved_point.distance_to(last_tip)
 		tip_velocity=tip_velocity.lerp((moved_point-last_tip)/maxf(dt,.001),clampf(dt*9.,0.,1.))
 		last_tip=moved_point
@@ -1712,7 +1583,7 @@ func step(dt:float)->void:
 	# for escolhida. A visibilidade vive aqui, recalculada a cada passo:
 	# `step()` sobrescreve `pivot.visible` todo tick, então esconder só
 	# em `release()` seria desfeito no tick seguinte.
-	if pivot!=null:pivot.visible=not _viewing_free() and not (state==State.ATTACHED and (-_lens_transform().basis.z).y>HIDE_UP)
+	if pivot!=null:pivot.visible=not _viewing_free() and not ((-_lens_transform().basis.z).y>HIDE_UP)
 	if ejaculation>0.:
 		ejaculation=maxf(0.,ejaculation-dt)
 		spurt_clock-=dt
@@ -1723,29 +1594,24 @@ func step(dt:float)->void:
 			satisfaction=0.
 			contact=""
 			spray.emitting=false
-			if state!=State.ATTACHED:reattach()
-	if state==State.ATTACHED:
-		aim=aim.lerp(aim_target,clampf(dt*AIM_EASE,0.,1.))
-		manual_insert=lerpf(manual_insert,manual_insert_target,clampf(dt*GRAB_EASE,0.,1.))
-		_place_attached()
-	elif grip_active:
-		_grip_goal(dt)
+	aim=aim.lerp(aim_target,clampf(dt*AIM_EASE,0.,1.))
+	manual_insert=lerpf(manual_insert,manual_insert_target,clampf(dt*GRAB_EASE,0.,1.))
+	_place_attached()
 	_resolve_piece()
 	depth=0.
 	var found:=""
 	if ejaculation<=0.:
-		if state==State.ATTACHED:found=_attached_contact(dt)
-		else:found=_held_contact(dt)
+		found=_attached_contact(dt)
 	contact=found
 	_oral_feeding(dt)
 	_auto_insertion(dt)
-	var settling:bool=_station() and game!=null and game.get("transition_from")!=null and not game.transition_from.is_empty() and touch_id==-99 and not grip_active and manual_insert<=.005
+	var settling:bool=_station() and game!=null and game.get("transition_from")!=null and not game.transition_from.is_empty() and touch_id==-99 and manual_insert<=.005
 	if contact!="" and not settling:
 		# Só rende depois que a peça está efetivamente dentro do volume alvo.
 		# Em posição com `pose` o estímulo ocioso também não conta (hotfix
 		# 1.4.9.2): sem ele a satisfação subia sozinha no peito e as reações
 		# arrastavam a pelve atrás do jogador. Agir (`acting`/vaivém) libera.
-		var stroking:=speed>.02 or touch_id!=-99 or grip_active
+		var stroking:=speed>.02 or touch_id!=-99
 		if _real_contact(contact) and ((not _pose_active()) or stroking):stimulate(contact,depth,dt)
 		elif ejaculation<=0.:satisfaction=maxf(0.,satisfaction-DECAY*dt*.5)
 	elif ejaculation<=0.:satisfaction=maxf(0.,satisfaction-DECAY*dt)
@@ -1754,10 +1620,10 @@ func step(dt:float)->void:
 	if absf(erection-target_erection)>.001:
 		erection=move_toward(erection,target_erection,ERECTION_RATE*dt)
 		_erect()
-	if contact=="" and not grip_active:lean=move_toward(lean,0.,dt)
+	if contact=="":lean=move_toward(lean,0.,dt)
 	if bar!=null:bar.value=satisfaction
 	if depth_bar!=null:
-		depth_bar.visible=grip_active
+		depth_bar.visible=touch_id!=-99 and aim_grab
 		depth_bar.value=clampf(depth/ZONE_DEPTH,0.,1.)*100.
 	if flash>0.:
 		flash=maxf(0.,flash-dt*2.)
@@ -1808,7 +1674,7 @@ func _oral_feeding(dt:float)->void:
 		manual_override=false
 	var pose_ready:bool=game==null or game.get("transition_from")==null or game.transition_from.is_empty()
 	var auto_ready:bool=pose_ready and not manual_override and (acting or auto_idle>=AUTO_DELAY)
-	if zone_mode=="oral" and contact=="oral" and state==State.ATTACHED and not grip_active and ejaculation<=0. and auto_ready:
+	if zone_mode=="oral" and contact=="oral" and ejaculation<=0. and auto_ready:
 		want_feed=ORAL_FEED_MAX
 	oral_feed=move_toward(oral_feed,want_feed,dt*(ORAL_FEED_RATE if want_feed>oral_feed else ORAL_FEED_BACK))
 	oral_stroke_phase+=dt*ORAL_STROKE_RATE
@@ -1817,14 +1683,14 @@ func _oral_feeding(dt:float)->void:
 	oral_stroke=sin(oral_stroke_phase)*ORAL_STROKE*moving
 	# No oral preso, a cabeça da personagem acompanha a profundidade da peça sem
 	# empurrar para fora da linha da boca.
-	if _posed() and contact=="oral" and state==State.ATTACHED and _oral_box_ok(zone,1.0):
+	if _posed() and contact=="oral" and _oral_box_ok(zone,1.0):
 		oral_inside=float(zone.get("depth",0.))
 
 ## Inserção automática por ação/animação da personagem nas posições de estação
 ## fora da oral embutida (low_front, rear, chair, prone, stand_lean).
 func _auto_insertion(dt:float)->void:
 	# Na estacao o olho livre nao zera a insercao (R3): a peca fica.
-	if not _station() or _posed() or state!=State.ATTACHED:
+	if not _station() or _posed():
 		auto_insert=move_toward(auto_insert,0.,dt*ORAL_FEED_BACK)
 		auto_stroke=move_toward(auto_stroke,0.,dt*ORAL_FEED_BACK)
 		return
@@ -1839,7 +1705,7 @@ func _auto_insertion(dt:float)->void:
 			manual_override=false
 	var pose_ready:bool=game==null or game.get("transition_from")==null or game.transition_from.is_empty()
 	var want_auto:=0.
-	if zone_mode in ["oral","vaginal"] and pose_ready and not manual_override and not grip_active and not touching() and ejaculation<=0. and (acting or auto_idle>=AUTO_DELAY):
+	if zone_mode in ["oral","vaginal"] and pose_ready and not manual_override and not touching() and ejaculation<=0. and (acting or auto_idle>=AUTO_DELAY):
 		var target_past:=.052 if zone_mode=="oral" else .055
 		want_auto=_pose_standoff()+target_past
 	auto_insert=move_toward(auto_insert,want_auto,dt*(AUTO_INSERT_RATE if want_auto>auto_insert else ORAL_FEED_BACK))
@@ -1894,23 +1760,6 @@ func _attached_contact(dt:float)->String:
 	return kind
 
 ## Peça solta ou apresentada: o tip é medido contra a âncora mais próxima.
-func _held_contact(dt:float)->String:
-	var best:=""
-	var best_distance:=INF
-	for kind in _contact_kinds():
-		var zone:=_zone(kind)
-		if zone.is_empty():continue
-		if zone.lateral>_zone_radius(kind)*1.25 or zone.depth<=-.10 or zone.depth>=ZONE_DEPTH+.09:continue
-		if kind=="oral" and not _oral_box_ok(zone,1.25):continue
-		if zone.lateral<best_distance:
-			best_distance=zone.lateral
-			best=kind
-			depth=clampf(absf(zone.depth),0.,ZONE_DEPTH)
-	if best=="":return ""
-	var zone:=_zone(best)
-	_lean(best,zone,dt)
-	return best
-
 func _contact_kinds()->Array:
 	var kinds:=["oral","vaginal","breast_l","breast_r"]
 	if zone_mode=="chest":return ["breast","breast_l","breast_r","oral","vaginal"]
@@ -1959,7 +1808,7 @@ func _lean(kind:String,zone:Dictionary,dt:float)->void:
 ## O queixo procura o eixo da haste. Dá torção lateral e vertical à boca para o
 ## tip não escapar no vaivém; só `apply_grip`, nada de osso.
 func _oral_track(zone:Dictionary,dt:float)->void:
-	if oral_follow<=.02 or grip_active:return
+	if oral_follow<=.02:return
 	# Fora da boca o puxão do corpo já leva a cabeça; o queixo só entra no encaixe.
 	if clampf((zone.depth-.05)/.12,0.,1.)>.08:return
 	var id:int=int(core.ids.get("head",-1))
@@ -1973,38 +1822,8 @@ func _oral_track(zone:Dictionary,dt:float)->void:
 	var near:=_follow_near(zone)
 	core.apply_grip("head",local,jaw+(closest-jaw)*.34*oral_follow*near,dt*TRACK_GAIN*oral_follow*near)
 
-## O tip vai de encontro ao alvo com a base atrás. O ângulo nasce dessa linha.
-func _grip_goal(dt:float)->void:
-	var kind:=_grip_kind()
-	# Solta, a meta converge para o raio câmera→alvo com a profundidade:
-	# o agarrar nasce no tip (sem salto) e o arraste para dentro centra
-	# a peça no eixo da zona em vez de viajar paralela a ele, 6 cm fora.
-	var local_scale:=1.-grip_pull if state==State.DETACHED else 1.
-	var goal:Vector3
-	if kind=="":
-		# Longe de qualquer zona e sem agarrar, nao ha meta: a peca
-		# apresentada fica onde esta. Mas com a peca solta agarrada
-		# (grip_active) o arraste TEM de move-la no espaco livre —
-		# sem isso o gesto nao fazia nada quando o tip estava a mais
-		# de 0,16 m da ancora mais proxima (a peca apresentada no
-		# peito estaciona a 0,21 m dos seios). A meta e o ponto do
-		# agarrar + o deslizamento acumulado, sem salto inicial.
-		if not grip_active:return
-		goal=grip_free_origin+camera.global_basis*(grip_local*local_scale)
-	else:
-		var zone:=_zone(kind)
-		if zone.is_empty():return
-		var point:Vector3=zone.point
-		var away:Vector3=(camera.global_position-point).normalized()
-		goal=point+away*lerpf(DEPTH_MAX,DEPTH_MIN,grip_pull)*core.leg+camera.global_basis*(grip_local*local_scale)
-	var direction:Vector3=(goal-pivot.global_position).normalized()
-	if direction.length_squared()<.0001:return
-	var reach:float=maxf(tip.position.length(),.02)
-	var wanted:=goal-direction*reach
-	pivot.global_basis=Basis.looking_at(direction,Vector3.UP).orthonormalized()
-	pivot.global_position=pivot.global_position.lerp(wanted,clampf(dt*GRAB_EASE,0.,1.))
-
-func _grip_kind()->String:
+## Zona mais próxima do tip (até 0,16 m): o eixo do arraste da haste.
+func _nearest_kind()->String:
 	var best:=""
 	var best_distance:=INF
 	for kind in ["oral","vaginal","breast_l","breast_r"]:
@@ -2048,7 +1867,7 @@ func _autonomy(dt:float)->void:
 		return
 	var near:=0.
 	var pose_near:=0.
-	if zone_mode in ["oral","vaginal"] and state!=State.DETACHED:
+	if zone_mode in ["oral","vaginal"]:
 		var zone:=_zone(zone_mode)
 		if not zone.is_empty():
 			pose_near=_oral_near() if zone_mode=="oral" else clampf(1.-zone.point.distance_to(tip.global_position)/maxf(_zone_radius("vaginal")*2.2,.02),0.,1.)
@@ -2058,7 +1877,7 @@ func _autonomy(dt:float)->void:
 			if zone_mode=="oral":near=pose_near
 	auto_near=move_toward(auto_near,near,dt*AUTO_EASE)
 	var push:=clampf((speed-AUTO_SPEED_CUT)/.22,0.,1.)
-	if grip_active or touching():push=maxf(push,.85)
+	if touching():push=maxf(push,.85)
 	var calm:=1.-push
 	var pose_ready:bool=not _station() or game==null or game.get("transition_from")==null or game.transition_from.is_empty()
 	if pose_near>AUTO_NEAR and calm>.35 and pose_ready:
@@ -2087,7 +1906,7 @@ func _autonomy(dt:float)->void:
 ## O avanço e a lambida viram um puxão leve da coroa, somado ao `_lean`.
 func _auto_head(dt:float)->void:
 	if auto_nudge<=.005 and auto_lick<=.005:return
-	if zone_mode!="oral" or contact!="oral" or grip_active:return
+	if zone_mode!="oral" or contact!="oral":return
 	var id:int=int(core.ids.get("head",-1))
 	if id<0:return
 	var zone:=_zone("oral")
@@ -2198,7 +2017,7 @@ func _reactions(dt:float)->void:
 			blush=.30+.25*t
 		# Sem contato a respiração alta ainda entreabre a boca.
 		mouth=maxf(mouth,breath_value*.12)
-	if grip_active or touch_part!="":blush=maxf(blush,.32)
+	if touch_part!="":blush=maxf(blush,.32)
 	if satisfaction>60.:blush=maxf(blush,.30+(satisfaction-60.)/40.*.45)
 	if breath_value>.55 and satisfaction>70.:
 		mouth=maxf(mouth,.10+breath_value*.16)
@@ -2595,7 +2414,7 @@ func _rest_chest()->void:
 		if ease_morphs.has(name):ease_morphs[name]=0.
 
 func _presentation_hands()->Array:
-	if camera==null or state!=State.ATTACHED:return []
+	if camera==null:return []
 	var pose:=_present_pose()
 	if pose=="":return []
 	var result:Array=[]
@@ -2683,7 +2502,7 @@ func blink(dt:float)->void:
 
 ## S25 round 3: a mao dela na oral e a mao REAL dela (esqueleto), nunca
 ## flutuante. O braco/mão dela e levado ao alvo com o grip do Active Body
-## (o mesmo mecanismo de _grip_goal, nao uma autoridade motora nova) e
+## (o mesmo `apply_grip`, nao uma autoridade motora nova) e
 ## os dedos flexionam nas rotacoes de pose do esqueleto visivel
 ## (core.skin) — os ossos dos dedos nao tem corpo fisico, entao o sync
 ## da pele nao sobrescreve a flexao. Eixo de flexao medido na BUBUROSTO
@@ -2709,16 +2528,13 @@ var _grip_finger_ids:Dictionary={}
 var _grip_finger_rest:Dictionary={}
 
 ## Ponto-alvo do grip L na oral: o mesmo ponto que a mao flutuante
-## ocupava (repouso -> grip por auto_hold; na peca solta, o ponto solto).
-## Devolve ZERO quando nao ha grip (fora da oral, apresentada).
+## ocupava (repouso -> grip por auto_hold).
+## Devolve ZERO quando nao ha grip (fora da oral).
 func _oral_grip_point()->Vector3:
 	if camera==null or pivot==null:return Vector3.ZERO
 	if zone_mode!="oral":return Vector3.ZERO
-	if state!=State.ATTACHED and state!=State.DETACHED:return Vector3.ZERO
 	var forward:Vector3=-pivot.global_basis.z.normalized()
 	var base:Vector3=pivot.global_position+forward*.13
-	if state==State.DETACHED:
-		return base+forward*.02+camera.global_basis.x*-.031
 	var wrap:=clampf(auto_hold,0.,1.)
 	var rest:Vector3=base+camera.global_basis.x*-.030
 	var grip:Vector3=base+forward*.088+camera.global_basis.x*-.024

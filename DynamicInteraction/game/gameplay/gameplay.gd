@@ -223,11 +223,10 @@ func select_position(next:String)->void:
     if next==positions.id:
         # Voltar para a pose atual cancela a troca: clareia de volta
         # a partir do alfa atual. A pose atual TEM de ser re-aplicada:
-        # sem o `_apply_position` o re-attach da peça (que só roda
-        # lá, `if adult.state != ATTACHED: reattach()`) nunca acontece
-        # e a peça fica DETACHED — re-selecionar "chair" no meio do
-        # fade deixava o AUTO ACAO sem inserir (depth −0,053, sat 0,0).
-        # O `clear_pose_residual` também roda lá dentro.
+        # sem o `_apply_position` o `clear_pose_residual` nunca roda
+        # e a peça fica com o resíduo da troca — re-selecionar "chair"
+        # no meio do fade deixava o AUTO ACAO sem inserir (depth
+        # −0,053, sat 0,0).
         _apply_position(next)
         if _fade_phase in [1,2]:
             _fade_pending=""
@@ -248,7 +247,6 @@ func select_position(next:String)->void:
 func _apply_position(next:String)->void:
     cancel_gestures()
     observation.bind(self)
-    if adult!=null and adult.state!=adult.State.ATTACHED:adult.reattach()
     if adult!=null:adult.clear_pose_residual()
     positions.select(next)
     if next=="free":
@@ -275,6 +273,12 @@ func _apply_position(next:String)->void:
         place_pose_support(next)
         update_camera()
     if adult!=null:adult.clear_pose_residual()
+    # S25 round 4 (fechamento): a troca de posicao e um corte — como o
+    # detach era para a boca. Sem o detach, nada mais limpava o dent
+    # oral na saida do oral e a boca ficava aberta ~4 s (o dent so
+    # decai a 7 mm/s); o teste de climax oral mede o relaxar em 50
+    # ticks. So a boca limpa aqui, como no `_resolve_reset`.
+    if adult!=null:adult._resolve_reset()
     save_preferences()
     interface.refresh_actions()
 
@@ -1419,11 +1423,6 @@ func _unhandled_input(event:InputEvent)->void:
     if not ready_to_pose or event.device==InputEvent.DEVICE_ID_EMULATION:return
     if (event is InputEventScreenTouch or event is InputEventMouseButton) and interface.blocks_input(event.position):return
     if (event is InputEventScreenTouch or event is InputEventMouseButton) and adult!=null and adult.blocks_input(event.position):return
-    if event is InputEventKey and event.pressed and not event.echo:
-        if event.physical_keycode==KEY_P and adult!=null:
-            adult.toggle_attach()
-            get_viewport().set_input_as_handled()
-            return
     if event is InputEventScreenTouch and event.pressed and not event.canceled:
         if claim_stick(event.index,event.position):
             get_viewport().set_input_as_handled()

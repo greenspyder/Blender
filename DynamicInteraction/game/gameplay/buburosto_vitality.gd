@@ -16,7 +16,6 @@ func resting(game) -> bool:
 	var adult = game.adult
 	if adult == null: return true
 	if str(adult.contact) != "": return false
-	if bool(adult.grip_active): return false
 	if float(adult.ejaculation) > 0.: return false
 	if float(adult.climax) > 0.: return false
 	if str(adult.zone_mode) != "": return false
