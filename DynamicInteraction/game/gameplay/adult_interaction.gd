@@ -234,9 +234,10 @@ var contact_resolve_pushed_mm:=0.0
 var contact_resolve_clamped:=0
 # R5 dent: alvos por tick (m, recomputados em _resolve_piece) e valores
 # suavizados (m) por regiao ("oral","vaginal","breast","glute").
-# dent_enabled desliga so a entrada (a consulta nao alimenta o dent); a
-# saida continua e os morphs voltam a zero. G7: a fisica e identica com o
-# dent ligado ou desligado — o dent so escreve morphs.
+# dent_enabled desliga toda a entrada do dent — a consulta da peca e o
+# driver da mao (D4: off = off em todo o dent); a saida continua e os
+# morphs voltam a zero. G7: a fisica e identica com o dent ligado ou
+# desligado — o dent so escreve morphs.
 var dent_enabled:=true
 var dent_targets:Dictionary={}
 var dent_values:Dictionary={}
@@ -2321,7 +2322,9 @@ func _hand_dent(dt:float)->void:
 		hand_press_targets[region]=0.
 		hand_shear_targets[region]=0.
 	# Maos visuais (apresentacao + arraste + hip): proximidade da palma.
-	if game!=null and camera!=null and game.has_method("hand_contacts"):
+	# D4: dent_enabled=false desliga todo o dent, a mao incluida — sem
+	# entrada, os alvos ficam a zero e os valores decaem a zero.
+	if dent_enabled and game!=null and camera!=null and game.has_method("hand_contacts"):
 		var shapes:Dictionary=ContactQuery.build(self)
 		var ellips:Array=[]
 		for sh in shapes.get("blocking",[]):
@@ -2357,7 +2360,7 @@ func _hand_dent(dt:float)->void:
 			var shear:float=prox*clampf(sx_out/HAND_DENT_SHEAR_REF,0.,1.)
 			hand_shear_targets[region]=maxf(float(hand_shear_targets.get(region,0.)),shear)
 	# Arraste do jogador: o comando dinamico de abrir/fechar.
-	if touch_part in HAND_DENT_REGIONS:
+	if dent_enabled and touch_part in HAND_DENT_REGIONS:
 		var opens:=clampf(pow(maxf(touch_pull,.001),.85),0.,1.)
 		var cap2:float=HAND_DENT_BREAST_CAP if touch_part.begins_with("breast") else HAND_DENT_GLUTE_CAP
 		hand_press_targets[touch_part]=maxf(float(hand_press_targets.get(touch_part,0.)),opens*cap2)
