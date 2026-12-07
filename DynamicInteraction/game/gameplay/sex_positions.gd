@@ -14,8 +14,19 @@ const POSITIONS:={
 	# Quadro sob a mesa: sentado, olhando para baixo na cara dela. O `height`
 	# eleva a lente acima da boca e o `shift` desce o quadro. O `gap` deixa o tip
 	# na entrada dos lábios e o avanço da peça o introduz a partir daí.
-	"oral":{"name":"Oral / Frontal","primary":"oral","base":6,"zoom":.62,"reach":.58,"height":.10,"floor":.05,"push":.018,"lens":.235,"shift":.085,"gap":.055,"hip":true},
-	"rear":{"name":"Traseira / Nádegas","primary":"vaginal","base":6,"zoom":1.50,"reach":.60,"height":.10,"floor":.10,"push":.090,"pose":"rear"},
+	# S25 round 3: o olho estava a 0,401 m (zoom alto em 1a pessoa) — `lens`
+	# 0,235 -> 0,55 poe o olho a ~0,72 m, como as demais estacoes, e `zoom`
+	# 0,62 -> 0,92 (FOV 51,65°, como a low_front) mantem o rosto em plano
+	# medio (V3: rosto ~35% do quadro). `shift` -0,04 poe a boca a y~0,42
+	# (V3 0,39 / V10 0,42) em vez de 0,65. Valores medidos na sonda
+	# r3-cam-framing; ver VISUAL_COMPARE_2_2.md §2.
+	"oral":{"name":"Oral / Frontal","primary":"oral","base":6,"zoom":.92,"reach":.58,"height":.10,"floor":.05,"push":.018,"lens":.55,"shift":-.04,"gap":.055,"hip":true},
+	# S25 round 3: FOV 33° (zoom 1,50) com altura de quadro 0,444 m nao
+	# cabia cabeca+pelve+peca (~0,95 m, V5/V15). `zoom` 1,50 -> 1,00
+	# (FOV 48°) e `pull` 0,50 m afastam o olho para ~1,25 m (quadro
+	# ~1,11 m); `shift` +0,03 desce o conteudo para a cabeca entrar.
+	# `pull` so afasta o olho — nao mexe no `push` (standoff da peca).
+	"rear":{"name":"Traseira / Nádegas","primary":"vaginal","base":6,"zoom":1.00,"reach":.60,"height":.10,"floor":.10,"push":.090,"pull":.50,"shift":.03,"pose":"rear"},
 	# Apresentação corporal. A base é a do compositor e precisa ser a que o
 	# corpo consegue sustentar. Cadeira usa o assento. De bruços e deitada
 	# usam o chão. Inclinação e agachada ficam nos pés. `pose` só pede morph
@@ -164,7 +175,9 @@ func want()->void:
 		game.framing.station_push=maxf(distance-float(spec.get("gap",0.))+adult.oral_advance(),.05)
 		game.framing.station_gap=float(spec.get("gap",0.))-adult.oral_advance()
 	else:
-		want_eye=_floor(point-basis*adult.cam_tip()-direction*float(spec.push),float(spec.floor))
+		# `pull` (S25 round 3) so afasta o olho da estacao — nao toca o
+		# `push`, que define o standoff da peca (`_pose_standoff`).
+		want_eye=_floor(point-basis*adult.cam_tip()-direction*(float(spec.push)+float(spec.get("pull",0.))),float(spec.floor))
 		game.framing.station_push=-1.
 		game.framing.station_gap=0.
 	# O desvio vertical da lente desce o quadro para o rosto inteiro entrar, sem
