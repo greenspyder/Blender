@@ -128,9 +128,14 @@ func run()->void:
 	adult.detach()
 	await occupy(30)
 	check(mouth(g)<.62,"a boca relaxa depois")
-	adult.set_enabled(false)
-	await occupy(2)
-	check(absf(g.core.skin.get_bone_pose_scale(chest_id).x-rest_chest)<.01,"desligar devolve a escala do peito")
+	# S25 round 4 (decisão do dono): o botão Adulto e o `set_enabled`
+	# sumiram — o produto é só adulto; a camada adulta não desliga.
+	check(not adult.has_method("set_enabled"),"sem set_enabled")
+	check(adult.get("mode_button")==null,"sem botão Adulto")
+	check(adult.pivot.visible,"a peça continua visível sem desligar")
+	# A escala do peito volta ao repouso ao sair da posição, sem desligar.
+	await occupy(30)
+	check(absf(g.core.skin.get_bone_pose_scale(chest_id).x-rest_chest)<.01,"a escala do peito volta ao repouso sem desligar")
 	check(is_finite(g.core.rms) and g.core.bodies.size()==16,"o corpo termina íntegro")
 	g.free()
 	for suffix in ["-poses.cfg","-muscles.cfg"]:DirAccess.remove_absolute(test_path+suffix)

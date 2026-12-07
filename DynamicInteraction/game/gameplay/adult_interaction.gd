@@ -214,7 +214,6 @@ var profile
 var muscles
 var root:Node
 var state:=State.ATTACHED
-var enabled:=true
 var satisfaction:=0.
 var ejaculation:=0.
 var contact:=""
@@ -379,7 +378,6 @@ var depth_bar:ProgressBar
 var caption:Label
 var detach_button:Button
 var present_button:Button
-var mode_button:Button
 var flash:=0.
 
 func configure(owner,camera_:Camera3D,body,skin:Skeleton3D,character,settings)->void:
@@ -761,7 +759,6 @@ func _build_hud()->void:
 	holder.add_child(buttons)
 	detach_button=_hud_button(buttons,"Soltar",func():toggle_attach())
 	present_button=_hud_button(buttons,"Apresentar",func():cycle_present())
-	mode_button=_hud_button(buttons,"Adulto",func():set_enabled(not enabled))
 
 func _hud_button(parent:Control,text_:String,action:Callable)->Button:
 	var node:=Button.new()
@@ -772,53 +769,7 @@ func _hud_button(parent:Control,text_:String,action:Callable)->Button:
 	return node
 
 func blocks_input(pixel:Vector2)->bool:
-	return enabled and hud!=null and (detach_button.get_global_rect().has_point(pixel) or mode_button.get_global_rect().has_point(pixel) or present_button.get_global_rect().has_point(pixel))
-
-func set_enabled(value:bool)->void:
-	enabled=value
-	pivot.visible=value
-	if mode_button!=null:mode_button.text="Adulto" if value else "Normal"
-	if not value:
-		cancel_touch()
-		contact=""
-		satisfaction=0.
-		bar.value=0.
-		present_kind=""
-		climax=0.
-		climax_age=0.
-		shudder=0.
-		breath=0.
-		breath_value=0.
-		oral_follow=0.
-		spread=0.
-		jiggle_phase=0.
-		cum_life=0.
-		auto_near=0.
-		auto_idle=0.
-		auto_nudge=0.
-		auto_lick=0.
-		auto_lick_clock=0.
-		auto_hold=0.
-		manual_insert=0.
-		manual_insert_target=0.
-		manual_override=false
-		auto_insert=0.
-		auto_stroke=0.
-		oral_feed=0.
-		oral_stroke=0.
-		oral_inside=0.
-		oral_gape=0.
-		eye_shut=0.
-		chest_jiggle=0.
-		chest_jiggle_value=0.
-		if saliva!=null:saliva.emitting=false
-		_restore_scale("chest")
-		_restore_scale("pelvis")
-		if cum_root!=null:
-			for drop in cum_drops:drop.node.visible=false
-		if camera!=null:attach_to(camera)
-		Reseta()
-	_update_present_hud()
+	return hud!=null and (detach_button.get_global_rect().has_point(pixel) or present_button.get_global_rect().has_point(pixel))
 
 func Reseta()->void:
 	ease_morphs.clear()
@@ -859,7 +810,7 @@ func _build_procedural(skin_material:StandardMaterial3D)->void:
 
 ## Repouso e inclinação correntes. A posição oral prende a peça ao quadril.
 func _posed()->bool:
-	return enabled and game!=null and "positions" in game and game.positions!=null and game.positions.id=="oral"
+	return game!=null and "positions" in game and game.positions!=null and game.positions.id=="oral"
 
 func _rest()->Vector3:
 	return REST_POSED if _posed() else REST_OFFSET
@@ -1096,7 +1047,7 @@ func _lens_transform()->Transform3D:
 
 ## Estação de posição ativa: o quadro manda e a peça responde ao quadril.
 func _station()->bool:
-	return enabled and game!=null and "framing" in game and game.framing!=null and game.framing.station
+	return game!=null and "framing" in game and game.framing!=null and game.framing.station
 
 ## Comprimento do tip até a base, sem a câmera. A estação posiciona a lente por
 ## esta distância e crava o tip no ponto, então o quadro não depende do repouso.
@@ -1164,7 +1115,7 @@ func _dropped_y(point:Vector3)->float:
 ## entregue entre os seios. A peça vai até ela pela apresentação; o corpo
 ## não é puxado para a peça (D2, R5).
 func present(kind:="oral")->void:
-	if not enabled or camera==null:return
+	if camera==null:return
 	cancel_touch()
 	grip_active=false
 	grip_local=Vector3.ZERO
@@ -1365,13 +1316,12 @@ func _penis_hit(pixel:Vector2)->bool:
 
 ## A haste ganha do corpo: o controle da peça é a prioridade desta etapa.
 func begin_penis_touch(id:int,pixel:Vector2)->bool:
-	if not enabled:return false
 	if _penis_hit(pixel):return begin_grab(id,pixel)
 	if state!=State.ATTACHED:return false
 	return begin_touch(id,pixel)
 
 func begin_touch(id:int,pixel:Vector2)->bool:
-	if not enabled or state!=State.ATTACHED:return false
+	if state!=State.ATTACHED:return false
 	var part:=part_at(pixel)
 	if part!="":
 		touch_id=id
@@ -1684,7 +1634,7 @@ func _resolve_reset()->void:
 
 func _resolve_piece()->void:
 	dent_targets.clear()
-	if not enabled or camera==null or pivot==null or tip==null:return
+	if camera==null or pivot==null or tip==null:return
 	if game==null or game.get("cloth")==null:return
 	if game.cloth.envelope.volumes.is_empty():return
 	# Fora da estacao e presa a camera, a peca acompanha a lente: o clamp
@@ -1832,7 +1782,7 @@ func _finish_resolve(t0:int)->void:
 	contact_resolve_us_max=maxi(contact_resolve_us_max,us)
 
 func step(dt:float)->void:
-	if not enabled or camera==null:return
+	if camera==null:return
 	var moved:=0.
 	if state==State.ATTACHED and _station():
 		var adv:=manual_insert+(oral_stroke if _posed() else auto_stroke)
@@ -1859,7 +1809,7 @@ func step(dt:float)->void:
 	# for escolhida. A visibilidade vive aqui, recalculada a cada passo:
 	# `step()` sobrescreve `pivot.visible` todo tick, então esconder só
 	# em `release()` seria desfeito no tick seguinte.
-	if pivot!=null:pivot.visible=enabled and not _viewing_free() and not (state==State.ATTACHED and (-_lens_transform().basis.z).y>HIDE_UP)
+	if pivot!=null:pivot.visible=not _viewing_free() and not (state==State.ATTACHED and (-_lens_transform().basis.z).y>HIDE_UP)
 	if ejaculation>0.:
 		ejaculation=maxf(0.,ejaculation-dt)
 		spurt_clock-=dt
@@ -2207,7 +2157,7 @@ func _autonomy(dt:float)->void:
 		return
 	var near:=0.
 	var pose_near:=0.
-	if enabled and zone_mode in ["oral","vaginal"] and state!=State.DETACHED:
+	if zone_mode in ["oral","vaginal"] and state!=State.DETACHED:
 		var zone:=_zone(zone_mode)
 		if not zone.is_empty():
 			pose_near=_oral_near() if zone_mode=="oral" else clampf(1.-zone.point.distance_to(tip.global_position)/maxf(_zone_radius("vaginal")*2.2,.02),0.,1.)
@@ -2278,7 +2228,7 @@ func _saliva_step(_dt:float)->void:
 	if saliva==null:return
 	var flow:=0.
 	var mouth:=Vector3.ZERO
-	if enabled and zone_mode=="oral" and contact=="oral":
+	if zone_mode=="oral" and contact=="oral":
 		var zone:=_zone("oral")
 		if not zone.is_empty():
 			mouth=zone.point
@@ -2755,7 +2705,7 @@ func _rest_chest()->void:
 		if ease_morphs.has(name):ease_morphs[name]=0.
 
 func _presentation_hands()->Array:
-	if not enabled or camera==null or state!=State.ATTACHED:return []
+	if camera==null or state!=State.ATTACHED:return []
 	var pose:=_present_pose()
 	if pose=="":return []
 	var result:Array=[]
@@ -2872,7 +2822,7 @@ var _grip_finger_rest:Dictionary={}
 ## ocupava (repouso -> grip por auto_hold; na peca solta, o ponto solto).
 ## Devolve ZERO quando nao ha grip (fora da oral, apresentada).
 func _oral_grip_point()->Vector3:
-	if not enabled or camera==null or pivot==null:return Vector3.ZERO
+	if camera==null or pivot==null:return Vector3.ZERO
 	if zone_mode!="oral":return Vector3.ZERO
 	if state!=State.ATTACHED and state!=State.DETACHED:return Vector3.ZERO
 	var forward:Vector3=-pivot.global_basis.z.normalized()
@@ -2927,7 +2877,7 @@ func _set_grip_fingers(sk:Skeleton3D,shut:float,dt:float)->void:
 ## passam por aqui: a mao real dela vai ao alvo por _follow_oral_grip.
 func hand_points()->Array:
 	var result:Array=[]
-	if not enabled or camera==null:return result
+	if camera==null:return result
 	if touch_part!="":
 		var held:=anchor(touch_part)
 		# S25 round 3: o toque do jogador e a mao do parceiro (POV) —

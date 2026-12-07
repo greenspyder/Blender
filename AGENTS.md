@@ -26,7 +26,7 @@ Guias `GUIA_*`, `CHECKPOINT_1_3_*` e `DynamicInteraction/TUTORIAL_ANDROID.md` s�
 - Não alterar `cloth/xpbd.gd`, os colisores de `active_body.make_segment` nem a estrutura de corpos e juntas, sem pedido que cite o defeito medido.
 - Não chamar `_lift_pelvis`, `_lean_along`, `_lean_chest` nem `_open_thighs`.
 - Não substituir o pose importado de `EyeBone_*_A01` por identidade.
-- Não apagar o botão Adulto. Ele é o único interruptor da peça.
+- O botão Adulto foi removido (decisão do dono, 2026-12-07, rodada 4): o produto é só adulto; não há interruptor da peça nem modo Normal jogável.
 - Não regravar a tag nem o ZIP de `v1.4.9`, `v1.4.9.1`, `v1.4.9.2`, `v1.4.9.3` ou `v1.4.10`. Hashes no checkpoint.
 - Não repetir a correção só de borda nem a difusão por vizinhos do contato têxtil sem uma medição nova. As duas ficaram piores ou insuficientes. Ver a dívida.
 
