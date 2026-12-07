@@ -613,6 +613,30 @@ func tick(dt:float)->void:
         # perto do chão com a pelve a 0,45 m.
         request.lumbar=Vector3(26.,0.,0.)
         request.chest=Vector3(29.,0.,0.)
+        # S25 item 3 (varredura): a cabeca deitada no chao (V4) e os
+        # bracos estendidos para a frente, ao lado da cabeca. O default
+        # (swing 120, cabeca -8) punha as maos retas para baixo sob os
+        # ombros, escorando o peito, e a cabeca pendurada (cabeca_y
+        # 0,13-0,14 m). O tronco ja esta no limite da banda postural
+        # (-0,51, banda ate -0,55) — a cabeca tem de chegar ao chao por
+        # flexao do pescoco e pelos bracos, nao baixando o tronco.
+        # P1 (swing 150, cabeca +10): bracos para a frente (maos 29-32 cm
+        # em direcao a cabeca) mas a cabeca nao desceu (0,143 m).
+        # P2 (swing 150, cabeca +30, limite 28): cabeca 0,124 m.
+        # P3: cabeca no limite (28 de pitch, 40 de yaw — virada de lado):
+        # bracos ao lado da cabeca (maos 30-33 cm em direcao a cabeca, no
+        # chao), rosto de lado (rosto_up 0,08, nao visivel de frente) e
+        # cabeca a 0,128 m (antes 0,13-0,14 m, rosto visivel, bracos sob
+        # os ombros escorando o peito). P4 (head_limit 28 -> 45 deg) NAO
+        # desceu a cabeca (0,127 m) — o pescoco nao era o limite; o piso
+        # geometrico e o peito a 0,26 m (tronco -0,53, banda ate -0,55) +
+        # o pescoco pendurado. O head_limit foi revertido. A cabeca ficar
+        # a 2-3 cm do chao (e nao encostada) e o limite desta geometria:
+        # o peito na cama (V4) pediria tronco ~-0,77, fora da banda
+        # postural — decisao do dono se quiser ir alem.
+        for side in ["l","r"]:
+            request["swing_"+side]=Vector3(150.,0.,0.)
+        request.head=Vector3(28.,40.,0.)
     if positions.id=="chair_lean":
         # Variante da cadeira (N3/V2): ajoelhada, tronco quase horizontal
         # sobre o encosto. O encosto segura os antebracos e o peito. Os
