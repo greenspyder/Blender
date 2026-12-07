@@ -87,9 +87,14 @@ func aim_view(delta:Vector2)->void:
     if not station or view_free:
         orbit(delta)
         return
-    station_yaw=clampf(station_yaw-delta.x*.12,-STATION_YAW,STATION_YAW)
+    # S25 feedback item 4: os ganhos da estacao (0,12/0,10 deg/px) eram
+    # ~2,5x mais lentos que a orbita livre (0,30/0,25) — uma varredura
+    # de yaw de ponta a ponta pedia ~233 px. Os ganhos passam a ser os
+    # da orbita livre; o ALCANCE nao muda (STATION_YAW 14 deg, pitch
+    # -12/+58 deg, decisao Q1 do dono).
+    station_yaw=clampf(station_yaw-delta.x*.30,-STATION_YAW,STATION_YAW)
     # Arrastar para baixo olha para baixo, igual à órbita livre.
-    station_pitch=clampf(station_pitch+delta.y*.10,-STATION_PITCH_UP,STATION_PITCH_DOWN)
+    station_pitch=clampf(station_pitch+delta.y*.25,-STATION_PITCH_UP,STATION_PITCH_DOWN)
 func look_direction()->Vector3:
     return Vector3(-sin(deg_to_rad(yaw))*cos(deg_to_rad(pitch)),-sin(deg_to_rad(pitch)),-cos(deg_to_rad(yaw))*cos(deg_to_rad(pitch)))
 func home_eye()->Vector3:

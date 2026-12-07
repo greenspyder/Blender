@@ -1382,7 +1382,15 @@ func start_gesture(id:int,pixel:Vector2,force_camera:=false)->void:
                     second_grip={"id":id,"role":role,"identity":contacts.claim(id,contacts.preferred()),"local":core.bodies[role].to_local(hit.p),"goal":hit.p,
                         "plane":Plane(camera.global_basis.z.normalized(),Vector3(hit.p))}
     if hip_live():return
-    if drag_id<0 and not second_live() and gesture_id==-2:
+    # S25 feedback item 4: um segundo dedo vira gesto de camera enquanto
+    # o primeiro segura a peca/corpo. Antes o `drag_id<0` exigia nao haver
+    # arraste nenhum — em close na estacao a personagem enche a tela e
+    # quase nao ha fundo vazio para agarrar, entao a camera ficava presa
+    # sempre que um dedo segurava a peca. Agora o toque so nao vira
+    # camera se ele mesmo for o arraste (`id==drag_id`) ou se virou o
+    # segundo grip (`second_live()`); um toque que erra peca/corpo com
+    # um arraste ativo vira camera.
+    if id!=drag_id and not second_live() and gesture_id==-2:
         if camera_gestures.size()>=2:return
         if not camera_gestures.is_empty() and (id<0 or camera_gestures.keys()[0]<0):return
         camera_gestures[id]=pixel
