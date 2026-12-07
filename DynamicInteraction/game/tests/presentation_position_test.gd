@@ -66,13 +66,22 @@ func run()->void:
 		elif id!="prone":check(cam.y<point.y+.12,id+" olha de baixo ou na altura")
 		var probe:String="breast_l" if spec.zone=="chest" else spec.zone
 		check(adult._zone_radius(probe)>adult.ZONE_RADIUS,id+" alarga a zona principal")
-		# Round 2: na zona oral (low_front) só a mão dela vai à peça
-		# (V7: uma mão; V10: nenhuma) — o rest R foi removido do ramo
-		# oral de hand_points(). Nas demais zonas seguem duas mãos.
+		# Round 3: so a zona oral mostra mao (grip L dela, V7);
+		# chest_close e prone mostram as flutuantes do parceiro (V11/V4,
+		# partner_hands on por padrao); chair e stand_lean nao mostram
+		# nenhuma (ramos legados removidos). Ajuste a decisao do dono,
+		# nao afrouxamento: antes todas as zonas mostravam duas maos.
 		if spec.zone=="oral":
 			check(adult.hand_points().size()==1,id+" mostra uma mão (V7: só a dela na peça)")
+		elif id in ["chest_close","prone"]:
+			var pts:Array=adult.hand_points()
+			var ids:Array=[]
+			for p in pts:
+				ids.append(int(p.get("id",0)))
+			check(pts.size()==2,id+" mostra as duas mãos do parceiro (V11/V4)")
+			check(ids.has(-50) and ids.has(-51),id+" usa os slots do parceiro (-50/-51)")
 		else:
-			check(adult.hand_points().size()==2,id+" mostra as duas mãos")
+			check(adult.hand_points().is_empty(),id+" não mostra mão de apresentação")
 	g.select_position("chair")
 	await occupy(40)
 	g.adult.detach()

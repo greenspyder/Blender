@@ -82,6 +82,69 @@ func run()->void:
 	print("present oral hand_points().size() ",points_oral.size()," grip L: ",has_l_oral)
 	check(points_oral.size()==1,"so uma mao na oral (grip L, sem rest R)")
 	check(has_l_oral,"grip L do jogo continua na oral")
+	# Round 3: oral SOLTA nao tem par ladeando (V7: uma mao; V10:
+	# nenhuma) — so o grip L dela fica na haste solta. Nao e o que o
+	# dono viu desta vez (a peca estava engajada), mas o par solto e
+	# apresentacao pelo mesmo principio.
+	g.adult.detach()
+	await occupy(30)
+	var loose_oral:Array=g.adult.hand_points()
+	var has_l_loose:=false
+	for p in loose_oral:
+		if str(p.get("side",""))=="l":
+			has_l_loose=true
+	print("present oral solta hand_points().size() ",loose_oral.size()," grip L: ",has_l_loose)
+	check(loose_oral.size()==1,"oral solta mostra so o grip L (sem par ladeando)")
+	check(has_l_loose,"grip L do jogo continua na oral solta")
+	g.adult.reattach()
+	await occupy(30)
+	# Round 3: demais poses de estacao nao tem mao legada — nenhum
+	# video mostra maos na peca em rear (V15/V5), chair, stand_lean
+	# ou chair_lean (V2 mostra UMA mao dela no encosto, que so existe
+	# com o braco alcancando — item aberto).
+	for pos in ["rear","chair","stand_lean","chair_lean"]:
+		await settle(g,pos)
+		var pts:Array=g.adult.hand_points()
+		print("present ",pos," hand_points().size() ",pts.size())
+		check(pts.is_empty(),pos+" sem mao de apresentacao")
+	# Round 3: prone e chest_close com o parceiro on mostram as
+	# flutuantes DELE (V4/V11, ids -50/-51) — ficam; com o parceiro
+	# off nao ha maos (as dela liam como apresentacao).
+	for pos in ["prone","chest_close"]:
+		await settle(g,pos)
+		var partner_pts:Array=g.adult.hand_points()
+		var ids:Array=[]
+		for p in partner_pts:
+			ids.append(int(p.get("id",0)))
+		print("present ",pos," partner_on ids ",ids)
+		check(partner_pts.size()==2,pos+" mostra as duas maos do parceiro")
+		check(ids.has(-50) and ids.has(-51),pos+" usa os slots do parceiro (-50/-51)")
+	g.adult.partner_hands=false
+	for pos in ["prone","chest_close"]:
+		await settle(g,pos)
+		var off_pts:Array=g.adult.hand_points()
+		print("present ",pos," partner_off hand_points().size() ",off_pts.size())
+		check(off_pts.is_empty(),pos+" sem maos dela com partner_hands off")
+	g.adult.partner_hands=true
+	# Round 3: low_front solta, como a oral — so o grip L.
+	await settle(g,"low_front")
+	g.adult.detach()
+	await occupy(30)
+	var loose_low:Array=g.adult.hand_points()
+	print("present low_front solta hand_points().size() ",loose_low.size())
+	check(loose_low.size()==1,"low_front solta mostra so o grip L")
+	g.adult.reattach()
+	await occupy(30)
+	# Fora de pose (livre) o par generico da peca solta fica.
+	g.select_position("free")
+	await occupy(60)
+	g.adult.detach()
+	await occupy(30)
+	var loose_free:Array=g.adult.hand_points()
+	print("present livre solta hand_points().size() ",loose_free.size())
+	check(loose_free.size()==2,"livre solta mantem o par generico")
+	g.adult.reattach()
+	await occupy(30)
 	g.queue_free()
 	await occupy(30)
 	for suffix in ["-poses.cfg","-muscles.cfg"]:
