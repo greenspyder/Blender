@@ -334,9 +334,22 @@ func place_pose_support(next:String)->void:
     # Vinda da cadeira o assento ja esta sob o corpo: move-lo sob a pelve
     # assentada o deslocava 0,16 m e tirava o apoio no meio da transicao
     # para o ajoelhar (R6/N3). So o posiciona quando ainda nao esta visivel.
+    # S25 rodada 5: na cadeira a pelve assentava 0,069 m à frente do centro
+    # do assento (sonda r5: z local -0,0687, fração -0,45 da
+    # meia-profundidade; só 0,084 m da borda anterior). O assento nasce
+    # 0,03 m à frente do meio dos glúteos, para a pelve assentar mais para
+    # trás no assento, como no V2. Só na `chair` — a `chair_lean` (N3,
+    # depreciada) não se toca. (Recuar a referência da pelve não funcionou:
+    # o assento é reposicionado sob o meio dos glúteos quando o quadril se
+    # afasta dele, então o assento seguia o corpo e a posição relativa não
+    # mudava.)
     if pose!="chair_lean" or not seat.visible:
-        seat.global_position=Vector3(under.x,ground_y+0.50*length_,under.z)
-        _aim_seat(_seat_back())
+        var back:=_seat_back()
+        var seat_pos:=Vector3(under.x,ground_y+0.50*length_,under.z)
+        if pose=="chair":
+            seat_pos-=Vector3(back.x,0.,back.z)*0.03
+        seat.global_position=seat_pos
+        _aim_seat(back)
     set_seat_visible(true)
     if pose!="chair_lean":
         set_backrest_visible(false)
