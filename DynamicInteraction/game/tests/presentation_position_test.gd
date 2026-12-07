@@ -66,7 +66,13 @@ func run()->void:
 		elif id!="prone":check(cam.y<point.y+.12,id+" olha de baixo ou na altura")
 		var probe:String="breast_l" if spec.zone=="chest" else spec.zone
 		check(adult._zone_radius(probe)>adult.ZONE_RADIUS,id+" alarga a zona principal")
-		check(adult.hand_points().size()==2,id+" mostra as duas mãos")
+		# Round 2: na zona oral (low_front) só a mão dela vai à peça
+		# (V7: uma mão; V10: nenhuma) — o rest R foi removido do ramo
+		# oral de hand_points(). Nas demais zonas seguem duas mãos.
+		if spec.zone=="oral":
+			check(adult.hand_points().size()==1,id+" mostra uma mão (V7: só a dela na peça)")
+		else:
+			check(adult.hand_points().size()==2,id+" mostra as duas mãos")
 	g.select_position("chair")
 	await occupy(40)
 	g.adult.detach()

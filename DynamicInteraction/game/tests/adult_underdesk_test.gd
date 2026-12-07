@@ -76,13 +76,16 @@ func run()->void:
 	check(peak_nudge_lick>.02,"a lambida vem com avanço de cabeça")
 	if adult.face.has("tongue"):check(peak_tongue>.30,"a língua acompanha a lambida")
 
-	# As mãos procuram a haste sem o jogador tocar.
+	# A mão procura a haste sem o jogador tocar.
 	adult.auto_hold=0.
 	var rest_hands:Array=adult.hand_points()
 	adult.auto_hold=1.
 	var grip_hands:Array=adult.hand_points()
-	check(grip_hands.size()==2,"as duas mãos vão à haste")
-	if rest_hands.size()==2 and grip_hands.size()==2:
+	# Round 2: só a mão dela (L do jogo, V7) vai à haste na oral — o
+	# rest R foi removido do ramo oral de hand_points(). O que a
+	# autonomia tem de mostrar é a mão avançando no eixo ao segurar.
+	check(grip_hands.size()==1,"a mão dela vai à haste")
+	if rest_hands.size()==1 and grip_hands.size()==1:
 		var rest_reach:float=rest_hands[0].point.distance_to(adult.pivot.global_position)
 		var grip_reach:float=grip_hands[0].point.distance_to(adult.pivot.global_position)
 		check(grip_reach>rest_reach+.04,"a mão avança no eixo quando segura")
