@@ -896,7 +896,7 @@ func _channel_character()->bool:
 func _anatomical_inward(kind:String)->Vector3:
 	var frame:Transform3D=_bone_frame("head" if kind=="oral" else "pelvis")
 	if kind=="oral":return -frame.basis.z.normalized()
-	if _is_burnice():return frame.basis.y.normalized()
+	if _is_burnice():return -frame.basis.y.normalized()
 	if _is_buburosto():return -frame.basis.y.normalized()
 	return -frame.basis.z.normalized()
 
@@ -1016,10 +1016,9 @@ func _place_attached()->void:
 			# e o oposto do approach (para fora do alvo). Na oral ela e
 			# a direcao para a camera (ver abaixo).
 			var tip_dir:Vector3=Vector3.ZERO
-			if _channel_character() and zone_mode in ["oral","vaginal"]:
-				# Mira no canal. A mistura com a horizontal deixava a
-				# haste até 72° fora do eixo e enterrada na pele fechada.
-				approach=_anatomical_inward(zone_mode)
+			if _channel_character() and zone_mode=="oral":
+				# A haste entra pelo eixo da boca, não pela mistura com a lente.
+				approach=_anatomical_inward("oral")
 				tip_dir=-approach
 			elif zone_mode=="oral":
 				var head_frame:Transform3D=_bone_frame("head")
@@ -1105,7 +1104,7 @@ func _place_attached()->void:
 				var past:float=advance-standoff
 				var cap:float=_channel_depth(zone_mode)
 				if past>cap:advance=standoff+cap
-			if zone_mode=="chest" or (zone_mode!="oral" and not (_channel_character() and zone_mode=="vaginal")):
+			if zone_mode!="oral":
 				approach=_approach_level(approach)
 				tip_dir=Vector3.ZERO
 			if tip_dir==Vector3.ZERO:tip_dir=-approach

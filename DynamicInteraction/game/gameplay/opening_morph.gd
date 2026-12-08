@@ -187,7 +187,7 @@ static func _inward(adult, mouth: bool) -> Vector3:
 	if mouth:
 		return -frame.basis.z.normalized()
 	if adult._is_burnice():
-		return frame.basis.y.normalized()
+		return -frame.basis.y.normalized()
 	if adult._is_buburosto():
 		return -frame.basis.y.normalized()
 	return -frame.basis.z.normalized()
