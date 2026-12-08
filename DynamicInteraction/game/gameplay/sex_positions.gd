@@ -39,6 +39,8 @@ const POSITIONS:={
 	# olho. Depois: cadeira 1,96 m (cabeca y 0,07), prone 1,67 m (0,20),
 	# em pe 1,47 m (0,06), traseira 1,61 m (0,09). Referencia
 	# yuri_backshots ~1,1–1,6 m, lente 45 mm (FOV 44°).
+	# D8: on Burnice this station settles nearly upright (trunk ~20° from
+	# vertical, base 1). "Inclinada" is the name; the body stays a seated pose.
 	"chair":{"name":"Cadeira inclinada","primary":"vaginal","base":1,"zoom":1.05,"reach":.52,"height":.10,"floor":.08,"push":.085,"pull":1.20,"face":"back","pose":"chair"},
 	# Variante da cadeira (N3/V2): ajoelhada de frente para o encosto, tronco
 	# inclinado sobre ele. Mesma base de ajoelhar da oral (6), mesmo quadro
@@ -47,6 +49,8 @@ const POSITIONS:={
 	# encosto" toda bugada; trabalhar com o que ja temos. Mesmo padrao da
 	# D5/Surface: o registro a preserva, mas nao e jogavel por nenhum caminho.
 	"chair_lean":{"name":"Cadeira no encosto","primary":"vaginal","base":6,"zoom":1.05,"reach":.52,"height":.10,"floor":.08,"push":.085,"face":"back","pose":"chair_lean","variant_of":"chair","deprecated":true},
+	# D6: base 2 is the authored squat (feet planted, pelvis ~0.60 m on
+	# Burnice). Not retargeted to a kneel — that would change the station.
 	"low_front":{"name":"Frontal baixa","primary":"oral","base":2,"zoom":.92,"reach":.44,"height":.02,"floor":.06,"push":.085,"pull":.55,"shift":.02,"face":"front","pose":"low"},
 	"prone":{"name":"De bruços elevada","primary":"vaginal","base":8,"zoom":1.15,"reach":.42,"height":-.06,"floor":.04,"push":.085,"pull":.90,"face":"back","pose":"prone"},
 	"stand_lean":{"name":"Em pé inclinada","primary":"vaginal","base":0,"zoom":1.15,"reach":1.00,"height":.12,"floor":.10,"push":.085,"pull":2.45,"face":"back","pose":"stand"},

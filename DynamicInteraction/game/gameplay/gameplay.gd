@@ -763,6 +763,13 @@ func tick(dt:float)->void:
         for side in ["l","r"]:
             request["swing_"+side]=Vector3(150.,0.,0.)
         request.head=Vector3(28.,40.,0.)
+        if _is_burnice():
+            # Measured on this mesh (leg 0.972): lumbar 26/chest 29 left the
+            # trunk on the -0.55 edge and the head in active_support.
+            # Less flexion keeps the trunk inside the band and lifts the head.
+            request.lumbar=Vector3(14.,0.,0.)
+            request.chest=Vector3(14.,0.,0.)
+            request.head=Vector3(0.,0.,0.)
     if positions.id=="chair_lean":
         # Variante da cadeira (N3/V2): ajoelhada, tronco quase horizontal
         # sobre o encosto. O encosto segura os antebracos e o peito. Os
@@ -877,6 +884,15 @@ func tick(dt:float)->void:
         for side in ["l","r"]:
             request["arm_"+side]=Vector3(24.,60.,0.)
             request["swing_"+side]=Vector3(45.,0.,0.)
+        if _is_burnice():
+            # Trunk settled at 57 deg (target ~45). Scale her lean only.
+            var rear_k:=0.70
+            request["pelvis"]=Vector3(30.,0.,0.)*rear_ramp*rear_k
+            request.lumbar=Vector3(12.,0.,0.)*rear_ramp*rear_k
+            request.chest=Vector3(14.,0.,0.)*rear_ramp*rear_k
+            request.head=Vector3(-10.,0.,0.)*rear_ramp*rear_k
+            for side in ["l","r"]:
+                request["hip_"+side]=Vector3(-12.-30.*rear_ramp*rear_k,0.,0.)
     if positions.id=="oral":
         # Sob a mesa: o tronco recua um pouco para o queixo poder subir até o
         # limite do pescoço; o grip da estação só refina por cima da referência.
@@ -1036,22 +1052,53 @@ func adjust_reference(dt:float)->void:
         preview.lumbar+=Vector3(16.,0.,0.)
         preview.chest+=Vector3(18.,0.,0.)
         preview.head+=Vector3(-6.,0.,0.)
+        if _is_burnice():
+            # Settled at 31 deg (target 45-70) with the arms at rest.
+            preview.lumbar+=Vector3(24.,0.,0.)
+            preview.chest+=Vector3(22.,0.,0.)
+            # Spine flexion saturates near 42 deg. A small pelvis pitch
+            # is the remaining request that still leaves the feet planted.
+            preview["pelvis"]=Vector3(12.,0.,0.)
+            preview.arm_l=Vector3(22.,110.,0.)
+            preview.arm_r=Vector3(22.,110.,0.)
+            preview["swing_l"]=Vector3(55.,0.,0.)
+            preview["swing_r"]=Vector3(55.,0.,0.)
+    elif positions.id=="low_front" and _is_burnice() and not recovering:
+        # Base 2 stays the squat (feet planted, pelvis ~0.60 m). Both arms
+        # rise toward the mouth so a one-sided grip does not yaw the trunk.
+        # Same reach that puts the oral hand on the shaft. Both arms, so the
+        # trunk is not torqued by a single grip.
+        preview.arm_l=Vector3(150.,120.,0.)
+        preview.arm_r=Vector3(150.,120.,0.)
+        preview["swing_l"]=Vector3(0.,0.,0.)
+        preview["swing_r"]=Vector3(0.,0.,0.)
+        # The raised arms yaw the chest about +27 deg. Oppose that yaw.
+        preview.chest=Vector3(0.,-24.,0.)
     elif positions.id=="chest_close" and not recovering:
         preview.head+=Vector3(-14.,0.,0.)
-        # S25 item 2 (varredura): as maos dela nos seios (V11, titjob).
-        # O default de repouso as deixava 42 cm dos seios, penduradas ao
-        # lado do corpo. C1 (60,90,0)/swing 60 as subiu ate a altura do
-        # peito e 16 cm a frente, mas 34 cm para os lados (elevacao alta
-        # espalha os bracos) — distancia 40 cm. C2 (20,120,0)/swing 90:
-        # 17 cm para os lados, 4 cm acima, 17 cm a frente — distancia
-        # 25 cm. C3 (10,128,0)/swing 90: 15 cm para os lados, 3 cm acima,
-        # 16 cm a frente — distancia 23 cm (o piso do mecanismo: o
-        # ombro esta 15 cm para o lado e a direcao do braco sempre aponta
-        # para fora; as maos ficam nas laterais dos seios).
-        preview.arm_l=Vector3(10.,128.,0.)
-        preview.arm_r=Vector3(10.,128.,0.)
-        preview["swing_l"]=Vector3(90.,0.,0.)
-        preview["swing_r"]=Vector3(90.,0.,0.)
+        if _is_burnice():
+            # Reference footage does not put her hands on the breasts; those
+            # are the partner's floating hands. Game L is her anatomical right
+            # (raised beside the head). Game R stays at her side.
+            preview.arm_l=Vector3(136.,28.,0.)
+            preview.arm_r=Vector3(18.,22.,0.)
+            preview["swing_l"]=Vector3(8.,0.,0.)
+            preview["swing_r"]=Vector3(0.,0.,0.)
+        else:
+            # S25 item 2 (varredura): as maos dela nos seios (V11, titjob).
+            # O default de repouso as deixava 42 cm dos seios, penduradas ao
+            # lado do corpo. C1 (60,90,0)/swing 60 as subiu ate a altura do
+            # peito e 16 cm a frente, mas 34 cm para os lados (elevacao alta
+            # espalha os bracos) — distancia 40 cm. C2 (20,120,0)/swing 90:
+            # 17 cm para os lados, 4 cm acima, 17 cm a frente — distancia
+            # 25 cm. C3 (10,128,0)/swing 90: 15 cm para os lados, 3 cm acima,
+            # 16 cm a frente — distancia 23 cm (o piso do mecanismo: o
+            # ombro esta 15 cm para o lado e a direcao do braco sempre aponta
+            # para fora; as maos ficam nas laterais dos seios).
+            preview.arm_l=Vector3(10.,128.,0.)
+            preview.arm_r=Vector3(10.,128.,0.)
+            preview["swing_l"]=Vector3(90.,0.,0.)
+            preview["swing_r"]=Vector3(90.,0.,0.)
     var base_height:float=preview.travel.y
     composer.apply(preview,balance.length_scale)
     last_action_height=(preview.travel.y-base_height)/balance.length_scale
