@@ -41,14 +41,15 @@ On the S25 (ZIP `6a23a24`), **breasts, torso, neck, anus and vagina are STILL wr
 
 - Branch `rose/buburosto-phase-2-2-refinement`, checkout `~/workspace/rose-1.4.10/phase-2-1-2/proj-5802/`, HEAD **`11f4db2`** (Batch 1 only — dead-code removal in `adult_interaction.gd`, −83 lines).
 - Batches 2–11 were NEVER done: removals in `gameplay/`, `rig/`, `cloth/`; extractions; context comments; deprecated branches; **affordances** (low-opacity icons over body parts, eye toggle top-right, two-handed forms, white range line, remove E/D "prender" buttons) and **joystick orbits camera + redefined top-right return-to-default button**. Spec: `~/workspace/rose-1.4.10/phase-2-2/CONTROL_INTERFACE_DESIGN.md` §8.
-- **Owner's order (2026-12-08 11:35): integrate Burnice into the refactoring, already understanding how to adjust.** Merge `rose/burnice-integration` into `rose/buburosto-phase-2-2-refinement`, resolve conflicts (mainly `adult_interaction.gd`, possibly `player_options.gd`), keep refactoring structure, reapply integration changes, then continue batches 2–11.
+- **Owner's order, narrowed (2026-12-08 11:48): focus ONLY on fixing the Burnice model for now.** No merge, no refactoring batches. The merge of `rose/burnice-integration` into `rose/buburosto-phase-2-2-refinement` and batches 2–11 are deferred to later — the model fix comes first, on the burnice branch.
 
-## Task for the next AI
+## Task for the next AI (narrowed scope — model fix ONLY)
 
 1. **Diagnose WHY the Godot model is wrong.** Source (`.blend`) vs Godot (`burnice.glb`, in-game). Check: GLB export (modifiers, scale, armature, export pose), Godot import settings, skeleton/bone rest poses, pose-solver targets, Active Body segments/radii (`burnice_muscles.tres`), materials, lighting. Focus: breasts, torso, neck, anus, vagina. Deliver measured cause(s) with evidence (numbers + side-by-side renders). If a cause is a real import limitation, report what and why with evidence.
-2. **Merge Burnice into the refactoring** (above) and **fix the diagnosed causes** on the merged tree.
-3. **Continue refactoring batches 2–11** on the merged tree.
-4. **Verify headless and package** a new ZIP from a clean commit via `DynamicInteraction/package_integration.py` → `~/workspace/rose-1.4.10/phase-2-2/ROSE_1_4_10_Phase_2_2_Candidate_<short-hash>.zip`; verify extraction/import/main scene (0 `SCRIPT ERROR`).
+2. **Fix the diagnosed causes** on the `rose/burnice-integration` branch. Work only on the Burnice model and what is needed to make it right in Godot. No merge with any other branch, no refactoring.
+3. **Verify headless and package** a new ZIP from a clean commit via `DynamicInteraction/package_integration.py` → `~/workspace/rose-1.4.10/phase-2-2/ROSE_1_4_10_Phase_2_2_Candidate_<short-hash>.zip`; verify extraction/import/main scene (0 `SCRIPT ERROR`).
+
+**Out of scope for this task:** merge into the refactoring branch and refactoring batches 2–11 (affordances, joystick camera, etc.). Deferred to later.
 
 ## Pending decisions for Lucas
 
