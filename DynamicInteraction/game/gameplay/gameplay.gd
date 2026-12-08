@@ -1480,17 +1480,24 @@ func zoom_view(factor:float)->void:
     # chamam) para o fluxo de entrada nao quebrar.
     return
 
+func _direct_body(pixel:Vector2)->bool:
+    if adult!=null and adult.part_at(pixel)!="":return true
+    var probe:=interaction_mode.picker.cast(camera,pixel,0.)
+    return not probe.is_empty() and body_point_visible(pixel,probe.p)
+
 func start_gesture(id:int,pixel:Vector2,force_camera:=false)->void:
     if gesture_id!=-2 or camera_gestures.has(id) or (drag_id>=-1 and id==drag_id):return
     if drag_id>=-1 and (force_camera or id<0 or drag_id<0 or second_live()):return
     if camera_gestures.is_empty() and not force_camera:
         if affordances!=null and affordances.active!="":
-            var direct:=false
-            if adult!=null and (adult._penis_hit(pixel) or adult.part_at(pixel)!=""):direct=true
-            else:
-                var probe:=interaction_mode.picker.cast(camera,pixel,0.)
-                if not probe.is_empty() and body_point_visible(pixel,probe.p):direct=true
-            if direct:affordances.release()
+            if affordances.claims_gesture(pixel):
+                affordances.begin_gesture(id,pixel)
+                get_viewport().set_input_as_handled()
+                return
+            var piece:=false
+            if adult!=null:piece=bool(adult._penis_hit(pixel))
+            if piece or _direct_body(pixel):
+                affordances.release()
             else:
                 affordances.begin_gesture(id,pixel)
                 get_viewport().set_input_as_handled()
@@ -1749,7 +1756,7 @@ func touching()->bool:
 func hand_item(id:int,point:Vector3)->Dictionary:
     var travel:=float(contact_travel.get(id,0.))
     var age:=float(contact_age.get(id,0.))
-    var curl:=clampf(0.06+minf(age,0.4)/0.4*0.22+clampf(travel/120.,0.,0.66),0.04,0.94)
+    var curl:=clampf(0.20+minf(age,0.28)/0.28*0.72+clampf(travel/180.,0.,0.08),0.12,0.96)
     var normal:=Vector3.UP
     var body:RigidBody3D=null
     if id==drag_id and core.bodies.has(drag_role):body=core.bodies[drag_role]

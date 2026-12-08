@@ -179,13 +179,58 @@ func line_world()->Array:
 			return [game.adult.entry_retreat,game.adult.entry_limit]
 	return []
 
+func _pixel_to_segment(pixel:Vector2,a:Vector2,b:Vector2)->float:
+	var ab:=b-a
+	var den:=ab.length_squared()
+	if den<1.:return pixel.distance_to(a)
+	var t:=clampf((pixel-a).dot(ab)/den,0.,1.)
+	return pixel.distance_to(a+ab*t)
+
+func _line_pixel_distance(pixel:Vector2)->float:
+	var camera:Camera3D=_camera()
+	var ends:Array=line_world()
+	if camera==null or ends.size()!=2:return 1e9
+	if camera.is_position_behind(ends[0]) or camera.is_position_behind(ends[1]):return 1e9
+	return _pixel_to_segment(pixel,camera.unproject_position(ends[0]),camera.unproject_position(ends[1]))
+
+func _own_part_distance(pixel:Vector2)->float:
+	if game==null or game.adult==null or _camera()==null:return 1e9
+	var kinds:Array=[]
+	match active:
+		"F1","F5":kinds=["glute_l","glute_r"]
+		"F2":kinds=["breast_l","breast_r"]
+		"F3":kinds=["oral"]
+		_:return 1e9
+	var best:=1e9
+	var camera:=_camera()
+	for kind in kinds:
+		var point:Vector3=game.adult.anchor(str(kind))
+		if camera.is_position_behind(point):continue
+		best=minf(best,camera.unproject_position(point).distance_to(pixel))
+	return best
+
+## A forma ganha quando o dedo está na linha ou na âncora dela e mais
+## perto disso do que da haste. A haste no meio do eixo continua a soltar
+## a forma (T6). Sem isto o quadril e o peito, cheios na tela, soltavam
+## F2/F5 no primeiro arraste.
+func claims_gesture(pixel:Vector2)->bool:
+	if active=="" or game==null:return false
+	var line_d:=_line_pixel_distance(pixel)
+	if active=="F4":
+		return line_d<=56. or (game.adult!=null and game.adult._penis_hit(pixel))
+	var form_d:=minf(line_d,_own_part_distance(pixel))
+	if form_d>56.:return false
+	var shaft:=1e9
+	if game.adult!=null:shaft=game.adult.shaft_pixel_distance(pixel)
+	return form_d<=shaft
+
 func _hand(point:Vector3,id:int,side:String)->Dictionary:
 	var camera:=_camera()
 	var normal:=Vector3.UP
 	if camera!=null:
 		normal=point-camera.global_position
 	if normal.length_squared()<.0001:normal=Vector3.UP
-	return game.adult._hand(point,normal.normalized(),.62,id,side)
+	return game.adult._hand(point,normal.normalized(),.92,id,side)
 
 ## Ramo de `hand_contacts()`. F4 não injeta mãos. Ids estáveis -60/-61.
 func hands()->Array:
