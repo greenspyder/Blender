@@ -143,6 +143,18 @@ const BUBUROSTO_ANCHORS:={
 	"glute_l":Vector3(-.112,.145,.173),
 	"glute_r":Vector3(.112,.145,.173),
 }
+# Âncoras da Burnice no referencial do rest da pelve dela (R_x(39°), ao
+# contrário do R_x(186°) da BUBUROSTO e da identidade da Rosé): cada valor
+# é a âncora da BUBUROSTO mapeada por R_x(147°) = R_x(39°)⁻¹ · R_x(186°),
+# então os offsets no repouso, em espaço do modelo, são idênticos aos da
+# BUBUROSTO (vaginal 0,11 de perna abaixo da pelve; nádegas atrás e
+# abaixo). Com as genéricas, meio dos glúteos menos vagina dava +Z local
+# e `rear_horizontal()` apontava para a FRENTE dela; com estas dá −Z.
+const BURNICE_ANCHORS:={
+	"vaginal":Vector3(0.,-.093,.060),
+	"glute_l":Vector3(-.112,-.216,-.066),
+	"glute_r":Vector3(.112,-.216,-.066),
+}
 const CHEST_MORPHS:=["chest_press","Breast fix","BreastsSize"]
 const HIP_MORPHS:=["hip_press","Butt fix","GlutesSize"]
 ## R5 dent (P1 da S4/S5, tecnica): a profundidade da consulta alimenta os
@@ -1054,8 +1066,12 @@ func _phys_sk()->Skeleton3D:
 func _is_buburosto()->bool:
 	return profile!=null and str(profile.character_id)=="buburosto"
 
+func _is_burnice()->bool:
+	return profile!=null and str(profile.character_id)=="burnice"
+
 func _anchor_local(kind:String)->Vector3:
 	if _is_buburosto() and BUBUROSTO_ANCHORS.has(kind):return BUBUROSTO_ANCHORS[kind]
+	if _is_burnice() and BURNICE_ANCHORS.has(kind):return BURNICE_ANCHORS[kind]
 	return ANCHORS.get(kind,(ANCHORS.breast_l+ANCHORS.breast_r)*.5)
 
 func _model_basis()->Basis:

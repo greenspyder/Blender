@@ -46,6 +46,12 @@ var add_legacy_rose_bones:bool:
 @export var bind_adapter:Script
 @export var model_scale:=1.0
 @export var model_orientation_degrees:=Vector3.ZERO
+## Sinal da frente do rig no espaço do esqueleto (+1: frente = +Z, -1:
+## frente = -Z). 0 = derivar do rest do osso da pelve (comportamento antigo).
+## A Burnice precisa de +1 explícito: o rest da pelve dela é R_x(39°) e o
+## método do osso a classificaria como Rosé (-1), mas a malha olha para +Z
+## como a BUBUROSTO.
+@export var front_sign:=0.
 @export var muscle_settings:Resource
 ## Offsets no referencial local de cada pé, em metros após normalização.
 @export var sole_offsets:Dictionary={}

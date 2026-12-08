@@ -8,6 +8,7 @@
 [resource]
 script = ExtResource("1")
 character_id = "buburosto"
+front_sign = 1
 display_name = "BUBUROSTO"
 thumbnail = ExtResource("portrait")
 model_path = "res://assets/buburosto.glb"

@@ -15,6 +15,7 @@
 [resource]
 script = ExtResource("1")
 character_id = "rose"
+front_sign = -1
 display_name = "Rosé"
 thumbnail = ExtResource("5")
 outfits = Array[Resource]([ExtResource("3")])

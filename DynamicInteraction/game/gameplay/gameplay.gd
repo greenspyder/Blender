@@ -86,13 +86,19 @@ const PREF_PATH="user://gameplay_ui.cfg"
 # BUBUROSTO; -1: frente = -Z, Rosé). O osso da pelve tem +Z para trás
 # nos dois rigs (medido no repouso: BUBUROSTO z.z -0,99; Rosé z.z
 # +1,0), então a frente é o oposto desse sinal. Cache por personagem.
+# O perfil pode fixar o sinal (`front_sign`): a Burnice tem rest de
+# pelve R_x(39°) e o método do osso a classificaria como Rosé, mas a
+# malha dela olha para +Z como a BUBUROSTO.
 var _front_sign:=0.
 var _front_sign_for:=""
 func rig_front_sign()->float:
     var who:=str(profile.character_id)
     if _front_sign==0. or _front_sign_for!=who:
-        var rest_z:float=sk.get_bone_global_rest(solver.bones.pelvis).basis.z.z
-        _front_sign=-1. if rest_z>=0. else 1.
+        if profile.front_sign!=0.:
+            _front_sign=1. if profile.front_sign>0. else -1.
+        else:
+            var rest_z:float=sk.get_bone_global_rest(solver.bones.pelvis).basis.z.z
+            _front_sign=-1. if rest_z>=0. else 1.
         _front_sign_for=who
     return _front_sign
 
