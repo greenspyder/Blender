@@ -769,7 +769,7 @@ func tick(dt:float)->void:
             # Less flexion keeps the trunk inside the band and lifts the head.
             request.lumbar=Vector3(14.,0.,0.)
             request.chest=Vector3(14.,0.,0.)
-            request.head=Vector3(0.,0.,0.)
+            request.head=Vector3(8.,40.,0.)
     if positions.id=="chair_lean":
         # Variante da cadeira (N3/V2): ajoelhada, tronco quase horizontal
         # sobre o encosto. O encosto segura os antebracos e o peito. Os
@@ -1072,8 +1072,7 @@ func adjust_reference(dt:float)->void:
         preview.arm_r=Vector3(150.,120.,0.)
         preview["swing_l"]=Vector3(0.,0.,0.)
         preview["swing_r"]=Vector3(0.,0.,0.)
-        # The raised arms yaw the chest about +27 deg. Oppose that yaw.
-        preview.chest=Vector3(0.,-24.,0.)
+        preview.chest=Vector3(0.,-8.,0.)
     elif positions.id=="chest_close" and not recovering:
         preview.head+=Vector3(-14.,0.,0.)
         if _is_burnice():
@@ -1414,7 +1413,8 @@ func _drive_form_head(dt:float)->void:
     if adult==null or adult.core==null:return
     var local:Vector3=Vector3(0.,.135,0.)*adult.core.leg
     var crown:Vector3=adult._bone_point("head",local)
-    adult.core.apply_grip("head",local,crown+affordances._facing()*affordances.head_shift*.04,dt*.35)
+    var span:float=affordances.HEAD_RANGE
+    adult.core.apply_grip("head",local,crown+affordances._facing()*affordances.head_shift*span,dt)
 
 func keyboard_wish()->Vector2:
     var wish:=Vector2.ZERO
