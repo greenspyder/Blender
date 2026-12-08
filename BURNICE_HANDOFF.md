@@ -1,6 +1,6 @@
 # Burnice — Handoff (ROSE 1.4.10)
 
-**Date:** 2026-12-08. **Branch:** `rose/buburosto-phase-2-2-refinement` (merged tree; on remote). **HEAD:** `fc9178b` (merge `b1b230f` + handoff record). **Last ZIP:** `ROSE_1_4_10_Phase_2_2_Candidate_6a23a24.zip` (95,862,246 bytes, 279 files, SHA-256 `510479e76124d124f5aabdffb5c428cf8fc70dea3ae48180d8a037f64fd82c04`).
+**Date:** 2026-12-08. **Branch:** `rose/buburosto-phase-2-2-refinement`. **Model commit:** `a8bb0f0`. **HEAD:** `93de207`. **Candidate ZIP:** `ROSE_1_4_10_Phase_2_2_Candidate_a8bb0f0.zip` (94,937,283 bytes, 279 files, SHA-256 `60fdb518ad795b578a56d06835774bb56dbfd19b56fccefad76906e089a34e74`). Not pushed. The Galaxy S25 has not run this ZIP.
 
 ## Project
 
