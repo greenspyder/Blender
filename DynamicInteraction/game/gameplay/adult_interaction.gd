@@ -862,11 +862,24 @@ func _place_attached()->void:
 		var toward:=target-base_rest
 		if toward.length_squared()>.000001 and not target.is_equal_approx(Vector3.ZERO):
 			var approach:=toward.normalized()
+			# Direcao do deslocamento do tip a partir do alvo. Por padrao
+			# e o oposto do approach (para fora do alvo). Na oral ela e
+			# a direcao para a camera (ver abaixo).
+			var tip_dir:Vector3=Vector3.ZERO
 			if zone_mode=="oral":
 				var head_frame:Transform3D=_bone_frame("head")
 				var out:Vector3=(lens.origin-target).normalized()
 				var facing:Vector3=(head_frame.basis.z.normalized()*.72+out*.28).normalized()
 				if facing.length_squared()>.000001:approach=-facing
+				# S25 (print do dono, 2026-12-07): o tip caia ~4,5 cm
+				# ABAIXO da boca — o `facing` segue a cabeca inclinada
+				# para baixo e o tip era deslocado ao longo dele, entao
+				# a peca aparecia como um disco no meio do peito, abaixo
+				# do queixo, em vez de ir para a boca. O deslocamento do
+				# tip usa a direcao para a camera (`out`): o tip fica
+				# diante dos labios, e a haste (approach) continua
+				# apontando para dentro da boca.
+				tip_dir=out
 			elif zone_mode=="vaginal":
 				# O eixo de entrada é anatômico — o mesmo `inward` que
 				# `_zone` mede — misturado com a horizontal câmera→alvo,
@@ -933,7 +946,8 @@ func _place_attached()->void:
 					approach=inward
 			var standoff:=_pose_standoff()
 			var advance:=_pose_advance()
-			var tip_at:=target-approach*(standoff-advance)
+			if tip_dir==Vector3.ZERO:tip_dir=-approach
+			var tip_at:=target+tip_dir*(standoff-advance)
 			var align:=Basis.looking_at(approach,Vector3.UP)
 			# S25 feedback item 1: sem `steer` de mira na estacao — a
 			# haste fica no eixo de entrada do alvo (ver drag_penis).
@@ -2438,48 +2452,23 @@ func _presentation_hands()->Array:
 	if camera==null:return []
 	var pose:=_present_pose()
 	if pose=="":return []
-	var result:Array=[]
-	var basis:=_model_basis()
-	var right:=basis.x.normalized()
-	var ahead:=_flat(basis.z)
-	match pose:
-		"prone":
-			# S25 round 3: sem o parceiro nao ha maos aqui. As maos DELA
-			# no quadril (V4 mostra as do parceiro) liam como
-			# apresentacao flutuando sem o braco. Com partner_hands on,
-			# as flutuantes do parceiro ficam (V4, ids -50/-51).
-			if partner_hands:
-				for side in [-1.,1.]:
-					var kind:="glute_l" if side<0. else "glute_r"
-					var point:Vector3=anchor(kind)+right*side*.03*float(core.leg)
-					# S25 round 4: este sentido NAO se inverte — no prone a
-					# câmera fica na extremidade da cabeça, do lado oposto
-					# às mãos (olho a z=+0,58, nádegas a z=−0,08), então
-					# (_view_anchor()-point) já aponta para dentro do
-					# corpo (ponto→pelve, dot +0,55/+0,84 medido). A
-					# inversão aqui virava a palma para fora do corpo.
-					result.append(_hand_partner(point,(_view_anchor()-point).normalized(),.55,side))
-		# S25 feedback item 6: o ramo "low" FOI REMOVIDO — duas maos no
-		# anchor oral, uma de cada lado da peca, na low_front (Frontal
-		# baixa, contato oral). Nenhum video mostra duas maos na peca na
-		# oral (V7: uma mao, dela; V10: nenhuma). Sem o ramo, a low_front
-		# cai no seguidor de braco `_follow_oral_grip` — a mao real dela
-		# (L do jogo, curl por `auto_hold`), nunca uma flutuante.
-		# S25 round 4 (decisão do dono): em chest_close NÃO há mãos por
-		# padrão — as duas flutuantes do parceiro nos seios (V11) liam
-		# como duas mãos aleatórias na frontal. O ramo "chest" FOI
-		# REMOVIDO. Pressionar os seios ao redor da haste continua
-		# possível como interação opcional do usuário (toque em breast_l/r
-		# → mão −42 + dent por lado, via begin_touch), não como padrão.
-		# `surface` esta depreciada e nao mostra maos: as dela ali eram
-		# flutuantes sem braco, proibidas pela diretiva do dono.
-		# S25 round 3: os ramos "chair"/"stand" (duas maos nos quadris)
-		# e "chair_lean" (duas maos no encosto) FORAM REMOVIDOS — nenhum
-		# video mostra essas maos flutuando. V2 mostra UMA mao dela no
-		# encosto, que so existe com o braco alcancando (item aberto:
-		# alcance do braco, palm_l a 0,27 m do grip na oral). Sem ramo,
-		# `hand_points()` nao emite nada nessas poses: nenhuma mao.
-	return result
+	# Nenhuma mao de apresentacao em nenhuma pose. Historico dos ramos
+	# removidos (todos liam como maos aleatorias flutuando sem braco):
+	# - "low" (S25 feedback item 6): duas maos na peca na low_front.
+	#   V7 mostra uma mao, dela; V10 nenhuma. A low_front cai no
+	#   seguidor de braco `_follow_oral_grip` (a mao real dela).
+	# - "chest" (S25 round 4, decisao do dono): duas flutuantes do
+	#   parceiro nos seios no chest_close. Pressionar os seios continua
+	#   possivel como interacao opcional (toque em breast_l/r).
+	# - "chair"/"stand"/"chair_lean" (S25 round 3): duas maos nos
+	#   quadris / no encosto. Nenhum video mostra essas maos.
+	# - "prone" (S25, print do dono 2026-12-07): as flutuantes do
+	#   parceiro (V4, ids -50/-51) estavam sobre as nadegas (2,5 cm do
+	#   anchor), mas com a palma virada para a camera, entao liam como
+	#   duas maos flutuando no ar. Se voltarem um dia, e com a palma
+	#   para dentro do corpo (agarrando).
+	# - "surface" esta depreciada e nao mostra maos.
+	return []
 
 ## Tremor curto do corpo na ejaculação. Força central e torque pequenos.
 func _shudder(dt:float)->void:
