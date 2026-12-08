@@ -72,12 +72,6 @@ func value(key:String)->float:
     var a:Dictionary=actions[key]
     return sin(a.phase)*a.weight*a.drive
 
-func active_text()->String:
-    var names:=PackedStringArray()
-    for key in order:
-        if actions[key].enabled:names.append(Library.ACTIONS[key].name+(" · em espera" if not reason(key).is_empty() else (" · pausada" if actions[key].paused else "")))
-    return " · ".join(names)
-
 func offsets()->Dictionary:
     var result:Dictionary={}
     for key in order:

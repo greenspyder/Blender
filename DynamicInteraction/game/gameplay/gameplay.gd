@@ -31,7 +31,6 @@ var framing:=CameraOverlay.new()
 var interaction_mode:=Interaction.new()
 var interface:=UI.new()
 var hip_contact:=preload("res://gameplay/hip_contact.gd").new()
-var pointer:=InputContract.new()
 var camera_rig:=CameraRig.new()
 var intent:=Intent.new()
 var gestures:=Gesture.new()
@@ -52,7 +51,6 @@ var contact_travel:Dictionary={}
 var contact_delta:Dictionary={}
 var contact_age:Dictionary={}
 var gesture_id:=-2
-var gesture_previous:=Vector2.ZERO
 var camera_gestures:Dictionary={}
 var second_grip:Dictionary={}
 # S25 feedback item 5: fade de tela nas trocas de pose (decidido em
@@ -456,23 +454,12 @@ func recenter()->void:
     update_camera()
     save_preferences()
 
-func set_view_mode(_next:int)->void:
-    camera_rig.set_mode(CameraRig.ORBITAL)
-    update_camera()
-
-func toggle_view()->void:
-    set_view_mode(CameraRig.ORBITAL)
-
 func set_haptics(enabled:bool)->void:
     haptics_enabled=enabled
     save_preferences()
 
 func create_panel()->VBoxContainer:
     return interface.create(self)
-
-func add_controls(_content:VBoxContainer)->void:
-    # Player panels bind after the body and wardrobe are initialized.
-    pass
 
 func update_camera()->void:
     if camera!=null:camera_rig.apply(camera,framing,framing.target)
@@ -1774,16 +1761,6 @@ func note_travel(id:int,pixel:Vector2)->void:
         if step.length_squared()>1.:contact_delta[id]=step
     elif not contact_travel.has(id):
         contact_travel[id]=0.
-
-func active_gesture()->String:
-    var on_body:bool=drag_id!=-2 or not second_grip.is_empty() or not hip_contact.held.is_empty() or gesture_id!=-2
-    var count:=camera_gestures.size()
-    if drag_id!=-2:count+=1
-    if not second_grip.is_empty():count+=1
-    count+=hip_contact.held.size()
-    var travel:=0.
-    for value in contact_travel.values():travel=maxf(travel,float(value))
-    return gestures.classify(on_body and camera_gestures.is_empty(),count,travel)
 
 func pointer_pixel(id:int)->Vector2:
     if contact_pixels.has(id):return contact_pixels[id]

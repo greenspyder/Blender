@@ -15,9 +15,3 @@ func compatible(character_id:String,sources:Dictionary)->bool:
             if piece.replacements.has(slot) and not piece.replacements[slot] is ArrayMesh:return false
             used[slot]=true
     return true
-
-func by_mesh()->Dictionary:
-    var result:Dictionary={}
-    for piece in pieces:
-        for slot in piece.meshes:result[slot]=piece
-    return result
