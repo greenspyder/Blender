@@ -84,6 +84,12 @@ static func _rebuild(adult, mi: MeshInstance3D, skel: Skeleton3D, role: String) 
 		out.add_blend_shape(src.get_blend_shape_name(i))
 	if adding:
 		out.add_blend_shape(shape_name)
+	var soft_names: Array[String] = []
+	if not mouth:
+		for soft_name in ["breast_press_l", "breast_press_r", "hip_press"]:
+			if _find_shape(src, soft_name) < 0:
+				soft_names.append(soft_name)
+				out.add_blend_shape(soft_name)
 	var anchor := _anchor(adult, mouth)
 	var inward := _inward(adult, mouth)
 	var depth := _cover_depth(adult, mouth)
@@ -125,6 +131,20 @@ static func _rebuild(adult, mi: MeshInstance3D, skel: Skeleton3D, role: String) 
 			blends[existing] = shape
 		else:
 			return
+		if not soft_names.is_empty():
+			var soft := _soft_deltas(adult, mi, skel, arrays, relative)
+			for soft_name in soft_names:
+				var shaped_verts: PackedVector3Array = soft[soft_name]
+				if s == 0:
+					var soft_peak := 0.0
+					var soft_moved := 0
+					for j in shaped_verts.size():
+						var d: float = shaped_verts[j].length() if relative else shaped_verts[j].distance_to(base_v[j])
+						if d > 0.0001:
+							soft_moved += 1
+							soft_peak = maxf(soft_peak, d)
+					print("SOFT ", mi.name, " ", soft_name, " moved ", soft_moved, " peak_mm ", snapped(soft_peak * 1000.0, 0.1))
+				blends.append(_blend_array(arrays, shaped_verts))
 		var before := out.get_surface_count()
 		var flags: int = GarmentProfile.skin_and_attribute_flags(src, s)
 		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, blends, {}, flags)
@@ -151,6 +171,97 @@ static func _blend_array(base_arrays: Array, verts: PackedVector3Array) -> Array
 	elif tangents is PackedFloat64Array and tangents.size() == verts.size() * 4:
 		shape[Mesh.ARRAY_TANGENT] = tangents
 	return shape
+
+const SOFT_PUSH := 0.010
+const SOFT_BREAST_R := 0.055
+const SOFT_GLUTE_R := 0.070
+
+static func _soft_deltas(adult, mi: MeshInstance3D, skel: Skeleton3D, arrays: Array, relative: bool) -> Dictionary:
+	var base: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+	var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+	var left := _blank_shape(base, relative)
+	var right := _blank_shape(base, relative)
+	var hip := _blank_shape(base, relative)
+	var empty := {"breast_press_l": left, "breast_press_r": right, "hip_press": hip}
+	if bones == null or bones.is_empty() or weights == null:
+		return empty
+	var chest_origin: Vector3 = adult._bone_point("chest", Vector3.ZERO)
+	var pelvis_origin: Vector3 = adult._bone_point("pelvis", Vector3.ZERO)
+	var breast_l: Vector3 = adult.anchor("breast_l")
+	var breast_r: Vector3 = adult.anchor("breast_r")
+	var glute_l: Vector3 = adult.anchor("glute_l")
+	var glute_r: Vector3 = adult.anchor("glute_r")
+	var out_l := _unit(breast_l - chest_origin)
+	var out_r := _unit(breast_r - chest_origin)
+	var out_gl := _unit(glute_l - pelvis_origin)
+	var out_gr := _unit(glute_r - pelvis_origin)
+	var nb := skel.get_bone_count()
+	var binds: Array[Transform3D] = []
+	var poses: Array[Transform3D] = []
+	binds.resize(nb)
+	poses.resize(nb)
+	for b in nb:
+		binds[b] = skel.get_bone_global_rest(b).affine_inverse()
+		poses[b] = skel.get_bone_global_pose(b)
+	var stride := 4
+	if weights.size() >= base.size() * 8:
+		stride = 8
+	var xform: Transform3D = mi.global_transform
+	for i in base.size():
+		var acc := Vector3.ZERO
+		var lin_x := Vector3.ZERO
+		var lin_y := Vector3.ZERO
+		var lin_z := Vector3.ZERO
+		var sum_w := 0.0
+		var start := i * stride
+		for k in stride:
+			var w := weights[start + k]
+			if w <= 0.0:
+				continue
+			var bone: int = bones[start + k]
+			if bone < 0 or bone >= nb:
+				continue
+			var bone_xform: Transform3D = poses[bone] * binds[bone]
+			acc += bone_xform * base[i] * w
+			lin_x += bone_xform.basis.x * w
+			lin_y += bone_xform.basis.y * w
+			lin_z += bone_xform.basis.z * w
+			sum_w += w
+		if sum_w <= 0.0:
+			continue
+		var world: Vector3 = xform * acc
+		var skin: Basis = xform.basis * Basis(lin_x, lin_y, lin_z)
+		if absf(skin.determinant()) < 1e-8:
+			continue
+		var inv: Basis = skin.inverse()
+		var fall_l := 1.0 - smoothstep(0.0, SOFT_BREAST_R, world.distance_to(breast_l))
+		var fall_r := 1.0 - smoothstep(0.0, SOFT_BREAST_R, world.distance_to(breast_r))
+		if fall_l > 0.0:
+			var local_l: Vector3 = inv * (out_l * SOFT_PUSH * fall_l)
+			left[i] = local_l if relative else base[i] + local_l
+		if fall_r > 0.0:
+			var local_r: Vector3 = inv * (out_r * SOFT_PUSH * fall_r)
+			right[i] = local_r if relative else base[i] + local_r
+		var glut_l := 1.0 - smoothstep(0.0, SOFT_GLUTE_R, world.distance_to(glute_l))
+		var glut_r := 1.0 - smoothstep(0.0, SOFT_GLUTE_R, world.distance_to(glute_r))
+		if glut_l > 0.0 or glut_r > 0.0:
+			var outward: Vector3 = out_gl if glut_l >= glut_r else out_gr
+			var local_h: Vector3 = inv * (outward * SOFT_PUSH * maxf(glut_l, glut_r))
+			hip[i] = local_h if relative else base[i] + local_h
+	return {"breast_press_l": left, "breast_press_r": right, "hip_press": hip}
+
+static func _blank_shape(base: PackedVector3Array, relative: bool) -> PackedVector3Array:
+	if not relative:
+		return base.duplicate()
+	var blank := PackedVector3Array()
+	blank.resize(base.size())
+	return blank
+
+static func _unit(v: Vector3) -> Vector3:
+	if v.length_squared() < 1e-8:
+		return Vector3.UP
+	return v.normalized()
 
 static func _find_shape(mesh: ArrayMesh, name: String) -> int:
 	for i in mesh.get_blend_shape_count():

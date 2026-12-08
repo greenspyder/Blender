@@ -18,7 +18,7 @@ import bpy
 from mathutils import Vector
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
-BLEND = os.path.join(ROOT, "blender-models", "burnice_base.blend")
+BLEND = os.environ.get("BURNICE_BLEND", os.path.join(ROOT, "blender-models", "burnice_base.blend"))
 OUT = os.path.join(ROOT, "DynamicInteraction", "game", "assets", "burnice.glb")
 
 RIG_MESHES = [
@@ -115,29 +115,74 @@ def apply_modifiers(obj):
     obj.select_set(False)
 
 
+def promote_detail_uv(obj):
+    """Godot samples TEXCOORD_0 / TEXCOORD_1 only.
+
+    The painted sheet lives on UVMap.002 (glTF texCoord 2). Copy it onto
+    the first layer so the albedo the viewport shows is the one Godot
+    reads. The mesh shape is not touched.
+    """
+    layers = obj.data.uv_layers
+    if not layers or "UVMap.002" not in [layer.name for layer in layers]:
+        return
+    src = layers["UVMap.002"]
+    dst = layers[0]
+    if src.name == dst.name:
+        return
+    count = min(len(src.data), len(dst.data))
+    for i in range(count):
+        dst.data[i].uv = src.data[i].uv.copy()
+    print(" uv promote", obj.name, src.name, "->", dst.name, "loops", count)
+
+
+def _linked_image(tree):
+    if tree is None:
+        return None, ""
+    found = None
+    uv_name = ""
+    for node in tree.nodes:
+        if node.type == "GROUP" and node.node_tree is not None:
+            image, group_uv = _linked_image(node.node_tree)
+            if found is None and image is not None:
+                found = image
+                uv_name = group_uv
+        if node.type != "TEX_IMAGE" or node.image is None:
+            continue
+        if not any(socket.links for socket in node.outputs):
+            continue
+        found = node.image
+        uv_name = ""
+        if node.inputs.get("Vector") and node.inputs["Vector"].links:
+            src = node.inputs["Vector"].links[0].from_node
+            if src.type == "UVMAP":
+                uv_name = src.uv_map
+        # The body sheet wins over a mask or a screenshot sitting on the same tree.
+        if node.image.name == "体.png":
+            return node.image, uv_name
+    return found, uv_name
+
+
 def principled_from_toon(mat):
     tree = mat.node_tree
     if tree is None or not any(node.type == "SHADERTORGB" for node in tree.nodes):
         return
     rgb = next((node for node in tree.nodes if node.type == "RGB"), None)
     colour = SKIN
+    raw = None
     if rgb is not None:
         raw = tuple(rgb.outputs[0].default_value)
-        if sum(raw[:3]) / 3.0 > 0.25:
-            colour = raw
-    image = None
-    uv_name = ""
-    # clothes.061 samples the painted body sheet through UVMap.002. The
-    # glTF collapse was reading its 0.1 shadow RGB, so the legs exported black.
-    if mat.name == "clothes.061":
-        for node in tree.nodes:
-            if node.type == "TEX_IMAGE" and node.image is not None and node.image.name == "体.png":
-                image = node.image
-                if node.inputs["Vector"].links:
-                    src = node.inputs["Vector"].links[0].from_node
-                    if src.type == "UVMAP":
-                        uv_name = src.uv_map
-                break
+    image, src_uv = _linked_image(tree)
+    # A skin RGB at ~0.1 is the toon shadow stop (the legs used to export
+    # black). A mouth or a cloth RGB that dark is the colour itself.
+    if image is not None:
+        colour = (1.0, 1.0, 1.0, 1.0)
+    elif raw is not None and not (mat.name.startswith("skin") and sum(raw[:3]) / 3.0 <= 0.25):
+        colour = raw
+    elif raw is not None and sum(raw[:3]) / 3.0 > 0.25:
+        colour = raw
+    # Every exported mesh keeps its first UV layer under this name.
+    # promote_detail_uv already copied UVMap.002 into it.
+    uv_name = "UVMap" if image is not None else ""
     tree.nodes.clear()
     out = tree.nodes.new("ShaderNodeOutputMaterial")
     bsdf = tree.nodes.new("ShaderNodeBsdfPrincipled")
@@ -153,9 +198,13 @@ def principled_from_toon(mat):
             uv.uv_map = uv_name
             tree.links.new(uv.outputs["UV"], tex.inputs["Vector"])
         tree.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
-        bsdf.inputs["Base Color"].default_value = (1, 1, 1, 1)
     mat.blend_method = "OPAQUE"
-    print(" principled", mat.name, "rgb", tuple(round(c, 3) for c in colour), "tex", image.name if image else None, "uv", uv_name)
+    print(
+        " principled", mat.name,
+        "rgb", tuple(round(c, 3) for c in colour[:3]),
+        "tex", image.name if image else None,
+        "src_uv", src_uv, "uv", uv_name,
+    )
 
 
 EYE_BAKE = os.path.join(os.path.dirname(__file__), "eye_bake.png")
@@ -302,6 +351,9 @@ def stage(message):
 
 def main():
     stage("start")
+    if os.path.abspath(bpy.data.filepath) != os.path.abspath(BLEND):
+        stage("open " + BLEND)
+        bpy.ops.wm.open_mainfile(filepath=BLEND)
     drop_clutter()
     stage("clutter dropped")
     rig = bpy.data.objects["rig.002"]
@@ -382,7 +434,9 @@ def main():
 
     seen = set()
     for name in RIG_MESHES + HAIR:
-        for slot in bpy.data.objects[name].material_slots:
+        obj = bpy.data.objects[name]
+        promote_detail_uv(obj)
+        for slot in obj.material_slots:
             if slot.material and slot.material.name not in seen:
                 seen.add(slot.material.name)
                 principled_from_toon(slot.material)

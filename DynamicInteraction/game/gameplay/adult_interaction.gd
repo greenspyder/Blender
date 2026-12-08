@@ -119,6 +119,13 @@ const AUTO_HOLD_EASE:=1.1
 const AUTO_HOLD_CUT:=3.2
 const SALIVA_AMOUNT:=22
 const JIGGLE_MAX:=.050
+## Frequência amortecida do tecido mole. SIMILARITY §4.3 / §6.4: o balanço
+## é ~1,75 Hz e o tecido segue o corpo com atraso e se acomoda. O zeta
+## 0,25 põe o pico livre em 1,75 Hz (natural = 1,75 / sqrt(1-zeta²)).
+## 10 mm de atraso enche o morph. Não escreve osso.
+const SOFT_HZ:=1.75
+const SOFT_ZETA:=0.25
+const SOFT_LAG_FULL:=0.010
 
 # Deslocamento local por tipo de âncora, já escalado por `core.leg`.
 const ANCHORS:={
@@ -332,6 +339,10 @@ var jiggle_swing:=0.
 var soft_chest_lag:=Vector3.ZERO
 var soft_hip_lag:=Vector3.ZERO
 var soft_ready:=false
+var soft_chest_y:=0.0
+var soft_chest_v:=0.0
+var soft_hip_y:=0.0
+var soft_hip_v:=0.0
 var saliva:GPUParticles3D
 
 var pivot:Node3D
@@ -2160,6 +2171,9 @@ func _soft_secondary(_dt:float)->void:
 	if core==null or not core.bodies.has("chest") or not core.bodies.has("pelvis"):return
 	var chest:Vector3=core.bodies.chest.global_position
 	var hip:Vector3=core.bodies.pelvis.global_position
+	if _is_burnice():
+		_soft_burnice(_dt,chest,hip)
+		return
 	if not soft_ready:
 		soft_chest_lag=chest
 		soft_hip_lag=hip
@@ -2173,6 +2187,37 @@ func _soft_secondary(_dt:float)->void:
 	for name in ["breast_press_l","breast_press_r"]:
 		if morph_cache.has(name):ease_morphs[name]=maxf(float(ease_morphs.get(name,0.)),chest_w)
 	if morph_cache.has("hip_press"):ease_morphs["hip_press"]=maxf(float(ease_morphs.get("hip_press",0.)),hip_w)
+
+func _soft_step(dt:float,drive:float,x:float,v:float)->Vector2:
+	var damp:=sqrt(maxf(1.0-SOFT_ZETA*SOFT_ZETA,0.0001))
+	var omega:=TAU*SOFT_HZ/damp
+	var accel:=omega*omega*(drive-x)-2.0*SOFT_ZETA*omega*v
+	v+=accel*dt
+	x+=v*dt
+	return Vector2(x,v)
+
+func _soft_burnice(dt:float,chest:Vector3,hip:Vector3)->void:
+	if not soft_ready:
+		soft_chest_y=chest.y
+		soft_hip_y=hip.y
+		soft_chest_v=0.0
+		soft_hip_v=0.0
+		soft_ready=true
+		return
+	if dt<=0.0:return
+	var chest_state:=_soft_step(dt,chest.y,soft_chest_y,soft_chest_v)
+	var hip_state:=_soft_step(dt,hip.y,soft_hip_y,soft_hip_v)
+	soft_chest_y=chest_state.x
+	soft_chest_v=chest_state.y
+	soft_hip_y=hip_state.x
+	soft_hip_v=hip_state.y
+	var chest_w:=clampf(absf(soft_chest_y-chest.y)/SOFT_LAG_FULL,0.,1.)
+	var hip_w:=clampf(absf(soft_hip_y-hip.y)/SOFT_LAG_FULL,0.,1.)
+	for name in ["breast_press_l","breast_press_r"]:
+		if morph_cache.has(name):ease_morphs[name]=maxf(float(ease_morphs.get(name,0.)),chest_w)
+	if morph_cache.has("hip_press"):
+		var drag:=touch_pull if touch_part.begins_with("glute") else 0.0
+		ease_morphs["hip_press"]=maxf(drag,hip_w)
 
 ## Saliva entre a boca e o tip enquanto houver contato oral e movimento.
 func _saliva_step(_dt:float)->void:
