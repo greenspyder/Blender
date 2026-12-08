@@ -24,6 +24,7 @@ const DefaultPieceScene=preload("res://assets/penis_burnice.glb")
 ## R5 (D3): consulta compartilhada de contato (ponto/segmento vs capsula /
 ## elipsoide, com dados por personagem). Geometria pura: nao move o corpo.
 const ContactQuery=preload("res://gameplay/contact_query.gd")
+const OpeningMorph=preload("res://gameplay/opening_morph.gd")
 @export var model_scene:PackedScene=DefaultPieceScene
 
 const REST_OFFSET:=Vector3(0.,-.048,-.52)
@@ -344,6 +345,8 @@ var bone_scale:Dictionary={}
 var rest_scale:Dictionary={}
 var extra_scale:Dictionary={}
 var ease_morphs:Dictionary={}
+## Portais e regiões medidos na malha da Burnice. Vazio nas outras.
+var authored_contact:Dictionary={}
 var cum_root:Node3D
 var cum_drops:Array=[]
 var cum_life:=0.
@@ -401,8 +404,24 @@ func configure(owner,camera_:Camera3D,body,skin:Skeleton3D,character,settings)->
 					var key:String=shape_name
 					morph_cache[key]=morph_cache.get(key,[])
 					morph_cache[key].append({"mesh":mesh,"index":id})
+	if not _is_burnice():
+		_bind_mouth()
+	OpeningMorph.install(self)
+	morph_cache.clear()
+	morph_meshes.clear()
+	for mesh in game.get_node("Model").find_children("*","MeshInstance3D",true,false):
+		if mesh is MeshInstance3D:
+			morph_meshes.append(mesh)
+			for i in (mesh.mesh.get_blend_shape_count() if mesh.mesh!=null else 0):
+				var shape_name:String=mesh.mesh.get_blend_shape_name(i)
+				var id:int=mesh.find_blend_shape_by_name(shape_name)
+				if id>=0:
+					var key:String=shape_name
+					morph_cache[key]=morph_cache.get(key,[])
+					morph_cache[key].append({"mesh":mesh,"index":id})
 	_bind_face()
-	_bind_mouth()
+	if _is_burnice():
+		_bind_mouth()
 	var phys_sk:Skeleton3D=_phys_sk()
 	for role in ["chest","pelvis"]:
 		var id:int=int(core.ids.get(role,-1))
@@ -463,6 +482,12 @@ func _bind_face()->void:
 ## mandíbula/lábio inferior e superior, usa o vão entre os lábios (e não a
 ## média total que sobe para o nariz/olhos). Sem morph utilizável, vale `ANCHORS`.
 func _bind_mouth()->void:
+	if _is_burnice():
+		# Centro dos lábios na head_002 (perfil x=0, vão em y≈-0,072 m,
+		# borda em z≈0,121 m). Sem morph a âncora da Rosé caía 68 mm fora.
+		oral_local=Vector3(0.,-.074,.125)
+		oral_jaw=oral_local+Vector3(0.,-.030,0.)
+		return
 	var head:int=int(core.ids.get("head",-1))
 	if head<0:return
 	var phys_sk:Skeleton3D=_phys_sk()
@@ -865,6 +890,88 @@ func _approach_level(approach:Vector3)->Vector3:
 	if flat.length_squared()<.0001:return Vector3.FORWARD
 	return flat.normalized()
 
+func _channel_character()->bool:
+	return _is_burnice() or _is_buburosto()
+
+func _anatomical_inward(kind:String)->Vector3:
+	var frame:Transform3D=_bone_frame("head" if kind=="oral" else "pelvis")
+	if kind=="oral":return -frame.basis.z.normalized()
+	if _is_burnice():return frame.basis.y.normalized()
+	if _is_buburosto():return -frame.basis.y.normalized()
+	return -frame.basis.z.normalized()
+
+func _channel_depth(kind:String)->float:
+	var depth:float=OpeningMorph.HIP_DEPTH if kind=="vaginal" else OpeningMorph.MOUTH_DEPTH
+	if _is_burnice() and kind=="oral":
+		var low:=game!=null and game.get("positions")!=null and game.positions!=null and str(game.positions.id)=="low_front"
+		depth=OpeningMorph.BURNICE_LOW_FRONT_DEPTH if low else OpeningMorph.BURNICE_MOUTH_DEPTH
+	elif _is_buburosto() and kind=="vaginal":
+		depth=OpeningMorph.BUBU_HIP_DEPTH
+	var need:float=_piece_radius(true)+OpeningMorph.FIT_MARGIN
+	var wall:float=OpeningMorph.CLEAR_RADIUS+OpeningMorph.EXTRA_PUSH
+	if need>wall:return 0.
+	return depth
+
+func _insert_past(kind:String)->float:
+	if _channel_character() and kind in ["oral","vaginal"]:
+		return _channel_depth(kind)
+	return INSERT_PAST
+
+func _piece_radius(at_tip:bool)->float:
+	var girth:=(.94+erection*.04)*piece_size
+	var base:float=ContactQuery.TIP_RADIUS if at_tip else ContactQuery.SHAFT_RADIUS
+	return base*girth/.94
+
+func _opening_weight()->float:
+	var wall:float=OpeningMorph.CLEAR_RADIUS+OpeningMorph.EXTRA_PUSH
+	return clampf((_piece_radius(true)+OpeningMorph.FIT_MARGIN)/wall,0.,1.)
+
+func _channel_near(kind:String)->bool:
+	var zone:Dictionary=_zone(kind)
+	if zone.is_empty():return false
+	var depth:float=float(zone.get("depth",-1.))
+	var lateral:float=float(zone.get("lateral",1.))
+	return depth>-0.045 and depth<_channel_depth(kind)+0.01 and lateral<0.025
+
+## [AUTORIA] μ por personagem, local e estado. Não é medida de referência
+## (docs/SIMILARITY.md §8.5) e não é o atrito do tecido. A sonda deriva o
+## mesmo μ da resistência do arraste. Sem pressão normal o ganho fica 1.
+const FRICTION_MU:={
+	"burnice":{"glute":{"dry":0.34,"wet":0.15},"vaginal":{"dry":0.57,"wet":0.27},"oral":{"dry":0.44,"wet":0.17},"breast":{"dry":0.68,"wet":0.41}},
+	"buburosto":{"glute":{"dry":0.29,"wet":0.12},"vaginal":{"dry":0.51,"wet":0.23},"oral":{"dry":0.39,"wet":0.14},"breast":{"dry":0.63,"wet":0.36}},
+}
+
+func _friction_key(kind:String)->String:
+	if kind.begins_with("breast") or kind=="chest":return "breast"
+	if kind.begins_with("glute"):return "glute"
+	if kind in ["oral","vaginal"]:return kind
+	return ""
+
+func _surface_wet(key:String)->bool:
+	if key=="oral":return saliva!=null and saliva.emitting
+	return cum_life>0.
+
+func friction_mu(kind:String)->float:
+	var who:=""
+	if _is_burnice():who="burnice"
+	elif _is_buburosto():who="buburosto"
+	if who=="":return 0.
+	var key:=_friction_key(kind)
+	if key=="" or not FRICTION_MU[who].has(key):return 0.
+	var row:Dictionary=FRICTION_MU[who][key]
+	var mu:float=float(row["wet"] if _surface_wet(key) else row["dry"])
+	if key=="oral":
+		var zone:Dictionary=_zone("oral")
+		if not zone.is_empty() and tip_velocity.dot(zone["forward"])<-0.02:mu*=1.35
+	return mu
+
+func friction_gain()->float:
+	var kind:=zone_mode if zone_mode!="" else contact
+	var key:=_friction_key(kind)
+	var region:=key if key in ["oral","vaginal"] else ("breast" if key=="breast" else "glute")
+	var normal:=clampf(float(dent_values.get(region,0.))/DENT_CAP,0.,1.)
+	return 1./(1.+friction_mu(kind)*normal)
+
 func _place_attached()->void:
 	if camera==null:return
 	var rest_basis:=_tip_basis()
@@ -872,8 +979,6 @@ func _place_attached()->void:
 	# Na estação a peça sai do quadril, no mundo: o tip é cravado no ponto e a
 	# base fica abaixo da lente. Inclinar a lente não arrasta a peça.
 	if _station() and _posed() and game.framing.station_push>0.:
-		# O tip entra alinhado ao plano dos lábios: mistura a normal do rosto com
-		# a câmera de frente e aponta direto para o vão bucal visível.
 		var mouth:Vector3=anchor("oral")
 		var head_frame:Transform3D=_bone_frame("head")
 		var lens:Vector3=_lens_transform().origin
@@ -882,13 +987,19 @@ func _place_attached()->void:
 		var facing:Vector3=(normal*.72+out*.28).normalized()
 		if facing.length_squared()<.000001:facing=out
 		var direction:Vector3=-facing
-		var tip_at:Vector3=mouth+facing*game.framing.station_gap
+		var gap:float=game.framing.station_gap
+		if _channel_character():
+			# A haste entra pelo eixo da boca, não pela mistura com a lente.
+			direction=_anatomical_inward("oral")
+			facing=-direction
+			var inside:float=maxf(0.,-gap)
+			var cap:float=_channel_depth("oral")
+			if inside>cap:gap=-cap
+		var tip_at:Vector3=mouth+facing*gap
 		var base:=Basis.looking_at(direction,Vector3.UP)
 		var gap0:=float(game.positions.POSITIONS.get(game.positions.id,{}).get("gap",game.framing.station_gap))
 		entry_retreat=mouth+facing*gap0
-		entry_limit=mouth+facing*(gap0-_max_insert())
-		# S25 feedback item 1: sem `steer` de mira na estacao — a haste
-		# fica no eixo do alvo (ver drag_penis, ramo da estacao).
+		entry_limit=mouth+facing*(gap0-_insert_past("oral"))
 		var basis:=base
 		pivot.global_transform=Transform3D(basis,tip_at-basis*Vector3(0.,0.,-reach))
 		return
@@ -905,7 +1016,12 @@ func _place_attached()->void:
 			# e o oposto do approach (para fora do alvo). Na oral ela e
 			# a direcao para a camera (ver abaixo).
 			var tip_dir:Vector3=Vector3.ZERO
-			if zone_mode=="oral":
+			if _channel_character() and zone_mode in ["oral","vaginal"]:
+				# Mira no canal. A mistura com a horizontal deixava a
+				# haste até 72° fora do eixo e enterrada na pele fechada.
+				approach=_anatomical_inward(zone_mode)
+				tip_dir=-approach
+			elif zone_mode=="oral":
 				var head_frame:Transform3D=_bone_frame("head")
 				var out:Vector3=(lens.origin-target).normalized()
 				var facing:Vector3=(head_frame.basis.z.normalized()*.72+out*.28).normalized()
@@ -985,13 +1101,17 @@ func _place_attached()->void:
 					approach=inward
 			var standoff:=_pose_standoff()
 			var advance:=_pose_advance()
-			if zone_mode!="oral":
+			if _channel_character() and zone_mode in ["oral","vaginal"]:
+				var past:float=advance-standoff
+				var cap:float=_channel_depth(zone_mode)
+				if past>cap:advance=standoff+cap
+			if zone_mode=="chest" or (zone_mode!="oral" and not (_channel_character() and zone_mode=="vaginal")):
 				approach=_approach_level(approach)
 				tip_dir=Vector3.ZERO
 			if tip_dir==Vector3.ZERO:tip_dir=-approach
 			var tip_at:=target+tip_dir*(standoff-advance)
 			entry_retreat=target+tip_dir*standoff
-			entry_limit=target-tip_dir*INSERT_PAST
+			entry_limit=target-tip_dir*_insert_past(zone_mode)
 			var align:=Basis.looking_at(approach,Vector3.UP)
 			# S25 feedback item 1: sem `steer` de mira na estacao — a
 			# haste fica no eixo de entrada do alvo (ver drag_penis).
@@ -1047,6 +1167,8 @@ func _pose_standoff()->float:
 	return float(spec.get("push",.085))
 
 func _max_insert()->float:
+	if _channel_character() and zone_mode in ["oral","vaginal"]:
+		return _pose_standoff()+_channel_depth(zone_mode)
 	return _pose_standoff()+INSERT_PAST
 
 func _pose_advance()->float:
@@ -1261,7 +1383,7 @@ func drag_penis(id:int,pixel:Vector2)->void:
 			if manual_insert==0. and not manual_override:
 				manual_insert_target=clampf(oral_feed if _posed() else auto_insert,0.,_max_insert())
 				manual_insert=manual_insert_target
-			manual_insert_target=clampf(manual_insert_target+forward_px*gain,0.,_max_insert())
+			manual_insert_target=clampf(manual_insert_target+forward_px*gain*friction_gain(),0.,_max_insert())
 			manual_override=true
 			# S25 feedback item 1: na estacao a peca so vai em reta ao
 			# alvo. O componente lateral do arraste NAO vira mira aqui:
@@ -1454,6 +1576,8 @@ func stimulate(kind:String,depth_m:float,dt:float)->void:
 	elif kind=="breast":rate*=.9
 	if _zone_matches(kind):rate*=1.25
 	rate*=clampf(.55+speed*6.,.55,1.7)
+	var felt:=friction_mu(kind)*clampf(float(dent_values.get(_friction_key(kind) if _friction_key(kind) in ["oral","vaginal","breast"] else "glute",0.))/DENT_CAP,0.,1.)
+	rate*=1.+felt
 	satisfaction=minf(100.,satisfaction+rate*dt)
 	if satisfaction>=100.:_ejaculate()
 
@@ -1545,7 +1669,10 @@ func _resolve_piece()->void:
 		var rel:Vector3=desired-anchor
 		var dep:float=rel.dot(inward)
 		var lat:float=(rel-inward*dep).length()
-		entering=dep>0.0 and lat<float(portal.get("radius",0.0))+ContactQuery.TIP_RADIUS
+		var tube:float=float(Dictionary(shapes.get("cavity",{})).get("radius",ContactQuery.CLEAR_RADIUS))
+		# Só conta como entrada quando o centro cabe no canal aberto.
+		# O teste antigo (raio do portal + raio do tip) aceitava 53 mm fora.
+		entering=dep>-0.008 and lat+ContactQuery.TIP_RADIUS<=tube+0.003
 	if cavity_target and not entering:
 		var sweep:=ContactQuery.sweep_segment(_resolve_prev_tip,desired,ContactQuery.TIP_RADIUS,shapes)
 		if sweep["blocked"]:
@@ -1623,8 +1750,22 @@ func _resolve_piece()->void:
 	# empurrao, o clamp traz o tip de volta a 25 mm/tick e continua sendo
 	# o limite de velocidade do retorno; a varredura ja e pulada em `entering`.
 	if not deepest.is_empty() and cavity_target and not entering:
+		var normal:Vector3=Vector3(deepest["normal"])
+		if normal.length_squared()<0.000001:normal=Vector3.UP
+		normal=normal.normalized()
 		var out:float=minf(float(deepest["penetration"]),ContactQuery.STEP_BUDGET)
-		pivot.global_position+=Vector3(deepest["normal"])*out
+		var slide:=Vector3.ZERO
+		if not portal.is_empty():
+			var toward:Vector3=Vector3(portal["center"])-tip.global_position
+			var tangent:Vector3=toward-normal*toward.dot(normal)
+			var room:float=maxf(ContactQuery.STEP_BUDGET-out,0.)
+			if tangent.length()>0.001 and room>0.:
+				slide=tangent.normalized()*minf(tangent.length(),room)
+		pivot.global_position+=normal*out+slide
+	if speed>0.02:
+		for region in dent_targets.keys():
+			var n:float=float(dent_targets[region])
+			dent_targets[region]=n+friction_mu(region)*n*clampf(speed/.25,0.,1.)
 	_resolve_prev_tip=tip.global_position
 	_finish_resolve(t0)
 
@@ -2132,6 +2273,8 @@ func _reactions(dt:float)->void:
 		brow=maxf(brow,.72*surge)
 		blush=maxf(blush,surge)
 		smile=maxf(smile,.30*surge)
+	if _channel_near("oral"):
+		mouth=_opening_weight()
 	_mood("mouth",clampf(mouth,0.,1.))
 	_mood("smile",clampf(smile,0.,1.))
 	_mood("tongue",clampf(tongue,0.,1.))
@@ -2271,9 +2414,9 @@ func _dent_write(region:String,morph:String)->void:
 	var w:float=clampf(float(dent_values.get(region,0.))/DENT_CAP,0.,1.)
 	match morph:
 		"VaginaOpen":
-			# Dono unico: atribui direto, sem catraca. Sem dono de pose.
 			pose_morph_weights[morph]=0.
-			ease_morphs[morph]=w
+			var exact:float=_opening_weight() if _channel_near("vaginal") else clampf(float(dent_values.get(region,0.))/DENT_CAP,0.,1.)
+			ease_morphs[morph]=exact
 		"Breast fix":
 			# Pose (0,28 peito / 0,16 superficie) e toque, frescos.
 			var pose_amt:=0.
@@ -2289,11 +2432,12 @@ func _dent_write(region:String,morph:String)->void:
 			pose_morph_weights[morph]=maxf(spread,touch2)
 			ease_morphs[morph]=maxf(maxf(spread,touch2),w)
 		_:
-			# A boca: o humor atribui fresco todo tick em _reactions,
-			# entao o maxf com o alvo corrente nao e catraca. O peso so
-			# da pose e o do humor, lido antes do maxf com o dent.
-			pose_morph_weights[morph]=float(ease_morphs.get(morph,0.))
-			ease_morphs[morph]=maxf(float(ease_morphs.get(morph,0.)),w)
+			if region=="oral" and _channel_near("oral"):
+				pose_morph_weights[morph]=_opening_weight()
+				ease_morphs[morph]=_opening_weight()
+			else:
+				pose_morph_weights[morph]=float(ease_morphs.get(morph,0.))
+				ease_morphs[morph]=maxf(float(ease_morphs.get(morph,0.)),w)
 
 ## O maxilar cai junto da abertura: o queixo desce alguns milímetros pelo grip,
 ## então a boca abre de verdade e não só nos lábios. O ganho é macio para não

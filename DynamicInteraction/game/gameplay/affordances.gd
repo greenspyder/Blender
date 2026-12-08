@@ -296,7 +296,7 @@ func _drag_piece(delta:Vector2)->void:
 		adult.manual_insert_target=clampf(adult.oral_feed if adult._posed() else adult.auto_insert,0.,span)
 		adult.manual_insert=adult.manual_insert_target
 		gesture_insert=adult.manual_insert_target
-	adult.manual_insert_target=clampf(gesture_insert+delta.dot(axis)*gain,0.,span)
+	adult.manual_insert_target=clampf(gesture_insert+delta.dot(axis)*gain*adult.friction_gain(),0.,span)
 	adult.manual_override=true
 
 func end_gesture(id:int)->void:

@@ -35,6 +35,7 @@ const STEP_BUDGET := 0.025
 # the station tip rests ~120-180 mm out). The corridor's radius is the
 # side wall; its length only follows the intended path.
 const CAVITY_MOUTH := 0.25
+const CLEAR_RADIUS := 0.050
 
 # Region volumes, BUBUROSTO, bone-local, leg units (R5-3, perna 0.846 m):
 # seio: centroide (±62, 18, 106) mm, raios do AABB (54, 50, 35) mm.
@@ -71,7 +72,17 @@ const LEG_ROLES := ["thigh_l", "thigh_r", "shin_l", "shin_r"]
 static func _is_buburosto(adult) -> bool:
 	return adult.profile != null and str(adult.profile.character_id) == "buburosto"
 
+static func _is_burnice(adult) -> bool:
+	return adult.profile != null and str(adult.profile.character_id) == "burnice"
+
 static func _portal(adult, kind: String) -> Dictionary:
+	if _is_burnice(adult):
+		var authored = adult.get("authored_contact")
+		if typeof(authored) == TYPE_DICTIONARY:
+			var portals: Dictionary = authored.get("portals", {})
+			if portals.has(kind):
+				return portals[kind]
+		return {}
 	if _is_buburosto(adult):
 		return BUBUROSTO_PORTALS.get(kind, {})
 	return FALLBACK_PORTALS.get(kind, {})
@@ -100,16 +111,22 @@ static func build(adult, axis: Vector3 = Vector3.ZERO) -> Dictionary:
 		target = "chest"
 	var blocking: Array = []
 	var leg: float = adult.core.leg
+	var regions: Dictionary = {}
 	if _is_buburosto(adult):
-		for rname in BUBUROSTO_REGIONS:
-			var reg: Dictionary = BUBUROSTO_REGIONS[rname]
-			var frame: Transform3D = adult._bone_frame(String(reg["role"]))
-			var basis: Basis = frame.basis.orthonormalized()
-			blocking.append({
-				"kind": "ellipsoid", "name": rname,
-				"center": frame.origin + basis * (Vector3(reg["center"]) * leg),
-				"basis": basis, "radii": Vector3(reg["radii"]) * leg,
-			})
+		regions = BUBUROSTO_REGIONS
+	elif _is_burnice(adult):
+		var authored = adult.get("authored_contact")
+		if typeof(authored) == TYPE_DICTIONARY:
+			regions = authored.get("regions", {})
+	for rname in regions:
+		var reg: Dictionary = regions[rname]
+		var frame: Transform3D = adult._bone_frame(String(reg["role"]))
+		var basis: Basis = frame.basis.orthonormalized()
+		blocking.append({
+			"kind": "ellipsoid", "name": rname,
+			"center": frame.origin + basis * (Vector3(reg["center"]) * leg),
+			"basis": basis, "radii": Vector3(reg["radii"]) * leg,
+		})
 	var volumes: Array = adult.game.cloth.envelope.volumes if adult.game != null and adult.game.get("cloth") != null else []
 	var want_legs := target != "vaginal"
 	for c in volumes:
@@ -125,19 +142,21 @@ static func build(adult, axis: Vector3 = Vector3.ZERO) -> Dictionary:
 			if not zone.is_empty():
 				var anchor: Vector3 = zone["point"]
 				var inward: Vector3 = zone["forward"]
-				# The cavity axis is the piece's travel direction. When the
-				# caller gives none, the anatomical inward is the fallback.
+				# O tubo livre segue o canal anatômico, não o eixo da peça.
+				# Um approach fora do canal esculpia a pele e o resolvedor
+				# tratava o corte como espaço livre.
 				var dir: Vector3 = inward
-				if axis.length_squared() > 1e-6:
-					dir = axis.normalized()
-					# The cavity always opens INTO the body: if the piece
-					# points out (withdrawn), keep the inward axis.
-					if dir.dot(inward) < 0.0:
-						dir = inward
-				var depth: float = spec["depth"]
+				var depth: float = float(spec["depth"])
+				if adult.has_method("_channel_depth"):
+					depth = maxf(depth, float(adult._channel_depth(target)))
+				var clear: float = CLEAR_RADIUS
+				var authored = adult.get("authored_contact")
+				if typeof(authored) == TYPE_DICTIONARY:
+					clear = float(authored.get("clear_radius", CLEAR_RADIUS))
 				cavity = {
 					"a": anchor - dir * CAVITY_MOUTH,
 					"b": anchor + dir * depth,
+					"radius": clear,
 				}
 				portal = {"center": anchor, "normal": inward, "radius": float(spec["radius"])}
 	return {"blocking": blocking, "cavity": cavity, "portal": portal, "target": target}
@@ -153,7 +172,11 @@ static func _inside_cavity(p: Vector3, radius: float, cavity: Dictionary) -> boo
 	if cavity.is_empty():
 		return false
 	var closest: Vector3 = _closest_on_segment(p, cavity["a"], cavity["b"])
-	return p.distance_to(closest) < radius + 0.002
+	var tube: float = float(cavity.get("radius", 0.0))
+	if tube <= 0.0:
+		return p.distance_to(closest) < radius + 0.002
+	# A esfera da amostra tem de caber no canal aberto, não só o centro.
+	return p.distance_to(closest) + radius <= tube + 0.001
 
 static func _envelope_pen(p: Vector3, radius: float, c: Dictionary) -> Dictionary:
 	var q: Vector3 = BodyEnvelope.contact(p, p, c, radius, false)
@@ -221,7 +244,9 @@ static func cavity_depth(p: Vector3, radius: float, shapes: Dictionary) -> float
 		return -1.0
 	var dir: Vector3 = ab / sqrt(denom)
 	var closest: Vector3 = _closest_on_segment(p, a, b)
-	if p.distance_to(closest) > radius + 0.002:
+	var tube: float = float(cavity.get("radius", 0.0))
+	var limit: float = tube - radius + 0.001 if tube > 0.0 else radius + 0.002
+	if p.distance_to(closest) > limit:
 		return -1.0
 	var axial: float = (p - Vector3(portal["center"])).dot(dir)
 	var max_axial: float = ab.length() - CAVITY_MOUTH
