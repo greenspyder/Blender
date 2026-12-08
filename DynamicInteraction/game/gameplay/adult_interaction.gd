@@ -854,6 +854,17 @@ func _tip_basis()->Basis:
 func _tip_reach()->float:
 	return lerpf(ERECTION_MIN,ERECTION_MAX,erection)*TIP_LENGTH*piece_size
 
+## A mira da haste é o approach até o alvo. Se esse vetor aponta para o
+## chão, fica a horizontal até o mesmo alvo — o aparelho recusou a haste
+## na vertical para baixo. O tip continua no marcador local -Z.
+func _approach_level(approach:Vector3)->Vector3:
+	if approach.length_squared()<.000001:return Vector3.FORWARD
+	approach=approach.normalized()
+	if approach.y>=0.:return approach
+	var flat:=Vector3(approach.x,0.,approach.z)
+	if flat.length_squared()<.0001:return Vector3.FORWARD
+	return flat.normalized()
+
 func _place_attached()->void:
 	if camera==null:return
 	var rest_basis:=_tip_basis()
@@ -884,24 +895,6 @@ func _place_attached()->void:
 	# Nas demais posições de estação, a peça nasce fora do volume alvo, alinhada
 	# e apontando diretamente para ele, e avança conforme a inserção corrente.
 	if _station() and zone_mode!="":
-		# S25 round 4 (correção do dono): em chest_close a peça fica na
-		# VERTICAL, encaixada entre os seios — o defeito era o afastamento
-		# (0,209 m à frente do abdômen), não a orientação. A haste segue o
-		# "up" do peito (o decote): o tip fica no decote acima do ponto
-		# médio dos seios e a base desce pelo decote; o avanço desliza o
-		# tip para baixo pelo decote. Sem este ramo o approach genérico
-		# (câmera→alvo) apontava a haste ao longo da câmera, fora dos seios.
-		if zone_mode=="chest":
-			var chest_frame:Transform3D=_bone_frame("chest")
-			var up:Vector3=chest_frame.basis.y.normalized()
-			var fwd:Vector3=chest_frame.basis.z.normalized() if _is_buburosto() or _is_burnice() else -chest_frame.basis.z.normalized()
-			var mid:Vector3=(anchor("breast_l")+anchor("breast_r"))*.5
-			var tip_at:Vector3=mid+up*(CHEST_TIP_UP*core.leg-_pose_advance())
-			var basis:=Basis.looking_at(up,fwd).orthonormalized()
-			entry_retreat=mid+up*(CHEST_TIP_UP*core.leg)
-			entry_limit=mid+up*(CHEST_TIP_UP*core.leg-_max_insert())
-			pivot.global_transform=Transform3D(basis,tip_at-basis*Vector3(0.,0.,-reach))
-			return
 		var lens:=_station_lens_transform()
 		var target:=_station_target()
 		var base_rest:=lens*_rest()
@@ -992,6 +985,9 @@ func _place_attached()->void:
 					approach=inward
 			var standoff:=_pose_standoff()
 			var advance:=_pose_advance()
+			if zone_mode!="oral":
+				approach=_approach_level(approach)
+				tip_dir=Vector3.ZERO
 			if tip_dir==Vector3.ZERO:tip_dir=-approach
 			var tip_at:=target+tip_dir*(standoff-advance)
 			entry_retreat=target+tip_dir*standoff
@@ -1183,11 +1179,16 @@ func part_at(pixel:Vector2)->String:
 			nearest=kind
 	return nearest
 
+func shaft_pixel_distance(pixel:Vector2)->float:
+	if pivot==null or camera==null or tip==null:return 1e9
+	if camera.is_position_behind(tip.global_position) and camera.is_position_behind(pivot.global_position):return 1e9
+	var tip_px:=camera.unproject_position(tip.global_position)
+	var base_px:=camera.unproject_position(pivot.global_position)
+	return pixel.distance_to(Geometry2D.get_closest_point_to_segment(pixel,tip_px,base_px))
+
 func _penis_hit(pixel:Vector2)->bool:
 	if pivot==null or camera==null:return false
 	if camera.is_position_behind(tip.global_position) and camera.is_position_behind(pivot.global_position):return false
-	var tip_px:=camera.unproject_position(tip.global_position)
-	var base_px:=camera.unproject_position(pivot.global_position)
 	if not pivot.visible:
 		# A peça some quando a lente olha para cima (HIDE_UP), mas o tip
 		# continua no quadro: o toque vale se o tip estiver na tela
@@ -1195,8 +1196,8 @@ func _penis_hit(pixel:Vector2)->bool:
 		# fica abaixo da boca com lens_up 0,549 e o toque falhava embora
 		# o ponto médio estivesse sobre a haste).
 		var rect:=camera.get_viewport().get_visible_rect()
-		if not rect.grow(34.).has_point(tip_px):return false
-	return pixel.distance_to(Geometry2D.get_closest_point_to_segment(pixel,tip_px,base_px))<34.
+		if not rect.grow(34.).has_point(camera.unproject_position(tip.global_position)):return false
+	return shaft_pixel_distance(pixel)<34.
 
 ## A haste ganha do corpo: o controle da peça é a prioridade desta etapa.
 func begin_penis_touch(id:int,pixel:Vector2)->bool:
@@ -2197,7 +2198,7 @@ func _hand_dent(dt:float)->void:
 			# corpo) — o centro da palma fica do lado de FORA da
 			# superfície, contra a normal. Só o sinal muda: o centro da
 			# palma (e o dent) fica byte-idêntico ao de antes.
-			var palm:Vector3=hp-normal.normalized()*(0.02+0.018*(1.-curl))
+			var palm:Vector3=hp-normal.normalized()*lerpf(0.028,0.004,curl)
 			var best:Dictionary={}
 			var best_u:=1e9
 			for e in ellips:
@@ -2226,6 +2227,16 @@ func _hand_dent(dt:float)->void:
 		var cap2:float=HAND_DENT_BREAST_CAP if touch_part.begins_with("breast") else HAND_DENT_GLUTE_CAP
 		hand_press_targets[touch_part]=maxf(float(hand_press_targets.get(touch_part,0.)),opens*cap2)
 		hand_shear_targets[touch_part]=maxf(float(hand_shear_targets.get(touch_part,0.)),opens)
+	if dent_enabled and game!=null and game.get("affordances")!=null:
+		var form:=str(game.affordances.active)
+		if form in ["F1","F2","F5"]:
+			var pulled:=0.
+			if game.affordances.pull>.001:pulled=clampf(pow(game.affordances.pull,.85),0.,1.)
+			var regions:Array=["breast_l","breast_r"] if form=="F2" else ["glute_l","glute_r"]
+			for region in regions:
+				var cap_form:float=HAND_DENT_BREAST_CAP if str(region).begins_with("breast") else HAND_DENT_GLUTE_CAP
+				hand_press_targets[region]=maxf(float(hand_press_targets.get(region,0.)),pulled*cap_form)
+				hand_shear_targets[region]=maxf(float(hand_shear_targets.get(region,0.)),pulled)
 	# Dinamica: mesma forma do dent da peca (entrada rapida, saida lenta),
 	# valores frescos a cada tick (sem catraca, como _dent_write).
 	for region in HAND_DENT_REGIONS:

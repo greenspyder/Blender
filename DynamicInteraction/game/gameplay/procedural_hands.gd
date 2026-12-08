@@ -10,13 +10,21 @@ extends Node3D
 ## mao real dela vai ao alvo pelo esqueleto (`_follow_oral_grip`).
 ## A malha tem as DUAS mãos num único skinned mesh; mostra-se uma só
 ## colapsando o osso raiz da outra (J_Left/J_Right) para escala zero.
-## O curl foi medido por sonda (s25_probe_hands_curl*.gd): +30 deg por
-## junta em torno do X local do osso enrola o dedo para a palma, nos
-## dois lados; o polegar fica no repouso (eixo não verificado).
+## O curl fecha a pegada (MCP 70°, PIP 85°, DIP 55°, polegar 50° em +X
+## local). O polegar fica no repouso só quando o curl é zero.
 
 const HAND_SCENE:="res://assets/hands/hands_vr.fbx"
 const SKETCHFAB_SCALE:=0.9
-const CURL_PER_JOINT:=deg_to_rad(30.)
+## Pegada: MCP/PIP/DIP não fecham o mesmo ângulo. A palma encosta
+## (vão de 28 mm aberta para 4 mm fechada). O polegar usa +X local —
+## medido na malha: +45° em J_Right_HandThumb aproxima a ponta da palma
+## (produto 0,55; Y 0,43; Z 0,18).
+const GRASP_MCP:=deg_to_rad(70.)
+const GRASP_PIP:=deg_to_rad(85.)
+const GRASP_DIP:=deg_to_rad(55.)
+const GRASP_THUMB:=deg_to_rad(50.)
+const PALM_GAP_OPEN:=0.028
+const PALM_GAP_SHUT:=0.004
 
 var slots:Dictionary={}
 var fade:Dictionary={}
@@ -44,11 +52,8 @@ func sync(camera:Camera3D,rig,contacts:Array,dt:float)->void:
 		normal=normal.normalized()
 		var curl:=clampf(float(item.get("curl",0.12)),0.,1.)
 		var opening:=clampf(float(item.get("aperture",1.-curl*.5)),.25,1.)
-		# S25 round 4: `normal` é a direção da palma (para dentro do
-		# corpo) — a mão fica do lado de FORA da superfície, então o
-		# deslocamento é contra a normal. Só o sinal muda: a posição da
-		# mão fica byte-idêntica à de antes (ponto − normal·distância).
-		var goal:Vector3=item.point-normal*(.02+.018*(1.-curl))
+		var gap:=lerpf(PALM_GAP_OPEN,PALM_GAP_SHUT,curl)
+		var goal:Vector3=item.point-normal*gap
 		if rig!=null and camera!=null:goal=rig.push_from_camera(camera,goal,camera.near+0.1)
 		if float(fade[id])<=0.02:hand.global_position=goal
 		else:hand.global_position=hand.global_position.lerp(goal,step)
@@ -94,10 +99,17 @@ func orient(hand:Node3D,item:Dictionary,blend:float)->void:
 func pose(hand:Node3D,curl:float,opening:float,blend:float)->void:
 	var shut:=smoothstep(0.,1.,clampf(curl,0.,1.))
 	var sk:Skeleton3D=hand.get_meta("skeleton")
-	var target:=Quaternion(Vector3.RIGHT,CURL_PER_JOINT*shut)
-	for bone in hand.get_meta("finger_bones"):
-		var idx:=int(bone)
+	var bends:Array=[GRASP_MCP,GRASP_PIP,GRASP_DIP]
+	var fingers:Array=hand.get_meta("finger_bones")
+	for i in fingers.size():
+		var idx:=int(fingers[i])
+		var target:=Quaternion(Vector3.RIGHT,float(bends[i%3])*shut)
 		sk.set_bone_pose_rotation(idx,sk.get_bone_pose_rotation(idx).slerp(target,blend))
+	if hand.has_meta("thumb_bones"):
+		var thumb:=Quaternion(Vector3.RIGHT,GRASP_THUMB*shut)
+		for bone in hand.get_meta("thumb_bones"):
+			var idx2:=int(bone)
+			sk.set_bone_pose_rotation(idx2,sk.get_bone_pose_rotation(idx2).slerp(thumb,blend))
 
 func clear()->void:
 	for id in slots:slots[id].queue_free()
@@ -134,6 +146,11 @@ func make_sketchfab_hand(side:String)->Node3D:
 		for joint in [1,2,3]:
 			fingers.append(sk.find_bone(keep+"_Hand"+finger+str(joint)))
 	root.set_meta("finger_bones",fingers)
+	var thumbs:Array=[]
+	for joint in [1,2,3]:
+		var thumb_id:=sk.find_bone(keep+"_HandThumb"+str(joint))
+		if thumb_id>=0:thumbs.append(thumb_id)
+	root.set_meta("thumb_bones",thumbs)
 	root.set_meta("skeleton",sk)
 	var rot:=Basis(Vector3(0,1,0),Vector3(0,0,1),Vector3(1,0,0)) if side=="l" else Basis(Vector3(0,-1,0),Vector3(0,0,1),Vector3(-1,0,0))
 	var wrist:Vector3=sk.get_bone_global_rest(sk.find_bone(keep+"_Hand")).origin
