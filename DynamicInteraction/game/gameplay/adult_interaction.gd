@@ -543,6 +543,7 @@ func _build_mesh()->void:
 		var custom:=model_scene.instantiate()
 		form.add_child(custom)
 		_apply_skin_override(custom)
+		_align_piece_model(custom)
 	if model_scene==null:
 		_build_procedural(skin_material)
 	tip=Marker3D.new()
@@ -553,6 +554,26 @@ func _build_mesh()->void:
 	tip.add_child(spray)
 	_erect()
 	_place_attached()
+
+## A haste importada aponta para +Y (o +Z do Blender depois da conversão
+## do glTF) e a escala da armadura deixa a glande a ~0,06 m. O marcador
+## do tip e o eixo de aproximação usam -Z. TIP_LENGTH 0,141 é o comprimento
+## da fonte (penis.001 em yuri_backshots 0,139 m; penis.comdom em
+## burnice_blow 0,147 m). -90° em X deita +Y sobre -Z; a escala uniforme
+## põe a glande no marcador. form.scale continua esticando esse eixo.
+func _align_piece_model(custom:Node3D)->void:
+	var tip_y:=0.
+	for node in custom.find_children("*","MeshInstance3D",true,false):
+		var mi:=node as MeshInstance3D
+		if mi.mesh==null:continue
+		var box:=mi.get_aabb()
+		var xf:=custom.global_transform.affine_inverse()*mi.global_transform
+		for i in 8:
+			var corner:Vector3=xf*(box.position+Vector3(box.size.x if (i&1)!=0 else 0.,box.size.y if (i&2)!=0 else 0.,box.size.z if (i&4)!=0 else 0.))
+			tip_y=maxf(tip_y,corner.y)
+	if tip_y<.02:return
+	custom.rotation=Vector3(-PI*.5,0.,0.)
+	custom.scale=Vector3.ONE*(TIP_LENGTH/tip_y)
 
 ## Os materiais skin.coc* do Blender são árvores procedurais sem Principled
 ## BSDF, então o glTF os exporta como branco padrão — a peça renderizaria
