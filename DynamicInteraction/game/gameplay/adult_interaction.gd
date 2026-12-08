@@ -143,17 +143,21 @@ const BUBUROSTO_ANCHORS:={
 	"glute_l":Vector3(-.112,.145,.173),
 	"glute_r":Vector3(.112,.145,.173),
 }
-# Âncoras da Burnice no referencial do rest da pelve dela (R_x(39°), ao
-# contrário do R_x(186°) da BUBUROSTO e da identidade da Rosé): cada valor
-# é a âncora da BUBUROSTO mapeada por R_x(147°) = R_x(39°)⁻¹ · R_x(186°),
-# então os offsets no repouso, em espaço do modelo, são idênticos aos da
-# BUBUROSTO (vaginal 0,11 de perna abaixo da pelve; nádegas atrás e
-# abaixo). Com as genéricas, meio dos glúteos menos vagina dava +Z local
-# e `rear_horizontal()` apontava para a FRENTE dela; com estas dá −Z.
+# Âncoras da Burnice medidas na própria malha dela (GLB/rest, R2): o
+# introitus é o fundo da fenda em Y 1,03–1,08 (média de 5 verts, X=0) e
+# os seios são os centróides dos mamilos; os glúteos são os centróides
+# da região das nádegas. O mapeamento R_x(147°) da rodada 1 preservava
+# os offsets métricos da BUBUROSTO, mas a perna da Burnice (1,069 m vs
+# 0,846 m) e o referencial da pelve dela são outros: a vaginal mapeada
+# caía 45–93 mm do introitus e a breast_l do fallback da Rosé ~17 cm
+# atrás e ~19 cm abaixo do seio — a peça nunca alcançava a vagina.
 const BURNICE_ANCHORS:={
-	"vaginal":Vector3(0.,-.093,.060),
-	"glute_l":Vector3(-.112,-.216,-.066),
-	"glute_r":Vector3(.112,-.216,-.066),
+	"vaginal":Vector3(0.,-.044,-.009),
+	"breast_l":Vector3(-.080,.101,.105),
+	"breast_r":Vector3(.080,.101,.105),
+	"breast":Vector3(0.,.101,.105),
+	"glute_l":Vector3(-.077,-.028,-.021),
+	"glute_r":Vector3(.077,-.028,-.021),
 }
 const CHEST_MORPHS:=["chest_press","Breast fix","BreastsSize"]
 const HIP_MORPHS:=["hip_press","Butt fix","GlutesSize"]
@@ -859,7 +863,7 @@ func _place_attached()->void:
 		if zone_mode=="chest":
 			var chest_frame:Transform3D=_bone_frame("chest")
 			var up:Vector3=chest_frame.basis.y.normalized()
-			var fwd:Vector3=chest_frame.basis.z.normalized() if _is_buburosto() else -chest_frame.basis.z.normalized()
+			var fwd:Vector3=chest_frame.basis.z.normalized() if _is_buburosto() or _is_burnice() else -chest_frame.basis.z.normalized()
 			var mid:Vector3=(anchor("breast_l")+anchor("breast_r"))*.5
 			var tip_at:Vector3=mid+up*(CHEST_TIP_UP*core.leg-_pose_advance())
 			var basis:=Basis.looking_at(up,fwd).orthonormalized()
@@ -897,7 +901,7 @@ func _place_attached()->void:
 				# para dentro tirava o tip, o flex empurrava para fora e
 				# a peça nascia dentro com avanço zero.
 				var pelvis_frame:Transform3D=_bone_frame("pelvis")
-				var inward:Vector3=-pelvis_frame.basis.y.normalized() if _is_buburosto() else -pelvis_frame.basis.z.normalized()
+				var inward:Vector3=-pelvis_frame.basis.y.normalized() if _is_buburosto() else (pelvis_frame.basis.y.normalized() if _is_burnice() else -pelvis_frame.basis.z.normalized())
 				var horiz_toward:=Vector3(toward.x,0.,toward.z)
 				if horiz_toward.length_squared()>.0001:
 					var horiz_n:=horiz_toward.normalized()
@@ -1379,7 +1383,11 @@ func _zone(kind:String)->Dictionary:
 	# Eixo para dentro da cavidade/região, no mundo:
 	# - oral: face aponta +Z em head, então para dentro é -head.z
 	# - vaginal na BUBUROSTO: pelvis +Y aponta para baixo/fora, então para dentro é -pelvis.y
-	# - seios na BUBUROSTO: frente do peito é +chest.z, então para dentro é -chest.z
+	# - vaginal na Burnice: o canal vai do introitus para o interior da
+	#   pelve, isto é +pelvis.y (dot 0,978 com introitus→origem da pelve,
+	#   medido na malha; a âncora dela fica a -pelvis.y, então o para
+	#   dentro é o oposto — mesma regra das duas, sinal trocado)
+	# - seios na BUBUROSTO e na Burnice: frente do peito é +chest.z, então para dentro é -chest.z
 	# - Rosé legada: frente é -Z do osso (salvo head, cuja face também é +Z);
 	#   vaginal para dentro é -pelvis.z, seios para dentro é +chest.z
 	var inward:Vector3
@@ -1387,6 +1395,8 @@ func _zone(kind:String)->Dictionary:
 		inward=-frame.basis.z.normalized()
 	elif _is_buburosto():
 		inward=-frame.basis.y.normalized() if kind=="vaginal" else -frame.basis.z.normalized()
+	elif _is_burnice():
+		inward=frame.basis.y.normalized() if kind=="vaginal" else -frame.basis.z.normalized()
 	elif kind=="vaginal":
 		# O +pelvis.z apontava para trás, para fora: a profundidade
 		# vaginal da Rosé media "atrás da âncora" como "dentro" — arraste
