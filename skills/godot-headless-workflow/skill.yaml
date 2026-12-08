@@ -1,0 +1,5 @@
+name: "godot-headless-workflow"
+title: "Godot Headless Workflow for ROSE"
+description: "Run the ROSE edit, validate, test and package loop headlessly in Godot 4.7.2 when a change must be checked without the editor."
+category: "Work and knowledge"
+include_in_prompt: false

@@ -1,0 +1,5 @@
+name: "godot-physics"
+title: "Godot Physics for ROSE"
+description: "Apply Godot 4.7 physics patterns to ROSE rigid body and joint work when the task touches collisions, forces, supports or posture."
+category: "Work and knowledge"
+include_in_prompt: false
