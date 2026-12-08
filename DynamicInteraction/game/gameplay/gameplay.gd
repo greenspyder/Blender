@@ -696,10 +696,9 @@ func tick(dt:float)->void:
         $Model.position=Vector3.ZERO
     floor_entry_time+=dt
     var unloading:=1.-smoothstep(.8,1.85,floor_entry_time)
-    # Burnice (R2): o boot começava com o request de agachamento
-    # (quadril -56°/joelho 64°) nos primeiros 0,8 s e o desdobramento
-    # falhava em 3 de 4 corridas (joelho 62,7°, pelve -189 mm). O
-    # agachamento agora rampa a partir da pose atual por 2 s.
+    # Burnice (R2): este ramo só corre nas bases de piso (base>=6); no boot
+    # livre (base 0) ele não roda — o `tick` desvia para `super(dt)` antes
+    # daqui. A rampa abaixo vale para a entrada no piso, não para o boot.
     if _is_burnice():
         unloading*=smoothstep(0.,2.,floor_entry_time)
     var kneeling:=composer.base==6
@@ -725,9 +724,10 @@ func tick(dt:float)->void:
         # ~112°, flex_error −1,82 rad).
         if bubu:
             # Burnice (R2): o request em pé -4°/8° deixava o joelho
-            # dobrado 21,6° no bom assentamento (pelve -19 mm pela
+            # dobrado 21,6° no assentamento de piso (pelve -19 mm pela
             # física, com pés plantados a perna tem de encurtar). Em pé
-            # ela pede 0°/0°; a BUBUROSTO mantém -4°/8°.
+            # ela pede 0°/0°; a BUBUROSTO mantém -4°/8°. Vale só para a
+            # entrada no piso (base>=6); o boot livre não passa por aqui.
             var stand_hip:=-4. if not _is_burnice() else 0.
             var stand_knee:=8. if not _is_burnice() else 0.
             request["hip_"+side]=Vector3(-12. if kneeling else (-86. if prone else stand_hip-52.*unloading),0.,0.)

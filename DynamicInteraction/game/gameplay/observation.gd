@@ -130,12 +130,30 @@ func rest(game,dt:float)->void:
 	# e não acompanha o corpo físico; o alvo é recalculado a cada quadro.
 	var skel:Skeleton3D=game.sk
 	if game.core.get("skin")!=null:skel=game.core.skin
+	# Burnice (R2b): a âncora e o alvo dos grips saem do corpo físico, não do
+	# esqueleto visual. O `local` passado ao `apply_grip` é no espaço do osso,
+	# mas o grip espera o ponto no espaço do corpo — e o centro do corpo não é
+	# a origem do osso (o tronco fica ~meio segmento acima da origem do peito;
+	# a cabeça é uma esfera com o centro ~7 cm acima da origem do osso). A mola
+	# puxava o peito ~15 cm e a cabeça ~7 cm para baixo a cada quadro: o `rest`
+	# derrubava a pelve de 1,02 m para 0,89 m e dobrava os joelhos de 36° para
+	# 62–72° no boot livre. A mesma leitura do visual realimentava a dobra do
+	# pescoço no alvo da cabeça. Com a âncora e o alvo no corpo físico o `rest`
+	# volta a ser só a respiração e o olhar que ele deveria ser. Escopo Burnice:
+	# o `rest` da BUBUROSTO fica como estava (o comportamento dela em livre é
+	# o controle aceito); tirar o portão é uma linha, decisão do dono.
+	var burnice:=game.get("profile")!=null and str(game.profile.character_id)=="burnice"
 	breath_phase+=dt*1.15
 	var wave:=.5-.5*cos(breath_phase)
 	var chest:int=int(game.core.ids.get("chest",-1))
 	if chest>=0:
 		var local:Vector3=Vector3(0.,.08,0.)*game.core.leg
 		var point:Vector3=skel.global_transform*skel.get_bone_global_pose(chest)*local
+		if burnice:
+			var chest_body:RigidBody3D=game.core.bodies.get("chest")
+			if chest_body!=null:
+				point=game.core.physical_pose("chest")*local
+				local=chest_body.global_transform.affine_inverse()*point
 		game.core.apply_grip("chest",local,point+Vector3.UP*.005*game.core.leg*wave,dt*.06*wave)
 	if float(game.composer.actions.head.weight)>.2:return
 	gaze_phase+=dt*.37
@@ -144,4 +162,11 @@ func rest(game,dt:float)->void:
 	var crown_local:Vector3=Vector3(0.,.12,0.)*game.core.leg
 	var crown:Vector3=skel.global_transform*skel.get_bone_global_pose(head)*crown_local
 	var side:Vector3=skel.global_basis.x.normalized()*sin(gaze_phase)*.03*game.core.leg
+	if burnice:
+		var head_body:RigidBody3D=game.core.bodies.get("head")
+		if head_body!=null:
+			var head_phys:Transform3D=game.core.physical_pose("head")
+			crown=head_phys*crown_local
+			side=head_phys.basis.x.normalized()*sin(gaze_phase)*.03*game.core.leg
+			crown_local=head_body.global_transform.affine_inverse()*crown
 	game.core.apply_grip("head",crown_local,crown+side+Vector3.UP*.004*game.core.leg,dt*.05)
