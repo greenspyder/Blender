@@ -26,12 +26,20 @@ const POSITIONS:={
 	# (FOV 48°) e `pull` 0,50 m afastam o olho para ~1,25 m (quadro
 	# ~1,11 m); `shift` +0,03 desce o conteudo para a cabeca entrar.
 	# `pull` so afasta o olho — nao mexe no `push` (standoff da peca).
-	"rear":{"name":"Traseira / Nádegas","primary":"vaginal","base":6,"zoom":1.00,"reach":.60,"height":.10,"floor":.10,"push":.090,"pull":.50,"shift":.03,"pose":"rear"},
+	# Fase 2-2, pose assada: a cabeca saia do quadro (ndc y -0,03) porque
+	# o olho ainda mirava a pelve de perto. `pull` 0,50 -> 0,85.
+	"rear":{"name":"Traseira / Nádegas","primary":"vaginal","base":6,"zoom":1.00,"reach":.60,"height":.10,"floor":.10,"push":.090,"pull":.85,"shift":.03,"pose":"rear"},
 	# Apresentação corporal. A base é a do compositor e precisa ser a que o
 	# corpo consegue sustentar. Cadeira usa o assento. De bruços e deitada
 	# usam o chão. Inclinação e agachada ficam nos pés. `pose` só pede morph
 	# e mãos; não levanta o corpo no ar.
-	"chair":{"name":"Cadeira inclinada","primary":"vaginal","base":1,"zoom":1.05,"reach":.52,"height":.10,"floor":.08,"push":.085,"face":"back","pose":"chair"},
+	# Fase 2-2: com a pose da viewport no repouso a cabeca saia do quadro
+	# (cadeira ndc y -0,67 a 0,77 m; prone -0,05 a 0,77 m; em pe -0,18 a
+	# 0,65 m; frontal baixa com a pelve em y 1,34). O `pull` so afasta o
+	# olho. Depois: cadeira 1,96 m (cabeca y 0,07), prone 1,67 m (0,20),
+	# em pe 1,47 m (0,06), traseira 1,61 m (0,09). Referencia
+	# yuri_backshots ~1,1–1,6 m, lente 45 mm (FOV 44°).
+	"chair":{"name":"Cadeira inclinada","primary":"vaginal","base":1,"zoom":1.05,"reach":.52,"height":.10,"floor":.08,"push":.085,"pull":1.20,"face":"back","pose":"chair"},
 	# Variante da cadeira (N3/V2): ajoelhada de frente para o encosto, tronco
 	# inclinado sobre ele. Mesma base de ajoelhar da oral (6), mesmo quadro
 	# da cadeira; o encosto e corpo estatico com altura/posicao conhecidas.
@@ -39,9 +47,9 @@ const POSITIONS:={
 	# encosto" toda bugada; trabalhar com o que ja temos. Mesmo padrao da
 	# D5/Surface: o registro a preserva, mas nao e jogavel por nenhum caminho.
 	"chair_lean":{"name":"Cadeira no encosto","primary":"vaginal","base":6,"zoom":1.05,"reach":.52,"height":.10,"floor":.08,"push":.085,"face":"back","pose":"chair_lean","variant_of":"chair","deprecated":true},
-	"low_front":{"name":"Frontal baixa","primary":"oral","base":2,"zoom":.92,"reach":.44,"height":.02,"floor":.06,"push":.085,"shift":.02,"face":"front","pose":"low"},
-	"prone":{"name":"De bruços elevada","primary":"vaginal","base":8,"zoom":1.15,"reach":.42,"height":-.06,"floor":.04,"push":.085,"face":"back","pose":"prone"},
-	"stand_lean":{"name":"Em pé inclinada","primary":"vaginal","base":0,"zoom":1.15,"reach":.56,"height":.04,"floor":.10,"push":.085,"face":"back","pose":"stand"},
+	"low_front":{"name":"Frontal baixa","primary":"oral","base":2,"zoom":.92,"reach":.44,"height":.02,"floor":.06,"push":.085,"pull":.55,"shift":.02,"face":"front","pose":"low"},
+	"prone":{"name":"De bruços elevada","primary":"vaginal","base":8,"zoom":1.15,"reach":.42,"height":-.06,"floor":.04,"push":.085,"pull":.90,"face":"back","pose":"prone"},
+	"stand_lean":{"name":"Em pé inclinada","primary":"vaginal","base":0,"zoom":1.15,"reach":1.00,"height":.12,"floor":.10,"push":.085,"pull":2.45,"face":"back","pose":"stand"},
 	"chest_close":{"name":"Frontal aproximada","primary":"chest","base":3,"zoom":.72,"reach":.34,"height":-.14,"floor":.06,"push":.075,"shift":.02,"face":"front","pose":"chest"},
 	"surface":{"name":"Sobre superfície","primary":"chest","base":7,"zoom":.95,"reach":.46,"height":.20,"floor":.08,"push":.075,"face":"front","pose":"surface","deprecated":true},
 }
