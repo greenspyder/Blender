@@ -19,9 +19,9 @@ O que está aqui são só os frames-chave — os momentos medidos no spec
 
 Para V1–V18, os tempos são os citados explicitamente no spec (§2.1–§2.18), levantados
 por leitura das seções — sem estimativas e sem momentos marcados como
-[NÃO OBSERVÁVEL]. Para V19–V25, a análise do spec (§2.19–§2.25) ainda estava em
-andamento quando os frames foram extraídos, então cada um tem um conjunto
-representativo básico (início, meio, fim) — a refinar quando a análise sair.
+[NÃO OBSERVÁVEL]. Para V19–V22, cada um tem um conjunto representativo básico
+(início, meio, fim) — a refinar para os momentos medidos (§2.19–§2.22 já concluídas).
+V23–V25 já têm os momentos medidos (§2.23–§2.25).
 
 ## Notas de extração
 
@@ -31,7 +31,7 @@ representativo básico (início, meio, fim) — a refinar quando a análise sair
   fluxo de vídeo é mais curto que a duração do contêiner: V13 23,85 s → extraído a
   23,7 s (fluxo 23,80 s, 714 quadros); V14 42,19 s → extraído a 42,05 s (fluxo
   42,10 s, 2526 quadros). O nome do arquivo mantém o tempo do spec.
-- Total: **180 frames, 51 MB** (2026-12-08; V1–V22: 150 frames, 45 MB; V23–V25: 15 frames representativos; V26–V28: 15 frames em momentos medidos). Nenhum vídeo precisou de mais de 8
+- Total: **180 frames, 51 MB** (2026-12-08; V1–V22: 150 frames, 45 MB; V23–V25: 15 frames em momentos medidos; V26–V28: 15 frames em momentos medidos). Nenhum vídeo precisou de mais de 8
   frames para cobrir os momentos do spec (V1–V18: 4–8 por vídeo; V19–V28: 5 cada).
 - `phase-2-2/` tem repositório git próprio desde 2026-12-08 (decisão do dono:
   comitar as pastas de frames). O único git do projeto continua sendo o checkout
@@ -324,37 +324,37 @@ Atenção: há outro arquivo no diretório `7f/` (`7ffa81e4…`, 1080×1424, 3,9
 | `v22_06-5s_fim-representativo.png` | 6,5 s | Fim (representativo) |
 
 ### V23 — `d7/d760879a9c28a52227b8dc95f10659ac1dab0f0d0e63440148324ee2fab532cd.mp4`
-6,96 s, 640×362 @ 24 fps — spec §2.23 **pendente** (análise em andamento). 5 frames representativos.
+6,96 s, 640×362 @ 24 fps — spec §2.23. Traseira em loop 1,6 Hz, olhar para trás. 5 frames em momentos medidos.
 
 | Frame | Tempo | O que mostra |
 |---|---|---|
-| `v23_00-5s_inicio-representativo.png` | 0,5 s | Início (representativo — refinar quando §2.23 sair) |
-| `v23_01-75s_representativo.png` | 1,75 s | Representativo |
-| `v23_03-45s_meio-representativo.png` | 3,45 s | Meio (representativo) |
-| `v23_05-2s_representativo.png` | 5,2 s | Representativo |
-| `v23_06-5s_fim-representativo.png` | 6,5 s | Fim (representativo) |
+| `v23_00s_inicio-olhos-abertos.png` | 0 s (q1) | Início, olhos abertos olhando para trás |
+| `v23_00-33s_olhos-abertos.png` | 0,33 s (q8) | Olhos abertos |
+| `v23_00-63s_olhos-abertos.png` | 0,63 s (q15) | Olhos abertos |
+| `v23_00-92s_olhos-fechados-sorriso.png` | 0,92 s (q22) | Olhos fechados + sorriso (transição de expressão) |
+| `v23_01-25s_loop-olhos-fechados.png` | 1,25 s (q30) | Loop com olhos fechados |
 
 ### V24 — `93/93a0c5cd9d5f694535405e73fde6a33e0fe46b5f9c694e57c294533cb3b7e884.mp4`
-6,77 s, 640×360 @ 30 fps — spec §2.24 **pendente** (análise em andamento). 5 frames representativos.
+6,77 s, 640×360 @ 30 fps — spec §2.24. Oral em perfil, sucção com a bochecha. 5 frames em momentos medidos.
 
 | Frame | Tempo | O que mostra |
 |---|---|---|
-| `v24_00-5s_inicio-representativo.png` | 0,5 s | Início (representativo — refinar quando §2.24 sair) |
-| `v24_01-75s_representativo.png` | 1,75 s | Representativo |
-| `v24_03-45s_meio-representativo.png` | 3,45 s | Meio (representativo) |
-| `v24_05-2s_representativo.png` | 5,2 s | Representativo |
-| `v24_06-5s_fim-representativo.png` | 6,5 s | Fim (representativo) |
+| `v24_00-5s_bochecha-cheia-funda.png` | 0,5 s (q15) | Bochecha cheia, posição funda |
+| `v24_01s_bochecha-cheia-funda.png` | 1,0 s (q30) | Bochecha cheia, posição funda |
+| `v24_01-5s_bochecha-afundada-recuada.png` | 1,5 s (q45) | Bochecha afundada, posição recuada (sucção) |
+| `v24_04-07s_bochecha-afundada-recuada.png` | 4,07 s (q122) | Bochecha afundada, posição recuada (sucção) |
+| `v24_06-13s_bochecha-cheia-funda.png` | 6,13 s (q184) | Bochecha cheia, posição funda |
 
 ### V25 — `81/81209057e077068ae3efc141d7a7d7fcad4a9838c7549b1e1840678c2fc602c7.mp4`
-6,83 s, 640×362 @ 24 fps — spec §2.25 **pendente** (análise em andamento). 5 frames representativos.
+6,83 s, 640×362 @ 24 fps — spec §2.25. Inserção em close-up: a vagina se abre. 5 frames em momentos medidos.
 
 | Frame | Tempo | O que mostra |
 |---|---|---|
-| `v25_00-5s_inicio-representativo.png` | 0,5 s | Início (representativo — refinar quando §2.25 sair) |
-| `v25_01-75s_representativo.png` | 1,75 s | Representativo |
-| `v25_03-45s_meio-representativo.png` | 3,45 s | Meio (representativo) |
-| `v25_05-2s_representativo.png` | 5,2 s | Representativo |
-| `v25_06-5s_fim-representativo.png` | 6,5 s | Fim (representativo) |
+| `v25_04-17s_abertura-fenda.png` | 4,17 s (q100) | Abertura como fenda estreita (~30–35 px), glande se aproximando |
+| `v25_04-58s_abertura-oval.png` | 4,58 s (q110) | Abertura aberta em oval (~45–47 px) antes do contato |
+| `v25_05s_abertura-glande.png` | 5,0 s (q120) | Glande entrando, abertura esticada (~60+ px) |
+| `v25_05-42s_abertura-haste.png` | 5,42 s (q130) | Haste entrando, abertura conformada (~40 px) |
+| `v25_05-83s_plano-aberto-peca-engajada.png` | 5,83 s (q140) | Plano aberto, peça engajada, olhos abertos |
 
 ### V26 — `63/63a5bad3fe1853cb265c3c2f106d49f5ed8dd93d0e8ca2272b35d6b9c167f558.mp4`
 6,92 s, 640×360 @ 24 fps — spec §2.26. Oral, toon 3D, marca @Code_Arct. 5 frames em momentos medidos.

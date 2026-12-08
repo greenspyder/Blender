@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Extrai os frames-chave de V1-V28 (momentos medidos no spec) em PNG nativo.
 Uso: python3 extract_keyframes.py
-V19-V25: conjunto representativo básico (análise do spec ainda pendente)."""
+V19-V22: conjunto representativo básico (análise do spec concluída; frames a refinar para os momentos medidos). V23-V25: momentos medidos (§2.23–§2.25)."""
 import os
 import subprocess
 import sys
@@ -184,23 +184,23 @@ FRAMES = [
     ("v22", "7f/7fa6cd858f7932d28a64b64f8a56396aded324888de411e5e159647b08360629.mp4", 5.2, "05-2s_representativo"),
     ("v22", "7f/7fa6cd858f7932d28a64b64f8a56396aded324888de411e5e159647b08360629.mp4", 6.5, "06-5s_fim-representativo"),
     # V23 — d7/d760879a… (6,96 s, 640x362 @ 24) — conjunto representativo; spec §2.23 pendente
-    ("v23", "d7/d760879a9c28a52227b8dc95f10659ac1dab0f0d0e63440148324ee2fab532cd.mp4", 0.5, "00-5s_inicio-representativo"),
-    ("v23", "d7/d760879a9c28a52227b8dc95f10659ac1dab0f0d0e63440148324ee2fab532cd.mp4", 1.75, "01-75s_representativo"),
-    ("v23", "d7/d760879a9c28a52227b8dc95f10659ac1dab0f0d0e63440148324ee2fab532cd.mp4", 3.45, "03-45s_meio-representativo"),
-    ("v23", "d7/d760879a9c28a52227b8dc95f10659ac1dab0f0d0e63440148324ee2fab532cd.mp4", 5.2, "05-2s_representativo"),
-    ("v23", "d7/d760879a9c28a52227b8dc95f10659ac1dab0f0d0e63440148324ee2fab532cd.mp4", 6.5, "06-5s_fim-representativo"),
+    ("v23", "d7/d760879a9c28a52227b8dc95f10659ac1dab0f0d0e63440148324ee2fab532cd.mp4", 0.0, "00s_inicio-olhos-abertos"),
+    ("v23", "d7/d760879a9c28a52227b8dc95f10659ac1dab0f0d0e63440148324ee2fab532cd.mp4", 0.33, "00-33s_olhos-abertos"),
+    ("v23", "d7/d760879a9c28a52227b8dc95f10659ac1dab0f0d0e63440148324ee2fab532cd.mp4", 0.63, "00-63s_olhos-abertos"),
+    ("v23", "d7/d760879a9c28a52227b8dc95f10659ac1dab0f0d0e63440148324ee2fab532cd.mp4", 0.92, "00-92s_olhos-fechados-sorriso"),
+    ("v23", "d7/d760879a9c28a52227b8dc95f10659ac1dab0f0d0e63440148324ee2fab532cd.mp4", 1.25, "01-25s_loop-olhos-fechados"),
     # V24 — 93/93a0c5cd… (6,77 s, 640x360 @ 30) — conjunto representativo; spec §2.24 pendente
-    ("v24", "93/93a0c5cd9d5f694535405e73fde6a33e0fe46b5f9c694e57c294533cb3b7e884.mp4", 0.5, "00-5s_inicio-representativo"),
-    ("v24", "93/93a0c5cd9d5f694535405e73fde6a33e0fe46b5f9c694e57c294533cb3b7e884.mp4", 1.75, "01-75s_representativo"),
-    ("v24", "93/93a0c5cd9d5f694535405e73fde6a33e0fe46b5f9c694e57c294533cb3b7e884.mp4", 3.45, "03-45s_meio-representativo"),
-    ("v24", "93/93a0c5cd9d5f694535405e73fde6a33e0fe46b5f9c694e57c294533cb3b7e884.mp4", 5.2, "05-2s_representativo"),
-    ("v24", "93/93a0c5cd9d5f694535405e73fde6a33e0fe46b5f9c694e57c294533cb3b7e884.mp4", 6.5, "06-5s_fim-representativo"),
+    ("v24", "93/93a0c5cd9d5f694535405e73fde6a33e0fe46b5f9c694e57c294533cb3b7e884.mp4", 0.5, "00-5s_bochecha-cheia-funda"),
+    ("v24", "93/93a0c5cd9d5f694535405e73fde6a33e0fe46b5f9c694e57c294533cb3b7e884.mp4", 1.0, "01s_bochecha-cheia-funda"),
+    ("v24", "93/93a0c5cd9d5f694535405e73fde6a33e0fe46b5f9c694e57c294533cb3b7e884.mp4", 1.5, "01-5s_bochecha-afundada-recuada"),
+    ("v24", "93/93a0c5cd9d5f694535405e73fde6a33e0fe46b5f9c694e57c294533cb3b7e884.mp4", 4.07, "04-07s_bochecha-afundada-recuada"),
+    ("v24", "93/93a0c5cd9d5f694535405e73fde6a33e0fe46b5f9c694e57c294533cb3b7e884.mp4", 6.13, "06-13s_bochecha-cheia-funda"),
     # V25 — 81/81209057… (6,83 s, 640x362 @ 24) — conjunto representativo; spec §2.25 pendente
-    ("v25", "81/81209057e077068ae3efc141d7a7d7fcad4a9838c7549b1e1840678c2fc602c7.mp4", 0.5, "00-5s_inicio-representativo"),
-    ("v25", "81/81209057e077068ae3efc141d7a7d7fcad4a9838c7549b1e1840678c2fc602c7.mp4", 1.75, "01-75s_representativo"),
-    ("v25", "81/81209057e077068ae3efc141d7a7d7fcad4a9838c7549b1e1840678c2fc602c7.mp4", 3.45, "03-45s_meio-representativo"),
-    ("v25", "81/81209057e077068ae3efc141d7a7d7fcad4a9838c7549b1e1840678c2fc602c7.mp4", 5.2, "05-2s_representativo"),
-    ("v25", "81/81209057e077068ae3efc141d7a7d7fcad4a9838c7549b1e1840678c2fc602c7.mp4", 6.5, "06-5s_fim-representativo"),
+    ("v25", "81/81209057e077068ae3efc141d7a7d7fcad4a9838c7549b1e1840678c2fc602c7.mp4", 4.17, "04-17s_abertura-fenda"),
+    ("v25", "81/81209057e077068ae3efc141d7a7d7fcad4a9838c7549b1e1840678c2fc602c7.mp4", 4.58, "04-58s_abertura-oval"),
+    ("v25", "81/81209057e077068ae3efc141d7a7d7fcad4a9838c7549b1e1840678c2fc602c7.mp4", 5.0, "05s_abertura-glande"),
+    ("v25", "81/81209057e077068ae3efc141d7a7d7fcad4a9838c7549b1e1840678c2fc602c7.mp4", 5.42, "05-42s_abertura-haste"),
+    ("v25", "81/81209057e077068ae3efc141d7a7d7fcad4a9838c7549b1e1840678c2fc602c7.mp4", 5.83, "05-83s_plano-aberto-peca-engajada"),
     # V26 — 63/63a5bad3… (6,92 s, 640x360 @ 24) — momentos medidos §2.26
     ("v26", "63/63a5bad3fe1853cb265c3c2f106d49f5ed8dd93d0e8ca2272b35d6b9c167f558.mp4", 0.04, "00s_inicio"),
     ("v26", "63/63a5bad3fe1853cb265c3c2f106d49f5ed8dd93d0e8ca2272b35d6b9c167f558.mp4", 1.88, "01-88s_ciclo-desacelerando"),
