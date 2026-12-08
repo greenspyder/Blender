@@ -1,6 +1,10 @@
 # Burnice — Handoff (ROSE 1.4.10)
 
-**Date:** 2026-12-08. **Branch:** `rose/buburosto-phase-2-2-refinement`. **Game commit:** `2884ccd` (icons `4d00601`, gesture `fbccc9c`, grasp `c046831`, test `2884ccd`). **Candidate ZIP:** `ROSE_1_4_10_Phase_2_2_Candidate_2884ccd.zip` (94,965,264 bytes, 281 files, SHA-256 `c88f25baeb8851810e4db95b6e562ac300cb9b77e8ae3d97fe3559cd727678aa`). Not pushed. The Galaxy S25 has not run this ZIP.
+**Date:** 2026-12-08. **Branch:** `rose/buburosto-phase-2-2-refinement`. **Game commit:** `66dd2e6` (channel `461d6c4`, aim `7376bd8`, Burnice-only `66dd2e6`). **Candidate ZIP:** `ROSE_1_4_10_Phase_2_2_Candidate_66dd2e6.zip` (94,986,222 bytes, 282 files, SHA-256 `9288e7f1c722e6fb5bda68a99b1c2c32b0ad84b6029c69ff48793b5cb650ef6e`). Headless only. The Galaxy S25 has not run this ZIP.
+
+## Contact opening (Burnice)
+
+The mouth and the hip gain a runtime blend shape sized to the piece (`opening_morph.gd`). The free cavity on Burnice follows her anatomical channel. BUBUROSTO keeps the previous cavity, dent and drag. `burnice_base.blend` was not remodelled. `character_lifecycle_test.gd` ended with an empty error list and 0 `SCRIPT ERROR`. `s25_affordances_test.gd` failures=0 on the confirming run (one earlier T9 pelvis-quiet miss, bone gate unchanged). `direct_touch_test.gd` failures=0. `piece_contact_test.gd` still fails only the pre-existing low_front chest penetration (53.0 mm; the same check was 62.9 mm on `8a4f948`). `adult_position_test.gd` still fails the same 3 oral checks as `8a4f948`.
 
 ## Grasp round (device notes on ZIP `86fa2bd`)
 
