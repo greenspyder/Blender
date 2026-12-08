@@ -222,6 +222,10 @@ var contact:=""
 var depth:=0.
 var aim:=Vector2.ZERO
 var aim_target:=Vector2.ZERO
+## Extremos do eixo de entrada da peça, independentes do avanço corrente.
+## A linha da forma F4 lê estes pontos (recuo total e avanço máximo).
+var entry_retreat:=Vector3.ZERO
+var entry_limit:=Vector3.ZERO
 var last_tip:=Vector3.ZERO
 var speed:=0.
 var erection:=0.
@@ -324,6 +328,9 @@ var eye_shut:=0.
 var chest_jiggle:=0.
 var chest_jiggle_value:=0.
 var jiggle_swing:=0.
+var soft_chest_lag:=Vector3.ZERO
+var soft_hip_lag:=Vector3.ZERO
+var soft_ready:=false
 var saliva:GPUParticles3D
 
 var pivot:Node3D
@@ -866,6 +873,9 @@ func _place_attached()->void:
 		var direction:Vector3=-facing
 		var tip_at:Vector3=mouth+facing*game.framing.station_gap
 		var base:=Basis.looking_at(direction,Vector3.UP)
+		var gap0:=float(game.positions.POSITIONS.get(game.positions.id,{}).get("gap",game.framing.station_gap))
+		entry_retreat=mouth+facing*gap0
+		entry_limit=mouth+facing*(gap0-_max_insert())
 		# S25 feedback item 1: sem `steer` de mira na estacao — a haste
 		# fica no eixo do alvo (ver drag_penis, ramo da estacao).
 		var basis:=base
@@ -888,6 +898,8 @@ func _place_attached()->void:
 			var mid:Vector3=(anchor("breast_l")+anchor("breast_r"))*.5
 			var tip_at:Vector3=mid+up*(CHEST_TIP_UP*core.leg-_pose_advance())
 			var basis:=Basis.looking_at(up,fwd).orthonormalized()
+			entry_retreat=mid+up*(CHEST_TIP_UP*core.leg)
+			entry_limit=mid+up*(CHEST_TIP_UP*core.leg-_max_insert())
 			pivot.global_transform=Transform3D(basis,tip_at-basis*Vector3(0.,0.,-reach))
 			return
 		var lens:=_station_lens_transform()
@@ -982,6 +994,8 @@ func _place_attached()->void:
 			var advance:=_pose_advance()
 			if tip_dir==Vector3.ZERO:tip_dir=-approach
 			var tip_at:=target+tip_dir*(standoff-advance)
+			entry_retreat=target+tip_dir*standoff
+			entry_limit=target-tip_dir*INSERT_PAST
 			var align:=Basis.looking_at(approach,Vector3.UP)
 			# S25 feedback item 1: sem `steer` de mira na estacao — a
 			# haste fica no eixo de entrada do alvo (ver drag_penis).
@@ -1995,6 +2009,26 @@ func _chest_jiggle(dt:float)->void:
 	chest_jiggle_value=jiggle_swing
 	if int(core.ids.get("chest",-1))>=0:_compose_scale("chest")
 
+## Atraso visual do peito e do quadril. O Active Body continua a ser o
+## motor: isto só escreve morphs que já existem, e volta a zero parado.
+func _soft_secondary(_dt:float)->void:
+	if core==null or not core.bodies.has("chest") or not core.bodies.has("pelvis"):return
+	var chest:Vector3=core.bodies.chest.global_position
+	var hip:Vector3=core.bodies.pelvis.global_position
+	if not soft_ready:
+		soft_chest_lag=chest
+		soft_hip_lag=hip
+		soft_ready=true
+		return
+	var follow:=clampf(_dt*7.,0.,1.)
+	soft_chest_lag=soft_chest_lag.lerp(chest,follow)
+	soft_hip_lag=soft_hip_lag.lerp(hip,follow)
+	var chest_w:=clampf(soft_chest_lag.distance_to(chest)/.018,0.,.22)
+	var hip_w:=clampf(soft_hip_lag.distance_to(hip)/.018,0.,.22)
+	for name in ["breast_press_l","breast_press_r"]:
+		if morph_cache.has(name):ease_morphs[name]=maxf(float(ease_morphs.get(name,0.)),chest_w)
+	if morph_cache.has("hip_press"):ease_morphs["hip_press"]=maxf(float(ease_morphs.get("hip_press",0.)),hip_w)
+
 ## Saliva entre a boca e o tip enquanto houver contato oral e movimento.
 func _saliva_step(_dt:float)->void:
 	if saliva==null:return
@@ -2106,6 +2140,7 @@ func _reactions(dt:float)->void:
 	_mood("blush",clampf(blush,0.,1.))
 	if oral_gape>.30 and contact=="oral":_oral_jaw(dt)
 	_dent(dt)
+	_soft_secondary(dt)
 	var rate:=3.5 if climax<=0. else 8.
 	for name in ease_morphs:
 		var values:Array=morph_cache.get(name,[])

@@ -23,7 +23,14 @@ const PATHS={
     "Frontal aproximada":"M8 16c1-6 3-9 4-9s3 3 4 9M6 18h12M12 4v3",
     "Sobre superfície":"M4 18h16M7 18l2-8h6l2 8M9 10V7h6v3",
     "play":"M7 4l12 8-12 8z",
-    "menu":"M4 7h16M4 12h16M4 17h16"
+    "menu":"M4 7h16M4 12h16M4 17h16",
+    "eye_open":"M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12M15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0",
+    "eye_closed":"M3 14c2.2-4 4.6-6 9-6s6.8 2 9 6M7 15.5c.6-1 1.4-1.6 2.2-1.6M12 16.2v-2.2M17 15.5c-.6-1-1.4-1.6-2.2-1.6",
+    "hands_hip":"M6 17c0-3.2 1-5.2 2.4-5.2S11 13.8 11 17M13 17c0-3.2 1-5.2 2.4-5.2S18 13.8 18 17M4 19h16",
+    "hands_chest":"M6 16c.8-4 2-6.2 3.2-6.2S12 12 12 16M12 16c.2-4 1.4-6.2 2.6-6.2S18 12 18 16M12 5v6",
+    "hand_head":"M15 7a3 3 0 1 1-6 0a3 3 0 1 1 6 0M9 10c-2.6 1.4-4 4-4 7.2M9 10c2.4.8 5 .6 7.2-.4",
+    "piece_advance":"M12 20V8M8 12l4-6 4 6M7 20h10",
+    "hands_open_hip":"M3 13c1.6 2.4 2.6 3.2 3.6 3.2S9 15.4 9 13M15 13c0 2.4 1 3.2 2 3.2s2-.8 3.6-3.2M8 12h8"
 }
 static var cache:Dictionary={}
 static func get_icon(key:String)->Texture2D:

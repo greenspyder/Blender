@@ -1,6 +1,7 @@
 extends RefCounted
 const Icons=preload("res://gameplay/ui/icons.gd")
 const ThemeAsset=preload("res://gameplay/ui/player_theme.tres")
+const Line=preload("res://gameplay/ui/affordance_line.gd")
 const TABS=["Personagem","Ações","Vestuário","Ajustes"]
 var game
 var hud:=Control.new()
@@ -9,11 +10,16 @@ var rail:=PanelContainer.new()
 var brand:=Label.new()
 var status:=Label.new()
 var center:Button
+var eye:Button
 var restore:Button
 var stick:Panel
 var knob:Panel
 var side_buttons:Array[Button]=[]
 var height_buttons:Array[Button]=[]
+var affordance_buttons:Dictionary={}
+var affordance_line:Control
+var affordance_text:Label
+var affordance_release:Button
 var header:Label
 var scroll:=ScrollContainer.new()
 var content:=VBoxContainer.new()
@@ -103,6 +109,10 @@ func create(owner)->VBoxContainer:
     center=button(hud,"","center",func():game.recenter())
     center.tooltip_text="Recentralizar câmera"
     center.accessibility_name="Recentralizar câmera"
+    eye=button(hud,"","eye_open",_press_eye)
+    eye.tooltip_text="Esconder interações"
+    eye.accessibility_name="Mostrar ou esconder interações"
+    eye.focus_mode=Control.FOCUS_NONE
     restore=button(hud,"","menu",func():set_minimal(false))
     restore.accessibility_name="Mostrar controles"
     restore.hide()
@@ -122,8 +132,7 @@ func create(owner)->VBoxContainer:
     stick.add_child(knob)
     hud.add_child(stick)
     stick.hide()
-    add_side_button(0)
-    add_side_button(1)
+    _build_affordances()
     add_height_button("↑",1.)
     add_height_button("↓",-1.)
     hud.add_child(panel)
@@ -151,9 +160,10 @@ func create(owner)->VBoxContainer:
     return content
 
 func blocks_input(pixel:Vector2)->bool:
-    for node in [panel,rail,center,restore]:
+    for node in [panel,rail,center,eye,restore,affordance_release]:
         if node!=null and node.is_visible_in_tree() and node.get_global_rect().has_point(pixel):return true
-    for node in side_buttons:
+    for form_id in affordance_buttons:
+        var node:Button=affordance_buttons[form_id]
         if node!=null and node.is_visible_in_tree() and node.get_global_rect().has_point(pixel):return true
     for node in height_buttons:
         if node!=null and node.is_visible_in_tree() and node.get_global_rect().has_point(pixel):return true
@@ -174,6 +184,7 @@ func open_tab(id:String)->void:
         transition=hud.create_tween()
         transition.tween_property(panel,"modulate:a",1.,.13)
     refresh_actions()
+    if panel.visible and game!=null and game.get("affordances")!=null:game.affordances.release()
     call_deferred("layout")
 
 func set_minimal(value:bool)->void:
@@ -181,6 +192,7 @@ func set_minimal(value:bool)->void:
     if value:open_tab("")
     rail.visible=not value
     center.visible=true
+    if eye!=null:eye.visible=true
     brand.visible=not value
     status.visible=not value
     restore.visible=value
@@ -217,11 +229,15 @@ func layout()->void:
     brand.position=Vector2(left,top)
     status.position=Vector2(left,top+30.)
     center.size=Vector2(44,44)
-    center.position=Vector2(right-44,top)
+    center.custom_minimum_size=Vector2(44,44)
+    center.position=Vector2(right-96,top)
+    if eye!=null:
+        eye.custom_minimum_size=Vector2(44,44)
+        eye.size=Vector2(44,44)
+        eye.position=Vector2(right-44,top)
     restore.position=Vector2(left,top)
     restore.size=Vector2(44,44)
     place_stick(left,bottom,portrait)
-    place_sides(left,bottom)
     place_height(left,bottom,portrait)
     var bounds:=Rect2()
     if compact and portrait:
@@ -271,16 +287,6 @@ func place_stick(left:float,bottom:float,portrait_layout:bool)->void:
     if Rect2(stick.position,stick.size).intersects(Rect2(rail.position,rail.size)):
         stick.position.y=maxf(rail.position.y-8.-side,0.)
     set_knob(Vector2.ZERO)
-
-func add_side_button(index:int)->void:
-    var caption:String="E" if index==0 else "D"
-    var node:=button(hud,caption,"",_press_side.bind(index))
-    node.set_meta("contact_side",index)
-    node.custom_minimum_size=Vector2(46,46)
-    side_buttons.append(node)
-
-func _press_side(index:int)->void:
-    if game!=null:game.toggle_contact_lock(index)
 
 func add_height_button(caption:String,direction:float)->void:
     var node:=button(hud,caption,"",func():pass)
@@ -334,42 +340,6 @@ func set_knob(wish:Vector2)->void:
     var shown:=Vector2(wish.x,-wish.y)
     knob.position=stick.size*.5-knob.size*.5+shown.limit_length(1.)*radius
 
-func place_sides(left:float,bottom:float)->void:
-    if side_buttons.is_empty():return
-    var show:=not panel.visible
-    var side:=46.
-    var gap:=8.
-    var width:=side*2.+gap
-    var x:=left
-    var y:=bottom-side
-    if stick!=null and stick.visible:
-        x=stick.position.x+(stick.size.x-width)*.5
-        y=stick.position.y-8.-side
-    for index in side_buttons.size():
-        var node:Button=side_buttons[index]
-        node.visible=show
-        node.size=Vector2(side,side)
-        node.position=Vector2(x+index*(side+gap),maxf(y,0.))
-    var occupied:=Rect2(side_buttons[0].position,Vector2(width,side))
-    if occupied.intersects(Rect2(rail.position,rail.size)):
-        var lifted:=maxf(rail.position.y-8.-side,0.)
-        for node in side_buttons:node.position.y=lifted
-    refresh_lock()
-
-func refresh_lock()->void:
-    if side_buttons.is_empty() or game==null:return
-    for node in side_buttons:
-        var index:int=int(node.get_meta("contact_side"))
-        var armed:bool=game.contacts.armed[index]
-        var busy:bool=game.side_busy(index)
-        var letter:String="E" if index==0 else "D"
-        node.text=letter
-        if busy:node.modulate=Color(1,.45,.62,1)
-        elif armed:node.modulate=Color(1,.82,.9,.95)
-        else:node.modulate=Color(1,1,1,.5)
-        node.tooltip_text=("Soltar " if armed else "Prender ")+letter
-        node.accessibility_name=node.tooltip_text
-
 func refresh_actions()->void:
     if not game.ready_to_pose:return
     last_state=game.action_state()
@@ -384,7 +354,91 @@ func refresh_actions()->void:
     if current=="Ações" and not actions.cards.is_empty():actions.refresh(last_state)
     if current=="Vestuário" and wardrobe.mode!=null:wardrobe.refresh()
 
+func _build_affordances()->void:
+    var square:=StyleBoxFlat.new()
+    square.bg_color=Color(1,1,1,.10)
+    square.set_corner_radius_all(6)
+    for form_id in ["F1","F2","F3","F4","F5"]:
+        var node:=button(hud,"",gameplay_glyph(form_id),_press_affordance.bind(form_id))
+        node.focus_mode=Control.FOCUS_NONE
+        node.custom_minimum_size=Vector2(44,44)
+        node.add_theme_stylebox_override("normal",square)
+        node.add_theme_stylebox_override("hover",square)
+        node.add_theme_stylebox_override("pressed",square)
+        node.modulate=Color(1,1,1,.42)
+        node.visible=false
+        affordance_buttons[form_id]=node
+    affordance_line=Line.new()
+    affordance_line.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    affordance_line.mouse_filter=Control.MOUSE_FILTER_IGNORE
+    hud.add_child(affordance_line)
+    hud.move_child(affordance_line,0)
+    affordance_text=label(hud,"",13)
+    affordance_text.modulate=Color(1,1,1,.92)
+    affordance_text.visible=false
+    affordance_release=button(hud,"","close",_press_release)
+    affordance_release.custom_minimum_size=Vector2(44,44)
+    affordance_release.focus_mode=Control.FOCUS_NONE
+    affordance_release.tooltip_text="Soltar"
+    affordance_release.accessibility_name="Soltar a forma"
+    affordance_release.visible=false
+
+func gameplay_glyph(form_id:String)->String:
+    return String(game.affordances.GLYPH.get(form_id,"hands_hip")) if game!=null and game.get("affordances")!=null else "hands_hip"
+
+func _press_affordance(form_id:String)->void:
+    if game!=null and game.get("affordances")!=null:game.affordances.select(form_id)
+
+func _press_release()->void:
+    if game!=null and game.get("affordances")!=null:game.affordances.release()
+
+func _press_eye()->void:
+    if game==null or game.get("affordances")==null:return
+    game.affordances.visible=not game.affordances.visible
+    sync_eye()
+    game.save_preferences()
+
+func sync_eye()->void:
+    if eye==null or game==null or game.get("affordances")==null:return
+    var open:bool=game.affordances.visible
+    eye.icon=Icons.get_icon("eye_open" if open else "eye_closed")
+    eye.tooltip_text="Esconder interações" if open else "Mostrar interações"
+
+func place_affordances()->void:
+    if affordance_line==null or game==null or game.get("affordances")==null:return
+    var layer=game.affordances
+    var show_icons:bool=layer.visible and layer.active=="" and not panel.visible
+    for form_id in affordance_buttons:
+        var node:Button=affordance_buttons[form_id]
+        var on:bool=show_icons and layer.icons().has(form_id)
+        node.visible=on
+        if not on:continue
+        var point:Vector3=layer.anchor_of(form_id)
+        var pixel:Vector2=game.camera.unproject_position(point) if game.camera!=null else Vector2.ZERO
+        if form_id=="F1":pixel.y-=28.
+        elif form_id=="F5":pixel.y+=28.
+        node.size=Vector2(44,44)
+        node.position=pixel-node.size*.5
+    var ends:Array=layer.line_world() if layer.visible and layer.active!="" else []
+    var draw:bool=ends.size()==2 and game.camera!=null
+    affordance_line.shown=draw
+    affordance_text.visible=draw
+    affordance_release.visible=draw
+    if draw:
+        var pa:Vector2=game.camera.unproject_position(ends[0])
+        var pb:Vector2=game.camera.unproject_position(ends[1])
+        affordance_line.a=pa
+        affordance_line.b=pb
+        affordance_line.queue_redraw()
+        affordance_text.text=layer.instruction()
+        affordance_text.position=(pa+pb)*.5+Vector2(8.,-22.)
+        affordance_release.size=Vector2(44,44)
+        affordance_release.position=pb-Vector2(22,22)
+    else:
+        affordance_line.queue_redraw()
+
 func update(dt:float)->void:
+    place_affordances()
     refresh_height()
     clock+=dt
     if clock<.20 or minimal:return

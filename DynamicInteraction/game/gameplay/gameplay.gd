@@ -15,6 +15,7 @@ const Persist=preload("res://gameplay/contact_persist.gd")
 const Gesture=preload("res://gameplay/gesture_kind.gd")
 const Interaction=preload("res://gameplay/interaction_mode_manager.gd")
 const UI=preload("res://gameplay/gameplay_ui_controller.gd")
+const Affordances=preload("res://gameplay/affordances.gd")
 const Cloth=preload("res://cloth/controller.gd")
 const Positions=preload("res://gameplay/sex_positions.gd")
 const Observation=preload("res://gameplay/observation.gd")
@@ -30,6 +31,7 @@ var customizations:=Customizations.new()
 var framing:=CameraOverlay.new()
 var interaction_mode:=Interaction.new()
 var interface:=UI.new()
+var affordances:=Affordances.new()
 var hip_contact:=preload("res://gameplay/hip_contact.gd").new()
 var camera_rig:=CameraRig.new()
 var intent:=Intent.new()
@@ -104,6 +106,7 @@ func _is_burnice()->bool:
     return profile!=null and str(profile.character_id)=="burnice"
 
 func _ready()->void:
+    affordances.bind(self)
     preferences.load(PREF_PATH)
     var registered:Dictionary=character_catalog.entries()
     var desired=str(preferences.get_value("player","character",profile.character_id))
@@ -172,6 +175,10 @@ func _ready()->void:
     positions.configure(self)
     apply_graphics()
     interface.bind_game()
+    var eye_on:=true
+    if preferences.has_section_key("ui","affordances_visible"):eye_on=bool(preferences.get_value("ui","affordances_visible",true))
+    affordances.visible=eye_on
+    interface.sync_eye()
     if preferences.get_value("ui","minimal",false)==true:interface.set_minimal(true)
     get_window().size_changed.connect(resize_game)
     resize_game()
@@ -1268,6 +1275,7 @@ func save_preferences()->void:
     preferences.set_value("player","haptics",haptics_enabled)
     preferences.set_value("camera","sensitivity",camera_sensitivity)
     preferences.set_value("ui","minimal",interface.minimal)
+    preferences.set_value("ui","affordances_visible",affordances.visible)
     preferences.set_value("figurinos","versao",1)
     var section:="figurino/"+profile.character_id
     preferences.set_value(section,"conjunto",cloth.outfit_id)
@@ -1312,11 +1320,13 @@ func _physics_process(dt:float)->void:
         hip_contact.step(dt)
         cloth.step(dt)
         adult.step(dt)
+        _drive_form_head(dt)
         return
     stimulus.step(core,dt)
     hip_contact.step(dt)
     cloth.step(dt)
     adult.step(dt)
+    _drive_form_head(dt)
     var wish:=Vector2.ZERO
     if observation.returning<=0.:
         wish=stick_wish if stick_wish.length_squared()>0.0001 else keyboard_wish()
@@ -1352,6 +1362,13 @@ func _physics_process(dt:float)->void:
     if moved or changed or observation.detached or observation.returning>0.:update_camera()
     if observation.detached and framing.station and adult!=null:adult.pin_station_piece()
 
+func _drive_form_head(dt:float)->void:
+    if affordances==null or affordances.active!="F3" or absf(affordances.head_shift)<.02:return
+    if adult==null or adult.core==null:return
+    var local:Vector3=Vector3(0.,.135,0.)*adult.core.leg
+    var crown:Vector3=adult._bone_point("head",local)
+    adult.core.apply_grip("head",local,crown+affordances._facing()*affordances.head_shift*.04,dt*.35)
+
 func keyboard_wish()->Vector2:
     var wish:=Vector2.ZERO
     if Input.is_key_pressed(KEY_W):wish.y+=1.
@@ -1374,6 +1391,7 @@ func set_interaction(index:int)->void:
     save_preferences()
 
 func cancel_gestures()->void:
+    if affordances!=null:affordances.release()
     contacts.disarm()
     second_grip.clear()
     end_drag()
@@ -1388,14 +1406,10 @@ func cancel_gestures()->void:
     release_stick()
     if hands!=null:hands.clear()
     if adult!=null:adult.cancel_touch()
-    if interface!=null:interface.refresh_lock()
 
 func toggle_contact_lock(side:int)->void:
-    if contacts.toggle(side):
-        if interface!=null:interface.refresh_lock()
-        return
+    if contacts.toggle(side):return
     release_side(side)
-    if interface!=null:interface.refresh_lock()
 
 func release_side(side:int)->void:
     for id in hip_contact.held.keys():
@@ -1470,6 +1484,17 @@ func start_gesture(id:int,pixel:Vector2,force_camera:=false)->void:
     if gesture_id!=-2 or camera_gestures.has(id) or (drag_id>=-1 and id==drag_id):return
     if drag_id>=-1 and (force_camera or id<0 or drag_id<0 or second_live()):return
     if camera_gestures.is_empty() and not force_camera:
+        if affordances!=null and affordances.active!="":
+            var direct:=false
+            if adult!=null and (adult._penis_hit(pixel) or adult.part_at(pixel)!=""):direct=true
+            else:
+                var probe:=interaction_mode.picker.cast(camera,pixel,0.)
+                if not probe.is_empty() and body_point_visible(pixel,probe.p):direct=true
+            if direct:affordances.release()
+            else:
+                affordances.begin_gesture(id,pixel)
+                get_viewport().set_input_as_handled()
+                return
         if adult!=null and adult.begin_penis_touch(id,pixel):
             contact_pixels[id]=pixel
             get_viewport().set_input_as_handled()
@@ -1593,6 +1618,11 @@ func _input(event:InputEvent)->void:
         else:move_stick(pixel)
         get_viewport().set_input_as_handled()
         return
+    if affordances!=null and affordances.has_gesture(id):
+        if ended:affordances.end_gesture(id)
+        else:affordances.drag_gesture(pixel)
+        get_viewport().set_input_as_handled()
+        return
     if adult!=null and adult.has_touch(id):
         if ended:adult.end_touch(id,commit)
         else:adult.drag_penis(id,pixel)
@@ -1683,6 +1713,8 @@ func hand_contacts()->Array:
     for id in hip_contact.held:
         var contact:Dictionary=hip_contact.held[id]
         found.append(hand_item(id,surface_from_pixel(contact.pixel,framing.target)))
+    if affordances!=null and affordances.active!="":
+        for item in affordances.hands():found.append(item)
     if found.size()>=2:
         var span:float=Vector3(found[0].point).distance_to(Vector3(found[1].point))
         var open:=clampf(span/.14,.28,1.)
