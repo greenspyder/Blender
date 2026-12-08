@@ -51,9 +51,10 @@ limite** e uma **instrução** (§4).
 
 As affordances substituem duas coisas:
 
-1. **Os botões "E" / "D" de travamento por lado** — o travamento de um lado
-   passa a ser uma das formas oferecidas pelas opções (§5, forma F3), não
-   um botão separado por lado. Os botões saem (§6).
+1. **Os botões "E" / "D" de travamento por lado** — os botões saem
+   (§6) e o travamento por lado **não** é mais oferecido como forma:
+   as formas oferecidas são as da §5. O mecanismo por baixo continua a
+   existir, para o arraste direto por lado (§6.4).
 2. **A descoberta por adivinhação** — onde agarrar, qual mão vai para onde,
    e até onde o gesto pode ir passam a ser visíveis na cena, antes do
    primeiro toque.
@@ -224,10 +225,11 @@ forma" significa:
   → `hands.sync(...)` em `gameplay.gd:1366` →
   `procedural_hands.gd:27`, `sync`).
 - O gesto do jogador passa a mover **a forma**, não uma mão avulsa: no
-  caso sincronizado (forma F1, §5), um só gesto move as duas mãos ao
-  mesmo tempo; no caso por lado (forma F3), o gesto move só o lado
-  preso; no caso da peça (formas F4/F5), o gesto move a peça dentro dos
-  limites da forma.
+  caso sincronizado (formas F1 e F2, §5), um só gesto move as duas mãos
+  ao mesmo tempo; no caso da cabeça (forma F3), o gesto move a cabeça
+  para frente ou para trás; no caso da peça (forma F4), o gesto move a
+  peça dentro dos limites da forma; no caso de abrir os lados (forma
+  F5), o gesto afasta os dois lados juntos.
 - A forma não escreve no esqueleto nem no Active Body. Ela só define
   **alvos** para as mãos seguidoras e **limites** para o gesto. O corpo
   continua a ser movido só pelo Active Body (§7.5).
@@ -243,8 +245,8 @@ lista os valores de cada forma):
 2. **Onde** — os alvos, como âncoras do corpo (`breast_l`, `breast_r`,
    `glute_l`, `glute_r`, ponto médio do quadril, ponto de interação da
    peça).
-3. **Juntas ou separadas** — sincronizadas (um gesto move as duas) ou por
-   lado (cada lado tem o seu gesto e o seu travamento).
+3. **Juntas ou separadas** — sincronizadas (um gesto move as duas,
+   formas F1, F2 e F5) ou de uma só mão (forma F3).
 4. **O limite do gesto** — o que a linha mostra (§4): até onde as mãos
    ou a peça podem se mover naquela forma.
 
@@ -255,7 +257,7 @@ estes:
 
 | Evento | Efeito |
 |---|---|
-| Tocar no pequeno controle de soltar junto à linha (§4.5) | Solta a forma; os ícones das opções voltam. |
+| Tocar no pequeno controle de soltar junto à linha (§4.7) | Solta a forma; os ícones das opções voltam. |
 | Tocar noutra opção (com o olho ligado) | Troca direto para a nova forma, sem passar por "nenhuma forma". |
 | Iniciar um arraste direto noutro ponto (na peça ou numa parte do corpo) | Solta a forma primeiro e o arraste direto assume, como hoje. Um gesto novo nunca acumula com uma forma ativa. |
 | Trocar de pose (`select_position`, `gameplay.gd:213`) | Solta a forma; a troca de pose já cancela gestos (`cancel_gestures`, `gameplay.gd:1376–1391`). |
@@ -293,7 +295,7 @@ e que a linha tem de mostrar — são:
 | Enquadramento da pose (não é standoff) | `pull` e `reach` por pose na tabela `POSITIONS` (`sex_positions.gd:13–46`): `pull` só afasta o olho — não mexe no `push` (comentário em `rear`, `sex_positions.gd:26–28`); `reach` é o alcance do quadro |
 
 [FIXO] A linha mostra **o limite da forma ativa**, não um limite genérico
-da cena. Cada forma tem a sua linha (os exemplos da §4.2–§4.5). A linha é
+da cena. Cada forma tem a sua linha (os exemplos da §4.2–§4.6). A linha é
 desenhada **em espaço de tela** (sobre a cena, num `Control` da camada de
 HUD), com os seus extremos calculados a cada quadro a partir dos pontos 3D
 projetados com `camera.unproject_position()`. A linha **não** é um objeto
@@ -347,40 +349,38 @@ entrega: ela descreve o gesto e o seu limite, nada além.
   independente.
 - **Qual é a instrução:** "Arraste para os lados para abrir e fechar os
   dois lados juntos." [FIXO] O gesto move os dois lados ao mesmo tempo,
-  na mesma medida; não há gesto separado por lado nesta forma (para um
-  lado só, ver §4.4).
+  na mesma medida; não há gesto separado por lado nesta forma. O gesto
+  por lado continua a existir só no arraste direto (§2.4).
 
-### 4.4 Exemplo 3 — pegar por lado: um lado só, abrir/fechar aquele lado
+### 4.4 Exemplo 3 — segurar a cabeça: a mão do parceiro move a cabeça para frente ou para trás
 
-- **Poses:** todas em que a parte está na tela — `breast_l`/`breast_r`
-  em `chest_close` e `low_front`; `glute_l`/`glute_r` em `rear`, `chair`,
-  `prone`, `stand_lean`; e em `free`, onde a parte estiver visível.
-- **Ícone:** uma mão, sobre a parte daquele lado (sobre `breast_l` ou
-  `glute_r`, por exemplo). Há um ícone por lado; cada lado é uma opção
-  separada.
-- **Onde fica:** o ícone fica sobre a parte daquele lado.
-- **O que a forma define:** **só a mão daquele lado** fica presa — a mão
-  do parceiro daquele lado vai para aquele ponto e fica nele. O outro lado
-  fica livre (sem mão presa, sem travamento). Esta forma é a substituta
-  dos botões E/D (§6): o travamento por lado passa a ser uma opção sobre
-  o corpo, não um botão no canto da tela.
-- **O que a linha mostra:** uma **linha curta a partir da âncora daquele
-  lado**, ao longo da direção em que aquele lado abre: no peito, para
-  fora e para a frente (`câmera.x × 0,020 × lado`, `câmera.z × 0,060`,
-  `adult_interaction.gd:1884–1886`); no quadril, para o lado e para trás
-  (`câmera.x × lado × 0,105`, `câmera.z × 0,030`,
-  `adult_interaction.gd:1892`). A linha vai do repouso (`opens = 0`) até
-  a abertura máxima (`opens = 1`).
-- **Qual é a instrução:** "Arraste para abrir este lado; solte para
-  fechar." [FIXO] O gesto abre/fecha **só aquele lado**; o outro lado não
-  se move. O puxão total continua a ser 85 px de arraste
-  (`adult_interaction.gd:1245`).
+- **Poses:** `oral` (principalmente) e `low_front` — as duas têm a boca
+  como ponto de interação (`primary:"oral"`, `sex_positions.gd`); em
+  `free`, onde a cabeça estiver na tela.
+- **Ícone:** uma mão sobre a cabeça; posicionado sobre a cabeça.
+- **Onde fica:** o ícone fica sobre a cabeça.
+- **O que a forma define:** **a mão do parceiro segura a cabeça** — a mão
+  vai para a cabeça e fica nela. A âncora é `anchor("oral")`, o ponto da
+  boca (`adult_interaction.gd:1106`, papel `head`, ponto da boca por
+  `_mouth_local()`); a cabeça move-se por `core.apply_grip("head", ...)`
+  como em `_auto_head` (`adult_interaction.gd:1949`), que puxa a coroa
+  (`_bone_point("head", Vector3(0., .135, 0.) * core.leg)`) em direção ao
+  ponto da zona. O gesto move a cabeça para frente ou para trás.
+- **O que a linha mostra:** uma **linha mostrando o alcance do movimento
+  da cabeça**, para frente até para trás. [A VERIFICAR] O alcance máximo
+  e a fórmula do deslocamento da cabeça pelo gesto não existem no código
+  — nenhum caminho de arraste move a cabeça hoje; o implementador tem de
+  os definir antes de implementar F3.
+- **Qual é a instrução:** "Arraste para mover a cabeça para frente ou
+  para trás." [FIXO] O gesto move a cabeça para frente ou para trás; não
+  move a peça nem os lados do corpo.
 
 ### 4.5 Exemplo 4 — a peça: linha mostrando o alcance de avanço/recuo
 
 - **Poses:** todas com estação (`oral`, `rear`, `chair`, `low_front`,
-  `prone`, `stand_lean`, `chest_close`); em `free` vale a variante de
-  mira (§5, forma F5).
+  `prone`, `stand_lean`, `chest_close`). Em `free` não há estação e F4
+  não é oferecida; oferecem-se F3 onde a cabeça estiver ao alcance e F5
+  onde o quadril estiver ao alcance (§5.1).
 - **Ícone:** a peça, com uma seta ao longo do seu eixo; posicionado sobre
   a peça, junto ao ponto de interação.
 - **Onde fica:** o ícone fica sobre a peça, no ponto onde o jogador a
@@ -405,7 +405,31 @@ entrega: ela descreve o gesto e o seu limite, nada além.
   não move a peça nesta forma (na estação, o lateral não vira mira — é o
   comportamento que o código já tem, tornado visível).
 
-### 4.6 Regras comuns da linha e da instrução
+### 4.6 Exemplo 5 — abrir os lados do quadril: as duas mãos afastam os lados
+
+- **Poses:** `rear`, `prone` (`sex_positions.gd:29,43`) — onde os lados
+  do quadril estão ao alcance.
+- **Ícone:** duas mãos, uma de cada lado do quadril; posicionado sobre o
+  ponto médio do quadril (média de `glute_l` e `glute_r`).
+- **Onde fica:** o ícone fica acima do quadril, centrado.
+- **O que a forma define:** as duas mãos do parceiro, uma em cada lado do
+  quadril (`glute_l` e `glute_r`) — **um só gesto afasta os dois lados
+  juntos**.
+- **O que a linha mostra:** uma **linha horizontal** ligando os dois
+  lados do quadril, com os dois extremos marcando a abertura máxima de
+  cada lado (`câmera.x × lado × 0,105 × opens`,
+  `adult_interaction.gd:1892`). A linha mostra até onde os lados podem
+  abrir.
+- **Qual é a instrução:** "Arraste para os lados para abrir." [FIXO] O
+  gesto afasta os dois lados ao mesmo tempo, na mesma medida. A fórmula
+  do deslocamento é a mesma da F1 (§4.3) — `anchor + câmera.x × lado ×
+  0,105 × opens − câmera.z × 0,030 × opens`
+  (`adult_interaction.gd:1892`), com `opens` de `touch_pull`
+  (`adult_interaction.gd:1245`, `:1879`); o que muda é o gesto: nesta
+  forma o gesto só abre (afasta os lados), enquanto a F1 abre e fecha os
+  dois lados juntos.
+
+### 4.7 Regras comuns da linha e da instrução
 
 [FIXO]
 
@@ -449,20 +473,18 @@ depreciadas; `is_deprecated`, `:83`).
 |---|---|---|---|---|---|
 | **F1 — Quadril, duas mãos sincronizadas** | Duas mãos, acima do quadril | `rear`, `chair`, `prone`, `stand_lean` | Parceiro, uma por lado do quadril (`glute_l` + `glute_r`) | Juntas — um gesto move as duas | Linha horizontal entre os lados; deslocamento máximo por lado (§4.3) |
 | **F2 — Peito, duas mãos, juntar ao centro** | Duas mãos, sobre o peito | `chest_close` | Parceiro, uma por lado do peito (`breast_l` + `breast_r`) | Juntas — um gesto move as duas | Linha branca vertical no centro; chegada na linha média (§4.2) |
-| **F3 — Um lado só (esquerdo ou direito)** | Uma mão, sobre a parte | Todas com a parte na tela (peito: `chest_close`, `low_front`; quadril: `rear`, `chair`, `prone`, `stand_lean`; `free` onde visível) | Parceiro, só a do lado escolhido | Separada — só aquele lado | Linha curta da âncora até a abertura máxima daquele lado (§4.4) |
+| **F3 — Segurar cabeça** | Uma mão, sobre a cabeça | As que têm a cabeça ao alcance, principalmente `oral` (e `low_front`, cuja zona principal também é a boca; em `free`, onde a cabeça estiver na tela) | Parceiro, uma mão sobre a cabeça | — (uma mão) | Linha mostrando o alcance do movimento da cabeça, para frente até para trás (§4.4) |
 | **F4 — Peça, avanço/recuo** | Peça com seta ao longo do eixo | Todas com estação (`oral`, `rear`, `chair`, `low_front`, `prone`, `stand_lean`, `chest_close`) | — (a peça, não uma mão) | — | Linha ao longo do eixo: recuo total até avanço máximo (§4.5) |
-| **F5 — Peça, mira livre** | Peça com seta em cruz | `free` (fora da estação) | — (a peça, não uma mão) | — | Moldura dos extremos de mira (±30°), centro fixo no ponto de mira neutro (§4.1, §7.2.1) |
+| **F5 — Abrir os lados do quadril** | Duas mãos, uma de cada lado do quadril | `rear`, `prone` | Parceiro, uma por lado do quadril (`glute_l` + `glute_r`) | Juntas — um gesto afasta os dois lados | Linha horizontal; abertura máxima (§4.6) |
 
 [FIXO] Notas da tabela:
 
-- **F3 é o travamento de lado como forma oferecida.** É a substituta dos
-  botões E/D (§6). Escolher F3 no lado esquerdo prende só o lado
-  esquerdo; o direito fica livre — e vice-versa. Os dois lados podem ser
-  presos um de cada vez? Não: uma forma ativa por vez (§3.1). Para prender
-  os dois lados, usa-se F1 ou F2 (sincronizado). A independência total
-  lado a lado com dois gestos separados continua a existir no arraste
-  direto (dois toques, `second_grip`, `gameplay.gd:1503–1504`), fora das
-  formas. (As linhas :1497–1502 são o fim do ramo do primeiro agarre,
+- **Nenhuma forma prende um lado só.** O travamento por lado não é mais
+  oferecido como forma (§6). A independência total lado a lado com dois
+  gestos separados continua a existir no arraste direto (dois toques,
+  `second_grip`, `gameplay.gd:1503–1504`), fora das formas — e o
+  mecanismo de travamento por lado continua a existir para esse arraste
+  (§6.4). (As linhas :1497–1502 são o fim do ramo do primeiro agarre,
   `drag_id`.)
 - **As mãos dela não são uma forma.** A mão dela é seguidora de alvo por
   iniciativa própria (`_autonomy`, `adult_interaction.gd:1904–1948`,
@@ -471,17 +493,16 @@ depreciadas; `is_deprecated`, `:83`).
   posiciona a mão dela e nenhuma opção a oferece. Se uma forma precisar
   de uma mão sobre a peça junto à boca, é a mão dela por autonomia — não
   uma opção que o jogador escolhe.
-- **F5 só existe fora da estação.** Na estação a mira é zerada pelo
-  código (`adult_interaction.gd:1236–1241`); oferecer mira livre numa
-  estação seria prometer o que o código não entrega.
 - **Em `free`, F1 e F2 não são oferecidas** — não há estação nem ponto de
-  interação fixo; só F3 (onde a parte estiver na tela) e F5.
+  interação fixo; oferecem-se F3 onde a cabeça estiver ao alcance e F5
+  onde o quadril estiver ao alcance. A regra de visibilidade da §2.1
+  decide, em cada quadro, se a âncora está na tela e à frente da câmera.
 
 ### 5.2 O que é decisão de autoria e o que é comportamento fixo
 
 | Item | Natureza |
 |---|---|
-| Textos das instruções (§4.2–§4.5) | [AUTORIA] — o significado é [FIXO], a redação final é do dono |
+| Textos das instruções (§4.2–§4.6) | [AUTORIA] — o significado é [FIXO], a redação final é do dono |
 | Desenho dos glifos dos ícones e do olho | [AUTORIA] — a lista de glifos (§5.4) é [FIXO] |
 | Opacidade exata dos ícones em repouso | [AUTORIA] — o princípio "opacidade baixa" é [FIXO] |
 | Cor da linha (branca por padrão) e contorno | [AUTORIA] — a visibilidade constante é [FIXO] |
@@ -514,10 +535,9 @@ depreciadas; `is_deprecated`, `:83`).
 2. `eye_closed` — olho fechado (visualização desligada).
 3. `hands_hip` — duas mãos, para F1.
 4. `hands_chest` — duas mãos, para F2.
-5. `hand_side` — uma mão, para F3 (o lado é dado pela posição do ícone
-   sobre a parte, não por dois glifos diferentes).
+5. `hand_head` — uma mão, para F3 (sobre a cabeça).
 6. `piece_advance` — peça com seta ao longo do eixo, para F4.
-7. `piece_aim` — peça com seta em cruz, para F5.
+7. `hands_open_hip` — duas mãos, para F5.
 
 O desenho de cada glifo é [AUTORIA].
 
@@ -565,8 +585,11 @@ uma só fonte: `hip_contact.gd:21` (`side:=int(point.x>0.)`) com `:53`
 (`contact_left if side==0`) sugere 0=esquerdo, mas `gameplay.gd:783`
 diz "o lado esquerdo é +X" — e os dois usam referenciais diferentes
 (espaço da malha vs. espaço do corpo), por isso o sinal pode inverter.
-Confirmar o mapeamento antes de implementar F3/T5 (ver Apêndice A,
-item A6). Armado, o
+Confirmar o mapeamento antes de remover os botões (ver Apêndice A,
+item A6). O mapeamento continua [A VERIFICAR], mas não é mais
+pré-requisito de nenhuma forma (F3 não depende dele): ele importa para a
+remoção dos botões e para o arraste direto por lado, que continua a
+existir fora das formas. Armado, o
 lado fica preso: o contato daquele lado é retido (`contacts.retain`,
 `contact_persist.gd:10–11`) e pode ser transferido para um agarre fixo
 (`contacts.transfer`, `contact_persist.gd:44–46`) quando o gesto termina.
@@ -576,15 +599,15 @@ controle, mas escondida em dois botões de letra no canto da tela.
 
 ### 6.3 O que os substitui
 
-[FIXO] A forma **F3 — um lado só** (§5.1) substitui os botões E/D. O
-travamento por lado passa a ser uma opção sobre o corpo: o jogador toca
-no ícone da mão sobre a parte daquele lado e aquele lado fica preso.
+[FIXO] Os botões E/D são removidos e o travamento por lado **não** é
+mais oferecido como forma. Não há forma que substitua os botões: o
+jogador deixa de prender um lado só por uma opção sobre o corpo.
 O mecanismo por baixo continua o mesmo — `contacts` (`Persist`), `armed`,
-`claim`/`retain`/`transfer`/`release_contact` — só a superfície muda: de
-dois botões de letra no canto da tela para um ícone sobre a parte do
-corpo. A cor que hoje diz o estado (ocupado/armado/livre) passa a ser
-dita pela presença da mão presa naquele lado e pela linha da forma ativa
-(§4.4).
+`claim`/`retain`/`transfer`/`release_contact` — e continua a ser usado
+pelo arraste direto por lado (§6.4), não por uma forma. A cor que hoje
+diz o estado (ocupado/armado/livre) passa a ser dita pelo contato direto,
+não por uma linha de forma: um lado preso mostra-se pela mão presa
+naquele lado no arraste direto, sem botão nem linha a dizer o estado.
 
 ### 6.4 O que remover, o que manter
 
@@ -604,12 +627,13 @@ dita pela presença da mão presa naquele lado e pela linha da forma ativa
 **Manter** (o mecanismo, não os botões):
 
 - `contacts` (`Persist`, `gameplay.gd:40`) e todo o
-  `gameplay/contact_persist.gd` — a forma F3 usa `toggle`/`claim`/
-  `retain`/`transfer`/`release_contact` por baixo.
+  `gameplay/contact_persist.gd` — o arraste direto por lado usa
+  `toggle`/`claim`/`retain`/`transfer`/`release_contact` por baixo;
+  nenhuma forma os chama.
 - `release_side` (`gameplay.gd:1400–1419`) e `side_busy`
-  (`gameplay.gd:1421–1426`) — a forma F3 precisa dos dois.
-- `toggle_contact_lock` (`gameplay.gd:1393–1398`) — passa a ser a API
-  interna que a forma F3 chama ao ser escolhida/solta, sem botão. Se o
+  (`gameplay.gd:1421–1426`) — o arraste direto por lado precisa dos dois.
+- `toggle_contact_lock` (`gameplay.gd:1393–1398`) — continua como API
+  interna do arraste direto por lado, sem botão. Se o
   nome confundir sem botões, renomear para `set_side_lock(side, locked)`
   é aceitável; o comportamento é o mesmo.
 
@@ -671,9 +695,9 @@ Justificativa, ponto a ponto:
 | Sistema | Ponto de integração (arquivo:linha) | Como a affordance o usa |
 |---|---|---|
 | **Poses** | `sex_positions.gd:48` (`ORDER`), `:83` (`is_deprecated`), `:86–90` (`list_playable`), `gameplay.gd:213` (`select_position`) | A tabela da §5.1 é indexada pela pose atual (`positions.id`). A troca de pose limpa a forma ativa via `cancel_gestures` (`gameplay.gd:1376–1391`). |
-| **Controle da peça** | `adult_interaction.gd:1201` (`drag_penis`), `:1018` (`_max_insert`), `:49`/`:57` (`AIM_LIMIT`/`AIM_GAIN`), `:1245` (`touch_pull`) | As formas F4/F5 só configuram o gesto: F4 trava o gesto no eixo (a mira já é zero na estação, `:1236–1241`); F5 expõe o `AIM_LIMIT` fora da estação. Nenhuma muda o ganho, o limite ou o eixo. A linha de F4/F5 é desenhada a partir de `_max_insert()` e de `AIM_LIMIT` — os valores do código, não valores novos. |
+| **Controle da peça** | `adult_interaction.gd:1201` (`drag_penis`), `:1018` (`_max_insert`), `:1245` (`touch_pull`) | A forma F4 só configura o gesto: trava o gesto no eixo (a mira já é zero na estação, `:1236–1241`). Não muda o ganho, o limite ou o eixo. A linha de F4 é desenhada a partir de `_max_insert()` — o valor do código, não um valor novo. |
 | **Mãos seguidoras** | `gameplay.gd:1676` (`hand_contacts`), `:1717` (`hand_item`), `:1366` (`hands.sync`), `procedural_hands.gd:27` (`sync`) | A forma ativa injeta os seus alvos em `hand_contacts()` — ver a especificação completa em §7.2.1 (ramo novo, antes do bloco de abertura; dicionários construídos por `_hand()`, não por `hand_item()`; alvo = objetivo de `_drag_part()` no `opens` corrente). `sync` não distingue origem — só desenha. A forma não cria um segundo caminho de mãos. |
-| **Grab por lado** | `gameplay.gd:40` (`contacts`), `contact_persist.gd:3–52`, `gameplay.gd:1393` (`toggle_contact_lock`), `:1400` (`release_side`), `:1421` (`side_busy`) | A forma F3 chama `toggle_contact_lock(side)` ao ser escolhida e `release_side(side)` ao ser solta. O travamento continua a ser `Persist.armed`; a forma é só a superfície. |
+| **Grab por lado** | `gameplay.gd:40` (`contacts`), `contact_persist.gd:3–52`, `gameplay.gd:1393` (`toggle_contact_lock`), `:1400` (`release_side`), `:1421` (`side_busy`) | Nenhuma forma chama o travamento por lado. O mecanismo (`contacts`, `Persist.armed`, `toggle_contact_lock`, `release_side`, `side_busy`) continua a existir e é usado pelo arraste direto por lado (§6.4). |
 | **Identificação da parte** | `adult_interaction.gd:1127` (`part_at`), `:1106` (`anchor`) | Os ícones usam `anchor(kind)` + `camera.unproject_position()` para se posicionar, e a regra de visibilidade (§2.1) é a mesma de `part_at` (na tela, à frente da câmera, raio 26 px). |
 | **Arraste direto** | `adult_interaction.gd:1171` (`begin_touch`), `:1183` (`begin_grab`), `:1201` (`drag_penis`), `gameplay.gd:1469` (`start_gesture`) | O arraste direto não lê o estado das affordances. Um gesto novo solta a forma ativa antes de começar (§3.4). Nenhum caminho de `drag_penis` é alterado. |
 | **Botão do canto superior direito** | `gameplay_ui_controller.gd:103` (`center`), `gameplay.gd:448` (`recenter`), `gameplay.gd:1247` (`restore_preferences`) | O olho é um botão novo ao lado de `center` (§2.2). `recenter()` não muda. `restore_preferences()` continua a chamar `recenter()` — o caminho de reset de fábrica **não muda** e não passa pelo olho. |
@@ -722,13 +746,16 @@ Justificativa, ponto a ponto:
   direção que `hand_points()` usa em :2581, palma para dentro do
   corpo); `curl` 0,62 (o mesmo valor da mão de toque em `hand_points()`
   :2581); `side` `"l"`/`"r"` pelo sufixo da parte (`_l` → `"l"`);
-  `mesh="sketchfab"`. Por o ramo ficar antes do bloco de abertura
+  `mesh="sketchfab"`. Para a F3 (cabeça), que não tem sufixo de lado, o
+  `side` do dicionário é [A VERIFICAR]. Por o ramo ficar antes do bloco de abertura
   (:1686–1689), os dicionários da forma recebem a mesma normalização
   de `aperture` que os contatos de arraste quando há dois ou mais
   contatos; com uma só mão de forma (F3), `aperture` fica no omisso de
   `_hand()`, 0,8.
 - **O alvo 3D exato da mão da forma é o objetivo de `_drag_part()` no
-  `opens` corrente — não a âncora nua.** A âncora nua é a posição de
+  `opens` corrente — não a âncora nua — para as formas de peito e
+  quadril; a cabeça (forma F3) não passa por `_drag_part()` (ver o
+  terceiro item abaixo).** A âncora nua é a posição de
   repouso (`opens = 0`); mal o gesto da forma puxa (`opens > 0`),
   `_drag_part()` desloca o ponto de agarramento exatamente pelos termos
   abaixo, e uma mão deixada na âncora ficaria a flutuar fora da
@@ -742,11 +769,21 @@ Justificativa, ponto a ponto:
   - peito (`breast_l`/`breast_r`): `anchor(part) −
     câmera.global_basis.z * 0,060 * opens +
     câmera.global_basis.x * 0,020 * side * opens`
-    (`adult_interaction.gd:1884–1886`).
+    (`adult_interaction.gd:1884–1886`);
+  - cabeça (forma F3): a âncora é `anchor("oral")`, o ponto da boca
+    (papel `head`, `adult_interaction.gd:1106`), e a cabeça move-se por
+    `core.apply_grip("head", ...)` como em `_auto_head`
+    (`adult_interaction.gd:1949`). [A VERIFICAR] A fórmula exata do
+    deslocamento da cabeça pelo gesto (quanto a cabeça avança/recua e
+    qual o alcance máximo que a linha mostra) não existe no código —
+    nenhum caminho de arraste move a cabeça hoje; o implementador tem de
+    a definir antes de implementar F3 (ver §4.4).
   O `touch_pull` que alimenta `opens` é o do gesto da forma (a forma
   reutiliza as mesmas variáveis do arraste); com a forma ativa e sem
-  gesto, `opens = 0` e o alvo é a âncora. F4/F5 não injetam mãos (a
-  peça, não uma mão). Ao soltar a forma, o ramo deixa de emitir e
+  gesto, `opens = 0` e o alvo é a âncora. F4 não injeta mãos (a peça, não
+  uma mão). A F5 injeta duas mãos, uma por lado do quadril
+  (`glute_l`/`glute_r`), com o alvo da fórmula do quadril acima
+  (`adult_interaction.gd:1892`). Ao soltar a forma, o ramo deixa de emitir e
   `sync` desvanece os slots (`procedural_hands.gd:60–69`). A injeção
   não lê o estado do olho (§2.3): com o olho fechado a forma continua
   ativa e as mãos ficam nela — só os ícones, a linha e a instrução se
@@ -824,25 +861,25 @@ sobre a peça continua a retornar `true` e `begin_touch` num pixel sobre
 `breast_l` continua a retornar `true` (o grab direto não lê o olho).
 
 **T4 — Escolher uma opção esconde as outras.**
-Afirma: em `chest_close`, com o olho ligado, os ícones F2 e F3 estão
-visíveis; ao escolher F2, os ícones F3 somem e a linha central fica
+Afirma: em `chest_close`, com o olho ligado, os ícones F2 e F4 estão
+visíveis — são as formas que `chest_close` oferece (§5.1); F3 não aparece
+ali. Ao escolher F2, o ícone F4 some e a linha central fica
 visível; a instrução de F2 está visível.
 
 **T5 — A forma trava as mãos na definição.**
 Afirma: com F1 ativa em `rear`, `hand_contacts()` contém dois contatos
 com `side` `"l"` e `"r"` e pontos próximos de `anchor("glute_l")` e
-`anchor("glute_r")`; com F3 esquerda ativa, só o contato do lado
-esquerdo existe e `contacts.armed[0]` é `true` e `contacts.armed[1]` é
-`false`. [A VERIFICAR — condicional] Esta segunda metade só vale se a
-verificação do Apêndice A, item A6, confirmar que o índice 0 é o lado
-esquerdo; se a verificação disser que 0 é o direito, os índices
-invertem-se (`armed[1]` para a esquerda, `armed[0]` para a direita) e
-o teste afirma a forma verificada, não esta.
+`anchor("glute_r")`; com F3 ativa em `oral`, `hand_contacts()` contém um
+contato na cabeça, com ponto próximo de `anchor("oral")` (o ponto da
+boca, papel `head`). O travamento por lado (`contacts.armed`) não é
+afirmado aqui: nenhuma forma o usa — ele pertence ao arraste direto por
+lado (§6.4), e a sua verificação (mapeamento E/D) continua no Apêndice A,
+item A6.
 
 **T6 — Soltar devolve as opções; trocar muda a forma.**
 Afirma: soltar F1 (pelo controle de soltar da linha) faz os ícones
 voltarem e `hand_contacts()` deixar de conter os contatos da forma;
-escolher F3 depois de F1 troca direto, sem estado intermédio sem forma;
+escolher F5 depois de F1 troca direto, sem estado intermédio sem forma;
 iniciar um arraste direto solta a forma ativa antes de o arraste assumir.
 
 **T7 — A linha mostra o limite real do código.**
@@ -860,14 +897,12 @@ lê `tip.global_position` e projeta — não recalcula o eixo à mão. No
 `_pose_advance()`); na oral, `tip_dir` é a direção para a câmera. Com
 F2 ativa em `chest_close`, a linha é vertical na tela e passa pelo
 ponto médio entre `anchor("breast_l")` e `anchor("breast_r")`; com F5
-ativa em `free`, a moldura da linha corresponde aos extremos de mira:
-o centro da moldura é FIXO — a projeção do tip com a mira neutra
-(`aim = Vector2.ZERO`, `adult_interaction.gd:223`) — e os cantos são as
-projeções do tip com a mira nos quatro extremos (±30°, ±30°), avaliados
-por `_tip_basis()` (`:818–824`); a mira corrente (`aim`, suavizada a
-partir de `aim_target` em `:1639`) aparece como um marcador que se move
-DENTRO da moldura. `AIM_LIMIT` é ±30° de mira, não 30 px: o tamanho da
-moldura na tela é o que a projeção der, não um número fixo de pixels.
+ativa em `rear` (ou `prone`), a linha horizontal corresponde à abertura
+máxima dos lados do quadril: os extremos da linha são as projeções dos
+dois alvos no `opens` máximo — `anchor("glute_l")` e `anchor("glute_r")`
+deslocados pela fórmula do quadril (`adult_interaction.gd:1892`,
+`câmera.x × lado × 0,105 × opens − câmera.z × 0,030 × opens`, com
+`opens = 1`) — e a linha passa pelo ponto médio do quadril.
 
 **T8 — Troca de pose limpa a forma.**
 Afirma: com F1 ativa em `rear`, `select_position("prone")` solta a forma
@@ -1044,10 +1079,12 @@ referenciais diferentes: `hip_contact.gd:21`
 (`side:=int(point.x>0.)`) com `:53` (`contact_left if side==0`)
 sugere o índice 0 como esquerdo (no espaço da malha, antes do skin);
 `gameplay.gd:783` diz "o lado esquerdo é +X" (no espaço do corpo). Se
-o espaço da malha espelhar o do corpo, o índice 0 é o direito — e F3 e
-T5 invertem os índices. Confirmar com uma sonda (um contato conhecido
-do lado esquerdo e o `side`/`armed` resultante) antes de implementar
-F3/T5; até lá, §6.2 e T5 valem como condicionais.
+o espaço da malha espelhar o do corpo, o índice 0 é o direito.
+Confirmar com uma sonda (um contato conhecido do lado esquerdo e o
+`side`/`armed` resultante) antes de remover os botões; o mapeamento
+importa para a remoção dos botões (§6) e para o arraste direto por lado,
+que continua a existir fora das formas. Nenhuma forma depende dele: §6.2
+e T5 não são mais condicionais a esta verificação.
 
 ---
 
