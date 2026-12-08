@@ -365,7 +365,8 @@ func _build_affordances()->void:
         node.add_theme_stylebox_override("normal",square)
         node.add_theme_stylebox_override("hover",square)
         node.add_theme_stylebox_override("pressed",square)
-        node.modulate=Color(1,1,1,.42)
+        node.add_theme_constant_override("icon_max_width",28)
+        node.modulate=Color(1,1,1,.60)
         node.visible=false
         affordance_buttons[form_id]=node
     affordance_line=Line.new()
@@ -419,6 +420,7 @@ func place_affordances()->void:
         elif form_id=="F5":pixel.y+=28.
         node.size=Vector2(44,44)
         node.position=pixel-node.size*.5
+    _separate_affordance_icons()
     var ends:Array=layer.line_world() if layer.visible and layer.active!="" else []
     var draw:bool=ends.size()==2 and game.camera!=null
     affordance_line.shown=draw
@@ -436,6 +438,25 @@ func place_affordances()->void:
         affordance_release.position=pb-Vector2(22,22)
     else:
         affordance_line.queue_redraw()
+
+func _separate_affordance_icons()->void:
+    var shown:Array=[]
+    for form_id in ["F2","F1","F3","F5","F4"]:
+        var node:Button=affordance_buttons[form_id]
+        if not node.visible:continue
+        var center:Vector2=node.position+node.size*.5
+        var guard:=0
+        while guard<3:
+            var crowded:=false
+            for other in shown:
+                if center.distance_to(other)<52.:
+                    center+=Vector2(-64.,0.) if form_id=="F2" else Vector2(0.,64.)
+                    crowded=true
+                    break
+            if not crowded:break
+            guard+=1
+        shown.append(center)
+        node.position=center-node.size*.5
 
 func update(dt:float)->void:
     place_affordances()
