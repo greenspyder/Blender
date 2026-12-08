@@ -6,6 +6,9 @@ var profile:Resource
 var reference:Skeleton3D
 var skin:Skeleton3D
 var ids:Dictionary
+## Ossos opcionais do pescoço no esqueleto visual ([pescoço, pescoço alto]),
+## -1 quando o perfil não os tem. Resolvidos no `build()`.
+var neck_ids:=PackedInt32Array([-1,-1])
 var bodies:Dictionary={}
 var offsets:Dictionary={}
 var inverse_offsets:Dictionary={}
@@ -95,6 +98,9 @@ func build(output:Skeleton3D,reference_:Skeleton3D,character:Resource,muscles:Mu
  profile=character
  settings=muscles
  ids=profile.resolve(skin)
+ neck_ids=PackedInt32Array([-1,-1])
+ if profile.optional_bones.has("neck"):neck_ids[0]=skin.find_bone(str(profile.optional_bones["neck"]))
+ if profile.optional_bones.has("neck_upper"):neck_ids[1]=skin.find_bone(str(profile.optional_bones["neck_upper"]))
  leg=length_
  gravity=ProjectSettings.get_setting("physics/3d/default_gravity")
  for segment in profile.MASS_SEGMENTS:
@@ -670,6 +676,10 @@ func physical_pose(role:String)->Transform3D:
 func present()->void:
  # Conserva os comprimentos de repouso. A única translação escrita é a da raiz.
  max_gap=0.
+ # O pescoço é reescrito a cada quadro em `_present_neck()` a partir da
+ # pose de repouso: sem o reset, cada quadro somaria outra fração da
+ # rotação da cabeça e o pescoço dobraria sem parar.
+ _reset_neck()
  var world_to_skin:=skin.global_transform.affine_inverse()
  for segment in profile.MASS_SEGMENTS:
   var role:String=segment[0]
@@ -681,6 +691,65 @@ func present()->void:
   skin.set_bone_pose_rotation(id,target.basis.orthonormalized().get_rotation_quaternion())
   if role=="pelvis":skin.set_bone_pose_position(id,target.origin)
   max_gap=maxf(max_gap,physical.origin.distance_to(skin.to_global(skin.get_bone_global_pose(id).origin)))
+ _present_neck()
+
+## Devolve os ossos do pescoço à pose de repouso local, para a repartição
+## de `_present_neck()` partir sempre da mesma base. Só corre quando o
+## perfil reparte; o padrão (0,0,1) não muda nada.
+func _reset_neck()->void:
+ var split:Vector3=profile.neck_pitch_split
+ if split.x<=0.001 and split.y<=0.001:return
+ if neck_ids[0]<0 or neck_ids[1]<0:return
+ for id in neck_ids:
+  skin.set_bone_pose_rotation(id,skin.get_bone_rest(id).basis.get_rotation_quaternion())
+
+## O solver de referência reparte o ângulo da cabeça pelos ossos do pescoço
+## (`neck_pitch_split`), mas o `present()` só escrevia os ossos de
+## MASS_SEGMENTS: no visual o pescoço ficava rígido e a cabeça pivotava só
+## em DEF-spine.006. Aqui a rotação da cabeça relativa ao peito é repartida
+## pelos ossos do pescoço no visual, mantendo a orientação global da cabeça
+## que a física determinou. Só corre quando o perfil reparte (Burnice
+## 0,3/0,3/0,4); o padrão (0,0,1) não muda nada.
+func _present_neck()->void:
+ var split:Vector3=profile.neck_pitch_split
+ if split.x<=0.001 and split.y<=0.001:return
+ if neck_ids[0]<0 or neck_ids[1]<0:return
+ var chest_id:int=ids.get("chest",-1)
+ var head_id:int=ids.get("head",-1)
+ if chest_id<0 or head_id<0:return
+ var chest_basis:Basis=skin.get_bone_global_pose(chest_id).basis
+ var head_basis:Basis=skin.get_bone_global_pose(head_id).basis
+ var chest_rest:Basis=skin.get_bone_global_rest(chest_id).basis
+ var head_rest:Basis=skin.get_bone_global_rest(head_id).basis
+ # Rotação da cabeça relativa ao peito, no espaço do mundo: o quanto a
+ # cabeça girou desde o repouso, menos o quanto o peito girou. (A forma
+ # anterior conjugava a rotação relativa pelo peito e repartia o eixo
+ # errado: o pescoço dobrava ~9° a mais no pescoço alto e ~8° a menos
+ # na cabeça.)
+ var d_head:Quaternion=(head_basis*head_rest.inverse()).orthonormalized().get_rotation_quaternion()
+ var d_chest:Quaternion=(chest_basis*chest_rest.inverse()).orthonormalized().get_rotation_quaternion()
+ var q_world:Quaternion=d_head*d_chest.inverse()
+ if q_world.get_angle()<0.001:return
+ var head_global:=skin.get_bone_global_pose(head_id)
+ _rotate_bone_global(neck_ids[0],Quaternion.IDENTITY.slerp(q_world,split.x))
+ _rotate_bone_global(neck_ids[1],Quaternion.IDENTITY.slerp(q_world,minf(1.,split.x+split.y)))
+ # A cabeça herdou as rotações do pescoço: reescreve a pose dela para
+ # manter a orientação global que a física determinou.
+ var parent:=skin.get_bone_parent(head_id)
+ var target:=skin.get_bone_global_pose(parent).affine_inverse()*head_global
+ skin.set_bone_pose_rotation(head_id,target.basis.orthonormalized().get_rotation_quaternion())
+ var physical:=physical_pose("head")
+ max_gap=maxf(max_gap,physical.origin.distance_to(skin.to_global(skin.get_bone_global_pose(head_id).origin)))
+
+## Gira a orientação global de um osso pela rotação de mundo dada, sem
+## mexer na posição. A pose é local absoluta (global = global do pai *
+## pose), o mesmo cálculo do laço de segmentos acima.
+func _rotate_bone_global(bone:int,q:Quaternion)->void:
+ var current:=skin.get_bone_global_pose(bone)
+ var desired:=Transform3D(Basis(q)*current.basis,current.origin)
+ var parent:=skin.get_bone_parent(bone)
+ if parent>=0:desired=skin.get_bone_global_pose(parent).affine_inverse()*desired
+ skin.set_bone_pose_rotation(bone,desired.basis.orthonormalized().get_rotation_quaternion())
 
 ## Ajusta o volume físico ao bind apresentado usando amostras de pele do perfil.
 ## Mantém os rigid bodies, máscaras e limites existentes.

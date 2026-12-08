@@ -75,6 +75,8 @@ var add_legacy_rose_bones:bool:
 # cabeça (x/y/z). Padrão (0,0,1): só a cabeça gira, como antes. A Burnice
 # usa (0,3; 0,3; 0,4): o pescoço dela tem 16,6 cm de coluna rígida e
 # girar só DEF-spine.006 deixava a cabeça pivotar no topo da coluna.
+# A repartição vive em dois lugares: `FullBodyPose.apply` (esqueleto de
+# referência) e `ActiveBody._present_neck` (esqueleto visual).
 @export var neck_pitch_split:=Vector3(0.,0.,1.)
 @export var hip_limit:=Vector3(86.,32.,42.)
 @export var knee_limit:=Vector2(4.,116.)
