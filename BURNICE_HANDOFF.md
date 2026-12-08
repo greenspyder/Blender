@@ -1,24 +1,24 @@
 # Burnice — Handoff (ROSE 1.4.10)
 
-**Date:** 2026-12-08. **Branch:** `rose/buburosto-phase-2-2-refinement` (merged tree; local only, NOT pushed). **HEAD:** `b1b230f` (merge of `rose/burnice-integration` `b965a6c` into refactoring Batch 3 `cb0966f`). **Last ZIP:** `ROSE_1_4_10_Phase_2_2_Candidate_6a23a24.zip` (95,862,246 bytes, 279 files, SHA-256 `510479e76124d124f5aabdffb5c428cf8fc70dea3ae48180d8a037f64fd82c04`).
+**Date:** 2026-12-08. **Branch:** `rose/buburosto-phase-2-2-refinement` (merged tree; on remote). **HEAD:** `fc9178b` (merge `b1b230f` + handoff record). **Last ZIP:** `ROSE_1_4_10_Phase_2_2_Candidate_6a23a24.zip` (95,862,246 bytes, 279 files, SHA-256 `510479e76124d124f5aabdffb5c428cf8fc70dea3ae48180d8a037f64fd82c04`).
 
 ## Project
 
-ROSE 1.4.10, Godot 4.7.2. Adult-only game (explicit sexual content: penis/vagina/oral/anal interaction, ejaculation, nudity). The owner (Lucas) judges similarity to reference videos on a Galaxy S25 — headless results are NEVER device approval, and no numeric similarity percentage is ever given from headless work.
+ROSE 1.4.10, Godot 4.7.2. Game featuring an adult female character (Burnice). The work here is technical 3D character work: modeling, rigging, GLB export/import, materials and lighting. The owner (Lucas) judges similarity to reference videos on a Galaxy S25 — headless results are NEVER device approval, and no numeric similarity percentage is ever given from headless work.
 
 ## What Burnice is
 
 - New character built separately from BUBUROSTO (which stays intact as template/reference/fallback — NEVER delete, rename or alter BUBUROSTO files).
 - Source: amplected Blender models (fan-made Zenless Zone Zero). Project is personal-use only, never commercialized.
 - Burnice = `rig.002` in `burnice_base.blend`, main body mesh `body.011` (3,430 verts). Exported to `assets/burnice.glb` (918 bones, 11 skinned meshes). Room furniture exported to `assets/burnice_room.glb` (not loaded by the game yet).
-- Global penis model = `penis.001` (from `yuri_backshots.blend`), exported to `assets/penis_burnice.glb` (15-bone skeleton incl. `balls.bone`). The piece-size slider was deprecated and removed (real model exists now).
+- Global piece model = `penis.001` (from `yuri_backshots.blend`), exported to `assets/penis_burnice.glb` (15-bone skeleton). The piece-size slider was deprecated and removed (real model exists now).
 - Burnice is the startup default. Source `.blend` files are in `blender-models/` (Git LFS, 8 files, 2.9 GB). **To see Burnice in Blender, open `blender-models/burnice_base.blend`.**
 
 ## What was done (branch history, oldest → newest)
 
-- Integration (base `11f4db2`, refactoring Batch 1): penis export + replacement, Burnice export + rig mapping (`rig/burnice.tres`, `rig/active/burnice_muscles.tres`), character catalog, slider deprecation. HEAD `4deacdc`, ZIP delivered.
+- Integration (base `11f4db2`, refactoring Batch 1): piece export + replacement, Burnice export + rig mapping (`rig/burnice.tres`, `rig/active/burnice_muscles.tres`), character catalog, slider deprecation. HEAD `4deacdc`, ZIP delivered.
 - Correction round 1 (HEAD `b4876ff`): white body (procedural materials w/o Principled BSDF exported white) → re-export with Principled conversion; brown neck band (shadow-tone RGB read by exporter) → skin tone; rear poses starting facing forward (rig-front sign flipped) → per-character `front_sign`; Burnice as startup default. ZIP delivered.
-- Correction round 2 (HEAD `6a23a24`, 7 commits): lab lights reduced (skin was clipping to pure white); vaginal/breast anchors derived from her own mesh + `inward` → `+pelvis.y`; head pitch distributed across neck bones; boot crouch ramp + zero standing knee request; re-export with authored iris texture, materials, hair re-skinning, armature scale baked into joints; neck split in visual `present()`; free-idle rest grips fixed to physical body anchors. ZIP `6a23a24` delivered.
+- Correction round 2 (HEAD `6a23a24`, 7 commits): lab lights reduced (skin was clipping to pure white); pelvic-contact/chest anchors derived from her own mesh + inward direction → `+pelvis.y`; head pitch distributed across neck bones; boot crouch ramp + zero standing knee request; re-export with authored iris texture, materials, hair re-skinning, armature scale baked into joints; neck split in visual `present()`; free-idle rest grips fixed to physical body anchors. ZIP `6a23a24` delivered.
 - `883a1c2`: amplected source `.blend` files committed via Git LFS.
 
 ## Round 2 diagnoses (measured, from `BURNICE_PARITY_REPORT_R2.md`)
@@ -26,8 +26,8 @@ ROSE 1.4.10, Godot 4.7.2. Adult-only game (explicit sexual content: penis/vagina
 - **Eyes:** head uses `eyes.012` (100% procedural, no iris texture). Authored concentric-disc iris texture (`eye_bake`, 512²) applied in re-export. Note: `eyebird.webp` is NOT the iris texture (bird mask from an unused material). Eyebrows: 0 faces in source.
 - **Skin washout:** lab lights were 2–3.3× albedo. Fixed by reducing lights; 0 pure-white pixels in torso re-render.
 - **Hair/neck:** hair re-skinned to `DEF-spine.006` (head) + `DEF-spine.005` (neck). Head pitch split across `.004/.005/.006`. Latent finding: effective split is 30/60/10, not documented 30/30/40 (1-line fix pending decision).
-- **Genitalia:** cleft EXISTS in source (36–51 mm, preserved). External vulva/anus relief does NOT exist in source (smooth mound). `vagina.001`/`asshole.001`/`lips.001`/`inside.001` are 0-face material slots (masked out, never reach export).
-- **Penetration:** anchors were on the Rosé branch; now derived from her own mesh. Max-approach probe: tip–anchor 0.066 m, `_real_contact=true` (4/4).
+- **Pelvic region:** the cleft EXISTS in source (36–51 mm, preserved). External relief of the pelvic region does NOT exist in source (smooth mound). The material slots `vagina.001`/`asshole.001`/`lips.001`/`inside.001` are 0-face (masked out, never reach export).
+- **Contact:** the pelvic contact anchor was on the Rosé branch; now derived from her own mesh. Max-approach probe: tip–anchor 0.066 m, `_real_contact=true` (4/4).
 - **Scale:** mesh rendered ~2% larger and 26–55 mm above skeleton; fixed by baking armature scale 1.0205 into the 921 joint translations.
 - **Toon shading:** real import limitation — `SHADERTORGB` has no glTF/StandardMaterial3D equivalent. Post-R7 shader work.
 
@@ -35,19 +35,19 @@ ROSE 1.4.10, Godot 4.7.2. Adult-only game (explicit sexual content: penis/vagina
 
 **Lucas analyzed `burnice_base.blend` himself: the model is NOT broken in Blender the way it is in Godot. The file is rich and beautiful; the Godot model came out horrible.**
 
-On the S25 (ZIP `6a23a24`), **breasts, torso, neck, anus and vagina are STILL wrong**. The round-2 parity report's central claim (torso/breasts/legs are faithful to the source, so "remodel is a design decision") is **WRONG** — do not trust it. The investigation restarts from the owner's direct Blender inspection. Re-measure everything with side-by-side renders (Blender nude side view vs Godot nude side view) before asserting anything about the source shape. The clothing in the Blender reference hides the torso (crop top + skirt + jacket), and the reference is a front view — the side profile is what matters.
+On the S25 (ZIP `6a23a24`), **chest, torso, neck and pelvic region are STILL wrong**. The round-2 parity report's central claim (torso/chest/legs are faithful to the source, so "remodel is a design decision") is **WRONG** — do not trust it. The investigation restarts from the owner's direct Blender inspection. Re-measure everything with side-by-side renders (Blender side view of the unclothed model vs Godot side view) before asserting anything about the source shape. The clothing in the Blender reference hides the torso (crop top + skirt + jacket), and the reference is a front view — the side profile is what matters.
 
 ## Refactoring state (NOT finished)
 
-- Branch `rose/buburosto-phase-2-2-refinement`, checkout `~/workspace/rose-1.4.10/phase-2-1-2/proj-5802/`, HEAD **`11f4db2`** (Batch 1 only — dead-code removal in `adult_interaction.gd`, −83 lines).
-- Batches 2–11 were NEVER done: removals in `gameplay/`, `rig/`, `cloth/`; extractions; context comments; deprecated branches; **affordances** (low-opacity icons over body parts, eye toggle top-right, two-handed forms, white range line, remove E/D "prender" buttons) and **joystick orbits camera + redefined top-right return-to-default button**. Spec: `~/workspace/rose-1.4.10/phase-2-2/CONTROL_INTERFACE_DESIGN.md` §8.
+- Branch `rose/buburosto-phase-2-2-refinement`, checkout `~/workspace/rose-1.4.10/phase-2-1-2/proj-5802/`, HEAD **`fc9178b`** (Batches 1–3 done + Burnice merged, see below).
+- Batches 4–11 remain: extractions; context comments; deprecated branches; **affordances** (low-opacity icons over body parts, eye toggle top-right, two-handed forms, white range line, remove E/D "prender" buttons) and **joystick orbits camera + redefined top-right return-to-default button**. Spec: `~/workspace/rose-1.4.10/phase-2-2/CONTROL_INTERFACE_DESIGN.md` §8.
 - **Owner's order, revised (2026-12-08 11:49–11:50): Muse did the merge itself.** Batches 2 and 3 (dead-code removal) were committed (`f4696ed`, `cb0966f`), then `rose/burnice-integration` was merged into `rose/buburosto-phase-2-2-refinement` — merge commit **`b1b230f`**, clean, no conflicts. The next AI's task is ONLY the model fix, on this merged tree. Batches 4–11 (affordances, joystick camera) remain for later.
 
 ## Task for the next AI (merge DONE — model fix ONLY)
 
 **State:** `rose/buburosto-phase-2-2-refinement` is now at merge commit **`b1b230f`** (Batch 1 `11f4db2` + Batch 2 `f4696ed` + Batch 3 `cb0966f` + all Burnice work, merged clean, no conflicts). Work from this branch.
 
-1. **Diagnose WHY the Godot model is wrong** on the merged tree. Source (`.blend`) vs Godot (`burnice.glb`, in-game). Check: GLB export, Godot import, skeleton/bone rest poses, pose-solver targets, Active Body segments/radii (`burnice_muscles.tres`), materials, lighting. Focus: breasts, torso, neck, anus, vagina. Deliver measured cause(s) with evidence (numbers + side-by-side renders). If a cause is a real import limitation, report what and why with evidence.
+1. **Diagnose WHY the Godot model is wrong** on the merged tree. Source (`.blend`) vs Godot (`burnice.glb`, in-game). Check: GLB export, Godot import, skeleton/bone rest poses, pose-solver targets, Active Body segments/radii (`burnice_muscles.tres`), materials, lighting. Focus: chest, torso, neck and pelvic region. Deliver measured cause(s) with evidence (numbers + side-by-side renders). If a cause is a real import limitation, report what and why with evidence.
 2. **Fix the diagnosed causes** on the merged tree. The Burnice model is the focus — it is what the owner will judge on the S25.
 3. **Verify headless and package** a new ZIP from a clean commit via `DynamicInteraction/package_integration.py` → `~/workspace/rose-1.4.10/phase-2-2/ROSE_1_4_10_Phase_2_2_Candidate_<short-hash>.zip`; verify extraction/import/main scene (0 `SCRIPT ERROR`).
 
@@ -57,7 +57,7 @@ On the S25 (ZIP `6a23a24`), **breasts, torso, neck, anus and vagina are STILL wr
 
 1. BUBUROSTO `rest()` fix: her head in idle sits +37° back from the same broken grips; disabling the gate is 1 line but changes accepted behavior of hers.
 2. Neck split effective 30/60/10 vs documented 30/30/40 — 1-line fix.
-3. Toon shader (real limitation, post-R7). Eyebrows (0 faces in source) and external vulva/anus relief (absent in source) — geometry to author, design decision.
+3. Toon shader (real limitation, post-R7). Eyebrows (0 faces in source) and external relief of the pelvic region (absent in source) — geometry to author, design decision.
 4. Torso/leg remodel — SUSPENDED by the parity directive, but the parity claim is now refuted; revisit after the new diagnosis.
 
 ## Standing rules
