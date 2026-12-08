@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extrai os frames-chave de V1-V25 (momentos medidos no spec) em PNG nativo.
+"""Extrai os frames-chave de V1-V28 (momentos medidos no spec) em PNG nativo.
 Uso: python3 extract_keyframes.py
 V19-V25: conjunto representativo básico (análise do spec ainda pendente)."""
 import os
@@ -201,6 +201,24 @@ FRAMES = [
     ("v25", "81/81209057e077068ae3efc141d7a7d7fcad4a9838c7549b1e1840678c2fc602c7.mp4", 3.45, "03-45s_meio-representativo"),
     ("v25", "81/81209057e077068ae3efc141d7a7d7fcad4a9838c7549b1e1840678c2fc602c7.mp4", 5.2, "05-2s_representativo"),
     ("v25", "81/81209057e077068ae3efc141d7a7d7fcad4a9838c7549b1e1840678c2fc602c7.mp4", 6.5, "06-5s_fim-representativo"),
+    # V26 — 63/63a5bad3… (6,92 s, 640x360 @ 24) — momentos medidos §2.26
+    ("v26", "63/63a5bad3fe1853cb265c3c2f106d49f5ed8dd93d0e8ca2272b35d6b9c167f558.mp4", 0.04, "00s_inicio"),
+    ("v26", "63/63a5bad3fe1853cb265c3c2f106d49f5ed8dd93d0e8ca2272b35d6b9c167f558.mp4", 1.88, "01-88s_ciclo-desacelerando"),
+    ("v26", "63/63a5bad3fe1853cb265c3c2f106d49f5ed8dd93d0e8ca2272b35d6b9c167f558.mp4", 4.0, "04s_cabeca-para-antes-fluido"),
+    ("v26", "63/63a5bad3fe1853cb265c3c2f106d49f5ed8dd93d0e8ca2272b35d6b9c167f558.mp4", 5.42, "05-42s_filete-fino"),
+    ("v26", "63/63a5bad3fe1853cb265c3c2f106d49f5ed8dd93d0e8ca2272b35d6b9c167f558.mp4", 6.67, "06-67s_jorro-grosso"),
+    # V27 — b7/b7a7b188… (6,75 s, 640x360 @ 24) — momentos medidos §2.27 (inserções totais do ciclo 0,6 Hz)
+    ("v27", "b7/b7a7b1889d03faae955132aacdc2fb3d60fc00914b937979da319f6501bff083.mp4", 0.04, "00s_insercao-total-1"),
+    ("v27", "b7/b7a7b1889d03faae955132aacdc2fb3d60fc00914b937979da319f6501bff083.mp4", 1.71, "01-71s_insercao-total-2"),
+    ("v27", "b7/b7a7b1889d03faae955132aacdc2fb3d60fc00914b937979da319f6501bff083.mp4", 3.38, "03-38s_insercao-total-3"),
+    ("v27", "b7/b7a7b1889d03faae955132aacdc2fb3d60fc00914b937979da319f6501bff083.mp4", 5.04, "05-04s_insercao-total-4"),
+    ("v27", "b7/b7a7b1889d03faae955132aacdc2fb3d60fc00914b937979da319f6501bff083.mp4", 6.67, "06-71s_insercao-total-5"),
+    # V28 — ad/ade0d95f… (6,83 s, 368x368 @ 24) — momentos medidos §2.28 (três ondas de fluido)
+    ("v28", "ad/ade0d95f8b864e620059f82d94eb33dffe106797ab78ae273aed28da4cc8cad6.mp4", 0.04, "00s_inicio"),
+    ("v28", "ad/ade0d95f8b864e620059f82d94eb33dffe106797ab78ae273aed28da4cc8cad6.mp4", 2.38, "02-38s_onda-1-onset"),
+    ("v28", "ad/ade0d95f8b864e620059f82d94eb33dffe106797ab78ae273aed28da4cc8cad6.mp4", 3.33, "03-33s_onda-1-recesso"),
+    ("v28", "ad/ade0d95f8b864e620059f82d94eb33dffe106797ab78ae273aed28da4cc8cad6.mp4", 4.33, "04-33s_onda-2-pico"),
+    ("v28", "ad/ade0d95f8b864e620059f82d94eb33dffe106797ab78ae273aed28da4cc8cad6.mp4", 6.13, "06-13s_onda-3-pico"),
 ]
 
 def main():

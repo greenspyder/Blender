@@ -1,4 +1,4 @@
-# Frames-chave dos vídeos de referência (V1–V25)
+# Frames-chave dos vídeos de referência (V1–V28)
 
 Os quadros que o spec mede, extraídos em PNG na resolução nativa de cada vídeo,
 para comparação visual com o jogo. Decisão do dono (2026-12-08 00:45): salvar os
@@ -31,8 +31,8 @@ representativo básico (início, meio, fim) — a refinar quando a análise sair
   fluxo de vídeo é mais curto que a duração do contêiner: V13 23,85 s → extraído a
   23,7 s (fluxo 23,80 s, 714 quadros); V14 42,19 s → extraído a 42,05 s (fluxo
   42,10 s, 2526 quadros). O nome do arquivo mantém o tempo do spec.
-- Total: **165 frames, 48 MB** (2026-12-08; V1–V22: 150 frames, 45 MB; V23–V25: 15 frames representativos). Nenhum vídeo precisou de mais de 8
-  frames para cobrir os momentos do spec (V1–V18: 4–8 por vídeo; V19–V25: 5 cada).
+- Total: **180 frames, 51 MB** (2026-12-08; V1–V22: 150 frames, 45 MB; V23–V25: 15 frames representativos; V26–V28: 15 frames em momentos medidos). Nenhum vídeo precisou de mais de 8
+  frames para cobrir os momentos do spec (V1–V18: 4–8 por vídeo; V19–V28: 5 cada).
 - `phase-2-2/` tem repositório git próprio desde 2026-12-08 (decisão do dono:
   comitar as pastas de frames). O único git do projeto continua sendo o checkout
   `phase-2-1-2/proj-5802/` para o código do jogo; este repositório cobre só o
@@ -356,6 +356,39 @@ Atenção: há outro arquivo no diretório `7f/` (`7ffa81e4…`, 1080×1424, 3,9
 | `v25_05-2s_representativo.png` | 5,2 s | Representativo |
 | `v25_06-5s_fim-representativo.png` | 6,5 s | Fim (representativo) |
 
+### V26 — `63/63a5bad3fe1853cb265c3c2f106d49f5ed8dd93d0e8ca2272b35d6b9c167f558.mp4`
+6,92 s, 640×360 @ 24 fps — spec §2.26. Oral, toon 3D, marca @Code_Arct. 5 frames em momentos medidos.
+
+| Frame | Tempo | O que mostra (spec) |
+|---|---|---|
+| `v26_00s_inicio.png` | 0,04 s | Início (f1) |
+| `v26_01-88s_ciclo-desacelerando.png` | 1,88 s | Ciclo desacelerando de ~1,4 Hz para ~1,0 Hz (f45) |
+| `v26_04s_cabeca-para-antes-fluido.png` | 4 s | Cabeça para (f96-97) antes do fluido |
+| `v26_05-42s_filete-fino.png` | 5,42 s | Filete fino de fluido (f130) |
+| `v26_06-67s_jorro-grosso.png` | 6,67 s | Jorro grosso de fluido (f160); haste sem pulso (largura constante 74-76 px) |
+
+### V27 — `b7/b7a7b1889d03faae955132aacdc2fb3d60fc00914b937979da319f6501bff083.mp4`
+6,75 s, 640×360 @ 24 fps — spec §2.27. Traseira vaginal, toon 3D, marca @Code_Arct, legendas em espanhol. 5 frames em momentos medidos (inserções totais do ciclo 0,6 Hz).
+
+| Frame | Tempo | O que mostra (spec) |
+|---|---|---|
+| `v27_00s_insercao-total-1.png` | 0,04 s | Inserção total nº 1 (f1) |
+| `v27_01-71s_insercao-total-2.png` | 1,71 s | Inserção total nº 2 (f41) |
+| `v27_03-38s_insercao-total-3.png` | 3,38 s | Inserção total nº 3 (f81) |
+| `v27_05-04s_insercao-total-4.png` | 5,04 s | Inserção total nº 4 (f121) |
+| `v27_06-71s_insercao-total-5.png` | 6,67 s | Inserção total nº 5 (f161; extraído a 6,67 s porque o vídeo tem 6,75 s) |
+
+### V28 — `ad/ade0d95f8b864e620059f82d94eb33dffe106797ab78ae273aed28da4cc8cad6.mp4`
+6,83 s, 368×368 @ 24 fps — spec §2.28. Oral num carro, toon 3D (loira de chifres e boné rosa). 5 frames em momentos medidos (três ondas de fluido).
+
+| Frame | Tempo | O que mostra (spec) |
+|---|---|---|
+| `v28_00s_inicio.png` | 0,04 s | Início (f1) |
+| `v28_02-38s_onda-1-onset.png` | 2,38 s | Onda 1, onset do fluido (f57) |
+| `v28_03-33s_onda-1-recesso.png` | 3,33 s | Onda 1, recesso (f80) |
+| `v28_04-33s_onda-2-pico.png` | 4,33 s | Onda 2, pico (f104) |
+| `v28_06-13s_onda-3-pico.png` | 6,13 s | Onda 3, pico (f147); filetes engrossam em vez de alongar |
+
 ## Resumo
 
 | Vídeo | Frames | Resolução | Duração |
@@ -385,4 +418,7 @@ Atenção: há outro arquivo no diretório `7f/` (`7ffa81e4…`, 1080×1424, 3,9
 | V23 | 5 | 640×362 | 6,96 s |
 | V24 | 5 | 640×360 | 6,77 s |
 | V25 | 5 | 640×362 | 6,83 s |
-| **Total** | **165** | — | — |
+| V26 | 5 | 640×360 | 6,92 s |
+| V27 | 5 | 640×360 | 6,75 s |
+| V28 | 5 | 368×368 | 6,83 s |
+| **Total** | **180** | — | — |
