@@ -201,7 +201,7 @@ const HAND_DENT_SHEAR_OUT:=0.5
 const HAND_DENT_REGIONS:=["breast_l","breast_r","glute_l","glute_r"]
 const HAND_DENT_PRESS_MORPH:={"breast_l":"breast_press_l","breast_r":"breast_press_r","glute_l":"contact_left","glute_r":"contact_right"}
 const HAND_DENT_SHEAR_MORPH:={"breast_l":"breast_shear_l","breast_r":"breast_shear_r","glute_l":"glute_shear_l","glute_r":"glute_shear_r"}
-const HAND_DENT_ALL_MORPHS:=["contact_left","contact_right","breast_press_l","breast_press_r","breast_shear_l","breast_shear_r","glute_shear_l","glute_shear_r"]
+const HAND_DENT_ALL_MORPHS:=["contact_left","contact_right","breast_press_l","breast_press_r","breast_shear_l","breast_shear_r","breast_dent_l","breast_dent_r","glute_shear_l","glute_shear_r"]
 # Primeiro apelido existente na malha vence. Cada personagem tem seu conjunto.
 const FACE_GROUPS:={
 	"mouth":["mouth_open","Mouth_Open01"],
@@ -871,6 +871,10 @@ func _build_procedural(skin_material:StandardMaterial3D)->void:
 func _posed()->bool:
 	return game!=null and "positions" in game and game.positions!=null and game.positions.id=="oral"
 
+func _form_head_owns()->bool:
+	if not _is_burnice() or game==null or game.get("affordances")==null:return false
+	return str(game.affordances.active)=="F3" and absf(float(game.affordances.head_shift))>.02
+
 func _rest()->Vector3:
 	return REST_POSED if _posed() else REST_OFFSET
 
@@ -907,7 +911,7 @@ func _channel_character()->bool:
 func _anatomical_inward(kind:String)->Vector3:
 	var frame:Transform3D=_bone_frame("head" if kind=="oral" else "pelvis")
 	if kind=="oral":return -frame.basis.z.normalized()
-	if _is_burnice():return -frame.basis.y.normalized()
+	if _is_burnice():return frame.basis.y.normalized()
 	if _is_buburosto():return -frame.basis.y.normalized()
 	return -frame.basis.z.normalized()
 
@@ -1023,6 +1027,19 @@ func _place_attached()->void:
 		var base_rest:=lens*_rest()
 		var toward:=target-base_rest
 		if toward.length_squared()>.000001 and not target.is_equal_approx(Vector3.ZERO):
+			if _is_burnice() and zone_mode=="chest":
+				var chest_frame:Transform3D=_bone_frame("chest")
+				var up_axis:Vector3=chest_frame.basis.y.normalized()
+				var front_axis:Vector3=chest_frame.basis.z.normalized()
+				var rise:float=CHEST_TIP_UP*core.leg
+				var stand_c:=_pose_standoff()
+				var adv_c:=_pose_advance()
+				var tip_c:Vector3=target+up_axis*rise+front_axis*(stand_c-adv_c)
+				var align_c:=Basis.looking_at(up_axis,front_axis)
+				entry_retreat=target+up_axis*rise+front_axis*stand_c
+				entry_limit=target+up_axis*rise
+				pivot.global_transform=Transform3D(align_c,tip_c-align_c*Vector3(0.,0.,-reach))
+				return
 			var approach:=toward.normalized()
 			# Direcao do deslocamento do tip a partir do alvo. Por padrao
 			# e o oposto do approach (para fora do alvo). Na oral ela e
@@ -2028,7 +2045,19 @@ func _lean(kind:String,zone:Dictionary,dt:float)->void:
 	# crown grip was pitching her face past that request, toward the
 	# ceiling, and the shaft followed off her hand. The pose owns the head.
 	if _is_burnice() and kind=="oral" and _posed():
-		lean=move_toward(lean,0.,dt*LEAN_EASE)
+		if _form_head_owns():
+			lean=move_toward(lean,0.,dt*LEAN_EASE)
+			return
+		var want_short:=.35
+		lean=move_toward(lean,want_short,dt*LEAN_EASE)
+		if lean<=.01:return
+		var id_b:int=int(core.ids.get("head",-1))
+		if id_b<0:return
+		var local_b:Vector3=Vector3(0.,.16,0.)*float(core.leg)
+		var crown_b:Vector3=_bone_point("head",local_b)
+		var toward_b:Vector3=(tip.global_position-crown_b).normalized()
+		if toward_b.length_squared()<.0001:return
+		core.apply_grip("head",local_b,crown_b+toward_b*.006*core.leg*lean,dt*.22*lean)
 		return
 	var want_lean:=1. if kind=="oral" else (.18 if zone_mode=="vaginal" else .45)
 	lean=move_toward(lean,want_lean,dt*LEAN_EASE)
@@ -2152,15 +2181,33 @@ func _autonomy(dt:float)->void:
 	# on the shaft (one boot reached ~26 mm, then hold went to 0). Keep the
 	# hold while her palm is on the tip. Do not block the rise — the oral
 	# grip is what brings the palm in on the slow boot.
-	if _is_burnice() and hold_want<=0. and auto_hold>0.05 and core!=null and core.bodies.has("palm_l") and tip!=null:
-		if core.bodies.palm_l.global_position.distance_to(tip.global_position)<=0.080:
+	if _is_burnice() and hold_want<=0. and auto_hold>0.05 and core!=null and core.bodies.has("palm_l"):
+		var palm_at:Vector3=core.bodies.palm_l.global_position
+		var near_tip:bool=tip!=null and palm_at.distance_to(tip.global_position)<=0.080
+		var grip_at:Vector3=_oral_grip_point()
+		var near_grip:bool=grip_at!=Vector3.ZERO and palm_at.distance_to(grip_at)<=0.080
+		if near_tip or near_grip:
 			hold_want=auto_hold
 	auto_hold=move_toward(auto_hold,hold_want,dt*(AUTO_HOLD_EASE if hold_want>auto_hold else AUTO_HOLD_CUT))
 	_auto_head(dt)
 
 ## O avanço e a lambida viram um puxão leve da coroa, somado ao `_lean`.
 func _auto_head(dt:float)->void:
-	if _is_burnice() and _posed():return
+	if _form_head_owns():return
+	if _is_burnice() and _posed():
+		if auto_nudge<=.005 and auto_lick<=.005:return
+		if zone_mode!="oral" or contact!="oral":return
+		var id2:int=int(core.ids.get("head",-1))
+		if id2<0:return
+		var zone2:=_zone("oral")
+		if zone2.is_empty():return
+		var local2:Vector3=Vector3(0.,.135,0.)*core.leg
+		var crown2:Vector3=_bone_point("head",local2)
+		var toward2:Vector3=zone2.point+Vector3(0.,-.006,0.)*core.leg-crown2
+		if toward2.length_squared()<.00001:return
+		var push2:float=(.004*auto_nudge+.005*auto_lick)*core.leg
+		core.apply_grip("head",local2,crown2+toward2.normalized()*push2,dt*(.12*auto_nudge+.16*auto_lick))
+		return
 	if auto_nudge<=.005 and auto_lick<=.005:return
 	if zone_mode!="oral" or contact!="oral":return
 	var id:int=int(core.ids.get("head",-1))
@@ -2470,8 +2517,12 @@ func _hand_dent(dt:float)->void:
 		var cap3:float=HAND_DENT_BREAST_CAP if region.begins_with("breast") else HAND_DENT_GLUTE_CAP
 		var w:float=clampf(float(hand_press_values.get(region,0.))/cap3,0.,1.)
 		var morph:String=String(HAND_DENT_PRESS_MORPH[region])
+		if _is_burnice() and region.begins_with("breast"):
+			morph="breast_dent_l" if region.ends_with("_l") else "breast_dent_r"
 		if morph.begins_with("contact"):
 			driver_press[0 if region.ends_with("_l") else 1]=w
+			if _is_burnice() and morph_cache.has(morph):
+				ease_morphs[morph]=w
 		elif morph_cache.has(morph):
 			ease_morphs[morph]=w
 		var smorph:String=String(HAND_DENT_SHEAR_MORPH[region])
@@ -2805,6 +2856,8 @@ func _oral_grip_point()->Vector3:
 	if zone_mode!="oral":return Vector3.ZERO
 	var forward:Vector3=-pivot.global_basis.z.normalized()
 	var base:Vector3=pivot.global_position+forward*.13
+	if _is_burnice():
+		return base+forward*.055+camera.global_basis.x*-.018
 	var wrap:=clampf(auto_hold,0.,1.)
 	var rest:Vector3=base+camera.global_basis.x*-.030
 	var grip:Vector3=base+forward*.088+camera.global_basis.x*-.024
