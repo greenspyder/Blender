@@ -28,34 +28,44 @@ ROSE 1.4.10, Godot 4.7.2. Game featuring a stylized female character (Burnice). 
 - **Scale:** mesh rendered ~2% larger and 26–55 mm above skeleton; fixed by baking armature scale 1.0205 into the 921 joint translations.
 - **Toon shading:** real import limitation — `SHADERTORGB` has no glTF/StandardMaterial3D equivalent. Post-R7 shader work.
 
-## ⚠️ OWNER'S VERDICT — THE PARITY REPORT IS REFUTED (2026-12-08 11:35)
+## Measured cause (2026-12-08, this branch)
 
-**Lucas analyzed `burnice_base.blend` himself: the model is NOT broken in Blender the way it is in Godot. The file is rich and beautiful; the Godot model came out horrible.**
+The Blender viewport is the constrained Rigify pose. glTF was exporting the edit-bone rest. Those are not the same shape.
 
-On the S25 (ZIP `6a23a24`), **chest, torso, neck and lower body are STILL wrong**. The round-2 parity report's central claim (torso/chest/legs are faithful to the source, so "remodel is a design decision") is **WRONG** — do not trust it. The investigation restarts from the owner's direct Blender inspection. Re-measure everything with side-by-side renders (Blender side view of the unclothed model vs Godot side view) before asserting anything about the source shape. The clothing in the Blender reference hides the torso (crop top + skirt + jacket), and the reference is a front view — the side profile is what matters.
+| | Viewport pose (what Blender shows) | Edit rest (what the old GLB exported) |
+|---|---|---|
+| Lumbar `DEF-spine.001` | 0.146 m | 0.093 m |
+| Shin `DEF-shin.L` | 0.242 m | 0.301 m |
+| Hip width | 0.173 m | 0.149 m |
+| Chest depth at z=1.40 | 0.249 m | 0.228 m |
 
-## Refactoring state (NOT finished)
+Side views of the unclothed body: the rest has a long neck, a flat chest and narrow hips; the pose has the chest, waist and legs the owner sees. Workbench images from that comparison are not in the repo. Slice widths of the baked mesh match the viewport pose at z=0.50, 0.90, 1.00, 1.35, 1.40 and 1.50.
 
-- Branch `rose/buburosto-phase-2-2-refinement`, checkout `~/workspace/rose-1.4.10/phase-2-1-2/proj-5802/`, HEAD **`fc9178b`** (Batches 1–3 done + Burnice merged, see below).
-- Batches 4–11 remain: extractions; context comments; deprecated branches; **affordances** (low-opacity icons over body parts, eye toggle top-right, two-handed forms, white range line, remove E/D "prender" buttons) and **joystick orbits camera + redefined top-right return-to-default button**. Spec: `~/workspace/rose-1.4.10/phase-2-2/CONTROL_INTERFACE_DESIGN.md` §8.
-- **Owner's order, revised (2026-12-08 11:49–11:50): Muse did the merge itself.** Batches 2 and 3 (dead-code removal) were committed (`f4696ed`, `cb0966f`), then `rose/burnice-integration` was merged into `rose/buburosto-phase-2-2-refinement` — merge commit **`b1b230f`**, clean, no conflicts. The next AI's task is ONLY the model fix, on this merged tree. Batches 4–11 (affordances, joystick camera) remain for later.
+A second export bug: re-parenting was dropped, so `DEF-upper_arm` and `DEF-thigh` no longer descended from chest and pelvis. Godot refused the model (`Hierarquia inválida`) and the game stayed on Rosé. `MCH-ear_handle.L.003` also carried a rest scale of about 1.000013, which fails Godot's unit-scale check.
 
-## Task for the next AI (merge DONE — model fix ONLY)
+`clothes.061` sampled `体.png` but the toon collapse read the 0.1 shadow RGB, so the legs exported black.
 
-**State:** `rose/buburosto-phase-2-2-refinement` is now at merge commit **`b1b230f`** (Batch 1 `11f4db2` + Batch 2 `f4696ed` + Batch 3 `cb0966f` + all Burnice work, merged clean, no conflicts). Work from this branch.
+## What the export does now
 
-1. **Diagnose WHY the Godot model is wrong** on the merged tree. Source (`.blend`) vs Godot (`burnice.glb`, in-game). Check: GLB export, Godot import, skeleton/bone rest poses, pose-solver targets, Active Body segments/radii (`burnice_muscles.tres`), materials, lighting. Focus: chest, torso, neck and lower body. Deliver measured cause(s) with evidence (numbers + side-by-side renders). If a cause is a real import limitation, report what and why with evidence.
-2. **Fix the diagnosed causes** on the merged tree. The Burnice model is the focus — it is what the owner will judge on the S25.
-3. **Verify headless and package** a new ZIP from a clean commit via `DynamicInteraction/package_integration.py` → `~/workspace/rose-1.4.10/phase-2-2/ROSE_1_4_10_Phase_2_2_Candidate_<short-hash>.zip`; verify extraction/import/main scene (0 `SCRIPT ERROR`).
+`DynamicInteraction/game/tools/export_burnice.py` freezes the viewport meshes, copies that pose onto the edit bones, restores the shipped DEF parent map (`burnice_bone_parents.json`), snaps near-unit joint scales, and writes `assets/burnice.glb`. Toon materials become Principled. `clothes.061` keeps `体.png`. BUBUROSTO was not edited.
 
-**Out of scope for this task:** refactoring batches 4–11 (affordances, joystick camera, etc.). Deferred to later.
+Godot 4.7.2, after reimport: validator errors 0. In-game rest, Burnice selected: pelvis y 0.999, hip width 0.173, breast y 1.472. `character_lifecycle_test.gd` finished with an empty error list and 0 `SCRIPT ERROR`. That is not device approval.
+
+## Task for the next AI
+
+The model fix is on this branch. The owner still has to judge it on the Galaxy S25. Do not start batches 4–11 in this task.
+
+## Refactoring state (not this task)
+
+- Branch `rose/buburosto-phase-2-2-refinement`. Batches 4–11 remain (affordances, joystick camera). Spec: `phase-2-2/CONTROL_INTERFACE_DESIGN.md` §8.
+- Merge of the Burnice work is commit `b1b230f`. Batches 2 and 3 are `f4696ed` and `cb0966f`.
 
 ## Pending decisions for Lucas
 
 1. BUBUROSTO `rest()` fix: her head in idle sits +37° back from the same broken grips; disabling the gate is 1 line but changes accepted behavior of hers.
 2. Neck split effective 30/60/10 vs documented 30/30/40 — 1-line fix.
 3. Toon shader (real limitation, post-R7). Eyebrows (0 faces in source) and surface detail of the lower body (absent in source) — geometry to author, design decision.
-4. Torso/leg remodel — SUSPENDED by the parity directive, but the parity claim is now refuted; revisit after the new diagnosis.
+4. Torso/leg remodel — not the cause. The viewport pose was never what glTF exported. No remodel in this fix.
 
 ## Standing rules
 
