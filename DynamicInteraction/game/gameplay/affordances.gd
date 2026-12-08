@@ -114,9 +114,9 @@ func anchor_of(form_id:String)->Vector3:
 	return Vector3.ZERO
 
 ## Ícones que a pose oferece e cuja âncora está no quadro. Com uma forma
-## ativa a lista fica vazia: as outras somem, e a escolhida vira a linha.
+## ativa os outros ficam (esbatidos no HUD) para a troca ser um toque.
 func icons()->Array:
-	if not visible or active!="":return []
+	if not visible:return []
 	var out:Array=[]
 	for form_id in _offered_ids():
 		var point:Vector3=anchor_of(form_id)
@@ -134,18 +134,35 @@ func _side_of(part:String)->float:
 	return -1. if part.ends_with("l") else 1.
 
 func hip_goal(part:String,opens:float)->Vector3:
-	var camera:=_camera()
 	var point:=_anchor(part)
+	if game!=null and game.adult!=null and game.adult._is_burnice():
+		var frame:Transform3D=game.adult._bone_frame("pelvis")
+		var lateral:Vector3=frame.basis.x.normalized()
+		var side:=_side_of(part)
+		var outward:Vector3=point-frame.origin
+		if outward.length_squared()<.0001:outward=frame.basis.z
+		outward=outward.normalized()
+		return point+lateral*side*HIP_OPEN*opens+outward*.012*opens
+	var camera:=_camera()
 	if camera==null:return point
-	var side:=_side_of(part)
-	return point+camera.global_basis.x*side*HIP_OPEN*opens-camera.global_basis.z*HIP_IN*opens
+	var side2:=_side_of(part)
+	return point+camera.global_basis.x*side2*HIP_OPEN*opens-camera.global_basis.z*HIP_IN*opens
 
 func chest_goal(part:String,opens:float)->Vector3:
-	var camera:=_camera()
 	var point:=_anchor(part)
+	if game!=null and game.adult!=null and game.adult._is_burnice():
+		var frame:Transform3D=game.adult._bone_frame("chest")
+		var lateral:Vector3=frame.basis.x.normalized()
+		var front:Vector3=frame.basis.z.normalized()
+		var side:=_side_of(part)
+		var medial:Vector3=-lateral*side
+		var along:float=(_chest_mid()-point).dot(medial)
+		var travel:float=minf(CHEST_IN*opens,maxf(along-.012,0.))
+		return point+medial*travel+front*.016
+	var camera:=_camera()
 	if camera==null:return point
-	var side:=_side_of(part)
-	return point-camera.global_basis.z*CHEST_IN*opens+camera.global_basis.x*CHEST_SIDE*side*opens
+	var side2:=_side_of(part)
+	return point-camera.global_basis.z*CHEST_IN*opens+camera.global_basis.x*CHEST_SIDE*side2*opens
 
 func _facing()->Vector3:
 	var camera:=_camera()
@@ -230,7 +247,8 @@ func _hand(point:Vector3,id:int,side:String)->Dictionary:
 	if camera!=null:
 		normal=point-camera.global_position
 	if normal.length_squared()<.0001:normal=Vector3.UP
-	return game.adult._hand(point,normal.normalized(),.92,id,side)
+	var curl:=lerpf(.30,.85,clampf(pull,0.,1.)) if active!="" else .30
+	return game.adult._hand(point,normal.normalized(),curl,id,side)
 
 ## Ramo de `hand_contacts()`. F4 não injeta mãos. Ids estáveis -60/-61.
 func hands()->Array:
@@ -269,7 +287,9 @@ func drag_gesture(pixel:Vector2)->void:
 	if gesture_id==-99 or active=="":return
 	var delta:Vector2=pixel-gesture_origin
 	match active:
-		"F1","F5":
+		"F1":
+			pull=clampf(gesture_pull+delta.x/PULL_PX,0.,1.)
+		"F5":
 			pull=clampf(gesture_pull+absf(delta.x)/PULL_PX,0.,1.)
 		"F2":
 			pull=clampf(gesture_pull+(gesture_origin.y-pixel.y)/PULL_PX,0.,1.)
@@ -288,10 +308,14 @@ func _drag_piece(delta:Vector2)->void:
 	var a:=camera.unproject_position(retreat)
 	var b:=camera.unproject_position(limit)
 	var axis:=b-a
-	if axis.length_squared()<16.:return
-	axis=axis.normalized()
 	var span:float=adult._max_insert()
-	var gain:float=span/maxf(a.distance_to(b),40.)
+	var pix:float=axis.length()
+	if pix<4.:
+		axis=Vector2(0.,-1.)
+		pix=40.
+	else:
+		axis=axis/pix
+	var gain:float=span/maxf(pix,40.)
 	if adult.manual_insert==0. and not adult.manual_override:
 		adult.manual_insert_target=clampf(adult.oral_feed if adult._posed() else adult.auto_insert,0.,span)
 		adult.manual_insert=adult.manual_insert_target

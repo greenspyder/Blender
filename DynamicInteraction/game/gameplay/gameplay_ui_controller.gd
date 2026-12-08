@@ -376,6 +376,9 @@ func _build_affordances()->void:
     hud.move_child(affordance_line,0)
     affordance_text=label(hud,"",13)
     affordance_text.modulate=Color(1,1,1,.92)
+    affordance_text.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+    affordance_text.custom_minimum_size=Vector2(380,0)
+    affordance_text.size=Vector2(380,48)
     affordance_text.visible=false
     affordance_release=button(hud,"","close",_press_release)
     affordance_release.custom_minimum_size=Vector2(44,44)
@@ -408,16 +411,24 @@ func sync_eye()->void:
 func place_affordances()->void:
     if affordance_line==null or game==null or game.get("affordances")==null:return
     var layer=game.affordances
-    var show_icons:bool=layer.visible and layer.active=="" and not panel.visible
+    var show_icons:bool=layer.visible and not panel.visible
     for form_id in affordance_buttons:
         var node:Button=affordance_buttons[form_id]
         var on:bool=show_icons and layer.icons().has(form_id)
         node.visible=on
         if not on:continue
+        if layer.active=="":
+            node.modulate=Color(1,1,1,.60)
+        elif form_id==layer.active:
+            node.modulate=Color(1,1,1,.92)
+        else:
+            node.modulate=Color(1,1,1,.34)
         var point:Vector3=layer.anchor_of(form_id)
         var pixel:Vector2=game.camera.unproject_position(point) if game.camera!=null else Vector2.ZERO
-        if form_id=="F1":pixel.y-=28.
-        elif form_id=="F5":pixel.y+=28.
+        if form_id=="F1":pixel.x-=36.
+        elif form_id=="F5":pixel.x+=36.
+        elif form_id=="F2":pixel+=Vector2(-52.,-40.)
+        elif form_id=="F4":pixel+=Vector2(48.,28.)
         node.size=Vector2(44,44)
         node.position=pixel-node.size*.5
     _separate_affordance_icons()
@@ -433,30 +444,39 @@ func place_affordances()->void:
         affordance_line.b=pb
         affordance_line.queue_redraw()
         affordance_text.text=layer.instruction()
-        affordance_text.position=(pa+pb)*.5+Vector2(8.,-22.)
+        var view:Vector2=game.camera.get_viewport().get_visible_rect().size
+        var width:float=minf(380.,maxf(40.,view.x-20.))
+        affordance_text.size=Vector2(width,64)
+        affordance_text.position=Vector2(10.,clampf(minf(pa.y,pb.y)-56.,8.,maxf(8.,view.y-72.)))
         affordance_release.size=Vector2(44,44)
         affordance_release.position=pb-Vector2(22,22)
     else:
         affordance_line.queue_redraw()
 
 func _separate_affordance_icons()->void:
-    var shown:Array=[]
+    var ids:Array=[]
+    var centers:Array=[]
     for form_id in ["F2","F1","F3","F5","F4"]:
         var node:Button=affordance_buttons[form_id]
         if not node.visible:continue
-        var center:Vector2=node.position+node.size*.5
-        var guard:=0
-        while guard<3:
-            var crowded:=false
-            for other in shown:
-                if center.distance_to(other)<52.:
-                    center+=Vector2(-64.,0.) if form_id=="F2" else Vector2(0.,64.)
-                    crowded=true
-                    break
-            if not crowded:break
-            guard+=1
-        shown.append(center)
-        node.position=center-node.size*.5
+        ids.append(form_id)
+        centers.append(node.position+node.size*.5)
+    for _pass in 8:
+        var moved:=false
+        for i in ids.size():
+            for j in range(i+1,ids.size()):
+                var gap:Vector2=centers[j]-centers[i]
+                var dist:float=gap.length()
+                if dist>=48.:continue
+                var dir:Vector2=gap/dist if dist>0.5 else Vector2(1. if j%2==0 else 0.,0. if j%2==0 else 1.)
+                var push:float=(48.-dist)*.5+1.
+                centers[i]-=dir*push
+                centers[j]+=dir*push
+                moved=true
+        if not moved:break
+    for i in ids.size():
+        var node2:Button=affordance_buttons[ids[i]]
+        node2.position=centers[i]-node2.size*.5
 
 func update(dt:float)->void:
     place_affordances()

@@ -75,10 +75,11 @@ um novo sistema de física.
 parte do corpo que ela usa (ex.: o ícone de duas mãos segurando, acima do
 quadril).
 
-- **Opacidade baixa.** Os ícones não poluem o quadro: opacidade reduzida em
-  repouso (recomendado: alfa ~0,35–0,50, a fixar na implementação; o valor
-  exato é [AUTORIA], o princípio "baixo o bastante para não poluir, alto o
-  bastante para ser legível" é [FIXO]).
+- **Opacidade baixa.** Os ícones não poluem o quadro: opacidade de repouso
+  **0,60** (glifo ~28 px dentro do quadrado de 44 px). A faixa 0,35–0,50 foi
+  rejeitada no aparelho (S25, ZIP `a3c6f69`). O princípio "baixo o bastante
+  para não poluir, alto o bastante para ser legível" continua [FIXO]; o valor
+  0,60 é a autoria aprovada nessa rejeição.
 - **Área de toque.** Cada ícone tem área de toque de 44×44 px — o mesmo
   tamanho do botão do canto superior direito hoje
   (`gameplay_ui_controller.gd:219`, `center.size=Vector2(44,44)`). O glifo
@@ -199,17 +200,16 @@ abrir continua sendo ligado.
 
 ## 3. O comportamento: escolher, travar, soltar, trocar
 
-### 3.1 Escolher uma opção esconde as outras
+### 3.1 Escolher uma opção mantém as outras visíveis e esbatidas
 
-[FIXO] Ao tocar num ícone de opção:
+[FIXO] Decisão do dono (2026-12-08): a troca direta é um toque. Ao tocar num ícone:
 
-1. As outras opções somem da cena imediatamente.
+1. As outras opções permanecem visíveis e esbatidas. Não somem.
 2. A forma definida pela opção passa a valer (quais mãos, onde, juntas ou
    separadas — §5).
 3. Aparecem a linha de limite e a instrução daquela interação (§4).
-4. Os ícones das outras opções só voltam quando a forma ativa for solta
-   (§3.4) ou quando a pose mudar (a troca de pose limpa tudo e
-   recalcula as opções da nova pose — §7.4).
+4. Tocar noutro ícone troca de forma. O controle × da linha solta. A troca
+   de pose limpa tudo e recalcula as opções (§7.4).
 
 ### 3.2 A forma trava as mãos
 
