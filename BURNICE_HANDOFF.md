@@ -1,6 +1,18 @@
 # Burnice — Handoff (ROSE 1.4.10)
 
-**Date:** 2026-12-08. **Branch:** `rose/buburosto-phase-2-2-refinement`. **Model commit:** `a8bb0f0`. **HEAD:** `93de207`. **Candidate ZIP:** `ROSE_1_4_10_Phase_2_2_Candidate_a8bb0f0.zip` (94,937,283 bytes, 279 files, SHA-256 `60fdb518ad795b578a56d06835774bb56dbfd19b56fccefad76906e089a34e74`). Not pushed. The Galaxy S25 has not run this ZIP.
+**Date:** 2026-12-08. **Branch:** `rose/buburosto-phase-2-2-refinement`. **HEAD:** `c4f9e76`. **Candidate ZIP:** `ROSE_1_4_10_Phase_2_2_Candidate_c4f9e76.zip` (94,946,298 bytes, 279 files, SHA-256 `49abcaa5c8ba9ba9cdebea7b0fc9106d94a3cfd3e35e0f4d97a917da815529f6`). Not pushed. The Galaxy S25 has not run this ZIP.
+
+## Round 3 (device notes on ZIP `a8bb0f0`)
+
+Three defects, measured against `burnice_base.blend`, `burnice_blow.blend` and `yuri_backshots.blend`. Headless numbers below are not device approval.
+
+1. **Iris.** `export_burnice.py` turned toon trees into Principled and left `eyes.012` as a procedural gradient. glTF wrote it unlit with no colour, so the authored `eye_bake` from `7b2549b` was gone. The eye-island UVs in the new GLB were the source UVs shifted by exactly (−0.5, +0.5) in glTF space from that older file. The export now shifts those loops by +0.5/+0.5 in Blender and embeds `eye_bake` (512²). After re-export the UV range matches the older GLB (`u` 0.0148–0.9422, `v` 0.0042–0.9639) and Godot imports `eyes.012` with an albedo texture. Sclera and lashes are the source RGB again, not unlit-empty. Pose slices at z=0.50, 0.90, 1.00, 1.35, 1.40 and 1.50 still match the viewport bake. `clothes.061` still uses `体.png`.
+
+2. **Piece direction.** In both reference scenes the shaft is Blender +Z, length 0.139 m (`yuri_backshots` `penis.001`) and 0.147 m (`burnice_blow` `penis.comdom`). The glTF keeps that as +Y under an armature scale of 0.416, so in pivot space the glare sat at about +Y 0.06 m while the tip marker and every approach use −Z (`marker` dot −Z was already 1). `_align_piece_model` rotates −90° about X and scales the glans onto `TIP_LENGTH` (0.141). After that, the glare extreme is at the tip marker (z=−0.1269 at erection scale 0.9).
+
+3. **Camera.** Reference backshots camera is 1.13–1.57 m from the body, 45 mm, FOV 43.6°. On the baked rest the head was outside the frame: chair ndc y −0.67 at 0.77 m, prone −0.05 at 0.77 m, stand −0.18 at 0.65 m, rear −0.03 at 1.26 m. `pull` only moves the eye. After: chair 1.96 m (head y 0.07), prone 1.67 m (0.20), stand 1.47 m (0.06), rear 1.61 m (0.09). Oral and chest_close were left as the close shots (head already inside).
+
+`character_lifecycle_test.gd` finished with an empty error list. `piece_size_deprecation_test.gd` reported 0 failures. `adult_position_test.gd` still fails the same three oral checks with and without these edits (`cara` −0.414, chest scale not above 1.001, piece base above the 0.78 line). Those are not from this round. BUBUROSTO was not edited.
 
 ## Project
 
@@ -53,7 +65,7 @@ Godot 4.7.2, after reimport: validator errors 0. In-game rest, Burnice selected:
 
 ## Task for the next AI
 
-The model fix is on this branch. The owner still has to judge it on the Galaxy S25. Do not start batches 4–11 in this task.
+Round 3 (iris, piece axis, station distance) is on this branch. The owner still has to judge the candidate ZIP on the Galaxy S25. Do not start batches 4–11 in this task.
 
 ## Refactoring state (not this task)
 
