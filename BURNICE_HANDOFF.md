@@ -1,6 +1,10 @@
 # Burnice — Handoff (ROSE 1.4.10)
 
-**Date:** 2026-12-08. **Branch:** `rose/buburosto-phase-2-2-refinement`. **Game commit:** `66dd2e6` (channel `461d6c4`, aim `7376bd8`, Burnice-only `66dd2e6`). **Candidate ZIP:** `ROSE_1_4_10_Phase_2_2_Candidate_66dd2e6.zip` (94,986,222 bytes, 282 files, SHA-256 `9288e7f1c722e6fb5bda68a99b1c2c32b0ad84b6029c69ff48793b5cb650ef6e`). Headless only. The Galaxy S25 has not run this ZIP.
+**Date:** 2026-12-08. **Branch:** `rose/buburosto-phase-2-2-refinement`. **Game commit:** `2907822` (contact `66dd2e6`, painted detail and soft-tissue follow `2907822`). **Candidate ZIP:** `ROSE_1_4_10_Phase_2_2_Candidate_2907822.zip` (94,917,357 bytes, 282 files, SHA-256 `75bf110d3d68cfee38dcf4aa915800ed489ed7e7f5ad239b159113c03beb2d7f`). Headless only. The Galaxy S25 has not run this ZIP.
+
+## Painted detail and soft-tissue follow (Burnice)
+
+Recovered from the uncommitted tree on top of `4194793`. The `edd9464` ZIP was not on disk. `export_burnice.py` copies `UVMap.002` onto the first UV layer and keeps the source mouth and cloth colour when that RGB is the colour itself. `burnice.glb` is 9,387,544 bytes. A 1.75 Hz lag (`SOFT_HZ` 1.75, zeta 0.25, 10 mm full lag) writes only `breast_press_l`, `breast_press_r` and `hip_press`. On the main-scene boot those shapes moved 88, 88 and 190 vertices, peaks 6.1, 6.1 and 6.3 mm. No bone write. BUBUROSTO stays on the previous lag. `burnice_base.blend` was not edited. Import and `main.tscn` opened with 0 `SCRIPT ERROR`. That is not device approval.
 
 ## Contact opening (Burnice)
 
