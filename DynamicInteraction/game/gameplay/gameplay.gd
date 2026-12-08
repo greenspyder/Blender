@@ -43,6 +43,7 @@ var contacts:=Persist.new()
 var stick_id:=-99
 var stick_wish:=Vector2.ZERO
 var drag_side:=0
+var _low_chest_latched:=false
 const PINNED_DRAG:=-3
 const PINNED_SECOND:=-5
 var haptics_enabled:=false
@@ -769,7 +770,10 @@ func tick(dt:float)->void:
             # Less flexion keeps the trunk inside the band and lifts the head.
             request.lumbar=Vector3(14.,0.,0.)
             request.chest=Vector3(14.,0.,0.)
-            request.head=Vector3(8.,40.,0.)
+            # Yaw +40 left face_up ~ -0.40. The turn that lifts the face is
+            # the negative yaw; +100 fights it and the head flips. -70 is
+            # the side that clears the floor. Trunk is untouched.
+            request.head=Vector3(28.,-70.,0.)
     if positions.id=="chair_lean":
         # Variante da cadeira (N3/V2): ajoelhada, tronco quase horizontal
         # sobre o encosto. O encosto segura os antebracos e o peito. Os
@@ -1010,6 +1014,8 @@ func fit_floor_reference(kneeling:bool,lift_only:=false)->void:
 
 func adjust_reference(dt:float)->void:
     super(dt)
+    if positions.id!="low_front":
+        _low_chest_latched=false
     # S25 feedback item 2: o deslocamento da referencia pelo
     # `support_response` foi desligado (ver o comentario original do item
     # 2: realimentacao que bombeava as poses em pe). Uma restauracao
@@ -1072,7 +1078,18 @@ func adjust_reference(dt:float)->void:
         preview.arm_r=Vector3(150.,120.,0.)
         preview["swing_l"]=Vector3(0.,0.,0.)
         preview["swing_r"]=Vector3(0.,0.,0.)
-        preview.chest=Vector3(0.,-8.,0.)
+        # Yaw stays 0 until the chin is up. A negative request during
+        # entry leaves that basin and the chest runs to +30. Once the
+        # face is up the cold hold is about -6°, and it stays latched
+        # so a later dip in face_up does not flip the request back to 0.
+        preview.chest=Vector3(0.,0.,0.)
+        if core!=null and core.bodies.has("head") and core.bodies.head.global_basis.z.dot(Vector3.UP)>0.90:
+            _low_chest_latched=true
+        if _low_chest_latched:
+            preview.chest=Vector3(0.,-6.,0.)
+        # Same chin-up request as oral. Without it the neck sits on the
+        # +28 stop and the hand never reaches the shaft.
+        preview.head=Vector3(-30.,0.,0.)
     elif positions.id=="chest_close" and not recovering:
         preview.head+=Vector3(-14.,0.,0.)
         if _is_burnice():

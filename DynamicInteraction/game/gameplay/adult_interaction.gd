@@ -155,7 +155,7 @@ const BUBUROSTO_ANCHORS:={
 # introitus é o fundo da fenda em Y 1,03–1,08 (média de 5 verts, X=0) e
 # os seios são os centróides dos mamilos; os glúteos são os centróides
 # da região das nádegas. O mapeamento R_x(147°) da rodada 1 preservava
-# os offsets métricos da BUBUROSTO, mas a perna da Burnice (1,069 m vs
+# os offsets métricos da BUBUROSTO, mas a perna da Burnice (0,972 m vs
 # 0,846 m) e o referencial da pelve dela são outros: a vaginal mapeada
 # caía 45–93 mm do introitus e a breast_l do fallback da Rosé ~17 cm
 # atrás e ~19 cm abaixo do seio — a peça nunca alcançava a vagina.
@@ -1899,6 +1899,62 @@ func step(dt:float)->void:
 	_reactions(dt)
 	_saliva_step(dt)
 	_follow_oral_grip(dt)
+	_burnice_head_limit()
+	_burnice_chin_up(dt)
+	_burnice_prone_face(dt)
+
+func _burnice_head_limit()->void:
+	if not _is_burnice() or game==null or core==null or game.profile==null:return
+	# Oral yaw has to stay at the neck's 40° stop. Wider than that, the
+	# chin-up pull walks the head around yaw and the pitch leaves -30.
+	# Prone needs the wider stop: yaw 40 still points the face at the floor.
+	var want:=110. if str(game.positions.id)=="prone" else 40.
+	if absf(game.profile.head_limit.y-want)<1. and absf(core.profile.head_limit.y-want)<1.:return
+	var lim:=Vector3(28.,want,15.)
+	game.profile.head_limit=lim
+	if game.get("solver")!=null and game.solver.profile!=null:
+		game.solver.profile.head_limit=lim
+	core.profile.head_limit=lim
+	core.update_limits("head")
+
+func _burnice_chin_up(dt:float)->void:
+	if not _is_burnice() or game==null:return
+	if str(game.positions.id)!="low_front":return
+	if _form_head_owns():return
+	if core==null:return
+	var id_b:int=int(core.ids.get("head",-1))
+	if id_b<0:return
+	var local_b:Vector3=Vector3(0.,.16,0.)*float(core.leg)
+	var crown_b:Vector3=_bone_point("head",local_b)
+	var face_axis:Vector3=_bone_frame("head").basis.z.normalized()
+	var head_x:Vector3=_bone_frame("head").basis.x.normalized()
+	var chest_x:Vector3=_bone_frame("chest").basis.x.normalized()
+	# Crown along -face is a pitch torque (chin up). A chest-axis pull
+	# rolls the neck onto the stop and the yaw walks off.
+	var back:Vector3=-face_axis*.12*float(core.leg)+Vector3.UP*.02*float(core.leg)
+	core.apply_grip("head",local_b,crown_b+back,dt)
+	# Nose along head +X is a yaw torque with no pitch. Chest X is not
+	# head X once the neck is pitched, and that mix killed the chin.
+	var yaw_err:float=face_axis.dot(chest_x)
+	if absf(yaw_err)<.02:return
+	var nose_l:Vector3=Vector3(0.,.02,.10)*float(core.leg)
+	var nose:Vector3=_bone_point("head",nose_l)
+	var fix:Vector3=-head_x*clampf(yaw_err,-.35,.35)*.04*float(core.leg)
+	core.apply_grip("head",nose_l,nose+fix,dt)
+
+func _burnice_prone_face(dt:float)->void:
+	if not _is_burnice() or game==null or str(game.positions.id)!="prone":return
+	if core==null:return
+	var face_up:float=_bone_frame("head").basis.z.dot(Vector3.UP)
+	if face_up>=0.02:return
+	var id:int=int(core.ids.get("head",-1))
+	if id<0:return
+	# Negative yaw is the side that lifts the face. Stop at horizontal
+	# so the pull does not wind past the joint and flip the head.
+	var local:Vector3=Vector3(.12,0.,0.)*float(core.leg)
+	var at:Vector3=_bone_point("head",local)
+	var yaw:Vector3=_bone_frame("head").basis.z.normalized()
+	core.apply_grip("head",local,at+yaw*.06*float(core.leg),dt)
 
 func _oral_box_ok(zone:Dictionary,scale_lim:=1.)->bool:
 	if zone.is_empty():return false
@@ -2035,29 +2091,38 @@ func _follow_near(zone:Dictionary)->float:
 ## Inclinação da cabeça: a coroa é puxada para o eixo, sem escrever no osso.
 ## O ganho e a antecipação crescem com o movimento real, para a boca acompanhar.
 func _lean(kind:String,zone:Dictionary,dt:float)->void:
-	# REVERSAO R3 (C5): ver _attached_contact. O _lean e catraca por
-	# desenho (o alvo e sempre a coroa + um offset para o tip): com o
-	# olho solto ele arrastou a cabeca 0,197 m em 20 ciclos no hotfix.
-	if _pose_active() or _viewing_free():
-		lean=move_toward(lean,0.,dt*LEAN_EASE)
-		return
-	# Burnice oral: the pose already asks for -30° (clamped at 28°). The
-	# crown grip was pitching her face past that request, toward the
-	# ceiling, and the shaft followed off her hand. The pose owns the head.
-	if _is_burnice() and kind=="oral" and _posed():
+	# Burnice oral stations. The reference already asks for -30°, but the
+	# neck spring (~4 N·m against a 60° error) loses to the chin-down stop.
+	# A crown pull along world up is parallel to the head's +Y and makes no
+	# pitch moment. Pull the crown back along the face axis — that is the
+	# moment that puts the chin on the request. low_front carries a pose
+	# key, so this runs before the pose-active return below.
+	if _is_burnice() and kind=="oral" and game!=null and str(game.positions.id)=="oral":
+		# Ramped, and only once the mouth is in contact. A full pull from
+		# the first frame walks yaw into the 40° stop and the pitch never
+		# reaches the -30 request.
 		if _form_head_owns():
 			lean=move_toward(lean,0.,dt*LEAN_EASE)
 			return
-		var want_short:=.35
+		var want_short:=1.
 		lean=move_toward(lean,want_short,dt*LEAN_EASE)
 		if lean<=.01:return
 		var id_b:int=int(core.ids.get("head",-1))
 		if id_b<0:return
 		var local_b:Vector3=Vector3(0.,.16,0.)*float(core.leg)
 		var crown_b:Vector3=_bone_point("head",local_b)
-		var toward_b:Vector3=(tip.global_position-crown_b).normalized()
-		if toward_b.length_squared()<.0001:return
-		core.apply_grip("head",local_b,crown_b+toward_b*.006*core.leg*lean,dt*.22*lean)
+		var face_axis:Vector3=_bone_frame("head").basis.z.normalized()
+		var back:Vector3=(-face_axis*.12+Vector3.UP*.02)*float(core.leg)
+		core.apply_grip("head",local_b,crown_b+back*lean,dt*lean)
+		return
+	if _is_burnice() and kind=="oral" and game!=null and str(game.positions.id)=="low_front":
+		lean=move_toward(lean,0.,dt*LEAN_EASE)
+		return
+	# REVERSAO R3 (C5): ver _attached_contact. O _lean e catraca por
+	# desenho (o alvo e sempre a coroa + um offset para o tip): com o
+	# olho solto ele arrastou a cabeca 0,197 m em 20 ciclos no hotfix.
+	if _pose_active() or _viewing_free():
+		lean=move_toward(lean,0.,dt*LEAN_EASE)
 		return
 	var want_lean:=1. if kind=="oral" else (.18 if zone_mode=="vaginal" else .45)
 	lean=move_toward(lean,want_lean,dt*LEAN_EASE)
