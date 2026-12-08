@@ -54,16 +54,9 @@ const DECAY:=7.
 const AIM_EASE:=9.
 const AIM_GAIN:=.30
 const GRAB_EASE:=14.
-const DEPTH_GRAIN:=60.
-const DEPTH_MIN:=-.06
-const DEPTH_MAX:=.26
-const DEPTH_REST:=.59
-const BASE_REACH:=.13
-const REACH_MAX:=.85
 const ERECTION_MIN:=.90
 const ERECTION_MAX:=1.18
 const ERECTION_RATE:=.55
-const PRESENT_EASE:=7.
 const LEAN_EASE:=2.2
 # Ritmo de sucção, respiração e climax. Tudo visual, sem escrita nos ossos.
 const SUCK_BASE:=2.2
@@ -103,7 +96,6 @@ const ORAL_STROKE_RATE:=2.1
 const AUTO_INSERT_RATE:=.22
 const AUTO_STROKE_AMP:=.016
 const AUTO_STROKE_RATE:=3.2
-const MANUAL_INSERT_GAIN:=.0011
 const INSERT_PAST:=.068
 const ORAL_GAPE_MIN:=.62
 const ORAL_GAPE_SOFT:=.34
@@ -214,7 +206,6 @@ var aim:=Vector2.ZERO
 var aim_target:=Vector2.ZERO
 var last_tip:=Vector3.ZERO
 var speed:=0.
-var sway:=0.
 var erection:=0.
 var lean:=0.
 # Tamanho da peça (slider do usuário, 1,0 = normal, até 1,5): multiplica
@@ -234,11 +225,8 @@ var _resolve_position_id:=""
 var contact_us_sum:=0
 var contact_us_count:=0
 var contact_resolve_us_max:=0
-# Contadores do resolvedor (diagnostico): ticks em que a varredura bloqueou,
-# a haste empurrou (e o total em mm) e o clamp de deslocamento atuou.
-var contact_resolve_blocked:=0
-var contact_resolve_pushed:=0
-var contact_resolve_pushed_mm:=0.0
+# Contador do resolvedor (diagnostico): ticks em que o clamp de
+# deslocamento atuou.
 var contact_resolve_clamped:=0
 # R5 dent: alvos por tick (m, recomputados em _resolve_piece) e valores
 # suavizados (m) por regiao ("oral","vaginal","breast","glute").
@@ -302,7 +290,6 @@ var oral_gape:=0.
 # O morph abre lábios e filtrum; o centro da região medida cai acima da boca. O
 # centro da abertura real dos lábios em repouso/aberto fica abaixo disso.
 const MOUTH_DROP:=.008
-const ORAL_EYE_CLEARANCE:=.038
 const ORAL_UP_LIMIT:=.034
 const ORAL_DOWN_LIMIT:=.034
 const ORAL_SIDE_LIMIT:=.038
@@ -753,14 +740,6 @@ func _build_hud()->void:
 func blocks_input(pixel:Vector2)->bool:
 	return false
 
-func Reseta()->void:
-	ease_morphs.clear()
-	for logical in face:
-		if not logical.begins_with("blink"):_apply_morph(face[logical],0.)
-	for side in ["blink_l","blink_r"]:
-		if face.has(side):_apply_morph(face[side],0.)
-	_apply_defaults()
-
 func _build_procedural(skin_material:StandardMaterial3D)->void:
 	var shaft:=MeshInstance3D.new()
 	var capsule:=CapsuleMesh.new()
@@ -969,11 +948,6 @@ func pin_station_piece()->void:
 func _viewing_free()->bool:
 	return game!=null and game.framing!=null and bool(game.framing.view_free)
 
-## Ponto que a pose pode olhar. No passeio livre é a estação, nunca a lente.
-func _view_anchor()->Vector3:
-	if _viewing_free() and _station():return game.framing.station_eye
-	return camera.global_position if camera!=null else Vector3.ZERO
-
 ## Posição com chave `pose` ativa. É o guarda que
 ## impede os puxões de corpo (grip/`_lean`/`_position_look`) de brigarem
 ## com a pose da estação. Medido na C6: trocar este guarda pelo estado
@@ -1105,14 +1079,6 @@ func rear_horizontal()->Vector3:
 	if posterior.length_squared()<=.0001:posterior=-_model_basis().z
 	if posterior.length_squared()<.0001:return Vector3.FORWARD
 	return posterior.normalized()
-
-func anchors()->Dictionary:
-	var result:Dictionary={}
-	for kind in ANCHORS:result[kind]=anchor(kind)
-	return result
-
-func _screen(kind:String)->Vector2:
-	return camera.unproject_position(anchor(kind))
 
 func _ray_distance(point:Vector3)->float:
 	var origin:=camera.global_position
@@ -1504,7 +1470,6 @@ func _resolve_piece()->void:
 		var sweep:=ContactQuery.sweep_segment(_resolve_prev_tip,desired,ContactQuery.TIP_RADIUS,shapes)
 		if sweep["blocked"]:
 			sweep_blocked=true
-			contact_resolve_blocked+=1
 			clamped=Vector3(sweep["point"])
 			if float(sweep["t"])<=0.0:
 				# O tip ja nasce penetrando: sai ao longo da normal, limitado
@@ -1579,8 +1544,6 @@ func _resolve_piece()->void:
 	# o limite de velocidade do retorno; a varredura ja e pulada em `entering`.
 	if not deepest.is_empty() and cavity_target and not entering:
 		var out:float=minf(float(deepest["penetration"]),ContactQuery.STEP_BUDGET)
-		contact_resolve_pushed+=1
-		contact_resolve_pushed_mm+=out*1000.0
 		pivot.global_position+=Vector3(deepest["normal"])*out
 	_resolve_prev_tip=tip.global_position
 	_finish_resolve(t0)
@@ -2409,36 +2372,6 @@ var _nudge_pose:=""
 var _nudge_age:=0.
 var _nudge_goal:={}
 
-func _nudge(role:String,local:Vector3,extra:Vector3,dt:float,gain:float)->void:
-	var body=core.bodies.get(role,null)
-	if body==null:return
-	var point:Vector3=body.global_position+body.global_basis*local
-	if not _nudge_goal.has(role):_nudge_goal[role]=point+extra
-	core.apply_grip(role,local,_nudge_goal[role],dt*gain)
-
-func _flat(v:Vector3)->Vector3:
-	v.y=0.
-	if v.length_squared()<.0001:return Vector3.BACK
-	return v.normalized()
-
-func _glance(dt:float,primary:Vector3,primary_m:float,secondary:Vector3,secondary_m:float)->void:
-	var id:int=int(core.ids.get("head",-1))
-	if id<0:return
-	if primary.length_squared()<.0001 or secondary.length_squared()<.0001:return
-	var local:=Vector3(0.,.14,0.)*float(core.leg)
-	var pull:Vector3=primary.normalized()*primary_m+secondary.normalized()*secondary_m
-	_nudge("head",local,pull*float(core.leg),dt,.16)
-
-func _glance_lens(dt:float,lift:float)->void:
-	if camera==null:return
-	var id:int=int(core.ids.get("head",-1))
-	if id<0:return
-	var local:=Vector3(0.,.14,0.)*float(core.leg)
-	var crown:Vector3=_bone_frame("head")*local
-	var toward:Vector3=_view_anchor()-crown
-	if toward.length_squared()<.0001:return
-	_nudge("head",local,toward.normalized()*.035*float(core.leg)+Vector3.UP*lift*float(core.leg),dt,.16)
-
 func _show_chest(amount:float)->void:
 	for name in CHEST_MORPHS:
 		if morph_cache.has(name):ease_morphs[name]=maxf(float(ease_morphs.get(name,0.)),amount)
@@ -2623,10 +2556,6 @@ const HAND_ID_TOUCH:=-42
 ## os ids de toque do jogador (>=0 ou -99). Ressalva (mesma classe do D7
 ## do item 2): o fallback de _hand() cunharia -50 com hand_counter=10 —
 ## hoje sem call site, como no item 2; se um dia voltar a ser usado, os
-## ids fixos tem de sair do alcance dele. O lado segue a convencao do
-## jogo, como o driver: "l" = a mao que pressiona breast_l/glute_l.
-const HAND_ID_PARTNER_L:=-50
-const HAND_ID_PARTNER_R:=-51
 ## Modo POV do titjob (V11) e do prone (V4): com partner_hands=true, nas
 ## poses `chest` e `prone` as maos de apresentacao sao as flutuantes do
 ## parceiro, nao as dela — mesmos alvos e curls medidos; as maos dela
@@ -2638,18 +2567,6 @@ func _hand(point:Vector3,normal:Vector3,curl:float,id:int=-1,side:String="")->Di
 		hand_counter=(hand_counter+1)%900
 		id=-40-hand_counter
 	return {"id":id,"point":point,"normal":normal,"curl":curl,"aperture":.8,"slide":Vector3.ZERO,"tangent":camera.global_basis.x,"on_surface":true,"pixel":camera.unproject_position(point),"side":side}
-
-## Atalho para as maos flutuantes do parceiro: mesmo `side` do loop, ids
-## proprios (-50/-51) para o `procedural_hands.sync` as seguir como slots
-## separados — sem braco, sem gravidade, sem acoplamento. A chave "mesh"
-## diz ao sync que o slot usa a malha do Sketchfab, nunca a geometrica.
-## (S25 round 3: nao ha mais atalho para as maos DELA — a mao dela e a
-## mao real dela, levada ao alvo por _follow_oral_grip; o caminho
-## flutuante para ela foi removido, nao so desativado.)
-func _hand_partner(point:Vector3,normal:Vector3,curl:float,side:float)->Dictionary:
-	var d:=_hand(point,normal,curl,HAND_ID_PARTNER_L if side<0. else HAND_ID_PARTNER_R,"l" if side<0. else "r")
-	d["mesh"]="sketchfab"
-	return d
 
 func _apply_morph(name:String,value:float)->void:
 	for item in morph_cache.get(name,[]):
