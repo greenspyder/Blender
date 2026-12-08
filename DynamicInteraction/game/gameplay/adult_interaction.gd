@@ -20,7 +20,7 @@ extends Node3D
 signal satisfaction_full
 signal ejaculated
 
-const DefaultPieceScene=preload("res://assets/dih.glb")
+const DefaultPieceScene=preload("res://assets/penis_burnice.glb")
 ## R5 (D3): consulta compartilhada de contato (ponto/segmento vs capsula /
 ## elipsoide, com dados por personagem). Geometria pura: nao move o corpo.
 const ContactQuery=preload("res://gameplay/contact_query.gd")
@@ -36,7 +36,9 @@ const TILT_POSED:=47.
 # Comprimento do marcador e altura fixa do tip na estação oral. O tip fica
 # sempre à mesma altura no quadro, então a ereção não passeia o glans pelo
 # rosto; só o ângulo se ajusta ao comprimento.
-const TIP_LENGTH:=.146
+# Medido na glande do penis_burnice.glb (ponta em -0,1405 m, haste até
+# +0,058 m); a gotinha CUM vai 14 mm além da glande e não conta.
+const TIP_LENGTH:=.141
 const TIP_RISE:=.10
 # Altura do tip no decote em chest_close (S25 round 4): fração de `leg`
 # acima do ponto médio dos seios, ao longo do "up" do peito. Com 0,08
@@ -208,9 +210,10 @@ var last_tip:=Vector3.ZERO
 var speed:=0.
 var erection:=0.
 var lean:=0.
-# Tamanho da peça (slider do usuário, 1,0 = normal, até 1,5): multiplica
-# comprimento e grossura proporcionalmente. Só escala visual; ossos e
-# colisores não mudam. Material da pele, para o brilho branco do aumento.
+# Tamanho da peça DEPRECIADO (integração Burnice, decisão do dono): o slider
+# foi removido e a peça usa sempre o tamanho do modelo (penis_burnice.glb).
+# A variável fica travada em 1,0 por compatibilidade; `set_piece_size`
+# ignora o valor. Só escala visual; ossos e colisores não mudam.
 var piece_size:=1.
 var skin_material:StandardMaterial3D=null
 # Movimento do tip e acompanhamento da cabeça no contato oral.
@@ -537,10 +540,10 @@ func _build_mesh()->void:
 ## A ereção é só escala visual do conjunto. Ossos e colisores não mudam. O
 ## marcador do tip acompanha o comprimento, senão a malha cresce por baixo dele
 ## e o glans passeia pelo rosto na estação.
-## Tamanho da peça (slider): multiplica comprimento e grossura
-## proporcionalmente. Brilho branco (V10, P-7 — floreio no instante da
-## alteração de tamanho): ao aumentar a peça ela ganha um brilho branco,
-## proporcional ao aumento; no tamanho normal não há emissão.
+## Tamanho da peça depreciado: o multiplicador é sempre 1,0 (sem slider).
+## Brilho branco (V10, P-7 — floreio no instante da alteração de tamanho):
+## sem aumento não há emissão; o código fica para o caso de o tamanho
+## voltar a variar. Não afeta cena de modelo (só o procedural).
 func _erect()->void:
 	if form==null:return
 	var length:=lerpf(ERECTION_MIN,ERECTION_MAX,erection)*piece_size
@@ -553,11 +556,10 @@ func _erect()->void:
 		skin_material.emission=Color.WHITE
 		skin_material.emission_energy_multiplier=glow
 
-## Slider de tamanho da peça (1,0 = normal, até 1,5). Proporcional:
-## comprimento e grossura crescem juntos.
-func set_piece_size(v:float)->void:
-	piece_size=clampf(v,1.,1.5)
-	_erect()
+## Tamanho da peça depreciado (integração Burnice): sem slider, a peça fica
+## sempre em 1,0. Mantido por compatibilidade; o valor é ignorado.
+func set_piece_size(_v:float)->void:
+	pass
 
 func _make_spray()->GPUParticles3D:
 	var node:=GPUParticles3D.new()

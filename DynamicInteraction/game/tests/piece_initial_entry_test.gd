@@ -53,7 +53,7 @@ func run()->void:
 	var adult:Node=g.adult
 
 	# 1. Estado inicial não inserido, alinhado ao alvo e sem satisfação ----
-	check(adult.model_scene!=null,"peça usa geometria customizada (dih.glb)")
+	check(adult.model_scene!=null,"peça usa geometria customizada (penis_burnice.glb)")
 	check(adult.form.get_child_count()>0,"malha da peça foi instanciada em Form")
 	for pos in ["oral","low_front","rear","chair","stand_lean","prone"]:
 		adult.satisfaction=0.
