@@ -1,6 +1,20 @@
 # Burnice — Handoff (ROSE 1.4.10)
 
-**Date:** 2026-12-08. **Branch:** `rose/buburosto-phase-2-2-refinement`. **Game commit:** `c4f9e76`. **Candidate ZIP:** `ROSE_1_4_10_Phase_2_2_Candidate_c4f9e76.zip` (94,946,298 bytes, 279 files, SHA-256 `49abcaa5c8ba9ba9cdebea7b0fc9106d94a3cfd3e35e0f4d97a917da815529f6`). Not pushed. The Galaxy S25 has not run this ZIP.
+**Date:** 2026-12-08. **Branch:** `rose/buburosto-phase-2-2-refinement`. **Game commit:** `86fa2bd` (affordances `79bc0f2`, test `86fa2bd`). **Candidate ZIP:** `ROSE_1_4_10_Phase_2_2_Candidate_86fa2bd.zip` (94,961,513 bytes, 281 files, SHA-256 `064c8ebadf29f18d6525fbdbc89dd955d933a2590750e21fe56a5a7198806e91`). Not pushed. The Galaxy S25 has not run this ZIP.
+
+## Affordances (spec `docs/AFFORDANCES.md` at `3de8d84`)
+
+Implemented on top of the Burnice candidate. Headless only — not device approval.
+
+- Eye at the top-right, 44×44, `center` moves left by 52 px. Eye open by default and stored in `ui/affordances_visible`. It hides icons, the limit line and the instruction. It does not release a form and the direct grab does not read it.
+- Forms F1–F5 per the pose table. Choosing one hides the others and injects partner hands (`-60`/`-61`) into `hand_contacts()`, or, for F4, draws the piece travel from the retreat point to full insert. The line is a HUD control, not a mesh.
+- E/D buttons, `add_side_button`, `place_sides` and `refresh_lock` are gone. `toggle_contact_lock` stays as the internal side lock for the direct grab.
+- Opening the panel releases the form. Pose changes still release it through `cancel_gestures`.
+- F3 head travel was not in the code. The line is ±0.045 m along the direction from the mouth to the camera. The single hand uses `side` `"r"` (oral has no `_l`/`_r` suffix — still open). A non-zero gesture calls the existing `apply_grip("head")`; at rest it does not.
+- E=left / D=right was not re-probed. No form uses that index.
+- Piece axis, measured on Burnice after the pose bake: on every station the tip marker dots the target at 0.98–1.0 and the mesh reaches that marker (extent 0.127 m along the shaft). It is not aiming at the floor. `chest_close` stays on the chest-up axis (shaft y ≈ 0.95) by the existing cleavage rule. No placement change in this round.
+- Soft regions: a damped lag writes only existing `breast_press_*` / `hip_press` morphs and falls back to 0 when the body is still. No new solver, no bone write, Active Body unchanged. Not compared with a Blender soft-body cache.
+- `s25_affordances_test.gd` T1–T9 passed (0 failures) on the run after the quiet-window wait. `direct_touch_test.gd` and `adult_gameplay_test.gd` passed. `adult_position_test.gd` still fails the same 6 checks on this commit and on `3de8d84` (mouth open, chest breath, tip above the chin, base in frame, glute morphs). `s25_partner_hands_test.gd` still fails the prone `-50`/`-51` check because `_presentation_hands()` returns `[]` (appendix A2). Those assertions were not edited.
 
 ## Round 3 (device notes on ZIP `a8bb0f0`)
 
