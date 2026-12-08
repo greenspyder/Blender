@@ -41,15 +41,15 @@ On the S25 (ZIP `6a23a24`), **breasts, torso, neck, anus and vagina are STILL wr
 
 - Branch `rose/buburosto-phase-2-2-refinement`, checkout `~/workspace/rose-1.4.10/phase-2-1-2/proj-5802/`, HEAD **`11f4db2`** (Batch 1 only — dead-code removal in `adult_interaction.gd`, −83 lines).
 - Batches 2–11 were NEVER done: removals in `gameplay/`, `rig/`, `cloth/`; extractions; context comments; deprecated branches; **affordances** (low-opacity icons over body parts, eye toggle top-right, two-handed forms, white range line, remove E/D "prender" buttons) and **joystick orbits camera + redefined top-right return-to-default button**. Spec: `~/workspace/rose-1.4.10/phase-2-2/CONTROL_INTERFACE_DESIGN.md` §8.
-- **Owner's order, narrowed (2026-12-08 11:48): focus ONLY on fixing the Burnice model for now.** No merge, no refactoring batches. The merge of `rose/burnice-integration` into `rose/buburosto-phase-2-2-refinement` and batches 2–11 are deferred to later — the model fix comes first, on the burnice branch.
+- **Owner's order, revised (2026-12-08 11:49): complete refactoring batches 2–11 and merge Burnice, so the work starts from a more refactored point.** The model fix remains the focus, but it lands on the refactored + merged tree. (An earlier narrowing to "model fix only" was superseded by this order.)
 
-## Task for the next AI (narrowed scope — model fix ONLY)
+## Task for the next AI (refactor first, then merge, then model fix)
 
-1. **Diagnose WHY the Godot model is wrong.** Source (`.blend`) vs Godot (`burnice.glb`, in-game). Check: GLB export (modifiers, scale, armature, export pose), Godot import settings, skeleton/bone rest poses, pose-solver targets, Active Body segments/radii (`burnice_muscles.tres`), materials, lighting. Focus: breasts, torso, neck, anus, vagina. Deliver measured cause(s) with evidence (numbers + side-by-side renders). If a cause is a real import limitation, report what and why with evidence.
-2. **Fix the diagnosed causes** on the `rose/burnice-integration` branch. Work only on the Burnice model and what is needed to make it right in Godot. No merge with any other branch, no refactoring.
-3. **Verify headless and package** a new ZIP from a clean commit via `DynamicInteraction/package_integration.py` → `~/workspace/rose-1.4.10/phase-2-2/ROSE_1_4_10_Phase_2_2_Candidate_<short-hash>.zip`; verify extraction/import/main scene (0 `SCRIPT ERROR`).
-
-**Out of scope for this task:** merge into the refactoring branch and refactoring batches 2–11 (affordances, joystick camera, etc.). Deferred to later.
+1. **Complete refactoring batches 2–11** on `rose/buburosto-phase-2-2-refinement` (HEAD `11f4db2`, Batch 1 only): removals in `gameplay/`, `rig/`, `cloth/`; extractions; context comments; deprecated branches; affordances (icons + eye toggle + two-handed forms + white range line, remove E/D "prender" buttons) and joystick orbits camera + redefined top-right return-to-default button (spec: `CONTROL_INTERFACE_DESIGN.md` §8). Verify each batch with the relevant tests; never loosen a test.
+2. **Merge `rose/burnice-integration` into the refactored tree.** Resolve conflicts (mainly `adult_interaction.gd`, possibly `player_options.gd`). Keep the refactoring structure, reapply the integration's functional changes.
+3. **Diagnose WHY the Godot model is wrong** on the merged tree. Source (`.blend`) vs Godot (`burnice.glb`, in-game). Check: GLB export, Godot import, skeleton/bone rest poses, pose-solver targets, Active Body segments/radii (`burnice_muscles.tres`), materials, lighting. Focus: breasts, torso, neck, anus, vagina. Deliver measured cause(s) with evidence (numbers + side-by-side renders). If a cause is a real import limitation, report what and why with evidence.
+4. **Fix the diagnosed causes** on the merged tree. The Burnice model is the focus — it is what the owner will judge on the S25.
+5. **Verify headless and package** a new ZIP from a clean commit via `DynamicInteraction/package_integration.py` → `~/workspace/rose-1.4.10/phase-2-2/ROSE_1_4_10_Phase_2_2_Candidate_<short-hash>.zip`; verify extraction/import/main scene (0 `SCRIPT ERROR`).
 
 ## Pending decisions for Lucas
 
