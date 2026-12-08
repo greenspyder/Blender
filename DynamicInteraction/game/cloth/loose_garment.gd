@@ -18,7 +18,6 @@ var last_fault:=""
 var update_count:=0
 var build_us:=0
 var last_bounds:=AABB()
-var sleeping_time:=0.
 var clock:=0.
 var seal:=PackedVector3Array()
 

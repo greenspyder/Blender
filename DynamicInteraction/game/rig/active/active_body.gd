@@ -50,15 +50,8 @@ var recovery_phase:=1.
 ## (o `weight_assist` some) E pelo torque no joelho (0,6–5,6 N.m
 ## assentado).
 const GRAVITY_COMP_GAIN:=1.0
-const GRAVITY_COMP_COP_MARGIN:=0.01
-const GRAVITY_COMP_COP_LATERAL:=0.5
 const GRAVITY_COMP_CONTACT:=0.05
 const GRAVITY_COMP_SHIN_CONTACT:=0.10
-## Telemetria do ultimo `drive()`: torque aplicado por papel e se o
-## teto cortou. Nao entra em `applied_torque` (o `postural_memory`
-## usa aquele dicionario como medidor de saturacao da mola).
-var gravity_comp_torque:Dictionary={}
-var gravity_comp_capped:Dictionary={}
 ## P1: rampa de carga no chao. O `weight_assist` so some com o corpo
 ## assentado e deitado: desligar no meio da descida (canela cruzando
 ## 0,10 m com o corpo ainda em movimento) destravava o joelho ate o
@@ -75,9 +68,6 @@ var floor_load_ramp:=0.
 ## pelve (< 0,5 m/s). A rampa exige 0,15 s de quietude acumulada
 ## e decai devagar.
 var floor_quiet_time:=0.
-## P2 (porte S2): torque de tornozelo do balanco, somado a
-## compensacao de gravidade do tornozelo (zero ate a P2 medir).
-var _balance_foot_tau:Dictionary={"l":Vector3.ZERO,"r":Vector3.ZERO}
 ## Fração da força linear ainda admitida pelo chão. Desce devagar para um
 ## micro-salto da sola não cortar o tronco no mesmo quadro.
 var support_scale:=1.
@@ -483,81 +473,17 @@ func _segment_bottom_y(role:String)->float:
  var col:CollisionShape3D=body.get_child(0)
  return support_coordinate(col.shape,col.global_transform,Vector3.UP)
 
-## Momento da carga do tronco que uma perna carrega: forca vertical
-## (`share` x peso do tronco) no ponto do quadril daquela perna, mais
-## `share` x o momento do tronco em torno do ponto medio dos quadris.
-func _hip_load_moment(side:String,p:Vector3,share:float)->Vector3:
- var upper:=_upper_body_roles()
- var w:=0.
- for role in upper:
-  var b:RigidBody3D=bodies.get(role)
-  if b!=null:w+=b.mass
- var hip_p:=_joint_point("thigh_"+side)
- var hip_mid:=(_joint_point("thigh_l")+_joint_point("thigh_r"))*0.5
- return (hip_p-p).cross(Vector3(0.,-gravity*w*share,0.))+_gravity_moment(hip_mid,upper)*share
-
-## Pelve sobre o assento: a pelve esta apoiada e o ponto de apoio esta
-## bem acima do chao (o assento). Sem referencia ao `seat` aqui — o
-## `active_body` nao o conhece; o limiar 0,20 m separa chao (~0) de
-## assento (~0,5).
-func _pelvis_on_seat()->bool:
- var pel:Segment=bodies.get("pelvis")
- if pel==null or not pel.grounded:return false
- return pel.support_point.y>0.20
-
 func _apply_load_torque(parent_role:String,child_role:String,tau:Vector3)->void:
  var child:RigidBody3D=bodies.get(child_role)
  if child==null:return
  var budget:float=settings.max_torque[groups[child_role]]*clampf(float(gain.get(child_role,1.)),0.,1.)
- var capped:=false
  if budget>0. and tau.length()>budget:
   tau=tau.normalized()*budget
-  capped=true
- gravity_comp_torque[child_role]=tau
- gravity_comp_capped[child_role]=capped
  child.apply_torque(tau)
  var parent:RigidBody3D=bodies.get(parent_role)
  if parent!=null:parent.apply_torque(-tau)
 
-## Tornozelo limitado ao que a sola transmite: o centro de pressao
-## `r = (-tau.z, 0, tau.x) / F` e clampado ao retangulo da sola menos
-## a margem, com a lateral escalada por 0,5, e o torque e reconstruido
-## a partir do COP clampado (`mannequin.gd:1101`).
-func _apply_ankle_load_torque(side:String,tau:Vector3,load_n:float)->void:
- if load_n<=1.:return
- var foot:RigidBody3D=bodies["foot_"+side]
- var shin:RigidBody3D=bodies["shin_"+side]
- var a:=_joint_point("foot_"+side)
- var r:=Vector3(-tau.z,0.,tau.x)/load_n
- var b:=foot.global_transform.basis
- var bx:=Vector3(b.x.x,0.,b.x.z)
- var bz:=Vector3(b.z.x,0.,b.z.z)
- if bx.length_squared()<0.0001 or bz.length_squared()<0.0001:return
- bx=bx.normalized()
- bz=bz.normalized()
- var c:=foot.global_position
- var d:=Vector3(a.x+r.x-c.x,0.,a.z+r.z-c.z)
- var hx:float=maxf(profile.sole_half_width*leg-GRAVITY_COMP_COP_MARGIN,0.)*GRAVITY_COMP_COP_LATERAL
- var hz:float=maxf(profile.sole_half_length*leg-GRAVITY_COMP_COP_MARGIN,0.)
- var px:=clampf(d.dot(bx),-hx,hx)
- var pz:=clampf(d.dot(bz),-hz,hz)
- var p:=Vector3(c.x,0.,c.z)+bx*px+bz*pz
- var r2:=Vector3(p.x-a.x,0.,p.z-a.z)
- var tau2:=Vector3(r2.z*load_n,tau.y,-r2.x*load_n)
- var budget:float=settings.max_torque[groups["foot_"+side]]*clampf(float(gain.get("foot_"+side,1.)),0.,1.)
- var capped:=false
- if budget>0. and tau2.length()>budget:
-  tau2=tau2.normalized()*budget
-  capped=true
- gravity_comp_torque["foot_"+side]=tau2
- gravity_comp_capped["foot_"+side]=capped
- foot.apply_torque(tau2)
- shin.apply_torque(-tau2)
-
 func _gravity_compensation()->void:
- gravity_comp_torque.clear()
- gravity_comp_capped.clear()
- var upper:=_upper_body_roles()
  if floor_pose:
   # Joelho de chao RELIGADO em 1x (port-47). A quebra medida com
   # ele (joelho -3 graus em low_front->prone, port-29/30) era o
@@ -597,27 +523,8 @@ func _gravity_compensation()->void:
  # regressao de port-33 (observacao 18, postural 28) era o
  # artefato 16x; a 1x o efeito e menor mas ainda liquido
  # negativo. Ver PORT_IMPLEMENTATION.md.
- return
- # Juntas do tronco: cada uma segura a subarvore filha.
- for child in ["lumbar","chest","head","upper_l","upper_r","fore_l","fore_r"]:
-  var parent:String=profile.PARENTS[child]
-  var g:=_gravity_moment(_joint_point(child),_subtree_roles(child))*GRAVITY_COMP_GAIN
-  _apply_load_torque(parent,child,-g)
- # Quadris: metade do tronco cada.
- for side in ["l","r"]:
-  var hip_p:=_joint_point("thigh_"+side)
-  _apply_load_torque("pelvis","thigh_"+side,_gravity_moment(hip_p,upper)*0.5*GRAVITY_COMP_GAIN)
- # Perna ereta (joelho/tornozelo com o pe no chao): NAO portado.
- # Medido: na ROSE o ramo desestabiliza o agachamento (low_front):
- # o torque de joelho chega a 50 N.m e o de tornozelo a 32 N.m, o pe
- # sai do chao (0,64 m) e a pelve cai de 0,62 m para 0,14 m em 600 q
- # (serie port-18). No sandbox o agachamento equivalente (squat)
- # tambem nao se sustenta (README S2) — e la o pe tem inercia
- # rotacional x10 (`FOOT_INERTIA_SCALE`), que a ROSE nao tem e que
- # nao se pode portar sem tocar `make_segment`. O ramo fica
- # desligado; a carga em pe continua na mola + `weight_assist`.
- # (Ver PORT_PROBE_RESULTS.md.)
- return
+ # Ramo ereto removido (port-46): codigo morto apos o `return` acima;
+ # os torques de tronco/quadril pioravam a repetibilidade (perna ereta: port-18).
 
 # Entrada comum ao toque e a futuros efetuadores. A posição é local ao segmento.
 func apply_grip(role:String,local_point:Vector3,goal:Vector3,dt:float)->Dictionary:

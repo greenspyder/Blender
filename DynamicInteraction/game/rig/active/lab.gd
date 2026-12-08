@@ -169,13 +169,6 @@ func set_backrest_visible(value:bool)->void:
     backrest.visible=value
     backrest.get_child(0).set_deferred("disabled",not value)
 
-## Centro da borda superior do encosto, em mundo. Alvo de IK das maos
-## da variante `chair_lean`; cai para o assento se o encosto falta.
-func backrest_top()->Vector3:
-    if backrest==null:return seat.global_position if seat!=null else Vector3.ZERO
-    var half:Vector3=Vector3(0.60,0.58,0.08)*balance.length_scale*.5
-    return backrest.global_position+Vector3.UP*half.y
-
 func select_move(value:int)->void:
     automatic_movement=value
     movement=value
