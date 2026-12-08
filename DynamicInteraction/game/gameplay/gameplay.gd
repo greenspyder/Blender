@@ -102,6 +102,9 @@ func rig_front_sign()->float:
         _front_sign_for=who
     return _front_sign
 
+func _is_burnice()->bool:
+    return profile!=null and str(profile.character_id)=="burnice"
+
 func _ready()->void:
     preferences.load(PREF_PATH)
     var registered:Dictionary=character_catalog.entries()
@@ -693,6 +696,12 @@ func tick(dt:float)->void:
         $Model.position=Vector3.ZERO
     floor_entry_time+=dt
     var unloading:=1.-smoothstep(.8,1.85,floor_entry_time)
+    # Burnice (R2): o boot começava com o request de agachamento
+    # (quadril -56°/joelho 64°) nos primeiros 0,8 s e o desdobramento
+    # falhava em 3 de 4 corridas (joelho 62,7°, pelve -189 mm). O
+    # agachamento agora rampa a partir da pose atual por 2 s.
+    if _is_burnice():
+        unloading*=smoothstep(0.,2.,floor_entry_time)
     var kneeling:=composer.base==6
     var prone:=composer.base==8
     # A referência de bruços com apoio nos próprios joelhos (D1/R2) é da
@@ -715,8 +724,14 @@ func tick(dt:float)->void:
         # brigava com a geometria que o corpo encontra (joelho assentado
         # ~112°, flex_error −1,82 rad).
         if bubu:
-            request["hip_"+side]=Vector3(-12. if kneeling else (-86. if prone else -4.-52.*unloading),0.,0.)
-            request["knee_"+side]=Vector3(108. if kneeling else ((108.-44.*unloading) if prone else 8.+56.*unloading),0.,0.)
+            # Burnice (R2): o request em pé -4°/8° deixava o joelho
+            # dobrado 21,6° no bom assentamento (pelve -19 mm pela
+            # física, com pés plantados a perna tem de encurtar). Em pé
+            # ela pede 0°/0°; a BUBUROSTO mantém -4°/8°.
+            var stand_hip:=-4. if not _is_burnice() else 0.
+            var stand_knee:=8. if not _is_burnice() else 0.
+            request["hip_"+side]=Vector3(-12. if kneeling else (-86. if prone else stand_hip-52.*unloading),0.,0.)
+            request["knee_"+side]=Vector3(108. if kneeling else ((108.-44.*unloading) if prone else stand_knee+56.*unloading),0.,0.)
             request["ankle_"+side]=Vector3(-20. if kneeling or prone else 0.,0.,0.)
         else:
             request["hip_"+side]=Vector3(-12. if kneeling else -4.-(12. if prone else 52.)*unloading,0.,0.)
