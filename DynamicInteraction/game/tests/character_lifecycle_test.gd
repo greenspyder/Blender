@@ -65,8 +65,11 @@ func run()->void:
         check(is_equal_approx(game.framing.yaw,41.) and is_equal_approx(game.camera_sensitivity,1.6) and game.cloth.quality==0,"preferências globais "+id)
         if id=="burnice":
             # Sem retrato próprio: o cartão usa o ícone genérico.
+            # (O cartão é o da cena nova: o da cena anterior foi liberado
+            # na troca.)
             check(game.profile.thumbnail==null,"Burnice sem retrato")
-            var portrait:=game.interface.options.character_cards[id].find_children("*","TextureRect",true,false)
+            var new_card:Control=game.interface.options.character_cards[id]
+            var portrait:Array[Node]=new_card.find_children("*","TextureRect",true,false)
             check(portrait.size()==1 and (portrait[0] as TextureRect).texture==game.interface.Icons.get_icon("Personagem"),"retrato genérico da Burnice")
             check(not game.cloth.layer_enabled.upper_clothes and not game.cloth.layer_enabled.lower_clothes,"figurino da Burnice restaurado")
         else:
