@@ -526,6 +526,7 @@ func _build_mesh()->void:
 	if model_scene!=null:
 		var custom:=model_scene.instantiate()
 		form.add_child(custom)
+		_apply_skin_override(custom)
 	if model_scene==null:
 		_build_procedural(skin_material)
 	tip=Marker3D.new()
@@ -536,6 +537,21 @@ func _build_mesh()->void:
 	tip.add_child(spray)
 	_erect()
 	_place_attached()
+
+## Os materiais skin.coc* do Blender são árvores procedurais sem Principled
+## BSDF, então o glTF os exporta como branco padrão — a peça renderizaria
+## branca. Restaura a cor de pele do produto (a mesma do procedural) só nas
+## superfícies de pele; glare (vidro) e CUM ficam como exportados.
+func _apply_skin_override(root:Node)->void:
+	if skin_material==null:return
+	for node in root.find_children("*","MeshInstance3D",true,false):
+		var mi:=node as MeshInstance3D
+		var mesh:=mi.mesh
+		if mesh==null:continue
+		for i in mesh.get_surface_count():
+			var mat:=mesh.surface_get_material(i)
+			if mat!=null and mat.resource_name.begins_with("skin.coc"):
+				mi.set_surface_override_material(i,skin_material)
 
 ## A ereção é só escala visual do conjunto. Ossos e colisores não mudam. O
 ## marcador do tip acompanha o comprimento, senão a malha cresce por baixo dele

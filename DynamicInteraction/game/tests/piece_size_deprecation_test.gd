@@ -38,6 +38,27 @@ func run()->void:
 		check(sk.find_bone("balls.bone")>=0,"o esqueleto tem balls.bone")
 		check(sk.find_bone("DEF-Bone")>=0,"o esqueleto tem os DEF da haste")
 	check(is_equal_approx(adult.TIP_LENGTH,.141),"TIP_LENGTH é a glande do penis_burnice.glb (0,1405 m)")
+	# Cor de pele: as superfícies skin.coc* do GLB exportam brancas (materiais
+	# procedurais sem Principled no Blender); o override restaura a cor de pele
+	# do produto. Glare (vidro) e CUM ficam como exportados.
+	var skin_total:=0
+	var skin_overridden:=0
+	var other_overridden:=false
+	for n in adult.form.find_children("*","MeshInstance3D",true,false):
+		var mi:=n as MeshInstance3D
+		var mesh:=mi.mesh
+		if mesh==null:continue
+		for i in mesh.get_surface_count():
+			var mat:=mesh.surface_get_material(i)
+			if mat==null:continue
+			if mat.resource_name.begins_with("skin.coc"):
+				skin_total+=1
+				if mi.get_surface_override_material(i)==adult.skin_material:skin_overridden+=1
+			elif mi.get_surface_override_material(i)!=null:
+				other_overridden=true
+	check(skin_total>0,"o modelo tem superfícies skin.coc")
+	check(skin_overridden==skin_total,"as superfícies de pele usam o override de cor de pele")
+	check(not other_overridden,"glare e CUM não recebem override de pele")
 	# piece_size travado em 1,0, mesmo quando chamado com outro valor.
 	check(is_equal_approx(adult.piece_size,1.),"piece_size é 1,0")
 	adult.set_piece_size(1.5)
