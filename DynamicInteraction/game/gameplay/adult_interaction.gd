@@ -1053,8 +1053,7 @@ func _place_attached()->void:
 				# pela câmera ficava 137–165° do `inward` (R4): arrastar
 				# para dentro tirava o tip, o flex empurrava para fora e
 				# a peça nascia dentro com avanço zero.
-				var pelvis_frame:Transform3D=_bone_frame("pelvis")
-				var inward:Vector3=-pelvis_frame.basis.y.normalized() if _is_buburosto() else (pelvis_frame.basis.y.normalized() if _is_burnice() else -pelvis_frame.basis.z.normalized())
+				var inward:Vector3=_anatomical_inward("vaginal")
 				var horiz_toward:=Vector3(toward.x,0.,toward.z)
 				if horiz_toward.length_squared()>.0001:
 					var horiz_n:=horiz_toward.normalized()
@@ -1097,6 +1096,12 @@ func _place_attached()->void:
 						# numeros da forma sem portao.
 						var inward_w:float=APPROACH_INWARD_WEIGHT if str(game.positions.id)=="prone" or (_is_buburosto() and str(game.positions.id) in ["rear","stand_lean"]) else .45
 						if str(game.positions.id)=="chair":inward_w=CHAIR_INWARD_WEIGHT
+						# Burnice, measured here: 0.45/0.15 left rear ~15°, chair ~48°
+						# and stand_lean ~30° off her pelvic axis. Prone was ~34°
+						# after the channel change (it had been ~3°). Not the other
+						# character's 0.90.
+						if _is_burnice() and str(game.positions.id) in ["prone","rear","chair","stand_lean"]:
+							inward_w=.98
 						approach=(inward*inward_w+horiz_n.normalized()*(1.-inward_w)).normalized()
 					else:
 						# A horizontal restante e ruido (opunha-se ao
@@ -1117,7 +1122,11 @@ func _place_attached()->void:
 				var cap:float=_channel_depth(zone_mode)
 				if past>cap:advance=standoff+cap
 			if zone_mode!="oral":
-				approach=_approach_level(approach)
+				# Flattening Burnice's anatomical pitch is what left the shaft off
+				# her pelvic axis (chair was 60° with the -0.85 gate). Keep it.
+				var keep_pitch:=_is_burnice() and str(game.positions.id) in ["prone","rear","chair","stand_lean"]
+				if not keep_pitch:
+					approach=_approach_level(approach)
 				tip_dir=Vector3.ZERO
 			if tip_dir==Vector3.ZERO:tip_dir=-approach
 			var tip_at:=target+tip_dir*(standoff-advance)
@@ -2015,6 +2024,12 @@ func _lean(kind:String,zone:Dictionary,dt:float)->void:
 	if _pose_active() or _viewing_free():
 		lean=move_toward(lean,0.,dt*LEAN_EASE)
 		return
+	# Burnice oral: the pose already asks for -30° (clamped at 28°). The
+	# crown grip was pitching her face past that request, toward the
+	# ceiling, and the shaft followed off her hand. The pose owns the head.
+	if _is_burnice() and kind=="oral" and _posed():
+		lean=move_toward(lean,0.,dt*LEAN_EASE)
+		return
 	var want_lean:=1. if kind=="oral" else (.18 if zone_mode=="vaginal" else .45)
 	lean=move_toward(lean,want_lean,dt*LEAN_EASE)
 	if lean<=.01:return
@@ -2133,11 +2148,19 @@ func _autonomy(dt:float)->void:
 			auto_lick_clock=0.
 			auto_lick=1.
 	var hold_want:=calm if auto_idle>AUTO_HOLD_TIME and near>AUTO_NEAR+.05 else 0.
+	# Burnice: head proximity used to cut the hold after the palm was already
+	# on the shaft (one boot reached ~26 mm, then hold went to 0). Keep the
+	# hold while her palm is on the tip. Do not block the rise — the oral
+	# grip is what brings the palm in on the slow boot.
+	if _is_burnice() and hold_want<=0. and auto_hold>0.05 and core!=null and core.bodies.has("palm_l") and tip!=null:
+		if core.bodies.palm_l.global_position.distance_to(tip.global_position)<=0.080:
+			hold_want=auto_hold
 	auto_hold=move_toward(auto_hold,hold_want,dt*(AUTO_HOLD_EASE if hold_want>auto_hold else AUTO_HOLD_CUT))
 	_auto_head(dt)
 
 ## O avanço e a lambida viram um puxão leve da coroa, somado ao `_lean`.
 func _auto_head(dt:float)->void:
+	if _is_burnice() and _posed():return
 	if auto_nudge<=.005 and auto_lick<=.005:return
 	if zone_mode!="oral" or contact!="oral":return
 	var id:int=int(core.ids.get("head",-1))
