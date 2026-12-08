@@ -26,19 +26,21 @@ func run()->void:
     root.add_child(game)
     current_scene=game
     await settle(12)
-    check(game.profile.character_id=="rose","recuperação ao abrir perfil inválido")
+    check(game.profile.character_id=="burnice","recuperação ao abrir perfil inválido")
     check(not game.select_character("invalido") and current_scene==game and not game.character_manager.last_errors.is_empty(),"falha preserva personagem ativo")
     game.set_sensitivity(1.6)
     game.framing.yaw=41.
     game.set_physics_quality(0)
-    game.cloth.set_layer_enabled("blusa",false)
-    game.cloth.set_layer_enabled("sutia",false)
+    game.cloth.set_layer_enabled("upper_clothes",false)
+    game.cloth.set_layer_enabled("lower_clothes",false)
     game.request_action("head",true)
     game.save_preferences()
     var loads:=PackedInt32Array()
     var objects:=PackedInt32Array()
+    var ids:=["buburosto","rose","burnice"]
+    var rose_disabled:=false
     for i in 10:
-        var id:String="buburosto" if i%2==0 else "rose"
+        var id:String=ids[i % 3]
         var old_scene:WeakRef=weakref(game)
         var old_body:WeakRef=weakref(game.core.bodies.pelvis)
         var old_skin:WeakRef=weakref(game.core.skin)
@@ -57,14 +59,28 @@ func run()->void:
         await settle(9)
         objects.append(Performance.get_monitor(Performance.OBJECT_COUNT))
         check(old_scene.get_ref()==null and old_body.get_ref()==null and old_skin.get_ref()==null,"liberação "+str(i))
-        check(game.profile.character_id==id and game.character_manager.capabilities.body and game.profile.thumbnail!=null,"perfil e retrato "+id)
+        check(game.profile.character_id==id and game.character_manager.capabilities.body,"perfil "+id)
         check(game.core.bodies.size()==16 and game.find_children("*","RigidBody3D",true,false).size()==16,"um corpo físico "+id)
         check(game.composer.base==0 and not game.composer.actions.head.enabled,"estado físico novo "+id)
         check(is_equal_approx(game.framing.yaw,41.) and is_equal_approx(game.camera_sensitivity,1.6) and game.cloth.quality==0,"preferências globais "+id)
-        if id=="rose":
-            check(not game.cloth.layer_enabled.blusa and not game.cloth.layer_enabled.sutia,"figurino da Rosé restaurado")
+        if id=="burnice":
+            # Sem retrato próprio: o cartão usa o ícone genérico.
+            check(game.profile.thumbnail==null,"Burnice sem retrato")
+            var portrait:=game.interface.options.character_cards[id].find_children("*","TextureRect",true,false)
+            check(portrait.size()==1 and (portrait[0] as TextureRect).texture==game.interface.Icons.get_icon("Personagem"),"retrato genérico da Burnice")
+            check(not game.cloth.layer_enabled.upper_clothes and not game.cloth.layer_enabled.lower_clothes,"figurino da Burnice restaurado")
         else:
-            check(game.cloth.layer_enabled.sutia,"sutiã independente por perfil")
+            check(game.profile.thumbnail!=null,"perfil e retrato "+id)
+            if id=="rose":
+                if not rose_disabled:
+                    game.cloth.set_layer_enabled("blusa",false)
+                    game.cloth.set_layer_enabled("sutia",false)
+                    game.save_preferences()
+                    rose_disabled=true
+                else:
+                    check(not game.cloth.layer_enabled.blusa and not game.cloth.layer_enabled.sutia,"figurino da Rosé restaurado")
+            else:
+                check(game.cloth.layer_enabled.sutia,"sutiã independente por perfil")
     print("Ciclo de vida · trocas em ms ",loads," · objetos vivos ",objects," · ",errors)
     game.free()
     quit(0 if errors.is_empty() else 1)
