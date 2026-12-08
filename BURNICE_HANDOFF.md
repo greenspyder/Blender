@@ -1,6 +1,16 @@
 # Burnice — Handoff (ROSE 1.4.10)
 
-**Date:** 2026-12-08. **Branch:** `rose/buburosto-phase-2-2-refinement`. **Game commit:** `86fa2bd` (affordances `79bc0f2`, test `86fa2bd`). **Candidate ZIP:** `ROSE_1_4_10_Phase_2_2_Candidate_86fa2bd.zip` (94,961,513 bytes, 281 files, SHA-256 `064c8ebadf29f18d6525fbdbc89dd955d933a2590750e21fe56a5a7198806e91`). Not pushed. The Galaxy S25 has not run this ZIP.
+**Date:** 2026-12-08. **Branch:** `rose/buburosto-phase-2-2-refinement`. **Game commit:** `2884ccd` (icons `4d00601`, gesture `fbccc9c`, grasp `c046831`, test `2884ccd`). **Candidate ZIP:** `ROSE_1_4_10_Phase_2_2_Candidate_2884ccd.zip` (94,965,264 bytes, 281 files, SHA-256 `c88f25baeb8851810e4db95b6e562ac300cb9b77e8ae3d97fe3559cd727678aa`). Not pushed. The Galaxy S25 has not run this ZIP.
+
+## Grasp round (device notes on ZIP `86fa2bd`)
+
+Headless only. `docs/SIMILARITY.md` is not in this checkout.
+
+- Icons were `modulate.a` 0.42 with a 19 px glyph, and on `chest_close` F2 and F4 projected 35 px apart, so F4 covered F2. Opacity is 0.60, the glyph is 28 px, and a crowded icon steps 64 px until the centers are at least 52 px apart (measured 74 px).
+- A drag anywhere on the body released the form, so F2/F5 never opened on a full-frame character. The form keeps the drag when the finger is closer to its line or its anchor than to the shaft. The shaft midpoint still releases F5 (T6). Pull writes the existing breast/glute press and shear morphs.
+- Partner hands close a grasp: MCP 70°, PIP 85°, DIP 55°, thumb +50° on local +X (measured, +45° toward the palm, dot 0.55). The palm gap goes from 28 mm open to 4 mm shut. No new solver. Active Body stays the motor.
+- Chest no longer forces the shaft up the cleavage. If the approach points down, it is replaced by the horizontal toward the same target. Measured marker y: chest 0.58, prone 0.47–0.59. The glans mesh is the +Y end (`penis_glare_001`); −90° X still lays it on the −Z marker.
+- `s25_affordances_test.gd` failures=0, including the new drag, gap and pitch checks. T9 samples after the feet are still; the 0.010 bone gate was not raised (delta 0.0039 m, `DEF-shin.L`). `direct_touch_test.gd` failures=0. `adult_position_test.gd` still fails the same 6 checks. `s25_partner_hands_test.gd` still fails only the empty `_presentation_hands()` check. Curl at 0.4 is 24.5°.
 
 ## Affordances (spec `docs/AFFORDANCES.md` at `3de8d84`)
 
