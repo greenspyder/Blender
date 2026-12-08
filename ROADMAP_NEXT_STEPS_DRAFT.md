@@ -133,12 +133,56 @@ troca entre eles).
 **Docs/prompts:** §5 deste doc.
 **Não fazer aqui:** transição contínua para troca de pose.
 
+### Passo 8 — Ações por pose (o prompt das ações — depois do prompt de correções do S25)
+**O quê:** implementar as ações do §10 do `SIMILARITY.md`, **na pose em que
+cada uma aparece no vídeo**: olhar para trás em `rear`; pegada oral da mão dela
+em `low_front`; mão do parceiro na cabeça em `low_front`; `titjob` com mãos
+flutuantes por lado em `chest_close`; auto-despir por ela; pausa pré-clímax /
+cabeça parada. Cada ação é um item com os parâmetros medidos (§10) e o critério
+de naturalidade (movimento contínuo, sem corte; a mão chega e fica; o olhar dura
+o tempo medido; a ação não pausa o resto).
+**Destaque — ela tem de conseguir segurar a peça naturalmente, sem bug.** Hoje isso
+não ocorre nem de perto: a mão dela para na bochecha/cabelo, não alcança a peça,
+ou atravessa sem segurar. A pegada oral (§10.2) é o caso central — a mão dela
+segura a peça com power frouxo, desliza em ciclos próprios de ~1,5–1,8 s e não
+solta mais — mas o requisito vale em geral: quando a mão dela vai para a peça,
+ela tem de chegar, fechar ao redor dela e segurar de forma natural, sem bug.
+Sem isso, nenhuma ação com a mão dela funciona.
+**Depende de:** prompt de correções do S25 concluído e julgado no aparelho
+(mira certa, F2/F5 funcionando, toque físico e visível, poses certas) — as ações
+só fazem sentido sobre poses e toques que funcionam.
+**Critério de saída:** cada ação, na sua pose, medida contra o vídeo de
+referência (ver o método abaixo): acontece? no momento certo? com a duração/frequência
+medida? parece natural (não travada) no S25?
+**Docs/prompts:** `SIMILARITY.md` §10 (novo); auditoria de ações
+(`phase-2-2/AUDIT_VIDEO_ACTIONS.md`); prompt de ações (a escrever após o prompt
+de correções do S25).
+**Não fazer aqui:** ações em poses que não existem (supina, de quatro, oral de
+bruços, sentada ereta) — essas vão para o passo das poses novas, depois deste.
+Não inventar ação sem referência (sem pulso da peça, sem contração das bolas,
+sem reação ao fluido — §7).
+
+### Como se mede a porcentagem (método — por pose, contra a referência)
+Para cada ação, na sua pose: (1) a referência é o vídeo + o momento medido
+(§10); (2) o produto é colocado na mesma pose, no aparelho (Galaxy S25);
+(3) checklist: a ação acontece? no momento certo? com a duração/frequência
+medida? parece natural (não travada)? (4) a porcentagem é a fração das ações
+de referência — ponderada pela recorrência (quantos vídeos, quanto tempo) —
+reproduzidas nas suas poses. Número headless nunca aprova; a porcentagem só
+existe depois do julgamento no S25, por pose.
+
 ### Depois — visão raio-X e toon (futuro, não deste roteiro)
 - **Raio-X:** o canal como volume real, peça dentro dele. Pré-requisitos: abertura modelada
   (Passo 1) + não-clipping (Passo 1). Só depois dos Passos 1–2.
 - **Toon shading:** cel-shading no estilo da referência principal, aplicado sobre o corpo já
   corrigido, quando a anatomia estiver certa. Secundário e complicado; fica para depois da
   anatomia/clipping/raio-X.
+- **Diálogo — ela decide espontaneamente quais ações fazer (depois dos 70%).** O diálogo
+  (`CONTROL_INTERFACE_DESIGN.md` §4–§5) é o mecanismo pelo qual ela anuncia e escolhe —
+  mas a escolha espontânea de quais ações executar, por ela mesma, é trabalho para depois
+  de passarmos dos 70% de semelhança. Antes disso, as ações são implementadas por pose
+  (Passo 8) e dirigidas pela intensidade/magnitude; a decisão espontânea dela sobre o que
+  fazer vem depois, quando o corpo, as poses e o toque já estiverem certos.
 
 ### Backlog (fora deste roteiro — não é prioridade agora)
 - **Quarto/mobília (cama, etc.):** a construção do quarto — camas, sofá, TV, mesas
