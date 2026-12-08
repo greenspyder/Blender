@@ -71,6 +71,11 @@ var add_legacy_rose_bones:bool:
 @export var lumbar_limit:=Vector3(26.,24.,18.)
 @export var chest_limit:=Vector3(29.,32.,22.)
 @export var head_limit:=Vector3(28.,40.,15.)
+# Parcela do ângulo da cabeça distribuída por pescoço / pescoço alto /
+# cabeça (x/y/z). Padrão (0,0,1): só a cabeça gira, como antes. A Burnice
+# usa (0,3; 0,3; 0,4): o pescoço dela tem 16,6 cm de coluna rígida e
+# girar só DEF-spine.006 deixava a cabeça pivotar no topo da coluna.
+@export var neck_pitch_split:=Vector3(0.,0.,1.)
 @export var hip_limit:=Vector3(86.,32.,42.)
 @export var knee_limit:=Vector2(4.,116.)
 @export var ankle_limit:=Vector3(35.,20.,18.)

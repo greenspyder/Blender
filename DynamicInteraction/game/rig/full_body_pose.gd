@@ -39,7 +39,14 @@ func apply(request:Dictionary,plant:Vector2,dt:float)->void:
  if enabled.spine:
   rotate("lumbar",angles("lumbar",profile.lumbar_limit))
   rotate("chest",angles("chest",profile.chest_limit))
- if enabled.head:rotate("head",angles("head",profile.head_limit))
+ if enabled.head:
+  var head_angles:=angles("head",profile.head_limit)
+  var split:Vector3=profile.neck_pitch_split
+  if split.x>0.001 and profile.optional_bones.has("neck"):
+   rotate_index(sk.find_bone(str(profile.optional_bones["neck"])),head_angles*split.x)
+  if split.y>0.001 and profile.optional_bones.has("neck_upper"):
+   rotate_index(sk.find_bone(str(profile.optional_bones["neck_upper"])),head_angles*split.y)
+  rotate("head",head_angles*split.z)
  contacts.clear()
  for i in 2:
   var side:String=SIDES[i]
@@ -155,7 +162,10 @@ func pose(role:String)->Transform3D:
 
 func rotate(role:String,degrees:Vector3)->void:
  if degrees.is_zero_approx():return
- var index:int=bones[role]
+ rotate_index(bones[role],degrees)
+
+func rotate_index(index:int,degrees:Vector3)->void:
+ if index<0 or degrees.is_zero_approx():return
  var current:=sk.get_bone_global_pose(index)
  var reference:=current.basis*sk.get_bone_global_rest(index).basis.inverse()
  current.basis=reference*Basis.from_euler(degrees*PI/180.)*reference.inverse()*current.basis
