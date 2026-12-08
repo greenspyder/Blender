@@ -1,6 +1,6 @@
 # Burnice — Handoff (ROSE 1.4.10)
 
-**Date:** 2026-12-08. **Branch:** `rose/buburosto-phase-2-2-refinement`. **HEAD:** `c4f9e76`. **Candidate ZIP:** `ROSE_1_4_10_Phase_2_2_Candidate_c4f9e76.zip` (94,946,298 bytes, 279 files, SHA-256 `49abcaa5c8ba9ba9cdebea7b0fc9106d94a3cfd3e35e0f4d97a917da815529f6`). Not pushed. The Galaxy S25 has not run this ZIP.
+**Date:** 2026-12-08. **Branch:** `rose/buburosto-phase-2-2-refinement`. **Game commit:** `c4f9e76`. **Candidate ZIP:** `ROSE_1_4_10_Phase_2_2_Candidate_c4f9e76.zip` (94,946,298 bytes, 279 files, SHA-256 `49abcaa5c8ba9ba9cdebea7b0fc9106d94a3cfd3e35e0f4d97a917da815529f6`). Not pushed. The Galaxy S25 has not run this ZIP.
 
 ## Round 3 (device notes on ZIP `a8bb0f0`)
 
