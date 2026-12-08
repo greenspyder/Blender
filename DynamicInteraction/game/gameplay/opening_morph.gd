@@ -5,10 +5,8 @@ extends RefCounted
 ## O morph em peso 1 afasta a pele até CLEAR_RADIUS do eixo do canal.
 ## O peso em runtime é (raio da peça + folga) / CLEAR_RADIUS, então a
 ## parede fica no raio da peça — nem mais, nem menos. A Burnice não tem
-## shape; ganha `mouth_open` e `VaginaOpen` medidos na malha dela. Na
-## BUBUROSTO os shapes de abertura existentes (17,1 mm e 24,4 mm) são
-## reescritos com o mesmo alcance: o nome fica, o deslocamento passa a
-## caber a peça. Nenhum número da BUBUROSTO é copiado para a Burnice.
+## shape; ganha `mouth_open` e `VaginaOpen` medidos na malha dela. A
+## BUBUROSTO não é reescrita.
 
 const GarmentProfile = preload("res://cloth/garment_profile.gd")
 const CLEAR_RADIUS := 0.050
@@ -36,7 +34,7 @@ const FIT_MARGIN := 0.003
 static func install(adult) -> void:
 	if adult == null or adult.core == null:
 		return
-	if not adult._is_burnice() and not adult._is_buburosto():
+	if not adult._is_burnice():
 		return
 	var skel: Skeleton3D = adult._phys_sk()
 	if skel == null:

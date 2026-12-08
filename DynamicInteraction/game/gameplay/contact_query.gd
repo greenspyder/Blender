@@ -142,22 +142,32 @@ static func build(adult, axis: Vector3 = Vector3.ZERO) -> Dictionary:
 			if not zone.is_empty():
 				var anchor: Vector3 = zone["point"]
 				var inward: Vector3 = zone["forward"]
-				# O tubo livre segue o canal anatômico, não o eixo da peça.
-				# Um approach fora do canal esculpia a pele e o resolvedor
-				# tratava o corte como espaço livre.
+				# Burnice: the free tube follows the anatomical channel. The
+				# others keep the piece axis, and fall back to inward when
+				# the piece points out of the body.
 				var dir: Vector3 = inward
+				var burnice := _is_burnice(adult)
+				if not burnice and axis.length_squared() > 1e-6:
+					dir = axis.normalized()
+					# The cavity always opens INTO the body: if the piece
+					# points out (withdrawn), keep the inward axis.
+					if dir.dot(inward) < 0.0:
+						dir = inward
 				var depth: float = float(spec["depth"])
-				if adult.has_method("_channel_depth"):
+				if burnice and adult.has_method("_channel_depth"):
 					depth = maxf(depth, float(adult._channel_depth(target)))
-				var clear: float = CLEAR_RADIUS
-				var authored = adult.get("authored_contact")
-				if typeof(authored) == TYPE_DICTIONARY:
-					clear = float(authored.get("clear_radius", CLEAR_RADIUS))
+				var clear: float = 0.0
+				if burnice:
+					clear = CLEAR_RADIUS
+					var authored = adult.get("authored_contact")
+					if typeof(authored) == TYPE_DICTIONARY:
+						clear = float(authored.get("clear_radius", CLEAR_RADIUS))
 				cavity = {
 					"a": anchor - dir * CAVITY_MOUTH,
 					"b": anchor + dir * depth,
-					"radius": clear,
 				}
+				if clear > 0.0:
+					cavity["radius"] = clear
 				portal = {"center": anchor, "normal": inward, "radius": float(spec["radius"])}
 	return {"blocking": blocking, "cavity": cavity, "portal": portal, "target": target}
 

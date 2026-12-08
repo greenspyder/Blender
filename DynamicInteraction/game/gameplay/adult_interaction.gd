@@ -891,7 +891,7 @@ func _approach_level(approach:Vector3)->Vector3:
 	return flat.normalized()
 
 func _channel_character()->bool:
-	return _is_burnice() or _is_buburosto()
+	return _is_burnice()
 
 func _anatomical_inward(kind:String)->Vector3:
 	var frame:Transform3D=_bone_frame("head" if kind=="oral" else "pelvis")
@@ -966,6 +966,7 @@ func friction_mu(kind:String)->float:
 	return mu
 
 func friction_gain()->float:
+	if not _is_burnice():return 1.
 	var kind:=zone_mode if zone_mode!="" else contact
 	var key:=_friction_key(kind)
 	var region:=key if key in ["oral","vaginal"] else ("breast" if key=="breast" else "glute")
@@ -1575,8 +1576,9 @@ func stimulate(kind:String,depth_m:float,dt:float)->void:
 	elif kind=="breast":rate*=.9
 	if _zone_matches(kind):rate*=1.25
 	rate*=clampf(.55+speed*6.,.55,1.7)
-	var felt:=friction_mu(kind)*clampf(float(dent_values.get(_friction_key(kind) if _friction_key(kind) in ["oral","vaginal","breast"] else "glute",0.))/DENT_CAP,0.,1.)
-	rate*=1.+felt
+	if _is_burnice():
+		var felt:=friction_mu(kind)*clampf(float(dent_values.get(_friction_key(kind) if _friction_key(kind) in ["oral","vaginal","breast"] else "glute",0.))/DENT_CAP,0.,1.)
+		rate*=1.+felt
 	satisfaction=minf(100.,satisfaction+rate*dt)
 	if satisfaction>=100.:_ejaculate()
 
@@ -1668,10 +1670,12 @@ func _resolve_piece()->void:
 		var rel:Vector3=desired-anchor
 		var dep:float=rel.dot(inward)
 		var lat:float=(rel-inward*dep).length()
-		var tube:float=float(Dictionary(shapes.get("cavity",{})).get("radius",ContactQuery.CLEAR_RADIUS))
-		# Só conta como entrada quando o centro cabe no canal aberto.
-		# O teste antigo (raio do portal + raio do tip) aceitava 53 mm fora.
-		entering=dep>-0.008 and lat+ContactQuery.TIP_RADIUS<=tube+0.003
+		var tube:float=float(Dictionary(shapes.get("cavity",{})).get("radius",0.0))
+		if _is_burnice() and tube>0.0:
+			# Só conta como entrada quando o centro cabe no canal aberto.
+			entering=dep>-0.008 and lat+ContactQuery.TIP_RADIUS<=tube+0.003
+		else:
+			entering=dep>0.0 and lat<float(portal.get("radius",0.0))+ContactQuery.TIP_RADIUS
 	if cavity_target and not entering:
 		var sweep:=ContactQuery.sweep_segment(_resolve_prev_tip,desired,ContactQuery.TIP_RADIUS,shapes)
 		if sweep["blocked"]:
@@ -1754,14 +1758,14 @@ func _resolve_piece()->void:
 		normal=normal.normalized()
 		var out:float=minf(float(deepest["penetration"]),ContactQuery.STEP_BUDGET)
 		var slide:=Vector3.ZERO
-		if not portal.is_empty():
+		if _is_burnice() and not portal.is_empty():
 			var toward:Vector3=Vector3(portal["center"])-tip.global_position
 			var tangent:Vector3=toward-normal*toward.dot(normal)
 			var room:float=maxf(ContactQuery.STEP_BUDGET-out,0.)
 			if tangent.length()>0.001 and room>0.:
 				slide=tangent.normalized()*minf(tangent.length(),room)
 		pivot.global_position+=normal*out+slide
-	if speed>0.02:
+	if _is_burnice() and speed>0.02:
 		for region in dent_targets.keys():
 			var n:float=float(dent_targets[region])
 			dent_targets[region]=n+friction_mu(region)*n*clampf(speed/.25,0.,1.)
@@ -2272,8 +2276,8 @@ func _reactions(dt:float)->void:
 		brow=maxf(brow,.72*surge)
 		blush=maxf(blush,surge)
 		smile=maxf(smile,.30*surge)
-	if _channel_near("oral"):
-		mouth=_opening_weight()
+	if _is_burnice() and _channel_near("oral"):
+		mouth=maxf(mouth,_opening_weight())
 	_mood("mouth",clampf(mouth,0.,1.))
 	_mood("smile",clampf(smile,0.,1.))
 	_mood("tongue",clampf(tongue,0.,1.))
@@ -2414,7 +2418,8 @@ func _dent_write(region:String,morph:String)->void:
 	match morph:
 		"VaginaOpen":
 			pose_morph_weights[morph]=0.
-			var exact:float=_opening_weight() if _channel_near("vaginal") else clampf(float(dent_values.get(region,0.))/DENT_CAP,0.,1.)
+			var exact:float=clampf(float(dent_values.get(region,0.))/DENT_CAP,0.,1.)
+			if _is_burnice() and _channel_near("vaginal"):exact=_opening_weight()
 			ease_morphs[morph]=exact
 		"Breast fix":
 			# Pose (0,28 peito / 0,16 superficie) e toque, frescos.
@@ -2431,7 +2436,7 @@ func _dent_write(region:String,morph:String)->void:
 			pose_morph_weights[morph]=maxf(spread,touch2)
 			ease_morphs[morph]=maxf(maxf(spread,touch2),w)
 		_:
-			if region=="oral" and _channel_near("oral"):
+			if _is_burnice() and region=="oral" and _channel_near("oral"):
 				pose_morph_weights[morph]=_opening_weight()
 				ease_morphs[morph]=_opening_weight()
 			else:
