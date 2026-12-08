@@ -2,6 +2,38 @@
 
 **Date:** 2026-12-08. **Branch:** `rose/buburosto-phase-2-2-refinement`. **Game commit:** `a3c6f69` (poses `5fba763`, aim `a3c6f69`; contact `66dd2e6`, detail `2907822`). **Candidate ZIP:** `ROSE_1_4_10_Phase_2_2_Candidate_a3c6f69.zip` (94,921,916 bytes, 282 files, SHA-256 `2e1fe34326105287331770bb7f941146505bf8c7abe856f1817f124797444d34`). Headless only. The Galaxy S25 has not run this ZIP.
 
+## S25 defects, headless remeasure (`61cda5f`)
+
+Game commit `61cda5f` sits on `2ca4fa9`. The ZIP is `ROSE_1_4_10_Phase_2_2_Candidate_61cda5f.zip` (94,933,394 bytes, 282 files, SHA-256 `e066d0c5ce404913242f5ba0ab1b7ad677b157ddc1a837ebbdfe689bb6ac19d1`), packed with `package_integration.py --ref 61cda5f`. Headless only. Not Galaxy S25 approval. No similarity percentage.
+
+`res://gameplay/main.tscn` opened on Burnice in `free` with 0 `SCRIPT ERROR`. The test suites were not run. `s25_affordances_test.gd` T4 still asserts that choosing F2 hides F4. B9 keeps the other icons visible, and the test was not edited, so T4 fails by that decision.
+
+Before is the S25 audit at `4804c0c` (device notes on ZIP `a3c6f69`). A1, A2, A3a, A4–A6 and B1–B9 were measured on `2ca4fa9` and the code for those paths is unchanged in `61cda5f`. A3b, A3c and A3d were measured again on `61cda5f`.
+
+| Gate | Before | After |
+|---|---|---|
+| A1 F2 join | outward morph 6.1 mm; goals move apart | pull=1, `breast_shear_l` weight 1, medial vertex 34.18 mm. Anchors 155.5 mm, goals 35.5 mm |
+| A2 chest_close | shaft 73.5° off chest up, tip −21.3 mm | shaft vs chest up 0.00° (0.00–0.02), tip +77.74 mm along chest up, screen −0.19°. Depth −75 mm is the 0.075 standoff. Arrival: boot → `chest_close`, then 600 frames after the pelvis settles |
+| A3a aim | 178.8° off `+pelvis.y`, tip outside | prone 0.79°, rear 0.67°, stand_lean 0.70°, all depth lo 40 mm. Chair aim 0.92°, depth lo −85 mm (authored out-stroke, not forced to ≥0) |
+| A3b oral | pitch +28.2°, palm 69 mm → 106 mm after hold | two cold boots, identical. Window: first sample with `auto_hold`>0.5 through sat 69 (pre-climax), every 40 frames. Captured pitch −28° (request −30). Palm 71.8, 67.7, 67.7, 62.9, 56.3, 48.7, 44.3, 40.3, 38.3, 42.2, 46.2 mm, all ≤80, last below the first. `face_up` +0.79 → +0.91. Yaw limit stays 40 |
+| A3c low_front | chest yaw −27°…−31°, palm 150–167 mm | cold from free. Yaw request stays 0 until `face_up`>0.90, then latches at −6. Over the 10 s window f480–f1080, yaw −3.29° to −9.24° (within ±5 of −6). Palm 60.6 mm down to 48.9 mm, all ≤80. Head pitch −28°. Base 2, pelvis y 0.635–0.639 |
+| A3d prone | `face_up` −0.82 | 10×60 frames after the pelvis is quiet: `face_up` 0.002–0.239, head not in `active_support` (0 frames), head y 0.209–0.218. Trunk-from-up 120.2–121.2°. Lumbar/chest stay 14/14. Yaw limit 110 only while prone, 40 otherwise |
+| A3e free | yaw and roll drift | not remeasured. One earlier arrival, low_front → free: chest yaw +3.15° → +4.19°, roll −5.48° → −14.15°. Not tuned |
+| A3f trunks | do not retune | not edited. This prone run 120–121°. Earlier rear 43.91°, chair 13.50°, stand_lean 54.43° |
+| A3g `core.leg` | comment said 1.069 m | mesh/rig 0.9718 m. Comment now says 0.972 m |
+| A4 opening | tube along the flipped axis | both inward helpers return `+pelvis.y`. No scene mesh imported |
+| A5 dent | no inward dent; palm behind the skin | `breast_dent_l` weight 1, inward 17.73 mm. Palm +23.6 mm in front of the nipple along `+chest.z` |
+| A6 hips open | goals converged; no lateral morph | rear pull=1, anchors 154.0 mm, hip goals 386.0 mm. `contact_left` 31.80 mm, `glute_shear_l` 13.63 mm, both weight 1 |
+| B1 gesture | already starts on the line | F1 `claims_gesture` true at the line midpoint. Not reimplemented |
+| B2 icons | centers under 44 px | 44×44, idle alpha 0.60. Smallest measured center gap 50 px |
+| B3 text | clipped on the right | F2 instruction right edge 390 px inside width 400 |
+| B4 F3 head | crown about 0 mm | 40.7–44.2 mm of the 45 mm line in 60 frames, pelvis drift 11.2 mm. Line not shortened. Not re-run on `61cda5f`; F3 still zeros the chin pull before it runs |
+| B5 F4 | dead where the projected axis is under 4 px | low_front 70.77 px, insert 0→0.1065; stand_lean 43.64 px, insert 0→0.1950 |
+| B6 F1 direction | both ways opened | F1 right opens (pull 1), left closes (pull 0). F5 stays absolute |
+| B7 icon read | alpha 0.42, glyph ~19 px | idle alpha 0.60, glyph ~28 px. Spec §2.1 updated on `2ca4fa9` |
+| B8 grasp | curl fixed at 0.62 | `lerpf(0.30, 0.85, pull)`. Pull=1 curl 0.85, thumb bone 46.96°. Pull=0 not remeasured |
+| B9 switch | other icons hidden | F4 stayed visible at alpha 0.34 with F2 active. Spec §3.1 updated on `2ca4fa9` |
+
 ## Pose correction (Burnice, remeasured on `5ce98b7`)
 
 Requests only. No mesh, rig, or blend edit. BUBUROSTO paths unchanged. Import and `main.tscn` opened with 0 `SCRIPT ERROR`. That is not device approval.
