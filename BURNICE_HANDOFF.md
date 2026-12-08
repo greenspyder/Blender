@@ -1,6 +1,6 @@
 # Burnice — Handoff (ROSE 1.4.10)
 
-**Date:** 2026-12-08. **Branch:** `rose/burnice-integration` (on remote, GitHub `greenspyder/Blender`). **HEAD:** `883a1c2` (see git log; this doc was committed on top of it). **Last ZIP:** `ROSE_1_4_10_Phase_2_2_Candidate_6a23a24.zip` (95,862,246 bytes, 279 files, SHA-256 `510479e76124d124f5aabdffb5c428cf8fc70dea3ae48180d8a037f64fd82c04`).
+**Date:** 2026-12-08. **Branch:** `rose/buburosto-phase-2-2-refinement` (merged tree; local only, NOT pushed). **HEAD:** `b1b230f` (merge of `rose/burnice-integration` `b965a6c` into refactoring Batch 3 `cb0966f`). **Last ZIP:** `ROSE_1_4_10_Phase_2_2_Candidate_6a23a24.zip` (95,862,246 bytes, 279 files, SHA-256 `510479e76124d124f5aabdffb5c428cf8fc70dea3ae48180d8a037f64fd82c04`).
 
 ## Project
 
@@ -41,15 +41,17 @@ On the S25 (ZIP `6a23a24`), **breasts, torso, neck, anus and vagina are STILL wr
 
 - Branch `rose/buburosto-phase-2-2-refinement`, checkout `~/workspace/rose-1.4.10/phase-2-1-2/proj-5802/`, HEAD **`11f4db2`** (Batch 1 only — dead-code removal in `adult_interaction.gd`, −83 lines).
 - Batches 2–11 were NEVER done: removals in `gameplay/`, `rig/`, `cloth/`; extractions; context comments; deprecated branches; **affordances** (low-opacity icons over body parts, eye toggle top-right, two-handed forms, white range line, remove E/D "prender" buttons) and **joystick orbits camera + redefined top-right return-to-default button**. Spec: `~/workspace/rose-1.4.10/phase-2-2/CONTROL_INTERFACE_DESIGN.md` §8.
-- **Owner's order, revised (2026-12-08 11:49): complete refactoring batches 2–11 and merge Burnice, so the work starts from a more refactored point.** The model fix remains the focus, but it lands on the refactored + merged tree. (An earlier narrowing to "model fix only" was superseded by this order.)
+- **Owner's order, revised (2026-12-08 11:49–11:50): Muse did the merge itself.** Batches 2 and 3 (dead-code removal) were committed (`f4696ed`, `cb0966f`), then `rose/burnice-integration` was merged into `rose/buburosto-phase-2-2-refinement` — merge commit **`b1b230f`**, clean, no conflicts. The next AI's task is ONLY the model fix, on this merged tree. Batches 4–11 (affordances, joystick camera) remain for later.
 
-## Task for the next AI (refactor first, then merge, then model fix)
+## Task for the next AI (merge DONE — model fix ONLY)
 
-1. **Complete refactoring batches 2–11** on `rose/buburosto-phase-2-2-refinement` (HEAD `11f4db2`, Batch 1 only): removals in `gameplay/`, `rig/`, `cloth/`; extractions; context comments; deprecated branches; affordances (icons + eye toggle + two-handed forms + white range line, remove E/D "prender" buttons) and joystick orbits camera + redefined top-right return-to-default button (spec: `CONTROL_INTERFACE_DESIGN.md` §8). Verify each batch with the relevant tests; never loosen a test.
-2. **Merge `rose/burnice-integration` into the refactored tree.** Resolve conflicts (mainly `adult_interaction.gd`, possibly `player_options.gd`). Keep the refactoring structure, reapply the integration's functional changes.
-3. **Diagnose WHY the Godot model is wrong** on the merged tree. Source (`.blend`) vs Godot (`burnice.glb`, in-game). Check: GLB export, Godot import, skeleton/bone rest poses, pose-solver targets, Active Body segments/radii (`burnice_muscles.tres`), materials, lighting. Focus: breasts, torso, neck, anus, vagina. Deliver measured cause(s) with evidence (numbers + side-by-side renders). If a cause is a real import limitation, report what and why with evidence.
-4. **Fix the diagnosed causes** on the merged tree. The Burnice model is the focus — it is what the owner will judge on the S25.
-5. **Verify headless and package** a new ZIP from a clean commit via `DynamicInteraction/package_integration.py` → `~/workspace/rose-1.4.10/phase-2-2/ROSE_1_4_10_Phase_2_2_Candidate_<short-hash>.zip`; verify extraction/import/main scene (0 `SCRIPT ERROR`).
+**State:** `rose/buburosto-phase-2-2-refinement` is now at merge commit **`b1b230f`** (Batch 1 `11f4db2` + Batch 2 `f4696ed` + Batch 3 `cb0966f` + all Burnice work, merged clean, no conflicts). Work from this branch.
+
+1. **Diagnose WHY the Godot model is wrong** on the merged tree. Source (`.blend`) vs Godot (`burnice.glb`, in-game). Check: GLB export, Godot import, skeleton/bone rest poses, pose-solver targets, Active Body segments/radii (`burnice_muscles.tres`), materials, lighting. Focus: breasts, torso, neck, anus, vagina. Deliver measured cause(s) with evidence (numbers + side-by-side renders). If a cause is a real import limitation, report what and why with evidence.
+2. **Fix the diagnosed causes** on the merged tree. The Burnice model is the focus — it is what the owner will judge on the S25.
+3. **Verify headless and package** a new ZIP from a clean commit via `DynamicInteraction/package_integration.py` → `~/workspace/rose-1.4.10/phase-2-2/ROSE_1_4_10_Phase_2_2_Candidate_<short-hash>.zip`; verify extraction/import/main scene (0 `SCRIPT ERROR`).
+
+**Out of scope for this task:** refactoring batches 4–11 (affordances, joystick camera, etc.). Deferred to later.
 
 ## Pending decisions for Lucas
 
