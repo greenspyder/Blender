@@ -1,6 +1,26 @@
 # Burnice — Handoff (ROSE 1.4.10)
 
-**Date:** 2026-12-08. **Branch:** `rose/buburosto-phase-2-2-refinement`. **Game commit:** `2907822` (contact `66dd2e6`, painted detail and soft-tissue follow `2907822`). **Candidate ZIP:** `ROSE_1_4_10_Phase_2_2_Candidate_2907822.zip` (94,917,357 bytes, 282 files, SHA-256 `75bf110d3d68cfee38dcf4aa915800ed489ed7e7f5ad239b159113c03beb2d7f`). Headless only. The Galaxy S25 has not run this ZIP.
+**Date:** 2026-12-08. **Branch:** `rose/buburosto-phase-2-2-refinement`. **Game commit:** `a3c6f69` (poses `5fba763`, aim `a3c6f69`; contact `66dd2e6`, detail `2907822`). **Candidate ZIP:** `ROSE_1_4_10_Phase_2_2_Candidate_a3c6f69.zip` (94,921,916 bytes, 282 files, SHA-256 `2e1fe34326105287331770bb7f941146505bf8c7abe856f1817f124797444d34`). Headless only. The Galaxy S25 has not run this ZIP.
+
+## Pose correction (Burnice, remeasured on `5ce98b7`)
+
+Requests only. No mesh, rig, or blend edit. BUBUROSTO paths unchanged. Import and `main.tscn` opened with 0 `SCRIPT ERROR`. That is not device approval.
+
+Steady window is 10 s after the pelvis settle, physics 60 Hz. Aim is the shaft versus her bone inward. Palm is her left palm to the tip, in millimetres.
+
+| Pose | Before (`5ce98b7`) | After |
+|---|---|---|
+| prone | trunk dot −0.545, head in support, knees 104/105, shoulders 125/−116, aim 146° | dot −0.508, head clear (y 0.223, not in support), knees 90/89, shoulders 105/−105, aim 1.2° |
+| rear | trunk 57°, aim 164° | trunk 46°, aim 1.2° |
+| chair | trunk 20°, aim 132° | trunk 20° (name stays “inclinada”; body stays seated), aim 1.2° |
+| stand_lean | trunk 31°, feet planted, aim 150° | trunk 54° (band 45–70), feet planted, aim 1.2° |
+| low_front | palm 231 mm at 10 s, feet planted, squat | palm 69 mm at 5 s and 34 mm at 10 s; yaw back to −3°. Squat kept (base 2) |
+| oral | palm 56/45 mm at 5 s on two boots, face_up +0.43 | palm 79/64 mm at 5 s on two boots. One boot left again by 10 s (141 mm). Face at settle is no longer at the ceiling (face_up −0.38/−0.23) |
+| chest_close | both hands 220 mm from the breast midpoint, aim 89° | hands off the breasts (568/425 mm); one arm beside the head. Aim unchanged (89°, chest axis) |
+| free | chest yaw 6° | unchanged (recorded; same class of twist on both characters) |
+| prone→stand_lean | — | clean stand knees 40/40; after the transition 17/35 (recorded, not a new solver) |
+
+Oral hold stays on once her palm is inside 80 mm. The posed oral head is no longer pulled by the crown grip. Weights on her pelvic axis are 0.98, measured here, not copied from the other character.
 
 ## Painted detail and soft-tissue follow (Burnice)
 
