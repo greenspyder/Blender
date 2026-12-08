@@ -86,7 +86,7 @@ static func _rebuild(adult, mi: MeshInstance3D, skel: Skeleton3D, role: String) 
 		out.add_blend_shape(shape_name)
 	var soft_names: Array[String] = []
 	if not mouth:
-		for soft_name in ["breast_press_l", "breast_press_r", "hip_press"]:
+		for soft_name in ["breast_press_l", "breast_press_r", "hip_press", "breast_shear_l", "breast_shear_r", "breast_dent_l", "breast_dent_r", "contact_left", "contact_right", "glute_shear_l", "glute_shear_r"]:
 			if _find_shape(src, soft_name) < 0:
 				soft_names.append(soft_name)
 				out.add_blend_shape(soft_name)
@@ -175,6 +175,13 @@ static func _blend_array(base_arrays: Array, verts: PackedVector3Array) -> Array
 const SOFT_PUSH := 0.010
 const SOFT_BREAST_R := 0.055
 const SOFT_GLUTE_R := 0.070
+const JOIN_PUSH := 0.042
+const JOIN_R := 0.085
+const DENT_PUSH := 0.024
+const DENT_R := 0.070
+const OPEN_PUSH := 0.042
+const OPEN_SHEAR := 0.018
+const OPEN_R := 0.095
 
 static func _soft_deltas(adult, mi: MeshInstance3D, skel: Skeleton3D, arrays: Array, relative: bool) -> Dictionary:
 	var base: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
@@ -183,7 +190,21 @@ static func _soft_deltas(adult, mi: MeshInstance3D, skel: Skeleton3D, arrays: Ar
 	var left := _blank_shape(base, relative)
 	var right := _blank_shape(base, relative)
 	var hip := _blank_shape(base, relative)
-	var empty := {"breast_press_l": left, "breast_press_r": right, "hip_press": hip}
+	var shear_l := _blank_shape(base, relative)
+	var shear_r := _blank_shape(base, relative)
+	var dent_l := _blank_shape(base, relative)
+	var dent_r := _blank_shape(base, relative)
+	var open_l := _blank_shape(base, relative)
+	var open_r := _blank_shape(base, relative)
+	var gshear_l := _blank_shape(base, relative)
+	var gshear_r := _blank_shape(base, relative)
+	var empty := {
+		"breast_press_l": left, "breast_press_r": right, "hip_press": hip,
+		"breast_shear_l": shear_l, "breast_shear_r": shear_r,
+		"breast_dent_l": dent_l, "breast_dent_r": dent_r,
+		"contact_left": open_l, "contact_right": open_r,
+		"glute_shear_l": gshear_l, "glute_shear_r": gshear_r,
+	}
 	if bones == null or bones.is_empty() or weights == null:
 		return empty
 	var chest_origin: Vector3 = adult._bone_point("chest", Vector3.ZERO)
@@ -237,19 +258,57 @@ static func _soft_deltas(adult, mi: MeshInstance3D, skel: Skeleton3D, arrays: Ar
 		var inv: Basis = skin.inverse()
 		var fall_l := 1.0 - smoothstep(0.0, SOFT_BREAST_R, world.distance_to(breast_l))
 		var fall_r := 1.0 - smoothstep(0.0, SOFT_BREAST_R, world.distance_to(breast_r))
+		var join_l := 1.0 - smoothstep(0.0, JOIN_R, world.distance_to(breast_l))
+		var join_r := 1.0 - smoothstep(0.0, JOIN_R, world.distance_to(breast_r))
+		var dent_fl := 1.0 - smoothstep(0.0, DENT_R, world.distance_to(breast_l))
+		var dent_fr := 1.0 - smoothstep(0.0, DENT_R, world.distance_to(breast_r))
 		if fall_l > 0.0:
 			var local_l: Vector3 = inv * (out_l * SOFT_PUSH * fall_l)
 			left[i] = local_l if relative else base[i] + local_l
 		if fall_r > 0.0:
 			var local_r: Vector3 = inv * (out_r * SOFT_PUSH * fall_r)
 			right[i] = local_r if relative else base[i] + local_r
+		var mid_b: Vector3 = (breast_l + breast_r) * 0.5
+		if join_l > 0.0:
+			var local_js: Vector3 = inv * (_unit(mid_b - breast_l) * JOIN_PUSH * join_l)
+			shear_l[i] = local_js if relative else base[i] + local_js
+		if join_r > 0.0:
+			var local_js2: Vector3 = inv * (_unit(mid_b - breast_r) * JOIN_PUSH * join_r)
+			shear_r[i] = local_js2 if relative else base[i] + local_js2
+		if dent_fl > 0.0:
+			var local_d: Vector3 = inv * (_unit(chest_origin - breast_l) * DENT_PUSH * dent_fl)
+			dent_l[i] = local_d if relative else base[i] + local_d
+		if dent_fr > 0.0:
+			var local_d2: Vector3 = inv * (_unit(chest_origin - breast_r) * DENT_PUSH * dent_fr)
+			dent_r[i] = local_d2 if relative else base[i] + local_d2
 		var glut_l := 1.0 - smoothstep(0.0, SOFT_GLUTE_R, world.distance_to(glute_l))
 		var glut_r := 1.0 - smoothstep(0.0, SOFT_GLUTE_R, world.distance_to(glute_r))
 		if glut_l > 0.0 or glut_r > 0.0:
 			var outward: Vector3 = out_gl if glut_l >= glut_r else out_gr
 			var local_h: Vector3 = inv * (outward * SOFT_PUSH * maxf(glut_l, glut_r))
 			hip[i] = local_h if relative else base[i] + local_h
-	return {"breast_press_l": left, "breast_press_r": right, "hip_press": hip}
+		var open_fl := 1.0 - smoothstep(0.0, OPEN_R, world.distance_to(glute_l))
+		var open_fr := 1.0 - smoothstep(0.0, OPEN_R, world.distance_to(glute_r))
+		var mid_g: Vector3 = (glute_l + glute_r) * 0.5
+		if open_fl > 0.0:
+			var lat_l: Vector3 = _unit(glute_l - mid_g)
+			var local_ol: Vector3 = inv * (lat_l * OPEN_PUSH * open_fl)
+			var local_sl: Vector3 = inv * (lat_l * OPEN_SHEAR * open_fl)
+			open_l[i] = local_ol if relative else base[i] + local_ol
+			gshear_l[i] = local_sl if relative else base[i] + local_sl
+		if open_fr > 0.0:
+			var lat_r: Vector3 = _unit(glute_r - mid_g)
+			var local_or: Vector3 = inv * (lat_r * OPEN_PUSH * open_fr)
+			var local_sr: Vector3 = inv * (lat_r * OPEN_SHEAR * open_fr)
+			open_r[i] = local_or if relative else base[i] + local_or
+			gshear_r[i] = local_sr if relative else base[i] + local_sr
+	return {
+		"breast_press_l": left, "breast_press_r": right, "hip_press": hip,
+		"breast_shear_l": shear_l, "breast_shear_r": shear_r,
+		"breast_dent_l": dent_l, "breast_dent_r": dent_r,
+		"contact_left": open_l, "contact_right": open_r,
+		"glute_shear_l": gshear_l, "glute_shear_r": gshear_r,
+	}
 
 static func _blank_shape(base: PackedVector3Array, relative: bool) -> PackedVector3Array:
 	if not relative:
@@ -296,7 +355,8 @@ static func _inward(adult, mouth: bool) -> Vector3:
 	if mouth:
 		return -frame.basis.z.normalized()
 	if adult._is_burnice():
-		return -frame.basis.y.normalized()
+		# Canal real: ancora -> origem da pelve alinha com +pelvis.y.
+		return frame.basis.y.normalized()
 	if adult._is_buburosto():
 		return -frame.basis.y.normalized()
 	return -frame.basis.z.normalized()
