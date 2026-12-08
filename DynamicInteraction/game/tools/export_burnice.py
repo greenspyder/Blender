@@ -15,6 +15,7 @@ import json
 import os
 import struct
 import bpy
+from mathutils import Vector
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 BLEND = os.path.join(ROOT, "blender-models", "burnice_base.blend")
@@ -155,6 +156,83 @@ def principled_from_toon(mat):
         bsdf.inputs["Base Color"].default_value = (1, 1, 1, 1)
     mat.blend_method = "OPAQUE"
     print(" principled", mat.name, "rgb", tuple(round(c, 3) for c in colour), "tex", image.name if image else None, "uv", uv_name)
+
+
+EYE_BAKE = os.path.join(os.path.dirname(__file__), "eye_bake.png")
+FLAT_EYES = {
+    # The procedural trees have no Principled BSDF, so glTF writes unlit
+    # with no colour. These are the RGB nodes the source actually shows.
+    "eye.white.002": (0.888, 0.959, 1.0, 1.0),
+    "eyelashes.002": (0.022, 0.006, 0.016, 1.0),
+}
+
+
+def _principled(mat, colour):
+    tree = mat.node_tree
+    tree.nodes.clear()
+    out = tree.nodes.new("ShaderNodeOutputMaterial")
+    bsdf = tree.nodes.new("ShaderNodeBsdfPrincipled")
+    bsdf.inputs["Base Color"].default_value = colour
+    bsdf.inputs["Roughness"].default_value = 0.45
+    bsdf.inputs["Metallic"].default_value = 0.0
+    tree.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+    mat.blend_method = "OPAQUE"
+    return bsdf
+
+
+def restore_eyes():
+    """Put the authored iris back on eyes.012.
+
+    The source iris is a procedural gradient the glTF exporter cannot
+    carry (it came out as an unlit material with no colour — the flat red
+    mark). Round 2 authored eye_bake (512, concentric discs) and shifted
+    the eye island by +0.5/+0.5 so it sits in [0,1]. The pose bake dropped
+    that step. The shift is only the loops of eyes.012; other slots on the
+    same mesh keep their UVs.
+    """
+    mat = bpy.data.materials.get("eyes.012")
+    if mat is None or mat.node_tree is None:
+        print("eyes.012 missing")
+        return
+    uv_name = ""
+    shifted = 0
+    for obj in bpy.data.objects:
+        if obj.type != "MESH" or obj.data is None:
+            continue
+        index = -1
+        for slot_i, slot in enumerate(obj.material_slots):
+            if slot.material == mat:
+                index = slot_i
+                break
+        if index < 0 or not obj.data.uv_layers:
+            continue
+        layer = obj.data.uv_layers.active or obj.data.uv_layers[0]
+        uv_name = layer.name
+        for poly in obj.data.polygons:
+            if poly.material_index != index:
+                continue
+            for loop in poly.loop_indices:
+                layer.data[loop].uv = layer.data[loop].uv + Vector((0.5, 0.5))
+                shifted += 1
+    bsdf = _principled(mat, (1.0, 1.0, 1.0, 1.0))
+    image = bpy.data.images.load(EYE_BAKE)
+    image.name = "eye_bake"
+    image.colorspace_settings.name = "sRGB"
+    tree = mat.node_tree
+    tex = tree.nodes.new("ShaderNodeTexImage")
+    tex.image = image
+    if uv_name:
+        uv = tree.nodes.new("ShaderNodeUVMap")
+        uv.uv_map = uv_name
+        tree.links.new(uv.outputs["UV"], tex.inputs["Vector"])
+    tree.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    print("iris", image.name, image.size[:], "uv", uv_name, "loops", shifted)
+    for name, colour in FLAT_EYES.items():
+        other = bpy.data.materials.get(name)
+        if other is None or other.node_tree is None:
+            continue
+        _principled(other, colour)
+        print("flat eye", name, colour)
 
 
 def reparent_like_shipped_model(rig):
@@ -308,6 +386,7 @@ def main():
             if slot.material and slot.material.name not in seen:
                 seen.add(slot.material.name)
                 principled_from_toon(slot.material)
+    restore_eyes()
 
     rig.name = "ArmatureBurnice"
     for name in HAIR + RIG_MESHES + ["ArmatureBurnice"]:
