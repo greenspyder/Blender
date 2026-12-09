@@ -56,44 +56,192 @@ const ANCHOR_KIND := "vaginal"
 ## fase de pico (em ciclos, 0-1) de cada eixo, medida a partir do inicio
 ## do ciclo (frame 221). O valor de um eixo e amp * cos(TAU * (fase - pico)):
 ## maximo na fase de pico medida, minimo meio ciclo depois.
-## "assumido" = sem pico medido para o eixo; usa o pico do canal principal
-## do mesmo osso (rotX para os peitos, locZ para as nadegas, 0 para o quadril).
+## CORRIGIDO (2026-12-09): os valores sao DESVIOS LOCAIS em relacao a
+## postura base (frame 241), ajustados por cosseno aos locais medidos no
+## Blender a cada 2 frames no foco (rmse <= 1,6 deg / <= 1,0 mm, exceto
+## roty das nadegas, rmse <= 1,6 deg). Antes eram faixas GLOBAIS aplicadas
+## como offsets locais — o que duplicava o movimento do pai: os seios
+## quase nao se movem localmente (<= 0,8 deg / <= 0,6 mm; o balanco global
+## deles vem da coluna) e as nadegas giram localmente ~15 deg (o arquivo
+## anterior as dirigia so por translacao, o que estava errado). Por isso
+## os canais dos seios sao zero e os das nadegas tem rotacao.
 const CHANNELS := [
 	{
-		"bone": "DEF-spine", "label": "hips",
-		"amp_rot": Vector3(0.12139, 0.0, 0.0),
-		"peak_rot": Vector3(0.0, 0.0, 0.0),
-		"amp_pos": Vector3(0.01535, 0.0256, 0.00185),
-		"peak_pos": Vector3(0.0, 0.0, 0.0),
+		"bone": "DEF-spine", "label": "spine",
+		"amp_rot": Vector3(0.12113, 0.00623, 0.00612),
+		"peak_rot": Vector3(0.000, 0.500, 0.500),
+		"amp_pos": Vector3(0.01505, 0.00473, 0.05132),
+		"peak_pos": Vector3(0.500, 0.000, 0.000),
 	},
 	{
 		"bone": "DEF-breast.L", "label": "breast_l",
-		"amp_rot": Vector3(0.11878, 0.0, 0.0),
-		"peak_rot": Vector3(0.425, 0.0, 0.0),
-		"amp_pos": Vector3(0.03885, 0.0168, 0.00015),
-		"peak_pos": Vector3(0.425, 0.925, 0.425),
+		"amp_rot": Vector3.ZERO,
+		"peak_rot": Vector3.ZERO,
+		"amp_pos": Vector3.ZERO,
+		"peak_pos": Vector3.ZERO,
 	},
 	{
 		"bone": "DEF-breast.R", "label": "breast_r",
-		"amp_rot": Vector3(0.11791, 0.0, 0.0),
-		"peak_rot": Vector3(0.425, 0.0, 0.0),
-		"amp_pos": Vector3(0.03975, 0.01565, 0.00015),
-		"peak_pos": Vector3(0.425, 0.925, 0.425),
-	},
-	{
-		"bone": "DEF-ass.L", "label": "ass_l",
 		"amp_rot": Vector3.ZERO,
 		"peak_rot": Vector3.ZERO,
-		"amp_pos": Vector3(0.01315, 0.0422, 0.00595),
-		"peak_pos": Vector3(0.9, 0.9, 0.9),
+		"amp_pos": Vector3.ZERO,
+		"peak_pos": Vector3.ZERO,
+	},
+	{
+		"bone": "DEF-forearm.R", "label": "forearm_r",
+		"amp_rot": Vector3(0.23335, 0.05003, 0.01256),
+		"peak_rot": Vector3(0.695, 0.740, 0.260),
+		"amp_pos": Vector3(0.00000, 0.00000, 0.00305),
+		"peak_pos": Vector3(0.395, 0.950, 0.693),
 	},
 	{
 		"bone": "DEF-ass.R", "label": "ass_r",
-		"amp_rot": Vector3.ZERO,
-		"peak_rot": Vector3.ZERO,
-		"amp_pos": Vector3(0.0099, 0.04985, 0.0038),
-		"peak_pos": Vector3(0.075, 0.075, 0.075),
+		"amp_rot": Vector3(0.08714, 0.15680, 0.10333),
+		"peak_rot": Vector3(0.995, 0.165, 0.065),
+		"amp_pos": Vector3(0.00267, 0.02461, 0.00239),
+		"peak_pos": Vector3(0.230, 0.735, 0.080),
 	},
+	{
+		"bone": "DEF-upper_arm.R", "label": "upper_arm_r",
+		"amp_rot": Vector3(0.25435, 0.10448, 0.06234),
+		"peak_rot": Vector3(0.223, 0.745, 0.233),
+		"amp_pos": Vector3(0.00002, 0.00001, 0.00000),
+		"peak_pos": Vector3(0.925, 0.425, 0.853),
+	},
+	{
+		"bone": "DEF-thigh.R", "label": "thigh_r",
+		"amp_rot": Vector3(0.02086, 0.08327, 0.15880),
+		"peak_rot": Vector3(0.953, 0.617, 0.172),
+		"amp_pos": Vector3(0.00266, 0.02448, 0.00221),
+		"peak_pos": Vector3(0.220, 0.735, 0.083),
+	},
+	{
+		"bone": "DEF-ass.L", "label": "ass_l",
+		"amp_rot": Vector3(0.08256, 0.16536, 0.07104),
+		"peak_rot": Vector3(0.995, 0.360, 0.410),
+		"amp_pos": Vector3(0.00261, 0.02582, 0.00543),
+		"peak_pos": Vector3(0.473, 0.210, 0.550),
+	},
+	{
+		"bone": "DEF-shin.L", "label": "shin_l",
+		"amp_rot": Vector3(0.07487, 0.09527, 0.09967),
+		"peak_rot": Vector3(0.400, 0.885, 0.440),
+		"amp_pos": Vector3(0.00000, 0.00000, 0.00971),
+		"peak_pos": Vector3(0.627, 0.938, 0.438),
+	},
+	{
+		"bone": "DEF-shin.R", "label": "shin_r",
+		"amp_rot": Vector3(0.08757, 0.08483, 0.09215),
+		"peak_rot": Vector3(0.593, 0.613, 0.093),
+		"amp_pos": Vector3(0.00000, 0.00000, 0.00989),
+		"peak_pos": Vector3(0.007, 0.585, 0.537),
+	},
+	{
+		"bone": "DEF-forearm.L", "label": "forearm_l",
+		"amp_rot": Vector3(0.12452, 0.00362, 0.00046),
+		"peak_rot": Vector3(0.925, 0.417, 0.927),
+		"amp_pos": Vector3(0.00000, 0.00000, 0.00178),
+		"peak_pos": Vector3(0.438, 0.245, 0.925),
+	},
+	{
+		"bone": "DEF-foot.R", "label": "foot_r",
+		"amp_rot": Vector3(0.04685, 0.04141, 0.07170),
+		"peak_rot": Vector3(0.500, 0.000, 0.000),
+		"amp_pos": Vector3(0.00000, 0.00000, 0.00034),
+		"peak_pos": Vector3(0.970, 0.033, 0.500),
+	},
+	{
+		"bone": "DEF-thigh.R.001", "label": "thigh_r_001",
+		"amp_rot": Vector3(0.00000, 0.00000, 0.10821),
+		"peak_rot": Vector3(0.068, 0.955, 0.613),
+		"amp_pos": Vector3(0.00000, 0.00000, 0.00989),
+		"peak_pos": Vector3(0.320, 0.030, 0.537),
+	},
+	{
+		"bone": "DEF-thigh.L", "label": "thigh_l",
+		"amp_rot": Vector3(0.01890, 0.05549, 0.16579),
+		"peak_rot": Vector3(0.965, 0.785, 0.343),
+		"amp_pos": Vector3(0.00275, 0.02548, 0.00559),
+		"peak_pos": Vector3(0.475, 0.207, 0.547),
+	},
+	{
+		"bone": "DEF-hand.R", "label": "hand_r",
+		"amp_rot": Vector3(0.16681, 0.11651, 0.04898),
+		"peak_rot": Vector3(0.800, 0.355, 0.398),
+		"amp_pos": Vector3(0.00000, 0.00000, 0.00013),
+		"peak_pos": Vector3(0.927, 0.400, 0.675),
+	},
+	{
+		"bone": "DEF-thigh.L.001", "label": "thigh_l_001",
+		"amp_rot": Vector3(0.00000, 0.00000, 0.10196),
+		"peak_rot": Vector3(0.443, 0.375, 0.875),
+		"amp_pos": Vector3(0.00000, 0.00000, 0.00971),
+		"peak_pos": Vector3(0.995, 0.860, 0.438),
+	},
+	{
+		"bone": "DEF-foot.L", "label": "foot_l",
+		"amp_rot": Vector3(0.03477, 0.02966, 0.05134),
+		"peak_rot": Vector3(0.500, 0.500, 0.500),
+		"amp_pos": Vector3(0.00000, 0.00000, 0.00022),
+		"peak_pos": Vector3(0.948, 0.497, 0.500),
+	},
+	{
+		"bone": "DEF-hand.L", "label": "hand_l",
+		"amp_rot": Vector3(0.03967, 0.04042, 0.04471),
+		"peak_rot": Vector3(0.925, 0.927, 0.422),
+		"amp_pos": Vector3(0.00000, 0.00000, 0.00013),
+		"peak_pos": Vector3(0.925, 0.972, 0.930),
+	},
+	{
+		"bone": "DEF-spine.006", "label": "spine_006",
+		"amp_rot": Vector3(0.07172, 0.00011, 0.00401),
+		"peak_rot": Vector3(0.425, 0.425, 0.925),
+		"amp_pos": Vector3(0.00000, 0.00000, 0.00011),
+		"peak_pos": Vector3(0.435, 0.450, 0.422),
+	},
+	{
+		"bone": "DEF-spine.002", "label": "spine_002",
+		"amp_rot": Vector3(0.06777, 0.01455, 0.00905),
+		"peak_rot": Vector3(0.605, 0.960, 0.032),
+		"amp_pos": Vector3(0.00000, 0.00000, 0.01536),
+		"peak_pos": Vector3(0.223, 0.022, 0.030),
+	},
+	{
+		"bone": "DEF-upper_arm.L", "label": "upper_arm_l",
+		"amp_rot": Vector3(0.06414, 0.01072, 0.00900),
+		"peak_rot": Vector3(0.425, 0.417, 0.920),
+		"amp_pos": Vector3(0.00002, 0.00001, 0.00000),
+		"peak_pos": Vector3(0.922, 0.925, 0.448),
+	},
+	{
+		"bone": "DEF-spine.004", "label": "spine_004",
+		"amp_rot": Vector3(0.05201, 0.00028, 0.00398),
+		"peak_rot": Vector3(0.425, 0.925, 0.925),
+		"amp_pos": Vector3(0.00000, 0.00000, 0.00009),
+		"peak_pos": Vector3(0.477, 0.978, 0.927),
+	},
+	{
+		"bone": "DEF-spine.003", "label": "spine_003",
+		"amp_rot": Vector3(0.04699, 0.00597, 0.00503),
+		"peak_rot": Vector3(0.920, 0.390, 0.390),
+		"amp_pos": Vector3(0.00000, 0.00000, 0.01570),
+		"peak_pos": Vector3(0.022, 0.475, 0.390),
+	},
+	{
+		"bone": "DEF-forearm.L.001", "label": "forearm_l_001",
+		"amp_rot": Vector3(0.00000, 0.00000, 0.03979),
+		"peak_rot": Vector3(0.510, 0.410, 0.422),
+		"amp_pos": Vector3(0.00000, 0.00000, 0.00013),
+		"peak_pos": Vector3(0.932, 0.938, 0.930),
+	},
+	{
+		"bone": "DEF-forearm.R.001", "label": "forearm_r_001",
+		"amp_rot": Vector3(0.00000, 0.00000, 0.05803),
+		"peak_rot": Vector3(0.490, 0.938, 0.720),
+		"amp_pos": Vector3(0.00000, 0.00000, 0.00013),
+		"peak_pos": Vector3(0.945, 0.445, 0.675),
+	},
+
 ]
 
 ## Fase do ciclo de thrust (0-1) para o tempo t em segundos.
@@ -102,6 +250,18 @@ func cycle_phase(t: float) -> float:
 
 func _chan(phase: float, amp: float, peak: float) -> float:
 	return amp * cos(TAU * (phase - peak))
+
+## Fase do ciclo em que a postura base foi medida (frame 241, meio do
+## foco 221-261): o sample devolve o DESVIO em relacao a essa fase, para
+## o palco somar por cima da base sem duplicar o movimento que ja esta
+## nela. Antes o sample era o desvio em relacao a media do ciclo, e na
+## fase da base ele valia -amp: o combinado ficava 7 deg / 88 mm fora do
+## Blender no quadro da base (DEF-spine 29,9 mm / 7,0 deg, testa 88 mm).
+const BASE_PHASE := 0.5
+
+## Desvio de um canal em relacao ao valor na fase da base.
+func _chan_dev(phase: float, amp: float, peak: float) -> float:
+	return _chan(phase, amp, peak) - _chan(BASE_PHASE, amp, peak)
 
 ## Amostra do movimento no tempo t (segundos): {nome do osso: {"rot": Vector3
 ## (radianos), "pos": Vector3 (metros)}}. Offsets em torno da pose base da
@@ -112,14 +272,14 @@ func sample(t: float) -> Dictionary:
 	var out: Dictionary = {}
 	for ch in CHANNELS:
 		var rot := Vector3(
-			_chan(phase, ch["amp_rot"].x, ch["peak_rot"].x),
-			_chan(phase, ch["amp_rot"].y, ch["peak_rot"].y),
-			_chan(phase, ch["amp_rot"].z, ch["peak_rot"].z)
+			_chan_dev(phase, ch["amp_rot"].x, ch["peak_rot"].x),
+			_chan_dev(phase, ch["amp_rot"].y, ch["peak_rot"].y),
+			_chan_dev(phase, ch["amp_rot"].z, ch["peak_rot"].z)
 		)
 		var pos := Vector3(
-			_chan(phase, ch["amp_pos"].x, ch["peak_pos"].x),
-			_chan(phase, ch["amp_pos"].y, ch["peak_pos"].y),
-			_chan(phase, ch["amp_pos"].z, ch["peak_pos"].z)
+			_chan_dev(phase, ch["amp_pos"].x, ch["peak_pos"].x),
+			_chan_dev(phase, ch["amp_pos"].y, ch["peak_pos"].y),
+			_chan_dev(phase, ch["amp_pos"].z, ch["peak_pos"].z)
 		)
 		out[ch["bone"]] = {"rot": rot, "pos": pos}
 	return out
