@@ -37,6 +37,7 @@ var selected_pose: String = ""
 func _ready() -> void:
 	_build_pose_buttons()
 	_build_male_button()
+	_build_menu_v1_button()
 
 
 func _build_pose_buttons() -> void:
@@ -54,6 +55,22 @@ func _build_male_button() -> void:
 	button.text = "Male (Sam)"
 	button.pressed.connect(_on_male_pressed)
 	_pose_list.add_child(button)
+
+
+## Legacy Menu V1 (gameplay/main.tscn): not deleted, kept reachable from
+## Menu V2. There is no settings screen yet, so the entry lives in the
+## main menu, after the poses. The registry owns the scene change.
+func _build_menu_v1_button() -> void:
+	var button := Button.new()
+	button.text = "Menu V1"
+	button.pressed.connect(_on_menu_v1_pressed)
+	_pose_list.add_child(button)
+
+
+func _on_menu_v1_pressed() -> void:
+	_status_label.text = "Abrindo Menu V1..."
+	print("[MenuV2] opening Menu V1")
+	PoseRegistry.open_menu_v1()
 
 
 func _on_male_pressed() -> void:
