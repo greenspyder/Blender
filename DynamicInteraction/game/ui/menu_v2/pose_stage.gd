@@ -11,14 +11,23 @@ extends Node3D
 ## um subconjunto — o palco testa com `has_method` antes de chamar):
 ##   - Todas: `apply_to_character(model)`, `piece_available()`,
 ##     `lineart_available()`, `has_motion()`.
+##   - `base_pose()`: ride, amazon, ass, blow, boner, cum — postura base
+##     medida no Blender (média nos frames de foco, relativa ao root, em
+##     espaço do esqueleto Godot): {osso: {"rot": Quaternion, "pos":
+##     Vector3}}. O palco aplica ANTES do movimento, convertendo a matriz
+##     de mundo (esqueleto) para pose local via a hierarquia do Godot
+##     (pais primeiro). Sem ela a personagem ficava em T-pose e só o
+##     jiggle era aplicado por cima.
 ##   - `sample(t)`: ride, amazon, ass — {osso: {"rot": Vector3 (rad),
 ##     "pos": Vector3 (m)}} no espaço do esqueleto, offsets em torno da
-##     pose base. Aplicado com `set_bone_pose_rotation/position`.
+##     pose base. Aplicado com `set_bone_pose_rotation/position`, SOMADO
+##     à postura base (rotação: base * offset; posição: base + offset).
 ##   - `frame_for_time(seconds)` + canais por frame: blow (boca por
 ##     `jaw_angle_deg`, ~10° no `DEF-jaw`), boner (quadril por
 ##     `hips_pitch_deg` / `hips_rise_mm` / `hips_depth_mm`, já em
 ##     espaço Godot — ver o arquivo da pose), cum (corpo congelado,
-##     só o fluido, que é estado e não osso).
+##     só o fluido, que é estado e não osso). A mandíbula e o quadril
+##     também somam por cima da postura base do osso.
 ##   - Câmera: `camera_eye()`/`camera_look()` (base, já em Godot);
 ##     `camera_pos()` (cum, em coordenadas de MUNDO DO BLENDER —
 ##     Z é a altura — por isso é convertida (x, z, y) para Godot);
@@ -32,6 +41,12 @@ extends Node3D
 ## O fluido (blow/cum) é estado, não osso: o palco só mostra a
 ## quantidade no rótulo — o visual do fluido pertence ao trabalho de
 ## fluido.
+##
+## A estação V1 (`sex_positions.gd`) NÃO é usada para a postura: ela só
+## define câmera/enquadramento; a base do corpo (índice em
+## `action_library.BASES`) só existe dentro do gameplay V1 completo
+## (Active Body/músculos/balanço). A postura base aqui vem medida do
+## Blender (`base_pose()`), que é a postura exata do render.
 
 const CharacterManagerScript := preload("res://gameplay/character_manager.gd")
 const PROFILE_PATH := "res://rig/hibana.tres"
@@ -48,6 +63,10 @@ var _skeleton: Skeleton3D = null
 var _model: Node3D = null
 var _time: float = 0.0
 var _bone_index: Dictionary = {}
+## Postura base LOCAL por osso (rotação Quaternion + posição Vector3),
+## aplicada por _apply_base_pose(). O movimento soma por cima dela.
+var _base_pose: Dictionary = {}
+
 
 @onready var _camera: Camera3D = $Camera3D
 @onready var _light: DirectionalLight3D = $Light
@@ -108,6 +127,9 @@ func _setup(pose_id: String, script_path: String) -> void:
 	if _pose.has_method("apply_to_character"):
 		_pose.apply_to_character(_model)
 	_cache_bones()
+	# Postura base ANTES do movimento: sem ela a personagem fica em
+	# T-pose e só o jiggle é aplicado por cima.
+	_apply_base_pose()
 	_frame_camera()
 	_status_label.text = "Pose: %s" % _pose_name()
 	print("[PoseStage] pose %s loaded" % _pose_id)
@@ -124,14 +146,91 @@ func _cache_bones() -> void:
 	for extra in ["DEF-jaw", "DEF-jaw_master", "DEF-spine"]:
 		if not names.has(extra):
 			names.append(extra)
+	# Ossos da postura base.
+	if _pose.has_method("base_pose"):
+		var bp: Dictionary = _pose.base_pose()
+		for bone_name in bp.keys():
+			if not names.has(bone_name):
+				names.append(bone_name)
 	for bone_name in names:
 		var idx := _skeleton.find_bone(String(bone_name))
 		if idx >= 0:
 			_bone_index[String(bone_name)] = idx
 
 
+## Profundidade de um osso na hierarquia (0 = sem pai). Usada para
+## ordenar a aplicação da postura base (pais primeiro).
+func _bone_depth(idx: int) -> int:
+	var depth := 0
+	var cur := _skeleton.get_bone_parent(idx)
+	while cur >= 0:
+		depth += 1
+		cur = _skeleton.get_bone_parent(cur)
+	return depth
+
+
+## Global atual de um osso no espaço do esqueleto, a partir das poses
+## já aplicadas em _base_pose (ossos sem pose base usam o rest padrão).
+## O global do Godot é pai_global * pose (o rest NÃO entra como fator
+## extra: set_bone_pose_* define o transform local absoluto do osso,
+## e o rest é só o valor padrão do pose quando nada foi setado).
+## Por isso o pai é lido do próprio esqueleto, já com o pose aplicado.
+func _parent_global(idx: int) -> Transform3D:
+	var parent_idx: int = _skeleton.get_bone_parent(idx)
+	if parent_idx < 0:
+		return Transform3D.IDENTITY
+	return _skeleton.get_bone_global_pose(parent_idx)
+
+
+## Aplica a postura base da pose (`base_pose()`: {osso: {"rot":
+## Quaternion, "pos": Vector3}} em espaço do esqueleto) convertendo
+## cada matriz de mundo para pose local (pai_global^-1 * mundo),
+## pais primeiro. Preenche _base_pose com a pose LOCAL por osso.
+func _apply_base_pose() -> void:
+	_base_pose.clear()
+	if _skeleton == null or _pose == null:
+		return
+	if not _pose.has_method("base_pose"):
+		return
+	var world: Dictionary = _pose.base_pose()
+	if world.is_empty():
+		return
+	# Ordena por profundidade (pais primeiro).
+	var items: Array = []
+	for bone_name in world.keys():
+		var idx: int = _bone_index.get(String(bone_name), -1)
+		if idx < 0:
+			continue
+		items.append({"name": String(bone_name), "idx": idx, "depth": _bone_depth(idx)})
+	items.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["depth"] < b["depth"])
+	for item in items:
+		var idx: int = item["idx"]
+		var ch: Dictionary = world[item["name"]]
+		if not ch.has("rot") or not ch.has("pos"):
+			continue
+		var desired_global := Transform3D(Basis(ch["rot"]), ch["pos"])
+		var parent_global: Transform3D = _parent_global(idx)
+		# pose_local = pai_global^-1 * mundo (global = pai * pose_local).
+		var pose_local: Transform3D = parent_global.affine_inverse() * desired_global
+		var rot: Quaternion = pose_local.basis.get_rotation_quaternion()
+		var pos: Vector3 = pose_local.origin
+		_skeleton.set_bone_pose_rotation(idx, rot)
+		_skeleton.set_bone_pose_position(idx, pos)
+		_base_pose[item["name"]] = {"rot": rot, "pos": pos}
+	print("[PoseStage] base pose aplicada: %d ossos" % _base_pose.size())
+
+
+## Pose local base de um osso (rotação + posição). Identidade quando o
+## osso não está na postura base (ex.: pose `base`, sem base_pose()).
+func _base_of(bone_name: String) -> Dictionary:
+	if _base_pose.has(bone_name):
+		return _base_pose[bone_name]
+	return {"rot": Quaternion.IDENTITY, "pos": Vector3.ZERO}
+
+
 func _drive_motion() -> void:
-	# 1. Poses com sample(t) (ride, amazon, ass): offsets por osso.
+	# 1. Poses com sample(t) (ride, amazon, ass): offsets por osso,
+	# SOMADOS à postura base (rotação: base * offset; posição: base + offset).
 	if _pose.has_method("sample"):
 		var offsets: Dictionary = _pose.sample(_time)
 		for bone_name in offsets.keys():
@@ -139,10 +238,12 @@ func _drive_motion() -> void:
 			if idx < 0:
 				continue
 			var ch: Dictionary = offsets[bone_name]
+			var base: Dictionary = _base_of(String(bone_name))
 			if ch.has("rot"):
-				_skeleton.set_bone_pose_rotation(idx, Quaternion.from_euler(ch["rot"]))
+				var off_rot := Quaternion.from_euler(ch["rot"])
+				_skeleton.set_bone_pose_rotation(idx, base["rot"] * off_rot)
 			if ch.has("pos"):
-				_skeleton.set_bone_pose_position(idx, ch["pos"])
+				_skeleton.set_bone_pose_position(idx, base["pos"] + ch["pos"])
 		return
 	# 2. Poses por frame (blow, boner, cum).
 	if not _pose.has_method("frame_for_time"):
@@ -170,21 +271,27 @@ func _set_jaw(angle_deg: float) -> void:
 	# é o controle. Girar só um evita dobrar a abertura. O eixo é o X
 	# local (dobradiça); o sinal é a melhor leitura do medido no blow
 	# (rotX do maxilar aumenta ~10° ao abrir) — se abrir ao contrário no
-	# aparelho, é uma inversão de sinal aqui.
+	# aparelho, é uma inversão de sinal aqui. Soma por cima da postura
+	# base do maxilar.
 	var idx: int = _bone_index.get("DEF-jaw", -1)
+	var bone_name := "DEF-jaw"
 	if idx < 0:
 		idx = _bone_index.get("DEF-jaw_master", -1)
+		bone_name = "DEF-jaw_master"
 	if idx < 0:
 		return
-	_skeleton.set_bone_pose_rotation(idx, Quaternion(Vector3.RIGHT, deg_to_rad(angle_deg)))
+	var base: Dictionary = _base_of(bone_name)
+	_skeleton.set_bone_pose_rotation(idx, base["rot"] * Quaternion(Vector3.RIGHT, deg_to_rad(angle_deg)))
 
 
 func _set_hips(pitch_rad: float, rise_m: float, depth_m: float) -> void:
 	var idx: int = _bone_index.get("DEF-spine", -1)
 	if idx < 0:
 		return
-	_skeleton.set_bone_pose_rotation(idx, Quaternion(Vector3.RIGHT, pitch_rad))
-	_skeleton.set_bone_pose_position(idx, Vector3(0.0, rise_m, depth_m))
+	# Soma por cima da postura base da coluna.
+	var base: Dictionary = _base_of("DEF-spine")
+	_skeleton.set_bone_pose_rotation(idx, base["rot"] * Quaternion(Vector3.RIGHT, pitch_rad))
+	_skeleton.set_bone_pose_position(idx, base["pos"] + Vector3(0.0, rise_m, depth_m))
 
 
 func _framing_dict() -> Dictionary:
