@@ -36,6 +36,7 @@ var selected_pose: String = ""
 
 func _ready() -> void:
 	_build_pose_buttons()
+	_build_male_button()
 
 
 func _build_pose_buttons() -> void:
@@ -44,6 +45,23 @@ func _build_pose_buttons() -> void:
 		button.text = String(POSE_DISPLAY.get(pose_id, pose_id.capitalize()))
 		button.pressed.connect(_on_pose_pressed.bind(pose_id))
 		_pose_list.add_child(button)
+
+
+## Male partner viewer (Sam, from hibana_base.blend): a separate entry,
+## not a Hibana pose — the registry only ever lists hibana_* poses.
+func _build_male_button() -> void:
+	var button := Button.new()
+	button.text = "Male (Sam)"
+	button.pressed.connect(_on_male_pressed)
+	_pose_list.add_child(button)
+
+
+func _on_male_pressed() -> void:
+	selected_pose = "male"
+	_status_label.text = "Pose escolhida: Male (Sam)"
+	pose_selected.emit("male")
+	print("[MenuV2] male viewer selected")
+	_open_stage("male", "res://poses/male_base.gd")
 
 
 func _on_pose_pressed(pose_id: String) -> void:
@@ -58,6 +76,10 @@ func _on_pose_pressed(pose_id: String) -> void:
 		_status_label.text = "Pose indisponível: %s" % pose_id
 		push_warning("[MenuV2] pose %s not found in registry." % pose_id)
 		return
+	_open_stage(pose_id, script_path)
+
+
+func _open_stage(pose_id: String, script_path: String) -> void:
 	var stage_scene := load(STAGE_SCENE) as PackedScene
 	if stage_scene == null:
 		_status_label.text = "Palco da pose indisponível."

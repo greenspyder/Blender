@@ -44,6 +44,7 @@ const DEFAULT_DIST := 2.4
 
 var _pose_id: String = ""
 var _pose: RefCounted = null
+var _profile: Resource = null
 var _skeleton: Skeleton3D = null
 var _model: Node3D = null
 var _time: float = 0.0
@@ -97,10 +98,18 @@ func _setup(pose_id: String, script_path: String) -> void:
 	if _pose == null:
 		_fail("Não consegui instanciar a pose: %s" % script_path)
 		return
-	var profile := load(PROFILE_PATH) as Resource
+	# The pose declares its own profile (male_base -> res://rig/male.tres);
+	# Hibana poses keep the default below. The stage stays character-agnostic.
+	var profile_path := PROFILE_PATH
+	if _pose.has_method("profile_path"):
+		var pose_profile := str(_pose.profile_path())
+		if not pose_profile.is_empty():
+			profile_path = pose_profile
+	var profile := load(profile_path) as Resource
 	if profile == null:
-		_fail("Não consegui carregar o perfil da Hibana.")
+		_fail("Não consegui carregar o perfil: %s" % profile_path)
 		return
+	_profile = profile
 	# Mesmo mecanismo do V1 (character_manager.prepare): instancia o
 	# modelo do perfil, monta em $Model e valida (o validador exige a
 	# instância na árvore — por isso o carregamento é no _ready, e não
@@ -365,13 +374,20 @@ func _collect_clothes_meshes() -> void:
 	_clothes_meshes.clear()
 	if _model == null:
 		return
-	var roles: Array[String] = ["body_010", "dress_001"]
+	# Garment meshes come from the profile (upper/lower clothes), not
+	# hardcoded names, so the toggle works for any character.
+	var roles: Array = []
+	if _profile != null:
+		roles.append_array(_profile.mesh_roles.get("upper_clothes", []))
+		roles.append_array(_profile.mesh_roles.get("lower_clothes", []))
+	if roles.is_empty():
+		roles = ["body_010", "dress_001"]
 	for node in _model.find_children("*", "MeshInstance3D", true, false):
 		var mesh_instance := node as MeshInstance3D
 		if mesh_instance == null:
 			continue
 		for role in roles:
-			if String(mesh_instance.name).contains(role):
+			if String(mesh_instance.name).contains(String(role)):
 				_clothes_meshes.append(mesh_instance)
 				break
 	print("[PoseStage] malhas de roupa: %d" % _clothes_meshes.size())
