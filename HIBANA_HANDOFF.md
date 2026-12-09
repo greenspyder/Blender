@@ -196,3 +196,8 @@ The purple iris in the export above is not what the Blender viewport draws. `eye
 
 `main.tscn`, no saved character: `ID hibana`, `ready true`. The only `SCRIPT ERROR` in that check was a throwaway probe cast, not the game. Suites were not run.
 
+Game revision: `5aa0daf02aa5f5a78f45780768f87ce5ae835181`.  
+ZIP: `/workspace/artifacts/ROSE_1_4_10_Hibana.zip`  
+283 files · 106,110,590 bytes · SHA-256 `a7104b05452838dddca785b919fc81eb92d53cc98c5031055266cd266a50cff0`  
+Built with `DynamicInteraction/package_integration.py --final-cloth` from that commit. Not pushed. No Android run.
+
