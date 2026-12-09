@@ -1,69 +1,117 @@
 class_name PelvisPlaneLoader
 extends RefCounted
-## Menu V2 — loads the Hibana pelvis patch (Plane.001) alongside the character.
+## Menu V2 — loads the Hibana pelvis patch alongside the character.
 ##
-## The pelvis drawing (anus/vagina) is NOT a texture on the skin: in
-## hibana_ride.blend it is a separate mesh object, Plane.001, in the
-## chars collection — a small curved patch (82 verts, 48 faces, ~18 cm)
-## with flat colors (skin tone + pinkish openings + tan glare), bone-
-## parented to the hips bone of rig.002. It exists ONLY in the ride
-## file (not in base/ass/blow/boner/cum/amazon); it is the drawing the
-## renders show on the pelvis.
+## The pelvis drawing (anus/vagina) is NOT a texture on the skin: in the
+## Hibana pose .blend files it is a separate mesh object in the chars
+## collection — a small curved patch with flat colors (skin tone + pinkish
+## openings + tan glare), bone-parented to the hips bone of rig.002.
 ##
-## The patch is exported as res://assets/hibana_pelvis_plane.glb
-## (materials converted to Principled BSDF flat colors, Subdivision
-## level 2 applied, parent cleared, identity node transform).
+## One patch per pose file, each with its OWN mesh and its OWN transform:
+## - ride:   Plane.001 (82 verts, 48 faces) — hibana_pelvis_plane.glb
+## - amazon: pussy    (63 verts, 30 faces) — hibana_pelvis_amazon.glb
+## - cum:    pussy    (36 verts, 26 faces) — hibana_pelvis_cum.glb
+## base/ass/blow/boner have NO such object in their .blend files, so the
+## patch is hidden there (showing the ride patch there put it ~10 cm off
+## the cleft, on the lower back — the pelvis sits differently relative to
+## DEF-spine in each pose, so a transform measured for one pose does not
+## transfer to another).
+##
+## The patches are exported with materials converted to Principled BSDF
+## flat colors (measured output-linked RGB per file), Subdivision applied,
+## parent cleared, identity node transform.
 ##
 ## In the game the hips bone is a dead leaf (never posed by the stage;
-## DEF-spine carries the pelvis), so the patch is attached to DEF-spine
-## instead, with the transform measured in Blender at the ride base
-## frame (231): T = DEF-spine_world^-1 x plane_world, converted to
-## Godot space (same C matrix + 1.0205 scale as the delta method).
-## T is constant over the cycle within ~4 mm / 0.2 deg (measured at
-## frames 231/238/251), so the rigid attachment to DEF-spine is exact
-## for practical purposes.
+## DEF-spine carries the pelvis), so each patch is attached to DEF-spine
+## instead, with the transform measured in Blender at the pose's base
+## frame: T = DEF-spine_world^-1 x patch_world, converted to Godot space
+## (same C matrix + 1.0205 scale as the delta method). T is constant over
+## the cycle within ~4 mm / 0.2 deg (ride, frames 231/238/251) and ~12 mm
+## (amazon, frames 686/690/696); the cum body is frozen, T constant
+## within 0.1 mm (frames 760/770). The rigid attachment to DEF-spine is
+## exact for practical purposes.
+##
+## The pose is read from the stage (ancestor with meta "pose_id"), or
+## passed explicitly. Poses without a patch entry get no patch at all.
 
-const PELVIS_PLANE_GLB := "res://assets/hibana_pelvis_plane.glb"
 const ATTACH_BONE := "DEF-spine"
 
-## Plane.001 transform relative to DEF-spine, Godot space, ride frame 231.
-## Basis columns + origin, full precision from measure_plane001.py.
-const ATTACH_TRANSFORM := Transform3D(
-	Basis(
-		Vector3(-0.13024623278175998, 0.22207077159203423, 0.7213961696126717),
-		Vector3(-0.361696497792388, -0.5390375437102116, 0.005840591719843552),
-		Vector3(0.31870336306265923, -0.5209989380529454, 0.30144560387082736)
-	),
-	Vector3(0.03551045422211777, 0.058239603959791976, -0.07642914893346218)
-)
+## Per-pose patch: GLB path + transform relative to DEF-spine, Godot
+## space, at the pose base frame (ride 231, amazon 686, cum 760).
+## Basis columns + origin, full precision from measure_patch.py /
+## measure_plane001.py.
+const PATCHES := {
+	"ride": {
+		"glb": "res://assets/hibana_pelvis_plane.glb",
+		"transform": Transform3D(
+			Basis(
+				Vector3(-0.13024623278175998, 0.22207077159203423, 0.7213961696126717),
+				Vector3(-0.361696497792388, -0.5390375437102116, 0.005840591719843552),
+				Vector3(0.31870336306265923, -0.5209989380529454, 0.30144560387082736)
+			),
+			Vector3(0.03551045422211777, 0.058239603959791976, -0.07642914893346218)
+		),
+	},
+	"amazon": {
+		"glb": "res://assets/hibana_pelvis_amazon.glb",
+		"transform": Transform3D(
+			Basis(
+				Vector3(0.04220980503299482, -0.1300406249740636, 0.7908947579857433),
+				Vector3(0.038608155329955665, -0.7904050411416819, -0.13527813692935337),
+				Vector3(0.4987570931905405, 0.0721895498910136, -0.05646164812657597)
+			),
+			Vector3(0.008131995896536728, 0.04413182623787686, 0.028576830897131693)
+		),
+	},
+	"cum": {
+		"glb": "res://assets/hibana_pelvis_cum.glb",
+		"transform": Transform3D(
+			Basis(
+				Vector3(0.11185281461949667, -0.15736188831789344, 0.7808482372384311),
+				Vector3(0.02542397249994815, -0.7995628450677678, -0.1693411502637224),
+				Vector3(0.5014902946375489, 0.07563343917651336, -0.16557595914029954)
+			),
+			Vector3(0.014539514886608646, 0.04255354873102172, 0.021496651688651575)
+		),
+	},
+}
 
 
-## True when the pelvis plane GLB exists in the project.
-static func has_pelvis_plane() -> bool:
-	return ResourceLoader.exists(PELVIS_PLANE_GLB)
+## True when this pose has a pelvis patch in its source .blend file.
+static func has_pelvis_patch(pose_id: String) -> bool:
+	return PATCHES.has(pose_id)
 
 
-## Loads the pelvis plane mesh and attaches it to the character skeleton
-## via a BoneAttachment3D on DEF-spine.
+## Loads the pelvis patch for this pose and attaches it to the character
+## skeleton via a BoneAttachment3D on DEF-spine.
 ## - character_skeleton: the character's Skeleton3D (ArmatureHibana/Skeleton3D).
-## Returns the plane MeshInstance3D, or null when the GLB is missing or
-## no mesh was found inside it. The caller owns the returned node (it is
-## already parented under the BoneAttachment3D).
-static func attach_pelvis_plane(character_skeleton: Skeleton3D) -> MeshInstance3D:
+## - pose_id: the pose id; when empty, it is read from the stage (the
+##   ancestor node carrying meta "pose_id").
+## Returns the patch MeshInstance3D, or null when the pose has no patch,
+## the GLB is missing, or no mesh was found inside it. The caller owns
+## the returned node (it is already parented under the BoneAttachment3D).
+static func attach_pelvis_plane(character_skeleton: Skeleton3D, pose_id: String = "") -> MeshInstance3D:
 	if character_skeleton == null:
-		push_warning("PelvisPlaneLoader: no character skeleton, cannot attach pelvis plane.")
+		push_warning("PelvisPlaneLoader: no character skeleton, cannot attach pelvis patch.")
 		return null
-	var packed := load(PELVIS_PLANE_GLB) as PackedScene
+	if pose_id.is_empty():
+		pose_id = _pose_id_from_skeleton(character_skeleton)
+	if not PATCHES.has(pose_id):
+		print("[PelvisPlaneLoader] pose %s has no pelvis patch in its source file, skipping." % pose_id)
+		return null
+	var entry: Dictionary = PATCHES[pose_id]
+	var glb_path: String = entry["glb"]
+	var packed := load(glb_path) as PackedScene
 	if packed == null:
-		push_warning("PelvisPlaneLoader: could not load %s" % PELVIS_PLANE_GLB)
+		push_warning("PelvisPlaneLoader: could not load %s" % glb_path)
 		return null
 	var instance := packed.instantiate()
 	if instance == null:
-		push_warning("PelvisPlaneLoader: could not instantiate %s" % PELVIS_PLANE_GLB)
+		push_warning("PelvisPlaneLoader: could not instantiate %s" % glb_path)
 		return null
 	var mesh_instance := _find_mesh(instance)
 	if mesh_instance == null:
-		push_warning("PelvisPlaneLoader: no mesh found in %s" % PELVIS_PLANE_GLB)
+		push_warning("PelvisPlaneLoader: no mesh found in %s" % glb_path)
 		instance.queue_free()
 		return null
 	var bone_index := character_skeleton.find_bone(ATTACH_BONE)
@@ -87,14 +135,25 @@ static func attach_pelvis_plane(character_skeleton: Skeleton3D) -> MeshInstance3
 	character_skeleton.add_child(attachment)
 	attachment.bone_name = ATTACH_BONE
 	attachment.add_child(mesh_instance)
-	mesh_instance.transform = ATTACH_TRANSFORM
+	mesh_instance.transform = entry["transform"]
 	# The patch is a thin decal: render both sides so it never vanishes
 	# at grazing angles.
 	_make_double_sided(mesh_instance)
 	# The instantiated GLB root is no longer needed.
 	instance.queue_free()
-	print("[PelvisPlaneLoader] pelvis plane attached to %s" % ATTACH_BONE)
+	print("[PelvisPlaneLoader] pelvis patch attached for pose %s to %s" % [pose_id, ATTACH_BONE])
 	return mesh_instance
+
+
+## Walks up from the skeleton to the stage root and reads its pose_id
+## metadata (set by the menu when the stage is instantiated).
+static func _pose_id_from_skeleton(character_skeleton: Skeleton3D) -> String:
+	var node: Node = character_skeleton
+	while node != null:
+		if node.has_meta("pose_id"):
+			return str(node.get_meta("pose_id", ""))
+		node = node.get_parent()
+	return ""
 
 
 ## Finds the first MeshInstance3D with a mesh inside the GLB instance.
