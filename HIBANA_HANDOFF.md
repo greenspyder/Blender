@@ -218,3 +218,8 @@ The nude viewport still shows a gold choker and black shoes. Those are separate 
 
 The flat cyan discs were the eye map missing the mesh. `eyes.002` UVs run outside 0–1 (about x −0.43–0.44, y −0.45–0.44 in Blender space). The cyan bake only paints the 0–1 square, and the iris sits partly outside it, so the game sampled the flat field. The same is true of the lashes and the small face patch. Those four maps were baked again with the mix on `eyes.002` forced to the viewport path, onto one 0–1 layout of `UVMap` (mirror applied, cage only). The head's texture coordinates in `hibana.glb` use that same layout. A Cycles still of the patched GLB shows cyan irises, the pale catchlight, dark lashes, brow strokes, and the two cheek marks. The mesh is otherwise the dressed export already in game: same vertices, same joints. `skin.face.003` and the lips stay flat peach. The toon cavity (nose shadow, lip line) is still not a texture. Suites were not run.
 
+Game revision: `40ad5d087fbd1cb264e56bec5c15ad8d5407e07e`.  
+ZIP: `/workspace/artifacts/ROSE_1_4_10_Hibana.zip`  
+283 files · 106,252,742 bytes · SHA-256 `b6bbe4ac99c752ea1e246e065d969b4e65f9857bf7f1f26b9c5d79ab0a9c12e8`  
+Built with `DynamicInteraction/package_integration.py --final-cloth` from that commit. Not pushed. No Android run.
+
