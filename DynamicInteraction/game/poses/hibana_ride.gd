@@ -481,6 +481,15 @@ const BASE_POSE := {
 	"DEF-upper_arm.L.001": {"rot": Quaternion(0.000001, 0.000000, 0.003701, 0.999993), "pos": Vector3(-0.000000, -0.000000, -0.093997)},
 	"DEF-upper_arm.R": {"rot": Quaternion(-0.187730, 0.387094, 0.578984, 0.692599), "pos": Vector3(0.000865, -0.031375, -0.115602)},
 	"DEF-upper_arm.R.001": {"rot": Quaternion(0.000001, -0.000001, 0.020321, 0.999794), "pos": Vector3(-0.000000, 0.000000, -0.087584)},
+	# Non-DEF, mas com peso de malha: breast.L/R .002/.004 carregam 763 de
+	# peso em body_011 (1.181 verts) e 844 em dress_001 (1.109 verts). No
+	# Blender eles se movem com a pose (constraints do rig); no Godot o
+	# palco so posava os 173 DEF, entao esses vertices ficavam em repouso
+	# e o peito/vestido rasgavam. Medidos no frame 241 como os DEF.
+	"breast.L.002": {"rot": Quaternion(0.071212, -0.039600, -0.185386, 0.979282), "pos": Vector3(0.001175, -0.015912, -0.108926)},
+	"breast.L.004": {"rot": Quaternion(-0.061205, 0.219061, -0.005428, 0.973775), "pos": Vector3(0.011124, -0.015454, -0.184880)},
+	"breast.R.002": {"rot": Quaternion(0.124026, -0.052009, 0.156416, 0.978492), "pos": Vector3(0.013809, -0.002853, -0.109177)},
+	"breast.R.004": {"rot": Quaternion(-0.137684, -0.195615, -0.046426, 0.969857), "pos": Vector3(0.009185, -0.014099, -0.185094)},
 }
 
 
