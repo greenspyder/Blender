@@ -31,7 +31,7 @@ func initial(mount:Node3D,catalog:Dictionary,desired:String,default_profile:Reso
     candidates.append_array(catalog.values())
     var attempted:Dictionary={}
     for candidate in candidates:
-        if candidate==null or attempted.has(candidate):continue
+        if candidate==null or attempted.has(candidate) or candidate.get("deprecated"):continue
         attempted[candidate]=true
         var prepared:=prepare(mount,candidate)
         if not prepared.is_empty():return prepared
@@ -40,7 +40,7 @@ func initial(mount:Node3D,catalog:Dictionary,desired:String,default_profile:Reso
 func switch_to(game,id:String)->bool:
     if game.next_character!="" or game.get_tree().current_scene!=game:return false
     var catalog:Dictionary=game.character_catalog.entries()
-    if not catalog.has(id):return false
+    if not catalog.has(id) or catalog[id].get("deprecated"):return false
     if id==game.profile.character_id:return true
     var prepared:=prepare(game.get_node("Model"),catalog[id])
     if prepared.is_empty():return false

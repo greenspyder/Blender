@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("1")
 character_id = "burnice"
+deprecated = true
 front_sign = 1
 display_name = "BURNICE"
 model_path = "res://assets/burnice.glb"

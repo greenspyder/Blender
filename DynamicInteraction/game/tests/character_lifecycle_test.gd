@@ -26,7 +26,11 @@ func run()->void:
     root.add_child(game)
     current_scene=game
     await settle(12)
-    check(game.profile.character_id=="burnice","recuperação ao abrir perfil inválido")
+    check(game.profile.character_id=="hibana","recuperação ao abrir perfil inválido")
+    var retired:Control=game.interface.options.character_cards["burnice"]
+    var retired_buttons:Array[Node]=retired.find_children("*","Button",true,false)
+    check(retired_buttons.size()==1 and (retired_buttons[0] as Button).disabled and str((retired_buttons[0] as Button).text)=="Depreciada","Burnice listada como depreciada")
+    check(not game.select_character("burnice") and game.profile.character_id=="hibana","a Burnice depreciada não entra em jogo")
     check(not game.select_character("invalido") and current_scene==game and not game.character_manager.last_errors.is_empty(),"falha preserva personagem ativo")
     game.set_sensitivity(1.6)
     game.framing.yaw=41.
@@ -37,7 +41,7 @@ func run()->void:
     game.save_preferences()
     var loads:=PackedInt32Array()
     var objects:=PackedInt32Array()
-    var ids:=["buburosto","rose","burnice"]
+    var ids:=["buburosto","rose","hibana"]
     var rose_disabled:=false
     for i in 10:
         var id:String=ids[i % 3]
@@ -63,15 +67,13 @@ func run()->void:
         check(game.core.bodies.size()==16 and game.find_children("*","RigidBody3D",true,false).size()==16,"um corpo físico "+id)
         check(game.composer.base==0 and not game.composer.actions.head.enabled,"estado físico novo "+id)
         check(is_equal_approx(game.framing.yaw,41.) and is_equal_approx(game.camera_sensitivity,1.6) and game.cloth.quality==0,"preferências globais "+id)
-        if id=="burnice":
+        if id=="hibana":
             # Sem retrato próprio: o cartão usa o ícone genérico.
-            # (O cartão é o da cena nova: o da cena anterior foi liberado
-            # na troca.)
-            check(game.profile.thumbnail==null,"Burnice sem retrato")
+            check(game.profile.thumbnail==null,"Hibana sem retrato")
             var new_card:Control=game.interface.options.character_cards[id]
             var portrait:Array[Node]=new_card.find_children("*","TextureRect",true,false)
-            check(portrait.size()==1 and (portrait[0] as TextureRect).texture==game.interface.Icons.get_icon("Personagem"),"retrato genérico da Burnice")
-            check(not game.cloth.layer_enabled.upper_clothes and not game.cloth.layer_enabled.lower_clothes,"figurino da Burnice restaurado")
+            check(portrait.size()==1 and (portrait[0] as TextureRect).texture==game.interface.Icons.get_icon("Personagem"),"retrato genérico da Hibana")
+            check(not game.cloth.layer_enabled.upper_clothes and not game.cloth.layer_enabled.lower_clothes,"figurino da Hibana restaurado")
         else:
             check(game.profile.thumbnail!=null,"perfil e retrato "+id)
             if id=="rose":

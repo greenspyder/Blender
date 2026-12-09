@@ -30,9 +30,14 @@ func build(owner)->void:
         stack.size_flags_horizontal=Control.SIZE_EXPAND_FILL
         row.add_child(stack)
         var name_:String=profile.display_name if not profile.display_name.is_empty() else id
+        if profile.get("deprecated"):name_+=" (depreciada)"
         var title:Label=ui.label(stack,name_,20)
         title.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-        if id==game.profile.character_id:
+        if profile.get("deprecated"):
+            var retired:Button=ui.button(stack,"Depreciada","",func():pass)
+            retired.disabled=true
+            retired.tooltip_text="Personagem depreciada — indisponível."
+        elif id==game.profile.character_id:
             var selected:Label=ui.label(stack,"✓  Em jogo",14)
             selected.modulate=Color("#f1b5d2")
         else:

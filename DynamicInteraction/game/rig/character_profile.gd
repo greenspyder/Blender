@@ -20,6 +20,9 @@ const MASS_SEGMENTS := [
 @export var display_name:String
 @export var thumbnail:Texture2D
 @export var character_id:String
+## Mantida no catálogo, mas fora da abertura e da seleção. Mesmo contrato
+## das posições depreciadas (chair_lean, surface): o registro fica.
+@export var deprecated:=false
 @export var outfits:Array[Resource]=[]
 @export var layers:Array[Resource]=[]
 @export var garment_models:Array[PackedScene]=[]
