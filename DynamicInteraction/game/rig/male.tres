@@ -1,0 +1,28 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://rig/character_profile.gd" id="1"]
+[ext_resource type="Resource" path="res://rig/active/male_muscles.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+display_name = "SAM"
+character_id = "male"
+collider_boxes = {"pelvis": Vector3(0.347, 0.173, 0.231)}
+camera_height = 1.11
+model_path = "res://assets/male.glb"
+skeleton_path = NodePath("rig_006/Skeleton3D")
+bones = {"pelvis": "DEF-spine", "lumbar": "DEF-spine.001", "chest": "DEF-spine.002", "head": "DEF-spine.006", "upper_l": "DEF-upper_arm.L", "fore_l": "DEF-forearm.L", "palm_l": "DEF-hand.L", "upper_r": "DEF-upper_arm.R", "fore_r": "DEF-forearm.R", "palm_r": "DEF-hand.R", "thigh_l": "DEF-thigh.L", "shin_l": "DEF-shin.L", "foot_l": "DEF-foot.L", "thigh_r": "DEF-thigh.R", "shin_r": "DEF-shin.R", "foot_r": "DEF-foot.R"}
+optional_bones = {"neck": "DEF-spine.004", "neck_upper": "DEF-spine.005", "clavicle_l": "DEF-shoulder.L", "clavicle_r": "DEF-shoulder.R", "toe_l": "DEF-toe.L", "toe_r": "DEF-toe.R", "twist_upper_l": "DEF-upper_arm.L.001", "twist_upper_r": "DEF-upper_arm.R.001", "twist_thigh_l": "DEF-thigh.L.001", "twist_thigh_r": "DEF-thigh.R.001", "twist_fore_l": "DEF-forearm.L.001", "twist_fore_r": "DEF-forearm.R.001"}
+mesh_roles = {"skin": "body_008", "face": "head_009", "upper_clothes": Array[String](["body_005"]), "lower_clothes": Array[String](["body_007"]), "shoes": Array[String]([])}
+front_sign = 1.0
+muscle_settings = ExtResource("2")
+sole_offsets = {"l": Vector3(-0.0185, 0.0937, 0.0271), "r": Vector3(0.0185, 0.0937, 0.0271)}
+facial_channels = {"jaw": Array[String](["@DEF-jaw_master"]), "gaze": Array[String](["@DEF-eye.L", "@DEF-eye.R"])}
+hair_parts = PackedStringArray("hair_001", "hair")
+hair_attachment = "head"
+sole_offset = Vector3(0, 0.0937, 0.0271)
+mass_kg = 80.0
+mass_proportions = {"pelvis": 0.15, "abdomen": 0.1, "chest": 0.22, "head": 0.08, "arm": 0.03, "forearm": 0.018, "hand": 0.006, "thigh": 0.108, "shin": 0.045, "foot": 0.012}
+sole_half_width = 0.051
+sole_half_length = 0.135
+source_warnings = PackedStringArray("Male partner from hibana_base.blend (collection 'male', rig.006, action 'sam'). Exported with the frame-2 pose applied as rest (root scale 1.0), like the Hibana bake; front_sign=+1 explicit because the pelvis-bone derivation would give -1 while the mesh faces +Z. No piece: penis.001 is the global piece, not part of this model.")
