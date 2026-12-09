@@ -21,9 +21,10 @@ extends RefCounted
 
 const BodyEnvelope = preload("res://cloth/body_envelope.gd")
 
-# Piece radii (adult_interaction.gd: glande r=0.037, haste r=0.031).
-const TIP_RADIUS := 0.037
-const SHAFT_RADIUS := 0.031
+# Piece radii, measured on the reoriented penis_hibana.glb (shaft base at
+# the origin, shaft along -Z, tip at -0.1244): glans r=0.022, shaft r=0.024.
+const TIP_RADIUS := 0.022
+const SHAFT_RADIUS := 0.024
 # Swept substep (d): smaller than the glande radius, so no tunneling.
 const SWEEP_STEP := 0.010
 # Per-tick displacement budget for continuous motion (R5-1: max 22.5 mm).

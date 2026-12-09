@@ -36,9 +36,11 @@ const TILT_POSED:=47.
 # Comprimento do marcador e altura fixa do tip na estação oral. O tip fica
 # sempre à mesma altura no quadro, então a ereção não passeia o glans pelo
 # rosto; só o ângulo se ajusta ao comprimento.
-# Medido na glande do penis_burnice.glb (ponta em -0,1405 m, haste até
-# +0,058 m); a gotinha CUM vai 14 mm além da glande e não conta.
-const TIP_LENGTH:=.141
+# Medido no penis_hibana.glb reorientado (base da haste na origem, haste
+# ao longo de -Z, ponta em (0,0,-0,1244)); haste r~0,024, glande r~0,022,
+# saco atrás da base (z +0,01..+0,07). A gotinha CUM vai 14 mm além da
+# glande e não conta. Valores da Burnice/BUBUROSTO não valem mais aqui.
+const TIP_LENGTH:=.124
 const TIP_RISE:=.10
 # Altura do tip no decote em chest_close (S25 round 4): fração de `leg`
 # acima do ponto médio dos seios, ao longo do "up" do peito. Com 0,08
@@ -737,10 +739,13 @@ func _build_sensor()->void:
 	sensor.collision_mask=muscles.segment_layer if muscles!=null else 8
 	sensor.monitoring=true
 	sensor.monitorable=false
-	for z in [-.065,-.135]:
+	for z in [-.057,-.119]:
 		var shape:=CollisionShape3D.new()
 		var sphere:=SphereShape3D.new()
-		sphere.radius=.042
+		# Raio = haste da Hibana (r~0,024) + margem de 11 mm (mesma margem
+		# da calibração anterior); as esferas ficam a 46% e 96% do
+		# comprimento da haste (TIP_LENGTH 0,124).
+		sphere.radius=.035
 		shape.shape=sphere
 		shape.position=Vector3(0.,0.,z)
 		sensor.add_child(shape)
