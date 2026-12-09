@@ -56,6 +56,9 @@ func prepare_outfits(picker)->void:
             var piece:=Piece.new()
             piece.id=key
             piece.meshes=PackedStringArray(game.profile.mesh_roles.get(key,[]))
+            # Hibana's wardrobe is the clothed body from the source file.
+            # Other legacy outfits stay off until the player dresses them.
+            piece.enabled_by_default=game.profile!=null and str(game.profile.character_id)=="hibana"
             if not piece.meshes.is_empty():legacy.pieces.append(piece)
         choices.append(legacy)
     var slots:Dictionary={}
