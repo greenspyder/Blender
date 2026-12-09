@@ -48,8 +48,9 @@ var _skeleton: Skeleton3D = null
 var _model: Node3D = null
 var _time: float = 0.0
 var _bone_index: Dictionary = {}
-## Postura base local por osso ({osso: {"rot": Quaternion, "pos": Vector3}}),
-## aplicada em _apply_base_pose(); o movimento soma por cima dela.
+## Postura base local por osso ({osso: {"rot": Quaternion, "pos": Vector3,
+## "scale"?: Vector3}}), aplicada em _apply_base_pose(); o movimento soma
+## por cima dela.
 var _base_pose: Dictionary = {}
 
 @onready var _camera: Camera3D = $Camera3D
@@ -155,10 +156,14 @@ func _bone_depth(idx: int) -> int:
 
 
 ## Aplica a postura base da pose (`base_pose()`: {osso: {"rot":
-## Quaternion, "pos": Vector3}} em espaço do esqueleto — poses LOCAIS
-## já convertidas no Blender (local = G[pai Godot]^-1 * G[osso]).
-## Aplica direto via set_bone_pose_*, pais primeiro. Preenche
+## Quaternion, "pos": Vector3, "scale"?: Vector3}} em espaço do esqueleto
+## — poses LOCAIS já convertidas no Blender (local = G[pai Godot]^-1 *
+## G[osso]). Aplica direto via set_bone_pose_*, pais primeiro. Preenche
 ## _base_pose com a pose local por osso (para o movimento somar por cima).
+## A "scale" é opcional e retrocompatível: poses sem ela não mudam. Quando
+## presente (ride, tentativa 3 — delta sobre o repouso do GLB), a escala
+## por osso é aplicada via set_bone_pose_scale e sobrevive ao _drive_motion
+## (que só toca rotação/posição).
 func _apply_base_pose() -> void:
 	_base_pose.clear()
 	if _skeleton == null or _pose == null:
@@ -183,7 +188,11 @@ func _apply_base_pose() -> void:
 			continue
 		_skeleton.set_bone_pose_rotation(idx, ch["rot"])
 		_skeleton.set_bone_pose_position(idx, ch["pos"])
-		_base_pose[item["name"]] = {"rot": ch["rot"], "pos": ch["pos"]}
+		var stored: Dictionary = {"rot": ch["rot"], "pos": ch["pos"]}
+		if ch.has("scale"):
+			_skeleton.set_bone_pose_scale(idx, ch["scale"])
+			stored["scale"] = ch["scale"]
+		_base_pose[item["name"]] = stored
 	print("[PoseStage] base pose aplicada: %d ossos" % _base_pose.size())
 
 
