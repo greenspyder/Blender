@@ -164,9 +164,12 @@ const BURNICE_ANCHORS:={
 # par bilateral mais baixo da face inferior (o +Y da pelve segue para a
 # origem). Os mamilos são os centróides do material nipple; os glúteos, o
 # centro da região posterior abaixo da origem da pelve. A boca não tem
-# shape key — oral é o centróide de skin.lips no osso da cabeça.
+# shape key — oral é o centróide de skin.lips no osso da cabeça, medido
+# no GLB d5d072f (pós-bake): (0, -0.0297, 0.1381) em unidades de perna.
+# O valor anterior (0, .044, .098) vinha do GLB pré-bake e caía 69 mm
+# acima e 38 mm atrás da boca — a peça não alcançava a boca no oral.
 const HIBANA_ANCHORS:={
-	"oral":Vector3(0.,.044,.098),
+	"oral":Vector3(0.,-.030,.138),
 	"vaginal":Vector3(0.,-.033,.054),
 	"breast_l":Vector3(-.085,.167,.102),
 	"breast_r":Vector3(.085,.167,.102),
