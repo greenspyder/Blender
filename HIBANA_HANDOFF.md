@@ -201,3 +201,9 @@ ZIP: `/workspace/artifacts/ROSE_1_4_10_Hibana.zip`
 283 files · 106,110,590 bytes · SHA-256 `a7104b05452838dddca785b919fc81eb92d53cc98c5031055266cd266a50cff0`  
 Built with `DynamicInteraction/package_integration.py --final-cloth` from that commit. Not pushed. No Android run.
 
+## Body and clothes (2026-12-09)
+
+The nude body on the phone was not a bad rest pose. `body_011` is the skin under the outfit, and that mesh was not resculpted. The Blender viewport shows the same skin with the jacket and the dress turned on. `dress` is hidden in the source file (`hide_viewport` and `hide_render`); `dress.001` is the visible skirt. The export had been parenting the hidden dress as well, so the lower piece was the viewport skirt plus a second hidden copy. That mesh is no longer skinned. `lower_clothes` is `dress_001` and `body_009`. Upper stays `body_010` and `body_006`.
+
+Hibana still starts dressed when `figurino/hibana` has no saved `camadas`. A phone that already saved both layers off stays nude until Vestuário is turned on once. Burnice is unchanged. Fresh `main.tscn`: `ID hibana`, upper and lower on, garment slots `body_006 body_009 body_010 dress_001`, no `SCRIPT ERROR`. Suites were not run.
+
