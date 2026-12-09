@@ -67,7 +67,7 @@ static func attach_lineart(character_root: Node, character_skeleton: Skeleton3D)
 static func _find_skinned_mesh(root: Node) -> MeshInstance3D:
 	var stack: Array[Node] = [root]
 	while not stack.is_empty():
-		var node := stack.pop_back()
+		var node: Node = stack.pop_back()
 		if node is MeshInstance3D:
 			var mi := node as MeshInstance3D
 			if mi.skin != null and mi.mesh != null:
