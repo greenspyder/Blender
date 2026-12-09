@@ -140,3 +140,39 @@ The 41° arm angle is the baked A-pose, same on both sides, not a twist. Three s
 All 927 bone rests pass the validator (basis scale equal to 1). For every skin bind, `global_rest * inverse_bind` is angle 0. On 8,000 vertices of `body_011` at rest, the skinning residual max is 9e-7 m. There is no residual armature scale twisting the body. Armature scale 1.02052 stays baked, as in the export section above.
 
 The described device pose was not reproduced headless, so the mesh, the DEF map, and the muscle numbers were left as they were. The game revision and the ZIP are unchanged: `e83d7fd`, 283 files, 105,581,312 bytes, SHA-256 `db4922c90cea6ec7de5e77f56f6d3fae83c43ba074d4d798f94836d80fca589e`.
+
+## Device capture vs headless (2026-12-09)
+
+The capture `1796790959183.jpeg` is a paused recording (player chrome at 1.0x). It is not the free stand measured above. No game file was changed.
+
+What the frame shows: knees deeply bent and the pelvis low, her left arm up with the forearm over the hair and the palm down, the other arm hanging, the head cocked toward the raised arm, a partial Satisfação bar, and small white spheres on the cheek, jaw, neck, and upper chest.
+
+Headless free stand, no input, physics 120 Hz, position `free`, base 0, satisfaction 0, contact empty:
+
+| | t = 0 | t = 5 s |
+|---|---:|---:|
+| Knee bend | 1° | 33–35° |
+| Hands vs head bone | both −0.46 m | both about −0.50 m |
+| Upper arm vs down | 42° / 42° | 19° / 26° |
+| Head vs rest | 0° | 50° (still inside the ~17 s gaze oscillation; a 16 s run peaked near 42° and came back) |
+| Trunk lateral | 0° | 11° |
+
+Both feet stay under her. Neither hand rises. That oscillation is `observation.rest`: for Hibana the look-around offset is `head` basis.x, so a small sideways target feeds back into roll. It does not run in a station (`positions.active()` returns first). It does not lift an arm.
+
+Headless `select_position("oral")` (base 6) does match the frame. Settled, before and just after climax:
+
+| | oral, settled | oral, ~1–4 s after climax |
+|---|---:|---:|
+| Knee bend | 106–113° | 111–113° |
+| Pelvis height | 0.48 m | 0.47–0.48 m |
+| Left arm vs down | 136–154° | 145–154° |
+| Left hand vs head bone | +0.06 to +0.08 m, x ≈ 0 | same, on the midline |
+| Right hand vs head bone | −0.50 m | −0.50 m |
+| Head vs rest | ~60° | 47–73° |
+| Satisfaction / cum life | climbing, cum 0 | t=12 s: sat 100, cum 4.0 s, ejaculation 0.93 s; t=13–16 s: sat 0→27 while cum is still 3.0→0.0 s |
+
+The head bone sits at the top of the skin (bone Y 1.62 m, skin height 1.60 m), so a hand 6–8 cm above that bone is over the skull, which is the forearm-over-the-hair shape in the capture. The white spheres are the cum drops (`CUM_LIFE` 4.4 s). A partial bar together with those drops exists only in the few seconds after climax, while contact raises satisfaction again. That is the frame.
+
+`oral` asks for this on purpose: knees at 108°, and only `arm_l` at elevation 150° / flexion 120° (the other arm stays down). On the rig this was tuned for, that hand stayed about 21 cm out from the mouth. On Hibana the same request brings the left hand to the midline, above the head. The gaze grip is not involved. The belly is the exported mesh; oral contact does not scale it.
+
+The mesh, the DEF map, the muscles, and the oral request were left as they were. Free stand is not this pose. The ZIP is unchanged.
