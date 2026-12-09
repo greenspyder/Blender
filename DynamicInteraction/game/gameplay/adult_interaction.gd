@@ -159,6 +159,21 @@ const BURNICE_ANCHORS:={
 	"glute_l":Vector3(-.077,-.028,-.021),
 	"glute_r":Vector3(.077,-.028,-.021),
 }
+# Âncoras da Hibana no mesmo referencial (osso × comprimento da perna),
+# medidas no GLB em repouso. Não há fenda com faces: vaginal é o meio do
+# par bilateral mais baixo da face inferior (o +Y da pelve segue para a
+# origem). Os mamilos são os centróides do material nipple; os glúteos, o
+# centro da região posterior abaixo da origem da pelve. A boca não tem
+# shape key — oral é o centróide de skin.lips no osso da cabeça.
+const HIBANA_ANCHORS:={
+	"oral":Vector3(0.,.044,.098),
+	"vaginal":Vector3(0.,-.033,.054),
+	"breast_l":Vector3(-.085,.167,.102),
+	"breast_r":Vector3(.085,.167,.102),
+	"breast":Vector3(0.,.167,.102),
+	"glute_l":Vector3(-.090,-.030,-.019),
+	"glute_r":Vector3(.090,-.030,-.019),
+}
 const CHEST_MORPHS:=["chest_press","Breast fix","BreastsSize"]
 const HIP_MORPHS:=["hip_press","Butt fix","GlutesSize"]
 ## R5 dent (P1 da S4/S5, tecnica): a profundidade da consulta alimenta os
@@ -454,7 +469,8 @@ func _bind_face()->void:
 
 ## O ponto da boca sai do próprio morph de abertura: quando há abertura clara de
 ## mandíbula/lábio inferior e superior, usa o vão entre os lábios (e não a
-## média total que sobe para o nariz/olhos). Sem morph utilizável, vale `ANCHORS`.
+## média total que sobe para o nariz/olhos). Sem morph utilizável, vale
+## `ANCHORS`, exceto a Hibana, que usa o centróide dos lábios.
 func _bind_mouth()->void:
 	var head:int=int(core.ids.get("head",-1))
 	if head<0:return
@@ -474,6 +490,11 @@ func _bind_mouth()->void:
 				oral_local=point+Vector3(0.,-drop,0.)
 				oral_jaw=oral_local+Vector3(0.,-.030,0.)
 				return
+	# Hibana não tem morph de boca. O fallback da Rosé (Z negativo) cai
+	# atrás da cabeça: a frente deste rig é +Z.
+	if oral_local==ANCHORS.oral and _is_hibana() and HIBANA_ANCHORS.has("oral"):
+		oral_local=HIBANA_ANCHORS.oral
+		oral_jaw=oral_local+Vector3(0.,-.030,0.)
 
 ## Centro da abertura da boca numa superfície, já no espaço do osso e em
 ## unidades de referência. Devolve zero quando não serve.
@@ -863,7 +884,7 @@ func _place_attached()->void:
 		if zone_mode=="chest":
 			var chest_frame:Transform3D=_bone_frame("chest")
 			var up:Vector3=chest_frame.basis.y.normalized()
-			var fwd:Vector3=chest_frame.basis.z.normalized() if _is_buburosto() or _is_burnice() else -chest_frame.basis.z.normalized()
+			var fwd:Vector3=chest_frame.basis.z.normalized() if _is_buburosto() or _is_burnice() or _is_hibana() else -chest_frame.basis.z.normalized()
 			var mid:Vector3=(anchor("breast_l")+anchor("breast_r"))*.5
 			var tip_at:Vector3=mid+up*(CHEST_TIP_UP*core.leg-_pose_advance())
 			var basis:=Basis.looking_at(up,fwd).orthonormalized()
@@ -901,7 +922,7 @@ func _place_attached()->void:
 				# para dentro tirava o tip, o flex empurrava para fora e
 				# a peça nascia dentro com avanço zero.
 				var pelvis_frame:Transform3D=_bone_frame("pelvis")
-				var inward:Vector3=-pelvis_frame.basis.y.normalized() if _is_buburosto() else (pelvis_frame.basis.y.normalized() if _is_burnice() else -pelvis_frame.basis.z.normalized())
+				var inward:Vector3=-pelvis_frame.basis.y.normalized() if _is_buburosto() else (pelvis_frame.basis.y.normalized() if _is_burnice() or _is_hibana() else -pelvis_frame.basis.z.normalized())
 				var horiz_toward:=Vector3(toward.x,0.,toward.z)
 				if horiz_toward.length_squared()>.0001:
 					var horiz_n:=horiz_toward.normalized()
@@ -1073,9 +1094,13 @@ func _is_buburosto()->bool:
 func _is_burnice()->bool:
 	return profile!=null and str(profile.character_id)=="burnice"
 
+func _is_hibana()->bool:
+	return profile!=null and str(profile.character_id)=="hibana"
+
 func _anchor_local(kind:String)->Vector3:
 	if _is_buburosto() and BUBUROSTO_ANCHORS.has(kind):return BUBUROSTO_ANCHORS[kind]
 	if _is_burnice() and BURNICE_ANCHORS.has(kind):return BURNICE_ANCHORS[kind]
+	if _is_hibana() and HIBANA_ANCHORS.has(kind):return HIBANA_ANCHORS[kind]
 	return ANCHORS.get(kind,(ANCHORS.breast_l+ANCHORS.breast_r)*.5)
 
 func _model_basis()->Basis:
@@ -1395,7 +1420,7 @@ func _zone(kind:String)->Dictionary:
 		inward=-frame.basis.z.normalized()
 	elif _is_buburosto():
 		inward=-frame.basis.y.normalized() if kind=="vaginal" else -frame.basis.z.normalized()
-	elif _is_burnice():
+	elif _is_burnice() or _is_hibana():
 		inward=frame.basis.y.normalized() if kind=="vaginal" else -frame.basis.z.normalized()
 	elif kind=="vaginal":
 		# O +pelvis.z apontava para trás, para fora: a profundidade

@@ -142,14 +142,14 @@ func rest(game,dt:float)->void:
 	# volta a ser só a respiração e o olhar que ele deveria ser. Escopo Burnice:
 	# o `rest` da BUBUROSTO fica como estava (o comportamento dela em livre é
 	# o controle aceito); tirar o portão é uma linha, decisão do dono.
-	var burnice:=game.get("profile")!=null and str(game.profile.character_id)=="burnice"
+	var amplected:=game.get("profile")!=null and str(game.profile.character_id) in ["burnice","hibana"]
 	breath_phase+=dt*1.15
 	var wave:=.5-.5*cos(breath_phase)
 	var chest:int=int(game.core.ids.get("chest",-1))
 	if chest>=0:
 		var local:Vector3=Vector3(0.,.08,0.)*game.core.leg
 		var point:Vector3=skel.global_transform*skel.get_bone_global_pose(chest)*local
-		if burnice:
+		if amplected:
 			var chest_body:RigidBody3D=game.core.bodies.get("chest")
 			if chest_body!=null:
 				point=game.core.physical_pose("chest")*local
@@ -162,7 +162,7 @@ func rest(game,dt:float)->void:
 	var crown_local:Vector3=Vector3(0.,.12,0.)*game.core.leg
 	var crown:Vector3=skel.global_transform*skel.get_bone_global_pose(head)*crown_local
 	var side:Vector3=skel.global_basis.x.normalized()*sin(gaze_phase)*.03*game.core.leg
-	if burnice:
+	if amplected:
 		var head_body:RigidBody3D=game.core.bodies.get("head")
 		if head_body!=null:
 			var head_phys:Transform3D=game.core.physical_pose("head")
