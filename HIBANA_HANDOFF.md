@@ -176,3 +176,17 @@ The head bone sits at the top of the skin (bone Y 1.62 m, skin height 1.60 m), s
 `oral` asks for this on purpose: knees at 108°, and only `arm_l` at elevation 150° / flexion 120° (the other arm stays down). On the rig this was tuned for, that hand stayed about 21 cm out from the mouth. On Hibana the same request brings the left hand to the midline, above the head. The gaze grip is not involved. The belly is the exported mesh; oral contact does not scale it.
 
 The mesh, the DEF map, the muscles, and the oral request were left as they were. Free stand is not this pose. The ZIP is unchanged.
+
+## Face export (2026-12-09)
+
+The free-pose capture is not a bad rest pose. The mesh, the DEF map, and the frame-2 bind are the ones measured above. The face looked blank because the Eevee toon graph (ShaderToRGB, color ramps, ambient occlusion) does not fit in glTF. The first export replaced every surface with one Principled color. Face and lips both became `(0.704, 0.467, 0.306)`, so the mouth line vanished, and `eyes.002` became a flat cyan disc `(0.105, 0.363, 0.444)`. Packed `eye.webp` is 0×0 and was not linked. A Cycles still of the untouched shader, head only, still draws the anime face: purple iris, catchlight, lashes, peach skin.
+
+This export keeps the same pose apply, armature scale bake `1.02052`, 85 DEF reparents, and hair reskin. The rig and the muscles were not changed. Emission bakes of the surface color are `baseColorTexture` on `eyes.002`, `eye.white.002`, `eyelashes.002`, and `skin.face.002`. `skin.face.003` and `skin.lips` stay the flat peach: their UVs run outside 0–1, and a texture of only the in-range island painted the cheeks black. `mouth` uses the darkest authored RGB `(0.206, 0.070, 0.075)`, not the chromatic highlight. Non-metal roughness is 0.72. Godot reimport of the new GLB: 10 meshes, 4 surfaces with an albedo texture. A Cycles still of that head shows peach skin, purple irises, dark lashes, pale brow strokes, and a mouth line. The iris is still the low-poly eye, and some of its UVs leave the 0–1 square, so it is not a pixel match of the viewport.
+
+Clothes: Hibana's legacy upper and lower pieces now start enabled. Burnice does not use that empty-outfit path, so she stays as she was. A phone that already saved `figurino/hibana` `camadas=false` keeps her nude until Vestuário is turned on once.
+
+Game revision: `c902117ea50cdaf132bbeeaff2aa08c281f5bfa1`.  
+ZIP: `/workspace/artifacts/ROSE_1_4_10_Hibana.zip`  
+283 files · 106,088,418 bytes · SHA-256 `666d17968b0d827b0d9bd2028ec671cd823fcbf7563701ce723f27f230691a7b`  
+Built with `DynamicInteraction/package_integration.py --final-cloth` from that commit. Not pushed. No Android run.
+
