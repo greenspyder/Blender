@@ -207,3 +207,8 @@ The nude body on the phone was not a bad rest pose. `body_011` is the skin under
 
 Hibana still starts dressed when `figurino/hibana` has no saved `camadas`. A phone that already saved both layers off stays nude until Vestuário is turned on once. Burnice is unchanged. Fresh `main.tscn`: `ID hibana`, upper and lower on, garment slots `body_006 body_009 body_010 dress_001`, no `SCRIPT ERROR`. Suites were not run.
 
+Game revision: `bd3255715f5a4aeeabf8d9244b3e1e441f10b258`.  
+ZIP: `/workspace/artifacts/ROSE_1_4_10_Hibana.zip`  
+283 files · 106,110,558 bytes · SHA-256 `9979637b51585675195931be72bee2930bcd9df02f83bcb12281fe1fee4c0b19`  
+Built with `DynamicInteraction/package_integration.py --final-cloth` from that commit. Not pushed. No Android run.
+
