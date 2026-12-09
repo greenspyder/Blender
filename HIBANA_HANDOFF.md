@@ -190,3 +190,9 @@ ZIP: `/workspace/artifacts/ROSE_1_4_10_Hibana.zip`
 283 files · 106,088,418 bytes · SHA-256 `666d17968b0d827b0d9bd2028ec671cd823fcbf7563701ce723f27f230691a7b`  
 Built with `DynamicInteraction/package_integration.py --final-cloth` from that commit. Not pushed. No Android run.
 
+## Iris color (2026-12-09)
+
+The purple iris in the export above is not what the Blender viewport draws. `eyes.002` mixes the procedural iris with `eye.webp`. That image is 0×0. The active material output targets Cycles, so a Cycles bake samples the image node's gray default and the iris comes out purple. The Eevee output is the same color graph, but Eevee ignores the empty image, which is why the viewport iris is cyan with a pale catchlight. The bake for `emit_eyes_002` was redone with that mix factor forced to 0. Only that image buffer in `hibana.glb` changed. The mesh is still 175,744 triangles, the skin is still 927 joints, and the other maps, the rig, the muscles, and the Hibana-only clothed default were left as they were.
+
+`main.tscn`, no saved character: `ID hibana`, `ready true`. The only `SCRIPT ERROR` in that check was a throwaway probe cast, not the game. Suites were not run.
+
