@@ -20,7 +20,7 @@ extends Node3D
 signal satisfaction_full
 signal ejaculated
 
-const DefaultPieceScene=preload("res://assets/penis_burnice.glb")
+const DefaultPieceScene=preload("res://assets/penis_hibana.glb")
 ## R5 (D3): consulta compartilhada de contato (ponto/segmento vs capsula /
 ## elipsoide, com dados por personagem). Geometria pura: nao move o corpo.
 const ContactQuery=preload("res://gameplay/contact_query.gd")
