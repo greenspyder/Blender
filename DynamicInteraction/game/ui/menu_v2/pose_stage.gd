@@ -27,15 +27,18 @@ extends Node3D
 ##     distância 2,4 m / zoom, altura 1,0 m + `height`.
 ##
 ## A peça (`penis_hibana.glb`, agente 2) ainda não é mostrada no palco;
-## a lineart (`hibana_lineart.glb`) é anexada quando a pose a tem (Hibana).
-## O palco mostra a personagem na pose sem a peça e não quebra por isso.
+## o palco mostra a personagem na pose sem a peça e não quebra por isso.
+## A lineart é em tempo real (screen-space, a partir da profundidade):
+## desenha as bordas da visão atual a cada frame — o bake do GPencil
+## (`hibana_lineart.glb`) foi removido do palco porque só era correto
+## na pose frontal do frame 2.
 ## O fluido (blow/cum) é estado, não osso: o palco só mostra a
 ## quantidade no rótulo — o visual do fluido pertence ao trabalho de
 ## fluido.
 
 const CharacterManagerScript := preload("res://gameplay/character_manager.gd")
 const PelvisPlaneLoaderScript := preload("res://ui/menu_v2/pelvis_plane_loader.gd")
-const LineartLoaderScript := preload("res://ui/menu_v2/lineart_loader.gd")
+const RealtimeLineartScript := preload("res://ui/menu_v2/realtime_lineart.gd")
 const PROFILE_PATH := "res://rig/hibana.tres"
 const MENU_V2_SCENE := "res://ui/menu_v2/menu_v2.tscn"
 
@@ -138,12 +141,14 @@ func _setup(pose_id: String, script_path: String) -> void:
 	# Desenho da pelve (Plane.001 do hibana_ride.blend): o patch segue a
 	# pelve via DEF-spine. Não quebra se o GLB não existir.
 	PelvisPlaneLoaderScript.attach_pelvis_plane(_skeleton)
-	# Lineart (bake do GPencil, hibana_lineart.glb): o contorno preto
-	# segue a personagem via skin remapeada por nome de osso. Só para
-	# poses que a têm (Hibana); o masculino não tem lineart. Não quebra
-	# se o GLB não existir.
-	if _pose.has_method("lineart_available") and _pose.lineart_available():
-		LineartLoaderScript.attach_lineart(_model, _skeleton)
+	# Lineart em tempo real (screen-space, profundidade): desenha as
+	# bordas da VISÃO atual (pose + câmera) a cada frame. Substitui o
+	# bake do GPencil (hibana_lineart.glb), que era correto só para a
+	# pose frontal do frame 2 e flutuava nas outras poses (print do
+	# Lucas, 2026-12-09). O GLB bakado e o lineart_loader.gd ficam no
+	# projeto (não apagados), mas sem ligação no palco. O outline cobre
+	# tudo o que está na viewport (Hibana, masculino, peça, patch).
+	RealtimeLineartScript.attach(_camera)
 	_frame_camera()
 	_status_label.text = "Pose: %s" % _pose_name()
 	print("[PoseStage] pose %s loaded" % _pose_id)
