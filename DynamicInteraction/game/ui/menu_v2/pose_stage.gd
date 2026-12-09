@@ -34,6 +34,7 @@ extends Node3D
 ## fluido.
 
 const CharacterManagerScript := preload("res://gameplay/character_manager.gd")
+const PelvisPlaneLoaderScript := preload("res://ui/menu_v2/pelvis_plane_loader.gd")
 const PROFILE_PATH := "res://rig/hibana.tres"
 const MENU_V2_SCENE := "res://ui/menu_v2/menu_v2.tscn"
 
@@ -133,6 +134,9 @@ func _setup(pose_id: String, script_path: String) -> void:
 	# T-pose e só o jiggle é aplicado por cima. A postura base é a pose
 	# LOCAL (rot + pos) medida no Blender; o palco aplica direto.
 	_apply_base_pose()
+	# Desenho da pelve (Plane.001 do hibana_ride.blend): o patch segue a
+	# pelve via DEF-spine. Não quebra se o GLB não existir.
+	PelvisPlaneLoaderScript.attach_pelvis_plane(_skeleton)
 	_frame_camera()
 	_status_label.text = "Pose: %s" % _pose_name()
 	print("[PoseStage] pose %s loaded" % _pose_id)
