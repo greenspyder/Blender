@@ -6,6 +6,8 @@ extends Control
 
 signal pose_selected(pose_id: String)
 
+const STAGE_SCENE := "res://ui/menu_v2/pose_stage.tscn"
+
 const POSES: Array[String] = [
 	"ride",
 	"blow",
@@ -49,3 +51,29 @@ func _on_pose_pressed(pose_id: String) -> void:
 	_status_label.text = "Pose escolhida: %s" % pose_id
 	pose_selected.emit(pose_id)
 	print("[MenuV2] pose selected: %s" % pose_id)
+	# Entrar na pose: o script vem do registro (não da lista estática),
+	# e o palco recebe pose_id + script_path por metadata.
+	var script_path := _script_path_for(pose_id)
+	if script_path.is_empty():
+		_status_label.text = "Pose indisponível: %s" % pose_id
+		push_warning("[MenuV2] pose %s not found in registry." % pose_id)
+		return
+	var stage_scene := load(STAGE_SCENE) as PackedScene
+	if stage_scene == null:
+		_status_label.text = "Palco da pose indisponível."
+		push_warning("[MenuV2] could not load pose_stage.tscn.")
+		return
+	var stage := stage_scene.instantiate() as Node3D
+	if stage == null:
+		_status_label.text = "Palco da pose indisponível."
+		return
+	stage.set_meta("pose_id", pose_id)
+	stage.set_meta("pose_script_path", script_path)
+	get_tree().change_scene_to_node(stage)
+
+
+func _script_path_for(pose_id: String) -> String:
+	for pose in PoseRegistry.get_poses():
+		if str(pose.get("id", "")) == pose_id:
+			return str(pose.get("script_path", ""))
+	return ""

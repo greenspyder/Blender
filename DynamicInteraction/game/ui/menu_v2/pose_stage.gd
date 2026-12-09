@@ -1,0 +1,276 @@
+extends Node3D
+## Menu V2 — palco de pose (Hibana only).
+##
+## Recebe um `pose_id` (via metadata `pose_id` / `pose_script_path`,
+## colocada pelo Menu V2 antes de `change_scene_to_node`), carrega a
+## Hibana pelo `character_manager` (o mesmo mecanismo do V1 — não há
+## carregador próprio aqui), aplica a pose e roda o movimento dela.
+## Voltar: botão "Voltar ao Menu V2" (ou a cena inicial é o Menu V2).
+##
+## Interface das poses (cada arquivo `game/poses/hibana_<id>.gd` expõe
+## um subconjunto — o palco testa com `has_method` antes de chamar):
+##   - Todas: `apply_to_character(model)`, `piece_available()`,
+##     `lineart_available()`, `has_motion()`.
+##   - `sample(t)`: ride, amazon, ass — {osso: {"rot": Vector3 (rad),
+##     "pos": Vector3 (m)}} no espaço do esqueleto, offsets em torno da
+##     pose base. Aplicado com `set_bone_pose_rotation/position`.
+##   - `frame_for_time(seconds)` + canais por frame: blow (boca por
+##     `jaw_angle_deg`, ~10° no `DEF-jaw`), boner (quadril por
+##     `hips_pitch_deg` / `hips_rise_mm` / `hips_depth_mm`, já em
+##     espaço Godot — ver o arquivo da pose), cum (corpo congelado,
+##     só o fluido, que é estado e não osso).
+##   - Câmera: `camera_eye()`/`camera_look()` (base, já em Godot);
+##     `camera_pos()` (cum, em coordenadas de MUNDO DO BLENDER —
+##     Z é a altura — por isso é convertida (x, z, y) para Godot);
+##     senão, derivada do dicionário de enquadramento (`spec()` /
+##     `station_spec()`): lado por `face` ("front" → +Z, "back" → −Z),
+##     distância 2,4 m / zoom, altura 1,0 m + `height`.
+##
+## A peça (`penis_hibana.glb`, agente 2) e a lineart
+## (`hibana_lineart.glb`, agente 3) ainda não existem no projeto; o
+## palco mostra a personagem na pose sem elas e não quebra por isso.
+## O fluido (blow/cum) é estado, não osso: o palco só mostra a
+## quantidade no rótulo — o visual do fluido pertence ao trabalho de
+## fluido.
+
+const CharacterManagerScript := preload("res://gameplay/character_manager.gd")
+const PROFILE_PATH := "res://rig/hibana.tres"
+const MENU_V2_SCENE := "res://ui/menu_v2/menu_v2.tscn"
+
+## Enquadramento padrão quando a pose não dá câmera nem enquadramento.
+const DEFAULT_EYE := Vector3(0.0, 1.0, 2.4)
+const DEFAULT_LOOK := Vector3(0.0, 1.0, 0.0)
+const DEFAULT_DIST := 2.4
+
+var _pose_id: String = ""
+var _pose: RefCounted = null
+var _skeleton: Skeleton3D = null
+var _model: Node3D = null
+var _time: float = 0.0
+var _bone_index: Dictionary = {}
+
+@onready var _camera: Camera3D = $Camera3D
+@onready var _light: DirectionalLight3D = $Light
+@onready var _mount: Node3D = $Model
+@onready var _status_label: Label = $CanvasLayer/StatusLabel
+@onready var _back_button: Button = $CanvasLayer/BackButton
+
+
+func _ready() -> void:
+	_back_button.pressed.connect(_on_back_pressed)
+	# Luz vindo da frente e de cima, para a personagem não ficar escura.
+	_light.rotation_degrees = Vector3(-50.0, 30.0, 0.0)
+	var pose_id := str(get_meta("pose_id", ""))
+	var script_path := str(get_meta("pose_script_path", ""))
+	if pose_id.is_empty() or script_path.is_empty():
+		_fail("Pose não informada.")
+		return
+	_setup(pose_id, script_path)
+
+
+func _process(delta: float) -> void:
+	if _pose == null or _skeleton == null:
+		return
+	_time += delta
+	_drive_motion()
+	_update_status()
+
+
+func _setup(pose_id: String, script_path: String) -> void:
+	_pose_id = pose_id
+	var script := load(script_path) as GDScript
+	if script == null:
+		_fail("Não consegui carregar a pose: %s" % script_path)
+		return
+	_pose = script.new()
+	if _pose == null:
+		_fail("Não consegui instanciar a pose: %s" % script_path)
+		return
+	var profile := load(PROFILE_PATH) as Resource
+	if profile == null:
+		_fail("Não consegui carregar o perfil da Hibana.")
+		return
+	# Mesmo mecanismo do V1 (character_manager.prepare): instancia o
+	# modelo do perfil, monta em $Model e valida (o validador exige a
+	# instância na árvore — por isso o carregamento é no _ready, e não
+	# antes da troca de cena).
+	var manager := CharacterManagerScript.new()
+	var prepared: Dictionary = manager.prepare(_mount, profile)
+	if prepared.is_empty():
+		var errors: PackedStringArray = manager.last_errors
+		_fail("Não consegui carregar a Hibana: %s" % "; ".join(errors))
+		return
+	_model = prepared["model"] as Node3D
+	_skeleton = prepared["skeleton"] as Skeleton3D
+	if _model == null or _skeleton == null:
+		_fail("Personagem sem modelo ou esqueleto.")
+		return
+	if _pose.has_method("apply_to_character"):
+		_pose.apply_to_character(_model)
+	_cache_bones()
+	_frame_camera()
+	_status_label.text = "Pose: %s" % _pose_name()
+	print("[PoseStage] pose %s loaded" % _pose_id)
+
+
+func _cache_bones() -> void:
+	_bone_index.clear()
+	if _skeleton == null:
+		return
+	var names: Array = []
+	if _pose.has_method("bone_names"):
+		names = _pose.bone_names()
+	# Canais por frame (blow: mandíbula; boner: quadril).
+	for extra in ["DEF-jaw", "DEF-jaw_master", "DEF-spine"]:
+		if not names.has(extra):
+			names.append(extra)
+	for bone_name in names:
+		var idx := _skeleton.find_bone(String(bone_name))
+		if idx >= 0:
+			_bone_index[String(bone_name)] = idx
+
+
+func _drive_motion() -> void:
+	# 1. Poses com sample(t) (ride, amazon, ass): offsets por osso.
+	if _pose.has_method("sample"):
+		var offsets: Dictionary = _pose.sample(_time)
+		for bone_name in offsets.keys():
+			var idx: int = _bone_index.get(String(bone_name), -1)
+			if idx < 0:
+				continue
+			var ch: Dictionary = offsets[bone_name]
+			if ch.has("rot"):
+				_skeleton.set_bone_pose_rotation(idx, Quaternion.from_euler(ch["rot"]))
+			if ch.has("pos"):
+				_skeleton.set_bone_pose_position(idx, ch["pos"])
+		return
+	# 2. Poses por frame (blow, boner, cum).
+	if not _pose.has_method("frame_for_time"):
+		return
+	var frame: float = _pose.frame_for_time(_time)
+	# Blow: abertura da boca por osso (~10° no DEF-jaw).
+	if _pose.has_method("jaw_angle_deg"):
+		_set_jaw(_pose.jaw_angle_deg(frame))
+	# Boner: quadril (pitch em rotX, subida em Y, profundidade em Z).
+	if _pose.has_method("hips_pitch_deg"):
+		var pitch: float = deg_to_rad(float(_pose.hips_pitch_deg(frame)))
+		var rise: float = 0.0
+		var depth: float = 0.0
+		if _pose.has_method("hips_rise_mm"):
+			rise = float(_pose.hips_rise_mm(frame)) / 1000.0
+		if _pose.has_method("hips_depth_mm"):
+			depth = float(_pose.hips_depth_mm(frame)) / 1000.0
+		_set_hips(pitch, rise, depth)
+	# Cum: corpo congelado — nenhum movimento de osso (só o fluido,
+	# que é estado e aparece no rótulo).
+
+
+func _set_jaw(angle_deg: float) -> void:
+	# DEF-jaw é o osso de deformação (tem o peso da pele); DEF-jaw_master
+	# é o controle. Girar só um evita dobrar a abertura. O eixo é o X
+	# local (dobradiça); o sinal é a melhor leitura do medido no blow
+	# (rotX do maxilar aumenta ~10° ao abrir) — se abrir ao contrário no
+	# aparelho, é uma inversão de sinal aqui.
+	var idx: int = _bone_index.get("DEF-jaw", -1)
+	if idx < 0:
+		idx = _bone_index.get("DEF-jaw_master", -1)
+	if idx < 0:
+		return
+	_skeleton.set_bone_pose_rotation(idx, Quaternion(Vector3.RIGHT, deg_to_rad(angle_deg)))
+
+
+func _set_hips(pitch_rad: float, rise_m: float, depth_m: float) -> void:
+	var idx: int = _bone_index.get("DEF-spine", -1)
+	if idx < 0:
+		return
+	_skeleton.set_bone_pose_rotation(idx, Quaternion(Vector3.RIGHT, pitch_rad))
+	_skeleton.set_bone_pose_position(idx, Vector3(0.0, rise_m, depth_m))
+
+
+func _framing_dict() -> Dictionary:
+	if _pose.has_method("spec"):
+		var spec: Dictionary = _pose.spec()
+		if spec.has("framing") and spec["framing"] is Dictionary:
+			return spec["framing"]
+	if _pose.has_method("station_spec"):
+		return _pose.station_spec()
+	return {}
+
+
+func _face_for(framing: Dictionary) -> String:
+	if framing.has("face"):
+		return str(framing["face"])
+	# Sem "face": o oral é frontal, o vaginal é traseiro.
+	var primary := ""
+	if _pose.has_method("spec"):
+		primary = str(_pose.spec().get("primary", ""))
+	if primary.is_empty() and _pose.has_method("station_spec"):
+		primary = str(_pose.station_spec().get("primary", ""))
+	if primary == "oral":
+		return "front"
+	return "back"
+
+
+func _frame_camera() -> void:
+	var eye := DEFAULT_EYE
+	var look := DEFAULT_LOOK
+	if _pose.has_method("camera_eye") and _pose.has_method("camera_look"):
+		# Base: já em coordenadas Godot.
+		eye = _pose.camera_eye()
+		look = _pose.camera_look()
+	elif _pose.has_method("camera_pos"):
+		# Cum: camera_pos/hips_pos estão em mundo do Blender (Z é a
+		# altura) — converte (x, y, z) Blender -> (x, z, y) Godot.
+		eye = _blender_to_godot(_pose.camera_pos())
+		if _pose.has_method("hips_pos"):
+			look = _blender_to_godot(_pose.hips_pos())
+	else:
+		var framing := _framing_dict()
+		if not framing.is_empty():
+			var face := _face_for(framing)
+			var zoom := float(framing.get("zoom", 1.0))
+			var height := float(framing.get("height", 0.10))
+			var dist := DEFAULT_DIST / maxf(zoom, 0.1)
+			var side := 1.0 if face == "front" else -1.0
+			eye = Vector3(0.0, 1.0 + height, side * dist)
+			look = Vector3(0.0, 1.0, 0.0)
+	_camera.position = eye
+	_camera.look_at(look, Vector3.UP)
+
+
+func _blender_to_godot(v: Vector3) -> Vector3:
+	return Vector3(v.x, v.z, v.y)
+
+
+func _pose_name() -> String:
+	if _pose == null:
+		return _pose_id
+	if _pose.has_method("display_name"):
+		return str(_pose.display_name())
+	# Poses sample(t) (ride, amazon, ass) expõem o nome na constante
+	# POSE_NAME, não num método display_name().
+	var script := _pose.get_script() as GDScript
+	if script != null and script.has_method("get_script_constant_map"):
+		var constants: Dictionary = script.get_script_constant_map()
+		if constants.has("POSE_NAME"):
+			return str(constants["POSE_NAME"])
+	return _pose_id
+
+
+func _update_status() -> void:
+	var text := "Pose: %s" % _pose_name()
+	if _pose.has_method("fluid_amount") and _pose.has_method("frame_for_time"):
+		var fluid: float = _pose.fluid_amount(_pose.frame_for_time(_time))
+		if fluid > 0.0:
+			text += "  · fluido %.0f%%" % (fluid * 100.0)
+	_status_label.text = text
+
+
+func _on_back_pressed() -> void:
+	get_tree().change_scene_to_file(MENU_V2_SCENE)
+
+
+func _fail(message: String) -> void:
+	_status_label.text = message
+	push_warning("[PoseStage] %s" % message)
+	print("[PoseStage] FAILED: %s" % message)
