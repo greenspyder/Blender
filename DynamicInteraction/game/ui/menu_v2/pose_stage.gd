@@ -52,16 +52,23 @@ var _bone_index: Dictionary = {}
 ## "scale"?: Vector3}}), aplicada em _apply_base_pose(); o movimento soma
 ## por cima dela.
 var _base_pose: Dictionary = {}
+## Roupa: malhas de vestuário do perfil (upper/lower clothes), ligadas
+## por padrão; o botão "Roupa" no canto superior direito desliga/liga.
+## Sapatos e acessórios ficam (como no V1: choker e sapatos permanecem).
+var _clothes_on: bool = true
+var _clothes_meshes: Array[MeshInstance3D] = []
 
 @onready var _camera: Camera3D = $Camera3D
 @onready var _light: DirectionalLight3D = $Light
 @onready var _mount: Node3D = $Model
 @onready var _status_label: Label = $CanvasLayer/StatusLabel
 @onready var _back_button: Button = $CanvasLayer/BackButton
+@onready var _clothes_button: Button = $CanvasLayer/ClothesButton
 
 
 func _ready() -> void:
 	_back_button.pressed.connect(_on_back_pressed)
+	_clothes_button.pressed.connect(_on_clothes_pressed)
 	# Luz vindo da frente e de cima, para a personagem não ficar escura.
 	_light.rotation_degrees = Vector3(-50.0, 30.0, 0.0)
 	var pose_id := str(get_meta("pose_id", ""))
@@ -112,6 +119,7 @@ func _setup(pose_id: String, script_path: String) -> void:
 	if _pose.has_method("apply_to_character"):
 		_pose.apply_to_character(_model)
 	_cache_bones()
+	_collect_clothes_meshes()
 	# Postura base ANTES do movimento: sem ela a personagem fica em
 	# T-pose e só o jiggle é aplicado por cima. A postura base é a pose
 	# LOCAL (rot + pos) medida no Blender; o palco aplica direto.
@@ -347,6 +355,34 @@ func _update_status() -> void:
 		if fluid > 0.0:
 			text += "  · fluido %.0f%%" % (fluid * 100.0)
 	_status_label.text = text
+
+
+## Malhas de vestuário do perfil (upper/lower clothes — `body_010` e
+## `dress_001` no `hibana.tres`). Sapatos (`body_009`) e acessórios ficam.
+## Os nomes dos nós do GLB podem ter sufixo, por isso a busca é por
+## "contém o nome do papel".
+func _collect_clothes_meshes() -> void:
+	_clothes_meshes.clear()
+	if _model == null:
+		return
+	var roles: Array[String] = ["body_010", "dress_001"]
+	for node in _model.find_children("*", "MeshInstance3D", true, false):
+		var mesh_instance := node as MeshInstance3D
+		if mesh_instance == null:
+			continue
+		for role in roles:
+			if String(mesh_instance.name).contains(role):
+				_clothes_meshes.append(mesh_instance)
+				break
+	print("[PoseStage] malhas de roupa: %d" % _clothes_meshes.size())
+
+
+func _on_clothes_pressed() -> void:
+	_clothes_on = not _clothes_on
+	for mesh_instance in _clothes_meshes:
+		mesh_instance.visible = _clothes_on
+	_clothes_button.text = "Roupa: ON" if _clothes_on else "Roupa: OFF"
+	print("[PoseStage] roupa %s" % ("ON" if _clothes_on else "OFF"))
 
 
 func _on_back_pressed() -> void:
