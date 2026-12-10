@@ -38,8 +38,14 @@ const ATTACH_BONE := "DEF-spine"
 
 ## Per-pose patch: GLB path + transform relative to DEF-spine, Godot
 ## space, at the pose base frame (ride 231, amazon 686, cum 760).
-## Basis columns + origin, full precision from measure_patch.py /
-## measure_plane001.py.
+## Basis ROWS + origin (in Godot's multiplication the Basis vectors
+## are the matrix rows — verified 0.1 mm in-game; reading them as
+## columns, as M9 did, puts the pink on the anchor on paper while
+## the game puts it 100-250 mm away). Origin re-solved 2026-12-10
+## (Fidelidade V30, V-VAL-16): the Blender-measured origin put the
+## pink on the lower back, not on the cleft — the new origin moves
+## the pink's vaginal blob onto the vaginal anchor (0.00 mm by
+## construction, clip5_solve_patch.py); rotation/scale untouched.
 const PATCHES := {
 	"ride": {
 		"glb": "res://assets/hibana_pelvis_plane.glb",
@@ -49,7 +55,7 @@ const PATCHES := {
 				Vector3(-0.361696497792388, -0.5390375437102116, 0.005840591719843552),
 				Vector3(0.31870336306265923, -0.5209989380529454, 0.30144560387082736)
 			),
-			Vector3(0.03551045422211777, 0.058239603959791976, -0.07642914893346218)
+			Vector3(0.079303, -0.102106, 0.032051)
 		),
 	},
 	"amazon": {
@@ -60,7 +66,7 @@ const PATCHES := {
 				Vector3(0.038608155329955665, -0.7904050411416819, -0.13527813692935337),
 				Vector3(0.4987570931905405, 0.0721895498910136, -0.05646164812657597)
 			),
-			Vector3(0.008131995896536728, 0.04413182623787686, 0.028576830897131693)
+			Vector3(-0.003217, -0.057616, 0.051589)
 		),
 	},
 	"cum": {
@@ -71,7 +77,7 @@ const PATCHES := {
 				Vector3(0.02542397249994815, -0.7995628450677678, -0.1693411502637224),
 				Vector3(0.5014902946375489, 0.07563343917651336, -0.16557595914029954)
 			),
-			Vector3(0.014539514886608646, 0.04255354873102172, 0.021496651688651575)
+			Vector3(0.019261, -0.120374, 0.141871)
 		),
 	},
 }
