@@ -199,6 +199,42 @@ const CHIN_DOWN_MM := 43.0
 const CHIN_DOWN_DIR := Vector3(0.0, 0.802, 0.598)
 const CHIN_BONE := "DEF-chin"
 
+## Pálpebras (BV-03): a base só tem DEF-lid.* na BASE_POSE estática —
+## os olhos ficam arregalados o ato inteiro. sample() dirige o
+## fechamento por rotação em X dos 4 segmentos de cada pálpebra
+## (o offset é base*offset no palco, como a mandíbula).
+## Sinais medidos no palco (bv4_signtest, t=0.1875, abertura 9,6 mm
+## no quadro da cabeça): girar TODOS os segmentos fecha — superior
+## rotX −0,3 → −2,5 mm, inferior rotX +0,3 → −1,7 mm; girar SÓ a raiz
+## ABRE o olho (bv4_signtest2: superior −0,3 → +1,8 mm) — por isso
+## os 4 segmentos, não só a raiz. ±0,7 rad ≈ fechamento total
+## (extrapolação linear dos ±0,3 medidos; julgado no render).
+## Fechamento: semicerrado na parada (0,45 — V30 t=55, olhos
+## visíveis), 0,15+0,55·eng nos ciclos 1–2, 0,15+0,85·eng no último
+## ciclo (o mergulho fecha — V30 t=53), aberto na retirada.
+const LID_TOP_BONES := ["DEF-lid.T.L", "DEF-lid.T.L.001", "DEF-lid.T.L.002", "DEF-lid.T.L.003", "DEF-lid.T.R", "DEF-lid.T.R.001", "DEF-lid.T.R.002", "DEF-lid.T.R.003"]
+const LID_BOT_BONES := ["DEF-lid.B.L", "DEF-lid.B.L.001", "DEF-lid.B.L.002", "DEF-lid.B.L.003", "DEF-lid.B.R", "DEF-lid.B.R.001", "DEF-lid.B.R.002", "DEF-lid.B.R.003"]
+const LID_TOP_CLOSE_RAD := 0.7
+const LID_BOT_CLOSE_RAD := 0.7
+const LID_CLOSE_HELD := 0.45
+const LID_CLOSE_MIN := 0.15
+
+## Língua (BV-05): sample() nunca tocava DEF-tongue*; a língua vem só
+## da BASE_POSE (rot ~135° em X) e fica parada enquanto a boca abre —
+## no render ela aparece como massa escura abaixo do queixo. Retração
+## por TRANSLAÇÃO da raiz (DEF-tongue), escalada por lip_fraction
+## (máxima na abertura máxima, zero com a boca fechada). A rotação
+## NÃO serve: girar +X vira a face rosa da língua para a câmera e
+## ela vira uma lâmina rosa atravessada na boca (uniforme +0,55 e
+## afunilado 0,55/0,25/0,15 — renders runs 28303/33972). Direções
+## medidas no palco (bv4_signtest3, quadro local do pai DEF-jaw):
+## +Y = para trás/dentro da boca (+47 mm em Z mundo por 0,03 m),
+## −Z = para baixo (fundo da boca). A língua desce para o fundo da
+## boca e some atrás dos lábios/haste. Não reescreve BASE_POSE.
+const TONGUE_BONES := ["DEF-tongue", "DEF-tongue.001", "DEF-tongue.002"]
+const TONGUE_BACK_MM := 30.0
+const TONGUE_DOWN_MM := 20.0
+
 ## Vaivém oral da peça (ponta do `penis.001`, matriz avaliada).
 const THRUST_MM := 99.0
 const SHAFT_SWING_DEG := 6.0
@@ -980,6 +1016,20 @@ func lip_fraction(frame: float) -> float:
 	return e
 
 
+## Fração de fechamento das pálpebras (0..1): 0 = aberta (baseline),
+## 1 = fechada. V30 ato 3: fecha no mergulho (t=53) e abre na
+## retirada; semicerrada na parada (t=55, olhos visíveis mas não
+## arregalados). Chaveada por engajamento: o último ciclo (f664–684,
+## o mergulho que leva à parada) fecha mais que os dois primeiros.
+func lid_close_fraction(frame: float) -> float:
+	if frame < BODY_START_FRAME or frame >= HEAD_STOP_FRAME:
+		return LID_CLOSE_HELD
+	var e := engagement_fraction(frame)
+	if frame >= DECEL_CYCLE_2_END:
+		return clampf(LID_CLOSE_MIN + 0.85 * e, 0.0, 1.0)
+	return clampf(LID_CLOSE_MIN + 0.55 * e, 0.0, 1.0)
+
+
 ## Abertura do maxilar em graus, acima da linha de base fechada
 ## (faixa medida: ~10°).
 func jaw_angle_deg(frame: float) -> float:
@@ -1029,15 +1079,33 @@ func fluid_event() -> Dictionary:
 	return {"start": FLUID_START_FRAME, "end": FLUID_END_FRAME}
 
 
-## Âncora do depósito no `.blend` (coords Godot): a boca (DEF-jaw do
-## `rig.002` em f750, corpo congelado desde f694) — o fio desce da
-## boca por gravidade. O palco ancora no DEF-jaw (que só roda).
+## Âncora do depósito no `.blend` (coords Godot) e centro da rotação
+## de 180° (fluid_flip_y): calibrada no palco para que o ponto mais
+## alto do depósito (topo da parte 3, `fluid_blow.json`) caia no
+## centroide labial medido (0,492, 0,548, −0,566) — ver o cálculo em
+## BLOW_VISUAL_FIX4_REPORT.md. NÃO é a origem do DEF-jaw no `.blend`
+## (−0,1501, 0,4097, −0,0227): o desenho foi feito com a personagem
+## de frente para +Z e o palco a põe de frente para −Z, então a
+## âncora bruta deixa o depósito 191 mm atrás da boca, sobre o peito.
+## O palco ancora no DEF-jaw (que só roda — global congelado medido
+## 0,00 mm em todos os t, por isso o offset único vale o evento todo;
+## a cabeça está parada durante f722–775).
 func fluid_anchor_blend() -> Vector3:
-	return Vector3(-0.1501, 0.4097, -0.0227)
+	return Vector3(-0.057, 0.391, 0.044)
 
 
 func fluid_anchor_bones() -> Array:
 	return ["DEF-jaw"]
+
+
+## O desenho do fluido foi feito com a personagem de frente para +Z
+## (`.blend`); o palco a põe de frente para −Z — sem a rotação o
+## depósito cai atrás da boca (espelhado frente-trás). O renderer
+## gira os pontos assados 180° em Y ao redor da âncora antes de
+## transladar; com isso as partes 1/3 caem na boca e o fio (partes
+## 0/2) desce ao longo da haste, como no V30 t=55.
+func fluid_flip_y() -> bool:
+	return true
 
 
 ## Zona do fluido: oral (o fio desce da boca pela peça).
@@ -1167,6 +1235,23 @@ func sample(t: float) -> Dictionary:
 	# Queixo acompanha o lábio inferior (reduz o fio): traduz o
 	# DEF-chin para baixo no quadro do pai (DEF-jaw_master).
 	out[CHIN_BONE] = {"rot": Vector3.ZERO, "pos": CHIN_DOWN_DIR * (CHIN_DOWN_MM * lip_frac / 1000.0)}
+	# Pálpebras (BV-03): fechamento chaveado por engajamento
+	# (lid_close_fraction). Superior rotX −, inferior rotX + (sinais
+	# medidos no palco; os 4 segmentos de cada pálpebra, não só a
+	# raiz — girar só a raiz ABRE o olho).
+	var lid_close := lid_close_fraction(frame)
+	var lid_top_rot := Vector3(-LID_TOP_CLOSE_RAD * lid_close, 0.0, 0.0)
+	var lid_bot_rot := Vector3(LID_BOT_CLOSE_RAD * lid_close, 0.0, 0.0)
+	for bone in LID_TOP_BONES:
+		out[bone] = {"rot": lid_top_rot, "pos": Vector3.ZERO}
+	for bone in LID_BOT_BONES:
+		out[bone] = {"rot": lid_bot_rot, "pos": Vector3.ZERO}
+	# Língua (BV-05): retração por translação da raiz (para trás e
+	# para baixo, fundo da boca), escalada por lip_fraction — máxima
+	# na abertura máxima, zero com a boca fechada. Só a raiz: os
+	# filhos seguem rigidamente (transladar os três compõe ~3× em
+	# quadros diferentes). Rotação não: vira lâmina rosa na boca.
+	out["DEF-tongue"] = {"rot": Vector3.ZERO, "pos": Vector3(0.0, TONGUE_BACK_MM * lip_frac / 1000.0, -TONGUE_DOWN_MM * lip_frac / 1000.0)}
 	return out
 
 ## Ossos dirigidos por esta pose, na ordem da tabela.
@@ -1180,6 +1265,12 @@ func bone_names() -> Array:
 	for bone in LIP_TOP_BONES:
 		out.append(bone)
 	out.append(CHIN_BONE)
+	for bone in LID_TOP_BONES:
+		out.append(bone)
+	for bone in LID_BOT_BONES:
+		out.append(bone)
+	for bone in TONGUE_BONES:
+		out.append(bone)
 	return out
 
 func describe() -> String:

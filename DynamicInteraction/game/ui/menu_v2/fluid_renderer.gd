@@ -149,8 +149,18 @@ func setup(pose: RefCounted, skeleton: Skeleton3D, pose_id: String) -> bool:
 	# `cum`: âncora = centro do quadril (média das coxas);
 	# `blow`: âncora = boca (DEF-jaw, que só roda, não translada).
 	var anchor: Vector3 = _fluid_anchor()
+	# Algumas poses foram desenhadas com a personagem virada para o
+	# lado oposto ao do palco (o `blow`: `.blend` de frente para +Z,
+	# palco de frente para −Z). Nesse caso a pose pede o giro de
+	# 180° em Y ao redor da âncora antes de transladar (fluid_flip_y)
+	# — sem ele o depósito cai espelhado frente-trás (no `blow`, 191 mm
+	# atrás da boca, sobre o peito). A translação sozinha não resolve.
+	var flip := false
+	if _pose.has_method("fluid_flip_y"):
+		flip = bool(_pose.fluid_flip_y())
 	if anchor != Vector3.INF:
-		var offset: Vector3 = anchor - _pose.fluid_anchor_blend()
+		var blend_anchor: Vector3 = _pose.fluid_anchor_blend()
+		var offset: Vector3 = anchor - blend_anchor
 		for lp in _loops:
 			var pts: Array = lp["points"]
 			# "points" é array de keyframes; cada keyframe é array de
@@ -159,7 +169,11 @@ func setup(pose: RefCounted, skeleton: Skeleton3D, pose_id: String) -> bool:
 				var kf: Array = pts[ki]
 				for pi in kf.size():
 					var p: Array = kf[pi]
-					kf[pi] = [float(p[0]) + offset.x, float(p[1]) + offset.y, float(p[2]) + offset.z]
+					var v := Vector3(float(p[0]), float(p[1]), float(p[2]))
+					if flip:
+						v = Vector3(2.0 * blend_anchor.x - v.x, v.y, 2.0 * blend_anchor.z - v.z)
+					v += offset
+					kf[pi] = [v.x, v.y, v.z]
 	# Âncora do vazamento: o ponto mais baixo do depósito (cheio).
 	_leak_anchor = _deposit_low_point()
 	# Filete (cilindro unitário, escalado por transform).
@@ -331,13 +345,15 @@ func _loop_mesh(points: PackedVector3Array) -> ArrayMesh:
 
 
 ## Posição global de um osso no esqueleto da pele (ou ZERO).
+## Inclui global_transform do esqueleto (o _fluid_anchor() já
+## incluía; este estava sem — referenciais misturados).
 func _bone_global(bone_name: String) -> Vector3:
 	if _skeleton == null:
 		return Vector3.ZERO
 	var idx := _skeleton.find_bone(bone_name)
 	if idx < 0:
 		return Vector3.ZERO
-	return _skeleton.get_bone_global_pose(idx).origin
+	return (_skeleton.global_transform * _skeleton.get_bone_global_pose(idx)).origin
 
 
 ## Atualiza o fluido no frame/tempo do palco. Chamado em
