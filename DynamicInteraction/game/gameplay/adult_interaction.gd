@@ -95,6 +95,16 @@ const VAGINAL_DEPTH_MAX:=.14
 const ORAL_FEED_MAX:=.095
 const ORAL_FEED_RATE:=.36
 const ORAL_FEED_BACK:=.55
+# Engasgo oral (V-VAL-16, Fidelidade V30): a cavidade da boca mede 56-72 mm
+# dos labios a parede posterior (sem garganta: o GLB nao tem interior de
+# garganta). O tip nao pode ficar encostado na parede sem reacao: a 56 mm
+# (parede proxima) ela engasga — a alimentacao automatica recua o tip para
+# 40 mm (abaixo do gatilho com margem para o vaivem de +-12 mm, para nao
+# re-disparar) e fica 1,5 s sem realimentar. O teto duro continua
+# INSERT_PAST (68 mm): nunca perto da nuca (~194 mm).
+const ORAL_GAG_DEPTH:=.056
+const ORAL_GAG_RETRACT:=.040
+const ORAL_GAG_COOLDOWN:=1.5
 const ORAL_STROKE:=.012
 const ORAL_STROKE_RATE:=2.1
 const AUTO_INSERT_RATE:=.22
@@ -173,6 +183,11 @@ const BURNICE_ANCHORS:={
 const HIBANA_ANCHORS:={
 	"oral":Vector3(0.,-.030,.138),
 	"vaginal":Vector3(0.,-.033,.054),
+	# Anal: dado anatomico medido no GLB (abertura anal, DEF-spine, unidades
+	# de perna) — nao ha zona anal nem gameplay anal (nenhum video V1-V30 e
+	# referencia de sexo anal); a ancora existe para consultas e para o
+	# patch da pelve, nao para entrada da peca.
+	"anal":Vector3(0.,.032,.044),
 	"breast_l":Vector3(-.085,.167,.102),
 	"breast_r":Vector3(.085,.167,.102),
 	"breast":Vector3(0.,.167,.102),
@@ -326,6 +341,7 @@ var oral_stroke:=0.
 var oral_stroke_phase:=0.
 var oral_inside:=0.
 var oral_gape:=0.
+var oral_gag_timer:=0.
 # O morph abre lábios e filtrum; o centro da região medida cai acima da boca. O
 # centro da abertura real dos lábios em repouso/aberto fica abaixo disso.
 const MOUTH_DROP:=.008
@@ -1255,10 +1271,24 @@ func drag_penis(id:int,pixel:Vector2)->void:
 			var forward_px:=delta.dot(depth_axis)
 			var view_h:float=maxf(camera.get_viewport().get_visible_rect().size.y*.22,90.) if camera!=null else 120.
 			var gain:float=_max_insert()/view_h
+			# Peca desalinhada NAO entra (V-VAL-16, decisao do dono): com o
+			# tip junto a zona mas fora da caixa oral (ou fora do raio da
+			# abertura vaginal), o arraste para no plano dos labios / da
+			# abertura — a peca so desliza para dentro alinhada. Com a zona
+			# vazia o tip ainda esta longe e o arraste e so viagem.
+			var insert_cap:=_max_insert()
+			if zone_mode=="oral":
+				var oz:=_zone("oral")
+				if not oz.is_empty() and not _oral_box_ok(oz,1.0):
+					insert_cap=_pose_standoff()
+			elif zone_mode=="vaginal":
+				var vz:=_zone("vaginal")
+				if not vz.is_empty() and float(vz.get("lateral",0.))>=_zone_radius("vaginal"):
+					insert_cap=_pose_standoff()
 			if manual_insert==0. and not manual_override:
-				manual_insert_target=clampf(oral_feed if _posed() else auto_insert,0.,_max_insert())
+				manual_insert_target=clampf(oral_feed if _posed() else auto_insert,0.,insert_cap)
 				manual_insert=manual_insert_target
-			manual_insert_target=clampf(manual_insert_target+forward_px*gain,0.,_max_insert())
+			manual_insert_target=clampf(manual_insert_target+forward_px*gain,0.,insert_cap)
 			manual_override=true
 			# S25 feedback item 1: na estacao a peca so vai em reta ao
 			# alvo. O componente lateral do arraste NAO vira mira aqui:
@@ -1751,6 +1781,15 @@ func _oral_feeding(dt:float)->void:
 	var auto_ready:bool=pose_ready and not manual_override and (acting or auto_idle>=AUTO_DELAY)
 	if zone_mode=="oral" and contact=="oral" and ejaculation<=0. and auto_ready:
 		want_feed=ORAL_FEED_MAX
+	# Engasgo (V-VAL-16): a profundidade MEDIDA manda, nao o comando — o
+	# gatilho dispara tambem com arraste manual. Durante o cooldown a
+	# alimentacao segura o tip no recuo, sem realimentar.
+	if oral_gag_timer>0.:
+		oral_gag_timer=maxf(0.,oral_gag_timer-dt)
+	if zone_mode=="oral" and oral_inside>=ORAL_GAG_DEPTH and oral_gag_timer<=0.:
+		oral_gag_timer=ORAL_GAG_COOLDOWN
+	if oral_gag_timer>0.:
+		want_feed=maxf(0.,_pose_standoff()+ORAL_GAG_RETRACT-manual_insert)
 	oral_feed=move_toward(oral_feed,want_feed,dt*(ORAL_FEED_RATE if want_feed>oral_feed else ORAL_FEED_BACK))
 	oral_stroke_phase+=dt*ORAL_STROKE_RATE
 	# O vaivém só acorda depois de metade da entrada, para a chegada ser limpa.
