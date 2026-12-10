@@ -400,6 +400,15 @@ func _load_male() -> void:
 		if idx >= 0:
 			_male_bone_index[String(bone_name)] = idx
 	_apply_male_base_pose(male_base)
+	# Cabeça do masculino removida por enquanto (Lucas, 2026-12-09
+	# 23:41): as mãos e pernas dele estão erradas em algumas poses e
+	# um agente vai focar nesses ajustes. A cabeça é encolhida a
+	# 0,1% (escala quase zero no osso DEF-spine.006) — some
+	# visualmente, sem tocar na malha. Volta quando as mãos/pernas
+	# estiverem certas.
+	var head_idx := _male_skeleton.find_bone("DEF-spine.006")
+	if head_idx >= 0:
+		_male_skeleton.set_bone_pose_scale(head_idx, Vector3(0.001, 0.001, 0.001))
 	_collect_male_clothes_meshes()
 	print("[PoseStage] masculino carregado: %d ossos na base" % _male_bone_index.size())
 
