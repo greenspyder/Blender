@@ -152,6 +152,19 @@ var _clothes_meshes: Array[MeshInstance3D] = []
 ## rear OFF #A78B79 — o tom depende do ângulo, V-VAL-22).
 const SKIN_ALBEDO_SCALE := Vector3(0.80, 0.68, 0.62)
 const HAIR_ALBEDO_SCALE := Vector3(0.82, 0.52, 0.85)
+## Pele/roupa do masculino (M-BODY-2/M-BODY-3, "Fidelidade V30"): o D-N4
+## só rodava nela — a pele dele ficou no bege pálido exportado
+## (skin.*.sam linear 0,866/0,744/0,563) e a calça no cinza-claro
+## (clothes.010 linear 0,513/0,537/0,572). O V30 (f_045, f_077) mostra
+## a pele dele morena, igual à dela, e o uniforme escuro carvão.
+## Pele: mesmo tom final dela (linear 0,563/0,318/0,190 = skin.001 dela
+## x SKIN_ALBEDO_SCALE). Roupa: carvão sRGB ~#2E2E33. O tecido principal
+## da calça é o clothes.027 (2949 verts; linear 0,255), não o clothes.010
+## (45 verts, detalhe) — medido nos primitivos do male.glb.
+const MALE_SKIN_ALBEDO_SCALE := Vector3(0.65, 0.43, 0.34)
+const MALE_SKIN_SHADOW_ALBEDO_SCALE := Vector3(0.80, 0.68, 0.62)
+const MALE_CLOTHES_DARK_SCALE := Vector3(0.055, 0.05, 0.055)
+const MALE_PANTS_DARK_SCALE := Vector3(0.11, 0.11, 0.11)
 ## Enrolamento dos dedos (V-VAL-13): as poses trazem os dedos retos
 ## (quats ~identidade) — o aspecto de ancinho. Ângulos em radianos sobre
 ## o X local do osso do dedo (mesmo eixo da dobra que já existe na pose).
@@ -570,7 +583,51 @@ func _load_male() -> void:
 			(node as MeshInstance3D).visible = false
 	_curl_fingers(_male_skeleton)
 	_collect_male_clothes_meshes()
+	_override_male_albedo()
 	print("[PoseStage] masculino carregado: %d ossos na base" % _male_bone_index.size())
+
+
+## Override de albedo na pele e na roupa do masculino (M-BODY-2/M-BODY-3).
+## Mesmo padrão do D-N4 dela: o material importado é duplicado por
+## superfície (o recurso do GLB não é tocado). Detecção pelo NOME do
+## material (valores conferidos no male.glb: skin.*.sam 0,866/0,744/0,563,
+## skin.face.shadow.sam 0,651/0,429/0,283, clothes.010 0,513/0,537/0,572,
+## tudo linear, sem textura). A escala é aplicada no espaço linear.
+func _override_male_albedo() -> void:
+	if _male_model == null:
+		return
+	var n_skin := 0
+	var n_cloth := 0
+	for node in _male_model.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if mi.mesh == null:
+			continue
+		for s in mi.mesh.get_surface_count():
+			var mat := mi.mesh.surface_get_material(s) as StandardMaterial3D
+			if mat == null:
+				continue
+			var nm := String(mat.resource_name)
+			var scale := Vector3.ZERO
+			if nm == "skin.face.sam" or nm == "skin.002.sam" or nm == "skin.sam.001":
+				scale = MALE_SKIN_ALBEDO_SCALE
+				n_skin += 1
+			elif nm == "skin.face.shadow.sam":
+				scale = MALE_SKIN_SHADOW_ALBEDO_SCALE
+				n_skin += 1
+			elif nm == "clothes.010":
+				scale = MALE_CLOTHES_DARK_SCALE
+				n_cloth += 1
+			elif nm == "clothes.027":
+				scale = MALE_PANTS_DARK_SCALE
+				n_cloth += 1
+			if scale == Vector3.ZERO:
+				continue
+			var dup := mat.duplicate() as StandardMaterial3D
+			var lin := mat.albedo_color.srgb_to_linear()
+			var scaled := Color(lin.r * scale.x, lin.g * scale.y, lin.b * scale.z, mat.albedo_color.a)
+			dup.albedo_color = scaled.linear_to_srgb()
+			mi.set_surface_override_material(s, dup)
+	print("[PoseStage] aparência masculino: %d superfícies de pele, %d de roupa com albedo corrigido" % [n_skin, n_cloth])
 
 
 ## Aplica o MALE_BASE_POSE da pose no esqueleto do masculino — mesma
