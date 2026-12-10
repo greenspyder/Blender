@@ -139,9 +139,28 @@ var _bone_index: Dictionary = {}
 var _base_pose: Dictionary = {}
 ## Roupa: malhas de vestuário do perfil (upper/lower clothes), ligadas
 ## por padrão; o botão "Roupa" no canto superior direito desliga/liga.
-## Sapatos e acessórios ficam (como no V1: choker e sapatos permanecem).
+## Sapatos escondidos sempre (D-N8: o V30 é descalço, f_080); acessórios
+## ficam (como no V1: o choker permanece).
 var _clothes_on: bool = true
 var _clothes_meshes: Array[MeshInstance3D] = []
+## Aparência "Fidelidade V30" (D-N3/D-N4, V-VAL-13/19/22/23): overrides de
+## material e luz no palco, sem tocar no GLB nem nas poses. O albedo
+## exportado é bege pálido (skin.001 linear 0,704/0,467/0,306) e o cabelo
+## quase branco (hair.sam.007); o V30 é pele morena ~#C99B7E e cabelo
+## lilás. Escalas medidas nos renders v30fix_ (base front OFF #D9B59B vs
+## rear OFF #A78B79 — o tom depende do ângulo, V-VAL-22).
+const SKIN_ALBEDO_SCALE := Vector3(0.80, 0.68, 0.62)
+const HAIR_ALBEDO_SCALE := Vector3(0.82, 0.52, 0.85)
+## Enrolamento dos dedos (V-VAL-13): as poses trazem os dedos retos
+## (quats ~identidade) — o aspecto de ancinho. Ângulos em radianos sobre
+## o X local do osso do dedo (mesmo eixo da dobra que já existe na pose).
+const FINGER_CURL := {"01": 0.30, "02": 0.45, "03": 0.30}
+## Reequilíbrio da luz (V-VAL-22): chave frontal 1,2 -> 0,5, ambiente
+## 0,7 -> 1,15 — frente menos estourada, traseira menos escura; o V30 é
+## cel chapado, quase sem contraste frente/trás. Medido: frente #C4987E
+## (alvo #C99B7E) com 0,85/0,85; a traseira precisa de mais ambiente.
+const LIGHT_ENERGY := 0.5
+const AMBIENT_ENERGY := 1.15
 ## Parceiro masculino (segundo modelo, mesmo palco): só quando a pose
 ## declara male_base_pose(). O modelo fica na identidade — o deslocamento
 ## relativo à Hibana está nos locais dos ossos do MALE_BASE_POSE.
@@ -204,6 +223,11 @@ func _ready() -> void:
 	_speed_button.pressed.connect(_on_speed_pressed)
 	# Luz vindo da frente e de cima, para a personagem não ficar escura.
 	_light.rotation_degrees = Vector3(-50.0, 30.0, 0.0)
+	# V-VAL-22: reequilíbrio da luz (ver constantes acima).
+	_light.light_energy = LIGHT_ENERGY
+	var env_node := get_node("WorldEnvironment") as WorldEnvironment
+	if env_node != null and env_node.environment != null:
+		env_node.environment.ambient_light_energy = AMBIENT_ENERGY
 	var pose_id := str(get_meta("pose_id", ""))
 	var script_path := str(get_meta("pose_script_path", ""))
 	if pose_id.is_empty() or script_path.is_empty():
@@ -267,6 +291,9 @@ func _setup(pose_id: String, script_path: String) -> void:
 	# T-pose e só o jiggle é aplicado por cima. A postura base é a pose
 	# LOCAL (rot + pos) medida no Blender; o palco aplica direto.
 	_apply_base_pose()
+	# Aparência "Fidelidade V30": albedo de pele/cabelo, sapatos fora,
+	# enrolamento dos dedos. Depois da base (usa o modelo + a pose).
+	_apply_appearance_fixes()
 	# Desenho da pelve (Plane.001 do hibana_ride.blend): o patch segue a
 	# pelve via DEF-spine. Não quebra se o GLB não existir.
 	PelvisPlaneLoaderScript.attach_pelvis_plane(_skeleton)
@@ -430,6 +457,16 @@ func _load_male() -> void:
 	var head_idx := _male_skeleton.find_bone("DEF-spine.006")
 	if head_idx >= 0:
 		_male_skeleton.set_bone_pose_scale(head_idx, Vector3(0.001, 0.001, 0.001))
+	# V-VAL-12: o cabelo dele (hair_001/hair) é malha ESTÁTICA, sem
+	# skinning — fica na posição de repouso (0, 1,66) e flutua como uma
+	# massa escura destacada em toda pose que não é em pé. Esconde; o
+	# cabelo com skin dentro de head_009 continua (e some com a cabeça).
+	# V-VAL-14 (o rosto barbado visível) é decisão — não mexido aqui.
+	for node in _male_model.find_children("*", "MeshInstance3D", true, false):
+		var nm := String(node.name)
+		if nm == "hair_001" or nm == "hair":
+			(node as MeshInstance3D).visible = false
+	_curl_fingers(_male_skeleton)
 	_collect_male_clothes_meshes()
 	print("[PoseStage] masculino carregado: %d ossos na base" % _male_bone_index.size())
 
@@ -1081,6 +1118,102 @@ func _collect_clothes_meshes() -> void:
 				_clothes_meshes.append(mesh_instance)
 				break
 	print("[PoseStage] malhas de roupa: %d" % _clothes_meshes.size())
+
+
+## Aparência "Fidelidade V30" (D-N3/D-N4/D-N8, V-VAL-13/19/22/23).
+func _apply_appearance_fixes() -> void:
+	_override_skin_hair_albedo()
+	_hide_shoes()
+	_curl_fingers(_skeleton)
+
+
+## Override de albedo nas malhas de pele e cabelo dela (D-N4, D-N3 cor).
+## O material importado é duplicado por superfície (o recurso do GLB não
+## é tocado). Detecção pelo NOME do material (valores conferidos no
+## probe_mats: albedo_color do importador é sRGB). A escala é aplicada
+## no espaço linear (srgb_to_linear -> escala -> linear_to_srgb).
+## Pele: skin.001 / skin.face.003 / skin.face.004 / skin.lips (bege) e
+## skin.face.002 (textura de pele, albedo branco). Cabelo: hair.sam.007
+## (claro, quase branco) / hair.sam.009 (escuro, lilás acinzentado).
+func _override_skin_hair_albedo() -> void:
+	if _model == null:
+		return
+	var n_skin := 0
+	var n_hair := 0
+	for node in _model.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if mi.mesh == null:
+			continue
+		for s in mi.mesh.get_surface_count():
+			var mat := mi.mesh.surface_get_material(s) as StandardMaterial3D
+			if mat == null:
+				continue
+			var nm := String(mat.resource_name)
+			var scale := Vector3.ZERO
+			var textured := false
+			if nm == "skin.001" or nm == "skin.face.003" or nm == "skin.face.004" or nm == "skin.lips":
+				scale = SKIN_ALBEDO_SCALE
+				n_skin += 1
+			elif nm == "skin.face.002":
+				scale = SKIN_ALBEDO_SCALE
+				textured = true
+				n_skin += 1
+			elif nm == "hair.sam.007" or nm == "hair.sam.009":
+				scale = HAIR_ALBEDO_SCALE
+				n_hair += 1
+			if scale == Vector3.ZERO:
+				continue
+			var dup := mat.duplicate() as StandardMaterial3D
+			if textured:
+				# Albedo branco x textura: a escala multiplica a textura.
+				dup.albedo_color = Color(scale.x, scale.y, scale.z, 1.0).linear_to_srgb()
+			else:
+				var lin := mat.albedo_color.srgb_to_linear()
+				var scaled := Color(lin.r * scale.x, lin.g * scale.y, lin.b * scale.z, mat.albedo_color.a)
+				dup.albedo_color = scaled.linear_to_srgb()
+			mi.set_surface_override_material(s, dup)
+	print("[PoseStage] aparência: %d superfícies de pele, %d de cabelo com albedo corrigido" % [n_skin, n_hair])
+
+
+## D-N8/V-VAL-19: o V30 é descalço (f_080) — o salto alto (papel
+## "shoes": body_009) some sempre. Não há botão de sapato.
+func _hide_shoes() -> void:
+	if _model == null:
+		return
+	var roles: Array = []
+	if _profile != null:
+		roles.append_array(_profile.mesh_roles.get("shoes", []))
+	if roles.is_empty():
+		roles = ["body_009"]
+	var n := 0
+	for node in _model.find_children("*", "MeshInstance3D", true, false):
+		for role in roles:
+			if String(node.name).contains(String(role)):
+				(node as MeshInstance3D).visible = false
+				n += 1
+				break
+	print("[PoseStage] sapatos escondidos: %d" % n)
+
+
+## V-VAL-13: enrolamento leve dos dedos (dela e dele — o mesmo fix vale
+## para os dois esqueletos). As poses trazem os dedos retos/espalmados;
+## o enrolamento sobrevive ao _drive_motion (só toca os canais do
+## sample()) e não edita os arquivos de pose.
+func _curl_fingers(skel: Skeleton3D) -> void:
+	if skel == null:
+		return
+	var n := 0
+	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
+		for seg in ["01", "02", "03"]:
+			for side in ["L", "R"]:
+				var idx := skel.find_bone("DEF-%s.%s.%s" % [finger, seg, side])
+				if idx < 0:
+					continue
+				var cur: Quaternion = skel.get_bone_pose_rotation(idx)
+				var add := Quaternion(Vector3(1, 0, 0), FINGER_CURL[seg])
+				skel.set_bone_pose_rotation(idx, cur * add)
+				n += 1
+	print("[PoseStage] dedos enrolados: %d ossos" % n)
 
 
 ## Arrasto da peça: só a projeção no eixo da haste (na tela) move a
