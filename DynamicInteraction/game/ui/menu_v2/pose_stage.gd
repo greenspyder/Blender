@@ -152,6 +152,20 @@ var _clothes_meshes: Array[MeshInstance3D] = []
 ## rear OFF #A78B79 — o tom depende do ângulo, V-VAL-22).
 const SKIN_ALBEDO_SCALE := Vector3(0.80, 0.68, 0.62)
 const HAIR_ALBEDO_SCALE := Vector3(0.82, 0.52, 0.85)
+## Mamilo/auréola (V-VAL-26, aparência — "Fidelidade V30"): o albedo
+## exportado é rosa claro (skin.nipple.005 linear 0,884/0,550/0,616) e,
+## sob a luz do palco (ambiente 1,15 + chave 0,5, V-VAL-22), ele estoura
+## para branco-pálido (discos médios 243,225,228, 0% rosa — medido em
+## scratch/breasts-nipple-fix, HEAD 1a4b8cb): o canal R clipa primeiro e
+## G/B alcançam R, apagando o matiz. Isolamento por variantes: esconder
+## os glare (glare.003/glare.014) não muda nada; roughness 1,0 +
+## specular off não muda nada; só baixar o ambiente (1,15 -> 0,55) ou
+## escurecer o albedo devolve o rosa — a causa é sobre-exposição do
+## albedo claro, não decal nem especular. A escala foi resolvida do
+## modelo linear v0/v4 para o alvo V30 (auréola f_085: sRGB 226,154,183,
+## R-G 72): render com ela 218,152,178 / 228,160,187 (L/R), rosa 89–93%,
+## branco 0%. A luz global não muda (V-VAL-22 intacto).
+const NIPPLE_ALBEDO_SCALE := Vector3(0.50, 0.30, 0.45)
 ## Pele/roupa do masculino (M-BODY-2/M-BODY-3, "Fidelidade V30"): o D-N4
 ## só rodava nela — a pele dele ficou no bege pálido exportado
 ## (skin.*.sam linear 0,866/0,744/0,563) e a calça no cinza-claro
@@ -1400,6 +1414,7 @@ func _override_skin_hair_albedo() -> void:
 		return
 	var n_skin := 0
 	var n_hair := 0
+	var n_nipple := 0
 	for node in _model.find_children("*", "MeshInstance3D", true, false):
 		var mi := node as MeshInstance3D
 		if mi.mesh == null:
@@ -1418,6 +1433,10 @@ func _override_skin_hair_albedo() -> void:
 				scale = SKIN_ALBEDO_SCALE
 				textured = true
 				n_skin += 1
+			elif nm == "skin.nipple.005":
+				# V-VAL-26 aparência: ver NIPPLE_ALBEDO_SCALE.
+				scale = NIPPLE_ALBEDO_SCALE
+				n_nipple += 1
 			elif nm == "hair.sam.007" or nm == "hair.sam.009":
 				scale = HAIR_ALBEDO_SCALE
 				n_hair += 1
@@ -1432,7 +1451,7 @@ func _override_skin_hair_albedo() -> void:
 				var scaled := Color(lin.r * scale.x, lin.g * scale.y, lin.b * scale.z, mat.albedo_color.a)
 				dup.albedo_color = scaled.linear_to_srgb()
 			mi.set_surface_override_material(s, dup)
-	print("[PoseStage] aparência: %d superfícies de pele, %d de cabelo com albedo corrigido" % [n_skin, n_hair])
+	print("[PoseStage] aparência: %d superfícies de pele, %d de cabelo, %d de mamilo com albedo corrigido" % [n_skin, n_hair, n_nipple])
 
 
 ## D-N8/V-VAL-19: o V30 é descalço (f_080) — o salto alto (papel
