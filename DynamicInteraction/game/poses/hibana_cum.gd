@@ -3,7 +3,7 @@ extends RefCounted
 ##
 ## A Hibana na posição do `hibana_cum.blend`: reclinada/supina, a peça
 ## (o pênis novo, `penis.001`) na pelve (zona vaginal), o corpo PARADO
-## no foco e o fluido (`cum.001`) em TRÊS ONDAS. A personagem age
+## no foco e o fluido (`cum.001`) em UM EVENTO CRESCENTE. A personagem age
 ## exatamente como no render nos frames de foco (740–840).
 ##
 ## Dados medidos no `hibana_cum.blend` (não copiar de outra
@@ -23,16 +23,21 @@ extends RefCounted
 ## - Câmera: `Dolly_Camera` em (-0.544, -0.230, 0.946), PARADA,
 ##   vista frontal-esquerda, ~0,85 m da pelve.
 ## - Fluido (`cum.001`, Grease Pencil, origem (-0.0771, 0.0762,
-##   0.5815), na pelve): TRÊS ONDAS, 1 traço cada, crescendo em
+##   0.5815), na pelve): UM EVENTO CRESCENTE, f779–839 (V30-C10, D-N9).
+##   As TRÊS CAMADAS do GP são partes de um só evento, crescendo em
 ##   pontos e segurando:
-##     onda 1: f779–796 (`GP_Layer`), 11 → 58 pontos (2 traços a
+##     parte 1: f779–796 (`GP_Layer`), 11 → 58 pontos (2 traços a
 ##       partir de f788), cheia em f788;
-##     onda 2: f800–820 (`GP_Layer.002`), 11 → 36 pontos, cheia em
+##     parte 2: f800–820 (`GP_Layer.002`), 11 → 36 pontos, cheia em
 ##       f814;
-##     onda 3: f820–839 (`GP_Layer.001`), 9 → 41 pontos, cheia em
+##     parte 3: f820–839 (`GP_Layer.001`), 9 → 41 pontos, cheia em
 ##       f835.
-##   Total: f779–839, 60 frames, 2,5 s a 24 fps. A onda 2 começa 4
+##   Total: f779–839, 60 frames, 2,5 s a 24 fps. A parte 2 começa 4
 ##   frames depois do fim da 1; a 3 começa junto com o fim da 2.
+##   No jogo as partes são re-temporizadas para ladrilhar o evento
+##   sem vãos (779–799, 799–819, 819–839 — ver `fluid_cum.json`):
+##   a gramática de "três ondas" é do V28/.blend, não do V30; a forma
+##   é o desenho da fonte, só a gramática muda.
 ## - SACO: como no `hibana_blow`, NÃO há contração no source
 ##   (`balls.bone` sem keyframes; a ejaculação é só o fluido).
 ##   Não inventar contração aqui.
@@ -45,7 +50,7 @@ extends RefCounted
 ## ele não der o visual idêntico. O jato do Claude é uma simulação
 ## física (comportamento: voa, cai, escorre) — ele NÃO parece
 ## automaticamente com o desenho. O visual do amplected é o alvo:
-## branco, opaco, em forma de depósito/poça, crescendo em ondas.
+## branco, opaco, em forma de depósito/poça, crescendo num evento único.
 ## O gozar dentro é estado do loop: o fluido entra, fica dentro,
 ## depois vaza/escorre por gravidade, faz poça e estrias (V6-D2:
 ## escorrimento sobre as coxas internas com a peça fora; V4:
@@ -93,21 +98,17 @@ const BODY_FROZEN := true
 ## O saco NÃO contrai no source — declarado para ninguém inventar.
 const BALLS_CONTRACT := false
 
-## Fluido (`cum.001`): três ondas, 1 traço cada, crescendo em pontos.
-const FLUID_START_FRAME := 779
-const FLUID_END_FRAME := 839
-const FLUID_WAVES := [
-	{"start": 779, "full": 788, "end": 796, "points_start": 11, "points_full": 58},
-	{"start": 800, "full": 814, "end": 820, "points_start": 11, "points_full": 36},
-	{"start": 820, "full": 835, "end": 839, "points_start": 9, "points_full": 41},
-]
-const FLUID_WAVE_COUNT := 3
+## Fluido (`cum.001`): UM EVENTO CRESCENTE, f779–839 (V30-C10, D-N9).
+## As três camadas do GP são partes de um só evento — ver o cabeçalho
+## e `fluid_cum.json` (partes re-temporizadas 779–799, 799–819, 819–839).
+const FLUID_EVENT_START_FRAME := 779
+const FLUID_EVENT_END_FRAME := 839
 ## Origem do objeto `cum.001` (na pelve), em metros.
 const FLUID_ORIGIN := Vector3(-0.0771, 0.0762, 0.5815)
 
 ## Visual alvo do fluido: branco opaco, como o desenho do amplected
 ## (Grease Pencil `cum` / `CUM.002`). Não é o jato genérico do
-## sandbox — é um depósito/poça branco, em ondas, com brilho leve.
+## sandbox — é um depósito/poça branco, num evento crescente, com brilho leve.
 const FLUID_COLOR := Color(1.0, 1.0, 1.0, 1.0)
 const FLUID_GLOSS := 0.35
 
@@ -664,54 +665,31 @@ func is_frozen(_frame: float) -> bool:
 	return true
 
 
-## O fluido (`cum.001`) existe de f779 a f839, em três ondas.
+## O fluido (`cum.001`) existe de f779 a f839, num único evento crescente.
 func is_ejaculating(frame: float) -> bool:
-	return frame >= FLUID_START_FRAME and frame <= FLUID_END_FRAME
+	return frame >= FLUID_EVENT_START_FRAME and frame <= FLUID_EVENT_END_FRAME
 
 
-func fluid_waves() -> Array:
-	return FLUID_WAVES.duplicate(true)
+## O evento de fluido (V30-C10): um só, crescente, f779–839.
+func fluid_event() -> Dictionary:
+	return {"start": FLUID_EVENT_START_FRAME, "end": FLUID_EVENT_END_FRAME}
 
 
-func fluid_wave_count() -> int:
-	return FLUID_WAVE_COUNT
+## Âncora do depósito no `.blend` (coords Godot): o centro do quadril
+## (HIPS_POS) — o depósito foi desenhado sobre a pelve/barriga.
+## O palco ancora no ponto médio das coxas (o mesmo ponto anatómico).
+func fluid_anchor_blend() -> Vector3:
+	return Vector3(HIPS_POS.x, HIPS_POS.z, HIPS_POS.y)
 
 
-## Fração de uma onda (0..1): 0 antes do início, cresce até cheia
-## (`full`), segura em 1 até o fim.
-func wave_amount(wave_index: int, frame: float) -> float:
-	if wave_index < 0 or wave_index >= FLUID_WAVES.size():
-		return 0.0
-	var w: Dictionary = FLUID_WAVES[wave_index]
-	var start: float = float(w["start"])
-	var full: float = float(w["full"])
-	var end: float = float(w["end"])
-	if frame < start:
-		return 0.0
-	if frame >= end:
-		return 1.0
-	if frame < full:
-		return clampf((frame - start) / maxf(full - start, 1.0), 0.0, 1.0)
-	return 1.0
+func fluid_anchor_bones() -> Array:
+	return ["DEF-thigh.L", "DEF-thigh.R"]
 
 
-## Quantidade total de fluido (0..1): soma das três ondas, cada uma
-## 0..1, normalizada por 3. Cresce em três degraus (f779–796,
-## f800–820, f820–839), como no desenho.
+## Quantidade total de fluido (0..1): rampa única e contínua de f779 a
+## f839 — sem degraus, sem pausas entre ondas. O depósito cresce junto.
 func fluid_amount(frame: float) -> float:
-	var total := 0.0
-	for i in FLUID_WAVES.size():
-		total += wave_amount(i, frame)
-	return total / float(FLUID_WAVE_COUNT)
-
-
-## Quantas ondas já começaram neste frame.
-func waves_started(frame: float) -> int:
-	var n := 0
-	for w in FLUID_WAVES:
-		if frame >= float(w["start"]):
-			n += 1
-	return n
+	return clampf((frame - float(FLUID_EVENT_START_FRAME)) / float(FLUID_EVENT_END_FRAME - FLUID_EVENT_START_FRAME), 0.0, 1.0)
 
 
 ## Cor alvo do fluido: branco opaco, como o desenho do amplected.
@@ -761,4 +739,4 @@ func fluid_mode(zone: String, piece_engaged: bool) -> String:
 
 
 func describe() -> String:
-	return "cum: reclinada/supina vaginal (f740-840), corpo parado, fluido em 3 ondas f779-839, saco sem contracao"
+	return "cum: reclinada/supina vaginal (f740-840), corpo parado, fluido em 1 evento f779-839, saco sem contracao"

@@ -32,13 +32,16 @@ extends Node3D
 ## da profundidade): desenha as bordas da visão atual a cada frame — o
 ## bake do GPencil (`hibana_lineart.glb`) foi removido do palco porque
 ## só era correto na pose frontal do frame 2. O fluido (blow/cum) é
-## estado, não osso: o palco mostra a quantidade no rótulo — o visual
-## do fluido pertence ao trabalho de fluido.
+## estado, não osso: o palco mostra a quantidade no rótulo, e o visual
+## é o fluido renderizado (`fluid_renderer.gd`, traços bakados do
+## `cum.001` + vazamento por gravidade) — um evento crescente por pose
+## (V30-C10), não ondas.
 
 const CharacterManagerScript := preload("res://gameplay/character_manager.gd")
 const PelvisPlaneLoaderScript := preload("res://ui/menu_v2/pelvis_plane_loader.gd")
 const RealtimeLineartScript := preload("res://ui/menu_v2/realtime_lineart.gd")
 const AffordanceLayerScript := preload("res://ui/menu_v2/affordance_layer.gd")
+const FluidRendererScript := preload("res://ui/menu_v2/fluid_renderer.gd")
 const PROFILE_PATH := "res://rig/hibana.tres"
 const MALE_PROFILE_PATH := "res://rig/male.tres"
 const PENIS_PATH := "res://assets/penis_hibana.glb"
@@ -153,6 +156,11 @@ var _male_bone_index: Dictionary = {}
 ## carrega a escala 0,4158 do nó da armadura.
 var _penis: Node3D = null
 var _penis_skeleton: Skeleton3D = null
+## Fluido renderizado (cum/blow): o visual do fluido desenhado (um evento
+## crescente por pose, V30-C10) + gozar dentro (vaza/escorre por gravidade).
+## Só quando a pose declara o fluido (fluid_event) e há dados bakados
+## (fluid_<pose>.json).
+var _fluid: Node = null
 ## Controle da peça: eixo da haste (mundo) e as pontas a profundidade 0,
 ## medidos no _load_penis() a partir do esqueleto posado (base = DEF-Bone,
 ## ponta = DEF-Bone.002). O deslocamento é `eixo * profundidade` — por
@@ -275,6 +283,15 @@ func _setup(pose_id: String, script_path: String) -> void:
 	# A peça (penis.001) é posada pelo esqueleto no lugar medido.
 	_load_male()
 	_load_penis()
+	# Fluido renderizado (cum/blow): o visual do fluido desenhado (um
+	# evento crescente) + gozar dentro (vaza/escorre por gravidade).
+	# Só quando a pose declara o fluido (fluid_event) e há dados bakados.
+	if _pose.has_method("fluid_event"):
+		_fluid = FluidRendererScript.new()
+		add_child(_fluid)
+		if not _fluid.setup(_pose, _skeleton, _pose_id):
+			_fluid.queue_free()
+			_fluid = null
 	# Affordance: bolinha azul sobre os locais interagíveis + linha
 	# branca da direção. A camada descobre o esqueleto da peça sozinha
 	# — a ordem aqui não importa.
@@ -654,6 +671,10 @@ func _drive_motion() -> void:
 			if ch.has("scale"):
 				var base_scale: Vector3 = base.get("scale", Vector3.ONE)
 				_skeleton.set_bone_pose_scale(idx, base_scale * ch["scale"])
+	# Fluido (blow: sample() + corpo congelado em f694 — o fluido usa o
+	# frame linear, não o loop, então cresce uma vez e fica).
+	if _fluid != null and _pose.has_method("frame_for_time"):
+		_fluid.update_fluid(_pose.frame_for_time(_time), _time)
 		return
 	# 2. Poses por frame (blow, boner, cum).
 	if not _pose.has_method("frame_for_time"):
@@ -681,7 +702,10 @@ func _drive_motion() -> void:
 		if root_idx >= 0:
 			_penis_skeleton.set_bone_pose_scale(root_idx, _pose.piece_root_scale(_time))
 	# Cum: corpo congelado — nenhum movimento de osso (só o fluido,
-	# que é estado e aparece no rótulo).
+	# que é estado: o evento crescente renderizado + o vazamento por
+	# gravidade).
+	if _fluid != null:
+		_fluid.update_fluid(frame, _time)
 
 
 func _set_jaw(angle_deg: float) -> void:

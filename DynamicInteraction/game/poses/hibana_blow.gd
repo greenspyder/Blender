@@ -92,6 +92,23 @@ const FROZEN_FROM_FRAME := 694
 const FLUID_START_FRAME := 722
 const FLUID_END_FRAME := 775
 
+## Fluido (`cum.001`): UM EVENTO CRESCENTE, f722–775 (V30-C10, D-N9).
+## Quatro camadas do GP, sobrepostas e contínuas: `GP_Layer.004`
+## f722–746, `GP_Layer.001` f737–755, `GP_Layer` f747–775,
+## `GP_Layer.002` f757–775. Os tempos desenhados foram mantidos (ver
+## `fluid_blow.json`) — o evento já é contínuo na fonte, sem vãos
+## entre partes. A forma é o desenho da fonte, só a gramática muda
+## (não há "ondas" no V30 — um evento crescente por ato).
+
+## Gozar dentro (oral): o fluido entra na boca, fica dentro como
+## estado do loop e depois escorre/goteja (boca, queixo, peito).
+## Mesmas taxas do vaginal (`hibana_cum.gd`); a zona muda só o ponto
+## de vazamento (âncora oral em vez da vaginal).
+const INSIDE_LEAK_RATE := 0.12
+const INSIDE_DRIP_RATE := 0.08
+const POOL_GROW_RATE := 0.10
+const FLUID_GLOSS := 0.35
+
 ## Boca: abertura por osso (canal `jaw` do perfil = `@DEF-jaw_master`).
 const JAW_BONE := "DEF-jaw_master"
 const JAW_BONE_DEF := "DEF-jaw"
@@ -770,10 +787,55 @@ func mouth_gape(frame: float) -> float:
 ## Quantidade de fluido (0..1): zero antes de 722, cresce até 775.
 ## No source o fluido é o Grease Pencil `cum.001`; o visual no jogo
 ## pertence ao trabalho de fluido — a pose só define o estado.
+## Rampa única e contínua (um evento crescente, V30-C10).
 func fluid_amount(frame: float) -> float:
 	if frame < FLUID_START_FRAME:
 		return 0.0
 	return smoothstep(0.0, 1.0, clampf((frame - FLUID_START_FRAME) / float(FLUID_END_FRAME - FLUID_START_FRAME), 0.0, 1.0))
+
+
+## O evento de fluido (V30-C10): um só, crescente, f722–775.
+func fluid_event() -> Dictionary:
+	return {"start": FLUID_START_FRAME, "end": FLUID_END_FRAME}
+
+
+## Âncora do depósito no `.blend` (coords Godot): a boca (DEF-jaw do
+## `rig.002` em f750, corpo congelado desde f694) — o fio desce da
+## boca por gravidade. O palco ancora no DEF-jaw (que só roda).
+func fluid_anchor_blend() -> Vector3:
+	return Vector3(-0.1501, 0.4097, -0.0227)
+
+
+func fluid_anchor_bones() -> Array:
+	return ["DEF-jaw"]
+
+
+## Zona do fluido: oral (o fio desce da boca pela peça).
+func primary_zone() -> String:
+	return "oral"
+
+
+## Cor alvo do fluido: branco opaco, como o desenho do amplected.
+func fluid_color() -> Color:
+	return Color(1.0, 1.0, 1.0, 1.0)
+
+
+func fluid_gloss() -> float:
+	return FLUID_GLOSS
+
+
+## Gozar dentro (oral): o fluido entra na boca, fica dentro como
+## estado do loop e depois escorre/goteja por gravidade.
+func inside_oral_leak_rate() -> float:
+	return INSIDE_LEAK_RATE
+
+
+func inside_oral_drip_rate() -> float:
+	return INSIDE_DRIP_RATE
+
+
+func pool_grow_rate() -> float:
+	return POOL_GROW_RATE
 
 
 ## Canais de corpo do blow (tabela amostrada, nao cosseno): o corpo nao
@@ -867,4 +929,4 @@ func bone_names() -> Array:
 	return out
 
 func describe() -> String:
-	return "blow: oral frontal (f630-775, loop 24f), boca por osso ~10 deg + drive dos labios (abertura 70 mm = diametro da peca, pico f642), vaivem 99 mm, fluido de f722, saco sem contracao"
+	return "blow: oral frontal (f630-775, loop 24f), boca por osso ~10 deg + drive dos labios (abertura 70 mm = diametro da peca, pico f642), vaivem 99 mm, fluido em 1 evento f722-775, saco sem contracao"
