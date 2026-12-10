@@ -48,6 +48,20 @@ const FRAMING := {"base": 6, "zoom": 1.0, "reach": 0.60, "height": 0.10, "floor"
 
 const PENIS_PATH := "res://assets/penis_hibana.glb"
 const LINEART_PATH := "res://assets/hibana_lineart.glb"
+## Camera do par (Menu V2): olho e alvo em coordenadas Godot, medidos a
+## partir da Dolly_Camera do .blend (direcao do render) e dos limites do
+## par no palco (Hibana + masculino no quadro, com margem).
+const CAMERA_EYE := Vector3(1.485, 1.148, 1.375)
+const CAMERA_LOOK := Vector3(-0.071, 0.333, 0.162)
+
+
+func camera_eye() -> Vector3:
+	return CAMERA_EYE
+
+
+func camera_look() -> Vector3:
+	return CAMERA_LOOK
+
 ## Chave da ancora vaginal em adult_interaction.HIBANA_ANCHORS.
 const ANCHOR_KIND := "vaginal"
 
