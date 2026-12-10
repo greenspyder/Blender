@@ -743,12 +743,32 @@ const MALE_BASE_POSE := {
 ## todas as fases do ciclo. A escala (ereta) e a dobra da haste nao
 ## foram tocadas; so rotacao + posicao do root. A BASE_POSE dela nao
 ## foi tocada.
+## DESVIO DELIBERADO (2026-12-10, Fidelidade V30, V-VAL-24): a rotacao
+## de "DEF-Bone.001" foi girada 94,1 deg para a glande seguir a direcao
+## f25 = slerp(canal, tronco, 0,25) em t0: (-0,652; 0,758; 0,020). A
+## varredura de direcoes fixas (vval24_sweep3.gd, HEAD 2f65863, GLB v7)
+## mostrou que f25 poe o apex DENTRO em 3 das 4 fases (ph 0,25/0,5/0,75)
+## e apex+meio DENTRO nos dois quadros neutros (ph 0,25/0,75) — o unico
+## candidato com os dois pontos dentro nos neutros — com pior apex
+## +17,4 mm em ph 0,0 (topo do quique, onde a haste tambem sai:
+## V-VAL-17, nao V-VAL-24) e menor soma de saidas (32,4 mm) entre os 8
+## candidatos. O quaternio foi resolvido por iteracao em malha fechada
+## (vval24_rot.gd, erro final 0,48 deg): a cadeia tem escalas
+## nao-uniformes (G_pai 0,92/0,59/0,83) e a composicao analitica por
+## quaternio erra ~8 deg e por bases ~21 deg — a iteracao anterior
+## (meio-termo, 98 deg, nao commitada) media +3,4 mm onde previa -9,4.
+## A glande (prim1, 990 verts, 100% DEF-Bone.001) e rigida a esse osso:
+## girar a rotacao local gira a glande como corpo rigido em torno da
+## origem do osso — a haste (DEF-Bone->.002->.001), a base, a escala e
+## todos os numeros de engajamento do fix 12a75ce ficam intactos. So a
+## rotacao de DEF-Bone.001 muda; "Bone.001"/"ORG-Bone.001" nao carregam
+## malha. O fix estrutural continua sendo o V-VAL-16 (canal desenho+rig).
 const PENIS_BASE_POSE := {
 	"Bone": {"rot": Quaternion(0.106102, 0.129582, 0.985815, -0.010904), "pos": Vector3(-0.015890, 0.001986, -0.025532), "scale": Vector3(1.259852, 0.829683, 1.191709)},
 	"Bone.001": {"rot": Quaternion(-0.056578, -0.024395, 0.091553, 0.993892), "pos": Vector3(0.005590, 0.139135, -0.004967), "scale": Vector3(1.148128, 1.312626, 1.148244)},
 	"Bone.002": {"rot": Quaternion(-0.035554, -0.060010, -0.014028, 0.997466), "pos": Vector3(0.006540, 0.130573, 0.007187), "scale": Vector3(1.000000, 1.000000, 1.000000)},
 	"DEF-Bone": {"rot": Quaternion(0.100977, 0.172183, 0.979613, 0.022693), "pos": Vector3(-0.015890, 0.001986, -0.025531), "scale": Vector3(1.278381, 0.805956, 1.209559)},
-	"DEF-Bone.001": {"rot": Quaternion(-0.045400, -0.036591, 0.186454, 0.980732), "pos": Vector3(-0.002323, 0.137781, 0.013143), "scale": Vector3(1.220820, 1.278494, 1.167553)},
+	"DEF-Bone.001": {"rot": Quaternion(0.557561, 0.195254, -0.287969, 0.753708), "pos": Vector3(-0.002323, 0.137781, 0.013143), "scale": Vector3(1.220820, 1.278494, 1.167553)},
 	"DEF-Bone.002": {"rot": Quaternion(-0.120448, -0.067562, -0.018729, 0.990241), "pos": Vector3(-0.000062, 0.135223, 0.000007), "scale": Vector3(0.980703, 1.031260, 1.007706)},
 	"ORG-Bone": {"rot": Quaternion(0.100977, 0.172183, 0.979613, 0.022693), "pos": Vector3(-0.015890, 0.001986, -0.025531), "scale": Vector3(1.278381, 0.805956, 1.209559)},
 	"ORG-Bone.001": {"rot": Quaternion(-0.045400, -0.036591, 0.186454, 0.980732), "pos": Vector3(-0.002323, 0.137781, 0.013143), "scale": Vector3(1.220820, 1.278494, 1.167553)},
