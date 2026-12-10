@@ -365,6 +365,14 @@ func _setup(pose_id: String, script_path: String) -> void:
 	# cadeia (shear 0,42 no DEF-spine.002); o blendshape local move so os
 	# 915 verts da regiao e nao toca nenhum osso. So na amazon.
 	_apply_amazon_buttock_fix()
+	# Cabelo da frente (D-N5, rota b2): corretivo por pose em espaco de
+	# repouso (hair_front_corrective_<pose>.json). Mesma ideia da cauda
+	# da amazon, nas mechas da frente + topo do capuz, nunca na cortina.
+	# Inclui a camada do couro cabeludo (head_002 superficie 0): a
+	# lamina tem duas camadas — o cabelo lilas e a pele da coroa,
+	# esticadas pelas mesmas escalas da cabeca; o corretivo remove so
+	# a componente de estiramento (.005/.006), o rosto fica ~intacto.
+	_apply_hair_front_fix()
 	# Aparência "Fidelidade V30": albedo de pele/cabelo, sapatos fora,
 	# enrolamento dos dedos. Depois da base (usa o modelo + a pose).
 	_apply_appearance_fixes()
@@ -549,6 +557,103 @@ func _apply_amazon_buttock_fix() -> void:
 		fixed.surface_set_material(s, src.surface_get_material(s))
 	body_mi.mesh = fixed
 	print("[PoseStage] amazon buttock fix aplicado: %d verts" % applied)
+
+
+## Cabelo da frente (D-N5, rota b2): corretivo por pose em espaco de
+## repouso (hair_front_corrective_<pose>.json: {meshes: {no: {surfaces:
+## [{surface, verts: [[ix, iy, iz, dx, dy, dz], ...]}]}}}, inteiros em
+## unidades de 0,1 mm).
+## Origem: as mechas da frente (hair_front_004/005, head_002) e o topo do
+## capuz (hair_back_001, so o capuz — a cortina nunca e tocada) sao
+## esticadas pelas escalas da coluna/cabeca da pose (sv ate 4,15 em
+## `boner`): a lamina de ~0,8 m em `ass`/`ride`/`boner`/`cum`, a ponta
+## vertical no `blow`, a barbatana Y 2,18 na `base`. O alvo T1' remove
+## so o estiramento polar dos ossos DEF-spine.005/.006 (sv -> <= 1,
+## rotacao/translacao intactas) e o delta em espaco de repouso resolve
+## (soma w_j A_j) d = q - p por vertice (residuo ~1e-16, cond <= 7,2).
+## Previsto (distancia a superficie do corpo, media/max): `base` mecha 5
+## 0,308/0,602 -> 0,059/0,125; `ass` 0,343/0,700 -> 0,050/0,111; `boner`
+## 0,392/0,838 -> 0,047/0,104; `blow` capuz 0,085/0,241 -> 0,025/0,068;
+## `cum` capuz 0,178/0,579 -> 0,047/0,071. Aplica-se a malha DUPLICADA
+## (o recurso importado e compartilhado entre poses: nunca mutar o mesh
+## original), superficie a superficie, no molde de ButtockRoundness
+## (preserva tipo primitivo, material, nome e blend shapes).
+## ATENCAO — chave por POSICAO, nao por indice: o importador do Godot
+## PERMUTA a ordem dos vertices do ArrayMesh em relacao ao POSITION do
+## GLB (verificado no import cru: todos os vertices tem correspondencia
+## exata por posicao, mas a ordem e outra — passo mediano 2817 — nas
+## malhas de cabelo E nas do corpo). Um corretivo por indice (como o da
+## amazon) cai nos vertices errados dentro do jogo. Por isso o JSON
+## chaveia o delta pela posicao de repouso quantizada (0,1 mm): vertices
+## duplicados na mesma posicao tem o mesmo delta (dif. max 0,10 mm
+## medida), e a busca e por Vector3i exato. A mesma permuta invalida a
+## aplicacao em jogo do amazon_buttock_corrective.json (0 dos 915
+## deltas cai na posicao prevista no `amazon` — ver relatorio).
+func _apply_hair_front_fix() -> void:
+	if _model == null:
+		return
+	var path := "res://ui/menu_v2/hair_front_corrective_%s.json" % _pose_id
+	if not FileAccess.file_exists(path):
+		return
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+	var meshes: Dictionary = data.get("meshes", {})
+	if meshes.is_empty():
+		return
+	var applied := 0
+	var missed := 0
+	for node in _model.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if mi == null or mi.mesh == null:
+			continue
+		var entry: Dictionary = {}
+		for key in meshes.keys():
+			if String(mi.name).contains(String(key)):
+				entry = meshes[key]
+				break
+		if entry.is_empty():
+			continue
+		var src := mi.mesh as ArrayMesh
+		if src == null or src.get_surface_count() == 0:
+			continue
+		var deltas := {}
+		for surf_entry in entry.get("surfaces", []):
+			var sidx := int(surf_entry.get("surface", -1))
+			if sidx < 0 or sidx >= src.get_surface_count():
+				continue
+			var per_pos := {}
+			for v in surf_entry.get("verts", []):
+				var k := Vector3i(int(v[0]), int(v[1]), int(v[2]))
+				per_pos[k] = Vector3(float(v[3]), float(v[4]), float(v[5])) * 0.0001
+			deltas[sidx] = per_pos
+		if deltas.is_empty():
+			continue
+		var fixed := ArrayMesh.new()
+		for b in src.get_blend_shape_count():
+			fixed.add_blend_shape(src.get_blend_shape_name(b))
+		for s in src.get_surface_count():
+			var arrays: Array = src.surface_get_arrays(s)
+			if arrays.is_empty():
+				continue
+			if deltas.has(s):
+				var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+				var per_pos: Dictionary = deltas[s]
+				for vi in verts.size():
+					var v := verts[vi]
+					var k := Vector3i(roundi(v.x * 10000.0), roundi(v.y * 10000.0), roundi(v.z * 10000.0))
+					if per_pos.has(k):
+						verts[vi] = v + per_pos[k]
+						applied += 1
+					else:
+						missed += 1
+				arrays[Mesh.ARRAY_VERTEX] = verts
+			fixed.add_surface_from_arrays(src.surface_get_primitive_type(s), arrays, src.surface_get_blend_shape_arrays(s))
+			var ns := fixed.get_surface_count() - 1
+			fixed.surface_set_material(ns, src.surface_get_material(s))
+			var nm := src.surface_get_name(s)
+			if nm != "":
+				fixed.surface_set_name(ns, nm)
+		mi.mesh = fixed
+	print("[PoseStage] hair front fix aplicado (%s): %d verts, %d sem delta" % [_pose_id, applied, missed])
 
 
 ## Poses ajoelhadas/supinas: o corpo apoia no chão (joelhos, canelas,
