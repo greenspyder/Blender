@@ -261,7 +261,8 @@ func _drive_motion() -> void:
 	# Blow: abertura da boca por osso (~10° no DEF-jaw).
 	if _pose.has_method("jaw_angle_deg"):
 		_set_jaw(_pose.jaw_angle_deg(frame))
-	# Boner: quadril (pitch em rotX, subida em Y, profundidade em Z).
+	# Boner: quadril (pitch em rotX; no quadro local do pai, Z é altura
+	# e Y é profundidade — rise vai em Z, depth em Y).
 	if _pose.has_method("hips_pitch_deg"):
 		var pitch: float = deg_to_rad(float(_pose.hips_pitch_deg(frame)))
 		var rise: float = 0.0
@@ -300,7 +301,7 @@ func _set_hips(pitch_rad: float, rise_m: float, depth_m: float) -> void:
 	# Soma por cima da postura base da coluna.
 	var base: Dictionary = _base_of("DEF-spine")
 	_skeleton.set_bone_pose_rotation(idx, base["rot"] * Quaternion(Vector3.RIGHT, pitch_rad))
-	_skeleton.set_bone_pose_position(idx, base["pos"] + Vector3(0.0, rise_m, depth_m))
+	_skeleton.set_bone_pose_position(idx, base["pos"] + Vector3(0.0, depth_m, rise_m))
 
 
 func _framing_dict() -> Dictionary:
