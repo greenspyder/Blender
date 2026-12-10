@@ -27,10 +27,20 @@ extends RefCounted
 ##   por translação dos lábios: inferior desce 62 mm + superior sobe
 ##   28 mm no pico do loop (f642), abertura 70,6 mm (alvo: diâmetro
 ##   da haste da peça no jogo, ~70 mm); o queixo (DEF-chin) desce
-##   43 mm junto para o lábio não se soltar dele. O drive segue
-##   loop_fraction() (ciclo de 24 frames do loop), não jaw_fraction()
-##   (70 frames — no loop só chegaria a 0,567 e saltaria no wrap).
-##   Ver constantes LIP_BOT_MM / LIP_TOP_MM / CHIN_DOWN_MM.
+##   43 mm junto para o lábio não se soltar dele.
+##   CORREÇÃO 2 (drive por engajamento, D-N1/V-VAL-10): o drive NÃO
+##   segue mais o ciclo (loop_fraction) — a boca abria quando a cabeça
+##   se AFASTAVA da peça (ponta→lábios 62,3 mm no loop fechado →
+##   190,2 mm no pico aberto, medido no palco). O drive segue agora
+##   engagement_fraction() = 1 - loop_fraction(): a boca abre quando a
+##   cabeça está mais próxima da peça (peça mais introduzida) e segue
+##   a peça para fora na retirada (sucção, V24: segura SUCTION_HOLD
+##   da abertura no meio da retirada em vez de fechar junto). Ver
+##   engagement_fraction() / lip_fraction().
+##   CORREÇÃO 3 (parada da cabeça, V30 ato 3): o loop roda 3 ciclos e
+##   a cabeça PARA em f684 (HEAD_STOP_FRAME), segurando a posição
+##   engajada com a boca aberta ao redor da peça; o fluido começa em
+##   f722 — 38 frames = 1,58 s depois (≈ os ~1,5 s do V30).
 ## - Lábios: a abertura real (vão interno, LBS) é -4,0 mm fechada →
 ##   70,0 mm aberta (diâmetro da haste no jogo). Os 28,3 → 35,3 mm
 ##   antigos eram a extensão vertical EXTERNA, não o vão interno.
@@ -39,7 +49,12 @@ extends RefCounted
 ##   ~5–6° de haste (`Bone` rotX 4,98°, `Bone.002` 5,70°,
 ##   `Bone.001` 5,75°). Extremos do movimento em f635 (retirado) e
 ##   f670 (introduzido): meio ciclo de 35 frames, período de 70
-##   frames (0,343 Hz a 24 fps).
+##   frames (0,343 Hz a 24 fps) NO SOURCE. No jogo o vaivém é
+##   retimado para 18 frames (1,333 Hz, alvo V30 ato 3) — ver
+##   STROKE_PERIOD_FRAMES. A peça é estática no palco do `blow`
+##   (thrust_mm() é canal de referência, não aplicado pelo palco);
+##   o que se move no jogo é a cabeça ao redor da peça parada, pelo
+##   BODY_TABLE em sample().
 ## - SACO: NÃO CONTRAI no source. `balls.bone` não tem keyframes nem
 ##   constraints e a escala fica CONSTANTE (1,8850; 1,7501; 1,7492) de
 ##   f635 a f775, inclusive durante toda a ejaculação. A ejaculação é
@@ -156,8 +171,8 @@ const LIP_APERTURE_OPEN_MM := 70.0
 ## queixo soma ~15 mm à abertura via o peso do queixo nos lábios; com
 ## o queixo a 25 mm, 101 mm davam 71,4 mm; com o queixo a 43 mm, 101 mm
 ## davam 77,0 mm — por isso 90 mm). Repartida inferior 62,0 /
-## superior 28,0. No loop, a fração é loop_fraction() (0 em f630/f654,
-## 1 em f642) — ver sample().
+## superior 28,0. A fração é lip_fraction() (engajamento + sucção na
+## retirada), não loop_fraction() — ver engagement_fraction().
 const LIP_BOT_MM := 62.0
 const LIP_TOP_MM := 28.0
 ## Ossos dos lábios (filhos de DEF-spine.006; já estão em BASE_POSE com
@@ -180,9 +195,38 @@ const CHIN_BONE := "DEF-chin"
 ## Vaivém oral da peça (ponta do `penis.001`, matriz avaliada).
 const THRUST_MM := 99.0
 const SHAFT_SWING_DEG := 6.0
-## Meio ciclo medido: extremos f635 → f670 = 35 frames.
-const STROKE_HALF_FRAMES := 35.0
-const STROKE_PERIOD_FRAMES := 70.0
+## Meio ciclo medido no source: extremos f635 → f670 = 35 frames.
+## No jogo o ciclo é RETIMADO para 18 frames (1,333 Hz — V30 ato 3,
+## autocorrelação 0,75 s; 24 fps / 18 = 1,333 Hz, +0,25% sobre 1,33).
+## Os 70 frames do source ficam documentados aqui como fato da fonte;
+## o jogo desvia dele deliberadamente pelo alvo do V30. A origem de
+## fase (f635 = retirado) é mantida — estes canais são referência do
+## source (o palco do `blow` move a cabeça pelo BODY_TABLE, não a
+## peça por thrust_mm); o acoplamento vivo cabeça↔boca é
+## engagement_fraction()/lip_fraction() em sample().
+const STROKE_HALF_FRAMES := 9.0
+const STROKE_PERIOD_FRAMES := 18.0
+
+## Ritmo do jogo (V30 ato 3, 1,33 Hz): o ciclo do corpo/boca no source
+## é de 24 frames (tabela e loop labial) e passa a 18 frames no jogo.
+## TABLE_WARP = 24/18: a tabela é percorrida 4/3 mais rápido, sem
+## mudar a ordem nem a fase relativa dos gestos (warp uniforme — não
+## há mudança de andamento no meio do gesto).
+const LOOP_PERIOD_FRAMES := 18.0
+const TABLE_WARP := 4.0 / 3.0
+## Parada da cabeça (V30 ato 3: a cabeça para ~1,5 s antes do fluido):
+## o loop roda 3 ciclos completos (f630 + 3 × 18 = f684) e a cabeça
+## segura a posição engajada (a mais próxima da peça) com a boca
+## aberta ao redor dela. O fluido começa em f722: a parada dura
+## 38 frames = 1,58 s (≈ os ~1,5 s do V30; no source a ação termina
+## em f693, 1,21 s antes do fluido).
+const HEAD_STOP_FRAME := 684.0
+## Sucção na retirada (V24: a boca segue a peça que sai, a bochecha
+## afunda): na metade de retirada do ciclo o lábio segura esta fração
+## da abertura no meio da retirada, em vez de fechar junto com o
+## engajamento. Valor de desenho (nenhum vídeo dá a abertura labial
+## em mm na retirada) — julgar no render/S25.
+const SUCTION_HOLD := 0.35
 
 ## O saco NÃO contrai no source — declarado para ninguém inventar.
 const BALLS_CONTRACT := false
@@ -738,18 +782,49 @@ func jaw_fraction(frame: float) -> float:
 	return 0.5 * (1.0 - cos(TAU * phase))
 
 
-## Fração de abertura da boca NO LOOP de 24 frames (0..1): 0 em
-## f630/f654 (pontas do ciclo), 1 em f642 (meio — a cabeça está mais à
-## frente, rotX de DEF-spine.006 no pico -0,342 em f644, peça mais
-## introduzida). Periódica de 24 frames, sem salto no wrap. O loop do
-## corpo (sample) exige este ciclo: jaw_fraction tem período de 70
-## frames — no loop ela só chega a 0,567 (em f654) e salta para 0,05
-## no wrap, então a boca nunca abriria ao tamanho da peça e daria um
-## tranco a cada ciclo. O drive da boca (mandíbula + lábios + queixo)
-## usa loop_fraction(); jaw_fraction fica como referência do source.
+## Fração de abertura da boca NO LOOP (0..1): 0 no início do ciclo,
+## 1 no meio. Período LOOP_PERIOD_FRAMES (18 frames no jogo — 24 no
+## source; o loop do corpo (sample) exige este ciclo: jaw_fraction
+## tem período de 70 frames no source — no loop ela só chegaria a
+## 0,567 e saltaria no wrap, então a boca nunca abriria ao tamanho da
+## peça e daria um tranco a cada ciclo). loop_fraction() é o relógio
+## bruto do ciclo; o drive da boca (mandíbula + lábios + queixo) usa
+## lip_fraction() (engajamento + sucção), não este valor direto.
 func loop_fraction(frame: float) -> float:
-	var loop_frame := BODY_START_FRAME + fposmod(frame - BODY_START_FRAME, 24.0)
-	return 0.5 * (1.0 - cos(TAU * (loop_frame - BODY_START_FRAME) / 24.0))
+	var loop_frame := BODY_START_FRAME + fposmod(frame - BODY_START_FRAME, LOOP_PERIOD_FRAMES)
+	return 0.5 * (1.0 - cos(TAU * (loop_frame - BODY_START_FRAME) / LOOP_PERIOD_FRAMES))
+
+
+## Engajamento cabeça↔peça (0..1): 1 quando a cabeça está mais
+## próxima da peça (início do loop — ponta→lábios mínimo medido no
+## palco, 62,3 mm em f630), 0 quando está mais longe (meio do loop —
+## 190,2 mm em f642). É o inverso de loop_fraction(): a peça é
+## estática no palco e a cabeça se move ao redor dela, então a
+## introdução é a proximidade da cabeça. Depois da parada
+## (HEAD_STOP_FRAME) a cabeça segura a posição engajada: 1.
+func engagement_fraction(frame: float) -> float:
+	if frame >= HEAD_STOP_FRAME:
+		return 1.0
+	return 1.0 - loop_fraction(frame)
+
+
+## Fração do drive labial (0..1): segue o ENGAGEMENT, não o ciclo
+## (V-VAL-10: a boca abria quando a cabeça se afastava da peça).
+## Na retirada (primeira metade do loop, a cabeça se afastando) a
+## boca segue a peça para fora (sucção, V24): segura SUCTION_HOLD
+## da abertura no meio da retirada em vez de fechar junto com o
+## engajamento — o lábio fica 0,85 no meio da retirada (engajamento
+## 0,5) contra 0,5 sem a sucção. Contínua nos dois lados do meio do
+## loop (0 nos dois) e no wrap (1 nos dois). Depois da parada, 1
+## (boca segurada aberta ao redor da peça, como no source).
+func lip_fraction(frame: float) -> float:
+	if frame >= HEAD_STOP_FRAME:
+		return 1.0
+	var phase := fposmod(frame - BODY_START_FRAME, LOOP_PERIOD_FRAMES) / LOOP_PERIOD_FRAMES
+	var e := engagement_fraction(frame)
+	if phase < 0.5:
+		return clampf(e + SUCTION_HOLD * sin(TAU * phase), 0.0, 1.0)
+	return e
 
 
 ## Abertura do maxilar em graus, acima da linha de base fechada
@@ -765,11 +840,12 @@ func shaft_swing_deg(frame: float) -> float:
 
 ## Abertura real da boca (vão interno dos lábios, LBS, mm): -4,0
 ## fechada (lábios sobrepostos) → 70,0 aberta (diâmetro da haste da
-## peça no jogo), seguindo loop_fraction() (0 em f630/f654, 1 em f642).
+## peça no jogo), seguindo lip_fraction() (engajamento + sucção na
+## retirada; 1 no engajamento máximo e na parada, 0 no meio do loop).
 ## (Os 28,3/35,3/30,5 mm antigos eram a extensão vertical EXTERNA dos
 ## lábios, não o vão interno — não usar como abertura.)
 func lip_gap_mm(frame: float) -> float:
-	return LIP_APERTURE_CLOSED_MM + (LIP_APERTURE_OPEN_MM - LIP_APERTURE_CLOSED_MM) * loop_fraction(frame)
+	return LIP_APERTURE_CLOSED_MM + (LIP_APERTURE_OPEN_MM - LIP_APERTURE_CLOSED_MM) * lip_fraction(frame)
 
 
 ## Deslocamento da ponta da peça em mm ao longo do vaivém (0 → 99).
@@ -778,10 +854,11 @@ func thrust_mm(frame: float) -> float:
 
 
 ## Abertura da boca na escala `oral_gape` do jogo: 0,62 (fechada,
-## mínimo engajado) a 1,0 (aberta). Mapeia a fração medida do maxilar
-## para a banda que `_oral_jaw` usa.
+## mínimo engajado) a 1,0 (aberta). Segue lip_fraction() (engajamento
+## + sucção), como o drive labial — não jaw_fraction() (a mandíbula
+## de 70 frames do source não cabe no loop do jogo).
 func mouth_gape(frame: float) -> float:
-	return ORAL_GAPE_MIN + (1.0 - ORAL_GAPE_MIN) * jaw_fraction(frame)
+	return ORAL_GAPE_MIN + (1.0 - ORAL_GAPE_MIN) * lip_fraction(frame)
 
 
 ## Quantidade de fluido (0..1): zero antes de 722, cresce até 775.
@@ -872,15 +949,24 @@ const BODY_TABLE := {
 ## absoluto contava duas vezes (~16 deg no total).
 func sample(t: float) -> Dictionary:
 	var frame := frame_for_time(t)
-	# Loop do corpo: o tiro f630..f693 congela em 693, mas a animação
-	# deve continuar (o Lucas quer que a blow não pare sozinha). O
-	# corpo faz o ciclo de 24 frames (f630..f654, um vaivém — a tabela
-	# repete a cada 12 entradas) em loop, sem parar. O fluido usa o
-	# frame linear (frame_for_time), não o loop — por isso só o
-	# sample() faz o loop aqui.
-	var loop_frame := BODY_START_FRAME + fposmod(frame - BODY_START_FRAME, 24.0)
-	var fframe := clampf(_mouth_frame(loop_frame), BODY_START_FRAME, ACTION_END_CHARACTER_FRAME)
-	var idx := (fframe - BODY_START_FRAME) / BODY_STEP_FRAMES
+	# Loop do corpo (V30 ato 3, 1,33 Hz): a tabela tem ciclo intrínseco
+	# de 24 frames (f630..f654 — repete a cada 12 entradas) e é
+	# percorrida em LOOP_PERIOD_FRAMES (18) frames de jogo (warp 4/3,
+	# uniforme — sem mudança de andamento no meio do gesto; no wrap a
+	# tabela repete em índices idênticos 0/12, sem salto).
+	# Depois de 3 ciclos (HEAD_STOP_FRAME, f684) a cabeça PARA e segura
+	# a posição engajada até o fluido (f722, 1,58 s depois) e além —
+	# no V30 a cabeça para ~1,5 s antes do fluido e não retoma. O
+	# fluido usa o frame linear (frame_for_time), não o loop — por
+	# isso só o sample() faz o loop aqui. (O comentário antigo dizia
+	# que a blow "não para sozinha" — o V30, o palco e a decisão
+	# vigente dizem o contrário; a parada é o comportamento esperado.)
+	var held := frame >= HEAD_STOP_FRAME
+	var loop_phase := fposmod(frame - BODY_START_FRAME, LOOP_PERIOD_FRAMES)
+	var table_frame := BODY_START_FRAME + loop_phase * TABLE_WARP
+	if held:
+		table_frame = BODY_START_FRAME
+	var idx := (table_frame - BODY_START_FRAME) / BODY_STEP_FRAMES
 	var i0 := clampi(int(floor(idx)), 0, BODY_FRAMES - 1)
 	var i1 := mini(i0 + 1, BODY_FRAMES - 1)
 	var f := clampf(idx - float(i0), 0.0, 1.0)
@@ -889,30 +975,31 @@ func sample(t: float) -> Dictionary:
 		var rot: Vector3 = BODY_TABLE[bone]["rot"][i0].lerp(BODY_TABLE[bone]["rot"][i1], f)
 		var pos: Vector3 = BODY_TABLE[bone]["pos"][i0].lerp(BODY_TABLE[bone]["pos"][i1], f)
 		out[bone] = {"rot": rot, "pos": pos}
-	var loop_frac := loop_fraction(frame)
-	# Mandíbula e lábios seguem o loop (não jaw_fraction): o ciclo de
-	# 70 frames da mandíbula não cabe no loop de 24 — ele só chegaria a
-	# 0,567 e saltaria no wrap. Com loop_frac a boca abre e fecha uma
-	# vez por ciclo, sem salto, e chega ao tamanho da peça (70 mm) no
-	# meio do ciclo (f642). A mandíbula abre os 10° cheios no pico.
-	var jaw_dev := deg_to_rad(JAW_OPEN_DEG * loop_frac - jaw_angle_deg(BODY_BASE_FRAME))
+	var lip_frac := lip_fraction(frame)
+	# Mandíbula e lábios seguem o ENGAGEMENT (não loop_fraction): a
+	# boca abre quando a cabeça está mais próxima da peça (peça mais
+	# introduzida) e segue a peça para fora na retirada (sucção).
+	# Na parada lip_frac = 1 (boca segurada aberta ao redor da peça).
+	# A mandíbula abre os 10° cheios no pico de engajamento.
+	var jaw_dev := deg_to_rad(JAW_OPEN_DEG * lip_frac - jaw_angle_deg(BODY_BASE_FRAME))
 	out[JAW_BONE_DEF] = {"rot": Vector3(jaw_dev, 0.0, 0.0), "pos": Vector3.ZERO}
 	# Drive dos lábios: a mandíbula NÃO abre a boca (ossos dos lábios
 	# desacoplados dela no GLB), então a abertura é dirigida aqui, por
 	# translação dos ossos dos lábios no quadro local do pai
 	# (DEF-spine.006 = cabeça; -Y desce, +Y sobe). Os lábios já estão
 	# em BASE_POSE com o rest pose, então o palco soma base+offset —
-	# aqui vai só o offset (rot zero, pos em metros). 0 em f630/f654
-	# (boca fechada), 1 em f642 (aberta ao tamanho da peça, 70 mm).
-	var bot_off := Vector3(0.0, -LIP_BOT_MM * loop_frac / 1000.0, 0.0)
-	var top_off := Vector3(0.0, LIP_TOP_MM * loop_frac / 1000.0, 0.0)
+	# aqui vai só o offset (rot zero, pos em metros). 1 no engajamento
+	# máximo (aberta ao tamanho da peça, 70 mm), 0 no meio do loop
+	# (cabeça mais longe da peça), com sucção na retirada.
+	var bot_off := Vector3(0.0, -LIP_BOT_MM * lip_frac / 1000.0, 0.0)
+	var top_off := Vector3(0.0, LIP_TOP_MM * lip_frac / 1000.0, 0.0)
 	for bone in LIP_BOT_BONES:
 		out[bone] = {"rot": Vector3.ZERO, "pos": bot_off}
 	for bone in LIP_TOP_BONES:
 		out[bone] = {"rot": Vector3.ZERO, "pos": top_off}
 	# Queixo acompanha o lábio inferior (reduz o fio): traduz o
 	# DEF-chin para baixo no quadro do pai (DEF-jaw_master).
-	out[CHIN_BONE] = {"rot": Vector3.ZERO, "pos": CHIN_DOWN_DIR * (CHIN_DOWN_MM * loop_frac / 1000.0)}
+	out[CHIN_BONE] = {"rot": Vector3.ZERO, "pos": CHIN_DOWN_DIR * (CHIN_DOWN_MM * lip_frac / 1000.0)}
 	return out
 
 ## Ossos dirigidos por esta pose, na ordem da tabela.
@@ -929,4 +1016,4 @@ func bone_names() -> Array:
 	return out
 
 func describe() -> String:
-	return "blow: oral frontal (f630-775, loop 24f), boca por osso ~10 deg + drive dos labios (abertura 70 mm = diametro da peca, pico f642), vaivem 99 mm, fluido em 1 evento f722-775, saco sem contracao"
+	return "blow: oral frontal (f630-775, loop 18f @ 1,33 Hz), boca por engajamento (abertura 70 mm = diametro da peca, pico no engajamento maximo; succao na retirada), cabeca para apos 3 ciclos (f684, 1,58 s antes do fluido f722) e segura aberta, fluido em 1 evento f722-775, saco sem contracao"
