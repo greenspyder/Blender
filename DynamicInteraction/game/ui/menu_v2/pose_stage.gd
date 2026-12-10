@@ -587,13 +587,31 @@ func _load_male() -> void:
 		_male_skeleton.set_bone_pose_scale(head_idx, Vector3(0.001, 0.001, 0.001))
 	# V-VAL-12: o cabelo dele (hair_001/hair) é malha ESTÁTICA, sem
 	# skinning — fica na posição de repouso (0, 1,66) e flutua como uma
-	# massa escura destacada em toda pose que não é em pé. Esconde; o
-	# cabelo com skin dentro de head_009 continua (e some com a cabeça).
-	# V-VAL-14 (o rosto barbado visível) é decisão — não mexido aqui.
+	# massa escura destacada em toda pose que não é em pé. Esconde.
+	# V-VAL-14 / BV-06: o rosto barbado dele NÃO some com a escala 0,001
+	# no osso (provado: a pele do rosto pesa só 0,05 no osso da cabeça e
+	# é dirigida pelos ossos faciais sob o pescoço). O V30 é POV — o
+	# parceiro nunca mostra o rosto (§2.30.1) — então a cabeça some
+	# escondendo a malha do rosto (head_009: rosto, barba, olhos,
+	# dentes e o cabelo com skin, tudo num só nó). O visualizador
+	# standalone do masculino não passa por aqui e mantém a cabeça.
+	var face_roles: Array = []
+	if _male_profile != null:
+		face_roles.append(str(_male_profile.mesh_roles.get("face", "")))
+	face_roles.append("head_009")
+	var hidden_male_head := 0
 	for node in _male_model.find_children("*", "MeshInstance3D", true, false):
 		var nm := String(node.name)
-		if nm == "hair_001" or nm == "hair":
+		var hide := nm == "hair_001" or nm == "hair"
+		if not hide:
+			for role in face_roles:
+				if not String(role).is_empty() and nm.contains(String(role)):
+					hide = true
+					break
+		if hide:
 			(node as MeshInstance3D).visible = false
+			hidden_male_head += 1
+	print("[PoseStage] cabeca do masculino escondida: %d malhas" % hidden_male_head)
 	_curl_fingers(_male_skeleton, MALE_FINGER_CURL)
 	_collect_male_clothes_meshes()
 	_override_male_albedo()
