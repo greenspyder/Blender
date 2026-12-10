@@ -1,0 +1,54 @@
+pele f93589d: verts=27424 tris=52460
+pele v7     : verts=27161 tris=51956
+pele 951a489: verts=27424 tris=52460 (novos vs f93589d: 0 verts / 0 tris)
+G3 verts antigos (f93589d->951a489): max=146.2114 mm; >1mm: 27424; >0.01mm: 27424
+   top desloc: v17733 146.211 mm pos_f93589d=[-532.7 1017.    54.8] pos_951a489=[-585.7 1120.   -34.4]
+   top desloc: v25755 146.206 mm pos_f93589d=[-531.9 1017.7   54.7] pos_951a489=[-585.1 1120.6  -34.4]
+   top desloc: v25759 146.205 mm pos_f93589d=[-533.2 1016.4   54.5] pos_951a489=[-586.2 1119.7  -34.4]
+   top desloc: v17730 146.113 mm pos_f93589d=[-533.2 1016.3   54. ] pos_951a489=[-586.5 1119.9  -34.1]
+   top desloc: v17729 146.113 mm pos_f93589d=[-533.2 1016.3   54. ] pos_951a489=[-586.5 1119.9  -34.1]
+   top desloc: v5662 146.111 mm pos_f93589d=[-533.7 1015.7   53.8] pos_951a489=[-587.  1119.6  -34.1]
+   top desloc: v5661 146.111 mm pos_f93589d=[-533.7 1015.7   53.8] pos_951a489=[-587.  1119.6  -34.1]
+   top desloc: v10962 146.091 mm pos_f93589d=[ 532.3 1017.4   54.8] pos_951a489=[ 585.7 1120.   -34.4]
+G4 tris novos com vertice novo: 0
+G4 sem tris novos (mesma contagem de verts/tris que f93589d)
+G6 buffers[0].byteLength=9303140 max_extent_bufferViews=11687796 ok=False
+== G1 raio x=0 (v7 vs f93589d vs 951a489), z do 1o hit em mm ==
+  y=680 v7=MISS f93589d=-50.8 951a489=MISS
+  y=690 v7=MISS f93589d=-50.4 951a489=MISS
+  y=700 v7=MISS f93589d=-50.0 951a489=MISS
+  y=710 v7=MISS f93589d=-49.6 951a489=MISS
+  y=720 v7=MISS f93589d=-49.3 951a489=MISS
+  y=730 v7=MISS f93589d=-48.9 951a489=MISS
+  y=740 v7=MISS f93589d=-48.5 951a489=MISS
+  y=750 v7=MISS f93589d=-48.1 951a489=MISS
+  y=760 v7=MISS f93589d=-47.8 951a489=-17.3
+  y=770 v7=MISS f93589d=-47.4 951a489=-17.6
+  y=780 v7=MISS f93589d=-47.0 951a489=-17.9
+  y=790 v7=MISS f93589d=-46.6 951a489=-18.2
+  y=800 v7=MISS f93589d=-46.3 951a489=-18.9
+  y=810 v7=MISS f93589d=-45.9 951a489=-19.3
+  y=820 v7=MISS f93589d=-45.5 951a489=-19.7
+  y=830 v7=MISS f93589d=-45.1 951a489=-20.5
+  y=840 v7=MISS f93589d=-44.8 951a489=-21.0
+  y=850 v7=MISS f93589d=-44.4 951a489=-22.8
+  y=860 v7=MISS f93589d=-44.0 951a489=-23.2
+  y=870 v7=MISS f93589d=-43.6 951a489=-25.3
+  y=880 v7=MISS f93589d=-43.2 951a489=-25.5
+  y=890 v7=MISS f93589d=-42.9 951a489=-26.4
+  y=900 v7=MISS f93589d=-42.5 951a489=-26.7
+  y=910 v7=MISS f93589d=-42.1 951a489=-27.4
+  y=920 v7=MISS f93589d=-41.8 951a489=-27.8
+  y=930 v7=MISS f93589d=-41.4 951a489=-28.2
+  y=940 v7=MISS f93589d=-41.0 951a489=-28.5
+  y=950 v7=MISS f93589d=-40.6 951a489=-28.9
+  y=960 v7=-41.3 f93589d=-41.3 951a489=-29.2
+G1 v7 MISS 28/29; f93589d MISS 0/29; 951a489 MISS 8/29; 951a489 z: -29.2 -> -17.3 mm
+== G2 raio x=+-15 mm, y 700-940 ==
+  x=-15: v7 MISS 11/13; f93589d MISS 0/13; 951a489 MISS 4/13; 951a489 z -20.2 -> 12.2
+  x=+15: v7 MISS 11/13; f93589d MISS 0/13; 951a489 MISS 4/13; 951a489 z -20.2 -> 12.7
+G5 v7: equador=249.5 coxa=192.6 razao=1.295 traseira=-115.9 frente=100.4
+G5 f93589d: equador=249.5 coxa=192.6 razao=1.295 traseira=-115.9 frente=100.4
+G5 951a489: equador=208.6 coxa=140.8 razao=1.481 traseira=-90.3 frente=112.9
+G7 perineo (|x|<20, y 0,60-0,70, 33 verts): desloc. max=82.4240 mm
+piso verts [27161:]: n=263 x=[-27.3, 27.3] y=[751, 1025] z=[-36.2, 29.4] mm

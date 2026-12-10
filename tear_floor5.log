@@ -1,0 +1,40 @@
+tris piso=52460 v7=52460; tris antigos identicos=True
+tris do piso (>=27161): 504 (esperados: 504); tris_f==tris_v: True
+/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/corpo-redondo-measure/measure_whole_mesh.py:549: RuntimeWarning: All-NaN slice encountered
+  valley = np.nanmedian(zfront[np.abs(cents) < 0.02])
+rest piso vs v7 (verts antigos): max=387.5493 mm >1mm=27424
+morph piso (peso 1.0): |off| max=41.8 mm; verts movidos=2565
+morph nos 263 verts novos do piso: max=12.06 mm; >0: 144
+base 951a489 LBS: tris=29250 arestas=87750 med=6.14 p50=4.37 p90=13.35 p99=22.73 max=39.9 | >30mm:258 >40mm:0
+     39.9 mm  mid=(  -66.6,  -101.0,   -85.1)
+     39.9 mm  mid=(  -66.6,  -101.0,   -85.1)
+     39.9 mm  mid=(   66.6,  -101.0,   -85.1)
+     39.9 mm  mid=(   66.6,  -101.0,   -85.1)
+     39.7 mm  mid=(  -37.2,   -93.6,   -60.0)
+     cruzando linha media na banda: 137; >10mm: 137; >20mm: 28; max=34.4 mm
+     triangulos atravessando x=0 com z<-20mm: 454
+   base 951a489: tris do piso na banda=0/504
+base 951a489 MORPH w=0.50: tris=29206 arestas=87618 med=6.15 p50=4.36 p90=13.44 p99=23.10 max=41.0 | >30mm:260 >40mm:8
+     41.0 mm  mid=(  -37.6,   -94.4,   -59.5)
+     41.0 mm  mid=(  -37.6,   -94.4,   -59.5)
+     41.0 mm  mid=(   37.6,   -94.4,   -59.5)
+     41.0 mm  mid=(   37.6,   -94.4,   -59.5)
+     40.1 mm  mid=(  -60.8,  -103.0,   -59.4)
+     cruzando linha media na banda: 137; >10mm: 137; >20mm: 28; max=34.3 mm
+     triangulos atravessando x=0 com z<-20mm: 451
+ride 951a489 LBS: tris=16657 arestas=49971 med=10.27 p50=8.77 p90=18.96 p99=34.76 max=80.1 | >30mm:1073 >40mm:284
+     80.1 mm  mid=(   -5.6,   -57.1,  -306.5)
+     80.1 mm  mid=(   -5.6,   -57.1,  -306.5)
+     80.1 mm  mid=(    3.0,   -57.1,  -306.5)
+     80.1 mm  mid=(    3.0,   -57.1,  -306.5)
+     78.7 mm  mid=(    8.7,   -55.1,  -306.3)
+     cruzando linha media na banda: 413; >10mm: 413; >20mm: 250; max=78.7 mm
+     triangulos atravessando x=0 com z<-20mm: 782
+   ride 951a489: tris do piso na banda=0/504
+ass 951a489 LBS: tris=16657 arestas=49971 med=10.27 p50=8.77 p90=18.96 p99=34.76 max=80.1 | >30mm:1073 >40mm:284
+     80.1 mm  mid=(   -5.6,   -57.1,  -306.5)
+     80.1 mm  mid=(   -5.6,   -57.1,  -306.5)
+     80.1 mm  mid=(    3.0,   -57.1,  -306.5)
+     80.1 mm  mid=(    3.0,   -57.1,  -306.5)
+     78.7 mm  mid=(    8.7,   -55.1,  -306.3)
+     cruzando linha media na banda: 413; >10mm: 413; >20mm: 250; max=78.7 mm

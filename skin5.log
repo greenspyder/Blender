@@ -1,0 +1,12 @@
+/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/corpo-redondo-measure/measure_whole_mesh.py:549: RuntimeWarning: All-NaN slice encountered
+  valley = np.nanmedian(zfront[np.abs(cents) < 0.02])
+frame: s=1.000000 res_rot_med=3.07e-07 res_tr_med=0.0001 mm max=0.0003 mm
+V1 rest LBS Godot-vs-Python: med=0.0001 mm p90=0.0002 mm max=0.0003 mm
+base    quadril_pose=503.0 P1L=0.619 P1R=0.619 fendaZ=-37.8 P3r=0.967 P4r=1.307 pelve_y=0.959
+ride    quadril_pose=869.3 P1L=1.187 P1R=1.289 fendaZ=89.4 P3r=0.958 P4r=1.374 pelve_y=0.449
+ass     quadril_pose=869.3 P1L=1.187 P1R=1.289 fendaZ=89.4 P3r=0.958 P4r=1.374 pelve_y=0.449
+amazon  quadril_pose=963.8 P1L=1.265 P1R=1.255 fendaZ=-26.3 P3r=0.889 P4r=1.611 pelve_y=0.480
+boner   quadril_pose=881.4 P1L=1.220 P1R=1.298 fendaZ=47.6 P3r=0.944 P4r=1.463 pelve_y=0.469
+cum     quadril_pose=1007.4 P1L=1.445 P1R=1.405 fendaZ=-161.1 P3r=0.844 P4r=1.647 pelve_y=0.228
+blow    quadril_pose=979.5 P1L=1.446 P1R=1.320 fendaZ=-144.8 P3r=0.866 P4r=1.295 pelve_y=0.370
+wrote /home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/corpo-redondo-measure5/measure5-out/ride_current_measure.json

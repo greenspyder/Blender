@@ -1,0 +1,34 @@
+f93589d buffers: [(11373036, '-')]
+f93589d bufferViews: 239 bv.buffers: [0]
+f93589d meshes: 10 nodes: 938 skins: 1 accessors: 235
+f93589d images: 4 materials: 23
+951a489 buffers: [(11687796, '-')]
+951a489 bufferViews: 239 bv.buffers: [0]
+951a489 meshes: 10 nodes: 938 skins: 1 accessors: 235
+951a489 images: 4 materials: 23
+bones f93589d: 938 951a489: 938 same names: True
+rest bone pos diff: med=0.000 p90=0.000 max=0.000
+  0.00 MCH-f_ring.02_drv.L
+  0.00 ORG-teeth.T
+  0.00 thigh_ik.R
+  0.00 MCH-brow_handle.T.L.002
+  0.00 MCH-forehead_handle.L.002
+  0.00 DEF-jaw.L.001
+  0.00 hand_ik.R
+  0.00 hand_ik.L
+  0.00 ear.L.001
+  0.00 f_middle.01.R
+bbox f93589d min [-586.    50.3 -133.6] max [ 585.1 1527.6  176.8]
+bbox 951a489 min [-615.7   -1.  -123.3] max [ 615.7 1562.   227.7]
+tris identical: True
+same-index dist mm: med=74.96 p90=122.03 max=146.21 >1mm=27424 >10mm=27378
+  v17733 d=146.2 dom=DEF-f_pinky.03.R
+  v25755 d=146.2 dom=DEF-f_pinky.03.R
+  v25759 d=146.2 dom=DEF-f_pinky.03.R
+  v17730 d=146.1 dom=DEF-f_pinky.03.R
+  v17729 d=146.1 dom=DEF-f_pinky.03.R
+  v5661 d=146.1 dom=DEF-f_pinky.03.R
+  v5662 d=146.1 dom=DEF-f_pinky.03.R
+  v10962 d=146.1 dom=DEF-f_pinky.03.L
+NN new->old mm: med=32.958 p90=53.801 max=73.620 frac>1mm=1.000 frac>10mm=0.857
+diag done

@@ -1,0 +1,87 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+[PoseStage] malhas de roupa: 2
+[PoseStage] base pose aplicada: 228 ossos
+[PoseStage] aparência: 6 superfícies de pele, 7 de cabelo com albedo corrigido
+[PoseStage] sapatos escondidos: 1
+[PoseStage] dedos enrolados: 24 ossos
+WARNING: Adding 'Plane_001' as child to 'PelvisPlaneAttachment' will make owner 'chars' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] attach_pelvis_plane (res://ui/menu_v2/pelvis_plane_loader.gd:143)
+         [1] _setup (res://ui/menu_v2/pose_stage.gd:363)
+         [2] _ready (res://ui/menu_v2/pose_stage.gd:289)
+         [3] _run (/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/corpo-redondo-measure5/vval24_residuo_sweep5.gd:131)
+[PelvisPlaneLoader] pelvis patch attached for pose ride to DEF-spine
+[RealtimeLineart] screen-space depth outline attached to Camera3D
+[PoseStage] dedos enrolados: 24 ossos
+[PoseStage] aparência masculino: 6 superfícies de pele, 3 de roupa com albedo corrigido
+[PoseStage] masculino carregado: 177 ossos na base
+[PoseStage] peça carregada: 15 ossos na base
+[PoseStage] eixo da peça: (0.341207, 0.938272, -0.056767) (haste 0.0748 m)
+[PoseStage] pose ride loaded
+[PoseStage] affordances OFF
+[PoseStage] roupa OFF
+[ResSweep] canal0=(-0.795515, -0.595685, 0.110975) torso0=(-0.830076, 0.555343, 0.050669) angulo=70.4 deg
+[ResSweep] f25_medido=(-0.939135, -0.325427, 0.110104) alvo_29fe74f=(-0.651616, 0.758294, 0.019679) angulo=68.45 deg
+[ResSweep] g0_atual=(-0.648371, 0.760843, 0.027067) angulo_g0_f25=68.64 deg |tip-b001|=92.4 mm
+[ResSweep] f=0.10 alvo=(-0.862831, -0.492953, 0.111891) q=Quaternion(-0.038470, 0.602508, 0.149705, 0.783003) erro=152.98 deg b001_drift=0.00 mm
+[ResSweep] f=0.15 alvo=(-0.891664, -0.438697, 0.111716) q=Quaternion(-0.067350, 0.439070, 0.143012, 0.884437) erro=156.42 deg b001_drift=0.00 mm
+[ResSweep] f=0.20 alvo=(-0.917131, -0.382784, 0.11112) q=Quaternion(0.430316, -0.527472, -0.441717, -0.584369) erro=138.83 deg b001_drift=0.00 mm
+[ResSweep] f=0.25 alvo=(-0.939135, -0.325427, 0.110104) q=Quaternion(0.482832, -0.510520, -0.443207, -0.556606) erro=137.00 deg b001_drift=0.00 mm
+[ResSweep] f=0.30 alvo=(-0.957594, -0.266841, 0.108672) q=Quaternion(0.529117, -0.479971, -0.436808, -0.546682) erro=138.66 deg b001_drift=0.00 mm
+[ResSweep] f=0.35 alvo=(-0.972438, -0.207248, 0.106829) q=Quaternion(0.534602, -0.148370, -0.388620, -0.735637) erro=148.91 deg b001_drift=0.00 mm
+[ResSweep] f=0.40 alvo=(-0.983611, -0.146872, 0.104584) q=Quaternion(0.537115, -0.069513, -0.393138, -0.743047) erro=151.44 deg b001_drift=0.00 mm
+[ResSweep] f=0.45 alvo=(-0.991071, -0.085942, 0.101944) q=Quaternion(0.542253, 0.019313, -0.412008, -0.732010) erro=160.14 deg b001_drift=0.00 mm
+[ResSweep][ph 0.00] skin=53769 anchor=(0.03601, 0.543433, -0.059977) canal=(-0.718126, -0.687366, 0.108736)
+[ResSweep][ph 0.00] f=0.10 TIP dist=236.8 sign=-214.4 DENTRO |tip-b001|=89.4 vi=353 near=(-0.125978, 0.52851, -0.04302) | APEX dist=225.8 sign=-51.1 DENTRO | MEIO dist=227.1 sign=-123.3 DENTRO | tip-anchor=(0.057361, -0.094639, 0.056794) ang_gc=166.7
+[ResSweep][ph 0.00] f=0.15 TIP dist=247.5 sign=-224.3 DENTRO |tip-b001|=91.3 vi=353 near=(-0.125978, 0.52851, -0.04302) | APEX dist=219.8 sign=-49.4 DENTRO | MEIO dist=224.1 sign=-121.9 DENTRO | tip-anchor=(0.067213, -0.099861, 0.05561) ang_gc=173.2
+[ResSweep][ph 0.00] f=0.20 TIP dist=234.9 sign=-205.2 DENTRO |tip-b001|=71.9 vi=104 near=(-0.125978, 0.52851, -0.04302) | APEX dist=213.8 sign=-48.1 DENTRO | MEIO dist=221.2 sign=-120.7 DENTRO | tip-anchor=(0.044806, -0.12608, 0.024886) ang_gc=146.4
+[ResSweep][ph 0.00] f=0.25 TIP dist=241.1 sign=-210.6 DENTRO |tip-b001|=76.8 vi=834 near=(-0.125978, 0.52851, -0.04302) | APEX dist=207.8 sign=-47.2 DENTRO | MEIO dist=218.3 sign=-119.7 DENTRO | tip-anchor=(0.049492, -0.130619, 0.017422) ang_gc=142.5
+[ResSweep][ph 0.00] f=0.30 TIP dist=250.5 sign=-218.1 DENTRO |tip-b001|=80.1 vi=834 near=(-0.125978, 0.52851, -0.04302) | APEX dist=201.8 sign=-46.6 DENTRO | MEIO dist=215.5 sign=-118.8 DENTRO | tip-anchor=(0.056701, -0.136966, 0.014428) ang_gc=140.8
+[ResSweep][ph 0.00] f=0.35 TIP dist=272.9 sign=-233.4 DENTRO |tip-b001|=82.0 vi=816 near=(-0.125978, 0.52851, -0.04302) | APEX dist=195.9 sign=-46.4 DENTRO | MEIO dist=212.8 sign=-118.2 DENTRO | tip-anchor=(0.072746, -0.154145, 0.020924) ang_gc=138.2
+[ResSweep][ph 0.00] f=0.40 TIP dist=279.0 sign=-236.7 DENTRO |tip-b001|=82.3 vi=97 near=(-0.125978, 0.52851, -0.04302) | APEX dist=190.1 sign=-46.6 DENTRO | MEIO dist=210.1 sign=-117.7 DENTRO | tip-anchor=(0.07635, -0.159865, 0.0238) ang_gc=136.2
+[ResSweep][ph 0.00] f=0.45 TIP dist=287.9 sign=-240.0 DENTRO |tip-b001|=79.4 vi=184 near=(-0.125978, 0.52851, -0.04302) | APEX dist=184.4 sign=-47.1 DENTRO | MEIO dist=207.6 sign=-117.4 DENTRO | tip-anchor=(0.080942, -0.168168, 0.036642) ang_gc=134.5
+[ResSweep][ph 0.25] skin=53769 anchor=(0.057563, 0.48624, -0.056614) canal=(-0.795515, -0.595685, 0.110975)
+[ResSweep][ph 0.25] f=0.10 TIP dist=206.8 sign=-198.3 DENTRO |tip-b001|=89.4 vi=353 near=(-0.105702, 0.49057, -0.040669) | APEX dist=184.4 sign=-60.9 DENTRO | MEIO dist=185.4 sign=-120.8 DENTRO | tip-anchor=(0.035809, -0.037446, 0.053431) ang_gc=160.0
+[ResSweep][ph 0.25] f=0.15 TIP dist=217.2 sign=-208.8 DENTRO |tip-b001|=91.3 vi=353 near=(-0.105702, 0.49057, -0.040669) | APEX dist=178.4 sign=-58.6 DENTRO | MEIO dist=182.5 sign=-119.1 DENTRO | tip-anchor=(0.045661, -0.042669, 0.052248) ang_gc=166.8
+[ResSweep][ph 0.25] f=0.20 TIP dist=200.5 sign=-192.6 DENTRO |tip-b001|=71.9 vi=104 near=(-0.105702, 0.49057, -0.040669) | APEX dist=172.4 sign=-56.7 DENTRO | MEIO dist=179.6 sign=-117.6 DENTRO | tip-anchor=(0.023254, -0.068887, 0.021524) ang_gc=144.9
+[ResSweep][ph 0.25] f=0.25 TIP dist=206.4 sign=-198.5 DENTRO |tip-b001|=76.8 vi=834 near=(-0.105702, 0.49057, -0.040669) | APEX dist=166.4 sign=-55.1 DENTRO | MEIO dist=176.8 sign=-116.2 DENTRO | tip-anchor=(0.027939, -0.073427, 0.01406) ang_gc=142.2
+[ResSweep][ph 0.25] f=0.30 TIP dist=215.6 sign=-206.7 DENTRO |tip-b001|=80.1 vi=834 near=(-0.105702, 0.49057, -0.040669) | APEX dist=160.4 sign=-53.8 DENTRO | MEIO dist=174.0 sign=-115.0 DENTRO | tip-anchor=(0.035148, -0.079773, 0.011066) ang_gc=141.8
+[ResSweep][ph 0.25] f=0.35 TIP dist=237.2 sign=-224.0 DENTRO |tip-b001|=82.0 vi=816 near=(-0.105702, 0.49057, -0.040669) | APEX dist=154.5 sign=-52.9 DENTRO | MEIO dist=171.3 sign=-114.0 DENTRO | tip-anchor=(0.051194, -0.096953, 0.017562) ang_gc=142.2
+[ResSweep][ph 0.25] f=0.40 TIP dist=242.9 sign=-228.0 DENTRO |tip-b001|=82.3 vi=97 near=(-0.105702, 0.49057, -0.040669) | APEX dist=148.7 sign=-52.4 DENTRO | MEIO dist=168.8 sign=-113.2 DENTRO | tip-anchor=(0.054797, -0.102672, 0.020438) ang_gc=140.9
+[ResSweep][ph 0.25] f=0.45 TIP dist=251.3 sign=-232.3 DENTRO |tip-b001|=79.4 vi=184 near=(-0.105702, 0.49057, -0.040669) | APEX dist=143.0 sign=-52.2 DENTRO | MEIO dist=166.3 sign=-112.5 DENTRO | tip-anchor=(0.05939, -0.110975, 0.03328) ang_gc=140.4
+[ResSweep][ph 0.50] skin=53769 anchor=(0.07679, 0.427864, -0.053008) canal=(-0.861449, -0.495426, 0.111617)
+[ResSweep][ph 0.50] f=0.10 TIP dist=182.3 sign=-170.8 DENTRO |tip-b001|=89.4 vi=353 near=(-0.085471, 0.451532, -0.038287) | APEX dist=142.2 sign=-61.0 DENTRO | MEIO dist=143.5 sign=-108.0 DENTRO | tip-anchor=(0.016581, 0.02093, 0.049825) ang_gc=153.1
+[ResSweep][ph 0.50] f=0.15 TIP dist=191.9 sign=-181.6 DENTRO |tip-b001|=91.3 vi=353 near=(-0.085471, 0.451532, -0.038287) | APEX dist=136.2 sign=-58.1 DENTRO | MEIO dist=140.6 sign=-106.0 DENTRO | tip-anchor=(0.026433, 0.015707, 0.048641) ang_gc=160.1
+[ResSweep][ph 0.50] f=0.20 TIP dist=169.8 sign=-168.8 DENTRO |tip-b001|=71.9 vi=104 near=(-0.085471, 0.451532, -0.038287) | APEX dist=130.2 sign=-55.5 DENTRO | MEIO dist=137.8 sign=-104.2 DENTRO | tip-anchor=(0.004026, -0.010512, 0.017917) ang_gc=142.4
+[ResSweep][ph 0.50] f=0.25 TIP dist=175.4 sign=-175.0 DENTRO |tip-b001|=76.8 vi=834 near=(-0.085471, 0.451532, -0.038287) | APEX dist=124.2 sign=-53.2 DENTRO | MEIO dist=135.1 sign=-102.6 DENTRO | tip-anchor=(0.008712, -0.015051, 0.010453) ang_gc=140.9
+[ResSweep][ph 0.50] f=0.30 TIP dist=183.9 sign=-183.7 DENTRO |tip-b001|=80.1 vi=834 near=(-0.085471, 0.451532, -0.038287) | APEX dist=118.2 sign=-51.3 DENTRO | MEIO dist=132.5 sign=-101.0 DENTRO | tip-anchor=(0.015921, -0.021398, 0.007459) ang_gc=141.8
+[ResSweep][ph 0.50] f=0.35 TIP dist=204.0 sign=-202.8 DENTRO |tip-b001|=82.0 vi=816 near=(-0.085471, 0.451532, -0.038287) | APEX dist=112.3 sign=-49.8 DENTRO | MEIO dist=129.9 sign=-99.7 DENTRO | tip-anchor=(0.031967, -0.038577, 0.013955) ang_gc=145.5
+[ResSweep][ph 0.50] f=0.40 TIP dist=209.2 sign=-207.4 DENTRO |tip-b001|=82.3 vi=97 near=(-0.085471, 0.451532, -0.038287) | APEX dist=106.4 sign=-48.6 DENTRO | MEIO dist=127.5 sign=-98.5 DENTRO | tip-anchor=(0.03557, -0.044297, 0.016831) ang_gc=145.1
+[ResSweep][ph 0.50] f=0.45 TIP dist=216.8 sign=-212.7 DENTRO |tip-b001|=79.4 vi=184 near=(-0.085471, 0.451532, -0.038287) | APEX dist=100.8 sign=-47.7 DENTRO | MEIO dist=125.2 sign=-97.5 DENTRO | tip-anchor=(0.040162, -0.0526, 0.029673) ang_gc=146.1
+[ResSweep][ph 0.75] skin=53769 anchor=(0.055951, 0.485592, -0.056469) canal=(-0.795515, -0.595685, 0.110975)
+[ResSweep][ph 0.75] f=0.10 TIP dist=208.2 sign=-199.8 DENTRO |tip-b001|=89.4 vi=353 near=(-0.107272, 0.490024, -0.040521) | APEX dist=184.7 sign=-62.3 DENTRO | MEIO dist=185.9 sign=-122.2 DENTRO | tip-anchor=(0.03742, -0.036797, 0.053286) ang_gc=160.0
+[ResSweep][ph 0.75] f=0.15 TIP dist=218.6 sign=-210.2 DENTRO |tip-b001|=91.3 vi=353 near=(-0.107272, 0.490024, -0.040521) | APEX dist=178.7 sign=-60.0 DENTRO | MEIO dist=183.0 sign=-120.5 DENTRO | tip-anchor=(0.047272, -0.04202, 0.052103) ang_gc=166.8
+[ResSweep][ph 0.75] f=0.20 TIP dist=201.7 sign=-194.1 DENTRO |tip-b001|=71.9 vi=104 near=(-0.107272, 0.490024, -0.040521) | APEX dist=172.6 sign=-58.0 DENTRO | MEIO dist=180.1 sign=-119.0 DENTRO | tip-anchor=(0.024865, -0.068239, 0.021379) ang_gc=144.9
+[ResSweep][ph 0.75] f=0.25 TIP dist=207.7 sign=-200.0 DENTRO |tip-b001|=76.8 vi=834 near=(-0.107272, 0.490024, -0.040521) | APEX dist=166.6 sign=-56.4 DENTRO | MEIO dist=177.3 sign=-117.6 DENTRO | tip-anchor=(0.02955, -0.072778, 0.013915) ang_gc=142.2
+[ResSweep][ph 0.75] f=0.30 TIP dist=216.8 sign=-208.1 DENTRO |tip-b001|=80.1 vi=834 near=(-0.107272, 0.490024, -0.040521) | APEX dist=160.6 sign=-55.2 DENTRO | MEIO dist=174.5 sign=-116.5 DENTRO | tip-anchor=(0.036759, -0.079125, 0.010921) ang_gc=141.8
+[ResSweep][ph 0.75] f=0.35 TIP dist=238.4 sign=-225.5 DENTRO |tip-b001|=82.0 vi=816 near=(-0.107272, 0.490024, -0.040521) | APEX dist=154.7 sign=-54.3 DENTRO | MEIO dist=171.9 sign=-115.4 DENTRO | tip-anchor=(0.052805, -0.096304, 0.017417) ang_gc=142.2
+[ResSweep][ph 0.75] f=0.40 TIP dist=244.1 sign=-229.4 DENTRO |tip-b001|=82.3 vi=97 near=(-0.107272, 0.490024, -0.040521) | APEX dist=148.9 sign=-53.8 DENTRO | MEIO dist=169.3 sign=-114.6 DENTRO | tip-anchor=(0.056409, -0.102024, 0.020293) ang_gc=140.9
+[ResSweep][ph 0.75] f=0.45 TIP dist=252.5 sign=-233.8 DENTRO |tip-b001|=79.4 vi=184 near=(-0.107272, 0.490024, -0.040521) | APEX dist=143.3 sign=-53.6 DENTRO | MEIO dist=166.9 sign=-113.9 DENTRO | tip-anchor=(0.061001, -0.110327, 0.033135) ang_gc=140.4
+[ResSweep] done

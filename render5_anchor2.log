@@ -1,0 +1,82 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+[PoseStage] malhas de roupa: 2
+[PoseStage] base pose aplicada: 228 ossos
+[PoseStage] aparência: 6 superfícies de pele, 7 de cabelo com albedo corrigido
+[PoseStage] sapatos escondidos: 1
+[PoseStage] dedos enrolados: 24 ossos
+[ButtockRoundness] pose cum peso 1.00: 7717 vertices deslocados
+WARNING: Adding 'pussy' as child to 'PelvisPlaneAttachment' will make owner 'chars' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] attach_pelvis_plane (res://ui/menu_v2/pelvis_plane_loader.gd:143)
+         [1] _setup (res://ui/menu_v2/pose_stage.gd:337)
+         [2] _ready (res://ui/menu_v2/pose_stage.gd:263)
+         [3] _run_pose (/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/corpo-redondo-measure5/render_v12309_anchor5.gd:111)
+         [4] _run (/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/corpo-redondo-measure5/render_v12309_anchor5.gd:161)
+[PelvisPlaneLoader] pelvis patch attached for pose cum to DEF-spine
+[RealtimeLineart] screen-space depth outline attached to Camera3D
+[PoseStage] dedos enrolados: 24 ossos
+[PoseStage] masculino carregado: 177 ossos na base
+[PoseStage] peça carregada: 15 ossos na base
+[PoseStage] eixo da peça: (0.899582, -0.288639, 0.327781) (haste 0.0939 m)
+[PoseStage] pose cum loaded
+[V359] candidato surf=0 idx=1210 local=(0.003297, 1.06643, -0.051396) wsum=1.000 pesos=[DEF-pelvis.R:0.30 DEF-spine:0.28 DEF-pelvis.L:0.27 DEF-thigh.R:0.15 ]
+[PoseStage] roupa OFF
+[V359] cum f00 anchor=(0.264281, 0.689837, 0.031369) normal=(0.719682, -0.6777, 0.150933)
+[V359] -> cum_v359_f00_rear_off.png (err=0)
+[V359] -> cum_v359_f00_lowrear_off.png (err=0)
+[V359] cum f02 anchor=(0.264281, 0.689837, 0.031369) normal=(0.719682, -0.6777, 0.150933)
+[V359] -> cum_v359_f02_rear_off.png (err=0)
+[V359] cum f04 anchor=(0.264281, 0.689837, 0.031369) normal=(0.719682, -0.6777, 0.150933)
+[V359] -> cum_v359_f04_rear_off.png (err=0)
+[V359] cum f06 anchor=(0.264281, 0.689837, 0.031369) normal=(0.719682, -0.6777, 0.150933)
+[V359] -> cum_v359_f06_rear_off.png (err=0)
+[PoseStage] malhas de roupa: 2
+[PoseStage] base pose aplicada: 228 ossos
+[PoseStage] aparência: 6 superfícies de pele, 7 de cabelo com albedo corrigido
+[PoseStage] sapatos escondidos: 1
+[PoseStage] dedos enrolados: 24 ossos
+WARNING: Adding 'Plane_001' as child to 'PelvisPlaneAttachment' will make owner 'chars' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] attach_pelvis_plane (res://ui/menu_v2/pelvis_plane_loader.gd:143)
+         [1] _setup (res://ui/menu_v2/pose_stage.gd:337)
+         [2] _ready (res://ui/menu_v2/pose_stage.gd:263)
+         [3] _run_pose (/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/corpo-redondo-measure5/render_v12309_anchor5.gd:111)
+         [4] _run (/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/corpo-redondo-measure5/render_v12309_anchor5.gd:161)
+         [5] _run_pose (/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/corpo-redondo-measure5/render_v12309_anchor5.gd:153)
+[PelvisPlaneLoader] pelvis patch attached for pose ride to DEF-spine
+[RealtimeLineart] screen-space depth outline attached to Camera3D
+[PoseStage] dedos enrolados: 24 ossos
+[PoseStage] masculino carregado: 177 ossos na base
+[PoseStage] peça carregada: 15 ossos na base
+[PoseStage] eixo da peça: (0.341207, 0.938272, -0.056767) (haste 0.0748 m)
+[PoseStage] pose ride loaded
+[V359] candidato surf=0 idx=20 local=(0.0, 1.061208, -0.04733) wsum=1.000 pesos=[DEF-pelvis.R:0.29 DEF-pelvis.L:0.29 DEF-spine:0.28 DEF-thigh.L:0.14 ]
+[PoseStage] roupa OFF
+[V359] ride f00 anchor=(-0.433408, 0.634482, 0.01342) normal=(0.378132, -0.923322, -0.067023)
+[V359] -> ride_v359_f00_rear_off.png (err=0)
+[V359] -> ride_v359_f00_lowrear_off.png (err=0)
+[V359] ride f02 anchor=(-0.429266, 0.619247, 0.01451) normal=(0.378132, -0.923322, -0.067023)
+[V359] -> ride_v359_f02_rear_off.png (err=0)
+[V359] ride f04 anchor=(-0.425648, 0.603906, 0.015644) normal=(0.378132, -0.923322, -0.067023)
+[V359] -> ride_v359_f04_rear_off.png (err=0)
+[V359] ride f06 anchor=(-0.429725, 0.619062, 0.014552) normal=(0.378132, -0.923322, -0.067023)
+[V359] -> ride_v359_f06_rear_off.png (err=0)
+[V359] done

@@ -1,0 +1,161 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+WARNING: 'res://assets/hibana.glb': In external resource #0, invalid UID: 'uid://cri8jlso3c2vm' - using text path instead: 'res://assets/hibana_emit_eye_white_002.png'.
+     at: open (core/io/resource_format_binary.cpp:1025)
+     GDScript backtrace (most recent call first):
+         [0] _run (/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/corpo-redondo-measure5-v8/dump_pose_bones5.gd:82)
+WARNING: 'res://assets/hibana.glb': In external resource #1, invalid UID: 'uid://da583c0rdq22x' - using text path instead: 'res://assets/hibana_emit_eyelashes_002.png'.
+     at: open (core/io/resource_format_binary.cpp:1025)
+     GDScript backtrace (most recent call first):
+         [0] _run (/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/corpo-redondo-measure5-v8/dump_pose_bones5.gd:82)
+WARNING: 'res://assets/hibana.glb': In external resource #2, invalid UID: 'uid://bdhktnwlajlah' - using text path instead: 'res://assets/hibana_emit_skin_face_002.png'.
+     at: open (core/io/resource_format_binary.cpp:1025)
+     GDScript backtrace (most recent call first):
+         [0] _run (/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/corpo-redondo-measure5-v8/dump_pose_bones5.gd:82)
+WARNING: 'res://assets/hibana.glb': In external resource #3, invalid UID: 'uid://d3y7yj05ttn2f' - using text path instead: 'res://assets/hibana_emit_eyes_002.png'.
+     at: open (core/io/resource_format_binary.cpp:1025)
+     GDScript backtrace (most recent call first):
+         [0] _run (/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/corpo-redondo-measure5-v8/dump_pose_bones5.gd:82)
+[DumpBones] rest: 927 ossos -> /home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/corpo-redondo-measure5-v8/measure5-out/bones/rest.json
+[PoseStage] malhas de roupa: 2
+[PoseStage] base pose aplicada: 228 ossos
+[PoseStage] aparência: 6 superfícies de pele, 7 de cabelo com albedo corrigido
+[PoseStage] sapatos escondidos: 1
+[PoseStage] dedos enrolados: 24 ossos
+[ButtockRoundness] pose base peso 0.50: 7720 vertices deslocados
+[PelvisPlaneLoader] pose base has no pelvis patch in its source file, skipping.
+[RealtimeLineart] screen-space depth outline attached to Camera3D
+[PoseStage] pose base loaded
+[DumpBones] base: 927 ossos -> /home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/corpo-redondo-measure5-v8/measure5-out/bones/base.json
+[PoseStage] malhas de roupa: 2
+[PoseStage] base pose aplicada: 228 ossos
+[PoseStage] aparência: 6 superfícies de pele, 7 de cabelo com albedo corrigido
+[PoseStage] sapatos escondidos: 1
+[PoseStage] dedos enrolados: 24 ossos
+WARNING: Adding 'Plane_001' as child to 'PelvisPlaneAttachment' will make owner 'chars' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] attach_pelvis_plane (res://ui/menu_v2/pelvis_plane_loader.gd:143)
+         [1] _setup (res://ui/menu_v2/pose_stage.gd:363)
+         [2] _ready (res://ui/menu_v2/pose_stage.gd:289)
+         [3] _run (/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/corpo-redondo-measure5-v8/dump_pose_bones5.gd:151)
+[PelvisPlaneLoader] pelvis patch attached for pose ride to DEF-spine
+[RealtimeLineart] screen-space depth outline attached to Camera3D
+[PoseStage] cabeca do masculino escondida: 3 malhas
+[PoseStage] dedos enrolados: 24 ossos
+[PoseStage] aparência masculino: 6 superfícies de pele, 3 de roupa com albedo corrigido
+[PoseStage] masculino carregado: 177 ossos na base
+[PoseStage] peça carregada: 15 ossos na base
+[PoseStage] eixo da peça: (0.341207, 0.938272, -0.056767) (haste 0.0748 m)
+[PoseStage] pose ride loaded
+[DumpBones] ride: 927 ossos -> /home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/corpo-redondo-measure5-v8/measure5-out/bones/ride.json
+[PoseStage] malhas de roupa: 2
+[PoseStage] base pose aplicada: 229 ossos
+[PoseStage] aparência: 6 superfícies de pele, 7 de cabelo com albedo corrigido
+[PoseStage] sapatos escondidos: 1
+[PoseStage] dedos enrolados: 24 ossos
+[PelvisPlaneLoader] pose ass has no pelvis patch in its source file, skipping.
+[RealtimeLineart] screen-space depth outline attached to Camera3D
+[PoseStage] cabeca do masculino escondida: 3 malhas
+[PoseStage] dedos enrolados: 24 ossos
+[PoseStage] aparência masculino: 6 superfícies de pele, 3 de roupa com albedo corrigido
+[PoseStage] masculino carregado: 177 ossos na base
+[PoseStage] peça carregada: 15 ossos na base
+[PoseStage] eixo da peça: (-0.082815, 0.993562, -0.077311) (haste 0.0748 m)
+[PoseStage] pose ass loaded
+[DumpBones] ass: 927 ossos -> /home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/corpo-redondo-measure5-v8/measure5-out/bones/ass.json
+[PoseStage] malhas de roupa: 2
+[PoseStage] base pose aplicada: 228 ossos
+[PoseStage] amazon buttock fix aplicado: 915 verts
+[PoseStage] aparência: 6 superfícies de pele, 7 de cabelo com albedo corrigido
+[PoseStage] sapatos escondidos: 1
+[PoseStage] dedos enrolados: 24 ossos
+[ButtockRoundness] pose amazon peso 0.50: 7726 vertices deslocados
+WARNING: Adding 'pussy' as child to 'PelvisPlaneAttachment' will make owner 'chars' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] attach_pelvis_plane (res://ui/menu_v2/pelvis_plane_loader.gd:143)
+         [1] _setup (res://ui/menu_v2/pose_stage.gd:363)
+         [2] _ready (res://ui/menu_v2/pose_stage.gd:289)
+         [3] _run (/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/corpo-redondo-measure5-v8/dump_pose_bones5.gd:151)
+[PelvisPlaneLoader] pelvis patch attached for pose amazon to DEF-spine
+[RealtimeLineart] screen-space depth outline attached to Camera3D
+[PoseStage] cabeca do masculino escondida: 3 malhas
+[PoseStage] dedos enrolados: 24 ossos
+[PoseStage] aparência masculino: 6 superfícies de pele, 3 de roupa com albedo corrigido
+[PoseStage] masculino carregado: 177 ossos na base
+[PoseStage] peça carregada: 15 ossos na base
+[PoseStage] eixo da peça: (-0.125377, 0.963232, 0.237622) (haste 0.0616 m)
+[PoseStage] pose amazon loaded
+[DumpBones] amazon: 927 ossos -> /home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/corpo-redondo-measure5-v8/measure5-out/bones/amazon.json
+[PoseStage] malhas de roupa: 2
+[PoseStage] base pose aplicada: 228 ossos
+[PoseStage] aparência: 6 superfícies de pele, 7 de cabelo com albedo corrigido
+[PoseStage] sapatos escondidos: 1
+[PoseStage] dedos enrolados: 24 ossos
+[ButtockRoundness] pose boner peso 0.25: 7718 vertices deslocados
+[PelvisPlaneLoader] pose boner has no pelvis patch in its source file, skipping.
+[RealtimeLineart] screen-space depth outline attached to Camera3D
+[PoseStage] cabeca do masculino escondida: 3 malhas
+[PoseStage] dedos enrolados: 24 ossos
+[PoseStage] aparência masculino: 6 superfícies de pele, 3 de roupa com albedo corrigido
+[PoseStage] masculino carregado: 177 ossos na base
+[PoseStage] peça carregada: 15 ossos na base
+[PoseStage] eixo da peça: (-0.041782, 0.986466, 0.158552) (haste 0.0733 m)
+[PoseStage] pose boner loaded
+[DumpBones] boner: 927 ossos -> /home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/corpo-redondo-measure5-v8/measure5-out/bones/boner.json
+[PoseStage] malhas de roupa: 2
+[PoseStage] base pose aplicada: 228 ossos
+[PoseStage] aparência: 6 superfícies de pele, 7 de cabelo com albedo corrigido
+[PoseStage] sapatos escondidos: 1
+[PoseStage] dedos enrolados: 24 ossos
+[ButtockRoundness] pose cum peso 1.00: 7721 vertices deslocados
+WARNING: Adding 'pussy' as child to 'PelvisPlaneAttachment' will make owner 'chars' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] attach_pelvis_plane (res://ui/menu_v2/pelvis_plane_loader.gd:143)
+         [1] _setup (res://ui/menu_v2/pose_stage.gd:363)
+         [2] _ready (res://ui/menu_v2/pose_stage.gd:289)
+         [3] _run (/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/corpo-redondo-measure5-v8/dump_pose_bones5.gd:151)
+[PelvisPlaneLoader] pelvis patch attached for pose cum to DEF-spine
+[RealtimeLineart] screen-space depth outline attached to Camera3D
+[PoseStage] cabeca do masculino escondida: 3 malhas
+[PoseStage] dedos enrolados: 24 ossos
+[PoseStage] aparência masculino: 6 superfícies de pele, 3 de roupa com albedo corrigido
+[PoseStage] masculino carregado: 177 ossos na base
+[PoseStage] peça carregada: 15 ossos na base
+[PoseStage] eixo da peça: (0.899582, -0.288639, 0.327781) (haste 0.0939 m)
+[PoseStage] pose cum loaded
+[DumpBones] cum: 927 ossos -> /home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/corpo-redondo-measure5-v8/measure5-out/bones/cum.json
+[PoseStage] malhas de roupa: 2
+[PoseStage] base pose aplicada: 228 ossos
+[PoseStage] aparência: 6 superfícies de pele, 7 de cabelo com albedo corrigido
+[PoseStage] sapatos escondidos: 1
+[PoseStage] dedos enrolados: 24 ossos
+[ButtockRoundness] pose blow peso 0.50: 7720 vertices deslocados
+[PelvisPlaneLoader] pose blow has no pelvis patch in its source file, skipping.
+[RealtimeLineart] screen-space depth outline attached to Camera3D
+[PoseStage] cabeca do masculino escondida: 3 malhas
+[PoseStage] dedos enrolados: 24 ossos
+[PoseStage] aparência masculino: 6 superfícies de pele, 3 de roupa com albedo corrigido
+[PoseStage] masculino carregado: 177 ossos na base
+[PoseStage] peça carregada: 15 ossos na base
+[PoseStage] eixo da peça: (0.719754, 0.670679, 0.179291) (haste 0.1072 m)
+[PoseStage] pose blow loaded
+[DumpBones] blow: 927 ossos -> /home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/corpo-redondo-measure5-v8/measure5-out/bones/blow.json
+[DumpBones] done
