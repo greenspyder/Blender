@@ -169,6 +169,19 @@ const MALE_PANTS_DARK_SCALE := Vector3(0.11, 0.11, 0.11)
 ## (quats ~identidade) — o aspecto de ancinho. Ângulos em radianos sobre
 ## o X local do osso do dedo (mesmo eixo da dobra que já existe na pose).
 const FINGER_CURL := {"01": 0.30, "02": 0.45, "03": 0.30}
+## Enrolamento dos dedos DELE (MALE-HANDS, Fidelidade V30): o palco
+## aplicava o mesmo FINGER_CURL aos dois esqueletos, mas os dicts do
+## masculino já trazem os dedos enrolados — os ângulos finais medidos no
+## palco (render_male_hands.gd, HEAD f93589d) eram 32°/15°/20° por dedo
+## (total ~62–67°) nas 6 poses, e 28°/34°/39° (total ~95–101°) na mão L
+## de amazon/ass/cum. Nos closes, isso lê como garra: dedos em gancho
+## com o polegar reto e solto (ride/blow/boner, mãos livres) e varetas
+## torcidas com vão entre os dedos (amazon/ass/cum L). A referência V30
+## (f_045, f_077) mostra a mão dele relaxada: dedos juntos, curva suave
+## (~25–35° no total), polegar acompanhando. Para ele, o enrolamento
+## adicional é zero — o dict/repouso (totais ~27–37°) já é a mão
+## relaxada. Dela não muda (FINGER_CURL intacto).
+const MALE_FINGER_CURL := {"01": 0.0, "02": 0.0, "03": 0.0}
 ## Reequilíbrio da luz (V-VAL-22): chave frontal 1,2 -> 0,5, ambiente
 ## 0,7 -> 1,15 — frente menos estourada, traseira menos escura; o V30 é
 ## cel chapado, quase sem contraste frente/trás. Medido: frente #C4987E
@@ -581,7 +594,7 @@ func _load_male() -> void:
 		var nm := String(node.name)
 		if nm == "hair_001" or nm == "hair":
 			(node as MeshInstance3D).visible = false
-	_curl_fingers(_male_skeleton)
+	_curl_fingers(_male_skeleton, MALE_FINGER_CURL)
 	_collect_male_clothes_meshes()
 	_override_male_albedo()
 	print("[PoseStage] masculino carregado: %d ossos na base" % _male_bone_index.size())
@@ -1283,7 +1296,7 @@ func _collect_clothes_meshes() -> void:
 func _apply_appearance_fixes() -> void:
 	_override_skin_hair_albedo()
 	_hide_shoes()
-	_curl_fingers(_skeleton)
+	_curl_fingers(_skeleton, FINGER_CURL)
 
 
 ## Override de albedo nas malhas de pele e cabelo dela (D-N4, D-N3 cor).
@@ -1357,8 +1370,10 @@ func _hide_shoes() -> void:
 ## V-VAL-13: enrolamento leve dos dedos (dela e dele — o mesmo fix vale
 ## para os dois esqueletos). As poses trazem os dedos retos/espalmados;
 ## o enrolamento sobrevive ao _drive_motion (só toca os canais do
-## sample()) e não edita os arquivos de pose.
-func _curl_fingers(skel: Skeleton3D) -> void:
+## sample()) e não edita os arquivos de pose. O `curl` é o dict por
+## segmento (FINGER_CURL para ela, MALE_FINGER_CURL para ele — zero:
+## os dicts dele já trazem a curva relaxada).
+func _curl_fingers(skel: Skeleton3D, curl: Dictionary) -> void:
 	if skel == null:
 		return
 	var n := 0
@@ -1369,7 +1384,7 @@ func _curl_fingers(skel: Skeleton3D) -> void:
 				if idx < 0:
 					continue
 				var cur: Quaternion = skel.get_bone_pose_rotation(idx)
-				var add := Quaternion(Vector3(1, 0, 0), FINGER_CURL[seg])
+				var add := Quaternion(Vector3(1, 0, 0), float(curl[seg]))
 				skel.set_bone_pose_rotation(idx, cur * add)
 				n += 1
 	print("[PoseStage] dedos enrolados: %d ossos" % n)
