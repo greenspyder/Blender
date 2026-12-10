@@ -79,12 +79,12 @@ const ACTION_END_CHARACTER_FRAME := 775
 const ACTION_END_PENIS_FRAME := 831
 
 ## Postura medida no foco (mundo, metros; idêntica em f779 e f820).
-const HIPS_POS := Vector3(0.144, 0.066, 0.540)
+const HIPS_POS := Vector3(0.242, 0.001, 0.494)
 const HIPS_ROTX_DEG := -46.4
 const HEAD_POS := Vector3(0.156, 0.047, 0.860)
 const PENIS_TIP_F779 := Vector3(-0.065, 0.017, 0.458)
 const PENIS_TIP_F820 := Vector3(-0.061, -0.003, 0.451)
-const CAMERA_POS := Vector3(-0.544, -0.230, 0.946)
+const CAMERA_POS := Vector3(-1.890, 1.100, 2.230)
 const CAMERA_TO_PELVIS_M := 0.85
 
 ## O corpo NÃO se move no foco (postura congelada; só o fluido anima).
