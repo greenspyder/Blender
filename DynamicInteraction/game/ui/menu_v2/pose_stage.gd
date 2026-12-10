@@ -26,21 +26,31 @@ extends Node3D
 ##     `station_spec()`): lado por `face` ("front" → +Z, "back" → −Z),
 ##     distância 2,4 m / zoom, altura 1,0 m + `height`.
 ##
-## A peça (`penis_hibana.glb`, agente 2) ainda não é mostrada no palco;
-## o palco mostra a personagem na pose sem a peça e não quebra por isso.
-## A lineart é em tempo real (screen-space, a partir da profundidade):
-## desenha as bordas da visão atual a cada frame — o bake do GPencil
-## (`hibana_lineart.glb`) foi removido do palco porque só era correto
-## na pose frontal do frame 2.
-## O fluido (blow/cum) é estado, não osso: o palco só mostra a
-## quantidade no rótulo — o visual do fluido pertence ao trabalho de
-## fluido.
+## A peça (`penis_hibana.glb`) é mostrada no palco quando a pose a
+## declara (`penis_base_pose()`), posada pelo esqueleto no lugar medido
+## no .blend da pose. A lineart é em tempo real (screen-space, a partir
+## da profundidade): desenha as bordas da visão atual a cada frame — o
+## bake do GPencil (`hibana_lineart.glb`) foi removido do palco porque
+## só era correto na pose frontal do frame 2. O fluido (blow/cum) é
+## estado, não osso: o palco mostra a quantidade no rótulo — o visual
+## do fluido pertence ao trabalho de fluido.
 
 const CharacterManagerScript := preload("res://gameplay/character_manager.gd")
 const PelvisPlaneLoaderScript := preload("res://ui/menu_v2/pelvis_plane_loader.gd")
 const RealtimeLineartScript := preload("res://ui/menu_v2/realtime_lineart.gd")
 const AffordanceLayerScript := preload("res://ui/menu_v2/affordance_layer.gd")
 const PROFILE_PATH := "res://rig/hibana.tres"
+const MALE_PROFILE_PATH := "res://rig/male.tres"
+const PENIS_PATH := "res://assets/penis_hibana.glb"
+## Controle da peça em linha reta (regra do dono): a peça só se move ao
+## longo do eixo da haste — afastar/aproximar/introduzir — nunca para os
+## lados. `piece_depth` é o deslocamento (m) ao longo desse eixo a partir
+## da pose medida (0 = engajada, como no render Blender da pose).
+## Limites: para fora, o comprimento da haste (TIP_LENGTH do
+## adult_interaction.gd, peça recalibrada em ab1015a); para dentro, o
+## INSERT_PAST do V1 (quanto a peça passa do alvo na inserção máxima).
+const PIECE_TIP_LENGTH := 0.124
+const PIECE_INSERT_PAST := 0.068
 const MENU_V2_SCENE := "res://ui/menu_v2/menu_v2.tscn"
 
 ## Enquadramento padrão quando a pose não dá câmera nem enquadramento.
@@ -89,10 +99,39 @@ var _base_pose: Dictionary = {}
 ## Sapatos e acessórios ficam (como no V1: choker e sapatos permanecem).
 var _clothes_on: bool = true
 var _clothes_meshes: Array[MeshInstance3D] = []
+## Parceiro masculino (segundo modelo, mesmo palco): só quando a pose
+## declara male_base_pose(). O modelo fica na identidade — o deslocamento
+## relativo à Hibana está nos locais dos ossos do MALE_BASE_POSE.
+var _male_profile: Resource = null
+var _male_model: Node3D = null
+var _male_skeleton: Skeleton3D = null
+var _male_bone_index: Dictionary = {}
+## Peça global (penis_hibana.glb): só quando a pose declara
+## penis_base_pose(). A peça é posada pelo esqueleto (PENIS_BASE_POSE),
+## como um personagem — o nó do modelo fica na identidade. Um transform
+## rígido do nó não serve: a haste dobra nas poses e o repouso do GLB
+## carrega a escala 0,4158 do nó da armadura.
+var _penis: Node3D = null
+var _penis_skeleton: Skeleton3D = null
+## Controle da peça: eixo da haste (mundo) e as pontas a profundidade 0,
+## medidos no _load_penis() a partir do esqueleto posado (base = DEF-Bone,
+## ponta = DEF-Bone.002). O deslocamento é `eixo * profundidade` — por
+## construção, sem componente lateral.
+var _piece_axis := Vector3.ZERO
+var _piece_axis_mount := Vector3.ZERO
+var _piece_node_base := Vector3.ZERO
+var _piece_root_w := Vector3.ZERO
+var _piece_tip_w := Vector3.ZERO
+var _piece_depth := 0.0
+var _piece_dragging := false
+var _piece_drag_last := Vector2.ZERO
+var _piece_drag_axis := Vector2.ZERO
+var _piece_slider: HSlider = null
 
 @onready var _camera: Camera3D = $Camera3D
 @onready var _light: DirectionalLight3D = $Light
 @onready var _mount: Node3D = $Model
+@onready var _canvas_layer: CanvasLayer = $CanvasLayer
 @onready var _status_label: Label = $CanvasLayer/StatusLabel
 @onready var _back_button: Button = $CanvasLayer/BackButton
 @onready var _clothes_button: Button = $CanvasLayer/ClothesButton
@@ -180,9 +219,14 @@ func _setup(pose_id: String, script_path: String) -> void:
 	# projeto (não apagados), mas sem ligação no palco. O outline cobre
 	# tudo o que está na viewport (Hibana, masculino, peça, patch).
 	RealtimeLineartScript.attach(_camera)
+	# Parceiro masculino na pose (rig.006 / sam, medido no .blend da
+	# pose): segundo modelo no mesmo palco, na posição relativa medida.
+	# A peça (penis.001) é posada pelo esqueleto no lugar medido.
+	_load_male()
+	_load_penis()
 	# Affordance: bolinha azul sobre os locais interagíveis + linha
 	# branca da direção. A camada descobre o esqueleto da peça sozinha
-	# (o palco ainda não a carrega em HEAD) — a ordem aqui não importa.
+	# — a ordem aqui não importa.
 	_affordances = AffordanceLayerScript.new()
 	add_child(_affordances)
 	_affordances.setup(_skeleton, _camera, _pose_id)
@@ -265,6 +309,290 @@ func _apply_base_pose() -> void:
 			stored["scale"] = ch["scale"]
 		_base_pose[item["name"]] = stored
 	print("[PoseStage] base pose aplicada: %d ossos" % _base_pose.size())
+
+
+## Poses ajoelhadas/supinas: o corpo apoia no chão (joelhos, canelas,
+## costas), não só nos pés. As demais ficam em pé.
+func _pose_is_floor_pose() -> bool:
+	return _pose_id in ["ride", "blow", "cum"]
+
+
+## Carrega o parceiro masculino na pose, se a pose o declara
+## (`male_base_pose()`). Segundo `character_manager.prepare` num segundo
+## mount (ModelMale, na identidade, como $Model), mesmo perfil do
+## visualizador masculino. Não quebra se o perfil não existir.
+func _load_male() -> void:
+	if _pose == null or not _pose.has_method("male_base_pose"):
+		return
+	var male_base: Dictionary = _pose.male_base_pose()
+	if male_base.is_empty():
+		return
+	var male_profile := load(MALE_PROFILE_PATH) as Resource
+	if male_profile == null:
+		push_warning("[PoseStage] perfil masculino não encontrado: %s" % MALE_PROFILE_PATH)
+		return
+	_male_profile = male_profile
+	var male_mount := Node3D.new()
+	male_mount.name = "ModelMale"
+	add_child(male_mount)
+	var manager := CharacterManagerScript.new()
+	var prepared: Dictionary = manager.prepare(male_mount, male_profile)
+	if prepared.is_empty():
+		var errors: PackedStringArray = manager.last_errors
+		push_warning("[PoseStage] não consegui carregar o masculino: %s" % "; ".join(errors))
+		return
+	_male_model = prepared["model"] as Node3D
+	_male_skeleton = prepared["skeleton"] as Skeleton3D
+	if _male_model == null or _male_skeleton == null:
+		push_warning("[PoseStage] masculino sem modelo ou esqueleto.")
+		return
+	_male_model.transform = Transform3D.IDENTITY
+	_male_bone_index.clear()
+	for bone_name in male_base.keys():
+		var idx := _male_skeleton.find_bone(String(bone_name))
+		if idx >= 0:
+			_male_bone_index[String(bone_name)] = idx
+	_apply_male_base_pose(male_base)
+	_collect_male_clothes_meshes()
+	print("[PoseStage] masculino carregado: %d ossos na base" % _male_bone_index.size())
+
+
+## Aplica o MALE_BASE_POSE da pose no esqueleto do masculino — mesma
+## semântica do _apply_base_pose da Hibana (locais delta sobre o repouso
+## do male.glb, pais primeiro, escala por osso via set_bone_pose_scale).
+func _apply_male_base_pose(male_base: Dictionary) -> void:
+	if _male_skeleton == null:
+		return
+	var items: Array = []
+	for bone_name in male_base.keys():
+		var idx: int = _male_bone_index.get(String(bone_name), -1)
+		if idx < 0:
+			continue
+		items.append({"name": String(bone_name), "idx": idx, "depth": _bone_depth_male(idx)})
+	items.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["depth"] < b["depth"])
+	for item in items:
+		var idx: int = item["idx"]
+		var ch: Dictionary = male_base[item["name"]]
+		if not ch.has("rot") or not ch.has("pos"):
+			continue
+		_male_skeleton.set_bone_pose_rotation(idx, ch["rot"])
+		_male_skeleton.set_bone_pose_position(idx, ch["pos"])
+		if ch.has("scale"):
+			_male_skeleton.set_bone_pose_scale(idx, ch["scale"])
+
+
+func _bone_depth_male(idx: int) -> int:
+	var depth := 0
+	var cur := _male_skeleton.get_bone_parent(idx)
+	while cur >= 0:
+		depth += 1
+		cur = _male_skeleton.get_bone_parent(cur)
+	return depth
+
+
+## Malhas de vestuário do masculino (upper/lower do male.tres), para o
+## mesmo botão "Roupa" do palco.
+func _collect_male_clothes_meshes() -> void:
+	if _male_model == null:
+		return
+	var roles: Array = []
+	if _male_profile != null:
+		roles.append_array(_male_profile.mesh_roles.get("upper_clothes", []))
+		roles.append_array(_male_profile.mesh_roles.get("lower_clothes", []))
+	if roles.is_empty():
+		roles = ["body_005", "body_007"]
+	for node in _male_model.find_children("*", "MeshInstance3D", true, false):
+		var mesh_instance := node as MeshInstance3D
+		if mesh_instance == null:
+			continue
+		for role in roles:
+			if String(mesh_instance.name).contains(String(role)):
+				_clothes_meshes.append(mesh_instance)
+				break
+
+
+## Carrega a peça global na pose, se a pose a declara
+## (`penis_base_pose()`): o esqueleto da peça recebe a postura base
+## medida no .blend da pose (15 ossos, dobra da haste incluída); o nó do
+## modelo fica na identidade. Não quebra se o GLB não existir.
+func _load_penis() -> void:
+	if _pose == null or not _pose.has_method("penis_base_pose"):
+		return
+	var penis_base: Dictionary = _pose.penis_base_pose()
+	if penis_base.is_empty():
+		return
+	var scene := load(PENIS_PATH) as PackedScene
+	if scene == null:
+		push_warning("[PoseStage] peça não encontrada: %s" % PENIS_PATH)
+		return
+	_penis = scene.instantiate() as Node3D
+	if _penis == null:
+		return
+	_penis.transform = Transform3D.IDENTITY
+	_mount.add_child(_penis)
+	_penis_skeleton = _penis.find_child("Skeleton3D", true, false) as Skeleton3D
+	if _penis_skeleton == null:
+		push_warning("[PoseStage] peça sem esqueleto.")
+		return
+	var items: Array = []
+	for bone_name in penis_base.keys():
+		var idx := _penis_skeleton.find_bone(String(bone_name))
+		if idx < 0:
+			continue
+		items.append({"name": String(bone_name), "idx": idx, "depth": _bone_depth_penis(idx)})
+	items.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["depth"] < b["depth"])
+	for item in items:
+		var idx: int = item["idx"]
+		var ch: Dictionary = penis_base[item["name"]]
+		if not ch.has("rot") or not ch.has("pos"):
+			continue
+		_penis_skeleton.set_bone_pose_rotation(idx, ch["rot"])
+		_penis_skeleton.set_bone_pose_position(idx, ch["pos"])
+		if ch.has("scale"):
+			_penis_skeleton.set_bone_pose_scale(idx, ch["scale"])
+	print("[PoseStage] peça carregada: %d ossos na base" % items.size())
+	_piece_measure_axis()
+	_build_piece_slider()
+
+
+func _bone_depth_penis(idx: int) -> int:
+	var depth := 0
+	var cur := _penis_skeleton.get_bone_parent(idx)
+	while cur >= 0:
+		depth += 1
+		cur = _penis_skeleton.get_bone_parent(cur)
+	return depth
+
+
+## Posição no mundo de um osso da peça (esqueleto posado).
+func _piece_bone_world(bone_name: String) -> Vector3:
+	if _penis_skeleton == null:
+		return Vector3.ZERO
+	var idx := _penis_skeleton.find_bone(bone_name)
+	if idx < 0:
+		return Vector3.ZERO
+	return (_penis_skeleton.global_transform * _penis_skeleton.get_bone_global_pose(idx)).origin
+
+
+## Mede o eixo da haste a partir do esqueleto posado (base -> ponta) e
+## guarda a posição do nó a profundidade 0. Sem ossos de base/ponta, o
+## controle fica desligado (eixo zero).
+func _piece_measure_axis() -> void:
+	_piece_axis = Vector3.ZERO
+	_piece_axis_mount = Vector3.ZERO
+	if _penis == null or _penis_skeleton == null:
+		return
+	var base_bone := ""
+	var tip_bone := ""
+	for pair in [["DEF-Bone", "DEF-Bone.002"], ["Bone", "Bone.002"]]:
+		if _penis_skeleton.find_bone(pair[0]) >= 0 and _penis_skeleton.find_bone(pair[1]) >= 0:
+			base_bone = pair[0]
+			tip_bone = pair[1]
+			break
+	if base_bone.is_empty():
+		push_warning("[PoseStage] peça sem ossos de base/ponta — controle desligado.")
+		return
+	var base_w := _piece_bone_world(base_bone)
+	var tip_w := _piece_bone_world(tip_bone)
+	var chord := tip_w - base_w
+	if chord.length() < 0.01:
+		push_warning("[PoseStage] haste da peça sem comprimento — controle desligado.")
+		return
+	_piece_axis = chord.normalized()
+	_piece_root_w = base_w
+	_piece_tip_w = tip_w
+	_piece_axis_mount = _mount.global_transform.affine_inverse().basis * _piece_axis
+	_piece_node_base = _penis.position
+	print("[PoseStage] eixo da peça: %s (haste %.4f m)" % [str(_piece_axis), chord.length()])
+
+
+## Fixa a profundidade da peça ao longo do eixo da haste (m, com clamp).
+## 0 = pose medida (engajada); negativo = para fora (distanciar);
+## positivo = para dentro (introduzir). O deslocamento é
+## `eixo * profundidade` — por construção, sem componente lateral.
+## API pública (sonda + slider + arrasto).
+func set_piece_depth(depth_m: float) -> void:
+	if _penis == null or _piece_axis_mount == Vector3.ZERO:
+		return
+	_piece_depth = clampf(depth_m, -PIECE_TIP_LENGTH, PIECE_INSERT_PAST)
+	_penis.position = _piece_node_base + _piece_axis_mount * _piece_depth
+	if _piece_slider != null:
+		_piece_slider.set_value_no_signal(_piece_depth)
+	_update_status()
+
+
+## Profundidade atual da peça (m) e eixo da haste (mundo), para a sonda.
+func piece_depth() -> float:
+	return _piece_depth
+
+
+func piece_axis() -> Vector3:
+	return _piece_axis
+
+
+## Eixo da haste projetado na tela (ponta - base, normalizado), para o
+## arrasto — mesma ideia do _depth_axis() do V1. Zero quando a haste está
+## de frente para a câmera (menos de 4 px na tela).
+func _piece_screen_axis() -> Vector2:
+	if _camera == null or _piece_axis == Vector3.ZERO:
+		return Vector2.ZERO
+	var base_w := _piece_root_w + _piece_axis * _piece_depth
+	var tip_w := _piece_tip_w + _piece_axis * _piece_depth
+	if _camera.is_position_behind(base_w) or _camera.is_position_behind(tip_w):
+		return Vector2.ZERO
+	var shaft := _camera.unproject_position(tip_w) - _camera.unproject_position(base_w)
+	if shaft.length_squared() < 16.0:
+		return Vector2.ZERO
+	return shaft.normalized()
+
+
+## O clique agarra a peça se cair no retângulo da haste na tela (base ->
+## ponta, com margem de 40 px para ser agarrável — a peça é fina).
+func _piece_grab_at(screen_pos: Vector2) -> bool:
+	if _camera == null or _piece_axis == Vector3.ZERO:
+		return false
+	var base_w := _piece_root_w + _piece_axis * _piece_depth
+	var tip_w := _piece_tip_w + _piece_axis * _piece_depth
+	if _camera.is_position_behind(base_w) or _camera.is_position_behind(tip_w):
+		return false
+	var a := _camera.unproject_position(base_w)
+	var b := _camera.unproject_position(tip_w)
+	return Rect2(a, Vector2.ZERO).expand(b).grow(40.0).has_point(screen_pos)
+
+
+## Slider da peça (construído em código para não tocar no .tscn): o
+## controle preciso da profundidade, além do arrasto na peça.
+func _build_piece_slider() -> void:
+	if _canvas_layer == null or _piece_axis == Vector3.ZERO:
+		return
+	var box := HBoxContainer.new()
+	box.name = "PieceControl"
+	box.anchor_left = 0.5
+	box.anchor_right = 0.5
+	box.anchor_top = 1.0
+	box.anchor_bottom = 1.0
+	box.offset_left = -180.0
+	box.offset_right = 180.0
+	box.offset_top = -104.0
+	box.offset_bottom = -72.0
+	box.add_theme_constant_override("separation", 8)
+	var label := Label.new()
+	label.text = "Peça"
+	box.add_child(label)
+	var slider := HSlider.new()
+	slider.min_value = -PIECE_TIP_LENGTH
+	slider.max_value = PIECE_INSERT_PAST
+	slider.step = 0.001
+	slider.value = 0.0
+	slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	slider.value_changed.connect(_on_piece_slider_changed)
+	box.add_child(slider)
+	_canvas_layer.add_child(box)
+	_piece_slider = slider
+
+
+func _on_piece_slider_changed(value: float) -> void:
+	set_piece_depth(value)
 
 
 ## Pose local base de um osso (rotação + posição). Identidade quando o
@@ -509,6 +837,8 @@ func _update_status() -> void:
 		var fluid: float = _pose.fluid_amount(_pose.frame_for_time(_time))
 		if fluid > 0.0:
 			text += "  · fluido %.0f%%" % (fluid * 100.0)
+	if _penis != null and _piece_axis != Vector3.ZERO:
+		text += "  · peça %+.0f mm" % (_piece_depth * 1000.0)
 	_status_label.text = text
 
 
@@ -537,6 +867,41 @@ func _collect_clothes_meshes() -> void:
 				_clothes_meshes.append(mesh_instance)
 				break
 	print("[PoseStage] malhas de roupa: %d" % _clothes_meshes.size())
+
+
+## Arrasto da peça: só a projeção no eixo da haste (na tela) move a
+## peça — o componente lateral do arraste é descartado (regra do dono;
+## mesmo corte do V1 em drag_penis, que não deixa o lateral virar mira).
+## Arrastar ao longo da haste (base->ponta na tela) aprofunda; ao
+## contrário, afasta — mesma convenção do V1.
+func _unhandled_input(event: InputEvent) -> void:
+	if _penis == null or _piece_axis == Vector3.ZERO:
+		return
+	if event is InputEventMouseButton:
+		var btn := event as InputEventMouseButton
+		if btn.button_index != MOUSE_BUTTON_LEFT:
+			return
+		if btn.pressed:
+			if _piece_grab_at(btn.position):
+				_piece_dragging = true
+				_piece_drag_last = btn.position
+				_piece_drag_axis = _piece_screen_axis()
+				get_viewport().set_input_as_handled()
+		else:
+			_piece_dragging = false
+	elif event is InputEventMouseMotion and _piece_dragging:
+		var motion := event as InputEventMouseMotion
+		if _piece_drag_axis == Vector2.ZERO:
+			_piece_drag_axis = _piece_screen_axis()
+		if _piece_drag_axis == Vector2.ZERO:
+			return
+		var delta: Vector2 = motion.position - _piece_drag_last
+		_piece_drag_last = motion.position
+		var forward_px := delta.dot(_piece_drag_axis)
+		var view_h: float = maxf(get_viewport().get_visible_rect().size.y * 0.22, 90.0)
+		var gain: float = (PIECE_TIP_LENGTH + PIECE_INSERT_PAST) / view_h
+		set_piece_depth(_piece_depth + forward_px * gain)
+		get_viewport().set_input_as_handled()
 
 
 func _on_clothes_pressed() -> void:
