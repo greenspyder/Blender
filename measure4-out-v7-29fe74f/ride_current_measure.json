@@ -1,0 +1,1968 @@
+{
+ "head": "488538f683bf17846311517e956f90efa7e380ba",
+ "glb_md5": "df9ea748b2c349e232b5b69057dc9991",
+ "frame_scale_s": 1.0,
+ "frame_res_tr_med_mm": 5.919103733972175e-05,
+ "V1_rest_lbs_med_mm": 0.0001222052300524381,
+ "rest_B": {
+  "rest_skin_identity_med_mm": 0.00039697335793416176,
+  "rest_skin_identity_p90_mm": 0.0005987201732721131,
+  "front_is_plus_z": true,
+  "head_frame_origin": "head",
+  "height_body_mm": 1456.709526148131,
+  "height_body_plus_head_mm": 1715.3412980132548,
+  "height_with_hair_mm": 1792.6729517881683,
+  "pelvis_height_mm": 939.3996062182977,
+  "shoulder_height_mm": 1420.6067276138497,
+  "chest_height_mm": 1205.058001259212,
+  "width_profile_hipband": [
+   [
+    -424.4,
+    298.5
+   ],
+   [
+    -414.4,
+    294.8
+   ],
+   [
+    -404.4,
+    301.3
+   ],
+   [
+    -394.4,
+    310.7
+   ],
+   [
+    -384.4,
+    323.9
+   ],
+   [
+    -374.4,
+    335.7
+   ],
+   [
+    -364.4,
+    346.4
+   ],
+   [
+    -354.4,
+    340.3
+   ],
+   [
+    -344.4,
+    357.6
+   ],
+   [
+    -334.4,
+    361.5
+   ],
+   [
+    -324.4,
+    337.2
+   ],
+   [
+    -314.4,
+    350.0
+   ],
+   [
+    -304.4,
+    310.7
+   ],
+   [
+    -294.4,
+    351.4
+   ],
+   [
+    -284.4,
+    322.5
+   ],
+   [
+    -274.4,
+    380.0
+   ],
+   [
+    -264.4,
+    107.2
+   ],
+   [
+    -254.4,
+    410.4
+   ],
+   [
+    -244.4,
+    89.8
+   ],
+   [
+    -234.4,
+    438.8
+   ],
+   [
+    -224.4,
+    64.9
+   ],
+   [
+    -214.4,
+    456.0
+   ],
+   [
+    -204.4,
+    463.8
+   ],
+   [
+    -194.4,
+    458.5
+   ],
+   [
+    -184.4,
+    483.7
+   ],
+   [
+    -174.4,
+    453.1
+   ],
+   [
+    -164.4,
+    494.9
+   ],
+   [
+    -154.4,
+    414.7
+   ],
+   [
+    -144.4,
+    486.5
+   ],
+   [
+    -134.4,
+    499.0
+   ],
+   [
+    -124.4,
+    454.9
+   ],
+   [
+    -114.4,
+    497.9
+   ],
+   [
+    -104.4,
+    458.8
+   ],
+   [
+    -94.4,
+    492.8
+   ],
+   [
+    -84.4,
+    484.7
+   ],
+   [
+    -74.4,
+    481.3
+   ],
+   [
+    -64.4,
+    474.1
+   ],
+   [
+    -54.4,
+    461.7
+   ],
+   [
+    -44.4,
+    448.3
+   ],
+   [
+    -34.4,
+    438.7
+   ],
+   [
+    -24.4,
+    429.7
+   ],
+   [
+    -14.4,
+    404.0
+   ],
+   [
+    -4.4,
+    402.4
+   ],
+   [
+    5.6,
+    377.2
+   ],
+   [
+    15.6,
+    373.7
+   ],
+   [
+    25.6,
+    365.9
+   ],
+   [
+    35.6,
+    349.7
+   ],
+   [
+    45.6,
+    348.7
+   ],
+   [
+    55.6,
+    335.1
+   ],
+   [
+    65.6,
+    327.8
+   ],
+   [
+    75.6,
+    300.4
+   ],
+   [
+    85.6,
+    299.1
+   ],
+   [
+    95.6,
+    281.9
+   ],
+   [
+    105.6,
+    259.2
+   ],
+   [
+    115.6,
+    246.8
+   ],
+   [
+    125.6,
+    234.9
+   ],
+   [
+    135.6,
+    221.1
+   ],
+   [
+    145.6,
+    206.6
+   ],
+   [
+    155.6,
+    192.1
+   ],
+   [
+    165.6,
+    179.2
+   ],
+   [
+    175.6,
+    169.0
+   ],
+   [
+    185.6,
+    160.2
+   ],
+   [
+    195.6,
+    156.0
+   ],
+   [
+    205.6,
+    159.0
+   ],
+   [
+    215.6,
+    166.1
+   ],
+   [
+    225.6,
+    172.3
+   ],
+   [
+    235.6,
+    173.5
+   ],
+   [
+    245.6,
+    178.4
+   ],
+   [
+    255.6,
+    170.1
+   ],
+   [
+    265.6,
+    123.3
+   ],
+   [
+    275.6,
+    31.7
+   ],
+   [
+    285.6,
+    51.3
+   ],
+   [
+    435.6,
+    30.0
+   ],
+   [
+    445.6,
+    50.8
+   ],
+   [
+    455.6,
+    65.3
+   ],
+   [
+    465.6,
+    71.8
+   ]
+  ],
+  "hip_width_max_mm": 481.3067646990548,
+  "hip_width_y_mm": -74.39960621829695,
+  "waist_profile": [
+   [
+    105.0,
+    259.2
+   ],
+   [
+    115.0,
+    248.7
+   ],
+   [
+    125.0,
+    234.9
+   ],
+   [
+    135.0,
+    223.9
+   ],
+   [
+    145.0,
+    206.6
+   ],
+   [
+    155.0,
+    192.1
+   ],
+   [
+    165.0,
+    179.2
+   ],
+   [
+    175.0,
+    169.0
+   ],
+   [
+    185.0,
+    160.2
+   ],
+   [
+    195.0,
+    156.0
+   ],
+   [
+    205.0,
+    159.0
+   ],
+   [
+    215.0,
+    166.1
+   ],
+   [
+    225.0,
+    172.3
+   ],
+   [
+    235.0,
+    173.5
+   ]
+  ],
+  "waist_width_min_mm": 156.03448502266474,
+  "waist_y_mm": 195.00000000000006,
+  "waist_over_hip": 0.32418926237246626,
+  "shoulder_width_body_mm": 383.59876461827787,
+  "shoulder_width_jacket_mm": 447.0036065318715,
+  "hip_over_shoulder": 1.2547140634772558,
+  "pelvis_bone_region_L_width_mm": 164.68512321891728,
+  "pelvis_bone_region_L_z_med_mm": 108.13521022431286,
+  "pelvis_bone_region_R_width_mm": 164.68404260402102,
+  "pelvis_bone_region_R_z_med_mm": 108.0187446583562,
+  "idx_L": [
+   337,
+   338,
+   340,
+   341,
+   347,
+   348,
+   397,
+   398,
+   399,
+   400,
+   401,
+   402,
+   403,
+   404,
+   412,
+   413,
+   414,
+   415,
+   416,
+   417,
+   418,
+   421,
+   422,
+   423,
+   424,
+   425,
+   426,
+   427,
+   431,
+   432,
+   433,
+   434,
+   435,
+   436,
+   437,
+   438,
+   439,
+   440,
+   441,
+   442,
+   443,
+   444,
+   445,
+   446,
+   462,
+   463,
+   464,
+   508,
+   509,
+   510,
+   571,
+   572,
+   573,
+   576,
+   577,
+   3522,
+   3523,
+   3524,
+   3525,
+   7501,
+   7502,
+   7510,
+   7511,
+   7585,
+   7588,
+   7589,
+   7590,
+   7591,
+   7592,
+   7593,
+   7594,
+   7595,
+   7596,
+   7598,
+   7602,
+   7606,
+   7609,
+   7610,
+   7611,
+   7612,
+   7613,
+   7614,
+   7615,
+   7616,
+   7618,
+   7621,
+   7622,
+   7624,
+   7625,
+   7628,
+   7629,
+   7630,
+   7631,
+   7632,
+   7633,
+   7634,
+   7635,
+   7636,
+   7638,
+   7639,
+   7641,
+   7642,
+   7643,
+   7645,
+   7646,
+   7650,
+   7651,
+   7652,
+   7653,
+   7654,
+   7655,
+   7656,
+   7658,
+   7659,
+   7660,
+   7661,
+   7663,
+   7664,
+   7665,
+   7666,
+   7668,
+   7669,
+   7670,
+   7673,
+   7674,
+   7675,
+   7676,
+   7677,
+   7678,
+   7679,
+   7680,
+   7681,
+   7683,
+   7685,
+   7686,
+   7687,
+   7688,
+   7689,
+   7690,
+   7715,
+   7716,
+   7717,
+   7727,
+   7728,
+   7730,
+   7795,
+   7796,
+   7797,
+   7808,
+   7811,
+   7817,
+   7906,
+   7907,
+   7911,
+   7912,
+   7918,
+   7919,
+   7920,
+   7923,
+   7924,
+   7963,
+   7965,
+   7966,
+   7968,
+   7970,
+   7971,
+   13779,
+   13780,
+   13781,
+   13782,
+   20785,
+   20819,
+   20820,
+   20821,
+   20822,
+   20826,
+   20828,
+   20830,
+   20831,
+   20833,
+   20834,
+   20836,
+   20837,
+   20838,
+   20839,
+   20841,
+   20842,
+   20843,
+   20844,
+   20845,
+   20847,
+   20850,
+   20851,
+   20853,
+   20854,
+   20855,
+   20856,
+   20857,
+   20858,
+   20860,
+   20861,
+   20862,
+   20864,
+   20865,
+   20866,
+   20867,
+   20868,
+   20869,
+   20870,
+   20871,
+   20885,
+   20886,
+   20888,
+   20922,
+   20926,
+   20929,
+   20972,
+   20976,
+   20979,
+   20998,
+   21003,
+   21005,
+   21006,
+   23844
+  ],
+  "idx_R": [
+   3838,
+   3839,
+   3841,
+   3842,
+   3847,
+   3848,
+   3879,
+   3880,
+   3881,
+   3882,
+   3883,
+   3884,
+   3885,
+   3886,
+   3894,
+   3895,
+   3896,
+   3897,
+   3898,
+   3899,
+   3900,
+   3903,
+   3904,
+   3905,
+   3906,
+   3907,
+   3908,
+   3909,
+   3913,
+   3914,
+   3915,
+   3916,
+   3917,
+   3918,
+   3919,
+   3920,
+   3921,
+   3922,
+   3923,
+   3924,
+   3925,
+   3926,
+   3927,
+   3928,
+   3944,
+   3945,
+   3946,
+   3990,
+   3991,
+   3992,
+   4053,
+   4054,
+   4055,
+   4058,
+   4059,
+   6977,
+   6978,
+   6979,
+   6980,
+   14300,
+   14301,
+   14308,
+   14309,
+   14370,
+   14373,
+   14374,
+   14375,
+   14376,
+   14377,
+   14378,
+   14379,
+   14380,
+   14381,
+   14383,
+   14387,
+   14391,
+   14394,
+   14395,
+   14396,
+   14397,
+   14398,
+   14399,
+   14400,
+   14401,
+   14403,
+   14406,
+   14407,
+   14409,
+   14410,
+   14413,
+   14414,
+   14415,
+   14416,
+   14417,
+   14418,
+   14419,
+   14420,
+   14421,
+   14423,
+   14424,
+   14426,
+   14427,
+   14428,
+   14430,
+   14431,
+   14435,
+   14436,
+   14437,
+   14438,
+   14439,
+   14440,
+   14441,
+   14443,
+   14444,
+   14445,
+   14446,
+   14448,
+   14449,
+   14450,
+   14451,
+   14453,
+   14454,
+   14455,
+   14458,
+   14459,
+   14460,
+   14461,
+   14462,
+   14463,
+   14464,
+   14465,
+   14466,
+   14468,
+   14470,
+   14471,
+   14472,
+   14473,
+   14474,
+   14475,
+   14500,
+   14501,
+   14502,
+   14512,
+   14513,
+   14515,
+   14580,
+   14581,
+   14582,
+   14593,
+   14596,
+   14602,
+   14691,
+   14692,
+   14696,
+   14697,
+   14703,
+   14704,
+   14705,
+   14708,
+   14709,
+   14748,
+   14750,
+   14751,
+   14753,
+   14755,
+   14756,
+   20541,
+   20542,
+   20543,
+   20544,
+   24085,
+   24119,
+   24120,
+   24121,
+   24122,
+   24126,
+   24128,
+   24130,
+   24131,
+   24133,
+   24134,
+   24136,
+   24137,
+   24138,
+   24139,
+   24141,
+   24142,
+   24143,
+   24144,
+   24145,
+   24147,
+   24150,
+   24151,
+   24153,
+   24154,
+   24155,
+   24156,
+   24157,
+   24158,
+   24160,
+   24161,
+   24162,
+   24164,
+   24165,
+   24166,
+   24167,
+   24168,
+   24169,
+   24170,
+   24171,
+   24185,
+   24186,
+   24188,
+   24222,
+   24226,
+   24229,
+   24272,
+   24276,
+   24279,
+   24298,
+   24303,
+   24305,
+   24306,
+   27144
+  ],
+  "buttock_L_rear_width_mm": 172.87136001211587,
+  "buttock_L_rear_width_p2p98_mm": 161.04549159275365,
+  "buttock_L_rear_n": 224,
+  "buttock_L_rear_centroid_mm": [
+   92.0,
+   -21.6,
+   -41.5
+  ],
+  "buttock_L_rear_y_range_mm": [
+   -115.0,
+   69.0
+  ],
+  "buttock_L_rear_z_range_mm": [
+   -68.1,
+   -20.1
+  ],
+  "P1_region_L": 0.359170850466244,
+  "buttock_R_rear_width_mm": 172.88871316763405,
+  "buttock_R_rear_width_p2p98_mm": 161.0580007670407,
+  "buttock_R_rear_n": 224,
+  "buttock_R_rear_centroid_mm": [
+   -92.0,
+   -21.6,
+   -41.5
+  ],
+  "buttock_R_rear_y_range_mm": [
+   -115.0,
+   69.0
+  ],
+  "buttock_R_rear_z_range_mm": [
+   -68.1,
+   -20.1
+  ],
+  "P1_region_R": 0.35920690471852323,
+  "P2_centers_sep_mm": 183.94614621933363,
+  "P2": 0.3821806791648754,
+  "buttock_roundness_XY": 0.7510433112295483,
+  "buttock_bbox_XY_mm": [
+   375.6,
+   184.0
+  ],
+  "buttock_silhouette_area_XY_mm2": 61083.01774712413,
+  "buttock_roundness_XZ": 0.323969100399986,
+  "buttock_bbox_XZ_mm": [
+   375.6,
+   48.0
+  ],
+  "buttock_silhouette_area_XZ_mm2": 15695.137958240308,
+  "buttock_roundness_YZ": 0.5188000985861231,
+  "buttock_bbox_YZ_mm": [
+   184.0,
+   48.0
+  ],
+  "buttock_silhouette_area_YZ_mm2": 7016.741258183849,
+  "buttock_plateau": 0.13333333333333333,
+  "buttock_cleft_mm": 40.83317171679943,
+  "buttock_cleft_z_mm": 36.77820488699226,
+  "buttock_rearmost_z_mm": -68.01718632617072,
+  "buttock_cleft_floor_z_mm": -31.238981439178453,
+  "silhouette_plateau": 0.13333333333333333,
+  "silhouette_cleft_mm": 40.83317171679943,
+  "P1_silhouette_L": 0.49999682348746743,
+  "P1_silhouette_R": 0.5000031765125325,
+  "hip_width_band_mm": 484.71976548194397,
+  "breast_L_width_mm": 172.56610170300885,
+  "breast_L_height_mm": 196.34058543306557,
+  "breast_L_depth_mm": 225.25885544391915,
+  "breast_L_width_p2p98_mm": 151.32612946449905,
+  "breast_L_height_p2p98_mm": 170.4210827779767,
+  "breast_L_centroid_chest_mm": [
+   79.1,
+   87.1,
+   -18.1
+  ],
+  "breast_R_width_mm": 168.29408439200486,
+  "breast_R_height_mm": 196.32721869267104,
+  "breast_R_depth_mm": 224.86841177860612,
+  "breast_R_width_p2p98_mm": 149.708272654883,
+  "breast_R_height_p2p98_mm": 170.41163824403586,
+  "breast_R_centroid_chest_mm": [
+   -79.2,
+   87.2,
+   -18.3
+  ],
+  "breast_center_sep_mm": 158.30461626761993,
+  "P3_width_over_sep": 1.076595850871388,
+  "P4_height_over_width": 1.1519908165991604,
+  "P4_robust_height_over_width": 1.1322052184814664,
+  "P3_robust_width_over_sep": 0.95080740289491,
+  "P4_L": 1.137770300745237,
+  "P4_R": 1.166572309430491,
+  "P8_breast_span_over_shoulder": 0.7951994046268469,
+  "P9_each_breast_over_shoulder": 0.444292601455855,
+  "nipple_L_mm": [
+   73.1,
+   67.6,
+   101.1
+  ],
+  "nipple_R_mm": [
+   -72.9,
+   67.6,
+   101.1
+  ],
+  "nipple_sep_mm": 146.0421023853174,
+  "breast_valley_depth_mm": -3.11517475321435,
+  "breast_valley_peak_z_mm": 95.61608078525435,
+  "breast_valley_center_z_mm": 98.7312555384687,
+  "breast_peak_to_peak_mm": 90.00000000000009,
+  "breast_front_profile": [
+   [
+    -135.0,
+    null
+   ],
+   [
+    -125.0,
+    -30.3
+   ],
+   [
+    -115.0,
+    78.5
+   ],
+   [
+    -105.0,
+    94.9
+   ],
+   [
+    -95.0,
+    95.6
+   ],
+   [
+    -85.0,
+    -106.3
+   ],
+   [
+    -75.0,
+    null
+   ],
+   [
+    -65.0,
+    -110.0
+   ],
+   [
+    -55.0,
+    -113.2
+   ],
+   [
+    -45.0,
+    101.3
+   ],
+   [
+    -35.0,
+    100.3
+   ],
+   [
+    -25.0,
+    99.8
+   ],
+   [
+    -15.0,
+    99.2
+   ],
+   [
+    -5.0,
+    98.3
+   ],
+   [
+    5.0,
+    98.3
+   ],
+   [
+    15.0,
+    99.2
+   ],
+   [
+    25.0,
+    99.8
+   ],
+   [
+    35.0,
+    100.3
+   ],
+   [
+    45.0,
+    101.3
+   ],
+   [
+    55.0,
+    -113.2
+   ],
+   [
+    65.0,
+    -110.0
+   ],
+   [
+    75.0,
+    null
+   ],
+   [
+    85.0,
+    -106.3
+   ],
+   [
+    95.0,
+    95.6
+   ],
+   [
+    105.0,
+    94.9
+   ],
+   [
+    115.0,
+    78.4
+   ],
+   [
+    125.0,
+    -30.3
+   ],
+   [
+    135.0,
+    -46.7
+   ]
+  ],
+  "head_width_mm": 254.97686787623962,
+  "head_height_mm": 277.7029533215886,
+  "face_width_mm": 211.74975282111635,
+  "face_height_mm": 231.96044316061375,
+  "P5_face_over_shoulder": 0.5520084326440159,
+  "face_width_eye_mm": 205.48028851571974,
+  "P5_eye_face_over_shoulder": 0.5356646253024167,
+  "eye_height_in_head_mm": 56.859390212247995,
+  "hair_width_mm": 327.3628056048563,
+  "hair_height_mm": 860.0755213300607,
+  "hair_lowest_mm": -614.624831165041,
+  "P6_hair_over_shoulder": 0.8533990090677628,
+  "P7_hair_over_face": 1.5459890802394867,
+  "P10_glasses_over_face": null,
+  "thigh_len_mm": 460.0426517345792,
+  "shin_len_mm": 476.1119030724243,
+  "leg_len_mm": 936.1545548070035,
+  "upper_arm_len_mm": 231.31903840936033,
+  "forearm_len_mm": 183.47635819107316,
+  "arm_len_mm": 414.7953966004335,
+  "torso_pelvis_to_shoulder_mm": 482.22280915267396,
+  "thigh_L_width_mm": 247.1702135705532,
+  "thigh_R_width_mm": 247.16613928664574,
+  "calf_L_width_mm": 147.99020763526738,
+  "calf_R_width_mm": 147.99092241107087,
+  "upper_arm_L_width_mm": 134.01437028197049,
+  "upper_arm_R_width_mm": 134.06981313650644,
+  "label": "GLB-v7-HEAD-29fe74f",
+  "n_body_verts": 27161
+ },
+ "poses": {
+  "base": {
+   "label": "base-HEAD",
+   "n": 27161,
+   "pelvis_align_med_mm": 1.3081130071761698e-05,
+   "pelvis_align_p90_mm": 2.0545472490658422e-05,
+   "hip_width_pose_mm": 481.3067641166249,
+   "buttock_L_rear_width_mm": 172.87135674369128,
+   "buttock_L_rear_width_p2p98_mm": 161.0454888592131,
+   "buttock_L_rear_n": 224,
+   "buttock_L_rear_centroid_mm": [
+    92.0,
+    -21.6,
+    -41.5
+   ],
+   "buttock_L_rear_y_range_mm": [
+    -115.0,
+    69.0
+   ],
+   "buttock_L_rear_z_range_mm": [
+    -68.1,
+    -20.1
+   ],
+   "P1_region_L": 0.35917084367551333,
+   "buttock_R_rear_width_mm": 172.88871556211203,
+   "buttock_R_rear_width_p2p98_mm": 161.05800265272504,
+   "buttock_R_rear_n": 224,
+   "buttock_R_rear_centroid_mm": [
+    -92.0,
+    -21.6,
+    -41.5
+   ],
+   "buttock_R_rear_y_range_mm": [
+    -115.0,
+    69.0
+   ],
+   "buttock_R_rear_z_range_mm": [
+    -68.1,
+    -20.1
+   ],
+   "P1_region_R": 0.3592069096934751,
+   "P2_centers_sep_mm": 183.94614802126767,
+   "P2": 0.3821806829087123,
+   "buttock_roundness_XY": 0.7510432726800491,
+   "buttock_bbox_XY_mm": [
+    375.6,
+    184.0
+   ],
+   "buttock_silhouette_area_XY_mm2": 61083.00711741178,
+   "buttock_roundness_XZ": 0.3239690241205704,
+   "buttock_bbox_XZ_mm": [
+    375.6,
+    48.0
+   ],
+   "buttock_silhouette_area_XZ_mm2": 15695.134004295636,
+   "buttock_roundness_YZ": 0.5188000380488287,
+   "buttock_bbox_YZ_mm": [
+    184.0,
+    48.0
+   ],
+   "buttock_silhouette_area_YZ_mm2": 7016.738057900007,
+   "buttock_plateau": 0.13333333333333333,
+   "buttock_cleft_mm": 40.83316134376873,
+   "buttock_cleft_z_mm": 36.77819772676427,
+   "buttock_rearmost_z_mm": -68.01715441299903,
+   "buttock_cleft_floor_z_mm": -31.23895668623477,
+   "silhouette_plateau": 0.13333333333333333,
+   "silhouette_cleft_mm": 40.83316134376873,
+   "P1_vs_rest_hip_L": 0.35917084367551333,
+   "P1_vs_rest_hip_R": 0.3592069096934751,
+   "P2_vs_rest_hip": 0.3821806829087123,
+   "chest_align_med_mm": 1.0522101995095111e-05,
+   "chest_align_p90_mm": 1.7013362269804932e-05,
+   "breast_L_width_mm": 172.56610348751127,
+   "breast_L_height_mm": 196.3405711229741,
+   "breast_L_width_p2p98_mm": 151.326136479099,
+   "breast_L_height_p2p98_mm": 170.42107540871515,
+   "breast_R_width_mm": 168.29407441003295,
+   "breast_R_height_mm": 196.3272044213118,
+   "breast_R_width_p2p98_mm": 149.70826255561255,
+   "breast_R_height_p2p98_mm": 170.4116256150367,
+   "breast_center_sep_mm": 158.30461453751383,
+   "P3_width_over_sep": 1.0765958367460278,
+   "P4_height_over_width": 1.1519907604528505,
+   "P3_robust_width_over_sep": 0.950807403543422,
+   "P4_robust_height_over_width": 1.1322051636512518,
+   "landmarks_stage_m": {
+    "DEF-hand.L": [
+     0.4234,
+     1.1517,
+     0.0137
+    ],
+    "DEF-hand.R": [
+     -0.4234,
+     1.1517,
+     0.0137
+    ],
+    "DEF-spine.002": [
+     0.0,
+     1.2683,
+     0.059
+    ],
+    "head": [
+     0.0001,
+     1.6161,
+     0.0166
+    ],
+    "DEF-thigh.L": [
+     0.0964,
+     1.0547,
+     0.0025
+    ],
+    "DEF-thigh.R": [
+     -0.0964,
+     1.0547,
+     0.0025
+    ],
+    "DEF-pelvis": [
+     -0.0,
+     1.0144,
+     -0.0556
+    ]
+   },
+   "base_pose_bones": 0
+  },
+  "ride": {
+   "label": "ride-HEAD",
+   "n": 27161,
+   "pelvis_align_med_mm": 17.70427090771318,
+   "pelvis_align_p90_mm": 60.654231240100515,
+   "hip_width_pose_mm": 675.2193193396221,
+   "buttock_L_rear_width_mm": 310.9732085102577,
+   "buttock_L_rear_width_p2p98_mm": 298.7955378484249,
+   "buttock_L_rear_n": 224,
+   "buttock_L_rear_centroid_mm": [
+    193.0,
+    11.2,
+    29.2
+   ],
+   "buttock_L_rear_y_range_mm": [
+    -45.7,
+    105.3
+   ],
+   "buttock_L_rear_z_range_mm": [
+    -26.9,
+    175.8
+   ],
+   "P1_region_L": 0.646101886194554,
+   "buttock_R_rear_width_mm": 270.019525138735,
+   "buttock_R_rear_width_p2p98_mm": 257.72546477856065,
+   "buttock_R_rear_n": 224,
+   "buttock_R_rear_centroid_mm": [
+    -179.6,
+    41.8,
+    -17.0
+   ],
+   "buttock_R_rear_y_range_mm": [
+    -28.5,
+    171.4
+   ],
+   "buttock_R_rear_z_range_mm": [
+    -48.8,
+    91.2
+   ],
+   "P1_region_R": 0.5610133597593819,
+   "P2_centers_sep_mm": 372.66180699037557,
+   "P2": 0.774270869064948,
+   "buttock_roundness_XY": 0.5624806109481951,
+   "buttock_bbox_XY_mm": [
+    655.9,
+    217.1
+   ],
+   "buttock_silhouette_area_XY_mm2": 100426.91939246957,
+   "buttock_roundness_XZ": 0.550127995952565,
+   "buttock_bbox_XZ_mm": [
+    655.9,
+    224.6
+   ],
+   "buttock_silhouette_area_XZ_mm2": 94638.5485646211,
+   "buttock_roundness_YZ": 0.8285388294017357,
+   "buttock_bbox_YZ_mm": [
+    217.1,
+    224.6
+   ],
+   "buttock_silhouette_area_YZ_mm2": 27452.101252165587,
+   "buttock_plateau": 0.034482758620689655,
+   "buttock_cleft_mm": 26.346620866754474,
+   "buttock_cleft_z_mm": 16.23439069726055,
+   "buttock_rearmost_z_mm": -48.83876252112867,
+   "buttock_cleft_floor_z_mm": -32.60437182386812,
+   "silhouette_plateau": 0.13333333333333333,
+   "silhouette_cleft_mm": 9.574861949680672,
+   "P1_vs_rest_hip_L": 0.646101886194554,
+   "P1_vs_rest_hip_R": 0.5610133597593819,
+   "P2_vs_rest_hip": 0.774270869064948,
+   "chest_align_med_mm": 9.276426064645921,
+   "chest_align_p90_mm": 14.790692935230688,
+   "breast_L_width_mm": 170.1617127363376,
+   "breast_L_height_mm": 188.06412397549983,
+   "breast_L_width_p2p98_mm": 147.8865500886927,
+   "breast_L_height_p2p98_mm": 169.58700730674846,
+   "breast_R_width_mm": 166.87804851672772,
+   "breast_R_height_mm": 187.63638541244396,
+   "breast_R_width_p2p98_mm": 147.84232385238843,
+   "breast_R_height_p2p98_mm": 170.75240439689335,
+   "breast_center_sep_mm": 158.6736003043293,
+   "P3_width_over_sep": 1.0620536768770519,
+   "P4_height_over_width": 1.1147067870898775,
+   "P3_robust_width_over_sep": 0.9318779978959498,
+   "P4_robust_height_over_width": 1.1508494492541455,
+   "landmarks_stage_m": {
+    "DEF-hand.L": [
+     -0.5442,
+     0.5247,
+     0.1881
+    ],
+    "DEF-hand.R": [
+     -0.5117,
+     0.465,
+     -0.1372
+    ],
+    "DEF-spine.002": [
+     -0.2619,
+     0.474,
+     0.0361
+    ],
+    "head": [
+     0.0001,
+     1.6161,
+     0.0166
+    ],
+    "DEF-thigh.L": [
+     -0.0558,
+     0.3535,
+     0.1876
+    ],
+    "DEF-thigh.R": [
+     -0.0751,
+     0.3952,
+     -0.1183
+    ],
+    "DEF-pelvis": [
+     0.008,
+     0.4277,
+     0.0113
+    ]
+   },
+   "base_pose_bones": 177
+  },
+  "ass": {
+   "label": "ass-HEAD",
+   "n": 27161,
+   "pelvis_align_med_mm": 17.70427198088995,
+   "pelvis_align_p90_mm": 60.65421780751166,
+   "hip_width_pose_mm": 675.2192273559909,
+   "buttock_L_rear_width_mm": 310.97322924825187,
+   "buttock_L_rear_width_p2p98_mm": 298.795570096651,
+   "buttock_L_rear_n": 224,
+   "buttock_L_rear_centroid_mm": [
+    193.0,
+    11.2,
+    29.2
+   ],
+   "buttock_L_rear_y_range_mm": [
+    -45.7,
+    105.3
+   ],
+   "buttock_L_rear_z_range_mm": [
+    -26.9,
+    175.8
+   ],
+   "P1_region_L": 0.6461019292814077,
+   "buttock_R_rear_width_mm": 270.0195297479019,
+   "buttock_R_rear_width_p2p98_mm": 257.7254687710412,
+   "buttock_R_rear_n": 224,
+   "buttock_R_rear_centroid_mm": [
+    -179.6,
+    41.8,
+    -17.0
+   ],
+   "buttock_R_rear_y_range_mm": [
+    -28.5,
+    171.4
+   ],
+   "buttock_R_rear_z_range_mm": [
+    -48.8,
+    91.2
+   ],
+   "P1_region_R": 0.5610133693357421,
+   "P2_centers_sep_mm": 372.6617982279278,
+   "P2": 0.7742708508594117,
+   "buttock_roundness_XY": 0.5624805036860836,
+   "buttock_bbox_XY_mm": [
+    655.9,
+    217.1
+   ],
+   "buttock_silhouette_area_XY_mm2": 100426.89684116624,
+   "buttock_roundness_XZ": 0.5501281510295011,
+   "buttock_bbox_XZ_mm": [
+    655.9,
+    224.6
+   ],
+   "buttock_silhouette_area_XZ_mm2": 94638.58723506962,
+   "buttock_roundness_YZ": 0.8285388671460313,
+   "buttock_bbox_YZ_mm": [
+    217.1,
+    224.6
+   ],
+   "buttock_silhouette_area_YZ_mm2": 27452.130608556574,
+   "buttock_plateau": 0.034482758620689655,
+   "buttock_cleft_mm": 26.346615892595523,
+   "buttock_cleft_z_mm": 16.23439806833693,
+   "buttock_rearmost_z_mm": -48.83877216029421,
+   "buttock_cleft_floor_z_mm": -32.60437409195728,
+   "silhouette_plateau": 0.13333333333333333,
+   "silhouette_cleft_mm": 9.574854458106408,
+   "P1_vs_rest_hip_L": 0.6461019292814077,
+   "P1_vs_rest_hip_R": 0.5610133693357421,
+   "P2_vs_rest_hip": 0.7742708508594117,
+   "chest_align_med_mm": 9.276422319713,
+   "chest_align_p90_mm": 14.790695052148825,
+   "breast_L_width_mm": 170.1617089236026,
+   "breast_L_height_mm": 188.06413947686963,
+   "breast_L_width_p2p98_mm": 147.88655175129767,
+   "breast_L_height_p2p98_mm": 169.5870228274827,
+   "breast_R_width_mm": 166.8780413356542,
+   "breast_R_height_mm": 187.63640147067602,
+   "breast_R_width_p2p98_mm": 147.84231902435351,
+   "breast_R_height_p2p98_mm": 170.75242026178378,
+   "breast_center_sep_mm": 158.673600230481,
+   "P3_width_over_sep": 1.062053642728502,
+   "P4_height_over_width": 1.114706917087822,
+   "P3_robust_width_over_sep": 0.931877988354997,
+   "P4_robust_height_over_width": 1.1508495677023642,
+   "landmarks_stage_m": {
+    "DEF-hand.L": [
+     0.5601,
+     0.5247,
+     -0.1654
+    ],
+    "DEF-hand.R": [
+     0.5277,
+     0.465,
+     0.1598
+    ],
+    "DEF-spine.002": [
+     0.2778,
+     0.474,
+     -0.0135
+    ],
+    "head": [
+     0.0001,
+     1.6161,
+     0.0166
+    ],
+    "DEF-thigh.L": [
+     0.0718,
+     0.3535,
+     -0.165
+    ],
+    "DEF-thigh.R": [
+     0.091,
+     0.3952,
+     0.1409
+    ],
+    "DEF-pelvis": [
+     0.008,
+     0.4277,
+     0.0113
+    ]
+   },
+   "base_pose_bones": 178
+  },
+  "amazon": {
+   "label": "amazon-HEAD",
+   "n": 27161,
+   "pelvis_align_med_mm": 33.315516916271335,
+   "pelvis_align_p90_mm": 47.19854363614128,
+   "hip_width_pose_mm": 807.2995438742155,
+   "buttock_L_rear_width_mm": 338.31605496815115,
+   "buttock_L_rear_width_p2p98_mm": 313.78064476959474,
+   "buttock_L_rear_n": 224,
+   "buttock_L_rear_centroid_mm": [
+    194.6,
+    -31.6,
+    -24.1
+   ],
+   "buttock_L_rear_y_range_mm": [
+    -117.5,
+    66.3
+   ],
+   "buttock_L_rear_z_range_mm": [
+    -69.1,
+    88.2
+   ],
+   "P1_region_L": 0.7029114896809917,
+   "buttock_R_rear_width_mm": 254.08943011989922,
+   "buttock_R_rear_width_p2p98_mm": 227.83208270030843,
+   "buttock_R_rear_n": 224,
+   "buttock_R_rear_centroid_mm": [
+    -135.3,
+    -38.6,
+    -43.3
+   ],
+   "buttock_R_rear_y_range_mm": [
+    -134.0,
+    69.1
+   ],
+   "buttock_R_rear_z_range_mm": [
+    -74.9,
+    43.5
+   ],
+   "P1_region_R": 0.5279157675641084,
+   "P2_centers_sep_mm": 329.94376090025656,
+   "P2": 0.685516566771214,
+   "buttock_roundness_XY": 0.5941021680880089,
+   "buttock_bbox_XY_mm": [
+    653.3,
+    203.1
+   ],
+   "buttock_silhouette_area_XY_mm2": 96439.31666481314,
+   "buttock_roundness_XZ": 0.46707336243373426,
+   "buttock_bbox_XZ_mm": [
+    653.3,
+    163.1
+   ],
+   "buttock_silhouette_area_XZ_mm2": 73282.89179534334,
+   "buttock_roundness_YZ": 0.8283377900199698,
+   "buttock_bbox_YZ_mm": [
+    203.1,
+    163.1
+   ],
+   "buttock_silhouette_area_YZ_mm2": 22756.722873996263,
+   "buttock_plateau": 0.07692307692307693,
+   "buttock_cleft_mm": 8.402259695736165,
+   "buttock_cleft_z_mm": 22.535919430611457,
+   "buttock_rearmost_z_mm": -74.88966085959389,
+   "buttock_cleft_floor_z_mm": -52.35374142898244,
+   "silhouette_plateau": 0.2608695652173913,
+   "silhouette_cleft_mm": -1.2452016944346362,
+   "P1_vs_rest_hip_L": 0.7029114896809917,
+   "P1_vs_rest_hip_R": 0.5279157675641084,
+   "P2_vs_rest_hip": 0.685516566771214,
+   "chest_align_med_mm": 6.437545768085637,
+   "chest_align_p90_mm": 12.490852530931445,
+   "breast_L_width_mm": 159.51436738978202,
+   "breast_L_height_mm": 196.48373752482172,
+   "breast_L_width_p2p98_mm": 143.93200172391573,
+   "breast_L_height_p2p98_mm": 174.51472415276066,
+   "breast_R_width_mm": 161.33207332835548,
+   "breast_R_height_mm": 216.84848919398618,
+   "breast_R_width_p2p98_mm": 143.8627774013936,
+   "breast_R_height_p2p98_mm": 183.79490274012863,
+   "breast_center_sep_mm": 160.2416467388618,
+   "P3_width_over_sep": 1.0011331237783825,
+   "P4_height_over_width": 1.2882556084887937,
+   "P3_robust_width_over_sep": 0.8980024387614877,
+   "P4_robust_height_over_width": 1.2450178143672195,
+   "landmarks_stage_m": {
+    "DEF-hand.L": [
+     -0.4381,
+     0.4594,
+     0.1966
+    ],
+    "DEF-hand.R": [
+     -0.1548,
+     0.6417,
+     -0.2005
+    ],
+    "DEF-spine.002": [
+     -0.2308,
+     0.5264,
+     0.0539
+    ],
+    "head": [
+     0.0001,
+     1.6161,
+     0.0166
+    ],
+    "DEF-thigh.L": [
+     0.0763,
+     0.4516,
+     0.2262
+    ],
+    "DEF-thigh.R": [
+     0.0505,
+     0.4305,
+     -0.0856
+    ],
+    "DEF-pelvis": [
+     0.1269,
+     0.4805,
+     0.0283
+    ]
+   },
+   "base_pose_bones": 177
+  },
+  "boner": {
+   "label": "boner-HEAD",
+   "n": 27161,
+   "pelvis_align_med_mm": 17.938492547741976,
+   "pelvis_align_p90_mm": 56.93936974511956,
+   "hip_width_pose_mm": 760.8150533777915,
+   "buttock_L_rear_width_mm": 317.50602212865465,
+   "buttock_L_rear_width_p2p98_mm": 301.5458464454375,
+   "buttock_L_rear_n": 224,
+   "buttock_L_rear_centroid_mm": [
+    188.5,
+    1.7,
+    30.5
+   ],
+   "buttock_L_rear_y_range_mm": [
+    -54.5,
+    76.7
+   ],
+   "buttock_L_rear_z_range_mm": [
+    -27.4,
+    182.2
+   ],
+   "P1_region_L": 0.6596749628631974,
+   "buttock_R_rear_width_mm": 286.12547554121085,
+   "buttock_R_rear_width_p2p98_mm": 272.4985905385924,
+   "buttock_R_rear_n": 224,
+   "buttock_R_rear_centroid_mm": [
+    -182.5,
+    30.6,
+    -8.7
+   ],
+   "buttock_R_rear_y_range_mm": [
+    -38.2,
+    139.5
+   ],
+   "buttock_R_rear_z_range_mm": [
+    -42.9,
+    110.3
+   ],
+   "P1_region_R": 0.5944763226424121,
+   "P2_centers_sep_mm": 370.9807814583561,
+   "P2": 0.7707782409630543,
+   "buttock_roundness_XY": 0.49952617476187683,
+   "buttock_bbox_XY_mm": [
+    675.0,
+    194.0
+   ],
+   "buttock_silhouette_area_XY_mm2": 90617.85892469567,
+   "buttock_roundness_XZ": 0.5673066697004682,
+   "buttock_bbox_XZ_mm": [
+    675.0,
+    225.1
+   ],
+   "buttock_silhouette_area_XZ_mm2": 101608.79609792045,
+   "buttock_roundness_YZ": 0.8469692289224559,
+   "buttock_bbox_YZ_mm": [
+    194.0,
+    225.1
+   ],
+   "buttock_silhouette_area_YZ_mm2": 25803.08379122417,
+   "buttock_plateau": 0.034482758620689655,
+   "buttock_cleft_mm": -1.885541207846765,
+   "buttock_cleft_z_mm": 10.862148780517792,
+   "buttock_rearmost_z_mm": -42.90809076861299,
+   "buttock_cleft_floor_z_mm": -32.0459419880952,
+   "silhouette_plateau": 0.15384615384615385,
+   "silhouette_cleft_mm": -12.198276508366371,
+   "P1_vs_rest_hip_L": 0.6596749628631974,
+   "P1_vs_rest_hip_R": 0.5944763226424121,
+   "P2_vs_rest_hip": 0.7707782409630543,
+   "chest_align_med_mm": 7.5261667116700055,
+   "chest_align_p90_mm": 13.646149334927408,
+   "breast_L_width_mm": 168.9253861442015,
+   "breast_L_height_mm": 196.13641904285348,
+   "breast_L_width_p2p98_mm": 146.7928052479831,
+   "breast_L_height_p2p98_mm": 175.53620232046444,
+   "breast_R_width_mm": 159.24536288390115,
+   "breast_R_height_mm": 196.3566478426559,
+   "breast_R_width_p2p98_mm": 143.63536925044633,
+   "breast_R_height_p2p98_mm": 179.64856434923888,
+   "breast_center_sep_mm": 157.51573022829768,
+   "P3_width_over_sep": 1.0417078616607487,
+   "P4_height_over_width": 1.1960025933082128,
+   "P3_robust_width_over_sep": 0.9219021302745231,
+   "P4_robust_height_over_width": 1.222969387467689,
+   "landmarks_stage_m": {
+    "DEF-hand.L": [
+     -0.6154,
+     0.4866,
+     0.1876
+    ],
+    "DEF-hand.R": [
+     -0.3814,
+     0.2652,
+     -0.1135
+    ],
+    "DEF-spine.002": [
+     -0.346,
+     0.4743,
+     0.0359
+    ],
+    "head": [
+     0.0001,
+     1.6161,
+     0.0166
+    ],
+    "DEF-thigh.L": [
+     -0.1164,
+     0.3838,
+     0.1844
+    ],
+    "DEF-thigh.R": [
+     -0.1456,
+     0.4231,
+     -0.1183
+    ],
+    "DEF-pelvis": [
+     -0.0697,
+     0.4691,
+     0.0123
+    ]
+   },
+   "base_pose_bones": 177
+  },
+  "cum": {
+   "label": "cum-HEAD",
+   "n": 27161,
+   "pelvis_align_med_mm": 38.13966568404514,
+   "pelvis_align_p90_mm": 58.710264332319355,
+   "hip_width_pose_mm": 855.9545864765829,
+   "buttock_L_rear_width_mm": 340.4323549674965,
+   "buttock_L_rear_width_p2p98_mm": 313.33495754773867,
+   "buttock_L_rear_n": 224,
+   "buttock_L_rear_centroid_mm": [
+    188.8,
+    0.9,
+    -79.5
+   ],
+   "buttock_L_rear_y_range_mm": [
+    -94.5,
+    92.5
+   ],
+   "buttock_L_rear_z_range_mm": [
+    -108.1,
+    -44.8
+   ],
+   "P1_region_L": 0.707308477536894,
+   "buttock_R_rear_width_mm": 208.82956453480753,
+   "buttock_R_rear_width_p2p98_mm": 186.56142781187336,
+   "buttock_R_rear_n": 224,
+   "buttock_R_rear_centroid_mm": [
+    -115.1,
+    -13.3,
+    -68.8
+   ],
+   "buttock_R_rear_y_range_mm": [
+    -104.1,
+    63.1
+   ],
+   "buttock_R_rear_z_range_mm": [
+    -113.9,
+    -29.3
+   ],
+   "P1_region_R": 0.4338803853408995,
+   "P2_centers_sep_mm": 303.88228036383845,
+   "P2": 0.6313692278018282,
+   "buttock_roundness_XY": 0.6133504551705363,
+   "buttock_bbox_XY_mm": [
+    609.0,
+    196.6
+   ],
+   "buttock_silhouette_area_XY_mm2": 88745.1032895113,
+   "buttock_roundness_XZ": 0.2786055397263024,
+   "buttock_bbox_XZ_mm": [
+    609.0,
+    84.6
+   ],
+   "buttock_silhouette_area_XZ_mm2": 34990.1937414709,
+   "buttock_roundness_YZ": 0.7342514028337056,
+   "buttock_bbox_YZ_mm": [
+    196.6,
+    84.6
+   ],
+   "buttock_silhouette_area_YZ_mm2": 12441.879711472237,
+   "buttock_plateau": 0.041666666666666664,
+   "buttock_cleft_mm": 43.15965930556668,
+   "buttock_cleft_z_mm": 62.79302036438962,
+   "buttock_rearmost_z_mm": -110.54507207200977,
+   "buttock_cleft_floor_z_mm": -47.75205170762015,
+   "silhouette_plateau": 0.0625,
+   "silhouette_cleft_mm": 20.517353665952655,
+   "P1_vs_rest_hip_L": 0.707308477536894,
+   "P1_vs_rest_hip_R": 0.4338803853408995,
+   "P2_vs_rest_hip": 0.6313692278018282,
+   "chest_align_med_mm": 38.95916662464501,
+   "chest_align_p90_mm": 65.73021907815841,
+   "breast_L_width_mm": 164.63733434588914,
+   "breast_L_height_mm": 158.13661919158707,
+   "breast_L_width_p2p98_mm": 148.30217303973703,
+   "breast_L_height_p2p98_mm": 143.36061993343787,
+   "breast_R_width_mm": 171.2207613993067,
+   "breast_R_height_mm": 157.32471133532914,
+   "breast_R_width_p2p98_mm": 152.65299928107933,
+   "breast_R_height_p2p98_mm": 142.68571633160684,
+   "breast_center_sep_mm": 179.48839320690803,
+   "P3_width_over_sep": 0.9355983686310853,
+   "P4_height_over_width": 0.939269693133275,
+   "P3_robust_width_over_sep": 0.8383694537113763,
+   "P4_robust_height_over_width": 0.9504616054916015,
+   "landmarks_stage_m": {
+    "DEF-hand.L": [
+     0.2233,
+     0.3346,
+     0.1284
+    ],
+    "DEF-hand.R": [
+     0.2429,
+     0.4225,
+     -0.1006
+    ],
+    "DEF-spine.002": [
+     0.3806,
+     0.5623,
+     -0.0071
+    ],
+    "head": [
+     0.0001,
+     1.6161,
+     0.0166
+    ],
+    "DEF-thigh.L": [
+     0.3928,
+     0.3229,
+     0.2069
+    ],
+    "DEF-thigh.R": [
+     0.2522,
+     0.2945,
+     -0.0926
+    ],
+    "DEF-pelvis": [
+     0.3058,
+     0.228,
+     0.031
+    ]
+   },
+   "base_pose_bones": 177
+  },
+  "blow": {
+   "label": "blow-HEAD",
+   "n": 27161,
+   "pelvis_align_med_mm": 25.27111270876448,
+   "pelvis_align_p90_mm": 50.35560015877813,
+   "hip_width_pose_mm": 788.3327306754595,
+   "buttock_L_rear_width_mm": 345.318433646557,
+   "buttock_L_rear_width_p2p98_mm": 319.8508664200562,
+   "buttock_L_rear_n": 224,
+   "buttock_L_rear_centroid_mm": [
+    185.0,
+    -24.7,
+    -56.2
+   ],
+   "buttock_L_rear_y_range_mm": [
+    -146.4,
+    74.0
+   ],
+   "buttock_L_rear_z_range_mm": [
+    -86.8,
+    -15.4
+   ],
+   "P1_region_L": 0.7174601708797366,
+   "buttock_R_rear_width_mm": 262.5090698075374,
+   "buttock_R_rear_width_p2p98_mm": 234.23919286765337,
+   "buttock_R_rear_n": 224,
+   "buttock_R_rear_centroid_mm": [
+    -135.9,
+    -40.8,
+    -29.8
+   ],
+   "buttock_R_rear_y_range_mm": [
+    -151.0,
+    65.8
+   ],
+   "buttock_R_rear_z_range_mm": [
+    -60.4,
+    52.2
+   ],
+   "P1_region_R": 0.545409059379574,
+   "P2_centers_sep_mm": 320.8750656587708,
+   "P2": 0.6666747471529999,
+   "buttock_roundness_XY": 0.6371722601535732,
+   "buttock_bbox_XY_mm": [
+    665.2,
+    225.0
+   ],
+   "buttock_silhouette_area_XY_mm2": 111459.80299001679,
+   "buttock_roundness_XZ": 0.3508600864816038,
+   "buttock_bbox_XZ_mm": [
+    665.2,
+    138.9
+   ],
+   "buttock_silhouette_area_XZ_mm2": 53085.22613724218,
+   "buttock_roundness_YZ": 0.6717645844071237,
+   "buttock_bbox_YZ_mm": [
+    225.0,
+    138.9
+   ],
+   "buttock_silhouette_area_YZ_mm2": 18276.34552686376,
+   "buttock_plateau": 0.07692307692307693,
+   "buttock_cleft_mm": 7.259623623291217,
+   "buttock_cleft_z_mm": 43.45358695841232,
+   "buttock_rearmost_z_mm": -86.78972625066845,
+   "buttock_cleft_floor_z_mm": -43.336139292256135,
+   "silhouette_plateau": 0.08,
+   "silhouette_cleft_mm": -1.9863769663612807,
+   "P1_vs_rest_hip_L": 0.7174601708797366,
+   "P1_vs_rest_hip_R": 0.545409059379574,
+   "P2_vs_rest_hip": 0.6666747471529999,
+   "chest_align_med_mm": 34.73554228651549,
+   "chest_align_p90_mm": 57.32592338204496,
+   "breast_L_width_mm": 200.49805340792494,
+   "breast_L_height_mm": 255.24735289902966,
+   "breast_L_width_p2p98_mm": 185.56510880680025,
+   "breast_L_height_p2p98_mm": 213.46414700824695,
+   "breast_R_width_mm": 181.4055121037382,
+   "breast_R_height_mm": 236.71002748192248,
+   "breast_R_width_p2p98_mm": 164.07863871830028,
+   "breast_R_height_p2p98_mm": 200.76471509122558,
+   "breast_center_sep_mm": 199.40898580405874,
+   "P3_width_over_sep": 0.9575886562276722,
+   "P4_height_over_width": 1.2881717396951824,
+   "P3_robust_width_over_sep": 0.8767000797764047,
+   "P4_robust_height_over_width": 1.18471691552195,
+   "landmarks_stage_m": {
+    "DEF-hand.L": [
+     0.1771,
+     0.471,
+     -0.4003
+    ],
+    "DEF-hand.R": [
+     0.5878,
+     0.4491,
+     -0.2338
+    ],
+    "DEF-spine.002": [
+     0.2634,
+     0.4172,
+     -0.2112
+    ],
+    "head": [
+     0.0001,
+     1.6161,
+     0.0166
+    ],
+    "DEF-thigh.L": [
+     -0.0489,
+     0.2525,
+     -0.1494
+    ],
+    "DEF-thigh.R": [
+     0.1351,
+     0.353,
+     0.0863
+    ],
+    "DEF-pelvis": [
+     0.0278,
+     0.3703,
+     0.0102
+    ]
+   },
+   "base_pose_bones": 177
+  }
+ }
+}

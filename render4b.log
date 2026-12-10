@@ -1,0 +1,141 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+[PoseStage] malhas de roupa: 2
+[PoseStage] aparência: 6 superfícies de pele, 7 de cabelo com albedo corrigido
+[PoseStage] sapatos escondidos: 1
+[PoseStage] dedos enrolados: 24 ossos
+[ButtockRoundness] pose base peso 0.50: 8509 vertices deslocados
+[PelvisPlaneLoader] pose base has no pelvis patch in its source file, skipping.
+[RealtimeLineart] screen-space depth outline attached to Camera3D
+[PoseStage] pose base loaded
+[RenderM2] base pelve no palco: (-0.0, 1.014449, -0.055563) frente: (-0.0, -0.119089, 0.992884)
+[RenderM2] -> base_rear_on.png (err=0)
+[RenderM2] -> base_front_on.png (err=0)
+[RenderM2] -> base_side_on.png (err=0)
+[RenderM2] -> base_rearclose_on.png (err=0)
+[PoseStage] roupa OFF
+[RenderM2] -> base_rear_off.png (err=0)
+[RenderM2] -> base_front_off.png (err=0)
+[RenderM2] -> base_side_off.png (err=0)
+[RenderM2] -> base_rearclose_off.png (err=0)
+[PoseStage] malhas de roupa: 2
+[PoseStage] base pose aplicada: 177 ossos
+[PoseStage] aparência: 6 superfícies de pele, 7 de cabelo com albedo corrigido
+[PoseStage] sapatos escondidos: 1
+[PoseStage] dedos enrolados: 24 ossos
+WARNING: Adding 'Plane_001' as child to 'PelvisPlaneAttachment' will make owner 'chars' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] attach_pelvis_plane (res://ui/menu_v2/pelvis_plane_loader.gd:137)
+         [1] _setup (res://ui/menu_v2/pose_stage.gd:337)
+         [2] _ready (res://ui/menu_v2/pose_stage.gd:263)
+         [3] _run (/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/corpo-redondo-measure4/render_measure4.gd:75)
+[PelvisPlaneLoader] pelvis patch attached for pose ride to DEF-spine
+[RealtimeLineart] screen-space depth outline attached to Camera3D
+[PoseStage] dedos enrolados: 24 ossos
+[PoseStage] masculino carregado: 177 ossos na base
+[PoseStage] peça carregada: 15 ossos na base
+[PoseStage] eixo da peça: (0.341207, 0.938272, -0.056767) (haste 0.0748 m)
+[PoseStage] pose ride loaded
+[RenderM2] ride pelve no palco: (0.007964, 0.427678, 0.01132) frente: (-0.603041, -0.791451, 0.099736)
+[RenderM2] -> ride_rear_on.png (err=0)
+[RenderM2] -> ride_rear_off.png (err=0)
+[RenderM2] -> ride_front_off.png (err=0)
+[RenderM2] -> ride_side_off.png (err=0)
+[RenderM2] -> ride_rearclose_off.png (err=0)
+[PoseStage] malhas de roupa: 2
+[PoseStage] base pose aplicada: 178 ossos
+[PoseStage] aparência: 6 superfícies de pele, 7 de cabelo com albedo corrigido
+[PoseStage] sapatos escondidos: 1
+[PoseStage] dedos enrolados: 24 ossos
+[PelvisPlaneLoader] pose ass has no pelvis patch in its source file, skipping.
+[RealtimeLineart] screen-space depth outline attached to Camera3D
+[PoseStage] dedos enrolados: 24 ossos
+[PoseStage] masculino carregado: 177 ossos na base
+[PoseStage] peça carregada: 15 ossos na base
+[PoseStage] eixo da peça: (-0.082815, 0.993562, -0.077311) (haste 0.0748 m)
+[PoseStage] pose ass loaded
+[RenderM2] ass pelve no palco: (0.007964, 0.427678, 0.01132) frente: (0.603041, -0.791451, -0.099736)
+[RenderM2] -> ass_rear_on.png (err=0)
+[RenderM2] -> ass_front_on.png (err=0)
+[PoseStage] roupa OFF
+[RenderM2] -> ass_rear_off.png (err=0)
+[RenderM2] -> ass_front_off.png (err=0)
+[PoseStage] malhas de roupa: 2
+[PoseStage] base pose aplicada: 177 ossos
+[PoseStage] amazon buttock fix aplicado: 915 verts
+[PoseStage] aparência: 6 superfícies de pele, 7 de cabelo com albedo corrigido
+[PoseStage] sapatos escondidos: 1
+[PoseStage] dedos enrolados: 24 ossos
+[ButtockRoundness] pose amazon peso 0.50: 8509 vertices deslocados
+WARNING: Adding 'pussy' as child to 'PelvisPlaneAttachment' will make owner 'chars' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] attach_pelvis_plane (res://ui/menu_v2/pelvis_plane_loader.gd:137)
+         [1] _setup (res://ui/menu_v2/pose_stage.gd:337)
+         [2] _ready (res://ui/menu_v2/pose_stage.gd:263)
+         [3] _run (/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/corpo-redondo-measure4/render_measure4.gd:75)
+[PelvisPlaneLoader] pelvis patch attached for pose amazon to DEF-spine
+[RealtimeLineart] screen-space depth outline attached to Camera3D
+[PoseStage] dedos enrolados: 24 ossos
+[PoseStage] masculino carregado: 177 ossos na base
+[PoseStage] peça carregada: 15 ossos na base
+[PoseStage] eixo da peça: (-0.125379, 0.963233, 0.237619) (haste 0.1000 m)
+[PoseStage] pose amazon loaded
+[RenderM2] amazon pelve no palco: (0.126937, 0.480496, 0.028346) frente: (-0.52805, -0.764758, -0.369199)
+[RenderM2] -> amazon_rear_on.png (err=0)
+[RenderM2] -> amazon_front_on.png (err=0)
+[PoseStage] roupa OFF
+[RenderM2] -> amazon_rear_off.png (err=0)
+[RenderM2] -> amazon_front_off.png (err=0)
+[PoseStage] malhas de roupa: 2
+[PoseStage] base pose aplicada: 177 ossos
+[PoseStage] aparência: 6 superfícies de pele, 7 de cabelo com albedo corrigido
+[PoseStage] sapatos escondidos: 1
+[PoseStage] dedos enrolados: 24 ossos
+[ButtockRoundness] pose boner peso 0.25: 8509 vertices deslocados
+[PelvisPlaneLoader] pose boner has no pelvis patch in its source file, skipping.
+[RealtimeLineart] screen-space depth outline attached to Camera3D
+[PoseStage] dedos enrolados: 24 ossos
+[PoseStage] masculino carregado: 177 ossos na base
+[PoseStage] peça carregada: 15 ossos na base
+[PoseStage] eixo da peça: (-0.041782, 0.986466, 0.158552) (haste 0.0733 m)
+[PoseStage] pose boner loaded
+[RenderM2] boner pelve no palco: (-0.069719, 0.469055, 0.012346) frente: (-0.442031, -0.890962, 0.103897)
+[RenderM2] -> boner_rear_on.png (err=0)
+[RenderM2] -> boner_front_on.png (err=0)
+[PoseStage] roupa OFF
+[RenderM2] -> boner_rear_off.png (err=0)
+[RenderM2] -> boner_front_off.png (err=0)
+[ButtockRoundness] pose cum peso 1.00: 8509 vertices deslocados
+WARNING: Adding 'pussy' as child to 'PelvisPlaneAttachment' will make owner 'chars' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] attach_pelvis_plane (res://ui/menu_v2/pelvis_plane_loader.gd:137)
+         [1] _setup (res://ui/menu_v2/pose_stage.gd:337)
+         [2] _ready (res://ui/menu_v2/pose_stage.gd:263)
+         [3] _run (/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/corpo-redondo-measure4/render_measure4.gd:75)
+[PelvisPlaneLoader] pelvis patch attached for pose cum to DEF-spine
+[RealtimeLineart] screen-space depth outline attached to Camera3D
+[PoseStage] dedos enrolados: 24 ossos
+[PoseStage] masculino carregado: 177 ossos na base
+[PoseStage] peça carregada: 15 ossos na base
+[PoseStage] eixo da peça: (0.899582, -0.288639, 0.327781) (haste 0.0939 m)
+[PoseStage] pose cum loaded
+[RenderM2] cum pelve no palco: (0.305834, 0.22804, 0.030995) frente: (-0.851957, 0.16556, -0.496749)
+[RenderM2] -> cum_front_off.png (err=0)

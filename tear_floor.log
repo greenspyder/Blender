@@ -1,0 +1,117 @@
+tris piso=52460 v7=51956; tris antigos identicos=True
+tris apos os 51956 antigos: 504 (novos esperados: 504)
+rest piso vs v7 (verts antigos): max=0.0000 mm >1mm=0
+morph piso (peso 1.0): |off| max=31.4 mm; verts movidos=2645
+morph nos 263 verts novos do piso: max=14.40 mm; >0: 155
+base piso LBS: tris=738 arestas=2214 med=15.54 p50=14.45 p90=22.72 p99=29.32 max=30.8 | >30mm:16 >40mm:0
+     30.8 mm  mid=(  -91.2,   -76.0,   -60.3)
+     30.8 mm  mid=(  -91.2,   -76.0,   -60.3)
+     30.8 mm  mid=(   91.2,   -76.0,   -60.3)
+     30.8 mm  mid=(   91.2,   -76.0,   -60.3)
+     30.5 mm  mid=( -113.1,   -74.5,   -62.9)
+     cruzando linha media na banda: 0; >10mm: 0; >20mm: 0; max=0.0 mm
+     triangulos atravessando x=0 com z<-20mm: 46
+   base piso: tris novos na banda=0/504
+base piso MORPH w=0.50: tris=852 arestas=2556 med=15.71 p50=14.95 p90=22.67 p99=29.24 max=30.5 | >30mm:12 >40mm:0
+     30.5 mm  mid=(  -95.3,   -81.7,   -73.2)
+     30.5 mm  mid=(  -95.3,   -81.7,   -73.2)
+     30.5 mm  mid=(   95.4,   -81.6,   -73.2)
+     30.5 mm  mid=(   95.4,   -81.6,   -73.2)
+     30.4 mm  mid=(  110.6,   -66.7,   -78.7)
+     cruzando linha media na banda: 0; >10mm: 0; >20mm: 0; max=0.0 mm
+     triangulos atravessando x=0 com z<-20mm: 45
+ride piso LBS: tris=359 arestas=1077 med=14.10 p50=13.04 p90=22.40 p99=32.64 max=42.1 | >30mm:16 >40mm:6
+     42.1 mm  mid=( -224.2,    20.4,   -28.3)
+     42.1 mm  mid=( -224.2,    20.4,   -28.3)
+     41.6 mm  mid=( -237.4,    39.3,   -28.7)
+     41.6 mm  mid=( -237.4,    39.3,   -28.7)
+     40.2 mm  mid=( -205.1,     3.4,   -25.9)
+     cruzando linha media na banda: 23; >10mm: 23; >20mm: 6; max=22.0 mm
+     triangulos atravessando x=0 com z<-20mm: 74
+   ride piso: tris novos na banda=0/504
+ass piso LBS: tris=359 arestas=1077 med=14.10 p50=13.04 p90=22.40 p99=32.64 max=42.1 | >30mm:16 >40mm:6
+     42.1 mm  mid=( -224.2,    20.4,   -28.3)
+     42.1 mm  mid=( -224.2,    20.4,   -28.3)
+     41.6 mm  mid=( -237.4,    39.3,   -28.7)
+     41.6 mm  mid=( -237.4,    39.3,   -28.7)
+     40.2 mm  mid=( -205.1,     3.4,   -25.9)
+     cruzando linha media na banda: 23; >10mm: 23; >20mm: 6; max=22.0 mm
+     triangulos atravessando x=0 com z<-20mm: 74
+   ass piso: tris novos na banda=0/504
+amazon piso LBS: tris=893 arestas=2679 med=17.06 p50=15.44 p90=25.78 p99=37.95 max=51.5 | >30mm:147 >40mm:16
+     51.5 mm  mid=(  237.4,   -84.8,   -32.7)
+     51.5 mm  mid=(  237.4,   -84.8,   -32.7)
+     49.0 mm  mid=(  207.0,   -92.8,   -36.9)
+     49.0 mm  mid=(  207.0,   -92.8,   -36.9)
+     45.9 mm  mid=(   15.0,   -11.7,   -29.6)
+     cruzando linha media na banda: 50; >10mm: 50; >20mm: 28; max=45.9 mm
+     triangulos atravessando x=0 com z<-20mm: 51
+   amazon piso: tris novos na banda=0/504
+amazon piso MORPH w=0.50: tris=983 arestas=2949 med=17.41 p50=15.76 p90=26.06 p99=38.37 max=52.8 | >30mm:170 >40mm:26
+     52.8 mm  mid=(  229.1,  -110.1,   -34.3)
+     52.8 mm  mid=(  229.1,  -110.1,   -34.3)
+     52.1 mm  mid=(  245.5,   -93.6,   -44.2)
+     52.1 mm  mid=(  245.5,   -93.6,   -44.2)
+     51.3 mm  mid=(  272.0,   -81.3,   -37.2)
+     cruzando linha media na banda: 61; >10mm: 61; >20mm: 40; max=50.5 mm
+     triangulos atravessando x=0 com z<-20mm: 51
+boner piso LBS: tris=316 arestas=948 med=14.40 p50=13.53 p90=22.51 p99=31.68 max=36.2 | >30mm:14 >40mm:0
+     36.2 mm  mid=( -230.2,    16.5,   -26.0)
+     36.2 mm  mid=( -230.2,    16.5,   -26.0)
+     34.9 mm  mid=( -213.8,     1.6,   -26.1)
+     34.9 mm  mid=( -213.8,     1.6,   -26.1)
+     33.5 mm  mid=( -193.7,   -10.4,   -23.8)
+     cruzando linha media na banda: 23; >10mm: 23; >20mm: 4; max=21.9 mm
+     triangulos atravessando x=0 com z<-20mm: 74
+   boner piso: tris novos na banda=0/504
+boner piso MORPH w=0.25: tris=357 arestas=1071 med=14.26 p50=13.33 p90=22.65 p99=32.06 max=36.5 | >30mm:18 >40mm:0
+     36.5 mm  mid=( -234.6,    13.9,   -31.6)
+     36.5 mm  mid=( -234.6,    13.9,   -31.6)
+     35.3 mm  mid=( -245.8,    30.4,   -28.5)
+     35.3 mm  mid=( -245.8,    30.4,   -28.5)
+     35.1 mm  mid=( -218.1,    -0.9,   -31.8)
+     cruzando linha media na banda: 25; >10mm: 25; >20mm: 5; max=26.1 mm
+     triangulos atravessando x=0 com z<-20mm: 76
+cum piso LBS: tris=13499 arestas=40497 med=8.29 p50=6.20 p90=17.48 p99=30.59 max=52.3 | >30mm:468 >40mm:60
+     52.3 mm  mid=(  193.8,   -95.7,   -50.8)
+     52.3 mm  mid=(  193.8,   -95.7,   -50.8)
+     50.0 mm  mid=(  248.3,   -59.0,   -99.6)
+     50.0 mm  mid=(  248.3,   -59.0,   -99.6)
+     48.3 mm  mid=(  216.4,   -73.2,   -97.6)
+     cruzando linha media na banda: 28; >10mm: 28; >20mm: 14; max=39.2 mm
+     triangulos atravessando x=0 com z<-20mm: 80
+   cum piso: tris novos na banda=0/504
+cum piso MORPH w=1.00: tris=13279 arestas=39837 med=8.33 p50=6.07 p90=17.84 p99=31.68 max=53.1 | >30mm:577 >40mm:76
+     53.1 mm  mid=(   21.4,   -51.9,   -26.3)
+     53.1 mm  mid=(   21.4,   -51.9,   -26.3)
+     51.7 mm  mid=(  202.6,  -105.7,   -72.7)
+     51.7 mm  mid=(  202.6,  -105.7,   -72.7)
+     49.9 mm  mid=(  258.4,   -69.5,  -125.1)
+     cruzando linha media na banda: 49; >10mm: 49; >20mm: 30; max=53.1 mm
+     triangulos atravessando x=0 com z<-20mm: 82
+blow piso LBS: tris=831 arestas=2493 med=17.47 p50=15.72 p90=26.53 p99=40.54 max=50.8 | >30mm:165 >40mm:32
+     50.8 mm  mid=(  243.6,   -91.1,   -74.5)
+     50.8 mm  mid=(  243.6,   -91.1,   -74.5)
+     49.4 mm  mid=(  211.3,   -98.2,   -77.1)
+     49.4 mm  mid=(  211.3,   -98.2,   -77.1)
+     48.5 mm  mid=(  225.4,   -78.4,   -80.2)
+     cruzando linha media na banda: 24; >10mm: 24; >20mm: 11; max=42.8 mm
+     triangulos atravessando x=0 com z<-20mm: 93
+   blow piso: tris novos na banda=0/504
+blow piso MORPH w=0.50: tris=912 arestas=2736 med=17.68 p50=16.12 p90=26.40 p99=40.56 max=51.0 | >30mm:171 >40mm:30
+     51.0 mm  mid=(  248.9,   -94.7,   -86.5)
+     51.0 mm  mid=(  248.9,   -94.7,   -86.5)
+     49.3 mm  mid=(  216.5,  -101.9,   -89.3)
+     49.3 mm  mid=(  216.5,  -101.9,   -89.3)
+     48.6 mm  mid=(  231.0,   -82.0,   -93.3)
+     cruzando linha media na banda: 40; >10mm: 40; >20mm: 20; max=42.8 mm
+     triangulos atravessando x=0 com z<-20mm: 88
+== leque do v12309 (piso) ==
+vizinhos diretos de v12309: [2796, 2802, 7512, 12292, 20792, 23137]
+  base LBS  leque: max=15.3 v2796:9.5 v2802:9.8 v7512:12.9 v12292:15.3 v20792:7.1 v23137:4.9
+  ride LBS  leque: max=88.3 v2796:47.6 v2802:59.3 v7512:19.1 v12292:88.3 v20792:78.5 v23137:49.6
+  ass LBS  leque: max=88.3 v2796:47.6 v2802:59.3 v7512:19.1 v12292:88.3 v20792:78.5 v23137:49.6
+  amazon LBS  leque: max=58.9 v2796:30.1 v2802:34.2 v7512:21.1 v12292:58.9 v20792:50.2 v23137:27.0
+  boner LBS  leque: max=83.0 v2796:43.7 v2802:54.9 v7512:19.3 v12292:83.0 v20792:73.0 v23137:45.3
+  cum LBS  leque: max=54.6 v2796:35.0 v2802:33.3 v7512:19.3 v12292:54.6 v20792:50.8 v23137:31.2
+  blow LBS  leque: max=57.9 v2796:33.0 v2802:34.0 v7512:20.4 v12292:57.9 v20792:51.2 v23137:29.3

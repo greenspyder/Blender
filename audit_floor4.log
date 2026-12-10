@@ -1,0 +1,44 @@
+pele base : verts=27161 tris=51956
+pele piso : verts=27424 tris=52460 (novos: 263 verts / 504 tris)
+G3 verts antigos: max=0.0000 mm; >1mm: 0; >0.01mm: 0
+G4 tris novos com vertice novo: 504
+G4 arestas tris novos: max=33.8 mm p99=26.2 med=16.8
+G6 buffers[0].byteLength=11373036 max_extent_bufferViews=11373036 ok=True
+== G1 raio x=0 (base vs piso), z do 1o hit em mm ==
+  y=680 base=MISS piso=-50.8
+  y=690 base=MISS piso=-50.4
+  y=700 base=MISS piso=-50.0
+  y=710 base=MISS piso=-49.6
+  y=720 base=MISS piso=-49.3
+  y=730 base=MISS piso=-48.9
+  y=740 base=MISS piso=-48.5
+  y=750 base=MISS piso=-48.1
+  y=760 base=MISS piso=-47.8
+  y=770 base=MISS piso=-47.4
+  y=780 base=MISS piso=-47.0
+  y=790 base=MISS piso=-46.6
+  y=800 base=MISS piso=-46.3
+  y=810 base=MISS piso=-45.9
+  y=820 base=MISS piso=-45.5
+  y=830 base=MISS piso=-45.1
+  y=840 base=MISS piso=-44.8
+  y=850 base=MISS piso=-44.4
+  y=860 base=MISS piso=-44.0
+  y=870 base=MISS piso=-43.6
+  y=880 base=MISS piso=-43.2
+  y=890 base=MISS piso=-42.9
+  y=900 base=MISS piso=-42.5
+  y=910 base=MISS piso=-42.1
+  y=920 base=MISS piso=-41.8
+  y=930 base=MISS piso=-41.4
+  y=940 base=MISS piso=-41.0
+  y=950 base=MISS piso=-40.6
+  y=960 base=-41.3 piso=-41.3
+G1 base MISS 28/29; piso MISS 0/29; piso z: -50.8 -> -40.6 mm
+== G2 raio x=+-15 mm, y 700-940 ==
+  x=-15: base MISS 11/13; piso MISS 0/13; piso z -60.1 -> -10.0
+  x=+15: base MISS 11/13; piso MISS 0/13; piso z -60.1 -> -9.8
+G5 base: equador=249.5 coxa=192.6 razao=1.295 traseira=-115.9 frente=100.4
+G5 piso: equador=249.5 coxa=192.6 razao=1.295 traseira=-115.9 frente=100.4
+G7 perineo (|x|<20, y 0,60-0,70, 0 verts): desloc. max=0.0000 mm
+piso verts novos: n=263 x=[-32.0, 32.0] y=[676, 955] z=[-50.9, 9.8] mm

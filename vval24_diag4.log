@@ -1,0 +1,146 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+[PoseStage] malhas de roupa: 2
+[PoseStage] base pose aplicada: 177 ossos
+[PoseStage] aparência: 6 superfícies de pele, 7 de cabelo com albedo corrigido
+[PoseStage] sapatos escondidos: 1
+[PoseStage] dedos enrolados: 24 ossos
+WARNING: Adding 'Plane_001' as child to 'PelvisPlaneAttachment' will make owner 'chars' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] attach_pelvis_plane (res://ui/menu_v2/pelvis_plane_loader.gd:137)
+         [1] _setup (res://ui/menu_v2/pose_stage.gd:337)
+         [2] _ready (res://ui/menu_v2/pose_stage.gd:263)
+         [3] _run (/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/corpo-redondo-measure4/vval24_diag4.gd:107)
+[PelvisPlaneLoader] pelvis patch attached for pose ride to DEF-spine
+[RealtimeLineart] screen-space depth outline attached to Camera3D
+[PoseStage] dedos enrolados: 24 ossos
+[PoseStage] masculino carregado: 177 ossos na base
+[PoseStage] peça carregada: 15 ossos na base
+[PoseStage] eixo da peça: (0.341207, 0.938272, -0.056767) (haste 0.0748 m)
+[PoseStage] pose ride loaded
+[PoseStage] affordances OFF
+[PoseStage] roupa OFF
+[Diag] === ossos da peca (t0) ===
+[Diag] bone 0 root parent=- world=(-0.030134, 0.245797, -0.007827)
+[Diag] bone 1 ORG-Bone parent=root world=(-0.020517, 0.235631, 0.008014)
+[Diag] bone 2 ORG-Bone.002 parent=ORG-Bone world=(0.004994, 0.305783, 0.00377)
+[Diag] bone 3 ORG-Bone.001 parent=ORG-Bone.002 world=(0.04511, 0.37476, 0.01052)
+[Diag] bone 4 Bone parent=root world=(-0.020516, 0.235631, 0.008014)
+[Diag] bone 5 Bone.002 parent=Bone world=(0.004994, 0.305783, 0.00377)
+[Diag] bone 6 Bone.001 parent=Bone.002 world=(0.04511, 0.37476, 0.01052)
+[Diag] bone 7 tweak_Bone.001 parent=Bone.001 world=(0.04511, 0.37476, 0.01052)
+[Diag] bone 8 tweak_Bone.003 parent=Bone.001 world=(0.121981, 0.448004, -0.004742)
+[Diag] bone 9 tweak_Bone.002 parent=Bone.002 world=(0.004994, 0.305783, 0.00377)
+[Diag] bone 10 tweak_Bone parent=Bone world=(-0.020516, 0.235631, 0.008014)
+[Diag] bone 11 DEF-Bone parent=root world=(-0.020517, 0.235631, 0.008014)
+[Diag] bone 12 DEF-Bone.002 parent=DEF-Bone world=(0.004994, 0.305783, 0.00377)
+[Diag] bone 13 DEF-Bone.001 parent=DEF-Bone.002 world=(0.04511, 0.37476, 0.01052)
+[Diag] bone 14 balls.bone parent=root world=(-0.000161, 0.213961, 0.003589)
+[Diag] meshtip vi=382 surf=1 mesh=penis_001 tip=(-0.014769, 0.445027, 0.013019) along=191.9
+[Diag] meshtip peso k=0 bone=DEF-Bone.001 w=1.000
+[Diag] meshtip peso k=1 bone=root w=0.000
+[Diag] meshtip peso k=2 bone=root w=0.000
+[Diag] meshtip peso k=3 bone=root w=0.000
+[Diag] DEF-Bone.001 parent=DEF-Bone.002 global_rot=(0.355555, -0.679351, 0.265511, 0.584437) global_pos=(0.04511, 0.37476, 0.01052)
+[Diag] parent global_rot=(0.243219, 0.837368, 0.214763, -0.439928)
+[Diag][ph 0.00] her_pelvis=(-0.008536, 0.478038, 0.006739) anchor=(0.035315, 0.431971, 0.005133) | axis=(0.426564, 0.904311, 0.016287) canal=(-0.689249, 0.724085, 0.025234) glans=(-0.648371, 0.760843, 0.027067) len=92.4 mm
+[Diag][ph 0.00] angulos: glande-canal=3.2 eixo-canal=68.8 eixo-glande=65.7 | tip atual: tip dist=17.5 sign=+13.4 -> FORA
+[Diag][ph 0.00] skin verts=53769
+[Diag][ph 0.00] --- varredura 1: glande -> canal ---
+[Diag][ph 0.00] f=0.000 dir=(-0.648371, 0.760843, 0.027067) tip dist=17.5 sign=+13.4 -> FORA
+[Diag][ph 0.00] f=0.125 dir=(-0.653591, 0.756372, 0.026842) tip dist=18.1 sign=+13.9 -> FORA
+[Diag][ph 0.00] f=0.250 dir=(-0.65878, 0.751865, 0.026616) tip dist=18.8 sign=+14.4 -> FORA
+[Diag][ph 0.00] f=0.375 dir=(-0.663937, 0.747323, 0.026389) tip dist=19.2 sign=+10.8 -> FORA
+[Diag][ph 0.00] f=0.500 dir=(-0.669063, 0.742745, 0.02616) tip dist=19.5 sign=+11.4 -> FORA
+[Diag][ph 0.00] f=0.625 dir=(-0.674158, 0.738132, 0.025931) tip dist=19.7 sign=+12.0 -> FORA
+[Diag][ph 0.00] f=0.750 dir=(-0.679221, 0.733484, 0.0257) tip dist=20.0 sign=+12.6 -> FORA
+[Diag][ph 0.00] f=0.875 dir=(-0.684251, 0.728802, 0.025467) tip dist=20.3 sign=+13.2 -> FORA
+[Diag][ph 0.00] f=1.000 dir=(-0.689249, 0.724085, 0.025234) tip dist=20.6 sign=+13.8 -> FORA
+[Diag][ph 0.00] --- varredura 2: peca inteira -> canal ---
+[Diag][ph 0.00] th=0 tip tip dist=17.5 sign=+13.4 -> FORA | st150 dist=44.0 sign=+14.0 -> FORA | st180 dist=50.2 sign=-33.7 -> DENTRO | st210 dist=60.5 sign=-57.0 -> DENTRO
+[Diag][ph 0.00] th=10 tip tip dist=50.3 sign=+48.3 -> FORA | st150 dist=18.3 sign=+8.4 -> FORA | st180 dist=21.9 sign=-11.9 -> DENTRO | st210 dist=35.8 sign=-31.5 -> DENTRO
+[Diag][ph 0.00] th=20 tip tip dist=70.9 sign=-70.6 -> DENTRO | st150 dist=3.2 sign=-2.2 -> DENTRO | st180 dist=20.8 sign=+13.5 -> FORA | st210 dist=11.5 sign=-0.1 -> DENTRO
+[Diag][ph 0.00] th=30 tip tip dist=47.3 sign=-46.5 -> DENTRO | st150 dist=20.6 sign=-20.5 -> DENTRO | st180 dist=42.0 sign=+40.4 -> FORA | st210 dist=37.9 sign=+37.5 -> FORA
+[Diag][ph 0.00] th=40 tip tip dist=20.1 sign=-18.0 -> DENTRO | st150 dist=38.7 sign=-31.6 -> DENTRO | st180 dist=61.8 sign=-61.4 -> DENTRO | st210 dist=66.7 sign=-66.3 -> DENTRO
+[Diag][ph 0.00] th=50 tip tip dist=12.9 sign=+11.8 -> FORA | st150 dist=24.3 sign=-22.3 -> DENTRO | st180 dist=39.2 sign=-38.3 -> DENTRO | st210 dist=58.6 sign=-54.9 -> DENTRO
+[Diag][ph 0.00] th=60 tip tip dist=47.6 sign=+47.6 -> FORA | st150 dist=4.2 sign=+1.4 -> FORA | st180 dist=15.4 sign=-11.4 -> DENTRO | st210 dist=30.6 sign=-27.8 -> DENTRO
+[Diag][ph 0.25] her_pelvis=(0.007964, 0.427678, 0.01132) anchor=(0.046027, 0.376704, 0.010555) | axis=(0.426564, 0.904311, 0.016287) canal=(-0.598269, 0.801205, 0.012028) glans=(-0.648371, 0.760843, 0.027067) len=92.4 mm
+[Diag][ph 0.25] angulos: glande-canal=3.8 eixo-canal=62.0 eixo-glande=65.7 | tip atual: tip dist=5.9 sign=-3.3 -> DENTRO
+[Diag][ph 0.25] skin verts=53769
+[Diag][ph 0.25] --- varredura 1: glande -> canal ---
+[Diag][ph 0.25] f=0.000 dir=(-0.648371, 0.760843, 0.027067) tip dist=5.9 sign=-3.3 -> DENTRO
+[Diag][ph 0.25] f=0.125 dir=(-0.642259, 0.766074, 0.025192) tip dist=5.6 sign=-2.6 -> DENTRO
+[Diag][ph 0.25] f=0.250 dir=(-0.636103, 0.771252, 0.023316) tip dist=5.5 sign=-1.8 -> DENTRO
+[Diag][ph 0.25] f=0.375 dir=(-0.629903, 0.776378, 0.021438) tip dist=5.4 sign=-1.1 -> DENTRO
+[Diag][ph 0.25] f=0.500 dir=(-0.62366, 0.781451, 0.019558) tip dist=5.5 sign=-0.3 -> DENTRO
+[Diag][ph 0.25] f=0.625 dir=(-0.617375, 0.78647, 0.017677) tip dist=5.4 sign=-0.6 -> DENTRO
+[Diag][ph 0.25] f=0.750 dir=(-0.611048, 0.791436, 0.015795) tip dist=5.2 sign=+0.2 -> FORA
+[Diag][ph 0.25] f=0.875 dir=(-0.604679, 0.796348, 0.013912) tip dist=5.2 sign=+0.9 -> FORA
+[Diag][ph 0.25] f=1.000 dir=(-0.598269, 0.801205, 0.012028) tip dist=5.2 sign=+1.7 -> FORA
+[Diag][ph 0.25] --- varredura 2: peca inteira -> canal ---
+[Diag][ph 0.25] th=0 tip tip dist=5.9 sign=-3.3 -> DENTRO | st150 dist=31.9 sign=-19.3 -> DENTRO | st180 dist=45.2 sign=-44.9 -> DENTRO | st210 dist=59.3 sign=-58.8 -> DENTRO
+[Diag][ph 0.25] th=10 tip tip dist=19.4 sign=-19.1 -> DENTRO | st150 dist=13.7 sign=-3.5 -> DENTRO | st180 dist=17.4 sign=-14.4 -> DENTRO | st210 dist=31.6 sign=+30.4 -> FORA
+[Diag][ph 0.25] th=20 tip tip dist=32.0 sign=-31.0 -> DENTRO | st150 dist=21.9 sign=+17.5 -> FORA | st180 dist=16.9 sign=-16.4 -> DENTRO | st210 dist=8.9 sign=+4.6 -> FORA
+[Diag][ph 0.25] th=30 tip tip dist=45.8 sign=-45.4 -> DENTRO | st150 dist=43.7 sign=+34.8 -> FORA | st180 dist=39.1 sign=-25.7 -> DENTRO | st210 dist=16.7 sign=-16.1 -> DENTRO
+[Diag][ph 0.25] th=40 tip tip dist=41.9 sign=-41.7 -> DENTRO | st150 dist=68.4 sign=+47.3 -> FORA | st180 dist=53.4 sign=-52.9 -> DENTRO | st210 dist=26.1 sign=-25.2 -> DENTRO
+[Diag][ph 0.25] th=50 tip tip dist=7.5 sign=-5.6 -> DENTRO | st150 dist=50.5 sign=-50.0 -> DENTRO | st180 dist=65.7 sign=-65.5 -> DENTRO | st210 dist=38.7 sign=-38.3 -> DENTRO
+[Diag][ph 0.25] th=60 tip tip dist=31.1 sign=+30.6 -> FORA | st150 dist=28.2 sign=-26.6 -> DENTRO | st180 dist=40.8 sign=-39.7 -> DENTRO | st210 dist=55.1 sign=-54.8 -> DENTRO
+[Diag][ph 0.50] her_pelvis=(0.022884, 0.37668, 0.016018) anchor=(0.05461, 0.321534, 0.016104) | axis=(0.426564, 0.904311, 0.016287) canal=(-0.498673, 0.866789, -0.001352) glans=(-0.648371, 0.760843, 0.027067) len=92.4 mm
+[Diag][ph 0.50] angulos: glande-canal=10.6 eixo-canal=55.2 eixo-glande=65.7 | tip atual: tip dist=23.9 sign=+7.3 -> FORA
+[Diag][ph 0.50] skin verts=53769
+[Diag][ph 0.50] --- varredura 1: glande -> canal ---
+[Diag][ph 0.50] f=0.000 dir=(-0.648371, 0.760843, 0.027067) tip dist=23.9 sign=+7.3 -> FORA
+[Diag][ph 0.50] f=0.125 dir=(-0.630781, 0.775603, 0.023546) tip dist=24.8 sign=+8.9 -> FORA
+[Diag][ph 0.50] f=0.250 dir=(-0.612851, 0.789945, 0.020012) tip dist=25.8 sign=+10.5 -> FORA
+[Diag][ph 0.50] f=0.375 dir=(-0.594589, 0.803861, 0.016467) tip dist=27.0 sign=+12.1 -> FORA
+[Diag][ph 0.50] f=0.500 dir=(-0.576007, 0.817343, 0.012913) tip dist=28.3 sign=+13.6 -> FORA
+[Diag][ph 0.50] f=0.625 dir=(-0.557114, 0.830383, 0.009353) tip dist=29.6 sign=+15.1 -> FORA
+[Diag][ph 0.50] f=0.750 dir=(-0.537921, 0.842976, 0.005787) tip dist=31.1 sign=+16.5 -> FORA
+[Diag][ph 0.50] f=0.875 dir=(-0.518437, 0.855113, 0.002218) tip dist=32.6 sign=+17.9 -> FORA
+[Diag][ph 0.50] f=1.000 dir=(-0.498673, 0.866789, -0.001352) tip dist=34.2 sign=+19.3 -> FORA
+[Diag][ph 0.50] --- varredura 2: peca inteira -> canal ---
+[Diag][ph 0.50] th=0 tip tip dist=23.9 sign=+7.3 -> FORA | st150 dist=24.2 sign=+16.1 -> FORA | st180 dist=42.6 sign=+40.4 -> FORA | st210 dist=67.9 sign=+66.9 -> FORA
+[Diag][ph 0.50] th=10 tip tip dist=18.4 sign=-17.9 -> DENTRO | st150 dist=1.6 sign=+0.7 -> FORA | st180 dist=24.1 sign=+24.0 -> FORA | st210 dist=48.9 sign=+48.6 -> FORA
+[Diag][ph 0.50] th=20 tip tip dist=10.5 sign=+6.9 -> FORA | st150 dist=15.8 sign=-12.8 -> DENTRO | st180 dist=8.5 sign=+5.6 -> FORA | st210 dist=29.8 sign=+9.4 -> FORA
+[Diag][ph 0.50] th=30 tip tip dist=16.1 sign=-14.7 -> DENTRO | st150 dist=32.6 sign=-32.2 -> DENTRO | st180 dist=3.5 sign=-2.9 -> DENTRO | st210 dist=14.4 sign=-14.0 -> DENTRO
+[Diag][ph 0.50] th=40 tip tip dist=41.8 sign=-41.4 -> DENTRO | st150 dist=41.0 sign=-40.9 -> DENTRO | st180 dist=14.2 sign=-14.1 -> DENTRO | st210 dist=14.5 sign=+13.5 -> FORA
+[Diag][ph 0.50] th=50 tip tip dist=14.4 sign=-14.4 -> DENTRO | st150 dist=53.6 sign=-53.5 -> DENTRO | st180 dist=28.6 sign=-28.5 -> DENTRO | st210 dist=8.6 sign=-4.8 -> DENTRO
+[Diag][ph 0.50] th=60 tip tip dist=20.6 sign=+20.1 -> FORA | st150 dist=52.7 sign=-51.0 -> DENTRO | st180 dist=47.0 sign=-46.5 -> DENTRO | st210 dist=29.3 sign=-29.2 -> DENTRO
+[Diag][ph 0.75] her_pelvis=(0.006383, 0.427041, 0.011437) anchor=(0.044446, 0.376067, 0.010671) | axis=(0.426564, 0.904311, 0.016287) canal=(-0.598269, 0.801205, 0.012028) glans=(-0.648371, 0.760843, 0.027067) len=92.4 mm
+[Diag][ph 0.75] angulos: glande-canal=3.8 eixo-canal=62.0 eixo-glande=65.7 | tip atual: tip dist=6.1 sign=-1.5 -> DENTRO
+[Diag][ph 0.75] skin verts=53769
+[Diag][ph 0.75] --- varredura 1: glande -> canal ---
+[Diag][ph 0.75] f=0.000 dir=(-0.648371, 0.760843, 0.027067) tip dist=6.1 sign=-1.5 -> DENTRO
+[Diag][ph 0.75] f=0.125 dir=(-0.642259, 0.766074, 0.025192) tip dist=5.8 sign=-0.8 -> DENTRO
+[Diag][ph 0.75] f=0.250 dir=(-0.636103, 0.771252, 0.023316) tip dist=5.6 sign=-0.0 -> DENTRO
+[Diag][ph 0.75] f=0.375 dir=(-0.629903, 0.776378, 0.021438) tip dist=5.6 sign=+0.7 -> FORA
+[Diag][ph 0.75] f=0.500 dir=(-0.62366, 0.781451, 0.019558) tip dist=5.6 sign=+1.5 -> FORA
+[Diag][ph 0.75] f=0.625 dir=(-0.617375, 0.78647, 0.017677) tip dist=5.7 sign=+2.2 -> FORA
+[Diag][ph 0.75] f=0.750 dir=(-0.611048, 0.791436, 0.015795) tip dist=5.9 sign=+3.0 -> FORA
+[Diag][ph 0.75] f=0.875 dir=(-0.604679, 0.796348, 0.013912) tip dist=6.2 sign=+3.7 -> FORA
+[Diag][ph 0.75] f=1.000 dir=(-0.598269, 0.801205, 0.012028) tip dist=6.6 sign=+4.5 -> FORA
+[Diag][ph 0.75] --- varredura 2: peca inteira -> canal ---
+[Diag][ph 0.75] th=0 tip tip dist=6.1 sign=-1.5 -> DENTRO | st150 dist=32.8 sign=-25.5 -> DENTRO | st180 dist=46.4 sign=-46.0 -> DENTRO | st210 dist=59.9 sign=-59.5 -> DENTRO
+[Diag][ph 0.75] th=10 tip tip dist=18.7 sign=-18.3 -> DENTRO | st150 dist=15.8 sign=-8.7 -> DENTRO | st180 dist=18.1 sign=-15.5 -> DENTRO | st210 dist=31.5 sign=+29.5 -> FORA
+[Diag][ph 0.75] th=20 tip tip dist=31.1 sign=-30.0 -> DENTRO | st150 dist=17.8 sign=+14.8 -> FORA | st180 dist=13.8 sign=-13.7 -> DENTRO | st210 dist=9.1 sign=+7.6 -> FORA
+[Diag][ph 0.75] th=30 tip tip dist=44.3 sign=-43.9 -> DENTRO | st150 dist=39.1 sign=+31.2 -> FORA | st180 dist=35.5 sign=-29.6 -> DENTRO | st210 dist=16.1 sign=-15.2 -> DENTRO
+[Diag][ph 0.75] th=40 tip tip dist=42.2 sign=-42.0 -> DENTRO | st150 dist=63.6 sign=+43.9 -> FORA | st180 dist=52.5 sign=-52.0 -> DENTRO | st210 dist=25.3 sign=-24.2 -> DENTRO
+[Diag][ph 0.75] th=50 tip tip dist=7.8 sign=-6.0 -> DENTRO | st150 dist=51.2 sign=-50.8 -> DENTRO | st180 dist=64.6 sign=-64.3 -> DENTRO | st210 dist=37.3 sign=-36.9 -> DENTRO
+[Diag][ph 0.75] th=60 tip tip dist=30.6 sign=+30.1 -> FORA | st150 dist=29.0 sign=-27.3 -> DENTRO | st180 dist=41.5 sign=-40.4 -> DENTRO | st210 dist=55.4 sign=-55.1 -> DENTRO
+[Diag] done ride
