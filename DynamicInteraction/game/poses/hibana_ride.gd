@@ -205,6 +205,8 @@ const CHANNELS := [
 		"peak_rot": Vector3(0.586, 0.520, 0.958),
 		"amp_pos": Vector3(0.00000, 0.00000, 0.00000),
 		"peak_pos": Vector3(0.500, 0.500, 0.500),
+		"amp_scale": Vector3(0.10365, 0.20499, 0.05950),
+		"peak_scale": Vector3(0.462, 0.943, 0.399),
 	},
 	{
 		"bone": "DEF-upper_arm.L", "label": "upper_arm_l",
@@ -226,6 +228,8 @@ const CHANNELS := [
 		"peak_rot": Vector3(0.922, 0.500, 0.500),
 		"amp_pos": Vector3(0.00000, 0.00000, 0.00000),
 		"peak_pos": Vector3(0.500, 0.500, 0.500),
+		"amp_scale": Vector3(0.06293, 0.11044, 0.06182),
+		"peak_scale": Vector3(0.893, 0.394, 0.893),
 	},
 	{
 		"bone": "DEF-forearm.L.001", "label": "forearm_l_001",
@@ -247,6 +251,15 @@ const CHANNELS := [
 		"peak_rot": Vector3(0.500, 0.228, 0.500),
 		"amp_pos": Vector3(0.00000, 0.00000, 0.00000),
 		"peak_pos": Vector3(0.500, 0.500, 0.500),
+	},
+	{
+		"bone": "DEF-spine.001", "label": "spine_001",
+		"amp_rot": Vector3(0.00000, 0.00000, 0.00000),
+		"peak_rot": Vector3(0.500, 0.500, 0.500),
+		"amp_pos": Vector3(0.00000, 0.00000, 0.00000),
+		"peak_pos": Vector3(0.500, 0.500, 0.500),
+		"amp_scale": Vector3(0.05733, 0.11823, 0.05733),
+		"peak_scale": Vector3(0.028, 0.532, 0.028),
 	},
 ]
 
@@ -287,7 +300,12 @@ func sample(t: float) -> Dictionary:
 			_chan_dev(phase, ch["amp_pos"].y, ch["peak_pos"].y),
 			_chan_dev(phase, ch["amp_pos"].z, ch["peak_pos"].z)
 		)
-		out[ch["bone"]] = {"rot": rot, "pos": pos}
+		var scale := Vector3(
+			1.0 + _chan_dev(phase, ch.get("amp_scale", Vector3.ZERO).x, ch.get("peak_scale", Vector3(0.5, 0.5, 0.5)).x),
+			1.0 + _chan_dev(phase, ch.get("amp_scale", Vector3.ZERO).y, ch.get("peak_scale", Vector3(0.5, 0.5, 0.5)).y),
+			1.0 + _chan_dev(phase, ch.get("amp_scale", Vector3.ZERO).z, ch.get("peak_scale", Vector3(0.5, 0.5, 0.5)).z)
+		)
+		out[ch["bone"]] = {"rot": rot, "pos": pos, "scale": scale}
 	return out
 
 ## Ossos dirigidos por esta pose, na ordem dos canais.
