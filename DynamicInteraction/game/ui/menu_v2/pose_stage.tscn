@@ -107,6 +107,15 @@ offset_right = -16.0
 offset_bottom = 344.0
 text = "Animação: ON"
 
+[node name="SpeedButton" type="Button" parent="CanvasLayer"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -216.0
+offset_top = 352.0
+offset_right = -16.0
+offset_bottom = 392.0
+text = "Velocidade: 1×"
+
 [node name="StatusLabel" type="Label" parent="CanvasLayer"]
 anchor_top = 1.0
 anchor_right = 1.0

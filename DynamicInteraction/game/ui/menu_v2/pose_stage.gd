@@ -123,6 +123,13 @@ var _cam_locked := false
 ## um tempo (no V30 a cabeça para antes do fluido) — com o botão o Lucas
 ## controla se ela se move ou fica parada.
 var _motion_on := true
+## Velocidade da animação: fator do tempo (1,0 = normal; 0,5 = metade;
+## 0,25 = um quarto). O botão "Velocidade" troca entre eles. Vale para
+## qualquer pose (a animação dela pode ser ligada/desligada ou ficar
+## mais lenta — Lucas, 2026-12-09 23:25).
+const MOTION_SPEEDS := [1.0, 0.5, 0.25]
+var _motion_speed_idx := 0
+var _motion_speed := 1.0
 ## Affordance (bolinha azul + linha branca): camada visual dos locais
 ## interagíveis; não move ossos nem toca no Active Body.
 var _affordances: Node = null
@@ -179,6 +186,7 @@ var _piece_slider: HSlider = null
 @onready var _zoom_out_button: Button = $CanvasLayer/ZoomOutButton
 @onready var _lock_button: Button = $CanvasLayer/LockButton
 @onready var _anim_button: Button = $CanvasLayer/AnimButton
+@onready var _speed_button: Button = $CanvasLayer/SpeedButton
 
 
 func _ready() -> void:
@@ -191,6 +199,7 @@ func _ready() -> void:
 	_zoom_out_button.pressed.connect(_on_zoom_out_pressed)
 	_lock_button.pressed.connect(_on_lock_pressed)
 	_anim_button.pressed.connect(_on_anim_pressed)
+	_speed_button.pressed.connect(_on_speed_pressed)
 	# Luz vindo da frente e de cima, para a personagem não ficar escura.
 	_light.rotation_degrees = Vector3(-50.0, 30.0, 0.0)
 	var pose_id := str(get_meta("pose_id", ""))
@@ -205,7 +214,7 @@ func _process(delta: float) -> void:
 	if _pose == null or _skeleton == null:
 		return
 	if _motion_on:
-		_time += delta
+		_time += delta * _motion_speed
 		_drive_motion()
 	_update_camera()
 	_update_status()
@@ -952,6 +961,23 @@ func _on_anim_pressed() -> void:
 	_motion_on = not _motion_on
 	_anim_button.text = "Animação: ON" if _motion_on else "Animação: OFF"
 	print("[PoseStage] animação %s" % ("ON" if _motion_on else "OFF"))
+
+
+## Botão "Velocidade": troca a velocidade da animação (1× -> 0,5× ->
+## 0,25× -> 1×). A animação fica mais lenta sem parar.
+func _on_speed_pressed() -> void:
+	_motion_speed_idx = (_motion_speed_idx + 1) % MOTION_SPEEDS.size()
+	_motion_speed = float(MOTION_SPEEDS[_motion_speed_idx])
+	_speed_button.text = "Velocidade: %s×" % _speed_text(_motion_speed)
+	print("[PoseStage] velocidade %s×" % _speed_text(_motion_speed))
+
+
+func _speed_text(speed: float) -> String:
+	if speed >= 0.99:
+		return "1"
+	if speed >= 0.49:
+		return "0,5"
+	return "0,25"
 
 
 func _blender_to_godot(v: Vector3) -> Vector3:
