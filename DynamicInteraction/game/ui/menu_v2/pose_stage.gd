@@ -55,7 +55,7 @@ const DEFAULT_DIST := 2.4
 ## Nas poses frontais a personagem já olha para a câmera — sem corte.
 const N2_CYCLE_S := 20.0
 const N2_CUT_S := 4.0
-const N2_DIST_FWD := 0.70
+const N2_DIST_FWD := 0.80
 const N2_DIST_SIDE := 0.40
 const N2_EYE_DROP := 0.12
 
@@ -71,6 +71,9 @@ var _main_eye := DEFAULT_EYE
 var _main_look := DEFAULT_LOOK
 var _n2_applies := false
 var _in_n2_cut := false
+## Olhar para trás ligado por padrão (o corte N2); o botão "Olhar" no
+## canto superior direito desliga/liga (embaixo do botão "Roupa").
+var _lookback_on: bool = true
 var _bone_index: Dictionary = {}
 ## Postura base local por osso ({osso: {"rot": Quaternion, "pos": Vector3,
 ## "scale"?: Vector3}}), aplicada em _apply_base_pose(); o movimento soma
@@ -88,11 +91,13 @@ var _clothes_meshes: Array[MeshInstance3D] = []
 @onready var _status_label: Label = $CanvasLayer/StatusLabel
 @onready var _back_button: Button = $CanvasLayer/BackButton
 @onready var _clothes_button: Button = $CanvasLayer/ClothesButton
+@onready var _lookback_button: Button = $CanvasLayer/LookBackButton
 
 
 func _ready() -> void:
 	_back_button.pressed.connect(_on_back_pressed)
 	_clothes_button.pressed.connect(_on_clothes_pressed)
+	_lookback_button.pressed.connect(_on_lookback_pressed)
 	# Luz vindo da frente e de cima, para a personagem não ficar escura.
 	_light.rotation_degrees = Vector3(-50.0, 30.0, 0.0)
 	var pose_id := str(get_meta("pose_id", ""))
@@ -348,6 +353,24 @@ func _face_for(framing: Dictionary) -> String:
 	return "back"
 
 
+## AABB dos ossos da pose no espaço do palco (para enquadrar a câmera
+## na personagem de verdade). Os ossos são os da pose (_bone_index);
+## a margem no enquadramento cobre a malha além dos ossos.
+func _skeleton_aabb() -> AABB:
+	var aabb := AABB()
+	var first := true
+	for bone_name in _bone_index.keys():
+		var idx := int(_bone_index[bone_name])
+		var xf: Transform3D = _skeleton.get_bone_global_pose(idx)
+		var p: Vector3 = _skeleton.global_transform * xf.origin
+		if first:
+			aabb = AABB(p, Vector3.ZERO)
+			first = false
+		else:
+			aabb = aabb.expand(p)
+	return aabb
+
+
 func _frame_camera() -> void:
 	var eye := DEFAULT_EYE
 	var look := DEFAULT_LOOK
@@ -367,10 +390,28 @@ func _frame_camera() -> void:
 			var face := _face_for(framing)
 			var zoom := float(framing.get("zoom", 1.0))
 			var height := float(framing.get("height", 0.10))
-			var dist := DEFAULT_DIST / maxf(zoom, 0.1)
 			var side := 1.0 if face == "front" else -1.0
-			eye = Vector3(0.0, 1.0 + height, side * dist)
-			look = Vector3(0.0, 1.0, 0.0)
+			# Enquadra a AABB da pose: a câmera fica na frente/atrás,
+			# olhando para o centro da personagem, à distância que cabe
+			# a altura e a largura dela no quadro (com margem para a
+			# malha além dos ossos). Antes era um ponto fixo (0,1,0) e
+			# uma distância fixa (2,4/zoom) para todas as poses — por
+			# isso umas ficavam longe demais e outras perto demais.
+			var aabb := _skeleton_aabb()
+			var center := aabb.get_center()
+			var half_h := maxf(aabb.size.y * 0.5, 0.1)
+			var half_w := maxf(aabb.size.x * 0.5, 0.1)
+			var vp_size := _camera.get_viewport().get_visible_rect().size
+			var aspect := 16.0 / 9.0
+			if vp_size.x > 0.0 and vp_size.y > 0.0:
+				aspect = vp_size.aspect()
+			var fov_rad := deg_to_rad(_camera.fov * 0.5)
+			var dist_h := half_h / tan(fov_rad)
+			var dist_w := half_w / (tan(fov_rad) * maxf(aspect, 0.1))
+			var dist := maxf(dist_h, dist_w) * 1.2 / maxf(zoom, 0.1)
+			dist += aabb.size.z * 0.5
+			eye = Vector3(center.x, center.y + height, center.z + side * dist)
+			look = Vector3(center.x, center.y + height, center.z)
 	_camera.position = eye
 	_camera.look_at(look, Vector3.UP)
 	# N2: guarda a câmera principal e decide se o corte vale nesta pose
@@ -388,7 +429,11 @@ func _frame_camera() -> void:
 ## fora da janela, volta à câmera principal. É um corte (troca
 ## instantânea), não um movimento de câmera.
 func _update_n2_camera() -> void:
-	if not _n2_applies:
+	if not _n2_applies or not _lookback_on:
+		if _in_n2_cut:
+			_camera.position = _main_eye
+			_camera.look_at(_main_look, Vector3.UP)
+			_in_n2_cut = false
 		return
 	if fmod(_time, N2_CYCLE_S) >= N2_CUT_S:
 		if _in_n2_cut:
@@ -487,6 +532,13 @@ func _on_clothes_pressed() -> void:
 		mesh_instance.visible = _clothes_on
 	_clothes_button.text = "Roupa: ON" if _clothes_on else "Roupa: OFF"
 	print("[PoseStage] roupa %s" % ("ON" if _clothes_on else "OFF"))
+
+
+## Olhar para trás (N2): liga/desliga o corte para o close do rosto.
+func _on_lookback_pressed() -> void:
+	_lookback_on = not _lookback_on
+	_lookback_button.text = "Olhar: ON" if _lookback_on else "Olhar: OFF"
+	print("[PoseStage] olhar para trás %s" % ("ON" if _lookback_on else "OFF"))
 
 
 func _on_back_pressed() -> void:
