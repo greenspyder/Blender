@@ -47,12 +47,30 @@ const DEFAULT_EYE := Vector3(0.0, 1.0, 2.4)
 const DEFAULT_LOOK := Vector3(0.0, 1.0, 0.0)
 const DEFAULT_DIST := 2.4
 
+## N2 — olhar para trás (V15): o giro de ~180° é impossível por torção,
+## então o palco corta para um close frontal periódico (4 s a cada 20 s)
+## nas poses traseiras (face "back" explícita: ass, ride, boner). O close
+## mostra o rosto em 3/4 (como as janelas de olhar do V15: rosto em 3/4,
+## cabeça e ombros no alto do quadro), com a câmera na frente do rosto.
+## Nas poses frontais a personagem já olha para a câmera — sem corte.
+const N2_CYCLE_S := 20.0
+const N2_CUT_S := 4.0
+const N2_DIST_FWD := 0.70
+const N2_DIST_SIDE := 0.40
+const N2_EYE_DROP := 0.12
+
 var _pose_id: String = ""
 var _pose: RefCounted = null
 var _profile: Resource = null
 var _skeleton: Skeleton3D = null
 var _model: Node3D = null
 var _time: float = 0.0
+## N2: câmera principal (restaurada fora do corte), se o corte vale
+## nesta pose, e se estamos dentro do corte (para restaurar só na saída).
+var _main_eye := DEFAULT_EYE
+var _main_look := DEFAULT_LOOK
+var _n2_applies := false
+var _in_n2_cut := false
 var _bone_index: Dictionary = {}
 ## Postura base local por osso ({osso: {"rot": Quaternion, "pos": Vector3,
 ## "scale"?: Vector3}}), aplicada em _apply_base_pose(); o movimento soma
@@ -90,6 +108,7 @@ func _process(delta: float) -> void:
 		return
 	_time += delta
 	_drive_motion()
+	_update_n2_camera()
 	_update_status()
 
 
@@ -161,8 +180,9 @@ func _cache_bones() -> void:
 	var names: Array = []
 	if _pose.has_method("bone_names"):
 		names = _pose.bone_names()
-	# Canais por frame (blow: mandíbula; boner: quadril).
-	for extra in ["DEF-jaw", "DEF-jaw_master", "DEF-spine"]:
+	# Canais por frame (blow: mandíbula; boner: quadril) e a cabeça
+	# (DEF-spine.006, o alvo do close frontal do N2).
+	for extra in ["DEF-jaw", "DEF-jaw_master", "DEF-spine", "DEF-spine.006"]:
 		if not names.has(extra):
 			names.append(extra)
 	# Ossos da postura base.
@@ -353,6 +373,57 @@ func _frame_camera() -> void:
 			look = Vector3(0.0, 1.0, 0.0)
 	_camera.position = eye
 	_camera.look_at(look, Vector3.UP)
+	# N2: guarda a câmera principal e decide se o corte vale nesta pose
+	# (só poses traseiras com face "back" explícita — base/blow/cum/amazon
+	# não têm face "back" e ficam sem corte).
+	_main_eye = eye
+	_main_look = look
+	_n2_applies = str(_framing_dict().get("face", "")) == "back"
+	_in_n2_cut = false
+
+
+## N2 — corte para o close frontal do rosto. Chamado todo frame depois
+## de _drive_motion(): durante 4 s a cada 20 s (janelas do V15: ~0–5,
+## ~20–23, ~40–47 s), a câmera corta para a frente do rosto em 3/4;
+## fora da janela, volta à câmera principal. É um corte (troca
+## instantânea), não um movimento de câmera.
+func _update_n2_camera() -> void:
+	if not _n2_applies:
+		return
+	if fmod(_time, N2_CYCLE_S) >= N2_CUT_S:
+		if _in_n2_cut:
+			_camera.position = _main_eye
+			_camera.look_at(_main_look, Vector3.UP)
+			_in_n2_cut = false
+		return
+	var head_idx: int = _bone_index.get("DEF-spine.006", -1)
+	if head_idx < 0:
+		return
+	# Rosto no espaço do palco (a pele recebe a pose; com o híbrido ela é
+	# sincronizada a partir da referência, então o valor é o visível).
+	var head_xf: Transform3D = _skeleton.get_bone_global_pose(head_idx)
+	var head_pos: Vector3 = _skeleton.global_transform * head_xf.origin
+	# Direção do rosto = eixo Z local da cabeça (na base, ereta e de
+	# frente para +Z, é o +Z — medido na sonda probe_n2.gd). Só a
+	# componente horizontal: a câmera fica na altura do rosto.
+	var face_dir: Vector3 = _skeleton.global_transform.basis * head_xf.basis.z
+	face_dir.y = 0.0
+	if face_dir.length() < 0.01:
+		# Rosto na vertical (olhando para cima/baixo): usa a frente do
+		# corpo (da câmera principal ao rosto, no plano horizontal).
+		face_dir = head_pos - _main_eye
+		face_dir.y = 0.0
+		if face_dir.length() < 0.01:
+			face_dir = Vector3(0.0, 0.0, 1.0)
+	face_dir = face_dir.normalized()
+	# 3/4 pela direita dela (~30°): frente + lateral; câmera levemente
+	# abaixo do rosto (POV baixo do V15 — rosto no alto do quadro).
+	var right := face_dir.cross(Vector3.UP).normalized()
+	var eye := head_pos + face_dir * N2_DIST_FWD + right * N2_DIST_SIDE
+	eye.y = head_pos.y - N2_EYE_DROP
+	_camera.position = eye
+	_camera.look_at(head_pos, Vector3.UP)
+	_in_n2_cut = true
 
 
 func _blender_to_godot(v: Vector3) -> Vector3:
