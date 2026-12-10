@@ -715,7 +715,14 @@ const BODY_TABLE := {
 ## absoluto contava duas vezes (~16 deg no total).
 func sample(t: float) -> Dictionary:
 	var frame := frame_for_time(t)
-	var fframe := clampf(_mouth_frame(frame), BODY_START_FRAME, ACTION_END_CHARACTER_FRAME)
+	# Loop do corpo: o tiro f630..f693 congela em 693, mas a animação
+	# deve continuar (o Lucas quer que a blow não pare sozinha). O
+	# corpo faz o ciclo de 24 frames (f630..f654, um vaivém — a tabela
+	# repete a cada 12 entradas) em loop, sem parar. O fluido usa o
+	# frame linear (frame_for_time), não o loop — por isso só o
+	# sample() faz o loop aqui.
+	var loop_frame := BODY_START_FRAME + fposmod(frame - BODY_START_FRAME, 24.0)
+	var fframe := clampf(_mouth_frame(loop_frame), BODY_START_FRAME, ACTION_END_CHARACTER_FRAME)
 	var idx := (fframe - BODY_START_FRAME) / BODY_STEP_FRAMES
 	var i0 := clampi(int(floor(idx)), 0, BODY_FRAMES - 1)
 	var i1 := mini(i0 + 1, BODY_FRAMES - 1)

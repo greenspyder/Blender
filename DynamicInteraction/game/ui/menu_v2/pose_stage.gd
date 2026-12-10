@@ -94,21 +94,13 @@ var _in_n2_cut := false
 ## muda a visão na hora — clicar liga o close do rosto, clicar de novo
 ## volta à visão normal. Não há contagem de segundos.
 var _lookback_on: bool = false
-## Câmera: modos de visão (o botão "Câmera" no canto superior direito
-## troca entre eles; o "Olhar" continua valendo no modo Normal).
-## 0 = Normal (a câmera principal da pose, com o Olhar); 1 = 1ª pessoa
-## (do masculino, na cabeça dele, olhando para ela); 2 = Livre (órbita
-## livre ao redor da personagem — arrastar gira, roda/botões dão zoom).
-const CAM_NORMAL := 0
-const CAM_FIRST_PERSON := 1
-const CAM_FREE := 2
-const CAM_NAMES := ["Normal", "1ª pessoa", "Livre"]
-var _cam_mode: int = CAM_NORMAL
-## Zoom no modo Normal: fator da distância da câmera principal (1,0 =
-## o enquadramento da pose; < 1 aproxima, > 1 afasta).
-var _normal_zoom := 1.0
+## Câmera livre (o padrão e a única): órbita ao redor da personagem —
+## arrastar gira, roda/botões dão zoom. O botão "Câmera" (seletor de
+## modos) foi removido (Lucas, 2026-12-09 23:33): não há mais Normal
+## nem 1ª pessoa. O "Olhar" (close do rosto) continua valendo por cima
+## da livre, e o "Travar" segura o ângulo achado.
 ## Órbita livre: alvo, ângulos e distância (inicializados a partir da
-## câmera atual ao entrar no modo Livre).
+## câmera principal da pose em _frame_camera()).
 var _free_target := Vector3.ZERO
 var _free_yaw := 0.0
 var _free_pitch := 0.0
@@ -181,7 +173,6 @@ var _piece_slider: HSlider = null
 @onready var _clothes_button: Button = $CanvasLayer/ClothesButton
 @onready var _lookback_button: Button = $CanvasLayer/LookBackButton
 @onready var _affordance_button: Button = $CanvasLayer/AffordanceButton
-@onready var _camera_button: Button = $CanvasLayer/CameraButton
 @onready var _zoom_in_button: Button = $CanvasLayer/ZoomInButton
 @onready var _zoom_out_button: Button = $CanvasLayer/ZoomOutButton
 @onready var _lock_button: Button = $CanvasLayer/LockButton
@@ -194,7 +185,6 @@ func _ready() -> void:
 	_clothes_button.pressed.connect(_on_clothes_pressed)
 	_lookback_button.pressed.connect(_on_lookback_pressed)
 	_affordance_button.pressed.connect(_on_affordance_pressed)
-	_camera_button.pressed.connect(_on_camera_pressed)
 	_zoom_in_button.pressed.connect(_on_zoom_in_pressed)
 	_zoom_out_button.pressed.connect(_on_zoom_out_pressed)
 	_lock_button.pressed.connect(_on_lock_pressed)
@@ -794,6 +784,8 @@ func _frame_camera() -> void:
 	_main_look = look
 	_n2_applies = str(_framing_dict().get("face", "")) == "back"
 	_in_n2_cut = false
+	# Câmera livre: começa no enquadramento principal da pose.
+	_enter_free_camera()
 
 
 ## N2 — corte para o close frontal do rosto. Chamado todo frame depois
@@ -842,27 +834,15 @@ func _update_n2_camera() -> void:
 	_in_n2_cut = true
 
 
-## Câmera: modos de visão. Chamado todo frame depois de _drive_motion().
-## Livre: órbita ao redor da personagem. 1ª pessoa: na cabeça do
-## masculino, olhando para ela. Normal: o Olhar (N2) + a câmera
-## principal da pose (com zoom).
+## Câmera: livre por padrão. Chamado todo frame depois de _drive_motion().
+## O Olhar (close do rosto) tem prioridade sobre a livre; fora dele, a
+## órbita livre ao redor da personagem.
 func _update_camera() -> void:
-	if _cam_mode == CAM_FREE:
-		_update_free_camera()
+	if _lookback_on and _n2_applies:
+		_update_n2_camera()
 		return
-	if _cam_mode == CAM_FIRST_PERSON:
-		if _update_first_person_camera():
-			return
-		# Sem masculino nesta pose: volta ao Normal.
-		_cam_mode = CAM_NORMAL
-		_update_camera_button()
-	# Normal: o Olhar (N2) + a câmera principal (com zoom).
-	_update_n2_camera()
-	if not _in_n2_cut:
-		var dir := _main_eye - _main_look
-		if dir.length() > 0.01:
-			_camera.position = _main_look + dir * _normal_zoom
-			_camera.look_at(_main_look, Vector3.UP)
+	_in_n2_cut = false
+	_update_free_camera()
 
 
 func _update_free_camera() -> void:
@@ -875,44 +855,6 @@ func _update_free_camera() -> void:
 	_camera.look_at(_free_target, Vector3.UP)
 
 
-## 1ª pessoa a partir do masculino: a câmera fica na cabeça dele
-## (DEF-spine.006, o mesmo nome da cabeça dela) e olha para a cabeça
-## dela. Retorna false se não houver masculino (a pose não declara
-## male_base_pose) — aí o modo volta ao Normal.
-func _update_first_person_camera() -> bool:
-	if _male_skeleton == null:
-		return false
-	var head_idx: int = _male_bone_index.get("DEF-spine.006", -1)
-	if head_idx < 0:
-		return false
-	var head_xf: Transform3D = _male_skeleton.get_bone_global_pose(head_idx)
-	var head_pos: Vector3 = _male_skeleton.global_transform * head_xf.origin
-	var target := _main_look
-	var her_head_idx: int = _bone_index.get("DEF-spine.006", -1)
-	if her_head_idx >= 0:
-		var her_xf: Transform3D = _skeleton.get_bone_global_pose(her_head_idx)
-		target = _skeleton.global_transform * her_xf.origin
-	var view_dir := (target - head_pos).normalized()
-	# Um pouco à frente do rosto dele, para a câmera não ficar dentro
-	# da cabeça dele.
-	_camera.position = head_pos + view_dir * 0.15
-	_camera.look_at(target, Vector3.UP)
-	return true
-
-
-## Botão "Câmera": troca o modo (Normal -> 1ª pessoa -> Livre ->
-## Normal). A 1ª pessoa é pulada quando a pose não tem masculino.
-func _on_camera_pressed() -> void:
-	for i in 3:
-		_cam_mode = (_cam_mode + 1) % 3
-		if _cam_mode != CAM_FIRST_PERSON or _male_skeleton != null:
-			break
-	if _cam_mode == CAM_FREE:
-		_enter_free_camera()
-	_update_camera_button()
-	print("[PoseStage] câmera %s" % CAM_NAMES[_cam_mode])
-
-
 func _enter_free_camera() -> void:
 	_free_target = _main_look
 	var dir := _camera.position - _free_target
@@ -923,20 +865,11 @@ func _enter_free_camera() -> void:
 		_free_pitch = clampf(asin(clampf(d.y, -1.0, 1.0)), -1.2, 1.2)
 
 
-func _update_camera_button() -> void:
-	_camera_button.text = "Câmera: %s" % CAM_NAMES[_cam_mode]
-
-
-## Zoom: roda do mouse e botões +/−. No modo Livre afasta/aproxima a
-## órbita; no Normal escala a distância da câmera principal. Na 1ª
-## pessoa não há zoom (a câmera está na cabeça dele).
+## Zoom: roda do mouse e botões +/−. Afasta/aproxima a órbita livre.
 func _zoom_by(factor: float) -> void:
 	if _cam_locked:
 		return
-	if _cam_mode == CAM_FREE:
-		_free_dist = clampf(_free_dist * factor, 0.3, 8.0)
-	elif _cam_mode == CAM_NORMAL:
-		_normal_zoom = clampf(_normal_zoom * factor, 0.4, 2.5)
+	_free_dist = clampf(_free_dist * factor, 0.3, 8.0)
 
 
 func _on_zoom_in_pressed() -> void:
@@ -1057,7 +990,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			# O arrasto da peça foi desligado junto com o slider (Lucas,
 			# 2026-12-09 23:20): ele puxava a peça para fora e ela
 			# parecia flutuar. A peça fica engajada por enquanto.
-			if _cam_mode == CAM_FREE and not _cam_locked:
+			if not _cam_locked:
 				_free_dragging = true
 				get_viewport().set_input_as_handled()
 		else:
@@ -1065,13 +998,13 @@ func _unhandled_input(event: InputEvent) -> void:
 			_free_dragging = false
 	elif event is InputEventMouseMotion:
 		var motion := event as InputEventMouseMotion
-		if _free_dragging and _cam_mode == CAM_FREE:
+		if _free_dragging:
 			_free_yaw -= motion.relative.x * 0.005
 			_free_pitch = clampf(_free_pitch - motion.relative.y * 0.005, -1.2, 1.2)
 			get_viewport().set_input_as_handled()
 	elif event is InputEventScreenDrag:
 		var sd := event as InputEventScreenDrag
-		if _cam_mode == CAM_FREE and not _piece_dragging and not _cam_locked:
+		if not _piece_dragging and not _cam_locked:
 			_free_yaw -= sd.relative.x * 0.005
 			_free_pitch = clampf(_free_pitch - sd.relative.y * 0.005, -1.2, 1.2)
 			get_viewport().set_input_as_handled()
