@@ -317,6 +317,13 @@ func _setup(pose_id: String, script_path: String) -> void:
 	# T-pose e só o jiggle é aplicado por cima. A postura base é a pose
 	# LOCAL (rot + pos) medida no Blender; o palco aplica direto.
 	_apply_base_pose()
+	# Correcao da cauda da amazon ("Corpo Redondo"): delta corretivo em
+	# espaco de repouso sobre a malha do corpo (amazon_buttock_corrective.json).
+	# A BASE_POSE da amazon uniformizou as escalas da coluna (det^(1/3)),
+	# e o delta TRS exato nao pode ser restaurado osso a osso sem quebrar a
+	# cadeia (shear 0,42 no DEF-spine.002); o blendshape local move so os
+	# 915 verts da regiao e nao toca nenhum osso. So na amazon.
+	_apply_amazon_buttock_fix()
 	# Aparência "Fidelidade V30": albedo de pele/cabelo, sapatos fora,
 	# enrolamento dos dedos. Depois da base (usa o modelo + a pose).
 	_apply_appearance_fixes()
@@ -430,6 +437,70 @@ func _apply_base_pose() -> void:
 			stored["scale"] = ch["scale"]
 		_base_pose[item["name"]] = stored
 	print("[PoseStage] base pose aplicada: %d ossos" % _base_pose.size())
+
+
+## Cauda da amazon: blendshape corretivo local em espaco de repouso
+## (amazon_buttock_corrective.json: 915 verts, delta max 34,6 mm).
+## Origem: residuo full-matrix vs Blender no f686 (pelve p90 28,6 mm,
+## 180 verts >20 mm, dois clusters simetricos nas nadegas, coerencia
+## 0,96-0,97). Variante suave do delta (difusao gaussiana sigma 25 mm +
+## 3 passes de suavizacao): pelve f686 med 4,6->3,23 / p90 28,6->12,46 /
+## n>20 180->6, round_xy 0,670->0,694 (B1c 0,693), vinco 0,0/0,0.
+## Aplica-se a malha DUPLICADA (o recurso importado e compartilhado entre
+## poses: nunca mutar o mesh original). So na amazon; outras poses nao
+## passam por aqui.
+const AMAZON_BUTTOCK_FIX_JSON := "res://ui/menu_v2/amazon_buttock_corrective.json"
+
+
+func _apply_amazon_buttock_fix() -> void:
+	if _pose_id != "amazon" or _model == null:
+		return
+	var body_mi: MeshInstance3D = null
+	var body_verts := -1
+	for n in _model.find_children("*", "MeshInstance3D", true, false):
+		var mi := n as MeshInstance3D
+		var mesh := mi.mesh as ArrayMesh
+		if mesh == null:
+			continue
+		for s in mesh.get_surface_count():
+			var arrays: Array = mesh.surface_get_arrays(s)
+			if arrays.is_empty():
+				continue
+			var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			if verts.size() > body_verts:
+				body_verts = verts.size()
+				body_mi = mi
+	if body_mi == null:
+		return
+	var src := body_mi.mesh as ArrayMesh
+	if src == null or src.get_surface_count() == 0:
+		return
+	if not FileAccess.file_exists(AMAZON_BUTTOCK_FIX_JSON):
+		push_warning("[PoseStage] amazon buttock fix: JSON nao encontrado")
+		return
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(AMAZON_BUTTOCK_FIX_JSON))
+	var verts_list: Array = data.get("verts", [])
+	if verts_list.is_empty():
+		return
+	var arrays0: Array = src.surface_get_arrays(0)
+	var verts: PackedVector3Array = arrays0[Mesh.ARRAY_VERTEX]
+	var applied := 0
+	for entry in verts_list:
+		var idx: int = int(entry[0])
+		var d: Array = entry[1]
+		if idx < 0 or idx >= verts.size():
+			continue
+		verts[idx] += Vector3(float(d[0]), float(d[1]), float(d[2]))
+		applied += 1
+	var fixed := ArrayMesh.new()
+	for s in src.get_surface_count():
+		var arr: Array = src.surface_get_arrays(s)
+		if s == 0:
+			arr[Mesh.ARRAY_VERTEX] = verts
+		fixed.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+		fixed.surface_set_material(s, src.surface_get_material(s))
+	body_mi.mesh = fixed
+	print("[PoseStage] amazon buttock fix aplicado: %d verts" % applied)
 
 
 ## Poses ajoelhadas/supinas: o corpo apoia no chão (joelhos, canelas,
