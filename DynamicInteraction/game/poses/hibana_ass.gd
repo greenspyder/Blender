@@ -130,6 +130,12 @@ const CHANNELS := [
 		"peak_rot3": Vector3(0.159, 0.500, 0.870),
 		"amp_pos3": Vector3(0.00000, 0.00000, 0.00000),
 		"peak_pos3": Vector3(0.500, 0.500, 0.500),
+		"amp_scale": Vector3(0.05353, 0.08572, 0.02731),
+		"peak_scale": Vector3(0.467, 0.986, 0.813),
+		"amp_scale2": Vector3(0.04785, 0.07438, 0.06437),
+		"peak_scale2": Vector3(0.756, 0.018, 0.915),
+		"amp_scale3": Vector3(0.02115, 0.03665, 0.04152),
+		"peak_scale3": Vector3(0.867, 0.044, 0.963),
 	},
 	{
 		"bone": "DEF-shin.L", "label": "shin_l",
@@ -160,6 +166,12 @@ const CHANNELS := [
 		"peak_rot3": Vector3(0.070, 0.500, 0.500),
 		"amp_pos3": Vector3(0.00000, 0.00000, 0.00000),
 		"peak_pos3": Vector3(0.500, 0.500, 0.500),
+		"amp_scale": Vector3(0.03821, 0.06076, 0.02014),
+		"peak_scale": Vector3(0.012, 0.511, 0.062),
+		"amp_scale2": Vector3(0.03352, 0.05335, 0.01570),
+		"peak_scale2": Vector3(0.058, 0.808, 0.067),
+		"amp_scale3": Vector3(0.01672, 0.02573, 0.00905),
+		"peak_scale3": Vector3(0.076, 0.910, 0.066),
 	},
 	{
 		"bone": "DEF-upper_arm.L", "label": "upper_arm_l",
@@ -431,6 +443,27 @@ const CHANNELS := [
 		"amp_pos3": Vector3(0.00000, 0.00000, 0.00000),
 		"peak_pos3": Vector3(0.500, 0.500, 0.500),
 	},
+	{
+		"bone": "DEF-spine.001", "label": "spine_001",
+		"amp_rot": Vector3(0.00000, 0.00000, 0.00000),
+		"peak_rot": Vector3(0.500, 0.500, 0.500),
+		"amp_pos": Vector3(0.00000, 0.00000, 0.00000),
+		"peak_pos": Vector3(0.500, 0.500, 0.500),
+		"amp_rot2": Vector3(0.00000, 0.00000, 0.00000),
+		"peak_rot2": Vector3(0.500, 0.500, 0.500),
+		"amp_pos2": Vector3(0.00000, 0.00000, 0.00000),
+		"peak_pos2": Vector3(0.500, 0.500, 0.500),
+		"amp_rot3": Vector3(0.00000, 0.00000, 0.00000),
+		"peak_rot3": Vector3(0.500, 0.500, 0.500),
+		"amp_pos3": Vector3(0.00000, 0.00000, 0.00000),
+		"peak_pos3": Vector3(0.500, 0.500, 0.500),
+		"amp_scale": Vector3(0.01890, 0.03488, 0.01848),
+		"peak_scale": Vector3(0.869, 0.353, 0.871),
+		"amp_scale2": Vector3(0.03470, 0.06694, 0.03399),
+		"peak_scale2": Vector3(0.935, 0.182, 0.934),
+		"amp_scale3": Vector3(0.01993, 0.03830, 0.01959),
+		"peak_scale3": Vector3(0.982, 0.149, 0.981),
+	},
 ]
 
 ## Fase do ciclo (0-1) para o tempo t em segundos.
@@ -476,7 +509,12 @@ func sample(t: float) -> Dictionary:
 			_chan_dev(phase, ch["amp_pos"].y, ch["peak_pos"].y) + _chan2_dev(phase, ch["amp_pos2"].y, ch["peak_pos2"].y) + _chan3_dev(phase, ch["amp_pos3"].y, ch["peak_pos3"].y),
 			_chan_dev(phase, ch["amp_pos"].z, ch["peak_pos"].z) + _chan2_dev(phase, ch["amp_pos2"].z, ch["peak_pos2"].z) + _chan3_dev(phase, ch["amp_pos3"].z, ch["peak_pos3"].z)
 		)
-		out[ch["bone"]] = {"rot": rot, "pos": pos}
+		var scale := Vector3(
+			1.0 + _chan_dev(phase, ch.get("amp_scale", Vector3.ZERO).x, ch.get("peak_scale", Vector3(0.5, 0.5, 0.5)).x) + _chan2_dev(phase, ch.get("amp_scale2", Vector3.ZERO).x, ch.get("peak_scale2", Vector3(0.5, 0.5, 0.5)).x) + _chan3_dev(phase, ch.get("amp_scale3", Vector3.ZERO).x, ch.get("peak_scale3", Vector3(0.5, 0.5, 0.5)).x),
+			1.0 + _chan_dev(phase, ch.get("amp_scale", Vector3.ZERO).y, ch.get("peak_scale", Vector3(0.5, 0.5, 0.5)).y) + _chan2_dev(phase, ch.get("amp_scale2", Vector3.ZERO).y, ch.get("peak_scale2", Vector3(0.5, 0.5, 0.5)).y) + _chan3_dev(phase, ch.get("amp_scale3", Vector3.ZERO).y, ch.get("peak_scale3", Vector3(0.5, 0.5, 0.5)).y),
+			1.0 + _chan_dev(phase, ch.get("amp_scale", Vector3.ZERO).z, ch.get("peak_scale", Vector3(0.5, 0.5, 0.5)).z) + _chan2_dev(phase, ch.get("amp_scale2", Vector3.ZERO).z, ch.get("peak_scale2", Vector3(0.5, 0.5, 0.5)).z) + _chan3_dev(phase, ch.get("amp_scale3", Vector3.ZERO).z, ch.get("peak_scale3", Vector3(0.5, 0.5, 0.5)).z)
+		)
+		out[ch["bone"]] = {"rot": rot, "pos": pos, "scale": scale}
 	return out
 
 ## Ossos dirigidos por esta pose, na ordem dos canais.
