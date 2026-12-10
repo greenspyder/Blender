@@ -68,6 +68,14 @@ const DEFAULT_DIST := 2.4
 const N2_DIST_FWD := 0.80
 const N2_DIST_SIDE := 0.40
 const N2_EYE_DROP := 0.12
+## N2 — enquadramento por pose (só o que difere do padrão): a `ride`
+## tem as mãos junto ao peito, muito perto da lente no close (D4) —
+## por isso usa mais distância e olha mais para cima (as mãos descem
+## para a borda inferior, sem dominar o primeiro plano). `ass`/`boner`
+## usam o padrão (D2 já está corrigido com 0,80 m).
+const N2_POSE_FRAMING := {
+	"ride": {"fwd": 1.15, "side": 0.55, "look_up": 0.28},
+}
 
 var _pose_id: String = ""
 var _pose: RefCounted = null
@@ -805,10 +813,14 @@ func _update_n2_camera() -> void:
 	# 3/4 pela direita dela (~30°): frente + lateral; câmera levemente
 	# abaixo do rosto (POV baixo do V15 — rosto no alto do quadro).
 	var right := face_dir.cross(Vector3.UP).normalized()
-	var eye := head_pos + face_dir * N2_DIST_FWD + right * N2_DIST_SIDE
+	var framing: Dictionary = N2_POSE_FRAMING.get(_pose_id, {})
+	var fwd := float(framing.get("fwd", N2_DIST_FWD))
+	var side := float(framing.get("side", N2_DIST_SIDE))
+	var look_up := float(framing.get("look_up", 0.0))
+	var eye := head_pos + face_dir * fwd + right * side
 	eye.y = head_pos.y - N2_EYE_DROP
 	_camera.position = eye
-	_camera.look_at(head_pos, Vector3.UP)
+	_camera.look_at(head_pos + Vector3(0.0, look_up, 0.0), Vector3.UP)
 	_in_n2_cut = true
 
 
