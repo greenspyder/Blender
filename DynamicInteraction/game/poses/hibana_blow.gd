@@ -786,6 +786,53 @@ const MALE_BASE_POSE := {
 	"butt.r": {"rot": Quaternion(0.024214, -0.325472, -0.191936, 0.925550), "pos": Vector3(0.293599, 0.619165, 0.577440), "scale": Vector3(1.118335, 1.118335, 1.118334)},
 }
 
+## Engajamento visual (Fidelidade V30, agente blow-engagement, 951a489):
+## a peça NÃO entrava na boca no jogo. Baseline medida no palco (951a489,
+## sonda scratch/blow-engagement/probe_blow_engagement.gd, t=0 engajamento
+## máximo): ponta da malha (glande) 126,9 mm ANTES do plano dos lábios +
+## 129,1 mm lateral; o tip_d de 98,5 mm do D-N2/BV-01 era o osso Bone.001
+## (meio da haste — não a glande); o eixo da peça errava o centro da boca
+## por 79,5 mm; a boca abria 128,3 mm ao redor do vazio. A peça estava
+## 211,0 mm fora do lugar — sobretudo 192,0 mm BAIXA demais (e 81,2 mm
+## para trás). CORREÇÃO (root do PENIS_BASE_POSE, abaixo): a peça inteira
+## é reposicionada pelo delta medido no palco, de modo que a glande fique
+## 40 mm DENTRO do plano dos lábios no engajamento máximo (mesh_ax =
+## -40 mm): abaixo do gatilho de engasgo de 56 mm (V-VAL-16, cavidade
+## oral 56-72 mm) e igual ao ponto de retração do engasgo; com o vaivém
+## relativo de ~24 mm a glande fica ~30 mm dentro na retirada — a ponta
+## nunca sai da boca, como no V30 ato 3. O delta também aproxima a base
+## da peça da pelve dele (280,6 mm → ~111 mm); o restante do
+## descolamento é trabalho de postura/anatomia, não deste fix. O _mount
+## é identidade, então delta_mount = delta_world.
+## ATENÇÃO — fator de escala do rest: a pose da "root" NÃO move a peça
+## 1:1 no mundo. O rest do osso root no GLB da peça escala a pose por
+## 0.4158 (medido em ec71465: o delta de pose de 201,4 mm moveu a peça
+## só 83,8 mm no mundo, 0.4158 em cada componente; a peça não mudou em
+## 951a489, então o fator vale aqui). Por isso o delta de mundo é dividido
+## por 0.4158 antes de somar na "root". Delta medido (mundo/mount):
+## Vector3(-0.032761, -0.191956, -0.081201) (211,0 mm); delta em pose:
+## Vector3(-0.078791, -0.461655, -0.195288) (507,3 mm em pose).
+## (O fix anterior, em ec71465, usava delta de 201,4 mm — o bind v3
+## (951a489) moveu a boca 39 mm para trás e o alvo mudou; a estrutura
+## do fix é a mesma, os números foram re-medidos.)
+## Vaivém RELATIVO boca↔peça: o BODY_TABLE é o movimento ABSOLUTO da
+## cabeça no source (a boca viaja ~120 mm), mas no source a peça também
+## empurra 99 mm em fase (THRUST_MM) — o relativo boca↔ponta é só ~24 mm
+## (boca desliza ~21 mm no V30 ato 3, medida nos frames; ±12 mm do
+## ORAL_STROKE do runtime). Com a peça estática no palco, o balanço
+## inteiro da cabeça vira viagem relativa: a boca saía da haste a cada
+## ciclo e a ponta sairia na retirada mesmo com a peça reposicionada.
+## CORREÇÃO (sample(), abaixo): a cadeia da coluna no BODY_TABLE é
+## escalada por HEAD_TRAVEL_SCALE em torno do valor ENGATADO (índice 0
+## da tabela) — o engajamento máximo não muda (é onde a peça foi
+## alinhada) e a excursão até a retirada encolhe para ~24 mm: a boca
+## desliza sobre a haste sem sair dela, como no V30. Só a coluna
+## (.002/.003/.004/.006, o caminho da boca) é escalada; peito/mãos/braços
+## mantêm o gesto cheio. O aceno da cabeça cai de ~28° para ~6°.
+const HEAD_TRAVEL_SCALE := 0.2
+const SPINE_SCALE_BONES: Array[String] = [
+	"DEF-spine.002", "DEF-spine.003", "DEF-spine.004", "DEF-spine.006"]
+
 ## Peca (penis_hibana.glb): postura base do esqueleto da peca
 ## (15 ossos, locais no espaco do esqueleto, medidos no hibana_blow.blend, frame
 ## base 660). O no do modelo fica na identidade — a peca e posada
@@ -802,7 +849,7 @@ const PENIS_BASE_POSE := {
 	"ORG-Bone.001": {"rot": Quaternion(0.115622, -0.010567, 0.089654, 0.989182), "pos": Vector3(-0.004612, 0.138139, -0.008526), "scale": Vector3(1.177541, 1.229729, 1.190493)},
 	"ORG-Bone.002": {"rot": Quaternion(0.198482, -0.033837, -0.047872, 0.978350), "pos": Vector3(0.000055, 0.135224, 0.000000), "scale": Vector3(0.956016, 1.100826, 0.957067)},
 	"balls.bone": {"rot": Quaternion(0.998003, 0.000414, -0.001969, -0.063127), "pos": Vector3(0.000080, 0.007671, -0.065414), "scale": Vector3(1.000000, 1.000707, 1.000011)},
-	"root": {"rot": Quaternion(-0.503235, 0.490012, 0.297768, 0.646512), "pos": Vector3(0.845645, 1.139799, -1.254270), "scale": Vector3(1.884980, 1.748856, 1.749199)},
+	"root": {"rot": Quaternion(-0.503235, 0.490012, 0.297768, 0.646512), "pos": Vector3(0.766854, 0.678144, -1.449558), "scale": Vector3(1.884980, 1.748856, 1.749199)}, # reposicionada: (0.845645, 1.139799, -1.254270) + delta em pose (-0.078791, -0.461655, -0.195288) = 211,0 mm no mundo (ver bloco acima) — glande 40 mm dentro dos lábios no engajamento máximo
 	"tweak_Bone": {"rot": Quaternion(0.000000, 0.000000, 0.000000, 1.000000), "pos": Vector3(0.000000, 0.000000, 0.000000), "scale": Vector3(1.000000, 1.000000, 1.000000)},
 	"tweak_Bone.001": {"rot": Quaternion(0.000000, 0.000000, 0.000000, 1.000000), "pos": Vector3(0.000000, 0.000000, 0.000000), "scale": Vector3(1.000000, 1.000000, 1.000000)},
 	"tweak_Bone.002": {"rot": Quaternion(0.000000, 0.000000, 0.000000, 1.000000), "pos": Vector3(0.000000, 0.000000, 0.000000), "scale": Vector3(1.000000, 1.000000, 1.000000)},
@@ -1085,6 +1132,15 @@ func sample(t: float) -> Dictionary:
 	for bone in BODY_TABLE:
 		var rot: Vector3 = BODY_TABLE[bone]["rot"][i0].lerp(BODY_TABLE[bone]["rot"][i1], f)
 		var pos: Vector3 = BODY_TABLE[bone]["pos"][i0].lerp(BODY_TABLE[bone]["pos"][i1], f)
+		if bone in SPINE_SCALE_BONES:
+			# Vaivém relativo (HEAD_TRAVEL_SCALE, 0.2): a coluna é
+			# escalada em torno do valor engatado (índice 0) — o
+			# engajamento máximo não muda (é onde a peça foi alinhada)
+			# e só a excursão até a retirada encolhe (~120 mm → ~24 mm).
+			var rot_e: Vector3 = BODY_TABLE[bone]["rot"][0]
+			var pos_e: Vector3 = BODY_TABLE[bone]["pos"][0]
+			rot = rot_e + (rot - rot_e) * HEAD_TRAVEL_SCALE
+			pos = pos_e + (pos - pos_e) * HEAD_TRAVEL_SCALE
 		out[bone] = {"rot": rot, "pos": pos}
 	var lip_frac := lip_fraction(frame)
 	# Mandíbula e lábios seguem o ENGAGEMENT (não loop_fraction): a
