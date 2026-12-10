@@ -118,11 +118,12 @@ var _cam_locked := false
 ## um tempo (no V30 a cabeça para antes do fluido) — com o botão o Lucas
 ## controla se ela se move ou fica parada.
 var _motion_on := true
-## Velocidade da animação: fator do tempo (1,0 = normal; 0,5 = metade;
-## 0,25 = um quarto). O botão "Velocidade" troca entre eles. Vale para
-## qualquer pose (a animação dela pode ser ligada/desligada ou ficar
-## mais lenta — Lucas, 2026-12-09 23:25).
-const MOTION_SPEEDS := [1.0, 0.5, 0.25]
+## Velocidade da animação: fator do tempo (1,0 = normal; 1,25 e 1,5 =
+## mais rápido; 0,5 = metade; 0,25 = um quarto). O botão "Velocidade"
+## troca entre eles. Vale para qualquer pose (a animação dela pode ser
+## ligada/desligada ou ficar mais lenta ou mais rápida — Lucas,
+## 2026-12-09 23:25 e 2026-12-10 07:31).
+const MOTION_SPEEDS := [1.0, 1.25, 1.5, 0.5, 0.25]
 var _motion_speed_idx := 0
 var _motion_speed := 1.0
 ## Affordance (bolinha azul + linha branca): camada visual dos locais
@@ -981,8 +982,9 @@ func _on_anim_pressed() -> void:
 	print("[PoseStage] animação %s" % ("ON" if _motion_on else "OFF"))
 
 
-## Botão "Velocidade": troca a velocidade da animação (1× -> 0,5× ->
-## 0,25× -> 1×). A animação fica mais lenta sem parar.
+## Botão "Velocidade": troca a velocidade da animação (1× -> 1,25× ->
+## 1,5× -> 0,5× -> 0,25× -> 1×). A animação fica mais lenta ou mais
+## rápida sem parar.
 func _on_speed_pressed() -> void:
 	_motion_speed_idx = (_motion_speed_idx + 1) % MOTION_SPEEDS.size()
 	_motion_speed = float(MOTION_SPEEDS[_motion_speed_idx])
@@ -991,6 +993,10 @@ func _on_speed_pressed() -> void:
 
 
 func _speed_text(speed: float) -> String:
+	if speed >= 1.49:
+		return "1,5"
+	if speed >= 1.24:
+		return "1,25"
 	if speed >= 0.99:
 		return "1"
 	if speed >= 0.49:
