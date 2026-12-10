@@ -68,7 +68,14 @@ const BONES_THIGH := ["DEF-thigh.L", "DEF-thigh.R"]
 ## A mesma formula vale para a roupa (mesmo esqueleto, mesmos pesos):
 ## os vertices do vestido na regiao da pelve/coxa recebem o mesmo
 ## deslocamento que a pele, preservando a folga relativa.
-const MORPH_ROLES := ["body_011", "body_010", "dress_001"]
+# `body_010` (casaco) FORA: o casaco tem blend shape (`shortened`, D-N7)
+# e o rebuild do morph corrompe a malha quando o blend esta ativo —
+# o torso some no palco com `shortened=1.0` (o rebuild preserva as
+# superficies/verts/blends no probe, mas o torso nao renderiza; sem o
+# morph o casaco renderiza certo encurtado). O casaco e folgado (30-60
+# mm da pele nas costas), entao a pele com morph nao o atravessa; a
+# calcinha (justa, 6 mm) e o vestido (justo) continuam no morph.
+const MORPH_ROLES := ["body_011", "dress_001", "panties_001"]
 
 const POSE_WEIGHT := {
 	"base": 0.5,
@@ -140,6 +147,14 @@ static func _morph_mesh(mi: MeshInstance3D, weight: float) -> int:
 	# nome e blend shapes de cada superficie; o Skin fica no
 	# MeshInstance3D, nao na malha, e sobrevive a troca.
 	var new_mesh := ArrayMesh.new()
+	# Registrar os blend shapes ANTES das superficies: sem isto o
+	# add_surface_from_arrays rejeita as matrizes de blend shape
+	# ("p_blend_shapes.size() != blend_shapes.size()") e a superficie
+	# some — a malha volta vazia. A `panties_001` (D-N7) e a primeira
+	# malha de MORPH_ROLES com blend shape (`pulled_down`); sem este
+	# registro o morph apagava a calcinha em toda pose com peso > 0.
+	for b in mesh.get_blend_shape_count():
+		new_mesh.add_blend_shape(mesh.get_blend_shape_name(b))
 	var moved := 0
 	for s in mesh.get_surface_count():
 		var arrays: Array = mesh.surface_get_arrays(s)

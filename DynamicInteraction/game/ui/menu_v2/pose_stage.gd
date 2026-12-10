@@ -358,6 +358,9 @@ func _setup(pose_id: String, script_path: String) -> void:
 	# da pele + roupas, com peso por pose (0 = sem efeito: ass/ride).
 	# Aplica uma vez ao carregar; o skinning carrega o deslocamento.
 	ButtockRoundnessScript.apply_to_model(_model, _pose_id)
+	# Guarda-roupa V30 (D-N7): calcinha no lugar do vestido, com o
+	# estado por pose (cobrindo no ato 1, afastada nos atos 2/4/3/5).
+	_apply_wardrobe_v30()
 	# Desenho da pelve (Plane.001 do hibana_ride.blend): o patch segue a
 	# pelve via DEF-spine. Não quebra se o GLB não existir.
 	PelvisPlaneLoaderScript.attach_pelvis_plane(_skeleton)
@@ -1284,7 +1287,8 @@ func _update_status() -> void:
 
 
 ## Malhas de vestuário do perfil (upper/lower clothes — `body_010` e
-## `dress_001` no `hibana.tres`). Sapatos (`body_009`) e acessórios ficam.
+## `panties_001` no `hibana.tres`; o vestido `dress_001` e legado e
+## nunca e vestido). Sapatos (`body_009`) e acessórios ficam.
 ## Os nomes dos nós do GLB podem ter sufixo, por isso a busca é por
 ## "contém o nome do papel".
 func _collect_clothes_meshes() -> void:
@@ -1315,6 +1319,72 @@ func _apply_appearance_fixes() -> void:
 	_override_skin_hair_albedo()
 	_hide_shoes()
 	_curl_fingers(_skeleton, FINGER_CURL)
+
+
+## Guarda-roupa V30 (D-N7): o vestido branco comprido sai — no V30 nao ha
+## vestido. A peca inferior e a calcinha branca (`panties_001`, malha
+## propria no `hibana.glb`, 6,0 mm sobre a pele + push-out ate 1,0 mm
+## de folga nas dobras — o offset sozinho atravessava a pele nas
+## dobras concavas e deixava manchas cor-de-pele no frontal; ver
+## dn7_build_panties.py): cobrindo as nadegas no ato 1 (`base`, 0,0)
+## cobrindo as nadegas no ato 1 (`base`, 0,0) e afastada — deslizada
+## para a meia-coxa pelo blend shape `pulled_down` — nos atos 2/4
+## (`ride`/`boner`/`amazon`/`ass`) e 3/5 (`blow`/`cum`). E movimento
+## real da peca (blend shape), nao alternancia de visibilidade. O
+## vestido (`dress_001`) fica no GLB como legado (depreciado, como a
+## Burnice) mas nunca e vestido: escondido aqui, fora do toggle.
+## O casaco (`body_010`) tambem muda por pose: no V30 a blusa termina
+## na cintura (ato 1), mas os paineis compridos escondiam a calcinha
+## por tras e liam como casaco longo de lado — o blend shape `shortened`
+## (barra para y=1,00 em toda a volta, 2.834 verts) deixa a blusa na
+## cintura em pe (`base`/`blow`/`cum`) e comprida nas curvadas
+## (`ass`/`ride`/`boner`/`amazon`), onde o corte direto virava uma
+## "asa" rigida no corpo dobrado (D-N7b).
+const PANTIES_PULLED_DOWN := {
+	"base": 0.0,
+	"ass": 1.0,
+	"ride": 1.0,
+	"amazon": 1.0,
+	"boner": 1.0,
+	"cum": 1.0,
+	"blow": 1.0,
+}
+const COAT_SHORTENED := {
+	"base": 1.0,
+	"ass": 0.0,
+	"ride": 0.0,
+	"amazon": 0.0,
+	"boner": 0.0,
+	"cum": 1.0,
+	"blow": 1.0,
+}
+
+
+func _apply_wardrobe_v30() -> void:
+	if _model == null:
+		return
+	var pulled := float(PANTIES_PULLED_DOWN.get(_pose_id, 1.0))
+	var shortened := float(COAT_SHORTENED.get(_pose_id, 0.0))
+	for node in _model.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if mi == null:
+			continue
+		var mname := String(mi.name)
+		if mname.contains("dress_001"):
+			# Vestido depreciado (D-N7): nunca vestido, mas mantido no GLB.
+			mi.visible = false
+			continue
+		if mname.contains("panties_001"):
+			var shape_idx := 0
+			if mi.mesh != null:
+				shape_idx = maxi(mi.find_blend_shape_by_name("pulled_down"), 0)
+			mi.set_blend_shape_value(shape_idx, pulled)
+			print("[PoseStage] calcinha pulled_down=%.1f (%s)" % [pulled, _pose_id])
+		if mname.contains("body_010"):
+			# O GLB nao nomeia targets: o unico blend shape do casaco
+			# e o `shortened` (indice 0).
+			mi.set_blend_shape_value(0, shortened)
+			print("[PoseStage] casaco shortened=%.1f (%s)" % [shortened, _pose_id])
 
 
 ## Override de albedo nas malhas de pele e cabelo dela (D-N4, D-N3 cor).
