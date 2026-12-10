@@ -48,13 +48,12 @@ const DEFAULT_LOOK := Vector3(0.0, 1.0, 0.0)
 const DEFAULT_DIST := 2.4
 
 ## N2 — olhar para trás (V15): o giro de ~180° é impossível por torção,
-## então o palco corta para um close frontal periódico (4 s a cada 20 s)
-## nas poses traseiras (face "back" explícita: ass, ride, boner). O close
+## então o botão "Olhar" muda a visão para um close frontal do rosto nas
+## poses traseiras (face "back" explícita: ass, ride, boner). O close
 ## mostra o rosto em 3/4 (como as janelas de olhar do V15: rosto em 3/4,
 ## cabeça e ombros no alto do quadro), com a câmera na frente do rosto.
-## Nas poses frontais a personagem já olha para a câmera — sem corte.
-const N2_CYCLE_S := 20.0
-const N2_CUT_S := 4.0
+## É manual: clicar no botão muda a visão na hora (não há contagem de
+## segundos). Nas poses frontais a personagem já olha para a câmera — sem corte.
 const N2_DIST_FWD := 0.80
 const N2_DIST_SIDE := 0.40
 const N2_EYE_DROP := 0.12
@@ -71,9 +70,11 @@ var _main_eye := DEFAULT_EYE
 var _main_look := DEFAULT_LOOK
 var _n2_applies := false
 var _in_n2_cut := false
-## Olhar para trás ligado por padrão (o corte N2); o botão "Olhar" no
-## canto superior direito desliga/liga (embaixo do botão "Roupa").
-var _lookback_on: bool = true
+## Olhar para trás (o corte N2): desligado por padrão (visão normal); o
+## botão "Olhar" no canto superior direito (embaixo do botão "Roupa")
+## muda a visão na hora — clicar liga o close do rosto, clicar de novo
+## volta à visão normal. Não há contagem de segundos.
+var _lookback_on: bool = false
 var _bone_index: Dictionary = {}
 ## Postura base local por osso ({osso: {"rot": Quaternion, "pos": Vector3,
 ## "scale"?: Vector3}}), aplicada em _apply_base_pose(); o movimento soma
@@ -441,12 +442,6 @@ func _update_n2_camera() -> void:
 			_camera.look_at(_main_look, Vector3.UP)
 			_in_n2_cut = false
 		return
-	if fmod(_time, N2_CYCLE_S) >= N2_CUT_S:
-		if _in_n2_cut:
-			_camera.position = _main_eye
-			_camera.look_at(_main_look, Vector3.UP)
-			_in_n2_cut = false
-		return
 	var head_idx: int = _bone_index.get("DEF-spine.006", -1)
 	if head_idx < 0:
 		return
@@ -540,10 +535,12 @@ func _on_clothes_pressed() -> void:
 	print("[PoseStage] roupa %s" % ("ON" if _clothes_on else "OFF"))
 
 
-## Olhar para trás (N2): liga/desliga o corte para o close do rosto.
+## Olhar para trás (N2): muda a visão na hora — clicar liga o close do
+## rosto, clicar de novo volta à visão normal.
 func _on_lookback_pressed() -> void:
 	_lookback_on = not _lookback_on
 	_lookback_button.text = "Olhar: ON" if _lookback_on else "Olhar: OFF"
+	_update_n2_camera()
 	print("[PoseStage] olhar para trás %s" % ("ON" if _lookback_on else "OFF"))
 
 
