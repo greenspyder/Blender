@@ -53,6 +53,15 @@ offset_right = -16.0
 offset_bottom = 104.0
 text = "Olhar: OFF"
 
+[node name="AffordanceButton" type="Button" parent="CanvasLayer"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -216.0
+offset_top = 112.0
+offset_right = -16.0
+offset_bottom = 152.0
+text = "Affordances: ON"
+
 [node name="StatusLabel" type="Label" parent="CanvasLayer"]
 anchor_top = 1.0
 anchor_right = 1.0

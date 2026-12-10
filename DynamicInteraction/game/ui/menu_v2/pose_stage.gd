@@ -39,6 +39,7 @@ extends Node3D
 const CharacterManagerScript := preload("res://gameplay/character_manager.gd")
 const PelvisPlaneLoaderScript := preload("res://ui/menu_v2/pelvis_plane_loader.gd")
 const RealtimeLineartScript := preload("res://ui/menu_v2/realtime_lineart.gd")
+const AffordanceLayerScript := preload("res://ui/menu_v2/affordance_layer.gd")
 const PROFILE_PATH := "res://rig/hibana.tres"
 const MENU_V2_SCENE := "res://ui/menu_v2/menu_v2.tscn"
 
@@ -75,6 +76,9 @@ var _in_n2_cut := false
 ## muda a visão na hora — clicar liga o close do rosto, clicar de novo
 ## volta à visão normal. Não há contagem de segundos.
 var _lookback_on: bool = false
+## Affordance (bolinha azul + linha branca): camada visual dos locais
+## interagíveis; não move ossos nem toca no Active Body.
+var _affordances: Node = null
 var _bone_index: Dictionary = {}
 ## Postura base local por osso ({osso: {"rot": Quaternion, "pos": Vector3,
 ## "scale"?: Vector3}}), aplicada em _apply_base_pose(); o movimento soma
@@ -93,12 +97,14 @@ var _clothes_meshes: Array[MeshInstance3D] = []
 @onready var _back_button: Button = $CanvasLayer/BackButton
 @onready var _clothes_button: Button = $CanvasLayer/ClothesButton
 @onready var _lookback_button: Button = $CanvasLayer/LookBackButton
+@onready var _affordance_button: Button = $CanvasLayer/AffordanceButton
 
 
 func _ready() -> void:
 	_back_button.pressed.connect(_on_back_pressed)
 	_clothes_button.pressed.connect(_on_clothes_pressed)
 	_lookback_button.pressed.connect(_on_lookback_pressed)
+	_affordance_button.pressed.connect(_on_affordance_pressed)
 	# Luz vindo da frente e de cima, para a personagem não ficar escura.
 	_light.rotation_degrees = Vector3(-50.0, 30.0, 0.0)
 	var pose_id := str(get_meta("pose_id", ""))
@@ -174,6 +180,12 @@ func _setup(pose_id: String, script_path: String) -> void:
 	# projeto (não apagados), mas sem ligação no palco. O outline cobre
 	# tudo o que está na viewport (Hibana, masculino, peça, patch).
 	RealtimeLineartScript.attach(_camera)
+	# Affordance: bolinha azul sobre os locais interagíveis + linha
+	# branca da direção. A camada descobre o esqueleto da peça sozinha
+	# (o palco ainda não a carrega em HEAD) — a ordem aqui não importa.
+	_affordances = AffordanceLayerScript.new()
+	add_child(_affordances)
+	_affordances.setup(_skeleton, _camera, _pose_id)
 	_frame_camera()
 	_status_label.text = "Pose: %s" % _pose_name()
 	print("[PoseStage] pose %s loaded" % _pose_id)
@@ -542,6 +554,19 @@ func _on_lookback_pressed() -> void:
 	_lookback_button.text = "Olhar: ON" if _lookback_on else "Olhar: OFF"
 	_update_n2_camera()
 	print("[PoseStage] olhar para trás %s" % ("ON" if _lookback_on else "OFF"))
+
+
+## Affordance: interruptor no canto (como o toggle do olho na V1) —
+## liga/desliga a camada das bolinhas e da linha. Com a camada
+## desligada as interações continuam existindo (agarre direto); só o
+## indicador some. A seleção é preservada (semântica da V1).
+func _on_affordance_pressed() -> void:
+	if _affordances == null:
+		return
+	var show: bool = not _affordances.layer_visible()
+	_affordances.set_layer_visible(show)
+	_affordance_button.text = "Affordances: ON" if show else "Affordances: OFF"
+	print("[PoseStage] affordances %s" % ("ON" if show else "OFF"))
 
 
 func _on_back_pressed() -> void:
