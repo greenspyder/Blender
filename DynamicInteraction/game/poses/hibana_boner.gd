@@ -430,6 +430,11 @@ func base_pose() -> Dictionary:
 ## medido no hibana_boner.blend, frame base 230): 177 ossos (171 DEF + 6 nao-DEF
 ## com peso de pele). O no do modelo fica na identidade — o
 ## deslocamento relativo a Hibana esta nos locais dos ossos.
+## DESVIO DELIBERADO (2026-12-10, Fidelidade V30, V-VAL-11): o DEF-spine dele foi
+## levantado (+0,238 m em Y no mundo, +0,055 m em X) porque na fonte a pelve dele esta
+## 245 mm abaixo da base da peca — a peca flutua, sem conexao com ele (base->pelve
+## 245,2 mm, medido no HEAD 2f65863). Padrao do fix da amazon (be832c2, +0,200 m) e
+## da ride (12a75ce, +0,214 m). A BASE_POSE dela nao foi tocada.
 const MALE_BASE_POSE := {
 	"DEF-breast.L": {"rot": Quaternion(0.202759, 0.199836, 0.673689, 0.681980), "pos": Vector3(0.690450, -0.026888, -1.046028), "scale": Vector3(1.033880, 1.033883, 1.033880)},
 	"DEF-breast.R": {"rot": Quaternion(0.213352, 0.199836, 0.670410, 0.681980), "pos": Vector3(0.517633, 0.137445, -1.054390), "scale": Vector3(1.033874, 1.033883, 1.033885)},
@@ -572,7 +577,7 @@ const MALE_BASE_POSE := {
 	"DEF-shin.R.001": {"rot": Quaternion(-0.006196, -0.205775, 0.000912, 0.978579), "pos": Vector3(-0.000239, 0.268762, 0.006670), "scale": Vector3(1.003695, 0.999690, 0.996914)},
 	"DEF-shoulder.L": {"rot": Quaternion(0.235687, -0.208062, 0.660352, 0.681980), "pos": Vector3(-0.070826, -0.629267, -1.032443), "scale": Vector3(1.033883, 1.033877, 1.033883)},
 	"DEF-shoulder.R": {"rot": Quaternion(-0.235687, 0.208062, 0.660352, 0.681980), "pos": Vector3(0.026751, 0.587313, -1.034505), "scale": Vector3(1.033883, 1.033877, 1.033883)},
-	"DEF-spine": {"rot": Quaternion(0.276477, 0.308852, 0.700835, 0.580518), "pos": Vector3(-0.082311, 0.006884, 0.038299), "scale": Vector3(1.033882, 1.033880, 1.033881)},
+	"DEF-spine": {"rot": Quaternion(0.276477, 0.308852, 0.700835, 0.580518), "pos": Vector3(-0.027711, 0.026484, 0.276499), "scale": Vector3(1.033882, 1.033880, 1.033881)},
 	"DEF-spine.001": {"rot": Quaternion(-0.158224, -0.014008, -0.062261, 0.985339), "pos": Vector3(0.000000, 0.161688, 0.000000), "scale": Vector3(0.856127, 1.364342, 0.856128)},
 	"DEF-spine.002": {"rot": Quaternion(-0.098904, -0.025931, -0.030090, 0.994304), "pos": Vector3(0.000000, 0.146198, 0.000000), "scale": Vector3(1.072699, 0.890877, 1.062839)},
 	"DEF-spine.003": {"rot": Quaternion(0.160366, 0.000012, -0.000932, 0.987057), "pos": Vector3(0.002570, 0.132840, -0.009463), "scale": Vector3(1.087972, 0.815428, 1.111256)},
@@ -615,6 +620,11 @@ const MALE_BASE_POSE := {
 ## base 230). O no do modelo fica na identidade — a peca e posada
 ## como um personagem (captura a dobra da haste, que um transform
 ## rigido do no nao captura).
+## DESVIO DELIBERADO (2026-12-10, Fidelidade V30, V-VAL-11): o "root" foi
+## re-mirado (79,1 deg) para o eixo passar pela ancora vaginal — na fonte a peca
+## aponta para o lado (+X, horizontal), 150 mm ao lado da ancora, sem tocar nela
+## em nenhum ponto (medido no HEAD 2f65863). A escala (ereta) e a dobra da haste
+## nao foram tocadas; so rotacao + posicao do root. A BASE_POSE dela nao foi tocada.
 const PENIS_BASE_POSE := {
 	"Bone": {"rot": Quaternion(0.106102, 0.129582, 0.985815, -0.010904), "pos": Vector3(-0.015890, 0.001986, -0.025532), "scale": Vector3(1.259852, 0.829683, 1.191709)},
 	"Bone.001": {"rot": Quaternion(-0.055096, -0.024440, 0.091326, 0.993995), "pos": Vector3(0.005590, 0.139134, -0.004967), "scale": Vector3(1.148128, 1.312626, 1.148244)},
@@ -626,7 +636,7 @@ const PENIS_BASE_POSE := {
 	"ORG-Bone.001": {"rot": Quaternion(-0.043442, -0.036346, 0.186429, 0.980834), "pos": Vector3(-0.002358, 0.137801, 0.012923), "scale": Vector3(1.220506, 1.278783, 1.166698)},
 	"ORG-Bone.002": {"rot": Quaternion(-0.118095, -0.067334, -0.018900, 0.990536), "pos": Vector3(-0.000061, 0.135224, 0.000007), "scale": Vector3(0.980745, 1.031490, 1.006825)},
 	"balls.bone": {"rot": Quaternion(0.998003, 0.000414, -0.001969, -0.063127), "pos": Vector3(0.000080, 0.007671, -0.065414), "scale": Vector3(1.000000, 1.000707, 1.000011)},
-	"root": {"rot": Quaternion(-0.528456, 0.490674, 0.385509, 0.575635), "pos": Vector3(-0.051000, 0.856398, -0.061596), "scale": Vector3(1.742632, 1.616788, 1.617105)},
+	"root": {"rot": Quaternion(0.847492, -0.032294, -0.487638, -0.207179), "pos": Vector3(-0.065192, 0.850054, -0.066792), "scale": Vector3(1.742632, 1.616788, 1.617105)},
 	"tweak_Bone": {"rot": Quaternion(0.000000, 0.000000, 0.000000, 1.000000), "pos": Vector3(0.000000, 0.000000, 0.000000), "scale": Vector3(1.000000, 1.000000, 1.000000)},
 	"tweak_Bone.001": {"rot": Quaternion(0.000000, 0.000000, 0.000000, 1.000000), "pos": Vector3(0.000000, 0.000000, 0.000000), "scale": Vector3(1.000000, 1.000000, 1.000000)},
 	"tweak_Bone.002": {"rot": Quaternion(0.000000, 0.000000, 0.000000, 1.000000), "pos": Vector3(0.000000, 0.000000, 0.000000), "scale": Vector3(1.000000, 1.000000, 1.000000)},
