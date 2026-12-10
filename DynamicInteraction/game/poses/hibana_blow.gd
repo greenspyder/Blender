@@ -41,6 +41,13 @@ extends RefCounted
 ##   a cabeça PARA em f684 (HEAD_STOP_FRAME), segurando a posição
 ##   engajada com a boca aberta ao redor da peça; o fluido começa em
 ##   f722 — 38 frames = 1,58 s depois (≈ os ~1,5 s do V30).
+##   CORREÇÃO 4 (desaceleração, V30 ato 3 / spec §2.30.5): os 3 ciclos
+##   antes da parada alongam 16 → 18 → 20 frames (0,667 → 0,75 →
+##   0,833 s; média exata 1,3333 Hz), com ease cúbico no último ciclo
+##   — a taxa de fase tende a 0 em f684, então a cabeça freia
+##   suavemente em vez de congelar a 0,948 rad/s. Uma só fase com warp
+##   (_loop_phase) serve sample(), loop_fraction(),
+##   engagement_fraction() e lip_fraction().
 ## - Lábios: a abertura real (vão interno, LBS) é -4,0 mm fechada →
 ##   70,0 mm aberta (diâmetro da haste no jogo). Os 28,3 → 35,3 mm
 ##   antigos eram a extensão vertical EXTERNA, não o vão interno.
@@ -214,8 +221,28 @@ const STROKE_PERIOD_FRAMES := 18.0
 ## há mudança de andamento no meio do gesto).
 const LOOP_PERIOD_FRAMES := 18.0
 const TABLE_WARP := 4.0 / 3.0
+## Desaceleração antes da parada (V30 ato 3, spec §2.30.5): os períodos
+## alongam 16 → 18 → 20 frames (0,667 → 0,75 → 0,833 s) antes da parada
+## em f684 — os dois primeiros iguais aos do V30 (0,67 → 0,75 s), média
+## exata 1,3333 Hz (3 ciclos / 2,25 s), ciclo central de 0,75 s
+## (LOOP_PERIOD_FRAMES). O último ciclo tem ease cúbico
+## p(u) = (10/9)u + (7/9)u² − (8/9)u³: taxa de fase C1-contínua com o
+## ciclo 2 em f664 (p'(0) = 10/9 = 20/18) e → 0 em f684 (p'(1) = 0),
+## então a velocidade da cabeça tende a 0 suavemente em vez de cair a
+## 0 em 8,3 ms. Uma só fase de loop com warp (_loop_phase) serve
+## sample(), loop_fraction(), engagement_fraction() e lip_fraction() —
+## boca e cabeça não dessincronizam no último ciclo. Os canais de
+## referência (stroke_phase, jaw_fraction, thrust_mm) ficam no relógio
+## uniforme (STROKE_PERIOD_FRAMES), preservando os números do
+## verificador. A taxa de fase no meio do último ciclo chega a ~1,34×
+## a média do ciclo — o pico de velocidade resultante foi medido antes
+## do commit (ver BLOW_RHYTHM_DECEL_REPORT.md).
+const DECEL_CYCLE_1_FRAMES := 16.0
+const DECEL_CYCLE_3_FRAMES := 20.0
+const DECEL_CYCLE_1_END := 646.0
+const DECEL_CYCLE_2_END := 664.0
 ## Parada da cabeça (V30 ato 3: a cabeça para ~1,5 s antes do fluido):
-## o loop roda 3 ciclos completos (f630 + 3 × 18 = f684) e a cabeça
+## o loop roda 3 ciclos completos (f630 + 16 + 18 + 20 = f684) e a cabeça
 ## segura a posição engajada (a mais próxima da peça) com a boca
 ## aberta ao redor dela. O fluido começa em f722: a parada dura
 ## 38 frames = 1,58 s (≈ os ~1,5 s do V30; no source a ação termina
@@ -782,17 +809,42 @@ func jaw_fraction(frame: float) -> float:
 	return 0.5 * (1.0 - cos(TAU * phase))
 
 
+## Fase do loop com warp de desaceleração (0..1 dentro do ciclo atual).
+## Ciclos 16/18/20 frames (f630→f646→f664→f684): os dois primeiros
+## uniformes; o último com ease cúbico p(u) = (10/9)u + (7/9)u² −
+## (8/9)u³, C1 com o ciclo 2 em f664 e taxa → 0 em f684. A fase é
+## contínua nos três encontros (1,0 → 0 no wrap) e a posição amostrada
+## em f684 é a da tabela em fase 1,0 = índice 0 (engajada), igual à
+## segurada — sem salto na parada. Antes de f630, 0 (engajada); depois
+## de f684, 0 (a cabeça segura; engagement/lip retornam 1,0 direto).
+## A junção f646 tem degrau de taxa (1/16 → 1/18, −11%): medido, sem
+## tranco visível (ver relatório da desaceleração).
+func _loop_phase(frame: float) -> float:
+	if frame < BODY_START_FRAME:
+		return 0.0
+	if frame < DECEL_CYCLE_1_END:
+		return (frame - BODY_START_FRAME) / DECEL_CYCLE_1_FRAMES
+	if frame < DECEL_CYCLE_2_END:
+		return (frame - DECEL_CYCLE_1_END) / LOOP_PERIOD_FRAMES
+	if frame < HEAD_STOP_FRAME:
+		var u := (frame - DECEL_CYCLE_2_END) / DECEL_CYCLE_3_FRAMES
+		return (10.0 / 9.0) * u + (7.0 / 9.0) * u * u - (8.0 / 9.0) * u * u * u
+	return 0.0
+
+
 ## Fração de abertura da boca NO LOOP (0..1): 0 no início do ciclo,
-## 1 no meio. Período LOOP_PERIOD_FRAMES (18 frames no jogo — 24 no
+## 1 no meio. O relógio é _loop_phase() (ciclos 16/18/20 frames com
+## ease cúbico no último — ver DECEL_*): a boca e a cabeça usam a
+## mesma fase, então não dessincronizam na desaceleração. (O período
+## uniforme antigo era LOOP_PERIOD_FRAMES, 18 frames no jogo — 24 no
 ## source; o loop do corpo (sample) exige este ciclo: jaw_fraction
 ## tem período de 70 frames no source — no loop ela só chegaria a
 ## 0,567 e saltaria no wrap, então a boca nunca abriria ao tamanho da
-## peça e daria um tranco a cada ciclo). loop_fraction() é o relógio
+## peça e daria um tranco a cada ciclo.) loop_fraction() é o relógio
 ## bruto do ciclo; o drive da boca (mandíbula + lábios + queixo) usa
 ## lip_fraction() (engajamento + sucção), não este valor direto.
 func loop_fraction(frame: float) -> float:
-	var loop_frame := BODY_START_FRAME + fposmod(frame - BODY_START_FRAME, LOOP_PERIOD_FRAMES)
-	return 0.5 * (1.0 - cos(TAU * (loop_frame - BODY_START_FRAME) / LOOP_PERIOD_FRAMES))
+	return 0.5 * (1.0 - cos(TAU * _loop_phase(frame)))
 
 
 ## Engajamento cabeça↔peça (0..1): 1 quando a cabeça está mais
@@ -820,7 +872,7 @@ func engagement_fraction(frame: float) -> float:
 func lip_fraction(frame: float) -> float:
 	if frame >= HEAD_STOP_FRAME:
 		return 1.0
-	var phase := fposmod(frame - BODY_START_FRAME, LOOP_PERIOD_FRAMES) / LOOP_PERIOD_FRAMES
+	var phase := _loop_phase(frame)
 	var e := engagement_fraction(frame)
 	if phase < 0.5:
 		return clampf(e + SUCTION_HOLD * sin(TAU * phase), 0.0, 1.0)
@@ -961,8 +1013,13 @@ func sample(t: float) -> Dictionary:
 	# isso só o sample() faz o loop aqui. (O comentário antigo dizia
 	# que a blow "não para sozinha" — o V30, o palco e a decisão
 	# vigente dizem o contrário; a parada é o comportamento esperado.)
+	# Desaceleração (CORREÇÃO 4): os 3 ciclos são 16/18/20 frames
+	# (_loop_phase, ease cúbico no último) — a taxa de fase tende a 0
+	# em f684, então a cabeça freia suavemente até a parada em vez de
+	# congelar em movimento. A fase em f684 é 1,0 = índice 0 da
+	# tabela (engajada), igual à segurada — sem salto.
 	var held := frame >= HEAD_STOP_FRAME
-	var loop_phase := fposmod(frame - BODY_START_FRAME, LOOP_PERIOD_FRAMES)
+	var loop_phase := _loop_phase(frame) * LOOP_PERIOD_FRAMES
 	var table_frame := BODY_START_FRAME + loop_phase * TABLE_WARP
 	if held:
 		table_frame = BODY_START_FRAME
@@ -1016,4 +1073,4 @@ func bone_names() -> Array:
 	return out
 
 func describe() -> String:
-	return "blow: oral frontal (f630-775, loop 18f @ 1,33 Hz), boca por engajamento (abertura 70 mm = diametro da peca, pico no engajamento maximo; succao na retirada), cabeca para apos 3 ciclos (f684, 1,58 s antes do fluido f722) e segura aberta, fluido em 1 evento f722-775, saco sem contracao"
+	return "blow: oral frontal (f630-775, ciclos 16/18/20f @ 1,33 Hz media, ease cubico no ultimo), boca por engajamento (abertura 70 mm = diametro da peca, pico no engajamento maximo; succao na retirada), cabeca freia e para em f684 (1,58 s antes do fluido f722) e segura aberta, fluido em 1 evento f722-775, saco sem contracao"
