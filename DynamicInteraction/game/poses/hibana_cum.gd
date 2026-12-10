@@ -675,11 +675,17 @@ func fluid_event() -> Dictionary:
 	return {"start": FLUID_EVENT_START_FRAME, "end": FLUID_EVENT_END_FRAME}
 
 
-## Âncora do depósito no `.blend` (coords Godot): o centro do quadril
-## (HIPS_POS) — o depósito foi desenhado sobre a pelve/barriga.
-## O palco ancora no ponto médio das coxas (o mesmo ponto anatómico).
+## Âncora do depósito no `.blend` (coords Godot): o ponto médio das
+## cabeças de `DEF-thigh.L/R` no `hibana_cum.blend` (rig.002, f779 =
+## f820, pose congelada) — o MESMO ponto anatómico que o palco ancora
+## (`fluid_anchor_bones`). NÃO usar HIPS_POS: ele é o osso de controle
+## `hips` do Rigify, 23 cm acima do ponto médio das coxas no `.blend`
+## (e o valor novo de `c4b946f` não é o `hips` do rig.002 em f779) — com
+## ele o depósito flutua ~18 cm à frente da barriga (verificado
+## 2026-12-10: T implicado por pelve/coluna/coxas é (+0,247, −0,024)).
+const FLUID_ANCHOR_BLEND := Vector3(0.0764, 0.3315, -0.0097)
 func fluid_anchor_blend() -> Vector3:
-	return Vector3(HIPS_POS.x, HIPS_POS.z, HIPS_POS.y)
+	return FLUID_ANCHOR_BLEND
 
 
 func fluid_anchor_bones() -> Array:
