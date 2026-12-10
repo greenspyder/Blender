@@ -114,6 +114,15 @@ var _free_yaw := 0.0
 var _free_pitch := 0.0
 var _free_dist := 2.4
 var _free_dragging := false
+## Trava da câmera livre: quando ligada, a órbita e o zoom não mexem
+## mais (para segurar o ângulo achado). O botão "Travar" liga/desliga.
+var _cam_locked := false
+## Animação da pose: quando desligada, o tempo não avança e o movimento
+## congela no quadro atual (a personagem fica parada). O botão
+## "Animação" liga/desliga. A `blow` para o movimento sozinha depois de
+## um tempo (no V30 a cabeça para antes do fluido) — com o botão o Lucas
+## controla se ela se move ou fica parada.
+var _motion_on := true
 ## Affordance (bolinha azul + linha branca): camada visual dos locais
 ## interagíveis; não move ossos nem toca no Active Body.
 var _affordances: Node = null
@@ -168,6 +177,8 @@ var _piece_slider: HSlider = null
 @onready var _camera_button: Button = $CanvasLayer/CameraButton
 @onready var _zoom_in_button: Button = $CanvasLayer/ZoomInButton
 @onready var _zoom_out_button: Button = $CanvasLayer/ZoomOutButton
+@onready var _lock_button: Button = $CanvasLayer/LockButton
+@onready var _anim_button: Button = $CanvasLayer/AnimButton
 
 
 func _ready() -> void:
@@ -178,6 +189,8 @@ func _ready() -> void:
 	_camera_button.pressed.connect(_on_camera_pressed)
 	_zoom_in_button.pressed.connect(_on_zoom_in_pressed)
 	_zoom_out_button.pressed.connect(_on_zoom_out_pressed)
+	_lock_button.pressed.connect(_on_lock_pressed)
+	_anim_button.pressed.connect(_on_anim_pressed)
 	# Luz vindo da frente e de cima, para a personagem não ficar escura.
 	_light.rotation_degrees = Vector3(-50.0, 30.0, 0.0)
 	var pose_id := str(get_meta("pose_id", ""))
@@ -191,8 +204,9 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if _pose == null or _skeleton == null:
 		return
-	_time += delta
-	_drive_motion()
+	if _motion_on:
+		_time += delta
+		_drive_motion()
 	_update_camera()
 	_update_status()
 
@@ -486,7 +500,11 @@ func _load_penis() -> void:
 			_penis_skeleton.set_bone_pose_scale(idx, ch["scale"])
 	print("[PoseStage] peça carregada: %d ossos na base" % items.size())
 	_piece_measure_axis()
-	_build_piece_slider()
+	# O slider da peça foi removido (Lucas, 2026-12-09 23:20): ele
+	# puxava a peça para fora da personagem e ela parecia flutuar.
+	# O controle da peça (slider + arrasto) fica desligado por enquanto;
+	# a peça fica engajada. set_piece_depth() continua existindo para
+	# quando o controle for redesenhado.
 
 
 func _bone_depth_penis(idx: int) -> int:
@@ -592,41 +610,6 @@ func _piece_grab_at(screen_pos: Vector2) -> bool:
 	var a := _camera.unproject_position(base_w)
 	var b := _camera.unproject_position(tip_w)
 	return Rect2(a, Vector2.ZERO).expand(b).grow(40.0).has_point(screen_pos)
-
-
-## Slider da peça (construído em código para não tocar no .tscn): o
-## controle preciso da profundidade, além do arrasto na peça.
-func _build_piece_slider() -> void:
-	if _canvas_layer == null or _piece_axis == Vector3.ZERO:
-		return
-	var box := HBoxContainer.new()
-	box.name = "PieceControl"
-	box.anchor_left = 0.5
-	box.anchor_right = 0.5
-	box.anchor_top = 1.0
-	box.anchor_bottom = 1.0
-	box.offset_left = -180.0
-	box.offset_right = 180.0
-	box.offset_top = -104.0
-	box.offset_bottom = -72.0
-	box.add_theme_constant_override("separation", 8)
-	var label := Label.new()
-	label.text = "Peça"
-	box.add_child(label)
-	var slider := HSlider.new()
-	slider.min_value = -PIECE_TIP_LENGTH
-	slider.max_value = PIECE_INSERT_PAST
-	slider.step = 0.001
-	slider.value = 0.0
-	slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	slider.value_changed.connect(_on_piece_slider_changed)
-	box.add_child(slider)
-	_canvas_layer.add_child(box)
-	_piece_slider = slider
-
-
-func _on_piece_slider_changed(value: float) -> void:
-	set_piece_depth(value)
 
 
 ## Pose local base de um osso (rotação + posição). Identidade quando o
@@ -939,6 +922,8 @@ func _update_camera_button() -> void:
 ## órbita; no Normal escala a distância da câmera principal. Na 1ª
 ## pessoa não há zoom (a câmera está na cabeça dele).
 func _zoom_by(factor: float) -> void:
+	if _cam_locked:
+		return
 	if _cam_mode == CAM_FREE:
 		_free_dist = clampf(_free_dist * factor, 0.3, 8.0)
 	elif _cam_mode == CAM_NORMAL:
@@ -951,6 +936,22 @@ func _on_zoom_in_pressed() -> void:
 
 func _on_zoom_out_pressed() -> void:
 	_zoom_by(1.0 / 0.9)
+
+
+## Botão "Travar": trava/destrava a câmera (órbita e zoom não mexem
+## quando travada). Para segurar o ângulo achado na câmera livre.
+func _on_lock_pressed() -> void:
+	_cam_locked = not _cam_locked
+	_lock_button.text = "Travar: ON" if _cam_locked else "Travar: OFF"
+	print("[PoseStage] trava da câmera %s" % ("ON" if _cam_locked else "OFF"))
+
+
+## Botão "Animação": liga/desliga o movimento da pose (o tempo congela
+## e a personagem fica parada no quadro atual quando desligado).
+func _on_anim_pressed() -> void:
+	_motion_on = not _motion_on
+	_anim_button.text = "Animação: ON" if _motion_on else "Animação: OFF"
+	print("[PoseStage] animação %s" % ("ON" if _motion_on else "OFF"))
 
 
 func _blender_to_godot(v: Vector3) -> Vector3:
@@ -978,8 +979,6 @@ func _update_status() -> void:
 		var fluid: float = _pose.fluid_amount(_pose.frame_for_time(_time))
 		if fluid > 0.0:
 			text += "  · fluido %.0f%%" % (fluid * 100.0)
-	if _penis != null and _piece_axis != Vector3.ZERO:
-		text += "  · peça %+.0f mm" % (_piece_depth * 1000.0)
 	_status_label.text = text
 
 
@@ -1029,13 +1028,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		if btn.button_index != MOUSE_BUTTON_LEFT:
 			return
 		if btn.pressed:
-			# A peça tem prioridade: se agarrou a peça, arrasta a peça.
-			if _penis != null and _piece_axis != Vector3.ZERO and _piece_grab_at(btn.position):
-				_piece_dragging = true
-				_piece_drag_last = btn.position
-				_piece_drag_axis = _piece_screen_axis()
-				get_viewport().set_input_as_handled()
-			elif _cam_mode == CAM_FREE:
+			# O arrasto da peça foi desligado junto com o slider (Lucas,
+			# 2026-12-09 23:20): ele puxava a peça para fora e ela
+			# parecia flutuar. A peça fica engajada por enquanto.
+			if _cam_mode == CAM_FREE and not _cam_locked:
 				_free_dragging = true
 				get_viewport().set_input_as_handled()
 		else:
@@ -1043,25 +1039,13 @@ func _unhandled_input(event: InputEvent) -> void:
 			_free_dragging = false
 	elif event is InputEventMouseMotion:
 		var motion := event as InputEventMouseMotion
-		if _piece_dragging:
-			if _piece_drag_axis == Vector2.ZERO:
-				_piece_drag_axis = _piece_screen_axis()
-			if _piece_drag_axis == Vector2.ZERO:
-				return
-			var delta: Vector2 = motion.position - _piece_drag_last
-			_piece_drag_last = motion.position
-			var forward_px := delta.dot(_piece_drag_axis)
-			var view_h: float = maxf(get_viewport().get_visible_rect().size.y * 0.22, 90.0)
-			var gain: float = (PIECE_TIP_LENGTH + PIECE_INSERT_PAST) / view_h
-			set_piece_depth(_piece_depth + forward_px * gain)
-			get_viewport().set_input_as_handled()
-		elif _free_dragging and _cam_mode == CAM_FREE:
+		if _free_dragging and _cam_mode == CAM_FREE:
 			_free_yaw -= motion.relative.x * 0.005
 			_free_pitch = clampf(_free_pitch - motion.relative.y * 0.005, -1.2, 1.2)
 			get_viewport().set_input_as_handled()
 	elif event is InputEventScreenDrag:
 		var sd := event as InputEventScreenDrag
-		if _cam_mode == CAM_FREE and not _piece_dragging:
+		if _cam_mode == CAM_FREE and not _piece_dragging and not _cam_locked:
 			_free_yaw -= sd.relative.x * 0.005
 			_free_pitch = clampf(_free_pitch - sd.relative.y * 0.005, -1.2, 1.2)
 			get_viewport().set_input_as_handled()

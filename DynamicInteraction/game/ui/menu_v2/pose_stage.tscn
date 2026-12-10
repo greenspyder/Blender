@@ -89,6 +89,24 @@ offset_right = -16.0
 offset_bottom = 248.0
 text = "−"
 
+[node name="LockButton" type="Button" parent="CanvasLayer"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -216.0
+offset_top = 256.0
+offset_right = -16.0
+offset_bottom = 296.0
+text = "Travar: OFF"
+
+[node name="AnimButton" type="Button" parent="CanvasLayer"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -216.0
+offset_top = 304.0
+offset_right = -16.0
+offset_bottom = 344.0
+text = "Animação: ON"
+
 [node name="StatusLabel" type="Label" parent="CanvasLayer"]
 anchor_top = 1.0
 anchor_right = 1.0
