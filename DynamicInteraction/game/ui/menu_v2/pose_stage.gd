@@ -753,6 +753,35 @@ func _skeleton_aabb() -> AABB:
 	return aabb
 
 
+## Fit de perspectiva por osso: para cada ponto da pose (centro dos
+## ossos do esqueleto, em mundo), calcula a distância mínima da câmera
+## (ao longo de `dir`, a partir de `look`) para que o ponto caiba no
+## quadro — levando em conta o ângulo real dele fora do eixo de visão,
+## não só a meia-extensão da AABB. A AABB superestima a distância em
+## poses horizontais (o `blow` ficava a 2,29 m, altura 0,45 do quadro)
+## porque o termo de profundidade (`aabb.size.z * 0,5`) empurrava a
+## câmera para trás sem necessidade. `margin` é a folga (1,2 = 20%).
+func _fit_distance(points: Array, look: Vector3, dir: Vector3, fov_rad: float, aspect: float, margin: float) -> float:
+	var right := dir.cross(Vector3.UP).normalized()
+	var up := right.cross(dir).normalized()
+	var half_fov_rad := fov_rad
+	var tan_v := tan(half_fov_rad)
+	var tan_h := tan_v * maxf(aspect, 0.1)
+	var max_d := 0.0
+	for p in points:
+		var pt: Vector3 = p - look
+		var z := pt.dot(dir)
+		var x := absf(pt.dot(right))
+		var y := absf(pt.dot(up))
+		# Distância para o ponto caber na horizontal e na vertical:
+		# o ponto está a (d - z) da câmera, então d >= x/tan_h + z
+		# e d >= y/tan_v + z (z > 0 é para o lado da câmera; um
+		# ponto atrás do alvo (z < 0) precisa de MENOS distância).
+		var d := maxf(x / tan_h + z, y / tan_v + z)
+		max_d = maxf(max_d, d)
+	return maxf(max_d, 0.0) * margin
+
+
 func _frame_camera() -> void:
 	var eye := DEFAULT_EYE
 	var look := DEFAULT_LOOK
@@ -766,6 +795,18 @@ func _frame_camera() -> void:
 		eye = _blender_to_godot(_pose.camera_pos())
 		if _pose.has_method("hips_pos"):
 			look = _blender_to_godot(_pose.hips_pos())
+		# A câmera explícita corta o topo da cabeça: o crânio está a
+		# 30,3° do eixo de visão (limite 25°; o cabelo, a 33,3°).
+		# Sobe o alvo 1/4 do caminho pelve→cabeça e afasta a câmera
+		# 1,15× — medido: o crânio fica a 21,8° e o cabelo a 24,5°,
+		# a pelve continua a 4,3° do eixo (close-up preservado,
+		# distância 0,85 m → 0,94 m).
+		var head_idx: int = _bone_index.get("DEF-spine.006", -1)
+		if head_idx >= 0:
+			var head_xf: Transform3D = _skeleton.get_bone_global_pose(head_idx)
+			var head_pos: Vector3 = _skeleton.global_transform * head_xf.origin
+			look = look + (head_pos - look) * 0.25
+			eye = look + (eye - look) * 1.15
 	else:
 		var framing := _framing_dict()
 		if not framing.is_empty():
@@ -781,19 +822,44 @@ func _frame_camera() -> void:
 			# isso umas ficavam longe demais e outras perto demais.
 			var aabb := _skeleton_aabb()
 			var center := aabb.get_center()
-			var half_h := maxf(aabb.size.y * 0.5, 0.1)
-			var half_w := maxf(aabb.size.x * 0.5, 0.1)
 			var vp_size := _camera.get_viewport().get_visible_rect().size
 			var aspect := 16.0 / 9.0
 			if vp_size.x > 0.0 and vp_size.y > 0.0:
 				aspect = vp_size.aspect()
 			var fov_rad := deg_to_rad(_camera.fov * 0.5)
-			var dist_h := half_h / tan(fov_rad)
-			var dist_w := half_w / (tan(fov_rad) * maxf(aspect, 0.1))
-			var dist := maxf(dist_h, dist_w) * 1.2 / maxf(zoom, 0.1)
-			dist += aabb.size.z * 0.5
+			# Fit de perspectiva por osso (não AABB): a câmera fica na
+			# frente/atrás, olhando para o centro, à distância mínima
+			# para que todos os ossos caibam no quadro. A AABB
+			# superestimava a distância em poses horizontais (o `blow`
+			# ficava a 2,29 m, altura 0,45 do quadro) e o termo de
+			# profundidade (`aabb.size.z * 0,5`) empurrava a câmera
+			# para trás sem necessidade. Margem 1,2 para a malha além
+			# dos ossos (vestido/saia da `ass` estende além da AABB
+			# dos ossos).
+			var dir := Vector3(0.0, 0.0, side).normalized()
+			var look0 := Vector3(center.x, center.y + height, center.z)
+			# Ossos de deformação (DEF-*): são os que movem a malha,
+			# incluindo pontas (dedos/pés/cabelo) que a `_bone_index`
+			# (só os ossos que a pose define) não cobre — por isso
+			# pés/cabelo ficavam cortados. ORG/MCH são controles
+			# fora do corpo e não entram (eles empurrariam a câmera
+			# para longe, como no fit por todos os ossos).
+			var points: Array = []
+			for i in range(_skeleton.get_bone_count()):
+				var bn := _skeleton.get_bone_name(i)
+				if bn.begins_with("DEF-"):
+					points.append(_skeleton.global_transform * _skeleton.get_bone_global_pose(i).origin)
+			# O masculino também entra no enquadramento (quando presente):
+			# as pernas/braços dele estendem além dos ossos dela e
+			# ficavam cortados na borda (ride/ass/boner).
+			if _male_skeleton != null:
+				for i in range(_male_skeleton.get_bone_count()):
+					var mbn := _male_skeleton.get_bone_name(i)
+					if mbn.begins_with("DEF-"):
+						points.append(_male_skeleton.global_transform * _male_skeleton.get_bone_global_pose(i).origin)
+			var dist := _fit_distance(points, look0, dir, fov_rad, aspect, 1.2) / maxf(zoom, 0.1)
 			eye = Vector3(center.x, center.y + height, center.z + side * dist)
-			look = Vector3(center.x, center.y + height, center.z)
+			look = look0
 	_camera.position = eye
 	_camera.look_at(look, Vector3.UP)
 	# N2: guarda a câmera principal e decide se o corte vale nesta pose
