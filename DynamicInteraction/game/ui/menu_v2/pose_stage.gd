@@ -42,6 +42,7 @@ const PelvisPlaneLoaderScript := preload("res://ui/menu_v2/pelvis_plane_loader.g
 const RealtimeLineartScript := preload("res://ui/menu_v2/realtime_lineart.gd")
 const AffordanceLayerScript := preload("res://ui/menu_v2/affordance_layer.gd")
 const FluidRendererScript := preload("res://ui/menu_v2/fluid_renderer.gd")
+const ButtockRoundnessScript := preload("res://ui/menu_v2/buttock_roundness.gd")
 const PROFILE_PATH := "res://rig/hibana.tres"
 const MALE_PROFILE_PATH := "res://rig/male.tres"
 const PENIS_PATH := "res://assets/penis_hibana.glb"
@@ -327,6 +328,10 @@ func _setup(pose_id: String, script_path: String) -> void:
 	# Aparência "Fidelidade V30": albedo de pele/cabelo, sapatos fora,
 	# enrolamento dos dedos. Depois da base (usa o modelo + a pose).
 	_apply_appearance_fixes()
+	# Redondeza das nádegas por pose (Corpo Redondo): morph analítico
+	# da pele + roupas, com peso por pose (0 = sem efeito: ass/ride).
+	# Aplica uma vez ao carregar; o skinning carrega o deslocamento.
+	ButtockRoundnessScript.apply_to_model(_model, _pose_id)
 	# Desenho da pelve (Plane.001 do hibana_ride.blend): o patch segue a
 	# pelve via DEF-spine. Não quebra se o GLB não existir.
 	PelvisPlaneLoaderScript.attach_pelvis_plane(_skeleton)
