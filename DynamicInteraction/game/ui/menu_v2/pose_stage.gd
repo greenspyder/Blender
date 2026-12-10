@@ -106,6 +106,9 @@ var _free_yaw := 0.0
 var _free_pitch := 0.0
 var _free_dist := 2.4
 var _free_dragging := false
+## Toque numa bolinha (Android): o arraste de órbita por toque não
+## começa quando o toque atingiu uma bolinha.
+var _touch_on_ball := false
 ## Trava da câmera livre: quando ligada, a órbita e o zoom não mexem
 ## mais (para segurar o ângulo achado). O botão "Travar" liga/desliga.
 var _cam_locked := false
@@ -1003,10 +1006,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		if btn.button_index != MOUSE_BUTTON_LEFT:
 			return
 		if btn.pressed:
-			# O arrasto da peça foi desligado junto com o slider (Lucas,
-			# 2026-12-09 23:20): ele puxava a peça para fora e ela
-			# parecia flutuar. A peça fica engajada por enquanto.
-			if not _cam_locked:
+			# Affordance primeiro (D1): clicar numa bolinha seleciona
+			# o local (a bolinha some e a linha aparece); clicar fora
+			# dispensa a seleção. Só começa a órbita livre quando o
+			# clique não atingiu uma bolinha. (O arrasto da peça foi
+			# desligado junto com o slider — Lucas, 2026-12-09 23:20 —
+			# então não há prioridade da peça aqui.)
+			if _affordances != null and _affordances.handle_click(btn.position):
+				get_viewport().set_input_as_handled()
+			elif not _cam_locked:
 				_free_dragging = true
 				get_viewport().set_input_as_handled()
 		else:
@@ -1018,9 +1026,17 @@ func _unhandled_input(event: InputEvent) -> void:
 			_free_yaw -= motion.relative.x * 0.005
 			_free_pitch = clampf(_free_pitch - motion.relative.y * 0.005, -1.2, 1.2)
 			get_viewport().set_input_as_handled()
+	elif event is InputEventScreenTouch:
+		var touch := event as InputEventScreenTouch
+		if touch.pressed:
+			if _affordances != null and _affordances.handle_click(touch.position):
+				_touch_on_ball = true
+				get_viewport().set_input_as_handled()
+		else:
+			_touch_on_ball = false
 	elif event is InputEventScreenDrag:
 		var sd := event as InputEventScreenDrag
-		if not _piece_dragging and not _cam_locked:
+		if not _piece_dragging and not _cam_locked and not _touch_on_ball:
 			_free_yaw -= sd.relative.x * 0.005
 			_free_pitch = clampf(_free_pitch - sd.relative.y * 0.005, -1.2, 1.2)
 			get_viewport().set_input_as_handled()

@@ -30,6 +30,11 @@ const BALL_RADIUS := 0.035
 const BALL_HIT_RADIUS_PX := 40.0
 const BALL_BLUE := Color(0.1, 0.3, 1.0)
 const LINE_WHITE := Color(1.0, 1.0, 1.0)
+## D3: contorno escuro atrás da linha branca — a linha continua branca
+## como na V1, mas sobre o vestido branco ela some; o contorno (halo de
+## ~2 px de cada lado) faz a linha ler sobre qualquer fundo.
+const LINE_OUTLINE := Color(0.02, 0.05, 0.2)
+const LINE_OUTLINE_WIDTH := 7.0
 const PULSE_SPEED := 3.0
 const PULSE_AMOUNT := 0.08
 const PENIS_TIP_BONE := "DEF-Bone.002"
@@ -61,11 +66,24 @@ const KINDS := {
 		"line": {"bones": ["DEF-breast.L", "DEF-breast.R"], "fallback": "DEF-spine.003", "mode": "up", "len": 0.12},
 	},
 	"mouth": {
-		"ball": {"bones": ["DEF-spine.006"], "offset": Vector3(0.0, 0.20, 0.0)},
+		# D2: a bolinha era ancorada na cabeça + 0,20 m acima, sem `fwd`
+		# — no `blow` ela caía dentro da massa do cabelo (só 72 px
+		# azuis). A âncora na mandíbula (DEF-jaw) foi tentada e piorou
+		# (0 px — a bola ficava dentro do ombro/cabelo, com a cabeça
+		# curvada). A solução é manter a âncora na cabeça e empurrar
+		# para a câmera (`fwd` 0,20): a bola sai da massa do cabelo,
+		# acima e na frente da cabeça, visível.
+		"ball": {"bones": ["DEF-spine.006"], "offset": Vector3(0.0, 0.20, 0.0), "fwd": 0.20},
 		"line": {"bones": ["DEF-jaw"], "fallback": "DEF-spine.006", "mode": "facing", "half": 0.045},
 	},
 	"piece": {
-		"ball": {"bones": [PENIS_TIP_BONE], "offset": Vector3(0.0, 0.05, 0.0), "penis": true},
+		# A ponta da peça fica dentro da boca/corpo (engajada) — sem
+		# `fwd` a bolinha ficava dentro da cabeça (0 px no blow). O
+		# `fwd` empurra para a câmera, para fora da boca, visível. O
+		# cabelo comprido cobre a boca por frente no `blow`, por isso
+		# o `fwd` é maior que o do quadril/peito (0,30) e a bola fica
+		# um pouco acima da ponta.
+		"ball": {"bones": [PENIS_TIP_BONE], "offset": Vector3(0.0, 0.08, 0.0), "fwd": 0.30, "penis": true},
 		"line": {"bones": [PENIS_TIP_BONE], "mode": "piece_axis", "half": 0.06, "penis": true},
 	},
 }
@@ -80,6 +98,7 @@ var _penis_skeleton: Skeleton3D = null
 var _penis_search_done := false
 var _balls: Dictionary = {}
 var _line2d: Line2D = null
+var _line2d_outline: Line2D = null
 var _ball_material: StandardMaterial3D = null
 
 
@@ -153,6 +172,13 @@ func line_screen_points() -> Array:
 func handle_click(screen_pos: Vector2) -> bool:
 	if not _layer_visible or _camera == null:
 		return false
+	# Pega a bolinha MAIS PRÓXIMA dentro do raio, não a primeira da
+	# tabela: na `amazon` e na `cum` a peça está engajada e a bolinha
+	# dela fica a < 40 px da do quadril — o primeiro da tabela
+	# (quadril) ganhava o clique mesmo quando o usuário clicou na
+	# bolinha da peça.
+	var best_id := ""
+	var best_dist := BALL_HIT_RADIUS_PX
 	for location_id in _balls.keys():
 		if String(location_id) == _selected:
 			continue
@@ -160,9 +186,13 @@ func handle_click(screen_pos: Vector2) -> bool:
 		if not ball.visible:
 			continue
 		var projected: Vector2 = _camera.unproject_position(ball.global_position)
-		if projected.distance_to(screen_pos) <= BALL_HIT_RADIUS_PX:
-			_selected = String(location_id)
-			return true
+		var d := projected.distance_to(screen_pos)
+		if d <= best_dist:
+			best_dist = d
+			best_id = String(location_id)
+	if best_id != "":
+		_selected = best_id
+		return true
 	if _selected != "":
 		_selected = ""
 	return false
@@ -196,6 +226,19 @@ func _make_line() -> void:
 	var canvas_layer := parent_node.get_node_or_null("CanvasLayer") as CanvasLayer
 	if canvas_layer == null:
 		return
+	# Contorno escuro atrás da linha branca (D3): a linha é branca como
+	# na V1, mas sobre o vestido branco ela some — o contorno escuro
+	# (um halo de ~2 px de cada lado) faz a linha ler sobre qualquer
+	# fundo, claro ou escuro. A linha continua branca; só ganha contraste.
+	_line2d_outline = Line2D.new()
+	_line2d_outline.name = "AffordanceLineOutline"
+	_line2d_outline.width = LINE_OUTLINE_WIDTH
+	_line2d_outline.default_color = LINE_OUTLINE
+	_line2d_outline.begin_cap_mode = Line2D.LINE_CAP_ROUND
+	_line2d_outline.end_cap_mode = Line2D.LINE_CAP_ROUND
+	_line2d_outline.joint_mode = Line2D.LINE_JOINT_ROUND
+	_line2d_outline.visible = false
+	canvas_layer.add_child(_line2d_outline)
 	_line2d = Line2D.new()
 	_line2d.name = "AffordanceLine"
 	_line2d.width = 3.0
@@ -205,8 +248,10 @@ func _make_line() -> void:
 	_line2d.joint_mode = Line2D.LINE_JOINT_ROUND
 	_line2d.visible = false
 	canvas_layer.add_child(_line2d)
-	# Atrás dos botões (nunca cobre um botão nem o painel).
-	canvas_layer.move_child(_line2d, 0)
+	# Atrás dos botões (nunca cobre um botão nem o painel); o contorno
+	# fica atrás da linha branca.
+	canvas_layer.move_child(_line2d_outline, 0)
+	canvas_layer.move_child(_line2d, 1)
 
 
 func _build_balls() -> void:
@@ -303,7 +348,8 @@ func _offset_of(spec: Dictionary) -> Vector3:
 ## só "para cima" não basta — na vista frontal o quadril/peito ficam
 ## dentro do tronco e a bolinha some dentro da malha. O "fwd" tira a
 ## bolinha da profundidade do corpo, para o lado da câmera, onde ela é
-## visível. A boca não usa "fwd" (já fica acima da cabeça).
+## visível. A boca também usa "fwd" (D2): acima da cabeça, sem ele, ela
+## caía dentro do cabelo.
 func _ball_position(spec: Dictionary, anchor: Vector3) -> Vector3:
 	var pos := anchor + _offset_of(spec)
 	var fwd: float = float(spec.get("fwd", 0.0))
@@ -316,6 +362,9 @@ func _ball_position(spec: Dictionary, anchor: Vector3) -> Vector3:
 
 ## Posição global da âncora (média dos ossos listados que existirem;
 ## o fallback quando nenhum existir). Vector3.INF quando não há âncora.
+## O `global_transform` do esqueleto importa: o da Hibana é identidade,
+## mas o da peça tem escala 0,4158 + deslocamento (o rest do GLB) — sem
+## ele a bolinha da peça caía a ~0,9 m de distância (medido no blow).
 func _anchor_point(spec: Dictionary, skeleton: Skeleton3D) -> Vector3:
 	if skeleton == null:
 		return Vector3.INF
@@ -326,7 +375,7 @@ func _anchor_point(spec: Dictionary, skeleton: Skeleton3D) -> Vector3:
 		var idx := skeleton.find_bone(String(bone_name))
 		if idx < 0:
 			continue
-		sum += skeleton.get_bone_global_pose(idx).origin
+		sum += skeleton.global_transform * skeleton.get_bone_global_pose(idx).origin
 		count += 1
 	if count > 0:
 		return sum / float(count)
@@ -336,7 +385,7 @@ func _anchor_point(spec: Dictionary, skeleton: Skeleton3D) -> Vector3:
 	var fallback_idx := skeleton.find_bone(fallback)
 	if fallback_idx < 0:
 		return Vector3.INF
-	return skeleton.get_bone_global_pose(fallback_idx).origin
+	return skeleton.global_transform * skeleton.get_bone_global_pose(fallback_idx).origin
 
 
 func _bone_basis(skeleton: Skeleton3D, bone_name: String) -> Basis:
@@ -345,7 +394,7 @@ func _bone_basis(skeleton: Skeleton3D, bone_name: String) -> Basis:
 	var idx := skeleton.find_bone(bone_name)
 	if idx < 0:
 		return Basis.IDENTITY
-	return skeleton.get_bone_global_pose(idx).basis
+	return skeleton.global_transform.basis * skeleton.get_bone_global_pose(idx).basis
 
 
 func _update_balls() -> void:
@@ -370,16 +419,16 @@ func _update_line() -> void:
 	if _line2d == null:
 		return
 	if not _layer_visible or _selected.is_empty():
-		_line2d.visible = false
+		_set_line_visible(false)
 		return
 	var ends: Array = _line_ends(_selected)
 	if ends.size() != 2:
-		_line2d.visible = false
+		_set_line_visible(false)
 		return
 	var a: Vector3 = ends[0]
 	var b: Vector3 = ends[1]
 	if _camera.is_position_behind(a) or _camera.is_position_behind(b):
-		_line2d.visible = false
+		_set_line_visible(false)
 		return
 	var pa := _camera.unproject_position(a)
 	var pb := _camera.unproject_position(b)
@@ -391,7 +440,15 @@ func _update_line() -> void:
 		pa = mid + Vector2(0.0, 20.0)
 		pb = mid + Vector2(0.0, -20.0)
 	_line2d.points = PackedVector2Array([pa, pb])
-	_line2d.visible = true
+	if _line2d_outline != null:
+		_line2d_outline.points = PackedVector2Array([pa, pb])
+	_set_line_visible(true)
+
+
+func _set_line_visible(value: bool) -> void:
+	_line2d.visible = value
+	if _line2d_outline != null:
+		_line2d_outline.visible = value
 
 
 func _line_ends(location_id: String) -> Array:
@@ -425,8 +482,8 @@ func _line_ends(location_id: String) -> Array:
 			var base_idx := skeleton.find_bone(PENIS_BASE_BONE)
 			if tip_idx < 0 or base_idx < 0:
 				return []
-			var tip: Vector3 = skeleton.get_bone_global_pose(tip_idx).origin
-			var base_pos: Vector3 = skeleton.get_bone_global_pose(base_idx).origin
+			var tip: Vector3 = skeleton.global_transform * skeleton.get_bone_global_pose(tip_idx).origin
+			var base_pos: Vector3 = skeleton.global_transform * skeleton.get_bone_global_pose(base_idx).origin
 			var axis := tip - base_pos
 			if axis.length_squared() < 0.000001:
 				return []
