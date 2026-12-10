@@ -143,7 +143,7 @@ func validate(sk:Skeleton3D)->PackedStringArray:
   used[bone]=role
   if not PARENTS.has(role):continue
   var parent:int=ids.get(PARENTS[role],-1)
-  if parent>=0 and not descends_from(sk,bone,parent):
+  if parent>=0 and not descends_from(sk,bone,parent) and not descends_from_org_family(sk,bone,parent):
    issues.append("Hierarquia inválida · %s deve descender de %s"%[role,PARENTS[role]])
  for pair in [["thigh_l","shin_l"],["shin_l","foot_l"],["thigh_r","shin_r"],["shin_r","foot_r"],
               ["upper_l","fore_l"],["fore_l","palm_l"],["upper_r","fore_r"],["fore_r","palm_r"]]:
@@ -159,6 +159,30 @@ static func descends_from(sk:Skeleton3D,bone:int,ancestor:int)->bool:
  while index>=0:
   if index==ancestor:return true
   index=sk.get_bone_parent(index)
+ return false
+
+## Rigify: os ossos DEF de um membro podem descer de ossos ORG (a cadeia
+## de controle) em vez do osso DEF do tronco — p. ex. DEF-upper_arm.L
+## desce de ORG-shoulder.L → ORG-spine.003, e DEF-thigh.L de ORG-spine.
+## Aceita como equivalente um ancestral ORG da mesma família da espinha
+## ("ORG-"+base, com ou sem sufixo ".NNN", onde base é o nome do osso do
+## papel sem o prefixo "DEF-" e sem o sufixo numérico). Personagens sem
+## ossos ORG não mudam: a checagem original continua valendo.
+static func descends_from_org_family(sk:Skeleton3D,bone:int,parent:int)->bool:
+ var pname:String=sk.get_bone_name(parent)
+ if not pname.begins_with("DEF-"):
+  return false
+ var base:String=pname.substr(4)
+ var dot:int=base.rfind(".")
+ if dot>0 and base.substr(dot+1).is_valid_int():
+  base=base.substr(0,dot)
+ var prefix:String="ORG-"+base
+ var idx:int=sk.get_bone_parent(bone)
+ while idx>=0:
+  var n:String=sk.get_bone_name(idx)
+  if n==prefix or n.begins_with(prefix+"."):
+   return true
+  idx=sk.get_bone_parent(idx)
  return false
 
 func mass_total()->float:
