@@ -20,10 +20,20 @@ extends RefCounted
 ##   ~10° em rotX (pico de abertura em f665–f670, fechamento em
 ##   f620–f635) e a boca fica SEGURADA ABERTA na ejaculação. Não há
 ##   "abrir ao ejacular" no source — ela já está aberta e fica parada.
-## - Lábios (`skin.lips`): extensão vertical 28,3 mm (f620, mais
-##   fechada) → 35,3 mm (f665, mais aberta); 30,5 mm em f722 (parada,
-##   na ejaculação). O modelo senoidal abaixo prevê 30,1 mm no
-##   congelamento (f693) — consistente com os 30,5 mm medidos.
+##   CORREÇÃO (lip drive): no jogo a mandíbula NÃO abre a boca — os
+##   ossos dos lábios (DEF-lip.B.*/T.*) são filhos da cabeça, não do
+##   mecanismo da mandíbula, e a abertura medida fica em -4,0 mm
+##   (fechada) em todos os frames. A abertura é dirigida em sample()
+##   por translação dos lábios: inferior desce 62 mm + superior sobe
+##   28 mm no pico do loop (f642), abertura 70,6 mm (alvo: diâmetro
+##   da haste da peça no jogo, ~70 mm); o queixo (DEF-chin) desce
+##   43 mm junto para o lábio não se soltar dele. O drive segue
+##   loop_fraction() (ciclo de 24 frames do loop), não jaw_fraction()
+##   (70 frames — no loop só chegaria a 0,567 e saltaria no wrap).
+##   Ver constantes LIP_BOT_MM / LIP_TOP_MM / CHIN_DOWN_MM.
+## - Lábios: a abertura real (vão interno, LBS) é -4,0 mm fechada →
+##   70,0 mm aberta (diâmetro da haste no jogo). Os 28,3 → 35,3 mm
+##   antigos eram a extensão vertical EXTERNA, não o vão interno.
 ## - Pênis: `penis.001` (860 v / 866 f), `RIG-Armature.001` (15 ossos;
 ##   DEF + `balls.bone` deformam). Vaivém da ponta ~99 mm em Z com
 ##   ~5–6° de haste (`Bone` rotX 4,98°, `Bone.002` 5,70°,
@@ -75,10 +85,66 @@ const JAW_BONE_DEF := "DEF-jaw"
 ## Absolutos: `jaw_master` -101,88° (f635) → -91,92° (f670);
 ## `DEF-jaw` 28,71° (f635) → 38,69° (f670). Aqui vai o delta.
 const JAW_OPEN_DEG := 10.0
-## Extensão vertical dos lábios, em mm, medida em `skin.lips`.
+## Abertura da boca (lábios) em mm, medida no jogo (LBS, borda interna
+## dos lábios, espaço local de DEF-spine.006): a boca NÃO abre com a
+## mandíbula. Os ossos DEF-lip.B.*/DEF-lip.T.* têm peso ~0,85 nos lábios
+## mas são filhos de DEF-spine.006 (cabeça), não do mecanismo da
+## mandíbula — no GLB o vínculo com MCH-jaw_master_bottom/top (que
+## existe no .blend) se perdeu na exportação. Girar DEF-jaw move o
+## queixo mas a abertura medida fica constante em -4,0 mm (lábios
+## sobrepostos/fechados) em todos os frames e para +20° extras de
+## mandíbula. O defeito que o dono viu: "o queixo desce sem a boca
+## abrir — eles estão desacoplados". A abertura tem que ser dirigida
+## nos ossos dos lábios, por translação (medido: ~1,0 mm de abertura
+## por 1,0 mm de translação do osso no teste isolado; no palco a
+## resposta é sub-linear — ver LIP_BOT_MM/LIP_TOP_MM).
+## Alvo: o diâmetro da haste da peça NO JOGO (espaço local da cabeça,
+## vertical, meio da haste): ~70 mm. Três métodos independentes
+## convergem em ~65-75 mm — source .blend f670 (seção ~70-77 mm),
+## fatiamento Godot LBS (d_vert_head ~69-74 mm) e perfil radial
+## (~63-69 mm). O diâmetro 42-48 mm do agente da peça é o bind pose
+## (antes das escalas de PENIS_BASE_POSE e da deformação do armature);
+## a boca tem que caber a peça RENDERIZADA (~70 mm), não a de bind.
+## Baseline fechada -4,0 mm; abertura alvo 70,0 mm em loop_frac = 1.
+## JAW_OPEN_DEG fica 10,0 — o ângulo da mandíbula já estava certo (o
+## queixo); o drive dos lábios é aditivo, não substitui.
+## Extensão vertical dos lábios (outer), valor antigo e NÃO confiável
+## como abertura: 28,3 fechada → 35,3 aberta (era extensão externa,
+## não o vão interno; não usar como alvo).
 const LIP_GAP_CLOSED_MM := 28.3
 const LIP_GAP_OPEN_MM := 35.3
 const LIP_GAP_HELD_MM := 30.5
+## Abertura real da boca (vão interno, LBS, mm): fechada -4,0 (lábios
+## sobrepostos) → aberta 70,0 (diâmetro da haste no jogo). A função
+## lip_gap_mm() devolve estes valores; as constantes acima ficam só
+## como registro histórico da extensão externa.
+const LIP_APERTURE_CLOSED_MM := -4.0
+const LIP_APERTURE_OPEN_MM := 70.0
+## Drive dos lábios: translação total 90,0 mm (bot 62,0 + top 28,0),
+## calibrada empiricamente no palco com o loop e o queixo a 43 mm (o
+## queixo soma ~15 mm à abertura via o peso do queixo nos lábios; com
+## o queixo a 25 mm, 101 mm davam 71,4 mm; com o queixo a 43 mm, 101 mm
+## davam 77,0 mm — por isso 90 mm). Repartida inferior 62,0 /
+## superior 28,0. No loop, a fração é loop_fraction() (0 em f630/f654,
+## 1 em f642) — ver sample().
+const LIP_BOT_MM := 62.0
+const LIP_TOP_MM := 28.0
+## Ossos dos lábios (filhos de DEF-spine.006; já estão em BASE_POSE com
+## o rest pose, então o palco soma base+offset — sample() devolve só o
+## offset). Os .001 (DEF-lip.B.L.001 etc.) estão em BASE_POSE mas NÃO
+## existem no esqueleto do GLB — o palco os ignora (idx < 0).
+const LIP_BOT_BONES := ["DEF-lip.B.L", "DEF-lip.B.R"]
+const LIP_TOP_BONES := ["DEF-lip.T.L", "DEF-lip.T.R"]
+## Queixo acompanha o lábio inferior: o lábio desce ~52 mm (vértices)
+## mas o queixo só desce ~9 mm com a rotação de 10° da mandíbula, e o
+## lábio se solta do queixo num fio fino. Traduzir o DEF-chin para
+## baixo (no quadro do pai DEF-jaw_master; a direção (0; 0,802; 0,598)
+## é o -Y da cabeça nesse quadro, medida no rest do GLB) traz o queixo
+## junto e elimina o fio: 43 mm + 9 mm da mandíbula = ~52 mm, igual à
+## descida do lábio. 43 mm em loop_frac = 1, escalado por ele.
+const CHIN_DOWN_MM := 43.0
+const CHIN_DOWN_DIR := Vector3(0.0, 0.802, 0.598)
+const CHIN_BONE := "DEF-chin"
 
 ## Vaivém oral da peça (ponta do `penis.001`, matriz avaliada).
 const THRUST_MM := 99.0
@@ -641,6 +707,20 @@ func jaw_fraction(frame: float) -> float:
 	return 0.5 * (1.0 - cos(TAU * phase))
 
 
+## Fração de abertura da boca NO LOOP de 24 frames (0..1): 0 em
+## f630/f654 (pontas do ciclo), 1 em f642 (meio — a cabeça está mais à
+## frente, rotX de DEF-spine.006 no pico -0,342 em f644, peça mais
+## introduzida). Periódica de 24 frames, sem salto no wrap. O loop do
+## corpo (sample) exige este ciclo: jaw_fraction tem período de 70
+## frames — no loop ela só chega a 0,567 (em f654) e salta para 0,05
+## no wrap, então a boca nunca abriria ao tamanho da peça e daria um
+## tranco a cada ciclo. O drive da boca (mandíbula + lábios + queixo)
+## usa loop_fraction(); jaw_fraction fica como referência do source.
+func loop_fraction(frame: float) -> float:
+	var loop_frame := BODY_START_FRAME + fposmod(frame - BODY_START_FRAME, 24.0)
+	return 0.5 * (1.0 - cos(TAU * (loop_frame - BODY_START_FRAME) / 24.0))
+
+
 ## Abertura do maxilar em graus, acima da linha de base fechada
 ## (faixa medida: ~10°).
 func jaw_angle_deg(frame: float) -> float:
@@ -652,12 +732,13 @@ func shaft_swing_deg(frame: float) -> float:
 	return SHAFT_SWING_DEG * 0.5 * (1.0 - cos(TAU * stroke_phase(frame)))
 
 
-## Extensão vertical dos lábios em mm (28,3 fechada → 35,3 aberta).
-## Congelada, a boca segura 30,5 mm (valor medido em f722).
+## Abertura real da boca (vão interno dos lábios, LBS, mm): -4,0
+## fechada (lábios sobrepostos) → 70,0 aberta (diâmetro da haste da
+## peça no jogo), seguindo loop_fraction() (0 em f630/f654, 1 em f642).
+## (Os 28,3/35,3/30,5 mm antigos eram a extensão vertical EXTERNA dos
+## lábios, não o vão interno — não usar como abertura.)
 func lip_gap_mm(frame: float) -> float:
-	if is_frozen(frame):
-		return LIP_GAP_HELD_MM
-	return LIP_GAP_CLOSED_MM + (LIP_GAP_OPEN_MM - LIP_GAP_CLOSED_MM) * jaw_fraction(frame)
+	return LIP_APERTURE_CLOSED_MM + (LIP_APERTURE_OPEN_MM - LIP_APERTURE_CLOSED_MM) * loop_fraction(frame)
 
 
 ## Deslocamento da ponta da peça em mm ao longo do vaivém (0 → 99).
@@ -732,8 +813,30 @@ func sample(t: float) -> Dictionary:
 		var rot: Vector3 = BODY_TABLE[bone]["rot"][i0].lerp(BODY_TABLE[bone]["rot"][i1], f)
 		var pos: Vector3 = BODY_TABLE[bone]["pos"][i0].lerp(BODY_TABLE[bone]["pos"][i1], f)
 		out[bone] = {"rot": rot, "pos": pos}
-	var jaw_dev := deg_to_rad(jaw_angle_deg(fframe) - jaw_angle_deg(BODY_BASE_FRAME))
+	var loop_frac := loop_fraction(frame)
+	# Mandíbula e lábios seguem o loop (não jaw_fraction): o ciclo de
+	# 70 frames da mandíbula não cabe no loop de 24 — ele só chegaria a
+	# 0,567 e saltaria no wrap. Com loop_frac a boca abre e fecha uma
+	# vez por ciclo, sem salto, e chega ao tamanho da peça (70 mm) no
+	# meio do ciclo (f642). A mandíbula abre os 10° cheios no pico.
+	var jaw_dev := deg_to_rad(JAW_OPEN_DEG * loop_frac - jaw_angle_deg(BODY_BASE_FRAME))
 	out[JAW_BONE_DEF] = {"rot": Vector3(jaw_dev, 0.0, 0.0), "pos": Vector3.ZERO}
+	# Drive dos lábios: a mandíbula NÃO abre a boca (ossos dos lábios
+	# desacoplados dela no GLB), então a abertura é dirigida aqui, por
+	# translação dos ossos dos lábios no quadro local do pai
+	# (DEF-spine.006 = cabeça; -Y desce, +Y sobe). Os lábios já estão
+	# em BASE_POSE com o rest pose, então o palco soma base+offset —
+	# aqui vai só o offset (rot zero, pos em metros). 0 em f630/f654
+	# (boca fechada), 1 em f642 (aberta ao tamanho da peça, 70 mm).
+	var bot_off := Vector3(0.0, -LIP_BOT_MM * loop_frac / 1000.0, 0.0)
+	var top_off := Vector3(0.0, LIP_TOP_MM * loop_frac / 1000.0, 0.0)
+	for bone in LIP_BOT_BONES:
+		out[bone] = {"rot": Vector3.ZERO, "pos": bot_off}
+	for bone in LIP_TOP_BONES:
+		out[bone] = {"rot": Vector3.ZERO, "pos": top_off}
+	# Queixo acompanha o lábio inferior (reduz o fio): traduz o
+	# DEF-chin para baixo no quadro do pai (DEF-jaw_master).
+	out[CHIN_BONE] = {"rot": Vector3.ZERO, "pos": CHIN_DOWN_DIR * (CHIN_DOWN_MM * loop_frac / 1000.0)}
 	return out
 
 ## Ossos dirigidos por esta pose, na ordem da tabela.
@@ -742,7 +845,12 @@ func bone_names() -> Array:
 	for bone in BODY_TABLE:
 		out.append(bone)
 	out.append(JAW_BONE_DEF)
+	for bone in LIP_BOT_BONES:
+		out.append(bone)
+	for bone in LIP_TOP_BONES:
+		out.append(bone)
+	out.append(CHIN_BONE)
 	return out
 
 func describe() -> String:
-	return "blow: oral frontal (f630-775), boca por osso ~10 deg, vaivem 99 mm, fluido de f722, saco sem contracao"
+	return "blow: oral frontal (f630-775, loop 24f), boca por osso ~10 deg + drive dos labios (abertura 70 mm = diametro da peca, pico f642), vaivem 99 mm, fluido de f722, saco sem contracao"
