@@ -188,6 +188,29 @@ const LIP_TOP_MM := 28.0
 ## existem no esqueleto do GLB — o palco os ignora (idx < 0).
 const LIP_BOT_BONES := ["DEF-lip.B.L", "DEF-lip.B.R"]
 const LIP_TOP_BONES := ["DEF-lip.T.L", "DEF-lip.T.R"]
+## Borda do labio superior (rim): os vertices da borda visivel do
+## labio superior tem peso 0,26-0,41 em DEF-lip.T.*.001 e ZERO em
+## DEF-lip.T.L/R (medido por LBS no palco) — o drive do labio
+## superior nao alcanca a borda: o volume do labio abre mas a borda
+## fica no rest, e a boca nao sela sobre a haste (BV-02). Os .001
+## EXISTEM no esqueleto do GLB (o comentario antigo que dizia o
+## contrario esta desatualizado) e sao filhos dos ossos reais dos
+## labios. A borda precisa descer 15,1 mm em lipf = 1 (folga superior
+## clrT, medida); o offset vai no quadro proprio do osso .001, NAO
+## no quadro MCH nem no quadro do pai — um (0, -31, 0) no quadro do
+## pai vaza para o eixo da haste (+7,5 mm, mesh_ax -40 -> -28,8) e
+## para o lado (boca +15 mm de largura); no quadro proprio ele vaza
+## ~17 mm para o lado (mesh_lat 0 -> 17,4). Os vetores abaixo movem
+## a borda so ao longo de -up (mundo), medidos por LBS em t = 0:
+## 31 mm de mundo ao longo de -up = 17,5 mm locais; a borda (peso
+## ~0,26 no vertice mais baixo, vi=262) precisa de 15,1 / 0,26 =
+## 58 mm de mundo, fator 58/31 = 1,87. Verificado identico no bind
+## v8 (b05fd5a; a face nao mudou vs v3). O labio inferior ja sela
+## (clrB -1,3 mm) e nao se toca; LIP_TOP_MM fica 28,0.
+const LIP_TOP_RIM_OFF := {
+	"DEF-lip.T.L.001": Vector3(0.02498, 0.00370, 0.02048),
+	"DEF-lip.T.R.001": Vector3(-0.01762, 0.00372, 0.02801),
+}
 ## Queixo acompanha o lábio inferior: o lábio desce ~52 mm (vértices)
 ## mas o queixo só desce ~9 mm com a rotação de 10° da mandíbula, e o
 ## lábio se solta do queixo num fio fino. Traduzir o DEF-chin para
@@ -1232,6 +1255,10 @@ func sample(t: float) -> Dictionary:
 		out[bone] = {"rot": Vector3.ZERO, "pos": bot_off}
 	for bone in LIP_TOP_BONES:
 		out[bone] = {"rot": Vector3.ZERO, "pos": top_off}
+	# Borda do labio superior desce sobre a haste (BV-02, ver acima):
+	# offset por osso, no quadro proprio do osso, escalado por lip_frac.
+	for bone in LIP_TOP_RIM_OFF:
+		out[bone] = {"rot": Vector3.ZERO, "pos": (LIP_TOP_RIM_OFF[bone] as Vector3) * lip_frac}
 	# Queixo acompanha o lábio inferior (reduz o fio): traduz o
 	# DEF-chin para baixo no quadro do pai (DEF-jaw_master).
 	out[CHIN_BONE] = {"rot": Vector3.ZERO, "pos": CHIN_DOWN_DIR * (CHIN_DOWN_MM * lip_frac / 1000.0)}
@@ -1263,6 +1290,8 @@ func bone_names() -> Array:
 	for bone in LIP_BOT_BONES:
 		out.append(bone)
 	for bone in LIP_TOP_BONES:
+		out.append(bone)
+	for bone in LIP_TOP_RIM_OFF:
 		out.append(bone)
 	out.append(CHIN_BONE)
 	for bone in LID_TOP_BONES:
