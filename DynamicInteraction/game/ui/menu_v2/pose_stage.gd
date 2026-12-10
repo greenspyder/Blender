@@ -264,7 +264,10 @@ func _base_of(bone_name: String) -> Dictionary:
 
 func _drive_motion() -> void:
 	# 1. Poses com sample(t) (ride, amazon, ass): offsets por osso,
-	# SOMADOS à postura base (rotação: base * offset; posição: base + offset).
+	# SOMADOS à postura base (rotação: base * offset; posição: base + offset;
+	# escala: base * fator, quando o canal traz "scale" -- a escala da
+	# cadeia da coluna varia ao longo do ciclo e move o peito, que nao tem
+	# canal proprio; sem ela o jiggle do peito fica parcial).
 	if _pose.has_method("sample"):
 		var offsets: Dictionary = _pose.sample(_time)
 		for bone_name in offsets.keys():
@@ -278,6 +281,9 @@ func _drive_motion() -> void:
 				_skeleton.set_bone_pose_rotation(idx, base["rot"] * off_rot)
 			if ch.has("pos"):
 				_skeleton.set_bone_pose_position(idx, base["pos"] + ch["pos"])
+			if ch.has("scale"):
+				var base_scale: Vector3 = base.get("scale", Vector3.ONE)
+				_skeleton.set_bone_pose_scale(idx, base_scale * ch["scale"])
 		return
 	# 2. Poses por frame (blow, boner, cum).
 	if not _pose.has_method("frame_for_time"):
