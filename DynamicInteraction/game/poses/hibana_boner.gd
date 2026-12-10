@@ -87,6 +87,30 @@ const SHAFT_BONE_ROTX_RANGE_DEG := 51.71
 const SHAFT_BONE_002_ROTX_RANGE_DEG := 37.40
 const SHAFT_BONE_001_ROTX_RANGE_DEG := 25.98
 
+## Crescimento da peca (erecao): escala do osso `root` da peca medida no
+## `hibana_boner.blend` (acao `RIG-Armature.001Action`, F-curves
+## `pose.bones["root"].scale`). A peca cresce de murcha para ereta nos
+## frames 1-200 (8,29 s a 24 fps) e fica ereta depois (frames 200-401,
+## escala constante). Valores absolutos no Blender (root): f1 (1.142719,
+## 1.060197, 1.060405); f200 (1.616018, 1.499318, 1.499611) — crescimento
+## de ~41% em todas as dimensoes. Escala de repouso do `root` no GLB:
+## 0,92734 (uniforme; = Blender f230 / PENIS_BASE_POSE). Abaixo, a escala
+## DELTA (Blender / 0,92734), que e a que o palco aplica. Chave:
+## [tempo_s, sx, sy, sz]; tempo = (frame - 1) / 24.
+const PIECE_GROWTH_KEYS := [
+	[0.000, 1.23226, 1.14327, 1.14349],
+	[0.375, 1.23469, 1.14553, 1.14575],
+	[1.208, 1.25999, 1.16900, 1.16923],
+	[2.042, 1.30770, 1.21326, 1.21350],
+	[3.292, 1.40747, 1.30583, 1.30609],
+	[4.125, 1.48359, 1.37644, 1.37671],
+	[4.958, 1.56002, 1.44735, 1.44763],
+	[6.208, 1.66144, 1.54146, 1.54176],
+	[7.458, 1.72808, 1.60328, 1.60359],
+	[8.292, 1.74264, 1.61679, 1.61711],
+]
+const PIECE_GROWTH_DURATION := 8.292
+
 ## Peitos, nadegas e maxilar NAO tem keyframes neste arquivo — seguem o
 ## corpo passivamente. Declarado para ninguem inventar jiggle ou boca aqui.
 const BREAST_JIGGLE := false
@@ -659,6 +683,31 @@ func shaft_swing_002_deg(frame: float) -> float:
 
 func shaft_swing_001_deg(frame: float) -> float:
 	return _chan(frame, SHAFT_BONE_001_ROTX_RANGE_DEG)
+
+
+## Escala do `root` da peca no tempo de jogo (s desde o inicio da pose):
+## cresce de murcha para ereta nos primeiros 8,29 s (curva medida no
+## Blender, PIECE_GROWTH_KEYS), depois fica ereta (a escala final bate o
+## PENIS_BASE_POSE). O palco aplica no osso `root` da peca todo frame.
+func piece_root_scale(time_s: float) -> Vector3:
+	if time_s <= 0.0:
+		var k0: Array = PIECE_GROWTH_KEYS[0]
+		return Vector3(k0[1], k0[2], k0[3])
+	if time_s >= PIECE_GROWTH_DURATION:
+		var kl: Array = PIECE_GROWTH_KEYS[PIECE_GROWTH_KEYS.size() - 1]
+		return Vector3(kl[1], kl[2], kl[3])
+	for i in range(PIECE_GROWTH_KEYS.size() - 1):
+		var a: Array = PIECE_GROWTH_KEYS[i]
+		var b: Array = PIECE_GROWTH_KEYS[i + 1]
+		if time_s >= float(a[0]) and time_s <= float(b[0]):
+			var f: float = (time_s - float(a[0])) / maxf(float(b[0]) - float(a[0]), 0.0001)
+			return Vector3(
+				lerpf(float(a[1]), float(b[1]), f),
+				lerpf(float(a[2]), float(b[2]), f),
+				lerpf(float(a[3]), float(b[3]), f)
+			)
+	var kl2: Array = PIECE_GROWTH_KEYS[PIECE_GROWTH_KEYS.size() - 1]
+	return Vector3(kl2[1], kl2[2], kl2[3])
 
 
 ## Deslocamento da ponta da haste em mm ao longo do balanco. A haste

@@ -669,6 +669,13 @@ func _drive_motion() -> void:
 		if _pose.has_method("hips_depth_mm"):
 			depth = float(_pose.hips_depth_mm(frame)) / 1000.0
 		_set_hips(pitch, rise, depth)
+	# Boner: crescimento da peca (erecao) — escala do `root` da peca,
+	# de murcha para ereta nos primeiros 8,29 s (curva medida no Blender),
+	# depois ereta. A escala final bate o PENIS_BASE_POSE.
+	if _pose.has_method("piece_root_scale") and _penis_skeleton != null:
+		var root_idx := _penis_skeleton.find_bone("root")
+		if root_idx >= 0:
+			_penis_skeleton.set_bone_pose_scale(root_idx, _pose.piece_root_scale(_time))
 	# Cum: corpo congelado — nenhum movimento de osso (só o fluido,
 	# que é estado e aparece no rótulo).
 
