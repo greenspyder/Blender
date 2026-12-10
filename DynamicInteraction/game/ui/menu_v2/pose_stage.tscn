@@ -62,6 +62,33 @@ offset_right = -16.0
 offset_bottom = 152.0
 text = "Affordances: ON"
 
+[node name="CameraButton" type="Button" parent="CanvasLayer"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -216.0
+offset_top = 160.0
+offset_right = -16.0
+offset_bottom = 200.0
+text = "Câmera: Normal"
+
+[node name="ZoomInButton" type="Button" parent="CanvasLayer"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -216.0
+offset_top = 208.0
+offset_right = -120.0
+offset_bottom = 248.0
+text = "+"
+
+[node name="ZoomOutButton" type="Button" parent="CanvasLayer"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -112.0
+offset_top = 208.0
+offset_right = -16.0
+offset_bottom = 248.0
+text = "−"
+
 [node name="StatusLabel" type="Label" parent="CanvasLayer"]
 anchor_top = 1.0
 anchor_right = 1.0
