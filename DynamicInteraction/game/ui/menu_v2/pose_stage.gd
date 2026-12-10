@@ -161,6 +161,24 @@ const FINGER_CURL := {"01": 0.30, "02": 0.45, "03": 0.30}
 ## (alvo #C99B7E) com 0,85/0,85; a traseira precisa de mais ambiente.
 const LIGHT_ENERGY := 0.5
 const AMBIENT_ENERGY := 1.15
+## Rim traseiro (Corpo Redondo, agente 5 — sombreamento; V-VAL-21/22):
+## a traseira da `base` é plana no baseline (L_range 4,0, fenda 0,0 —
+## face traseira superior ~200 mm quase planar, luz frontal chapada) e lê
+## quadrada; as outras poses já modelam (L_range 55–75) pela pelve
+## inclinada. Uma chave traseira no lugar da frontal (v1/v2) modela a
+## traseira mas escurece a frente (L_mean 172 -> 126, RGB longe do alvo
+## Fase A #C99B7E) — rejeitado. O rim ADICIONADO atrás (1,0) modela a
+## traseira da `base` (L_range 4,0 -> 42,5; fenda 0,0 -> 17,2; medido no
+## HEAD 4a489f0, válido nos 3 GLBs testados: 12a75ce, 2fd5d1d, 4a489f0)
+## sem tocar na frente (L_mean 172,4 -> 172,0, sem clip) e sem tirar
+## nenhuma pose da faixa boa (mín. 48,9 em `base`/`ass`/`ride` × 3
+## ângulos no HEAD atual; 46,7 em 7 poses × 3 ângulos no GLB 12a75ce).
+## 1,3 (v9) modela um pouco mais (46,7 no GLB velho) mas estoura pontas
+## do cabelo lilás (0,14% px brancos, −17% px lilás); 1,0 é o joelho
+## da curva. Sem sombras (custo zero no S25; a modelagem vem do ângulo,
+## não da sombra). Só luz — geometria, poses e delta da `ride` intactos.
+const RIM_LIGHT_ENERGY := 1.0
+const RIM_LIGHT_ROTATION := Vector3(-60.0, 180.0, 0.0)
 ## Parceiro masculino (segundo modelo, mesmo palco): só quando a pose
 ## declara male_base_pose(). O modelo fica na identidade — o deslocamento
 ## relativo à Hibana está nos locais dos ossos do MALE_BASE_POSE.
@@ -228,6 +246,14 @@ func _ready() -> void:
 	var env_node := get_node("WorldEnvironment") as WorldEnvironment
 	if env_node != null and env_node.environment != null:
 		env_node.environment.ambient_light_energy = AMBIENT_ENERGY
+	# Rim traseiro (Corpo Redondo, agente 5): luz direcional adicionada
+	# atrás, sem sombras — modela a traseira sem tocar na frente.
+	var rim := DirectionalLight3D.new()
+	rim.name = "RimRear"
+	rim.rotation_degrees = RIM_LIGHT_ROTATION
+	rim.light_energy = RIM_LIGHT_ENERGY
+	rim.shadow_enabled = false
+	add_child(rim)
 	var pose_id := str(get_meta("pose_id", ""))
 	var script_path := str(get_meta("pose_script_path", ""))
 	if pose_id.is_empty() or script_path.is_empty():
