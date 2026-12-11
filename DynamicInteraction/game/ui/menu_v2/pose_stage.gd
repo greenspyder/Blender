@@ -387,7 +387,8 @@ func _setup(pose_id: String, script_path: String) -> void:
 	# A BASE_POSE da amazon uniformizou as escalas da coluna (det^(1/3)),
 	# e o delta TRS exato nao pode ser restaurado osso a osso sem quebrar a
 	# cadeia (shear 0,42 no DEF-spine.002); o blendshape local move so os
-	# 915 verts da regiao e nao toca nenhum osso. So na amazon.
+	# verts da banda das nadegas (1035 entradas por posicao) e nao toca
+	# nenhum osso. So na amazon.
 	_apply_amazon_buttock_fix()
 	# Cabelo da frente (D-N5, rota b2): corretivo por pose em espaco de
 	# repouso (hair_front_corrective_<pose>.json). Mesma ideia da cauda
@@ -520,7 +521,7 @@ func _apply_base_pose() -> void:
 
 
 ## Cauda da amazon: blendshape corretivo local em espaco de repouso
-## (amazon_buttock_corrective.json: 915 verts, delta max 34,6 mm).
+## (amazon_buttock_corrective.json: 1035 entradas por POSICAO, delta max 30,2 mm).
 ## Origem: residuo full-matrix vs Blender no f686 (pelve p90 28,6 mm,
 ## 180 verts >20 mm, dois clusters simetricos nas nadegas, coerencia
 ## 0,96-0,97). Variante suave do delta (difusao gaussiana sigma 25 mm +
@@ -529,6 +530,15 @@ func _apply_base_pose() -> void:
 ## Aplica-se a malha DUPLICADA (o recurso importado e compartilhado entre
 ## poses: nunca mutar o mesh original). So na amazon; outras poses nao
 ## passam por aqui.
+## ATENCAO — chave por POSICAO, nao por indice: o JSON original (4af074f)
+## indexava a ordem do ArrayMesh importado na epoca (27161 verts, GLB
+## 2fd5d1d). O importador do Godot PERMUTA a ordem dos vertices vs o
+## POSITION do GLB, e a malha mudou no e0b0c45 (27161 -> 27424 verts):
+## medido no c22f1a2, 0/915 deltas caiam no vertice certo (erro medio
+## 516,9 mm; 915/915 a >20 mm do alvo). O JSON atual e o campo de delta
+## reamostrado (IDW gaussiano sigma 25 mm, o kernel do autor) sobre a
+## malha atual e chaveado pela posicao de repouso quantizada (0,1 mm),
+## no molde do corretivo de cabelo (4eb2057).
 const AMAZON_BUTTOCK_FIX_JSON := "res://ui/menu_v2/amazon_buttock_corrective.json"
 
 
@@ -562,25 +572,39 @@ func _apply_amazon_buttock_fix() -> void:
 	var verts_list: Array = data.get("verts", [])
 	if verts_list.is_empty():
 		return
+	# Chave por posicao (0,1 mm, half-away como o r10 do conversor):
+	# [[ix, iy, iz, dx, dy, dz], ...], inteiros em unidades de 0,1 mm.
+	var per_pos := {}
+	for entry in verts_list:
+		var k := Vector3i(int(entry[0]), int(entry[1]), int(entry[2]))
+		per_pos[k] = Vector3(float(entry[3]), float(entry[4]), float(entry[5])) * 0.0001
 	var arrays0: Array = src.surface_get_arrays(0)
 	var verts: PackedVector3Array = arrays0[Mesh.ARRAY_VERTEX]
 	var applied := 0
-	for entry in verts_list:
-		var idx: int = int(entry[0])
-		var d: Array = entry[1]
-		if idx < 0 or idx >= verts.size():
-			continue
-		verts[idx] += Vector3(float(d[0]), float(d[1]), float(d[2]))
-		applied += 1
+	var missed := 0
+	for vi in verts.size():
+		var v := verts[vi]
+		var k := Vector3i(roundi(v.x * 10000.0), roundi(v.y * 10000.0), roundi(v.z * 10000.0))
+		if per_pos.has(k):
+			verts[vi] = v + per_pos[k]
+			applied += 1
+		else:
+			missed += 1
 	var fixed := ArrayMesh.new()
+	for b in src.get_blend_shape_count():
+		fixed.add_blend_shape(src.get_blend_shape_name(b))
 	for s in src.get_surface_count():
 		var arr: Array = src.surface_get_arrays(s)
 		if s == 0:
 			arr[Mesh.ARRAY_VERTEX] = verts
-		fixed.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
-		fixed.surface_set_material(s, src.surface_get_material(s))
+		fixed.add_surface_from_arrays(src.surface_get_primitive_type(s), arr, src.surface_get_blend_shape_arrays(s))
+		var ns := fixed.get_surface_count() - 1
+		fixed.surface_set_material(ns, src.surface_get_material(s))
+		var nm := src.surface_get_name(s)
+		if nm != "":
+			fixed.surface_set_name(ns, nm)
 	body_mi.mesh = fixed
-	print("[PoseStage] amazon buttock fix aplicado: %d verts" % applied)
+	print("[PoseStage] amazon buttock fix aplicado: %d verts, %d sem delta" % [applied, missed])
 
 
 ## Cabelo da frente (D-N5, rota b2): corretivo por pose em espaco de
