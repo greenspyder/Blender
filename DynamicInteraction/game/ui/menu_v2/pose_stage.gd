@@ -202,13 +202,21 @@ const NIPPLE_ALBEDO_SCALE := Vector3(0.50, 0.30, 0.45)
 ## (215,167,138) no close / (202,157,130) no front, R-G 45-48 — tom de
 ## pele, não mais tubo branco. A glande (skin.coc.tip.002, rosa) NÃO é
 ## tocada: ela já lê rosa (233,193,200, R-G 40) e fica intacta.
-## LOTE 1 (male-body-audit): a haste segue a referência da ANIMAÇÃO
-## (V30, ato 5: peça branca/creme — f_080 haste sRGB (195,155,154),
-## R-G 40, junto à pele dos seios), não o tom da pele dela nem o tom
-## dele. Escala (1,15, 0,74, 0,61) = alvo linear (0,929, 0,509, 0,322)
-## / base da haste (0,805, 0,690, 0,524); verificar nos pixels do close
-## do titjob contra o f_080. Glande continua intocada.
-const PIECE_ALBEDO_SCALE := Vector3(1.15, 0.74, 0.61)
+## REAVALIAÇÃO DA HASTE (male-body-audit, decisão do dono 2026-12-11
+## 16:53): a haste NÃO precisa ser branca/creme — mais escura é
+## aceitável; a peça é parte do corpo DELE, e o branco (e4434e9, escala
+## 1,15/0,74/0,61) lia desconectado dele: material 1,65x a pele dele
+## (0,926 vs 0,563), R clipado em 255 no close e no torso_front do
+## titjob, R-G 28 contra 47-48 das mãos dele no mesmo quadro; relação
+## haste/peito 1,047 contra a faixa V30 0,90-0,93. O V30 nunca mostra o
+## corpo dele (a peça branca/creme é vista só contra ELA), então nada
+## na referência contradiz a haste no tom dele. Escala (0,70, 0,46,
+## 0,36) = alvo linear (0,563, 0,317, 0,189) / base da haste (0,805,
+## 0,690, 0,524) — o tom da pele dele (0,563, 0,320, 0,191). Medido
+## antes do e4434e9: haste (239,186,154) no torso_front, entre as mãos
+## dele (215) e o peito dela (236), e razão haste/peito 0,890 no close,
+## dentro da faixa V30. Glande continua intocada.
+const PIECE_ALBEDO_SCALE := Vector3(0.70, 0.46, 0.36)
 ## Pele/roupa do masculino (M-BODY-2/M-BODY-3, "Fidelidade V30"): o D-N4
 ## só rodava nela — a pele dele ficou no bege pálido exportado
 ## (skin.*.sam linear 0,866/0,744/0,563) e a calça no cinza-claro
