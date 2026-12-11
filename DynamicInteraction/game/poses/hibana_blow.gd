@@ -28,15 +28,17 @@ extends RefCounted
 ##   28 mm no pico do loop (f642), abertura 70,6 mm (alvo: diâmetro
 ##   da haste da peça no jogo, ~70 mm); o queixo (DEF-chin) desce
 ##   43 mm junto para o lábio não se soltar dele.
-##   CORREÇÃO 2 (drive por engajamento, D-N1/V-VAL-10): o drive NÃO
-##   segue mais o ciclo (loop_fraction) — a boca abria quando a cabeça
-##   se AFASTAVA da peça (ponta→lábios 62,3 mm no loop fechado →
-##   190,2 mm no pico aberto, medido no palco). O drive segue agora
-##   engagement_fraction() = 1 - loop_fraction(): a boca abre quando a
-##   cabeça está mais próxima da peça (peça mais introduzida) e segue
-##   a peça para fora na retirada (sucção, V24: segura SUCTION_HOLD
-##   da abertura no meio da retirada em vez de fechar junto). Ver
-##   engagement_fraction() / lip_fraction().
+##   CORREÇÃO 2 (drive por engajamento, D-N1/V-VAL-10, SENTIDO CORRIGIDO
+##   no ciclo 4, culprit C): o drive segue engagement_fraction() — a boca
+##   abre no mergulho da cabeça (peça mais introduzida) e segue a peça
+##   para fora na retirada (sucção, V24: segura SUCTION_HOLD da abertura
+##   no meio da retirada em vez de fechar junto). O sentido ANTIGO
+##   (engagement = 1 - loop) invertia o ciclo: abria a boca nas pontas
+##   (cabeça recuada) e a fechava no mergulho — anti-fase com o mergulho
+##   do corpo e com o 2fd (que abre 4,2 → 89,9 mm de f630 a f642). A
+##   métrica antiga media a "ponta" pelo Bone.001, que é o MEIO da haste,
+##   não a glande (ver o relatório do blow-engagement, lição 1) — não
+##   mede engajamento. Ver engagement_fraction() / lip_fraction().
 ##   CORREÇÃO 3 (parada da cabeça, V30 ato 3): o loop roda 3 ciclos e
 ##   a cabeça PARA em f684 (HEAD_STOP_FRAME), segurando a posição
 ##   engajada com a boca aberta ao redor da peça; o fluido começa em
@@ -179,7 +181,7 @@ const LIP_APERTURE_OPEN_MM := 70.0
 ## o queixo a 25 mm, 101 mm davam 71,4 mm; com o queixo a 43 mm, 101 mm
 ## davam 77,0 mm — por isso 90 mm). Repartida inferior 62,0 /
 ## superior 28,0. A fração é lip_fraction() (engajamento + sucção na
-## retirada), não loop_fraction() — ver engagement_fraction().
+## retirada) — ver engagement_fraction().
 const LIP_BOT_MM := 62.0
 const LIP_TOP_MM := 28.0
 ## Ossos dos lábios (filhos de DEF-spine.006; já estão em BASE_POSE com
@@ -217,7 +219,7 @@ const LIP_TOP_RIM_OFF := {
 ## baixo (no quadro do pai DEF-jaw_master; a direção (0; 0,802; 0,598)
 ## é o -Y da cabeça nesse quadro, medida no rest do GLB) traz o queixo
 ## junto e elimina o fio: 43 mm + 9 mm da mandíbula = ~52 mm, igual à
-## descida do lábio. 43 mm em loop_frac = 1, escalado por ele.
+## descida do lábio. 43 mm em lip_frac = 1, escalado por ele.
 const CHIN_DOWN_MM := 43.0
 const CHIN_DOWN_DIR := Vector3(0.0, 0.802, 0.598)
 const CHIN_BONE := "DEF-chin"
@@ -1035,36 +1037,50 @@ func loop_fraction(frame: float) -> float:
 	return 0.5 * (1.0 - cos(TAU * _loop_phase(frame)))
 
 
-## Engajamento cabeça↔peça (0..1): 1 quando a cabeça está mais
-## próxima da peça (início do loop — ponta→lábios mínimo medido no
-## palco, 62,3 mm em f630), 0 quando está mais longe (meio do loop —
-## 190,2 mm em f642). É o inverso de loop_fraction(): a peça é
-## estática no palco e a cabeça se move ao redor dela, então a
-## introdução é a proximidade da cabeça. Depois da parada
-## (HEAD_STOP_FRAME) a cabeça segura a posição engajada: 1.
+## Engajamento cabeça↔peça (0..1): 1 no mergulho (meio do loop — a
+## cabeça mais à frente, tabela índice 6, DEF-spine.006 no rotX mínimo;
+## em f638 no ciclo 1), 0 nas pontas do ciclo (cabeça recuada). É
+## loop_fraction(): a peça é estática no palco e a cabeça se move ao
+## redor dela — a introdução é o mergulho da cabeça. A "proximidade à
+## ponta" medida antes usava o Bone.001, que é o meio da haste, não a
+## glande — não mede engajamento (o centroide dos lábios no palco é
+## função só de lip_frac: os ossos dos lábios não acompanham o
+## movimento da cabeça no esqueleto re-parentado — observação para a
+## frente do GLB; o lip_gap, medida relativa, não é afetado). Depois
+## da parada (HEAD_STOP_FRAME) a cabeça segura a posição engajada: 1.
 func engagement_fraction(frame: float) -> float:
 	if frame >= HEAD_STOP_FRAME:
 		return 1.0
-	return 1.0 - loop_fraction(frame)
+	return loop_fraction(frame)
 
 
-## Fração do drive labial (0..1): segue o ENGAGEMENT, não o ciclo
-## (V-VAL-10: a boca abria quando a cabeça se afastava da peça).
-## Na retirada (primeira metade do loop, a cabeça se afastando) a
-## boca segue a peça para fora (sucção, V24): segura SUCTION_HOLD
-## da abertura no meio da retirada em vez de fechar junto com o
-## engajamento — o lábio fica 0,85 no meio da retirada (engajamento
-## 0,5) contra 0,5 sem a sucção. Contínua nos dois lados do meio do
-## loop (0 nos dois) e no wrap (1 nos dois). Depois da parada, 1
-## (boca segurada aberta ao redor da peça, como no source).
+## Fração do drive labial (0..1): segue o ENGAGEMENT (= loop_fraction,
+## pico no mergulho — ver engagement_fraction()). Na retirada (segunda
+## metade do loop, a cabeça se afastando) a boca segue a peça para fora
+## (sucção, V24): segura SUCTION_HOLD da abertura no meio da retirada
+## em vez de fechar junto com o engajamento — o lábio fica 0,85 no meio
+## da retirada (engajamento 0,5) contra 0,5 sem a sucção. Contínua no
+## meio do loop (1 nos dois lados) e no wrap (0 nos dois). No último
+## ciclo, depois do mergulho final o lábio amolece até a parada (1,0)
+## em vez de fechar no fim do ciclo — sem salto em f684. Depois da
+## parada, 1 (boca segurada aberta ao redor da peça, como no source).
 func lip_fraction(frame: float) -> float:
 	if frame >= HEAD_STOP_FRAME:
 		return 1.0
 	var phase := _loop_phase(frame)
-	var e := engagement_fraction(frame)
-	if phase < 0.5:
-		return clampf(e + SUCTION_HOLD * sin(TAU * phase), 0.0, 1.0)
-	return e
+	var l := engagement_fraction(frame)
+	if phase > 0.5:
+		# Retirada: sucção — a boca segue a peça para fora.
+		l = clampf(l + SUCTION_HOLD * sin(TAU * (phase - 0.5)), 0.0, 1.0)
+	if frame >= DECEL_CYCLE_2_END and phase > 0.5:
+		# Último ciclo: depois do mergulho final o lábio amolece até
+		# a parada (1,0) em vez de fechar no fim do ciclo — a cabeça
+		# segura a posição engajada com a boca aberta (V30 ato 3);
+		# sem salto em f684. Ease suave (smoothstep) de 0,5 a 1,0.
+		var u := (phase - 0.5) / 0.5
+		var s := u * u * (3.0 - 2.0 * u)
+		l = clampf(l + (1.0 - l) * s, 0.0, 1.0)
+	return l
 
 
 ## Fração de fechamento das pálpebras (0..1): 0 = aberta (baseline),
@@ -1095,7 +1111,7 @@ func shaft_swing_deg(frame: float) -> float:
 ## Abertura real da boca (vão interno dos lábios, LBS, mm): -4,0
 ## fechada (lábios sobrepostos) → 70,0 aberta (diâmetro da haste da
 ## peça no jogo), seguindo lip_fraction() (engajamento + sucção na
-## retirada; 1 no engajamento máximo e na parada, 0 no meio do loop).
+## retirada; 1 no mergulho e na parada, 0 nas pontas do ciclo).
 ## (Os 28,3/35,3/30,5 mm antigos eram a extensão vertical EXTERNA dos
 ## lábios, não o vão interno — não usar como abertura.)
 func lip_gap_mm(frame: float) -> float:
@@ -1262,11 +1278,11 @@ func sample(t: float) -> Dictionary:
 			pos = pos_e + (pos - pos_e) * HEAD_TRAVEL_SCALE
 		out[bone] = {"rot": rot, "pos": pos}
 	var lip_frac := lip_fraction(frame)
-	# Mandíbula e lábios seguem o ENGAGEMENT (não loop_fraction): a
-	# boca abre quando a cabeça está mais próxima da peça (peça mais
-	# introduzida) e segue a peça para fora na retirada (sucção).
-	# Na parada lip_frac = 1 (boca segurada aberta ao redor da peça).
-	# A mandíbula abre os 10° cheios no pico de engajamento.
+	# Mandíbula e lábios seguem o ENGAGEMENT: a boca abre no mergulho
+	# da cabeça (peça mais introduzida) e segue a peça para fora na
+	# retirada (sucção). Na parada lip_frac = 1 (boca segurada aberta
+	# ao redor da peça). A mandíbula abre os 10° cheios no pico de
+	# engajamento.
 	var jaw_dev := deg_to_rad(JAW_OPEN_DEG * lip_frac - jaw_angle_deg(BODY_BASE_FRAME))
 	out[JAW_BONE_DEF] = {"rot": Vector3(jaw_dev, 0.0, 0.0), "pos": Vector3.ZERO}
 	# Drive dos lábios: a mandíbula NÃO abre a boca (ossos dos lábios
