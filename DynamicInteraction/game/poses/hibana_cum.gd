@@ -676,12 +676,19 @@ const MALE_BASE_POSE := {
 ## intactas; Bone.* nao muda. O corpo do cum e congelado (BODY_FROZEN) —
 ## nao ha quique, e o engajamento e o mesmo em todas as fases; verificado
 ## no palco pela DEF e por dump de pele (ace_analyze).
+## DESVIO DELIBERADO 3 (2026-12-10, Fidelidade V30, V-VAL-28 gancho): a mira
+## de 9089c57 (glande 40 mm dentro da abertura ao longo do canal, erro
+## 0,10 deg) foi invalidada pelo encurtamento DEF do ee11a4e (a origem de
+## DEF-Bone.001 moveu-se e a glande ficou 21,2 deg fora da ancora; ponta
+## 59,1 mm lateral da ancora, que esta a 6,6 mm da pele = gancho real).
+## DEF-Bone.001 re-girado em malha fechada (v28_rot.gd, erro 0,29 deg)
+## para a glande apontar PARA A ANCORA (Bone.001 -> ancora); so rotacao.
 const PENIS_BASE_POSE := {
 	"Bone": {"rot": Quaternion(-0.108930, 0.715299, 0.686880, -0.068393), "pos": Vector3(-0.013382, 0.019657, -0.040014), "scale": Vector3(1.320044, 1.125271, 1.248524)},
 	"Bone.001": {"rot": Quaternion(0.123270, -0.029390, 0.062632, 0.989959), "pos": Vector3(0.006083, 0.133978, -0.005231), "scale": Vector3(1.148129, 1.312625, 1.148243)},
 	"Bone.002": {"rot": Quaternion(0.105769, -0.045750, -0.018024, 0.993174), "pos": Vector3(0.007008, 0.126015, 0.011381), "scale": Vector3(1.000000, 1.000000, 1.000000)},
 	"DEF-Bone": {"rot": Quaternion(-0.139826, 0.744819, 0.651413, -0.036816), "pos": Vector3(-0.011614, 0.017060, -0.034727), "scale": Vector3(1.363805, 1.056109, 1.288702)},
-	"DEF-Bone.001": {"rot": Quaternion(0.053502, -0.068578, 0.264051, 0.960579), "pos": Vector3(-0.003022, 0.120047, -0.002671), "scale": Vector3(1.133501, 1.343344, 1.143534)},
+	"DEF-Bone.001": {"rot": Quaternion(-0.013643, -0.082570, 0.132303, 0.987670), "pos": Vector3(-0.003022, 0.120047, -0.002671), "scale": Vector3(1.133501, 1.343344, 1.143534)},
 	"DEF-Bone.002": {"rot": Quaternion(0.049678, -0.040238, -0.017697, 0.997797), "pos": Vector3(-0.001041, 0.117347, -0.000261), "scale": Vector3(0.984752, 1.036597, 0.980828)},
 	"ORG-Bone": {"rot": Quaternion(-0.139826, 0.744819, 0.651413, -0.036816), "pos": Vector3(-0.013382, 0.019657, -0.040014), "scale": Vector3(1.363805, 1.056109, 1.288702)},
 	"ORG-Bone.001": {"rot": Quaternion(0.154865, -0.024071, 0.108966, 0.981613), "pos": Vector3(-0.003482, 0.138325, -0.003078), "scale": Vector3(1.133501, 1.343344, 1.143534)},
