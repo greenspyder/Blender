@@ -1594,6 +1594,20 @@ const COAT_SHORTENED := {
 	"cum": 1.0,
 	"blow": 1.0,
 }
+## D-N7b: `pulled_down` re-autorado por pose (o original desloca em
+## espaco de rest e balona para o torso/costas com a pelve rodada).
+## Nas 3 poses de pelve rodada o original zera e o target proprio
+## (transporte rigido do drape de `ass` pelo quadro do par de coxas)
+## vai a 1,0, por NOME — o Godot expoe os nomes dos targets da
+## calcinha. `ass`/`ride`/`titjob`/`base` mantem o original, que passa
+## nessas poses. `amazon` tambem mantem o original: o A/B (2026-12-11)
+## mostrou o original como faixa horizontal no quadril, melhor que o
+## triangulo pendurado do transporte rigido nas coxas divergentes.
+const PANTIES_PULLED_DOWN_SHAPE := {
+	"cum": "pulled_down_cum",
+	"blow": "pulled_down_blow",
+	"boner": "pulled_down_boner",
+}
 
 
 func _apply_wardrobe_v30() -> void:
@@ -1615,7 +1629,17 @@ func _apply_wardrobe_v30() -> void:
 			if mi.mesh != null:
 				shape_idx = maxi(mi.find_blend_shape_by_name("pulled_down"), 0)
 			mi.set_blend_shape_value(shape_idx, pulled)
-			print("[PoseStage] calcinha pulled_down=%.1f (%s)" % [pulled, _pose_id])
+			var own := String(PANTIES_PULLED_DOWN_SHAPE.get(_pose_id, ""))
+			if own != "" and mi.mesh != null:
+				var own_idx := mi.find_blend_shape_by_name(own)
+				if own_idx >= 0:
+					mi.set_blend_shape_value(shape_idx, 0.0)
+					mi.set_blend_shape_value(own_idx, 1.0)
+					print("[PoseStage] calcinha %s=1.0 (%s)" % [own, _pose_id])
+				else:
+					print("[PoseStage] AVISO calcinha %s nao encontrado (%s)" % [own, _pose_id])
+			else:
+				print("[PoseStage] calcinha pulled_down=%.1f (%s)" % [pulled, _pose_id])
 		if mname.contains("body_010"):
 			# O GLB nao nomeia targets: o unico blend shape do casaco
 			# e o `shortened` (indice 0).

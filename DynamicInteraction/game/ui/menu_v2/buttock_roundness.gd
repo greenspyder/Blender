@@ -73,8 +73,19 @@ const BONES_THIGH := ["DEF-thigh.L", "DEF-thigh.R"]
 # o torso some no palco com `shortened=1.0` (o rebuild preserva as
 # superficies/verts/blends no probe, mas o torso nao renderiza; sem o
 # morph o casaco renderiza certo encurtado). O casaco e folgado (30-60
-# mm da pele nas costas), entao a pele com morph nao o atravessa; a
-# calcinha (justa, 6 mm) e o vestido (justo) continuam no morph.
+# mm da pele nas costas), entao a pele com morph nao o atravessa.
+# `panties_001` SÓ nas poses em que ela cobre as nádegas (D-N7b,
+# 2026-12-11): o rebuild corrompe os blend shapes da calcinha quando
+# o `pulled_down` está ativo — com peso > 0 um delta uniforme de 5 cm
+# vira um leque de ~1 m (`cum`/`blow`/`amazon`/`boner`) e o
+# `pulled_down` original vira o balão sobre o torso; com o blend
+# inativo (`base`, `pulled_down` = 0) o rebuild é seguro e a calcinha
+# PRECISA dele: sem ele a pele com morph (+15 mm em `base`) atravessa
+# a calcinha justa (6 mm) na traseira. Nas poses de `pulled_down`
+# ativo a calcinha fica no meio da coxa, fora da região do morph, e
+# os targets por pose (`pulled_down_*`) a posicionam. Mapa do
+# guarda-roupa: `pose_stage.gd` PANTIES_PULLED_DOWN (base 0, resto 1).
+const PANTIES_COVERED_POSES := ["base"]
 const MORPH_ROLES := ["body_011", "dress_001", "panties_001"]
 
 const POSE_WEIGHT := {
@@ -106,6 +117,11 @@ static func apply_to_model(model: Node3D, pose_id: String, weight_override: floa
 		var hit := false
 		for role in MORPH_ROLES:
 			if String(mi.name).contains(role):
+				# A calcinha só acompanha o morph nas poses em que cobre
+				# as nádegas (blend inativo); nas poses de pulled_down
+				# ativo o rebuild corrompe o blend (D-N7b).
+				if role == "panties_001" and not (pose_id in PANTIES_COVERED_POSES):
+					continue
 				hit = true
 				break
 		if not hit:
