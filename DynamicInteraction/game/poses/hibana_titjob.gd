@@ -629,14 +629,8 @@ const MALE_BASE_POSE := {
 	"DEF-shin.R.001": {"rot": Quaternion(0.000128, -0.002724, -0.000000, 0.999996), "pos": Vector3(0.000049, 0.268923, -0.001672), "scale": Vector3(1.024442, 0.999997, 1.024443)},
 	"DEF-shoulder.L": {"rot": Quaternion(0.053774, -0.000000, 0.998553, -0.000000), "pos": Vector3(-0.089293, -0.050586, 0.202924), "scale": Vector3(1.033425, 1.076808, 1.033425)},
 	"DEF-shoulder.R": {"rot": Quaternion(-0.053774, -0.000000, 0.998553, -0.000000), "pos": Vector3(0.089293, -0.050907, 0.202924), "scale": Vector3(1.033425, 1.076808, 1.033425)},
-	# R4 (titjob-pose-fix): pelve dele de volta a base da peca. O fix 1c32d4f
-	# moveu a peca +153 mm Y / +315 mm Z e a pelve (DEF-spine) ficou a
-	# 376,3 mm da base, fora do enquadramento (px y=807). Translacao rigida
-	# da pelve p/ o suporte anatomico do baseline (96,2 mm); spine.001 e
-	# as coxas compensam (-D) p/ tronco, bracos, maos e pernas dele ficarem
-	# bit-identicos no mundo. Peca, ela e fluido intocados.
-	"DEF-spine": {"rot": Quaternion(0.000000, 0.902278, 0.431156, 0.000000), "pos": Vector3(0.008786, -0.287448, 1.216794), "scale": Vector3(1.061647, 1.061647, 1.061647)},
-	"DEF-spine.001": {"rot": Quaternion(-0.310371, 0.000000, 0.000000, 0.950616), "pos": Vector3(0.008125, 0.237702, 0.323394), "scale": Vector3(1.006780, 0.986575, 1.006781)},
+	"DEF-spine": {"rot": Quaternion(0.000000, 0.902278, 0.431156, 0.000000), "pos": Vector3(0.000160, 0.027685, 1.063555), "scale": Vector3(1.061647, 1.061647, 1.061647)},
+	"DEF-spine.001": {"rot": Quaternion(-0.310371, 0.000000, 0.000000, 0.950616), "pos": Vector3(0.000000, 0.163532, 0.001768), "scale": Vector3(1.006780, 0.986575, 1.006781)},
 	"DEF-spine.002": {"rot": Quaternion(-0.075364, -0.000000, -0.000000, 0.997156), "pos": Vector3(0.000000, 0.142088, -0.003254), "scale": Vector3(0.958493, 1.171113, 0.922729)},
 	"DEF-spine.003": {"rot": Quaternion(-0.084857, 0.000000, 0.000000, 0.996393), "pos": Vector3(-0.000000, 0.138030, -0.000220), "scale": Vector3(1.061903, 0.830236, 1.054787)},
 	"DEF-spine.004": {"rot": Quaternion(0.238004, -0.000000, 0.000000, 0.971264), "pos": Vector3(-0.000000, 0.107431, 0.000228), "scale": Vector3(0.985905, 1.013185, 1.063037)},
@@ -646,9 +640,9 @@ const MALE_BASE_POSE := {
 	"DEF-teeth.T": {"rot": Quaternion(-0.000000, -0.000000, 1.000000, -0.000000), "pos": Vector3(0.000160, 0.506405, 0.206441), "scale": Vector3(1.068910, 1.068909, 1.068910)},
 	"DEF-temple.L": {"rot": Quaternion(-0.008880, 0.054135, 0.994666, -0.087349), "pos": Vector3(-0.121713, 0.282026, -0.241522), "scale": Vector3(1.068911, 1.068908, 1.068911)},
 	"DEF-temple.R": {"rot": Quaternion(0.008880, 0.054135, 0.994666, 0.087349), "pos": Vector3(0.122034, 0.282026, -0.241522), "scale": Vector3(1.068911, 1.068908, 1.068911)},
-	"DEF-thigh.L": {"rot": Quaternion(0.520058, 0.008344, -0.003495, 0.854083), "pos": Vector3(0.094547, 0.166923, 0.341572), "scale": Vector3(0.981867, 0.957999, 0.981869)},
+	"DEF-thigh.L": {"rot": Quaternion(0.520058, 0.008344, -0.003495, 0.854083), "pos": Vector3(0.086422, 0.092753, 0.019946), "scale": Vector3(0.981867, 0.957999, 0.981869)},
 	"DEF-thigh.L.001": {"rot": Quaternion(-0.000000, -0.002425, 0.000000, 0.999997), "pos": Vector3(-0.000031, 0.198956, -0.000011), "scale": Vector3(1.000001, 1.000001, 0.999999)},
-	"DEF-thigh.R": {"rot": Quaternion(0.520058, -0.008266, 0.003460, 0.854084), "pos": Vector3(-0.078296, 0.166923, 0.341572), "scale": Vector3(0.981868, 0.957999, 0.981868)},
+	"DEF-thigh.R": {"rot": Quaternion(0.520058, -0.008266, 0.003460, 0.854084), "pos": Vector3(-0.086421, 0.092753, 0.019946), "scale": Vector3(0.981868, 0.957999, 0.981868)},
 	"DEF-thigh.R.001": {"rot": Quaternion(0.000000, 0.002419, 0.000000, 0.999997), "pos": Vector3(0.000029, 0.198956, -0.000011), "scale": Vector3(1.000000, 1.000000, 0.999999)},
 	"DEF-thumb.01.L": {"rot": Quaternion(-0.062269, 0.706907, 0.169458, 0.683877), "pos": Vector3(0.002320, -0.002653, 0.012610), "scale": Vector3(0.986738, 0.924881, 1.082114)},
 	"DEF-thumb.01.R": {"rot": Quaternion(-0.062269, -0.706908, -0.169459, 0.683877), "pos": Vector3(-0.002319, -0.002653, 0.012610), "scale": Vector3(0.986738, 0.924881, 1.082113)},

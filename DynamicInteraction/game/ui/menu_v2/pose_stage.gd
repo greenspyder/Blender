@@ -166,6 +166,27 @@ const HAIR_ALBEDO_SCALE := Vector3(0.82, 0.52, 0.85)
 ## R-G 72): render com ela 218,152,178 / 228,160,187 (L/R), rosa 89–93%,
 ## branco 0%. A luz global não muda (V-VAL-22 intacto).
 const NIPPLE_ALBEDO_SCALE := Vector3(0.50, 0.30, 0.45)
+## Haste da peça (titjob R5, aparência — "Fidelidade V30"): o albedo
+## exportado da haste é bege pálido (skin.coc.001 linear 0,805/0,690/0,524,
+## medido no penis_hibana.glb, HEAD 531b294) e, sob a luz do palco
+## (ambiente 1,15 + chave 0,5 + rim 1,0, V-VAL-22), ele estoura para
+## quase-branco (haste média 252,235,217 no close, R-G 17 — medido em
+## scratch/titjob-pale-shaft): o canal R clipa e G/B o alcançam, apagando
+## o matiz — a mesma família de sobre-exposição do mamilo (V-VAL-26), mas
+## outra malha e outra escala, medida na peça. Isolamento por variantes:
+## roughness 1,0 + specular off não muda nada (Δ ≤ 2 níveis); baixar o
+## ambiente (1,15 -> 0,55) escurece sem devolver o matiz (R-G 14) e
+## escureceria a cena inteira (V-VAL-22 intacto); só a escala de albedo
+## devolve o tom. A escala leva a haste ao tom final da pele da cena
+## (linear 0,563/0,318/0,190 — o tom que a pele dela e a dele já têm no
+## palco): (0,563/0,805, 0,318/0,690, 0,190/0,524) = (0,70, 0,46, 0,36),
+## resolvida DO albedo da própria peça, não copiada de outra personagem.
+## Alvo V30 (f_080, ato 5): haste sRGB (195,155,154), R-G 40, junto à
+## pele dos seios (209-217,162-166,141-142). Render com ela: haste
+## (215,167,138) no close / (202,157,130) no front, R-G 45-48 — tom de
+## pele, não mais tubo branco. A glande (skin.coc.tip.002, rosa) NÃO é
+## tocada: ela já lê rosa (233,193,200, R-G 40) e fica intacta.
+const PIECE_ALBEDO_SCALE := Vector3(0.70, 0.46, 0.36)
 ## Pele/roupa do masculino (M-BODY-2/M-BODY-3, "Fidelidade V30"): o D-N4
 ## só rodava nela — a pele dele ficou no bege pálido exportado
 ## (skin.*.sam linear 0,866/0,744/0,563) e a calça no cinza-claro
@@ -886,11 +907,35 @@ func _load_penis() -> void:
 			_penis_skeleton.set_bone_pose_scale(idx, ch["scale"])
 	print("[PoseStage] peça carregada: %d ossos na base" % items.size())
 	_piece_measure_axis()
+	_override_piece_albedo()
 	# O slider da peça foi removido (Lucas, 2026-12-09 23:20): ele
 	# puxava a peça para fora da personagem e ela parecia flutuar.
 	# O controle da peça (slider + arrasto) fica desligado por enquanto;
 	# a peça fica engajada. set_piece_depth() continua existindo para
 	# quando o controle for redesenhado.
+
+
+func _override_piece_albedo() -> void:
+	if _penis == null:
+		return
+	var n_shaft := 0
+	for node in _penis.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if mi == null or mi.mesh == null:
+			continue
+		for s in mi.mesh.get_surface_count():
+			var mat := mi.mesh.surface_get_material(s) as StandardMaterial3D
+			if mat == null:
+				continue
+			if String(mat.resource_name) != "skin.coc.001":
+				continue
+			var dup := mat.duplicate() as StandardMaterial3D
+			var lin := mat.albedo_color.srgb_to_linear()
+			var scaled := Color(lin.r * PIECE_ALBEDO_SCALE.x, lin.g * PIECE_ALBEDO_SCALE.y, lin.b * PIECE_ALBEDO_SCALE.z, mat.albedo_color.a)
+			dup.albedo_color = scaled.linear_to_srgb()
+			mi.set_surface_override_material(s, dup)
+			n_shaft += 1
+	print("[PoseStage] aparência peça: %d superfície(s) de haste com albedo corrigido" % n_shaft)
 
 
 func _bone_depth_penis(idx: int) -> int:
