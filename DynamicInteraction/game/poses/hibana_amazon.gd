@@ -843,6 +843,45 @@ func penis_base_pose() -> Dictionary:
 	return PENIS_BASE_POSE
 
 
+## Deslocamento estatico do masculino (V-VAL-17): a posicao do masculino
+## no palco estava ~76 mm em -X, ~112 mm em +Y e ~31 mm em -Z em relacao
+## a Hibana, medida contra o .blend (ancora vaginal vs pen_base, 5 fases,
+## f680-f699; media do erro: [+76, -32, +8] mm). A altura dela bate a
+## verdade (<=12 mm), entao o erro e dele, nao dela — e estatico (o ciclo
+## A/C3/H1 nao o move: H1 muda a ancora relativa em 2-10 mm). Sem ele, a
+## mira fiel nao fecha nem no fundo (58 deg) nem no topo. O palco aplica
+## este deslocamento aos nos do masculino e da peca (pose_stage).
+func male_shift() -> Vector3:
+	return Vector3(0.0764, -0.0318, 0.0082)
+
+
+## Acompanhamento por fase da peca (V-VAL-17, iteracao 1): a peca alonga /
+## encurta e mira por fase, seguindo o quique dela, SOBRE a geometria com
+## o male_shift aplicado. Ajuste 1-harmonico ponderado (ph2/ph3/ph4 peso 3,
+## ph1 peso 2, ph0 peso 1) das solucoes de mao offline contra a ancora
+## vaginal (5 fases, estacoes FULL): s 0,55-1,64, mira ate 65 deg no fundo.
+## ABSOLUTO (via _chan), como o amztrack: a PENIS_BASE_POSE nao e a mira
+## neutra. O masculino nao se move por fase (pos zero); a subida de 49 mm
+## da fonte fica para depois, se o residuo pedir.
+const TRACK_S := {"c": 1.0790, "amp": 0.5898, "peak": 0.5620}
+const TRACK_RX := {"c": -0.1442, "amp": 0.1053, "peak": 0.5657}
+const TRACK_RY := {"c": -0.0615, "amp": 0.0518, "peak": 0.5661}
+const TRACK_RZ := {"c": -0.5349, "amp": 0.2944, "peak": 0.5183}
+
+
+## Acompanhamento da peca no tempo t: {"scale": float, "rot": Vector3
+## (vetor de rotacao em radianos, quadro mundo), "pos": Vector3 (m)}.
+func penis_track(t: float) -> Dictionary:
+	var phase: float = cycle_phase(t)
+	var s: float = clampf(TRACK_S["c"] + _chan(phase, TRACK_S["amp"], TRACK_S["peak"]), 0.5, 1.7)
+	var rot := Vector3(
+		TRACK_RX["c"] + _chan(phase, TRACK_RX["amp"], TRACK_RX["peak"]),
+		TRACK_RY["c"] + _chan(phase, TRACK_RY["amp"], TRACK_RY["peak"]),
+		TRACK_RZ["c"] + _chan(phase, TRACK_RZ["amp"], TRACK_RZ["peak"])
+	)
+	return {"scale": s, "rot": rot, "pos": Vector3.ZERO}
+
+
 func male_base_pose() -> Dictionary:
 	return MALE_BASE_POSE
 

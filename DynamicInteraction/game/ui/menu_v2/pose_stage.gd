@@ -234,6 +234,9 @@ var _male_bone_index: Dictionary = {}
 ## carrega a escala 0,4158 do nó da armadura.
 var _penis: Node3D = null
 var _penis_skeleton: Skeleton3D = null
+## Postura base da peça (PENIS_BASE_POSE da pose), guardada no _load_penis
+## para o acompanhamento por fase (V-VAL-17) compor escala/mira sobre ela.
+var _penis_base_pose: Dictionary = {}
 ## Fluido renderizado (cum/blow): o visual do fluido desenhado (um evento
 ## crescente por pose, V30-C10) + gozar dentro (vaza/escorre por gravidade).
 ## Só quando a pose declara o fluido (fluid_event) e há dados bakados
@@ -692,6 +695,8 @@ func _load_male() -> void:
 		push_warning("[PoseStage] masculino sem modelo ou esqueleto.")
 		return
 	_male_model.transform = Transform3D.IDENTITY
+	if _pose.has_method("male_shift"):
+		_male_model.transform = Transform3D(Basis.IDENTITY, _pose.male_shift())
 	_male_bone_index.clear()
 	for bone_name in male_base.keys():
 		var idx := _male_skeleton.find_bone(String(bone_name))
@@ -847,6 +852,7 @@ func _load_penis() -> void:
 	var penis_base: Dictionary = _pose.penis_base_pose()
 	if penis_base.is_empty():
 		return
+	_penis_base_pose = penis_base
 	var scene := load(PENIS_PATH) as PackedScene
 	if scene == null:
 		push_warning("[PoseStage] peça não encontrada: %s" % PENIS_PATH)
@@ -855,6 +861,8 @@ func _load_penis() -> void:
 	if _penis == null:
 		return
 	_penis.transform = Transform3D.IDENTITY
+	if _pose.has_method("male_shift"):
+		_penis.transform = Transform3D(Basis.IDENTITY, _pose.male_shift())
 	_mount.add_child(_penis)
 	_penis_skeleton = _penis.find_child("Skeleton3D", true, false) as Skeleton3D
 	if _penis_skeleton == null:
@@ -1020,6 +1028,33 @@ func _drive_motion() -> void:
 			if ch.has("scale"):
 				var base_scale: Vector3 = base.get("scale", Vector3.ONE)
 				_skeleton.set_bone_pose_scale(idx, base_scale * ch["scale"])
+	# Acompanhamento por fase da peca (V-VAL-17, amazon): alonga/encurta
+	# e mira a peca por fase, seguindo o quique dela. A mira e uma
+	# rotacao em quadro MUNDO sobre a origem do root (o armature da peca
+	# e escala 0,415777 pura, sem rotacao — entao a rotacao local do root
+	# e R_mundo * base_rot). A escala multiplica a escala base do
+	# DEF-Bone (a cadeia estica linearmente sobre a origem dele). So a
+	# amazon fornece penis_track(); as demais poses nao sao tocadas.
+	if _pose.has_method("penis_track") and _penis_skeleton != null:
+		var trk: Dictionary = _pose.penis_track(_time)
+		var proot_idx := _penis_skeleton.find_bone("root")
+		var pbase_root: Dictionary = _penis_base_pose.get("root", {})
+		if proot_idx >= 0 and trk.has("rot"):
+			var trv: Vector3 = trk["rot"]
+			var tang: float = trv.length()
+			if tang > 0.0001:
+				var trq := Quaternion(trv / tang, tang)
+				_penis_skeleton.set_bone_pose_rotation(proot_idx, trq * pbase_root.get("rot", Quaternion.IDENTITY))
+		if proot_idx >= 0 and trk.has("pos"):
+			var tpv: Vector3 = trk["pos"]
+			if tpv.length_squared() > 0.0:
+				# Translacao em quadro mundo: o mount come translates
+				# (escala 0,415777 do armature) — divide por ela.
+				_penis_skeleton.set_bone_pose_position(proot_idx, pbase_root.get("pos", Vector3.ZERO) + tpv / 0.415777)
+		var pdef_idx := _penis_skeleton.find_bone("DEF-Bone")
+		if pdef_idx >= 0 and trk.has("scale"):
+			var pbase_def: Dictionary = _penis_base_pose.get("DEF-Bone", {})
+			_penis_skeleton.set_bone_pose_scale(pdef_idx, pbase_def.get("scale", Vector3.ONE) * float(trk["scale"]))
 	# Fluido (blow: sample() + corpo congelado em f694 — o fluido usa o
 	# frame linear, não o loop, então cresce uma vez e fica).
 	if _fluid != null and _pose.has_method("frame_for_time"):
