@@ -322,6 +322,10 @@ const BASE_PHASE := 0.3
 func _chan(phase: float, amp: float, peak: float) -> float:
 	return amp * cos(TAU * (phase - peak))
 
+## 2o harmonico do ciclo (V-VAL-17b): periodo 0,5 de fase.
+func _chan2(phase: float, amp: float, peak: float) -> float:
+	return amp * cos(TAU * 2.0 * (phase - peak))
+
 func _chan_dev(phase: float, amp: float, peak: float) -> float:
 	return _chan(phase, amp, peak) - _chan(BASE_PHASE, amp, peak)
 
@@ -855,29 +859,34 @@ func male_shift() -> Vector3:
 	return Vector3(0.0764, -0.0318, 0.0082)
 
 
-## Acompanhamento por fase da peca (V-VAL-17, iteracao 1): a peca alonga /
-## encurta e mira por fase, seguindo o quique dela, SOBRE a geometria com
-## o male_shift aplicado. Ajuste 1-harmonico ponderado (ph2/ph3/ph4 peso 3,
-## ph1 peso 2, ph0 peso 1) das solucoes de mao offline contra a ancora
-## vaginal (5 fases, estacoes FULL): s 0,55-1,64, mira ate 65 deg no fundo.
-## ABSOLUTO (via _chan), como o amztrack: a PENIS_BASE_POSE nao e a mira
-## neutra. O masculino nao se move por fase (pos zero); a subida de 49 mm
-## da fonte fica para depois, se o residuo pedir.
-const TRACK_S := {"c": 1.0790, "amp": 0.5898, "peak": 0.5620}
+## Acompanhamento por fase da peca (V-VAL-17, iteracao 1; V-VAL-17b, iteracao
+## 2): a peca alonga / encurta e mira por fase, seguindo o quique dela,
+## SOBRE a geometria com o male_shift aplicado. Ajuste 1-harmonico ponderado
+## (ph2/ph3/ph4 peso 3, ph1 peso 2, ph0 peso 1) das solucoes de mao offline
+## contra a ancora vaginal (5 fases, estacoes FULL): s 0,55-1,64, mira ate
+## 65 deg no fundo. ABSOLUTO (via _chan), como o amztrack: a PENIS_BASE_POSE
+## nao e a mira neutra. O masculino nao se move por fase (pos zero); a subida
+## de 49 mm da fonte fica para depois, se o residuo pedir.
+## V-VAL-17b: 2o harmonico em TRACK_S e TRACK_RZ (ajuste conjunto 1o+2o,
+## v17b_fit2h.json variante B) — o 1-harmonico nao consegue subir s em ph0
+## sem quebrar ph1 nem fechar a mira em ph0 (residuo rot_z 0,146 rad):
+## a correcao ace pede s ph0 0,533->0,593 e rot_z ph0 -0,826->-0,973, com
+## ph4 pedindo rotacao (nao comprimento: s 1,303->1,274). Grade densa
+## verificada: s em [0,553; 1,682], rot_z em [-0,979; -0,276] — sem
+## extrapolacao nem batida no clamp [0,5; 1,7].
+const TRACK_S := {"c": 1.0820, "amp": 0.5644, "peak": 0.5642, "amp2": 0.0366, "peak2": 0.0490}
 const TRACK_RX := {"c": -0.1442, "amp": 0.1053, "peak": 0.5657}
 const TRACK_RY := {"c": -0.0615, "amp": 0.0518, "peak": 0.5661}
-const TRACK_RZ := {"c": -0.5349, "amp": 0.2944, "peak": 0.5183}
+const TRACK_RZ := {"c": -0.5515, "amp": 0.3515, "peak": 0.5228, "amp2": 0.0760, "peak2": 0.2722}
 
 
-## Acompanhamento da peca no tempo t: {"scale": float, "rot": Vector3
-## (vetor de rotacao em radianos, quadro mundo), "pos": Vector3 (m)}.
 func penis_track(t: float) -> Dictionary:
 	var phase: float = cycle_phase(t)
-	var s: float = clampf(TRACK_S["c"] + _chan(phase, TRACK_S["amp"], TRACK_S["peak"]), 0.5, 1.7)
+	var s: float = clampf(TRACK_S["c"] + _chan(phase, TRACK_S["amp"], TRACK_S["peak"]) + _chan2(phase, TRACK_S["amp2"], TRACK_S["peak2"]), 0.5, 1.7)
 	var rot := Vector3(
 		TRACK_RX["c"] + _chan(phase, TRACK_RX["amp"], TRACK_RX["peak"]),
 		TRACK_RY["c"] + _chan(phase, TRACK_RY["amp"], TRACK_RY["peak"]),
-		TRACK_RZ["c"] + _chan(phase, TRACK_RZ["amp"], TRACK_RZ["peak"])
+		TRACK_RZ["c"] + _chan(phase, TRACK_RZ["amp"], TRACK_RZ["peak"]) + _chan2(phase, TRACK_RZ["amp2"], TRACK_RZ["peak2"])
 	)
 	return {"scale": s, "rot": rot, "pos": Vector3.ZERO}
 
