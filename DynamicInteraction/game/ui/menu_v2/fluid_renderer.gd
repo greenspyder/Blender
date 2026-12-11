@@ -310,12 +310,29 @@ func _loop_mesh(points: PackedVector3Array) -> ArrayMesh:
 	if n.length() < 1e-9:
 		return null
 	n = n.normalized()
-	# Base 2D: descarta o eixo dominante da normal.
-	var ax := 0
-	if absf(n.y) > absf(n.x) and absf(n.y) > absf(n.z):
-		ax = 1
-	elif absf(n.z) > absf(n.x) and absf(n.z) > absf(n.y):
-		ax = 2
+	# Base 2D: a projecao com MAIOR area do poligono (nao o eixo dominante
+	# da normal). Um laco vertical fino (fita no peito: comprimento em Y,
+	# largura em X, normal ~X) colapsa para uma linha na projecao (y,z)
+	# do eixo dominante -- area zero, triangulacao vazia, e o fallback
+	# (leque do centroide, dentro do corpo) fica quase todo ocluso.
+	# A projecao de maior area ((x,y) para a fita) preserva a fita.
+	# Os vertices continuam 3D; so a triangulacao usa a projecao.
+	var best_ax := 0
+	var best_area := -1.0
+	for cand in 3:
+		var a2 := 0.0
+		for i in points.size():
+			var pa: Vector3 = points[i]
+			var pb: Vector3 = points[(i + 1) % points.size()]
+			var ua := pa.y if cand == 0 else (pa.x if cand == 1 else pa.x)
+			var va := pa.z if cand == 0 else (pa.z if cand == 1 else pa.y)
+			var ub := pb.y if cand == 0 else (pb.x if cand == 1 else pb.x)
+			var vb := pb.z if cand == 0 else (pb.z if cand == 1 else pb.y)
+			a2 += ua * vb - ub * va
+		if absf(a2) > best_area:
+			best_area = absf(a2)
+			best_ax = cand
+	var ax := best_ax
 	var poly := PackedVector2Array()
 	for p in points:
 		if ax == 0:

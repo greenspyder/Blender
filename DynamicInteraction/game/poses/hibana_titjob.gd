@@ -1,0 +1,787 @@
+extends RefCounted
+## Menu V2 — pose `titjob` (ato 5 do V30: mãos na peça com os seios + fluido).
+## Medido no hibana_titjob_pose.blend (light6 do agente 02bf9ef6) com o
+## contato fixo (agente titjob-chest): peça vertical 2,24 graus, ponta
+## 70 mm abaixo do meio dos seios, base->pelve dele 76,2 mm.
+##
+## A Hibana ajoelhada de frente, peça VERTICAL entre os seios, as DUAS mãos
+## dela na haste baixa bombeando devagar e de forma constante, fluido
+## (evento 3 do V30) crescendo no peito por gravidade. O masculino nunca
+## aparece no ato 5 (POV: só a peça); a pelve dele fica abaixo/fora do
+## enquadramento, conectada à base da peça (padrão amazon, ~78 mm).
+##
+## Dados medidos no `hibana_titjob_pose.blend` (frame base 100):
+## - Cena: frames 100-148 (ciclo de bombeio, 48 fr @ 24 fps = 0,5 Hz ADOTADO;
+##   sem período limpo medido no vídeo: autocorrelação dos dense_fluid_titjob
+##   é plana — ver TITJOB_CHEST_REPORT.md).
+## - Postura no frame base: quadril (0, 0,050, 0,390), cabeça (0, 0,007,
+##   0,911), peito (0, -0,064, 0,587) (Blender, metros); seios L/R
+##   (+-0,113, -0,018, 0,727), meio (0, -0,018, 0,727).
+## - Peça: `penis.001` + `RIG-Armature.001`. Ponta (-0,006, 0,039, 0,657),
+##   base (0, 0,038, 0,493) (Blender, metros; haste DEF, 163,7 mm).
+##   Base->pelve dele 76,2 mm (pelve dele (0, 0,008, 0,423)).
+## - Câmera: médio-fechado frontal do torso, cabeça fora do quadro
+##   (f_080); olho (0, 1,45, -1,15), alvo (0, 1,39, 0) no palco.
+## - Fluido (evento 3, V30-C6): UM evento crescente (não ondas): filete fino
+##   f148 -> dois filetes f172 -> grosso + gotejamento f244, depois vazamento
+##   por gravidade (filete + gota + poça, taxas do cum). Sem jato, sem pulso.
+## - SACO: não visível no ato 5 (V30-C10). Não inventar contração.
+##
+## Contato (agente titjob-chest): peça no decote sem afastamento (o defeito
+## antigo do chest_close era 0,209 m), mãos agarrando a haste (ponta dos
+## dedos a <=25 mm do eixo da peça), peito tocando a peça ao longo do decote.
+
+const POSE_ID := "titjob"
+const POSE_NAME := "Titjob (peito)"
+const PRIMARY_ZONE := "chest"
+const CHARACTER := "hibana"
+
+## Enquadramento da estação (mesmo da "amazon", frontal): base 6, zoom
+## 1,00, reach 0,60, altura 0,10, chão 0,10, push 0,090, pull 0,50,
+## shift 0,03, de frente.
+const FRAMING := {"base": 6, "zoom": 1.0, "reach": 0.60, "height": 0.10, "floor": 0.10, "push": 0.090, "pull": 0.50, "shift": 0.03, "face": "front", "pose": "titjob"}
+
+const PENIS_PATH := "res://assets/penis_hibana.glb"
+const LINEART_PATH := "res://assets/hibana_lineart.glb"
+
+## Câmera do par (Menu V2): olho e alvo em coordenadas do palco
+## (centrado na raiz dela no frame 100), medidos a partir do peito
+## (meio dos seios no palco) e do enquadramento do ato 5 do V30
+## (médio-fechado frontal do torso, cabeça fora do quadro).
+const CAMERA_EYE := Vector3(0.000000, 1.450000, 1.150000)
+const CAMERA_LOOK := Vector3(0.000000, 1.394000, 0.000000)
+
+
+func camera_eye() -> Vector3:
+	return CAMERA_EYE
+
+
+func camera_look() -> Vector3:
+	return CAMERA_LOOK
+
+## Chave da âncora do peito em adult_interaction.HIBANA_ANCHORS.
+const ANCHOR_KIND := "breast"
+
+## Linha do tempo do source (frames do Blender, 24 fps).
+const FPS := 24.0
+const FOCUS_START_FRAME := 100
+const FOCUS_END_FRAME := 148
+const CYCLE_FRAMES := 48
+const CYCLE_FPS := 24.0
+const CYCLE_HZ := 0.5
+const CYCLE_PERIOD := 1.0 / CYCLE_HZ
+## TODO: postura medida no foco (mundo, metros).
+const HIPS_POS := Vector3(0.000000, 1.050000, -0.069000)
+const HEAD_POS := Vector3(0.000000, 1.581000, -0.025000)
+const PENIS_TIP := Vector3(-0.006000, 1.322000, -0.058000)
+const CAMERA_POS := Vector3(0.000000, 1.450000, 1.150000)
+
+## O corpo NÃO se move no foco (só as mãos bombeiam, via sample()).
+const BODY_FROZEN := false
+
+## O saco NÃO contrai no source — declarado para ninguém inventar.
+const BALLS_CONTRACT := false
+
+## Fluido (evento 3 do V30, um evento crescente — não ondas).
+## Tempos no relógio do jogo (frame = 100 + 24*t): onset f148 (t=2,0 s),
+## dois filetes f172 (t=3,0 s), cheio f244 (t=6,0 s); depois vazamento.
+const FLUID_START_FRAME := 148
+const FLUID_END_FRAME := 244
+## Origem dos dados bakados: caminhos na superfície do peito (Blender world).
+const FLUID_ORIGIN := Vector3(0.000000, 1.394000, 0.000000)
+## Âncora do depósito no `.blend` (coords Godot): meio dos seios no
+## `hibana_titjob_pose.blend` (média das cabeças de DEF-breast.L/R, frame
+## 100) — o MESMO ponto anatómico que o palco ancora
+## (`fluid_anchor_bones`). Blender (0, -0,018, 0,727) -> Godot (0, 0,742, 0,018).
+const FLUID_ANCHOR_BLEND := Vector3(0.000000, 0.742000, 0.018000)
+
+## Visual alvo do fluido: branco opaco, como o desenho do amplected.
+const FLUID_COLOR := Color(1.0, 1.0, 1.0, 1.0)
+const FLUID_GLOSS := 0.35
+
+## Gozar fora (peito): o fluido é depositado na superfície e depois
+## vaza/escorre por gravidade. Taxas em fração por segundo (as do cum).
+const INSIDE_LEAK_RATE := 0.12
+const INSIDE_DRIP_RATE := 0.08
+const POOL_GROW_RATE := 0.10
+
+## Canais de bombeio: braços/mãos no ciclo 100-148, 1 harmônico, medidos
+## no Blender (desvio local vs frame 100, fase 0). DEF-hand.L e
+## DEF-forearm.L.001 FORA: o Euler local deles gira ~180-340 graus no
+## ciclo (giro do punho/antebraço) e o ajuste de 1 harmônico falha
+## (RMSE 58/66 graus); a mão esquerda anda com o antebraço (canal
+## DEF-forearm.L mantido, RMSE 3,1 graus).
+const BASE_PHASE := 0.0
+const CHANNELS := [
+	{
+		"bone": "DEF-forearm.L", "label": "DEF-forearm.L",
+		"amp_rot": Vector3(-0.017590, 0.071402, 0.211612),
+		"peak_rot": Vector3(0.294000, 0.241000, 0.278000),
+		"amp_pos": Vector3(-0.000000, 0.000000, 0.000000),
+		"peak_pos": Vector3(0.505000, 0.289000, 0.851000),
+	},
+	{
+		"bone": "DEF-forearm.R", "label": "DEF-forearm.R",
+		"amp_rot": Vector3(0.109230, 0.037143, -0.362863),
+		"peak_rot": Vector3(0.270000, 0.698000, 0.802000),
+		"amp_pos": Vector3(0.000000, 0.000000, 0.000000),
+		"peak_pos": Vector3(0.944000, 0.564000, 0.522000),
+	},
+	{
+		"bone": "DEF-forearm.R.001", "label": "DEF-forearm.R.001",
+		"amp_rot": Vector3(0.000001, 0.000000, 0.073590),
+		"peak_rot": Vector3(0.924000, 0.250000, 0.264000),
+		"amp_pos": Vector3(0.000000, 0.000000, -0.000000),
+		"peak_pos": Vector3(0.495000, 0.892000, 0.876000),
+	},
+	{
+		"bone": "DEF-hand.R", "label": "DEF-hand.R",
+		"amp_rot": Vector3(0.172734, 0.254509, -0.095248),
+		"peak_rot": Vector3(0.274000, 0.230000, 0.733000),
+		"amp_pos": Vector3(-0.000000, -0.000000, 0.000001),
+		"peak_pos": Vector3(0.601000, 0.155000, 0.596000),
+	},
+	{
+		"bone": "DEF-upper_arm.L", "label": "DEF-upper_arm.L",
+		"amp_rot": Vector3(-0.137341, 0.282377, 0.322709),
+		"peak_rot": Vector3(0.194000, 0.744000, 0.234000),
+		"amp_pos": Vector3(-0.009221, -0.007036, -0.004610),
+		"peak_pos": Vector3(0.746000, 0.243000, 0.246000),
+	},
+	{
+		"bone": "DEF-upper_arm.L.001", "label": "DEF-upper_arm.L.001",
+		"amp_rot": Vector3(0.000000, -0.000000, 0.089515),
+		"peak_rot": Vector3(0.118000, 0.321000, 0.257000),
+		"amp_pos": Vector3(-0.000000, -0.000000, -0.000000),
+		"peak_pos": Vector3(0.183000, 0.276000, 0.029000),
+	},
+	{
+		"bone": "DEF-upper_arm.R", "label": "DEF-upper_arm.R",
+		"amp_rot": Vector3(0.421416, 0.202252, -0.188874),
+		"peak_rot": Vector3(0.777000, 0.244000, 0.875000),
+		"amp_pos": Vector3(-0.013199, 0.013942, -0.006516),
+		"peak_pos": Vector3(0.246000, 0.742000, 0.246000),
+	},
+	{
+		"bone": "DEF-upper_arm.R.001", "label": "DEF-upper_arm.R.001",
+		"amp_rot": Vector3(0.000000, -0.000001, -0.077698),
+		"peak_rot": Vector3(0.512000, 0.883000, 0.776000),
+		"amp_pos": Vector3(0.000000, -0.000000, 0.000000),
+		"peak_pos": Vector3(0.489000, 0.526000, 0.511000),
+	},
+]
+
+
+## Fase do ciclo de bombeio (0-1) para o tempo t em segundos.
+func cycle_phase(t: float) -> float:
+	return fposmod(t * CYCLE_HZ, 1.0)
+
+
+func _chan(phase: float, amp: float, peak: float) -> float:
+	return amp * cos(TAU * (phase - peak))
+
+
+## Desvio de um canal em relação ao valor na fase da base.
+func _chan_dev(phase: float, amp: float, peak: float) -> float:
+	return _chan(phase, amp, peak) - _chan(BASE_PHASE, amp, peak)
+
+
+## Amostra do movimento no tempo t (segundos): {nome do osso: {"rot": Vector3
+## (radianos), "pos": Vector3 (metros)}}. Offsets em torno da pose base.
+func sample(t: float) -> Dictionary:
+	var phase: float = cycle_phase(t)
+	var out: Dictionary = {}
+	for ch in CHANNELS:
+		var rot := Vector3(
+			_chan_dev(phase, ch["amp_rot"].x, ch["peak_rot"].x),
+			_chan_dev(phase, ch["amp_rot"].y, ch["peak_rot"].y),
+			_chan_dev(phase, ch["amp_rot"].z, ch["peak_rot"].z)
+		)
+		var pos := Vector3(
+			_chan_dev(phase, ch["amp_pos"].x, ch["peak_pos"].x),
+			_chan_dev(phase, ch["amp_pos"].y, ch["peak_pos"].y),
+			_chan_dev(phase, ch["amp_pos"].z, ch["peak_pos"].z)
+		)
+		var scale := Vector3(
+			1.0 + _chan_dev(phase, ch.get("amp_scale", Vector3.ZERO).x, ch.get("peak_scale", Vector3(0.5, 0.5, 0.5)).x),
+			1.0 + _chan_dev(phase, ch.get("amp_scale", Vector3.ZERO).y, ch.get("peak_scale", Vector3(0.5, 0.5, 0.5)).y),
+			1.0 + _chan_dev(phase, ch.get("amp_scale", Vector3.ZERO).z, ch.get("peak_scale", Vector3(0.5, 0.5, 0.5)).z)
+		)
+		out[ch["bone"]] = {"rot": rot, "pos": pos, "scale": scale}
+	return out
+
+
+## Ossos dirigidos por esta pose, na ordem dos canais.
+func bone_names() -> Array:
+	var out: Array = []
+	for ch in CHANNELS:
+		out.append(ch["bone"])
+	return out
+
+
+func penis_available() -> bool:
+	return ResourceLoader.exists(PENIS_PATH)
+
+
+func lineart_available() -> bool:
+	return ResourceLoader.exists(LINEART_PATH)
+
+
+## Postura base ABSOLUTA (metodo bind): locais absolutos do Blender
+## (frame da pose) sobre a malha de bind do GLB novo; 228 ossos
+## (177 DEF + 4 breast + ORG/MCH ancestrais da cadeia Blender; ass: +root).
+const BASE_POSE := {
+	"DEF-ass.L": {"rot": Quaternion(0.619389, 0.028667, 0.022758, 0.784231), "pos": Vector3(-0.000178, 0.001147, -0.002609), "scale": Vector3(0.999625, 1.000143, 1.000242)},
+	"DEF-ass.R": {"rot": Quaternion(0.619389, -0.028666, -0.022759, 0.784231), "pos": Vector3(0.000177, 0.001147, -0.002609), "scale": Vector3(0.999624, 1.000142, 1.000242)},
+	"DEF-breast.L": {"rot": Quaternion(-0.131589, 0.003740, -0.002091, 0.991295), "pos": Vector3(0.000000, -0.000000, -0.000000), "scale": Vector3(1.000000, 0.999999, 0.999999)},
+	"DEF-breast.R": {"rot": Quaternion(-0.131589, -0.003740, 0.002091, 0.991295), "pos": Vector3(-0.000000, 0.000000, -0.000000), "scale": Vector3(1.000000, 1.000000, 0.999999)},
+	"DEF-brow.B.L": {"rot": Quaternion(0.027891, 0.447273, -0.522993, 0.725015), "pos": Vector3(0.069538, 0.085099, -0.039604), "scale": Vector3(0.806370, 0.906006, 1.396972)},
+	"DEF-brow.B.L.001": {"rot": Quaternion(-0.250161, 0.135652, -0.033953, 0.958053), "pos": Vector3(-0.000490, 0.001305, -0.017319), "scale": Vector3(1.093371, 1.031914, 0.948162)},
+	"DEF-brow.B.L.002": {"rot": Quaternion(-0.156948, -0.076869, -0.000730, 0.984611), "pos": Vector3(-0.001737, -0.002188, -0.017871), "scale": Vector3(1.030975, 0.906412, 1.084873)},
+	"DEF-brow.B.L.003": {"rot": Quaternion(-0.432052, 0.329258, -0.045126, 0.838382), "pos": Vector3(-0.000728, -0.002228, -0.010672), "scale": Vector3(0.913268, 0.716874, 1.498147)},
+	"DEF-brow.B.L.004": {"rot": Quaternion(-0.432628, 0.896692, -0.092175, 0.016717), "pos": Vector3(0.017727, 0.106125, -0.042813), "scale": Vector3(0.929288, 0.929553, 1.160089)},
+	"DEF-brow.B.R": {"rot": Quaternion(0.027903, -0.447242, 0.523000, 0.725029), "pos": Vector3(-0.069570, 0.085096, -0.039673), "scale": Vector3(0.806422, 0.906557, 1.396084)},
+	"DEF-brow.B.R.001": {"rot": Quaternion(-0.250190, -0.135780, 0.033990, 0.958026), "pos": Vector3(0.000502, 0.001309, -0.017319), "scale": Vector3(1.093083, 1.032028, 0.948520)},
+	"DEF-brow.B.R.002": {"rot": Quaternion(-0.156952, 0.076912, 0.000714, 0.984607), "pos": Vector3(0.001748, -0.002189, -0.017869), "scale": Vector3(1.031147, 0.906420, 1.084624)},
+	"DEF-brow.B.R.003": {"rot": Quaternion(-0.432062, -0.329247, 0.045137, 0.838380), "pos": Vector3(0.000735, -0.002229, -0.010672), "scale": Vector3(0.912769, 0.716994, 1.498782)},
+	"DEF-brow.B.R.004": {"rot": Quaternion(0.432630, 0.896691, -0.092178, -0.016718), "pos": Vector3(-0.017724, 0.106123, -0.042818), "scale": Vector3(0.929186, 0.929583, 1.160174)},
+	"DEF-brow.T.L": {"rot": Quaternion(-0.030999, -0.027938, 0.388571, 0.920473), "pos": Vector3(0.071519, 0.074678, -0.019148), "scale": Vector3(0.949677, 0.987741, 1.069020)},
+	"DEF-brow.T.L.001": {"rot": Quaternion(0.624902, 0.194034, 0.357020, 0.666622), "pos": Vector3(0.074359, 0.075295, -0.058081), "scale": Vector3(0.942088, 0.993453, 1.070639)},
+	"DEF-brow.T.L.002": {"rot": Quaternion(0.330395, 0.196322, -0.034739, 0.922546), "pos": Vector3(0.001739, -0.002224, -0.048793), "scale": Vector3(1.040565, 0.997054, 0.964756)},
+	"DEF-brow.T.L.003": {"rot": Quaternion(0.793780, 0.547511, 0.236578, 0.119064), "pos": Vector3(0.017097, 0.118309, -0.056144), "scale": Vector3(0.970095, 0.977132, 1.060843)},
+	"DEF-brow.T.R": {"rot": Quaternion(-0.031006, 0.027945, -0.388572, 0.920472), "pos": Vector3(-0.071530, 0.074675, -0.019220), "scale": Vector3(0.949624, 0.987654, 1.069176)},
+	"DEF-brow.T.R.001": {"rot": Quaternion(0.624891, -0.194034, -0.357024, 0.666630), "pos": Vector3(-0.074410, 0.075292, -0.058156), "scale": Vector3(0.941837, 0.993886, 1.070454)},
+	"DEF-brow.T.R.002": {"rot": Quaternion(0.330411, -0.196309, 0.034703, 0.922544), "pos": Vector3(-0.001752, -0.002189, -0.048794), "scale": Vector3(1.040678, 0.996267, 0.965492)},
+	"DEF-brow.T.R.003": {"rot": Quaternion(0.793781, -0.547503, -0.236584, 0.119082), "pos": Vector3(-0.017142, 0.118309, -0.056161), "scale": Vector3(0.969953, 0.976457, 1.061735)},
+	"DEF-cheek.B.L": {"rot": Quaternion(-0.570671, -0.351097, 0.284254, 0.685759), "pos": Vector3(0.020090, 0.109596, 0.030620), "scale": Vector3(0.968599, 1.008270, 1.027488)},
+	"DEF-cheek.B.L.001": {"rot": Quaternion(0.657836, 0.080144, -0.001423, 0.748883), "pos": Vector3(-0.001483, -0.002087, -0.061207), "scale": Vector3(1.033435, 0.960031, 1.009234)},
+	"DEF-cheek.B.R": {"rot": Quaternion(-0.570668, 0.351098, -0.284259, 0.685758), "pos": Vector3(-0.020049, 0.109595, 0.030600), "scale": Vector3(0.968406, 1.008290, 1.027676)},
+	"DEF-cheek.B.R.001": {"rot": Quaternion(0.657834, -0.080136, 0.001445, 0.748886), "pos": Vector3(0.001489, -0.002039, -0.061209), "scale": Vector3(1.033549, 0.959864, 1.009283)},
+	"DEF-cheek.T.L": {"rot": Quaternion(0.813624, -0.430323, 0.349889, 0.174399), "pos": Vector3(0.071519, 0.074678, -0.019148), "scale": Vector3(1.022548, 0.996929, 0.978933)},
+	"DEF-cheek.T.L.001": {"rot": Quaternion(0.367328, 0.500138, -0.008186, 0.784133), "pos": Vector3(0.000804, 0.000253, -0.041631), "scale": Vector3(1.024185, 0.998118, 0.976548)},
+	"DEF-cheek.T.R": {"rot": Quaternion(0.813629, 0.430320, -0.349887, 0.174389), "pos": Vector3(-0.071530, 0.074675, -0.019220), "scale": Vector3(1.022052, 0.996871, 0.979554)},
+	"DEF-cheek.T.R.001": {"rot": Quaternion(0.367324, -0.500135, 0.008180, 0.784137), "pos": Vector3(-0.000802, 0.000263, -0.041632), "scale": Vector3(1.024325, 0.998048, 0.976471)},
+	"DEF-chin": {"rot": Quaternion(-0.727649, -0.000001, 0.000002, 0.685950), "pos": Vector3(0.000047, 0.003528, -0.104858), "scale": Vector3(0.902713, 0.943822, 1.173240)},
+	"DEF-chin.001": {"rot": Quaternion(-0.450503, 0.000030, -0.000003, 0.892775), "pos": Vector3(-0.000005, -0.000079, -0.013378), "scale": Vector3(1.101132, 0.889139, 1.046493)},
+	"DEF-chin.L": {"rot": Quaternion(-0.529247, 0.295324, -0.007857, 0.795374), "pos": Vector3(-0.000490, -0.000638, -0.050030), "scale": Vector3(0.960637, 0.943537, 1.103192)},
+	"DEF-chin.R": {"rot": Quaternion(-0.529247, -0.295320, 0.007870, 0.795375), "pos": Vector3(0.000517, -0.000630, -0.050030), "scale": Vector3(0.960360, 0.944009, 1.102983)},
+	"DEF-ear.L": {"rot": Quaternion(0.000140, -0.000035, 0.000007, 1.000000), "pos": Vector3(-0.000000, 0.000000, -0.000000), "scale": Vector3(0.999999, 0.999986, 1.000015)},
+	"DEF-ear.L.001": {"rot": Quaternion(-0.398895, -0.182713, 0.012049, 0.898528), "pos": Vector3(0.000380, 0.001341, -0.025677), "scale": Vector3(0.952909, 1.084833, 0.963008)},
+	"DEF-ear.L.002": {"rot": Quaternion(0.876299, 0.372096, -0.010678, -0.305827), "pos": Vector3(0.005952, -0.010576, -0.035541), "scale": Vector3(0.990425, 0.991222, 1.017353)},
+	"DEF-ear.L.003": {"rot": Quaternion(-0.530274, -0.185079, -0.013535, 0.827268), "pos": Vector3(-0.001057, 0.000193, -0.024148), "scale": Vector3(1.042918, 1.012857, 0.946899)},
+	"DEF-ear.L.004": {"rot": Quaternion(0.660990, 0.264981, 0.013806, 0.701917), "pos": Vector3(0.006111, -0.015488, 0.000551), "scale": Vector3(0.982959, 1.003287, 1.015575)},
+	"DEF-ear.R": {"rot": Quaternion(0.000147, 0.000041, -0.000008, 1.000000), "pos": Vector3(0.000000, -0.000000, 0.000000), "scale": Vector3(0.999999, 0.999985, 1.000016)},
+	"DEF-ear.R.001": {"rot": Quaternion(-0.398902, 0.182733, -0.012061, 0.898521), "pos": Vector3(-0.000404, 0.001336, -0.025679), "scale": Vector3(0.952392, 1.084804, 0.963549)},
+	"DEF-ear.R.002": {"rot": Quaternion(0.876292, -0.372104, 0.010671, -0.305838), "pos": Vector3(-0.005986, -0.010583, -0.035549), "scale": Vector3(0.990207, 0.992028, 1.016833)},
+	"DEF-ear.R.003": {"rot": Quaternion(-0.530298, 0.185068, 0.013526, 0.827255), "pos": Vector3(0.001069, 0.000184, -0.024148), "scale": Vector3(1.043325, 1.012416, 0.946936)},
+	"DEF-ear.R.004": {"rot": Quaternion(0.661016, -0.264968, -0.013818, 0.701896), "pos": Vector3(-0.006112, -0.015488, 0.000540), "scale": Vector3(0.983438, 1.002754, 1.015579)},
+	"DEF-eye.L": {"rot": Quaternion(0.001889, 0.000038, 0.000168, 0.999998), "pos": Vector3(0.000000, 0.000000, -0.000000), "scale": Vector3(0.999997, 1.000195, 0.999837)},
+	"DEF-eye.R": {"rot": Quaternion(0.001891, -0.000059, -0.000167, 0.999998), "pos": Vector3(0.000000, -0.000000, 0.000000), "scale": Vector3(0.999998, 1.000195, 0.999836)},
+	"DEF-eye_iris.L": {"rot": Quaternion(0.000008, 0.000000, 0.000001, 1.000000), "pos": Vector3(0.000074, -0.001655, -0.035234), "scale": Vector3(1.000000, 1.000001, 0.999998)},
+	"DEF-eye_iris.R": {"rot": Quaternion(0.000008, -0.000000, -0.000001, 1.000000), "pos": Vector3(-0.000109, -0.001656, -0.035235), "scale": Vector3(1.000000, 1.000001, 0.999999)},
+	"DEF-eye_master.L": {"rot": Quaternion(-0.000000, -0.000000, 0.000000, 1.000000), "pos": Vector3(-0.000000, -0.000000, -0.000000), "scale": Vector3(1.000000, 1.000000, 1.000000)},
+	"DEF-eye_master.R": {"rot": Quaternion(-0.000000, 0.000000, -0.000000, 1.000000), "pos": Vector3(-0.000000, 0.000000, 0.000000), "scale": Vector3(1.000000, 1.000000, 1.000000)},
+	"DEF-f_index.01.L": {"rot": Quaternion(0.158964, -0.038426, 0.015052, 0.986421), "pos": Vector3(-0.013508, 0.005844, -0.051653), "scale": Vector3(1.034931, 0.934724, 1.044084)},
+	"DEF-f_index.01.R": {"rot": Quaternion(0.137009, 0.046070, -0.001717, 0.989496), "pos": Vector3(-0.003782, -0.011889, -0.051859), "scale": Vector3(0.987874, 1.131262, 0.904269)},
+	"DEF-f_index.02.L": {"rot": Quaternion(-0.120493, -0.008542, -0.010868, 0.992618), "pos": Vector3(-0.010340, 0.003801, -0.037133), "scale": Vector3(1.017433, 1.040492, 0.924466)},
+	"DEF-f_index.02.R": {"rot": Quaternion(-0.096563, 0.012912, -0.006377, 0.995223), "pos": Vector3(-0.001638, -0.005797, -0.037944), "scale": Vector3(0.996124, 0.913052, 1.072852)},
+	"DEF-f_index.03.L": {"rot": Quaternion(-0.039684, -0.001050, -0.005935, 0.999194), "pos": Vector3(-0.004590, 0.001163, -0.020733), "scale": Vector3(1.001071, 1.007832, 0.991189)},
+	"DEF-f_index.03.R": {"rot": Quaternion(-0.048870, -0.008398, 0.011062, 0.998709), "pos": Vector3(-0.001611, -0.004453, -0.020989), "scale": Vector3(1.007956, 0.963932, 1.027588)},
+	"DEF-f_middle.01.L": {"rot": Quaternion(0.093441, 0.032178, 0.058998, 0.993354), "pos": Vector3(-0.011834, 0.003080, -0.051732), "scale": Vector3(0.916126, 0.990744, 1.101217)},
+	"DEF-f_middle.01.R": {"rot": Quaternion(0.083975, -0.055516, -0.064747, 0.992811), "pos": Vector3(-0.004521, -0.013073, -0.052414), "scale": Vector3(0.984139, 1.120191, 0.918654)},
+	"DEF-f_middle.02.L": {"rot": Quaternion(-0.104778, 0.013641, -0.027367, 0.994025), "pos": Vector3(-0.014128, 0.005317, -0.044270), "scale": Vector3(1.018413, 1.029434, 0.943532)},
+	"DEF-f_middle.02.R": {"rot": Quaternion(-0.080340, 0.013552, 0.020618, 0.996462), "pos": Vector3(-0.000742, -0.007774, -0.045060), "scale": Vector3(1.010843, 0.904359, 1.069585)},
+	"DEF-f_middle.03.L": {"rot": Quaternion(-0.050249, -0.009474, 0.025801, 0.998358), "pos": Vector3(-0.004359, 0.001326, -0.018659), "scale": Vector3(0.988435, 1.035240, 0.974205)},
+	"DEF-f_middle.03.R": {"rot": Quaternion(-0.061301, 0.000275, -0.021439, 0.997889), "pos": Vector3(-0.000998, -0.004478, -0.018900), "scale": Vector3(0.988614, 0.966979, 1.042731)},
+	"DEF-f_pinky.01.L": {"rot": Quaternion(0.058164, 0.104371, 0.050784, 0.991537), "pos": Vector3(-0.009604, 0.003282, -0.052925), "scale": Vector3(0.847476, 0.991997, 1.162451)},
+	"DEF-f_pinky.01.R": {"rot": Quaternion(0.079103, -0.155555, -0.066476, 0.982409), "pos": Vector3(-0.003877, -0.009390, -0.053622), "scale": Vector3(1.005294, 1.096327, 0.931717)},
+	"DEF-f_pinky.02.L": {"rot": Quaternion(-0.107933, 0.073136, 0.043867, 0.990493), "pos": Vector3(-0.010009, 0.003613, -0.033137), "scale": Vector3(0.943659, 1.054637, 0.997133)},
+	"DEF-f_pinky.02.R": {"rot": Quaternion(-0.096947, -0.041099, -0.046670, 0.993345), "pos": Vector3(-0.000024, -0.005380, -0.033477), "scale": Vector3(0.980439, 0.945458, 1.061247)},
+	"DEF-f_pinky.03.L": {"rot": Quaternion(-0.056215, 0.014169, 0.037056, 0.997630), "pos": Vector3(-0.003334, 0.001435, -0.014693), "scale": Vector3(0.979108, 1.036399, 0.980974)},
+	"DEF-f_pinky.03.R": {"rot": Quaternion(-0.062390, -0.009166, -0.032030, 0.997496), "pos": Vector3(-0.000287, -0.002744, -0.014904), "scale": Vector3(0.980885, 0.981913, 1.033593)},
+	"DEF-f_ring.01.L": {"rot": Quaternion(0.068308, 0.084337, -0.004863, 0.994081), "pos": Vector3(-0.010869, 0.004185, -0.052442), "scale": Vector3(0.884213, 0.968481, 1.150131)},
+	"DEF-f_ring.01.R": {"rot": Quaternion(0.078900, -0.120124, -0.009149, 0.989576), "pos": Vector3(-0.003273, -0.011686, -0.053309), "scale": Vector3(1.021331, 1.078899, 0.931266)},
+	"DEF-f_ring.02.L": {"rot": Quaternion(-0.111034, 0.045587, 0.005176, 0.992757), "pos": Vector3(-0.014534, 0.005137, -0.044720), "scale": Vector3(0.973657, 1.048611, 0.971441)},
+	"DEF-f_ring.02.R": {"rot": Quaternion(-0.096045, -0.014262, -0.007440, 0.995247), "pos": Vector3(-0.000254, -0.008142, -0.045325), "scale": Vector3(1.000621, 0.912224, 1.069206)},
+	"DEF-f_ring.03.L": {"rot": Quaternion(-0.046247, -0.006786, 0.065745, 0.996741), "pos": Vector3(-0.004188, 0.001466, -0.017693), "scale": Vector3(0.967236, 1.057353, 0.971503)},
+	"DEF-f_ring.03.R": {"rot": Quaternion(-0.058244, 0.005286, -0.056631, 0.996681), "pos": Vector3(-0.000644, -0.003942, -0.017930), "scale": Vector3(0.964688, 0.995046, 1.038610)},
+	"DEF-foot.L": {"rot": Quaternion(0.260249, 0.155407, 0.043438, 0.951962), "pos": Vector3(0.000540, -0.006226, -0.306570), "scale": Vector3(1.021492, 1.240306, 0.682212)},
+	"DEF-foot.R": {"rot": Quaternion(0.260201, -0.155045, -0.043688, 0.952023), "pos": Vector3(-0.000543, -0.006224, -0.306571), "scale": Vector3(1.021157, 1.240373, 0.682217)},
+	"DEF-forearm.L": {"rot": Quaternion(0.735578, -0.621717, 0.174095, -0.205147), "pos": Vector3(0.005737, 0.002814, -0.111716), "scale": Vector3(0.886639, 0.995681, 0.981614)},
+	"DEF-forearm.L.001": {"rot": Quaternion(0.000738, -0.001630, 0.658274, 0.752777), "pos": Vector3(0.001852, -0.022660, -0.113492), "scale": Vector3(1.007964, 1.017570, 0.999472)},
+	"DEF-forearm.R": {"rot": Quaternion(0.922249, -0.335310, -0.068436, 0.179835), "pos": Vector3(0.005385, 0.000259, -0.111797), "scale": Vector3(0.873040, 1.024805, 0.984882)},
+	"DEF-forearm.R.001": {"rot": Quaternion(-0.002418, 0.004178, 0.265779, 0.964022), "pos": Vector3(-0.005422, 0.023414, -0.113115), "scale": Vector3(0.991260, 1.034948, 0.998543)},
+	"DEF-forehead.L": {"rot": Quaternion(0.705871, 0.705827, 0.029700, 0.051703), "pos": Vector3(0.019863, 0.118788, -0.080965), "scale": Vector3(1.119055, 1.078685, 0.828312)},
+	"DEF-forehead.L.001": {"rot": Quaternion(0.748960, 0.617487, 0.100268, 0.218440), "pos": Vector3(0.045957, 0.110068, -0.082103), "scale": Vector3(1.247570, 1.210735, 0.665464)},
+	"DEF-forehead.L.002": {"rot": Quaternion(0.935983, 0.347508, 0.056340, 0.000524), "pos": Vector3(0.076466, 0.077192, -0.078638), "scale": Vector3(1.082495, 1.144069, 0.809110)},
+	"DEF-forehead.R": {"rot": Quaternion(0.705870, -0.705827, -0.029698, 0.051704), "pos": Vector3(-0.019933, 0.118787, -0.080985), "scale": Vector3(1.119055, 1.078431, 0.828495)},
+	"DEF-forehead.R.001": {"rot": Quaternion(0.748962, -0.617479, -0.100277, 0.218448), "pos": Vector3(-0.046027, 0.110066, -0.082149), "scale": Vector3(1.247615, 1.209774, 0.665970)},
+	"DEF-forehead.R.002": {"rot": Quaternion(0.935981, -0.347511, -0.056342, 0.000531), "pos": Vector3(-0.076536, 0.077189, -0.078715), "scale": Vector3(1.082305, 1.144033, 0.809273)},
+	"DEF-hand.L": {"rot": Quaternion(-0.334706, 0.085635, 0.666592, 0.660526), "pos": Vector3(-0.022422, -0.004658, -0.113481), "scale": Vector3(0.960574, 1.112239, 1.071080)},
+	"DEF-hand.R": {"rot": Quaternion(0.200593, 0.182526, 0.276487, 0.921955), "pos": Vector3(0.008473, 0.022378, -0.113151), "scale": Vector3(1.001587, 0.849743, 1.254450)},
+	"DEF-jaw": {"rot": Quaternion(-0.420598, 0.000000, 0.000001, 0.907247), "pos": Vector3(0.000043, 0.031006, -0.081879), "scale": Vector3(0.955832, 1.059988, 0.986725)},
+	"DEF-jaw.L": {"rot": Quaternion(0.288568, 0.156079, 0.052724, 0.943180), "pos": Vector3(0.076628, 0.000236, -0.000311), "scale": Vector3(0.938105, 1.018793, 1.046479)},
+	"DEF-jaw.L.001": {"rot": Quaternion(-0.284411, 0.166412, -0.007133, 0.944122), "pos": Vector3(0.000766, 0.000262, -0.039494), "scale": Vector3(1.029123, 0.982256, 0.989132)},
+	"DEF-jaw.R": {"rot": Quaternion(0.288567, -0.156084, -0.052725, 0.943179), "pos": Vector3(-0.076628, 0.000197, -0.000243), "scale": Vector3(0.937504, 1.018792, 1.047096)},
+	"DEF-jaw.R.001": {"rot": Quaternion(-0.284406, -0.166439, 0.007129, 0.944119), "pos": Vector3(-0.000732, 0.000261, -0.039494), "scale": Vector3(1.028662, 0.982297, 0.989593)},
+	"DEF-jaw_master": {"rot": Quaternion(-0.000001, 0.000000, -0.000000, 1.000000), "pos": Vector3(0.000000, 0.000000, -0.000000), "scale": Vector3(1.000000, 1.000000, 1.000000)},
+	"DEF-lid.B.L": {"rot": Quaternion(0.059178, 0.767590, 0.582161, 0.261519), "pos": Vector3(0.020149, -0.003848, -0.039301), "scale": Vector3(0.784808, 0.726647, 1.752583)},
+	"DEF-lid.B.L.001": {"rot": Quaternion(0.188535, -0.231889, 0.014605, 0.954185), "pos": Vector3(0.000054, 0.001171, -0.010106), "scale": Vector3(1.100972, 1.136848, 1.060553)},
+	"DEF-lid.B.L.002": {"rot": Quaternion(0.224664, -0.466635, -0.053913, 0.853740), "pos": Vector3(0.003192, 0.002744, -0.012618), "scale": Vector3(0.837792, 0.906204, 1.348395)},
+	"DEF-lid.B.L.003": {"rot": Quaternion(0.121405, -0.258850, 0.057016, 0.956560), "pos": Vector3(-0.001667, -0.001596, -0.015347), "scale": Vector3(0.795538, 0.929935, 1.231959)},
+	"DEF-lid.B.R": {"rot": Quaternion(-0.059191, 0.767600, 0.582152, -0.261507), "pos": Vector3(-0.020156, -0.003870, -0.039303), "scale": Vector3(0.785295, 0.726785, 1.751101)},
+	"DEF-lid.B.R.001": {"rot": Quaternion(0.188524, 0.231816, -0.014619, 0.954204), "pos": Vector3(-0.000041, 0.001168, -0.010106), "scale": Vector3(1.101200, 1.136788, 1.060207)},
+	"DEF-lid.B.R.002": {"rot": Quaternion(0.224555, 0.466615, 0.053884, 0.853781), "pos": Vector3(-0.003189, 0.002746, -0.012618), "scale": Vector3(0.837774, 0.905803, 1.348836)},
+	"DEF-lid.B.R.003": {"rot": Quaternion(0.121492, 0.258877, -0.056954, 0.956545), "pos": Vector3(0.001670, -0.001584, -0.015347), "scale": Vector3(0.795629, 0.929702, 1.232356)},
+	"DEF-lid.T.L": {"rot": Quaternion(0.301230, -0.265000, -0.602335, 0.690092), "pos": Vector3(-0.024160, 0.001968, -0.032202), "scale": Vector3(1.287583, 1.297789, 0.598599)},
+	"DEF-lid.T.L.001": {"rot": Quaternion(0.169597, -0.339110, -0.040231, 0.924458), "pos": Vector3(-0.000149, 0.000070, -0.011893), "scale": Vector3(1.138001, 0.842613, 1.517018)},
+	"DEF-lid.T.L.002": {"rot": Quaternion(0.154458, 0.253003, 0.079100, 0.951775), "pos": Vector3(-0.007799, -0.005110, -0.016389), "scale": Vector3(0.832192, 1.186053, 0.999968)},
+	"DEF-lid.T.L.003": {"rot": Quaternion(0.253787, 0.075326, 0.058110, 0.962570), "pos": Vector3(-0.003705, -0.001845, -0.011187), "scale": Vector3(1.337441, 1.422116, 0.528014)},
+	"DEF-lid.T.R": {"rot": Quaternion(0.301245, 0.264997, 0.602341, 0.690082), "pos": Vector3(0.024159, 0.001991, -0.032201), "scale": Vector3(1.287934, 1.297562, 0.598554)},
+	"DEF-lid.T.R.001": {"rot": Quaternion(0.169618, 0.339112, 0.040251, 0.924452), "pos": Vector3(0.000144, 0.000069, -0.011892), "scale": Vector3(1.136911, 0.842767, 1.518036)},
+	"DEF-lid.T.R.002": {"rot": Quaternion(0.154476, -0.253230, -0.079015, 0.951719), "pos": Vector3(0.007808, -0.005112, -0.016390), "scale": Vector3(0.832214, 1.186123, 0.999990)},
+	"DEF-lid.T.R.003": {"rot": Quaternion(0.253779, -0.075323, -0.058114, 0.962572), "pos": Vector3(0.003702, -0.001847, -0.011187), "scale": Vector3(1.337654, 1.422435, 0.527754)},
+	"DEF-lip.B.L": {"rot": Quaternion(0.751183, -0.292416, -0.530710, 0.261848), "pos": Vector3(0.000014, -0.035182, -0.086957), "scale": Vector3(1.009899, 1.078894, 0.917671)},
+	"DEF-lip.B.L.001": {"rot": Quaternion(0.085018, 0.159811, -0.029694, 0.983031), "pos": Vector3(-0.000050, 0.000134, -0.011080), "scale": Vector3(1.013089, 1.004825, 0.982741)},
+	"DEF-lip.B.R": {"rot": Quaternion(0.751186, 0.292414, 0.530704, 0.261852), "pos": Vector3(0.000014, -0.035182, -0.086957), "scale": Vector3(1.009792, 1.078794, 0.917869)},
+	"DEF-lip.B.R.001": {"rot": Quaternion(0.085012, -0.159801, 0.029701, 0.983033), "pos": Vector3(0.000052, 0.000136, -0.011079), "scale": Vector3(1.012981, 1.004765, 0.982880)},
+	"DEF-lip.T.L": {"rot": Quaternion(0.703312, -0.236805, -0.504475, 0.441340), "pos": Vector3(0.000013, -0.045161, -0.080648), "scale": Vector3(1.010351, 1.078968, 0.917310)},
+	"DEF-lip.T.L.001": {"rot": Quaternion(0.001547, 0.194883, 0.081569, 0.977428), "pos": Vector3(-0.000085, -0.000134, -0.011877), "scale": Vector3(1.014311, 1.005258, 0.981623)},
+	"DEF-lip.T.R": {"rot": Quaternion(0.703316, 0.236807, 0.504469, 0.441340), "pos": Vector3(0.000013, -0.045161, -0.080648), "scale": Vector3(1.010254, 1.079048, 0.917322)},
+	"DEF-lip.T.R.001": {"rot": Quaternion(0.001529, -0.194877, -0.081560, 0.977429), "pos": Vector3(0.000086, -0.000130, -0.011877), "scale": Vector3(1.014289, 1.005190, 0.981701)},
+	"DEF-nose": {"rot": Quaternion(0.986627, -0.000003, -0.000002, 0.162996), "pos": Vector3(-0.000007, 0.114192, -0.025918), "scale": Vector3(0.948891, 1.086603, 0.966369)},
+	"DEF-nose.001": {"rot": Quaternion(-0.176984, -0.000006, -0.000009, 0.984214), "pos": Vector3(0.000008, 0.000431, -0.015710), "scale": Vector3(1.073866, 1.059166, 0.879498)},
+	"DEF-nose.002": {"rot": Quaternion(-0.000001, 0.867100, 0.498134, -0.000006), "pos": Vector3(0.000005, 0.011664, -0.019443), "scale": Vector3(0.936939, 1.020463, 1.043334)},
+	"DEF-nose.003": {"rot": Quaternion(0.247354, -0.000021, 0.000022, 0.968925), "pos": Vector3(0.000005, 0.000455, -0.011146), "scale": Vector3(1.077452, 0.983033, 0.941160)},
+	"DEF-nose.004": {"rot": Quaternion(0.953915, -0.000006, -0.000002, 0.300078), "pos": Vector3(0.000014, 0.116677, 0.016846), "scale": Vector3(0.805445, 0.923005, 1.344283)},
+	"DEF-nose.L": {"rot": Quaternion(-0.128165, -0.070495, 0.173969, 0.973827), "pos": Vector3(0.014637, -0.012041, -0.028593), "scale": Vector3(1.004300, 1.026256, 1.171572)},
+	"DEF-nose.L.001": {"rot": Quaternion(0.203076, -0.278055, 0.095164, 0.934018), "pos": Vector3(-0.011678, -0.000607, -0.000008), "scale": Vector3(0.970729, 0.995925, 1.035526)},
+	"DEF-nose.R": {"rot": Quaternion(-0.126374, 0.072688, -0.173967, 0.973900), "pos": Vector3(-0.014866, -0.011752, -0.028593), "scale": Vector3(1.004271, 1.026289, 1.170261)},
+	"DEF-nose.R.001": {"rot": Quaternion(0.203082, 0.278055, -0.095168, 0.934016), "pos": Vector3(0.011678, -0.000603, -0.000006), "scale": Vector3(0.970570, 0.996123, 1.035483)},
+	"DEF-palm.01.L": {"rot": Quaternion(0.001945, 0.006254, 0.000531, 0.999978), "pos": Vector3(0.000000, 0.000000, 0.000000), "scale": Vector3(0.996867, 0.999782, 1.003743)},
+	"DEF-palm.01.R": {"rot": Quaternion(-0.009895, -0.000403, 0.007000, 0.999926), "pos": Vector3(0.000000, -0.000000, 0.000000), "scale": Vector3(1.002365, 0.994285, 1.004648)},
+	"DEF-palm.02.L": {"rot": Quaternion(0.000996, -0.010602, -0.008230, 0.999909), "pos": Vector3(-0.000000, 0.000000, 0.000000), "scale": Vector3(1.009107, 0.997579, 0.994926)},
+	"DEF-palm.02.R": {"rot": Quaternion(0.000831, -0.000550, 0.000528, 0.999999), "pos": Vector3(0.000000, 0.000000, 0.000000), "scale": Vector3(1.000215, 1.000286, 0.999511)},
+	"DEF-palm.03.L": {"rot": Quaternion(-0.000338, -0.018120, -0.007520, 0.999807), "pos": Vector3(0.000000, 0.000000, 0.000000), "scale": Vector3(1.013669, 0.998236, 0.991501)},
+	"DEF-palm.03.R": {"rot": Quaternion(0.015801, -0.000394, -0.003971, 0.999867), "pos": Vector3(0.000000, 0.000000, 0.000000), "scale": Vector3(0.999415, 1.009657, 0.993168)},
+	"DEF-palm.04.L": {"rot": Quaternion(-0.000267, -0.031636, -0.009106, 0.999458), "pos": Vector3(0.000000, 0.000000, -0.000000), "scale": Vector3(1.023405, 0.998701, 0.987235)},
+	"DEF-palm.04.R": {"rot": Quaternion(0.025977, -0.002275, -0.004280, 0.999651), "pos": Vector3(0.000000, 0.000000, 0.000000), "scale": Vector3(0.999797, 1.015680, 0.990425)},
+	"DEF-pelvis.L": {"rot": Quaternion(0.000000, -0.000000, -0.000000, 1.000000), "pos": Vector3(0.000000, -0.000000, -0.000000), "scale": Vector3(1.000000, 1.000000, 1.000000)},
+	"DEF-pelvis.R": {"rot": Quaternion(-0.000000, -0.000000, -0.000000, 1.000000), "pos": Vector3(-0.000000, 0.000000, -0.000000), "scale": Vector3(1.000000, 1.000000, 1.000000)},
+	"DEF-shin.L": {"rot": Quaternion(-0.715323, -0.032147, 0.040733, 0.696864), "pos": Vector3(-0.003550, 0.000149, -0.227791), "scale": Vector3(1.043458, 1.639549, 0.578728)},
+	"DEF-shin.L.001": {"rot": Quaternion(0.008225, 0.000631, 0.048103, 0.998808), "pos": Vector3(0.000561, -0.001434, -0.306612), "scale": Vector3(1.044637, 1.050143, 0.999919)},
+	"DEF-shin.R": {"rot": Quaternion(-0.715328, 0.032063, -0.040690, 0.696866), "pos": Vector3(0.003555, 0.000150, -0.227792), "scale": Vector3(1.043455, 1.639551, 0.578729)},
+	"DEF-shin.R.001": {"rot": Quaternion(0.008224, -0.000633, -0.047947, 0.998816), "pos": Vector3(-0.000561, -0.001434, -0.306612), "scale": Vector3(1.044646, 1.050136, 0.999918)},
+	"DEF-shoulder.L": {"rot": Quaternion(-0.000000, 0.000000, -0.000000, 1.000000), "pos": Vector3(0.000000, 0.000000, 0.000000), "scale": Vector3(1.000000, 1.000000, 1.000000)},
+	"DEF-shoulder.R": {"rot": Quaternion(-0.000000, 0.000000, 0.000000, 1.000000), "pos": Vector3(-0.000000, 0.000000, 0.000000), "scale": Vector3(1.000000, 1.000000, 1.000000)},
+	"DEF-spine": {"rot": Quaternion(0.942880, 0.000000, 0.000000, -0.333134), "pos": Vector3(0.000000, 0.069315, 0.994127), "scale": Vector3(1.019817, 0.936781, 0.936781)},
+	"DEF-spine.001": {"rot": Quaternion(-0.191234, -0.000128, 0.000028, 0.981545), "pos": Vector3(0.000000, -0.000000, -0.151457), "scale": Vector3(0.987915, 0.778057, 1.062432)},
+	"DEF-spine.002": {"rot": Quaternion(-0.288811, 0.008774, 0.004240, 0.957337), "pos": Vector3(-0.001541, -0.000001, -0.094839), "scale": Vector3(0.620148, 0.691623, 1.335318)},
+	"DEF-spine.003": {"rot": Quaternion(-0.174337, 0.002333, -0.000065, 0.984683), "pos": Vector3(-0.003386, -0.090912, -0.102848), "scale": Vector3(2.914875, 2.848609, 1.490505)},
+	"DEF-spine.004": {"rot": Quaternion(0.240656, 0.000283, 0.000188, 0.970610), "pos": Vector3(-0.000044, -0.019385, -0.104423), "scale": Vector3(1.024868, 1.436340, 0.516717)},
+	"DEF-spine.005": {"rot": Quaternion(0.068330, -0.001202, -0.000087, 0.997662), "pos": Vector3(-0.000070, -0.005517, -0.078620), "scale": Vector3(0.762168, 0.797506, 1.354595)},
+	"DEF-spine.006": {"rot": Quaternion(-0.002471, 0.000782, -0.000062, 0.999997), "pos": Vector3(-0.000402, -0.036357, -0.083686), "scale": Vector3(1.948761, 1.922569, 1.789216)},
+	"DEF-teeth.B": {"rot": Quaternion(0.000167, -0.000000, 0.000005, 1.000000), "pos": Vector3(0.000000, 0.000000, 0.000000), "scale": Vector3(1.000000, 1.000003, 0.999997)},
+	"DEF-teeth.T": {"rot": Quaternion(0.000002, -0.000000, 0.000000, 1.000000), "pos": Vector3(0.000000, 0.000000, 0.000000), "scale": Vector3(1.000000, 1.000000, 1.000000)},
+	"DEF-temple.L": {"rot": Quaternion(0.993757, 0.008535, 0.096804, -0.054794), "pos": Vector3(0.084289, 0.044597, -0.048929), "scale": Vector3(0.965263, 1.059287, 0.978501)},
+	"DEF-temple.R": {"rot": Quaternion(0.993758, -0.008534, -0.096801, -0.054790), "pos": Vector3(-0.084333, 0.044593, -0.049014), "scale": Vector3(0.964885, 1.059294, 0.978844)},
+	"DEF-thigh.L": {"rot": Quaternion(0.957225, -0.010692, -0.108701, 0.267937), "pos": Vector3(0.067262, 0.019698, -0.065569), "scale": Vector3(1.103608, 1.196137, 0.883805)},
+	"DEF-thigh.L.001": {"rot": Quaternion(0.000026, -0.001985, 0.040339, 0.999184), "pos": Vector3(-0.003227, -0.000110, -0.227793), "scale": Vector3(1.163067, 1.164122, 0.999944)},
+	"DEF-thigh.R": {"rot": Quaternion(0.957217, 0.010715, 0.108835, 0.267911), "pos": Vector3(-0.067263, 0.019698, -0.065567), "scale": Vector3(1.103619, 1.196136, 0.883797)},
+	"DEF-thigh.R.001": {"rot": Quaternion(0.000026, 0.001988, -0.040293, 0.999186), "pos": Vector3(0.003230, -0.000111, -0.227793), "scale": Vector3(1.163067, 1.164122, 0.999942)},
+	"DEF-thumb.01.L": {"rot": Quaternion(0.034256, 0.056236, -0.724384, 0.686245), "pos": Vector3(-0.000409, 0.010163, 0.000954), "scale": Vector3(0.950635, 1.003857, 1.015130)},
+	"DEF-thumb.01.R": {"rot": Quaternion(0.028100, -0.041870, 0.731537, 0.679935), "pos": Vector3(0.000375, 0.010681, 0.003667), "scale": Vector3(1.034963, 1.030079, 0.930073)},
+	"DEF-thumb.02.L": {"rot": Quaternion(0.043674, -0.006726, -0.015275, 0.998906), "pos": Vector3(-0.006080, -0.016393, -0.062719), "scale": Vector3(0.993456, 1.061167, 1.029623)},
+	"DEF-thumb.02.R": {"rot": Quaternion(0.048312, -0.002791, 0.013767, 0.998734), "pos": Vector3(-0.011517, 0.004668, -0.063544), "scale": Vector3(0.988982, 0.988459, 1.111759)},
+	"DEF-thumb.03.L": {"rot": Quaternion(-0.205063, -0.037481, 0.000656, 0.978031), "pos": Vector3(-0.001665, -0.005649, -0.022780), "scale": Vector3(1.021534, 0.784457, 1.109096)},
+	"DEF-thumb.03.R": {"rot": Quaternion(-0.222199, 0.045828, -0.014768, 0.973812), "pos": Vector3(-0.005496, 0.002176, -0.022973), "scale": Vector3(0.980738, 1.057256, 0.902181)},
+	"DEF-toe.L": {"rot": Quaternion(-0.052474, 0.313693, 0.948001, 0.011742), "pos": Vector3(0.010199, -0.016238, -0.110219), "scale": Vector3(0.721642, 0.778559, 1.735260)},
+	"DEF-toe.R": {"rot": Quaternion(0.052270, 0.313698, 0.948010, -0.011783), "pos": Vector3(-0.010175, -0.016241, -0.110222), "scale": Vector3(0.721783, 0.778583, 1.735470)},
+	"DEF-tongue": {"rot": Quaternion(0.927472, 0.000003, -0.000001, 0.373894), "pos": Vector3(0.000027, -0.024727, -0.075996), "scale": Vector3(1.000000, 1.021170, 0.978427)},
+	"DEF-tongue.001": {"rot": Quaternion(-0.191246, -0.000001, 0.000005, 0.981542), "pos": Vector3(-0.000002, -0.000069, -0.014197), "scale": Vector3(0.999999, 1.000613, 0.999442)},
+	"DEF-tongue.002": {"rot": Quaternion(-0.364295, -0.000000, -0.000002, 0.931284), "pos": Vector3(0.000001, 0.000137, -0.018854), "scale": Vector3(0.999999, 1.001054, 0.999351)},
+	"DEF-upper_arm.L": {"rot": Quaternion(-0.206534, -0.365549, -0.540952, 0.728759), "pos": Vector3(-0.133725, -0.258352, -0.017778), "scale": Vector3(0.979848, 1.051752, 0.696519)},
+	"DEF-upper_arm.L.001": {"rot": Quaternion(-0.003603, 0.010847, -0.161495, 0.986807), "pos": Vector3(0.005203, 0.000583, -0.111745), "scale": Vector3(1.221502, 1.206992, 0.998926)},
+	"DEF-upper_arm.R": {"rot": Quaternion(-0.020035, 0.858240, 0.043959, 0.510969), "pos": Vector3(0.163047, -0.232717, -0.003648), "scale": Vector3(0.959737, 1.060320, 0.703550)},
+	"DEF-upper_arm.R.001": {"rot": Quaternion(0.000250, 0.008801, -0.055466, 0.998422), "pos": Vector3(0.004563, -0.000245, -0.111814), "scale": Vector3(1.212728, 1.214842, 0.999282)},
+	"MCH-eye.L": {"rot": Quaternion(-0.682729, 0.040029, 0.011710, 0.729481), "pos": Vector3(-0.001739, -0.001422, 0.036337), "scale": Vector3(0.999462, 1.040913, 0.960137)},
+	"MCH-eye.R": {"rot": Quaternion(-0.682733, -0.039873, -0.011742, 0.729485), "pos": Vector3(0.001740, -0.001418, 0.036337), "scale": Vector3(0.999550, 1.040910, 0.960068)},
+	"MCH-jaw_master_bottom": {"rot": Quaternion(0.958283, -0.000005, -0.000003, 0.285821), "pos": Vector3(-0.000002, 0.037768, -0.008536), "scale": Vector3(1.000000, 1.047552, 0.950071)},
+	"MCH-jaw_master_top": {"rot": Quaternion(0.958283, -0.000005, -0.000003, 0.285822), "pos": Vector3(-0.000002, 0.037768, -0.008536), "scale": Vector3(1.000000, 1.047552, 0.950071)},
+	"MCH-spine": {"rot": Quaternion(-0.785633, 0.000000, 0.000000, 0.618692), "pos": Vector3(0.000000, 0.001275, 0.102474), "scale": Vector3(1.061784, 1.035928, 1.035928)},
+	"MCH-spine.001": {"rot": Quaternion(0.000000, 0.000000, 0.000000, 1.000000), "pos": Vector3(0.000000, 0.138721, 0.067300), "scale": Vector3(1.061784, 1.035928, 1.035928)},
+	"MCH-spine.002": {"rot": Quaternion(0.000000, 0.000000, 0.000000, 1.000000), "pos": Vector3(0.000085, 0.146894, 0.065244), "scale": Vector3(1.144905, 1.070670, 1.070670)},
+	"MCH-spine.003": {"rot": Quaternion(-0.641567, 0.000000, 0.000000, 0.767067), "pos": Vector3(0.000086, -0.002846, -0.111285), "scale": Vector3(1.144904, 1.070669, 1.070669)},
+	"MCH-thigh_tweak.L": {"rot": Quaternion(0.976331, -0.013401, -0.088745, 0.196781), "pos": Vector3(0.072696, 0.018139, -0.068638), "scale": Vector3(0.918906, 0.997349, 0.994961)},
+	"MCH-thigh_tweak.R": {"rot": Quaternion(0.976322, 0.013441, 0.088901, 0.196751), "pos": Vector3(-0.072696, 0.018138, -0.068638), "scale": Vector3(0.918915, 0.997350, 0.994952)},
+	"MCH-torso.parent": {"rot": Quaternion(0.000000, 0.000000, 0.000000, 1.000000), "pos": Vector3(0.000000, 1.119723, -0.006307), "scale": Vector3(0.872929, 0.872929, 0.872929)},
+	"ORG-breast.L": {"rot": Quaternion(0.019341, 0.851894, -0.523355, 0.001434), "pos": Vector3(0.100342, -0.013597, -0.051082), "scale": Vector3(1.445898, 1.424754, 1.583024)},
+	"ORG-breast.R": {"rot": Quaternion(-0.019341, 0.851894, -0.523355, -0.001434), "pos": Vector3(-0.100341, -0.013597, -0.051082), "scale": Vector3(1.445898, 1.424753, 1.583024)},
+	"ORG-ear.L": {"rot": Quaternion(0.013287, -0.073398, 0.098685, 0.992319), "pos": Vector3(0.073719, 0.029837, 0.007734), "scale": Vector3(0.997089, 0.998718, 1.004179)},
+	"ORG-ear.R": {"rot": Quaternion(0.013283, 0.073392, -0.098684, 0.992320), "pos": Vector3(-0.073708, 0.029834, 0.007660), "scale": Vector3(0.996794, 0.998729, 1.004460)},
+	"ORG-eye.L": {"rot": Quaternion(-0.000002, -0.000022, 0.000147, 1.000000), "pos": Vector3(-0.000016, -0.001930, 0.036325), "scale": Vector3(0.999999, 1.000001, 1.000000)},
+	"ORG-eye.R": {"rot": Quaternion(-0.000002, 0.000025, -0.000195, 1.000000), "pos": Vector3(0.000016, -0.001927, 0.036325), "scale": Vector3(0.999999, 1.000002, 1.000000)},
+	"ORG-face": {"rot": Quaternion(-0.020847, -0.000010, 0.000002, 0.999783), "pos": Vector3(-0.000000, -0.000000, 0.000000), "scale": Vector3(1.000000, 1.004583, 0.995407)},
+	"ORG-jaw_master": {"rot": Quaternion(-0.001039, 0.000011, -0.000006, 0.999999), "pos": Vector3(-0.000000, 0.000000, 0.000000), "scale": Vector3(1.000000, 1.000049, 0.999960)},
+	"ORG-nose_master": {"rot": Quaternion(0.000001, 0.707145, -0.707068, 0.000001), "pos": Vector3(0.000013, 0.110686, 0.014265), "scale": Vector3(1.000000, 1.000038, 0.999963)},
+	"ORG-palm.01.L": {"rot": Quaternion(0.010671, 0.065710, -0.743484, 0.665432), "pos": Vector3(0.002147, 0.013685, -0.019405), "scale": Vector3(0.977988, 0.986211, 1.035832)},
+	"ORG-palm.01.R": {"rot": Quaternion(-0.008757, -0.081590, 0.727393, 0.681297), "pos": Vector3(0.005622, 0.008593, -0.017122), "scale": Vector3(1.040703, 0.931308, 1.030839)},
+	"ORG-palm.02.L": {"rot": Quaternion(0.005449, -0.050688, -0.746888, 0.662993), "pos": Vector3(-0.004528, 0.003317, -0.017628), "scale": Vector3(1.071351, 0.946346, 0.979914)},
+	"ORG-palm.02.R": {"rot": Quaternion(-0.022705, 0.036744, 0.734932, 0.676764), "pos": Vector3(0.011892, -0.002561, -0.019676), "scale": Vector3(1.011776, 1.001293, 0.993877)},
+	"ORG-palm.03.L": {"rot": Quaternion(0.006767, -0.136043, -0.701861, 0.699169), "pos": Vector3(-0.008661, -0.007378, -0.013023), "scale": Vector3(1.096061, 0.956732, 0.942295)},
+	"ORG-palm.03.R": {"rot": Quaternion(-0.026289, 0.117868, 0.691450, 0.712259), "pos": Vector3(0.014393, -0.013037, -0.018568), "scale": Vector3(0.973197, 1.084557, 0.944475)},
+	"ORG-palm.04.L": {"rot": Quaternion(0.022721, -0.224608, -0.713183, 0.663630), "pos": Vector3(-0.010862, -0.016350, -0.008604), "scale": Vector3(1.168448, 0.915087, 0.896177)},
+	"ORG-palm.04.R": {"rot": Quaternion(-0.016834, 0.208413, 0.706131, 0.676505), "pos": Vector3(0.014965, -0.021602, -0.016711), "scale": Vector3(0.972738, 1.132771, 0.887401)},
+	"ORG-pelvis.L": {"rot": Quaternion(-0.126373, -0.250025, 0.928049, 0.245444), "pos": Vector3(0.000000, -0.000000, 0.000000), "scale": Vector3(1.000000, 1.000000, 1.000000)},
+	"ORG-pelvis.R": {"rot": Quaternion(0.126373, -0.250025, 0.928049, -0.245444), "pos": Vector3(0.000000, -0.000000, 0.000000), "scale": Vector3(1.000000, 1.000000, 1.000000)},
+	"ORG-shoulder.L": {"rot": Quaternion(-0.424921, -0.565192, 0.424921, 0.565192), "pos": Vector3(0.021919, 0.006891, -0.112078), "scale": Vector3(0.999999, 0.999999, 1.000000)},
+	"ORG-shoulder.R": {"rot": Quaternion(-0.424921, 0.565192, -0.424921, 0.565192), "pos": Vector3(-0.021918, 0.006891, -0.112078), "scale": Vector3(0.999999, 0.999999, 1.000000)},
+	"ORG-spine": {"rot": Quaternion(0.000000, 0.000000, 0.000000, 1.000000), "pos": Vector3(0.000000, 0.000000, 0.000000), "scale": Vector3(1.000000, 1.000000, 1.000000)},
+	"ORG-spine.003": {"rot": Quaternion(0.000000, 0.000000, 0.000000, 1.000000), "pos": Vector3(0.000000, 0.000000, 0.000000), "scale": Vector3(1.000000, 1.000000, 1.000000)},
+	"ORG-spine.004": {"rot": Quaternion(0.155241, 0.000504, 0.000116, 0.987876), "pos": Vector3(0.000049, -0.010709, -0.107223), "scale": Vector3(1.028529, 1.175951, 0.684335)},
+	"ORG-spine.005": {"rot": Quaternion(-0.046072, -0.000557, -0.000058, 0.998938), "pos": Vector3(0.000007, -0.000000, -0.080101), "scale": Vector3(0.762158, 0.767008, 1.338712)},
+	"ORG-spine.006": {"rot": Quaternion(0.086511, 0.000125, -0.000009, 0.996251), "pos": Vector3(-0.000066, 0.006834, -0.086291), "scale": Vector3(1.948765, 1.788845, 1.868978)},
+	"ORG-teeth.B": {"rot": Quaternion(0.879947, 0.000002, -0.000001, 0.475071), "pos": Vector3(0.000029, -0.029643, -0.082750), "scale": Vector3(1.000000, 1.019398, 0.980218)},
+	"ORG-teeth.T": {"rot": Quaternion(-0.707068, -0.000001, -0.000001, 0.707145), "pos": Vector3(0.000017, 0.111591, 0.022259), "scale": Vector3(1.000000, 1.000038, 0.999962)},
+	"breast.L.002": {"rot": Quaternion(0.112380, 0.033062, -0.134354, 0.983985), "pos": Vector3(-0.000000, 0.000000, -0.059654), "scale": Vector3(1.000000, 1.000000, 1.000000)},
+	"breast.L.004": {"rot": Quaternion(-0.109208, 0.193232, 0.036474, 0.974374), "pos": Vector3(0.000000, -0.000000, -0.131120), "scale": Vector3(0.996380, 1.080358, 1.002349)},
+	"breast.R.002": {"rot": Quaternion(0.112380, -0.033062, 0.134354, 0.983985), "pos": Vector3(-0.000000, -0.000000, -0.059653), "scale": Vector3(1.000000, 1.000000, 1.000000)},
+	"breast.R.004": {"rot": Quaternion(-0.109208, -0.193232, -0.036474, 0.974374), "pos": Vector3(0.000000, -0.000000, -0.131120), "scale": Vector3(0.996379, 1.080357, 1.002349)},
+	"eye_master.L": {"rot": Quaternion(-0.021742, 0.706747, -0.706659, 0.025858), "pos": Vector3(0.029238, 0.106913, -0.065192), "scale": Vector3(0.538015, 0.591527, 0.591484)},
+	"eye_master.R": {"rot": Quaternion(0.021744, 0.706747, -0.706659, -0.025857), "pos": Vector3(-0.029293, 0.106912, -0.065221), "scale": Vector3(0.538008, 0.591534, 0.591484)},
+	"jaw_master": {"rot": Quaternion(0.958283, -0.000005, -0.000003, 0.285821), "pos": Vector3(-0.000002, 0.037768, -0.008536), "scale": Vector3(1.000000, 1.047552, 0.950071)},
+	"spine_fk": {"rot": Quaternion(0.902278, 0.000000, 0.000000, 0.431156), "pos": Vector3(0.000000, 0.010361, -0.012833), "scale": Vector3(1.036266, 0.999999, 1.000000)},
+	"spine_fk.001": {"rot": Quaternion(0.785633, 0.000000, 0.000000, 0.618692), "pos": Vector3(0.000000, 0.000000, 0.000000), "scale": Vector3(1.000000, 1.000000, 1.000000)},
+	"spine_fk.002": {"rot": Quaternion(0.641567, 0.000000, 0.000000, 0.767067), "pos": Vector3(0.000000, 0.000000, -0.000000), "scale": Vector3(1.000000, 1.000001, 1.000001)},
+	"spine_fk.003": {"rot": Quaternion(0.579213, 0.000000, 0.000000, 0.815176), "pos": Vector3(-0.000000, 0.000000, -0.000000), "scale": Vector3(1.000000, 1.000001, 1.000001)},
+	"thigh_tweak.L": {"rot": Quaternion(0.000000, 0.000691, -0.000070, 1.000000), "pos": Vector3(-0.006483, -0.000299, -0.002420), "scale": Vector3(1.131086, 1.131112, 1.000026)},
+	"thigh_tweak.R": {"rot": Quaternion(0.000000, -0.000692, 0.000070, 1.000000), "pos": Vector3(0.006483, -0.000300, -0.002421), "scale": Vector3(1.131087, 1.131112, 1.000026)},
+	"torso": {"rot": Quaternion(0.000000, 0.000000, 0.000000, 1.000000), "pos": Vector3(0.000000, 0.000000, 0.000000), "scale": Vector3(1.000000, 1.000000, 1.000000)},
+	"tweak_spine": {"rot": Quaternion(0.000000, 0.000000, 0.000000, 1.000000), "pos": Vector3(0.000000, 0.000000, 0.151457), "scale": Vector3(1.000000, 1.000000, 1.000000)},
+	"tweak_spine.003": {"rot": Quaternion(0.000000, 0.000000, 0.000000, 1.000000), "pos": Vector3(0.000000, 0.000000, 0.000000), "scale": Vector3(1.000000, 1.000000, 1.000000)},
+}
+
+
+const MALE_BASE_POSE := {
+	"DEF-breast.L": {"rot": Quaternion(-0.007885, -0.000000, 0.999969, 0.000000), "pos": Vector3(0.163430, -0.004623, 0.189517), "scale": Vector3(1.076805, 1.033425, 1.033429)},
+	"DEF-breast.R": {"rot": Quaternion(0.007885, -0.000000, 0.999969, 0.000000), "pos": Vector3(-0.163752, -0.004623, 0.189519), "scale": Vector3(1.076805, 1.033426, 1.033429)},
+	"DEF-brow.B.L": {"rot": Quaternion(-0.403332, -0.689237, 0.080710, 0.596458), "pos": Vector3(-0.097541, 0.264335, -0.304401), "scale": Vector3(0.985132, 1.234578, 1.018410)},
+	"DEF-brow.B.L.001": {"rot": Quaternion(-0.325398, 0.037403, 0.119178, 0.937291), "pos": Vector3(0.000325, 0.024008, 0.004902), "scale": Vector3(1.087804, 0.937353, 1.000876)},
+	"DEF-brow.B.L.002": {"rot": Quaternion(-0.146036, -0.016163, -0.115902, 0.982333), "pos": Vector3(0.002063, 0.040722, -0.006551), "scale": Vector3(1.034702, 0.998301, 0.962728)},
+	"DEF-brow.B.L.003": {"rot": Quaternion(-0.437604, 0.039313, 0.275565, 0.854998), "pos": Vector3(-0.004516, 0.000997, -0.001982), "scale": Vector3(0.832187, 1.460638, 0.827618)},
+	"DEF-brow.B.L.004": {"rot": Quaternion(0.899602, 0.011697, 0.435129, -0.035236), "pos": Vector3(-0.027537, 0.184757, -0.340128), "scale": Vector3(0.581587, 3.642148, 0.579829)},
+	"DEF-brow.B.R": {"rot": Quaternion(-0.403333, 0.689236, -0.080710, 0.596458), "pos": Vector3(0.097861, 0.264335, -0.304401), "scale": Vector3(0.985131, 1.234582, 1.018409)},
+	"DEF-brow.B.R.001": {"rot": Quaternion(-0.325398, -0.037405, -0.119177, 0.937291), "pos": Vector3(-0.000325, 0.024008, 0.004903), "scale": Vector3(1.087809, 0.937349, 1.000877)},
+	"DEF-brow.B.R.002": {"rot": Quaternion(-0.146063, 0.016157, 0.115873, 0.982333), "pos": Vector3(-0.002063, 0.040721, -0.006552), "scale": Vector3(1.034700, 0.998305, 0.962723)},
+	"DEF-brow.B.R.003": {"rot": Quaternion(-0.437572, -0.039310, -0.275536, 0.855024), "pos": Vector3(0.004516, 0.001000, -0.001983), "scale": Vector3(0.832196, 1.460597, 0.827633)},
+	"DEF-brow.B.R.004": {"rot": Quaternion(0.899602, -0.011696, -0.435129, -0.035237), "pos": Vector3(0.027859, 0.184757, -0.340128), "scale": Vector3(0.581588, 3.642148, 0.579828)},
+	"DEF-brow.T.L": {"rot": Quaternion(-0.050560, 0.918317, 0.041470, 0.390408), "pos": Vector3(-0.103222, 0.233373, -0.289147), "scale": Vector3(1.071432, 1.068903, 1.067640)},
+	"DEF-brow.T.L.001": {"rot": Quaternion(-0.178676, -0.648560, 0.675434, -0.302050), "pos": Vector3(-0.110458, 0.293953, -0.287692), "scale": Vector3(1.064281, 1.076899, 1.065625)},
+	"DEF-brow.T.L.002": {"rot": Quaternion(0.259615, 0.011315, 0.254139, 0.931604), "pos": Vector3(0.001057, 0.067086, -0.000268), "scale": Vector3(0.997858, 1.007418, 0.995449)},
+	"DEF-brow.T.L.003": {"rot": Quaternion(-0.538911, -0.130177, 0.784756, -0.277104), "pos": Vector3(-0.027946, 0.280475, -0.352340), "scale": Vector3(1.066439, 1.068914, 1.071490)},
+	"DEF-brow.T.R": {"rot": Quaternion(0.050560, 0.918317, 0.041469, -0.390408), "pos": Vector3(0.103543, 0.233373, -0.289147), "scale": Vector3(1.071433, 1.068903, 1.067640)},
+	"DEF-brow.T.R.001": {"rot": Quaternion(0.178676, -0.648559, 0.675434, 0.302050), "pos": Vector3(0.110780, 0.293953, -0.287692), "scale": Vector3(1.064282, 1.076900, 1.065625)},
+	"DEF-brow.T.R.002": {"rot": Quaternion(0.259613, -0.011315, -0.254140, 0.931604), "pos": Vector3(-0.001056, 0.067086, -0.000268), "scale": Vector3(0.997858, 1.007416, 0.995450)},
+	"DEF-brow.T.R.003": {"rot": Quaternion(0.538911, -0.130177, 0.784756, 0.277104), "pos": Vector3(0.028268, 0.280475, -0.352340), "scale": Vector3(1.066437, 1.068913, 1.071489)},
+	"DEF-cheek.B.L": {"rot": Quaternion(-0.347124, 0.699079, 0.559159, 0.279524), "pos": Vector3(-0.029850, 0.154638, -0.338734), "scale": Vector3(1.068910, 1.068910, 1.068910)},
+	"DEF-cheek.B.L.001": {"rot": Quaternion(0.666127, -0.000000, 0.080985, 0.741429), "pos": Vector3(-0.000001, 0.085694, -0.000000), "scale": Vector3(0.999993, 1.000000, 1.000008)},
+	"DEF-cheek.B.R": {"rot": Quaternion(0.347125, 0.699079, 0.559160, -0.279523), "pos": Vector3(0.030171, 0.154638, -0.338734), "scale": Vector3(1.068910, 1.068910, 1.068910)},
+	"DEF-cheek.B.R.001": {"rot": Quaternion(0.666127, -0.000000, -0.080985, 0.741428), "pos": Vector3(0.000001, 0.085694, -0.000001), "scale": Vector3(0.999992, 1.000000, 1.000010)},
+	"DEF-cheek.T.L": {"rot": Quaternion(0.429655, -0.181339, 0.815800, -0.342027), "pos": Vector3(-0.103229, 0.233372, -0.289146), "scale": Vector3(1.068910, 1.068909, 1.068912)},
+	"DEF-cheek.T.L.001": {"rot": Quaternion(0.202630, 0.191460, -0.110822, 0.953941), "pos": Vector3(-0.010526, 0.013548, -0.020780), "scale": Vector3(0.783671, 1.628296, 0.783670)},
+	"DEF-cheek.T.R": {"rot": Quaternion(-0.429656, -0.181339, 0.815800, 0.342027), "pos": Vector3(0.103550, 0.233372, -0.289146), "scale": Vector3(1.068909, 1.068909, 1.068912)},
+	"DEF-cheek.T.R.001": {"rot": Quaternion(0.202630, -0.191459, 0.110823, 0.953941), "pos": Vector3(0.010526, 0.013548, -0.020780), "scale": Vector3(0.783670, 1.628297, 0.783670)},
+	"DEF-chin": {"rot": Quaternion(-0.000000, 0.203398, 0.979096, -0.000000), "pos": Vector3(0.000160, -0.271722, 0.265996), "scale": Vector3(1.068915, 1.068919, 1.068896)},
+	"DEF-chin.001": {"rot": Quaternion(-0.505835, -0.000000, -0.000000, 0.862630), "pos": Vector3(0.000000, 0.018714, -0.000000), "scale": Vector3(0.999982, 1.000003, 1.000015)},
+	"DEF-chin.L": {"rot": Quaternion(-0.526524, -0.000001, 0.288905, 0.799566), "pos": Vector3(-0.000001, 0.069995, -0.000001), "scale": Vector3(1.000001, 0.999998, 1.000001)},
+	"DEF-chin.R": {"rot": Quaternion(-0.526524, 0.000001, -0.288905, 0.799566), "pos": Vector3(0.000001, 0.069995, -0.000001), "scale": Vector3(1.000001, 0.999999, 0.999999)},
+	"DEF-ear.L": {"rot": Quaternion(-0.148301, 0.988871, -0.011913, -0.000000), "pos": Vector3(-0.291793, 0.164534, -0.220711), "scale": Vector3(1.068910, 1.068911, 1.068910)},
+	"DEF-ear.L.001": {"rot": Quaternion(-0.298002, 0.870802, 0.386155, -0.061501), "pos": Vector3(-0.303455, 0.202533, -0.221647), "scale": Vector3(1.068909, 1.068910, 1.068910)},
+	"DEF-ear.L.002": {"rot": Quaternion(-0.412676, 0.253582, 0.865015, -0.130931), "pos": Vector3(-0.315492, 0.215914, -0.203543), "scale": Vector3(1.068909, 1.068914, 1.068906)},
+	"DEF-ear.L.003": {"rot": Quaternion(-0.517759, -0.000001, -0.192016, 0.833700), "pos": Vector3(-0.000000, 0.033812, 0.000000), "scale": Vector3(0.999995, 1.000003, 1.000003)},
+	"DEF-ear.L.004": {"rot": Quaternion(0.147648, 0.729874, -0.661019, 0.092397), "pos": Vector3(-0.300077, 0.162509, -0.197712), "scale": Vector3(1.068910, 1.068910, 1.068909)},
+	"DEF-ear.R": {"rot": Quaternion(0.148301, 0.988871, -0.011913, 0.000000), "pos": Vector3(0.292105, 0.164488, -0.220648), "scale": Vector3(1.068910, 1.068911, 1.068910)},
+	"DEF-ear.R.001": {"rot": Quaternion(0.298003, 0.870802, 0.386156, 0.061502), "pos": Vector3(0.303766, 0.202488, -0.221584), "scale": Vector3(1.068911, 1.068908, 1.068911)},
+	"DEF-ear.R.002": {"rot": Quaternion(0.412675, 0.253583, 0.865015, 0.130932), "pos": Vector3(0.315804, 0.215869, -0.203479), "scale": Vector3(1.068908, 1.068912, 1.068909)},
+	"DEF-ear.R.003": {"rot": Quaternion(-0.517759, 0.000001, 0.192017, 0.833699), "pos": Vector3(0.000000, 0.033812, -0.000000), "scale": Vector3(1.000002, 1.000001, 0.999997)},
+	"DEF-ear.R.004": {"rot": Quaternion(-0.147648, 0.729875, -0.661019, -0.092397), "pos": Vector3(0.300388, 0.162464, -0.197649), "scale": Vector3(1.068910, 1.068910, 1.068910)},
+	"DEF-eye.L": {"rot": Quaternion(-0.000118, -0.646553, 0.762691, -0.016471), "pos": Vector3(0.103976, -0.350736, 0.239491), "scale": Vector3(1.068906, 0.959495, 1.190852)},
+	"DEF-eye.R": {"rot": Quaternion(0.000117, -0.646553, 0.762691, 0.016471), "pos": Vector3(-0.104297, -0.350738, 0.239492), "scale": Vector3(1.068906, 0.959495, 1.190851)},
+	"DEF-eye_iris.L": {"rot": Quaternion(0.000322, -0.000001, -0.000038, 1.000000), "pos": Vector3(-0.000029, 0.043891, -0.000105), "scale": Vector3(1.000000, 0.999999, 1.000002)},
+	"DEF-eye_iris.R": {"rot": Quaternion(0.000322, 0.000001, 0.000038, 1.000000), "pos": Vector3(0.000028, 0.043890, -0.000105), "scale": Vector3(1.000000, 0.999998, 1.000002)},
+	"DEF-eye_master.L": {"rot": Quaternion(-0.000000, -0.000002, 1.000000, 0.000000), "pos": Vector3(0.107059, -0.380267, 0.216473), "scale": Vector3(1.068910, 0.959317, 1.191025)},
+	"DEF-eye_master.R": {"rot": Quaternion(0.000000, -0.000002, 1.000000, -0.000000), "pos": Vector3(-0.107380, -0.380267, 0.216474), "scale": Vector3(1.068910, 0.959316, 1.191025)},
+	"DEF-f_index.01.L": {"rot": Quaternion(0.128079, -0.013104, -0.045700, 0.990624), "pos": Vector3(0.008221, 0.062479, -0.001913), "scale": Vector3(1.012127, 0.983380, 1.004285)},
+	"DEF-f_index.01.R": {"rot": Quaternion(0.128079, 0.013104, 0.045699, 0.990624), "pos": Vector3(-0.008221, 0.062479, -0.001913), "scale": Vector3(1.012126, 0.983380, 1.004286)},
+	"DEF-f_index.02.L": {"rot": Quaternion(-0.096429, 0.004302, -0.012749, 0.995249), "pos": Vector3(0.003884, 0.048224, -0.001480), "scale": Vector3(0.996013, 1.017618, 0.986123)},
+	"DEF-f_index.02.R": {"rot": Quaternion(-0.096429, -0.004302, 0.012749, 0.995249), "pos": Vector3(-0.003884, 0.048225, -0.001480), "scale": Vector3(0.996013, 1.017618, 0.986123)},
+	"DEF-f_index.03.L": {"rot": Quaternion(0.023413, 0.007818, 0.007438, 0.999668), "pos": Vector3(0.002525, 0.026642, -0.000809), "scale": Vector3(1.004501, 0.994139, 1.001340)},
+	"DEF-f_index.03.R": {"rot": Quaternion(0.023414, -0.007818, -0.007437, 0.999668), "pos": Vector3(-0.002526, 0.026640, -0.000810), "scale": Vector3(1.004501, 0.994139, 1.001339)},
+	"DEF-f_middle.01.L": {"rot": Quaternion(0.063520, -0.071503, 0.056109, 0.993833), "pos": Vector3(0.009000, 0.070654, -0.003306), "scale": Vector3(0.996230, 0.983312, 1.020123)},
+	"DEF-f_middle.01.R": {"rot": Quaternion(0.063520, 0.071503, -0.056109, 0.993833), "pos": Vector3(-0.008998, 0.070655, -0.003306), "scale": Vector3(0.996228, 0.983312, 1.020123)},
+	"DEF-f_middle.02.L": {"rot": Quaternion(-0.078784, 0.029536, -0.020918, 0.996234), "pos": Vector3(0.004522, 0.057419, -0.002368), "scale": Vector3(0.998910, 1.020744, 0.979940)},
+	"DEF-f_middle.02.R": {"rot": Quaternion(-0.078783, -0.029536, 0.020917, 0.996235), "pos": Vector3(-0.004523, 0.057419, -0.002369), "scale": Vector3(0.998911, 1.020744, 0.979941)},
+	"DEF-f_middle.03.L": {"rot": Quaternion(0.013293, -0.026495, 0.003488, 0.999554), "pos": Vector3(0.002191, 0.024048, -0.000927), "scale": Vector3(0.996365, 0.996366, 1.007242)},
+	"DEF-f_middle.03.R": {"rot": Quaternion(0.013293, 0.026494, -0.003488, 0.999554), "pos": Vector3(-0.002191, 0.024048, -0.000926), "scale": Vector3(0.996365, 0.996367, 1.007241)},
+	"DEF-f_pinky.01.L": {"rot": Quaternion(0.032062, -0.064134, 0.146936, 0.986544), "pos": Vector3(0.005990, 0.073642, -0.005872), "scale": Vector3(0.975130, 0.995251, 1.028895)},
+	"DEF-f_pinky.01.R": {"rot": Quaternion(0.032062, 0.064134, -0.146936, 0.986544), "pos": Vector3(-0.005990, 0.073642, -0.005871), "scale": Vector3(0.975129, 0.995252, 1.028895)},
+	"DEF-f_pinky.02.L": {"rot": Quaternion(-0.088057, -0.040460, 0.042413, 0.994389), "pos": Vector3(0.003270, 0.042479, -0.002061), "scale": Vector3(1.005136, 1.004967, 0.989849)},
+	"DEF-f_pinky.02.R": {"rot": Quaternion(-0.088057, 0.040461, -0.042413, 0.994389), "pos": Vector3(-0.003270, 0.042479, -0.002061), "scale": Vector3(1.005135, 1.004966, 0.989849)},
+	"DEF-f_pinky.03.L": {"rot": Quaternion(0.004881, -0.033619, 0.014949, 0.999311), "pos": Vector3(0.001510, 0.018826, -0.000976), "scale": Vector3(0.997930, 0.994117, 1.007904)},
+	"DEF-f_pinky.03.R": {"rot": Quaternion(0.004882, 0.033619, -0.014949, 0.999311), "pos": Vector3(-0.001510, 0.018824, -0.000976), "scale": Vector3(0.997930, 0.994117, 1.007904)},
+	"DEF-f_ring.01.L": {"rot": Quaternion(0.041034, -0.008151, 0.117473, 0.992194), "pos": Vector3(0.007311, 0.073179, -0.005455), "scale": Vector3(0.990967, 0.987605, 1.021103)},
+	"DEF-f_ring.01.R": {"rot": Quaternion(0.041034, 0.008151, -0.117473, 0.992194), "pos": Vector3(-0.007311, 0.073179, -0.005455), "scale": Vector3(0.990966, 0.987604, 1.021103)},
+	"DEF-f_ring.02.L": {"rot": Quaternion(-0.088107, -0.002811, 0.006905, 0.996083), "pos": Vector3(0.004578, 0.057720, -0.002492), "scale": Vector3(1.001781, 1.013852, 0.984155)},
+	"DEF-f_ring.02.R": {"rot": Quaternion(-0.088109, 0.002811, -0.006904, 0.996083), "pos": Vector3(-0.004578, 0.057720, -0.002492), "scale": Vector3(1.001780, 1.013854, 0.984154)},
+	"DEF-f_ring.03.L": {"rot": Quaternion(0.014409, -0.063270, 0.005464, 0.997877), "pos": Vector3(0.002025, 0.022744, -0.000987), "scale": Vector3(0.989856, 0.995167, 1.014810)},
+	"DEF-f_ring.03.R": {"rot": Quaternion(0.014410, 0.063270, -0.005464, 0.997877), "pos": Vector3(-0.002025, 0.022744, -0.000987), "scale": Vector3(0.989856, 0.995167, 1.014810)},
+	"DEF-foot.L": {"rot": Quaternion(-0.820160, 0.000061, 0.002961, 0.572126), "pos": Vector3(0.000423, 0.268266, -0.002523), "scale": Vector3(0.786239, 1.633876, 0.819772)},
+	"DEF-foot.R": {"rot": Quaternion(-0.820161, -0.000037, -0.003238, 0.572124), "pos": Vector3(-0.000421, 0.268266, -0.002522), "scale": Vector3(0.786235, 1.633902, 0.819765)},
+	"DEF-forearm.L": {"rot": Quaternion(-0.771369, 0.001031, 0.026153, 0.635849), "pos": Vector3(-0.003055, 0.113540, -0.008102), "scale": Vector3(0.912822, 0.911676, 1.210623)},
+	"DEF-forearm.L.001": {"rot": Quaternion(0.008188, -0.436208, -0.004018, 0.899799), "pos": Vector3(-0.010039, 0.108994, -0.011631), "scale": Vector3(1.024406, 0.999152, 1.033703)},
+	"DEF-forearm.R": {"rot": Quaternion(-0.771369, -0.001032, -0.026154, 0.635849), "pos": Vector3(0.003055, 0.113540, -0.008104), "scale": Vector3(0.912822, 0.911678, 1.210619)},
+	"DEF-forearm.R.001": {"rot": Quaternion(0.008188, 0.436208, 0.004018, 0.899799), "pos": Vector3(0.010037, 0.108993, -0.011631), "scale": Vector3(1.024407, 0.999152, 1.033704)},
+	"DEF-forehead.L": {"rot": Quaternion(-0.705379, -0.022094, 0.708395, 0.011407), "pos": Vector3(-0.028602, 0.326100, -0.350426), "scale": Vector3(1.068910, 1.068899, 1.068923)},
+	"DEF-forehead.L.001": {"rot": Quaternion(-0.619312, -0.101942, 0.777994, 0.028029), "pos": Vector3(-0.066208, 0.330015, -0.337638), "scale": Vector3(1.094422, 1.020895, 1.093337)},
+	"DEF-forehead.L.002": {"rot": Quaternion(-0.345262, 0.019973, 0.938294, 0.000146), "pos": Vector3(-0.110423, 0.325727, -0.288100), "scale": Vector3(1.069107, 1.068919, 1.068902)},
+	"DEF-forehead.R": {"rot": Quaternion(0.705378, -0.022094, 0.708395, -0.011407), "pos": Vector3(0.028923, 0.326100, -0.350426), "scale": Vector3(1.068910, 1.068898, 1.068923)},
+	"DEF-forehead.R.001": {"rot": Quaternion(0.619312, -0.101941, 0.777995, -0.028028), "pos": Vector3(0.066529, 0.330015, -0.337639), "scale": Vector3(1.094420, 1.020898, 1.093334)},
+	"DEF-forehead.R.002": {"rot": Quaternion(0.345261, 0.019973, 0.938294, -0.000146), "pos": Vector3(0.110744, 0.325727, -0.288100), "scale": Vector3(1.069107, 1.068919, 1.068902)},
+	"DEF-hand.L": {"rot": Quaternion(0.660974, -0.434458, 0.146391, 0.594078), "pos": Vector3(-0.029683, 0.123227, 0.020962), "scale": Vector3(1.040642, 1.009346, 0.996547)},
+	"DEF-hand.R": {"rot": Quaternion(0.660974, 0.434458, -0.146391, 0.594079), "pos": Vector3(0.029682, 0.123229, 0.020962), "scale": Vector3(1.040641, 1.009346, 0.996549)},
+	"DEF-jaw": {"rot": Quaternion(-0.000001, 0.531255, 0.847212, -0.000001), "pos": Vector3(0.000160, -0.248081, 0.217133), "scale": Vector3(1.068910, 1.068910, 1.068910)},
+	"DEF-jaw.L": {"rot": Quaternion(0.151525, 0.946638, 0.280778, -0.045613), "pos": Vector3(-0.110606, -0.332913, 0.124842), "scale": Vector3(1.068909, 1.068911, 1.068909)},
+	"DEF-jaw.L.001": {"rot": Quaternion(-0.298708, 0.000000, 0.157657, 0.941232), "pos": Vector3(0.000001, 0.055257, 0.000001), "scale": Vector3(1.000002, 0.999999, 1.000001)},
+	"DEF-jaw.R": {"rot": Quaternion(-0.151525, 0.946638, 0.280778, 0.045613), "pos": Vector3(0.110928, -0.332913, 0.124842), "scale": Vector3(1.068909, 1.068911, 1.068909)},
+	"DEF-jaw.R.001": {"rot": Quaternion(-0.298708, -0.000000, -0.157657, 0.941232), "pos": Vector3(-0.000001, 0.055257, 0.000001), "scale": Vector3(1.000002, 0.999999, 1.000001)},
+	"DEF-jaw_master": {"rot": Quaternion(0.000000, 0.835983, 0.548756, 0.000000), "pos": Vector3(0.000160, -0.332913, 0.124842), "scale": Vector3(1.068910, 1.068910, 1.068910)},
+	"DEF-lid.B.L": {"rot": Quaternion(-0.581768, -0.056880, -0.258185, 0.769189), "pos": Vector3(0.074547, -0.424233, 0.214044), "scale": Vector3(0.780546, 1.843760, 0.849181)},
+	"DEF-lid.B.L.001": {"rot": Quaternion(0.163733, -0.013625, -0.245998, 0.955244), "pos": Vector3(-0.002778, 0.009346, 0.002046), "scale": Vector3(1.162890, 0.996708, 1.119875)},
+	"DEF-lid.B.L.002": {"rot": Quaternion(0.219424, 0.072913, -0.457655, 0.858539), "pos": Vector3(0.014230, 0.033396, 0.013717), "scale": Vector3(0.767285, 1.350240, 0.937902)},
+	"DEF-lid.B.L.003": {"rot": Quaternion(0.131832, -0.076914, -0.246130, 0.957144), "pos": Vector3(-0.001553, 0.004465, -0.011087), "scale": Vector3(0.803815, 1.277957, 0.896403)},
+	"DEF-lid.B.R": {"rot": Quaternion(-0.581765, 0.056867, 0.258178, 0.769194), "pos": Vector3(-0.074869, -0.424232, 0.214046), "scale": Vector3(0.780522, 1.843856, 0.849163)},
+	"DEF-lid.B.R.001": {"rot": Quaternion(0.163734, 0.013623, 0.246042, 0.955232), "pos": Vector3(0.002779, 0.009347, 0.002046), "scale": Vector3(1.162914, 0.996731, 1.119926)},
+	"DEF-lid.B.R.002": {"rot": Quaternion(0.219419, -0.072907, 0.457608, 0.858566), "pos": Vector3(-0.014230, 0.033394, 0.013714), "scale": Vector3(0.767231, 1.350247, 0.937906)},
+	"DEF-lid.B.R.003": {"rot": Quaternion(0.131824, 0.076925, 0.246153, 0.957138), "pos": Vector3(0.001555, 0.004467, -0.011086), "scale": Vector3(0.803814, 1.277962, 0.896396)},
+	"DEF-lid.T.L": {"rot": Quaternion(-0.614248, 0.366025, 0.650895, 0.255069), "pos": Vector3(0.146607, -0.410843, 0.227676), "scale": Vector3(1.317409, 0.656564, 1.417323)},
+	"DEF-lid.T.L.001": {"rot": Quaternion(0.190041, 0.025967, -0.342590, 0.919697), "pos": Vector3(-0.004971, -0.002816, -0.001716), "scale": Vector3(1.147545, 1.420546, 0.845008)},
+	"DEF-lid.T.L.002": {"rot": Quaternion(0.096009, -0.065913, 0.266030, 0.956904), "pos": Vector3(-0.021333, 0.041818, -0.007530), "scale": Vector3(0.796926, 1.014340, 1.180996)},
+	"DEF-lid.T.L.003": {"rot": Quaternion(0.216812, -0.068173, 0.090651, 0.969602), "pos": Vector3(-0.017418, 0.024040, -0.003985), "scale": Vector3(1.248344, 0.561094, 1.444869)},
+	"DEF-lid.T.R": {"rot": Quaternion(0.614237, 0.366044, 0.650907, -0.255038), "pos": Vector3(-0.146925, -0.410845, 0.227675), "scale": Vector3(1.317466, 0.656535, 1.417334)},
+	"DEF-lid.T.R.001": {"rot": Quaternion(0.190043, -0.025962, 0.342608, 0.919690), "pos": Vector3(0.004972, -0.002819, -0.001716), "scale": Vector3(1.147605, 1.420560, 0.845015)},
+	"DEF-lid.T.R.002": {"rot": Quaternion(0.096007, 0.065922, -0.266022, 0.956906), "pos": Vector3(0.021334, 0.041818, -0.007531), "scale": Vector3(0.796907, 1.014344, 1.181006)},
+	"DEF-lid.T.R.003": {"rot": Quaternion(0.216801, 0.068136, -0.090598, 0.969612), "pos": Vector3(0.017415, 0.024037, -0.003985), "scale": Vector3(1.248389, 0.561068, 1.444884)},
+	"DEF-lip.B.L": {"rot": Quaternion(0.203070, -0.701126, -0.208537, 0.650920), "pos": Vector3(0.010030, -0.726430, 0.007943), "scale": Vector3(0.127795, 74.781354, 0.127795)},
+	"DEF-lip.B.L.001": {"rot": Quaternion(0.477467, 0.237286, 0.797670, 0.281858), "pos": Vector3(0.023565, 0.032062, -0.140287), "scale": Vector3(1.059709, 14.462634, 1.060083)},
+	"DEF-lip.B.R": {"rot": Quaternion(0.203004, 0.701149, 0.208463, 0.650940), "pos": Vector3(-0.009709, -0.726430, 0.007943), "scale": Vector3(0.127795, 74.781361, 0.127795)},
+	"DEF-lip.B.R.001": {"rot": Quaternion(-0.477458, 0.235392, 0.797654, -0.283499), "pos": Vector3(-0.027441, 0.032062, -0.140633), "scale": Vector3(1.059704, 14.507188, 1.060085)},
+	"DEF-lip.T.L": {"rot": Quaternion(0.167804, -0.793801, -0.236258, 0.534700), "pos": Vector3(-0.001612, -0.036807, 0.479543), "scale": Vector3(0.131973, 70.121151, 0.131974)},
+	"DEF-lip.T.L.001": {"rot": Quaternion(0.057556, 0.352738, 0.927700, 0.107872), "pos": Vector3(-0.020333, 0.004088, 0.111711), "scale": Vector3(1.065147, 14.735909, 1.064736)},
+	"DEF-lip.T.R": {"rot": Quaternion(0.167852, 0.793782, 0.236318, 0.534686), "pos": Vector3(0.001932, -0.036806, 0.479544), "scale": Vector3(0.131973, 70.121173, 0.131974)},
+	"DEF-lip.T.R.001": {"rot": Quaternion(-0.057559, 0.353170, 0.927715, -0.106319), "pos": Vector3(0.020662, 0.004088, 0.111825), "scale": Vector3(1.065148, 14.697288, 1.064745)},
+	"DEF-nose": {"rot": Quaternion(-0.000001, -0.200650, 0.979663, -0.000000), "pos": Vector3(0.000160, 0.240806, -0.347985), "scale": Vector3(1.068908, 1.068911, 1.068911)},
+	"DEF-nose.001": {"rot": Quaternion(-0.148095, -0.000000, -0.000000, 0.988973), "pos": Vector3(-0.000000, 0.021987, -0.000001), "scale": Vector3(1.000001, 1.000000, 0.999998)},
+	"DEF-nose.002": {"rot": Quaternion(-0.493938, -0.000000, -0.000000, 0.869497), "pos": Vector3(-0.000160, -0.536869, 0.223247), "scale": Vector3(1.068920, 1.068887, 1.068922)},
+	"DEF-nose.003": {"rot": Quaternion(0.262780, 0.000000, -0.000000, 0.964856), "pos": Vector3(-0.000000, 0.015603, -0.000000), "scale": Vector3(0.999980, 1.000033, 0.999986)},
+	"DEF-nose.004": {"rot": Quaternion(-0.000001, -0.060678, 0.998157, 0.000000), "pos": Vector3(0.000160, 0.174616, -0.357651), "scale": Vector3(1.068916, 1.068897, 1.068917)},
+	"DEF-nose.L": {"rot": Quaternion(-0.029253, -0.175634, 0.032169, 0.983495), "pos": Vector3(-0.002003, 0.049490, -0.002546), "scale": Vector3(0.949626, 1.121817, 0.951772)},
+	"DEF-nose.L.001": {"rot": Quaternion(0.206486, 0.628376, 0.713394, 0.231467), "pos": Vector3(0.019636, -0.512257, -0.117158), "scale": Vector3(0.413238, 7.151925, 0.413238)},
+	"DEF-nose.R": {"rot": Quaternion(-0.029255, 0.175634, -0.032166, 0.983495), "pos": Vector3(0.002001, 0.049490, -0.002545), "scale": Vector3(0.949625, 1.121816, 0.951773)},
+	"DEF-nose.R.001": {"rot": Quaternion(-0.206486, 0.628376, 0.713394, -0.231467), "pos": Vector3(-0.019958, -0.512257, -0.117158), "scale": Vector3(0.413238, 7.151927, 0.413238)},
+	"DEF-palm.01.L": {"rot": Quaternion(0.000508, -0.001480, -0.001683, 0.999997), "pos": Vector3(0.002045, -0.001383, -0.000198), "scale": Vector3(1.030325, 0.983523, 0.985465)},
+	"DEF-palm.01.R": {"rot": Quaternion(0.000509, 0.001480, 0.001683, 0.999997), "pos": Vector3(-0.002044, -0.001383, -0.000198), "scale": Vector3(1.030324, 0.983524, 0.985466)},
+	"DEF-palm.02.L": {"rot": Quaternion(0.000894, -0.000943, -0.000020, 0.999999), "pos": Vector3(0.002596, 0.000281, -0.000772), "scale": Vector3(0.992278, 1.013878, 0.993711)},
+	"DEF-palm.02.R": {"rot": Quaternion(0.000894, 0.000943, 0.000019, 0.999999), "pos": Vector3(-0.002595, 0.000281, -0.000772), "scale": Vector3(0.992277, 1.013878, 0.993712)},
+	"DEF-palm.03.L": {"rot": Quaternion(0.001082, -0.000306, 0.000932, 0.999999), "pos": Vector3(0.002062, 0.001607, -0.001689), "scale": Vector3(0.954476, 1.032929, 1.010970)},
+	"DEF-palm.03.R": {"rot": Quaternion(0.001082, 0.000306, -0.000932, 0.999999), "pos": Vector3(-0.002062, 0.001606, -0.001690), "scale": Vector3(0.954475, 1.032930, 1.010970)},
+	"DEF-palm.04.L": {"rot": Quaternion(0.001401, -0.000085, 0.001248, 0.999998), "pos": Vector3(0.001409, 0.002559, -0.002187), "scale": Vector3(0.944202, 1.044235, 1.009002)},
+	"DEF-palm.04.R": {"rot": Quaternion(0.001401, 0.000085, -0.001248, 0.999998), "pos": Vector3(-0.001409, 0.002559, -0.002187), "scale": Vector3(0.944201, 1.044234, 1.009003)},
+	"DEF-pelvis.L": {"rot": Quaternion(-0.238885, 0.403356, 0.883311, -0.000000), "pos": Vector3(-0.019596, 0.080318, 0.115057), "scale": Vector3(1.061646, 1.061647, 1.061648)},
+	"DEF-pelvis.R": {"rot": Quaternion(0.238885, 0.403355, 0.883311, 0.000000), "pos": Vector3(0.019324, 0.080203, 0.115183), "scale": Vector3(1.061647, 1.061647, 1.061648)},
+	"DEF-shin.L": {"rot": Quaternion(0.602222, -0.002524, 0.001886, 0.798323), "pos": Vector3(-0.000072, 0.191584, 0.006321), "scale": Vector3(0.997946, 0.981570, 1.020957)},
+	"DEF-shin.L.001": {"rot": Quaternion(0.000128, 0.002738, 0.000000, 0.999996), "pos": Vector3(-0.000051, 0.268922, -0.001671), "scale": Vector3(1.024443, 0.999999, 1.024445)},
+	"DEF-shin.R": {"rot": Quaternion(0.602223, 0.002320, -0.001769, 0.798323), "pos": Vector3(0.000069, 0.191584, 0.006321), "scale": Vector3(0.997946, 0.981572, 1.020958)},
+	"DEF-shin.R.001": {"rot": Quaternion(0.000128, -0.002724, -0.000000, 0.999996), "pos": Vector3(0.000049, 0.268923, -0.001672), "scale": Vector3(1.024442, 0.999997, 1.024443)},
+	"DEF-shoulder.L": {"rot": Quaternion(0.053774, -0.000000, 0.998553, -0.000000), "pos": Vector3(-0.089293, -0.050586, 0.202924), "scale": Vector3(1.033425, 1.076808, 1.033425)},
+	"DEF-shoulder.R": {"rot": Quaternion(-0.053774, -0.000000, 0.998553, -0.000000), "pos": Vector3(0.089293, -0.050907, 0.202924), "scale": Vector3(1.033425, 1.076808, 1.033425)},
+	"DEF-spine": {"rot": Quaternion(0.000000, 0.902278, 0.431156, 0.000000), "pos": Vector3(0.000160, 0.027685, 1.063555), "scale": Vector3(1.061647, 1.061647, 1.061647)},
+	"DEF-spine.001": {"rot": Quaternion(-0.310371, 0.000000, 0.000000, 0.950616), "pos": Vector3(0.000000, 0.163532, 0.001768), "scale": Vector3(1.006780, 0.986575, 1.006781)},
+	"DEF-spine.002": {"rot": Quaternion(-0.075364, -0.000000, -0.000000, 0.997156), "pos": Vector3(0.000000, 0.142088, -0.003254), "scale": Vector3(0.958493, 1.171113, 0.922729)},
+	"DEF-spine.003": {"rot": Quaternion(-0.084857, 0.000000, 0.000000, 0.996393), "pos": Vector3(-0.000000, 0.138030, -0.000220), "scale": Vector3(1.061903, 0.830236, 1.054787)},
+	"DEF-spine.004": {"rot": Quaternion(0.238004, -0.000000, 0.000000, 0.971264), "pos": Vector3(-0.000000, 0.107431, 0.000228), "scale": Vector3(0.985905, 1.013185, 1.063037)},
+	"DEF-spine.005": {"rot": Quaternion(-0.027749, -0.000000, -0.000000, 0.999615), "pos": Vector3(-0.000000, 0.081225, -0.002610), "scale": Vector3(0.964563, 1.078574, 0.961144)},
+	"DEF-spine.006": {"rot": Quaternion(-0.053500, 0.000000, -0.000000, 0.998568), "pos": Vector3(-0.000000, 0.091968, -0.004510), "scale": Vector3(1.033206, 0.944695, 1.025913)},
+	"DEF-teeth.B": {"rot": Quaternion(-0.000000, -0.000000, 1.000000, -0.000000), "pos": Vector3(0.000160, 0.495621, 0.204740), "scale": Vector3(1.068910, 1.068909, 1.068911)},
+	"DEF-teeth.T": {"rot": Quaternion(-0.000000, -0.000000, 1.000000, -0.000000), "pos": Vector3(0.000160, 0.506405, 0.206441), "scale": Vector3(1.068910, 1.068909, 1.068910)},
+	"DEF-temple.L": {"rot": Quaternion(-0.008880, 0.054135, 0.994666, -0.087349), "pos": Vector3(-0.121713, 0.282026, -0.241522), "scale": Vector3(1.068911, 1.068908, 1.068911)},
+	"DEF-temple.R": {"rot": Quaternion(0.008880, 0.054135, 0.994666, 0.087349), "pos": Vector3(0.122034, 0.282026, -0.241522), "scale": Vector3(1.068911, 1.068908, 1.068911)},
+	"DEF-thigh.L": {"rot": Quaternion(0.520058, 0.008344, -0.003495, 0.854083), "pos": Vector3(0.086422, 0.092753, 0.019946), "scale": Vector3(0.981867, 0.957999, 0.981869)},
+	"DEF-thigh.L.001": {"rot": Quaternion(-0.000000, -0.002425, 0.000000, 0.999997), "pos": Vector3(-0.000031, 0.198956, -0.000011), "scale": Vector3(1.000001, 1.000001, 0.999999)},
+	"DEF-thigh.R": {"rot": Quaternion(0.520058, -0.008266, 0.003460, 0.854084), "pos": Vector3(-0.086421, 0.092753, 0.019946), "scale": Vector3(0.981868, 0.957999, 0.981868)},
+	"DEF-thigh.R.001": {"rot": Quaternion(0.000000, 0.002419, 0.000000, 0.999997), "pos": Vector3(0.000029, 0.198956, -0.000011), "scale": Vector3(1.000000, 1.000000, 0.999999)},
+	"DEF-thumb.01.L": {"rot": Quaternion(-0.062269, 0.706907, 0.169458, 0.683877), "pos": Vector3(0.002320, -0.002653, 0.012610), "scale": Vector3(0.986738, 0.924881, 1.082114)},
+	"DEF-thumb.01.R": {"rot": Quaternion(-0.062269, -0.706908, -0.169459, 0.683877), "pos": Vector3(-0.002319, -0.002653, 0.012610), "scale": Vector3(0.986738, 0.924881, 1.082113)},
+	"DEF-thumb.02.L": {"rot": Quaternion(0.191107, 0.010595, -0.029041, 0.981082), "pos": Vector3(0.000169, 0.081307, 0.003529), "scale": Vector3(0.996605, 1.038226, 0.963963)},
+	"DEF-thumb.02.R": {"rot": Quaternion(0.191107, -0.010594, 0.029041, 0.981082), "pos": Vector3(-0.000169, 0.081308, 0.003529), "scale": Vector3(0.996605, 1.038227, 0.963963)},
+	"DEF-thumb.03.L": {"rot": Quaternion(0.058848, -0.019642, -0.019594, 0.997881), "pos": Vector3(0.000615, 0.029476, 0.001242), "scale": Vector3(1.001758, 1.011117, 0.986999)},
+	"DEF-thumb.03.R": {"rot": Quaternion(0.058847, 0.019642, 0.019593, 0.997881), "pos": Vector3(-0.000616, 0.029475, 0.001242), "scale": Vector3(1.001759, 1.011119, 0.986999)},
+	"DEF-toe.L": {"rot": Quaternion(-0.002191, 0.968182, 0.250237, 0.000386), "pos": Vector3(-0.000522, 0.104054, -0.003424), "scale": Vector3(1.275723, 0.774814, 1.185198)},
+	"DEF-toe.R": {"rot": Quaternion(0.001822, 0.968183, 0.250238, -0.000219), "pos": Vector3(0.000526, 0.104055, -0.003423), "scale": Vector3(1.275733, 0.774806, 1.185208)},
+	"DEF-tongue": {"rot": Quaternion(-0.000000, 0.823140, -0.567838, 0.000000), "pos": Vector3(0.000160, -0.323545, 0.245582), "scale": Vector3(1.068911, 1.068909, 1.068911)},
+	"DEF-tongue.001": {"rot": Quaternion(-0.185162, 0.000000, 0.000000, 0.982708), "pos": Vector3(0.000000, 0.019861, 0.000000), "scale": Vector3(0.999999, 1.000000, 1.000000)},
+	"DEF-tongue.002": {"rot": Quaternion(-0.360019, 0.000000, -0.000000, 0.932945), "pos": Vector3(-0.000000, 0.026375, 0.000001), "scale": Vector3(0.999996, 1.000008, 0.999997)},
+	"DEF-upper_arm.L": {"rot": Quaternion(-0.255992, 0.563086, 0.672084, -0.407070), "pos": Vector3(0.022822, -0.100257, -0.275671), "scale": Vector3(0.985219, 0.864229, 1.061964)},
+	"DEF-upper_arm.L.001": {"rot": Quaternion(-0.001406, 0.008303, -0.000229, 0.999965), "pos": Vector3(-0.000358, 0.132366, 0.001258), "scale": Vector3(0.997783, 0.999967, 1.002466)},
+	"DEF-upper_arm.R": {"rot": Quaternion(0.255991, 0.563086, 0.672084, 0.407069), "pos": Vector3(-0.022822, -0.100257, -0.275671), "scale": Vector3(0.985217, 0.864229, 1.061962)},
+	"DEF-upper_arm.R.001": {"rot": Quaternion(-0.001405, -0.008303, 0.000229, 0.999965), "pos": Vector3(0.000358, 0.132366, 0.001259), "scale": Vector3(0.997784, 0.999969, 1.002466)},
+	"breast.L.002": {"rot": Quaternion(0.141084, 0.035041, 0.121800, 0.981852), "pos": Vector3(-0.000849, 0.050627, -0.000005), "scale": Vector3(0.991681, 1.007224, 1.001034)},
+	"breast.L.004": {"rot": Quaternion(-0.050979, -0.177020, 0.953083, -0.240204), "pos": Vector3(0.163430, -0.151873, 0.189517), "scale": Vector3(1.067243, 1.043299, 1.033426)},
+	"breast.R.002": {"rot": Quaternion(0.141084, -0.035041, -0.121800, 0.981851), "pos": Vector3(0.000848, 0.050627, -0.000005), "scale": Vector3(0.991682, 1.007224, 1.001034)},
+	"breast.R.004": {"rot": Quaternion(0.050980, -0.177020, 0.953083, 0.240204), "pos": Vector3(-0.163752, -0.151872, 0.189519), "scale": Vector3(1.067243, 1.043299, 1.033426)},
+	"butt.l": {"rot": Quaternion(0.053963, 0.998525, -0.004380, 0.004006), "pos": Vector3(-0.173647, -0.175405, 0.082218), "scale": Vector3(1.033881, 1.033881, 1.033880)},
+	"butt.r": {"rot": Quaternion(-0.054048, 0.998521, -0.004385, -0.003929), "pos": Vector3(0.173978, -0.175396, 0.082220), "scale": Vector3(1.033881, 1.033881, 1.033881)},
+}
+
+
+const PENIS_BASE_POSE := {
+	"Bone": {"rot": Quaternion(-0.081728, 0.990056, 0.111544, 0.025840), "pos": Vector3(0.157182, -0.293934, 0.110876), "scale": Vector3(1.326723, 1.248993, 1.159567)},
+	"Bone.001": {"rot": Quaternion(0.068456, -0.044273, 0.050068, 0.995413), "pos": Vector3(0.024072, 0.098240, -0.008380), "scale": Vector3(1.146067, 1.310497, 1.153413)},
+	"Bone.002": {"rot": Quaternion(0.248199, -0.037877, -0.044007, 0.966967), "pos": Vector3(-0.003143, 0.142489, -0.027891), "scale": Vector3(1.000903, 0.999058, 1.000038)},
+	"DEF-Bone": {"rot": Quaternion(-0.080512, 0.976370, 0.199739, 0.018001), "pos": Vector3(0.157182, -0.293934, 0.110876), "scale": Vector3(1.282069, 1.338003, 1.120579)},
+	"DEF-Bone.001": {"rot": Quaternion(0.106300, -0.039775, 0.219295, 0.969034), "pos": Vector3(-0.003398, 0.137780, 0.007290), "scale": Vector3(1.107371, 1.669326, 0.993004)},
+	"DEF-Bone.002": {"rot": Quaternion(0.279293, 0.015636, -0.194665, 0.940137), "pos": Vector3(-0.002341, 0.135206, -0.000097), "scale": Vector3(1.212426, 0.722792, 1.161218)},
+	"ORG-Bone": {"rot": Quaternion(-0.080512, 0.976370, 0.199739, 0.018001), "pos": Vector3(0.157182, -0.293934, 0.110876), "scale": Vector3(1.282069, 1.338003, 1.120579)},
+	"ORG-Bone.001": {"rot": Quaternion(0.106300, -0.039775, 0.219295, 0.969034), "pos": Vector3(-0.003398, 0.137780, 0.007290), "scale": Vector3(1.107371, 1.669326, 0.993004)},
+	"ORG-Bone.002": {"rot": Quaternion(0.279293, 0.015636, -0.194665, 0.940137), "pos": Vector3(-0.002341, 0.135206, -0.000097), "scale": Vector3(1.212426, 0.722792, 1.161218)},
+	"balls.bone": {"rot": Quaternion(0.998003, -0.000289, -0.002233, -0.063125), "pos": Vector3(0.000355, 0.010650, -0.064769), "scale": Vector3(1.000017, 1.000491, 1.000211)},
+	"root": {"rot": Quaternion(-0.017265, -0.054786, -0.134444, 0.989255), "pos": Vector3(-0.078054, 3.262888, -0.245967), "scale": Vector3(1.134708, 1.024325, 1.022447)},
+	"tweak_Bone": {"rot": Quaternion(0.000007, 0.000345, -0.000210, 1.000000), "pos": Vector3(-0.000000, -0.000000, -0.000000), "scale": Vector3(0.999950, 0.999950, 0.999950)},
+	"tweak_Bone.001": {"rot": Quaternion(0.000097, 0.000000, 0.000556, 1.000000), "pos": Vector3(-0.000000, 0.000000, -0.000000), "scale": Vector3(0.999992, 1.000011, 1.000000)},
+	"tweak_Bone.002": {"rot": Quaternion(-0.000000, 0.000001, -0.000008, 1.000000), "pos": Vector3(0.000000, -0.000000, 0.000000), "scale": Vector3(0.999950, 0.999950, 0.999950)},
+	"tweak_Bone.003": {"rot": Quaternion(0.000097, 0.000000, 0.000556, 1.000000), "pos": Vector3(-0.001309, 0.138599, 0.000238), "scale": Vector3(0.999992, 1.000011, 1.000000)},
+}
+
+func penis_base_pose() -> Dictionary:
+	return PENIS_BASE_POSE
+
+
+func male_base_pose() -> Dictionary:
+	return MALE_BASE_POSE
+
+
+func base_pose() -> Dictionary:
+	return BASE_POSE
+
+
+func spec() -> Dictionary:
+	return {
+		"id": POSE_ID,
+		"name": POSE_NAME,
+		"character": CHARACTER,
+		"primary": PRIMARY_ZONE,
+		"anchor": ANCHOR_KIND,
+		"framing": FRAMING,
+		"penis": PENIS_PATH,
+		"lineart": LINEART_PATH,
+		"focus_frames": Vector2i(FOCUS_START_FRAME, FOCUS_END_FRAME),
+		"cycle_hz": CYCLE_HZ,
+		"cycle_period": CYCLE_PERIOD,
+		"bones": bone_names(),
+	}
+
+## Parceiro masculino na pose (delta sobre o repouso do male.glb,
+## medido no hibana_titjob_pose.blend, frame base 100): 177 ossos.
+## O nó do modelo fica na identidade — o deslocamento relativo à
+## Hibana está nos locais dos ossos.
+
+
+func hips_pos() -> Vector3:
+	return HIPS_POS
+
+
+func head_pos() -> Vector3:
+	return HEAD_POS
+
+
+func penis_tip() -> Vector3:
+	return PENIS_TIP
+
+
+func camera_pos() -> Vector3:
+	return CAMERA_POS
+
+
+## Frame de Blender correspondente a `seconds` dentro do foco.
+## Linear (sem módulo): o ciclo repete via sample(), o fluido usa o relógio.
+func frame_for_time(seconds: float) -> float:
+	return FOCUS_START_FRAME + seconds * FPS
+
+
+## O fluido existe de f148 a f244, em UM evento crescente.
+func is_ejaculating(frame: float) -> bool:
+	return frame >= FLUID_START_FRAME and frame <= FLUID_END_FRAME
+
+
+## O evento de fluido (V30-C6): um só, crescente, f148–244.
+func fluid_event() -> Dictionary:
+	return {"start": FLUID_START_FRAME, "end": FLUID_END_FRAME}
+
+
+## Âncora do depósito no `.blend` (coords Godot): meio dos seios.
+func fluid_anchor_blend() -> Vector3:
+	return FLUID_ANCHOR_BLEND
+
+
+func fluid_anchor_bones() -> Array:
+	return ["DEF-breast.L", "DEF-breast.R"]
+
+
+## Quantidade total de fluido (0..1): rampa única e contínua de f148 a
+## f244 — sem degraus, sem pausas entre ondas. O depósito cresce junto.
+func fluid_amount(frame: float) -> float:
+	return clampf((frame - float(FLUID_START_FRAME)) / float(FLUID_END_FRAME - FLUID_START_FRAME), 0.0, 1.0)
+
+
+func fluid_color() -> Color:
+	return FLUID_COLOR
+
+
+func fluid_gloss() -> float:
+	return FLUID_GLOSS
+
+
+## Zona do fluido: peito (fora). O renderer usa as taxas de vazamento
+## do ramo não-oral (mesmas do vaginal); a zona só escolhe as taxas.
+func primary_zone() -> String:
+	return "chest"
+
+
+func inside_vaginal_leak_rate() -> float:
+	return INSIDE_LEAK_RATE
+
+
+func inside_vaginal_drip_rate() -> float:
+	return INSIDE_DRIP_RATE
+
+
+func pool_grow_rate() -> float:
+	return POOL_GROW_RATE
+
+
+func inside_oral_leak_rate() -> float:
+	return INSIDE_LEAK_RATE
+
+
+func inside_oral_drip_rate() -> float:
+	return INSIDE_DRIP_RATE
+
+
+## Modo do fluido: "outside" (peça fora de zona — depósito na superfície).
+func fluid_mode(zone: String, piece_engaged: bool) -> String:
+	if piece_engaged and (zone == "vaginal" or zone == "oral"):
+		return "inside"
+	return "outside"
+
+
+func describe() -> String:
+	return "titjob: ajoelhada, peça vertical entre os seios, duas mãos bombeando 0,5 Hz, fluido crescente no peito f148-244, saco sem contracao"
