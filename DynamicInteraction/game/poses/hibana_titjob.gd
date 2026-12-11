@@ -30,6 +30,16 @@ extends RefCounted
 ## Contato (agente titjob-chest): peça no decote sem afastamento (o defeito
 ## antigo do chest_close era 0,209 m), peito tocando a peça ao longo do decote.
 ##
+## RE-AIM (ciclo 5, "Fidelidade V30", sobre o GLB reparado, 3803e24):
+## a mira do 1c32d4f flutuava (haste->pele mín 104,7 mm no palco) porque
+## foi posicionada contra o skinning quebrado do bind v3. Re-mirada no
+## palco Godot (titjob_solve2.gd): ponta na fenda 70 mm abaixo do meio
+## dos seios (-0,005, 1,325, 0,122), haste inclinada 42° para trás no
+## plano sagital (base avança para a pelve dele; vertical é impossível:
+## a haste atravessaria a barriga). Ponta erro 1,3 mm, direção 0,00°,
+## base->pelve dele 55,5 mm, bolas na base (0,0 mm). Só o `root` do
+## PENIS_BASE_POSE mudou (rot + pos); DEF-Bone escala e resto intactos.
+##
 ## FUSÃO (ciclo 3, agente titjob-fusion): este arquivo funde o .gd do c22f1a2
 ## (peito + fluido, absoluto-v3) com o da pose2 (mãos corrigidas, delta).
 ## Os dois .gd NÃO eram a mesma pose em quadros diferentes — eram a mesma pose
@@ -91,7 +101,7 @@ const CYCLE_PERIOD := 1.0 / CYCLE_HZ
 ## TODO: postura medida no foco (mundo, metros).
 const HIPS_POS := Vector3(0.000000, 1.050000, -0.069000)
 const HEAD_POS := Vector3(0.000000, 1.581000, -0.025000)
-const PENIS_TIP := Vector3(-0.006000, 1.322000, -0.058000)
+const PENIS_TIP := Vector3(-0.005190, 1.324878, 0.121703)
 const CAMERA_POS := Vector3(0.000000, 1.450000, 1.150000)
 
 ## O corpo NÃO se move no foco (só as mãos bombeiam, via sample()).
@@ -685,7 +695,7 @@ const PENIS_BASE_POSE := {
 	"ORG-Bone.001": {"rot": Quaternion(0.000000, -0.041011, 0.000000, 0.999159), "pos": Vector3(0.000000, 0.113794, 0.000000), "scale": Vector3(1.107371, 1.669326, 0.993004)},
 	"ORG-Bone.002": {"rot": Quaternion(0.000000, 0.016629, 0.000000, 0.999862), "pos": Vector3(0.000000, 0.134245, 0.000000), "scale": Vector3(1.212426, 0.722792, 1.161218)},
 	"balls.bone": {"rot": Quaternion(0.998003, -0.000289, -0.002233, -0.063125), "pos": Vector3(0.157182, -0.293933, 0.110876), "scale": Vector3(1.000017, 1.000491, 1.000211)},
-	"root": {"rot": Quaternion(-0.017265, -0.054786, -0.134444, 0.989255), "pos": Vector3(-0.057309, 3.631450, 0.511970), "scale": Vector3(1.134708, 1.024325, 1.022447)},
+	"root": {"rot": Quaternion(-0.403329, -0.120708, -0.122189, 0.898791), "pos": Vector3(-0.071574, 3.097297, 0.319457), "scale": Vector3(1.134708, 1.024325, 1.022447)},
 	"tweak_Bone": {"rot": Quaternion(0.000007, 0.000345, -0.000210, 1.000000), "pos": Vector3(-0.000000, -0.000000, -0.000000), "scale": Vector3(0.999950, 0.999950, 0.999950)},
 	"tweak_Bone.001": {"rot": Quaternion(0.000097, 0.000000, 0.000556, 1.000000), "pos": Vector3(-0.000000, 0.000000, -0.000000), "scale": Vector3(0.999992, 1.000011, 1.000000)},
 	"tweak_Bone.002": {"rot": Quaternion(-0.000000, 0.000001, -0.000008, 1.000000), "pos": Vector3(0.000000, -0.000000, 0.000000), "scale": Vector3(0.999950, 0.999950, 0.999950)},

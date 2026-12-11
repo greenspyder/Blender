@@ -206,7 +206,18 @@ const HIBANA_ANCHORS:={
 	"anal":Vector3(0.,.032,.044),
 	"breast_l":Vector3(-.085,.167,.102),
 	"breast_r":Vector3(.085,.167,.102),
-	"breast":Vector3(0.,.167,.102),
+	# Re-derivada (ciclo 5, "Fidelidade V30", GLB reparado, 3803e24):
+	# fundo da fenda, método VVAL16 §4 (média dos 5 verts |x|<20, y
+	# meio-30..meio+50, z máx), mundo (-0,0019; 1,4037; 0,1334) m, NN 3,9 mm.
+	# Quadro do JOGO (anchor() resolve "breast" via role "chest" =
+	# DEF-spine.002, base completa, rig/hibana.tres:14) — o valor medido
+	# em .003 ortonormalizado (0,0052; 0,1586; 0,0657) NÃO pode ser adotado
+	# cru: aplicado em .002 cai em (0,0014; 1,2117; 0,1352), NN 13,7 mm.
+	# Lateral à polilinha da haste 79,7 mm (FAIL <20): estrutural — a ponta
+	# fica 70 mm abaixo do meio dos seios por desenho, e a haste termina
+	# abaixo do fundo; o 2,9 mm do VVAL16 §5.2 era artefato da diagonal
+	# root->base do posicionamento quebrado. Ver scratch/titjob-reaim/.
+	"breast":Vector3(.0052,.2144,-.0918),
 	"glute_l":Vector3(-.090,-.030,-.019),
 	"glute_r":Vector3(.090,-.030,-.019),
 }
