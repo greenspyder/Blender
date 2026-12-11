@@ -180,6 +180,22 @@ const BURNICE_ANCHORS:={
 # no GLB d5d072f (pós-bake): (0, -0.0297, 0.1381) em unidades de perna.
 # O valor anterior (0, .044, .098) vinha do GLB pré-bake e caía 69 mm
 # acima e 38 mm atrás da boca — a peça não alcançava a boca no oral.
+# Âncora vaginal POR POSE (decisão do dono, 2026-12-11; medida sobre o
+# Fix A, remoto 1b70723, ciclo 5 "Fidelidade V30", V-VAL-16 por pose):
+# a âncora adotada é ESTE MESMO local em todas as cinco poses vaginais
+# (ass/ride/boner/cum/amazon) — o valor não muda por pose, e sim a
+# comprovação: ride/ass engajam nele (ponta +12 a +17 mm dentro do canal,
+# perp ≤ 3,1 mm, pen ~0; patch a 1,4 mm na ride); cum tem a ponta sobre
+# o eixo dele (perp 2,9 mm) e o patch a 0,4 mm (âncora dumpada); boner e
+# amazon não têm a peça engajada nele hoje (boner sem mira; amazon com o
+# tracking invalidado pelo Fix A), mas ele segue o mais próximo do patch
+# (13,0 mm na amazon) e do caminho da ponta em ambas. Os ótimos NN por
+# pose do V-VAL-16 foram REFUTADOS como âncoras: caem 82–96 mm deste
+# local, 69–105 mm do patch e 69–109 mm da ponta, 40–100 mm fora do eixo
+# do canal — são pontos de pele do períneo/coxa, não a abertura (o NN
+# sozinho não fixa a anatomia, V-VAL-16 §1.4). A mira do cum foi
+# re-solvida contra esta âncora (hibana_cum.gd, penis_track constante).
+# Medições e renders: phase-2-2/scratch/vval16-per-pose-anchors/.
 const HIBANA_ANCHORS:={
 	"oral":Vector3(0.,-.030,.138),
 	"vaginal":Vector3(0.,-.033,.054),

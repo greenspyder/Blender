@@ -706,6 +706,36 @@ func penis_base_pose() -> Dictionary:
 	return PENIS_BASE_POSE
 
 
+## Re-mira estatica da peca (cum, ciclo 5 Fidelidade V30, V-VAL-16 por pose):
+## o corpo e congelado (BODY_FROZEN), entao o acompanhamento e constante.
+## Ancora vaginal adotada para o cum: HIBANA_ANCHORS["vaginal"]
+## (0, -0.033, 0.054) — a re-medicao sobre o Fix A (1b70723) refutou o
+## otimo NN por pose do V-VAL-16 (0.0043, 0.0653, 0.0471): ele cai 92,4 mm
+## da ancora do jogo, 99,5 mm do patch e 109,3 mm da ponta, 86,2 mm fora
+## do eixo do canal — e um ponto de pele do perineo, nao a abertura. A
+## ancora do jogo e a que marca a abertura no cum: a ponta esta sobre o
+## eixo do canal (perp 2,9 mm) e o patch desenhado esta a 0,4 mm dela
+## (ancora dumpada, com escala); a ponta so fica 27,3 mm aquem dela.
+## Solucao em malha fechada (clipr_solve.gd, alvo = ancora + 15 mm ao
+## longo do canal, erro 2,2 mm, lateral 12,4 mm): rotacao MUNDO do root
+## + escala do DEF-Bone, constantes (a pose nao tem ciclo). Antes (estado
+## real do jogo): ponta 27,5 mm da ancora, axial -27,3 mm (fora), lateral
+## 105,8 mm no metodo antigo / 27,5 mm ponta->ancora aqui; pen 9,1 mm.
+## A escala cai de 1,27 (re-aim, 6298233) para 1,08 — o Fix A trouxe a
+## pelve ate a peca, entao a mira compra menos alcance com gordura.
+const TRACK_S := {"c": 1.0815, "amp": 0.0, "peak": 0.0}
+const TRACK_RX := {"c": -0.0043, "amp": 0.0, "peak": 0.0}
+const TRACK_RY := {"c": 0.1025, "amp": 0.0, "peak": 0.0}
+const TRACK_RZ := {"c": 0.0844, "amp": 0.0, "peak": 0.0}
+
+
+## Acompanhamento da peca no tempo t: {"scale": float, "rot": Vector3
+## (vetor de rotacao em radianos, quadro mundo), "pos": Vector3 (m)}.
+## Constante: o corpo do cum e congelado.
+func penis_track(t: float) -> Dictionary:
+	return {"scale": TRACK_S["c"], "rot": Vector3(TRACK_RX["c"], TRACK_RY["c"], TRACK_RZ["c"]), "pos": Vector3.ZERO}
+
+
 func male_base_pose() -> Dictionary:
 	return MALE_BASE_POSE
 
