@@ -874,10 +874,29 @@ func male_shift() -> Vector3:
 ## ph4 pedindo rotacao (nao comprimento: s 1,303->1,274). Grade densa
 ## verificada: s em [0,553; 1,682], rot_z em [-0,979; -0,276] — sem
 ## extrapolacao nem batida no clamp [0,5; 1,7].
-const TRACK_S := {"c": 1.0820, "amp": 0.5644, "peak": 0.5642, "amp2": 0.0366, "peak2": 0.0490}
-const TRACK_RX := {"c": -0.1442, "amp": 0.1053, "peak": 0.5657}
-const TRACK_RY := {"c": -0.0615, "amp": 0.0518, "peak": 0.5661}
-const TRACK_RZ := {"c": -0.5515, "amp": 0.3515, "peak": 0.5228, "amp2": 0.0760, "peak2": 0.2722}
+## V-VAL-17c: movimento do masculino por fase (male_track, abaixo) + re-ajuste
+## do tracking sobre a nova geometria em 4 iteracoes ace (v17c_fit2h.py,
+## v17c_fit2h_tilt.py e o modo hibrido). A 1a (alvo ancora + 10 mm) mostrou
+## que o movimento sozinho NAO baixa o tilt — o tracking e malha aberta e
+## a ponta acompanha a base (tilt ph0 26,2 deg em m1). A 2a muda o alvo:
+## a ponta vai para o raio que sai da base a tau graus da vertical (tau =
+## min(angulo ancora-base, 15 deg)), 10 mm alem da projecao axial da
+## ancora. A fonte autoriza: no Blender a abertura fica 27-40 mm lateral
+## ao eixo da peca e a peca aponta quase vertical (aim 3,0 deg em ph0) —
+## a peca NAO aponta para a abertura. Mas no topo do quique o tilt de
+## 15 deg e a folga(tangente) >= 0 sao incompativeis com s <= 1,7 (a
+## tangente esta ~65 deg fora do eixo): o estado final e HIBRIDO — ph0
+## no raio de 15 deg (slack 14 mm) e ph1-ph4 no alvo classico
+## (ancora + 10 mm ao longo da tangente). A correcao pediu RX/RY tambem
+## (residuo rot_x 0,091 rad em ph0 — 3x o do 17b, que os deixou fixos):
+## os 4 canais passam a ter 1o+2o harmonicos (variante B).
+## Grade densa verificada (estado final): s em [0,687; 1,606], rot_z em
+## [-0,790; -0,253], rot_x em [-0,245; +0,014], rot_y em [-0,126; +0,016]
+## — sem batida no clamp [0,5; 1,7], sem oscilacao entre fases.
+const TRACK_S := {"c": 1.1167, "amp": 0.4592, "peak": 0.5563, "amp2": 0.0305, "peak2": 0.0426}
+const TRACK_RX := {"c": -0.1133, "amp": 0.0703, "peak": 0.5323, "amp2": 0.0766, "peak2": 0.3981}
+const TRACK_RY := {"c": -0.0515, "amp": 0.0443, "peak": 0.5377, "amp2": 0.0370, "peak2": 0.3895}
+const TRACK_RZ := {"c": -0.4999, "amp": 0.2685, "peak": 0.5091, "amp2": 0.0220, "peak2": 0.2546}
 
 
 func penis_track(t: float) -> Dictionary:
@@ -889,6 +908,39 @@ func penis_track(t: float) -> Dictionary:
 		TRACK_RZ["c"] + _chan(phase, TRACK_RZ["amp"], TRACK_RZ["peak"]) + _chan2(phase, TRACK_RZ["amp2"], TRACK_RZ["peak2"])
 	)
 	return {"scale": s, "rot": rot, "pos": Vector3.ZERO}
+
+
+## Movimento do masculino por fase (V-VAL-17c): a fonte (pen_base = pelve
+## dele, 0,0 mm da base da peca no game) sobe 48,9 mm no ciclo no Blender
+## (f680-f699, medido aqui — o "~49 mm" do V-VAL-17 confere; male_spine
+## 45,7 mm). Ajuste 1o+2o harmonicos por eixo, mesma forma de _chan/_chan2,
+## zerado na media das 5 fases-sonda: a media estatica continua sendo o
+## male_shift do V-VAL-17. Y e 1o harmonico quase puro (amp 24,1 mm, pico
+## em 0,60; residuo max 0,4 mm no ajuste de 20 quadros); X/Z sao desvios
+## de 4-6 mm (residuo max 5,0/2,0 mm). O palco aplica como translacao de
+## no em quadro mundo, junto com o male_shift, ao masculino E a peca —
+## a peca continua presa a pelve dele. Efeito esperado: a base desce
+## 24 mm em ph0 (e sobe 19 mm em ph3), entao o vetor base->ancora fica
+## mais vertical no fundo e o tilt ph0 cai; o preco e alcance (s sobe
+## em ph0, desce em ph2/ph3) — o tracking foi re-ajustado sobre a nova
+## geometria em 4 iteracoes ace (v17c_fit2h.py, depois v17c_fit2h_tilt.py
+## com alvo de tilt e o modo hibrido; os 4 canais com 1o+2o harmonicos,
+## variante B). Medido: o movimento sozinho NAO baixa o tilt (m1: ph0
+## continua 26,2 deg — o tracking e malha aberta, a ponta acompanha a
+## base); o que baixa o tilt e o re-ajuste com o alvo de tilt sobre a
+## nova geometria (m7: ph0 15,4 deg).
+const TRACK_MALE_X := {"c": 0.000316, "amp": 0.004428, "peak": 0.100000, "amp2": 0.003091, "peak2": 0.200000}
+const TRACK_MALE_Y := {"c": -0.004637, "amp": 0.024080, "peak": 0.600000, "amp2": 0.000160, "peak2": 0.700001}
+const TRACK_MALE_Z := {"c": -0.000818, "amp": 0.005472, "peak": 0.600000, "amp2": 0.001383, "peak2": 0.700000}
+
+
+func male_track(t: float) -> Vector3:
+	var phase: float = cycle_phase(t)
+	return Vector3(
+		TRACK_MALE_X["c"] + _chan(phase, TRACK_MALE_X["amp"], TRACK_MALE_X["peak"]) + _chan2(phase, TRACK_MALE_X["amp2"], TRACK_MALE_X["peak2"]),
+		TRACK_MALE_Y["c"] + _chan(phase, TRACK_MALE_Y["amp"], TRACK_MALE_Y["peak"]) + _chan2(phase, TRACK_MALE_Y["amp2"], TRACK_MALE_Y["peak2"]),
+		TRACK_MALE_Z["c"] + _chan(phase, TRACK_MALE_Z["amp"], TRACK_MALE_Z["peak"]) + _chan2(phase, TRACK_MALE_Z["amp2"], TRACK_MALE_Z["peak2"])
+	)
 
 
 func male_base_pose() -> Dictionary:

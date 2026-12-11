@@ -1055,6 +1055,19 @@ func _drive_motion() -> void:
 		if pdef_idx >= 0 and trk.has("scale"):
 			var pbase_def: Dictionary = _penis_base_pose.get("DEF-Bone", {})
 			_penis_skeleton.set_bone_pose_scale(pdef_idx, pbase_def.get("scale", Vector3.ONE) * float(trk["scale"]))
+	# Movimento do masculino por fase (V-VAL-17c, amazon): a pelve dele
+	# sobe/desce com o ciclo (fonte: pen_base no Blender, 48,9 mm de
+	# curso). Translacao de NO em quadro mundo, igual ao male_shift —
+	# move o masculino E a peca juntos, entao a peca continua presa a
+	# pelve dele. So a amazon fornece male_track(); as demais poses nao
+	# sao tocadas.
+	if _pose.has_method("male_track") and _male_model != null and _penis != null:
+		var moff: Vector3 = _pose.male_track(_time)
+		var mshift := Vector3.ZERO
+		if _pose.has_method("male_shift"):
+			mshift = _pose.male_shift()
+		_male_model.transform = Transform3D(Basis.IDENTITY, mshift + moff)
+		_penis.transform = Transform3D(Basis.IDENTITY, mshift + moff)
 	# Fluido (blow: sample() + corpo congelado em f694 — o fluido usa o
 	# frame linear, não o loop, então cresce uma vez e fica).
 	if _fluid != null and _pose.has_method("frame_for_time"):
