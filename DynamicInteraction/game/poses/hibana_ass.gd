@@ -105,6 +105,10 @@ const BASE_PHASE := 0.5
 func _chan(phase: float, amp: float, peak: float) -> float:
 	return amp * cos(TAU * (phase - peak))
 
+## 2o harmonico do ciclo (V-VAL-17b): periodo 0,5 de fase.
+func _chan2(phase: float, amp: float, peak: float) -> float:
+	return amp * cos(TAU * 2.0 * (phase - peak))
+
 func _chan_dev(phase: float, amp: float, peak: float) -> float:
 	return _chan(phase, amp, peak) - _chan(BASE_PHASE, amp, peak)
 
@@ -626,6 +630,38 @@ const PENIS_BASE_POSE := {
 	"tweak_Bone.003": {"rot": Quaternion(0.000000, 0.000000, 0.000000, 1.000000), "pos": Vector3(0.000000, 0.138604, 0.000000), "scale": Vector3(1.000000, 1.000000, 1.000000)},
 }
 
+
+## Acompanhamento por fase da peca (V-VAL-17 re-solve2 sobre o Fix A
+## 7e38a14, ciclo 3 Fidelidade V30): o Fix A desceu a pelve dela ~105 mm
+## e moveu a ancora verdadeira 124,0 mm (ride t=0 [33,8; 541,3; -59,6] ->
+## [32,0; 436,3; 6,3]); as constantes re-aim antigas miravam um alvo que
+## nao existe mais ali (ponta travada 114-116 mm da abertura). Re-solve em
+## malha fechada por fase (clipr_solve.gd, alvo = ancora verdadeira + 15 mm
+## ao longo do canal, erro <0,5 deg e <2 mm em 5 fases-sonda): rotacao MUNDO
+## do root + escala do DEF-Bone, ajuste 1o+2o harmonicos (residuo 0 nas
+## fases-sonda por construcao; 1o harmonico so deixava residuo ate 0,029 rad
+## em RZ). ABSOLUTO (via _chan/_chan2), como o amztrack: a PENIS_BASE_POSE
+## nao e a mira neutra. Grade densa verificada: s em [0.699; 0.846], sem batida no clamp
+## [0,5; 1,7]. O masculino nao se move. Escala < 1 no meio do ciclo: a
+## ancora vem ate a peca quando ela desce no quique (ride s 0,62 em t=0,8;
+## ass s 0,70 em t=0,667/1,0) — a peca encurta em vez de engrossar.
+const TRACK_S := {"c": 0.7576, "amp": 0.0736, "peak": 0.0007, "amp2": 0.0148, "peak2": 0.0004}
+const TRACK_RX := {"c": 0.0343, "amp": 0.2825, "peak": 0.0010, "amp2": 0.0134, "peak2": 0.7508}
+const TRACK_RY := {"c": 0.0169, "amp": 0.0487, "peak": 0.9961, "amp2": 0.0017, "peak2": 0.2483}
+const TRACK_RZ := {"c": -0.0423, "amp": 0.0663, "peak": 0.4896, "amp2": 0.0023, "peak2": 0.9937}
+
+
+## Acompanhamento da peca no tempo t: {"scale": float, "rot": Vector3
+## (vetor de rotacao em radianos, quadro mundo), "pos": Vector3 (m)}.
+func penis_track(t: float) -> Dictionary:
+	var phase: float = cycle_phase(t)
+	var s: float = clampf(TRACK_S["c"] + _chan(phase, TRACK_S["amp"], TRACK_S["peak"]) + _chan2(phase, TRACK_S["amp2"], TRACK_S["peak2"]), 0.5, 1.7)
+	var rot := Vector3(
+		TRACK_RX["c"] + _chan(phase, TRACK_RX["amp"], TRACK_RX["peak"]) + _chan2(phase, TRACK_RX["amp2"], TRACK_RX["peak2"]),
+		TRACK_RY["c"] + _chan(phase, TRACK_RY["amp"], TRACK_RY["peak"]) + _chan2(phase, TRACK_RY["amp2"], TRACK_RY["peak2"]),
+		TRACK_RZ["c"] + _chan(phase, TRACK_RZ["amp"], TRACK_RZ["peak"]) + _chan2(phase, TRACK_RZ["amp2"], TRACK_RZ["peak2"])
+	)
+	return {"scale": s, "rot": rot, "pos": Vector3.ZERO}
 
 func penis_base_pose() -> Dictionary:
 	return PENIS_BASE_POSE
