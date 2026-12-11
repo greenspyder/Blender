@@ -202,7 +202,13 @@ const NIPPLE_ALBEDO_SCALE := Vector3(0.50, 0.30, 0.45)
 ## (215,167,138) no close / (202,157,130) no front, R-G 45-48 — tom de
 ## pele, não mais tubo branco. A glande (skin.coc.tip.002, rosa) NÃO é
 ## tocada: ela já lê rosa (233,193,200, R-G 40) e fica intacta.
-const PIECE_ALBEDO_SCALE := Vector3(0.70, 0.46, 0.36)
+## LOTE 1 (male-body-audit): a haste segue a referência da ANIMAÇÃO
+## (V30, ato 5: peça branca/creme — f_080 haste sRGB (195,155,154),
+## R-G 40, junto à pele dos seios), não o tom da pele dela nem o tom
+## dele. Escala (1,15, 0,74, 0,61) = alvo linear (0,929, 0,509, 0,322)
+## / base da haste (0,805, 0,690, 0,524); verificar nos pixels do close
+## do titjob contra o f_080. Glande continua intocada.
+const PIECE_ALBEDO_SCALE := Vector3(1.15, 0.74, 0.61)
 ## Pele/roupa do masculino (M-BODY-2/M-BODY-3, "Fidelidade V30"): o D-N4
 ## só rodava nela — a pele dele ficou no bege pálido exportado
 ## (skin.*.sam linear 0,866/0,744/0,563) e a calça no cinza-claro
@@ -212,6 +218,11 @@ const PIECE_ALBEDO_SCALE := Vector3(0.70, 0.46, 0.36)
 ## x SKIN_ALBEDO_SCALE). Roupa: carvão sRGB ~#2E2E33. O tecido principal
 ## da calça é o clothes.027 (2949 verts; linear 0,255), não o clothes.010
 ## (45 verts, detalhe) — medido nos primitivos do male.glb.
+## PELE DELE NÃO CLAREADA (decisão do dono, 2026-12-11 15:25): o tom
+## escuro dele fica como está (até mais escuro, se quiser) — cancela o
+## follow-up de re-calibração do §6 da auditoria masculina. As escalas
+## abaixo são as do HEAD 110d5eb, intocadas; o tom escuro dele NÃO é
+## defeito e não se mede contra o tom novo dela.
 const MALE_SKIN_ALBEDO_SCALE := Vector3(0.65, 0.43, 0.34)
 const MALE_SKIN_SHADOW_ALBEDO_SCALE := Vector3(0.80, 0.68, 0.62)
 const MALE_CLOTHES_DARK_SCALE := Vector3(0.055, 0.05, 0.055)
