@@ -151,6 +151,22 @@ var _clothes_meshes: Array[MeshInstance3D] = []
 ## lilás. Escalas medidas nos renders v30fix_ (base front OFF #D9B59B vs
 ## rear OFF #A78B79 — o tom depende do ângulo, V-VAL-22).
 const SKIN_ALBEDO_SCALE := Vector3(0.80, 0.68, 0.62)
+## Pele do CORPO (skin.001, body_011/dress_001) — D-N4 REVISADO
+## (decisão do dono, 2026-12-11 10:31): o corpo acompanha o tom do
+## rosto, não o moreno do V30 ("pode deixar a personagem mais branca,
+## da forma que o rosto está"). Medido no HEAD ec31b54 (renders
+## pv32_base_after_off_face2.png, scratch/skin-tone-face): o rosto
+## renderiza (255,202,170) e o corpo, no MESMO quadro, (208,162,134)
+## — os materiais são IDÊNTICOS (skin.001 = skin.face.003, albedo
+## efetivo sRGB 0,776/0,599/0,473; a frente do rosto é skin.face.003,
+## provado por ID de material — a textura skin.face.002 NÃO cobre o
+## rosto). A diferença é luz/geometria (chave de cima + inclinação da
+## testa + especular no close), não albedo. A escala leva o corpo ao
+## tom renderizado do rosto no enquadramento do close (razão linear
+## G 1,60 / B 1,69 / R 1,65 — R estimado pela média, clipado em 255):
+## (0,80*1,65, 0,68*1,60, 0,62*1,69) = (1,32, 1,09, 1,05). O rosto
+## NÃO muda (mantém SKIN_ALBEDO_SCALE); o mamilo mantém a sua escala.
+const BODY_SKIN_ALBEDO_SCALE := Vector3(1.32, 1.09, 1.05)
 const HAIR_ALBEDO_SCALE := Vector3(0.82, 0.52, 0.85)
 ## Mamilo/auréola (V-VAL-26, aparência — "Fidelidade V30"): o albedo
 ## exportado é rosa claro (skin.nipple.005 linear 0,884/0,550/0,616) e,
@@ -1672,7 +1688,11 @@ func _override_skin_hair_albedo() -> void:
 			var nm := String(mat.resource_name)
 			var scale := Vector3.ZERO
 			var textured := false
-			if nm == "skin.001" or nm == "skin.face.003" or nm == "skin.face.004" or nm == "skin.lips":
+			if nm == "skin.001":
+				# Corpo: tom do rosto (D-N4 revisado, ver BODY_SKIN_ALBEDO_SCALE).
+				scale = BODY_SKIN_ALBEDO_SCALE
+				n_skin += 1
+			elif nm == "skin.face.003" or nm == "skin.face.004" or nm == "skin.lips":
 				scale = SKIN_ALBEDO_SCALE
 				n_skin += 1
 			elif nm == "skin.face.002":
