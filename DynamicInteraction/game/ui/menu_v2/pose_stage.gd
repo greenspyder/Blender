@@ -433,6 +433,12 @@ func _setup(pose_id: String, script_path: String) -> void:
 	# esticadas pelas mesmas escalas da cabeca; o corretivo remove so
 	# a componente de estiramento (.005/.006), o rosto fica ~intacto.
 	_apply_hair_front_fix()
+	# Peito centro/underbust (F1e): corretivo por pose desenhado em
+	# espaco posado (suavizacao Taubin sobre a superficie posada) e
+	# convertido para delta de repouso via J^-1 do skinning da pose
+	# (chest_corrective_<pose>.json, mesmo molde do cabelo). So pele
+	# (body_011 superficies 0/2/3); forma grossa intacta.
+	_apply_chest_fix()
 	# Aparência "Fidelidade V30": albedo de pele/cabelo, sapatos fora,
 	# enrolamento dos dedos. Depois da base (usa o modelo + a pose).
 	_apply_appearance_fixes()
@@ -737,6 +743,114 @@ func _apply_hair_front_fix() -> void:
 				fixed.surface_set_name(ns, nm)
 		mi.mesh = fixed
 	print("[PoseStage] hair front fix aplicado (%s): %d verts, %d sem delta" % [_pose_id, applied, missed])
+
+
+## Peito centro/underbust (F1e): corretivo por pose em espaco de repouso
+## (chest_corrective_<pose>.json, mesmo formato/chave por posicao do
+## corretivo de cabelo). O delta foi desenhado em espaco POSADO
+## (suavizacao Taubin ponderada por 1/aresta sobre a superficie posada
+## de cada pose, centro/underbust, flanco -> 0, folha upper-inner fora
+## para nao expor rabiscos de lineart) e convertido por vertice
+## resolvendo (soma w_j A_j) d_rest = d_posed (residuo max 0,005 mm;
+## J bem-condicionado no peito nas 7 poses). Diferenca para o cabelo:
+## as normais dos verts tocados (+ vizinhos) sao recalculadas
+## (area-weighted, como as do GLB) — sem isso o sombreado do vinco
+## persiste mesmo com a geometria lisa. Malha duplicada, como os
+## outros corretivos; blend shapes/materiais/nomes preservados.
+func _apply_chest_fix() -> void:
+	if _model == null:
+		return
+	var path := "res://ui/menu_v2/chest_corrective_%s.json" % _pose_id
+	if not FileAccess.file_exists(path):
+		return
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+	var meshes: Dictionary = data.get("meshes", {})
+	if meshes.is_empty():
+		return
+	var applied := 0
+	var missed := 0
+	for node in _model.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if mi == null or mi.mesh == null:
+			continue
+		var entry: Dictionary = {}
+		for key in meshes.keys():
+			if String(mi.name).contains(String(key)):
+				entry = meshes[key]
+				break
+		if entry.is_empty():
+			continue
+		var src := mi.mesh as ArrayMesh
+		if src == null or src.get_surface_count() == 0:
+			continue
+		var deltas := {}
+		for surf_entry in entry.get("surfaces", []):
+			var sidx := int(surf_entry.get("surface", -1))
+			if sidx < 0 or sidx >= src.get_surface_count():
+				continue
+			var per_pos := {}
+			for v in surf_entry.get("verts", []):
+				var k := Vector3i(int(v[0]), int(v[1]), int(v[2]))
+				per_pos[k] = Vector3(float(v[3]), float(v[4]), float(v[5])) * 0.0001
+			deltas[sidx] = per_pos
+		if deltas.is_empty():
+			continue
+		var fixed := ArrayMesh.new()
+		for b in src.get_blend_shape_count():
+			fixed.add_blend_shape(src.get_blend_shape_name(b))
+		for s in src.get_surface_count():
+			var arrays: Array = src.surface_get_arrays(s)
+			if arrays.is_empty():
+				continue
+			if deltas.has(s):
+				var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+				var per_pos: Dictionary = deltas[s]
+				var touched := PackedByteArray()
+				touched.resize(verts.size())
+				for vi in verts.size():
+					var v := verts[vi]
+					var k := Vector3i(roundi(v.x * 10000.0), roundi(v.y * 10000.0), roundi(v.z * 10000.0))
+					if per_pos.has(k):
+						verts[vi] = v + per_pos[k]
+						touched[vi] = 1
+						applied += 1
+					else:
+						missed += 1
+				arrays[Mesh.ARRAY_VERTEX] = verts
+				# Normais recalculadas (area-weighted) nos tocados+vizinhos.
+				var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+				var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+				if not normals.is_empty() and not index.is_empty():
+					var acc := PackedVector3Array()
+					acc.resize(verts.size())
+					var near := PackedByteArray()
+					near.resize(verts.size())
+					var t := 0
+					while t + 2 < index.size():
+						var a := index[t]
+						var b := index[t + 1]
+						var c := index[t + 2]
+						var cr := (verts[c] - verts[a]).cross(verts[b] - verts[a])
+						acc[a] += cr
+						acc[b] += cr
+						acc[c] += cr
+						if touched[a] or touched[b] or touched[c]:
+							near[a] = 1
+							near[b] = 1
+							near[c] = 1
+						t += 3
+					for vi in verts.size():
+						if near[vi] and acc[vi].length_squared() > 0.0:
+							normals[vi] = acc[vi].normalized()
+					arrays[Mesh.ARRAY_NORMAL] = normals
+			fixed.add_surface_from_arrays(src.surface_get_primitive_type(s), arrays, src.surface_get_blend_shape_arrays(s))
+			var ns := fixed.get_surface_count() - 1
+			fixed.surface_set_material(ns, src.surface_get_material(s))
+			var nm := src.surface_get_name(s)
+			if nm != "":
+				fixed.surface_set_name(ns, nm)
+		mi.mesh = fixed
+	print("[PoseStage] chest fix aplicado (%s): %d verts, %d sem delta" % [_pose_id, applied, missed])
 
 
 ## Poses ajoelhadas/supinas: o corpo apoia no chão (joelhos, canelas,
