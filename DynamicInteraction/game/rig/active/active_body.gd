@@ -54,6 +54,20 @@ const GRAVITY_COMP_COP_MARGIN:=0.01
 const GRAVITY_COMP_COP_LATERAL:=0.5
 const GRAVITY_COMP_CONTACT:=0.05
 const GRAVITY_COMP_SHIN_CONTACT:=0.10
+## Hibrido (ciclo 6, incremento 1): fatores da mola ANGULAR, so com
+## profile.gravity_comp_erect. Tronco historico (lombar 6, peito 192,
+## cabeca 6, superior 10): sem eles o tracking era 19,39 graus; com
+## eles + feed-forward ereto, 3,06 graus. Re-derivado 2026-12-12
+## sobre 919403e (sonda probe_hybrid, base): o "superior" cobre a
+## cadeia do braco e da perna a x24 e o pe a x48 -- so tronco+upper
+## assentava antebraco/palma a 4,9 graus (s=1) e a perna colapsava a
+## 21 graus a s=0,6. Resultado: max 2,73 graus (s=1), 7,44 (s=0,6).
+## So a mola angular escala (k_ang = k*fator, d_ang = 2*sqrt(k_ang)*damping); a mola
+## linear (posicao da origem) fica intacta -- e ela, nao esta, que
+## limita o empurrao (1,36 cm vs 3 cm, insensivel ao fator do peito
+## x24..x192; investigacao do incremento 2). Flag desligado = fator 1
+## para todos os papeis (comportamento atual byte a byte no calculo).
+const TRUNK_SPRING_FACTORS:={"lumbar":6.,"chest":192.,"head":6.,"upper_l":24.,"upper_r":24.,"fore_l":24.,"fore_r":24.,"palm_l":24.,"palm_r":24.,"thigh_l":24.,"thigh_r":24.,"shin_l":24.,"shin_r":24.,"foot_l":48.,"foot_r":48.}
 ## Telemetria do ultimo `drive()`: torque aplicado por papel e se o
 ## teto cortou. Nao entra em `applied_torque` (o `postural_memory`
 ## usa aquele dicionario como medidor de saturacao da mola).
@@ -360,7 +374,12 @@ func drive(dt:float,stance:Dictionary,support_fraction:float=1.,reference_streng
    inverse_inertia=Basis(inverse_inertia.x+other.x,inverse_inertia.y+other.y,inverse_inertia.z+other.z)
   var torque:=Vector3.ZERO
   if absf(inverse_inertia.determinant())>0.000001:
-   torque=inverse_inertia.inverse()*((rot*k-spin*d)/(1.+d*dt+k*dt*dt))
+   var k_ang:=k
+   var d_ang:=d
+   if profile.gravity_comp_erect and TRUNK_SPRING_FACTORS.has(role):
+    k_ang=k*float(TRUNK_SPRING_FACTORS[role])
+    d_ang=2.*sqrt(k_ang)*settings.damping[g]
+   torque=inverse_inertia.inverse()*((rot*k_ang-spin*d_ang)/(1.+d_ang*dt+k_ang*dt*dt))
    torque=torque.limit_length(settings.max_torque[g]*authority)
   if parent!=null and held_in_air:
    var lever:Vector3=b.global_position-physical_pose(role).origin
@@ -597,11 +616,29 @@ func _gravity_compensation()->void:
  # regressao de port-33 (observacao 18, postural 28) era o
  # artefato 16x; a 1x o efeito e menor mas ainda liquido
  # negativo. Ver PORT_IMPLEMENTATION.md.
- return
+ # Hibrido (ciclo 6, incremento 1): o ramo ereto volta atras do flag
+ # profile.gravity_comp_erect (padrao falso; so a Hibana liga). Na
+ # Hibana em pe (pose base, alvo = render de repouso) ele e o que
+ # leva o tracking de 19,39 para 3,06 graus junto dos
+ # TRUNK_SPRING_FACTORS. A regressao medida acima foi na BUBUROSTO
+ # (flag desligado nela: ramo continua morto). O ramo de perna ereta
+ # abaixo continua NAO portado nos dois casos.
+ if not profile.gravity_comp_erect:
+  return
  # Juntas do tronco: cada uma segura a subarvore filha.
- for child in ["lumbar","chest","head","upper_l","upper_r","fore_l","fore_r"]:
+ for child in ["lumbar","chest","head"]:
   var parent:String=profile.PARENTS[child]
   var g:=_gravity_moment(_joint_point(child),_subtree_roles(child))*GRAVITY_COMP_GAIN
+  _apply_load_torque(parent,child,-g)
+ # Bracos: feed-forward so da fracao que a mola linear NAO levanta.
+ # A mola linear aplica weight_assist*gain do peso para cima em cada
+ # corpo; compensar o momento gravitacional inteiro por cima disso
+ # sobrecompensa e a mao sobe 12 cm (antebraco 46 graus, medido).
+ # Fracao restante = 1 - weight_assist*gain (s=1: 0,28; s=0,6: 0,57).
+ for child in ["upper_l","upper_r","fore_l","fore_r"]:
+  var parent:String=profile.PARENTS[child]
+  var share:=clampf(1.-settings.weight_assist*clampf(float(gain.get(child,1.)),0.,1.),0.,1.)
+  var g:=_gravity_moment(_joint_point(child),_subtree_roles(child))*GRAVITY_COMP_GAIN*share
   _apply_load_torque(parent,child,-g)
  # Quadris: metade do tronco cada.
  for side in ["l","r"]:

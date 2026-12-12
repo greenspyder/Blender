@@ -56,6 +56,13 @@ var add_legacy_rose_bones:bool:
 ## como a BUBUROSTO.
 @export var front_sign:=0.
 @export var muscle_settings:Resource
+## Hibrido (ciclo 6, incremento 1): liga o feed-forward de gravidade do
+## tronco ereto + fatores de mola angular do tronco no ActiveBody.
+## Padrao falso: V1/BUBUROSTO/Burnice inalterados por construcao; so o
+## perfil da Hibana liga (hibana.tres). Sem o hibrido ligado no palco,
+## o flag sozinho nao muda o visual das poses (o palco nao instancia
+## ActiveBody); ele e lido apenas dentro de drive()/_gravity_compensation().
+@export var gravity_comp_erect:=false
 ## Offsets no referencial local de cada pé, em metros após normalização.
 @export var sole_offsets:Dictionary={}
 @export var neutral_morphs:PackedStringArray
