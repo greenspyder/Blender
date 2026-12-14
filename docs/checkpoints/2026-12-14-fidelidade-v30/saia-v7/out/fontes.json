@@ -1,0 +1,13 @@
+{
+ "fontes_sha256": {
+  "BRIEF.json": "c29bdecf947f5a496c8a24de8df83049ead31380b53ed672417ca67705d02294",
+  "../saia-v6-2026-12-14/RELATORIO_SAIA_V6.md": "59734144f417477dd770ac14c6c1f555eb9b0e270defe8812ad645b1b630dbb0",
+  "../saia-v6-2026-12-14/folhas/folha_complemento_saia_v5b_v6_v30.png": "1eaaf913c32c67333b558b0b326f843edc202ee86f100dcf5db916f54ac64804",
+  "../saia-v6-2026-12-14/folhas/folha_semroupa_v5b_v6.png": "6891201fa475e62d9455ce43918e64c8ad00103cb5ad79c246d5a1d4bbf1e5a5",
+  "../saia-v6-2026-12-14/MANIFESTO_SHA256.txt": "8e37e95a4ad81b8266fb0c3eae2b5401a6bd8b82acd65979da7fd61df0f5ef01",
+  "../saia-v6-2026-12-14/checkpoint.json": "aef961bb44e2a1e36a7c6767d8c1a3cb1c261dd367f4ec59709c0a1587220b02",
+  "../saia-v6-2026-12-14/out/v6a.glb": "e0923ecbe5e05d2bed9ab7c9f24ba47dbfc52259c8e10785136d1122654a5e00"
+ },
+ "manifesto_v6_linhas": 140,
+ "clause": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final."
+}
