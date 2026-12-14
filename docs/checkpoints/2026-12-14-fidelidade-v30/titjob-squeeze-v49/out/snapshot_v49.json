@@ -1,0 +1,224 @@
+{
+ "guarda": "v49 snapshot unico anti-TOCTOU (versao mais nova no scratch bloqueia incl. sufixo/sem-data/caixa; vistas legiveis Lucas 17:25 amarradas (hide exato, faixas propostas, folha_sha256/painel, referencia com pose/hash); GLB area/matrix/quat/node-repetido/float-NaN/sparse/stride/alinhamento/indices/imagem/asset; folha duplicata pixels normalizados RGBA; entrega ext/dirs/listado; relatorio intra; mtime futuro; herda v46 checkpoint amarrado ao front.json, GLB triangulos/POSITION nos dados, folha pixels crus; decisao: MANIFESTO.json conferivel lista/dict + RELATORIO.md exato em diretorio versionado, sem afrouxar conteudo v42; leitura dupla+unica, fila antes/entre/depois, digest canonico vinculado ao codigo da guarda, PNG spec-estrito alfa-correto+alfa255+folha-minima+tetos pre-leitura, GLB unico autocontido no unificado, checkpoint real kit done/front_id/steps, manifesto canonico conjuntos identicos, anti-symlink/hardlink/alias, anti-duplicata intra+entre frentes, DONE-token isolado)",
+ "capturado_em_utc": "2026-12-14T20:42:43.677169+00:00",
+ "capturado_em_epoch": 1797280963.6771939,
+ "leitura_consistente": true,
+ "trio": {
+  "bracos_v7": {
+   "existe": true,
+   "relatorios": [],
+   "relatorio_ok": [],
+   "done": {
+    "existe": false,
+    "erro": "ausente",
+    "sha256": null,
+    "bytes": null
+   },
+   "checkpoint": {
+    "existe": true,
+    "erro": null,
+    "sha256": "bddffc1fac0ac0ce6ea479f50a76d625e60814ad2e0bbea4d05a64838bf07373",
+    "status": "running",
+    "front_id": "titjob-bracos-v7-2026-12-14"
+   },
+   "checkpoint_done_confere": null,
+   "manifestos": [],
+   "folhas_fechadas": [],
+   "glbs_fechados": [],
+   "glb_linhas_manifesto": 0,
+   "glb_unico_exigido": false,
+   "fechou_hash_folha_glb": false,
+   "motivos": [
+    "sem RELATORIO da versao",
+    "sem DONE",
+    "checkpoint status != done: 'running'",
+    "checkpoint completed != steps_declared",
+    "checkpoint current/next_step != None com status done",
+    "sem MANIFESTO",
+    "sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)"
+   ]
+  },
+  "maos_v16": {
+   "existe": true,
+   "relatorios": [],
+   "relatorio_ok": [],
+   "done": {
+    "existe": false,
+    "erro": "ausente",
+    "sha256": null,
+    "bytes": null
+   },
+   "checkpoint": {
+    "existe": false,
+    "erro": "ausente",
+    "sha256": null,
+    "status": null,
+    "front_id": null
+   },
+   "checkpoint_done_confere": null,
+   "manifestos": [],
+   "folhas_fechadas": [],
+   "glbs_fechados": [],
+   "glb_linhas_manifesto": 0,
+   "glb_unico_exigido": false,
+   "fechou_hash_folha_glb": false,
+   "motivos": [
+    "sem RELATORIO da versao",
+    "sem DONE",
+    "sem checkpoint.json",
+    "sem MANIFESTO",
+    "folha extra fora do manifesto: sheets/folha_DIAG_nao_normativo.png",
+    "folha extra fora do manifesto: sheets/folha_candidatos_AB.png",
+    "folha extra fora do manifesto: sheets/folha_interface_decurl.png",
+    "folha extra fora do manifesto: sheets/folha_poses_v15_v16.png",
+    "folha extra fora do manifesto: sheets/folha_principal_v15_v16.png",
+    "folha extra fora do manifesto: sheets/v30_lado_a_lado.png",
+    "sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)"
+   ]
+  },
+  "unificado_v11": {
+   "existe": true,
+   "relatorios": [],
+   "relatorio_ok": [],
+   "done": {
+    "existe": false,
+    "erro": "ausente",
+    "sha256": null,
+    "bytes": null
+   },
+   "checkpoint": {
+    "existe": true,
+    "erro": null,
+    "sha256": "7ea82e55c806455c913cc383762e4813d39c8ea95904ab07060064f24e564bc6",
+    "status": "running",
+    "front_id": "corpo-unificado-v11-2026-12-14"
+   },
+   "checkpoint_done_confere": null,
+   "manifestos": [],
+   "folhas_fechadas": [],
+   "glbs_fechados": [],
+   "glb_linhas_manifesto": 0,
+   "glb_unico_exigido": true,
+   "fechou_hash_folha_glb": false,
+   "motivos": [
+    "sem RELATORIO da versao",
+    "sem DONE",
+    "checkpoint status != done: 'running'",
+    "checkpoint completed != steps_declared",
+    "checkpoint current/next_step != None com status done",
+    "sem MANIFESTO",
+    "GLB unico exigido no manifesto: 0 linha(s) .glb",
+    "sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)"
+   ]
+  },
+  "barriga_v25": {
+   "existe": true,
+   "relatorios": [
+    {
+     "nome": "RELATORIO.md",
+     "sha256": "d54d63723a7a0419ac47eb001d5a5d08cd1f64f9b7ee5da56f47a9c8c7030d77",
+     "bytes": 11858,
+     "erro": null
+    }
+   ],
+   "relatorio_ok": [
+    "RELATORIO.md"
+   ],
+   "done": {
+    "existe": true,
+    "erro": null,
+    "sha256": "43c61a12fe831bb3d72e4a79b009ad71183774c37f5182c8c2ca4472b889762d",
+    "bytes": 65
+   },
+   "checkpoint": {
+    "existe": true,
+    "erro": null,
+    "sha256": "ab92286b67ddb56fdc1c8a9021def5c8a39225703dd1fade6356287f913e4252",
+    "status": "done",
+    "front_id": "barriga-umbigo-v25-2026-12-14"
+   },
+   "checkpoint_done_confere": true,
+   "manifestos": [
+    {
+     "nome": "MANIFESTO.json",
+     "sha256": "8da4f393e4af726f48b099771966667c6e7cefb0aab736963a94d09aece2f516",
+     "linhas": 11,
+     "erros": [],
+     "formato": "json",
+     "inclui_relatorio": true
+    }
+   ],
+   "folhas_fechadas": [],
+   "glbs_fechados": [],
+   "glb_linhas_manifesto": 0,
+   "glb_unico_exigido": false,
+   "fechou_hash_folha_glb": false,
+   "motivos": [
+    "sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)"
+   ]
+  }
+ },
+ "trio_fechou_hash_folha_glb": false,
+ "duplicatas_entre_frentes": [],
+ "versoes_mais_novas": [
+  "versao mais nova nao avaliada: barriga-umbigo-v26-2026-12-14 (snapshot hardcoded barriga v25); exige snapshot novo/frente nova"
+ ],
+ "proprio_sha256": {
+  "squeeze_v49.gdshader": "d9a60262e856c6551feb910a78e428cc1d4bcc83b8a211b06aefa7eac6c28f06",
+  "squeeze_v49_blend.gdshader": "939b4b7d562fe5e791fe5d5a6d2927893b041022162cd7bfe6d9de34df1ce30d",
+  "squeeze_v49_quintico.gdshader": "b957797cb6bbb4ed6b9f3634d60dae69f70db1f59beadf6a3a026a359d86cd90",
+  "squeeze_v49_centroplano.gdshader": "d723a64094bcb6efc03f76f26f74d5ab928f20ca38d8eacd59a543f8780fd551",
+  "receita_base_v30.json": "9f10982e778b6030b4758d6d367f680c59cc610f1c6695b7477d7b3bf856167b",
+  "scripts/guarda_snapshot_v49.py": "847b031c5ff7736c87fe0b99feeabe8408138530f925cc7c91f4a4e0c85f3b7e"
+ },
+ "proprio_ok": true,
+ "fila": {
+  "godot_procs": 3,
+  "godot_scripts": [
+   "res://render_v20.gd",
+   "res://render_v8.gd",
+   "res://tools_proto17/harness.gd"
+  ],
+  "leituras": [
+   3,
+   3,
+   3
+  ]
+ },
+ "fila_livre": false,
+ "digest": "5736265293499de4392dc61b11e80661ddd5f9d940ae3d8b153be1660777cb2a",
+ "liberado_compilar_renderizar": false,
+ "exit_code_guarda": 2,
+ "motivos_bloqueio": [
+  "bracos_v7: sem RELATORIO da versao",
+  "bracos_v7: sem DONE",
+  "bracos_v7: checkpoint status != done: 'running'",
+  "bracos_v7: checkpoint completed != steps_declared",
+  "bracos_v7: checkpoint current/next_step != None com status done",
+  "bracos_v7: sem MANIFESTO",
+  "bracos_v7: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)",
+  "maos_v16: sem RELATORIO da versao",
+  "maos_v16: sem DONE",
+  "maos_v16: sem checkpoint.json",
+  "maos_v16: sem MANIFESTO",
+  "maos_v16: folha extra fora do manifesto: sheets/folha_DIAG_nao_normativo.png",
+  "maos_v16: folha extra fora do manifesto: sheets/folha_candidatos_AB.png",
+  "maos_v16: folha extra fora do manifesto: sheets/folha_interface_decurl.png",
+  "maos_v16: folha extra fora do manifesto: sheets/folha_poses_v15_v16.png",
+  "maos_v16: folha extra fora do manifesto: sheets/folha_principal_v15_v16.png",
+  "maos_v16: folha extra fora do manifesto: sheets/v30_lado_a_lado.png",
+  "maos_v16: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)",
+  "unificado_v11: sem RELATORIO da versao",
+  "unificado_v11: sem DONE",
+  "unificado_v11: checkpoint status != done: 'running'",
+  "unificado_v11: checkpoint completed != steps_declared",
+  "unificado_v11: checkpoint current/next_step != None com status done",
+  "unificado_v11: sem MANIFESTO",
+  "unificado_v11: GLB unico exigido no manifesto: 0 linha(s) .glb",
+  "unificado_v11: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)",
+  "barriga_v25: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)",
+  "versao mais nova nao avaliada: barriga-umbigo-v26-2026-12-14 (snapshot hardcoded barriga v25); exige snapshot novo/frente nova",
+  "fila ocupada: 3 processo(s) Godot em /proc"
+ ],
+ "anti_toctou": "bloqueado (exit2) nao autoriza mesmo se fechar depois (snapshot novo/frente nova, sem polling/re-checagem); liberado so com verificar(digest) identico imediatamente antes de cada Godot"
+}
