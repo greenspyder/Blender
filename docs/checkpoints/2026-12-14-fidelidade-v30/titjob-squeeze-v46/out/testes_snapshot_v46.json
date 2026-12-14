@@ -1,0 +1,537 @@
+{
+ "testes": [
+  {
+   "teste": "liberado_sintetico_txt_glb_unico_folha_320x240",
+   "ok": true,
+   "detalhe": "digest=5ff5945e4f51b38d26460d85d965cfbce78dfb0888dc33a715371b2f539368d3"
+  },
+  {
+   "teste": "determinismo_digest",
+   "ok": true,
+   "detalhe": "mesmo conteudo, mesmo digest"
+  },
+  {
+   "teste": "digest_vincula_codigo_da_guarda",
+   "ok": true,
+   "detalhe": "sha256 da guarda no proprio/material do digest"
+  },
+  {
+   "teste": "decisao_json_lista_relatorio_md_libera",
+   "ok": true,
+   "detalhe": "v46_libera=True v45_libera=True (formato aceito herdado, sem afrouxar)"
+  },
+  {
+   "teste": "decisao_json_dict_relatorio_md_libera",
+   "ok": true,
+   "detalhe": "v46_libera=True v45_libera=True (formato aceito herdado, sem afrouxar)"
+  },
+  {
+   "teste": "decisao_misto_barriga_json_md_libera",
+   "ok": true,
+   "detalhe": "v46_libera=True v45_libera=True (formato aceito herdado, sem afrouxar)"
+  },
+  {
+   "teste": "json_chave_extra_entrada_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO.json: entrada MANIFESTO.json lista sem exatamente path/sha256/bytes', 'bracos_v7: MANIFESTO.json: manifesto nao inclui todo RELATORIO candidato fechado']"
+  },
+  {
+   "teste": "json_bytes_bool_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO.json: bytes nao-inteiro>=0: RELATORIO.md', 'bracos_v7: MANIFESTO.json: manifesto nao inclui todo RELATORIO candidato fechado']"
+  },
+  {
+   "teste": "json_bytes_errado_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO.json: bytes nao confere: RELATORIO.md 336 != 337', 'maos_v16: MANIFESTO.json: bytes nao confere: RELATORIO.md 336 != 337']"
+  },
+  {
+   "teste": "json_sha_maiusculo_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO.json: sha256 nao-hex64-minusculo: RELATORIO.md', 'bracos_v7: MANIFESTO.json: manifesto nao inclui todo RELATORIO candidato fechado']"
+  },
+  {
+   "teste": "json_hash_errado_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO.json: hash nao confere: RELATORIO.md', 'maos_v16: MANIFESTO.json: hash nao confere: RELATORIO.md']"
+  },
+  {
+   "teste": "json_path_traversal_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO.json: path nao-canonico no manifesto: ../fora.md', 'bracos_v7: MANIFESTO.json: manifesto nao inclui todo RELATORIO candidato fechado']"
+  },
+  {
+   "teste": "json_path_nao_canonico_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO.json: path nao-canonico no manifesto: ./sheets/folha_v30_lado_a_lado.png', 'bracos_v7: folha extra fora do manifesto: sheets/folha_v30_lado_a_lado.png']"
+  },
+  {
+   "teste": "json_duplicata_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO.json: path duplicado no manifesto: RELATORIO.md', 'maos_v16: MANIFESTO.json: path duplicado no manifesto: RELATORIO.md']"
+  },
+  {
+   "teste": "json_lista_si_mesmo_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO.json: manifesto lista a si mesmo', 'maos_v16: MANIFESTO.json: manifesto lista a si mesmo']"
+  },
+  {
+   "teste": "json_scratch_divergente_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=[\"bracos_v7: MANIFESTO.json: MANIFESTO.json scratch divergente do diretorio: '/tmp/outra-frente-v9-2026-12-14'\", \"maos_v16: MANIFESTO.json: MANIFESTO.json scratch divergente do diretorio: '/tmp/outra-frente-v9-2026-12-14'\"]"
+  },
+  {
+   "teste": "json_dict_chave_duplicada_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO.json: MANIFESTO.json nao e objeto JSON estrito (chave duplicada invalida)', 'bracos_v7: GLB extra fora do manifesto: out/modelo.glb']"
+  },
+  {
+   "teste": "json_total_arquivos_divergente_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO.json: MANIFESTO.json total_arquivos divergente', 'maos_v16: MANIFESTO.json: MANIFESTO.json total_arquivos divergente']"
+  },
+  {
+   "teste": "json_folha_branca_bloqueia_conteudo",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO.json: folha PNG completa mas em branco/quase vazia/transparente (cores_opacas=1 dominante_opacos=1.0 desvio_lum_opacos=0.0 opacos=1.0 alfa255=1.0 trns=False): sheets/folha_v30_lado_a_lado.png', 'bracos_v7: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)']"
+  },
+  {
+   "teste": "json_glb_falso_bloqueia_conteudo",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['unificado_v11: MANIFESTO.json: GLB invalido/autocontido (magic/versao/length/chunks/JSON asset.version/uri externa/buffers): out/modelo.glb']"
+  },
+  {
+   "teste": "json_symlink_folha_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO.json: arquivo do manifesto symlink: sheets/folha_v30_lado_a_lado.png', 'bracos_v7: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)']"
+  },
+  {
+   "teste": "relatorio_md_curto_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: RELATORIO da versao vazio/curto (<200B)', 'bracos_v7: MANIFESTO.json: manifesto nao inclui todo RELATORIO candidato fechado']"
+  },
+  {
+   "teste": "relatorio_md_dir_sem_versao_bloqueia",
+   "ok": true,
+   "detalhe": "motivos=['sem RELATORIO da versao', 'sem DONE']"
+  },
+  {
+   "teste": "regressao_furo43_glb_vazio_sem_mesh",
+   "ok": true,
+   "detalhe": "v46_libera=False motivos46=['unificado_v11: MANIFESTO_V11.txt: GLB invalido/autocontido (magic/versao/length/chunks/JSON asset.version/uri externa/buffers): out/modelo.glb']"
+  },
+  {
+   "teste": "regressao_furo43_glb_data_uri_base64_invalido",
+   "ok": true,
+   "detalhe": "v46_libera=False motivos46=['unificado_v11: MANIFESTO_V11.txt: GLB invalido/autocontido (magic/versao/length/chunks/JSON asset.version/uri externa/buffers): out/modelo.glb']"
+  },
+  {
+   "teste": "regressao_furo43_glb_data_uri_comprimento_divergente",
+   "ok": true,
+   "detalhe": "v46_libera=False motivos46=['unificado_v11: MANIFESTO_V11.txt: GLB invalido/autocontido (magic/versao/length/chunks/JSON asset.version/uri externa/buffers): out/modelo.glb']"
+  },
+  {
+   "teste": "regressao_furo43_glb_extra_out_fora_manifesto",
+   "ok": true,
+   "detalhe": "v46_libera=False motivos46=['unificado_v11: GLB extra fora do manifesto: out/modelo_extra.glb']"
+  },
+  {
+   "teste": "regressao_furo43_folha_extra_sheets_fora_manifesto",
+   "ok": true,
+   "detalhe": "v46_libera=False motivos46=['bracos_v7: folha extra fora do manifesto: sheets/folha_extra.png']"
+  },
+  {
+   "teste": "regressao_furo43_done_token_maiusculo",
+   "ok": true,
+   "detalhe": "v46_libera=False motivos46=['bracos_v7: DONE nao e exatamente o sha256 do checkpoint.json (token isolado com lixo extra nao vale)', 'maos_v16: DONE nao e exatamente o sha256 do checkpoint.json (token isolado com lixo extra nao vale)']"
+  },
+  {
+   "teste": "regressao_furo43_checkpoint_updated_at_nan",
+   "ok": true,
+   "detalhe": "v46_libera=False motivos46=['bracos_v7: checkpoint.json nao e objeto JSON estrito (chave duplicada invalida)', 'maos_v16: checkpoint.json nao e objeto JSON estrito (chave duplicada invalida)']"
+  },
+  {
+   "teste": "regressao_furo43_checkpoint_completed_null",
+   "ok": true,
+   "detalhe": "v46_libera=False motivos46=['bracos_v7: checkpoint completed invalido: 01_fontes', 'bracos_v7: checkpoint completed invalido: 02_trabalho']"
+  },
+  {
+   "teste": "regressao_furo44_glb_extra_out_subpasta",
+   "ok": true,
+   "detalhe": "v46_libera=False motivos46=['unificado_v11: GLB extra fora do manifesto: out/sub/modelo_extra.glb']"
+  },
+  {
+   "teste": "regressao_furo44_folha_extra_sheets_subpasta",
+   "ok": true,
+   "detalhe": "v46_libera=False motivos46=['bracos_v7: folha extra fora do manifesto: sheets/sub/folha_extra.png']"
+  },
+  {
+   "teste": "regressao_furo44_png_extra_out_sem_folha_no_nome",
+   "ok": true,
+   "detalhe": "v46_libera=False motivos46=['bracos_v7: folha extra fora do manifesto: out/render_extra.png']"
+  },
+  {
+   "teste": "regressao_furo44_glb_position_ubyte",
+   "ok": true,
+   "detalhe": "v46_libera=False motivos46=['unificado_v11: MANIFESTO_V11.txt: GLB invalido/autocontido (magic/versao/length/chunks/JSON asset.version/uri externa/buffers): out/modelo.glb']"
+  },
+  {
+   "teste": "regressao_furo44_glb_position_count1",
+   "ok": true,
+   "detalhe": "v46_libera=False motivos46=['unificado_v11: MANIFESTO_V11.txt: GLB invalido/autocontido (magic/versao/length/chunks/JSON asset.version/uri externa/buffers): out/modelo.glb']"
+  },
+  {
+   "teste": "regressao_furo44_glb_position_sem_minmax",
+   "ok": true,
+   "detalhe": "v46_libera=False motivos46=['unificado_v11: MANIFESTO_V11.txt: GLB invalido/autocontido (magic/versao/length/chunks/JSON asset.version/uri externa/buffers): out/modelo.glb']"
+  },
+  {
+   "teste": "regressao_furo44_glb_mesh_orfa_sem_scene",
+   "ok": true,
+   "detalhe": "v46_libera=False motivos46=['unificado_v11: MANIFESTO_V11.txt: GLB invalido/autocontido (magic/versao/length/chunks/JSON asset.version/uri externa/buffers): out/modelo.glb']"
+  },
+  {
+   "teste": "regressao_furo44_glb_bytestride_estoura_bufferview",
+   "ok": true,
+   "detalhe": "v46_libera=False motivos46=['unificado_v11: MANIFESTO_V11.txt: GLB invalido/autocontido (magic/versao/length/chunks/JSON asset.version/uri externa/buffers): out/modelo.glb']"
+  },
+  {
+   "teste": "regressao_furo44_checkpoint_outputs_vazio",
+   "ok": true,
+   "detalhe": "v46_libera=False motivos46=['bracos_v7: checkpoint completed invalido: 01_fontes', 'bracos_v7: checkpoint completed invalido: 02_trabalho']"
+  },
+  {
+   "teste": "regressao_furo44_checkpoint_finished_futuro",
+   "ok": true,
+   "detalhe": "v46_libera=False motivos46=['bracos_v7: checkpoint completed invalido: 01_fontes', 'bracos_v7: checkpoint completed invalido: 02_trabalho']"
+  },
+  {
+   "teste": "avaliado_proj_renders_raiz_ref_fora_sem_falso_positivo",
+   "ok": true,
+   "detalhe": "proj/renders/scripts/testes trabalho + PNG ref raiz liberam nas duas; limite declarado, nao furo fechavel sem FP"
+  },
+  {
+   "teste": "furo45_checkpoint_spec_hash_inventado",
+   "ok": true,
+   "detalhe": "v45_libera=True v46_libera=False motivos46=['bracos_v7: checkpoint spec_hash != sha256(canon(front.json))', 'maos_v16: checkpoint spec_hash != sha256(canon(front.json))']"
+  },
+  {
+   "teste": "furo45_checkpoint_steps_inventados",
+   "ok": true,
+   "detalhe": "v45_libera=True v46_libera=False motivos46=['bracos_v7: checkpoint steps_declared != front.json steps', 'maos_v16: checkpoint steps_declared != front.json steps']"
+  },
+  {
+   "teste": "furo45_checkpoint_output_hash_inventado",
+   "ok": true,
+   "detalhe": "v45_libera=True v46_libera=False motivos46=['bracos_v7: checkpoint 03_relatorio outputs hash nao confere com arquivo: out/passo3.json', 'maos_v16: checkpoint 03_relatorio outputs hash nao confere com arquivo: out/passo3.json']"
+  },
+  {
+   "teste": "furo45_checkpoint_key_errada",
+   "ok": true,
+   "detalhe": "v45_libera=True v46_libera=False motivos46=['bracos_v7: checkpoint 02_trabalho key != step_key recomputada', 'maos_v16: checkpoint 02_trabalho key != step_key recomputada']"
+  },
+  {
+   "teste": "furo45_checkpoint_input_hash_inventado",
+   "ok": true,
+   "detalhe": "v45_libera=True v46_libera=False motivos46=['bracos_v7: checkpoint 01_fontes inputs hash nao confere com arquivo: in.json', 'bracos_v7: checkpoint 01_fontes key != step_key recomputada']"
+  },
+  {
+   "teste": "furo45_checkpoint_futuro_coerente",
+   "ok": true,
+   "detalhe": "v45_libera=True v46_libera=False motivos46=['bracos_v7: checkpoint updated_at futuro (>agora+300)', 'bracos_v7: checkpoint finished_at futuro (>agora+300)']"
+  },
+  {
+   "teste": "furo45_checkpoint_sem_front_json",
+   "ok": true,
+   "detalhe": "v45_libera=True v46_libera=False motivos46=['bracos_v7: front.json ausente (checkpoint sem spec p/ amarrar)', 'maos_v16: front.json ausente (checkpoint sem spec p/ amarrar)']"
+  },
+  {
+   "teste": "furo45_checkpoint_params_divergente",
+   "ok": true,
+   "detalhe": "v45_libera=True v46_libera=False motivos46=['bracos_v7: checkpoint params != front.json params', 'maos_v16: checkpoint params != front.json params']"
+  },
+  {
+   "teste": "furo45_done_lixo_extra",
+   "ok": true,
+   "detalhe": "v45_libera=True v46_libera=False motivos46=['bracos_v7: DONE nao e exatamente o sha256 do checkpoint.json (token isolado com lixo extra nao vale)', 'maos_v16: DONE nao e exatamente o sha256 do checkpoint.json (token isolado com lixo extra nao vale)']"
+  },
+  {
+   "teste": "furo45_done_prefixo",
+   "ok": true,
+   "detalhe": "v45_libera=True v46_libera=False motivos46=['bracos_v7: DONE nao e exatamente o sha256 do checkpoint.json (token isolado com lixo extra nao vale)', 'maos_v16: DONE nao e exatamente o sha256 do checkpoint.json (token isolado com lixo extra nao vale)']"
+  },
+  {
+   "teste": "furo45_glb_mode_points",
+   "ok": true,
+   "detalhe": "v45_libera=True v46_libera=False motivos46=['unificado_v11: MANIFESTO_V11.txt: GLB invalido/autocontido (magic/versao/length/chunks/JSON asset.version/uri externa/buffers): out/modelo.glb']"
+  },
+  {
+   "teste": "furo45_glb_mode_lines",
+   "ok": true,
+   "detalhe": "v45_libera=True v46_libera=False motivos46=['unificado_v11: MANIFESTO_V11.txt: GLB invalido/autocontido (magic/versao/length/chunks/JSON asset.version/uri externa/buffers): out/modelo.glb']"
+  },
+  {
+   "teste": "furo45_glb_indices_fora_position",
+   "ok": true,
+   "detalhe": "v45_libera=True v46_libera=False motivos46=['unificado_v11: MANIFESTO_V11.txt: GLB invalido/autocontido (magic/versao/length/chunks/JSON asset.version/uri externa/buffers): out/modelo.glb']"
+  },
+  {
+   "teste": "furo45_glb_indices_float",
+   "ok": true,
+   "detalhe": "v45_libera=True v46_libera=False motivos46=['unificado_v11: MANIFESTO_V11.txt: GLB invalido/autocontido (magic/versao/length/chunks/JSON asset.version/uri externa/buffers): out/modelo.glb']"
+  },
+  {
+   "teste": "furo45_glb_indices_count_nao_multiplo3",
+   "ok": true,
+   "detalhe": "v45_libera=True v46_libera=False motivos46=['unificado_v11: MANIFESTO_V11.txt: GLB invalido/autocontido (magic/versao/length/chunks/JSON asset.version/uri externa/buffers): out/modelo.glb']"
+  },
+  {
+   "teste": "furo45_glb_position_nan_nos_dados",
+   "ok": true,
+   "detalhe": "v45_libera=True v46_libera=False motivos46=['unificado_v11: MANIFESTO_V11.txt: GLB invalido/autocontido (magic/versao/length/chunks/JSON asset.version/uri externa/buffers): out/modelo.glb']"
+  },
+  {
+   "teste": "furo45_glb_position_minmax_mentindo",
+   "ok": true,
+   "detalhe": "v45_libera=True v46_libera=False motivos46=['unificado_v11: MANIFESTO_V11.txt: GLB invalido/autocontido (magic/versao/length/chunks/JSON asset.version/uri externa/buffers): out/modelo.glb']"
+  },
+  {
+   "teste": "furo45_glb_position_degenerado",
+   "ok": true,
+   "detalhe": "v45_libera=True v46_libera=False motivos46=['unificado_v11: MANIFESTO_V11.txt: GLB invalido/autocontido (magic/versao/length/chunks/JSON asset.version/uri externa/buffers): out/modelo.glb']"
+  },
+  {
+   "teste": "furo45_glb_position_normalized",
+   "ok": true,
+   "detalhe": "v45_libera=True v46_libera=False motivos46=['unificado_v11: MANIFESTO_V11.txt: GLB invalido/autocontido (magic/versao/length/chunks/JSON asset.version/uri externa/buffers): out/modelo.glb']"
+  },
+  {
+   "teste": "furo45_glb_node_scale_zero",
+   "ok": true,
+   "detalhe": "v45_libera=True v46_libera=False motivos46=['unificado_v11: MANIFESTO_V11.txt: GLB invalido/autocontido (magic/versao/length/chunks/JSON asset.version/uri externa/buffers): out/modelo.glb']"
+  },
+  {
+   "teste": "furo45_glb_count4_sem_indices",
+   "ok": true,
+   "detalhe": "v45_libera=True v46_libera=False motivos46=['unificado_v11: MANIFESTO_V11.txt: GLB invalido/autocontido (magic/versao/length/chunks/JSON asset.version/uri externa/buffers): out/modelo.glb']"
+  },
+  {
+   "teste": "avaliado_mesh_em_filho_libera_v46",
+   "ok": true,
+   "detalhe": "hierarquia de cena (Armature) nao e afrouxar: mesh referenciada via children"
+  },
+  {
+   "teste": "furo45_folha_recodificada_entre_frentes",
+   "ok": true,
+   "detalhe": "v45_libera=True v46_libera=False motivos46=[\"folha identica entre frentes por pixels (re-codificada) ['bracos_v7', 'maos_v16']: pixels_sha256 e98c301cdb0fe8de3d720a24bd475e3b171788492153e05e9fd87b39529170d7\"]"
+  },
+  {
+   "teste": "furo45_folha_recodificada_intra_frente",
+   "ok": true,
+   "detalhe": "v45_libera=True v46_libera=False motivos46=['bracos_v7: folha duplicada intra-frente por pixels (re-codificada): sheets/folha_v30_lado_a_lado.png e sheets/folha_copia_recode.png pixels_sha256 0686afc3ba7b9d35bc44ad43a2535cb1af66d51d9731a94b22576222acd4bff3']"
+  },
+  {
+   "teste": "furo45_gltf_extra_out",
+   "ok": true,
+   "detalhe": "v45_libera=True v46_libera=False motivos46=['unificado_v11: GLB extra fora do manifesto: out/modelo_extra.gltf']"
+  },
+  {
+   "teste": "furo45_jpg_extra_out",
+   "ok": true,
+   "detalhe": "v45_libera=True v46_libera=False motivos46=['bracos_v7: folha extra fora do manifesto: out/folha_extra.jpg']"
+  },
+  {
+   "teste": "furo45_dir_entrega_caixa_alta",
+   "ok": true,
+   "detalhe": "v45_libera=True v46_libera=False motivos46=['bracos_v7: GLB extra fora do manifesto: OUT/modelo_extra.glb']"
+  },
+  {
+   "teste": "furo45_dir_entrega_nome_variante",
+   "ok": true,
+   "detalhe": "v45_libera=True v46_libera=False motivos46=['bracos_v7: folha extra fora do manifesto: entrega/folha_extra.png']"
+  },
+  {
+   "teste": "furo45_png_quebrado_no_manifesto",
+   "ok": true,
+   "detalhe": "v45_libera=True v46_libera=False motivos46=['bracos_v7: MANIFESTO_V7.txt: PNG do manifesto nao e PNG completa decodificavel: out/render.png']"
+  },
+  {
+   "teste": "furo45_gltf_no_manifesto",
+   "ok": true,
+   "detalhe": "v45_libera=True v46_libera=False motivos46=['unificado_v11: MANIFESTO_V11.txt: .gltf no manifesto nao e GLB autocontido conferivel: out/modelo.gltf']"
+  },
+  {
+   "teste": "regressao_fila_godot_surge_depois_da_leitura",
+   "ok": true,
+   "detalhe": "v46_libera=False motivos46=['fila ocupada: 1 processo(s) Godot em /proc']"
+  },
+  {
+   "teste": "regressao_done_token_embutido_g_hash_z",
+   "ok": true,
+   "detalhe": "v46_libera=False motivos46=['bracos_v7: DONE nao e exatamente o sha256 do checkpoint.json (token isolado com lixo extra nao vale)', 'maos_v16: DONE nao e exatamente o sha256 do checkpoint.json (token isolado com lixo extra nao vale)']"
+  },
+  {
+   "teste": "regressao_checkpoint_minimo_forjado",
+   "ok": true,
+   "detalhe": "v46_libera=False motivos46=['bracos_v7: checkpoint schema != ckpt-frentes/1', 'bracos_v7: checkpoint steps_declared invalido']"
+  },
+  {
+   "teste": "regressao_checkpoint_chave_duplicada_status",
+   "ok": true,
+   "detalhe": "v46_libera=False motivos46=['bracos_v7: checkpoint.json nao e objeto JSON estrito (chave duplicada invalida)', 'maos_v16: checkpoint.json nao e objeto JSON estrito (chave duplicada invalida)']"
+  },
+  {
+   "teste": "regressao_glb_uri_externa_fora_do_manifesto",
+   "ok": true,
+   "detalhe": "v46_libera=False motivos46=['unificado_v11: MANIFESTO_V11.txt: GLB invalido/autocontido (magic/versao/length/chunks/JSON asset.version/uri externa/buffers): out/modelo.glb']"
+  },
+  {
+   "teste": "regressao_glb_buffers_maior_que_bin",
+   "ok": true,
+   "detalhe": "v46_libera=False motivos46=['unificado_v11: MANIFESTO_V11.txt: GLB invalido/autocontido (magic/versao/length/chunks/JSON asset.version/uri externa/buffers): out/modelo.glb']"
+  },
+  {
+   "teste": "regressao_glb_asset_version_2x",
+   "ok": true,
+   "detalhe": "v46_libera=False motivos46=['unificado_v11: MANIFESTO_V11.txt: GLB invalido/autocontido (magic/versao/length/chunks/JSON asset.version/uri externa/buffers): out/modelo.glb']"
+  },
+  {
+   "teste": "regressao_relatorio_gigante_teto_pre_leitura",
+   "ok": true,
+   "detalhe": "v46_libera=False motivos46=['bracos_v7: RELATORIO acima do teto pre-leitura 17825802>16777216B: RELATORIO_V7.md', 'bracos_v7: RELATORIO candidato vazio/curto (<200B)']"
+  },
+  {
+   "teste": "regressao_manifesto_extra_divergente_ignorado",
+   "ok": true,
+   "detalhe": "v46_libera=False motivos46=['bracos_v7: manifestos divergentes entre si (conjuntos path/sha256/bytes distintos)']"
+  },
+  {
+   "teste": "regressao_relatorio_md_extra_fora_manifesto",
+   "ok": true,
+   "detalhe": "v46_libera=False motivos46=['bracos_v7: MANIFESTO_V7.txt: manifesto nao inclui todo RELATORIO candidato fechado']"
+  },
+  {
+   "teste": "regressao_folha_alfa128_semitransparente",
+   "ok": true,
+   "detalhe": "v46_libera=False motivos46=['bracos_v7: MANIFESTO_V7.txt: folha PNG completa mas em branco/quase vazia/transparente (cores_opacas=61440 dominante_opacos=2.6e-05 desvio_lum_opacos=54.5071 opacos=1.0 alfa255=0.0 trns=False): sheets/folha_v30_lado_a_lado.png', 'bracos_v7: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)']"
+  },
+  {
+   "teste": "regressao_folha_duplicada_intra_frente",
+   "ok": true,
+   "detalhe": "v46_libera=False motivos46=['bracos_v7: folha duplicada intra-frente: sheets/folha_v30_lado_a_lado.png e sheets/folha_copia.png sha256 2310293f62bf2812c86487e672a9803de4d9d8cd2fb9c601faa8379c05190023', 'bracos_v7: folha duplicada intra-frente por pixels (re-codificada): sheets/folha_v30_lado_a_lado.png e sheets/folha_copia.png pixels_sha256 0686afc3ba7b9d35bc44ad43a2535cb1af66d51d9731a94b22576222acd4bff3']"
+  },
+  {
+   "teste": "regressao_alias_symlink_intermediario_interno",
+   "ok": true,
+   "detalhe": "v46_libera=False motivos46=['bracos_v7: MANIFESTO_V7.txt: componente symlink no path: sheets_link/folha_v30_lado_a_lado.png', 'bracos_v7: folha extra fora do manifesto: sheets/folha_v30_lado_a_lado.png']"
+  },
+  {
+   "teste": "regressao_sem_glb_unificado",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['unificado_v11: GLB unico exigido no manifesto: 0 linha(s) .glb']"
+  },
+  {
+   "teste": "regressao_dois_glb_unificado",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['unificado_v11: GLB unico exigido no manifesto: 2 linha(s) .glb']"
+  },
+  {
+   "teste": "regressao_folha_thumbnail",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO_V7.txt: folha abaixo do tamanho minimo 320x240: 64x48 sheets/folha_v30_lado_a_lado.png', 'bracos_v7: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)']"
+  },
+  {
+   "teste": "regressao_checkpoint_status_running",
+   "ok": true,
+   "detalhe": "liberado=False motivos=[\"bracos_v7: checkpoint status != done: 'running'\", \"maos_v16: checkpoint status != done: 'running'\"]"
+  },
+  {
+   "teste": "regressao_checkpoint_front_id_errado",
+   "ok": true,
+   "detalhe": "liberado=False motivos=[\"bracos_v7: checkpoint front_id != diretorio: 'outra-frente-2026-12-14' != 'titjob-bracos-v7-2026-12-14'\", 'bracos_v7: checkpoint spec_hash != sha256(canon(front.json))']"
+  },
+  {
+   "teste": "regressao_folha_identica_entre_frentes",
+   "ok": true,
+   "detalhe": "liberado=False motivos=[\"folha identica entre frentes ['barriga_v20', 'bracos_v7', 'maos_v16', 'unificado_v11']: sha256 2310293f62bf2812c86487e672a9803de4d9d8cd2fb9c601faa8379c05190023\", \"folha identica entre frentes por pixels (re-codificada) ['barriga_v20', 'bracos_v7', 'maos_v16', 'unificado_v11']: pixels_sha256 0686afc3ba7b9d35bc44ad43a2535cb1af66d51d9731a94b22576222acd4bff3\"]"
+  },
+  {
+   "teste": "regressao_hardlink_folha",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO_V7.txt: arquivo do manifesto hardlink nlink=2: sheets/folha_v30_lado_a_lado.png', 'bracos_v7: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)']"
+  },
+  {
+   "teste": "regressao_diretorio_symlink",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['unificado_v11: diretorio da frente e symlink']"
+  },
+  {
+   "teste": "regressao_barriga_aberta",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['barriga_v20: sem DONE', 'barriga_v20: sem MANIFESTO']"
+  },
+  {
+   "teste": "regressao_folha_branca",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO_V7.txt: folha PNG completa mas em branco/quase vazia/transparente (cores_opacas=1 dominante_opacos=1.0 desvio_lum_opacos=0.0 opacos=1.0 alfa255=1.0 trns=False): sheets/folha_v30_lado_a_lado.png', 'bracos_v7: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)']"
+  },
+  {
+   "teste": "regressao_paleta_trns_alfa0",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO_V7.txt: folha PNG completa mas em branco/quase vazia/transparente (cores_opacas=0 dominante_opacos=1.0 desvio_lum_opacos=0.0 opacos=0.0 alfa255=0.0 trns=True): sheets/folha_v30_lado_a_lado.png', 'bracos_v7: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)']"
+  },
+  {
+   "teste": "regressao_paleta_trns_alfa255_libera",
+   "ok": true,
+   "detalhe": "alfa255 libera"
+  },
+  {
+   "teste": "regressao_manifesto_duplicata",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO_V7.txt: path duplicado no manifesto: RELATORIO_V7.md', 'maos_v16: MANIFESTO_V16.txt: path duplicado no manifesto: RELATORIO_V16.md']"
+  },
+  {
+   "teste": "regressao_done_substring",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: DONE nao e exatamente o sha256 do checkpoint.json (token isolado com lixo extra nao vale)', 'maos_v16: DONE nao e exatamente o sha256 do checkpoint.json (token isolado com lixo extra nao vale)']"
+  },
+  {
+   "teste": "regressao_folha_fora_manifesto",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: folha extra fora do manifesto: sheets/folha_v30_lado_a_lado.png', 'bracos_v7: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)']"
+  },
+  {
+   "teste": "regressao_mutacao_verificar_rejeita",
+   "ok": true,
+   "detalhe": "motivos=['bracos_v7: MANIFESTO_V7.txt: hash nao confere: RELATORIO_V7.md']"
+  },
+  {
+   "teste": "regressao_fila_ocupada_exit2",
+   "ok": true,
+   "detalhe": "motivos=['fila ocupada: 1 processo(s) Godot em /proc']"
+  },
+  {
+   "teste": "regressao_leitura_rasgada_invalida",
+   "ok": true,
+   "detalhe": "passa1 != passa2"
+  },
+  {
+   "teste": "regressao_snapshot_velho_nao_autoriza",
+   "ok": true,
+   "detalhe": "exige snapshot novo/frente nova, sem polling"
+  },
+  {
+   "teste": "regressao_ihdr_gigante_teto_anti_bomba",
+   "ok": true,
+   "detalhe": "info=None rapido"
+  },
+  {
+   "teste": "regressao_png_crc_trailing_texto_invalidos",
+   "ok": true,
+   "detalhe": "PNG completa spec-estrito"
+  }
+ ],
+ "ok": 106,
+ "total": 106,
+ "nota": "sintetico em tmp; furos provados importando a guarda v45 no mesmo sintetico + regressao v45; trio real so no snapshot unico apos testes ok"
+}
