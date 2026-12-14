@@ -1,0 +1,5 @@
+# Julgamento visual — questionário decisão Lucas v18 (manual, após olhar)
+
+Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.
+
+Olhei cabeçalhos com zoom das folhas novas 19 (círculo Q33) e 26 (perna Q34) e conferi títulos/cláusula literal/rótulos de fonte+sha256 integral das folhas 19–27 no índice/manifesto: cláusula literal presente, recortes 1:1 pixel-idênticos 6/6 neste diretório (folhas 19/26/27), fontes antes=depois. Folha 19: cabeçalho legível, causa/doses Q33 sem presumir, V30 parcial/sem equivalente declarados, divergência de grafia de hide da frente-fonte (`body.010 visivel` no cabeçalho da fonte) registrada no índice — normativo `dress_001*`+`panties_001*`, nunca `body_010*`. Folha 26: V30 f080 sem equivalente de perna inteira declarado na própria folha, variantes stack legíveis. DIAG rotulado nunca é validação. Nenhuma dose/caminho presumido; Q33/Q34 aguardam Lucas. Sem render/Godot/commit/push/integração nesta frente.
