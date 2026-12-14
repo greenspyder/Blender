@@ -1,0 +1,299 @@
+{
+ "base_v46": {
+  "MANIFESTO_V46.txt": "506b4ab8ede09a43f8ddb3aa52b2143db0fd04b938cc2e848fcebc1fb6092961",
+  "RELATORIO_V46.md": "8e8f488907944adf3bf519682adeb118064ee0778ecfb9d35800a29c23805a6e",
+  "manifesto_linhas_ok": "17/17"
+ },
+ "base_v47": {
+  "DONE": "8a7deb68bafebe9237bf9e9997f8b7d0b99e10312f3a15a6229e8ac7676960a3",
+  "MANIFESTO_V47.txt": "24ad42ef2b1fd305da1880b23b080aa4bd324d15446dd95227a38dbf60e1c8dd",
+  "RELATORIO_V47.md": "d08bd9b491db419158c50d3790dad5354ef0167106ac16ef05d23339fa050499",
+  "checkpoint.json": "b5c65a585cbb7727c46b29cdd4d9d68e46346e01602e9dad859ed0ea45d59781",
+  "contrato_v47.json": "1ab154ddf6bd93430d432281656af943f754c861ad4237f847de37a8b9fe1f8c",
+  "guarda_snapshot_v47.py": "c22fba7f31ad90324c7d63d03b9c447aacbeafaff8b2814430b717d295400940",
+  "manifesto_linhas_ok": "17/17",
+  "snapshot_v47_bloqueado": "digest 33a52c97357339a1cb7c94d497019c458a868d39f89e5ee4d9ec686ae6c64451 exit2 fila4, testes 142/142"
+ },
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "condicao": "snapshot NOVO unico v48 liberado (trio bracos v7/maos v16/unificado v11 GLB unico autocontido COM mesh POSITION float triangulos area>0 + barriga v23 fechados hash+folha completa pixels, checkpoint amarrado ao front.json, sem versao mais nova no scratch, fila livre) + verificar(digest) identico antes de cada Godot + validar_vistas_legiveis(descritor real)==[]; NESTA frente BLOQUEADO exit2, nao autoriza se fechar depois",
+ "contrato_render": {
+  "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+  "snapshot_digest": "9b51be30fe7db9e7d0e978fb04c7f46a40406d0c25290394fbf1850fe187151b",
+  "snapshot_capturado_em_utc": "2026-12-14T20:35:43.774172+00:00",
+  "liberado": false,
+  "exit_code_guarda": 2,
+  "motivos_bloqueio": [
+   "bracos_v7: sem RELATORIO da versao",
+   "bracos_v7: sem DONE",
+   "bracos_v7: checkpoint status != done: 'running'",
+   "bracos_v7: checkpoint completed != steps_declared",
+   "bracos_v7: checkpoint current/next_step != None com status done",
+   "bracos_v7: sem MANIFESTO",
+   "bracos_v7: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)",
+   "maos_v16: sem RELATORIO da versao",
+   "maos_v16: sem DONE",
+   "maos_v16: sem checkpoint.json",
+   "maos_v16: sem MANIFESTO",
+   "maos_v16: folha extra fora do manifesto: sheets/folha_DIAG_nao_normativo.png",
+   "maos_v16: folha extra fora do manifesto: sheets/folha_candidatos_AB.png",
+   "maos_v16: folha extra fora do manifesto: sheets/folha_interface_decurl.png",
+   "maos_v16: folha extra fora do manifesto: sheets/folha_poses_v15_v16.png",
+   "maos_v16: folha extra fora do manifesto: sheets/folha_principal_v15_v16.png",
+   "maos_v16: folha extra fora do manifesto: sheets/v30_lado_a_lado.png",
+   "maos_v16: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)",
+   "unificado_v11: sem RELATORIO da versao",
+   "unificado_v11: sem DONE",
+   "unificado_v11: checkpoint status != done: 'running'",
+   "unificado_v11: checkpoint completed != steps_declared",
+   "unificado_v11: checkpoint current/next_step != None com status done",
+   "unificado_v11: sem MANIFESTO",
+   "unificado_v11: GLB unico exigido no manifesto: 0 linha(s) .glb",
+   "unificado_v11: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)",
+   "barriga_v23: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)",
+   "versao mais nova nao avaliada: barriga-umbigo-v24-2026-12-14 (snapshot hardcoded barriga v23); exige snapshot novo/frente nova",
+   "fila ocupada: 6 processo(s) Godot em /proc"
+  ],
+  "decisao_formato": "ACEITAR MANIFESTO.json conferivel (lista path/sha256/bytes ou dict path->{sha256,bytes}, canonico, sem duplicata/chave duplicada/symlink, bytes+hash sobre os mesmos bytes) + RELATORIO.md exato em diretorio versionado, herdado sem afrouxar; v48 bloqueia versao mais nova no scratch, GLB area-zero/matrix/quat/node-repetido/float-NaN/sparse/stride/alinhamento/indices/imagem/asset, folha duplicata pixels normalizados RGBA, entrega ext/dirs/listado, RELATORIO intra, mtime futuro; proj/renders/scripts/testes fora avaliado sem falso positivo (trabalho real); herda v47 checkpoint amarrado ao front.json/GLB triangulos-POSITION/folha pixels crus/extra-recursivo",
+  "trio": "bracos v7/maos v16/unificado v11 (GLB unico autocontido com mesh valido no manifesto) + barriga-umbigo v23; squeeze v47 fechada por hash (etapa 01); folha PNG completa nao-branca alfa-correto >=320x240 no manifesto",
+  "dose": [
+   0,
+   0.5,
+   1
+  ],
+  "h_m": [
+   0.01,
+   0.02
+  ],
+  "zoom": [
+   "x=0",
+   "x=+h/2",
+   "x=-h/2"
+  ],
+  "candidatos": "cubico padrao; cp50 so se zoom x=0 mostrar vinco e x=-h/2 limpo; quintico ref; centro-plano puro nao (vinco desloca, v36)",
+  "hide_somente": [
+   "dress_001*",
+   "panties_001*"
+  ],
+  "nunca_hide": [
+   "body_010*"
+  ],
+  "diag": "hide de body_010* nunca normativo; casaco oculto somente excecao Lucas 2026-12-14 17:25 rotulada p/ vista legivel sem roupa (DIAG/outro uso rotulado a parte)",
+  "vistas_legiveis": {
+   "regra": "Lucas 17:25: peito+titjob x frontal+perfil, sem roupa, casaco oculto (excecao rotulada), afastado com margem, parte inteira visivel, >=640x480/vista (limiar proposto), referencia V30 mesma pose ou sem_equivalente_direto declarado; render que nao mostra a parte nao conta",
+   "template": {
+    "vistas": [
+     {
+      "parte": "peito",
+      "camera": "frontal",
+      "sem_roupa": true,
+      "hide_normativo": [
+       "dress_001*",
+       "panties_001*"
+      ],
+      "casaco_oculto": true,
+      "hide_excecao_lucas": [
+       "body_010*"
+      ],
+      "excecao_lucas_rotulo": "excecao Lucas 2026-12-14 17:25 casaco oculto p/ vista legivel sem roupa (nunca normativo)",
+      "distancia_m": null,
+      "margem_min_frac": null,
+      "parte_inteira_visivel": true,
+      "parte_cortada": false,
+      "largura_px": null,
+      "altura_px": null,
+      "referencia": {
+       "tipo": "v30_lado_a_lado",
+       "mesma_pose": true
+      },
+      "conta_como_evidencia": true
+     },
+     {
+      "parte": "peito",
+      "camera": "perfil",
+      "sem_roupa": true,
+      "hide_normativo": [
+       "dress_001*",
+       "panties_001*"
+      ],
+      "casaco_oculto": true,
+      "hide_excecao_lucas": [
+       "body_010*"
+      ],
+      "excecao_lucas_rotulo": "excecao Lucas 2026-12-14 17:25 casaco oculto p/ vista legivel sem roupa (nunca normativo)",
+      "distancia_m": null,
+      "margem_min_frac": null,
+      "parte_inteira_visivel": true,
+      "parte_cortada": false,
+      "largura_px": null,
+      "altura_px": null,
+      "referencia": {
+       "tipo": "v30_lado_a_lado",
+       "mesma_pose": true
+      },
+      "conta_como_evidencia": true
+     },
+     {
+      "parte": "titjob",
+      "camera": "frontal",
+      "sem_roupa": true,
+      "hide_normativo": [
+       "dress_001*",
+       "panties_001*"
+      ],
+      "casaco_oculto": true,
+      "hide_excecao_lucas": [
+       "body_010*"
+      ],
+      "excecao_lucas_rotulo": "excecao Lucas 2026-12-14 17:25 casaco oculto p/ vista legivel sem roupa (nunca normativo)",
+      "distancia_m": null,
+      "margem_min_frac": null,
+      "parte_inteira_visivel": true,
+      "parte_cortada": false,
+      "largura_px": null,
+      "altura_px": null,
+      "referencia": {
+       "tipo": "v30_lado_a_lado",
+       "mesma_pose": true
+      },
+      "conta_como_evidencia": true
+     },
+     {
+      "parte": "titjob",
+      "camera": "perfil",
+      "sem_roupa": true,
+      "hide_normativo": [
+       "dress_001*",
+       "panties_001*"
+      ],
+      "casaco_oculto": true,
+      "hide_excecao_lucas": [
+       "body_010*"
+      ],
+      "excecao_lucas_rotulo": "excecao Lucas 2026-12-14 17:25 casaco oculto p/ vista legivel sem roupa (nunca normativo)",
+      "distancia_m": null,
+      "margem_min_frac": null,
+      "parte_inteira_visivel": true,
+      "parte_cortada": false,
+      "largura_px": null,
+      "altura_px": null,
+      "referencia": {
+       "tipo": "v30_lado_a_lado",
+       "mesma_pose": true
+      },
+      "conta_como_evidencia": true
+     }
+    ],
+    "nota": "template do contrato: distancia/margem/resolucao reais preenchidos no render; template com None NAO passa em validar_vistas_legiveis"
+   },
+   "validacao_template": [
+    "vista peito/frontal: distancia_m ausente/invalida (afastado nao declarado)",
+    "vista peito/frontal: margem_min_frac None < 0.05 (perto demais/cortado, nao afastado legivel)",
+    "vista peito/frontal: largura_px None < 640 (vista nao legivel; limiar proposto)",
+    "vista peito/frontal: altura_px None < 480 (vista nao legivel; limiar proposto)",
+    "vista peito/perfil: distancia_m ausente/invalida (afastado nao declarado)",
+    "vista peito/perfil: margem_min_frac None < 0.05 (perto demais/cortado, nao afastado legivel)",
+    "vista peito/perfil: largura_px None < 640 (vista nao legivel; limiar proposto)",
+    "vista peito/perfil: altura_px None < 480 (vista nao legivel; limiar proposto)",
+    "vista titjob/frontal: distancia_m ausente/invalida (afastado nao declarado)",
+    "vista titjob/frontal: margem_min_frac None < 0.05 (perto demais/cortado, nao afastado legivel)",
+    "vista titjob/frontal: largura_px None < 640 (vista nao legivel; limiar proposto)",
+    "vista titjob/frontal: altura_px None < 480 (vista nao legivel; limiar proposto)",
+    "vista titjob/perfil: distancia_m ausente/invalida (afastado nao declarado)",
+    "vista titjob/perfil: margem_min_frac None < 0.05 (perto demais/cortado, nao afastado legivel)",
+    "vista titjob/perfil: largura_px None < 640 (vista nao legivel; limiar proposto)",
+    "vista titjob/perfil: altura_px None < 480 (vista nao legivel; limiar proposto)",
+    "vistas legiveis: falta peito/frontal valida contando como evidencia",
+    "vistas legiveis: falta peito/perfil valida contando como evidencia",
+    "vistas legiveis: falta titjob/frontal valida contando como evidencia",
+    "vistas legiveis: falta titjob/perfil valida contando como evidencia"
+   ]
+  },
+  "reimport_mtime": "reimportar; conferir mtime render x GLB x .scn; verificar(digest) identico antes de cada Godot",
+  "folha": "V30 lado a lado sem roupa mesma pose/enquadramento ou sem equivalente direto declarado; vistas legiveis frontal+perfil peito/titjob afastado casaco oculto excecao Lucas rotulada; olhar a folha",
+  "max_local": "remedido (nao reusar provisorio dose1 9,69/dose0,5 4,85)",
+  "anti_toctou": "verificar(snapshot_digest) identico imediatamente antes de cada Godot; divergiu, abortar sem nova autorizacao",
+  "dose_q18_tdose_h_peso": "abertos, nao presumidos/adotados",
+  "decisao": "BLOQUEADO exit2 no snapshot unico novo: offline, sem compilar/renderizar/adotar, sem polling/re-checagem"
+ },
+ "decisao": "BLOQUEADO exit2: offline, sem compilar/renderizar/adotar/integrar/commit/push, sem polling/re-checagem",
+ "dose": [
+  0,
+  0.5,
+  1
+ ],
+ "dose_q18_tdose_h_peso": "abertos, nao presumidos/adotados",
+ "h_m": [
+  0.01,
+  0.02
+ ],
+ "hide_somente": [
+  "dress_001*",
+  "panties_001*"
+ ],
+ "nunca_hide": [
+  "body_010*"
+ ],
+ "excecao_lucas_1725": "casaco body_010* oculto somente excecao Lucas 2026-12-14 17:25 rotulada p/ vista legivel sem roupa; nunca hide normativo",
+ "snapshot_v48": {
+  "capturado_em_utc": "2026-12-14T20:35:43.774172+00:00",
+  "digest": "9b51be30fe7db9e7d0e978fb04c7f46a40406d0c25290394fbf1850fe187151b",
+  "exit_code_guarda": 2,
+  "fila": {
+   "godot_procs": 6,
+   "godot_scripts": [
+    "--import",
+    "res://render_v20.gd",
+    "res://render_v3.gd",
+    "res://tools_costura/harness.gd",
+    "res://tools_proto/proto_harness.gd",
+    "res://tools_proto17/harness.gd"
+   ],
+   "leituras": [
+    6,
+    5,
+    5
+   ]
+  },
+  "leitura_consistente": true,
+  "liberado": false,
+  "motivos_bloqueio": [
+   "bracos_v7: sem RELATORIO da versao",
+   "bracos_v7: sem DONE",
+   "bracos_v7: checkpoint status != done: 'running'",
+   "bracos_v7: checkpoint completed != steps_declared",
+   "bracos_v7: checkpoint current/next_step != None com status done",
+   "bracos_v7: sem MANIFESTO",
+   "bracos_v7: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)",
+   "maos_v16: sem RELATORIO da versao",
+   "maos_v16: sem DONE",
+   "maos_v16: sem checkpoint.json",
+   "maos_v16: sem MANIFESTO",
+   "maos_v16: folha extra fora do manifesto: sheets/folha_DIAG_nao_normativo.png",
+   "maos_v16: folha extra fora do manifesto: sheets/folha_candidatos_AB.png",
+   "maos_v16: folha extra fora do manifesto: sheets/folha_interface_decurl.png",
+   "maos_v16: folha extra fora do manifesto: sheets/folha_poses_v15_v16.png",
+   "maos_v16: folha extra fora do manifesto: sheets/folha_principal_v15_v16.png",
+   "maos_v16: folha extra fora do manifesto: sheets/v30_lado_a_lado.png",
+   "maos_v16: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)",
+   "unificado_v11: sem RELATORIO da versao",
+   "unificado_v11: sem DONE",
+   "unificado_v11: checkpoint status != done: 'running'",
+   "unificado_v11: checkpoint completed != steps_declared",
+   "unificado_v11: checkpoint current/next_step != None com status done",
+   "unificado_v11: sem MANIFESTO",
+   "unificado_v11: GLB unico exigido no manifesto: 0 linha(s) .glb",
+   "unificado_v11: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)",
+   "barriga_v23: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)",
+   "versao mais nova nao avaliada: barriga-umbigo-v24-2026-12-14 (snapshot hardcoded barriga v23); exige snapshot novo/frente nova",
+   "fila ocupada: 6 processo(s) Godot em /proc"
+  ],
+  "versoes_mais_novas": [
+   "versao mais nova nao avaliada: barriga-umbigo-v24-2026-12-14 (snapshot hardcoded barriga v23); exige snapshot novo/frente nova"
+  ]
+ },
+ "zoom": [
+  "x=0",
+  "x=+h/2",
+  "x=-h/2"
+ ]
+}
