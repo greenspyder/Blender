@@ -1,0 +1,197 @@
+
+## ---- PROTO v15: raio local por arco + path-deform malha distal ----
+func _capture_piece(stage) -> Dictionary:
+	if stage._penis == null:
+		return {}
+	for node in stage._penis.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if mi.mesh == null or mi.skin == null:
+			continue
+		var surfs: Array = []
+		var ymin := 1e9
+		var ymax := -1e9
+		for sf in mi.mesh.get_surface_count():
+			var arrays := mi.mesh.surface_get_arrays(sf)
+			surfs.append({"arrays": arrays,
+				"mat": mi.get_surface_override_material(sf) if mi.get_surface_override_material(sf) != null else mi.mesh.surface_get_material(sf),
+				"override": mi.get_surface_override_material(sf)})
+			var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			var bones_arr: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+			var weights_arr: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+			var per := bones_arr.size() / maxi(verts.size(), 1)
+			for vi in verts.size():
+				var dom := _dom_bone_name(mi, bones_arr, weights_arr, vi, per)
+				if dom == "balls.bone" or dom == "":
+					continue
+				ymin = minf(ymin, verts[vi].y)
+				ymax = maxf(ymax, verts[vi].y)
+		return {"mi": mi, "surfs": surfs, "skin": mi.skin, "ymin": ymin, "ymax": ymax}
+	return {}
+
+func _dom_bone_name(mi: MeshInstance3D, bones_arr: PackedInt32Array, weights_arr: PackedFloat32Array, vi: int, per: int) -> String:
+	var dom := ""
+	var best_w := -1.0
+	for j in per:
+		var bj: int = bones_arr[vi * per + j]
+		var wj: float = weights_arr[vi * per + j]
+		if wj > best_w and bj >= 0 and bj < mi.skin.get_bind_count():
+			best_w = wj
+			dom = String(mi.skin.get_bind_name(bj))
+	return dom
+
+func _v15_r_local(bins: Array, u_mm: float, fallback: float) -> float:
+	if bins.is_empty():
+		return fallback
+	if u_mm <= float(bins[0][0]):
+		return float(bins[0][1])
+	for i in range(bins.size() - 1):
+		var u0: float = float(bins[i][0])
+		var u1: float = float(bins[i + 1][0])
+		if u_mm <= u1:
+			return lerpf(float(bins[i][1]), float(bins[i + 1][1]), (u_mm - u0) / maxf(u1 - u0, 0.001))
+	return float(bins[bins.size() - 1][1])
+
+func _v15_center_at(samples: Array, s_mm: float) -> Vector3:
+	if s_mm <= float(samples[0]["s"]):
+		return samples[0]["pos"] + samples[0]["tan"] * ((s_mm - float(samples[0]["s"])) / 1000.0)
+	for i in range(samples.size() - 1):
+		var s0: float = float(samples[i]["s"])
+		var s1: float = float(samples[i + 1]["s"])
+		if s_mm <= s1:
+			return (samples[i]["pos"] as Vector3).lerp(samples[i + 1]["pos"], (s_mm - s0) / (s1 - s0))
+	var last_sm: Dictionary = samples[samples.size() - 1]
+	return last_sm["pos"] + last_sm["tan"] * ((s_mm - float(last_sm["s"])) / 1000.0)
+
+func _v15_bend(stage, piece_orig: Dictionary, alpha: float, align_info: Dictionary) -> Dictionary:
+	var info := {"alpha": alpha, "bins": [], "verts_deformados": 0, "max_delta_mm": 0.0}
+	if stage._penis_skeleton == null or piece_orig.is_empty():
+		return info
+	var skel: Skeleton3D = stage._penis_skeleton
+	var root_w := bone_world(skel, "DEF-Bone")
+	var tip_w := bone_world(skel, "DEF-Bone.002")
+	var end_w := bone_world(skel, "DEF-Bone.001")
+	var anchor: Vector3 = stage.piece_anchor_world()
+	var axis: Vector3 = (tip_w - root_w).normalized()
+	var distal_dir: Vector3 = (end_w - tip_w).normalized()
+	var shaft_mm: float = root_w.distance_to(tip_w) * 1000.0
+	var distal_mm: float = tip_w.distance_to(end_w) * 1000.0
+	var s_tip: float = (tip_w - anchor).dot(axis) * 1000.0
+	info["shaft_len_mm"] = shaft_mm
+	info["distal_len_mm"] = distal_mm
+	info["s_tip_mm"] = s_tip
+	var scale_by_bone := {}
+	for e in stage._v12_radius_profile:
+		scale_by_bone[String(e.get("bone", ""))] = float(e.get("scale_factor", 0.9))
+	var mi: MeshInstance3D = piece_orig["mi"]
+	var ymin: float = piece_orig["ymin"]
+	var ymax: float = piece_orig["ymax"]
+	var total_mm: float = shaft_mm + distal_mm + 40.0
+	var bin_verts := {}
+	for surf in piece_orig["surfs"]:
+		var arrays: Array = surf["arrays"]
+		var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var bones_arr: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+		var weights_arr: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+		var per := bones_arr.size() / maxi(verts.size(), 1)
+		for vi in verts.size():
+			var dom := _dom_bone_name(mi, bones_arr, weights_arr, vi, per)
+			if dom == "balls.bone" or dom == "":
+				continue
+			var u_mm: float = (verts[vi].y - ymin) / maxf(ymax - ymin, 0.001) * total_mm
+			var b := int(u_mm / 10.0)
+			if not bin_verts.has(b):
+				bin_verts[b] = []
+			bin_verts[b].append([verts[vi], float(scale_by_bone.get(dom, 0.9))])
+	var bins: Array = []
+	var bkeys: Array = bin_verts.keys()
+	bkeys.sort()
+	for b in bkeys:
+		var pts: Array = bin_verts[b]
+		if pts.size() < 8:
+			continue
+		var cen := Vector2.ZERO
+		for q in pts:
+			cen += Vector2(q[0].x, q[0].z)
+		cen /= pts.size()
+		var rad: Array = []
+		for q in pts:
+			rad.append(Vector2(q[0].x, q[0].z).distance_to(cen) * 1000.0 * float(q[1]))
+		rad.sort()
+		bins.append([float(b) * 10.0 + 5.0, float(rad[mini(rad.size() - 1, int(ceil(0.95 * rad.size())) - 1)]),
+			float(rad[rad.size() / 2]), pts.size()])
+	var smooth_bins: Array = []
+	for i in bins.size():
+		var acc := 0.0
+		var cnt := 0
+		for j in range(maxi(0, i - 1), mini(bins.size(), i + 2)):
+			acc += float(bins[j][1])
+			cnt += 1
+		smooth_bins.append([bins[i][0], acc / cnt, bins[i][2], bins[i][3]])
+	info["bins"] = smooth_bins
+	var rmax := 0.0
+	var umax := 0.0
+	for bn in smooth_bins:
+		if float(bn[1]) > rmax:
+			rmax = float(bn[1])
+			umax = float(bn[0])
+	info["r_local_max_mm"] = rmax
+	info["r_local_max_u_mm"] = umax
+	if alpha <= 0.001:
+		return info
+	var spine_w := bone_world(stage._skeleton, "DEF-spine")
+	var inward: Vector3 = (spine_w - anchor).normalized() if spine_w != Vector3.INF else axis
+	var bend_w := 0.65 if axis.dot(inward) > 0.0 else 0.0
+	var samples := _v13_centerline(anchor, axis, inward, bend_w)
+	var skin_mats: Array = []
+	for bi in mi.skin.get_bind_count():
+		var bname := mi.skin.get_bind_name(bi)
+		var bidx := skel.find_bone(bname) if bname != "" else -1
+		if bidx >= 0:
+			skin_mats.append(skel.global_transform * skel.get_bone_global_pose(bidx) * mi.skin.get_bind_pose(bi))
+		else:
+			skin_mats.append(Transform3D.IDENTITY)
+	var new_mesh := ArrayMesh.new()
+	for surf in piece_orig["surfs"]:
+		var arrays: Array = (surf["arrays"] as Array).duplicate()
+		var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var bones_arr: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+		var weights_arr: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+		var per := bones_arr.size() / maxi(verts.size(), 1)
+		var out := PackedVector3Array()
+		out.resize(verts.size())
+		for vi in verts.size():
+			out[vi] = verts[vi]
+			var dom := _dom_bone_name(mi, bones_arr, weights_arr, vi, per)
+			if dom == "balls.bone" or dom == "":
+				continue
+			var u_mm: float = (verts[vi].y - ymin) / maxf(ymax - ymin, 0.001) * total_mm
+			var w_bend: float = _v13_smooth(shaft_mm - 10.0, shaft_mm + 15.0, u_mm)
+			if w_bend <= 0.001:
+				continue
+			var poly: Vector3 = tip_w + distal_dir * ((u_mm - shaft_mm) / 1000.0)
+			var center: Vector3 = _v15_center_at(samples, s_tip + (u_mm - shaft_mm))
+			var delta: Vector3 = (center - poly) * w_bend * alpha
+			if delta.length() < 0.00001:
+				continue
+			var dom_bind := -1
+			var best_w := -1.0
+			for j in per:
+				var bj: int = bones_arr[vi * per + j]
+				var wj: float = weights_arr[vi * per + j]
+				if wj > best_w:
+					best_w = wj
+					dom_bind = bj
+			if dom_bind < 0 or dom_bind >= skin_mats.size():
+				continue
+			out[vi] = verts[vi] + (skin_mats[dom_bind] as Transform3D).basis.inverse() * delta
+			info["verts_deformados"] = int(info["verts_deformados"]) + 1
+			info["max_delta_mm"] = maxf(float(info["max_delta_mm"]), delta.length() * 1000.0)
+		arrays[Mesh.ARRAY_VERTEX] = out
+		new_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		if surf["mat"] != null:
+			new_mesh.surface_set_material(new_mesh.get_surface_count() - 1, surf["mat"])
+	mi.mesh = new_mesh
+	for sf in piece_orig["surfs"].size():
+		if piece_orig["surfs"][sf]["override"] != null:
+			mi.set_surface_override_material(sf, piece_orig["surfs"][sf]["override"])
+	return info

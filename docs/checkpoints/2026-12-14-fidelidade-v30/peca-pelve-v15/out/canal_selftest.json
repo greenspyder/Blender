@@ -1,0 +1,81 @@
+{
+ "checks": [
+  {
+   "check": "r_local_glande_maior_haste",
+   "ok": true
+  },
+  {
+   "check": "r_local_clamp_pontas",
+   "ok": true
+  },
+  {
+   "check": "R_boca_usa_local_nao_global",
+   "ok": true
+  },
+  {
+   "check": "R_sobe_onde_glande_esta",
+   "ok": true
+  },
+  {
+   "check": "clearance_radial0_gap1185_positivo",
+   "ok": true
+  },
+  {
+   "check": "clearance_gap10_radial0_perfil",
+   "ok": true
+  },
+  {
+   "check": "bend_peso_haste0_distal1",
+   "ok": true
+  },
+  {
+   "check": "bend_peso_pivo_intermediario",
+   "ok": true
+  },
+  {
+   "check": "disp_cap8_sem_cratera",
+   "ok": true
+  },
+  {
+   "check": "disp_fora_zero",
+   "ok": true
+  },
+  {
+   "check": "tris_624",
+   "ok": true
+  },
+  {
+   "check": "sagitta_corda_positiva",
+   "ok": true
+  }
+ ],
+ "ok": true,
+ "alpha_variantes": [
+  0,
+  1.0
+ ],
+ "gap_k_variantes": [
+  1.0,
+  1.185,
+  1.35
+ ],
+ "disp_cap_mm": 8.0,
+ "bin_mm": 10.0,
+ "aneis_s": [
+  -10.0,
+  0.0,
+  10.0,
+  20.0,
+  30.0,
+  40.0,
+  50.0,
+  60.0,
+  70.0,
+  80.0,
+  90.0,
+  100.0,
+  110.0,
+  120.0
+ ],
+ "nota": "alpha/gap doses NAO decididas; R(s) local p95 incl glande; bend path-deform distal; patch ride receita reancora, normativo disp honesto"
+}
