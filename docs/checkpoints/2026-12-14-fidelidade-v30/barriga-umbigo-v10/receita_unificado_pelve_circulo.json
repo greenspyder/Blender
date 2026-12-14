@@ -1,0 +1,107 @@
+{
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "frente": "barriga-umbigo-v10 fechamento+receita (scratch, sem integracao/commit/push; ROSE/Hibana 0.0.10, NAO 0.2; dose zD/zM/zE e D2 decisao do Lucas)",
+ "base_fechada_v9": {
+  "relatorio_sha256": "9c2993c28bbf7b5491eafdddcc3e7616abe8a3f6dfcc21a356cd859b4ba4f324",
+  "folha_decisao_sha256": "7a9b3d14b39ff2673dc0310fe8005db6fe7c66c401c7bc457065ea6fcde64510",
+  "folha_zoom_sha256": "cb0dddb76dc069c157958e63e402cb549c23c17ecb85edabb34a4b742590a4a2",
+  "folha_8poses_sha256": "e0b713a16b1a67e21599fdfa768c9496a801651d4b3c50a9d211372a1f5364b8",
+  "receita_v9_sha256": "581e94e67f31504f326d39c4609565925e16978a1faf55418118f54c424472ba",
+  "checkpoint_pos_fechamento_sha256": "58a7036238dfce2a4d7d3e344934272072d753f4ef971a8e25f01def1636c881",
+  "manifesto_v9_sha256": "f58c09ff77ddb379121515bdcbddaba6a0b0ee3b5b43bc2d1cd4ee24d815d338"
+ },
+ "campo_e_patch_v9": {
+  "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+  "frente": "barriga-umbigo-v9 zM (dose NAO decidida; nao empilhar sem re-medir)",
+  "campo": {
+   "fonte": "build_v9.py profile_field() sobre campo v5+vale v6+arco v7+convexo v8, roupa junto (dress.001/body.010/panties.001)",
+   "params_zM": {
+    "src": "uB",
+    "dose": 1.07,
+    "dose8_frontal": 1.02,
+    "lat8_lateral": 0.92,
+    "depth_mm": 6.8,
+    "hood_mm": 1.75,
+    "ring_mm": 0.0,
+    "slit_mm": [
+     5.75,
+     11.25
+    ],
+    "pinch": 0.15,
+    "vc": 0.305
+   },
+   "comparacao": {
+    "zD": {
+     "dose": 1.0,
+     "dose8": 0.85,
+     "src": "uB"
+    },
+    "zE": {
+     "dose": 1.15,
+     "dose8": 1.15,
+     "src": "uC"
+    }
+   },
+   "guardas": [
+    "zgate: z>105mm deslocamento ZERO (domo/peito H16 disp 0,0mm medido)",
+    "y>1.28 disp 0,0mm; apice peito identico [110.13,1330.33,222.48]mm",
+    "y<0.99 disp 0,0mm (regiao decal pelve v13 intocada)",
+    "flips base 0 nos nos movidos; morphs do peito intocados"
+   ]
+  },
+  "patch_umbigo": {
+   "geometria": "elipse 32x44mm, grade 1.25mm, raycast triangulos frontais reais, ring=0, blur sigma4mm, base exata edge .15-.55, clearance centro 0.12mm/borda 0.03mm, normais do corpo w_body .45-1.10, skin/morph baricentricos, corpo aprofundado sob patch, gap max -0.939mm 0 positivos",
+   "material_candidato": "skin.umbigo_v9_opaque: clone skin, SEM alphaMode (OPAQUE), COLOR_0 alpha=1, rgb vertex-color fade p/ pele na borda; sem ordenacao transparente, escreve profundidade",
+   "alternativas_testadas": "MASK alphaCutoff 0.35 (alpha-feather) e BLEND controle v8, mesma geometria"
+  },
+  "compatibilidade_unificado_v10": {
+   "estado_v10": "receita.json v10 declara barriga-umbigo-v8 NAO incorporada; domo10/sulco10 proprios (sulco10 wy 0.80-1.24 sobrepoe vale)",
+   "ordem_recomendada": "aplicar campo barriga sobre base posada do unificado ANTES de conferir arco; zgate protege domo10/H16, mas sulco10 muda z_centro do vale -> RE-MEDIR arco/convexidade/pinca na base v10, nao transplantar numeros zM",
+   "re_medir": [
+    "arco z_centro y1.10-1.24",
+    "minimo local y1.22-y1.24",
+    "deficit corda 1.14-1.24 em y1.22",
+    "pinca cintura vs costela y1.24",
+    "disp domo z>105mm",
+    "disp y<0.99 pelve",
+    "gap patch",
+    "max_local perfil normativo (limite D2 casaco)"
+   ]
+  },
+  "compatibilidade_pelve_v13": "campo y<0.99 disp0; decal pelve (gap med ~1.6-6.2mm por pose no gen_v13.log) nao e tocado; conferir hide/ordenacao com material opaco (sem BLEND novo)",
+  "decisoes_abertas": [
+   "dose zD x zM x zE (Lucas)",
+   "D2 casaco oculto (Lucas)",
+   "integracao/S25 (Lucas/PC/S25)"
+  ]
+ },
+ "dose_trio_estado": {
+  "zM": "intermediaria: deficit corda 1,3mm (zD 2,0 / zE 0,5), pinca vs costela +0,6mm (zD +1,6 / zE -2,2), sem cintura larga/hourglass, umbigo intermediario (px escuros base 641 entre 540/770; titjob 521 entre 441/634)",
+  "decisao": "zD x zM x zE NAO decidida - Lucas; nenhuma dose presumida nesta receita"
+ },
+ "material": "OPAQUE candidato (BLEND eliminado: mesma geometria, max_local materiais <=0,0045 gate 0,30; escreve profundidade, sem ordenacao transparente vs peca/maos/casaco). MASK 0,35 e BLEND so controle.",
+ "guardas_inviolaveis": [
+  "peito H16 perfeito: disp domo z>105mm = 0,0mm e y>1,28 = 0,0mm; nao iterar; bico tL fora; vestido ok",
+  "pelve y<0,99 disp 0,0mm; decal pelve intocado",
+  "hide normativo somente dress_001*+panties_001*, nunca body_010*; DIAG rotulado",
+  "prioridades do Lucas (perna/bracos/maos/rosto/circulo) nao sao tocadas por esta frente"
+ ],
+ "unificado_re_medir": [
+  "aplicar campo sobre base posada do unificado e RE-MEDIR (nao transplantar numeros zM): arco z_centro y1,10-1,24; minimo local y1,22-y1,24; deficit corda 1,14-1,24 em y1,22; pinca cintura vs costela y1,24; disp domo z>105mm; disp y<0,99; gap patch; max_local perfil normativo (limite D2 casaco); flips; px escuros umbigo base/titjob",
+  "sulco do unificado sobrepoe o vale: conferir se convexidade sobrevive antes de ajustar dose",
+  "material OPAQUE nao adiciona BLEND novo a ordenacao; conferir hide/ordenacao com decal pelve"
+ ],
+ "pelve_re_medir": [
+  "y<0,99 disp0 na base unificada; gap decal por pose; ordenacao opaco x decal; leitura externa vagina/anus no render sem roupa (forma existe modelada; canal interno e trabalho futuro)"
+ ],
+ "circulo_preto": {
+  "nesta_base": "ausente em uB/zM (folha decisao+zoom olhadas: so fenda vertical pequena, sem mancha circular escura; sem textura/COLOR_0/AO/prim circular na barriga)",
+  "objeto_real": "mancha da base cage+squeeze v26, frente propria do circulo; ajustar patch/campo da barriga NAO corrige aquela mancha",
+  "ao_unificar": "conferir se a mancha sobrevive na base unificada ANTES de qualquer correcao; nao empilhar GLB vivo nem correcao presumida"
+ },
+ "decisoes_abertas": [
+  "dose zD x zM x zE (Lucas)",
+  "D2 casaco oculto (Lucas)",
+  "integracao/PC/S25 (Lucas/PC/S25 portao final)"
+ ]
+}

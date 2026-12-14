@@ -1,0 +1,75 @@
+{
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "fontes": {
+  "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+  "fontes_sha256": {
+   "../barriga-umbigo-v9-2026-12-14/RELATORIO.md": "9c2993c28bbf7b5491eafdddcc3e7616abe8a3f6dfcc21a356cd859b4ba4f324",
+   "../barriga-umbigo-v9-2026-12-14/sheets/folha_decisao_v9.png": "7a9b3d14b39ff2673dc0310fe8005db6fe7c66c401c7bc457065ea6fcde64510",
+   "../barriga-umbigo-v9-2026-12-14/sheets/folha_zoom_material_v9.png": "cb0dddb76dc069c157958e63e402cb549c23c17ecb85edabb34a4b742590a4a2",
+   "../barriga-umbigo-v9-2026-12-14/sheets/folha_8poses_v9.png": "e0b713a16b1a67e21599fdfa768c9496a801651d4b3c50a9d211372a1f5364b8",
+   "../barriga-umbigo-v9-2026-12-14/receita_unificacao.json": "581e94e67f31504f326d39c4609565925e16978a1faf55418118f54c424472ba",
+   "checkpoint_pre_fechamento_sha256": "8d07cd2e1fb347f12957f36ad8e625f7644dab0344157a95c9aeea0c40d9172c",
+   "../barriga-umbigo-v9-2026-12-14/checkpoint.json": "58a7036238dfce2a4d7d3e344934272072d753f4ef971a8e25f01def1636c881",
+   "../barriga-umbigo-v9-2026-12-14/manifesto.json": "f58c09ff77ddb379121515bdcbddaba6a0b0ee3b5b43bc2d1cd4ee24d815d338",
+   "../barriga-umbigo-v9-2026-12-14/metricas.json": "6504d8c6a32bdc77a9a709d5fd2cbc67705de1ed0383d8cf91aed92ac9ea14c1",
+   "../barriga-umbigo-v9-2026-12-14/DONE_conteudo": "58a7036238dfce2a4d7d3e344934272072d753f4ef971a8e25f01def1636c881",
+   "BRIEF.json": "b87c32ace1067a3fbacfdec1b46637982862f32734d66fd4348a27ff18dd30f7"
+  },
+  "nota": "v9 fechada mecanicamente (finalizar.py+mark 06_relatorio+run DONE); nenhum arquivo v9 editado a mao; dose/D2 nao decididas"
+ },
+ "verificacao_v9": {
+  "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+  "v9_fechamento": {
+   "mecanismo": "finalizar.py (metricas+manifesto) + mark 06_relatorio + run; checkpoint.json/DONE nunca editados a mao",
+   "plan_final": "concluida: DONE e todas as saidas conferem (6/6 skip hash)",
+   "manifesto_v9_arquivos": 177,
+   "manifesto_v9_divergentes_pos_mark": [
+    {
+     "path": "/home/hatch/workspace/scratch/barriga-umbigo-v9-2026-12-14/checkpoint.json",
+     "sha256_manifesto": "8d07cd2e1fb347f12957f36ad8e625f7644dab0344157a95c9aeea0c40d9172c",
+     "sha256_disco": "58a7036238dfce2a4d7d3e344934272072d753f4ef971a8e25f01def1636c881"
+    }
+   ],
+   "nota_divergencia": "unica divergencia esperada: checkpoint.json hasheado no manifesto ANTES do mark (8d07cd2e...); DONE carrega o hash pos-mark (58a70362...). Nao e corrupcao; manifesto v10 exclui checkpoint/eventos."
+  },
+  "zM_medidas_reconferidas": {
+   "deficit_corda_y1.14_1.24_em_y1.22_mm": 1.3,
+   "pinca_vs_costela_y1.24_mm": 0.6,
+   "minimo_local_y1.22_menos_y1.24_mm": 0.7,
+   "disp_domo_H16_z_gt_105mm_mm": 0.0,
+   "disp_y_gt_1.28_mm": 0.0,
+   "disp_y_menor_0.99_pelve_mm": 0.0,
+   "gap_corpo_menos_patch_mm": {
+    "max": -0.939,
+    "n_positivo": 0,
+    "n_total": 35,
+    "piso_clearance_mm": 0.12
+   },
+   "glb_zM_sha256": "dd2e392c6c10ffe8c09f72eca6b46cb94849186505e14eb517f4eaf1f4321554",
+   "glb_zMmask_sha256": "d5110485d5e68a24bb341db33617ff2cafa364ad481cfc512c32f02ad8afbdd7",
+   "glb_zMblend_sha256": "8a461f3c2c6e66713137286c1d0d2cbefcc34e2e2d1021d30cc8aeb4a414e1c4"
+  },
+  "max_local": {
+   "gate": 0.3,
+   "max_geral": 0.2282,
+   "materiais_max": 0.0045,
+   "materiais_pares": 24
+  },
+  "hide_probe": {
+   "diag_zM": {
+    "poses": 2,
+    "body_010_ocultos": 20,
+    "dress_001_panties_001_ocultos": 22
+   },
+   "zMmask": {
+    "poses": 2,
+    "body_010_ocultos": 0,
+    "dress_001_panties_001_ocultos": 22
+   }
+  },
+  "hide_normativo": "somente dress_001*+panties_001*; nunca body_010*; DIAG body_010 oculto separado e rotulado (diag_zM), D2 pendente"
+ },
+ "render_novo": "nenhum (folha v9 existente olhada)",
+ "dose_decidida": false,
+ "d2_decidida": false
+}

@@ -1,0 +1,62 @@
+{
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "scratch": "/home/hatch/workspace/scratch/barriga-umbigo-v10-2026-12-14",
+ "arquivos": [
+  {
+   "path": "BRIEF.json",
+   "bytes": 1059,
+   "sha256": "b87c32ace1067a3fbacfdec1b46637982862f32734d66fd4348a27ff18dd30f7"
+  },
+  {
+   "path": "front.json",
+   "bytes": 3335,
+   "sha256": "b823f6788f54e47be95c005c30d11939fa2ad3da26a00351dc4a288741849501"
+  },
+  {
+   "path": "RELATORIO.md",
+   "bytes": 5264,
+   "sha256": "14a5704f391ffc94c4a912420e161dcc08cd24b879d26390d09d81f5f8cef6ba"
+  },
+  {
+   "path": "receita_unificado_pelve_circulo.json",
+   "bytes": 6166,
+   "sha256": "5f6d640631e0e15362199c5cd9d0a28319ae3369fd54bac44756a6546b66c505"
+  },
+  {
+   "path": "metricas.json",
+   "bytes": 4254,
+   "sha256": "888f60c91536a0b4ba897735022d33218b9d3004cbf1d959b2a855b591c39e89"
+  },
+  {
+   "path": "out/fontes.json",
+   "bytes": 1696,
+   "sha256": "14fd226d452a2888500fab93b2199fdaacee1c1250f1549dbb25cc06733e2721"
+  },
+  {
+   "path": "out/verificacao_v9.json",
+   "bytes": 2139,
+   "sha256": "12f34a7d411ca4252d8141e338c75152f92ec956daac4ab264c698630c176dc1"
+  },
+  {
+   "path": "out/julgamento.md",
+   "bytes": 1576,
+   "sha256": "63f6e41bcaa1ff74602df63ca5096b4be3fc59845e809b01c9fb4ae5c80a1df8"
+  },
+  {
+   "path": "scripts/passo_fontes.py",
+   "bytes": 2607,
+   "sha256": "df301b088d1d13975b4b3f8c4ea18fbbd2ebee7c5ff1d99e2a44dc3d5c72c712"
+  },
+  {
+   "path": "scripts/gerar_receita.py",
+   "bytes": 7210,
+   "sha256": "57de862aa69902a30c22722293afff576d06ab1ab0271df1dc09ff599c4dbfc6"
+  },
+  {
+   "path": "scripts/finalizar_v10.py",
+   "bytes": 2095,
+   "sha256": "5e6c5a17ba70ab4b71634c8a8c26dabf5223b721402e66a3076f7b52710ad1d2"
+  }
+ ],
+ "nota": "sha256 integrais conferidos na geracao; checkpoint.json/eventos.jsonl/DONE fora de proposito (escritos pelo mark/run; DONE = sha256 do checkpoint final)"
+}
