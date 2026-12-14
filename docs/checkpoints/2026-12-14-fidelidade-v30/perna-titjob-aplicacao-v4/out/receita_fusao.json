@@ -1,0 +1,53 @@
+{
+ "estado": "APLICADA na v4 apos fusao P3+P4 fechar 19:07 UTC (RELATORIO 87991536, manifesto 139 OK+2 estado vivo); render tags D_f5/D_f10 cauda0/0,5/1; dose Lucas",
+ "glb": "proj/cage_perna_p5.glb",
+ "glb_sha256": "6151b5898c81626d41579e2bfaa578dcdeb8e7aebd0f8bf1ef5087ea8f0649ba",
+ "dicts": {
+  "base": {
+   "arquivo": "proj/dicts/depoisO1.json",
+   "sha256": "368e74b49ce91cbe48c6d73f6dce8fdcec5b526523d36a93d6f0c232828ddebe"
+  },
+  "p3long5": {
+   "arquivo": "proj/dicts/depoisO1_p3long5.json",
+   "sha256": "ccb930ad3d86c14dc3c45a9e2516886fda949d8f2b43d3b6c43c1dc4075f911b"
+  },
+  "p3long10": {
+   "arquivo": "proj/dicts/depoisO1_p3long10.json",
+   "sha256": "5a5e90e0583091e30516f6b98067ec99c38095cab001f825baf96dd9dd2eda4d"
+  }
+ },
+ "diff_bones_P3_vs_base": {
+  "p3long5": [
+   "DEF-thigh.L",
+   "DEF-thigh.R"
+  ],
+  "p3long10": [
+   "DEF-thigh.L",
+   "DEF-thigh.R"
+  ]
+ },
+ "doses_fixadas_na_medicao": {
+  "canela": 1.0,
+  "rotula": 1.0,
+  "legfix": 0.0,
+  "stack": 0.0,
+  "cauda": [
+   0.0,
+   0.5,
+   1.0
+  ]
+ },
+ "render_executado": [
+  "bash run_godot.sh import (reimportar; conferir mtime render>.scn>GLB e OUT_DIR v4)",
+  "tags D_f5_cauda0/05/1: cage_perna_p5.glb dict=depoisO1_p3long5 canela=1 cauda=0/0.5/1 rotula=1 legdose=0 legstack=0 xdose=0",
+  "tags D_f10_cauda0/05/1: idem dict=depoisO1_p3long10",
+  "hide somente dress_001*+panties_001*; declarar hidden_n; nunca body_010*",
+  "folhas V30 lado a lado (f080 sem equiv. perna inteira; f080close parcial) + perfil + zoom groin",
+  "re-medir max_local gate+refForma no print fundido antes de declarar portao"
+ ],
+ "pendentes": [
+  "Q34 dose stack 0/0,5/1 (stack0 medido; 0,5/1 reabrem na base P5)",
+  "Q35 dose rotula/legfix 0x1 (rotula1/legfix0 medidos)",
+  "dose cauda 0/0,5/1 e dose P3long5/10: Lucas decide no print"
+ ]
+}
