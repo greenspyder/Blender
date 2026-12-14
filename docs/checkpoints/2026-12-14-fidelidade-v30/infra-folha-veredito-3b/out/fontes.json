@@ -1,0 +1,12 @@
+{
+ "fontes_sha256": {
+  "frente/out/RELATORIO.md": "0ab5ac9a40337be0f52119437269a0810e079dc070e24ec3cc1ec871327c9957",
+  "frente/out/folha_demo.png": "abe203fb27047c3437dab405b9be0d20610fc82c8420194196a25782a53a9d5b",
+  "frente/out/spec_c2_id.md": "1d9d6e87337c30139936aebd89a225b3d999fd21f102fc4bfbeb0c36b2b35daf",
+  "codigo/PASSE_ID_GODOT.md": "2f7d8b1e97a7f5f25c92468287f6df9928ed6c83693d8906b5034eb63d419d87",
+  "BRIEF.json": "0ae7e6ecddcf599b212279752b6aa0134e74960988ebd10e7c6608abe0e88a34"
+ },
+ "manifesto_original": "31/31",
+ "origem": "/home/hatch/workspace/scratch/infra-folha-veredito-id-2026-12-14",
+ "erros": []
+}

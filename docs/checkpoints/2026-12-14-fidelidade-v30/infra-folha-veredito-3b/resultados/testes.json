@@ -1,0 +1,28 @@
+{
+ "checks": {
+  "exemplo_adocao_valida_estrito": true,
+  "neg_hide_body_010": true,
+  "neg_hide_incompleto": true,
+  "neg_com_roupa": true,
+  "neg_diag": true,
+  "neg_sem_v30_nem_declaracao": true,
+  "neg_sem_equivalente_sem_motivo": true,
+  "neg_celula_sem_id": true,
+  "neg_celula_ausente": true,
+  "neg_vistas_vazio": true,
+  "id_x16_positivo": true,
+  "id_cru_positivo": true,
+  "neg_id_rotulo_13": true,
+  "neg_id_shape": true,
+  "neg_id_regiao_esperada_ausente": true,
+  "neg_id_vazio_body_oculto": true,
+  "neg_veredito_aprovado_sem_id": true,
+  "veredito_aprovado_com_id_valida": true,
+  "to_review_hash_id_mudou": true,
+  "largura_soma_validas": true,
+  "largura_entregue_total_17": true,
+  "largura_cruzado_soma": true
+ },
+ "todos_passam": true,
+ "nota": "offline sintetico; passe ID real e C2 seguem pendentes (janela exclusiva)"
+}

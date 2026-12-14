@@ -1,0 +1,30 @@
+{
+ "package_id": "exemplo-adocao-frente-prioritaria",
+ "sem_roupa": true,
+ "hide": ["dress_001*", "panties_001*"],
+ "vistas": ["frente", "costas", "perfil"],
+ "titulo": "FOLHA <frente> — sem roupa, V30 lado a lado",
+ "subtitulo": "substituir caminhos pelos renders reais da frente (com .id.png)",
+ "referencia": {
+  "frente": {"image": "ref/frente.png", "id": "ref/frente.id.png",
+             "v30_frame": "v30/frame_frente.png"},
+  "costas": {"image": "ref/costas.png", "id": "ref/costas.id.png",
+             "sem_equivalente_declarado": true,
+             "motivo_sem_equivalente": "enquadramento de costas sem equivalente direto no V30 nesta pose"},
+  "perfil": {"image": "ref/perfil.png", "id": "ref/perfil.id.png",
+             "v30_frame": "v30/frame_perfil.png"}
+ },
+ "variantes": {
+  "antes": {
+   "frente": {"image": "antes/frente.png", "id": "antes/frente.id.png"},
+   "costas": {"image": "antes/costas.png", "id": "antes/costas.id.png"},
+   "perfil": {"image": "antes/perfil.png", "id": "antes/perfil.id.png"}
+  },
+  "depois": {
+   "frente": {"image": "depois/frente.png", "id": "depois/frente.id.png"},
+   "costas": {"image": "depois/costas.png", "id": "depois/costas.id.png"},
+   "perfil": {"image": "depois/perfil.png", "id": "depois/perfil.id.png"}
+  }
+ },
+ "top_k": 3
+}

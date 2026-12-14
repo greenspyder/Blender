@@ -1,0 +1,26 @@
+{
+ "schema": "manifesto-infra3b/1",
+ "frente": "infra-folha-veredito-id-3b-2026-12-14",
+ "arquivos_sha256": {
+  "ADOCAO_MANIFESTO.md": "7d2bdc09565efd57cacbc2000520e6ae625949a9b56c741ffa0dc6646c1a5e7a",
+  "BRIEF.json": "0ae7e6ecddcf599b212279752b6aa0134e74960988ebd10e7c6608abe0e88a34",
+  "README.md": "4e829ee8dbc5cb0722d7afdc62002b5f5b07ebbce86e6254fa3ded9a7b838df3",
+  "RECEITA_PASSE_ID_REAL.md": "56e59f71adb81c1972034d141aa0c52fb23fb0b61174ddb2a5872c644f6c5f41",
+  "RELATORIO.md": "a42759ea052d27bcb8a1b118150afe18e7a107740f76759beb576526781fd0da",
+  "front.json": "cdaa950ce83326fe4a774d5a96dd4eea6d93c3b26d21b13bb3565a20c63d8bf6",
+  "out/calibracao_largura.json": "4100c7053f55bb07c10f3561da8bf726c886536d036112665b0a545aa8eaef3e",
+  "out/fontes.json": "dd2c82789cd65c06635d14cc2c1cf5519ae476c5c920b3183cec8a0b83694891",
+  "out/implementacao.md": "206fe4b2638a7a37bbebf0d001252014c6090f214e0ea98a63cc322cd25cfffa",
+  "out/manifesto_exemplo.json": "4109df9c2201d0f07846d0589009e8f2c071eb16c5221dba69f0f5dc37bf548f",
+  "out/tentativas_largura.json": "c1d5628de6b2b1528ec316c77c0776164c49711b5b17473fa7f031dafe6f91f7",
+  "resultados/testes.json": "5df076dde2b364e8693cf1df2abbe72fc0fdfe48bfc59588274a33709086b43d",
+  "scripts/conferir_passe_id.py": "e6efe03232e0a1befa48d77d26e0766dde78a3471644b7bac66fa447653f469a",
+  "scripts/passo_fontes.py": "fdb3af139049f88502d1e8ed8ede42f4cf81589640732168833d59406d2ed4ac",
+  "scripts/passo_largura.py": "e47344cd544a0dea7cb4c272c5bd0cfaaa4844a41bd7755008830054673c9a35",
+  "scripts/passo_manifesto.py": "bbac54312143a163cc6e245c5052ee05f1eafc9f49fc0003af4dad3fa4b6702c",
+  "scripts/passo_testes.py": "53eab8329bc3d11c0e14a48789dad620bce783fc379d9e9221257b95f0d1bb5b",
+  "scripts/validar_manifesto_estrito.py": "5ffe473953adac45a61ffc99add116269c3c23e010ff5326fb3cdb28f6e9275b"
+ },
+ "nota": "estado vivo (checkpoint.json/DONE/eventos) fora; conferir sha256 de cada arquivo",
+ "retomar": "export PYTHONPATH=~/workspace/scratch/infra-checkpoint-frentes-2026-12-14 && python3 -m checkpoint_frentes plan . && python3 -m checkpoint_frentes run ."
+}

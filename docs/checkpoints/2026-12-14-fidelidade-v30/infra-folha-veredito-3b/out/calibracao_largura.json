@@ -1,0 +1,350 @@
+{
+ "desenho": "estratificacao pos-hoc da calibracao proporcional infra3 (32 jobs com ID, 28 validos) por largura=2*EDTmax da pegada; foot_px reconferido == original; sem comparador/Godot; NAO fecha C2 (n/faixa << 20)",
+ "duracao_s": 0.0,
+ "validas": 28,
+ "invalidas": 4,
+ "por_largura": {
+  "0-2": {
+   "n": 0,
+   "entregue": 0,
+   "taxa": null,
+   "ic95_wilson": [
+    null,
+    null
+   ],
+   "peak_mediano": null
+  },
+  "2-3": {
+   "n": 21,
+   "entregue": 10,
+   "taxa": 0.476,
+   "ic95_wilson": [
+    0.283,
+    0.676
+   ],
+   "peak_mediano": 0.0
+  },
+  "3-4": {
+   "n": 0,
+   "entregue": 0,
+   "taxa": null,
+   "ic95_wilson": [
+    null,
+    null
+   ],
+   "peak_mediano": null
+  },
+  "4-6": {
+   "n": 5,
+   "entregue": 5,
+   "taxa": 1.0,
+   "ic95_wilson": [
+    0.566,
+    1.0
+   ],
+   "peak_mediano": 0.4608
+  },
+  "6-inf": {
+   "n": 2,
+   "entregue": 2,
+   "taxa": 1.0,
+   "ic95_wilson": [
+    0.342,
+    1.0
+   ],
+   "peak_mediano": 0.708
+  }
+ },
+ "por_largura_exata": {
+  "2.0": {
+   "n": 17,
+   "entregue": 6,
+   "taxa": 0.353,
+   "ic95_wilson": [
+    0.173,
+    0.587
+   ],
+   "peak_mediano": 0.0
+  },
+  "2.828": {
+   "n": 4,
+   "entregue": 4,
+   "taxa": 1.0,
+   "ic95_wilson": [
+    0.51,
+    1.0
+   ],
+   "peak_mediano": 0.2788
+  },
+  "4.0": {
+   "n": 5,
+   "entregue": 5,
+   "taxa": 1.0,
+   "ic95_wilson": [
+    0.566,
+    1.0
+   ],
+   "peak_mediano": 0.4608
+  },
+  "6.325": {
+   "n": 2,
+   "entregue": 2,
+   "taxa": 1.0,
+   "ic95_wilson": [
+    0.342,
+    1.0
+   ],
+   "peak_mediano": 0.708
+  }
+ },
+ "por_categoria_x_largura": {
+  "borda": {
+   "0-2": {
+    "n": 0,
+    "entregue": 0,
+    "taxa": null,
+    "ic95_wilson": [
+     null,
+     null
+    ],
+    "peak_mediano": null
+   },
+   "2-3": {
+    "n": 18,
+    "entregue": 9,
+    "taxa": 0.5,
+    "ic95_wilson": [
+     0.29,
+     0.71
+    ],
+    "peak_mediano": 0.023
+   },
+   "3-4": {
+    "n": 0,
+    "entregue": 0,
+    "taxa": null,
+    "ic95_wilson": [
+     null,
+     null
+    ],
+    "peak_mediano": null
+   },
+   "4-6": {
+    "n": 4,
+    "entregue": 4,
+    "taxa": 1.0,
+    "ic95_wilson": [
+     0.51,
+     1.0
+    ],
+    "peak_mediano": 0.4966
+   },
+   "6-inf": {
+    "n": 2,
+    "entregue": 2,
+    "taxa": 1.0,
+    "ic95_wilson": [
+     0.342,
+     1.0
+    ],
+    "peak_mediano": 0.708
+   }
+  },
+  "pele": {
+   "0-2": {
+    "n": 0,
+    "entregue": 0,
+    "taxa": null,
+    "ic95_wilson": [
+     null,
+     null
+    ],
+    "peak_mediano": null
+   },
+   "2-3": {
+    "n": 3,
+    "entregue": 1,
+    "taxa": 0.333,
+    "ic95_wilson": [
+     0.061,
+     0.792
+    ],
+    "peak_mediano": 0.0
+   },
+   "3-4": {
+    "n": 0,
+    "entregue": 0,
+    "taxa": null,
+    "ic95_wilson": [
+     null,
+     null
+    ],
+    "peak_mediano": null
+   },
+   "4-6": {
+    "n": 1,
+    "entregue": 1,
+    "taxa": 1.0,
+    "ic95_wilson": [
+     0.207,
+     1.0
+    ],
+    "peak_mediano": 0.1754
+   },
+   "6-inf": {
+    "n": 0,
+    "entregue": 0,
+    "taxa": null,
+    "ic95_wilson": [
+     null,
+     null
+    ],
+    "peak_mediano": null
+   }
+  }
+ },
+ "cruzado_d_vis_x_largura": {
+  "d_vis 0-8 x largura 0-3": {
+   "n": 1,
+   "entregue": 0,
+   "taxa": 0.0,
+   "ic95_wilson": [
+    0.0,
+    0.793
+   ],
+   "peak_mediano": 0.0
+  },
+  "d_vis 0-8 x largura 3-inf": {
+   "n": 0,
+   "entregue": 0,
+   "taxa": null,
+   "ic95_wilson": [
+    null,
+    null
+   ],
+   "peak_mediano": null
+  },
+  "d_vis 8-13 x largura 0-3": {
+   "n": 8,
+   "entregue": 1,
+   "taxa": 0.125,
+   "ic95_wilson": [
+    0.022,
+    0.471
+   ],
+   "peak_mediano": 0.0
+  },
+  "d_vis 8-13 x largura 3-inf": {
+   "n": 0,
+   "entregue": 0,
+   "taxa": null,
+   "ic95_wilson": [
+    null,
+    null
+   ],
+   "peak_mediano": null
+  },
+  "d_vis 13-inf x largura 0-3": {
+   "n": 12,
+   "entregue": 9,
+   "taxa": 0.75,
+   "ic95_wilson": [
+    0.468,
+    0.911
+   ],
+   "peak_mediano": 0.0897
+  },
+  "d_vis 13-inf x largura 3-inf": {
+   "n": 7,
+   "entregue": 7,
+   "taxa": 1.0,
+   "ic95_wilson": [
+    0.646,
+    1.0
+   ],
+   "peak_mediano": 0.5324
+  }
+ },
+ "falhas_ordenadas_por_largura": [
+  {
+   "chave": "fig|frente|9|1.03|id",
+   "cat": "borda",
+   "d_vis": 9.9,
+   "largura": 2.0,
+   "peak": 0.0
+  },
+  {
+   "chave": "fig|frente|4|1.03|id",
+   "cat": "pele",
+   "d_vis": 6.38,
+   "largura": 2.0,
+   "peak": 0.0
+  },
+  {
+   "chave": "fig|frente|4|1.06|id",
+   "cat": "pele",
+   "d_vis": 8.59,
+   "largura": 2.0,
+   "peak": 0.0
+  },
+  {
+   "chave": "fig|frente|5|1.03|id",
+   "cat": "borda",
+   "d_vis": 12.87,
+   "largura": 2.0,
+   "peak": 0.0
+  },
+  {
+   "chave": "fig|frente|11|1.03|id",
+   "cat": "borda",
+   "d_vis": 9.51,
+   "largura": 2.0,
+   "peak": 0.0
+  },
+  {
+   "chave": "fig|frente|11|1.06|id",
+   "cat": "borda",
+   "d_vis": 13.59,
+   "largura": 2.0,
+   "peak": 0.0
+  },
+  {
+   "chave": "fig|costas|9|1.03|id",
+   "cat": "borda",
+   "d_vis": 9.51,
+   "largura": 2.0,
+   "peak": 0.0
+  },
+  {
+   "chave": "fig|costas|5|1.03|id",
+   "cat": "borda",
+   "d_vis": 12.05,
+   "largura": 2.0,
+   "peak": 0.0
+  },
+  {
+   "chave": "fig|costas|11|1.03|id",
+   "cat": "borda",
+   "d_vis": 9.51,
+   "largura": 2.0,
+   "peak": 0.0
+  },
+  {
+   "chave": "fig|costas|11|1.06|id",
+   "cat": "borda",
+   "d_vis": 13.59,
+   "largura": 2.0,
+   "peak": 0.0
+  },
+  {
+   "chave": "fig|costas|11|1.1|id",
+   "cat": "borda",
+   "d_vis": 17.77,
+   "largura": 2.0,
+   "peak": 0.0
+  }
+ ],
+ "entregue_largura_min": 2.0,
+ "falha_largura_max": 2.0,
+ "leitura": "preencher no RELATORIO a partir das tabelas; limiar de largura so com n>=20/faixa"
+}
