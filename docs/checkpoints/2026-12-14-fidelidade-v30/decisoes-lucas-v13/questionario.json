@@ -1,0 +1,161 @@
+{
+ "pacote": "decisoes-lucas-v13-2026-12-14",
+ "versao": "0.0.10 (explicitamente NÃO é 0.1, NÃO é 0.2)",
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "hide_normativo": "Hide normativo somente `dress_001*` + `panties_001*`, nunca `body_010*` normativo; DIAG separado/rotulado quando houver, nunca é validação. Contagem por padrão com `*` conforme relatório de cada frente.",
+ "adendo_de": "Q1–Q29 preservadas sem reabrir (v8 Q1–Q15, v9 Q16–Q18, v10 Q19–Q22, v11 Q23–Q26, v12 Q27–Q29); peito grande/forte decidido, H16=Q19 direção aprovada por Lucas 2026-12-14 13:01 e estacionada em ajuste fino, foco nas outras frentes, sem presumir dose final/integração/fecho 0.1, sem 0.2",
+ "como_responder": "30_ (parcial, fora de ordem e adiar valem; nenhuma recomendação; ordem das opções não é preferência)",
+ "sem_pergunta_nova": [
+  {
+   "frente": "corpo unificado v9",
+   "mapeia_para": "Q29 prioridade do resíduo (+ OH/OJ Q3/Q23, D2 Q5, H16 Q19)",
+   "motivo": "mesma decisão de prioridade com evidência nova (decal refit, sulco covinha, aréola disco, farpas, D2); nenhuma pergunta nova",
+   "folhas": [
+    "sheets/folha_decisao_01a_unificado_v9_8poses_Q29.png",
+    "sheets/folha_decisao_01b_unificado_v9_titjob_pelve_DIAG_Q29.png"
+   ],
+   "relatorio_sha256": "92c7a8ff84cf8b8686abb3ed56eb34e965cc0200151bb570553c6c0303c3fb34"
+  },
+  {
+   "frente": "mãos v14 manga B/C",
+   "mapeia_para": "Q21a manga B×C",
+   "motivo": "mesma decisão, dose legível na v14 (C mais curta/justa), não decidida; só a dose decurl nova virou Q30",
+   "folhas": [
+    "sheets/folha_decisao_02a_maos_v14_principal_decurl_Q21_Q30.png",
+    "sheets/folha_decisao_02b_maos_v14_5poses_V30_DIAG_Q21_Q30.png"
+   ],
+   "relatorio_sha256": "77946a7670912dc15ffad16c52ae72747513b42f07d15f2f56ac2763137f340d"
+  },
+  {
+   "frente": "panties/pele v9",
+   "mapeia_para": "Q24 tradeoff casaco/clipping (atualizado: dose-camada+offset × campo integral+offset)",
+   "motivo": "mesma decisão com variantes herdeiras novas; D2 segue Q5",
+   "folhas": [
+    "sheets/folha_decisao_03_panties_v9_offset_campo_Q24.png"
+   ],
+   "relatorio_sha256": "5ba46f435f6fe1237898f5df7c818344f8ddd6bedccb3372eb80c5b16061033f"
+  },
+  {
+   "frente": "squeeze v24",
+   "mapeia_para": "Q18a dose 0/0,75/1,0 + Q18b caminho",
+   "motivo": "doses/caminho já perguntados; canal ax-gated é evidência nova",
+   "folhas": [
+    "sheets/folha_decisao_04a_squeeze_v24_parte1_2_Q18.png",
+    "sheets/folha_decisao_04b_squeeze_v24_parte3_4_Q18.png"
+   ],
+   "relatorio_sha256": "38ac0845cfe76a8a1f0addb00e149c39f92fb4394e510859db72352b949f6647"
+  }
+ ],
+ "perguntas": [
+  {
+   "id": "Q30",
+   "titulo": "Mãos v14 — qual decurl no dict titjob antigo (o0, o1 decurl35, d50 decurl50, outra ou adiar)?",
+   "folha": "sheets/folha_decisao_02a_maos_v14_principal_decurl_Q21_Q30.png",
+   "relatorio": "scratch/maos-v14-2026-12-14/RELATORIO.md",
+   "opcoes": {
+    "A": "o0 original (sem decurl)",
+    "B": "o1 decurl35 (proposta anterior, preservada como dose)",
+    "C": "d50 decurl50 (proposta da frente v14, NÃO decisão)",
+    "D": "outra dose/orientação (descrever; ex. d65/d50t registrados)",
+    "E": "nenhuma / adiar"
+   },
+   "notas": [
+    "Decisão realmente nova: d50 não estava nas opções da Q21b (o0/o1/outra/adiar); Q30 substitui a escolha de dose da Q21b com as doses medidas, sem reabrir manga B/C (Q21a segue aberta com evidência v14).",
+    "Condição registrada: NÃO empilhar o1/d50 sobre dict de braços (curl já 8–50°); decurl só no dict titjob antigo — se OH/OJ v4 adotado, garra se julga naquela pose e esta proposta cai.",
+    "d50 max_local titjob 1,476 (o0 1,542, o1 1,556, d65 1,447); d65 estica/expõe unha, d50t não ganha do d50 — registro da frente, não recomendação. V30 f080 PARCIAL; idle/amazon/cum/ride/titjob sem roupa SEM equivalente direto. Hide hidden 11; DIAG hidden 21 rotulado."
+   ],
+   "folha_sha256": "ca2f545153477b6824e1ab7a175231e08b02c133e367ccc15c51d2083491634e",
+   "relatorio_sha256": "77946a7670912dc15ffad16c52ae72747513b42f07d15f2f56ac2763137f340d"
+  }
+ ],
+ "fontes": {
+  "uni9_front": {
+   "path": "scratch/corpo-unificado-v9-2026-12-14/sheets/folha_frontal_8poses_v9.png",
+   "sha256": "8a596d71e958c6441b072ac6a1b63ec4e76bb3fb0415726738436d751efc7d37"
+  },
+  "uni9_perfil": {
+   "path": "scratch/corpo-unificado-v9-2026-12-14/sheets/folha_perfil_rosto_8poses_v9.png",
+   "sha256": "6a2d4e413ffa3942af460db798ed5888dd279a71484cb479ac5d157ca88274a2"
+  },
+  "uni9_tit": {
+   "path": "scratch/corpo-unificado-v9-2026-12-14/sheets/folha_titjob_v9.png",
+   "sha256": "ee0d829f16ffc9c4e5321dfd42de98c98f6e5f2b879602c9ed23940b92627db2"
+  },
+  "uni9_pelve": {
+   "path": "scratch/corpo-unificado-v9-2026-12-14/sheets/folha_pelve_rear_v9.png",
+   "sha256": "353c38fe7af29d5f3233b29b11bd1096d1bb4ccebc21a6569997537efa3a307b"
+  },
+  "uni9_diag": {
+   "path": "scratch/corpo-unificado-v9-2026-12-14/sheets/folha_DIAG_separado_v9.png",
+   "sha256": "83cf87463a5a45642041358c1eec7abd7fc2a726c78793c5f9544495de870c61"
+  },
+  "uni9_rel": {
+   "path": "scratch/corpo-unificado-v9-2026-12-14/RELATORIO.md",
+   "sha256": "92c7a8ff84cf8b8686abb3ed56eb34e965cc0200151bb570553c6c0303c3fb34"
+  },
+  "maos14_principal": {
+   "path": "scratch/maos-v14-2026-12-14/sheets/folha_principal_v13_v14.png",
+   "sha256": "345fcb4615600b6e9673f1beda5eb35fc511187fabcec6da0204ed1982066815"
+  },
+  "maos14_decurl": {
+   "path": "scratch/maos-v14-2026-12-14/sheets/folha_decurl_titjob.png",
+   "sha256": "815287c4b11d08954448218dd63bec1cf7892f2dfcec7b9417b4a9519db3cf02"
+  },
+  "maos14_5poses": {
+   "path": "scratch/maos-v14-2026-12-14/sheets/folha_5poses_close_v13_v14.png",
+   "sha256": "fb456a9ede475eaa7ca5e546a5cb6014a00f90ca8d76f865858ed457583f85b3"
+  },
+  "maos14_v30": {
+   "path": "scratch/maos-v14-2026-12-14/sheets/v30_lado_a_lado.png",
+   "sha256": "12b2a8ca3e325ed3c12ebfa4bb7eade9e22ca2ad7ab5e80e196d4e409c966838"
+  },
+  "maos14_diag": {
+   "path": "scratch/maos-v14-2026-12-14/sheets/folha_DIAG_nao_normativo.png",
+   "sha256": "ea3feaa0a8b2caaa14949d7b2d3e0a7f3122ad78a93ff575af82f36cfa059305"
+  },
+  "maos14_rel": {
+   "path": "scratch/maos-v14-2026-12-14/RELATORIO.md",
+   "sha256": "77946a7670912dc15ffad16c52ae72747513b42f07d15f2f56ac2763137f340d"
+  },
+  "pant9": {
+   "path": "scratch/panties-pele-v9-2026-12-14/folha_ass_v8hg_v9acfgh_semroupa_comroupa_diag_titjob_base_v30.png",
+   "sha256": "0a52b7291a63fd13249783fa95489a600a330545a23f895d31d334fd9d63e764"
+  },
+  "pant9_rel": {
+   "path": "scratch/panties-pele-v9-2026-12-14/RELATORIO.md",
+   "sha256": "5ba46f435f6fe1237898f5df7c818344f8ddd6bedccb3372eb80c5b16061033f"
+  },
+  "sq24_p1": {
+   "path": "scratch/titjob-squeeze-v24-2026-12-14/folha_v24_parte1.png",
+   "sha256": "310dbdbfc02c245a98cdbaa8099e8430d4db96c17735a81f7d6099ac3488f4eb"
+  },
+  "sq24_p2": {
+   "path": "scratch/titjob-squeeze-v24-2026-12-14/folha_v24_parte2.png",
+   "sha256": "c2a0bd3c198adf41fa8e1d674a27c07d7b93f9136c2a638de3fab10d40d05ebc"
+  },
+  "sq24_p3": {
+   "path": "scratch/titjob-squeeze-v24-2026-12-14/folha_v24_parte3.png",
+   "sha256": "45acbc16163a8df25c66f6a23b6a8068c539ec8f998e6d81566e9a8f33d92114"
+  },
+  "sq24_p4": {
+   "path": "scratch/titjob-squeeze-v24-2026-12-14/folha_v24_parte4.png",
+   "sha256": "b64700e55b30db8023440c6bab24387365f42f0a7c4e6254ce48f83932434a1d"
+  },
+  "sq24_rel": {
+   "path": "scratch/titjob-squeeze-v24-2026-12-14/RELATORIO_V24.md",
+   "sha256": "38ac0845cfe76a8a1f0addb00e149c39f92fb4394e510859db72352b949f6647"
+  },
+  "pacote_v11_indice": {
+   "path": "scratch/pacote-decisao-v11-2026-12-14/INDICE.md",
+   "sha256": "631effe8bb26339f25984f11638e814c510ba0973b7e5cbf889383ee228131df"
+  },
+  "quest_v12_indice": {
+   "path": "scratch/decisoes-lucas-v12-2026-12-14/INDICE.md",
+   "sha256": "cad58252dc95af5392db8195ca95c55abc5a941aacb7d75fa844482147858f4e"
+  },
+  "quest_v12_json": {
+   "path": "scratch/decisoes-lucas-v12-2026-12-14/questionario.json",
+   "sha256": "e80d8e6ac8042ed6931f2b6ad2235b4d38b80340b56d1aad6f4e2ebce4001912"
+  }
+ }
+}
