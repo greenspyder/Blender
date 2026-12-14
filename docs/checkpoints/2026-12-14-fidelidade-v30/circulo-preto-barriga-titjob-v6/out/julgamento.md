@@ -1,0 +1,18 @@
+# Julgamento visual v6 (folha v2 olhada de novo, sem render novo — offline declarado)
+
+Folha `sheets/folha_v2_referencia.png` (cópia byte-idêntica `b3b32257…`, sem roupa,
+hide `dress_001*`+`panties_001*`, `body_010*` visível exceto DIAG rotulado),
+olhada nesta frente: zoom da barriga no ANTES dose0 liso, sem círculo preto;
+variantes fill10 / fill10+flat0,5 / flat0,7 indistinguíveis no zoom e no frontal;
+perfil intacto; V30 f_080/f_083 parcial forte lado a lado na mesma pose
+(umbigo não visível no frame do vídeo; zoom/perfil sem equivalente direto,
+declarado na folha). Print isolado não basta — é a folha comparativa que vale.
+
+Guarda v6 (snapshot único, sem polling): trio corpo-unificado-v11 /
+barriga-umbigo-v9 / titjob-squeeze-v34 não fechado (v11/v9 sem
+RELATORIO/MANIFESTO/folha/DONE; v34 com RELATORIO/MANIFESTO/DONE mas sem folha
+em sheets/) e fila Godot ocupada (21 processos `--script`) — nenhum
+render/compilação/GLB empilhado, nenhuma dose, prioridades
+perna/braços/mãos/rosto não disputadas. Sensibilidade em grade + preflight é
+preparação, não dose: flat0,5 segue seguro-não-indicado; H16 perfeito não
+iterado; tL rejeitado, vestido ok. Lucas/PC/S25 portão final.

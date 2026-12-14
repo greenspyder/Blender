@@ -1,0 +1,99 @@
+{
+ "snippet_sha256": "5caf288db26874e3deaa8230105dcd4b2d3df437ae6071575f5a9672335da855",
+ "centro": [
+  0.0,
+  0.415,
+  0.093
+ ],
+ "sigma": [
+  0.042,
+  0.05
+ ],
+ "doses_nascem": [
+  0.0,
+  0.0
+ ],
+ "grade_erro_centro_mask_no_dent": {
+  "dx0_dy0mm": 1.0,
+  "dx0_dy5mm": 0.99,
+  "dx0_dy10mm": 0.9608,
+  "dx0_dy15mm": 0.9139,
+  "dx0_dy20mm": 0.8521,
+  "dx5_dy0mm": 0.9859,
+  "dx5_dy5mm": 0.9761,
+  "dx5_dy10mm": 0.9473,
+  "dx5_dy15mm": 0.9011,
+  "dx5_dy20mm": 0.8402,
+  "dx10_dy0mm": 0.9449,
+  "dx10_dy5mm": 0.9355,
+  "dx10_dy10mm": 0.9078,
+  "dx10_dy15mm": 0.8636,
+  "dx10_dy20mm": 0.8052,
+  "dx15_dy0mm": 0.8802,
+  "dx15_dy5mm": 0.8715,
+  "dx15_dy10mm": 0.8457,
+  "dx15_dy15mm": 0.8045,
+  "dx15_dy20mm": 0.7501,
+  "dx20_dy0mm": 0.7971,
+  "dx20_dy5mm": 0.7892,
+  "dx20_dy10mm": 0.7659,
+  "dx20_dy15mm": 0.7285,
+  "dx20_dy20mm": 0.6793
+ },
+ "sensibilidade_z": {
+  "dz-30mm": 0.9188,
+  "dz-20mm": 1.0,
+  "dz-10mm": 1.0,
+  "dz0mm": 1.0,
+  "dz10mm": 1.0,
+  "dz20mm": 1.0
+ },
+ "sensibilidade_sigma_x_erro10_10": {
+  "sx80pct": 0.8793,
+  "sx90pct": 0.8958,
+  "sx100pct": 0.9078,
+  "sx110pct": 0.9168,
+  "sx120pct": 0.9237
+ },
+ "dose_analitica": {
+  "fill10_desloc_max_mm": 10.0,
+  "flat05_mistura_max": 0.5,
+  "flat07_mistura_max": 0.7,
+  "mask_apice_H16_y065": 0.0,
+  "mask_y054_teto_gate": 0.0,
+  "nota": "v2 medido: fill10+flat0,5 max_local 0.0185 (gate 0.30), antes 0px; analitico nao substitui medicao final"
+ },
+ "checks": {
+  "hash_snippet_v5": true,
+  "grade_dx10_dy10_ge_0908": true,
+  "raio_mask080_mm": 19.84,
+  "raio_mask0908_mm": 13.05,
+  "mask_apice_H16_zero": true,
+  "dz_menos20mm_mask": 1.0
+ },
+ "preflight_base_final": {
+  "trio_fechado_hash_mais_fila_livre_mais_glb_unico": "obrigatorio antes de qualquer render (guarda.json)",
+  "reimport_mtime": "conferir mtime GLB>import antes de renderizar",
+  "hide": "dress_001*+panties_001*; body_010* mantido normativo, DIAG rotulado se oculto",
+  "centro": "re-medir posado titjob final; ancora triangulo+baricentricas body_011*; erro<=10mm/eixo",
+  "variantes": [
+   "antes",
+   "fill10",
+   "fill10+flat0,5"
+  ],
+  "cameras": [
+   "frontal",
+   "zoom_barriga",
+   "perfil"
+  ],
+  "v30": "lado a lado mesma pose/enquadramento ou declarar sem equivalente direto (zoom/perfil)",
+  "portoes": {
+   "max_local_max": 0.3,
+   "peito_disp_mm_aprox": 0,
+   "mask_apice_H16": 0
+  },
+  "decisao": "antes 0px+liso => nenhuma dose; reaparece medido => fill10+flat0,5 recentrado no shader final",
+  "final": "olhar folha (manual); Lucas/PC/S25 portao final; sem integracao/commit/push presumidos"
+ },
+ "veredito": "Offline: tolerancia util confirmada em grade (dx=dy=10mm mask~0.908; raio mask>=0.8 ~20mm em x), vazamento H16 zero, preflight pronto. Nenhuma dose/render/compilacao nesta frente se guarda offline."
+}
