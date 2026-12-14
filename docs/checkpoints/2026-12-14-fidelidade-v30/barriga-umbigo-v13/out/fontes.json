@@ -1,0 +1,21 @@
+{
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "fontes_sha256": {
+  "BRIEF.json": "7162d36cb549f03a31e78404c019ce93f7d382a69b299ea7f17bcf4d6b69f870",
+  "../barriga-umbigo-v12-2026-12-14/RELATORIO.md": "c22d2b18dc7ead533de7044c5a81e880fe8f1701e7a10329caa110757c9fa69d",
+  "../barriga-umbigo-v12-2026-12-14/MANIFESTO.json": "f812e2ee713239e97d43833815b5f978cf2df0a024c12a23f2b4bc0a428c3ca9",
+  "../barriga-umbigo-v12-2026-12-14/checkpoint.json": "a0429e457a7a43c1b259b5de0ed5976997fec26e03ec407f3f3d10a4c4246876",
+  "../barriga-umbigo-v12-2026-12-14/receita_contrato_v12.json": "c29d8890e43fced82091f8e1ce7e1d62c5aecb958e0b7d6e0edd809420058c64",
+  "../barriga-umbigo-v12-2026-12-14/out/guarda.json": "cbe8f267c646cb13d2cf0b2fc6ead9517ec736f21d2641e9a0a98f00bdb95e20",
+  "../barriga-umbigo-v12-2026-12-14/scripts/gerar_guarda.py": "21ba9bebc587c407a284af19b61954a6a0640d2c90bb5be4e739f45b03ffeffa",
+  "../barriga-umbigo-v11-2026-12-14/scripts/gerar_contrato.py": "e8a8c01ea76a094dd53deea91e9270f66369f3aed778ac68e82e8b27bc360a51",
+  "../barriga-umbigo-v9-2026-12-14/sheets/folha_decisao_v9.png": "7a9b3d14b39ff2673dc0310fe8005db6fe7c66c401c7bc457065ea6fcde64510",
+  "../pelve-v14-2026-12-14/RELATORIO_V14.md": "0e6e5ec0acf363dabcc61dd55f35f44993accaccd80dad3c160b25e6ecb75a3a",
+  "../pelve-v14-2026-12-14/checkpoint.json": "d7ba3d88e7567a14624e320631ed7d4bcd32027aff1b951e87a6de14bfcbf5a6",
+  "../circulo-preto-barriga-titjob-v16-2026-12-14/RELATORIO.md": "86adee9f7be50dc782fc15ca492cfa0c69e250976bb22966775b48bcc2504912",
+  "../circulo-preto-barriga-titjob-v16-2026-12-14/checkpoint.json": "1a4c96adc6b0564d02d1cc81a28e209f559e9aeb73de8bed38d14459db049704",
+  "../circulo-preto-barriga-titjob-v16-2026-12-14/MANIFESTO.sha256": "21df130164801e6707200852a9292be426ceaa078afe507123a8ec86cbbdb41b",
+  "../circulo-preto-barriga-titjob-v16-2026-12-14/sheets/folha_v2_referencia.png": "b3b322579aeee4a570b1b70beaba211207cce4ee8e86c77eaac79f3ec6bbd61f"
+ },
+ "nota": "somente fontes fechadas; unificado-v11/pelve-v15/circulo-v17 vivas sao snapshot em guarda, nao input hash"
+}

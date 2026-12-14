@@ -1,0 +1,62 @@
+{
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "scratch": "/home/hatch/workspace/scratch/barriga-umbigo-v13-2026-12-14",
+ "arquivos": [
+  {
+   "path": "BRIEF.json",
+   "bytes": 1302,
+   "sha256": "7162d36cb549f03a31e78404c019ce93f7d382a69b299ea7f17bcf4d6b69f870"
+  },
+  {
+   "path": "front.json",
+   "bytes": 3460,
+   "sha256": "45dacc5c3924d5ddcb8406dd7cef1661553f79e247fb23c3ba7ec915a2aa8dbd"
+  },
+  {
+   "path": "RELATORIO.md",
+   "bytes": 6995,
+   "sha256": "de7aace0fc1393408dae10a0993d2d3e934ddeff04b084421495b4e04481aa49"
+  },
+  {
+   "path": "receita_contrato_v13.json",
+   "bytes": 6890,
+   "sha256": "11cddd2ae2d5e3b1bd3b6e36f92e19b4a2f9e14ba9e47c3b77db44deb54e934f"
+  },
+  {
+   "path": "metricas.json",
+   "bytes": 7923,
+   "sha256": "3e79c7ba5d1f25d35e18fa6fbe34090512921140707e3701e16865d3dce86efd"
+  },
+  {
+   "path": "out/fontes.json",
+   "bytes": 2238,
+   "sha256": "8647415178bc65e4ea1b8721fbf62214a55781258f08adb1f69e9e08626399d7"
+  },
+  {
+   "path": "out/guarda.json",
+   "bytes": 5174,
+   "sha256": "182292f9b1f2a55f9f093f3ea72045acc6d149e254f8881946eef8f2fe59f9a3"
+  },
+  {
+   "path": "out/julgamento.md",
+   "bytes": 1475,
+   "sha256": "d186dfb3ef4a4ba422150a57793933501cd1f02ec7e604643afd27fadefb5248"
+  },
+  {
+   "path": "scripts/passo_fontes.py",
+   "bytes": 2462,
+   "sha256": "1256fe6aad8d4568dd9801fd049f045790be8a5275a78a331927557b9faaa2f4"
+  },
+  {
+   "path": "scripts/gerar_guarda.py",
+   "bytes": 10731,
+   "sha256": "23afedde3489e752490462be499387dc1f21b12cf84b542ee212f3a890c946ea"
+  },
+  {
+   "path": "scripts/finalizar_v13.py",
+   "bytes": 1514,
+   "sha256": "1d4b5cc18a7b6418486f8cc8ed4820c5e382586f5c63a82694bafd0d260049e3"
+  }
+ ],
+ "nota": "sha256 integrais; checkpoint/eventos/DONE fora (DONE=sha checkpoint final)"
+}
