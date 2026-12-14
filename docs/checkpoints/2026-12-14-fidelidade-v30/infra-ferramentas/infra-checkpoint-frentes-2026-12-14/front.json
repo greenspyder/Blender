@@ -1,0 +1,191 @@
+{
+ "front_id": "infra-checkpoint-frentes-2026-12-14",
+ "params": {
+  "decisao": "Lucas 2026-12-14 12:51 — checkpoint por frente ja",
+  "versao_produto": "0.0.10"
+ },
+ "schema": "ckpt-frentes/1",
+ "steps": [
+  {
+   "fn": "cmd",
+   "inputs": [
+    "../../claude-sandbox/pipeline-iteracao/RELATORIO_VERIFICACAO.md",
+    "../../claude-sandbox/pipeline-iteracao/pipeline_sandbox/checkpoint/ckpt.py",
+    "scripts/passo_fontes.py"
+   ],
+   "name": "01_fontes",
+   "outputs": [
+    "out/fontes.json"
+   ],
+   "params": {
+    "argv": [
+     "{python}",
+     "scripts/passo_fontes.py"
+    ]
+   },
+   "version": 1
+  },
+  {
+   "fn": "manual",
+   "inputs": [
+    "out/fontes.json"
+   ],
+   "name": "02_biblioteca",
+   "outputs": [
+    "checkpoint_frentes/ckpt.py",
+    "checkpoint_frentes/__main__.py",
+    "checkpoint_frentes/__init__.py"
+   ],
+   "params": {
+    "instrucao": "Biblioteca/CLI stdlib com as 7 correcoes sobre o original (ver docstring ckpt.py)."
+   },
+   "version": 1
+  },
+  {
+   "fn": "manual",
+   "inputs": [
+    "out/fontes.json"
+   ],
+   "name": "03_templates",
+   "outputs": [
+    "templates/front-corpo.json",
+    "templates/front-infra.json",
+    "templates/registro_exemplo.py"
+   ],
+   "params": {
+    "instrucao": "Templates corpo/infra + esqueleto de registro."
+   },
+   "version": 1
+  },
+  {
+   "fn": "cmd",
+   "inputs": [
+    "checkpoint_frentes/ckpt.py",
+    "checkpoint_frentes/__main__.py",
+    "checkpoint_frentes/__init__.py",
+    "scripts/passo_exemplo.py",
+    "scripts/exemplo_etapa.py",
+    "../pelve-v13-2026-12-14/RELATORIO_V12.md",
+    "../pelve-v13-2026-12-14/MANIFESTO_V12.sha256"
+   ],
+   "name": "04_exemplo",
+   "outputs": [
+    "out/exemplo.json",
+    "exemplos/aplicado-pelve-v12/front.json",
+    "exemplos/aplicado-pelve-v12/checkpoint.json",
+    "exemplos/aplicado-pelve-v12/DONE",
+    "exemplos/aplicado-pelve-v12/inventario.json",
+    "exemplos/aplicado-pelve-v12/verificacao.json",
+    "exemplos/aplicado-pelve-v12/resumo.md"
+   ],
+   "params": {
+    "argv": [
+     "{python}",
+     "scripts/passo_exemplo.py"
+    ]
+   },
+   "version": 1
+  },
+  {
+   "fn": "cmd",
+   "inputs": [
+    "checkpoint_frentes/ckpt.py",
+    "checkpoint_frentes/__main__.py",
+    "checkpoint_frentes/__init__.py",
+    "testes/test_ckpt.py",
+    "scripts/passo_testes.py"
+   ],
+   "name": "05_testes",
+   "outputs": [
+    "resultados/testes.json"
+   ],
+   "params": {
+    "argv": [
+     "{python}",
+     "scripts/passo_testes.py"
+    ],
+    "timeout_s": 600
+   },
+   "version": 1
+  },
+  {
+   "fn": "cmd",
+   "inputs": [
+    "checkpoint_frentes/ckpt.py",
+    "checkpoint_frentes/__main__.py",
+    "checkpoint_frentes/__init__.py",
+    "testes/caos.py",
+    "testes/caos_worker.py",
+    "resultados/testes.json",
+    "scripts/passo_caos.py"
+   ],
+   "name": "06_caos",
+   "outputs": [
+    "resultados/caos_report.json"
+   ],
+   "params": {
+    "argv": [
+     "{python}",
+     "scripts/passo_caos.py"
+    ],
+    "timeout_s": 600
+   },
+   "version": 1
+  },
+  {
+   "fn": "manual",
+   "inputs": [
+    "resultados/testes.json",
+    "resultados/caos_report.json",
+    "out/exemplo.json"
+   ],
+   "name": "07_docs",
+   "outputs": [
+    "README.md",
+    "RELATORIO.md"
+   ],
+   "params": {
+    "instrucao": "README coordenador/frentes + RELATORIO criterios antes/depois e limites, com numeros medidos."
+   },
+   "version": 1
+  },
+  {
+   "fn": "cmd",
+   "inputs": [
+    "checkpoint_frentes/ckpt.py",
+    "checkpoint_frentes/__main__.py",
+    "checkpoint_frentes/__init__.py",
+    "templates/front-corpo.json",
+    "templates/front-infra.json",
+    "templates/registro_exemplo.py",
+    "testes/test_ckpt.py",
+    "testes/caos.py",
+    "testes/caos_worker.py",
+    "scripts/passo_fontes.py",
+    "scripts/passo_exemplo.py",
+    "scripts/exemplo_etapa.py",
+    "scripts/passo_testes.py",
+    "scripts/passo_caos.py",
+    "scripts/passo_manifesto.py",
+    "out/fontes.json",
+    "out/exemplo.json",
+    "resultados/testes.json",
+    "resultados/caos_report.json",
+    "README.md",
+    "RELATORIO.md",
+    "front.json"
+   ],
+   "name": "08_manifesto",
+   "outputs": [
+    "MANIFESTO.json"
+   ],
+   "params": {
+    "argv": [
+     "{python}",
+     "scripts/passo_manifesto.py"
+    ]
+   },
+   "version": 1
+  }
+ ]
+}

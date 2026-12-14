@@ -1,0 +1,58 @@
+{
+ "completed": {
+  "01_inventario": {
+   "duration_s": 3.1926,
+   "finished_at": 1797263841.1721354,
+   "inputs": {
+    "../../../pelve-v13-2026-12-14/MANIFESTO_V12.sha256": "a83af21e182d8b24cc82f846b6ec82669b703f973fe112a03413f739699a491b",
+    "../../../pelve-v13-2026-12-14/RELATORIO_V12.md": "76ff970cfaf17451014a310e778d8686d916a1d84c96db8887b81743ede3e56e",
+    "../../scripts/exemplo_etapa.py": "244f51c4bd35a554d4d8c5461dd5c40f97dedbfdb99d321defdf9a82ffbba1c6"
+   },
+   "key": "d0567aaa93f2e6471e3e80ac7bf8ffbba17883c0a5dd847428dfbe10b22622c2",
+   "outputs": {
+    "inventario.json": "2329571f42b1f9464b2f9fb71a0d751d674b8a05dc015de56422b21516056be6"
+   }
+  },
+  "02_verificacao": {
+   "duration_s": 2.3901,
+   "finished_at": 1797263843.8594213,
+   "inputs": {
+    "../../../pelve-v13-2026-12-14/MANIFESTO_V12.sha256": "a83af21e182d8b24cc82f846b6ec82669b703f973fe112a03413f739699a491b",
+    "../../../pelve-v13-2026-12-14/RELATORIO_V12.md": "76ff970cfaf17451014a310e778d8686d916a1d84c96db8887b81743ede3e56e",
+    "inventario.json": "2329571f42b1f9464b2f9fb71a0d751d674b8a05dc015de56422b21516056be6"
+   },
+   "key": "fde0d8acf3c1890e0364e8facdae4a4fe274620b1eaae823ac4aa698e37d6ad9",
+   "outputs": {
+    "verificacao.json": "abd4adddcd6d5ab07b38b007091a3e100646f528b0d8aeadbfc7bc2bf874ee9d"
+   }
+  },
+  "03_resumo": {
+   "duration_s": 2.8871,
+   "finished_at": 1797263847.0554376,
+   "inputs": {
+    "inventario.json": "2329571f42b1f9464b2f9fb71a0d751d674b8a05dc015de56422b21516056be6",
+    "verificacao.json": "abd4adddcd6d5ab07b38b007091a3e100646f528b0d8aeadbfc7bc2bf874ee9d"
+   },
+   "key": "3e12e39fb2a7f9d5e615c8841f39ecd39523808918ea81ff1ea7a60d5567520c",
+   "outputs": {
+    "resumo.md": "0e95a02dcf053aba65a006af625b404370e3e9cf7c80e847ffc821904f557e7f"
+   }
+  }
+ },
+ "current_step": null,
+ "front_id": "exemplo-aplicado-pelve-v12",
+ "next_step": null,
+ "params": {
+  "origem": "pelve-v13-2026-12-14 (artefatos V12, só leitura)"
+ },
+ "schema": "ckpt-frentes/1",
+ "seq": 8,
+ "spec_hash": "2c44af03805e2b6ffc0fa322bff81f2e9aa94bb51308ce5b0e202ae68cc81109",
+ "status": "done",
+ "steps_declared": [
+  "01_inventario",
+  "02_verificacao",
+  "03_resumo"
+ ],
+ "updated_at": 1797263847.253405
+}

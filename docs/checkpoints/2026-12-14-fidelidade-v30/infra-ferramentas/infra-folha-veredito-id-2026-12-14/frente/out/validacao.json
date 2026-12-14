@@ -1,0 +1,21 @@
+{
+ "checks": {
+  "C1_identicos_zero": true,
+  "C4_sem_referencia_declaradas": true,
+  "C5_escala_unica": true,
+  "folha_existe": true,
+  "veredito_valida": true,
+  "veredito_nasce_pendente": true,
+  "C6_herda_aprovado_hash_igual": true,
+  "C6_hash_mudado_revisa": true,
+  "hide_body_010_recusado": true,
+  "hide_fora_normativo_recusado": true,
+  "com_roupa_recusado": true,
+  "diag_na_normativa_recusado": true,
+  "sem_v30_nem_declaracao_recusado": true,
+  "max_local_presente_todos_pares": true,
+  "rotulo_vale_com_id": true
+ },
+ "todos_passam": true,
+ "nota": "validação offline sintética; corpo real/V30/S25 fora do alcance desta frente"
+}

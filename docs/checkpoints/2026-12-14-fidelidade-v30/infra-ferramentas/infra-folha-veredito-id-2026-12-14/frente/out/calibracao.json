@@ -1,0 +1,160 @@
+{
+ "desenho": "proporcional sob contenção: figura procedural refcompare (ID verdadeiro), massa sx 1.03-1.16 em coxa_D/peito_D/barriga/braco_D x frente/costas com ID (32) + sem ID sx1.10 frente (4) + C1 idênticos (2); 1 processo nice; NÃO fecha C2 (exige n>=20/faixa, janela exclusiva)",
+ "duracao_s": 75.0,
+ "tentativas": 36,
+ "invalidas": 4,
+ "C1_identicos": {
+  "pares": 2,
+  "discrepancias_total": 0,
+  "detalhe": [
+   {
+    "view": "frente",
+    "discrepancias": 0,
+    "max_local": 0.0
+   },
+   {
+    "view": "costas",
+    "discrepancias": 0,
+    "max_local": 0.0
+   }
+  ]
+ },
+ "C2_por_pegada_visivel": {
+  "borda": {
+   "0-4": {
+    "n": 0,
+    "entregue": 0,
+    "taxa": null,
+    "ic95_wilson": [
+     null,
+     null
+    ],
+    "peak_mediano": null
+   },
+   "4-6": {
+    "n": 0,
+    "entregue": 0,
+    "taxa": null,
+    "ic95_wilson": [
+     null,
+     null
+    ],
+    "peak_mediano": null
+   },
+   "6-8": {
+    "n": 0,
+    "entregue": 0,
+    "taxa": null,
+    "ic95_wilson": [
+     null,
+     null
+    ],
+    "peak_mediano": null
+   },
+   "8-10": {
+    "n": 4,
+    "entregue": 0,
+    "taxa": 0.0,
+    "ic95_wilson": [
+     0.0,
+     0.49
+    ],
+    "peak_mediano": 0.0
+   },
+   "10-13": {
+    "n": 2,
+    "entregue": 0,
+    "taxa": 0.0,
+    "ic95_wilson": [
+     0.0,
+     0.658
+    ],
+    "peak_mediano": 0.0
+   },
+   "13-inf": {
+    "n": 18,
+    "entregue": 15,
+    "taxa": 0.833,
+    "ic95_wilson": [
+     0.608,
+     0.942
+    ],
+    "peak_mediano": 0.2073
+   }
+  },
+  "pele": {
+   "0-4": {
+    "n": 0,
+    "entregue": 0,
+    "taxa": null,
+    "ic95_wilson": [
+     null,
+     null
+    ],
+    "peak_mediano": null
+   },
+   "4-6": {
+    "n": 0,
+    "entregue": 0,
+    "taxa": null,
+    "ic95_wilson": [
+     null,
+     null
+    ],
+    "peak_mediano": null
+   },
+   "6-8": {
+    "n": 1,
+    "entregue": 0,
+    "taxa": 0.0,
+    "ic95_wilson": [
+     0.0,
+     0.793
+    ],
+    "peak_mediano": 0.0
+   },
+   "8-10": {
+    "n": 1,
+    "entregue": 0,
+    "taxa": 0.0,
+    "ic95_wilson": [
+     0.0,
+     0.793
+    ],
+    "peak_mediano": 0.0
+   },
+   "10-13": {
+    "n": 1,
+    "entregue": 1,
+    "taxa": 1.0,
+    "ic95_wilson": [
+     0.207,
+     1.0
+    ],
+    "peak_mediano": 0.1129
+   },
+   "13-inf": {
+    "n": 1,
+    "entregue": 1,
+    "taxa": 1.0,
+    "ic95_wilson": [
+     0.207,
+     1.0
+    ],
+    "peak_mediano": 0.1754
+   }
+  }
+ },
+ "rotulos_com_id": {
+  "vinco": 3,
+  "sombreamento": 4,
+  "massa_maior": 36,
+  "massa_menor": 2
+ },
+ "rotulos_sem_id": {
+  "massa_maior": 4,
+  "sombreamento": 2
+ },
+ "regiao_correta_com_id": "17/17",
+ "leitura": "preencher no relatório a partir da tabela; d_min confiável só com n>=20/faixa"
+}

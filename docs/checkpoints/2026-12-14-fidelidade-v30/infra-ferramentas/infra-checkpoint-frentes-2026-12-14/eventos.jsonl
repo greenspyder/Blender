@@ -1,0 +1,29 @@
+{"ev": "start", "front": "infra-checkpoint-frentes-2026-12-14", "step": "01_fontes", "why": "sem registro", "t": 1797263804.263, "pid": 76285}
+{"ev": "end", "front": "infra-checkpoint-frentes-2026-12-14", "step": "01_fontes", "dur": 5.5334, "t": 1797263809.87, "pid": 76285}
+{"ev": "aguardando_manual", "front": "infra-checkpoint-frentes-2026-12-14", "step": "02_biblioteca", "why": "sem registro", "t": 1797263810.159, "pid": 76285}
+{"ev": "manual_mark", "front": "infra-checkpoint-frentes-2026-12-14", "step": "02_biblioteca", "note": "lib escrita e relida; testes na etapa 05", "t": 1797263811.739, "pid": 76768}
+{"ev": "manual_mark", "front": "infra-checkpoint-frentes-2026-12-14", "step": "03_templates", "note": "templates corpo/infra validados no init de teste", "t": 1797263814.87, "pid": 76862}
+{"ev": "start", "front": "infra-checkpoint-frentes-2026-12-14", "step": "04_exemplo", "why": "sem registro", "t": 1797263834.868, "pid": 77036}
+{"ev": "end", "front": "infra-checkpoint-frentes-2026-12-14", "step": "04_exemplo", "dur": 13.3005, "t": 1797263848.246, "pid": 77036}
+{"ev": "start", "front": "infra-checkpoint-frentes-2026-12-14", "step": "05_testes", "why": "sem registro", "t": 1797263848.448, "pid": 77036}
+{"ev": "end", "front": "infra-checkpoint-frentes-2026-12-14", "step": "05_testes", "dur": 10.7199, "t": 1797263859.269, "pid": 77036}
+{"ev": "start", "front": "infra-checkpoint-frentes-2026-12-14", "step": "06_caos", "why": "sem registro", "t": 1797263859.471, "pid": 77036}
+{"ev": "start", "front": "infra-checkpoint-frentes-2026-12-14", "step": "06_caos", "why": "sem registro", "t": 1797263956.75, "pid": 80087}
+{"ev": "end", "front": "infra-checkpoint-frentes-2026-12-14", "step": "06_caos", "dur": 71.8937, "t": 1797264028.671, "pid": 80087}
+{"ev": "aguardando_manual", "front": "infra-checkpoint-frentes-2026-12-14", "step": "07_docs", "why": "sem registro", "t": 1797264028.853, "pid": 80087}
+{"ev": "manual_mark", "front": "infra-checkpoint-frentes-2026-12-14", "step": "07_docs", "note": "README+RELATORIO com numeros medidos", "t": 1797264086.38, "pid": 83255}
+{"ev": "start", "front": "infra-checkpoint-frentes-2026-12-14", "step": "08_manifesto", "why": "sem registro", "t": 1797264090.039, "pid": 83354}
+{"ev": "end", "front": "infra-checkpoint-frentes-2026-12-14", "step": "08_manifesto", "dur": 2.2929, "t": 1797264092.341, "pid": 83354}
+{"ev": "front_done", "front": "infra-checkpoint-frentes-2026-12-14", "t": 1797264092.473, "pid": 83354}
+{"ev": "manual_mark", "front": "infra-checkpoint-frentes-2026-12-14", "step": "02_biblioteca", "note": "erro claro p/ front.json-brief (colisao real na raiz do scratch)", "t": 1797264127.86, "pid": 84120}
+{"ev": "start", "front": "infra-checkpoint-frentes-2026-12-14", "step": "04_exemplo", "why": "entrada/parâmetro/versão mudou", "t": 1797264129.501, "pid": 84194}
+{"ev": "end", "front": "infra-checkpoint-frentes-2026-12-14", "step": "04_exemplo", "dur": 1.2933, "t": 1797264130.852, "pid": 84194}
+{"ev": "start", "front": "infra-checkpoint-frentes-2026-12-14", "step": "05_testes", "why": "entrada/parâmetro/versão mudou", "t": 1797264131.048, "pid": 84194}
+{"ev": "end", "front": "infra-checkpoint-frentes-2026-12-14", "step": "05_testes", "dur": 10.7062, "t": 1797264141.775, "pid": 84194}
+{"ev": "start", "front": "infra-checkpoint-frentes-2026-12-14", "step": "06_caos", "why": "entrada/parâmetro/versão mudou", "t": 1797264141.978, "pid": 84194}
+{"ev": "end", "front": "infra-checkpoint-frentes-2026-12-14", "step": "06_caos", "dur": 78.1678, "t": 1797264220.159, "pid": 84194}
+{"ev": "aguardando_manual", "front": "infra-checkpoint-frentes-2026-12-14", "step": "07_docs", "why": "entrada/parâmetro/versão mudou", "t": 1797264220.262, "pid": 84194}
+{"ev": "manual_mark", "front": "infra-checkpoint-frentes-2026-12-14", "step": "07_docs", "note": "numeros finais do caos + colisao front.json-brief", "t": 1797264236.851, "pid": 86153}
+{"ev": "start", "front": "infra-checkpoint-frentes-2026-12-14", "step": "08_manifesto", "why": "entrada/parâmetro/versão mudou", "t": 1797264240.265, "pid": 86184}
+{"ev": "end", "front": "infra-checkpoint-frentes-2026-12-14", "step": "08_manifesto", "dur": 2.4248, "t": 1797264242.763, "pid": 86184}
+{"ev": "front_done", "front": "infra-checkpoint-frentes-2026-12-14", "t": 1797264243.145, "pid": 86184}

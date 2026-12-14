@@ -1,0 +1,61 @@
+{
+ "completed": {
+  "instrumento_partida": {
+   "duration_s": 3.8387,
+   "inputs": {
+    "medir_partida.py": "f4e16555fbc4c30dff03bcf8fd380b4004504a94f3d5c5bbd219d881455d5240",
+    "ponte.py": "6b4d8cfe82db9f710890318b126bbf9d70fe4c81123b21c5835fba36e2eb3c0e"
+   },
+   "key": "d5a1c60c8fad54359fdf5c3b4abf47c92c85330f67f54ff4dddda2404bdb7da3",
+   "outputs": {
+    "resultados/partida.json": "f0674ef0534f767e3f3b2eab98918cd99fe68a6924515b5cd0549dc443e46cc7"
+   }
+  },
+  "manifesto": {
+   "duration_s": 0.2064,
+   "inputs": {
+    "RELATORIO.md": "f5c563d84606bef0e3ddedbac7e57d140f4fbf50c3ad0654f3ab37dc8ae80ec0",
+    "resultados/partida.json": "f0674ef0534f767e3f3b2eab98918cd99fe68a6924515b5cd0549dc443e46cc7",
+    "resultados/testes_unitarios.json": "bc5a64883719a006ab701b27c3c8a2a5337edec6df124908c3b387a569a9eef1"
+   },
+   "key": "2ee64c79bbdd4669eb7f0495274b46f19b8c4ce63d947fe581fb42e3ba939081",
+   "outputs": {
+    "manifesto.json": "49ecc36b84b9b5fe3dd8e5f92376bdb3c9f936a37709444fcf4f9c5a2d0d9b72"
+   }
+  },
+  "ponte_watchdog_fila_testes": {
+   "duration_s": 12.9321,
+   "inputs": {
+    "fake_engine.py": "bb9dbe6312939c75becbaea5370849f64ef725ed81125710ad26d396776f2907",
+    "fila.py": "8916159f90853535e6d613e2f52e6d5a5dcae71a51266d412305b8629cf73dc8",
+    "ponte.py": "6b4d8cfe82db9f710890318b126bbf9d70fe4c81123b21c5835fba36e2eb3c0e",
+    "servidor/render_server.gd": "5e13bc7f8729b854d8ae5f761392bb089993720e1ba9cfb50b024882b7bf79a3",
+    "testes.py": "930fd3477e0431e182d34ce2dc2ce322fc850705f972847429e10241fe0561cd",
+    "watchdog.py": "a5348987d1f4773898c058ca511cffd9b15f9174c06d051811e78c0d4b446e07"
+   },
+   "key": "b56e805434722ceefb2c25aaa4a817d7eac355b1e81371130b254bfdfd383195",
+   "outputs": {
+    "resultados/testes_unitarios.json": "bc5a64883719a006ab701b27c3c8a2a5337edec6df124908c3b387a569a9eef1"
+   }
+  }
+ },
+ "created_at": 1797263636.4647405,
+ "current_step": null,
+ "front_id": "infra-render-ponte-watchdog-2026-12-14",
+ "next_step": null,
+ "nota": "checkpoint desde o nascimento; retomada via executar_etapas.py (hash confere ou refaz)",
+ "params": {
+  "decisao": "Lucas 2026-12-14 12:51",
+  "estado": "prototipo/checkpoint, NAO unico caminho de render",
+  "versao": "0.0.10"
+ },
+ "schema": "ckpt/1",
+ "seq": 7,
+ "status": "done",
+ "steps_declared": [
+  "ponte_watchdog_fila_testes",
+  "instrumento_partida",
+  "manifesto"
+ ],
+ "updated_at": 1797263871.4530387
+}

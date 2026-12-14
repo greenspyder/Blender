@@ -1,0 +1,22 @@
+{
+ "arquivos": {
+  "checkpoint_frentes/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "checkpoint_frentes/README.md": "089d3481ce91105a9e077626d77e32d955ee5585e03bc25ee0bbbe9528f78628",
+  "checkpoint_frentes/__init__.py": "6a2a7de9b75501cd2d6eab4966de311198ca5c11164ca1d7b3734fefb121ce25",
+  "checkpoint_frentes/__main__.py": "db5ee9c0a41ed3ef31d5d53e357b6845a581522433a70be11f7826443dd720d0",
+  "checkpoint_frentes/ckpt.py": "6b59a953b8b4ab4acb5661ee4f550223ab7d2860c530fcd29e21687833b51726",
+  "checkpoint_frentes/templates/front-corpo.json": "bbc850940c6f1739dc595199272d922b34c50f33a2be5d4287f56904d6533ffa",
+  "checkpoint_frentes/templates/front-infra.json": "a03917f5b05854005a0844f4fdc54a523355fe3a7248cda6ce90f1ec434a67a3",
+  "checkpoint_frentes/templates/registro_exemplo.py": "736b2222aecd29fd4005adcf0345c1b35ad73d01941287d6cb62b2afcd7dbd36",
+  "checkpoint_frentes/testes/caos.py": "eee1833a913c4e3ad6a984b91823849d50316b2fd67b957de0dcca63418a94fc",
+  "checkpoint_frentes/testes/caos_worker.py": "3cb368bd3d1daf8dffc602fb92ba9679a660ac91a4461664c6d7d274c51ac302",
+  "checkpoint_frentes/testes/test_ckpt.py": "538e3ae5b0fde66f90658857240a872d9545a3be4b004a6e7c6051254d39a198"
+ },
+ "biblioteca": "checkpoint_frentes",
+ "ckpt": "checkpoint_frentes/ckpt.py",
+ "ckpt_sha256": "6b59a953b8b4ab4acb5661ee4f550223ab7d2860c530fcd29e21687833b51726",
+ "front_id": "infra-checkpoint-frentes-2026-12-14",
+ "nota": "Identidade declarada da biblioteca-origem no destino tools/. Declaracao, nao assinatura: a ancora e o sha256 esperado no validador (CKPT_SHA256/--biblioteca-hash) + caminho declarado (--origem). Atualizar este arquivo junto de qualquer mudanca no pacote; divergencia = falha alto (origem_divergente).",
+ "schema": "checkpoint-origem/1",
+ "versao_produto": "0.0.10"
+}

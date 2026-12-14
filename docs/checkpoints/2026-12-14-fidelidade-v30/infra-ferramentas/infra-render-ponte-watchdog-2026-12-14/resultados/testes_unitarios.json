@@ -1,0 +1,93 @@
+{
+ "quando": "2026-12-14T15:57:46+0000",
+ "loadavg": [
+  "41.82",
+  "24.86",
+  "20.00"
+ ],
+ "testes": [
+  {
+   "teste": "banner_nao_polui_e_leitura_lenta",
+   "ok": true,
+   "detalhe": "ok=True parede=3.10s attempts=1"
+  },
+  {
+   "teste": "banner_foi_para_log",
+   "ok": true,
+   "detalhe": "stdout do motor desviado p/ arquivo"
+  },
+  {
+   "teste": "watchdog_timeout_kill_retry",
+   "ok": true,
+   "detalhe": "attempts=2 kills=[{'ev': 'kill_proprio', 'motivo': 'RenderTimeout', 'pid': 77590, 'sinal': 'SIGTERM', 'espera_s': 0.096, 't': 1797263862.739}] parede=5.91s stats={'starts': 2, 'renders_ok': 1, 'timeouts': 1, 'kills': 1, 'retries': 1, 'ping_failures': 0}"
+  },
+  {
+   "teste": "grupo_proprio_morto",
+   "ok": true,
+   "detalhe": "pid 77590 fora de /proc"
+  },
+  {
+   "teste": "nao_mata_processo_alheio",
+   "ok": true,
+   "detalhe": "recusou=True alheio_vivo=True"
+  },
+  {
+   "teste": "prioridade_humana_primeiro",
+   "ok": true,
+   "detalhe": "ordem=['humano1', 'normal1']"
+  },
+  {
+   "teste": "dedup_coalesce",
+   "ok": true,
+   "detalhe": "renders=['humano1', 'normal1'] stats={'renders': 2, 'cache_hits': 0, 'coalesced': 1, 'cancelled': 0, 'errors': 0}"
+  },
+  {
+   "teste": "coalescido_mesma_imagem",
+   "ok": true,
+   "detalhe": {
+    "attempts": 1,
+    "awaiting_human": false,
+    "cache_hit": false,
+    "coalesced_with": "normal1",
+    "front": "frenteC",
+    "hidden_nodes": null,
+    "id": "duplicado1",
+    "image": "/home/hatch/workspace/scratch/infra-render-ponte-watchdog-2026-12-14/resultados/tmp_testes/spool/cas/6ef005fb5c3cae3c8d997818d94e52d3.png",
+    "key": "6ef005fb5c3cae3c8d997818d94e52d3",
+    "ok": true,
+    "priority": 50,
+    "queue_s": 0.3846895694732666,
+    "render_s": 0.01,
+    "sha256": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "t_done": 1797263866.2493706,
+    "t_submit": 1797263865.864681
+   }
+  },
+  {
+   "teste": "cache_hit_sem_render",
+   "ok": true,
+   "detalhe": "ordem=['humano1', 'normal1'] stats={'renders': 0, 'cache_hits': 1, 'coalesced': 0, 'cancelled': 0, 'errors': 0}"
+  },
+  {
+   "teste": "hide_body010_proibido",
+   "ok": true,
+   "detalhe": "validar_hide recusa body_010"
+  },
+  {
+   "teste": "servidor_cena_real_estatico",
+   "ok": true,
+   "detalhe": "GLB real+pose+hide normativo+escrita atômica presentes no fonte; runtime NÃO executado sob contenção"
+  },
+  {
+   "teste": "scan_godot_somente_leitura",
+   "ok": true,
+   "detalhe": "11 Godot(s) estrangeiro(s) vivos agora: pids=[51669, 63067, 67511, 67606, 69155, 70715, 71975, 74203, 75521, 76640, 77370]"
+  }
+ ],
+ "todos_ok": true,
+ "nao_provado_aqui": [
+  "servidor GDScript em runtime",
+  "partida real do projeto",
+  "validação visual (sem roupa/V30 lado a lado)"
+ ]
+}

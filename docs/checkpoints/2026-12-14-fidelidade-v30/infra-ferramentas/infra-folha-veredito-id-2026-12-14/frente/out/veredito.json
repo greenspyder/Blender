@@ -1,0 +1,116 @@
+{
+ "schema": "veredito/2",
+ "package_id": "infra3-demo-sintetica",
+ "criado_em": 1797265995.0918028,
+ "autor": "pendente (Lucas/PC/S25 = portão final)",
+ "comparador": "refcompare-r4-python+id",
+ "sem_roupa": true,
+ "hide": [
+  "dress_001*",
+  "panties_001*"
+ ],
+ "vistas": {
+  "frente": {
+   "antes": {
+    "status": "pendente",
+    "sugestao_auto": "reprovar",
+    "discrepancias": [
+     {
+      "nome": "D1",
+      "tipo": "massa_maior",
+      "regiao": "coxa_D",
+      "peak_max_local": 0.46080886795214243,
+      "bbox": [
+       73,
+       293,
+       92,
+       387
+      ],
+      "rotulo_vale": true
+     },
+     {
+      "nome": "D2",
+      "tipo": "massa_maior",
+      "regiao": "coxa_D",
+      "peak_max_local": 0.13366640063035462,
+      "bbox": [
+       105,
+       298,
+       123,
+       385
+      ],
+      "rotulo_vale": true
+     }
+    ],
+    "max_local": 0.46080886795214243,
+    "gate_max_local": "discrepancia_visivel",
+    "passe_id": true,
+    "imagem_sha256": "3aa4236db2104c8aa3a918e924cfbb49e1cc18f3971e7c5e8b2f33197c57ebb3",
+    "id_sha256": "8a10703bc6219775f9ea49ac7ee875cb9e3e70776a3b3dc4a0a56a6c09243124",
+    "referencia_sha256": "ca0313577999a4d95f4583c98e9e3e02ec9947b878ae0d4853c3c24695820080",
+    "v30_frame": null,
+    "sem_equivalente_declarado": true,
+    "notas": ""
+   },
+   "depois": {
+    "status": "pendente",
+    "sugestao_auto": "revisar",
+    "discrepancias": [
+     {
+      "nome": "D1",
+      "tipo": "vinco",
+      "regiao": "coxa_D",
+      "peak_max_local": 0.041363650453476834,
+      "bbox": [
+       115,
+       360,
+       116,
+       363
+      ],
+      "rotulo_vale": true
+     }
+    ],
+    "max_local": 0.041363650453476834,
+    "gate_max_local": "discrepancia_visivel",
+    "passe_id": true,
+    "imagem_sha256": "ffced74d6918dd2d77cb51f75199eaa60c8f6737a1a0eaa2b53ce697c3ca9a65",
+    "id_sha256": "037c6d925f6d0cd4f51e36e6a81c617b57d2c14a3f2fa98b7747697c20157cea",
+    "referencia_sha256": "ca0313577999a4d95f4583c98e9e3e02ec9947b878ae0d4853c3c24695820080",
+    "v30_frame": null,
+    "sem_equivalente_declarado": true,
+    "notas": ""
+   }
+  },
+  "costas": {
+   "antes": {
+    "status": "pendente",
+    "sugestao_auto": "sem_referencia",
+    "discrepancias": [],
+    "max_local": null,
+    "gate_max_local": null,
+    "passe_id": false,
+    "imagem_sha256": "52962f0dbd8a6e47a61c7df36737d53642596424c5a466c050ef754ffead0fb2",
+    "id_sha256": "9fac4844808d7514902d6012e9766f30ab2b17a958f81364a95890871cb7dbda",
+    "referencia_sha256": null,
+    "v30_frame": null,
+    "sem_equivalente_declarado": true,
+    "notas": ""
+   },
+   "depois": {
+    "status": "pendente",
+    "sugestao_auto": "sem_referencia",
+    "discrepancias": [],
+    "max_local": null,
+    "gate_max_local": null,
+    "passe_id": false,
+    "imagem_sha256": "db5e39aeb66a7ec2de66b683e2f356205969dd52d1be7d2a7da996ad8dcba173",
+    "id_sha256": "29a023d43feb13fa18e3b0920bb0153b101a9bfc6eab218657e2372ef1424f9a",
+    "referencia_sha256": null,
+    "v30_frame": null,
+    "sem_equivalente_declarado": true,
+    "notas": ""
+   }
+  }
+ },
+ "proxima_acao": ""
+}

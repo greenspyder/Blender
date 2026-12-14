@@ -1,0 +1,52 @@
+{
+ "C2_scan_so_leitura": true,
+ "C3_identico_referencia": true,
+ "C4_noop_checkpoint_intacto": true,
+ "C5_identico": true,
+ "C5_refeitas": [
+  "01_etapa",
+  "03_etapa",
+  "05_etapa"
+ ],
+ "C7_duplicadas": 0,
+ "C7_identico": true,
+ "C7_sobreposicoes": 0,
+ "aprovado": true,
+ "caos_parede_s": 32.516,
+ "etapa_s": {
+  "max": 0.384,
+  "mediana": 0.2854,
+  "n": 18
+ },
+ "loadavg_fim": [
+  2.609375,
+  13.61376953125,
+  17.17919921875
+ ],
+ "loadavg_inicio": [
+  6.1552734375,
+  16.94775390625,
+  18.447265625
+ ],
+ "mortes": 16,
+ "mortes_durante_retomada": 15,
+ "perda_por_morte_s": {
+  "max": 0.1162,
+  "media": 0.0073
+ },
+ "ref_parede_s": 11.994,
+ "scan_s": {
+  "p50": 0.2593,
+  "p95": 0.4294
+ },
+ "seed": 20261214,
+ "veredito": {
+  "C1_perda_ate_1_etapa": true,
+  "C2_scan": true,
+  "C3_identico": true,
+  "C4_noop": true,
+  "C5_corrupcao": true,
+  "C6_mortes_retomada": true,
+  "C7_concorrencia": true
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "medido": false,
+ "contaminado": null,
+ "project": "/home/hatch/workspace/scratch/infra-render-ponte-watchdog-2026-12-14/servidor",
+ "quando": "2026-12-14T15:57:50+0000",
+ "motivo": "sem janela exclusiva: Godot(s) de outras frentes vivos e/ou load alto; medir agora competiria com frentes de corpo e o número não valeria",
+ "checagem": {
+  "exclusiva": false,
+  "godot_estrangeiros": [
+   {
+    "pid": 51669,
+    "cwd": "/home/hatch/workspace/scratch/barriga-umbigo-v8-2026-12-14/proj",
+    "cmdline": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --rendering-driver opengl3 --script res://render.gd"
+   },
+   {
+    "pid": 63067,
+    "cwd": "/home/hatch/workspace/scratch/boca-blow-v16-2026-12-14/proj",
+    "cmdline": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path . --resolution 720x720 --script res://render_v16.gd -- --mode=fases --cand=V16A --pref"
+   },
+   {
+    "pid": 67511,
+    "cwd": "/home/hatch/workspace/scratch/cabelo-depois16-2026-12-14/proj",
+    "cmdline": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_v16.gd"
+   },
+   {
+    "pid": 67606,
+    "cwd": "/home/hatch/workspace/scratch/titjob-squeeze-v25-2026-12-14/proj",
+    "cmdline": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_v25.gd"
+   },
+   {
+    "pid": 69155,
+    "cwd": "/home/hatch/workspace/scratch/peca-pelve-v12-2026-12-14/game",
+    "cmdline": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path game --script res://tools_proto12/harness.gd -- /home/hatch/workspace/scratch/peca-pel"
+   },
+   {
+    "pid": 70715,
+    "cwd": "/home/hatch/workspace/scratch/corpo-unificado-v10-2026-12-14/proj",
+    "cmdline": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --import --quit"
+   },
+   {
+    "pid": 71975,
+    "cwd": "/home/hatch/workspace/scratch/panties-pele-v10-2026-12-14/proj",
+    "cmdline": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --headless --path proj --import"
+   },
+   {
+    "pid": 74203,
+    "cwd": "/home/hatch/workspace/scratch/titjob-protoV-2026-12-14/proj",
+    "cmdline": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --rendering-driver opengl3 --script res://render_protoV.gd -- cage=res://cage_V20"
+   },
+   {
+    "pid": 75521,
+    "cwd": "/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/titjob-corretivo-pb-tm-2026-12-14/proj",
+    "cmdline": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_tM.gd"
+   },
+   {
+    "pid": 76640,
+    "cwd": "/home/hatch/workspace/scratch/fluido-v25-2026-12-14/proj",
+    "cmdline": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path . --resolution 960x720 res://fluid_proto_render.tscn -- pose=blow out=/home/hatch/work"
+   },
+   {
+    "pid": 77370,
+    "cwd": "/home/hatch/workspace/scratch/titjob-bracos-v5-2026-12-14/proj",
+    "cmdline": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --rendering-driver opengl3 --script res://render_bracos2.gd -- cage=res://cage_O2"
+   },
+   {
+    "pid": 77644,
+    "cwd": "/home/hatch/workspace/scratch/pelve-v13-2026-12-14/game",
+    "cmdline": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path game --script res://tools_proto/proto_harness.gd -- render amazon v13b midwide"
+   },
+   {
+    "pid": 77659,
+    "cwd": "/home/hatch/workspace/scratch/pelve-v13-2026-12-14/game",
+    "cmdline": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path game --script res://tools_proto/proto_harness.gd -- render amazon v13b midwide"
+   }
+  ],
+  "loadavg": [
+   42.63,
+   25.32,
+   20.17
+  ],
+  "load_max": 2.0,
+  "nproc": 4
+ },
+ "como_medir": "python3 medir_partida.py --project <copia-scratch> --render-json pedido.json --repeticoes 3"
+}

@@ -1,0 +1,110 @@
+{
+ "completed": {
+  "01_spec_c2_id": {
+   "duration_s": 0.12,
+   "inputs": {
+    "/home/hatch/workspace/claude-sandbox/pipeline-iteracao/RELATORIO_VERIFICACAO.md": "a5bd2c0345902c472313355b16b3781805aea81fa08a2a317053556a2305d70b",
+    "/home/hatch/workspace/claude-sandbox/pipeline-iteracao/pipeline_sandbox/ACCEPTANCE.md": "c62fdf33b8bce14f28cee0f8b0192056e9e7b1b3a38c56e04f47dcfd9ef0a22b"
+   },
+   "key": "c8f111247bfe89bcee8e208c1ab6917063f83496c9912f35c236677f38d8e582",
+   "outputs": {
+    "out/spec_c2_id.json": "6fa9c069a83a9b4f9217a340bd2bda4fb0247f78614ab5e1ed23ed9e69a81522",
+    "out/spec_c2_id.md": "1d9d6e87337c30139936aebd89a225b3d999fd21f102fc4bfbeb0c36b2b35daf"
+   }
+  },
+  "02_calibracao": {
+   "duration_s": 85.2057,
+   "inputs": {
+    "../codigo/comparador_id.py": "7673c57af964cd12028f80f853555762bc29c1e0b8a9273f1042e2462277a08a",
+    "../codigo/etapas.py": "404d3dcceb1a1f4ca2d6bbab4c6dd17615ff2ba22f00b8412e307b92a1339710",
+    "/home/hatch/workspace/claude-sandbox/pipeline-iteracao/pipeline_sandbox/scene/mannequin.py": "b161a719d91249d631faecf9f3357a51a1750850659bda2375bdab0e3c4844d4",
+    "/home/hatch/workspace/claude-sandbox/refcompare-r4/tools/refcompare/python_mirror/compare.py": "e41d3195c839aa2aa74414027f035a879e09685670dbf0477a330f4e2685370e",
+    "/home/hatch/workspace/claude-sandbox/refcompare-r4/tools/refcompare/python_mirror/figure.py": "f51952efa4b6e9db06e4ce3d58dd05d3e02b0f93c5752dd772a22234442882b0",
+    "out/spec_c2_id.json": "6fa9c069a83a9b4f9217a340bd2bda4fb0247f78614ab5e1ed23ed9e69a81522"
+   },
+   "key": "d9a6052d2ca235a36b99e05cc606b19ac6e48cf4588d3da885a9d024d272d39c",
+   "outputs": {
+    "out/calibracao.json": "2516feb2bb2b888479e276b04a044691a3b0fb36665fca6af41a30e6f05f071c",
+    "out/tentativas.json": "d3e982c1f29491cd96bfaef925d091ce4d6da4e924fc7b5f0c7d2745fd4dd3e0"
+   }
+  },
+  "03_folha_demo": {
+   "duration_s": 62.9065,
+   "inputs": {
+    "../codigo/comparador_id.py": "7673c57af964cd12028f80f853555762bc29c1e0b8a9273f1042e2462277a08a",
+    "../codigo/etapas.py": "404d3dcceb1a1f4ca2d6bbab4c6dd17615ff2ba22f00b8412e307b92a1339710",
+    "../codigo/folha_veredito.py": "61f7a8d37b0044ec97d591a3ca54d774d471c175dc8e2044f7fd84a1e7e77e15",
+    "/home/hatch/workspace/claude-sandbox/pipeline-iteracao/pipeline_sandbox/scene/mannequin.py": "b161a719d91249d631faecf9f3357a51a1750850659bda2375bdab0e3c4844d4",
+    "out/spec_c2_id.json": "6fa9c069a83a9b4f9217a340bd2bda4fb0247f78614ab5e1ed23ed9e69a81522"
+   },
+   "key": "d88aea0e2c4c35dc05375e616433b8ae3a5c2209db77be1bfffb2b69d10138f1",
+   "outputs": {
+    "out/folha_demo.png": "abe203fb27047c3437dab405b9be0d20610fc82c8420194196a25782a53a9d5b",
+    "out/manifesto_demo.json": "3f183590785e84767f60ed49abbd3572e800d49ba66d797327bcde08bab0e3c9",
+    "out/relatorio.json": "4503a372484ad24cde6e155913d95a1bcde674ae670dfebd68516bbefddb77dd",
+    "out/relatorio.md": "bd819f2bc11eae6b13340c091a2caa53a9269e04db8dca3bef14405193fef9c9",
+    "out/veredito.json": "7231b17032458df434b5c01a074b0b40a4ff75ff4a13a29e9d2abb829c58691c"
+   }
+  },
+  "04_validacao": {
+   "duration_s": 0.2318,
+   "inputs": {
+    "../codigo/etapas.py": "404d3dcceb1a1f4ca2d6bbab4c6dd17615ff2ba22f00b8412e307b92a1339710",
+    "../codigo/folha_veredito.py": "61f7a8d37b0044ec97d591a3ca54d774d471c175dc8e2044f7fd84a1e7e77e15",
+    "out/calibracao.json": "2516feb2bb2b888479e276b04a044691a3b0fb36665fca6af41a30e6f05f071c",
+    "out/folha_demo.png": "abe203fb27047c3437dab405b9be0d20610fc82c8420194196a25782a53a9d5b",
+    "out/relatorio.json": "4503a372484ad24cde6e155913d95a1bcde674ae670dfebd68516bbefddb77dd",
+    "out/spec_c2_id.json": "6fa9c069a83a9b4f9217a340bd2bda4fb0247f78614ab5e1ed23ed9e69a81522",
+    "out/veredito.json": "7231b17032458df434b5c01a074b0b40a4ff75ff4a13a29e9d2abb829c58691c"
+   },
+   "key": "4c9abae7efa063baa2a7915d3e28d3ae7afa74a14d89f092f736b399b30ee4a4",
+   "outputs": {
+    "out/validacao.json": "c4eabcbb93bcbd152f43df07d907058442c7e587a975d1deb439adf591afdbea"
+   }
+  },
+  "05_relatorio_manifesto": {
+   "duration_s": 0.0939,
+   "inputs": {
+    "../codigo/etapas.py": "404d3dcceb1a1f4ca2d6bbab4c6dd17615ff2ba22f00b8412e307b92a1339710",
+    "out/calibracao.json": "2516feb2bb2b888479e276b04a044691a3b0fb36665fca6af41a30e6f05f071c",
+    "out/relatorio.json": "4503a372484ad24cde6e155913d95a1bcde674ae670dfebd68516bbefddb77dd",
+    "out/spec_c2_id.json": "6fa9c069a83a9b4f9217a340bd2bda4fb0247f78614ab5e1ed23ed9e69a81522",
+    "out/validacao.json": "c4eabcbb93bcbd152f43df07d907058442c7e587a975d1deb439adf591afdbea"
+   },
+   "key": "b906e6b02c962d8f802d956b508907930e449fc08be4e639cd1aa1e93fb3ad9a",
+   "outputs": {
+    "out/RELATORIO.md": "0ab5ac9a40337be0f52119437269a0810e079dc070e24ec3cc1ec871327c9957",
+    "out/manifesto.json": "73bb4c9787776d386230700a033017582ba46f49dbc8e5450f6fdab60bf53b1d"
+   }
+  }
+ },
+ "current_step": null,
+ "front_id": "frente",
+ "next_step": null,
+ "params": {
+  "frente": "infra-3 folha/veredito+ID",
+  "gate": "max_local",
+  "hide_normativo": [
+   "dress_001*",
+   "panties_001*"
+  ],
+  "nunca_ocultar": [
+   "body_010*"
+  ],
+  "portao_final": "Lucas/PC/S25",
+  "sem_roupa": true,
+  "tau_vis": 0.04,
+  "versao_jogo": "0.0.10"
+ },
+ "schema": "ckpt/1",
+ "seq": 30,
+ "status": "done",
+ "steps_declared": [
+  "01_spec_c2_id",
+  "02_calibracao",
+  "03_folha_demo",
+  "04_validacao",
+  "05_relatorio_manifesto"
+ ],
+ "updated_at": 1797265996.036829
+}

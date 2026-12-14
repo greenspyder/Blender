@@ -1,0 +1,137 @@
+{
+ "completed": {
+  "01_fontes": {
+   "duration_s": 0.8344,
+   "finished_at": 1797266378.7715497,
+   "inputs": {
+    "../infra-checkpoint-brief-schema-2026-12-14/scripts/gerar_frente.py": "d69fd9ac061ff39bee8d8fc80c73264dbf339414f859ed83753ed25ef00084cf",
+    "../infra-checkpoint-frentes-2026-12-14/checkpoint_frentes/ckpt.py": "6b59a953b8b4ab4acb5661ee4f550223ab7d2860c530fcd29e21687833b51726",
+    "../infra-checkpoint-integracao-2026-12-14/MANIFESTO.json": "652addc62bc43ce79751663b68246bc326d51d1f020d2cde8ce9882a71d58bb3",
+    "../infra-checkpoint-kit-v2-adocao-2026-12-14/BRIEF_DECISAO_DESTINO_ATUALIZADO.md": "00c5d243c2bc1d48e701d6b40b214b1808a0d96f46571ff2d6566ed1c678722f",
+    "../infra-checkpoint-kit-v2-adocao-2026-12-14/MANIFESTO.json": "557cd7837f769359fea859fe39fc293e5a13b50c2a716b453e2f6140d44e4fd5",
+    "../infra-checkpoint-kit-v2-adocao-2026-12-14/RECEITA_ADOCAO_KIT_V2.md": "b803980949cca3a0d5d2d52ecf04a0053f0c2e61b1a3d6df7e40d1d2eadda0b3",
+    "../infra-checkpoint-kit-v2-adocao-2026-12-14/RELATORIO.md": "2259a4af7274c0bdc4294e901ef8d0147ca06da2216e681f6c17975dee25d5ba",
+    "BRIEF.json": "f2da651110473256f65da69a223668a3a02669dcc217447b5d1b613d73c0be6c",
+    "scripts/passo_fontes.py": "2811c3b467627dc3b36da31a357af4f1ec05fc3c99c29177744852caf404783a"
+   },
+   "key": "6e454a17b942b78b78292acc4efb03c19377f3ee0563f0a405266e40b0d02876",
+   "outputs": {
+    "out/fontes.json": "14cf7c14893779958bcd1ec1c6451eb5cf2c50d2824e1229daaf1691579fcaea"
+   }
+  },
+  "02_implementacao": {
+   "duration_s": 0.0,
+   "finished_at": 1797266502.295027,
+   "inputs": {
+    "out/fontes.json": "14cf7c14893779958bcd1ec1c6451eb5cf2c50d2824e1229daaf1691579fcaea"
+   },
+   "key": "2f0b3d790315d12039c3b814de8e7d8db4dff5cb99d2e8b561de639db16a0990",
+   "manual": true,
+   "note": "v3 refinado: origem-pacote divergente nao grita front ausente",
+   "outputs": {
+    "out/implementacao.md": "a4e9648c986999e612c37b5fed08fb37507bb5d12c2303fa919ee1411e83799b",
+    "pacote-simulado/ORIGEM.json": "8d0caa0d6dd1728a7117437c930097de4774d97af27cf0b923c4dfd77438fc9f",
+    "pacote-simulado/README_IDENTIDADE.md": "6693a549a9ab6eaa20427e7cbe00a7f809129824f3916caefc3f698174632652",
+    "scripts/gerar_frente_v3.py": "36b951e9ab4d28d90ec429b7a1e674ba6bb91276906d66ee9b975228dec8ffed",
+    "scripts/passo_ensaio_opcoes.py": "64ffe468faf1aca0f26d1bb423c7b6db161f1a13bbdcddf743a11a6a9f3934de",
+    "scripts/passo_manifesto.py": "99a8415a992bed1f0bcea874fd0558a58eda79223c0677189aa7e8655130c62a",
+    "scripts/passo_regressao.py": "aff0a7e71210c3b750365fe61197ada41c118113cd762f0590e3324d16cfda85"
+   }
+  },
+  "03_ensaio_opcoes": {
+   "duration_s": 6.8021,
+   "finished_at": 1797266511.0711505,
+   "inputs": {
+    "../infra-checkpoint-brief-schema-2026-12-14/scripts/gerar_frente.py": "d69fd9ac061ff39bee8d8fc80c73264dbf339414f859ed83753ed25ef00084cf",
+    "../infra-checkpoint-frentes-2026-12-14/checkpoint_frentes/ckpt.py": "6b59a953b8b4ab4acb5661ee4f550223ab7d2860c530fcd29e21687833b51726",
+    "../infra-checkpoint-integracao-2026-12-14/MANIFESTO.json": "652addc62bc43ce79751663b68246bc326d51d1f020d2cde8ce9882a71d58bb3",
+    "pacote-simulado/ORIGEM.json": "8d0caa0d6dd1728a7117437c930097de4774d97af27cf0b923c4dfd77438fc9f",
+    "scripts/gerar_frente_v3.py": "36b951e9ab4d28d90ec429b7a1e674ba6bb91276906d66ee9b975228dec8ffed",
+    "scripts/passo_ensaio_opcoes.py": "64ffe468faf1aca0f26d1bb423c7b6db161f1a13bbdcddf743a11a6a9f3934de"
+   },
+   "key": "23c2a0343469d5e88eea2fff80ae02b192bb7433c3e7fada829206baf3190735",
+   "outputs": {
+    "resultados/ensaio_opcoes.json": "274dcdfbd8f1e08ffe0d7308efe99ccccbbcecfaf93c874612e8ae3c4f8717ae"
+   }
+  },
+  "04_regressao": {
+   "duration_s": 9.3026,
+   "finished_at": 1797266520.749604,
+   "inputs": {
+    "resultados/ensaio_opcoes.json": "274dcdfbd8f1e08ffe0d7308efe99ccccbbcecfaf93c874612e8ae3c4f8717ae",
+    "scripts/gerar_frente_v3.py": "36b951e9ab4d28d90ec429b7a1e674ba6bb91276906d66ee9b975228dec8ffed",
+    "scripts/passo_regressao.py": "aff0a7e71210c3b750365fe61197ada41c118113cd762f0590e3324d16cfda85"
+   },
+   "key": "882f521b2b16fbc756da9bedada3deeb1276444203d6cef23a8a2c096c17067b",
+   "outputs": {
+    "resultados/regressao.json": "14ab09c91d332157393b11843a0d0aa3d879ff95b947c3b13f8b638bdfb96c00"
+   }
+  },
+  "05_docs": {
+   "duration_s": 0.0,
+   "finished_at": 1797266561.9526274,
+   "inputs": {
+    "out/fontes.json": "14cf7c14893779958bcd1ec1c6451eb5cf2c50d2824e1229daaf1691579fcaea",
+    "out/implementacao.md": "a4e9648c986999e612c37b5fed08fb37507bb5d12c2303fa919ee1411e83799b",
+    "resultados/ensaio_opcoes.json": "274dcdfbd8f1e08ffe0d7308efe99ccccbbcecfaf93c874612e8ae3c4f8717ae",
+    "resultados/regressao.json": "14ab09c91d332157393b11843a0d0aa3d879ff95b947c3b13f8b638bdfb96c00"
+   },
+   "key": "0e111194487713cb85aaa0ad16f328a0e9a7cc9ad130feb6ba9f117cf36e78b1",
+   "manual": true,
+   "note": "brief+receita+relatorio com opcao c provada 24/24+8/8; destino pendente",
+   "outputs": {
+    "BRIEF_DECISAO_DESTINO_IDENTIDADE.md": "48136c19cac1b1bf67e143e7bf071cf62b1e876436936ac41ea26d0594c10a11",
+    "RECEITA_ADOCAO_KIT_V2_ATUALIZADA.md": "6665182a5ac4960577ecd43aad93d9dd782b46e21ecd035ac040739f89619497",
+    "RELATORIO.md": "c037352538465cb5ccfb0eb2181aa865c1f3bce9233499bfbea7671321d9999f"
+   }
+  },
+  "06_manifesto": {
+   "duration_s": 0.6667,
+   "finished_at": 1797266565.5371606,
+   "inputs": {
+    "BRIEF.json": "f2da651110473256f65da69a223668a3a02669dcc217447b5d1b613d73c0be6c",
+    "BRIEF_DECISAO_DESTINO_IDENTIDADE.md": "48136c19cac1b1bf67e143e7bf071cf62b1e876436936ac41ea26d0594c10a11",
+    "RECEITA_ADOCAO_KIT_V2_ATUALIZADA.md": "6665182a5ac4960577ecd43aad93d9dd782b46e21ecd035ac040739f89619497",
+    "RELATORIO.md": "c037352538465cb5ccfb0eb2181aa865c1f3bce9233499bfbea7671321d9999f",
+    "front.json": "d6c248ce4e0ae982a98f28ba04c3f6a076db7611da457fb0056e0aaf96594dcb",
+    "out/fontes.json": "14cf7c14893779958bcd1ec1c6451eb5cf2c50d2824e1229daaf1691579fcaea",
+    "out/implementacao.md": "a4e9648c986999e612c37b5fed08fb37507bb5d12c2303fa919ee1411e83799b",
+    "pacote-simulado/ORIGEM.json": "8d0caa0d6dd1728a7117437c930097de4774d97af27cf0b923c4dfd77438fc9f",
+    "pacote-simulado/README_IDENTIDADE.md": "6693a549a9ab6eaa20427e7cbe00a7f809129824f3916caefc3f698174632652",
+    "resultados/ensaio_opcoes.json": "274dcdfbd8f1e08ffe0d7308efe99ccccbbcecfaf93c874612e8ae3c4f8717ae",
+    "resultados/regressao.json": "14ab09c91d332157393b11843a0d0aa3d879ff95b947c3b13f8b638bdfb96c00",
+    "scripts/gerar_frente_v3.py": "36b951e9ab4d28d90ec429b7a1e674ba6bb91276906d66ee9b975228dec8ffed",
+    "scripts/passo_ensaio_opcoes.py": "64ffe468faf1aca0f26d1bb423c7b6db161f1a13bbdcddf743a11a6a9f3934de",
+    "scripts/passo_fontes.py": "2811c3b467627dc3b36da31a357af4f1ec05fc3c99c29177744852caf404783a",
+    "scripts/passo_manifesto.py": "99a8415a992bed1f0bcea874fd0558a58eda79223c0677189aa7e8655130c62a",
+    "scripts/passo_regressao.py": "aff0a7e71210c3b750365fe61197ada41c118113cd762f0590e3324d16cfda85"
+   },
+   "key": "1473eee5a3e638f65ebd57fda89e05a3e9689fc24b9bfd8dc536710bc361c92b",
+   "outputs": {
+    "MANIFESTO.json": "73449c537611958531218f622aac7914f51bb480032f96e9f898ea45ca3b6470"
+   }
+  }
+ },
+ "current_step": null,
+ "front_id": "infra-checkpoint-identidade-origem-2026-12-14",
+ "next_step": null,
+ "params": {
+  "nota": "params entram na chave de TODAS as etapas: mudar aqui refaz tudo. Parametro de uma etapa so vai no params dela.",
+  "objetivo": "desenhar e provar artefato de identidade da origem para destino tools",
+  "tipo": "infra",
+  "versao_produto": "0.0.10"
+ },
+ "schema": "ckpt-frentes/1",
+ "seq": 20,
+ "spec_hash": "2579976acde067289d341567f2b5b0b8b2f66af83f7f128fe0af9982b08ae3ea",
+ "status": "done",
+ "steps_declared": [
+  "01_fontes",
+  "02_implementacao",
+  "03_ensaio_opcoes",
+  "04_regressao",
+  "05_docs",
+  "06_manifesto"
+ ],
+ "updated_at": 1797266565.6667159
+}

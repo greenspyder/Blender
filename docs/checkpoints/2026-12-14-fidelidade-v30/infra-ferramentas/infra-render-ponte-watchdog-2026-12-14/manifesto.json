@@ -1,0 +1,74 @@
+{
+ "arquivos": {
+  ".lock": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "RELATORIO.md": {
+   "bytes": 6188,
+   "sha256": "f5c563d84606bef0e3ddedbac7e57d140f4fbf50c3ad0654f3ab37dc8ae80ec0"
+  },
+  "checkpoint.json": {
+   "bytes": 1865,
+   "sha256": "17683ffe151747a5ad2dfcb139e2827ea125702f06e77c5c3f713bb831b6b3a8"
+  },
+  "executar_etapas.py": {
+   "bytes": 2139,
+   "sha256": "181855b37ef202deb7fbc48d4a57f6910dada420dbc604e21cc126436c7f1b96"
+  },
+  "fake_engine.py": {
+   "bytes": 2082,
+   "sha256": "bb9dbe6312939c75becbaea5370849f64ef725ed81125710ad26d396776f2907"
+  },
+  "fila.py": {
+   "bytes": 10546,
+   "sha256": "8916159f90853535e6d613e2f52e6d5a5dcae71a51266d412305b8629cf73dc8"
+  },
+  "front.json": {
+   "bytes": 918,
+   "sha256": "2d74c79423226676968c804d0b1c8f487e1d6bedadd0997316a6aa0ec416e5fe"
+  },
+  "medir_partida.py": {
+   "bytes": 6513,
+   "sha256": "f4e16555fbc4c30dff03bcf8fd380b4004504a94f3d5c5bbd219d881455d5240"
+  },
+  "pedido_exemplo.json": {
+   "bytes": 262,
+   "sha256": "11840eaa93dce03912d63c452239dc75aa201dfd85fd74ee86f827c0bd346df6"
+  },
+  "ponte.py": {
+   "bytes": 14495,
+   "sha256": "6b4d8cfe82db9f710890318b126bbf9d70fe4c81123b21c5835fba36e2eb3c0e"
+  },
+  "resultados/partida.json": {
+   "bytes": 3953,
+   "sha256": "f0674ef0534f767e3f3b2eab98918cd99fe68a6924515b5cd0549dc443e46cc7"
+  },
+  "resultados/testes_unitarios.json": {
+   "bytes": 2733,
+   "sha256": "bc5a64883719a006ab701b27c3c8a2a5337edec6df124908c3b387a569a9eef1"
+  },
+  "servidor/project.godot": {
+   "bytes": 325,
+   "sha256": "b329f06f86de500ed89ddd81ccea6483c198378ac861e4b498e4ee685c4ae246"
+  },
+  "servidor/render_server.gd": {
+   "bytes": 11766,
+   "sha256": "5e13bc7f8729b854d8ae5f761392bb089993720e1ba9cfb50b024882b7bf79a3"
+  },
+  "servidor/render_server.tscn": {
+   "bytes": 168,
+   "sha256": "932882adea3961b528e78a84fa773a2960ff3cd9c9a3a08277b9ab81371efef9"
+  },
+  "testes.py": {
+   "bytes": 7407,
+   "sha256": "930fd3477e0431e182d34ce2dc2ce322fc850705f972847429e10241fe0561cd"
+  },
+  "watchdog.py": {
+   "bytes": 5727,
+   "sha256": "a5348987d1f4773898c058ca511cffd9b15f9174c06d051811e78c0d4b446e07"
+  }
+ },
+ "estado": "prototipo/checkpoint \u2014 fila NAO declarada unico caminho de render (falta medicao real exclusiva)",
+ "frente": "infra-render-ponte-watchdog-2026-12-14"
+}

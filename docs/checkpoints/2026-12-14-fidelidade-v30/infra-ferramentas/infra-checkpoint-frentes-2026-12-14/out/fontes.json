@@ -1,0 +1,14 @@
+{
+ "../../claude-sandbox/pipeline-iteracao/RELATORIO_VERIFICACAO.md": {
+  "bytes": 7826,
+  "confere": true,
+  "esperado": "a5bd2c0345902c472313355b16b3781805aea81fa08a2a317053556a2305d70b",
+  "sha256": "a5bd2c0345902c472313355b16b3781805aea81fa08a2a317053556a2305d70b"
+ },
+ "../../claude-sandbox/pipeline-iteracao/pipeline_sandbox/checkpoint/ckpt.py": {
+  "bytes": 10444,
+  "confere": true,
+  "esperado": "bb8a0e47d9212c57e10551e80e7e260883bb4e65f0f2fbbed39185b585a76b25",
+  "sha256": "bb8a0e47d9212c57e10551e80e7e260883bb4e65f0f2fbbed39185b585a76b25"
+ }
+}

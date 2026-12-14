@@ -1,0 +1,68 @@
+{
+ "front_id": "exemplo-aplicado-pelve-v12",
+ "params": {
+  "origem": "pelve-v13-2026-12-14 (artefatos V12, só leitura)"
+ },
+ "schema": "ckpt-frentes/1",
+ "steps": [
+  {
+   "fn": "cmd",
+   "inputs": [
+    "../../../pelve-v13-2026-12-14/RELATORIO_V12.md",
+    "../../../pelve-v13-2026-12-14/MANIFESTO_V12.sha256",
+    "../../scripts/exemplo_etapa.py"
+   ],
+   "name": "01_inventario",
+   "outputs": [
+    "inventario.json"
+   ],
+   "params": {
+    "argv": [
+     "{python}",
+     "../../scripts/exemplo_etapa.py",
+     "inventario"
+    ]
+   },
+   "version": 1
+  },
+  {
+   "fn": "cmd",
+   "inputs": [
+    "inventario.json",
+    "../../../pelve-v13-2026-12-14/RELATORIO_V12.md",
+    "../../../pelve-v13-2026-12-14/MANIFESTO_V12.sha256"
+   ],
+   "name": "02_verificacao",
+   "outputs": [
+    "verificacao.json"
+   ],
+   "params": {
+    "argv": [
+     "{python}",
+     "../../scripts/exemplo_etapa.py",
+     "verificacao"
+    ]
+   },
+   "version": 1
+  },
+  {
+   "fn": "cmd",
+   "inputs": [
+    "inventario.json",
+    "verificacao.json"
+   ],
+   "name": "03_resumo",
+   "outputs": [
+    "resumo.md"
+   ],
+   "params": {
+    "argv": [
+     "{python}",
+     "../../scripts/exemplo_etapa.py",
+     "resumo"
+    ]
+   },
+   "version": 1
+  }
+ ]
+}

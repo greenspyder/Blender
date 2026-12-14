@@ -1,0 +1,355 @@
+{
+ "casos": [
+  {
+   "opcao": "a",
+   "caso": "destino_a_brief_front_em_tools",
+   "passou": true,
+   "ok": true,
+   "biblioteca_origem": true,
+   "identidade_origem": false,
+   "formato_brief": "schema",
+   "problemas": [],
+   "avisos": [
+    "biblioteca_origem: caminho declarado + sha256 + front_id conferem; ela E a origem, nao fork"
+   ]
+  },
+  {
+   "opcao": "a",
+   "caso": "destino_a_etapas_falsas_em_tools",
+   "passou": true,
+   "ok": true,
+   "biblioteca_origem": null,
+   "identidade_origem": null,
+   "formato_brief": null,
+   "problemas": [],
+   "avisos": [],
+   "nota": "front em tools declara 6 etapas de frente infra; 11/12 entradas declaradas nao existem em tools/ (['README.md', 'RELATORIO.md', 'out/fontes.json', 'out/implementacao.md', 'resultados/estresse.json', 'resultados/testes.json', 'scripts/passo_estresse.py', 'scripts/passo_fontes.py', 'scripts/passo_manifesto.py', 'scripts/passo_testes.py']); tools/ leria como frente executavel, nao como biblioteca"
+  },
+  {
+   "opcao": "b",
+   "caso": "modo_puro_sem_artefato_reconhece",
+   "passou": true,
+   "ok": true,
+   "biblioteca_origem": true,
+   "identidade_origem": null,
+   "formato_brief": null,
+   "problemas": [],
+   "avisos": []
+  },
+  {
+   "opcao": "b",
+   "caso": "modo_puro_copia_em_frente_passa_indevido",
+   "passou": true,
+   "ok": true,
+   "biblioteca_origem": true,
+   "identidade_origem": null,
+   "formato_brief": null,
+   "problemas": [],
+   "avisos": [],
+   "nota": "risco provado: se a flag vazar para o texto padrao ou a origem for declarada errada, copia em frente comum vira 'origem' sem nenhum artefato no pacote para auditar"
+  },
+  {
+   "opcao": "b",
+   "caso": "sem_modo_sem_artefato_falha_alto",
+   "passou": true,
+   "ok": false,
+   "biblioteca_origem": false,
+   "identidade_origem": false,
+   "formato_brief": "ausente",
+   "problemas": [
+    "front.json ausente (frente sem checkpoint declarado)",
+    "origem_divergente: checkpoint_frentes/ckpt.py no caminho da origem mas sha256/front_id nao conferem (sha256=6b59a953b8b4ab4acb5661ee4f550223ab7d2860c530fcd29e21687833b51726)"
+   ],
+   "avisos": [
+    "brief_ausente_legado: BRIEF.json ausente (pre-kit); identidade/objetivo vem do front.json; nao migrar a forca"
+   ]
+  },
+  {
+   "opcao": "c",
+   "caso": "destino_c_pacote_com_origem",
+   "passou": true,
+   "ok": true,
+   "biblioteca_origem": true,
+   "identidade_origem": true,
+   "formato_brief": "origem_pacote",
+   "problemas": [],
+   "avisos": [
+    "biblioteca_origem_pacote: tools/ nao e frente; identidade vem de checkpoint_frentes/ORIGEM.json",
+    "biblioteca_origem: caminho declarado + ORIGEM.json + sha256 ancorado conferem; ela E a origem, nao fork"
+   ]
+  },
+  {
+   "opcao": "c",
+   "caso": "destino_c_v2_nao_reconhece",
+   "passou": true,
+   "ok": false,
+   "biblioteca_origem": false,
+   "identidade_origem": null,
+   "formato_brief": "ausente",
+   "problemas": [
+    "front.json ausente (frente sem checkpoint declarado)",
+    "origem_divergente: checkpoint_frentes/ckpt.py no caminho da origem mas sha256/front_id nao conferem (sha256=6b59a953b8b4ab4acb5661ee4f550223ab7d2860c530fcd29e21687833b51726)"
+   ],
+   "avisos": [
+    "brief_ausente_legado: BRIEF.json ausente (pre-kit); identidade/objetivo vem do front.json; nao migrar a forca"
+   ],
+   "nota": "validador precisa subir para v3 junto do pacote; v2 falha alto"
+  },
+  {
+   "opcao": "c",
+   "caso": "destino_c_origem_velha_default",
+   "passou": true,
+   "ok": false,
+   "biblioteca_origem": false,
+   "identidade_origem": false,
+   "formato_brief": "ausente",
+   "problemas": [
+    "front.json ausente (frente sem checkpoint declarado)",
+    "identidade_origem_fora_da_origem: checkpoint_frentes/ORIGEM.json fora do caminho declarado da origem (identidade nao viaja com copia; copiar a biblioteca e fork)",
+    "fork/copia da biblioteca dentro da frente: checkpoint_frentes/ckpt.py byte-identico a origem (biblioteca e unica, via PYTHONPATH)"
+   ],
+   "avisos": [
+    "brief_ausente_legado: BRIEF.json ausente (pre-kit); identidade/objetivo vem do front.json; nao migrar a forca"
+   ]
+  },
+  {
+   "opcao": "c",
+   "caso": "cli_v3_validar_destino_c",
+   "passou": true,
+   "ok": true,
+   "biblioteca_origem": true,
+   "identidade_origem": true,
+   "formato_brief": "origem_pacote",
+   "problemas": [],
+   "avisos": [
+    "biblioteca_origem_pacote: tools/ nao e frente; identidade vem de checkpoint_frentes/ORIGEM.json",
+    "biblioteca_origem: caminho declarado + ORIGEM.json + sha256 ancorado conferem; ela E a origem, nao fork"
+   ],
+   "exit": 0
+  },
+  {
+   "opcao": "c",
+   "caso": "plan_importando_do_destino_c",
+   "passou": true,
+   "exit": 0,
+   "stdout_trecho": "[nova] frente-sintetica-ensaio  (/home/hatch/workspace/scratch/infra-checkpoint-identidade-origem-2026-12-14/tmp_opcoes/frente_ok)\n    run    01_fontes  (sem registro)\n    manual 02_implementacao  (sem registro)\n    run    03_testes  (sem registro)\n    run    04_estresse  (sem registro)\n    manual 0",
+   "stderr_trecho": ""
+  },
+  {
+   "opcao": "c-neg",
+   "caso": "ckpt_adulterado",
+   "passou": true,
+   "ok": false,
+   "biblioteca_origem": false,
+   "identidade_origem": false,
+   "formato_brief": "origem_pacote",
+   "problemas": [
+    "origem_divergente: ckpt.py no disco sha256=305e36ad1a0eac0dff4e27cd0c0e4c19b8639e1c69ac60f41c5129583560ac2f != ancora do validador",
+    "origem_divergente: arquivo do pacote divergente: checkpoint_frentes/ckpt.py",
+    "origem_divergente: checkpoint_frentes/ckpt.py no caminho da origem mas sha256/front_id nao conferem (sha256=305e36ad1a0eac0dff4e27cd0c0e4c19b8639e1c69ac60f41c5129583560ac2f)"
+   ],
+   "avisos": [
+    "biblioteca_origem_pacote: tools/ nao e frente; identidade vem de checkpoint_frentes/ORIGEM.json"
+   ]
+  },
+  {
+   "opcao": "c-neg",
+   "caso": "origem_hash_adulterado",
+   "passou": true,
+   "ok": false,
+   "biblioteca_origem": false,
+   "identidade_origem": false,
+   "formato_brief": "origem_pacote",
+   "problemas": [
+    "origem_divergente: ORIGEM ckpt_sha256 nao confere com a ancora do validador (hash esperado fora do pacote)",
+    "origem_divergente: ORIGEM arquivos[ckpt.py] != ckpt_sha256",
+    "origem_divergente: checkpoint_frentes/ckpt.py no caminho da origem mas sha256/front_id nao conferem (sha256=6b59a953b8b4ab4acb5661ee4f550223ab7d2860c530fcd29e21687833b51726)"
+   ],
+   "avisos": [
+    "biblioteca_origem_pacote: tools/ nao e frente; identidade vem de checkpoint_frentes/ORIGEM.json"
+   ]
+  },
+  {
+   "opcao": "c-neg",
+   "caso": "ckpt_e_origem_adulterados_juntos_ancora_pega",
+   "passou": true,
+   "ok": false,
+   "biblioteca_origem": false,
+   "identidade_origem": false,
+   "formato_brief": "origem_pacote",
+   "problemas": [
+    "origem_divergente: ORIGEM ckpt_sha256 nao confere com a ancora do validador (hash esperado fora do pacote)",
+    "origem_divergente: ckpt.py no disco sha256=305e36ad1a0eac0dff4e27cd0c0e4c19b8639e1c69ac60f41c5129583560ac2f != ancora do validador",
+    "origem_divergente: checkpoint_frentes/ckpt.py no caminho da origem mas sha256/front_id nao conferem (sha256=305e36ad1a0eac0dff4e27cd0c0e4c19b8639e1c69ac60f41c5129583560ac2f)"
+   ],
+   "avisos": [
+    "biblioteca_origem_pacote: tools/ nao e frente; identidade vem de checkpoint_frentes/ORIGEM.json"
+   ]
+  },
+  {
+   "opcao": "c-neg",
+   "caso": "origem_front_id_trocado",
+   "passou": true,
+   "ok": false,
+   "biblioteca_origem": false,
+   "identidade_origem": false,
+   "formato_brief": "origem_pacote",
+   "problemas": [
+    "origem_divergente: ORIGEM front_id='frente-qualquer' != 'infra-checkpoint-frentes-2026-12-14'",
+    "origem_divergente: checkpoint_frentes/ckpt.py no caminho da origem mas sha256/front_id nao conferem (sha256=6b59a953b8b4ab4acb5661ee4f550223ab7d2860c530fcd29e21687833b51726)"
+   ],
+   "avisos": [
+    "biblioteca_origem_pacote: tools/ nao e frente; identidade vem de checkpoint_frentes/ORIGEM.json"
+   ]
+  },
+  {
+   "opcao": "c-neg",
+   "caso": "origem_schema_trocado",
+   "passou": true,
+   "ok": false,
+   "biblioteca_origem": false,
+   "identidade_origem": false,
+   "formato_brief": "origem_pacote",
+   "problemas": [
+    "origem_divergente: ORIGEM schema='checkpoint-origem/99' != 'checkpoint-origem/1'",
+    "origem_divergente: checkpoint_frentes/ckpt.py no caminho da origem mas sha256/front_id nao conferem (sha256=6b59a953b8b4ab4acb5661ee4f550223ab7d2860c530fcd29e21687833b51726)"
+   ],
+   "avisos": [
+    "biblioteca_origem_pacote: tools/ nao e frente; identidade vem de checkpoint_frentes/ORIGEM.json"
+   ]
+  },
+  {
+   "opcao": "c-neg",
+   "caso": "origem_removido",
+   "passou": true,
+   "ok": false,
+   "biblioteca_origem": false,
+   "identidade_origem": false,
+   "formato_brief": "ausente",
+   "problemas": [
+    "front.json ausente (frente sem checkpoint declarado)",
+    "origem_divergente: checkpoint_frentes/ckpt.py no caminho da origem mas sha256/front_id nao conferem (sha256=6b59a953b8b4ab4acb5661ee4f550223ab7d2860c530fcd29e21687833b51726)"
+   ],
+   "avisos": [
+    "brief_ausente_legado: BRIEF.json ausente (pre-kit); identidade/objetivo vem do front.json; nao migrar a forca"
+   ]
+  },
+  {
+   "opcao": "c-neg",
+   "caso": "origem_ilegivel",
+   "passou": true,
+   "ok": false,
+   "biblioteca_origem": false,
+   "identidade_origem": false,
+   "formato_brief": "origem_pacote",
+   "problemas": [
+    "origem_divergente: checkpoint_frentes/ORIGEM.json ilegivel: JSONDecodeError",
+    "origem_divergente: checkpoint_frentes/ckpt.py no caminho da origem mas sha256/front_id nao conferem (sha256=6b59a953b8b4ab4acb5661ee4f550223ab7d2860c530fcd29e21687833b51726)"
+   ],
+   "avisos": [
+    "biblioteca_origem_pacote: tools/ nao e frente; identidade vem de checkpoint_frentes/ORIGEM.json"
+   ]
+  },
+  {
+   "opcao": "c-neg",
+   "caso": "arquivo_do_pacote_adulterado_main",
+   "passou": true,
+   "ok": false,
+   "biblioteca_origem": false,
+   "identidade_origem": false,
+   "formato_brief": "origem_pacote",
+   "problemas": [
+    "origem_divergente: arquivo do pacote divergente: checkpoint_frentes/__main__.py",
+    "origem_divergente: checkpoint_frentes/ckpt.py no caminho da origem mas sha256/front_id nao conferem (sha256=6b59a953b8b4ab4acb5661ee4f550223ab7d2860c530fcd29e21687833b51726)"
+   ],
+   "avisos": [
+    "biblioteca_origem_pacote: tools/ nao e frente; identidade vem de checkpoint_frentes/ORIGEM.json"
+   ]
+  },
+  {
+   "opcao": "c-neg",
+   "caso": "arquivo_do_pacote_removido",
+   "passou": true,
+   "ok": false,
+   "biblioteca_origem": false,
+   "identidade_origem": false,
+   "formato_brief": "origem_pacote",
+   "problemas": [
+    "origem_divergente: arquivo do pacote ausente: checkpoint_frentes/README.md",
+    "origem_divergente: checkpoint_frentes/ckpt.py no caminho da origem mas sha256/front_id nao conferem (sha256=6b59a953b8b4ab4acb5661ee4f550223ab7d2860c530fcd29e21687833b51726)"
+   ],
+   "avisos": [
+    "biblioteca_origem_pacote: tools/ nao e frente; identidade vem de checkpoint_frentes/ORIGEM.json"
+   ]
+  },
+  {
+   "opcao": "c-neg",
+   "caso": "pacote_inteiro_copiado_para_frente",
+   "passou": true,
+   "ok": false,
+   "biblioteca_origem": false,
+   "identidade_origem": false,
+   "formato_brief": "schema",
+   "problemas": [
+    "identidade_origem_fora_da_origem: checkpoint_frentes/ORIGEM.json fora do caminho declarado da origem (identidade nao viaja com copia; copiar a biblioteca e fork)",
+    "fork/copia da biblioteca dentro da frente: checkpoint_frentes/ckpt.py byte-identico a origem (biblioteca e unica, via PYTHONPATH)"
+   ],
+   "avisos": []
+  },
+  {
+   "opcao": "c-neg",
+   "caso": "origem_solto_sem_biblioteca_em_frente",
+   "passou": true,
+   "ok": false,
+   "biblioteca_origem": false,
+   "identidade_origem": false,
+   "formato_brief": "schema",
+   "problemas": [
+    "identidade_origem_fora_da_origem: checkpoint_frentes/ORIGEM.json fora do caminho declarado da origem (identidade nao viaja com copia; copiar a biblioteca e fork)"
+   ],
+   "avisos": []
+  },
+  {
+   "opcao": "c-neg",
+   "caso": "frente_comum_sem_copia_ok",
+   "passou": true,
+   "ok": true,
+   "biblioteca_origem": false,
+   "identidade_origem": false,
+   "formato_brief": "schema",
+   "problemas": [],
+   "avisos": []
+  },
+  {
+   "opcao": "c-neg",
+   "caso": "frente_comum_com_copia_fork",
+   "passou": true,
+   "ok": false,
+   "biblioteca_origem": false,
+   "identidade_origem": false,
+   "formato_brief": "schema",
+   "problemas": [
+    "fork/copia da biblioteca dentro da frente: checkpoint_frentes/ckpt.py byte-identico a origem (biblioteca e unica, via PYTHONPATH)"
+   ],
+   "avisos": []
+  },
+  {
+   "opcao": "c-neg",
+   "caso": "symlink_para_origem_nao_e_copia",
+   "passou": true,
+   "ok": true,
+   "biblioteca_origem": false,
+   "identidade_origem": false,
+   "formato_brief": "schema",
+   "problemas": [],
+   "avisos": [
+    "link_para_biblioteca_origem: checkpoint_frentes/ckpt.py resolve para a origem declarada (nao e copia)"
+   ]
+  }
+ ],
+ "passaram": 24,
+ "total": 24,
+ "tmp_removido": true,
+ "duracao_s": 5.134,
+ "leitura": "(c) ORIGEM.json no pacote + validador v3 reconhece a origem em tools/ sem BRIEF/front falsos e sem afrouxar fork: adulteracao (inclusive ckpt+artefato juntos, pela ancora fora do pacote), remocao e copia falham alto. (a) funciona mas declara etapas falsas em tools/. (b) flag sem artefato reconhece copia em frente se a origem for declarada nela: afrouxa, rejeitada."
+}

@@ -1,0 +1,57 @@
+{
+ "casos": [
+  {
+   "caso": "unittest_destino_simulado_com_origem",
+   "passou": true,
+   "exit": 0,
+   "stderr_trecho": "...................\n----------------------------------------------------------------------\nRan 19 tests in 2.809s\n\nOK"
+  },
+  {
+   "caso": "origem_antiga_scratch_v3",
+   "passou": true,
+   "problemas": []
+  },
+  {
+   "caso": "esta_frente_estrito_v3",
+   "passou": true,
+   "problemas": []
+  },
+  {
+   "caso": "nascimento_v3_marcador",
+   "passou": true,
+   "gerador": "gerar_frente/3 (1g identidade-origem)"
+  },
+  {
+   "caso": "concordancia_v2_v3_comum",
+   "passou": true,
+   "ok": true,
+   "problemas": []
+  },
+  {
+   "caso": "concordancia_v2_v3_legado",
+   "passou": true,
+   "ok": true,
+   "problemas": []
+  },
+  {
+   "caso": "concordancia_v2_v3_corpo_sem_julgamento",
+   "passou": true,
+   "ok": false,
+   "problemas": [
+    "frente de corpo sem etapa manual de julgamento visual (risco de anunciar sem olhar)"
+   ]
+  },
+  {
+   "caso": "concordancia_v2_v3_fork",
+   "passou": true,
+   "ok": false,
+   "problemas": [
+    "fork/copia da biblioteca dentro da frente: checkpoint_frentes/ckpt.py byte-identico a origem (biblioteca e unica, via PYTHONPATH)"
+   ]
+  }
+ ],
+ "passaram": 8,
+ "total": 8,
+ "tmp_removido": true,
+ "duracao_s": 7.994
+}

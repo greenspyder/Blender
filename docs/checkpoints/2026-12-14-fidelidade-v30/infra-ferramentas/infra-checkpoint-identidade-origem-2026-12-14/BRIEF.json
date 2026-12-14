@@ -1,0 +1,17 @@
+{
+ "checkpoint": {
+  "biblioteca": "unica; proibido copiar/forkar checkpoint_frentes/ para a frente",
+  "decisao": "Lucas 2026-12-14 12:51 - toda frente nasce com checkpoint",
+  "front_json": "nome RESERVADO da spec de checkpoint; brief e BRIEF.json",
+  "pythonpath_atual": "~/workspace/scratch/infra-checkpoint-frentes-2026-12-14",
+  "pythonpath_pos_integracao": "<repo>/tools",
+  "retomada": "plan . (so leitura, deterministico) + run .; hash confere ou refaz",
+  "validacao": "gerar_frente.py --validar . --estrito apos nascer"
+ },
+ "gerador": "gerar_frente/2 (1e brief-schema)",
+ "nome": "infra-checkpoint-identidade-origem-2026-12-14",
+ "objetivo": "desenhar e provar artefato de identidade da origem para destino tools",
+ "schema": "brief-frente/1",
+ "tipo": "infra",
+ "versao_produto": "0.0.10"
+}

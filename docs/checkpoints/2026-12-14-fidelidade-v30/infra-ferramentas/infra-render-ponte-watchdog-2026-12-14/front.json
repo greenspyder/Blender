@@ -1,0 +1,51 @@
+{
+ "front_id": "infra-render-ponte-watchdog-2026-12-14",
+ "params": {
+  "decisao": "Lucas 2026-12-14 12:51",
+  "estado": "prototipo/checkpoint, NAO unico caminho de render",
+  "versao": "0.0.10"
+ },
+ "steps": [
+  {
+   "fn": "testes",
+   "inputs": [
+    "ponte.py",
+    "watchdog.py",
+    "fila.py",
+    "fake_engine.py",
+    "servidor/render_server.gd",
+    "testes.py"
+   ],
+   "name": "ponte_watchdog_fila_testes",
+   "outputs": [
+    "resultados/testes_unitarios.json"
+   ],
+   "version": 1
+  },
+  {
+   "fn": "partida",
+   "inputs": [
+    "medir_partida.py",
+    "ponte.py"
+   ],
+   "name": "instrumento_partida",
+   "outputs": [
+    "resultados/partida.json"
+   ],
+   "version": 1
+  },
+  {
+   "fn": "manifesto",
+   "inputs": [
+    "RELATORIO.md",
+    "resultados/testes_unitarios.json",
+    "resultados/partida.json"
+   ],
+   "name": "manifesto",
+   "outputs": [
+    "manifesto.json"
+   ],
+   "version": 1
+  }
+ ]
+}

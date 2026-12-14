@@ -1,0 +1,110 @@
+{
+ "front_id": "frente",
+ "params": {
+  "frente": "infra-3 folha/veredito+ID",
+  "gate": "max_local",
+  "hide_normativo": [
+   "dress_001*",
+   "panties_001*"
+  ],
+  "nunca_ocultar": [
+   "body_010*"
+  ],
+  "portao_final": "Lucas/PC/S25",
+  "sem_roupa": true,
+  "tau_vis": 0.04,
+  "versao_jogo": "0.0.10"
+ },
+ "schema": "ckpt/1",
+ "steps": [
+  {
+   "fn": "spec",
+   "inputs": [
+    "/home/hatch/workspace/claude-sandbox/pipeline-iteracao/RELATORIO_VERIFICACAO.md",
+    "/home/hatch/workspace/claude-sandbox/pipeline-iteracao/pipeline_sandbox/ACCEPTANCE.md"
+   ],
+   "name": "01_spec_c2_id",
+   "outputs": [
+    "out/spec_c2_id.json",
+    "out/spec_c2_id.md"
+   ],
+   "params": {},
+   "version": 1
+  },
+  {
+   "fn": "calibracao",
+   "inputs": [
+    "out/spec_c2_id.json",
+    "../codigo/comparador_id.py",
+    "../codigo/etapas.py",
+    "/home/hatch/workspace/claude-sandbox/refcompare-r4/tools/refcompare/python_mirror/compare.py",
+    "/home/hatch/workspace/claude-sandbox/refcompare-r4/tools/refcompare/python_mirror/figure.py",
+    "/home/hatch/workspace/claude-sandbox/pipeline-iteracao/pipeline_sandbox/scene/mannequin.py"
+   ],
+   "name": "02_calibracao",
+   "outputs": [
+    "out/calibracao.json",
+    "out/tentativas.json"
+   ],
+   "params": {
+    "seed": 20261214
+   },
+   "version": 1
+  },
+  {
+   "fn": "folha",
+   "inputs": [
+    "out/spec_c2_id.json",
+    "../codigo/comparador_id.py",
+    "../codigo/folha_veredito.py",
+    "../codigo/etapas.py",
+    "/home/hatch/workspace/claude-sandbox/pipeline-iteracao/pipeline_sandbox/scene/mannequin.py"
+   ],
+   "name": "03_folha_demo",
+   "outputs": [
+    "out/folha_demo.png",
+    "out/relatorio.json",
+    "out/relatorio.md",
+    "out/veredito.json",
+    "out/manifesto_demo.json"
+   ],
+   "params": {},
+   "version": 1
+  },
+  {
+   "fn": "validacao",
+   "inputs": [
+    "out/spec_c2_id.json",
+    "out/calibracao.json",
+    "out/relatorio.json",
+    "out/veredito.json",
+    "out/folha_demo.png",
+    "../codigo/etapas.py",
+    "../codigo/folha_veredito.py"
+   ],
+   "name": "04_validacao",
+   "outputs": [
+    "out/validacao.json"
+   ],
+   "params": {},
+   "version": 1
+  },
+  {
+   "fn": "relatorio",
+   "inputs": [
+    "out/spec_c2_id.json",
+    "out/calibracao.json",
+    "out/relatorio.json",
+    "out/validacao.json",
+    "../codigo/etapas.py"
+   ],
+   "name": "05_relatorio_manifesto",
+   "outputs": [
+    "out/RELATORIO.md",
+    "out/manifesto.json"
+   ],
+   "params": {},
+   "version": 1
+  }
+ ]
+}

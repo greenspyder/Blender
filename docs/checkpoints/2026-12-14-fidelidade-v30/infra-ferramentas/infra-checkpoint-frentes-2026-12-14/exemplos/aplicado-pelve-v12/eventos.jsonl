@@ -1,0 +1,7 @@
+{"ev": "start", "front": "exemplo-aplicado-pelve-v12", "step": "01_inventario", "why": "sem registro", "t": 1797263837.956, "pid": 77037}
+{"ev": "end", "front": "exemplo-aplicado-pelve-v12", "step": "01_inventario", "dur": 3.2861, "t": 1797263841.265, "pid": 77037}
+{"ev": "start", "front": "exemplo-aplicado-pelve-v12", "step": "02_verificacao", "why": "sem registro", "t": 1797263841.46, "pid": 77037}
+{"ev": "end", "front": "exemplo-aplicado-pelve-v12", "step": "02_verificacao", "dur": 2.5019, "t": 1797263843.971, "pid": 77037}
+{"ev": "start", "front": "exemplo-aplicado-pelve-v12", "step": "03_resumo", "why": "sem registro", "t": 1797263844.141, "pid": 77037}
+{"ev": "end", "front": "exemplo-aplicado-pelve-v12", "step": "03_resumo", "dur": 2.9167, "t": 1797263847.085, "pid": 77037}
+{"ev": "front_done", "front": "exemplo-aplicado-pelve-v12", "t": 1797263847.477, "pid": 77037}

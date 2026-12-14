@@ -1,0 +1,672 @@
+[
+ {
+  "chave": "fig|frente|9|1.03|id",
+  "view": "frente",
+  "label": 9,
+  "sx": 1.03,
+  "cat": "borda",
+  "foot_px": 77,
+  "d_vis": 9.9,
+  "entregue": false,
+  "qualquer_regiao": false,
+  "peak": 0.0,
+  "tipos": [],
+  "regioes": [],
+  "regiao_esperada": "coxa_D",
+  "extras": 0
+ },
+ {
+  "chave": "fig|frente|9|1.06|id",
+  "view": "frente",
+  "label": 9,
+  "sx": 1.06,
+  "cat": "borda",
+  "foot_px": 197,
+  "d_vis": 15.84,
+  "entregue": true,
+  "qualquer_regiao": true,
+  "peak": 0.05098021464947679,
+  "tipos": [
+   "vinco",
+   "sombreamento",
+   "vinco",
+   "sombreamento"
+  ],
+  "regioes": [
+   "coxa_D",
+   "coxa_D",
+   "coxa_D",
+   "coxa_D"
+  ],
+  "regiao_esperada": "coxa_D",
+  "extras": 0
+ },
+ {
+  "chave": "fig|frente|9|1.1|id",
+  "view": "frente",
+  "label": 9,
+  "sx": 1.1,
+  "cat": "borda",
+  "foot_px": 304,
+  "d_vis": 19.67,
+  "entregue": true,
+  "qualquer_regiao": true,
+  "peak": 0.2625993140260943,
+  "tipos": [
+   "massa_maior",
+   "massa_maior"
+  ],
+  "regioes": [
+   "coxa_D",
+   "coxa_D"
+  ],
+  "regiao_esperada": "coxa_D",
+  "extras": 0
+ },
+ {
+  "chave": "fig|frente|9|1.16|id",
+  "view": "frente",
+  "label": 9,
+  "sx": 1.16,
+  "cat": "borda",
+  "foot_px": 461,
+  "d_vis": 24.23,
+  "entregue": true,
+  "qualquer_regiao": true,
+  "peak": 0.46080886795214243,
+  "tipos": [
+   "massa_maior",
+   "massa_maior"
+  ],
+  "regioes": [
+   "coxa_D",
+   "coxa_D"
+  ],
+  "regiao_esperada": "coxa_D",
+  "extras": 0
+ },
+ {
+  "chave": "fig|frente|4|1.03|id",
+  "view": "frente",
+  "label": 4,
+  "sx": 1.03,
+  "cat": "pele",
+  "foot_px": 32,
+  "d_vis": 6.38,
+  "entregue": false,
+  "qualquer_regiao": false,
+  "peak": 0.0,
+  "tipos": [],
+  "regioes": [],
+  "regiao_esperada": "peito_D",
+  "extras": 0
+ },
+ {
+  "chave": "fig|frente|4|1.06|id",
+  "view": "frente",
+  "label": 4,
+  "sx": 1.06,
+  "cat": "pele",
+  "foot_px": 58,
+  "d_vis": 8.59,
+  "entregue": false,
+  "qualquer_regiao": false,
+  "peak": 0.0,
+  "tipos": [],
+  "regioes": [],
+  "regiao_esperada": "peito_D",
+  "extras": 0
+ },
+ {
+  "chave": "fig|frente|4|1.1|id",
+  "view": "frente",
+  "label": 4,
+  "sx": 1.1,
+  "cat": "pele",
+  "foot_px": 104,
+  "d_vis": 11.51,
+  "entregue": true,
+  "qualquer_regiao": true,
+  "peak": 0.11286133333333334,
+  "tipos": [
+   "massa_maior",
+   "massa_menor"
+  ],
+  "regioes": [
+   "peito_D",
+   "outros"
+  ],
+  "regiao_esperada": "peito_D",
+  "extras": 0
+ },
+ {
+  "chave": "fig|frente|4|1.16|id",
+  "view": "frente",
+  "label": 4,
+  "sx": 1.16,
+  "cat": "pele",
+  "foot_px": 158,
+  "d_vis": 14.18,
+  "entregue": true,
+  "qualquer_regiao": true,
+  "peak": 0.1754003137254902,
+  "tipos": [
+   "massa_maior",
+   "massa_menor"
+  ],
+  "regioes": [
+   "peito_D",
+   "outros"
+  ],
+  "regiao_esperada": "peito_D",
+  "extras": 0
+ },
+ {
+  "chave": "fig|frente|5|1.03|id",
+  "view": "frente",
+  "label": 5,
+  "sx": 1.03,
+  "cat": "borda",
+  "foot_px": 130,
+  "d_vis": 12.87,
+  "entregue": false,
+  "qualquer_regiao": false,
+  "peak": 0.0,
+  "tipos": [],
+  "regioes": [],
+  "regiao_esperada": "barriga",
+  "extras": 0
+ },
+ {
+  "chave": "fig|frente|5|1.06|id",
+  "view": "frente",
+  "label": 5,
+  "sx": 1.06,
+  "cat": "borda",
+  "foot_px": 252,
+  "d_vis": 17.91,
+  "entregue": true,
+  "qualquer_regiao": true,
+  "peak": 0.29496624462978904,
+  "tipos": [
+   "massa_maior",
+   "massa_maior"
+  ],
+  "regioes": [
+   "barriga",
+   "barriga"
+  ],
+  "regiao_esperada": "barriga",
+  "extras": 0
+ },
+ {
+  "chave": "fig|frente|5|1.1|id",
+  "view": "frente",
+  "label": 5,
+  "sx": 1.1,
+  "cat": "borda",
+  "foot_px": 438,
+  "d_vis": 23.62,
+  "entregue": true,
+  "qualquer_regiao": true,
+  "peak": 0.5324189171658011,
+  "tipos": [
+   "massa_maior",
+   "massa_maior"
+  ],
+  "regioes": [
+   "barriga",
+   "barriga"
+  ],
+  "regiao_esperada": "barriga",
+  "extras": 0
+ },
+ {
+  "chave": "fig|frente|5|1.16|id",
+  "view": "frente",
+  "label": 5,
+  "sx": 1.16,
+  "cat": "borda",
+  "foot_px": 688,
+  "d_vis": 29.6,
+  "entregue": true,
+  "qualquer_regiao": true,
+  "peak": 0.7080241614740574,
+  "tipos": [
+   "massa_maior",
+   "massa_maior"
+  ],
+  "regioes": [
+   "barriga",
+   "barriga"
+  ],
+  "regiao_esperada": "barriga",
+  "extras": 0
+ },
+ {
+  "chave": "fig|frente|11|1.03|id",
+  "view": "frente",
+  "label": 11,
+  "sx": 1.03,
+  "cat": "borda",
+  "foot_px": 71,
+  "d_vis": 9.51,
+  "entregue": false,
+  "qualquer_regiao": false,
+  "peak": 0.0,
+  "tipos": [],
+  "regioes": [],
+  "regiao_esperada": "braco_D",
+  "extras": 0
+ },
+ {
+  "chave": "fig|frente|11|1.06|id",
+  "view": "frente",
+  "label": 11,
+  "sx": 1.06,
+  "cat": "borda",
+  "foot_px": 145,
+  "d_vis": 13.59,
+  "entregue": false,
+  "qualquer_regiao": false,
+  "peak": 0.0,
+  "tipos": [],
+  "regioes": [],
+  "regiao_esperada": "braco_D",
+  "extras": 0
+ },
+ {
+  "chave": "fig|frente|11|1.1|id",
+  "view": "frente",
+  "label": 11,
+  "sx": 1.1,
+  "cat": "borda",
+  "foot_px": 248,
+  "d_vis": 17.77,
+  "entregue": true,
+  "qualquer_regiao": true,
+  "peak": 0.046959427140336706,
+  "tipos": [
+   "massa_maior"
+  ],
+  "regioes": [
+   "braco_D"
+  ],
+  "regiao_esperada": "braco_D",
+  "extras": 0
+ },
+ {
+  "chave": "fig|frente|11|1.16|id",
+  "view": "frente",
+  "label": 11,
+  "sx": 1.16,
+  "cat": "borda",
+  "foot_px": 398,
+  "d_vis": 22.51,
+  "entregue": true,
+  "qualquer_regiao": true,
+  "peak": 0.15204003456652887,
+  "tipos": [
+   "massa_maior",
+   "massa_maior",
+   "massa_maior",
+   "massa_maior",
+   "massa_maior"
+  ],
+  "regioes": [
+   "braco_D",
+   "braco_D",
+   "braco_D",
+   "braco_D",
+   "braco_D"
+  ],
+  "regiao_esperada": "braco_D",
+  "extras": 0
+ },
+ {
+  "chave": "fig|costas|9|1.03|id",
+  "view": "costas",
+  "label": 9,
+  "sx": 1.03,
+  "cat": "borda",
+  "foot_px": 71,
+  "d_vis": 9.51,
+  "entregue": false,
+  "qualquer_regiao": false,
+  "peak": 0.0,
+  "tipos": [],
+  "regioes": [],
+  "regiao_esperada": "coxa_D",
+  "extras": 0
+ },
+ {
+  "chave": "fig|costas|9|1.06|id",
+  "view": "costas",
+  "label": 9,
+  "sx": 1.06,
+  "cat": "borda",
+  "foot_px": 185,
+  "d_vis": 15.35,
+  "entregue": true,
+  "qualquer_regiao": true,
+  "peak": 0.04598271810771065,
+  "tipos": [
+   "vinco",
+   "sombreamento"
+  ],
+  "regioes": [
+   "coxa_D",
+   "coxa_D"
+  ],
+  "regiao_esperada": "coxa_D",
+  "extras": 0
+ },
+ {
+  "chave": "fig|costas|9|1.1|id",
+  "view": "costas",
+  "label": 9,
+  "sx": 1.1,
+  "cat": "borda",
+  "foot_px": 282,
+  "d_vis": 18.95,
+  "entregue": true,
+  "qualquer_regiao": true,
+  "peak": 0.12840423476025697,
+  "tipos": [
+   "massa_maior",
+   "massa_maior",
+   "sombreamento"
+  ],
+  "regioes": [
+   "coxa_D",
+   "coxa_D",
+   "coxa_E"
+  ],
+  "regiao_esperada": "coxa_D",
+  "extras": 0
+ },
+ {
+  "chave": "fig|costas|9|1.16|id",
+  "view": "costas",
+  "label": 9,
+  "sx": 1.16,
+  "cat": "borda",
+  "foot_px": 424,
+  "d_vis": 23.23,
+  "entregue": true,
+  "qualquer_regiao": true,
+  "peak": 0.2849582910546374,
+  "tipos": [
+   "massa_maior",
+   "massa_maior"
+  ],
+  "regioes": [
+   "coxa_D",
+   "coxa_D"
+  ],
+  "regiao_esperada": "coxa_D",
+  "extras": 0
+ },
+ {
+  "chave": "fig|costas|4|1.03|id",
+  "invalida": true
+ },
+ {
+  "chave": "fig|costas|4|1.06|id",
+  "invalida": true
+ },
+ {
+  "chave": "fig|costas|4|1.1|id",
+  "invalida": true
+ },
+ {
+  "chave": "fig|costas|4|1.16|id",
+  "invalida": true
+ },
+ {
+  "chave": "fig|costas|5|1.03|id",
+  "view": "costas",
+  "label": 5,
+  "sx": 1.03,
+  "cat": "borda",
+  "foot_px": 114,
+  "d_vis": 12.05,
+  "entregue": false,
+  "qualquer_regiao": false,
+  "peak": 0.0,
+  "tipos": [],
+  "regioes": [],
+  "regiao_esperada": "barriga",
+  "extras": 0
+ },
+ {
+  "chave": "fig|costas|5|1.06|id",
+  "view": "costas",
+  "label": 5,
+  "sx": 1.06,
+  "cat": "borda",
+  "foot_px": 218,
+  "d_vis": 16.66,
+  "entregue": true,
+  "qualquer_regiao": true,
+  "peak": 0.29496624462978904,
+  "tipos": [
+   "massa_maior",
+   "massa_maior"
+  ],
+  "regioes": [
+   "barriga",
+   "barriga"
+  ],
+  "regiao_esperada": "barriga",
+  "extras": 0
+ },
+ {
+  "chave": "fig|costas|5|1.1|id",
+  "view": "costas",
+  "label": 5,
+  "sx": 1.1,
+  "cat": "borda",
+  "foot_px": 372,
+  "d_vis": 21.76,
+  "entregue": true,
+  "qualquer_regiao": true,
+  "peak": 0.5324189171658011,
+  "tipos": [
+   "massa_maior",
+   "massa_maior"
+  ],
+  "regioes": [
+   "barriga",
+   "barriga"
+  ],
+  "regiao_esperada": "barriga",
+  "extras": 0
+ },
+ {
+  "chave": "fig|costas|5|1.16|id",
+  "view": "costas",
+  "label": 5,
+  "sx": 1.16,
+  "cat": "borda",
+  "foot_px": 594,
+  "d_vis": 27.5,
+  "entregue": true,
+  "qualquer_regiao": true,
+  "peak": 0.7080241614740574,
+  "tipos": [
+   "massa_maior",
+   "massa_maior"
+  ],
+  "regioes": [
+   "barriga",
+   "barriga"
+  ],
+  "regiao_esperada": "barriga",
+  "extras": 0
+ },
+ {
+  "chave": "fig|costas|11|1.03|id",
+  "view": "costas",
+  "label": 11,
+  "sx": 1.03,
+  "cat": "borda",
+  "foot_px": 71,
+  "d_vis": 9.51,
+  "entregue": false,
+  "qualquer_regiao": false,
+  "peak": 0.0,
+  "tipos": [],
+  "regioes": [],
+  "regiao_esperada": "braco_D",
+  "extras": 0
+ },
+ {
+  "chave": "fig|costas|11|1.06|id",
+  "view": "costas",
+  "label": 11,
+  "sx": 1.06,
+  "cat": "borda",
+  "foot_px": 145,
+  "d_vis": 13.59,
+  "entregue": false,
+  "qualquer_regiao": false,
+  "peak": 0.0,
+  "tipos": [],
+  "regioes": [],
+  "regiao_esperada": "braco_D",
+  "extras": 0
+ },
+ {
+  "chave": "fig|costas|11|1.1|id",
+  "view": "costas",
+  "label": 11,
+  "sx": 1.1,
+  "cat": "borda",
+  "foot_px": 248,
+  "d_vis": 17.77,
+  "entregue": false,
+  "qualquer_regiao": false,
+  "peak": 0.0,
+  "tipos": [],
+  "regioes": [],
+  "regiao_esperada": "braco_D",
+  "extras": 0
+ },
+ {
+  "chave": "fig|costas|11|1.16|id",
+  "view": "costas",
+  "label": 11,
+  "sx": 1.16,
+  "cat": "borda",
+  "foot_px": 398,
+  "d_vis": 22.51,
+  "entregue": true,
+  "qualquer_regiao": true,
+  "peak": 0.14962174172565315,
+  "tipos": [
+   "massa_maior",
+   "massa_maior",
+   "massa_maior",
+   "massa_maior",
+   "massa_maior",
+   "massa_maior",
+   "massa_maior",
+   "massa_maior"
+  ],
+  "regioes": [
+   "braco_D",
+   "braco_D",
+   "braco_D",
+   "braco_D",
+   "braco_D",
+   "braco_D",
+   "braco_D",
+   "braco_D"
+  ],
+  "regiao_esperada": "braco_D",
+  "extras": 0
+ },
+ {
+  "chave": "fig|frente|9|1.1|semid",
+  "view": "frente",
+  "label": 9,
+  "sx": 1.1,
+  "cat": "borda",
+  "foot_px": 304,
+  "d_vis": 19.67,
+  "entregue": true,
+  "qualquer_regiao": true,
+  "peak": 0.2628088786042161,
+  "tipos": [
+   "massa_maior",
+   "massa_maior"
+  ],
+  "regioes": [
+   "outros",
+   "outros"
+  ],
+  "regiao_esperada": "coxa_D",
+  "extras": 0
+ },
+ {
+  "chave": "fig|frente|4|1.1|semid",
+  "view": "frente",
+  "label": 4,
+  "sx": 1.1,
+  "cat": "pele",
+  "foot_px": 104,
+  "d_vis": 11.51,
+  "entregue": true,
+  "qualquer_regiao": true,
+  "peak": 0.11286133333333334,
+  "tipos": [
+   "sombreamento",
+   "sombreamento"
+  ],
+  "regioes": [
+   "outros",
+   "outros"
+  ],
+  "regiao_esperada": "peito_D",
+  "extras": 0
+ },
+ {
+  "chave": "fig|frente|5|1.1|semid",
+  "view": "frente",
+  "label": 5,
+  "sx": 1.1,
+  "cat": "borda",
+  "foot_px": 438,
+  "d_vis": 23.62,
+  "entregue": true,
+  "qualquer_regiao": true,
+  "peak": 0.5193781094419931,
+  "tipos": [
+   "massa_maior",
+   "massa_maior"
+  ],
+  "regioes": [
+   "outros",
+   "outros"
+  ],
+  "regiao_esperada": "barriga",
+  "extras": 0
+ },
+ {
+  "chave": "fig|frente|11|1.1|semid",
+  "view": "frente",
+  "label": 11,
+  "sx": 1.1,
+  "cat": "borda",
+  "foot_px": 248,
+  "d_vis": 17.77,
+  "entregue": false,
+  "qualquer_regiao": false,
+  "peak": 0.0,
+  "tipos": [],
+  "regioes": [],
+  "regiao_esperada": "braco_D",
+  "extras": 0
+ }
+]

@@ -1,0 +1,19 @@
+{"ev": "start", "front": "infra-checkpoint-identidade-origem-2026-12-14", "step": "01_fontes", "why": "sem registro", "t": 1797266377.842, "pid": 140122}
+{"ev": "end", "front": "infra-checkpoint-identidade-origem-2026-12-14", "step": "01_fontes", "dur": 0.9237, "t": 1797266378.861, "pid": 140122}
+{"ev": "aguardando_manual", "front": "infra-checkpoint-identidade-origem-2026-12-14", "step": "02_implementacao", "why": "sem registro", "t": 1797266378.949, "pid": 140122}
+{"ev": "manual_mark", "front": "infra-checkpoint-identidade-origem-2026-12-14", "step": "02_implementacao", "note": "opcao c ORIGEM.json+validador v3; a=b etapas falsas, b afrouxa fork; sem copia da biblioteca", "t": 1797266471.851, "pid": 142984}
+{"ev": "start", "front": "infra-checkpoint-identidade-origem-2026-12-14", "step": "03_ensaio_opcoes", "why": "sem registro", "t": 1797266475.77, "pid": 143041}
+{"ev": "end", "front": "infra-checkpoint-identidade-origem-2026-12-14", "step": "03_ensaio_opcoes", "dur": 3.6928, "t": 1797266479.478, "pid": 143041}
+{"ev": "start", "front": "infra-checkpoint-identidade-origem-2026-12-14", "step": "04_regressao", "why": "sem registro", "t": 1797266479.562, "pid": 143041}
+{"ev": "end", "front": "infra-checkpoint-identidade-origem-2026-12-14", "step": "04_regressao", "dur": 2.9844, "t": 1797266482.562, "pid": 143041}
+{"ev": "aguardando_manual", "front": "infra-checkpoint-identidade-origem-2026-12-14", "step": "05_docs", "why": "sem registro", "t": 1797266483.139, "pid": 143041}
+{"ev": "manual_mark", "front": "infra-checkpoint-identidade-origem-2026-12-14", "step": "02_implementacao", "note": "v3 refinado: origem-pacote divergente nao grita front ausente", "t": 1797266502.392, "pid": 143455}
+{"ev": "start", "front": "infra-checkpoint-identidade-origem-2026-12-14", "step": "03_ensaio_opcoes", "why": "entrada/parâmetro/versão mudou", "t": 1797266504.243, "pid": 143560}
+{"ev": "end", "front": "infra-checkpoint-identidade-origem-2026-12-14", "step": "03_ensaio_opcoes", "dur": 6.9997, "t": 1797266511.258, "pid": 143560}
+{"ev": "start", "front": "infra-checkpoint-identidade-origem-2026-12-14", "step": "04_regressao", "why": "entrada/parâmetro/versão mudou", "t": 1797266511.373, "pid": 143560}
+{"ev": "end", "front": "infra-checkpoint-identidade-origem-2026-12-14", "step": "04_regressao", "dur": 9.3961, "t": 1797266520.842, "pid": 143560}
+{"ev": "aguardando_manual", "front": "infra-checkpoint-identidade-origem-2026-12-14", "step": "05_docs", "why": "sem registro", "t": 1797266520.946, "pid": 143560}
+{"ev": "manual_mark", "front": "infra-checkpoint-identidade-origem-2026-12-14", "step": "05_docs", "note": "brief+receita+relatorio com opcao c provada 24/24+8/8; destino pendente", "t": 1797266562.049, "pid": 145152}
+{"ev": "start", "front": "infra-checkpoint-identidade-origem-2026-12-14", "step": "06_manifesto", "why": "sem registro", "t": 1797266564.853, "pid": 145153}
+{"ev": "end", "front": "infra-checkpoint-identidade-origem-2026-12-14", "step": "06_manifesto", "dur": 0.6995, "t": 1797266565.57, "pid": 145153}
+{"ev": "front_done", "front": "infra-checkpoint-identidade-origem-2026-12-14", "t": 1797266565.869, "pid": 145153}

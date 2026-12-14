@@ -1,0 +1,64 @@
+{
+ "fontes": {
+  "1f/RELATORIO.md": {
+   "sha256": "2259a4af7274c0bdc4294e901ef8d0147ca06da2216e681f6c17975dee25d5ba",
+   "esperado": "2259a4af7274c0bdc4294e901ef8d0147ca06da2216e681f6c17975dee25d5ba",
+   "confere": true
+  },
+  "1f/BRIEF_DECISAO_DESTINO_ATUALIZADO.md": {
+   "sha256": "00c5d243c2bc1d48e701d6b40b214b1808a0d96f46571ff2d6566ed1c678722f",
+   "esperado": "00c5d243c2bc1d48e701d6b40b214b1808a0d96f46571ff2d6566ed1c678722f",
+   "confere": true
+  },
+  "1f/RECEITA_ADOCAO_KIT_V2.md": {
+   "sha256": "b803980949cca3a0d5d2d52ecf04a0053f0c2e61b1a3d6df7e40d1d2eadda0b3",
+   "esperado": "b803980949cca3a0d5d2d52ecf04a0053f0c2e61b1a3d6df7e40d1d2eadda0b3",
+   "confere": true
+  },
+  "1f/resultados/ensaio_origem.json": {
+   "sha256": "0f49eef45d90eeb022dca646bb634e2574d79af736bcbf26b104adf44648e177",
+   "esperado": "0f49eef45d90eeb022dca646bb634e2574d79af736bcbf26b104adf44648e177",
+   "confere": true
+  },
+  "1e/scripts/gerar_frente.py": {
+   "sha256": "d69fd9ac061ff39bee8d8fc80c73264dbf339414f859ed83753ed25ef00084cf",
+   "esperado": "d69fd9ac061ff39bee8d8fc80c73264dbf339414f859ed83753ed25ef00084cf",
+   "confere": true
+  },
+  "biblioteca/checkpoint_frentes/ckpt.py": {
+   "sha256": "6b59a953b8b4ab4acb5661ee4f550223ab7d2860c530fcd29e21687833b51726",
+   "esperado": "6b59a953b8b4ab4acb5661ee4f550223ab7d2860c530fcd29e21687833b51726",
+   "confere": true
+  },
+  "biblioteca/front.json": {
+   "sha256": "58723edc33068db668cedac3d5e824cbe64ed88a69602d0da64d93c2ea8cc4dd",
+   "esperado": "58723edc33068db668cedac3d5e824cbe64ed88a69602d0da64d93c2ea8cc4dd",
+   "confere": true
+  },
+  "1b/pacote/tools/checkpoint_frentes/ckpt.py": {
+   "sha256": "6b59a953b8b4ab4acb5661ee4f550223ab7d2860c530fcd29e21687833b51726",
+   "esperado": "6b59a953b8b4ab4acb5661ee4f550223ab7d2860c530fcd29e21687833b51726",
+   "confere": true
+  },
+  "1f/MANIFESTO.json": {
+   "arquivos": 15,
+   "conferem": 15,
+   "divergentes": []
+  },
+  "1b/MANIFESTO.json:pacote/": {
+   "arquivos": 13,
+   "conferem": 13,
+   "divergentes": []
+  },
+  "1b/pacote/tools": {
+   "arquivos": 11,
+   "bytes": 64817,
+   "tem_BRIEF_ou_front_em_tools": false,
+   "tem_ORIGEM_no_pacote": false
+  },
+  "BRIEF.json": {
+   "sha256": "f2da651110473256f65da69a223668a3a02669dcc217447b5d1b613d73c0be6c"
+  }
+ },
+ "ok": true
+}

@@ -1,0 +1,48 @@
+{
+ "execucao": {
+  "aguardando": null,
+  "executed": [],
+  "skipped": [
+   "01_inventario",
+   "02_verificacao",
+   "03_resumo"
+  ],
+  "status": "ja_concluida"
+ },
+ "originais_antes": {
+  "/home/hatch/workspace/scratch/pelve-v13-2026-12-14/MANIFESTO_V12.sha256": {
+   "bytes": 15232,
+   "mtime_ns": 1797260667982494591,
+   "sha256": "a83af21e182d8b24cc82f846b6ec82669b703f973fe112a03413f739699a491b"
+  },
+  "/home/hatch/workspace/scratch/pelve-v13-2026-12-14/RELATORIO_V12.md": {
+   "bytes": 11107,
+   "mtime_ns": 1797260598737494864,
+   "sha256": "76ff970cfaf17451014a310e778d8686d916a1d84c96db8887b81743ede3e56e"
+  }
+ },
+ "originais_depois": {
+  "/home/hatch/workspace/scratch/pelve-v13-2026-12-14/MANIFESTO_V12.sha256": {
+   "bytes": 15232,
+   "mtime_ns": 1797260667982494591,
+   "sha256": "a83af21e182d8b24cc82f846b6ec82669b703f973fe112a03413f739699a491b"
+  },
+  "/home/hatch/workspace/scratch/pelve-v13-2026-12-14/RELATORIO_V12.md": {
+   "bytes": 11107,
+   "mtime_ns": 1797260598737494864,
+   "sha256": "76ff970cfaf17451014a310e778d8686d916a1d84c96db8887b81743ede3e56e"
+  }
+ },
+ "originais_intactos": true,
+ "plano_antes": "[concluida] exemplo-aplicado-pelve-v12  (/home/hatch/workspace/scratch/infra-checkpoint-frentes-2026-12-14/exemplos/aplicado-pelve-v12)  — DONE e todas as saídas conferem\n    skip   01_inventario  (hash confere)\n    skip   02_verificacao  (hash confere)\n    skip   03_resumo  (hash confere)",
+ "retomada_repetida": {
+  "aguardando": null,
+  "executed": [],
+  "skipped": [
+   "01_inventario",
+   "02_verificacao",
+   "03_resumo"
+  ],
+  "status": "ja_concluida"
+ }
+}

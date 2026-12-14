@@ -1,0 +1,151 @@
+{
+ "front_id": "infra-checkpoint-identidade-origem-2026-12-14",
+ "params": {
+  "nota": "params entram na chave de TODAS as etapas: mudar aqui refaz tudo. Parametro de uma etapa so vai no params dela.",
+  "objetivo": "desenhar e provar artefato de identidade da origem para destino tools",
+  "tipo": "infra",
+  "versao_produto": "0.0.10"
+ },
+ "schema": "ckpt-frentes/1",
+ "steps": [
+  {
+   "fn": "cmd",
+   "inputs": [
+    "BRIEF.json",
+    "scripts/passo_fontes.py",
+    "../infra-checkpoint-kit-v2-adocao-2026-12-14/RELATORIO.md",
+    "../infra-checkpoint-kit-v2-adocao-2026-12-14/BRIEF_DECISAO_DESTINO_ATUALIZADO.md",
+    "../infra-checkpoint-kit-v2-adocao-2026-12-14/RECEITA_ADOCAO_KIT_V2.md",
+    "../infra-checkpoint-kit-v2-adocao-2026-12-14/MANIFESTO.json",
+    "../infra-checkpoint-integracao-2026-12-14/MANIFESTO.json",
+    "../infra-checkpoint-brief-schema-2026-12-14/scripts/gerar_frente.py",
+    "../infra-checkpoint-frentes-2026-12-14/checkpoint_frentes/ckpt.py"
+   ],
+   "name": "01_fontes",
+   "outputs": [
+    "out/fontes.json"
+   ],
+   "params": {
+    "argv": [
+     "{python}",
+     "scripts/passo_fontes.py"
+    ]
+   },
+   "version": 1
+  },
+  {
+   "fn": "manual",
+   "inputs": [
+    "out/fontes.json"
+   ],
+   "name": "02_implementacao",
+   "outputs": [
+    "scripts/gerar_frente_v3.py",
+    "scripts/passo_ensaio_opcoes.py",
+    "scripts/passo_regressao.py",
+    "scripts/passo_manifesto.py",
+    "pacote-simulado/ORIGEM.json",
+    "pacote-simulado/README_IDENTIDADE.md",
+    "out/implementacao.md"
+   ],
+   "params": {
+    "instrucao": "Comparar (a) BRIEF/front em tools, (b) modo origem puro no validador, (c) arquivo de identidade no pacote lido pelo validador; implementar a vencedora sem afrouxar fork e sem copiar/forkar checkpoint_frentes/ para a frente (ensaio descartavel removido). Validador v3 evolui o gerador v2 da 1e; pacote simulado atualizado = ORIGEM.json + README, sem copia da biblioteca persistida."
+   },
+   "version": 1
+  },
+  {
+   "fn": "cmd",
+   "inputs": [
+    "scripts/passo_ensaio_opcoes.py",
+    "scripts/gerar_frente_v3.py",
+    "pacote-simulado/ORIGEM.json",
+    "../infra-checkpoint-brief-schema-2026-12-14/scripts/gerar_frente.py",
+    "../infra-checkpoint-frentes-2026-12-14/checkpoint_frentes/ckpt.py",
+    "../infra-checkpoint-integracao-2026-12-14/MANIFESTO.json"
+   ],
+   "name": "03_ensaio_opcoes",
+   "outputs": [
+    "resultados/ensaio_opcoes.json"
+   ],
+   "params": {
+    "argv": [
+     "{python}",
+     "scripts/passo_ensaio_opcoes.py"
+    ],
+    "timeout_s": 900
+   },
+   "version": 1
+  },
+  {
+   "fn": "cmd",
+   "inputs": [
+    "scripts/passo_regressao.py",
+    "scripts/gerar_frente_v3.py",
+    "resultados/ensaio_opcoes.json"
+   ],
+   "name": "04_regressao",
+   "outputs": [
+    "resultados/regressao.json"
+   ],
+   "params": {
+    "argv": [
+     "{python}",
+     "scripts/passo_regressao.py"
+    ],
+    "timeout_s": 900
+   },
+   "version": 1
+  },
+  {
+   "fn": "manual",
+   "inputs": [
+    "out/fontes.json",
+    "out/implementacao.md",
+    "resultados/ensaio_opcoes.json",
+    "resultados/regressao.json"
+   ],
+   "name": "05_docs",
+   "outputs": [
+    "BRIEF_DECISAO_DESTINO_IDENTIDADE.md",
+    "RECEITA_ADOCAO_KIT_V2_ATUALIZADA.md",
+    "RELATORIO.md"
+   ],
+   "params": {
+    "instrucao": "Brief de decisao atualizado com a opcao de identidade provada + receita atualizada sem integrar destino + RELATORIO com numeros medidos, hashes integrais, limites, aprendizado. Destino tools/ continua pendente."
+   },
+   "version": 1
+  },
+  {
+   "fn": "cmd",
+   "inputs": [
+    "BRIEF.json",
+    "front.json",
+    "BRIEF_DECISAO_DESTINO_IDENTIDADE.md",
+    "RECEITA_ADOCAO_KIT_V2_ATUALIZADA.md",
+    "RELATORIO.md",
+    "scripts/passo_fontes.py",
+    "scripts/gerar_frente_v3.py",
+    "scripts/passo_ensaio_opcoes.py",
+    "scripts/passo_regressao.py",
+    "scripts/passo_manifesto.py",
+    "pacote-simulado/ORIGEM.json",
+    "pacote-simulado/README_IDENTIDADE.md",
+    "out/fontes.json",
+    "out/implementacao.md",
+    "resultados/ensaio_opcoes.json",
+    "resultados/regressao.json"
+   ],
+   "name": "06_manifesto",
+   "outputs": [
+    "MANIFESTO.json"
+   ],
+   "params": {
+    "argv": [
+     "{python}",
+     "scripts/passo_manifesto.py"
+    ]
+   },
+   "version": 1
+  }
+ ]
+}

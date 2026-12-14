@@ -1,0 +1,172 @@
+{
+ "completed": {
+  "01_fontes": {
+   "duration_s": 5.4346,
+   "finished_at": 1797263809.7715926,
+   "inputs": {
+    "../../claude-sandbox/pipeline-iteracao/RELATORIO_VERIFICACAO.md": "a5bd2c0345902c472313355b16b3781805aea81fa08a2a317053556a2305d70b",
+    "../../claude-sandbox/pipeline-iteracao/pipeline_sandbox/checkpoint/ckpt.py": "bb8a0e47d9212c57e10551e80e7e260883bb4e65f0f2fbbed39185b585a76b25",
+    "scripts/passo_fontes.py": "dade3342f2eb12d27fd635839d13fc17825f4c061cfb58e757e10c6124606a17"
+   },
+   "key": "8fc1c493c163292ec61cb078c32b263d5cec4637dd0196283bbae3a9617a5ab8",
+   "outputs": {
+    "out/fontes.json": "2eb166cafb7f85ff187f2f51d0a1c463f5144b5f7a5233a88506f94240b0d4d5"
+   }
+  },
+  "02_biblioteca": {
+   "duration_s": 0.0,
+   "finished_at": 1797264127.7373016,
+   "inputs": {
+    "out/fontes.json": "2eb166cafb7f85ff187f2f51d0a1c463f5144b5f7a5233a88506f94240b0d4d5"
+   },
+   "key": "4412a98a0976ca017b18f4c925abd0339cca85f32b4a628efc61517955353f6d",
+   "manual": true,
+   "note": "erro claro p/ front.json-brief (colisao real na raiz do scratch)",
+   "outputs": {
+    "checkpoint_frentes/__init__.py": "6a2a7de9b75501cd2d6eab4966de311198ca5c11164ca1d7b3734fefb121ce25",
+    "checkpoint_frentes/__main__.py": "553ae6db3cb4a0a23d6a9d4ce3654546541b5c219f2d4190105900ed192d449b",
+    "checkpoint_frentes/ckpt.py": "6b59a953b8b4ab4acb5661ee4f550223ab7d2860c530fcd29e21687833b51726"
+   }
+  },
+  "03_templates": {
+   "duration_s": 0.0,
+   "finished_at": 1797263814.8376286,
+   "inputs": {
+    "out/fontes.json": "2eb166cafb7f85ff187f2f51d0a1c463f5144b5f7a5233a88506f94240b0d4d5"
+   },
+   "key": "9e96ca262bba97cec78bfd92672089be1666ffc2806049e7d0f026a9fadcb362",
+   "manual": true,
+   "note": "templates corpo/infra validados no init de teste",
+   "outputs": {
+    "templates/front-corpo.json": "bbc850940c6f1739dc595199272d922b34c50f33a2be5d4287f56904d6533ffa",
+    "templates/front-infra.json": "a03917f5b05854005a0844f4fdc54a523355fe3a7248cda6ce90f1ec434a67a3",
+    "templates/registro_exemplo.py": "736b2222aecd29fd4005adcf0345c1b35ad73d01941287d6cb62b2afcd7dbd36"
+   }
+  },
+  "04_exemplo": {
+   "duration_s": 1.1786,
+   "finished_at": 1797264130.738406,
+   "inputs": {
+    "../pelve-v13-2026-12-14/MANIFESTO_V12.sha256": "a83af21e182d8b24cc82f846b6ec82669b703f973fe112a03413f739699a491b",
+    "../pelve-v13-2026-12-14/RELATORIO_V12.md": "76ff970cfaf17451014a310e778d8686d916a1d84c96db8887b81743ede3e56e",
+    "checkpoint_frentes/__init__.py": "6a2a7de9b75501cd2d6eab4966de311198ca5c11164ca1d7b3734fefb121ce25",
+    "checkpoint_frentes/__main__.py": "553ae6db3cb4a0a23d6a9d4ce3654546541b5c219f2d4190105900ed192d449b",
+    "checkpoint_frentes/ckpt.py": "6b59a953b8b4ab4acb5661ee4f550223ab7d2860c530fcd29e21687833b51726",
+    "scripts/exemplo_etapa.py": "244f51c4bd35a554d4d8c5461dd5c40f97dedbfdb99d321defdf9a82ffbba1c6",
+    "scripts/passo_exemplo.py": "b38e9a7f28fda7f1024db3b2d9d883601c4915f0c48ff190361c878a736e906f"
+   },
+   "key": "d005967d037ab51723715f01109c3c073b6bc105ef4f6dfda36e3dafe6dcbacd",
+   "outputs": {
+    "exemplos/aplicado-pelve-v12/DONE": "cd3c70581f0c31480f82d0496bb6776929f554b046439bd9cb2240b08494a4a5",
+    "exemplos/aplicado-pelve-v12/checkpoint.json": "8bb34c04c5a0e4c7cfdd2b151b6967fd4425db9ae4b5877911c39ec7125874f4",
+    "exemplos/aplicado-pelve-v12/front.json": "110d7dda9bab41818f56e79e9d68fff61c1bcbcd43f398054c0d5e72ac915f92",
+    "exemplos/aplicado-pelve-v12/inventario.json": "2329571f42b1f9464b2f9fb71a0d751d674b8a05dc015de56422b21516056be6",
+    "exemplos/aplicado-pelve-v12/resumo.md": "0e95a02dcf053aba65a006af625b404370e3e9cf7c80e847ffc821904f557e7f",
+    "exemplos/aplicado-pelve-v12/verificacao.json": "abd4adddcd6d5ab07b38b007091a3e100646f528b0d8aeadbfc7bc2bf874ee9d",
+    "out/exemplo.json": "759942b94845b3af9bc9525e968bf864ca1052bb3fc452cf849bb5c879451d1b"
+   }
+  },
+  "05_testes": {
+   "duration_s": 10.6012,
+   "finished_at": 1797264141.6704135,
+   "inputs": {
+    "checkpoint_frentes/__init__.py": "6a2a7de9b75501cd2d6eab4966de311198ca5c11164ca1d7b3734fefb121ce25",
+    "checkpoint_frentes/__main__.py": "553ae6db3cb4a0a23d6a9d4ce3654546541b5c219f2d4190105900ed192d449b",
+    "checkpoint_frentes/ckpt.py": "6b59a953b8b4ab4acb5661ee4f550223ab7d2860c530fcd29e21687833b51726",
+    "scripts/passo_testes.py": "7ac87b0c93f338f9cfa698a244b3d45da9c17e939edb5c37e54a076404e2cae8",
+    "testes/test_ckpt.py": "15f00f6ae8f30f88e376df74b2fd45aa04cde434d2437260e58eae20dc6de28e"
+   },
+   "key": "e6c4412ee3828b41efc9aa5d0142e30309d80ec6cb946e0e20601ff57a048869",
+   "outputs": {
+    "resultados/testes.json": "99531a745b0c8264bca68f5dc0e3f071d135a91bd65394d1d03c5f30df543e38"
+   }
+  },
+  "06_caos": {
+   "duration_s": 78.0543,
+   "finished_at": 1797264220.045991,
+   "inputs": {
+    "checkpoint_frentes/__init__.py": "6a2a7de9b75501cd2d6eab4966de311198ca5c11164ca1d7b3734fefb121ce25",
+    "checkpoint_frentes/__main__.py": "553ae6db3cb4a0a23d6a9d4ce3654546541b5c219f2d4190105900ed192d449b",
+    "checkpoint_frentes/ckpt.py": "6b59a953b8b4ab4acb5661ee4f550223ab7d2860c530fcd29e21687833b51726",
+    "resultados/testes.json": "99531a745b0c8264bca68f5dc0e3f071d135a91bd65394d1d03c5f30df543e38",
+    "scripts/passo_caos.py": "fc5b3c14d71f99c67235760bc56d5626c48d3edb4f07af3f200dd8016b19d846",
+    "testes/caos.py": "759de56a04b83de1b1518aea97d074e481f3dc0dc2b34fafc5f428c9c4306366",
+    "testes/caos_worker.py": "75f8d2ef9bbf01417237c4e5011a3f2ec0900c5748a9abd86566b2751d97f193"
+   },
+   "key": "ee83405a77180e5ea4c7bf8403fa1c5c4bb4aa046b81f83de2d6033024ec0a1f",
+   "outputs": {
+    "resultados/caos_report.json": "b1cbfff6467e8ffe9cd074387cc27b51bed2c6abf1a6f51c89a7461a9cf341e3"
+   }
+  },
+  "07_docs": {
+   "duration_s": 0.0,
+   "finished_at": 1797264236.780201,
+   "inputs": {
+    "out/exemplo.json": "759942b94845b3af9bc9525e968bf864ca1052bb3fc452cf849bb5c879451d1b",
+    "resultados/caos_report.json": "b1cbfff6467e8ffe9cd074387cc27b51bed2c6abf1a6f51c89a7461a9cf341e3",
+    "resultados/testes.json": "99531a745b0c8264bca68f5dc0e3f071d135a91bd65394d1d03c5f30df543e38"
+   },
+   "key": "53ccdc7688175da266d2c33ee6602c1e5889bddf2149f4c997e6971734a83323",
+   "manual": true,
+   "note": "numeros finais do caos + colisao front.json-brief",
+   "outputs": {
+    "README.md": "3ae73f36b8443788e9b0eee7c193bfadd8362e0915a1c662a8cf1771964a7a1a",
+    "RELATORIO.md": "b4b0ef3a9210c92d61b7d4f8ec523a348dc9d7ab3bd88a914184d065e5a3a602"
+   }
+  },
+  "08_manifesto": {
+   "duration_s": 2.3323,
+   "finished_at": 1797264242.670726,
+   "inputs": {
+    "README.md": "3ae73f36b8443788e9b0eee7c193bfadd8362e0915a1c662a8cf1771964a7a1a",
+    "RELATORIO.md": "b4b0ef3a9210c92d61b7d4f8ec523a348dc9d7ab3bd88a914184d065e5a3a602",
+    "checkpoint_frentes/__init__.py": "6a2a7de9b75501cd2d6eab4966de311198ca5c11164ca1d7b3734fefb121ce25",
+    "checkpoint_frentes/__main__.py": "553ae6db3cb4a0a23d6a9d4ce3654546541b5c219f2d4190105900ed192d449b",
+    "checkpoint_frentes/ckpt.py": "6b59a953b8b4ab4acb5661ee4f550223ab7d2860c530fcd29e21687833b51726",
+    "front.json": "58723edc33068db668cedac3d5e824cbe64ed88a69602d0da64d93c2ea8cc4dd",
+    "out/exemplo.json": "759942b94845b3af9bc9525e968bf864ca1052bb3fc452cf849bb5c879451d1b",
+    "out/fontes.json": "2eb166cafb7f85ff187f2f51d0a1c463f5144b5f7a5233a88506f94240b0d4d5",
+    "resultados/caos_report.json": "b1cbfff6467e8ffe9cd074387cc27b51bed2c6abf1a6f51c89a7461a9cf341e3",
+    "resultados/testes.json": "99531a745b0c8264bca68f5dc0e3f071d135a91bd65394d1d03c5f30df543e38",
+    "scripts/exemplo_etapa.py": "244f51c4bd35a554d4d8c5461dd5c40f97dedbfdb99d321defdf9a82ffbba1c6",
+    "scripts/passo_caos.py": "fc5b3c14d71f99c67235760bc56d5626c48d3edb4f07af3f200dd8016b19d846",
+    "scripts/passo_exemplo.py": "b38e9a7f28fda7f1024db3b2d9d883601c4915f0c48ff190361c878a736e906f",
+    "scripts/passo_fontes.py": "dade3342f2eb12d27fd635839d13fc17825f4c061cfb58e757e10c6124606a17",
+    "scripts/passo_manifesto.py": "301e125a75d8e9022951a3f5b56cb5e83dea33cbebedf31a5a3889b8ac2c8f5e",
+    "scripts/passo_testes.py": "7ac87b0c93f338f9cfa698a244b3d45da9c17e939edb5c37e54a076404e2cae8",
+    "templates/front-corpo.json": "bbc850940c6f1739dc595199272d922b34c50f33a2be5d4287f56904d6533ffa",
+    "templates/front-infra.json": "a03917f5b05854005a0844f4fdc54a523355fe3a7248cda6ce90f1ec434a67a3",
+    "templates/registro_exemplo.py": "736b2222aecd29fd4005adcf0345c1b35ad73d01941287d6cb62b2afcd7dbd36",
+    "testes/caos.py": "759de56a04b83de1b1518aea97d074e481f3dc0dc2b34fafc5f428c9c4306366",
+    "testes/caos_worker.py": "75f8d2ef9bbf01417237c4e5011a3f2ec0900c5748a9abd86566b2751d97f193",
+    "testes/test_ckpt.py": "15f00f6ae8f30f88e376df74b2fd45aa04cde434d2437260e58eae20dc6de28e"
+   },
+   "key": "b9f05b45740f98b75dc008ea407d3f6e1c7cb95644793d3478e72a7d911443a6",
+   "outputs": {
+    "MANIFESTO.json": "4e198984168db915866434e76fcdad8e4fb05f500140cfc14b6cfb2409f14109"
+   }
+  }
+ },
+ "current_step": null,
+ "front_id": "infra-checkpoint-frentes-2026-12-14",
+ "next_step": null,
+ "params": {
+  "decisao": "Lucas 2026-12-14 12:51 — checkpoint por frente ja",
+  "versao_produto": "0.0.10"
+ },
+ "schema": "ckpt-frentes/1",
+ "seq": 30,
+ "spec_hash": "7927e00899e199dc466c90fde20dc4b76e45110e1f3a531a938f87c59eb6ec7c",
+ "status": "done",
+ "steps_declared": [
+  "01_fontes",
+  "02_biblioteca",
+  "03_templates",
+  "04_exemplo",
+  "05_testes",
+  "06_caos",
+  "07_docs",
+  "08_manifesto"
+ ],
+ "updated_at": 1797264242.871093
+}

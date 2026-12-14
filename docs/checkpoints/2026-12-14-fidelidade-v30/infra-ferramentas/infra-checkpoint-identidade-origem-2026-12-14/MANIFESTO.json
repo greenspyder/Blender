@@ -1,0 +1,22 @@
+{
+ "frente": "infra-checkpoint-identidade-origem-2026-12-14",
+ "arquivos": {
+  "BRIEF.json": "f2da651110473256f65da69a223668a3a02669dcc217447b5d1b613d73c0be6c",
+  "front.json": "d6c248ce4e0ae982a98f28ba04c3f6a076db7611da457fb0056e0aaf96594dcb",
+  "BRIEF_DECISAO_DESTINO_IDENTIDADE.md": "48136c19cac1b1bf67e143e7bf071cf62b1e876436936ac41ea26d0594c10a11",
+  "RECEITA_ADOCAO_KIT_V2_ATUALIZADA.md": "6665182a5ac4960577ecd43aad93d9dd782b46e21ecd035ac040739f89619497",
+  "RELATORIO.md": "c037352538465cb5ccfb0eb2181aa865c1f3bce9233499bfbea7671321d9999f",
+  "scripts/passo_fontes.py": "2811c3b467627dc3b36da31a357af4f1ec05fc3c99c29177744852caf404783a",
+  "scripts/gerar_frente_v3.py": "36b951e9ab4d28d90ec429b7a1e674ba6bb91276906d66ee9b975228dec8ffed",
+  "scripts/passo_ensaio_opcoes.py": "64ffe468faf1aca0f26d1bb423c7b6db161f1a13bbdcddf743a11a6a9f3934de",
+  "scripts/passo_regressao.py": "aff0a7e71210c3b750365fe61197ada41c118113cd762f0590e3324d16cfda85",
+  "scripts/passo_manifesto.py": "99a8415a992bed1f0bcea874fd0558a58eda79223c0677189aa7e8655130c62a",
+  "pacote-simulado/ORIGEM.json": "8d0caa0d6dd1728a7117437c930097de4774d97af27cf0b923c4dfd77438fc9f",
+  "pacote-simulado/README_IDENTIDADE.md": "6693a549a9ab6eaa20427e7cbe00a7f809129824f3916caefc3f698174632652",
+  "out/fontes.json": "14cf7c14893779958bcd1ec1c6451eb5cf2c50d2824e1229daaf1691579fcaea",
+  "out/implementacao.md": "a4e9648c986999e612c37b5fed08fb37507bb5d12c2303fa919ee1411e83799b",
+  "resultados/ensaio_opcoes.json": "274dcdfbd8f1e08ffe0d7308efe99ccccbbcecfaf93c874612e8ae3c4f8717ae",
+  "resultados/regressao.json": "14ab09c91d332157393b11843a0d0aa3d879ff95b947c3b13f8b638bdfb96c00"
+ },
+ "nota": "estado vivo (checkpoint.json/DONE/eventos) fora; conferir sha256 de cada arquivo"
+}

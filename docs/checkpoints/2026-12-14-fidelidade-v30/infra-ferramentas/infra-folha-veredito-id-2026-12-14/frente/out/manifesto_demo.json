@@ -1,0 +1,48 @@
+{
+ "package_id": "infra3-demo-sintetica",
+ "sem_roupa": true,
+ "hide": [
+  "dress_001*",
+  "panties_001*"
+ ],
+ "vistas": [
+  "frente",
+  "costas"
+ ],
+ "titulo": "FOLHA DEMO SINTÉTICA — figura procedural, NÃO é print do jogo",
+ "subtitulo": "sem equivalente direto no V30 (declarado): demonstra folha/veredito/ID; uso real exige V30 lado a lado na mesma pose/enquadramento",
+ "referencia": {
+  "frente": {
+   "image": "/home/hatch/workspace/scratch/infra-folha-veredito-id-2026-12-14/frente/imgs/ref_frente.png",
+   "id": "/home/hatch/workspace/scratch/infra-folha-veredito-id-2026-12-14/frente/imgs/ref_frente.id.png",
+   "sem_equivalente_declarado": true,
+   "motivo_sem_equivalente": "demo sintética: sem frame V30 equivalente"
+  }
+ },
+ "variantes": {
+  "antes": {
+   "frente": {
+    "image": "/home/hatch/workspace/scratch/infra-folha-veredito-id-2026-12-14/frente/imgs/antes_frente.png",
+    "id": "/home/hatch/workspace/scratch/infra-folha-veredito-id-2026-12-14/frente/imgs/antes_frente.id.png"
+   },
+   "costas": {
+    "image": "/home/hatch/workspace/scratch/infra-folha-veredito-id-2026-12-14/frente/imgs/antes_costas.png",
+    "id": "/home/hatch/workspace/scratch/infra-folha-veredito-id-2026-12-14/frente/imgs/antes_costas.id.png"
+   }
+  },
+  "depois": {
+   "frente": {
+    "image": "/home/hatch/workspace/scratch/infra-folha-veredito-id-2026-12-14/frente/imgs/depois_frente.png",
+    "id": "/home/hatch/workspace/scratch/infra-folha-veredito-id-2026-12-14/frente/imgs/depois_frente.id.png"
+   },
+   "costas": {
+    "image": "/home/hatch/workspace/scratch/infra-folha-veredito-id-2026-12-14/frente/imgs/depois_costas.png",
+    "id": "/home/hatch/workspace/scratch/infra-folha-veredito-id-2026-12-14/frente/imgs/depois_costas.id.png"
+   }
+  }
+ },
+ "top_k": 3,
+ "sem_referencia_declarado": {
+  "costas": "vista sem equivalente na referência desta demo (C4)"
+ }
+}
