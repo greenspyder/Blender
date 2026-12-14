@@ -1,0 +1,149 @@
+{
+ "clausula": "Validacao SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do video ou declarar sem equivalente direto; print isolado nao basta; portao max_local; Lucas/PC/S25 portao final.",
+ "hide_normativo": "so dress_001*+panties_001*; nunca body_010* (DIAG com body_010 oculto nao e validacao normativa)",
+ "v21_conferencia": {
+  "RELATORIO.md": {
+   "esperado": "da88cdfbebdf39b2116e75a0f6c98524fcffded2fe76e67d1bd605032393ce4f",
+   "medido": "da88cdfbebdf39b2116e75a0f6c98524fcffded2fe76e67d1bd605032393ce4f",
+   "ok": true
+  },
+  "MANIFESTO.sha256": {
+   "esperado": "366207d00009dd71684d65a0dfd26c247dd1bc463c866764320d36c29fff558e",
+   "medido": "366207d00009dd71684d65a0dfd26c247dd1bc463c866764320d36c29fff558e",
+   "ok": true
+  },
+  "checkpoint.json": {
+   "esperado": "af7fda27dcdf19e36943351438425d8e4550d0cbbb97fe505a95dc457f2a3f9a",
+   "medido": "af7fda27dcdf19e36943351438425d8e4550d0cbbb97fe505a95dc457f2a3f9a",
+   "ok": true
+  },
+  "DONE": {
+   "esperado": "00a5e7cc12924c414c0c6b4691b88fa43e3adb262d0f1fba850d0c41cf469984",
+   "medido": "00a5e7cc12924c414c0c6b4691b88fa43e3adb262d0f1fba850d0c41cf469984",
+   "ok": true
+  },
+  "BRIEF.json": {
+   "esperado": "5e2e6204cb2f3b586cd7eeb19e5600b35c2e1c35a4634c6be077f13e03ee90c5",
+   "medido": "5e2e6204cb2f3b586cd7eeb19e5600b35c2e1c35a4634c6be077f13e03ee90c5",
+   "ok": true
+  },
+  "front.json": {
+   "esperado": "e22925176b89f01549584624b3420459aab8783faf7c7da60752e110b013bc43",
+   "medido": "e22925176b89f01549584624b3420459aab8783faf7c7da60752e110b013bc43",
+   "ok": true
+  },
+  "out/guarda.json": {
+   "esperado": "57f1fd660ba898e26728d724a861d2b7a2a0c586100c5f3cd830509a746d5d32",
+   "medido": "57f1fd660ba898e26728d724a861d2b7a2a0c586100c5f3cd830509a746d5d32",
+   "ok": true
+  },
+  "out/decisao_v21.json": {
+   "esperado": "3187a11de5dad042fa2ffa3d83d63b3211fadc7da28f2f748b3f80b249c5d983",
+   "medido": "3187a11de5dad042fa2ffa3d83d63b3211fadc7da28f2f748b3f80b249c5d983",
+   "ok": true
+  },
+  "out/contrato_v21.md": {
+   "esperado": "d3ec5acf0d904fc50fce2975311643a95dc055c1b6dc4c88567787d715671a4f",
+   "medido": "d3ec5acf0d904fc50fce2975311643a95dc055c1b6dc4c88567787d715671a4f",
+   "ok": true
+  },
+  "out/navel_mask_uniforms.gdshaderinc": {
+   "esperado": "5caf288db26874e3deaa8230105dcd4b2d3df437ae6071575f5a9672335da855",
+   "medido": "5caf288db26874e3deaa8230105dcd4b2d3df437ae6071575f5a9672335da855",
+   "ok": true
+  },
+  "scripts/decisao_v21.py": {
+   "esperado": "a14019862c5b8fd908dd94ddadc36dc63636319b891b9d70909a94411b5429e4",
+   "medido": "a14019862c5b8fd908dd94ddadc36dc63636319b891b9d70909a94411b5429e4",
+   "ok": true
+  },
+  "sheets/folha_v2_referencia.png": {
+   "esperado": "b3b322579aeee4a570b1b70beaba211207cce4ee8e86c77eaac79f3ec6bbd61f",
+   "medido": "b3b322579aeee4a570b1b70beaba211207cce4ee8e86c77eaac79f3ec6bbd61f",
+   "ok": true
+  }
+ },
+ "v21_manifesto": "14/14",
+ "versoes_mais_novas": {
+  "corpo-unificado": "corpo-unificado-v11-2026-12-14",
+  "barriga-umbigo": "barriga-umbigo-v20-2026-12-14",
+  "titjob-squeeze": "titjob-squeeze-v45-2026-12-14"
+ },
+ "frentes": {
+  "corpo-unificado-v11-2026-12-14": {
+   "dir": "/home/hatch/workspace/scratch/corpo-unificado-v11-2026-12-14",
+   "RELATORIO": [],
+   "RELATORIO_sha256": null,
+   "MANIFESTO": [],
+   "MANIFESTO_sha256": null,
+   "manifesto_conferencia": null,
+   "folhas_sheets": [],
+   "DONE": false,
+   "DONE_sha256": null,
+   "checkpoint": true,
+   "checkpoint_sha256": "7ea82e55c806455c913cc383762e4813d39c8ea95904ab07060064f24e564bc6",
+   "glbs": [
+    "proj/penis_G.glb",
+    "proj/v11_unificado.glb"
+   ],
+   "glbs_n": 2,
+   "glbs_sha256": {
+    "proj/penis_G.glb": "8c7a74e11c441595382fca20b5fe813fef2af9b84f327132fb08942adba15f43",
+    "proj/v11_unificado.glb": "f18f018a72d6ef445980e3f023794fbadf1b356cb989d43f0d526579c3df677f"
+   },
+   "trio_fechado": false
+  },
+  "barriga-umbigo-v20-2026-12-14": {
+   "dir": "/home/hatch/workspace/scratch/barriga-umbigo-v20-2026-12-14",
+   "RELATORIO": [],
+   "RELATORIO_sha256": null,
+   "MANIFESTO": [],
+   "MANIFESTO_sha256": null,
+   "manifesto_conferencia": null,
+   "folhas_sheets": [],
+   "DONE": false,
+   "DONE_sha256": null,
+   "checkpoint": false,
+   "checkpoint_sha256": null,
+   "glbs": [],
+   "glbs_n": 0,
+   "glbs_sha256": {},
+   "trio_fechado": false
+  },
+  "titjob-squeeze-v45-2026-12-14": {
+   "dir": "/home/hatch/workspace/scratch/titjob-squeeze-v45-2026-12-14",
+   "RELATORIO": [],
+   "RELATORIO_sha256": null,
+   "MANIFESTO": [],
+   "MANIFESTO_sha256": null,
+   "manifesto_conferencia": null,
+   "folhas_sheets": [],
+   "DONE": false,
+   "DONE_sha256": null,
+   "checkpoint": true,
+   "checkpoint_sha256": "e9f078e8831bf6e608bbb0dbf667b90f90fed6d35a49c16f0a678eb67fbdc352",
+   "glbs": [],
+   "glbs_n": 0,
+   "glbs_sha256": {},
+   "trio_fechado": false
+  }
+ },
+ "godot_rodando_n": 3,
+ "godot_rodando": [
+  {
+   "pid": 77887,
+   "cmd": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_v11.gd -- variant=nd10"
+  },
+  {
+   "pid": 81590,
+   "cmd": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path . --resolution 720x720 --script res://render_v19.gd -- --mode=fases --cand=V19C --pref"
+  },
+  {
+   "pid": 86292,
+   "cmd": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --rendering-driver opengl3 --script res://render_perna.gd -- cage=res://cage_pern"
+  }
+ ],
+ "trio_final_fechado": false,
+ "glb_unico_corpo_unificado": false,
+ "decisao": "OFFLINE: trio final nao fechado por RELATORIO/MANIFESTO/DONE hash integral e/ou fila Godot ocupada e/ou sem GLB unico, competindo prioridades (perna/bracos/maos/rosto/nadegas-domo); snapshot unico sem polling, nenhum Godot lancado/compilado, nenhum GLB empilhado, dose nao presumida; entrega = decidir_v22 (qualificador embutido prefixo/sufixo-l-r + base/tip fora + folha v22 sem vestida/comroupa/isolada/semv30/censurada/borrada + fold separador nao-canonico/sufixo Blender .NNN/parenteses) + contrato v22"
+}
