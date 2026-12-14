@@ -1,0 +1,49 @@
+{
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "snapshot_digest": "a92e07876bc2f08658190299737ef636b868ce7ab0994f6bf61b493168f14f6b",
+ "snapshot_capturado_em_utc": "2026-12-14T19:08:13.777814+00:00",
+ "liberado": false,
+ "motivos_bloqueio": [
+  "bracos_v7: sem RELATORIO da versao",
+  "bracos_v7: sem DONE",
+  "bracos_v7: sem MANIFESTO",
+  "bracos_v7: sem folha .png fechada no manifesto (folha/sheets, hash conferindo, nao-vazia)",
+  "maos_v16: sem RELATORIO da versao",
+  "maos_v16: sem DONE",
+  "maos_v16: sem MANIFESTO",
+  "maos_v16: sem folha .png fechada no manifesto (folha/sheets, hash conferindo, nao-vazia)",
+  "unificado_v11: sem RELATORIO da versao",
+  "unificado_v11: sem DONE",
+  "unificado_v11: sem MANIFESTO",
+  "unificado_v11: sem folha .png fechada no manifesto (folha/sheets, hash conferindo, nao-vazia)",
+  "fila ocupada: 5 processo(s) Godot em /proc"
+ ],
+ "dose": [
+  0,
+  0.5,
+  1
+ ],
+ "h_m": [
+  0.01,
+  0.02
+ ],
+ "zoom": [
+  "x=0",
+  "x=+h/2",
+  "x=-h/2"
+ ],
+ "candidatos": "cubico padrao; cp50 so se zoom x=0 mostrar vinco e x=-h/2 limpo; quintico ref; centro-plano puro nao (vinco desloca, v36)",
+ "hide_somente": [
+  "dress_001*",
+  "panties_001*"
+ ],
+ "nunca_hide": [
+  "body_010*"
+ ],
+ "folha": "V30 lado a lado sem roupa mesma pose/enquadramento ou sem equivalente direto declarado",
+ "max_local": "remedido com e sem blend (nao reusar provisorio)",
+ "mtime": "conferir render x GLB x .scn (render mais novo)",
+ "anti_toctou": "verificar(snapshot_digest) identico imediatamente antes de cada Godot; divergiu, abortar sem nova autorizacao",
+ "dose_q18_tdose_h_peso": "abertos, nao presumidos/adotados",
+ "decisao": "BLOQUEADO no snapshot unico: offline, sem compilar/renderizar/adotar, sem polling"
+}

@@ -1,0 +1,37 @@
+{
+ "anti_toctou": "se um snapshot futuro liberar: verificar(digest) com digest IDENTICO e ainda liberado imediatamente antes de CADA Godot; divergiu (trio/fila/shader mexeu) = abortar, sem nova autorizacao implicita; snapshot velho nunca autoriza estado novo (teste 11/11)",
+ "base_v36": {
+  "DONE": "fc44fc23b2293e10979c2f21ed21d85a5a737c98696f2d6047f39c94289fabf9",
+  "MANIFESTO_V36.txt": "8512f72dd42e8aab758162dfe5dcdae48b38ed9fdb705f5ad79d5ace032894c7",
+  "RELATORIO_V36.md": "1521dee8f810ddabaf9a6885db439bf3894c98764f18381a221af39c5c3c4751",
+  "checkpoint.json": "8dc1c5e16f3b731c1f10d68d46b1fa2d8cc531d3a82a5ebea7c71654a262d4a3",
+  "contrato_v36.json": "b0402e64075cea2839b0b0b5f08295b47d2674948debd6b2c86497fdd207f0ec"
+ },
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "condicao": "snapshot UNICO v37 (scripts/guarda_snapshot_v37.py capturar) liberado: trio bracos v7/maos v16/unificado v11 fechado hash+folha E fila livre E leitura dupla consistente; NESTA frente o snapshot a92e07876bc2f08658190299737ef636b868ce7ab0994f6bf61b493168f14f6b (2026-12-14T19:08:13.777814+00:00) esta BLOQUEADO (trio sem RELATORIO da versao/DONE/MANIFESTO/folha fechada; fila 5 Godot), logo nao autoriza nada mesmo se o trio fechar depois -- liberacao exige snapshot novo em frente nova, sem polling nem re-checagem nesta frente",
+ "sem": "integracao/commit/push/adocao; H16 perfeito disp0 nao iterar; cap/bico tL rejeitado fora; vestido ok; dose/Q18/tdose/h/peso abertos nao presumidos; nao competir prioridades perna/bracos/maos/rosto/circulo preto",
+ "sequencia": [
+  "indent real H16 (palma/dedos do trio fechado) antes de empilhar GLB/decurl",
+  "um Godot/projeto via /proc, nunca pkill amplo; verificar(digest) antes de cada Godot",
+  "shader so body.011/titjob_OH; reimport/mtime; compilar original+cubico+quintico+centroplano a=0/0.5/1 (blend_cp_mix), cubico candidato padrao, cp50 so se zoom x=0 mostrar vinco e x=-h/2 limpo",
+  "compilar dose 0/0.5/1 h=0.01/0.02, grep SCRIPT ERROR/shader error",
+  "render SEM ROUPA hide somente dress_001*+panties_001*, nunca body_010* (mantido, nunca normativo)",
+  "frontal V30 mesma pose/enquadramento + perfil + zoom x=0 e x=+-h/2, folha lado a lado ou sem equivalente direto declarado",
+  "olhar/julgar manual; max_local remedido com e sem blend; conferir mtime render x GLB x .scn; Lucas/PC/S25 portao final"
+ ],
+ "shaders": {
+  "squeeze_v37.gdshader": "d9a60262e856c6551feb910a78e428cc1d4bcc83b8a211b06aefa7eac6c28f06",
+  "squeeze_v37_blend.gdshader": "939b4b7d562fe5e791fe5d5a6d2927893b041022162cd7bfe6d9de34df1ce30d",
+  "squeeze_v37_centroplano.gdshader": "d723a64094bcb6efc03f76f26f74d5ab928f20ca38d8eacd59a543f8780fd551",
+  "squeeze_v37_quintico.gdshader": "b957797cb6bbb4ed6b9f3634d60dae69f70db1f59beadf6a3a026a359d86cd90"
+ },
+ "snapshot_v37": {
+  "capturado_em_utc": "2026-12-14T19:08:13.777814+00:00",
+  "digest": "a92e07876bc2f08658190299737ef636b868ce7ab0994f6bf61b493168f14f6b",
+  "leitura_consistente": true,
+  "liberado": false,
+  "out/contrato_render_v37.json": "f27c8ad08141cd6d6fd079b42f119c9189aae4cd5339346e755bf39aa8406ce2",
+  "out/snapshot_v37.json": "addc26a16b7466824113d4bbd75e9531636309fe039514c3ffb2430057b07218",
+  "out/testes_snapshot_v37.json": "b98e46782160eccb85505f44b05f11ecfcd8ac84a59ed550ff8e039cd33e2f11"
+ }
+}

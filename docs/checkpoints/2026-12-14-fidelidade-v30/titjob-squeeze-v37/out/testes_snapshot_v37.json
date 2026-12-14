@@ -1,0 +1,62 @@
+{
+ "testes": [
+  {
+   "teste": "liberado_sintetico",
+   "ok": true,
+   "detalhe": "digest=bb6fd60564ded1093b67f82ef2096e9c1c790866269dc8017d723a658449d6dd"
+  },
+  {
+   "teste": "determinismo_digest",
+   "ok": true,
+   "detalhe": "mesmo conteudo, mesmo digest (capturado_em fora do digest)"
+  },
+  {
+   "teste": "touch_only_nao_invalida",
+   "ok": true,
+   "detalhe": "mtime fora do digest; conteudo identico autoriza"
+  },
+  {
+   "teste": "mutacao_relatorio_rejeitada",
+   "ok": true,
+   "detalhe": "motivos=['bracos_v7: MANIFESTO_V7.txt: hash nao confere: RELATORIO_V7.md']"
+  },
+  {
+   "teste": "mutacao_folha_rejeitada",
+   "ok": true,
+   "detalhe": "motivos=['maos_v16: MANIFESTO_V16.txt: hash nao confere: sheets/folha_v30_lado_a_lado.png', 'maos_v16: sem folha .png fechada no manifesto (folha/sheets, hash conferindo, nao-vazia)']"
+  },
+  {
+   "teste": "done_adulterado_rejeitado",
+   "ok": true,
+   "detalhe": "motivos=['unificado_v11: DONE nao contem sha256 do checkpoint.json']"
+  },
+  {
+   "teste": "fila_ocupada_bloqueia",
+   "ok": true,
+   "detalhe": "motivos=['fila ocupada: 1 processo(s) Godot em /proc']"
+  },
+  {
+   "teste": "leitura_rasgada_invalida",
+   "ok": true,
+   "detalhe": "motivos=['bracos_v7: MANIFESTO_V7.txt: hash nao confere: RELATORIO_V7.md', 'leitura rasgada: estado mudou durante a captura (passa1 != passa2), snapshot invalido']"
+  },
+  {
+   "teste": "aba_limite_declarado",
+   "ok": true,
+   "detalhe": "mutacao-e-restauracao entre passas NAO detectada (limite honesto, nao ganho)"
+  },
+  {
+   "teste": "folha_fora_manifesto_bloqueia",
+   "ok": true,
+   "detalhe": "motivos=['bracos_v7: sem folha .png fechada no manifesto (folha/sheets, hash conferindo, nao-vazia)', 'maos_v16: sem folha .png fechada no manifesto (folha/sheets, hash conferindo, nao-vazia)', 'unificado_v11: sem folha .png fechada no manifesto (folha/sheets, hash conferindo, nao-vazia)']"
+  },
+  {
+   "teste": "snapshot_velho_nao_autoriza_apos_fechar",
+   "ok": true,
+   "detalhe": "fechou depois: liberado no estado novo, mas digest velho rejeitado; exige snapshot novo/frente nova, sem polling"
+  }
+ ],
+ "ok": 11,
+ "total": 11,
+ "nota": "sintetico em tmp; trio real so no snapshot unico"
+}

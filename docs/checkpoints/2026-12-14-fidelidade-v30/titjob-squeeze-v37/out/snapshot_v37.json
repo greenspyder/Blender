@@ -1,0 +1,118 @@
+{
+ "guarda": "v37 snapshot unico anti-TOCTOU (leitura dupla, digest canonico de conteudo, decisao vinculada)",
+ "capturado_em_utc": "2026-12-14T19:08:13.777814+00:00",
+ "capturado_em_epoch": 1797275293.777844,
+ "leitura_consistente": true,
+ "trio": {
+  "bracos_v7": {
+   "existe": true,
+   "relatorios": [],
+   "relatorio_ok": [],
+   "done": {
+    "existe": false,
+    "sha256": null,
+    "bytes": null
+   },
+   "checkpoint": {
+    "existe": true,
+    "sha256": "bddffc1fac0ac0ce6ea479f50a76d625e60814ad2e0bbea4d05a64838bf07373"
+   },
+   "checkpoint_done_confere": false,
+   "manifestos": [],
+   "folhas_fechadas": [],
+   "fechou_hash_folha": false,
+   "motivos": [
+    "sem RELATORIO da versao",
+    "sem DONE",
+    "sem MANIFESTO",
+    "sem folha .png fechada no manifesto (folha/sheets, hash conferindo, nao-vazia)"
+   ]
+  },
+  "maos_v16": {
+   "existe": true,
+   "relatorios": [],
+   "relatorio_ok": [],
+   "done": {
+    "existe": false,
+    "sha256": null,
+    "bytes": null
+   },
+   "checkpoint": {
+    "existe": false,
+    "sha256": null
+   },
+   "checkpoint_done_confere": null,
+   "manifestos": [],
+   "folhas_fechadas": [],
+   "fechou_hash_folha": false,
+   "motivos": [
+    "sem RELATORIO da versao",
+    "sem DONE",
+    "sem MANIFESTO",
+    "sem folha .png fechada no manifesto (folha/sheets, hash conferindo, nao-vazia)"
+   ]
+  },
+  "unificado_v11": {
+   "existe": true,
+   "relatorios": [],
+   "relatorio_ok": [],
+   "done": {
+    "existe": false,
+    "sha256": null,
+    "bytes": null
+   },
+   "checkpoint": {
+    "existe": true,
+    "sha256": "7ea82e55c806455c913cc383762e4813d39c8ea95904ab07060064f24e564bc6"
+   },
+   "checkpoint_done_confere": false,
+   "manifestos": [],
+   "folhas_fechadas": [],
+   "fechou_hash_folha": false,
+   "motivos": [
+    "sem RELATORIO da versao",
+    "sem DONE",
+    "sem MANIFESTO",
+    "sem folha .png fechada no manifesto (folha/sheets, hash conferindo, nao-vazia)"
+   ]
+  }
+ },
+ "trio_fechou_hash_folha": false,
+ "proprio_sha256": {
+  "squeeze_v37.gdshader": "d9a60262e856c6551feb910a78e428cc1d4bcc83b8a211b06aefa7eac6c28f06",
+  "squeeze_v37_blend.gdshader": "939b4b7d562fe5e791fe5d5a6d2927893b041022162cd7bfe6d9de34df1ce30d",
+  "squeeze_v37_quintico.gdshader": "b957797cb6bbb4ed6b9f3634d60dae69f70db1f59beadf6a3a026a359d86cd90",
+  "squeeze_v37_centroplano.gdshader": "d723a64094bcb6efc03f76f26f74d5ab928f20ca38d8eacd59a543f8780fd551",
+  "receita_base_v30.json": "9f10982e778b6030b4758d6d367f680c59cc610f1c6695b7477d7b3bf856167b"
+ },
+ "proprio_ok": true,
+ "fila": {
+  "godot_procs": 5,
+  "godot_scripts": [
+   "res://render_rosto_v3.gd",
+   "res://render_v18.gd",
+   "res://render_v6.gd",
+   "res://tools_costura/harness.gd",
+   "res://tools_proto16/harness.gd"
+  ]
+ },
+ "fila_livre": false,
+ "digest": "a92e07876bc2f08658190299737ef636b868ce7ab0994f6bf61b493168f14f6b",
+ "liberado_compilar_renderizar": false,
+ "motivos_bloqueio": [
+  "bracos_v7: sem RELATORIO da versao",
+  "bracos_v7: sem DONE",
+  "bracos_v7: sem MANIFESTO",
+  "bracos_v7: sem folha .png fechada no manifesto (folha/sheets, hash conferindo, nao-vazia)",
+  "maos_v16: sem RELATORIO da versao",
+  "maos_v16: sem DONE",
+  "maos_v16: sem MANIFESTO",
+  "maos_v16: sem folha .png fechada no manifesto (folha/sheets, hash conferindo, nao-vazia)",
+  "unificado_v11: sem RELATORIO da versao",
+  "unificado_v11: sem DONE",
+  "unificado_v11: sem MANIFESTO",
+  "unificado_v11: sem folha .png fechada no manifesto (folha/sheets, hash conferindo, nao-vazia)",
+  "fila ocupada: 5 processo(s) Godot em /proc"
+ ],
+ "anti_toctou": "bloqueado nao autoriza mesmo se fechar depois (snapshot novo/frente nova, sem polling); liberado so com verificar(digest) identico imediatamente antes de cada Godot"
+}
