@@ -1,0 +1,93 @@
+{
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "metodo": "espelho numerico CPU das formulas do shader (copia byte-identica d9a60262); SEM Godot/render; dose 0/0.5/1.0 so comparacao, dose/Q18/tdose abertos",
+ "grade_densa_dose1": {
+  "pontos": 414807,
+  "x_m": [
+   -0.2,
+   0.2
+  ],
+  "y_m": [
+   0.4,
+   0.95
+  ],
+  "z_m": [
+   0.0,
+   0.36
+  ],
+  "max_disp_mm": 22.557,
+  "argmax_xyz_m": [
+   -0.072,
+   0.71,
+   0.32
+  ],
+  "pontos_acima_5mm_pct": 25.27,
+  "strip_max": 0.6
+ },
+ "jacobiano_e4mm_dose1": {
+  "frobenius_max": 0.4006,
+  "argmax_xyz_m": [
+   0.084,
+   0.6,
+   0.32
+  ],
+  "nota": "gradiente do campo; <1 = sem dobra local do campo em si; NAO e max_local da malha"
+ },
+ "continuidade_x0_dose1": {
+  "1e-06": {
+   "salto_max_mm": 1.1731,
+   "em_y_z_m": [
+    0.63,
+    0.29
+   ]
+  },
+  "0.001": {
+   "salto_max_mm": 1.1961,
+   "em_y_z_m": [
+    0.63,
+    0.29
+   ]
+  }
+ },
+ "dose0_erro_max_mm": 0.0,
+ "linearidade_dose_erro_max_mm": 0.0,
+ "apices_dose1_vs_receita": {
+  "L": {
+   "espelho_mm": [
+    -4.13,
+    6.34,
+    10.34
+   ],
+   "receita_mm": [
+    -3.1,
+    4.9,
+    10.2
+   ],
+   "diff_max_mm": 1.44
+  },
+  "R": {
+   "espelho_mm": [
+    4.23,
+    6.71,
+    11.6
+   ],
+   "receita_mm": [
+    6.6,
+    10.1,
+    5.1
+   ],
+   "diff_max_mm": 6.5
+  }
+ },
+ "equivalencia_herdada_v30": {
+  "diff_max_mm_dose1_body011": 0.00038,
+  "nota": "herdada, nao remedida"
+ },
+ "max_local_provisorio_herdado_v30": {
+  "dose1": 9.69,
+  "dose0.5": 4.85,
+  "nota": "provisorio eixo v29; remediar no frame real"
+ },
+ "compilou_no_godot": false,
+ "renderizou": false
+}
