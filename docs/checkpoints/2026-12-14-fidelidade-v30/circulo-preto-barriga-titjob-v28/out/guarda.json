@@ -1,0 +1,145 @@
+{
+ "clausula": "Validacao SEM ROUPA de verdade, casaco oculto quando julgamento Lucas declarar; vista de julgamento legivel e afastada mostrando a parte (circulo: barriga frontal afastada legivel na titjob sem casaco cobrindo, zoom so complemento, render que nao mostra a parte nao conta); V30 lado a lado com o jogo na mesma pose/enquadramento do video ou declarar sem equivalente direto; print isolado nao basta; portao max_local; Lucas/PC/S25 portao final.",
+ "hide_normativo": "so dress_001*+panties_001*; nunca body_010* no hide normativo; casaco body_010 oculto na vista de julgamento e excecao Lucas 17:22-17:26 rotulada a parte, nao hide normativo nem prova de dose (DIAG com body_010 oculto nao e validacao normativa)",
+ "v27_conferencia": {
+  "RELATORIO.md": {
+   "esperado": "cc8c7431509bde89c63688676c4470d0d19e626e4c9836a29ca5275a5ffc8919",
+   "medido": "cc8c7431509bde89c63688676c4470d0d19e626e4c9836a29ca5275a5ffc8919",
+   "ok": true
+  },
+  "MANIFESTO.sha256": {
+   "esperado": "bf4e5ec7346066df57b040c0b9d7f7e39a6623e5440db3bd11ae9d7460d15472",
+   "medido": "bf4e5ec7346066df57b040c0b9d7f7e39a6623e5440db3bd11ae9d7460d15472",
+   "ok": true
+  },
+  "checkpoint.json": {
+   "esperado": "015b85c7b8ef9566b8b5ded05ee1c848fd89b86343dc18f2749cc3639563ef3f",
+   "medido": "015b85c7b8ef9566b8b5ded05ee1c848fd89b86343dc18f2749cc3639563ef3f",
+   "ok": true
+  },
+  "DONE": {
+   "esperado": "0997cfff4d2ba46296d4c7a9c3f64a2dafeb50c2e2bd1e457df038e3786700ea",
+   "medido": "0997cfff4d2ba46296d4c7a9c3f64a2dafeb50c2e2bd1e457df038e3786700ea",
+   "ok": true
+  },
+  "BRIEF.json": {
+   "esperado": "05166cb02e9e9be5b175a67ff2f49fadfaedbf634c58796ac07b639ca470211c",
+   "medido": "05166cb02e9e9be5b175a67ff2f49fadfaedbf634c58796ac07b639ca470211c",
+   "ok": true
+  },
+  "front.json": {
+   "esperado": "b9745aff965747015f5172938212e4219e2476fd2f0657633db1256e2dc296ae",
+   "medido": "b9745aff965747015f5172938212e4219e2476fd2f0657633db1256e2dc296ae",
+   "ok": true
+  },
+  "out/guarda.json": {
+   "esperado": "2b030c6564c235f62498a389639521c8b46a9d6d4f3382d66741bbfbec1dddad",
+   "medido": "2b030c6564c235f62498a389639521c8b46a9d6d4f3382d66741bbfbec1dddad",
+   "ok": true
+  },
+  "out/decisao_v27.json": {
+   "esperado": "7e874753dabd20ee3f0948a62cb8adbc286c225fda3eb26196e980b81ef6d523",
+   "medido": "7e874753dabd20ee3f0948a62cb8adbc286c225fda3eb26196e980b81ef6d523",
+   "ok": true
+  },
+  "out/contrato_v27.md": {
+   "esperado": "a9d938e208f94d53575e30394378cb4a0ec6a15cf8a2009a987b5a50ed6f6c64",
+   "medido": "a9d938e208f94d53575e30394378cb4a0ec6a15cf8a2009a987b5a50ed6f6c64",
+   "ok": true
+  },
+  "out/navel_mask_uniforms.gdshaderinc": {
+   "esperado": "5caf288db26874e3deaa8230105dcd4b2d3df437ae6071575f5a9672335da855",
+   "medido": "5caf288db26874e3deaa8230105dcd4b2d3df437ae6071575f5a9672335da855",
+   "ok": true
+  },
+  "scripts/decisao_v27.py": {
+   "esperado": "472c8b23442188cb2457034170ff6560fd85b2b9bd36a25fa2467356c2b9d16c",
+   "medido": "472c8b23442188cb2457034170ff6560fd85b2b9bd36a25fa2467356c2b9d16c",
+   "ok": true
+  },
+  "sheets/folha_v2_referencia.png": {
+   "esperado": "b3b322579aeee4a570b1b70beaba211207cce4ee8e86c77eaac79f3ec6bbd61f",
+   "medido": "b3b322579aeee4a570b1b70beaba211207cce4ee8e86c77eaac79f3ec6bbd61f",
+   "ok": true
+  }
+ },
+ "v27_manifesto": "14/14",
+ "versoes_mais_novas": {
+  "corpo-unificado": "corpo-unificado-v11-2026-12-14",
+  "barriga-umbigo": "barriga-umbigo-v25-2026-12-14",
+  "titjob-squeeze": "titjob-squeeze-v49-2026-12-14"
+ },
+ "frentes": {
+  "corpo-unificado-v11-2026-12-14": {
+   "dir": "/home/hatch/workspace/scratch/corpo-unificado-v11-2026-12-14",
+   "RELATORIO": [],
+   "RELATORIO_sha256": null,
+   "MANIFESTO": [],
+   "MANIFESTO_sha256": null,
+   "manifesto_conferencia": null,
+   "folhas_sheets": [],
+   "DONE": false,
+   "DONE_sha256": null,
+   "checkpoint": true,
+   "checkpoint_sha256": "7ea82e55c806455c913cc383762e4813d39c8ea95904ab07060064f24e564bc6",
+   "glbs": [
+    "proj/penis_G.glb",
+    "proj/v11_unificado.glb"
+   ],
+   "glbs_n": 2,
+   "glbs_sha256": {
+    "proj/penis_G.glb": "8c7a74e11c441595382fca20b5fe813fef2af9b84f327132fb08942adba15f43",
+    "proj/v11_unificado.glb": "f18f018a72d6ef445980e3f023794fbadf1b356cb989d43f0d526579c3df677f"
+   },
+   "trio_fechado": false
+  },
+  "barriga-umbigo-v25-2026-12-14": {
+   "dir": "/home/hatch/workspace/scratch/barriga-umbigo-v25-2026-12-14",
+   "RELATORIO": [],
+   "RELATORIO_sha256": null,
+   "MANIFESTO": [],
+   "MANIFESTO_sha256": null,
+   "manifesto_conferencia": null,
+   "folhas_sheets": [],
+   "DONE": false,
+   "DONE_sha256": null,
+   "checkpoint": true,
+   "checkpoint_sha256": "1533205bc16cd8d0f1c90ac86cecab332d75553594ce6764dbefe0a11116f62f",
+   "glbs": [],
+   "glbs_n": 0,
+   "glbs_sha256": {},
+   "trio_fechado": false
+  },
+  "titjob-squeeze-v49-2026-12-14": {
+   "dir": "/home/hatch/workspace/scratch/titjob-squeeze-v49-2026-12-14",
+   "RELATORIO": [],
+   "RELATORIO_sha256": null,
+   "MANIFESTO": [],
+   "MANIFESTO_sha256": null,
+   "manifesto_conferencia": null,
+   "folhas_sheets": [],
+   "DONE": false,
+   "DONE_sha256": null,
+   "checkpoint": false,
+   "checkpoint_sha256": null,
+   "glbs": [],
+   "glbs_n": 0,
+   "glbs_sha256": {},
+   "trio_fechado": false
+  }
+ },
+ "godot_rodando_n": 2,
+ "godot_rodando": [
+  {
+   "pid": 97509,
+   "cmd": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path game --script res://tools_proto17/harness.gd -- /home/hatch/workspace/scratch/peca-pel"
+  },
+  {
+   "pid": 101271,
+   "cmd": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path . --resolution 720x720 --script res://render_v20.gd -- --mode=fases --cand=V20R --pref"
+  }
+ ],
+ "trio_final_fechado": false,
+ "glb_unico_corpo_unificado": false,
+ "decisao": "OFFLINE: trio final nao fechado por RELATORIO/MANIFESTO/DONE hash integral e/ou fila Godot ocupada e/ou sem GLB unico, competindo prioridades (perna/bracos/maos/rosto/nadegas-domo); snapshot unico sem polling, nenhum Godot lancado/compilado, nenhum GLB empilhado, dose nao presumida; entrega = decidir_v28 (folha v28 declarando frontal+afastada+barriga+titjob+semcasaco+v30/semequivalente sem negacao, sem vista contraria costas/traseira/lateral/perfil, sem roupa sinonima macacao/onesie/top/traje, sem turva/embacada/cortada/longe/distante) + contrato v28"
+}
