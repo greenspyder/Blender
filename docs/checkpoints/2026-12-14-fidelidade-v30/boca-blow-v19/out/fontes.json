@@ -1,0 +1,12 @@
+{
+ "fontes_sha256": {
+  "BRIEF.json": "49dc14667fea734fa0ee635424afd6286bb25230be02d5e118fe4f779862a25c",
+  "../boca-blow-v18-2026-12-14/RELATORIO.md": "e776b9921961b49ddbe83a3971843b82ddb81a8a401950b9a6c15d1b565c3434",
+  "../boca-blow-v18-2026-12-14/sheets/folha_blow_v18_v30.png": "e106a91ec1ddae7afe8cd4c265a950c274ad68b2ce3619c7fac771cdac059859",
+  "../boca-blow-v18-2026-12-14/MANIFESTO.sha256": "575761c45009732304966f2d07a020cdfae03dc26b7b356d646d932c7ce0cb28",
+  "../boca-blow-v18-2026-12-14/metricas.json": "ff49748168d4c8a12c43b17c70395c448bbc9a203d7118090c03f1b54eb29f31",
+  "../boca-blow-v18-2026-12-14/checkpoint.json": "45811ca067f20eb55cd5bcdc45b5e227f14090e0631bd0451944dfe50476f1d1",
+  "../boca-blow-v18-2026-12-14/DONE": "1d62e95d4613cce3b8b44c109d1de441c12b05da513326a72010135f51194db6"
+ },
+ "manifesto_v18": "192/192 conferidos (sha256sum -c, 0 falhas)"
+}
