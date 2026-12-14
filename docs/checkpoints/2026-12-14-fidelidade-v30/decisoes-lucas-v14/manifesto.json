@@ -1,0 +1,302 @@
+{
+ "pacote": "decisoes-lucas-v14-2026-12-14",
+ "versao": "0.0.10",
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "hide": "Hide normativo somente `dress_001*` + `panties_001*`, nunca `body_010*` normativo; DIAG separado/rotulado quando houver, nunca é validação. Contagem por padrão com `*` conforme relatório de cada frente.",
+ "h16_julgamento_lucas_2026_12_14_1301": "Registro Lucas 2026-12-14 13:01: H16 “ficou bom, vamos focar nas outras frentes agora” — Q19/H16 direção APROVADA e estacionada em ajuste fino, foco/render para as outras frentes; isto NÃO presume dose final, integração nem fecho do 0.1, e não é 0.2.",
+ "ressalva_disco_base_v12": "Ressalva disco da base v12 (registrada, não escondida): MANIFESTO_V12 esperava make_pacote_v12.py `b7aa67debf60c5ed9cdf0a19aa63dcde46cda1ece255d642c6cf91330f63c897`; arquivo em disco `c910ce975b56fb1a351cda1dca5f6cd6bba8548c2145a35125fe7a00f382c862`, modificado após o manifesto (edição posterior já continha o registro H16 13:01; regeneração do v12 em curso às 13:02–13:04 BRT com folhas 01a/01b reescritas). `sha256sum -c` pacote v12 falhava 1/11 na verificação do pai (só o gerador) e também a folha 01a em regeneração na leitura das 13:03 BRT; questionário v13 OK 7/7. A cadeia v13/v14 foi regenerada do zero em scratch novo a partir das fontes, com manifesto conferindo integralmente no fim — sem reformatar branco antigo como correção silenciosa.",
+ "fontes_antes": {
+  "uni9_front": {
+   "path": "scratch/corpo-unificado-v9-2026-12-14/sheets/folha_frontal_8poses_v9.png",
+   "sha256": "8a596d71e958c6441b072ac6a1b63ec4e76bb3fb0415726738436d751efc7d37"
+  },
+  "uni9_perfil": {
+   "path": "scratch/corpo-unificado-v9-2026-12-14/sheets/folha_perfil_rosto_8poses_v9.png",
+   "sha256": "6a2d4e413ffa3942af460db798ed5888dd279a71484cb479ac5d157ca88274a2"
+  },
+  "uni9_tit": {
+   "path": "scratch/corpo-unificado-v9-2026-12-14/sheets/folha_titjob_v9.png",
+   "sha256": "ee0d829f16ffc9c4e5321dfd42de98c98f6e5f2b879602c9ed23940b92627db2"
+  },
+  "uni9_pelve": {
+   "path": "scratch/corpo-unificado-v9-2026-12-14/sheets/folha_pelve_rear_v9.png",
+   "sha256": "353c38fe7af29d5f3233b29b11bd1096d1bb4ccebc21a6569997537efa3a307b"
+  },
+  "uni9_diag": {
+   "path": "scratch/corpo-unificado-v9-2026-12-14/sheets/folha_DIAG_separado_v9.png",
+   "sha256": "83cf87463a5a45642041358c1eec7abd7fc2a726c78793c5f9544495de870c61"
+  },
+  "uni9_rel": {
+   "path": "scratch/corpo-unificado-v9-2026-12-14/RELATORIO.md",
+   "sha256": "92c7a8ff84cf8b8686abb3ed56eb34e965cc0200151bb570553c6c0303c3fb34"
+  },
+  "maos14_principal": {
+   "path": "scratch/maos-v14-2026-12-14/sheets/folha_principal_v13_v14.png",
+   "sha256": "345fcb4615600b6e9673f1beda5eb35fc511187fabcec6da0204ed1982066815"
+  },
+  "maos14_decurl": {
+   "path": "scratch/maos-v14-2026-12-14/sheets/folha_decurl_titjob.png",
+   "sha256": "815287c4b11d08954448218dd63bec1cf7892f2dfcec7b9417b4a9519db3cf02"
+  },
+  "maos14_5poses": {
+   "path": "scratch/maos-v14-2026-12-14/sheets/folha_5poses_close_v13_v14.png",
+   "sha256": "fb456a9ede475eaa7ca5e546a5cb6014a00f90ca8d76f865858ed457583f85b3"
+  },
+  "maos14_v30": {
+   "path": "scratch/maos-v14-2026-12-14/sheets/v30_lado_a_lado.png",
+   "sha256": "12b2a8ca3e325ed3c12ebfa4bb7eade9e22ca2ad7ab5e80e196d4e409c966838"
+  },
+  "maos14_diag": {
+   "path": "scratch/maos-v14-2026-12-14/sheets/folha_DIAG_nao_normativo.png",
+   "sha256": "ea3feaa0a8b2caaa14949d7b2d3e0a7f3122ad78a93ff575af82f36cfa059305"
+  },
+  "maos14_rel": {
+   "path": "scratch/maos-v14-2026-12-14/RELATORIO.md",
+   "sha256": "77946a7670912dc15ffad16c52ae72747513b42f07d15f2f56ac2763137f340d"
+  },
+  "pant9": {
+   "path": "scratch/panties-pele-v9-2026-12-14/folha_ass_v8hg_v9acfgh_semroupa_comroupa_diag_titjob_base_v30.png",
+   "sha256": "0a52b7291a63fd13249783fa95489a600a330545a23f895d31d334fd9d63e764"
+  },
+  "pant9_rel": {
+   "path": "scratch/panties-pele-v9-2026-12-14/RELATORIO.md",
+   "sha256": "5ba46f435f6fe1237898f5df7c818344f8ddd6bedccb3372eb80c5b16061033f"
+  },
+  "sq24_p1": {
+   "path": "scratch/titjob-squeeze-v24-2026-12-14/folha_v24_parte1.png",
+   "sha256": "310dbdbfc02c245a98cdbaa8099e8430d4db96c17735a81f7d6099ac3488f4eb"
+  },
+  "sq24_p2": {
+   "path": "scratch/titjob-squeeze-v24-2026-12-14/folha_v24_parte2.png",
+   "sha256": "c2a0bd3c198adf41fa8e1d674a27c07d7b93f9136c2a638de3fab10d40d05ebc"
+  },
+  "sq24_p3": {
+   "path": "scratch/titjob-squeeze-v24-2026-12-14/folha_v24_parte3.png",
+   "sha256": "45acbc16163a8df25c66f6a23b6a8068c539ec8f998e6d81566e9a8f33d92114"
+  },
+  "sq24_p4": {
+   "path": "scratch/titjob-squeeze-v24-2026-12-14/folha_v24_parte4.png",
+   "sha256": "b64700e55b30db8023440c6bab24387365f42f0a7c4e6254ce48f83932434a1d"
+  },
+  "sq24_rel": {
+   "path": "scratch/titjob-squeeze-v24-2026-12-14/RELATORIO_V24.md",
+   "sha256": "38ac0845cfe76a8a1f0addb00e149c39f92fb4394e510859db72352b949f6647"
+  },
+  "bracos5_var": {
+   "path": "scratch/titjob-bracos-v5-2026-12-14/sheets/folha_variantes_bracos_v5.png",
+   "sha256": "7fed7eb43c0cd7d17f0149f1eb747f4748a2368bde92c43e0b51e9523c6ed646"
+  },
+  "bracos5_v30": {
+   "path": "scratch/titjob-bracos-v5-2026-12-14/sheets/folha_v30_bracos_v5.png",
+   "sha256": "6c7e53a04c0f81c255f57762e6976a0dccd7b0cd2e8a127d019068d7cbade488"
+  },
+  "bracos5_diag": {
+   "path": "scratch/titjob-bracos-v5-2026-12-14/sheets/folha_diag_bracos_v5.png",
+   "sha256": "1549098a0d6ae0ef812b09baccae93e5370a57687eb21d8817b2a9911e802d04"
+  },
+  "bracos5_rel": {
+   "path": "scratch/titjob-bracos-v5-2026-12-14/RELATORIO.md",
+   "sha256": "18c7c5069155e55c80603bd9b23124fdc112484fe77b52d974b2477263417639"
+  },
+  "bracos5_manifesto": {
+   "path": "scratch/titjob-bracos-v5-2026-12-14/MANIFESTO.sha256",
+   "sha256": "33ff2422a43dd6255d6e9590cbb156018e76f4059c5a8cb8c5bf2d5a27e66c44"
+  },
+  "pacote_v12_indice_snapshot": {
+   "path": "scratch/pacote-decisao-v13-2026-12-14/fontes/INDICE_pacote_v12.md",
+   "sha256": "8f10582a8c97ddc2a7ae1da59378d224b0be078b2a50dcc49578f38a581545c8"
+  },
+  "quest_v13_indice_snapshot": {
+   "path": "scratch/pacote-decisao-v13-2026-12-14/fontes/INDICE_questionario_v13.md",
+   "sha256": "aae0534d42b78d76559377535995a60bc95b84bbaf8ea57fe26d028bf3c8cef4"
+  }
+ },
+ "fontes_depois": {
+  "uni9_front": {
+   "path": "scratch/corpo-unificado-v9-2026-12-14/sheets/folha_frontal_8poses_v9.png",
+   "sha256": "8a596d71e958c6441b072ac6a1b63ec4e76bb3fb0415726738436d751efc7d37"
+  },
+  "uni9_perfil": {
+   "path": "scratch/corpo-unificado-v9-2026-12-14/sheets/folha_perfil_rosto_8poses_v9.png",
+   "sha256": "6a2d4e413ffa3942af460db798ed5888dd279a71484cb479ac5d157ca88274a2"
+  },
+  "uni9_tit": {
+   "path": "scratch/corpo-unificado-v9-2026-12-14/sheets/folha_titjob_v9.png",
+   "sha256": "ee0d829f16ffc9c4e5321dfd42de98c98f6e5f2b879602c9ed23940b92627db2"
+  },
+  "uni9_pelve": {
+   "path": "scratch/corpo-unificado-v9-2026-12-14/sheets/folha_pelve_rear_v9.png",
+   "sha256": "353c38fe7af29d5f3233b29b11bd1096d1bb4ccebc21a6569997537efa3a307b"
+  },
+  "uni9_diag": {
+   "path": "scratch/corpo-unificado-v9-2026-12-14/sheets/folha_DIAG_separado_v9.png",
+   "sha256": "83cf87463a5a45642041358c1eec7abd7fc2a726c78793c5f9544495de870c61"
+  },
+  "uni9_rel": {
+   "path": "scratch/corpo-unificado-v9-2026-12-14/RELATORIO.md",
+   "sha256": "92c7a8ff84cf8b8686abb3ed56eb34e965cc0200151bb570553c6c0303c3fb34"
+  },
+  "maos14_principal": {
+   "path": "scratch/maos-v14-2026-12-14/sheets/folha_principal_v13_v14.png",
+   "sha256": "345fcb4615600b6e9673f1beda5eb35fc511187fabcec6da0204ed1982066815"
+  },
+  "maos14_decurl": {
+   "path": "scratch/maos-v14-2026-12-14/sheets/folha_decurl_titjob.png",
+   "sha256": "815287c4b11d08954448218dd63bec1cf7892f2dfcec7b9417b4a9519db3cf02"
+  },
+  "maos14_5poses": {
+   "path": "scratch/maos-v14-2026-12-14/sheets/folha_5poses_close_v13_v14.png",
+   "sha256": "fb456a9ede475eaa7ca5e546a5cb6014a00f90ca8d76f865858ed457583f85b3"
+  },
+  "maos14_v30": {
+   "path": "scratch/maos-v14-2026-12-14/sheets/v30_lado_a_lado.png",
+   "sha256": "12b2a8ca3e325ed3c12ebfa4bb7eade9e22ca2ad7ab5e80e196d4e409c966838"
+  },
+  "maos14_diag": {
+   "path": "scratch/maos-v14-2026-12-14/sheets/folha_DIAG_nao_normativo.png",
+   "sha256": "ea3feaa0a8b2caaa14949d7b2d3e0a7f3122ad78a93ff575af82f36cfa059305"
+  },
+  "maos14_rel": {
+   "path": "scratch/maos-v14-2026-12-14/RELATORIO.md",
+   "sha256": "77946a7670912dc15ffad16c52ae72747513b42f07d15f2f56ac2763137f340d"
+  },
+  "pant9": {
+   "path": "scratch/panties-pele-v9-2026-12-14/folha_ass_v8hg_v9acfgh_semroupa_comroupa_diag_titjob_base_v30.png",
+   "sha256": "0a52b7291a63fd13249783fa95489a600a330545a23f895d31d334fd9d63e764"
+  },
+  "pant9_rel": {
+   "path": "scratch/panties-pele-v9-2026-12-14/RELATORIO.md",
+   "sha256": "5ba46f435f6fe1237898f5df7c818344f8ddd6bedccb3372eb80c5b16061033f"
+  },
+  "sq24_p1": {
+   "path": "scratch/titjob-squeeze-v24-2026-12-14/folha_v24_parte1.png",
+   "sha256": "310dbdbfc02c245a98cdbaa8099e8430d4db96c17735a81f7d6099ac3488f4eb"
+  },
+  "sq24_p2": {
+   "path": "scratch/titjob-squeeze-v24-2026-12-14/folha_v24_parte2.png",
+   "sha256": "c2a0bd3c198adf41fa8e1d674a27c07d7b93f9136c2a638de3fab10d40d05ebc"
+  },
+  "sq24_p3": {
+   "path": "scratch/titjob-squeeze-v24-2026-12-14/folha_v24_parte3.png",
+   "sha256": "45acbc16163a8df25c66f6a23b6a8068c539ec8f998e6d81566e9a8f33d92114"
+  },
+  "sq24_p4": {
+   "path": "scratch/titjob-squeeze-v24-2026-12-14/folha_v24_parte4.png",
+   "sha256": "b64700e55b30db8023440c6bab24387365f42f0a7c4e6254ce48f83932434a1d"
+  },
+  "sq24_rel": {
+   "path": "scratch/titjob-squeeze-v24-2026-12-14/RELATORIO_V24.md",
+   "sha256": "38ac0845cfe76a8a1f0addb00e149c39f92fb4394e510859db72352b949f6647"
+  },
+  "bracos5_var": {
+   "path": "scratch/titjob-bracos-v5-2026-12-14/sheets/folha_variantes_bracos_v5.png",
+   "sha256": "7fed7eb43c0cd7d17f0149f1eb747f4748a2368bde92c43e0b51e9523c6ed646"
+  },
+  "bracos5_v30": {
+   "path": "scratch/titjob-bracos-v5-2026-12-14/sheets/folha_v30_bracos_v5.png",
+   "sha256": "6c7e53a04c0f81c255f57762e6976a0dccd7b0cd2e8a127d019068d7cbade488"
+  },
+  "bracos5_diag": {
+   "path": "scratch/titjob-bracos-v5-2026-12-14/sheets/folha_diag_bracos_v5.png",
+   "sha256": "1549098a0d6ae0ef812b09baccae93e5370a57687eb21d8817b2a9911e802d04"
+  },
+  "bracos5_rel": {
+   "path": "scratch/titjob-bracos-v5-2026-12-14/RELATORIO.md",
+   "sha256": "18c7c5069155e55c80603bd9b23124fdc112484fe77b52d974b2477263417639"
+  },
+  "bracos5_manifesto": {
+   "path": "scratch/titjob-bracos-v5-2026-12-14/MANIFESTO.sha256",
+   "sha256": "33ff2422a43dd6255d6e9590cbb156018e76f4059c5a8cb8c5bf2d5a27e66c44"
+  },
+  "pacote_v12_indice_snapshot": {
+   "path": "scratch/pacote-decisao-v13-2026-12-14/fontes/INDICE_pacote_v12.md",
+   "sha256": "8f10582a8c97ddc2a7ae1da59378d224b0be078b2a50dcc49578f38a581545c8"
+  },
+  "quest_v13_indice_snapshot": {
+   "path": "scratch/pacote-decisao-v13-2026-12-14/fontes/INDICE_questionario_v13.md",
+   "sha256": "aae0534d42b78d76559377535995a60bc95b84bbaf8ea57fe26d028bf3c8cef4"
+  }
+ },
+ "folhas": [
+  {
+   "arquivo": "sheets/folha_decisao_05a_bracos_v5_variantes_V30_Q31.png",
+   "titulo": "DECISÃO v13 — BRAÇOS titjob v5/v5b: dedos juntos, palma encostada mas oculta (Q31 nova)",
+   "tamanho": [
+    2200,
+    3958
+   ],
+   "sha256": "6565e6216af6bcb827cf7209bf4e6309bb560f5633cde63d8e7f51d4d8c9ff4b",
+   "recortes": [
+    {
+     "fonte": "scratch/titjob-bracos-v5-2026-12-14/sheets/folha_variantes_bracos_v5.png",
+     "fonte_sha256": "7fed7eb43c0cd7d17f0149f1eb747f4748a2368bde92c43e0b51e9523c6ed646",
+     "crop_xyxy": [
+      0,
+      0,
+      1440,
+      2056
+     ],
+     "dest_xy": [
+      380,
+      262
+     ],
+     "tamanho": [
+      1440,
+      2056
+     ],
+     "pixel_identico": true
+    },
+    {
+     "fonte": "scratch/titjob-bracos-v5-2026-12-14/sheets/folha_v30_bracos_v5.png",
+     "fonte_sha256": "6c7e53a04c0f81c255f57762e6976a0dccd7b0cd2e8a127d019068d7cbade488",
+     "crop_xyxy": [
+      0,
+      0,
+      2160,
+      1548
+     ],
+     "dest_xy": [
+      20,
+      2376
+     ],
+     "tamanho": [
+      2160,
+      1548
+     ],
+     "pixel_identico": true
+    }
+   ]
+  },
+  {
+   "arquivo": "sheets/folha_decisao_05b_bracos_v5_DIAG_Q31.png",
+   "titulo": "BRAÇOS v5 DIAG — polo/cotovelo L e empilhamento (Q31; DIAG rotulado)",
+   "tamanho": [
+    1480,
+    1844
+   ],
+   "sha256": "acc04b9a86da78b52bfbba7d4fb03e53621e6bfb859ac999bfacacf8b7e60033",
+   "recortes": [
+    {
+     "fonte": "scratch/titjob-bracos-v5-2026-12-14/sheets/folha_diag_bracos_v5.png",
+     "fonte_sha256": "1549098a0d6ae0ef812b09baccae93e5370a57687eb21d8817b2a9911e802d04",
+     "crop_xyxy": [
+      0,
+      0,
+      1440,
+      1548
+     ],
+     "dest_xy": [
+      20,
+      262
+     ],
+     "tamanho": [
+      1440,
+      1548
+     ],
+     "pixel_identico": true
+    }
+   ]
+  }
+ ],
+ "recortes_identicos": "3/3"
+}
