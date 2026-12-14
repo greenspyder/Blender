@@ -1,0 +1,272 @@
+{
+	"J40F": {
+		"amazon": {
+			"applied": 931,
+			"hidden": 11,
+			"weights": {
+				"corr_breast_titjob_l": 0.0,
+				"corr_breast_titjob_r": 0.0,
+				"corr_hip_flex_ass": 0.0,
+				"corr_hip_flex_ride": 0.0,
+				"corr_torso_titjob": 0.0
+			}
+		},
+		"ass": {
+			"applied": 931,
+			"hidden": 11,
+			"weights": {
+				"corr_breast_titjob_l": 0.0,
+				"corr_breast_titjob_r": 0.0890175648886284,
+				"corr_hip_flex_ass": 0.999941831214893,
+				"corr_hip_flex_ride": 0.000120662197137147,
+				"corr_torso_titjob": 0.00596971400384394
+			}
+		},
+		"base": {
+			"applied": 931,
+			"hidden": 11,
+			"weights": {
+				"corr_breast_titjob_l": 0.0122465974271826,
+				"corr_breast_titjob_r": 0.0077735715922671,
+				"corr_hip_flex_ass": 0.000471541495195044,
+				"corr_hip_flex_ride": 0.0,
+				"corr_torso_titjob": 0.0
+			}
+		},
+		"blow": {
+			"applied": 931,
+			"hidden": 11,
+			"weights": {
+				"corr_breast_titjob_l": 0.0,
+				"corr_breast_titjob_r": 0.0910874562650958,
+				"corr_hip_flex_ass": 0.0,
+				"corr_hip_flex_ride": 0.0,
+				"corr_torso_titjob": 0.300966917427596
+			}
+		},
+		"boner": {
+			"applied": 931,
+			"hidden": 11,
+			"weights": {
+				"corr_breast_titjob_l": 0.0,
+				"corr_breast_titjob_r": 0.0,
+				"corr_hip_flex_ass": 0.0000847043120267444,
+				"corr_hip_flex_ride": 1.0,
+				"corr_torso_titjob": 0.088630499939967
+			}
+		},
+		"cum": {
+			"applied": 931,
+			"hidden": 11,
+			"weights": {
+				"corr_breast_titjob_l": 0.198554010286173,
+				"corr_breast_titjob_r": 0.499089241400667,
+				"corr_hip_flex_ass": 0.0,
+				"corr_hip_flex_ride": 0.300061405270395,
+				"corr_torso_titjob": 0.0
+			}
+		},
+		"ride": {
+			"applied": 931,
+			"hidden": 11,
+			"weights": {
+				"corr_breast_titjob_l": 0.0,
+				"corr_breast_titjob_r": 0.0,
+				"corr_hip_flex_ass": 0.000370179927528406,
+				"corr_hip_flex_ride": 1.0,
+				"corr_torso_titjob": 0.0821985410668091
+			}
+		},
+		"titjob": {
+			"applied": 931,
+			"hidden": 11,
+			"weights": {
+				"corr_breast_titjob_l": 0.466198087542573,
+				"corr_breast_titjob_r": 0.279216496207177,
+				"corr_hip_flex_ass": 0.199996854585707,
+				"corr_hip_flex_ride": 0.0,
+				"corr_torso_titjob": 0.681555605290381
+			}
+		}
+	},
+	"J60F": {
+		"amazon": {
+			"applied": 931,
+			"hidden": 11,
+			"weights": {
+				"corr_breast_titjob_l": 0.0,
+				"corr_breast_titjob_r": 0.0,
+				"corr_hip_flex_ass": 0.0,
+				"corr_hip_flex_ride": 0.0,
+				"corr_torso_titjob": 0.0
+			}
+		},
+		"ass": {
+			"applied": 931,
+			"hidden": 11,
+			"weights": {
+				"corr_breast_titjob_l": 0.0,
+				"corr_breast_titjob_r": 0.0890175648886284,
+				"corr_hip_flex_ass": 0.999941831214893,
+				"corr_hip_flex_ride": 0.000120662197137147,
+				"corr_torso_titjob": 0.00596971400384394
+			}
+		},
+		"base": {
+			"applied": 931,
+			"hidden": 11,
+			"weights": {
+				"corr_breast_titjob_l": 0.0122465974271826,
+				"corr_breast_titjob_r": 0.0077735715922671,
+				"corr_hip_flex_ass": 0.000471541495195044,
+				"corr_hip_flex_ride": 0.0,
+				"corr_torso_titjob": 0.0
+			}
+		},
+		"blow": {
+			"applied": 931,
+			"hidden": 11,
+			"weights": {
+				"corr_breast_titjob_l": 0.0,
+				"corr_breast_titjob_r": 0.0910874562650958,
+				"corr_hip_flex_ass": 0.0,
+				"corr_hip_flex_ride": 0.0,
+				"corr_torso_titjob": 0.300966917427596
+			}
+		},
+		"boner": {
+			"applied": 931,
+			"hidden": 11,
+			"weights": {
+				"corr_breast_titjob_l": 0.0,
+				"corr_breast_titjob_r": 0.0,
+				"corr_hip_flex_ass": 0.0000847043120267444,
+				"corr_hip_flex_ride": 1.0,
+				"corr_torso_titjob": 0.088630499939967
+			}
+		},
+		"cum": {
+			"applied": 931,
+			"hidden": 11,
+			"weights": {
+				"corr_breast_titjob_l": 0.198554010286173,
+				"corr_breast_titjob_r": 0.499089241400667,
+				"corr_hip_flex_ass": 0.0,
+				"corr_hip_flex_ride": 0.300061405270395,
+				"corr_torso_titjob": 0.0
+			}
+		},
+		"ride": {
+			"applied": 931,
+			"hidden": 11,
+			"weights": {
+				"corr_breast_titjob_l": 0.0,
+				"corr_breast_titjob_r": 0.0,
+				"corr_hip_flex_ass": 0.000370179927528406,
+				"corr_hip_flex_ride": 1.0,
+				"corr_torso_titjob": 0.0821985410668091
+			}
+		},
+		"titjob": {
+			"applied": 931,
+			"hidden": 11,
+			"weights": {
+				"corr_breast_titjob_l": 0.466198087542573,
+				"corr_breast_titjob_r": 0.279216496207177,
+				"corr_hip_flex_ass": 0.199996854585707,
+				"corr_hip_flex_ride": 0.0,
+				"corr_torso_titjob": 0.681555605290381
+			}
+		}
+	},
+	"J80F": {
+		"amazon": {
+			"applied": 931,
+			"hidden": 11,
+			"weights": {
+				"corr_breast_titjob_l": 0.0,
+				"corr_breast_titjob_r": 0.0,
+				"corr_hip_flex_ass": 0.0,
+				"corr_hip_flex_ride": 0.0,
+				"corr_torso_titjob": 0.0
+			}
+		},
+		"ass": {
+			"applied": 931,
+			"hidden": 11,
+			"weights": {
+				"corr_breast_titjob_l": 0.0,
+				"corr_breast_titjob_r": 0.0890175648886284,
+				"corr_hip_flex_ass": 0.999941831214893,
+				"corr_hip_flex_ride": 0.000120662197137147,
+				"corr_torso_titjob": 0.00596971400384394
+			}
+		},
+		"base": {
+			"applied": 931,
+			"hidden": 11,
+			"weights": {
+				"corr_breast_titjob_l": 0.0122465974271826,
+				"corr_breast_titjob_r": 0.0077735715922671,
+				"corr_hip_flex_ass": 0.000471541495195044,
+				"corr_hip_flex_ride": 0.0,
+				"corr_torso_titjob": 0.0
+			}
+		},
+		"blow": {
+			"applied": 931,
+			"hidden": 11,
+			"weights": {
+				"corr_breast_titjob_l": 0.0,
+				"corr_breast_titjob_r": 0.0910874562650958,
+				"corr_hip_flex_ass": 0.0,
+				"corr_hip_flex_ride": 0.0,
+				"corr_torso_titjob": 0.300966917427596
+			}
+		},
+		"boner": {
+			"applied": 931,
+			"hidden": 11,
+			"weights": {
+				"corr_breast_titjob_l": 0.0,
+				"corr_breast_titjob_r": 0.0,
+				"corr_hip_flex_ass": 0.0000847043120267444,
+				"corr_hip_flex_ride": 1.0,
+				"corr_torso_titjob": 0.088630499939967
+			}
+		},
+		"cum": {
+			"applied": 931,
+			"hidden": 11,
+			"weights": {
+				"corr_breast_titjob_l": 0.198554010286173,
+				"corr_breast_titjob_r": 0.499089241400667,
+				"corr_hip_flex_ass": 0.0,
+				"corr_hip_flex_ride": 0.300061405270395,
+				"corr_torso_titjob": 0.0
+			}
+		},
+		"ride": {
+			"applied": 931,
+			"hidden": 11,
+			"weights": {
+				"corr_breast_titjob_l": 0.0,
+				"corr_breast_titjob_r": 0.0,
+				"corr_hip_flex_ass": 0.000370179927528406,
+				"corr_hip_flex_ride": 1.0,
+				"corr_torso_titjob": 0.0821985410668091
+			}
+		},
+		"titjob": {
+			"applied": 931,
+			"hidden": 11,
+			"weights": {
+				"corr_breast_titjob_l": 0.466198087542573,
+				"corr_breast_titjob_r": 0.279216496207177,
+				"corr_hip_flex_ass": 0.199996854585707,
+				"corr_hip_flex_ride": 0.0,
+				"corr_torso_titjob": 0.681555605290381
+			}
+		}
+	}
+}

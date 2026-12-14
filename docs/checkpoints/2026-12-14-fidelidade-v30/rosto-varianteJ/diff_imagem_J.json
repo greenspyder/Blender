@@ -1,0 +1,2210 @@
+{
+ "base": {
+  "E12_ciano": {
+   "px": 4366,
+   "bbox": [
+    251,
+    161,
+    548,
+    207
+   ]
+  },
+  "E12_peito": {
+   "frac_lum_gt240": 0.0412,
+   "frac_lum_gt235_sat_lt25": 0.043,
+   "lum_media": 213.9
+  },
+  "H75S": {
+   "ciano": {
+    "px": 4355,
+    "bbox": [
+     251,
+     161,
+     548,
+     207
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 226.0
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 217.6,
+    "nariz_frontal_lum_p5": 186.3,
+    "nariz_frontal_lum_p10": 195.3
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 209.1,
+    "perfil_tri_lum_p5_pele": 141.0,
+    "perfil_tri_px_pele": 8145
+   }
+  },
+  "J40M": {
+   "ciano": {
+    "px": 4355,
+    "bbox": [
+     251,
+     161,
+     548,
+     207
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 226.0
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 221.7,
+    "nariz_frontal_lum_p5": 202.7,
+    "nariz_frontal_lum_p10": 209.0
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 211.8,
+    "perfil_tri_lum_p5_pele": 141.0,
+    "perfil_tri_px_pele": 8145
+   }
+  },
+  "J60M": {
+   "ciano": {
+    "px": 4355,
+    "bbox": [
+     251,
+     161,
+     548,
+     207
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 226.0
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 223.5,
+    "nariz_frontal_lum_p5": 210.3,
+    "nariz_frontal_lum_p10": 215.3
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 212.3,
+    "perfil_tri_lum_p5_pele": 141.0,
+    "perfil_tri_px_pele": 8145
+   }
+  },
+  "J80M": {
+   "ciano": {
+    "px": 4355,
+    "bbox": [
+     251,
+     161,
+     548,
+     207
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 226.0
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 225.2,
+    "nariz_frontal_lum_p5": 216.7,
+    "nariz_frontal_lum_p10": 220.3
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 212.7,
+    "perfil_tri_lum_p5_pele": 141.0,
+    "perfil_tri_px_pele": 8145
+   }
+  },
+  "I75S": {
+   "ciano": {
+    "px": 4355,
+    "bbox": [
+     251,
+     161,
+     548,
+     207
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 226.0
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 226.7,
+    "nariz_frontal_lum_p5": 222.0,
+    "nariz_frontal_lum_p10": 222.7
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 211.6,
+    "perfil_tri_lum_p5_pele": 141.0,
+    "perfil_tri_px_pele": 8145
+   }
+  },
+  "H75SF": {
+   "ciano": {
+    "px": 4355,
+    "bbox": [
+     251,
+     161,
+     548,
+     207
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 226.0
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 218.1,
+    "nariz_frontal_lum_p5": 186.3,
+    "nariz_frontal_lum_p10": 195.7
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 209.6,
+    "perfil_tri_lum_p5_pele": 141.0,
+    "perfil_tri_px_pele": 8116
+   }
+  },
+  "J40F": {
+   "ciano": {
+    "px": 4355,
+    "bbox": [
+     251,
+     161,
+     548,
+     207
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 226.0
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 222.0,
+    "nariz_frontal_lum_p5": 203.0,
+    "nariz_frontal_lum_p10": 209.3
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 212.3,
+    "perfil_tri_lum_p5_pele": 141.0,
+    "perfil_tri_px_pele": 8116
+   }
+  },
+  "J60F": {
+   "ciano": {
+    "px": 4355,
+    "bbox": [
+     251,
+     161,
+     548,
+     207
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 226.0
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 223.8,
+    "nariz_frontal_lum_p5": 210.7,
+    "nariz_frontal_lum_p10": 215.7
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 212.7,
+    "perfil_tri_lum_p5_pele": 141.0,
+    "perfil_tri_px_pele": 8116
+   }
+  },
+  "J80F": {
+   "ciano": {
+    "px": 4355,
+    "bbox": [
+     251,
+     161,
+     548,
+     207
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 226.0
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 225.4,
+    "nariz_frontal_lum_p5": 217.0,
+    "nariz_frontal_lum_p10": 220.3
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 213.2,
+    "perfil_tri_lum_p5_pele": 141.0,
+    "perfil_tri_px_pele": 8116
+   }
+  },
+  "I75SF": {
+   "ciano": {
+    "px": 4355,
+    "bbox": [
+     251,
+     161,
+     548,
+     207
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 226.0
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 226.8,
+    "nariz_frontal_lum_p5": 222.0,
+    "nariz_frontal_lum_p10": 222.7
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 212.1,
+    "perfil_tri_lum_p5_pele": 141.0,
+    "perfil_tri_px_pele": 8116
+   }
+  }
+ },
+ "ride": {
+  "E12_ciano": {
+   "px": 3724,
+   "bbox": [
+    263,
+    181,
+    536,
+    223
+   ]
+  },
+  "E12_peito": {
+   "frac_lum_gt240": 0.0039,
+   "frac_lum_gt235_sat_lt25": 0.005,
+   "lum_media": 171.9
+  },
+  "H75S": {
+   "ciano": {
+    "px": 3721,
+    "bbox": [
+     263,
+     181,
+     536,
+     223
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 184.6
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 184.0,
+    "nariz_frontal_lum_p5": 162.7,
+    "nariz_frontal_lum_p10": 168.7
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 179.4,
+    "perfil_tri_lum_p5_pele": 156.0,
+    "perfil_tri_px_pele": 8520
+   }
+  },
+  "J40M": {
+   "ciano": {
+    "px": 3721,
+    "bbox": [
+     263,
+     181,
+     536,
+     223
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 184.6
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 185.8,
+    "nariz_frontal_lum_p5": 169.3,
+    "nariz_frontal_lum_p10": 174.7
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 179.1,
+    "perfil_tri_lum_p5_pele": 161.0,
+    "perfil_tri_px_pele": 8520
+   }
+  },
+  "J60M": {
+   "ciano": {
+    "px": 3721,
+    "bbox": [
+     263,
+     181,
+     536,
+     223
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 184.6
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 186.8,
+    "nariz_frontal_lum_p5": 173.0,
+    "nariz_frontal_lum_p10": 178.0
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 179.4,
+    "perfil_tri_lum_p5_pele": 163.3,
+    "perfil_tri_px_pele": 8520
+   }
+  },
+  "J80M": {
+   "ciano": {
+    "px": 3721,
+    "bbox": [
+     263,
+     181,
+     536,
+     223
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 184.6
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 187.8,
+    "nariz_frontal_lum_p5": 177.3,
+    "nariz_frontal_lum_p10": 181.0
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 179.9,
+    "perfil_tri_lum_p5_pele": 163.3,
+    "perfil_tri_px_pele": 8520
+   }
+  },
+  "I75S": {
+   "ciano": {
+    "px": 3721,
+    "bbox": [
+     263,
+     181,
+     536,
+     223
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 184.6
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 188.9,
+    "nariz_frontal_lum_p5": 182.0,
+    "nariz_frontal_lum_p10": 183.0
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 181.5,
+    "perfil_tri_lum_p5_pele": 163.3,
+    "perfil_tri_px_pele": 8520
+   }
+  },
+  "H75SF": {
+   "ciano": {
+    "px": 3721,
+    "bbox": [
+     263,
+     181,
+     536,
+     223
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 184.6
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 184.3,
+    "nariz_frontal_lum_p5": 162.7,
+    "nariz_frontal_lum_p10": 168.7
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 178.7,
+    "perfil_tri_lum_p5_pele": 155.7,
+    "perfil_tri_px_pele": 8495
+   }
+  },
+  "J40F": {
+   "ciano": {
+    "px": 3721,
+    "bbox": [
+     263,
+     181,
+     536,
+     223
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 184.6
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 186.1,
+    "nariz_frontal_lum_p5": 169.3,
+    "nariz_frontal_lum_p10": 175.0
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 178.5,
+    "perfil_tri_lum_p5_pele": 161.0,
+    "perfil_tri_px_pele": 8495
+   }
+  },
+  "J60F": {
+   "ciano": {
+    "px": 3721,
+    "bbox": [
+     263,
+     181,
+     536,
+     223
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 184.6
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 187.0,
+    "nariz_frontal_lum_p5": 173.3,
+    "nariz_frontal_lum_p10": 178.3
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 178.8,
+    "perfil_tri_lum_p5_pele": 163.3,
+    "perfil_tri_px_pele": 8495
+   }
+  },
+  "J80F": {
+   "ciano": {
+    "px": 3721,
+    "bbox": [
+     263,
+     181,
+     536,
+     223
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 184.6
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 188.1,
+    "nariz_frontal_lum_p5": 177.3,
+    "nariz_frontal_lum_p10": 181.3
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 179.3,
+    "perfil_tri_lum_p5_pele": 163.3,
+    "perfil_tri_px_pele": 8495
+   }
+  },
+  "I75SF": {
+   "ciano": {
+    "px": 3721,
+    "bbox": [
+     263,
+     181,
+     536,
+     223
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 184.6
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 189.1,
+    "nariz_frontal_lum_p5": 182.0,
+    "nariz_frontal_lum_p10": 183.0
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 180.7,
+    "perfil_tri_lum_p5_pele": 163.3,
+    "perfil_tri_px_pele": 8495
+   }
+  }
+ },
+ "blow": {
+  "E12_ciano": {
+   "px": 4396,
+   "bbox": [
+    252,
+    163,
+    547,
+    209
+   ]
+  },
+  "E12_peito": {
+   "frac_lum_gt240": 0.0031,
+   "frac_lum_gt235_sat_lt25": 0.0043,
+   "lum_media": 174.4
+  },
+  "H75S": {
+   "ciano": {
+    "px": 4392,
+    "bbox": [
+     252,
+     163,
+     547,
+     209
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 187.1
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 183.0,
+    "nariz_frontal_lum_p5": 161.3,
+    "nariz_frontal_lum_p10": 168.3
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 189.7,
+    "perfil_tri_lum_p5_pele": 129.7,
+    "perfil_tri_px_pele": 7969
+   }
+  },
+  "J40M": {
+   "ciano": {
+    "px": 4392,
+    "bbox": [
+     252,
+     163,
+     547,
+     209
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 187.1
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 184.9,
+    "nariz_frontal_lum_p5": 168.0,
+    "nariz_frontal_lum_p10": 174.3
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 191.0,
+    "perfil_tri_lum_p5_pele": 129.7,
+    "perfil_tri_px_pele": 7969
+   }
+  },
+  "J60M": {
+   "ciano": {
+    "px": 4392,
+    "bbox": [
+     252,
+     163,
+     547,
+     209
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 187.1
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 185.8,
+    "nariz_frontal_lum_p5": 171.3,
+    "nariz_frontal_lum_p10": 175.7
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 191.3,
+    "perfil_tri_lum_p5_pele": 129.7,
+    "perfil_tri_px_pele": 7969
+   }
+  },
+  "J80M": {
+   "ciano": {
+    "px": 4392,
+    "bbox": [
+     252,
+     163,
+     547,
+     209
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 187.1
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 186.8,
+    "nariz_frontal_lum_p5": 174.3,
+    "nariz_frontal_lum_p10": 178.0
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 191.6,
+    "perfil_tri_lum_p5_pele": 129.7,
+    "perfil_tri_px_pele": 7969
+   }
+  },
+  "I75S": {
+   "ciano": {
+    "px": 4392,
+    "bbox": [
+     252,
+     163,
+     547,
+     209
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 187.1
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 187.9,
+    "nariz_frontal_lum_p5": 178.3,
+    "nariz_frontal_lum_p10": 181.0
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 191.2,
+    "perfil_tri_lum_p5_pele": 129.7,
+    "perfil_tri_px_pele": 7969
+   }
+  },
+  "H75SF": {
+   "ciano": {
+    "px": 4392,
+    "bbox": [
+     252,
+     163,
+     547,
+     209
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 187.1
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 183.2,
+    "nariz_frontal_lum_p5": 161.3,
+    "nariz_frontal_lum_p10": 168.3
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 189.8,
+    "perfil_tri_lum_p5_pele": 129.7,
+    "perfil_tri_px_pele": 7946
+   }
+  },
+  "J40F": {
+   "ciano": {
+    "px": 4392,
+    "bbox": [
+     252,
+     163,
+     547,
+     209
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 187.1
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 185.0,
+    "nariz_frontal_lum_p5": 168.0,
+    "nariz_frontal_lum_p10": 174.3
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 191.0,
+    "perfil_tri_lum_p5_pele": 129.7,
+    "perfil_tri_px_pele": 7946
+   }
+  },
+  "J60F": {
+   "ciano": {
+    "px": 4392,
+    "bbox": [
+     252,
+     163,
+     547,
+     209
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 187.1
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 185.9,
+    "nariz_frontal_lum_p5": 171.3,
+    "nariz_frontal_lum_p10": 176.0
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 191.3,
+    "perfil_tri_lum_p5_pele": 129.7,
+    "perfil_tri_px_pele": 7946
+   }
+  },
+  "J80F": {
+   "ciano": {
+    "px": 4392,
+    "bbox": [
+     252,
+     163,
+     547,
+     209
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 187.1
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 186.9,
+    "nariz_frontal_lum_p5": 174.3,
+    "nariz_frontal_lum_p10": 178.0
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 191.6,
+    "perfil_tri_lum_p5_pele": 129.7,
+    "perfil_tri_px_pele": 7946
+   }
+  },
+  "I75SF": {
+   "ciano": {
+    "px": 4392,
+    "bbox": [
+     252,
+     163,
+     547,
+     209
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 187.1
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 188.0,
+    "nariz_frontal_lum_p5": 178.3,
+    "nariz_frontal_lum_p10": 181.0
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 191.2,
+    "perfil_tri_lum_p5_pele": 129.7,
+    "perfil_tri_px_pele": 7946
+   }
+  }
+ },
+ "amazon": {
+  "E12_ciano": {
+   "px": 4647,
+   "bbox": [
+    248,
+    156,
+    551,
+    203
+   ]
+  },
+  "E12_peito": {
+   "frac_lum_gt240": 0.0,
+   "frac_lum_gt235_sat_lt25": 0.0,
+   "lum_media": 113.8
+  },
+  "H75S": {
+   "ciano": {
+    "px": 4636,
+    "bbox": [
+     248,
+     156,
+     551,
+     203
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 116.8
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 187.0,
+    "nariz_frontal_lum_p5": 166.3,
+    "nariz_frontal_lum_p10": 172.0
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 187.3,
+    "perfil_tri_lum_p5_pele": 137.0,
+    "perfil_tri_px_pele": 10179
+   }
+  },
+  "J40M": {
+   "ciano": {
+    "px": 4636,
+    "bbox": [
+     248,
+     156,
+     551,
+     203
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 116.8
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 188.2,
+    "nariz_frontal_lum_p5": 174.0,
+    "nariz_frontal_lum_p10": 177.7
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 188.4,
+    "perfil_tri_lum_p5_pele": 137.0,
+    "perfil_tri_px_pele": 10179
+   }
+  },
+  "J60M": {
+   "ciano": {
+    "px": 4636,
+    "bbox": [
+     248,
+     156,
+     551,
+     203
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 116.8
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 188.8,
+    "nariz_frontal_lum_p5": 177.7,
+    "nariz_frontal_lum_p10": 181.0
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 188.6,
+    "perfil_tri_lum_p5_pele": 137.0,
+    "perfil_tri_px_pele": 10179
+   }
+  },
+  "J80M": {
+   "ciano": {
+    "px": 4636,
+    "bbox": [
+     248,
+     156,
+     551,
+     203
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 116.8
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 189.5,
+    "nariz_frontal_lum_p5": 180.3,
+    "nariz_frontal_lum_p10": 183.3
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 188.9,
+    "perfil_tri_lum_p5_pele": 137.0,
+    "perfil_tri_px_pele": 10179
+   }
+  },
+  "I75S": {
+   "ciano": {
+    "px": 4636,
+    "bbox": [
+     248,
+     156,
+     551,
+     203
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 116.8
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 190.3,
+    "nariz_frontal_lum_p5": 183.0,
+    "nariz_frontal_lum_p10": 184.3
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 188.5,
+    "perfil_tri_lum_p5_pele": 137.0,
+    "perfil_tri_px_pele": 10179
+   }
+  },
+  "H75SF": {
+   "ciano": {
+    "px": 4636,
+    "bbox": [
+     248,
+     156,
+     551,
+     203
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 116.8
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 187.1,
+    "nariz_frontal_lum_p5": 166.3,
+    "nariz_frontal_lum_p10": 172.0
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 187.4,
+    "perfil_tri_lum_p5_pele": 136.7,
+    "perfil_tri_px_pele": 10165
+   }
+  },
+  "J40F": {
+   "ciano": {
+    "px": 4636,
+    "bbox": [
+     248,
+     156,
+     551,
+     203
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 116.8
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 188.3,
+    "nariz_frontal_lum_p5": 174.0,
+    "nariz_frontal_lum_p10": 177.7
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 188.5,
+    "perfil_tri_lum_p5_pele": 136.7,
+    "perfil_tri_px_pele": 10165
+   }
+  },
+  "J60F": {
+   "ciano": {
+    "px": 4636,
+    "bbox": [
+     248,
+     156,
+     551,
+     203
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 116.8
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 188.9,
+    "nariz_frontal_lum_p5": 177.7,
+    "nariz_frontal_lum_p10": 181.0
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 188.7,
+    "perfil_tri_lum_p5_pele": 136.7,
+    "perfil_tri_px_pele": 10165
+   }
+  },
+  "J80F": {
+   "ciano": {
+    "px": 4636,
+    "bbox": [
+     248,
+     156,
+     551,
+     203
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 116.8
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 189.6,
+    "nariz_frontal_lum_p5": 180.7,
+    "nariz_frontal_lum_p10": 183.3
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 189.0,
+    "perfil_tri_lum_p5_pele": 136.7,
+    "perfil_tri_px_pele": 10165
+   }
+  },
+  "I75SF": {
+   "ciano": {
+    "px": 4636,
+    "bbox": [
+     248,
+     156,
+     551,
+     203
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 116.8
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 190.4,
+    "nariz_frontal_lum_p5": 183.0,
+    "nariz_frontal_lum_p10": 184.7
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 188.6,
+    "perfil_tri_lum_p5_pele": 136.7,
+    "perfil_tri_px_pele": 10165
+   }
+  }
+ },
+ "ass": {
+  "E12_ciano": {
+   "px": 3956,
+   "bbox": [
+    259,
+    174,
+    541,
+    217
+   ]
+  },
+  "E12_peito": {
+   "frac_lum_gt240": 0.0044,
+   "frac_lum_gt235_sat_lt25": 0.0079,
+   "lum_media": 115.3
+  },
+  "H75S": {
+   "ciano": {
+    "px": 3942,
+    "bbox": [
+     259,
+     174,
+     541,
+     217
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 119.6
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 197.9,
+    "nariz_frontal_lum_p5": 173.7,
+    "nariz_frontal_lum_p10": 181.0
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 180.1,
+    "perfil_tri_lum_p5_pele": 153.7,
+    "perfil_tri_px_pele": 8351
+   }
+  },
+  "J40M": {
+   "ciano": {
+    "px": 3942,
+    "bbox": [
+     259,
+     174,
+     541,
+     217
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 119.6
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 200.4,
+    "nariz_frontal_lum_p5": 184.7,
+    "nariz_frontal_lum_p10": 189.3
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 182.1,
+    "perfil_tri_lum_p5_pele": 158.0,
+    "perfil_tri_px_pele": 8351
+   }
+  },
+  "J60M": {
+   "ciano": {
+    "px": 3942,
+    "bbox": [
+     259,
+     174,
+     541,
+     217
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 119.6
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 201.6,
+    "nariz_frontal_lum_p5": 189.0,
+    "nariz_frontal_lum_p10": 193.3
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 182.7,
+    "perfil_tri_lum_p5_pele": 158.0,
+    "perfil_tri_px_pele": 8351
+   }
+  },
+  "J80M": {
+   "ciano": {
+    "px": 3942,
+    "bbox": [
+     259,
+     174,
+     541,
+     217
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 119.6
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 202.8,
+    "nariz_frontal_lum_p5": 193.3,
+    "nariz_frontal_lum_p10": 196.7
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 183.3,
+    "perfil_tri_lum_p5_pele": 158.0,
+    "perfil_tri_px_pele": 8351
+   }
+  },
+  "I75S": {
+   "ciano": {
+    "px": 3942,
+    "bbox": [
+     259,
+     174,
+     541,
+     217
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 119.6
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 203.9,
+    "nariz_frontal_lum_p5": 197.7,
+    "nariz_frontal_lum_p10": 199.3
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 183.1,
+    "perfil_tri_lum_p5_pele": 158.0,
+    "perfil_tri_px_pele": 8351
+   }
+  },
+  "H75SF": {
+   "ciano": {
+    "px": 3942,
+    "bbox": [
+     259,
+     174,
+     541,
+     217
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 119.6
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 198.2,
+    "nariz_frontal_lum_p5": 174.0,
+    "nariz_frontal_lum_p10": 181.3
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 180.5,
+    "perfil_tri_lum_p5_pele": 153.7,
+    "perfil_tri_px_pele": 8330
+   }
+  },
+  "J40F": {
+   "ciano": {
+    "px": 3942,
+    "bbox": [
+     259,
+     174,
+     541,
+     217
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 119.6
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 200.6,
+    "nariz_frontal_lum_p5": 185.0,
+    "nariz_frontal_lum_p10": 189.7
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 182.4,
+    "perfil_tri_lum_p5_pele": 158.0,
+    "perfil_tri_px_pele": 8330
+   }
+  },
+  "J60F": {
+   "ciano": {
+    "px": 3942,
+    "bbox": [
+     259,
+     174,
+     541,
+     217
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 119.6
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 201.8,
+    "nariz_frontal_lum_p5": 189.0,
+    "nariz_frontal_lum_p10": 193.3
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 183.0,
+    "perfil_tri_lum_p5_pele": 158.0,
+    "perfil_tri_px_pele": 8330
+   }
+  },
+  "J80F": {
+   "ciano": {
+    "px": 3942,
+    "bbox": [
+     259,
+     174,
+     541,
+     217
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 119.6
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 202.9,
+    "nariz_frontal_lum_p5": 193.3,
+    "nariz_frontal_lum_p10": 197.0
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 183.6,
+    "perfil_tri_lum_p5_pele": 158.0,
+    "perfil_tri_px_pele": 8330
+   }
+  },
+  "I75SF": {
+   "ciano": {
+    "px": 3942,
+    "bbox": [
+     259,
+     174,
+     541,
+     217
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 119.6
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 204.0,
+    "nariz_frontal_lum_p5": 197.7,
+    "nariz_frontal_lum_p10": 199.3
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 183.3,
+    "perfil_tri_lum_p5_pele": 158.0,
+    "perfil_tri_px_pele": 8330
+   }
+  }
+ },
+ "boner": {
+  "E12_ciano": {
+   "px": 3725,
+   "bbox": [
+    263,
+    181,
+    536,
+    223
+   ]
+  },
+  "E12_peito": {
+   "frac_lum_gt240": 0.0039,
+   "frac_lum_gt235_sat_lt25": 0.0049,
+   "lum_media": 169.4
+  },
+  "H75S": {
+   "ciano": {
+    "px": 3722,
+    "bbox": [
+     263,
+     181,
+     536,
+     223
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 181.9
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 181.1,
+    "nariz_frontal_lum_p5": 161.0,
+    "nariz_frontal_lum_p10": 167.3
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 180.6,
+    "perfil_tri_lum_p5_pele": 156.3,
+    "perfil_tri_px_pele": 8519
+   }
+  },
+  "J40M": {
+   "ciano": {
+    "px": 3722,
+    "bbox": [
+     263,
+     181,
+     536,
+     223
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 181.9
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 182.5,
+    "nariz_frontal_lum_p5": 168.3,
+    "nariz_frontal_lum_p10": 172.7
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 179.7,
+    "perfil_tri_lum_p5_pele": 161.0,
+    "perfil_tri_px_pele": 8519
+   }
+  },
+  "J60M": {
+   "ciano": {
+    "px": 3722,
+    "bbox": [
+     263,
+     181,
+     536,
+     223
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 181.9
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 183.2,
+    "nariz_frontal_lum_p5": 171.3,
+    "nariz_frontal_lum_p10": 175.3
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 180.0,
+    "perfil_tri_lum_p5_pele": 163.3,
+    "perfil_tri_px_pele": 8519
+   }
+  },
+  "J80M": {
+   "ciano": {
+    "px": 3722,
+    "bbox": [
+     263,
+     181,
+     536,
+     223
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 181.9
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 184.2,
+    "nariz_frontal_lum_p5": 174.3,
+    "nariz_frontal_lum_p10": 177.3
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 180.4,
+    "perfil_tri_lum_p5_pele": 163.3,
+    "perfil_tri_px_pele": 8519
+   }
+  },
+  "I75S": {
+   "ciano": {
+    "px": 3722,
+    "bbox": [
+     263,
+     181,
+     536,
+     223
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 181.9
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 185.3,
+    "nariz_frontal_lum_p5": 178.0,
+    "nariz_frontal_lum_p10": 178.7
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 182.1,
+    "perfil_tri_lum_p5_pele": 163.3,
+    "perfil_tri_px_pele": 8519
+   }
+  },
+  "H75SF": {
+   "ciano": {
+    "px": 3722,
+    "bbox": [
+     263,
+     181,
+     536,
+     223
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 181.9
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 181.4,
+    "nariz_frontal_lum_p5": 161.0,
+    "nariz_frontal_lum_p10": 167.3
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 179.8,
+    "perfil_tri_lum_p5_pele": 155.9,
+    "perfil_tri_px_pele": 8493
+   }
+  },
+  "J40F": {
+   "ciano": {
+    "px": 3722,
+    "bbox": [
+     263,
+     181,
+     536,
+     223
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 181.9
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 182.8,
+    "nariz_frontal_lum_p5": 168.3,
+    "nariz_frontal_lum_p10": 172.7
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 179.1,
+    "perfil_tri_lum_p5_pele": 160.9,
+    "perfil_tri_px_pele": 8493
+   }
+  },
+  "J60F": {
+   "ciano": {
+    "px": 3722,
+    "bbox": [
+     263,
+     181,
+     536,
+     223
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 181.9
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 183.6,
+    "nariz_frontal_lum_p5": 171.3,
+    "nariz_frontal_lum_p10": 175.3
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 179.4,
+    "perfil_tri_lum_p5_pele": 163.3,
+    "perfil_tri_px_pele": 8493
+   }
+  },
+  "J80F": {
+   "ciano": {
+    "px": 3722,
+    "bbox": [
+     263,
+     181,
+     536,
+     223
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 181.9
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 184.5,
+    "nariz_frontal_lum_p5": 174.3,
+    "nariz_frontal_lum_p10": 177.3
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 179.7,
+    "perfil_tri_lum_p5_pele": 163.3,
+    "perfil_tri_px_pele": 8493
+   }
+  },
+  "I75SF": {
+   "ciano": {
+    "px": 3722,
+    "bbox": [
+     263,
+     181,
+     536,
+     223
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 181.9
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 185.5,
+    "nariz_frontal_lum_p5": 178.0,
+    "nariz_frontal_lum_p10": 179.0
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 181.3,
+    "perfil_tri_lum_p5_pele": 163.3,
+    "perfil_tri_px_pele": 8493
+   }
+  }
+ },
+ "cum": {
+  "E12_ciano": {
+   "px": 4839,
+   "bbox": [
+    245,
+    151,
+    554,
+    199
+   ]
+  },
+  "E12_peito": {
+   "frac_lum_gt240": 0.0013,
+   "frac_lum_gt235_sat_lt25": 0.0172,
+   "lum_media": 187.8
+  },
+  "H75S": {
+   "ciano": {
+    "px": 4821,
+    "bbox": [
+     245,
+     151,
+     554,
+     199
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 201.5
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 195.3,
+    "nariz_frontal_lum_p5": 171.3,
+    "nariz_frontal_lum_p10": 178.3
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 181.5,
+    "perfil_tri_lum_p5_pele": 143.3,
+    "perfil_tri_px_pele": 7511
+   }
+  },
+  "J40M": {
+   "ciano": {
+    "px": 4821,
+    "bbox": [
+     245,
+     151,
+     554,
+     199
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 201.5
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 198.1,
+    "nariz_frontal_lum_p5": 179.7,
+    "nariz_frontal_lum_p10": 186.7
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 183.0,
+    "perfil_tri_lum_p5_pele": 143.3,
+    "perfil_tri_px_pele": 7511
+   }
+  },
+  "J60M": {
+   "ciano": {
+    "px": 4821,
+    "bbox": [
+     245,
+     151,
+     554,
+     199
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 201.5
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 199.4,
+    "nariz_frontal_lum_p5": 184.0,
+    "nariz_frontal_lum_p10": 189.7
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 183.7,
+    "perfil_tri_lum_p5_pele": 143.3,
+    "perfil_tri_px_pele": 7511
+   }
+  },
+  "J80M": {
+   "ciano": {
+    "px": 4821,
+    "bbox": [
+     245,
+     151,
+     554,
+     199
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 201.5
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 200.7,
+    "nariz_frontal_lum_p5": 189.0,
+    "nariz_frontal_lum_p10": 192.7
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 184.3,
+    "perfil_tri_lum_p5_pele": 143.3,
+    "perfil_tri_px_pele": 7511
+   }
+  },
+  "I75S": {
+   "ciano": {
+    "px": 4821,
+    "bbox": [
+     245,
+     151,
+     554,
+     199
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 201.5
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 201.9,
+    "nariz_frontal_lum_p5": 191.7,
+    "nariz_frontal_lum_p10": 196.0
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 184.7,
+    "perfil_tri_lum_p5_pele": 143.3,
+    "perfil_tri_px_pele": 7511
+   }
+  },
+  "H75SF": {
+   "ciano": {
+    "px": 4821,
+    "bbox": [
+     245,
+     151,
+     554,
+     199
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 201.5
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 195.4,
+    "nariz_frontal_lum_p5": 172.0,
+    "nariz_frontal_lum_p10": 178.7
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 181.5,
+    "perfil_tri_lum_p5_pele": 143.3,
+    "perfil_tri_px_pele": 7485
+   }
+  },
+  "J40F": {
+   "ciano": {
+    "px": 4821,
+    "bbox": [
+     245,
+     151,
+     554,
+     199
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 201.5
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 198.2,
+    "nariz_frontal_lum_p5": 179.7,
+    "nariz_frontal_lum_p10": 186.7
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 183.1,
+    "perfil_tri_lum_p5_pele": 143.3,
+    "perfil_tri_px_pele": 7485
+   }
+  },
+  "J60F": {
+   "ciano": {
+    "px": 4821,
+    "bbox": [
+     245,
+     151,
+     554,
+     199
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 201.5
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 199.5,
+    "nariz_frontal_lum_p5": 184.0,
+    "nariz_frontal_lum_p10": 189.7
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 183.7,
+    "perfil_tri_lum_p5_pele": 143.3,
+    "perfil_tri_px_pele": 7485
+   }
+  },
+  "J80F": {
+   "ciano": {
+    "px": 4821,
+    "bbox": [
+     245,
+     151,
+     554,
+     199
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 201.5
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 200.8,
+    "nariz_frontal_lum_p5": 189.0,
+    "nariz_frontal_lum_p10": 192.7
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 184.3,
+    "perfil_tri_lum_p5_pele": 143.3,
+    "perfil_tri_px_pele": 7485
+   }
+  },
+  "I75SF": {
+   "ciano": {
+    "px": 4821,
+    "bbox": [
+     245,
+     151,
+     554,
+     199
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 201.5
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 202.0,
+    "nariz_frontal_lum_p5": 191.7,
+    "nariz_frontal_lum_p10": 196.0
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 184.5,
+    "perfil_tri_lum_p5_pele": 143.3,
+    "perfil_tri_px_pele": 7485
+   }
+  }
+ },
+ "titjob": {
+  "E12_ciano": {
+   "px": 3944,
+   "bbox": [
+    258,
+    172,
+    541,
+    215
+   ]
+  },
+  "E12_peito": {
+   "frac_lum_gt240": 0.0387,
+   "frac_lum_gt235_sat_lt25": 0.0402,
+   "lum_media": 208.8
+  },
+  "H75S": {
+   "ciano": {
+    "px": 3938,
+    "bbox": [
+     258,
+     172,
+     541,
+     215
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 222.1
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 218.5,
+    "nariz_frontal_lum_p5": 187.3,
+    "nariz_frontal_lum_p10": 196.3
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 210.0,
+    "perfil_tri_lum_p5_pele": 145.7,
+    "perfil_tri_px_pele": 8465
+   }
+  },
+  "J40M": {
+   "ciano": {
+    "px": 3938,
+    "bbox": [
+     258,
+     172,
+     541,
+     215
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 222.1
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 222.2,
+    "nariz_frontal_lum_p5": 203.3,
+    "nariz_frontal_lum_p10": 209.7
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 213.2,
+    "perfil_tri_lum_p5_pele": 145.7,
+    "perfil_tri_px_pele": 8465
+   }
+  },
+  "J60M": {
+   "ciano": {
+    "px": 3938,
+    "bbox": [
+     258,
+     172,
+     541,
+     215
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 222.1
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 223.9,
+    "nariz_frontal_lum_p5": 211.3,
+    "nariz_frontal_lum_p10": 216.3
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 213.6,
+    "perfil_tri_lum_p5_pele": 145.7,
+    "perfil_tri_px_pele": 8465
+   }
+  },
+  "J80M": {
+   "ciano": {
+    "px": 3938,
+    "bbox": [
+     258,
+     172,
+     541,
+     215
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 222.1
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 225.4,
+    "nariz_frontal_lum_p5": 218.0,
+    "nariz_frontal_lum_p10": 221.0
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 214.1,
+    "perfil_tri_lum_p5_pele": 145.7,
+    "perfil_tri_px_pele": 8465
+   }
+  },
+  "I75S": {
+   "ciano": {
+    "px": 3938,
+    "bbox": [
+     258,
+     172,
+     541,
+     215
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 222.1
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 226.7,
+    "nariz_frontal_lum_p5": 222.0,
+    "nariz_frontal_lum_p10": 222.7
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 212.5,
+    "perfil_tri_lum_p5_pele": 145.7,
+    "perfil_tri_px_pele": 8465
+   }
+  },
+  "H75SF": {
+   "ciano": {
+    "px": 3938,
+    "bbox": [
+     258,
+     172,
+     541,
+     215
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 222.1
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 219.0,
+    "nariz_frontal_lum_p5": 187.7,
+    "nariz_frontal_lum_p10": 196.7
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 210.7,
+    "perfil_tri_lum_p5_pele": 145.7,
+    "perfil_tri_px_pele": 8447
+   }
+  },
+  "J40F": {
+   "ciano": {
+    "px": 3938,
+    "bbox": [
+     258,
+     172,
+     541,
+     215
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 222.1
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 222.6,
+    "nariz_frontal_lum_p5": 203.7,
+    "nariz_frontal_lum_p10": 210.0
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 213.8,
+    "perfil_tri_lum_p5_pele": 145.7,
+    "perfil_tri_px_pele": 8447
+   }
+  },
+  "J60F": {
+   "ciano": {
+    "px": 3938,
+    "bbox": [
+     258,
+     172,
+     541,
+     215
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 222.1
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 224.2,
+    "nariz_frontal_lum_p5": 211.7,
+    "nariz_frontal_lum_p10": 216.3
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 214.2,
+    "perfil_tri_lum_p5_pele": 145.7,
+    "perfil_tri_px_pele": 8447
+   }
+  },
+  "J80F": {
+   "ciano": {
+    "px": 3938,
+    "bbox": [
+     258,
+     172,
+     541,
+     215
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 222.1
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 225.7,
+    "nariz_frontal_lum_p5": 218.0,
+    "nariz_frontal_lum_p10": 221.0
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 214.7,
+    "perfil_tri_lum_p5_pele": 145.7,
+    "perfil_tri_px_pele": 8447
+   }
+  },
+  "I75SF": {
+   "ciano": {
+    "px": 3938,
+    "bbox": [
+     258,
+     172,
+     541,
+     215
+    ]
+   },
+   "peito": {
+    "frac_lum_gt240": 0.0,
+    "frac_lum_gt235_sat_lt25": 0.0,
+    "lum_media": 222.1
+   },
+   "sombra": {
+    "nariz_frontal_lum_media": 226.9,
+    "nariz_frontal_lum_p5": 222.0,
+    "nariz_frontal_lum_p10": 222.7
+   },
+   "perfil_tri": {
+    "perfil_tri_lum_media_pele": 213.1,
+    "perfil_tri_lum_p5_pele": 145.7,
+    "perfil_tri_px_pele": 8447
+   }
+  }
+ }
+}

@@ -1,0 +1,692 @@
+{
+ "J40M": {
+  "sha256": "31f9c9c5a734baffdb6158b94f343fafa7df6c3cd41873e4a13c304bb26bc5b4",
+  "base_H": "H75S",
+  "dose_I": 0.4,
+  "contraparte_I": "I75S",
+  "sha256_base_H": "2bb3aab7e020e7799def69ce5ce8a41fe1d4b0ee1ab36b2a17743ffd8a7c7ebf",
+  "sha256_contraparte_I": "78f047b63bb94b72eadb6bd32e8acdd2bc7ca44f1a31e54b31f4d9c31b41530e",
+  "proporcoes": {
+   "largura_max_face_mm": 146.0,
+   "largura_bochecha_y165_167_mm": 137.7,
+   "largura_mandibula_y162_164_mm": 78.8,
+   "altura_face_queixo_topo_mm": 119.9,
+   "razao_largura_altura": 1.217,
+   "queixo_y_mm": 1619.3,
+   "topo_testa_y_mm": 1739.3,
+   "topo_cabelo_head_y_mm": 1775.8,
+   "labio_a_queixo_mm": 20.6,
+   "olho_a_labio_mm": 42.8,
+   "olho_a_topo_testa_mm": 56.5,
+   "largura_boca_mm": 32.5,
+   "altura_labios_mm": 9.76,
+   "altura_olhos_mm": 20.26,
+   "projecao_labio_zmax_mm": 121.21,
+   "nariz_zmax_y165_167_mm": 119.54,
+   "ponte_zmax_y168_169_mm": 114.81,
+   "testa_zmax_y170_171_mm": 122.82,
+   "queixo_largura_y161_1625_frente_mm": 51.5,
+   "pescoco_base_y_min_mm": 1540.3,
+   "pescoco004_y_min_mm": 1534.9,
+   "pescoco_largura_y155_157_mm": 73.1
+  },
+  "mascara": {
+   "dose_I": 0.4,
+   "nariz_verts_w_gt01": 312,
+   "bochecha_verts_w_gt01": 866,
+   "bochecha_verts_w_gt05": 492,
+   "bochecha_w_max": 1.0,
+   "w_max_labio_filtrum_nariz_y_le_16435": 0.0,
+   "w_max_labio_filtrum_bochecha_absx_le_18mm": 0.0,
+   "w_max_olho_nariz_y_ge_1663": 0.0,
+   "w_max_olho_bochecha_y_ge_1663": 0.0
+  },
+  "underside_antes_H": {
+   "n_verts": 235,
+   "ny_media": -0.209,
+   "ny_min": -0.638,
+   "col_lum_media": 0.916,
+   "col_lum_min": 0.818
+  },
+  "underside_depois_J": {
+   "n_verts": 235,
+   "ny_media": -0.143,
+   "ny_min": -0.436,
+   "col_lum_media": 0.934,
+   "col_lum_min": 0.865
+  },
+  "bochecha_antes_H": {
+   "n_verts": 310,
+   "ny_media": -0.377,
+   "ny_min": -0.551,
+   "col_lum_media": 0.959,
+   "col_lum_min": 0.926
+  },
+  "bochecha_depois_J": {
+   "n_verts": 310,
+   "ny_media": -0.239,
+   "ny_min": -0.418,
+   "col_lum_media": 0.966,
+   "col_lum_min": 0.942
+  },
+  "max_local_vs_baseH": {
+   "skin.face.003": [
+    1.0,
+    1.0
+   ],
+   "skin.lips": [
+    1.0,
+    1.0
+   ],
+   "mouth": [
+    1.0,
+    1.0
+   ],
+   "eyes.002": [
+    1.0,
+    1.0
+   ],
+   "skin.face.004": [
+    1.0,
+    1.0
+   ]
+  },
+  "max_local_vs_I": {
+   "skin.face.003": [
+    1.0,
+    1.0
+   ],
+   "skin.lips": [
+    1.0,
+    1.0
+   ],
+   "mouth": [
+    1.0,
+    1.0
+   ],
+   "eyes.002": [
+    1.0,
+    1.0
+   ],
+   "skin.face.004": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "J60M": {
+  "sha256": "817b79446379f263a0233fa26f0a910ec5925d8f770a60258e271a8dc99570bc",
+  "base_H": "H75S",
+  "dose_I": 0.6,
+  "contraparte_I": "I75S",
+  "sha256_base_H": "2bb3aab7e020e7799def69ce5ce8a41fe1d4b0ee1ab36b2a17743ffd8a7c7ebf",
+  "sha256_contraparte_I": "78f047b63bb94b72eadb6bd32e8acdd2bc7ca44f1a31e54b31f4d9c31b41530e",
+  "proporcoes": {
+   "largura_max_face_mm": 146.0,
+   "largura_bochecha_y165_167_mm": 137.7,
+   "largura_mandibula_y162_164_mm": 78.8,
+   "altura_face_queixo_topo_mm": 119.9,
+   "razao_largura_altura": 1.217,
+   "queixo_y_mm": 1619.3,
+   "topo_testa_y_mm": 1739.3,
+   "topo_cabelo_head_y_mm": 1775.8,
+   "labio_a_queixo_mm": 20.6,
+   "olho_a_labio_mm": 42.8,
+   "olho_a_topo_testa_mm": 56.5,
+   "largura_boca_mm": 32.5,
+   "altura_labios_mm": 9.76,
+   "altura_olhos_mm": 20.26,
+   "projecao_labio_zmax_mm": 121.21,
+   "nariz_zmax_y165_167_mm": 119.54,
+   "ponte_zmax_y168_169_mm": 114.81,
+   "testa_zmax_y170_171_mm": 122.82,
+   "queixo_largura_y161_1625_frente_mm": 51.5,
+   "pescoco_base_y_min_mm": 1540.3,
+   "pescoco004_y_min_mm": 1534.9,
+   "pescoco_largura_y155_157_mm": 73.1
+  },
+  "mascara": {
+   "dose_I": 0.6,
+   "nariz_verts_w_gt01": 312,
+   "bochecha_verts_w_gt01": 866,
+   "bochecha_verts_w_gt05": 492,
+   "bochecha_w_max": 1.0,
+   "w_max_labio_filtrum_nariz_y_le_16435": 0.0,
+   "w_max_labio_filtrum_bochecha_absx_le_18mm": 0.0,
+   "w_max_olho_nariz_y_ge_1663": 0.0,
+   "w_max_olho_bochecha_y_ge_1663": 0.0
+  },
+  "underside_antes_H": {
+   "n_verts": 235,
+   "ny_media": -0.209,
+   "ny_min": -0.638,
+   "col_lum_media": 0.916,
+   "col_lum_min": 0.818
+  },
+  "underside_depois_J": {
+   "n_verts": 235,
+   "ny_media": -0.107,
+   "ny_min": -0.319,
+   "col_lum_media": 0.944,
+   "col_lum_min": 0.886
+  },
+  "bochecha_antes_H": {
+   "n_verts": 310,
+   "ny_media": -0.377,
+   "ny_min": -0.551,
+   "col_lum_media": 0.959,
+   "col_lum_min": 0.926
+  },
+  "bochecha_depois_J": {
+   "n_verts": 310,
+   "ny_media": -0.239,
+   "ny_min": -0.418,
+   "col_lum_media": 0.966,
+   "col_lum_min": 0.942
+  },
+  "max_local_vs_baseH": {
+   "skin.face.003": [
+    1.0,
+    1.0
+   ],
+   "skin.lips": [
+    1.0,
+    1.0
+   ],
+   "mouth": [
+    1.0,
+    1.0
+   ],
+   "eyes.002": [
+    1.0,
+    1.0
+   ],
+   "skin.face.004": [
+    1.0,
+    1.0
+   ]
+  },
+  "max_local_vs_I": {
+   "skin.face.003": [
+    1.0,
+    1.0
+   ],
+   "skin.lips": [
+    1.0,
+    1.0
+   ],
+   "mouth": [
+    1.0,
+    1.0
+   ],
+   "eyes.002": [
+    1.0,
+    1.0
+   ],
+   "skin.face.004": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "J80M": {
+  "sha256": "ca96cb55dcf04ec26336cf04de6b5cb7a4783c61b714162a1c1c77f98cadb9f9",
+  "base_H": "H75S",
+  "dose_I": 0.8,
+  "contraparte_I": "I75S",
+  "sha256_base_H": "2bb3aab7e020e7799def69ce5ce8a41fe1d4b0ee1ab36b2a17743ffd8a7c7ebf",
+  "sha256_contraparte_I": "78f047b63bb94b72eadb6bd32e8acdd2bc7ca44f1a31e54b31f4d9c31b41530e",
+  "proporcoes": {
+   "largura_max_face_mm": 146.0,
+   "largura_bochecha_y165_167_mm": 137.7,
+   "largura_mandibula_y162_164_mm": 78.8,
+   "altura_face_queixo_topo_mm": 119.9,
+   "razao_largura_altura": 1.217,
+   "queixo_y_mm": 1619.3,
+   "topo_testa_y_mm": 1739.3,
+   "topo_cabelo_head_y_mm": 1775.8,
+   "labio_a_queixo_mm": 20.6,
+   "olho_a_labio_mm": 42.8,
+   "olho_a_topo_testa_mm": 56.5,
+   "largura_boca_mm": 32.5,
+   "altura_labios_mm": 9.76,
+   "altura_olhos_mm": 20.26,
+   "projecao_labio_zmax_mm": 121.21,
+   "nariz_zmax_y165_167_mm": 119.54,
+   "ponte_zmax_y168_169_mm": 114.81,
+   "testa_zmax_y170_171_mm": 122.82,
+   "queixo_largura_y161_1625_frente_mm": 51.5,
+   "pescoco_base_y_min_mm": 1540.3,
+   "pescoco004_y_min_mm": 1534.9,
+   "pescoco_largura_y155_157_mm": 73.1
+  },
+  "mascara": {
+   "dose_I": 0.8,
+   "nariz_verts_w_gt01": 312,
+   "bochecha_verts_w_gt01": 866,
+   "bochecha_verts_w_gt05": 492,
+   "bochecha_w_max": 1.0,
+   "w_max_labio_filtrum_nariz_y_le_16435": 0.0,
+   "w_max_labio_filtrum_bochecha_absx_le_18mm": 0.0,
+   "w_max_olho_nariz_y_ge_1663": 0.0,
+   "w_max_olho_bochecha_y_ge_1663": 0.0
+  },
+  "underside_antes_H": {
+   "n_verts": 235,
+   "ny_media": -0.209,
+   "ny_min": -0.638,
+   "col_lum_media": 0.916,
+   "col_lum_min": 0.818
+  },
+  "underside_depois_J": {
+   "n_verts": 235,
+   "ny_media": -0.07,
+   "ny_min": -0.197,
+   "col_lum_media": 0.953,
+   "col_lum_min": 0.902
+  },
+  "bochecha_antes_H": {
+   "n_verts": 310,
+   "ny_media": -0.377,
+   "ny_min": -0.551,
+   "col_lum_media": 0.959,
+   "col_lum_min": 0.926
+  },
+  "bochecha_depois_J": {
+   "n_verts": 310,
+   "ny_media": -0.239,
+   "ny_min": -0.418,
+   "col_lum_media": 0.966,
+   "col_lum_min": 0.942
+  },
+  "max_local_vs_baseH": {
+   "skin.face.003": [
+    1.0,
+    1.0
+   ],
+   "skin.lips": [
+    1.0,
+    1.0
+   ],
+   "mouth": [
+    1.0,
+    1.0
+   ],
+   "eyes.002": [
+    1.0,
+    1.0
+   ],
+   "skin.face.004": [
+    1.0,
+    1.0
+   ]
+  },
+  "max_local_vs_I": {
+   "skin.face.003": [
+    1.0,
+    1.0
+   ],
+   "skin.lips": [
+    1.0,
+    1.0
+   ],
+   "mouth": [
+    1.0,
+    1.0
+   ],
+   "eyes.002": [
+    1.0,
+    1.0
+   ],
+   "skin.face.004": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "J40F": {
+  "sha256": "6c94320664ab90112a9159cede7f32a7b4b8aa1347051b3db623feb062ba44b6",
+  "base_H": "H75SF",
+  "dose_I": 0.4,
+  "contraparte_I": "I75SF",
+  "sha256_base_H": "8eca4297cf303dfceb101eb95c48490ac29c178081a30136e52a316540f3d9aa",
+  "sha256_contraparte_I": "15bc131e231d3e5c7bd9e340571b347dedf6e753e9baaee284a195b26e630842",
+  "proporcoes": {
+   "largura_max_face_mm": 146.0,
+   "largura_bochecha_y165_167_mm": 137.7,
+   "largura_mandibula_y162_164_mm": 78.8,
+   "altura_face_queixo_topo_mm": 119.4,
+   "razao_largura_altura": 1.222,
+   "queixo_y_mm": 1619.8,
+   "topo_testa_y_mm": 1739.3,
+   "topo_cabelo_head_y_mm": 1775.8,
+   "labio_a_queixo_mm": 20.1,
+   "olho_a_labio_mm": 42.8,
+   "olho_a_topo_testa_mm": 56.5,
+   "largura_boca_mm": 32.5,
+   "altura_labios_mm": 9.76,
+   "altura_olhos_mm": 20.26,
+   "projecao_labio_zmax_mm": 121.21,
+   "nariz_zmax_y165_167_mm": 119.29,
+   "ponte_zmax_y168_169_mm": 114.81,
+   "testa_zmax_y170_171_mm": 122.82,
+   "queixo_largura_y161_1625_frente_mm": 51.9,
+   "pescoco_base_y_min_mm": 1540.3,
+   "pescoco004_y_min_mm": 1534.9,
+   "pescoco_largura_y155_157_mm": 73.1
+  },
+  "mascara": {
+   "dose_I": 0.4,
+   "nariz_verts_w_gt01": 312,
+   "bochecha_verts_w_gt01": 866,
+   "bochecha_verts_w_gt05": 492,
+   "bochecha_w_max": 1.0,
+   "w_max_labio_filtrum_nariz_y_le_16435": 0.0,
+   "w_max_labio_filtrum_bochecha_absx_le_18mm": 0.0,
+   "w_max_olho_nariz_y_ge_1663": 0.0,
+   "w_max_olho_bochecha_y_ge_1663": 0.0
+  },
+  "underside_antes_H": {
+   "n_verts": 237,
+   "ny_media": -0.197,
+   "ny_min": -0.638,
+   "col_lum_media": 0.916,
+   "col_lum_min": 0.818
+  },
+  "underside_depois_J": {
+   "n_verts": 237,
+   "ny_media": -0.135,
+   "ny_min": -0.436,
+   "col_lum_media": 0.935,
+   "col_lum_min": 0.865
+  },
+  "bochecha_antes_H": {
+   "n_verts": 310,
+   "ny_media": -0.376,
+   "ny_min": -0.549,
+   "col_lum_media": 0.959,
+   "col_lum_min": 0.926
+  },
+  "bochecha_depois_J": {
+   "n_verts": 310,
+   "ny_media": -0.238,
+   "ny_min": -0.416,
+   "col_lum_media": 0.966,
+   "col_lum_min": 0.942
+  },
+  "max_local_vs_baseH": {
+   "skin.face.003": [
+    1.0,
+    1.0
+   ],
+   "skin.lips": [
+    1.0,
+    1.0
+   ],
+   "mouth": [
+    1.0,
+    1.0
+   ],
+   "eyes.002": [
+    1.0,
+    1.0
+   ],
+   "skin.face.004": [
+    1.0,
+    1.0
+   ]
+  },
+  "max_local_vs_I": {
+   "skin.face.003": [
+    1.0,
+    1.0
+   ],
+   "skin.lips": [
+    1.0,
+    1.0
+   ],
+   "mouth": [
+    1.0,
+    1.0
+   ],
+   "eyes.002": [
+    1.0,
+    1.0
+   ],
+   "skin.face.004": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "J60F": {
+  "sha256": "a35da4fa71fc5654fe633a91587b257fae3ad3dc0e442b94978131006b6ba060",
+  "base_H": "H75SF",
+  "dose_I": 0.6,
+  "contraparte_I": "I75SF",
+  "sha256_base_H": "8eca4297cf303dfceb101eb95c48490ac29c178081a30136e52a316540f3d9aa",
+  "sha256_contraparte_I": "15bc131e231d3e5c7bd9e340571b347dedf6e753e9baaee284a195b26e630842",
+  "proporcoes": {
+   "largura_max_face_mm": 146.0,
+   "largura_bochecha_y165_167_mm": 137.7,
+   "largura_mandibula_y162_164_mm": 78.8,
+   "altura_face_queixo_topo_mm": 119.4,
+   "razao_largura_altura": 1.222,
+   "queixo_y_mm": 1619.8,
+   "topo_testa_y_mm": 1739.3,
+   "topo_cabelo_head_y_mm": 1775.8,
+   "labio_a_queixo_mm": 20.1,
+   "olho_a_labio_mm": 42.8,
+   "olho_a_topo_testa_mm": 56.5,
+   "largura_boca_mm": 32.5,
+   "altura_labios_mm": 9.76,
+   "altura_olhos_mm": 20.26,
+   "projecao_labio_zmax_mm": 121.21,
+   "nariz_zmax_y165_167_mm": 119.29,
+   "ponte_zmax_y168_169_mm": 114.81,
+   "testa_zmax_y170_171_mm": 122.82,
+   "queixo_largura_y161_1625_frente_mm": 51.9,
+   "pescoco_base_y_min_mm": 1540.3,
+   "pescoco004_y_min_mm": 1534.9,
+   "pescoco_largura_y155_157_mm": 73.1
+  },
+  "mascara": {
+   "dose_I": 0.6,
+   "nariz_verts_w_gt01": 312,
+   "bochecha_verts_w_gt01": 866,
+   "bochecha_verts_w_gt05": 492,
+   "bochecha_w_max": 1.0,
+   "w_max_labio_filtrum_nariz_y_le_16435": 0.0,
+   "w_max_labio_filtrum_bochecha_absx_le_18mm": 0.0,
+   "w_max_olho_nariz_y_ge_1663": 0.0,
+   "w_max_olho_bochecha_y_ge_1663": 0.0
+  },
+  "underside_antes_H": {
+   "n_verts": 237,
+   "ny_media": -0.197,
+   "ny_min": -0.638,
+   "col_lum_media": 0.916,
+   "col_lum_min": 0.818
+  },
+  "underside_depois_J": {
+   "n_verts": 237,
+   "ny_media": -0.101,
+   "ny_min": -0.319,
+   "col_lum_media": 0.944,
+   "col_lum_min": 0.886
+  },
+  "bochecha_antes_H": {
+   "n_verts": 310,
+   "ny_media": -0.376,
+   "ny_min": -0.549,
+   "col_lum_media": 0.959,
+   "col_lum_min": 0.926
+  },
+  "bochecha_depois_J": {
+   "n_verts": 310,
+   "ny_media": -0.238,
+   "ny_min": -0.416,
+   "col_lum_media": 0.966,
+   "col_lum_min": 0.942
+  },
+  "max_local_vs_baseH": {
+   "skin.face.003": [
+    1.0,
+    1.0
+   ],
+   "skin.lips": [
+    1.0,
+    1.0
+   ],
+   "mouth": [
+    1.0,
+    1.0
+   ],
+   "eyes.002": [
+    1.0,
+    1.0
+   ],
+   "skin.face.004": [
+    1.0,
+    1.0
+   ]
+  },
+  "max_local_vs_I": {
+   "skin.face.003": [
+    1.0,
+    1.0
+   ],
+   "skin.lips": [
+    1.0,
+    1.0
+   ],
+   "mouth": [
+    1.0,
+    1.0
+   ],
+   "eyes.002": [
+    1.0,
+    1.0
+   ],
+   "skin.face.004": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "J80F": {
+  "sha256": "f84ec16a0be33b29c994d0d7b02e03d79e9a07d6ec872e9e3656857fb5e3982d",
+  "base_H": "H75SF",
+  "dose_I": 0.8,
+  "contraparte_I": "I75SF",
+  "sha256_base_H": "8eca4297cf303dfceb101eb95c48490ac29c178081a30136e52a316540f3d9aa",
+  "sha256_contraparte_I": "15bc131e231d3e5c7bd9e340571b347dedf6e753e9baaee284a195b26e630842",
+  "proporcoes": {
+   "largura_max_face_mm": 146.0,
+   "largura_bochecha_y165_167_mm": 137.7,
+   "largura_mandibula_y162_164_mm": 78.8,
+   "altura_face_queixo_topo_mm": 119.4,
+   "razao_largura_altura": 1.222,
+   "queixo_y_mm": 1619.8,
+   "topo_testa_y_mm": 1739.3,
+   "topo_cabelo_head_y_mm": 1775.8,
+   "labio_a_queixo_mm": 20.1,
+   "olho_a_labio_mm": 42.8,
+   "olho_a_topo_testa_mm": 56.5,
+   "largura_boca_mm": 32.5,
+   "altura_labios_mm": 9.76,
+   "altura_olhos_mm": 20.26,
+   "projecao_labio_zmax_mm": 121.21,
+   "nariz_zmax_y165_167_mm": 119.29,
+   "ponte_zmax_y168_169_mm": 114.81,
+   "testa_zmax_y170_171_mm": 122.82,
+   "queixo_largura_y161_1625_frente_mm": 51.9,
+   "pescoco_base_y_min_mm": 1540.3,
+   "pescoco004_y_min_mm": 1534.9,
+   "pescoco_largura_y155_157_mm": 73.1
+  },
+  "mascara": {
+   "dose_I": 0.8,
+   "nariz_verts_w_gt01": 312,
+   "bochecha_verts_w_gt01": 866,
+   "bochecha_verts_w_gt05": 492,
+   "bochecha_w_max": 1.0,
+   "w_max_labio_filtrum_nariz_y_le_16435": 0.0,
+   "w_max_labio_filtrum_bochecha_absx_le_18mm": 0.0,
+   "w_max_olho_nariz_y_ge_1663": 0.0,
+   "w_max_olho_bochecha_y_ge_1663": 0.0
+  },
+  "underside_antes_H": {
+   "n_verts": 237,
+   "ny_media": -0.197,
+   "ny_min": -0.638,
+   "col_lum_media": 0.916,
+   "col_lum_min": 0.818
+  },
+  "underside_depois_J": {
+   "n_verts": 237,
+   "ny_media": -0.066,
+   "ny_min": -0.197,
+   "col_lum_media": 0.953,
+   "col_lum_min": 0.902
+  },
+  "bochecha_antes_H": {
+   "n_verts": 310,
+   "ny_media": -0.376,
+   "ny_min": -0.549,
+   "col_lum_media": 0.959,
+   "col_lum_min": 0.926
+  },
+  "bochecha_depois_J": {
+   "n_verts": 310,
+   "ny_media": -0.238,
+   "ny_min": -0.416,
+   "col_lum_media": 0.966,
+   "col_lum_min": 0.942
+  },
+  "max_local_vs_baseH": {
+   "skin.face.003": [
+    1.0,
+    1.0
+   ],
+   "skin.lips": [
+    1.0,
+    1.0
+   ],
+   "mouth": [
+    1.0,
+    1.0
+   ],
+   "eyes.002": [
+    1.0,
+    1.0
+   ],
+   "skin.face.004": [
+    1.0,
+    1.0
+   ]
+  },
+  "max_local_vs_I": {
+   "skin.face.003": [
+    1.0,
+    1.0
+   ],
+   "skin.lips": [
+    1.0,
+    1.0
+   ],
+   "mouth": [
+    1.0,
+    1.0
+   ],
+   "eyes.002": [
+    1.0,
+    1.0
+   ],
+   "skin.face.004": [
+    1.0,
+    1.0
+   ]
+  }
+ }
+}
