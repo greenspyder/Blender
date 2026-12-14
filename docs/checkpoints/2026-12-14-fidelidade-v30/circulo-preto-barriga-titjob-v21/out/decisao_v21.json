@@ -1,0 +1,194 @@
+{
+ "snippet_sha256": "5caf288db26874e3deaa8230105dcd4b2d3df437ae6071575f5a9672335da855",
+ "centro": [
+  0.0,
+  0.415,
+  0.093
+ ],
+ "sigma": [
+  0.042,
+  0.05
+ ],
+ "doses_nascem": [
+  0.0,
+  0.0
+ ],
+ "caixa_y": [
+  0.33,
+  0.5
+ ],
+ "x_max": 0.01363,
+ "furos_v20": {
+  "AB_lados_contraditorios": "gramatica v20 aceitava breast_l_r/breast_left_right/eye_l_r/hair_front_back/breast_l_l visiveis; v21 um qualificador por eixo, nenhum repetido",
+  "AC_folha_invisible_wip_parcial": "folha v20 deixava folha_invisible/wip/scratch/temp/parcial/provisoria/preview/sample/demo/ghost_final decidirem; v21 basename compacto sem invisible/wip/scratch/temp/parcial/provisoria/preview/sample/demo/ghost/exemplo/incompleta",
+  "AD_fold_plural_irregular_lr_concatenado": "fold v20 deixava tooth_001+teeth_001/breastl+breast_left/eyer+eye_right/hairl_001+hair_left_001 decidirem; v21 fold teeth->tooth/feet->foot + l/r concatenado apos haste conhecida (+tokens ordenados)",
+  "_v19_YZAA_preservados": {
+   "Y_no_composto_2a_haste": "gramatica v19 aceitava hand_breast/finger_breast/arm_breast/eye_breast/foot_chest/hand_hip visiveis; v20 resto so qualif posicional/mesh cabeca",
+   "Z_folha_debug_teste_old_nobody": "folha v19 deixava folha_debug/teste/old/prev/nobody/bodyoff/hide/mock/proto_final decidirem; v20 basename compacto sem debug/dbg/teste/test/tmp/draft/rascunho/old/legacy/backup/copia/copy/nobody/bodyoff/hide/invisivel/mock/fake/proto nem token prev*",
+   "AA_fold_sinonimo_plural_borda_inicial": "fold v19 deixava breast_l+breast_left/eye_r+eye_right/hairs_001+hair_001/hair_center+hair_centre decidirem; v20 fold sinonimo+plural (borda inicial ja bloqueava, defesa mantida)",
+   "_v18_VWX_preservados": {
+    "V_qualificador_acessorio_generico": "QUALIF v18 com chain/link/pair+genericos main/sub/part/segment/helper/ctrl/geo/node e mesh irrestrito deixava neck_chain/wrist_chain/ear_pair/chest_main/hip_part/chest_ctrl/chest_mesh/hip_mesh/head_mesh visiveis decidirem; v19 qualificadores so posicionais anatomicos e mesh so cabeca/cabelo",
+    "W_folha_diag_ref_sem_body_concatenada": "token exato diag/v2 da v18 deixava folha_diag2_final/folha_diagfinal/folha_ref_final/folha_v2final/folha_sem_body010/folha_body010_oculto/folha_antiga_final decidirem; v19 basename compacto sem diag/ref/v2/body010/sembody/semcorpo/ocult/hidden/antiga/velha/anterior/previa",
+    "X_fold_nao_canonico": "fold caixa/separador da v18 deixava hair001/hair_01/hair_1/hair_001_/hair_001- + hair_001 decidirem; v19 fold canonico fronteira letra-digito+zeros+borda e nenhum no terminando em separador"
+   }
+  }
+ },
+ "validar_aplicacao_v21": {
+  "exata": {
+   "ok": true,
+   "motivo": "fill10+flat0,5 exatos, sigma snippet, caixa absoluta com piso ok, dx=0.00 dy=0.00 dz=0.00mm elipsoide=0.000<=1, gate g1=0.540<0,65 apice H16 intacto; |x|<=0.01363 linha media; alvo GLB/folha/snippet/composicao amarrados; sigma declarado (sem default), alvo schema exato"
+  },
+  "sigma_none": {
+   "ok": false,
+   "motivo": "sigma ausente/None; v12 presumia o sigma do snippet em silencio — aplicacao incompleta nao doseia"
+  },
+  "sem_alvo": {
+   "ok": false,
+   "motivo": "aplicacao sem alvo; dose sem GLB/folha/snippet/composicao nao aplica"
+  }
+ },
+ "checks": {
+  "casos": "19/19",
+  "fronteiras_inclusivas": {
+   "max_local_0,30": "FILL10_FLAT05",
+   "max_local_0,300001": "REJEITAR_DOSE",
+   "peito_+0,5": "FILL10_FLAT05",
+   "peito_0,500001": "REJEITAR_DOSE",
+   "x_0,01363": "FILL10_FLAT05",
+   "x_0,013631": "BLOQUEADO_APLICACAO",
+   "conferencia_2de2": "FILL10_FLAT05",
+   "hide_sufixo_blender_exato_ok": "FILL10_FLAT05",
+   "body_sufixo_ok": "FILL10_FLAT05",
+   "folha_v21_ok": "FILL10_FLAT05",
+   "folha_v20_bloqueia": "BLOQUEADO_IDENTIDADE",
+   "gramatica_spine_breast_ok": "FILL10_FLAT05",
+   "gramatica_eyeball_ok": "FILL10_FLAT05",
+   "gramatica_posicao_ok": "FILL10_FLAT05",
+   "path_subdir_ok": "FILL10_FLAT05"
+  },
+  "grade_exaustiva_n": 768,
+  "grade_distribuicao_v21": {
+   "NENHUMA_DOSE": 12,
+   "FILL10_FLAT05": 6,
+   "REJEITAR_DOSE": 6,
+   "BLOQUEADO_INCONSISTENTE": 384,
+   "BLOQUEADO_GUARDA": 360
+  },
+  "grade_variantes_ruins": {
+   "BLOQUEADO_IDENTIDADE": 216,
+   "NENHUMA_DOSE": 12,
+   "BLOQUEADO_APLICACAO": 12,
+   "BLOQUEADO_INCONSISTENTE": 3840,
+   "BLOQUEADO_GUARDA": 3600
+  },
+  "furoAB_v20_decide_v21_bloqueia": [
+   "breast_l_r",
+   "breast_left_right",
+   "eye_l_r",
+   "hair_front_back",
+   "breast_upper_lower",
+   "breast_inner_outer",
+   "breast_l_l",
+   "hair_front_front",
+   "breast_center_middle",
+   "breast_center_side"
+  ],
+  "furoAC_v20_decide_v21_bloqueia": [
+   "folha_invisible_final",
+   "folha_wip_final",
+   "folha_scratch_final",
+   "folha_temp_final",
+   "folha_parcial_final",
+   "folha_provisoria_final",
+   "folha_preview_final",
+   "folha_sample_final",
+   "folha_demo_final",
+   "folha_ghost_final",
+   "folha_exemplo_final",
+   "folha_incompleta_final"
+  ],
+  "furoAD_v20_decide_v21_bloqueia": [
+   "plural_irregular_teeth",
+   "l_concatenado_breastl",
+   "r_concatenado_eyer",
+   "l_concatenado_hairl"
+  ],
+  "furoY_v19_decide_v20_bloqueia": [
+   "hand_breast",
+   "finger_breast",
+   "arm_breast",
+   "eye_breast",
+   "head_breast",
+   "thigh_breast",
+   "foot_chest",
+   "hand_hip",
+   "hair_breast",
+   "neck_chest",
+   "hand_neck",
+   "finger_hip"
+  ],
+  "furoZ_v19_decide_v20_bloqueia": [
+   "folha_debug_final",
+   "folha_dbg_final",
+   "folha_teste_final",
+   "folha_test_final",
+   "folha_tmp_final",
+   "folha_draft_final",
+   "folha_rascunho_final",
+   "folha_old_final",
+   "folha_legacy_final",
+   "folha_backup_final",
+   "folha_copia_final",
+   "folha_copy_final",
+   "folha_prev_final",
+   "folha_nobody_final",
+   "folha_bodyoff_final",
+   "folha_hide_final",
+   "folha_invisivel_final",
+   "folha_mock_final",
+   "folha_fake_final",
+   "folha_proto_final"
+  ],
+  "furoAA_v19_decide_v20_bloqueia": [
+   "l_left",
+   "r_right",
+   "plural_hairs",
+   "plural_eyes",
+   "centre_center"
+  ],
+  "furoW_v18_decide_v19_bloqueia": [
+   "folha_diag2_final",
+   "folha_diagfinal",
+   "folha_diagnostico2",
+   "folha_ref_final",
+   "folha_ref2_final",
+   "folha_v2final",
+   "folha_finalv2",
+   "folha_sem_body010",
+   "folha_sem_body010_final",
+   "folha_body010_oculto",
+   "folha_oculto_final",
+   "folha_hidden_final",
+   "folha_antiga_final",
+   "folha_sem_corpo"
+  ],
+  "furoX_v18_decide_v19_bloqueia": [
+   "fronteira_letra_digito",
+   "zeros_01",
+   "sem_zeros_1",
+   "borda_underscore",
+   "borda_hifen",
+   "borda_sozinho"
+  ],
+  "aplicacao_casos": {
+   "exata": true,
+   "sigma_none": false,
+   "sem_alvo": false
+  },
+  "snippet_parse_defaults_zero": true,
+  "guarda_offline": true,
+  "v11_a_v18_funcoes_via_ast_hash_conferido": true
+ },
+ "preflight_base_final": "trio fechado RELATORIO/MANIFESTO/DONE hash integral+folha propria+manifesto conferivel+fila livre+GLB unico origem (sha declarado) -> guarda.json do snapshot com sha declarado + versoes_mais_novas -> reimport/mtime -> ler nomes reais dos nos do GLB unico (nos_glb_sha256 = sha do GLB lido; nos_lista_sha256 = sha canonico da lista extraida, distinto das demais identidades) -> hide so dress_001*+panties_001* canonicos == nos de roupa reais, todo no fora do hide na gramatica v21 (haste exata+qualificadores posicionais sem 2a haste nem lados contraditorios/repetidos, mesh so cabeca/cabelo; nome legitimo fora dela revisa a gramatica contra o observado, nunca afrouxando no escuro), exatamente um body_010* presente nunca oculto, nos sem duplicata sob fold canonico+sinonimo/plural+plural-irregular/l-r-concatenado nem borda de separador -> centro re-medido ancora triangulo+baricentricas -> variantes antes/fill10/fill10+flat0,5 frontal/zoom/perfil sem roupa V30 lado a lado mesma pose/enquadramento ou sem equivalente declarado, folha nova arquivada em circulo-...-v21/sheets/ sem marcador diag/ref/v2/sem-body/oculto/antiga/debug/teste/old/prev/nobody/bodyoff/hide/mock/proto/invisible/wip/scratch/temp/parcial/provisoria/preview/sample/demo/ghost (folha_arquivo_sha256 = sha do arquivo) -> metricas schema exato + aplicacao(sigma+alvo, obrigatoria FILL/REJEITAR) -> decidir_v21(metricas, sha_glb, sha_folha, sha_guarda, versoes_mais_novas, nos_reais_glb, folha_path, nos_glb_sha256, folha_arquivo_sha256, nos_lista_sha256) num passo so -> olhar folha -> Lucas/PC/S25",
+ "veredito": "Offline: decidir_v21 fecha lados contraditorios/repetidos, folha invisible/wip/scratch/temp/parcial/provisoria/preview/sample/demo/ghost e duplicata plural-irregular/l-r-concatenado da v20 sem afrouxar; grade/casos/fronteiras v20 preservados; nenhuma dose/render/compilacao com guarda offline."
+}
