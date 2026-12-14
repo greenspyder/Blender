@@ -1,0 +1,54 @@
+{
+ "casos": {
+  "vazio_bloqueia": {
+   "fechou": false,
+   "motivos": [
+    "RELATORIO da versao vazio/curto (<200B)",
+    "DONE vazio",
+    "MANIFESTO_V7.txt: manifesto vazio"
+   ]
+  },
+  "hash_errado_bloqueia": {
+   "fechou": false,
+   "motivos": [
+    "MANIFESTO_V7.txt: hash nao confere: RELATORIO_V7.md"
+   ]
+  },
+  "sem_relatorio_no_manifesto_bloqueia": {
+   "fechou": false,
+   "motivos": [
+    "MANIFESTO_V7.txt: manifesto nao inclui o RELATORIO da versao"
+   ]
+  },
+  "escape_bloqueia": {
+   "fechou": false,
+   "motivos": [
+    "MANIFESTO_V7.txt: path com escape: ../fora.txt",
+    "MANIFESTO_V7.txt: manifesto nao inclui o RELATORIO da versao"
+   ]
+  },
+  "done_checkpoint_divergente_bloqueia": {
+   "fechou": false,
+   "motivos": [
+    "DONE nao contem sha256 do checkpoint.json"
+   ]
+  },
+  "consistente_fecha": {
+   "fechou": true,
+   "motivos": []
+  },
+  "linha_malformada_bloqueia": {
+   "fechou": false,
+   "motivos": [
+    "MANIFESTO_V7.txt: linha malformada: 'cabecalho qualquer'"
+   ]
+  },
+  "godot_case_insensitive": {
+   "Godot_v4": true,
+   "godot_minusculo": true,
+   "python3": false
+  }
+ },
+ "todos_como_esperado": true,
+ "limite_declarado": "trio falso AUTO-CONSISTENTE fecha no criterio hash (integridade != autoria); a protecao real e o coordenador conferir hashes publicados no relatorio da frente, como na v31"
+}

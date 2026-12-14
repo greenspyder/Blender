@@ -1,0 +1,83 @@
+{
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "metodo": "offline: guarda v31+v32 endurecida, teste fixtures, auditoria estatica alem do lint v31; SEM compilar Godot, SEM render (nao competir prioridades)",
+ "guarda_v31_snapshot": {
+  "exit": 2,
+  "trio_fechou_por_hash": false,
+  "godot_procs": 9,
+  "godot_scripts": [
+   "--import",
+   "res://render.gd",
+   "res://render_rosto_v2.gd",
+   "res://render_v11.gd",
+   "res://render_v17.gd",
+   "res://tools_costura/harness.gd"
+  ]
+ },
+ "guarda_v32_snapshot": {
+  "exit": 2,
+  "trio_fechou_por_hash": false,
+  "godot_procs": 9,
+  "motivos_bloqueio": [
+   "bracos_v7: sem RELATORIO da versao",
+   "bracos_v7: sem DONE",
+   "bracos_v7: sem MANIFESTO",
+   "maos_v16: sem RELATORIO da versao",
+   "maos_v16: sem DONE",
+   "maos_v16: sem MANIFESTO",
+   "unificado_v11: sem RELATORIO da versao",
+   "unificado_v11: sem DONE",
+   "unificado_v11: sem MANIFESTO",
+   "fila ocupada: 9 processo(s) Godot em /proc"
+  ]
+ },
+ "teste_guarda_todos_como_esperado": true,
+ "auditoria_erros": [],
+ "auditoria_avisos": [],
+ "centros_indent": {
+  "L": {
+   "palma_mm": [
+    104.3,
+    577.8,
+    265.0
+   ],
+   "dedos_mm": [
+    72.3,
+    597.8,
+    280.0
+   ]
+  },
+  "R": {
+   "palma_mm": [
+    -99.0,
+    585.3,
+    267.0
+   ],
+   "dedos_mm": [
+    -67.0,
+    605.3,
+    282.0
+   ]
+  }
+ },
+ "dose0_identidade": {
+  "indent_depth_mm": 0.0,
+  "extra_guarda": true,
+  "strip_amp": 0.0,
+  "conclusao": "dose0 => disp=0 e v_ao=0 por construcao (H16 disp0)"
+ },
+ "shader_v32_sha256": "d9a60262e856c6551feb910a78e428cc1d4bcc83b8a211b06aefa7eac6c28f06",
+ "receita_base_sha256": "9f10982e778b6030b4758d6d367f680c59cc610f1c6695b7477d7b3bf856167b",
+ "equivalencia_herdada_v30": {
+  "diff_max_mm_dose1_body011": 0.00038,
+  "diff_max_mm_grade_aleatoria": 0.00045,
+  "nota": "herdada v30/v31, NAO remedida; sintaxe Godot devendo"
+ },
+ "max_local_provisorio_herdado_v30": {
+  "dose1": 9.69,
+  "dose0.5": 4.85,
+  "nota": "provisorio eixo v29; dose/Q18/tdose nao decididos"
+ },
+ "compilou_no_godot": false,
+ "renderizou": false
+}

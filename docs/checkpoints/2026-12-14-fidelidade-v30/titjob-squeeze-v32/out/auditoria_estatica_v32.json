@@ -1,0 +1,262 @@
+{
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "metodo": "auditoria estatica offline alem do lint v31; NAO compilacao Godot, NAO render, dose/Q18/tdose nao decididos",
+ "shader_sha256": "d9a60262e856c6551feb910a78e428cc1d4bcc83b8a211b06aefa7eac6c28f06",
+ "uniforms": [
+  [
+   "vec4",
+   "albedo_color"
+  ],
+  [
+   "sampler2D",
+   "albedo_tex"
+  ],
+  [
+   "float",
+   "use_tex"
+  ],
+  [
+   "float",
+   "roughness_u"
+  ],
+  [
+   "float",
+   "indent_amount"
+  ],
+  [
+   "float",
+   "squeeze_amount"
+  ],
+  [
+   "float",
+   "escala_extra"
+  ],
+  [
+   "float",
+   "debug_encode"
+  ],
+  [
+   "vec3",
+   "apex_l"
+  ],
+  [
+   "vec3",
+   "apex_r"
+  ],
+  [
+   "vec3",
+   "axis_a"
+  ],
+  [
+   "vec3",
+   "axis_b"
+  ]
+ ],
+ "uniforms_nao_usados": [],
+ "funcoes": [
+  "indent_disp",
+  "squeeze_extra",
+  "strip_ao",
+  "disp_of",
+  "vertex",
+  "fragment"
+ ],
+ "grafo_chamadas": {
+  "indent_disp": [],
+  "squeeze_extra": [],
+  "strip_ao": [],
+  "disp_of": [
+   "indent_disp",
+   "squeeze_extra"
+  ],
+  "vertex": [
+   "disp_of",
+   "strip_ao"
+  ],
+  "fragment": []
+ },
+ "smoothstep_edges": [
+  [
+   "0.140",
+   "0.280",
+   true
+  ],
+  [
+   "ap.y + 0.020",
+   "ap.y + 0.120",
+   true
+  ],
+  [
+   "0.040",
+   "0.160",
+   true
+  ],
+  [
+   "ap.y - 0.220",
+   "ap.y - 0.100",
+   true
+  ],
+  [
+   "ap.y + 0.080",
+   "ap.y + 0.180",
+   true
+  ],
+  [
+   "0.040",
+   "0.160",
+   true
+  ],
+  [
+   "ap.y - 0.180",
+   "ap.y - 0.080",
+   true
+  ],
+  [
+   "0.032",
+   "0.060",
+   true
+  ],
+  [
+   "0.500",
+   "0.600",
+   true
+  ],
+  [
+   "0.820",
+   "0.940",
+   true
+  ],
+  [
+   "0.040",
+   "0.160",
+   true
+  ],
+  [
+   "0.140",
+   "0.280",
+   true
+  ],
+  [
+   "0.180",
+   "0.320",
+   true
+  ],
+  [
+   "0.020",
+   "0.075",
+   true
+  ],
+  [
+   "0.140",
+   "0.280",
+   true
+  ],
+  [
+   "0.558",
+   "0.638",
+   true
+  ],
+  [
+   "0.818",
+   "0.898",
+   true
+  ],
+  [
+   "0.100",
+   "0.240",
+   true
+  ]
+ ],
+ "varyings": [
+  "v_disp",
+  "v_ao"
+ ],
+ "builtins": {
+  "MODEL_MATRIX": 4,
+  "VERTEX": 2,
+  "NORMAL": 2,
+  "UV": 1,
+  "ALBEDO": 1,
+  "ROUGHNESS": 1,
+  "AO": 1
+ },
+ "eixo_dot_ab": 0.046143920000000005,
+ "centros_indent": {
+  "L": {
+   "palma_mm": [
+    104.3,
+    577.8,
+    265.0
+   ],
+   "dedos_mm": [
+    72.3,
+    597.8,
+    280.0
+   ]
+  },
+  "R": {
+   "palma_mm": [
+    -99.0,
+    585.3,
+    267.0
+   ],
+   "dedos_mm": [
+    -67.0,
+    605.3,
+    282.0
+   ]
+  }
+ },
+ "apice_L_mm": [
+  94.3,
+  647.8,
+  276.0
+ ],
+ "apice_R_mm": [
+  -89.0,
+  655.3,
+  278.0
+ ],
+ "dose0_identidade": {
+  "indent_depth_mm": 0.0,
+  "extra_guarda": true,
+  "strip_amp": 0.0,
+  "conclusao": "dose0 => disp=0 e v_ao=0 por construcao (H16 disp0)"
+ },
+ "limites_frouxos_dose1_mm": {
+  "indent_triangular": 22.950000000000003,
+  "extra_triangular_x0.7": 26.37,
+  "nota": "limites superiores frouxos por desigualdade triangular; NAO substituem max_local medido 9.69/4.85 provisorio v30"
+ },
+ "tint_ao_por_dose_comparacao": {
+  "0.0": {
+   "v_ao_max": 0.0,
+   "alb_factor_min": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ao_min": 1.0
+  },
+  "0.5": {
+   "v_ao_max": 0.3,
+   "alb_factor_min": [
+    0.754,
+    0.7,
+    0.676
+   ],
+   "ao_min": 0.835
+  },
+  "1.0": {
+   "v_ao_max": 0.6,
+   "alb_factor_min": [
+    0.508,
+    0.4,
+    0.352
+   ],
+   "ao_min": 0.67
+  }
+ },
+ "erros": [],
+ "avisos": []
+}

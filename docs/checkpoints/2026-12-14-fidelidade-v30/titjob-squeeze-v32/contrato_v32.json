@@ -1,0 +1,50 @@
+{
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "condicao_para_compilar_renderizar": [
+  "scripts/checar_liberacao_v32.py exit 0 (trio fechado por hash ENDURECIDO: relatorio>=200B + DONE/checkpoint + manifesto linha a linha incluindo relatorio + zero Godot /proc case-insensitive + shader/receita hash esperado)",
+  "ANTI-TOCTOU: re-rodar a guarda v32 imediatamente antes de CADA chamada Godot; exit0 de snapshot antigo nao autoriza",
+  "re-medir indent contra palma/dedos reais no frame H16 antes de empilhar qualquer GLB/decurl do trio",
+  "um Godot/projeto via /proc, nunca pkill amplo; nao competir com perna/bracos/maos/rosto/circulo"
+ ],
+ "sequencia_futura": [
+  "clonar proj base do trio fechado p/ scratch da frente de render",
+  "copiar squeeze_v32.gdshader (d9a60262), SOMENTE body.011, frame posado titjob_OH via MODEL_MATRIX",
+  "reimport/mtime: .scn importado > GLB/shader ou --import --quit",
+  "compilar dose 0/0.5/1.0 (comparacao, dose NAO decidida), grep SCRIPT ERROR/shader error; erro = parar e relatar",
+  "render SEM ROUPA hide so dress_001*+panties_001*; body_010* visivel normativo (sem ele so DIAG rotulado)",
+  "frontal mesma pose/enquadramento V30 + perfil; folha V30 lado a lado ou declarar sem equivalente direto",
+  "julgamento visual manual apos olhar; max_local remedido frame real",
+  "sem integracao/commit/push; H16 perfeito disp0 nao iterar; tL rejeitado; vestido ok; Lucas/PC/S25 portao final"
+ ],
+ "estado_agora": {
+  "liberado": false,
+  "guarda_v31_exit": 2,
+  "guarda_v32_exit": 2,
+  "godot_procs": 9
+ },
+ "base_v31_sha256": {
+  "RELATORIO_V31.md": "c1cf5dc052b21c579d19ead00d41fa13a79d4dbdf45a564c66e0c97b8eea222e",
+  "MANIFESTO_V31.txt": "09bea2afaa9c3d82b3a55648e8843c34e1ac894ea7aa903a9bb2fbb6efb9a199",
+  "contrato_v31.json": "9606073018c47f26909d9132868d474022b5ef0e99e89c6caa260803cf8dc0fe",
+  "out/metricas_v31.json": "ea1bf88a958acecfc385eff45b4c881743992ac3e598ddd9794554beb19e9255",
+  "checkpoint.json": "7d00a0ffa5fecc7420e6e050a07f89941167a57fd9747ec691e08b900944af0e",
+  "DONE": "3b8c2977a724ada468ad1e13485ab4d846cdecba8185040f71662a088476eed1"
+ },
+ "copias_v32_sha256": {
+  "squeeze_v32.gdshader": "d9a60262e856c6551feb910a78e428cc1d4bcc83b8a211b06aefa7eac6c28f06",
+  "receita_base_v30.json": "9f10982e778b6030b4758d6d367f680c59cc610f1c6695b7477d7b3bf856167b",
+  "scripts/checar_liberacao_v32.py": "9c58fd29a9ffb4fe5a4a60d2a6c0ac4a6a2502181b8e71c743292b4a80c5d032"
+ },
+ "equivalencia_herdada_v30": {
+  "diff_max_mm_dose1_body011": 0.00038,
+  "diff_max_mm_grade_aleatoria": 0.00045,
+  "nota": "herdada v30/v31, NAO remedida; sintaxe Godot devendo"
+ },
+ "max_local_provisorio_herdado_v30": {
+  "dose1": 9.69,
+  "dose0.5": 4.85,
+  "nota": "provisorio eixo v29; dose/Q18/tdose nao decididos"
+ },
+ "guarda_endurecida": "v31 existencia -> v32 conteudo: relatorio>=200B, DONE nao-vazio e sha256(checkpoint) se houver, manifesto linha a linha sem escape incluindo relatorio, godot case-insensitive, shader/receita hash; teste fixtures 7 casos + limite integridade!=autoria declarado",
+ "limites": "sem integracao/commit/push; dose/Q18/tdose nao presumidos; H16 perfeito disp0 nao iterar; tL rejeitado; vestido ok; shader so body.011/titjob_OH; compilacao Godot e render continuam devendo; proj-hibana/protegidos intocados"
+}

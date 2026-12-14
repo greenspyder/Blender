@@ -1,0 +1,25 @@
+{
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "condicao_para_compilar_renderizar": [
+  "scripts/checar_liberacao_v32.py exit 0 (trio fechado por hash ENDURECIDO: relatorio>=200B + DONE/checkpoint + manifesto linha a linha incluindo relatorio + zero Godot /proc case-insensitive + shader/receita hash esperado)",
+  "ANTI-TOCTOU: re-rodar a guarda v32 imediatamente antes de CADA chamada Godot; exit0 de snapshot antigo nao autoriza",
+  "re-medir indent contra palma/dedos reais no frame H16 antes de empilhar qualquer GLB/decurl do trio",
+  "um Godot/projeto via /proc, nunca pkill amplo; nao competir com perna/bracos/maos/rosto/circulo"
+ ],
+ "sequencia_futura": [
+  "clonar proj base do trio fechado p/ scratch da frente de render",
+  "copiar squeeze_v32.gdshader (d9a60262), SOMENTE body.011, frame posado titjob_OH via MODEL_MATRIX",
+  "reimport/mtime: .scn importado > GLB/shader ou --import --quit",
+  "compilar dose 0/0.5/1.0 (comparacao, dose NAO decidida), grep SCRIPT ERROR/shader error; erro = parar e relatar",
+  "render SEM ROUPA hide so dress_001*+panties_001*; body_010* visivel normativo (sem ele so DIAG rotulado)",
+  "frontal mesma pose/enquadramento V30 + perfil; folha V30 lado a lado ou declarar sem equivalente direto",
+  "julgamento visual manual apos olhar; max_local remedido frame real",
+  "sem integracao/commit/push; H16 perfeito disp0 nao iterar; tL rejeitado; vestido ok; Lucas/PC/S25 portao final"
+ ],
+ "estado_agora": {
+  "liberado": false,
+  "guarda_v31_exit": 2,
+  "guarda_v32_exit": 2,
+  "godot_procs": 9
+ }
+}
