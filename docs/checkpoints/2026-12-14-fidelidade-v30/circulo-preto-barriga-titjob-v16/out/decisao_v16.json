@@ -1,0 +1,103 @@
+{
+ "snippet_sha256": "5caf288db26874e3deaa8230105dcd4b2d3df437ae6071575f5a9672335da855",
+ "centro": [
+  0.0,
+  0.415,
+  0.093
+ ],
+ "sigma": [
+  0.042,
+  0.05
+ ],
+ "doses_nascem": [
+  0.0,
+  0.0
+ ],
+ "caixa_y": [
+  0.33,
+  0.5
+ ],
+ "x_max": 0.01363,
+ "furos_v15": {
+  "M_roupa_fora_prefixo_corpo_ausente": "hide exato dress_001*/panties_001* ignorava dress_002/Dress_001/skirt/vestido/homoglifo visiveis e lista sem body_010*; v16 nos ASCII canonicos, body_010 presente, token de roupa fora do hide bloqueia",
+  "N_identidade_nos_folha_solta": "nos_reais/folha_path sem amarra decidiam com GLB/folha novos; v16 nos_glb_sha256==candidato e folha_arquivo_sha256==folha declarada",
+  "O_folha_v15_copia_v2": "folha_path v15 e copia byte-identica da referencia v2 renomeada decidiam; v16 folha v>=16 e sha != folha v2 conhecida"
+ },
+ "validar_aplicacao_v16": {
+  "exata": {
+   "ok": true,
+   "motivo": "fill10+flat0,5 exatos, sigma snippet, caixa absoluta com piso ok, dx=0.00 dy=0.00 dz=0.00mm elipsoide=0.000<=1, gate g1=0.540<0,65 apice H16 intacto; |x|<=0.01363 linha media; alvo GLB/folha/snippet/composicao amarrados; sigma declarado (sem default), alvo schema exato"
+  },
+  "sigma_none": {
+   "ok": false,
+   "motivo": "sigma ausente/None; v12 presumia o sigma do snippet em silencio — aplicacao incompleta nao doseia"
+  },
+  "sem_alvo": {
+   "ok": false,
+   "motivo": "aplicacao sem alvo; dose sem GLB/folha/snippet/composicao nao aplica"
+  }
+ },
+ "checks": {
+  "casos": "19/19",
+  "fronteiras_inclusivas": {
+   "max_local_0,30": "FILL10_FLAT05",
+   "max_local_0,300001": "REJEITAR_DOSE",
+   "peito_+0,5": "FILL10_FLAT05",
+   "peito_0,500001": "REJEITAR_DOSE",
+   "x_0,01363": "FILL10_FLAT05",
+   "x_0,013631": "BLOQUEADO_APLICACAO",
+   "conferencia_2de2": "FILL10_FLAT05",
+   "hide_sufixo_blender_exato_ok": "FILL10_FLAT05",
+   "body_sufixo_ok": "FILL10_FLAT05",
+   "folha_v16_ok": "FILL10_FLAT05",
+   "folha_v15_bloqueia": "BLOQUEADO_IDENTIDADE",
+   "path_subdir_ok": "FILL10_FLAT05"
+  },
+  "grade_exaustiva_n": 768,
+  "grade_distribuicao_v16": {
+   "NENHUMA_DOSE": 12,
+   "FILL10_FLAT05": 6,
+   "REJEITAR_DOSE": 6,
+   "BLOQUEADO_INCONSISTENTE": 384,
+   "BLOQUEADO_GUARDA": 360
+  },
+  "grade_variantes_ruins": {
+   "BLOQUEADO_IDENTIDADE": 72,
+   "NENHUMA_DOSE": 12,
+   "BLOQUEADO_APLICACAO": 12,
+   "BLOQUEADO_INCONSISTENTE": 1536,
+   "BLOQUEADO_GUARDA": 1440
+  },
+  "furoM_v15_decide_v16_bloqueia": [
+   "dress_002_visivel",
+   "Dress_001_caixa",
+   "skirt_visivel",
+   "vestido_visivel",
+   "sem_body",
+   "body_caixa",
+   "no_homoglifo",
+   "no_pontuacao",
+   "liso_dress_002"
+  ],
+  "furoN_v15_decide_v16_bloqueia": [
+   "nos_de_glb_velho",
+   "nos_sem_sha",
+   "folha_path_outro_arquivo",
+   "folha_sem_sha_arquivo"
+  ],
+  "furoO_v15_decide_v16_bloqueia": [
+   "folha_v15",
+   "folha_v2_copia_renomeada"
+  ],
+  "aplicacao_casos": {
+   "exata": true,
+   "sigma_none": false,
+   "sem_alvo": false
+  },
+  "snippet_parse_defaults_zero": true,
+  "guarda_offline": true,
+  "v11_v12_v13_v14_v15_funcoes_via_ast_hash_conferido": true
+ },
+ "preflight_base_final": "trio fechado RELATORIO/MANIFESTO/DONE hash integral+folha+fila livre+GLB unico (sha declarado) -> guarda.json do snapshot com sha declarado + versoes_mais_novas -> reimport/mtime -> ler nomes reais dos nos do GLB unico (nos_glb_sha256 = sha do GLB lido) -> hide so dress_001*+panties_001* canonicos == nos de roupa reais, nenhuma roupa extra visivel, body_010* presente nunca oculto -> centro re-medido ancora triangulo+baricentricas -> variantes antes/fill10/fill10+flat0,5 frontal/zoom/perfil sem roupa V30 lado a lado mesma pose/enquadramento ou sem equivalente declarado, folha nova arquivada em circulo-...-v>=16/sheets/ (folha_arquivo_sha256 = sha do arquivo) -> metricas schema exato + aplicacao(sigma+alvo, obrigatoria FILL/REJEITAR) -> decidir_v16(metricas, sha_glb, sha_folha, sha_guarda, versoes_mais_novas, nos_reais_glb, folha_path, nos_glb_sha256, folha_arquivo_sha256) num passo so -> olhar folha -> Lucas/PC/S25",
+ "veredito": "Offline: decidir_v16 fecha roupa fora do prefixo/corpo ausente/no nao-ASCII, identidade nos/folha solta e folha v15/copia v2 da v15 sem afrouxar; grade/casos/fronteiras v15 preservados; nenhuma dose/render/compilacao com guarda offline."
+}

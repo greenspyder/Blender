@@ -1,0 +1,169 @@
+{
+ "clausula": "Validacao SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do video ou declarar sem equivalente direto; print isolado nao basta; portao max_local; Lucas/PC/S25 portao final.",
+ "hide_normativo": "so dress_001*+panties_001*; nunca body_010* (DIAG com body_010 oculto nao e validacao normativa)",
+ "v15_conferencia": {
+  "RELATORIO.md": {
+   "esperado": "65b4ed84b4af05875e38f341be94265885bac2eac2c0970464b028db9cf2bf3c",
+   "medido": "65b4ed84b4af05875e38f341be94265885bac2eac2c0970464b028db9cf2bf3c",
+   "ok": true
+  },
+  "MANIFESTO.sha256": {
+   "esperado": "8ba18c021995fedff19b0c73f1be9193ff93358a6a9a2d4d42e6ccf93493db6d",
+   "medido": "8ba18c021995fedff19b0c73f1be9193ff93358a6a9a2d4d42e6ccf93493db6d",
+   "ok": true
+  },
+  "checkpoint.json": {
+   "esperado": "e483aa89ee9ad0e4529cf319ee6dcdb25d55e46aeea06f215b45c0d95c61c4c2",
+   "medido": "e483aa89ee9ad0e4529cf319ee6dcdb25d55e46aeea06f215b45c0d95c61c4c2",
+   "ok": true
+  },
+  "DONE": {
+   "esperado": "bd5c5e9366d2dbf518f6a08bf784d4aee45851505dffd50f75eb1ea78bdaf73a",
+   "medido": "bd5c5e9366d2dbf518f6a08bf784d4aee45851505dffd50f75eb1ea78bdaf73a",
+   "ok": true
+  },
+  "BRIEF.json": {
+   "esperado": "a62023090178df466216949a8a634511aa65a5e634409ff2d927ea429f967d04",
+   "medido": "a62023090178df466216949a8a634511aa65a5e634409ff2d927ea429f967d04",
+   "ok": true
+  },
+  "front.json": {
+   "esperado": "a32b3065c3914e727078aecef2cb9b78d5896b5ebe62146a7a98bb4e6c6c1718",
+   "medido": "a32b3065c3914e727078aecef2cb9b78d5896b5ebe62146a7a98bb4e6c6c1718",
+   "ok": true
+  },
+  "out/guarda.json": {
+   "esperado": "9d5d15c101d40acedbccf4c5692107c5a2aac98b83dceb789aea40c6336673bf",
+   "medido": "9d5d15c101d40acedbccf4c5692107c5a2aac98b83dceb789aea40c6336673bf",
+   "ok": true
+  },
+  "out/decisao_v15.json": {
+   "esperado": "2967eb14a728df696e56c9d65e42d73351feacdf25734deb1707ccc1ee595095",
+   "medido": "2967eb14a728df696e56c9d65e42d73351feacdf25734deb1707ccc1ee595095",
+   "ok": true
+  },
+  "out/contrato_v15.md": {
+   "esperado": "5b63c4fc2cd10f90978e01baef5a0e83f45b755ce5701c5b48b61af3188934db",
+   "medido": "5b63c4fc2cd10f90978e01baef5a0e83f45b755ce5701c5b48b61af3188934db",
+   "ok": true
+  },
+  "out/navel_mask_uniforms.gdshaderinc": {
+   "esperado": "5caf288db26874e3deaa8230105dcd4b2d3df437ae6071575f5a9672335da855",
+   "medido": "5caf288db26874e3deaa8230105dcd4b2d3df437ae6071575f5a9672335da855",
+   "ok": true
+  },
+  "scripts/decisao_v15.py": {
+   "esperado": "374ad5c98b3d3453c3e674d8beeea66bd6c6bbcb1e0eb70647347cce231af6b0",
+   "medido": "374ad5c98b3d3453c3e674d8beeea66bd6c6bbcb1e0eb70647347cce231af6b0",
+   "ok": true
+  },
+  "sheets/folha_v2_referencia.png": {
+   "esperado": "b3b322579aeee4a570b1b70beaba211207cce4ee8e86c77eaac79f3ec6bbd61f",
+   "medido": "b3b322579aeee4a570b1b70beaba211207cce4ee8e86c77eaac79f3ec6bbd61f",
+   "ok": true
+  }
+ },
+ "v15_manifesto": "14/14",
+ "versoes_mais_novas": {
+  "corpo-unificado": "corpo-unificado-v11-2026-12-14",
+  "barriga-umbigo": "barriga-umbigo-v11-2026-12-14",
+  "titjob-squeeze": "titjob-squeeze-v40-2026-12-14"
+ },
+ "frentes": {
+  "corpo-unificado-v11-2026-12-14": {
+   "dir": "/home/hatch/workspace/scratch/corpo-unificado-v11-2026-12-14",
+   "RELATORIO": [],
+   "RELATORIO_sha256": null,
+   "MANIFESTO": [],
+   "MANIFESTO_sha256": null,
+   "manifesto_conferencia": null,
+   "folhas_sheets": [],
+   "DONE": false,
+   "DONE_sha256": null,
+   "checkpoint": true,
+   "checkpoint_sha256": "7ea82e55c806455c913cc383762e4813d39c8ea95904ab07060064f24e564bc6",
+   "glbs": [
+    "proj/penis_G.glb",
+    "proj/v11_unificado.glb"
+   ],
+   "glbs_n": 2,
+   "glbs_sha256": {
+    "proj/penis_G.glb": "8c7a74e11c441595382fca20b5fe813fef2af9b84f327132fb08942adba15f43",
+    "proj/v11_unificado.glb": "f18f018a72d6ef445980e3f023794fbadf1b356cb989d43f0d526579c3df677f"
+   },
+   "trio_fechado": false
+  },
+  "barriga-umbigo-v11-2026-12-14": {
+   "dir": "/home/hatch/workspace/scratch/barriga-umbigo-v11-2026-12-14",
+   "RELATORIO": [
+    "RELATORIO.md"
+   ],
+   "RELATORIO_sha256": "e5cea4a49cc6b29680fac37089be39637b7d9e99707dce5e9c45c62735444102",
+   "MANIFESTO": [
+    "MANIFESTO.json"
+   ],
+   "MANIFESTO_sha256": "03151edd4244dcac7592ac913fb1dffa41ee167f1ea1120e68713fdd679a20ab",
+   "manifesto_conferencia": "0/55",
+   "folhas_sheets": [],
+   "DONE": true,
+   "DONE_sha256": "063143b6204dc081b758fdda97ee1bed1032645e77ed1667445cab945ce572f6",
+   "checkpoint": true,
+   "checkpoint_sha256": "a2177140dbb48645f2e83b466e8c12c21dce6a7577ad644f880f1831326f4c23",
+   "glbs": [],
+   "glbs_n": 0,
+   "glbs_sha256": {},
+   "trio_fechado": false
+  },
+  "titjob-squeeze-v40-2026-12-14": {
+   "dir": "/home/hatch/workspace/scratch/titjob-squeeze-v40-2026-12-14",
+   "RELATORIO": [
+    "RELATORIO_V40.md"
+   ],
+   "RELATORIO_sha256": "fd6e4e34869a6e30ae70511121e3cfa1e619449aa70efed2e16290d1f0b06eb3",
+   "MANIFESTO": [
+    "MANIFESTO_V40.txt"
+   ],
+   "MANIFESTO_sha256": "040697886e06eaea2d9c63b577ac0f35cba713d40ba5363ba8426267206651b9",
+   "manifesto_conferencia": "17/17",
+   "folhas_sheets": [],
+   "DONE": true,
+   "DONE_sha256": "198957a3826f10a75e027c933a8f3c4b6a1bf40bec7c0598027ed82c806a381a",
+   "checkpoint": true,
+   "checkpoint_sha256": "633ba1b9d45c27803d1b11ee29d6b71ca80f87fc3111d1e2192f0cf6c79fe6c3",
+   "glbs": [],
+   "glbs_n": 0,
+   "glbs_sha256": {},
+   "trio_fechado": false
+  }
+ },
+ "godot_rodando_n": 6,
+ "godot_rodando": [
+  {
+   "pid": 42051,
+   "cmd": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_rosto_v4.gd"
+  },
+  {
+   "pid": 43662,
+   "cmd": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path game --script res://tools_proto16/probe_skin.gd"
+  },
+  {
+   "pid": 44045,
+   "cmd": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path . --resolution 720x720 --script res://render_v18.gd -- --mode=fases --cand=V18F --pref"
+  },
+  {
+   "pid": 45284,
+   "cmd": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --rendering-driver opengl3 --script res://render_perna.gd -- cage=res://cage_pern"
+  },
+  {
+   "pid": 45766,
+   "cmd": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --rendering-driver opengl3 --script res://render_perna.gd -- cage=res://cage_pern"
+  },
+  {
+   "pid": 45827,
+   "cmd": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path game --script res://tools_proto/proto_harness.gd -- render amazon v15c below"
+  }
+ ],
+ "trio_final_fechado": false,
+ "glb_unico_corpo_unificado": false,
+ "decisao": "OFFLINE: trio final nao fechado por RELATORIO/MANIFESTO/DONE hash integral e/ou fila Godot ocupada e/ou sem GLB unico, competindo prioridades (perna/bracos/maos/rosto); snapshot unico sem polling, nenhum Godot lancado/compilado, nenhum GLB empilhado, dose nao presumida; entrega = decidir_v16 (roupa extra/corpo ausente/no nao-ASCII + identidade nos-GLB/folha_path-sha + folha v>=16 sem copia v2) + contrato v16"
+}
