@@ -1,0 +1,100 @@
+{
+ "fontes": {
+  "BRIEF.json": {
+   "sha256": "d5e8ebcfcba2805d47b855ef4a82ce3b06feb36f931bdf7cfff668aa62500ed3",
+   "bytes": 1981
+  },
+  "../infra-checkpoint-auditoria-1t-2026-12-14/RELATORIO.md": {
+   "sha256": "260eab7a93e06a5b588a100a6bdaa420844acf0a45fcb16bdb148fbc15ed639d",
+   "bytes": 13049
+  },
+  "../infra-checkpoint-auditoria-1t-2026-12-14/MANIFESTO.json": {
+   "sha256": "3c76ec627ba47397b1d0489ab7351ae86209297328d33251884886111b430483",
+   "bytes": 1593
+  },
+  "../infra-checkpoint-auditoria-1t-2026-12-14/out/brief_decisao_atualizado.md": {
+   "sha256": "d7a648c1ed87b668bed163e3f55d8252e67d0c42dc4badcf2727008474faa71a",
+   "bytes": 7936
+  },
+  "../infra-checkpoint-auditoria-1t-2026-12-14/RECEITA_COMMIT_FUTURO.md": {
+   "sha256": "d17ed53a1439df4e5b1710e3cc15e691da779630adcc70dbbcabb1e3cb8f5d93",
+   "bytes": 10513
+  },
+  "../infra-checkpoint-inventario-v3-2026-12-14/scripts/verificar_inventario.py": {
+   "sha256": "356c423db90454eae319d6e2cc43f8c82c43a77f753f0cceaf7e89d7b25841a3",
+   "bytes": 14450
+  },
+  "../infra-checkpoint-kit-v3-adocao-2026-12-14/pacote-simulado/PACOTE_DESTINO.json": {
+   "sha256": "b66a8b67ae089ccb0dd6d920142c33e60d05bd09eb9f04fc0ce2293ad41d46c2",
+   "bytes": 4727
+  },
+  "../infra-checkpoint-kit-v3-adocao-2026-12-14/pacote-simulado/ORIGEM.json": {
+   "sha256": "8d0caa0d6dd1728a7117437c930097de4774d97af27cf0b923c4dfd77438fc9f",
+   "bytes": 1814
+  },
+  "../infra-checkpoint-kit-v3-adocao-2026-12-14/pacote-simulado/SNIPPET_GITIGNORE.txt": {
+   "sha256": "69a3b168d9627bd2cd8633fb60e00cb7dd0d729e0a32d6efa4915932d5295c34",
+   "bytes": 327
+  },
+  "../infra-checkpoint-identidade-origem-2026-12-14/scripts/gerar_frente_v3.py": {
+   "sha256": "36b951e9ab4d28d90ec429b7a1e674ba6bb91276906d66ee9b975228dec8ffed",
+   "bytes": 27333
+  }
+ },
+ "problemas": [],
+ "manifesto_1t": {
+  "entradas": 15,
+  "ok": 15,
+  "problemas": []
+ },
+ "pacote": {
+  "arquivos_pacote": 12,
+  "snippet": 1,
+  "itens_commit": 13,
+  "bytes_pacote": 66631,
+  "bytes_snippet": 327,
+  "itens": 13,
+  "destinos": [
+   "tools/checkpoint_frentes/.gdignore",
+   "tools/checkpoint_frentes/ORIGEM.json",
+   "tools/checkpoint_frentes/README.md",
+   "tools/checkpoint_frentes/__init__.py",
+   "tools/checkpoint_frentes/__main__.py",
+   "tools/checkpoint_frentes/ckpt.py",
+   "tools/checkpoint_frentes/templates/front-corpo.json",
+   "tools/checkpoint_frentes/templates/front-infra.json",
+   "tools/checkpoint_frentes/templates/registro_exemplo.py",
+   "tools/checkpoint_frentes/testes/caos.py",
+   "tools/checkpoint_frentes/testes/caos_worker.py",
+   "tools/checkpoint_frentes/testes/test_ckpt.py",
+   ".gitignore (colar snippet)"
+  ]
+ },
+ "baseline_1t": {
+  "dirs": 827,
+  "adocao_valida": 71,
+  "sem_checkpoint": 756,
+  "validador_v3": "70/71",
+  "formatos": {
+   "legado": 8,
+   "schema": 59,
+   "ausente": 4
+  },
+  "geradores": {
+   "v3": 47,
+   "v2": 4,
+   "sem_campo": 20
+  },
+  "marcador_v3_adocoes_novas_desde_1s": "7/7 (41/41 janelas)",
+  "saude": {
+   "done": 47,
+   "em_andamento": 24,
+   "manuais_pendentes": 45
+  },
+  "ensaio_descartavel": "10/10 leve deriva (fontes 13/13, nascimento atual, plan deterministico); 22/22 da 1m e 10/10 da 1n/1o/1p/1q/1r/1s herdados",
+  "rollback": "git revert (herdado 1m, historico preservado)",
+  "problema": "titjob-squeeze-v28-2026-12-14 fechou DONE sem etapa manual julgamento visual, sem corrigir; v29 corrigiu declaracao (04_julgamento_visual manual pendente, validador ok)",
+  "janela_1t": "limpa (snapshot 249, 0 mudancas alheias durante leitura)",
+  "aviso": "objetivo BRIEF!=params em perna-titjob-prioridade-2026-12-14 persiste (frente DONE, dono corrige se reabrir)"
+ }
+}
