@@ -1,0 +1,294 @@
+{
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "fontes": {
+  "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+  "fontes_sha256": {
+   "BRIEF.json": "7aa681c7aceadd5e6072f9f78d5d25a655d7754d2fff5762041cbfd7ea93d1c5",
+   "../barriga-umbigo-v21-2026-12-14/RELATORIO.md": "d5ec8be9dc5abf34d8fb77c2f3c84debf31fb7bf0adf9e36de01be687420a9ef",
+   "../barriga-umbigo-v21-2026-12-14/MANIFESTO.json": "126827bd3a2f0c6c7d161e10687ee881737d5b3df2902732be88c9d21c1cd57a",
+   "../barriga-umbigo-v21-2026-12-14/checkpoint.json": "5fcd4c604c25cae40c92e225d5d3c45c230fa57048937d76b1eadef6dc7c9523",
+   "../barriga-umbigo-v21-2026-12-14/DONE": "19b093541f499031f224af23d02fa8557a97d2d3fd32424f081b7d5f81d36e5a",
+   "../barriga-umbigo-v21-2026-12-14/receita_contrato_v21.json": "a56185424c6b793e9097179729762dc2330e3527f261844016cb07fa5575981f",
+   "../barriga-umbigo-v21-2026-12-14/out/guarda.json": "25e9fef030c72d61e8c9c17b54e7b2db18b1e0f9e36119800b375574b90297e3",
+   "../barriga-umbigo-v21-2026-12-14/metricas.json": "836fe490a5fc133f4220366df21368101b84a81d68bb6e8ff67fb7529b41d69f",
+   "../barriga-umbigo-v21-2026-12-14/scripts/gerar_guarda.py": "4c7804dbedb49eb8e852a3b5d654572431fe56d120488cfc7d90b813d122e765",
+   "../barriga-umbigo-v20-2026-12-14/scripts/gerar_guarda.py": "c1f7574eddc5d24422c9aa9aa26203f600683641492bc90f449de5687b7bae04",
+   "../barriga-umbigo-v19-2026-12-14/scripts/gerar_guarda.py": "1dcaf49df64d1281188f90670b980a514d3277953c4b94ebb324b5ff2a56352f",
+   "../barriga-umbigo-v18-2026-12-14/scripts/gerar_guarda.py": "e2cfdd5c38506ac87a885181d63649eca852e40fdff16f4927601069496afe3a",
+   "../barriga-umbigo-v17-2026-12-14/scripts/gerar_guarda.py": "31a395f8291ce41f7e4ca936744488059a5e3b187bd86ec494e02deeb631ec7f",
+   "../barriga-umbigo-v16-2026-12-14/scripts/gerar_guarda.py": "a4ceba8f182def3fa5a908583426cd55bb5caf15f28e9dc10c33cfd0861b445a",
+   "../barriga-umbigo-v15-2026-12-14/scripts/gerar_guarda.py": "b676ed1c3a30fb3f2b3866832db8c830ef537939d08dc6bbaee3ffa09fb0d676",
+   "../barriga-umbigo-v14-2026-12-14/scripts/gerar_guarda.py": "85f28c8e5ecf77c47cea04e98fb5e92badde1a218622c8371aabe2ffbe227434",
+   "../barriga-umbigo-v13-2026-12-14/scripts/gerar_guarda.py": "23afedde3489e752490462be499387dc1f21b12cf84b542ee212f3a890c946ea",
+   "../barriga-umbigo-v12-2026-12-14/scripts/gerar_guarda.py": "21ba9bebc587c407a284af19b61954a6a0640d2c90bb5be4e739f45b03ffeffa",
+   "../barriga-umbigo-v11-2026-12-14/scripts/gerar_contrato.py": "e8a8c01ea76a094dd53deea91e9270f66369f3aed778ac68e82e8b27bc360a51",
+   "../barriga-umbigo-v9-2026-12-14/sheets/folha_decisao_v9.png": "7a9b3d14b39ff2673dc0310fe8005db6fe7c66c401c7bc457065ea6fcde64510",
+   "../circulo-preto-barriga-titjob-v23-2026-12-14/RELATORIO.md": "cf01733d849cc4cf2c18216e07b34aa885c3f980f1f8f99b134b0687524a73a5",
+   "../circulo-preto-barriga-titjob-v23-2026-12-14/checkpoint.json": "2151e825a3234d37a39281b3ca76f127ac61815e28a13fcc974e3eaa26661e68",
+   "../circulo-preto-barriga-titjob-v23-2026-12-14/MANIFESTO.sha256": "0c6fc3f1cd3d823449abb85424640954e38b90e05c25037b3d4341eaf3b0fe89",
+   "../circulo-preto-barriga-titjob-v23-2026-12-14/sheets/folha_v2_referencia.png": "b3b322579aeee4a570b1b70beaba211207cce4ee8e86c77eaac79f3ec6bbd61f"
+  },
+  "nota": "somente fontes fechadas; unificado/pelve vivas sao snapshot em guarda, nao input hash; circulo-v23 fechada e fonte/teto, mas v24 aberta+unificado/pelve abertas nao decidem"
+ },
+ "guarda": {
+  "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+  "snapshot": {
+   "unificado_mais_novo": {
+    "dir": "corpo-unificado-v11-2026-12-14",
+    "done": false,
+    "relatorios": [],
+    "manifestos": [],
+    "sheets_png": 0,
+    "folhas_sheets": [],
+    "folhas_out_png": 0,
+    "relatorio": false,
+    "manifesto": false,
+    "checkpoint_sha256": "7ea82e55c806455c913cc383762e4813d39c8ea95904ab07060064f24e564bc6",
+    "current_step": "03_render",
+    "status": "running",
+    "completed": [
+     "01_diag_posado",
+     "02_build"
+    ],
+    "receita.json_sha256": "5f18e83c06c7ed65ffb1ff3d78b8f03a9d292b3ccd7addf8d4e359079151c1a6",
+    "BRIEF.json_sha256": "9e0c50685d899830f0892b1acc4435610c931da462d28a4ec210dbbcf1076cba",
+    "fechada": false
+   },
+   "pelve_mais_nova": {
+    "dir": "pelve-v16-2026-12-14",
+    "done": false,
+    "relatorios": [],
+    "manifestos": [],
+    "sheets_png": 0,
+    "folhas_sheets": [],
+    "folhas_out_png": 0,
+    "relatorio": false,
+    "manifesto": false,
+    "checkpoint_sha256": "3eac59070aa37e997dab6e5e17a8e951418047066a12f67c8f74bd9b3841d107",
+    "current_step": "02_render_v16",
+    "status": "running",
+    "completed": [
+     "01_gen_v16"
+    ],
+    "BRIEF.json_sha256": "1a7533576661d692659d8b201c47b4bab7d6a88d46d7e018c3b6983bb0025d8c",
+    "fechada": false
+   },
+   "pelve_anterior_referencia": {
+    "dir": "pelve-v15-2026-12-14",
+    "done": true,
+    "relatorios": [
+     "RELATORIO_V15.md"
+    ],
+    "manifestos": [
+     "MANIFESTO_V15.sha256"
+    ],
+    "sheets_png": 0,
+    "folhas_sheets": [],
+    "folhas_out_png": 10,
+    "relatorio": true,
+    "manifesto": true,
+    "checkpoint_sha256": "2f8f57761467600a616f9c55655883a0dc3712f0c918c4fb06414d16abe7404e",
+    "current_step": null,
+    "status": "done",
+    "completed": [
+     "01_gen_v15",
+     "02_render_v15",
+     "03_audit_folha_v15",
+     "05_julgamento_visual",
+     "06_relatorio"
+    ],
+    "BRIEF.json_sha256": "9fb0e530dd72c05ac1694fff0539b9cd95f5d2fa392438ee7db565df2664ab58",
+    "fechada": false
+   },
+   "circulo_mais_novo": {
+    "dir": "circulo-preto-barriga-titjob-v24-2026-12-14",
+    "done": true,
+    "relatorios": [
+     "RELATORIO.md"
+    ],
+    "manifestos": [
+     "MANIFESTO.sha256"
+    ],
+    "sheets_png": 1,
+    "folhas_sheets": [
+     {
+      "path": "sheets/folha_v2_referencia.png",
+      "sha256": "b3b322579aeee4a570b1b70beaba211207cce4ee8e86c77eaac79f3ec6bbd61f"
+     }
+    ],
+    "folhas_out_png": 0,
+    "relatorio": true,
+    "manifesto": true,
+    "checkpoint_sha256": "3521803881bb478b07b2f7be25b057a49ee0887dc1b7d2c609558c0d503da41c",
+    "current_step": null,
+    "status": "done",
+    "completed": [
+     "01_guarda",
+     "02_decisao_v24",
+     "03_julgamento_visual",
+     "04_relatorio",
+     "05_manifesto"
+    ],
+    "BRIEF.json_sha256": "553a01f9005f1224f381dea6a4a23798804901e892a985be9746e693244db350",
+    "fechada": true
+   },
+   "circulo_anterior_referencia": {
+    "dir": "circulo-preto-barriga-titjob-v23-2026-12-14",
+    "done": true,
+    "relatorios": [
+     "RELATORIO.md"
+    ],
+    "manifestos": [
+     "MANIFESTO.sha256"
+    ],
+    "sheets_png": 1,
+    "folhas_sheets": [
+     {
+      "path": "sheets/folha_v2_referencia.png",
+      "sha256": "b3b322579aeee4a570b1b70beaba211207cce4ee8e86c77eaac79f3ec6bbd61f"
+     }
+    ],
+    "folhas_out_png": 0,
+    "relatorio": true,
+    "manifesto": true,
+    "checkpoint_sha256": "2151e825a3234d37a39281b3ca76f127ac61815e28a13fcc974e3eaa26661e68",
+    "current_step": null,
+    "status": "done",
+    "completed": [
+     "01_guarda",
+     "02_decisao_v23",
+     "03_julgamento_visual",
+     "04_relatorio",
+     "05_manifesto"
+    ],
+    "BRIEF.json_sha256": "51b8a87d923b549e192ab09026af17314fc58e266429bb439a0fece502838b62",
+    "fechada": true
+   },
+   "dirs_unificado_observados": [
+    "corpo-unificado-v2-2026-12-14",
+    "corpo-unificado-v3-2026-12-14",
+    "corpo-unificado-v4-2026-12-14",
+    "corpo-unificado-v5-2026-12-14",
+    "corpo-unificado-v6-2026-12-14",
+    "corpo-unificado-v7-2026-12-14",
+    "corpo-unificado-v8-2026-12-14",
+    "corpo-unificado-v9-2026-12-14",
+    "corpo-unificado-v10-2026-12-14",
+    "corpo-unificado-v11-2026-12-14"
+   ],
+   "dirs_pelve_observados": [
+    "pelve-v6-2026-12-14",
+    "pelve-v7-2026-12-14",
+    "pelve-v8-2026-12-14",
+    "pelve-v9-2026-12-14",
+    "pelve-v10-2026-12-14",
+    "pelve-v11-2026-12-14",
+    "pelve-v12-2026-12-14",
+    "pelve-v13-2026-12-14",
+    "pelve-v14-2026-12-14",
+    "pelve-v15-2026-12-14",
+    "pelve-v16-2026-12-14"
+   ],
+   "dirs_circulo_observados": [
+    "circulo-preto-barriga-titjob-v2-2026-12-14",
+    "circulo-preto-barriga-titjob-v3-2026-12-14",
+    "circulo-preto-barriga-titjob-v4-2026-12-14",
+    "circulo-preto-barriga-titjob-v5-2026-12-14",
+    "circulo-preto-barriga-titjob-v6-2026-12-14",
+    "circulo-preto-barriga-titjob-v7-2026-12-14",
+    "circulo-preto-barriga-titjob-v8-2026-12-14",
+    "circulo-preto-barriga-titjob-v9-2026-12-14",
+    "circulo-preto-barriga-titjob-v10-2026-12-14",
+    "circulo-preto-barriga-titjob-v11-2026-12-14",
+    "circulo-preto-barriga-titjob-v12-2026-12-14",
+    "circulo-preto-barriga-titjob-v13-2026-12-14",
+    "circulo-preto-barriga-titjob-v14-2026-12-14",
+    "circulo-preto-barriga-titjob-v15-2026-12-14",
+    "circulo-preto-barriga-titjob-v16-2026-12-14",
+    "circulo-preto-barriga-titjob-v17-2026-12-14",
+    "circulo-preto-barriga-titjob-v18-2026-12-14",
+    "circulo-preto-barriga-titjob-v19-2026-12-14",
+    "circulo-preto-barriga-titjob-v20-2026-12-14",
+    "circulo-preto-barriga-titjob-v21-2026-12-14",
+    "circulo-preto-barriga-titjob-v22-2026-12-14",
+    "circulo-preto-barriga-titjob-v23-2026-12-14",
+    "circulo-preto-barriga-titjob-v24-2026-12-14"
+   ]
+  },
+  "fila_godot_processos_reais_snapshot": 2,
+  "base_fechada_para_re_medir": false,
+  "decisao": "OFFLINE_GUARDA_SEM_RE_MEDICAO_RENDER_EMPILHAR",
+  "motivos": [
+   "corpo-unificado-v11-2026-12-14 nao fechada na regua estrita (done=False relatorio=False manifesto=False sheets=0)",
+   "pelve-v16-2026-12-14 nao fechada na regua estrita (done=False relatorio=False manifesto=False sheets=0; folhas out/ nao fecham)",
+   "circulo-preto-barriga-titjob-v24-2026-12-14 fechada na regua estrita, mas nao decide sozinha",
+   "fila Godot ocupada no snapshot (2 processos reais via /proc); prioridades nao disputadas",
+   "nenhum GLB vivo empilhado; dose zD/zM/zE e D2 nao presumidas"
+  ],
+  "avaliar_v22_casos": {
+   "valido_sem_dose": "APTO_RE_MEDIR_TRIO_SEM_APLICAR_DOSE",
+   "valido_dose_lucas": "APTO_JULGAMENTO_LUCAS_PC_S25",
+   "valido_folha_v22": "APTO_RE_MEDIR_TRIO_SEM_APLICAR_DOSE",
+   "max_local_fronteira": "APTO_RE_MEDIR_TRIO_SEM_APLICAR_DOSE",
+   "base_aberta": "BLOQUEADO",
+   "dose_fora_trio": "BLOQUEADO",
+   "hide_body010": "BLOQUEADO",
+   "furo_chemise_babydoll": "BLOQUEADO",
+   "furo_nightgown_yukata": "BLOQUEADO",
+   "furo_kaftan_serape": "BLOQUEADO",
+   "furo_stole_muffler": "BLOQUEADO",
+   "furo_ruana_mantle": "BLOQUEADO",
+   "furo_farthingale_bustle": "BLOQUEADO",
+   "furo_folha_substituida_retirada": "BLOQUEADO",
+   "furo_folha_suspensa_congelada": "BLOQUEADO",
+   "furo_folha_incompleta_superseded": "BLOQUEADO",
+   "furo_folha_replaced_withdrawn": "BLOQUEADO",
+   "furo_folha_token_en_colado_digitos": "BLOQUEADO",
+   "furo_folha_v21_velha": "BLOQUEADO"
+  },
+  "avaliar_v21_nos_mesmos_casos": {
+   "valido_sem_dose": "APTO_RE_MEDIR_TRIO_SEM_APLICAR_DOSE",
+   "valido_dose_lucas": "APTO_JULGAMENTO_LUCAS_PC_S25",
+   "valido_folha_v22": "APTO_RE_MEDIR_TRIO_SEM_APLICAR_DOSE",
+   "max_local_fronteira": "APTO_RE_MEDIR_TRIO_SEM_APLICAR_DOSE",
+   "base_aberta": "BLOQUEADO",
+   "dose_fora_trio": "BLOQUEADO",
+   "hide_body010": "BLOQUEADO",
+   "furo_chemise_babydoll": "APTO_RE_MEDIR_TRIO_SEM_APLICAR_DOSE",
+   "furo_nightgown_yukata": "APTO_RE_MEDIR_TRIO_SEM_APLICAR_DOSE",
+   "furo_kaftan_serape": "APTO_RE_MEDIR_TRIO_SEM_APLICAR_DOSE",
+   "furo_stole_muffler": "APTO_RE_MEDIR_TRIO_SEM_APLICAR_DOSE",
+   "furo_ruana_mantle": "APTO_RE_MEDIR_TRIO_SEM_APLICAR_DOSE",
+   "furo_farthingale_bustle": "APTO_RE_MEDIR_TRIO_SEM_APLICAR_DOSE",
+   "furo_folha_substituida_retirada": "APTO_RE_MEDIR_TRIO_SEM_APLICAR_DOSE",
+   "furo_folha_suspensa_congelada": "APTO_RE_MEDIR_TRIO_SEM_APLICAR_DOSE",
+   "furo_folha_incompleta_superseded": "APTO_RE_MEDIR_TRIO_SEM_APLICAR_DOSE",
+   "furo_folha_replaced_withdrawn": "APTO_RE_MEDIR_TRIO_SEM_APLICAR_DOSE",
+   "furo_folha_token_en_colado_digitos": "APTO_RE_MEDIR_TRIO_SEM_APLICAR_DOSE",
+   "furo_folha_v21_velha": "APTO_RE_MEDIR_TRIO_SEM_APLICAR_DOSE"
+  },
+  "casos_total": 19,
+  "furos_v21_fechados": [
+   "furo_chemise_babydoll",
+   "furo_nightgown_yukata",
+   "furo_kaftan_serape",
+   "furo_stole_muffler",
+   "furo_ruana_mantle",
+   "furo_farthingale_bustle",
+   "furo_folha_substituida_retirada",
+   "furo_folha_suspensa_congelada",
+   "furo_folha_incompleta_superseded",
+   "furo_folha_replaced_withdrawn",
+   "furo_folha_token_en_colado_digitos",
+   "furo_folha_v21_velha"
+  ],
+  "dose_decidida": false,
+  "d2_decidida": false,
+  "render_novo": "nenhum"
+ },
+ "render_novo": "nenhum (folhas existentes olhadas)",
+ "dose_decidida": false,
+ "d2_decidida": false,
+ "avanco_visual": "nenhum (guarda offline)",
+ "integracao": "scratch, nao integrado"
+}
