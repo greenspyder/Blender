@@ -88,6 +88,17 @@ Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do
   nenhuma dose nao decidida integrada, `proj-hibana` suja intocada.
   **Push continua pendente de palavra explicita nova de Lucas** —
   sem fetch/rebase/force/push nesta frente.
+- **15:01 BRT — commits graduais rodada 2:** sobre
+  `527f5d3fb405600bf73b44ddab6b8000c78bf338` (59 a frente da ref local
+  `origin/rose/menu-v2`, sem fetch/stale possivel): 5 coletas completas
+  verificadas (perna prioridade+aplicacao, squeeze v29, infra 1t, slot
+  2m) em commits locais separados + este indice, so texto verbatim
+  cmp/sha, zero binarios/PNG/GLB/npz/logs/index.html. H16 perfeito
+  estacionado (H17 so baixa prioridade, nenhuma coleta H17 arquivada),
+  tL rejeitado fora, circulo ja arquivado na rodada 1 sem duplicar,
+  prioridades perna/bracos/maos/rosto seguem, nenhuma dose nao decidida
+  integrada, `proj-hibana` intocada. **Push continua pendente de palavra
+  explicita de Lucas** — sem push/fetch/rebase/force.
 
 ## Frentes arquivadas neste checkpoint
 
@@ -148,6 +159,11 @@ Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do
 | infra-slot-2k | `~/workspace/scratch/infra-render-slot-ack-2k-2026-12-14/` | slot render ack; sem integracao presumida; DONE confere; manifesto: MANIFESTO.json 22 ok/0 bad/0 miss; RELATORIO.md sha256 `191029bd7398e1e0bd8c788b625554950be321f9d519cf14dac394157d3cf52d`; commit `ea301c6adf51487011f783eabc783c831236ac37` (22 arquivos, 106385 bytes) |
 | infra-slot-2l | `~/workspace/scratch/infra-render-slot-ack-2l-2026-12-14/` | slot render ack; sem integracao presumida; DONE confere; manifesto: MANIFESTO.json 22 ok/0 bad/0 miss; RELATORIO.md sha256 `bb0e80311bd21b56bceef50c2d2319fd2497dbc4fa9f4f0fe7088dbb6f0b6012`; commit `dca8499e1041ea9495c61c844f8014b77e03600b` (22 arquivos, 113547 bytes) |
 | infra-folha-veredito-3b | `~/workspace/scratch/infra-folha-veredito-id-3b-2026-12-14/` | calibracao por largura + passe ID real preparado; demo sintetica nao e print do jogo; DONE confere; manifesto: MANIFESTO.json 18 ok/0 bad/0 miss; RELATORIO.md sha256 `a42759ea052d27bcb8a1b118150afe18e7a107740f76759beb576526781fd0da`; commit `b1ea919b353cbf9dc9bb11359ab1e1ae41b1c775` (17 arquivos, 54675 bytes) |
+| perna-titjob-prioridade | `~/workspace/scratch/perna-titjob-prioridade-2026-12-14/` | pivo Lucas 13:29 (bico W/tL rejeitado fora, vestido ok, H16/bico pre-tL preservados); receita P0-P4, P3 eixo errado rejeitado como testado; portoes NAO fechados (virilha max 4,654 stack0, p99 perna 1,878); dose/stack nao decididos; V30 f080 sem equivalente de perna inteira declarado; DONE confere; manifesto: MANIFESTO.sha256 140 ok/0 bad/0 miss; RELATORIO_PERNA.md sha256 `93f799cd1d9e39cba2481afa7882c210194c4e4c41b4fb6dd8ade5265a8e661f`; commit `2bf4828052b7d9aa693ea8d8d0c7d5c3dae7223c` (23 arquivos, 108258 bytes) |
+| perna-titjob-aplicacao | `~/workspace/scratch/perna-titjob-aplicacao-2026-12-14/` | aplicacao reconciliada P0-P2 sobre cage V20 t10 sem empilhar GLB W/prioridade; H16 perfeito estacionado, bico pre-tL/vestido preservados; virilha max 2,579, p99 perna 1,656 (0,006 acima do portao, declarado); dose/stack nao decididos; V30 f080 sem equivalente direto declarado; DONE confere; manifesto: MANIFESTO.sha256 17 ok/0 bad/0 miss; RELATORIO.md sha256 `e6b920409a4671626647fd303a5140a0c35f32e480485dbc827b528eb9978638`; commit `dc304d8df760d4ddbce773f89fbe676050763c76` (20 arquivos, 92835 bytes) |
+| titjob-squeeze-v29 | `~/workspace/scratch/titjob-squeeze-v29-2026-12-14/` | centros re-autorados sobre apice H16 offline, escala_extra 0,7, max_local dose1 9,69; etapa manual 04_julgamento_visual presente declarando sem render/sem julgamento visual nesta rodada; dose/Q18/tdose nao decididos; tL rejeitado nao reintroduzido; DONE confere; manifesto: MANIFESTO_V29.txt 9 ok/0 bad/0 miss; RELATORIO_V29.md sha256 `01328ca94477d622d03dd8c9ffb69299bfb425bfe15e450653aa52b8e678c659`; commit `057032bba10227c011b3ea9b48ea4ce63fc261fc` (8 arquivos, 49783 bytes) |
+| infra-checkpoint-1t | `~/workspace/scratch/infra-checkpoint-auditoria-1t-2026-12-14/` | auditoria checkpoint somente leitura + receita de commit futuro; nenhuma decisao/export presumidos; DONE confere; manifesto: MANIFESTO.json 15 ok/0 bad/0 miss; RELATORIO.md sha256 `260eab7a93e06a5b588a100a6bdaa420844acf0a45fcb16bdb148fbc15ed639d`; commit `3bb0a73cf414ee5b04296dfc8c94a03f0350a3d2` (14 arquivos, 193146 bytes) |
+| infra-slot-2m | `~/workspace/scratch/infra-render-slot-ack-2m-2026-12-14/` | slot render ack; sem integracao presumida; DONE confere; manifesto: MANIFESTO.json 22 ok/0 bad/0 miss; RELATORIO.md sha256 `0fc18e9f8384b8d30c03c20985814ded8481e7290dd6c8f059793df0389bf611`; commit `72ffc60faa7d79988104cd493773cf7b1550fcc3` (22 arquivos, 122827 bytes) |
 
 Hide normativo declarado nos relatórios: somente
 `dress_001*` + `panties_001*`, nunca `body_010*` no normativo
@@ -181,7 +197,9 @@ Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do
 
 - Coletas parciais sem trio/manifesto fechado na reconciliacao (ex.:
   rosto-prioridade-v2, braços v7, panties v12, peça v14, costura v14,
-  folha/veredito 3c e demais frentes vivas): fora ate fechar e
+  folha/veredito 3c, perna v2/aplicacao v2, squeeze v30, infra 1u, slot 2n,
+  pacote v17, decisoes v18, pelve v14, maos v16, boca v17, corpo v11,
+  circulo v2 e demais frentes vivas): fora ate fechar e
   verificar; nao presumir dose/veredito.
 - Dumps grandes regeneraveis da costura v13 (`out13/spec_*.json`
   ~3,5 MB cada, `analise_cache.npz`): fora por tamanho; hash no
