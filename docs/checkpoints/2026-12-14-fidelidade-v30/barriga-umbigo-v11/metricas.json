@@ -1,0 +1,126 @@
+{
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "fontes": {
+  "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+  "fontes_sha256": {
+   "BRIEF.json": "1a538dd64dbdee8752812ab2f7d0bddb9aef0872552f3d83acf8ab5c373ee476",
+   "../barriga-umbigo-v10-2026-12-14/RELATORIO.md": "14a5704f391ffc94c4a912420e161dcc08cd24b879d26390d09d81f5f8cef6ba",
+   "../barriga-umbigo-v10-2026-12-14/MANIFESTO.json": "fe18d3f62a467b5386db63aa5d615a2c4ce5ee2e98e04fdc4de2a12700e700b2",
+   "../barriga-umbigo-v10-2026-12-14/checkpoint.json": "881dab70f3ec1cd6a49e0992725641aa128fbc9215bce0f0b5e3e84fccdd57f8",
+   "../barriga-umbigo-v10-2026-12-14/receita_unificado_pelve_circulo.json": "5f6d640631e0e15362199c5cd9d0a28319ae3369fd54bac44756a6546b66c505",
+   "../barriga-umbigo-v9-2026-12-14/sheets/folha_decisao_v9.png": "7a9b3d14b39ff2673dc0310fe8005db6fe7c66c401c7bc457065ea6fcde64510",
+   "../barriga-umbigo-v9-2026-12-14/sheets/folha_zoom_material_v9.png": "cb0dddb76dc069c157958e63e402cb549c23c17ecb85edabb34a4b742590a4a2",
+   "../pelve-v14-2026-12-14/RELATORIO_V14.md": "0e6e5ec0acf363dabcc61dd55f35f44993accaccd80dad3c160b25e6ecb75a3a",
+   "../pelve-v14-2026-12-14/checkpoint.json": "d7ba3d88e7567a14624e320631ed7d4bcd32027aff1b951e87a6de14bfcbf5a6",
+   "../pelve-v14-2026-12-14/MANIFESTO_V14.sha256": "bb3e220f2fb49d6ae23fa04a8511791ea33573c73cfd657db636fcb5369e669c",
+   "../circulo-preto-barriga-titjob-v15-2026-12-14/RELATORIO.md": "65b4ed84b4af05875e38f341be94265885bac2eac2c0970464b028db9cf2bf3c",
+   "../circulo-preto-barriga-titjob-v15-2026-12-14/checkpoint.json": "e483aa89ee9ad0e4529cf319ee6dcdb25d55e46aeea06f215b45c0d95c61c4c2",
+   "../circulo-preto-barriga-titjob-v15-2026-12-14/out/contrato_v15.md": "5b63c4fc2cd10f90978e01baef5a0e83f45b755ce5701c5b48b61af3188934db",
+   "../circulo-preto-barriga-titjob-v15-2026-12-14/sheets/folha_v2_referencia.png": "b3b322579aeee4a570b1b70beaba211207cce4ee8e86c77eaac79f3ec6bbd61f"
+  },
+  "nota": "somente fontes fechadas; unificado-v11/pelve-v15 vivas sao snapshot em coordenacao, nao input hash"
+ },
+ "coordenacao": {
+  "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+  "snapshot": {
+   "unificado_v11": {
+    "dir": "corpo-unificado-v11-2026-12-14",
+    "done": false,
+    "relatorio": false,
+    "sheets_png": 0,
+    "checkpoint_sha256": "7ea82e55c806455c913cc383762e4813d39c8ea95904ab07060064f24e564bc6",
+    "current_step": "03_render",
+    "status": "running",
+    "completed": [
+     "01_diag_posado",
+     "02_build"
+    ],
+    "receita.json_sha256": "5f18e83c06c7ed65ffb1ff3d78b8f03a9d292b3ccd7addf8d4e359079151c1a6",
+    "BRIEF.json_sha256": "9e0c50685d899830f0892b1acc4435610c931da462d28a4ec210dbbcf1076cba",
+    "fechada": false
+   },
+   "pelve_v15": {
+    "dir": "pelve-v15-2026-12-14",
+    "done": false,
+    "relatorio": false,
+    "sheets_png": 5,
+    "checkpoint_sha256": "9c62d426bba36c12272fbb7e0458021edea539812362d04afd56bf9cc70562d8",
+    "current_step": "02_render_v15",
+    "status": "running",
+    "completed": [
+     "01_gen_v15"
+    ],
+    "BRIEF.json_sha256": "9fb0e530dd72c05ac1694fff0539b9cd95f5d2fa392438ee7db565df2664ab58",
+    "fechada": false
+   },
+   "pelve_v14_fechada_referencia": {
+    "dir": "pelve-v14-2026-12-14",
+    "done": true,
+    "relatorio": true,
+    "sheets_png": 5,
+    "checkpoint_sha256": "d7ba3d88e7567a14624e320631ed7d4bcd32027aff1b951e87a6de14bfcbf5a6",
+    "current_step": null,
+    "status": "done",
+    "completed": [
+     "01_gen_v14",
+     "02_render_v14",
+     "03_audit_folha_v14",
+     "05_julgamento_visual",
+     "06_relatorio"
+    ],
+    "BRIEF.json_sha256": "c781d9df82ff0431583528106774e5013ff578def8495e3d0cc8dd3f32d3cdad",
+    "fechada": true
+   },
+   "circulo_v15": {
+    "dir": "circulo-preto-barriga-titjob-v15-2026-12-14",
+    "done": true,
+    "relatorio": true,
+    "sheets_png": 1,
+    "checkpoint_sha256": "e483aa89ee9ad0e4529cf319ee6dcdb25d55e46aeea06f215b45c0d95c61c4c2",
+    "current_step": null,
+    "status": "done",
+    "completed": [
+     "01_guarda",
+     "02_decisao_v15",
+     "03_julgamento_visual",
+     "04_relatorio",
+     "05_manifesto"
+    ],
+    "BRIEF.json_sha256": "a62023090178df466216949a8a634511aa65a5e634409ff2d927ea429f967d04",
+    "fechada": true
+   }
+  },
+  "base_fechada_para_re_medir": false,
+  "decisao": "OFFLINE_CONTRATO_SEM_RE_MEDICAO_RENDER_EMPILHAR",
+  "motivos": [
+   "unificado v11 sem DONE/RELATORIO/folha no snapshot",
+   "pelve v15 sem DONE/RELATORIO/folha no snapshot",
+   "receita unificado v11 declara barriga nao incorporada (dose/base) - nao empilhar GLB vivo",
+   "fila Godot ocupada pelas prioridades no snapshot; nenhum Godot lancado por esta frente"
+  ],
+  "validador_casos": {
+   "valido_sem_dose": "APTO_RE_MEDIR_TRIO_SEM_APLICAR_DOSE",
+   "valido_dose_lucas": "APTO_JULGAMENTO_LUCAS_PC_S25",
+   "base_aberta": "BLOQUEADO",
+   "blend": "BLOQUEADO",
+   "hide_inventado": "BLOQUEADO",
+   "hide_body010": "BLOQUEADO",
+   "disp_domo": "BLOQUEADO",
+   "disp_pelve": "BLOQUEADO",
+   "gap_positivo": "BLOQUEADO",
+   "max_local_estoura": "BLOQUEADO",
+   "max_local_fronteira": "APTO_RE_MEDIR_TRIO_SEM_APLICAR_DOSE",
+   "sem_circulo_antes": "BLOQUEADO",
+   "d2_sem_casaco": "BLOQUEADO",
+   "folha_antiga": "BLOQUEADO",
+   "arco_incompleto": "BLOQUEADO",
+   "dose_fora_trio": "BLOQUEADO"
+  },
+  "dose_decidida": false,
+  "d2_decidida": false,
+  "render_novo": "nenhum"
+ },
+ "render_novo": "nenhum (folhas existentes olhadas)",
+ "dose_decidida": false,
+ "d2_decidida": false
+}
