@@ -1,0 +1,156 @@
+{
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "metodo": "offline: lint sintaxe .gdshader + equivalencia float32 espelho shader x campo Python v29; SEM Godot/render (prioridades perna/bracos/maos/rosto/circulo + trio nao fechado por hash)",
+ "shader_sha256": "d9a60262e856c6551feb910a78e428cc1d4bcc83b8a211b06aefa7eac6c28f06",
+ "glb_v11_sha256": "f18f018a72d6ef445980e3f023794fbadf1b356cb989d43f0d526579c3df677f",
+ "dict": "titjob_OH",
+ "lint_erros": [],
+ "uniforms_extraidos": {
+  "apex_l": [
+   0.0943,
+   0.6478,
+   0.276
+  ],
+  "apex_r": [
+   -0.089,
+   0.6553,
+   0.278
+  ],
+  "axis_a": [
+   -0.0018,
+   0.5729,
+   0.1651
+  ],
+  "axis_b": [
+   0.0056,
+   0.7875,
+   0.1711
+  ],
+  "escala_extra": 0.7
+ },
+ "eixo_shader_vs_v29_diff_mm": [
+  0.062,
+  0.016
+ ],
+ "equivalencia": {
+  "verts_body011_dose0.0_amount1.0": {
+   "n": 10357,
+   "disp_diff_max_mm": 0.0,
+   "disp_diff_p99_mm": 0.0,
+   "strip_diff_max": 0.0
+  },
+  "verts_body011_dose0.5_amount1.0": {
+   "n": 10357,
+   "disp_diff_max_mm": 0.00019,
+   "disp_diff_p99_mm": 5e-05,
+   "strip_diff_max": 0.0
+  },
+  "verts_body011_dose1.0_amount1.0": {
+   "n": 10357,
+   "disp_diff_max_mm": 0.00038,
+   "disp_diff_p99_mm": 9e-05,
+   "strip_diff_max": 1e-06
+  },
+  "verts_body011_dose1.0_amount0.0": {
+   "n": 10357,
+   "disp_diff_max_mm": 1e-05,
+   "disp_diff_p99_mm": 0.0,
+   "strip_diff_max": 1e-06
+  },
+  "grade_aleatoria_dose0.0_amount1.0": {
+   "n": 20000,
+   "disp_diff_max_mm": 0.0,
+   "disp_diff_p99_mm": 0.0,
+   "strip_diff_max": 0.0
+  },
+  "grade_aleatoria_dose0.5_amount1.0": {
+   "n": 20000,
+   "disp_diff_max_mm": 0.00022,
+   "disp_diff_p99_mm": 7e-05,
+   "strip_diff_max": 0.0
+  },
+  "grade_aleatoria_dose1.0_amount1.0": {
+   "n": 20000,
+   "disp_diff_max_mm": 0.00045,
+   "disp_diff_p99_mm": 0.00014,
+   "strip_diff_max": 1e-06
+  },
+  "grade_aleatoria_dose1.0_amount0.0": {
+   "n": 20000,
+   "disp_diff_max_mm": 2e-05,
+   "disp_diff_p99_mm": 0.0,
+   "strip_diff_max": 1e-06
+  }
+ },
+ "apice_body011_shader": {
+  "L": {
+   "vert_mm": [
+    102.1,
+    662.5,
+    263.3
+   ],
+   "disp_dose1_mm": [
+    -3.1,
+    4.9,
+    10.2
+   ]
+  },
+  "R": {
+   "vert_mm": [
+    -54.3,
+    575.5,
+    271.9
+   ],
+   "disp_dose1_mm": [
+    6.6,
+    10.1,
+    5.1
+   ]
+  }
+ },
+ "metricas_provisorias": {
+  "dose1_r23.8": {
+   "max_local_mm": 9.69,
+   "folga_eixo_provisorio_mm": -2.4,
+   "clipping_verts": 1
+  },
+  "dose0.5_r23.8": {
+   "max_local_mm": 4.85,
+   "folga_eixo_provisorio_mm": -2.4,
+   "clipping_verts": 1
+  },
+  "dose0_r23.8": {
+   "max_local_mm": 0.0,
+   "folga_eixo_provisorio_mm": -2.4,
+   "clipping_verts": 1
+  },
+  "dose1_r21": {
+   "max_local_mm": 9.69,
+   "folga_eixo_provisorio_mm": 0.4,
+   "clipping_verts": 0
+  },
+  "nota": "max_local/folga/clip provisorios: eixo v29 nao validado em render titjob v11, sem claim de peca real; dose/Q18/tdose nao decididos"
+ },
+ "trio_estado_ao_conferir": {
+  "bracos_v7": {
+   "relatorios": [
+    "RELATORIO_v6_ref.md"
+   ],
+   "out": [
+    "fontes.json",
+    "sweep_v7.json"
+   ]
+  },
+  "maos_v16": {
+   "relatorios": [],
+   "out": []
+  },
+  "unificado_v11": {
+   "relatorios": [],
+   "out": [
+    "diag.json"
+   ]
+  }
+ },
+ "contrato": "shader so body.011 no frame titjob_OH; areola/bico pre-tL sem campo; trio fechar por hash -> re-medir indent palma/dedos reais frame H16 antes de empilhar GLB/decurl; render futuro sem roupa hide so dress_001*+panties_001*, body_010 visivel normativo/DIAG rotulado, V30 lado a lado mesma pose ou declarar sem equivalente direto, perfil, reimport/mtime, um Godot/projeto via /proc"
+}

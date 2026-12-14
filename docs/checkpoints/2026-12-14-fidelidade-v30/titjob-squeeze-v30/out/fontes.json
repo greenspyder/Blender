@@ -1,0 +1,35 @@
+{
+ "fontes_sha256": {
+  "BRIEF.json": "1b44eb0ad149747a8d8693bada67f2204a2e56ab5fca5cadec5b4bf0187d0de9",
+  "v29/RELATORIO_V29.md": "01328ca94477d622d03dd8c9ffb69299bfb425bfe15e450653aa52b8e678c659",
+  "v29/receita_campo_v29.json": "013b0661cf47a7a9b43b64701d52d257e0ef8200ee075c5c8ce9ac05185fd693",
+  "v29/out/campo_v29.json": "8e1acc889449eaa5f2cf087704d1169f63aec4d9582504fd8b5d038e3605144f",
+  "v29/MANIFESTO_V29.txt": "2575d798855f92b4fcf766d56959f3154c07f57ebd6372169c659536f2a25b3f",
+  "v29/campo_v29.py": "c8c938e244976a24e6008f473d2da6d26b4f30ca714a422aeb1cf22c3e9e5faf",
+  "v25/proj/squeeze_v25.gdshader": "f0720667ff68bc821cf1317a9b3fc16eb946f815411d14f2c44718674d8b4a17",
+  "v11/proj/v11_unificado.glb": "f18f018a72d6ef445980e3f023794fbadf1b356cb989d43f0d526579c3df677f"
+ },
+ "nota_manifesto_v29": "3 linhas de cabecalho malformadas p/ sha256sum -c (estado vivo da v29); hashes das linhas validas conferem",
+ "trio_estado_snapshot": {
+  "bracos_v7": {
+   "relatorios": [
+    "RELATORIO_v6_ref.md"
+   ],
+   "out": [
+    "fontes.json",
+    "sweep_v7.json"
+   ]
+  },
+  "maos_v16": {
+   "relatorios": [],
+   "out": []
+  },
+  "unificado_v11": {
+   "relatorios": [],
+   "out": [
+    "diag.json"
+   ]
+  }
+ },
+ "trio_fechou_por_hash": false
+}
