@@ -1,0 +1,113 @@
+{
+ "snippet_sha256": "5caf288db26874e3deaa8230105dcd4b2d3df437ae6071575f5a9672335da855",
+ "centro": [
+  0.0,
+  0.415,
+  0.093
+ ],
+ "sigma": [
+  0.042,
+  0.05
+ ],
+ "doses_nascem": [
+  0.0,
+  0.0
+ ],
+ "caixa_y": [
+  0.33,
+  0.5
+ ],
+ "x_max": 0.01363,
+ "furos_v16": {
+  "P_denylist_generico_dois_corpos": "token exato de roupa ignorava dressmesh/lingerie/bikini/outfit/garment/blouse/pants/camisola/pijama e mesh/object/cube genericos visiveis, e body_010+body_010.001 decidiam; v17 allowlist nao-roupa fora do hide, haste de roupa concatenada/sinonimo bloqueia, desconhecido bloqueia, exatamente um body_010 e nenhum outro body*",
+  "Q_lista_nos_sem_amarra": "nos_glb_sha256 certo com lista subset limpa omitindo no real decidia; v17 nos_lista_sha256 == sha canonico da lista declarada (registro da extracao)",
+  "R_folha_v16_futura_referencia": "folha v>=16 sem teto aceitava v16 offline, v999 futura e folha_v2_referencia.png renomeada; v17 folha exatamente v17 e basename != folha_v2_referencia.png"
+ },
+ "validar_aplicacao_v17": {
+  "exata": {
+   "ok": true,
+   "motivo": "fill10+flat0,5 exatos, sigma snippet, caixa absoluta com piso ok, dx=0.00 dy=0.00 dz=0.00mm elipsoide=0.000<=1, gate g1=0.540<0,65 apice H16 intacto; |x|<=0.01363 linha media; alvo GLB/folha/snippet/composicao amarrados; sigma declarado (sem default), alvo schema exato"
+  },
+  "sigma_none": {
+   "ok": false,
+   "motivo": "sigma ausente/None; v12 presumia o sigma do snippet em silencio — aplicacao incompleta nao doseia"
+  },
+  "sem_alvo": {
+   "ok": false,
+   "motivo": "aplicacao sem alvo; dose sem GLB/folha/snippet/composicao nao aplica"
+  }
+ },
+ "checks": {
+  "casos": "19/19",
+  "fronteiras_inclusivas": {
+   "max_local_0,30": "FILL10_FLAT05",
+   "max_local_0,300001": "REJEITAR_DOSE",
+   "peito_+0,5": "FILL10_FLAT05",
+   "peito_0,500001": "REJEITAR_DOSE",
+   "x_0,01363": "FILL10_FLAT05",
+   "x_0,013631": "BLOQUEADO_APLICACAO",
+   "conferencia_2de2": "FILL10_FLAT05",
+   "hide_sufixo_blender_exato_ok": "FILL10_FLAT05",
+   "body_sufixo_ok": "FILL10_FLAT05",
+   "folha_v17_ok": "FILL10_FLAT05",
+   "folha_v16_bloqueia": "BLOQUEADO_IDENTIDADE",
+   "allowlist_spine_breast_ok": "FILL10_FLAT05",
+   "path_subdir_ok": "FILL10_FLAT05"
+  },
+  "grade_exaustiva_n": 768,
+  "grade_distribuicao_v17": {
+   "NENHUMA_DOSE": 12,
+   "FILL10_FLAT05": 6,
+   "REJEITAR_DOSE": 6,
+   "BLOQUEADO_INCONSISTENTE": 384,
+   "BLOQUEADO_GUARDA": 360
+  },
+  "grade_variantes_ruins": {
+   "BLOQUEADO_IDENTIDADE": 72,
+   "NENHUMA_DOSE": 12,
+   "BLOQUEADO_APLICACAO": 12,
+   "BLOQUEADO_INCONSISTENTE": 1536,
+   "BLOQUEADO_GUARDA": 1440
+  },
+  "furoP_v16_decide_v17_bloqueia": [
+   "dressmesh",
+   "skirtmesh",
+   "lingerie",
+   "bikini",
+   "outfit",
+   "garment",
+   "blouse",
+   "pants",
+   "camisola",
+   "pijama",
+   "mesh_generico",
+   "object_generico",
+   "cube_generico",
+   "dois_corpos",
+   "body_011",
+   "liso_mesh_generico"
+  ],
+  "furoQ_v16_decide_v17_bloqueia": [
+   "subset_omitindo_dress_002",
+   "lista_sha_errado",
+   "lista_sem_sha",
+   "lista_sha_none"
+  ],
+  "furoR_v16_decide_v17_bloqueia": [
+   "folha_v16",
+   "folha_v18_futura",
+   "folha_v999",
+   "folha_nome_referencia"
+  ],
+  "aplicacao_casos": {
+   "exata": true,
+   "sigma_none": false,
+   "sem_alvo": false
+  },
+  "snippet_parse_defaults_zero": true,
+  "guarda_offline": true,
+  "v11_v12_v13_v14_v15_v16_funcoes_via_ast_hash_conferido": true
+ },
+ "preflight_base_final": "trio fechado RELATORIO/MANIFESTO/DONE hash integral+folha+fila livre+GLB unico (sha declarado) -> guarda.json do snapshot com sha declarado + versoes_mais_novas -> reimport/mtime -> ler nomes reais dos nos do GLB unico (nos_glb_sha256 = sha do GLB lido; nos_lista_sha256 = sha canonico da lista extraida) -> hide so dress_001*+panties_001* canonicos == nos de roupa reais, todo no fora do hide classificado nao-roupa na allowlist, exatamente um body_010* presente nunca oculto -> centro re-medido ancora triangulo+baricentricas -> variantes antes/fill10/fill10+flat0,5 frontal/zoom/perfil sem roupa V30 lado a lado mesma pose/enquadramento ou sem equivalente declarado, folha nova arquivada em circulo-...-v17/sheets/ (folha_arquivo_sha256 = sha do arquivo) -> metricas schema exato + aplicacao(sigma+alvo, obrigatoria FILL/REJEITAR) -> decidir_v17(metricas, sha_glb, sha_folha, sha_guarda, versoes_mais_novas, nos_reais_glb, folha_path, nos_glb_sha256, folha_arquivo_sha256, nos_lista_sha256) num passo so -> olhar folha -> Lucas/PC/S25",
+ "veredito": "Offline: decidir_v17 fecha denylist/generico/dois-corpos, lista de nos sem amarra e folha v16/futura/referencia da v16 sem afrouxar; grade/casos/fronteiras v16 preservados; nenhuma dose/render/compilacao com guarda offline."
+}
