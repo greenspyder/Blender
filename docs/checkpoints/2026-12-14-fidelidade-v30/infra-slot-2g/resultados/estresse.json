@@ -1,0 +1,8 @@
+{
+ "controle_negativo_2e_ok_com_rollback": true,
+ "ciclos": 200,
+ "token_primeiro": 1,
+ "token_ultimo": 200,
+ "tokens_estritamente_crescentes": true,
+ "zumbi_autorizou_vezes": 0
+}

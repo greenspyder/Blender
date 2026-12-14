@@ -1,0 +1,75 @@
+{
+ "frente": "infra-render-slot-rollback-fencing-2g-2026-12-14",
+ "arquivos": {
+  "BRIEF.json": {
+   "sha256": "2fd2faacfedbc99bc79d9682e30b75af972497b6cf6c3861b6cecf6f7cbc0b78",
+   "bytes": 1038
+  },
+  "PACOTE_ACK_ATUALIZADO.md": {
+   "sha256": "058a3d6e60cd901e6afbbdcb27a40deac31027ced0050b3bb7bdfbf2b535c3f8",
+   "bytes": 2975
+  },
+  "PATCH_2G.diff": {
+   "sha256": "e75a5aecc29016873a49aa5ed25539e9c591a613470a31c00530cfe9eddd1201",
+   "bytes": 9166
+  },
+  "README.md": {
+   "sha256": "cee8db1e04ba70fa4af7fb064a128468271e165732d700e7ae046b1ceaa6b028",
+   "bytes": 1215
+  },
+  "RELATORIO.md": {
+   "sha256": "52fbbf2b21cdb32ef37c3795c572b0c4d53e5cfa1978149e69479e1494d78514",
+   "bytes": 5408
+  },
+  "front.json": {
+   "sha256": "ea9892039ef13ec601d028a0e460ac7f472a928ccd6a170ac3bdaea4aa44a827",
+   "bytes": 2769
+  },
+  "gate_cliente.py": {
+   "sha256": "3a8ec17d8042a02cad6be35bd4b833f0265aee656ecffb741bf3a033b9f8c4e9",
+   "bytes": 10675
+  },
+  "out/fontes.json": {
+   "sha256": "5dbde90ed074caea58274d83f38c1f3c9dd5767e33a860d7eb1c5206016d846e",
+   "bytes": 799
+  },
+  "out/implementacao.md": {
+   "sha256": "f5df160a9687d079420b50468d0b13c10b2ef024a7c6c8e98e04c8ba048f0045",
+   "bytes": 2068
+  },
+  "resultados/estresse.json": {
+   "sha256": "6df01b09f145a008d2114da1a2a8d69338c9ae260f170a325897d836c669d936",
+   "bytes": 180
+  },
+  "resultados/testes.json": {
+   "sha256": "fa0e7e18326cc70ced96448f362b51628e646a6139b22fe966f522350cf7a1c5",
+   "bytes": 1140
+  },
+  "scripts/passo_estresse.py": {
+   "sha256": "cb80af4e65d9c94e226e02ec0e26e208e278a0ccddfface336434b2bfa72cacc",
+   "bytes": 2338
+  },
+  "scripts/passo_fontes.py": {
+   "sha256": "0b86060b7267fa1bfe21df9fd176509f663732993e204489dd6db0629207ab9c",
+   "bytes": 1440
+  },
+  "scripts/passo_manifesto.py": {
+   "sha256": "928279d21e873d5c868078477d742ca20e6d5ebabc7efd3a1c6cd3519237fd07",
+   "bytes": 814
+  },
+  "scripts/passo_testes.py": {
+   "sha256": "c7880473e0c514f7d0af7603d7623325f8820a0c2b871ecb07bf5e8b60734fc5",
+   "bytes": 457
+  },
+  "slot.py": {
+   "sha256": "8d423a8706f6dc7be09ca99b95974369ba5ad8940bb0290cd0c23cc86de1e12e",
+   "bytes": 18891
+  },
+  "testes_rollback_fencing.py": {
+   "sha256": "3a336e32461c6bf51047ae8bcd87350f5f5b546769dbae4fa42fce535aad08cb",
+   "bytes": 7157
+  }
+ },
+ "total": 17,
+ "nota": "checkpoint.json/DONE/eventos.jsonl sao da biblioteca ckpt; hashes finais no relatorio"
+}
