@@ -1,0 +1,15 @@
+{
+ "manifesto": "MANIFESTO_V21.sha256",
+ "arquivos": 17,
+ "sha256sum_c_ok": 17,
+ "exit": 0,
+ "excluidos_declarados": [
+  ".lock",
+  "DONE",
+  "checkpoint.json",
+  "eventos.jsonl",
+  "verificacao.json"
+ ],
+ "indice_sha256": "c2fe3e22e29d66479864c48a200e28682b4df99ffc2784f4bbc926e648376c7b",
+ "manifesto_sha256": "b88d9701f0ad481cc518e10116efb769fed7b7e0bb42a2665d6aab67aeb0d575"
+}
