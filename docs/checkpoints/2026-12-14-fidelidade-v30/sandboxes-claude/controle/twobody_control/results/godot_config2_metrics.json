@@ -1,0 +1,88 @@
+{
+  "alpha_transition_05to0_s": 0.45,
+  "alpha_transition_0to1_s": 0.516666666666667,
+  "config": 2,
+  "cpu_us_mean": 150.739722222222,
+  "cpu_us_p99": 1549.0,
+  "criteria": {
+    "C10_cpu_us_mean_p99": {
+      "pass": false,
+      "threshold": [
+        250,
+        1000
+      ],
+      "value": [
+        150.739722222222,
+        1549.0
+      ]
+    },
+    "C1_lag_s": {
+      "pass": true,
+      "threshold": 0.1,
+      "value": 0.0567128623124334
+    },
+    "C2_hold_err_max_px": {
+      "pass": false,
+      "threshold": 1.0,
+      "value": 1.1465117931366
+    },
+    "C3_alpha_transition_s": {
+      "pass": true,
+      "threshold": 0.6,
+      "value": 0.516666666666667
+    },
+    "C4_pose_jump_dv_ratio": {
+      "pass": true,
+      "threshold": 2.0,
+      "value": 1.25814881140972
+    },
+    "C5_jerk_ratio_vs_naive": {
+      "pass": true,
+      "threshold": 0.25,
+      "value": 0.0274968414247254
+    },
+    "C6_tier_switches": {
+      "pass": true,
+      "threshold": 2,
+      "value": 0
+    },
+    "C7_manual_settle_s": {
+      "pass": true,
+      "threshold": 0.3,
+      "value": 0.1
+    },
+    "C8_release_step_frac": {
+      "pass": true,
+      "threshold": 0.02,
+      "value": 0.0114183547435739
+    },
+    "C9_envelope_violations": {
+      "pass": true,
+      "threshold": 0,
+      "value": 0
+    }
+  },
+  "dv_max_post_px_s": 15.1573168610136,
+  "dv_max_pre_px_s": 12.0473164410736,
+  "dv_ratio": 1.25814881140972,
+  "envelope_violation_ticks": 0,
+  "freq_envelope_utilization_fast_phase": 0.841808971456363,
+  "hold_err_max_px": 1.1465117931366,
+  "jerk_p99_px_s3": 51631.1544670733,
+  "jerk_ratio": 0.0274968414247254,
+  "jerk_rms_px_s3": 15828.3660183133,
+  "lag_equiv_s": 0.0567128623124334,
+  "manual_settle_s": 0.1,
+  "naive_dv_max_post_px_s": 251.324854827419,
+  "naive_dv_ratio": 1.04082004183452,
+  "naive_jerk_p99_px_s3": 1640794.17178396,
+  "naive_jerk_rms_px_s3": 575643.062918501,
+  "rel_err_rms_px": 14.0720915923675,
+  "release_max_step_frac": 0.0114183547435739,
+  "sim_seconds": 60.0,
+  "source": "Godot 4.7.2-stable (official) bench (_physics_process tempo real)",
+  "target_speed_rms_px_s": 248.128749256982,
+  "ticks": 3600,
+  "tier_switches_hysteresis": 0,
+  "tier_switches_single_threshold": 31
+}

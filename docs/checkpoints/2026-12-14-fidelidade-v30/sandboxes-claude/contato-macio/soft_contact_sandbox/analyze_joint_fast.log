@@ -1,0 +1,26 @@
+[joint] joint_DQS_T2: fails=6 dev_max=0.451 flipped=78 rep=0.00e+00
+[joint] joint_DQS_T4: fails=5 dev_max=0.451 flipped=161 rep=0.00e+00
+[joint] joint_DQS_T4H: fails=5 dev_max=0.451 flipped=149 rep=0.00e+00
+[joint] joint_DQS_T4J: fails=5 dev_max=0.451 flipped=438 rep=0.00e+00
+[joint] joint_DQS_T8: fails=5 dev_max=0.451 flipped=315 rep=0.00e+00
+[joint] joint_IMP_T2: fails=6 dev_max=0.391 flipped=84 rep=0.00e+00
+[joint] joint_IMP_T4: fails=6 dev_max=0.391 flipped=163 rep=0.00e+00
+[joint] joint_IMP_T4H: fails=6 dev_max=0.290 flipped=160 rep=0.00e+00
+[joint] joint_IMP_T4J: fails=6 dev_max=0.173 flipped=431 rep=0.00e+00
+[joint] joint_IMP_T8: fails=6 dev_max=0.281 flipped=322 rep=0.00e+00
+[joint] joint_IMP_V_T2: fails=6 dev_max=0.401 flipped=83 rep=0.00e+00
+[joint] joint_IMP_V_T4: fails=6 dev_max=0.391 flipped=164 rep=0.00e+00
+[joint] joint_IMP_V_T4H: fails=6 dev_max=0.357 flipped=154 rep=0.00e+00
+[joint] joint_IMP_V_T4J: fails=6 dev_max=0.348 flipped=431 rep=0.00e+00
+[joint] joint_IMP_V_T8: fails=6 dev_max=0.348 flipped=327 rep=0.00e+00
+[joint] joint_LBS_T2: fails=6 dev_max=0.976 flipped=66 rep=0.00e+00
+[joint] joint_LBS_T4: fails=6 dev_max=0.947 flipped=118 rep=0.00e+00
+[joint] joint_LBS_T4H: fails=6 dev_max=0.965 flipped=115 rep=0.00e+00
+[joint] joint_LBS_T4J: fails=6 dev_max=0.946 flipped=341 rep=0.00e+00
+[joint] joint_LBS_T8: fails=6 dev_max=0.947 flipped=232 rep=0.00e+00
+[joint] joint_PSD_T2: fails=6 dev_max=0.657 flipped=58 rep=0.00e+00
+[joint] joint_PSD_T4: fails=6 dev_max=0.486 flipped=119 rep=0.00e+00
+[joint] joint_PSD_T4H: fails=6 dev_max=0.663 flipped=112 rep=0.00e+00
+[joint] joint_PSD_T4J: fails=6 dev_max=0.986 flipped=344 rep=0.00e+00
+[joint] joint_PSD_T8: fails=6 dev_max=0.551 flipped=244 rep=0.00e+00
+DONE joint 25

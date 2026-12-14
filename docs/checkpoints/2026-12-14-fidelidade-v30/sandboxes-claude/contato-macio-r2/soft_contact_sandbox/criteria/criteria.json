@@ -1,0 +1,59 @@
+{
+  "_comment": "Critérios e regras de decisão declarados ANTES de qualquer execução. Não editar depois de rodar: o hash SHA-256 deste arquivo é gravado em cada resultado e conferido pelo relatório.",
+  "version": 1,
+  "declared_at": "2026-12-13",
+  "run_protocol": {
+    "duration_s": 60.0,
+    "dt_s": 0.016666666666666666,
+    "continuous_from_t0": true,
+    "note": "Cada configuração roda 60 s contínuos de tempo simulado desde t=0 (3600 passos fixos de 1/60 s). Sem trials curtos, sem reinício entre fases. Jiggle ligado o tempo todo; impulsos em t=10, 30 e 52 s."
+  },
+  "contact": {
+    "scenario": "Duas massas elipsoidais macias lado a lado (costura com folga de 4 mm); objeto cilíndrico (cápsula vertical) entra pela frente na costura, segura 1 s e sai. Velocidades 0.1, 0.5 e 2.0 un/s na mesma corrida de 60 s.",
+    "diameters": [0.02, 0.04, 0.06, 0.09, 0.12],
+    "speeds": [0.1, 0.5, 2.0],
+    "C1_clearance_min_over_r": -0.05,
+    "C2_crater_depth_max_over_r": 0.25,
+    "C3_lateral_parting_min_over_r": 0.9,
+    "C4_canal_open_min_over_D": 0.95,
+    "C5_proportionality_r2_min": 0.98,
+    "C5_proportionality_slope_range": [1.0, 1.5],
+    "C6_recovery_time_max_s": 0.5,
+    "C6_recovery_residual_over_r": 0.01,
+    "C7_volume_rel_err_max": 0.02,
+    "C8_interpenetration_max_over_R0": 0.01,
+    "C9_jiggle_clamp_hits_max": 0,
+    "definitions": {
+      "clearance": "min sobre pontos de amostra das malhas (vértices, centróides e pontos médios de aresta) de dist(ponto, eixo do objeto) - r. Negativo = objeto dentro da massa.",
+      "crater_depth": "max sobre vértices da componente POSITIVA do deslocamento de contato ao longo da direção de avanço do objeto (material empurrado para frente/para dentro = afundamento). Deslocamento de contato = posição final - posição só com jiggle.",
+      "lateral_parting": "max |deslocamento de contato . normal lateral do canal| durante a fase de segurar (objeto na profundidade máxima).",
+      "canal_open": "largura mínima da folga entre as duas massas medida por raios ao longo de x em 3 alturas x 6 profundidades, do centro do objeto até a boca, nos quadros em que o centro do objeto está a z <= 0.10.",
+      "proportionality": "ajuste linear da largura do canal na fase de segurar (raio y=0, z=0.07) vs diâmetro D.",
+      "recovery": "tempo desde a saída completa do objeto até max |deslocamento de contato| < 0.01 r.",
+      "volume": "|V(t) - V_rest| / V_rest por massa, volume exato da malha fechada (teorema da divergência), todos os quadros.",
+      "interpenetration": "vértices de uma massa dentro da outra (número de enrolamento generalizado); profundidade = distância à superfície da outra. Amostrado a cada 6 quadros (10 Hz)."
+    }
+  },
+  "silhouette": {
+    "scenario": "Membro redondo (cápsula R=0.12, dois ossos de 0.35) dobrando 0->150->0 graus, período 10 s, 60 s contínuos. Silhueta amostrada a cada 0.25 s (240 amostras).",
+    "reference": "Conjunto {x : smin_k(d1(x), d2(x)) <= R} no plano de dobra, com d_i = distância ao osso i e smin polinomial com k(theta) = 0.8 R (1 - cos theta)/2. Para tubo em torno de segmentos coplanares a projeção ortográfica é exatamente essa seção plana.",
+    "S1_dev_max_over_R": 0.04,
+    "S2_groove_max_over_R": 0.02,
+    "S3_curvature_rule": "max|kappa_malha| R <= 1.25 * max|kappa_ref| R + 0.5 (curvaturas extraídas pelo mesmo pipeline de raster+contorno+suavização)",
+    "S4_volume_rel_err_max": 0.03,
+    "S5_dihedral_max_deg_joint_zone": 30.0,
+    "S6_flipped_triangles_max": 0
+  },
+  "cost": {
+    "K1_cpu_ms_per_region_mobile_est_max": 0.5,
+    "K2_vertex_shader_ms_per_region_mobile_est_max": 0.1,
+    "mobile_factor_note": "Estimativa, não medição: tempo medido neste servidor x86 (código C escalar -O2, sem -march=native) multiplicado por 6 como fator conservador para um núcleo de celular intermediário. Medição real = cena de benchmark Godot no aparelho."
+  },
+  "decision_rules": [
+    "R1: Um método passa um cenário somente se TODOS os critérios do cenário passam em TODAS as corridas (todos os diâmetros, todas as velocidades, todos os quadros/amostras avaliados). Pela letra: um único quadro fora do limiar reprova.",
+    "R2: Não há ajuste de limiar depois de rodar. Se um método reprova, o relatório mostra o critério e o valor medido.",
+    "R3: Recomendação = método que passa todos os critérios do cenário; se nenhum passar, o de menos critérios reprovados, declarando as reprovações como teto.",
+    "R4: Resultados do espelho Python/C NÃO são medições do Godot. O veredito Godot só existe após rodar tests/run_all.gd e tools/analyze_godot.py no Godot 4.7.2.",
+    "R5: Custo mobile é estimativa (fator declarado) até ser medido no aparelho."
+  ]
+}

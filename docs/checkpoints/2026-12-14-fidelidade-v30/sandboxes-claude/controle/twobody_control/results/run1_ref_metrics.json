@@ -1,0 +1,85 @@
+{
+  "ticks": 3600,
+  "sim_seconds": 60.0,
+  "rel_err_rms_px": 14.024994001959996,
+  "target_speed_rms_px_s": 248.12874889823013,
+  "lag_equiv_s": 0.05652305129589131,
+  "hold_err_max_px": 1.1621346920748996,
+  "alpha_transition_0to1_s": 0.5166666666666666,
+  "alpha_transition_05to0_s": 0.45,
+  "dv_max_pre_px_s": 12.137415703745962,
+  "dv_max_post_px_s": 15.237827645204602,
+  "dv_ratio": 1.2554425107563683,
+  "naive_dv_ratio": 1.040827911920155,
+  "naive_dv_max_post_px_s": 251.32825154974432,
+  "jerk_rms_px_s3": 15974.228309266475,
+  "jerk_p99_px_s3": 51941.70610395332,
+  "naive_jerk_rms_px_s3": 575643.470436969,
+  "naive_jerk_p99_px_s3": 1640801.6573162137,
+  "jerk_ratio": 0.027750211944800648,
+  "tier_switches_hysteresis": 0,
+  "tier_switches_single_threshold": 0,
+  "manual_settle_s": 0.1,
+  "release_max_step_frac": 0.01141835474042945,
+  "envelope_violation_ticks": 0,
+  "freq_envelope_utilization_fast_phase": 0.6202094158430576,
+  "cpu_us_mean": null,
+  "cpu_us_p99": null,
+  "criteria": {
+    "C1_lag_s": {
+      "value": 0.05652305129589131,
+      "threshold": 0.1,
+      "pass": true
+    },
+    "C2_hold_err_max_px": {
+      "value": 1.1621346920748996,
+      "threshold": 1.0,
+      "pass": false
+    },
+    "C3_alpha_transition_s": {
+      "value": 0.5166666666666666,
+      "threshold": 0.6,
+      "pass": true
+    },
+    "C4_pose_jump_dv_ratio": {
+      "value": 1.2554425107563683,
+      "threshold": 2.0,
+      "pass": true
+    },
+    "C5_jerk_ratio_vs_naive": {
+      "value": 0.027750211944800648,
+      "threshold": 0.25,
+      "pass": true
+    },
+    "C6_tier_switches": {
+      "value": 0,
+      "threshold": 2,
+      "pass": true
+    },
+    "C7_manual_settle_s": {
+      "value": 0.1,
+      "threshold": 0.3,
+      "pass": true
+    },
+    "C8_release_step_frac": {
+      "value": 0.01141835474042945,
+      "threshold": 0.02,
+      "pass": true
+    },
+    "C9_envelope_violations": {
+      "value": 0,
+      "threshold": 0,
+      "pass": true
+    },
+    "C10_cpu_us_mean_p99": {
+      "value": null,
+      "threshold": [
+        250,
+        1000
+      ],
+      "pass": null
+    }
+  },
+  "source": "tools/reference_sim.py (modelo Python dos mesmos algoritmos; NÃO é o motor Godot)",
+  "python_wall_s_smooth_run": 0.36631417000000965
+}

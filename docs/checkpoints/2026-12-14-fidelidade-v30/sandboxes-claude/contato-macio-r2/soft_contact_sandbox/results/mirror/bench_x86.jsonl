@@ -1,0 +1,3 @@
+{"contact_full_ns_per_vertex": 24.72, "volume_estimate_ns_per_seam_vertex": 16.30, "implicit_dqs_newton3_ns_per_vertex": 121.81, "lbs2_ns_per_vertex": 2.70, "sink": -2949.5}
+{"contact_full_ns_per_vertex": 24.39, "volume_estimate_ns_per_seam_vertex": 16.49, "implicit_dqs_newton3_ns_per_vertex": 126.28, "lbs2_ns_per_vertex": 3.16, "sink": -2949.5}
+{"contact_full_ns_per_vertex": 27.32, "volume_estimate_ns_per_seam_vertex": 16.91, "implicit_dqs_newton3_ns_per_vertex": 103.00, "lbs2_ns_per_vertex": 2.59, "sink": -2949.5}

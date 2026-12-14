@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[sandbox] criteria sha256 = 9747dc38b0ce8ae5a0bd6000e329367daffb23deb11f52adaff12ec027219166
+[contact] contact_L3_R2A_Le2.00_D0.020  clamp_hits=10  amp_loop=1272.1 us  (163395 ms)
+[contact] contact_L3_R2A_Le2.00_D0.040  clamp_hits=10  amp_loop=1714.4 us  (124086 ms)
+[contact] contact_L3_R2A_Le2.00_D0.060  clamp_hits=10  amp_loop=1673.1 us  (101794 ms)
+[contact] contact_L3_R2A_Le2.00_D0.090  clamp_hits=10  amp_loop=1074.6 us  (99326 ms)
+[contact] contact_L3_R2A_Le2.00_D0.120  clamp_hits=10  amp_loop=6370.0 us  (115109 ms)
+[contact] contact_L3_R2A_Le1.75_D0.020  clamp_hits=10  amp_loop=997.2 us  (152792 ms)
+[contact] contact_L3_R2A_Le1.75_D0.040  clamp_hits=10  amp_loop=1230.4 us  (178179 ms)

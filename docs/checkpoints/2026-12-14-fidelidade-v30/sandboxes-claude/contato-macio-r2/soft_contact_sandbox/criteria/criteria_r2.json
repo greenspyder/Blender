@@ -1,0 +1,25 @@
+{
+  "_comment": "Rodada 2 — pré-registro. Escrito ANTES de qualquer execução dos métodos R2A/R2S/R2C. Limiares IDÊNTICOS à rodada 1 (criteria.json, sha256 9747dc38…). Hash deste arquivo gravado em cada resultado.",
+  "version": 2,
+  "declared_at": "2026-12-13",
+  "inherits_thresholds_from": "criteria/criteria.json (contact C1..C9, cost K1..K2), sem alteração de nenhum valor",
+  "run_protocol": "igual à rodada 1: 60 s contínuos desde t=0, dt=1/60, mesmo cenário (diâmetros, velocidades, jiggle, impulsos em 10/30/52 s)",
+  "configs": {
+    "R2A": "Objetivo 1. Método M da rodada 1 + máscara direcional do bojo: beta_i * (1 - smoothstep(0, 0.5, N_i . p_hat)), alcance de antecipação ORIGINAL Le = 2.0 w. Amplitude linear (como na rodada 1). Nada mais muda.",
+    "R2S": "Objetivo 2. R2A com Le_rel em {2.0, 1.75, 1.5, 1.25, 1.0, 0.75} (passos declarados), malha nível 3, os 5 diâmetros. Nível 4 para Le_rel em {1.0, 0.75} para testar a hipótese declarada abaixo.",
+    "R2C": "Objetivo 3 (método final). R2A com Le_rel = ótimo de R2S + (i) ativação por proximidade A = 1 - smoothstep(0, 0.5 w, gap_min), gap_min = menor distância entre os vértices da costura (posição só com jiggle) e a superfície do objeto, multiplicando o campo inteiro da região; (ii) amplitude do bojo pela raiz da cúbica de volume com coeficientes pré-calculados em repouso para a direção de avanço atual (2-4 iterações de Newton); (iii) limitador suave do jiggle: rigidez extra K_lim = 8 K acima de 0.6 do limite (limite duro mantido e contado no C9).",
+    "R2C_noact": "Ablação: R2C sem (i), para atribuir o efeito sobre a recuperação."
+  },
+  "hypotheses_declared": [
+    "H1: a penetração com Le curto vem de corda de triângulo (queda mais curta que a aresta), então diminui no nível 4.",
+    "H2: a reprovação de recuperação em D>=0.09 vem da cauda do softplus + proa atingindo a massa com o objeto parado fora; a ativação por proximidade a elimina.",
+    "H3: o erro de volume em D=0.12 vem do termo não linear do bojo; a cúbica o elimina."
+  ],
+  "sweep_optimum_rule": "Para cada Le: m1 = clearance_min/r - (-0.05), m2 = 0.25 - crater_max/r, piores casos sobre os 5 diâmetros e 3 velocidades. Ótimo = argmax_Le min(m1, m2). Empate: maior Le. Fronteira = curva (crater_max, clearance_min) por Le.",
+  "decision_rules": [
+    "R1-R5 da rodada 1 valem integralmente (letra da regra; um quadro reprova; sem ajuste de limiar; espelho != Godot; custo mobile é estimativa).",
+    "R6: C3 e C5 foram apontados como mal especificados na rodada 1; NÃO foram alterados e continuam valendo pela letra.",
+    "R7: Objetivo 1 é avaliado só em R2A. Objetivo 2 só em R2S. Objetivo 3 só em R2C.",
+    "R8: Custo do shader não pode ser medido neste ambiente (sem GPU/Godot); entrega-se cena de benchmark GPU para medição no aparelho."
+  ]
+}

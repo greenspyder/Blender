@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[bench] config=2 dt=0.01667 ticks=3600 fast=false
+[bench] C1_lag_s                   value=0.05671286231243 pass=true
+[bench] C2_hold_err_max_px         value=1.1465117931366 pass=false
+[bench] C3_alpha_transition_s      value=0.51666666666667 pass=true
+[bench] C4_pose_jump_dv_ratio      value=1.25814881140972 pass=true
+[bench] C5_jerk_ratio_vs_naive     value=0.02749684142473 pass=true
+[bench] C6_tier_switches           value=0 pass=true
+[bench] C7_manual_settle_s         value=0.1 pass=true
+[bench] C8_release_step_frac       value=0.01141835474357 pass=true
+[bench] C9_envelope_violations     value=0 pass=true
+[bench] C10_cpu_us_mean_p99        value=[150.739722222222, 1549.0] pass=false
+[bench] escrito em /home/hatch/workspace/claude-sandbox/controle/twobody_control/results/godot_config2_*

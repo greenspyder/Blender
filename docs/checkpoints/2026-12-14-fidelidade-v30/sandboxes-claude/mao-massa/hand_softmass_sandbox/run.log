@@ -1,0 +1,28 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[run] sessão A: 60 s contínuos...
+WARNING: `NaN` ("Not a Number") found in argument passed to JSON.stringify(). `NaN` cannot be represented in JSON, so the value has been replaced with `null`. This warning will not be printed for any later NaN occurrences.
+     at: _stringify (core/io/json.cpp:86)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tools/run_sessions.gd:22)
+[run] sessão A: step p95 = 811.328 ms
+[run] sessão B: 60 s contínuos...
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[run] sessão B: 60 s contínuos...
+WARNING: `NaN` ("Not a Number") found in argument passed to JSON.stringify(). `NaN` cannot be represented in JSON, so the value has been replaced with `null`. This warning will not be printed for any later NaN occurrences.
+     at: _stringify (core/io/json.cpp:86)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tools/run_sessions.gd:22)
+[run] sessão B: step p95 = 608.804 ms
+[run] resultados em /home/hatch/workspace/claude-sandbox/mao-massa/hand_softmass_sandbox/results
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[run] sessão C: 60 s contínuos...
+WARNING: `NaN` ("Not a Number") found in argument passed to JSON.stringify(). `NaN` cannot be represented in JSON, so the value has been replaced with `null`. This warning will not be printed for any later NaN occurrences.
+     at: _stringify (core/io/json.cpp:86)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tools/run_sessions.gd:22)
+[run] sessão C: step p95 = 2013.266 ms
+[run] resultados em /home/hatch/workspace/claude-sandbox/mao-massa/hand_softmass_sandbox/results
+DONE

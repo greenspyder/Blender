@@ -1,0 +1,16 @@
+; Engine configuration file.
+config_version=5
+
+[application]
+
+config/name="Hand Soft Mass Sandbox"
+run/main_scene="res://scenes/demo.tscn"
+config/features=PackedStringArray("4.7", "Mobile")
+
+[physics]
+
+common/physics_ticks_per_second=60
+
+[rendering]
+
+renderer/rendering_method="mobile"

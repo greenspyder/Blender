@@ -1,0 +1,18 @@
+; Engine configuration file.
+; Sandbox genérico: deformação de contato que abre caminho + silhueta sob deformação.
+
+config_version=5
+
+[application]
+
+config/name="Soft Contact Sandbox"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.7", "Mobile")
+
+[physics]
+
+common/physics_ticks_per_second=60
+
+[rendering]
+
+renderer/rendering_method="mobile"

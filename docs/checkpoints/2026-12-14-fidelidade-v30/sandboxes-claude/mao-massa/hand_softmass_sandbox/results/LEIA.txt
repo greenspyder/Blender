@@ -1,0 +1,1 @@
+Saídas do runner (session_*.json, cycles.csv, verdict.md). Vazio na entrega: não houve execução.

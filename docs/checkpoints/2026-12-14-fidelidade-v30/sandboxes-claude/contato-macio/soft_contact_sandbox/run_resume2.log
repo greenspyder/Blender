@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[sandbox] criteria sha256 = 9747dc38b0ce8ae5a0bd6000e329367daffb23deb11f52adaff12ec027219166
+[joint] joint_LBS_T4J (127806 ms)
+[joint] joint_DQS_T4J (164862 ms)
+[joint] joint_IMP_T4J (242165 ms)
+[joint] joint_IMP_V_T4J (132200 ms)
+[joint] joint_PSD_T4J (21484 ms)
+[joint] joint_LBS_T4H (12402 ms)
+[joint] joint_DQS_T4H (15621 ms)
+[joint] joint_IMP_T4H (58788 ms)
+[joint] joint_IMP_V_T4H (88293 ms)
+[joint] joint_PSD_T4H (24006 ms)
+[sandbox] fim. Rode: python3 tools/analyze_godot.py
