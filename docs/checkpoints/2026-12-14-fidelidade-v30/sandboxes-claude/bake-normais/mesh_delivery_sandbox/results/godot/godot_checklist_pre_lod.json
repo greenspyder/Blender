@@ -1,0 +1,216 @@
+{
+ "engine": {
+  "build": "official",
+  "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+  "hex": 263938,
+  "major": 4,
+  "minor": 7,
+  "patch": 2,
+  "status": "stable",
+  "string": "4.7.2-stable (official)",
+  "timestamp": 0
+ },
+ "itens": [
+  {
+   "descricao": "Costura (Godot)",
+   "item": "A1b",
+   "medido": {
+    "0": [
+     0.6199951171875,
+     0.529998779296875,
+     0.584999084472656,
+     0.537500381469727,
+     0.56374979019165,
+     0.630716219320895
+    ],
+    "16": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "4": [
+     0.0,
+     0.0,
+     0.0550003051757812,
+     0.25,
+     0.375,
+     0.519794983919711
+    ]
+   },
+   "regra": "<= 0.01 mips 0..4",
+   "veredito": "PASSA"
+  },
+  {
+   "descricao": "Leitura do bake codificada em sRGB (autoteste)",
+   "item": "A1c",
+   "medido": {
+    "calibracao_linear_0.5_lido_como_255": 128,
+    "calibracao_ok_linear": true,
+    "calibracao_ok_srgb": false,
+    "flip_y": false
+   },
+   "regra": "linear 0.5 -> 188±2",
+   "veredito": "FALHA"
+  },
+  {
+   "descricao": "Memória atlas 1024 RGBA8+mips",
+   "item": "A1d",
+   "medido": 5.33333333333333,
+   "regra": "<= 8 MiB",
+   "veredito": "PASSA"
+  },
+  {
+   "descricao": "Render procedural (SS4) vs assado",
+   "item": "A1a",
+   "medido": {
+    "diagnostico_ss_igual": {
+     "max_local8": 2.703125,
+     "p99_abs": 3.0
+    },
+    "oficial": {
+     "max_local8": 16.640625,
+     "p99_abs": 5.0
+    }
+   },
+   "regra": "p99<=4, max_local8<=3",
+   "veredito": "FALHA"
+  },
+  {
+   "descricao": "Inventário preservado (limpo, flags=0)",
+   "item": "A2a",
+   "medido": [],
+   "regra": "nada perdido",
+   "veredito": "PASSA"
+  },
+  {
+   "descricao": "Recall: materiais procedurais não assados detectados",
+   "item": "A2b",
+   "medido": [
+    "material_tipo:Pele_Procedural shader->cor",
+    "material_tipo:Detalhe_Rampa shader->cor"
+   ],
+   "regra": "recall = 1.0 (2/2)",
+   "veredito": "PASSA"
+  },
+  {
+   "descricao": "Render autorado vs importado (limpo)",
+   "item": "A2c",
+   "medido": {
+    "max_local8": 22.203125,
+    "p99_abs": 38.0
+   },
+   "regra": "max_local8<=3",
+   "veredito": "FALHA"
+  },
+  {
+   "descricao": "Round-trip em poses extremas + morph",
+   "item": "A4",
+   "medido": {
+    "pior": 19.453125
+   },
+   "regra": "max_local8<=3",
+   "veredito": "FALHA"
+  },
+  {
+   "descricao": "Normal 'smooth' sobrevive (Godot, flags=0)",
+   "item": "C1-smooth",
+   "medido": {
+    "max_deg": 0.00618695700541139,
+    "n": 19396,
+    "p99_deg": 0.00360309728421271,
+    "render": {
+     "max_local8": 19.453125,
+     "p99_abs": 38.0
+    },
+    "sem_correspondencia": 0
+   },
+   "regra": "p99<=0.1°, max<=0.5°, todos os vértices casados",
+   "veredito": "PASSA"
+  },
+  {
+   "descricao": "Normal 'flat' sobrevive (Godot, flags=0)",
+   "item": "C1-flat",
+   "medido": {
+    "max_deg": 0.00610781088471413,
+    "n": 110592,
+    "p99_deg": 0.00358842732384801,
+    "render": {
+     "max_local8": 18.4375,
+     "p99_abs": 38.0
+    },
+    "sem_correspondencia": 0
+   },
+   "regra": "p99<=0.1°, max<=0.5°, todos os vértices casados",
+   "veredito": "PASSA"
+  },
+  {
+   "descricao": "Normal 'transfer_sphere' sobrevive (Godot, flags=0)",
+   "item": "C1-transfer_sphere",
+   "medido": {
+    "max_deg": 0.00618695700541139,
+    "n": 19396,
+    "p99_deg": 0.00361029244959354,
+    "render": {
+     "max_local8": 19.453125,
+     "p99_abs": 38.0
+    },
+    "sem_correspondencia": 0
+   },
+   "regra": "p99<=0.1°, max<=0.5°, todos os vértices casados",
+   "veredito": "PASSA"
+  },
+  {
+   "descricao": "Normal 'transfer_capsule' sobrevive (Godot, flags=0)",
+   "item": "C1-transfer_capsule",
+   "medido": {
+    "max_deg": 0.00618695700541139,
+    "n": 19396,
+    "p99_deg": 0.00359277124516666,
+    "render": {
+     "max_local8": 19.453125,
+     "p99_abs": 38.0
+    },
+    "sem_correspondencia": 0
+   },
+   "regra": "p99<=0.1°, max<=0.5°, todos os vértices casados",
+   "veredito": "PASSA"
+  },
+  {
+   "descricao": "Normal 'region_sphere' sobrevive (Godot, flags=0)",
+   "item": "C1-region_sphere",
+   "medido": {
+    "max_deg": 0.00618695700541139,
+    "n": 19396,
+    "p99_deg": 0.00361030991189182,
+    "render": {
+     "max_local8": 19.453125,
+     "p99_abs": 38.0
+    },
+    "sem_correspondencia": 0
+   },
+   "regra": "p99<=0.1°, max<=0.5°, todos os vértices casados",
+   "veredito": "PASSA"
+  },
+  {
+   "descricao": "Detecção de normal degradada; FP=0 (Godot)",
+   "item": "C2",
+   "medido": {
+    "ensaios_limpos": 10,
+    "falsos_positivos": 0,
+    "min_rotacao": 0.5,
+    "rotacao_taxa": {
+     "0.25": 0.0,
+     "0.5": 1.0,
+     "0.75": 1.0,
+     "1.0": 1.0,
+     "2.0": 1.0
+    }
+   },
+   "regra": "FP=0, rotação<=1°",
+   "veredito": "PASSA"
+  }
+ ]
+}

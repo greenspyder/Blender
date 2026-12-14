@@ -1,0 +1,77 @@
+{
+  "_doc": "Critérios escritos ANTES da primeira execução. Não editar depois de travados (criteria_lock.json guarda o sha256). Unidades: cor em códigos 0-255 de exibição sRGB; ângulos em graus; comprimentos em unidades de cena (torso = 1.0 de altura).",
+  "global": {
+    "render_px": 384,
+    "local_window_px": 8,
+    "survival_contrast_ratio": 0.5
+  },
+  "A1_bake": {
+    "A1a_render_p99_abs_err_max_255": 4.0,
+    "A1a_render_max_local8_err_max_255": 3.0,
+    "A1b_production_margin_px": 16,
+    "A1b_mips_checked": 4,
+    "A1b_seam_contamination_max": 0.01,
+    "A1c_srgb8_albedo_display_err_max_255": 1.0,
+    "A1c_linear8_albedo_must_be_flagged_if_display_err_above_255": 2.0,
+    "A1d_baked_set_memory_max_MiB_rgba8_with_mips": 8.0
+  },
+  "A2_verify": {
+    "A2a_clean_baked_inventory_preserved_fraction": 1.0,
+    "A2b_unbaked_loss_recall": 1.0,
+    "A2c_clean_baked_render_max_local8_err_max_255": 3.0
+  },
+  "A3_small_detail": {
+    "A3_project_texture_detail_floor_mm": 4.0,
+    "A3_project_geometry_detail_floor_mm": 8.0,
+    "A3_production_texture_res": 1024,
+    "A3_production_grid_spacing_mm": 5.0,
+    "A3_note": "Passa se, na configuração de produção (textura 1024, LOD0, quantização 16 bits), o menor detalhe que sobrevive for <= piso do projeto. LOD1/LOD2 e 8 bits são medidos e reportados com teto, sem passa/falha."
+  },
+  "A4_roundtrip": {
+    "A4_pose_render_max_local8_err_max_255": 3.0,
+    "A4_weight_sum_abs_dev_max": 0.001,
+    "A4_bones_morphs_materials_equal": true
+  },
+  "B1_form_vs_light": {
+    "B1a_silhouette_iou_same_geometry_min": 0.999,
+    "B1b_chosen_technique_roundness_on_shelf_geometry_min": 0.95,
+    "B1c_chosen_technique_plateau_fraction_on_shelf_max": 0.05,
+    "B1_chosen_technique": "region_sphere"
+  },
+  "B2_transfer_pose": {
+    "B2_p95_angle_err_max_deg_all_poses": 10.0,
+    "B2_method_under_test": "transfer_at_rest_then_LBS"
+  },
+  "B3_groove": {
+    "B3_groove_depth_under_test": 0.01,
+    "B3_contrast_range": [0.05, 0.20],
+    "B3_midline_max_lum_gradient_per_px": 0.05,
+    "B3_depth_crease_must_be_unchanged": true
+  },
+  "B4_toon": {
+    "B4_max_islands_per_band_per_mass": 1,
+    "B4_boundary_jaggedness_ratio_max": 1.15,
+    "B4_outline_cracks_max": 0,
+    "B4_extra_vertex_bytes_max": 8
+  },
+  "C1_normals_survive": {
+    "C1_clean_p99_angle_max_deg": 0.1,
+    "C1_clean_max_angle_max_deg": 0.5,
+    "C1_clean_max_lum_err_255": 1.0,
+    "C1_lod1_p95_angle_max_deg": 5.0
+  },
+  "C2_detection": {
+    "detector_vertex_angle_flag_deg": 0.5,
+    "detector_render_max_local8_flag_255": 3.0,
+    "detector_inventory_any_diff_flags": true,
+    "C2_false_positive_max": 0,
+    "C2_clean_trials": 20,
+    "C2_min_detectable_rotation_deg_max": 1.0,
+    "C2_min_detectable_lost_fraction_max": 0.01,
+    "C2_detection_rate_required": 1.0
+  },
+  "C3_checklist": {
+    "single_command": true,
+    "verdict_per_item": true
+  }
+}

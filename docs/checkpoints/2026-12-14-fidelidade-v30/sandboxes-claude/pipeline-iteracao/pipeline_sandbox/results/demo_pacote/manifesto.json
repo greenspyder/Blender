@@ -1,0 +1,64 @@
+{
+ "package_id": "demo-0001",
+ "comparator": "compare.comparator_stub:compare",
+ "usar_id": true,
+ "vistas": [
+  "frente",
+  "tres_quartos",
+  "lado",
+  "costas"
+ ],
+ "referencia": {
+  "frente": {
+   "image": "/home/claude/pipeline_sandbox/results/demo_pacote/imgs/ref_frente.png",
+   "id": "/home/claude/pipeline_sandbox/results/demo_pacote/imgs/ref_frente.id.png"
+  },
+  "tres_quartos": {
+   "image": "/home/claude/pipeline_sandbox/results/demo_pacote/imgs/ref_tres_quartos.png",
+   "id": "/home/claude/pipeline_sandbox/results/demo_pacote/imgs/ref_tres_quartos.id.png"
+  },
+  "lado": {
+   "image": "/home/claude/pipeline_sandbox/results/demo_pacote/imgs/ref_lado.png",
+   "id": "/home/claude/pipeline_sandbox/results/demo_pacote/imgs/ref_lado.id.png"
+  }
+ },
+ "variantes": {
+  "antes": {
+   "frente": {
+    "image": "/home/claude/pipeline_sandbox/results/demo_pacote/imgs/antes_frente.png",
+    "id": "/home/claude/pipeline_sandbox/results/demo_pacote/imgs/antes_frente.id.png"
+   },
+   "tres_quartos": {
+    "image": "/home/claude/pipeline_sandbox/results/demo_pacote/imgs/antes_tres_quartos.png",
+    "id": "/home/claude/pipeline_sandbox/results/demo_pacote/imgs/antes_tres_quartos.id.png"
+   },
+   "lado": {
+    "image": "/home/claude/pipeline_sandbox/results/demo_pacote/imgs/antes_lado.png",
+    "id": "/home/claude/pipeline_sandbox/results/demo_pacote/imgs/antes_lado.id.png"
+   },
+   "costas": {
+    "image": "/home/claude/pipeline_sandbox/results/demo_pacote/imgs/antes_costas.png",
+    "id": "/home/claude/pipeline_sandbox/results/demo_pacote/imgs/antes_costas.id.png"
+   }
+  },
+  "depois": {
+   "frente": {
+    "image": "/home/claude/pipeline_sandbox/results/demo_pacote/imgs/depois_frente.png",
+    "id": "/home/claude/pipeline_sandbox/results/demo_pacote/imgs/depois_frente.id.png"
+   },
+   "tres_quartos": {
+    "image": "/home/claude/pipeline_sandbox/results/demo_pacote/imgs/depois_tres_quartos.png",
+    "id": "/home/claude/pipeline_sandbox/results/demo_pacote/imgs/depois_tres_quartos.id.png"
+   },
+   "lado": {
+    "image": "/home/claude/pipeline_sandbox/results/demo_pacote/imgs/depois_lado.png",
+    "id": "/home/claude/pipeline_sandbox/results/demo_pacote/imgs/depois_lado.id.png"
+   },
+   "costas": {
+    "image": "/home/claude/pipeline_sandbox/results/demo_pacote/imgs/depois_costas.png",
+    "id": "/home/claude/pipeline_sandbox/results/demo_pacote/imgs/depois_costas.id.png"
+   }
+  }
+ },
+ "top_k": 3
+}

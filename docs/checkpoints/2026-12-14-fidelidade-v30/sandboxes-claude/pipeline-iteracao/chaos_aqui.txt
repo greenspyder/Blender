@@ -1,0 +1,82 @@
+referência ok {'min': 0.5142214298248291, 'med': 10.218478560447693, 'max': 20.38910984992981}
+ciclo 0 concluído em t=747.1s idêntico=True
+{
+ "loadavg_inicio": [
+  14.56005859375,
+  5.0537109375,
+  1.822265625
+ ],
+ "ref_wall_s": 489.47476506233215,
+ "etapa_dur_s": {
+  "min": 0.5142214298248291,
+  "med": 10.218478560447693,
+  "max": 20.38910984992981
+ },
+ "caos_total_s": 747.0843560695648,
+ "mortes": 44,
+ "ciclos": [
+  {
+   "ciclo": 0,
+   "identico_a_referencia": true,
+   "t_fim": 747.0842216014862
+  }
+ ],
+ "perda_por_morte_s": {
+  "media": 0.0,
+  "p95": 0.0,
+  "max": 0.0
+ },
+ "perda_total_s": 0.0,
+ "varredura_plano_s": {
+  "p50": 0.014586925506591797,
+  "p95": 0.014586925506591797,
+  "max": 0.014586925506591797
+ },
+ "subida_ate_1a_etapa_s": {
+  "p50": 32.31773924827576,
+  "p95": 59.216789960861206
+ },
+ "tempo_para_voltar_ao_ponto_s": {
+  "p50": 32.31773924827576,
+  "p95": 59.216789960861206,
+  "max": 62.59905958175659
+ },
+ "mortes_durante_retomada": 44,
+ "trabalho_util_vs_refeito": {
+  "util_s": 671.772557258606,
+  "refeito_s": 0.0
+ },
+ "A4_etapas_executadas": 0,
+ "A5_refeitas": [
+  "1_antes_frente",
+  "4_antes_costas",
+  "7_depois_lado"
+ ],
+ "A5_identico": true,
+ "A7_sobreposicoes": 0,
+ "A7_execucoes_duplicadas": 0,
+ "A7_identico": true,
+ "A7_pids": [
+  27869,
+  27870
+ ],
+ "loadavg_fim": [
+  3.44384765625,
+  15.3759765625,
+  14.5400390625
+ ],
+ "limites": {
+  "A1_max_perda_s": 22.428020834922794,
+  "A2b_p95_s": 21.38910984992981
+ },
+ "veredito": {
+  "A1": true,
+  "A2a": true,
+  "A2b": false,
+  "A3": true,
+  "A4": true,
+  "A5": true,
+  "A6": true,
+  "A7": true
+ }
+}

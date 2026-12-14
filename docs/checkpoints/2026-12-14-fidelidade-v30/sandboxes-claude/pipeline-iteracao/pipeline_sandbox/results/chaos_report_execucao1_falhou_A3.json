@@ -1,0 +1,85 @@
+{
+ "loadavg_inicio": [
+  0.08447265625,
+  0.02978515625,
+  0.00537109375
+ ],
+ "ref_wall_s": 20.24870729446411,
+ "etapa_dur_s": {
+  "min": 0.012270212173461914,
+  "med": 0.4646080732345581,
+  "max": 0.5545947551727295
+ },
+ "caos_total_s": 62.80278038978577,
+ "mortes": 48,
+ "ciclos": [
+  {
+   "ciclo": 0,
+   "identico_a_referencia": false,
+   "t_fim": 31.544039011001587
+  },
+  {
+   "ciclo": 1,
+   "identico_a_referencia": true,
+   "t_fim": 62.80274224281311
+  }
+ ],
+ "perda_por_morte_s": {
+  "media": 0.24227782587210336,
+  "p95": 0.45422816276550293,
+  "max": 0.5118389129638672
+ },
+ "perda_total_s": 11.629335641860962,
+ "varredura_plano_s": {
+  "p50": 0.0015079975128173828,
+  "p95": 0.00213623046875,
+  "max": 0.0031325817108154297
+ },
+ "subida_ate_1a_etapa_s": {
+  "p50": 0.17399978637695312,
+  "p95": 0.20205950736999512
+ },
+ "tempo_para_voltar_ao_ponto_s": {
+  "p50": 0.4183988571166992,
+  "p95": 0.6739070415496826,
+  "max": 0.9999508857727051
+ },
+ "mortes_durante_retomada": 0,
+ "trabalho_util_vs_refeito": {
+  "util_s": 42.26977586746216,
+  "refeito_s": 11.629335641860962
+ },
+ "A4_etapas_executadas": 0,
+ "A5_refeitas": [
+  "1_antes_frente",
+  "4_antes_costas",
+  "7_depois_lado"
+ ],
+ "A5_identico": true,
+ "A7_sobreposicoes": 0,
+ "A7_execucoes_duplicadas": 0,
+ "A7_identico": true,
+ "A7_pids": [
+  635,
+  636
+ ],
+ "loadavg_fim": [
+  1.103515625,
+  0.37451171875,
+  0.1318359375
+ ],
+ "limites": {
+  "A1_max_perda_s": 0.6100542306900025,
+  "A2b_p95_s": 1.5545947551727295
+ },
+ "veredito": {
+  "A1": true,
+  "A2a": true,
+  "A2b": true,
+  "A3": false,
+  "A4": true,
+  "A5": true,
+  "A6": false,
+  "A7": true
+ }
+}

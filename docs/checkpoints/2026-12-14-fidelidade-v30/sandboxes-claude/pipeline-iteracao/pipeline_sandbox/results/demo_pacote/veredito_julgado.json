@@ -1,0 +1,91 @@
+{
+ "schema": "veredito/1",
+ "package_id": "demo-0001",
+ "criado_em": 1797258357.035756,
+ "autor": "humano (simulado no teste)",
+ "comparador": "compare.comparator_stub:compare",
+ "vistas": {
+  "frente": {
+   "antes": {
+    "status": "reprovado",
+    "sugestao_auto": "reprovar",
+    "discrepancias": [
+     "D1"
+    ],
+    "imagem_sha256": "e54edde559ddc67d61a652e5157e77377363ce9c9d16c25dc50685b180a83a38",
+    "referencia_sha256": "dfa9dd80d3376ccdc4ce83ad078e697b3adb535d627991013c2600206c8b8add",
+    "notas": "ver discrepâncias"
+   },
+   "depois": {
+    "status": "reprovado",
+    "sugestao_auto": "reprovar",
+    "discrepancias": [
+     "D1",
+     "D2"
+    ],
+    "imagem_sha256": "fd6b3e19fe93ed6edd263a8132a37afdafa9e5cc7a3cf0038daeea6a15248fa6",
+    "referencia_sha256": "dfa9dd80d3376ccdc4ce83ad078e697b3adb535d627991013c2600206c8b8add",
+    "notas": "ver discrepâncias"
+   }
+  },
+  "tres_quartos": {
+   "antes": {
+    "status": "aprovado",
+    "sugestao_auto": "revisar",
+    "discrepancias": [
+     "D1"
+    ],
+    "imagem_sha256": "c1872dc4c36c464a2aa0fecd526929c5f80bdedca9866578377e118ae1992bd8",
+    "referencia_sha256": "5c5a4cb7f27c2b5ffdbb56c314ff3cd478d6acbd1b245a4effaf05df86d1ba14",
+    "notas": ""
+   },
+   "depois": {
+    "status": "reprovado",
+    "sugestao_auto": "reprovar",
+    "discrepancias": [
+     "D1"
+    ],
+    "imagem_sha256": "f42a548374a3e93c70dec628b70428d6ce9d29d4a4f740d8b81a1ba3875611b6",
+    "referencia_sha256": "5c5a4cb7f27c2b5ffdbb56c314ff3cd478d6acbd1b245a4effaf05df86d1ba14",
+    "notas": "ver discrepâncias"
+   }
+  },
+  "lado": {
+   "antes": {
+    "status": "aprovado",
+    "sugestao_auto": "aprovar",
+    "discrepancias": [],
+    "imagem_sha256": "2ad71d28bec02c7a1a6eeb0ff9fd8efa9d2cef610b6ee6208aa8946e6757eb95",
+    "referencia_sha256": "2ad71d28bec02c7a1a6eeb0ff9fd8efa9d2cef610b6ee6208aa8946e6757eb95",
+    "notas": ""
+   },
+   "depois": {
+    "status": "aprovado",
+    "sugestao_auto": "aprovar",
+    "discrepancias": [],
+    "imagem_sha256": "a796bf9a3f2b96d5de96db13556eff5c67812e486202d28c96a4581b7ba91772",
+    "referencia_sha256": "2ad71d28bec02c7a1a6eeb0ff9fd8efa9d2cef610b6ee6208aa8946e6757eb95",
+    "notas": ""
+   }
+  },
+  "costas": {
+   "antes": {
+    "status": "pendente",
+    "sugestao_auto": "sem_referencia",
+    "discrepancias": [],
+    "imagem_sha256": "6bfb0562325921c7e6bff49963ff82e8d81b4e158e0a27f4ff500e33511d7bd5",
+    "referencia_sha256": null,
+    "notas": ""
+   },
+   "depois": {
+    "status": "pendente",
+    "sugestao_auto": "sem_referencia",
+    "discrepancias": [],
+    "imagem_sha256": "940b5a5f2755ab3c58613f014e7da61eff2f788f8b73dc327e044b8d097e60e2",
+    "referencia_sha256": null,
+    "notas": ""
+   }
+  }
+ },
+ "proxima_acao": "corrigir coxa_e (regressão em depois)"
+}

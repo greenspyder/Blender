@@ -1,0 +1,8115 @@
+[
+{
+"size": 1,
+"cat": "borda",
+"pose": "idle",
+"view": "costas",
+"prim": "antebraco_e",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "borda",
+"invalid": true
+},
+{
+"size": 1,
+"cat": "borda",
+"pose": "crouch",
+"view": "frente",
+"prim": "coxa_e",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "borda",
+"pose": "crouch",
+"view": "frente",
+"prim": "braco_e",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "borda",
+"pose": "reach",
+"view": "tres_quartos",
+"prim": "braco_e",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "borda",
+"pose": "crouch",
+"view": "costas",
+"prim": "canela_d",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "borda",
+"pose": "idle",
+"view": "frente",
+"prim": "canela_e",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "borda",
+"pose": "idle",
+"view": "frente",
+"prim": "braco_e",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "borda",
+"pose": "tpose",
+"view": "frente",
+"prim": "antebraco_e",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "borda",
+"pose": "idle",
+"view": "lado",
+"prim": "tronco",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "borda",
+"pose": "idle",
+"view": "costas",
+"prim": "cabeca",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "borda",
+"pose": "tpose",
+"view": "lado",
+"prim": "coxa_e",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "borda",
+"pose": "idle",
+"view": "costas",
+"prim": "braco_d",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "borda",
+"invalid": true
+},
+{
+"size": 1,
+"cat": "borda",
+"pose": "reach",
+"view": "lado",
+"prim": "canela_d",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "borda",
+"pose": "apose",
+"view": "frente",
+"prim": "tronco",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "borda",
+"pose": "reach",
+"view": "costas",
+"prim": "braco_d",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "borda",
+"pose": "apose",
+"view": "costas",
+"prim": "antebraco_d",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "borda",
+"pose": "tpose",
+"view": "costas",
+"prim": "coxa_d",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "borda",
+"pose": "tpose",
+"view": "frente",
+"prim": "antebraco_d",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "borda",
+"pose": "apose",
+"view": "frente",
+"prim": "canela_e",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "borda",
+"pose": "tpose",
+"view": "tres_quartos",
+"prim": "coxa_e",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "borda",
+"pose": "tpose",
+"view": "tres_quartos",
+"prim": "antebraco_d",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "borda",
+"pose": "crouch",
+"view": "frente",
+"prim": "canela_d",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "pele",
+"pose": "apose",
+"view": "costas",
+"prim": "braco_e",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "pele",
+"pose": "tpose",
+"view": "costas",
+"prim": "braco_e",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "pele",
+"pose": "reach",
+"view": "lado",
+"prim": "braco_d",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "pele",
+"pose": "crouch",
+"view": "tres_quartos",
+"prim": "braco_d",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "pele",
+"pose": "crouch",
+"view": "tres_quartos",
+"prim": "canela_d",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "pele",
+"pose": "apose",
+"view": "lado",
+"prim": "coxa_d",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "pele",
+"pose": "idle",
+"view": "frente",
+"prim": "antebraco_e",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "pele",
+"pose": "tpose",
+"view": "costas",
+"prim": "canela_d",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "pele",
+"pose": "apose",
+"view": "tres_quartos",
+"prim": "antebraco_d",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "pele",
+"pose": "idle",
+"view": "frente",
+"prim": "coxa_d",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "pele",
+"pose": "idle",
+"view": "lado",
+"prim": "braco_d",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "pele",
+"pose": "tpose",
+"view": "costas",
+"prim": "coxa_e",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "pele",
+"pose": "idle",
+"view": "tres_quartos",
+"prim": "coxa_d",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "pele",
+"pose": "tpose",
+"view": "costas",
+"prim": "antebraco_e",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "pele",
+"pose": "crouch",
+"view": "costas",
+"prim": "braco_d",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "pele",
+"pose": "idle",
+"view": "tres_quartos",
+"prim": "coxa_e",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "pele",
+"pose": "apose",
+"view": "frente",
+"prim": "coxa_e",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "pele",
+"pose": "crouch",
+"view": "costas",
+"prim": "tronco",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "pele",
+"pose": "tpose",
+"view": "lado",
+"prim": "tronco",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "pele",
+"pose": "apose",
+"view": "tres_quartos",
+"prim": "tronco",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "pele",
+"pose": "crouch",
+"view": "tres_quartos",
+"prim": "canela_e",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "pele",
+"pose": "tpose",
+"view": "costas",
+"prim": "braco_d",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "pele",
+"pose": "apose",
+"view": "lado",
+"prim": "tronco",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 1,
+"cat": "pele",
+"pose": "apose",
+"view": "costas",
+"prim": "antebraco_e",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "borda",
+"pose": "crouch",
+"view": "frente",
+"prim": "coxa_e",
+"foot_px": 2,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "borda",
+"pose": "reach",
+"view": "frente",
+"prim": "antebraco_e",
+"foot_px": 2,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "borda",
+"pose": "idle",
+"view": "frente",
+"prim": "cabeca",
+"foot_px": 2,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "borda",
+"pose": "idle",
+"view": "costas",
+"prim": "canela_d",
+"foot_px": 2,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "borda",
+"pose": "apose",
+"view": "tres_quartos",
+"prim": "tronco",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "borda",
+"pose": "crouch",
+"view": "frente",
+"prim": "cabeca",
+"foot_px": 2,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "borda",
+"pose": "reach",
+"view": "costas",
+"prim": "cabeca",
+"foot_px": 2,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "borda",
+"pose": "idle",
+"view": "tres_quartos",
+"prim": "canela_d",
+"foot_px": 3,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "borda",
+"pose": "crouch",
+"view": "tres_quartos",
+"prim": "braco_e",
+"foot_px": 2,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "borda",
+"pose": "apose",
+"view": "lado",
+"prim": "canela_e",
+"foot_px": 2,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "borda",
+"pose": "apose",
+"view": "costas",
+"prim": "coxa_e",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "borda",
+"pose": "apose",
+"view": "lado",
+"prim": "canela_e",
+"foot_px": 2,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "borda",
+"pose": "reach",
+"view": "lado",
+"prim": "canela_d",
+"foot_px": 2,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "borda",
+"pose": "crouch",
+"view": "costas",
+"prim": "coxa_d",
+"foot_px": 3,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "borda",
+"pose": "crouch",
+"view": "lado",
+"prim": "cabeca",
+"foot_px": 2,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "borda",
+"pose": "reach",
+"view": "costas",
+"prim": "braco_d",
+"foot_px": 2,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "borda",
+"pose": "apose",
+"view": "tres_quartos",
+"prim": "braco_d",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "borda",
+"pose": "apose",
+"view": "costas",
+"prim": "antebraco_e",
+"foot_px": 2,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "borda",
+"pose": "reach",
+"view": "tres_quartos",
+"prim": "tronco",
+"foot_px": 2,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "borda",
+"pose": "crouch",
+"view": "frente",
+"prim": "braco_d",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "borda",
+"pose": "tpose",
+"view": "frente",
+"prim": "braco_e",
+"foot_px": 2,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "borda",
+"pose": "crouch",
+"view": "frente",
+"prim": "braco_d",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "borda",
+"pose": "apose",
+"view": "frente",
+"prim": "braco_e",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "borda",
+"pose": "crouch",
+"view": "costas",
+"prim": "cabeca",
+"foot_px": 2,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "pele",
+"pose": "crouch",
+"view": "lado",
+"prim": "braco_d",
+"foot_px": 3,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "pele",
+"pose": "idle",
+"view": "frente",
+"prim": "antebraco_d",
+"foot_px": 2,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "pele",
+"pose": "idle",
+"view": "lado",
+"prim": "cabeca",
+"foot_px": 4,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "pele",
+"pose": "idle",
+"view": "costas",
+"prim": "tronco",
+"foot_px": 3,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "pele",
+"pose": "crouch",
+"view": "frente",
+"prim": "canela_d",
+"foot_px": 4,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "pele",
+"pose": "reach",
+"view": "frente",
+"prim": "canela_d",
+"foot_px": 2,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "pele",
+"pose": "idle",
+"view": "tres_quartos",
+"prim": "cabeca",
+"foot_px": 2,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "pele",
+"pose": "reach",
+"view": "frente",
+"prim": "coxa_d",
+"foot_px": 3,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "pele",
+"pose": "apose",
+"view": "frente",
+"prim": "braco_d",
+"foot_px": 3,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "pele",
+"pose": "idle",
+"view": "frente",
+"prim": "canela_d",
+"foot_px": 2,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "pele",
+"pose": "reach",
+"view": "costas",
+"prim": "canela_d",
+"foot_px": 4,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "pele",
+"pose": "tpose",
+"view": "frente",
+"prim": "antebraco_e",
+"foot_px": 3,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "pele",
+"pose": "idle",
+"view": "costas",
+"prim": "antebraco_d",
+"foot_px": 2,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "pele",
+"pose": "tpose",
+"view": "frente",
+"prim": "tronco",
+"foot_px": 2,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "pele",
+"pose": "idle",
+"view": "costas",
+"prim": "braco_e",
+"foot_px": 3,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "pele",
+"pose": "reach",
+"view": "tres_quartos",
+"prim": "tronco",
+"foot_px": 4,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "pele",
+"pose": "tpose",
+"view": "tres_quartos",
+"prim": "coxa_e",
+"foot_px": 3,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "pele",
+"pose": "idle",
+"view": "lado",
+"prim": "canela_d",
+"foot_px": 3,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "pele",
+"pose": "idle",
+"view": "lado",
+"prim": "cabeca",
+"foot_px": 4,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "pele",
+"pose": "apose",
+"view": "lado",
+"prim": "canela_d",
+"foot_px": 3,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "pele",
+"pose": "reach",
+"view": "costas",
+"prim": "canela_d",
+"foot_px": 2,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "pele",
+"pose": "crouch",
+"view": "tres_quartos",
+"prim": "canela_e",
+"foot_px": 4,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "pele",
+"pose": "idle",
+"view": "frente",
+"prim": "tronco",
+"foot_px": 4,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 2,
+"cat": "pele",
+"pose": "tpose",
+"view": "lado",
+"prim": "cabeca",
+"foot_px": 4,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 3,
+"cat": "borda",
+"pose": "apose",
+"view": "costas",
+"prim": "antebraco_d",
+"foot_px": 3,
+"delivered": false,
+"any_hit": true,
+"peak": 0.0422,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 3,
+"cat": "borda",
+"pose": "apose",
+"view": "lado",
+"prim": "coxa_d",
+"foot_px": 2,
+"delivered": false,
+"any_hit": true,
+"peak": 0.0413,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"sombreamento"
+]
+},
+{
+"size": 3,
+"cat": "borda",
+"pose": "reach",
+"view": "frente",
+"prim": "antebraco_e",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 3,
+"cat": "borda",
+"pose": "tpose",
+"view": "frente",
+"prim": "antebraco_e",
+"foot_px": 2,
+"delivered": false,
+"any_hit": true,
+"peak": 0.0493,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"sombreamento"
+]
+},
+{
+"size": 3,
+"cat": "borda",
+"pose": "tpose",
+"view": "frente",
+"prim": "tronco",
+"foot_px": 3,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 3,
+"cat": "borda",
+"pose": "crouch",
+"view": "frente",
+"prim": "coxa_d",
+"foot_px": 3,
+"delivered": false,
+"any_hit": true,
+"peak": 0.0467,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 3,
+"cat": "borda",
+"pose": "idle",
+"view": "lado",
+"prim": "tronco",
+"foot_px": 3,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 3,
+"cat": "borda",
+"pose": "reach",
+"view": "lado",
+"prim": "tronco",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 3,
+"cat": "borda",
+"pose": "idle",
+"view": "tres_quartos",
+"prim": "canela_e",
+"foot_px": 3,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 3,
+"cat": "borda",
+"pose": "idle",
+"view": "costas",
+"prim": "ombros",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 3,
+"cat": "borda",
+"pose": "reach",
+"view": "frente",
+"prim": "braco_d",
+"foot_px": 4,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 3,
+"cat": "borda",
+"pose": "reach",
+"view": "lado",
+"prim": "cabeca",
+"foot_px": 2,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 3,
+"cat": "borda",
+"pose": "tpose",
+"view": "tres_quartos",
+"prim": "antebraco_d",
+"foot_px": 4,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0787,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"sombreamento"
+]
+},
+{
+"size": 3,
+"cat": "borda",
+"pose": "apose",
+"view": "tres_quartos",
+"prim": "canela_d",
+"foot_px": 4,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0682,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 3,
+"cat": "borda",
+"pose": "reach",
+"view": "costas",
+"prim": "braco_e",
+"foot_px": 5,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 3,
+"cat": "borda",
+"pose": "crouch",
+"view": "tres_quartos",
+"prim": "coxa_e",
+"foot_px": 4,
+"delivered": false,
+"any_hit": true,
+"peak": 0.0433,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 3,
+"cat": "borda",
+"pose": "reach",
+"view": "costas",
+"prim": "antebraco_d",
+"foot_px": 2,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 3,
+"cat": "borda",
+"pose": "apose",
+"view": "frente",
+"prim": "cabeca",
+"foot_px": 2,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0555,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"sombreamento"
+]
+},
+{
+"size": 3,
+"cat": "borda",
+"pose": "apose",
+"view": "frente",
+"prim": "tronco",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 3,
+"cat": "borda",
+"pose": "tpose",
+"view": "costas",
+"prim": "cabeca",
+"foot_px": 5,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 3,
+"cat": "borda",
+"pose": "crouch",
+"view": "costas",
+"prim": "antebraco_d",
+"foot_px": 5,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0507,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 3,
+"cat": "borda",
+"pose": "tpose",
+"view": "costas",
+"prim": "braco_d",
+"foot_px": 2,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0519,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"sombreamento"
+]
+},
+{
+"size": 3,
+"cat": "borda",
+"pose": "crouch",
+"view": "tres_quartos",
+"prim": "braco_d",
+"foot_px": 3,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 3,
+"cat": "borda",
+"pose": "apose",
+"view": "tres_quartos",
+"prim": "coxa_e",
+"foot_px": 2,
+"delivered": false,
+"any_hit": true,
+"peak": 0.0408,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"sombreamento"
+]
+},
+{
+"size": 3,
+"cat": "pele",
+"pose": "tpose",
+"view": "costas",
+"prim": "cabeca",
+"foot_px": 6,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 3,
+"cat": "pele",
+"pose": "apose",
+"view": "tres_quartos",
+"prim": "antebraco_d",
+"foot_px": 7,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0522,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 3,
+"cat": "pele",
+"pose": "tpose",
+"view": "tres_quartos",
+"prim": "braco_e",
+"foot_px": 6,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 3,
+"cat": "pele",
+"pose": "apose",
+"view": "lado",
+"prim": "antebraco_d",
+"foot_px": 6,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0615,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 3,
+"cat": "pele",
+"pose": "crouch",
+"view": "tres_quartos",
+"prim": "cabeca",
+"foot_px": 8,
+"delivered": false,
+"any_hit": true,
+"peak": 0.0496,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 3,
+"cat": "pele",
+"pose": "tpose",
+"view": "costas",
+"prim": "coxa_e",
+"foot_px": 7,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 3,
+"cat": "pele",
+"pose": "apose",
+"view": "lado",
+"prim": "canela_d",
+"foot_px": 6,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0536,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 3,
+"cat": "pele",
+"pose": "apose",
+"view": "tres_quartos",
+"prim": "braco_d",
+"foot_px": 7,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0551,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 3,
+"cat": "pele",
+"pose": "crouch",
+"view": "lado",
+"prim": "antebraco_d",
+"foot_px": 6,
+"delivered": false,
+"any_hit": true,
+"peak": 0.0464,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 3,
+"cat": "pele",
+"pose": "crouch",
+"view": "frente",
+"prim": "braco_e",
+"foot_px": 6,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0584,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 3,
+"cat": "pele",
+"pose": "apose",
+"view": "frente",
+"prim": "tronco",
+"foot_px": 4,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0538,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 3,
+"cat": "pele",
+"pose": "idle",
+"view": "frente",
+"prim": "braco_e",
+"foot_px": 9,
+"delivered": false,
+"any_hit": true,
+"peak": 0.0475,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 3,
+"cat": "pele",
+"pose": "apose",
+"view": "costas",
+"prim": "tronco",
+"foot_px": 7,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 3,
+"cat": "pele",
+"pose": "reach",
+"view": "costas",
+"prim": "canela_d",
+"foot_px": 8,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 3,
+"cat": "pele",
+"pose": "idle",
+"view": "frente",
+"prim": "canela_d",
+"foot_px": 7,
+"delivered": false,
+"any_hit": true,
+"peak": 0.0485,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 3,
+"cat": "pele",
+"pose": "idle",
+"view": "frente",
+"prim": "cabeca",
+"foot_px": 6,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0536,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 3,
+"cat": "pele",
+"pose": "crouch",
+"view": "tres_quartos",
+"prim": "braco_d",
+"foot_px": 6,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0554,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 3,
+"cat": "pele",
+"pose": "tpose",
+"view": "lado",
+"prim": "canela_d",
+"foot_px": 7,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0511,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 3,
+"cat": "pele",
+"pose": "idle",
+"view": "lado",
+"prim": "canela_d",
+"foot_px": 7,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0508,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 3,
+"cat": "pele",
+"pose": "apose",
+"view": "frente",
+"prim": "antebraco_e",
+"foot_px": 8,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0521,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 3,
+"cat": "pele",
+"pose": "crouch",
+"view": "lado",
+"prim": "antebraco_e",
+"foot_px": 4,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 3,
+"cat": "pele",
+"pose": "tpose",
+"view": "costas",
+"prim": "antebraco_e",
+"foot_px": 8,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 3,
+"cat": "pele",
+"pose": "crouch",
+"view": "lado",
+"prim": "cabeca",
+"foot_px": 7,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0549,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 3,
+"cat": "pele",
+"pose": "reach",
+"view": "tres_quartos",
+"prim": "cabeca",
+"foot_px": 7,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 4,
+"cat": "borda",
+"pose": "crouch",
+"view": "costas",
+"prim": "coxa_e",
+"foot_px": 7,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0714,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 4,
+"cat": "borda",
+"pose": "idle",
+"view": "frente",
+"prim": "antebraco_e",
+"foot_px": 7,
+"delivered": true,
+"any_hit": true,
+"peak": 0.075,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 4,
+"cat": "borda",
+"pose": "tpose",
+"view": "costas",
+"prim": "braco_e",
+"foot_px": 7,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1137,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 4,
+"cat": "borda",
+"pose": "reach",
+"view": "lado",
+"prim": "coxa_d",
+"foot_px": 8,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1095,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 4,
+"cat": "borda",
+"pose": "reach",
+"view": "tres_quartos",
+"prim": "canela_e",
+"foot_px": 10,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1211,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 4,
+"cat": "borda",
+"pose": "tpose",
+"view": "lado",
+"prim": "canela_d",
+"foot_px": 7,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0772,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 4,
+"cat": "borda",
+"pose": "tpose",
+"view": "frente",
+"prim": "coxa_d",
+"foot_px": 6,
+"delivered": true,
+"any_hit": true,
+"peak": 0.099,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 4,
+"cat": "borda",
+"pose": "idle",
+"view": "lado",
+"prim": "coxa_d",
+"foot_px": 8,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0811,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 4,
+"cat": "borda",
+"pose": "tpose",
+"view": "lado",
+"prim": "tronco",
+"foot_px": 7,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0704,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 4,
+"cat": "borda",
+"pose": "crouch",
+"view": "frente",
+"prim": "tronco",
+"foot_px": 7,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0998,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 4,
+"cat": "borda",
+"pose": "reach",
+"view": "tres_quartos",
+"prim": "tronco",
+"foot_px": 4,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0781,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 4,
+"cat": "borda",
+"pose": "reach",
+"view": "frente",
+"prim": "coxa_d",
+"foot_px": 8,
+"delivered": true,
+"any_hit": true,
+"peak": 0.101,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 4,
+"cat": "borda",
+"pose": "reach",
+"view": "frente",
+"prim": "braco_d",
+"foot_px": 2,
+"delivered": false,
+"any_hit": true,
+"peak": 0.0447,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"sombreamento"
+]
+},
+{
+"size": 4,
+"cat": "borda",
+"pose": "reach",
+"view": "tres_quartos",
+"prim": "braco_e",
+"foot_px": 8,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1553,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 4,
+"cat": "borda",
+"pose": "tpose",
+"view": "tres_quartos",
+"prim": "braco_e",
+"foot_px": 9,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0944,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 4,
+"cat": "borda",
+"pose": "idle",
+"view": "frente",
+"prim": "tronco",
+"foot_px": 9,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0787,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 4,
+"cat": "borda",
+"pose": "apose",
+"view": "frente",
+"prim": "cabeca",
+"foot_px": 7,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0936,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 4,
+"cat": "borda",
+"pose": "idle",
+"view": "tres_quartos",
+"prim": "canela_e",
+"foot_px": 7,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1161,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 4,
+"cat": "borda",
+"pose": "crouch",
+"view": "frente",
+"prim": "canela_d",
+"foot_px": 7,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1098,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 4,
+"cat": "borda",
+"pose": "reach",
+"view": "lado",
+"prim": "cabeca",
+"foot_px": 4,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0515,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"sombreamento"
+]
+},
+{
+"size": 4,
+"cat": "borda",
+"pose": "crouch",
+"view": "frente",
+"prim": "braco_e",
+"foot_px": 9,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0828,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 4,
+"cat": "borda",
+"pose": "idle",
+"view": "tres_quartos",
+"prim": "cabeca",
+"foot_px": 6,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0908,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 4,
+"cat": "borda",
+"pose": "idle",
+"view": "costas",
+"prim": "braco_e",
+"foot_px": 6,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0558,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 4,
+"cat": "borda",
+"pose": "reach",
+"view": "costas",
+"prim": "cabeca",
+"foot_px": 7,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0759,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 4,
+"cat": "pele",
+"pose": "reach",
+"view": "costas",
+"prim": "coxa_d",
+"foot_px": 10,
+"delivered": false,
+"any_hit": true,
+"peak": 0.0441,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 4,
+"cat": "pele",
+"pose": "crouch",
+"view": "tres_quartos",
+"prim": "cabeca",
+"foot_px": 12,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0794,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 4,
+"cat": "pele",
+"pose": "reach",
+"view": "costas",
+"prim": "coxa_e",
+"foot_px": 13,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0524,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 4,
+"cat": "pele",
+"pose": "apose",
+"view": "frente",
+"prim": "coxa_e",
+"foot_px": 12,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0952,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 4,
+"cat": "pele",
+"pose": "tpose",
+"view": "costas",
+"prim": "braco_e",
+"foot_px": 14,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0511,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 4,
+"cat": "pele",
+"pose": "reach",
+"view": "costas",
+"prim": "cabeca",
+"foot_px": 13,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0549,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 4,
+"cat": "pele",
+"pose": "crouch",
+"view": "tres_quartos",
+"prim": "braco_e",
+"foot_px": 11,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1187,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 4,
+"cat": "pele",
+"pose": "tpose",
+"view": "lado",
+"prim": "cabeca",
+"foot_px": 13,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0968,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 4,
+"cat": "pele",
+"pose": "idle",
+"view": "tres_quartos",
+"prim": "tronco",
+"foot_px": 14,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0897,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 4,
+"cat": "pele",
+"pose": "idle",
+"view": "lado",
+"prim": "antebraco_d",
+"foot_px": 13,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1224,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 4,
+"cat": "pele",
+"pose": "crouch",
+"view": "lado",
+"prim": "coxa_d",
+"foot_px": 10,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1084,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 4,
+"cat": "pele",
+"pose": "idle",
+"view": "lado",
+"prim": "coxa_d",
+"foot_px": 12,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1013,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 4,
+"cat": "pele",
+"pose": "crouch",
+"view": "tres_quartos",
+"prim": "canela_e",
+"foot_px": 11,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0803,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 4,
+"cat": "pele",
+"pose": "tpose",
+"view": "frente",
+"prim": "braco_d",
+"foot_px": 13,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0693,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 4,
+"cat": "pele",
+"pose": "reach",
+"view": "lado",
+"prim": "cabeca",
+"foot_px": 11,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0988,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 4,
+"cat": "pele",
+"pose": "apose",
+"view": "costas",
+"prim": "tronco",
+"foot_px": 13,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0579,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 4,
+"cat": "pele",
+"pose": "apose",
+"view": "lado",
+"prim": "antebraco_d",
+"foot_px": 10,
+"delivered": true,
+"any_hit": true,
+"peak": 0.107,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 4,
+"cat": "pele",
+"pose": "crouch",
+"view": "costas",
+"prim": "braco_d",
+"foot_px": 10,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0549,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 4,
+"cat": "pele",
+"pose": "idle",
+"view": "tres_quartos",
+"prim": "tronco",
+"foot_px": 12,
+"delivered": true,
+"any_hit": true,
+"peak": 0.078,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 4,
+"cat": "pele",
+"pose": "idle",
+"view": "frente",
+"prim": "coxa_e",
+"foot_px": 10,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1023,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 4,
+"cat": "pele",
+"pose": "tpose",
+"view": "tres_quartos",
+"prim": "braco_e",
+"foot_px": 10,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0828,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 4,
+"cat": "pele",
+"pose": "crouch",
+"view": "tres_quartos",
+"prim": "canela_e",
+"foot_px": 11,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0855,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 4,
+"cat": "pele",
+"pose": "reach",
+"view": "lado",
+"prim": "coxa_d",
+"foot_px": 13,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1167,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 4,
+"cat": "pele",
+"pose": "reach",
+"view": "frente",
+"prim": "coxa_d",
+"foot_px": 13,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0878,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 5,
+"cat": "borda",
+"pose": "crouch",
+"view": "costas",
+"prim": "canela_d",
+"foot_px": 9,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1035,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 5,
+"cat": "borda",
+"pose": "apose",
+"view": "lado",
+"prim": "cabeca",
+"foot_px": 12,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1631,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 5,
+"cat": "borda",
+"pose": "tpose",
+"view": "costas",
+"prim": "tronco",
+"foot_px": 8,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1079,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 5,
+"cat": "borda",
+"pose": "reach",
+"view": "costas",
+"prim": "canela_d",
+"foot_px": 6,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0831,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 5,
+"cat": "borda",
+"pose": "tpose",
+"view": "tres_quartos",
+"prim": "tronco",
+"foot_px": 13,
+"delivered": true,
+"any_hit": true,
+"peak": 0.157,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 5,
+"cat": "borda",
+"pose": "reach",
+"view": "lado",
+"prim": "tronco",
+"foot_px": 8,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1656,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 5,
+"cat": "borda",
+"pose": "apose",
+"view": "costas",
+"prim": "cabeca",
+"foot_px": 15,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1128,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 5,
+"cat": "borda",
+"pose": "idle",
+"view": "tres_quartos",
+"prim": "antebraco_e",
+"foot_px": 15,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1864,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 5,
+"cat": "borda",
+"pose": "reach",
+"view": "lado",
+"prim": "canela_d",
+"foot_px": 7,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1435,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 5,
+"cat": "borda",
+"pose": "idle",
+"view": "tres_quartos",
+"prim": "canela_e",
+"foot_px": 8,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1362,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 5,
+"cat": "borda",
+"pose": "reach",
+"view": "lado",
+"prim": "coxa_d",
+"foot_px": 13,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1782,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 5,
+"cat": "borda",
+"pose": "crouch",
+"view": "frente",
+"prim": "canela_e",
+"foot_px": 10,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0968,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 5,
+"cat": "borda",
+"pose": "tpose",
+"view": "frente",
+"prim": "antebraco_e",
+"foot_px": 16,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2006,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 5,
+"cat": "borda",
+"pose": "idle",
+"view": "costas",
+"prim": "canela_e",
+"foot_px": 9,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1164,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 5,
+"cat": "borda",
+"pose": "crouch",
+"view": "costas",
+"prim": "antebraco_d",
+"foot_px": 14,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1147,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 5,
+"cat": "borda",
+"pose": "reach",
+"view": "costas",
+"prim": "braco_e",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 5,
+"cat": "borda",
+"pose": "crouch",
+"view": "frente",
+"prim": "cabeca",
+"foot_px": 13,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1645,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 5,
+"cat": "borda",
+"pose": "crouch",
+"view": "tres_quartos",
+"prim": "antebraco_e",
+"foot_px": 12,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2242,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 5,
+"cat": "borda",
+"pose": "apose",
+"view": "tres_quartos",
+"prim": "coxa_e",
+"foot_px": 8,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1478,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 5,
+"cat": "borda",
+"pose": "tpose",
+"view": "lado",
+"prim": "cabeca",
+"foot_px": 12,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1109,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 5,
+"cat": "borda",
+"pose": "crouch",
+"view": "frente",
+"prim": "canela_d",
+"foot_px": 10,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1625,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 5,
+"cat": "borda",
+"pose": "idle",
+"view": "tres_quartos",
+"prim": "antebraco_e",
+"foot_px": 11,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1953,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 5,
+"cat": "borda",
+"pose": "apose",
+"view": "costas",
+"prim": "tronco",
+"foot_px": 8,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1112,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 5,
+"cat": "borda",
+"pose": "crouch",
+"view": "lado",
+"prim": "canela_d",
+"foot_px": 13,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1453,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 5,
+"cat": "pele",
+"pose": "reach",
+"view": "frente",
+"prim": "coxa_e",
+"foot_px": 19,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1322,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 5,
+"cat": "pele",
+"pose": "crouch",
+"view": "frente",
+"prim": "braco_e",
+"foot_px": 21,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1713,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 5,
+"cat": "pele",
+"pose": "crouch",
+"view": "tres_quartos",
+"prim": "canela_d",
+"foot_px": 16,
+"delivered": true,
+"any_hit": true,
+"peak": 0.178,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 5,
+"cat": "pele",
+"pose": "idle",
+"view": "costas",
+"prim": "cabeca",
+"foot_px": 19,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0761,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 5,
+"cat": "pele",
+"pose": "idle",
+"view": "tres_quartos",
+"prim": "coxa_e",
+"foot_px": 8,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0863,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 5,
+"cat": "pele",
+"pose": "idle",
+"view": "tres_quartos",
+"prim": "canela_d",
+"foot_px": 20,
+"delivered": true,
+"any_hit": true,
+"peak": 0.134,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 5,
+"cat": "pele",
+"pose": "apose",
+"view": "tres_quartos",
+"prim": "coxa_e",
+"foot_px": 16,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1195,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 5,
+"cat": "pele",
+"pose": "crouch",
+"view": "frente",
+"prim": "canela_e",
+"foot_px": 17,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1453,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 5,
+"cat": "pele",
+"pose": "idle",
+"view": "costas",
+"prim": "canela_e",
+"foot_px": 19,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0769,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 5,
+"cat": "pele",
+"pose": "crouch",
+"view": "costas",
+"prim": "braco_e",
+"foot_px": 17,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0693,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 5,
+"cat": "pele",
+"pose": "apose",
+"view": "lado",
+"prim": "braco_d",
+"foot_px": 17,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1631,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 5,
+"cat": "pele",
+"pose": "apose",
+"view": "tres_quartos",
+"prim": "coxa_d",
+"foot_px": 19,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1288,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 5,
+"cat": "pele",
+"pose": "idle",
+"view": "lado",
+"prim": "cabeca",
+"foot_px": 18,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1398,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 5,
+"cat": "pele",
+"pose": "crouch",
+"view": "costas",
+"prim": "tronco",
+"foot_px": 20,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0756,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 5,
+"cat": "pele",
+"pose": "apose",
+"view": "lado",
+"prim": "tronco",
+"foot_px": 16,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1173,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 5,
+"cat": "pele",
+"pose": "apose",
+"view": "tres_quartos",
+"prim": "canela_d",
+"foot_px": 21,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1327,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 5,
+"cat": "pele",
+"pose": "apose",
+"view": "tres_quartos",
+"prim": "canela_e",
+"foot_px": 19,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1395,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 5,
+"cat": "pele",
+"pose": "crouch",
+"view": "costas",
+"prim": "cabeca",
+"foot_px": 21,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0776,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 5,
+"cat": "pele",
+"pose": "tpose",
+"view": "costas",
+"prim": "coxa_d",
+"foot_px": 20,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0871,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 5,
+"cat": "pele",
+"pose": "tpose",
+"view": "tres_quartos",
+"prim": "braco_e",
+"foot_px": 19,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0872,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 5,
+"cat": "pele",
+"pose": "crouch",
+"view": "costas",
+"prim": "braco_d",
+"foot_px": 17,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1026,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 5,
+"cat": "pele",
+"pose": "idle",
+"view": "tres_quartos",
+"prim": "braco_e",
+"foot_px": 21,
+"delivered": true,
+"any_hit": true,
+"peak": 0.13,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 5,
+"cat": "pele",
+"pose": "crouch",
+"view": "tres_quartos",
+"prim": "braco_d",
+"foot_px": 16,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1178,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 5,
+"cat": "pele",
+"pose": "apose",
+"view": "frente",
+"prim": "coxa_e",
+"foot_px": 21,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1385,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 6,
+"cat": "borda",
+"pose": "apose",
+"view": "frente",
+"prim": "coxa_d",
+"foot_px": 19,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1824,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 6,
+"cat": "borda",
+"pose": "reach",
+"view": "costas",
+"prim": "tronco",
+"foot_px": 20,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1485,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 6,
+"cat": "borda",
+"pose": "apose",
+"view": "tres_quartos",
+"prim": "braco_e",
+"foot_px": 18,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2794,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 6,
+"cat": "borda",
+"pose": "apose",
+"view": "frente",
+"prim": "braco_e",
+"foot_px": 19,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2165,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 6,
+"cat": "borda",
+"pose": "crouch",
+"view": "frente",
+"prim": "cabeca",
+"foot_px": 15,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1225,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 6,
+"cat": "borda",
+"pose": "apose",
+"view": "tres_quartos",
+"prim": "canela_d",
+"foot_px": 18,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2543,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 6,
+"cat": "borda",
+"pose": "idle",
+"view": "costas",
+"prim": "tronco",
+"foot_px": 10,
+"delivered": true,
+"any_hit": true,
+"peak": 0.112,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 6,
+"cat": "borda",
+"pose": "apose",
+"view": "tres_quartos",
+"prim": "canela_e",
+"foot_px": 14,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1675,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 6,
+"cat": "borda",
+"pose": "reach",
+"view": "costas",
+"prim": "coxa_d",
+"foot_px": 21,
+"delivered": true,
+"any_hit": true,
+"peak": 0.166,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 6,
+"cat": "borda",
+"pose": "idle",
+"view": "frente",
+"prim": "antebraco_e",
+"foot_px": 20,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2391,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 6,
+"cat": "borda",
+"pose": "apose",
+"view": "tres_quartos",
+"prim": "canela_d",
+"foot_px": 21,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2547,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 6,
+"cat": "borda",
+"pose": "idle",
+"view": "tres_quartos",
+"prim": "coxa_d",
+"foot_px": 21,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1807,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 6,
+"cat": "borda",
+"pose": "crouch",
+"view": "costas",
+"prim": "antebraco_d",
+"foot_px": 20,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1253,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 6,
+"cat": "borda",
+"pose": "reach",
+"view": "lado",
+"prim": "coxa_e",
+"foot_px": 15,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2515,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 6,
+"cat": "borda",
+"pose": "apose",
+"view": "costas",
+"prim": "antebraco_e",
+"foot_px": 18,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1636,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 6,
+"cat": "borda",
+"pose": "reach",
+"view": "tres_quartos",
+"prim": "braco_e",
+"foot_px": 17,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1542,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 6,
+"cat": "borda",
+"pose": "idle",
+"view": "costas",
+"prim": "antebraco_d",
+"foot_px": 10,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1021,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 6,
+"cat": "borda",
+"pose": "reach",
+"view": "lado",
+"prim": "coxa_d",
+"foot_px": 19,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2458,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 6,
+"cat": "borda",
+"pose": "idle",
+"view": "frente",
+"prim": "braco_e",
+"foot_px": 13,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1304,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 6,
+"cat": "borda",
+"pose": "reach",
+"view": "tres_quartos",
+"prim": "tronco",
+"foot_px": 20,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2411,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 6,
+"cat": "borda",
+"pose": "idle",
+"view": "costas",
+"prim": "antebraco_e",
+"foot_px": 15,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1512,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 6,
+"cat": "borda",
+"pose": "reach",
+"view": "lado",
+"prim": "canela_e",
+"foot_px": 14,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1358,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 6,
+"cat": "borda",
+"pose": "apose",
+"view": "costas",
+"prim": "braco_e",
+"foot_px": 15,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1206,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 6,
+"cat": "borda",
+"pose": "crouch",
+"view": "lado",
+"prim": "cabeca",
+"foot_px": 14,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2042,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 6,
+"cat": "pele",
+"pose": "crouch",
+"view": "tres_quartos",
+"prim": "canela_e",
+"foot_px": 26,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1898,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 6,
+"cat": "pele",
+"pose": "tpose",
+"view": "costas",
+"prim": "coxa_d",
+"foot_px": 27,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1029,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 6,
+"cat": "pele",
+"pose": "reach",
+"view": "frente",
+"prim": "coxa_e",
+"foot_px": 28,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1493,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 6,
+"cat": "pele",
+"pose": "crouch",
+"view": "tres_quartos",
+"prim": "braco_e",
+"foot_px": 28,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2067,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 6,
+"cat": "pele",
+"pose": "idle",
+"view": "tres_quartos",
+"prim": "cabeca",
+"foot_px": 29,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1509,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 6,
+"cat": "pele",
+"pose": "apose",
+"view": "costas",
+"prim": "canela_d",
+"foot_px": 26,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0883,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 6,
+"cat": "pele",
+"pose": "apose",
+"view": "costas",
+"prim": "antebraco_d",
+"foot_px": 29,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0927,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 6,
+"cat": "pele",
+"pose": "crouch",
+"view": "lado",
+"prim": "antebraco_e",
+"foot_px": 28,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1762,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 6,
+"cat": "pele",
+"pose": "apose",
+"view": "frente",
+"prim": "coxa_e",
+"foot_px": 27,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1664,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 6,
+"cat": "pele",
+"pose": "tpose",
+"view": "frente",
+"prim": "braco_e",
+"foot_px": 27,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1627,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 6,
+"cat": "pele",
+"pose": "crouch",
+"view": "tres_quartos",
+"prim": "canela_d",
+"foot_px": 21,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2478,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 6,
+"cat": "pele",
+"pose": "reach",
+"view": "lado",
+"prim": "braco_d",
+"foot_px": 27,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2952,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 6,
+"cat": "pele",
+"pose": "tpose",
+"view": "frente",
+"prim": "canela_e",
+"foot_px": 28,
+"delivered": true,
+"any_hit": true,
+"peak": 0.178,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 6,
+"cat": "pele",
+"pose": "tpose",
+"view": "frente",
+"prim": "antebraco_d",
+"foot_px": 29,
+"delivered": true,
+"any_hit": true,
+"peak": 0.102,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 6,
+"cat": "pele",
+"pose": "crouch",
+"view": "tres_quartos",
+"prim": "canela_e",
+"foot_px": 21,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1357,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 6,
+"cat": "pele",
+"pose": "apose",
+"view": "costas",
+"prim": "tronco",
+"foot_px": 29,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0974,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 6,
+"cat": "pele",
+"pose": "idle",
+"view": "tres_quartos",
+"prim": "tronco",
+"foot_px": 24,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1495,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 6,
+"cat": "pele",
+"pose": "reach",
+"view": "costas",
+"prim": "tronco",
+"foot_px": 29,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0899,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 6,
+"cat": "pele",
+"pose": "apose",
+"view": "costas",
+"prim": "coxa_d",
+"foot_px": 29,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0855,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 6,
+"cat": "pele",
+"pose": "idle",
+"view": "costas",
+"prim": "canela_e",
+"foot_px": 29,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0882,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 6,
+"cat": "pele",
+"pose": "idle",
+"view": "costas",
+"prim": "coxa_e",
+"foot_px": 28,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0899,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 6,
+"cat": "pele",
+"pose": "crouch",
+"view": "lado",
+"prim": "antebraco_e",
+"foot_px": 29,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1407,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 6,
+"cat": "pele",
+"pose": "idle",
+"view": "tres_quartos",
+"prim": "braco_e",
+"foot_px": 29,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1655,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 6,
+"cat": "pele",
+"pose": "crouch",
+"view": "tres_quartos",
+"prim": "canela_d",
+"foot_px": 30,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1688,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 8,
+"cat": "borda",
+"pose": "reach",
+"view": "lado",
+"prim": "tronco",
+"foot_px": 17,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2988,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 8,
+"cat": "borda",
+"pose": "tpose",
+"view": "costas",
+"prim": "antebraco_d",
+"foot_px": 29,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3729,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 8,
+"cat": "borda",
+"pose": "apose",
+"view": "tres_quartos",
+"prim": "antebraco_e",
+"foot_px": 34,
+"delivered": true,
+"any_hit": true,
+"peak": 0.4402,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 8,
+"cat": "borda",
+"pose": "reach",
+"view": "costas",
+"prim": "braco_d",
+"foot_px": 29,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3686,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 8,
+"cat": "borda",
+"pose": "reach",
+"view": "frente",
+"prim": "antebraco_d",
+"foot_px": 34,
+"delivered": true,
+"any_hit": true,
+"peak": 0.218,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 8,
+"cat": "borda",
+"pose": "crouch",
+"view": "frente",
+"prim": "coxa_d",
+"foot_px": 7,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0973,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 8,
+"cat": "borda",
+"pose": "tpose",
+"view": "costas",
+"prim": "coxa_d",
+"foot_px": 25,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2455,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 8,
+"cat": "borda",
+"pose": "crouch",
+"view": "frente",
+"prim": "braco_d",
+"foot_px": 39,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3918,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 8,
+"cat": "borda",
+"pose": "apose",
+"view": "costas",
+"prim": "coxa_d",
+"foot_px": 33,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2797,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 8,
+"cat": "borda",
+"pose": "crouch",
+"view": "frente",
+"prim": "coxa_e",
+"foot_px": 12,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1122,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 8,
+"cat": "borda",
+"pose": "apose",
+"view": "costas",
+"prim": "antebraco_e",
+"foot_px": 44,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3087,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 8,
+"cat": "borda",
+"pose": "crouch",
+"view": "costas",
+"prim": "antebraco_d",
+"foot_px": 34,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2949,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 8,
+"cat": "borda",
+"pose": "crouch",
+"view": "frente",
+"prim": "cabeca",
+"foot_px": 30,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3865,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 8,
+"cat": "borda",
+"pose": "reach",
+"view": "costas",
+"prim": "antebraco_d",
+"foot_px": 30,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2006,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 8,
+"cat": "borda",
+"pose": "apose",
+"view": "lado",
+"prim": "cabeca",
+"foot_px": 34,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3266,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 8,
+"cat": "borda",
+"pose": "crouch",
+"view": "costas",
+"prim": "braco_d",
+"foot_px": 19,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2574,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 8,
+"cat": "borda",
+"pose": "reach",
+"view": "lado",
+"prim": "canela_e",
+"foot_px": 21,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3046,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 8,
+"cat": "borda",
+"pose": "tpose",
+"view": "tres_quartos",
+"prim": "braco_e",
+"foot_px": 20,
+"delivered": true,
+"any_hit": true,
+"peak": 0.4067,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 8,
+"cat": "borda",
+"pose": "tpose",
+"view": "costas",
+"prim": "braco_e",
+"foot_px": 39,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3592,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 8,
+"cat": "borda",
+"pose": "tpose",
+"view": "costas",
+"prim": "canela_d",
+"foot_px": 33,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2817,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 8,
+"cat": "borda",
+"pose": "apose",
+"view": "lado",
+"prim": "cabeca",
+"foot_px": 28,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2524,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 8,
+"cat": "borda",
+"pose": "reach",
+"view": "costas",
+"prim": "coxa_d",
+"foot_px": 26,
+"delivered": true,
+"any_hit": true,
+"peak": 0.218,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 8,
+"cat": "borda",
+"pose": "reach",
+"view": "frente",
+"prim": "coxa_d",
+"foot_px": 26,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3448,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 8,
+"cat": "borda",
+"pose": "idle",
+"view": "tres_quartos",
+"prim": "antebraco_d",
+"foot_px": 26,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2828,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 8,
+"cat": "pele",
+"pose": "reach",
+"view": "tres_quartos",
+"prim": "coxa_e",
+"foot_px": 30,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2166,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 8,
+"cat": "pele",
+"pose": "idle",
+"view": "tres_quartos",
+"prim": "cabeca",
+"foot_px": 49,
+"delivered": true,
+"any_hit": true,
+"peak": 0.165,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 8,
+"cat": "pele",
+"pose": "reach",
+"view": "costas",
+"prim": "canela_d",
+"foot_px": 47,
+"delivered": true,
+"any_hit": true,
+"peak": 0.09,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 8,
+"cat": "pele",
+"pose": "idle",
+"view": "frente",
+"prim": "ombros",
+"foot_px": 19,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1231,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 8,
+"cat": "pele",
+"pose": "idle",
+"view": "tres_quartos",
+"prim": "tronco",
+"foot_px": 49,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1641,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 8,
+"cat": "pele",
+"pose": "idle",
+"view": "costas",
+"prim": "coxa_d",
+"foot_px": 51,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1645,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 8,
+"cat": "pele",
+"pose": "crouch",
+"view": "tres_quartos",
+"prim": "antebraco_e",
+"foot_px": 48,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0704,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 8,
+"cat": "pele",
+"pose": "idle",
+"view": "lado",
+"prim": "tronco",
+"foot_px": 23,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0987,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 8,
+"cat": "pele",
+"pose": "idle",
+"view": "tres_quartos",
+"prim": "cabeca",
+"foot_px": 50,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1865,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 8,
+"cat": "pele",
+"pose": "tpose",
+"view": "tres_quartos",
+"prim": "coxa_d",
+"foot_px": 52,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1685,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 8,
+"cat": "pele",
+"pose": "idle",
+"view": "frente",
+"prim": "coxa_d",
+"foot_px": 49,
+"delivered": true,
+"any_hit": true,
+"peak": 0.234,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 8,
+"cat": "pele",
+"pose": "reach",
+"view": "frente",
+"prim": "cabeca",
+"foot_px": 49,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1986,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 8,
+"cat": "pele",
+"pose": "crouch",
+"view": "lado",
+"prim": "tronco",
+"foot_px": 46,
+"delivered": true,
+"any_hit": true,
+"peak": 0.309,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 8,
+"cat": "pele",
+"pose": "apose",
+"view": "frente",
+"prim": "cabeca",
+"foot_px": 51,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2122,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 8,
+"cat": "pele",
+"pose": "reach",
+"view": "lado",
+"prim": "tronco",
+"foot_px": 30,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0866,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 8,
+"cat": "pele",
+"pose": "idle",
+"view": "frente",
+"prim": "cabeca",
+"foot_px": 52,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1616,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 8,
+"cat": "pele",
+"pose": "reach",
+"view": "lado",
+"prim": "braco_d",
+"foot_px": 52,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1644,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 8,
+"cat": "pele",
+"pose": "reach",
+"view": "lado",
+"prim": "braco_d",
+"foot_px": 45,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3371,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 8,
+"cat": "pele",
+"pose": "crouch",
+"view": "lado",
+"prim": "coxa_d",
+"foot_px": 51,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1128,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 8,
+"cat": "pele",
+"pose": "idle",
+"view": "lado",
+"prim": "tronco",
+"foot_px": 49,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2755,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 8,
+"cat": "pele",
+"pose": "crouch",
+"view": "lado",
+"prim": "braco_d",
+"foot_px": 46,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3308,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 8,
+"cat": "pele",
+"pose": "idle",
+"view": "tres_quartos",
+"prim": "antebraco_d",
+"foot_px": 45,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2353,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 8,
+"cat": "pele",
+"pose": "idle",
+"view": "costas",
+"prim": "ombros",
+"foot_px": 26,
+"delivered": false,
+"any_hit": true,
+"peak": 0.0424,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 8,
+"cat": "pele",
+"pose": "tpose",
+"view": "tres_quartos",
+"prim": "coxa_d",
+"foot_px": 51,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1928,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 10,
+"cat": "borda",
+"pose": "reach",
+"view": "lado",
+"prim": "tronco",
+"foot_px": 30,
+"delivered": true,
+"any_hit": true,
+"peak": 0.4229,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 10,
+"cat": "borda",
+"pose": "crouch",
+"view": "lado",
+"prim": "coxa_d",
+"foot_px": 44,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1672,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 10,
+"cat": "borda",
+"pose": "crouch",
+"view": "frente",
+"prim": "antebraco_d",
+"foot_px": 32,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1214,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 10,
+"cat": "borda",
+"pose": "reach",
+"view": "costas",
+"prim": "antebraco_e",
+"foot_px": 38,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3827,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 10,
+"cat": "borda",
+"pose": "idle",
+"view": "lado",
+"prim": "canela_d",
+"foot_px": 51,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3675,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 10,
+"cat": "borda",
+"pose": "idle",
+"view": "lado",
+"prim": "canela_e",
+"foot_px": 36,
+"delivered": true,
+"any_hit": true,
+"peak": 0.4591,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 10,
+"cat": "borda",
+"pose": "apose",
+"view": "frente",
+"prim": "braco_d",
+"foot_px": 57,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3558,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 10,
+"cat": "borda",
+"pose": "tpose",
+"view": "tres_quartos",
+"prim": "braco_e",
+"foot_px": 61,
+"delivered": true,
+"any_hit": true,
+"peak": 0.4223,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 10,
+"cat": "borda",
+"pose": "idle",
+"view": "lado",
+"prim": "cabeca",
+"foot_px": 46,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3448,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 10,
+"cat": "borda",
+"pose": "crouch",
+"view": "costas",
+"prim": "antebraco_d",
+"foot_px": 1,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 10,
+"cat": "borda",
+"pose": "idle",
+"view": "lado",
+"prim": "coxa_d",
+"foot_px": 61,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3413,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 10,
+"cat": "borda",
+"pose": "apose",
+"view": "costas",
+"prim": "antebraco_e",
+"foot_px": 63,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2739,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 10,
+"cat": "borda",
+"pose": "idle",
+"view": "costas",
+"prim": "antebraco_d",
+"foot_px": 59,
+"delivered": true,
+"any_hit": true,
+"peak": 0.342,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 10,
+"cat": "borda",
+"pose": "idle",
+"view": "frente",
+"prim": "cabeca",
+"foot_px": 32,
+"delivered": true,
+"any_hit": true,
+"peak": 0.4609,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 10,
+"cat": "borda",
+"pose": "crouch",
+"view": "frente",
+"prim": "coxa_d",
+"foot_px": 42,
+"delivered": true,
+"any_hit": true,
+"peak": 0.4657,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 10,
+"cat": "borda",
+"pose": "apose",
+"view": "tres_quartos",
+"prim": "canela_d",
+"foot_px": 59,
+"delivered": true,
+"any_hit": true,
+"peak": 0.4891,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 10,
+"cat": "borda",
+"pose": "crouch",
+"view": "lado",
+"prim": "coxa_e",
+"foot_px": 20,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0613,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 10,
+"cat": "borda",
+"pose": "reach",
+"view": "lado",
+"prim": "antebraco_e",
+"foot_px": 54,
+"delivered": true,
+"any_hit": true,
+"peak": 0.4733,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 10,
+"cat": "borda",
+"pose": "reach",
+"view": "tres_quartos",
+"prim": "braco_d",
+"foot_px": 47,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1997,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 10,
+"cat": "borda",
+"pose": "apose",
+"view": "lado",
+"prim": "cabeca",
+"foot_px": 42,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3405,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 10,
+"cat": "borda",
+"pose": "apose",
+"view": "frente",
+"prim": "cabeca",
+"foot_px": 34,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2361,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 10,
+"cat": "borda",
+"pose": "crouch",
+"view": "frente",
+"prim": "tronco",
+"foot_px": 30,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2469,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 10,
+"cat": "borda",
+"pose": "crouch",
+"view": "costas",
+"prim": "coxa_d",
+"foot_px": 5,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 10,
+"cat": "borda",
+"pose": "apose",
+"view": "lado",
+"prim": "coxa_e",
+"foot_px": 35,
+"delivered": true,
+"any_hit": true,
+"peak": 0.4701,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 10,
+"cat": "pele",
+"pose": "apose",
+"view": "lado",
+"prim": "cabeca",
+"foot_px": 77,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3075,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 10,
+"cat": "pele",
+"pose": "reach",
+"view": "lado",
+"prim": "braco_d",
+"foot_px": 72,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3368,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 10,
+"cat": "pele",
+"pose": "reach",
+"view": "lado",
+"prim": "antebraco_d",
+"foot_px": 80,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1343,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 10,
+"cat": "pele",
+"pose": "apose",
+"view": "frente",
+"prim": "cabeca",
+"foot_px": 76,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2907,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 10,
+"cat": "pele",
+"pose": "apose",
+"view": "lado",
+"prim": "cabeca",
+"foot_px": 77,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2786,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 10,
+"cat": "pele",
+"pose": "tpose",
+"view": "costas",
+"prim": "tronco",
+"foot_px": 80,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1489,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 10,
+"cat": "pele",
+"pose": "reach",
+"view": "lado",
+"prim": "canela_d",
+"foot_px": 78,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2558,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 10,
+"cat": "pele",
+"pose": "tpose",
+"view": "frente",
+"prim": "braco_d",
+"foot_px": 79,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1969,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 10,
+"cat": "pele",
+"pose": "reach",
+"view": "lado",
+"prim": "cabeca",
+"foot_px": 75,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3504,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 10,
+"cat": "pele",
+"pose": "apose",
+"view": "costas",
+"prim": "quadril",
+"foot_px": 15,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 10,
+"cat": "pele",
+"pose": "crouch",
+"view": "tres_quartos",
+"prim": "tronco",
+"foot_px": 79,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2317,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 10,
+"cat": "pele",
+"pose": "reach",
+"view": "lado",
+"prim": "braco_d",
+"foot_px": 77,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0951,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 10,
+"cat": "pele",
+"pose": "apose",
+"view": "costas",
+"prim": "tronco",
+"foot_px": 78,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1534,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 10,
+"cat": "pele",
+"pose": "idle",
+"view": "costas",
+"prim": "tronco",
+"foot_px": 80,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1343,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 10,
+"cat": "pele",
+"pose": "apose",
+"view": "lado",
+"prim": "braco_d",
+"foot_px": 72,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3788,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 10,
+"cat": "pele",
+"pose": "idle",
+"view": "frente",
+"prim": "tronco",
+"foot_px": 77,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2957,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 10,
+"cat": "pele",
+"pose": "idle",
+"view": "lado",
+"prim": "braco_d",
+"foot_px": 78,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2576,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 10,
+"cat": "pele",
+"pose": "reach",
+"view": "costas",
+"prim": "coxa_d",
+"foot_px": 79,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1145,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 10,
+"cat": "pele",
+"pose": "idle",
+"view": "costas",
+"prim": "canela_e",
+"foot_px": 79,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1139,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 10,
+"cat": "pele",
+"pose": "reach",
+"view": "lado",
+"prim": "braco_d",
+"foot_px": 77,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2676,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 10,
+"cat": "pele",
+"pose": "idle",
+"view": "lado",
+"prim": "cabeca",
+"foot_px": 76,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3507,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 10,
+"cat": "pele",
+"pose": "crouch",
+"view": "tres_quartos",
+"prim": "tronco",
+"foot_px": 55,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1895,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 10,
+"cat": "pele",
+"pose": "reach",
+"view": "tres_quartos",
+"prim": "coxa_d",
+"foot_px": 78,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2635,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 10,
+"cat": "pele",
+"pose": "apose",
+"view": "costas",
+"prim": "tronco",
+"foot_px": 75,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1609,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 12,
+"cat": "borda",
+"pose": "apose",
+"view": "lado",
+"prim": "canela_e",
+"foot_px": 48,
+"delivered": true,
+"any_hit": true,
+"peak": 0.5115,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 12,
+"cat": "borda",
+"pose": "reach",
+"view": "lado",
+"prim": "canela_d",
+"foot_px": 70,
+"delivered": true,
+"any_hit": true,
+"peak": 0.4213,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 12,
+"cat": "borda",
+"pose": "idle",
+"view": "tres_quartos",
+"prim": "antebraco_e",
+"foot_px": 80,
+"delivered": true,
+"any_hit": true,
+"peak": 0.5854,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 12,
+"cat": "borda",
+"pose": "idle",
+"view": "lado",
+"prim": "canela_d",
+"foot_px": 82,
+"delivered": true,
+"any_hit": true,
+"peak": 0.5459,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 12,
+"cat": "borda",
+"pose": "apose",
+"view": "costas",
+"prim": "coxa_e",
+"foot_px": 89,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3555,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 12,
+"cat": "borda",
+"pose": "idle",
+"view": "frente",
+"prim": "cabeca",
+"foot_px": 70,
+"delivered": true,
+"any_hit": true,
+"peak": 0.5506,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 12,
+"cat": "borda",
+"pose": "tpose",
+"view": "costas",
+"prim": "antebraco_d",
+"foot_px": 97,
+"delivered": true,
+"any_hit": true,
+"peak": 0.4262,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 12,
+"cat": "borda",
+"pose": "idle",
+"view": "costas",
+"prim": "antebraco_d",
+"foot_px": 82,
+"delivered": true,
+"any_hit": true,
+"peak": 0.4041,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 12,
+"cat": "borda",
+"pose": "tpose",
+"view": "frente",
+"prim": "antebraco_d",
+"foot_px": 75,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3774,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 12,
+"cat": "borda",
+"pose": "idle",
+"view": "frente",
+"prim": "canela_d",
+"foot_px": 88,
+"delivered": true,
+"any_hit": true,
+"peak": 0.4838,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 12,
+"cat": "borda",
+"pose": "idle",
+"view": "lado",
+"prim": "canela_d",
+"foot_px": 59,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3992,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 12,
+"cat": "borda",
+"pose": "reach",
+"view": "frente",
+"prim": "tronco",
+"foot_px": 61,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3776,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 12,
+"cat": "borda",
+"pose": "crouch",
+"view": "tres_quartos",
+"prim": "antebraco_e",
+"foot_px": 89,
+"delivered": true,
+"any_hit": true,
+"peak": 0.4464,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 12,
+"cat": "borda",
+"pose": "apose",
+"view": "tres_quartos",
+"prim": "tronco",
+"foot_px": 61,
+"delivered": true,
+"any_hit": true,
+"peak": 0.5382,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 12,
+"cat": "borda",
+"pose": "idle",
+"view": "costas",
+"prim": "ombros",
+"foot_px": 14,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1252,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 12,
+"cat": "borda",
+"pose": "tpose",
+"view": "lado",
+"prim": "cabeca",
+"foot_px": 61,
+"delivered": true,
+"any_hit": true,
+"peak": 0.5396,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 12,
+"cat": "borda",
+"pose": "tpose",
+"view": "lado",
+"prim": "tronco",
+"foot_px": 78,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3694,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 12,
+"cat": "borda",
+"pose": "apose",
+"view": "lado",
+"prim": "coxa_e",
+"foot_px": 52,
+"delivered": true,
+"any_hit": true,
+"peak": 0.5537,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 12,
+"cat": "borda",
+"pose": "reach",
+"view": "frente",
+"prim": "braco_d",
+"foot_px": 78,
+"delivered": true,
+"any_hit": true,
+"peak": 0.552,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 12,
+"cat": "borda",
+"pose": "tpose",
+"view": "costas",
+"prim": "braco_e",
+"foot_px": 56,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2551,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 12,
+"cat": "borda",
+"pose": "reach",
+"view": "costas",
+"prim": "antebraco_d",
+"foot_px": 80,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1608,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 12,
+"cat": "borda",
+"pose": "tpose",
+"view": "costas",
+"prim": "cabeca",
+"foot_px": 54,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3432,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 12,
+"cat": "borda",
+"pose": "idle",
+"view": "frente",
+"prim": "canela_e",
+"foot_px": 77,
+"delivered": true,
+"any_hit": true,
+"peak": 0.4391,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 12,
+"cat": "borda",
+"pose": "idle",
+"view": "frente",
+"prim": "braco_e",
+"foot_px": 80,
+"delivered": true,
+"any_hit": true,
+"peak": 0.491,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 12,
+"cat": "pele",
+"pose": "crouch",
+"view": "frente",
+"prim": "canela_e",
+"foot_px": 101,
+"delivered": true,
+"any_hit": true,
+"peak": 0.4671,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 12,
+"cat": "pele",
+"pose": "crouch",
+"view": "lado",
+"prim": "coxa_d",
+"foot_px": 111,
+"delivered": true,
+"any_hit": true,
+"peak": 0.192,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 12,
+"cat": "pele",
+"pose": "idle",
+"view": "costas",
+"prim": "cabeca",
+"foot_px": 116,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1468,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 12,
+"cat": "pele",
+"pose": "crouch",
+"view": "tres_quartos",
+"prim": "tronco",
+"foot_px": 58,
+"delivered": true,
+"any_hit": true,
+"peak": 0.296,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 12,
+"cat": "pele",
+"pose": "apose",
+"view": "costas",
+"prim": "quadril",
+"foot_px": 38,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0569,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 12,
+"cat": "pele",
+"pose": "crouch",
+"view": "costas",
+"prim": "quadril",
+"foot_px": 16,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 12,
+"cat": "pele",
+"pose": "reach",
+"view": "frente",
+"prim": "quadril",
+"foot_px": 43,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2144,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 12,
+"cat": "pele",
+"pose": "reach",
+"view": "lado",
+"prim": "tronco",
+"foot_px": 110,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2897,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 12,
+"cat": "pele",
+"pose": "tpose",
+"view": "lado",
+"prim": "coxa_d",
+"foot_px": 116,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2364,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 12,
+"cat": "pele",
+"pose": "apose",
+"view": "frente",
+"prim": "tronco",
+"foot_px": 105,
+"delivered": true,
+"any_hit": true,
+"peak": 0.4147,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 12,
+"cat": "pele",
+"pose": "idle",
+"view": "frente",
+"prim": "coxa_e",
+"foot_px": 111,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2107,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 12,
+"cat": "pele",
+"pose": "idle",
+"view": "lado",
+"prim": "antebraco_d",
+"foot_px": 114,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2729,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 12,
+"cat": "pele",
+"pose": "tpose",
+"view": "tres_quartos",
+"prim": "cabeca",
+"foot_px": 111,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2249,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 12,
+"cat": "pele",
+"pose": "reach",
+"view": "tres_quartos",
+"prim": "quadril",
+"foot_px": 14,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 12,
+"cat": "pele",
+"pose": "apose",
+"view": "costas",
+"prim": "quadril",
+"foot_px": 40,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0962,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 12,
+"cat": "pele",
+"pose": "crouch",
+"view": "frente",
+"prim": "quadril",
+"foot_px": 25,
+"delivered": true,
+"any_hit": true,
+"peak": 0.0791,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 12,
+"cat": "pele",
+"pose": "tpose",
+"view": "tres_quartos",
+"prim": "quadril",
+"foot_px": 79,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1526,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 12,
+"cat": "pele",
+"pose": "apose",
+"view": "tres_quartos",
+"prim": "coxa_d",
+"foot_px": 97,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3485,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 12,
+"cat": "pele",
+"pose": "tpose",
+"view": "tres_quartos",
+"prim": "quadril",
+"foot_px": 4,
+"delivered": false,
+"any_hit": false,
+"peak": 0.0,
+"extra_regions": 0,
+"tipos": [],
+"tipos_com_id": []
+},
+{
+"size": 12,
+"cat": "pele",
+"pose": "apose",
+"view": "tres_quartos",
+"prim": "coxa_d",
+"foot_px": 113,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2653,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 12,
+"cat": "pele",
+"pose": "idle",
+"view": "lado",
+"prim": "antebraco_d",
+"foot_px": 114,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3451,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 12,
+"cat": "pele",
+"pose": "crouch",
+"view": "tres_quartos",
+"prim": "canela_e",
+"foot_px": 91,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2756,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 12,
+"cat": "pele",
+"pose": "reach",
+"view": "lado",
+"prim": "braco_d",
+"foot_px": 112,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1156,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 12,
+"cat": "pele",
+"pose": "crouch",
+"view": "frente",
+"prim": "tronco",
+"foot_px": 114,
+"delivered": true,
+"any_hit": true,
+"peak": 0.245,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 16,
+"cat": "borda",
+"pose": "crouch",
+"view": "lado",
+"prim": "braco_d",
+"foot_px": 153,
+"delivered": true,
+"any_hit": true,
+"peak": 0.4924,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 16,
+"cat": "borda",
+"pose": "apose",
+"view": "costas",
+"prim": "canela_e",
+"foot_px": 124,
+"delivered": true,
+"any_hit": true,
+"peak": 0.4064,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 16,
+"cat": "borda",
+"pose": "idle",
+"view": "costas",
+"prim": "antebraco_d",
+"foot_px": 140,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3776,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 16,
+"cat": "borda",
+"pose": "reach",
+"view": "frente",
+"prim": "braco_e",
+"foot_px": 89,
+"delivered": true,
+"any_hit": true,
+"peak": 0.4168,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 16,
+"cat": "borda",
+"pose": "apose",
+"view": "frente",
+"prim": "canela_d",
+"foot_px": 154,
+"delivered": true,
+"any_hit": true,
+"peak": 0.5267,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 16,
+"cat": "borda",
+"pose": "crouch",
+"view": "costas",
+"prim": "braco_d",
+"foot_px": 98,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3536,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 16,
+"cat": "borda",
+"pose": "apose",
+"view": "frente",
+"prim": "cabeca",
+"foot_px": 143,
+"delivered": true,
+"any_hit": true,
+"peak": 0.6246,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 16,
+"cat": "borda",
+"pose": "reach",
+"view": "tres_quartos",
+"prim": "tronco",
+"foot_px": 105,
+"delivered": true,
+"any_hit": true,
+"peak": 0.6173,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 16,
+"cat": "borda",
+"pose": "idle",
+"view": "costas",
+"prim": "antebraco_e",
+"foot_px": 156,
+"delivered": true,
+"any_hit": true,
+"peak": 0.4386,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 16,
+"cat": "borda",
+"pose": "reach",
+"view": "lado",
+"prim": "coxa_e",
+"foot_px": 93,
+"delivered": true,
+"any_hit": true,
+"peak": 0.4298,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 16,
+"cat": "borda",
+"pose": "idle",
+"view": "costas",
+"prim": "canela_d",
+"foot_px": 123,
+"delivered": true,
+"any_hit": true,
+"peak": 0.4482,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 16,
+"cat": "borda",
+"pose": "reach",
+"view": "frente",
+"prim": "braco_d",
+"foot_px": 91,
+"delivered": true,
+"any_hit": true,
+"peak": 0.6265,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 16,
+"cat": "borda",
+"pose": "reach",
+"view": "lado",
+"prim": "quadril",
+"foot_px": 98,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2315,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 16,
+"cat": "borda",
+"pose": "tpose",
+"view": "tres_quartos",
+"prim": "coxa_d",
+"foot_px": 162,
+"delivered": true,
+"any_hit": true,
+"peak": 0.5972,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 16,
+"cat": "borda",
+"pose": "reach",
+"view": "tres_quartos",
+"prim": "antebraco_e",
+"foot_px": 147,
+"delivered": true,
+"any_hit": true,
+"peak": 0.4656,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 16,
+"cat": "borda",
+"pose": "crouch",
+"view": "costas",
+"prim": "coxa_e",
+"foot_px": 32,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1848,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 16,
+"cat": "borda",
+"pose": "reach",
+"view": "frente",
+"prim": "braco_d",
+"foot_px": 88,
+"delivered": true,
+"any_hit": true,
+"peak": 0.6298,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 16,
+"cat": "borda",
+"pose": "idle",
+"view": "costas",
+"prim": "canela_e",
+"foot_px": 173,
+"delivered": true,
+"any_hit": true,
+"peak": 0.4003,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 16,
+"cat": "borda",
+"pose": "reach",
+"view": "frente",
+"prim": "braco_e",
+"foot_px": 150,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3562,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 16,
+"cat": "borda",
+"pose": "apose",
+"view": "tres_quartos",
+"prim": "coxa_e",
+"foot_px": 105,
+"delivered": true,
+"any_hit": true,
+"peak": 0.6061,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 16,
+"cat": "borda",
+"pose": "reach",
+"view": "tres_quartos",
+"prim": "antebraco_e",
+"foot_px": 181,
+"delivered": true,
+"any_hit": true,
+"peak": 0.6532,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 16,
+"cat": "borda",
+"pose": "reach",
+"view": "frente",
+"prim": "coxa_d",
+"foot_px": 62,
+"delivered": true,
+"any_hit": true,
+"peak": 0.23,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 16,
+"cat": "borda",
+"pose": "crouch",
+"view": "frente",
+"prim": "antebraco_d",
+"foot_px": 170,
+"delivered": true,
+"any_hit": true,
+"peak": 0.584,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 16,
+"cat": "borda",
+"pose": "reach",
+"view": "frente",
+"prim": "cabeca",
+"foot_px": 136,
+"delivered": true,
+"any_hit": true,
+"peak": 0.6304,
+"extra_regions": 0,
+"tipos": [
+"silhueta"
+],
+"tipos_com_id": [
+"silhueta"
+]
+},
+{
+"size": 16,
+"cat": "pele",
+"pose": "reach",
+"view": "tres_quartos",
+"prim": "coxa_d",
+"foot_px": 194,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3758,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 16,
+"cat": "pele",
+"pose": "idle",
+"view": "tres_quartos",
+"prim": "tronco",
+"foot_px": 200,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3318,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 16,
+"cat": "pele",
+"pose": "crouch",
+"view": "frente",
+"prim": "quadril",
+"foot_px": 101,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1297,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 16,
+"cat": "pele",
+"pose": "tpose",
+"view": "costas",
+"prim": "tronco",
+"foot_px": 198,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2546,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 16,
+"cat": "pele",
+"pose": "idle",
+"view": "frente",
+"prim": "tronco",
+"foot_px": 204,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2555,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 16,
+"cat": "pele",
+"pose": "tpose",
+"view": "costas",
+"prim": "tronco",
+"foot_px": 199,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1991,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 16,
+"cat": "pele",
+"pose": "crouch",
+"view": "tres_quartos",
+"prim": "coxa_e",
+"foot_px": 56,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1302,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 16,
+"cat": "pele",
+"pose": "crouch",
+"view": "tres_quartos",
+"prim": "quadril",
+"foot_px": 28,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1255,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 16,
+"cat": "pele",
+"pose": "tpose",
+"view": "tres_quartos",
+"prim": "cabeca",
+"foot_px": 201,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2842,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 16,
+"cat": "pele",
+"pose": "crouch",
+"view": "lado",
+"prim": "braco_d",
+"foot_px": 200,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1876,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 16,
+"cat": "pele",
+"pose": "apose",
+"view": "frente",
+"prim": "quadril",
+"foot_px": 136,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2431,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 16,
+"cat": "pele",
+"pose": "idle",
+"view": "lado",
+"prim": "antebraco_d",
+"foot_px": 201,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2689,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 16,
+"cat": "pele",
+"pose": "tpose",
+"view": "tres_quartos",
+"prim": "coxa_d",
+"foot_px": 200,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3209,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 16,
+"cat": "pele",
+"pose": "idle",
+"view": "lado",
+"prim": "braco_d",
+"foot_px": 201,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3426,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 16,
+"cat": "pele",
+"invalid": true
+},
+{
+"size": 16,
+"cat": "pele",
+"pose": "tpose",
+"view": "tres_quartos",
+"prim": "tronco",
+"foot_px": 201,
+"delivered": true,
+"any_hit": true,
+"peak": 0.3285,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 16,
+"cat": "pele",
+"pose": "apose",
+"view": "costas",
+"prim": "cabeca",
+"foot_px": 199,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1846,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 16,
+"cat": "pele",
+"pose": "tpose",
+"view": "lado",
+"prim": "cabeca",
+"foot_px": 202,
+"delivered": true,
+"any_hit": true,
+"peak": 0.256,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 16,
+"cat": "pele",
+"pose": "apose",
+"view": "frente",
+"prim": "quadril",
+"foot_px": 148,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1536,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 16,
+"cat": "pele",
+"pose": "apose",
+"view": "tres_quartos",
+"prim": "tronco",
+"foot_px": 190,
+"delivered": true,
+"any_hit": true,
+"peak": 0.301,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 16,
+"cat": "pele",
+"pose": "reach",
+"view": "frente",
+"prim": "ombros",
+"foot_px": 42,
+"delivered": true,
+"any_hit": true,
+"peak": 0.1035,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 16,
+"cat": "pele",
+"pose": "idle",
+"view": "lado",
+"prim": "braco_d",
+"foot_px": 197,
+"delivered": true,
+"any_hit": true,
+"peak": 0.4409,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 16,
+"cat": "pele",
+"pose": "reach",
+"view": "lado",
+"prim": "braco_d",
+"foot_px": 191,
+"delivered": true,
+"any_hit": true,
+"peak": 0.2918,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+},
+{
+"size": 16,
+"cat": "pele",
+"pose": "apose",
+"view": "tres_quartos",
+"prim": "ombros",
+"foot_px": 143,
+"delivered": true,
+"any_hit": true,
+"peak": 0.272,
+"extra_regions": 0,
+"tipos": [
+"sombreamento"
+],
+"tipos_com_id": [
+"volume_interno"
+]
+}
+]

@@ -1,0 +1,121 @@
+{
+ "front_id": "frente_01",
+ "params": {
+  "pose": "apose",
+  "resolution": 256,
+  "thigh_scale": 1.02
+ },
+ "schema": "ckpt/1",
+ "steps": [
+  {
+   "fn": "render",
+   "inputs": [],
+   "name": "1_antes_frente",
+   "outputs": [
+    "out/antes_frente.png"
+   ],
+   "params": {
+    "variant": "antes",
+    "yaw": 0.0
+   },
+   "version": 1
+  },
+  {
+   "fn": "render",
+   "inputs": [],
+   "name": "2_antes_tres_quartos",
+   "outputs": [
+    "out/antes_tres_quartos.png"
+   ],
+   "params": {
+    "variant": "antes",
+    "yaw": 45.0
+   },
+   "version": 1
+  },
+  {
+   "fn": "render",
+   "inputs": [],
+   "name": "3_antes_lado",
+   "outputs": [
+    "out/antes_lado.png"
+   ],
+   "params": {
+    "variant": "antes",
+    "yaw": 90.0
+   },
+   "version": 1
+  },
+  {
+   "fn": "render",
+   "inputs": [],
+   "name": "4_antes_costas",
+   "outputs": [
+    "out/antes_costas.png"
+   ],
+   "params": {
+    "variant": "antes",
+    "yaw": 180.0
+   },
+   "version": 1
+  },
+  {
+   "fn": "render",
+   "inputs": [],
+   "name": "5_depois_frente",
+   "outputs": [
+    "out/depois_frente.png"
+   ],
+   "params": {
+    "variant": "depois",
+    "yaw": 0.0
+   },
+   "version": 1
+  },
+  {
+   "fn": "render",
+   "inputs": [],
+   "name": "6_depois_tres_quartos",
+   "outputs": [
+    "out/depois_tres_quartos.png"
+   ],
+   "params": {
+    "variant": "depois",
+    "yaw": 45.0
+   },
+   "version": 1
+  },
+  {
+   "fn": "render",
+   "inputs": [],
+   "name": "7_depois_lado",
+   "outputs": [
+    "out/depois_lado.png"
+   ],
+   "params": {
+    "variant": "depois",
+    "yaw": 90.0
+   },
+   "version": 1
+  },
+  {
+   "fn": "mosaic",
+   "inputs": [
+    "out/antes_frente.png",
+    "out/antes_tres_quartos.png",
+    "out/antes_lado.png",
+    "out/antes_costas.png",
+    "out/depois_frente.png",
+    "out/depois_tres_quartos.png",
+    "out/depois_lado.png"
+   ],
+   "name": "8_mosaico",
+   "outputs": [
+    "out/mosaico.png",
+    "out/resumo.json"
+   ],
+   "params": {},
+   "version": 1
+  }
+ ]
+}

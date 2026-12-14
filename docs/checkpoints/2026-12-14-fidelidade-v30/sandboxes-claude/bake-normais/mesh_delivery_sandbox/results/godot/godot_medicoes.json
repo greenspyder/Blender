@@ -1,0 +1,338 @@
+{
+ "A2": {
+  "flags=0": {
+   "inventario_importado_limpo": {
+    "bones": [
+     "coluna",
+     "peito",
+     "pescoco",
+     "raiz"
+    ],
+    "has_normals": true,
+    "material_kind": {
+     "Acessorio_Plano": "cor",
+     "Detalhe_Rampa": "textura",
+     "Pele_Procedural": "textura"
+    },
+    "materials": [
+     "Acessorio_Plano",
+     "Detalhe_Rampa",
+     "Pele_Procedural"
+    ],
+    "morphs": [
+     "respira"
+    ],
+    "vertices": 19396
+   },
+   "inventario_importado_sem_bake": {
+    "bones": [
+     "coluna",
+     "peito",
+     "pescoco",
+     "raiz"
+    ],
+    "has_normals": true,
+    "material_kind": {
+     "Acessorio_Plano": "cor",
+     "Detalhe_Rampa": "cor",
+     "Pele_Procedural": "cor"
+    },
+    "materials": [
+     "Acessorio_Plano",
+     "Detalhe_Rampa",
+     "Pele_Procedural"
+    ],
+    "morphs": [
+     "respira"
+    ],
+    "vertices": 19396
+   },
+   "limpo_perdido": [],
+   "sem_bake_perdido": [
+    "material_tipo:Pele_Procedural shader->cor",
+    "material_tipo:Detalhe_Rampa shader->cor"
+   ]
+  },
+  "flags=64": {
+   "inventario_importado_limpo": {
+    "bones": [
+     "coluna",
+     "peito",
+     "pescoco",
+     "raiz"
+    ],
+    "has_normals": true,
+    "material_kind": {
+     "Acessorio_Plano": "cor",
+     "Detalhe_Rampa": "textura",
+     "Pele_Procedural": "textura"
+    },
+    "materials": [
+     "Acessorio_Plano",
+     "Detalhe_Rampa",
+     "Pele_Procedural"
+    ],
+    "morphs": [
+     "respira"
+    ],
+    "vertices": 19396
+   },
+   "inventario_importado_sem_bake": {
+    "bones": [
+     "coluna",
+     "peito",
+     "pescoco",
+     "raiz"
+    ],
+    "has_normals": true,
+    "material_kind": {
+     "Acessorio_Plano": "cor",
+     "Detalhe_Rampa": "cor",
+     "Pele_Procedural": "cor"
+    },
+    "materials": [
+     "Acessorio_Plano",
+     "Detalhe_Rampa",
+     "Pele_Procedural"
+    ],
+    "morphs": [
+     "respira"
+    ],
+    "vertices": 19396
+   },
+   "limpo_perdido": [],
+   "sem_bake_perdido": [
+    "material_tipo:Pele_Procedural shader->cor",
+    "material_tipo:Detalhe_Rampa shader->cor"
+   ]
+  }
+ },
+ "A4": {
+  "extrema_combinada/morph=0.0": {
+   "max_local8": 19.453125,
+   "p99_abs": 38.0
+  },
+  "extrema_combinada/morph=1.0": {
+   "max_local8": 19.453125,
+   "p99_abs": 38.0
+  },
+  "flexao_45/morph=0.0": {
+   "max_local8": 19.453125,
+   "p99_abs": 38.0
+  },
+  "flexao_45/morph=1.0": {
+   "max_local8": 19.453125,
+   "p99_abs": 38.0
+  },
+  "flexao_90/morph=0.0": {
+   "max_local8": 19.453125,
+   "p99_abs": 38.0
+  },
+  "flexao_90/morph=1.0": {
+   "max_local8": 19.453125,
+   "p99_abs": 38.0
+  },
+  "repouso/morph=0.0": {
+   "max_local8": 19.453125,
+   "p99_abs": 38.0
+  },
+  "repouso/morph=1.0": {
+   "max_local8": 19.453125,
+   "p99_abs": 38.0
+  },
+  "torcao_45/morph=0.0": {
+   "max_local8": 19.453125,
+   "p99_abs": 38.0
+  },
+  "torcao_45/morph=1.0": {
+   "max_local8": 19.453125,
+   "p99_abs": 38.0
+  },
+  "torcao_90/morph=0.0": {
+   "max_local8": 19.453125,
+   "p99_abs": 38.0
+  },
+  "torcao_90/morph=1.0": {
+   "max_local8": 19.453125,
+   "p99_abs": 38.0
+  }
+ },
+ "C1": {
+  "flat": {
+   "flags=0": {
+    "max_deg": 0.00610781088471413,
+    "n": 110592,
+    "p99_deg": 0.00358842732384801,
+    "render": {
+     "max_local8": 18.4375,
+     "p99_abs": 38.0
+    },
+    "sem_correspondencia": 0
+   },
+   "flags=64": {
+    "max_deg": 0.00610781088471413,
+    "n": 110592,
+    "p99_deg": 0.00358842732384801,
+    "render": {
+     "max_local8": 18.4375,
+     "p99_abs": 38.0
+    },
+    "sem_correspondencia": 0
+   }
+  },
+  "region_sphere": {
+   "flags=0": {
+    "max_deg": 0.00618695700541139,
+    "n": 19396,
+    "p99_deg": 0.00361030991189182,
+    "render": {
+     "max_local8": 19.453125,
+     "p99_abs": 38.0
+    },
+    "sem_correspondencia": 0
+   },
+   "flags=64": {
+    "max_deg": 0.00618695700541139,
+    "n": 19396,
+    "p99_deg": 0.00361030991189182,
+    "render": {
+     "max_local8": 19.453125,
+     "p99_abs": 38.0
+    },
+    "sem_correspondencia": 0
+   }
+  },
+  "smooth": {
+   "flags=0": {
+    "max_deg": 0.00618695700541139,
+    "n": 19396,
+    "p99_deg": 0.00360309728421271,
+    "render": {
+     "max_local8": 19.453125,
+     "p99_abs": 38.0
+    },
+    "sem_correspondencia": 0
+   },
+   "flags=64": {
+    "max_deg": 0.00618695700541139,
+    "n": 19396,
+    "p99_deg": 0.00360309728421271,
+    "render": {
+     "max_local8": 19.453125,
+     "p99_abs": 38.0
+    },
+    "sem_correspondencia": 0
+   }
+  },
+  "transfer_capsule": {
+   "flags=0": {
+    "max_deg": 0.00618695700541139,
+    "n": 19396,
+    "p99_deg": 0.00359277124516666,
+    "render": {
+     "max_local8": 19.453125,
+     "p99_abs": 38.0
+    },
+    "sem_correspondencia": 0
+   },
+   "flags=64": {
+    "max_deg": 0.00618695700541139,
+    "n": 19396,
+    "p99_deg": 0.00359277124516666,
+    "render": {
+     "max_local8": 19.453125,
+     "p99_abs": 38.0
+    },
+    "sem_correspondencia": 0
+   }
+  },
+  "transfer_sphere": {
+   "flags=0": {
+    "max_deg": 0.00618695700541139,
+    "n": 19396,
+    "p99_deg": 0.00361029244959354,
+    "render": {
+     "max_local8": 19.453125,
+     "p99_abs": 38.0
+    },
+    "sem_correspondencia": 0
+   },
+   "flags=64": {
+    "max_deg": 0.00618695700541139,
+    "n": 19396,
+    "p99_deg": 0.00361029244959354,
+    "render": {
+     "max_local8": 19.453125,
+     "p99_abs": 38.0
+    },
+    "sem_correspondencia": 0
+   }
+  }
+ },
+ "C1_LOD": {
+  "nota": "corpo inteiro, sem máscara de massas; lod_threshold 0 vs 1000",
+  "p95_deg_corpo_inteiro": 34.4786241754951
+ },
+ "C2": {
+  "ensaios_limpos": 10,
+  "falsos_positivos": 0,
+  "min_rotacao": 0.5,
+  "rotacao_taxa": {
+   "0.25": 0.0,
+   "0.5": 1.0,
+   "0.75": 1.0,
+   "1.0": 1.0,
+   "2.0": 1.0
+  }
+ },
+ "autoteste": {
+  "calibracao_linear_0.5_lido_como_255": 128,
+  "calibracao_ok_linear": true,
+  "calibracao_ok_srgb": false,
+  "flip_y": false
+ },
+ "bake_ms": 3021,
+ "costura": {
+  "0": [
+   0.6199951171875,
+   0.529998779296875,
+   0.584999084472656,
+   0.537500381469727,
+   0.56374979019165,
+   0.630716219320895
+  ],
+  "16": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "4": [
+   0.0,
+   0.0,
+   0.0550003051757812,
+   0.25,
+   0.375,
+   0.519794983919711
+  ]
+ },
+ "engine": {
+  "build": "official",
+  "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+  "hex": 263938,
+  "major": 4,
+  "minor": 7,
+  "patch": 2,
+  "status": "stable",
+  "string": "4.7.2-stable (official)",
+  "timestamp": 0
+ },
+ "executado_em_godot": true,
+ "export_err": [
+  0,
+  0
+ ],
+ "tempo_s": 75.69
+}

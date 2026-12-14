@@ -1,0 +1,8 @@
+{"ev": "proc_start", "t": 1797261177.5587676, "pid": 27408}
+{"ev": "imports_done", "t": 1797261180.0426135, "pid": 27408}
+{"ev": "plan_ready", "scan_s": 0.0014841556549072266, "orphans": [], "t": 1797261180.0442111, "pid": 27408}
+{"ev": "worker_exit", "result": {"frente_00": "ja_concluida", "frente_01": "ja_concluida", "frente_02": "ja_concluida", "frente_03": "ja_concluida", "frente_04": "ja_concluida", "frente_05": "ja_concluida"}, "t": 1797261180.0442686, "pid": 27408}
+{"ev": "proc_start", "t": 1797261180.449945, "pid": 27481}
+{"ev": "imports_done", "t": 1797261180.9537, "pid": 27481}
+{"ev": "plan_ready", "scan_s": 0.0015645027160644531, "orphans": [], "t": 1797261180.9553614, "pid": 27481}
+{"ev": "worker_exit", "result": {"frente_00": "ja_concluida", "frente_01": "ja_concluida", "frente_02": "ja_concluida", "frente_03": "ja_concluida", "frente_04": "ja_concluida", "frente_05": "ja_concluida"}, "t": 1797261180.9554145, "pid": 27481}

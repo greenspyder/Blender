@@ -1,0 +1,145 @@
+{
+ "fila": {
+  "makespan_s": 30.892463445663452,
+  "vazao_pedidos_por_s": 2.5896283778311,
+  "pedidos": 80,
+  "renders_reais": 64,
+  "cache_hits": 0,
+  "coalescidos": 16,
+  "espera_p50_s": 14.55401873588562,
+  "espera_p95_s": 30.458484888076782,
+  "espera_humano_p95_s": 6.302388906478882,
+  "espera_normal_p95_s": 30.882724046707153,
+  "onde_o_tempo_vai_s": {
+   "partida_a_frio": 1.6596026420593262,
+   "render": 28.869275331497192,
+   "sobrecarga_fila_png_ociosidade": 0.3635854721069336
+  },
+  "partidas_a_frio": 1,
+  "B1_sobreposicoes_lock": 0,
+  "posses_lock": 1,
+  "loadavg": [
+   0.77197265625,
+   0.7470703125,
+   0.43408203125
+  ]
+ },
+ "informal": {
+  "makespan_s": 69.55845522880554,
+  "vazao_pedidos_por_s": 1.1501117978662414,
+  "pedidos": 80,
+  "renders_reais": 80,
+  "espera_p50_s": 36.65847706794739,
+  "espera_p95_s": 65.55284214019775,
+  "espera_humano_p95_s": 13.858529806137085,
+  "espera_normal_p95_s": 67.583984375,
+  "onde_o_tempo_vai_s": {
+   "partida_a_frio": 30.0161292552948,
+   "render": 38.17719841003418,
+   "sobrecarga_processos_lock": 1.3651275634765625
+  },
+  "partidas_a_frio": 20,
+  "B1_sobreposicoes_lock": 0,
+  "posses_lock": 20,
+  "loadavg": [
+   1.15673828125,
+   0.9638671875,
+   0.54248046875
+  ]
+ },
+ "razao_makespan": 0.4441223334251142
+}
+{
+ "fila": {
+  "makespan_s": 31.857524633407593,
+  "vazao_pedidos_por_s": 2.5111806683218414,
+  "pedidos": 80,
+  "renders_reais": 64,
+  "cache_hits": 0,
+  "coalescidos": 16,
+  "espera_p50_s": 13.674924850463867,
+  "espera_p95_s": 31.367260694503784,
+  "espera_humano_p95_s": 5.38920783996582,
+  "espera_normal_p95_s": 31.846064567565918,
+  "onde_o_tempo_vai_s": {
+   "partida_a_frio": 0.477236270904541,
+   "render": 30.9798641204834,
+   "sobrecarga_fila_png_ociosidade": 0.4004242420196533
+  },
+  "partidas_a_frio": 1,
+  "B1_sobreposicoes_lock": 0,
+  "posses_lock": 1,
+  "loadavg": [
+   0.98828125,
+   0.9404296875,
+   0.55322265625
+  ]
+ },
+ "informal": {
+  "makespan_s": 48.43830943107605,
+  "vazao_pedidos_por_s": 1.6515853038561097,
+  "pedidos": 80,
+  "renders_reais": 80,
+  "espera_p50_s": 25.437747478485107,
+  "espera_p95_s": 45.51145076751709,
+  "espera_humano_p95_s": 17.113343715667725,
+  "espera_normal_p95_s": 46.30609917640686,
+  "onde_o_tempo_vai_s": {
+   "partida_a_frio": 6.0153586864471436,
+   "render": 40.89680743217468,
+   "sobrecarga_processos_lock": 1.5261433124542236
+  },
+  "partidas_a_frio": 20,
+  "B1_sobreposicoes_lock": 0,
+  "posses_lock": 20,
+  "loadavg": [
+   0.8359375,
+   0.90478515625,
+   0.56005859375
+  ]
+ },
+ "razao_makespan": 0.6576927437721247
+}
+{
+ "B3": {
+  "ultimo_baixa_t": 14.430134057998657,
+  "inundadora_60pct_t": 24.891693353652954,
+  "inundadora_fim_t": 33.335864782333374,
+  "espera_max_baixa_s": 13.877511739730835
+ },
+ "B4": {
+  "cancelados_ou_obsoletos": 12,
+  "renderizados_mesmo_cancelados": [],
+  "demais_concluidos": 12,
+  "demais_total": 12,
+  "motivos": [
+   "cancelado pela frente",
+   "obsoleto (substitu\u00eddo por c06-ebcb040d2e)",
+   "obsoleto (substitu\u00eddo por c07-d0991e769b)",
+   "obsoleto (substitu\u00eddo por c08-520ad41299)",
+   "obsoleto (substitu\u00eddo por c09-de252a8c1c)"
+  ]
+ },
+ "B5": {
+  "chaves_ref": 4,
+  "pedidos_ref": 20,
+  "renders_reais_por_chave": {
+   "b10ee9849c8d6b80f5ab5acd5c41668a": 1,
+   "b4e1e6c630239f924d740c495cdf2721": 1,
+   "b4d3e1d9334cffe781b5c13ac08d71e3": 1,
+   "fe18532ad388b04758df641dc5c1d17b": 1
+  },
+  "hash_unico_por_chave": true,
+  "ressubmissao_cache_hit": true,
+  "ressubmissao_mesmo_hash": true
+ },
+ "veredito": {
+  "B1": true,
+  "B2": true,
+  "B3": true,
+  "B4": true,
+  "B5": true,
+  "B6": true,
+  "B7": true
+ }
+}

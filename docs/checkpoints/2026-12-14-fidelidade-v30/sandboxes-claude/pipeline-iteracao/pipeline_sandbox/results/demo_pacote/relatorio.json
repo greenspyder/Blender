@@ -1,0 +1,398 @@
+{
+ "package_id": "demo-0001",
+ "comparador": "compare.comparator_stub:compare",
+ "escala_celulas": [
+  1
+ ],
+ "vistas": [
+  "frente",
+  "tres_quartos",
+  "lado",
+  "costas"
+ ],
+ "variantes": [
+  "antes",
+  "depois"
+ ],
+ "sem_referencia": [
+  "antes/costas",
+  "depois/costas"
+ ],
+ "pares": {
+  "antes/frente": {
+   "variante": "antes",
+   "vista": "frente",
+   "imagem": "/home/claude/pipeline_sandbox/results/demo_pacote/imgs/antes_frente.png",
+   "imagem_sha256": "e54edde559ddc67d61a652e5157e77377363ce9c9d16c25dc50685b180a83a38",
+   "discrepancies": [
+    {
+     "bbox": [
+      160,
+      90,
+      166,
+      96
+     ],
+     "centroid": [
+      162.625,
+      92.375
+     ],
+     "area_px": 32,
+     "diametro_px": 6,
+     "pixels_fortes": 11,
+     "peak_max_local": 0.1264,
+     "visibilidade": "visivel",
+     "tipo": "silhueta",
+     "direcao": "expansao",
+     "severidade": 0.4193,
+     "nome": "D1",
+     "severidade_rotulo": "media"
+    }
+   ],
+   "global": {
+    "volume_delta_pct": 0.164,
+    "deslocamento_px": [
+     0.0,
+     0.0
+    ],
+    "silhueta_px_diferentes": 16,
+    "comparador": "comparator_stub/1.0"
+   },
+   "referencia_sha256": "dfa9dd80d3376ccdc4ce83ad078e697b3adb535d627991013c2600206c8b8add"
+  },
+  "antes/tres_quartos": {
+   "variante": "antes",
+   "vista": "tres_quartos",
+   "imagem": "/home/claude/pipeline_sandbox/results/demo_pacote/imgs/antes_tres_quartos.png",
+   "imagem_sha256": "c1872dc4c36c464a2aa0fecd526929c5f80bdedca9866578377e118ae1992bd8",
+   "discrepancies": [
+    {
+     "bbox": [
+      149,
+      93,
+      154,
+      97
+     ],
+     "centroid": [
+      151.0,
+      94.625
+     ],
+     "area_px": 16,
+     "diametro_px": 5,
+     "pixels_fortes": 4,
+     "peak_max_local": 0.0552,
+     "visibilidade": "visivel",
+     "tipo": "silhueta",
+     "direcao": "expansao",
+     "severidade": 0.1104,
+     "nome": "D1",
+     "severidade_rotulo": "baixa"
+    }
+   ],
+   "global": {
+    "volume_delta_pct": 0.1,
+    "deslocamento_px": [
+     0.0,
+     0.0
+    ],
+    "silhueta_px_diferentes": 9,
+    "comparador": "comparator_stub/1.0"
+   },
+   "referencia_sha256": "5c5a4cb7f27c2b5ffdbb56c314ff3cd478d6acbd1b245a4effaf05df86d1ba14"
+  },
+  "antes/lado": {
+   "variante": "antes",
+   "vista": "lado",
+   "imagem": "/home/claude/pipeline_sandbox/results/demo_pacote/imgs/antes_lado.png",
+   "imagem_sha256": "2ad71d28bec02c7a1a6eeb0ff9fd8efa9d2cef610b6ee6208aa8946e6757eb95",
+   "discrepancies": [],
+   "global": {
+    "volume_delta_pct": 0.0,
+    "deslocamento_px": [
+     0.0,
+     0.0
+    ],
+    "silhueta_px_diferentes": 0,
+    "comparador": "comparator_stub/1.0"
+   },
+   "referencia_sha256": "2ad71d28bec02c7a1a6eeb0ff9fd8efa9d2cef610b6ee6208aa8946e6757eb95"
+  },
+  "antes/costas": {
+   "variante": "antes",
+   "vista": "costas",
+   "imagem": "/home/claude/pipeline_sandbox/results/demo_pacote/imgs/antes_costas.png",
+   "imagem_sha256": "6bfb0562325921c7e6bff49963ff82e8d81b4e158e0a27f4ff500e33511d7bd5",
+   "sem_referencia": true,
+   "discrepancies": [],
+   "aviso": "SEM EQUIVALENTE DIRETO NA REFERÊNCIA — não comparado"
+  },
+  "depois/frente": {
+   "variante": "depois",
+   "vista": "frente",
+   "imagem": "/home/claude/pipeline_sandbox/results/demo_pacote/imgs/depois_frente.png",
+   "imagem_sha256": "fd6b3e19fe93ed6edd263a8132a37afdafa9e5cc7a3cf0038daeea6a15248fa6",
+   "discrepancies": [
+    {
+     "bbox": [
+      112,
+      144,
+      127,
+      197
+     ],
+     "centroid": [
+      122.67708333333333,
+      172.60763888888889
+     ],
+     "area_px": 288,
+     "diametro_px": 53,
+     "pixels_fortes": 62,
+     "peak_max_local": 0.0918,
+     "visibilidade": "visivel",
+     "tipo": "volume_interno",
+     "direcao": "",
+     "severidade": 0.7226,
+     "nome": "D1",
+     "severidade_rotulo": "media"
+    },
+    {
+     "bbox": [
+      110,
+      133,
+      116,
+      138
+     ],
+     "centroid": [
+      112.26315789473684,
+      135.6315789473684
+     ],
+     "area_px": 19,
+     "diametro_px": 6,
+     "pixels_fortes": 6,
+     "peak_max_local": 0.0558,
+     "visibilidade": "visivel",
+     "tipo": "volume_interno",
+     "direcao": "",
+     "severidade": 0.1368,
+     "nome": "D2",
+     "severidade_rotulo": "baixa"
+    }
+   ],
+   "global": {
+    "volume_delta_pct": 1.097,
+    "deslocamento_px": [
+     0.0,
+     0.0
+    ],
+    "silhueta_px_diferentes": 107,
+    "comparador": "comparator_stub/1.0"
+   },
+   "referencia_sha256": "dfa9dd80d3376ccdc4ce83ad078e697b3adb535d627991013c2600206c8b8add"
+  },
+  "depois/tres_quartos": {
+   "variante": "depois",
+   "vista": "tres_quartos",
+   "imagem": "/home/claude/pipeline_sandbox/results/demo_pacote/imgs/depois_tres_quartos.png",
+   "imagem_sha256": "f42a548374a3e93c70dec628b70428d6ce9d29d4a4f740d8b81a1ba3875611b6",
+   "discrepancies": [
+    {
+     "bbox": [
+      108,
+      135,
+      127,
+      197
+     ],
+     "centroid": [
+      112.52697095435684,
+      171.5103734439834
+     ],
+     "area_px": 241,
+     "diametro_px": 62,
+     "pixels_fortes": 76,
+     "peak_max_local": 0.1035,
+     "visibilidade": "visivel",
+     "tipo": "silhueta",
+     "direcao": "expansao",
+     "severidade": 0.9025,
+     "nome": "D1",
+     "severidade_rotulo": "media"
+    },
+    {
+     "bbox": [
+      125,
+      189,
+      126,
+      190
+     ],
+     "centroid": [
+      125.0,
+      189.0
+     ],
+     "area_px": 1,
+     "diametro_px": 1,
+     "pixels_fortes": 0,
+     "peak_max_local": 0.04,
+     "visibilidade": "limiar",
+     "tipo": "sombreamento",
+     "direcao": "",
+     "severidade": 0.04,
+     "secundaria_de": "D1",
+     "nome": "D2",
+     "severidade_rotulo": "baixa"
+    }
+   ],
+   "global": {
+    "volume_delta_pct": 0.676,
+    "deslocamento_px": [
+     0.0,
+     0.0
+    ],
+    "silhueta_px_diferentes": 61,
+    "comparador": "comparator_stub/1.0"
+   },
+   "referencia_sha256": "5c5a4cb7f27c2b5ffdbb56c314ff3cd478d6acbd1b245a4effaf05df86d1ba14"
+  },
+  "depois/lado": {
+   "variante": "depois",
+   "vista": "lado",
+   "imagem": "/home/claude/pipeline_sandbox/results/demo_pacote/imgs/depois_lado.png",
+   "imagem_sha256": "a796bf9a3f2b96d5de96db13556eff5c67812e486202d28c96a4581b7ba91772",
+   "discrepancies": [
+    {
+     "bbox": [
+      116,
+      145,
+      121,
+      187
+     ],
+     "centroid": [
+      118.0,
+      165.5
+     ],
+     "area_px": 210,
+     "diametro_px": 42,
+     "pixels_fortes": 42,
+     "peak_max_local": 0.0455,
+     "visibilidade": "limiar",
+     "tipo": "sombreamento",
+     "direcao": "",
+     "severidade": 0.2948,
+     "nome": "D1",
+     "severidade_rotulo": "baixa"
+    }
+   ],
+   "global": {
+    "volume_delta_pct": 1.691,
+    "deslocamento_px": [
+     0.0,
+     0.0
+    ],
+    "silhueta_px_diferentes": 94,
+    "comparador": "comparator_stub/1.0"
+   },
+   "referencia_sha256": "2ad71d28bec02c7a1a6eeb0ff9fd8efa9d2cef610b6ee6208aa8946e6757eb95"
+  },
+  "depois/costas": {
+   "variante": "depois",
+   "vista": "costas",
+   "imagem": "/home/claude/pipeline_sandbox/results/demo_pacote/imgs/depois_costas.png",
+   "imagem_sha256": "940b5a5f2755ab3c58613f014e7da61eff2f788f8b73dc327e044b8d097e60e2",
+   "sem_referencia": true,
+   "discrepancies": [],
+   "aviso": "SEM EQUIVALENTE DIRETO NA REFERÊNCIA — não comparado"
+  }
+ },
+ "regressoes": {
+  "frente": {
+   "novas_em_depois": [
+    "D1",
+    "D2"
+   ],
+   "resolvidas_desde_antes": [
+    "D1"
+   ]
+  },
+  "tres_quartos": {
+   "novas_em_depois": [
+    "D1"
+   ],
+   "resolvidas_desde_antes": [
+    "D1"
+   ]
+  },
+  "lado": {
+   "novas_em_depois": [],
+   "resolvidas_desde_antes": []
+  }
+ },
+ "recortes": [
+  {
+   "par": "antes/frente",
+   "nome": "D1",
+   "janela": [
+    147,
+    76,
+    179,
+    108
+   ]
+  },
+  {
+   "par": "antes/tres_quartos",
+   "nome": "D1",
+   "janela": [
+    135,
+    79,
+    167,
+    111
+   ]
+  },
+  {
+   "par": "depois/frente",
+   "nome": "D1",
+   "janela": [
+    107,
+    157,
+    139,
+    189
+   ]
+  },
+  {
+   "par": "depois/frente",
+   "nome": "D2",
+   "janela": [
+    96,
+    120,
+    128,
+    152
+   ]
+  },
+  {
+   "par": "depois/tres_quartos",
+   "nome": "D1",
+   "janela": [
+    97,
+    156,
+    129,
+    188
+   ]
+  },
+  {
+   "par": "depois/tres_quartos",
+   "nome": "D2",
+   "janela": [
+    109,
+    173,
+    141,
+    205
+   ]
+  },
+  {
+   "par": "depois/lado",
+   "nome": "D1",
+   "janela": [
+    102,
+    150,
+    134,
+    182
+   ]
+  }
+ ]
+}

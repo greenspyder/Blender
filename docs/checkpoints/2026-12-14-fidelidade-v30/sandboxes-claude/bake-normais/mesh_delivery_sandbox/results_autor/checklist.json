@@ -1,0 +1,525 @@
+{
+ "meta": {
+  "gerado_utc": "2026-12-14T20:44:18.228871+00:00",
+  "lock": "OK (2026-12-14T20:20:09.830176+00:00)",
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "tempo_total_s": 70.64181327819824,
+  "ambiente": "SIMULA\u00c7\u00c3O de refer\u00eancia em Python/C \u2014 Godot N\u00c3O executado"
+ },
+ "itens": [
+  {
+   "item": "A1a",
+   "descricao": "Bake: render procedural (SS4) vs assado",
+   "veredito": "FALHA",
+   "medido": {
+    "p99": 19.0,
+    "max_local8": 18.312,
+    "diagnostico_ss_igual": {
+     "p99_abs": 2.0,
+     "max_abs": 15.0,
+     "max_local8": 2.938,
+     "max_local8_at_px": [
+      152,
+      252
+     ]
+    }
+   },
+   "regra": "p99<=4.0 e max_local8<=3.0"
+  },
+  {
+   "item": "A1b",
+   "descricao": "Costura: contamina\u00e7\u00e3o por fundo, padding de produ\u00e7\u00e3o, mips 0..4",
+   "veredito": "PASSA",
+   "medido": {
+    "max_mip0_4": 1.1102230246251565e-16,
+    "mip5": 0.03544433593750007,
+    "varredura": {
+     "0": [
+      0.6200000000000045,
+      0.5300000000000011,
+      0.5850000000000009,
+      0.5374999999999996,
+      0.5637500000000002,
+      0.6307161458333332
+     ],
+     "2": [
+      0.0,
+      0.030000000000001137,
+      0.25,
+      0.375,
+      0.46125000000000027,
+      0.5772892252604166
+     ],
+     "4": [
+      0.0,
+      0.0,
+      0.054999999999999716,
+      0.25,
+      0.375,
+      0.522119140625
+     ],
+     "8": [
+      0.0,
+      0.0,
+      0.0,
+      0.05250000000000021,
+      0.25,
+      0.4062589518229166
+     ],
+     "16": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.1102230246251565e-16,
+      0.03544433593750007
+     ],
+     "32": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.1102230246251565e-16,
+      0.0
+     ],
+     "inf": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.1102230246251565e-16,
+      0.0
+     ]
+    }
+   },
+   "regra": "<= 0.01"
+  },
+  {
+   "item": "A1c",
+   "descricao": "Espa\u00e7o de cor: albedo em sRGB8 (e linear8 reprovado)",
+   "veredito": "PASSA",
+   "medido": {
+    "srgb8": 0.49991051665435293,
+    "linear8": 6.42447,
+    "linear8_reprovado": true
+   },
+   "regra": "sRGB8 <= 1.0/255"
+  },
+  {
+   "item": "A1d",
+   "descricao": "Custo: mem\u00f3ria do conjunto assado (1024, RGBA8+mips)",
+   "veredito": "PASSA",
+   "medido": {
+    "MiB": 5.333333333333333,
+    "bake_s": {
+     "512": 0.2356419563293457,
+     "2048": 5.552937030792236,
+     "1024": 1.56351900100708
+    },
+    "texel_por_mm": {
+     "frente(massas)": 1.1760144411382514,
+     "costas": 0.9320665540163261
+    }
+   },
+   "regra": "<= 8.0 MiB"
+  },
+  {
+   "item": "A2a",
+   "descricao": "Invent\u00e1rio preservado no caminho limpo",
+   "veredito": "PASSA",
+   "medido": {
+    "perdido": []
+   },
+   "regra": "fra\u00e7\u00e3o preservada = 1.0"
+  },
+  {
+   "item": "A2b",
+   "descricao": "Recall de perdas injetadas (shader, slot, morph, normal)",
+   "veredito": "PASSA",
+   "medido": {
+    "recall": 1.0,
+    "por_cenario": {
+     "limpo_assado": [],
+     "sem_bake": [
+      "materials:Detalhe_Rampa",
+      "materials:Pele_Procedural"
+     ],
+     "slot_nao_usado": [
+      "materials:Slot_Nao_Usado"
+     ],
+     "morph_desligado": [
+      "morphs:respira"
+     ],
+     "normais_nao_exportadas": [
+      "atributo:NORMAL (normais geradas no import)"
+     ],
+     "tudo_junto": [
+      "materials:Detalhe_Rampa",
+      "materials:Pele_Procedural",
+      "materials:Slot_Nao_Usado",
+      "morphs:respira",
+      "atributo:NORMAL (normais geradas no import)"
+     ]
+    }
+   },
+   "regra": "recall = 1.0"
+  },
+  {
+   "item": "A2c",
+   "descricao": "Render autorado vs exportado+importado (limpo)",
+   "veredito": "FALHA",
+   "medido": {
+    "max_local8": 18.3125,
+    "p99": 19.0,
+    "diagnostico_ss_igual": {
+     "max_local8": 2.9375,
+     "p99": 2.0
+    }
+   },
+   "regra": "max_local8 <= 3.0"
+  },
+  {
+   "item": "A3t",
+   "descricao": "Detalhe pequeno em textura (1024)",
+   "veredito": "PASSA",
+   "medido": {
+    "min_mm": 2.0,
+    "por_resolucao_min_mm": {
+     "256": 4.0,
+     "512": 3.0,
+     "1024": 2.0,
+     "2048": 2.0
+    }
+   },
+   "regra": "<= 4.0 mm"
+  },
+  {
+   "item": "A3g",
+   "descricao": "Detalhe pequeno geom\u00e9trico (grade 5 mm, pos16+oct16, LOD0)",
+   "veredito": "FALHA",
+   "medido": {
+    "min_mm": 16.0,
+    "por_config_min_mm": {
+     "tess_1.25mm/pos16+oct16": 4.0,
+     "tess_2.5mm/pos16+oct16": 8.0,
+     "tess_5mm/pos16+oct16": 16.0,
+     "tess_10mm/pos16+oct16": 32.0,
+     "tess_20mm/pos16+oct16": null,
+     "tess_5mm/pos8+oct16": 16.0,
+     "tess_5mm/pos16+snorm8": 16.0,
+     "tess_5mm/LOD1": 24.0,
+     "tess_5mm/LOD2": null,
+     "tess_2.5mm/LOD1": 8.0
+    }
+   },
+   "regra": "<= 8.0 mm"
+  },
+  {
+   "item": "A4",
+   "descricao": "Round-trip + poses extremas + morph",
+   "veredito": "PASSA",
+   "medido": {
+    "pior_max_local8": 0.5625,
+    "desvio_pesos": 3.336725740155089e-08,
+    "iguais": [
+     true,
+     true,
+     true
+    ]
+   },
+   "regra": "max_local8 <= 3.0, pesos <= 0.001"
+  },
+  {
+   "item": "B1a",
+   "descricao": "Silhueta independe da normal (mesma geometria)",
+   "veredito": "PASSA",
+   "medido": {
+    "min_iou": 1.0,
+    "iou_redonda_vs_prateleira": 0.9657557260458084
+   },
+   "regra": ">= 0.999"
+  },
+  {
+   "item": "B1b",
+   "descricao": "Redondeza recuperada na geometria-prateleira (t\u00e9cnica escolhida)",
+   "veredito": "PASSA",
+   "medido": {
+    "R": 0.9780123177583171,
+    "decomposicao": {
+     "geometria": 0.03557910507532135,
+     "normal": 0.9362104548617411,
+     "interacao": 0.02821044006293758
+    }
+   },
+   "regra": ">= 0.95"
+  },
+  {
+   "item": "B1c",
+   "descricao": "Fra\u00e7\u00e3o de plat\u00f4 na geometria-prateleira (t\u00e9cnica escolhida)",
+   "veredito": "PASSA",
+   "medido": {
+    "plato": 0.02892155198750806,
+    "decomposicao": {
+     "geometria": 0.006736558963379416,
+     "normal": 0.9515001462087668,
+     "interacao": 0.04176329482785379
+    }
+   },
+   "regra": "<= 0.05"
+  },
+  {
+   "item": "B2",
+   "descricao": "Transfer\u00eancia sob pose extrema e skinning (p95)",
+   "veredito": "PASSA",
+   "medido": {
+    "pior_p95": 5.659738217046576,
+    "por_pose": {
+     "repouso": {
+      "p95_deg": 0.0,
+      "max_deg": 8.537736462515939e-07
+     },
+     "flexao_45": {
+      "p95_deg": 8.537736462515939e-07,
+      "max_deg": 4.436338000413295e-06
+     },
+     "flexao_90": {
+      "p95_deg": 1.2074182697257333e-06,
+      "max_deg": 7.143182815269534e-06
+     },
+     "torcao_45": {
+      "p95_deg": 2.8490675849622207,
+      "max_deg": 7.80914514235623
+     },
+     "torcao_90": {
+      "p95_deg": 5.659738217046576,
+      "max_deg": 15.476785239683094
+     },
+     "extrema_combinada": {
+      "p95_deg": 4.9951969249025865,
+      "max_deg": 14.043542082269283
+     }
+    }
+   },
+   "regra": "<= 10\u00b0"
+  },
+  {
+   "item": "B3",
+   "descricao": "Sulco: suavizar sem apagar (t\u00e9cnica escolhida, G=0.01)",
+   "veredito": "FALHA",
+   "medido": {
+    "contraste_sulco_Cg": 0.08989389002081534,
+    "grad_lum_max_linha_central": 0.15488800046176743,
+    "vinco_profundidade": 0.0010988041758537292,
+    "vinco_igual_ao_suave": true,
+    "capsula_para_comparacao": {
+     "contraste_sulco_Cg": 0.10591808225048269,
+     "grad_lum_max_linha_central": 0.01610379391205846,
+     "vinco_profundidade": 0.0010988041758537292
+    }
+   },
+   "regra": "Cg em [0.05,0.2], grad<= 0.05, vinco inalterado"
+  },
+  {
+   "item": "B4-round",
+   "descricao": "Toon sobre forma redonda (t\u00e9cnica escolhida, geometria round)",
+   "veredito": "FALHA",
+   "medido": {
+    "ilhas": 6,
+    "serrilhado": 1.053864168618267,
+    "rachaduras": 0,
+    "bytes_extra": 0,
+    "diag_ilhas_>=4px": 2
+   },
+   "regra": "ilhas<=1, serrilhado<=1.15, rachaduras=0, bytes<=8"
+  },
+  {
+   "item": "B4-shelf",
+   "descricao": "Toon sobre forma redonda (t\u00e9cnica escolhida, geometria shelf)",
+   "veredito": "FALHA",
+   "medido": {
+    "ilhas": 4,
+    "serrilhado": 1.0317848410757946,
+    "rachaduras": 0,
+    "bytes_extra": 0,
+    "diag_ilhas_>=4px": 2
+   },
+   "regra": "ilhas<=1, serrilhado<=1.15, rachaduras=0, bytes<=8"
+  },
+  {
+   "item": "C1-smooth",
+   "descricao": "Normal 'smooth' sobrevive a exporta\u00e7\u00e3o+importa\u00e7\u00e3o (oct16) e LOD1",
+   "veredito": "PASSA",
+   "medido": {
+    "oct16": {
+     "p99_deg": 0.0026174823075056667,
+     "max_deg": 0.0033752973352260207,
+     "lum_max_err_255": 1.0,
+     "grad_lum_max_desvio_255_px": 0.5
+    },
+    "LOD1": {
+     "p95_deg": 3.5185399055480957,
+     "max_deg": 22.353832244873047
+    },
+    "snorm8": {
+     "p99_deg": 0.2998392523888309,
+     "max_deg": 0.36723035367157664,
+     "lum_max_err_255": 1.0,
+     "grad_lum_max_desvio_255_px": 1.0
+    },
+    "sem_normais": {
+     "p99_deg": 8.09994337957021,
+     "max_deg": 41.33882311808261,
+     "lum_max_err_255": 58.0
+    }
+   },
+   "regra": "p99<=0.1\u00b0, max<=0.5\u00b0, lum<=1/255, LOD1 p95<=5\u00b0"
+  },
+  {
+   "item": "C1-flat",
+   "descricao": "Normal 'flat' sobrevive a exporta\u00e7\u00e3o+importa\u00e7\u00e3o (oct16) e LOD1",
+   "veredito": "FALHA",
+   "medido": {
+    "oct16": {
+     "p99_deg": 0.002691291446536025,
+     "max_deg": 0.003496017415124511,
+     "lum_max_err_255": 11.0,
+     "grad_lum_max_desvio_255_px": 5.5
+    },
+    "LOD1": {
+     "p95_deg": 6.3897905349731445,
+     "max_deg": 13.030888557434082
+    },
+    "snorm8": {
+     "p99_deg": 0.30150607632932525,
+     "max_deg": 0.36722555077815283,
+     "lum_max_err_255": 1.0,
+     "grad_lum_max_desvio_255_px": 1.0
+    },
+    "sem_normais": {
+     "p99_deg": 0.002642364194684946,
+     "max_deg": 0.003440633645035915,
+     "lum_max_err_255": 11.0
+    }
+   },
+   "regra": "p99<=0.1\u00b0, max<=0.5\u00b0, lum<=1/255, LOD1 p95<=5\u00b0"
+  },
+  {
+   "item": "C1-transfer_sphere",
+   "descricao": "Normal 'transfer_sphere' sobrevive a exporta\u00e7\u00e3o+importa\u00e7\u00e3o (oct16) e LOD1",
+   "veredito": "PASSA",
+   "medido": {
+    "oct16": {
+     "p99_deg": 0.002621764131749595,
+     "max_deg": 0.003317324071750193,
+     "lum_max_err_255": 1.0,
+     "grad_lum_max_desvio_255_px": 0.5
+    },
+    "LOD1": {
+     "p95_deg": 0.7789505124092102,
+     "max_deg": 50.03010940551758
+    },
+    "snorm8": {
+     "p99_deg": 0.3002883318425181,
+     "max_deg": 0.37416323968298804,
+     "lum_max_err_255": 1.0,
+     "grad_lum_max_desvio_255_px": 1.0
+    },
+    "sem_normais": {
+     "p99_deg": 37.95763937719245,
+     "max_deg": 90.83147032025828,
+     "lum_max_err_255": 105.0
+    }
+   },
+   "regra": "p99<=0.1\u00b0, max<=0.5\u00b0, lum<=1/255, LOD1 p95<=5\u00b0"
+  },
+  {
+   "item": "C1-transfer_capsule",
+   "descricao": "Normal 'transfer_capsule' sobrevive a exporta\u00e7\u00e3o+importa\u00e7\u00e3o (oct16) e LOD1",
+   "veredito": "PASSA",
+   "medido": {
+    "oct16": {
+     "p99_deg": 0.002621862830590228,
+     "max_deg": 0.003317324071750193,
+     "lum_max_err_255": 1.0,
+     "grad_lum_max_desvio_255_px": 0.5
+    },
+    "LOD1": {
+     "p95_deg": 0.9550904631614685,
+     "max_deg": 10.348529815673828
+    },
+    "snorm8": {
+     "p99_deg": 0.29970844516387346,
+     "max_deg": 0.37416323968298804,
+     "lum_max_err_255": 1.0,
+     "grad_lum_max_desvio_255_px": 1.0
+    },
+    "sem_normais": {
+     "p99_deg": 46.415761432511914,
+     "max_deg": 77.5280295072357,
+     "lum_max_err_255": 108.0
+    }
+   },
+   "regra": "p99<=0.1\u00b0, max<=0.5\u00b0, lum<=1/255, LOD1 p95<=5\u00b0"
+  },
+  {
+   "item": "C1-region_sphere",
+   "descricao": "Normal 'region_sphere' sobrevive a exporta\u00e7\u00e3o+importa\u00e7\u00e3o (oct16) e LOD1",
+   "veredito": "FALHA",
+   "medido": {
+    "oct16": {
+     "p99_deg": 0.0026328027394397152,
+     "max_deg": 0.003367189959693441,
+     "lum_max_err_255": 1.0,
+     "grad_lum_max_desvio_255_px": 0.5
+    },
+    "LOD1": {
+     "p95_deg": 5.9403910636901855,
+     "max_deg": 27.53217124938965
+    },
+    "snorm8": {
+     "p99_deg": 0.30068304220409975,
+     "max_deg": 0.37416323968298804,
+     "lum_max_err_255": 1.0,
+     "grad_lum_max_desvio_255_px": 1.0
+    },
+    "sem_normais": {
+     "p99_deg": 23.466207924971293,
+     "max_deg": 41.33882311808261,
+     "lum_max_err_255": 64.0
+    }
+   },
+   "regra": "p99<=0.1\u00b0, max<=0.5\u00b0, lum<=1/255, LOD1 p95<=5\u00b0"
+  },
+  {
+   "item": "C2",
+   "descricao": "Verifica\u00e7\u00e3o detecta normal perdida/degradada; zero falso positivo",
+   "veredito": "PASSA",
+   "medido": {
+    "falsos_positivos": 0,
+    "ensaios_limpos": 20,
+    "min_rotacao": {
+     "qualquer": 0.5,
+     "vertice": 0.5,
+     "render": null
+    },
+    "min_fracao_perdida": {
+     "qualquer": 0.001,
+     "vertice": 0.001,
+     "render": 0.005
+    }
+   },
+   "regra": "FP=0, rota\u00e7\u00e3o<=1\u00b0, fra\u00e7\u00e3o<=1%"
+  },
+  {
+   "item": "C3",
+   "descricao": "Checklist \u00fanico execut\u00e1vel em um comando, com veredito por item",
+   "veredito": "PASSA",
+   "medido": {
+    "comando": "python3 sim/run_all.py",
+    "itens": 24
+   },
+   "regra": "existe e roda"
+  }
+ ]
+}

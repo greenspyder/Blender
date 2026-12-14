@@ -1,0 +1,106 @@
+{"ev": "proc_start", "t": 1797259940.1649458, "pid": 5084}
+{"ev": "imports_done", "t": 1797259943.1714861, "pid": 5084}
+{"ev": "plan_ready", "scan_s": 0.0048143863677978516, "orphans": [], "t": 1797259943.1764112, "pid": 5084}
+{"ev": "start", "front": "frente_00", "step": "1_antes_frente", "why": "sem registro", "t": 1797259943.2763991, "pid": 5084}
+{"ev": "end", "front": "frente_00", "step": "1_antes_frente", "dur": 7.577591896057129, "t": 1797259950.940088, "pid": 5084}
+{"ev": "start", "front": "frente_00", "step": "2_antes_tres_quartos", "why": "sem registro", "t": 1797259950.9661293, "pid": 5084}
+{"ev": "end", "front": "frente_00", "step": "2_antes_tres_quartos", "dur": 6.114455699920654, "t": 1797259957.1715426, "pid": 5084}
+{"ev": "start", "front": "frente_00", "step": "3_antes_lado", "why": "sem registro", "t": 1797259957.2620692, "pid": 5084}
+{"ev": "end", "front": "frente_00", "step": "3_antes_lado", "dur": 7.89709210395813, "t": 1797259965.2425745, "pid": 5084}
+{"ev": "start", "front": "frente_00", "step": "4_antes_costas", "why": "sem registro", "t": 1797259965.3515894, "pid": 5084}
+{"ev": "end", "front": "frente_00", "step": "4_antes_costas", "dur": 5.90280294418335, "t": 1797259971.354406, "pid": 5084}
+{"ev": "start", "front": "frente_00", "step": "5_depois_frente", "why": "sem registro", "t": 1797259971.4494338, "pid": 5084}
+{"ev": "end", "front": "frente_00", "step": "5_depois_frente", "dur": 10.525421380996704, "t": 1797259982.0517757, "pid": 5084}
+{"ev": "start", "front": "frente_00", "step": "6_depois_tres_quartos", "why": "sem registro", "t": 1797259982.1452215, "pid": 5084}
+{"ev": "end", "front": "frente_00", "step": "6_depois_tres_quartos", "dur": 10.73507308959961, "t": 1797259993.03682, "pid": 5084}
+{"ev": "start", "front": "frente_00", "step": "7_depois_lado", "why": "sem registro", "t": 1797259993.0631034, "pid": 5084}
+{"ev": "end", "front": "frente_00", "step": "7_depois_lado", "dur": 11.478840112686157, "t": 1797260004.572059, "pid": 5084}
+{"ev": "start", "front": "frente_00", "step": "8_mosaico", "why": "sem registro", "t": 1797260004.7496893, "pid": 5084}
+{"ev": "end", "front": "frente_00", "step": "8_mosaico", "dur": 0.6304628849029541, "t": 1797260005.4586787, "pid": 5084}
+{"ev": "front_done", "front": "frente_00", "t": 1797260005.5697947, "pid": 5084}
+{"ev": "start", "front": "frente_01", "step": "1_antes_frente", "why": "sem registro", "t": 1797260005.6490083, "pid": 5084}
+{"ev": "end", "front": "frente_01", "step": "1_antes_frente", "dur": 9.911535739898682, "t": 1797260015.654973, "pid": 5084}
+{"ev": "start", "front": "frente_01", "step": "2_antes_tres_quartos", "why": "sem registro", "t": 1797260015.7454896, "pid": 5084}
+{"ev": "end", "front": "frente_01", "step": "2_antes_tres_quartos", "dur": 9.492766380310059, "t": 1797260025.2713368, "pid": 5084}
+{"ev": "start", "front": "frente_01", "step": "3_antes_lado", "why": "sem registro", "t": 1797260025.3679972, "pid": 5084}
+{"ev": "end", "front": "frente_01", "step": "3_antes_lado", "dur": 11.872131824493408, "t": 1797260037.341731, "pid": 5084}
+{"ev": "start", "front": "frente_01", "step": "4_antes_costas", "why": "sem registro", "t": 1797260037.376087, "pid": 5084}
+{"ev": "end", "front": "frente_01", "step": "4_antes_costas", "dur": 13.574832439422607, "t": 1797260051.0400443, "pid": 5084}
+{"ev": "start", "front": "frente_01", "step": "5_depois_frente", "why": "sem registro", "t": 1797260051.1391222, "pid": 5084}
+{"ev": "end", "front": "frente_01", "step": "5_depois_frente", "dur": 8.097929239273071, "t": 1797260059.2637734, "pid": 5084}
+{"ev": "start", "front": "frente_01", "step": "6_depois_tres_quartos", "why": "sem registro", "t": 1797260059.3663301, "pid": 5084}
+{"ev": "end", "front": "frente_01", "step": "6_depois_tres_quartos", "dur": 12.591509342193604, "t": 1797260071.978919, "pid": 5084}
+{"ev": "start", "front": "frente_01", "step": "7_depois_lado", "why": "sem registro", "t": 1797260072.0522437, "pid": 5084}
+{"ev": "end", "front": "frente_01", "step": "7_depois_lado", "dur": 14.82798171043396, "t": 1797260086.9731662, "pid": 5084}
+{"ev": "start", "front": "frente_01", "step": "8_mosaico", "why": "sem registro", "t": 1797260087.236782, "pid": 5084}
+{"ev": "end", "front": "frente_01", "step": "8_mosaico", "dur": 0.5142214298248291, "t": 1797260087.85204, "pid": 5084}
+{"ev": "front_done", "front": "frente_01", "t": 1797260087.956002, "pid": 5084}
+{"ev": "start", "front": "frente_02", "step": "1_antes_frente", "why": "sem registro", "t": 1797260088.0438273, "pid": 5084}
+{"ev": "end", "front": "frente_02", "step": "1_antes_frente", "dur": 17.328704595565796, "t": 1797260105.5653682, "pid": 5084}
+{"ev": "start", "front": "frente_02", "step": "2_antes_tres_quartos", "why": "sem registro", "t": 1797260105.836856, "pid": 5084}
+{"ev": "end", "front": "frente_02", "step": "2_antes_tres_quartos", "dur": 11.820174217224121, "t": 1797260117.7642984, "pid": 5084}
+{"ev": "start", "front": "frente_02", "step": "3_antes_lado", "why": "sem registro", "t": 1797260117.8568072, "pid": 5084}
+{"ev": "end", "front": "frente_02", "step": "3_antes_lado", "dur": 11.215085506439209, "t": 1797260129.160044, "pid": 5084}
+{"ev": "start", "front": "frente_02", "step": "4_antes_costas", "why": "sem registro", "t": 1797260129.2615557, "pid": 5084}
+{"ev": "end", "front": "frente_02", "step": "4_antes_costas", "dur": 13.195472955703735, "t": 1797260142.5555494, "pid": 5084}
+{"ev": "start", "front": "frente_02", "step": "5_depois_frente", "why": "sem registro", "t": 1797260142.6368804, "pid": 5084}
+{"ev": "end", "front": "frente_02", "step": "5_depois_frente", "dur": 12.826209545135498, "t": 1797260155.570759, "pid": 5084}
+{"ev": "start", "front": "frente_02", "step": "6_depois_tres_quartos", "why": "sem registro", "t": 1797260155.7402167, "pid": 5084}
+{"ev": "end", "front": "frente_02", "step": "6_depois_tres_quartos", "dur": 15.797037363052368, "t": 1797260171.6393976, "pid": 5084}
+{"ev": "start", "front": "frente_02", "step": "7_depois_lado", "why": "sem registro", "t": 1797260171.7443655, "pid": 5084}
+{"ev": "end", "front": "frente_02", "step": "7_depois_lado", "dur": 8.129769086837769, "t": 1797260179.966361, "pid": 5084}
+{"ev": "start", "front": "frente_02", "step": "8_mosaico", "why": "sem registro", "t": 1797260180.1403515, "pid": 5084}
+{"ev": "end", "front": "frente_02", "step": "8_mosaico", "dur": 0.7111105918884277, "t": 1797260180.874278, "pid": 5084}
+{"ev": "front_done", "front": "frente_02", "t": 1797260180.972983, "pid": 5084}
+{"ev": "start", "front": "frente_03", "step": "1_antes_frente", "why": "sem registro", "t": 1797260181.066018, "pid": 5084}
+{"ev": "end", "front": "frente_03", "step": "1_antes_frente", "dur": 11.186719179153442, "t": 1797260192.3555467, "pid": 5084}
+{"ev": "start", "front": "frente_03", "step": "2_antes_tres_quartos", "why": "sem registro", "t": 1797260192.4368439, "pid": 5084}
+{"ev": "end", "front": "frente_03", "step": "2_antes_tres_quartos", "dur": 6.236317157745361, "t": 1797260198.7770665, "pid": 5084}
+{"ev": "start", "front": "frente_03", "step": "3_antes_lado", "why": "sem registro", "t": 1797260198.877112, "pid": 5084}
+{"ev": "end", "front": "frente_03", "step": "3_antes_lado", "dur": 9.489792585372925, "t": 1797260208.439058, "pid": 5084}
+{"ev": "start", "front": "frente_03", "step": "4_antes_costas", "why": "sem registro", "t": 1797260208.4669564, "pid": 5084}
+{"ev": "end", "front": "frente_03", "step": "4_antes_costas", "dur": 13.306695938110352, "t": 1797260221.9403672, "pid": 5084}
+{"ev": "start", "front": "frente_03", "step": "5_depois_frente", "why": "sem registro", "t": 1797260221.9761758, "pid": 5084}
+{"ev": "end", "front": "frente_03", "step": "5_depois_frente", "dur": 7.994137525558472, "t": 1797260230.064061, "pid": 5084}
+{"ev": "start", "front": "frente_03", "step": "6_depois_tres_quartos", "why": "sem registro", "t": 1797260230.1501584, "pid": 5084}
+{"ev": "end", "front": "frente_03", "step": "6_depois_tres_quartos", "dur": 7.397677659988403, "t": 1797260237.6412098, "pid": 5084}
+{"ev": "start", "front": "frente_03", "step": "7_depois_lado", "why": "sem registro", "t": 1797260237.772022, "pid": 5084}
+{"ev": "end", "front": "frente_03", "step": "7_depois_lado", "dur": 11.584112882614136, "t": 1797260249.438985, "pid": 5084}
+{"ev": "start", "front": "frente_03", "step": "8_mosaico", "why": "sem registro", "t": 1797260249.4749966, "pid": 5084}
+{"ev": "end", "front": "frente_03", "step": "8_mosaico", "dur": 0.5918645858764648, "t": 1797260250.172273, "pid": 5084}
+{"ev": "front_done", "front": "frente_03", "t": 1797260250.3646023, "pid": 5084}
+{"ev": "start", "front": "frente_04", "step": "1_antes_frente", "why": "sem registro", "t": 1797260250.4580212, "pid": 5084}
+{"ev": "end", "front": "frente_04", "step": "1_antes_frente", "dur": 5.993990421295166, "t": 1797260256.549018, "pid": 5084}
+{"ev": "start", "front": "frente_04", "step": "2_antes_tres_quartos", "why": "sem registro", "t": 1797260256.639136, "pid": 5084}
+{"ev": "end", "front": "frente_04", "step": "2_antes_tres_quartos", "dur": 14.438026905059814, "t": 1797260271.1772032, "pid": 5084}
+{"ev": "start", "front": "frente_04", "step": "3_antes_lado", "why": "sem registro", "t": 1797260271.2745016, "pid": 5084}
+{"ev": "end", "front": "frente_04", "step": "3_antes_lado", "dur": 10.885925531387329, "t": 1797260282.2602148, "pid": 5084}
+{"ev": "start", "front": "frente_04", "step": "4_antes_costas", "why": "sem registro", "t": 1797260282.3622506, "pid": 5084}
+{"ev": "end", "front": "frente_04", "step": "4_antes_costas", "dur": 9.30974817276001, "t": 1797260291.8792608, "pid": 5084}
+{"ev": "start", "front": "frente_04", "step": "5_depois_frente", "why": "sem registro", "t": 1797260292.1368215, "pid": 5084}
+{"ev": "end", "front": "frente_04", "step": "5_depois_frente", "dur": 16.83869242668152, "t": 1797260309.0683181, "pid": 5084}
+{"ev": "start", "front": "frente_04", "step": "6_depois_tres_quartos", "why": "sem registro", "t": 1797260309.1629937, "pid": 5084}
+{"ev": "end", "front": "frente_04", "step": "6_depois_tres_quartos", "dur": 7.879887819290161, "t": 1797260317.0779934, "pid": 5084}
+{"ev": "start", "front": "frente_04", "step": "7_depois_lado", "why": "sem registro", "t": 1797260317.160149, "pid": 5084}
+{"ev": "end", "front": "frente_04", "step": "7_depois_lado", "dur": 16.6142897605896, "t": 1797260333.8607132, "pid": 5084}
+{"ev": "start", "front": "frente_04", "step": "8_mosaico", "why": "sem registro", "t": 1797260333.9868386, "pid": 5084}
+{"ev": "end", "front": "frente_04", "step": "8_mosaico", "dur": 1.2596557140350342, "t": 1797260335.3787527, "pid": 5084}
+{"ev": "front_done", "front": "frente_04", "t": 1797260335.6387944, "pid": 5084}
+{"ev": "start", "front": "frente_05", "step": "1_antes_frente", "why": "sem registro", "t": 1797260335.6700132, "pid": 5084}
+{"ev": "end", "front": "frente_05", "step": "1_antes_frente", "dur": 20.38910984992981, "t": 1797260356.1392407, "pid": 5084}
+{"ev": "start", "front": "frente_05", "step": "2_antes_tres_quartos", "why": "sem registro", "t": 1797260356.1739821, "pid": 5084}
+{"ev": "end", "front": "frente_05", "step": "2_antes_tres_quartos", "dur": 7.87850284576416, "t": 1797260364.1626856, "pid": 5084}
+{"ev": "start", "front": "frente_05", "step": "3_antes_lado", "why": "sem registro", "t": 1797260364.2367806, "pid": 5084}
+{"ev": "end", "front": "frente_05", "step": "3_antes_lado", "dur": 6.515954256057739, "t": 1797260370.8500392, "pid": 5084}
+{"ev": "start", "front": "frente_05", "step": "4_antes_costas", "why": "sem registro", "t": 1797260370.8762717, "pid": 5084}
+{"ev": "end", "front": "frente_05", "step": "4_antes_costas", "dur": 12.008408308029175, "t": 1797260382.987024, "pid": 5084}
+{"ev": "start", "front": "frente_05", "step": "5_depois_frente", "why": "sem registro", "t": 1797260383.0664046, "pid": 5084}
+{"ev": "end", "front": "frente_05", "step": "5_depois_frente", "dur": 9.613791704177856, "t": 1797260392.7581122, "pid": 5084}
+{"ev": "start", "front": "frente_05", "step": "6_depois_tres_quartos", "why": "sem registro", "t": 1797260392.787505, "pid": 5084}
+{"ev": "end", "front": "frente_05", "step": "6_depois_tres_quartos", "dur": 17.692081451416016, "t": 1797260410.5607307, "pid": 5084}
+{"ev": "start", "front": "frente_05", "step": "7_depois_lado", "why": "sem registro", "t": 1797260410.654101, "pid": 5084}
+{"ev": "end", "front": "frente_05", "step": "7_depois_lado", "dur": 15.716251611709595, "t": 1797260426.4670181, "pid": 5084}
+{"ev": "start", "front": "frente_05", "step": "8_mosaico", "why": "sem registro", "t": 1797260426.674201, "pid": 5084}
+{"ev": "end", "front": "frente_05", "step": "8_mosaico", "dur": 1.065110683441162, "t": 1797260427.83906, "pid": 5084}
+{"ev": "front_done", "front": "frente_05", "t": 1797260427.9591398, "pid": 5084}
+{"ev": "worker_exit", "result": {"frente_00": "concluida", "frente_01": "concluida", "frente_02": "concluida", "frente_03": "concluida", "frente_04": "concluida", "frente_05": "concluida"}, "t": 1797260427.9593587, "pid": 5084}

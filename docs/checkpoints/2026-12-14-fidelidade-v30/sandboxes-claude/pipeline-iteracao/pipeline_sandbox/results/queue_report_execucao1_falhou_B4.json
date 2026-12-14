@@ -1,0 +1,159 @@
+{
+ "loadavg_inicio": [
+  0.1201171875,
+  0.36865234375,
+  0.20068359375
+ ],
+ "nota": "motor sint\u00e9tico; partida a frio SIMULADA",
+ "cold_1.5": {
+  "fila": {
+   "makespan_s": 36.28502321243286,
+   "vazao_pedidos_por_s": 2.2047663999451004,
+   "pedidos": 80,
+   "renders_reais": 64,
+   "cache_hits": 0,
+   "coalescidos": 16,
+   "espera_p50_s": 17.61330509185791,
+   "espera_p95_s": 35.82999086380005,
+   "espera_humano_p95_s": 7.19103479385376,
+   "espera_normal_p95_s": 36.271607875823975,
+   "onde_o_tempo_vai_s": {
+    "partida_a_frio": 1.686457872390747,
+    "render": 34.11908531188965,
+    "sobrecarga_fila_png_ociosidade": 0.4794800281524658
+   },
+   "partidas_a_frio": 1,
+   "B1_sobreposicoes_lock": 0,
+   "posses_lock": 1,
+   "loadavg": [
+    0.50537109375,
+    0.43408203125,
+    0.22998046875
+   ]
+  },
+  "informal": {
+   "makespan_s": 71.77091860771179,
+   "vazao_pedidos_por_s": 1.1146576016013816,
+   "pedidos": 80,
+   "renders_reais": 80,
+   "espera_p50_s": 38.951314210891724,
+   "espera_p95_s": 68.07533049583435,
+   "espera_humano_p95_s": 29.418701648712158,
+   "espera_normal_p95_s": 70.04249262809753,
+   "onde_o_tempo_vai_s": {
+    "partida_a_frio": 30.012621879577637,
+    "render": 39.9334192276001,
+    "sobrecarga_processos_lock": 1.8248775005340576
+   },
+   "partidas_a_frio": 20,
+   "B1_sobreposicoes_lock": 0,
+   "posses_lock": 20,
+   "loadavg": [
+    1.04736328125,
+    0.7216796875,
+    0.35595703125
+   ]
+  },
+  "razao_makespan": 0.5055672118502609
+ },
+ "B5": {
+  "chaves_ref": 4,
+  "pedidos_ref": 20,
+  "renders_reais_por_chave": {
+   "b10ee9849c8d6b80f5ab5acd5c41668a": 1,
+   "b4e1e6c630239f924d740c495cdf2721": 1,
+   "b4d3e1d9334cffe781b5c13ac08d71e3": 1,
+   "fe18532ad388b04758df641dc5c1d17b": 1
+  },
+  "hash_unico_por_chave": true,
+  "ressubmissao_cache_hit": true,
+  "ressubmissao_mesmo_hash": true
+ },
+ "B7_metricas_completas": true,
+ "cold_0.3": {
+  "fila": {
+   "makespan_s": 30.29093360900879,
+   "vazao_pedidos_por_s": 2.641054284844073,
+   "pedidos": 80,
+   "renders_reais": 64,
+   "cache_hits": 0,
+   "coalescidos": 16,
+   "espera_p50_s": 13.378742456436157,
+   "espera_p95_s": 29.83446741104126,
+   "espera_humano_p95_s": 4.999963045120239,
+   "espera_normal_p95_s": 30.282613277435303,
+   "onde_o_tempo_vai_s": {
+    "partida_a_frio": 0.44640040397644043,
+    "render": 29.485530614852905,
+    "sobrecarga_fila_png_ociosidade": 0.35900259017944336
+   },
+   "partidas_a_frio": 1,
+   "B1_sobreposicoes_lock": 0,
+   "posses_lock": 1,
+   "loadavg": [
+    0.97900390625,
+    0.73876953125,
+    0.3759765625
+   ]
+  },
+  "informal": {
+   "makespan_s": 46.586214542388916,
+   "vazao_pedidos_por_s": 1.7172462022474009,
+   "pedidos": 80,
+   "renders_reais": 80,
+   "espera_p50_s": 24.174583673477173,
+   "espera_p95_s": 43.698710680007935,
+   "espera_humano_p95_s": 34.14401960372925,
+   "espera_normal_p95_s": 44.51035404205322,
+   "onde_o_tempo_vai_s": {
+    "partida_a_frio": 6.012848615646362,
+    "render": 39.05076766014099,
+    "sobrecarga_processos_lock": 1.5225982666015625
+   },
+   "partidas_a_frio": 20,
+   "B1_sobreposicoes_lock": 0,
+   "posses_lock": 20,
+   "loadavg": [
+    0.87353515625,
+    0.74951171875,
+    0.3984375
+   ]
+  },
+  "razao_makespan": 0.6502123837824813
+ },
+ "B3": {
+  "ultimo_baixa_t": 13.633081436157227,
+  "inundadora_60pct_t": 22.774036645889282,
+  "inundadora_fim_t": 30.778031826019287,
+  "espera_max_baixa_s": 13.100607872009277
+ },
+ "B4": {
+  "cancelados_ou_obsoletos": 12,
+  "renderizados_mesmo_cancelados": [
+   "c09-36b7b047f5",
+   "c08-afdf258a6a",
+   "c07-ff5dbcd9a1"
+  ],
+  "demais_concluidos": 12,
+  "demais_total": 12,
+  "motivos": [
+   "",
+   "cancelado pela frente",
+   "obsoleto (substitu\u00eddo por c06-47388a6641)"
+  ]
+ },
+ "loadavg_fim": [
+  0.8681640625,
+  0.76953125,
+  0.42333984375
+ ],
+ "veredito": {
+  "B1": true,
+  "B2": true,
+  "B3": true,
+  "B4": false,
+  "B5": true,
+  "B6": true,
+  "B7": true
+ }
+}

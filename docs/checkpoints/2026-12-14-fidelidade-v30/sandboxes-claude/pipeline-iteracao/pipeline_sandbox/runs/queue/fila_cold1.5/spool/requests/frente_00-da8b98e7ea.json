@@ -1,0 +1,1 @@
+{"id": "frente_00-da8b98e7ea", "front": "frente_00", "scene": {"pose": {"arm_raise": 88, "arm_fwd": 0, "elbow": 0, "hip_flex": 0, "knee": 0, "arm_raise_r": null}, "segment_scale": {"coxa_e": 1.0}}, "camera": {"yaw": 0.0, "elev": 5.0}, "resolution": 256, "priority": 50, "awaiting_human": true, "supersede_key": null, "submitted_at": 1797261669.3567672}

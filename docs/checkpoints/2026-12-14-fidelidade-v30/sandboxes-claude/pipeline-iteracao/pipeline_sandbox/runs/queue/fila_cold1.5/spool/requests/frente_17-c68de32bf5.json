@@ -1,0 +1,1 @@
+{"id": "frente_17-c68de32bf5", "front": "frente_17", "scene": {"pose": {"arm_raise": 8, "arm_fwd": 10, "elbow": 20, "hip_flex": 5, "knee": 6}, "segment_scale": {"coxa_e": 1.17}}, "camera": {"yaw": 45.0, "elev": 5.0}, "resolution": 256, "priority": 50, "awaiting_human": false, "supersede_key": null, "submitted_at": 1797261669.7667167}

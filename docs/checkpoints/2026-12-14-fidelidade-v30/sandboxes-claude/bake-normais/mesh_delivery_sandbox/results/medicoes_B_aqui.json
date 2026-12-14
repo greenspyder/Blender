@@ -1,0 +1,467 @@
+{
+ "proxies": [
+  {
+   "centro": [
+    -0.055000411802232294,
+    0.6397262470846681,
+    0.06902115334534699
+   ],
+   "raio": 0.08625242135250664
+  },
+  {
+   "centro": [
+    0.055000411802227825,
+    0.6397262470846681,
+    0.0690211533453462
+   ],
+   "raio": 0.08625242135250889
+  }
+ ],
+ "B1": {
+  "tabela": {
+   "round/smooth": {
+    "roundness_R": 0.8497247864298847,
+    "plateau_fraction": 0.029615413562128396
+   },
+   "round/flat": {
+    "roundness_R": 0.8463074916065458,
+    "plateau_fraction": 0.392521254984576
+   },
+   "round/transfer_sphere": {
+    "roundness_R": 1.0,
+    "plateau_fraction": 0.01580658268996343
+   },
+   "round/transfer_capsule": {
+    "roundness_R": 0.9326392565366747,
+    "plateau_fraction": 0.06286402892147018
+   },
+   "round/region_sphere": {
+    "roundness_R": 0.9826441705767472,
+    "plateau_fraction": 0.020656378354667625
+   },
+   "shelf/smooth": {
+    "roundness_R": 0.8011627435343317,
+    "plateau_fraction": 0.13713206046141607
+   },
+   "shelf/flat": {
+    "roundness_R": 0.7727588038416449,
+    "plateau_fraction": 0.33426248548199766
+   },
+   "shelf/transfer_sphere": {
+    "roundness_R": 0.9889969807628529,
+    "plateau_fraction": 0.031197847484758692
+   },
+   "shelf/transfer_capsule": {
+    "roundness_R": 0.9204768711887212,
+    "plateau_fraction": 0.09668094946609536
+   },
+   "shelf/region_sphere": {
+    "roundness_R": 0.9780123177583262,
+    "plateau_fraction": 0.02892155198750806
+   }
+  },
+  "silhueta_iou_mesma_geometria": {
+   "round": {
+    "smooth": 1.0,
+    "flat": 1.0,
+    "transfer_sphere": 1.0,
+    "transfer_capsule": 1.0,
+    "region_sphere": 1.0
+   },
+   "shelf": {
+    "smooth": 1.0,
+    "flat": 1.0,
+    "transfer_sphere": 1.0,
+    "transfer_capsule": 1.0,
+    "region_sphere": 1.0
+   }
+  },
+  "silhueta_iou_round_vs_shelf": 0.9657557260458084,
+  "decomposicao_R_soma_quadrados": {
+   "geometria": 0.03557910507534043,
+   "normal": 0.9362104548617448,
+   "interacao": 0.02821044006291473
+  },
+  "decomposicao_plato_soma_quadrados": {
+   "geometria": 0.006736558963379416,
+   "normal": 0.9515001462087668,
+   "interacao": 0.04176329482785379
+  }
+ },
+ "B2": {
+  "repouso": {
+   "transfer_at_rest_then_LBS": {
+    "p95_deg": 0.0,
+    "max_deg": 1.2074182697257333e-06
+   },
+   "runtime_proxy_do_osso": {
+    "p95_deg": 0.0,
+    "max_deg": 1.7075472925031877e-06
+   },
+   "recalculo_suave_posado (perde a edicao)": {
+    "p95_deg": 25.887848276574342,
+    "max_deg": 27.17542649198108
+   }
+  },
+  "flexao_45": {
+   "transfer_at_rest_then_LBS": {
+    "p95_deg": 8.537736462515939e-07,
+    "max_deg": 4.436338000413295e-06
+   },
+   "runtime_proxy_do_osso": {
+    "p95_deg": 0.0,
+    "max_deg": 4.353408482428141e-06
+   },
+   "recalculo_suave_posado (perde a edicao)": {
+    "p95_deg": 25.887847872352147,
+    "max_deg": 27.175426491981426
+   }
+  },
+  "flexao_90": {
+   "transfer_at_rest_then_LBS": {
+    "p95_deg": 8.537736462515939e-07,
+    "max_deg": 7.091976543484069e-06
+   },
+   "runtime_proxy_do_osso": {
+    "p95_deg": 8.537736462515939e-07,
+    "max_deg": 7.040397847728103e-06
+   },
+   "recalculo_suave_posado (perde a edicao)": {
+    "p95_deg": 25.88784775915727,
+    "max_deg": 27.175426491981536
+   }
+  },
+  "torcao_45": {
+   "transfer_at_rest_then_LBS": {
+    "p95_deg": 2.8490675849623806,
+    "max_deg": 7.809145142356228
+   },
+   "runtime_proxy_do_osso": {
+    "p95_deg": 2.047839261992637,
+    "max_deg": 7.695173421320589
+   },
+   "recalculo_suave_posado (perde a edicao)": {
+    "p95_deg": 25.63837145614674,
+    "max_deg": 28.041865568096814
+   }
+  },
+  "torcao_90": {
+   "transfer_at_rest_then_LBS": {
+    "p95_deg": 5.65973821704656,
+    "max_deg": 15.47678523968307
+   },
+   "runtime_proxy_do_osso": {
+    "p95_deg": 4.10081483420077,
+    "max_deg": 15.432528959172275
+   },
+   "recalculo_suave_posado (perde a edicao)": {
+    "p95_deg": 25.28299350746311,
+    "max_deg": 27.22876773167448
+   }
+  },
+  "extrema_combinada": {
+   "transfer_at_rest_then_LBS": {
+    "p95_deg": 4.995196924902697,
+    "max_deg": 14.043542082269283
+   },
+   "runtime_proxy_do_osso": {
+    "p95_deg": 3.5891706487838166,
+    "max_deg": 13.966703753309126
+   },
+   "recalculo_suave_posado (perde a edicao)": {
+    "p95_deg": 25.378915847167775,
+    "max_deg": 27.330196635635488
+   }
+  }
+ },
+ "B3": {
+  "G=0.0/smooth": {
+   "contraste_sulco_Cg": 0.06410738244353086,
+   "grad_lum_max_linha_central": 0.09045432291208699,
+   "vinco_profundidade": 0.0006248503923416138
+  },
+  "G=0.0/transfer_sphere": {
+   "contraste_sulco_Cg": 0.3064088088610247,
+   "grad_lum_max_linha_central": 0.2391195474079701,
+   "vinco_profundidade": 0.0006248503923416138
+  },
+  "G=0.0/transfer_capsule": {
+   "contraste_sulco_Cg": 0.07468986805697858,
+   "grad_lum_max_linha_central": 0.008522207448523389,
+   "vinco_profundidade": 0.0006248503923416138
+  },
+  "G=0.0/region_sphere(faixa=0.03)": {
+   "contraste_sulco_Cg": 0.06154484785041917,
+   "grad_lum_max_linha_central": 0.13769320104598964,
+   "vinco_profundidade": 0.0006248503923416138
+  },
+  "G=0.0/region_sphere(faixa=0.06)": {
+   "contraste_sulco_Cg": 0.029822736253521522,
+   "grad_lum_max_linha_central": 0.10965110603396577,
+   "vinco_profundidade": 0.0006248503923416138
+  },
+  "G=0.0/region_sphere(faixa=0.1)": {
+   "contraste_sulco_Cg": 0.00459016972095029,
+   "grad_lum_max_linha_central": 0.09453422488093738,
+   "vinco_profundidade": 0.0006248503923416138
+  },
+  "G=0.005/smooth": {
+   "contraste_sulco_Cg": 0.11770340157521961,
+   "grad_lum_max_linha_central": 0.12468300831403095,
+   "vinco_profundidade": 0.0008579269051551819
+  },
+  "G=0.005/transfer_sphere": {
+   "contraste_sulco_Cg": 0.328252468768147,
+   "grad_lum_max_linha_central": 0.26128342309834,
+   "vinco_profundidade": 0.0008579269051551819
+  },
+  "G=0.005/transfer_capsule": {
+   "contraste_sulco_Cg": 0.08981833510621275,
+   "grad_lum_max_linha_central": 0.012159456581673056,
+   "vinco_profundidade": 0.0008579269051551819
+  },
+  "G=0.005/region_sphere(faixa=0.03)": {
+   "contraste_sulco_Cg": 0.08098608953420162,
+   "grad_lum_max_linha_central": 0.15641203009103255,
+   "vinco_profundidade": 0.0008579269051551819
+  },
+  "G=0.005/region_sphere(faixa=0.06)": {
+   "contraste_sulco_Cg": 0.06063031257060596,
+   "grad_lum_max_linha_central": 0.1326705841716207,
+   "vinco_profundidade": 0.0008579269051551819
+  },
+  "G=0.005/region_sphere(faixa=0.1)": {
+   "contraste_sulco_Cg": 0.04658782841215653,
+   "grad_lum_max_linha_central": 0.12173148585603699,
+   "vinco_profundidade": 0.0008579269051551819
+  },
+  "G=0.01/smooth": {
+   "contraste_sulco_Cg": 0.1696319062693299,
+   "grad_lum_max_linha_central": 0.15747314726851414,
+   "vinco_profundidade": 0.0010988041758537292
+  },
+  "G=0.01/transfer_sphere": {
+   "contraste_sulco_Cg": 0.3510581666558438,
+   "grad_lum_max_linha_central": 0.28618846024075795,
+   "vinco_profundidade": 0.0010988041758537292
+  },
+  "G=0.01/transfer_capsule": {
+   "contraste_sulco_Cg": 0.10591808225048462,
+   "grad_lum_max_linha_central": 0.016103793912058406,
+   "vinco_profundidade": 0.0010988041758537292
+  },
+  "G=0.01/region_sphere(faixa=0.03)": {
+   "contraste_sulco_Cg": 0.10002432695191281,
+   "grad_lum_max_linha_central": 0.1750844249467281,
+   "vinco_profundidade": 0.0010988041758537292
+  },
+  "G=0.01/region_sphere(faixa=0.06)": {
+   "contraste_sulco_Cg": 0.08989389002081534,
+   "grad_lum_max_linha_central": 0.15488800046176743,
+   "vinco_profundidade": 0.0010988041758537292
+  },
+  "G=0.01/region_sphere(faixa=0.1)": {
+   "contraste_sulco_Cg": 0.0868416050087968,
+   "grad_lum_max_linha_central": 0.14834514590730918,
+   "vinco_profundidade": 0.0010988041758537292
+  },
+  "G=0.02/smooth": {
+   "contraste_sulco_Cg": 0.2594521729439965,
+   "grad_lum_max_linha_central": 0.20916827133839877,
+   "vinco_profundidade": 0.0016064271330833435
+  },
+  "G=0.02/transfer_sphere": {
+   "contraste_sulco_Cg": 0.39941521335734026,
+   "grad_lum_max_linha_central": 0.3453919368197059,
+   "vinco_profundidade": 0.0016064271330833435
+  },
+  "G=0.02/transfer_capsule": {
+   "contraste_sulco_Cg": 0.14156200709501768,
+   "grad_lum_max_linha_central": 0.02554456119475773,
+   "vinco_profundidade": 0.0016064271330833435
+  },
+  "G=0.02/region_sphere(faixa=0.03)": {
+   "contraste_sulco_Cg": 0.13873516610402628,
+   "grad_lum_max_linha_central": 0.2143325449775882,
+   "vinco_profundidade": 0.0016064271330833435
+  },
+  "G=0.02/region_sphere(faixa=0.06)": {
+   "contraste_sulco_Cg": 0.14135075151190105,
+   "grad_lum_max_linha_central": 0.1971020850714557,
+   "vinco_profundidade": 0.0016064271330833435
+  },
+  "G=0.02/region_sphere(faixa=0.1)": {
+   "contraste_sulco_Cg": 0.15562556725703575,
+   "grad_lum_max_linha_central": 0.19307844281477166,
+   "vinco_profundidade": 0.0016064271330833435
+  }
+ },
+ "B4": {
+  "round/smooth": {
+   "2_bandas": {
+    "max_ilhas_por_banda_por_massa": 1,
+    "diag_max_ilhas_ignorando_<4px (nao_e_criterio)": 1,
+    "perimetro_px": 457,
+    "serrilhado_rel_ref": 1.0316027088036117
+   },
+   "3_bandas": {
+    "max_ilhas_por_banda_por_massa": 2,
+    "diag_max_ilhas_ignorando_<4px (nao_e_criterio)": 2,
+    "perimetro_px": 854,
+    "serrilhado_rel_ref": 1.0
+   },
+   "rachaduras_contorno_vertices": 0,
+   "bytes_extra_por_vertice": 0
+  },
+  "round/flat": {
+   "2_bandas": {
+    "max_ilhas_por_banda_por_massa": 2,
+    "diag_max_ilhas_ignorando_<4px (nao_e_criterio)": 2,
+    "perimetro_px": 498,
+    "serrilhado_rel_ref": 1.1241534988713318
+   },
+   "3_bandas": {
+    "max_ilhas_por_banda_por_massa": 3,
+    "diag_max_ilhas_ignorando_<4px (nao_e_criterio)": 3,
+    "perimetro_px": 927,
+    "serrilhado_rel_ref": 1.085480093676815
+   },
+   "rachaduras_contorno_vertices": 18624,
+   "bytes_extra_por_vertice": 4
+  },
+  "round/transfer_sphere": {
+   "2_bandas": {
+    "max_ilhas_por_banda_por_massa": 2,
+    "diag_max_ilhas_ignorando_<4px (nao_e_criterio)": 1,
+    "perimetro_px": 443,
+    "serrilhado_rel_ref": 1.0
+   },
+   "3_bandas": {
+    "max_ilhas_por_banda_por_massa": 4,
+    "diag_max_ilhas_ignorando_<4px (nao_e_criterio)": 2,
+    "perimetro_px": 854,
+    "serrilhado_rel_ref": 1.0
+   },
+   "rachaduras_contorno_vertices": 0,
+   "bytes_extra_por_vertice": 0
+  },
+  "round/transfer_capsule": {
+   "2_bandas": {
+    "max_ilhas_por_banda_por_massa": 2,
+    "diag_max_ilhas_ignorando_<4px (nao_e_criterio)": 1,
+    "perimetro_px": 353,
+    "serrilhado_rel_ref": 0.7968397291196389
+   },
+   "3_bandas": {
+    "max_ilhas_por_banda_por_massa": 2,
+    "diag_max_ilhas_ignorando_<4px (nao_e_criterio)": 1,
+    "perimetro_px": 682,
+    "serrilhado_rel_ref": 0.7985948477751756
+   },
+   "rachaduras_contorno_vertices": 0,
+   "bytes_extra_por_vertice": 0
+  },
+  "round/region_sphere": {
+   "2_bandas": {
+    "max_ilhas_por_banda_por_massa": 2,
+    "diag_max_ilhas_ignorando_<4px (nao_e_criterio)": 1,
+    "perimetro_px": 447,
+    "serrilhado_rel_ref": 1.0090293453724606
+   },
+   "3_bandas": {
+    "max_ilhas_por_banda_por_massa": 6,
+    "diag_max_ilhas_ignorando_<4px (nao_e_criterio)": 2,
+    "perimetro_px": 900,
+    "serrilhado_rel_ref": 1.053864168618267
+   },
+   "rachaduras_contorno_vertices": 0,
+   "bytes_extra_por_vertice": 0
+  },
+  "shelf/smooth": {
+   "2_bandas": {
+    "max_ilhas_por_banda_por_massa": 2,
+    "diag_max_ilhas_ignorando_<4px (nao_e_criterio)": 2,
+    "perimetro_px": 592,
+    "serrilhado_rel_ref": 1.494949494949495
+   },
+   "3_bandas": {
+    "max_ilhas_por_banda_por_massa": 2,
+    "diag_max_ilhas_ignorando_<4px (nao_e_criterio)": 2,
+    "perimetro_px": 992,
+    "serrilhado_rel_ref": 1.2127139364303179
+   },
+   "rachaduras_contorno_vertices": 0,
+   "bytes_extra_por_vertice": 0
+  },
+  "shelf/flat": {
+   "2_bandas": {
+    "max_ilhas_por_banda_por_massa": 7,
+    "diag_max_ilhas_ignorando_<4px (nao_e_criterio)": 5,
+    "perimetro_px": 799,
+    "serrilhado_rel_ref": 2.0176767676767677
+   },
+   "3_bandas": {
+    "max_ilhas_por_banda_por_massa": 10,
+    "diag_max_ilhas_ignorando_<4px (nao_e_criterio)": 6,
+    "perimetro_px": 1492,
+    "serrilhado_rel_ref": 1.823960880195599
+   },
+   "rachaduras_contorno_vertices": 18624,
+   "bytes_extra_por_vertice": 4
+  },
+  "shelf/transfer_sphere": {
+   "2_bandas": {
+    "max_ilhas_por_banda_por_massa": 2,
+    "diag_max_ilhas_ignorando_<4px (nao_e_criterio)": 2,
+    "perimetro_px": 396,
+    "serrilhado_rel_ref": 1.0
+   },
+   "3_bandas": {
+    "max_ilhas_por_banda_por_massa": 2,
+    "diag_max_ilhas_ignorando_<4px (nao_e_criterio)": 2,
+    "perimetro_px": 818,
+    "serrilhado_rel_ref": 1.0
+   },
+   "rachaduras_contorno_vertices": 0,
+   "bytes_extra_por_vertice": 0
+  },
+  "shelf/transfer_capsule": {
+   "2_bandas": {
+    "max_ilhas_por_banda_por_massa": 1,
+    "diag_max_ilhas_ignorando_<4px (nao_e_criterio)": 1,
+    "perimetro_px": 346,
+    "serrilhado_rel_ref": 0.8737373737373737
+   },
+   "3_bandas": {
+    "max_ilhas_por_banda_por_massa": 1,
+    "diag_max_ilhas_ignorando_<4px (nao_e_criterio)": 1,
+    "perimetro_px": 649,
+    "serrilhado_rel_ref": 0.793398533007335
+   },
+   "rachaduras_contorno_vertices": 0,
+   "bytes_extra_por_vertice": 0
+  },
+  "shelf/region_sphere": {
+   "2_bandas": {
+    "max_ilhas_por_banda_por_massa": 4,
+    "diag_max_ilhas_ignorando_<4px (nao_e_criterio)": 2,
+    "perimetro_px": 393,
+    "serrilhado_rel_ref": 0.9924242424242424
+   },
+   "3_bandas": {
+    "max_ilhas_por_banda_por_massa": 2,
+    "diag_max_ilhas_ignorando_<4px (nao_e_criterio)": 2,
+    "perimetro_px": 844,
+    "serrilhado_rel_ref": 1.0317848410757946
+   },
+   "rachaduras_contorno_vertices": 0,
+   "bytes_extra_por_vertice": 0
+  },
+  "_custo": {
+   "cel_fragmento": "1 dot + 1-2 step/smoothstep + 1 lookup de rampa ~ 4-6 ALU (estimativa anal\u00edtica, N\u00c3O medido em celular)",
+   "contorno_casco_invertido": "+1 draw call por malha, 2x v\u00e9rtices processados, cull de frente; 0 bytes extras se as normais de sombreamento forem soldadas, 4 bytes (oct16) se precisar de normal de contorno separada",
+   "normal_transferida_runtime": "+1 uniform vec3 por massa e 1 normalize por fragmento/v\u00e9rtice"
+  }
+ },
+ "tempo_s": 85.59139108657837
+}

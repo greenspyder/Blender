@@ -1,0 +1,16 @@
+{"ev": "proc_start", "t": 1797261182.9569333, "pid": 27492}
+{"ev": "imports_done", "t": 1797261184.4896069, "pid": 27492}
+{"ev": "plan_ready", "scan_s": 0.005505084991455078, "orphans": ["frente_02"], "t": 1797261184.4952126, "pid": 27492}
+{"ev": "start", "front": "frente_02", "step": "1_antes_frente", "why": "hash n\u00e3o confere: out/antes_frente.png", "t": 1797261184.5692167, "pid": 27492}
+{"ev": "end", "front": "frente_02", "step": "1_antes_frente", "dur": 19.484962940216064, "t": 1797261204.0761433, "pid": 27492}
+{"ev": "skip", "front": "frente_02", "step": "2_antes_tres_quartos", "t": 1797261204.1406257, "pid": 27492}
+{"ev": "skip", "front": "frente_02", "step": "3_antes_lado", "t": 1797261204.148999, "pid": 27492}
+{"ev": "start", "front": "frente_02", "step": "4_antes_costas", "why": "sa\u00edda ausente: out/antes_costas.png", "t": 1797261204.1713521, "pid": 27492}
+{"ev": "end", "front": "frente_02", "step": "4_antes_costas", "dur": 11.786757469177246, "t": 1797261216.0391479, "pid": 27492}
+{"ev": "skip", "front": "frente_02", "step": "5_depois_frente", "t": 1797261216.0429819, "pid": 27492}
+{"ev": "skip", "front": "frente_02", "step": "6_depois_tres_quartos", "t": 1797261216.0453038, "pid": 27492}
+{"ev": "start", "front": "frente_02", "step": "7_depois_lado", "why": "hash n\u00e3o confere: out/depois_lado.png", "t": 1797261216.1391852, "pid": 27492}
+{"ev": "end", "front": "frente_02", "step": "7_depois_lado", "dur": 17.136195421218872, "t": 1797261233.3676987, "pid": 27492}
+{"ev": "skip", "front": "frente_02", "step": "8_mosaico", "t": 1797261233.4819748, "pid": 27492}
+{"ev": "front_done", "front": "frente_02", "t": 1797261233.6630878, "pid": 27492}
+{"ev": "worker_exit", "result": {"frente_00": "ja_concluida", "frente_01": "ja_concluida", "frente_02": "concluida", "frente_03": "ja_concluida", "frente_04": "ja_concluida", "frente_05": "ja_concluida"}, "t": 1797261233.6633139, "pid": 27492}

@@ -1,0 +1,1 @@
+{"id": "frente_19-be2d99e22c", "front": "frente_19", "scene": {"pose": {"arm_raise": 15, "arm_fwd": 85, "elbow": 5, "hip_flex": 10, "knee": 10}, "segment_scale": {"coxa_e": 1.19}}, "camera": {"yaw": 90.0, "elev": 5.0}, "resolution": 256, "priority": 50, "awaiting_human": false, "supersede_key": null, "submitted_at": 1797261669.849834}
