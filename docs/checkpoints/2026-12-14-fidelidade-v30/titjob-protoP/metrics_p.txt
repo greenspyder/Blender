@@ -1,0 +1,38 @@
+protoP_indent4 disp max mm 8.2 verts>2mm 323
+protoP_underbulge2 disp max mm 10.4 verts>2mm 373
+protoP_medialchannel disp max mm 1.9 verts>2mm 0
+variante b frontz 0.264 gap_peca mm 1.3 dictO1 glob7.218/2.947 leg5.204/2.947 torso7.218/3.246
+variante b2 frontz 0.267 gap_peca mm 0.4 dictO1 glob7.218/2.956 leg5.204/2.956 torso7.218/3.258
+variante c frontz 0.27 gap_peca mm 0.6 dictO1 glob7.218/2.971 leg5.204/2.971 torso7.218/3.285
+dose 0.7 dictO1 glob7.218/2.960 leg5.204/2.960 torso7.218/3.249
+dose 1.0 dictO1 glob7.218/2.956 leg5.204/2.956 torso7.218/3.258
+dose 1.3 dictO1 glob7.218/2.963 leg5.204/2.963 torso7.218/3.275
+coxa-isolada thigh6a+grointopo_a glob6.621/2.925 leg5.184/2.925 torso6.621/3.213 (alvo glob6.621 leg5.184)
+coxa-isolada thigh6b+grointopo_b glob6.621/2.925 leg5.184/2.925 torso6.621/3.213 (alvo glob6.621 leg5.184)
+combo dictO1 completo a glob7.218/2.956 leg5.204/2.956 torso7.218/3.258
+combo dictO1 completo b glob7.218/2.957 leg5.204/2.957 torso7.218/3.258
+combo dictO2 completo a glob7.218/2.956 leg5.204/2.956 torso7.218/3.256
+coxa grointopo_a s1 t0.25 r_p95 92mm | s1 t0.5 r_p95 84mm | s-1 t0.25 r_p95 91mm | s-1 t0.5 r_p95 84mm
+coxa grointopo_b s1 t0.25 r_p95 90mm | s1 t0.5 r_p95 82mm | s-1 t0.25 r_p95 89mm | s-1 t0.5 r_p95 82mm
+UV cage_P20 tris cruzando spot: nao-peito 0 peito(areola) 49 verts 10636
+hands_pov_O.npz | s1 dentro87 contatoE2504 malhaP<8:298 perto<20:2602 nos365/1752 bico41mm tip|x|0.086 y0.687 z0.235 | s-1 dentro83 contatoE2474 malhaP<8:442 perto<20:2584 nos220/1537 bico38mm tip|x|0.084 y0.687 z0.236 | frenteP 7460/11951 frenteO 7586
+hands_pov_altO.npz | s1 dentro18 contatoE2343 malhaP<8:279 perto<20:2324 nos326/1716 bico40mm tip|x|0.086 y0.688 z0.238 | s-1 dentro19 contatoE2338 malhaP<8:370 perto<20:2342 nos197/1539 bico37mm tip|x|0.084 y0.688 z0.240 | frenteP 7729/11951 frenteO 7884
+hands_pov_P.npz | s1 dentro0 contatoE2221 malhaP<8:290 perto<20:1850 nos0/1139 bico36mm tip|x|0.073 y0.699 z0.249 | s-1 dentro0 contatoE2093 malhaP<8:200 perto<20:1420 nos0/1176 bico36mm tip|x|0.073 y0.699 z0.249 | frenteP 7306/12232 frenteO 7448
+hands_pov_altP.npz | s1 dentro270 contatoE2338 malhaP<8:299 perto<20:2989 nos260/1375 bico83mm tip|x|0.090 y0.671 z0.209 | s-1 dentro277 contatoE2356 malhaP<8:259 perto<20:2926 nos307/1509 bico83mm tip|x|0.089 y0.671 z0.211 | frenteP 6751/11164 frenteO 6907
+hands_pov_altP2.npz | s1 dentro0 contatoE1364 malhaP<8:156 perto<20:1132 nos0/748 bico35mm tip|x|0.071 y0.695 z0.252 | s-1 dentro0 contatoE1250 malhaP<8:145 perto<20:862 nos0/763 bico35mm tip|x|0.071 y0.695 z0.252 | frenteP 7104/12152 frenteO 7128
+hands_pov_P23.npz | s1 dentro106 contatoE2472 malhaP<8:179 perto<20:2570 nos362/1608 bico47mm tip|x|0.088 y0.683 z0.230 | s-1 dentro111 contatoE2451 malhaP<8:419 perto<20:2492 nos235/1391 bico45mm tip|x|0.086 y0.682 z0.232 | frenteP 7322/11959 frenteO 7456
+hands_pov_P26.npz | s1 dentro0 contatoE1648 malhaP<8:37 perto<20:1360 nos0/1070 bico34mm tip|x|0.070 y0.668 z0.255 | s-1 dentro0 contatoE1520 malhaP<8:4 perto<20:881 nos0/1106 bico34mm tip|x|0.069 y0.668 z0.255 | frenteP 7360/12232 frenteO 7493
+hands_pov_P28.npz | s1 dentro248 contatoE2292 malhaP<8:418 perto<20:2817 nos311/1818 bico50mm tip|x|0.083 y0.681 z0.227 | s-1 dentro253 contatoE2231 malhaP<8:597 perto<20:2725 nos171/1627 bico43mm tip|x|0.081 y0.681 z0.229 | frenteP 7077/11881 frenteO 7286
+P dose1 desloc mm max 10.4 verts>2mm 555 verts>4mm 257
+arco O |x|0.0-0.03 ymin0.642 zmax0.253 | |x|0.03-0.06 ymin0.641 zmax0.266 | |x|0.06-0.09 ymin0.644 zmax0.246 | |x|0.09-0.12 ymin0.661 zmax0.232
+arco P |x|0.0-0.03 ymin0.631 zmax0.253 | |x|0.03-0.06 ymin0.632 zmax0.267 | |x|0.06-0.09 ymin0.638 zmax0.247 | |x|0.09-0.12 ymin0.660 zmax0.232
+proj/hands_pov_P.glb d470efbddba3aa188ed324fca9bb698c516eec84e379c751e4f4b5efa152d1b3
+proj/hands_pov_altP.glb 58e2f11f30d955598a7390b659682a8af16fd8a587ce5ee840fc8fc2a4a993e7
+proj/hands_pov_P23.glb 1952641fc59cdc9658ad82b0ea537020b1f20a0ed4e4766b37cb14742ae86f6b
+proj/hands_pov_P26.glb c3809790fe1b2d4c8534ff091073e16f2a582145a2f9306c0e812af06f734f14
+proj/hands_pov_P28.glb 4fb04c6e1feddee8829f37a5ddb332cbe38592b330186084c86db1b371ed1fb3
+proj/cage_P20.glb fe86ed5c0a0bba2a9a9b17f1e4354f20418917562bd0085b85de37bb2edc03f1
+proj/dicts/depoisO1.json 368e74b49ce91cbe48c6d73f6dce8fdcec5b526523d36a93d6f0c232828ddebe
+proj/dicts/depoisO2.json 8359db26ee5cb291022a214f999c60e97bc33f0088ad6f6c6584d4d2469ca490
+renders/P28b2_face.png 9eed509995763d0bf76039562ef85389eba3eedbab0a0c25ef76676afa9f64b0
+renders/O3b2_face.png 9eed509995763d0bf76039562ef85389eba3eedbab0a0c25ef76676afa9f64b0
