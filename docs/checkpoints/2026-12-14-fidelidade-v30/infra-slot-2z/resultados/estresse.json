@@ -1,0 +1,22 @@
+{
+ "rodadas_avaliador": 5000,
+ "go_ou_condicional": 2057,
+ "nogo": 2943,
+ "condicional_flood_steer_chars": 7712,
+ "condicional_flood_json_bytes": 16062,
+ "violacoes_invariante_go": 0,
+ "fuzz_parser_entradas": 20000,
+ "snapshot_acima_do_teto_deriva": true,
+ "scan_flip_deriva": true,
+ "scan_total_deriva": true,
+ "topo_snapshot_deriva": true,
+ "listas_topo_deriva": true,
+ "consistencia_interna_deriva": true,
+ "fecha_com_vivas_deriva": true,
+ "campos_obrigatorios_deriva": true,
+ "fechamento_capacidade_2y_deriva": true,
+ "schema_fechado_leitura_2z_deriva": true,
+ "seed": 20261214,
+ "cordao_ligado": false,
+ "mortos": 0
+}

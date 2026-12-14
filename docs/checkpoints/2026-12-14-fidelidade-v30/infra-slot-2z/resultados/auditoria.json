@@ -1,0 +1,766 @@
+{
+ "somente_leitura": true,
+ "tocou_frentes_vivas": false,
+ "migrou_alguma_frente": false,
+ "criou_store_real": false,
+ "enviou_steer": false,
+ "ligou_cordao": false,
+ "snapshot_utc": "2026-12-14T19:57:42.385403+00:00",
+ "scratch": "/home/hatch/workspace/scratch",
+ "total_dirs": 970,
+ "status_checkpoint": {
+  "None": 761,
+  "done": 194,
+  "running": 13,
+  "aguardando_manual": 2
+ },
+ "frentes_vivas_declaradas": 15,
+ "vivas": [
+  {
+   "frente": "cabelo-depois17-2026-12-14",
+   "status": "running",
+   "done_presente": false,
+   "front_id_canonico": "cabelo-depois17-2026-12-14",
+   "identidade_divergente": false,
+   "identidade": {
+    "dir": "cabelo-depois17-2026-12-14",
+    "checkpoint": "cabelo-depois17-2026-12-14",
+    "front_json": "cabelo-depois17-2026-12-14",
+    "brief": "cabelo-depois17-2026-12-14"
+   },
+   "capacidade_render": "provavel",
+   "tipo_brief": "corpo",
+   "scan_entradas_examinadas": 446,
+   "scan_truncado": false,
+   "scan_incompleto": true,
+   "scan_nao_examinados_total": 2,
+   "scan_nao_examinados": [
+    "proj/dicts931/ (symlink)",
+    "proj/dicts_reparent_ISO/ (symlink)"
+   ],
+   "evidencia_forte": [
+    "logs/import.log",
+    "logs/render.log",
+    "proj/render_v17.gd",
+    "run_godot.sh"
+   ],
+   "evidencia_forte_total": 4,
+   "gate_hits_total": 0,
+   "evidencia_fraca_total": 81,
+   "gate_hits": [],
+   "adocao": "nenhuma",
+   "resposta_esperada": "ack-gate 2g <sha> ou sem-render (compromisso)"
+  },
+  {
+   "frente": "circulo-preto-barriga-titjob-v21-2026-12-14",
+   "status": "aguardando_manual",
+   "done_presente": false,
+   "front_id_canonico": "circulo-preto-barriga-titjob-v21-2026-12-14",
+   "identidade_divergente": false,
+   "identidade": {
+    "dir": "circulo-preto-barriga-titjob-v21-2026-12-14",
+    "checkpoint": "circulo-preto-barriga-titjob-v21-2026-12-14",
+    "front_json": "circulo-preto-barriga-titjob-v21-2026-12-14",
+    "brief": "circulo-preto-barriga-titjob-v21-2026-12-14"
+   },
+   "capacidade_render": "provavel",
+   "tipo_brief": "corpo",
+   "scan_entradas_examinadas": 20,
+   "scan_truncado": false,
+   "scan_incompleto": false,
+   "scan_nao_examinados_total": 0,
+   "scan_nao_examinados": [],
+   "evidencia_forte": [
+    "scripts/decisao_v21.py",
+    "scripts/guarda.py"
+   ],
+   "evidencia_forte_total": 2,
+   "gate_hits_total": 0,
+   "evidencia_fraca_total": 9,
+   "gate_hits": [],
+   "adocao": "nenhuma",
+   "resposta_esperada": "ack-gate 2g <sha> ou sem-render (compromisso)"
+  },
+  {
+   "frente": "corpo-unificado-v11-2026-12-14",
+   "status": "running",
+   "done_presente": false,
+   "front_id_canonico": "corpo-unificado-v11-2026-12-14",
+   "identidade_divergente": false,
+   "identidade": {
+    "dir": "corpo-unificado-v11-2026-12-14",
+    "checkpoint": "corpo-unificado-v11-2026-12-14",
+    "front_json": "corpo-unificado-v11-2026-12-14",
+    "brief": null
+   },
+   "capacidade_render": "provavel",
+   "tipo_brief": null,
+   "scan_entradas_examinadas": 232,
+   "scan_truncado": false,
+   "scan_incompleto": false,
+   "scan_nao_examinados_total": 0,
+   "scan_nao_examinados": [],
+   "evidencia_forte": [
+    "proj/render_v11.gd",
+    "run_godot.sh"
+   ],
+   "evidencia_forte_total": 2,
+   "gate_hits_total": 0,
+   "evidencia_fraca_total": 34,
+   "gate_hits": [],
+   "adocao": "nenhuma",
+   "resposta_esperada": "ack-gate 2g <sha> ou sem-render (compromisso)"
+  },
+  {
+   "frente": "decisoes-lucas-v19-2026-12-14",
+   "status": "running",
+   "done_presente": false,
+   "front_id_canonico": "decisoes-lucas-v19-2026-12-14",
+   "identidade_divergente": false,
+   "identidade": {
+    "dir": "decisoes-lucas-v19-2026-12-14",
+    "checkpoint": "decisoes-lucas-v19-2026-12-14",
+    "front_json": "decisoes-lucas-v19-2026-12-14",
+    "brief": "decisoes-lucas-v19-2026-12-14"
+   },
+   "capacidade_render": "provavel",
+   "tipo_brief": "infra",
+   "scan_entradas_examinadas": 24,
+   "scan_truncado": false,
+   "scan_incompleto": false,
+   "scan_nao_examinados_total": 0,
+   "scan_nao_examinados": [],
+   "evidencia_forte": [
+    "make_decisoes_v19.py"
+   ],
+   "evidencia_forte_total": 1,
+   "gate_hits_total": 0,
+   "evidencia_fraca_total": 10,
+   "gate_hits": [],
+   "adocao": "nenhuma",
+   "resposta_esperada": "ack-gate 2g <sha> ou sem-render (compromisso)"
+  },
+  {
+   "frente": "fluido-v26-2026-12-14",
+   "status": "running",
+   "done_presente": false,
+   "front_id_canonico": "fluido-v26-2026-12-14",
+   "identidade_divergente": false,
+   "identidade": {
+    "dir": "fluido-v26-2026-12-14",
+    "checkpoint": "fluido-v26-2026-12-14",
+    "front_json": "fluido-v26-2026-12-14",
+    "brief": null
+   },
+   "capacidade_render": "provavel",
+   "tipo_brief": null,
+   "scan_entradas_examinadas": 1431,
+   "scan_truncado": false,
+   "scan_incompleto": true,
+   "scan_nao_examinados_total": 1,
+   "scan_nao_examinados": [
+    "proj/validation_foundation/capturas_godot.zip (binario)"
+   ],
+   "evidencia_forte": [
+    "calib_v26a1_cum.log",
+    "calib_v26a1_t10.log",
+    "calib_v26b1_t10.log",
+    "calib_v26i1_t10.log",
+    "calib_v26j1_t10.log"
+   ],
+   "evidencia_forte_total": 352,
+   "gate_hits_total": 0,
+   "evidencia_fraca_total": 993,
+   "gate_hits": [],
+   "adocao": "nenhuma",
+   "resposta_esperada": "ack-gate 2g <sha> ou sem-render (compromisso)"
+  },
+  {
+   "frente": "infra-render-medicao-2026-12-14",
+   "status": "running",
+   "done_presente": false,
+   "front_id_canonico": "infra-render-medicao-2026-12-14",
+   "identidade_divergente": false,
+   "identidade": {
+    "dir": "infra-render-medicao-2026-12-14",
+    "checkpoint": "infra-render-medicao-2026-12-14",
+    "front_json": "infra-render-medicao-2026-12-14",
+    "brief": null
+   },
+   "capacidade_render": "provavel",
+   "tipo_brief": null,
+   "scan_entradas_examinadas": 41,
+   "scan_truncado": false,
+   "scan_incompleto": false,
+   "scan_nao_examinados_total": 0,
+   "scan_nao_examinados": [],
+   "evidencia_forte": [
+    "aguardar_e_medir.py",
+    "medir_partida.py",
+    "ponte.py",
+    "servidor/render_server.gd"
+   ],
+   "evidencia_forte_total": 4,
+   "gate_hits_total": 0,
+   "evidencia_fraca_total": 25,
+   "gate_hits": [],
+   "adocao": "nenhuma",
+   "resposta_esperada": "ack-gate 2g <sha> ou sem-render (compromisso)"
+  },
+  {
+   "frente": "nadegas-domo-entradas-v1-2026-12-14",
+   "status": "running",
+   "done_presente": false,
+   "front_id_canonico": "nadegas-domo-entradas-v1-2026-12-14",
+   "identidade_divergente": false,
+   "identidade": {
+    "dir": "nadegas-domo-entradas-v1-2026-12-14",
+    "checkpoint": "nadegas-domo-entradas-v1-2026-12-14",
+    "front_json": "nadegas-domo-entradas-v1-2026-12-14",
+    "brief": "nadegas-domo-entradas-v1-2026-12-14"
+   },
+   "capacidade_render": "provavel",
+   "tipo_brief": "corpo",
+   "scan_entradas_examinadas": 234,
+   "scan_truncado": false,
+   "scan_incompleto": false,
+   "scan_nao_examinados_total": 0,
+   "scan_nao_examinados": [],
+   "evidencia_forte": [
+    "proj/render_v11.gd",
+    "run_godot.sh"
+   ],
+   "evidencia_forte_total": 2,
+   "gate_hits_total": 0,
+   "evidencia_fraca_total": 31,
+   "gate_hits": [],
+   "adocao": "nenhuma",
+   "resposta_esperada": "ack-gate 2g <sha> ou sem-render (compromisso)"
+  },
+  {
+   "frente": "panties-pele-v12-2026-12-14",
+   "status": "running",
+   "done_presente": false,
+   "front_id_canonico": "panties-pele-v12-2026-12-14",
+   "identidade_divergente": false,
+   "identidade": {
+    "dir": "panties-pele-v12-2026-12-14",
+    "checkpoint": "panties-pele-v12-2026-12-14",
+    "front_json": "panties-pele-v12-2026-12-14",
+    "brief": "panties-pele-v12-2026-12-14"
+   },
+   "capacidade_render": "provavel",
+   "tipo_brief": "corpo",
+   "scan_entradas_examinadas": 191,
+   "scan_truncado": false,
+   "scan_incompleto": false,
+   "scan_nao_examinados_total": 0,
+   "scan_nao_examinados": [],
+   "evidencia_forte": [
+    "logs/import_v12.log",
+    "logs/render_v12.log",
+    "run_godot.sh"
+   ],
+   "evidencia_forte_total": 3,
+   "gate_hits_total": 0,
+   "evidencia_fraca_total": 15,
+   "gate_hits": [],
+   "adocao": "nenhuma",
+   "resposta_esperada": "ack-gate 2g <sha> ou sem-render (compromisso)"
+  },
+  {
+   "frente": "peca-pelve-v16-2026-12-14",
+   "status": "running",
+   "done_presente": false,
+   "front_id_canonico": "peca-pelve-v16-2026-12-14",
+   "identidade_divergente": false,
+   "identidade": {
+    "dir": "peca-pelve-v16-2026-12-14",
+    "checkpoint": "peca-pelve-v16-2026-12-14",
+    "front_json": "peca-pelve-v16-2026-12-14",
+    "brief": "peca-pelve-v16-2026-12-14"
+   },
+   "capacidade_render": "provavel",
+   "tipo_brief": "corpo",
+   "scan_entradas_examinadas": 1488,
+   "scan_truncado": false,
+   "scan_incompleto": true,
+   "scan_nao_examinados_total": 1,
+   "scan_nao_examinados": [
+    "game/validation_foundation/capturas_godot.zip (binario)"
+   ],
+   "evidencia_forte": [
+    "game/tools/audit_foundation.py",
+    "game/tools/dump_skeleton.gd",
+    "game/tools/medir_sessao.gd",
+    "game/tools/modular_benchmark.gd",
+    "game/tools/validate_gameplay.py"
+   ],
+   "evidencia_forte_total": 336,
+   "gate_hits_total": 0,
+   "evidencia_fraca_total": 987,
+   "gate_hits": [],
+   "adocao": "nenhuma",
+   "resposta_esperada": "ack-gate 2g <sha> ou sem-render (compromisso)"
+  },
+  {
+   "frente": "pelve-v16-2026-12-14",
+   "status": "running",
+   "done_presente": false,
+   "front_id_canonico": "pelve-v16-2026-12-14",
+   "identidade_divergente": false,
+   "identidade": {
+    "dir": "pelve-v16-2026-12-14",
+    "checkpoint": "pelve-v16-2026-12-14",
+    "front_json": "pelve-v16-2026-12-14",
+    "brief": "pelve-v16-2026-12-14"
+   },
+   "capacidade_render": "provavel",
+   "tipo_brief": "corpo",
+   "scan_entradas_examinadas": 1523,
+   "scan_truncado": false,
+   "scan_incompleto": true,
+   "scan_nao_examinados_total": 34,
+   "scan_nao_examinados": [
+    "data/dump_amazon.json",
+    "data/dump_ass.json",
+    "data/dump_base.json",
+    "data/dump_cum.json",
+    "data/dump_ride.json"
+   ],
+   "evidencia_forte": [
+    "game/tools/audit_foundation.py",
+    "game/tools/dump_skeleton.gd",
+    "game/tools/medir_sessao.gd",
+    "game/tools/modular_benchmark.gd",
+    "game/tools/validate_gameplay.py"
+   ],
+   "evidencia_forte_total": 332,
+   "gate_hits_total": 0,
+   "evidencia_fraca_total": 964,
+   "gate_hits": [],
+   "adocao": "nenhuma",
+   "resposta_esperada": "ack-gate 2g <sha> ou sem-render (compromisso)"
+  },
+  {
+   "frente": "perna-titjob-aplicacao-v6-2026-12-14",
+   "status": "running",
+   "done_presente": false,
+   "front_id_canonico": "perna-titjob-aplicacao-v6-2026-12-14",
+   "identidade_divergente": false,
+   "identidade": {
+    "dir": "perna-titjob-aplicacao-v6-2026-12-14",
+    "checkpoint": "perna-titjob-aplicacao-v6-2026-12-14",
+    "front_json": "perna-titjob-aplicacao-v6-2026-12-14",
+    "brief": "perna-titjob-aplicacao-v6-2026-12-14"
+   },
+   "capacidade_render": "provavel",
+   "tipo_brief": "corpo",
+   "scan_entradas_examinadas": 57,
+   "scan_truncado": false,
+   "scan_incompleto": false,
+   "scan_nao_examinados_total": 0,
+   "scan_nao_examinados": [],
+   "evidencia_forte": [
+    "run_godot.sh"
+   ],
+   "evidencia_forte_total": 1,
+   "gate_hits_total": 0,
+   "evidencia_fraca_total": 10,
+   "gate_hits": [],
+   "adocao": "nenhuma",
+   "resposta_esperada": "ack-gate 2g <sha> ou sem-render (compromisso)"
+  },
+  {
+   "frente": "perna-titjob-v4-2026-12-14",
+   "status": "aguardando_manual",
+   "done_presente": false,
+   "front_id_canonico": "perna-titjob-v4-2026-12-14",
+   "identidade_divergente": false,
+   "identidade": {
+    "dir": "perna-titjob-v4-2026-12-14",
+    "checkpoint": "perna-titjob-v4-2026-12-14",
+    "front_json": "perna-titjob-v4-2026-12-14",
+    "brief": "perna-titjob-v4-2026-12-14"
+   },
+   "capacidade_render": "provavel",
+   "tipo_brief": "corpo",
+   "scan_entradas_examinadas": 262,
+   "scan_truncado": false,
+   "scan_incompleto": false,
+   "scan_nao_examinados_total": 0,
+   "scan_nao_examinados": [],
+   "evidencia_forte": [
+    "logs/import_cage_perna_p4.glb.log",
+    "logs/import_hands_pov_Q10.glb.log",
+    "logs/import_penis_hibana.glb.log",
+    "logs/renderF10mix.log",
+    "logs/renderF10raiz.log"
+   ],
+   "evidencia_forte_total": 10,
+   "gate_hits_total": 0,
+   "evidencia_fraca_total": 44,
+   "gate_hits": [],
+   "adocao": "nenhuma",
+   "resposta_esperada": "ack-gate 2g <sha> ou sem-render (compromisso)"
+  },
+  {
+   "frente": "saia-v8-2026-12-14",
+   "status": "running",
+   "done_presente": false,
+   "front_id_canonico": "saia-v8-2026-12-14",
+   "identidade_divergente": false,
+   "identidade": {
+    "dir": "saia-v8-2026-12-14",
+    "checkpoint": "saia-v8-2026-12-14",
+    "front_json": "saia-v8-2026-12-14",
+    "brief": "saia-v8-2026-12-14"
+   },
+   "capacidade_render": "provavel",
+   "tipo_brief": "corpo",
+   "scan_entradas_examinadas": 37,
+   "scan_truncado": false,
+   "scan_incompleto": false,
+   "scan_nao_examinados_total": 0,
+   "scan_nao_examinados": [],
+   "evidencia_forte": [
+    "proj/render_v8.gd",
+    "run_godot.sh"
+   ],
+   "evidencia_forte_total": 2,
+   "gate_hits_total": 0,
+   "evidencia_fraca_total": 10,
+   "gate_hits": [],
+   "adocao": "nenhuma",
+   "resposta_esperada": "ack-gate 2g <sha> ou sem-render (compromisso)"
+  },
+  {
+   "frente": "titjob-bracos-v7-2026-12-14",
+   "status": "running",
+   "done_presente": false,
+   "front_id_canonico": "titjob-bracos-v7-2026-12-14",
+   "identidade_divergente": false,
+   "identidade": {
+    "dir": "titjob-bracos-v7-2026-12-14",
+    "checkpoint": "titjob-bracos-v7-2026-12-14",
+    "front_json": "titjob-bracos-v7-2026-12-14",
+    "brief": "titjob-bracos-v7-2026-12-14"
+   },
+   "capacidade_render": "provavel",
+   "tipo_brief": "corpo",
+   "scan_entradas_examinadas": 186,
+   "scan_truncado": false,
+   "scan_incompleto": false,
+   "scan_nao_examinados_total": 0,
+   "scan_nao_examinados": [],
+   "evidencia_forte": [
+    "logs/import.log",
+    "logs/render_OHv7.log",
+    "logs/render_OHv7b.log",
+    "logs/render_OJv7.log",
+    "run_godot_v7.sh"
+   ],
+   "evidencia_forte_total": 5,
+   "gate_hits_total": 0,
+   "evidencia_fraca_total": 39,
+   "gate_hits": [],
+   "adocao": "nenhuma",
+   "resposta_esperada": "ack-gate 2g <sha> ou sem-render (compromisso)"
+  },
+  {
+   "frente": "titjob-protoW-2026-12-14",
+   "status": "running",
+   "done_presente": false,
+   "front_id_canonico": "titjob-protow-2026-12-14",
+   "identidade_divergente": true,
+   "identidade": {
+    "dir": "titjob-protoW-2026-12-14",
+    "checkpoint": "titjob-protow-2026-12-14",
+    "front_json": "titjob-protow-2026-12-14",
+    "brief": "titjob-protow-2026-12-14"
+   },
+   "capacidade_render": "provavel",
+   "tipo_brief": "corpo",
+   "scan_entradas_examinadas": 53,
+   "scan_truncado": false,
+   "scan_incompleto": false,
+   "scan_nao_examinados_total": 0,
+   "scan_nao_examinados": [],
+   "evidencia_forte": [
+    "run_w.sh"
+   ],
+   "evidencia_forte_total": 1,
+   "gate_hits_total": 0,
+   "evidencia_fraca_total": 11,
+   "gate_hits": [],
+   "adocao": "nenhuma",
+   "resposta_esperada": "ack-gate 2g <sha> ou sem-render (compromisso)"
+  }
+ ],
+ "capacidade_resumo": {
+  "provavel": 15
+ },
+ "adocao_resumo": {
+  "nenhuma": 15
+ },
+ "adocao_gate_2g_evidencia": "0/15",
+ "store_real_existe": false,
+ "store_real_eh_dir": false,
+ "store_variante_presente": false,
+ "godot_processos_contagem_proc": 5,
+ "indeterminadas_sem_checkpoint_mtime_2h": [
+  {
+   "frente": "barriga-umbigo-v19-2026-12-14",
+   "idade_mtime_h": 0.0,
+   "motivo": "sem_checkpoint",
+   "status_declarado": null
+  },
+  {
+   "frente": "boca-blow-v19-2026-12-14",
+   "idade_mtime_h": 0.0,
+   "motivo": "sem_checkpoint",
+   "status_declarado": null
+  },
+  {
+   "frente": "checkpoints-graduais-rodada2-fidelidade-v30-2026-12-14",
+   "idade_mtime_h": 1.88,
+   "motivo": "sem_checkpoint",
+   "status_declarado": null
+  },
+  {
+   "frente": "guarda-tupla-ratificacao-sonda-pacote-branco-v2-brief-curto-reauditoria-pos-reauditoria-folha-aguarda-correcao6",
+   "idade_mtime_h": 0.0,
+   "motivo": "sem_checkpoint",
+   "status_declarado": null
+  },
+  {
+   "frente": "maos-v16-2026-12-14",
+   "idade_mtime_h": 1.2,
+   "motivo": "sem_checkpoint",
+   "status_declarado": null
+  },
+  {
+   "frente": "nadegas-costura-v18-2026-12-14",
+   "idade_mtime_h": 0.0,
+   "motivo": "sem_checkpoint",
+   "status_declarado": null
+  },
+  {
+   "frente": "pacote-decisao-v17-2026-12-14",
+   "idade_mtime_h": 1.56,
+   "motivo": "done_com_atividade_posterior",
+   "status_declarado": "done"
+  },
+  {
+   "frente": "pacote-decisao-v18-2026-12-14",
+   "idade_mtime_h": 1.2,
+   "motivo": "done_com_atividade_posterior",
+   "status_declarado": "done"
+  },
+  {
+   "frente": "pacote-decisao-v19-2026-12-14",
+   "idade_mtime_h": 0.79,
+   "motivo": "done_com_atividade_posterior",
+   "status_declarado": "done"
+  },
+  {
+   "frente": "pacote-decisao-v20-2026-12-14",
+   "idade_mtime_h": 0.46,
+   "motivo": "done_com_atividade_posterior",
+   "status_declarado": "done"
+  },
+  {
+   "frente": "pacote-decisao-v21-2026-12-14",
+   "idade_mtime_h": 0.05,
+   "motivo": "done_com_atividade_posterior",
+   "status_declarado": "done"
+  },
+  {
+   "frente": "pelve-v14-2026-12-14",
+   "idade_mtime_h": 0.21,
+   "motivo": "done_com_atividade_posterior",
+   "status_declarado": "done"
+  },
+  {
+   "frente": "pelve-v15-2026-12-14",
+   "idade_mtime_h": 0.0,
+   "motivo": "done_com_atividade_posterior",
+   "status_declarado": "done"
+  },
+  {
+   "frente": "titjob-bracos-v6-2026-12-14",
+   "idade_mtime_h": 1.3,
+   "motivo": "done_com_atividade_posterior",
+   "status_declarado": "done"
+  },
+  {
+   "frente": "titjob-squeeze-v41-2026-12-14",
+   "idade_mtime_h": 0.25,
+   "motivo": "done_com_atividade_posterior",
+   "status_declarado": "done"
+  }
+ ],
+ "indeterminadas_total": 15,
+ "status_desconhecidos": [],
+ "status_desconhecidos_total": 0,
+ "identidades_divergentes": [
+  {
+   "frente": "titjob-protoW-2026-12-14",
+   "front_id_canonico": "titjob-protow-2026-12-14",
+   "identidade": {
+    "dir": "titjob-protoW-2026-12-14",
+    "checkpoint": "titjob-protow-2026-12-14",
+    "front_json": "titjob-protow-2026-12-14",
+    "brief": "titjob-protow-2026-12-14"
+   }
+  }
+ ],
+ "identidades_divergentes_total": 1,
+ "identidades_duplicadas": [],
+ "vivas_scan_truncado_total": 0,
+ "vivas_scan_incompleto_total": 4,
+ "identidades_duplicadas_total": 0,
+ "leitura": "roster da rodada = vivas declaradas conferidas contra a lista de agentes do coordenador; divergencia = NO-GO ate reconciliar. Sem ack quorum com versao/sha, cordao real segue NO-GO; indeterminadas sao risco a confirmar pelo coordenador (nao sao agentes steeraveis por esta auditoria); identidade divergente/duplicada, scan_truncado/incompleto, checkpoint variante/quebrado, done com atividade posterior, checkpoint aninhado running/variante, DONE/variante com status running, identidade variante/alias/sem canonico, store variante ou diretorio ilegivel em viva do roster = NO-GO ate o coordenador confirmar o mapeamento dir<->front_id (ack usa front_id_canonico, nunca o nome do dir nao-canonico)",
+ "deriva_vs_2y": {
+  "snapshot_anterior_utc": "2026-12-14T19:48:11.546877+00:00",
+  "snapshot_atual_utc": "2026-12-14T19:57:42.385403+00:00",
+  "vivas_antes": 15,
+  "vivas_agora": 15,
+  "entradas": [
+   "circulo-preto-barriga-titjob-v21-2026-12-14",
+   "pelve-v16-2026-12-14",
+   "perna-titjob-aplicacao-v6-2026-12-14",
+   "saia-v8-2026-12-14"
+  ],
+  "entradas_total": 4,
+  "saidas": [
+   "barriga-umbigo-v17-2026-12-14",
+   "infra-folha-veredito-id-3p-2026-12-14",
+   "perna-titjob-aplicacao-v5-2026-12-14",
+   "saia-v7-2026-12-14"
+  ],
+  "saidas_total": 4,
+  "mudancas": [
+   {
+    "frente": "(snapshot)",
+    "campo": "indeterminadas_total",
+    "antes": 12,
+    "agora": 15
+   },
+   {
+    "frente": "(snapshot)",
+    "campo": "indeterminadas_sem_checkpoint_mtime_2h",
+    "antes": [
+     {
+      "frente": "boca-blow-v19-2026-12-14",
+      "idade_mtime_h": "<float>",
+      "motivo": "sem_checkpoint",
+      "status_declarado": null
+     },
+     {
+      "frente": "checkpoints-graduais-rodada2-fidelidade-v30-2026-12-14",
+      "idade_mtime_h": "<float>",
+      "motivo": "sem_checkpoint",
+      "status_declarado": null
+     },
+     {
+      "frente": "decisoes-lucas-v22-2026-12-14",
+      "idade_mtime_h": "<float>",
+      "motivo": "sem_checkpoint",
+      "status_declarado": null
+     },
+     {
+      "frente": "guarda-tupla-ratificacao-sonda-pacote-branco-v2-brief-curto-reau",
+      "idade_mtime_h": "<float>",
+      "motivo": "sem_checkpoint",
+      "status_declarado": null
+     },
+     {
+      "frente": "maos-v16-2026-12-14",
+      "idade_mtime_h": "<float>",
+      "motivo": "sem_checkpoint",
+      "status_declarado": null
+     }
+    ],
+    "agora": [
+     {
+      "frente": "barriga-umbigo-v19-2026-12-14",
+      "idade_mtime_h": "<float>",
+      "motivo": "sem_checkpoint",
+      "status_declarado": null
+     },
+     {
+      "frente": "boca-blow-v19-2026-12-14",
+      "idade_mtime_h": "<float>",
+      "motivo": "sem_checkpoint",
+      "status_declarado": null
+     },
+     {
+      "frente": "checkpoints-graduais-rodada2-fidelidade-v30-2026-12-14",
+      "idade_mtime_h": "<float>",
+      "motivo": "sem_checkpoint",
+      "status_declarado": null
+     },
+     {
+      "frente": "guarda-tupla-ratificacao-sonda-pacote-branco-v2-brief-curto-reau",
+      "idade_mtime_h": "<float>",
+      "motivo": "sem_checkpoint",
+      "status_declarado": null
+     },
+     {
+      "frente": "maos-v16-2026-12-14",
+      "idade_mtime_h": "<float>",
+      "motivo": "sem_checkpoint",
+      "status_declarado": null
+     }
+    ]
+   },
+   {
+    "frente": "(snapshot)",
+    "campo": "status_checkpoint",
+    "antes": {
+     "None": 760,
+     "done": 181,
+     "aguardando_manual": 3,
+     "running": 12
+    },
+    "agora": {
+     "None": 761,
+     "done": 194,
+     "running": 13,
+     "aguardando_manual": 2
+    }
+   },
+   {
+    "frente": "(snapshot)",
+    "campo": "total_dirs",
+    "antes": 956,
+    "agora": 970
+   },
+   {
+    "frente": "nadegas-domo-entradas-v1-2026-12-14",
+    "campo": "scan_entradas_examinadas",
+    "antes": 182,
+    "agora": 234
+   },
+   {
+    "frente": "peca-pelve-v16-2026-12-14",
+    "campo": "scan_entradas_examinadas",
+    "antes": 1407,
+    "agora": 1488
+   },
+   {
+    "frente": "peca-pelve-v16-2026-12-14",
+    "campo": "evidencia_forte_total",
+    "antes": 335,
+    "agora": 336
+   }
+  ],
+  "mudancas_total": 7,
+  "snapshot_malformado": [],
+  "frentes_duplicadas": [],
+  "frentes_duplicadas_total": 0,
+  "deriva": true,
+  "leitura": "deriva detectada: roster do pacote anterior NAO vale para a rodada; re-auditar e congelar roster novo (divergencia na coleta = NO-GO)"
+ }
+}

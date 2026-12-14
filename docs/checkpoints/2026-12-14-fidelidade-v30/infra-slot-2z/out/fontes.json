@@ -1,0 +1,79 @@
+{
+ "fontes": {
+  "infra-render-slot-ack-2y-2026-12-14/RELATORIO.md": {
+   "sha256": "c74c732e481fb255879d88676b8a349eaca8a969fcbd328d81445d0f23628e1f",
+   "esperado": "c74c732e481fb255879d88676b8a349eaca8a969fcbd328d81445d0f23628e1f",
+   "confere": true
+  },
+  "infra-render-slot-ack-2y-2026-12-14/PACOTE_RODADA_ACK.md": {
+   "sha256": "ecab4c646d0f4523f5d66ec568bc3816ddd5259fc7c67c7449e1e402b936c617",
+   "esperado": "ecab4c646d0f4523f5d66ec568bc3816ddd5259fc7c67c7449e1e402b936c617",
+   "confere": true
+  },
+  "infra-render-slot-ack-2y-2026-12-14/MANIFESTO.json": {
+   "sha256": "4af6d7d24cffad157bcc9f5965970ff17b925b7c886e106c1c3da4c23eefd12e",
+   "esperado": "4af6d7d24cffad157bcc9f5965970ff17b925b7c886e106c1c3da4c23eefd12e",
+   "confere": true
+  },
+  "infra-render-slot-ack-2y-2026-12-14/checkpoint.json": {
+   "sha256": "b5a895643cd8b93674ac162683dd989bfada0a32a91816a8a64fa44aa861cae2",
+   "esperado": "b5a895643cd8b93674ac162683dd989bfada0a32a91816a8a64fa44aa861cae2",
+   "confere": true
+  },
+  "infra-render-slot-ack-2y-2026-12-14/DONE": {
+   "sha256": "7a7c942bf6ffd3ccc3ed604cff3fc4e279892f173bd8aef2a8d7c9a70eff4d97",
+   "esperado": "7a7c942bf6ffd3ccc3ed604cff3fc4e279892f173bd8aef2a8d7c9a70eff4d97",
+   "confere": true
+  },
+  "infra-render-slot-ack-2y-2026-12-14/resultados/auditoria.json": {
+   "sha256": "27ff5b548f139ac266f8786e96030f551ea0baec9cbc982d9088330b1210d6da",
+   "esperado": "27ff5b548f139ac266f8786e96030f551ea0baec9cbc982d9088330b1210d6da",
+   "confere": true
+  },
+  "infra-render-slot-rollback-fencing-2g-2026-12-14/gate_cliente.py": {
+   "sha256": "3a8ec17d8042a02cad6be35bd4b833f0265aee656ecffb741bf3a033b9f8c4e9",
+   "esperado": "3a8ec17d8042a02cad6be35bd4b833f0265aee656ecffb741bf3a033b9f8c4e9",
+   "confere": true
+  },
+  "infra-render-slot-adocao-2e-2026-12-14/gate_cliente.py": {
+   "sha256": "13238b4c8dd59f3fb32d82f95f61826a730e89191b0ab968cade96580cd93858",
+   "esperado": "13238b4c8dd59f3fb32d82f95f61826a730e89191b0ab968cade96580cd93858",
+   "confere": true
+  },
+  "BRIEF.json": {
+   "sha256": "a6b37f1748eff88b7060456f8b5354484a75138f24252f387d65f5e04c9faaa2"
+  }
+ },
+ "todas_conferem": true,
+ "herdado_2y": {
+  "testes": "146/146",
+  "ensaio_cenarios": 14,
+  "deriva_casos": 131,
+  "estresse_rodadas": 5000,
+  "fuzz_parser": 20000,
+  "deriva_sha256_canonico": "ab2300b3956ef8175aaaf2f26232237e9c9227027e362bf2451e269a4a7e184a",
+  "auditoria_snapshot_utc": "2026-12-14T19:48:11.546877+00:00",
+  "auditoria_dirs": 956,
+  "auditoria_vivas": 15,
+  "capacidade": "15 provavel + 0 possivel",
+  "adocao_gate_2g": "0/15",
+  "store_real": "inexistente",
+  "identidade_divergente": "titjob-protoW dir x titjob-protow front_id/BRIEF",
+  "scan_incompleto": "4 vivas (barriga-umbigo-v17/cabelo-depois17/fluido-v26/peca-pelve-v16)",
+  "indeterminadas": 12,
+  "godot_processos_proc": 4,
+  "cordao": "NO-GO",
+  "ack_fila_declarados": false
+ },
+ "fontes_web": [
+  "https://manpages.debian.org/testing/util-linux/flock.1.en.html",
+  "https://man.uex.se/1p/command",
+  "https://man.archlinux.org/man/exec.1p.en",
+  "https://man7.org/linux/man-pages/man1/timeout.1.html",
+  "https://man7.org/linux/man-pages/man1/env.1.html",
+  "https://docs.python.org/3/library/subprocess.html",
+  "https://docs.python.org/3/library/importlib.html",
+  "https://specifications.freedesktop.org/desktop-entry-spec/latest/",
+  "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html"
+ ]
+}
