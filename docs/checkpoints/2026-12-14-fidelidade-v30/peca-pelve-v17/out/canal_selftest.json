@@ -1,0 +1,145 @@
+{
+ "checks": [
+  {
+   "check": "perfil_ocupado_ge1",
+   "ok": true
+  },
+  {
+   "check": "gap1185_perfil_fundo_positivo",
+   "ok": true
+  },
+  {
+   "check": "taper_so_fundo_vazio",
+   "ok": true
+  },
+  {
+   "check": "envelope_bojo",
+   "ok": true
+  },
+  {
+   "check": "R_segue_glande",
+   "ok": true
+  },
+  {
+   "check": "clear_vert_radial0_positivo",
+   "ok": true
+  },
+  {
+   "check": "clear_pt_radial_pequeno_fecha",
+   "ok": true
+  },
+  {
+   "check": "clear_pt_radial_grande_nao_fecha",
+   "ok": true
+  },
+  {
+   "check": "capacidade_170_cobre_glande",
+   "ok": true
+  },
+  {
+   "check": "bend_fade_alem_glande",
+   "ok": true
+  },
+  {
+   "check": "bend_peso_haste0_distal1",
+   "ok": true
+  },
+  {
+   "check": "disp_cap8_sem_cratera",
+   "ok": true
+  },
+  {
+   "check": "tris_864",
+   "ok": true
+  },
+  {
+   "check": "minimax_067_iguala",
+   "ok": true
+  },
+  {
+   "check": "sagitta_corda_positiva",
+   "ok": true
+  },
+  {
+   "check": "bend_w_ride_k0_quase_reto",
+   "ok": true
+  },
+  {
+   "check": "bend_w_amazon_cheio",
+   "ok": true
+  },
+  {
+   "check": "bend_w_ass_reto",
+   "ok": true
+  },
+  {
+   "check": "bend_w_ride_k3_parcial",
+   "ok": true
+  },
+  {
+   "check": "writeback_calibrado_exato",
+   "ok": true
+  }
+ ],
+ "ok": true,
+ "depth_mm": 170.0,
+ "aneis_s": [
+  -10.0,
+  0.0,
+  10.0,
+  20.0,
+  30.0,
+  40.0,
+  50.0,
+  60.0,
+  70.0,
+  80.0,
+  90.0,
+  100.0,
+  110.0,
+  120.0,
+  130.0,
+  140.0,
+  150.0,
+  160.0,
+  170.0
+ ],
+ "perfil": [
+  [
+   -10.0,
+   1.18
+  ],
+  [
+   0.0,
+   1.1
+  ],
+  [
+   15.0,
+   1.0
+  ],
+  [
+   150.0,
+   1.0
+  ],
+  [
+   170.0,
+   0.85
+  ]
+ ],
+ "env_mm": 16.0,
+ "bend_cap_mm": 25.0,
+ "minimax": 0.67,
+ "glande_tan_cap_deg": 25.0,
+ "disp_cap_mm": 8.0,
+ "alpha_variantes": [
+  0,
+  0.75,
+  1.0
+ ],
+ "gap_variantes": [
+  1.1,
+  1.185,
+  1.25
+ ],
+ "nota": "dose alpha/gap NAO decidida (Lucas); bend_w dot+centroide bin s+writeback calibrado; patch ride receita reancora estrutural+densidade, DIAG!=aplicado"
+}

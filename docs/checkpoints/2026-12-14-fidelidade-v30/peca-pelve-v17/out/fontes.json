@@ -1,0 +1,27 @@
+{
+ "fontes_sha256": {
+  "BRIEF.json": "aacefbf28acf5350938aa127720783d12d362c3ae9838ac918452d786fb583b4",
+  "RELATORIO_V16.md": "55e610f0924657e0c7667465563350680774d28f5a0bacd4feebd6763d44c552",
+  "../peca-pelve-v16-2026-12-14/MANIFESTO.md": "4003f5d1ff9921e82059ed2ba66b40d69d1194b525cdde02cc17d5f0e724bd2c",
+  "../peca-pelve-v16-2026-12-14/RECEITA_PATCH_RIDE.md": "0387d422c559011730e352291c335b9f168dd9802aed44e94af5c9d35320e217",
+  "../peca-pelve-v16-2026-12-14/out_v16/folha_v16_distal_amazon_v30.png": "be838e7ee19fc95495c6aa05afdf21d897997221e964708fdc4c73a0b76d7f3d",
+  "../peca-pelve-v16-2026-12-14/out_v16/folha_v16_distal_ass_ride_v30.png": "009630f91a836c88a22d1245b750b84716931fd6f6d170ae428447b5e0427fd5",
+  "../peca-pelve-v16-2026-12-14/checkpoint.json": "bac882e2516667dcc82823300a6570ff8cc7334a1564017e464c8d569322c7d0",
+  "../peca-pelve-v16-2026-12-14/DONE": "8092da1af3795c704a4d6384d901f40e316f28eb2660d42770b24075b924846f",
+  "game/ui/menu_v2/pose_stage.gd": "b645b15103d5a83961ad8c2e815b0c8a9a928ac0e1bc68ce65ed15ed959c0dfe",
+  "game/assets/penis_hibana.glb": "797a5b30a4cb50d7fce111a553c53cb6adde22225c940b051d01ad4e7e1eaa52",
+  "../panties-pele-v12-2026-12-14/build_v12.json": "8d92887318ce4f94850340378dee0d4f7bc8d417bf6b5a750f5ea54967286c67",
+  "../pelve-v16-2026-12-14/checkpoint.json": "3eac59070aa37e997dab6e5e17a8e951418047066a12f67c8f74bd9b3841d107",
+  "../pelve-v16-2026-12-14/BRIEF.json": "1a7533576661d692659d8b201c47b4bab7d6a88d46d7e018c3b6983bb0025d8c",
+  "../nadegas-costura-v18-2026-12-14/BRIEF.json": "864e242844d6a5ed82c6f6a1b6b438f7c6d1f1a43dd4660bf359bfdee796c187",
+  "../nadegas-domo-entradas-v1-2026-12-14/checkpoint.json": "9a205f8bbe0005529b4d2f07621c08b09ebbfdc14140ed1784a7ef2bbb46b1ce",
+  "../nadegas-domo-entradas-v1-2026-12-14/BRIEF.json": "90d7b58ea4a4c890eee53110655a01be5a3fdc949a203939f163a1410e5cfe69"
+ },
+ "mtimes": {
+  "game/assets/hibana.glb": 1796857127.8036103,
+  "game/.godot/imported/hibana.glb-ca7e795bcc6f672c6f2462b283506f8b.scn": 1797205869.1592348,
+  "game/assets/penis_hibana.glb": 1796867629.4004138,
+  "game/.godot/imported/penis_hibana.glb-cd8de39eff1c2dc410bfccac377da2c7.scn": 1797205836.6731198
+ },
+ "nota": "base v16 verificada integral (relatorio/manifesto/receita/folhas/checkpoint/DONE); pelve v16/costura v18/nadegas domo v1 vivas sem relatorio fechado, panties v12 build; so receita/hash sem empilhar GLB; .scn mais novo que GLB, sem reimport"
+}
