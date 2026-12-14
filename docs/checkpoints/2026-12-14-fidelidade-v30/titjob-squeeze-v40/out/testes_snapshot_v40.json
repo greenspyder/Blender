@@ -1,0 +1,147 @@
+{
+ "testes": [
+  {
+   "teste": "liberado_sintetico_png_valida_nao_branca",
+   "ok": true,
+   "detalhe": "digest=36d247a1d4af46ee14d6c861a8fb6319940c8e793d18500cb4734defb1b195a4"
+  },
+  {
+   "teste": "determinismo_digest",
+   "ok": true,
+   "detalhe": "mesmo conteudo, mesmo digest"
+  },
+  {
+   "teste": "folha_solida_branca_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO_V7.txt: folha PNG completa mas em branco/quase vazia/transparente (cores=1 dominante=1.0 desvio_lum=0.0 opacos=1.0): sheets/folha_v30_lado_a_lado.png']"
+  },
+  {
+   "teste": "folha_quase_branca_1px_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO_V7.txt: folha PNG completa mas em branco/quase vazia/transparente (cores=2 dominante=0.999674 desvio_lum=4.6 opacos=1.0): sheets/folha_v30_lado_a_lado.png']"
+  },
+  {
+   "teste": "folha_transparente_rgb_variado_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO_V7.txt: folha PNG completa mas em branco/quase vazia/transparente (cores=3072 dominante=0.000326 desvio_lum=53.4169 opacos=0.0): sheets/folha_v30_lado_a_lado.png']"
+  },
+  {
+   "teste": "folha_sub_gradiente_libera_unfilter",
+   "ok": true,
+   "detalhe": "liberado=True motivos=[]"
+  },
+  {
+   "teste": "folha_adam7_gradiente_libera",
+   "ok": true,
+   "detalhe": "liberado=True motivos=[]"
+  },
+  {
+   "teste": "folha_adam7_solida_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO_V7.txt: folha PNG completa mas em branco/quase vazia/transparente (cores=1 dominante=1.0 desvio_lum=0.0 opacos=1.0): sheets/folha_v30_lado_a_lado.png']"
+  },
+  {
+   "teste": "folha_paleta_gradiente_libera",
+   "ok": true,
+   "detalhe": "liberado=True motivos=[]"
+  },
+  {
+   "teste": "folha_paleta_solida_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO_V7.txt: folha PNG completa mas em branco/quase vazia/transparente (cores=1 dominante=1.0 desvio_lum=0.0 opacos=1.0): sheets/folha_v30_lado_a_lado.png']"
+  },
+  {
+   "teste": "folha_16bit_gradiente_libera",
+   "ok": true,
+   "detalhe": "liberado=True motivos=[]"
+  },
+  {
+   "teste": "folha_up_average_paeth_gradiente_libera",
+   "ok": true,
+   "detalhe": "filtros 2/3/4 aplicados na reconstrucao"
+  },
+  {
+   "teste": "folha_truncada_apos_ihdr_bloqueia",
+   "ok": true,
+   "detalhe": "sem IDAT/IEND nao fecha (limite v38 fechado)"
+  },
+  {
+   "teste": "folha_idat_crc_errado_bloqueia",
+   "ok": true,
+   "detalhe": "CRC de todo chunk confere"
+  },
+  {
+   "teste": "folha_zlib_corrompido_crc_ok_bloqueia",
+   "ok": true,
+   "detalhe": "IDAT tem de descomprimir"
+  },
+  {
+   "teste": "folha_scanline_curta_bloqueia",
+   "ok": true,
+   "detalhe": "raw != h*(1+row) nao fecha"
+  },
+  {
+   "teste": "folha_trailing_apos_iend_bloqueia",
+   "ok": true,
+   "detalhe": "trailing apos IEND nao fecha"
+  },
+  {
+   "teste": "folha_filtro_invalido_bloqueia",
+   "ok": true,
+   "detalhe": "filtro de scanline 0-4"
+  },
+  {
+   "teste": "folha_png_falsa_bloqueia",
+   "ok": true,
+   "detalhe": "motivos=['bracos_v7: MANIFESTO_V7.txt: folha nao e PNG completa decodificavel (chunks/CRC/IDAT/scanlines/IEND): sheets/folha_v30_lado_a_lado.png', 'bracos_v7: sem folha .png PNG-completa nao-branca fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados)']"
+  },
+  {
+   "teste": "folha_ihdr_crc_errado_bloqueia",
+   "ok": true,
+   "detalhe": "CRC IHDR nao confere"
+  },
+  {
+   "teste": "folha_symlink_escape_bloqueia",
+   "ok": true,
+   "detalhe": "motivos=['bracos_v7: MANIFESTO_V7.txt: symlink/escape para fora: sheets/folha_v30_lado_a_lado.png', 'bracos_v7: sem folha .png PNG-completa nao-branca fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados)']"
+  },
+  {
+   "teste": "manifesto_duplicata_bloqueia",
+   "ok": true,
+   "detalhe": "duas linhas mesmo path"
+  },
+  {
+   "teste": "done_substring_nao_token_bloqueia",
+   "ok": true,
+   "detalhe": "substring de hex longo nao e token"
+  },
+  {
+   "teste": "mutacao_relatorio_rejeitada",
+   "ok": true,
+   "detalhe": "motivos=['bracos_v7: MANIFESTO_V7.txt: hash nao confere: RELATORIO_V7.md']"
+  },
+  {
+   "teste": "fila_ocupada_bloqueia_exit2",
+   "ok": true,
+   "detalhe": "motivos=['fila ocupada: 1 processo(s) Godot em /proc']"
+  },
+  {
+   "teste": "leitura_rasgada_invalida",
+   "ok": true,
+   "detalhe": "passa1 != passa2"
+  },
+  {
+   "teste": "folha_fora_manifesto_bloqueia",
+   "ok": true,
+   "detalhe": "hash+folha exige manifesto"
+  },
+  {
+   "teste": "snapshot_velho_nao_autoriza_apos_fechar",
+   "ok": true,
+   "detalhe": "exige snapshot novo/frente nova, sem polling"
+  }
+ ],
+ "ok": 28,
+ "total": 28,
+ "nota": "sintetico em tmp; trio real so no snapshot unico"
+}

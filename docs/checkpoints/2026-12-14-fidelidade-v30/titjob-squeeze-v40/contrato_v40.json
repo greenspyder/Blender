@@ -1,0 +1,48 @@
+{
+ "anti_toctou": "se um snapshot futuro liberar: verificar(digest) com digest IDENTICO e ainda liberado imediatamente antes de CADA Godot; divergiu (trio/fila/shader mexeu) = abortar, sem nova autorizacao implicita; snapshot velho nunca autoriza estado novo (teste 28/28)",
+ "base_v38": {
+  "MANIFESTO_V38.txt": "96a079f6d3e77621030632de7a52a6c8a2b6aedd4044016b07901aa296753f33",
+  "RELATORIO_V38.md": "8207a8cb9267022e3f30f5dc5c46451873711c5e06cce065d396e5d2a1547893",
+  "checkpoint.json": "d7bd8da3f3f0698406be8c3ce820cff882349ae2beb171d2a22d1e3cdc791349",
+  "contrato_v38.json": "c0ad50feba3b6919a919a1ec8349421eb77619bb261099b3180c67dc613ffeea",
+  "manifesto_linhas_ok": "17/17"
+ },
+ "base_v39": {
+  "MANIFESTO_V39.txt": "d45fb9844145e7b04293cedffde4dc64c038655fb0096c645966ebf3a47bdecb",
+  "RELATORIO_V39.md": "74d910ffeebaf048242d5b3eb3032887c9986295a60ef3019aa377543ec0ab4a",
+  "checkpoint.json": "c7cd082d7e0218d2840587afeb7147ed828c148c8864f7284a14006704e972bf",
+  "contrato_v39.json": "b2b2b3be009d32b790bbba60a4ec66201963645987f04b43b31913f79d458ec4",
+  "manifesto_linhas_ok": "17/17",
+  "residuo_x0": "0,2279 intrinseco dw/dx=0, nenhum peso remove; max_local provisorio dose1 9,69 dose0,5 4,85; apices0",
+  "snapshot_v39_bloqueado_digest": "72a80581afe5a6339c7cd204fec7983b6b385036cd38d66b8e8c374bdebfdfd6"
+ },
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "condicao": "snapshot NOVO unico v40 (scripts/guarda_snapshot_v40.py capturar, leitura dupla, PNG-completa-nao-branca pixels-reconstruidos+anti-symlink+anti-duplicata+DONE-token) liberado: trio bracos v7/maos v16/unificado v11 fechado hash+folha PNG completa nao-branca no manifesto E fila livre; NESTA frente o snapshot 46aecf001895634fedc57819f7350b6c5ab27493930f00c8395ea5c2302902e1 (2026-12-14T19:21:00.869405+00:00) esta BLOQUEADO exit2 (trio os tres sem RELATORIO da versao/DONE/MANIFESTO/folha fechada; fila 6 Godot --import+res://render_perna.gd+res://render_rosto_v4.gd+res://render_v18.gd+res://tools_proto/proto_harness.gd+res://tools_proto16/probe_skin.gd), logo nao autoriza nada mesmo se o trio fechar depois -- liberacao exige snapshot novo em frente nova, sem polling nem re-checagem nesta frente",
+ "sem": "integracao/commit/push/adocao; H16 perfeito disp0 nao iterar; tL fora; vestido ok; dose/Q18/tdose/h/peso abertos nao presumidos; nao competir perna/bracos/maos/rosto/circulo preto; sem compilar/renderizar nesta frente bloqueada",
+ "sequencia": [
+  "indent real H16 (palma/dedos do trio fechado) antes de empilhar GLB/decurl",
+  "um Godot/projeto via /proc, nunca pkill amplo; verificar(digest) identico antes de cada Godot",
+  "shader so body.011/titjob_OH; reimportar; compilar original+cubico+quintico+centroplano a=0/0.5/1 (blend_cp_mix), cubico padrao, cp50 so se zoom x=0 mostrar vinco e x=-h/2 limpo",
+  "compilar dose 0/0.5/1 h=0.01/0.02, grep SCRIPT ERROR/shader error",
+  "render SEM ROUPA hide somente dress_001*+panties_001*, nunca body_010*",
+  "frontal V30 mesma pose/enquadramento + perfil + zoom x=0 e x=+-h/2, folha lado a lado ou sem equivalente direto declarado, olhar a folha",
+  "julgamento manual; max_local remedido; conferir mtime render x GLB x .scn; Lucas/PC/S25 portao final"
+ ],
+ "shaders": {
+  "squeeze_v40.gdshader": "d9a60262e856c6551feb910a78e428cc1d4bcc83b8a211b06aefa7eac6c28f06",
+  "squeeze_v40_blend.gdshader": "939b4b7d562fe5e791fe5d5a6d2927893b041022162cd7bfe6d9de34df1ce30d",
+  "squeeze_v40_centroplano.gdshader": "d723a64094bcb6efc03f76f26f74d5ab928f20ca38d8eacd59a543f8780fd551",
+  "squeeze_v40_quintico.gdshader": "b957797cb6bbb4ed6b9f3634d60dae69f70db1f59beadf6a3a026a359d86cd90"
+ },
+ "snapshot_v40": {
+  "capturado_em_utc": "2026-12-14T19:21:00.869405+00:00",
+  "digest": "46aecf001895634fedc57819f7350b6c5ab27493930f00c8395ea5c2302902e1",
+  "exit_code_guarda": 2,
+  "fila": "6 Godot --import, res://render_perna.gd, res://render_rosto_v4.gd, res://render_v18.gd, res://tools_proto/proto_harness.gd, res://tools_proto16/probe_skin.gd",
+  "leitura_consistente": true,
+  "liberado": false,
+  "out/contrato_render_v40.json": "db187a0e9a06ed42c2ca311efeabba98970fb245c90c812fe793cf6f64b75b03",
+  "out/snapshot_v40.json": "e1fdb212ef9795b43c226c0744ae10a0944d1a0f407770eac65ffca5dfa93f88",
+  "out/testes_snapshot_v40.json": "2038d562ea53d9e9730bcc3894f86fb07105a787d24979e1422f40db40087fae"
+ }
+}
