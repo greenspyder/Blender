@@ -1,0 +1,9 @@
+{
+ "fontes_sha256": {
+  "BRIEF.json": "e949123343dfb786a5e9bba986effb3345c165f40c677c371694168a41c5ac1b",
+  "../boca-blow-v17-2026-12-14/RELATORIO.md": "f3d8ab80ad2fcd484dfc9f30f37cde4ddae2ace4eb5765389f4964dc9c1fbbf0",
+  "../boca-blow-v17-2026-12-14/sheets/folha_blow_v17_v30.png": "90f0f4b360dccfd9189d1bbbcd5b0f029890d757bffbfe80d71cc440e2e35cdd",
+  "../boca-blow-v17-2026-12-14/MANIFESTO.sha256": "c9cecfe6d9b117178f575653a9dc0a8af3331ae5a23113a86d579e29b1f790a0"
+ },
+ "manifesto_v17": "235/235 conferidos (sha256sum -c, 0 falhas)"
+}
