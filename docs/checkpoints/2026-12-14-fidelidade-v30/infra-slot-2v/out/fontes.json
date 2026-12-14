@@ -1,0 +1,70 @@
+{
+ "fontes": {
+  "infra-render-slot-ack-2u-2026-12-14/RELATORIO.md": {
+   "sha256": "b2776fcb4a801c198f255f3fdd0f9352db378cb7faad803cf416ce0a9d2ce9b1",
+   "esperado": "b2776fcb4a801c198f255f3fdd0f9352db378cb7faad803cf416ce0a9d2ce9b1",
+   "confere": true
+  },
+  "infra-render-slot-ack-2u-2026-12-14/PACOTE_RODADA_ACK.md": {
+   "sha256": "725e269d794da6f48bc96426a5d750b477c20617440d1c887068ba8396440591",
+   "esperado": "725e269d794da6f48bc96426a5d750b477c20617440d1c887068ba8396440591",
+   "confere": true
+  },
+  "infra-render-slot-ack-2u-2026-12-14/MANIFESTO.json": {
+   "sha256": "f9675319c350a2b75269f2b926bab880f238bffdf3d6c28d41f5a45253829846",
+   "esperado": "f9675319c350a2b75269f2b926bab880f238bffdf3d6c28d41f5a45253829846",
+   "confere": true
+  },
+  "infra-render-slot-ack-2u-2026-12-14/checkpoint.json": {
+   "sha256": "6427b9e04a259ddc5bf1bb468f3cf8f347a24c6f5c9ed286233a767af6334b7e",
+   "esperado": "6427b9e04a259ddc5bf1bb468f3cf8f347a24c6f5c9ed286233a767af6334b7e",
+   "confere": true
+  },
+  "infra-render-slot-ack-2u-2026-12-14/DONE": {
+   "sha256": "8e5e4a504d196e66cd4e21c1df604a045afb0ffdc6692c8825231df9efb5fce3",
+   "esperado": "8e5e4a504d196e66cd4e21c1df604a045afb0ffdc6692c8825231df9efb5fce3",
+   "confere": true
+  },
+  "infra-render-slot-rollback-fencing-2g-2026-12-14/gate_cliente.py": {
+   "sha256": "3a8ec17d8042a02cad6be35bd4b833f0265aee656ecffb741bf3a033b9f8c4e9",
+   "esperado": "3a8ec17d8042a02cad6be35bd4b833f0265aee656ecffb741bf3a033b9f8c4e9",
+   "confere": true
+  },
+  "infra-render-slot-adocao-2e-2026-12-14/gate_cliente.py": {
+   "sha256": "13238b4c8dd59f3fb32d82f95f61826a730e89191b0ab968cade96580cd93858",
+   "esperado": "13238b4c8dd59f3fb32d82f95f61826a730e89191b0ab968cade96580cd93858",
+   "confere": true
+  },
+  "BRIEF.json": {
+   "sha256": "49dd20ac2df0755cde888461baaf80903a83080fd94860d3516d0ad03b0c0894"
+  }
+ },
+ "todas_conferem": true,
+ "herdado_2u": {
+  "testes": "127/127",
+  "ensaio_cenarios": 14,
+  "deriva_casos": 115,
+  "estresse_rodadas": 5000,
+  "fuzz_parser": 20000,
+  "auditoria_snapshot_utc": "2026-12-14T19:00:51.556583+00:00",
+  "auditoria_dirs": 886,
+  "auditoria_vivas": 17,
+  "capacidade": "17 provavel + 0 possivel",
+  "adocao_gate_2g": "0/17",
+  "store_real": "inexistente",
+  "identidade_divergente": "titjob-protoW dir x titjob-protow front_id/BRIEF",
+  "scan_incompleto": "2 vivas (cabelo-depois17/pelve-v15)",
+  "indeterminadas": 8,
+  "godot_processos_proc": 6,
+  "cordao": "NO-GO",
+  "ack_fila_declarados": false
+ },
+ "fontes_web": [
+  "https://specifications.freedesktop.org/desktop-entry-spec/latest/",
+  "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html",
+  "https://docs.python.org/3/library/zipapp.html",
+  "https://docs.python.org/3/library/os.html",
+  "https://docs.python.org/3/library/importlib.html",
+  "https://docs.npmjs.com/cli/v10/using-npm/scripts"
+ ]
+}
