@@ -1,0 +1,193 @@
+{
+ "_clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "v22": {
+  "branco_conta": 3.38,
+  "branco_ponta": 1.69,
+  "branco_boca": 0.41,
+  "bege_boca": 3.87,
+  "rosy_boca": 13.15,
+  "warm_boca": 7.1,
+  "warm_conta": 0.0,
+  "warm_ponta": 2.6,
+  "band_boca": [
+   3.23,
+   12.69
+  ],
+  "band_ponta": [
+   8.45,
+   13.93
+  ],
+  "band_conta": [
+   4.42,
+   5.38
+  ],
+  "linha_h_ponta": [
+   3.68,
+   20.71,
+   430
+  ],
+  "linha_h_conta": [
+   4.3,
+   12.08,
+   642
+  ],
+  "cum_branco_barriga": 7.02,
+  "cum_bege_barriga": 14.7,
+  "cum_band_barriga": [
+   6.69,
+   11.88
+  ]
+ },
+ "v23": {
+  "branco_conta": 3.35,
+  "branco_ponta": 1.82,
+  "branco_boca": 0.52,
+  "bege_boca": 3.89,
+  "rosy_boca": 13.15,
+  "warm_boca": 7.14,
+  "warm_conta": 0.0,
+  "warm_ponta": 2.63,
+  "band_boca": [
+   2.19,
+   8.99
+  ],
+  "band_ponta": [
+   3.88,
+   7.28
+  ],
+  "band_conta": [
+   2.34,
+   3.92
+  ],
+  "linha_h_ponta": [
+   2.43,
+   124.17,
+   698
+  ],
+  "linha_h_conta": [
+   0.8,
+   124.17,
+   698
+  ],
+  "cum_branco_barriga": 7.16,
+  "cum_bege_barriga": 14.7,
+  "cum_band_barriga": [
+   6.06,
+   10.83
+  ]
+ },
+ "v23a": {
+  "branco_conta": 3.19,
+  "branco_ponta": 1.6,
+  "branco_boca": 0.43,
+  "bege_boca": 3.92,
+  "rosy_boca": 13.14,
+  "warm_boca": 7.17,
+  "warm_conta": 0.0,
+  "warm_ponta": 2.72,
+  "band_boca": [
+   2.14,
+   8.79
+  ],
+  "band_ponta": [
+   3.81,
+   7.13
+  ],
+  "band_conta": [
+   2.27,
+   3.8
+  ],
+  "linha_h_ponta": [
+   2.31,
+   124.44,
+   698
+  ],
+  "linha_h_conta": [
+   0.53,
+   124.44,
+   698
+  ],
+  "cum_branco_barriga": 7.14,
+  "cum_bege_barriga": 14.76,
+  "cum_band_barriga": [
+   6.05,
+   10.79
+  ]
+ },
+ "v24": {
+  "branco_conta": 3.34,
+  "branco_ponta": 1.61,
+  "branco_boca": 0.41,
+  "bege_boca": 3.88,
+  "rosy_boca": 13.11,
+  "warm_boca": 7.09,
+  "warm_conta": 0.0,
+  "warm_ponta": 2.61,
+  "band_boca": [
+   2.14,
+   8.8
+  ],
+  "band_ponta": [
+   3.85,
+   7.23
+  ],
+  "band_conta": [
+   2.27,
+   3.82
+  ],
+  "linha_h_ponta": [
+   2.37,
+   124.56,
+   698
+  ],
+  "linha_h_conta": [
+   0.56,
+   124.56,
+   698
+  ],
+  "cum_branco_barriga": 7.11,
+  "cum_bege_barriga": 14.7,
+  "cum_band_barriga": [
+   6.05,
+   10.81
+  ]
+ },
+ "v24a": {
+  "branco_conta": 3.19,
+  "branco_ponta": 1.55,
+  "branco_boca": 0.39,
+  "bege_boca": 3.92,
+  "rosy_boca": 13.21,
+  "warm_boca": 7.19,
+  "warm_conta": 0.0,
+  "warm_ponta": 2.65,
+  "band_boca": [
+   2.16,
+   8.88
+  ],
+  "band_ponta": [
+   3.89,
+   7.28
+  ],
+  "band_conta": [
+   2.27,
+   3.79
+  ],
+  "linha_h_ponta": [
+   2.46,
+   124.44,
+   698
+  ],
+  "linha_h_conta": [
+   0.6,
+   124.44,
+   698
+  ],
+  "cum_branco_barriga": 7.11,
+  "cum_bege_barriga": 14.76,
+  "cum_band_barriga": [
+   6.04,
+   10.78
+  ]
+ }
+}
