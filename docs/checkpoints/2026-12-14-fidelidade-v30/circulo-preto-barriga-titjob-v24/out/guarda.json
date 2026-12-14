@@ -1,0 +1,149 @@
+{
+ "clausula": "Validacao SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do video ou declarar sem equivalente direto; print isolado nao basta; portao max_local; Lucas/PC/S25 portao final.",
+ "hide_normativo": "so dress_001*+panties_001*; nunca body_010* (DIAG com body_010 oculto nao e validacao normativa)",
+ "v23_conferencia": {
+  "RELATORIO.md": {
+   "esperado": "cf01733d849cc4cf2c18216e07b34aa885c3f980f1f8f99b134b0687524a73a5",
+   "medido": "cf01733d849cc4cf2c18216e07b34aa885c3f980f1f8f99b134b0687524a73a5",
+   "ok": true
+  },
+  "MANIFESTO.sha256": {
+   "esperado": "0c6fc3f1cd3d823449abb85424640954e38b90e05c25037b3d4341eaf3b0fe89",
+   "medido": "0c6fc3f1cd3d823449abb85424640954e38b90e05c25037b3d4341eaf3b0fe89",
+   "ok": true
+  },
+  "checkpoint.json": {
+   "esperado": "2151e825a3234d37a39281b3ca76f127ac61815e28a13fcc974e3eaa26661e68",
+   "medido": "2151e825a3234d37a39281b3ca76f127ac61815e28a13fcc974e3eaa26661e68",
+   "ok": true
+  },
+  "DONE": {
+   "esperado": "dfc4512999034a9eec3ec441ef15f8ed8e9f1c21168e10a72437f951836a68ce",
+   "medido": "dfc4512999034a9eec3ec441ef15f8ed8e9f1c21168e10a72437f951836a68ce",
+   "ok": true
+  },
+  "BRIEF.json": {
+   "esperado": "51b8a87d923b549e192ab09026af17314fc58e266429bb439a0fece502838b62",
+   "medido": "51b8a87d923b549e192ab09026af17314fc58e266429bb439a0fece502838b62",
+   "ok": true
+  },
+  "front.json": {
+   "esperado": "6ffda9f44dde45b38ef7c08e99b501f238d1aa6c71580d2f6398fb858288c720",
+   "medido": "6ffda9f44dde45b38ef7c08e99b501f238d1aa6c71580d2f6398fb858288c720",
+   "ok": true
+  },
+  "out/guarda.json": {
+   "esperado": "65f8008b8b70e7f86acbd38b9360a7451f8a9931787688e30708f5253c7ca422",
+   "medido": "65f8008b8b70e7f86acbd38b9360a7451f8a9931787688e30708f5253c7ca422",
+   "ok": true
+  },
+  "out/decisao_v23.json": {
+   "esperado": "7f8e27c148c81437c7debbadca53a7e6fc299cf1961a4b8971773812bace47fe",
+   "medido": "7f8e27c148c81437c7debbadca53a7e6fc299cf1961a4b8971773812bace47fe",
+   "ok": true
+  },
+  "out/contrato_v23.md": {
+   "esperado": "376e0a331387ee745010834d3826b485a5e42aacd2ec5c0334fd76445ed15636",
+   "medido": "376e0a331387ee745010834d3826b485a5e42aacd2ec5c0334fd76445ed15636",
+   "ok": true
+  },
+  "out/navel_mask_uniforms.gdshaderinc": {
+   "esperado": "5caf288db26874e3deaa8230105dcd4b2d3df437ae6071575f5a9672335da855",
+   "medido": "5caf288db26874e3deaa8230105dcd4b2d3df437ae6071575f5a9672335da855",
+   "ok": true
+  },
+  "scripts/decisao_v23.py": {
+   "esperado": "d3530fe47465dab954b7bb855a2fdef0863362d8c2cfe32d42d948beb0eb6bce",
+   "medido": "d3530fe47465dab954b7bb855a2fdef0863362d8c2cfe32d42d948beb0eb6bce",
+   "ok": true
+  },
+  "sheets/folha_v2_referencia.png": {
+   "esperado": "b3b322579aeee4a570b1b70beaba211207cce4ee8e86c77eaac79f3ec6bbd61f",
+   "medido": "b3b322579aeee4a570b1b70beaba211207cce4ee8e86c77eaac79f3ec6bbd61f",
+   "ok": true
+  }
+ },
+ "v23_manifesto": "14/14",
+ "versoes_mais_novas": {
+  "corpo-unificado": "corpo-unificado-v11-2026-12-14",
+  "barriga-umbigo": "barriga-umbigo-v22-2026-12-14",
+  "titjob-squeeze": "titjob-squeeze-v46-2026-12-14"
+ },
+ "frentes": {
+  "corpo-unificado-v11-2026-12-14": {
+   "dir": "/home/hatch/workspace/scratch/corpo-unificado-v11-2026-12-14",
+   "RELATORIO": [],
+   "RELATORIO_sha256": null,
+   "MANIFESTO": [],
+   "MANIFESTO_sha256": null,
+   "manifesto_conferencia": null,
+   "folhas_sheets": [],
+   "DONE": false,
+   "DONE_sha256": null,
+   "checkpoint": true,
+   "checkpoint_sha256": "7ea82e55c806455c913cc383762e4813d39c8ea95904ab07060064f24e564bc6",
+   "glbs": [
+    "proj/penis_G.glb",
+    "proj/v11_unificado.glb"
+   ],
+   "glbs_n": 2,
+   "glbs_sha256": {
+    "proj/penis_G.glb": "8c7a74e11c441595382fca20b5fe813fef2af9b84f327132fb08942adba15f43",
+    "proj/v11_unificado.glb": "f18f018a72d6ef445980e3f023794fbadf1b356cb989d43f0d526579c3df677f"
+   },
+   "trio_fechado": false
+  },
+  "barriga-umbigo-v22-2026-12-14": {
+   "dir": "/home/hatch/workspace/scratch/barriga-umbigo-v22-2026-12-14",
+   "RELATORIO": [],
+   "RELATORIO_sha256": null,
+   "MANIFESTO": [],
+   "MANIFESTO_sha256": null,
+   "manifesto_conferencia": null,
+   "folhas_sheets": [],
+   "DONE": false,
+   "DONE_sha256": null,
+   "checkpoint": false,
+   "checkpoint_sha256": null,
+   "glbs": [],
+   "glbs_n": 0,
+   "glbs_sha256": {},
+   "trio_fechado": false
+  },
+  "titjob-squeeze-v46-2026-12-14": {
+   "dir": "/home/hatch/workspace/scratch/titjob-squeeze-v46-2026-12-14",
+   "RELATORIO": [
+    "RELATORIO_V46.md"
+   ],
+   "RELATORIO_sha256": "8e8f488907944adf3bf519682adeb118064ee0778ecfb9d35800a29c23805a6e",
+   "MANIFESTO": [
+    "MANIFESTO_V46.txt"
+   ],
+   "MANIFESTO_sha256": "506b4ab8ede09a43f8ddb3aa52b2143db0fd04b938cc2e848fcebc1fb6092961",
+   "manifesto_conferencia": "17/17",
+   "folhas_sheets": [],
+   "DONE": true,
+   "DONE_sha256": "627de446ee8f930b0a1eaa094f6abaa620839dc1970c09fcd47c62408b1933da",
+   "checkpoint": true,
+   "checkpoint_sha256": "b1febcda858001667fab453402fa112c6915af7e9790a79c2c1022804fdd302b",
+   "glbs": [],
+   "glbs_n": 0,
+   "glbs_sha256": {},
+   "trio_fechado": false
+  }
+ },
+ "godot_rodando_n": 2,
+ "godot_rodando": [
+  {
+   "pid": 97509,
+   "cmd": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path game --script res://tools_proto17/harness.gd -- /home/hatch/workspace/scratch/peca-pel"
+  },
+  {
+   "pid": 98573,
+   "cmd": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path game --script res://tools_proto/proto_harness.gd -- render ride v16a rearlow"
+  }
+ ],
+ "trio_final_fechado": false,
+ "glb_unico_corpo_unificado": false,
+ "decisao": "OFFLINE: trio final nao fechado por RELATORIO/MANIFESTO/DONE hash integral e/ou fila Godot ocupada e/ou sem GLB unico, competindo prioridades (perna/bracos/maos/rosto/nadegas-domo); snapshot unico sem polling, nenhum Godot lancado/compilado, nenhum GLB empilhado, dose nao presumida; entrega = decidir_v24 (mirror x posicao/centro x inner-outer fora + folha v24 sem blur/desfocada/lowres/miniatura/ampliada/closeup/metade + duplicata digito concatenado sobre base presente) + contrato v24"
+}
