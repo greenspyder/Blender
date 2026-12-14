@@ -1,0 +1,10 @@
+{
+ "fontes_sha256": {
+  "RELATORIO_V12.md": "d6230196dbb5699f99a89125adb5113caa3c7ca3995e05788e5f387ceda702f0",
+  "/home/hatch/workspace/scratch/peca-pelve-v12-2026-12-14/MANIFESTO.md": "715c511b0508b85bc3e4b83890ac908235487831433206f79eb2e28bcbcc9e9c",
+  "/home/hatch/workspace/scratch/peca-pelve-v12-2026-12-14/out_v12/folha_v12_amazon_parte1.png": "02befba279a6c87240a77b210fb84a7a36b274d0841565a1642d942d8a8055cb",
+  "/home/hatch/workspace/scratch/pelve-v13-2026-12-14/RELATORIO_V13.md": "11ba9e1465c8b4e9aacae00e9408232c9801934740dbe0dcea40d4a6b8aeb0d7",
+  "/home/hatch/workspace/scratch/nadegas-costura-v13-2026-12-14/out13/stats_v13.json": "180e282b36e90941947c397840795ceb46d250db75f102ef183720f7a47e826b"
+ },
+ "coordenacao": "pelve v13 dose passou do ponto (v14 intermediaria recomendada, nao empilhada); costura v13 gap 1,185xD (stats, nao empilhada); panties v11 sem RELATORIO.md fechado em disco na leitura (so v10), nada empilhado"
+}

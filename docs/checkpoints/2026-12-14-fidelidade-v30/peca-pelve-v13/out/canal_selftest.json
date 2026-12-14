@@ -1,0 +1,84 @@
+{
+ "checks": [
+  {
+   "check": "perfil_boca_flare",
+   "ok": true
+  },
+  {
+   "check": "raio_1185_r16",
+   "ok": true
+  },
+  {
+   "check": "disp_centro_max",
+   "ok": true
+  },
+  {
+   "check": "disp_fora_zero",
+   "ok": true
+  },
+  {
+   "check": "disp_longe_axial_zero",
+   "ok": true
+  },
+  {
+   "check": "centro_dentro_sem_clip",
+   "ok": true
+  },
+  {
+   "check": "gap100_centro_contato_zero",
+   "ok": true
+  },
+  {
+   "check": "haste_fora_da_boca",
+   "ok": true
+  },
+  {
+   "check": "alem_capacidade",
+   "ok": true
+  },
+  {
+   "check": "tris_tubo_leve",
+   "ok": true
+  }
+ ],
+ "ok": true,
+ "rings": [
+  [
+   -10.0,
+   1.18
+  ],
+  [
+   0.0,
+   1.1
+  ],
+  [
+   15.0,
+   1.0
+  ],
+  [
+   35.0,
+   1.0
+  ],
+  [
+   60.0,
+   0.97
+  ],
+  [
+   90.0,
+   0.92
+  ],
+  [
+   120.0,
+   0.8
+  ]
+ ],
+ "depth_mm": 120.0,
+ "seg": 24,
+ "tube_tris": 288,
+ "gap_k_variantes": [
+  1.0,
+  1.185,
+  1.35
+ ],
+ "nota": "dose nao decidida; r_peca = r_med (sensibilidade) e r95 exportados no harness"
+}

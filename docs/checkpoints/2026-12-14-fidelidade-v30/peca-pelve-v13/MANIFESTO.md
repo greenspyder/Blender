@@ -1,0 +1,31 @@
+# Manifesto v13 peca/pelve canal interno/abertura guiada grossura 2026-12-14
+
+Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.
+
+## Arquivos
+fee05440f398011a5cd5f2dbd9df46ff3b54b5e6396b826f1f935db334e9d413  RELATORIO.md
+d6230196dbb5699f99a89125adb5113caa3c7ca3995e05788e5f387ceda702f0  RELATORIO_V12.md
+e5c016c69df13657042b40ebfe8b86735df3ae0945348155d938afa82f395b43  BRIEF.json
+6e6a087825e299bd24f0d6bffea77887c29f90d3a0dd46c44b3c18d1d57041b0  front.json
+6f047e2e0c4dbc83cd8bd76c26ad5baa6beff7a884c261ed54629320697b793c  canal_v13.py
+c73512f8dc5d235363368b49cd95bdc0d6c991abf5ba1371eaafa0b45b61e74e  analyze_v13.py
+5276594830981459214e5a70fff9e67c09911f78c78280e9b7f25a1149314318  make_sheet_v13.py
+6b1dc49edbda5bb45d84fa19372f5ead688a131850e00ac9a1ac8d28ec18af0e  run_v13.sh
+46c32cbf929c6c809d82a77fc18e60061cb641ecb9f3d54824e0717662feec85  scripts/passo_fontes.py
+f0e75208403eb539e02c0fc96ca7a96a2545fe147721f7de6a1d9ad388e26632  game/tools_proto13/harness.gd
+b645b15103d5a83961ad8c2e815b0c8a9a928ac0e1bc68ce65ed15ed959c0dfe  game/ui/menu_v2/pose_stage.gd
+4aa01d5c21d9a5df585055e95bf65b85cd31add2aaa05010a2da221f8c11b698  out/fontes.json
+bd5f253618fc0d1c1c0b5b6c90f4146f1694d5cf1bfd14a04afeb8c43bb45238  out/canal_selftest.json
+ba9eb82b8ec2ba6cccda90b53a7978f5d88446deb428ef6fc54e421be450273e  out/julgamento.md
+5c13738ee46d2281abc08e2075012b8bca3b773eacbb04c40dd768ad66e1b2fc  out_v13/folha_v13_canal_amazon_v30.png
+5ae1080234a1dba4d53cb7f185717a88bf15075bc782640025d972e7fa89f7c7  out_v13/folha_v13_canal_ass_ride_v30.png
+ea114ea3f3b09326a8716337bec89008213e132d419e0330ec21cda4b43f0da9  out_v13/resumo.txt
+3dde71b74517a8140f47641106894f9785b403db9f1bc09a552e033938efd0d7  run_batch_v13.log
+3a45674344070a215092e405b0b767b7277a254a2855d0a326f1bce0594c96f1  run_probe1.log
+
+## Contagens
+png_out_v13=98 (96 prints+2 folhas) json_out_v13=9
+script_errors=0 (probe1+batch 9 combos)
+hide_normativo=dress_001*1 panties_001*0-ausente-declarado body_010*1mantido; diagT hidden body_010+dress_001 (rotulado)
+regressao_v12=max_diff 0.0000mm (amazon A/ass adv/ride) max_local 2.44/0.34/0.75
+kit_v3=gerar_frente/3 validar --estrito ok biblioteca unica
