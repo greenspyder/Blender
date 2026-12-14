@@ -1,0 +1,4 @@
+Caso T6_dobra5_coxaE
+1. [dobra] coxa_E — impacto 4.64, erro local máx 0.1978, área 41 px, vista costas, conf 0.83
+   direção: —; motivo: entalhe estreito: 5.1 px para dentro, largura média 2.5 px
+   corrigir: desfazer entalhe em coxa_E: pesos de skin ou corretivo colapsando a borda

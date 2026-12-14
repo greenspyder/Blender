@@ -1,0 +1,2 @@
+Caso T0a_limpo
+Nenhuma diferença visível (pelos limiares declarados).

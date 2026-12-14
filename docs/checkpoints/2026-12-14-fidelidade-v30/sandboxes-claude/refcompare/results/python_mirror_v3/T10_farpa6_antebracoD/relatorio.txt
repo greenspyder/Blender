@@ -1,0 +1,4 @@
+Caso T10_farpa6_antebracoD
+1. [farpa] braco_D — impacto 5.76, erro local máx 0.2228, área 48 px, vista costas, conf 1.0
+   direção: —; motivo: saliência fina: 6.7 px para fora, largura média 2.1 px
+   corrigir: remover saliência em braco_D: vértice/osso de skin puxando para fora

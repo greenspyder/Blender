@@ -1,0 +1,4 @@
+Caso T26_menor_peitoE_com_id
+1. [massa_menor] peito_E — impacto 15.7, erro local máx 0.1081, área 245 px, vista frente, conf 1.0
+   direção: menor; motivo: área visível da região -21.4%
+   corrigir: aumentar volume de peito_E (menor)

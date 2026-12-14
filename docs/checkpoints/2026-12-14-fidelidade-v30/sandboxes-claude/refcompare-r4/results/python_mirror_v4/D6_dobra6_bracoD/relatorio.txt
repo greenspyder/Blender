@@ -1,0 +1,4 @@
+Caso D6_dobra6_bracoD
+1. [dobra] braco_D — impacto 11.75, erro local máx 0.3221, área 90 px, vista frente, conf 1.0
+   direção: —; motivo: entalhe estreito: 7.0 px para dentro, largura média 2.0 px
+   corrigir: desfazer entalhe em braco_D: pesos de skin ou corretivo colapsando a borda

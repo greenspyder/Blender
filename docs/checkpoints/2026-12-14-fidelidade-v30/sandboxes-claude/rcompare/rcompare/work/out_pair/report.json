@@ -1,0 +1,219 @@
+{
+  "ref": "/home/hatch/workspace/claude-sandbox/rcompare/rcompare/work/ref.png",
+  "cur": "/home/hatch/workspace/claude-sandbox/rcompare/rcompare/work/crease_60.png",
+  "regions": {
+    "rosto": {
+      "stats": {
+        "flip": {
+          "mean": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0,
+          "max_local": 0.0,
+          "frac_above": 0.0,
+          "pixels": 33856
+        },
+        "ssim": {
+          "mean": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0,
+          "max_local": 0.0,
+          "frac_above": 0.0,
+          "pixels": 33856
+        }
+      },
+      "checks": [
+        {
+          "key": "flip_max_local",
+          "value": 0.0,
+          "limit": 0.25,
+          "pass": true
+        },
+        {
+          "key": "flip_mean",
+          "value": 0.0,
+          "limit": 0.03,
+          "pass": true
+        },
+        {
+          "key": "flip_p95",
+          "value": 0.0,
+          "limit": 0.15,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    "tronco": {
+      "stats": {
+        "flip": {
+          "mean": 0.0036798002031759114,
+          "p95": 0.0,
+          "p99": 0.08538831770420074,
+          "max": 0.7529603838920593,
+          "max_local": 0.6137921810150146,
+          "frac_above": 0.004819563152896486,
+          "pixels": 84240
+        },
+        "ssim": {
+          "mean": 0.0033280960610534392,
+          "p95": 0.0,
+          "p99": 0.027217745780944824,
+          "max": 0.5386187434196472,
+          "max_local": 0.4840399920940399,
+          "frac_above": 0.006647673314339981,
+          "pixels": 84240
+        }
+      },
+      "checks": [
+        {
+          "key": "flip_max_local",
+          "value": 0.6137921810150146,
+          "limit": 0.35,
+          "pass": false
+        },
+        {
+          "key": "flip_mean",
+          "value": 0.0036798002031759114,
+          "limit": 0.03,
+          "pass": true
+        },
+        {
+          "key": "flip_p95",
+          "value": 0.0,
+          "limit": 0.15,
+          "pass": true
+        }
+      ],
+      "pass": false
+    },
+    "quadril": {
+      "stats": {
+        "flip": {
+          "mean": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0,
+          "max_local": 0.0,
+          "frac_above": 0.0,
+          "pixels": 39480
+        },
+        "ssim": {
+          "mean": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0,
+          "max_local": 0.0,
+          "frac_above": 0.0,
+          "pixels": 39480
+        }
+      },
+      "checks": [
+        {
+          "key": "flip_max_local",
+          "value": 0.0,
+          "limit": 0.35,
+          "pass": true
+        },
+        {
+          "key": "flip_mean",
+          "value": 0.0,
+          "limit": 0.03,
+          "pass": true
+        },
+        {
+          "key": "flip_p95",
+          "value": 0.0,
+          "limit": 0.15,
+          "pass": true
+        }
+      ],
+      "pass": true
+    }
+  },
+  "silhouette": {
+    "iou": 1.0,
+    "limit": 0.98,
+    "pass": true,
+    "ref_pixels": 176965,
+    "cur_pixels": 176965
+  },
+  "pass": false,
+  "timing": {
+    "flip_ms": 2182.477084999846,
+    "ssim_ms": 507.00351300019975,
+    "stats_ms": 98.9699150004526,
+    "load_ms": 412.89042700009304,
+    "total_ms": 3201.36333299979
+  },
+  "config_sha256": "49ee433eb93c21351a9b78be3c34483e9c7c192db65176e0c60960cb07a0513b",
+  "config": {
+    "ppd": 67.02064327658226,
+    "composite_bg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "local_window": 5,
+    "frac_tau": 0.3,
+    "metrics": [
+      "flip",
+      "ssim"
+    ],
+    "flip_backend": "auto",
+    "silhouette": {
+      "mode": "auto",
+      "tolerance": 0.06,
+      "alpha_threshold": 0.5
+    },
+    "regions": {
+      "rosto": {
+        "rect": [
+          868.2,
+          124.2,
+          183.60000000000002,
+          183.60000000000002
+        ]
+      },
+      "tronco": {
+        "rect": [
+          830.4,
+          291.6,
+          259.2,
+          324.0
+        ]
+      },
+      "quadril": {
+        "rect": [
+          819.6,
+          599.4000000000001,
+          280.8,
+          140.4
+        ]
+      }
+    },
+    "thresholds": {
+      "default": {
+        "flip_mean": 0.03,
+        "flip_p95": 0.15,
+        "flip_max_local": 0.35
+      },
+      "rosto": {
+        "flip_max_local": 0.25
+      },
+      "silhouette": {
+        "iou_min": 0.98
+      }
+    },
+    "sequence": {
+      "rank_by": "flip_max_local"
+    }
+  },
+  "images": [
+    "errmap_flip.png",
+    "errmap_ssim.png",
+    "triptych.png",
+    "silhouette.png"
+  ]
+}

@@ -1,0 +1,4 @@
+Caso T2_vinco120_coxaD
+1. [vinco] coxa_D — impacto 55.78, erro local máx 0.1636, área 561 px, vista frente, conf 1.0
+   direção: —; motivo: linha interna alongada (21.8:1), mais escura
+   corrigir: suavizar vinco em coxa_D: normais/sombreamento ou corretivo marcando linha

@@ -1,0 +1,4 @@
+Caso D4_desloca_nadegaD
+1. [massa_deslocada] nadega_D — impacto 332.4, erro local máx 0.4725, área 2247 px, vista costas, conf 1.0
+   direção: mais baixo; motivo: centro da região deslocado (-0.3, +10.3) px, área +0.2%
+   corrigir: reposicionar nadega_D (mais baixo)

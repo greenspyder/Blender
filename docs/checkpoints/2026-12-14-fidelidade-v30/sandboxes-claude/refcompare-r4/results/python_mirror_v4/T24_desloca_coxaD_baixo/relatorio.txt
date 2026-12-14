@@ -1,0 +1,4 @@
+Caso T24_desloca_coxaD_baixo
+1. [massa_deslocada] coxa_D — impacto 132.93, erro local máx 0.4119, área 1244 px, vista frente, conf 1.0
+   direção: mais baixo; motivo: centro da região deslocado (+0.2, +4.8) px, área +3.1%
+   corrigir: reposicionar coxa_D (mais baixo)

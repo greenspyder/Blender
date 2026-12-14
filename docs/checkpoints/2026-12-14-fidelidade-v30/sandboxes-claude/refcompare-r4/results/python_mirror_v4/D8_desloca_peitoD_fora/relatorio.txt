@@ -1,0 +1,5 @@
+Caso D8_desloca_peitoD_fora
+1. [massa_deslocada] peito_D — impacto 76.02, erro local máx 0.3413, área 657 px, vista frente, conf 1.0
+   direção: mais separado; motivo: centro da região deslocado (-5.7, +0.2) px, área +2.2%
+   corrigir: reposicionar peito_D (mais separado)
+   (secundário) [massa_menor] outros — impacto 28.22; efeito de massa_deslocada em peito_D

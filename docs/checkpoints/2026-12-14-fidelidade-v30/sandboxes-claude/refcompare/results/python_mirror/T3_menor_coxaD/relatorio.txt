@@ -1,0 +1,4 @@
+Caso T3_menor_coxaD
+1. [massa_menor] coxa_D — impacto 83.96, erro local máx 0.2573, área 806 px, vista frente, conf 0.91
+   direção: menor; motivo: área visível da região -9.8%
+   corrigir: aumentar volume de coxa_D (menor)

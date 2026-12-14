@@ -1,0 +1,59 @@
+{
+  "ref": "/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/persistent-validator/pv44/renders44/before/p44b_base_off_torso_front.png",
+  "cur": "/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/persistent-validator/pv45/renders45/after/p45a_base_off_torso_front.png",
+  "regions": {},
+  "silhouette": {
+    "iou": 1.0,
+    "limit": 0.98,
+    "pass": true,
+    "ref_pixels": 691200,
+    "cur_pixels": 691200
+  },
+  "pass": false,
+  "timing": {
+    "flip_ms": 1028.884181999274,
+    "ssim_ms": 1672.5667999999132,
+    "stats_ms": 12.5683010001012,
+    "load_ms": 495.6505650006875,
+    "total_ms": 3209.6921920001478
+  },
+  "config_sha256": "sem-arquivo",
+  "config": {
+    "ppd": 67.02064327658226,
+    "composite_bg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "local_window": 5,
+    "frac_tau": 0.3,
+    "metrics": [
+      "flip",
+      "ssim"
+    ],
+    "flip_backend": "auto",
+    "silhouette": {
+      "mode": "auto",
+      "tolerance": 0.06,
+      "alpha_threshold": 0.5
+    },
+    "regions": {},
+    "thresholds": {
+      "default": {
+        "flip_max_local": 0.5
+      },
+      "silhouette": {
+        "iou_min": 0.98
+      }
+    },
+    "sequence": {
+      "rank_by": "flip_max_local"
+    }
+  },
+  "images": [
+    "errmap_flip.png",
+    "errmap_ssim.png",
+    "triptych.png",
+    "silhouette.png"
+  ]
+}

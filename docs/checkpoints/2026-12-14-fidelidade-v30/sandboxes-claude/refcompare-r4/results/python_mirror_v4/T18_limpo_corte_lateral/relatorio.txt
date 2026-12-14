@@ -1,0 +1,2 @@
+Caso T18_limpo_corte_lateral
+Nenhuma diferença visível (pelos limiares declarados).

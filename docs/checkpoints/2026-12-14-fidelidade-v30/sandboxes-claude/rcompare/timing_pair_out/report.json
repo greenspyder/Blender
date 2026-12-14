@@ -1,0 +1,59 @@
+{
+  "ref": "work/ref.png",
+  "cur": "work/crease_120.png",
+  "regions": {},
+  "silhouette": {
+    "iou": 1.0,
+    "limit": 0.98,
+    "pass": true,
+    "ref_pixels": 176965,
+    "cur_pixels": 176965
+  },
+  "pass": false,
+  "timing": {
+    "flip_ms": 2200.00594099929,
+    "ssim_ms": 1503.446119999353,
+    "stats_ms": 33.12864599956811,
+    "load_ms": 986.1536159996831,
+    "total_ms": 4722.761754000203
+  },
+  "config_sha256": "sem-arquivo",
+  "config": {
+    "ppd": 67.02064327658226,
+    "composite_bg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "local_window": 5,
+    "frac_tau": 0.3,
+    "metrics": [
+      "flip",
+      "ssim"
+    ],
+    "flip_backend": "auto",
+    "silhouette": {
+      "mode": "auto",
+      "tolerance": 0.06,
+      "alpha_threshold": 0.5
+    },
+    "regions": {},
+    "thresholds": {
+      "default": {
+        "flip_max_local": 0.5
+      },
+      "silhouette": {
+        "iou_min": 0.98
+      }
+    },
+    "sequence": {
+      "rank_by": "flip_max_local"
+    }
+  },
+  "images": [
+    "errmap_flip.png",
+    "errmap_ssim.png",
+    "triptych.png",
+    "silhouette.png"
+  ]
+}

@@ -1,0 +1,275 @@
+{
+ "vinco_comprimento_px (barriga, prof. 0,35)": {
+  "4": {
+   "detectado": true,
+   "tipo": "sombreamento",
+   "pico": 0.143,
+   "oraculo_pico": 0.147,
+   "outros_blobs": 0
+  },
+  "6": {
+   "detectado": true,
+   "tipo": "sombreamento",
+   "pico": 0.146,
+   "oraculo_pico": 0.149,
+   "outros_blobs": 0
+  },
+  "8": {
+   "detectado": true,
+   "tipo": "sombreamento",
+   "pico": 0.146,
+   "oraculo_pico": 0.149,
+   "outros_blobs": 0
+  },
+  "10": {
+   "detectado": true,
+   "tipo": "vinco",
+   "pico": 0.146,
+   "oraculo_pico": 0.149,
+   "outros_blobs": 0
+  },
+  "12": {
+   "detectado": true,
+   "tipo": "vinco",
+   "pico": 0.146,
+   "oraculo_pico": 0.149,
+   "outros_blobs": 0
+  },
+  "15": {
+   "detectado": true,
+   "tipo": "vinco",
+   "pico": 0.146,
+   "oraculo_pico": 0.149,
+   "outros_blobs": 0
+  }
+ },
+ "vinco_profundidade (15 px, barriga)": {
+  "0.05": {
+   "detectado": false,
+   "tipo": null,
+   "pico": 0.0,
+   "oraculo_pico": 0.022,
+   "outros_blobs": 0
+  },
+  "0.08": {
+   "detectado": false,
+   "tipo": null,
+   "pico": 0.0,
+   "oraculo_pico": 0.036,
+   "outros_blobs": 0
+  },
+  "0.12": {
+   "detectado": true,
+   "tipo": "vinco",
+   "pico": 0.053,
+   "oraculo_pico": 0.053,
+   "outros_blobs": 0
+  },
+  "0.2": {
+   "detectado": true,
+   "tipo": "vinco",
+   "pico": 0.081,
+   "oraculo_pico": 0.082,
+   "outros_blobs": 0
+  },
+  "0.35": {
+   "detectado": true,
+   "tipo": "vinco",
+   "pico": 0.146,
+   "oraculo_pico": 0.149,
+   "outros_blobs": 0
+  }
+ },
+ "farpa_silhueta_px (coxa E, base 2)": {
+  "1.0": {
+   "detectado": true,
+   "tipo": "sombreamento",
+   "pico": 0.061,
+   "oraculo_pico": 0.067,
+   "outros_blobs": 0
+  },
+  "2.0": {
+   "detectado": true,
+   "tipo": "sombreamento",
+   "pico": 0.102,
+   "oraculo_pico": 0.105,
+   "outros_blobs": 0
+  },
+  "3.0": {
+   "detectado": true,
+   "tipo": "farpa",
+   "pico": 0.142,
+   "oraculo_pico": 0.144,
+   "outros_blobs": 0
+  },
+  "4.0": {
+   "detectado": true,
+   "tipo": "farpa",
+   "pico": 0.174,
+   "oraculo_pico": 0.163,
+   "outros_blobs": 0
+  },
+  "6.0": {
+   "detectado": true,
+   "tipo": "farpa",
+   "pico": 0.226,
+   "oraculo_pico": 0.195,
+   "outros_blobs": 0
+  }
+ },
+ "farpa_pele_sobre_pele_px (peito E -> tronco)": {
+  "3.0": {
+   "detectado": false,
+   "tipo": null,
+   "pico": 0.0,
+   "oraculo_pico": 0.029,
+   "outros_blobs": 0
+  },
+  "5.0": {
+   "detectado": false,
+   "tipo": null,
+   "pico": 0.0,
+   "oraculo_pico": 0.047,
+   "outros_blobs": 1
+  },
+  "8.0": {
+   "detectado": true,
+   "tipo": "farpa",
+   "pico": 0.041,
+   "oraculo_pico": 0.059,
+   "outros_blobs": 1
+  },
+  "12.0": {
+   "detectado": true,
+   "tipo": "farpa",
+   "pico": 0.045,
+   "oraculo_pico": 0.069,
+   "outros_blobs": 0
+  }
+ },
+ "massa_menor_coxaD_fator (raios x/z)": {
+  "0.99": {
+   "detectado": false,
+   "tipo": null,
+   "pico": 0.0,
+   "oraculo_pico": 0.006,
+   "outros_blobs": 0
+  },
+  "0.98": {
+   "detectado": false,
+   "tipo": null,
+   "pico": 0.0,
+   "oraculo_pico": 0.013,
+   "outros_blobs": 0
+  },
+  "0.97": {
+   "detectado": false,
+   "tipo": null,
+   "pico": 0.0,
+   "oraculo_pico": 0.019,
+   "outros_blobs": 0
+  },
+  "0.96": {
+   "detectado": false,
+   "tipo": null,
+   "pico": 0.0,
+   "oraculo_pico": 0.021,
+   "outros_blobs": 0
+  },
+  "0.95": {
+   "detectado": true,
+   "tipo": "sombreamento",
+   "pico": 0.047,
+   "oraculo_pico": 0.023,
+   "outros_blobs": 0
+  },
+  "0.93": {
+   "detectado": true,
+   "tipo": "massa_menor",
+   "pico": 0.132,
+   "oraculo_pico": 0.136,
+   "outros_blobs": 0
+  },
+  "0.9": {
+   "detectado": true,
+   "tipo": "massa_menor",
+   "pico": 0.257,
+   "oraculo_pico": 0.266,
+   "outros_blobs": 0
+  }
+ },
+ "massa_menor_bracoE_fator (raios x/z)": {
+  "0.95": {
+   "detectado": false,
+   "tipo": null,
+   "pico": 0.0,
+   "oraculo_pico": 0.006,
+   "outros_blobs": 0
+  },
+  "0.9": {
+   "detectado": false,
+   "tipo": null,
+   "pico": 0.0,
+   "oraculo_pico": 0.029,
+   "outros_blobs": 0
+  },
+  "0.85": {
+   "detectado": true,
+   "tipo": "massa_menor",
+   "pico": 0.126,
+   "oraculo_pico": 0.123,
+   "outros_blobs": 0
+  },
+  "0.8": {
+   "detectado": true,
+   "tipo": "massa_menor",
+   "pico": 0.222,
+   "oraculo_pico": 0.234,
+   "outros_blobs": 0
+  },
+  "0.75": {
+   "detectado": true,
+   "tipo": "massa_menor",
+   "pico": 0.329,
+   "oraculo_pico": 0.339,
+   "outros_blobs": 0
+  }
+ },
+ "desloca_nadega... (frente) peitoD dx px": {
+  "0.5": {
+   "detectado": false,
+   "tipo": null,
+   "pico": 0.0,
+   "oraculo_pico": 0.013,
+   "outros_blobs": 0
+  },
+  "1.0": {
+   "detectado": false,
+   "tipo": null,
+   "pico": 0.0,
+   "oraculo_pico": 0.026,
+   "outros_blobs": 0
+  },
+  "1.5": {
+   "detectado": true,
+   "tipo": "massa_deslocada",
+   "pico": 0.097,
+   "oraculo_pico": 0.042,
+   "outros_blobs": 0
+  },
+  "2.0": {
+   "detectado": true,
+   "tipo": "massa_deslocada",
+   "pico": 0.107,
+   "oraculo_pico": 0.142,
+   "outros_blobs": 1
+  },
+  "3.0": {
+   "detectado": true,
+   "tipo": "massa_deslocada",
+   "pico": 0.187,
+   "oraculo_pico": 0.206,
+   "outros_blobs": 1
+  }
+ }
+}

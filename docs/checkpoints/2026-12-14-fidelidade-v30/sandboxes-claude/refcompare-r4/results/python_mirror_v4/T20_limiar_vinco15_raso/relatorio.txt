@@ -1,0 +1,4 @@
+Caso T20_limiar_vinco15_raso
+1. [vinco] barriga — impacto 1.11, erro local máx 0.0454, área 26 px, vista frente, conf 0.57
+   direção: —; motivo: linha interna alongada (6.5:1), mais escura
+   corrigir: suavizar vinco em barriga: normais/sombreamento ou corretivo marcando linha

@@ -1,0 +1,7 @@
+Caso T17_multiplo
+1. [vinco] coxa_E — impacto 14.44, erro local máx 0.1513, área 146 px, vista frente, conf 0.98
+   direção: —; motivo: linha interna alongada (5.7:1), mais escura
+   corrigir: suavizar vinco em coxa_E: normais/sombreamento ou corretivo marcando linha
+2. [farpa] coxa_D — impacto 5.33, erro local máx 0.197, área 45 px, vista costas, conf 1.0
+   direção: —; motivo: saliência fina: 6.3 px para fora, largura média 2.1 px
+   corrigir: remover saliência em coxa_D: vértice/osso de skin puxando para fora

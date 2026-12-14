@@ -1,0 +1,2 @@
+Caso T8_limpo
+Nenhuma diferença visível (pelos limiares declarados).

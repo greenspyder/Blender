@@ -1,0 +1,4 @@
+Caso D5_farpa8_coxaE
+1. [farpa] coxa_E — impacto 10.16, erro local máx 0.291, área 67 px, vista frente, conf 1.0
+   direção: —; motivo: saliência fina: 7.3 px para fora, largura média 2.3 px
+   corrigir: remover saliência em coxa_E: vértice/osso de skin puxando para fora

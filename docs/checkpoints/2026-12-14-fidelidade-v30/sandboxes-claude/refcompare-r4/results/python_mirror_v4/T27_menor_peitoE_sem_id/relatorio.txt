@@ -1,0 +1,8 @@
+Caso T27_menor_peitoE_sem_id
+1. [sombreamento] peito_E — impacto 15.22, erro local máx 0.1081, área 234 px, vista frente, conf 0.65
+   direção: —; motivo: diferença de tom sem mudança de forma mensurável
+   corrigir: revisar tom/sombreamento em peito_E
+2. [vinco] peito_E — impacto 0.48, erro local máx 0.0465, área 11 px, vista frente, conf 0.35
+   direção: —; motivo: linha interna alongada (3.3:1), mais escura
+   corrigir: suavizar vinco em peito_E: normais/sombreamento ou corretivo marcando linha
+AVISO: sem passe de ID da candidata — sem supressão de secundários; massa interna sai como 'sombreamento'.

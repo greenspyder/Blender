@@ -1,0 +1,39 @@
+# Limiares fixados ANTES do teste. O relatório registra o sha256 deste arquivo.
+ppd = 67.02              # pixels por grau de visão (padrão FLIP: monitor 0,7 m de largura, 4K, a 0,7 m)
+composite_bg = [0.0, 0.0, 0.0]   # imagens com alfa são compostas sobre esta cor antes do FLIP
+local_window = 5         # janela (px) do "máx local": média do erro numa janela k×k; pega vincos, ignora pixel solto
+frac_tau = 0.3           # frac_above = fração de pixels com erro > tau
+metrics = ["flip", "ssim"]       # "lpips" é opcional (exige torch + lpips)
+flip_backend = "auto"    # "auto": usa flip_evaluator oficial se instalado; senão a implementação numpy
+
+[silhouette]
+mode = "auto"            # auto: alfa se houver, senão limiar sobre a cor de fundo
+alpha_threshold = 0.5
+tolerance = 0.06         # distância máx. por canal à cor de fundo (modo limiar)
+# color = [0.18, 0.2, 0.24]   # cor de fundo fixa; omitida = mediana da borda da referência
+
+[regions.rosto]
+rect = [868, 124, 184, 184]          # x, y, largura, altura (px)
+
+[regions.tronco]
+rect = [0.43, 0.27, 0.135, 0.30]     # também aceita coordenadas normalizadas
+units = "norm"
+
+[regions.quadril]
+mask = "masks/quadril.png"           # branco = dentro; relativo à pasta deste arquivo
+# mask_dir = "masks/quadril/"        # em sequências: uma máscara por frame, mesmo nome do frame
+
+[thresholds.default]     # limites SUPERIORES: valor <= limite passa
+flip_mean = 0.03
+flip_p95 = 0.15
+flip_max_local = 0.35
+
+[thresholds.rosto]       # mais rígido no rosto
+flip_max_local = 0.25
+ssim_p99 = 0.10
+
+[thresholds.silhouette]
+iou_min = 0.98
+
+[sequence]
+rank_by = "flip_max_local"   # estatística usada para escolher o pior frame

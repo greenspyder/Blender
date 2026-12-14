@@ -1,0 +1,2 @@
+Caso T0b_limpo_jitter
+Nenhuma diferença visível (pelos limiares declarados).

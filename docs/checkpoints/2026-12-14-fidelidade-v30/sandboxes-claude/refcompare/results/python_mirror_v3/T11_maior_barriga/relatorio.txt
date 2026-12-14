@@ -1,0 +1,4 @@
+Caso T11_maior_barriga
+1. [massa_maior] barriga — impacto 239.34, erro local máx 0.4619, área 1884 px, vista frente, conf 1.0
+   direção: maior; motivo: área visível da região +17.8%
+   corrigir: reduzir volume de barriga (maior)

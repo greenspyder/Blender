@@ -1,0 +1,4 @@
+Caso T1_vinco15_peitoD
+1. [vinco] peito_D — impacto 10.12, erro local máx 0.1491, área 113 px, vista frente, conf 0.89
+   direção: —; motivo: linha interna alongada (4.6:1), mais escura
+   corrigir: suavizar vinco em peito_D: normais/sombreamento ou corretivo marcando linha

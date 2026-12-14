@@ -1,0 +1,7 @@
+Caso D9_multiplo_antigoT12
+1. [massa_deslocada] coxa_E — impacto 79.78, erro local máx 0.355, área 811 px, vista costas, conf 1.0
+   direção: mais baixo; motivo: centro da região deslocado (+0.1, +3.1) px, área +4.6%
+   corrigir: reposicionar coxa_E (mais baixo)
+2. [vinco] braco_D — impacto 15.52, erro local máx 0.1516, área 164 px, vista frente, conf 1.0
+   direção: —; motivo: linha interna alongada (6.9:1), mais escura
+   corrigir: suavizar vinco em braco_D: normais/sombreamento ou corretivo marcando linha

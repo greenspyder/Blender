@@ -1,0 +1,10 @@
+Caso T7_multiplo
+1. [massa_menor] nadega_E — impacto 130.74, erro local máx 0.392, área 1176 px, vista costas, conf 1.0
+   direção: menor; motivo: área visível da região -22.5%
+   corrigir: aumentar volume de nadega_E (menor)
+2. [vinco] barriga — impacto 31.04, erro local máx 0.1526, área 341 px, vista frente, conf 1.0
+   direção: —; motivo: linha interna alongada (13.7:1), mais escura
+   corrigir: suavizar vinco em barriga: normais/sombreamento ou corretivo marcando linha
+3. [farpa] cabeca — impacto 3.69, erro local máx 0.1541, área 35 px, vista frente, conf 1.0
+   direção: —; motivo: saliência fina: 6.0 px para fora, largura média 1.2 px
+   corrigir: remover saliência em cabeca: vértice/osso de skin puxando para fora

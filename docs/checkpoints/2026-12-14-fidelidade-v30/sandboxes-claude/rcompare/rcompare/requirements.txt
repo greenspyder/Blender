@@ -1,0 +1,8 @@
+# obrigatórias
+numpy>=1.24
+opencv-python-headless>=4.8
+scikit-image>=0.21      # SSIM (segunda opinião)
+matplotlib>=3.7         # só para o gráfico de série temporal das sequências
+# opcionais (detectadas em tempo de execução)
+# flip-evaluator        # FLIP oficial da NVIDIA; usado no lugar da implementação numpy se presente
+# torch lpips           # LPIPS espacial (pesado: ~centenas de MB + pesos baixados na 1ª execução)

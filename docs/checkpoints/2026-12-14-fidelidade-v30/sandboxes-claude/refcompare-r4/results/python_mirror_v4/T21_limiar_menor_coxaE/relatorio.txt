@@ -1,0 +1,7 @@
+Caso T21_limiar_menor_coxaE
+1. [massa_menor] coxa_E — impacto 7.11, erro local máx 0.0776, área 122 px, vista costas, conf 0.72
+   direção: —; motivo: massa para dentro, ampla, sem mudança de região mensurável
+   corrigir: aumentar volume de coxa_E
+2. [sombreamento] coxa_E — impacto 0.08, erro local máx 0.0427, área 2 px, vista costas, conf 0.18
+   direção: —; motivo: diferença de tom sem mudança de forma mensurável
+   corrigir: revisar tom/sombreamento em coxa_E

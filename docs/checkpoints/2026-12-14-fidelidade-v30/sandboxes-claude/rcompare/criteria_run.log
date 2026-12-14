@@ -1,0 +1,291 @@
+{
+  "identica": {
+    "max_any_stat": 0.0,
+    "iou": 1.0,
+    "pass": true
+  },
+  "vinco": [
+    {
+      "comprimento_px": 0,
+      "tronco": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0,
+        "max_local": 0.0,
+        "frac_above": 0.0
+      },
+      "imagem_inteira_mean": 0.0,
+      "tronco_pass": true,
+      "falhou": []
+    },
+    {
+      "comprimento_px": 15,
+      "tronco": {
+        "mean": 0.00107,
+        "p95": 0.0,
+        "p99": 0.00034,
+        "max": 0.71984,
+        "max_local": 0.5785,
+        "frac_above": 0.00129
+      },
+      "imagem_inteira_mean": 4.3e-05,
+      "tronco_pass": false,
+      "falhou": [
+        "flip_max_local"
+      ]
+    },
+    {
+      "comprimento_px": 30,
+      "tronco": {
+        "mean": 0.00195,
+        "p95": 0.0,
+        "p99": 0.00833,
+        "max": 0.74647,
+        "max_local": 0.59947,
+        "frac_above": 0.00245
+      },
+      "imagem_inteira_mean": 7.9e-05,
+      "tronco_pass": false,
+      "falhou": [
+        "flip_max_local"
+      ]
+    },
+    {
+      "comprimento_px": 60,
+      "tronco": {
+        "mean": 0.00368,
+        "p95": 0.0,
+        "p99": 0.08539,
+        "max": 0.75296,
+        "max_local": 0.61379,
+        "frac_above": 0.00482
+      },
+      "imagem_inteira_mean": 0.000149,
+      "tronco_pass": false,
+      "falhou": [
+        "flip_max_local"
+      ]
+    },
+    {
+      "comprimento_px": 120,
+      "tronco": {
+        "mean": 0.00707,
+        "p95": 0.0,
+        "p99": 0.27628,
+        "max": 0.75518,
+        "max_local": 0.61447,
+        "frac_above": 0.00943
+      },
+      "imagem_inteira_mean": 0.000287,
+      "tronco_pass": false,
+      "falhou": [
+        "flip_max_local"
+      ]
+    },
+    {
+      "comprimento_px": 240,
+      "tronco": {
+        "mean": 0.01253,
+        "p95": 0.01921,
+        "p99": 0.46666,
+        "max": 0.75449,
+        "max_local": 0.61471,
+        "frac_above": 0.01679
+      },
+      "imagem_inteira_mean": 0.000509,
+      "tronco_pass": false,
+      "falhou": [
+        "flip_max_local"
+      ]
+    }
+  ],
+  "subpixel": [
+    {
+      "dx_px": 0.25,
+      "tronco": {
+        "mean": 0.01259,
+        "p95": 0.05207,
+        "p99": 0.11128,
+        "max": 0.19523,
+        "max_local": 0.14281,
+        "frac_above": 0.0
+      },
+      "rosto": {
+        "mean": 0.01592,
+        "p95": 0.05964,
+        "p99": 0.12016,
+        "max": 0.17965,
+        "max_local": 0.11748,
+        "frac_above": 0.0
+      },
+      "iou": 0.9953,
+      "pass": true
+    },
+    {
+      "dx_px": 0.5,
+      "tronco": {
+        "mean": 0.02202,
+        "p95": 0.06551,
+        "p99": 0.17995,
+        "max": 0.28318,
+        "max_local": 0.19764,
+        "frac_above": 0.0
+      },
+      "rosto": {
+        "mean": 0.02505,
+        "p95": 0.08616,
+        "p99": 0.19227,
+        "max": 0.27525,
+        "max_local": 0.18115,
+        "frac_above": 0.0
+      },
+      "iou": 0.99082,
+      "pass": true
+    },
+    {
+      "dx_px": 1.0,
+      "tronco": {
+        "mean": 0.05454,
+        "p95": 0.11316,
+        "p99": 0.29444,
+        "max": 0.39445,
+        "max_local": 0.30269,
+        "frac_above": 0.00951
+      },
+      "rosto": {
+        "mean": 0.04935,
+        "p95": 0.14336,
+        "p99": 0.30859,
+        "max": 0.39787,
+        "max_local": 0.27405,
+        "frac_above": 0.01131
+      },
+      "iou": 0.98174,
+      "pass": false
+    }
+  ],
+  "ruido_2_255": {
+    "tronco": {
+      "mean": 0.01754,
+      "p95": 0.03249,
+      "p99": 0.0386,
+      "max": 0.05211,
+      "max_local": 0.04146,
+      "frac_above": 0.0
+    },
+    "pass": true
+  },
+  "iou": [
+    {
+      "forma": "retângulo 400x600",
+      "desloc": [
+        5,
+        0
+      ],
+      "esperado": 0.9753086419753086,
+      "medido": 0.9753086419753086,
+      "erro_abs": 0.0
+    },
+    {
+      "forma": "retângulo 400x600",
+      "desloc": [
+        3,
+        4
+      ],
+      "esperado": 0.9721596791953588,
+      "medido": 0.9721596791953588,
+      "erro_abs": 0.0
+    },
+    {
+      "forma": "retângulo 400x600",
+      "desloc": [
+        20,
+        0
+      ],
+      "esperado": 0.9047619047619048,
+      "medido": 0.9047619047619048,
+      "erro_abs": 0.0
+    },
+    {
+      "forma": "círculo r=200 (AA, alfa>0.5)",
+      "desloc": [
+        5,
+        0
+      ],
+      "esperado": 0.9686684839128761,
+      "medido": 0.9687582778877167,
+      "erro_abs": 8.979397484065732e-05
+    },
+    {
+      "forma": "círculo r=200 (AA, alfa>0.5)",
+      "desloc": [
+        20,
+        0
+      ],
+      "esperado": 0.8803435106117307,
+      "medido": 0.8806272280064599,
+      "erro_abs": 0.0002837173947292104
+    },
+    {
+      "forma": "retângulo, modo limiar de fundo (sem alfa)",
+      "desloc": [
+        5,
+        0
+      ],
+      "esperado": 0.9753086419753086,
+      "medido": 0.9753086419753086,
+      "erro_abs": 0.0
+    }
+  ],
+  "xadrez_vs_invertido": {
+    "flip_mean": 0.0016790555091574788,
+    "diff_absoluta_mean": 1.0
+  },
+  "custo_1080p_ms": {
+    "flip_ms": 1899.9,
+    "ssim_ms": 583.6,
+    "stats_ms": 98.3,
+    "load_ms": 573.5,
+    "total_ms": 3233.8,
+    "com_relatorio_e_pngs_ms": 4084.6,
+    "so_flip_total_ms": 2506.5
+  },
+  "sequencia_100": {
+    "tempo": {
+      "jobs_1": {
+        "total_s": 280.61,
+        "ms_por_frame": 2806.1
+      },
+      "jobs_2": {
+        "total_s": 208.43,
+        "ms_por_frame": 2084.3
+      },
+      "jobs_2_flip+ssim": {
+        "total_s": 187.01,
+        "ms_por_frame": 1870.1
+      }
+    },
+    "pass": false,
+    "tronco_frames_reprovados": [
+      "frame_0040.png",
+      "frame_0041.png",
+      "frame_0042.png",
+      "frame_0043.png",
+      "frame_0044.png"
+    ],
+    "tronco_pior_frame": "frame_0043.png",
+    "outras_regioes_pass": {
+      "_imagem_inteira": false,
+      "rosto": true,
+      "quadril": true
+    }
+  },
+  "exit_codes": {
+    "identica": 0,
+    "vinco": 1,
+    "arquivo_inexistente": 2,
+    "tamanho_diferente": 2,
+    "sequencia": 1
+  }
+}

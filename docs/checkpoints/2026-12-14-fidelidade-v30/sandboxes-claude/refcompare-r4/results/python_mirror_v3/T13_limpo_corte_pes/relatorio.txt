@@ -1,0 +1,2 @@
+Caso T13_limpo_corte_pes
+Nenhuma diferença visível (pelos limiares declarados).

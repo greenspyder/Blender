@@ -1,0 +1,4 @@
+Caso T22_limiar_farpa7_pele
+1. [sombreamento] outros — impacto 0.25, erro local máx 0.0433, área 6 px, vista frente, conf 0.19
+   direção: —; motivo: diferença de tom sem mudança de forma mensurável
+   corrigir: revisar tom/sombreamento em outros

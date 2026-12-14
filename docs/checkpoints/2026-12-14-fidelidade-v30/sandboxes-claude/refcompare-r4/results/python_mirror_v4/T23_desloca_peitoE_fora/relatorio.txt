@@ -1,0 +1,4 @@
+Caso T23_desloca_peitoE_fora
+1. [massa_deslocada] peito_E — impacto 59.99, erro local máx 0.164, área 730 px, vista frente, conf 1.0
+   direção: mais separado; motivo: centro da região deslocado (+4.8, -0.1) px, área +1.3%
+   corrigir: reposicionar peito_E (mais separado)

@@ -1,0 +1,7 @@
+Caso T10_farpa6_antebracoD
+1. [massa_deslocada] outros — impacto 93.26, erro local máx 0.589, área 374 px, vista frente, conf 0.92
+   direção: mais alto; motivo: centro da região deslocado (+0.0, -3.4) px, área -1.7%
+   corrigir: reposicionar outros (mais alto)
+2. [farpa] braco_D — impacto 5.74, erro local máx 0.2225, área 48 px, vista costas, conf 1.0
+   direção: —; motivo: saliência fina: 6.7 px para fora, largura média 2.1 px
+   corrigir: remover saliência em braco_D: vértice/osso de skin puxando para fora

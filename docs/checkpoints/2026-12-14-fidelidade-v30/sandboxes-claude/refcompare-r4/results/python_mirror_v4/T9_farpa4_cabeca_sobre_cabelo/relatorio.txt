@@ -1,0 +1,4 @@
+Caso T9_farpa4_cabeca_sobre_cabelo
+1. [farpa] cabeca — impacto 3.51, erro local máx 0.1528, área 36 px, vista frente, conf 0.88
+   direção: —; motivo: saliência fina: 5.0 px para fora, largura média 2.2 px
+   corrigir: remover saliência em cabeca: vértice/osso de skin puxando para fora

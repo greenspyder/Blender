@@ -1,0 +1,417 @@
+[
+ {
+  "caso": "D1_limpo",
+  "camera": [
+   6.3,
+   -3.8,
+   1.025,
+   1.2
+  ],
+  "discrepancias": 0,
+  "falsos_positivos": 0,
+  "fp_detalhe": [],
+  "defeitos": [],
+  "alinhamento": {
+   "frente": {
+    "trans_px": 0.014,
+    "escala_pct": 0.003,
+    "rot_graus": 0.0,
+    "residuo_px": 0.168,
+    "avaliacoes": 105,
+    "estimado": {
+     "tx": 6.299,
+     "ty": -3.814,
+     "s": 1.02497,
+     "theta": 1.2
+    }
+   },
+   "costas": {
+    "trans_px": 0.014,
+    "escala_pct": 0.003,
+    "rot_graus": 0.0,
+    "residuo_px": 0.168,
+    "avaliacoes": 105,
+    "estimado": {
+     "tx": 6.299,
+     "ty": -3.814,
+     "s": 1.02497,
+     "theta": 1.2
+    }
+   }
+  },
+  "ew_max": {
+   "frente": 0.0173,
+   "costas": 0.0173
+  },
+  "zero_visivel": false,
+  "segundos": 1.5
+ },
+ {
+  "caso": "D2_vinco40_barriga",
+  "camera": [
+   6.3,
+   -3.8,
+   1.025,
+   1.2
+  ],
+  "discrepancias": 1,
+  "falsos_positivos": 0,
+  "fp_detalhe": [],
+  "defeitos": [
+   {
+    "defeito": "vinco",
+    "regiao": "barriga",
+    "esperado": "vinco",
+    "detectado": true,
+    "tipo": "vinco",
+    "tipo_ok": true,
+    "impacto": 27.44,
+    "rank": 1,
+    "direcao": [],
+    "oracle_impact": 27.76
+   }
+  ],
+  "alinhamento": {
+   "frente": {
+    "trans_px": 0.014,
+    "escala_pct": 0.003,
+    "rot_graus": 0.0,
+    "residuo_px": 0.168,
+    "avaliacoes": 105,
+    "estimado": {
+     "tx": 6.299,
+     "ty": -3.814,
+     "s": 1.02497,
+     "theta": 1.2
+    }
+   },
+   "costas": {
+    "trans_px": 0.014,
+    "escala_pct": 0.003,
+    "rot_graus": 0.0,
+    "residuo_px": 0.168,
+    "avaliacoes": 105,
+    "estimado": {
+     "tx": 6.299,
+     "ty": -3.814,
+     "s": 1.02497,
+     "theta": 1.2
+    }
+   }
+  },
+  "ew_max": {
+   "frente": 0.1651,
+   "costas": 0.0173
+  },
+  "zero_visivel": false,
+  "segundos": 1.9
+ },
+ {
+  "caso": "D3_menor_peitoE",
+  "camera": [
+   6.3,
+   -3.8,
+   1.025,
+   1.2
+  ],
+  "discrepancias": 1,
+  "falsos_positivos": 0,
+  "fp_detalhe": [],
+  "defeitos": [
+   {
+    "defeito": "massa",
+    "regiao": "peito_E",
+    "esperado": "massa_menor",
+    "detectado": true,
+    "tipo": "massa_menor",
+    "tipo_ok": true,
+    "impacto": 48.05,
+    "rank": 1,
+    "direcao": [
+     "menor"
+    ],
+    "oracle_impact": 50.39
+   }
+  ],
+  "alinhamento": {
+   "frente": {
+    "trans_px": 0.014,
+    "escala_pct": 0.003,
+    "rot_graus": 0.0,
+    "residuo_px": 0.168,
+    "avaliacoes": 105,
+    "estimado": {
+     "tx": 6.299,
+     "ty": -3.814,
+     "s": 1.02497,
+     "theta": 1.2
+    }
+   },
+   "costas": {
+    "trans_px": 0.014,
+    "escala_pct": 0.003,
+    "rot_graus": 0.0,
+    "residuo_px": 0.168,
+    "avaliacoes": 105,
+    "estimado": {
+     "tx": 6.299,
+     "ty": -3.814,
+     "s": 1.02497,
+     "theta": 1.2
+    }
+   }
+  },
+  "ew_max": {
+   "frente": 0.2241,
+   "costas": 0.0173
+  },
+  "zero_visivel": false,
+  "segundos": 1.8,
+  "direcao_esperada": "menor",
+  "direcao_ok": true
+ },
+ {
+  "caso": "D4_desloca_nadegaD",
+  "camera": [
+   6.3,
+   -3.8,
+   1.025,
+   1.2
+  ],
+  "discrepancias": 1,
+  "falsos_positivos": 0,
+  "fp_detalhe": [],
+  "defeitos": [
+   {
+    "defeito": "desloca",
+    "regiao": "nadega_D",
+    "esperado": "massa_deslocada",
+    "detectado": true,
+    "tipo": "massa_deslocada",
+    "tipo_ok": true,
+    "impacto": 332.4,
+    "rank": 1,
+    "direcao": [
+     "mais baixo"
+    ],
+    "oracle_impact": 333.64
+   }
+  ],
+  "alinhamento": {
+   "frente": {
+    "trans_px": 0.005,
+    "escala_pct": 0.005,
+    "rot_graus": 0.001,
+    "residuo_px": 0.2351,
+    "avaliacoes": 125,
+    "estimado": {
+     "tx": 6.3,
+     "ty": -3.805,
+     "s": 1.02505,
+     "theta": 1.201
+    }
+   },
+   "costas": {
+    "trans_px": 0.02,
+    "escala_pct": 0.005,
+    "rot_graus": 0.001,
+    "residuo_px": 0.2325,
+    "avaliacoes": 133,
+    "estimado": {
+     "tx": 6.29,
+     "ty": -3.817,
+     "s": 1.02505,
+     "theta": 1.199
+    }
+   }
+  },
+  "ew_max": {
+   "frente": 0.5433,
+   "costas": 0.4725
+  },
+  "zero_visivel": false,
+  "segundos": 2.0,
+  "direcao_esperada": "mais baixo",
+  "direcao_ok": true
+ },
+ {
+  "caso": "D5_farpa8_coxaE",
+  "camera": [
+   6.3,
+   -3.8,
+   1.025,
+   1.2
+  ],
+  "discrepancias": 1,
+  "falsos_positivos": 0,
+  "fp_detalhe": [],
+  "defeitos": [
+   {
+    "defeito": "farpa",
+    "regiao": "coxa_E",
+    "esperado": "farpa",
+    "detectado": true,
+    "tipo": "farpa",
+    "tipo_ok": true,
+    "impacto": 10.16,
+    "rank": 1,
+    "direcao": [],
+    "oracle_impact": 10.29
+   }
+  ],
+  "alinhamento": {
+   "frente": {
+    "trans_px": 0.016,
+    "escala_pct": 0.003,
+    "rot_graus": 0.001,
+    "residuo_px": 0.1778,
+    "avaliacoes": 104,
+    "estimado": {
+     "tx": 6.289,
+     "ty": -3.811,
+     "s": 1.02497,
+     "theta": 1.201
+    }
+   },
+   "costas": {
+    "trans_px": 0.015,
+    "escala_pct": 0.003,
+    "rot_graus": 0.002,
+    "residuo_px": 0.1778,
+    "avaliacoes": 120,
+    "estimado": {
+     "tx": 6.292,
+     "ty": -3.812,
+     "s": 1.02497,
+     "theta": 1.198
+    }
+   }
+  },
+  "ew_max": {
+   "frente": 0.291,
+   "costas": 0.3005
+  },
+  "zero_visivel": false,
+  "segundos": 2.0
+ },
+ {
+  "caso": "D6_dobra6_bracoD",
+  "camera": [
+   6.3,
+   -3.8,
+   1.025,
+   1.2
+  ],
+  "discrepancias": 1,
+  "falsos_positivos": 0,
+  "fp_detalhe": [],
+  "defeitos": [
+   {
+    "defeito": "dobra",
+    "regiao": "braco_D",
+    "esperado": "dobra",
+    "detectado": true,
+    "tipo": "dobra",
+    "tipo_ok": true,
+    "impacto": 11.75,
+    "rank": 1,
+    "direcao": [],
+    "oracle_impact": 12.33
+   }
+  ],
+  "alinhamento": {
+   "frente": {
+    "trans_px": 0.012,
+    "escala_pct": 0.002,
+    "rot_graus": 0.0,
+    "residuo_px": 0.1757,
+    "avaliacoes": 111,
+    "estimado": {
+     "tx": 6.295,
+     "ty": -3.81,
+     "s": 1.02502,
+     "theta": 1.2
+    }
+   },
+   "costas": {
+    "trans_px": 0.017,
+    "escala_pct": 0.003,
+    "rot_graus": 0.0,
+    "residuo_px": 0.1758,
+    "avaliacoes": 118,
+    "estimado": {
+     "tx": 6.287,
+     "ty": -3.811,
+     "s": 1.02503,
+     "theta": 1.2
+    }
+   }
+  },
+  "ew_max": {
+   "frente": 0.3221,
+   "costas": 0.162
+  },
+  "zero_visivel": false,
+  "segundos": 1.9
+ },
+ {
+  "caso": "D7_vinco15_barriga",
+  "camera": [
+   6.3,
+   -3.8,
+   1.025,
+   1.2
+  ],
+  "discrepancias": 1,
+  "falsos_positivos": 0,
+  "fp_detalhe": [],
+  "defeitos": [
+   {
+    "defeito": "vinco",
+    "regiao": "barriga",
+    "esperado": "vinco",
+    "detectado": true,
+    "tipo": "vinco",
+    "tipo_ok": true,
+    "impacto": 11.02,
+    "rank": 1,
+    "direcao": [],
+    "oracle_impact": 11.17
+   }
+  ],
+  "alinhamento": {
+   "frente": {
+    "trans_px": 0.014,
+    "escala_pct": 0.003,
+    "rot_graus": 0.0,
+    "residuo_px": 0.168,
+    "avaliacoes": 105,
+    "estimado": {
+     "tx": 6.299,
+     "ty": -3.814,
+     "s": 1.02497,
+     "theta": 1.2
+    }
+   },
+   "costas": {
+    "trans_px": 0.014,
+    "escala_pct": 0.003,
+    "rot_graus": 0.0,
+    "residuo_px": 0.168,
+    "avaliacoes": 105,
+    "estimado": {
+     "tx": 6.299,
+     "ty": -3.814,
+     "s": 1.02497,
+     "theta": 1.2
+    }
+   }
+  },
+  "ew_max": {
+   "frente": 0.1488,
+   "costas": 0.0173
+  },
+  "zero_visivel": false,
+  "segundos": 1.9
+ }
+]

@@ -1,0 +1,2 @@
+Caso T19_limpo_corte_cabeca
+Nenhuma diferença visível (pelos limiares declarados).

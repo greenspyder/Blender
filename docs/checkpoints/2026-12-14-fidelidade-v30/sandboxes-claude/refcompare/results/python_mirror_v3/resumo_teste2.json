@@ -1,0 +1,387 @@
+[
+ {
+  "caso": "T8_limpo",
+  "camera": [
+   3.3,
+   11.0,
+   1.06,
+   -0.8
+  ],
+  "discrepancias": 0,
+  "falsos_positivos": 0,
+  "fp_detalhe": [],
+  "defeitos": [],
+  "alinhamento": {
+   "frente": {
+    "trans_px": 0.042,
+    "escala_pct": 0.03,
+    "rot_graus": 0.002,
+    "residuo_px": 0.1593,
+    "avaliacoes": 184,
+    "estimado": {
+     "tx": 3.298,
+     "ty": 10.956,
+     "s": 1.05968,
+     "theta": -0.798
+    }
+   },
+   "costas": {
+    "trans_px": 0.042,
+    "escala_pct": 0.03,
+    "rot_graus": 0.002,
+    "residuo_px": 0.1593,
+    "avaliacoes": 184,
+    "estimado": {
+     "tx": 3.298,
+     "ty": 10.956,
+     "s": 1.05968,
+     "theta": -0.798
+    }
+   }
+  },
+  "ew_max": {
+   "frente": 0.014,
+   "costas": 0.014
+  },
+  "zero_visivel": false,
+  "fora_do_quadro": {
+   "frente": {
+    "px": 302,
+    "regioes": {
+     "outros": 302
+    }
+   },
+   "costas": {
+    "px": 302,
+    "regioes": {
+     "outros": 302
+    }
+   }
+  },
+  "segundos": 1.7
+ },
+ {
+  "caso": "T9_farpa4_cabeca_sobre_cabelo",
+  "camera": [
+   3.3,
+   11.0,
+   1.06,
+   -0.8
+  ],
+  "discrepancias": 1,
+  "falsos_positivos": 0,
+  "fp_detalhe": [],
+  "defeitos": [
+   {
+    "defeito": "farpa",
+    "regiao": "cabeca",
+    "esperado": "farpa",
+    "detectado": true,
+    "tipo": "farpa",
+    "tipo_ok": true,
+    "impacto": 3.51,
+    "rank": 1,
+    "direcao": [],
+    "oracle_impact": 3.75
+   }
+  ],
+  "alinhamento": {
+   "frente": {
+    "trans_px": 0.05,
+    "escala_pct": 0.028,
+    "rot_graus": 0.003,
+    "residuo_px": 0.1602,
+    "avaliacoes": 171,
+    "estimado": {
+     "tx": 3.299,
+     "ty": 10.948,
+     "s": 1.0597,
+     "theta": -0.797
+    }
+   },
+   "costas": {
+    "trans_px": 0.05,
+    "escala_pct": 0.028,
+    "rot_graus": 0.001,
+    "residuo_px": 0.1602,
+    "avaliacoes": 171,
+    "estimado": {
+     "tx": 3.297,
+     "ty": 10.948,
+     "s": 1.0597,
+     "theta": -0.799
+    }
+   }
+  },
+  "ew_max": {
+   "frente": 0.1528,
+   "costas": 0.0141
+  },
+  "zero_visivel": false,
+  "fora_do_quadro": {
+   "frente": {
+    "px": 302,
+    "regioes": {
+     "outros": 302
+    }
+   },
+   "costas": {
+    "px": 302,
+    "regioes": {
+     "outros": 302
+    }
+   }
+  },
+  "segundos": 2.1
+ },
+ {
+  "caso": "T10_farpa6_antebracoD",
+  "camera": [
+   3.3,
+   11.0,
+   1.06,
+   -0.8
+  ],
+  "discrepancias": 1,
+  "falsos_positivos": 0,
+  "fp_detalhe": [],
+  "defeitos": [
+   {
+    "defeito": "farpa",
+    "regiao": "braco_D",
+    "esperado": "farpa",
+    "detectado": true,
+    "tipo": "farpa",
+    "tipo_ok": true,
+    "impacto": 5.76,
+    "rank": 1,
+    "direcao": [],
+    "oracle_impact": 5.42
+   }
+  ],
+  "alinhamento": {
+   "frente": {
+    "trans_px": 0.035,
+    "escala_pct": 0.028,
+    "rot_graus": 0.002,
+    "residuo_px": 0.1655,
+    "avaliacoes": 170,
+    "estimado": {
+     "tx": 3.303,
+     "ty": 10.963,
+     "s": 1.05971,
+     "theta": -0.802
+    }
+   },
+   "costas": {
+    "trans_px": 0.051,
+    "escala_pct": 0.027,
+    "rot_graus": 0.001,
+    "residuo_px": 0.1659,
+    "avaliacoes": 172,
+    "estimado": {
+     "tx": 3.294,
+     "ty": 10.947,
+     "s": 1.05971,
+     "theta": -0.801
+    }
+   }
+  },
+  "ew_max": {
+   "frente": 0.2099,
+   "costas": 0.2228
+  },
+  "zero_visivel": false,
+  "fora_do_quadro": {
+   "frente": {
+    "px": 303,
+    "regioes": {
+     "outros": 303
+    }
+   },
+   "costas": {
+    "px": 302,
+    "regioes": {
+     "outros": 302
+    }
+   }
+  },
+  "segundos": 2.2
+ },
+ {
+  "caso": "T11_maior_barriga",
+  "camera": [
+   3.3,
+   11.0,
+   1.06,
+   -0.8
+  ],
+  "discrepancias": 1,
+  "falsos_positivos": 0,
+  "fp_detalhe": [],
+  "defeitos": [
+   {
+    "defeito": "massa+",
+    "regiao": "barriga",
+    "esperado": "massa_maior",
+    "detectado": true,
+    "tipo": "massa_maior",
+    "tipo_ok": true,
+    "impacto": 239.34,
+    "rank": 1,
+    "direcao": [
+     "maior"
+    ],
+    "oracle_impact": 243.9
+   }
+  ],
+  "alinhamento": {
+   "frente": {
+    "trans_px": 0.041,
+    "escala_pct": 0.018,
+    "rot_graus": 0.002,
+    "residuo_px": 0.3141,
+    "avaliacoes": 147,
+    "estimado": {
+     "tx": 3.297,
+     "ty": 10.958,
+     "s": 1.05981,
+     "theta": -0.798
+    }
+   },
+   "costas": {
+    "trans_px": 0.041,
+    "escala_pct": 0.018,
+    "rot_graus": 0.002,
+    "residuo_px": 0.3141,
+    "avaliacoes": 147,
+    "estimado": {
+     "tx": 3.297,
+     "ty": 10.958,
+     "s": 1.05981,
+     "theta": -0.798
+    }
+   }
+  },
+  "ew_max": {
+   "frente": 0.4619,
+   "costas": 0.4619
+  },
+  "zero_visivel": false,
+  "fora_do_quadro": {
+   "frente": {
+    "px": 304,
+    "regioes": {
+     "outros": 304
+    }
+   },
+   "costas": {
+    "px": 304,
+    "regioes": {
+     "outros": 304
+    }
+   }
+  },
+  "segundos": 2.1,
+  "direcao_esperada": "maior",
+  "direcao_ok": true
+ },
+ {
+  "caso": "T12_multiplo",
+  "camera": [
+   18.0,
+   -14.0,
+   0.92,
+   2.5
+  ],
+  "discrepancias": 3,
+  "falsos_positivos": 0,
+  "fp_detalhe": [],
+  "defeitos": [
+   {
+    "defeito": "desloca",
+    "regiao": "coxa_E",
+    "esperado": "massa_deslocada",
+    "detectado": true,
+    "tipo": "massa_deslocada",
+    "tipo_ok": true,
+    "impacto": 79.78,
+    "rank": 1,
+    "direcao": [
+     "mais baixo"
+    ],
+    "oracle_impact": 83.18
+   },
+   {
+    "defeito": "vinco",
+    "regiao": "braco_D",
+    "esperado": "vinco",
+    "detectado": true,
+    "tipo": "vinco",
+    "tipo_ok": true,
+    "impacto": 15.52,
+    "rank": 2,
+    "direcao": [],
+    "oracle_impact": 15.57
+   },
+   {
+    "defeito": "farpa",
+    "regiao": "peito_E",
+    "esperado": "farpa",
+    "detectado": false,
+    "tipo": null,
+    "tipo_ok": false,
+    "impacto": 0.0,
+    "rank": null,
+    "direcao": [],
+    "oracle_impact": 0.31
+   }
+  ],
+  "alinhamento": {
+   "frente": {
+    "trans_px": 0.024,
+    "escala_pct": 0.006,
+    "rot_graus": 0.002,
+    "residuo_px": 0.2906,
+    "avaliacoes": 147,
+    "estimado": {
+     "tx": 18.0,
+     "ty": -13.976,
+     "s": 0.92006,
+     "theta": 2.498
+    }
+   },
+   "costas": {
+    "trans_px": 0.02,
+    "escala_pct": 0.005,
+    "rot_graus": 0.002,
+    "residuo_px": 0.2934,
+    "avaliacoes": 140,
+    "estimado": {
+     "tx": 18.006,
+     "ty": -13.981,
+     "s": 0.92005,
+     "theta": 2.502
+    }
+   }
+  },
+  "ew_max": {
+   "frente": 0.1825,
+   "costas": 0.355
+  },
+  "zero_visivel": false,
+  "fora_do_quadro": {
+   "frente": {
+    "px": 0,
+    "regioes": {}
+   },
+   "costas": {
+    "px": 0,
+    "regioes": {}
+   }
+  },
+  "segundos": 3.0,
+  "direcao_esperada": "mais baixo",
+  "direcao_ok": true
+ }
+]

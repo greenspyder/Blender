@@ -1,0 +1,4 @@
+Caso T25_desloca_bracoD_fora
+1. [massa_deslocada] braco_D — impacto 822.55, erro local máx 0.5872, área 3787 px, vista frente, conf 1.0
+   direção: mais alto, mais separado; motivo: centro da região deslocado (-3.6, -1.0) px, área +0.3%
+   corrigir: reposicionar braco_D (mais alto, mais separado)

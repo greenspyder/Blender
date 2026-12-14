@@ -1,0 +1,11 @@
+Caso T28_multiplo
+1. [massa_deslocada] nadega_E — impacto 229.56, erro local máx 0.5277, área 1834 px, vista costas, conf 1.0
+   direção: mais baixo; motivo: centro da região deslocado (+0.1, +6.3) px, área -0.5%
+   corrigir: reposicionar nadega_E (mais baixo)
+2. [vinco] coxa_D — impacto 17.46, erro local máx 0.1545, área 180 px, vista frente, conf 1.0
+   direção: —; motivo: linha interna alongada (7.0:1), mais escura
+   corrigir: suavizar vinco em coxa_D: normais/sombreamento ou corretivo marcando linha
+3. [farpa] braco_E — impacto 4.03, erro local máx 0.168, área 36 px, vista frente, conf 1.0
+   direção: —; motivo: saliência fina: 5.0 px para fora, largura média 1.4 px
+   corrigir: remover saliência em braco_E: vértice/osso de skin puxando para fora
+   (secundário) [sombreamento] coxa_E — impacto 0.53; efeito de massa_deslocada em nadega_E

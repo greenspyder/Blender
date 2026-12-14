@@ -1,0 +1,4 @@
+Caso D2_vinco40_barriga
+1. [vinco] barriga — impacto 27.44, erro local máx 0.1651, área 273 px, vista frente, conf 1.0
+   direção: —; motivo: linha interna alongada (10.7:1), mais escura
+   corrigir: suavizar vinco em barriga: normais/sombreamento ou corretivo marcando linha

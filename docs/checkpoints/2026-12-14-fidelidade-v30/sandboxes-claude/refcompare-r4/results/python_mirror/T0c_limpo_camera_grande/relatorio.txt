@@ -1,0 +1,2 @@
+Caso T0c_limpo_camera_grande
+Nenhuma diferença visível (pelos limiares declarados).
