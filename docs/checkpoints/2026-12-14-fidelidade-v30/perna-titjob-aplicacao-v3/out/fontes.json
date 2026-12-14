@@ -1,0 +1,22 @@
+{
+ "fontes_sha256": {
+  "BRIEF.json": "4e508d449a68d99f9367c9f1963b83d70475227c540de59982b19899f4dd55cf",
+  "../perna-titjob-aplicacao-v2-2026-12-14/RELATORIO.md": "88085c44f3b43b844a4d096219410ad69e77e96d513294662a46118f37c3f2dd",
+  "../perna-titjob-aplicacao-v2-2026-12-14/MANIFESTO.sha256": "3f69f0bef4ad4ef467787e501378b368c44b51f6626788eb794778775c3b729f",
+  "../perna-titjob-aplicacao-v2-2026-12-14/sheets/folha_v30_perna_p4.png": "6793fcd894b5b8dede4884d65905c309ae07fb658c9b6949912d03bcc28a23a4",
+  "../perna-titjob-aplicacao-v2-2026-12-14/sheets/folha_perfil_joelho_p4.png": "c03da90d364d3ce9b173e5923a8bb13dee8738bbdb17e76d0a7603fb1188ea5a",
+  "../perna-titjob-aplicacao-v2-2026-12-14/sheets/folha_zoom_pernas_p4.png": "32c3ab1e07d4ed7d4bd360a8567185d76d7e5efe322fb50a33172cf7dc44035f",
+  "../perna-titjob-aplicacao-v2-2026-12-14/out/metricas.json": "8839409f8e04807cc3ec0e2d7d050e741faee49efb43d305aa9022be1fbba439",
+  "../perna-titjob-aplicacao-v2-2026-12-14/checkpoint.json": "8bd386c9e99570b4d1e2df5f9bd19b72bc64744cd605c99cdee9943ea2dac101",
+  "../perna-titjob-aplicacao-v2-2026-12-14/DONE": "380d558643d0071a992290d4e16d899f717dccf88138e68ccef3c8f4888e9a1d",
+  "proj/cage_perna_p4.glb": "02add5e887729149a85982cf71c7f36b650a2f4adb3468d91831a40f56fceda7",
+  "proj/dicts/depoisO1.json": "368e74b49ce91cbe48c6d73f6dce8fdcec5b526523d36a93d6f0c232828ddebe",
+  "v30_f080.png": "d8b89d76e4b00a18963a95f2c4efeab16faa80337726de284ecf2ff2a00d211b"
+ },
+ "p3_viva_hashes_observados_nao_pinados": {
+  "../perna-titjob-v2-2026-12-14/proj/cage_perna_v2.glb": "facdda344f4b56ca5da8737842bd9f2e966aa08b0794aeac3d49fd5ff7302509",
+  "../perna-titjob-v2-2026-12-14/out/metricas.json": "a3b85fa330fd519ed495f881db512563c23f7ec88b012cf98499c4762e669a29",
+  "../perna-titjob-v2-2026-12-14/build.py": "6160844ce1e8bb8ae7e3191638958f94fb85e053a68c10d10b00d129dd8bb249"
+ },
+ "nota": "base P4 verificada (manifesto 17/17 conferido nesta frente, folhas olhadas); P3 eixo/costura viva em perna-titjob-v2 sem RELATORIO ao fechar P5 - coordenar por hash, nao empilhar, receita de fusao em out/metricas.json; H16/pre-tL/vestido preservados; sem integracao/commit/push"
+}
