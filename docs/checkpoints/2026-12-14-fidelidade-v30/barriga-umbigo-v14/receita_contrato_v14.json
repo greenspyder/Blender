@@ -1,0 +1,183 @@
+{
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "frente": "barriga-umbigo-v14 guarda offline (scratch sem integracao/commit/push; ROSE/Hibana 0.0.10 NAO 0.2)",
+ "base_v13_contrato_sha256": "11cddd2ae2d5e3b1bd3b6e36f92e19b4a2f9e14ba9e47c3b77db44deb54e934f",
+ "guarda": {
+  "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+  "snapshot": {
+   "unificado_v11": {
+    "dir": "corpo-unificado-v11-2026-12-14",
+    "done": false,
+    "relatorio": false,
+    "sheets_png": 0,
+    "folhas_out_herdadas_png": 0,
+    "checkpoint_sha256": "7ea82e55c806455c913cc383762e4813d39c8ea95904ab07060064f24e564bc6",
+    "current_step": "03_render",
+    "status": "running",
+    "completed": [
+     "01_diag_posado",
+     "02_build"
+    ],
+    "receita.json_sha256": "5f18e83c06c7ed65ffb1ff3d78b8f03a9d292b3ccd7addf8d4e359079151c1a6",
+    "BRIEF.json_sha256": "9e0c50685d899830f0892b1acc4435610c931da462d28a4ec210dbbcf1076cba",
+    "fechada": false
+   },
+   "pelve_v15": {
+    "dir": "pelve-v15-2026-12-14",
+    "done": false,
+    "relatorio": false,
+    "sheets_png": 0,
+    "folhas_out_herdadas_png": 5,
+    "checkpoint_sha256": "9c62d426bba36c12272fbb7e0458021edea539812362d04afd56bf9cc70562d8",
+    "current_step": "02_render_v15",
+    "status": "running",
+    "completed": [
+     "01_gen_v15"
+    ],
+    "BRIEF.json_sha256": "9fb0e530dd72c05ac1694fff0539b9cd95f5d2fa392438ee7db565df2664ab58",
+    "fechada": false
+   },
+   "pelve_v14_fechada_referencia": {
+    "dir": "pelve-v14-2026-12-14",
+    "done": true,
+    "relatorio": true,
+    "sheets_png": 0,
+    "folhas_out_herdadas_png": 5,
+    "checkpoint_sha256": "d7ba3d88e7567a14624e320631ed7d4bcd32027aff1b951e87a6de14bfcbf5a6",
+    "current_step": null,
+    "status": "done",
+    "completed": [
+     "01_gen_v14",
+     "02_render_v14",
+     "03_audit_folha_v14",
+     "05_julgamento_visual",
+     "06_relatorio"
+    ],
+    "BRIEF.json_sha256": "c781d9df82ff0431583528106774e5013ff578def8495e3d0cc8dd3f32d3cdad",
+    "fechada": false
+   },
+   "circulo_v17_fechada": {
+    "dir": "circulo-preto-barriga-titjob-v17-2026-12-14",
+    "done": true,
+    "relatorio": true,
+    "sheets_png": 1,
+    "folhas_out_herdadas_png": 0,
+    "checkpoint_sha256": "257d6920069f78fd2df53dafe08ff28dbd54f65a6b2069bd419173c3688027f3",
+    "current_step": null,
+    "status": "done",
+    "completed": [
+     "01_guarda",
+     "02_decisao_v17",
+     "03_julgamento_visual",
+     "04_relatorio",
+     "05_manifesto"
+    ],
+    "BRIEF.json_sha256": "2ec8950a9913a26689a2f830a34d7ad2ddb807760430ea8ead4459a6412565e0",
+    "fechada": true
+   },
+   "dirs_unificado_observados": [
+    "corpo-unificado-v2-2026-12-14",
+    "corpo-unificado-v3-2026-12-14",
+    "corpo-unificado-v4-2026-12-14",
+    "corpo-unificado-v5-2026-12-14",
+    "corpo-unificado-v6-2026-12-14",
+    "corpo-unificado-v7-2026-12-14",
+    "corpo-unificado-v8-2026-12-14",
+    "corpo-unificado-v9-2026-12-14",
+    "corpo-unificado-v10-2026-12-14",
+    "corpo-unificado-v11-2026-12-14"
+   ],
+   "dirs_pelve_observados": [
+    "pelve-v6-2026-12-14",
+    "pelve-v7-2026-12-14",
+    "pelve-v8-2026-12-14",
+    "pelve-v9-2026-12-14",
+    "pelve-v10-2026-12-14",
+    "pelve-v11-2026-12-14",
+    "pelve-v12-2026-12-14",
+    "pelve-v13-2026-12-14",
+    "pelve-v14-2026-12-14",
+    "pelve-v15-2026-12-14"
+   ]
+  },
+  "fila_godot_processos_reais_snapshot": 4,
+  "base_fechada_para_re_medir": false,
+  "decisao": "OFFLINE_GUARDA_SEM_RE_MEDICAO_RENDER_EMPILHAR",
+  "motivos": [
+   "unificado v11 aberta: sem DONE/RELATORIO/folha sheets",
+   "pelve v15 aberta: sem DONE/RELATORIO/folha sheets (folhas out/ herdadas v14 nao fecham)",
+   "fila Godot ocupada no snapshot (4 processos reais); prioridades nao disputadas",
+   "nenhum GLB vivo empilhado; dose zD/zM/zE e D2 nao presumidas"
+  ],
+  "avaliar_v14_casos": {
+   "valido_sem_dose": "APTO_RE_MEDIR_TRIO_SEM_APLICAR_DOSE",
+   "valido_dose_lucas": "APTO_JULGAMENTO_LUCAS_PC_S25",
+   "max_local_fronteira": "APTO_RE_MEDIR_TRIO_SEM_APLICAR_DOSE",
+   "base_aberta": "BLOQUEADO",
+   "dose_fora_trio": "BLOQUEADO",
+   "hide_body010": "BLOQUEADO",
+   "furo_outfit_visivel": "BLOQUEADO",
+   "furo_generico_mesh": "BLOQUEADO",
+   "furo_segundo_corpo": "BLOQUEADO",
+   "furo_corpo_duplicado": "BLOQUEADO",
+   "furo_nos_lista_subset": "BLOQUEADO",
+   "furo_folha_v13": "BLOQUEADO",
+   "furo_folha_futura": "BLOQUEADO",
+   "furo_folha_referencia": "BLOQUEADO",
+   "furo_base_igual_glb": "BLOQUEADO",
+   "furo_folha_igual_glb": "BLOQUEADO",
+   "furo_px_zero": "BLOQUEADO",
+   "furo_arco_negativo": "BLOQUEADO",
+   "furo_sinais_negativos": "BLOQUEADO"
+  },
+  "avaliar_v13_nos_mesmos_casos": {
+   "valido_sem_dose": "APTO_RE_MEDIR_TRIO_SEM_APLICAR_DOSE",
+   "valido_dose_lucas": "APTO_JULGAMENTO_LUCAS_PC_S25",
+   "max_local_fronteira": "APTO_RE_MEDIR_TRIO_SEM_APLICAR_DOSE",
+   "base_aberta": "BLOQUEADO",
+   "dose_fora_trio": "BLOQUEADO",
+   "hide_body010": "BLOQUEADO",
+   "furo_outfit_visivel": "APTO_RE_MEDIR_TRIO_SEM_APLICAR_DOSE",
+   "furo_generico_mesh": "APTO_RE_MEDIR_TRIO_SEM_APLICAR_DOSE",
+   "furo_segundo_corpo": "APTO_RE_MEDIR_TRIO_SEM_APLICAR_DOSE",
+   "furo_corpo_duplicado": "APTO_RE_MEDIR_TRIO_SEM_APLICAR_DOSE",
+   "furo_nos_lista_subset": "APTO_RE_MEDIR_TRIO_SEM_APLICAR_DOSE",
+   "furo_folha_v13": "APTO_RE_MEDIR_TRIO_SEM_APLICAR_DOSE",
+   "furo_folha_futura": "APTO_RE_MEDIR_TRIO_SEM_APLICAR_DOSE",
+   "furo_folha_referencia": "APTO_RE_MEDIR_TRIO_SEM_APLICAR_DOSE",
+   "furo_base_igual_glb": "APTO_RE_MEDIR_TRIO_SEM_APLICAR_DOSE",
+   "furo_folha_igual_glb": "APTO_RE_MEDIR_TRIO_SEM_APLICAR_DOSE",
+   "furo_px_zero": "APTO_RE_MEDIR_TRIO_SEM_APLICAR_DOSE",
+   "furo_arco_negativo": "APTO_RE_MEDIR_TRIO_SEM_APLICAR_DOSE",
+   "furo_sinais_negativos": "APTO_RE_MEDIR_TRIO_SEM_APLICAR_DOSE"
+  },
+  "casos_total": 19,
+  "furos_v13_fechados": [
+   "furo_outfit_visivel",
+   "furo_generico_mesh",
+   "furo_segundo_corpo",
+   "furo_corpo_duplicado",
+   "furo_nos_lista_subset",
+   "furo_folha_v13",
+   "furo_folha_futura",
+   "furo_folha_referencia",
+   "furo_base_igual_glb",
+   "furo_folha_igual_glb",
+   "furo_px_zero",
+   "furo_arco_negativo",
+   "furo_sinais_negativos"
+  ],
+  "dose_decidida": false,
+  "d2_decidida": false,
+  "render_novo": "nenhum"
+ },
+ "protocolo_quando_base_fechar_e_fila_livre": [
+  "conferir DONE+RELATORIO+manifesto+folha sheets/ (hash integral) de unificado e pelve novas (versoes mais novas observadas); GLB unico declarado por sha256; fila Godot livre",
+  "identidade: unificado/pelve/circulo checkpoint sha256 distintos e != GLB; base_glb_sha256 != candidato; folha sha != GLB/base/checkpoints; nos_glb_sha256==glb candidato",
+  "ler nos reais do GLB candidato; nos_lista_sha256 == sha da lista canonica declarada; hide == dress_001*/panties_001* reais (ambos presentes), nunca body_010*; exatamente um body_010; todo no visivel na allowlist (generico/sinonimo de roupa bloqueia, fail-closed p/ preflight revisar contra o observado); DIAG rotulado separado",
+  "conferir circulo preto ANTES (checkpoint da frente circulo fechada amarrado por sha); nao presumir sobrevivencia",
+  "RE-MEDIR trio zD/zM/zE sem transplantar zM: arco y1,10/1,14/1,18/1,22/1,24 >0 sem bool, minimo/deficit/pinca >=0, disp domo H16/pelve 0,0, gap, max_local+materiais <=0,30, px base/titjob >0, flips int 0",
+  "folha nova exatamente em barriga-umbigo-v14-2026-12-14/sheets/ (nao v13/futura/nome de referencia; sha != copias v9/circulo-v2, arquivo==declarado), sem roupa, V30 lado a lado mesma pose ou sem equivalente direto; perfil normativo com casaco enquanto D2 aberta",
+  "avaliar_v14 schema exato; dose so com decisao Lucas; Lucas/PC/S25 portao final"
+ ]
+}
