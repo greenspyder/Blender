@@ -1,0 +1,109 @@
+{
+ "snippet_sha256": "5caf288db26874e3deaa8230105dcd4b2d3df437ae6071575f5a9672335da855",
+ "centro": [
+  0.0,
+  0.415,
+  0.093
+ ],
+ "sigma": [
+  0.042,
+  0.05
+ ],
+ "doses_nascem": [
+  0.0,
+  0.0
+ ],
+ "caixa_y": [
+  0.33,
+  0.5
+ ],
+ "x_max": 0.01363,
+ "furos_v12": {
+  "E_schema_frouxo": "sigma ausente/None/vazio virava sigma do snippet em silencio (ap.get('sigma') or default) e chaves extras (aplicacao.override, alvo.shader_override, metricas/guarda/v30 extras) eram ignoradas; v13 schema exato em todos os niveis, sigma obrigatorio, aplicacao presente sempre validada",
+  "F_identidade_repetida_sem_snapshot": "hashes repetidos entre frentes/campos (fixture v12 '1'*64/'2'*64/'3'*64), trio==GLB, conferencia 1/1 e 01/01, dir v0, path absoluto/../ e evidencia sem snapshot da guarda decidiam; v13 guarda_declarada_sha256 independente == guarda_evidencia.guarda_sha256, hashes todos distintos, conferencia canonica n/n n>=2, dir canonico >=1, path relativo limpo"
+ },
+ "validar_aplicacao_v13": {
+  "exata": {
+   "ok": true,
+   "motivo": "fill10+flat0,5 exatos, sigma snippet, caixa absoluta com piso ok, dx=0.00 dy=0.00 dz=0.00mm elipsoide=0.000<=1, gate g1=0.540<0,65 apice H16 intacto; |x|<=0.01363 linha media; alvo GLB/folha/snippet/composicao amarrados; sigma declarado (sem default), alvo schema exato"
+  },
+  "sigma_none": {
+   "ok": false,
+   "motivo": "sigma ausente/None; v12 presumia o sigma do snippet em silencio — aplicacao incompleta nao doseia"
+  },
+  "alvo_extra": {
+   "ok": false,
+   "motivo": "aplicacao.alvo schema nao-exato (extras=['shader_override'] faltam=[]); chave contrabandeada/ausente nao presume nem ignora"
+  },
+  "flanco_x42": {
+   "ok": false,
+   "motivo": "centro |x|=0.042 > 0.01363: pico da mascara fora da linha media (flanco; v11 aceitava ate sigma_x=0,042, mascara no meio 0,37); ancora errada, re-medir"
+  },
+  "override": {
+   "ok": false,
+   "motivo": "composicao != shader_final ou override nao-False; compor dentro do shader final, nunca override paralelo"
+  },
+  "sem_alvo": {
+   "ok": false,
+   "motivo": "aplicacao sem alvo; dose sem GLB/folha/snippet/composicao nao aplica"
+  }
+ },
+ "checks": {
+  "casos": "19/19",
+  "fronteiras_inclusivas": {
+   "max_local_0,30": "FILL10_FLAT05",
+   "max_local_0,300001": "REJEITAR_DOSE",
+   "peito_+0,5": "FILL10_FLAT05",
+   "peito_0,500001": "REJEITAR_DOSE",
+   "x_0,01363": "FILL10_FLAT05",
+   "x_0,013631": "BLOQUEADO_APLICACAO",
+   "conferencia_2de2": "FILL10_FLAT05"
+  },
+  "grade_exaustiva_n": 768,
+  "grade_distribuicao_v13": {
+   "NENHUMA_DOSE": 12,
+   "FILL10_FLAT05": 6,
+   "REJEITAR_DOSE": 6,
+   "BLOQUEADO_INCONSISTENTE": 384,
+   "BLOQUEADO_GUARDA": 360
+  },
+  "grade_variantes_ruins": {
+   "BLOQUEADO_SCHEMA": 48,
+   "BLOQUEADO_APLICACAO": 48,
+   "BLOQUEADO_INCONSISTENTE": 1536,
+   "BLOQUEADO_GUARDA": 1440
+  },
+  "furoEF_v12_decide_v13_bloqueia": [
+   "sigma_ausente",
+   "sigma_none",
+   "sigma_vazio",
+   "aplicacao_override_contrabando",
+   "alvo_extra",
+   "metricas_extra",
+   "guarda_extra",
+   "v30_extra",
+   "hashes_repetidos_trio",
+   "trio_hash_igual_glb",
+   "guarda_sem_snapshot",
+   "guarda_snapshot_outro",
+   "conferencia_1de1",
+   "conferencia_01de01",
+   "dir_v0",
+   "glb_path_absoluto",
+   "glb_path_traversal"
+  ],
+  "aplicacao_casos": {
+   "exata": true,
+   "sigma_none": false,
+   "alvo_extra": false,
+   "flanco_x42": false,
+   "override": false,
+   "sem_alvo": false
+  },
+  "snippet_parse_defaults_zero": true,
+  "guarda_offline": true,
+  "v11_v12_funcoes_via_ast_hash_conferido": true
+ },
+ "preflight_base_final": "trio fechado RELATORIO/MANIFESTO/DONE hash integral+folha+fila livre+GLB unico (sha declarado) -> guarda.json do snapshot com sha declarado -> reimport/mtime -> hide so dress_001*+panties_001* nunca body_010* -> centro re-medido ancora triangulo+baricentricas -> variantes antes/fill10/fill10+flat0,5 frontal/zoom/perfil sem roupa V30 lado a lado mesma pose/enquadramento ou sem equivalente declarado -> metricas schema exato com hide_lista+glb_sha256+folha_sha256+guarda_evidencia(guarda_sha256+trio hashes distintos+glb_unico)+v30_evidencia+aplicacao(sigma declarado+alvo exato) -> decidir_v13(metricas, sha_glb, sha_folha, sha_guarda) num passo so -> olhar folha -> Lucas/PC/S25",
+ "veredito": "Offline: decidir_v13 fecha presuncao/contrabando de schema e identidade repetida/sem snapshot da v12 sem afrouxar; grade/casos/fronteiras v12 preservados; nenhuma dose/render/compilacao com guarda offline."
+}
