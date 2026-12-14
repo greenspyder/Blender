@@ -1,0 +1,20 @@
+{
+ "quando_unix": 1797280229,
+ "metodo": "snapshot unico /proc/*/exe + loadavg no mesmo instante; sem polling/sleep",
+ "godot_vivos": 4,
+ "godot_cwds_amostra": [
+  "/home/hatch/workspace/scratch/boca-blow-v20-2026-12-14/proj",
+  "/home/hatch/workspace/scratch/nadegas-domo-entradas-v3-2026-12-14/proj",
+  "/home/hatch/workspace/scratch/peca-pelve-v17-2026-12-14/game",
+  "/home/hatch/workspace/scratch/pelve-v16-2026-12-14/game"
+ ],
+ "loadavg": [
+  19.46,
+  14.66,
+  12.02
+ ],
+ "ncpu": 4,
+ "criterio_janela_livre": "0 Godot e load1 <= ncpu",
+ "janela_exclusiva_livre": false,
+ "decisao": "NAO executar: preparo offline/auditoria; C2 180 e passe ID pendentes"
+}
