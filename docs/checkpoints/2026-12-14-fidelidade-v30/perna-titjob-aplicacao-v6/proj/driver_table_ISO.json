@@ -1,0 +1,811 @@
+{
+ "corr_breast_titjob_l": {
+  "guides": [
+   "DEF-spine.001",
+   "DEF-spine.002",
+   "DEF-spine.003",
+   "DEF-breast.L",
+   "DEF-upper_arm.L",
+   "DEF-upper_arm.R",
+   "DEF-forearm.L",
+   "DEF-forearm.R"
+  ],
+  "scale_deg": 40,
+  "loo_median_err": 0.178,
+  "examples": [
+   {
+    "pose": "base",
+    "features_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "value_measured_joint": 0.0,
+    "value_pred": 0.0
+   },
+   {
+    "pose": "ride",
+    "features_deg": [
+     3.521,
+     8.422,
+     1.543,
+     0.0,
+     61.165,
+     35.897,
+     82.618,
+     87.416
+    ],
+    "value_measured_joint": 0.0,
+    "value_pred": 0.0
+   },
+   {
+    "pose": "amazon",
+    "features_deg": [
+     21.139,
+     23.0,
+     12.58,
+     0.0,
+     51.09,
+     68.753,
+     61.284,
+     97.0
+    ],
+    "value_measured_joint": 0.0,
+    "value_pred": 0.0
+   },
+   {
+    "pose": "blow",
+    "features_deg": [
+     20.693,
+     23.039,
+     26.292,
+     0.008,
+     44.474,
+     24.445,
+     156.298,
+     132.622
+    ],
+    "value_measured_joint": 0.0,
+    "value_pred": 0.0
+   },
+   {
+    "pose": "boner",
+    "features_deg": [
+     3.973,
+     6.1,
+     2.801,
+     0.0,
+     53.468,
+     50.475,
+     94.838,
+     6.698
+    ],
+    "value_measured_joint": 0.0,
+    "value_pred": 0.0
+   },
+   {
+    "pose": "ass",
+    "features_deg": [
+     27.709,
+     14.564,
+     18.331,
+     0.001,
+     47.287,
+     46.209,
+     83.19,
+     90.956
+    ],
+    "value_measured_joint": 0.0,
+    "value_pred": 0.0
+   },
+   {
+    "pose": "cum",
+    "features_deg": [
+     23.474,
+     53.921,
+     43.255,
+     0.001,
+     34.896,
+     49.692,
+     47.39,
+     31.669
+    ],
+    "value_measured_joint": 0.2,
+    "value_pred": 0.2
+   },
+   {
+    "pose": "titjob",
+    "features_deg": [
+     8.083,
+     8.501,
+     4.382,
+     0.044,
+     47.863,
+     109.223,
+     155.986,
+     158.363
+    ],
+    "value_measured_joint": 0.5,
+    "value_pred": 0.5
+   },
+   {
+    "pose": "titjobC",
+    "features_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     27.178,
+     21.401,
+     140.742,
+     131.202
+    ],
+    "value_measured_joint": 0.5,
+    "value_pred": 0.5
+   }
+  ],
+  "rbf_coef": [
+   -9.333077328806011e-05,
+   -0.005973410423309149,
+   0.000496853392715388,
+   -0.136372153475871,
+   -0.001711033854657019,
+   -0.004373902704089485,
+   0.19987584906120281,
+   0.4984663062850867,
+   0.5325031610819894
+  ],
+  "max_example_err": 0.0,
+  "path_base_to_target": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.03,
+   0.081,
+   0.148,
+   0.226,
+   0.313,
+   0.405,
+   0.5
+  ],
+  "path_monotonic": true,
+  "feature_space": "dicts_reparent_ISO (angulos locais vs base ISO)",
+  "supersedes": "driver_table.json (features A+F) sob dicts ISO"
+ },
+ "corr_breast_titjob_r": {
+  "guides": [
+   "DEF-spine.001",
+   "DEF-spine.002",
+   "DEF-spine.003",
+   "DEF-breast.R",
+   "DEF-upper_arm.L",
+   "DEF-upper_arm.R",
+   "DEF-forearm.L",
+   "DEF-forearm.R"
+  ],
+  "scale_deg": 40,
+  "loo_median_err": 0.127,
+  "examples": [
+   {
+    "pose": "base",
+    "features_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "value_measured_joint": 0.0,
+    "value_pred": 0.0
+   },
+   {
+    "pose": "ride",
+    "features_deg": [
+     3.521,
+     8.422,
+     1.543,
+     0.0,
+     61.165,
+     35.897,
+     82.618,
+     87.416
+    ],
+    "value_measured_joint": 0.0,
+    "value_pred": 0.0
+   },
+   {
+    "pose": "amazon",
+    "features_deg": [
+     21.139,
+     23.0,
+     12.58,
+     0.0,
+     51.09,
+     68.753,
+     61.284,
+     97.0
+    ],
+    "value_measured_joint": 0.0,
+    "value_pred": 0.0
+   },
+   {
+    "pose": "blow",
+    "features_deg": [
+     20.693,
+     23.039,
+     26.292,
+     0.011,
+     44.474,
+     24.445,
+     156.298,
+     132.622
+    ],
+    "value_measured_joint": 0.1,
+    "value_pred": 0.1
+   },
+   {
+    "pose": "boner",
+    "features_deg": [
+     3.973,
+     6.1,
+     2.801,
+     0.0,
+     53.468,
+     50.475,
+     94.838,
+     6.698
+    ],
+    "value_measured_joint": 0.0,
+    "value_pred": 0.0
+   },
+   {
+    "pose": "ass",
+    "features_deg": [
+     27.709,
+     14.564,
+     18.331,
+     0.001,
+     47.287,
+     46.209,
+     83.19,
+     90.956
+    ],
+    "value_measured_joint": 0.1,
+    "value_pred": 0.1
+   },
+   {
+    "pose": "cum",
+    "features_deg": [
+     23.474,
+     53.921,
+     43.255,
+     0.0,
+     34.896,
+     49.692,
+     47.39,
+     31.669
+    ],
+    "value_measured_joint": 0.5,
+    "value_pred": 0.5
+   },
+   {
+    "pose": "titjob",
+    "features_deg": [
+     8.083,
+     8.501,
+     4.382,
+     0.044,
+     47.863,
+     109.223,
+     155.986,
+     158.363
+    ],
+    "value_measured_joint": 0.3,
+    "value_pred": 0.3
+   },
+   {
+    "pose": "titjobC",
+    "features_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     27.178,
+     21.401,
+     140.742,
+     131.202
+    ],
+    "value_measured_joint": 0.3,
+    "value_pred": 0.3
+   }
+  ],
+  "rbf_coef": [
+   -0.00023291717064055807,
+   -0.061235868304439944,
+   -0.06406266605991563,
+   0.0240208693012535,
+   -0.004531231582226826,
+   0.14997354353585698,
+   0.49880370581098565,
+   0.2986969794659887,
+   0.2920898559935554
+  ],
+  "max_example_err": 0.0,
+  "path_base_to_target": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.019,
+   0.05,
+   0.089,
+   0.136,
+   0.188,
+   0.244,
+   0.3
+  ],
+  "path_monotonic": true,
+  "feature_space": "dicts_reparent_ISO (angulos locais vs base ISO)",
+  "supersedes": "driver_table.json (features A+F) sob dicts ISO"
+ },
+ "corr_torso_titjob": {
+  "guides": [
+   "DEF-spine.001",
+   "DEF-spine.002",
+   "DEF-spine.003",
+   "DEF-spine.004",
+   "DEF-upper_arm.L",
+   "DEF-upper_arm.R",
+   "DEF-forearm.L",
+   "DEF-forearm.R"
+  ],
+  "scale_deg": 40,
+  "loo_median_err": 0.284,
+  "examples": [
+   {
+    "pose": "base",
+    "features_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "value_measured_joint": 0.0,
+    "value_pred": 0.0
+   },
+   {
+    "pose": "ride",
+    "features_deg": [
+     3.521,
+     8.422,
+     1.543,
+     1.703,
+     61.165,
+     35.897,
+     82.618,
+     87.416
+    ],
+    "value_measured_joint": 0.1,
+    "value_pred": 0.1
+   },
+   {
+    "pose": "amazon",
+    "features_deg": [
+     21.139,
+     23.0,
+     12.58,
+     1.881,
+     51.09,
+     68.753,
+     61.284,
+     97.0
+    ],
+    "value_measured_joint": 0.0,
+    "value_pred": 0.0
+   },
+   {
+    "pose": "blow",
+    "features_deg": [
+     20.693,
+     23.039,
+     26.292,
+     43.756,
+     44.474,
+     24.445,
+     156.298,
+     132.622
+    ],
+    "value_measured_joint": 0.3,
+    "value_pred": 0.3
+   },
+   {
+    "pose": "boner",
+    "features_deg": [
+     3.973,
+     6.1,
+     2.801,
+     3.026,
+     53.468,
+     50.475,
+     94.838,
+     6.698
+    ],
+    "value_measured_joint": 0.1,
+    "value_pred": 0.1
+   },
+   {
+    "pose": "ass",
+    "features_deg": [
+     27.709,
+     14.564,
+     18.331,
+     27.574,
+     47.287,
+     46.209,
+     83.19,
+     90.956
+    ],
+    "value_measured_joint": 0.0,
+    "value_pred": 0.0
+   },
+   {
+    "pose": "cum",
+    "features_deg": [
+     23.474,
+     53.921,
+     43.255,
+     14.513,
+     34.896,
+     49.692,
+     47.39,
+     31.669
+    ],
+    "value_measured_joint": 0.0,
+    "value_pred": 0.0
+   },
+   {
+    "pose": "titjob",
+    "features_deg": [
+     8.083,
+     8.501,
+     4.382,
+     3.998,
+     47.863,
+     109.223,
+     155.986,
+     158.363
+    ],
+    "value_measured_joint": 0.7,
+    "value_pred": 0.7
+   },
+   {
+    "pose": "titjobC",
+    "features_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     27.178,
+     21.401,
+     140.742,
+     131.202
+    ],
+    "value_measured_joint": 0.7,
+    "value_pred": 0.7
+   }
+  ],
+  "rbf_coef": [
+   -1.1515104042534825e-05,
+   0.101688284941548,
+   -0.013226288107529158,
+   0.24708681463282475,
+   0.09873881106313195,
+   -0.03369046042200507,
+   -0.0005775649859297275,
+   0.6968598466887362,
+   0.6771048304624518
+  ],
+  "max_example_err": 0.0,
+  "path_base_to_target": [
+   0.0,
+   0.003,
+   0.025,
+   0.064,
+   0.121,
+   0.194,
+   0.281,
+   0.378,
+   0.483,
+   0.592,
+   0.7
+  ],
+  "path_monotonic": true,
+  "feature_space": "dicts_reparent_ISO (angulos locais vs base ISO)",
+  "supersedes": "driver_table.json (features A+F) sob dicts ISO"
+ },
+ "corr_hip_flex_ass": {
+  "guides": [
+   "DEF-thigh.L",
+   "DEF-thigh.R",
+   "DEF-pelvis.L",
+   "DEF-pelvis.R",
+   "DEF-spine"
+  ],
+  "scale_deg": 30,
+  "loo_median_err": 0.053,
+  "examples": [
+   {
+    "pose": "base",
+    "features_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "value_measured_joint": 0.0,
+    "value_pred": 0.0
+   },
+   {
+    "pose": "ride",
+    "features_deg": [
+     121.8,
+     123.4,
+     0.0,
+     0.0,
+     53.2
+    ],
+    "value_measured_joint": 0.0,
+    "value_pred": 0.0
+   },
+   {
+    "pose": "amazon",
+    "features_deg": [
+     64.7,
+     52.9,
+     0.0,
+     0.0,
+     45.3
+    ],
+    "value_measured_joint": 0.0,
+    "value_pred": 0.0
+   },
+   {
+    "pose": "blow",
+    "features_deg": [
+     30.1,
+     49.7,
+     0.0,
+     0.0,
+     68.2
+    ],
+    "value_measured_joint": 0.0,
+    "value_pred": 0.0
+   },
+   {
+    "pose": "boner",
+    "features_deg": [
+     113.4,
+     114.3,
+     0.0,
+     0.0,
+     62.2
+    ],
+    "value_measured_joint": 0.0,
+    "value_pred": 0.0
+   },
+   {
+    "pose": "ass",
+    "features_deg": [
+     151.1,
+     146.6,
+     0.0,
+     0.0,
+     70.4
+    ],
+    "value_measured_joint": 1.0,
+    "value_pred": 1.0
+   },
+   {
+    "pose": "cum",
+    "features_deg": [
+     34.2,
+     67.5,
+     0.0,
+     0.0,
+     52.7
+    ],
+    "value_measured_joint": 0.0,
+    "value_pred": 0.0
+   },
+   {
+    "pose": "titjob",
+    "features_deg": [
+     13.4,
+     13.4,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "value_measured_joint": 0.2,
+    "value_pred": 0.2
+   }
+  ],
+  "rbf_coef": [
+   -0.242841,
+   -0.268437,
+   -0.000353,
+   -0.00015,
+   0.144881,
+   1.032129,
+   -0.000217,
+   0.362625
+  ],
+  "max_example_err": 0.0,
+  "path_base_to_target": [
+   0.0,
+   0.201,
+   0.133,
+   0.023,
+   0.001,
+   0.001,
+   0.004,
+   0.0,
+   0.0,
+   0.479,
+   1.0
+  ],
+  "path_monotonic": false,
+  "feature_space": "dicts_reparent_ISO (angulos locais vs base ISO)",
+  "supersedes": "driver_table.json (features A+F) sob dicts ISO"
+ },
+ "corr_hip_flex_ride": {
+  "guides": [
+   "DEF-thigh.L",
+   "DEF-thigh.R",
+   "DEF-pelvis.L",
+   "DEF-pelvis.R",
+   "DEF-spine"
+  ],
+  "scale_deg": 30,
+  "loo_median_err": 0.139,
+  "examples": [
+   {
+    "pose": "base",
+    "features_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "value_measured_joint": 0.0,
+    "value_pred": 0.0
+   },
+   {
+    "pose": "ride",
+    "features_deg": [
+     121.8,
+     123.4,
+     0.0,
+     0.0,
+     53.2
+    ],
+    "value_measured_joint": 1.0,
+    "value_pred": 1.0
+   },
+   {
+    "pose": "amazon",
+    "features_deg": [
+     64.7,
+     52.9,
+     0.0,
+     0.0,
+     45.3
+    ],
+    "value_measured_joint": 0.0,
+    "value_pred": 0.0
+   },
+   {
+    "pose": "blow",
+    "features_deg": [
+     30.1,
+     49.7,
+     0.0,
+     0.0,
+     68.2
+    ],
+    "value_measured_joint": 0.0,
+    "value_pred": 0.0
+   },
+   {
+    "pose": "boner",
+    "features_deg": [
+     113.4,
+     114.3,
+     0.0,
+     0.0,
+     62.2
+    ],
+    "value_measured_joint": 1.0,
+    "value_pred": 1.0
+   },
+   {
+    "pose": "ass",
+    "features_deg": [
+     151.1,
+     146.6,
+     0.0,
+     0.0,
+     70.4
+    ],
+    "value_measured_joint": 0.0,
+    "value_pred": 0.0
+   },
+   {
+    "pose": "cum",
+    "features_deg": [
+     34.2,
+     67.5,
+     0.0,
+     0.0,
+     52.7
+    ],
+    "value_measured_joint": 0.3,
+    "value_pred": 0.3
+   },
+   {
+    "pose": "titjob",
+    "features_deg": [
+     13.4,
+     13.4,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "value_measured_joint": 0.0,
+    "value_pred": 0.0
+   }
+  ],
+  "rbf_coef": [
+   0.000227,
+   0.597081,
+   -0.084375,
+   -0.219987,
+   0.547729,
+   -0.123552,
+   0.43876,
+   -0.000341
+  ],
+  "max_example_err": 0.0,
+  "path_base_to_target": [
+   0.0,
+   0.0,
+   0.003,
+   0.016,
+   0.034,
+   0.029,
+   0.013,
+   0.068,
+   0.342,
+   0.835,
+   1.0
+  ],
+  "path_monotonic": true,
+  "feature_space": "dicts_reparent_ISO (angulos locais vs base ISO)",
+  "supersedes": "driver_table.json (features A+F) sob dicts ISO"
+ }
+}
