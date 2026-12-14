@@ -1,0 +1,656 @@
+{
+ "ass_d40": {
+  "pose": "ass",
+  "D_mm": 40,
+  "gap_k": 1.185,
+  "gap_central_mm": 47.4,
+  "gap_over_D": 1.185,
+  "rim_mm": 23.7,
+  "depth_mm": 22.0,
+  "rim_z_central_mm": 79.3,
+  "zfloor_central_mm": 57.7,
+  "clearance_cilindro_mm": 0.21,
+  "interpenetracao_mm": 0.0,
+  "min_dz_domo_mm": 0.19,
+  "max_dx_mm": 6.4,
+  "max_local_patch": [
+   0.352,
+   0.228,
+   3328
+  ],
+  "max_local_wall": [
+   0.278,
+   0.241,
+   1065
+  ],
+  "max_local_all": [
+   0.415,
+   0.0,
+   80982
+  ],
+  "removed_tris": 974,
+  "patch_nodes": 1157,
+  "patch_quads": 946,
+  "stitch_tris": 280,
+  "hole_loop": 33,
+  "adj_edges": 128,
+  "shell_edges_removed": 98,
+  "valence_interior": {
+   "4": 877
+  },
+  "quad_aspect_max": 2.26,
+  "quad_aspect_p95": 1.52,
+  "delta_fora_patch_max_mm": 0.0,
+  "face_delta_max_mm": 0.0,
+  "verts_total": 28318,
+  "tris_total": 53154,
+  "ring_nodes": 140,
+  "ring_closed": true,
+  "apron_tuck_mm": 7.0,
+  "var": "C15",
+  "dome_peak_z_mm": 201.6,
+  "cleft_floor_z_mm": 140.5,
+  "frame_alvo": "posado_DEF-spine",
+  "inversao": {
+   "cond_p50": 1.79,
+   "cond_p95": 4.13,
+   "cond_max": 4.35,
+   "erro_posado_base_mm": [
+    0.01,
+    0.04,
+    0.13
+   ],
+   "erro_posado_aberto_mm": [
+    0.01,
+    0.04,
+    0.13
+   ],
+   "rest_disp_vs_v12_mm": [
+    102.9,
+    279.7,
+    376.8
+   ]
+  },
+  "domos": {
+   "v12_picos": [
+    132.2,
+    155.7
+   ],
+   "v12_sulco": 18.0,
+   "v13_base_picos": [
+    198.2,
+    198.2
+   ],
+   "v13_base_sulco": 166.3,
+   "v13_aberto_picos": [
+    201.6,
+    201.6
+   ],
+   "v13_aberto_sulco": 140.5
+  },
+  "laplaciano_posado_med_mm": {
+   "v12": 3.85,
+   "v13_aberto": 0.81,
+   "v13_base": 0.84
+  },
+  "laplaciano_rest_med_mm": {
+   "v12": 3.3,
+   "v13_aberto": 1.99
+  },
+  "stretch_posado": {
+   "v12": {
+    "p50": 1.225,
+    "p95": 2.206,
+    "max": 14.669
+   },
+   "v13_aberto": {
+    "p50": 0.637,
+    "p95": 1.654,
+    "max": 3.772
+   }
+  },
+  "clearance_enforce_nodes": [
+   134,
+   128,
+   104
+  ],
+  "patch_posed_bbox": {
+   "x": [
+    -115.0,
+    115.0
+   ],
+   "y": [
+    37.0,
+    195.0
+   ],
+   "z": [
+    23.0,
+    202.0
+   ]
+  },
+  "flap_inferior_removidos": 59,
+  "oclusores_v13_removidos": 130,
+  "v14": {
+   "restaurados_dobra_inferior": 357,
+   "restaurados_y_mm": [
+    5.2,
+    76.3
+   ],
+   "restaurados_verts_no_cilindro": 0,
+   "shade_borda_max_desvio": 0.0,
+   "shade_min": 0.38,
+   "normal_suavizacao_graus_med_p95": [
+    2.36,
+    6.95
+   ],
+   "patch_geometria": "identica v13 (base_offsets/delta intocados)"
+  },
+  "v15": {
+   "saia_verts": 546,
+   "saia_tris": 988,
+   "saia_err_rest_max_mm": 0.0,
+   "saia_clearance_min_mm": 2.0,
+   "saia_max_local": 0.0,
+   "restaurados_v14": 357,
+   "restaurados_removidos": 315,
+   "restaurados_mantidos": 42,
+   "shade_interior": 0.79,
+   "shade_borda_max_desvio": 0.0,
+   "shade_min": 0.26,
+   "shade_mediana": 0.786,
+   "normal_suavizacao_graus_med_p95": [
+    3.29,
+    9.79
+   ],
+   "patch_geometria": "identica v14 (base_offsets/delta intocados)"
+  }
+ },
+ "ass_d55": {
+  "pose": "ass",
+  "D_mm": 55,
+  "gap_k": 1.185,
+  "gap_central_mm": 65.2,
+  "gap_over_D": 1.185,
+  "rim_mm": 32.6,
+  "depth_mm": 22.0,
+  "rim_z_central_mm": 88.1,
+  "zfloor_central_mm": 67.0,
+  "clearance_cilindro_mm": 0.2,
+  "interpenetracao_mm": 0.0,
+  "min_dz_domo_mm": 0.19,
+  "max_dx_mm": 8.8,
+  "max_local_patch": [
+   0.259,
+   0.222,
+   3328
+  ],
+  "max_local_wall": [
+   0.259,
+   0.228,
+   1297
+  ],
+  "max_local_all": [
+   0.371,
+   0.0,
+   80982
+  ],
+  "removed_tris": 974,
+  "patch_nodes": 1157,
+  "patch_quads": 946,
+  "stitch_tris": 280,
+  "hole_loop": 33,
+  "adj_edges": 128,
+  "shell_edges_removed": 98,
+  "valence_interior": {
+   "4": 877
+  },
+  "quad_aspect_max": 2.26,
+  "quad_aspect_p95": 1.52,
+  "delta_fora_patch_max_mm": 0.0,
+  "face_delta_max_mm": 0.0,
+  "verts_total": 28318,
+  "tris_total": 53154,
+  "ring_nodes": 140,
+  "ring_closed": true,
+  "apron_tuck_mm": 7.0,
+  "var": "C15",
+  "dome_peak_z_mm": 203.8,
+  "cleft_floor_z_mm": 148.4,
+  "frame_alvo": "posado_DEF-spine",
+  "inversao": {
+   "cond_p50": 1.79,
+   "cond_p95": 4.13,
+   "cond_max": 4.35,
+   "erro_posado_base_mm": [
+    0.01,
+    0.04,
+    0.13
+   ],
+   "erro_posado_aberto_mm": [
+    0.01,
+    0.04,
+    0.12
+   ],
+   "rest_disp_vs_v12_mm": [
+    104.3,
+    280.7,
+    376.7
+   ]
+  },
+  "domos": {
+   "v12_picos": [
+    132.7,
+    155.9
+   ],
+   "v12_sulco": 18.2,
+   "v13_base_picos": [
+    198.2,
+    198.2
+   ],
+   "v13_base_sulco": 166.3,
+   "v13_aberto_picos": [
+    203.8,
+    203.8
+   ],
+   "v13_aberto_sulco": 148.4
+  },
+  "laplaciano_posado_med_mm": {
+   "v12": 4.0,
+   "v13_aberto": 0.84,
+   "v13_base": 0.84
+  },
+  "laplaciano_rest_med_mm": {
+   "v12": 3.41,
+   "v13_aberto": 2.03
+  },
+  "stretch_posado": {
+   "v12": {
+    "p50": 1.214,
+    "p95": 2.176,
+    "max": 18.087
+   },
+   "v13_aberto": {
+    "p50": 0.631,
+    "p95": 1.65,
+    "max": 3.661
+   }
+  },
+  "clearance_enforce_nodes": [
+   166,
+   150,
+   108
+  ],
+  "patch_posed_bbox": {
+   "x": [
+    -115.0,
+    115.0
+   ],
+   "y": [
+    37.0,
+    195.0
+   ],
+   "z": [
+    23.0,
+    204.0
+   ]
+  },
+  "flap_inferior_removidos": 71,
+  "oclusores_v13_removidos": 138,
+  "v14": {
+   "restaurados_dobra_inferior": 337,
+   "restaurados_y_mm": [
+    5.2,
+    76.3
+   ],
+   "restaurados_verts_no_cilindro": 0,
+   "shade_borda_max_desvio": 0.0,
+   "shade_min": 0.389,
+   "normal_suavizacao_graus_med_p95": [
+    2.22,
+    6.97
+   ],
+   "patch_geometria": "identica v13 (base_offsets/delta intocados)"
+  },
+  "v15": {
+   "saia_verts": 546,
+   "saia_tris": 988,
+   "saia_err_rest_max_mm": 0.0,
+   "saia_clearance_min_mm": 2.0,
+   "saia_max_local": 0.0,
+   "restaurados_v14": 337,
+   "restaurados_removidos": 293,
+   "restaurados_mantidos": 44,
+   "shade_interior": 0.79,
+   "shade_borda_max_desvio": 0.0,
+   "shade_min": 0.269,
+   "shade_mediana": 0.779,
+   "normal_suavizacao_graus_med_p95": [
+    3.22,
+    9.99
+   ],
+   "patch_geometria": "identica v14 (base_offsets/delta intocados)"
+  }
+ },
+ "ass_d70": {
+  "pose": "ass",
+  "D_mm": 70,
+  "gap_k": 1.185,
+  "gap_central_mm": 83.0,
+  "gap_over_D": 1.185,
+  "rim_mm": 41.5,
+  "depth_mm": 22.0,
+  "rim_z_central_mm": 103.4,
+  "zfloor_central_mm": 83.3,
+  "clearance_cilindro_mm": 0.24,
+  "interpenetracao_mm": 0.0,
+  "min_dz_domo_mm": 0.19,
+  "max_dx_mm": 11.2,
+  "max_local_patch": [
+   0.29,
+   0.221,
+   3328
+  ],
+  "max_local_wall": [
+   0.236,
+   0.222,
+   1489
+  ],
+  "max_local_all": [
+   0.411,
+   0.0,
+   80982
+  ],
+  "removed_tris": 974,
+  "patch_nodes": 1157,
+  "patch_quads": 946,
+  "stitch_tris": 280,
+  "hole_loop": 33,
+  "adj_edges": 128,
+  "shell_edges_removed": 98,
+  "valence_interior": {
+   "4": 877
+  },
+  "quad_aspect_max": 2.26,
+  "quad_aspect_p95": 1.52,
+  "delta_fora_patch_max_mm": 0.0,
+  "face_delta_max_mm": 0.0,
+  "verts_total": 28318,
+  "tris_total": 53154,
+  "ring_nodes": 140,
+  "ring_closed": true,
+  "apron_tuck_mm": 7.0,
+  "var": "C15",
+  "dome_peak_z_mm": 205.7,
+  "cleft_floor_z_mm": 162.4,
+  "frame_alvo": "posado_DEF-spine",
+  "inversao": {
+   "cond_p50": 1.8,
+   "cond_p95": 4.13,
+   "cond_max": 4.35,
+   "erro_posado_base_mm": [
+    0.01,
+    0.04,
+    0.12
+   ],
+   "erro_posado_aberto_mm": [
+    0.01,
+    0.04,
+    0.12
+   ],
+   "rest_disp_vs_v12_mm": [
+    106.8,
+    283.9,
+    376.7
+   ]
+  },
+  "domos": {
+   "v12_picos": [
+    132.7,
+    156.0
+   ],
+   "v12_sulco": 19.1,
+   "v13_base_picos": [
+    198.2,
+    198.2
+   ],
+   "v13_base_sulco": 166.3,
+   "v13_aberto_picos": [
+    205.7,
+    205.7
+   ],
+   "v13_aberto_sulco": 162.4
+  },
+  "laplaciano_posado_med_mm": {
+   "v12": 4.18,
+   "v13_aberto": 0.8,
+   "v13_base": 0.84
+  },
+  "laplaciano_rest_med_mm": {
+   "v12": 3.53,
+   "v13_aberto": 2.02
+  },
+  "stretch_posado": {
+   "v12": {
+    "p50": 1.213,
+    "p95": 2.106,
+    "max": 20.68
+   },
+   "v13_aberto": {
+    "p50": 0.62,
+    "p95": 1.624,
+    "max": 10.782
+   }
+  },
+  "clearance_enforce_nodes": [
+   161,
+   124,
+   38
+  ],
+  "patch_posed_bbox": {
+   "x": [
+    -115.0,
+    115.0
+   ],
+   "y": [
+    37.0,
+    195.0
+   ],
+   "z": [
+    23.0,
+    206.0
+   ]
+  },
+  "flap_inferior_removidos": 83,
+  "oclusores_v13_removidos": 140,
+  "v14": {
+   "restaurados_dobra_inferior": 334,
+   "restaurados_y_mm": [
+    5.2,
+    76.3
+   ],
+   "restaurados_verts_no_cilindro": 0,
+   "shade_borda_max_desvio": 0.0,
+   "shade_min": 0.39,
+   "normal_suavizacao_graus_med_p95": [
+    2.23,
+    7.15
+   ],
+   "patch_geometria": "identica v13 (base_offsets/delta intocados)"
+  },
+  "v15": {
+   "saia_verts": 546,
+   "saia_tris": 988,
+   "saia_err_rest_max_mm": 0.0,
+   "saia_clearance_min_mm": 2.0,
+   "saia_max_local": 0.0,
+   "restaurados_v14": 334,
+   "restaurados_removidos": 285,
+   "restaurados_mantidos": 49,
+   "shade_interior": 0.79,
+   "shade_borda_max_desvio": 0.0,
+   "shade_min": 0.27,
+   "shade_mediana": 0.765,
+   "normal_suavizacao_graus_med_p95": [
+    3.01,
+    11.06
+   ],
+   "patch_geometria": "identica v14 (base_offsets/delta intocados)"
+  }
+ },
+ "ride_d40": {
+  "pose": "ride",
+  "D_mm": 40,
+  "gap_k": 1.185,
+  "gap_central_mm": 47.4,
+  "gap_over_D": 1.185,
+  "rim_mm": 23.7,
+  "depth_mm": 18.0,
+  "rim_z_central_mm": 119.4,
+  "zfloor_central_mm": 103.0,
+  "clearance_cilindro_mm": 0.25,
+  "interpenetracao_mm": 0.0,
+  "min_dz_domo_mm": 0.15,
+  "max_dx_mm": 6.4,
+  "max_local_patch": [
+   0.349,
+   0.26,
+   3328
+  ],
+  "max_local_wall": [
+   0.349,
+   0.261,
+   722
+  ],
+  "max_local_all": [
+   0.349,
+   0.0,
+   80743
+  ],
+  "removed_tris": 1114,
+  "patch_nodes": 1157,
+  "patch_quads": 946,
+  "stitch_tris": 280,
+  "hole_loop": 32,
+  "adj_edges": 96,
+  "shell_edges_removed": 124,
+  "valence_interior": {
+   "4": 877
+  },
+  "quad_aspect_max": 2.22,
+  "quad_aspect_p95": 1.53,
+  "delta_fora_patch_max_mm": 0.0,
+  "face_delta_max_mm": 0.0,
+  "verts_total": 28318,
+  "tris_total": 53014,
+  "ring_nodes": 140,
+  "ring_closed": true,
+  "apron_tuck_mm": 7.0,
+  "var": "C",
+  "dome_peak_z_mm": 199.2,
+  "cleft_floor_z_mm": 104.4
+ },
+ "ride_d55": {
+  "pose": "ride",
+  "D_mm": 55,
+  "gap_k": 1.185,
+  "gap_central_mm": 65.2,
+  "gap_over_D": 1.185,
+  "rim_mm": 32.6,
+  "depth_mm": 18.0,
+  "rim_z_central_mm": 139.2,
+  "zfloor_central_mm": 123.5,
+  "clearance_cilindro_mm": 0.15,
+  "interpenetracao_mm": 0.0,
+  "min_dz_domo_mm": 0.74,
+  "max_dx_mm": 8.8,
+  "max_local_patch": [
+   0.386,
+   0.26,
+   3328
+  ],
+  "max_local_wall": [
+   0.386,
+   0.294,
+   903
+  ],
+  "max_local_all": [
+   0.386,
+   0.0,
+   80743
+  ],
+  "removed_tris": 1114,
+  "patch_nodes": 1157,
+  "patch_quads": 946,
+  "stitch_tris": 280,
+  "hole_loop": 32,
+  "adj_edges": 96,
+  "shell_edges_removed": 124,
+  "valence_interior": {
+   "4": 877
+  },
+  "quad_aspect_max": 2.22,
+  "quad_aspect_p95": 1.53,
+  "delta_fora_patch_max_mm": 0.0,
+  "face_delta_max_mm": 0.0,
+  "verts_total": 28318,
+  "tris_total": 53014,
+  "ring_nodes": 140,
+  "ring_closed": true,
+  "apron_tuck_mm": 7.0,
+  "var": "C",
+  "dome_peak_z_mm": 200.9,
+  "cleft_floor_z_mm": 125.3
+ },
+ "ride_d70": {
+  "pose": "ride",
+  "D_mm": 70,
+  "gap_k": 1.185,
+  "gap_central_mm": 83.0,
+  "gap_over_D": 1.185,
+  "rim_mm": 41.5,
+  "depth_mm": 19.6,
+  "rim_z_central_mm": 159.4,
+  "zfloor_central_mm": 142.8,
+  "clearance_cilindro_mm": 0.15,
+  "interpenetracao_mm": 0.0,
+  "min_dz_domo_mm": 1.01,
+  "max_dx_mm": 11.2,
+  "max_local_patch": [
+   0.498,
+   0.276,
+   3328
+  ],
+  "max_local_wall": [
+   0.498,
+   0.339,
+   1015
+  ],
+  "max_local_all": [
+   0.498,
+   0.0,
+   80743
+  ],
+  "removed_tris": 1114,
+  "patch_nodes": 1157,
+  "patch_quads": 946,
+  "stitch_tris": 280,
+  "hole_loop": 32,
+  "adj_edges": 96,
+  "shell_edges_removed": 124,
+  "valence_interior": {
+   "4": 877
+  },
+  "quad_aspect_max": 2.22,
+  "quad_aspect_p95": 1.53,
+  "delta_fora_patch_max_mm": 0.0,
+  "face_delta_max_mm": 0.0,
+  "verts_total": 28318,
+  "tris_total": 53014,
+  "ring_nodes": 140,
+  "ring_closed": true,
+  "apron_tuck_mm": 7.0,
+  "var": "C",
+  "dome_peak_z_mm": 202.5,
+  "cleft_floor_z_mm": 145.1
+ }
+}
