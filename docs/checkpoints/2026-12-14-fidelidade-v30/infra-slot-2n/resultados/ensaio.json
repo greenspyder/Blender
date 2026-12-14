@@ -1,0 +1,179 @@
+{
+ "aviso_texto": "SLOT: em ~2min possivel cordao de render (drenagem<=180s+slot<=300s). Responder ack-gate 2g 3a8ec17d8042a02cad6be35bd4b833f0265aee656ecffb741bf3a033b9f8c4e9 (sha256 do gate_cliente.py adotado) ou sem-render em <=120s; silencio = NO-GO. Ack com gate 2e exige atualizacao ou obediencia ao ROLLBACK confirmada e registrada.",
+ "cenarios": [
+  {
+   "cenario": "feliz_todos_2g_e_sem_render",
+   "decisao": "GO",
+   "ack": "5/5",
+   "faltantes": [],
+   "motivos": [],
+   "condicionais_2e": [],
+   "steer_decisao_texto": "GO ack 5/5 (dono ack-gate 2g; demais ack-gate ou sem-render)"
+  },
+  {
+   "cenario": "silencio_um_nogo",
+   "decisao": "NO-GO",
+   "ack": "4/5",
+   "faltantes": [
+    "corpo-sim-3"
+   ],
+   "motivos": [
+    "ack_incompleto"
+   ],
+   "condicionais_2e": [],
+   "steer_decisao_texto": "NO-GO ack 4/5 faltantes=['corpo-sim-3'](total=1) motivos=['ack_incompleto']: cordao nao liga, trabalho segue normal."
+  },
+  {
+   "cenario": "sha_errado_rotulo_2g_nogo",
+   "decisao": "NO-GO",
+   "ack": "4/5",
+   "faltantes": [
+    "corpo-sim-2"
+   ],
+   "motivos": [
+    "ack_incompleto",
+    "ack_rejeitado"
+   ],
+   "condicionais_2e": [],
+   "steer_decisao_texto": "NO-GO ack 4/5 faltantes=['corpo-sim-2'](total=1) motivos=['ack_incompleto', 'ack_rejeitado']: cordao nao liga, trabalho segue normal."
+  },
+  {
+   "cenario": "gate_2e_sem_excecao_nogo",
+   "decisao": "NO-GO",
+   "ack": "4/5",
+   "faltantes": [
+    "corpo-sim-2"
+   ],
+   "motivos": [
+    "ack_incompleto",
+    "ack_rejeitado"
+   ],
+   "condicionais_2e": [],
+   "steer_decisao_texto": "NO-GO ack 4/5 faltantes=['corpo-sim-2'](total=1) motivos=['ack_incompleto', 'ack_rejeitado']: cordao nao liga, trabalho segue normal."
+  },
+  {
+   "cenario": "gate_2e_com_excecao_go_condicional",
+   "decisao": "GO_CONDICIONAL",
+   "ack": "5/5",
+   "faltantes": [],
+   "motivos": [],
+   "condicionais_2e": [
+    "corpo-sim-2"
+   ],
+   "steer_decisao_texto": "GO_CONDICIONAL ack 5/5 condicionais_2e=['corpo-sim-2'] (excecao de obediencia registrada; atualizar p/ 2g)"
+  },
+  {
+   "cenario": "ack_no_limite_da_janela_go",
+   "decisao": "GO",
+   "ack": "5/5",
+   "faltantes": [],
+   "motivos": [],
+   "condicionais_2e": [],
+   "steer_decisao_texto": "GO ack 5/5 (dono ack-gate 2g; demais ack-gate ou sem-render)"
+  },
+  {
+   "cenario": "ack_tardio_nao_retroage_nogo",
+   "decisao": "NO-GO",
+   "ack": "4/5",
+   "faltantes": [
+    "corpo-sim-4"
+   ],
+   "motivos": [
+    "ack_incompleto"
+   ],
+   "condicionais_2e": [],
+   "steer_decisao_texto": "NO-GO ack 4/5 faltantes=['corpo-sim-4'](total=1) motivos=['ack_incompleto']: cordao nao liga, trabalho segue normal."
+  },
+  {
+   "cenario": "dono_sem_render_nogo",
+   "decisao": "NO-GO",
+   "ack": "4/5",
+   "faltantes": [
+    "corpo-sim-1"
+   ],
+   "motivos": [
+    "dono_sem_ack_gate_valido",
+    "ack_incompleto",
+    "ack_rejeitado"
+   ],
+   "condicionais_2e": [],
+   "steer_decisao_texto": "NO-GO ack 4/5 faltantes=['corpo-sim-1'](total=1) motivos=['dono_sem_ack_gate_valido', 'ack_incompleto', 'ack_rejeitado']: cordao nao liga, trabalho segue normal."
+  },
+  {
+   "cenario": "duplicado_conflitante_nogo",
+   "decisao": "NO-GO",
+   "ack": "4/5",
+   "faltantes": [],
+   "motivos": [
+    "ack_conflitante"
+   ],
+   "condicionais_2e": [],
+   "steer_decisao_texto": "NO-GO ack 4/5 faltantes=[](total=0) motivos=['ack_conflitante']: cordao nao liga, trabalho segue normal."
+  },
+  {
+   "cenario": "duplicado_identico_idempotente_go",
+   "decisao": "GO",
+   "ack": "5/5",
+   "faltantes": [],
+   "motivos": [],
+   "condicionais_2e": [],
+   "steer_decisao_texto": "GO ack 5/5 (dono ack-gate 2g; demais ack-gate ou sem-render)"
+  },
+  {
+   "cenario": "remetente_fora_do_roster_nogo",
+   "decisao": "NO-GO",
+   "ack": "5/5",
+   "faltantes": [],
+   "motivos": [
+    "remetente_fora_do_roster_reauditar"
+   ],
+   "condicionais_2e": [],
+   "steer_decisao_texto": "NO-GO ack 5/5 faltantes=[](total=0) motivos=['remetente_fora_do_roster_reauditar']: cordao nao liga, trabalho segue normal."
+  },
+  {
+   "cenario": "ack_sem_versao_sha_nogo",
+   "decisao": "NO-GO",
+   "ack": "4/5",
+   "faltantes": [
+    "corpo-sim-2"
+   ],
+   "motivos": [
+    "ack_incompleto",
+    "ack_rejeitado"
+   ],
+   "condicionais_2e": [],
+   "steer_decisao_texto": "NO-GO ack 4/5 faltantes=['corpo-sim-2'](total=1) motivos=['ack_incompleto', 'ack_rejeitado']: cordao nao liga, trabalho segue normal."
+  },
+  {
+   "cenario": "roster_vazio_nogo",
+   "decisao": "NO-GO",
+   "ack": "0/0",
+   "faltantes": [],
+   "motivos": [
+    "roster_vazio",
+    "dono_nao_nomeado"
+   ],
+   "condicionais_2e": [],
+   "steer_decisao_texto": "NO-GO ack 0/0 faltantes=[](total=0) motivos=['roster_vazio', 'dono_nao_nomeado']: cordao nao liga, trabalho segue normal."
+  },
+  {
+   "cenario": "capaz_sem_render_compromisso_go",
+   "decisao": "GO",
+   "ack": "5/5",
+   "faltantes": [],
+   "motivos": [],
+   "condicionais_2e": [],
+   "steer_decisao_texto": "GO ack 5/5 (dono ack-gate 2g; demais ack-gate ou sem-render)"
+  }
+ ],
+ "total": 14,
+ "decisoes": {
+  "GO": 4,
+  "GO_CONDICIONAL": 1,
+  "NO-GO": 9
+ },
+ "steers_reais_enviados": 0,
+ "cordao_ligado": false,
+ "mortos": 0,
+ "sha256_canonico": "5b1992b4d5851902bbc2d1ed14d8c3da5d9a65e1c95a79679ed92a968e25af52"
+}
