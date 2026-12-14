@@ -1,0 +1,101 @@
+{
+  "amostragem": {
+    "checkpoints_s": [
+      0.0,
+      5.0,
+      10.0,
+      25.0,
+      30.0,
+      45.0,
+      50.0
+    ],
+    "ciclos": 3.0,
+    "duracao_s": 60.0,
+    "hz": 20.0,
+    "nota": "60 s continuos a partir de t=0, sem reinicio. Variantes de varredura/bind/isolamento avaliadas a cada 'div' quadros (div=4 -> 5 Hz) dentro da MESMA rodada; checkpoints sempre avaliados para todas."
+  },
+  "bind": {
+    "binds_deg": [
+      0.0,
+      45.0,
+      90.0
+    ],
+    "elevacoes_braco_deg": [
+      15.0,
+      30.0,
+      60.0,
+      90.0,
+      90.0,
+      110.0,
+      170.0
+    ],
+    "regra": "Escolhe-se o bind que minimiza o PIOR erro de janela (pre-PSD, variante deform_helper do ombro, ciclo 0) sobre o conjunto de elevacoes; empate -> menor media."
+  },
+  "declarado_em": "2026-12-13, antes de qualquer execucao (Godot ausente no ambiente de autoria)",
+  "detalhe": {
+    "altura_mm": 3.0,
+    "area_min_px": 9.0,
+    "arestas_mm": [
+      12.0,
+      6.0,
+      3.0,
+      1.5
+    ],
+    "bbox_personagem_m": 1.8,
+    "contraste_min": 0.08,
+    "pixels_mm": [
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "retencao_altura_min": 0.7,
+    "sigmas_mm": [
+      1.5,
+      3.0,
+      6.0
+    ]
+  },
+  "detector": {
+    "exigido_detectar_mm": 2.0,
+    "regra": "Harness valido se: (1) janela-max reprova o vinco de 2 mm; (2) a mesma comparacao limpa (referencia vs referencia quantizada 16 bits) NAO reprova; (3) registra-se se media e p95 teriam reprovado (demonstracao). Se (1) ou (2) falhar, vereditos de render ficam INVALIDOS.",
+    "vinco_profundidades_mm": [
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "vinco_sigma_mm": 3.0
+  },
+  "geom": {
+    "diedro_excesso_max_deg": 15.0,
+    "erro_janela_vertice_max_mm": 2.0,
+    "isolamento_max_mm": 0.05,
+    "massa_altura_razao_min": 0.9,
+    "sulco_razao_min": 0.85,
+    "torcao_erro_max_deg": 3.0,
+    "vol_regiao_max": 1.05,
+    "vol_regiao_min": 0.95
+  },
+  "gltf": {
+    "delta_max_mm": 0.1,
+    "peso_soma_tol": 0.001,
+    "pos_max_mm": 0.1
+  },
+  "legibilidade": {
+    "borda_legivel_min": 0.6,
+    "contraste_borda_min": 0.08,
+    "degrau_prof_min_mm": 5.0,
+    "visivel_min": 0.5
+  },
+  "regra": "Veredito pela letra: um quadro PASSA so se TODOS os criterios aplicaveis passam. O teto de uma variante e a maior amplitude A tal que todo quadro com amplitude <= A passa, em todos os ciclos. Nenhum limiar pode ser alterado depois de rodar; mudanca exige nova versao deste arquivo e nova rodada completa.",
+  "render": {
+    "N": 320.0,
+    "cap_silhueta_m": 0.02,
+    "iou_min": 0.98,
+    "janela_px": 5.0,
+    "normal_janela_max_deg": 12.0,
+    "prof_janela_max_mm": 3.0
+  },
+  "versao": "1.0"
+}

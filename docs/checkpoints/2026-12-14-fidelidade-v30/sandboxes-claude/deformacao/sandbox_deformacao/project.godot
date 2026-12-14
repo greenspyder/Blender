@@ -1,0 +1,8 @@
+; Sandbox genérico de deformação de malha — Godot 4.7.2
+; Geometria 100% procedural, nenhum asset externo.
+config_version=5
+
+[application]
+
+config/name="sandbox_deformacao"
+config/features=PackedStringArray("4.7")

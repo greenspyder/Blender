@@ -1,0 +1,61 @@
+{'hi0': (7700, 15104), 'lo0': (1376, 2600), 'loA': (1376, 2600), 'loB': (1376, 2600), 'hiA': (7700, 15104)}
+[E1] alta_baixa_A  vizinho          passa=False max_def=1.238cm marcados=84
+[E1] alta_baixa_A  projecao         passa=False max_def=2.553cm marcados=84
+[E1] alta_baixa_A  projecao_regiao  passa=False max_def=0.124cm marcados=84
+[E1] alta_baixa_A  robusta          passa=False max_def=2.553cm marcados=84
+[E1] alta_baixa_B  vizinho          passa=False max_def=2.725cm marcados=88
+[E1] alta_baixa_B  projecao         passa=False max_def=6.682cm marcados=92
+[E1] alta_baixa_B  projecao_regiao  passa=False max_def=0.273cm marcados=88
+[E1] alta_baixa_B  robusta          passa=False max_def=2.725cm marcados=88
+[E1] baixa_alta_A  vizinho          passa=False max_def=7.169cm marcados=506
+[E1] baixa_alta_A  projecao         passa=False max_def=2.638cm marcados=544
+[E1] baixa_alta_A  projecao_regiao  passa=False max_def=0.762cm marcados=546
+[E1] baixa_alta_A  robusta          passa=False max_def=2.638cm marcados=546
+[E2] N0_k1    tetos={'abdomen': 0.5, 'peito': 1.0, 'coxa': 0.25, 'canela': 0.5, 'pe': 0.5, 'braco': 0.25, 'antebraco': 1.0} desvio=0.059
+[E2] N1_k1    tetos={'abdomen': 1.0, 'peito': 1.0, 'coxa': 0.25, 'canela': 0.5, 'pe': 0.75, 'braco': 0.25, 'antebraco': 0.5} desvio=0.026
+[E2] N2_k1    tetos={'abdomen': 1.0, 'peito': 1.0, 'coxa': 0.5, 'canela': 0.5, 'pe': 1.0, 'braco': 0.25, 'antebraco': 0.25} desvio=0.036
+[E2] N4_k1    tetos={'abdomen': 1.0, 'peito': 1.0, 'coxa': 0.5, 'canela': 0.5, 'pe': 0.75, 'braco': 0.25, 'antebraco': 0.25} desvio=0.063
+[E2] N8_k1    tetos={'abdomen': 1.0, 'peito': 1.0, 'coxa': 0.5, 'canela': 0.25, 'pe': 0.75, 'braco': 0.25, 'antebraco': 0.25} desvio=0.105
+[E2] N16_k1   tetos={'abdomen': 1.0, 'peito': 1.0, 'coxa': 0.25, 'canela': 0.25, 'pe': 0.5, 'braco': 0.25, 'antebraco': 0.25} desvio=0.163
+[E2] N32_k1   tetos={'abdomen': 0.75, 'peito': 1.0, 'coxa': 0.0, 'canela': 0.0, 'pe': 0.25, 'braco': 0.0, 'antebraco': 0.25} desvio=0.229
+[E2] N0_k2    tetos={'abdomen': 0.5, 'peito': 1.0, 'coxa': 0.25, 'canela': 0.5, 'pe': 0.5, 'braco': 0.25, 'antebraco': 1.0} desvio=0.059
+[E2] N1_k2    tetos={'abdomen': 1.0, 'peito': 1.0, 'coxa': 0.25, 'canela': 0.5, 'pe': 0.75, 'braco': 0.25, 'antebraco': 0.5} desvio=0.048
+[E2] N2_k2    tetos={'abdomen': 1.0, 'peito': 1.0, 'coxa': 0.5, 'canela': 0.25, 'pe': 0.75, 'braco': 0.25, 'antebraco': 0.25} desvio=0.077
+[E2] N4_k2    tetos={'abdomen': 1.0, 'peito': 1.0, 'coxa': 0.5, 'canela': 0.25, 'pe': 0.75, 'braco': 0.25, 'antebraco': 0.25} desvio=0.126
+[E2] N8_k2    tetos={'abdomen': 1.0, 'peito': 1.0, 'coxa': 0.25, 'canela': 0.25, 'pe': 0.5, 'braco': 0.25, 'antebraco': 0.25} desvio=0.190
+[E2] N16_k2   tetos={'abdomen': 0.75, 'peito': 1.0, 'coxa': 0.0, 'canela': 0.0, 'pe': 0.25, 'braco': 0.0, 'antebraco': 0.25} desvio=0.258
+[E2] N32_k2   tetos={'abdomen': 0.5, 'peito': 0.75, 'coxa': 0.0, 'canela': 0.0, 'pe': 0.25, 'braco': 0.0, 'antebraco': 0.0} desvio=0.323
+[E3] max1_min0.00   passa=False max=5.926cm infl=1.00
+[E3] max1_min0.01   passa=False max=5.926cm infl=1.00
+[E3] max1_min0.02   passa=False max=5.926cm infl=1.00
+[E3] max1_min0.05   passa=False max=5.926cm infl=1.00
+[E3] max1_min0.10   passa=False max=5.926cm infl=1.00
+[E3] max2_min0.00   passa=False max=1.917cm infl=1.90
+[E3] max2_min0.01   passa=False max=1.917cm infl=1.87
+[E3] max2_min0.02   passa=False max=1.924cm infl=1.33
+[E3] max2_min0.05   passa=False max=1.924cm infl=1.31
+[E3] max2_min0.10   passa=False max=1.924cm infl=1.27
+[E3] max3_min0.00   passa=True max=0.379cm infl=2.34
+[E3] max3_min0.01   passa=True max=0.379cm infl=2.29
+[E3] max3_min0.02   passa=False max=1.924cm infl=1.33
+[E3] max3_min0.05   passa=False max=1.924cm infl=1.31
+[E3] max3_min0.10   passa=False max=1.924cm infl=1.27
+[E3] max4_min0.00   passa=True max=0.000cm infl=2.38
+[E3] max4_min0.01   passa=True max=0.064cm infl=2.33
+[E3] max4_min0.02   passa=False max=1.924cm infl=1.33
+[E3] max4_min0.05   passa=False max=1.924cm infl=1.31
+[E3] max4_min0.10   passa=False max=1.924cm infl=1.27
+[E3] max8_min0.00   passa=True max=0.000cm infl=2.38
+[E3] max8_min0.01   passa=True max=0.064cm infl=2.33
+[E3] max8_min0.02   passa=False max=1.924cm infl=1.33
+[E3] max8_min0.05   passa=False max=1.924cm infl=1.31
+[E3] max8_min0.10   passa=False max=1.924cm infl=1.27
+[E4] passa=False prec=0.533 recall={'F1_coxa': 1.0, 'F2_canela': 1.0, 'F3_peito': 1.0, 'F4_braco': 1.0} FP_verdade=84
+[E5] T0_degrau  150°: min=0.259 sulco=0.741 teto=0
+[E5] T0_linear  150°: min=0.259 sulco=0.043 teto=60
+[E5] T1_linear  150°: min=0.794 sulco=0.024 teto=120
+[E5] T2_linear  150°: min=0.906 sulco=0.022 teto=150
+[E5] T3_linear  150°: min=0.947 sulco=0.022 teto=150
+[E5] T2_degrau  150°: min=0.906 sulco=0.094 teto=60
+[E5] T3_degrau  150°: min=0.947 sulco=0.053 teto=90
+OK 7.92685079574585

@@ -1,0 +1,11 @@
+vista,caso,prof_mm,px_mm,depth_mean_mm,depth_p95_mm,depth_win_mm,nrm_mean,nrm_p95,nrm_win,reprova_janela,reprova_media,reprova_p95
+frente,limpo_q16,0.00000,1.53563,0.00870,0.02078,0.03503,0.06865,0.11763,0.20741,false,false,false
+frente,vinco_0.5mm,0.50000,1.53563,0.00709,0.00000,1.28494,0.07221,0.00000,4.17682,false,false,false
+frente,vinco_1.0mm,1.00000,1.53563,0.01455,0.00000,2.93807,0.14391,0.00000,8.59514,false,false,false
+frente,vinco_2.0mm,2.00000,1.53563,0.03136,0.00000,7.20385,0.29611,0.00000,27.99394,true,false,false
+frente,vinco_4.0mm,4.00000,1.53563,0.06244,0.00000,12.93817,0.55677,0.00000,51.53075,true,false,false
+lado,limpo_q16,0.00000,1.53563,0.01188,0.02397,0.83554,0.07794,0.12214,3.66001,false,false,false
+lado,vinco_0.5mm,0.50000,1.53563,0.01371,0.00048,1.85532,0.12273,0.03134,4.59863,false,false,false
+lado,vinco_1.0mm,1.00000,1.53563,0.03147,0.00096,5.35209,0.27265,0.06272,21.41463,true,false,false
+lado,vinco_2.0mm,2.00000,1.53563,0.05870,0.00193,8.22711,0.51551,0.12541,31.07725,true,false,false
+lado,vinco_4.0mm,4.00000,1.53563,0.11214,0.00385,13.78651,0.96447,0.25077,57.08108,true,false,false

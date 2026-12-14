@@ -1,0 +1,1622 @@
+{
+ "D_diagnostico": {
+  "loA": {
+   "euclidiano": {
+    "precisao": 0.5333333333333333,
+    "verdadeiros_pos": 96,
+    "falsos_pos": 84,
+    "por_defeito": {
+     "F1_coxa": {
+      "n": 32,
+      "recall": 1.0,
+      "dominados": 0
+     },
+     "F2_canela": {
+      "n": 36,
+      "recall": 1.0,
+      "dominados": 0
+     },
+     "F3_peito": {
+      "n": 8,
+      "recall": 1.0,
+      "dominados": 0
+     },
+     "F4_braco": {
+      "n": 20,
+      "recall": 1.0,
+      "dominados": 20
+     }
+    },
+    "fp_verdade": 84,
+    "fp_verdade_por_regiao": {
+     "abdomen": 40,
+     "peito": 44,
+     "coxa": 0,
+     "canela": 0,
+     "pe": 0,
+     "braco": 0,
+     "antebraco": 0
+    },
+    "passa": false,
+    "tempo_s": 0.0030303001403808594
+   },
+   "pose_ref": {
+    "precisao": 0.7272727272727273,
+    "verdadeiros_pos": 96,
+    "falsos_pos": 36,
+    "por_defeito": {
+     "F1_coxa": {
+      "n": 32,
+      "recall": 1.0,
+      "dominados": 0
+     },
+     "F2_canela": {
+      "n": 36,
+      "recall": 1.0,
+      "dominados": 0
+     },
+     "F3_peito": {
+      "n": 8,
+      "recall": 1.0,
+      "dominados": 0
+     },
+     "F4_braco": {
+      "n": 20,
+      "recall": 1.0,
+      "dominados": 20
+     }
+    },
+    "fp_verdade": 36,
+    "fp_verdade_por_regiao": {
+     "abdomen": 20,
+     "peito": 16,
+     "coxa": 0,
+     "canela": 0,
+     "pe": 0,
+     "braco": 0,
+     "antebraco": 0
+    },
+    "passa": false,
+    "tempo_s": 0.004063844680786133
+   },
+   "visibilidade": {
+    "precisao": 0.75,
+    "verdadeiros_pos": 96,
+    "falsos_pos": 32,
+    "por_defeito": {
+     "F1_coxa": {
+      "n": 32,
+      "recall": 1.0,
+      "dominados": 0
+     },
+     "F2_canela": {
+      "n": 36,
+      "recall": 1.0,
+      "dominados": 0
+     },
+     "F3_peito": {
+      "n": 8,
+      "recall": 1.0,
+      "dominados": 0
+     },
+     "F4_braco": {
+      "n": 20,
+      "recall": 1.0,
+      "dominados": 20
+     }
+    },
+    "fp_verdade": 32,
+    "fp_verdade_por_regiao": {
+     "abdomen": 20,
+     "peito": 8,
+     "coxa": 0,
+     "canela": 4,
+     "pe": 0,
+     "braco": 0,
+     "antebraco": 0
+    },
+    "passa": false,
+    "tempo_s": 0.316023588180542
+   }
+  },
+  "hiA": {
+   "euclidiano": {
+    "precisao": 0.5271739130434783,
+    "verdadeiros_pos": 582,
+    "falsos_pos": 522,
+    "por_defeito": {
+     "F1_coxa": {
+      "n": 179,
+      "recall": 0.9385474860335196,
+      "dominados": 0
+     },
+     "F2_canela": {
+      "n": 240,
+      "recall": 1.0,
+      "dominados": 0
+     },
+     "F3_peito": {
+      "n": 55,
+      "recall": 1.0,
+      "dominados": 0
+     },
+     "F4_braco": {
+      "n": 119,
+      "recall": 1.0,
+      "dominados": 119
+     }
+    },
+    "fp_verdade": 522,
+    "fp_verdade_por_regiao": {
+     "abdomen": 284,
+     "peito": 238,
+     "coxa": 0,
+     "canela": 0,
+     "pe": 0,
+     "braco": 0,
+     "antebraco": 0
+    },
+    "passa": false,
+    "tempo_s": 0.007665395736694336
+   },
+   "pose_ref": {
+    "precisao": 0.7435897435897436,
+    "verdadeiros_pos": 580,
+    "falsos_pos": 200,
+    "por_defeito": {
+     "F1_coxa": {
+      "n": 179,
+      "recall": 0.9273743016759777,
+      "dominados": 0
+     },
+     "F2_canela": {
+      "n": 240,
+      "recall": 1.0,
+      "dominados": 0
+     },
+     "F3_peito": {
+      "n": 55,
+      "recall": 1.0,
+      "dominados": 0
+     },
+     "F4_braco": {
+      "n": 119,
+      "recall": 1.0,
+      "dominados": 119
+     }
+    },
+    "fp_verdade": 200,
+    "fp_verdade_por_regiao": {
+     "abdomen": 108,
+     "peito": 92,
+     "coxa": 0,
+     "canela": 0,
+     "pe": 0,
+     "braco": 0,
+     "antebraco": 0
+    },
+    "passa": false,
+    "tempo_s": 0.008122682571411133
+   },
+   "visibilidade": {
+    "precisao": 0.7051129607609988,
+    "verdadeiros_pos": 593,
+    "falsos_pos": 248,
+    "por_defeito": {
+     "F1_coxa": {
+      "n": 179,
+      "recall": 1.0,
+      "dominados": 0
+     },
+     "F2_canela": {
+      "n": 240,
+      "recall": 1.0,
+      "dominados": 0
+     },
+     "F3_peito": {
+      "n": 55,
+      "recall": 1.0,
+      "dominados": 0
+     },
+     "F4_braco": {
+      "n": 119,
+      "recall": 1.0,
+      "dominados": 119
+     }
+    },
+    "fp_verdade": 248,
+    "fp_verdade_por_regiao": {
+     "abdomen": 108,
+     "peito": 70,
+     "coxa": 0,
+     "canela": 70,
+     "pe": 0,
+     "braco": 0,
+     "antebraco": 0
+    },
+    "passa": false,
+    "tempo_s": 1.7403814792633057
+   }
+  },
+  "_veredito": {
+   "passam": [],
+   "recomendado": "nenhuma"
+  }
+ },
+ "T_transferencia": {
+  "alta_baixa_A": {
+   "_comum": {
+    "consistencia": {
+     "inconsistentes": 28,
+     "reprojetados": 28
+    },
+    "marcados_verdade": 32,
+    "n_costura": 80,
+    "tempo_matches_s": 2.1191229820251465,
+    "h_src": 0.01612667183387958
+   },
+   "projecao": {
+    "regioes": {
+     "abdomen": {
+      "erro_peso_medio": 0.017361558069887092,
+      "deform_max_cm": 2.0612570850477487
+     },
+     "peito": {
+      "erro_peso_medio": 0.007302476956489394,
+      "deform_max_cm": 0.12439002282944261
+     },
+     "coxa": {
+      "erro_peso_medio": 0.003964270288272114,
+      "deform_max_cm": 2.5527028820882225
+     },
+     "canela": {
+      "erro_peso_medio": 0.010906956570052865,
+      "deform_max_cm": 1.276965562238703
+     },
+     "pe": {
+      "erro_peso_medio": 0.017382362062438865,
+      "deform_max_cm": 0.6301772657150139
+     },
+     "braco": {
+      "erro_peso_medio": 0.0003444495825917721,
+      "deform_max_cm": 0.01621133666652357
+     },
+     "antebraco": {
+      "erro_peso_medio": 0.0014069256649357675,
+      "deform_max_cm": 0.035880277019460054
+     }
+    },
+    "costura_max_cm": 2.5527028820882225,
+    "marcados": 32,
+    "condicoes": {
+     "c1": true,
+     "c2": false,
+     "c3": false,
+     "c4": true
+    },
+    "passa": false,
+    "info": {}
+   },
+   "projecao_mg": {
+    "regioes": {
+     "abdomen": {
+      "erro_peso_medio": 0.01665160459714792,
+      "deform_max_cm": 2.0613771906493206
+     },
+     "peito": {
+      "erro_peso_medio": 0.006931285379998653,
+      "deform_max_cm": 0.12624453104386396
+     },
+     "coxa": {
+      "erro_peso_medio": 0.0034117351270052695,
+      "deform_max_cm": 2.5527028820882225
+     },
+     "canela": {
+      "erro_peso_medio": 0.010646979522681468,
+      "deform_max_cm": 1.28476808731711
+     },
+     "pe": {
+      "erro_peso_medio": 0.016820423808952743,
+      "deform_max_cm": 0.6260579236764083
+     },
+     "braco": {
+      "erro_peso_medio": 0.0005973510242398219,
+      "deform_max_cm": 0.031540673547219816
+     },
+     "antebraco": {
+      "erro_peso_medio": 0.0016735038682986392,
+      "deform_max_cm": 0.04497232439694332
+     }
+    },
+    "costura_max_cm": 2.5527028820882225,
+    "marcados": 32,
+    "condicoes": {
+     "c1": true,
+     "c2": false,
+     "c3": false,
+     "c4": true
+    },
+    "passa": false,
+    "info": {}
+   },
+   "projecao_regiao": {
+    "regioes": {
+     "abdomen": {
+      "erro_peso_medio": 0.0038615580698870946,
+      "deform_max_cm": 0.04523417755117969
+     },
+     "peito": {
+      "erro_peso_medio": 0.007302476956489394,
+      "deform_max_cm": 0.12439002282944261
+     },
+     "coxa": {
+      "erro_peso_medio": 0.0011950395190413459,
+      "deform_max_cm": 0.09463143022590989
+     },
+     "canela": {
+      "erro_peso_medio": 0.0012094959053946222,
+      "deform_max_cm": 0.07884910586573018
+     },
+     "pe": {
+      "erro_peso_medio": 0.002216160313152565,
+      "deform_max_cm": 0.04998587814957701
+     },
+     "braco": {
+      "erro_peso_medio": 0.0003444495825917721,
+      "deform_max_cm": 0.01621133666652357
+     },
+     "antebraco": {
+      "erro_peso_medio": 0.0014069256649357675,
+      "deform_max_cm": 0.035880277019460054
+     }
+    },
+    "costura_max_cm": 0.04533322034793397,
+    "marcados": 32,
+    "condicoes": {
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": true
+    },
+    "passa": true,
+    "info": {}
+   },
+   "projecao_regiao_mg": {
+    "regioes": {
+     "abdomen": {
+      "erro_peso_medio": 0.003151109357430026,
+      "deform_max_cm": 0.03934584541300926
+     },
+     "peito": {
+      "erro_peso_medio": 0.006931285379998653,
+      "deform_max_cm": 0.12624453104386396
+     },
+     "coxa": {
+      "erro_peso_medio": 0.0006425043577744998,
+      "deform_max_cm": 0.03623590803443782
+     },
+     "canela": {
+      "erro_peso_medio": 0.0009157240030676928,
+      "deform_max_cm": 0.019613260293069753
+     },
+     "pe": {
+      "erro_peso_medio": 0.0016771352456051002,
+      "deform_max_cm": 0.03823134405422618
+     },
+     "braco": {
+      "erro_peso_medio": 0.0005973510242398219,
+      "deform_max_cm": 0.031540673547219816
+     },
+     "antebraco": {
+      "erro_peso_medio": 0.0016735038682986392,
+      "deform_max_cm": 0.04497232439694332
+     }
+    },
+    "costura_max_cm": 0.03426404572881871,
+    "marcados": 32,
+    "condicoes": {
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": true
+    },
+    "passa": true,
+    "info": {}
+   },
+   "robusta": {
+    "regioes": {
+     "abdomen": {
+      "erro_peso_medio": 0.01736155806988709,
+      "deform_max_cm": 2.0612570850477487
+     },
+     "peito": {
+      "erro_peso_medio": 0.007302476956489394,
+      "deform_max_cm": 0.12439002282944261
+     },
+     "coxa": {
+      "erro_peso_medio": 0.003964270288272114,
+      "deform_max_cm": 2.5527028820882225
+     },
+     "canela": {
+      "erro_peso_medio": 0.0069785886629899745,
+      "deform_max_cm": 0.5774703769049586
+     },
+     "pe": {
+      "erro_peso_medio": 0.02065410905076956,
+      "deform_max_cm": 1.0212126367161107
+     },
+     "braco": {
+      "erro_peso_medio": 0.0003444495825917721,
+      "deform_max_cm": 0.01621133666652357
+     },
+     "antebraco": {
+      "erro_peso_medio": 0.0014069256649357669,
+      "deform_max_cm": 0.035880277019460054
+     }
+    },
+    "costura_max_cm": 2.5527028820882225,
+    "marcados": 32,
+    "condicoes": {
+     "c1": false,
+     "c2": false,
+     "c3": false,
+     "c4": true
+    },
+    "passa": false,
+    "info": {
+     "nao_casados": 12
+    }
+   },
+   "robusta_mg": {
+    "regioes": {
+     "abdomen": {
+      "erro_peso_medio": 0.016651604597147915,
+      "deform_max_cm": 2.0613771906493206
+     },
+     "peito": {
+      "erro_peso_medio": 0.006931285379998653,
+      "deform_max_cm": 0.12624453104386396
+     },
+     "coxa": {
+      "erro_peso_medio": 0.0034117351270052695,
+      "deform_max_cm": 2.5527028820882225
+     },
+     "canela": {
+      "erro_peso_medio": 0.00670011488606146,
+      "deform_max_cm": 0.5790256510238034
+     },
+     "pe": {
+      "erro_peso_medio": 0.020135451210404692,
+      "deform_max_cm": 1.020978050174886
+     },
+     "braco": {
+      "erro_peso_medio": 0.0005973510242398219,
+      "deform_max_cm": 0.031540673547219816
+     },
+     "antebraco": {
+      "erro_peso_medio": 0.0016735038682986392,
+      "deform_max_cm": 0.04497232439694332
+     }
+    },
+    "costura_max_cm": 2.5527028820882225,
+    "marcados": 32,
+    "condicoes": {
+     "c1": false,
+     "c2": false,
+     "c3": false,
+     "c4": true
+    },
+    "passa": false,
+    "info": {
+     "nao_casados": 12
+    }
+   },
+   "consistente": {
+    "regioes": {
+     "abdomen": {
+      "erro_peso_medio": 0.0038615580698870946,
+      "deform_max_cm": 0.04523417755117969
+     },
+     "peito": {
+      "erro_peso_medio": 0.007302476956489394,
+      "deform_max_cm": 0.12439002282944261
+     },
+     "coxa": {
+      "erro_peso_medio": 0.0011950395190413459,
+      "deform_max_cm": 0.09463143022590989
+     },
+     "canela": {
+      "erro_peso_medio": 0.0012094959053946222,
+      "deform_max_cm": 0.07884910586573018
+     },
+     "pe": {
+      "erro_peso_medio": 0.002216160313152565,
+      "deform_max_cm": 0.04998587814957701
+     },
+     "braco": {
+      "erro_peso_medio": 0.0003444495825917721,
+      "deform_max_cm": 0.01621133666652357
+     },
+     "antebraco": {
+      "erro_peso_medio": 0.0014069256649357675,
+      "deform_max_cm": 0.035880277019460054
+     }
+    },
+    "costura_max_cm": 0.04533322034793397,
+    "marcados": 32,
+    "condicoes": {
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": true
+    },
+    "passa": true,
+    "info": {}
+   },
+   "consistente_mg": {
+    "regioes": {
+     "abdomen": {
+      "erro_peso_medio": 0.003151109357430026,
+      "deform_max_cm": 0.03934584541300926
+     },
+     "peito": {
+      "erro_peso_medio": 0.006931285379998653,
+      "deform_max_cm": 0.12624453104386396
+     },
+     "coxa": {
+      "erro_peso_medio": 0.0006425043577744998,
+      "deform_max_cm": 0.03623590803443782
+     },
+     "canela": {
+      "erro_peso_medio": 0.0009157240030676928,
+      "deform_max_cm": 0.019613260293069753
+     },
+     "pe": {
+      "erro_peso_medio": 0.0016771352456051002,
+      "deform_max_cm": 0.03823134405422618
+     },
+     "braco": {
+      "erro_peso_medio": 0.0005973510242398219,
+      "deform_max_cm": 0.031540673547219816
+     },
+     "antebraco": {
+      "erro_peso_medio": 0.0016735038682986392,
+      "deform_max_cm": 0.04497232439694332
+     }
+    },
+    "costura_max_cm": 0.03426404572881871,
+    "marcados": 32,
+    "condicoes": {
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": true
+    },
+    "passa": true,
+    "info": {}
+   },
+   "robusta_consistente": {
+    "regioes": {
+     "abdomen": {
+      "erro_peso_medio": 0.0038615580698870946,
+      "deform_max_cm": 0.04523417755117969
+     },
+     "peito": {
+      "erro_peso_medio": 0.007302476956489394,
+      "deform_max_cm": 0.12439002282944261
+     },
+     "coxa": {
+      "erro_peso_medio": 0.0011950395190413459,
+      "deform_max_cm": 0.09463143022590989
+     },
+     "canela": {
+      "erro_peso_medio": 0.0012094959053946222,
+      "deform_max_cm": 0.07884910586573018
+     },
+     "pe": {
+      "erro_peso_medio": 0.002216160313152565,
+      "deform_max_cm": 0.04998587814957701
+     },
+     "braco": {
+      "erro_peso_medio": 0.0003444495825917721,
+      "deform_max_cm": 0.01621133666652357
+     },
+     "antebraco": {
+      "erro_peso_medio": 0.0014069256649357675,
+      "deform_max_cm": 0.035880277019460054
+     }
+    },
+    "costura_max_cm": 0.04533322034793397,
+    "marcados": 32,
+    "condicoes": {
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": true
+    },
+    "passa": true,
+    "info": {
+     "nao_casados": 0
+    }
+   },
+   "robusta_consistente_mg": {
+    "regioes": {
+     "abdomen": {
+      "erro_peso_medio": 0.003151109357430026,
+      "deform_max_cm": 0.03934584541300926
+     },
+     "peito": {
+      "erro_peso_medio": 0.006931285379998653,
+      "deform_max_cm": 0.12624453104386396
+     },
+     "coxa": {
+      "erro_peso_medio": 0.0006425043577744998,
+      "deform_max_cm": 0.03623590803443782
+     },
+     "canela": {
+      "erro_peso_medio": 0.0009157240030676928,
+      "deform_max_cm": 0.019613260293069753
+     },
+     "pe": {
+      "erro_peso_medio": 0.0016771352456051002,
+      "deform_max_cm": 0.03823134405422618
+     },
+     "braco": {
+      "erro_peso_medio": 0.0005973510242398219,
+      "deform_max_cm": 0.031540673547219816
+     },
+     "antebraco": {
+      "erro_peso_medio": 0.0016735038682986392,
+      "deform_max_cm": 0.04497232439694332
+     }
+    },
+    "costura_max_cm": 0.03426404572881871,
+    "marcados": 32,
+    "condicoes": {
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": true
+    },
+    "passa": true,
+    "info": {
+     "nao_casados": 0
+    }
+   }
+  },
+  "alta_baixa_B": {
+   "_comum": {
+    "consistencia": {
+     "inconsistentes": 56,
+     "reprojetados": 56
+    },
+    "marcados_verdade": 32,
+    "n_costura": 80,
+    "tempo_matches_s": 2.366460084915161,
+    "h_src": 0.01612667183387958
+   },
+   "projecao": {
+    "regioes": {
+     "abdomen": {
+      "erro_peso_medio": 0.01972649286818135,
+      "deform_max_cm": 2.1587187175896396
+     },
+     "peito": {
+      "erro_peso_medio": 0.024172051642927232,
+      "deform_max_cm": 2.4573485757902516
+     },
+     "coxa": {
+      "erro_peso_medio": 0.0040368457867916464,
+      "deform_max_cm": 2.724924178827061
+     },
+     "canela": {
+      "erro_peso_medio": 0.021840930771814475,
+      "deform_max_cm": 1.5328990674564704
+     },
+     "pe": {
+      "erro_peso_medio": 0.036378625539000196,
+      "deform_max_cm": 1.4678629893655042
+     },
+     "braco": {
+      "erro_peso_medio": 0.028728467937277336,
+      "deform_max_cm": 6.681761803749378
+     },
+     "antebraco": {
+      "erro_peso_medio": 0.002747662527147968,
+      "deform_max_cm": 0.08098000418752552
+     }
+    },
+    "costura_max_cm": 2.724924178827061,
+    "marcados": 36,
+    "condicoes": {
+     "c1": false,
+     "c2": false,
+     "c3": false,
+     "c4": false
+    },
+    "passa": false,
+    "info": {}
+   },
+   "projecao_mg": {
+    "regioes": {
+     "abdomen": {
+      "erro_peso_medio": 0.018944434116372373,
+      "deform_max_cm": 2.1588291556161203
+     },
+     "peito": {
+      "erro_peso_medio": 0.024683288932576472,
+      "deform_max_cm": 2.456541595629174
+     },
+     "coxa": {
+      "erro_peso_medio": 0.0038980241075405875,
+      "deform_max_cm": 2.724924178827061
+     },
+     "canela": {
+      "erro_peso_medio": 0.02165301779688416,
+      "deform_max_cm": 1.5249406104459953
+     },
+     "pe": {
+      "erro_peso_medio": 0.03592944090530863,
+      "deform_max_cm": 1.4730081329909794
+     },
+     "braco": {
+      "erro_peso_medio": 0.028735004371151656,
+      "deform_max_cm": 6.682672154706509
+     },
+     "antebraco": {
+      "erro_peso_medio": 0.002861343160817551,
+      "deform_max_cm": 0.08658418005852138
+     }
+    },
+    "costura_max_cm": 2.724924178827061,
+    "marcados": 36,
+    "condicoes": {
+     "c1": false,
+     "c2": false,
+     "c3": false,
+     "c4": false
+    },
+    "passa": false,
+    "info": {}
+   },
+   "projecao_regiao": {
+    "regioes": {
+     "abdomen": {
+      "erro_peso_medio": 0.006226492868181356,
+      "deform_max_cm": 0.07678021747286111
+     },
+     "peito": {
+      "erro_peso_medio": 0.011326896347407448,
+      "deform_max_cm": 0.27294048230714335
+     },
+     "coxa": {
+      "erro_peso_medio": 0.0012676150175608776,
+      "deform_max_cm": 0.11253272331965714
+     },
+     "canela": {
+      "erro_peso_medio": 0.0020418392475757318,
+      "deform_max_cm": 0.07174075403179381
+     },
+     "pe": {
+      "erro_peso_medio": 0.003430887338383482,
+      "deform_max_cm": 0.07522968413384713
+     },
+     "braco": {
+      "erro_peso_medio": 0.0006657090089609552,
+      "deform_max_cm": 0.03329668275950881
+     },
+     "antebraco": {
+      "erro_peso_medio": 0.002747662527147968,
+      "deform_max_cm": 0.08098000418752552
+     }
+    },
+    "costura_max_cm": 0.08405015643428157,
+    "marcados": 32,
+    "condicoes": {
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": true
+    },
+    "passa": true,
+    "info": {}
+   },
+   "projecao_regiao_mg": {
+    "regioes": {
+     "abdomen": {
+      "erro_peso_medio": 0.005444074484650188,
+      "deform_max_cm": 0.0698377832208402
+     },
+     "peito": {
+      "erro_peso_medio": 0.011893946786487405,
+      "deform_max_cm": 0.27639330413997143
+     },
+     "coxa": {
+      "erro_peso_medio": 0.0011287933383098182,
+      "deform_max_cm": 0.07988863299127819
+     },
+     "canela": {
+      "erro_peso_medio": 0.001859144024176696,
+      "deform_max_cm": 0.04446970190201283
+     },
+     "pe": {
+      "erro_peso_medio": 0.002836502638925577,
+      "deform_max_cm": 0.06415677480822322
+     },
+     "braco": {
+      "erro_peso_medio": 0.0007333637460661825,
+      "deform_max_cm": 0.04869724973679648
+     },
+     "antebraco": {
+      "erro_peso_medio": 0.002861343160817551,
+      "deform_max_cm": 0.08658418005852138
+     }
+    },
+    "costura_max_cm": 0.07097615628474728,
+    "marcados": 32,
+    "condicoes": {
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": true
+    },
+    "passa": true,
+    "info": {}
+   },
+   "robusta": {
+    "regioes": {
+     "abdomen": {
+      "erro_peso_medio": 0.01972649286818135,
+      "deform_max_cm": 2.1587187175896396
+     },
+     "peito": {
+      "erro_peso_medio": 0.013639471339352708,
+      "deform_max_cm": 0.45303204824479126
+     },
+     "coxa": {
+      "erro_peso_medio": 0.0040368457867916464,
+      "deform_max_cm": 2.724924178827061
+     },
+     "canela": {
+      "erro_peso_medio": 0.019811170748582536,
+      "deform_max_cm": 1.5809811135146397
+     },
+     "pe": {
+      "erro_peso_medio": 0.024381436447352186,
+      "deform_max_cm": 1.033252371461332
+     },
+     "braco": {
+      "erro_peso_medio": 0.009953658514312562,
+      "deform_max_cm": 2.403182338344498
+     },
+     "antebraco": {
+      "erro_peso_medio": 0.002747662527147968,
+      "deform_max_cm": 0.08098000418752552
+     }
+    },
+    "costura_max_cm": 2.724924178827061,
+    "marcados": 32,
+    "condicoes": {
+     "c1": false,
+     "c2": false,
+     "c3": false,
+     "c4": true
+    },
+    "passa": false,
+    "info": {
+     "nao_casados": 36
+    }
+   },
+   "robusta_mg": {
+    "regioes": {
+     "abdomen": {
+      "erro_peso_medio": 0.018944434116372373,
+      "deform_max_cm": 2.1588291556161203
+     },
+     "peito": {
+      "erro_peso_medio": 0.014142954793755312,
+      "deform_max_cm": 0.45221675414714674
+     },
+     "coxa": {
+      "erro_peso_medio": 0.003898024107540586,
+      "deform_max_cm": 2.724924178827061
+     },
+     "canela": {
+      "erro_peso_medio": 0.019620920944598965,
+      "deform_max_cm": 1.5836262879565608
+     },
+     "pe": {
+      "erro_peso_medio": 0.023861409809924825,
+      "deform_max_cm": 1.0324809792347305
+     },
+     "braco": {
+      "erro_peso_medio": 0.010013614690743522,
+      "deform_max_cm": 2.400302227135507
+     },
+     "antebraco": {
+      "erro_peso_medio": 0.002861343160817551,
+      "deform_max_cm": 0.08658418005852138
+     }
+    },
+    "costura_max_cm": 2.724924178827061,
+    "marcados": 32,
+    "condicoes": {
+     "c1": false,
+     "c2": false,
+     "c3": false,
+     "c4": true
+    },
+    "passa": false,
+    "info": {
+     "nao_casados": 36
+    }
+   },
+   "consistente": {
+    "regioes": {
+     "abdomen": {
+      "erro_peso_medio": 0.006226492868181356,
+      "deform_max_cm": 0.07678021747286111
+     },
+     "peito": {
+      "erro_peso_medio": 0.011326896347407448,
+      "deform_max_cm": 0.27294048230714335
+     },
+     "coxa": {
+      "erro_peso_medio": 0.0012676150175608776,
+      "deform_max_cm": 0.11253272331965714
+     },
+     "canela": {
+      "erro_peso_medio": 0.0020418392475757318,
+      "deform_max_cm": 0.07174075403179381
+     },
+     "pe": {
+      "erro_peso_medio": 0.003430887338383482,
+      "deform_max_cm": 0.07522968413384713
+     },
+     "braco": {
+      "erro_peso_medio": 0.0006657090089609552,
+      "deform_max_cm": 0.03329668275950881
+     },
+     "antebraco": {
+      "erro_peso_medio": 0.002747662527147968,
+      "deform_max_cm": 0.08098000418752552
+     }
+    },
+    "costura_max_cm": 0.08405015643428157,
+    "marcados": 32,
+    "condicoes": {
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": true
+    },
+    "passa": true,
+    "info": {}
+   },
+   "consistente_mg": {
+    "regioes": {
+     "abdomen": {
+      "erro_peso_medio": 0.005444074484650188,
+      "deform_max_cm": 0.0698377832208402
+     },
+     "peito": {
+      "erro_peso_medio": 0.011893946786487405,
+      "deform_max_cm": 0.27639330413997143
+     },
+     "coxa": {
+      "erro_peso_medio": 0.0011287933383098182,
+      "deform_max_cm": 0.07988863299127819
+     },
+     "canela": {
+      "erro_peso_medio": 0.001859144024176696,
+      "deform_max_cm": 0.04446970190201283
+     },
+     "pe": {
+      "erro_peso_medio": 0.002836502638925577,
+      "deform_max_cm": 0.06415677480822322
+     },
+     "braco": {
+      "erro_peso_medio": 0.0007333637460661825,
+      "deform_max_cm": 0.04869724973679648
+     },
+     "antebraco": {
+      "erro_peso_medio": 0.002861343160817551,
+      "deform_max_cm": 0.08658418005852138
+     }
+    },
+    "costura_max_cm": 0.07097615628474728,
+    "marcados": 32,
+    "condicoes": {
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": true
+    },
+    "passa": true,
+    "info": {}
+   },
+   "robusta_consistente": {
+    "regioes": {
+     "abdomen": {
+      "erro_peso_medio": 0.006226492868181356,
+      "deform_max_cm": 0.07678021747286111
+     },
+     "peito": {
+      "erro_peso_medio": 0.011326896347407448,
+      "deform_max_cm": 0.27294048230714335
+     },
+     "coxa": {
+      "erro_peso_medio": 0.0012676150175608776,
+      "deform_max_cm": 0.11253272331965714
+     },
+     "canela": {
+      "erro_peso_medio": 0.0020418392475757318,
+      "deform_max_cm": 0.07174075403179381
+     },
+     "pe": {
+      "erro_peso_medio": 0.003430887338383482,
+      "deform_max_cm": 0.07522968413384713
+     },
+     "braco": {
+      "erro_peso_medio": 0.0006657090089609552,
+      "deform_max_cm": 0.03329668275950881
+     },
+     "antebraco": {
+      "erro_peso_medio": 0.002747662527147968,
+      "deform_max_cm": 0.08098000418752552
+     }
+    },
+    "costura_max_cm": 0.08405015643428157,
+    "marcados": 32,
+    "condicoes": {
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": true
+    },
+    "passa": true,
+    "info": {
+     "nao_casados": 0
+    }
+   },
+   "robusta_consistente_mg": {
+    "regioes": {
+     "abdomen": {
+      "erro_peso_medio": 0.005444074484650188,
+      "deform_max_cm": 0.0698377832208402
+     },
+     "peito": {
+      "erro_peso_medio": 0.011893946786487405,
+      "deform_max_cm": 0.27639330413997143
+     },
+     "coxa": {
+      "erro_peso_medio": 0.0011287933383098182,
+      "deform_max_cm": 0.07988863299127819
+     },
+     "canela": {
+      "erro_peso_medio": 0.001859144024176696,
+      "deform_max_cm": 0.04446970190201283
+     },
+     "pe": {
+      "erro_peso_medio": 0.002836502638925577,
+      "deform_max_cm": 0.06415677480822322
+     },
+     "braco": {
+      "erro_peso_medio": 0.0007333637460661825,
+      "deform_max_cm": 0.04869724973679648
+     },
+     "antebraco": {
+      "erro_peso_medio": 0.002861343160817551,
+      "deform_max_cm": 0.08658418005852138
+     }
+    },
+    "costura_max_cm": 0.07097615628474728,
+    "marcados": 32,
+    "condicoes": {
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": true
+    },
+    "passa": true,
+    "info": {
+     "nao_casados": 0
+    }
+   }
+  },
+  "baixa_alta_A": {
+   "_comum": {
+    "consistencia": {
+     "inconsistentes": 134,
+     "reprojetados": 134
+    },
+    "marcados_verdade": 248,
+    "n_costura": 420,
+    "tempo_matches_s": 3.5917675495147705,
+    "h_src": 0.03816424164453474
+   },
+   "projecao": {
+    "regioes": {
+     "abdomen": {
+      "erro_peso_medio": 0.022115491860382086,
+      "deform_max_cm": 1.874103433645011
+     },
+     "peito": {
+      "erro_peso_medio": 0.02338081322212792,
+      "deform_max_cm": 2.385904578158661
+     },
+     "coxa": {
+      "erro_peso_medio": 0.007651637803102632,
+      "deform_max_cm": 2.637677523883472
+     },
+     "canela": {
+      "erro_peso_medio": 0.015408397833480894,
+      "deform_max_cm": 1.490834627080626
+     },
+     "pe": {
+      "erro_peso_medio": 0.03320828214212798,
+      "deform_max_cm": 1.654665872360793
+     },
+     "braco": {
+      "erro_peso_medio": 0.011386781806121404,
+      "deform_max_cm": 2.0209315627853166
+     },
+     "antebraco": {
+      "erro_peso_medio": 0.012479903150635888,
+      "deform_max_cm": 0.39234196832340196
+     }
+    },
+    "costura_max_cm": 2.637677523883472,
+    "marcados": 276,
+    "condicoes": {
+     "c1": false,
+     "c2": false,
+     "c3": false,
+     "c4": false
+    },
+    "passa": false,
+    "info": {}
+   },
+   "projecao_mg": {
+    "regioes": {
+     "abdomen": {
+      "erro_peso_medio": 0.01570818566626329,
+      "deform_max_cm": 1.874103433645011
+     },
+     "peito": {
+      "erro_peso_medio": 0.020202721237723723,
+      "deform_max_cm": 2.396375699610594
+     },
+     "coxa": {
+      "erro_peso_medio": 0.005851207710140617,
+      "deform_max_cm": 2.6376775238834664
+     },
+     "canela": {
+      "erro_peso_medio": 0.013257420533669231,
+      "deform_max_cm": 1.5388893299698756
+     },
+     "pe": {
+      "erro_peso_medio": 0.030718961308384973,
+      "deform_max_cm": 1.6994703274947736
+     },
+     "braco": {
+      "erro_peso_medio": 0.009535656904118369,
+      "deform_max_cm": 2.0343748124088923
+     },
+     "antebraco": {
+      "erro_peso_medio": 0.008903176093908534,
+      "deform_max_cm": 0.3202294018297974
+     }
+    },
+    "costura_max_cm": 2.6376775238834664,
+    "marcados": 276,
+    "condicoes": {
+     "c1": false,
+     "c2": false,
+     "c3": false,
+     "c4": false
+    },
+    "passa": false,
+    "info": {}
+   },
+   "projecao_regiao": {
+    "regioes": {
+     "abdomen": {
+      "erro_peso_medio": 0.018615491860382086,
+      "deform_max_cm": 0.31182144171144344
+     },
+     "peito": {
+      "erro_peso_medio": 0.02139730198116875,
+      "deform_max_cm": 0.49970116089138483
+     },
+     "coxa": {
+      "erro_peso_medio": 0.0062305851715236844,
+      "deform_max_cm": 0.7018392919029827
+     },
+     "canela": {
+      "erro_peso_medio": 0.006442835614919033,
+      "deform_max_cm": 0.4325547406403743
+     },
+     "pe": {
+      "erro_peso_medio": 0.015217065398719124,
+      "deform_max_cm": 0.35410343863917837
+     },
+     "braco": {
+      "erro_peso_medio": 0.010458932722420008,
+      "deform_max_cm": 0.7618464517034115
+     },
+     "antebraco": {
+      "erro_peso_medio": 0.012479903150635888,
+      "deform_max_cm": 0.39234196832340196
+     }
+    },
+    "costura_max_cm": 0.7018392919029827,
+    "marcados": 274,
+    "condicoes": {
+     "c1": false,
+     "c2": true,
+     "c3": true,
+     "c4": false
+    },
+    "passa": false,
+    "info": {}
+   },
+   "projecao_regiao_mg": {
+    "regioes": {
+     "abdomen": {
+      "erro_peso_medio": 0.012207991919889503,
+      "deform_max_cm": 0.24807518170788895
+     },
+     "peito": {
+      "erro_peso_medio": 0.018215523118048173,
+      "deform_max_cm": 0.46110846069891775
+     },
+     "coxa": {
+      "erro_peso_medio": 0.0044302811595315844,
+      "deform_max_cm": 0.5855043557398332
+     },
+     "canela": {
+      "erro_peso_medio": 0.004182579053402647,
+      "deform_max_cm": 0.4368593312660744
+     },
+     "pe": {
+      "erro_peso_medio": 0.012193665204908085,
+      "deform_max_cm": 0.2861039054860526
+     },
+     "braco": {
+      "erro_peso_medio": 0.008600692770048227,
+      "deform_max_cm": 0.5965985606703326
+     },
+     "antebraco": {
+      "erro_peso_medio": 0.008903176093908534,
+      "deform_max_cm": 0.3202294018297974
+     }
+    },
+    "costura_max_cm": 0.5430893423341625,
+    "marcados": 274,
+    "condicoes": {
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": false
+    },
+    "passa": false,
+    "info": {}
+   },
+   "robusta": {
+    "regioes": {
+     "abdomen": {
+      "erro_peso_medio": 0.022115491860382086,
+      "deform_max_cm": 1.874103433645011
+     },
+     "peito": {
+      "erro_peso_medio": 0.021450786791586254,
+      "deform_max_cm": 0.49970116089138483
+     },
+     "coxa": {
+      "erro_peso_medio": 0.0076516378031026315,
+      "deform_max_cm": 2.637677523883472
+     },
+     "canela": {
+      "erro_peso_medio": 0.008066701924247122,
+      "deform_max_cm": 0.43863272774419904
+     },
+     "pe": {
+      "erro_peso_medio": 0.018908554352941045,
+      "deform_max_cm": 0.3625851283614622
+     },
+     "braco": {
+      "erro_peso_medio": 0.010655283918108986,
+      "deform_max_cm": 0.7618464517034115
+     },
+     "antebraco": {
+      "erro_peso_medio": 0.012479903150635884,
+      "deform_max_cm": 0.39234196832340196
+     }
+    },
+    "costura_max_cm": 2.637677523883472,
+    "marcados": 274,
+    "condicoes": {
+     "c1": false,
+     "c2": false,
+     "c3": false,
+     "c4": false
+    },
+    "passa": false,
+    "info": {
+     "nao_casados": 86
+    }
+   },
+   "robusta_mg": {
+    "regioes": {
+     "abdomen": {
+      "erro_peso_medio": 0.01570818566626329,
+      "deform_max_cm": 1.874103433645011
+     },
+     "peito": {
+      "erro_peso_medio": 0.01823309978709669,
+      "deform_max_cm": 0.46110846069891775
+     },
+     "coxa": {
+      "erro_peso_medio": 0.005851207710140617,
+      "deform_max_cm": 2.6376775238834664
+     },
+     "canela": {
+      "erro_peso_medio": 0.005867754813915504,
+      "deform_max_cm": 0.46045033999729545
+     },
+     "pe": {
+      "erro_peso_medio": 0.01581020677789507,
+      "deform_max_cm": 0.3523618256004885
+     },
+     "braco": {
+      "erro_peso_medio": 0.008809725605243731,
+      "deform_max_cm": 0.5965985606703326
+     },
+     "antebraco": {
+      "erro_peso_medio": 0.008903176093908534,
+      "deform_max_cm": 0.3202294018297974
+     }
+    },
+    "costura_max_cm": 2.6376775238834664,
+    "marcados": 274,
+    "condicoes": {
+     "c1": true,
+     "c2": false,
+     "c3": false,
+     "c4": false
+    },
+    "passa": false,
+    "info": {
+     "nao_casados": 86
+    }
+   },
+   "consistente": {
+    "regioes": {
+     "abdomen": {
+      "erro_peso_medio": 0.018615491860382086,
+      "deform_max_cm": 0.31182144171144344
+     },
+     "peito": {
+      "erro_peso_medio": 0.02139730198116875,
+      "deform_max_cm": 0.49970116089138483
+     },
+     "coxa": {
+      "erro_peso_medio": 0.0062305851715236844,
+      "deform_max_cm": 0.7018392919029827
+     },
+     "canela": {
+      "erro_peso_medio": 0.007680667424545199,
+      "deform_max_cm": 1.5925474243057292
+     },
+     "pe": {
+      "erro_peso_medio": 0.01800153580170287,
+      "deform_max_cm": 0.8903851232027524
+     },
+     "braco": {
+      "erro_peso_medio": 0.010458932722420008,
+      "deform_max_cm": 0.7618464517034115
+     },
+     "antebraco": {
+      "erro_peso_medio": 0.012479903150635888,
+      "deform_max_cm": 0.39234196832340196
+     }
+    },
+    "costura_max_cm": 0.7018392919029827,
+    "marcados": 274,
+    "condicoes": {
+     "c1": false,
+     "c2": false,
+     "c3": true,
+     "c4": false
+    },
+    "passa": false,
+    "info": {}
+   },
+   "consistente_mg": {
+    "regioes": {
+     "abdomen": {
+      "erro_peso_medio": 0.012207991919889503,
+      "deform_max_cm": 0.24807518170788895
+     },
+     "peito": {
+      "erro_peso_medio": 0.018215523118048173,
+      "deform_max_cm": 0.46110846069891775
+     },
+     "coxa": {
+      "erro_peso_medio": 0.0044302811595315844,
+      "deform_max_cm": 0.5855043557398332
+     },
+     "canela": {
+      "erro_peso_medio": 0.0054607362626509694,
+      "deform_max_cm": 1.6007450894135282
+     },
+     "pe": {
+      "erro_peso_medio": 0.015071830626448473,
+      "deform_max_cm": 0.892955448561137
+     },
+     "braco": {
+      "erro_peso_medio": 0.008600692770048227,
+      "deform_max_cm": 0.5965985606703326
+     },
+     "antebraco": {
+      "erro_peso_medio": 0.008903176093908534,
+      "deform_max_cm": 0.3202294018297974
+     }
+    },
+    "costura_max_cm": 0.5430893423341625,
+    "marcados": 274,
+    "condicoes": {
+     "c1": true,
+     "c2": false,
+     "c3": true,
+     "c4": false
+    },
+    "passa": false,
+    "info": {}
+   },
+   "robusta_consistente": {
+    "regioes": {
+     "abdomen": {
+      "erro_peso_medio": 0.018615491860382086,
+      "deform_max_cm": 0.31182144171144344
+     },
+     "peito": {
+      "erro_peso_medio": 0.02139730198116875,
+      "deform_max_cm": 0.49970116089138483
+     },
+     "coxa": {
+      "erro_peso_medio": 0.0062305851715236844,
+      "deform_max_cm": 0.7018392919029827
+     },
+     "canela": {
+      "erro_peso_medio": 0.00678168206242966,
+      "deform_max_cm": 0.4325547406403743
+     },
+     "pe": {
+      "erro_peso_medio": 0.015744946509810395,
+      "deform_max_cm": 0.35410343863917837
+     },
+     "braco": {
+      "erro_peso_medio": 0.010458932722420005,
+      "deform_max_cm": 0.7618464517034115
+     },
+     "antebraco": {
+      "erro_peso_medio": 0.012479903150635884,
+      "deform_max_cm": 0.39234196832340196
+     }
+    },
+    "costura_max_cm": 0.7018392919029827,
+    "marcados": 274,
+    "condicoes": {
+     "c1": false,
+     "c2": true,
+     "c3": true,
+     "c4": false
+    },
+    "passa": false,
+    "info": {
+     "nao_casados": 14
+    }
+   },
+   "robusta_consistente_mg": {
+    "regioes": {
+     "abdomen": {
+      "erro_peso_medio": 0.012207991919889501,
+      "deform_max_cm": 0.24807518170788895
+     },
+     "peito": {
+      "erro_peso_medio": 0.018215523118048173,
+      "deform_max_cm": 0.46110846069891775
+     },
+     "coxa": {
+      "erro_peso_medio": 0.004430281159531584,
+      "deform_max_cm": 0.5855043557398332
+     },
+     "canela": {
+      "erro_peso_medio": 0.004549945622067694,
+      "deform_max_cm": 0.4368593312660744
+     },
+     "pe": {
+      "erro_peso_medio": 0.012711989634167397,
+      "deform_max_cm": 0.28610390548607256
+     },
+     "braco": {
+      "erro_peso_medio": 0.008600692770048225,
+      "deform_max_cm": 0.5965985606703326
+     },
+     "antebraco": {
+      "erro_peso_medio": 0.008903176093908534,
+      "deform_max_cm": 0.3202294018297974
+     }
+    },
+    "costura_max_cm": 0.5430893423341625,
+    "marcados": 274,
+    "condicoes": {
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": false
+    },
+    "passa": false,
+    "info": {
+     "nao_casados": 14
+    }
+   }
+  },
+  "_veredito": {
+   "passam": [],
+   "recomendado": "nenhum",
+   "pior_deform_cm": {
+    "projecao": 6.681761803749378,
+    "projecao_mg": 6.682672154706509,
+    "projecao_regiao": 0.7618464517034115,
+    "projecao_regiao_mg": 0.5965985606703326,
+    "robusta": 2.724924178827061,
+    "robusta_mg": 2.724924178827061,
+    "consistente": 1.5925474243057292,
+    "consistente_mg": 1.6007450894135282,
+    "robusta_consistente": 0.7618464517034115,
+    "robusta_consistente_mg": 0.5965985606703326
+   },
+   "pior_costura_cm": {
+    "projecao": 2.724924178827061,
+    "projecao_mg": 2.724924178827061,
+    "projecao_regiao": 0.7018392919029827,
+    "projecao_regiao_mg": 0.5430893423341625,
+    "robusta": 2.724924178827061,
+    "robusta_mg": 2.724924178827061,
+    "consistente": 0.7018392919029827,
+    "consistente_mg": 0.5430893423341625,
+    "robusta_consistente": 0.7018392919029827,
+    "robusta_consistente_mg": 0.5430893423341625
+   },
+   "pior_peso_medio": {
+    "projecao": 0.036378625539000196,
+    "projecao_mg": 0.03592944090530863,
+    "projecao_regiao": 0.02139730198116875,
+    "projecao_regiao_mg": 0.018215523118048173,
+    "robusta": 0.024381436447352186,
+    "robusta_mg": 0.023861409809924825,
+    "consistente": 0.02139730198116875,
+    "consistente_mg": 0.018215523118048173,
+    "robusta_consistente": 0.02139730198116875,
+    "robusta_consistente_mg": 0.018215523118048173
+   }
+  }
+ },
+ "R_regressao": {
+  "E3": {
+   "recomendado": "max3_min0.01"
+  },
+  "E5": {
+   "recomendado": "T2_linear",
+   "passam_150": [
+    "T2_linear",
+    "T3_linear"
+   ]
+  },
+  "passa": true
+ },
+ "tempo_total_s": 26.176302671432495
+}

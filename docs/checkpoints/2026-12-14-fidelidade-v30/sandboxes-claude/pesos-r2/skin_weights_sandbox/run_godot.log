@@ -1,0 +1,74 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[sandbox] rodada 2 | saída: /home/hatch/workspace/claude-sandbox/pesos-r2/skin_weights_sandbox/results/godot | headless=true
+[sandbox] malhas: { "hi0": { "vertices": 7700, "triangulos": 15104 }, "lo0": { "vertices": 1376, "triangulos": 2600 }, "loA": { "vertices": 1376, "triangulos": 2600 }, "loB": { "vertices": 1376, "triangulos": 2600 }, "hiA": { "vertices": 7700, "triangulos": 15104 } }
+[D] loA euclidiano passa=false prec=0.533 FPverdade=84
+[D] loA pose_ref passa=false prec=0.727 FPverdade=36
+[D] loA visibilidade passa=false prec=0.750 FPverdade=32
+[D] hiA euclidiano passa=false prec=0.527 FPverdade=522
+[D] hiA pose_ref passa=false prec=0.744 FPverdade=200
+[D] hiA visibilidade passa=false prec=0.705 FPverdade=248
+[T] alta_baixa_A projecao passa=false pesoMed=0.0174 defMax=2.553 costura=2.553 marc=32/32
+[T] alta_baixa_A projecao_mg passa=false pesoMed=0.0168 defMax=2.553 costura=2.553 marc=32/32
+[T] alta_baixa_A projecao_regiao passa=true pesoMed=0.0073 defMax=0.124 costura=0.045 marc=32/32
+[T] alta_baixa_A projecao_regiao_mg passa=true pesoMed=0.0069 defMax=0.126 costura=0.034 marc=32/32
+[T] alta_baixa_A robusta passa=false pesoMed=0.0207 defMax=2.553 costura=2.553 marc=32/32
+[T] alta_baixa_A robusta_mg passa=false pesoMed=0.0201 defMax=2.553 costura=2.553 marc=32/32
+[T] alta_baixa_A consistente passa=true pesoMed=0.0073 defMax=0.124 costura=0.045 marc=32/32
+[T] alta_baixa_A consistente_mg passa=true pesoMed=0.0069 defMax=0.126 costura=0.034 marc=32/32
+[T] alta_baixa_A robusta_consistente passa=true pesoMed=0.0073 defMax=0.124 costura=0.045 marc=32/32
+[T] alta_baixa_A robusta_consistente_mg passa=true pesoMed=0.0069 defMax=0.126 costura=0.034 marc=32/32
+[T] alta_baixa_B projecao passa=false pesoMed=0.0364 defMax=6.682 costura=2.725 marc=36/32
+[T] alta_baixa_B projecao_mg passa=false pesoMed=0.0359 defMax=6.683 costura=2.725 marc=36/32
+[T] alta_baixa_B projecao_regiao passa=true pesoMed=0.0113 defMax=0.273 costura=0.084 marc=32/32
+[T] alta_baixa_B projecao_regiao_mg passa=true pesoMed=0.0119 defMax=0.276 costura=0.071 marc=32/32
+[T] alta_baixa_B robusta passa=false pesoMed=0.0244 defMax=2.725 costura=2.725 marc=32/32
+[T] alta_baixa_B robusta_mg passa=false pesoMed=0.0239 defMax=2.725 costura=2.725 marc=32/32
+[T] alta_baixa_B consistente passa=true pesoMed=0.0113 defMax=0.273 costura=0.084 marc=32/32
+[T] alta_baixa_B consistente_mg passa=true pesoMed=0.0119 defMax=0.276 costura=0.071 marc=32/32
+[T] alta_baixa_B robusta_consistente passa=true pesoMed=0.0113 defMax=0.273 costura=0.084 marc=32/32
+[T] alta_baixa_B robusta_consistente_mg passa=true pesoMed=0.0119 defMax=0.276 costura=0.071 marc=32/32
+[T] baixa_alta_A projecao passa=false pesoMed=0.0332 defMax=2.638 costura=2.638 marc=276/248
+[T] baixa_alta_A projecao_mg passa=false pesoMed=0.0307 defMax=2.638 costura=2.638 marc=276/248
+[T] baixa_alta_A projecao_regiao passa=false pesoMed=0.0214 defMax=0.762 costura=0.702 marc=274/248
+[T] baixa_alta_A projecao_regiao_mg passa=false pesoMed=0.0182 defMax=0.597 costura=0.586 marc=274/248
+[T] baixa_alta_A robusta passa=false pesoMed=0.0221 defMax=2.638 costura=2.638 marc=274/248
+[T] baixa_alta_A robusta_mg passa=false pesoMed=0.0182 defMax=2.638 costura=2.638 marc=274/248
+[T] baixa_alta_A consistente passa=false pesoMed=0.0214 defMax=1.593 costura=0.702 marc=274/248
+[T] baixa_alta_A consistente_mg passa=false pesoMed=0.0182 defMax=1.601 costura=0.586 marc=274/248
+[T] baixa_alta_A robusta_consistente passa=false pesoMed=0.0214 defMax=0.762 costura=0.702 marc=274/248
+[T] baixa_alta_A robusta_consistente_mg passa=false pesoMed=0.0182 defMax=0.597 costura=0.586 marc=274/248
+[E3] max1_min0.00 passa=false max=5.717cm infl=1.00 lbs=52.20ms
+[E3] max1_min0.01 passa=false max=5.717cm infl=1.00 lbs=14.89ms
+[E3] max1_min0.02 passa=false max=5.717cm infl=1.00 lbs=2.92ms
+[E3] max1_min0.05 passa=false max=5.717cm infl=1.00 lbs=17.11ms
+[E3] max1_min0.10 passa=false max=5.717cm infl=1.00 lbs=1.45ms
+[E3] max2_min0.00 passa=false max=1.917cm infl=1.90 lbs=17.42ms
+[E3] max2_min0.01 passa=false max=1.917cm infl=1.87 lbs=8.04ms
+[E3] max2_min0.02 passa=false max=1.924cm infl=1.33 lbs=16.05ms
+[E3] max2_min0.05 passa=false max=1.924cm infl=1.31 lbs=17.21ms
+[E3] max2_min0.10 passa=false max=1.924cm infl=1.27 lbs=23.28ms
+[E3] max3_min0.00 passa=true max=0.379cm infl=2.34 lbs=25.27ms
+[E3] max3_min0.01 passa=true max=0.379cm infl=2.28 lbs=16.86ms
+[E3] max3_min0.02 passa=false max=1.924cm infl=1.33 lbs=1.53ms
+[E3] max3_min0.05 passa=false max=1.924cm infl=1.31 lbs=18.96ms
+[E3] max3_min0.10 passa=false max=1.924cm infl=1.27 lbs=20.56ms
+[E3] max4_min0.00 passa=true max=0.000cm infl=2.38 lbs=17.18ms
+[E3] max4_min0.01 passa=true max=0.064cm infl=2.33 lbs=3.01ms
+[E3] max4_min0.02 passa=false max=1.924cm infl=1.33 lbs=2.46ms
+[E3] max4_min0.05 passa=false max=1.924cm infl=1.31 lbs=18.20ms
+[E3] max4_min0.10 passa=false max=1.924cm infl=1.27 lbs=18.93ms
+[E3] max8_min0.00 passa=true max=0.000cm infl=2.38 lbs=20.72ms
+[E3] max8_min0.01 passa=true max=0.064cm infl=2.33 lbs=3.77ms
+[E3] max8_min0.02 passa=false max=1.924cm infl=1.33 lbs=22.78ms
+[E3] max8_min0.05 passa=false max=1.924cm infl=1.31 lbs=5.87ms
+[E3] max8_min0.10 passa=false max=1.924cm infl=1.27 lbs=7.66ms
+[E5] T0_degrau 150: min=0.259 sulco=0.741 teto=0
+[E5] T0_linear 150: min=0.259 sulco=0.043 teto=60
+[E5] T1_linear 150: min=0.794 sulco=0.024 teto=120
+[E5] T2_linear 150: min=0.906 sulco=0.022 teto=150
+[E5] T3_linear 150: min=0.947 sulco=0.022 teto=150
+[E5] T2_degrau 150: min=0.906 sulco=0.094 teto=60
+[E5] T3_degrau 150: min=0.947 sulco=0.053 teto=90
+[C6] início da corrida contínua: 3600 ticks
+[C6] passa=true ticks=3600 nan=0 erro_max=0.3789cm marcados=32 parede=104.7s

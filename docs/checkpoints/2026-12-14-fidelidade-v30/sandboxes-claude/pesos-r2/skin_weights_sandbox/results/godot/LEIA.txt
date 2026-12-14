@@ -1,0 +1,1 @@
+Vazio: preenchido ao rodar 'godot --headless --path .'. Godot não foi executado no ambiente de entrega (rodadas 1 e 2).

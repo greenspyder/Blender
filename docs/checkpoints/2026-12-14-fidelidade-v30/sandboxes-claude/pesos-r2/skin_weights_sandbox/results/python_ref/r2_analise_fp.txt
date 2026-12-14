@@ -1,0 +1,11 @@
+loA FP em pesos verdade (visibilidade): 32
+   ('2 saltos via osso curto (articulacao)', np.str_('abdomen')) 20
+   ('distancia (regra 2.5x/+0.10)', np.str_('peito')) 8
+   ('visibilidade bloqueada (tubo sobreposto no tornozelo)', np.str_('canela')) 4
+hiA FP em pesos verdade (visibilidade): 248
+   ('2 saltos via osso curto (articulacao)', np.str_('abdomen')) 108
+   ('distancia (regra 2.5x/+0.10)', np.str_('peito')) 70
+   ('visibilidade bloqueada (tubo sobreposto no tornozelo)', np.str_('canela')) 70
+baixa_alta robusta_consistente_mg: marcados 274 verdade 248 novos 26 sumiram 0
+  novo ('2 saltos via osso curto (articulacao)', np.str_('abdomen'), 'spine') 26
+  erro de peso medio nos novos: 0.0284

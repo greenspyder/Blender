@@ -1,0 +1,69 @@
+[D] loA euclidiano   passa=False prec=0.533 FPverdade=84 recall=[1.0, 1.0, 1.0, 1.0]
+[D] loA pose_ref     passa=False prec=0.727 FPverdade=36 recall=[1.0, 1.0, 1.0, 1.0]
+[D] loA visibilidade passa=False prec=0.750 FPverdade=32 recall=[1.0, 1.0, 1.0, 1.0]
+[D] hiA euclidiano   passa=False prec=0.527 FPverdade=522 recall=[0.939, 1.0, 1.0, 1.0]
+[D] hiA pose_ref     passa=False prec=0.744 FPverdade=200 recall=[0.927, 1.0, 1.0, 1.0]
+[D] hiA visibilidade passa=False prec=0.705 FPverdade=248 recall=[1.0, 1.0, 1.0, 1.0]
+[T] alta_baixa_A  projecao                 passa=False pesoMed=0.0174 defMax=2.553 costura=2.553 marc=32/32
+[T] alta_baixa_A  projecao_mg              passa=False pesoMed=0.0168 defMax=2.553 costura=2.553 marc=32/32
+[T] alta_baixa_A  projecao_regiao          passa=True pesoMed=0.0073 defMax=0.124 costura=0.045 marc=32/32
+[T] alta_baixa_A  projecao_regiao_mg       passa=True pesoMed=0.0069 defMax=0.126 costura=0.034 marc=32/32
+[T] alta_baixa_A  robusta                  passa=False pesoMed=0.0207 defMax=2.553 costura=2.553 marc=32/32
+[T] alta_baixa_A  robusta_mg               passa=False pesoMed=0.0201 defMax=2.553 costura=2.553 marc=32/32
+[T] alta_baixa_A  consistente              passa=True pesoMed=0.0073 defMax=0.124 costura=0.045 marc=32/32
+[T] alta_baixa_A  consistente_mg           passa=True pesoMed=0.0069 defMax=0.126 costura=0.034 marc=32/32
+[T] alta_baixa_A  robusta_consistente      passa=True pesoMed=0.0073 defMax=0.124 costura=0.045 marc=32/32
+[T] alta_baixa_A  robusta_consistente_mg   passa=True pesoMed=0.0069 defMax=0.126 costura=0.034 marc=32/32
+[T] alta_baixa_B  projecao                 passa=False pesoMed=0.0364 defMax=6.682 costura=2.725 marc=36/32
+[T] alta_baixa_B  projecao_mg              passa=False pesoMed=0.0359 defMax=6.683 costura=2.725 marc=36/32
+[T] alta_baixa_B  projecao_regiao          passa=True pesoMed=0.0113 defMax=0.273 costura=0.084 marc=32/32
+[T] alta_baixa_B  projecao_regiao_mg       passa=True pesoMed=0.0119 defMax=0.276 costura=0.071 marc=32/32
+[T] alta_baixa_B  robusta                  passa=False pesoMed=0.0244 defMax=2.725 costura=2.725 marc=32/32
+[T] alta_baixa_B  robusta_mg               passa=False pesoMed=0.0239 defMax=2.725 costura=2.725 marc=32/32
+[T] alta_baixa_B  consistente              passa=True pesoMed=0.0113 defMax=0.273 costura=0.084 marc=32/32
+[T] alta_baixa_B  consistente_mg           passa=True pesoMed=0.0119 defMax=0.276 costura=0.071 marc=32/32
+[T] alta_baixa_B  robusta_consistente      passa=True pesoMed=0.0113 defMax=0.273 costura=0.084 marc=32/32
+[T] alta_baixa_B  robusta_consistente_mg   passa=True pesoMed=0.0119 defMax=0.276 costura=0.071 marc=32/32
+[T] baixa_alta_A  projecao                 passa=False pesoMed=0.0332 defMax=2.638 costura=2.638 marc=276/248
+[T] baixa_alta_A  projecao_mg              passa=False pesoMed=0.0307 defMax=2.638 costura=2.638 marc=276/248
+[T] baixa_alta_A  projecao_regiao          passa=False pesoMed=0.0214 defMax=0.762 costura=0.702 marc=274/248
+[T] baixa_alta_A  projecao_regiao_mg       passa=False pesoMed=0.0182 defMax=0.597 costura=0.543 marc=274/248
+[T] baixa_alta_A  robusta                  passa=False pesoMed=0.0221 defMax=2.638 costura=2.638 marc=274/248
+[T] baixa_alta_A  robusta_mg               passa=False pesoMed=0.0182 defMax=2.638 costura=2.638 marc=274/248
+[T] baixa_alta_A  consistente              passa=False pesoMed=0.0214 defMax=1.593 costura=0.702 marc=274/248
+[T] baixa_alta_A  consistente_mg           passa=False pesoMed=0.0182 defMax=1.601 costura=0.543 marc=274/248
+[T] baixa_alta_A  robusta_consistente      passa=False pesoMed=0.0214 defMax=0.762 costura=0.702 marc=274/248
+[T] baixa_alta_A  robusta_consistente_mg   passa=False pesoMed=0.0182 defMax=0.597 costura=0.543 marc=274/248
+[E3] max1_min0.00   passa=False max=5.926cm infl=1.00
+[E3] max1_min0.01   passa=False max=5.926cm infl=1.00
+[E3] max1_min0.02   passa=False max=5.926cm infl=1.00
+[E3] max1_min0.05   passa=False max=5.926cm infl=1.00
+[E3] max1_min0.10   passa=False max=5.926cm infl=1.00
+[E3] max2_min0.00   passa=False max=1.917cm infl=1.90
+[E3] max2_min0.01   passa=False max=1.917cm infl=1.87
+[E3] max2_min0.02   passa=False max=1.924cm infl=1.33
+[E3] max2_min0.05   passa=False max=1.924cm infl=1.31
+[E3] max2_min0.10   passa=False max=1.924cm infl=1.27
+[E3] max3_min0.00   passa=True max=0.379cm infl=2.34
+[E3] max3_min0.01   passa=True max=0.379cm infl=2.29
+[E3] max3_min0.02   passa=False max=1.924cm infl=1.33
+[E3] max3_min0.05   passa=False max=1.924cm infl=1.31
+[E3] max3_min0.10   passa=False max=1.924cm infl=1.27
+[E3] max4_min0.00   passa=True max=0.000cm infl=2.38
+[E3] max4_min0.01   passa=True max=0.064cm infl=2.33
+[E3] max4_min0.02   passa=False max=1.924cm infl=1.33
+[E3] max4_min0.05   passa=False max=1.924cm infl=1.31
+[E3] max4_min0.10   passa=False max=1.924cm infl=1.27
+[E3] max8_min0.00   passa=True max=0.000cm infl=2.38
+[E3] max8_min0.01   passa=True max=0.064cm infl=2.33
+[E3] max8_min0.02   passa=False max=1.924cm infl=1.33
+[E3] max8_min0.05   passa=False max=1.924cm infl=1.31
+[E3] max8_min0.10   passa=False max=1.924cm infl=1.27
+[E5] T0_degrau  150°: min=0.259 sulco=0.741 teto=0
+[E5] T0_linear  150°: min=0.259 sulco=0.043 teto=60
+[E5] T1_linear  150°: min=0.794 sulco=0.024 teto=120
+[E5] T2_linear  150°: min=0.906 sulco=0.022 teto=150
+[E5] T3_linear  150°: min=0.947 sulco=0.022 teto=150
+[E5] T2_degrau  150°: min=0.906 sulco=0.094 teto=60
+[E5] T3_degrau  150°: min=0.947 sulco=0.053 teto=90
+OK 26.176302671432495 regressao {'E3': {'recomendado': 'max3_min0.01'}, 'E5': {'recomendado': 'T2_linear', 'passam_150': ['T2_linear', 'T3_linear']}, 'passa': True}

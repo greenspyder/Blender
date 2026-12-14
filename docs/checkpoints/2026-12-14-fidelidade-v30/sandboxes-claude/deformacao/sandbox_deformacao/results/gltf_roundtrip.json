@@ -1,0 +1,16 @@
+{
+  "blend_shapes_importado": 2,
+  "blend_shapes_original": 2,
+  "delta_max_mm": 0.0,
+  "delta_max_mm_conv_absoluta": 0.0,
+  "delta_max_mm_conv_relativa": 0.0,
+  "executado": true,
+  "ossos_importado": 4,
+  "ossos_original": 4,
+  "passa": false,
+  "peso_soma_err": 0.000030517578125,
+  "pos_max_mm": 0.0,
+  "sem_correspondencia": 554,
+  "verts_importado": 554,
+  "verts_original": 554
+}
