@@ -1,0 +1,15 @@
+{
+ "fontes_sha256": {
+  "BRIEF.json": "864e242844d6a5ed82c6f6a1b6b438f7c6d1f1a43dd4660bf359bfdee796c187",
+  "v17_RELATORIO.md": "0293a5c6117e5211f129c8d2a41087489c91351ec30041e5ff2e955abd515321",
+  "v17_folha.png": "2812c205ea7ca9e9468dab7048e96379fd2c10901e791269a3bc95724cb9a57d",
+  "v17_stats.json": "1d95afc7d21c2bcc794e717af732ad6c40174b3ec30316d83d4a9860b9e9465e",
+  "v17_MANIFEST.sha256": "e8c5f7e48cfc89f4369657ee8fe353fe8cf5974e7950784eab133ba34c1ef25e",
+  "v17_checkpoint.json": "37db3a54663354c8bee7764a3e4c472c5b7e22183414b66118bb0115453379e3",
+  "v17_spec_ass_d55.json": "257aeeb3372089de400ffc8d90853f56619078f7777b785bc005fb57fa28db27",
+  "v17_spec_ride_d55.json": "41b043a7eb6afa1769f874ee347b6cf94f25c540a98dcc25eb6806968b66cf5c",
+  "hibana.glb": "4d43f071ffb01949d675c6bce3c22075f4d9279241125ae81c655247b7fe4bb6",
+  "raw_ass.json": "c7a79146846a803efa00e220f5f45bc8768ac0425feb6f8c3fa01885ccc84ca4"
+ },
+ "coordenacao": "nadegas domo/entradas v1 + pelve v16 + pelve/panties/peca/unificado: sem duplicar/empilhar; receita = spec v16 geometrica + fairing v18 + hibana.glb por hash acima; H16 perfeito/tL rejeitado/vestido ok preservados; protegidos intocados"
+}
