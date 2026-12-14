@@ -1,0 +1,62 @@
+{
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "snapshot_digest": "b4328cef2807500ca37c270250067d6b7cdf03a5aa458d75f1012a44efb08d60",
+ "snapshot_capturado_em_utc": "2026-12-14T19:56:06.443737+00:00",
+ "liberado": false,
+ "exit_code_guarda": 2,
+ "motivos_bloqueio": [
+  "bracos_v7: sem RELATORIO da versao",
+  "bracos_v7: sem DONE",
+  "bracos_v7: checkpoint status != done: 'running'",
+  "bracos_v7: checkpoint completed != steps_declared",
+  "bracos_v7: checkpoint current/next_step != None com status done",
+  "bracos_v7: sem MANIFESTO",
+  "bracos_v7: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)",
+  "maos_v16: sem RELATORIO da versao",
+  "maos_v16: sem DONE",
+  "maos_v16: sem checkpoint.json",
+  "maos_v16: sem MANIFESTO",
+  "maos_v16: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)",
+  "unificado_v11: sem RELATORIO da versao",
+  "unificado_v11: sem DONE",
+  "unificado_v11: checkpoint status != done: 'running'",
+  "unificado_v11: checkpoint completed != steps_declared",
+  "unificado_v11: checkpoint current/next_step != None com status done",
+  "unificado_v11: sem MANIFESTO",
+  "unificado_v11: GLB unico exigido no manifesto: 0 linha(s) .glb",
+  "unificado_v11: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)",
+  "barriga_v17: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)",
+  "fila ocupada: 3 processo(s) Godot em /proc"
+ ],
+ "decisao_formato": "ACEITAR MANIFESTO.json conferivel (lista path/sha256/bytes ou dict path->{sha256,bytes}, canonico, sem duplicata/chave duplicada/symlink, bytes+hash sobre os mesmos bytes) + RELATORIO.md exato em diretorio versionado, sem afrouxar conteudo v42; provado por sinteticos antes do snapshot",
+ "trio": "bracos v7/maos v16/unificado v11 (GLB unico autocontido valido no manifesto) + barriga-umbigo v17; squeeze v42 fechada por hash (etapa 01); folha PNG completa nao-branca alfa-correto >=320x240 no manifesto",
+ "dose": [
+  0,
+  0.5,
+  1
+ ],
+ "h_m": [
+  0.01,
+  0.02
+ ],
+ "zoom": [
+  "x=0",
+  "x=+h/2",
+  "x=-h/2"
+ ],
+ "candidatos": "cubico padrao; cp50 so se zoom x=0 mostrar vinco e x=-h/2 limpo; quintico ref; centro-plano puro nao (vinco desloca, v36)",
+ "hide_somente": [
+  "dress_001*",
+  "panties_001*"
+ ],
+ "nunca_hide": [
+  "body_010*"
+ ],
+ "diag": "hide de body_010* somente DIAG rotulado, nunca normativo",
+ "reimport_mtime": "reimportar; conferir mtime render x GLB x .scn; verificar(digest) identico antes de cada Godot",
+ "folha": "V30 lado a lado sem roupa mesma pose/enquadramento ou sem equivalente direto declarado; olhar a folha",
+ "max_local": "remedido (nao reusar provisorio dose1 9,69/dose0,5 4,85)",
+ "anti_toctou": "verificar(snapshot_digest) identico imediatamente antes de cada Godot; divergiu, abortar sem nova autorizacao",
+ "dose_q18_tdose_h_peso": "abertos, nao presumidos/adotados",
+ "decisao": "BLOQUEADO exit2 no snapshot unico novo: offline, sem compilar/renderizar/adotar, sem polling/re-checagem"
+}

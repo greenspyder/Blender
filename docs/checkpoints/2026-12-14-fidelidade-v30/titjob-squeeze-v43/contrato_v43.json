@@ -1,0 +1,50 @@
+{
+ "anti_toctou": "se um snapshot futuro liberar: verificar(digest) com digest IDENTICO e ainda liberado imediatamente antes de CADA Godot; divergiu (trio/barriga/fila/shader/guarda mexeu) = abortar, sem nova autorizacao implicita; snapshot velho nunca autoriza estado novo (teste 57/57)",
+ "base_v41": {
+  "MANIFESTO_V41.txt": "0792e40d5779a62f6d0308ce22ca18a1d17d47372675fe433d26055f7d482264",
+  "RELATORIO_V41.md": "9a3132ade1e8c07f169e22f873bad712f8a392ff6a68d227f64d8177bcf037e9",
+  "manifesto_linhas_ok": "17/17"
+ },
+ "base_v42": {
+  "DONE": "70d139f33471b3ed58c4cf16a9cb97dc8a9c78a2bd6cec738f1520dc8f12b4fc",
+  "MANIFESTO_V42.txt": "664b754e1d728eea21f85e749c295348454a9eb2094442ff5f616eeb25f56492",
+  "RELATORIO_V42.md": "684aab734676af9db251abf1af9c461114870fe1a030c71360c1151fe13cde34",
+  "checkpoint.json": "8aa9fd61f628fbe6b64a1fd831865688e68b96d239c259bd3a7fa535ec07b8b6",
+  "contrato_v42.json": "91e3a3c2abf52193ccc40ee90e09de3042b024562466fc85ad8ef19788847eda",
+  "guarda_snapshot_v42.py": "44ce95cb4628a1585bd4bf6bce92ba9b1525f8c05516a65fef01acdfa4866755",
+  "manifesto_linhas_ok": "17/17",
+  "snapshot_v42_bloqueado": "digest 9af45d1b9d6333e4faabb0027400e90db4baad04a7d863ee7ae00d9c1b18304a exit2, testes 49/49"
+ },
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "condicao": "snapshot NOVO unico v43 (scripts/guarda_snapshot_v43.py capturar, leitura dupla+unica, fila antes/entre/depois, PNG spec-estrito alfa-correto+alfa255 folha>=320x240 tetos pre-leitura, GLB unico autocontido no unificado, checkpoint real kit done/front_id/steps, manifesto txt ou MANIFESTO.json canonico conjuntos identicos, anti-symlink/hardlink/alias, anti-duplicata intra+entre frentes, DONE-token isolado, digest vinculado ao codigo) liberado: trio bracos v7/maos v16/unificado v11 + barriga-umbigo v17 fechados hash+folha+GLB no manifesto E fila livre; NESTA frente o snapshot b4328cef2807500ca37c270250067d6b7cdf03a5aa458d75f1012a44efb08d60 (2026-12-14T19:56:06.443737+00:00) esta BLOQUEADO exit2 (bracos/unificado checkpoint running sem DONE/MANIFESTO/RELATORIO/folha, unificado 0 linha .glb; maos sem checkpoint/DONE/MANIFESTO/RELATORIO/folha; barriga v17 com MANIFESTO.json+RELATORIO.md ACEITOS e conferidos sem erro, checkpoint done/DONE confere, faltando so folha fechada no manifesto; fila 3 Godot res://render_v11.gd+res://render_v19.gd+res://tools_proto16/harness.gd nas 3 leituras), logo nao autoriza nada mesmo se fechar depois -- liberacao exige snapshot novo em frente nova, sem polling nem re-checagem nesta frente",
+ "decisao_formato": "ACEITAR MANIFESTO.json conferivel (arquivos lista {path,sha256,bytes} ou dict path->{sha256,bytes}; path canonico, sha256 hex64 minusculo, bytes inteiro conferidos sobre os mesmos bytes, sem duplicata/chave JSON duplicada/symlink/hardlink, total/frente/scratch conferindo, sem listar a si mesmo) + RELATORIO.md exato sem versao dentro de diretorio ja versionado (-vN-), todo RELATORIO candidato fechado no manifesto, sem afrouxar nenhum cheque de conteudo da v42; decisao explicita antes do snapshot, provada por sinteticos 57/57 (json lista/dict/misto libera v43 e bloqueia v42 por formato; riscos JSON bloqueiam v43)",
+ "historico": "squeeze nao drop-in sobre H16/unificado; centros re-autorados; max_local provisorio dose0,5/1 4,85/9,69; blend smoothstep reduz salto x=0; residuo x=0 0,2279 intrinseco; apices0; cubico padrao, cp50 so se zoom x=0 vinco e x=-h/2 limpo",
+ "sem": "integracao/commit/push/adocao; H16 perfeito disp0 nao iterar; tL rejeitado/pre-tL preservado; vestido ok; dose/Q18/tdose/h/peso abertos nao presumidos; nao empilhar GLB vivo; nao competir perna/bracos/maos/rosto/circulo preto/nadegas; sem compilar/renderizar nesta frente bloqueada",
+ "sequencia": [
+  "indent real H16 (palma/dedos do trio+barriga fechados) antes de empilhar GLB/decurl; GLB unico autocontido do unificado conferido por hash integral",
+  "um Godot/projeto via /proc, nunca pkill amplo; verificar(digest) identico antes de cada Godot",
+  "shader so body.011/titjob_OH; reimportar; compilar original+cubico+quintico+centroplano a=0/0.5/1 (blend_cp_mix), cubico padrao, cp50 so se zoom x=0 mostrar vinco e x=-h/2 limpo",
+  "compilar dose 0/0.5/1 h=0.01/0.02, grep SCRIPT ERROR/shader error",
+  "render SEM ROUPA hide somente dress_001*+panties_001*, nunca body_010* normativo (DIAG rotulado)",
+  "frontal V30 mesma pose/enquadramento + perfil + zoom x=0 e x=+-h/2, folha lado a lado ou sem equivalente direto declarado, olhar a folha",
+  "julgamento manual; max_local remedido; conferir mtime render x GLB x .scn; Lucas/PC/S25 portao final"
+ ],
+ "shaders": {
+  "squeeze_v43.gdshader": "d9a60262e856c6551feb910a78e428cc1d4bcc83b8a211b06aefa7eac6c28f06",
+  "squeeze_v43_blend.gdshader": "939b4b7d562fe5e791fe5d5a6d2927893b041022162cd7bfe6d9de34df1ce30d",
+  "squeeze_v43_centroplano.gdshader": "d723a64094bcb6efc03f76f26f74d5ab928f20ca38d8eacd59a543f8780fd551",
+  "squeeze_v43_quintico.gdshader": "b957797cb6bbb4ed6b9f3634d60dae69f70db1f59beadf6a3a026a359d86cd90"
+ },
+ "snapshot_v43": {
+  "capturado_em_utc": "2026-12-14T19:56:06.443737+00:00",
+  "digest": "b4328cef2807500ca37c270250067d6b7cdf03a5aa458d75f1012a44efb08d60",
+  "exit_code_guarda": 2,
+  "fila": "3 Godot res://render_v11.gd, res://render_v19.gd, res://tools_proto16/harness.gd (leituras 3/3/3)",
+  "leitura_consistente": true,
+  "liberado": false,
+  "out/contrato_render_v43.json": "0537afda9b51245d66a9580edfc16db4d88566d28f559c3495a82318d0d2e3f1",
+  "out/snapshot_v43.json": "eba94e97a92ce0c1d57a0b29a0fd63967fb2191b83691d37a4d9b820f708d3f6",
+  "out/testes_snapshot_v43.json": "181759be896149e8853c84e285a88ff10293849deca469f97f6b6ab360fa43cf",
+  "testes": "57/57"
+ }
+}

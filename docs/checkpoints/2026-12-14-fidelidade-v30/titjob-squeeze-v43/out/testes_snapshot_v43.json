@@ -1,0 +1,292 @@
+{
+ "testes": [
+  {
+   "teste": "liberado_sintetico_txt_glb_unico_folha_320x240",
+   "ok": true,
+   "detalhe": "digest=03c4e2719cab98504ab325749239dcadee6c442d1c56612c2db102a8603a485d"
+  },
+  {
+   "teste": "determinismo_digest",
+   "ok": true,
+   "detalhe": "mesmo conteudo, mesmo digest"
+  },
+  {
+   "teste": "digest_vincula_codigo_da_guarda",
+   "ok": true,
+   "detalhe": "sha256 da guarda no proprio/material do digest"
+  },
+  {
+   "teste": "decisao_json_lista_relatorio_md_libera",
+   "ok": true,
+   "detalhe": "v43_libera=True v42_libera=False (v42 bloqueia por formato, nao conteudo)"
+  },
+  {
+   "teste": "decisao_json_dict_relatorio_md_libera",
+   "ok": true,
+   "detalhe": "v43_libera=True v42_libera=False (v42 bloqueia por formato, nao conteudo)"
+  },
+  {
+   "teste": "decisao_misto_barriga_json_md_libera",
+   "ok": true,
+   "detalhe": "v43_libera=True v42_libera=False (v42 bloqueia por formato, nao conteudo)"
+  },
+  {
+   "teste": "json_chave_extra_entrada_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO.json: entrada MANIFESTO.json lista sem exatamente path/sha256/bytes', 'bracos_v7: MANIFESTO.json: manifesto nao inclui todo RELATORIO candidato fechado']"
+  },
+  {
+   "teste": "json_bytes_bool_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO.json: bytes nao-inteiro>=0: RELATORIO.md', 'bracos_v7: MANIFESTO.json: manifesto nao inclui todo RELATORIO candidato fechado']"
+  },
+  {
+   "teste": "json_bytes_errado_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO.json: bytes nao confere: RELATORIO.md 336 != 337', 'maos_v16: MANIFESTO.json: bytes nao confere: RELATORIO.md 336 != 337']"
+  },
+  {
+   "teste": "json_sha_maiusculo_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO.json: sha256 nao-hex64-minusculo: RELATORIO.md', 'bracos_v7: MANIFESTO.json: manifesto nao inclui todo RELATORIO candidato fechado']"
+  },
+  {
+   "teste": "json_hash_errado_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO.json: hash nao confere: RELATORIO.md', 'maos_v16: MANIFESTO.json: hash nao confere: RELATORIO.md']"
+  },
+  {
+   "teste": "json_path_traversal_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO.json: path nao-canonico no manifesto: ../fora.md', 'bracos_v7: MANIFESTO.json: manifesto nao inclui todo RELATORIO candidato fechado']"
+  },
+  {
+   "teste": "json_path_nao_canonico_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO.json: path nao-canonico no manifesto: ./sheets/folha_v30_lado_a_lado.png', 'bracos_v7: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)']"
+  },
+  {
+   "teste": "json_duplicata_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO.json: path duplicado no manifesto: RELATORIO.md', 'maos_v16: MANIFESTO.json: path duplicado no manifesto: RELATORIO.md']"
+  },
+  {
+   "teste": "json_lista_si_mesmo_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO.json: manifesto lista a si mesmo', 'maos_v16: MANIFESTO.json: manifesto lista a si mesmo']"
+  },
+  {
+   "teste": "json_scratch_divergente_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=[\"bracos_v7: MANIFESTO.json: MANIFESTO.json scratch divergente do diretorio: '/tmp/outra-frente-v9-2026-12-14'\", \"maos_v16: MANIFESTO.json: MANIFESTO.json scratch divergente do diretorio: '/tmp/outra-frente-v9-2026-12-14'\"]"
+  },
+  {
+   "teste": "json_dict_chave_duplicada_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO.json: MANIFESTO.json nao e objeto JSON estrito (chave duplicada invalida)', 'bracos_v7: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)']"
+  },
+  {
+   "teste": "json_total_arquivos_divergente_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO.json: MANIFESTO.json total_arquivos divergente', 'maos_v16: MANIFESTO.json: MANIFESTO.json total_arquivos divergente']"
+  },
+  {
+   "teste": "json_folha_branca_bloqueia_conteudo",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO.json: folha PNG completa mas em branco/quase vazia/transparente (cores_opacas=1 dominante_opacos=1.0 desvio_lum_opacos=0.0 opacos=1.0 alfa255=1.0 trns=False): sheets/folha_v30_lado_a_lado.png', 'bracos_v7: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)']"
+  },
+  {
+   "teste": "json_glb_falso_bloqueia_conteudo",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['unificado_v11: MANIFESTO.json: GLB invalido/autocontido (magic/versao/length/chunks/JSON asset.version/uri externa/buffers): out/modelo.glb']"
+  },
+  {
+   "teste": "json_symlink_folha_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO.json: arquivo do manifesto symlink: sheets/folha_v30_lado_a_lado.png', 'bracos_v7: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)']"
+  },
+  {
+   "teste": "relatorio_md_curto_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: RELATORIO da versao vazio/curto (<200B)', 'bracos_v7: MANIFESTO.json: manifesto nao inclui todo RELATORIO candidato fechado']"
+  },
+  {
+   "teste": "relatorio_md_dir_sem_versao_bloqueia",
+   "ok": true,
+   "detalhe": "motivos=['sem RELATORIO da versao', 'sem DONE']"
+  },
+  {
+   "teste": "furo_fila_godot_surge_depois_da_leitura",
+   "ok": true,
+   "detalhe": "v42_libera=True v43_libera=False motivos43=['fila ocupada: 1 processo(s) Godot em /proc']"
+  },
+  {
+   "teste": "furo_done_token_embutido_g_hash_z",
+   "ok": true,
+   "detalhe": "v42_libera=True v43_libera=False motivos43=['bracos_v7: DONE nao contem sha256 do checkpoint.json como token isolado', 'maos_v16: DONE nao contem sha256 do checkpoint.json como token isolado']"
+  },
+  {
+   "teste": "furo_checkpoint_minimo_forjado",
+   "ok": true,
+   "detalhe": "v42_libera=True v43_libera=False motivos43=['bracos_v7: checkpoint schema != ckpt-frentes/1', 'bracos_v7: checkpoint steps_declared invalido']"
+  },
+  {
+   "teste": "furo_checkpoint_chave_duplicada_status",
+   "ok": true,
+   "detalhe": "v42_libera=True v43_libera=False motivos43=['bracos_v7: checkpoint.json nao e objeto JSON estrito (chave duplicada invalida)', 'maos_v16: checkpoint.json nao e objeto JSON estrito (chave duplicada invalida)']"
+  },
+  {
+   "teste": "furo_glb_uri_externa_fora_do_manifesto",
+   "ok": true,
+   "detalhe": "v42_libera=True v43_libera=False motivos43=['unificado_v11: MANIFESTO_V11.txt: GLB invalido/autocontido (magic/versao/length/chunks/JSON asset.version/uri externa/buffers): out/modelo.glb']"
+  },
+  {
+   "teste": "furo_glb_buffers_maior_que_bin",
+   "ok": true,
+   "detalhe": "v42_libera=True v43_libera=False motivos43=['unificado_v11: MANIFESTO_V11.txt: GLB invalido/autocontido (magic/versao/length/chunks/JSON asset.version/uri externa/buffers): out/modelo.glb']"
+  },
+  {
+   "teste": "furo_glb_asset_version_2x",
+   "ok": true,
+   "detalhe": "v42_libera=True v43_libera=False motivos43=['unificado_v11: MANIFESTO_V11.txt: GLB invalido/autocontido (magic/versao/length/chunks/JSON asset.version/uri externa/buffers): out/modelo.glb']"
+  },
+  {
+   "teste": "furo_relatorio_gigante_teto_pre_leitura",
+   "ok": true,
+   "detalhe": "v42_libera=True v43_libera=False motivos43=['bracos_v7: RELATORIO acima do teto pre-leitura 17825802>16777216B: RELATORIO_V7.md', 'bracos_v7: RELATORIO candidato vazio/curto (<200B)']"
+  },
+  {
+   "teste": "furo_manifesto_extra_divergente_ignorado",
+   "ok": true,
+   "detalhe": "v42_libera=True v43_libera=False motivos43=['bracos_v7: manifestos divergentes entre si (conjuntos path/sha256/bytes distintos)']"
+  },
+  {
+   "teste": "furo_relatorio_md_extra_fora_manifesto",
+   "ok": true,
+   "detalhe": "v42_libera=True v43_libera=False motivos43=['bracos_v7: MANIFESTO_V7.txt: manifesto nao inclui todo RELATORIO candidato fechado']"
+  },
+  {
+   "teste": "furo_folha_alfa128_semitransparente",
+   "ok": true,
+   "detalhe": "v42_libera=True v43_libera=False motivos43=['bracos_v7: MANIFESTO_V7.txt: folha PNG completa mas em branco/quase vazia/transparente (cores_opacas=61440 dominante_opacos=2.6e-05 desvio_lum_opacos=54.5071 opacos=1.0 alfa255=0.0 trns=False): sheets/folha_v30_lado_a_lado.png', 'bracos_v7: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)']"
+  },
+  {
+   "teste": "furo_folha_duplicada_intra_frente",
+   "ok": true,
+   "detalhe": "v42_libera=True v43_libera=False motivos43=['bracos_v7: folha duplicada intra-frente: sheets/folha_v30_lado_a_lado.png e sheets/folha_copia.png sha256 2310293f62bf2812c86487e672a9803de4d9d8cd2fb9c601faa8379c05190023']"
+  },
+  {
+   "teste": "furo_alias_symlink_intermediario_interno",
+   "ok": true,
+   "detalhe": "v42_libera=True v43_libera=False motivos43=['bracos_v7: MANIFESTO_V7.txt: componente symlink no path: sheets_link/folha_v30_lado_a_lado.png', 'bracos_v7: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)']"
+  },
+  {
+   "teste": "regressao_sem_glb_unificado",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['unificado_v11: GLB unico exigido no manifesto: 0 linha(s) .glb']"
+  },
+  {
+   "teste": "regressao_dois_glb_unificado",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['unificado_v11: GLB unico exigido no manifesto: 2 linha(s) .glb']"
+  },
+  {
+   "teste": "regressao_folha_thumbnail",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO_V7.txt: folha abaixo do tamanho minimo 320x240: 64x48 sheets/folha_v30_lado_a_lado.png', 'bracos_v7: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)']"
+  },
+  {
+   "teste": "regressao_checkpoint_status_running",
+   "ok": true,
+   "detalhe": "liberado=False motivos=[\"bracos_v7: checkpoint status != done: 'running'\", \"maos_v16: checkpoint status != done: 'running'\"]"
+  },
+  {
+   "teste": "regressao_checkpoint_front_id_errado",
+   "ok": true,
+   "detalhe": "liberado=False motivos=[\"bracos_v7: checkpoint front_id != diretorio: 'outra-frente-2026-12-14' != 'titjob-bracos-v7-2026-12-14'\", \"maos_v16: checkpoint front_id != diretorio: 'outra-frente-2026-12-14' != 'maos-v16-2026-12-14'\"]"
+  },
+  {
+   "teste": "regressao_folha_identica_entre_frentes",
+   "ok": true,
+   "detalhe": "liberado=False motivos=[\"folha identica entre frentes ['barriga_v17', 'bracos_v7', 'maos_v16', 'unificado_v11']: sha256 2310293f62bf2812c86487e672a9803de4d9d8cd2fb9c601faa8379c05190023\"]"
+  },
+  {
+   "teste": "regressao_hardlink_folha",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO_V7.txt: arquivo do manifesto hardlink nlink=2: sheets/folha_v30_lado_a_lado.png', 'bracos_v7: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)']"
+  },
+  {
+   "teste": "regressao_diretorio_symlink",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['unificado_v11: diretorio da frente e symlink']"
+  },
+  {
+   "teste": "regressao_barriga_aberta",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['barriga_v17: sem DONE', 'barriga_v17: sem MANIFESTO']"
+  },
+  {
+   "teste": "regressao_folha_branca",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO_V7.txt: folha PNG completa mas em branco/quase vazia/transparente (cores_opacas=1 dominante_opacos=1.0 desvio_lum_opacos=0.0 opacos=1.0 alfa255=1.0 trns=False): sheets/folha_v30_lado_a_lado.png', 'bracos_v7: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)']"
+  },
+  {
+   "teste": "regressao_paleta_trns_alfa0",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO_V7.txt: folha PNG completa mas em branco/quase vazia/transparente (cores_opacas=0 dominante_opacos=1.0 desvio_lum_opacos=0.0 opacos=0.0 alfa255=0.0 trns=True): sheets/folha_v30_lado_a_lado.png', 'bracos_v7: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)']"
+  },
+  {
+   "teste": "regressao_paleta_trns_alfa255_libera",
+   "ok": true,
+   "detalhe": "alfa255 libera"
+  },
+  {
+   "teste": "regressao_manifesto_duplicata",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO_V7.txt: path duplicado no manifesto: RELATORIO_V7.md', 'maos_v16: MANIFESTO_V16.txt: path duplicado no manifesto: RELATORIO_V16.md']"
+  },
+  {
+   "teste": "regressao_done_substring",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: DONE nao contem sha256 do checkpoint.json como token isolado', 'maos_v16: DONE nao contem sha256 do checkpoint.json como token isolado']"
+  },
+  {
+   "teste": "regressao_folha_fora_manifesto",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)', 'maos_v16: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)']"
+  },
+  {
+   "teste": "regressao_mutacao_verificar_rejeita",
+   "ok": true,
+   "detalhe": "motivos=['bracos_v7: MANIFESTO_V7.txt: hash nao confere: RELATORIO_V7.md']"
+  },
+  {
+   "teste": "regressao_fila_ocupada_exit2",
+   "ok": true,
+   "detalhe": "motivos=['fila ocupada: 1 processo(s) Godot em /proc']"
+  },
+  {
+   "teste": "regressao_leitura_rasgada_invalida",
+   "ok": true,
+   "detalhe": "passa1 != passa2"
+  },
+  {
+   "teste": "regressao_snapshot_velho_nao_autoriza",
+   "ok": true,
+   "detalhe": "exige snapshot novo/frente nova, sem polling"
+  },
+  {
+   "teste": "regressao_ihdr_gigante_teto_anti_bomba",
+   "ok": true,
+   "detalhe": "info=None rapido"
+  },
+  {
+   "teste": "regressao_png_crc_trailing_texto_invalidos",
+   "ok": true,
+   "detalhe": "PNG completa spec-estrito"
+  }
+ ],
+ "ok": 57,
+ "total": 57,
+ "nota": "sintetico em tmp; decisao de formato + furos provados importando a guarda v42 no mesmo sintetico; trio real so no snapshot unico apos testes ok"
+}
