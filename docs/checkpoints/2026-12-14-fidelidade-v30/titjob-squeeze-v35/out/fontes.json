@@ -1,0 +1,17 @@
+{
+ "fontes_sha256": {
+  "../titjob-squeeze-v34-2026-12-14/RELATORIO_V34.md": "4973a46e8cdd3f04ece12e7dc6fd052c3b55126ca74a7d39313ebb8df5ac9a06",
+  "../titjob-squeeze-v34-2026-12-14/MANIFESTO_V34.txt": "c7a70245edb6566411b4776d012e2f9213e3819078fcf0417667c9b0305dc68c",
+  "../titjob-squeeze-v34-2026-12-14/contrato_v34.json": "161ad02a88526c9549f9b50b099ac7cbe1b20271338255e227fa92e0b9adb23d",
+  "../titjob-squeeze-v34-2026-12-14/checkpoint.json": "60a317219a075eeeccaa94d9d33693ef5f8651fdbde4c281c4fcca2009acd42a",
+  "../titjob-squeeze-v34-2026-12-14/DONE": "766080b248e5aa5cfbf2970c9dbf0f0f7ee0e8559a9e0a48a9213f4c81e298ce",
+  "../titjob-squeeze-v34-2026-12-14/squeeze_v34_blend.gdshader": "939b4b7d562fe5e791fe5d5a6d2927893b041022162cd7bfe6d9de34df1ce30d",
+  "squeeze_v35.gdshader": "d9a60262e856c6551feb910a78e428cc1d4bcc83b8a211b06aefa7eac6c28f06",
+  "squeeze_v35_blend.gdshader": "939b4b7d562fe5e791fe5d5a6d2927893b041022162cd7bfe6d9de34df1ce30d",
+  "receita_base_v30.json": "9f10982e778b6030b4758d6d367f680c59cc610f1c6695b7477d7b3bf856167b",
+  "squeeze_v35_quintico.gdshader": "b957797cb6bbb4ed6b9f3634d60dae69f70db1f59beadf6a3a026a359d86cd90",
+  "BRIEF.json": "8e26ff30e6f85cd99a649f3f507b51b202097b69a9911653cffa60b384e7e24e"
+ },
+ "manifesto_v34_linhas_ok": "13/13",
+ "erros": []
+}

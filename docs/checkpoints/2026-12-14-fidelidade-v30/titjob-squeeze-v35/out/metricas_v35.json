@@ -1,0 +1,397 @@
+{
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "metodo": "espelho CPU: salto de gradiente d(disp)/dx unilateral d=0,5mm em x=0/+-h e |Delta gx| e=4mm (normal do shader) p/ pesos linear/cosseno/cubico/quintico em h=10/20mm, dose1; SEM Godot/render; dose/Q18/tdose/largura/peso abertos; variante quintica NAO adotada",
+ "grade_faixa_pontos": 86247,
+ "grade_nota": "desvio na faixa |x|<=20mm x passo2mm y5mm z10mm; gradiente y10mm z20mm; fora da faixa desvio=0 por construcao",
+ "referencia_original": {
+  "max_disp_dose1_mm": 22.557,
+  "argmax_xyz_m": [
+   -0.072,
+   0.71,
+   0.32
+  ],
+  "salto_gradiente_x0": [
+   2.5479,
+   [
+    0.63,
+    0.28
+   ]
+  ],
+  "delta_gx_e4mm_entre_-2_+2mm": [
+   0.4009,
+   [
+    0.63,
+    0.28
+   ]
+  ],
+  "nota": "v34: salto valor x0 1,1731mm; aqui o mesmo salto lido como gradiente/normal"
+ },
+ "comparacao_pesos": {
+  "linear": {
+   "0.01": {
+    "meia_largura_mm": 10.0,
+    "dw_dx_max_por_m": 50.0,
+    "desvio_max_vs_orig_dose1_mm": 0.61,
+    "desvio_argmax_xyz_m": [
+     -0.002,
+     0.63,
+     0.28
+    ],
+    "salto_gradiente_x0": [
+     0.2284,
+     [
+      0.67,
+      0.32
+     ]
+    ],
+    "salto_gradiente_borda_+h": [
+     0.0866,
+     [
+      0.55,
+      0.26
+     ]
+    ],
+    "salto_gradiente_borda_-h": [
+     0.1489,
+     [
+      0.62,
+      0.28
+     ]
+    ],
+    "delta_gx_e4mm_entre_-2_+2mm": [
+     0.1312,
+     [
+      0.63,
+      0.32
+     ]
+    ]
+   },
+   "0.02": {
+    "meia_largura_mm": 20.0,
+    "dw_dx_max_por_m": 25.0,
+    "desvio_max_vs_orig_dose1_mm": 0.8025,
+    "desvio_argmax_xyz_m": [
+     -0.008,
+     0.62,
+     0.28
+    ],
+    "salto_gradiente_x0": [
+     0.2281,
+     [
+      0.67,
+      0.32
+     ]
+    ],
+    "salto_gradiente_borda_+h": [
+     0.0952,
+     [
+      0.59,
+      0.28
+     ]
+    ],
+    "salto_gradiente_borda_-h": [
+     0.1266,
+     [
+      0.61,
+      0.28
+     ]
+    ],
+    "delta_gx_e4mm_entre_-2_+2mm": [
+     0.1178,
+     [
+      0.64,
+      0.32
+     ]
+    ]
+   }
+  },
+  "cosseno": {
+   "0.01": {
+    "meia_largura_mm": 10.0,
+    "dw_dx_max_por_m": 78.54,
+    "desvio_max_vs_orig_dose1_mm": 0.5866,
+    "desvio_argmax_xyz_m": [
+     0.0,
+     0.63,
+     0.29
+    ],
+    "salto_gradiente_x0": [
+     0.2287,
+     [
+      0.67,
+      0.32
+     ]
+    ],
+    "salto_gradiente_borda_+h": [
+     0.0063,
+     [
+      0.55,
+      0.26
+     ]
+    ],
+    "salto_gradiente_borda_-h": [
+     0.0098,
+     [
+      0.62,
+      0.28
+     ]
+    ],
+    "delta_gx_e4mm_entre_-2_+2mm": [
+     0.1557,
+     [
+      0.62,
+      0.32
+     ]
+    ]
+   },
+   "0.02": {
+    "meia_largura_mm": 20.0,
+    "dw_dx_max_por_m": 39.27,
+    "desvio_max_vs_orig_dose1_mm": 0.6556,
+    "desvio_argmax_xyz_m": [
+     -0.004,
+     0.625,
+     0.28
+    ],
+    "salto_gradiente_x0": [
+     0.2283,
+     [
+      0.67,
+      0.32
+     ]
+    ],
+    "salto_gradiente_borda_+h": [
+     0.0045,
+     [
+      0.77,
+      0.28
+     ]
+    ],
+    "salto_gradiente_borda_-h": [
+     0.0048,
+     [
+      0.6,
+      0.28
+     ]
+    ],
+    "delta_gx_e4mm_entre_-2_+2mm": [
+     0.1244,
+     [
+      0.63,
+      0.32
+     ]
+    ]
+   }
+  },
+  "cubico": {
+   "0.01": {
+    "meia_largura_mm": 10.0,
+    "dw_dx_max_por_m": 75.0,
+    "desvio_max_vs_orig_dose1_mm": 0.5866,
+    "desvio_argmax_xyz_m": [
+     0.0,
+     0.63,
+     0.29
+    ],
+    "salto_gradiente_x0": [
+     0.2287,
+     [
+      0.67,
+      0.32
+     ]
+    ],
+    "salto_gradiente_borda_+h": [
+     0.0073,
+     [
+      0.55,
+      0.26
+     ]
+    ],
+    "salto_gradiente_borda_-h": [
+     0.0115,
+     [
+      0.62,
+      0.28
+     ]
+    ],
+    "delta_gx_e4mm_entre_-2_+2mm": [
+     0.1524,
+     [
+      0.62,
+      0.32
+     ]
+    ]
+   },
+   "0.02": {
+    "meia_largura_mm": 20.0,
+    "dw_dx_max_por_m": 37.5,
+    "desvio_max_vs_orig_dose1_mm": 0.668,
+    "desvio_argmax_xyz_m": [
+     -0.004,
+     0.625,
+     0.28
+    ],
+    "salto_gradiente_x0": [
+     0.2283,
+     [
+      0.67,
+      0.32
+     ]
+    ],
+    "salto_gradiente_borda_+h": [
+     0.0045,
+     [
+      0.77,
+      0.28
+     ]
+    ],
+    "salto_gradiente_borda_-h": [
+     0.0056,
+     [
+      0.6,
+      0.28
+     ]
+    ],
+    "delta_gx_e4mm_entre_-2_+2mm": [
+     0.1234,
+     [
+      0.64,
+      0.32
+     ]
+    ]
+   }
+  },
+  "quintico": {
+   "0.01": {
+    "meia_largura_mm": 10.0,
+    "dw_dx_max_por_m": 93.75,
+    "desvio_max_vs_orig_dose1_mm": 0.5866,
+    "desvio_argmax_xyz_m": [
+     0.0,
+     0.63,
+     0.29
+    ],
+    "salto_gradiente_x0": [
+     0.2289,
+     [
+      0.67,
+      0.32
+     ]
+    ],
+    "salto_gradiente_borda_+h": [
+     0.0025,
+     [
+      0.58,
+      0.28
+     ]
+    ],
+    "salto_gradiente_borda_-h": [
+     0.0026,
+     [
+      0.59,
+      0.28
+     ]
+    ],
+    "delta_gx_e4mm_entre_-2_+2mm": [
+     0.1711,
+     [
+      0.63,
+      0.3
+     ]
+    ]
+   },
+   "0.02": {
+    "meia_largura_mm": 20.0,
+    "dw_dx_max_por_m": 46.88,
+    "desvio_max_vs_orig_dose1_mm": 0.6205,
+    "desvio_argmax_xyz_m": [
+     -0.002,
+     0.63,
+     0.28
+    ],
+    "salto_gradiente_x0": [
+     0.2284,
+     [
+      0.67,
+      0.32
+     ]
+    ],
+    "salto_gradiente_borda_+h": [
+     0.0045,
+     [
+      0.77,
+      0.28
+     ]
+    ],
+    "salto_gradiente_borda_-h": [
+     0.0045,
+     [
+      0.77,
+      0.28
+     ]
+    ],
+    "delta_gx_e4mm_entre_-2_+2mm": [
+     0.1294,
+     [
+      0.63,
+      0.32
+     ]
+    ]
+   }
+  }
+ },
+ "apices_h16_blend_vs_orig_mm": {
+  "L": {
+   "linear": {
+    "0.01": 0.0,
+    "0.02": 0.0
+   },
+   "cosseno": {
+    "0.01": 0.0,
+    "0.02": 0.0
+   },
+   "cubico": {
+    "0.01": 0.0,
+    "0.02": 0.0
+   },
+   "quintico": {
+    "0.01": 0.0,
+    "0.02": 0.0
+   }
+  },
+  "R": {
+   "linear": {
+    "0.01": 0.0,
+    "0.02": 0.0
+   },
+   "cosseno": {
+    "0.01": 0.0,
+    "0.02": 0.0
+   },
+   "cubico": {
+    "0.01": 0.0,
+    "0.02": 0.0
+   },
+   "quintico": {
+    "0.01": 0.0,
+    "0.02": 0.0
+   }
+  }
+ },
+ "dose0_erro_max_mm": 0.0,
+ "linearidade_dose_erro_max_mm": 0.0,
+ "continuidade_analitica": {
+  "linear": "C0; w' salta 0->0,5/h nas bordas",
+  "cosseno": "C1 nas bordas (w'=0); w'' salta",
+  "cubico": "C1 nas bordas (w'=0); w''=+-1,5/h^2 nas bordas, salta p/ 0 fora",
+  "quintico": "C2 nas bordas (w'=w''=0); dw/dx max maior (0,9375/h vs 0,75/h cubico)"
+ },
+ "max_local_provisorio_herdado_v30": {
+  "dose1": 9.69,
+  "dose0.5": 4.85,
+  "nota": "provisorio eixo v29; remediar no frame real, com e sem blend"
+ },
+ "compilou_no_godot": false,
+ "renderizou": false,
+ "variante_adotada": false
+}
