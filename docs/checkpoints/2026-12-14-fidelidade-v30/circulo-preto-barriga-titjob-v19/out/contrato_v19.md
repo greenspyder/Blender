@@ -1,0 +1,51 @@
+# Contrato v19 — circulo preto barriga titjob: qualificadores posicionais + folha sem diag/ref/sem-body + fold canonico (offline)
+
+Validacao SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do
+video ou declarar sem equivalente direto; print isolado nao basta; portao
+`max_local`; Lucas/PC/S25 portao final. Sem integracao/commit/push/dose
+presumida; H16 perfeito nao iterar; tL rejeitado/pre-tL, vestido ok; nao 0.2;
+prioridades perna/bracos/maos/rosto/nadegas-domo nao disputadas.
+Guarda snapshot unico sem polling (out/guarda.json): so renderizar com trio
+corpo-unificado/barriga/squeeze versoes mais novas fechado
+RELATORIO/MANIFESTO/DONE hash integral + folha propria + manifesto conferivel
++ fila livre + GLB unico origem/nos reais/hash integral + hide exato nomes
+reais GLB; senao offline declarar sem render.
+Hide normativo: so `dress_001*`+`panties_001*`, nunca `body_010*` (DIAG com
+body_010 oculto nao e validacao normativa).
+
+## decidir_v19 (scripts/decisao_v19.py, out/decisao_v19.json)
+Furo V da v18: QUALIF com chain/link/pair+genericos main/sub/part/segment/
+helper/ctrl/geo/node e mesh irrestrito — neck_chain/wrist_chain/ear_pair/
+chest_main/hip_part/chest_ctrl/chest_mesh/hip_mesh/head_mesh visiveis
+decidiam. v19: qualificadores so posicionais anatomicos; mesh so
+cabeca/cabelo (hair_mesh preservado).
+Furo W da v18: token exato diag/v2 — folha_diag2_final/folha_diagfinal/
+folha_ref_final/folha_v2final/folha_sem_body010/folha_body010_oculto/
+folha_antiga_final decidiam. v19: folha exatamente v19, basename compacto
+sem diag/ref/v2/body010/sembody/semcorpo/ocult/hidden/antiga/velha/
+anterior/previa.
+Furo X da v18: fold caixa/separador — hair001/hair_01/hair_1/hair_001_/
+hair_001- + hair_001 decidiam. v19: fold canonico (fronteira
+letra-digito+zeros+borda), nenhum no terminando em separador.
+Grade valida 768 = distribuicao v18 {'NENHUMA_DOSE': 12, 'FILL10_FLAT05': 6, 'REJEITAR_DOSE': 6, 'BLOQUEADO_INCONSISTENTE': 384, 'BLOQUEADO_GUARDA': 360}; fronteiras
+max_local==0,30 / |peito|==0,5mm / |x|==0,01363 / conferencia 2/2 / hide
+sufixo Blender exato / body sufixo / folha v19 / gramatica spine+breast+
+eyeball+hair_mesh+posicao inclusivas; casos 19/19.
+Snippet `5caf288d…` copia byte-identica, defaults fill/flat=0; doses nascem 0.
+Decisao Lucas inalterada: nenhuma dose se fechar liso condicoes finais com
+hide/V30; fill10+flat0,5 recentrado seguro se reaparecer; flat0,7 sem ganho.
+
+## Preflight base final
+Trio fechado hash integral+folha propria+manifesto conferivel+fila livre+GLB
+unico origem (sha declarado); guarda.json do snapshot com sha declarado +
+versoes_mais_novas; reimport/mtime; ler nomes reais dos nos do GLB unico
+(nos_glb_sha256 = sha lido; nos_lista_sha256 = sha canonico da lista,
+distinto das demais identidades); hide so `dress_001*`+`panties_001*`
+canonicos == nos de roupa reais, todo no fora do hide na gramatica v19,
+exatamente um `body_010*` presente nunca oculto, sem duplicata sob fold
+canonico nem borda de separador; centro re-medido; variantes
+antes/fill10/fill10+flat0,5; frontal/zoom/perfil; V30 lado a lado ou sem
+equivalente declarado; folha nova em v19/sheets/ sem diag/ref/v2/sem-body/
+oculto/antiga (folha_arquivo_sha256 = sha do arquivo); metricas schema
+exato + aplicacao (sigma+alvo exato, obrigatoria p/ FILL e REJEITAR);
+`decidir_v19()` num passo so; OLHAR folha; Lucas/PC/S25.
