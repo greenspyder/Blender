@@ -1,0 +1,110 @@
+{
+ "fontes": {
+  "BRIEF.json": {
+   "sha256": "311f3c5c1cadbf0c6104ceb3205d6e5e183c648cff8930e82d0aa04329b81f2b",
+   "bytes": 914
+  },
+  "../infra-checkpoint-auditoria-1aj-2026-12-14/RELATORIO.md": {
+   "sha256": "2a47a160ae2be64860eeb68a7f54201937141dfafb8a57b0220d4bc5180ab60b",
+   "bytes": 15161
+  },
+  "../infra-checkpoint-auditoria-1aj-2026-12-14/MANIFESTO.json": {
+   "sha256": "53d386d2b72f8ef8175c49cdcf6fc82076cb40e8cd784584083751c5dc5f11e3",
+   "bytes": 1594
+  },
+  "../infra-checkpoint-auditoria-1aj-2026-12-14/out/brief_decisao_atualizado.md": {
+   "sha256": "16999daaa53326791449f0cff0a7097fe3176f1de6adc4ac07c8d7730c588755",
+   "bytes": 9048
+  },
+  "../infra-checkpoint-auditoria-1aj-2026-12-14/RECEITA_COMMIT_FUTURO.md": {
+   "sha256": "bbf955d7bc2e9abf53a3aa2cffdd09a56a6ad08a3da56735b8a6838ff432f0b6",
+   "bytes": 12327
+  },
+  "../infra-checkpoint-auditoria-1aj-2026-12-14/checkpoint.json": {
+   "sha256": "b275fd38e2c6043d393e6eba2203406d89c3e59436fe16c5e1213462f8a4d4dc",
+   "bytes": 8820
+  },
+  "../infra-checkpoint-auditoria-1aj-2026-12-14/DONE": {
+   "sha256": "3a1c621b9b3b8373f4e7acb6473215be847ff84e20da381d061bb443ffecdb8b",
+   "bytes": 65
+  },
+  "../infra-checkpoint-inventario-v3-2026-12-14/scripts/verificar_inventario.py": {
+   "sha256": "356c423db90454eae319d6e2cc43f8c82c43a77f753f0cceaf7e89d7b25841a3",
+   "bytes": 14450
+  },
+  "../infra-checkpoint-kit-v3-adocao-2026-12-14/pacote-simulado/PACOTE_DESTINO.json": {
+   "sha256": "b66a8b67ae089ccb0dd6d920142c33e60d05bd09eb9f04fc0ce2293ad41d46c2",
+   "bytes": 4727
+  },
+  "../infra-checkpoint-kit-v3-adocao-2026-12-14/pacote-simulado/ORIGEM.json": {
+   "sha256": "8d0caa0d6dd1728a7117437c930097de4774d97af27cf0b923c4dfd77438fc9f",
+   "bytes": 1814
+  },
+  "../infra-checkpoint-kit-v3-adocao-2026-12-14/pacote-simulado/SNIPPET_GITIGNORE.txt": {
+   "sha256": "69a3b168d9627bd2cd8633fb60e00cb7dd0d729e0a32d6efa4915932d5295c34",
+   "bytes": 327
+  },
+  "../infra-checkpoint-identidade-origem-2026-12-14/scripts/gerar_frente_v3.py": {
+   "sha256": "36b951e9ab4d28d90ec429b7a1e674ba6bb91276906d66ee9b975228dec8ffed",
+   "bytes": 27333
+  }
+ },
+ "problemas": [],
+ "manifesto_1aj": {
+  "entradas": 15,
+  "ok": 15,
+  "problemas": []
+ },
+ "pacote": {
+  "arquivos_pacote": 12,
+  "snippet": 1,
+  "itens_commit": 13,
+  "bytes_pacote": 66631,
+  "bytes_snippet": 327,
+  "itens": 13,
+  "destinos": [
+   "tools/checkpoint_frentes/.gdignore",
+   "tools/checkpoint_frentes/ORIGEM.json",
+   "tools/checkpoint_frentes/README.md",
+   "tools/checkpoint_frentes/__init__.py",
+   "tools/checkpoint_frentes/__main__.py",
+   "tools/checkpoint_frentes/ckpt.py",
+   "tools/checkpoint_frentes/templates/front-corpo.json",
+   "tools/checkpoint_frentes/templates/front-infra.json",
+   "tools/checkpoint_frentes/templates/registro_exemplo.py",
+   "tools/checkpoint_frentes/testes/caos.py",
+   "tools/checkpoint_frentes/testes/caos_worker.py",
+   "tools/checkpoint_frentes/testes/test_ckpt.py",
+   ".gitignore (colar snippet)"
+  ]
+ },
+ "baseline_1aj": {
+  "dirs": 909,
+  "adocao_valida": 152,
+  "sem_checkpoint": 757,
+  "validador_v3": "151/152",
+  "formatos": {
+   "legado": 8,
+   "schema": 140,
+   "ausente": 4
+  },
+  "geradores": {
+   "v3": 127,
+   "v2": 4,
+   "sem_campo": 21
+  },
+  "marcador_v3_adocoes_novas_desde_1ai": "8/8 (121/122 janelas; squeeze-v36 sem campo gerador DONE unica quebra)",
+  "saude": {
+   "done": 128,
+   "em_andamento": 24,
+   "manuais_pendentes": 38
+  },
+  "avisos_nomeados": 14,
+  "ensaio_descartavel": "10/10 leve deriva (fontes 13/13, nascimento atual, plan deterministico); 22/22 da 1m e 10/10 herdados",
+  "rollback": "git revert (herdado 1m, historico preservado)",
+  "problema": "titjob-squeeze-v28-2026-12-14 fechou DONE sem etapa manual julgamento visual, sem corrigir (unico problema 151/152, historico)",
+  "janela_1aj": "nao limpa (snapshot 575, 1 mudado/0 novos alheios)",
+  "aviso": "objetivo BRIEF!=params em perna-titjob-prioridade-2026-12-14 persiste (DONE) e perna-titjob-v3-2026-12-14 (DONE, sem corrigir); avisos em 14 frentes",
+  "d1_d7": "destino biblioteca pendente, folha nao preenchida; folha simulada nao e decisao"
+ }
+}
