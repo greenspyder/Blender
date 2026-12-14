@@ -1,0 +1,18 @@
+{
+ "close_v26D1_vs_v27D1": {
+  "mean_abs_diff": 0.2652,
+  "pixels_diff_gt10_pct": 1.0972
+ },
+ "areola_v26D1_vs_v27D1": {
+  "mean_abs_diff": 0.6646,
+  "pixels_diff_gt10_pct": 2.7219
+ },
+ "close_D0_vs_D075": {
+  "mean_abs_diff": 14.1498,
+  "pixels_diff_gt10_pct": 21.9664
+ },
+ "close_D0_vs_D1": {
+  "mean_abs_diff": 17.555,
+  "pixels_diff_gt10_pct": 23.9805
+ }
+}

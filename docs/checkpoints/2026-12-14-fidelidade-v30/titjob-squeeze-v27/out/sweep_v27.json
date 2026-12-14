@@ -1,0 +1,200 @@
+[
+ {
+  "udx": 7.0,
+  "udz": 16.0,
+  "udy": 6.0,
+  "tanh": 80.0,
+  "uax": [
+   0.03,
+   0.055
+  ],
+  "ucy": 0.805,
+  "canal_sup_min_ax_mm": 5.7,
+  "canal_sup_OFF_mm": 6.0,
+  "D1": {
+   "max": 9.58,
+   "folga": 1.2,
+   "clip": 0
+  },
+  "f0": {
+   "max": 9.67,
+   "folga": 2.0,
+   "clip": 0
+  },
+  "f05": {
+   "max": 5.4,
+   "folga": 1.0,
+   "clip": 0
+  },
+  "OFF": {
+   "max": 9.41,
+   "folga": 21.9,
+   "clip": 0
+  }
+ },
+ {
+  "udx": 8.0,
+  "udz": 17.0,
+  "udy": 6.5,
+  "tanh": 95.0,
+  "uax": [
+   0.024,
+   0.048
+  ],
+  "ucy": 0.815,
+  "canal_sup_min_ax_mm": 5.7,
+  "canal_sup_OFF_mm": 6.0,
+  "D1": {
+   "max": 11.34,
+   "folga": 1.2,
+   "clip": 0
+  },
+  "f0": {
+   "max": 11.22,
+   "folga": 2.0,
+   "clip": 0
+  },
+  "f05": {
+   "max": 6.37,
+   "folga": 1.0,
+   "clip": 0
+  },
+  "OFF": {
+   "max": 9.41,
+   "folga": 21.9,
+   "clip": 0
+  }
+ },
+ {
+  "udx": 8.5,
+  "udz": 18.0,
+  "udy": 7.0,
+  "tanh": 95.0,
+  "uax": [
+   0.024,
+   0.048
+  ],
+  "ucy": 0.815,
+  "canal_sup_min_ax_mm": 5.7,
+  "canal_sup_OFF_mm": 6.0,
+  "D1": {
+   "max": 11.83,
+   "folga": 1.2,
+   "clip": 0
+  },
+  "f0": {
+   "max": 11.7,
+   "folga": 2.0,
+   "clip": 0
+  },
+  "f05": {
+   "max": 6.64,
+   "folga": 1.0,
+   "clip": 0
+  },
+  "OFF": {
+   "max": 9.41,
+   "folga": 21.9,
+   "clip": 0
+  }
+ },
+ {
+  "udx": 9.0,
+  "udz": 18.0,
+  "udy": 7.0,
+  "tanh": 110.0,
+  "uax": [
+   0.02,
+   0.045
+  ],
+  "ucy": 0.82,
+  "canal_sup_min_ax_mm": 5.8,
+  "canal_sup_OFF_mm": 6.0,
+  "D1": {
+   "max": 11.18,
+   "folga": 1.2,
+   "clip": 0
+  },
+  "f0": {
+   "max": 11.57,
+   "folga": 2.0,
+   "clip": 0
+  },
+  "f05": {
+   "max": 6.29,
+   "folga": 1.0,
+   "clip": 0
+  },
+  "OFF": {
+   "max": 9.41,
+   "folga": 21.9,
+   "clip": 0
+  }
+ },
+ {
+  "udx": 8.0,
+  "udz": 17.0,
+  "udy": 6.5,
+  "tanh": 110.0,
+  "uax": [
+   0.024,
+   0.048
+  ],
+  "ucy": 0.815,
+  "canal_sup_min_ax_mm": 5.8,
+  "canal_sup_OFF_mm": 6.0,
+  "D1": {
+   "max": 11.34,
+   "folga": 1.2,
+   "clip": 0
+  },
+  "f0": {
+   "max": 11.22,
+   "folga": 2.0,
+   "clip": 0
+  },
+  "f05": {
+   "max": 6.37,
+   "folga": 1.0,
+   "clip": 0
+  },
+  "OFF": {
+   "max": 9.41,
+   "folga": 21.9,
+   "clip": 0
+  }
+ },
+ {
+  "udx": 7.5,
+  "udz": 16.5,
+  "udy": 6.0,
+  "tanh": 95.0,
+  "uax": [
+   0.026,
+   0.05
+  ],
+  "ucy": 0.81,
+  "canal_sup_min_ax_mm": 5.7,
+  "canal_sup_OFF_mm": 6.0,
+  "D1": {
+   "max": 10.86,
+   "folga": 1.2,
+   "clip": 0
+  },
+  "f0": {
+   "max": 10.73,
+   "folga": 2.0,
+   "clip": 0
+  },
+  "f05": {
+   "max": 6.11,
+   "folga": 1.0,
+   "clip": 0
+  },
+  "OFF": {
+   "max": 9.41,
+   "folga": 21.9,
+   "clip": 0
+  }
+ }
+]
