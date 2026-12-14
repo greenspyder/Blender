@@ -1,0 +1,5 @@
+name: "godot-gdscript-patterns"
+title: "GDScript Patterns for ROSE"
+description: "Write and review GDScript in ROSE with typed signals, composition and explicit resource loading when the task touches Godot scripts."
+category: "Work and knowledge"
+include_in_prompt: false

@@ -1,0 +1,5 @@
+name: "godot-debugging"
+title: "Godot Debugging for ROSE"
+description: "Debug Godot 4.7 failures in ROSE with headless logs, profiler data and measured reproduction when a test or a device run fails."
+category: "Work and knowledge"
+include_in_prompt: false

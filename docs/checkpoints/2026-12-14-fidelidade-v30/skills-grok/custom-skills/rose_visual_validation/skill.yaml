@@ -1,0 +1,32 @@
+name: rose_visual_validation
+title: ROSE Visual Validation Before Push
+description: Render in Godot, look at the result and compare it with the Blender or video reference before you push or announce any visual ROSE change.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - 28a1753c
+  - 0b77d0bb
+  - c5feb947
+  - 7114fa32
+  - 750050f6
+  - 9dceabfe
+  - 919403e
+  - c81211a3
+  - assistant-msg-01a266f2
+  - message:assistant-msg-395d6045-7e66-30c9-01c1-f4da1635a560
+  - 2026-12-12-reshape-commit-cancelled-scratch-not-integrated
+  - 2026-12-12-cum-face-correction-defect-transferred-from-print-sheet
+  - 2026-12-13-unclothed-body-validation-rule
+  - 2026-12-13-v30-side-by-side-same-pose-comparison-rule
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Over the window, no ROSE visual delivery is pushed or announced without a Godot render that was looked at and compared with the Blender or video reference, and validator or user rejections for visible defects that numeric checks had passed fall compared with the pre-skill window. Each visual delivery in the window shows at least one recorded render and compare pass.
+    window_days: 30
+  needs_review: false
+  rationale: The evidence shows weeks of incremental patches on the baked deformed Hibana mesh improving internal numeric gates without visual equality to the Blender renders or the V30 reference, with the user repeatedly judging the prints still strange or different (28a1753c, 0b77d0bb, c5feb947, 7114fa32, 750050f6, 9dceabfe). The assistant admitted presenting internal gate closure as visual closure (919403e) and the user replied that the foundation problem should have been raised earlier (c81211a3). A base posture once passed numeric verification 19 of 19 while the character was twisted, which is why numeric only validation does not suffice. The verified metrics harness work showed a mean and a p95 that did not move on a real corrective pair while per-region max_local rejected it (message:assistant-msg-395d6045-7e66-30c9-01c1-f4da1635a560). The existing godot_headless_workflow skill covers the headless test loop but contains no render and look gate, no reference comparison, no worst case local metric and no pivot rule, and skill search found no skill covering visual validation before push. This new managed skill codifies that missing method and complements the headless workflow rather than replacing it. Update on 2026-12-14. After the skill was created, the user cancelled a reshape commit because the prints were a scratch render not integrated with the game poses (2026-12-12-reshape-commit-cancelled-scratch-not-integrated), corrected a cum face defect list that had been transferred from a print sheet to a pose that was actually fine (2026-12-12-cum-face-correction-defect-transferred-from-print-sheet), and set two hard rules on 2026-12-13, always validate the body unclothed and always compare with a V30 frame side by side in the same pose (2026-12-13-unclothed-body-validation-rule, 2026-12-13-v30-side-by-side-same-pose-comparison-rule). The skill now states integration status unprompted, forbids transferring defects between poses without rendering each pose, and requires the unclothed and side by side checks.
+  review_after: 2027-01-11T12:15:43.342394+00:00
+  reviewed_at: 2026-12-14T01:33:00-03:00
+  run_id: sirun_478175af9ada4fc796acb4c70a444ba9

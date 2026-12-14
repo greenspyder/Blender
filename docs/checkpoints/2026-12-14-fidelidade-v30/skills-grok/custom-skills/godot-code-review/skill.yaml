@@ -1,0 +1,5 @@
+name: "godot-code-review"
+title: "Godot Code Review for ROSE"
+description: "Review Godot GDScript in ROSE for physics callback misuse, hardcoded paths, signal leaks and memory issues before a change is approved."
+category: "Work and knowledge"
+include_in_prompt: false
