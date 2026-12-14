@@ -1,0 +1,49 @@
+verts 12154 tris 24016 targets 50
+U ud0 vd0 (=T denso) glob7.416/4.734 leg5.416/4.734 torso7.416/5.551 frontz 0.259 gap_peca_mm 1.1 frenteQ10 (4504, 12047) polegar_areola_xy_mm [35, 31]
+  domo s1 x[0.002,0.147] y[0.611,0.822] zmax0.259 | s-1 x[-0.145,-0.011] y[0.611,0.809] zmax0.257
+  areola centro(0.082,0.664,0.257) bbox x[0.037,0.107] y[0.634,0.705] | centro(-0.083,0.669,0.257) bbox x[-0.108,-0.037] y[0.637,0.708]
+  vale y0.68 prof78mm med0.171 hump0.249 | y0.72 prof82mm med0.150 hump0.232 | y0.76 prof57mm med0.139 hump0.196
+  bico 0-6mm:n12,zmed0.254,zmax0.257 6-12mm:n31,zmed0.252,zmax0.258 12-18mm:n60,zmed0.250,zmax0.259 18-26mm:n113,zmed0.247,zmax0.255 26-38mm:n186,zmed0.242,zmax0.249 || 0-6mm:n12,zmed0.255,zmax0.257 6-12mm:n31,zmed0.250,zmax0.257 12-18mm:n58,zmed0.249,zmax0.256 18-26mm:n115,zmed0.245,zmax0.252 26-38mm:n255,zmed0.241,zmax0.248
+U ud1 vd1 glob7.510/4.926 leg5.416/4.926 torso7.510/5.619 frontz 0.261 gap_peca_mm 1.1 frenteQ10 (4465, 12047) polegar_areola_xy_mm [35, 31]
+  domo s1 x[0.002,0.147] y[0.611,0.822] zmax0.261 | s-1 x[-0.145,-0.010] y[0.611,0.809] zmax0.259
+  areola centro(0.082,0.664,0.257) bbox x[0.036,0.108] y[0.634,0.705] | centro(-0.083,0.669,0.257) bbox x[-0.108,-0.035] y[0.637,0.708]
+  vale y0.68 prof66mm med0.185 hump0.250 | y0.72 prof68mm med0.163 hump0.232 | y0.76 prof58mm med0.139 hump0.198
+  bico 0-6mm:n12,zmed0.255,zmax0.258 6-12mm:n32,zmed0.254,zmax0.260 12-18mm:n61,zmed0.250,zmax0.261 18-26mm:n108,zmed0.247,zmax0.254 26-38mm:n189,zmed0.243,zmax0.250 || 0-6mm:n10,zmed0.256,zmax0.258 6-12mm:n35,zmed0.252,zmax0.259 12-18mm:n58,zmed0.249,zmax0.259 18-26mm:n110,zmed0.246,zmax0.252 26-38mm:n258,zmed0.242,zmax0.249
+U ud0.6 vd1 glob7.218/4.840 leg5.416/4.840 torso7.218/5.570 frontz 0.26 gap_peca_mm 1.1 frenteQ10 (4495, 12047) polegar_areola_xy_mm [35, 31]
+  domo s1 x[0.002,0.147] y[0.611,0.822] zmax0.260 | s-1 x[-0.145,-0.010] y[0.611,0.809] zmax0.258
+  areola centro(0.082,0.664,0.257) bbox x[0.036,0.107] y[0.634,0.705] | centro(-0.083,0.669,0.257) bbox x[-0.108,-0.035] y[0.637,0.708]
+  vale y0.68 prof65mm med0.185 hump0.250 | y0.72 prof68mm med0.163 hump0.232 | y0.76 prof58mm med0.139 hump0.198
+  bico 0-6mm:n13,zmed0.255,zmax0.258 6-12mm:n30,zmed0.253,zmax0.259 12-18mm:n61,zmed0.250,zmax0.260 18-26mm:n112,zmed0.247,zmax0.255 26-38mm:n186,zmed0.242,zmax0.250 || 0-6mm:n10,zmed0.256,zmax0.258 6-12mm:n33,zmed0.252,zmax0.258 12-18mm:n59,zmed0.249,zmax0.257 18-26mm:n114,zmed0.245,zmax0.252 26-38mm:n255,zmed0.241,zmax0.249
+U ud1.4 vd1 glob8.232/4.951 leg5.416/4.951 torso8.232/5.738 frontz 0.262 gap_peca_mm 1.1 frenteQ10 (4412, 12047) polegar_areola_xy_mm [35, 31]
+  domo s1 x[0.002,0.147] y[0.611,0.822] zmax0.262 | s-1 x[-0.145,-0.010] y[0.611,0.809] zmax0.260
+  areola centro(0.082,0.664,0.257) bbox x[0.036,0.108] y[0.634,0.705] | centro(-0.083,0.669,0.257) bbox x[-0.108,-0.035] y[0.637,0.708]
+  vale y0.68 prof66mm med0.185 hump0.251 | y0.72 prof68mm med0.163 hump0.232 | y0.76 prof58mm med0.139 hump0.198
+  bico 0-6mm:n12,zmed0.256,zmax0.259 6-12mm:n29,zmed0.255,zmax0.261 12-18mm:n65,zmed0.250,zmax0.262 18-26mm:n107,zmed0.247,zmax0.254 26-38mm:n189,zmed0.243,zmax0.250 || 0-6mm:n11,zmed0.257,zmax0.259 6-12mm:n34,zmed0.253,zmax0.260 12-18mm:n62,zmed0.249,zmax0.260 18-26mm:n105,zmed0.246,zmax0.251 26-38mm:n260,zmed0.242,zmax0.250
+U ud1 vd0 glob7.510/4.940 leg5.416/4.940 torso7.510/5.619 frontz 0.261 gap_peca_mm 1.1 frenteQ10 (4470, 12047) polegar_areola_xy_mm [35, 31]
+  domo s1 x[0.002,0.147] y[0.611,0.822] zmax0.261 | s-1 x[-0.145,-0.011] y[0.611,0.809] zmax0.259
+  areola centro(0.082,0.664,0.257) bbox x[0.038,0.108] y[0.634,0.705] | centro(-0.083,0.669,0.257) bbox x[-0.108,-0.037] y[0.637,0.708]
+  vale y0.68 prof79mm med0.171 hump0.250 | y0.72 prof82mm med0.150 hump0.232 | y0.76 prof57mm med0.139 hump0.196
+  bico 0-6mm:n12,zmed0.255,zmax0.258 6-12mm:n32,zmed0.254,zmax0.260 12-18mm:n61,zmed0.250,zmax0.261 18-26mm:n108,zmed0.247,zmax0.254 26-38mm:n189,zmed0.243,zmax0.250 || 0-6mm:n10,zmed0.256,zmax0.258 6-12mm:n35,zmed0.252,zmax0.259 12-18mm:n58,zmed0.249,zmax0.259 18-26mm:n110,zmed0.246,zmax0.252 26-38mm:n259,zmed0.242,zmax0.249
+U ud1 vd0.6 glob7.510/4.934 leg5.416/4.934 torso7.510/5.619 frontz 0.261 gap_peca_mm 1.1 frenteQ10 (4469, 12047) polegar_areola_xy_mm [35, 31]
+  domo s1 x[0.002,0.147] y[0.611,0.822] zmax0.261 | s-1 x[-0.145,-0.011] y[0.611,0.809] zmax0.259
+  areola centro(0.082,0.664,0.257) bbox x[0.037,0.108] y[0.634,0.705] | centro(-0.083,0.669,0.257) bbox x[-0.108,-0.036] y[0.637,0.708]
+  vale y0.68 prof67mm med0.184 hump0.250 | y0.72 prof69mm med0.163 hump0.232 | y0.76 prof58mm med0.139 hump0.197
+  bico 0-6mm:n12,zmed0.255,zmax0.258 6-12mm:n32,zmed0.254,zmax0.260 12-18mm:n61,zmed0.250,zmax0.261 18-26mm:n108,zmed0.247,zmax0.254 26-38mm:n189,zmed0.243,zmax0.250 || 0-6mm:n10,zmed0.256,zmax0.258 6-12mm:n35,zmed0.252,zmax0.259 12-18mm:n58,zmed0.249,zmax0.259 18-26mm:n110,zmed0.246,zmax0.252 26-38mm:n258,zmed0.242,zmax0.249
+U ud1 vd1.4 glob7.510/4.921 leg5.416/4.921 torso7.510/5.619 frontz 0.261 gap_peca_mm 1.1 frenteQ10 (4465, 12047) polegar_areola_xy_mm [35, 31]
+  domo s1 x[0.001,0.147] y[0.611,0.821] zmax0.261 | s-1 x[-0.145,-0.010] y[0.611,0.809] zmax0.259
+  areola centro(0.082,0.664,0.257) bbox x[0.035,0.108] y[0.634,0.705] | centro(-0.083,0.669,0.257) bbox x[-0.108,-0.034] y[0.637,0.708]
+  vale y0.68 prof64mm med0.186 hump0.250 | y0.72 prof68mm med0.164 hump0.232 | y0.76 prof52mm med0.147 hump0.199
+  bico 0-6mm:n12,zmed0.255,zmax0.258 6-12mm:n32,zmed0.254,zmax0.260 12-18mm:n61,zmed0.250,zmax0.261 18-26mm:n108,zmed0.247,zmax0.254 26-38mm:n189,zmed0.243,zmax0.250 || 0-6mm:n10,zmed0.256,zmax0.258 6-12mm:n35,zmed0.252,zmax0.259 12-18mm:n58,zmed0.249,zmax0.259 18-26mm:n110,zmed0.246,zmax0.252 26-38mm:n258,zmed0.242,zmax0.249
+U ud0 vd1 glob7.416/4.732 leg5.416/4.732 torso7.416/5.550 frontz 0.259 gap_peca_mm 1.1 frenteQ10 (4504, 12047) polegar_areola_xy_mm [35, 31]
+  domo s1 x[0.002,0.147] y[0.611,0.822] zmax0.259 | s-1 x[-0.145,-0.010] y[0.611,0.809] zmax0.257
+  areola centro(0.082,0.664,0.257) bbox x[0.036,0.107] y[0.634,0.705] | centro(-0.083,0.669,0.257) bbox x[-0.108,-0.035] y[0.637,0.708]
+  vale y0.68 prof64mm med0.185 hump0.249 | y0.72 prof68mm med0.163 hump0.232 | y0.76 prof58mm med0.139 hump0.198
+  bico 0-6mm:n12,zmed0.254,zmax0.257 6-12mm:n31,zmed0.252,zmax0.258 12-18mm:n60,zmed0.250,zmax0.259 18-26mm:n113,zmed0.247,zmax0.255 26-38mm:n186,zmed0.242,zmax0.249 || 0-6mm:n12,zmed0.255,zmax0.257 6-12mm:n31,zmed0.250,zmax0.257 12-18mm:n58,zmed0.249,zmax0.256 18-26mm:n115,zmed0.245,zmax0.252 26-38mm:n254,zmed0.241,zmax0.248
+coxa-isolada semQ/R/S/T/U grointopo_a glob6.621/3.448 leg5.184/3.448 torso6.621/3.601 (alvo glob6.621 leg5.184)
+coxa-isolada semQ/R/S/T/U grointopo_b glob6.621/3.449 leg5.184/3.449 torso6.621/3.601 (alvo glob6.621 leg5.184)
+comboU dictO2 glob7.510/4.924 leg5.416/4.924 torso7.510/5.619
+UV cage_U20 tris cruzando spot: nao-peito 0 peito(areola) 967 verts 12154
+proj/cage_U20.glb 0bf3d2e42c21258fe9a6837e15ffc4cd3bd0c7431323055362833e335f542fff (pos-compactacao+normais U; metricas posed identicas, normais nao afetam posicao)
+proj/cage_T20.glb d8ffe5e75639526f017b03959ad9531125f5489696bd7dc1eb4c0a52a0dbeee6
+proj/hands_pov_Q10.glb 4325ec61c8100f9a68e1107827c4089b0a278cd936a9d551c03540f4bb2ae66c
+renders/T10b2_face.png 967239f53aaba95cc73bb641b681cceea4d3f3cd1e29530a02307a5bc96dd8f7
