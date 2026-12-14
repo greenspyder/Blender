@@ -49,6 +49,19 @@ Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do
   domo frontal** aprovado. **0.1 continua aberto** — fecha só com
   prints sem roupa lado a lado com o V30 fiéis, no julgamento do
   Lucas (PC/S25 portão final).
+- **H14/H15 direção aprovada** (registro v8/v9/v10): peito final
+  **GRANDE/forte** — "menor" só em comprimento/projeção para ler
+  redondo de perfil, sem reduzir volume; prioridade de render às
+  outras frentes; **continuar melhorando o corpo, NÃO passar ao
+  0.2**. Repouso com física derrubando os seios é camada posterior
+  sobre a forma, não despremer o estático.
+- **H16 aguarda julgamento do Lucas** (Q19 do questionário v10):
+  topo/rampa+vinco entregue, nenhuma dose/caminho
+  recomendado/presumido/integrado; barriga v6 (Q20), mãos v13
+  (Q21) e boca/blow v14 (Q22) idem — "nenhuma/adiar" sempre válido.
+- **0.1 só fecha** com prints sem roupa lado a lado com o V30 bem
+  fiéis julgados pelo Lucas + S25; versão vigente **0.0.10** (não é
+  0.1 nem 0.2; 1.4.10 é produto antigo/Menu V1 e só caminho).
 
 ## Frentes arquivadas neste checkpoint
 
@@ -63,6 +76,8 @@ Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do
 | fluido v19 | `~/workspace/scratch/fluido-v19-2026-12-14/` | teardrop/necking, sombra funda/neutra, hide corrigido; doses 0,30/0,60 não decididas; blow/cum sem equivalente direto no V30, declarado |
 | titjob proto P | `~/workspace/scratch/titjob-protoP-2026-12-14/` | sobre o O, sem decidir volume/dose; equivalência V30 f080 parcial declarada; ainda prateleira fundida/peitos menores que o V30 |
 | corpo unificado v5 (negativo) | `~/workspace/scratch/corpo-unificado-v5-2026-12-14/` | veredito negativo: não convergiu, não é entrega/avanço, não integrar; peito H10–H12 fora deste GLB; dial/D2 não decididos |
+| pacote decisão v9 | `~/workspace/scratch/pacote-decisao-v9-2026-12-14/` | índice mestre v5+v6+L+v8+v9 + 4 folhas (H16 topo/vinco, barriga v6, mãos v13, boca/blow v14), recortes 50/50 pixel-idênticos; INDICE sha256 `03882932462390f97abad9d0916aca214c651115789267f1e4b9f5895946b09f`; folhas por hash no manifesto (H16 `6fcad7806880fc0ecdd3ca9c8deeb822e78097d8e00893bfc9bfae0d34de07d3`, barriga `438d62f70e36be98d75158665064d751acf472ec527b38c267e2b30c24d628fa`, mãos `9e5486899e343af94e1c6b62efa2609774e99c1719068d85802c3a469128dcb0`, boca `f95f3154744b65366288dc8cf6bf52f20e2e3d47a9a0d83b3de7412efff4cf89`); H16 aguarda Lucas; nenhuma dose/caminho recomendado/presumido/integrado |
+| questionário Lucas v10 Q19–Q22 | `~/workspace/scratch/decisoes-lucas-v10-2026-12-14/` | adendo ao v8 (Q1–Q15) e v9 (Q16–Q18) sem reabrir: Q19 H16, Q20 barriga v6, Q21 mãos v13, Q22 boca/blow v14; INDICE sha256 `afc26ce4ffff3533659032668e7056ddb48611fb45558dd0dc749204d1f7c3cf`; folha 1 página sha256 `ab0b76393b6b40bbf86e6613b29e1022e1fd8f281ed0ba6bde1313815ccc17d8` (PNG fora, hash no manifesto); nenhuma opção recomendada/presumida/integrada |
 
 Hide normativo declarado nos relatórios: somente
 `dress_001*` + `panties_001*`, nunca `body_010*` no normativo
@@ -76,6 +91,8 @@ foi alterado para PASS.
   ~14 MB cada): dose/força não decididas; hashes nos manifestos.
 - Folhas PNG (1,2–4,8 MB, várias com frame V30): tamanho e
   copyright além do necessário; referenciadas por hash/caminho.
+  Idem folhas v9/v10 e os `index.html` regeneráveis pelos geradores
+  arquivados (`make_pacote_v9.py`, `make_decisoes_v10.py`).
 - Renders soltos, caches `.npz`, dumps JSON grandes, logs: 
   regeneráveis a partir das receitas/scripts arquivados.
 - Reshape cancelado pelo Lucas e qualquer integração no jogo:
