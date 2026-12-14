@@ -1,0 +1,22 @@
+{
+ "quando_unix": 1797274561,
+ "metodo": "snapshot unico /proc/*/exe + loadavg; sem polling/sleep",
+ "godot_vivos": 6,
+ "godot_cwds_amostra": [
+  "/home/hatch/workspace/scratch/nadegas-costura-v15-2026-12-14/game15",
+  "/home/hatch/workspace/scratch/peca-pelve-v15-2026-12-14/game",
+  "/home/hatch/workspace/scratch/perna-titjob-aplicacao-v3-2026-12-14/proj",
+  "/home/hatch/workspace/scratch/perna-titjob-v3-2026-12-14/import_proj",
+  "/home/hatch/workspace/scratch/rosto-prioridade-v3-2026-12-14/proj",
+  "/home/hatch/workspace/scratch/saia-v6-2026-12-14/proj"
+ ],
+ "loadavg": [
+  17.84,
+  10.05,
+  5.79
+ ],
+ "ncpu": 4,
+ "criterio_janela_livre": "0 Godot e load1 <= ncpu",
+ "janela_exclusiva_livre": false,
+ "decisao": "NAO executar: preparo offline/auditoria; C2 180 e passe ID pendentes"
+}
