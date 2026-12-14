@@ -1,0 +1,11 @@
+{
+ "decisao_lucas": [
+  "dose P3long5 x P3long10",
+  "cauda 0/0,5/1",
+  "via: mix+externos acompanhando x tornozelo/quadril",
+  "stack/rotula/legfix/comp"
+ ],
+ "se_mix": "integrar dict mix + ext_dy (peca/maos sobem dy) juntos; F5 dy=7,86mm F10 dy=30,13mm",
+ "se_tor_quad": "integrar dict tor/quad/quadtor/quad75tor da aplicacao-v5; externos fixos; F10 sem via tornozelo puro",
+ "diamante": "frente pelve (geometria/desenho externo autorado centro), fora desta decisao"
+}
