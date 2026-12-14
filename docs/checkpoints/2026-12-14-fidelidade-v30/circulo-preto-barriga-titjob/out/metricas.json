@@ -1,0 +1,132 @@
+{
+ "clausula": "Validacao SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do video ou declarar sem equivalente direto; print isolado nao basta; portao max_local; Lucas/PC/S25 portao final.",
+ "gate_max_local": 0.3,
+ "variantes": {
+  "base": {
+   "frontal": {
+    "lum_mediana_pele": 211.4,
+    "lum_min": 41.6,
+    "px_escuros": 2178
+   },
+   "barriga": {
+    "lum_mediana_pele": 219.6,
+    "lum_min": 96.5,
+    "px_escuros": 6438
+   },
+   "max_local_frontal_vs_base": 0.0,
+   "max_local_barriga_vs_base": 0.0
+  },
+  "com_sombra": {
+   "frontal": {
+    "lum_mediana_pele": 253.1,
+    "lum_min": 41.6,
+    "px_escuros": 2680
+   },
+   "barriga": {
+    "lum_mediana_pele": 253.4,
+    "lum_min": 96.5,
+    "px_escuros": 11713
+   },
+   "max_local_frontal_vs_base": 0.2371,
+   "max_local_barriga_vs_base": 0.2455
+  },
+  "shelf0": {
+   "frontal": {
+    "lum_mediana_pele": 210.4,
+    "lum_min": 41.6,
+    "px_escuros": 2109
+   },
+   "barriga": {
+    "lum_mediana_pele": 219.5,
+    "lum_min": 96.5,
+    "px_escuros": 6892
+   },
+   "max_local_frontal_vs_base": 0.1695,
+   "max_local_barriga_vs_base": 0.3699
+  },
+  "morph_torso0": {
+   "frontal": {
+    "lum_mediana_pele": 211.3,
+    "lum_min": 41.6,
+    "px_escuros": 2102
+   },
+   "barriga": {
+    "lum_mediana_pele": 219.5,
+    "lum_min": 96.5,
+    "px_escuros": 6339
+   },
+   "max_local_frontal_vs_base": 0.0901,
+   "max_local_barriga_vs_base": 0.2823
+  },
+  "morphs0": {
+   "frontal": {
+    "lum_mediana_pele": 211.3,
+    "lum_min": 41.6,
+    "px_escuros": 2102
+   },
+   "barriga": {
+    "lum_mediana_pele": 219.5,
+    "lum_min": 96.5,
+    "px_escuros": 6339
+   },
+   "max_local_frontal_vs_base": 0.1083,
+   "max_local_barriga_vs_base": 0.2926
+  },
+  "sem_shader": {
+   "frontal": {
+    "lum_mediana_pele": 211.4,
+    "lum_min": 41.6,
+    "px_escuros": 1684
+   },
+   "barriga": {
+    "lum_mediana_pele": 219.5,
+    "lum_min": 96.5,
+    "px_escuros": 5558
+   },
+   "max_local_frontal_vs_base": 0.1743,
+   "max_local_barriga_vs_base": 0.3727
+  },
+  "sem_subdiv": {
+   "frontal": {
+    "lum_mediana_pele": 211.4,
+    "lum_min": 41.6,
+    "px_escuros": 2151
+   },
+   "barriga": {
+    "lum_mediana_pele": 219.6,
+    "lum_min": 96.5,
+    "px_escuros": 6411
+   },
+   "max_local_frontal_vs_base": 0.0415,
+   "max_local_barriga_vs_base": 0.0503
+  },
+  "ambiente_so": {
+   "frontal": {
+    "lum_mediana_pele": 160.8,
+    "lum_min": 41.6,
+    "px_escuros": 0
+   },
+   "barriga": {
+    "lum_mediana_pele": 160.8,
+    "lum_min": 89.0,
+    "px_escuros": 38
+   },
+   "max_local_frontal_vs_base": 0.2758,
+   "max_local_barriga_vs_base": 0.2775
+  },
+  "diag_sem_body010": {
+   "frontal": {
+    "lum_mediana_pele": 211.3,
+    "lum_min": 41.6,
+    "px_escuros": 2093
+   },
+   "barriga": {
+    "lum_mediana_pele": 219.6,
+    "lum_min": 147.3,
+    "px_escuros": 6400
+   },
+   "max_local_frontal_vs_base": 0.7928,
+   "max_local_barriga_vs_base": 0.8353
+  }
+ }
+}

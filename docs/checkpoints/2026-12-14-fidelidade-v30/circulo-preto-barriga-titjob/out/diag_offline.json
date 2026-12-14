@@ -1,0 +1,214 @@
+{
+ "pergunta_lucas": "2026-12-14 13:45 BRT: circulo preto na frente da barriga na pose titjob",
+ "candidato_visual": "mancha circular escura difusa no centro da barriga, abaixo das maos, nas frontais squeeze v25/v26 (folha_v26_parte3 frontal D1; parte2 maos)",
+ "stats_barriga_frontal": {
+  "squeeze_v26_OFF_frontal (sem peca/maos dele, dose0)": {
+   "size": [
+    720,
+    960
+   ],
+   "box_px": [
+    273,
+    499,
+    446,
+    691
+   ],
+   "lum_mediana_pele": 215.7,
+   "lum_min": 41.6,
+   "px_escuros": 6894,
+   "bbox_escuros_no_crop": [
+    0,
+    0,
+    172,
+    177
+   ]
+  },
+  "squeeze_v26_CONTACT_frontal": {
+   "size": [
+    720,
+    960
+   ],
+   "box_px": [
+    273,
+    499,
+    446,
+    691
+   ],
+   "lum_mediana_pele": 215.6,
+   "lum_min": 41.6,
+   "px_escuros": 6834,
+   "bbox_escuros_no_crop": [
+    0,
+    0,
+    172,
+    177
+   ]
+  },
+  "squeeze_v26_SQUEEZE_frontal": {
+   "size": [
+    720,
+    960
+   ],
+   "box_px": [
+    273,
+    499,
+    446,
+    691
+   ],
+   "lum_mediana_pele": 215.3,
+   "lum_min": 41.6,
+   "px_escuros": 6872,
+   "bbox_escuros_no_crop": [
+    0,
+    0,
+    172,
+    177
+   ]
+  }
+ },
+ "pele_cage_glb": [
+  {
+   "mesh": 3,
+   "nome": "body.011_nova",
+   "prim": 0,
+   "material": "skin.001",
+   "attrs": [
+    "JOINTS_0",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "WEIGHTS_0"
+   ],
+   "targets": [
+    "corr_breast_titjob_l",
+    "corr_breast_titjob_r",
+    "corr_torso_titjob",
+    "corr_hip_flex_ass",
+    "corr_hip_flex_ride"
+   ],
+   "baseColor": [
+    0.704060971736908,
+    0.46724700927734375,
+    0.30644598603248596,
+    1
+   ],
+   "tex": false
+  },
+  {
+   "mesh": 7,
+   "nome": "head.002",
+   "prim": 0,
+   "material": "skin.face.003",
+   "attrs": [
+    "JOINTS_0",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "WEIGHTS_0"
+   ],
+   "targets": null,
+   "baseColor": [
+    0.7040610909461975,
+    0.4672467112541199,
+    0.30644574761390686,
+    1
+   ],
+   "tex": false
+  },
+  {
+   "mesh": 7,
+   "nome": "head.002",
+   "prim": 8,
+   "material": "skin.lips",
+   "attrs": [
+    "JOINTS_0",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "WEIGHTS_0"
+   ],
+   "targets": null,
+   "baseColor": [
+    0.704060971736908,
+    0.46724700927734375,
+    0.30644598603248596,
+    1
+   ],
+   "tex": false
+  },
+  {
+   "mesh": 7,
+   "nome": "head.002",
+   "prim": 9,
+   "material": "skin.face.002",
+   "attrs": [
+    "JOINTS_0",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "WEIGHTS_0"
+   ],
+   "targets": null,
+   "baseColor": null,
+   "tex": true
+  },
+  {
+   "mesh": 7,
+   "nome": "head.002",
+   "prim": 11,
+   "material": "skin.face.004",
+   "attrs": [
+    "JOINTS_0",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "WEIGHTS_0"
+   ],
+   "targets": null,
+   "baseColor": [
+    0.704060971736908,
+    0.46724700927734375,
+    0.30644598603248596,
+    1
+   ],
+   "tex": false
+  },
+  {
+   "mesh": 22,
+   "nome": "dress.001_torso",
+   "prim": 2,
+   "material": "skin.001",
+   "attrs": [
+    "JOINTS_0",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "WEIGHTS_0"
+   ],
+   "targets": [
+    "corr_torso_titjob"
+   ],
+   "baseColor": [
+    0.704060971736908,
+    0.46724700927734375,
+    0.30644598603248596,
+    1
+   ],
+   "tex": false
+  }
+ ],
+ "imagens_glb": [
+  "emit_eye_white_002",
+  "emit_eyelashes_002",
+  "emit_skin_face_002",
+  "emit_eyes_002"
+ ],
+ "conclusoes_offline": [
+  "mancha presente no OFF (peca e maos dele ocultas, indent dose 0): nao e sombra da peca/maos dele nem AO do shader squeeze (dose0 => ao=0)",
+  "pele body.011 prim unica skin.001 sem textura e sem COLOR_0 no cage: nao e textura/decal/vertex-color",
+  "restam: sombreamento de geometria/normais (dent do umbigo/morph corr_torso_titjob), termo belly do shelf no shader (shelf_amount>0 mesmo no OFF), sombra da key (maos/braços dela, casaco body.010, seios), ou combinacao",
+  "barriga v8 zD/zE: disco palido do patch umbigo eliminado; fenda menor/clara - objeto diferente da mancha escura do squeeze (bases diferentes, nao empilhar)",
+  "unificado v10 titjob torso: sem mancha equivalente visivel (maos dela cobrem centro; base com sulco/COLOR_0)"
+ ],
+ "teste_decisivo_render": "DIAG rotulado mesma camera/pose: baseline x sem-sombra-key x shelf0 x morph_torso0 x sem-shader x ambiente-so x DIAG sem body.010"
+}

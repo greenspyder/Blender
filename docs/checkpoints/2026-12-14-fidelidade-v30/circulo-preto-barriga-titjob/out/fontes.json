@@ -1,0 +1,70 @@
+{
+ "fontes": {
+  "BRIEF.json": {
+   "path": "/home/hatch/workspace/scratch/circulo-preto-barriga-titjob-2026-12-14/BRIEF.json",
+   "sha256": "6f030cb0a66092f92cf99f0abbb8b90355181f66c71da77ad6c90200c4ae338b",
+   "bytes": 788
+  },
+  "cage.glb (copia local)": {
+   "path": "/home/hatch/workspace/scratch/circulo-preto-barriga-titjob-2026-12-14/proj/cage.glb",
+   "sha256": "5d7bb3dd6a8bc3b2be8039f0752f485b3040c244ad47f5b708a1528229a41e62",
+   "bytes": 13653144
+  },
+  "depoisB.json (copia local)": {
+   "path": "/home/hatch/workspace/scratch/circulo-preto-barriga-titjob-2026-12-14/proj/dicts/depoisB.json",
+   "sha256": "378588aa47698b3217941d621a2504b1e728fdf560f5d8b69532141c1e41b29a",
+   "bytes": 125138
+  },
+  "squeeze_v26.gdshader (copia local)": {
+   "path": "/home/hatch/workspace/scratch/circulo-preto-barriga-titjob-2026-12-14/proj/squeeze_v26.gdshader",
+   "sha256": "f5f98ded4b045e751f33f7a02f0ab61893419c7ce988f0c9694449500d771847",
+   "bytes": 9507
+  },
+  "barriga_v8_RELATORIO": {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v8-2026-12-14/RELATORIO.md",
+   "sha256": "8cc21d8b60abe4032859fd6478005bf87c1fa27a5daf96b4f5899c2170ebff85",
+   "bytes": 10682
+  },
+  "barriga_v8_folha_zoom": {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v8-2026-12-14/sheets/folha_zoom_umbigo_v8.png",
+   "sha256": "4e34e369aff9d45cc03e7a2687e7be0d67bc75925cb8979c46ac792189e950b9",
+   "bytes": 321868
+  },
+  "squeeze_v26_folha_parte1": {
+   "path": "/home/hatch/workspace/scratch/titjob-squeeze-v26-2026-12-14/folha_v26_parte1.png",
+   "sha256": "c1203c270f4d36461d14d77dac3d57a1fdbc6bf01616462a615a303ba8795c81",
+   "bytes": 969027
+  },
+  "squeeze_v26_folha_parte3": {
+   "path": "/home/hatch/workspace/scratch/titjob-squeeze-v26-2026-12-14/folha_v26_parte3.png",
+   "sha256": "d8fabf162161bdf6c613f2b6f30f534e8b3468214332250664c25598f340b0a0",
+   "bytes": 1028350
+  },
+  "squeeze_v26_OFF_frontal": {
+   "path": "/home/hatch/workspace/scratch/titjob-squeeze-v26-2026-12-14/renders/v26_OFF_frontal.png",
+   "sha256": "0aa331e337ffb1c5925ffb5776f84e522777b871d9cae4e16f618c43944379be",
+   "bytes": 211850
+  },
+  "squeeze_v26_SQUEEZE_frontal": {
+   "path": "/home/hatch/workspace/scratch/titjob-squeeze-v26-2026-12-14/renders/v26_SQUEEZE_frontal.png",
+   "sha256": "3abaa0a33d5ba6c822f23d6647e1eef18bee0e8d21dafeb480207117862a0266",
+   "bytes": 221688
+  },
+  "unif_v10_folha_titjob": {
+   "path": "/home/hatch/workspace/scratch/corpo-unificado-v10-2026-12-14/sheets/folha_titjob_v10.png",
+   "sha256": "80f1e48d94c6f98e238d7000cd96ed47d18138ad72911e5ac6c908c7491200a3",
+   "bytes": 851301
+  },
+  "v30_f080": {
+   "path": "/home/hatch/workspace/scratch/circulo-preto-barriga-titjob-2026-12-14/v30_f080.png",
+   "sha256": "d8b89d76e4b00a18963a95f2c4efeab16faa80337726de284ecf2ff2a00d211b",
+   "bytes": 452409
+  },
+  "v30_f083": {
+   "path": "/home/hatch/workspace/scratch/circulo-preto-barriga-titjob-2026-12-14/v30_f083.png",
+   "sha256": "2374998f5fbcce7aa08f721078db7b46dc55f555c51e48486d8d23e985d919ff",
+   "bytes": 471543
+  }
+ },
+ "nota": "barriga v9/unificado v11 em curso no disco: nao sao fonte fechada, nao empilhar GLB"
+}

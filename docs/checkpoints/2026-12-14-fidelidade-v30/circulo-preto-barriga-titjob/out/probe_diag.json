@@ -1,0 +1,187 @@
+{
+	"base": "cage 5d7bb3dd depoisB corr0.400/0.400/0.699 subdiv shader v26 OFF luzes v26; sem peca/maos dele/cap/pose bracos dela",
+	"hide_normativo": "somente dress.001*+panties.001*; body.010 so diag_sem_body010 rotulado DIAG",
+	"variantes": [
+		{
+			"applied": 931,
+			"cfg": "{  }",
+			"hidden": [
+				"dress_001",
+				"panties_001",
+				"dress_001_hip_ass",
+				"dress_001_hip_ride",
+				"dress_001_torso",
+				"dress_001_breast_l_x_torso",
+				"dress_001_breast_r_x_torso",
+				"dress_001_hip_ass_x_hip_ride",
+				"dress_001_torso_x_hip_ass",
+				"dress_001_torso_x_hip_ride",
+				"dress_001_torso_x_hip_ass_x_hip_ride"
+			],
+			"morphs": "{ \"corr_breast_titjob_l\": 0.4, \"corr_breast_titjob_r\": 0.4, \"corr_torso_titjob\": 0.699 }",
+			"nome": "base"
+		},
+		{
+			"applied": 931,
+			"cfg": "{ \"com_sombra\": true }",
+			"hidden": [
+				"dress_001",
+				"panties_001",
+				"dress_001_hip_ass",
+				"dress_001_hip_ride",
+				"dress_001_torso",
+				"dress_001_breast_l_x_torso",
+				"dress_001_breast_r_x_torso",
+				"dress_001_hip_ass_x_hip_ride",
+				"dress_001_torso_x_hip_ass",
+				"dress_001_torso_x_hip_ride",
+				"dress_001_torso_x_hip_ass_x_hip_ride"
+			],
+			"morphs": "{ \"corr_breast_titjob_l\": 0.4, \"corr_breast_titjob_r\": 0.4, \"corr_torso_titjob\": 0.699 }",
+			"nome": "com_sombra"
+		},
+		{
+			"applied": 931,
+			"cfg": "{ \"shelf0\": true }",
+			"hidden": [
+				"dress_001",
+				"panties_001",
+				"dress_001_hip_ass",
+				"dress_001_hip_ride",
+				"dress_001_torso",
+				"dress_001_breast_l_x_torso",
+				"dress_001_breast_r_x_torso",
+				"dress_001_hip_ass_x_hip_ride",
+				"dress_001_torso_x_hip_ass",
+				"dress_001_torso_x_hip_ride",
+				"dress_001_torso_x_hip_ass_x_hip_ride"
+			],
+			"morphs": "{ \"corr_breast_titjob_l\": 0.4, \"corr_breast_titjob_r\": 0.4, \"corr_torso_titjob\": 0.699 }",
+			"nome": "shelf0"
+		},
+		{
+			"applied": 931,
+			"cfg": "{ \"morph_torso0\": true }",
+			"hidden": [
+				"dress_001",
+				"panties_001",
+				"dress_001_hip_ass",
+				"dress_001_hip_ride",
+				"dress_001_torso",
+				"dress_001_breast_l_x_torso",
+				"dress_001_breast_r_x_torso",
+				"dress_001_hip_ass_x_hip_ride",
+				"dress_001_torso_x_hip_ass",
+				"dress_001_torso_x_hip_ride",
+				"dress_001_torso_x_hip_ass_x_hip_ride"
+			],
+			"morphs": "{ \"corr_breast_titjob_l\": 0.4, \"corr_breast_titjob_r\": 0.4, \"corr_torso_titjob\": 0.0 }",
+			"nome": "morph_torso0"
+		},
+		{
+			"applied": 931,
+			"cfg": "{ \"morphs0\": true }",
+			"hidden": [
+				"dress_001",
+				"panties_001",
+				"dress_001_hip_ass",
+				"dress_001_hip_ride",
+				"dress_001_torso",
+				"dress_001_breast_l_x_torso",
+				"dress_001_breast_r_x_torso",
+				"dress_001_hip_ass_x_hip_ride",
+				"dress_001_torso_x_hip_ass",
+				"dress_001_torso_x_hip_ride",
+				"dress_001_torso_x_hip_ass_x_hip_ride"
+			],
+			"morphs": "{ \"corr_breast_titjob_l\": 0.0, \"corr_breast_titjob_r\": 0.0, \"corr_torso_titjob\": 0.0 }",
+			"nome": "morphs0"
+		},
+		{
+			"applied": 931,
+			"cfg": "{ \"sem_shader\": true }",
+			"hidden": [
+				"dress_001",
+				"panties_001",
+				"dress_001_hip_ass",
+				"dress_001_hip_ride",
+				"dress_001_torso",
+				"dress_001_breast_l_x_torso",
+				"dress_001_breast_r_x_torso",
+				"dress_001_hip_ass_x_hip_ride",
+				"dress_001_torso_x_hip_ass",
+				"dress_001_torso_x_hip_ride",
+				"dress_001_torso_x_hip_ass_x_hip_ride"
+			],
+			"morphs": "{ \"corr_breast_titjob_l\": 0.4, \"corr_breast_titjob_r\": 0.4, \"corr_torso_titjob\": 0.699 }",
+			"nome": "sem_shader"
+		},
+		{
+			"applied": 931,
+			"cfg": "{ \"subdiv\": false }",
+			"hidden": [
+				"dress_001",
+				"panties_001",
+				"dress_001_hip_ass",
+				"dress_001_hip_ride",
+				"dress_001_torso",
+				"dress_001_breast_l_x_torso",
+				"dress_001_breast_r_x_torso",
+				"dress_001_hip_ass_x_hip_ride",
+				"dress_001_torso_x_hip_ass",
+				"dress_001_torso_x_hip_ride",
+				"dress_001_torso_x_hip_ass_x_hip_ride"
+			],
+			"morphs": "{ \"corr_breast_titjob_l\": 0.4, \"corr_breast_titjob_r\": 0.4, \"corr_torso_titjob\": 0.699 }",
+			"nome": "sem_subdiv"
+		},
+		{
+			"applied": 931,
+			"cfg": "{ \"ambiente_so\": true }",
+			"hidden": [
+				"dress_001",
+				"panties_001",
+				"dress_001_hip_ass",
+				"dress_001_hip_ride",
+				"dress_001_torso",
+				"dress_001_breast_l_x_torso",
+				"dress_001_breast_r_x_torso",
+				"dress_001_hip_ass_x_hip_ride",
+				"dress_001_torso_x_hip_ass",
+				"dress_001_torso_x_hip_ride",
+				"dress_001_torso_x_hip_ass_x_hip_ride"
+			],
+			"morphs": "{ \"corr_breast_titjob_l\": 0.4, \"corr_breast_titjob_r\": 0.4, \"corr_torso_titjob\": 0.699 }",
+			"nome": "ambiente_so"
+		},
+		{
+			"applied": 931,
+			"cfg": "{ \"diag_sem_body010\": true }",
+			"hidden": [
+				"body_010 (DIAG)",
+				"dress_001",
+				"panties_001",
+				"body_010_breast_l (DIAG)",
+				"body_010_breast_r (DIAG)",
+				"body_010_hip_ass (DIAG)",
+				"body_010_torso (DIAG)",
+				"body_010_breast_l_x_torso (DIAG)",
+				"body_010_breast_r_x_torso (DIAG)",
+				"body_010_hip_ass_x_hip_ride (DIAG)",
+				"body_010_torso_x_hip_ass (DIAG)",
+				"body_010_torso_x_hip_ass_x_hip_ride (DIAG)",
+				"dress_001_hip_ass",
+				"dress_001_hip_ride",
+				"dress_001_torso",
+				"dress_001_breast_l_x_torso",
+				"dress_001_breast_r_x_torso",
+				"dress_001_hip_ass_x_hip_ride",
+				"dress_001_torso_x_hip_ass",
+				"dress_001_torso_x_hip_ride",
+				"dress_001_torso_x_hip_ass_x_hip_ride"
+			],
+			"morphs": "{ \"corr_breast_titjob_l\": 0.4, \"corr_breast_titjob_r\": 0.4, \"corr_torso_titjob\": 0.699 }",
+			"nome": "diag_sem_body010"
+		}
+	]
+}
