@@ -1,0 +1,21 @@
+{
+ "quando_unix": 1797275278,
+ "metodo": "snapshot unico /proc/*/exe + loadavg no mesmo instante; sem polling/sleep",
+ "godot_vivos": 5,
+ "godot_cwds_amostra": [
+  "/home/hatch/workspace/scratch/boca-blow-v18-2026-12-14/proj",
+  "/home/hatch/workspace/scratch/nadegas-costura-v16-2026-12-14/game16",
+  "/home/hatch/workspace/scratch/peca-pelve-v16-2026-12-14/game",
+  "/home/hatch/workspace/scratch/rosto-prioridade-v3-2026-12-14/proj",
+  "/home/hatch/workspace/scratch/saia-v6-2026-12-14/proj"
+ ],
+ "loadavg": [
+  16.29,
+  15.51,
+  10.69
+ ],
+ "ncpu": 4,
+ "criterio_janela_livre": "0 Godot e load1 <= ncpu",
+ "janela_exclusiva_livre": false,
+ "decisao": "NAO executar: preparo offline/auditoria; C2 180 e passe ID pendentes"
+}

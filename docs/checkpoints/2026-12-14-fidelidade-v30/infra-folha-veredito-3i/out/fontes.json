@@ -1,0 +1,24 @@
+{
+ "base_3h_sha256": {
+  "BRIEF.json": "1a0c40965c3d9f0b65f9468bbbc370343d6eb9f8f8f8f345709b34b9ec3931bd",
+  "front.json": "d31b5649bc168bd04e2ec6a5f9f54169b205bd7b7537eaf66645aa88a81c4101",
+  "checkpoint.json": "3be1d271475d7eecbde2f456c4cdf64e80712930abb9e1baf3b704c424eceede",
+  "DONE": "9c527a131bc1d1b09cde330d45ea619ca2f0e1f923decbd069a9e709eea4460a",
+  "RELATORIO.md": "ffdf92e50a43d1d27ea8f236f4260e08557588ac18ed3c26b0d405f022230fd5",
+  "MANIFESTO.json": "b2a4d2c84da801a73885a7106a3f2322b1bbd536f0951459942635e9ce403df1",
+  "README.md": "6e094d0611ec05a8dfb370d376ea11d5ba133d741569d7a24a784be8f577a464",
+  "RECEITA_JANELA_EXCLUSIVA.md": "adc27c31f359e961a806cb860ed9ee6f44c8632692275b22c302cf3efb20ce95"
+ },
+ "manifesto_3h": {
+  "arquivos": 21,
+  "integros": 21
+ },
+ "scripts_herdados_3h_sha256_conferidos_nao_executados": {
+  "scripts/passo_fontes.py": "d34865ebf3dd6617c3e80edcaa312f126226e032a72db09f29374e63112856f3",
+  "scripts/passo_auditoria_delta.py": "227142d33d265a07dedeeee0242750de3b4a67ef2ad4f9223c8dbf5ee51a993b",
+  "scripts/passo_testes.py": "21d468e2b480ca61429de27f23f385da02f213c6d9809b70998677e10026cc0b",
+  "scripts/passo_manifesto.py": "8ac6a3aac84e6b995dac8df8f92999812224e22139175dea5544813a7d5c2d41"
+ },
+ "executor_3d_sha256": "3b1f72387c034c145186eff7b9cedfcbc7a0791ed61a465f102befc3295c2b2d",
+ "reutilizacao": "metodo 3h adaptado em scripts proprios 3i; executor guardado 3d reusado como esta, sem fork/copia; scripts herdados 3h nao executados"
+}
