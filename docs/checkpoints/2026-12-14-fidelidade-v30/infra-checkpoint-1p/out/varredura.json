@@ -1,0 +1,1317 @@
+{
+ "raiz": "/home/hatch/workspace/scratch",
+ "total_dirs": 809,
+ "contagem": {
+  "sem_checkpoint": 756,
+  "adocao_valida": 53
+ },
+ "baseline_1o": {
+  "total_dirs": 806,
+  "contagem": {
+   "sem_checkpoint": 756,
+   "adocao_valida": 50
+  },
+  "validador_ok": 50,
+  "validador_alvos": 50,
+  "front_apos_1g": {
+   "n": 31,
+   "contagem": {
+    "adocao_valida": 31
+   },
+   "geradores_brief": {
+    "gerar_frente/3 (1g identidade-origem)": 26,
+    "gerar_frente/2 (1e brief-schema)": 2,
+    "(sem campo gerador)": 3
+   },
+   "dirs": [
+    "boca-blow-v17-2026-12-14",
+    "circulo-preto-barriga-titjob-2026-12-14",
+    "decisoes-lucas-v16-2026-12-14",
+    "decisoes-lucas-v17-2026-12-14",
+    "infra-checkpoint-adocao-v3-1j-2026-12-14",
+    "infra-checkpoint-auditoria-1m-2026-12-14",
+    "infra-checkpoint-auditoria-1n-2026-12-14",
+    "infra-checkpoint-auditoria-1o-2026-12-14",
+    "infra-checkpoint-decisao-destino-1k-2026-12-14",
+    "infra-checkpoint-ensaio-destino-1l-2026-12-14",
+    "infra-checkpoint-inventario-v3-2026-12-14",
+    "infra-checkpoint-kit-v3-adocao-2026-12-14",
+    "infra-folha-veredito-id-3b-2026-12-14",
+    "infra-folha-veredito-id-3c-2026-12-14",
+    "infra-render-slot-ack-2h-2026-12-14",
+    "infra-render-slot-adocao-2e-2026-12-14",
+    "infra-render-slot-ensaio-2f-2026-12-14",
+    "infra-render-slot-exclusivo-2026-12-14",
+    "infra-render-slot-rollback-fencing-2g-2026-12-14",
+    "maos-v16-2026-12-14",
+    "pacote-decisao-v15-2026-12-14",
+    "pacote-decisao-v16-2026-12-14",
+    "panties-pele-v11-2026-12-14",
+    "peca-pelve-v13-2026-12-14",
+    "pelve-v13-2026-12-14",
+    "pelve-v14-2026-12-14",
+    "perna-titjob-aplicacao-2026-12-14",
+    "perna-titjob-prioridade-2026-12-14",
+    "saia-v6-2026-12-14",
+    "titjob-bracos-v6-2026-12-14",
+    "titjob-squeeze-v27-2026-12-14"
+   ],
+   "v3": [
+    "boca-blow-v17-2026-12-14",
+    "circulo-preto-barriga-titjob-2026-12-14",
+    "decisoes-lucas-v16-2026-12-14",
+    "decisoes-lucas-v17-2026-12-14",
+    "infra-checkpoint-adocao-v3-1j-2026-12-14",
+    "infra-checkpoint-auditoria-1m-2026-12-14",
+    "infra-checkpoint-auditoria-1n-2026-12-14",
+    "infra-checkpoint-auditoria-1o-2026-12-14",
+    "infra-checkpoint-decisao-destino-1k-2026-12-14",
+    "infra-checkpoint-ensaio-destino-1l-2026-12-14",
+    "infra-checkpoint-inventario-v3-2026-12-14",
+    "infra-checkpoint-kit-v3-adocao-2026-12-14",
+    "infra-folha-veredito-id-3c-2026-12-14",
+    "infra-render-slot-ack-2h-2026-12-14",
+    "infra-render-slot-adocao-2e-2026-12-14",
+    "infra-render-slot-ensaio-2f-2026-12-14",
+    "infra-render-slot-exclusivo-2026-12-14",
+    "infra-render-slot-rollback-fencing-2g-2026-12-14",
+    "maos-v16-2026-12-14",
+    "pacote-decisao-v15-2026-12-14",
+    "pacote-decisao-v16-2026-12-14",
+    "panties-pele-v11-2026-12-14",
+    "peca-pelve-v13-2026-12-14",
+    "pelve-v14-2026-12-14",
+    "perna-titjob-aplicacao-2026-12-14",
+    "titjob-squeeze-v27-2026-12-14"
+   ],
+   "v2": [
+    "infra-folha-veredito-id-3b-2026-12-14",
+    "saia-v6-2026-12-14"
+   ],
+   "sem_marcador": [
+    "pelve-v13-2026-12-14",
+    "perna-titjob-prioridade-2026-12-14",
+    "titjob-bracos-v6-2026-12-14"
+   ]
+  },
+  "saude": {
+   "done": 28,
+   "em_andamento": 22,
+   "manuais_pendentes": 39
+  }
+ },
+ "delta_vs_1o": {
+  "total_dirs": 3,
+  "adocao_valida": 3,
+  "sem_checkpoint": 0
+ },
+ "corte_1o_utc": "2026-12-14T17:27:02.369189+00:00",
+ "corte_1g_utc": "2026-12-14T16:42:37.463471+00:00",
+ "colisoes": [],
+ "orfaos": [],
+ "brief_sem_checkpoint": [],
+ "ids_duplicados": {},
+ "possiveis_forks_topo": [],
+ "validador_v3": {
+  "alvos": 53,
+  "ok": 53,
+  "ok_dirs": [
+   "barriga-umbigo-v9-2026-12-14",
+   "boca-blow-v17-2026-12-14",
+   "cabelo-depois17-2026-12-14",
+   "circulo-preto-barriga-titjob-2026-12-14",
+   "corpo-unificado-v11-2026-12-14",
+   "decisoes-lucas-v15-2026-12-14",
+   "decisoes-lucas-v16-2026-12-14",
+   "decisoes-lucas-v17-2026-12-14",
+   "fluido-v26-2026-12-14",
+   "infra-checkpoint-adocao-2026-12-14",
+   "infra-checkpoint-adocao-v3-1j-2026-12-14",
+   "infra-checkpoint-auditoria-1m-2026-12-14",
+   "infra-checkpoint-auditoria-1n-2026-12-14",
+   "infra-checkpoint-auditoria-1o-2026-12-14",
+   "infra-checkpoint-auditoria-1p-2026-12-14",
+   "infra-checkpoint-auditoria-2026-12-14",
+   "infra-checkpoint-brief-schema-2026-12-14",
+   "infra-checkpoint-decisao-destino-1k-2026-12-14",
+   "infra-checkpoint-ensaio-destino-1l-2026-12-14",
+   "infra-checkpoint-frentes-2026-12-14",
+   "infra-checkpoint-identidade-origem-2026-12-14",
+   "infra-checkpoint-integracao-2026-12-14",
+   "infra-checkpoint-inventario-v3-2026-12-14",
+   "infra-checkpoint-kit-v2-adocao-2026-12-14",
+   "infra-checkpoint-kit-v3-adocao-2026-12-14",
+   "infra-folha-veredito-id-3b-2026-12-14",
+   "infra-folha-veredito-id-3c-2026-12-14",
+   "infra-render-medicao-2026-12-14",
+   "infra-render-ponte-watchdog-2026-12-14",
+   "infra-render-slot-ack-2h-2026-12-14",
+   "infra-render-slot-ack-2i-2026-12-14",
+   "infra-render-slot-adocao-2e-2026-12-14",
+   "infra-render-slot-ensaio-2f-2026-12-14",
+   "infra-render-slot-exclusivo-2026-12-14",
+   "infra-render-slot-rollback-fencing-2g-2026-12-14",
+   "maos-v16-2026-12-14",
+   "pacote-decisao-v14-2026-12-14",
+   "pacote-decisao-v15-2026-12-14",
+   "pacote-decisao-v16-2026-12-14",
+   "panties-pele-v11-2026-12-14",
+   "peca-pelve-v13-2026-12-14",
+   "pelve-v13-2026-12-14",
+   "pelve-v14-2026-12-14",
+   "perna-titjob-aplicacao-2026-12-14",
+   "perna-titjob-diagnostico-2026-12-14",
+   "perna-titjob-prioridade-2026-12-14",
+   "rosto-prioridade-2026-12-14",
+   "rosto-prioridade-v2-2026-12-14",
+   "saia-v6-2026-12-14",
+   "titjob-bracos-v6-2026-12-14",
+   "titjob-protoW-2026-12-14",
+   "titjob-squeeze-v26-2026-12-14",
+   "titjob-squeeze-v27-2026-12-14"
+  ],
+  "com_problemas": {},
+  "formatos_brief": {
+   "legado": 8,
+   "schema": 41,
+   "ausente": 4
+  },
+  "geradores_brief": {
+   "(sem campo gerador)": 20,
+   "gerar_frente/3 (1g identidade-origem)": 29,
+   "gerar_frente/2 (1e brief-schema)": 4
+  },
+  "nota": "auditoria v3: legado/ausente=aviso; 1o era ok 50/50 legado8/schema38/ausente4, marcador v3 1/1 adocoes novas desde 1n (20/20 janelas)"
+ },
+ "front_apos_1g": {
+  "n": 34,
+  "contagem": {
+   "adocao_valida": 34
+  },
+  "geradores_brief": {
+   "gerar_frente/3 (1g identidade-origem)": 29,
+   "gerar_frente/2 (1e brief-schema)": 2,
+   "(sem campo gerador)": 3
+  },
+  "dirs": [
+   "boca-blow-v17-2026-12-14",
+   "circulo-preto-barriga-titjob-2026-12-14",
+   "decisoes-lucas-v16-2026-12-14",
+   "decisoes-lucas-v17-2026-12-14",
+   "infra-checkpoint-adocao-v3-1j-2026-12-14",
+   "infra-checkpoint-auditoria-1m-2026-12-14",
+   "infra-checkpoint-auditoria-1n-2026-12-14",
+   "infra-checkpoint-auditoria-1o-2026-12-14",
+   "infra-checkpoint-auditoria-1p-2026-12-14",
+   "infra-checkpoint-decisao-destino-1k-2026-12-14",
+   "infra-checkpoint-ensaio-destino-1l-2026-12-14",
+   "infra-checkpoint-inventario-v3-2026-12-14",
+   "infra-checkpoint-kit-v3-adocao-2026-12-14",
+   "infra-folha-veredito-id-3b-2026-12-14",
+   "infra-folha-veredito-id-3c-2026-12-14",
+   "infra-render-slot-ack-2h-2026-12-14",
+   "infra-render-slot-ack-2i-2026-12-14",
+   "infra-render-slot-adocao-2e-2026-12-14",
+   "infra-render-slot-ensaio-2f-2026-12-14",
+   "infra-render-slot-exclusivo-2026-12-14",
+   "infra-render-slot-rollback-fencing-2g-2026-12-14",
+   "maos-v16-2026-12-14",
+   "pacote-decisao-v15-2026-12-14",
+   "pacote-decisao-v16-2026-12-14",
+   "panties-pele-v11-2026-12-14",
+   "peca-pelve-v13-2026-12-14",
+   "pelve-v13-2026-12-14",
+   "pelve-v14-2026-12-14",
+   "perna-titjob-aplicacao-2026-12-14",
+   "perna-titjob-prioridade-2026-12-14",
+   "rosto-prioridade-v2-2026-12-14",
+   "saia-v6-2026-12-14",
+   "titjob-bracos-v6-2026-12-14",
+   "titjob-squeeze-v27-2026-12-14"
+  ],
+  "v3": [
+   "boca-blow-v17-2026-12-14",
+   "circulo-preto-barriga-titjob-2026-12-14",
+   "decisoes-lucas-v16-2026-12-14",
+   "decisoes-lucas-v17-2026-12-14",
+   "infra-checkpoint-adocao-v3-1j-2026-12-14",
+   "infra-checkpoint-auditoria-1m-2026-12-14",
+   "infra-checkpoint-auditoria-1n-2026-12-14",
+   "infra-checkpoint-auditoria-1o-2026-12-14",
+   "infra-checkpoint-auditoria-1p-2026-12-14",
+   "infra-checkpoint-decisao-destino-1k-2026-12-14",
+   "infra-checkpoint-ensaio-destino-1l-2026-12-14",
+   "infra-checkpoint-inventario-v3-2026-12-14",
+   "infra-checkpoint-kit-v3-adocao-2026-12-14",
+   "infra-folha-veredito-id-3c-2026-12-14",
+   "infra-render-slot-ack-2h-2026-12-14",
+   "infra-render-slot-ack-2i-2026-12-14",
+   "infra-render-slot-adocao-2e-2026-12-14",
+   "infra-render-slot-ensaio-2f-2026-12-14",
+   "infra-render-slot-exclusivo-2026-12-14",
+   "infra-render-slot-rollback-fencing-2g-2026-12-14",
+   "maos-v16-2026-12-14",
+   "pacote-decisao-v15-2026-12-14",
+   "pacote-decisao-v16-2026-12-14",
+   "panties-pele-v11-2026-12-14",
+   "peca-pelve-v13-2026-12-14",
+   "pelve-v14-2026-12-14",
+   "perna-titjob-aplicacao-2026-12-14",
+   "rosto-prioridade-v2-2026-12-14",
+   "titjob-squeeze-v27-2026-12-14"
+  ],
+  "v2": [
+   "infra-folha-veredito-id-3b-2026-12-14",
+   "saia-v6-2026-12-14"
+  ],
+  "sem_marcador": [
+   "pelve-v13-2026-12-14",
+   "perna-titjob-prioridade-2026-12-14",
+   "titjob-bracos-v6-2026-12-14"
+  ]
+ },
+ "front_apos_1o": {
+  "n": 4,
+  "contagem": {
+   "adocao_valida": 4
+  },
+  "geradores_brief": {
+   "gerar_frente/3 (1g identidade-origem)": 4
+  },
+  "dirs": [
+   "circulo-preto-barriga-titjob-2026-12-14",
+   "infra-checkpoint-auditoria-1p-2026-12-14",
+   "infra-render-slot-ack-2i-2026-12-14",
+   "rosto-prioridade-v2-2026-12-14"
+  ],
+  "v3": [
+   "circulo-preto-barriga-titjob-2026-12-14",
+   "infra-checkpoint-auditoria-1p-2026-12-14",
+   "infra-render-slot-ack-2i-2026-12-14",
+   "rosto-prioridade-v2-2026-12-14"
+  ],
+  "v2": [],
+  "sem_marcador": []
+ },
+ "adocoes_novas_desde_1o": {
+  "n": 3,
+  "dirs": [
+   "infra-checkpoint-auditoria-1p-2026-12-14",
+   "infra-render-slot-ack-2i-2026-12-14",
+   "rosto-prioridade-v2-2026-12-14"
+  ],
+  "geradores_brief": {
+   "gerar_frente/3 (1g identidade-origem)": 3
+  },
+  "v3": [
+   "infra-checkpoint-auditoria-1p-2026-12-14",
+   "infra-render-slot-ack-2i-2026-12-14",
+   "rosto-prioridade-v2-2026-12-14"
+  ],
+  "v2": [],
+  "sem_marcador": [],
+  "sumidas_vs_1o": []
+ },
+ "avisos_nomeados": {
+  "barriga-umbigo-v9-2026-12-14": [
+   "brief_legado_mapeado: formato livre sem schema; nome='barriga-umbigo-v9' via front, objetivo via objetivos; somente leitura, ninguem migrado",
+   "brief_nome_legado_prefixo: 'barriga-umbigo-v9' ~ front_id='barriga-umbigo-v9-2026-12-14' (identidade = front_id)"
+  ],
+  "corpo-unificado-v11-2026-12-14": [
+   "brief_legado_mapeado: formato livre sem schema; nome='corpo-unificado-v11-2026-12-14' via front, objetivo via None; somente leitura, ninguem migrado",
+   "brief_legado_sem_objetivo_mapeavel: nenhum objetivo/objetivos/objetivo_* legivel"
+  ],
+  "decisoes-lucas-v15-2026-12-14": [
+   "brief_legado_mapeado: formato livre sem schema; nome='pacote v14 + questionário v15 (substituta)' via frente, objetivo via None; somente leitura, ninguem migrado",
+   "brief_legado_sem_objetivo_mapeavel: nenhum objetivo/objetivos/objetivo_* legivel",
+   "brief_nome_legado_descritivo: 'pacote v14 + questionário v15 (substituta)' nao e slug; identidade = front_id='decisoes-lucas-v15-2026-12-14'"
+  ],
+  "fluido-v26-2026-12-14": [
+   "brief_legado_mapeado: formato livre sem schema; nome='fluido-v26-2026-12-14' via front, objetivo via objetivo_v26; somente leitura, ninguem migrado"
+  ],
+  "infra-checkpoint-frentes-2026-12-14": [
+   "brief_ausente_legado: BRIEF.json ausente (pre-kit); identidade/objetivo vem do front.json; nao migrar a forca",
+   "biblioteca_origem: caminho declarado + sha256 + front_id conferem; ela E a origem, nao fork"
+  ],
+  "infra-checkpoint-integracao-2026-12-14": [
+   "brief_ausente_legado: BRIEF.json ausente (pre-kit); identidade/objetivo vem do front.json; nao migrar a forca"
+  ],
+  "infra-render-medicao-2026-12-14": [
+   "brief_legado_mapeado: formato livre sem schema; nome='infra-render-medicao-2026-12-14 (2b substituta)' via frente, objetivo via objetivo; somente leitura, ninguem migrado",
+   "brief_nome_legado_prefixo: 'infra-render-medicao-2026-12-14 (2b substituta)' ~ front_id='infra-render-medicao-2026-12-14' (identidade = front_id)"
+  ],
+  "infra-render-ponte-watchdog-2026-12-14": [
+   "brief_ausente_legado: BRIEF.json ausente (pre-kit); identidade/objetivo vem do front.json; nao migrar a forca"
+  ],
+  "pacote-decisao-v14-2026-12-14": [
+   "brief_legado_mapeado: formato livre sem schema; nome='pacote v14 + questionário v15 (substituta)' via frente, objetivo via None; somente leitura, ninguem migrado",
+   "brief_legado_sem_objetivo_mapeavel: nenhum objetivo/objetivos/objetivo_* legivel",
+   "brief_nome_legado_descritivo: 'pacote v14 + questionário v15 (substituta)' nao e slug; identidade = front_id='pacote-decisao-v14-2026-12-14'"
+  ],
+  "pelve-v13-2026-12-14": [
+   "brief_legado_mapeado: formato livre sem schema; nome='pelve-v13-2026-12-14' via front, objetivo via objetivo; somente leitura, ninguem migrado"
+  ],
+  "perna-titjob-prioridade-2026-12-14": [
+   "objetivo do BRIEF difere do params do front.json (params entram na chave: mudar refaz tudo)"
+  ],
+  "titjob-bracos-v6-2026-12-14": [
+   "brief_ausente_legado: BRIEF.json ausente (pre-kit); identidade/objetivo vem do front.json; nao migrar a forca"
+  ],
+  "titjob-squeeze-v26-2026-12-14": [
+   "brief_legado_mapeado: formato livre sem schema; nome='titjob-squeeze-v26-2026-12-14' via front, objetivo via objetivos; somente leitura, ninguem migrado"
+  ]
+ },
+ "itens_relevantes": [
+  {
+   "dir": "barriga-umbigo-v9-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "em_andamento(checkpoint) schema=ckpt-frentes/1 etapas=6 id=barriga-umbigo-v9-2026-12-14",
+   "eu": false,
+   "gerador_brief": null,
+   "dir_mtime_utc": "2026-12-14T17:16:20.241801+00:00",
+   "front_mtime_utc": "2026-12-14T16:13:06.036478+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "legado",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": [
+     "brief_legado_mapeado: formato livre sem schema; nome='barriga-umbigo-v9' via front, objetivo via objetivos; somente leitura, ninguem migrado",
+     "brief_nome_legado_prefixo: 'barriga-umbigo-v9' ~ front_id='barriga-umbigo-v9-2026-12-14' (identidade = front_id)"
+    ]
+   }
+  },
+  {
+   "dir": "boca-blow-v17-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "declarada_sem_checkpoint schema=ckpt-frentes/1 etapas=6 id=boca-blow-v17-2026-12-14",
+   "eu": false,
+   "gerador_brief": "gerar_frente/3 (1g identidade-origem)",
+   "dir_mtime_utc": "2026-12-14T17:03:10.532804+00:00",
+   "front_mtime_utc": "2026-12-14T17:02:54.340804+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "cabelo-depois17-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "em_andamento(checkpoint) schema=ckpt-frentes/1 etapas=9 id=cabelo-depois17-2026-12-14",
+   "eu": false,
+   "gerador_brief": null,
+   "dir_mtime_utc": "2026-12-14T17:22:26.863800+00:00",
+   "front_mtime_utc": "2026-12-14T16:35:10.589796+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "circulo-preto-barriga-titjob-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "em_andamento(checkpoint) schema=ckpt-frentes/1 etapas=8 id=circulo-preto-barriga-titjob-2026-12-14",
+   "eu": false,
+   "gerador_brief": "gerar_frente/3 (1g identidade-origem)",
+   "dir_mtime_utc": "2026-12-14T17:31:00.863797+00:00",
+   "front_mtime_utc": "2026-12-14T17:29:29.446604+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "corpo-unificado-v11-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "em_andamento(checkpoint) schema=ckpt-frentes/1 etapas=7 id=corpo-unificado-v11-2026-12-14",
+   "eu": false,
+   "gerador_brief": null,
+   "dir_mtime_utc": "2026-12-14T17:19:11.035800+00:00",
+   "front_mtime_utc": "2026-12-14T16:23:56.637476+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "legado",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": [
+     "brief_legado_mapeado: formato livre sem schema; nome='corpo-unificado-v11-2026-12-14' via front, objetivo via None; somente leitura, ninguem migrado",
+     "brief_legado_sem_objetivo_mapeavel: nenhum objetivo/objetivos/objetivo_* legivel"
+    ]
+   }
+  },
+  {
+   "dir": "decisoes-lucas-v15-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "concluida(DONE) schema=? etapas=4 id=decisoes-lucas-v15-2026-12-14",
+   "eu": false,
+   "gerador_brief": null,
+   "dir_mtime_utc": "2026-12-14T16:42:10.865471+00:00",
+   "front_mtime_utc": "2026-12-14T16:25:58.575870+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "legado",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": [
+     "brief_legado_mapeado: formato livre sem schema; nome='pacote v14 + questionário v15 (substituta)' via frente, objetivo via None; somente leitura, ninguem migrado",
+     "brief_legado_sem_objetivo_mapeavel: nenhum objetivo/objetivos/objetivo_* legivel",
+     "brief_nome_legado_descritivo: 'pacote v14 + questionário v15 (substituta)' nao e slug; identidade = front_id='decisoes-lucas-v15-2026-12-14'"
+    ]
+   }
+  },
+  {
+   "dir": "decisoes-lucas-v16-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "concluida(DONE) schema=ckpt-frentes/1 etapas=4 id=decisoes-lucas-v16-2026-12-14",
+   "eu": false,
+   "gerador_brief": "gerar_frente/3 (1g identidade-origem)",
+   "dir_mtime_utc": "2026-12-14T17:16:13.270801+00:00",
+   "front_mtime_utc": "2026-12-14T17:01:02.964333+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "decisoes-lucas-v17-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "declarada_sem_checkpoint schema=ckpt-frentes/1 etapas=4 id=decisoes-lucas-v17-2026-12-14",
+   "eu": false,
+   "gerador_brief": "gerar_frente/3 (1g identidade-origem)",
+   "dir_mtime_utc": "2026-12-14T17:28:04.632798+00:00",
+   "front_mtime_utc": "2026-12-14T17:19:38.865029+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "fluido-v26-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "em_andamento(checkpoint) schema=ckpt-frentes/1 etapas=10 id=fluido-v26-2026-12-14",
+   "eu": false,
+   "gerador_brief": null,
+   "dir_mtime_utc": "2026-12-14T17:28:46.733798+00:00",
+   "front_mtime_utc": "2026-12-14T16:24:12.949476+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "legado",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": [
+     "brief_legado_mapeado: formato livre sem schema; nome='fluido-v26-2026-12-14' via front, objetivo via objetivo_v26; somente leitura, ninguem migrado"
+    ]
+   }
+  },
+  {
+   "dir": "infra-checkpoint-adocao-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "concluida(DONE) schema=ckpt-frentes/1 etapas=8 id=infra-checkpoint-adocao-2026-12-14",
+   "eu": false,
+   "gerador_brief": null,
+   "dir_mtime_utc": "2026-12-14T16:19:38.535477+00:00",
+   "front_mtime_utc": "2026-12-14T16:14:55.055478+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "infra-checkpoint-adocao-v3-1j-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "concluida(DONE) schema=ckpt-frentes/1 etapas=6 id=infra-checkpoint-adocao-v3-1j-2026-12-14",
+   "eu": false,
+   "gerador_brief": "gerar_frente/3 (1g identidade-origem)",
+   "dir_mtime_utc": "2026-12-14T17:02:25.246804+00:00",
+   "front_mtime_utc": "2026-12-14T17:00:45.133720+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "infra-checkpoint-auditoria-1m-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "concluida(DONE) schema=ckpt-frentes/1 etapas=6 id=infra-checkpoint-auditoria-1m-2026-12-14",
+   "eu": false,
+   "gerador_brief": "gerar_frente/3 (1g identidade-origem)",
+   "dir_mtime_utc": "2026-12-14T17:19:24.441800+00:00",
+   "front_mtime_utc": "2026-12-14T17:15:49.565801+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "infra-checkpoint-auditoria-1n-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "concluida(DONE) schema=ckpt-frentes/1 etapas=6 id=infra-checkpoint-auditoria-1n-2026-12-14",
+   "eu": false,
+   "gerador_brief": "gerar_frente/3 (1g identidade-origem)",
+   "dir_mtime_utc": "2026-12-14T17:24:23.962799+00:00",
+   "front_mtime_utc": "2026-12-14T17:21:28.802924+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "infra-checkpoint-auditoria-1o-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "concluida(DONE) schema=ckpt-frentes/1 etapas=6 id=infra-checkpoint-auditoria-1o-2026-12-14",
+   "eu": false,
+   "gerador_brief": "gerar_frente/3 (1g identidade-origem)",
+   "dir_mtime_utc": "2026-12-14T17:28:17.178798+00:00",
+   "front_mtime_utc": "2026-12-14T17:26:18.344624+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "infra-checkpoint-auditoria-1p-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "em_andamento(checkpoint) schema=ckpt-frentes/1 etapas=6 id=infra-checkpoint-auditoria-1p-2026-12-14",
+   "eu": true,
+   "gerador_brief": "gerar_frente/3 (1g identidade-origem)",
+   "dir_mtime_utc": "2026-12-14T17:34:35.732797+00:00",
+   "front_mtime_utc": "2026-12-14T17:33:51.945982+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "infra-checkpoint-auditoria-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "concluida(DONE) schema=ckpt-frentes/1 etapas=7 id=infra-checkpoint-auditoria-2026-12-14",
+   "eu": false,
+   "gerador_brief": null,
+   "dir_mtime_utc": "2026-12-14T16:25:01.975476+00:00",
+   "front_mtime_utc": "2026-12-14T16:22:38.058217+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "infra-checkpoint-brief-schema-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "concluida(DONE) schema=ckpt-frentes/1 etapas=6 id=infra-checkpoint-brief-schema-2026-12-14",
+   "eu": false,
+   "gerador_brief": null,
+   "dir_mtime_utc": "2026-12-14T16:32:28.671474+00:00",
+   "front_mtime_utc": "2026-12-14T16:27:28.438592+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "infra-checkpoint-decisao-destino-1k-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "concluida(DONE) schema=ckpt-frentes/1 etapas=6 id=infra-checkpoint-decisao-destino-1k-2026-12-14",
+   "eu": false,
+   "gerador_brief": "gerar_frente/3 (1g identidade-origem)",
+   "dir_mtime_utc": "2026-12-14T17:07:23.665803+00:00",
+   "front_mtime_utc": "2026-12-14T17:05:04.333821+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "infra-checkpoint-ensaio-destino-1l-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "concluida(DONE) schema=ckpt-frentes/1 etapas=6 id=infra-checkpoint-ensaio-destino-1l-2026-12-14",
+   "eu": false,
+   "gerador_brief": "gerar_frente/3 (1g identidade-origem)",
+   "dir_mtime_utc": "2026-12-14T17:13:44.864802+00:00",
+   "front_mtime_utc": "2026-12-14T17:09:20.244368+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "infra-checkpoint-frentes-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "concluida(DONE) schema=ckpt-frentes/1 etapas=8 id=infra-checkpoint-frentes-2026-12-14",
+   "eu": false,
+   "gerador_brief": null,
+   "dir_mtime_utc": "2026-12-14T16:04:03.063480+00:00",
+   "front_mtime_utc": "2026-12-14T15:56:38.062482+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "ausente",
+    "biblioteca_origem": true,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": [
+     "brief_ausente_legado: BRIEF.json ausente (pre-kit); identidade/objetivo vem do front.json; nao migrar a forca",
+     "biblioteca_origem: caminho declarado + sha256 + front_id conferem; ela E a origem, nao fork"
+    ]
+   }
+  },
+  {
+   "dir": "infra-checkpoint-identidade-origem-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "concluida(DONE) schema=ckpt-frentes/1 etapas=6 id=infra-checkpoint-identidade-origem-2026-12-14",
+   "eu": false,
+   "gerador_brief": "gerar_frente/2 (1e brief-schema)",
+   "dir_mtime_utc": "2026-12-14T16:42:45.854471+00:00",
+   "front_mtime_utc": "2026-12-14T16:39:34.548867+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "infra-checkpoint-integracao-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "concluida(DONE) schema=ckpt-frentes/1 etapas=6 id=infra-checkpoint-integracao-2026-12-14",
+   "eu": false,
+   "gerador_brief": null,
+   "dir_mtime_utc": "2026-12-14T16:09:40.438479+00:00",
+   "front_mtime_utc": "2026-12-14T16:07:03.358116+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "ausente",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": [
+     "brief_ausente_legado: BRIEF.json ausente (pre-kit); identidade/objetivo vem do front.json; nao migrar a forca"
+    ]
+   }
+  },
+  {
+   "dir": "infra-checkpoint-inventario-v3-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "concluida(DONE) schema=ckpt-frentes/1 etapas=6 id=infra-checkpoint-inventario-v3-2026-12-14",
+   "eu": false,
+   "gerador_brief": "gerar_frente/3 (1g identidade-origem)",
+   "dir_mtime_utc": "2026-12-14T16:57:40.138805+00:00",
+   "front_mtime_utc": "2026-12-14T16:54:56.135499+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "infra-checkpoint-kit-v2-adocao-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "concluida(DONE) schema=ckpt-frentes/1 etapas=6 id=infra-checkpoint-kit-v2-adocao-2026-12-14",
+   "eu": false,
+   "gerador_brief": "gerar_frente/2 (1e brief-schema)",
+   "dir_mtime_utc": "2026-12-14T16:36:51.685473+00:00",
+   "front_mtime_utc": "2026-12-14T16:34:42.286773+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "infra-checkpoint-kit-v3-adocao-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "concluida(DONE) schema=ckpt-frentes/1 etapas=6 id=infra-checkpoint-kit-v3-adocao-2026-12-14",
+   "eu": false,
+   "gerador_brief": "gerar_frente/3 (1g identidade-origem)",
+   "dir_mtime_utc": "2026-12-14T16:48:00.368470+00:00",
+   "front_mtime_utc": "2026-12-14T16:45:28.238558+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "infra-folha-veredito-id-3b-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "concluida(DONE) schema=ckpt-frentes/1 etapas=6 id=infra-folha-veredito-id-3b-2026-12-14",
+   "eu": false,
+   "gerador_brief": "gerar_frente/2 (1e brief-schema)",
+   "dir_mtime_utc": "2026-12-14T16:54:42.941806+00:00",
+   "front_mtime_utc": "2026-12-14T16:54:32.246392+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "infra-folha-veredito-id-3c-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "em_andamento(checkpoint) schema=ckpt-frentes/1 etapas=7 id=infra-folha-veredito-id-3c-2026-12-14",
+   "eu": false,
+   "gerador_brief": "gerar_frente/3 (1g identidade-origem)",
+   "dir_mtime_utc": "2026-12-14T17:28:29.775798+00:00",
+   "front_mtime_utc": "2026-12-14T17:09:20.548803+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "infra-render-medicao-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "em_andamento(checkpoint) schema=ckpt-frentes/1 etapas=4 id=infra-render-medicao-2026-12-14",
+   "eu": false,
+   "gerador_brief": null,
+   "dir_mtime_utc": "2026-12-14T16:29:58.978474+00:00",
+   "front_mtime_utc": "2026-12-14T16:06:01.538614+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "legado",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": [
+     "brief_legado_mapeado: formato livre sem schema; nome='infra-render-medicao-2026-12-14 (2b substituta)' via frente, objetivo via objetivo; somente leitura, ninguem migrado",
+     "brief_nome_legado_prefixo: 'infra-render-medicao-2026-12-14 (2b substituta)' ~ front_id='infra-render-medicao-2026-12-14' (identidade = front_id)"
+    ]
+   }
+  },
+  {
+   "dir": "infra-render-ponte-watchdog-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "concluida(DONE) schema=? etapas=3 id=infra-render-ponte-watchdog-2026-12-14",
+   "eu": false,
+   "gerador_brief": null,
+   "dir_mtime_utc": "2026-12-14T15:58:00.636482+00:00",
+   "front_mtime_utc": "2026-12-14T15:53:56.371531+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "ausente",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": [
+     "brief_ausente_legado: BRIEF.json ausente (pre-kit); identidade/objetivo vem do front.json; nao migrar a forca"
+    ]
+   }
+  },
+  {
+   "dir": "infra-render-slot-ack-2h-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "concluida(DONE) schema=ckpt-frentes/1 etapas=7 id=infra-render-slot-ack-2h-2026-12-14",
+   "eu": false,
+   "gerador_brief": "gerar_frente/3 (1g identidade-origem)",
+   "dir_mtime_utc": "2026-12-14T17:25:03.549799+00:00",
+   "front_mtime_utc": "2026-12-14T17:23:02.568060+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "infra-render-slot-ack-2i-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "em_andamento(checkpoint) schema=ckpt-frentes/1 etapas=7 id=infra-render-slot-ack-2i-2026-12-14",
+   "eu": false,
+   "gerador_brief": "gerar_frente/3 (1g identidade-origem)",
+   "dir_mtime_utc": "2026-12-14T17:34:58.045797+00:00",
+   "front_mtime_utc": "2026-12-14T17:33:04.951651+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "infra-render-slot-adocao-2e-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "concluida(DONE) schema=ckpt-frentes/1 etapas=6 id=infra-render-slot-adocao-2e-2026-12-14",
+   "eu": false,
+   "gerador_brief": "gerar_frente/3 (1g identidade-origem)",
+   "dir_mtime_utc": "2026-12-14T17:06:36.759803+00:00",
+   "front_mtime_utc": "2026-12-14T17:06:00.463948+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "infra-render-slot-ensaio-2f-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "concluida(DONE) schema=ckpt-frentes/1 etapas=6 id=infra-render-slot-ensaio-2f-2026-12-14",
+   "eu": false,
+   "gerador_brief": "gerar_frente/3 (1g identidade-origem)",
+   "dir_mtime_utc": "2026-12-14T17:12:56.665802+00:00",
+   "front_mtime_utc": "2026-12-14T17:11:38.286802+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "infra-render-slot-exclusivo-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "concluida(DONE) schema=ckpt-frentes/1 etapas=6 id=infra-render-slot-exclusivo-2026-12-14",
+   "eu": false,
+   "gerador_brief": "gerar_frente/3 (1g identidade-origem)",
+   "dir_mtime_utc": "2026-12-14T16:59:21.171805+00:00",
+   "front_mtime_utc": "2026-12-14T16:57:53.854492+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "infra-render-slot-rollback-fencing-2g-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "concluida(DONE) schema=ckpt-frentes/1 etapas=6 id=infra-render-slot-rollback-fencing-2g-2026-12-14",
+   "eu": false,
+   "gerador_brief": "gerar_frente/3 (1g identidade-origem)",
+   "dir_mtime_utc": "2026-12-14T17:19:36.437800+00:00",
+   "front_mtime_utc": "2026-12-14T17:15:41.354178+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "maos-v16-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "declarada_sem_checkpoint schema=ckpt-frentes/1 etapas=6 id=maos-v16-2026-12-14",
+   "eu": false,
+   "gerador_brief": "gerar_frente/3 (1g identidade-origem)",
+   "dir_mtime_utc": "2026-12-14T17:32:50.480797+00:00",
+   "front_mtime_utc": "2026-12-14T17:00:03.353452+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "pacote-decisao-v14-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "concluida(DONE) schema=? etapas=4 id=pacote-decisao-v14-2026-12-14",
+   "eu": false,
+   "gerador_brief": null,
+   "dir_mtime_utc": "2026-12-14T16:47:00.774470+00:00",
+   "front_mtime_utc": "2026-12-14T16:25:58.575387+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "legado",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": [
+     "brief_legado_mapeado: formato livre sem schema; nome='pacote v14 + questionário v15 (substituta)' via frente, objetivo via None; somente leitura, ninguem migrado",
+     "brief_legado_sem_objetivo_mapeavel: nenhum objetivo/objetivos/objetivo_* legivel",
+     "brief_nome_legado_descritivo: 'pacote v14 + questionário v15 (substituta)' nao e slug; identidade = front_id='pacote-decisao-v14-2026-12-14'"
+    ]
+   }
+  },
+  {
+   "dir": "pacote-decisao-v15-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "concluida(DONE) schema=ckpt-frentes/1 etapas=4 id=pacote-decisao-v15-2026-12-14",
+   "eu": false,
+   "gerador_brief": "gerar_frente/3 (1g identidade-origem)",
+   "dir_mtime_utc": "2026-12-14T17:16:10.441801+00:00",
+   "front_mtime_utc": "2026-12-14T17:01:02.957805+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "pacote-decisao-v16-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "em_andamento(checkpoint) schema=ckpt-frentes/1 etapas=4 id=pacote-decisao-v16-2026-12-14",
+   "eu": false,
+   "gerador_brief": "gerar_frente/3 (1g identidade-origem)",
+   "dir_mtime_utc": "2026-12-14T17:28:39.571798+00:00",
+   "front_mtime_utc": "2026-12-14T17:19:38.763992+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "panties-pele-v11-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "concluida(DONE) schema=ckpt-frentes/1 etapas=6 id=panties-pele-v11-2026-12-14",
+   "eu": false,
+   "gerador_brief": "gerar_frente/3 (1g identidade-origem)",
+   "dir_mtime_utc": "2026-12-14T17:34:36.572933+00:00",
+   "front_mtime_utc": "2026-12-14T17:01:48.934804+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "peca-pelve-v13-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "concluida(DONE) schema=ckpt-frentes/1 etapas=6 id=peca-pelve-v13-2026-12-14",
+   "eu": false,
+   "gerador_brief": "gerar_frente/3 (1g identidade-origem)",
+   "dir_mtime_utc": "2026-12-14T17:34:58.566797+00:00",
+   "front_mtime_utc": "2026-12-14T17:00:12.142805+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "pelve-v13-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "em_andamento(checkpoint) schema=ckpt-frentes/1 etapas=6 id=pelve-v13-2026-12-14",
+   "eu": false,
+   "gerador_brief": null,
+   "dir_mtime_utc": "2026-12-14T16:54:11.163806+00:00",
+   "front_mtime_utc": "2026-12-14T16:54:04.759640+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "legado",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": [
+     "brief_legado_mapeado: formato livre sem schema; nome='pelve-v13-2026-12-14' via front, objetivo via objetivo; somente leitura, ninguem migrado"
+    ]
+   }
+  },
+  {
+   "dir": "pelve-v14-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "em_andamento(checkpoint) schema=ckpt-frentes/1 etapas=5 id=pelve-v14-2026-12-14",
+   "eu": false,
+   "gerador_brief": "gerar_frente/3 (1g identidade-origem)",
+   "dir_mtime_utc": "2026-12-14T17:34:55.268796+00:00",
+   "front_mtime_utc": "2026-12-14T17:06:50.065803+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "perna-titjob-aplicacao-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "em_andamento(checkpoint) schema=ckpt-frentes/1 etapas=6 id=perna-titjob-aplicacao-2026-12-14",
+   "eu": false,
+   "gerador_brief": "gerar_frente/3 (1g identidade-origem)",
+   "dir_mtime_utc": "2026-12-14T17:16:22.466801+00:00",
+   "front_mtime_utc": "2026-12-14T17:05:59.661803+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "perna-titjob-diagnostico-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "concluida(DONE) schema=ckpt-frentes/1 etapas=5 id=perna-titjob-diagnostico-2026-12-14",
+   "eu": false,
+   "gerador_brief": null,
+   "dir_mtime_utc": "2026-12-14T16:43:01.653471+00:00",
+   "front_mtime_utc": "2026-12-14T16:42:24.068609+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "perna-titjob-prioridade-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "em_andamento(checkpoint) schema=ckpt-frentes/1 etapas=7 id=perna-titjob-prioridade-2026-12-14",
+   "eu": false,
+   "gerador_brief": null,
+   "dir_mtime_utc": "2026-12-14T17:33:24.490797+00:00",
+   "front_mtime_utc": "2026-12-14T17:12:46.149802+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": [
+     "objetivo do BRIEF difere do params do front.json (params entram na chave: mudar refaz tudo)"
+    ]
+   }
+  },
+  {
+   "dir": "rosto-prioridade-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "concluida(DONE) schema=ckpt-frentes/1 etapas=6 id=rosto-prioridade-2026-12-14",
+   "eu": false,
+   "gerador_brief": null,
+   "dir_mtime_utc": "2026-12-14T17:25:08.547799+00:00",
+   "front_mtime_utc": "2026-12-14T16:34:13.942473+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "rosto-prioridade-v2-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "declarada_sem_checkpoint schema=ckpt-frentes/1 etapas=6 id=rosto-prioridade-v2-2026-12-14",
+   "eu": false,
+   "gerador_brief": "gerar_frente/3 (1g identidade-origem)",
+   "dir_mtime_utc": "2026-12-14T17:34:20.931797+00:00",
+   "front_mtime_utc": "2026-12-14T17:34:31.552797+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "saia-v6-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "em_andamento(checkpoint) schema=ckpt-frentes/1 etapas=7 id=saia-v6-2026-12-14",
+   "eu": false,
+   "gerador_brief": "gerar_frente/2 (1e brief-schema)",
+   "dir_mtime_utc": "2026-12-14T17:19:20.237800+00:00",
+   "front_mtime_utc": "2026-12-14T17:18:55.164800+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "titjob-bracos-v6-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "concluida(DONE) schema=ckpt-frentes/1 etapas=10 id=titjob-bracos-v6-2026-12-14",
+   "eu": false,
+   "gerador_brief": null,
+   "dir_mtime_utc": "2026-12-14T17:34:57.954797+00:00",
+   "front_mtime_utc": "2026-12-14T16:46:20.976470+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "ausente",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": [
+     "brief_ausente_legado: BRIEF.json ausente (pre-kit); identidade/objetivo vem do front.json; nao migrar a forca"
+    ]
+   }
+  },
+  {
+   "dir": "titjob-protoW-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "em_andamento(checkpoint) schema=ckpt-frentes/1 etapas=7 id=titjob-protow-2026-12-14",
+   "eu": false,
+   "gerador_brief": null,
+   "dir_mtime_utc": "2026-12-14T16:31:34.066474+00:00",
+   "front_mtime_utc": "2026-12-14T16:24:38.480476+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  },
+  {
+   "dir": "titjob-squeeze-v26-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "concluida(DONE) schema=? etapas=7 id=titjob-squeeze-v26-2026-12-14",
+   "eu": false,
+   "gerador_brief": null,
+   "dir_mtime_utc": "2026-12-14T17:04:17.279804+00:00",
+   "front_mtime_utc": "2026-12-14T16:17:14.454477+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "legado",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": [
+     "brief_legado_mapeado: formato livre sem schema; nome='titjob-squeeze-v26-2026-12-14' via front, objetivo via objetivos; somente leitura, ninguem migrado"
+    ]
+   }
+  },
+  {
+   "dir": "titjob-squeeze-v27-2026-12-14",
+   "classe": "adocao_valida",
+   "detalhe": "em_andamento(checkpoint) schema=ckpt-frentes/1 etapas=6 id=titjob-squeeze-v27-2026-12-14",
+   "eu": false,
+   "gerador_brief": "gerar_frente/3 (1g identidade-origem)",
+   "dir_mtime_utc": "2026-12-14T17:26:09.165799+00:00",
+   "front_mtime_utc": "2026-12-14T17:07:33.349803+00:00",
+   "validador_v3": {
+    "ok": true,
+    "formato_brief": "schema",
+    "biblioteca_origem": false,
+    "identidade_origem": false,
+    "problemas": [],
+    "avisos": []
+   }
+  }
+ ],
+ "somente_leitura": {
+  "snapshot_arquivos": 181,
+  "mudados_durante": [
+   "infra-render-slot-ack-2i-2026-12-14/checkpoint.json",
+   "peca-pelve-v13-2026-12-14/checkpoint.json",
+   "titjob-bracos-v6-2026-12-14/checkpoint.json"
+  ],
+  "novos_durante": [
+   "infra-render-slot-ack-2i-2026-12-14/DONE",
+   "peca-pelve-v13-2026-12-14/DONE",
+   "titjob-bracos-v6-2026-12-14/DONE"
+  ],
+  "provado_sem_mudanca_alheia": false
+ },
+ "duracao_s": 24.087,
+ "nota": "ninguem migrado/tocado; front mtime e proxy (edicao de etapas tambem move); saude stat/parse sem hashear saidas"
+}
