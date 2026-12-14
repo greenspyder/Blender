@@ -1,0 +1,8 @@
+# Julgamento visual pelve v15 (olhado de verdade, recuperação pós-restart)
+
+Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.
+
+Folhas olhadas: `folha_v15_poses_v12_v13_v14_v15_v30.png` (c1129b30…), `folha_v15_amazon_variantes_v30.png` (c1a16596…), `folha_v15_poses_leitura_v30.png` (882794ac…), `folha_v15_ass_dose_v30.png` (7e5bc01c…). V30: base sem equivalente direto; ass f_077/ride f_020 aprox. sem mesmo enquadramento; amazon f_070 mesma pose não provada; cum f_092 pelve fora do quadro — declarado nas folhas. Hibana tem desenho externo modelado na pelve; falta leitura plena e canal interno (futuro).
+
+## Veredito
+Separação núcleo/borda funcionou em parte: halo caiu ao nível v13 nas vistas rearlow/readlow (amazon rearlow 294→16, base rearlow 119→0, ride rearlow 132→4, ass readlow 950→176) mantendo rosa/saturação perto do v14 (amazon rearlow rosa 4196→4084, sat 93,5→91,9; ass readlow 4767→4314, sat 68,6→66,9) — leitura não voltou à mancha difusa do v13. No zoom rear ainda há moldura bege residual ao redor da roseta (halo amazon rear 349→235, ass rear 759→413, cum rear 462→314; acima de v13 e, em amazon/cum, acima de v12), mais escura/suave que no v14, mas visível. Below mantém gradiente/coluna orgânica; halo below inalterado (~275–381, pele clara da vista) e contraste de borda below subiu vs v14 em base/ride/ass (30,3→39,0 / 34,3→38,8 / 28,6→33,2) — custo a vigiar. Base/ride rearlow seguem dominados pelo casaco; midwide 0 px rosa (D2). Diferença visível jogo×V30 continua ≠0; cap/D2/dose não decididos.

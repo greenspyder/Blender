@@ -1,0 +1,32 @@
+# Pelve v15 — núcleo v14 congelado + fusão de borda: halo rearlow/readlow caiu ao nível v13 sem perder leitura; zoom rear ainda com moldura residual (scratch, sem integração/commit/push, cap/D2/dose não decididos)
+
+Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.
+
+ROSE/Hibana 0.0.10 rumo 0.1 (não 0.2); H16 perfeito estacionado, bico tL rejeitado/pré-tL, vestido ok — nada disso tocado; render em baixa prioridade (esperou perna/rosto até o teto de 25 min declarado no script, depois subset rear/rearlow/below/readlow/midwide). **Recuperação pós-restart-drain:** parcial reconciliado por leitura — checkpoint em `01_gen_v15` sem registro, dados amazon v15b/c/d presentes e válidos, base/ride/ass/cum ausentes, nenhum render v15; retomada pelo checkpoint refez só a etapa aberta (gen 142 s) e seguiu render/audit/folha; julgamento manual só após olhar. Base v14 conferida: RELATORIO_V14 sha256 `0e6e5ec0acf363dabcc61dd55f35f44993accaccd80dad3c160b25e6ecb75a3a`, folha poses `56281abfc89f9c4e87f0b6506320a7688e23ce726f844f2a4c5d1b4c8b0750e4`. Hibana tem desenho externo modelado na pelve (vagina/ânus na superfície); falta leitura plena e canal interno (futuro) — nunca "sem aberturas" sem qualificar. Normativo: hide só `dress_001*`/`panties_001*` (33 logs `hidden=["dress_001"]`, `body_010 normativo visible=true`), nunca `body_010*` normativo; DIAG `diagv15b` separado/rotulado (1 `DIAG hide body_010`). V30: base sem equivalente direto; ass f_077/ride f_020 aprox. sem mesmo enquadramento; amazon f_070 mesma pose não provada; cum f_092 pelve fora do quadro — declarado nas folhas. Não empilhado: panties/costura/unificado/peça sem receita/re-medição, nada incorporado, nenhum GLB novo. Checkpoint kit v3: plan/run/mark (01 gen, 02 render, 03 audit/folha executadas na retomada; 05 julgamento manual após olhar; biblioteca única sem fork; checkpoint/DONE nunca editados à mão).
+
+## O que o v15 mudou (`tools_proto/v15.py` `4b872537…`, geometrias/solver intactos)
+Só a fusão de borda: feather 0,72 (v14 0,60, v13 0,82; ass 0,62 dose menor, v14 0,50) e `SKIN_T=SKIN*(0,74,0,73,0,71)` perto do v13 (0,70/0,69/0,67; v14 0,85/0,845/0,835). Núcleo v14 congelado: CORE (0,86,0,37,0,41), VAG (0,70,0,295,0,335), SLIT_DEEP (0,40,0,185,0,225), PALE (0,84,0,47,0,48), dessaturação below 0,19 (ass 0,10), fade de pontas/AO largo mantidos, saia 4,0 mm mantida. Variantes amazon v15b/c/d = geometrias v11b/v11c/v10d, sem combinada presumida.
+
+## Medições v12→v13→v14→v15 (rosa px / halo pálido px / saturação R−G)
+| pose/vista | rosa | halo | sat |
+|---|---|---|---|
+| amazon b rear | 4374→4099→4311→4305 | 164→3→349→235 | 112,9→90,3→100,6→96,9 |
+| amazon b rearlow | 4268→3771→4196→4084 | 123→16→294→16 | 104,1→86,2→93,5→91,9 |
+| amazon b below | 3895→3821→3980→3972 | 292→267→274→275 | 118,0→95,2→101,3→100,7 |
+| base rearlow/below | 1187→1095→1199→1158 / 2335→2078→2516→2447 | 104→0→119→0 / 350→311→380→380 | 102,0→86,4→92,8→92,0 / 102,7→70,9→72,2→71,3 |
+| ride rearlow/below | 920→980→940→913 / 2528→2551→2850→2639 | 97→0→132→4 / 375→311→381→381 | 100,4→79,7→89,2→87,3 / 101,1→73,3→74,7→76,0 |
+| ass rear/readlow | 3849→2491→3397→3153 / 5579→2907→4767→4314 | 665→136→759→413 / 984→68→950→176 | 93,0→74,5→83,4→80,3 / 75,1→66,0→68,6→66,9 |
+| cum rear/below | 4522→4161→4392→4394 / 4056→3909→4153→4126 | 388→57→462→314 / 288→217→282→284 | 113,9→93,5→102,7→99,5 / 117,4→95,0→99,8→99,4 |
+Contraste de borda (menor=mais fundido) caiu leve vs v14 em rear/rearlow/readlow de todas as poses (ex. amazon rear 38,9→38,5, ass readlow 17,1→15,8), ainda acima do v13; **below subiu vs v14 em base/ride/ass** (30,3→39,0, 34,3→38,8, 28,6→33,2) e caiu em amazon/cum (45,8→44,2, 44,6→42,1). `max_local` idêntico ao v14: amazon b/c/d 2,22/2,24/2,21, base 4,30, ride 4,31, ass 4,26, cum 3,05 (acima do v12 2,72). Casaco: midwide base 0 px rosa (evidência D2). Loader: 32 `loader v6 OK`, 0 SCRIPT ERROR, teste negativo rejeita trunc4/bind/soma/vc/normal-zero. Motion sintético rotulado SINT na folha diag (não é ciclo).
+
+## Veredito olhado (folhas v15, sem decidir cap/D2/dose)
+**Separação núcleo/borda confirmada em parte — não é vitória limpa.** (1) Rearlow/readlow: halo ao nível v13 com rosa/saturação perto do v14; a leitura recuperada no v14 não voltou à mancha difusa do v13. (2) Zoom rear amazon/ass/cum: roseta definida com pregas/vinco e núcleo saturado, mas moldura bege residual ao redor do rosa — mais escura/suave que no v14, ainda acima de v13 (e de v12 em amazon/cum). (3) Below mantém gradiente nas pontas e coluna orgânica; halo below não discrimina (pele clara) e o contraste de borda below de base/ride/ass piorou — custo da fusão a vigiar antes de empilhar. (4) Base/ride rearlow seguem dominados pelo casaco; midwide 0 px (D2). Diferença visível jogo×V30 continua ≠0.
+**Aprendizado/recomendação (não feita, Lucas julga antes):** feather+`SKIN_T` escuro resolvem o halo nas vistas oblíquas sem tocar o núcleo; o residual do zoom rear e o contraste below sugerem que a borda próxima (anel imediato da roseta) é um terceiro eixo, distinto da saia/feather largo. Não empilhar em panties/costura/unificado/peça sem decisão/re-medição.
+
+## Referências
+- Godot BaseMaterial3D `vertex_color_is_srgb`/`vertex_color_use_as_albedo`: https://docs.godotengine.org/en/4.2/classes/class_basematerial3d.html
+- Godot Standard Material 3D, Vertex Color: https://docs.godotengine.org/en/4.2/tutorials/3d/standard_material_3d.html
+- Feather/fade de borda de decal projetado: https://vidar.games/posts/projected-mesh-decals/
+
+## Artefatos
+Folhas `out/folha_v15_poses_v12_v13_v14_v15_v30.png` (`c1129b30…`), `out/folha_v15_amazon_variantes_v30.png` (`c1a16596…`), `out/folha_v15_poses_leitura_v30.png` (`882794ac…`), `out/folha_v15_ass_dose_v30.png` (`7e5bc01c…`), `out/folha_v15_diag_e_motion.png` (`5a53d1d1…`, DIAG+SINT separados), zooms `out/zoom_*v15*.png`, julgamento `out/julgamento.md`, dados `data/v15*.json`+`data/{metrics_summary,pink_px,slit_px,contour,coat_frac,edge_integration,occlusion,objetivo,motion_audit}_v15.json`, código `tools_proto/{v15,audit_v15,make_folha_v15}.py`, `render_v15.sh` (`0285bffc…`), logs `run_v15_resume.log`/`audit_v15.log`/`folha_v15.log`/`logs_*v15*.log`. Manifesto `MANIFESTO_V15.sha256`; checkpoint kit v3 `BRIEF.json`/`front.json`/`checkpoint.json`/`eventos.jsonl`/`DONE`.
