@@ -1,0 +1,73 @@
+{
+ "fontes": {
+  "infra-render-slot-ack-2v-2026-12-14/RELATORIO.md": {
+   "sha256": "57015590d9a2e254276ab551a3f3e4b3699214832a667c42fc9f871ef266d84a",
+   "esperado": "57015590d9a2e254276ab551a3f3e4b3699214832a667c42fc9f871ef266d84a",
+   "confere": true
+  },
+  "infra-render-slot-ack-2v-2026-12-14/PACOTE_RODADA_ACK.md": {
+   "sha256": "76181ed74efb5b9edade5212991d3c321c5b4ec77d2a49b6a5471a1a50b0a4bf",
+   "esperado": "76181ed74efb5b9edade5212991d3c321c5b4ec77d2a49b6a5471a1a50b0a4bf",
+   "confere": true
+  },
+  "infra-render-slot-ack-2v-2026-12-14/MANIFESTO.json": {
+   "sha256": "11fcc31429b45d90431a226b127c89bd8b14aeed3ba9c00c12fd105a14ed5387",
+   "esperado": "11fcc31429b45d90431a226b127c89bd8b14aeed3ba9c00c12fd105a14ed5387",
+   "confere": true
+  },
+  "infra-render-slot-ack-2v-2026-12-14/checkpoint.json": {
+   "sha256": "f95433ad8624d019784aa72d6960f7feb7b7ac66f6cf01605ed6d6d8a91ceeb3",
+   "esperado": "f95433ad8624d019784aa72d6960f7feb7b7ac66f6cf01605ed6d6d8a91ceeb3",
+   "confere": true
+  },
+  "infra-render-slot-ack-2v-2026-12-14/DONE": {
+   "sha256": "0cca7ee7cbbca4e546c6f18ae0593a43bf73aec787e73216d836c4a6a9abde03",
+   "esperado": "0cca7ee7cbbca4e546c6f18ae0593a43bf73aec787e73216d836c4a6a9abde03",
+   "confere": true
+  },
+  "infra-render-slot-rollback-fencing-2g-2026-12-14/gate_cliente.py": {
+   "sha256": "3a8ec17d8042a02cad6be35bd4b833f0265aee656ecffb741bf3a033b9f8c4e9",
+   "esperado": "3a8ec17d8042a02cad6be35bd4b833f0265aee656ecffb741bf3a033b9f8c4e9",
+   "confere": true
+  },
+  "infra-render-slot-adocao-2e-2026-12-14/gate_cliente.py": {
+   "sha256": "13238b4c8dd59f3fb32d82f95f61826a730e89191b0ab968cade96580cd93858",
+   "esperado": "13238b4c8dd59f3fb32d82f95f61826a730e89191b0ab968cade96580cd93858",
+   "confere": true
+  },
+  "BRIEF.json": {
+   "sha256": "259def46c1d400d099435878ca92623715325f1086fd0dca6dfcbbf0f7a4c2d5"
+  }
+ },
+ "todas_conferem": true,
+ "herdado_2v": {
+  "testes": "134/134",
+  "ensaio_cenarios": 14,
+  "deriva_casos": 119,
+  "estresse_rodadas": 5000,
+  "fuzz_parser": 20000,
+  "auditoria_snapshot_utc": "2026-12-14T19:10:11.846193+00:00",
+  "auditoria_dirs": 898,
+  "auditoria_vivas": 15,
+  "capacidade": "15 provavel + 0 possivel",
+  "adocao_gate_2g": "0/15",
+  "store_real": "inexistente",
+  "identidade_divergente": "titjob-protoW dir x titjob-protow front_id/BRIEF",
+  "scan_incompleto": "4 vivas (cabelo-depois17/fluido-v26/nadegas-costura-v16/pelve-v15)",
+  "indeterminadas": 9,
+  "godot_processos_proc": 7,
+  "cordao": "NO-GO",
+  "ack_fila_declarados": false
+ },
+ "fontes_web": [
+  "https://docs.python.org/3/library/subprocess.html",
+  "https://docs.python.org/3/library/pickle.html",
+  "https://docs.python.org/3/library/base64.html",
+  "https://specifications.freedesktop.org/desktop-entry-spec/latest/",
+  "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html",
+  "https://docs.python.org/3/library/zipapp.html",
+  "https://docs.python.org/3/library/os.html",
+  "https://docs.python.org/3/library/importlib.html",
+  "https://docs.npmjs.com/cli/v10/using-npm/scripts"
+ ]
+}
