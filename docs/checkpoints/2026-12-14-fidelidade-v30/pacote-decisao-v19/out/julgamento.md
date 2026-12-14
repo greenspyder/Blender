@@ -1,0 +1,1 @@
+Olhei cabecalhos 32-34 com zoom: clausula literal, rotulos/equivalencias V30 declaradas (costura f077 sem equivalente direto; pelve base sem equivalente, ass/ride aprox, amazon nao provada), hide dress_001*+panties_001* normativo, DIAG/SINT rotulado separado na folha 34, nenhuma dose presumida. Recortes 119/119 pacote.
