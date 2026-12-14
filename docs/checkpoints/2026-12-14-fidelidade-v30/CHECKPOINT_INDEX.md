@@ -60,6 +60,9 @@ Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do
 | rosto variante J | `~/workspace/scratch/rosto-varianteJ-2026-12-14/` | dose intermediária do nariz + diagonal da bochecha; sem decidir dose/base |
 | costura nádegas v9 (negativa) | `~/workspace/scratch/nadegas-costura-v9-2026-12-14/` | veredito negativo: subdiv local preserva `max_local`/rim mas não resolve o flap — dose/topologia local esgotou |
 | titjob squeeze v19 | `~/workspace/scratch/titjob-squeeze-v19-2026-12-14/` | receita bind/juntas reproduzível + polegar alongado/afino + luz x− simétrica; doses 0/0,75/1,0 para o Lucas, não decididas |
+| fluido v19 | `~/workspace/scratch/fluido-v19-2026-12-14/` | teardrop/necking, sombra funda/neutra, hide corrigido; doses 0,30/0,60 não decididas; blow/cum sem equivalente direto no V30, declarado |
+| titjob proto P | `~/workspace/scratch/titjob-protoP-2026-12-14/` | sobre o O, sem decidir volume/dose; equivalência V30 f080 parcial declarada; ainda prateleira fundida/peitos menores que o V30 |
+| corpo unificado v5 (negativo) | `~/workspace/scratch/corpo-unificado-v5-2026-12-14/` | veredito negativo: não convergiu, não é entrega/avanço, não integrar; peito H10–H12 fora deste GLB; dial/D2 não decididos |
 
 Hide normativo declarado nos relatórios: somente
 `dress_001*` + `panties_001*`, nunca `body_010*` no normativo
