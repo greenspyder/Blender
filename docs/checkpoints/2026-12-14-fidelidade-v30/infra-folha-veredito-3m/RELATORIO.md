@@ -1,0 +1,112 @@
+# Relatório — infra 3m: guarda snapshot, recusa nos dois eixos, adoção delta vs 3l
+
+Scratch, sem integração/commit/push/fetch/clone, protegidos, frentes
+prioritárias e `proj-hibana` intocados, não é 0.2. Baixa prioridade: nenhum
+render executado nem travado, nenhum polling esperando janela, nenhuma
+evolução visual anunciada por trabalho offline. Etapa manual/sem julgamento
+visual quando offline — nada foi olhado, nenhum julgamento visual marcado.
+Peito H16 perfeito/fechado por Lucas em 2026-12-14 13:08, não iterado;
+cap/bico tL rejeitado às 13:29 (voltar ao anterior), fora; vestido ok.
+Nasceu pelo gerador kit v3 (`gerar_frente/3`), `--validar . --estrito` ok,
+checkpoint único via PYTHONPATH sem copiar/forkar biblioteca (plan/run).
+
+## Base 3l conferida (01_fontes)
+
+Sha256 integral confere com o arquivo no disco: BRIEF
+`327799f024b4338698483f92e397fa155d4052e88ca51b4e43fdc16eed183d6a`, front
+`810373d874b57a337811fda55c1798e1b7a0aea823ae030fb41aebfb89fbfb6b`,
+checkpoint
+`fc96b4c271584a3c7e84b6f57611c3dbad33f2d3a4aa6abd860acd4a99fa8209`, DONE
+`c9a6da50d1d49c0f7aa187632c54c2b4986313f0dcd32e3f6c401928d833751e`,
+RELATORIO
+`635e479b8b066f2c6b1d09c413f50461ba7c59e104995de21d813b86bc673d3e`,
+MANIFESTO
+`fed54916b2f0233307dfd3dbf19c56da36269a23c92a211f6065a2ac7af2a607`, README
+`1f135d78cf2ab9603bd7fd7b18d6889c1957a73f340c3c2aed9397b18f9269f0`, receita
+`c85c0b2f8fbe14ae53c9b54a7e052ccb03f6db3d25d4e20a65efaba7df3aee24`
+(`out/fontes.json`), e o manifesto 3l está íntegro arquivo a arquivo
+(21/21). Scripts herdados da 3l: hashes integrais conferidos na 01 e
+**não executados** — método adaptado em scripts próprios 3m, reutilização
+registrada em `out/fontes.json`. Executor guardado 3d reusado como está
+(sha256 `3b1f72387c034c145186eff7b9cedfcbc7a0791ed61a465f102befc3295c2b2d`).
+Herdado sem mudança: desenho C2 pré-registrado 3c (larguras 2/2,828/4 ×
+categoria × d_vis, n=30 por estrato, 180 jobs, herdado ≥29/30, forte90
+30/30), adoção 0 prioritárias, passe de ID e C2 pendentes de janela
+exclusiva. Nenhum critério foi mudado nesta frente.
+
+## Guarda snapshot — decisão desta frente
+
+Snapshot único sem polling, dois eixos no mesmo instante
+(`out/snapshot_guarda.json`, 2026-12-14 16:33:24 BRT): **4 Godot vivos**
+(4 cwds únicos: boca-blow-v18, nadegas-costura-v17, peca-pelve-v16,
+pelve-v15), loadavg 12,64/16,00/13,35 em 4 CPUs. Vs 3l
+(16:26:55 BRT, 7 Godot, loadavg 2,99/10,88/11,06): em ~6,5 min o eixo
+Godot caiu 7→4 mas o load1 subiu 2,99→12,64 — janela **não livre** pelo
+critério congelado (0 Godot **e** load1 ≤ ncpu): fecham os dois eixos.
+Terceira configuração seguida sem janela (3k dois eixos, 3l só Godot,
+3m dois eixos) e o conjunto trocou (saíram perna-titjob-v4,
+rosto-prioridade-v4 e saia-v7; entrou nadegas-costura-v17). Decisão
+executada: não rodar os 180 jobs nem o passe de ID; auditoria/preparo
+offline. A guarda não espera nem disputa — quem chama decide a hora, o
+executor confere uma vez.
+
+## Preparo offline (02, manual/sem julgamento visual)
+
+Nenhum executor novo, nenhum fork: executor guardado 3d reusado como está,
+biblioteca checkpoint única via PYTHONPATH, desenho/critérios C2 intocados
+(`out/implementacao.md`).
+
+## Auditoria de adoção delta vs 3l (03, somente leitura)
+
+Mesmo método limitado da 3c–3l, nice 19, nada tocado:
+**939 dirs** (+11 vs 3l), 181 com `front.json` (+11), 62 manifestos
+encontrados (+0), folhas estrito-ok **1** (o mesmo demo da infra3, delta 0),
+recusas 0, prioritárias por nome (perna/braço/mão/rosto/círculo/titjob) com
+folha ok **0** e com marcador **0**. Leitura: **adoção continua 0 nas
+prioritárias** dentro do método; crescimento é de frentes novas com
+checkpoint, nenhum manifesto de folha novo. Limite declarado: manifesto
+com outro nome/caminho não é visto; prioridade por nome é heurística.
+
+## Testes (04): 15/15
+
+Decisão do snapshot consistente, manifesto 3l íntegro 21/21, executor sem
+`sleep(`, C2 recusa exit 3 sem criar saída, passe de ID recusa exit 3 —
+por injeção determinística dos valores reais do snapshot (4 Godot,
+load1 12,64; os dois eixos fechando), nunca por invocação desguardada —
+se a janela abrisse entre o snapshot e o teste, a invocação real rodaria o
+confirmatório competindo com as prioritárias. Novos nesta frente: recusa
+C2 **só por Godot** (4 injetado, load1 0,5) e **só por load** (0 Godot,
+load1 = ncpu+1), ambas exit 3 sem criar saída — critério congelado inteiro
+provado eixo a eixo também no C2, sem depender da configuração do
+snapshot do dia. Checklist do passe de ID libera com janela simulada livre
+(hide `dress_001*`+`panties_001*`, nunca `body_010*` no texto). Stub isolado
+3+3 jobs com retomada sem duplicar (6 prontos, `evidencia_c2: false`),
+estrutura do plano 180/6 estratos×30/18 células×10 conferida, stub recusa
+diretório confirmatório, nenhum diretório confirmatório criado (3m nem 3d).
+Nenhum job confirmatório, comparador real ou Godot foi executado; nenhuma
+evidência confirmatória falsa foi criada.
+
+## Limites honestos e aprendizado
+
+- C2 continua aberto: limiar nenhum declarado; falta a janela exclusiva.
+  O ganho da 3m é a recusa C2 provada eixo a eixo por injeção (antes só o
+  passe de ID tinha o eixo load isolado), sem risco de disparar os 180 por
+  leitura parcial do critério.
+- Passe de ID real continua não executado; checklist liberável ≠ passe
+  feito. Validação SEM ROUPA; V30 lado a lado com o jogo na mesma
+  pose/enquadramento do vídeo ou declarar sem equivalente direto; print
+  isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.
+- Adoção 0 não é falha das prioritárias: elas estão em render; adoção é
+  copiar o snippet quando montarem a folha. Cobrar adoção agora competiria
+  com perna/braços/mãos/rosto/círculo.
+- Armadilha mantida: testar recusa invocando o executor de verdade é uma
+  corrida — a janela pode abrir no meio e o teste vira execução
+  confirmatória competindo. Injeção dos valores do snapshot prova a mesma
+  decisão sem o risco; eixo não exercitado pelo snapshot entra por injeção
+  sintética declarada, não por espera de condição real.
+- Aprendizado da rodada: em três frentes seguidas (~13 min de relógio) a
+  configuração dos eixos girou sem nunca abrir (3k dois fechando → 3l só
+  Godot → 3m dois fechando, Godot 5→7→4, load1 6,85→2,99→12,64). Contagem
+  de Godot caindo não é tendência de janela: o load1 quadruplicou no mesmo
+  intervalo. Só o snapshot de dois eixos no mesmo instante decide, e
+  recusa continua sendo o padrão.
