@@ -1,0 +1,123 @@
+57,58c57,58
+< 	"foot_ang_damp": 0.0,
+< 	"foot_contact": "box",   # R4: "box" | "spheres" (4 esferas-proxy nos cantos da sola)
+---
+> 	"foot_ang_damp": 0.0,    # R3: amortecimento angular só nos pés (1/s, modo combine)
+> 	"foot_contact": "box",   # R4/R5: "box" | "spheres" (4 cantos) | "spheres2" (calcanhar+ponta) | "capsules" (2 bordas) | "pads" (4 caixinhas)
+60c60,64
+< 	"rigid_ankle": false,    # R4: tornozelo travado pelo solver (sem PD/JT) — teste de limite    # R3: amortecimento angular só nos pés (1/s, modo combine)
+---
+> 	"rigid_ankle": false,    # R4: tornozelo travado pelo solver (sem PD/JT) — teste de limite
+> 	"hinge_lock": false,     # R5: tornozelo/joelho/cotovelo viram dobradiça (eixos X e Y travados pelo solver)
+> 	"sole_r": 0.012,         # R5: raio das esferas-proxy (m)
+> 	"settle_anchor": false,  # R5: trava X/Z dos pés até t_settle (separa acomodação do empurrão)
+> 	"solver_iter": 0,        # R5: >0 sobrescreve solver_iterations do espaço (por trial)
+118a123,124
+> 	if int(cfg.solver_iter) > 0:
+> 		PhysicsServer3D.space_set_param(get_world_3d().space, PhysicsServer3D.SPACE_PARAM_SOLVER_ITERATIONS, float(cfg.solver_iter))
+274,290c280,285
+< 		if String(cfg.foot_contact) == "spheres":
+< 			# Proxies de contato: a caixa só fica visual; massa, CoM e inércia continuam os da caixa.
+< 			for ch in foot.get_children():
+< 				if ch is CollisionShape3D:
+< 					(ch as CollisionShape3D).disabled = true
+< 			var rr := 0.012
+< 			for sx in [-0.11, 0.11]:
+< 				for sz in [-0.04, 0.04]:
+< 					var cs := CollisionShape3D.new()
+< 					var sp := SphereShape3D.new()
+< 					sp.radius = rr
+< 					cs.shape = sp
+< 					cs.position = Vector3(sx, -0.035 + rr, sz)
+< 					foot.add_child(cs)
+< 			foot.center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
+< 			foot.center_of_mass = Vector3.ZERO
+< 			foot.inertia = body_inertia["foot_" + side]
+---
+> 		if String(cfg.foot_contact) != "box":
+> 			_make_sole_proxies(foot, side)
+> 		if bool(cfg.settle_anchor):
+> 			# R5: ancora X/Z do pé durante a acomodação; liberado em t_settle (_update_targets)
+> 			foot.axis_lock_linear_x = true
+> 			foot.axis_lock_linear_z = true
+339a335,379
+> func _make_sole_proxies(foot: RigidBody3D, side: String) -> void:
+> 	## Proxies de contato na sola. A caixa fica só visual; massa, CoM e inércia continuam
+> 	## os da caixa. O atrito é por CORPO no Godot (physics_material_override), então o atrito
+> 	## do pé já vale só para os proxies — a caixa desativada não participa do contato.
+> 	for ch in foot.get_children():
+> 		if ch is CollisionShape3D:
+> 			(ch as CollisionShape3D).disabled = true
+> 	var mode := String(cfg.foot_contact)
+> 	var rr := float(cfg.sole_r)
+> 	var bottom := -0.035
+> 	var shapes: Array = []   # [Shape3D, Vector3 pos, Basis]
+> 	match mode:
+> 		"spheres2":
+> 			for sx in [-0.11, 0.11]:
+> 				var sp := SphereShape3D.new()
+> 				sp.radius = rr
+> 				shapes.append([sp, Vector3(sx, bottom + rr, 0.0), Basis.IDENTITY])
+> 		"capsules":
+> 			for sz in [-0.04, 0.04]:
+> 				var cp := CapsuleShape3D.new()
+> 				cp.radius = rr
+> 				cp.height = 0.22 + 2.0 * rr
+> 				shapes.append([cp, Vector3(0.0, bottom + rr, sz), Basis(Z_AXIS, -PI / 2.0)])
+> 		"pads":
+> 			for sx in [-0.105, 0.105]:
+> 				for sz in [-0.035, 0.035]:
+> 					var bx := BoxShape3D.new()
+> 					bx.size = Vector3(0.03, 2.0 * rr, 0.03)
+> 					shapes.append([bx, Vector3(sx, bottom + rr, sz), Basis.IDENTITY])
+> 		_:
+> 			for sx in [-0.11, 0.11]:
+> 				for sz in [-0.04, 0.04]:
+> 					var sp4 := SphereShape3D.new()
+> 					sp4.radius = rr
+> 					shapes.append([sp4, Vector3(sx, bottom + rr, sz), Basis.IDENTITY])
+> 	for it in shapes:
+> 		var cs := CollisionShape3D.new()
+> 		cs.shape = it[0]
+> 		cs.transform = Transform3D(it[2], it[1])
+> 		foot.add_child(cs)
+> 	foot.center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
+> 	foot.center_of_mass = Vector3.ZERO
+> 	foot.inertia = body_inertia["foot_" + side]
+> 
+> 
+368a409
+> 	var hinge := bool(cfg.hinge_lock) and (n.begins_with("ankle") or n.begins_with("knee") or n.begins_with("elbow"))
+371c412
+< 		if rigid:
+---
+> 		if rigid or (hinge and axis < 2):
+467a509,514
+> 	if bool(cfg.settle_anchor) and t >= float(cfg.t_settle):
+> 		for side in ["l", "r"]:
+> 			var fb: RigidBody3D = bodies["foot_" + side]
+> 			if fb.axis_lock_linear_x:
+> 				fb.axis_lock_linear_x = false
+> 				fb.axis_lock_linear_z = false
+730a778,779
+> 		"slip_now": 0.0, "slip_ramp_end": -1.0,
+> 		"slip_push_l": 0.0, "slip_push_r": 0.0, "slip_settle_l": 0.0, "slip_settle_r": 0.0,
+779c828,830
+< 			m["slip_settle"] = maxf(float(m["slip_settle"]), Vector2(d0.x, d0.z).length())
+---
+> 			var s0 := Vector2(d0.x, d0.z).length()
+> 			m["slip_settle"] = maxf(float(m["slip_settle"]), s0)
+> 			m["slip_settle_" + side] = maxf(float(m["slip_settle_" + side]), s0)
+787a839
+> 			m["slip_push_" + side] = maxf(float(m["slip_push_" + side]), sl)
+792a845,847
+> 		m["slip_now"] = slip
+> 		if float(m["slip_ramp_end"]) < 0.0 and t >= float(cfg.t_settle) + float(cfg.push_ramp):
+> 			m["slip_ramp_end"] = slip
+870a926,931
+> 		"slip_push_l_mm": float(m["slip_push_l"]) * 1000.0,
+> 		"slip_push_r_mm": float(m["slip_push_r"]) * 1000.0,
+> 		"slip_settle_l_mm": float(m["slip_settle_l"]) * 1000.0,
+> 		"slip_settle_r_mm": float(m["slip_settle_r"]) * 1000.0,
+> 		"slip_ramp_mm": maxf(float(m["slip_ramp_end"]), 0.0) * 1000.0,
+> 		"creep_mm": (float(m["slip_now"]) - maxf(float(m["slip_ramp_end"]), 0.0)) * 1000.0,

@@ -1,0 +1,87 @@
+71c71,79
+< 	"pin_hands": false,      # R10: contrafactual — prende as mãos na carga (PinJoint3D) em t_settle
+---
+> 	"pin_hands": false,
+> 	"arm_world": false,      # R11(a): alvo do braço no referencial do mundo (compensa a inclinação REAL do tronco)
+> 	"arm_ik_hold": false,    # R11(b): IK de 2 elos mantendo a mão na altura do contato inicial, mirando a face
+> 	"hand_tan_gain": 0.0,    # R11(c): força virtual na mão = ganho × atrito medido na mão (descarrega a tangencial)
+> 	"hand_tan_tau": 0.05,    # R11(c): constante de tempo do filtro da tangencial medida (s)
+> 	"hand_ft_sign": 1,       # R11(c): convenção do impulso relatado (= +1, igual à sondagem dos pés no R9)
+> 	"palm": false,           # R11(d): palma plana — 4 esferas-proxy na ponta do antebraço
+> 	"hand_friction": 0.0,    # R11(e): atrito do material da mão (0 = material padrão, μ = 1,0)
+> 	"hand_rough": false,     # R11(e): rough na mão (o atrito da mão prevalece na combinação)      # R10: contrafactual — prende as mãos na carga (PinJoint3D) em t_settle
+117a126,128
+> var hand_ft_vec: Dictionary = {"l": Vector2.ZERO, "r": Vector2.ZERO}   # R11: tangencial (y, z) com sinal, força NA mão
+> var hand_ft_f: Dictionary = {"l": Vector2.ZERO, "r": Vector2.ZERO}     # R11: idem filtrada
+> var hand0_y: Dictionary = {}                                            # R11(b): altura da mão no início do empurrão
+156c167
+< 	if bool(cfg.diag):
+---
+> 	if bool(cfg.diag) or float(cfg.hand_tan_gain) > 0.0:
+160a172,192
+> 	for side in ["l", "r"]:
+> 		var fa2: RigidBody3D = bodies["farm_" + side]
+> 		if bool(cfg.palm):
+> 			# R11(d): palma plana. A cápsula continua, mas as 4 esferas tocam a face antes da ponta arredondada.
+> 			for sy in [-0.025, 0.025]:
+> 				for sz in [-0.025, 0.025]:
+> 					var cs := CollisionShape3D.new()
+> 					var sp := SphereShape3D.new()
+> 					sp.radius = 0.01
+> 					cs.shape = sp
+> 					cs.position = Vector3(ARM_SEG * 0.5 - 0.005, sy, sz)
+> 					fa2.add_child(cs)
+> 			fa2.center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
+> 			fa2.center_of_mass = Vector3.ZERO
+> 			var bi: Vector3 = body_inertia["farm_" + side]   # no frame da cápsula (eixo = Y da shape)
+> 			fa2.inertia = Vector3(bi.y, bi.x, bi.z)           # no frame do corpo (eixo do braço = X)
+> 		if float(cfg.hand_friction) > 0.0:
+> 			var hm := PhysicsMaterial.new()
+> 			hm.friction = float(cfg.hand_friction)
+> 			hm.rough = bool(cfg.hand_rough)
+> 			fa2.physics_material_override = hm
+600a633
+> 		_arm_targets(side)
+606a640,663
+> func _arm_targets(side: String) -> void:
+> 	## R11(a)/(b): alvos dos braços. Sem as opções, fica o alvo original (relativo ao alvo do tronco).
+> 	var tor: RigidBody3D = bodies["torso"]
+> 	var q_tor := tor.global_transform.basis.get_rotation_quaternion()
+> 	var tip := (bodies["farm_" + side] as RigidBody3D).to_global(Vector3(ARM_SEG * 0.5, 0, 0))
+> 	if bool(cfg.arm_ik_hold) and t >= float(cfg.t_settle):
+> 		if not hand0_y.has(side):
+> 			hand0_y[side] = tip.y
+> 		var sh: Vector3 = tor.to_global(joints[jidx["shoulder_" + side]]["anchor_p"])
+> 		var face_x := load_body.global_position.x - 0.2
+> 		var d := Vector2(face_x - sh.x, float(hand0_y[side]) - sh.y)
+> 		var L := ARM_SEG
+> 		var dl := clampf(d.length(), 0.05, 2.0 * L - 1e-4)
+> 		var phi := atan2(d.y, d.x)
+> 		var beta := acos(clampf(dl / (2.0 * L), -1.0, 1.0))   # elos iguais: β = γ
+> 		var a_u := phi - beta     # cotovelo para baixo
+> 		var a_f := phi + beta
+> 		joints[jidx["shoulder_" + side]]["q_t"] = q_tor.inverse() * Quaternion(Z_AXIS, a_u)
+> 		joints[jidx["elbow_" + side]]["q_t"] = Quaternion(Z_AXIS, a_f - a_u)
+> 	elif bool(cfg.arm_world):
+> 		joints[jidx["shoulder_" + side]]["q_t"] = q_tor.inverse()   # braço horizontal no mundo
+> 		joints[jidx["elbow_" + side]]["q_t"] = Quaternion.IDENTITY
+> 
+> 
+768a826,832
+> 	# R11(c): descarrega a tangencial da mão — força virtual na mão na direção do atrito medido NA mão,
+> 	# para o braço deixar de exigir do contato a componente vertical/lateral (interna, base no tronco).
+> 	if float(cfg.hand_tan_gain) > 0.0 and t >= float(cfg.t_settle):
+> 		for side in ["l", "r"]:
+> 			var tip2 := (bodies["farm_" + side] as RigidBody3D).to_global(Vector3(ARM_SEG * 0.5, 0, 0))
+> 			var fv: Vector2 = (hand_ft_f[side] as Vector2) * float(cfg.hand_tan_gain)
+> 			_jt(chain_arm[side], tip2, Vector3(0.0, fv.x, fv.y), tau)
+1128a1193,1195
+> 		hand_ft_vec[side] = ft / dt * float(int(cfg.hand_ft_sign))
+> 		var a := clampf(dt / maxf(float(cfg.hand_tan_tau), dt), 0.0, 1.0)
+> 		hand_ft_f[side] = (hand_ft_f[side] as Vector2).lerp(hand_ft_vec[side] as Vector2, a)
+1299,1300c1366,1367
+< 	if bool(cfg.diag):
+< 		_read_hand_contacts()   # R10
+---
+> 	if bool(cfg.diag) or float(cfg.hand_tan_gain) > 0.0:
+> 		_read_hand_contacts()   # R10/R11

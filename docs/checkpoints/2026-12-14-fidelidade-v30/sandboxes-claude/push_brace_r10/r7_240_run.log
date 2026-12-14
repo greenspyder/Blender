@@ -1,0 +1,18 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+R7 | Godot 4.7.2-stable (official) | GodotPhysics3D | 240 Hz | load_k=3118 | 14 casos
+X1   r25 + dobradiças, ff 0.85 (=X1 R6)           solver=16 disp=0.0309 push E/D=27.4/18.7 util E/D=0.12/0.15 audit=ok wall=5.973 ms deslizou
+Z4   rígido + r25, ff 1.0, k_lin ×2 (=Z4 R6)      solver=16 disp=0.0313 push E/D=10.2/6.9 util E/D=0.18/0.19 audit=ok wall=5.481 ms deslizou
+A1   Z4 + âncora k 5000, c 100                    solver=16 disp=0.0313 push E/D=9.5/6.2 util E/D=0.27/0.29 audit=VIOLOU wall=5.350 ms deslizou auditoria violada
+A2   Z4 + âncora k 20000, c 300                   solver=16 disp=0.0313 push E/D=6.0/4.8 util E/D=0.44/0.43 audit=VIOLOU wall=5.690 ms deslizou auditoria violada
+A3   Z4 + âncora k 60000, c 600                   solver=16 disp=0.0311 push E/D=11.7/3.1 util E/D=0.51/0.52 audit=VIOLOU wall=3.473 ms deslizou auditoria violada
+A4   X1 + âncora k 20000, c 300                   solver=16 disp=0.0308 push E/D=24.2/12.0 util E/D=0.42/0.45 audit=VIOLOU wall=5.754 ms deslizou auditoria violada
+S32z Z4 + solver 32                               solver=32 disp=0.0313 push E/D=7.7/6.8 util E/D=0.19/0.15 audit=ok wall=4.843 ms deslizou
+S64z Z4 + solver 64                               solver=64 disp=0.0309 push E/D=3.7/2.5 util E/D=0.19/0.13 audit=ok wall=4.307 ms PASSA
+S128z Z4 + solver 128                              solver=128 disp=0.0304 push E/D=1.5/1.6 util E/D=0.17/0.11 audit=ok wall=5.143 ms PASSA
+S32x X1 + solver 32                               solver=32 disp=0.0302 push E/D=14.4/5.7 util E/D=0.14/0.14 audit=ok wall=5.618 ms deslizou
+S64x X1 + solver 64                               solver=64 disp=0.0300 push E/D=3.2/3.9 util E/D=0.14/0.13 audit=ok wall=5.261 ms PASSA
+S128x X1 + solver 128                              solver=128 disp=0.0301 push E/D=3.4/3.6 util E/D=0.13/0.13 audit=ok wall=6.940 ms PASSA
+AS   Z4 + âncora k 20000 + solver 32              solver=32 disp=0.0313 push E/D=6.5/6.5 util E/D=0.40/0.45 audit=VIOLOU wall=6.182 ms deslizou auditoria violada
+K0   baseline padrão após solver alterado         solver=16 disp=0.0132 push E/D=24.5/19.4 util E/D=0.17/0.18 audit=ok wall=6.165 ms jitter-ω deslizou < alvo
+ok: results/r7_240hz.md

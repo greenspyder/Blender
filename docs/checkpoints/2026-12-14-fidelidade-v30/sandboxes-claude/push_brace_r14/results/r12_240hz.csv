@@ -1,0 +1,9 @@
+id;caso;disp_m;slip_max_mm;slip_l_mm;slip_r_mm;perr_mm;v_rms;w_max;w_body;exploded;pass;grip_valid;grip_broken_l;grip_broken_r;grip_break_t_l;grip_break_t_r;hand_probe_sign;hand_sign_used;wall_ms_step
+R0;referência (=R0 do R11);0.0180395;29.30;29.30;8.12;32.9;0.0023;1.773;foot_l;false;false;true;;;;;1;1;4.2938
+G1;grip fixo 50 N, k 10000, c 150;0.0215250;27.97;27.97;7.31;35.5;0.0025;1.761;foot_l;false;false;true;true;false;1.2916666666667;-1.0;1;1;4.9596
+G2;grip fixo 150 N, k 40000, c 400;0.0343500;31.31;31.31;8.82;43.8;0.0023;1.426;foot_r;false;false;true;false;false;-1.0;-1.0;1;1;3.2519
+G3;grip 1,0×Fn (piso 0, teto 150 N), k 20000, c 300;0.0303632;38.24;38.24;13.36;40.6;0.0022;1.360;foot_r;false;false;false;false;true;-1.0;6.97499999999984;1;1;1.8936
+C_rev1;descarga 1,0, sinal sondado no caso;0.0143281;31.13;31.13;9.44;27.7;0.0025;2.007;foot_l;false;false;true;;;;;1;1;1.7147
+C_rev05;descarga 0,5, sinal sondado no caso;0.0158940;14.54;14.54;8.09;32.7;0.0029;2.649;foot_l;false;false;true;;;;;1;1;1.5931
+H_PIN;mãos presas (teto contrafactual);0.0419459;22.16;22.16;14.50;55.9;0.0000;1.432;foot_r;false;false;true;;;;;0;1;2.1723
+K0;baseline padrão, 6 s (controle);0.0131936;24.47;24.47;19.45;64.5;0.0016;16.176;foot_r;false;false;true;;;;;0;1;2.2204

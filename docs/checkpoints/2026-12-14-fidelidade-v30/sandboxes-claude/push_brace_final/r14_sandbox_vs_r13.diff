@@ -1,0 +1,25 @@
+93a94,95
+> 	"fgrip_implicit": false, # R14 (diagnóstico declarado): forma implícita/SPD da mola da pega, F = (−k(e + dt·v) − c·v)/(1 + c·dt/m_eff)
+> 	"fgrip_meff": 5.2,       # R14: massa efetiva vista pela pega (pé 1,2 kg + canela 4 kg, tornozelo travado)
+1316c1318,1319
+< 				"f_sum": 0.0, "n": 0, "near": 0, "f_max": 0.0, "viol": 0, "audit_n": 0, "audit_max": 0.0}
+---
+> 				"f_sum": 0.0, "n": 0, "near": 0, "f_max": 0.0, "viol": 0, "audit_n": 0, "audit_max": 0.0,
+> 				"defl_mm": 0.0, "defl_max_mm": 0.0, "f_end": 0.0}
+1343c1346,1352
+< 		var demand := -float(cfg.fgrip_k) * (p - (g["p0"] as Vector2)) - float(cfg.fgrip_c) * Vector2(v.x, v.z)
+---
+> 		var e := p - (g["p0"] as Vector2)
+> 		var vv := Vector2(v.x, v.z)
+> 		g["defl_mm"] = e.length() * 1000.0
+> 		g["defl_max_mm"] = maxf(float(g["defl_max_mm"]), e.length() * 1000.0)
+> 		var demand := -float(cfg.fgrip_k) * e - float(cfg.fgrip_c) * vv
+> 		if bool(cfg.fgrip_implicit):
+> 			demand = (-float(cfg.fgrip_k) * (e + dt * vv) - float(cfg.fgrip_c) * vv) / (1.0 + float(cfg.fgrip_c) * dt / float(cfg.fgrip_meff))
+1357a1367
+> 		g["f_end"] = demand.length()
+1412a1423
+> 			"defl_end_mm": g["defl_mm"], "defl_max_mm": g["defl_max_mm"], "f_end": g["f_end"],
+1504a1516,1517
+> 		"fdefl_l": float(fgrip["l"]["defl_mm"]) if fgrip.has("l") else 0.0,
+> 		"fdefl_r": float(fgrip["r"]["defl_mm"]) if fgrip.has("r") else 0.0,

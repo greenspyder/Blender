@@ -1,0 +1,208 @@
+[18:51:54] espera 0s, outros Godot: 1
+  pid 50675: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_ombro.gd
+[18:52:09] espera 15s, outros Godot: 1
+  pid 50675: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_ombro.gd
+[18:52:24] espera 30s, outros Godot: 1
+  pid 50675: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_ombro.gd
+[18:52:39] espera 45s, outros Godot: 1
+  pid 50675: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_ombro.gd
+[18:52:54] espera 60s, outros Godot: 1
+  pid 50675: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_ombro.gd
+[18:53:09] espera 75s, outros Godot: 1
+  pid 50675: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_ombro.gd
+[18:53:24] espera 90s, outros Godot: 1
+  pid 50675: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_ombro.gd
+[18:53:39] espera 105s, outros Godot: 1
+  pid 50675: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_ombro.gd
+[18:53:54] espera 120s, outros Godot: 1
+  pid 50675: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_ombro.gd
+[18:54:09] espera 135s, outros Godot: 1
+  pid 50675: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_ombro.gd
+[18:54:24] espera 150s, outros Godot: 1
+  pid 50675: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_ombro.gd
+[18:54:39] espera 165s, outros Godot: 1
+  pid 50675: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_ombro.gd
+[18:54:54] espera 180s, outros Godot: 1
+  pid 50675: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_ombro.gd
+[18:55:09] espera 195s, outros Godot: 1
+  pid 50675: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_ombro.gd
+[18:55:24] espera 210s, outros Godot: 1
+  pid 50675: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_ombro.gd
+[18:55:39] espera 225s, outros Godot: 2
+  pid 71646: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --import --quit
+  pid 71647: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --import --quit
+[18:55:54] espera 240s, outros Godot: 2
+  pid 71646: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --import --quit
+  pid 71647: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --import --quit
+[18:56:09] espera 255s, outros Godot: 2
+  pid 71646: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --import --quit
+  pid 71647: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --import --quit
+[18:56:24] espera 270s, outros Godot: 2
+  pid 71646: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --import --quit
+  pid 71647: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --import --quit
+[18:56:39] espera 285s, outros Godot: 2
+  pid 71646: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --import --quit
+  pid 71647: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --import --quit
+[18:56:54] espera 300s, outros Godot: 2
+  pid 71646: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --import --quit
+  pid 71647: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --import --quit
+[18:57:09] espera 315s, outros Godot: 2
+  pid 71646: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --import --quit
+  pid 71647: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --import --quit
+[18:57:24] espera 330s, outros Godot: 3
+  pid 77357: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --headless --path palco-proj --import
+  pid 77397: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_tras.gd
+  pid 77403: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_restante.gd
+[18:57:39] espera 345s, outros Godot: 3
+  pid 77357: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --headless --path palco-proj --import
+  pid 77397: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_tras.gd
+  pid 77403: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_restante.gd
+[18:57:54] espera 360s, outros Godot: 2
+  pid 77397: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_tras.gd
+  pid 77403: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_restante.gd
+[18:58:09] espera 375s, outros Godot: 2
+  pid 77397: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_tras.gd
+  pid 77403: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_restante.gd
+[18:58:24] espera 390s, outros Godot: 2
+  pid 77397: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_tras.gd
+  pid 77403: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_restante.gd
+[18:58:39] espera 405s, outros Godot: 2
+  pid 77397: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_tras.gd
+  pid 77403: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_restante.gd
+[18:58:54] espera 420s, outros Godot: 2
+  pid 77397: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_tras.gd
+  pid 77403: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_restante.gd
+[18:59:09] espera 435s, outros Godot: 2
+  pid 77397: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_tras.gd
+  pid 77403: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_restante.gd
+[18:59:24] espera 450s, outros Godot: 2
+  pid 77397: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_tras.gd
+  pid 77403: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_restante.gd
+[18:59:39] espera 465s, outros Godot: 2
+  pid 77397: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_tras.gd
+  pid 77403: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_restante.gd
+[18:59:54] espera 480s, outros Godot: 2
+  pid 77397: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_tras.gd
+  pid 77403: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_restante.gd
+[19:00:09] espera 495s, outros Godot: 2
+  pid 77397: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_tras.gd
+  pid 77403: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_restante.gd
+[19:00:24] espera 510s, outros Godot: 2
+  pid 77397: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_tras.gd
+  pid 77403: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_restante.gd
+[19:00:39] espera 525s, outros Godot: 2
+  pid 77397: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_tras.gd
+  pid 77403: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_restante.gd
+[19:00:54] espera 540s, outros Godot: 1
+  pid 77403: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_restante.gd
+[19:01:09] espera 555s, outros Godot: 1
+  pid 77403: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_restante.gd
+[19:01:24] espera 570s, outros Godot: 1
+  pid 77403: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_restante.gd
+[19:01:39] espera 585s, outros Godot: 1
+  pid 77403: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_restante.gd
+[19:01:54] espera 600s, outros Godot: 1
+  pid 90267: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --import --quit
+[19:02:09] espera 615s, outros Godot: 1
+  pid 90267: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --import --quit
+[19:02:24] espera 630s, outros Godot: 1
+  pid 90267: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --import --quit
+[19:02:39] espera 645s, outros Godot: 1
+  pid 90267: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --import --quit
+[19:02:54] espera 660s, outros Godot: 1
+  pid 90267: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --import --quit
+[19:03:10] espera 676s, outros Godot: 1
+  pid 90267: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --import --quit
+[19:03:25] espera 691s, outros Godot: 1
+  pid 93093: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_cintura.gd
+[19:03:40] espera 706s, outros Godot: 2
+  pid 93093: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_cintura.gd
+  pid 93146: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path palco-proj --script res://palco.gd
+[19:03:55] espera 721s, outros Godot: 2
+  pid 93093: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_cintura.gd
+  pid 93146: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path palco-proj --script res://palco.gd
+[19:04:10] espera 736s, outros Godot: 2
+  pid 93093: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_cintura.gd
+  pid 93146: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path palco-proj --script res://palco.gd
+[19:04:25] espera 751s, outros Godot: 2
+  pid 93093: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_cintura.gd
+  pid 93146: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path palco-proj --script res://palco.gd
+[19:04:40] espera 766s, outros Godot: 2
+  pid 93093: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_cintura.gd
+  pid 93146: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path palco-proj --script res://palco.gd
+[19:04:55] espera 781s, outros Godot: 2
+  pid 93093: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_cintura.gd
+  pid 93146: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path palco-proj --script res://palco.gd
+[19:05:10] espera 796s, outros Godot: 2
+  pid 93093: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_cintura.gd
+  pid 93146: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path palco-proj --script res://palco.gd
+[19:05:25] espera 811s, outros Godot: 2
+  pid 93093: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_cintura.gd
+  pid 93146: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path palco-proj --script res://palco.gd
+[19:05:40] espera 826s, outros Godot: 2
+  pid 93093: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_cintura.gd
+  pid 93146: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path palco-proj --script res://palco.gd
+[19:05:55] espera 841s, outros Godot: 2
+  pid 93093: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_cintura.gd
+  pid 93146: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path palco-proj --script res://palco.gd
+[19:06:10] espera 856s, outros Godot: 2
+  pid 93093: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_cintura.gd
+  pid 93146: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path palco-proj --script res://palco.gd
+[19:06:25] espera 871s, outros Godot: 2
+  pid 93093: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_cintura.gd
+  pid 93146: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path palco-proj --script res://palco.gd
+[19:06:40] espera 886s, outros Godot: 2
+  pid 93093: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_cintura.gd
+  pid 93146: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path palco-proj --script res://palco.gd
+[19:06:55] espera 901s, outros Godot: 2
+  pid 93093: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_cintura.gd
+  pid 93146: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path palco-proj --script res://palco.gd
+[19:07:10] espera 916s, outros Godot: 2
+  pid 93093: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_cintura.gd
+  pid 93146: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path palco-proj --script res://palco.gd
+[19:07:25] espera 931s, outros Godot: 2
+  pid 93093: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_cintura.gd
+  pid 93146: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path palco-proj --script res://palco.gd
+[19:07:40] espera 946s, outros Godot: 2
+  pid 93093: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_cintura.gd
+  pid 93146: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path palco-proj --script res://palco.gd
+[19:07:55] espera 961s, outros Godot: 2
+  pid 93093: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_cintura.gd
+  pid 93146: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path palco-proj --script res://palco.gd
+[19:08:10] espera 976s, outros Godot: 2
+  pid 93093: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_cintura.gd
+  pid 93146: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path palco-proj --script res://palco.gd
+[19:08:25] espera 991s, outros Godot: 2
+  pid 93093: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_cintura.gd
+  pid 93146: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path palco-proj --script res://palco.gd
+[19:08:40] espera 1006s, outros Godot: 2
+  pid 93093: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_cintura.gd
+  pid 93146: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path palco-proj --script res://palco.gd
+[19:08:55] espera 1021s, outros Godot: 1
+  pid 93146: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path palco-proj --script res://palco.gd
+[19:09:10] espera 1036s, outros Godot: 1
+  pid 93146: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path palco-proj --script res://palco.gd
+[19:09:25] espera 1051s, outros Godot: 1
+  pid 93146: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path palco-proj --script res://palco.gd
+[19:09:40] espera 1066s, outros Godot: 1
+  pid 93146: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path palco-proj --script res://palco.gd
+[19:09:55] espera 1081s, outros Godot: 1
+  pid 93146: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path palco-proj --script res://palco.gd
+[19:10:10] espera 1096s, outros Godot: 1
+  pid 93146: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path palco-proj --script res://palco.gd
+[19:10:25] espera 1111s, outros Godot: 1
+  pid 93146: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path palco-proj --script res://palco.gd
+[19:10:40] espera 1126s, outros Godot: 1
+  pid 93146: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path palco-proj --script res://palco.gd
+[19:10:55] espera 1141s, outros Godot: 1
+  pid 93146: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path palco-proj --script res://palco.gd
+[19:11:10] espera 1156s, outros Godot: 1
+  pid 93146: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path palco-proj --script res://palco.gd
+[19:11:25] espera 1171s, outros Godot: 1
+  pid 93146: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path palco-proj --script res://palco.gd
+[19:11:40] espera 1186s, outros Godot: 1
+  pid 93146: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path palco-proj --script res://palco.gd
+[19:11:55] espera 1201s, outros Godot: 1
+  pid 93146: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path palco-proj --script res://palco.gd
+Teto de espera atingido: lançando mesmo com contenção (declarar).
+CMD: /home/hatch/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --headless --fixed-fps 240 --path . res://bench/r9.tscn -- --load_k=3118

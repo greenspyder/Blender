@@ -1,0 +1,12 @@
+190c190
+< 	if bool(cfg.diag) or float(cfg.hand_tan_gain) > 0.0:
+---
+> 	if bool(cfg.diag) or float(cfg.hand_tan_gain) > 0.0 or String(cfg.grip_mode) != "":   # pega de mão precisa da Fn da mão
+979c979
+< 			var key := "ref0_" + side
+---
+> 			var key: String = "ref0_" + side
+1631c1631
+< 	if bool(cfg.diag) or float(cfg.hand_tan_gain) > 0.0:
+---
+> 	if bool(cfg.diag) or float(cfg.hand_tan_gain) > 0.0 or String(cfg.grip_mode) != "":   # pega de mão precisa da Fn da mão

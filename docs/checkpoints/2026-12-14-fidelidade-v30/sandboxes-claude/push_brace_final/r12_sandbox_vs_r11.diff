@@ -1,0 +1,134 @@
+79c79,89
+< 	"hand_rough": false,     # R11(e): rough na mão (o atrito da mão prevalece na combinação)      # R10: contrafactual — prende as mãos na carga (PinJoint3D) em t_settle
+---
+> 	"hand_rough": false,     # R11(e): rough na mão (o atrito da mão prevalece na combinação)
+> 	# --- R12: grip auditável (força tangencial em script, entre mão e carga) ---
+> 	"grip_mode": "",         # "" desligado | "fixed" (limite fixo) | "mu" (limite = grip_mu × Fn medida)
+> 	"grip_k": 20000.0,       # N/m — mola tangencial (y, z) para o ponto de pega na face
+> 	"grip_c": 300.0,         # N·s/m
+> 	"grip_limit": 50.0,      # N por mão (modo fixed)
+> 	"grip_mu": 1.0,          # modo mu: limite = grip_mu × Fn medida no passo anterior
+> 	"grip_floor": 0.0,       # N (modo mu)
+> 	"grip_ceiling": 150.0,   # N (modo mu)
+> 	"grip_engage_fn": 5.0,   # N — a pega engata quando a normal da mão passa disso pela 1ª vez após t_settle
+> 	"grip_release_steps": 24, # passos seguidos sem contato (Fn ≤ 1 N) → pega solta (sem reengate)
+128c138,140
+< var hand0_y: Dictionary = {}                                            # R11(b): altura da mão no início do empurrão
+---
+> var hand0_y: Dictionary = {}
+> var grip: Dictionary = {}          # R12: estado por mão
+> var hand_probe: Dictionary = {"sum": 0.0, "n": 0, "sign": 0}   # R12: sondagem do sinal pelo impulso NORMAL da mão                                            # R11(b): altura da mão no início do empurrão
+1193c1205,1220
+< 		hand_ft_vec[side] = ft / dt * float(int(cfg.hand_ft_sign))
+---
+> 		# R12: sondagem no próprio caso — a força da carga SOBRE a mão aponta para −X.
+> 		# Se o impulso normal relatado (com sinal) for negativo, o relato é a força sobre a mão (sinal +1).
+> 		if fn > 0.0:
+> 			var raw_x := 0.0
+> 			for i in st.get_contact_count():
+> 				if st.get_contact_collider_object(i) == load_body:
+> 					raw_x += st.get_contact_impulse(i).x
+> 			hand_probe["sum"] = float(hand_probe["sum"]) + raw_x / dt
+> 			hand_probe["n"] = int(hand_probe["n"]) + 1
+> 			if int(hand_probe["sign"]) == 0 and int(hand_probe["n"]) >= 240:
+> 				var mean_x := float(hand_probe["sum"]) / float(hand_probe["n"])
+> 				hand_probe["sign"] = 1 if mean_x < 0.0 else -1
+> 		var sg := int(cfg.hand_ft_sign)
+> 		if sg == 0:
+> 			sg = int(hand_probe["sign"])   # 0 enquanto a sondagem não fecha → descarga inativa
+> 		hand_ft_vec[side] = ft / dt * float(sg)
+1197a1225,1306
+> func _grip_limit(side: String, fn: float) -> float:
+> 	if String(cfg.grip_mode) == "mu":
+> 		return clampf(float(cfg.grip_mu) * fn, float(cfg.grip_floor), float(cfg.grip_ceiling))
+> 	return float(cfg.grip_limit)
+> 
+> 
+> func _apply_grip() -> void:
+> 	## R12 — grip auditável: mola+amortecedor TANGENCIAL (y, z) entre a ponta da mão e o ponto de pega na
+> 	## face da carga. Só age com contato (não puxa a carga na normal). Ruptura no estilo breakForce:
+> 	## se a força exigida passar do limite declarado, a pega rompe de vez (força zero a partir dali).
+> 	if String(cfg.grip_mode) == "" or t < float(cfg.t_settle):
+> 		return
+> 	for side in ["l", "r"]:
+> 		if not grip.has(side):
+> 			grip[side] = {"engaged": false, "broken": false, "released": false, "p0": Vector2.ZERO, "nocontact": 0,
+> 				"f_prev": Vector2.ZERO, "lim_prev": 0.0, "break_t": -1.0, "break_disp": 0.0, "demand_at_break": 0.0,
+> 				"f_sum": 0.0, "n": 0, "near": 0, "viol": 0, "audit_n": 0, "audit_max": 0.0, "f_max": 0.0}
+> 		var g: Dictionary = grip[side]
+> 		var fa: RigidBody3D = bodies["farm_" + side]
+> 		var tip := fa.to_global(Vector3(ARM_SEG * 0.5, 0, 0))
+> 		var fn := float(hand_fn[side])
+> 		# --- juiz: a força aplicada no passo anterior × o limite medido NESSE MESMO passo
+> 		var fp: Vector2 = g.f_prev
+> 		if fp.length() > 0.0:
+> 			var lim_now := _grip_limit(side, fn)
+> 			var ratio := 1.0e9 if lim_now <= 1e-6 else fp.length() / lim_now
+> 			g["audit_n"] = int(g.audit_n) + 1
+> 			g["audit_max"] = maxf(float(g.audit_max), ratio)
+> 			if ratio > 1.0:
+> 				g["viol"] = int(g.viol) + 1
+> 		g["f_prev"] = Vector2.ZERO
+> 		if bool(g.broken) or bool(g.released):
+> 			continue
+> 		if not bool(g.engaged):
+> 			if fn > float(cfg.grip_engage_fn):
+> 				g["engaged"] = true
+> 				g["p0"] = Vector2(tip.y, tip.z)
+> 			continue
+> 		if fn <= 1.0:
+> 			g["nocontact"] = int(g.nocontact) + 1
+> 			if int(g.nocontact) >= int(cfg.grip_release_steps):
+> 				g["released"] = true
+> 			continue
+> 		g["nocontact"] = 0
+> 		var r := tip - fa.global_position
+> 		var vtip := fa.linear_velocity + fa.angular_velocity.cross(r)
+> 		var p := Vector2(tip.y, tip.z)
+> 		var demand := -float(cfg.grip_k) * (p - (g.p0 as Vector2)) - float(cfg.grip_c) * Vector2(vtip.y, vtip.z)
+> 		var lim := _grip_limit(side, fn)
+> 		if demand.length() > lim:
+> 			g["broken"] = true
+> 			g["break_t"] = t - float(cfg.t_settle)
+> 			g["break_disp"] = load_body.global_position.x - load_rest_x
+> 			g["demand_at_break"] = demand.length()
+> 			continue
+> 		if demand.length() >= 0.9 * lim:
+> 			g["near"] = int(g.near) + 1
+> 		fa.apply_force(Vector3(0.0, demand.x, demand.y), r)
+> 		load_body.apply_central_force(Vector3(0.0, -demand.x, -demand.y))   # carga travada em y/z: reação absorvida
+> 		g["f_prev"] = demand
+> 		g["f_sum"] = float(g.f_sum) + demand.length()
+> 		g["n"] = int(g.n) + 1
+> 		g["f_max"] = maxf(float(g.f_max), demand.length())
+> 
+> 
+> func grip_summary() -> Dictionary:
+> 	var out := {}
+> 	for side in ["l", "r"]:
+> 		if not grip.has(side):
+> 			continue
+> 		var g: Dictionary = grip[side]
+> 		var steps_push := maxf((t - float(cfg.t_settle)) / dt, 1.0)
+> 		out[side] = {
+> 			"engaged": g.engaged, "broken": g.broken, "released": g.released, "break_t": g.break_t,
+> 			"break_disp": g.break_disp, "demand_at_break": g.demand_at_break,
+> 			"f_mean": float(g.f_sum) / maxf(float(g.n), 1.0), "f_max": g.f_max,
+> 			"active_frac": float(g.n) / steps_push, "near_frac": float(g.near) / maxf(float(g.n), 1.0),
+> 			"viol": g.viol, "audit_n": g.audit_n, "audit_max": g.audit_max,
+> 		}
+> 	return out
+> 
+> 
+1260a1370,1373
+> 		"grip_l": (grip["l"].f_prev as Vector2).length() if grip.has("l") else 0.0,
+> 		"grip_r": (grip["r"].f_prev as Vector2).length() if grip.has("r") else 0.0,
+> 		"grip_broken_l": bool(grip["l"].broken) if grip.has("l") else false,
+> 		"grip_broken_r": bool(grip["r"].broken) if grip.has("r") else false,
+1331a1445,1448
+> 		"grip": grip_summary(),
+> 		"hand_probe_mean_x": float(hand_probe["sum"]) / maxf(float(hand_probe["n"]), 1.0),
+> 		"hand_probe_sign": int(hand_probe["sign"]),
+> 		"hand_sign_used": int(cfg.hand_ft_sign) if int(cfg.hand_ft_sign) != 0 else int(hand_probe["sign"]),
+1375a1493
+> 	_apply_grip()           # R12: grip auditável (se ligado)

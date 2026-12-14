@@ -1,0 +1,135 @@
+69a70,71
+> 	"diag": false,           # R10: registra a decomposição cinemática, contatos das mãos, deriva por junta e forças
+> 	"pin_hands": false,      # R10: contrafactual — prende as mãos na carga (PinJoint3D) em t_settle
+112c114,118
+< var fn_hist: Dictionary = {"l": [], "r": []}         # R9: histórico de Fn para o mínimo recente
+---
+> var fn_hist: Dictionary = {"l": [], "r": []}
+> var hand_fn: Dictionary = {"l": 0.0, "r": 0.0}       # R10: força normal mão-carga (N)
+> var hand_ft: Dictionary = {"l": 0.0, "r": 0.0}       # R10: força tangencial mão-carga (N, YZ)
+> var hands_pinned := false
+> var dacc: Dictionary = {}                             # R10: acumuladores do intervalo entre amostras         # R9: histórico de Fn para o mínimo recente
+149a156,161
+> 	if bool(cfg.diag):
+> 		for side in ["l", "r"]:
+> 			var fa: RigidBody3D = bodies["farm_" + side]
+> 			fa.contact_monitor = true
+> 			fa.max_contacts_reported = 8
+> 	_reset_dacc()
+542a555,565
+> 	if bool(cfg.pin_hands) and not hands_pinned and t >= float(cfg.t_settle):
+> 		# R10 (contrafactual declarado): mão presa à carga no ponto da ponta do antebraço
+> 		for side in ["l", "r"]:
+> 			var fa: RigidBody3D = bodies["farm_" + side]
+> 			var pj := PinJoint3D.new()
+> 			pj.name = "PinHand_" + side
+> 			pj.transform = Transform3D(Basis.IDENTITY, fa.to_global(Vector3(ARM_SEG * 0.5, 0, 0)))
+> 			pj.node_a = fa.get_path()
+> 			pj.node_b = load_body.get_path()
+> 			add_child(pj)
+> 		hands_pinned = true
+736a760
+> 	m["ff_now"] = ff
+822c846
+< 		"sft_x_signed_sum": 0.0, "g_signed_sum": 0.0,
+---
+> 		"sft_x_signed_sum": 0.0, "g_signed_sum": 0.0, "diag": [], "ff_now": 0.0,
+899a924,928
+> 			if bool(cfg.diag):
+> 				(m["diag"] as Array).append(_diag_sample(t - float(cfg.t_settle)))
+> 				_reset_dacc()
+> 		if bool(cfg.diag):
+> 			_diag_accumulate()
+1083a1113,1199
+> func _read_hand_contacts() -> void:
+> 	## R10: contato mão(antebraço)-carga. Normal = |impulso_x| (a face é normal a X); tangencial = |(y, z)|.
+> 	for side in ["l", "r"]:
+> 		var fa: RigidBody3D = bodies["farm_" + side]
+> 		var st := PhysicsServer3D.body_get_direct_state(fa.get_rid())
+> 		var fn := 0.0
+> 		var ft := Vector2.ZERO
+> 		if st:
+> 			for i in st.get_contact_count():
+> 				if st.get_contact_collider_object(i) != load_body:
+> 					continue
+> 				var imp := st.get_contact_impulse(i)
+> 				fn += absf(imp.x)
+> 				ft += Vector2(imp.y, imp.z)
+> 		hand_fn[side] = fn / dt
+> 		hand_ft[side] = ft.length() / dt
+> 
+> 
+> func _reset_dacc() -> void:
+> 	dacc = {"n": 0, "f_cpl": 0.0, "f_load": 0.0, "ff": 0.0, "hfn_l": 0.0, "hfn_r": 0.0, "hft_l": 0.0, "hft_r": 0.0,
+> 		"ffn_l": 0.0, "ffn_r": 0.0, "fft_l": 0.0, "fft_r": 0.0}
+> 
+> 
+> func _diag_accumulate() -> void:
+> 	dacc["n"] = int(dacc["n"]) + 1
+> 	dacc["f_cpl"] = float(dacc["f_cpl"]) + float(m.get("f_cpl_now", 0.0))
+> 	dacc["f_load"] = float(dacc["f_load"]) + float(m.get("f_load_now", 0.0))
+> 	dacc["ff"] = float(dacc["ff"]) + float(m.get("ff_now", 0.0))
+> 	for side in ["l", "r"]:
+> 		dacc["hfn_" + side] = float(dacc["hfn_" + side]) + float(hand_fn[side])
+> 		dacc["hft_" + side] = float(dacc["hft_" + side]) + float(hand_ft[side])
+> 		dacc["ffn_" + side] = float(dacc["ffn_" + side]) + float(foot_fn[side])
+> 		dacc["fft_" + side] = float(dacc["fft_" + side]) + (foot_ft[side] as Vector2).length()
+> 
+> 
+> func _diag_sample(t_rel: float) -> Dictionary:
+> 	## R10: fotografia do estado. Decomposição telescópica em X (exata):
+> 	## face_x = pés + (pelve − pés) + (ombros − pelve) + (mãos − ombros) + (face − mãos)
+> 	var n := maxf(float(dacc["n"]), 1.0)
+> 	var fl: RigidBody3D = bodies["foot_l"]
+> 	var fr: RigidBody3D = bodies["foot_r"]
+> 	var pel: RigidBody3D = bodies["pelvis"]
+> 	var tor: RigidBody3D = bodies["torso"]
+> 	var feet_x := (fl.global_position.x + fr.global_position.x) * 0.5
+> 	var sh_l: Vector3 = tor.to_global(joints[jidx["shoulder_l"]]["anchor_p"])
+> 	var sh_r: Vector3 = tor.to_global(joints[jidx["shoulder_r"]]["anchor_p"])
+> 	var sh_x := (sh_l.x + sh_r.x) * 0.5
+> 	var tip_l := (bodies["farm_l"] as RigidBody3D).to_global(Vector3(ARM_SEG * 0.5, 0, 0))
+> 	var tip_r := (bodies["farm_r"] as RigidBody3D).to_global(Vector3(ARM_SEG * 0.5, 0, 0))
+> 	var tip_x := (tip_l.x + tip_r.x) * 0.5
+> 	var face_x := load_body.global_position.x - 0.2
+> 	var lp := load_body.global_position
+> 	var jd: Dictionary = {}
+> 	for J in joints:
+> 		var pa: RigidBody3D = J["pb"]
+> 		var ch: RigidBody3D = J["cb"]
+> 		var rel := (pa.global_transform.basis.inverse() * ch.global_transform.basis).get_rotation_quaternion()
+> 		var dev := rotvec(rel * (J["q_spawn"] as Quaternion).inverse())   # no frame do pai
+> 		var trk := _joint_error(J)                                          # erro vs alvo (mundo)
+> 		jd[J["name"]] = {
+> 			"track_z_deg": rad_to_deg(trk.z),
+> 			"track_deg": rad_to_deg(trk.length()),
+> 			"spawn_z_deg": rad_to_deg(dev.z),
+> 			"offaxis_deg": rad_to_deg(Vector2(dev.x, dev.y).length()),
+> 			"rigid": bool(J["rigid"]),
+> 			"hinge": bool(cfg.hinge_lock) and (String(J["name"]).begins_with("ankle") or String(J["name"]).begins_with("knee") or String(J["name"]).begins_with("elbow")),
+> 		}
+> 	return {
+> 		"t": t_rel,
+> 		"disp": lp.x - load_rest_x,
+> 		"c_foot": feet_x, "c_legs": pel.global_position.x - feet_x, "c_spine": sh_x - pel.global_position.x,
+> 		"c_arm": tip_x - sh_x, "c_contact": face_x - tip_x, "face_x": face_x,
+> 		"foot_l_x": fl.global_position.x, "foot_r_x": fr.global_position.x,
+> 		"pel_x": pel.global_position.x, "pel_y": pel.global_position.y,
+> 		"tor_x": tor.global_position.x, "tor_y": tor.global_position.y,
+> 		"pel_pitch_deg": rad_to_deg(pel.global_transform.basis.get_euler().z),
+> 		"tor_pitch_deg": rad_to_deg(tor.global_transform.basis.get_euler().z),
+> 		"hand_l_y": tip_l.y - lp.y, "hand_l_z": tip_l.z - lp.z, "hand_r_y": tip_r.y - lp.y, "hand_r_z": tip_r.z - lp.z,
+> 		"f_cpl": float(dacc["f_cpl"]) / n, "f_load": float(dacc["f_load"]) / n, "ff": float(dacc["ff"]) / n,
+> 		"hfn_l": float(dacc["hfn_l"]) / n, "hfn_r": float(dacc["hfn_r"]) / n,
+> 		"hft_l": float(dacc["hft_l"]) / n, "hft_r": float(dacc["hft_r"]) / n,
+> 		"ffn_l": float(dacc["ffn_l"]) / n, "ffn_r": float(dacc["ffn_r"]) / n,
+> 		"fft_l": float(dacc["fft_l"]) / n, "fft_r": float(dacc["fft_r"]) / n,
+> 		"joints": jd,
+> 	}
+> 
+> 
+1148a1265
+> 		"diag": (m["diag"] as Array).duplicate(true),
+1181a1299,1300
+> 	if bool(cfg.diag):
+> 		_read_hand_contacts()   # R10

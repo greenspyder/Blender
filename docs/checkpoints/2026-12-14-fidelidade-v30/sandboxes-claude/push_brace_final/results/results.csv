@@ -1,0 +1,37 @@
+id;grupo;mudanca;disp_m;delta_vs_base_m;slip_mm;perr_mm;jerr_deg;v_rms;w_max;sat_pct;max_sep_mm;exploded;jitter;stable;pass;ctrl_ms;phys_ms;overrides
+B0;base;baseline;0.01319;+0.00000;24.47;64.52;18.208;0.0016;16.176;0.0;3.93;false;true;false;false;0.1660;59.2484;
+K0.5;H0 rigidez angular;k_ang ×0.5;0.01039;-0.00280;25.57;62.17;18.507;0.0012;17.017;0.0;3.90;false;true;false;false;0.2153;62.2896;k_ang=150.0
+K2.0;H0 rigidez angular;k_ang ×2.0;0.01482;+0.00163;74.12;67.25;17.188;0.0015;17.924;0.0;5.13;false;true;false;false;0.2227;62.5898;k_ang=600.0
+K4.0;H0 rigidez angular;k_ang ×4.0;0.01314;-0.00005;95.46;65.50;17.042;0.0016;16.562;0.0;3.97;false;true;false;false;0.2361;61.9665;k_ang=1200.0
+K8.0;H0 rigidez angular;k_ang ×8.0;0.01330;+0.00011;80.95;65.07;17.042;0.0015;15.078;0.0;3.97;false;true;false;false;0.2140;61.0888;k_ang=2400.0
+H1a;H1 distribuição;pernas mais macias (w_leg 0.3);0.01234;-0.00086;36.73;72.44;19.653;0.0015;20.359;0.0;7.35;false;true;false;false;0.1864;73.6336;w_leg=0.3
+H1b;H1 distribuição;braços mais rígidos (w_arm 1.0, tl_arm 1.0);0.01306;-0.00014;23.38;64.20;18.183;0.0015;16.102;0.0;3.93;false;true;false;false;0.1691;67.4638;w_arm=1.0, tl_arm=1.0
+H1c;H1 distribuição;coluna mais rígida (w_spine 3);0.01372;+0.00053;24.33;65.58;18.140;0.0015;16.058;0.0;3.93;false;true;false;false;0.3290;68.2327;w_spine=3.0
+H1d;H1 distribuição;pernas macias + braços rígidos;0.01135;-0.00184;36.23;71.13;19.428;0.0014;20.698;0.0;7.26;false;true;false;false;0.1848;70.0987;w_leg=0.3, w_arm=1.0, tl_arm=1.0
+H2a;H2 CoM;CoM PD 800, offset 5 cm;0.01598;+0.00279;36.21;62.63;18.832;0.0018;12.762;0.0;4.34;false;true;false;false;0.2874;63.5634;com_gain=800.0, com_damp=120.0, com_offset=0.05
+H2b;H2 CoM;CoM PD 1500, offset 8 cm;0.01519;+0.00200;14.26;26.40;3.938;0.0023;0.913;0.0;5.13;false;false;false;false;0.2825;71.7788;com_gain=1500.0, com_damp=200.0, com_offset=0.08
+H3a;H3 acoplamento linear;k_lin ×4;0.02280;+0.00961;24.70;49.87;18.126;0.0029;0.054;0.0;3.93;false;false;false;false;0.1649;66.9576;k_lin=6000.0
+H3b;H3 acoplamento linear;k_lin ×4 + SPD linear;0.02264;+0.00945;24.69;50.22;18.146;0.0029;0.035;0.0;3.93;false;false;false;false;0.2850;73.0563;k_lin=6000.0, lin_spd=true
+H3c;H3 acoplamento linear;c_lin ×4 (mais amortecido);0.01388;+0.00069;26.01;65.35;18.735;0.0014;9.307;0.0;3.90;false;true;false;false;0.3243;62.2990;c_lin=600.0
+H3d;H3 acoplamento linear;c_lin ×0.25 (menos amortecido);0.01295;-0.00024;25.08;64.26;18.053;0.0018;16.175;0.0;3.94;false;true;false;false;0.2546;160.1911;c_lin=37.5
+H3e;H3 acoplamento linear;50% do acoplamento no tronco;0.01596;+0.00277;24.29;65.30;18.201;0.0018;15.819;0.0;3.93;false;true;false;false;0.2615;58.4138;lin_torso_share=0.5
+H4a;H4 feedforward;ff 0.5×F_req (JT pernas+braços);0.02396;+0.01077;12.40;60.67;18.172;0.0033;23.231;0.0;3.93;false;true;false;false;0.1929;63.4556;ff_frac=0.5
+H4b;H4 feedforward;ff 1.0×F_req;0.03909;+0.02590;85.65;42.44;11.403;0.0051;48.556;4.2;4.53;false;true;false;false;0.1741;63.5855;ff_frac=1.0
+H4c;H4 feedforward;ff 1.5×F_req;0.04886;+0.03567;380.35;78.29;12.673;0.0063;59.858;16.6;10.54;false;true;false;false;0.2578;60.8072;ff_frac=1.5
+H4d;H4 feedforward;ff 1.0×F_req só pernas;0.03961;+0.02642;85.18;42.27;11.425;0.0047;48.157;4.2;4.62;false;true;false;false;0.2338;63.7876;ff_frac=1.0, ff_arms=false
+H5a;H5 limite de torque;limite 75 Nm;0.01319;+0.00000;24.47;64.52;18.208;0.0016;16.176;0.0;3.93;false;true;false;false;0.1694;59.9856;torque_limit=75.0
+H5b;H5 limite de torque;limite 300 Nm;0.01319;+0.00000;24.47;64.52;18.208;0.0016;16.176;0.0;3.93;false;true;false;false;0.1987;59.6831;torque_limit=300.0
+H5c;H5 limite de torque;limite 1000 Nm;0.01319;+0.00000;24.47;64.52;18.208;0.0016;16.176;0.0;3.93;false;true;false;false;0.2402;61.7228;torque_limit=1000.0
+H5d;H5 limite de torque;sem limite;0.01319;+0.00000;24.47;64.52;18.208;0.0016;16.176;0.0;3.93;false;true;false;false;0.3534;61.2944;torque_limit=0.0
+H6a;H6 postura pernas;alvo das pernas por IK (coerente);0.01210;-0.00109;24.05;54.58;18.148;0.0016;15.390;0.0;3.93;false;true;false;false;0.2132;56.9183;leg_ik=true
+H6b;H6 postura pernas;escora 10° (sem IK);0.00291;-0.01028;21.36;44.68;17.776;0.0008;12.724;0.0;3.93;false;true;false;false;0.1629;58.0028;brace_lean_deg=10.0
+H6c;H6 postura pernas;escora 10° + IK;0.01125;-0.00194;20.93;53.26;18.131;0.0016;14.366;0.0;3.93;false;true;false;false;0.1514;63.0265;brace_lean_deg=10.0, leg_ik=true
+H6d;H6 postura pernas;tesoura 20 cm + IK + agachar 8 cm;0.00000;-0.01319;323.32;36.21;15.165;0.0000;82.854;17.3;30.42;false;true;false;false;0.1721;58.0233;stagger=0.2, leg_ik=true, pelvis_drop=0.08
+H6e;H6 postura pernas;escora 15° + tesoura + IK;0.02012;+0.00693;61.09;38.24;20.640;0.0014;57.250;6.3;7.24;false;true;false;false;0.2426;58.6954;brace_lean_deg=15.0, stagger=0.2, leg_ik=true, pelvis_drop=0.08
+H7a;H7 atrito dos pés;atrito 0.4;0.01362;+0.00043;28.54;66.18;18.247;0.0013;0.078;0.0;4.41;false;false;false;false;0.1705;63.0987;foot_friction=0.4
+H7b;H7 atrito dos pés;atrito 1.0;0.01236;-0.00083;22.77;63.10;18.047;0.0016;15.100;0.0;3.63;false;true;false;false;0.2309;57.8898;foot_friction=1.0
+H7c;H7 atrito dos pés;atrito 1.0 rough;0.01236;-0.00083;22.77;63.10;18.047;0.0016;15.100;0.0;3.63;false;true;false;false;0.1935;57.1874;foot_friction=1.0, foot_rough=true
+H7d;H7 atrito dos pés;atrito 1.5 rough;0.01142;-0.00177;19.51;61.60;17.929;0.0015;12.895;0.0;3.58;false;true;false;false;0.1701;59.7520;foot_friction=1.5, foot_rough=true
+P1;P armadilha;molas nativas 6DOF (GodotPhysics);0.00000;-0.01319;54.44;111.13;111.052;0.0000;10.455;0.0;6.56;false;true;false;false;0.1975;63.2983;native_spring=true
+P2;P armadilha;molas nativas 6DOF, k_ang ×4;0.00000;-0.01319;54.44;111.13;111.052;0.0000;10.455;0.0;6.56;false;true;false;false;0.1624;59.7834;native_spring=true, k_ang=1200.0
+P3;P armadilha;PD explícito (sem SPD), k_ang ×4;0.00000;-0.01319;1145.90;238.64;38.304;0.0002;313.562;72.7;48.63;false;true;false;false;0.3170;58.9359;spd=false, k_ang=1200.0

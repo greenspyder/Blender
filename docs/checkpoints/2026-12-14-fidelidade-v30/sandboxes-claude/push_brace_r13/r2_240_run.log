@@ -1,0 +1,21 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+R2 | Godot 4.7.2-stable (official) | GodotPhysics3D | 240 Hz | load_k=3118
+R0   baseline                           disp=0.0132 slip=24.5(foot_l) v_rms=0.0016 w_max=16.18(foot_r) Fcpl=57 Fload=41 Fabs=16 kp_tor=0.291 falha
+R1   pé inércia ×4                      disp=0.0025 slip=93.0(foot_l) v_rms=0.0013 w_max=3.11(foot_r) Fcpl=-26 Fload=8 Fabs=-33 kp_tor=0.861 falha
+R2   pé inércia ×10                     disp=0.0106 slip=751.0(foot_r) v_rms=0.0191 w_max=99.16(shin_l) Fcpl=25 Fload=33 Fabs=-8 kp_tor=0.866 falha
+R3   ff 0.5                             disp=0.0240 slip=12.4(foot_r) v_rms=0.0033 w_max=23.23(foot_r) Fcpl=51 Fload=74 Fabs=-23 kp_tor=0.287 falha
+R4   ff 0.75                            disp=0.0303 slip=22.7(foot_l) v_rms=0.0037 w_max=30.02(foot_r) Fcpl=42 Fload=94 Fabs=-52 kp_tor=0.290 falha
+R5   ff 1.0                             disp=0.0391 slip=87.3(foot_l) v_rms=0.0052 w_max=48.84(shin_l) Fcpl=34 Fload=121 Fabs=-87 kp_tor=0.278 falha
+R6   ff 0.75 + pé ×10                   disp=0.0311 slip=762.8(foot_l) v_rms=0.0519 w_max=101.35(shin_r) Fcpl=109 Fload=99 Fabs=10 kp_tor=0.734 falha
+R7   ff 1.0 + pé ×10                    disp=0.0341 slip=776.5(foot_l) v_rms=0.0082 w_max=87.08(shin_l) Fcpl=169 Fload=107 Fabs=61 kp_tor=0.702 falha
+R8   ff 1.0 + IK pernas                 disp=0.0370 slip=66.9(foot_l) v_rms=0.0053 w_max=7.35(foot_r) Fcpl=19 Fload=115 Fabs=-96 kp_tor=0.288 falha
+R9   ff 1.0 + pé ×10 + IK               disp=0.0303 slip=771.9(foot_l) v_rms=0.0042 w_max=86.07(shin_l) Fcpl=150 Fload=95 Fabs=55 kp_tor=0.706 falha
+R10  k_lin ×4 + pé ×10                  disp=0.0167 slip=362.5(foot_r) v_rms=0.0020 w_max=94.77(shin_r) Fcpl=75 Fload=52 Fabs=23 kp_tor=0.853 falha
+R11  k_lin ×2 + ff 0.5 + pé ×10         disp=0.0255 slip=705.6(foot_l) v_rms=0.0204 w_max=103.79(shin_r) Fcpl=94 Fload=79 Fabs=15 kp_tor=0.966 falha
+K1   pé ×10, k_ang ×1                   disp=0.0106 slip=751.0(foot_r) v_rms=0.0191 w_max=99.16(shin_l) Fcpl=25 Fload=33 Fabs=-8 kp_tor=0.866 falha
+K2   pé ×10, k_ang ×2                   disp=0.0238 slip=818.7(foot_l) v_rms=0.0275 w_max=120.13(shin_l) Fcpl=99 Fload=74 Fabs=25 kp_tor=0.442 falha
+K4   pé ×10, k_ang ×4                   disp=0.0130 slip=823.2(foot_r) v_rms=0.0298 w_max=104.72(shin_l) Fcpl=41 Fload=40 Fabs=1 kp_tor=0.209 falha
+W1   ω_cap 0.7/dt                       disp=0.0000 slip=111.4(foot_l) v_rms=0.0000 w_max=40.97(foot_l) Fcpl=92 Fload=0 Fabs=92 kp_tor=0.506 falha
+W2   ω_cap 0.7/dt + pé ×10 + ff 1.0     disp=0.0283 slip=495.7(foot_r) v_rms=0.0264 w_max=106.63(shin_l) Fcpl=104 Fload=86 Fabs=17 kp_tor=0.994 falha
+ok: results/r2_240hz.md

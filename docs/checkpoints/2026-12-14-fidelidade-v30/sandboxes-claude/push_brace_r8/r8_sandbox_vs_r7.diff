@@ -1,0 +1,24 @@
+63a64,65
+> 	"ff_load_k": 0.0,        # R8: rigidez ASSUMIDA pelo feedforward (0 = usa load_k real). Premissa do sandbox.
+> 	"sample_every": 5.0,     # R8: período de amostragem do deslizamento/deslocamento (s, após t_settle)
+730c732,733
+< 	var ff := float(cfg.ff_frac) * float(cfg.target_disp) * float(cfg.load_k) * push_s
+---
+> 	var k_ff := float(cfg.ff_load_k) if float(cfg.ff_load_k) > 0.0 else float(cfg.load_k)
+> 	var ff := float(cfg.ff_frac) * float(cfg.target_disp) * k_ff * push_s
+814a818
+> 		"slip_now_l": 0.0, "slip_now_r": 0.0, "samples": [], "next_sample": -1.0,
+874a879
+> 			m["slip_now_" + side] = sl
+882a888,894
+> 		# R8: série temporal (t após t_settle, desliz. atual E/D em mm, deslocamento da carga em m)
+> 		if float(m["next_sample"]) < 0.0:
+> 			m["next_sample"] = float(cfg.t_settle)
+> 		if t >= float(m["next_sample"]):
+> 			(m["samples"] as Array).append([t - float(cfg.t_settle), float(m["slip_now_l"]) * 1000.0,
+> 				float(m["slip_now_r"]) * 1000.0, load_body.global_position.x - load_rest_x])
+> 			m["next_sample"] = float(m["next_sample"]) + float(cfg.sample_every)
+1075a1088,1090
+> 		"slip_end_l_mm": float(m["slip_now_l"]) * 1000.0,
+> 		"slip_end_r_mm": float(m["slip_now_r"]) * 1000.0,
+> 		"samples": (m["samples"] as Array).duplicate(true),

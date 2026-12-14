@@ -1,0 +1,31 @@
+63a64
+> 	"build_order_rl": false, # R6: cria o lado direito antes do esquerdo (testa viés de ordem do solver)
+98a100,101
+> var _solver_prev := -1.0
+> var m_solver_read := 0.0
+123a127,128
+> 		# R6: guarda o valor do espaço e restaura em _exit_tree (o parâmetro é do ESPAÇO e persiste)
+> 		_solver_prev = PhysicsServer3D.space_get_param(get_world_3d().space, PhysicsServer3D.SPACE_PARAM_SOLVER_ITERATIONS)
+124a130
+> 	m_solver_read = PhysicsServer3D.space_get_param(get_world_3d().space, PhysicsServer3D.SPACE_PARAM_SOLVER_ITERATIONS)
+130a137,146
+> func _exit_tree() -> void:
+> 	if _solver_prev >= 0.0:
+> 		PhysicsServer3D.space_set_param(get_world_3d().space, PhysicsServer3D.SPACE_PARAM_SOLVER_ITERATIONS, _solver_prev)
+> 		_solver_prev = -1.0
+> 
+> 
+> func _build_sides() -> Array:
+> 	return ["r", "l"] if bool(cfg.build_order_rl) else ["l", "r"]
+> 
+> 
+264c280
+< 	for side in ["l", "r"]:
+---
+> 	for side in _build_sides():
+297c313
+< 	for side in ["l", "r"]:
+---
+> 	for side in _build_sides():
+925a942
+> 		"solver_iter_read": m_solver_read,

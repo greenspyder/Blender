@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+R12 | Godot 4.7.2-stable (official) | GodotPhysics3D | 240 Hz | load_k=3118 | processos Godot: 2
+R0     referência (=R0 do R11)                      solver=16 disp=0.0180395 slip=29.30 amostras=13
+G1     grip fixo 50 N, k 10000, c 150               solver=16 disp=0.0215250 slip=27.97 amostras=13
+G2     grip fixo 150 N, k 40000, c 400              solver=16 disp=0.0343500 slip=31.31 amostras=13
+G3     grip 1,0×Fn (piso 0, teto 150 N), k 20000, c 300 solver=16 disp=0.0303632 slip=38.24 amostras=13
+C_rev1 descarga 1,0, sinal sondado no caso          solver=16 disp=0.0143281 slip=31.13 amostras=13
+C_rev05 descarga 0,5, sinal sondado no caso          solver=16 disp=0.0158940 slip=14.54 amostras=13
+H_PIN  mãos presas (teto contrafactual)             solver=16 disp=0.0419459 slip=22.16 amostras=13
+K0     baseline padrão, 6 s (controle)              solver=16 disp=0.0131936 slip=24.47 amostras=0
+ok: results/r12_240hz.md

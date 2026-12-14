@@ -1,0 +1,123 @@
+68c68,70
+< 	"anchor_safety": 0.9,    # R7: fração de (μ·Fn − Ft_motor) que a âncora pode usar
+---
+> 	"anchor_safety": 0.5,    # R9: o total |s·Ft_motor + F_âncora| fica ≤ safety·μ·Fn_min
+> 	"anchor_fn_window": 8,   # R9: Fn_min = mínimo de Fn nos últimos N passos (por pé)
+> 	"ft_sign": 0,            # R9: sinal do impulso tangencial relatado (+1/−1, da sondagem estática); 0 = desconhecido → pior caso (soma de módulos)
+109a112
+> var fn_hist: Dictionary = {"l": [], "r": []}         # R9: histórico de Fn para o mínimo recente
+817a821,822
+> 		"audit_mod_max": 0.0, "contact_us_sum": 0.0, "anchor_us_sum": 0.0,
+> 		"sft_x_signed_sum": 0.0, "g_signed_sum": 0.0,
+929a935,937
+> 		# R9: sondagem de sinal — atrito relatado (só motor, com sinal) × força do chão exigida pela estática
+> 		m["sft_x_signed_sum"] = float(m["sft_x_signed_sum"]) + (foot_ft["l"] as Vector2).x + (foot_ft["r"] as Vector2).x
+> 		m["g_signed_sum"] = float(m["g_signed_sum"]) + float(m["f_load_now"]) - float(m["f_cpl_now"])
+986a995,1011
+> func _fn_min(side: String) -> float:
+> 	var h: Array = fn_hist[side]
+> 	if h.is_empty():
+> 		return 0.0
+> 	return float(h.min())
+> 
+> 
+> func _total_tangential(side: String, fa: Vector2) -> float:
+> 	## Força tangencial total do chão sobre o pé = atrito do motor + âncora.
+> 	## Com o sinal do relato conhecido (ft_sign = ±1), soma vetorial; senão, pior caso (soma de módulos).
+> 	var ft: Vector2 = foot_ft[side]
+> 	var sg := int(cfg.ft_sign)
+> 	if sg == 0:
+> 		return ft.length() + fa.length()
+> 	return (ft * float(sg) + fa).length()
+> 
+> 
+988,989c1013,1015
+< 	## Pareia a âncora aplicada no passo anterior com os impulsos desse MESMO passo.
+< 	## razão = (|Ft_motor| + |F_âncora|) / (μ·Fn). > 1 = excedeu Coulomb (violação).
+---
+> 	## JUIZ (R9): pareia a âncora aplicada no passo anterior com os impulsos medidos NESSE MESMO passo.
+> 	## razão = |s·Ft_motor + F_âncora| / (μ·Fn medido no passo). > 1 = violação de Coulomb.
+> 	## Também registra a razão por soma de módulos (critério do R7), só para comparação.
+995,996c1021,1022
+< 		var a := float(anchor_prev[side])
+< 		if a <= 0.0:
+---
+> 		var fa: Vector2 = anchor_vec_prev[side]
+> 		if fa.length() <= 0.0:
+999c1025,1026
+< 		var ratio := 1.0e9 if cap <= 1e-6 else ((foot_ft[side] as Vector2).length() + a) / cap
+---
+> 		var ratio := 1.0e9 if cap <= 1e-6 else _total_tangential(side, fa) / cap
+> 		var ratio_mod := 1.0e9 if cap <= 1e-6 else ((foot_ft[side] as Vector2).length() + fa.length()) / cap
+1000a1028
+> 		m["audit_mod_max"] = maxf(float(m["audit_mod_max"]), ratio_mod)
+1006,1008c1034,1037
+< 	## Âncora de atrito estático (hipótese R7, força EXTERNA do chão sobre o pé):
+< 	## mola+amortecedor para a posição XZ do pé no início do empurrão, limitada a
+< 	## safety·(μ·Fn − |Ft_motor|) do último passo, de modo que |Ft_motor| + |F_âncora| ≤ μ·Fn.
+---
+> 	## Âncora de atrito estático v2 (R9) — força EXTERNA do chão sobre o pé, hipótese declarada.
+> 	## Desejada: mola+amortecedor para a posição XZ do pé no início do empurrão.
+> 	## Limite: maior λ ∈ [0,1] tal que |s·Ft_motor + λ·F_desejada| ≤ safety·μ·Fn_min,
+> 	## com Fn_min = mínimo de Fn nos últimos N passos (protege contra queda de Fn entre passos).
+1009a1039,1042
+> 		var h: Array = fn_hist[side]
+> 		h.append(float(foot_fn[side]))
+> 		while h.size() > maxi(int(cfg.anchor_fn_window), 1):
+> 			h.pop_front()
+1014a1048
+> 	var sg := int(cfg.ft_sign)
+1021,1022c1055,1058
+< 		var f := -float(cfg.anchor_k) * (p - (anchor_pos[side] as Vector2)) - float(cfg.anchor_c) * v
+< 		var cap := maxf(0.0, float(cfg.anchor_safety) * (mu * float(foot_fn[side]) - (foot_ft[side] as Vector2).length()))
+---
+> 		var fd := -float(cfg.anchor_k) * (p - (anchor_pos[side] as Vector2)) - float(cfg.anchor_c) * v
+> 		var r_cap := float(cfg.anchor_safety) * mu * _fn_min(side)
+> 		var ft: Vector2 = foot_ft[side]
+> 		var lam := 1.0
+1024,1025c1060,1076
+< 		if f.length() > cap:
+< 			f = f.normalized() * cap if f.length() > 1e-9 else Vector2.ZERO
+---
+> 		if sg == 0:
+> 			# pior caso: |Ft| + λ|Fd| ≤ R
+> 			var room := r_cap - ft.length()
+> 			lam = 0.0 if room <= 0.0 or fd.length() <= 1e-9 else minf(1.0, room / fd.length())
+> 		else:
+> 			var f0 := ft * float(sg)
+> 			var a := fd.length_squared()
+> 			var c := f0.length_squared() - r_cap * r_cap
+> 			if a <= 1e-12:
+> 				lam = 0.0
+> 			elif c > 0.0:
+> 				lam = 0.0          # o motor já usa todo o orçamento: sem âncora
+> 			else:
+> 				var b := 2.0 * f0.dot(fd)
+> 				var disc := b * b - 4.0 * a * c
+> 				lam = clampf((-b + sqrt(maxf(disc, 0.0))) / (2.0 * a), 0.0, 1.0)
+> 		if lam < 1.0:
+1026a1078
+> 		var f := fd * lam
+1091a1144,1148
+> 		"audit_mod_max": float(m["audit_mod_max"]),
+> 		"sft_x_signed_N": float(m["sft_x_signed_sum"]) / maxf(float(m["util_n"]), 1.0),
+> 		"g_signed_N": float(m["g_signed_sum"]) / maxf(float(m["util_n"]), 1.0),
+> 		"contact_ms": float(m["contact_us_sum"]) / maxf(float(m["frames"]), 1.0) / 1000.0,
+> 		"anchor_ms": float(m["anchor_us_sum"]) / maxf(float(m["frames"]), 1.0) / 1000.0,
+1122a1180
+> 	var tc0 := Time.get_ticks_usec()
+1124c1182,1184
+< 	_audit_anchor()         # R7: audita a âncora aplicada nesse mesmo passo
+---
+> 	var tc1 := Time.get_ticks_usec()
+> 	_audit_anchor()         # R9: juiz — âncora do passo anterior × impulsos desse mesmo passo
+> 	var tc2 := Time.get_ticks_usec()
+1128c1188,1190
+< 	_apply_anchor()         # R7: âncora (se ligada), limitada por μ·Fn medido
+---
+> 	var ta0 := Time.get_ticks_usec()
+> 	_apply_anchor()         # R9: âncora v2 (se ligada)
+> 	var ta1 := Time.get_ticks_usec()
+1130a1193,1194
+> 	m["contact_us_sum"] = float(m["contact_us_sum"]) + float(tc1 - tc0)
+> 	m["anchor_us_sum"] = float(m["anchor_us_sum"]) + float(tc2 - tc1) + float(ta1 - ta0)

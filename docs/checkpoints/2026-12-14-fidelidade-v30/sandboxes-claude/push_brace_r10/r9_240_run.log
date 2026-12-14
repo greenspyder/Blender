@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+R9 | Godot 4.7.2-stable (official) | GodotPhysics3D | 240 Hz | load_k=3118 | processos Godot: 2
+P_Z4   Z4, sem âncora, 60 s                             solver=16 disp=0.0180395 slip=29.30 viol=0 deslizou < alvo
+P_X1   X1, sem âncora, 60 s                             solver=16 disp=0.0203606 slip=206.37 viol=0 jitter-ω deslizou < alvo
+Z4: ΣFt_x relatado -32.1 N vs G -42.0 N (sinal 1); X1: 32.7 N vs 24.5 N (sinal 1) → ft_sign = 1
+V1     Z4 + âncora k20000 c300, seg. 0,5, N=8           solver=16 disp=0.0179352 slip=6.76 viol=60 INVÁLIDO (60 violações de Coulomb) jitter-ω deslizou < alvo
+V2     Z4 + âncora k20000 c300, seg. 0,7, N=8           solver=16 disp=0.0179525 slip=6.42 viol=264 INVÁLIDO (264 violações de Coulomb) jitter-ω deslizou < alvo
+V3     Z4 + âncora k60000 c600, seg. 0,5, N=8           solver=16 disp=0.0143174 slip=32.47 viol=0 deslizou < alvo
+V4     Z4 + âncora k20000 c300, seg. 0,5, N=16          solver=16 disp=0.0179079 slip=6.80 viol=57 INVÁLIDO (57 violações de Coulomb) jitter-ω deslizou < alvo
+V5     X1 + âncora k20000 c300, seg. 0,5, N=8           solver=16 disp=0.0194124 slip=166.33 viol=88 INVÁLIDO (88 violações de Coulomb) jitter-ω deslizou < alvo
+V6     Z4 + solver 64 + âncora k20000, seg. 0,5         solver=64 disp=0.0140123 slip=43.81 viol=0 deslizou < alvo
+K0     baseline padrão, 6 s (restauração do solver)     solver=16 disp=0.0131942 slip=24.47 viol=0 jitter-ω deslizou < alvo
+ok: results/r9_240hz.md

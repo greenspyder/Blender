@@ -1,0 +1,106 @@
+# Correções mínimas para rodar (2026-12-12, verificação local com Godot 4.7.2)
+
+O sandbox foi entregue sem execução prévia. Na primeira rodada headless, o benchmark
+ficou 1800 s sem produzir resultados (timeout, exit=124), só com o cabeçalho no log.
+
+## 1. `sandbox/sandbox.gd` — faltava o `_physics_process` (arquivo terminava em `summary()`)
+
+Nada avançava `t`, chamava `_update_targets()` / `_control()` / `_apply_load_force()` /
+`_metrics()`, nem emitia `trial_finished`. O benchmark travava para sempre no primeiro
+trial de calibração (`await sb.trial_finished`), com a física simulando corpos parados.
+
+Correção: acrescentado ao fim do arquivo o passo que o desenho pressupõe:
+
+```gdscript
+func _physics_process(_delta: float) -> void:
+	if finished:
+		return
+	t += dt
+	_update_targets()
+	var t0 := Time.get_ticks_usec()
+	_control()
+	_apply_load_force()
+	var ctrl_us := float(Time.get_ticks_usec() - t0)
+	_metrics(ctrl_us)
+	if t >= float(cfg.t_total):
+		finished = true
+		trial_finished.emit(summary())
+```
+
+Nenhuma hipótese, ganho ou critério foi alterado (critério de 0,03 m intacto).
+
+## 2. `sandbox/sandbox.gd` — PD instável por inércia superestimada (explosão em todos os trials)
+
+Com o passo restaurado, todos os trials explodiam (deslizamento de centenas de metros,
+saturação de torque 100%). Isolamento por overrides mostrou: gravidade+chão+juntas
+sozinhos são estáveis; `k_lin` sozinho é estável; **torque de raiz sozinho explode** e
+gravity_comp sozinho também.
+
+Causa: ganhos de amortecimento calculados com inércia muito maior que a do corpo que
+recebe o torque, a dt=1/120:
+- Tornozelo: I estimado por média geométrica com o resto do corpo ≈ 0,65 kg·m², mas o
+  pé tem I ≈ 0,011. No SPD, o Δω por passo amplifica ~I_est/I_real ≈ 60×.
+- Torque de raiz: PD explícito com c_root=60 sobre a pelve (I ≈ 0,055):
+  kd·dt/I ≈ 9, muito acima do limite de estabilidade ~2 do amortecimento explícito.
+
+Correções (preservando ganhos, limites, hipóteses e critério):
+- Inércia do SPD das juntas = inércia efetiva do par ação/reação,
+  `1/I = 1/I_subárvore_filho + 1/I_complemento`, para todos os grupos
+  (remove a média geométrica das pernas).
+- Torque de raiz na mesma forma SPD das juntas, com a inércia real da caixa da
+  pelve (10 kg, 0,2×0,16 m → I ≈ 0,0547 kg·m²).
+
+## 3. `sandbox/sandbox.gd` — ganhos do PD por eixo com teto por inércia
+
+Mesmo com a inércia harmônica, os membros explodiam: kp escalar fixo (300 Nm/rad)
+sobre a inércia axial minúscula das cápsulas (braço I_axial ≈ 0,0025 kg·m²) dá
+ω_n > 200 rad/s. Correção fiel ao SPD citado (Tan et al. formulam com inércia):
+inércia diagonal analítica por corpo (caixa/cápsula/esfera), diagonal no frame do
+mundo, e por eixo `kp_eixo = min(kp, I_eixo·ω_cap²)`, `kd_eixo = 2ζ√(kp_eixo·I_eixo)`,
+ω_cap = 120 rad/s. Ganhos sagitais onde a inércia basta ficam intactos.
+
+## 4. `project.godot` — física a 240 ticks/s (era 120)
+
+A 120 Hz o personagem não sustenta a postura em nenhuma configuração testada
+(baseline: jerr ~76–105°, separação de junta ~380 mm, explosão; nem só ficar de
+pé funciona). A 240 Hz o baseline se comporta como desenhado (jerr 18,2°,
+separação máx. 3,9 mm, saturação 0%, disp 0,0106 m com load_k padrão — perto do
+sintoma 0,0136 m). O sistema é limitado por dt com esses ganhos/massas.
+Benchmark rodado com `--fixed-fps 240`. **Revisar**: se o sistema de origem roda
+a outra taxa, os ganhos precisam ser re-derivados para ela.
+
+Nota: uma correção intermediária (remover o tornozelo da cadeia JT) foi revertida —
+a 240 Hz o torque JT no tornozelo é necessário para a postura (perr 65 mm com,
+341 mm sem).
+
+## Execução do benchmark (2026-12-12)
+
+Comando: `godot --headless --fixed-fps 240 --path . res://bench/bench.tscn`
+(Godot 4.7.2, GodotPhysics3D confirmado no relatório, solver_iterations=16).
+Saídas em `results/results.md`, `results/results.csv`, `results/winner.json`;
+log em `bench_run.log`. `diag.gd`/`diag.tscn` são diagnósticos locais desta
+verificação (não fazem parte da entrega original).
+
+## Verificação posterior pedida pelo autor (2026-12-12)
+
+Relatório completo em `VERIFICATION.md`; logs em `verify_cap.log` e
+`verify_hz120.log`; runner em `verify.gd`/`verify.tscn`.
+
+- Instrumentação somente de leitura do teto de ganho no eixo sagital (Z):
+  fração de passos-junta limitados, juntas distintas limitadas e razão média
+  `kp_efetivo/kp_pedido`, sem alterar o controle.
+- Resultado: o teto limita 91,67% dos passos-junta sagitais em `k_ang ×4`
+  (11/12 juntas) e 100% em `×8` (12/12). A insensibilidade do H0, portanto,
+  está contaminada pelo teto e não deve ser aceita como evidência física limpa.
+- Massa do pé virou configuração (`foot_mass`, padrão 1,2 kg) para testar
+  120 Hz com razão de massa menor. A 120 ticks/s, `solver_iterations` 32/64 e
+  pé de 2,4/4,8 kg não resgataram a postura: todas as configurações testadas
+  explodiram pelo critério do sandbox.
+
+## R3 (2026-12-12) — erro de parse no patch
+
+O `sandbox.gd` do patch R3 não compilava: `var key := "ref0_" + side`
+(linha 744) — `side` vem de iteração sobre array não tipado e o Godot
+não infere o tipo, então a compilação do sandbox falhava e todos os
+trials do `bench/r3.gd` quebravam em `Sandbox.new()`. Correção mínima:
+`var key: String = "ref0_" + side`. Nenhuma matemática alterada.

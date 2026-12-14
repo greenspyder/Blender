@@ -1,0 +1,16 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+R2 | Godot 4.7.2-stable (official) | GodotPhysics3D | 240 Hz | load_k=3118
+T0   baseline (caixa)                   disp=0.0132 slip=24.5(foot_l) v_rms=0.0016 w_max=16.18(foot_r) Fcpl=57 Fload=41 Fabs=16 kp_tor=0.291 falha
+T1   baseline (esferas)                 disp=0.0147 slip=25.8(foot_l) v_rms=0.0018 w_max=0.51(shin_l) Fcpl=46 Fload=46 Fabs=0 kp_tor=0.286 falha
+T2   ff 0.75 (esferas)                  disp=0.0326 slip=43.3(foot_r) v_rms=0.0045 w_max=0.22(foot_l) Fcpl=35 Fload=101 Fabs=-66 kp_tor=0.284 falha
+T3   ff 1.0 (esferas)                   disp=0.0376 slip=48.8(foot_r) v_rms=0.0056 w_max=52.27(shin_l) Fcpl=24 Fload=116 Fabs=-93 kp_tor=0.283 falha
+T4   ff 1.0 + IK (esferas)              disp=0.0368 slip=50.7(foot_l) v_rms=0.0059 w_max=53.49(shin_r) Fcpl=7 Fload=114 Fabs=-107 kp_tor=0.282 falha
+T5   k_lin ×4 + ff 0.5 + IK (esferas)   disp=0.0249 slip=21.8(foot_l) v_rms=0.0041 w_max=3.55(foot_l) Fcpl=24 Fload=77 Fabs=-53 kp_tor=0.282 falha
+T6   CoM seguidor + ff 0.75 + IK (caixa) disp=0.0362 slip=1242.7(foot_l) v_rms=0.1560 w_max=708.23(foot_l) Fcpl=129 Fload=115 Fabs=13 kp_tor=0.218 explodiu
+T7   CoM seguidor + ff 0.75 + IK (esferas) disp=0.0253 slip=969.0(foot_l) v_rms=0.1118 w_max=609.57(foot_l) Fcpl=39 Fload=75 Fabs=-36 kp_tor=0.232 explodiu
+T8   CoM seguidor + ff 1.0 + IK (esferas) disp=0.0411 slip=942.0(foot_l) v_rms=0.1327 w_max=639.97(foot_l) Fcpl=129 Fload=123 Fabs=6 kp_tor=0.227 explodiu
+T9   tornozelo rígido (caixa)           disp=0.0071 slip=24.0(foot_l) v_rms=0.0019 w_max=3.56(foot_l) Fcpl=78 Fload=22 Fabs=56 kp_tor=1.000 falha
+T10  tornozelo rígido + ff 0.75         disp=0.0217 slip=17.2(foot_l) v_rms=0.0031 w_max=1.57(foot_r) Fcpl=77 Fload=67 Fabs=9 kp_tor=1.000 falha
+T11  tornozelo rígido + ff 1.0 (esferas) disp=0.0261 slip=14.7(foot_r) v_rms=0.0032 w_max=0.39(foot_l) Fcpl=88 Fload=81 Fabs=7 kp_tor=1.000 falha
+ok: results/r4_240hz.md

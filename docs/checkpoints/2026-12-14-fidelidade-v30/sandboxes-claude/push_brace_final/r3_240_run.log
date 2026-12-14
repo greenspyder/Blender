@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+R2 | Godot 4.7.2-stable (official) | GodotPhysics3D | 240 Hz | load_k=3118
+S0   baseline                           disp=0.0132 slip=24.5(foot_l) v_rms=0.0016 w_max=16.18(foot_r) Fcpl=57 Fload=41 Fabs=16 kp_tor=0.291 falha
+S1   pés ang_damp 5                     disp=0.0143 slip=33.3(foot_l) v_rms=0.0017 w_max=18.81(foot_l) Fcpl=48 Fload=44 Fabs=3 kp_tor=0.291 falha
+S2   pés ang_damp 20                    disp=0.0131 slip=21.9(foot_l) v_rms=0.0016 w_max=16.12(foot_r) Fcpl=58 Fload=41 Fabs=17 kp_tor=0.291 falha
+A    CoM + k_lin ×4                     disp=0.0101 slip=1746.5(foot_l) v_rms=0.2055 w_max=636.45(foot_l) Fcpl=143 Fload=30 Fabs=113 kp_tor=0.217 explodiu
+B    CoM + ff 0.75                      disp=0.0106 slip=1151.9(foot_l) v_rms=0.0953 w_max=575.56(foot_r) Fcpl=76 Fload=35 Fabs=41 kp_tor=0.233 explodiu
+C    CoM + ff 0.75 + IK                 disp=0.0223 slip=954.4(foot_l) v_rms=0.1920 w_max=659.11(foot_r) Fcpl=92 Fload=69 Fabs=24 kp_tor=0.233 explodiu
+D    CoM + k_lin ×2 + ff 0.5 + IK       disp=0.0264 slip=1091.3(foot_l) v_rms=0.1307 w_max=618.51(foot_l) Fcpl=62 Fload=85 Fabs=-23 kp_tor=0.216 explodiu
+E    C + pés damp 20                    disp=0.0215 slip=295.4(foot_l) v_rms=0.0031 w_max=10.41(foot_l) Fcpl=53 Fload=67 Fabs=-14 kp_tor=0.268 falha
+F    D + pés damp 20                    disp=0.0373 slip=953.0(foot_r) v_rms=0.2395 w_max=574.60(foot_l) Fcpl=33 Fload=118 Fabs=-85 kp_tor=0.219 explodiu
+G    CoM + ff 1.0 + IK + damp 20        disp=0.0240 slip=1217.3(foot_r) v_rms=0.1859 w_max=650.08(foot_l) Fcpl=116 Fload=74 Fabs=41 kp_tor=0.224 explodiu
+H    k_lin ×4 + ff 0.5 + IK + damp 20   disp=0.0278 slip=60.3(foot_l) v_rms=0.0058 w_max=27.33(foot_r) Fcpl=34 Fload=86 Fabs=-52 kp_tor=0.285 falha
+I    C + pé inércia ×2                  disp=0.0225 slip=1089.8(foot_l) v_rms=0.1721 w_max=387.69(foot_l) Fcpl=73 Fload=61 Fabs=11 kp_tor=0.422 explodiu
+J    C + pé ×2 + damp 10                disp=0.0239 slip=183.2(foot_r) v_rms=0.0053 w_max=9.61(foot_l) Fcpl=63 Fload=74 Fabs=-11 kp_tor=0.495 falha
+ok: results/r3_240hz.md

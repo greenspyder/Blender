@@ -1,0 +1,152 @@
+63a64,66
+> 	"anchor_k": 0.0,         # R7: âncora de atrito estático (N/m); 0 = desligada
+> 	"anchor_c": 0.0,         # R7: amortecimento da âncora (N·s/m)
+> 	"anchor_safety": 0.9,    # R7: fração de (μ·Fn − Ft_motor) que a âncora pode usar
+97a101,107
+> var floor_body: StaticBody3D
+> # R7: contato por pé (valores do último passo resolvido pelo motor)
+> var foot_fn: Dictionary = {"l": 0.0, "r": 0.0}      # força normal (N)
+> var foot_ft: Dictionary = {"l": Vector2.ZERO, "r": Vector2.ZERO}   # força tangencial do motor (N, XZ)
+> var anchor_pos: Dictionary = {}                      # lado -> Vector2 (XZ) no início do empurrão
+> var anchor_prev: Dictionary = {"l": 0.0, "r": 0.0}  # |F_âncora| aplicada no passo anterior
+> var anchor_vec_prev: Dictionary = {"l": Vector2.ZERO, "r": Vector2.ZERO}
+200a211
+> 	floor_body = fl
+295a307,308
+> 		foot.contact_monitor = true          # R7: necessário para ler impulsos de contato
+> 		foot.max_contacts_reported = 16
+795a809,814
+> 		"fn_sum_l": 0.0, "fn_sum_r": 0.0, "ft_sum_l": 0.0, "ft_sum_r": 0.0,
+> 		"util_sum_l": 0.0, "util_sum_r": 0.0, "util_max_l": 0.0, "util_max_r": 0.0, "util_n": 0,
+> 		"anc_sum_l": 0.0, "anc_sum_r": 0.0, "anc_capped": 0, "anc_steps": 0,
+> 		"audit_max_l": 0.0, "audit_max_r": 0.0, "audit_viol": 0, "audit_steps": 0,
+> 		"sum_ft_x": 0.0, "yaw_max": 0.0, "pel_z_max": 0.0,
+> 		"audit_tot_sum": 0.0, "audit_tot_max": 0.0,
+866a886,889
+> 		var pel: RigidBody3D = bodies["pelvis"]
+> 		var bx := pel.global_transform.basis.x
+> 		m["yaw_max"] = maxf(float(m["yaw_max"]), absf(rad_to_deg(atan2(-bx.z, bx.x))))
+> 		m["pel_z_max"] = maxf(float(m["pel_z_max"]), absf(pel.global_position.z))
+880a904,924
+> 		var mu_w := mu_eff()
+> 		m["util_n"] = int(m["util_n"]) + 1
+> 		var sft := Vector2.ZERO
+> 		for side in ["l", "r"]:
+> 			var fn := float(foot_fn[side])
+> 			var ftv: Vector2 = foot_ft[side]
+> 			sft += ftv + (anchor_vec_prev[side] as Vector2)
+> 			m["fn_sum_" + side] = float(m["fn_sum_" + side]) + fn
+> 			m["ft_sum_" + side] = float(m["ft_sum_" + side]) + ftv.length()
+> 			m["anc_sum_" + side] = float(m["anc_sum_" + side]) + float(anchor_prev[side])
+> 			var u := 0.0 if fn < 1.0 else ftv.length() / (mu_w * fn)
+> 			m["util_sum_" + side] = float(m["util_sum_" + side]) + u
+> 			m["util_max_" + side] = maxf(float(m["util_max_" + side]), u)
+> 		m["sum_ft_x"] = float(m["sum_ft_x"]) + absf(sft.x)
+> 		# Auditoria independente do relato tangencial do motor: pela estática, a força horizontal
+> 		# total do chão ≈ F_carga − F_cpl. Ela precisa caber em μ·(Fn_E + Fn_D).
+> 		var fn_tot := float(foot_fn["l"]) + float(foot_fn["r"])
+> 		var need := absf(float(m["f_load_now"]) - float(m["f_cpl_now"]))
+> 		var at := 1.0e9 if fn_tot < 1.0 else need / (mu_w * fn_tot)
+> 		m["audit_tot_sum"] = float(m["audit_tot_sum"]) + at
+> 		m["audit_tot_max"] = maxf(float(m["audit_tot_max"]), at)
+903a948,1019
+> func mu_eff() -> float:
+> 	## Regra de combinação do GodotPhysics: se o pé é rough, vale o atrito do pé;
+> 	## senão vale o menor dos dois (o chão não é rough neste sandbox).
+> 	if bool(cfg.foot_rough):
+> 		return float(cfg.foot_friction)
+> 	return minf(float(cfg.foot_friction), float(cfg.floor_friction))
+> 
+> 
+> func _read_foot_contacts() -> void:
+> 	## Lê os impulsos de contato pé-chão do último passo resolvido (contact_monitor ligado).
+> 	## Fn = |impulso_y|/dt; Ft = |(impulso_x, impulso_z)|/dt somado por pé (vetorial).
+> 	for side in ["l", "r"]:
+> 		var foot: RigidBody3D = bodies["foot_" + side]
+> 		var st := PhysicsServer3D.body_get_direct_state(foot.get_rid())
+> 		var fn := 0.0
+> 		var ft := Vector2.ZERO
+> 		if st:
+> 			for i in st.get_contact_count():
+> 				if st.get_contact_collider_object(i) != floor_body:
+> 					continue
+> 				var imp := st.get_contact_impulse(i)
+> 				fn += absf(imp.y)
+> 				ft += Vector2(imp.x, imp.z)
+> 		foot_fn[side] = fn / dt
+> 		foot_ft[side] = ft / dt
+> 
+> 
+> func _audit_anchor() -> void:
+> 	## Pareia a âncora aplicada no passo anterior com os impulsos desse MESMO passo.
+> 	## razão = (|Ft_motor| + |F_âncora|) / (μ·Fn). > 1 = excedeu Coulomb (violação).
+> 	if float(cfg.anchor_k) <= 0.0 or t < float(cfg.t_settle) + dt:
+> 		return
+> 	var mu := mu_eff()
+> 	m["audit_steps"] = int(m["audit_steps"]) + 1
+> 	for side in ["l", "r"]:
+> 		var a := float(anchor_prev[side])
+> 		if a <= 0.0:
+> 			continue
+> 		var cap := mu * float(foot_fn[side])
+> 		var ratio := 1.0e9 if cap <= 1e-6 else ((foot_ft[side] as Vector2).length() + a) / cap
+> 		m["audit_max_" + side] = maxf(float(m["audit_max_" + side]), ratio)
+> 		if ratio > 1.0:
+> 			m["audit_viol"] = int(m["audit_viol"]) + 1
+> 
+> 
+> func _apply_anchor() -> void:
+> 	## Âncora de atrito estático (hipótese R7, força EXTERNA do chão sobre o pé):
+> 	## mola+amortecedor para a posição XZ do pé no início do empurrão, limitada a
+> 	## safety·(μ·Fn − |Ft_motor|) do último passo, de modo que |Ft_motor| + |F_âncora| ≤ μ·Fn.
+> 	for side in ["l", "r"]:
+> 		anchor_prev[side] = 0.0
+> 		anchor_vec_prev[side] = Vector2.ZERO
+> 	if float(cfg.anchor_k) <= 0.0 or t < float(cfg.t_settle):
+> 		return
+> 	var mu := mu_eff()
+> 	for side in ["l", "r"]:
+> 		var foot: RigidBody3D = bodies["foot_" + side]
+> 		var p := Vector2(foot.global_position.x, foot.global_position.z)
+> 		if not anchor_pos.has(side):
+> 			anchor_pos[side] = p
+> 		var v := Vector2(foot.linear_velocity.x, foot.linear_velocity.z)
+> 		var f := -float(cfg.anchor_k) * (p - (anchor_pos[side] as Vector2)) - float(cfg.anchor_c) * v
+> 		var cap := maxf(0.0, float(cfg.anchor_safety) * (mu * float(foot_fn[side]) - (foot_ft[side] as Vector2).length()))
+> 		m["anc_steps"] = int(m["anc_steps"]) + 1
+> 		if f.length() > cap:
+> 			f = f.normalized() * cap if f.length() > 1e-9 else Vector2.ZERO
+> 			m["anc_capped"] = int(m["anc_capped"]) + 1
+> 		foot.apply_central_force(Vector3(f.x, 0.0, f.y))
+> 		anchor_prev[side] = f.length()
+> 		anchor_vec_prev[side] = f
+> 
+> 
+942a1059,1080
+> 		"mu_eff": mu_eff(),
+> 		"fn_l_N": float(m["fn_sum_l"]) / maxf(float(m["util_n"]), 1.0),
+> 		"fn_r_N": float(m["fn_sum_r"]) / maxf(float(m["util_n"]), 1.0),
+> 		"ft_l_N": float(m["ft_sum_l"]) / maxf(float(m["util_n"]), 1.0),
+> 		"ft_r_N": float(m["ft_sum_r"]) / maxf(float(m["util_n"]), 1.0),
+> 		"util_l": float(m["util_sum_l"]) / maxf(float(m["util_n"]), 1.0),
+> 		"util_r": float(m["util_sum_r"]) / maxf(float(m["util_n"]), 1.0),
+> 		"util_max_l": float(m["util_max_l"]),
+> 		"util_max_r": float(m["util_max_r"]),
+> 		"sum_ft_x_N": float(m["sum_ft_x"]) / maxf(float(m["util_n"]), 1.0),
+> 		"anc_l_N": float(m["anc_sum_l"]) / maxf(float(m["util_n"]), 1.0),
+> 		"anc_r_N": float(m["anc_sum_r"]) / maxf(float(m["util_n"]), 1.0),
+> 		"anc_capped_frac": float(m["anc_capped"]) / maxf(float(m["anc_steps"]), 1.0),
+> 		"audit_max_l": float(m["audit_max_l"]),
+> 		"audit_max_r": float(m["audit_max_r"]),
+> 		"audit_viol": int(m["audit_viol"]),
+> 		"audit_steps": int(m["audit_steps"]),
+> 		"audit_tot_mean": float(m["audit_tot_sum"]) / maxf(float(m["util_n"]), 1.0),
+> 		"audit_tot_max": float(m["audit_tot_max"]),
+> 		"need_ground_N": absf(float(m["f_load_sum"]) - float(m["f_cpl_sum"])) / maxf(float(m["n"]), 1.0),
+> 		"yaw_max_deg": float(m["yaw_max"]),
+> 		"pel_z_max_mm": float(m["pel_z_max"]) * 1000.0,
+969a1108,1109
+> 	_read_foot_contacts()   # R7: impulsos do passo anterior
+> 	_audit_anchor()         # R7: audita a âncora aplicada nesse mesmo passo
+972a1113
+> 	_apply_anchor()         # R7: âncora (se ligada), limitada por μ·Fn medido

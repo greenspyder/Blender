@@ -1,0 +1,46 @@
+Script started on 2026-12-12 10:01:51+00:00 [COMMAND="~/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --headless --fixed-fps 240 --path . res://bench/bench.tscn" <not executed on terminal>]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Godot 4.7.2-stable (official) | motor 3D: GodotPhysics3D | ticks=240 | solver_iter=16
+calibração 0: load_k=4000 -> disp=0.01060 m
+calibração 1: load_k=3118 -> disp=0.01319 m
+load_k calibrado = 3118 N/m (baseline = 0.0132 m, alvo 0.0136 m)
+B0    baseline                     disp=0.0132 m  slip=24.5 mm  perr=64.5 mm  jerr=18.21°  sat=0%  JITTER
+K0.5  k_ang ×0.5                   disp=0.0104 m  slip=25.6 mm  perr=62.2 mm  jerr=18.51°  sat=0%  JITTER
+K2.0  k_ang ×2.0                   disp=0.0148 m  slip=74.1 mm  perr=67.3 mm  jerr=17.19°  sat=0%  JITTER
+K4.0  k_ang ×4.0                   disp=0.0131 m  slip=95.5 mm  perr=65.5 mm  jerr=17.04°  sat=0%  JITTER
+K8.0  k_ang ×8.0                   disp=0.0133 m  slip=81.0 mm  perr=65.1 mm  jerr=17.04°  sat=0%  JITTER
+H1a   pernas mais macias (w_leg 0.3) disp=0.0123 m  slip=36.7 mm  perr=72.4 mm  jerr=19.65°  sat=0%  JITTER
+H1b   braços mais rígidos (w_arm 1.0, tl_arm 1.0) disp=0.0131 m  slip=23.4 mm  perr=64.2 mm  jerr=18.18°  sat=0%  JITTER
+H1c   coluna mais rígida (w_spine 3) disp=0.0137 m  slip=24.3 mm  perr=65.6 mm  jerr=18.14°  sat=0%  JITTER
+H1d   pernas macias + braços rígidos disp=0.0114 m  slip=36.2 mm  perr=71.1 mm  jerr=19.43°  sat=0%  JITTER
+H2a   CoM PD 800, offset 5 cm      disp=0.0160 m  slip=36.2 mm  perr=62.6 mm  jerr=18.83°  sat=0%  JITTER
+H2b   CoM PD 1500, offset 8 cm     disp=0.0152 m  slip=14.3 mm  perr=26.4 mm  jerr=3.94°  sat=0%  SLIP
+H3a   k_lin ×4                     disp=0.0228 m  slip=24.7 mm  perr=49.9 mm  jerr=18.13°  sat=0%  SLIP
+H3b   k_lin ×4 + SPD linear        disp=0.0226 m  slip=24.7 mm  perr=50.2 mm  jerr=18.15°  sat=0%  SLIP
+H3c   c_lin ×4 (mais amortecido)   disp=0.0139 m  slip=26.0 mm  perr=65.4 mm  jerr=18.74°  sat=0%  JITTER
+H3d   c_lin ×0.25 (menos amortecido) disp=0.0129 m  slip=25.1 mm  perr=64.3 mm  jerr=18.05°  sat=0%  JITTER
+H3e   50% do acoplamento no tronco disp=0.0160 m  slip=24.3 mm  perr=65.3 mm  jerr=18.20°  sat=0%  JITTER
+H4a   ff 0.5×F_req (JT pernas+braços) disp=0.0240 m  slip=12.4 mm  perr=60.7 mm  jerr=18.17°  sat=0%  JITTER
+H4b   ff 1.0×F_req                 disp=0.0391 m  slip=85.7 mm  perr=42.4 mm  jerr=11.40°  sat=4%  JITTER
+H4c   ff 1.5×F_req                 disp=0.0489 m  slip=380.4 mm  perr=78.3 mm  jerr=12.67°  sat=17%  JITTER
+H4d   ff 1.0×F_req só pernas       disp=0.0396 m  slip=85.2 mm  perr=42.3 mm  jerr=11.43°  sat=4%  JITTER
+H5a   limite 75 Nm                 disp=0.0132 m  slip=24.5 mm  perr=64.5 mm  jerr=18.21°  sat=0%  JITTER
+H5b   limite 300 Nm                disp=0.0132 m  slip=24.5 mm  perr=64.5 mm  jerr=18.21°  sat=0%  JITTER
+H5c   limite 1000 Nm               disp=0.0132 m  slip=24.5 mm  perr=64.5 mm  jerr=18.21°  sat=0%  JITTER
+H5d   sem limite                   disp=0.0132 m  slip=24.5 mm  perr=64.5 mm  jerr=18.21°  sat=0%  JITTER
+H6a   alvo das pernas por IK (coerente) disp=0.0121 m  slip=24.0 mm  perr=54.6 mm  jerr=18.15°  sat=0%  JITTER
+H6b   escora 10° (sem IK)          disp=0.0029 m  slip=21.4 mm  perr=44.7 mm  jerr=17.78°  sat=0%  JITTER
+H6c   escora 10° + IK              disp=0.0113 m  slip=20.9 mm  perr=53.3 mm  jerr=18.13°  sat=0%  JITTER
+H6d   tesoura 20 cm + IK + agachar 8 cm disp=0.0000 m  slip=323.3 mm  perr=36.2 mm  jerr=15.17°  sat=17%  JITTER
+H6e   escora 15° + tesoura + IK    disp=0.0201 m  slip=61.1 mm  perr=38.2 mm  jerr=20.64°  sat=6%  JITTER
+H7a   atrito 0.4                   disp=0.0136 m  slip=28.5 mm  perr=66.2 mm  jerr=18.25°  sat=0%  SLIP
+H7b   atrito 1.0                   disp=0.0124 m  slip=22.8 mm  perr=63.1 mm  jerr=18.05°  sat=0%  JITTER
+H7c   atrito 1.0 rough             disp=0.0124 m  slip=22.8 mm  perr=63.1 mm  jerr=18.05°  sat=0%  JITTER
+H7d   atrito 1.5 rough             disp=0.0114 m  slip=19.5 mm  perr=61.6 mm  jerr=17.93°  sat=0%  JITTER
+P1    molas nativas 6DOF (GodotPhysics) disp=0.0000 m  slip=54.4 mm  perr=111.1 mm  jerr=111.05°  sat=0%  JITTER
+P2    molas nativas 6DOF, k_ang ×4 disp=0.0000 m  slip=54.4 mm  perr=111.1 mm  jerr=111.05°  sat=0%  JITTER
+P3    PD explícito (sem SPD), k_ang ×4 disp=0.0000 m  slip=1145.9 mm  perr=238.6 mm  jerr=38.30°  sat=73%  JITTER
+resultados em /home/hatch/workspace/claude-sandbox/push_brace/push_brace_sandbox/results/results.md
+
+Script done on 2026-12-12 10:03:06+00:00 [COMMAND_EXIT_CODE="0"]

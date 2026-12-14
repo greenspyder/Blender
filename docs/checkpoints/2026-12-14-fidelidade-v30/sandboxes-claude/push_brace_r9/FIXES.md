@@ -1,0 +1,200 @@
+# Correções mínimas para rodar (2026-12-12, verificação local com Godot 4.7.2)
+
+O sandbox foi entregue sem execução prévia. Na primeira rodada headless, o benchmark
+ficou 1800 s sem produzir resultados (timeout, exit=124), só com o cabeçalho no log.
+
+## 1. `sandbox/sandbox.gd` — faltava o `_physics_process` (arquivo terminava em `summary()`)
+
+Nada avançava `t`, chamava `_update_targets()` / `_control()` / `_apply_load_force()` /
+`_metrics()`, nem emitia `trial_finished`. O benchmark travava para sempre no primeiro
+trial de calibração (`await sb.trial_finished`), com a física simulando corpos parados.
+
+Correção: acrescentado ao fim do arquivo o passo que o desenho pressupõe:
+
+```gdscript
+func _physics_process(_delta: float) -> void:
+	if finished:
+		return
+	t += dt
+	_update_targets()
+	var t0 := Time.get_ticks_usec()
+	_control()
+	_apply_load_force()
+	var ctrl_us := float(Time.get_ticks_usec() - t0)
+	_metrics(ctrl_us)
+	if t >= float(cfg.t_total):
+		finished = true
+		trial_finished.emit(summary())
+```
+
+Nenhuma hipótese, ganho ou critério foi alterado (critério de 0,03 m intacto).
+
+## 2. `sandbox/sandbox.gd` — PD instável por inércia superestimada (explosão em todos os trials)
+
+Com o passo restaurado, todos os trials explodiam (deslizamento de centenas de metros,
+saturação de torque 100%). Isolamento por overrides mostrou: gravidade+chão+juntas
+sozinhos são estáveis; `k_lin` sozinho é estável; **torque de raiz sozinho explode** e
+gravity_comp sozinho também.
+
+Causa: ganhos de amortecimento calculados com inércia muito maior que a do corpo que
+recebe o torque, a dt=1/120:
+- Tornozelo: I estimado por média geométrica com o resto do corpo ≈ 0,65 kg·m², mas o
+  pé tem I ≈ 0,011. No SPD, o Δω por passo amplifica ~I_est/I_real ≈ 60×.
+- Torque de raiz: PD explícito com c_root=60 sobre a pelve (I ≈ 0,055):
+  kd·dt/I ≈ 9, muito acima do limite de estabilidade ~2 do amortecimento explícito.
+
+Correções (preservando ganhos, limites, hipóteses e critério):
+- Inércia do SPD das juntas = inércia efetiva do par ação/reação,
+  `1/I = 1/I_subárvore_filho + 1/I_complemento`, para todos os grupos
+  (remove a média geométrica das pernas).
+- Torque de raiz na mesma forma SPD das juntas, com a inércia real da caixa da
+  pelve (10 kg, 0,2×0,16 m → I ≈ 0,0547 kg·m²).
+
+## 3. `sandbox/sandbox.gd` — ganhos do PD por eixo com teto por inércia
+
+Mesmo com a inércia harmônica, os membros explodiam: kp escalar fixo (300 Nm/rad)
+sobre a inércia axial minúscula das cápsulas (braço I_axial ≈ 0,0025 kg·m²) dá
+ω_n > 200 rad/s. Correção fiel ao SPD citado (Tan et al. formulam com inércia):
+inércia diagonal analítica por corpo (caixa/cápsula/esfera), diagonal no frame do
+mundo, e por eixo `kp_eixo = min(kp, I_eixo·ω_cap²)`, `kd_eixo = 2ζ√(kp_eixo·I_eixo)`,
+ω_cap = 120 rad/s. Ganhos sagitais onde a inércia basta ficam intactos.
+
+## 4. `project.godot` — física a 240 ticks/s (era 120)
+
+A 120 Hz o personagem não sustenta a postura em nenhuma configuração testada
+(baseline: jerr ~76–105°, separação de junta ~380 mm, explosão; nem só ficar de
+pé funciona). A 240 Hz o baseline se comporta como desenhado (jerr 18,2°,
+separação máx. 3,9 mm, saturação 0%, disp 0,0106 m com load_k padrão — perto do
+sintoma 0,0136 m). O sistema é limitado por dt com esses ganhos/massas.
+Benchmark rodado com `--fixed-fps 240`. **Revisar**: se o sistema de origem roda
+a outra taxa, os ganhos precisam ser re-derivados para ela.
+
+Nota: uma correção intermediária (remover o tornozelo da cadeia JT) foi revertida —
+a 240 Hz o torque JT no tornozelo é necessário para a postura (perr 65 mm com,
+341 mm sem).
+
+## Execução do benchmark (2026-12-12)
+
+Comando: `godot --headless --fixed-fps 240 --path . res://bench/bench.tscn`
+(Godot 4.7.2, GodotPhysics3D confirmado no relatório, solver_iterations=16).
+Saídas em `results/results.md`, `results/results.csv`, `results/winner.json`;
+log em `bench_run.log`. `diag.gd`/`diag.tscn` são diagnósticos locais desta
+verificação (não fazem parte da entrega original).
+
+## Verificação posterior pedida pelo autor (2026-12-12)
+
+Relatório completo em `VERIFICATION.md`; logs em `verify_cap.log` e
+`verify_hz120.log`; runner em `verify.gd`/`verify.tscn`.
+
+- Instrumentação somente de leitura do teto de ganho no eixo sagital (Z):
+  fração de passos-junta limitados, juntas distintas limitadas e razão média
+  `kp_efetivo/kp_pedido`, sem alterar o controle.
+- Resultado: o teto limita 91,67% dos passos-junta sagitais em `k_ang ×4`
+  (11/12 juntas) e 100% em `×8` (12/12). A insensibilidade do H0, portanto,
+  está contaminada pelo teto e não deve ser aceita como evidência física limpa.
+- Massa do pé virou configuração (`foot_mass`, padrão 1,2 kg) para testar
+  120 Hz com razão de massa menor. A 120 ticks/s, `solver_iterations` 32/64 e
+  pé de 2,4/4,8 kg não resgataram a postura: todas as configurações testadas
+  explodiram pelo critério do sandbox.
+
+## R3 (2026-12-12) — erro de parse no patch
+
+O `sandbox.gd` do patch R3 não compilava: `var key := "ref0_" + side`
+(linha 744) — `side` vem de iteração sobre array não tipado e o Godot
+não infere o tipo, então a compilação do sandbox falhava e todos os
+trials do `bench/r3.gd` quebravam em `Sandbox.new()`. Correção mínima:
+`var key: String = "ref0_" + side`. Nenhuma matemática alterada.
+
+## R4 (2026-12-12)
+
+Patch aplicado sobre cópia do estado R3 (`push_brace_r4/`). Uma correção mínima,
+a mesma do R3: `sandbox/sandbox.gd:775` trazia de volta `var key := "ref0_" + side`
+(tipo não inferível); trocado para `var key: String = ...`. Nenhuma matemática alterada.
+Import exit=0, bench exit=0, zero erros de script. Contenção: havia outro Godot em
+projeto separado; com `--fixed-fps 240` a física é determinística e o T0 reproduziu
+o baseline do R3 exatamente (disp 0,0132, slip 24,5, ω_max 16,18 em `foot_r`).
+Resultados em `results/r4_240hz.md`, log em `r4_240_run.log`.
+
+## R5 (2026-12-12) — correções de parse mínimas
+
+Patch aplicado sobre cópia do R4 (`push_brace_r5/`). Três correções de tipo,
+nenhuma matemática alterada:
+
+1. `sandbox/sandbox.gd:824` — `var key := "ref0_" + side` (tipo não inferível,
+   mesmo erro dos patches R3/R4) → `var key: String = "ref0_" + side`.
+2. `bench/r5.gd:144` e `:165` — `var clean := not r.exploded ...` (valor sem
+   tipo definido) → `var clean: bool = ...`. Sem isso a cena carregava sem
+   script e o processo ficava pendurado (primeira tentativa encerrada à mão).
+
+Execução: import exit=0; bench exit=0, 26 casos, zero erros de script na
+rodada final. Contenção: havia outro Godot (import de outro projeto) rodando;
+após espera de ~4 min sem janela exclusiva, rodei no projeto separado do
+sandbox. Determinismo provado pelas referências: B1/P0 reproduziram T1/T2 do
+R4 exatamente (disp 0,0147/0,0326 m, slip 25,8/43,3 mm, ω 0,51/0,22).
+
+## R6 (2026-12-12) — correções de parse e contenção
+
+Patch `r6_patch_18_ckdi.zip` aplicado sobre cópia do estado R5
+(`push_brace_r6/`), sem conflito. Três correções de parse, nenhuma
+matemática alterada:
+
+- `sandbox/sandbox.gd:840` — `var key := "ref0_" + side` →
+  `var key: String = "ref0_" + side` (mesmo erro de inferência dos
+  patches R3/R4/R5).
+- `bench/r6.gd:169` e `bench/r6.gd:190` — `var clean := not r.exploded ...`
+  → `var clean: bool = not r.exploded ...` (mesmo erro do R5).
+
+Contenção: outro Godot estava importando outro projeto
+(reconstrucao-malha) durante a rodada; esperei ~4 min por janela
+exclusiva e ela não abriu, então rodei no projeto separado do sandbox.
+Com `--fixed-fps 240` a física é determinística, e a prova está nas
+referências: P2 reproduziu o R5 exatamente (disp 0,0290 m, slip
+15,5/15,5 mm, ω 0,12) e G4 também (0,0281 m, 11,9/2,2 mm). Import e
+bench exit=0, zero erros de script na rodada final.
+
+## R7 (2026-12-12)
+Patch aplicado sobre cópia do R6 (`push_brace_r7/`). Duas correções de parse, nenhuma matemática alterada:
+- `sandbox/sandbox.gd:859` `var key := "ref0_" + side` → `var key: String = ...` (mesmo erro dos patches R3–R6).
+- `bench/r7.gd:180` `var clean := not r.exploded ...` → `var clean: bool = ...` (mesmo erro do R5/R6).
+Contenção declarada: outro Godot do projeto principal rodando durante a rodada (janela exclusiva não abriu em ~4 min de espera); rodado no projeto separado do sandbox com `--fixed-fps 240`. Determinismo provado: X1, Z4 e K0 reproduziram o R6/R4 exatamente. Tempos de CPU (parede/monitor) contaminados pela contenção — não usar como custo absoluto nem relativo fino.
+Resultado: S64z, S128z, S64x, S128x PASSA; vencedora mais barata S64z (Z4 + solver 64). Âncora violou a auditoria de Coulomb em todos os casos (A1–A4, AS). Util média 0,12–0,19 nas referências → deriva numérica confirmada pela regra pré-escrita (<50%).
+
+## R8 (2026-12-12)
+
+Patch `r8_patch_20_96sv.zip` aplicado sobre cópia do estado R7 (`push_brace_r8/`).
+O `sandbox/sandbox.gd` do autor é substituição integral e reverteu a correção de
+parse do R7; reaplicada:
+
+- `sandbox/sandbox.gd:863`: `var key := "ref0_" + side` → `var key: String = "ref0_" + side`
+  (mesmo erro de inferência de tipo das rodadas anteriores; nenhuma matemática alterada).
+
+## R9 (2026-12-12)
+
+Patch `r9_patch.zip` aplicado sobre cópia do estado R8 (`push_brace_r9/`), sem
+conflito. Duas correções de parse, nenhuma matemática alterada:
+
+- `sandbox/sandbox.gd:868` — `var key := "ref0_" + side` →
+  `var key: String = "ref0_" + side` (mesmo erro de inferência dos patches
+  R3–R8; o `sandbox.gd` do autor é substituição integral e reverte o fix).
+- `bench/r9.gd:363` — `var frag := float(lo.disp) < 0.03 or ...` →
+  `var frag: bool = ...` (mesmo padrão do `var clean` do R5–R7). Sem isso a
+  cena carregava sem script e ficava pendurada (primeira tentativa encerrada
+  à mão).
+
+Import exit=0. Contenção declarada: esperei ~20 min por janela exclusiva
+(frentes de render encadeando Godot); no lançamento válido outro Godot
+(render `palco`) estava aberto — contador do runner: início 2, fim 1, CPU
+marcada CONTAMINADA. Como nenhuma linha foi aprovada, as etapas de CPU e
+sensibilidade não rodaram (por desenho do README_R9), então a contaminação
+não afeta nenhum veredito; com `--fixed-fps 240` a física é determinística e
+o K0 reproduziu exatamente (solver 16; 0,0132 m; 24,5 mm). Bench exit=0,
+zero erros de script na rodada final. Resultados em `results/r9_240hz.md`,
+log em `r9_240_run.log`.
+
+Resultado: sondagem de sinal concordou (ft_sign = 1, soma vetorial usada).
+Nenhuma linha aprovada em 60 s. V1/V2/V4 (k20000) seguram os pés perto do
+apoio após o transitório (desliz. no fim ~3–6 mm, creep tardio ≤1,3 mm), mas
+são inválidas (57–264 violações da auditoria), com desliz. máx 6,4–6,8 mm,
+jitter-ω (3,23–3,24) e deslocamento decaindo a ~0,0179 m mesmo com os pés
+segurados. V3/V6 válidas (zero violações) mas com desliz. 32,5/43,8 mm e
+âncora no limite em 96%/80% dos passos (orçamento de atrito esgotado, regra 6).

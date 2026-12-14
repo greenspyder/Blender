@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+R11 | Godot 4.7.2-stable (official) | GodotPhysics3D | 240 Hz | load_k=3118
+R0     referência (=P_Z4 do R10)                    solver=16 disp=0.0180395 slip=29.30 amostras=13
+A      (a) alvo do braço no mundo                   solver=16 disp=0.0185823 slip=47.33 amostras=13
+B      (b) IK do braço mantendo a altura da mão     solver=16 disp=0.0123246 slip=44.02 amostras=13
+C1     (c) descarga tangencial, ganho 0,5           solver=16 disp=0.0155305 slip=26.66 amostras=13
+C2     (c) descarga tangencial, ganho 1,0           solver=16 disp=0.0144129 slip=29.71 amostras=13
+D      (d) palma plana (4 esferas)                  solver=16 disp=0.0126999 slip=46.28 amostras=13
+E      (e) atrito da mão 1,5 rough (premissa)       solver=16 disp=0.0174687 slip=24.23 amostras=13
+K0     baseline padrão, 6 s (controle)              solver=16 disp=0.0131937 slip=24.47 amostras=0
+ok: results/r11_240hz.md

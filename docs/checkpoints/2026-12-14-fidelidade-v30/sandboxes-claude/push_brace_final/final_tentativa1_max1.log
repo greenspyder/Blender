@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FINAL | Godot 4.7.2-stable (official) | GodotPhysics3D | 240 Hz | load_k=3118 | processos Godot: 1
+FG_1     FG300ss (rep 1)                          disp=0.0342820 slip=2.37 wall=1.3333 ms/passo
+H2_1     H2, sem pega de pé (rep 1)               disp=0.0343842 slip=28.82 wall=1.5697 ms/passo
+FG_2     FG300ss (rep 2)                          disp=0.0342820 slip=2.37 wall=0.9828 ms/passo
+H2_2     H2, sem pega de pé (rep 2)               disp=0.0343500 slip=31.31 wall=0.9827 ms/passo
+FG_3     FG300ss (rep 3)                          disp=0.0342821 slip=2.37 wall=0.9705 ms/passo
+H2_3     H2, sem pega de pé (rep 3)               disp=0.0343500 slip=31.31 wall=0.9136 ms/passo
+FG_4     FG300ss (rep 4)                          disp=0.0342820 slip=2.37 wall=0.7561 ms/passo
+H2_4     H2, sem pega de pé (rep 4)               disp=0.0343842 slip=28.82 wall=0.8761 ms/passo
+FG_5     FG300ss (rep 5)                          disp=0.0342820 slip=2.37 wall=1.5813 ms/passo
+H2_5     H2, sem pega de pé (rep 5)               disp=0.0343500 slip=31.31 wall=2.5889 ms/passo
+K0       baseline padrão, 6 s (controle)          disp=0.0131936 slip=24.47 wall=1.6841 ms/passo
+ok: results/final_240hz.md

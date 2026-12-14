@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+R10 | Godot 4.7.2-stable (official) | GodotPhysics3D | 240 Hz | load_k=3118
+P_Z4   Z4, solver 16, sem âncora                    solver=16 disp=0.0180395 slip=29.30 amostras=13
+V1     Z4 + âncora do R9 (INVÁLIDA, só diagnóstico) solver=16 disp=0.0179476 slip=6.72 amostras=13
+H_PIN  Z4 + mãos presas à carga (contrafactual)     solver=16 disp=0.0419459 slip=22.16 amostras=13
+S64    Z4, solver 64, sem âncora                    solver=64 disp=0.0140904 slip=46.43 amostras=13
+K0     baseline padrão, 6 s (restauração do solver) solver=16 disp=0.0131936 slip=24.47 amostras=0
+ok: results/r10_240hz.md

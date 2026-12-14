@@ -1,0 +1,8 @@
+id;caso;disp_m;slip_max_mm;slip_l_mm;slip_r_mm;perr_mm;v_rms;w_max;w_body;exploded;pass;grip_valid;grip_broken_l;grip_broken_r;grip_break_t_l;grip_break_t_r;hand_probe_sign;hand_sign_used;wall_ms_step;fgrip_broken_l;fgrip_broken_r;foot_probe_sign
+R0;referência (sem pegas);0.0180395;29.30;29.30;8.12;32.9;0.0023;1.773;foot_l;false;false;true;;;;;1;1;2.1073;;;1
+H2;G2 nas mãos (=G2 do R12);0.0343842;28.82;28.82;8.47;44.2;0.0023;1.408;foot_r;false;false;true;false;false;-1.0;-1.0;1;1;2.1082;;;1
+FG60;G2 + pé 60 N, k 20000, c 300;0.0343967;31.24;31.24;9.61;44.0;0.0023;1.435;foot_r;false;false;true;false;false;-1.0;-1.0;1;1;1.4929;true;true;1
+FG150;G2 + pé 150 N, k 20000, c 300;0.0344009;31.96;31.96;9.64;44.0;0.0023;1.436;foot_r;false;false;true;false;false;-1.0;-1.0;1;1;0.9154;true;true;1
+FG300;G2 + pé 300 N, k 20000, c 300;0.0342613;13.87;13.87;6.59;45.7;0.0021;0.961;foot_r;false;false;true;false;false;-1.0;-1.0;1;1;0.9184;false;false;1
+FG150s;G2 + pé 150 N, k 60000, c 600;0.0344034;31.22;31.22;9.53;43.9;0.0023;1.435;foot_r;false;false;true;false;false;-1.0;-1.0;1;1;0.8814;true;true;1
+K0;baseline padrão, 6 s (controle);0.0131942;24.47;24.47;19.45;64.5;0.0016;16.176;foot_r;false;false;true;;;;;0;1;0.5285;;;1

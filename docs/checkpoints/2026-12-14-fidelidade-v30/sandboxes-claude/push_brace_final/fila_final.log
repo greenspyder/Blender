@@ -1,0 +1,14 @@
+[fila] tentativa 1 janela limpa 01:37:24 load1=14.13 pgrep_bruto=2
+[fila] contencao detectada n=11, abortando tentativa 1 01:37:30
+[fila] tentativa 1 rc=143 contaminated=1 01:37:31 load1=16.28
+[fila] tentativa 1 janela limpa 02:03:34 load1=15.32 pgrep_bruto=1
+[fila] contencao detectada n=3, abortando tentativa 1 02:03:39
+[fila] tentativa 1 rc=143 contaminated=1 02:03:39 load1=15.77
+[fila] tentativa 2 janela limpa 02:05:03 load1=9.28 pgrep_bruto=1
+[fila] contencao detectada n=5, abortando tentativa 2 02:05:07
+[fila] tentativa 2 rc=143 contaminated=1 02:05:07 load1=8.61
+[fila] tentativa 1 janela limpa 02:07:58 load1=1.64 pgrep_bruto=0
+[fila] relancamento pos-restart da VM 02:08:30
+[fila] tentativa 1 janela limpa 02:09:08 load1=5.15 pgrep_bruto=0
+[fila] tentativa 1 rc=0 max_godots=1 fim 02:12:21 load1=1.77
+[fila] SUCESSO LIMPO tentativa 1

@@ -1,0 +1,81 @@
+55a56,57
+> 	"foot_inertia_scale": 1.0, # R2: multiplica o tensor de inércia do pé (1 = analítico)
+> 	"omega_cap_dt": 0.5,     # R2: teto de ganho omega_cap = omega_cap_dt / dt (0,5 -> 120 rad/s a 240 Hz)
+267a270,274
+> 		var fis := float(cfg.foot_inertia_scale)
+> 		if not is_equal_approx(fis, 1.0):
+> 			var ifoot: Vector3 = (body_inertia["foot_" + side] as Vector3) * fis
+> 			foot.inertia = ifoot          # override do tensor (corpo e shape alinhados)
+> 			body_inertia["foot_" + side] = ifoot
+551c558
+< 		var omega_cap := 120.0
+---
+> 		var omega_cap := float(cfg.omega_cap_dt) / dt
+651a659
+> 	var f_cpl := pel_f.x * (1.0 - share)
+655c663,666
+< 		torso.apply_central_force(_lin_force(tt - torso.global_position, pelvis_v - torso.linear_velocity) * share)
+---
+> 		var tf := _lin_force(tt - torso.global_position, pelvis_v - torso.linear_velocity) * share
+> 		torso.apply_central_force(tf)
+> 		f_cpl += tf.x
+> 	m["f_cpl_now"] = f_cpl
+669c680,682
+< 	load_body.apply_central_force(Vector3(-float(cfg.load_k) * x - float(cfg.load_c) * load_body.linear_velocity.x, 0, 0))
+---
+> 	var f_res := float(cfg.load_k) * x + float(cfg.load_c) * load_body.linear_velocity.x
+> 	load_body.apply_central_force(Vector3(-f_res, 0, 0))
+> 	m["f_load_now"] = f_res
+681a695,696
+> 		"f_cpl_now": 0.0, "f_load_now": 0.0, "f_cpl_sum": 0.0, "f_load_sum": 0.0,
+> 		"w_max_body": "", "slip_body": "",
+696,697c711,713
+< 	for b in bodies.values():
+< 		var rb: RigidBody3D = b
+---
+> 	var wmax_name := ""
+> 	for bn in bodies.keys():
+> 		var rb: RigidBody3D = bodies[bn]
+702c718,721
+< 		wmax = maxf(wmax, rb.angular_velocity.length())
+---
+> 		var wl := rb.angular_velocity.length()
+> 		if wl > wmax:
+> 			wmax = wl
+> 			wmax_name = String(bn)
+725c744,748
+< 			slip = maxf(slip, Vector2(d.x, d.z).length())
+---
+> 			var sl := Vector2(d.x, d.z).length()
+> 			if sl > slip:
+> 				slip = sl
+> 				if sl > float(m["slip_max"]):
+> 					m["slip_body"] = "foot_" + side
+735c758,760
+< 		m["w_max"] = maxf(float(m["w_max"]), wmax)
+---
+> 		if wmax > float(m["w_max"]):
+> 			m["w_max"] = wmax
+> 			m["w_max_body"] = wmax_name
+736a762,763
+> 		m["f_cpl_sum"] = float(m["f_cpl_sum"]) + float(m["f_cpl_now"])
+> 		m["f_load_sum"] = float(m["f_load_sum"]) + float(m["f_load_now"])
+751a779,786
+> func _kp_ratio(jname: String) -> float:
+> 	var by_joint: Dictionary = m["cap_sag_by_joint"]
+> 	if not by_joint.has(jname):
+> 		return 1.0
+> 	var rec: Array = by_joint[jname]
+> 	return float(rec[2]) / maxf(float(rec[1]), 1.0)
+> 
+> 
+782a818,826
+> 		# R2: diagnóstico de jitter e balanço de forças (médias na janela final)
+> 		"jitter_v": v_rms > float(cfg.jitter_v_rms),
+> 		"jitter_w": float(m["w_max"]) > float(cfg.jitter_w_max),
+> 		"w_max_body": String(m["w_max_body"]),
+> 		"slip_body": String(m["slip_body"]),
+> 		"f_cpl_N": float(m["f_cpl_sum"]) / n,
+> 		"f_load_N": float(m["f_load_sum"]) / n,
+> 		"f_absorbed_N": (float(m["f_cpl_sum"]) - float(m["f_load_sum"])) / n,
+> 		"kp_ratio_ankle": _kp_ratio("ankle_l"),

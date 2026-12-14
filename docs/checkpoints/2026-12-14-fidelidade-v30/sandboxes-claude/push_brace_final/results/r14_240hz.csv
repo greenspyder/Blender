@@ -1,0 +1,11 @@
+id;caso;disp_m;slip_max_mm;slip_l_mm;slip_r_mm;perr_mm;v_rms;w_max;w_body;exploded;pass;grip_valid;grip_broken_l;grip_broken_r;grip_break_t_l;grip_break_t_r;hand_probe_sign;hand_sign_used;wall_ms_step;fgrip_broken_l;fgrip_broken_r;foot_probe_sign
+H2;G2 nas mãos, sem pega de pé (regressão);0.0343500;31.31;31.31;8.82;43.8;0.0023;1.426;foot_r;false;false;true;false;false;-1.0;-1.0;1;1;7.9731;;;1
+FG300;G2 + pé 300 N, k 20000, c 300 (regressão R13);0.0342613;13.87;13.87;6.59;45.7;0.0021;0.961;foot_r;false;false;true;false;false;-1.0;-1.0;1;1;9.5195;false;false;1
+FG300s;G2 + pé 300 N, k 60000, c 600;0.0342415;4.76;4.76;3.43;47.7;0.0021;0.673;foot_l;false;true;true;false;false;-1.0;-1.0;1;1;10.1788;false;false;1
+FG300ss;G2 + pé 300 N, k 120000, c 900;0.0342820;2.37;2.37;1.86;48.1;0.0021;0.670;foot_l;false;true;true;false;false;-1.0;-1.0;1;1;8.6463;false;false;1
+FG300s_i;G2 + pé 300 N, k 60000, c 600, forma implícita (diagnóstico);0.0342698;7.05;7.05;4.51;47.4;0.0022;0.702;foot_r;false;false;true;false;false;-1.0;-1.0;1;1;9.5572;false;false;1
+M-10%;FG300ss, carga -10%, ff no nominal;0.0372124;2.36;2.36;1.85;47.1;0.0020;0.674;foot_l;false;true;true;false;false;-1.0;-1.0;1;1;7.8335;false;false;1
+T-10%;FG300ss, carga -10%, ff acompanha;0.0346101;2.33;2.33;1.77;47.3;0.0020;0.911;foot_l;false;true;true;false;false;-1.0;-1.0;1;1;7.1083;false;false;1
+M+10%;FG300ss, carga +10%, ff no nominal;0.0317042;2.38;2.38;2.17;49.0;0.0021;0.659;foot_l;false;true;true;false;false;-1.0;-1.0;1;1;7.3186;false;false;1
+T+10%;FG300ss, carga +10%, ff acompanha;0.0339223;2.43;2.43;2.26;48.8;0.0022;0.446;foot_l;false;true;true;false;false;-1.0;-1.0;1;1;7.9991;false;false;1
+K0;baseline padrão, 6 s (controle);0.0131942;24.47;24.47;19.45;64.5;0.0016;16.176;foot_r;false;false;true;;;;;0;1;9.2284;;;1

@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+R12 | Godot 4.7.2-stable (official) | GodotPhysics3D | 240 Hz | load_k=3118 | processos Godot: 3
+H2     G2 nas mãos, sem pega de pé (regressão)      solver=16 disp=0.0343500 slip=31.31 amostras=13
+FG300  G2 + pé 300 N, k 20000, c 300 (regressão R13) solver=16 disp=0.0342613 slip=13.87 amostras=13
+FG300s G2 + pé 300 N, k 60000, c 600                solver=16 disp=0.0342415 slip=4.76 amostras=13
+FG300ss G2 + pé 300 N, k 120000, c 900               solver=16 disp=0.0342820 slip=2.37 amostras=13
+FG300s_i G2 + pé 300 N, k 60000, c 600, forma implícita (diagnóstico) solver=16 disp=0.0342698 slip=7.05 amostras=13
+M-10%  FG300ss, carga -10%, ff no nominal           solver=16 disp=0.0372124 slip=2.36 amostras=13
+T-10%  FG300ss, carga -10%, ff acompanha            solver=16 disp=0.0346101 slip=2.33 amostras=13
+M+10%  FG300ss, carga +10%, ff no nominal           solver=16 disp=0.0317042 slip=2.38 amostras=13
+T+10%  FG300ss, carga +10%, ff acompanha            solver=16 disp=0.0339223 slip=2.43 amostras=13
+K0     baseline padrão, 6 s (controle)              solver=16 disp=0.0131942 slip=24.47 amostras=0
+ok: results/r14_240hz.md

@@ -1,0 +1,58 @@
+57c57,60
+< 	"foot_ang_damp": 0.0,    # R3: amortecimento angular só nos pés (1/s, modo combine)
+---
+> 	"foot_ang_damp": 0.0,
+> 	"foot_contact": "box",   # R4: "box" | "spheres" (4 esferas-proxy nos cantos da sola)
+> 	"com_follow": false,     # R4: alvo do CoM acompanha o avanço do alvo da pelve
+> 	"rigid_ankle": false,    # R4: tornozelo travado pelo solver (sem PD/JT) — teste de limite    # R3: amortecimento angular só nos pés (1/s, modo combine)
+270a274,290
+> 		if String(cfg.foot_contact) == "spheres":
+> 			# Proxies de contato: a caixa só fica visual; massa, CoM e inércia continuam os da caixa.
+> 			for ch in foot.get_children():
+> 				if ch is CollisionShape3D:
+> 					(ch as CollisionShape3D).disabled = true
+> 			var rr := 0.012
+> 			for sx in [-0.11, 0.11]:
+> 				for sz in [-0.04, 0.04]:
+> 					var cs := CollisionShape3D.new()
+> 					var sp := SphereShape3D.new()
+> 					sp.radius = rr
+> 					cs.shape = sp
+> 					cs.position = Vector3(sx, -0.035 + rr, sz)
+> 					foot.add_child(cs)
+> 			foot.center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
+> 			foot.center_of_mass = Vector3.ZERO
+> 			foot.inertia = body_inertia["foot_" + side]
+347a368
+> 	var rigid := bool(cfg.rigid_ankle) and n.begins_with("ankle")
+349a371,375
+> 		if rigid:
+> 			_jflag(jn, axis, Generic6DOFJoint3D.FLAG_ENABLE_ANGULAR_LIMIT, true)
+> 			_jparam(jn, axis, Generic6DOFJoint3D.PARAM_ANGULAR_LOWER_LIMIT, 0.0)
+> 			_jparam(jn, axis, Generic6DOFJoint3D.PARAM_ANGULAR_UPPER_LIMIT, 0.0)
+> 			continue
+366c392
+< 		"err": 0.0, "sat": false,
+---
+> 		"err": 0.0, "sat": false, "rigid": rigid,
+524a551,552
+> 		if bool(J["rigid"]):
+> 			continue
+542a571,572
+> 		if bool(J["rigid"]):
+> 			continue
+615c645,646
+< 		var c_ref := Vector3(feet_x + float(cfg.com_offset), com.y, 0.0)
+---
+> 		var follow := float(cfg.push_dist) * push_s if bool(cfg.com_follow) else 0.0
+> 		var c_ref := Vector3(feet_x + float(cfg.com_offset) + follow, com.y, 0.0)
+699c730
+< 		"w_max_body": "", "slip_body": "", "slip_settle": 0.0,
+---
+> 		"w_max_body": "", "slip_body": "", "slip_settle": 0.0, "tilt_max": 0.0,
+761a793,795
+> 		for side in ["l", "r"]:
+> 			var up := (bodies["foot_" + side] as RigidBody3D).global_transform.basis.y.normalized()
+> 			m["tilt_max"] = maxf(float(m["tilt_max"]), rad_to_deg(acos(clampf(up.y, -1.0, 1.0))))
+835a870
+> 		"foot_tilt_deg": float(m["tilt_max"]),

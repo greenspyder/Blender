@@ -1,0 +1,18 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+R6 | Godot 4.7.2-stable (official) | GodotPhysics3D | 240 Hz | load_k=3118
+P2   esferas r25 + ff 0.75 (=P2)              disp=0.0290 push L/R=15.5/15.5 settle L/R=4.1/4.1 tilt=38.7 w=0.12(foot_r) deslizou < alvo
+X1   r25 + dobradiças, ff 0.85                disp=0.0309 push L/R=27.4/18.7 settle L/R=3.5/1.4 tilt=4.6 w=0.15(foot_l) deslizou
+X2   r25 + dobradiças, ff 1.0                 disp=0.0345 push L/R=58.1/25.3 settle L/R=3.5/1.4 tilt=20.3 w=0.31(foot_l) deslizou
+X3   r25 + dobradiças, ff 1.15                disp=0.0379 push L/R=58.8/49.1 settle L/R=3.5/1.4 tilt=39.1 w=0.10(foot_l) deslizou
+Y1   r35 + dobradiças, ff 0.85                disp=0.0309 push L/R=28.8/18.8 settle L/R=3.5/1.6 tilt=4.3 w=0.15(foot_l) deslizou
+Y2   r35 + dobradiças, ff 1.0                 disp=0.0344 push L/R=59.9/27.0 settle L/R=3.5/1.6 tilt=18.2 w=0.33(foot_l) deslizou
+Z1   rígido + r25, ff 0.85, k_lin ×1          disp=0.0227 push L/R=11.7/8.6 settle L/R=4.6/2.8 tilt=2.7 w=1.05(foot_r) deslizou < alvo
+Z2   rígido + r25, ff 1.0, k_lin ×1           disp=0.0260 push L/R=8.9/10.9 settle L/R=4.6/2.8 tilt=2.7 w=1.00(foot_r) deslizou < alvo
+Z3   rígido + r25, ff 0.85, k_lin ×2          disp=0.0282 push L/R=9.8/6.3 settle L/R=5.5/2.6 tilt=2.7 w=1.59(foot_l) deslizou < alvo
+Z4   rígido + r25, ff 1.0, k_lin ×2           disp=0.0313 push L/R=10.2/6.9 settle L/R=5.5/2.6 tilt=2.7 w=2.18(foot_l) deslizou
+D1   X2 com ordem de criação D→E              disp=0.0345 push L/R=58.0/25.2 settle L/R=3.5/1.3 tilt=20.4 w=0.32(foot_l) deslizou
+S1   X1 + solver 32 (escolhido pela regra)    disp=0.0302 push L/R=14.4/5.7 settle L/R=0.9/6.0 tilt=5.6 w=0.03(foot_l) deslizou
+G4   dobradiças + ff 0.75 + solver 32 (=G4)   disp=0.0281 push L/R=11.9/2.2 settle L/R=0.9/4.9 tilt=2.5 w=0.02(foot_r) deslizou < alvo
+K0   baseline após solver 32 (confere restauração) disp=0.0132 push L/R=24.5/19.4 settle L/R=4.3/4.0 tilt=91.2 w=16.18(foot_r) jitter-ω deslizou < alvo
+ok: results/r6_240hz.md

@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+R2 | Godot 4.7.2-stable (official) | GodotPhysics3D | 120 Hz | load_k=3118
+R0   baseline                           disp=-0.0000 slip=559.8(foot_r) v_rms=0.0046 w_max=269.94(foot_l) Fcpl=-73 Fload=-0 Fabs=-73 kp_tor=0.050 explodiu
+R2   pé inércia ×10                     disp=0.0147 slip=602.3(foot_r) v_rms=0.0635 w_max=238.50(shin_r) Fcpl=-12 Fload=45 Fabs=-56 kp_tor=0.228 explodiu
+R7   ff 1.0 + pé ×10                    disp=0.0517 slip=1029.3(foot_l) v_rms=0.0949 w_max=244.87(uarm_l) Fcpl=132 Fload=162 Fabs=-30 kp_tor=0.220 explodiu
+R9   ff 1.0 + pé ×10 + IK               disp=0.0503 slip=833.0(foot_l) v_rms=0.0793 w_max=249.35(shin_r) Fcpl=94 Fload=156 Fabs=-62 kp_tor=0.252 explodiu
+ok: results/r2_120hz.md

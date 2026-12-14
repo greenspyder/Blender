@@ -1,0 +1,150 @@
+89a90,93
+> 	# --- R13: pega de pé declarada (premissa: solado com cravos / apoio que trava) ---
+> 	"fgrip_limit": 0.0,      # N por pé; 0 = desligada
+> 	"fgrip_k": 20000.0,      # N/m — mola tangencial (x, z) para a posição do pé no início do empurrão
+> 	"fgrip_c": 300.0,        # N·s/m
+140c144,149
+< var hand_probe: Dictionary = {"sum": 0.0, "n": 0, "sign": 0}   # R12: sondagem do sinal pelo impulso NORMAL da mão                                            # R11(b): altura da mão no início do empurrão
+---
+> var hand_probe: Dictionary = {"sum": 0.0, "n": 0, "sign": 0}
+> var foot_probe: Dictionary = {"sum": 0.0, "n": 0, "sign": 0}   # R13: sinal pelo impulso NORMAL do pé (chão empurra +Y)
+> var foot_ft_raw: Dictionary = {"l": Vector2.ZERO, "r": Vector2.ZERO}   # R13: tangencial relatada, sem convenção
+> var hand_ft_raw: Dictionary = {"l": Vector2.ZERO, "r": Vector2.ZERO}
+> var fgrip: Dictionary = {}          # R13: estado da pega por pé
+> var caudit: Dictionary = {}         # R13: auditoria por contato (regra pré-registrada)   # R12: sondagem do sinal pelo impulso NORMAL da mão                                            # R11(b): altura da mão no início do empurrão
+1095a1105,1106
+> 				foot_probe["sum"] = float(foot_probe["sum"]) + imp.y / dt
+> 				foot_probe["n"] = int(foot_probe["n"]) + 1
+1097a1109,1111
+> 		foot_ft_raw[side] = ft / dt
+> 		if int(foot_probe["sign"]) == 0 and int(foot_probe["n"]) >= 240:
+> 			foot_probe["sign"] = 1 if float(foot_probe["sum"]) > 0.0 else -1   # relato = força SOBRE o pé → +1
+1204a1219
+> 		hand_ft_raw[side] = ft / dt
+1289a1305,1416
+> func _apply_foot_grip() -> void:
+> 	## R13 — pega de pé declarada: mola+amortecedor TANGENCIAL (x, z) do chão sobre o pé, para a posição que o pé
+> 	## tinha no início do empurrão, aplicada no centro da sola. Só com contato. Ruptura permanente se a força
+> 	## exigida passar do limite declarado (semântica breakForce). Premissa física: solado com cravos.
+> 	if float(cfg.fgrip_limit) <= 0.0 or t < float(cfg.t_settle):
+> 		return
+> 	var lim := float(cfg.fgrip_limit)
+> 	for side in ["l", "r"]:
+> 		if not fgrip.has(side):
+> 			fgrip[side] = {"engaged": false, "broken": false, "released": false, "p0": Vector2.ZERO, "nocontact": 0,
+> 				"f_prev": Vector2.ZERO, "break_t": -1.0, "break_disp": 0.0, "break_slip_mm": 0.0, "demand_at_break": 0.0,
+> 				"f_sum": 0.0, "n": 0, "near": 0, "f_max": 0.0, "viol": 0, "audit_n": 0, "audit_max": 0.0}
+> 		var g: Dictionary = fgrip[side]
+> 		var foot: RigidBody3D = bodies["foot_" + side]
+> 		var fn := float(foot_fn[side])
+> 		var fp: Vector2 = g["f_prev"]
+> 		if fp.length() > 0.0:
+> 			g["audit_n"] = int(g["audit_n"]) + 1
+> 			g["audit_max"] = maxf(float(g["audit_max"]), fp.length() / lim)
+> 			if fp.length() > lim:
+> 				g["viol"] = int(g["viol"]) + 1
+> 		g["f_prev"] = Vector2.ZERO
+> 		if bool(g["broken"]) or bool(g["released"]):
+> 			continue
+> 		if not bool(g["engaged"]):
+> 			if fn > 1.0:
+> 				g["engaged"] = true
+> 				g["p0"] = Vector2(foot.global_position.x, foot.global_position.z)
+> 			continue
+> 		if fn <= 1.0:
+> 			g["nocontact"] = int(g["nocontact"]) + 1
+> 			if int(g["nocontact"]) >= int(cfg.grip_release_steps):
+> 				g["released"] = true
+> 			continue
+> 		g["nocontact"] = 0
+> 		var r := foot.global_transform.basis * Vector3(0.0, -0.035, 0.0)
+> 		var v := foot.linear_velocity + foot.angular_velocity.cross(r)
+> 		var p := Vector2(foot.global_position.x, foot.global_position.z)
+> 		var demand := -float(cfg.fgrip_k) * (p - (g["p0"] as Vector2)) - float(cfg.fgrip_c) * Vector2(v.x, v.z)
+> 		if demand.length() > lim:
+> 			g["broken"] = true
+> 			g["break_t"] = t - float(cfg.t_settle)
+> 			g["break_disp"] = load_body.global_position.x - load_rest_x
+> 			g["break_slip_mm"] = (p - (g["p0"] as Vector2)).length() * 1000.0
+> 			g["demand_at_break"] = demand.length()
+> 			continue
+> 		if demand.length() >= 0.9 * lim:
+> 			g["near"] = int(g["near"]) + 1
+> 		foot.apply_force(Vector3(demand.x, 0.0, demand.y), r)
+> 		g["f_prev"] = demand
+> 		g["f_sum"] = float(g["f_sum"]) + demand.length()
+> 		g["n"] = int(g["n"]) + 1
+> 		g["f_max"] = maxf(float(g["f_max"]), demand.length())
+> 
+> 
+> func _audit_contacts() -> void:
+> 	## R13 — regra pré-registrada: em cada contato com pega, |tangencial do motor + pega| ≤ capacidade declarada
+> 	## da pega + μ·Fn, com a pega aplicada no passo anterior e os impulsos medidos NESSE MESMO passo.
+> 	## Sinal do relato: sondado no próprio caso (normal da mão / do pé). Antes da sondagem fechar: pior caso (módulos).
+> 	var mu_h := 1.0
+> 	if float(cfg.hand_friction) > 0.0:
+> 		mu_h = float(cfg.hand_friction) if bool(cfg.hand_rough) else minf(float(cfg.hand_friction), 1.0)
+> 	var mu_f := mu_eff()
+> 	var items: Array = []
+> 	for side in ["l", "r"]:
+> 		if grip.has(side):
+> 			items.append(["mao_" + side, grip[side]["f_prev"], hand_ft_raw[side], int(hand_probe["sign"]),
+> 				float(cfg.grip_limit) if String(cfg.grip_mode) == "fixed" else _grip_limit(side, float(hand_fn[side])), mu_h * float(hand_fn[side])])
+> 		if fgrip.has(side):
+> 			items.append(["pe_" + side, fgrip[side]["f_prev"], foot_ft_raw[side], int(foot_probe["sign"]),
+> 				float(cfg.fgrip_limit), mu_f * float(foot_fn[side])])
+> 	for it in items:
+> 		var fg: Vector2 = it[1]
+> 		if fg.length() <= 0.0:
+> 			continue
+> 		var key: String = it[0]
+> 		if not caudit.has(key):
+> 			caudit[key] = {"n": 0, "viol": 0, "max": 0.0, "worst_case_steps": 0}
+> 		var a: Dictionary = caudit[key]
+> 		var raw: Vector2 = it[2]
+> 		var sg: int = it[3]
+> 		var total := 0.0
+> 		if sg == 0:
+> 			total = raw.length() + fg.length()
+> 			a["worst_case_steps"] = int(a["worst_case_steps"]) + 1
+> 		else:
+> 			total = (raw * float(sg) + fg).length()
+> 		var cap := float(it[4]) + float(it[5])
+> 		var ratio := 1.0e9 if cap <= 1e-6 else total / cap
+> 		a["n"] = int(a["n"]) + 1
+> 		a["max"] = maxf(float(a["max"]), ratio)
+> 		if ratio > 1.0:
+> 			a["viol"] = int(a["viol"]) + 1
+> 
+> 
+> func fgrip_summary() -> Dictionary:
+> 	var out := {}
+> 	for side in ["l", "r"]:
+> 		if not fgrip.has(side):
+> 			continue
+> 		var g: Dictionary = fgrip[side]
+> 		var steps_push := maxf((t - float(cfg.t_settle)) / dt, 1.0)
+> 		out[side] = {
+> 			"engaged": g["engaged"], "broken": g["broken"], "released": g["released"], "break_t": g["break_t"],
+> 			"break_disp": g["break_disp"], "break_slip_mm": g["break_slip_mm"], "demand_at_break": g["demand_at_break"],
+> 			"f_mean": float(g["f_sum"]) / maxf(float(g["n"]), 1.0), "f_max": g["f_max"],
+> 			"active_frac": float(g["n"]) / steps_push, "near_frac": float(g["near"]) / maxf(float(g["n"]), 1.0),
+> 			"viol": g["viol"], "audit_n": g["audit_n"], "audit_max": g["audit_max"],
+> 		}
+> 	return out
+> 
+> 
+1373a1501,1504
+> 		"fgrip_l": (fgrip["l"]["f_prev"] as Vector2).length() if fgrip.has("l") else 0.0,
+> 		"fgrip_r": (fgrip["r"]["f_prev"] as Vector2).length() if fgrip.has("r") else 0.0,
+> 		"fgrip_broken_l": bool(fgrip["l"]["broken"]) if fgrip.has("l") else false,
+> 		"fgrip_broken_r": bool(fgrip["r"]["broken"]) if fgrip.has("r") else false,
+1445a1577,1580
+> 		"fgrip": fgrip_summary(),
+> 		"contact_audit": caudit.duplicate(true),
+> 		"foot_probe_mean_y": float(foot_probe["sum"]) / maxf(float(foot_probe["n"]), 1.0),
+> 		"foot_probe_sign": int(foot_probe["sign"]),
+1486a1622
+> 	_audit_contacts()       # R13: juiz da regra pré-registrada (antes de as pegas zerarem f_prev)
+1493a1630
+> 	_apply_foot_grip()      # R13: pega de pé declarada (se ligada)

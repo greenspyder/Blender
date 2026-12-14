@@ -1,0 +1,25 @@
+56a57
+> 	"foot_ang_damp": 0.0,    # R3: amortecimento angular só nos pés (1/s, modo combine)
+269a271,272
+> 		if float(cfg.foot_ang_damp) > 0.0:
+> 			foot.angular_damp = float(cfg.foot_ang_damp)
+696c699
+< 		"w_max_body": "", "slip_body": "",
+---
+> 		"w_max_body": "", "slip_body": "", "slip_settle": 0.0,
+736a740,748
+> 	# R3: deslizamento durante a acomodação (0,5 s -> t_settle), separado do empurrão
+> 	if t >= 0.5 and t < float(cfg.t_settle):
+> 		for side in ["l", "r"]:
+> 			var fp0 := (bodies["foot_" + side] as RigidBody3D).global_position
+> 			var key := "ref0_" + side
+> 			if not feet_ref.has(key):
+> 				feet_ref[key] = fp0
+> 			var d0: Vector3 = fp0 - (feet_ref[key] as Vector3)
+> 			m["slip_settle"] = maxf(float(m["slip_settle"]), Vector2(d0.x, d0.z).length())
+741c753
+< 			if not feet_ref.has(side):
+---
+> 			if not feet_ref.has(side):  # referência do empurrão
+822a835
+> 		"slip_settle_mm": float(m["slip_settle"]) * 1000.0,

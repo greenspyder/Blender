@@ -1,0 +1,26 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+R8 | Godot 4.7.2-stable (official) | GodotPhysics3D | 240 Hz | load_k=3118 | processos Godot no início: 1
+C16_1  Z4 solver 16 (rep 1)                           solver=16 disp=0.0313069 slip=10.19 mm wall=0.4744 ms deslizou
+C64_1  Z4 solver 64 (rep 1)                           solver=64 disp=0.0308970 slip=3.68 mm wall=0.8276 ms PASSA
+C128_1 Z4 solver 128 (rep 1)                          solver=128 disp=0.0304459 slip=1.65 mm wall=1.6097 ms PASSA
+C16_2  Z4 solver 16 (rep 2)                           solver=16 disp=0.0313069 slip=10.19 mm wall=0.8413 ms deslizou
+C64_2  Z4 solver 64 (rep 2)                           solver=64 disp=0.0308970 slip=3.68 mm wall=1.0891 ms PASSA
+C128_2 Z4 solver 128 (rep 2)                          solver=128 disp=0.0304459 slip=1.65 mm wall=1.4747 ms PASSA
+C16_3  Z4 solver 16 (rep 3)                           solver=16 disp=0.0313069 slip=10.19 mm wall=0.8958 ms deslizou
+C64_3  Z4 solver 64 (rep 3)                           solver=64 disp=0.0308970 slip=3.68 mm wall=1.0256 ms PASSA
+C128_3 Z4 solver 128 (rep 3)                          solver=128 disp=0.0304459 slip=1.65 mm wall=1.5408 ms PASSA
+L64    Z4 + solver 64, 60 s                           solver=64 disp=0.0140904 slip=46.43 mm wall=0.7480 ms deslizou < alvo
+L128   Z4 + solver 128, 60 s                          solver=128 disp=0.0157652 slip=21.40 mm wall=1.0251 ms deslizou < alvo
+N64    solver 64, load_k nominal                      solver=64 disp=0.0308971 slip=3.68 mm wall=0.6746 ms PASSA
+M64-10% solver 64, carga -10%, ff no nominal (erro de modelo) solver=64 disp=0.0337111 slip=3.69 mm wall=0.6688 ms PASSA
+T64-10% solver 64, carga -10%, ff acompanha (modelo perfeito) solver=64 disp=0.0313469 slip=3.64 mm wall=0.6739 ms PASSA
+M64+10% solver 64, carga +10%, ff no nominal (erro de modelo) solver=64 disp=0.0285116 slip=3.68 mm wall=0.7028 ms < alvo
+T64+10% solver 64, carga +10%, ff acompanha (modelo perfeito) solver=64 disp=0.0304590 slip=3.54 mm wall=0.7034 ms PASSA
+N128   solver 128, load_k nominal                     solver=128 disp=0.0304460 slip=1.62 mm wall=1.0673 ms PASSA
+M128-10% solver 128, carga -10%, ff no nominal (erro de modelo) solver=128 disp=0.0332179 slip=1.64 mm wall=1.0126 ms PASSA
+T128-10% solver 128, carga -10%, ff acompanha (modelo perfeito) solver=128 disp=0.0308682 slip=1.88 mm wall=1.0232 ms PASSA
+M128+10% solver 128, carga +10%, ff no nominal (erro de modelo) solver=128 disp=0.0280957 slip=1.61 mm wall=1.9207 ms < alvo
+T128+10% solver 128, carga +10%, ff acompanha (modelo perfeito) solver=128 disp=0.0300612 slip=1.55 mm wall=1.0688 ms PASSA
+K0     baseline padrão após solver alterado           solver=16 disp=0.0131942 slip=24.47 mm wall=0.4732 ms jitter-ω deslizou < alvo
+ok: results/r8_240hz.md
