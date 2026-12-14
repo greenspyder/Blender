@@ -1,0 +1,906 @@
+{
+ "alvo_pe_y_min_baseP5_m": 0.0046,
+ "glb_p5_sha256": "6151b5898c81626d41579e2bfaa578dcdeb8e7aebd0f8bf1ef5087ea8f0649ba",
+ "nota": "dict mix exato v4 pinado; stack0 rotula1 legfix0 canela1; doses Lucas nao presumidas",
+ "coordenacao": "aplicacao-v5 viva nao duplicada (quadril/tor); delta=externos fixo-vs-acompanha+diamante sob mix; nadegas-domo/pelve vivas nao empilhadas",
+ "P5base_cauda0": {
+  "virilha": {
+   "p99": 2.1457,
+   "max": 2.5789
+  },
+  "perna": {
+   "p99": 1.6479,
+   "max": 3.0345
+  },
+  "largura_perna_m": 1.163,
+  "margem_p99": 0.0021,
+  "pe_y_min": 0.0046,
+  "pe_n_y_lt0": 0,
+  "calcanhar_y_min": 0.0288,
+  "dedos_y_min": 0.0046,
+  "juntas_L": {
+   "quadril": [
+    0.094,
+    0.425,
+    0.005
+   ],
+   "joelho": [
+    0.279,
+    0.326,
+    0.404
+   ],
+   "tornozelo": [
+    0.46,
+    0.083,
+    0.05
+   ],
+   "dedo": [
+    0.547,
+    0.05,
+    0.132
+   ]
+  },
+  "pitch_pe_deg": -15.4,
+  "diamante": {
+   "vao_yrest_0.80": 0.247,
+   "vao_yrest_0.85": 0.15,
+   "vao_yrest_0.90": 0.043,
+   "vao_yrest_0.95": 0.032,
+   "vao_yrest_1.00": 0.031,
+   "vao_yrest_1.05": 0.031,
+   "vao_085_095": 0.052,
+   "vao_095_105": 0.031,
+   "tris_cruzando_linha_media_virilha": 16,
+   "largura_x_tris_cruzando_p99_m": 0.049,
+   "verts_centro_absx_lt10mm": 125,
+   "centro_posed_x_range": [
+    -0.141,
+    0.141
+   ],
+   "centro_posed_y_range": [
+    0.32,
+    0.441
+   ]
+  }
+ },
+ "F5_mix_dict": {
+  "arquivo": "proj/dicts/depoisO1_p3long5_mix.json",
+  "sha256": "9e7389185df65beca41783b63a5ffe824b4810427e24a3bfca92eb51e6c55375",
+  "dy_raiz_m": 0.00786,
+  "dy_mch_m": 0.00786,
+  "bones_diferem_do_sem": [
+   "DEF-foot.L",
+   "DEF-foot.R",
+   "MCH-torso.parent",
+   "root"
+  ],
+  "externos_acompanham_dy_m": 0.00786,
+  "externos_fixos_desalinhamento_mm": 7.9
+ },
+ "F5_cauda0.0_sem": {
+  "virilha": {
+   "p99": 2.0674,
+   "max": 2.3677
+  },
+  "perna": {
+   "p99": 1.6228,
+   "max": 2.8571
+  },
+  "largura_perna_m": 1.097,
+  "margem_p99": 0.0272,
+  "pe_y_min": -0.0205,
+  "pe_n_y_lt0": 188,
+  "calcanhar_y_min": 0.0078,
+  "dedos_y_min": -0.0205,
+  "juntas_L": {
+   "quadril": [
+    0.094,
+    0.425,
+    0.005
+   ],
+   "joelho": [
+    0.247,
+    0.316,
+    0.415
+   ],
+   "tornozelo": [
+    0.435,
+    0.062,
+    0.073
+   ],
+   "dedo": [
+    0.515,
+    0.024,
+    0.16
+   ]
+  },
+  "pitch_pe_deg": -17.8,
+  "diamante": {
+   "vao_yrest_0.80": 0.21,
+   "vao_yrest_0.85": 0.129,
+   "vao_yrest_0.90": 0.036,
+   "vao_yrest_0.95": 0.029,
+   "vao_yrest_1.00": 0.03,
+   "vao_yrest_1.05": 0.031,
+   "vao_085_095": 0.042,
+   "vao_095_105": 0.029,
+   "tris_cruzando_linha_media_virilha": 16,
+   "largura_x_tris_cruzando_p99_m": 0.042,
+   "verts_centro_absx_lt10mm": 125,
+   "centro_posed_x_range": [
+    -0.118,
+    0.118
+   ],
+   "centro_posed_y_range": [
+    0.32,
+    0.443
+   ]
+  }
+ },
+ "F5_cauda0.0_mix": {
+  "virilha": {
+   "p99": 2.0674,
+   "max": 2.3677
+  },
+  "perna": {
+   "p99": 1.6228,
+   "max": 2.8571
+  },
+  "largura_perna_m": 1.097,
+  "margem_p99": 0.0272,
+  "pe_y_min": 0.0046,
+  "pe_n_y_lt0": 0,
+  "calcanhar_y_min": 0.0157,
+  "dedos_y_min": 0.0046,
+  "juntas_L": {
+   "quadril": [
+    0.094,
+    0.433,
+    0.005
+   ],
+   "joelho": [
+    0.247,
+    0.324,
+    0.415
+   ],
+   "tornozelo": [
+    0.435,
+    0.07,
+    0.073
+   ],
+   "dedo": [
+    0.515,
+    0.045,
+    0.164
+   ]
+  },
+  "pitch_pe_deg": -11.7,
+  "diamante": {
+   "vao_yrest_0.80": 0.21,
+   "vao_yrest_0.85": 0.129,
+   "vao_yrest_0.90": 0.036,
+   "vao_yrest_0.95": 0.029,
+   "vao_yrest_1.00": 0.03,
+   "vao_yrest_1.05": 0.031,
+   "vao_085_095": 0.042,
+   "vao_095_105": 0.029,
+   "tris_cruzando_linha_media_virilha": 16,
+   "largura_x_tris_cruzando_p99_m": 0.042,
+   "verts_centro_absx_lt10mm": 125,
+   "centro_posed_x_range": [
+    -0.118,
+    0.118
+   ],
+   "centro_posed_y_range": [
+    0.328,
+    0.451
+   ]
+  },
+  "disp_peito_vs_sem_mm": 7.9,
+  "residuo_pe_vs_alvo_mm": 0.0
+ },
+ "F5_cauda0.5_sem": {
+  "virilha": {
+   "p99": 2.069,
+   "max": 2.4165
+  },
+  "perna": {
+   "p99": 1.6243,
+   "max": 2.961
+  },
+  "largura_perna_m": 1.097,
+  "margem_p99": 0.0257,
+  "pe_y_min": -0.0205,
+  "pe_n_y_lt0": 188,
+  "calcanhar_y_min": 0.0078,
+  "dedos_y_min": -0.0205,
+  "juntas_L": {
+   "quadril": [
+    0.094,
+    0.425,
+    0.005
+   ],
+   "joelho": [
+    0.247,
+    0.316,
+    0.415
+   ],
+   "tornozelo": [
+    0.435,
+    0.062,
+    0.073
+   ],
+   "dedo": [
+    0.515,
+    0.024,
+    0.16
+   ]
+  },
+  "pitch_pe_deg": -17.8,
+  "diamante": {
+   "vao_yrest_0.80": 0.21,
+   "vao_yrest_0.85": 0.129,
+   "vao_yrest_0.90": 0.036,
+   "vao_yrest_0.95": 0.029,
+   "vao_yrest_1.00": 0.03,
+   "vao_yrest_1.05": 0.031,
+   "vao_085_095": 0.042,
+   "vao_095_105": 0.029,
+   "tris_cruzando_linha_media_virilha": 16,
+   "largura_x_tris_cruzando_p99_m": 0.042,
+   "verts_centro_absx_lt10mm": 125,
+   "centro_posed_x_range": [
+    -0.118,
+    0.118
+   ],
+   "centro_posed_y_range": [
+    0.32,
+    0.443
+   ]
+  }
+ },
+ "F5_cauda0.5_mix": {
+  "virilha": {
+   "p99": 2.069,
+   "max": 2.4165
+  },
+  "perna": {
+   "p99": 1.6243,
+   "max": 2.961
+  },
+  "largura_perna_m": 1.097,
+  "margem_p99": 0.0257,
+  "pe_y_min": 0.0046,
+  "pe_n_y_lt0": 0,
+  "calcanhar_y_min": 0.0157,
+  "dedos_y_min": 0.0046,
+  "juntas_L": {
+   "quadril": [
+    0.094,
+    0.433,
+    0.005
+   ],
+   "joelho": [
+    0.247,
+    0.324,
+    0.415
+   ],
+   "tornozelo": [
+    0.435,
+    0.07,
+    0.073
+   ],
+   "dedo": [
+    0.515,
+    0.045,
+    0.164
+   ]
+  },
+  "pitch_pe_deg": -11.7,
+  "diamante": {
+   "vao_yrest_0.80": 0.21,
+   "vao_yrest_0.85": 0.129,
+   "vao_yrest_0.90": 0.036,
+   "vao_yrest_0.95": 0.029,
+   "vao_yrest_1.00": 0.03,
+   "vao_yrest_1.05": 0.031,
+   "vao_085_095": 0.042,
+   "vao_095_105": 0.029,
+   "tris_cruzando_linha_media_virilha": 16,
+   "largura_x_tris_cruzando_p99_m": 0.042,
+   "verts_centro_absx_lt10mm": 125,
+   "centro_posed_x_range": [
+    -0.118,
+    0.118
+   ],
+   "centro_posed_y_range": [
+    0.328,
+    0.451
+   ]
+  },
+  "disp_peito_vs_sem_mm": 7.9,
+  "residuo_pe_vs_alvo_mm": 0.0
+ },
+ "F5_cauda1.0_sem": {
+  "virilha": {
+   "p99": 2.0294,
+   "max": 2.466
+  },
+  "perna": {
+   "p99": 1.6278,
+   "max": 3.0546
+  },
+  "largura_perna_m": 1.097,
+  "margem_p99": 0.0222,
+  "pe_y_min": -0.0205,
+  "pe_n_y_lt0": 188,
+  "calcanhar_y_min": 0.0078,
+  "dedos_y_min": -0.0205,
+  "juntas_L": {
+   "quadril": [
+    0.094,
+    0.425,
+    0.005
+   ],
+   "joelho": [
+    0.247,
+    0.316,
+    0.415
+   ],
+   "tornozelo": [
+    0.435,
+    0.062,
+    0.073
+   ],
+   "dedo": [
+    0.515,
+    0.024,
+    0.16
+   ]
+  },
+  "pitch_pe_deg": -17.8,
+  "diamante": {
+   "vao_yrest_0.80": 0.21,
+   "vao_yrest_0.85": 0.129,
+   "vao_yrest_0.90": 0.036,
+   "vao_yrest_0.95": 0.029,
+   "vao_yrest_1.00": 0.03,
+   "vao_yrest_1.05": 0.031,
+   "vao_085_095": 0.042,
+   "vao_095_105": 0.029,
+   "tris_cruzando_linha_media_virilha": 16,
+   "largura_x_tris_cruzando_p99_m": 0.042,
+   "verts_centro_absx_lt10mm": 125,
+   "centro_posed_x_range": [
+    -0.118,
+    0.118
+   ],
+   "centro_posed_y_range": [
+    0.32,
+    0.443
+   ]
+  }
+ },
+ "F5_cauda1.0_mix": {
+  "virilha": {
+   "p99": 2.0294,
+   "max": 2.466
+  },
+  "perna": {
+   "p99": 1.6278,
+   "max": 3.0546
+  },
+  "largura_perna_m": 1.097,
+  "margem_p99": 0.0222,
+  "pe_y_min": 0.0046,
+  "pe_n_y_lt0": 0,
+  "calcanhar_y_min": 0.0157,
+  "dedos_y_min": 0.0046,
+  "juntas_L": {
+   "quadril": [
+    0.094,
+    0.433,
+    0.005
+   ],
+   "joelho": [
+    0.247,
+    0.324,
+    0.415
+   ],
+   "tornozelo": [
+    0.435,
+    0.07,
+    0.073
+   ],
+   "dedo": [
+    0.515,
+    0.045,
+    0.164
+   ]
+  },
+  "pitch_pe_deg": -11.7,
+  "diamante": {
+   "vao_yrest_0.80": 0.21,
+   "vao_yrest_0.85": 0.129,
+   "vao_yrest_0.90": 0.036,
+   "vao_yrest_0.95": 0.029,
+   "vao_yrest_1.00": 0.03,
+   "vao_yrest_1.05": 0.031,
+   "vao_085_095": 0.042,
+   "vao_095_105": 0.029,
+   "tris_cruzando_linha_media_virilha": 16,
+   "largura_x_tris_cruzando_p99_m": 0.042,
+   "verts_centro_absx_lt10mm": 125,
+   "centro_posed_x_range": [
+    -0.118,
+    0.118
+   ],
+   "centro_posed_y_range": [
+    0.328,
+    0.451
+   ]
+  },
+  "disp_peito_vs_sem_mm": 7.9,
+  "residuo_pe_vs_alvo_mm": 0.0
+ },
+ "F10_mix_dict": {
+  "arquivo": "proj/dicts/depoisO1_p3long10_mix.json",
+  "sha256": "9877e6beccd4c5b876ecaefacdd80152cd1d83d29dfa908961cbb51271f01f49",
+  "dy_raiz_m": 0.030126,
+  "dy_mch_m": 0.030126,
+  "bones_diferem_do_sem": [
+   "DEF-foot.L",
+   "DEF-foot.R",
+   "MCH-torso.parent",
+   "root"
+  ],
+  "externos_acompanham_dy_m": 0.030126,
+  "externos_fixos_desalinhamento_mm": 30.1
+ },
+ "F10_cauda0.0_sem": {
+  "virilha": {
+   "p99": 2.0292,
+   "max": 2.2151
+  },
+  "perna": {
+   "p99": 1.6003,
+   "max": 2.6744
+  },
+  "largura_perna_m": 1.024,
+  "margem_p99": 0.0497,
+  "pe_y_min": -0.0434,
+  "pe_n_y_lt0": 579,
+  "calcanhar_y_min": -0.0115,
+  "dedos_y_min": -0.0434,
+  "juntas_L": {
+   "quadril": [
+    0.094,
+    0.425,
+    0.005
+   ],
+   "joelho": [
+    0.214,
+    0.308,
+    0.424
+   ],
+   "tornozelo": [
+    0.408,
+    0.043,
+    0.093
+   ],
+   "dedo": [
+    0.48,
+    0.0,
+    0.186
+   ]
+  },
+  "pitch_pe_deg": -20.1,
+  "diamante": {
+   "vao_yrest_0.80": 0.172,
+   "vao_yrest_0.85": 0.108,
+   "vao_yrest_0.90": 0.03,
+   "vao_yrest_0.95": 0.026,
+   "vao_yrest_1.00": 0.029,
+   "vao_yrest_1.05": 0.031,
+   "vao_085_095": 0.032,
+   "vao_095_105": 0.027,
+   "tris_cruzando_linha_media_virilha": 16,
+   "largura_x_tris_cruzando_p99_m": 0.035,
+   "verts_centro_absx_lt10mm": 125,
+   "centro_posed_x_range": [
+    -0.096,
+    0.096
+   ],
+   "centro_posed_y_range": [
+    0.32,
+    0.445
+   ]
+  }
+ },
+ "F10_cauda0.0_mix": {
+  "virilha": {
+   "p99": 2.0292,
+   "max": 2.2151
+  },
+  "perna": {
+   "p99": 1.6003,
+   "max": 2.6744
+  },
+  "largura_perna_m": 1.024,
+  "margem_p99": 0.0497,
+  "pe_y_min": 0.0046,
+  "pe_n_y_lt0": 0,
+  "calcanhar_y_min": 0.0184,
+  "dedos_y_min": 0.0046,
+  "juntas_L": {
+   "quadril": [
+    0.094,
+    0.456,
+    0.005
+   ],
+   "joelho": [
+    0.214,
+    0.339,
+    0.424
+   ],
+   "tornozelo": [
+    0.408,
+    0.073,
+    0.093
+   ],
+   "dedo": [
+    0.48,
+    0.044,
+    0.191
+   ]
+  },
+  "pitch_pe_deg": -13.4,
+  "diamante": {
+   "vao_yrest_0.80": 0.172,
+   "vao_yrest_0.85": 0.108,
+   "vao_yrest_0.90": 0.03,
+   "vao_yrest_0.95": 0.026,
+   "vao_yrest_1.00": 0.029,
+   "vao_yrest_1.05": 0.031,
+   "vao_085_095": 0.032,
+   "vao_095_105": 0.027,
+   "tris_cruzando_linha_media_virilha": 16,
+   "largura_x_tris_cruzando_p99_m": 0.035,
+   "verts_centro_absx_lt10mm": 125,
+   "centro_posed_x_range": [
+    -0.096,
+    0.096
+   ],
+   "centro_posed_y_range": [
+    0.351,
+    0.475
+   ]
+  },
+  "disp_peito_vs_sem_mm": 30.1,
+  "residuo_pe_vs_alvo_mm": -0.0
+ },
+ "F10_cauda0.5_sem": {
+  "virilha": {
+   "p99": 1.9831,
+   "max": 2.1913
+  },
+  "perna": {
+   "p99": 1.6005,
+   "max": 2.7623
+  },
+  "largura_perna_m": 1.024,
+  "margem_p99": 0.0495,
+  "pe_y_min": -0.0434,
+  "pe_n_y_lt0": 579,
+  "calcanhar_y_min": -0.0115,
+  "dedos_y_min": -0.0434,
+  "juntas_L": {
+   "quadril": [
+    0.094,
+    0.425,
+    0.005
+   ],
+   "joelho": [
+    0.214,
+    0.308,
+    0.424
+   ],
+   "tornozelo": [
+    0.408,
+    0.043,
+    0.093
+   ],
+   "dedo": [
+    0.48,
+    0.0,
+    0.186
+   ]
+  },
+  "pitch_pe_deg": -20.1,
+  "diamante": {
+   "vao_yrest_0.80": 0.172,
+   "vao_yrest_0.85": 0.108,
+   "vao_yrest_0.90": 0.03,
+   "vao_yrest_0.95": 0.026,
+   "vao_yrest_1.00": 0.029,
+   "vao_yrest_1.05": 0.031,
+   "vao_085_095": 0.032,
+   "vao_095_105": 0.027,
+   "tris_cruzando_linha_media_virilha": 16,
+   "largura_x_tris_cruzando_p99_m": 0.035,
+   "verts_centro_absx_lt10mm": 125,
+   "centro_posed_x_range": [
+    -0.096,
+    0.096
+   ],
+   "centro_posed_y_range": [
+    0.32,
+    0.445
+   ]
+  }
+ },
+ "F10_cauda0.5_mix": {
+  "virilha": {
+   "p99": 1.9831,
+   "max": 2.1913
+  },
+  "perna": {
+   "p99": 1.6005,
+   "max": 2.7623
+  },
+  "largura_perna_m": 1.024,
+  "margem_p99": 0.0495,
+  "pe_y_min": 0.0046,
+  "pe_n_y_lt0": 0,
+  "calcanhar_y_min": 0.0184,
+  "dedos_y_min": 0.0046,
+  "juntas_L": {
+   "quadril": [
+    0.094,
+    0.456,
+    0.005
+   ],
+   "joelho": [
+    0.214,
+    0.339,
+    0.424
+   ],
+   "tornozelo": [
+    0.408,
+    0.073,
+    0.093
+   ],
+   "dedo": [
+    0.48,
+    0.044,
+    0.191
+   ]
+  },
+  "pitch_pe_deg": -13.4,
+  "diamante": {
+   "vao_yrest_0.80": 0.172,
+   "vao_yrest_0.85": 0.108,
+   "vao_yrest_0.90": 0.03,
+   "vao_yrest_0.95": 0.026,
+   "vao_yrest_1.00": 0.029,
+   "vao_yrest_1.05": 0.031,
+   "vao_085_095": 0.032,
+   "vao_095_105": 0.027,
+   "tris_cruzando_linha_media_virilha": 16,
+   "largura_x_tris_cruzando_p99_m": 0.035,
+   "verts_centro_absx_lt10mm": 125,
+   "centro_posed_x_range": [
+    -0.096,
+    0.096
+   ],
+   "centro_posed_y_range": [
+    0.351,
+    0.475
+   ]
+  },
+  "disp_peito_vs_sem_mm": 30.1,
+  "residuo_pe_vs_alvo_mm": -0.0
+ },
+ "F10_cauda1.0_sem": {
+  "virilha": {
+   "p99": 1.9831,
+   "max": 2.2295
+  },
+  "perna": {
+   "p99": 1.6062,
+   "max": 2.8394
+  },
+  "largura_perna_m": 1.024,
+  "margem_p99": 0.0438,
+  "pe_y_min": -0.0434,
+  "pe_n_y_lt0": 579,
+  "calcanhar_y_min": -0.0115,
+  "dedos_y_min": -0.0434,
+  "juntas_L": {
+   "quadril": [
+    0.094,
+    0.425,
+    0.005
+   ],
+   "joelho": [
+    0.214,
+    0.308,
+    0.424
+   ],
+   "tornozelo": [
+    0.408,
+    0.043,
+    0.093
+   ],
+   "dedo": [
+    0.48,
+    0.0,
+    0.186
+   ]
+  },
+  "pitch_pe_deg": -20.1,
+  "diamante": {
+   "vao_yrest_0.80": 0.172,
+   "vao_yrest_0.85": 0.108,
+   "vao_yrest_0.90": 0.03,
+   "vao_yrest_0.95": 0.026,
+   "vao_yrest_1.00": 0.029,
+   "vao_yrest_1.05": 0.031,
+   "vao_085_095": 0.032,
+   "vao_095_105": 0.027,
+   "tris_cruzando_linha_media_virilha": 16,
+   "largura_x_tris_cruzando_p99_m": 0.035,
+   "verts_centro_absx_lt10mm": 125,
+   "centro_posed_x_range": [
+    -0.096,
+    0.096
+   ],
+   "centro_posed_y_range": [
+    0.32,
+    0.445
+   ]
+  }
+ },
+ "F10_cauda1.0_mix": {
+  "virilha": {
+   "p99": 1.9831,
+   "max": 2.2295
+  },
+  "perna": {
+   "p99": 1.6062,
+   "max": 2.8394
+  },
+  "largura_perna_m": 1.024,
+  "margem_p99": 0.0438,
+  "pe_y_min": 0.0046,
+  "pe_n_y_lt0": 0,
+  "calcanhar_y_min": 0.0184,
+  "dedos_y_min": 0.0046,
+  "juntas_L": {
+   "quadril": [
+    0.094,
+    0.456,
+    0.005
+   ],
+   "joelho": [
+    0.214,
+    0.339,
+    0.424
+   ],
+   "tornozelo": [
+    0.408,
+    0.073,
+    0.093
+   ],
+   "dedo": [
+    0.48,
+    0.044,
+    0.191
+   ]
+  },
+  "pitch_pe_deg": -13.4,
+  "diamante": {
+   "vao_yrest_0.80": 0.172,
+   "vao_yrest_0.85": 0.108,
+   "vao_yrest_0.90": 0.03,
+   "vao_yrest_0.95": 0.026,
+   "vao_yrest_1.00": 0.029,
+   "vao_yrest_1.05": 0.031,
+   "vao_085_095": 0.032,
+   "vao_095_105": 0.027,
+   "tris_cruzando_linha_media_virilha": 16,
+   "largura_x_tris_cruzando_p99_m": 0.035,
+   "verts_centro_absx_lt10mm": 125,
+   "centro_posed_x_range": [
+    -0.096,
+    0.096
+   ],
+   "centro_posed_y_range": [
+    0.351,
+    0.475
+   ]
+  },
+  "disp_peito_vs_sem_mm": 30.1,
+  "residuo_pe_vs_alvo_mm": -0.0
+ },
+ "portoes": {
+  "P5base_cauda0": {
+   "perna_p99_le165": true,
+   "virilha_max_lt3": true,
+   "nenhuma_aresta_perna_gt6": true,
+   "pe_sem_penetrar": true
+  },
+  "F5_cauda0.0_sem": {
+   "perna_p99_le165": true,
+   "virilha_max_lt3": true,
+   "nenhuma_aresta_perna_gt6": true,
+   "pe_sem_penetrar": false
+  },
+  "F5_cauda0.0_mix": {
+   "perna_p99_le165": true,
+   "virilha_max_lt3": true,
+   "nenhuma_aresta_perna_gt6": true,
+   "pe_sem_penetrar": true
+  },
+  "F5_cauda0.5_sem": {
+   "perna_p99_le165": true,
+   "virilha_max_lt3": true,
+   "nenhuma_aresta_perna_gt6": true,
+   "pe_sem_penetrar": false
+  },
+  "F5_cauda0.5_mix": {
+   "perna_p99_le165": true,
+   "virilha_max_lt3": true,
+   "nenhuma_aresta_perna_gt6": true,
+   "pe_sem_penetrar": true
+  },
+  "F5_cauda1.0_sem": {
+   "perna_p99_le165": true,
+   "virilha_max_lt3": true,
+   "nenhuma_aresta_perna_gt6": true,
+   "pe_sem_penetrar": false
+  },
+  "F5_cauda1.0_mix": {
+   "perna_p99_le165": true,
+   "virilha_max_lt3": true,
+   "nenhuma_aresta_perna_gt6": true,
+   "pe_sem_penetrar": true
+  },
+  "F10_cauda0.0_sem": {
+   "perna_p99_le165": true,
+   "virilha_max_lt3": true,
+   "nenhuma_aresta_perna_gt6": true,
+   "pe_sem_penetrar": false
+  },
+  "F10_cauda0.0_mix": {
+   "perna_p99_le165": true,
+   "virilha_max_lt3": true,
+   "nenhuma_aresta_perna_gt6": true,
+   "pe_sem_penetrar": true
+  },
+  "F10_cauda0.5_sem": {
+   "perna_p99_le165": true,
+   "virilha_max_lt3": true,
+   "nenhuma_aresta_perna_gt6": true,
+   "pe_sem_penetrar": false
+  },
+  "F10_cauda0.5_mix": {
+   "perna_p99_le165": true,
+   "virilha_max_lt3": true,
+   "nenhuma_aresta_perna_gt6": true,
+   "pe_sem_penetrar": true
+  },
+  "F10_cauda1.0_sem": {
+   "perna_p99_le165": true,
+   "virilha_max_lt3": true,
+   "nenhuma_aresta_perna_gt6": true,
+   "pe_sem_penetrar": false
+  },
+  "F10_cauda1.0_mix": {
+   "perna_p99_le165": true,
+   "virilha_max_lt3": true,
+   "nenhuma_aresta_perna_gt6": true,
+   "pe_sem_penetrar": true
+  }
+ }
+}

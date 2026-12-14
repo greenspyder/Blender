@@ -1,0 +1,16 @@
+{
+ "fontes_sha256": {
+  "v4/RELATORIO.md": "f3f06ffb3ca09040957e1d6166ee3188b72f6434882f9ac95faef2aa67fe6195",
+  "v4/MANIFESTO.sha256": "7ae17b3cb63e4d26392b9037e9ce06e36f12c8eeef344cb95ac37009092c1393",
+  "v4/sheets/folha_v30_perna_v4.png": "072c447f2bbeef26e3e4e30455baa0783883b16cb87830668d734023d0e6169f",
+  "v4/out/metricas.json": "720b7c3a2fb08cfb6cd5af38e7acc31ef5d6d3de8b5385fcd67ef195fc27830c",
+  "v4/checkpoint.json": "5e307ab3bbdfac7275b14a8a3d566ec58700fd0f1aefa574d0ba94879bd70031",
+  "aplicacao-v4/RELATORIO.md": "bedd5f64e02152389ccf5ae7ce83318528582cbc375a8eee32b15fb9e468098e",
+  "aplicacao-v4/out/receita_fusao.json": "dc3b8ac4647b79321c1298ed1a0c52f260be506bde2f5cfc1a1b9a6e271355dd",
+  "proj/cage_perna_p5.glb": "6151b5898c81626d41579e2bfaa578dcdeb8e7aebd0f8bf1ef5087ea8f0649ba",
+  "proj/dicts/depoisO1_p3long5_mix.json": "9e7389185df65beca41783b63a5ffe824b4810427e24a3bfca92eb51e6c55375",
+  "proj/dicts/depoisO1_p3long10_mix.json": "9877e6beccd4c5b876ecaefacdd80152cd1d83d29dfa908961cbb51271f01f49",
+  "BRIEF.json": "5dc859803a9a97492b3a66e7c2253fa472d557a3f0be52fb92d64431269cb647"
+ },
+ "pinos_ok": true
+}
