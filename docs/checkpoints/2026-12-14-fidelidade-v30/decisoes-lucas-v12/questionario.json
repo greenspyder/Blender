@@ -1,0 +1,261 @@
+{
+ "pacote": "decisoes-lucas-v12-2026-12-14",
+ "versao": "0.0.10 (explicitamente NÃO é 0.1, NÃO é 0.2)",
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "hide_normativo": "Hide normativo somente `dress_001*` + `panties_001*`, nunca `body_010*` normativo; DIAG separado/rotulado quando houver, nunca é validação. Contagem por padrão com `*` conforme relatório de cada frente.",
+ "adendo_de": "Q1–Q26 preservadas sem reabrir (v8 Q1–Q15, v9 Q16–Q18, v10 Q19–Q22, v11 Q23–Q26); peito grande/forte decidido, H16=Q19",
+ "como_responder": "27_ 28_ 29_ (parcial, fora de ordem e adiar valem; nenhuma recomendação; ordem das opções não é preferência)",
+ "sem_pergunta_nova": [
+  {
+   "frente": "peça v11",
+   "mapeia_para": "Q9 preço (avanço/curl × lat/ax × ponto Pareto amazon A–R)",
+   "motivo": "mesma decisão com fronteira mais rica (even_mm, combos F/H/O/Q/R, perfil de canal); nenhuma dose nova fora da Q9",
+   "folhas": [
+    "sheets/folha_decisao_01a_peca_v11_ass_canal_Q9.png",
+    "sheets/folha_decisao_01b_peca_v11_amazon_ABCD_EFGH_Q9.png",
+    "sheets/folha_decisao_01c_peca_v11_amazon_IJKLMNOP_Q9.png",
+    "sheets/folha_decisao_01d_peca_v11_amazon_QR_DIAGT_Q9.png"
+   ],
+   "relatorio_sha256": "c4f9e129a52df8fe0ba4bb43ade2bdce7c792ce8d8b0eaf0b6f2eb1306b982a9"
+  },
+  {
+   "frente": "titjob U bdose/npdose/thdose + tL herança/contato",
+   "mapeia_para": "Q16 bdose + Q17a npdose/Q17b thdose (tL dose 0,88/0,80×contato registrada junto; método cap já em Q4)",
+   "motivo": "doses já perguntadas; U/tL são evidência nova (densidade/vale, split/bolso/casca)",
+   "folhas": [
+    "sheets/folha_decisao_02_titjob_U_udose_vdose_Q27_Q28.png",
+    "sheets/folha_decisao_06_tL_split_bolso_casca_Q16_Q17.png"
+   ],
+   "relatorio_sha256": "31a11491d9af69879c5cbbd39efbacae2c6be658f58ac2e09c7c38dd9f10c91e"
+  },
+  {
+   "frente": "fluido v24",
+   "mapeia_para": "Q10 dose/chapado (v24 0,30 × v24a 0,60)",
+   "motivo": "mesma decisão; resíduo boca fechado é evidência nova",
+   "folhas": [
+    "sheets/folha_decisao_04_fluido_v24_residuo_boca_Q10.png"
+   ],
+   "relatorio_sha256": "61ef48fce68e3e277c8d1c12f74d66f4b64cfcb4be0d9784459376f9d06dd731"
+  },
+  {
+   "frente": "barriga v7",
+   "mapeia_para": "Q20 dose (yD herdeira xD × yE herdeira xE × nenhuma/reautorar)",
+   "motivo": "mesma decisão com herdeiras novas; D2 segue Q5",
+   "folhas": [
+    "sheets/folha_decisao_05_barriga_v7_yD_yE_Q20.png"
+   ],
+   "relatorio_sha256": "de5c71a194e024d75ff2318e46cfcf0ea73aafbfcec51d2fc7af0482017631e6"
+  },
+  {
+   "frente": "boca v15",
+   "mapeia_para": "Q22 variante/próximo passo (V15D; âncora pela fenda visual × autorar lábios/selo)",
+   "motivo": "variante e próximo passo já perguntados; câmera/antecipação fechadas são evidência nova",
+   "folhas": [
+    "sheets/folha_decisao_07_boca_v15_camera_antecipacao_Q22.png"
+   ],
+   "relatorio_sha256": "4ade397f8d32dd3f9933a7b707012eb20e1abec45b615f2ace8ea4b83676efaa"
+  }
+ ],
+ "perguntas": [
+  {
+   "id": "Q27",
+   "titulo": "Titjob U — qual udose (bico denso)?",
+   "folha": "sheets/folha_decisao_02_titjob_U_udose_vdose_Q27_Q28.png",
+   "relatorio": "scratch/titjob-protoU-2026-12-14/RELATORIO_U.md",
+   "opcoes": {
+    "A": "udose 0,6",
+    "B": "udose 1,0",
+    "C": "udose 1,4",
+    "D": "nenhuma — seguir p/ textura do spot (bico desenhado) antes de dosar",
+    "E": "adiar"
+   },
+   "notas": [
+    "Densidade removeu o teto (323 verts >1 mm vs 4 no T); mound/sombra leves, ainda blob rosa sem bico desenhado do V30 — spot de textura + luz plana dominam.",
+    "bdose/npdose/thdose seguem Q16/Q17, não duplicadas. V30 f080 PARCIAL; perfil SEM equivalente direto. Hide hidden 11; DIAG hidden 21 rotulado."
+   ],
+   "folha_sha256": "34f9f31ba33b6c534cc602802e32ba5b8fe5ba5600f7d3b5a03ff387d77d55c0",
+   "relatorio_sha256": "73fe15b3b531d8443cc5a2d9bef0010486a09e4b38125bb02b91658a9bf39eb2"
+  },
+  {
+   "id": "Q28",
+   "titulo": "Titjob U — qual vdose (vale/aperto)?",
+   "folha": "sheets/folha_decisao_02_titjob_U_udose_vdose_Q27_Q28.png",
+   "relatorio": "scratch/titjob-protoU-2026-12-14/RELATORIO_U.md",
+   "opcoes": {
+    "A": "vdose 0 (vale do T)",
+    "B": "vdose 0,6",
+    "C": "vdose 1,0",
+    "D": "vdose 1,4",
+    "E": "nenhuma / adiar"
+   },
+   "notas": [
+    "Vale prof 78→66/82→68 mm em vd1, paredes encostadas na peça, gap 1,1 mm em todas; vd0,6≈vd1 no med (teto anti-peça satura) e vd1,4 quase igual ao vd1 no olho.",
+    "Q27 e Q28 independentes, podem responder separadas. Peça escura/estreita vs rosa grande do vídeo segue outra frente."
+   ],
+   "folha_sha256": "34f9f31ba33b6c534cc602802e32ba5b8fe5ba5600f7d3b5a03ff387d77d55c0",
+   "relatorio_sha256": "73fe15b3b531d8443cc5a2d9bef0010486a09e4b38125bb02b91658a9bf39eb2"
+  },
+  {
+   "id": "Q29",
+   "titulo": "Corpo unificado v8 — qual resíduo atacar primeiro?",
+   "folha": "sheets/folha_decisao_03a_unificado_v8_8poses_Q29.png",
+   "relatorio": "scratch/corpo-unificado-v8-2026-12-14/RELATORIO.md",
+   "opcoes": {
+    "A": "sulco cleft da base (ainda covinha/linha fina vs V30 f077)",
+    "B": "decal pelve — refit geométrico (material esgotou, distância 29–37 mm)",
+    "C": "vale/volume peito titjob vs V30 f083 (ainda pequeno, aréola disco)",
+    "D": "farpas de cabelo nas inclinadas",
+    "E": "outro resíduo (descrever)",
+    "F": "nenhum / adiar"
+   },
+   "notas": [
+    "Checkpoint comparável, não fecha 0.1; OH/OJ (Q3/Q23), D2 (Q5) e H16 (Q19) seguem nas perguntas existentes, não duplicadas.",
+    "V30: base/cum/boner sem equivalente direto; ride/amazon/ass aprox.; titjob parcial forte. Hide 13–14 ocultos; DIAG 23–24 rotulado, nunca validação."
+   ],
+   "folha_sha256": "e74b2bf2d76a429d21917945e04cba68dd0e408352158ac439e20cc7910bf258",
+   "relatorio_sha256": "0b0912c4fa3ee1fdd8e6bd083ce306dfb3801ca6b244489c8213d22bbb2ae439"
+  }
+ ],
+ "fontes": {
+  "peca_ass1": {
+   "path": "scratch/peca-pelve-v11-2026-12-14/out_v11/folha_decisao_ass_parte1.png",
+   "sha256": "7304201208e215a5e0fa81c77a62996c41c7517f5b907128834465633fa0dc69"
+  },
+  "peca_ass2": {
+   "path": "scratch/peca-pelve-v11-2026-12-14/out_v11/folha_decisao_ass_parte2.png",
+   "sha256": "fa4f5d41c5aca942d8f27d8b5e0be52db2407044badabb6c78142b14a0a573ad"
+  },
+  "peca_diagc": {
+   "path": "scratch/peca-pelve-v11-2026-12-14/out_v11/folha_decisao_diagc_v30.png",
+   "sha256": "08bb070d95011ef28e0a0305960aa3e8d0909f22eda0d4fe898270b722a5b46d"
+  },
+  "peca_amz1": {
+   "path": "scratch/peca-pelve-v11-2026-12-14/out_v11/folha_decisao_amazon_parte1.png",
+   "sha256": "62bc9574a24d1e4957cdbd621a0ba90eebfbe2b9a405a53845cb2abc452c2a39"
+  },
+  "peca_amz2": {
+   "path": "scratch/peca-pelve-v11-2026-12-14/out_v11/folha_decisao_amazon_parte2.png",
+   "sha256": "bd2c472f27e197fd83432a2bdc6a611534cbe930da9107f65dc8b4c3245ccac7"
+  },
+  "peca_amz3": {
+   "path": "scratch/peca-pelve-v11-2026-12-14/out_v11/folha_decisao_amazon_parte3.png",
+   "sha256": "dd69dfb042daf75b35783022de28617cb3f9019182e048fb9b07989466e87813"
+  },
+  "peca_amz4": {
+   "path": "scratch/peca-pelve-v11-2026-12-14/out_v11/folha_decisao_amazon_parte4.png",
+   "sha256": "e0e2d73dc6986b750cfc2d225e3e41fcf833b097157311b8f0792659eee61180"
+  },
+  "peca_amz5": {
+   "path": "scratch/peca-pelve-v11-2026-12-14/out_v11/folha_decisao_amazon_parte5.png",
+   "sha256": "32f685789fc82b44a0d389207cba6abef6efdaedb7e88106ad8db18da66a1e7c"
+  },
+  "peca_amzdiag": {
+   "path": "scratch/peca-pelve-v11-2026-12-14/out_v11/folha_decisao_amazon_diagT.png",
+   "sha256": "3500f6a9b987be4022729789a029936cbf82af8659bbc152670ad77fec731af3"
+  },
+  "peca_rel": {
+   "path": "scratch/peca-pelve-v11-2026-12-14/REPORT.md",
+   "sha256": "c4f9e129a52df8fe0ba4bb43ade2bdce7c792ce8d8b0eaf0b6f2eb1306b982a9"
+  },
+  "u_v30": {
+   "path": "scratch/titjob-protoU-2026-12-14/folha_v30_T_U.png",
+   "sha256": "ffee907a2c6b69cb03ed2c58de5d8b98b031f35d5b0129d2757027a5d17f404c"
+  },
+  "u_bico": {
+   "path": "scratch/titjob-protoU-2026-12-14/folha_bico_U.png",
+   "sha256": "4682a927f72d597c1b7d4dab04ba7fe17e08df18fa4f0504e0baca4a176c3df4"
+  },
+  "u_perfil": {
+   "path": "scratch/titjob-protoU-2026-12-14/folha_perfil_U.png",
+   "sha256": "8990736749eca89e283043c8c74bb4f32a3ebde012786e568cd3c869609396ed"
+  },
+  "u_diag": {
+   "path": "scratch/titjob-protoU-2026-12-14/folha_DIAG_U.png",
+   "sha256": "ed4372ec867e6c5cb883070962d7eba839ca2e9f2e7d5319c5a7b24630c9da8f"
+  },
+  "u_rel": {
+   "path": "scratch/titjob-protoU-2026-12-14/RELATORIO_U.md",
+   "sha256": "73fe15b3b531d8443cc5a2d9bef0010486a09e4b38125bb02b91658a9bf39eb2"
+  },
+  "uni_front": {
+   "path": "scratch/corpo-unificado-v8-2026-12-14/sheets/folha_frontal_8poses_v8.png",
+   "sha256": "7ced184b1786e7686e5725312b0a05304f6805e10b4b0fb1a6e519e9a20a1672"
+  },
+  "uni_perfil": {
+   "path": "scratch/corpo-unificado-v8-2026-12-14/sheets/folha_perfil_rosto_8poses_v8.png",
+   "sha256": "2d267c6db5aab1294f685c638d2c5ee78628a1e1942c063c3decaa174d54098b"
+  },
+  "uni_tit": {
+   "path": "scratch/corpo-unificado-v8-2026-12-14/sheets/folha_titjob_v8.png",
+   "sha256": "1a0ceaf648271bd2457eb813d9e0afcd82d3a849843b2fb374df13be7f42560a"
+  },
+  "uni_pelve": {
+   "path": "scratch/corpo-unificado-v8-2026-12-14/sheets/folha_pelve_rear_v8.png",
+   "sha256": "80debfeee3894b5dfbe20edb8c4c9cbf5c8966847d5d5a1a8e4d24b61cf18f4f"
+  },
+  "uni_diag": {
+   "path": "scratch/corpo-unificado-v8-2026-12-14/sheets/folha_DIAG_separado_v8.png",
+   "sha256": "726eae02c607db911b3f9fd01f653a446964c074cd2cf20fa637c3c60973eea6"
+  },
+  "uni_rel": {
+   "path": "scratch/corpo-unificado-v8-2026-12-14/RELATORIO.md",
+   "sha256": "0b0912c4fa3ee1fdd8e6bd083ce306dfb3801ca6b244489c8213d22bbb2ae439"
+  },
+  "flu": {
+   "path": "scratch/fluido-v24-2026-12-14/sheets/folha_fluido_v24_v22_v23_v23a_v24_v24a_v30.png",
+   "sha256": "371d8115b889d3f8d11d3a9ac67481c34178ed8fbc123f062ba0d4d2d2b1915c"
+  },
+  "flu_rel": {
+   "path": "scratch/fluido-v24-2026-12-14/RELATORIO_V24.md",
+   "sha256": "61ef48fce68e3e277c8d1c12f74d66f4b64cfcb4be0d9784459376f9d06dd731"
+  },
+  "bar_dec": {
+   "path": "scratch/barriga-umbigo-v7-2026-12-14/sheets/folha_decisao_v7.png",
+   "sha256": "5f12cf5a664de1b9cb97e2461ecb6f3e8fd85c80c1260e628ddf3054a163e96b"
+  },
+  "bar_zoom": {
+   "path": "scratch/barriga-umbigo-v7-2026-12-14/sheets/folha_zoom_umbigo_v7.png",
+   "sha256": "c35b10d5d3f4bd901e7651df54ede97ea8a95ff203743b992261e1abcce8b739"
+  },
+  "bar_rel": {
+   "path": "scratch/barriga-umbigo-v7-2026-12-14/RELATORIO.md",
+   "sha256": "de5c71a194e024d75ff2318e46cfcf0ea73aafbfcec51d2fc7af0482017631e6"
+  },
+  "tl_v30": {
+   "path": "rose-1.4.10/phase-2-2/scratch/titjob-corretivo-pb-tl-2026-12-14/sheets/folha_v30_f080_f083_lado_a_lado_tK80_tL.png",
+   "sha256": "cdd628fcc291dd0a56fee97d1f97d5896863458dc81ea0733b2aa34dbd1d50bb"
+  },
+  "tl_zoom": {
+   "path": "rose-1.4.10/phase-2-2/scratch/titjob-corretivo-pb-tl-2026-12-14/sheets/folha_zoom_cap_dress_tK80_tL.png",
+   "sha256": "fb4465d27cacbd32b83994cc492351bd6d9a0cc9acb8c20987c8f7d1141ecdd7"
+  },
+  "tl_norm": {
+   "path": "rose-1.4.10/phase-2-2/scratch/titjob-corretivo-pb-tl-2026-12-14/sheets/folha_normativa_tK80_tL.png",
+   "sha256": "2d909f7abf5d653323a8e9d46914fc0a9f44ac178df90bd5c5124969ade9d7f0"
+  },
+  "tl_rel": {
+   "path": "rose-1.4.10/phase-2-2/scratch/titjob-corretivo-pb-tl-2026-12-14/RELATORIO_tL.md",
+   "sha256": "31a11491d9af69879c5cbbd39efbacae2c6be658f58ac2e09c7c38dd9f10c91e"
+  },
+  "boca": {
+   "path": "scratch/boca-blow-v15-2026-12-14/sheets/folha_blow_v15_v30.png",
+   "sha256": "7438544ab43aea2618c00abfb916ce3bec190ca0038e0db1cb93c3143bdc5e1a"
+  },
+  "boca_rel": {
+   "path": "scratch/boca-blow-v15-2026-12-14/RELATORIO.md",
+   "sha256": "4ade397f8d32dd3f9933a7b707012eb20e1abec45b615f2ace8ea4b83676efaa"
+  },
+  "pacote_v10_indice": {
+   "path": "scratch/pacote-decisao-v10-2026-12-14/INDICE.md",
+   "sha256": "7aaf192fa640b0a1e2352d4f775a37c91d0c532dd247c88d382d8ab8ad25acf1"
+  },
+  "quest_v11_indice": {
+   "path": "scratch/decisoes-lucas-v11-2026-12-14/INDICE.md",
+   "sha256": "b11f7c97d3c12f1fa681b4d71b599c87768ea047469c90b9deb02d3f440ce0f0"
+  },
+  "quest_v11_json": {
+   "path": "scratch/decisoes-lucas-v11-2026-12-14/questionario.json",
+   "sha256": "5979d60ec81daa5feba28052c016cbb70628d489e4b7d0511ecb6ba061ba553b"
+  }
+ }
+}
