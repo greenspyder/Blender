@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Testes negativos/positivos do ack 2g + auditoria read-only (2h)."""
+from __future__ import annotations
+import hashlib, json, sys, tempfile
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent
+sys.path.insert(0, str(BASE))
+from ack_gate import (GATE_SHA256, GATE_2E_SHA256, avaliar, parse_ack,  # noqa: E402
+                      texto_aviso)
+from auditoria_capacidade import auditar  # noqa: E402
+import ensaio_ack  # noqa: E402
+
+ACK2G = f"ack-gate 2g {GATE_SHA256}"
+ACK2E = f"ack-gate 2e {GATE_2E_SHA256}"
+SCRATCH = Path.home() / "workspace/scratch"
+PASS = []
+
+
+def check(nome, cond):
+    assert cond, nome
+    PASS.append(nome)
+
+
+def roster2():
+    return [{"front_id": "a", "capaz_render": True},
+            {"front_id": "b", "capaz_render": None}]
+
+
+def acks2(ta=ACK2G, tb="sem-render", sa=1.0, sb=2.0):
+    return [{"front_id": "a", "texto": ta, "t_s": sa},
+            {"front_id": "b", "texto": tb, "t_s": sb}]
+
+
+# parser
+check("parse_2g_exato", parse_ack(ACK2G)["tipo"] == "ack-gate")
+check("parse_2g_maiusculas_sha", parse_ack(ACK2G.upper().replace(
+    "ACK-GATE", "ack-gate"))["tipo"] == "ack-gate")
+check("parse_espacos_extras", parse_ack(f"  ack-gate   2g   {GATE_SHA256} ")
+      ["tipo"] == "ack-gate")
+check("parse_2e_condicional", parse_ack(ACK2E)["tipo"] == "ack-gate-condicional")
+check("parse_sha_errado", parse_ack(f"ack-gate 2g {'f'*64}")["motivo"]
+      == "sha_divergente_do_pinado")
+check("parse_sha_2e_com_rotulo_2g", parse_ack(f"ack-gate 2g {GATE_2E_SHA256}")
+      ["tipo"] == "invalido")
+check("parse_sha_curto", parse_ack("ack-gate 2g abc123")["tipo"] == "invalido")
+check("parse_sem_versao", parse_ack(f"ack-gate {GATE_SHA256}")["tipo"] == "invalido")
+check("parse_versao_futura", parse_ack(f"ack-gate 2z {GATE_SHA256}")["tipo"]
+      == "invalido")
+check("parse_sem_render", parse_ack("sem-render")["tipo"] == "sem-render")
+check("parse_lixo_e_nao_texto", parse_ack("ok")["tipo"] == "invalido"
+      and parse_ack(None)["tipo"] == "invalido" and parse_ack(42)["tipo"]
+      == "invalido")
+check("aviso_contem_sha_e_janela", GATE_SHA256 in texto_aviso()
+      and "120s" in texto_aviso() and "NO-GO" in texto_aviso())
+
+# quorum
+d = avaliar(roster2(), acks2(), dono_id="a")
+check("quorum_go", d["decisao"] == "GO" and d["ack_contados"] == 2
+      and d["cordao_ligado"] is False and d["steer_enviado"] is False)
+check("silencio_nogo", avaliar(roster2(), acks2()[:1], dono_id="a")
+      ["decisao"] == "NO-GO")
+check("limite_120_exato_conta", avaliar(roster2(), acks2(sb=120.0), dono_id="a")
+      ["decisao"] == "GO")
+d = avaliar(roster2(), acks2(sb=120.001), dono_id="a")
+check("tardio_nao_conta_e_listado", d["decisao"] == "NO-GO"
+      and d["tardios"][0]["vale_para"] == "proximo_ciclo")
+check("t_negativo_rejeitado", avaliar(roster2(), acks2(sa=-1), dono_id="a")
+      ["decisao"] == "NO-GO")
+check("dono_sem_render_nogo", avaliar(roster2(), acks2(ta="sem-render"),
+                                      dono_id="a")["decisao"] == "NO-GO")
+check("dono_ausente_do_roster_sem_ack_nogo",
+      avaliar(roster2(), acks2(), dono_id="dono-x")["decisao"] == "NO-GO")
+check("2e_sem_excecao_nogo", avaliar(roster2(), acks2(tb=ACK2E), dono_id="a")
+      ["decisao"] == "NO-GO")
+d = avaliar(roster2(), acks2(tb=ACK2E), dono_id="a", excecoes_obediencia=["b"])
+check("2e_com_excecao_go_condicional", d["decisao"] == "GO_CONDICIONAL"
+      and d["condicionais_2e"] == ["b"])
+check("conflito_nogo", avaliar(roster2(), acks2() + [
+    {"front_id": "b", "texto": ACK2G, "t_s": 3.0}], dono_id="a")
+    ["decisao"] == "NO-GO")
+check("duplicado_identico_go", avaliar(roster2(), acks2() + [
+    {"front_id": "a", "texto": ACK2G, "t_s": 3.0}], dono_id="a")
+    ["decisao"] == "GO")
+check("desconhecido_nogo", avaliar(roster2(), acks2() + [
+    {"front_id": "zz", "texto": ACK2G, "t_s": 3.0}], dono_id="a")
+    ["decisao"] == "NO-GO")
+check("roster_vazio_nogo", avaliar([], [])["decisao"] == "NO-GO")
+check("roster_duplicado_nogo", avaliar(roster2() + roster2()[:1], acks2(),
+                                       dono_id="a")["decisao"] == "NO-GO")
+d1 = avaliar(roster2(), acks2(), dono_id="a")
+d2 = avaliar(roster2(), acks2(), dono_id="a")
+check("deterministico_byte_identico",
+      json.dumps(d1, sort_keys=True) == json.dumps(d2, sort_keys=True))
+
+# sha pinado confere com a base 2g fechada (somente leitura)
+gate2g = (SCRATCH / "infra-render-slot-rollback-fencing-2g-2026-12-14"
+          / "gate_cliente.py")
+check("sha_pinado_igual_base_2g",
+      hashlib.sha256(gate2g.read_bytes()).hexdigest() == GATE_SHA256)
+
+# ensaio: cenarios + determinismo
+e1, e2 = ensaio_ack.rodar(), ensaio_ack.rodar()
+check("ensaio_cenarios_e_determinismo", e1["total"] >= 14
+      and e1["sha256_canonico"] == e2["sha256_canonico"]
+      and e1["steers_reais_enviados"] == 0 and e1["cordao_ligado"] is False)
+
+# auditoria: arvore falsa, read-only provado por hash, classificacao
+with tempfile.TemporaryDirectory() as td:
+    root = Path(td)
+    viva = root / "corpo-falsa-v1"; viva.mkdir()
+    (viva / "checkpoint.json").write_text('{"status": "running"}')
+    (viva / "render.py").write_text(
+        "import subprocess\nsubprocess.run(['godot', '--headless'])\n")
+    infra = root / "infra-falsa"; infra.mkdir()
+    (infra / "checkpoint.json").write_text('{"status": "aguardando_manual"}')
+    (infra / "BRIEF.json").write_text('{"tipo": "infra"}')
+    (infra / "notas.md").write_text("sem mencao ao motor aqui\n")
+    adotante = root / "corpo-adotante"; adotante.mkdir()
+    (adotante / "checkpoint.json").write_text('{"status": "running"}')
+    (adotante / "doc.md").write_text(f"ack-gate 2g {GATE_SHA256}\n")
+    morta = root / "velha"; morta.mkdir()
+    (morta / "checkpoint.json").write_text('{"status": "done"}')
+
+    def hash_arvore():
+        h = hashlib.sha256()
+        for p in sorted(root.rglob("*")):
+            if p.is_file():
+                h.update(str(p.relative_to(root)).encode())
+                h.update(p.read_bytes())
+        return h.hexdigest()
+
+    antes = hash_arvore()
+    doc = auditar(root, agora=1_800_000_000.0)
+    check("auditoria_read_only_hash_igual", hash_arvore() == antes
+          and not (root / ".slot-exclusivo").exists())
+    por_nome = {v["frente"]: v for v in doc["vivas"]}
+    check("auditoria_classifica_spawn_provavel",
+          por_nome["corpo-falsa-v1"]["capacidade_render"] == "provavel"
+          and por_nome["corpo-falsa-v1"]["adocao"] == "nenhuma")
+    check("auditoria_sem_evidencia_mas_no_roster",
+          por_nome["infra-falsa"]["capacidade_render"] == "sem_evidencia"
+          and doc["frentes_vivas_declaradas"] == 3)
+    check("auditoria_detecta_evidencia_2g",
+          por_nome["corpo-adotante"]["adocao"] == "gate_2g_evidencia"
+          and doc["adocao_gate_2g_evidencia"] == "1/3")
+
+print(f"testes_ack: {len(PASS)}/{len(PASS)} PASS")
+for n in PASS:
+    print(" PASS", n)

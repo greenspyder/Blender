@@ -1,0 +1,10 @@
+{
+ "rodadas_avaliador": 5000,
+ "go_ou_condicional": 2281,
+ "nogo": 2719,
+ "violacoes_invariante_go": 0,
+ "fuzz_parser_entradas": 20000,
+ "seed": 20261214,
+ "cordao_ligado": false,
+ "mortos": 0
+}
