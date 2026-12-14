@@ -1,0 +1,21 @@
+{
+ "frente": "infra-checkpoint-auditoria-1ag-2026-12-14",
+ "arquivos": {
+  "BRIEF.json": "bdbd82ba910b9a70240fbaf3dbd0079c35d9b22b574952540fd33bd6655330df",
+  "front.json": "e96a5c049aa7bb1981cd83efc96ff59f10644cf62549d2e70102674db30da28a",
+  "RELATORIO.md": "2281efd0326c7d73ea1b625fbea37835332890f471b346cc3104f5472b4bcc4c",
+  "RECEITA_COMMIT_FUTURO.md": "70ea4eb76412daefc83f33bf1be951a31faa452623ac5fbfd6c2b504cc66a625",
+  "scripts/passo_fontes.py": "37e94be1153c76979c072bc07dc4ce445a171e0fc5f3f4b4a0d8b72708137be8",
+  "scripts/passo_varredura.py": "df8be0f894ae43d81bab548fc1d14cd75d5231ca32991e6913b9a53de28b07e4",
+  "scripts/passo_ensaio_descartavel.py": "2442bf78078199ccbb0b0f4f6e0e9bda2e187f7bace8ee6e1c968c5382d205f2",
+  "scripts/passo_manifesto.py": "518e41a6f594947724c5bd1214fbfc0c04081bc5e55d93d37822082afdd3b8b9",
+  "out/fontes.json": "b242c73eaf013966d5eb1e6763bb2abf199b38a772dc6f2503109dfdc5e2a3a4",
+  "out/implementacao.md": "248a20cdf4195c6c6a55292e2a92ca373303784668d3c4d6ae59727b99deabd5",
+  "out/brief_decisao_atualizado.md": "a76184fab263413861de83d1519fbfa667c0d3679a981c44877e707a17906870",
+  "out/varredura.json": "b564774723a3b9c39f60cbb0f0e36f1fe4308aa705dee2f4a6eefa5a32553a6b",
+  "out/varredura.md": "4e168953c6340354cab6031e4f73f0d2a2f5410aee1049c892c8324abef0c384",
+  "out/saude.json": "b920bf43cf6da671a26995817664303952575ab8048775f86b9c00de9d50df6a",
+  "resultados/ensaio_descartavel.json": "3f598ed757490e834c8c42fff12b1cb247f54de8e2af9454e13c2419a82df93c"
+ },
+ "nota": "estado vivo (checkpoint.json/DONE/eventos) fora; conferir sha256 de cada arquivo"
+}
