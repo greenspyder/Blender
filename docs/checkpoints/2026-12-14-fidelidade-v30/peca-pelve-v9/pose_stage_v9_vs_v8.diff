@@ -1,0 +1,39 @@
+--- /home/hatch/workspace/scratch/peca-pelve-v8-2026-12-14/game/ui/menu_v2/pose_stage.gd	2026-12-14 09:14:01.623782779 +0000
++++ game/ui/menu_v2/pose_stage.gd	2026-12-14 09:51:42.422084405 +0000
+@@ -302,6 +302,7 @@
+ var _v8_pseudo_mi: MeshInstance3D = null
+ var _v8_last_pseudo: Dictionary = {}
+ var _v8_pseudo_armed := false  # harness arma so na medicao (custo)
++var _v9_anchor_off_ass_mm := Vector3.ZERO  # v9: offset ancora ass frame tri (e1,e2,n)
+ var _v8_edge_map: Dictionary = {}
+ var _v8_vert_map: Dictionary = {}
+ static var _v8_pseudo_cache: Dictionary = {}
+@@ -739,6 +740,10 @@
+ 			_v8_retreat_mm = float(get_meta("v8_retreat_mm"))
+ 		if _v8 and has_meta("v8_anchor_off_mm"):
+ 			_v8_anchor_off_mm = get_meta("v8_anchor_off_mm")
++		if _v8 and has_meta("v9_curl_ass"):
++			_v6_curl_ass_deg = float(get_meta("v9_curl_ass"))
++		if _v8 and has_meta("v9_anchor_off_ass_mm"):
++			_v9_anchor_off_ass_mm = get_meta("v9_anchor_off_ass_mm")
+ 	if _piece_mode == "v6":
+ 		_v6_capture(skel)
+ 		if _v7 and _pose_id in ["ass", "boner"]:
+@@ -770,6 +775,8 @@
+ 		_v8_anchor_orig_w = surf
+ 		if _v8 and _pose_id == "boner" and _v8_anchor_off_mm != Vector3.ZERO:
+ 			surf = surf + _v8_tri_frame_now(skel) * (_v8_anchor_off_mm / 1000.0)
++		if _v8 and _pose_id == "ass" and _v9_anchor_off_ass_mm != Vector3.ZERO:
++			surf = surf + _v8_tri_frame_now(skel) * (_v9_anchor_off_ass_mm / 1000.0)
+ 		var spine_global_now2: Transform3D = skel.global_transform * skel.get_bone_global_pose(idx)
+ 		var rigid2: Vector3 = spine_global_now2 * (_v6_spine_global_base.affine_inverse() * _v6_opening_base)
+ 		_v7_anchor_diff_mm = surf.distance_to(rigid2) * 1000.0
+@@ -1953,6 +1960,8 @@
+ 		"v8_distal_scale": _v8_distal_scale if _v8 else 1.0,
+ 		"v8_retreat_mm": _v8_retreat_mm if _v8 else 0.0,
+ 		"v8_anchor_off_mm": [_v8_anchor_off_mm.x, _v8_anchor_off_mm.y, _v8_anchor_off_mm.z] if _v8 else [0.0, 0.0, 0.0],
++		"v9_curl_ass": _v6_curl_ass_deg if _v8 else 0.0,
++		"v9_anchor_off_ass_mm": [_v9_anchor_off_ass_mm.x, _v9_anchor_off_ass_mm.y, _v9_anchor_off_ass_mm.z] if _v8 else [0.0, 0.0, 0.0],
+ 		"v8_anchor_orig_mm": [_v8_anchor_orig_w.x * 1000.0, _v8_anchor_orig_w.y * 1000.0, _v8_anchor_orig_w.z * 1000.0] if _v8 else [],
+ 		"pseudo_tip_mm": float(_v8_last_pseudo.get("pseudo_tip_mm", 999.0)),
+ 		"pseudo_distal_end_mm": float(_v8_last_pseudo.get("pseudo_distal_end_mm", 999.0)),

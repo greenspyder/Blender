@@ -1,0 +1,23 @@
+# Manifesto v9 peça×pelve ass distal + variantes boner 2026-12-14
+
+Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.
+
+## Arquivos
+9b67e96a1e6dc47dac5dc8f2a2ad59ade20cfe7a90a5f1448baaf7361aa06892  REPORT.md
+3b73435062762cc57db27251d0a830d3d700c88a73475d5f8767f99ea9856cf1  REPORT_V8.md
+8d168da478ed4d4d39775b3edf18b20b108d0e070cbb065e511ead9fbe38b0e0  game/ui/menu_v2/pose_stage.gd
+e2dde3db72c7412177315a6d17b62b345808c6d6cb7aaa6e33af1ace35da88d3  game/tools_proto9/harness.gd
+61f11974f3b42c63199b5438409e94f3e3dfd3714329bfaa7ba246b346e98938  make_sheet_v9.py
+d0a6867fe8496ca52c25c45fecdc2a5fc6e1df74ce1fe1a6db4b9ea6810654d2  pose_stage_v9_vs_v8.diff
+8ccaabd2eedc32f8ab8635a946cbfd811ac7aee7f4b6a80a4ece4baf51722b93  run_v9.sh
+6973ca209a1a2a88056515ccb85bd6a8b0965a4405381e53e1ffa852570a7848  summarize.py
+bd2705eb3356894cd0cc6c5c893b54bf1506723808ceef577cd61a816abbdcb5  out_v9/folha_parte1.png
+6f2ed9921aaac66e1e2d89ba5fde2ba3878aac336d531321a09508e82d853fbe  out_v9/folha_parte2.png
+14e2517dddc339ca36dbe26629b68a567632a6e2a5c3d40374b0053987a59380  out_v9/folha_parte3.png
+d0226a3473f2e5e2ecbc34deab8f80d826928c46142b8d7f993c3814a45663ed  out_v9/resumo.txt
+b2e7493aa0c80ecee355a0c798c9e3c1a88ee0a7639004fc8926605eaf72da43  out_doses_ass/resumo_doses.txt
+
+## Contagens
+png_out_v9=112prints+3folhas json_out_v9=14 png_doses_ass=88 json_doses_ass=11
+script_errors=0 (test1+doses+final+final2; final morta externamente SIGTERM e retomada em final2)
+clausula_grep=1 (REPORT.md, MANIFESTO.md, make_sheet_v9.py)
