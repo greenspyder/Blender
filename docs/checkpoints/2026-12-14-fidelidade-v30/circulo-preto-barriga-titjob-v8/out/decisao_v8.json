@@ -1,0 +1,150 @@
+{
+ "snippet_sha256": "5caf288db26874e3deaa8230105dcd4b2d3df437ae6071575f5a9672335da855",
+ "centro": [
+  0.0,
+  0.415,
+  0.093
+ ],
+ "sigma": [
+  0.042,
+  0.05
+ ],
+ "doses_nascem": [
+  0.0,
+  0.0
+ ],
+ "buracos_v7_fechados_v8": {
+  "max_local_NaN": {
+   "v7": "FILL10_FLAT05",
+   "v8": {
+    "decisao": "BLOQUEADO_ENTRADA",
+    "motivo": "max_local nao-finito/nao-numerico nan; fail-closed (v7 deixava NaN passar)"
+   }
+  },
+  "peito_NaN": {
+   "v7": "FILL10_FLAT05",
+   "v8": {
+    "decisao": "BLOQUEADO_ENTRADA",
+    "motivo": "peito_disp_mm nao-finito/nao-numerico nan; fail-closed (v7 deixava NaN passar)"
+   }
+  },
+  "max_local_inf": {
+   "v7": "REJEITAR_DOSE",
+   "v8": {
+    "decisao": "BLOQUEADO_ENTRADA",
+    "motivo": "max_local nao-finito/nao-numerico inf; fail-closed (v7 deixava NaN passar)"
+   }
+  },
+  "0px_nao_liso": {
+   "v7": "FILL10_FLAT05",
+   "v8": {
+    "decisao": "BLOQUEADO_INCONSISTENTE",
+    "motivo": "antes_px=0 x liso_visual=False divergem; re-medir limiar/folha, sem dose nem dispensa"
+   }
+  },
+  "px120_liso": {
+   "v7": "FILL10_FLAT05",
+   "v8": {
+    "decisao": "BLOQUEADO_INCONSISTENTE",
+    "motivo": "antes_px=120 x liso_visual=True divergem; re-medir limiar/folha, sem dose nem dispensa"
+   }
+  },
+  "chave_ausente": {
+   "v7": "KeyError",
+   "v8": {
+    "decisao": "BLOQUEADO_ENTRADA",
+    "motivo": "chaves ausentes ['hide_ok_v30_ok']; nao presumir"
+   }
+  }
+ },
+ "fronteiras_inclusivas": {
+  "max_local_0,30": "FILL10_FLAT05",
+  "max_local_0,300001": "REJEITAR_DOSE",
+  "peito_+0,5": "FILL10_FLAT05",
+  "peito_-0,5": "FILL10_FLAT05",
+  "peito_0,500001": "REJEITAR_DOSE"
+ },
+ "grade_exaustiva": {
+  "n": 768,
+  "distribuicao": {
+   "NENHUMA_DOSE": 24,
+   "FILL10_FLAT05": 6,
+   "REJEITAR_DOSE": 12,
+   "BLOQUEADO_INCONSISTENTE": 384,
+   "BLOQUEADO_GUARDA": 342
+  }
+ },
+ "orcamento_erro_centro_mm": {
+  "mask_ge_0.9": {
+   "raio_pior_direcao_mm": 13.63,
+   "angulo_pior_graus": 0.0,
+   "raio_melhor_direcao_mm": 16.23,
+   "angulo_melhor_graus": 270.0,
+   "eixo_x_mm": 13.63,
+   "eixo_y_cima_mm": 16.23,
+   "eixo_y_baixo_mm": 16.23
+  },
+  "mask_ge_0.85": {
+   "raio_pior_direcao_mm": 16.93,
+   "angulo_pior_graus": 0.0,
+   "raio_melhor_direcao_mm": 20.16,
+   "angulo_melhor_graus": 270.0,
+   "eixo_x_mm": 16.93,
+   "eixo_y_cima_mm": 20.16,
+   "eixo_y_baixo_mm": 20.16
+  },
+  "mask_ge_0.8": {
+   "raio_pior_direcao_mm": 19.84,
+   "angulo_pior_graus": 0.0,
+   "raio_melhor_direcao_mm": 23.62,
+   "angulo_melhor_graus": 270.0,
+   "eixo_x_mm": 19.84,
+   "eixo_y_cima_mm": 23.62,
+   "eixo_y_baixo_mm": 23.62
+  }
+ },
+ "gate_centro_y_pm50mm": {
+  "cy_0.365": {
+   "g0": 0.45,
+   "g1": 0.49,
+   "mask_apice_y065": 0.0,
+   "mask_no_centro": 1.0
+  },
+  "cy_0.415": {
+   "g0": 0.5,
+   "g1": 0.54,
+   "mask_apice_y065": 0.0,
+   "mask_no_centro": 1.0
+  },
+  "cy_0.465": {
+   "g0": 0.5,
+   "g1": 0.54,
+   "mask_apice_y065": 0.0,
+   "mask_no_centro": 1.0
+  }
+ },
+ "checks": {
+  "casos_v7_preservados": "6/6",
+  "buracos_v7_fechados": "6/6",
+  "fronteiras": {
+   "max_local_0,30": "FILL10_FLAT05",
+   "max_local_0,300001": "REJEITAR_DOSE",
+   "peito_+0,5": "FILL10_FLAT05",
+   "peito_-0,5": "FILL10_FLAT05",
+   "peito_0,500001": "REJEITAR_DOSE"
+  },
+  "grade_exaustiva_n": 768,
+  "grade_distribuicao": {
+   "NENHUMA_DOSE": 24,
+   "FILL10_FLAT05": 6,
+   "REJEITAR_DOSE": 12,
+   "BLOQUEADO_INCONSISTENTE": 384,
+   "BLOQUEADO_GUARDA": 342
+  },
+  "invariantes_fill_nenhuma": true,
+  "apice_H16_zero_cy_pm50mm": true,
+  "guarda_offline": true
+ },
+ "preflight_base_final": "trio fechado hash+folha+fila livre+GLB unico -> reimport/mtime -> hide dress_001*+panties_001* body_010* mantido DIAG rotulado -> centro re-medido ancora triangulo+baricentricas (orcamento pior direcao mask>=0,90 no json) -> variantes antes/fill10/fill10+flat0,5 frontal/zoom/perfil sem roupa V30 lado a lado mesma pose ou sem equivalente -> metricas finitas/consistentes -> decidir_v8(metricas) -> olhar folha -> Lucas/PC/S25",
+ "veredito": "Offline: decidir_v8 fail-closed (NaN/inf/ausente/inconsistente bloqueiam; v7 deixava NaN virar dose), 6/6 v7 preservados, fronteiras inclusivas provadas, grade 768 com invariantes, orcamento de erro invertido; nenhuma dose/render/compilacao com guarda offline."
+}
