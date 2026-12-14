@@ -1,0 +1,211 @@
+{
+ "folha_simulada": {
+  "estado": "SIMULADA_NAO_DECISAO",
+  "D1_repo": "(a) repo do jogo [simulado: repo git descartavel em tmp]",
+  "D2_branch": "(b) branch nova so p/ infra [simulado: branch ensaio-1m no tmp]",
+  "D3_executor": "(b) agente infra dedicado, janela exclusiva [simulado: esta etapa]",
+  "D4_push": "(a) commit local, push depois [simulado: sem remote, push impossivel]",
+  "D5_pythonpath": "(a) <repo>/tools no mesmo movimento [simulado: nascimento+sombreamento]",
+  "D6_gdignore_export": "(a) .gdignore vazio + conferir export [simulado: modelo fnmatch; PCK real NAO provado]",
+  "D7_gerador_verificador": "(a) tools/gerar_frente.py + tools/verificar_inventario.py fora do pacote",
+  "decidido_por": "NINGUEM - simulacao 1m",
+  "data": null,
+  "baseline_pre": "1l (dirs 799, adocao 43, marcador v3 2/2 desde 1k)"
+ },
+ "casos": [
+  {
+   "caso": "folha_simulada_completa_nao_decisao",
+   "passou": true,
+   "detalhe": "SIMULADA_NAO_DECISAO"
+  },
+  {
+   "caso": "inventario_sha_autenticidade",
+   "passou": true,
+   "detalhe": "b66a8b67ae089ccb0dd6d920142c33e60d05bd09eb9f04fc0ce2293ad41d46c2"
+  },
+  {
+   "caso": "fontes_reais_13_13",
+   "passou": true,
+   "detalhe": "13"
+  },
+  {
+   "caso": "inventario_x_disco_ok",
+   "passou": true,
+   "detalhe": "[]"
+  },
+  {
+   "caso": "nascimento_pos_troca_exit0",
+   "passou": true,
+   "detalhe": "exit=0 i3v6l3q/scratch/frente-pos-troca-1m\",\n \"front_id\": \"frente-pos-troca-1m\",\n \"tipo\": \"infra\",\n \"arquivos\": [\n  \"BRIEF.json\",\n  \"front.json\",\n  \"scripts/passo_fontes.py\"\n ],\n \"validacao_estrita\": \"ok\",\n \"proximo\": \"editar front.json com as etapas reais; python3 -m checkpoint_frentes plan . && run .\"\n}\n "
+  },
+  {
+   "caso": "nascimento_marcador_v3",
+   "passou": true,
+   "detalhe": "gerar_frente/3 (1g identidade-origem)"
+  },
+  {
+   "caso": "nascimento_validar_estrito_ok",
+   "passou": true,
+   "detalhe": "exit=0 ok=True avisos=[]"
+  },
+  {
+   "caso": "nascimento_plan_pythonpath_destino",
+   "passou": true,
+   "detalhe": "exit=0 bytes=693 "
+  },
+  {
+   "caso": "sombra_scratch_primeiro_vence_silencioso",
+   "passou": true,
+   "detalhe": "/home/hatch/workspace/scratch/infra-checkpoint-frentes-2026-12-14/checkpoint_frentes/ckpt.py"
+  },
+  {
+   "caso": "sombra_destino_primeiro_vence",
+   "passou": true,
+   "detalhe": "/tmp/ensaio1m-fi3v6l3q/repo/tools/checkpoint_frentes/ckpt.py"
+  },
+  {
+   "caso": "sombra_detectavel_por_origem",
+   "passou": true,
+   "detalhe": "velho=/home/hatch/workspace/scratch/infra-checkpoint-frentes-2026-12-14/checkpoint_frentes/__init__.py novo=/tmp/ensaio1m-fi3v6l3q/repo/tools/checkpoint_frentes/__init__.py"
+  },
+  {
+   "caso": "script_direto_ancora_destino",
+   "passou": true,
+   "detalhe": "{'file': '/tmp/ensaio1m-fi3v6l3q/repo/tools/checkpoint_frentes/ckpt.py', 'path0': '/tmp/ensaio1m-fi3v6l3q/repo/tools'}"
+  },
+  {
+   "caso": "export_modelo_include_json_alcanca_origem",
+   "passou": true,
+   "detalhe": "['tools/checkpoint_frentes/ORIGEM.json', 'tools/checkpoint_frentes/templates/front-corpo.json', 'tools/checkpoint_frentes/templates/front-infra.json']"
+  },
+  {
+   "caso": "export_modelo_soltos_fora_do_gdignore",
+   "passou": true,
+   "detalhe": "['tools/gerar_frente.py', 'tools/verificar_inventario.py']"
+  },
+  {
+   "caso": "export_modelo_exclude_tools_cobre_tudo",
+   "passou": true,
+   "detalhe": "14/14"
+  },
+  {
+   "caso": "gdignore_vazio_presente",
+   "passou": true,
+   "detalhe": "0 B"
+  },
+  {
+   "caso": "status_porcelain_exato",
+   "passou": true,
+   "detalhe": "[' M .gitignore', '?? tools/']"
+  },
+  {
+   "caso": "staged_15_arquivos",
+   "passou": true,
+   "detalhe": "15 arquivos"
+  },
+  {
+   "caso": "commit_unico_limpo",
+   "passou": true,
+   "detalhe": "limpo"
+  },
+  {
+   "caso": "rollback_revert_remove_destino",
+   "passou": true,
+   "detalhe": "['.gitignore', 'project.godot']"
+  },
+  {
+   "caso": "historico_preservado_3_commits",
+   "passou": true,
+   "detalhe": "['4099e5f Revert \"tools/checkpoint_frentes (ensaio 1m descartavel)\"', '20d8758 tools/checkpoint_frentes (ensaio 1m descartavel)', '447f092 base descartavel 1m']"
+  },
+  {
+   "caso": "plan_volta_pythonpath_scratch",
+   "passou": true,
+   "detalhe": "exit=0"
+  }
+ ],
+ "total": 22,
+ "passaram": 22,
+ "export_modelo": {
+  "arquivos_tools": [
+   "tools/checkpoint_frentes/.gdignore",
+   "tools/checkpoint_frentes/ORIGEM.json",
+   "tools/checkpoint_frentes/README.md",
+   "tools/checkpoint_frentes/__init__.py",
+   "tools/checkpoint_frentes/__main__.py",
+   "tools/checkpoint_frentes/ckpt.py",
+   "tools/checkpoint_frentes/templates/front-corpo.json",
+   "tools/checkpoint_frentes/templates/front-infra.json",
+   "tools/checkpoint_frentes/templates/registro_exemplo.py",
+   "tools/checkpoint_frentes/testes/caos.py",
+   "tools/checkpoint_frentes/testes/caos_worker.py",
+   "tools/checkpoint_frentes/testes/test_ckpt.py",
+   "tools/gerar_frente.py",
+   "tools/verificar_inventario.py"
+  ],
+  "cenarios_fnmatch": {
+   "include_*.json": [
+    "tools/checkpoint_frentes/ORIGEM.json",
+    "tools/checkpoint_frentes/templates/front-corpo.json",
+    "tools/checkpoint_frentes/templates/front-infra.json"
+   ],
+   "include_*.py": [
+    "tools/checkpoint_frentes/__init__.py",
+    "tools/checkpoint_frentes/__main__.py",
+    "tools/checkpoint_frentes/ckpt.py",
+    "tools/checkpoint_frentes/templates/registro_exemplo.py",
+    "tools/checkpoint_frentes/testes/caos.py",
+    "tools/checkpoint_frentes/testes/caos_worker.py",
+    "tools/checkpoint_frentes/testes/test_ckpt.py",
+    "tools/gerar_frente.py",
+    "tools/verificar_inventario.py"
+   ],
+   "include_*.txt": [],
+   "exclude_tools/*": [
+    "tools/checkpoint_frentes/.gdignore",
+    "tools/checkpoint_frentes/ORIGEM.json",
+    "tools/checkpoint_frentes/README.md",
+    "tools/checkpoint_frentes/__init__.py",
+    "tools/checkpoint_frentes/__main__.py",
+    "tools/checkpoint_frentes/ckpt.py",
+    "tools/checkpoint_frentes/templates/front-corpo.json",
+    "tools/checkpoint_frentes/templates/front-infra.json",
+    "tools/checkpoint_frentes/templates/registro_exemplo.py",
+    "tools/checkpoint_frentes/testes/caos.py",
+    "tools/checkpoint_frentes/testes/caos_worker.py",
+    "tools/checkpoint_frentes/testes/test_ckpt.py",
+    "tools/gerar_frente.py",
+    "tools/verificar_inventario.py"
+   ],
+   "sob_gdignore": [
+    "tools/checkpoint_frentes/.gdignore",
+    "tools/checkpoint_frentes/ORIGEM.json",
+    "tools/checkpoint_frentes/README.md",
+    "tools/checkpoint_frentes/__init__.py",
+    "tools/checkpoint_frentes/__main__.py",
+    "tools/checkpoint_frentes/ckpt.py",
+    "tools/checkpoint_frentes/templates/front-corpo.json",
+    "tools/checkpoint_frentes/templates/front-infra.json",
+    "tools/checkpoint_frentes/templates/registro_exemplo.py",
+    "tools/checkpoint_frentes/testes/caos.py",
+    "tools/checkpoint_frentes/testes/caos_worker.py",
+    "tools/checkpoint_frentes/testes/test_ckpt.py"
+   ],
+   "soltos_fora_gdignore": [
+    "tools/gerar_frente.py",
+    "tools/verificar_inventario.py"
+   ]
+  },
+  "nota": "modelo fnmatch de include/exclude; interacao real .gdignore x include_filter e PCK so se prova exportando no repo real (D6)"
+ },
+ "descartavel_removido": true,
+ "tmp": "/tmp/ensaio1m-fi3v6l3q",
+ "duracao_s": 16.774,
+ "nao_provado": [
+  "export/PCK Godot real e .gdignore no editor (D6 conferencia real; modelo fnmatch nao substitui)",
+  "repo/branch/push reais (D1/D2/D4 simulados, sem remote)",
+  "texto do kit do coordenador trocado de fato (D5: ensaio prova mecanismo, nao o texto colado)",
+  "varredura pos-integracao contra baseline 1l/1m"
+ ],
+ "nota": "ensaio so em descartavel removido; nada integrado; folha simulada nao e decisao"
+}
