@@ -1,0 +1,501 @@
+{
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "gate": 0.3,
+ "metodo": "blocos 24x24 max media |diff|/255; mudanca localizada intencional nao e PASS de fidelidade",
+ "pares": {
+  "xD_x_yD_base_front": {
+   "max_local": 0.0288,
+   "mean": 0.0001
+  },
+  "xD_x_yD_base_front_regiao_peito_topo35": {
+   "max_local": 0.004
+  },
+  "xE_x_yE_base_front": {
+   "max_local": 0.0303,
+   "mean": 0.0002
+  },
+  "xE_x_yE_base_front_regiao_peito_topo35": {
+   "max_local": 0.0043
+  },
+  "antes_x_yD_base_front": {
+   "max_local": 0.0769,
+   "mean": 0.0006
+  },
+  "antes_x_yD_base_front_regiao_peito_topo35": {
+   "max_local": 0.0093
+  },
+  "antes_x_yE_base_front": {
+   "max_local": 0.0891,
+   "mean": 0.0008
+  },
+  "antes_x_yE_base_front_regiao_peito_topo35": {
+   "max_local": 0.0108
+  },
+  "xD_x_yD_base_profile": {
+   "max_local": 0.0016,
+   "mean": 0.0
+  },
+  "xE_x_yE_base_profile": {
+   "max_local": 0.0016,
+   "mean": 0.0
+  },
+  "antes_x_yD_base_profile": {
+   "max_local": 0.0404,
+   "mean": 0.0001
+  },
+  "antes_x_yE_base_profile": {
+   "max_local": 0.0505,
+   "mean": 0.0002
+  },
+  "xD_x_yD_base_belly": {
+   "max_local": 0.1899,
+   "mean": 0.0042
+  },
+  "xE_x_yE_base_belly": {
+   "max_local": 0.2401,
+   "mean": 0.0052
+  },
+  "antes_x_yD_base_belly": {
+   "max_local": 0.5393,
+   "mean": 0.0179
+  },
+  "antes_x_yE_base_belly": {
+   "max_local": 0.547,
+   "mean": 0.0221
+  },
+  "xD_x_yD_base_bellyside": {
+   "max_local": 0.012,
+   "mean": 0.0
+  },
+  "xE_x_yE_base_bellyside": {
+   "max_local": 0.0136,
+   "mean": 0.0001
+  },
+  "antes_x_yD_base_bellyside": {
+   "max_local": 0.162,
+   "mean": 0.0109
+  },
+  "antes_x_yE_base_bellyside": {
+   "max_local": 0.2312,
+   "mean": 0.016
+  },
+  "xD_x_yD_ride_front": {
+   "max_local": 0.0093,
+   "mean": 0.0
+  },
+  "xD_x_yD_ride_front_regiao_peito_topo35": {
+   "max_local": 0.0029
+  },
+  "xE_x_yE_ride_front": {
+   "max_local": 0.0116,
+   "mean": 0.0
+  },
+  "xE_x_yE_ride_front_regiao_peito_topo35": {
+   "max_local": 0.0029
+  },
+  "xD_x_yD_ride_profile": {
+   "max_local": 0.0085,
+   "mean": 0.0
+  },
+  "xE_x_yE_ride_profile": {
+   "max_local": 0.0098,
+   "mean": 0.0
+  },
+  "xD_x_yD_ride_belly": {
+   "max_local": 0.0579,
+   "mean": 0.0004
+  },
+  "xE_x_yE_ride_belly": {
+   "max_local": 0.0639,
+   "mean": 0.0004
+  },
+  "xD_x_yD_ride_bellyside": {
+   "max_local": 0.0416,
+   "mean": 0.0003
+  },
+  "xE_x_yE_ride_bellyside": {
+   "max_local": 0.0495,
+   "mean": 0.0004
+  },
+  "xD_x_yD_blow_front": {
+   "max_local": 0.0018,
+   "mean": 0.0
+  },
+  "xD_x_yD_blow_front_regiao_peito_topo35": {
+   "max_local": 0.0
+  },
+  "xE_x_yE_blow_front": {
+   "max_local": 0.0033,
+   "mean": 0.0
+  },
+  "xE_x_yE_blow_front_regiao_peito_topo35": {
+   "max_local": 0.0
+  },
+  "xD_x_yD_blow_profile": {
+   "max_local": 0.0107,
+   "mean": 0.0
+  },
+  "xE_x_yE_blow_profile": {
+   "max_local": 0.0106,
+   "mean": 0.0
+  },
+  "xD_x_yD_blow_belly": {
+   "max_local": 0.0143,
+   "mean": 0.0001
+  },
+  "xE_x_yE_blow_belly": {
+   "max_local": 0.0148,
+   "mean": 0.0001
+  },
+  "xD_x_yD_blow_bellyside": {
+   "max_local": 0.1253,
+   "mean": 0.0006
+  },
+  "xE_x_yE_blow_bellyside": {
+   "max_local": 0.1497,
+   "mean": 0.0007
+  },
+  "xD_x_yD_amazon_front": {
+   "max_local": 0.0006,
+   "mean": 0.0
+  },
+  "xD_x_yD_amazon_front_regiao_peito_topo35": {
+   "max_local": 0.0002
+  },
+  "xE_x_yE_amazon_front": {
+   "max_local": 0.0006,
+   "mean": 0.0
+  },
+  "xE_x_yE_amazon_front_regiao_peito_topo35": {
+   "max_local": 0.0002
+  },
+  "xD_x_yD_amazon_profile": {
+   "max_local": 0.0037,
+   "mean": 0.0
+  },
+  "xE_x_yE_amazon_profile": {
+   "max_local": 0.0037,
+   "mean": 0.0
+  },
+  "xD_x_yD_amazon_belly": {
+   "max_local": 0.0069,
+   "mean": 0.0
+  },
+  "xE_x_yE_amazon_belly": {
+   "max_local": 0.0185,
+   "mean": 0.0001
+  },
+  "xD_x_yD_amazon_bellyside": {
+   "max_local": 0.0,
+   "mean": 0.0
+  },
+  "xE_x_yE_amazon_bellyside": {
+   "max_local": 0.0,
+   "mean": 0.0
+  },
+  "xD_x_yD_ass_front": {
+   "max_local": 0.0312,
+   "mean": 0.0001
+  },
+  "xD_x_yD_ass_front_regiao_peito_topo35": {
+   "max_local": 0.0016
+  },
+  "xE_x_yE_ass_front": {
+   "max_local": 0.0283,
+   "mean": 0.0002
+  },
+  "xE_x_yE_ass_front_regiao_peito_topo35": {
+   "max_local": 0.0024
+  },
+  "xD_x_yD_ass_profile": {
+   "max_local": 0.003,
+   "mean": 0.0
+  },
+  "xE_x_yE_ass_profile": {
+   "max_local": 0.0036,
+   "mean": 0.0
+  },
+  "xD_x_yD_ass_belly": {
+   "max_local": 0.2215,
+   "mean": 0.0016
+  },
+  "xE_x_yE_ass_belly": {
+   "max_local": 0.2632,
+   "mean": 0.0021
+  },
+  "xD_x_yD_ass_bellyside": {
+   "max_local": 0.0241,
+   "mean": 0.0001
+  },
+  "xE_x_yE_ass_bellyside": {
+   "max_local": 0.0249,
+   "mean": 0.0001
+  },
+  "xD_x_yD_boner_front": {
+   "max_local": 0.0226,
+   "mean": 0.0
+  },
+  "xD_x_yD_boner_front_regiao_peito_topo35": {
+   "max_local": 0.0029
+  },
+  "xE_x_yE_boner_front": {
+   "max_local": 0.025,
+   "mean": 0.0001
+  },
+  "xE_x_yE_boner_front_regiao_peito_topo35": {
+   "max_local": 0.0029
+  },
+  "xD_x_yD_boner_profile": {
+   "max_local": 0.0212,
+   "mean": 0.0
+  },
+  "xE_x_yE_boner_profile": {
+   "max_local": 0.0185,
+   "mean": 0.0
+  },
+  "xD_x_yD_boner_belly": {
+   "max_local": 0.1065,
+   "mean": 0.0005
+  },
+  "xE_x_yE_boner_belly": {
+   "max_local": 0.1002,
+   "mean": 0.0006
+  },
+  "xD_x_yD_boner_bellyside": {
+   "max_local": 0.0103,
+   "mean": 0.0
+  },
+  "xE_x_yE_boner_bellyside": {
+   "max_local": 0.0115,
+   "mean": 0.0001
+  },
+  "xD_x_yD_cum_front": {
+   "max_local": 0.003,
+   "mean": 0.0
+  },
+  "xD_x_yD_cum_front_regiao_peito_topo35": {
+   "max_local": 0.0016
+  },
+  "xE_x_yE_cum_front": {
+   "max_local": 0.0048,
+   "mean": 0.0
+  },
+  "xE_x_yE_cum_front_regiao_peito_topo35": {
+   "max_local": 0.0016
+  },
+  "xD_x_yD_cum_profile": {
+   "max_local": 0.0078,
+   "mean": 0.0001
+  },
+  "xE_x_yE_cum_profile": {
+   "max_local": 0.0087,
+   "mean": 0.0001
+  },
+  "xD_x_yD_cum_belly": {
+   "max_local": 0.0154,
+   "mean": 0.0001
+  },
+  "xE_x_yE_cum_belly": {
+   "max_local": 0.017,
+   "mean": 0.0002
+  },
+  "xD_x_yD_cum_bellyside": {
+   "max_local": 0.0359,
+   "mean": 0.0007
+  },
+  "xE_x_yE_cum_bellyside": {
+   "max_local": 0.0424,
+   "mean": 0.0008
+  },
+  "xD_x_yD_titjob_front": {
+   "max_local": 0.0294,
+   "mean": 0.0002
+  },
+  "xD_x_yD_titjob_front_regiao_peito_topo35": {
+   "max_local": 0.0045
+  },
+  "xE_x_yE_titjob_front": {
+   "max_local": 0.0289,
+   "mean": 0.0002
+  },
+  "xE_x_yE_titjob_front_regiao_peito_topo35": {
+   "max_local": 0.0045
+  },
+  "antes_x_yD_titjob_front": {
+   "max_local": 0.0994,
+   "mean": 0.0005
+  },
+  "antes_x_yD_titjob_front_regiao_peito_topo35": {
+   "max_local": 0.0
+  },
+  "antes_x_yE_titjob_front": {
+   "max_local": 0.1226,
+   "mean": 0.0007
+  },
+  "antes_x_yE_titjob_front_regiao_peito_topo35": {
+   "max_local": 0.0
+  },
+  "xD_x_yD_titjob_profile": {
+   "max_local": 0.004,
+   "mean": 0.0
+  },
+  "xE_x_yE_titjob_profile": {
+   "max_local": 0.0041,
+   "mean": 0.0
+  },
+  "antes_x_yD_titjob_profile": {
+   "max_local": 0.015,
+   "mean": 0.0001
+  },
+  "antes_x_yE_titjob_profile": {
+   "max_local": 0.0198,
+   "mean": 0.0001
+  },
+  "xD_x_yD_titjob_belly": {
+   "max_local": 0.1996,
+   "mean": 0.0037
+  },
+  "xE_x_yE_titjob_belly": {
+   "max_local": 0.2169,
+   "mean": 0.0045
+  },
+  "antes_x_yD_titjob_belly": {
+   "max_local": 0.5346,
+   "mean": 0.0129
+  },
+  "antes_x_yE_titjob_belly": {
+   "max_local": 0.5601,
+   "mean": 0.016
+  },
+  "xD_x_yD_titjob_bellyside": {
+   "max_local": 0.0191,
+   "mean": 0.0003
+  },
+  "xE_x_yE_titjob_bellyside": {
+   "max_local": 0.0232,
+   "mean": 0.0004
+  },
+  "antes_x_yD_titjob_bellyside": {
+   "max_local": 0.0805,
+   "mean": 0.0017
+  },
+  "antes_x_yE_titjob_bellyside": {
+   "max_local": 0.1011,
+   "mean": 0.0022
+  },
+  "diag_xD_x_diag_yD_base_profile": {
+   "max_local": 0.0532,
+   "mean": 0.0001
+  },
+  "diag_xE_x_diag_yE_base_profile": {
+   "max_local": 0.0644,
+   "mean": 0.0001
+  },
+  "diag_xD_x_diag_yD_base_belly": {
+   "max_local": 0.2436,
+   "mean": 0.0047
+  },
+  "diag_xE_x_diag_yE_base_belly": {
+   "max_local": 0.3121,
+   "mean": 0.0058
+  },
+  "diag_xD_x_diag_yD_base_bellyside": {
+   "max_local": 0.2307,
+   "mean": 0.0019
+  },
+  "diag_xE_x_diag_yE_base_bellyside": {
+   "max_local": 0.2899,
+   "mean": 0.0022
+  },
+  "diag_xD_x_diag_yD_base_front": {
+   "max_local": 0.0316,
+   "mean": 0.0001
+  },
+  "diag_xE_x_diag_yE_base_front": {
+   "max_local": 0.0375,
+   "mean": 0.0002
+  },
+  "diag_xD_x_diag_yD_titjob_profile": {
+   "max_local": 0.031,
+   "mean": 0.0001
+  },
+  "diag_xE_x_diag_yE_titjob_profile": {
+   "max_local": 0.0514,
+   "mean": 0.0001
+  },
+  "diag_xD_x_diag_yD_titjob_belly": {
+   "max_local": 0.2611,
+   "mean": 0.0042
+  },
+  "diag_xE_x_diag_yE_titjob_belly": {
+   "max_local": 0.2849,
+   "mean": 0.0051
+  },
+  "diag_xD_x_diag_yD_titjob_bellyside": {
+   "max_local": 0.1757,
+   "mean": 0.0013
+  },
+  "diag_xE_x_diag_yE_titjob_bellyside": {
+   "max_local": 0.2374,
+   "mean": 0.0015
+  }
+ },
+ "umbigo_mancha": {
+  "xD_base": {
+   "dark_px": 1488,
+   "bbox_w": 33,
+   "bbox_h": 59,
+   "min_lum": 113.7,
+   "skin_med": 213.7
+  },
+  "xD_titjob": {
+   "dark_px": 1305,
+   "bbox_w": 31,
+   "bbox_h": 55,
+   "min_lum": 112.3,
+   "skin_med": 211.0
+  },
+  "yD_base": {
+   "dark_px": 1305,
+   "bbox_w": 30,
+   "bbox_h": 56,
+   "min_lum": 117.7,
+   "skin_med": 213.7
+  },
+  "yD_titjob": {
+   "dark_px": 1117,
+   "bbox_w": 28,
+   "bbox_h": 51,
+   "min_lum": 115.3,
+   "skin_med": 210.0
+  },
+  "xE_base": {
+   "dark_px": 2402,
+   "bbox_w": 41,
+   "bbox_h": 74,
+   "min_lum": 87.7,
+   "skin_med": 213.0
+  },
+  "xE_titjob": {
+   "dark_px": 2090,
+   "bbox_w": 39,
+   "bbox_h": 68,
+   "min_lum": 85.3,
+   "skin_med": 210.0
+  },
+  "yE_base": {
+   "dark_px": 1624,
+   "bbox_w": 34,
+   "bbox_h": 62,
+   "min_lum": 102.3,
+   "skin_med": 213.0
+  },
+  "yE_titjob": {
+   "dark_px": 1387,
+   "bbox_w": 32,
+   "bbox_h": 57,
+   "min_lum": 98.7,
+   "skin_med": 209.3
+  }
+ }
+}

@@ -1,0 +1,1087 @@
+{
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "scratch": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14",
+ "arquivos": [
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/RELATORIO.md",
+   "bytes": 7411,
+   "sha256": "de5c71a194e024d75ff2318e46cfcf0ea73aafbfcec51d2fc7af0482017631e6"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/metricas.json",
+   "bytes": 31827,
+   "sha256": "90f28a849108c740fcfc52b52dfaa8b7e677627bdc3aa1c806234e3d2c55df6a"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/metricas_build_v7.json",
+   "bytes": 9919,
+   "sha256": "9312fd319a8fc0a5f5b0162a5b3010c60f4e54a4d32c4c6d5888fabbd21e6e9d"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/max_local.json",
+   "bytes": 9940,
+   "sha256": "671d7901535006645e4dc16cac4020b5ca56328c47e25a34318467016caf5ded"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/probe_godot.json",
+   "bytes": 80970,
+   "sha256": "f9b9b550687afcb592b49296779a4d8f178e4d8888c44bb460198d402faf7530"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/build_v7.py",
+   "bytes": 22461,
+   "sha256": "99a07ac8583506001105e26be99d62a587700976e0cd667807099adee8917977"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/make_sheets.py",
+   "bytes": 10039,
+   "sha256": "90f265ff080d793b73ab5269ebfc84f1032fb60d3c34d920f072a6ea22bc65af"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/finalizar.py",
+   "bytes": 2830,
+   "sha256": "f5600a446237f21bda97c2319759e72400c86e542bf8f77debd1c1e52986b68d"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/glblib.py",
+   "bytes": 7395,
+   "sha256": "5ff45cdf98acac6d1cdbb6149bbdaeaf68bc5668144e3ec0ea439742834f2bde"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/run_godot.sh",
+   "bytes": 1069,
+   "sha256": "b18e0ec9fe69631bd80cf834309b1f6a30f358deb59f1f9e358d9ee0bb448adc"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/run_resume.sh",
+   "bytes": 1433,
+   "sha256": "bf64c0a1ca320d62dd5b1d24f4825d1d2f9c52b5572241c5bbaa640cc7b37806"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/proj/render.gd",
+   "bytes": 12857,
+   "sha256": "bedcc6015a788fc589cc88a564abf990300ccdf196c465d723669253f767d9f3"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/proj/yD.glb",
+   "bytes": 24360500,
+   "sha256": "bfbaf075c9c8f58afc6333153bfe703a612b6da47e7a4b87b18da523a8b3dd55"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/proj/yE.glb",
+   "bytes": 24360496,
+   "sha256": "ca3ab0c297c6b6eee76d598a2d78b253ea95830fa9248559f97295e015b2bd5b"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/sheets/folha_base_titjob_3vistas_v7.png",
+   "bytes": 1065202,
+   "sha256": "b57ddf7b51146021512925325d49a7120ea17e930be4e4d96485fe3a2dd99cc0"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/sheets/folha_decisao_v7.png",
+   "bytes": 1825195,
+   "sha256": "5f12cf5a664de1b9cb97e2461ecb6f3e8fd85c80c1260e628ddf3054a163e96b"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/sheets/folha_frontal_barriga_8poses_v7.png",
+   "bytes": 1727132,
+   "sha256": "5980a7941f4629717c3f1fdf490b30885e597881f669c712312bc7baddf7cb58"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/sheets/folha_perfil_barriga_8poses_v7.png",
+   "bytes": 1687191,
+   "sha256": "d2537909b3f66943e5e93ca34c46fda23cef336a00f425da8075aa833c4741e8"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/sheets/folha_zoom_umbigo_v7.png",
+   "bytes": 257678,
+   "sha256": "c35b10d5d3f4bd901e7651df54ede97ea8a95ff203743b992261e1abcce8b739"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/antes_base_belly.png",
+   "bytes": 174938,
+   "sha256": "495c64cd201d8275d11daa0934a9c3e3c652de5f27f79045934d0e0ec2d42ebf"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/antes_base_belly34.png",
+   "bytes": 179522,
+   "sha256": "df0394b6b4aa7e7f19ec610996d19c18a2492816936d74da42287e731cd0ca6b"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/antes_base_bellyside.png",
+   "bytes": 177788,
+   "sha256": "89caa22e1578046fad169bc221f9167842daa431cbba9d4f74c179528d441ed2"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/antes_base_front.png",
+   "bytes": 110747,
+   "sha256": "8758fafd8e39410f67bf5d3c45409d897f01e1cea33d8229e223fa2ea808531f"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/antes_base_profile.png",
+   "bytes": 75037,
+   "sha256": "24295f7386dfb4578184416e3417a25311c4da4d2fd8264098a294ac589c4f33"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/antes_base_threequarter.png",
+   "bytes": 111641,
+   "sha256": "f87849891b1173a6c95042360b96d5119140f8d9898b151aa7a8d370313c9374"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/antes_titjob_belly.png",
+   "bytes": 226476,
+   "sha256": "96eda98342b06fb2540277047441e8a147c2ec4e0027a803195bde238dfd36be"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/antes_titjob_belly34.png",
+   "bytes": 188736,
+   "sha256": "04a28b35b81f74be59945bbb67ef970b348b61d04da22c6839ec33270e71a1f3"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/antes_titjob_bellyside.png",
+   "bytes": 154362,
+   "sha256": "748b2a2af3163f0556551e18ba039928e2f0588cab6b8d5be2d0ca5abebe99e3"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/antes_titjob_front.png",
+   "bytes": 101687,
+   "sha256": "fafbd329b5b2f35f13c97aa4dcc8767371fae7a48927107ce674403cc212fe90"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/antes_titjob_profile.png",
+   "bytes": 90861,
+   "sha256": "7eaa884afa1f707f36ad83914d8d5db39ee5704bf2fb63832953faeaaf66c57d"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/antes_titjob_threequarter.png",
+   "bytes": 100305,
+   "sha256": "f1295ae9dd584b573441dc57c9bba8af4201646f1c4b56fbbf9d890d06af6709"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/antes_titjob_torso.png",
+   "bytes": 261453,
+   "sha256": "15d66cf493bb968f3d93f5355bcde41c262ab8cf1c7a4fb89c104dd33411673e"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/diag_xD_base_belly.png",
+   "bytes": 166590,
+   "sha256": "9eeffebb4018c874ab75fc1a5d00c542a1d9f78980d1b7609b4d7d33aa3ec2da"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/diag_xD_base_belly34.png",
+   "bytes": 178586,
+   "sha256": "a06f9112b3642c44418b8c86c07f9dc2858a571ebc59bdc6c3b433d1e840554b"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/diag_xD_base_bellyside.png",
+   "bytes": 183782,
+   "sha256": "59215914c6207a57671a4549b8d2ab9b1fe538e0ae67b94482818bd853231a00"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/diag_xD_base_front.png",
+   "bytes": 92299,
+   "sha256": "1b4adc392a7c470b86fa0468ad430c88e60d966d98774754b276c3a29e4d6306"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/diag_xD_base_profile.png",
+   "bytes": 62632,
+   "sha256": "00ee0e0a9af965e9981f773eed86bfbec695cf1ba165393e56eb9be5262a56ac"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/diag_xD_base_threequarter.png",
+   "bytes": 95526,
+   "sha256": "ec1a7fd05ba7289761a3cfbc6de48a7aaa193fa6505a923e9f186fe551d78fe6"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/diag_xD_titjob_belly.png",
+   "bytes": 235883,
+   "sha256": "b2cc1ff9290369dcbb1b196f89991b57041400e3cea413417cb7e863f5b7bb5b"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/diag_xD_titjob_bellyside.png",
+   "bytes": 161655,
+   "sha256": "e20c5e551ab869ef379badc60902a40d6c8ab902b809d26bc500278c81bbf7bd"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/diag_xD_titjob_profile.png",
+   "bytes": 72597,
+   "sha256": "c7d44685fc88f8c7b5aa889abedd54dde765ae585fd6bea5cbf6ee979c959c2f"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/diag_xE_base_belly.png",
+   "bytes": 169486,
+   "sha256": "02f49176409417c3a731b965227b5636a89d1efc56834174577120dfd7ec36cd"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/diag_xE_base_belly34.png",
+   "bytes": 180688,
+   "sha256": "420f236fbf961d7ade99a5dc2dbf617d8c8dd566eb5c96755af14d12365b3677"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/diag_xE_base_bellyside.png",
+   "bytes": 184079,
+   "sha256": "06026e666bfdee1e4208d662d32a9528a42573421a7fb7c08de18807593eea87"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/diag_xE_base_front.png",
+   "bytes": 92454,
+   "sha256": "b63f0d11e1530e06e23f9bc0033a5625121c6ab4cb57aa6ff54f02f156cbf74b"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/diag_xE_base_profile.png",
+   "bytes": 62754,
+   "sha256": "9fd4b16ebeef30e1948149c301c150fb5daaa4acb5519d2ab619fd67c9ae172f"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/diag_xE_base_threequarter.png",
+   "bytes": 95851,
+   "sha256": "90da4234afb90ad5d1a7be03f94dba19bb5ff71d875622557f9516633e142d34"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/diag_xE_titjob_belly.png",
+   "bytes": 239067,
+   "sha256": "f8d776aff6485fbd9218295526fa4c0913a08d8f8ed032ceaadf36bf2c8a42d2"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/diag_xE_titjob_bellyside.png",
+   "bytes": 162724,
+   "sha256": "2ad4b76de1a3a39bdd08b947eded33991f5acff492493528b45565d76c916709"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/diag_xE_titjob_profile.png",
+   "bytes": 72675,
+   "sha256": "5e8b16d45c072893e23b5af9a0db2ff43636f27f4a89ec9ff985aed41c51dce5"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/diag_yD_base_belly.png",
+   "bytes": 167630,
+   "sha256": "99b4677c5bb1e1305451895bde29eb0fded65086531364fef6bd44a6331a7c3e"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/diag_yD_base_belly34.png",
+   "bytes": 179317,
+   "sha256": "b9b7ec995138151d0b994169e19bc92ef30c9f8bdc66ea6e2d02d3240b48a28c"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/diag_yD_base_bellyside.png",
+   "bytes": 183132,
+   "sha256": "66b3867aa8cf4fdb058a0c0f7c5d4cdb9529056d1fd9f505a99da2cbfb865491"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/diag_yD_base_front.png",
+   "bytes": 92531,
+   "sha256": "7af77a818083ee18dfaf51a66cb02c2939f7299866d3dc667cb3dc290f525f08"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/diag_yD_base_profile.png",
+   "bytes": 62630,
+   "sha256": "53ea8674ccb2be3a837b7fa4e6447d88234fc266a090ac42acba1f7d8f1ad3f8"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/diag_yD_base_threequarter.png",
+   "bytes": 95625,
+   "sha256": "1702055845cba02b703190d4057efbdf99708bacfb40decc19c0e4b81f9b9d23"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/diag_yD_titjob_belly.png",
+   "bytes": 210362,
+   "sha256": "f025cd4ab7902b25f66d89eef67b34f68bdd6c3697b02b43c84050b34e043d63"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/diag_yD_titjob_bellyside.png",
+   "bytes": 157166,
+   "sha256": "afa99dfc566f7a8c0e58f39dc90fb8a9de165473ac07f69722c08331f589d5e3"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/diag_yD_titjob_profile.png",
+   "bytes": 72246,
+   "sha256": "18c425807a943a348e310982b93cbec029ded5add3daf2f4bec30f6275ad5ee3"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/diag_yE_base_belly.png",
+   "bytes": 170071,
+   "sha256": "b934f489cfbf86aefbd15cfd0e53e001f8569205a10a94db0743b243c13491ba"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/diag_yE_base_belly34.png",
+   "bytes": 181574,
+   "sha256": "b597aac7456f898be016f35a4fc7dfded0ffffb24984f5ca2c4b9beb29231d61"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/diag_yE_base_bellyside.png",
+   "bytes": 183806,
+   "sha256": "587889aa1c828e23ea5e75543b181616b08bb3086c2af108a83537b377f54129"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/diag_yE_base_front.png",
+   "bytes": 92620,
+   "sha256": "1acc17f797681aa6a200cff87a90f15c0ba45cea3a08d829a65a560430330ac4"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/diag_yE_base_profile.png",
+   "bytes": 62770,
+   "sha256": "6bdb3d979824de32d1904e3a15770d255adfc07fc707859d63b41dbe7f0adb37"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/diag_yE_base_threequarter.png",
+   "bytes": 95949,
+   "sha256": "2d9f13c60c58a73c7e16623833b84ffcbbd260f553bcc3ea6a2f433629cc6208"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/diag_yE_titjob_belly.png",
+   "bytes": 213592,
+   "sha256": "cce038a551fa363bd6cf96d8135ca4a75b73cd8dabf66659d14e4a727c8b0bf3"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/diag_yE_titjob_bellyside.png",
+   "bytes": 157778,
+   "sha256": "08558cc1bc14ef6485c17949abcfbd596cf3bb17b736f7326f4c5b8877564d5b"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/diag_yE_titjob_profile.png",
+   "bytes": 72335,
+   "sha256": "ed2e7586aeaffab94e4a97160dfbc61b26f6a88c0f60c717c447fe0925702a55"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xD_amazon_belly.png",
+   "bytes": 132712,
+   "sha256": "475299d5d7ba035705ad5b4f5a05828daba3361f5690f14af069b27343ae85ae"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xD_amazon_bellyside.png",
+   "bytes": 68752,
+   "sha256": "f5545a8ee0abdd00e18fa706e34221c4d76254e0e0e65f0dffae11c74f2b6281"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xD_amazon_front.png",
+   "bytes": 96732,
+   "sha256": "d20bd5be3f5cd80c499ac6e091d181404770fab2455bedccd83805c7f850564b"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xD_amazon_profile.png",
+   "bytes": 106770,
+   "sha256": "263d1aab596f9f2cc774cea661442e15c43adf7a9ac52e613d6191c92a0ece31"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xD_ass_belly.png",
+   "bytes": 272689,
+   "sha256": "07a198376595edb683cd643d52a1858cba8dde06917d11f743b39e3dba3a1abe"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xD_ass_bellyside.png",
+   "bytes": 156028,
+   "sha256": "7ccd60f3536a33cfc0b634f6c2044451bda0bddeef18b35525b2e5ad7a084888"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xD_ass_front.png",
+   "bytes": 177128,
+   "sha256": "98b401b388f6ae348ffb31d7b8621724555380da4d4fec9c2cbd0a592b41fb77"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xD_ass_profile.png",
+   "bytes": 134571,
+   "sha256": "e4411f1ef194c4bdaa48bd7c5d9d7830ffa1c90bd2f24afcc675a495293434be"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xD_base_belly.png",
+   "bytes": 182417,
+   "sha256": "860fcefc3b9f5a9acd2f264aac20f37a486357adf7893118d08afa4d66e8770c"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xD_base_belly34.png",
+   "bytes": 184346,
+   "sha256": "6e25954a10303b2c51277b3294568dc4e1429e2b798c84776c9f339454662564"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xD_base_bellyside.png",
+   "bytes": 177731,
+   "sha256": "f98df295f76d5aa923247abc6ff7ea40e2f947a0ab6af5b30fad070d4c4e3b06"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xD_base_front.png",
+   "bytes": 111081,
+   "sha256": "f054a64c1b4eb3da2edddd9501eb460953390af95dc974f9a5da54e0c1b39f3b"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xD_base_profile.png",
+   "bytes": 75040,
+   "sha256": "33c21c351a219221ac7c5bc26bf2ab40b5a2ebfc5f5285f3de7ac1f4b06d0737"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xD_base_threequarter.png",
+   "bytes": 111988,
+   "sha256": "5c611cfdfd3140203c7a6b0feba7a0fa2d90f0314bfc4f4e1a6598472cbbad6d"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xD_blow_belly.png",
+   "bytes": 58888,
+   "sha256": "54d425a2a0bb41dccc71fc16ce457c376809ae4925d75bcf8584e1973b6c424e"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xD_blow_bellyside.png",
+   "bytes": 166510,
+   "sha256": "f15e6b997942b8cd73450ff138a3c0a5938fde9f3571a591d56ab601a0ac4483"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xD_blow_front.png",
+   "bytes": 61476,
+   "sha256": "a54108e330f1d979004e2e490f5184f2291ec9d5332efcd3685ee9c971e20a21"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xD_blow_profile.png",
+   "bytes": 74890,
+   "sha256": "a9fe983f2264a143f2ca5d31cc92da92a783d2b4ee283730f3a64af15dcb6a05"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xD_boner_belly.png",
+   "bytes": 166427,
+   "sha256": "bc3d45c5a0dd361194edbc6111ba2972f80d3f075125ce5cd0db1e77515e808e"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xD_boner_bellyside.png",
+   "bytes": 75993,
+   "sha256": "75ba9a9cbade6dea57e36c12b13b8f63390d4ab4de87076970d16122122e3af3"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xD_boner_front.png",
+   "bytes": 142999,
+   "sha256": "50adc67a77c51c8ba77d55efd71bdfb7e1b740ef88f1787fbfe18ee8fba04859"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xD_boner_profile.png",
+   "bytes": 120049,
+   "sha256": "b76f688bcffd486b4501c85bedc27e91cf6386f38c4bf6cd5b03ad5664a8ba07"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xD_cum_belly.png",
+   "bytes": 72853,
+   "sha256": "f07294907a8371e2e692b3d43887f73ebceeafc99a8c3fcac9e456a81bdb87aa"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xD_cum_bellyside.png",
+   "bytes": 170908,
+   "sha256": "4bee5c63db523de694ff800b4dc08b6b3feda072eafe18b278018b5d065d4452"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xD_cum_front.png",
+   "bytes": 142782,
+   "sha256": "c7c854f092e94e0bdba685433877f9cc10ba01b2a6e03d32cf06bdeae221be78"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xD_cum_profile.png",
+   "bytes": 150172,
+   "sha256": "5add8e113377c26078b5a93f0a6033a9c6164b419b23e5aa93ce7e4daed0ea0f"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xD_ride_belly.png",
+   "bytes": 155999,
+   "sha256": "19d2ec9a82848b5f5b754cf96280a5cafcd13bfe0aeaffd6e582bc96da24c79a"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xD_ride_bellyside.png",
+   "bytes": 108559,
+   "sha256": "6cfaf318ae6e7a737c397992850467a513b4b576099db3b11bca9bdeda372c9b"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xD_ride_front.png",
+   "bytes": 163107,
+   "sha256": "790940e2b9493654f9c2d9f57629800cff0019966d99aeb69889aaa3a923e7c8"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xD_ride_profile.png",
+   "bytes": 136829,
+   "sha256": "57c1231dc49b76df58de44140c43a4bfb0f43196d722fed021ac8a2a9c12bd4c"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xD_titjob_belly.png",
+   "bytes": 259082,
+   "sha256": "05e1b3a248fa3ce39a8f117e7ad359b6c705f9617c84de3c287136975b637172"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xD_titjob_belly34.png",
+   "bytes": 216676,
+   "sha256": "79d19b727321fddc5af22fb067ec385412234627e950e83a062a48903ac8a6f1"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xD_titjob_bellyside.png",
+   "bytes": 158615,
+   "sha256": "d839fcbf9bebeef4b97af48c78b51af4f7579cf3fcbc9c0f8a5999c2af7458e8"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xD_titjob_front.png",
+   "bytes": 103093,
+   "sha256": "21fc78ef79bd6705be4e5e7d43338276885f57b6cca9442e8ebe4efcd852eb77"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xD_titjob_profile.png",
+   "bytes": 90957,
+   "sha256": "d797f725c4cc6dd3350d7681be5f5ac58ded1c78203af0574db0e5d4a4b88edf"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xD_titjob_threequarter.png",
+   "bytes": 101626,
+   "sha256": "ac21781b31db8baf86bf0ac348359a75264c7f7ef0eb52912a5ada0f81244957"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xD_titjob_torso.png",
+   "bytes": 280382,
+   "sha256": "0818e22c91b5a5ac243b9d9124e0c1e0f6e1b38610e0cfcee88ff75ddb8fc758"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xE_amazon_belly.png",
+   "bytes": 133216,
+   "sha256": "d1cab37f98d0600e214389388d9b4d20a9dbe08d40d55df26793d763b83ea36d"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xE_amazon_bellyside.png",
+   "bytes": 68758,
+   "sha256": "3add26695a0fa2b7b68e23da9175653b052d2f8510a3a70bcc817e948ce95803"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xE_amazon_front.png",
+   "bytes": 96729,
+   "sha256": "a41676a4ce5354eae9f59476788cf9a12cc794711f7c460344254dec704a4b29"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xE_amazon_profile.png",
+   "bytes": 106792,
+   "sha256": "833285aa1541e3b5782081b73f3cf7f19fff821676b2ccd6357ffb0b0e574c70"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xE_ass_belly.png",
+   "bytes": 274727,
+   "sha256": "2c5430733ded1c0c7167013ba321ce531a42600ff9093a1ab145253b50c2c355"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xE_ass_bellyside.png",
+   "bytes": 156217,
+   "sha256": "7b306cad47762acd1ce2303cd4eef2471f6b3d3112711b87db7eca564b50649e"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xE_ass_front.png",
+   "bytes": 177442,
+   "sha256": "c817cbc1ccf0f652298d78b3155ee82a5026a4e0db2a1bfc8fdf330560590501"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xE_ass_profile.png",
+   "bytes": 134694,
+   "sha256": "6e0945304fd48b4f4c18fc8313b6a5a092510ca1e98007988044979f6e43875f"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xE_base_belly.png",
+   "bytes": 185398,
+   "sha256": "de9760b9a6461e65ddf1eaebe6436f7876367a248fe3dfa94b2f68fc57729d3f"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xE_base_belly34.png",
+   "bytes": 185530,
+   "sha256": "37f240a01ae0e5e6862f8475490c9d5e80bc2704fe7ce48ccc25c48a12e1f2bf"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xE_base_bellyside.png",
+   "bytes": 178080,
+   "sha256": "340c940d6aa115a18ca3fc7fce17ab72f63fbdee0ed30870dae8b8e0303a4b8c"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xE_base_front.png",
+   "bytes": 111324,
+   "sha256": "7c8ce69ed791d09200e2058ce04d47865d83b7166be14ecf4d90e7daa4a527b9"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xE_base_profile.png",
+   "bytes": 75071,
+   "sha256": "21e5bef050a687f7c3d9921f7553ece0caa562dc32ec7ce6c674e4eed60a4024"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xE_base_threequarter.png",
+   "bytes": 112068,
+   "sha256": "82939e8730aa65846db98b007c8759281544c2d26f31b28dfd4406132b2c373d"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xE_blow_belly.png",
+   "bytes": 58857,
+   "sha256": "9ef233a4a7851f104ade9d737ad69adaa58de317c672ce52cb79af09fb6cea1a"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xE_blow_bellyside.png",
+   "bytes": 167153,
+   "sha256": "48f858d92ce5b49cfc9f53e276481846af8b8522b2826f4d04919d0d71a5f4c0"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xE_blow_front.png",
+   "bytes": 61363,
+   "sha256": "5fac0d8aed275d44f4ecc946bec87ecf70ea10ff226e265dbcdbe245c0e32595"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xE_blow_profile.png",
+   "bytes": 75177,
+   "sha256": "8aad65514ae753a624529bb21c072f61d38f40f40ab110b66bae46b07e0a1479"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xE_boner_belly.png",
+   "bytes": 166759,
+   "sha256": "d33ff1982358c3a48d70693facee3a41339e56442b8b7489c4ec6177c97a00ef"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xE_boner_bellyside.png",
+   "bytes": 76151,
+   "sha256": "0ff2a50693119201cc8e0eaeebcec6d7929f381ca9def615c37daf1b02b92330"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xE_boner_front.png",
+   "bytes": 143202,
+   "sha256": "d4c57bc7813f12226af5bd4757de585670bafc871d403d88ac543e1157f6b63b"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xE_boner_profile.png",
+   "bytes": 120167,
+   "sha256": "1ab6cee289b22f3d707fa19dbe5919fca07a4eb463c753e0c7de81724918b92a"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xE_cum_belly.png",
+   "bytes": 72658,
+   "sha256": "76f4910b2a88fdb6ef3f9224f8fdd2121bb385c9b091bc674d92bca693f6d94b"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xE_cum_bellyside.png",
+   "bytes": 170942,
+   "sha256": "90d8b60a3588546b4b5fa10504fdde7a24fe009ffc53bad62c28025eb0bf881f"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xE_cum_front.png",
+   "bytes": 142699,
+   "sha256": "8e23a0eeafb6847c949c7761ae5ac31d94d86d36abf325edb748053eefe807d2"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xE_cum_profile.png",
+   "bytes": 150024,
+   "sha256": "28dc053898d7058c6a26d6f151a056117d3877df8daeed8b462cf0d9b42d3b09"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xE_ride_belly.png",
+   "bytes": 155583,
+   "sha256": "f1aceb23e9b26bbc955e4c6210dd5f26d5a52db2ca8c016d9c198f8bd0abd519"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xE_ride_bellyside.png",
+   "bytes": 108970,
+   "sha256": "3322abeb054291344b353e885209c752b20897e2ed6f86cb247311f475336d20"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xE_ride_front.png",
+   "bytes": 163354,
+   "sha256": "a2b9ca813f36b588558cad4ebea5e8ff0296c0d028c724bb9661e6fbfee619e5"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xE_ride_profile.png",
+   "bytes": 136793,
+   "sha256": "bbdc1ce774a8c62590507d6de73a6aab5576cc00db391eaac1178747db3dc040"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xE_titjob_belly.png",
+   "bytes": 261247,
+   "sha256": "5f0e88ae59aa41c3e264b9bb4c0bc6c8b9f0d0e0727317f3f72af0d2c7c185df"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xE_titjob_belly34.png",
+   "bytes": 218780,
+   "sha256": "977ca6be79b813612a6f402187d7df2800fec3bc9acbb2b849b60392645f82f2"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xE_titjob_bellyside.png",
+   "bytes": 159232,
+   "sha256": "e6f9d50c65daf692ac44c5f874a97ca1a2bab703c807281856cdf93e9e4817e4"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xE_titjob_front.png",
+   "bytes": 103630,
+   "sha256": "a79e38c19dc1d5195f3059c5a7c52685d6f2ad262db0ae28081ee3d1182522b9"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xE_titjob_profile.png",
+   "bytes": 90937,
+   "sha256": "361fa842a7b55d085c7e2a7c30903d7ba734d38bffbbd00ce41b74d06126bd69"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xE_titjob_threequarter.png",
+   "bytes": 101771,
+   "sha256": "9ee99fa68bad626b7a18cf78309005a1dcc813f99f2e7d666f62cda03afc811e"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/xE_titjob_torso.png",
+   "bytes": 282041,
+   "sha256": "b772a8369a54e72248e4875c81c544e1d67ac86558402d1c46849447a03de373"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yD_amazon_belly.png",
+   "bytes": 132686,
+   "sha256": "0d97bec8112d78b888c50e7cfb251f7d7d5c569cbf9ced46cfc25620e213055f"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yD_amazon_bellyside.png",
+   "bytes": 68752,
+   "sha256": "f5545a8ee0abdd00e18fa706e34221c4d76254e0e0e65f0dffae11c74f2b6281"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yD_amazon_front.png",
+   "bytes": 96685,
+   "sha256": "decde64a9c7d235d2cf70080c733d2f07800c19f37e17dd9d6eaed72302dfc25"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yD_amazon_profile.png",
+   "bytes": 106768,
+   "sha256": "ad174b270e76f5354fa51871ff8de606392f4ee0fc02a29454e63f98b2fd664a"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yD_ass_belly.png",
+   "bytes": 273396,
+   "sha256": "ee341ab29aaa6ed2590fed071826276ed586073e62ae032b908dc695a4acdae5"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yD_ass_bellyside.png",
+   "bytes": 155843,
+   "sha256": "ed563124c50fb7ce35553aa9fe86d8ec02089f5095ba630434cf516d0114a166"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yD_ass_front.png",
+   "bytes": 177195,
+   "sha256": "22e6d0a8b176090df81cb5201ddc1f9e1a6cab0ce505ba42f03e60265e3ac80e"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yD_ass_profile.png",
+   "bytes": 134544,
+   "sha256": "0e1910f3fd5e29f1c56db4cc8b8444d2e57de430a2059aa32f0b953b68a3cfc4"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yD_base_belly.png",
+   "bytes": 183561,
+   "sha256": "a6397f60bb0a533434e19a135d49b207f6b539df91bf66efdc5a3b119b0de567"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yD_base_belly34.png",
+   "bytes": 184372,
+   "sha256": "53cab362e8b37219de561bb77f268d9e6e348247c92f86ba7a22f3c5a6c5208b"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yD_base_bellyside.png",
+   "bytes": 177820,
+   "sha256": "1b186364a479827dcbfee49a293d96bcf40793348b44647874f00746d396d456"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yD_base_front.png",
+   "bytes": 111160,
+   "sha256": "ac3975912feafbe1f23c858b3993dd9b0fa48aaffe09242ac96751b7cd1d8a0c"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yD_base_profile.png",
+   "bytes": 75066,
+   "sha256": "964298853c063092cec3ab9f7d8cb7d52fc40b235de0e68c1ea741d536a35d99"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yD_base_threequarter.png",
+   "bytes": 112101,
+   "sha256": "3a6e0f54b1aad94be8dd1f09155ececdc1f136474547d6db1885cad07a2a38ae"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yD_blow_belly.png",
+   "bytes": 58748,
+   "sha256": "8f1eb23f29dc5e7c188ae2474584b8087e53c46f05f84c1821b6a74176912d2c"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yD_blow_bellyside.png",
+   "bytes": 165893,
+   "sha256": "a66b4611790522d7e9200f68dd0b7e8dbb6a4c4019cba0a9343782e6081acd93"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yD_blow_front.png",
+   "bytes": 61450,
+   "sha256": "9e446399e54aac29f1b8d9a346e840baeab697afec1ca07cfb899c21fe4993b8"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yD_blow_profile.png",
+   "bytes": 74727,
+   "sha256": "3b692f2fe47b3c83540ac73a08eda1a7d67ff63a4df1977d08d876c432979af3"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yD_boner_belly.png",
+   "bytes": 166487,
+   "sha256": "ec965fe5272e05532db7fe41498a8b5414c5b53ffbb86dcecd82c83b81c92ef3"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yD_boner_bellyside.png",
+   "bytes": 75796,
+   "sha256": "9bc194a0eb6dc7497f8206732fe5914fd3aea03998f732f12b4d7825a7232f41"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yD_boner_front.png",
+   "bytes": 142923,
+   "sha256": "c0da847e9d64ce7d6d9aa69785ba5a98cee7281bbd9e8f4c00d8daf289c340a5"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yD_boner_profile.png",
+   "bytes": 120065,
+   "sha256": "2420e66ab35abc873fbdaa04691d0e79e2678b18ddd30f38785d131711c58cfc"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yD_cum_belly.png",
+   "bytes": 73119,
+   "sha256": "c155a08a5c704c1a113b78777a25950f192f0fe00886bbf43849843bb844553a"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yD_cum_bellyside.png",
+   "bytes": 171133,
+   "sha256": "8cad13c0a22dc2c8bf656bd17d2f39e7beb9af2f493c3bfb67c602d0ab4998ab"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yD_cum_front.png",
+   "bytes": 142780,
+   "sha256": "9f12d975ab44989b52c8fe7d17385fb9ffc4a471e3fb7e9ce3ddb4d63074b961"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yD_cum_profile.png",
+   "bytes": 150174,
+   "sha256": "7dc82fe1b55072d9478c47384447ef420a97daad0a2703c41721552085b7d67e"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yD_ride_belly.png",
+   "bytes": 155795,
+   "sha256": "c9bf2db57d9d5eb2e66e3f5cb204a54e776135ff22f93e91e897972e4016766b"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yD_ride_bellyside.png",
+   "bytes": 108389,
+   "sha256": "90f7c88d2d3b5e3d03efad10c3cd38f2ea227bcc789f3cc88124608f6fead8ae"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yD_ride_front.png",
+   "bytes": 163044,
+   "sha256": "f2631d67d5cd3a6239efa8a9362977957c3a9396934c2fdd7aa096af222ae7ff"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yD_ride_profile.png",
+   "bytes": 136799,
+   "sha256": "e97371f47b0010cf7dca2dcfbf82f219ac19446d2773cb9e6dda06e020bca168"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yD_titjob_belly.png",
+   "bytes": 233565,
+   "sha256": "04488299707e32961acf49dadd708e366abcd0cd29f0e4f258765afc52b5ca86"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yD_titjob_belly34.png",
+   "bytes": 193803,
+   "sha256": "b1333778c130ef4ef2fae00081567ded38b0977fbcdaeb1edc00ce9f2bafc1d0"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yD_titjob_bellyside.png",
+   "bytes": 154196,
+   "sha256": "f7f76d5d6f85bc3957ad2a18d031fe2d46b70e450b78fe0148049574f77b91da"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yD_titjob_front.png",
+   "bytes": 102325,
+   "sha256": "a7df9e9bac9a4923f4492ee5b8d10cd47b016dc2146078a1eaedb5e305ce3450"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yD_titjob_profile.png",
+   "bytes": 90765,
+   "sha256": "e0e94dc0dda98a4c5dd62075fd7eadaafd277d21abaf796d346266c8e1bba705"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yD_titjob_threequarter.png",
+   "bytes": 100814,
+   "sha256": "2d6e5c27ad33017b35587316b9dd754e4244310df1e4aec7aecb3aec41e0baea"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yD_titjob_torso.png",
+   "bytes": 266237,
+   "sha256": "46a2062984e1bc9a59a9bbdb5f28c0018bd8a1583781889f309184466ad6b146"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yE_amazon_belly.png",
+   "bytes": 132496,
+   "sha256": "3bb803ebdd5ccb2ae4a74243a8b088e3c2d757bd9ebdca5e262ee1bc7b6a2a98"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yE_amazon_bellyside.png",
+   "bytes": 68758,
+   "sha256": "3add26695a0fa2b7b68e23da9175653b052d2f8510a3a70bcc817e948ce95803"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yE_amazon_front.png",
+   "bytes": 96691,
+   "sha256": "a5b9ed3c929bf31aef342f24f9d9ddf67b6b64553c3992855a4faafecbae7900"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yE_amazon_profile.png",
+   "bytes": 106740,
+   "sha256": "8d6438805ed399a04d2c531c951f95ee0c050f2a8fd8c18c2e6d882a7e4be420"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yE_ass_belly.png",
+   "bytes": 274883,
+   "sha256": "da0044350940cc3c524dbad7aec41090d17d199d59cb031af365595b75130e90"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yE_ass_bellyside.png",
+   "bytes": 156128,
+   "sha256": "2dce24ee3a409d0c12ed96e8c6adfb44af1abd667a21431753d87f8f582a8f74"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yE_ass_front.png",
+   "bytes": 177311,
+   "sha256": "b3eb3b1b11fbae60604c19cc6a7898490a6f3e689bc045ff96096dd02dc37546"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yE_ass_profile.png",
+   "bytes": 134644,
+   "sha256": "8f1ebe2bbf09493ca82a9209c6658d5d88bba7f86d50dc7d6f98b7c00438abf6"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yE_base_belly.png",
+   "bytes": 186360,
+   "sha256": "63e5a38608922cd9319dd1f5549b5bbd34a32670359c7705578b3779fcb53a25"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yE_base_belly34.png",
+   "bytes": 185252,
+   "sha256": "d0f3fb9c5b3a6c38d02950ae82ecaa6efbcc647d424b56d8112a4c0b4e474f0b"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yE_base_bellyside.png",
+   "bytes": 178151,
+   "sha256": "ead38915e1b12081b472bb1c9eb82c54bb167a67f1ac40571cf4f11f3be41d1b"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yE_base_front.png",
+   "bytes": 111350,
+   "sha256": "d4404b3ade1f3f11ec03b49c143d2af45553da2ba84f8504c088bcfd75226a10"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yE_base_profile.png",
+   "bytes": 75084,
+   "sha256": "8d6b852e5ab0434f7a2175abe2d17563bc45075bc30ea0ab11bf43e5b8340b41"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yE_base_threequarter.png",
+   "bytes": 112076,
+   "sha256": "0050cdabaca7966726adc7f4527d298021c378edb7508052643b5d0dddebf0ad"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yE_blow_belly.png",
+   "bytes": 59044,
+   "sha256": "65dd56d160d874585955f4847b47dc0c7568f5cde7275c4e6c5b62cfeb7225ae"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yE_blow_bellyside.png",
+   "bytes": 165447,
+   "sha256": "69d577d12febf87798f993ba2cbd565636baec305643112df59318838b36636a"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yE_blow_front.png",
+   "bytes": 61348,
+   "sha256": "4f08a544f902786239318647e761db7a62b7c19d7f7789991a37efbf53105a2d"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yE_blow_profile.png",
+   "bytes": 74858,
+   "sha256": "5970affaa9f15b6597a0e6e7ac30c1ed7d7a36914af6d36fbbd357cd7af5f7d9"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yE_boner_belly.png",
+   "bytes": 166545,
+   "sha256": "fae4eadefa6b6fe19f467f3a8b6a18a106b30b3c5d7c4ba72e012f795fe6a045"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yE_boner_bellyside.png",
+   "bytes": 76034,
+   "sha256": "c7b436f53338cf1f07ce828b2ecf7a603f658db9ec2c47dfa7247970f0655096"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yE_boner_front.png",
+   "bytes": 143162,
+   "sha256": "0e871db716a1886d107e6924a46e20fe620980a51b50cad655bf8f4d8b98aba6"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yE_boner_profile.png",
+   "bytes": 119960,
+   "sha256": "2f1224c73b4e046394c156a55a1e65c14254de7b89d074aecae449f11b7cf910"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yE_cum_belly.png",
+   "bytes": 72865,
+   "sha256": "a308dcd99e59684cbfa77d62583c7aa0e2f77f048a85108acf373e284143a5f7"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yE_cum_bellyside.png",
+   "bytes": 170951,
+   "sha256": "8e10685306446363177722029e580d86acf1da0e22d4f6ff4cb89a7f9f186b61"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yE_cum_front.png",
+   "bytes": 142773,
+   "sha256": "0c6ce0dd8ab34cbaceb07fa36c612088dfcfa53c7284f052e0c4bedac63bc4a3"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yE_cum_profile.png",
+   "bytes": 150026,
+   "sha256": "1049b79ecf8ce99d462c1eeb8966189aea50701a67bb6aac8fa97b90b7f4454a"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yE_ride_belly.png",
+   "bytes": 155842,
+   "sha256": "19ed6aadb98118c2089e06624b909d3093f35f822e2b9d9b202ce23d4f11ca40"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yE_ride_bellyside.png",
+   "bytes": 108386,
+   "sha256": "f17def5db1354d52fdd3f590824bbd55d59cb258a71e2d06d18e457bd907b4e2"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yE_ride_front.png",
+   "bytes": 163285,
+   "sha256": "f51a0b1cc971185ecc7c71715bcaff6b6addfc7e93ea964e5dfa5e29ebbfcc44"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yE_ride_profile.png",
+   "bytes": 136820,
+   "sha256": "6a5dff2142a1a3c057255fdaad597264a106fad40a33749e318d2e3a0589b190"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yE_titjob_belly.png",
+   "bytes": 236425,
+   "sha256": "f186259c7212b92788c3bc9444fea52de6294bfa106ed0f1f5caadf0a17cc376"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yE_titjob_belly34.png",
+   "bytes": 195762,
+   "sha256": "aab0839e13514081bf813ef3ffa7ae40c1240e17203b0af8ddaa7433e822fcd3"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yE_titjob_bellyside.png",
+   "bytes": 154799,
+   "sha256": "36805046f65e5592745a8f855b6133cb5666fa66081636cfbdbdd1e0db046575"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yE_titjob_front.png",
+   "bytes": 102577,
+   "sha256": "c43d721a48aefb16830cf1eb4ede624a21cb77ba51cb075af33cee481df42c65"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yE_titjob_profile.png",
+   "bytes": 90748,
+   "sha256": "c9c074b8595615f1d2fa5fcd73d5b7421f27fbe85c3707bad91d4f0b67003cac"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yE_titjob_threequarter.png",
+   "bytes": 101109,
+   "sha256": "e417fd0126492321e669be728a5a7760641b3cadedd008859604290c1c2c0c5c"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v7-2026-12-14/renders/yE_titjob_torso.png",
+   "bytes": 268277,
+   "sha256": "b0b4c1e3a2373099527d1ee2611c6407e2e1dc2ebc73f3218775a5e9f3f9e056"
+  }
+ ],
+ "nota": "sha256 integrais conferidos em disco na geracao; checkpoint commitavel, nao commitado"
+}

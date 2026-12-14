@@ -1,0 +1,1382 @@
+{
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "base_v6_relatorio_sha256": "2591fc017e2087bac11a187ab0910d0b595c4241a19d006537f635ba8227dd0c",
+ "variantes_v7": {
+  "yD": {
+   "src": "uB",
+   "src_sha256": "0832253cd779f2de509a744e76806786be6a105fdf5914ca523d606388d3e9f8",
+   "params": {
+    "dose": 1.0,
+    "depth": 0.007,
+    "hood": 0.0022,
+    "ring": 0.0005,
+    "slit_x": 0.007,
+    "slit_y": 0.013,
+    "pinch": 0.18,
+    "vc": 0.36
+   },
+   "nodes": {
+    "body.010#0": {
+     "moved": 258,
+     "max_disp_mm": 11.49,
+     "flips_base": 0
+    },
+    "body.010#3": {
+     "moved": 76,
+     "max_disp_mm": 2.75,
+     "flips_base": 0
+    },
+    "body.011#0": {
+     "moved": 861,
+     "max_disp_mm": 14.45,
+     "flips_base": 0
+    },
+    "dress.001#0": {
+     "moved": 87,
+     "max_disp_mm": 13.34,
+     "flips_base": 0
+    },
+    "dress.001#1": {
+     "moved": 29,
+     "max_disp_mm": 1.91,
+     "flips_base": 0
+    },
+    "dress.001#2": {
+     "moved": 80,
+     "max_disp_mm": 1.92,
+     "flips_base": 0
+    },
+    "panties.001#0": {
+     "moved": 268,
+     "max_disp_mm": 0.63,
+     "flips_base": 0
+    },
+    "body.010_torso#0": {
+     "moved": 47,
+     "max_disp_mm": 6.38,
+     "flips_base": 0
+    },
+    "dress.001_torso#0": {
+     "moved": 814,
+     "max_disp_mm": 14.16,
+     "flips_base": 0
+    },
+    "dress.001_torso#1": {
+     "moved": 92,
+     "max_disp_mm": 8.34,
+     "flips_base": 0
+    },
+    "dress.001_breast_l_x_torso#0": {
+     "moved": 47,
+     "max_disp_mm": 11.54,
+     "flips_base": 0
+    },
+    "dress.001_breast_r_x_torso#0": {
+     "moved": 50,
+     "max_disp_mm": 11.54,
+     "flips_base": 0
+    }
+   },
+   "arco_antes": {
+    "y1.02": {
+     "z_centro_mm": 98.9,
+     "z_banda_x40_80_mm": 107.9,
+     "meia_largura_torso_mm": 198.3
+    },
+    "y1.06": {
+     "z_centro_mm": 99.0,
+     "z_banda_x40_80_mm": 114.5,
+     "meia_largura_torso_mm": 180.2
+    },
+    "y1.1": {
+     "z_centro_mm": 100.0,
+     "z_banda_x40_80_mm": 110.3,
+     "meia_largura_torso_mm": 150.8
+    },
+    "y1.12": {
+     "z_centro_mm": 104.2,
+     "z_banda_x40_80_mm": 107.2,
+     "meia_largura_torso_mm": 142.1
+    },
+    "y1.14": {
+     "z_centro_mm": 101.3,
+     "z_banda_x40_80_mm": 103.1,
+     "meia_largura_torso_mm": 135.9
+    },
+    "y1.16": {
+     "z_centro_mm": 87.4,
+     "z_banda_x40_80_mm": 92.0,
+     "meia_largura_torso_mm": 114.9
+    },
+    "y1.18": {
+     "z_centro_mm": 83.8,
+     "z_banda_x40_80_mm": 83.8,
+     "meia_largura_torso_mm": 104.8
+    },
+    "y1.2": {
+     "z_centro_mm": 79.3,
+     "z_banda_x40_80_mm": 76.7,
+     "meia_largura_torso_mm": 98.5
+    },
+    "y1.22": {
+     "z_centro_mm": 74.7,
+     "z_banda_x40_80_mm": 69.1,
+     "meia_largura_torso_mm": 103.4
+    },
+    "y1.24": {
+     "z_centro_mm": 79.6,
+     "z_banda_x40_80_mm": 80.9,
+     "meia_largura_torso_mm": 113.2
+    },
+    "y1.26": {
+     "z_centro_mm": 83.9,
+     "z_banda_x40_80_mm": 163.4,
+     "meia_largura_torso_mm": 122.8
+    },
+    "apice_peito_mm": [
+     110.13,
+     1330.33,
+     222.48
+    ]
+   },
+   "disp_peito_y_gt_1.24_max_mm": 6.4356,
+   "disp_domo_H14_y_gt_1.24_z_gt_105mm_max_mm": 0.0,
+   "disp_y_gt_1.28_max_mm": 0.0,
+   "vale_disp_max_mm": 14.45,
+   "arco_depois": {
+    "y1.02": {
+     "z_centro_mm": 98.9,
+     "z_banda_x40_80_mm": 107.9,
+     "meia_largura_torso_mm": 198.3
+    },
+    "y1.06": {
+     "z_centro_mm": 99.0,
+     "z_banda_x40_80_mm": 114.4,
+     "meia_largura_torso_mm": 180.2
+    },
+    "y1.1": {
+     "z_centro_mm": 98.9,
+     "z_banda_x40_80_mm": 109.2,
+     "meia_largura_torso_mm": 149.7
+    },
+    "y1.12": {
+     "z_centro_mm": 102.3,
+     "z_banda_x40_80_mm": 105.5,
+     "meia_largura_torso_mm": 140.6
+    },
+    "y1.14": {
+     "z_centro_mm": 100.3,
+     "z_banda_x40_80_mm": 102.1,
+     "meia_largura_torso_mm": 135.0
+    },
+    "y1.16": {
+     "z_centro_mm": 95.0,
+     "z_banda_x40_80_mm": 99.1,
+     "meia_largura_torso_mm": 123.5
+    },
+    "y1.18": {
+     "z_centro_mm": 94.3,
+     "z_banda_x40_80_mm": 94.1,
+     "meia_largura_torso_mm": 116.4
+    },
+    "y1.2": {
+     "z_centro_mm": 91.3,
+     "z_banda_x40_80_mm": 88.6,
+     "meia_largura_torso_mm": 110.5
+    },
+    "y1.22": {
+     "z_centro_mm": 85.8,
+     "z_banda_x40_80_mm": 80.9,
+     "meia_largura_torso_mm": 110.3
+    },
+    "y1.24": {
+     "z_centro_mm": 86.5,
+     "z_banda_x40_80_mm": 86.3,
+     "meia_largura_torso_mm": 114.7
+    },
+    "y1.26": {
+     "z_centro_mm": 87.6,
+     "z_banda_x40_80_mm": 163.4,
+     "meia_largura_torso_mm": 122.9
+    },
+    "apice_peito_mm": [
+     110.13,
+     1330.33,
+     222.48
+    ]
+   },
+   "concavidade": {
+    "queda_centro_y1.14_para_y1.22_mm": 14.5,
+    "queda_centro_y1.18_para_y1.22_mm": 8.5,
+    "pinca_cintura_meia_largura_y1.20_vs_y1.14_mm": 24.5
+   },
+   "gap_corpo_menos_patch_mm": {
+    "max": -0.054,
+    "n_positivo": 0,
+    "n_total": 35,
+    "piso_clearance_mm": 0.14
+   },
+   "patch_verts": 1459,
+   "patch_grade_mm": 1.75,
+   "patch_elipse_mm": [
+    68.0,
+    84.0
+   ],
+   "faces_por_zona": {
+    "fenda": 76,
+    "sombra": 140,
+    "soft": 200,
+    "pele": 2332
+   },
+   "borda_offset_mm": 0.01,
+   "borda_gap_vs_corpo_mm_max": 0.02,
+   "profundidade_centro_vs_base_mm": 6.9,
+   "morph_max_mm": {
+    "corr_torso_titjob": 7.56,
+    "protoV3_volume": 16.13
+   },
+   "sha256": "bfbaf075c9c8f58afc6333153bfe703a612b6da47e7a4b87b18da523a8b3dd55",
+   "bytes": 24360500
+  },
+  "yE": {
+   "src": "uC",
+   "src_sha256": "d9e619578daf62abe3cd954446f8f361a48bdc5b4b2410b33319c8ecbc48bea6",
+   "params": {
+    "dose": 1.15,
+    "depth": 0.009,
+    "hood": 0.0026,
+    "ring": 0.0007,
+    "slit_x": 0.0072,
+    "slit_y": 0.0135,
+    "pinch": 0.2,
+    "vc": 0.42
+   },
+   "nodes": {
+    "body.010#0": {
+     "moved": 265,
+     "max_disp_mm": 13.21,
+     "flips_base": 0
+    },
+    "body.010#3": {
+     "moved": 82,
+     "max_disp_mm": 2.88,
+     "flips_base": 0
+    },
+    "body.011#0": {
+     "moved": 870,
+     "max_disp_mm": 16.6,
+     "flips_base": 0
+    },
+    "dress.001#0": {
+     "moved": 87,
+     "max_disp_mm": 15.39,
+     "flips_base": 0
+    },
+    "dress.001#1": {
+     "moved": 29,
+     "max_disp_mm": 2.19,
+     "flips_base": 0
+    },
+    "dress.001#2": {
+     "moved": 80,
+     "max_disp_mm": 2.2,
+     "flips_base": 0
+    },
+    "panties.001#0": {
+     "moved": 273,
+     "max_disp_mm": 0.72,
+     "flips_base": 0
+    },
+    "body.010_torso#0": {
+     "moved": 53,
+     "max_disp_mm": 7.34,
+     "flips_base": 0
+    },
+    "dress.001_torso#0": {
+     "moved": 818,
+     "max_disp_mm": 16.15,
+     "flips_base": 0
+    },
+    "dress.001_torso#1": {
+     "moved": 97,
+     "max_disp_mm": 9.58,
+     "flips_base": 0
+    },
+    "dress.001_breast_l_x_torso#0": {
+     "moved": 48,
+     "max_disp_mm": 13.22,
+     "flips_base": 0
+    },
+    "dress.001_breast_r_x_torso#0": {
+     "moved": 52,
+     "max_disp_mm": 13.22,
+     "flips_base": 0
+    }
+   },
+   "arco_antes": {
+    "y1.02": {
+     "z_centro_mm": 100.5,
+     "z_banda_x40_80_mm": 109.5,
+     "meia_largura_torso_mm": 198.3
+    },
+    "y1.06": {
+     "z_centro_mm": 100.8,
+     "z_banda_x40_80_mm": 116.2,
+     "meia_largura_torso_mm": 180.2
+    },
+    "y1.1": {
+     "z_centro_mm": 98.8,
+     "z_banda_x40_80_mm": 112.0,
+     "meia_largura_torso_mm": 150.8
+    },
+    "y1.12": {
+     "z_centro_mm": 105.3,
+     "z_banda_x40_80_mm": 109.0,
+     "meia_largura_torso_mm": 142.2
+    },
+    "y1.14": {
+     "z_centro_mm": 103.1,
+     "z_banda_x40_80_mm": 105.2,
+     "meia_largura_torso_mm": 137.7
+    },
+    "y1.16": {
+     "z_centro_mm": 88.9,
+     "z_banda_x40_80_mm": 94.2,
+     "meia_largura_torso_mm": 117.4
+    },
+    "y1.18": {
+     "z_centro_mm": 85.5,
+     "z_banda_x40_80_mm": 85.7,
+     "meia_largura_torso_mm": 106.8
+    },
+    "y1.2": {
+     "z_centro_mm": 80.5,
+     "z_banda_x40_80_mm": 78.1,
+     "meia_largura_torso_mm": 99.7
+    },
+    "y1.22": {
+     "z_centro_mm": 75.1,
+     "z_banda_x40_80_mm": 69.7,
+     "meia_largura_torso_mm": 103.7
+    },
+    "y1.24": {
+     "z_centro_mm": 79.6,
+     "z_banda_x40_80_mm": 80.9,
+     "meia_largura_torso_mm": 113.2
+    },
+    "y1.26": {
+     "z_centro_mm": 83.9,
+     "z_banda_x40_80_mm": 163.4,
+     "meia_largura_torso_mm": 122.8
+    },
+    "apice_peito_mm": [
+     110.13,
+     1330.33,
+     222.48
+    ]
+   },
+   "disp_peito_y_gt_1.24_max_mm": 7.401,
+   "disp_domo_H14_y_gt_1.24_z_gt_105mm_max_mm": 0.0,
+   "disp_y_gt_1.28_max_mm": 0.0,
+   "vale_disp_max_mm": 16.6,
+   "arco_depois": {
+    "y1.02": {
+     "z_centro_mm": 100.6,
+     "z_banda_x40_80_mm": 109.5,
+     "meia_largura_torso_mm": 198.3
+    },
+    "y1.06": {
+     "z_centro_mm": 100.8,
+     "z_banda_x40_80_mm": 116.0,
+     "meia_largura_torso_mm": 180.2
+    },
+    "y1.1": {
+     "z_centro_mm": 97.6,
+     "z_banda_x40_80_mm": 110.8,
+     "meia_largura_torso_mm": 149.5
+    },
+    "y1.12": {
+     "z_centro_mm": 103.1,
+     "z_banda_x40_80_mm": 107.1,
+     "meia_largura_torso_mm": 140.4
+    },
+    "y1.14": {
+     "z_centro_mm": 101.9,
+     "z_banda_x40_80_mm": 104.0,
+     "meia_largura_torso_mm": 136.6
+    },
+    "y1.16": {
+     "z_centro_mm": 97.5,
+     "z_banda_x40_80_mm": 102.1,
+     "meia_largura_torso_mm": 127.2
+    },
+    "y1.18": {
+     "z_centro_mm": 97.5,
+     "z_banda_x40_80_mm": 97.6,
+     "meia_largura_torso_mm": 120.1
+    },
+    "y1.2": {
+     "z_centro_mm": 94.3,
+     "z_banda_x40_80_mm": 91.9,
+     "meia_largura_torso_mm": 113.5
+    },
+    "y1.22": {
+     "z_centro_mm": 87.9,
+     "z_banda_x40_80_mm": 83.3,
+     "meia_largura_torso_mm": 111.5
+    },
+    "y1.24": {
+     "z_centro_mm": 87.6,
+     "z_banda_x40_80_mm": 87.1,
+     "meia_largura_torso_mm": 114.9
+    },
+    "y1.26": {
+     "z_centro_mm": 88.2,
+     "z_banda_x40_80_mm": 163.4,
+     "meia_largura_torso_mm": 122.9
+    },
+    "apice_peito_mm": [
+     110.13,
+     1330.33,
+     222.48
+    ]
+   },
+   "concavidade": {
+    "queda_centro_y1.14_para_y1.22_mm": 14.0,
+    "queda_centro_y1.18_para_y1.22_mm": 9.6,
+    "pinca_cintura_meia_largura_y1.20_vs_y1.14_mm": 23.1
+   },
+   "gap_corpo_menos_patch_mm": {
+    "max": -0.031,
+    "n_positivo": 0,
+    "n_total": 34,
+    "piso_clearance_mm": 0.14
+   },
+   "patch_verts": 1459,
+   "patch_grade_mm": 1.75,
+   "patch_elipse_mm": [
+    68.0,
+    84.0
+   ],
+   "faces_por_zona": {
+    "fenda": 76,
+    "sombra": 148,
+    "soft": 228,
+    "pele": 2296
+   },
+   "borda_offset_mm": 0.01,
+   "borda_gap_vs_corpo_mm_max": 0.02,
+   "profundidade_centro_vs_base_mm": 8.87,
+   "morph_max_mm": {
+    "corr_torso_titjob": 7.56,
+    "protoV3_volume": 16.13
+   },
+   "sha256": "ca3ab0c297c6b6eee76d598a2d78b253ea95830fa9248559f97295e015b2bd5b",
+   "bytes": 24360496
+  }
+ },
+ "max_local": {
+  "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+  "gate": 0.3,
+  "metodo": "blocos 24x24 max media |diff|/255; mudanca localizada intencional nao e PASS de fidelidade",
+  "pares": {
+   "xD_x_yD_base_front": {
+    "max_local": 0.0288,
+    "mean": 0.0001
+   },
+   "xD_x_yD_base_front_regiao_peito_topo35": {
+    "max_local": 0.004
+   },
+   "xE_x_yE_base_front": {
+    "max_local": 0.0303,
+    "mean": 0.0002
+   },
+   "xE_x_yE_base_front_regiao_peito_topo35": {
+    "max_local": 0.0043
+   },
+   "antes_x_yD_base_front": {
+    "max_local": 0.0769,
+    "mean": 0.0006
+   },
+   "antes_x_yD_base_front_regiao_peito_topo35": {
+    "max_local": 0.0093
+   },
+   "antes_x_yE_base_front": {
+    "max_local": 0.0891,
+    "mean": 0.0008
+   },
+   "antes_x_yE_base_front_regiao_peito_topo35": {
+    "max_local": 0.0108
+   },
+   "xD_x_yD_base_profile": {
+    "max_local": 0.0016,
+    "mean": 0.0
+   },
+   "xE_x_yE_base_profile": {
+    "max_local": 0.0016,
+    "mean": 0.0
+   },
+   "antes_x_yD_base_profile": {
+    "max_local": 0.0404,
+    "mean": 0.0001
+   },
+   "antes_x_yE_base_profile": {
+    "max_local": 0.0505,
+    "mean": 0.0002
+   },
+   "xD_x_yD_base_belly": {
+    "max_local": 0.1899,
+    "mean": 0.0042
+   },
+   "xE_x_yE_base_belly": {
+    "max_local": 0.2401,
+    "mean": 0.0052
+   },
+   "antes_x_yD_base_belly": {
+    "max_local": 0.5393,
+    "mean": 0.0179
+   },
+   "antes_x_yE_base_belly": {
+    "max_local": 0.547,
+    "mean": 0.0221
+   },
+   "xD_x_yD_base_bellyside": {
+    "max_local": 0.012,
+    "mean": 0.0
+   },
+   "xE_x_yE_base_bellyside": {
+    "max_local": 0.0136,
+    "mean": 0.0001
+   },
+   "antes_x_yD_base_bellyside": {
+    "max_local": 0.162,
+    "mean": 0.0109
+   },
+   "antes_x_yE_base_bellyside": {
+    "max_local": 0.2312,
+    "mean": 0.016
+   },
+   "xD_x_yD_ride_front": {
+    "max_local": 0.0093,
+    "mean": 0.0
+   },
+   "xD_x_yD_ride_front_regiao_peito_topo35": {
+    "max_local": 0.0029
+   },
+   "xE_x_yE_ride_front": {
+    "max_local": 0.0116,
+    "mean": 0.0
+   },
+   "xE_x_yE_ride_front_regiao_peito_topo35": {
+    "max_local": 0.0029
+   },
+   "xD_x_yD_ride_profile": {
+    "max_local": 0.0085,
+    "mean": 0.0
+   },
+   "xE_x_yE_ride_profile": {
+    "max_local": 0.0098,
+    "mean": 0.0
+   },
+   "xD_x_yD_ride_belly": {
+    "max_local": 0.0579,
+    "mean": 0.0004
+   },
+   "xE_x_yE_ride_belly": {
+    "max_local": 0.0639,
+    "mean": 0.0004
+   },
+   "xD_x_yD_ride_bellyside": {
+    "max_local": 0.0416,
+    "mean": 0.0003
+   },
+   "xE_x_yE_ride_bellyside": {
+    "max_local": 0.0495,
+    "mean": 0.0004
+   },
+   "xD_x_yD_blow_front": {
+    "max_local": 0.0018,
+    "mean": 0.0
+   },
+   "xD_x_yD_blow_front_regiao_peito_topo35": {
+    "max_local": 0.0
+   },
+   "xE_x_yE_blow_front": {
+    "max_local": 0.0033,
+    "mean": 0.0
+   },
+   "xE_x_yE_blow_front_regiao_peito_topo35": {
+    "max_local": 0.0
+   },
+   "xD_x_yD_blow_profile": {
+    "max_local": 0.0107,
+    "mean": 0.0
+   },
+   "xE_x_yE_blow_profile": {
+    "max_local": 0.0106,
+    "mean": 0.0
+   },
+   "xD_x_yD_blow_belly": {
+    "max_local": 0.0143,
+    "mean": 0.0001
+   },
+   "xE_x_yE_blow_belly": {
+    "max_local": 0.0148,
+    "mean": 0.0001
+   },
+   "xD_x_yD_blow_bellyside": {
+    "max_local": 0.1253,
+    "mean": 0.0006
+   },
+   "xE_x_yE_blow_bellyside": {
+    "max_local": 0.1497,
+    "mean": 0.0007
+   },
+   "xD_x_yD_amazon_front": {
+    "max_local": 0.0006,
+    "mean": 0.0
+   },
+   "xD_x_yD_amazon_front_regiao_peito_topo35": {
+    "max_local": 0.0002
+   },
+   "xE_x_yE_amazon_front": {
+    "max_local": 0.0006,
+    "mean": 0.0
+   },
+   "xE_x_yE_amazon_front_regiao_peito_topo35": {
+    "max_local": 0.0002
+   },
+   "xD_x_yD_amazon_profile": {
+    "max_local": 0.0037,
+    "mean": 0.0
+   },
+   "xE_x_yE_amazon_profile": {
+    "max_local": 0.0037,
+    "mean": 0.0
+   },
+   "xD_x_yD_amazon_belly": {
+    "max_local": 0.0069,
+    "mean": 0.0
+   },
+   "xE_x_yE_amazon_belly": {
+    "max_local": 0.0185,
+    "mean": 0.0001
+   },
+   "xD_x_yD_amazon_bellyside": {
+    "max_local": 0.0,
+    "mean": 0.0
+   },
+   "xE_x_yE_amazon_bellyside": {
+    "max_local": 0.0,
+    "mean": 0.0
+   },
+   "xD_x_yD_ass_front": {
+    "max_local": 0.0312,
+    "mean": 0.0001
+   },
+   "xD_x_yD_ass_front_regiao_peito_topo35": {
+    "max_local": 0.0016
+   },
+   "xE_x_yE_ass_front": {
+    "max_local": 0.0283,
+    "mean": 0.0002
+   },
+   "xE_x_yE_ass_front_regiao_peito_topo35": {
+    "max_local": 0.0024
+   },
+   "xD_x_yD_ass_profile": {
+    "max_local": 0.003,
+    "mean": 0.0
+   },
+   "xE_x_yE_ass_profile": {
+    "max_local": 0.0036,
+    "mean": 0.0
+   },
+   "xD_x_yD_ass_belly": {
+    "max_local": 0.2215,
+    "mean": 0.0016
+   },
+   "xE_x_yE_ass_belly": {
+    "max_local": 0.2632,
+    "mean": 0.0021
+   },
+   "xD_x_yD_ass_bellyside": {
+    "max_local": 0.0241,
+    "mean": 0.0001
+   },
+   "xE_x_yE_ass_bellyside": {
+    "max_local": 0.0249,
+    "mean": 0.0001
+   },
+   "xD_x_yD_boner_front": {
+    "max_local": 0.0226,
+    "mean": 0.0
+   },
+   "xD_x_yD_boner_front_regiao_peito_topo35": {
+    "max_local": 0.0029
+   },
+   "xE_x_yE_boner_front": {
+    "max_local": 0.025,
+    "mean": 0.0001
+   },
+   "xE_x_yE_boner_front_regiao_peito_topo35": {
+    "max_local": 0.0029
+   },
+   "xD_x_yD_boner_profile": {
+    "max_local": 0.0212,
+    "mean": 0.0
+   },
+   "xE_x_yE_boner_profile": {
+    "max_local": 0.0185,
+    "mean": 0.0
+   },
+   "xD_x_yD_boner_belly": {
+    "max_local": 0.1065,
+    "mean": 0.0005
+   },
+   "xE_x_yE_boner_belly": {
+    "max_local": 0.1002,
+    "mean": 0.0006
+   },
+   "xD_x_yD_boner_bellyside": {
+    "max_local": 0.0103,
+    "mean": 0.0
+   },
+   "xE_x_yE_boner_bellyside": {
+    "max_local": 0.0115,
+    "mean": 0.0001
+   },
+   "xD_x_yD_cum_front": {
+    "max_local": 0.003,
+    "mean": 0.0
+   },
+   "xD_x_yD_cum_front_regiao_peito_topo35": {
+    "max_local": 0.0016
+   },
+   "xE_x_yE_cum_front": {
+    "max_local": 0.0048,
+    "mean": 0.0
+   },
+   "xE_x_yE_cum_front_regiao_peito_topo35": {
+    "max_local": 0.0016
+   },
+   "xD_x_yD_cum_profile": {
+    "max_local": 0.0078,
+    "mean": 0.0001
+   },
+   "xE_x_yE_cum_profile": {
+    "max_local": 0.0087,
+    "mean": 0.0001
+   },
+   "xD_x_yD_cum_belly": {
+    "max_local": 0.0154,
+    "mean": 0.0001
+   },
+   "xE_x_yE_cum_belly": {
+    "max_local": 0.017,
+    "mean": 0.0002
+   },
+   "xD_x_yD_cum_bellyside": {
+    "max_local": 0.0359,
+    "mean": 0.0007
+   },
+   "xE_x_yE_cum_bellyside": {
+    "max_local": 0.0424,
+    "mean": 0.0008
+   },
+   "xD_x_yD_titjob_front": {
+    "max_local": 0.0294,
+    "mean": 0.0002
+   },
+   "xD_x_yD_titjob_front_regiao_peito_topo35": {
+    "max_local": 0.0045
+   },
+   "xE_x_yE_titjob_front": {
+    "max_local": 0.0289,
+    "mean": 0.0002
+   },
+   "xE_x_yE_titjob_front_regiao_peito_topo35": {
+    "max_local": 0.0045
+   },
+   "antes_x_yD_titjob_front": {
+    "max_local": 0.0994,
+    "mean": 0.0005
+   },
+   "antes_x_yD_titjob_front_regiao_peito_topo35": {
+    "max_local": 0.0
+   },
+   "antes_x_yE_titjob_front": {
+    "max_local": 0.1226,
+    "mean": 0.0007
+   },
+   "antes_x_yE_titjob_front_regiao_peito_topo35": {
+    "max_local": 0.0
+   },
+   "xD_x_yD_titjob_profile": {
+    "max_local": 0.004,
+    "mean": 0.0
+   },
+   "xE_x_yE_titjob_profile": {
+    "max_local": 0.0041,
+    "mean": 0.0
+   },
+   "antes_x_yD_titjob_profile": {
+    "max_local": 0.015,
+    "mean": 0.0001
+   },
+   "antes_x_yE_titjob_profile": {
+    "max_local": 0.0198,
+    "mean": 0.0001
+   },
+   "xD_x_yD_titjob_belly": {
+    "max_local": 0.1996,
+    "mean": 0.0037
+   },
+   "xE_x_yE_titjob_belly": {
+    "max_local": 0.2169,
+    "mean": 0.0045
+   },
+   "antes_x_yD_titjob_belly": {
+    "max_local": 0.5346,
+    "mean": 0.0129
+   },
+   "antes_x_yE_titjob_belly": {
+    "max_local": 0.5601,
+    "mean": 0.016
+   },
+   "xD_x_yD_titjob_bellyside": {
+    "max_local": 0.0191,
+    "mean": 0.0003
+   },
+   "xE_x_yE_titjob_bellyside": {
+    "max_local": 0.0232,
+    "mean": 0.0004
+   },
+   "antes_x_yD_titjob_bellyside": {
+    "max_local": 0.0805,
+    "mean": 0.0017
+   },
+   "antes_x_yE_titjob_bellyside": {
+    "max_local": 0.1011,
+    "mean": 0.0022
+   },
+   "diag_xD_x_diag_yD_base_profile": {
+    "max_local": 0.0532,
+    "mean": 0.0001
+   },
+   "diag_xE_x_diag_yE_base_profile": {
+    "max_local": 0.0644,
+    "mean": 0.0001
+   },
+   "diag_xD_x_diag_yD_base_belly": {
+    "max_local": 0.2436,
+    "mean": 0.0047
+   },
+   "diag_xE_x_diag_yE_base_belly": {
+    "max_local": 0.3121,
+    "mean": 0.0058
+   },
+   "diag_xD_x_diag_yD_base_bellyside": {
+    "max_local": 0.2307,
+    "mean": 0.0019
+   },
+   "diag_xE_x_diag_yE_base_bellyside": {
+    "max_local": 0.2899,
+    "mean": 0.0022
+   },
+   "diag_xD_x_diag_yD_base_front": {
+    "max_local": 0.0316,
+    "mean": 0.0001
+   },
+   "diag_xE_x_diag_yE_base_front": {
+    "max_local": 0.0375,
+    "mean": 0.0002
+   },
+   "diag_xD_x_diag_yD_titjob_profile": {
+    "max_local": 0.031,
+    "mean": 0.0001
+   },
+   "diag_xE_x_diag_yE_titjob_profile": {
+    "max_local": 0.0514,
+    "mean": 0.0001
+   },
+   "diag_xD_x_diag_yD_titjob_belly": {
+    "max_local": 0.2611,
+    "mean": 0.0042
+   },
+   "diag_xE_x_diag_yE_titjob_belly": {
+    "max_local": 0.2849,
+    "mean": 0.0051
+   },
+   "diag_xD_x_diag_yD_titjob_bellyside": {
+    "max_local": 0.1757,
+    "mean": 0.0013
+   },
+   "diag_xE_x_diag_yE_titjob_bellyside": {
+    "max_local": 0.2374,
+    "mean": 0.0015
+   }
+  },
+  "umbigo_mancha": {
+   "xD_base": {
+    "dark_px": 1488,
+    "bbox_w": 33,
+    "bbox_h": 59,
+    "min_lum": 113.7,
+    "skin_med": 213.7
+   },
+   "xD_titjob": {
+    "dark_px": 1305,
+    "bbox_w": 31,
+    "bbox_h": 55,
+    "min_lum": 112.3,
+    "skin_med": 211.0
+   },
+   "yD_base": {
+    "dark_px": 1305,
+    "bbox_w": 30,
+    "bbox_h": 56,
+    "min_lum": 117.7,
+    "skin_med": 213.7
+   },
+   "yD_titjob": {
+    "dark_px": 1117,
+    "bbox_w": 28,
+    "bbox_h": 51,
+    "min_lum": 115.3,
+    "skin_med": 210.0
+   },
+   "xE_base": {
+    "dark_px": 2402,
+    "bbox_w": 41,
+    "bbox_h": 74,
+    "min_lum": 87.7,
+    "skin_med": 213.0
+   },
+   "xE_titjob": {
+    "dark_px": 2090,
+    "bbox_w": 39,
+    "bbox_h": 68,
+    "min_lum": 85.3,
+    "skin_med": 210.0
+   },
+   "yE_base": {
+    "dark_px": 1624,
+    "bbox_w": 34,
+    "bbox_h": 62,
+    "min_lum": 102.3,
+    "skin_med": 213.0
+   },
+   "yE_titjob": {
+    "dark_px": 1387,
+    "bbox_w": 32,
+    "bbox_h": 57,
+    "min_lum": 98.7,
+    "skin_med": 209.3
+   }
+  }
+ },
+ "probe_resumo": {
+  "yE": {
+   "amazon": {
+    "hidden_total": 14,
+    "hidden_body_010": [],
+    "hidden_dress_panties": [
+     "dress_001",
+     "panties_001",
+     "dress_001_hip_ass",
+     "dress_001_hip_ride",
+     "dress_001_torso",
+     "dress_001_breast_l_x_torso",
+     "dress_001_breast_r_x_torso",
+     "dress_001_hip_ass_x_hip_ride",
+     "dress_001_torso_x_hip_ass",
+     "dress_001_torso_x_hip_ride",
+     "dress_001_torso_x_hip_ass_x_hip_ride"
+    ]
+   },
+   "ass": {
+    "hidden_total": 13,
+    "hidden_body_010": [],
+    "hidden_dress_panties": [
+     "dress_001",
+     "panties_001",
+     "dress_001_hip_ass",
+     "dress_001_hip_ride",
+     "dress_001_torso",
+     "dress_001_breast_l_x_torso",
+     "dress_001_breast_r_x_torso",
+     "dress_001_hip_ass_x_hip_ride",
+     "dress_001_torso_x_hip_ass",
+     "dress_001_torso_x_hip_ride",
+     "dress_001_torso_x_hip_ass_x_hip_ride"
+    ]
+   },
+   "base": {
+    "hidden_total": 13,
+    "hidden_body_010": [],
+    "hidden_dress_panties": [
+     "dress_001",
+     "panties_001",
+     "dress_001_hip_ass",
+     "dress_001_hip_ride",
+     "dress_001_torso",
+     "dress_001_breast_l_x_torso",
+     "dress_001_breast_r_x_torso",
+     "dress_001_hip_ass_x_hip_ride",
+     "dress_001_torso_x_hip_ass",
+     "dress_001_torso_x_hip_ride",
+     "dress_001_torso_x_hip_ass_x_hip_ride"
+    ]
+   },
+   "blow": {
+    "hidden_total": 14,
+    "hidden_body_010": [],
+    "hidden_dress_panties": [
+     "dress_001",
+     "panties_001",
+     "dress_001_hip_ass",
+     "dress_001_hip_ride",
+     "dress_001_torso",
+     "dress_001_breast_l_x_torso",
+     "dress_001_breast_r_x_torso",
+     "dress_001_hip_ass_x_hip_ride",
+     "dress_001_torso_x_hip_ass",
+     "dress_001_torso_x_hip_ride",
+     "dress_001_torso_x_hip_ass_x_hip_ride"
+    ]
+   },
+   "boner": {
+    "hidden_total": 14,
+    "hidden_body_010": [],
+    "hidden_dress_panties": [
+     "dress_001",
+     "panties_001",
+     "dress_001_hip_ass",
+     "dress_001_hip_ride",
+     "dress_001_torso",
+     "dress_001_breast_l_x_torso",
+     "dress_001_breast_r_x_torso",
+     "dress_001_hip_ass_x_hip_ride",
+     "dress_001_torso_x_hip_ass",
+     "dress_001_torso_x_hip_ride",
+     "dress_001_torso_x_hip_ass_x_hip_ride"
+    ]
+   },
+   "cum": {
+    "hidden_total": 14,
+    "hidden_body_010": [],
+    "hidden_dress_panties": [
+     "dress_001",
+     "panties_001",
+     "dress_001_hip_ass",
+     "dress_001_hip_ride",
+     "dress_001_torso",
+     "dress_001_breast_l_x_torso",
+     "dress_001_breast_r_x_torso",
+     "dress_001_hip_ass_x_hip_ride",
+     "dress_001_torso_x_hip_ass",
+     "dress_001_torso_x_hip_ride",
+     "dress_001_torso_x_hip_ass_x_hip_ride"
+    ]
+   },
+   "ride": {
+    "hidden_total": 13,
+    "hidden_body_010": [],
+    "hidden_dress_panties": [
+     "dress_001",
+     "panties_001",
+     "dress_001_hip_ass",
+     "dress_001_hip_ride",
+     "dress_001_torso",
+     "dress_001_breast_l_x_torso",
+     "dress_001_breast_r_x_torso",
+     "dress_001_hip_ass_x_hip_ride",
+     "dress_001_torso_x_hip_ass",
+     "dress_001_torso_x_hip_ride",
+     "dress_001_torso_x_hip_ass_x_hip_ride"
+    ]
+   },
+   "titjob": {
+    "hidden_total": 14,
+    "hidden_body_010": [],
+    "hidden_dress_panties": [
+     "dress_001",
+     "panties_001",
+     "dress_001_hip_ass",
+     "dress_001_hip_ride",
+     "dress_001_torso",
+     "dress_001_breast_l_x_torso",
+     "dress_001_breast_r_x_torso",
+     "dress_001_hip_ass_x_hip_ride",
+     "dress_001_torso_x_hip_ass",
+     "dress_001_torso_x_hip_ride",
+     "dress_001_torso_x_hip_ass_x_hip_ride"
+    ]
+   }
+  },
+  "yD": {
+   "base": {
+    "hidden_total": 13,
+    "hidden_body_010": [],
+    "hidden_dress_panties": [
+     "dress_001",
+     "panties_001",
+     "dress_001_hip_ass",
+     "dress_001_hip_ride",
+     "dress_001_torso",
+     "dress_001_breast_l_x_torso",
+     "dress_001_breast_r_x_torso",
+     "dress_001_hip_ass_x_hip_ride",
+     "dress_001_torso_x_hip_ass",
+     "dress_001_torso_x_hip_ride",
+     "dress_001_torso_x_hip_ass_x_hip_ride"
+    ]
+   },
+   "titjob": {
+    "hidden_total": 14,
+    "hidden_body_010": [],
+    "hidden_dress_panties": [
+     "dress_001",
+     "panties_001",
+     "dress_001_hip_ass",
+     "dress_001_hip_ride",
+     "dress_001_torso",
+     "dress_001_breast_l_x_torso",
+     "dress_001_breast_r_x_torso",
+     "dress_001_hip_ass_x_hip_ride",
+     "dress_001_torso_x_hip_ass",
+     "dress_001_torso_x_hip_ride",
+     "dress_001_torso_x_hip_ass_x_hip_ride"
+    ]
+   },
+   "amazon": {
+    "hidden_total": 14,
+    "hidden_body_010": [],
+    "hidden_dress_panties": [
+     "dress_001",
+     "panties_001",
+     "dress_001_hip_ass",
+     "dress_001_hip_ride",
+     "dress_001_torso",
+     "dress_001_breast_l_x_torso",
+     "dress_001_breast_r_x_torso",
+     "dress_001_hip_ass_x_hip_ride",
+     "dress_001_torso_x_hip_ass",
+     "dress_001_torso_x_hip_ride",
+     "dress_001_torso_x_hip_ass_x_hip_ride"
+    ]
+   },
+   "ass": {
+    "hidden_total": 13,
+    "hidden_body_010": [],
+    "hidden_dress_panties": [
+     "dress_001",
+     "panties_001",
+     "dress_001_hip_ass",
+     "dress_001_hip_ride",
+     "dress_001_torso",
+     "dress_001_breast_l_x_torso",
+     "dress_001_breast_r_x_torso",
+     "dress_001_hip_ass_x_hip_ride",
+     "dress_001_torso_x_hip_ass",
+     "dress_001_torso_x_hip_ride",
+     "dress_001_torso_x_hip_ass_x_hip_ride"
+    ]
+   },
+   "blow": {
+    "hidden_total": 14,
+    "hidden_body_010": [],
+    "hidden_dress_panties": [
+     "dress_001",
+     "panties_001",
+     "dress_001_hip_ass",
+     "dress_001_hip_ride",
+     "dress_001_torso",
+     "dress_001_breast_l_x_torso",
+     "dress_001_breast_r_x_torso",
+     "dress_001_hip_ass_x_hip_ride",
+     "dress_001_torso_x_hip_ass",
+     "dress_001_torso_x_hip_ride",
+     "dress_001_torso_x_hip_ass_x_hip_ride"
+    ]
+   },
+   "boner": {
+    "hidden_total": 14,
+    "hidden_body_010": [],
+    "hidden_dress_panties": [
+     "dress_001",
+     "panties_001",
+     "dress_001_hip_ass",
+     "dress_001_hip_ride",
+     "dress_001_torso",
+     "dress_001_breast_l_x_torso",
+     "dress_001_breast_r_x_torso",
+     "dress_001_hip_ass_x_hip_ride",
+     "dress_001_torso_x_hip_ass",
+     "dress_001_torso_x_hip_ride",
+     "dress_001_torso_x_hip_ass_x_hip_ride"
+    ]
+   },
+   "cum": {
+    "hidden_total": 14,
+    "hidden_body_010": [],
+    "hidden_dress_panties": [
+     "dress_001",
+     "panties_001",
+     "dress_001_hip_ass",
+     "dress_001_hip_ride",
+     "dress_001_torso",
+     "dress_001_breast_l_x_torso",
+     "dress_001_breast_r_x_torso",
+     "dress_001_hip_ass_x_hip_ride",
+     "dress_001_torso_x_hip_ass",
+     "dress_001_torso_x_hip_ride",
+     "dress_001_torso_x_hip_ass_x_hip_ride"
+    ]
+   },
+   "ride": {
+    "hidden_total": 13,
+    "hidden_body_010": [],
+    "hidden_dress_panties": [
+     "dress_001",
+     "panties_001",
+     "dress_001_hip_ass",
+     "dress_001_hip_ride",
+     "dress_001_torso",
+     "dress_001_breast_l_x_torso",
+     "dress_001_breast_r_x_torso",
+     "dress_001_hip_ass_x_hip_ride",
+     "dress_001_torso_x_hip_ass",
+     "dress_001_torso_x_hip_ride",
+     "dress_001_torso_x_hip_ass_x_hip_ride"
+    ]
+   }
+  },
+  "diag_yD": {
+   "base": {
+    "hidden_total": 23,
+    "hidden_body_010": [
+     "body_010 (DIAG)",
+     "body_010_breast_l (DIAG)",
+     "body_010_breast_r (DIAG)",
+     "body_010_hip_ass (DIAG)",
+     "body_010_torso (DIAG)",
+     "body_010_breast_l_x_torso (DIAG)",
+     "body_010_breast_r_x_torso (DIAG)",
+     "body_010_hip_ass_x_hip_ride (DIAG)",
+     "body_010_torso_x_hip_ass (DIAG)",
+     "body_010_torso_x_hip_ass_x_hip_ride (DIAG)"
+    ],
+    "hidden_dress_panties": [
+     "dress_001",
+     "panties_001",
+     "dress_001_hip_ass",
+     "dress_001_hip_ride",
+     "dress_001_torso",
+     "dress_001_breast_l_x_torso",
+     "dress_001_breast_r_x_torso",
+     "dress_001_hip_ass_x_hip_ride",
+     "dress_001_torso_x_hip_ass",
+     "dress_001_torso_x_hip_ride",
+     "dress_001_torso_x_hip_ass_x_hip_ride"
+    ]
+   },
+   "titjob": {
+    "hidden_total": 24,
+    "hidden_body_010": [
+     "body_010 (DIAG)",
+     "body_010_breast_l (DIAG)",
+     "body_010_breast_r (DIAG)",
+     "body_010_hip_ass (DIAG)",
+     "body_010_torso (DIAG)",
+     "body_010_breast_l_x_torso (DIAG)",
+     "body_010_breast_r_x_torso (DIAG)",
+     "body_010_hip_ass_x_hip_ride (DIAG)",
+     "body_010_torso_x_hip_ass (DIAG)",
+     "body_010_torso_x_hip_ass_x_hip_ride (DIAG)"
+    ],
+    "hidden_dress_panties": [
+     "dress_001",
+     "panties_001",
+     "dress_001_hip_ass",
+     "dress_001_hip_ride",
+     "dress_001_torso",
+     "dress_001_breast_l_x_torso",
+     "dress_001_breast_r_x_torso",
+     "dress_001_hip_ass_x_hip_ride",
+     "dress_001_torso_x_hip_ass",
+     "dress_001_torso_x_hip_ride",
+     "dress_001_torso_x_hip_ass_x_hip_ride"
+    ]
+   }
+  },
+  "diag_yE": {
+   "base": {
+    "hidden_total": 23,
+    "hidden_body_010": [
+     "body_010 (DIAG)",
+     "body_010_breast_l (DIAG)",
+     "body_010_breast_r (DIAG)",
+     "body_010_hip_ass (DIAG)",
+     "body_010_torso (DIAG)",
+     "body_010_breast_l_x_torso (DIAG)",
+     "body_010_breast_r_x_torso (DIAG)",
+     "body_010_hip_ass_x_hip_ride (DIAG)",
+     "body_010_torso_x_hip_ass (DIAG)",
+     "body_010_torso_x_hip_ass_x_hip_ride (DIAG)"
+    ],
+    "hidden_dress_panties": [
+     "dress_001",
+     "panties_001",
+     "dress_001_hip_ass",
+     "dress_001_hip_ride",
+     "dress_001_torso",
+     "dress_001_breast_l_x_torso",
+     "dress_001_breast_r_x_torso",
+     "dress_001_hip_ass_x_hip_ride",
+     "dress_001_torso_x_hip_ass",
+     "dress_001_torso_x_hip_ride",
+     "dress_001_torso_x_hip_ass_x_hip_ride"
+    ]
+   },
+   "titjob": {
+    "hidden_total": 24,
+    "hidden_body_010": [
+     "body_010 (DIAG)",
+     "body_010_breast_l (DIAG)",
+     "body_010_breast_r (DIAG)",
+     "body_010_hip_ass (DIAG)",
+     "body_010_torso (DIAG)",
+     "body_010_breast_l_x_torso (DIAG)",
+     "body_010_breast_r_x_torso (DIAG)",
+     "body_010_hip_ass_x_hip_ride (DIAG)",
+     "body_010_torso_x_hip_ass (DIAG)",
+     "body_010_torso_x_hip_ass_x_hip_ride (DIAG)"
+    ],
+    "hidden_dress_panties": [
+     "dress_001",
+     "panties_001",
+     "dress_001_hip_ass",
+     "dress_001_hip_ride",
+     "dress_001_torso",
+     "dress_001_breast_l_x_torso",
+     "dress_001_breast_r_x_torso",
+     "dress_001_hip_ass_x_hip_ride",
+     "dress_001_torso_x_hip_ass",
+     "dress_001_torso_x_hip_ride",
+     "dress_001_torso_x_hip_ass_x_hip_ride"
+    ]
+   }
+  }
+ },
+ "renders_png": 197,
+ "renders_y_diagy_png": 92,
+ "sheets": [
+  "folha_base_titjob_3vistas_v7.png",
+  "folha_decisao_v7.png",
+  "folha_frontal_barriga_8poses_v7.png",
+  "folha_perfil_barriga_8poses_v7.png",
+  "folha_zoom_umbigo_v7.png"
+ ]
+}

@@ -1,0 +1,474 @@
+{
+ "yD": {
+  "src": "uB",
+  "src_sha256": "0832253cd779f2de509a744e76806786be6a105fdf5914ca523d606388d3e9f8",
+  "params": {
+   "dose": 1.0,
+   "depth": 0.007,
+   "hood": 0.0022,
+   "ring": 0.0005,
+   "slit_x": 0.007,
+   "slit_y": 0.013,
+   "pinch": 0.18,
+   "vc": 0.36
+  },
+  "nodes": {
+   "body.010#0": {
+    "moved": 258,
+    "max_disp_mm": 11.49,
+    "flips_base": 0
+   },
+   "body.010#3": {
+    "moved": 76,
+    "max_disp_mm": 2.75,
+    "flips_base": 0
+   },
+   "body.011#0": {
+    "moved": 861,
+    "max_disp_mm": 14.45,
+    "flips_base": 0
+   },
+   "dress.001#0": {
+    "moved": 87,
+    "max_disp_mm": 13.34,
+    "flips_base": 0
+   },
+   "dress.001#1": {
+    "moved": 29,
+    "max_disp_mm": 1.91,
+    "flips_base": 0
+   },
+   "dress.001#2": {
+    "moved": 80,
+    "max_disp_mm": 1.92,
+    "flips_base": 0
+   },
+   "panties.001#0": {
+    "moved": 268,
+    "max_disp_mm": 0.63,
+    "flips_base": 0
+   },
+   "body.010_torso#0": {
+    "moved": 47,
+    "max_disp_mm": 6.38,
+    "flips_base": 0
+   },
+   "dress.001_torso#0": {
+    "moved": 814,
+    "max_disp_mm": 14.16,
+    "flips_base": 0
+   },
+   "dress.001_torso#1": {
+    "moved": 92,
+    "max_disp_mm": 8.34,
+    "flips_base": 0
+   },
+   "dress.001_breast_l_x_torso#0": {
+    "moved": 47,
+    "max_disp_mm": 11.54,
+    "flips_base": 0
+   },
+   "dress.001_breast_r_x_torso#0": {
+    "moved": 50,
+    "max_disp_mm": 11.54,
+    "flips_base": 0
+   }
+  },
+  "arco_antes": {
+   "y1.02": {
+    "z_centro_mm": 98.9,
+    "z_banda_x40_80_mm": 107.9,
+    "meia_largura_torso_mm": 198.3
+   },
+   "y1.06": {
+    "z_centro_mm": 99.0,
+    "z_banda_x40_80_mm": 114.5,
+    "meia_largura_torso_mm": 180.2
+   },
+   "y1.1": {
+    "z_centro_mm": 100.0,
+    "z_banda_x40_80_mm": 110.3,
+    "meia_largura_torso_mm": 150.8
+   },
+   "y1.12": {
+    "z_centro_mm": 104.2,
+    "z_banda_x40_80_mm": 107.2,
+    "meia_largura_torso_mm": 142.1
+   },
+   "y1.14": {
+    "z_centro_mm": 101.3,
+    "z_banda_x40_80_mm": 103.1,
+    "meia_largura_torso_mm": 135.9
+   },
+   "y1.16": {
+    "z_centro_mm": 87.4,
+    "z_banda_x40_80_mm": 92.0,
+    "meia_largura_torso_mm": 114.9
+   },
+   "y1.18": {
+    "z_centro_mm": 83.8,
+    "z_banda_x40_80_mm": 83.8,
+    "meia_largura_torso_mm": 104.8
+   },
+   "y1.2": {
+    "z_centro_mm": 79.3,
+    "z_banda_x40_80_mm": 76.7,
+    "meia_largura_torso_mm": 98.5
+   },
+   "y1.22": {
+    "z_centro_mm": 74.7,
+    "z_banda_x40_80_mm": 69.1,
+    "meia_largura_torso_mm": 103.4
+   },
+   "y1.24": {
+    "z_centro_mm": 79.6,
+    "z_banda_x40_80_mm": 80.9,
+    "meia_largura_torso_mm": 113.2
+   },
+   "y1.26": {
+    "z_centro_mm": 83.9,
+    "z_banda_x40_80_mm": 163.4,
+    "meia_largura_torso_mm": 122.8
+   },
+   "apice_peito_mm": [
+    110.13,
+    1330.33,
+    222.48
+   ]
+  },
+  "disp_peito_y_gt_1.24_max_mm": 6.4356,
+  "disp_domo_H14_y_gt_1.24_z_gt_105mm_max_mm": 0.0,
+  "disp_y_gt_1.28_max_mm": 0.0,
+  "vale_disp_max_mm": 14.45,
+  "arco_depois": {
+   "y1.02": {
+    "z_centro_mm": 98.9,
+    "z_banda_x40_80_mm": 107.9,
+    "meia_largura_torso_mm": 198.3
+   },
+   "y1.06": {
+    "z_centro_mm": 99.0,
+    "z_banda_x40_80_mm": 114.4,
+    "meia_largura_torso_mm": 180.2
+   },
+   "y1.1": {
+    "z_centro_mm": 98.9,
+    "z_banda_x40_80_mm": 109.2,
+    "meia_largura_torso_mm": 149.7
+   },
+   "y1.12": {
+    "z_centro_mm": 102.3,
+    "z_banda_x40_80_mm": 105.5,
+    "meia_largura_torso_mm": 140.6
+   },
+   "y1.14": {
+    "z_centro_mm": 100.3,
+    "z_banda_x40_80_mm": 102.1,
+    "meia_largura_torso_mm": 135.0
+   },
+   "y1.16": {
+    "z_centro_mm": 95.0,
+    "z_banda_x40_80_mm": 99.1,
+    "meia_largura_torso_mm": 123.5
+   },
+   "y1.18": {
+    "z_centro_mm": 94.3,
+    "z_banda_x40_80_mm": 94.1,
+    "meia_largura_torso_mm": 116.4
+   },
+   "y1.2": {
+    "z_centro_mm": 91.3,
+    "z_banda_x40_80_mm": 88.6,
+    "meia_largura_torso_mm": 110.5
+   },
+   "y1.22": {
+    "z_centro_mm": 85.8,
+    "z_banda_x40_80_mm": 80.9,
+    "meia_largura_torso_mm": 110.3
+   },
+   "y1.24": {
+    "z_centro_mm": 86.5,
+    "z_banda_x40_80_mm": 86.3,
+    "meia_largura_torso_mm": 114.7
+   },
+   "y1.26": {
+    "z_centro_mm": 87.6,
+    "z_banda_x40_80_mm": 163.4,
+    "meia_largura_torso_mm": 122.9
+   },
+   "apice_peito_mm": [
+    110.13,
+    1330.33,
+    222.48
+   ]
+  },
+  "concavidade": {
+   "queda_centro_y1.14_para_y1.22_mm": 14.5,
+   "queda_centro_y1.18_para_y1.22_mm": 8.5,
+   "pinca_cintura_meia_largura_y1.20_vs_y1.14_mm": 24.5
+  },
+  "gap_corpo_menos_patch_mm": {
+   "max": -0.054,
+   "n_positivo": 0,
+   "n_total": 35,
+   "piso_clearance_mm": 0.14
+  },
+  "patch_verts": 1459,
+  "patch_grade_mm": 1.75,
+  "patch_elipse_mm": [
+   68.0,
+   84.0
+  ],
+  "faces_por_zona": {
+   "fenda": 76,
+   "sombra": 140,
+   "soft": 200,
+   "pele": 2332
+  },
+  "borda_offset_mm": 0.01,
+  "borda_gap_vs_corpo_mm_max": 0.02,
+  "profundidade_centro_vs_base_mm": 6.9,
+  "morph_max_mm": {
+   "corr_torso_titjob": 7.56,
+   "protoV3_volume": 16.13
+  },
+  "sha256": "bfbaf075c9c8f58afc6333153bfe703a612b6da47e7a4b87b18da523a8b3dd55",
+  "bytes": 24360500
+ },
+ "yE": {
+  "src": "uC",
+  "src_sha256": "d9e619578daf62abe3cd954446f8f361a48bdc5b4b2410b33319c8ecbc48bea6",
+  "params": {
+   "dose": 1.15,
+   "depth": 0.009,
+   "hood": 0.0026,
+   "ring": 0.0007,
+   "slit_x": 0.0072,
+   "slit_y": 0.0135,
+   "pinch": 0.2,
+   "vc": 0.42
+  },
+  "nodes": {
+   "body.010#0": {
+    "moved": 265,
+    "max_disp_mm": 13.21,
+    "flips_base": 0
+   },
+   "body.010#3": {
+    "moved": 82,
+    "max_disp_mm": 2.88,
+    "flips_base": 0
+   },
+   "body.011#0": {
+    "moved": 870,
+    "max_disp_mm": 16.6,
+    "flips_base": 0
+   },
+   "dress.001#0": {
+    "moved": 87,
+    "max_disp_mm": 15.39,
+    "flips_base": 0
+   },
+   "dress.001#1": {
+    "moved": 29,
+    "max_disp_mm": 2.19,
+    "flips_base": 0
+   },
+   "dress.001#2": {
+    "moved": 80,
+    "max_disp_mm": 2.2,
+    "flips_base": 0
+   },
+   "panties.001#0": {
+    "moved": 273,
+    "max_disp_mm": 0.72,
+    "flips_base": 0
+   },
+   "body.010_torso#0": {
+    "moved": 53,
+    "max_disp_mm": 7.34,
+    "flips_base": 0
+   },
+   "dress.001_torso#0": {
+    "moved": 818,
+    "max_disp_mm": 16.15,
+    "flips_base": 0
+   },
+   "dress.001_torso#1": {
+    "moved": 97,
+    "max_disp_mm": 9.58,
+    "flips_base": 0
+   },
+   "dress.001_breast_l_x_torso#0": {
+    "moved": 48,
+    "max_disp_mm": 13.22,
+    "flips_base": 0
+   },
+   "dress.001_breast_r_x_torso#0": {
+    "moved": 52,
+    "max_disp_mm": 13.22,
+    "flips_base": 0
+   }
+  },
+  "arco_antes": {
+   "y1.02": {
+    "z_centro_mm": 100.5,
+    "z_banda_x40_80_mm": 109.5,
+    "meia_largura_torso_mm": 198.3
+   },
+   "y1.06": {
+    "z_centro_mm": 100.8,
+    "z_banda_x40_80_mm": 116.2,
+    "meia_largura_torso_mm": 180.2
+   },
+   "y1.1": {
+    "z_centro_mm": 98.8,
+    "z_banda_x40_80_mm": 112.0,
+    "meia_largura_torso_mm": 150.8
+   },
+   "y1.12": {
+    "z_centro_mm": 105.3,
+    "z_banda_x40_80_mm": 109.0,
+    "meia_largura_torso_mm": 142.2
+   },
+   "y1.14": {
+    "z_centro_mm": 103.1,
+    "z_banda_x40_80_mm": 105.2,
+    "meia_largura_torso_mm": 137.7
+   },
+   "y1.16": {
+    "z_centro_mm": 88.9,
+    "z_banda_x40_80_mm": 94.2,
+    "meia_largura_torso_mm": 117.4
+   },
+   "y1.18": {
+    "z_centro_mm": 85.5,
+    "z_banda_x40_80_mm": 85.7,
+    "meia_largura_torso_mm": 106.8
+   },
+   "y1.2": {
+    "z_centro_mm": 80.5,
+    "z_banda_x40_80_mm": 78.1,
+    "meia_largura_torso_mm": 99.7
+   },
+   "y1.22": {
+    "z_centro_mm": 75.1,
+    "z_banda_x40_80_mm": 69.7,
+    "meia_largura_torso_mm": 103.7
+   },
+   "y1.24": {
+    "z_centro_mm": 79.6,
+    "z_banda_x40_80_mm": 80.9,
+    "meia_largura_torso_mm": 113.2
+   },
+   "y1.26": {
+    "z_centro_mm": 83.9,
+    "z_banda_x40_80_mm": 163.4,
+    "meia_largura_torso_mm": 122.8
+   },
+   "apice_peito_mm": [
+    110.13,
+    1330.33,
+    222.48
+   ]
+  },
+  "disp_peito_y_gt_1.24_max_mm": 7.401,
+  "disp_domo_H14_y_gt_1.24_z_gt_105mm_max_mm": 0.0,
+  "disp_y_gt_1.28_max_mm": 0.0,
+  "vale_disp_max_mm": 16.6,
+  "arco_depois": {
+   "y1.02": {
+    "z_centro_mm": 100.6,
+    "z_banda_x40_80_mm": 109.5,
+    "meia_largura_torso_mm": 198.3
+   },
+   "y1.06": {
+    "z_centro_mm": 100.8,
+    "z_banda_x40_80_mm": 116.0,
+    "meia_largura_torso_mm": 180.2
+   },
+   "y1.1": {
+    "z_centro_mm": 97.6,
+    "z_banda_x40_80_mm": 110.8,
+    "meia_largura_torso_mm": 149.5
+   },
+   "y1.12": {
+    "z_centro_mm": 103.1,
+    "z_banda_x40_80_mm": 107.1,
+    "meia_largura_torso_mm": 140.4
+   },
+   "y1.14": {
+    "z_centro_mm": 101.9,
+    "z_banda_x40_80_mm": 104.0,
+    "meia_largura_torso_mm": 136.6
+   },
+   "y1.16": {
+    "z_centro_mm": 97.5,
+    "z_banda_x40_80_mm": 102.1,
+    "meia_largura_torso_mm": 127.2
+   },
+   "y1.18": {
+    "z_centro_mm": 97.5,
+    "z_banda_x40_80_mm": 97.6,
+    "meia_largura_torso_mm": 120.1
+   },
+   "y1.2": {
+    "z_centro_mm": 94.3,
+    "z_banda_x40_80_mm": 91.9,
+    "meia_largura_torso_mm": 113.5
+   },
+   "y1.22": {
+    "z_centro_mm": 87.9,
+    "z_banda_x40_80_mm": 83.3,
+    "meia_largura_torso_mm": 111.5
+   },
+   "y1.24": {
+    "z_centro_mm": 87.6,
+    "z_banda_x40_80_mm": 87.1,
+    "meia_largura_torso_mm": 114.9
+   },
+   "y1.26": {
+    "z_centro_mm": 88.2,
+    "z_banda_x40_80_mm": 163.4,
+    "meia_largura_torso_mm": 122.9
+   },
+   "apice_peito_mm": [
+    110.13,
+    1330.33,
+    222.48
+   ]
+  },
+  "concavidade": {
+   "queda_centro_y1.14_para_y1.22_mm": 14.0,
+   "queda_centro_y1.18_para_y1.22_mm": 9.6,
+   "pinca_cintura_meia_largura_y1.20_vs_y1.14_mm": 23.1
+  },
+  "gap_corpo_menos_patch_mm": {
+   "max": -0.031,
+   "n_positivo": 0,
+   "n_total": 34,
+   "piso_clearance_mm": 0.14
+  },
+  "patch_verts": 1459,
+  "patch_grade_mm": 1.75,
+  "patch_elipse_mm": [
+   68.0,
+   84.0
+  ],
+  "faces_por_zona": {
+   "fenda": 76,
+   "sombra": 148,
+   "soft": 228,
+   "pele": 2296
+  },
+  "borda_offset_mm": 0.01,
+  "borda_gap_vs_corpo_mm_max": 0.02,
+  "profundidade_centro_vs_base_mm": 8.87,
+  "morph_max_mm": {
+   "corr_torso_titjob": 7.56,
+   "protoV3_volume": 16.13
+  },
+  "sha256": "ca3ab0c297c6b6eee76d598a2d78b253ea95830fa9248559f97295e015b2bd5b",
+  "bytes": 24360496
+ }
+}
