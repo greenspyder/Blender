@@ -1,0 +1,15 @@
+{
+ "fontes_sha256": {
+  "v4/RELATORIO.md": "bedd5f64e02152389ccf5ae7ce83318528582cbc375a8eee32b15fb9e468098e",
+  "v4/MANIFESTO.sha256": "d15263ff95c4334e97f41969bab64ca0b740514a7ae76720ee358b3ff4a1edc0",
+  "v4/folha_fusao": "ddba41d5e64415a197ccc60df0227c5621dc632bfd63b8527fa16e113156c7b4",
+  "v4/metricas": "8bc570d84661d98a5959caee5b80594d95594856418bfb69f38daf05773fbfd9",
+  "v4/receita": "dc3b8ac4647b79321c1298ed1a0c52f260be506bde2f5cfc1a1b9a6e271355dd",
+  "v4/checkpoint": "9ed5f5e996bb31a6a12c7f0796cd0b6d9ed3ab5fd0e3d75ea69cb1ea8eb0ded5",
+  "glb_p5": "6151b5898c81626d41579e2bfaa578dcdeb8e7aebd0f8bf1ef5087ea8f0649ba",
+  "dict_base": "368e74b49ce91cbe48c6d73f6dce8fdcec5b526523d36a93d6f0c232828ddebe",
+  "dict_p3long5": "ccb930ad3d86c14dc3c45a9e2516886fda949d8f2b43d3b6c43c1dc4075f911b",
+  "dict_p3long10": "5a5e90e0583091e30516f6b98067ec99c38095cab001f825baf96dd9dd2eda4d"
+ },
+ "coordenacao": "perna-titjob-v4 contato/diamante viva ao nascer (P4 raiz/tor/mix+diamante), nao duplicada nem fonte; delta v5=P5+cauda+quadril-pitch"
+}
