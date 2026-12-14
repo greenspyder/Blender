@@ -1,0 +1,417 @@
+{
+ "H12C_mod_base_puro_vs_H11A_moderado_perfil_base_chestfront": {
+  "max_local": 180,
+  "px_diff_gt12": 126918,
+  "diff_bbox_xyxy": [
+   0,
+   294,
+   719,
+   959
+  ]
+ },
+ "H12C_mod_base_puro_vs_H11A_moderado_perfil_base_front": {
+  "max_local": 180,
+  "px_diff_gt12": 4352,
+  "diff_bbox_xyxy": [
+   277,
+   236,
+   443,
+   379
+  ]
+ },
+ "H12C_mod_base_puro_vs_H11A_moderado_perfil_base_face": {
+  "max_local": 5,
+  "px_diff_gt12": 0,
+  "diff_bbox_xyxy": null
+ },
+ "H12C_mod_base_puro_vs_H11A_moderado_perfil_base_chestsidewide": {
+  "max_local": 214,
+  "px_diff_gt12": 22428,
+  "diff_bbox_xyxy": [
+   357,
+   328,
+   609,
+   959
+  ]
+ },
+ "H12C_mod_base_puro_vs_H11A_moderado_perfil_titjob_front": {
+  "max_local": 52,
+  "px_diff_gt12": 17,
+  "diff_bbox_xyxy": [
+   299,
+   352,
+   408,
+   372
+  ]
+ },
+ "H12C_mod_base_puro_vs_H11A_moderado_perfil_titjob_chestfront": {
+  "max_local": 115,
+  "px_diff_gt12": 2,
+  "diff_bbox_xyxy": [
+   59,
+   603,
+   634,
+   761
+  ]
+ },
+ "H12C_mod_base_puro_vs_H11A_moderado_perfil_titjob_chesttq": {
+  "max_local": 2,
+  "px_diff_gt12": 0,
+  "diff_bbox_xyxy": null
+ },
+ "H12C_mod_base_puro_vs_H11A_moderado_perfil_titjob_chestsidewide": {
+  "max_local": 214,
+  "px_diff_gt12": 7,
+  "diff_bbox_xyxy": [
+   159,
+   517,
+   176,
+   532
+  ]
+ },
+ "H12C_mod_base_puro_vs_H11A_moderado_perfil_titjob_face": {
+  "max_local": 1,
+  "px_diff_gt12": 0,
+  "diff_bbox_xyxy": null
+ },
+ "H12D_forte_base_puro_vs_H11D_underside_arco_base_chestfront": {
+  "max_local": 180,
+  "px_diff_gt12": 136649,
+  "diff_bbox_xyxy": [
+   0,
+   294,
+   719,
+   959
+  ]
+ },
+ "H12D_forte_base_puro_vs_H11D_underside_arco_base_front": {
+  "max_local": 180,
+  "px_diff_gt12": 4623,
+  "diff_bbox_xyxy": [
+   277,
+   236,
+   443,
+   379
+  ]
+ },
+ "H12D_forte_base_puro_vs_H11D_underside_arco_base_face": {
+  "max_local": 2,
+  "px_diff_gt12": 0,
+  "diff_bbox_xyxy": null
+ },
+ "H12D_forte_base_puro_vs_H11D_underside_arco_base_chestsidewide": {
+  "max_local": 214,
+  "px_diff_gt12": 24121,
+  "diff_bbox_xyxy": [
+   357,
+   319,
+   609,
+   959
+  ]
+ },
+ "H12D_forte_base_puro_vs_H11D_underside_arco_titjob_front": {
+  "max_local": 39,
+  "px_diff_gt12": 75,
+  "diff_bbox_xyxy": [
+   299,
+   349,
+   410,
+   375
+  ]
+ },
+ "H12D_forte_base_puro_vs_H11D_underside_arco_titjob_chestfront": {
+  "max_local": 94,
+  "px_diff_gt12": 1,
+  "diff_bbox_xyxy": [
+   132,
+   367,
+   132,
+   367
+  ]
+ },
+ "H12D_forte_base_puro_vs_H11D_underside_arco_titjob_chesttq": {
+  "max_local": 105,
+  "px_diff_gt12": 4,
+  "diff_bbox_xyxy": [
+   31,
+   542,
+   198,
+   629
+  ]
+ },
+ "H12D_forte_base_puro_vs_H11D_underside_arco_titjob_chestsidewide": {
+  "max_local": 214,
+  "px_diff_gt12": 14,
+  "diff_bbox_xyxy": [
+   168,
+   517,
+   187,
+   556
+  ]
+ },
+ "H12D_forte_base_puro_vs_H11D_underside_arco_titjob_face": {
+  "max_local": 1,
+  "px_diff_gt12": 0,
+  "diff_bbox_xyxy": null
+ },
+ "H12A_mod_base_crease_cunha_vs_H11A_moderado_perfil_base_chestfront": {
+  "max_local": 180,
+  "px_diff_gt12": 126918,
+  "diff_bbox_xyxy": [
+   0,
+   294,
+   719,
+   959
+  ]
+ },
+ "H12A_mod_base_crease_cunha_vs_H11A_moderado_perfil_base_front": {
+  "max_local": 180,
+  "px_diff_gt12": 4352,
+  "diff_bbox_xyxy": [
+   277,
+   236,
+   443,
+   379
+  ]
+ },
+ "H12A_mod_base_crease_cunha_vs_H11A_moderado_perfil_base_face": {
+  "max_local": 2,
+  "px_diff_gt12": 0,
+  "diff_bbox_xyxy": null
+ },
+ "H12A_mod_base_crease_cunha_vs_H11A_moderado_perfil_base_chestsidewide": {
+  "max_local": 214,
+  "px_diff_gt12": 22428,
+  "diff_bbox_xyxy": [
+   357,
+   328,
+   609,
+   959
+  ]
+ },
+ "H12A_mod_base_crease_cunha_vs_H11A_moderado_perfil_titjob_front": {
+  "max_local": 214,
+  "px_diff_gt12": 1454,
+  "diff_bbox_xyxy": [
+   274,
+   322,
+   445,
+   489
+  ]
+ },
+ "H12A_mod_base_crease_cunha_vs_H11A_moderado_perfil_titjob_chestfront": {
+  "max_local": 214,
+  "px_diff_gt12": 14197,
+  "diff_bbox_xyxy": [
+   0,
+   399,
+   719,
+   959
+  ]
+ },
+ "H12A_mod_base_crease_cunha_vs_H11A_moderado_perfil_titjob_chesttq": {
+  "max_local": 214,
+  "px_diff_gt12": 7022,
+  "diff_bbox_xyxy": [
+   0,
+   406,
+   608,
+   848
+  ]
+ },
+ "H12A_mod_base_crease_cunha_vs_H11A_moderado_perfil_titjob_chestsidewide": {
+  "max_local": 214,
+  "px_diff_gt12": 9006,
+  "diff_bbox_xyxy": [
+   159,
+   406,
+   711,
+   855
+  ]
+ },
+ "H12A_mod_base_crease_cunha_vs_H11A_moderado_perfil_titjob_face": {
+  "max_local": 1,
+  "px_diff_gt12": 0,
+  "diff_bbox_xyxy": null
+ },
+ "H12B_forte_base_crease_cunha_vs_H11D_underside_arco_base_chestfront": {
+  "max_local": 180,
+  "px_diff_gt12": 136649,
+  "diff_bbox_xyxy": [
+   0,
+   294,
+   719,
+   959
+  ]
+ },
+ "H12B_forte_base_crease_cunha_vs_H11D_underside_arco_base_front": {
+  "max_local": 180,
+  "px_diff_gt12": 4623,
+  "diff_bbox_xyxy": [
+   277,
+   236,
+   443,
+   379
+  ]
+ },
+ "H12B_forte_base_crease_cunha_vs_H11D_underside_arco_base_face": {
+  "max_local": 5,
+  "px_diff_gt12": 0,
+  "diff_bbox_xyxy": null
+ },
+ "H12B_forte_base_crease_cunha_vs_H11D_underside_arco_base_chestsidewide": {
+  "max_local": 214,
+  "px_diff_gt12": 24121,
+  "diff_bbox_xyxy": [
+   357,
+   319,
+   609,
+   959
+  ]
+ },
+ "H12B_forte_base_crease_cunha_vs_H11D_underside_arco_titjob_front": {
+  "max_local": 214,
+  "px_diff_gt12": 1718,
+  "diff_bbox_xyxy": [
+   268,
+   313,
+   455,
+   489
+  ]
+ },
+ "H12B_forte_base_crease_cunha_vs_H11D_underside_arco_titjob_chestfront": {
+  "max_local": 214,
+  "px_diff_gt12": 18182,
+  "diff_bbox_xyxy": [
+   0,
+   350,
+   719,
+   958
+  ]
+ },
+ "H12B_forte_base_crease_cunha_vs_H11D_underside_arco_titjob_chesttq": {
+  "max_local": 214,
+  "px_diff_gt12": 5072,
+  "diff_bbox_xyxy": [
+   0,
+   405,
+   611,
+   843
+  ]
+ },
+ "H12B_forte_base_crease_cunha_vs_H11D_underside_arco_titjob_chestsidewide": {
+  "max_local": 214,
+  "px_diff_gt12": 6506,
+  "diff_bbox_xyxy": [
+   165,
+   398,
+   712,
+   855
+  ]
+ },
+ "H12B_forte_base_crease_cunha_vs_H11D_underside_arco_titjob_face": {
+  "max_local": 1,
+  "px_diff_gt12": 0,
+  "diff_bbox_xyxy": null
+ },
+ "driver_vs_manual8_H12A_base_front": {
+  "max_local": 0,
+  "px_diff_gt12": 0,
+  "diff_bbox_xyxy": null
+ },
+ "driver_vs_manual8_H12A_base_chestfront": {
+  "max_local": 0,
+  "px_diff_gt12": 0,
+  "diff_bbox_xyxy": null
+ },
+ "driver_vs_manual8_H12A_titjob_front": {
+  "max_local": 0,
+  "px_diff_gt12": 0,
+  "diff_bbox_xyxy": null
+ },
+ "driver_vs_manual8_H12A_titjob_chestfront": {
+  "max_local": 0,
+  "px_diff_gt12": 0,
+  "diff_bbox_xyxy": null
+ },
+ "driver_vs_manual8_H12A_blow_front": {
+  "max_local": 0,
+  "px_diff_gt12": 0,
+  "diff_bbox_xyxy": null
+ },
+ "driver_vs_manual8_H12A_blow_chestfront": {
+  "max_local": 0,
+  "px_diff_gt12": 0,
+  "diff_bbox_xyxy": null
+ },
+ "driver_vs_manual8_H12A_cum_front": {
+  "max_local": 0,
+  "px_diff_gt12": 0,
+  "diff_bbox_xyxy": null
+ },
+ "driver_vs_manual8_H12A_cum_chestfront": {
+  "max_local": 0,
+  "px_diff_gt12": 0,
+  "diff_bbox_xyxy": null
+ },
+ "driver_vs_manual8_H12A_amazon_front": {
+  "max_local": 0,
+  "px_diff_gt12": 0,
+  "diff_bbox_xyxy": null
+ },
+ "driver_vs_manual8_H12A_amazon_chestfront": {
+  "max_local": 0,
+  "px_diff_gt12": 0,
+  "diff_bbox_xyxy": null
+ },
+ "driver_vs_manual8_H12A_ass_front": {
+  "max_local": 0,
+  "px_diff_gt12": 0,
+  "diff_bbox_xyxy": null
+ },
+ "driver_vs_manual8_H12A_ass_chestfront": {
+  "max_local": 0,
+  "px_diff_gt12": 0,
+  "diff_bbox_xyxy": null
+ },
+ "driver_vs_manual8_H12A_boner_front": {
+  "max_local": 0,
+  "px_diff_gt12": 0,
+  "diff_bbox_xyxy": null
+ },
+ "driver_vs_manual8_H12A_boner_chestfront": {
+  "max_local": 0,
+  "px_diff_gt12": 0,
+  "diff_bbox_xyxy": null
+ },
+ "driver_vs_manual8_H12A_ride_front": {
+  "max_local": 0,
+  "px_diff_gt12": 0,
+  "diff_bbox_xyxy": null
+ },
+ "driver_vs_manual8_H12A_ride_chestfront": {
+  "max_local": 0,
+  "px_diff_gt12": 0,
+  "diff_bbox_xyxy": null
+ },
+ "diagSemBody010_vs_H12A_titjob_chestfront": {
+  "max_local": 201,
+  "px_diff_gt12": 90064,
+  "diff_bbox_xyxy": [
+   0,
+   0,
+   719,
+   959
+  ]
+ },
+ "diagSemBody010_vs_H12A_titjob_chestside": {
+  "max_local": 201,
+  "px_diff_gt12": 184967,
+  "diff_bbox_xyxy": [
+   233,
+   0,
+   719,
+   959
+  ]
+ }
+}

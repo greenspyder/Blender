@@ -1,0 +1,1358 @@
+{
+ "base": {
+  "H11A_moderado_perfil": {
+   "tips_mm": [
+    [
+     83.5,
+     1322.6,
+     187.9
+    ],
+    [
+     -83.5,
+     1322.6,
+     187.9
+    ]
+   ],
+   "tipdist_mm": 167.0,
+   "vao_z130_mm": 9.1,
+   "largura_z130_mm": 246.8,
+   "vao_z150_mm": 39.9,
+   "largura_z150_mm": 237.6,
+   "pico_z_mm": 183.4,
+   "vale_z_mm": 137.9,
+   "vale_profundidade_mm": 45.5,
+   "perfil_zmax_por_y1240_1420_mm": [
+    80.8,
+    134.8,
+    165.4,
+    177.7,
+    183.4,
+    170.6,
+    155.5,
+    139.7,
+    111.9,
+    98.9
+   ],
+   "perfil_ymin_por_z80_180_mm": [
+    1102.1,
+    1262.7,
+    1267.1,
+    1280.6,
+    1295.8,
+    null
+   ],
+   "prateleira_subida_mm": 33.1,
+   "cap_bbox_mm": [
+    53.5,
+    44.4,
+    48.7
+   ],
+   "cap_zresid_anel_std_mm": 2.5,
+   "cap_ruga": {
+    "face_ang_inner_p95_deg": 83.2,
+    "face_ang_inner_med_deg": 10.7,
+    "tris_nz_neg_inner": 6,
+    "z_resid_anel_std_mm": 2.63,
+    "z_resid_anel_p95abs_mm": 5.87,
+    "lap_inner_med_mm": 0.93,
+    "lap_inner_p95_mm": 2.0
+   },
+   "cap_saia_dist_p10_mm": 5.7,
+   "cap_saia_dist_med_mm": 8.9,
+   "bico_protrusao_sobre_anel_mm": 7.2
+  },
+  "H11D_underside_arco": {
+   "tips_mm": [
+    [
+     83.5,
+     1322.6,
+     187.9
+    ],
+    [
+     -83.5,
+     1322.6,
+     187.9
+    ]
+   ],
+   "tipdist_mm": 167.0,
+   "vao_z130_mm": 9.1,
+   "largura_z130_mm": 246.8,
+   "vao_z150_mm": 39.9,
+   "largura_z150_mm": 237.6,
+   "pico_z_mm": 183.4,
+   "vale_z_mm": 137.9,
+   "vale_profundidade_mm": 45.5,
+   "perfil_zmax_por_y1240_1420_mm": [
+    80.8,
+    134.8,
+    165.4,
+    177.7,
+    183.4,
+    170.6,
+    155.5,
+    139.7,
+    111.9,
+    98.9
+   ],
+   "perfil_ymin_por_z80_180_mm": [
+    1102.1,
+    1262.7,
+    1267.1,
+    1280.6,
+    1295.8,
+    null
+   ],
+   "prateleira_subida_mm": 33.1,
+   "cap_bbox_mm": [
+    53.5,
+    44.4,
+    48.7
+   ],
+   "cap_zresid_anel_std_mm": 2.5,
+   "cap_ruga": {
+    "face_ang_inner_p95_deg": 83.2,
+    "face_ang_inner_med_deg": 10.7,
+    "tris_nz_neg_inner": 6,
+    "z_resid_anel_std_mm": 2.63,
+    "z_resid_anel_p95abs_mm": 5.87,
+    "lap_inner_med_mm": 0.93,
+    "lap_inner_p95_mm": 2.0
+   },
+   "cap_saia_dist_p10_mm": 5.7,
+   "cap_saia_dist_med_mm": 8.9,
+   "bico_protrusao_sobre_anel_mm": 7.2
+  },
+  "H12A_mod_base_crease_cunha": {
+   "tips_mm": [
+    [
+     77.3,
+     1327.0,
+     184.8
+    ],
+    [
+     -77.3,
+     1327.0,
+     184.8
+    ]
+   ],
+   "tipdist_mm": 154.5,
+   "vao_z130_mm": 0.0,
+   "largura_z130_mm": 253.2,
+   "vao_z150_mm": 58.2,
+   "largura_z150_mm": 241.6,
+   "pico_z_mm": 177.9,
+   "vale_z_mm": 138.0,
+   "vale_profundidade_mm": 39.9,
+   "perfil_zmax_por_y1240_1420_mm": [
+    81.4,
+    133.7,
+    157.0,
+    174.0,
+    177.9,
+    172.7,
+    160.7,
+    144.7,
+    113.4,
+    99.2
+   ],
+   "perfil_ymin_por_z80_180_mm": [
+    1102.1,
+    1262.9,
+    1270.0,
+    1283.2,
+    1300.9,
+    null
+   ],
+   "prateleira_subida_mm": 38.0,
+   "cap_bbox_mm": [
+    48.2,
+    34.0,
+    37.4
+   ],
+   "cap_zresid_anel_std_mm": 1.7,
+   "cap_ruga": {
+    "face_ang_inner_p95_deg": 44.7,
+    "face_ang_inner_med_deg": 6.8,
+    "tris_nz_neg_inner": 0,
+    "z_resid_anel_std_mm": 1.69,
+    "z_resid_anel_p95abs_mm": 3.39,
+    "lap_inner_med_mm": 0.47,
+    "lap_inner_p95_mm": 1.54
+   },
+   "cap_saia_dist_p10_mm": 4.4,
+   "cap_saia_dist_med_mm": 6.7,
+   "bico_protrusao_sobre_anel_mm": 8.2
+  },
+  "H12B_forte_base_crease_cunha": {
+   "tips_mm": [
+    [
+     74.1,
+     1329.2,
+     182.7
+    ],
+    [
+     -74.1,
+     1329.2,
+     182.7
+    ]
+   ],
+   "tipdist_mm": 148.3,
+   "vao_z130_mm": 9.0,
+   "largura_z130_mm": 256.7,
+   "vao_z150_mm": 49.4,
+   "largura_z150_mm": 243.5,
+   "pico_z_mm": 176.7,
+   "vale_z_mm": 138.1,
+   "vale_profundidade_mm": 38.6,
+   "perfil_zmax_por_y1240_1420_mm": [
+    81.7,
+    133.6,
+    149.8,
+    165.0,
+    176.7,
+    173.5,
+    163.1,
+    147.2,
+    114.2,
+    99.5
+   ],
+   "perfil_ymin_por_z80_180_mm": [
+    1102.1,
+    1263.1,
+    1270.8,
+    1284.7,
+    1303.3,
+    null
+   ],
+   "prateleira_subida_mm": 40.2,
+   "cap_bbox_mm": [
+    47.5,
+    31.9,
+    31.1
+   ],
+   "cap_zresid_anel_std_mm": 1.94,
+   "cap_ruga": {
+    "face_ang_inner_p95_deg": 37.4,
+    "face_ang_inner_med_deg": 5.9,
+    "tris_nz_neg_inner": 1,
+    "z_resid_anel_std_mm": 1.89,
+    "z_resid_anel_p95abs_mm": 3.68,
+    "lap_inner_med_mm": 0.43,
+    "lap_inner_p95_mm": 1.72
+   },
+   "cap_saia_dist_p10_mm": 4.9,
+   "cap_saia_dist_med_mm": 8.1,
+   "bico_protrusao_sobre_anel_mm": 8.4
+  },
+  "H12C_mod_base_puro": {
+   "tips_mm": [
+    [
+     77.3,
+     1327.0,
+     184.8
+    ],
+    [
+     -77.3,
+     1327.0,
+     184.8
+    ]
+   ],
+   "tipdist_mm": 154.5,
+   "vao_z130_mm": 0.0,
+   "largura_z130_mm": 253.2,
+   "vao_z150_mm": 58.2,
+   "largura_z150_mm": 241.6,
+   "pico_z_mm": 177.9,
+   "vale_z_mm": 138.0,
+   "vale_profundidade_mm": 39.9,
+   "perfil_zmax_por_y1240_1420_mm": [
+    81.4,
+    133.7,
+    157.0,
+    174.0,
+    177.9,
+    172.7,
+    160.7,
+    144.7,
+    113.4,
+    99.2
+   ],
+   "perfil_ymin_por_z80_180_mm": [
+    1102.1,
+    1262.9,
+    1270.0,
+    1283.2,
+    1300.9,
+    null
+   ],
+   "prateleira_subida_mm": 38.0,
+   "cap_bbox_mm": [
+    48.2,
+    34.0,
+    37.4
+   ],
+   "cap_zresid_anel_std_mm": 1.7,
+   "cap_ruga": {
+    "face_ang_inner_p95_deg": 44.7,
+    "face_ang_inner_med_deg": 6.8,
+    "tris_nz_neg_inner": 0,
+    "z_resid_anel_std_mm": 1.69,
+    "z_resid_anel_p95abs_mm": 3.39,
+    "lap_inner_med_mm": 0.47,
+    "lap_inner_p95_mm": 1.54
+   },
+   "cap_saia_dist_p10_mm": 4.4,
+   "cap_saia_dist_med_mm": 6.7,
+   "bico_protrusao_sobre_anel_mm": 8.2
+  },
+  "H12D_forte_base_puro": {
+   "tips_mm": [
+    [
+     74.1,
+     1329.2,
+     182.7
+    ],
+    [
+     -74.1,
+     1329.2,
+     182.7
+    ]
+   ],
+   "tipdist_mm": 148.3,
+   "vao_z130_mm": 9.0,
+   "largura_z130_mm": 256.7,
+   "vao_z150_mm": 49.4,
+   "largura_z150_mm": 243.5,
+   "pico_z_mm": 176.7,
+   "vale_z_mm": 138.1,
+   "vale_profundidade_mm": 38.6,
+   "perfil_zmax_por_y1240_1420_mm": [
+    81.7,
+    133.6,
+    149.8,
+    165.0,
+    176.7,
+    173.5,
+    163.1,
+    147.2,
+    114.2,
+    99.5
+   ],
+   "perfil_ymin_por_z80_180_mm": [
+    1102.1,
+    1263.1,
+    1270.8,
+    1284.7,
+    1303.3,
+    null
+   ],
+   "prateleira_subida_mm": 40.2,
+   "cap_bbox_mm": [
+    47.5,
+    31.9,
+    31.1
+   ],
+   "cap_zresid_anel_std_mm": 1.94,
+   "cap_ruga": {
+    "face_ang_inner_p95_deg": 37.4,
+    "face_ang_inner_med_deg": 5.9,
+    "tris_nz_neg_inner": 1,
+    "z_resid_anel_std_mm": 1.89,
+    "z_resid_anel_p95abs_mm": 3.68,
+    "lap_inner_med_mm": 0.43,
+    "lap_inner_p95_mm": 1.72
+   },
+   "cap_saia_dist_p10_mm": 4.9,
+   "cap_saia_dist_med_mm": 8.1,
+   "bico_protrusao_sobre_anel_mm": 8.4
+  }
+ },
+ "titjob_domo": {
+  "H11A_moderado_perfil": {
+   "tip_distance_mm": 129.4,
+   "tip_L_mm": [
+    64.7,
+    677.4,
+    312.5
+   ],
+   "vao_medial_z250_mm": 2.8,
+   "largura_frontal_z250_mm": 222.2,
+   "vao_medial_z260_mm": 4.5,
+   "largura_frontal_z260_mm": 222.2,
+   "pico_domo_mm": [
+    -83.4,
+    667.1,
+    306.0
+   ],
+   "vale_z_mm": 276.6,
+   "vale_profundidade_mm": 29.4,
+   "cruza_linha_media_frente": 7,
+   "crease_medio_deg": 10.93,
+   "crease_p95_deg": 25.43,
+   "crease_max_deg": 54.05,
+   "body011_xmax_prof_mm": [
+    77.2,
+    79.2,
+    83.8,
+    88.9,
+    94.5,
+    96.0,
+    99.5,
+    104.9,
+    112.3,
+    117.2,
+    114.3,
+    115.4,
+    116.0,
+    114.1,
+    115.7,
+    113.6,
+    105.6,
+    105.4,
+    98.6,
+    null,
+    96.4,
+    95.6,
+    94.6,
+    90.8,
+    84.0,
+    70.5
+   ],
+   "body011_serrilhado_rugosidade_mm": 3.38,
+   "body011_xmax_pico_mm": 117.2,
+   "perfil_zmax_por_y560_760_mm": [
+    129.6,
+    131.9,
+    254.3,
+    284.6,
+    301.1,
+    306.0,
+    300.8,
+    286.6,
+    265.4,
+    209.0
+   ],
+   "perfil_ymin_por_z140_320_mm": [
+    612.3,
+    609.8,
+    610.0,
+    609.4,
+    614.7,
+    615.9,
+    626.7,
+    629.2,
+    null
+   ],
+   "prateleira_ymin_min_mm": 609.4,
+   "prateleira_ymin_frente_z280_320_mm": 629.2,
+   "prateleira_subida_frente_mm": 19.8,
+   "underside_zmax_y560_640_mm": 284.6,
+   "torpedo_pico_sobre_largura260": 1.377
+  },
+  "H11D_underside_arco": {
+   "tip_distance_mm": 126.3,
+   "tip_L_mm": [
+    63.1,
+    675.4,
+    310.1
+   ],
+   "vao_medial_z250_mm": 2.8,
+   "largura_frontal_z250_mm": 243.7,
+   "vao_medial_z260_mm": 2.8,
+   "largura_frontal_z260_mm": 243.4,
+   "pico_domo_mm": [
+    -65.4,
+    673.8,
+    297.0
+   ],
+   "vale_z_mm": 290.1,
+   "vale_profundidade_mm": 6.8,
+   "cruza_linha_media_frente": 19,
+   "crease_medio_deg": 12.1,
+   "crease_p95_deg": 28.53,
+   "crease_max_deg": 52.98,
+   "body011_xmax_prof_mm": [
+    77.2,
+    79.2,
+    83.8,
+    88.9,
+    94.5,
+    97.2,
+    103.3,
+    113.0,
+    117.6,
+    122.7,
+    122.9,
+    126.2,
+    124.5,
+    123.2,
+    118.3,
+    113.7,
+    108.1,
+    105.5,
+    100.6,
+    98.3,
+    96.4,
+    95.6,
+    94.6,
+    90.8,
+    84.0,
+    70.5
+   ],
+   "body011_serrilhado_rugosidade_mm": 2.48,
+   "body011_xmax_pico_mm": 126.2,
+   "perfil_zmax_por_y560_760_mm": [
+    130.2,
+    132.7,
+    247.6,
+    280.0,
+    293.7,
+    297.0,
+    293.9,
+    285.7,
+    285.2,
+    244.0
+   ],
+   "perfil_ymin_por_z140_320_mm": [
+    609.7,
+    606.9,
+    608.3,
+    606.2,
+    614.3,
+    612.2,
+    627.0,
+    627.5,
+    null
+   ],
+   "prateleira_ymin_min_mm": 606.2,
+   "prateleira_ymin_frente_z280_320_mm": 627.5,
+   "prateleira_subida_frente_mm": 21.3,
+   "underside_zmax_y560_640_mm": 281.6,
+   "torpedo_pico_sobre_largura260": 1.22
+  },
+  "H12A_mod_base_crease_cunha": {
+   "tip_distance_mm": 127.4,
+   "tip_L_mm": [
+    63.5,
+    677.6,
+    312.1
+   ],
+   "vao_medial_z250_mm": 2.8,
+   "largura_frontal_z250_mm": 221.0,
+   "vao_medial_z260_mm": 4.5,
+   "largura_frontal_z260_mm": 218.0,
+   "pico_domo_mm": [
+    -82.1,
+    667.7,
+    306.0
+   ],
+   "vale_z_mm": 276.6,
+   "vale_profundidade_mm": 29.4,
+   "cruza_linha_media_frente": 7,
+   "crease_medio_deg": 10.28,
+   "crease_p95_deg": 23.88,
+   "crease_max_deg": 40.42,
+   "body011_xmax_prof_mm": [
+    77.2,
+    79.2,
+    83.8,
+    88.9,
+    94.5,
+    96.0,
+    99.5,
+    104.9,
+    112.3,
+    117.2,
+    114.2,
+    114.0,
+    114.3,
+    113.5,
+    115.7,
+    113.6,
+    105.6,
+    105.4,
+    98.6,
+    null,
+    96.4,
+    95.6,
+    94.6,
+    90.8,
+    84.0,
+    70.5
+   ],
+   "body011_serrilhado_rugosidade_mm": 3.27,
+   "body011_xmax_pico_mm": 117.2,
+   "perfil_zmax_por_y560_760_mm": [
+    129.6,
+    131.9,
+    254.3,
+    284.6,
+    301.3,
+    306.0,
+    299.9,
+    286.3,
+    265.5,
+    208.7
+   ],
+   "perfil_ymin_por_z140_320_mm": [
+    612.3,
+    609.8,
+    610.0,
+    609.4,
+    614.7,
+    615.9,
+    626.7,
+    629.2,
+    null
+   ],
+   "prateleira_ymin_min_mm": 609.4,
+   "prateleira_ymin_frente_z280_320_mm": 629.2,
+   "prateleira_subida_frente_mm": 19.8,
+   "underside_zmax_y560_640_mm": 284.6,
+   "torpedo_pico_sobre_largura260": 1.404
+  },
+  "H12B_forte_base_crease_cunha": {
+   "tip_distance_mm": 126.7,
+   "tip_L_mm": [
+    63.2,
+    675.8,
+    310.7
+   ],
+   "vao_medial_z250_mm": 2.8,
+   "largura_frontal_z250_mm": 242.0,
+   "vao_medial_z260_mm": 2.8,
+   "largura_frontal_z260_mm": 239.4,
+   "pico_domo_mm": [
+    -65.8,
+    674.6,
+    298.5
+   ],
+   "vale_z_mm": 290.1,
+   "vale_profundidade_mm": 8.3,
+   "cruza_linha_media_frente": 19,
+   "crease_medio_deg": 11.47,
+   "crease_p95_deg": 26.84,
+   "crease_max_deg": 49.0,
+   "body011_xmax_prof_mm": [
+    77.2,
+    79.2,
+    83.8,
+    88.9,
+    94.5,
+    97.2,
+    103.3,
+    113.0,
+    117.6,
+    122.7,
+    122.9,
+    125.6,
+    122.3,
+    120.0,
+    116.1,
+    113.7,
+    108.1,
+    105.5,
+    100.6,
+    98.3,
+    96.4,
+    95.6,
+    94.6,
+    90.8,
+    84.0,
+    70.5
+   ],
+   "body011_serrilhado_rugosidade_mm": 2.58,
+   "body011_xmax_pico_mm": 125.6,
+   "perfil_zmax_por_y560_760_mm": [
+    130.2,
+    132.7,
+    247.6,
+    280.0,
+    293.7,
+    298.5,
+    294.2,
+    293.7,
+    283.7,
+    242.6
+   ],
+   "perfil_ymin_por_z140_320_mm": [
+    609.7,
+    606.9,
+    608.3,
+    606.2,
+    614.3,
+    612.2,
+    627.0,
+    627.5,
+    null
+   ],
+   "prateleira_ymin_min_mm": 606.2,
+   "prateleira_ymin_frente_z280_320_mm": 627.5,
+   "prateleira_subida_frente_mm": 21.3,
+   "underside_zmax_y560_640_mm": 281.6,
+   "torpedo_pico_sobre_largura260": 1.247
+  },
+  "H12C_mod_base_puro": {
+   "tip_distance_mm": 129.4,
+   "tip_L_mm": [
+    64.7,
+    677.4,
+    312.5
+   ],
+   "vao_medial_z250_mm": 2.8,
+   "largura_frontal_z250_mm": 222.2,
+   "vao_medial_z260_mm": 4.5,
+   "largura_frontal_z260_mm": 222.2,
+   "pico_domo_mm": [
+    -83.4,
+    667.1,
+    306.0
+   ],
+   "vale_z_mm": 276.6,
+   "vale_profundidade_mm": 29.4,
+   "cruza_linha_media_frente": 7,
+   "crease_medio_deg": 10.93,
+   "crease_p95_deg": 25.43,
+   "crease_max_deg": 54.05,
+   "body011_xmax_prof_mm": [
+    77.2,
+    79.2,
+    83.8,
+    88.9,
+    94.5,
+    96.0,
+    99.5,
+    104.9,
+    112.3,
+    117.2,
+    114.3,
+    115.4,
+    116.0,
+    114.1,
+    115.7,
+    113.6,
+    105.6,
+    105.4,
+    98.6,
+    null,
+    96.4,
+    95.6,
+    94.6,
+    90.8,
+    84.0,
+    70.5
+   ],
+   "body011_serrilhado_rugosidade_mm": 3.38,
+   "body011_xmax_pico_mm": 117.2,
+   "perfil_zmax_por_y560_760_mm": [
+    129.6,
+    131.9,
+    254.3,
+    284.6,
+    301.1,
+    306.0,
+    300.8,
+    286.6,
+    265.4,
+    209.0
+   ],
+   "perfil_ymin_por_z140_320_mm": [
+    612.3,
+    609.8,
+    610.0,
+    609.4,
+    614.7,
+    615.9,
+    626.7,
+    629.2,
+    null
+   ],
+   "prateleira_ymin_min_mm": 609.4,
+   "prateleira_ymin_frente_z280_320_mm": 629.2,
+   "prateleira_subida_frente_mm": 19.8,
+   "underside_zmax_y560_640_mm": 284.6,
+   "torpedo_pico_sobre_largura260": 1.377
+  },
+  "H12D_forte_base_puro": {
+   "tip_distance_mm": 126.3,
+   "tip_L_mm": [
+    63.1,
+    675.4,
+    310.1
+   ],
+   "vao_medial_z250_mm": 2.8,
+   "largura_frontal_z250_mm": 243.7,
+   "vao_medial_z260_mm": 2.8,
+   "largura_frontal_z260_mm": 243.4,
+   "pico_domo_mm": [
+    -65.4,
+    673.8,
+    297.0
+   ],
+   "vale_z_mm": 290.1,
+   "vale_profundidade_mm": 6.8,
+   "cruza_linha_media_frente": 19,
+   "crease_medio_deg": 12.1,
+   "crease_p95_deg": 28.53,
+   "crease_max_deg": 52.98,
+   "body011_xmax_prof_mm": [
+    77.2,
+    79.2,
+    83.8,
+    88.9,
+    94.5,
+    97.2,
+    103.3,
+    113.0,
+    117.6,
+    122.7,
+    122.9,
+    126.2,
+    124.5,
+    123.2,
+    118.3,
+    113.7,
+    108.1,
+    105.5,
+    100.6,
+    98.3,
+    96.4,
+    95.6,
+    94.6,
+    90.8,
+    84.0,
+    70.5
+   ],
+   "body011_serrilhado_rugosidade_mm": 2.48,
+   "body011_xmax_pico_mm": 126.2,
+   "perfil_zmax_por_y560_760_mm": [
+    130.2,
+    132.7,
+    247.6,
+    280.0,
+    293.7,
+    297.0,
+    293.9,
+    285.7,
+    285.2,
+    244.0
+   ],
+   "perfil_ymin_por_z140_320_mm": [
+    609.7,
+    606.9,
+    608.3,
+    606.2,
+    614.3,
+    612.2,
+    627.0,
+    627.5,
+    null
+   ],
+   "prateleira_ymin_min_mm": 606.2,
+   "prateleira_ymin_frente_z280_320_mm": 627.5,
+   "prateleira_subida_frente_mm": 21.3,
+   "underside_zmax_y560_640_mm": 281.6,
+   "torpedo_pico_sobre_largura260": 1.22
+  }
+ },
+ "body010_titjob": {
+  "H11A_moderado_perfil": {
+   "xmax_band_mm": 137.4,
+   "xmax_prof_mm": [
+    91.6,
+    87.3,
+    86.0,
+    87.5,
+    88.1,
+    89.4,
+    91.1,
+    94.5,
+    97.6,
+    104.1,
+    108.2,
+    111.2,
+    111.6,
+    86.9,
+    87.5,
+    88.5,
+    91.0,
+    96.5,
+    99.3,
+    102.0,
+    103.6,
+    104.6
+   ],
+   "serrilhado_rugosidade_mm": 3.97,
+   "perfil_oclusao_pct": 0.5,
+   "exposto_frontal_celulas": 1296,
+   "b010_cruza_media_frente": 0,
+   "b010_z_gt_250_banda": 0,
+   "dist_b010_corpo_med_mm": 12.6,
+   "dist_b010_corpo_p5_mm": 3.9,
+   "b010_dentro_2mm_corpo": 32,
+   "flips_zona": 185,
+   "tris_zona": 12590
+  },
+  "H11D_underside_arco": {
+   "xmax_band_mm": 137.4,
+   "xmax_prof_mm": [
+    83.8,
+    82.9,
+    83.3,
+    84.9,
+    85.6,
+    87.1,
+    89.8,
+    92.3,
+    97.4,
+    104.7,
+    107.9,
+    111.5,
+    113.3,
+    85.0,
+    85.6,
+    85.7,
+    89.8,
+    94.6,
+    98.9,
+    101.0,
+    103.7,
+    104.9
+   ],
+   "serrilhado_rugosidade_mm": 4.3,
+   "perfil_oclusao_pct": 0.0,
+   "exposto_frontal_celulas": 1296,
+   "b010_cruza_media_frente": 0,
+   "b010_z_gt_250_banda": 0,
+   "dist_b010_corpo_med_mm": 13.7,
+   "dist_b010_corpo_p5_mm": 4.0,
+   "b010_dentro_2mm_corpo": 24,
+   "flips_zona": 159,
+   "tris_zona": 12590
+  },
+  "H12A_mod_base_crease_cunha": {
+   "xmax_band_mm": 137.4,
+   "xmax_prof_mm": [
+    86.5,
+    86.1,
+    86.0,
+    87.5,
+    88.1,
+    89.4,
+    91.1,
+    94.5,
+    96.6,
+    102.8,
+    106.8,
+    110.8,
+    111.6,
+    86.0,
+    87.2,
+    88.5,
+    91.0,
+    96.5,
+    99.3,
+    102.0,
+    103.6,
+    104.6
+   ],
+   "serrilhado_rugosidade_mm": 3.92,
+   "perfil_oclusao_pct": 0.0,
+   "exposto_frontal_celulas": 1262,
+   "b010_cruza_media_frente": 0,
+   "b010_z_gt_250_banda": 0,
+   "dist_b010_corpo_med_mm": 13.1,
+   "dist_b010_corpo_p5_mm": 3.8,
+   "b010_dentro_2mm_corpo": 44,
+   "flips_zona": 226,
+   "tris_zona": 12590
+  },
+  "H12B_forte_base_crease_cunha": {
+   "xmax_band_mm": 137.4,
+   "xmax_prof_mm": [
+    83.8,
+    82.9,
+    83.3,
+    84.9,
+    85.6,
+    87.1,
+    89.8,
+    92.3,
+    97.2,
+    104.4,
+    108.8,
+    111.3,
+    113.3,
+    83.7,
+    85.3,
+    85.6,
+    89.8,
+    94.6,
+    98.9,
+    101.0,
+    103.7,
+    104.9
+   ],
+   "serrilhado_rugosidade_mm": 4.45,
+   "perfil_oclusao_pct": 0.0,
+   "exposto_frontal_celulas": 1275,
+   "b010_cruza_media_frente": 0,
+   "b010_z_gt_250_banda": 0,
+   "dist_b010_corpo_med_mm": 13.6,
+   "dist_b010_corpo_p5_mm": 3.9,
+   "b010_dentro_2mm_corpo": 42,
+   "flips_zona": 212,
+   "tris_zona": 12590
+  },
+  "H12C_mod_base_puro": {
+   "xmax_band_mm": 137.4,
+   "xmax_prof_mm": [
+    91.6,
+    87.3,
+    86.0,
+    87.5,
+    88.1,
+    89.4,
+    91.1,
+    94.5,
+    97.6,
+    104.1,
+    108.2,
+    111.2,
+    111.6,
+    86.9,
+    87.5,
+    88.5,
+    91.0,
+    96.5,
+    99.3,
+    102.0,
+    103.6,
+    104.6
+   ],
+   "serrilhado_rugosidade_mm": 3.97,
+   "perfil_oclusao_pct": 0.5,
+   "exposto_frontal_celulas": 1296,
+   "b010_cruza_media_frente": 0,
+   "b010_z_gt_250_banda": 0,
+   "dist_b010_corpo_med_mm": 12.6,
+   "dist_b010_corpo_p5_mm": 3.9,
+   "b010_dentro_2mm_corpo": 32,
+   "flips_zona": 185,
+   "tris_zona": 12590
+  },
+  "H12D_forte_base_puro": {
+   "xmax_band_mm": 137.4,
+   "xmax_prof_mm": [
+    83.8,
+    82.9,
+    83.3,
+    84.9,
+    85.6,
+    87.1,
+    89.8,
+    92.3,
+    97.4,
+    104.7,
+    107.9,
+    111.5,
+    113.3,
+    85.0,
+    85.6,
+    85.7,
+    89.8,
+    94.6,
+    98.9,
+    101.0,
+    103.7,
+    104.9
+   ],
+   "serrilhado_rugosidade_mm": 4.3,
+   "perfil_oclusao_pct": 0.0,
+   "exposto_frontal_celulas": 1296,
+   "b010_cruza_media_frente": 0,
+   "b010_z_gt_250_banda": 0,
+   "dist_b010_corpo_med_mm": 13.7,
+   "dist_b010_corpo_p5_mm": 4.0,
+   "b010_dentro_2mm_corpo": 24,
+   "flips_zona": 159,
+   "tris_zona": 12590
+  }
+ },
+ "disp_vs_fonte_mm": {
+  "H12A_mod_base_crease_cunha": {
+   "base_corpo_max": 9.897,
+   "base_cap_max": 13.38,
+   "titjob_corpo_max": 4.661,
+   "titjob_corpo_med": 0.0,
+   "titjob_cap_max": 2.342,
+   "titjob_body010_max": 11.138,
+   "cabeca_titjob_max": 0.0
+  },
+  "H12C_mod_base_puro": {
+   "base_corpo_max": 9.897,
+   "base_cap_max": 13.38,
+   "titjob_corpo_max": 0.0,
+   "titjob_corpo_med": 0.0,
+   "titjob_cap_max": 0.0,
+   "titjob_body010_max": 0.0,
+   "cabeca_titjob_max": 0.0
+  },
+  "H12B_forte_base_crease_cunha": {
+   "base_corpo_max": 14.313,
+   "base_cap_max": 18.987,
+   "titjob_corpo_max": 8.992,
+   "titjob_corpo_med": 0.0,
+   "titjob_cap_max": 3.227,
+   "titjob_body010_max": 11.056,
+   "cabeca_titjob_max": 0.0
+  },
+  "H12D_forte_base_puro": {
+   "base_corpo_max": 14.313,
+   "base_cap_max": 18.987,
+   "titjob_corpo_max": 0.0,
+   "titjob_corpo_med": 0.0,
+   "titjob_cap_max": 0.0,
+   "titjob_body010_max": 0.0,
+   "cabeca_titjob_max": 0.0
+  }
+ },
+ "driver_8poses_tipdist": {
+  "H11A_moderado_perfil": {
+   "base": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 167.0
+   },
+   "ride": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 166.9
+   },
+   "amazon": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 167.0
+   },
+   "blow": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 232.7
+   },
+   "boner": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 167.0
+   },
+   "ass": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 167.4
+   },
+   "cum": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 219.4
+   },
+   "titjob": {
+    "helper_w_driver": 1.0,
+    "tipdist_mm": 129.4
+   }
+  },
+  "H11D_underside_arco": {
+   "base": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 167.0
+   },
+   "ride": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 166.9
+   },
+   "amazon": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 167.0
+   },
+   "blow": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 232.7
+   },
+   "boner": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 167.0
+   },
+   "ass": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 167.4
+   },
+   "cum": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 219.4
+   },
+   "titjob": {
+    "helper_w_driver": 1.0,
+    "tipdist_mm": 126.3
+   }
+  },
+  "H12A_mod_base_crease_cunha": {
+   "base": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 154.5
+   },
+   "ride": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 154.4
+   },
+   "amazon": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 154.5
+   },
+   "blow": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 218.0
+   },
+   "boner": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 154.5
+   },
+   "ass": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 154.9
+   },
+   "cum": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 204.1
+   },
+   "titjob": {
+    "helper_w_driver": 1.0,
+    "tipdist_mm": 127.4
+   }
+  },
+  "H12B_forte_base_crease_cunha": {
+   "base": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 148.3
+   },
+   "ride": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 148.2
+   },
+   "amazon": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 148.3
+   },
+   "blow": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 210.7
+   },
+   "boner": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 148.3
+   },
+   "ass": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 148.7
+   },
+   "cum": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 196.3
+   },
+   "titjob": {
+    "helper_w_driver": 1.0,
+    "tipdist_mm": 126.7
+   }
+  },
+  "H12C_mod_base_puro": {
+   "base": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 154.5
+   },
+   "ride": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 154.4
+   },
+   "amazon": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 154.5
+   },
+   "blow": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 218.0
+   },
+   "boner": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 154.5
+   },
+   "ass": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 154.9
+   },
+   "cum": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 204.1
+   },
+   "titjob": {
+    "helper_w_driver": 1.0,
+    "tipdist_mm": 129.4
+   }
+  },
+  "H12D_forte_base_puro": {
+   "base": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 148.3
+   },
+   "ride": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 148.2
+   },
+   "amazon": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 148.3
+   },
+   "blow": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 210.7
+   },
+   "boner": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 148.3
+   },
+   "ass": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 148.7
+   },
+   "cum": {
+    "helper_w_driver": 0.0,
+    "tipdist_mm": 196.3
+   },
+   "titjob": {
+    "helper_w_driver": 1.0,
+    "tipdist_mm": 126.3
+   }
+  }
+ },
+ "custo": {
+  "H11A_moderado_perfil": {
+   "glb_bytes": 14110168,
+   "accessors_orfaos": 0,
+   "bufferViews_orfaos": 0
+  },
+  "H11D_underside_arco": {
+   "glb_bytes": 14110488,
+   "accessors_orfaos": 0,
+   "bufferViews_orfaos": 0
+  },
+  "H12A_mod_base_crease_cunha": {
+   "glb_bytes": 14122000,
+   "accessors_orfaos": 0,
+   "bufferViews_orfaos": 0
+  },
+  "H12B_forte_base_crease_cunha": {
+   "glb_bytes": 14122452,
+   "accessors_orfaos": 0,
+   "bufferViews_orfaos": 0
+  },
+  "H12C_mod_base_puro": {
+   "glb_bytes": 14122008,
+   "accessors_orfaos": 0,
+   "bufferViews_orfaos": 0
+  },
+  "H12D_forte_base_puro": {
+   "glb_bytes": 14122448,
+   "accessors_orfaos": 0,
+   "bufferViews_orfaos": 0
+  }
+ }
+}

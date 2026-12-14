@@ -1,0 +1,692 @@
+{
+ "scratch": "helper-domo-h12-2026-12-14",
+ "arquivos": [
+  {
+   "path": "RELATORIO_H12.md",
+   "bytes": 11295,
+   "sha256": "947f42f24f676a352a285ba2d29cebeae8435ecda575f80dada6f77123770efb"
+  },
+  {
+   "path": "cache_posed.py",
+   "bytes": 1589,
+   "sha256": "49a88b6394e42cb5c7cb5b9abab00b6db962aad7faaf21dbc2bb28ce80bc6aaf"
+  },
+  {
+   "path": "comparador_max_local.json",
+   "bytes": 7964,
+   "sha256": "c54934c5efeaf79de755673d3bf2d6daceedaf037fea65cae7f343e9b9144a71"
+  },
+  {
+   "path": "explore.py",
+   "bytes": 431,
+   "sha256": "6cf2f2becafaaa0b3624f4d8eb09b09e3626e5109d63ab248408702e0ab154b4"
+  },
+  {
+   "path": "explore2.py",
+   "bytes": 4473,
+   "sha256": "0705ca099f489bca5f7866e2f16edcafe142b545e8e1c5e184523db4373909f5"
+  },
+  {
+   "path": "explore3.py",
+   "bytes": 6048,
+   "sha256": "e88da5eb0ccc0fd5a6d089b9037e6530ea553a60315c6422d11624236bbf3fce"
+  },
+  {
+   "path": "explore_wedge.py",
+   "bytes": 8832,
+   "sha256": "52408486ac439a3b2db68e686e2effb6d010a9860bde0aebed735d48297c227d"
+  },
+  {
+   "path": "gerar_h12.py",
+   "bytes": 16770,
+   "sha256": "3531c413dd60255bfd708f074323710bcfbb108073445f1cf496c6bdace1e89d"
+  },
+  {
+   "path": "h12_report.json",
+   "bytes": 15766,
+   "sha256": "6c24fb01e92b3ca7cec96a14dbbfc9b4b7126124572934a462441bd218a865b1"
+  },
+  {
+   "path": "helper_common.py",
+   "bytes": 4092,
+   "sha256": "1c338f1cc67c4024fe3d24e8f9bfb1743395ad970f26caa70428e80f851acd09"
+  },
+  {
+   "path": "hibana_H12A_mod_base_crease_cunha.glb",
+   "bytes": 14122000,
+   "sha256": "3d3f9919ad9c33ffa4d72430cc32d88908c54a8edbb8c5d92a7ac9baee70435e"
+  },
+  {
+   "path": "hibana_H12B_forte_base_crease_cunha.glb",
+   "bytes": 14122452,
+   "sha256": "f91ba858f5a328e0d2fd7df66f24fb179f5d240f1b5ab04351e43c4998eb23fc"
+  },
+  {
+   "path": "hibana_H12C_mod_base_puro.glb",
+   "bytes": 14122008,
+   "sha256": "6423f32f9f53d2f82165df3965535f35e115562d8193d567fe7d22fc0a24c647"
+  },
+  {
+   "path": "hibana_H12D_forte_base_puro.glb",
+   "bytes": 14122448,
+   "sha256": "907993292a83caa30a5f733f7054bf9af2b53a76bae28d72a0538507a3e4e155"
+  },
+  {
+   "path": "make_sheet.py",
+   "bytes": 9053,
+   "sha256": "3c5d66e5649fe133818b35a6518d87ca065feb47467020e6427d9617c66384db"
+  },
+  {
+   "path": "medicoes_h12.json",
+   "bytes": 23903,
+   "sha256": "096922e2929ebba552c50977ce68583a004a02c7fce200e27b313f8f6539f872"
+  },
+  {
+   "path": "medir_h12.py",
+   "bytes": 8186,
+   "sha256": "760832b76ef3006b3c8084b0230932187f47ad5f1a27e8d902ed0a1507209f14"
+  },
+  {
+   "path": "run_godot.sh",
+   "bytes": 1255,
+   "sha256": "3d6954d798fa7e428ce11aae7a2cc29991edff091db50b52b0c539e4d0471601"
+  },
+  {
+   "path": "logs/fila_nota.txt",
+   "bytes": 104,
+   "sha256": "5a120e81c865aa062dab023f49249eec475e92910350d970e80252ac0b06eef1"
+  },
+  {
+   "path": "logs/gerar.log",
+   "bytes": 4450,
+   "sha256": "93e2c13d837a496f45ed8815b783640699057363ac919bf8d0360c41fcc89d6a"
+  },
+  {
+   "path": "logs/import.log",
+   "bytes": 3775,
+   "sha256": "2f97be7d03316e3b8c61243375dc31d1476a7d2f81fa6254c614e4e431052b67"
+  },
+  {
+   "path": "logs/medir.log",
+   "bytes": 5240,
+   "sha256": "2351cd7b7cdee825ddb93633f018f36f834fbf3bf78d0341a8f471c6ee63a5f8"
+  },
+  {
+   "path": "logs/render.log",
+   "bytes": 29536,
+   "sha256": "3b77ae12f408a12fe93f9d1ecfbffb4a0809ad4ba38b448e375877a072628bbb"
+  },
+  {
+   "path": "logs/run_godot.log",
+   "bytes": 11326,
+   "sha256": "f70d9cd13c741987a5ebee4f18654d19fc82acc58dd13e8f40a8d5d99ce15ebd"
+  },
+  {
+   "path": "logs/sheet.log",
+   "bytes": 7192,
+   "sha256": "10d5df488333afd85eeaa3e842c7ac17578c27617e1521be15eaa481efdc7385"
+  },
+  {
+   "path": "proj/driver_table_prateleira.json",
+   "bytes": 9520,
+   "sha256": "dce513d13489a973a683c386e13eb85aeff25536c9250b4168fa94c61996a06e"
+  },
+  {
+   "path": "proj/project.godot",
+   "bytes": 270,
+   "sha256": "853a2dba353cce5d0df487951a53b542ee6b43330555aab125a31a2acb6dddd9"
+  },
+  {
+   "path": "proj/render_h12.gd",
+   "bytes": 9452,
+   "sha256": "9fb4d6d2c7274fed8495f0860417491149b61ba7b38f68e640e335b0e4f969d4"
+  },
+  {
+   "path": "proj/dicts_reparent_ISO/amazon.json",
+   "bytes": 135439,
+   "sha256": "1f7c727a4eb157666b118c0b85c088e4c028b5f66ec3c61fc1a34dd04873cd89"
+  },
+  {
+   "path": "proj/dicts_reparent_ISO/ass.json",
+   "bytes": 133973,
+   "sha256": "4ca74fb7feea26dfc85e27909a1b47a085a0b7d52d3817b368afe00cad82059a"
+  },
+  {
+   "path": "proj/dicts_reparent_ISO/base.json",
+   "bytes": 121673,
+   "sha256": "88530f2885b2fa7b057e5ee0112c1703e1988ee9a5d1be3ddd7d1059736d7510"
+  },
+  {
+   "path": "proj/dicts_reparent_ISO/blow.json",
+   "bytes": 134500,
+   "sha256": "59ed254cee612163d12dd63b80e82f8661d8d11946dc3c8fdeb60aec83c3f810"
+  },
+  {
+   "path": "proj/dicts_reparent_ISO/boner.json",
+   "bytes": 130244,
+   "sha256": "7812406b08974de8c69673437ffa93863b69a591bc316b02e408a58dd472ddb6"
+  },
+  {
+   "path": "proj/dicts_reparent_ISO/cum.json",
+   "bytes": 134453,
+   "sha256": "84e3766f8b01efa9521d6d1c3fc0add624ce74ee3494d697efe0332284ad3a3d"
+  },
+  {
+   "path": "proj/dicts_reparent_ISO/ride.json",
+   "bytes": 129579,
+   "sha256": "2a1c54bfcd097e12381dee825e8dc361f4775dcced6e70f794f0d9b4896594b8"
+  },
+  {
+   "path": "proj/dicts_reparent_ISO/titjob.json",
+   "bytes": 135077,
+   "sha256": "c4864baa561220a23670a0b2363a5ff0e26c606d5f229ee5b3665d2d675f3c28"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_amazon_chestfront_driver_semroupa.png",
+   "bytes": 149376,
+   "sha256": "99931ea506d417c0fd887df1c023e48ab444cf8f0eb81ca3d4b0926f4514e9df"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_amazon_chestfront_manual8_semroupa.png",
+   "bytes": 149376,
+   "sha256": "99931ea506d417c0fd887df1c023e48ab444cf8f0eb81ca3d4b0926f4514e9df"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_amazon_front_driver_semroupa.png",
+   "bytes": 145221,
+   "sha256": "6e228e316355035efce512605851828f0f5316c6f154ad0bbd44a683aee7ab17"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_amazon_front_manual8_semroupa.png",
+   "bytes": 145221,
+   "sha256": "6e228e316355035efce512605851828f0f5316c6f154ad0bbd44a683aee7ab17"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_ass_chestfront_driver_semroupa.png",
+   "bytes": 282376,
+   "sha256": "507e7c5066e1fad0c7805cb2bee77dd4507dc530c4d7f60b96cbab47d7c697a3"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_ass_chestfront_manual8_semroupa.png",
+   "bytes": 282376,
+   "sha256": "507e7c5066e1fad0c7805cb2bee77dd4507dc530c4d7f60b96cbab47d7c697a3"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_ass_front_driver_semroupa.png",
+   "bytes": 186550,
+   "sha256": "b1583958356e573392c7dab4f9a77b9b6afc5f199c8633884725f2e9bf5447a6"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_ass_front_manual8_semroupa.png",
+   "bytes": 186550,
+   "sha256": "b1583958356e573392c7dab4f9a77b9b6afc5f199c8633884725f2e9bf5447a6"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_base_chestfront_driver_semroupa.png",
+   "bytes": 256719,
+   "sha256": "c51498abd00b0e6bb7bc75fd5928faa7d6c826af3ef1b5ad603ffed5137df246"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_base_chestfront_manual8_semroupa.png",
+   "bytes": 256719,
+   "sha256": "c51498abd00b0e6bb7bc75fd5928faa7d6c826af3ef1b5ad603ffed5137df246"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_base_chestfront_semroupa.png",
+   "bytes": 256719,
+   "sha256": "c51498abd00b0e6bb7bc75fd5928faa7d6c826af3ef1b5ad603ffed5137df246"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_base_chestprof45_semroupa.png",
+   "bytes": 240595,
+   "sha256": "44d6ae477a680b84e01a36e7503033644f2cb30b8ef723b40d653c20229fd2ce"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_base_chestside_semroupa.png",
+   "bytes": 124429,
+   "sha256": "ddf8370550853202faabba7c761adcb2ba1e4f0a170d4f768eb517722731f893"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_base_chestsidewide_semroupa.png",
+   "bytes": 126756,
+   "sha256": "dd582c50d01f2b1ab7f01c9848a4ec2b7a37f9b474f311810fa8e1dcc67ddede"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_base_chesttq_semroupa.png",
+   "bytes": 257508,
+   "sha256": "b01120f4100d40da2f6e2eb1d4929207dbebb866058661898288948598bc7a0f"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_base_face_semroupa.png",
+   "bytes": 238779,
+   "sha256": "3bdc6897ac2c440c1f0226ebe2ece387ac0dc279bd21cf1dd2d02475da7a2b51"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_base_front_driver_semroupa.png",
+   "bytes": 126706,
+   "sha256": "6fceba05f753ea5a724f6df39b1f5a0928f7f2df328ed51cd4f805b619a30659"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_base_front_manual8_semroupa.png",
+   "bytes": 126706,
+   "sha256": "6fceba05f753ea5a724f6df39b1f5a0928f7f2df328ed51cd4f805b619a30659"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_base_front_semroupa.png",
+   "bytes": 126706,
+   "sha256": "6fceba05f753ea5a724f6df39b1f5a0928f7f2df328ed51cd4f805b619a30659"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_base_side_semroupa.png",
+   "bytes": 76647,
+   "sha256": "39ef022efd42b5b0158a7761773db38be7dba875d516e414d553a739e4d19161"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_blow_chestfront_driver_semroupa.png",
+   "bytes": 128209,
+   "sha256": "13e15adf81671d702489b010b0984e01024b6a7e2ba7d45eb9c7481feafbc5d9"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_blow_chestfront_manual8_semroupa.png",
+   "bytes": 128209,
+   "sha256": "13e15adf81671d702489b010b0984e01024b6a7e2ba7d45eb9c7481feafbc5d9"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_blow_front_driver_semroupa.png",
+   "bytes": 128643,
+   "sha256": "ca9ce7e63520ab197f10e8889a35f3a5b297f778338166e3aa6424f31dab09fb"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_blow_front_manual8_semroupa.png",
+   "bytes": 128643,
+   "sha256": "ca9ce7e63520ab197f10e8889a35f3a5b297f778338166e3aa6424f31dab09fb"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_boner_chestfront_driver_semroupa.png",
+   "bytes": 170067,
+   "sha256": "abe229f011db0b5702fda61d69dfb1776920c21f59b4cd152411a20ba32fd3e2"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_boner_chestfront_manual8_semroupa.png",
+   "bytes": 170067,
+   "sha256": "abe229f011db0b5702fda61d69dfb1776920c21f59b4cd152411a20ba32fd3e2"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_boner_front_driver_semroupa.png",
+   "bytes": 192215,
+   "sha256": "ffb52e73e7abc40b3336b4612251112661e2d4c528f5751719bbcdd614353323"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_boner_front_manual8_semroupa.png",
+   "bytes": 192215,
+   "sha256": "ffb52e73e7abc40b3336b4612251112661e2d4c528f5751719bbcdd614353323"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_cum_chestfront_driver_semroupa.png",
+   "bytes": 204038,
+   "sha256": "946358af295cacd143fdadd5b36414934e7ef9009ea868b922a2b7237725651d"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_cum_chestfront_manual8_semroupa.png",
+   "bytes": 204038,
+   "sha256": "946358af295cacd143fdadd5b36414934e7ef9009ea868b922a2b7237725651d"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_cum_front_driver_semroupa.png",
+   "bytes": 153655,
+   "sha256": "22a9ae069ba251aab0264446349510a4a19adcba413020ab53e085cb8a7ea04c"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_cum_front_manual8_semroupa.png",
+   "bytes": 153655,
+   "sha256": "22a9ae069ba251aab0264446349510a4a19adcba413020ab53e085cb8a7ea04c"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_ride_chestfront_driver_semroupa.png",
+   "bytes": 184234,
+   "sha256": "8898877c0f5e18f23cd1444761d5c5e7cd8822f85d17fd0666781f219b421358"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_ride_chestfront_manual8_semroupa.png",
+   "bytes": 184234,
+   "sha256": "8898877c0f5e18f23cd1444761d5c5e7cd8822f85d17fd0666781f219b421358"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_ride_front_driver_semroupa.png",
+   "bytes": 204020,
+   "sha256": "0a6a15b97c805e83bfe73e97db8d33b73494ff127f1977e36cc45f67d7acfe28"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_ride_front_manual8_semroupa.png",
+   "bytes": 204020,
+   "sha256": "0a6a15b97c805e83bfe73e97db8d33b73494ff127f1977e36cc45f67d7acfe28"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_titjob_chestfront_DIAGsemBody010.png",
+   "bytes": 229223,
+   "sha256": "3699ddad626644384fcd1e2bfec71ed91ca0570a0bea5785a77148445870c57a"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_titjob_chestfront_driver_semroupa.png",
+   "bytes": 249967,
+   "sha256": "38e9438206cbe09961016662823e98bf5a1f07afbafc81989f68d4331ebdab31"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_titjob_chestfront_manual8_semroupa.png",
+   "bytes": 249967,
+   "sha256": "38e9438206cbe09961016662823e98bf5a1f07afbafc81989f68d4331ebdab31"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_titjob_chestfront_semroupa.png",
+   "bytes": 249967,
+   "sha256": "38e9438206cbe09961016662823e98bf5a1f07afbafc81989f68d4331ebdab31"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_titjob_chestprof45_semroupa.png",
+   "bytes": 258884,
+   "sha256": "5c92a02be73aa7e418edec01cadf9d7cd7395ff4498a38c9eb82b5fca552add1"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_titjob_chestside_DIAGsemBody010.png",
+   "bytes": 200615,
+   "sha256": "bf3e9025651c8f5301262328e2c6e7e0802e0c39416a42d73b191e395dbfc7e4"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_titjob_chestside_semroupa.png",
+   "bytes": 206386,
+   "sha256": "f09876943f34f3114e67d0dbdc4c8538a56cda2e011a7da0c8543d52e939d424"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_titjob_chestsidewide_semroupa.png",
+   "bytes": 174126,
+   "sha256": "049b259faf72de5b5bbe5233495aa094015213cec6b7ad7a8b8e1be5e59d0483"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_titjob_chesttq_semroupa.png",
+   "bytes": 266274,
+   "sha256": "bdb46d27651b29d3349e5644fca75c0c94c7e4774a7ed8ffc1700a54bcc8558e"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_titjob_face_semroupa.png",
+   "bytes": 228313,
+   "sha256": "133bf4a9e39822c24e2c317ca164ac2d7c7ff8de336922d6c5d54e0aebf81ae8"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_titjob_front_driver_semroupa.png",
+   "bytes": 149072,
+   "sha256": "f662278ead70a8520e979b0efda95005c61df246ddd5e62278b5ecb2019ebedd"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_titjob_front_manual8_semroupa.png",
+   "bytes": 149072,
+   "sha256": "f662278ead70a8520e979b0efda95005c61df246ddd5e62278b5ecb2019ebedd"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_titjob_front_semroupa.png",
+   "bytes": 149072,
+   "sha256": "f662278ead70a8520e979b0efda95005c61df246ddd5e62278b5ecb2019ebedd"
+  },
+  {
+   "path": "renders/H12A_mod_base_crease_cunha_titjob_side_semroupa.png",
+   "bytes": 151856,
+   "sha256": "48968b4e90c437553ec85fbb0ddb337680bc6c830bbce569b72260943a6034eb"
+  },
+  {
+   "path": "renders/H12B_forte_base_crease_cunha_base_chestfront_semroupa.png",
+   "bytes": 256766,
+   "sha256": "1991ed15fa264dbf45d3df5dae39209125af32753e5909f3d0e08e8e10d662bb"
+  },
+  {
+   "path": "renders/H12B_forte_base_crease_cunha_base_chestprof45_semroupa.png",
+   "bytes": 240474,
+   "sha256": "512a0fd2a977086d12d755b6fa5e94d3502cc13d30171fcc4f773833f863ffd7"
+  },
+  {
+   "path": "renders/H12B_forte_base_crease_cunha_base_chestside_semroupa.png",
+   "bytes": 124913,
+   "sha256": "46dce9ee8cf2a5b16e7970a2abb32e814e1d267c4750884a19f3142adce7fdb1"
+  },
+  {
+   "path": "renders/H12B_forte_base_crease_cunha_base_chestsidewide_semroupa.png",
+   "bytes": 126803,
+   "sha256": "d033d855eefdac410ffe2ddd1e1b71ea8b636578afcfb9e6c06f14b391da3212"
+  },
+  {
+   "path": "renders/H12B_forte_base_crease_cunha_base_chesttq_semroupa.png",
+   "bytes": 257501,
+   "sha256": "e8a278eaa0cac4b9e30bc8cc557f57fd11db685db8bf5bbd3b3d39f849247bd1"
+  },
+  {
+   "path": "renders/H12B_forte_base_crease_cunha_base_face_semroupa.png",
+   "bytes": 238795,
+   "sha256": "8a83e8f4272e0b054b1570c9f24573ed365e6a51ce5fa9a030e173cff394a824"
+  },
+  {
+   "path": "renders/H12B_forte_base_crease_cunha_base_front_semroupa.png",
+   "bytes": 126688,
+   "sha256": "f2210cc95f626ebdec43e56cdab5c5b2dbcb6415e10b0f8145983fa0e696ac53"
+  },
+  {
+   "path": "renders/H12B_forte_base_crease_cunha_base_side_semroupa.png",
+   "bytes": 76675,
+   "sha256": "b6b3bc0a623cf9dde379260e3f7f23628a85761e1c55e43266c4f4487bab19fe"
+  },
+  {
+   "path": "renders/H12B_forte_base_crease_cunha_titjob_chestfront_semroupa.png",
+   "bytes": 251558,
+   "sha256": "8f9cb3396bb1d9d8d5803a40c3a06cb482c605ad2a615cba2091bb281e3110ba"
+  },
+  {
+   "path": "renders/H12B_forte_base_crease_cunha_titjob_chestprof45_semroupa.png",
+   "bytes": 268794,
+   "sha256": "263e6c2680d0b2be14a0cf4ae0fae63cadcce88226df09bc0ebe3ecd3c59c1f8"
+  },
+  {
+   "path": "renders/H12B_forte_base_crease_cunha_titjob_chestside_semroupa.png",
+   "bytes": 208979,
+   "sha256": "ffa3e41ad2289f062b2ce4c199a7b684b09ce986e9021db02b11e9b9414682b1"
+  },
+  {
+   "path": "renders/H12B_forte_base_crease_cunha_titjob_chestsidewide_semroupa.png",
+   "bytes": 175871,
+   "sha256": "38d36265c714ce1ea83551d3d90f08cb946fa4e2f36a36893c16a35e7ba3a03e"
+  },
+  {
+   "path": "renders/H12B_forte_base_crease_cunha_titjob_chesttq_semroupa.png",
+   "bytes": 274850,
+   "sha256": "d9c8675d8ac59ea7206443ab0e6fca630c147a53a89ec23b3fba0b8b8d004905"
+  },
+  {
+   "path": "renders/H12B_forte_base_crease_cunha_titjob_face_semroupa.png",
+   "bytes": 228069,
+   "sha256": "7481cc026eb4d8993636e4ee296efbda484e8768a133d02e411195a6575aa72f"
+  },
+  {
+   "path": "renders/H12B_forte_base_crease_cunha_titjob_front_semroupa.png",
+   "bytes": 149480,
+   "sha256": "a576075399f2cb35f11a8630b8bac4d57ae3dd0a0df9982d13d67ea0b42fe5e8"
+  },
+  {
+   "path": "renders/H12B_forte_base_crease_cunha_titjob_side_semroupa.png",
+   "bytes": 152287,
+   "sha256": "71e01e4fb4d4c684999049a41e9e6027c4492ee43e4ec440da4cbabec1a193d6"
+  },
+  {
+   "path": "renders/H12C_mod_base_puro_base_chestfront_semroupa.png",
+   "bytes": 256719,
+   "sha256": "c51498abd00b0e6bb7bc75fd5928faa7d6c826af3ef1b5ad603ffed5137df246"
+  },
+  {
+   "path": "renders/H12C_mod_base_puro_base_chestprof45_semroupa.png",
+   "bytes": 240595,
+   "sha256": "44d6ae477a680b84e01a36e7503033644f2cb30b8ef723b40d653c20229fd2ce"
+  },
+  {
+   "path": "renders/H12C_mod_base_puro_base_chestside_semroupa.png",
+   "bytes": 124429,
+   "sha256": "ddf8370550853202faabba7c761adcb2ba1e4f0a170d4f768eb517722731f893"
+  },
+  {
+   "path": "renders/H12C_mod_base_puro_base_chestsidewide_semroupa.png",
+   "bytes": 126756,
+   "sha256": "dd582c50d01f2b1ab7f01c9848a4ec2b7a37f9b474f311810fa8e1dcc67ddede"
+  },
+  {
+   "path": "renders/H12C_mod_base_puro_base_chesttq_semroupa.png",
+   "bytes": 257485,
+   "sha256": "57f6da6b82d046d20806e2bde33d733f6de720ba8a00c5d6777a37a1d37ea0b5"
+  },
+  {
+   "path": "renders/H12C_mod_base_puro_base_face_semroupa.png",
+   "bytes": 238782,
+   "sha256": "7807ed40498898bf4d61d5552fb1233eedd5a1ba2d272597d8041686fabab7c3"
+  },
+  {
+   "path": "renders/H12C_mod_base_puro_base_front_semroupa.png",
+   "bytes": 126706,
+   "sha256": "6fceba05f753ea5a724f6df39b1f5a0928f7f2df328ed51cd4f805b619a30659"
+  },
+  {
+   "path": "renders/H12C_mod_base_puro_base_side_semroupa.png",
+   "bytes": 76647,
+   "sha256": "39ef022efd42b5b0158a7761773db38be7dba875d516e414d553a739e4d19161"
+  },
+  {
+   "path": "renders/H12C_mod_base_puro_titjob_chestfront_semroupa.png",
+   "bytes": 250290,
+   "sha256": "268a94eec837f0120656cfc230d7fd5f29936a4f2277e161a75d7131832a377e"
+  },
+  {
+   "path": "renders/H12C_mod_base_puro_titjob_chestprof45_semroupa.png",
+   "bytes": 257280,
+   "sha256": "e0591989e9aa9d6f5e479d886dae4f62ade35928d09427ed1e969c53bc2c54dc"
+  },
+  {
+   "path": "renders/H12C_mod_base_puro_titjob_chestside_semroupa.png",
+   "bytes": 200930,
+   "sha256": "1cb7c3b27a1c9fd05292b3a4ecb496e07bded063117992df3620f2fb29a97d9d"
+  },
+  {
+   "path": "renders/H12C_mod_base_puro_titjob_chestsidewide_semroupa.png",
+   "bytes": 172033,
+   "sha256": "36a291571604af3fde5d78740e023dd8fb294087e0823dcacb2d7df1ab2bbbea"
+  },
+  {
+   "path": "renders/H12C_mod_base_puro_titjob_chesttq_semroupa.png",
+   "bytes": 266100,
+   "sha256": "af41e4fa451866b4d5aa136326d9261ddc8bb408e94417bd3265d9aa3b57bb00"
+  },
+  {
+   "path": "renders/H12C_mod_base_puro_titjob_face_semroupa.png",
+   "bytes": 228313,
+   "sha256": "133bf4a9e39822c24e2c317ca164ac2d7c7ff8de336922d6c5d54e0aebf81ae8"
+  },
+  {
+   "path": "renders/H12C_mod_base_puro_titjob_front_semroupa.png",
+   "bytes": 149237,
+   "sha256": "0d69d227f110d235baf2c9392f93dcd2e5d12d20e01446357d60df75db169ce0"
+  },
+  {
+   "path": "renders/H12C_mod_base_puro_titjob_side_semroupa.png",
+   "bytes": 151469,
+   "sha256": "3cd1c5df25e1b5d638059186a1ac3f599bfa4604ae571d4eca0c413d83a6480d"
+  },
+  {
+   "path": "renders/H12D_forte_base_puro_base_chestfront_semroupa.png",
+   "bytes": 256766,
+   "sha256": "1991ed15fa264dbf45d3df5dae39209125af32753e5909f3d0e08e8e10d662bb"
+  },
+  {
+   "path": "renders/H12D_forte_base_puro_base_chestprof45_semroupa.png",
+   "bytes": 240474,
+   "sha256": "512a0fd2a977086d12d755b6fa5e94d3502cc13d30171fcc4f773833f863ffd7"
+  },
+  {
+   "path": "renders/H12D_forte_base_puro_base_chestside_semroupa.png",
+   "bytes": 124913,
+   "sha256": "46dce9ee8cf2a5b16e7970a2abb32e814e1d267c4750884a19f3142adce7fdb1"
+  },
+  {
+   "path": "renders/H12D_forte_base_puro_base_chestsidewide_semroupa.png",
+   "bytes": 126803,
+   "sha256": "d033d855eefdac410ffe2ddd1e1b71ea8b636578afcfb9e6c06f14b391da3212"
+  },
+  {
+   "path": "renders/H12D_forte_base_puro_base_chesttq_semroupa.png",
+   "bytes": 257501,
+   "sha256": "e8a278eaa0cac4b9e30bc8cc557f57fd11db685db8bf5bbd3b3d39f849247bd1"
+  },
+  {
+   "path": "renders/H12D_forte_base_puro_base_face_semroupa.png",
+   "bytes": 238798,
+   "sha256": "6a4362216f5fba60314ff52dda67ed5c25d5604a2db47ba4d119ddf3f8c5de13"
+  },
+  {
+   "path": "renders/H12D_forte_base_puro_base_front_semroupa.png",
+   "bytes": 126688,
+   "sha256": "f2210cc95f626ebdec43e56cdab5c5b2dbcb6415e10b0f8145983fa0e696ac53"
+  },
+  {
+   "path": "renders/H12D_forte_base_puro_base_side_semroupa.png",
+   "bytes": 76675,
+   "sha256": "b6b3bc0a623cf9dde379260e3f7f23628a85761e1c55e43266c4f4487bab19fe"
+  },
+  {
+   "path": "renders/H12D_forte_base_puro_titjob_chestfront_semroupa.png",
+   "bytes": 252509,
+   "sha256": "729110fe89c56f32b99de743ed974cab94d7651e11116f937478514404a373cf"
+  },
+  {
+   "path": "renders/H12D_forte_base_puro_titjob_chestprof45_semroupa.png",
+   "bytes": 269107,
+   "sha256": "9940016d0f952f32f12eaf4cc950e189c26bf397358991ed1d7313c26dd1ce0c"
+  },
+  {
+   "path": "renders/H12D_forte_base_puro_titjob_chestside_semroupa.png",
+   "bytes": 209822,
+   "sha256": "141e1b6dfd3440a9c69785be0127c5519d62cb1e5dfd4da38d5230d9e0ed71b3"
+  },
+  {
+   "path": "renders/H12D_forte_base_puro_titjob_chestsidewide_semroupa.png",
+   "bytes": 175863,
+   "sha256": "85bb0a9fa115ee2f36ee1e59fc3f15dc0437a5fd86ecbb295eb2998fa24559d0"
+  },
+  {
+   "path": "renders/H12D_forte_base_puro_titjob_chesttq_semroupa.png",
+   "bytes": 276109,
+   "sha256": "e1bbae199e8c288a30240b0880d9385428f82656d1a263a57eb7b5d6f45fc159"
+  },
+  {
+   "path": "renders/H12D_forte_base_puro_titjob_face_semroupa.png",
+   "bytes": 228069,
+   "sha256": "7481cc026eb4d8993636e4ee296efbda484e8768a133d02e411195a6575aa72f"
+  },
+  {
+   "path": "renders/H12D_forte_base_puro_titjob_front_semroupa.png",
+   "bytes": 149419,
+   "sha256": "64f53b7e39d1688afc1af5ef10d8fd5a0ff7c5543f4f7d7bc51562047d7f7d96"
+  },
+  {
+   "path": "renders/H12D_forte_base_puro_titjob_side_semroupa.png",
+   "bytes": 152294,
+   "sha256": "1e44dc4f5d5398f8f966d0a3b0bf0c2e9f6c869941e4bb2deb5bd67e8a703c97"
+  },
+  {
+   "path": "sheets/folha_h12_driver_8poses.png",
+   "bytes": 1398667,
+   "sha256": "79c87006f52322f4361c804967149991799129e1582614e9e59f4fdb57de89a0"
+  },
+  {
+   "path": "sheets/folha_h12_h11x12_base_titjob_v30.png",
+   "bytes": 1503848,
+   "sha256": "7e86e778c0c1035997322fc0a3f5977b34b140e75fd546d1333ee382e4f79635"
+  },
+  {
+   "path": "sheets/zoom_h12_base_crease_cunha.png",
+   "bytes": 1174681,
+   "sha256": "b8e3933599b9448e6fac3b957a9e946f10802e5cbcd602d8fa43bf8cf661e1e2"
+  }
+ ],
+ "total_arquivos": 137,
+ "total_bytes": 80650639
+}

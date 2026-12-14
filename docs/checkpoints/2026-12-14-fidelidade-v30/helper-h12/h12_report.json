@@ -1,0 +1,708 @@
+{
+ "variants": {
+  "H12A_mod_base_crease_cunha": {
+   "src": "/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/reconstrucao-malha/helper-domo-h11-2026-12-14/hibana_H11A_moderado_perfil.glb",
+   "src_sha256": "dcefe834c91af5ed75a066bcf1ab5dad28ea6eaba6906cc25958fa366059d1b1",
+   "params": {
+    "src": "H11A",
+    "extra": true,
+    "crease": {
+     "mask": "zona",
+     "iters": 25,
+     "lam": 0.45
+    }
+   },
+   "par": {
+    "medial": 8,
+    "lift": 4,
+    "top": 5,
+    "shelf_retract": 6,
+    "shelf_lift": 4,
+    "back_fill": 4,
+    "back_drop": 2,
+    "widen": 3,
+    "pole_retract": 2,
+    "fair": 18,
+    "cap_scale": 0.72,
+    "axisym": 0.4,
+    "cap_fair": 14,
+    "despike": 0.3,
+    "offset": 1.6,
+    "seat": 0.4
+   },
+   "meshes": {
+    "body.011_nova": [
+     {
+      "prim": 0,
+      "verts": 10525,
+      "disp_base_max_mm": 9.9,
+      "disp_base_gt1mm": 307,
+      "disp_tit_extra_max_mm": 4.7,
+      "sparse_pos": {},
+      "sparse_nrm": {}
+     }
+    ],
+    "areola_bico_autorado": [
+     {
+      "prim": 0,
+      "verts": 385,
+      "disp_base_max_mm": 13.4,
+      "disp_base_gt1mm": 385,
+      "disp_tit_extra_max_mm": 2.3,
+      "sparse_pos": {},
+      "sparse_nrm": {}
+     },
+     {
+      "prim": 1,
+      "verts": 385,
+      "disp_base_max_mm": 13.3,
+      "disp_base_gt1mm": 385,
+      "disp_tit_extra_max_mm": 2.0,
+      "sparse_pos": {},
+      "sparse_nrm": {}
+     }
+    ],
+    "dress.001": [
+     {
+      "prim": 0,
+      "verts": 13400,
+      "disp_base_max_mm": 12.8,
+      "disp_base_gt1mm": 3454,
+      "disp_tit_extra_max_mm": 4.7,
+      "sparse_pos": {},
+      "sparse_nrm": {}
+     },
+     {
+      "prim": 1,
+      "verts": 816,
+      "disp_base_max_mm": 0.0,
+      "disp_base_gt1mm": 0,
+      "disp_tit_extra_max_mm": 0.0,
+      "sparse_pos": {},
+      "sparse_nrm": {}
+     },
+     {
+      "prim": 2,
+      "verts": 208,
+      "disp_base_max_mm": 0.0,
+      "disp_base_gt1mm": 0,
+      "disp_tit_extra_max_mm": 0.0,
+      "sparse_pos": {},
+      "sparse_nrm": {}
+     },
+     {
+      "prim": 3,
+      "verts": 288,
+      "disp_base_max_mm": 0.0,
+      "disp_base_gt1mm": 0,
+      "disp_tit_extra_max_mm": 0.0,
+      "sparse_pos": {},
+      "sparse_nrm": {}
+     }
+    ],
+    "body.010": [
+     {
+      "prim": 0,
+      "verts": 63200,
+      "disp_base_max_mm": 2.1,
+      "disp_base_gt1mm": 220,
+      "disp_tit_extra_max_mm": 11.1,
+      "sparse_pos": {
+       "sparse_nz": 35433,
+       "bytes_sparse": 566928
+      },
+      "sparse_nrm": {
+       "sparse_nz": 33886,
+       "bytes_sparse": 542176
+      }
+     },
+     {
+      "prim": 1,
+      "verts": 9216,
+      "disp_base_max_mm": 0.1,
+      "disp_base_gt1mm": 0,
+      "disp_tit_extra_max_mm": 4.2,
+      "sparse_pos": {
+       "sparse_nz": 5176,
+       "bytes_sparse": 82816
+      },
+      "sparse_nrm": {
+       "sparse_nz": 4936,
+       "bytes_sparse": 78976
+      }
+     },
+     {
+      "prim": 2,
+      "verts": 4608,
+      "disp_base_max_mm": 0.0,
+      "disp_base_gt1mm": 0,
+      "disp_tit_extra_max_mm": 2.7,
+      "sparse_pos": {
+       "sparse_nz": 2630,
+       "bytes_sparse": 42080
+      },
+      "sparse_nrm": {
+       "sparse_nz": 2454,
+       "bytes_sparse": 39264
+      }
+     },
+     {
+      "prim": 3,
+      "verts": 6496,
+      "disp_base_max_mm": 2.1,
+      "disp_base_gt1mm": 394,
+      "disp_tit_extra_max_mm": 10.9,
+      "sparse_pos": {
+       "sparse_nz": 2356,
+       "bytes_sparse": 37696
+      },
+      "sparse_nrm": {
+       "sparse_nz": 2270,
+       "bytes_sparse": 36320
+      }
+     }
+    ]
+   },
+   "compactacao_sparse": {
+    "accessors_antes": 226,
+    "accessors_orfaos": 8,
+    "bufferViews_antes": 251,
+    "bufferViews_orfaos": 16,
+    "bytes_orfaos": 1414800,
+    "buffer_antes": 15196540,
+    "accessors_depois": 218,
+    "bufferViews_depois": 235,
+    "buffer_depois": 13781740
+   },
+   "file": "hibana_H12A_mod_base_crease_cunha.glb",
+   "bytes": 14122000,
+   "sha256": "3d3f9919ad9c33ffa4d72430cc32d88908c54a8edbb8c5d92a7ac9baee70435e"
+  },
+  "H12B_forte_base_crease_cunha": {
+   "src": "/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/reconstrucao-malha/helper-domo-h11-2026-12-14/hibana_H11D_underside_arco.glb",
+   "src_sha256": "c5cf5bac1c029ce978ff0dead63ea63d644649a79f43c25dec5bc2c5ee1c4c3a",
+   "params": {
+    "src": "H11D",
+    "extra": true,
+    "crease": {
+     "mask": "media",
+     "iters": 50,
+     "lam": 0.4
+    }
+   },
+   "par": {
+    "medial": 12,
+    "lift": 6,
+    "top": 8,
+    "shelf_retract": 9,
+    "shelf_lift": 6,
+    "back_fill": 6,
+    "back_drop": 3,
+    "widen": 5,
+    "pole_retract": 3.5,
+    "fair": 26,
+    "cap_scale": 0.65,
+    "axisym": 0.5,
+    "cap_fair": 18,
+    "despike": 0.5,
+    "offset": 1.4,
+    "seat": 0.5
+   },
+   "meshes": {
+    "body.011_nova": [
+     {
+      "prim": 0,
+      "verts": 10525,
+      "disp_base_max_mm": 14.3,
+      "disp_base_gt1mm": 339,
+      "disp_tit_extra_max_mm": 9.0,
+      "sparse_pos": {},
+      "sparse_nrm": {}
+     }
+    ],
+    "areola_bico_autorado": [
+     {
+      "prim": 0,
+      "verts": 385,
+      "disp_base_max_mm": 19.0,
+      "disp_base_gt1mm": 385,
+      "disp_tit_extra_max_mm": 3.2,
+      "sparse_pos": {},
+      "sparse_nrm": {}
+     },
+     {
+      "prim": 1,
+      "verts": 385,
+      "disp_base_max_mm": 18.9,
+      "disp_base_gt1mm": 385,
+      "disp_tit_extra_max_mm": 2.8,
+      "sparse_pos": {},
+      "sparse_nrm": {}
+     }
+    ],
+    "dress.001": [
+     {
+      "prim": 0,
+      "verts": 13400,
+      "disp_base_max_mm": 19.5,
+      "disp_base_gt1mm": 3618,
+      "disp_tit_extra_max_mm": 9.0,
+      "sparse_pos": {},
+      "sparse_nrm": {}
+     },
+     {
+      "prim": 1,
+      "verts": 816,
+      "disp_base_max_mm": 0.0,
+      "disp_base_gt1mm": 0,
+      "disp_tit_extra_max_mm": 0.0,
+      "sparse_pos": {},
+      "sparse_nrm": {}
+     },
+     {
+      "prim": 2,
+      "verts": 208,
+      "disp_base_max_mm": 0.0,
+      "disp_base_gt1mm": 0,
+      "disp_tit_extra_max_mm": 0.0,
+      "sparse_pos": {},
+      "sparse_nrm": {}
+     },
+     {
+      "prim": 3,
+      "verts": 288,
+      "disp_base_max_mm": 0.0,
+      "disp_base_gt1mm": 0,
+      "disp_tit_extra_max_mm": 0.0,
+      "sparse_pos": {},
+      "sparse_nrm": {}
+     }
+    ],
+    "body.010": [
+     {
+      "prim": 0,
+      "verts": 63200,
+      "disp_base_max_mm": 3.2,
+      "disp_base_gt1mm": 470,
+      "disp_tit_extra_max_mm": 11.1,
+      "sparse_pos": {
+       "sparse_nz": 35449,
+       "bytes_sparse": 567184
+      },
+      "sparse_nrm": {
+       "sparse_nz": 33890,
+       "bytes_sparse": 542240
+      }
+     },
+     {
+      "prim": 1,
+      "verts": 9216,
+      "disp_base_max_mm": 0.1,
+      "disp_base_gt1mm": 0,
+      "disp_tit_extra_max_mm": 2.1,
+      "sparse_pos": {
+       "sparse_nz": 5176,
+       "bytes_sparse": 82816
+      },
+      "sparse_nrm": {
+       "sparse_nz": 4936,
+       "bytes_sparse": 78976
+      }
+     },
+     {
+      "prim": 2,
+      "verts": 4608,
+      "disp_base_max_mm": 0.1,
+      "disp_base_gt1mm": 0,
+      "disp_tit_extra_max_mm": 1.5,
+      "sparse_pos": {
+       "sparse_nz": 2630,
+       "bytes_sparse": 42080
+      },
+      "sparse_nrm": {
+       "sparse_nz": 2454,
+       "bytes_sparse": 39264
+      }
+     },
+     {
+      "prim": 3,
+      "verts": 6496,
+      "disp_base_max_mm": 3.2,
+      "disp_base_gt1mm": 546,
+      "disp_tit_extra_max_mm": 10.9,
+      "sparse_pos": {
+       "sparse_nz": 2356,
+       "bytes_sparse": 37696
+      },
+      "sparse_nrm": {
+       "sparse_nz": 2278,
+       "bytes_sparse": 36448
+      }
+     }
+    ]
+   },
+   "compactacao_sparse": {
+    "accessors_antes": 226,
+    "accessors_orfaos": 8,
+    "bufferViews_antes": 251,
+    "bufferViews_orfaos": 16,
+    "bytes_orfaos": 1415120,
+    "buffer_antes": 15197308,
+    "accessors_depois": 218,
+    "bufferViews_depois": 235,
+    "buffer_depois": 13782188
+   },
+   "file": "hibana_H12B_forte_base_crease_cunha.glb",
+   "bytes": 14122452,
+   "sha256": "f91ba858f5a328e0d2fd7df66f24fb179f5d240f1b5ab04351e43c4998eb23fc"
+  },
+  "H12C_mod_base_puro": {
+   "src": "/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/reconstrucao-malha/helper-domo-h11-2026-12-14/hibana_H11A_moderado_perfil.glb",
+   "src_sha256": "dcefe834c91af5ed75a066bcf1ab5dad28ea6eaba6906cc25958fa366059d1b1",
+   "params": {
+    "src": "H11A",
+    "extra": false,
+    "crease": null
+   },
+   "par": {
+    "medial": 8,
+    "lift": 4,
+    "top": 5,
+    "shelf_retract": 6,
+    "shelf_lift": 4,
+    "back_fill": 4,
+    "back_drop": 2,
+    "widen": 3,
+    "pole_retract": 2,
+    "fair": 18,
+    "cap_scale": 0.72,
+    "axisym": 0.4,
+    "cap_fair": 14,
+    "despike": 0.3,
+    "offset": 1.6,
+    "seat": 0.4
+   },
+   "meshes": {
+    "body.011_nova": [
+     {
+      "prim": 0,
+      "verts": 10525,
+      "disp_base_max_mm": 9.9,
+      "disp_base_gt1mm": 307,
+      "disp_tit_extra_max_mm": 0.0,
+      "sparse_pos": {},
+      "sparse_nrm": {}
+     }
+    ],
+    "areola_bico_autorado": [
+     {
+      "prim": 0,
+      "verts": 385,
+      "disp_base_max_mm": 13.4,
+      "disp_base_gt1mm": 385,
+      "disp_tit_extra_max_mm": 0.0,
+      "sparse_pos": {},
+      "sparse_nrm": {}
+     },
+     {
+      "prim": 1,
+      "verts": 385,
+      "disp_base_max_mm": 13.3,
+      "disp_base_gt1mm": 385,
+      "disp_tit_extra_max_mm": 0.0,
+      "sparse_pos": {},
+      "sparse_nrm": {}
+     }
+    ],
+    "dress.001": [
+     {
+      "prim": 0,
+      "verts": 13400,
+      "disp_base_max_mm": 12.8,
+      "disp_base_gt1mm": 3454,
+      "disp_tit_extra_max_mm": 0.0,
+      "sparse_pos": {},
+      "sparse_nrm": {}
+     },
+     {
+      "prim": 1,
+      "verts": 816,
+      "disp_base_max_mm": 0.0,
+      "disp_base_gt1mm": 0,
+      "disp_tit_extra_max_mm": 0.0,
+      "sparse_pos": {},
+      "sparse_nrm": {}
+     },
+     {
+      "prim": 2,
+      "verts": 208,
+      "disp_base_max_mm": 0.0,
+      "disp_base_gt1mm": 0,
+      "disp_tit_extra_max_mm": 0.0,
+      "sparse_pos": {},
+      "sparse_nrm": {}
+     },
+     {
+      "prim": 3,
+      "verts": 288,
+      "disp_base_max_mm": 0.0,
+      "disp_base_gt1mm": 0,
+      "disp_tit_extra_max_mm": 0.0,
+      "sparse_pos": {},
+      "sparse_nrm": {}
+     }
+    ],
+    "body.010": [
+     {
+      "prim": 0,
+      "verts": 63200,
+      "disp_base_max_mm": 2.1,
+      "disp_base_gt1mm": 220,
+      "disp_tit_extra_max_mm": 0.0,
+      "sparse_pos": {
+       "sparse_nz": 35433,
+       "bytes_sparse": 566928
+      },
+      "sparse_nrm": {
+       "sparse_nz": 33886,
+       "bytes_sparse": 542176
+      }
+     },
+     {
+      "prim": 1,
+      "verts": 9216,
+      "disp_base_max_mm": 0.1,
+      "disp_base_gt1mm": 0,
+      "disp_tit_extra_max_mm": 0.0,
+      "sparse_pos": {
+       "sparse_nz": 5176,
+       "bytes_sparse": 82816
+      },
+      "sparse_nrm": {
+       "sparse_nz": 4936,
+       "bytes_sparse": 78976
+      }
+     },
+     {
+      "prim": 2,
+      "verts": 4608,
+      "disp_base_max_mm": 0.0,
+      "disp_base_gt1mm": 0,
+      "disp_tit_extra_max_mm": 0.0,
+      "sparse_pos": {
+       "sparse_nz": 2630,
+       "bytes_sparse": 42080
+      },
+      "sparse_nrm": {
+       "sparse_nz": 2454,
+       "bytes_sparse": 39264
+      }
+     },
+     {
+      "prim": 3,
+      "verts": 6496,
+      "disp_base_max_mm": 2.1,
+      "disp_base_gt1mm": 394,
+      "disp_tit_extra_max_mm": 0.0,
+      "sparse_pos": {
+       "sparse_nz": 2356,
+       "bytes_sparse": 37696
+      },
+      "sparse_nrm": {
+       "sparse_nz": 2270,
+       "bytes_sparse": 36320
+      }
+     }
+    ]
+   },
+   "compactacao_sparse": {
+    "accessors_antes": 226,
+    "accessors_orfaos": 8,
+    "bufferViews_antes": 251,
+    "bufferViews_orfaos": 16,
+    "bytes_orfaos": 1414800,
+    "buffer_antes": 15196540,
+    "accessors_depois": 218,
+    "bufferViews_depois": 235,
+    "buffer_depois": 13781740
+   },
+   "file": "hibana_H12C_mod_base_puro.glb",
+   "bytes": 14122008,
+   "sha256": "6423f32f9f53d2f82165df3965535f35e115562d8193d567fe7d22fc0a24c647"
+  },
+  "H12D_forte_base_puro": {
+   "src": "/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/reconstrucao-malha/helper-domo-h11-2026-12-14/hibana_H11D_underside_arco.glb",
+   "src_sha256": "c5cf5bac1c029ce978ff0dead63ea63d644649a79f43c25dec5bc2c5ee1c4c3a",
+   "params": {
+    "src": "H11D",
+    "extra": false,
+    "crease": null
+   },
+   "par": {
+    "medial": 12,
+    "lift": 6,
+    "top": 8,
+    "shelf_retract": 9,
+    "shelf_lift": 6,
+    "back_fill": 6,
+    "back_drop": 3,
+    "widen": 5,
+    "pole_retract": 3.5,
+    "fair": 26,
+    "cap_scale": 0.65,
+    "axisym": 0.5,
+    "cap_fair": 18,
+    "despike": 0.5,
+    "offset": 1.4,
+    "seat": 0.5
+   },
+   "meshes": {
+    "body.011_nova": [
+     {
+      "prim": 0,
+      "verts": 10525,
+      "disp_base_max_mm": 14.3,
+      "disp_base_gt1mm": 339,
+      "disp_tit_extra_max_mm": 0.0,
+      "sparse_pos": {},
+      "sparse_nrm": {}
+     }
+    ],
+    "areola_bico_autorado": [
+     {
+      "prim": 0,
+      "verts": 385,
+      "disp_base_max_mm": 19.0,
+      "disp_base_gt1mm": 385,
+      "disp_tit_extra_max_mm": 0.0,
+      "sparse_pos": {},
+      "sparse_nrm": {}
+     },
+     {
+      "prim": 1,
+      "verts": 385,
+      "disp_base_max_mm": 18.9,
+      "disp_base_gt1mm": 385,
+      "disp_tit_extra_max_mm": 0.0,
+      "sparse_pos": {},
+      "sparse_nrm": {}
+     }
+    ],
+    "dress.001": [
+     {
+      "prim": 0,
+      "verts": 13400,
+      "disp_base_max_mm": 19.5,
+      "disp_base_gt1mm": 3618,
+      "disp_tit_extra_max_mm": 0.0,
+      "sparse_pos": {},
+      "sparse_nrm": {}
+     },
+     {
+      "prim": 1,
+      "verts": 816,
+      "disp_base_max_mm": 0.0,
+      "disp_base_gt1mm": 0,
+      "disp_tit_extra_max_mm": 0.0,
+      "sparse_pos": {},
+      "sparse_nrm": {}
+     },
+     {
+      "prim": 2,
+      "verts": 208,
+      "disp_base_max_mm": 0.0,
+      "disp_base_gt1mm": 0,
+      "disp_tit_extra_max_mm": 0.0,
+      "sparse_pos": {},
+      "sparse_nrm": {}
+     },
+     {
+      "prim": 3,
+      "verts": 288,
+      "disp_base_max_mm": 0.0,
+      "disp_base_gt1mm": 0,
+      "disp_tit_extra_max_mm": 0.0,
+      "sparse_pos": {},
+      "sparse_nrm": {}
+     }
+    ],
+    "body.010": [
+     {
+      "prim": 0,
+      "verts": 63200,
+      "disp_base_max_mm": 3.2,
+      "disp_base_gt1mm": 470,
+      "disp_tit_extra_max_mm": 0.0,
+      "sparse_pos": {
+       "sparse_nz": 35449,
+       "bytes_sparse": 567184
+      },
+      "sparse_nrm": {
+       "sparse_nz": 33890,
+       "bytes_sparse": 542240
+      }
+     },
+     {
+      "prim": 1,
+      "verts": 9216,
+      "disp_base_max_mm": 0.1,
+      "disp_base_gt1mm": 0,
+      "disp_tit_extra_max_mm": 0.0,
+      "sparse_pos": {
+       "sparse_nz": 5176,
+       "bytes_sparse": 82816
+      },
+      "sparse_nrm": {
+       "sparse_nz": 4936,
+       "bytes_sparse": 78976
+      }
+     },
+     {
+      "prim": 2,
+      "verts": 4608,
+      "disp_base_max_mm": 0.1,
+      "disp_base_gt1mm": 0,
+      "disp_tit_extra_max_mm": 0.0,
+      "sparse_pos": {
+       "sparse_nz": 2630,
+       "bytes_sparse": 42080
+      },
+      "sparse_nrm": {
+       "sparse_nz": 2454,
+       "bytes_sparse": 39264
+      }
+     },
+     {
+      "prim": 3,
+      "verts": 6496,
+      "disp_base_max_mm": 3.2,
+      "disp_base_gt1mm": 546,
+      "disp_tit_extra_max_mm": 0.0,
+      "sparse_pos": {
+       "sparse_nz": 2356,
+       "bytes_sparse": 37696
+      },
+      "sparse_nrm": {
+       "sparse_nz": 2278,
+       "bytes_sparse": 36448
+      }
+     }
+    ]
+   },
+   "compactacao_sparse": {
+    "accessors_antes": 226,
+    "accessors_orfaos": 8,
+    "bufferViews_antes": 251,
+    "bufferViews_orfaos": 16,
+    "bytes_orfaos": 1415120,
+    "buffer_antes": 15197308,
+    "accessors_depois": 218,
+    "bufferViews_depois": 235,
+    "buffer_depois": 13782188
+   },
+   "file": "hibana_H12D_forte_base_puro.glb",
+   "bytes": 14122448,
+   "sha256": "907993292a83caa30a5f733f7054bf9af2b53a76bae28d72a0538507a3e4e155"
+  }
+ }
+}
