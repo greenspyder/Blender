@@ -1,0 +1,119 @@
+{
+ "guarda": "v41 snapshot unico anti-TOCTOU (leitura dupla, digest canonico, PNG-completa-nao-branca pixels-reconstruidos+anti-symlink+anti-duplicata+DONE-token)",
+ "capturado_em_utc": "2026-12-14T19:29:02.742051+00:00",
+ "capturado_em_epoch": 1797276542.7420974,
+ "leitura_consistente": true,
+ "trio": {
+  "bracos_v7": {
+   "existe": true,
+   "relatorios": [],
+   "relatorio_ok": [],
+   "done": {
+    "existe": false,
+    "sha256": null,
+    "bytes": null
+   },
+   "checkpoint": {
+    "existe": true,
+    "sha256": "bddffc1fac0ac0ce6ea479f50a76d625e60814ad2e0bbea4d05a64838bf07373"
+   },
+   "checkpoint_done_confere": false,
+   "manifestos": [],
+   "folhas_fechadas": [],
+   "fechou_hash_folha": false,
+   "motivos": [
+    "sem RELATORIO da versao",
+    "sem DONE",
+    "sem MANIFESTO",
+    "sem folha .png PNG-completa nao-branca fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados)"
+   ]
+  },
+  "maos_v16": {
+   "existe": true,
+   "relatorios": [],
+   "relatorio_ok": [],
+   "done": {
+    "existe": false,
+    "sha256": null,
+    "bytes": null
+   },
+   "checkpoint": {
+    "existe": false,
+    "sha256": null
+   },
+   "checkpoint_done_confere": null,
+   "manifestos": [],
+   "folhas_fechadas": [],
+   "fechou_hash_folha": false,
+   "motivos": [
+    "sem RELATORIO da versao",
+    "sem DONE",
+    "sem MANIFESTO",
+    "sem folha .png PNG-completa nao-branca fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados)"
+   ]
+  },
+  "unificado_v11": {
+   "existe": true,
+   "relatorios": [],
+   "relatorio_ok": [],
+   "done": {
+    "existe": false,
+    "sha256": null,
+    "bytes": null
+   },
+   "checkpoint": {
+    "existe": true,
+    "sha256": "7ea82e55c806455c913cc383762e4813d39c8ea95904ab07060064f24e564bc6"
+   },
+   "checkpoint_done_confere": false,
+   "manifestos": [],
+   "folhas_fechadas": [],
+   "fechou_hash_folha": false,
+   "motivos": [
+    "sem RELATORIO da versao",
+    "sem DONE",
+    "sem MANIFESTO",
+    "sem folha .png PNG-completa nao-branca fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados)"
+   ]
+  }
+ },
+ "trio_fechou_hash_folha": false,
+ "proprio_sha256": {
+  "squeeze_v41.gdshader": "d9a60262e856c6551feb910a78e428cc1d4bcc83b8a211b06aefa7eac6c28f06",
+  "squeeze_v41_blend.gdshader": "939b4b7d562fe5e791fe5d5a6d2927893b041022162cd7bfe6d9de34df1ce30d",
+  "squeeze_v41_quintico.gdshader": "b957797cb6bbb4ed6b9f3634d60dae69f70db1f59beadf6a3a026a359d86cd90",
+  "squeeze_v41_centroplano.gdshader": "d723a64094bcb6efc03f76f26f74d5ab928f20ca38d8eacd59a543f8780fd551",
+  "receita_base_v30.json": "9f10982e778b6030b4758d6d367f680c59cc610f1c6695b7477d7b3bf856167b"
+ },
+ "proprio_ok": true,
+ "fila": {
+  "godot_procs": 5,
+  "godot_scripts": [
+   "--import",
+   "res://render_perna.gd",
+   "res://render_rosto_v4.gd",
+   "res://tools_proto/proto_harness.gd",
+   "res://tools_proto16/harness.gd"
+  ]
+ },
+ "fila_livre": false,
+ "digest": "a99d1dfa33c6af4e338f9db25570d0b93e008894eb02d3f13224c7df58ee62de",
+ "liberado_compilar_renderizar": false,
+ "exit_code_guarda": 2,
+ "motivos_bloqueio": [
+  "bracos_v7: sem RELATORIO da versao",
+  "bracos_v7: sem DONE",
+  "bracos_v7: sem MANIFESTO",
+  "bracos_v7: sem folha .png PNG-completa nao-branca fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados)",
+  "maos_v16: sem RELATORIO da versao",
+  "maos_v16: sem DONE",
+  "maos_v16: sem MANIFESTO",
+  "maos_v16: sem folha .png PNG-completa nao-branca fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados)",
+  "unificado_v11: sem RELATORIO da versao",
+  "unificado_v11: sem DONE",
+  "unificado_v11: sem MANIFESTO",
+  "unificado_v11: sem folha .png PNG-completa nao-branca fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados)",
+  "fila ocupada: 5 processo(s) Godot em /proc"
+ ],
+ "anti_toctou": "bloqueado (exit2) nao autoriza mesmo se fechar depois (snapshot novo/frente nova, sem polling/re-checagem); liberado so com verificar(digest) identico imediatamente antes de cada Godot"
+}

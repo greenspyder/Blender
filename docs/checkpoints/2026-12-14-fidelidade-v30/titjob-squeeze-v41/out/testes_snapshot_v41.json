@@ -1,0 +1,222 @@
+{
+ "testes": [
+  {
+   "teste": "liberado_sintetico_png_valida_nao_branca",
+   "ok": true,
+   "detalhe": "digest=f04f5c0634d07d135562b8b15f1e35c899c8f625a0226c6f84e6e58c5a0c0ab1"
+  },
+  {
+   "teste": "determinismo_digest",
+   "ok": true,
+   "detalhe": "mesmo conteudo, mesmo digest"
+  },
+  {
+   "teste": "folha_solida_branca_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO_V7.txt: folha PNG completa mas em branco/quase vazia/transparente (cores_opacas=1 dominante_opacos=1.0 desvio_lum_opacos=0.0 opacos=1.0 trns=False): sheets/folha_v30_lado_a_lado.png']"
+  },
+  {
+   "teste": "folha_quase_branca_1px_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO_V7.txt: folha PNG completa mas em branco/quase vazia/transparente (cores_opacas=2 dominante_opacos=0.999674 desvio_lum_opacos=4.6 opacos=1.0 trns=False): sheets/folha_v30_lado_a_lado.png']"
+  },
+  {
+   "teste": "folha_transparente_rgb_variado_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO_V7.txt: folha PNG completa mas em branco/quase vazia/transparente (cores_opacas=0 dominante_opacos=1.0 desvio_lum_opacos=0.0 opacos=0.0 trns=False): sheets/folha_v30_lado_a_lado.png']"
+  },
+  {
+   "teste": "folha_sub_gradiente_libera_unfilter",
+   "ok": true,
+   "detalhe": "liberado=True motivos=[]"
+  },
+  {
+   "teste": "folha_adam7_gradiente_libera",
+   "ok": true,
+   "detalhe": "liberado=True motivos=[]"
+  },
+  {
+   "teste": "folha_adam7_solida_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO_V7.txt: folha PNG completa mas em branco/quase vazia/transparente (cores_opacas=1 dominante_opacos=1.0 desvio_lum_opacos=0.0 opacos=1.0 trns=False): sheets/folha_v30_lado_a_lado.png']"
+  },
+  {
+   "teste": "folha_paleta_gradiente_libera",
+   "ok": true,
+   "detalhe": "liberado=True motivos=[]"
+  },
+  {
+   "teste": "folha_paleta_solida_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO_V7.txt: folha PNG completa mas em branco/quase vazia/transparente (cores_opacas=1 dominante_opacos=1.0 desvio_lum_opacos=0.0 opacos=1.0 trns=False): sheets/folha_v30_lado_a_lado.png']"
+  },
+  {
+   "teste": "folha_16bit_gradiente_libera",
+   "ok": true,
+   "detalhe": "liberado=True motivos=[]"
+  },
+  {
+   "teste": "folha_up_average_paeth_gradiente_libera",
+   "ok": true,
+   "detalhe": "filtros 2/3/4 aplicados na reconstrucao"
+  },
+  {
+   "teste": "paleta_trns_alfa0_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO_V7.txt: folha PNG completa mas em branco/quase vazia/transparente (cores_opacas=0 dominante_opacos=1.0 desvio_lum_opacos=0.0 opacos=0.0 trns=True): sheets/folha_v30_lado_a_lado.png']"
+  },
+  {
+   "teste": "paleta_trns_alfa255_libera",
+   "ok": true,
+   "detalhe": "liberado=True motivos=[]"
+  },
+  {
+   "teste": "rgb_trns_60pct_transparente_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO_V7.txt: folha PNG completa mas em branco/quase vazia/transparente (cores_opacas=1216 dominante_opacos=0.000822 desvio_lum_opacos=24.3094 opacos=0.395833 trns=True): sheets/folha_v30_lado_a_lado.png']"
+  },
+  {
+   "teste": "rgb_trns_cor_ausente_libera",
+   "ok": true,
+   "detalhe": "liberado=True motivos=[]"
+  },
+  {
+   "teste": "cinza_trns_60pct_transparente_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO_V7.txt: folha PNG completa mas em branco/quase vazia/transparente (cores_opacas=255 dominante_opacos=0.004129 desvio_lum_opacos=73.9806 opacos=0.394206 trns=True): sheets/folha_v30_lado_a_lado.png']"
+  },
+  {
+   "teste": "rgba_opaco_solido_transp_gradiente_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO_V7.txt: folha PNG completa mas em branco/quase vazia/transparente (cores_opacas=1 dominante_opacos=1.0 desvio_lum_opacos=0.0 opacos=0.520833 trns=False): sheets/folha_v30_lado_a_lado.png']"
+  },
+  {
+   "teste": "rgba_opaco_gradiente_transp_solido_libera",
+   "ok": true,
+   "detalhe": "liberado=True motivos=[]"
+  },
+  {
+   "teste": "trns_color_type6_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO_V7.txt: folha nao e PNG completa decodificavel (chunks/CRC/IDAT/scanlines/IEND): sheets/folha_v30_lado_a_lado.png']"
+  },
+  {
+   "teste": "trns_rgb_comprimento_errado_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO_V7.txt: folha nao e PNG completa decodificavel (chunks/CRC/IDAT/scanlines/IEND): sheets/folha_v30_lado_a_lado.png']"
+  },
+  {
+   "teste": "trns_apos_idat_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO_V7.txt: folha nao e PNG completa decodificavel (chunks/CRC/IDAT/scanlines/IEND): sheets/folha_v30_lado_a_lado.png']"
+  },
+  {
+   "teste": "trns_duplicado_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO_V7.txt: folha nao e PNG completa decodificavel (chunks/CRC/IDAT/scanlines/IEND): sheets/folha_v30_lado_a_lado.png']"
+  },
+  {
+   "teste": "trns_antes_plte_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO_V7.txt: folha nao e PNG completa decodificavel (chunks/CRC/IDAT/scanlines/IEND): sheets/folha_v30_lado_a_lado.png']"
+  },
+  {
+   "teste": "trns_maior_que_paleta_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO_V7.txt: folha nao e PNG completa decodificavel (chunks/CRC/IDAT/scanlines/IEND): sheets/folha_v30_lado_a_lado.png']"
+  },
+  {
+   "teste": "trns_valor_fora_faixa_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO_V7.txt: folha nao e PNG completa decodificavel (chunks/CRC/IDAT/scanlines/IEND): sheets/folha_v30_lado_a_lado.png']"
+  },
+  {
+   "teste": "cinza16_trns_compara_amostra_crua",
+   "ok": true,
+   "detalhe": "opacos igual=0.0 vizinho=1.0"
+  },
+  {
+   "teste": "folha_truncada_apos_ihdr_bloqueia",
+   "ok": true,
+   "detalhe": "sem IDAT/IEND nao fecha (limite v38 fechado)"
+  },
+  {
+   "teste": "folha_idat_crc_errado_bloqueia",
+   "ok": true,
+   "detalhe": "CRC de todo chunk confere"
+  },
+  {
+   "teste": "folha_zlib_corrompido_crc_ok_bloqueia",
+   "ok": true,
+   "detalhe": "IDAT tem de descomprimir"
+  },
+  {
+   "teste": "folha_scanline_curta_bloqueia",
+   "ok": true,
+   "detalhe": "raw != h*(1+row) nao fecha"
+  },
+  {
+   "teste": "folha_trailing_apos_iend_bloqueia",
+   "ok": true,
+   "detalhe": "trailing apos IEND nao fecha"
+  },
+  {
+   "teste": "folha_filtro_invalido_bloqueia",
+   "ok": true,
+   "detalhe": "filtro de scanline 0-4"
+  },
+  {
+   "teste": "folha_png_falsa_bloqueia",
+   "ok": true,
+   "detalhe": "motivos=['bracos_v7: MANIFESTO_V7.txt: folha nao e PNG completa decodificavel (chunks/CRC/IDAT/scanlines/IEND): sheets/folha_v30_lado_a_lado.png', 'bracos_v7: sem folha .png PNG-completa nao-branca fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados)']"
+  },
+  {
+   "teste": "folha_ihdr_crc_errado_bloqueia",
+   "ok": true,
+   "detalhe": "CRC IHDR nao confere"
+  },
+  {
+   "teste": "folha_symlink_escape_bloqueia",
+   "ok": true,
+   "detalhe": "motivos=['bracos_v7: MANIFESTO_V7.txt: symlink/escape para fora: sheets/folha_v30_lado_a_lado.png', 'bracos_v7: sem folha .png PNG-completa nao-branca fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados)']"
+  },
+  {
+   "teste": "manifesto_duplicata_bloqueia",
+   "ok": true,
+   "detalhe": "duas linhas mesmo path"
+  },
+  {
+   "teste": "done_substring_nao_token_bloqueia",
+   "ok": true,
+   "detalhe": "substring de hex longo nao e token"
+  },
+  {
+   "teste": "mutacao_relatorio_rejeitada",
+   "ok": true,
+   "detalhe": "motivos=['bracos_v7: MANIFESTO_V7.txt: hash nao confere: RELATORIO_V7.md']"
+  },
+  {
+   "teste": "fila_ocupada_bloqueia_exit2",
+   "ok": true,
+   "detalhe": "motivos=['fila ocupada: 1 processo(s) Godot em /proc']"
+  },
+  {
+   "teste": "leitura_rasgada_invalida",
+   "ok": true,
+   "detalhe": "passa1 != passa2"
+  },
+  {
+   "teste": "folha_fora_manifesto_bloqueia",
+   "ok": true,
+   "detalhe": "hash+folha exige manifesto"
+  },
+  {
+   "teste": "snapshot_velho_nao_autoriza_apos_fechar",
+   "ok": true,
+   "detalhe": "exige snapshot novo/frente nova, sem polling"
+  }
+ ],
+ "ok": 43,
+ "total": 43,
+ "nota": "sintetico em tmp; trio real so no snapshot unico"
+}
