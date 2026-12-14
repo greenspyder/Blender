@@ -1,0 +1,190 @@
+# Receita do commit futuro — destino `tools/checkpoint_frentes/` (1ab)
+
+Estado: **nada integrado, destino pendente**. Esta receita só roda com
+a folha de decisão D1–D7 **real** preenchida
+(`out/brief_decisao_atualizado.md` da 1ab: repo, branch, quem executa,
+push, `PYTHONPATH`, `.gdignore`/export, gerador/verificador) — a folha
+**simulada** dos ensaios 1l/1m/1n/1o/1p/1q/1r/1s/1t/1u/1v/1w/1x/1y/1z/1aa/1ab não autoriza executar. Atualiza a
+receita 1aa sha256
+`3387fd077da5da8ad041a8f9a04c6309eb6214a8e976f15e4f90cefe91197b52`
+com a auditoria desde a 1aa (dirs 858→864, adoção 101→107, validador
+106/107 — único problema `titjob-squeeze-v28-2026-12-14` sem julgamento
+visual manual, segue DONE sem correção nela mesma; v34 fechou DONE
+com a etapa manual marcada e validador ok na leitura 1aa, v35 nasceu
+com etapa manual de julgamento declarada e validador ok, viva em
+andamento na leitura 1ab, sem presumir olhar feito —,
+marcador v3 **6/6** nas adoções novas
+desde a 1aa, 77/77 nas janelas, saúde 82 DONE/25 em andamento/44
+manuais na leitura, janela de varredura **não limpa** — snapshot de
+393 arquivos, 0 mudados/2 novos alheios; janela da 1aa limpa) e o
+**ensaio descartável leve 10/10 de deriva**
+(fontes 13/13 sem deriva, nascimento atual v3/`--estrito`, `plan`
+determinístico, origem = scratch; biblioteca/verificador não
+copiados/forkados/montados). O mecanismo pós-troca/sombreamento/
+fnmatch/commit/`revert` fica herdado do ensaio 22/22 da 1m e dos
+10/10 da 1n/1o/1p/1q/1r/1s/1t/1u/1v/1w/1x/1y/1z/1aa. Nenhuma decisão/export/PCK/repo/push é
+presumido. Registro Lucas: H16 perfeito, bico tL rejeitado/vestido
+ok, prioridades perna/braços/mãos/rosto/círculo, commits pequenos
+graduais só verificados autorizados, sem commit feio, não 0.2
+— não preenche D1–D7 nem autoriza esta receita. O ensaio
+**não** prova export/PCK do Godot (D6), repo/branch/push reais nem a
+troca do texto do kit — essas conferências continuam obrigatórias
+abaixo.
+
+## Adoção imediata (scratch, hoje)
+
+1. Coordenador cola o texto do kit trocando só nome/objetivo, com o
+   **gerador v3** da 1g (marcador `gerar_frente/3`); agente gera,
+   `--validar . --estrito`, etapas reais (corpo: julgamento visual
+   manual obrigatório, validar SEM ROUPA escondendo
+   `dress_001*`+`panties_001*`, nunca `body_010*`; V30 lado a lado
+   na mesma pose/enquadramento do vídeo ou declarar sem equivalente
+   direto, print isolado não basta; portão `max_local`,
+   Lucas/PC/S25 final quando aplicável), `plan`+`run`.
+   Medido na 1ab: marcador v3 6/6 nas adoções novas desde a 1aa
+   (77/77 nas janelas medidas) —
+   manter o texto; trocar o texto reabre nascimento sem proveniência.
+2. Auditoria sem `--estrito`; legado/ausente é aviso, problema de
+   mecanismo/identidade/fork/julgamento é do dono. Nunca migrar
+   frente viva nem reescrever BRIEF alheio.
+3. Saúde por parse/stat; hash de saída é do `plan` da própria frente.
+
+## Correção do aviso BRIEF≠params (só o dono da frente)
+
+Aviso persistente: `perna-titjob-prioridade-2026-12-14` —
+"objetivo do BRIEF difere do params do front.json". **Quem corrige é
+o dono da frente viva; terceiro não toca.** Procedimento:
+
+1. Escolher o texto canônico do objetivo (o que a frente de fato
+   entrega hoje).
+2. Preferir alinhar **`BRIEF.json:objetivo` := `front.json:params.objetivo`**
+   (copiar verbatim, inclusive acentos/espaços): `params` entra na
+   chave de **todas** as etapas — mudar `params` refaz tudo; mudar só
+   o BRIEF não invalida etapa concluída. Só inverter (alinhar
+   `params` ao BRIEF) se o params estiver errado de fato, sabendo
+   que o próximo `run` refaz as etapas afetadas.
+3. Não mudar nome/front_id nem apagar etapas na mesma edição.
+4. Conferir: gerador v3 `--validar <frente>` (auditoria) sem o aviso
+   e `plan` sem `run` inesperado; registrar a correção no relatório
+   da própria frente. Se a frente já fechou (DONE), não reabrir só
+   pelo aviso — anotar e deixar.
+
+## Correção do problema de julgamento visual (só o dono da frente)
+
+Problema da 1s/1t/1u/1v/1w/1x/1y/1z/1aa/1ab (validador 63/64 → 70/71 → 74/75 → 77/78 → 80/81 → 87/88 → 91/92 → 94/95 → 100/101 → 106/107):
+`titjob-squeeze-v28-2026-12-14` — frente de corpo sem etapa manual
+de julgamento visual. **Medido na 1t/1u/1v/1w/1x/1y/1z/1aa/1ab:** a v28 fechou DONE sem
+corrigir nela mesma (terceiro não reescreve frente fechada; não
+reabrir só por isso) e as sucessoras `titjob-squeeze-v29-2026-12-14`,
+`titjob-squeeze-v30-2026-12-14`, `titjob-squeeze-v31-2026-12-14`,
+`titjob-squeeze-v32-2026-12-14` e `titjob-squeeze-v33-2026-12-14` e
+`titjob-squeeze-v34-2026-12-14`, que receberam o steer, nasceram com
+`04_julgamento_visual` manual e validador ok, fechando DONE com a
+etapa marcada (v33 com declaração explícita de sem render/sem
+julgamento visual na rodada — declaração corrigida, olhar ainda
+futuro); a v35 nasceu com etapa manual de julgamento declarada e
+validador ok, viva em andamento na leitura 1ab — etapa
+declarada/marcada ≠ olhar presumido.
+Procedimento para frente viva na mesma situação: **quem corrige é o
+dono; terceiro não toca.** Adicionar etapa `manual` de julgamento
+(ex. `04_julgamento_visual`) antes do relatório/anúncio, com a
+folha/render como entrada e `out/julgamento.md` como saída, instrução
+de OLHAR SEM ROUPA (escondendo `dress_001*`+`panties_001*`, nunca
+`body_010*`), V30 lado a lado com o jogo na mesma
+pose/enquadramento do vídeo ou declarar sem equivalente direto
+(print isolado não basta), perfil incluído, portão `max_local`,
+Lucas/PC/S25 final; só
+marcar depois de olhar de verdade. Conferir: gerador v3
+`--validar <frente>` (auditoria) sem o problema e `plan` coerente;
+registrar no relatório da própria frente. Se a prova for só offline
+sem render, declarar isso na etapa — o que não pode é anunciar corpo
+sem julgamento declarado.
+
+## Quando o destino for decidido (commit único)
+
+Pré-condições: folha D1–D7 preenchida e colada aqui, árvore limpa no
+repo/branch escolhidos, janela exclusiva (nenhuma frente viva
+escrevendo no mesmo repo durante a execução).
+
+```
+D1 repo: ____  D2 branch: ____  D3 executor: ____  D4 push: ____
+D5 PYTHONPATH: ____  D6 .gdignore/export: ____  D7 gerador/verificador: ____
+Decidido por: ____  Data: ____  Baseline pré: 1aa (dirs 858, adoção 101, validador 100/101, v3 6/6 desde 1z); auditoria 1ab dirs 864, adoção 107, validador 106/107, v3 6/6 desde 1aa
+```
+
+1. Conferir as **fontes** antes de copiar (falha alto, exit≠0 para):
+   `python3 verificar_inventario.py --inventario PACOTE_DESTINO.json
+   --modo fontes --raiz ~/workspace/scratch` = OK 13/13. Conferir
+   também o sha256 do próprio inventário contra o pacote 1k/1l/1m/1n/1o/1p/1q/1r/1s/1t/1u/1v/1w/1x/1y/1z/1aa/1ab
+   (`b66a8b67ae089ccb0dd6d920142c33e60d05bd09eb9f04fc0ce2293ad41d46c2`)
+   — o verificador prova disco=inventário, não a autenticidade dele.
+2. Copiar os **12 arquivos** do inventário para
+   `tools/checkpoint_frentes/` (11 do pacote 1b + `ORIGEM.json` da
+   1g; total 66.631 B; inclui `.gdignore` **vazio** — não escrever
+   nada nele, conteúdo é ignorado e pattern não existe) e colar o
+   snippet (327 B) no `.gitignore` do repo = **13 itens**. Não criar
+   `BRIEF.json`/`front.json` em `tools/`; não usar flag de modo
+   origem sem artefato.
+3. Junto, fora do pacote (D7): validador v3 em
+   `tools/gerar_frente.py` e o verificador 1i em
+   `tools/verificar_inventario.py`, com `--origem
+   <repo>/tools`/constantes atualizadas e âncora `CKPT_SHA256`
+   mantida. Integrar sem o v3 mantém a falha alto provada na 1g/1h.
+4. Verificar **antes** do commit, no destino real, nesta ordem
+   (verificador antes do unittest, que gera `__pycache__`):
+   - `python3 tools/verificar_inventario.py --inventario
+     <PACOTE_DESTINO.json> --raiz <repo> --gitignore
+     <repo>/.gitignore --snippet-arquivo <SNIPPET_GITIGNORE.txt>`
+     = exit 0 (extra/ausente/snippet/hash/bytes/ORIGEM cruzado;
+     qualquer `FALHA` nomeada para o commit);
+   - `python3 tools/gerar_frente.py --validar <repo>/tools --origem
+     <repo>/tools` = `biblioteca_origem: true`, formato
+     `origem_pacote`;
+   - unittest 19/19 com `PYTHONPATH=<repo>/tools` (depois, se
+     reverificar, declarar `--ignorar-glob '*/__pycache__/*'`
+     explicitamente — nunca ignorar em silêncio);
+   - `plan` de uma frente existente importando do destino;
+   - **`.gdignore`/export (D6):** abrir/importar o projeto no Godot e
+     conferir que `tools/checkpoint_frentes/` não aparece no
+     FileSystem dock nem gera `.import`; exportar (ou listar o PCK) e
+     conferir que nenhum arquivo de `tools/` entrou — atenção a
+     preset com `include_filter` amplo (`*.json`/`*.txt`) e aos `.py`
+     soltos em `tools/` (gerador/verificador), que o `.gdignore` da
+     subpasta não cobre. Modelo fnmatch da 1m (fontes sem deriva na 1n/1o/1p/1q/1r/1s/1t/1u/1v/1w/1x/1y/1z/1aa/1ab): include `*.json`
+     alcançaria 3 arquivos sob o `.gdignore` (incl. `ORIGEM.json`),
+     include `*.py` alcançaria 9 (incl. os 2 soltos), exclude
+     `tools/*` cobriria 14/14 — modelo não é PCK; só a listagem real
+     prova a interação `.gdignore` × include. Se algo entrar, parar:
+     `exclude_filter="tools/*"` é decisão própria (D6c), não ajuste
+     silencioso;
+   - varredura somente leitura comparável à 1aa/1ab (adoção ≥107, validador sem problema novo além do histórico nomeado da v28 DONE,
+     marcador das novas, forks 0, aviso BRIEF≠params só se o dono
+     ainda não corrigiu).
+5. Commit único só com `tools/checkpoint_frentes/**` + `.gitignore`
+   (+ validador/verificador/kit conforme D7); `git status
+   --porcelain` conferido antes. Trocar o `PYTHONPATH` do texto do
+   kit para `<repo>/tools` **no mesmo movimento** (D5) — nunca os
+   dois caminhos vivos (sombreamento silencioso provado na 1m, fontes sem deriva na 1n/1o/1p/1q/1r/1s/1t/1u/1v/1w/1x/1y/1z/1aa/1ab: em
+   `-m`, o primeiro caminho do `PYTHONPATH` vence com exit 0),
+   nunca um sem o outro. Conferir a origem importada:
+   `find_spec('checkpoint_frentes').origin`/`ckpt.__file__` começando
+   por `<repo>/tools`. Push conforme D4 (recomendado: commit local
+   primeiro, push após a varredura pós-integração).
+6. Primeira frente nascida pós-troca (mecanismo ensaiado 22/22 na
+   1m, deriva leve 10/10 na 1n/1o/1p/1q/1r/1s/1t/1u/1v/1w/1x/1y/1z/1aa/1ab): gerar chamando o gerador pelo caminho direto
+   `<repo>/tools/gerar_frente.py` (ancora `sys.path[0]` em `tools/`
+   mesmo com `PYTHONPATH` velho), conferir marcador
+   `gerar_frente/3`, `--validar . --estrito` ok, `plan` importando
+   de `<repo>/tools` e origem importada no destino; registrar na
+   varredura seguinte contra a baseline 1aa/1ab.
+7. Manutenção: mudou arquivo do pacote ⇒ atualizar o hash dele em
+   `ORIGEM.json` **e** no inventário no mesmo commit, e reverificar
+   com o verificador; mudou `ckpt.py` ⇒ também a âncora no
+   validador; arquivo novo no pacote ⇒ entra no `ORIGEM.json` e no
+   inventário. Divergência falha alto, de propósito.
+8. Rollback: `git revert <commit único>` (cria commit inverso, sem
+   reescrever histórico — seguro mesmo após push; `reset`/force-push
+   só se o commit nunca saiu da máquina) e voltar o texto do
+   kit/`PYTHONPATH` ao scratch da biblioteca; frentes schema
+   continuam válidas nos dois sentidos, sem migração. Conferir com
+   varredura comparável à 1aa/1ab que adoção/marcador não regrediram.
