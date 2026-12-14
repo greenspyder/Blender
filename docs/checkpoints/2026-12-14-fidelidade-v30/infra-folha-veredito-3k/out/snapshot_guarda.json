@@ -1,0 +1,21 @@
+{
+ "quando_unix": 1797276020,
+ "metodo": "snapshot unico /proc/*/exe + loadavg no mesmo instante; sem polling/sleep",
+ "godot_vivos": 5,
+ "godot_cwds_amostra": [
+  "/home/hatch/workspace/scratch/peca-pelve-v16-2026-12-14/game",
+  "/home/hatch/workspace/scratch/pelve-v15-2026-12-14/game",
+  "/home/hatch/workspace/scratch/perna-titjob-aplicacao-v4-2026-12-14/proj",
+  "/home/hatch/workspace/scratch/perna-titjob-v4-2026-12-14/import_proj",
+  "/home/hatch/workspace/scratch/rosto-prioridade-v4-2026-12-14/proj"
+ ],
+ "loadavg": [
+  6.85,
+  7.87,
+  9.09
+ ],
+ "ncpu": 4,
+ "criterio_janela_livre": "0 Godot e load1 <= ncpu",
+ "janela_exclusiva_livre": false,
+ "decisao": "NAO executar: preparo offline/auditoria; C2 180 e passe ID pendentes"
+}
