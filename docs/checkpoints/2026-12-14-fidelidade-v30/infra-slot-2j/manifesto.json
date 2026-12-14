@@ -1,0 +1,95 @@
+{
+ "frente": "infra-render-slot-ack-2j-2026-12-14",
+ "arquivos": {
+  "BRIEF.json": {
+   "sha256": "77d29dcbcec1b3fd87e6174632e299b103f23a2eff25c77697274cfdef84b7bd",
+   "bytes": 935
+  },
+  "PACOTE_RODADA_ACK.md": {
+   "sha256": "f3d50d113dc173de6c1436d696a1d7624f820659f08754dbd980d264f2a47d84",
+   "bytes": 8349
+  },
+  "README.md": {
+   "sha256": "fdb7c07f408560d66a6d9d760a5a46aa6e7b629c76016886cef8c61dd0f8d8bb",
+   "bytes": 682
+  },
+  "RELATORIO.md": {
+   "sha256": "2f6a464d04ef81e398a741ea64afe07336ad813794b97fd3c91f4c0463d125fb",
+   "bytes": 7255
+  },
+  "ack_gate.py": {
+   "sha256": "7371c04de664c742499000fabd47d41d8b182719742bb887f6e85632e4e1d558",
+   "bytes": 10544
+  },
+  "auditoria_capacidade.py": {
+   "sha256": "4702f7c9e5c4990d854fefd1414c12783e0107d13b482bf09e39226b77e27c0c",
+   "bytes": 9089
+  },
+  "ensaio_ack.py": {
+   "sha256": "2681d1eaa97f9c92911fcae8d17db81f8408ae91feb759a4dde89d64c8bbea02",
+   "bytes": 4476
+  },
+  "ensaio_deriva.py": {
+   "sha256": "d5f9ef521ff824bd9103940f57fba81661b9afa5600bcaa66fe5fa76373022f1",
+   "bytes": 9673
+  },
+  "front.json": {
+   "sha256": "41945df81c6d1425966dbb0f8852245a70f8321bac8a38f4ed6041bd2b7acaba",
+   "bytes": 3510
+  },
+  "out/fontes.json": {
+   "sha256": "c5adcdd46748ebae06ed2f06117f00b6407ddf10f8b7d77082c07d770ba0398c",
+   "bytes": 2457
+  },
+  "out/implementacao.md": {
+   "sha256": "9be5c329b47cdf83236442b969028a93dd7c5b77d55546bb4d3bc46d7f87a4b7",
+   "bytes": 664
+  },
+  "resultados/auditoria.json": {
+   "sha256": "3196beb20789cd1a248e58331469321716656b5e15c1b4c7bae9a6dbd9b7b51e",
+   "bytes": 8772
+  },
+  "resultados/deriva.json": {
+   "sha256": "c95e9d7ef25c8ddabd6e39133b8a4a3e1cae01c6268781f4e62bbdd05d628058",
+   "bytes": 7555
+  },
+  "resultados/ensaio.json": {
+   "sha256": "32fdd754893a2bc0cc650c6bcecf950989185e290c51d11a175d69a74a675baf",
+   "bytes": 5052
+  },
+  "resultados/estresse.json": {
+   "sha256": "e50d80386dc91ab716ad9d79a344c03ee5047a5df73f94cf364ea39fcf08eae4",
+   "bytes": 195
+  },
+  "resultados/testes.json": {
+   "sha256": "9b9fe6513673eeadb7b0a7c394e0fdaebd868ac4b4be71ad3a616e070c8cad2b",
+   "bytes": 1651
+  },
+  "scripts/passo_auditoria.py": {
+   "sha256": "c5641d7d4585a00feca78adf8702d3b615489e2edd05cee3dd997d2b67b53abf",
+   "bytes": 1231
+  },
+  "scripts/passo_ensaio_estresse.py": {
+   "sha256": "5c0279b8b9b55fa4dc5f22b3050200611801b2ddff5bacf0e9d0504ee4ed4ce4",
+   "bytes": 3564
+  },
+  "scripts/passo_fontes.py": {
+   "sha256": "33bd346c0fa0613721a716f784c972f96f2791f9197fa13fe8c123a994d9c2a7",
+   "bytes": 2564
+  },
+  "scripts/passo_manifesto.py": {
+   "sha256": "0e2803b2faa78b68201e8628c9e6488d7407afa74d92454c9a3756800e6df4e1",
+   "bytes": 1090
+  },
+  "scripts/passo_testes.py": {
+   "sha256": "273d70d9d9acdc87669e4875e999fdfd30fa2f4606273679beea32cc872df7ff",
+   "bytes": 496
+  },
+  "testes_ack.py": {
+   "sha256": "bcb52b914be0b3532b692a4ba6718d501d2556674d95719cdcaf9f29e12cb5e4",
+   "bytes": 9689
+  }
+ },
+ "total": 22,
+ "nota": "checkpoint.json/DONE/eventos.jsonl sao da biblioteca ckpt; hashes finais no relatorio"
+}

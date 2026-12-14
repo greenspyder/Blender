@@ -1,0 +1,199 @@
+#!/usr/bin/env python3
+"""Ensaio de deriva parser/quorum/rollback (2j) — offline, deterministico.
+
+Deriva = o mundo muda entre o pacote congelado e a coleta: texto de ack
+quase-canonico (parser differential), roster que entra/sai/troca dono no
+meio da janela, relogio/tempo malformado, rollback acionado/removido/
+reacionado. Regra unica: ambiguidade e divergencia = NO-GO/fenceado,
+nunca resolvidas por leniencia. Store de rollback e temporario dentro
+desta frente (tempfile); store real nunca tocado, nenhum steer enviado,
+nenhum cordao ligado, ninguem morto.
+"""
+from __future__ import annotations
+import hashlib, json, sys, tempfile
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent
+sys.path.insert(0, str(BASE))
+from ack_gate import GATE_SHA256, GATE_2E_SHA256, avaliar, parse_ack  # noqa: E402
+
+ACK2G = f"ack-gate 2g {GATE_SHA256}"
+ACK2E = f"ack-gate 2e {GATE_2E_SHA256}"
+GATE_2G_DIR = BASE.parent / "infra-render-slot-rollback-fencing-2g-2026-12-14"
+
+
+def _roster():
+    return [{"front_id": f"corpo-sim-{i+1}", "capaz_render": True}
+            for i in range(3)] + [{"front_id": "infra-sim",
+                                   "capaz_render": False}]
+
+
+def _todos(roster, t=10.0):
+    return [{"front_id": r["front_id"],
+             "texto": "sem-render" if r["front_id"] == "infra-sim" else ACK2G,
+             "t_s": t} for r in roster]
+
+
+def deriva_parser():
+    """Variantes que um parser leniente aceitaria; o canonico byte-exato
+    rejeita todas (2j: sem normalizacao de espacos/maiusculas)."""
+    casos = [
+        ("canonico", ACK2G, "ack-gate"),
+        ("espacos_ascii_extras", f"  ack-gate   2g\t{GATE_SHA256} ", "invalido"),
+        ("tab_separador", f"ack-gate\t2g\t{GATE_SHA256}", "invalido"),
+        ("newline_final", ACK2G + "\n", "invalido"),
+        ("sem_render_espacos", " sem-render ", "invalido"),
+        ("texto_longo", ACK2G + " " + "x" * 80, "invalido"),
+        ("sha_maiusculo", f"ack-gate 2g {GATE_SHA256.upper()}", "invalido"),
+        ("versao_maiuscula", f"ack-gate 2G {GATE_SHA256}", "invalido"),
+        ("comando_maiusculo", f"ACK-GATE 2g {GATE_SHA256}", "invalido"),
+        ("nbsp_separador", "ack-gate\u00a02g\u00a0" + GATE_SHA256, "invalido"),
+        ("zero_width_no_comando", "ack\u200b-gate 2g " + GATE_SHA256, "invalido"),
+        ("homoglyph_cirilico", "\u0430ck-gate 2g " + GATE_SHA256, "invalido"),
+        ("crase_markdown", f"`{ACK2G}`", "invalido"),
+        ("prefixo_ok", f"ok {ACK2G}", "invalido"),
+        ("sufixo_ponto", ACK2G + ".", "invalido"),
+        ("sha_prefixo_0x", f"ack-gate 2g 0x{GATE_SHA256}", "invalido"),
+        ("sha_com_hifens", "ack-gate 2g " + "-".join(
+            GATE_SHA256[i:i+8] for i in range(0, 64, 8)), "invalido"),
+        ("duas_linhas", ACK2G + "\nsem-render", "invalido"),
+        ("sem_render_ponto", "sem-render.", "invalido"),
+        ("sem_render_espaco_interno", "sem - render", "invalido"),
+        ("versao_2h_futura", f"ack-gate 2h {GATE_SHA256}", "invalido"),
+        ("rotulo_2g_sha_2e", f"ack-gate 2g {GATE_2E_SHA256}", "invalido"),
+        ("controle_nul", ACK2G + "\x00", "invalido"),
+    ]
+    out = []
+    for nome, texto, esperado in casos:
+        tipo = parse_ack(texto)["tipo"]
+        assert tipo == esperado, (nome, tipo, esperado)
+        out.append({"caso": nome, "tipo": tipo, "esperado": esperado})
+    return out
+
+
+def deriva_quorum():
+    r = _roster()
+    cen = []
+
+    def caso(nome, roster, acks, esperado, **kw):
+        d = avaliar(roster, acks, dono_id=kw.pop("dono_id", "corpo-sim-1"),
+                    **kw)
+        assert d["decisao"] == esperado, (nome, d)
+        assert d["cordao_ligado"] is False and d["steer_enviado"] is False
+        assert d["mortos"] == 0
+        cen.append({"cenario": nome, "decisao": d["decisao"],
+                    "motivos": d["motivos"], "faltantes": d["faltantes"],
+                    "desconhecidos": d["desconhecidos"]})
+
+    caso("base_sem_deriva_go", r, _todos(r), "GO")
+    # frente nova nasce durante a janela e responde: roster congelado
+    # divergiu do vivo -> re-auditar, nao contar por fora
+    caso("frente_nova_na_janela_nogo", r, _todos(r) + [
+        {"front_id": "corpo-nova", "texto": ACK2G, "t_s": 30.0}], "NO-GO")
+    # frente sai do roster novo mas o ack velho dela chega: idem
+    r2 = [x for x in r if x["front_id"] != "corpo-sim-3"]
+    caso("ack_de_frente_que_saiu_nogo", r2, _todos(r), "NO-GO")
+    # roster novo sem a que saiu, acks so do roster novo: GO (re-congelado)
+    caso("roster_recongelado_go", r2, _todos(r2), "GO")
+    # dono troca no meio: dono novo so deu sem-render -> NO-GO
+    acks = _todos(r)
+    acks[1] = {"front_id": "corpo-sim-2", "texto": "sem-render", "t_s": 10.0}
+    caso("dono_trocado_sem_ack_gate_nogo", r, acks, "NO-GO",
+         dono_id="corpo-sim-2")
+    # excecao 2e registrada para outra frente nao cobre esta
+    acks = _todos(r)
+    acks[1] = {"front_id": "corpo-sim-2", "texto": ACK2E, "t_s": 10.0}
+    caso("excecao_2e_de_outra_frente_nogo", r, acks, "NO-GO",
+         excecoes_obediencia=["corpo-sim-3"])
+    caso("excecao_2e_certa_go_condicional", r, acks, "GO_CONDICIONAL",
+         excecoes_obediencia=["corpo-sim-2"])
+    # tempo derivado/malformado: NaN (GO espurio na 2h), inf, bool, texto
+    for nome, t in [("t_nan_nogo", float("nan")), ("t_inf_nogo", float("inf")),
+                    ("t_bool_nogo", True), ("t_texto_nogo", "10")]:
+        acks = _todos(r); acks[0] = {**acks[0], "t_s": t}
+        caso(nome, r, acks, "NO-GO")
+    # entrada malformada nao quebra o avaliador (crash na 2h)
+    caso("ack_nao_objeto_nogo", r, _todos(r) + ["lixo"], "NO-GO")
+    caso("roster_entrada_invalida_nogo", r + [{}], _todos(r), "NO-GO")
+    caso("janela_nan_nogo", r, _todos(r), "NO-GO", janela_s=float("nan"))
+    # ack tardio + recoleta no ciclo seguinte com roster recongelado: GO
+    acks = _todos(r); acks[2] = {**acks[2], "t_s": 121.0}
+    caso("tardio_ciclo1_nogo", r, acks, "NO-GO")
+    caso("recoleta_ciclo2_go", r, _todos(r, t=5.0), "GO")
+    # 2j: dono fora do roster congelado (GO espurio na 2i) = NO-GO
+    caso("dono_fora_do_roster_nogo", r, _todos(r) + [
+        {"front_id": "dono-externo", "texto": ACK2G, "t_s": 5.0}], "NO-GO",
+        dono_id="dono-externo")
+    # 2j: containers malformados nao quebram o avaliador (TypeError na 2i)
+    caso("roster_nao_lista_nogo", 42, _todos(r), "NO-GO")
+    caso("acks_nao_lista_nogo", r, 42, "NO-GO")
+    caso("excecao_unhashable_nogo", r, _todos(r), "NO-GO",
+         excecoes_obediencia=[[]])
+    caso("roster_texto_nogo", "corpo-sim-1", _todos(r), "NO-GO")
+    return cen
+
+
+def deriva_rollback():
+    """Rollback do kit 2g (import somente leitura) em store temporario:
+    acionar 2x, remover e reacionar, dono zumbi, nao-dono, ciclo novo."""
+    sys.path.insert(0, str(GATE_2G_DIR))
+    from gate_cliente import GateCliente, acionar_rollback  # noqa: E402
+
+    rel = {"t": 1000.0}
+    now = lambda: rel["t"]  # noqa: E731
+    out = []
+    with tempfile.TemporaryDirectory(dir=BASE) as td:
+        store = Path(td) / "store"; store.mkdir()
+        dono = GateCliente(store, "dono-sim", now_fn=now)
+        r = dono.pedir("medicao simulada", 180.0)
+        assert r.get("ok"), r
+        token_velho = dono.token
+        out.append({"passo": "dono_reservado", "token": token_velho})
+        rb1 = acionar_rollback(store, now_fn=now)
+        assert rb1["ok"] and rb1["maior_token_visto"] > token_velho, rb1
+        out.append({"passo": "rollback_1", **rb1})
+        # dono zumbi tenta efeito depois do rollback: fenceado
+        neg = dono.autorizar_medicao()
+        assert not neg["ok"], neg
+        out.append({"passo": "dono_zumbi_negado", "motivo": neg["motivo"]})
+        # nao-dono: gate abre (rollback = voltar ao comportamento anterior)
+        comum = GateCliente(store, "comum-sim", now_fn=now)
+        assert comum.pode_iniciar_godot()["pode"] is True
+        out.append({"passo": "nao_dono_gate_aberto_por_rollback"})
+        # acionar de novo: idempotente, geracao nao regride
+        rb2 = acionar_rollback(store, now_fn=now)
+        assert rb2["ok"] and rb2["maior_token_visto"] >= rb1["maior_token_visto"]
+        out.append({"passo": "rollback_2_idempotente", **rb2})
+        # remover ROLLBACK nao ressuscita token velho
+        (store / "ROLLBACK").unlink()
+        neg2 = dono.autorizar_medicao()
+        assert not neg2["ok"], neg2
+        out.append({"passo": "remover_rollback_nao_ressuscita",
+                    "motivo": neg2["motivo"]})
+        # ciclo novo: dono novo pede e recebe token maior, nunca reuso
+        rel["t"] += 10.0
+        novo = GateCliente(store, "dono-novo-sim", now_fn=now)
+        r2 = novo.pedir("ciclo novo simulado", 180.0)
+        assert r2.get("ok") and novo.token > token_velho, r2
+        out.append({"passo": "ciclo_novo_token_maior", "token": novo.token})
+        # reacionar no ciclo novo fenceia o dono novo tambem
+        rb3 = acionar_rollback(store, now_fn=now)
+        assert rb3["ok"] and not novo.autorizar_medicao()["ok"]
+        out.append({"passo": "rollback_ciclo_novo_fenceia", **rb3})
+    return out
+
+
+def rodar():
+    doc = {"parser": deriva_parser(), "quorum": deriva_quorum(),
+           "rollback": deriva_rollback(),
+           "steers_reais_enviados": 0, "cordao_ligado": False,
+           "store_real_tocado": False, "mortos": 0}
+    doc["total_casos"] = (len(doc["parser"]) + len(doc["quorum"])
+                          + len(doc["rollback"]))
+    doc["sha256_canonico"] = hashlib.sha256(json.dumps(
+        doc, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+    return doc
+
+
+if __name__ == "__main__":
+    print(json.dumps(rodar(), indent=1, ensure_ascii=False))
