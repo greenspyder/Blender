@@ -1,0 +1,110 @@
+{
+ "OFF": {
+  "stroke_mm": 0,
+  "r_local_mm": 21,
+  "amount": 0.0,
+  "max_local_mm": 9.41,
+  "folga_mm": 21.9,
+  "contato_0_2mm_verts": 0,
+  "perto_0_5mm_verts": 0,
+  "clipping_verts": 0,
+  "verts_canal_g>0.01": 13260,
+  "indent_dose": 0.0
+ },
+ "CONTACT": {
+  "stroke_mm": 0,
+  "r_local_mm": 21,
+  "amount": 0.0,
+  "max_local_mm": 9.08,
+  "folga_mm": 19.2,
+  "contato_0_2mm_verts": 0,
+  "perto_0_5mm_verts": 0,
+  "clipping_verts": 0,
+  "verts_canal_g>0.01": 13260,
+  "indent_dose": 0.35
+ },
+ "D0": {
+  "stroke_mm": 0,
+  "r_local_mm": 21,
+  "amount": 1.0,
+  "max_local_mm": 7.93,
+  "folga_mm": 1.2,
+  "contato_0_2mm_verts": 1,
+  "perto_0_5mm_verts": 2,
+  "clipping_verts": 0,
+  "verts_canal_g>0.01": 13260,
+  "indent_dose": 0.0
+ },
+ "D075": {
+  "stroke_mm": 0,
+  "r_local_mm": 21,
+  "amount": 1.0,
+  "max_local_mm": 7.93,
+  "folga_mm": 1.2,
+  "contato_0_2mm_verts": 1,
+  "perto_0_5mm_verts": 2,
+  "clipping_verts": 0,
+  "verts_canal_g>0.01": 13260,
+  "indent_dose": 0.75
+ },
+ "D1": {
+  "stroke_mm": 0,
+  "r_local_mm": 21,
+  "amount": 1.0,
+  "max_local_mm": 9.41,
+  "folga_mm": 1.2,
+  "contato_0_2mm_verts": 1,
+  "perto_0_5mm_verts": 3,
+  "clipping_verts": 0,
+  "verts_canal_g>0.01": 13260,
+  "indent_dose": 1.0
+ },
+ "f0": {
+  "stroke_mm": -35,
+  "r_local_mm": 19,
+  "amount": 1.22,
+  "max_local_mm": 9.67,
+  "folga_mm": 2.0,
+  "contato_0_2mm_verts": 1,
+  "perto_0_5mm_verts": 2,
+  "clipping_verts": 0,
+  "verts_canal_g>0.01": 9314,
+  "indent_dose": 1.0
+ },
+ "f025": {
+  "stroke_mm": 0,
+  "r_local_mm": 21,
+  "amount": 1.0,
+  "max_local_mm": 8.44,
+  "folga_mm": 1.2,
+  "contato_0_2mm_verts": 1,
+  "perto_0_5mm_verts": 3,
+  "clipping_verts": 0,
+  "verts_canal_g>0.01": 13260,
+  "indent_dose": 0.9
+ },
+ "f05": {
+  "stroke_mm": 35,
+  "r_local_mm": 24,
+  "amount": 0.55,
+  "max_local_mm": 5.31,
+  "folga_mm": 1.0,
+  "contato_0_2mm_verts": 1,
+  "perto_0_5mm_verts": 2,
+  "clipping_verts": 0,
+  "verts_canal_g>0.01": 15346,
+  "indent_dose": 0.55
+ },
+ "f075": {
+  "stroke_mm": 0,
+  "r_local_mm": 21,
+  "amount": 1.0,
+  "max_local_mm": 8.44,
+  "folga_mm": 1.2,
+  "contato_0_2mm_verts": 1,
+  "perto_0_5mm_verts": 3,
+  "clipping_verts": 0,
+  "verts_canal_g>0.01": 13260,
+  "indent_dose": 0.9
+ }
+}

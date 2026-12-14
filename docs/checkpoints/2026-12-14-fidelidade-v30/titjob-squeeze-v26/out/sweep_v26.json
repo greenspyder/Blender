@@ -1,0 +1,709 @@
+{
+ "base_v25": {
+  "OFF": {
+   "max_local_mm": 9.407,
+   "folga_mm": 21.93,
+   "clipping": 0,
+   "canal_sup_n_ax45": 2,
+   "amount": 0.0
+  },
+  "CONTACT": {
+   "max_local_mm": 9.084,
+   "folga_mm": 19.21,
+   "clipping": 0,
+   "canal_sup_n_ax45": 4,
+   "amount": 0.0
+  },
+  "D0": {
+   "max_local_mm": 7.929,
+   "folga_mm": 1.24,
+   "clipping": 0,
+   "canal_sup_n_ax45": 14,
+   "amount": 1.0
+  },
+  "D075": {
+   "max_local_mm": 7.929,
+   "folga_mm": 1.21,
+   "clipping": 0,
+   "canal_sup_n_ax45": 14,
+   "amount": 1.0
+  },
+  "D1": {
+   "max_local_mm": 9.189,
+   "folga_mm": 1.2,
+   "clipping": 0,
+   "canal_sup_n_ax45": 14,
+   "amount": 1.0
+  },
+  "f0": {
+   "max_local_mm": 9.957,
+   "folga_mm": 1.99,
+   "clipping": 0,
+   "canal_sup_n_ax45": 14,
+   "amount": 1.22
+  },
+  "f025": {
+   "max_local_mm": 8.594,
+   "folga_mm": 1.21,
+   "clipping": 0,
+   "canal_sup_n_ax45": 14,
+   "amount": 1.0
+  },
+  "f05": {
+   "max_local_mm": 4.946,
+   "folga_mm": 1.0,
+   "clipping": 0,
+   "canal_sup_n_ax45": 14,
+   "amount": 0.55
+  },
+  "f075": {
+   "max_local_mm": 8.594,
+   "folga_mm": 1.21,
+   "clipping": 0,
+   "canal_sup_n_ax45": 14,
+   "amount": 1.0
+  }
+ },
+ "ok": [
+  {
+   "params": {
+    "close": 0.008,
+    "pillow": 0.016,
+    "dz": 0.0135,
+    "dy": 0.006,
+    "udx": 0.0058,
+    "cax": 0.055,
+    "cy": 0.805,
+    "sax": 0.045,
+    "sy": 0.12,
+    "zg": [
+     0.12,
+     0.21
+    ],
+    "pg": [
+     0.14,
+     0.22
+    ],
+    "axlo": 0.03,
+    "tanh_close": 0.08,
+    "tanh_canal": 0.016,
+    "canal": 0.006,
+    "depth": 0.0085
+   },
+   "D1": {
+    "max_local_mm": 8.874,
+    "folga_mm": 1.21,
+    "clipping": 0,
+    "canal_sup_n_ax45": 14,
+    "amount": 1.0
+   },
+   "f0": {
+    "max_local_mm": 9.674,
+    "folga_mm": 1.99,
+    "clipping": 0,
+    "canal_sup_n_ax45": 14,
+    "amount": 1.22
+   }
+  },
+  {
+   "params": {
+    "close": 0.008,
+    "pillow": 0.016,
+    "dz": 0.015,
+    "dy": 0.006,
+    "udx": 0.0065,
+    "cax": 0.055,
+    "cy": 0.805,
+    "sax": 0.045,
+    "sy": 0.12,
+    "zg": [
+     0.12,
+     0.21
+    ],
+    "pg": [
+     0.14,
+     0.22
+    ],
+    "axlo": 0.03,
+    "tanh_close": 0.08,
+    "tanh_canal": 0.016,
+    "canal": 0.006,
+    "depth": 0.0085
+   },
+   "D1": {
+    "max_local_mm": 9.143,
+    "folga_mm": 1.21,
+    "clipping": 0,
+    "canal_sup_n_ax45": 14,
+    "amount": 1.0
+   },
+   "f0": {
+    "max_local_mm": 9.674,
+    "folga_mm": 1.99,
+    "clipping": 0,
+    "canal_sup_n_ax45": 14,
+    "amount": 1.22
+   }
+  },
+  {
+   "params": {
+    "close": 0.008,
+    "pillow": 0.016,
+    "dz": 0.016,
+    "dy": 0.006,
+    "udx": 0.007,
+    "cax": 0.055,
+    "cy": 0.805,
+    "sax": 0.045,
+    "sy": 0.12,
+    "zg": [
+     0.12,
+     0.21
+    ],
+    "pg": [
+     0.14,
+     0.22
+    ],
+    "axlo": 0.03,
+    "tanh_close": 0.08,
+    "tanh_canal": 0.016,
+    "canal": 0.006,
+    "depth": 0.0085
+   },
+   "D1": {
+    "max_local_mm": 9.413,
+    "folga_mm": 1.21,
+    "clipping": 0,
+    "canal_sup_n_ax45": 14,
+    "amount": 1.0
+   },
+   "f0": {
+    "max_local_mm": 9.674,
+    "folga_mm": 1.99,
+    "clipping": 0,
+    "canal_sup_n_ax45": 14,
+    "amount": 1.22
+   }
+  },
+  {
+   "params": {
+    "close": 0.008,
+    "pillow": 0.016,
+    "dz": 0.017,
+    "dy": 0.006,
+    "udx": 0.0075,
+    "cax": 0.055,
+    "cy": 0.805,
+    "sax": 0.045,
+    "sy": 0.12,
+    "zg": [
+     0.12,
+     0.21
+    ],
+    "pg": [
+     0.14,
+     0.22
+    ],
+    "axlo": 0.03,
+    "tanh_close": 0.08,
+    "tanh_canal": 0.016,
+    "canal": 0.006,
+    "depth": 0.0085
+   },
+   "D1": {
+    "max_local_mm": 9.798,
+    "folga_mm": 1.21,
+    "clipping": 0,
+    "canal_sup_n_ax45": 14,
+    "amount": 1.0
+   },
+   "f0": {
+    "max_local_mm": 9.674,
+    "folga_mm": 1.99,
+    "clipping": 0,
+    "canal_sup_n_ax45": 14,
+    "amount": 1.22
+   }
+  },
+  {
+   "params": {
+    "close": 0.008,
+    "pillow": 0.016,
+    "dz": 0.0135,
+    "dy": 0.006,
+    "udx": 0.0058,
+    "cax": 0.055,
+    "cy": 0.805,
+    "sax": 0.045,
+    "sy": 0.12,
+    "zg": [
+     0.12,
+     0.21
+    ],
+    "pg": [
+     0.14,
+     0.22
+    ],
+    "axlo": 0.03,
+    "tanh_close": 0.08,
+    "tanh_canal": 0.024,
+    "canal": 0.006,
+    "depth": 0.0085
+   },
+   "D1": {
+    "max_local_mm": 8.874,
+    "folga_mm": 1.34,
+    "clipping": 0,
+    "canal_sup_n_ax45": 14,
+    "amount": 1.0
+   },
+   "f0": {
+    "max_local_mm": 9.674,
+    "folga_mm": 2.08,
+    "clipping": 0,
+    "canal_sup_n_ax45": 14,
+    "amount": 1.22
+   }
+  },
+  {
+   "params": {
+    "close": 0.008,
+    "pillow": 0.016,
+    "dz": 0.015,
+    "dy": 0.006,
+    "udx": 0.0065,
+    "cax": 0.055,
+    "cy": 0.805,
+    "sax": 0.045,
+    "sy": 0.12,
+    "zg": [
+     0.12,
+     0.21
+    ],
+    "pg": [
+     0.14,
+     0.22
+    ],
+    "axlo": 0.03,
+    "tanh_close": 0.08,
+    "tanh_canal": 0.024,
+    "canal": 0.006,
+    "depth": 0.0085
+   },
+   "D1": {
+    "max_local_mm": 9.143,
+    "folga_mm": 1.34,
+    "clipping": 0,
+    "canal_sup_n_ax45": 14,
+    "amount": 1.0
+   },
+   "f0": {
+    "max_local_mm": 9.674,
+    "folga_mm": 2.08,
+    "clipping": 0,
+    "canal_sup_n_ax45": 14,
+    "amount": 1.22
+   }
+  },
+  {
+   "params": {
+    "close": 0.008,
+    "pillow": 0.016,
+    "dz": 0.016,
+    "dy": 0.006,
+    "udx": 0.007,
+    "cax": 0.055,
+    "cy": 0.805,
+    "sax": 0.045,
+    "sy": 0.12,
+    "zg": [
+     0.12,
+     0.21
+    ],
+    "pg": [
+     0.14,
+     0.22
+    ],
+    "axlo": 0.03,
+    "tanh_close": 0.08,
+    "tanh_canal": 0.024,
+    "canal": 0.006,
+    "depth": 0.0085
+   },
+   "D1": {
+    "max_local_mm": 9.415,
+    "folga_mm": 1.34,
+    "clipping": 0,
+    "canal_sup_n_ax45": 14,
+    "amount": 1.0
+   },
+   "f0": {
+    "max_local_mm": 9.674,
+    "folga_mm": 2.08,
+    "clipping": 0,
+    "canal_sup_n_ax45": 14,
+    "amount": 1.22
+   }
+  },
+  {
+   "params": {
+    "close": 0.008,
+    "pillow": 0.016,
+    "dz": 0.017,
+    "dy": 0.006,
+    "udx": 0.0075,
+    "cax": 0.055,
+    "cy": 0.805,
+    "sax": 0.045,
+    "sy": 0.12,
+    "zg": [
+     0.12,
+     0.21
+    ],
+    "pg": [
+     0.14,
+     0.22
+    ],
+    "axlo": 0.03,
+    "tanh_close": 0.08,
+    "tanh_canal": 0.024,
+    "canal": 0.006,
+    "depth": 0.0085
+   },
+   "D1": {
+    "max_local_mm": 9.801,
+    "folga_mm": 1.34,
+    "clipping": 0,
+    "canal_sup_n_ax45": 14,
+    "amount": 1.0
+   },
+   "f0": {
+    "max_local_mm": 9.674,
+    "folga_mm": 2.08,
+    "clipping": 0,
+    "canal_sup_n_ax45": 14,
+    "amount": 1.22
+   }
+  },
+  {
+   "params": {
+    "close": 0.008,
+    "pillow": 0.016,
+    "dz": 0.0135,
+    "dy": 0.006,
+    "udx": 0.0058,
+    "cax": 0.055,
+    "cy": 0.805,
+    "sax": 0.045,
+    "sy": 0.12,
+    "zg": [
+     0.12,
+     0.21
+    ],
+    "pg": [
+     0.14,
+     0.22
+    ],
+    "axlo": 0.03,
+    "tanh_close": 0.1,
+    "tanh_canal": 0.024,
+    "canal": 0.006,
+    "depth": 0.0085
+   },
+   "D1": {
+    "max_local_mm": 8.883,
+    "folga_mm": 1.34,
+    "clipping": 0,
+    "canal_sup_n_ax45": 14,
+    "amount": 1.0
+   },
+   "f0": {
+    "max_local_mm": 9.674,
+    "folga_mm": 2.09,
+    "clipping": 0,
+    "canal_sup_n_ax45": 14,
+    "amount": 1.22
+   }
+  },
+  {
+   "params": {
+    "close": 0.008,
+    "pillow": 0.016,
+    "dz": 0.015,
+    "dy": 0.006,
+    "udx": 0.0065,
+    "cax": 0.055,
+    "cy": 0.805,
+    "sax": 0.045,
+    "sy": 0.12,
+    "zg": [
+     0.12,
+     0.21
+    ],
+    "pg": [
+     0.14,
+     0.22
+    ],
+    "axlo": 0.03,
+    "tanh_close": 0.1,
+    "tanh_canal": 0.024,
+    "canal": 0.006,
+    "depth": 0.0085
+   },
+   "D1": {
+    "max_local_mm": 9.152,
+    "folga_mm": 1.34,
+    "clipping": 0,
+    "canal_sup_n_ax45": 14,
+    "amount": 1.0
+   },
+   "f0": {
+    "max_local_mm": 9.674,
+    "folga_mm": 2.09,
+    "clipping": 0,
+    "canal_sup_n_ax45": 14,
+    "amount": 1.22
+   }
+  },
+  {
+   "params": {
+    "close": 0.008,
+    "pillow": 0.016,
+    "dz": 0.016,
+    "dy": 0.006,
+    "udx": 0.007,
+    "cax": 0.055,
+    "cy": 0.805,
+    "sax": 0.045,
+    "sy": 0.12,
+    "zg": [
+     0.12,
+     0.21
+    ],
+    "pg": [
+     0.14,
+     0.22
+    ],
+    "axlo": 0.03,
+    "tanh_close": 0.1,
+    "tanh_canal": 0.024,
+    "canal": 0.006,
+    "depth": 0.0085
+   },
+   "D1": {
+    "max_local_mm": 9.411,
+    "folga_mm": 1.34,
+    "clipping": 0,
+    "canal_sup_n_ax45": 14,
+    "amount": 1.0
+   },
+   "f0": {
+    "max_local_mm": 9.674,
+    "folga_mm": 2.09,
+    "clipping": 0,
+    "canal_sup_n_ax45": 14,
+    "amount": 1.22
+   }
+  },
+  {
+   "params": {
+    "close": 0.008,
+    "pillow": 0.016,
+    "dz": 0.017,
+    "dy": 0.006,
+    "udx": 0.0075,
+    "cax": 0.055,
+    "cy": 0.805,
+    "sax": 0.045,
+    "sy": 0.12,
+    "zg": [
+     0.12,
+     0.21
+    ],
+    "pg": [
+     0.14,
+     0.22
+    ],
+    "axlo": 0.03,
+    "tanh_close": 0.1,
+    "tanh_canal": 0.024,
+    "canal": 0.006,
+    "depth": 0.0085
+   },
+   "D1": {
+    "max_local_mm": 9.795,
+    "folga_mm": 1.34,
+    "clipping": 0,
+    "canal_sup_n_ax45": 14,
+    "amount": 1.0
+   },
+   "f0": {
+    "max_local_mm": 9.674,
+    "folga_mm": 2.09,
+    "clipping": 0,
+    "canal_sup_n_ax45": 14,
+    "amount": 1.22
+   }
+  },
+  {
+   "params": {
+    "close": 0.008,
+    "pillow": 0.016,
+    "dz": 0.0135,
+    "dy": 0.006,
+    "udx": 0.0058,
+    "cax": 0.055,
+    "cy": 0.805,
+    "sax": 0.045,
+    "sy": 0.12,
+    "zg": [
+     0.12,
+     0.21
+    ],
+    "pg": [
+     0.14,
+     0.22
+    ],
+    "axlo": 0.03,
+    "tanh_close": 0.09,
+    "tanh_canal": 0.028,
+    "canal": 0.006,
+    "depth": 0.0085
+   },
+   "D1": {
+    "max_local_mm": 8.878,
+    "folga_mm": 1.38,
+    "clipping": 0,
+    "canal_sup_n_ax45": 14,
+    "amount": 1.0
+   },
+   "f0": {
+    "max_local_mm": 9.674,
+    "folga_mm": 2.13,
+    "clipping": 0,
+    "canal_sup_n_ax45": 14,
+    "amount": 1.22
+   }
+  },
+  {
+   "params": {
+    "close": 0.008,
+    "pillow": 0.016,
+    "dz": 0.015,
+    "dy": 0.006,
+    "udx": 0.0065,
+    "cax": 0.055,
+    "cy": 0.805,
+    "sax": 0.045,
+    "sy": 0.12,
+    "zg": [
+     0.12,
+     0.21
+    ],
+    "pg": [
+     0.14,
+     0.22
+    ],
+    "axlo": 0.03,
+    "tanh_close": 0.09,
+    "tanh_canal": 0.028,
+    "canal": 0.006,
+    "depth": 0.0085
+   },
+   "D1": {
+    "max_local_mm": 9.148,
+    "folga_mm": 1.38,
+    "clipping": 0,
+    "canal_sup_n_ax45": 14,
+    "amount": 1.0
+   },
+   "f0": {
+    "max_local_mm": 9.674,
+    "folga_mm": 2.13,
+    "clipping": 0,
+    "canal_sup_n_ax45": 14,
+    "amount": 1.22
+   }
+  },
+  {
+   "params": {
+    "close": 0.008,
+    "pillow": 0.016,
+    "dz": 0.016,
+    "dy": 0.006,
+    "udx": 0.007,
+    "cax": 0.055,
+    "cy": 0.805,
+    "sax": 0.045,
+    "sy": 0.12,
+    "zg": [
+     0.12,
+     0.21
+    ],
+    "pg": [
+     0.14,
+     0.22
+    ],
+    "axlo": 0.03,
+    "tanh_close": 0.09,
+    "tanh_canal": 0.028,
+    "canal": 0.006,
+    "depth": 0.0085
+   },
+   "D1": {
+    "max_local_mm": 9.413,
+    "folga_mm": 1.38,
+    "clipping": 0,
+    "canal_sup_n_ax45": 14,
+    "amount": 1.0
+   },
+   "f0": {
+    "max_local_mm": 9.674,
+    "folga_mm": 2.13,
+    "clipping": 0,
+    "canal_sup_n_ax45": 14,
+    "amount": 1.22
+   }
+  },
+  {
+   "params": {
+    "close": 0.008,
+    "pillow": 0.016,
+    "dz": 0.017,
+    "dy": 0.006,
+    "udx": 0.0075,
+    "cax": 0.055,
+    "cy": 0.805,
+    "sax": 0.045,
+    "sy": 0.12,
+    "zg": [
+     0.12,
+     0.21
+    ],
+    "pg": [
+     0.14,
+     0.22
+    ],
+    "axlo": 0.03,
+    "tanh_close": 0.09,
+    "tanh_canal": 0.028,
+    "canal": 0.006,
+    "depth": 0.0085
+   },
+   "D1": {
+    "max_local_mm": 9.798,
+    "folga_mm": 1.38,
+    "clipping": 0,
+    "canal_sup_n_ax45": 14,
+    "amount": 1.0
+   },
+   "f0": {
+    "max_local_mm": 9.674,
+    "folga_mm": 2.13,
+    "clipping": 0,
+    "canal_sup_n_ax45": 14,
+    "amount": 1.22
+   }
+  }
+ ]
+}

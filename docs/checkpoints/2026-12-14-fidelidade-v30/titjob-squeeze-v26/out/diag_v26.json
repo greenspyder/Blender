@@ -1,0 +1,164 @@
+{
+ "D1": {
+  "max_local_mm": 9.413,
+  "mesh": "body.011_nova",
+  "edge_len_mm": 24.2,
+  "va_mm": [
+   54.9,
+   743.6,
+   178.0
+  ],
+  "vb_mm": [
+   41.8,
+   760.7,
+   166.9
+  ],
+  "disp_a_mm": [
+   -4.89,
+   5.52,
+   16.89
+  ],
+  "disp_b_mm": [
+   -4.72,
+   2.39,
+   8.02
+  ]
+ },
+ "f0": {
+  "max_local_mm": 9.674,
+  "mesh": "body.011_nova",
+  "edge_len_mm": 26.7,
+  "va_mm": [
+   -12.9,
+   850.2,
+   -22.0
+  ],
+  "vb_mm": [
+   0.8,
+   873.1,
+   -21.4
+  ],
+  "disp_a_mm": [
+   6.18,
+   2.45,
+   5.91
+  ],
+  "disp_b_mm": [
+   -2.03,
+   0.6,
+   1.15
+  ]
+ },
+ "canal_OFF": {
+  "y0.7-0.76": {
+   "min_ax_mm": 32.9,
+   "n_ax_lt32mm": 0,
+   "zmax_centro_mm": null
+  },
+  "y0.76-0.82": {
+   "min_ax_mm": 59.2,
+   "n_ax_lt32mm": 0,
+   "zmax_centro_mm": null
+  },
+  "y0.82-0.88": {
+   "min_ax_mm": null,
+   "n_ax_lt32mm": 0,
+   "zmax_centro_mm": null
+  }
+ },
+ "canal_D0": {
+  "y0.7-0.76": {
+   "min_ax_mm": 6.8,
+   "n_ax_lt32mm": 18,
+   "zmax_centro_mm": 172.5
+  },
+  "y0.76-0.82": {
+   "min_ax_mm": 14.6,
+   "n_ax_lt32mm": 4,
+   "zmax_centro_mm": 162.9
+  },
+  "y0.82-0.88": {
+   "min_ax_mm": null,
+   "n_ax_lt32mm": 0,
+   "zmax_centro_mm": null
+  }
+ },
+ "canal_D075": {
+  "y0.7-0.76": {
+   "min_ax_mm": 6.5,
+   "n_ax_lt32mm": 18,
+   "zmax_centro_mm": 176.7
+  },
+  "y0.76-0.82": {
+   "min_ax_mm": 14.0,
+   "n_ax_lt32mm": 4,
+   "zmax_centro_mm": 164.8
+  },
+  "y0.82-0.88": {
+   "min_ax_mm": null,
+   "n_ax_lt32mm": 0,
+   "zmax_centro_mm": null
+  }
+ },
+ "canal_D1": {
+  "y0.7-0.76": {
+   "min_ax_mm": 0.0,
+   "n_ax_lt32mm": 25,
+   "zmax_centro_mm": 178.1
+  },
+  "y0.76-0.82": {
+   "min_ax_mm": 13.8,
+   "n_ax_lt32mm": 4,
+   "zmax_centro_mm": 165.5
+  },
+  "y0.82-0.88": {
+   "min_ax_mm": null,
+   "n_ax_lt32mm": 0,
+   "zmax_centro_mm": null
+  }
+ },
+ "apice_OFF_xplus_mm": [
+  97.7,
+  715.1,
+  206.4
+ ],
+ "apice_OFF_xminus_mm": [
+  -97.7,
+  715.1,
+  206.4
+ ],
+ "apice_D1_xplus_mm": [
+  85.2,
+  717.3,
+  220.2
+ ],
+ "apice_D1_xminus_mm": [
+  -85.2,
+  717.3,
+  220.2
+ ],
+ "interface_maos_dela": {
+  "bracos_v5_ref_nos_medio_L_mm": [
+   6,
+   690,
+   184
+  ],
+  "R_mm": [
+   -14,
+   630,
+   177
+  ],
+  "bracos_v6": "sem RELATORIO final ao conferir (build_v6 em curso); maos_v15 sem relatorio final (build em curso)",
+  "indent_dele_palma_mm": [
+   100,
+   640,
+   195
+  ],
+  "dedos_mm": [
+   68,
+   660,
+   210
+  ],
+  "nota": "centros dela centrais (ax<15mm) vs indent dele lateral (ax68-100): sem sobreposicao direta; strip medial ax32 e o unico termo que cruza a zona dos dedos dela"
+ }
+}

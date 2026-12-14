@@ -1,0 +1,75 @@
+{
+	"applied": 931,
+	"base": "pB depoisB helper DEF-breast.L/R cage 5d7bb3dd corr DIAG simetrico 0.400/0.400 torso 0.699 areola r19",
+	"breast_L": "(0.088818, 0.826459, -0.007707)",
+	"breast_R": "(-0.0886, 0.826459, -0.007707)",
+	"canal_shader_mats": 1,
+	"ciclo": "1.15Hz stroke +-35mm amount clamp(1-0.15*(r-21),0.55,1.22) CAP v16 (sweep: 1.30 max10.102 -> 1.22 max9.931 arestas originais; 1.25=9.995 margem fina demais) baixo1.22 meio1.0 alto0.55",
+	"curl_sign": [
+		1.0,
+		1.0
+	],
+	"her_arm_L": {
+		"E_cur": "(0.189995, 0.602909, 0.068073)",
+		"E_des": "(0.194339, 0.602042, 0.052965)",
+		"S": "(0.143914, 0.822218, 0.034034)",
+		"W_cur": "(0.040004, 0.639999, 0.159998)",
+		"W_des": "(0.064, 0.588, 0.176)",
+		"elbow_move_mm": 15.7442353665829,
+		"l1": 0.226668030023575,
+		"l2": 0.179785996675491
+	},
+	"her_arm_R": {
+		"E_cur": "(-0.190066, 0.601976, 0.061504)",
+		"E_des": "(-0.200396, 0.603862, 0.056773)",
+		"S": "(-0.143696, 0.822218, 0.034034)",
+		"W_cur": "(-0.040035, 0.590003, 0.159977)",
+		"W_des": "(-0.066, 0.645, 0.169)",
+		"elbow_move_mm": 11.5180052816868,
+		"l1": 0.226740062236786,
+		"l2": 0.17985999584198
+	},
+	"her_arms": "v10 palma esculpida (esfera deformada) tenar/hipotenar/oco/vinco + proximal28.1 medio18.2 polegar16.6+12.0 pad rombudo oposicao curl40/58 polegar8/14 spread0.52; v9 palma74.4 proximal30.5 polegar23.2+15.0 gancho knuckle-arc; v8 palma78.2 proximal36.3; v7 IK cotovelo plantado, pulso empilhado perto haste, dedos horizontais cruzando frente, curl POR JUNTA wrap eixo haste 34/54 polegar20/30 (v6 curl no pulso=lascas); pesos limpos sem bleed",
+	"hidden": [
+		"dress_001",
+		"panties_001",
+		"dress_001_hip_ass",
+		"dress_001_hip_ride",
+		"dress_001_torso",
+		"dress_001_breast_l_x_torso",
+		"dress_001_breast_r_x_torso",
+		"dress_001_hip_ass_x_hip_ride",
+		"dress_001_torso_x_hip_ass",
+		"dress_001_torso_x_hip_ride",
+		"dress_001_torso_x_hip_ass_x_hip_ride"
+	],
+	"his_hand_verts": [
+		5702,
+		5708
+	],
+	"his_palm": "v11 simetrico inflateR x1.20 escala0.92/0.92 zoff+10/+10 f_des medial0.72 palma SQUEEZE y0.614 cupping lateral-inferior; v10 concha cup transversal10mm+longitudinal4mm theta1.42 inflate dedo1.55/distal1.60/polegar1.40/palma1.28 aducao0.75 escala0.92; CONTACT +-0.106,0.568 SQUEEZE +-0.100,0.586",
+	"nipple": "v11 cap conformado R20.5mm Rd52 sag4.2 borda-1.2 fade pele + bico lathe r6.8 h3.6; apice +-0.088/0.712/z0.205 (v10 disco r19 em 0.078/0.728 flutuando)",
+	"piece_materials": "shaft 0.38/0.24/0.17 glans 0.70/0.38/0.34",
+	"piece_pos": "(0.025, -0.425, 0.048)",
+	"piece_tip_est": "y~0.83 (protoB pos y-0.535 tip y0.72, delta +0.11)",
+	"shelf": "v10 subdiv midpoint body_011 (aresta/2) + vinco estreito separa8 vale18 sulco16 underside8+arco2 barriga6 dome-z3 + normal gradiente, shelf_amount=max(0.08,1-1.4*amount), shader squeeze_v10.gdshader uniforms squeeze_amount/axis_offset/shelf_amount/debug_encode",
+	"tip_spread_mm": [
+		0.0,
+		0.0
+	],
+	"v16_base": "AO intermediario legivel sem mancha (sigma13/10.5 amps0.42/0.30 nucleo0.08 teto0.46 AO=1-0.55ao crista+6.5%; mantem supressao lateral |x|125-165 -75% tint quente sem duplo) + bulge/vale v15 intactos + ciclo amount CAP1.22 max<=10 original; doses 0.75/1.0 p/ Lucas julgar (sem decidir dose); perfil_close/perfil_baixo_close diagnostico separado (body_010 NAO escondido); base v15",
+	"v17_base": "curl MCP/PIP/DIP cascata 28/42/24 34/50/28 40/58/32 46/66/36 + cup transversal dedos + fan + roll por dedo + concha 30/24+13/10; contato/indent/AO/cap v16 intactos; doses 0/0.75/1.0",
+	"v18_base": "polegar dele oposicao sobre domo (dir frame 0.92/-0.22/-0.32anat, encurta0.88, flip w/n placement x- + sinal anatomico bend/n_ax/n_bind, curl24/36/16) + simetria x-: ancora palma frame f11.5/w8.4/n17.4mm ambos, inflate1.15/1.14 pad3.0 knk2.8 concha27/11.5 simetricos; contato/indent/AO/cap/shader v17 intactos; doses 0/0.75/1.0",
+	"v19_base": "polegar alongado/afino: eixo bind thumb01->03 decomposicao axial/perp (v18 perp identicamente 0 colapsava secao), arco CMC dir frame(0.94,-0.18,-0.30anat) alonga0.98 taper perp0.92->0.62 axial35-60mm curl20/30/12 secao sw0.94/sn0.90 pad2.1 knk2.0; iluminacao simetrica key(-35,14)0.64 + fills espelhados (-18,+-52)0.32 sem sombra (v18 key yaw30+fill tras: x- plana); receita receita_bind_juntas_v19.json+gerar_receita_v19.py; simetria/contato/indent/AO/cap/shader(byte-id v18)/doses preservados",
+	"v20": "bind autorado GLB maos_bind_v20 (CMC/juntas/loops receita v19, sem warp render) + polpa polegar squash18/spread14/avanco0.7mm + luz ambient0.82 key0.68 fills0.27; shader byte-id v19, doses/portoes preservados",
+	"v21": "leitura estatica perfil/silhueta: rim material mao (albedo escuro intacto, rough0.60) + rim lights espelhadas +-128 0.08 quentes + luz v20 exata (sombra key testada/reprovada iter1-4 acne/blobs/exposicao) + albedo mao 0.36/0.23/0.17 rough0.70 rim0.35 + placement medial4+cima3 (contato medido) + cameras DIAG perfil_mao/perfil_lado; shader/bind/doses/portoes v20 intactos; maciez dinamica = fisica 0.2 nao provada",
+	"v22": "placement enrolar underside: f_des(-s0.88,0.05,0.38) dedos mediais tangentes + palm_des(-s0.30,0.88,-0.36) palma cima-medial-tras quase perpendiculares (v21 f/palma quase paralelos = dorso frontal placa); bind v22 curl MCP30-42/PIP48-62/DIP30-42 arco suave cup8 concha32/14 dedos grossos x1.30 escala1.0 polegar frente-medial dir(0.95,0.18,-0.12anat) curl16/26/14 (iter1-3 polegar palmar espigava); canal medial osso SQ_DX9/DZ7 + shader canal6 sigma52 tanh16; shelf sigmas estreitos x1.5 OFF/CONTACT max_local 9.41; bulge amp0.95 dir(-s0.15,0.62,0.77) massa cima-medial; indent/AO centros palma(+-0.108,0.648,0.190) dedos(+-0.072,0.652,0.205); dose 0.75x1.0 NAO decidida; maciez dinamica=fisica 0.2 nao avancada",
+	"v23": "deformacao contato legivel dose-guiada: fechamento frontal close8 tanh60 + almofada frontal pillow16 (ax50/y720, so frente z>160) + indent ax-continuo depth8.5 sigmas60/45 centros palma(100,640,195) dedos(68,660,210) bulge ring70/35 amp0.90 + vale enche shelf-0.5dose + AO faixa medial strip38 + mao pressiona com dose (16 medial/18 cima D1) + bind v23 de-curl MCP26-38/PIP40-52/DIP20-26 + cap segue dose; max_local sweep CPU todos<=9.90 clip0 folga>=1.0; dose 0.75x1.0 NAO decidida; maciez dinamica=fisica 0.2 nao avancada",
+	"v25": "gates z largos (ugate z120-210, pil z140-220) dz13.5/udx5.8/dy5.5 canal superior fecha mais, max_local D1 9.23 f0 9.99 clip0 folga>=1.0 + AO centro indent 0.15 + strip 0.60/sigma17 + cap nr16 fade68-100 sink1.8 anti-entalhe/disco; fundacao H16/protoV/corpo-v9 paralela SEM relatorio final ao conferir = limite declarado, mesma base v24, peito grande nao regredido; maos dela interface bracos-v5/maos-v14 donos, nao tocadas; dose/Q18 abertos; maciez 0.2 nao avancada. canal superior ax-gated close5/dz12/dy5 (ax55/y805 sy120 sax45, gate ax30-55 z140-200) + AO borda dedo 0.55/0.42 sigma19/16 + strip medial ate y0.88-0.96 amp0.55 + crista superior + cap areola deforma com dose (escala x0.90/y1.07 D1, tilt) sobre v23; maos dela NAO tocadas (interface bracos-v5/maos-v14 em curso, sem duplicar); dose 0/0.75/1.0 e Q18 NAO decididos; maciez dinamica 0.2 nao avancada",
+	"v26": "campo feathering tanh/gate + canal superior (sweep_v26) + cap oval spot V + cap segue campo medido + strip sigma14 acima dedos dela; base explicita cage 5d7bb3dd v25, GLB coordenado H16/titjobV/unificado NAO fechado (corpo-v10 fechado sem squeeze, protoV/bracos-v6/maos-v15 em curso) = limite declarado, receita re-medivel; maos dela nao tocadas, caroço residual interface; dose/Q18 abertos; maciez 0.2 nao avancada. ",
+	"weights": {
+		"corr_breast_titjob_l": 0.4,
+		"corr_breast_titjob_r": 0.4,
+		"corr_torso_titjob": 0.699
+	}
+}

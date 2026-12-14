@@ -1,0 +1,184 @@
+v25base {'OFF': {'max_local_mm': 9.407, 'folga_mm': 21.93, 'clipping': 0, 'canal_sup_n_ax45': 2, 'amount': 0.0}, 'CONTACT': {'max_local_mm': 9.084, 'folga_mm': 19.21, 'clipping': 0, 'canal_sup_n_ax45': 4, 'amount': 0.0}, 'D0': {'max_local_mm': 7.929, 'folga_mm': 1.24, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0}, 'D075': {'max_local_mm': 7.929, 'folga_mm': 1.21, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0}, 'D1': {'max_local_mm': 9.189, 'folga_mm': 1.2, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0}, 'f0': {'max_local_mm': 9.957, 'folga_mm': 1.99, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22}, 'f025': {'max_local_mm': 8.594, 'folga_mm': 1.21, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0}, 'f05': {'max_local_mm': 4.946, 'folga_mm': 1.0, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 0.55}, 'f075': {'max_local_mm': 8.594, 'folga_mm': 1.21, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0}}
+{'tanh_close': 0.06, 'tanh_canal': 0.016, 'dz': 0.0135, 'udx': 0.0058, 'zg': (0.12, 0.21), 'axlo': 0.03} D1 {'max_local_mm': 9.191, 'folga_mm': 1.2, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 9.958, 'folga_mm': 1.99, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.06, 'tanh_canal': 0.016, 'dz': 0.0135, 'udx': 0.0058, 'zg': (0.1, 0.22), 'axlo': 0.055} D1 {'max_local_mm': 10.039, 'folga_mm': 1.2, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 9.896, 'folga_mm': 1.99, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.06, 'tanh_canal': 0.016, 'dz': 0.0135, 'udx': 0.0058, 'zg': (0.08, 0.23), 'axlo': 0.07} D1 {'max_local_mm': 10.672, 'folga_mm': 1.2, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 10.526, 'folga_mm': 1.99, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.06, 'tanh_canal': 0.016, 'dz': 0.015, 'udx': 0.0065, 'zg': (0.12, 0.21), 'axlo': 0.03} D1 {'max_local_mm': 9.197, 'folga_mm': 1.2, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 9.965, 'folga_mm': 1.99, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.06, 'tanh_canal': 0.016, 'dz': 0.015, 'udx': 0.0065, 'zg': (0.1, 0.22), 'axlo': 0.055} D1 {'max_local_mm': 10.763, 'folga_mm': 1.2, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 10.614, 'folga_mm': 1.99, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.06, 'tanh_canal': 0.016, 'dz': 0.015, 'udx': 0.0065, 'zg': (0.08, 0.23), 'axlo': 0.07} D1 {'max_local_mm': 11.456, 'folga_mm': 1.2, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 11.304, 'folga_mm': 1.99, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.06, 'tanh_canal': 0.016, 'dz': 0.016, 'udx': 0.007, 'zg': (0.12, 0.21), 'axlo': 0.03} D1 {'max_local_mm': 9.422, 'folga_mm': 1.2, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 9.97, 'folga_mm': 1.99, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.06, 'tanh_canal': 0.016, 'dz': 0.016, 'udx': 0.007, 'zg': (0.1, 0.22), 'axlo': 0.055} D1 {'max_local_mm': 11.251, 'folga_mm': 1.2, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 11.098, 'folga_mm': 1.99, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.06, 'tanh_canal': 0.016, 'dz': 0.016, 'udx': 0.007, 'zg': (0.08, 0.23), 'axlo': 0.07} D1 {'max_local_mm': 11.985, 'folga_mm': 1.2, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 11.83, 'folga_mm': 1.99, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.06, 'tanh_canal': 0.016, 'dz': 0.017, 'udx': 0.0075, 'zg': (0.12, 0.21), 'axlo': 0.03} D1 {'max_local_mm': 9.811, 'folga_mm': 1.2, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 9.975, 'folga_mm': 1.99, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.06, 'tanh_canal': 0.016, 'dz': 0.017, 'udx': 0.0075, 'zg': (0.1, 0.22), 'axlo': 0.055} D1 {'max_local_mm': 11.742, 'folga_mm': 1.2, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 11.586, 'folga_mm': 1.99, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.06, 'tanh_canal': 0.016, 'dz': 0.017, 'udx': 0.0075, 'zg': (0.08, 0.23), 'axlo': 0.07} D1 {'max_local_mm': 12.518, 'folga_mm': 1.2, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 12.359, 'folga_mm': 1.99, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.08, 'tanh_canal': 0.016, 'dz': 0.0135, 'udx': 0.0058, 'zg': (0.12, 0.21), 'axlo': 0.03} D1 {'max_local_mm': 8.874, 'folga_mm': 1.21, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 9.674, 'folga_mm': 1.99, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} OK
+{'tanh_close': 0.08, 'tanh_canal': 0.016, 'dz': 0.0135, 'udx': 0.0058, 'zg': (0.1, 0.22), 'axlo': 0.055} D1 {'max_local_mm': 10.028, 'folga_mm': 1.21, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 9.895, 'folga_mm': 1.99, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.08, 'tanh_canal': 0.016, 'dz': 0.0135, 'udx': 0.0058, 'zg': (0.08, 0.23), 'axlo': 0.07} D1 {'max_local_mm': 10.657, 'folga_mm': 1.21, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 10.522, 'folga_mm': 1.99, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.08, 'tanh_canal': 0.016, 'dz': 0.015, 'udx': 0.0065, 'zg': (0.12, 0.21), 'axlo': 0.03} D1 {'max_local_mm': 9.143, 'folga_mm': 1.21, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 9.674, 'folga_mm': 1.99, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} OK
+{'tanh_close': 0.08, 'tanh_canal': 0.016, 'dz': 0.015, 'udx': 0.0065, 'zg': (0.1, 0.22), 'axlo': 0.055} D1 {'max_local_mm': 10.747, 'folga_mm': 1.21, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 10.608, 'folga_mm': 1.99, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.08, 'tanh_canal': 0.016, 'dz': 0.015, 'udx': 0.0065, 'zg': (0.08, 0.23), 'axlo': 0.07} D1 {'max_local_mm': 11.436, 'folga_mm': 1.21, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 11.295, 'folga_mm': 1.99, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.08, 'tanh_canal': 0.016, 'dz': 0.016, 'udx': 0.007, 'zg': (0.12, 0.21), 'axlo': 0.03} D1 {'max_local_mm': 9.413, 'folga_mm': 1.21, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 9.674, 'folga_mm': 1.99, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} OK
+{'tanh_close': 0.08, 'tanh_canal': 0.016, 'dz': 0.016, 'udx': 0.007, 'zg': (0.1, 0.22), 'axlo': 0.055} D1 {'max_local_mm': 11.23, 'folga_mm': 1.21, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 11.088, 'folga_mm': 1.99, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.08, 'tanh_canal': 0.016, 'dz': 0.016, 'udx': 0.007, 'zg': (0.08, 0.23), 'axlo': 0.07} D1 {'max_local_mm': 11.96, 'folga_mm': 1.21, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 11.816, 'folga_mm': 1.99, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.08, 'tanh_canal': 0.016, 'dz': 0.017, 'udx': 0.0075, 'zg': (0.12, 0.21), 'axlo': 0.03} D1 {'max_local_mm': 9.798, 'folga_mm': 1.21, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 9.674, 'folga_mm': 1.99, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} OK
+{'tanh_close': 0.08, 'tanh_canal': 0.016, 'dz': 0.017, 'udx': 0.0075, 'zg': (0.1, 0.22), 'axlo': 0.055} D1 {'max_local_mm': 11.718, 'folga_mm': 1.21, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 11.572, 'folga_mm': 1.99, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.08, 'tanh_canal': 0.016, 'dz': 0.017, 'udx': 0.0075, 'zg': (0.08, 0.23), 'axlo': 0.07} D1 {'max_local_mm': 12.488, 'folga_mm': 1.21, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 12.341, 'folga_mm': 1.99, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.08, 'tanh_canal': 0.024, 'dz': 0.0135, 'udx': 0.0058, 'zg': (0.12, 0.21), 'axlo': 0.03} D1 {'max_local_mm': 8.874, 'folga_mm': 1.34, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 9.674, 'folga_mm': 2.08, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} OK
+{'tanh_close': 0.08, 'tanh_canal': 0.024, 'dz': 0.0135, 'udx': 0.0058, 'zg': (0.1, 0.22), 'axlo': 0.055} D1 {'max_local_mm': 10.03, 'folga_mm': 1.34, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 9.894, 'folga_mm': 2.08, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.08, 'tanh_canal': 0.024, 'dz': 0.0135, 'udx': 0.0058, 'zg': (0.08, 0.23), 'axlo': 0.07} D1 {'max_local_mm': 10.66, 'folga_mm': 1.34, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 10.522, 'folga_mm': 2.08, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.08, 'tanh_canal': 0.024, 'dz': 0.015, 'udx': 0.0065, 'zg': (0.12, 0.21), 'axlo': 0.03} D1 {'max_local_mm': 9.143, 'folga_mm': 1.34, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 9.674, 'folga_mm': 2.08, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} OK
+{'tanh_close': 0.08, 'tanh_canal': 0.024, 'dz': 0.015, 'udx': 0.0065, 'zg': (0.1, 0.22), 'axlo': 0.055} D1 {'max_local_mm': 10.75, 'folga_mm': 1.34, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 10.609, 'folga_mm': 2.08, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.08, 'tanh_canal': 0.024, 'dz': 0.015, 'udx': 0.0065, 'zg': (0.08, 0.23), 'axlo': 0.07} D1 {'max_local_mm': 11.44, 'folga_mm': 1.34, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 11.296, 'folga_mm': 2.08, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.08, 'tanh_canal': 0.024, 'dz': 0.016, 'udx': 0.007, 'zg': (0.12, 0.21), 'axlo': 0.03} D1 {'max_local_mm': 9.415, 'folga_mm': 1.34, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 9.674, 'folga_mm': 2.08, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} OK
+{'tanh_close': 0.08, 'tanh_canal': 0.024, 'dz': 0.016, 'udx': 0.007, 'zg': (0.1, 0.22), 'axlo': 0.055} D1 {'max_local_mm': 11.234, 'folga_mm': 1.34, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 11.09, 'folga_mm': 2.08, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.08, 'tanh_canal': 0.024, 'dz': 0.016, 'udx': 0.007, 'zg': (0.08, 0.23), 'axlo': 0.07} D1 {'max_local_mm': 11.965, 'folga_mm': 1.34, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 11.818, 'folga_mm': 2.08, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.08, 'tanh_canal': 0.024, 'dz': 0.017, 'udx': 0.0075, 'zg': (0.12, 0.21), 'axlo': 0.03} D1 {'max_local_mm': 9.801, 'folga_mm': 1.34, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 9.674, 'folga_mm': 2.08, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} OK
+{'tanh_close': 0.08, 'tanh_canal': 0.024, 'dz': 0.017, 'udx': 0.0075, 'zg': (0.1, 0.22), 'axlo': 0.055} D1 {'max_local_mm': 11.722, 'folga_mm': 1.34, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 11.575, 'folga_mm': 2.08, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.08, 'tanh_canal': 0.024, 'dz': 0.017, 'udx': 0.0075, 'zg': (0.08, 0.23), 'axlo': 0.07} D1 {'max_local_mm': 12.493, 'folga_mm': 1.34, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 12.344, 'folga_mm': 2.08, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.1, 'tanh_canal': 0.024, 'dz': 0.0135, 'udx': 0.0058, 'zg': (0.12, 0.21), 'axlo': 0.03} D1 {'max_local_mm': 8.883, 'folga_mm': 1.34, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 9.674, 'folga_mm': 2.09, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} OK
+{'tanh_close': 0.1, 'tanh_canal': 0.024, 'dz': 0.0135, 'udx': 0.0058, 'zg': (0.1, 0.22), 'axlo': 0.055} D1 {'max_local_mm': 10.026, 'folga_mm': 1.34, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 9.899, 'folga_mm': 2.09, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.1, 'tanh_canal': 0.024, 'dz': 0.0135, 'udx': 0.0058, 'zg': (0.08, 0.23), 'axlo': 0.07} D1 {'max_local_mm': 10.654, 'folga_mm': 1.34, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 10.524, 'folga_mm': 2.09, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.1, 'tanh_canal': 0.024, 'dz': 0.015, 'udx': 0.0065, 'zg': (0.12, 0.21), 'axlo': 0.03} D1 {'max_local_mm': 9.152, 'folga_mm': 1.34, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 9.674, 'folga_mm': 2.09, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} OK
+{'tanh_close': 0.1, 'tanh_canal': 0.024, 'dz': 0.015, 'udx': 0.0065, 'zg': (0.1, 0.22), 'axlo': 0.055} D1 {'max_local_mm': 10.742, 'folga_mm': 1.34, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 10.609, 'folga_mm': 2.09, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.1, 'tanh_canal': 0.024, 'dz': 0.015, 'udx': 0.0065, 'zg': (0.08, 0.23), 'axlo': 0.07} D1 {'max_local_mm': 11.43, 'folga_mm': 1.34, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 11.294, 'folga_mm': 2.09, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.1, 'tanh_canal': 0.024, 'dz': 0.016, 'udx': 0.007, 'zg': (0.12, 0.21), 'axlo': 0.03} D1 {'max_local_mm': 9.411, 'folga_mm': 1.34, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 9.674, 'folga_mm': 2.09, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} OK
+{'tanh_close': 0.1, 'tanh_canal': 0.024, 'dz': 0.016, 'udx': 0.007, 'zg': (0.1, 0.22), 'axlo': 0.055} D1 {'max_local_mm': 11.224, 'folga_mm': 1.34, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 11.088, 'folga_mm': 2.09, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.1, 'tanh_canal': 0.024, 'dz': 0.016, 'udx': 0.007, 'zg': (0.08, 0.23), 'axlo': 0.07} D1 {'max_local_mm': 11.952, 'folga_mm': 1.34, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 11.814, 'folga_mm': 2.09, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.1, 'tanh_canal': 0.024, 'dz': 0.017, 'udx': 0.0075, 'zg': (0.12, 0.21), 'axlo': 0.03} D1 {'max_local_mm': 9.795, 'folga_mm': 1.34, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 9.674, 'folga_mm': 2.09, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} OK
+{'tanh_close': 0.1, 'tanh_canal': 0.024, 'dz': 0.017, 'udx': 0.0075, 'zg': (0.1, 0.22), 'axlo': 0.055} D1 {'max_local_mm': 11.709, 'folga_mm': 1.34, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 11.57, 'folga_mm': 2.09, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.1, 'tanh_canal': 0.024, 'dz': 0.017, 'udx': 0.0075, 'zg': (0.08, 0.23), 'axlo': 0.07} D1 {'max_local_mm': 12.478, 'folga_mm': 1.34, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 12.336, 'folga_mm': 2.09, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.09, 'tanh_canal': 0.028, 'dz': 0.0135, 'udx': 0.0058, 'zg': (0.12, 0.21), 'axlo': 0.03} D1 {'max_local_mm': 8.878, 'folga_mm': 1.38, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 9.674, 'folga_mm': 2.13, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} OK
+{'tanh_close': 0.09, 'tanh_canal': 0.028, 'dz': 0.0135, 'udx': 0.0058, 'zg': (0.1, 0.22), 'axlo': 0.055} D1 {'max_local_mm': 10.028, 'folga_mm': 1.38, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 9.895, 'folga_mm': 2.13, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.09, 'tanh_canal': 0.028, 'dz': 0.0135, 'udx': 0.0058, 'zg': (0.08, 0.23), 'axlo': 0.07} D1 {'max_local_mm': 10.657, 'folga_mm': 1.38, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 10.522, 'folga_mm': 2.13, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.09, 'tanh_canal': 0.028, 'dz': 0.015, 'udx': 0.0065, 'zg': (0.12, 0.21), 'axlo': 0.03} D1 {'max_local_mm': 9.148, 'folga_mm': 1.38, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 9.674, 'folga_mm': 2.13, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} OK
+{'tanh_close': 0.09, 'tanh_canal': 0.028, 'dz': 0.015, 'udx': 0.0065, 'zg': (0.1, 0.22), 'axlo': 0.055} D1 {'max_local_mm': 10.747, 'folga_mm': 1.38, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 10.608, 'folga_mm': 2.13, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.09, 'tanh_canal': 0.028, 'dz': 0.015, 'udx': 0.0065, 'zg': (0.08, 0.23), 'axlo': 0.07} D1 {'max_local_mm': 11.435, 'folga_mm': 1.38, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 11.295, 'folga_mm': 2.13, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.09, 'tanh_canal': 0.028, 'dz': 0.016, 'udx': 0.007, 'zg': (0.12, 0.21), 'axlo': 0.03} D1 {'max_local_mm': 9.413, 'folga_mm': 1.38, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 9.674, 'folga_mm': 2.13, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} OK
+{'tanh_close': 0.09, 'tanh_canal': 0.028, 'dz': 0.016, 'udx': 0.007, 'zg': (0.1, 0.22), 'axlo': 0.055} D1 {'max_local_mm': 11.23, 'folga_mm': 1.38, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 11.089, 'folga_mm': 2.13, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.09, 'tanh_canal': 0.028, 'dz': 0.016, 'udx': 0.007, 'zg': (0.08, 0.23), 'axlo': 0.07} D1 {'max_local_mm': 11.959, 'folga_mm': 1.38, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 11.816, 'folga_mm': 2.13, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.09, 'tanh_canal': 0.028, 'dz': 0.017, 'udx': 0.0075, 'zg': (0.12, 0.21), 'axlo': 0.03} D1 {'max_local_mm': 9.798, 'folga_mm': 1.38, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 9.674, 'folga_mm': 2.13, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} OK
+{'tanh_close': 0.09, 'tanh_canal': 0.028, 'dz': 0.017, 'udx': 0.0075, 'zg': (0.1, 0.22), 'axlo': 0.055} D1 {'max_local_mm': 11.717, 'folga_mm': 1.38, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 11.573, 'folga_mm': 2.13, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+{'tanh_close': 0.09, 'tanh_canal': 0.028, 'dz': 0.017, 'udx': 0.0075, 'zg': (0.08, 0.23), 'axlo': 0.07} D1 {'max_local_mm': 12.487, 'folga_mm': 1.38, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.0} f0 {'max_local_mm': 12.341, 'folga_mm': 2.13, 'clipping': 0, 'canal_sup_n_ax45': 14, 'amount': 1.22} 
+OK 16
+[
+ {
+  "params": {
+   "close": 0.008,
+   "pillow": 0.016,
+   "dz": 0.0135,
+   "dy": 0.006,
+   "udx": 0.0058,
+   "cax": 0.055,
+   "cy": 0.805,
+   "sax": 0.045,
+   "sy": 0.12,
+   "zg": [
+    0.12,
+    0.21
+   ],
+   "pg": [
+    0.14,
+    0.22
+   ],
+   "axlo": 0.03,
+   "tanh_close": 0.08,
+   "tanh_canal": 0.016,
+   "canal": 0.006,
+   "depth": 0.0085
+  },
+  "D1": {
+   "max_local_mm": 8.874,
+   "folga_mm": 1.21,
+   "clipping": 0,
+   "canal_sup_n_ax45": 14,
+   "amount": 1.0
+  },
+  "f0": {
+   "max_local_mm": 9.674,
+   "folga_mm": 1.99,
+   "clipping": 0,
+   "canal_sup_n_ax45": 14,
+   "amount": 1.22
+  }
+ },
+ {
+  "params": {
+   "close": 0.008,
+   "pillow": 0.016,
+   "dz": 0.015,
+   "dy": 0.006,
+   "udx": 0.0065,
+   "cax": 0.055,
+   "cy": 0.805,
+   "sax": 0.045,
+   "sy": 0.12,
+   "zg": [
+    0.12,
+    0.21
+   ],
+   "pg": [
+    0.14,
+    0.22
+   ],
+   "axlo": 0.03,
+   "tanh_close": 0.08,
+   "tanh_canal": 0.016,
+   "canal": 0.006,
+   "depth": 0.0085
+  },
+  "D1": {
+   "max_local_mm": 9.143,
+   "folga_mm": 1.21,
+   "clipping": 0,
+   "canal_sup_n_ax45": 14,
+   "amount": 1.0
+  },
+  "f0": {
+   "max_local_mm": 9.674,
+   "folga_mm": 1.99,
+   "clipping": 0,
+   "canal_sup_n_ax45": 14,
+   "amount": 1.22
+  }
+ },
+ {
+  "params": {
+   "close": 0.008,
+   "pillow": 0.016,
+   "dz": 0.016,
+   "dy": 0.006,
+   "udx": 0.007,
+   "cax": 0.055,
+   "cy": 0.805,
+   "sax": 0.045,
+   "sy": 0.12,
+   "zg": [
+    0.12,
+    0.21
+   ],
+   "pg": [
+    0.14,
+    0.22
+   ],
+   "axlo": 0.03,
+   "tanh_close": 0.08,
+   "tanh_canal": 0.016,
+   "canal": 0.006,
+   "depth": 0.0085
+  },
+  "D1": {
+   "max_local_mm": 9.413,
+   "folga_mm": 1.21,
+   "clipping": 0,
+   "canal_sup_n_ax45": 14,
+   "amount": 1.0
+  },
+  "f0": {
+   "max_local_mm": 9.674,
+   "folga_mm": 1.99,
+   "clipping": 0,
+   "canal_sup_n_ax45": 14,
+   "amount": 1.22
+  }
+ }
+]

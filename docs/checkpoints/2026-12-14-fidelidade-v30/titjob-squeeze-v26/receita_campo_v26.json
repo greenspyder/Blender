@@ -1,0 +1,89 @@
+{
+ "campo_v26": {
+  "close_mm": 8,
+  "pillow_mm": 16,
+  "dz_sup_mm": 16,
+  "dy_sup_mm": 6,
+  "udx_sup_mm": 7.0,
+  "tanh_close_mm": 80,
+  "ugate_z_mm": [
+   120,
+   210
+  ],
+  "ugate_ax_mm": [
+   30,
+   55
+  ],
+  "pillow_gate_z_mm": [
+   140,
+   220
+  ],
+  "cax_mm": 55,
+  "cy_mm": 805,
+  "sax_mm": 45,
+  "sy_mm": 120,
+  "indent_depth_mm": 8.5,
+  "indent_palma_mm": [
+   100,
+   640,
+   195
+  ],
+  "indent_dedos_mm": [
+   68,
+   660,
+   210
+  ],
+  "indent_tanh_mm": 55,
+  "indent_gate_z_mm": [
+   120,
+   210
+  ],
+  "strip_ax_mm": 32,
+  "strip_sigma_mm": 14,
+  "strip_y_mm": [
+   620,
+   700,
+   880,
+   960
+  ],
+  "ao_centro": 0.15,
+  "ao_bordas": [
+   0.55,
+   0.42
+  ]
+ },
+ "cap_v26": {
+  "forma": "oval Rx19 Ry21.5 Rd62 nr20 nseg48",
+  "bandas_spot_titjobV_t10_srgb": {
+   "centro": [
+    225,
+    137,
+    156
+   ],
+   "contorno": [
+    203,
+    113,
+    131
+   ],
+   "areola": [
+    226,
+    145,
+    160
+   ]
+  },
+  "bico": "r6.4 h5.4 albedo 0.88/0.54/0.58",
+  "pos_OFF_mm": [
+   82,
+   718,
+   206
+  ],
+  "pos_D1_mm": [
+   74,
+   723,
+   234
+  ],
+  "segue_campo": "x=82-3amount-5dose y=718+2amount+3dose z=206+8amount+20dose (mm); iter1 z226 enterrou no render subdiv+morph, v25 z239 flutuava"
+ },
+ "rebase": "campo em coords posadas titjob (y up, eixo peca A0,0.56,0.194 B0,0.87,0.158); re-medir apice/centros no GLB coordenado antes de aplicar; fundacao H16 disp0 fora do squeeze (amount/dose 0 = sem campo extra)",
+ "base_explicita": "cage 5d7bb3dd6a8bc3b2be8039f0752f485b3040c244ad47f5b708a1528229a41e62 (v25), GLB coordenado nao fechado"
+}
