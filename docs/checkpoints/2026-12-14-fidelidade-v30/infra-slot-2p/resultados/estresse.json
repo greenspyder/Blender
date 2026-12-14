@@ -1,0 +1,13 @@
+{
+ "rodadas_avaliador": 5000,
+ "go_ou_condicional": 2057,
+ "nogo": 2943,
+ "condicional_flood_steer_chars": 7712,
+ "condicional_flood_json_bytes": 16062,
+ "violacoes_invariante_go": 0,
+ "fuzz_parser_entradas": 20000,
+ "snapshot_acima_do_teto_deriva": true,
+ "seed": 20261214,
+ "cordao_ligado": false,
+ "mortos": 0
+}

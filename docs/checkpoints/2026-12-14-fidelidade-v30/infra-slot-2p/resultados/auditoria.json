@@ -1,0 +1,534 @@
+{
+ "somente_leitura": true,
+ "tocou_frentes_vivas": false,
+ "migrou_alguma_frente": false,
+ "criou_store_real": false,
+ "enviou_steer": false,
+ "ligou_cordao": false,
+ "snapshot_utc": "2026-12-14T18:22:13.336309+00:00",
+ "scratch": "/home/hatch/workspace/scratch",
+ "total_dirs": 836,
+ "status_checkpoint": {
+  "None": 762,
+  "running": 17,
+  "done": 57
+ },
+ "frentes_vivas_declaradas": 17,
+ "vivas": [
+  {
+   "frente": "barriga-umbigo-v9-2026-12-14",
+   "status": "running",
+   "front_id_canonico": "barriga-umbigo-v9-2026-12-14",
+   "identidade_divergente": false,
+   "identidade": {
+    "dir": "barriga-umbigo-v9-2026-12-14",
+    "checkpoint": "barriga-umbigo-v9-2026-12-14",
+    "front_json": "barriga-umbigo-v9-2026-12-14",
+    "brief": null
+   },
+   "capacidade_render": "provavel",
+   "tipo_brief": null,
+   "scan_entradas_examinadas": 353,
+   "scan_truncado": false,
+   "evidencia_forte": [
+    "run_godot.sh"
+   ],
+   "evidencia_fraca_total": 6,
+   "gate_hits": [],
+   "adocao": "nenhuma",
+   "resposta_esperada": "ack-gate 2g <sha> ou sem-render (compromisso)"
+  },
+  {
+   "frente": "cabelo-depois17-2026-12-14",
+   "status": "running",
+   "front_id_canonico": "cabelo-depois17-2026-12-14",
+   "identidade_divergente": false,
+   "identidade": {
+    "dir": "cabelo-depois17-2026-12-14",
+    "checkpoint": "cabelo-depois17-2026-12-14",
+    "front_json": "cabelo-depois17-2026-12-14",
+    "brief": "cabelo-depois17-2026-12-14"
+   },
+   "capacidade_render": "possivel",
+   "tipo_brief": "corpo",
+   "scan_entradas_examinadas": 385,
+   "scan_truncado": false,
+   "evidencia_forte": [],
+   "evidencia_fraca_total": 10,
+   "gate_hits": [],
+   "adocao": "nenhuma",
+   "resposta_esperada": "ack-gate 2g <sha> ou sem-render (compromisso)"
+  },
+  {
+   "frente": "checkpoints-graduais-rodada5-fidelidade-v30-2026-12-14",
+   "status": "running",
+   "front_id_canonico": "checkpoints-graduais-rodada5-fidelidade-v30-2026-12-14",
+   "identidade_divergente": false,
+   "identidade": {
+    "dir": "checkpoints-graduais-rodada5-fidelidade-v30-2026-12-14",
+    "checkpoint": "checkpoints-graduais-rodada5-fidelidade-v30-2026-12-14",
+    "front_json": "checkpoints-graduais-rodada5-fidelidade-v30-2026-12-14",
+    "brief": "checkpoints-graduais-rodada5-fidelidade-v30-2026-12-14"
+   },
+   "capacidade_render": "possivel",
+   "tipo_brief": "infra",
+   "scan_entradas_examinadas": 14,
+   "scan_truncado": false,
+   "evidencia_forte": [],
+   "evidencia_fraca_total": 2,
+   "gate_hits": [],
+   "adocao": "nenhuma",
+   "resposta_esperada": "ack-gate 2g <sha> ou sem-render (compromisso)"
+  },
+  {
+   "frente": "corpo-unificado-v11-2026-12-14",
+   "status": "running",
+   "front_id_canonico": "corpo-unificado-v11-2026-12-14",
+   "identidade_divergente": false,
+   "identidade": {
+    "dir": "corpo-unificado-v11-2026-12-14",
+    "checkpoint": "corpo-unificado-v11-2026-12-14",
+    "front_json": "corpo-unificado-v11-2026-12-14",
+    "brief": null
+   },
+   "capacidade_render": "possivel",
+   "tipo_brief": null,
+   "scan_entradas_examinadas": 201,
+   "scan_truncado": false,
+   "evidencia_forte": [],
+   "evidencia_fraca_total": 9,
+   "gate_hits": [],
+   "adocao": "nenhuma",
+   "resposta_esperada": "ack-gate 2g <sha> ou sem-render (compromisso)"
+  },
+  {
+   "frente": "decisoes-lucas-v18-2026-12-14",
+   "status": "running",
+   "front_id_canonico": "decisoes-lucas-v18-2026-12-14",
+   "identidade_divergente": false,
+   "identidade": {
+    "dir": "decisoes-lucas-v18-2026-12-14",
+    "checkpoint": "decisoes-lucas-v18-2026-12-14",
+    "front_json": "decisoes-lucas-v18-2026-12-14",
+    "brief": "decisoes-lucas-v18-2026-12-14"
+   },
+   "capacidade_render": "possivel",
+   "tipo_brief": "infra",
+   "scan_entradas_examinadas": 25,
+   "scan_truncado": false,
+   "evidencia_forte": [],
+   "evidencia_fraca_total": 9,
+   "gate_hits": [],
+   "adocao": "nenhuma",
+   "resposta_esperada": "ack-gate 2g <sha> ou sem-render (compromisso)"
+  },
+  {
+   "frente": "fluido-v26-2026-12-14",
+   "status": "running",
+   "front_id_canonico": "fluido-v26-2026-12-14",
+   "identidade_divergente": false,
+   "identidade": {
+    "dir": "fluido-v26-2026-12-14",
+    "checkpoint": "fluido-v26-2026-12-14",
+    "front_json": "fluido-v26-2026-12-14",
+    "brief": null
+   },
+   "capacidade_render": "provavel",
+   "tipo_brief": null,
+   "scan_entradas_examinadas": 1412,
+   "scan_truncado": false,
+   "evidencia_forte": [
+    "proj/tools/audit_foundation.py",
+    "proj/tools/validate_gameplay.py",
+    "run_renders_v26.sh"
+   ],
+   "evidencia_fraca_total": 65,
+   "gate_hits": [],
+   "adocao": "nenhuma",
+   "resposta_esperada": "ack-gate 2g <sha> ou sem-render (compromisso)"
+  },
+  {
+   "frente": "infra-checkpoint-auditoria-1y-2026-12-14",
+   "status": "running",
+   "front_id_canonico": "infra-checkpoint-auditoria-1y-2026-12-14",
+   "identidade_divergente": false,
+   "identidade": {
+    "dir": "infra-checkpoint-auditoria-1y-2026-12-14",
+    "checkpoint": "infra-checkpoint-auditoria-1y-2026-12-14",
+    "front_json": "infra-checkpoint-auditoria-1y-2026-12-14",
+    "brief": "infra-checkpoint-auditoria-1y-2026-12-14"
+   },
+   "capacidade_render": "provavel",
+   "tipo_brief": "infra",
+   "scan_entradas_examinadas": 13,
+   "scan_truncado": false,
+   "evidencia_forte": [
+    "scripts/passo_ensaio_descartavel.py"
+   ],
+   "evidencia_fraca_total": 4,
+   "gate_hits": [],
+   "adocao": "nenhuma",
+   "resposta_esperada": "ack-gate 2g <sha> ou sem-render (compromisso)"
+  },
+  {
+   "frente": "infra-folha-veredito-id-3c-2026-12-14",
+   "status": "running",
+   "front_id_canonico": "infra-folha-veredito-id-3c-2026-12-14",
+   "identidade_divergente": false,
+   "identidade": {
+    "dir": "infra-folha-veredito-id-3c-2026-12-14",
+    "checkpoint": "infra-folha-veredito-id-3c-2026-12-14",
+    "front_json": "infra-folha-veredito-id-3c-2026-12-14",
+    "brief": "infra-folha-veredito-id-3c-2026-12-14"
+   },
+   "capacidade_render": "possivel",
+   "tipo_brief": "infra",
+   "scan_entradas_examinadas": 28,
+   "scan_truncado": false,
+   "evidencia_forte": [],
+   "evidencia_fraca_total": 8,
+   "gate_hits": [],
+   "adocao": "nenhuma",
+   "resposta_esperada": "ack-gate 2g <sha> ou sem-render (compromisso)"
+  },
+  {
+   "frente": "infra-render-medicao-2026-12-14",
+   "status": "running",
+   "front_id_canonico": "infra-render-medicao-2026-12-14",
+   "identidade_divergente": false,
+   "identidade": {
+    "dir": "infra-render-medicao-2026-12-14",
+    "checkpoint": "infra-render-medicao-2026-12-14",
+    "front_json": "infra-render-medicao-2026-12-14",
+    "brief": null
+   },
+   "capacidade_render": "provavel",
+   "tipo_brief": null,
+   "scan_entradas_examinadas": 41,
+   "scan_truncado": false,
+   "evidencia_forte": [
+    "aguardar_e_medir.py",
+    "ponte.py"
+   ],
+   "evidencia_fraca_total": 14,
+   "gate_hits": [],
+   "adocao": "nenhuma",
+   "resposta_esperada": "ack-gate 2g <sha> ou sem-render (compromisso)"
+  },
+  {
+   "frente": "nadegas-costura-v14-2026-12-14",
+   "status": "running",
+   "front_id_canonico": "nadegas-costura-v14-2026-12-14",
+   "identidade_divergente": false,
+   "identidade": {
+    "dir": "nadegas-costura-v14-2026-12-14",
+    "checkpoint": "nadegas-costura-v14-2026-12-14",
+    "front_json": "nadegas-costura-v14-2026-12-14",
+    "brief": "nadegas-costura-v14-2026-12-14"
+   },
+   "capacidade_render": "provavel",
+   "tipo_brief": "corpo",
+   "scan_entradas_examinadas": 1373,
+   "scan_truncado": false,
+   "evidencia_forte": [
+    "game14/tools/audit_foundation.py",
+    "game14/tools/validate_gameplay.py"
+   ],
+   "evidencia_fraca_total": 60,
+   "gate_hits": [],
+   "adocao": "nenhuma",
+   "resposta_esperada": "ack-gate 2g <sha> ou sem-render (compromisso)"
+  },
+  {
+   "frente": "panties-pele-v12-2026-12-14",
+   "status": "running",
+   "front_id_canonico": "panties-pele-v12-2026-12-14",
+   "identidade_divergente": false,
+   "identidade": {
+    "dir": "panties-pele-v12-2026-12-14",
+    "checkpoint": "panties-pele-v12-2026-12-14",
+    "front_json": "panties-pele-v12-2026-12-14",
+    "brief": "panties-pele-v12-2026-12-14"
+   },
+   "capacidade_render": "provavel",
+   "tipo_brief": "corpo",
+   "scan_entradas_examinadas": 189,
+   "scan_truncado": false,
+   "evidencia_forte": [
+    "run_godot.sh"
+   ],
+   "evidencia_fraca_total": 8,
+   "gate_hits": [],
+   "adocao": "nenhuma",
+   "resposta_esperada": "ack-gate 2g <sha> ou sem-render (compromisso)"
+  },
+  {
+   "frente": "pelve-v14-2026-12-14",
+   "status": "running",
+   "front_id_canonico": "pelve-v14-2026-12-14",
+   "identidade_divergente": false,
+   "identidade": {
+    "dir": "pelve-v14-2026-12-14",
+    "checkpoint": "pelve-v14-2026-12-14",
+    "front_json": "pelve-v14-2026-12-14",
+    "brief": "pelve-v14-2026-12-14"
+   },
+   "capacidade_render": "provavel",
+   "tipo_brief": "corpo",
+   "scan_entradas_examinadas": 1693,
+   "scan_truncado": false,
+   "evidencia_forte": [
+    "game/tools/audit_foundation.py",
+    "game/tools/validate_gameplay.py",
+    "render_v14.sh"
+   ],
+   "evidencia_fraca_total": 64,
+   "gate_hits": [],
+   "adocao": "nenhuma",
+   "resposta_esperada": "ack-gate 2g <sha> ou sem-render (compromisso)"
+  },
+  {
+   "frente": "perna-titjob-aplicacao-v2-2026-12-14",
+   "status": "running",
+   "front_id_canonico": "perna-titjob-aplicacao-v2-2026-12-14",
+   "identidade_divergente": false,
+   "identidade": {
+    "dir": "perna-titjob-aplicacao-v2-2026-12-14",
+    "checkpoint": "perna-titjob-aplicacao-v2-2026-12-14",
+    "front_json": "perna-titjob-aplicacao-v2-2026-12-14",
+    "brief": "perna-titjob-aplicacao-v2-2026-12-14"
+   },
+   "capacidade_render": "provavel",
+   "tipo_brief": "corpo",
+   "scan_entradas_examinadas": 284,
+   "scan_truncado": false,
+   "evidencia_forte": [
+    "run_godot.sh"
+   ],
+   "evidencia_fraca_total": 5,
+   "gate_hits": [],
+   "adocao": "nenhuma",
+   "resposta_esperada": "ack-gate 2g <sha> ou sem-render (compromisso)"
+  },
+  {
+   "frente": "rosto-prioridade-v2-2026-12-14",
+   "status": "running",
+   "front_id_canonico": "rosto-prioridade-v2-2026-12-14",
+   "identidade_divergente": false,
+   "identidade": {
+    "dir": "rosto-prioridade-v2-2026-12-14",
+    "checkpoint": "rosto-prioridade-v2-2026-12-14",
+    "front_json": "rosto-prioridade-v2-2026-12-14",
+    "brief": "rosto-prioridade-v2-2026-12-14"
+   },
+   "capacidade_render": "possivel",
+   "tipo_brief": "corpo",
+   "scan_entradas_examinadas": 339,
+   "scan_truncado": false,
+   "evidencia_forte": [],
+   "evidencia_fraca_total": 5,
+   "gate_hits": [],
+   "adocao": "nenhuma",
+   "resposta_esperada": "ack-gate 2g <sha> ou sem-render (compromisso)"
+  },
+  {
+   "frente": "saia-v6-2026-12-14",
+   "status": "running",
+   "front_id_canonico": "saia-v6-2026-12-14",
+   "identidade_divergente": false,
+   "identidade": {
+    "dir": "saia-v6-2026-12-14",
+    "checkpoint": "saia-v6-2026-12-14",
+    "front_json": "saia-v6-2026-12-14",
+    "brief": "saia-v6-2026-12-14"
+   },
+   "capacidade_render": "possivel",
+   "tipo_brief": "corpo",
+   "scan_entradas_examinadas": 92,
+   "scan_truncado": false,
+   "evidencia_forte": [],
+   "evidencia_fraca_total": 6,
+   "gate_hits": [],
+   "adocao": "nenhuma",
+   "resposta_esperada": "ack-gate 2g <sha> ou sem-render (compromisso)"
+  },
+  {
+   "frente": "titjob-bracos-v7-2026-12-14",
+   "status": "running",
+   "front_id_canonico": "titjob-bracos-v7-2026-12-14",
+   "identidade_divergente": false,
+   "identidade": {
+    "dir": "titjob-bracos-v7-2026-12-14",
+    "checkpoint": "titjob-bracos-v7-2026-12-14",
+    "front_json": "titjob-bracos-v7-2026-12-14",
+    "brief": "titjob-bracos-v7-2026-12-14"
+   },
+   "capacidade_render": "provavel",
+   "tipo_brief": "corpo",
+   "scan_entradas_examinadas": 108,
+   "scan_truncado": false,
+   "evidencia_forte": [
+    "run_godot_v7.sh"
+   ],
+   "evidencia_fraca_total": 9,
+   "gate_hits": [],
+   "adocao": "nenhuma",
+   "resposta_esperada": "ack-gate 2g <sha> ou sem-render (compromisso)"
+  },
+  {
+   "frente": "titjob-protoW-2026-12-14",
+   "status": "running",
+   "front_id_canonico": "titjob-protow-2026-12-14",
+   "identidade_divergente": true,
+   "identidade": {
+    "dir": "titjob-protoW-2026-12-14",
+    "checkpoint": "titjob-protow-2026-12-14",
+    "front_json": "titjob-protow-2026-12-14",
+    "brief": "titjob-protow-2026-12-14"
+   },
+   "capacidade_render": "provavel",
+   "tipo_brief": "corpo",
+   "scan_entradas_examinadas": 53,
+   "scan_truncado": false,
+   "evidencia_forte": [
+    "run_w.sh"
+   ],
+   "evidencia_fraca_total": 7,
+   "gate_hits": [],
+   "adocao": "nenhuma",
+   "resposta_esperada": "ack-gate 2g <sha> ou sem-render (compromisso)"
+  }
+ ],
+ "capacidade_resumo": {
+  "provavel": 10,
+  "possivel": 7
+ },
+ "adocao_resumo": {
+  "nenhuma": 17
+ },
+ "adocao_gate_2g_evidencia": "0/17",
+ "store_real_existe": false,
+ "godot_processos_contagem_proc": 10,
+ "indeterminadas_sem_checkpoint_mtime_2h": [
+  {
+   "frente": "boca-blow-v16-2026-12-14",
+   "idade_mtime_h": 1.58,
+   "motivo": "sem_checkpoint",
+   "status_declarado": null
+  },
+  {
+   "frente": "boca-blow-v17-2026-12-14",
+   "idade_mtime_h": 0.41,
+   "motivo": "sem_checkpoint",
+   "status_declarado": null
+  },
+  {
+   "frente": "cabelo-depois16-2026-12-14",
+   "idade_mtime_h": 1.88,
+   "motivo": "sem_checkpoint",
+   "status_declarado": null
+  },
+  {
+   "frente": "checkpoints-graduais-rodada2-fidelidade-v30-2026-12-14",
+   "idade_mtime_h": 0.29,
+   "motivo": "sem_checkpoint",
+   "status_declarado": null
+  },
+  {
+   "frente": "maos-v15-2026-12-14",
+   "idade_mtime_h": 1.41,
+   "motivo": "sem_checkpoint",
+   "status_declarado": null
+  },
+  {
+   "frente": "maos-v16-2026-12-14",
+   "idade_mtime_h": 0.17,
+   "motivo": "sem_checkpoint",
+   "status_declarado": null
+  },
+  {
+   "frente": "nadegas-costura-v13-2026-12-14",
+   "idade_mtime_h": 0.63,
+   "motivo": "sem_checkpoint",
+   "status_declarado": null
+  },
+  {
+   "frente": "panties-pele-v10-2026-12-14",
+   "idade_mtime_h": 1.5,
+   "motivo": "sem_checkpoint",
+   "status_declarado": null
+  },
+  {
+   "frente": "peca-pelve-v12-2026-12-14",
+   "idade_mtime_h": 1.57,
+   "motivo": "sem_checkpoint",
+   "status_declarado": null
+  },
+  {
+   "frente": "peca-pelve-v15-2026-12-14",
+   "idade_mtime_h": -0.0,
+   "motivo": "sem_checkpoint",
+   "status_declarado": null
+  },
+  {
+   "frente": "perna-titjob-v2-2026-12-14",
+   "idade_mtime_h": 0.33,
+   "motivo": "sem_checkpoint",
+   "status_declarado": null
+  },
+  {
+   "frente": "saia-v5-2026-12-14",
+   "idade_mtime_h": 1.71,
+   "motivo": "sem_checkpoint",
+   "status_declarado": null
+  },
+  {
+   "frente": "titjob-squeeze-v34-2026-12-14",
+   "idade_mtime_h": 0.01,
+   "motivo": "sem_checkpoint",
+   "status_declarado": null
+  }
+ ],
+ "indeterminadas_total": 13,
+ "status_desconhecidos": [],
+ "status_desconhecidos_total": 0,
+ "identidades_divergentes": [
+  {
+   "frente": "titjob-protoW-2026-12-14",
+   "front_id_canonico": "titjob-protow-2026-12-14",
+   "identidade": {
+    "dir": "titjob-protoW-2026-12-14",
+    "checkpoint": "titjob-protow-2026-12-14",
+    "front_json": "titjob-protow-2026-12-14",
+    "brief": "titjob-protow-2026-12-14"
+   }
+  }
+ ],
+ "identidades_divergentes_total": 1,
+ "identidades_duplicadas": [],
+ "identidades_duplicadas_total": 0,
+ "leitura": "roster da rodada = vivas declaradas conferidas contra a lista de agentes do coordenador; divergencia = NO-GO ate reconciliar. Sem ack quorum com versao/sha, cordao real segue NO-GO; indeterminadas sao risco a confirmar pelo coordenador (nao sao agentes steeraveis por esta auditoria); identidade divergente/duplicada = NO-GO ate o coordenador confirmar o mapeamento dir<->front_id (ack usa front_id_canonico, nunca o nome do dir nao-canonico)",
+ "deriva_vs_2o": {
+  "snapshot_anterior_utc": "2026-12-14T18:15:27.551974+00:00",
+  "snapshot_atual_utc": "2026-12-14T18:22:13.336309+00:00",
+  "vivas_antes": 15,
+  "vivas_agora": 17,
+  "entradas": [
+   "checkpoints-graduais-rodada5-fidelidade-v30-2026-12-14",
+   "infra-checkpoint-auditoria-1y-2026-12-14",
+   "nadegas-costura-v14-2026-12-14"
+  ],
+  "entradas_total": 3,
+  "saidas": [
+   "titjob-squeeze-v33-2026-12-14"
+  ],
+  "saidas_total": 1,
+  "mudancas": [],
+  "mudancas_total": 0,
+  "snapshot_malformado": [],
+  "frentes_duplicadas": [],
+  "frentes_duplicadas_total": 0,
+  "deriva": true,
+  "leitura": "deriva detectada: roster do pacote anterior NAO vale para a rodada; re-auditar e congelar roster novo (divergencia na coleta = NO-GO)"
+ }
+}

@@ -1,0 +1,390 @@
+#!/usr/bin/env python3
+"""Ensaio de deriva parser/quorum/rollback/identidade (2p) — offline, deterministico.
+
+Deriva = o mundo muda entre o pacote congelado e a coleta: texto de ack
+quase-canonico (parser differential), roster que entra/sai/troca dono no
+meio da janela, relogio/tempo malformado, rollback acionado/removido/
+reacionado. Regra unica: ambiguidade e divergencia = NO-GO/fenceado,
+nunca resolvidas por leniencia. Store de rollback e temporario dentro
+desta frente (tempfile); store real nunca tocado, nenhum steer enviado,
+nenhum cordao ligado, ninguem morto.
+"""
+from __future__ import annotations
+import hashlib, json, sys, tempfile
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent
+sys.path.insert(0, str(BASE))
+from ack_gate import GATE_SHA256, GATE_2E_SHA256, avaliar, parse_ack  # noqa: E402
+
+ACK2G = f"ack-gate 2g {GATE_SHA256}"
+ACK2E = f"ack-gate 2e {GATE_2E_SHA256}"
+GATE_2G_DIR = BASE.parent / "infra-render-slot-rollback-fencing-2g-2026-12-14"
+
+
+def _roster():
+    return [{"front_id": f"corpo-sim-{i+1}", "capaz_render": True}
+            for i in range(3)] + [{"front_id": "infra-sim",
+                                   "capaz_render": False}]
+
+
+def _todos(roster, t=10.0):
+    return [{"front_id": r["front_id"],
+             "texto": "sem-render" if r["front_id"] == "infra-sim" else ACK2G,
+             "t_s": t} for r in roster]
+
+
+def deriva_parser():
+    """Variantes que um parser leniente aceitaria; o canonico byte-exato
+    rejeita todas (2j: sem normalizacao de espacos/maiusculas)."""
+    casos = [
+        ("canonico", ACK2G, "ack-gate"),
+        ("espacos_ascii_extras", f"  ack-gate   2g\t{GATE_SHA256} ", "invalido"),
+        ("tab_separador", f"ack-gate\t2g\t{GATE_SHA256}", "invalido"),
+        ("newline_final", ACK2G + "\n", "invalido"),
+        ("sem_render_espacos", " sem-render ", "invalido"),
+        ("texto_longo", ACK2G + " " + "x" * 80, "invalido"),
+        ("sha_maiusculo", f"ack-gate 2g {GATE_SHA256.upper()}", "invalido"),
+        ("versao_maiuscula", f"ack-gate 2G {GATE_SHA256}", "invalido"),
+        ("comando_maiusculo", f"ACK-GATE 2g {GATE_SHA256}", "invalido"),
+        ("nbsp_separador", "ack-gate\u00a02g\u00a0" + GATE_SHA256, "invalido"),
+        ("zero_width_no_comando", "ack\u200b-gate 2g " + GATE_SHA256, "invalido"),
+        ("homoglyph_cirilico", "\u0430ck-gate 2g " + GATE_SHA256, "invalido"),
+        ("crase_markdown", f"`{ACK2G}`", "invalido"),
+        ("prefixo_ok", f"ok {ACK2G}", "invalido"),
+        ("sufixo_ponto", ACK2G + ".", "invalido"),
+        ("sha_prefixo_0x", f"ack-gate 2g 0x{GATE_SHA256}", "invalido"),
+        ("sha_com_hifens", "ack-gate 2g " + "-".join(
+            GATE_SHA256[i:i+8] for i in range(0, 64, 8)), "invalido"),
+        ("duas_linhas", ACK2G + "\nsem-render", "invalido"),
+        ("sem_render_ponto", "sem-render.", "invalido"),
+        ("sem_render_espaco_interno", "sem - render", "invalido"),
+        ("versao_2h_futura", f"ack-gate 2h {GATE_SHA256}", "invalido"),
+        ("rotulo_2g_sha_2e", f"ack-gate 2g {GATE_2E_SHA256}", "invalido"),
+        ("controle_nul", ACK2G + "\x00", "invalido"),
+    ]
+    out = []
+    for nome, texto, esperado in casos:
+        tipo = parse_ack(texto)["tipo"]
+        assert tipo == esperado, (nome, tipo, esperado)
+        out.append({"caso": nome, "tipo": tipo, "esperado": esperado})
+    return out
+
+
+def deriva_quorum():
+    r = _roster()
+    cen = []
+
+    def caso(nome, roster, acks, esperado, **kw):
+        d = avaliar(roster, acks, dono_id=kw.pop("dono_id", "corpo-sim-1"),
+                    **kw)
+        assert d["decisao"] == esperado, (nome, d)
+        json.dumps(d)  # 2m: retorno sempre registravel
+        assert d["cordao_ligado"] is False and d["steer_enviado"] is False
+        assert d["mortos"] == 0
+        cen.append({"cenario": nome, "decisao": d["decisao"],
+                    "motivos": d["motivos"], "faltantes": d["faltantes"],
+                    "desconhecidos": d["desconhecidos"]})
+
+    caso("base_sem_deriva_go", r, _todos(r), "GO")
+    # frente nova nasce durante a janela e responde: roster congelado
+    # divergiu do vivo -> re-auditar, nao contar por fora
+    caso("frente_nova_na_janela_nogo", r, _todos(r) + [
+        {"front_id": "corpo-nova", "texto": ACK2G, "t_s": 30.0}], "NO-GO")
+    # frente sai do roster novo mas o ack velho dela chega: idem
+    r2 = [x for x in r if x["front_id"] != "corpo-sim-3"]
+    caso("ack_de_frente_que_saiu_nogo", r2, _todos(r), "NO-GO")
+    # roster novo sem a que saiu, acks so do roster novo: GO (re-congelado)
+    caso("roster_recongelado_go", r2, _todos(r2), "GO")
+    # dono troca no meio: dono novo so deu sem-render -> NO-GO
+    acks = _todos(r)
+    acks[1] = {"front_id": "corpo-sim-2", "texto": "sem-render", "t_s": 10.0}
+    caso("dono_trocado_sem_ack_gate_nogo", r, acks, "NO-GO",
+         dono_id="corpo-sim-2")
+    # excecao 2e registrada para outra frente nao cobre esta
+    acks = _todos(r)
+    acks[1] = {"front_id": "corpo-sim-2", "texto": ACK2E, "t_s": 10.0}
+    caso("excecao_2e_de_outra_frente_nogo", r, acks, "NO-GO",
+         excecoes_obediencia=["corpo-sim-3"])
+    caso("excecao_2e_certa_go_condicional", r, acks, "GO_CONDICIONAL",
+         excecoes_obediencia=["corpo-sim-2"])
+    # tempo derivado/malformado: NaN (GO espurio na 2h), inf, bool, texto
+    for nome, t in [("t_nan_nogo", float("nan")), ("t_inf_nogo", float("inf")),
+                    ("t_bool_nogo", True), ("t_texto_nogo", "10")]:
+        acks = _todos(r); acks[0] = {**acks[0], "t_s": t}
+        caso(nome, r, acks, "NO-GO")
+    # entrada malformada nao quebra o avaliador (crash na 2h)
+    caso("ack_nao_objeto_nogo", r, _todos(r) + ["lixo"], "NO-GO")
+    caso("roster_entrada_invalida_nogo", r + [{}], _todos(r), "NO-GO")
+    caso("janela_nan_nogo", r, _todos(r), "NO-GO", janela_s=float("nan"))
+    # ack tardio + recoleta no ciclo seguinte com roster recongelado: GO
+    acks = _todos(r); acks[2] = {**acks[2], "t_s": 121.0}
+    caso("tardio_ciclo1_nogo", r, acks, "NO-GO")
+    caso("recoleta_ciclo2_go", r, _todos(r, t=5.0), "GO")
+    # 2j: dono fora do roster congelado (GO espurio na 2i) = NO-GO
+    caso("dono_fora_do_roster_nogo", r, _todos(r) + [
+        {"front_id": "dono-externo", "texto": ACK2G, "t_s": 5.0}], "NO-GO",
+        dono_id="dono-externo")
+    # 2j: containers malformados nao quebram o avaliador (TypeError na 2i)
+    caso("roster_nao_lista_nogo", 42, _todos(r), "NO-GO")
+    caso("acks_nao_lista_nogo", r, 42, "NO-GO")
+    caso("excecao_unhashable_nogo", r, _todos(r), "NO-GO",
+         excecoes_obediencia=[[]])
+    caso("roster_texto_nogo", "corpo-sim-1", _todos(r), "NO-GO")
+    # 2k: identidade ambigua/unhashable e numeros que quebravam a 2j
+    caso("roster_id_unhashable_nogo", [{"front_id": []}], _todos(r), "NO-GO")
+    caso("ack_fid_unhashable_nogo", r,
+         [{"front_id": [], "texto": ACK2G, "t_s": 1.0}], "NO-GO")
+    caso("dono_unhashable_nogo", r, _todos(r), "NO-GO", dono_id=[])
+    caso("janela_texto_nogo", r, _todos(r), "NO-GO", janela_s="120")
+    caso("t_int_gigante_nogo", r,
+         [{**a, "t_s": 10**400} if i == 0 else a
+          for i, a in enumerate(_todos(r))], "NO-GO")
+    caso("front_id_espaco_newline_nogo", [{"front_id": " a\nb "}],
+         [{"front_id": " a\nb ", "texto": ACK2G, "t_s": 1.0}], "NO-GO",
+         dono_id=" a\nb ")
+    caso("front_id_maiuscula_unicode_nogo", [{"front_id": "Aé"}],
+         [{"front_id": "Aé", "texto": ACK2G, "t_s": 1.0}], "NO-GO",
+         dono_id="Aé")
+    caso("excecao_nao_canonica_nogo", r, _todos(r), "NO-GO",
+         excecoes_obediencia=["A B"])
+    # 2l: teto de janela e tipos exatos (GO/crash na 2k)
+    caso("janela_acima_contrato_nogo", r,
+         [{**a, "t_s": 99999.0} if i == 0 else a
+          for i, a in enumerate(_todos(r))], "NO-GO", janela_s=1e15)
+    caso("janela_120_1_nogo", r, _todos(r), "NO-GO", janela_s=120.1)
+    class _SEvil(str):
+        def __hash__(self): raise RuntimeError("evil")
+    caso("front_id_subclasse_str_nogo", [{"front_id": _SEvil("corpo-sim-1")}],
+         _todos(r), "NO-GO")
+    class _DEvil(dict):
+        def get(self, *a): raise RuntimeError("evil")
+    caso("ack_subclasse_dict_nogo", r, [_DEvil(front_id="corpo-sim-1")], "NO-GO")
+    class _FEvil(float): pass
+    caso("t_subclasse_float_nogo", r,
+         [{**a, "t_s": _FEvil(1.0)} if i == 0 else a
+          for i, a in enumerate(_todos(r))], "NO-GO")
+    class _LEvil(list): pass
+    caso("roster_subclasse_list_nogo", _LEvil(r), _todos(r), "NO-GO")
+    # 2m: dono omitido/schema/tetos/eco (GO/crash/flood na 2l)
+    caso("dono_omitido_todos_sem_render_nogo", r,
+         [{**a, "texto": "sem-render"} for a in _todos(r)], "NO-GO",
+         dono_id=None)
+    caso("ack_chave_extra_nogo", r,
+         [dict(a, dono=True) if i == 0 else a
+          for i, a in enumerate(_todos(r))], "NO-GO")
+    caso("roster_chave_extra_nogo", [dict(x, dono=True) for x in r],
+         _todos(r), "NO-GO")
+    caso("capaz_render_tipo_errado_nogo",
+         [dict(x, capaz_render="sim") for x in r], _todos(r), "NO-GO")
+    caso("excecao_fora_do_roster_nogo", r, _todos(r), "NO-GO",
+         excecoes_obediencia=["frente-que-saiu"])
+    caso("acks_acima_do_teto_nogo", r, _todos(r)*2000, "NO-GO")
+    caso("desconhecido_gigante_placeholder_nogo", r, _todos(r) + [
+        {"front_id": "x"*100000, "texto": ACK2G, "t_s": 1.0}], "NO-GO")
+    caso("dono_objeto_retorno_json_seguro_nogo", r, _todos(r), "NO-GO",
+         dono_id=object())
+    # 2n: capacidade x resposta / chaves exatas / None / eco limitado
+    r_inc = [dict(x, capaz_render=False) if x["front_id"] == "corpo-sim-1"
+             else x for x in r]
+    caso("dono_incapaz_ack_gate_nogo", r_inc, _todos(r), "NO-GO")
+    acks = _todos(r); acks[3] = {**acks[3], "texto": ACK2G}
+    caso("incapaz_nao_dono_ack_gate_go", r, acks, "GO")
+    acks = _todos(r); acks[3] = {**acks[3], "texto": ACK2E}
+    caso("incapaz_nao_dono_2e_com_excecao_go_condicional", r, acks,
+         "GO_CONDICIONAL",
+         excecoes_obediencia=["infra-sim"])
+    class _KEvil(str): pass
+    caso("ack_chave_subclasse_nogo", r,
+         [{_KEvil("front_id"): a["front_id"], "texto": a["texto"],
+           "t_s": a["t_s"]} if i == 0 else a
+          for i, a in enumerate(_todos(r))], "NO-GO")
+    caso("roster_chave_subclasse_nogo",
+         [{_KEvil("front_id"): x["front_id"],
+           "capaz_render": x["capaz_render"]} for x in r], _todos(r), "NO-GO")
+    caso("excecoes_none_nogo", r, _todos(r), "NO-GO",
+         excecoes_obediencia=None)
+    caso("acks_none_nogo", r, None, "NO-GO")
+    # eco limitado dentro do teto de container (2m: ~491KB de JSON)
+    flood = _todos(r) + [{"front_id": f"z{i}-" + "x" * 110,
+                          "texto": ACK2G, "t_s": 1.0} for i in range(4092)]
+    d = avaliar(r, flood, dono_id="corpo-sim-1")
+    assert d["decisao"] == "NO-GO" and len(d["desconhecidos"]) <= 64
+    assert d["desconhecidos_total"] == 4092 and len(json.dumps(d)) < 30000
+    cen.append({"cenario": "flood_desconhecidos_eco_limitado_nogo",
+                "decisao": d["decisao"], "motivos": d["motivos"],
+                "faltantes": d["faltantes"],
+                "desconhecidos": d["desconhecidos"][:3]})
+    d = avaliar(r, _todos(r), dono_id="corpo-sim-1",
+                excecoes_obediencia=["x"] * 600)
+    assert d["decisao"] == "NO-GO"
+    assert len(d["motivos"]) == len(set(d["motivos"]))
+    cen.append({"cenario": "motivos_sem_duplicar_nogo",
+                "decisao": d["decisao"], "motivos": d["motivos"],
+                "faltantes": d["faltantes"], "desconhecidos": []})
+    # 2o: steer GO_CONDICIONAL floodava (60913 chars na 2n)
+    roster512 = [{"front_id": f"f{i}-" + "x" * 110, "capaz_render": True}
+                 for i in range(512)]
+    d = avaliar(roster512,
+                [{"front_id": x["front_id"], "texto": ACK2E, "t_s": 1.0}
+                 for x in roster512],
+                dono_id=roster512[0]["front_id"],
+                excecoes_obediencia=[x["front_id"] for x in roster512])
+    assert d["decisao"] == "GO_CONDICIONAL"
+    assert len(d["steer_decisao_texto"]) < 10000
+    assert "(total=512)" in d["steer_decisao_texto"]
+    assert len(json.dumps(d)) < 30000
+    cen.append({"cenario": "condicional_flood_steer_limitado_2o",
+                "decisao": d["decisao"], "motivos": d["motivos"],
+                "faltantes": [], "desconhecidos": []})
+    # 2o: comparar_snapshot malformado/duplicado/flood (crash na 2n)
+    from auditoria_capacidade import comparar_snapshot
+    for nome, ant, atu in [
+            ("snapshot_vivas_nao_lista", {"vivas": 42}, {"vivas": []}),
+            ("snapshot_item_nao_objeto", {"vivas": ["x"]}, {"vivas": []}),
+            ("snapshot_sem_frente", {"vivas": [{}]}, {"vivas": []}),
+            ("snapshot_duplicada", {"vivas": [{"frente": "x"},
+                                              {"frente": "x"}]},
+             {"vivas": [{"frente": "x"}]})]:
+        c = comparar_snapshot(ant, atu)
+        assert c["deriva"] is True, (nome, c)
+        json.dumps(c)
+        cen.append({"cenario": nome + "_deriva_2o", "decisao": "NO-GO",
+                    "motivos": c["snapshot_malformado"]
+                    or ["frente_duplicada"],
+                    "faltantes": [], "desconhecidos": []})
+    snap = lambda vs: {"snapshot_utc": "t", "vivas": vs}  # noqa: E731
+    big = lambda st: snap([{"frente": f"f{i}-" + "x" * 110,  # noqa: E731
+                            "status": st, "capacidade_render": "provavel",
+                            "adocao": "nenhuma"} for i in range(512)])
+    c = comparar_snapshot(big("running"), big("aguardando_manual"))
+    assert c["mudancas_total"] == 512 and len(c["mudancas"]) <= 64
+    assert len(json.dumps(c)) < 30000
+    cen.append({"cenario": "snapshot_mudancas_flood_limitado_2o",
+                "decisao": "NO-GO", "motivos": ["deriva_snapshot"],
+                "faltantes": [], "desconhecidos": []})
+    # 2p: status nao-texto crashava a auditoria 2o; tetos reais
+    import auditoria_capacidade as _ac
+    from auditoria_capacidade import auditar
+    for nome, st in [("status_lista", ["running"]),
+                     ("status_dict", {"s": "running"})]:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td); a = root / "frente-a"; a.mkdir()
+            (a / "checkpoint.json").write_text(json.dumps(
+                {"status": st, "front_id": "frente-a"}))
+            doc = auditar(root, agora=1_800_000_000.0)  # nao crasha
+            assert doc["frentes_vivas_declaradas"] == 0
+            assert doc["status_checkpoint"] == {"desconhecido": 1}
+            assert len(doc["status_desconhecidos"]) == 1
+        cen.append({"cenario": nome + "_sem_crash_2p", "decisao": "NO-GO",
+                    "motivos": ["status_desconhecido"],
+                    "faltantes": [], "desconhecidos": []})
+    c = comparar_snapshot(
+        {"vivas": [{"frente": f"f{i}"} for i in range(_ac.VIVAS_MAX + 1)]},
+        {"vivas": [{"frente": f"f{i}"} for i in range(_ac.VIVAS_MAX + 1)]})
+    assert c["deriva"] is True
+    assert "vivas_acima_do_teto" in c["snapshot_malformado"]
+    assert c["vivas_antes"] == _ac.VIVAS_MAX + 1
+    cen.append({"cenario": "snapshot_acima_do_teto_deriva_2p",
+                "decisao": "NO-GO", "motivos": c["snapshot_malformado"],
+                "faltantes": [], "desconhecidos": []})
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td); a = root / "viva"; a.mkdir()
+        (a / "checkpoint.json").write_text(
+            '{"status": "running", "front_id": "viva"}')
+        (a / "front.json").write_text('{"front_id": "viva"}')
+        with open(a / "gate_cliente.py", "wb") as f:
+            f.write(b"x" * (_ac.GATE_MAX + 1))
+        doc = auditar(root, agora=1_800_000_000.0)
+        v = doc["vivas"][0]
+        assert v["adocao"] == "gate_copia_divergente", v
+        assert any("tamanho_acima_do_teto" in h for h in v["gate_hits"])
+    cen.append({"cenario": "gate_gigante_divergente_sem_hash_2p",
+                "decisao": "NO-GO", "motivos": ["gate_copia_divergente"],
+                "faltantes": [], "desconhecidos": []})
+    _scan_max_real = _ac.SCAN_MAX
+    try:
+        _ac.SCAN_MAX = 10  # teto pequeno so p/ provar o mecanismo rapido
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td); a = root / "viva"; a.mkdir()
+            (a / "checkpoint.json").write_text(
+                '{"status": "running", "front_id": "viva"}')
+            (a / "front.json").write_text('{"front_id": "viva"}')
+            for i in range(30):
+                (a / f"f{i}.md").write_text("godot render\n")
+            doc = auditar(root, agora=1_800_000_000.0)
+            v = doc["vivas"][0]
+            assert v["scan_truncado"] is True, v
+            assert v["scan_entradas_examinadas"] == 10
+    finally:
+        _ac.SCAN_MAX = _scan_max_real
+    cen.append({"cenario": "scan_truncado_sinalizado_2p",
+                "decisao": "NO-GO", "motivos": ["scan_truncado"],
+                "faltantes": [], "desconhecidos": []})
+    return cen
+
+
+def deriva_rollback():
+    """Rollback do kit 2g (import somente leitura) em store temporario:
+    acionar 2x, remover e reacionar, dono zumbi, nao-dono, ciclo novo."""
+    sys.path.insert(0, str(GATE_2G_DIR))
+    from gate_cliente import GateCliente, acionar_rollback  # noqa: E402
+
+    rel = {"t": 1000.0}
+    now = lambda: rel["t"]  # noqa: E731
+    out = []
+    with tempfile.TemporaryDirectory(dir=BASE) as td:
+        store = Path(td) / "store"; store.mkdir()
+        dono = GateCliente(store, "dono-sim", now_fn=now)
+        r = dono.pedir("medicao simulada", 180.0)
+        assert r.get("ok"), r
+        token_velho = dono.token
+        out.append({"passo": "dono_reservado", "token": token_velho})
+        rb1 = acionar_rollback(store, now_fn=now)
+        assert rb1["ok"] and rb1["maior_token_visto"] > token_velho, rb1
+        out.append({"passo": "rollback_1", **rb1})
+        # dono zumbi tenta efeito depois do rollback: fenceado
+        neg = dono.autorizar_medicao()
+        assert not neg["ok"], neg
+        out.append({"passo": "dono_zumbi_negado", "motivo": neg["motivo"]})
+        # nao-dono: gate abre (rollback = voltar ao comportamento anterior)
+        comum = GateCliente(store, "comum-sim", now_fn=now)
+        assert comum.pode_iniciar_godot()["pode"] is True
+        out.append({"passo": "nao_dono_gate_aberto_por_rollback"})
+        # acionar de novo: idempotente, geracao nao regride
+        rb2 = acionar_rollback(store, now_fn=now)
+        assert rb2["ok"] and rb2["maior_token_visto"] >= rb1["maior_token_visto"]
+        out.append({"passo": "rollback_2_idempotente", **rb2})
+        # remover ROLLBACK nao ressuscita token velho
+        (store / "ROLLBACK").unlink()
+        neg2 = dono.autorizar_medicao()
+        assert not neg2["ok"], neg2
+        out.append({"passo": "remover_rollback_nao_ressuscita",
+                    "motivo": neg2["motivo"]})
+        # ciclo novo: dono novo pede e recebe token maior, nunca reuso
+        rel["t"] += 10.0
+        novo = GateCliente(store, "dono-novo-sim", now_fn=now)
+        r2 = novo.pedir("ciclo novo simulado", 180.0)
+        assert r2.get("ok") and novo.token > token_velho, r2
+        out.append({"passo": "ciclo_novo_token_maior", "token": novo.token})
+        # reacionar no ciclo novo fenceia o dono novo tambem
+        rb3 = acionar_rollback(store, now_fn=now)
+        assert rb3["ok"] and not novo.autorizar_medicao()["ok"]
+        out.append({"passo": "rollback_ciclo_novo_fenceia", **rb3})
+    return out
+
+
+def rodar():
+    doc = {"parser": deriva_parser(), "quorum": deriva_quorum(),
+           "rollback": deriva_rollback(),
+           "steers_reais_enviados": 0, "cordao_ligado": False,
+           "store_real_tocado": False, "mortos": 0}
+    doc["total_casos"] = (len(doc["parser"]) + len(doc["quorum"])
+                          + len(doc["rollback"]))
+    doc["sha256_canonico"] = hashlib.sha256(json.dumps(
+        doc, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+    return doc
+
+
+if __name__ == "__main__":
+    print(json.dumps(rodar(), indent=1, ensure_ascii=False))
