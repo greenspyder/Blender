@@ -1,0 +1,15 @@
+{
+ "fontes_sha256": {
+  "BRIEF.json": "918b0ee6584be2251b5982482f440853bb512889dc2b03a0867e92ef1a50f0ee",
+  "/home/hatch/workspace/scratch/rosto-prioridade-2026-12-14/RELATORIO.md": "cdb9f4ec671ad09f8ad9caeaa28801163e0bc395da905e485263bd771e35d6a5",
+  "/home/hatch/workspace/scratch/rosto-prioridade-2026-12-14/out/rosto_A_mat.glb": "4ad8263549824ac61e159c4847f5fbe765eb054b143a4c21c4a059a8ab9e20e0",
+  "/home/hatch/workspace/scratch/rosto-prioridade-2026-12-14/out/rosto_B_mat_boca.glb": "a1074c255561c5f6ba00d1fcffd0bfefe79dd9fd22304c08dedb53789ab95719",
+  "/home/hatch/workspace/scratch/rosto-prioridade-2026-12-14/out/rosto_C_completa.glb": "8d736d193609caa91aa785a110347b3fdb3cf7d4d43567013cf9d9100f44db24",
+  "/home/hatch/workspace/scratch/rosto-varianteM-2026-12-14/stash_glb/varianteL80M60.glb": "5a0fce3a9a14e62ccc96e85aeada8c8e740989a730a839bf9091dfe6e0bfe2c5",
+  "/home/hatch/workspace/scratch/cabelo-depois16-2026-12-14/proj/depois16b.glb": "708bc297a9951bdf622186af58378de2340cb3a1fc30bf1033bb3ef4b9402b23",
+  "/home/hatch/workspace/scratch/rosto-prioridade-2026-12-14/sheets/folha_close_8poses_v30.png": "5871b6b3bcbf689b83ede2bc57dcce142bfbb9c5352572ad5bc3cae23b67996d",
+  "/home/hatch/workspace/scratch/rosto-prioridade-2026-12-14/sheets/folha_perfil_v30.png": "b0608d632f238683f7de845d334a2804c8154cec2af41bfda69805a0aa9e176f",
+  "/home/hatch/workspace/scratch/rosto-varianteM-2026-12-14/sheets/folha_V30_contexto_M_sem_equivalente.png": "21225e5ba8fe3a1e2c694106e441c4ea4ec7cda0e048d16b7c2701d28b30909f"
+ },
+ "nota": "cabelo depois17 vivo fora das fontes; sem empilhar GLB/dose"
+}

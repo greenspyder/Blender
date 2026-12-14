@@ -1,0 +1,80 @@
+{
+ "prototipo_D": {
+  "sha256": "3733700ed7d7e4620238835c67492626c45c72b30b59d82899ee1262760d9a9e",
+  "base": "A_mat (material+COLOR_0 skin.face preservados)",
+  "morph": "expr_rosto_M (delta vertice-a-vertice M-16b mascarado; peso padrao 0)",
+  "color_0_labios_da_M": true,
+  "max_local_mm_por_prim_w100": {
+   "prim0": 10.47,
+   "prim1": 0.0,
+   "prim2": 0.0,
+   "prim3": 0.0,
+   "prim4": 0.0,
+   "prim5": 2.373,
+   "prim6": 2.941,
+   "prim7": 2.366,
+   "prim8": 4.783,
+   "prim9": 0.0,
+   "prim10": 0.0,
+   "prim11": 1.533
+  },
+  "max_local_mm_w100": 10.47,
+  "max_local_mm_w50": 5.235,
+  "boca_bbox_mm": {
+   "w0": [
+    27.54,
+    6.2
+   ],
+   "w50": [
+    30.02,
+    7.98
+   ],
+   "w100": [
+    32.5,
+    9.76
+   ]
+  },
+  "face_largura_mm": {
+   "w0": 139.01,
+   "w50": 140.22,
+   "w100": 141.42
+  },
+  "nariz_zmax_mm_faixa_163_169": {
+   "w0": 129.82,
+   "w50": 124.67,
+   "w100": 119.54
+  },
+  "olhos_delta_mm": 0.0,
+  "cabelo_head_delta_mm": 0.0
+ },
+ "medicao_M_vs_16b": {
+  "M": {
+   "face_largura_mm": 145.99,
+   "boca_bbox_mm": [
+    32.5,
+    9.76
+   ],
+   "boca_centro_y_mm": 1639.91,
+   "olhos_bbox_mm": [
+    73.58,
+    20.26
+   ],
+   "nariz_zmax_mm": 119.54,
+   "queixo_y_min_frente_mm": 1619.33
+  },
+  "16b": {
+   "face_largura_mm": 139.01,
+   "boca_bbox_mm": [
+    27.54,
+    6.2
+   ],
+   "boca_centro_y_mm": 1636.56,
+   "olhos_bbox_mm": [
+    73.58,
+    20.26
+   ],
+   "nariz_zmax_mm": 129.82,
+   "queixo_y_min_frente_mm": 1612.16
+  }
+ }
+}
