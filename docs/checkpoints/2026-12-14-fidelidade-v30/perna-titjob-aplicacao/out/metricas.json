@@ -1,0 +1,140 @@
+{
+ "base_stack1": {
+  "virilha": {
+   "p95": 2.24,
+   "p99": 3.175,
+   "max": 12.507,
+   "n_gt3": 17,
+   "n_gt2": 123
+  },
+  "perna": {
+   "p95": 1.477,
+   "p99": 1.958,
+   "max": 12.507,
+   "n_gt3": 17,
+   "n_gt2": 143
+  },
+  "largura_perna_m": 1.163
+ },
+ "base_stack0_P1": {
+  "virilha": {
+   "p95": 2.591,
+   "p99": 3.328,
+   "max": 9.118,
+   "n_gt3": 40,
+   "n_gt2": 149
+  },
+  "perna": {
+   "p95": 1.477,
+   "p99": 2.144,
+   "max": 9.118,
+   "n_gt3": 40,
+   "n_gt2": 194
+  },
+  "largura_perna_m": 1.163
+ },
+ "P0_stack0": {
+  "virilha": {
+   "p95": 1.998,
+   "p99": 2.367,
+   "max": 3.008,
+   "n_gt3": 1,
+   "n_gt2": 71
+  },
+  "perna": {
+   "p95": 1.477,
+   "p99": 1.979,
+   "max": 3.008,
+   "n_gt3": 1,
+   "n_gt2": 135
+  },
+  "largura_perna_m": 1.163
+ },
+ "P0P2_stack0": {
+  "virilha": {
+   "p95": 1.709,
+   "p99": 2.229,
+   "max": 3.27,
+   "n_gt3": 3,
+   "n_gt2": 29
+  },
+  "perna": {
+   "p95": 1.437,
+   "p99": 1.659,
+   "max": 3.27,
+   "n_gt3": 4,
+   "n_gt2": 47
+  },
+  "largura_perna_m": 1.163
+ },
+ "P0P2blend_stack0.0": {
+  "virilha": {
+   "p95": 1.696,
+   "p99": 2.146,
+   "max": 2.579,
+   "n_gt3": 0,
+   "n_gt2": 28
+  },
+  "perna": {
+   "p95": 1.441,
+   "p99": 1.656,
+   "max": 3.035,
+   "n_gt3": 2,
+   "n_gt2": 39
+  },
+  "largura_perna_m": 1.163
+ },
+ "P0P2blend_stack0.5": {
+  "virilha": {
+   "p95": 1.697,
+   "p99": 2.164,
+   "max": 5.893,
+   "n_gt3": 2,
+   "n_gt2": 22
+  },
+  "perna": {
+   "p95": 1.442,
+   "p99": 1.672,
+   "max": 5.893,
+   "n_gt3": 4,
+   "n_gt2": 28
+  },
+  "largura_perna_m": 1.163
+ },
+ "P0P2blend_stack1.0": {
+  "virilha": {
+   "p95": 1.691,
+   "p99": 2.161,
+   "max": 2.889,
+   "n_gt3": 0,
+   "n_gt2": 25
+  },
+  "perna": {
+   "p95": 1.441,
+   "p99": 1.702,
+   "max": 3.235,
+   "n_gt3": 4,
+   "n_gt2": 34
+  },
+  "largura_perna_m": 1.163
+ },
+ "disp_mm": {
+  "perna_mediana": 3.2,
+  "perna_p95": 32.0,
+  "perna_max": 80.5,
+  "peito_max": 0.0,
+  "fora_mascara_max": 0.0,
+  "verts_mascara": 5728
+ },
+ "pilha_coxa_disp_mm": {
+  "mediana": 25.8,
+  "max": 54.7
+ },
+ "portoes": {
+  "virilha_max_lt3": true,
+  "perna_p99_le1.65": false,
+  "nenhuma_aresta_perna_gt6": true
+ },
+ "glb": "proj/cage_perna_p012.glb",
+ "glb_sha256": "92fb357367d6ae4250862702e88d8ce4af02954e606dd432a57cfdd9c3cee20b"
+}
