@@ -1,0 +1,97 @@
+{
+ "testes": [
+  {
+   "teste": "liberado_sintetico_png_valida",
+   "ok": true,
+   "detalhe": "digest=228133c826b37d4242394d56f7bd6577e230376b61769a49579fe2a96125802d"
+  },
+  {
+   "teste": "determinismo_digest",
+   "ok": true,
+   "detalhe": "mesmo conteudo, mesmo digest"
+  },
+  {
+   "teste": "folha_truncada_apos_ihdr_bloqueia",
+   "ok": true,
+   "detalhe": "sem IDAT/IEND nao fecha (limite v38 fechado)"
+  },
+  {
+   "teste": "folha_idat_crc_errado_bloqueia",
+   "ok": true,
+   "detalhe": "CRC de todo chunk confere"
+  },
+  {
+   "teste": "folha_zlib_corrompido_crc_ok_bloqueia",
+   "ok": true,
+   "detalhe": "IDAT tem de descomprimir"
+  },
+  {
+   "teste": "folha_scanline_curta_bloqueia",
+   "ok": true,
+   "detalhe": "raw != h*(1+row) nao fecha"
+  },
+  {
+   "teste": "folha_trailing_apos_iend_bloqueia",
+   "ok": true,
+   "detalhe": "trailing apos IEND nao fecha"
+  },
+  {
+   "teste": "folha_filtro_invalido_bloqueia",
+   "ok": true,
+   "detalhe": "filtro de scanline 0-4"
+  },
+  {
+   "teste": "folha_png_falsa_bloqueia",
+   "ok": true,
+   "detalhe": "motivos=['bracos_v7: MANIFESTO_V7.txt: folha nao e PNG completa decodificavel (chunks/CRC/IDAT/scanlines/IEND): sheets/folha_v30_lado_a_lado.png', 'bracos_v7: sem folha .png PNG-completa fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica)']"
+  },
+  {
+   "teste": "folha_ihdr_crc_errado_bloqueia",
+   "ok": true,
+   "detalhe": "CRC IHDR nao confere"
+  },
+  {
+   "teste": "folha_symlink_escape_bloqueia",
+   "ok": true,
+   "detalhe": "motivos=['bracos_v7: MANIFESTO_V7.txt: symlink/escape para fora: sheets/folha_v30_lado_a_lado.png', 'bracos_v7: sem folha .png PNG-completa fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica)']"
+  },
+  {
+   "teste": "manifesto_duplicata_bloqueia",
+   "ok": true,
+   "detalhe": "duas linhas mesmo path"
+  },
+  {
+   "teste": "done_substring_nao_token_bloqueia",
+   "ok": true,
+   "detalhe": "substring de hex longo nao e token"
+  },
+  {
+   "teste": "mutacao_relatorio_rejeitada",
+   "ok": true,
+   "detalhe": "motivos=['bracos_v7: MANIFESTO_V7.txt: hash nao confere: RELATORIO_V7.md']"
+  },
+  {
+   "teste": "fila_ocupada_bloqueia_exit2",
+   "ok": true,
+   "detalhe": "motivos=['fila ocupada: 1 processo(s) Godot em /proc']"
+  },
+  {
+   "teste": "leitura_rasgada_invalida",
+   "ok": true,
+   "detalhe": "passa1 != passa2"
+  },
+  {
+   "teste": "folha_fora_manifesto_bloqueia",
+   "ok": true,
+   "detalhe": "hash+folha exige manifesto"
+  },
+  {
+   "teste": "snapshot_velho_nao_autoriza_apos_fechar",
+   "ok": true,
+   "detalhe": "exige snapshot novo/frente nova, sem polling"
+  }
+ ],
+ "ok": 18,
+ "total": 18,
+ "nota": "sintetico em tmp; trio real so no snapshot unico"
+}

@@ -1,0 +1,23 @@
+{
+ "fontes_sha256": {
+  "../titjob-squeeze-v38-2026-12-14/RELATORIO_V38.md": "8207a8cb9267022e3f30f5dc5c46451873711c5e06cce065d396e5d2a1547893",
+  "../titjob-squeeze-v38-2026-12-14/MANIFESTO_V38.txt": "96a079f6d3e77621030632de7a52a6c8a2b6aedd4044016b07901aa296753f33",
+  "../titjob-squeeze-v38-2026-12-14/checkpoint.json": "d7bd8da3f3f0698406be8c3ce820cff882349ae2beb171d2a22d1e3cdc791349",
+  "../titjob-squeeze-v38-2026-12-14/contrato_v38.json": "c0ad50feba3b6919a919a1ec8349421eb77619bb261099b3180c67dc613ffeea",
+  "../titjob-squeeze-v37-2026-12-14/RELATORIO_V37.md": "4244d46a1431d597c4dad51090beec58331b0961b2d9df40b0aec88987c6b3dc",
+  "../titjob-squeeze-v37-2026-12-14/MANIFESTO_V37.txt": "22e278abd0449052ae57826090a63b54e1e09760202bd92e55ed7fb0d89b0c4b",
+  "../titjob-squeeze-v37-2026-12-14/checkpoint.json": "4b13e1207fcd11d12c13f26c1ba0378c18274b5c43b0eefc6dc0376134c406a0",
+  "../titjob-squeeze-v37-2026-12-14/contrato_v37.json": "dd637a93438fee98551f2160519d596a5edc319a0cd35e7a3cf4ebcec7d9fefb",
+  "squeeze_v39.gdshader": "d9a60262e856c6551feb910a78e428cc1d4bcc83b8a211b06aefa7eac6c28f06",
+  "squeeze_v39_blend.gdshader": "939b4b7d562fe5e791fe5d5a6d2927893b041022162cd7bfe6d9de34df1ce30d",
+  "squeeze_v39_quintico.gdshader": "b957797cb6bbb4ed6b9f3634d60dae69f70db1f59beadf6a3a026a359d86cd90",
+  "squeeze_v39_centroplano.gdshader": "d723a64094bcb6efc03f76f26f74d5ab928f20ca38d8eacd59a543f8780fd551",
+  "receita_base_v30.json": "9f10982e778b6030b4758d6d367f680c59cc610f1c6695b7477d7b3bf856167b",
+  "BRIEF.json": "d0305702416f717380e18c123a7754f9cb05de2134aef3044e235baada4b220c"
+ },
+ "manifestos_linhas_ok": {
+  "v38": "17/17",
+  "v37": "17/17"
+ },
+ "erros": []
+}
