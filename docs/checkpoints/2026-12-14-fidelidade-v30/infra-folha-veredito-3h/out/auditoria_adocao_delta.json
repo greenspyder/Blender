@@ -1,0 +1,40 @@
+{
+ "metodo": "somente leitura; mesmo metodo limitado da 3c/3d/3e/3f/3g + marcador do executor 3d; limite: manifesto com outro nome/caminho nao e visto; prioritaria por nome e heuristica declarada",
+ "duracao_s": 43.1,
+ "agora": {
+  "dirs_topo": 894,
+  "com_front_json": 136,
+  "manifestos_encontrados": 57,
+  "folhas_estrito_ok": 1,
+  "folhas_estrito_recusa": 0,
+  "marcadores_adocao_dirs_recentes": 0
+ },
+ "base_3g": {
+  "dirs_topo": 888,
+  "com_front_json": 130,
+  "manifestos_encontrados": 54,
+  "folhas_estrito_ok": 1,
+  "folhas_estrito_recusa": 0,
+  "marcadores_adocao_dirs_recentes": 0
+ },
+ "folhas_estrito_ok_detalhe": [
+  {
+   "frente": "infra-folha-veredito-id-2026-12-14",
+   "arquivo": "frente/out/manifesto_demo.json",
+   "folha": true,
+   "veredito": "estrito_ok",
+   "prioritaria_por_nome": false
+  }
+ ],
+ "marcadores_adocao": [],
+ "prioritarias_com_folha_ok": [],
+ "prioritarias_com_marcador": [],
+ "delta": {
+  "dirs_topo": 6,
+  "com_front_json": 6,
+  "manifestos_encontrados": 3,
+  "folhas_estrito_ok": 0,
+  "folhas_estrito_recusa": 0,
+  "marcadores_adocao_dirs_recentes": 0
+ }
+}

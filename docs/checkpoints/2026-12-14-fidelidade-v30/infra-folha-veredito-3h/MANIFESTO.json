@@ -1,0 +1,29 @@
+{
+ "schema": "manifesto-infra3h/1",
+ "frente": "infra-folha-veredito-id-3h-2026-12-14",
+ "arquivos_sha256": {
+  "BRIEF.json": "1a0c40965c3d9f0b65f9468bbbc370343d6eb9f8f8f8f345709b34b9ec3931bd",
+  "README.md": "6e094d0611ec05a8dfb370d376ea11d5ba133d741569d7a24a784be8f577a464",
+  "RECEITA_JANELA_EXCLUSIVA.md": "adc27c31f359e961a806cb860ed9ee6f44c8632692275b22c302cf3efb20ce95",
+  "RELATORIO.md": "ffdf92e50a43d1d27ea8f236f4260e08557588ac18ed3c26b0d405f022230fd5",
+  "front.json": "d31b5649bc168bd04e2ec6a5f9f54169b205bd7b7537eaf66645aa88a81c4101",
+  "out/auditoria_adocao_delta.json": "48224caa38462fb5dac8e5525a1ed8da290a60ad1183d03c58ed6bd9b2934ce8",
+  "out/fontes.json": "947a8145cccb4de3452aafbcf4389eb0ba45c86f568b1077f75f73c228d36d0d",
+  "out/implementacao.md": "d6f26bbb75778869d898f3c145ecf29cbd82644a4beaee030f80fc8248ba8bb8",
+  "out/snapshot_guarda.json": "be35ef903293bd2c05832f21a93b7a87009153b30b03b94bb8c897982055782d",
+  "resultados/stub_3h/jobs/03ea326eb17c9322.json": "855ae626583d63b5e82d034f90dda37ed3f1fe85a6bd3fbb14f44cef8b95193c",
+  "resultados/stub_3h/jobs/2a5e8d8b9696dd5d.json": "71201dd7c221229f4cf46a28a3bf5f8ff7d649d23cd6108cb84484db28251054",
+  "resultados/stub_3h/jobs/535efcd44a8cefe2.json": "545f60061d9e6fd64a3b6bdb290d34146978c9e3246d8129ce73ccbb8b061026",
+  "resultados/stub_3h/jobs/ac1f80cd1003f37a.json": "5bfbb07c5f80b389a1b90647714292b3be74c8fac7e025ea90b2efad478bc1c3",
+  "resultados/stub_3h/jobs/b0966a6503b52912.json": "58fd48a42445d0d28d6e1e032c99ab18019274bccb20e7dbf1f6e2cb7ae09d98",
+  "resultados/stub_3h/jobs/d68e6226438f648b.json": "9af3f4e04003508771783725ad303d745b59aef874bee37b97afb78a4a8dc9f5",
+  "resultados/stub_3h/resumo_stub.json": "eebc54915cf769f2c7a47e823914e182148b17b36ec8028cd36bddaf27b8ca6e",
+  "resultados/testes.json": "f991565d1e4beb7c8e1cf18b04f74cc23e351da2e10179e47e124941f3fc2ce2",
+  "scripts/passo_auditoria_delta.py": "227142d33d265a07dedeeee0242750de3b4a67ef2ad4f9223c8dbf5ee51a993b",
+  "scripts/passo_fontes.py": "d34865ebf3dd6617c3e80edcaa312f126226e032a72db09f29374e63112856f3",
+  "scripts/passo_manifesto.py": "8ac6a3aac84e6b995dac8df8f92999812224e22139175dea5544813a7d5c2d41",
+  "scripts/passo_testes.py": "21d468e2b480ca61429de27f23f385da02f213c6d9809b70998677e10026cc0b"
+ },
+ "nota": "estado vivo fora; C2 180/passe ID pendentes de janela exclusiva salvo decisao contraria no snapshot",
+ "retomar": "export PYTHONPATH=~/workspace/scratch/infra-checkpoint-frentes-2026-12-14 && python3 -m checkpoint_frentes plan . && python3 -m checkpoint_frentes run ."
+}
