@@ -1,0 +1,253 @@
+{
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "metodo": "espelho numerico CPU da variante blend smoothstep(x) vs campo original d9a60262; SEM Godot/render; dose 0/0.5/1.0 so comparacao, dose/Q18/tdose/largura abertos; variante NAO adotada",
+ "original_reproduzido_v33": {
+  "grade_pontos": 414807,
+  "max_disp_dose1_mm": 22.557,
+  "argmax_xyz_m": [
+   -0.072,
+   0.71,
+   0.32
+  ],
+  "jacobiano_frobenius_max": 0.4006,
+  "jacobiano_argmax_xyz_m": [
+   0.084,
+   0.6,
+   0.32
+  ],
+  "nota": "v33: max 22,557mm em (-0.072,0.71,0.32), Jacobiano 0.4006, salto x0 1.1731mm"
+ },
+ "candidatas_h": {
+  "0.005": {
+   "meia_largura_mm": 5.0,
+   "salto_x0_dose1": {
+    "1e-06": {
+     "salto_max_mm": 0.000406,
+     "em_y_z_m": [
+      0.63,
+      0.28
+     ]
+    },
+    "0.001": {
+     "salto_max_mm": 0.401647,
+     "em_y_z_m": [
+      0.63,
+      0.28
+     ]
+    }
+   },
+   "max_disp_dose1_mm": 22.557,
+   "argmax_xyz_m": [
+    -0.072,
+    0.71,
+    0.32
+   ],
+   "desvio_max_vs_orig_dose1_mm": 0.5866,
+   "desvio_argmax_xyz_m": [
+    0.0,
+    0.63,
+    0.29
+   ],
+   "jacobiano_frobenius_max": 0.4006,
+   "jacobiano_argmax_xyz_m": [
+    0.084,
+    0.6,
+    0.32
+   ],
+   "dw_dx_max_por_m": 150.0
+  },
+  "0.01": {
+   "meia_largura_mm": 10.0,
+   "salto_x0_dose1": {
+    "1e-06": {
+     "salto_max_mm": 0.000273,
+     "em_y_z_m": [
+      0.615,
+      0.27
+     ]
+    },
+    "0.001": {
+     "salto_max_mm": 0.273277,
+     "em_y_z_m": [
+      0.61,
+      0.27
+     ]
+    }
+   },
+   "max_disp_dose1_mm": 22.557,
+   "argmax_xyz_m": [
+    -0.072,
+    0.71,
+    0.32
+   ],
+   "desvio_max_vs_orig_dose1_mm": 0.5866,
+   "desvio_argmax_xyz_m": [
+    0.0,
+    0.63,
+    0.29
+   ],
+   "jacobiano_frobenius_max": 0.4006,
+   "jacobiano_argmax_xyz_m": [
+    0.084,
+    0.6,
+    0.32
+   ],
+   "dw_dx_max_por_m": 75.0
+  },
+  "0.02": {
+   "meia_largura_mm": 20.0,
+   "salto_x0_dose1": {
+    "1e-06": {
+     "salto_max_mm": 0.000254,
+     "em_y_z_m": [
+      0.595,
+      0.27
+     ]
+    },
+    "0.001": {
+     "salto_max_mm": 0.253526,
+     "em_y_z_m": [
+      0.595,
+      0.27
+     ]
+    }
+   },
+   "max_disp_dose1_mm": 22.557,
+   "argmax_xyz_m": [
+    -0.072,
+    0.71,
+    0.32
+   ],
+   "desvio_max_vs_orig_dose1_mm": 0.668,
+   "desvio_argmax_xyz_m": [
+    -0.004,
+    0.625,
+    0.28
+   ],
+   "jacobiano_frobenius_max": 0.4006,
+   "jacobiano_argmax_xyz_m": [
+    0.084,
+    0.6,
+    0.32
+   ],
+   "dw_dx_max_por_m": 37.5
+  },
+  "0.03": {
+   "meia_largura_mm": 30.0,
+   "salto_x0_dose1": {
+    "1e-06": {
+     "salto_max_mm": 0.000252,
+     "em_y_z_m": [
+      0.595,
+      0.27
+     ]
+    },
+    "0.001": {
+     "salto_max_mm": 0.251392,
+     "em_y_z_m": [
+      0.595,
+      0.27
+     ]
+    }
+   },
+   "max_disp_dose1_mm": 22.557,
+   "argmax_xyz_m": [
+    -0.072,
+    0.71,
+    0.32
+   ],
+   "desvio_max_vs_orig_dose1_mm": 0.8152,
+   "desvio_argmax_xyz_m": [
+    -0.008,
+    0.62,
+    0.28
+   ],
+   "jacobiano_frobenius_max": 0.4006,
+   "jacobiano_argmax_xyz_m": [
+    0.084,
+    0.6,
+    0.32
+   ],
+   "dw_dx_max_por_m": 25.0
+  },
+  "0.045": {
+   "meia_largura_mm": 45.0,
+   "salto_x0_dose1": {
+    "1e-06": {
+     "salto_max_mm": 0.000251,
+     "em_y_z_m": [
+      0.595,
+      0.27
+     ]
+    },
+    "0.001": {
+     "salto_max_mm": 0.250454,
+     "em_y_z_m": [
+      0.595,
+      0.27
+     ]
+    }
+   },
+   "max_disp_dose1_mm": 22.557,
+   "argmax_xyz_m": [
+    -0.072,
+    0.71,
+    0.32
+   ],
+   "desvio_max_vs_orig_dose1_mm": 1.0629,
+   "desvio_argmax_xyz_m": [
+    -0.012,
+    0.615,
+    0.28
+   ],
+   "jacobiano_frobenius_max": 0.4006,
+   "jacobiano_argmax_xyz_m": [
+    0.084,
+    0.6,
+    0.32
+   ],
+   "dw_dx_max_por_m": 16.67
+  }
+ },
+ "apices_h16_dose1": {
+  "L": {
+   "orig_mm": [
+    -4.13,
+    6.34,
+    10.34
+   ],
+   "blend_vs_orig_max_mm": {
+    "0.005": 0.0,
+    "0.01": 0.0,
+    "0.02": 0.0,
+    "0.03": 0.0,
+    "0.045": 0.0
+   }
+  },
+  "R": {
+   "orig_mm": [
+    4.23,
+    6.71,
+    11.6
+   ],
+   "blend_vs_orig_max_mm": {
+    "0.005": 0.0,
+    "0.01": 0.0,
+    "0.02": 0.0,
+    "0.03": 0.0,
+    "0.045": 0.0
+   }
+  }
+ },
+ "dose0_erro_max_mm_todas_h": 0.0,
+ "linearidade_dose_erro_max_mm_todas_h": 0.0,
+ "strip": "inalterado (funcao de |x|, ja continua em x=0); teto 0.6 da v33",
+ "max_local_provisorio_herdado_v30": {
+  "dose1": 9.69,
+  "dose0.5": 4.85,
+  "nota": "provisorio eixo v29; remediar no frame real, com e sem blend"
+ },
+ "compilou_no_godot": false,
+ "renderizou": false,
+ "variante_adotada": false
+}
