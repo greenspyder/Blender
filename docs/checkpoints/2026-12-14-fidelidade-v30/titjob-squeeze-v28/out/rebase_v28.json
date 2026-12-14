@@ -1,0 +1,387 @@
+{
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "metodo": "offline LBS+morph (morph antes skinning); sem render nesta frente (render depois prioridades); shelf v27 nao empilhado sobre H16",
+ "base_cage_v27": {
+  "glb_sha256": "5d7bb3dd6a8bc3b2be8039f0752f485b3040c244ad47f5b708a1528229a41e62",
+  "dict": "depoisB",
+  "sem_campo": {
+   "dose": 0,
+   "amount": 0,
+   "variante": "B",
+   "max_local_mm": 0.0,
+   "folga_mm": 6.6,
+   "clipping_verts": 0,
+   "contato_0_2mm": 0,
+   "apice_L_mm": [
+    90.4,
+    709.9,
+    206.3
+   ],
+   "apice_R_mm": [
+    -90.4,
+    709.9,
+    206.3
+   ],
+   "parede_medial_min_absx_mm": 0.0
+  },
+  "A_dose1_amount1": {
+   "dose": 1.0,
+   "amount": 1.0,
+   "variante": "A",
+   "max_local_mm": 9.42,
+   "folga_mm": -0.1,
+   "clipping_verts": 1,
+   "contato_0_2mm": 0,
+   "apice_L_mm": [
+    84.8,
+    717.1,
+    220.6
+   ],
+   "apice_R_mm": [
+    -84.8,
+    717.1,
+    220.6
+   ],
+   "parede_medial_min_absx_mm": 0.0
+  }
+ },
+ "candidato_v11": {
+  "glb_sha256": "f18f018a72d6ef445980e3f023794fbadf1b356cb989d43f0d526579c3df677f",
+  "receita_glb_sha256": "f18f018a72d6ef445980e3f023794fbadf1b356cb989d43f0d526579c3df677f",
+  "hash_confere_receita": true,
+  "dict": "titjob_OH",
+  "pesos_morph": {
+   "corr_breast_titjob_l": 0.0122,
+   "corr_breast_titjob_r": 0.0078,
+   "corr_hip_flex_ass": 0.0,
+   "corr_hip_flex_ride": 0.0001,
+   "corr_torso_titjob": 0.0,
+   "helper_domo_titjob": 1.0,
+   "protoG_thigh": 1.0,
+   "protoV3_volume": 0.0,
+   "protoV6_sulco": 1.0
+  },
+  "meshes_posadas": [
+   "areola_bico_autorado",
+   "body.006",
+   "body.006_torso",
+   "body.009",
+   "body.010",
+   "body.010_breast_l",
+   "body.010_breast_l_x_torso",
+   "body.010_breast_r",
+   "body.010_breast_r_x_torso",
+   "body.010_hip_ass",
+   "body.010_hip_ass_x_hip_ride",
+   "body.010_torso",
+   "body.010_torso_x_hip_ass",
+   "body.010_torso_x_hip_ass_x_hip_ride",
+   "body.011_nova",
+   "hair.back.001",
+   "hair.cards13",
+   "hair.front.004",
+   "hair.front.005",
+   "hair.front13",
+   "hair.lining13",
+   "hair.topo13",
+   "head.002",
+   "head.003",
+   "pelve_decal_ass",
+   "pelve_decal_base",
+   "pelve_decal_ride"
+  ],
+  "sem_campo": {
+   "dose": 0,
+   "amount": 0,
+   "variante": "B",
+   "max_local_mm": 0.0,
+   "folga_mm": -4.9,
+   "clipping_verts": 2,
+   "contato_0_2mm": 0,
+   "apice_L_mm": [
+    94.3,
+    647.8,
+    276.0
+   ],
+   "apice_R_mm": [
+    -89.0,
+    655.3,
+    278.0
+   ],
+   "parede_medial_min_absx_mm": 0.0
+  },
+  "A_dose0.5": {
+   "dose": 0.5,
+   "amount": 1.0,
+   "variante": "A",
+   "max_local_mm": 9.82,
+   "folga_mm": -11.7,
+   "clipping_verts": 4,
+   "contato_0_2mm": 1,
+   "apice_L_mm": [
+    94.0,
+    649.0,
+    277.9
+   ],
+   "apice_R_mm": [
+    -94.7,
+    649.0,
+    279.9
+   ],
+   "parede_medial_min_absx_mm": 0.0
+  },
+  "A_dose1.0": {
+   "dose": 1.0,
+   "amount": 1.0,
+   "variante": "A",
+   "max_local_mm": 17.7,
+   "folga_mm": -12.1,
+   "clipping_verts": 4,
+   "contato_0_2mm": 1,
+   "apice_L_mm": [
+    94.0,
+    649.0,
+    277.9
+   ],
+   "apice_R_mm": [
+    -94.7,
+    649.0,
+    279.9
+   ],
+   "parede_medial_min_absx_mm": 0.0
+  },
+  "B_dose0.5": {
+   "dose": 0.5,
+   "amount": 1.0,
+   "variante": "B",
+   "max_local_mm": 9.78,
+   "folga_mm": -5.2,
+   "clipping_verts": 2,
+   "contato_0_2mm": 0,
+   "apice_L_mm": [
+    94.3,
+    647.8,
+    276.0
+   ],
+   "apice_R_mm": [
+    -89.0,
+    655.3,
+    278.0
+   ],
+   "parede_medial_min_absx_mm": 0.0
+  },
+  "B_dose1.0": {
+   "dose": 1.0,
+   "amount": 1.0,
+   "variante": "B",
+   "max_local_mm": 19.57,
+   "folga_mm": -5.6,
+   "clipping_verts": 2,
+   "contato_0_2mm": 0,
+   "apice_L_mm": [
+    94.3,
+    647.8,
+    276.0
+   ],
+   "apice_R_mm": [
+    -89.0,
+    655.3,
+    278.0
+   ],
+   "parede_medial_min_absx_mm": 0.0
+  },
+  "C_dose0.5": {
+   "dose": 0.5,
+   "amount": 1.0,
+   "variante": "C",
+   "max_local_mm": 9.82,
+   "folga_mm": -6.5,
+   "clipping_verts": 2,
+   "contato_0_2mm": 1,
+   "apice_L_mm": [
+    94.3,
+    647.8,
+    276.0
+   ],
+   "apice_R_mm": [
+    -89.0,
+    655.3,
+    278.0
+   ],
+   "parede_medial_min_absx_mm": 0.0
+  },
+  "C_dose1.0": {
+   "dose": 1.0,
+   "amount": 1.0,
+   "variante": "C",
+   "max_local_mm": 19.61,
+   "folga_mm": -6.8,
+   "clipping_verts": 2,
+   "contato_0_2mm": 1,
+   "apice_L_mm": [
+    94.3,
+    647.8,
+    276.0
+   ],
+   "apice_R_mm": [
+    -89.0,
+    655.3,
+    278.0
+   ],
+   "parede_medial_min_absx_mm": 0.0
+  },
+  "B_shift_apice_dose1": {
+   "dose": 1.0,
+   "amount": 1.0,
+   "variante": "B",
+   "max_local_mm": 18.61,
+   "folga_mm": -4.9,
+   "clipping_verts": 2,
+   "contato_0_2mm": 0,
+   "apice_L_mm": [
+    94.3,
+    647.8,
+    276.0
+   ],
+   "apice_R_mm": [
+    -89.0,
+    655.3,
+    278.0
+   ],
+   "parede_medial_min_absx_mm": 0.1
+  },
+  "B_shift_apice_dose05": {
+   "dose": 0.5,
+   "amount": 1.0,
+   "variante": "B",
+   "max_local_mm": 9.31,
+   "folga_mm": -4.9,
+   "clipping_verts": 2,
+   "contato_0_2mm": 0,
+   "apice_L_mm": [
+    94.3,
+    647.8,
+    276.0
+   ],
+   "apice_R_mm": [
+    -89.0,
+    655.3,
+    278.0
+   ],
+   "parede_medial_min_absx_mm": 0.0
+  },
+  "B_shift_z70_dose1": {
+   "dose": 1.0,
+   "amount": 1.0,
+   "variante": "B",
+   "max_local_mm": 11.51,
+   "folga_mm": -4.9,
+   "clipping_verts": 2,
+   "contato_0_2mm": 0,
+   "apice_L_mm": [
+    94.3,
+    647.8,
+    276.0
+   ],
+   "apice_R_mm": [
+    -89.0,
+    655.3,
+    278.0
+   ],
+   "parede_medial_min_absx_mm": 0.0
+  },
+  "B_shift_z70_dose05": {
+   "dose": 0.5,
+   "amount": 1.0,
+   "variante": "B",
+   "max_local_mm": 5.75,
+   "folga_mm": -4.9,
+   "clipping_verts": 2,
+   "contato_0_2mm": 0,
+   "apice_L_mm": [
+    94.3,
+    647.8,
+    276.0
+   ],
+   "apice_R_mm": [
+    -89.0,
+    655.3,
+    278.0
+   ],
+   "parede_medial_min_absx_mm": 0.0
+  },
+  "B_dose1_amount055_f05": {
+   "dose": 1.0,
+   "amount": 0.55,
+   "variante": "B",
+   "max_local_mm": 19.57,
+   "folga_mm": -8.6,
+   "clipping_verts": 2,
+   "contato_0_2mm": 3,
+   "apice_L_mm": [
+    94.3,
+    647.8,
+    276.0
+   ],
+   "apice_R_mm": [
+    -89.0,
+    655.3,
+    278.0
+   ],
+   "parede_medial_min_absx_mm": 0.0
+  },
+  "B_dose1_amount122_f0": {
+   "dose": 1.0,
+   "amount": 1.22,
+   "variante": "B",
+   "max_local_mm": 19.57,
+   "folga_mm": -3.6,
+   "clipping_verts": 2,
+   "contato_0_2mm": 0,
+   "apice_L_mm": [
+    94.3,
+    647.8,
+    276.0
+   ],
+   "apice_R_mm": [
+    -89.0,
+    655.3,
+    278.0
+   ],
+   "parede_medial_min_absx_mm": 0.0
+  }
+ },
+ "compat": {
+  "joints_cage": 931,
+  "joints_v11": 931,
+  "joints_mesma_ordem": true,
+  "dict_OH_vs_depoisB_pos_diff_gt1mm": [
+   "DEF-hand.L",
+   "DEF-hand.R"
+  ],
+  "body011_targets_v11": [
+   "corr_breast_titjob_l",
+   "corr_breast_titjob_r",
+   "corr_torso_titjob",
+   "corr_hip_flex_ass",
+   "corr_hip_flex_ride",
+   "protoD_squeeze",
+   "protoD_groin",
+   "protoE_wrap",
+   "protoF_breast",
+   "protoG_breast_a",
+   "protoG_breast_b",
+   "protoG_breast_c",
+   "protoG_thigh",
+   "protoH_cap",
+   "protoH_thigh2",
+   "protoH_breast_b2",
+   "protoI_squeeze",
+   "protoI_thigh3",
+   "protoV3_volume",
+   "helper_domo_titjob",
+   "protoV6_sulco"
+  ],
+  "weights_len_body011_v11": 19
+ }
+}
