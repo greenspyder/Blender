@@ -1,0 +1,68 @@
+{
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "snapshot_digest": "3c15498807ad5b89922463a9b013f374afb96867ab1a919387eab8ba90970002",
+ "snapshot_capturado_em_utc": "2026-12-14T20:06:17.638763+00:00",
+ "liberado": false,
+ "exit_code_guarda": 2,
+ "motivos_bloqueio": [
+  "bracos_v7: sem RELATORIO da versao",
+  "bracos_v7: sem DONE",
+  "bracos_v7: checkpoint status != done: 'running'",
+  "bracos_v7: checkpoint completed != steps_declared",
+  "bracos_v7: checkpoint current/next_step != None com status done",
+  "bracos_v7: sem MANIFESTO",
+  "bracos_v7: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)",
+  "maos_v16: sem RELATORIO da versao",
+  "maos_v16: sem DONE",
+  "maos_v16: sem checkpoint.json",
+  "maos_v16: sem MANIFESTO",
+  "maos_v16: folha extra fora do manifesto: sheets/folha_DIAG_nao_normativo.png",
+  "maos_v16: folha extra fora do manifesto: sheets/folha_candidatos_AB.png",
+  "maos_v16: folha extra fora do manifesto: sheets/folha_interface_decurl.png",
+  "maos_v16: folha extra fora do manifesto: sheets/folha_poses_v15_v16.png",
+  "maos_v16: folha extra fora do manifesto: sheets/folha_principal_v15_v16.png",
+  "maos_v16: folha extra fora do manifesto: sheets/v30_lado_a_lado.png",
+  "maos_v16: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)",
+  "unificado_v11: sem RELATORIO da versao",
+  "unificado_v11: sem DONE",
+  "unificado_v11: checkpoint status != done: 'running'",
+  "unificado_v11: checkpoint completed != steps_declared",
+  "unificado_v11: checkpoint current/next_step != None com status done",
+  "unificado_v11: sem MANIFESTO",
+  "unificado_v11: GLB unico exigido no manifesto: 0 linha(s) .glb",
+  "unificado_v11: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)",
+  "barriga_v19: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)",
+  "fila ocupada: 3 processo(s) Godot em /proc"
+ ],
+ "decisao_formato": "ACEITAR MANIFESTO.json conferivel (lista path/sha256/bytes ou dict path->{sha256,bytes}, canonico, sem duplicata/chave duplicada/symlink, bytes+hash sobre os mesmos bytes) + RELATORIO.md exato em diretorio versionado, herdado sem afrouxar; v45 endurece extra-recursivo-entrega/POSITION-float-count-minmax/mesh-referenciada/byteStride/completed-outputs-finished; proj/renders fora avaliado sem falso positivo (trabalho real); herda v44 GLB-conteudo/data-URI/DONE-exato/JSON-finito/completed",
+ "trio": "bracos v7/maos v16/unificado v11 (GLB unico autocontido com mesh valido no manifesto) + barriga-umbigo v19; squeeze v44 fechada por hash (etapa 01); folha PNG completa nao-branca alfa-correto >=320x240 no manifesto",
+ "dose": [
+  0,
+  0.5,
+  1
+ ],
+ "h_m": [
+  0.01,
+  0.02
+ ],
+ "zoom": [
+  "x=0",
+  "x=+h/2",
+  "x=-h/2"
+ ],
+ "candidatos": "cubico padrao; cp50 so se zoom x=0 mostrar vinco e x=-h/2 limpo; quintico ref; centro-plano puro nao (vinco desloca, v36)",
+ "hide_somente": [
+  "dress_001*",
+  "panties_001*"
+ ],
+ "nunca_hide": [
+  "body_010*"
+ ],
+ "diag": "hide de body_010* somente DIAG rotulado, nunca normativo",
+ "reimport_mtime": "reimportar; conferir mtime render x GLB x .scn; verificar(digest) identico antes de cada Godot",
+ "folha": "V30 lado a lado sem roupa mesma pose/enquadramento ou sem equivalente direto declarado; olhar a folha",
+ "max_local": "remedido (nao reusar provisorio dose1 9,69/dose0,5 4,85)",
+ "anti_toctou": "verificar(snapshot_digest) identico imediatamente antes de cada Godot; divergiu, abortar sem nova autorizacao",
+ "dose_q18_tdose_h_peso": "abertos, nao presumidos/adotados",
+ "decisao": "BLOQUEADO exit2 no snapshot unico novo: offline, sem compilar/renderizar/adotar, sem polling/re-checagem"
+}
