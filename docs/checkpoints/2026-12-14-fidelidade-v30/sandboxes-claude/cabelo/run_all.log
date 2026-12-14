@@ -1,0 +1,20 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Identifier "BodyRig" not declared in the current scope.
+          at: GDScript::reload (res://scripts/main.gd:19)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "body" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/main.gd:19)
+SCRIPT ERROR: Parse Error: Could not find type "HairSim" in the current scope.
+          at: GDScript::reload (res://scripts/main.gd:20)
+SCRIPT ERROR: Parse Error: Identifier "HairSim" not declared in the current scope.
+          at: GDScript::reload (res://scripts/main.gd:89)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "tips" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/main.gd:117)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "st" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/main.gd:232)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "n" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/main.gd:233)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "r" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/main.gd:249)
+ERROR: Failed to load script "res://scripts/main.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)

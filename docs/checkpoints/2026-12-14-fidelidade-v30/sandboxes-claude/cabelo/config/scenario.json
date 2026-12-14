@@ -1,0 +1,17 @@
+{
+  "duration": 60.0,
+  "physics_hz": 60,
+  "poses": {
+    "UP":       {"torso_deg": 0.0,  "head_deg": 0.0,   "hip_y": 0.95},
+    "ALL4":     {"torso_deg": 80.0, "head_deg": -20.0, "hip_y": 0.62},
+    "CROUCH":   {"torso_deg": 40.0, "head_deg": 20.0,  "hip_y": 0.55},
+    "HEADDOWN": {"torso_deg": 10.0, "head_deg": 60.0,  "hip_y": 0.95}
+  },
+  "keys": [
+    [0.0, "UP"], [5.0, "UP"], [5.5, "ALL4"], [12.0, "ALL4"], [12.5, "UP"],
+    [18.0, "UP"], [18.5, "CROUCH"], [24.0, "CROUCH"], [24.5, "UP"],
+    [30.0, "UP"], [30.5, "HEADDOWN"], [36.0, "HEADDOWN"], [36.5, "UP"],
+    [48.0, "UP"], [48.5, "ALL4"], [54.0, "ALL4"], [54.5, "UP"], [60.0, "UP"]
+  ],
+  "shake": {"start": 42.0, "end": 48.0, "yaw_deg": 25.0, "hz": 1.5, "ramp": 0.5}
+}

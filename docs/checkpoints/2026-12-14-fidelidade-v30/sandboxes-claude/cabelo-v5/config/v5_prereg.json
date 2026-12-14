@@ -1,0 +1,37 @@
+{
+  "written_before_v5_run": true,
+  "thresholds": "config/thresholds.json v1 — inalterado",
+  "extra_criterion_C8": {
+    "name": "balanço natural preservado",
+    "metric": "mediana, entre mechas longas, da diagonal da caixa envolvente da ponta (espaço da cabeça) durante 43–48 s",
+    "reference_config": "C_F2_v3",
+    "reference_value_mm": 407.7,
+    "min_fraction": 0.5,
+    "min_mm": 203.9,
+    "note": "aditivo: só pode reprovar mais; não relaxa nenhum limiar v1"
+  },
+  "configs": [
+    "C_F2_v5_geom",
+    "C_F2_v5",
+    "C_F2_v5_a25",
+    "C_F2_v5_a75",
+    "C_F2_v5_z07"
+  ],
+  "control": [
+    "C_F2_v5_process"
+  ],
+  "decision_rules": [
+    "Uma configuração v5 PASSA se cumprir C0–C6 (v1) em 30/60/120 Hz e C8; no Godot também C7.",
+    "Recomendação v5: entre as que passam, menor CPU no Godot; antes do Godot, a de maior soma de margens normalizadas (provisória).",
+    "Se nenhuma passar: teto honesto = para cada critério reprovado, o melhor valor medido entre as configs v5 e a causa diagnosticada; mais próxima pela regra 3.",
+    "Sem retune depois de ver resultados v5 nesta rodada. Correção de bug de implementação é permitida e será declarada.",
+    "Os colisores de preenchimento entram na medição de penetração (só pode endurecer C1)."
+  ],
+  "geometry": {
+    "nape_sphere": "centro N + Rn·(0, 0.06, -0.035), r 0.07 (Rn = frame do pescoço)",
+    "upper_back_sphere": "centro N + Rt·(0, 0.0, -0.04), r 0.09",
+    "trapezius_capsules": "N + Rt·(±0.05, 0.08, -0.01) → N + Rt·(±0.17, 0.0, 0.0), r 0.045",
+    "rest_predrape": "no spawn (pose t=0): por segmento, 4× (empurra para fora com r_hit+2 mm, re-comprimento), grava direção de repouso resultante",
+    "inertia_alpha": "por subpasso, partículas k≥1 são levadas pela fração alfa da transformação rígida da cabeça (sem gerar velocidade); amortecimento relativo a (1−alfa)·v_raiz"
+  }
+}

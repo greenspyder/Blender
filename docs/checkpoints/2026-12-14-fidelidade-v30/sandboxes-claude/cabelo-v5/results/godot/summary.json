@@ -1,0 +1,1212 @@
+{
+  "source": "godot",
+  "thresholds_version": 1,
+  "configs": {
+    "C_F2_v3": {
+      "pass": false,
+      "fails": [
+        "C2a dobra 136.3\u00b0 @30",
+        "C3 settle 3.32 s @30",
+        "C4 overshoot 7.02 @30",
+        "C5a jitter 0.287 mm @30",
+        "C7 CPU m\u00e9dia 69.249 ms @30",
+        "C7 CPU p99 233.904 ms @30",
+        "C2a dobra 136.3\u00b0 @60",
+        "C3 settle 3.32 s @60",
+        "C4 overshoot 7.02 @60",
+        "C5a jitter 0.287 mm @60",
+        "C7 CPU m\u00e9dia 48.171 ms @60",
+        "C7 CPU p99 171.674 ms @60",
+        "C2a dobra 136.3\u00b0 @120",
+        "C3 settle 3.32 s @120",
+        "C4 overshoot 7.02 @120",
+        "C5a jitter 0.287 mm @120",
+        "C7 CPU m\u00e9dia 45.944 ms @120",
+        "C7 CPU p99 172.658 ms @120"
+      ],
+      "control": false,
+      "render_invariance_mm": 0.0,
+      "per_rate": {
+        "30": {
+          "rows": 3600,
+          "t_end": 60.0,
+          "explosion": false,
+          "pen_max_mm": 0.0,
+          "kink_max_deg": 136.271,
+          "stretch_max_pct": 48.3288,
+          "free_tip_max_deg": 5.675,
+          "eye_settled_max": 0,
+          "eye_frames_fraction": 0.02,
+          "bang_motion_mm": 87.78937232945681,
+          "swing_long_mm": 733.9942949737416,
+          "settle": [
+            {
+              "hold": [
+                0.0,
+                5.0
+              ],
+              "settle_s": 2.9
+            },
+            {
+              "hold": [
+                5.5,
+                12.0
+              ],
+              "settle_s": 1.8833330000000004
+            },
+            {
+              "hold": [
+                12.5,
+                18.0
+              ],
+              "settle_s": 2.9000000000000004
+            },
+            {
+              "hold": [
+                18.5,
+                24.0
+              ],
+              "settle_s": 2.6999999999999993
+            },
+            {
+              "hold": [
+                24.5,
+                30.0
+              ],
+              "settle_s": 3.316666999999999
+            },
+            {
+              "hold": [
+                30.5,
+                36.0
+              ],
+              "settle_s": 2.583333000000003
+            },
+            {
+              "hold": [
+                36.5,
+                42.0
+              ],
+              "settle_s": 2.533332999999999
+            },
+            {
+              "hold": [
+                48.5,
+                54.0
+              ],
+              "settle_s": 2.0
+            },
+            {
+              "hold": [
+                54.5,
+                60.0
+              ],
+              "settle_s": 3.283332999999999
+            }
+          ],
+          "settle_max_s": 3.316666999999999,
+          "overshoot": [
+            {
+              "transition_start": 5.0,
+              "overshoot": 7.016607227998421
+            },
+            {
+              "transition_start": 12.0,
+              "overshoot": 0.8693711322046767
+            },
+            {
+              "transition_start": 18.0,
+              "overshoot": 0.36344566890899177
+            },
+            {
+              "transition_start": 24.0,
+              "overshoot": 1.1910476545543287
+            },
+            {
+              "transition_start": 30.0,
+              "overshoot": 0.1383289932421481
+            },
+            {
+              "transition_start": 36.0,
+              "overshoot": 0.6391683801970962
+            },
+            {
+              "transition_start": 54.0,
+              "overshoot": 1.0631257594775985
+            }
+          ],
+          "overshoot_max": 7.016607227998421,
+          "jitter_rms_mm": 0.28700904659618753,
+          "cpu_mean_ms": 69.24898027777778,
+          "cpu_p99_ms": 233.904,
+          "strands": 31,
+          "tick_check": true
+        },
+        "60": {
+          "rows": 3600,
+          "t_end": 60.0,
+          "explosion": false,
+          "pen_max_mm": 0.0,
+          "kink_max_deg": 136.271,
+          "stretch_max_pct": 48.3288,
+          "free_tip_max_deg": 5.675,
+          "eye_settled_max": 0,
+          "eye_frames_fraction": 0.02,
+          "bang_motion_mm": 87.78937232945681,
+          "swing_long_mm": 733.9942949737416,
+          "settle": [
+            {
+              "hold": [
+                0.0,
+                5.0
+              ],
+              "settle_s": 2.9
+            },
+            {
+              "hold": [
+                5.5,
+                12.0
+              ],
+              "settle_s": 1.8833330000000004
+            },
+            {
+              "hold": [
+                12.5,
+                18.0
+              ],
+              "settle_s": 2.9000000000000004
+            },
+            {
+              "hold": [
+                18.5,
+                24.0
+              ],
+              "settle_s": 2.6999999999999993
+            },
+            {
+              "hold": [
+                24.5,
+                30.0
+              ],
+              "settle_s": 3.316666999999999
+            },
+            {
+              "hold": [
+                30.5,
+                36.0
+              ],
+              "settle_s": 2.583333000000003
+            },
+            {
+              "hold": [
+                36.5,
+                42.0
+              ],
+              "settle_s": 2.533332999999999
+            },
+            {
+              "hold": [
+                48.5,
+                54.0
+              ],
+              "settle_s": 2.0
+            },
+            {
+              "hold": [
+                54.5,
+                60.0
+              ],
+              "settle_s": 3.283332999999999
+            }
+          ],
+          "settle_max_s": 3.316666999999999,
+          "overshoot": [
+            {
+              "transition_start": 5.0,
+              "overshoot": 7.016607227998421
+            },
+            {
+              "transition_start": 12.0,
+              "overshoot": 0.8693711322046767
+            },
+            {
+              "transition_start": 18.0,
+              "overshoot": 0.36344566890899177
+            },
+            {
+              "transition_start": 24.0,
+              "overshoot": 1.1910476545543287
+            },
+            {
+              "transition_start": 30.0,
+              "overshoot": 0.1383289932421481
+            },
+            {
+              "transition_start": 36.0,
+              "overshoot": 0.6391683801970962
+            },
+            {
+              "transition_start": 54.0,
+              "overshoot": 1.0631257594775985
+            }
+          ],
+          "overshoot_max": 7.016607227998421,
+          "jitter_rms_mm": 0.28700904659618753,
+          "cpu_mean_ms": 48.17096305555555,
+          "cpu_p99_ms": 171.674,
+          "strands": 31,
+          "tick_check": true
+        },
+        "120": {
+          "rows": 3600,
+          "t_end": 60.0,
+          "explosion": false,
+          "pen_max_mm": 0.0,
+          "kink_max_deg": 136.271,
+          "stretch_max_pct": 48.3288,
+          "free_tip_max_deg": 5.675,
+          "eye_settled_max": 0,
+          "eye_frames_fraction": 0.02,
+          "bang_motion_mm": 87.78937232945681,
+          "swing_long_mm": 733.9942949737416,
+          "settle": [
+            {
+              "hold": [
+                0.0,
+                5.0
+              ],
+              "settle_s": 2.9
+            },
+            {
+              "hold": [
+                5.5,
+                12.0
+              ],
+              "settle_s": 1.8833330000000004
+            },
+            {
+              "hold": [
+                12.5,
+                18.0
+              ],
+              "settle_s": 2.9000000000000004
+            },
+            {
+              "hold": [
+                18.5,
+                24.0
+              ],
+              "settle_s": 2.6999999999999993
+            },
+            {
+              "hold": [
+                24.5,
+                30.0
+              ],
+              "settle_s": 3.316666999999999
+            },
+            {
+              "hold": [
+                30.5,
+                36.0
+              ],
+              "settle_s": 2.583333000000003
+            },
+            {
+              "hold": [
+                36.5,
+                42.0
+              ],
+              "settle_s": 2.533332999999999
+            },
+            {
+              "hold": [
+                48.5,
+                54.0
+              ],
+              "settle_s": 2.0
+            },
+            {
+              "hold": [
+                54.5,
+                60.0
+              ],
+              "settle_s": 3.283332999999999
+            }
+          ],
+          "settle_max_s": 3.316666999999999,
+          "overshoot": [
+            {
+              "transition_start": 5.0,
+              "overshoot": 7.016607227998421
+            },
+            {
+              "transition_start": 12.0,
+              "overshoot": 0.8693711322046767
+            },
+            {
+              "transition_start": 18.0,
+              "overshoot": 0.36344566890899177
+            },
+            {
+              "transition_start": 24.0,
+              "overshoot": 1.1910476545543287
+            },
+            {
+              "transition_start": 30.0,
+              "overshoot": 0.1383289932421481
+            },
+            {
+              "transition_start": 36.0,
+              "overshoot": 0.6391683801970962
+            },
+            {
+              "transition_start": 54.0,
+              "overshoot": 1.0631257594775985
+            }
+          ],
+          "overshoot_max": 7.016607227998421,
+          "jitter_rms_mm": 0.28700904659618753,
+          "cpu_mean_ms": 45.944203055555555,
+          "cpu_p99_ms": 172.658,
+          "strands": 31,
+          "tick_check": true
+        }
+      }
+    },
+    "C_F2_v5_geom": {
+      "pass": false,
+      "fails": [
+        "C2a dobra 100.1\u00b0 @30",
+        "C3 settle 3.13 s @30",
+        "C4 overshoot 6.70 @30",
+        "C7 CPU m\u00e9dia 99.595 ms @30",
+        "C7 CPU p99 301.777 ms @30",
+        "C2a dobra 100.1\u00b0 @60",
+        "C3 settle 3.13 s @60",
+        "C4 overshoot 6.70 @60",
+        "C7 CPU m\u00e9dia 61.653 ms @60",
+        "C7 CPU p99 187.865 ms @60",
+        "C2a dobra 100.1\u00b0 @120",
+        "C3 settle 3.13 s @120",
+        "C4 overshoot 6.70 @120",
+        "C7 CPU m\u00e9dia 101.547 ms @120",
+        "C7 CPU p99 352.343 ms @120"
+      ],
+      "control": false,
+      "render_invariance_mm": 0.0,
+      "per_rate": {
+        "30": {
+          "rows": 3600,
+          "t_end": 60.0,
+          "explosion": false,
+          "pen_max_mm": 0.0745,
+          "kink_max_deg": 100.09,
+          "stretch_max_pct": 48.3292,
+          "free_tip_max_deg": 26.578,
+          "eye_settled_max": 0,
+          "eye_frames_fraction": 0.014722222222222222,
+          "bang_motion_mm": 87.50636625983279,
+          "swing_long_mm": 730.2145250178196,
+          "settle": [
+            {
+              "hold": [
+                0.0,
+                5.0
+              ],
+              "settle_s": 2.7
+            },
+            {
+              "hold": [
+                5.5,
+                12.0
+              ],
+              "settle_s": 2.1333330000000004
+            },
+            {
+              "hold": [
+                12.5,
+                18.0
+              ],
+              "settle_s": 2.9499999999999993
+            },
+            {
+              "hold": [
+                18.5,
+                24.0
+              ],
+              "settle_s": 1.7666670000000018
+            },
+            {
+              "hold": [
+                24.5,
+                30.0
+              ],
+              "settle_s": 2.9499999999999993
+            },
+            {
+              "hold": [
+                30.5,
+                36.0
+              ],
+              "settle_s": 2.3666669999999996
+            },
+            {
+              "hold": [
+                36.5,
+                42.0
+              ],
+              "settle_s": 2.8833330000000004
+            },
+            {
+              "hold": [
+                48.5,
+                54.0
+              ],
+              "settle_s": 2.1333330000000004
+            },
+            {
+              "hold": [
+                54.5,
+                60.0
+              ],
+              "settle_s": 3.1333330000000004
+            }
+          ],
+          "settle_max_s": 3.1333330000000004,
+          "overshoot": [
+            {
+              "transition_start": 5.0,
+              "overshoot": 6.698602784329786
+            },
+            {
+              "transition_start": 12.0,
+              "overshoot": 0.8748827493029685
+            },
+            {
+              "transition_start": 18.0,
+              "overshoot": 0.33192553645196043
+            },
+            {
+              "transition_start": 24.0,
+              "overshoot": 0.8491413339596383
+            },
+            {
+              "transition_start": 30.0,
+              "overshoot": 0.2725330918476989
+            },
+            {
+              "transition_start": 36.0,
+              "overshoot": 0.5776850999308101
+            },
+            {
+              "transition_start": 54.0,
+              "overshoot": 0.9276149473936421
+            }
+          ],
+          "overshoot_max": 6.698602784329786,
+          "jitter_rms_mm": 0.004698992466103515,
+          "cpu_mean_ms": 99.59461861111112,
+          "cpu_p99_ms": 301.777,
+          "strands": 31,
+          "tick_check": true
+        },
+        "60": {
+          "rows": 3600,
+          "t_end": 60.0,
+          "explosion": false,
+          "pen_max_mm": 0.0745,
+          "kink_max_deg": 100.09,
+          "stretch_max_pct": 48.3292,
+          "free_tip_max_deg": 26.578,
+          "eye_settled_max": 0,
+          "eye_frames_fraction": 0.014722222222222222,
+          "bang_motion_mm": 87.50636625983279,
+          "swing_long_mm": 730.2145250178196,
+          "settle": [
+            {
+              "hold": [
+                0.0,
+                5.0
+              ],
+              "settle_s": 2.7
+            },
+            {
+              "hold": [
+                5.5,
+                12.0
+              ],
+              "settle_s": 2.1333330000000004
+            },
+            {
+              "hold": [
+                12.5,
+                18.0
+              ],
+              "settle_s": 2.9499999999999993
+            },
+            {
+              "hold": [
+                18.5,
+                24.0
+              ],
+              "settle_s": 1.7666670000000018
+            },
+            {
+              "hold": [
+                24.5,
+                30.0
+              ],
+              "settle_s": 2.9499999999999993
+            },
+            {
+              "hold": [
+                30.5,
+                36.0
+              ],
+              "settle_s": 2.3666669999999996
+            },
+            {
+              "hold": [
+                36.5,
+                42.0
+              ],
+              "settle_s": 2.8833330000000004
+            },
+            {
+              "hold": [
+                48.5,
+                54.0
+              ],
+              "settle_s": 2.1333330000000004
+            },
+            {
+              "hold": [
+                54.5,
+                60.0
+              ],
+              "settle_s": 3.1333330000000004
+            }
+          ],
+          "settle_max_s": 3.1333330000000004,
+          "overshoot": [
+            {
+              "transition_start": 5.0,
+              "overshoot": 6.698602784329786
+            },
+            {
+              "transition_start": 12.0,
+              "overshoot": 0.8748827493029685
+            },
+            {
+              "transition_start": 18.0,
+              "overshoot": 0.33192553645196043
+            },
+            {
+              "transition_start": 24.0,
+              "overshoot": 0.8491413339596383
+            },
+            {
+              "transition_start": 30.0,
+              "overshoot": 0.2725330918476989
+            },
+            {
+              "transition_start": 36.0,
+              "overshoot": 0.5776850999308101
+            },
+            {
+              "transition_start": 54.0,
+              "overshoot": 0.9276149473936421
+            }
+          ],
+          "overshoot_max": 6.698602784329786,
+          "jitter_rms_mm": 0.004698992466103515,
+          "cpu_mean_ms": 61.65342555555556,
+          "cpu_p99_ms": 187.865,
+          "strands": 31,
+          "tick_check": true
+        },
+        "120": {
+          "rows": 3600,
+          "t_end": 60.0,
+          "explosion": false,
+          "pen_max_mm": 0.0745,
+          "kink_max_deg": 100.09,
+          "stretch_max_pct": 48.3292,
+          "free_tip_max_deg": 26.578,
+          "eye_settled_max": 0,
+          "eye_frames_fraction": 0.014722222222222222,
+          "bang_motion_mm": 87.50636625983279,
+          "swing_long_mm": 730.2145250178196,
+          "settle": [
+            {
+              "hold": [
+                0.0,
+                5.0
+              ],
+              "settle_s": 2.7
+            },
+            {
+              "hold": [
+                5.5,
+                12.0
+              ],
+              "settle_s": 2.1333330000000004
+            },
+            {
+              "hold": [
+                12.5,
+                18.0
+              ],
+              "settle_s": 2.9499999999999993
+            },
+            {
+              "hold": [
+                18.5,
+                24.0
+              ],
+              "settle_s": 1.7666670000000018
+            },
+            {
+              "hold": [
+                24.5,
+                30.0
+              ],
+              "settle_s": 2.9499999999999993
+            },
+            {
+              "hold": [
+                30.5,
+                36.0
+              ],
+              "settle_s": 2.3666669999999996
+            },
+            {
+              "hold": [
+                36.5,
+                42.0
+              ],
+              "settle_s": 2.8833330000000004
+            },
+            {
+              "hold": [
+                48.5,
+                54.0
+              ],
+              "settle_s": 2.1333330000000004
+            },
+            {
+              "hold": [
+                54.5,
+                60.0
+              ],
+              "settle_s": 3.1333330000000004
+            }
+          ],
+          "settle_max_s": 3.1333330000000004,
+          "overshoot": [
+            {
+              "transition_start": 5.0,
+              "overshoot": 6.698602784329786
+            },
+            {
+              "transition_start": 12.0,
+              "overshoot": 0.8748827493029685
+            },
+            {
+              "transition_start": 18.0,
+              "overshoot": 0.33192553645196043
+            },
+            {
+              "transition_start": 24.0,
+              "overshoot": 0.8491413339596383
+            },
+            {
+              "transition_start": 30.0,
+              "overshoot": 0.2725330918476989
+            },
+            {
+              "transition_start": 36.0,
+              "overshoot": 0.5776850999308101
+            },
+            {
+              "transition_start": 54.0,
+              "overshoot": 0.9276149473936421
+            }
+          ],
+          "overshoot_max": 6.698602784329786,
+          "jitter_rms_mm": 0.004698992466103515,
+          "cpu_mean_ms": 101.5468375,
+          "cpu_p99_ms": 352.343,
+          "strands": 31,
+          "tick_check": true
+        }
+      }
+    },
+    "C_F2_v5": {
+      "pass": false,
+      "fails": [
+        "C2a dobra 113.2\u00b0 @30",
+        "C3 settle 2.87 s @30",
+        "C4 overshoot 6.21 @30",
+        "C7 CPU m\u00e9dia 134.352 ms @30",
+        "C7 CPU p99 490.117 ms @30",
+        "C2a dobra 113.2\u00b0 @60",
+        "C3 settle 2.87 s @60",
+        "C4 overshoot 6.21 @60",
+        "C7 CPU m\u00e9dia 131.982 ms @60",
+        "C7 CPU p99 478.479 ms @60",
+        "C2a dobra 113.2\u00b0 @120",
+        "C3 settle 2.87 s @120",
+        "C4 overshoot 6.21 @120",
+        "C7 CPU m\u00e9dia 79.127 ms @120",
+        "C7 CPU p99 302.333 ms @120",
+        "C8 balan\u00e7o 183.7 mm @30",
+        "C8 balan\u00e7o 183.7 mm @60",
+        "C8 balan\u00e7o 183.7 mm @120"
+      ],
+      "control": false,
+      "render_invariance_mm": 0.0,
+      "per_rate": {
+        "30": {
+          "rows": 3600,
+          "t_end": 60.0,
+          "explosion": false,
+          "pen_max_mm": 0.0987,
+          "kink_max_deg": 113.241,
+          "stretch_max_pct": 46.3017,
+          "free_tip_max_deg": 26.578,
+          "eye_settled_max": 0,
+          "eye_frames_fraction": 0.0002777777777777778,
+          "bang_motion_mm": 53.437433592941204,
+          "swing_long_mm": 183.67734941739553,
+          "settle": [
+            {
+              "hold": [
+                0.0,
+                5.0
+              ],
+              "settle_s": 2.716667
+            },
+            {
+              "hold": [
+                5.5,
+                12.0
+              ],
+              "settle_s": 2.4166670000000003
+            },
+            {
+              "hold": [
+                12.5,
+                18.0
+              ],
+              "settle_s": 2.3666669999999996
+            },
+            {
+              "hold": [
+                18.5,
+                24.0
+              ],
+              "settle_s": 1.7666670000000018
+            },
+            {
+              "hold": [
+                24.5,
+                30.0
+              ],
+              "settle_s": 2.566666999999999
+            },
+            {
+              "hold": [
+                30.5,
+                36.0
+              ],
+              "settle_s": 2.6833329999999975
+            },
+            {
+              "hold": [
+                36.5,
+                42.0
+              ],
+              "settle_s": 2.8666669999999996
+            },
+            {
+              "hold": [
+                48.5,
+                54.0
+              ],
+              "settle_s": 2.549999999999997
+            },
+            {
+              "hold": [
+                54.5,
+                60.0
+              ],
+              "settle_s": 2.533332999999999
+            }
+          ],
+          "settle_max_s": 2.8666669999999996,
+          "overshoot": [
+            {
+              "transition_start": 5.0,
+              "overshoot": 6.210787938851991
+            },
+            {
+              "transition_start": 12.0,
+              "overshoot": 0.7600967912987282
+            },
+            {
+              "transition_start": 18.0,
+              "overshoot": 0.2922279415256763
+            },
+            {
+              "transition_start": 24.0,
+              "overshoot": 0.634452819941959
+            },
+            {
+              "transition_start": 30.0,
+              "overshoot": 0.13004397489045116
+            },
+            {
+              "transition_start": 36.0,
+              "overshoot": 0.29226784540144757
+            },
+            {
+              "transition_start": 54.0,
+              "overshoot": 0.7476178303572749
+            }
+          ],
+          "overshoot_max": 6.210787938851991,
+          "jitter_rms_mm": 0.010308033799977525,
+          "cpu_mean_ms": 134.3522786111111,
+          "cpu_p99_ms": 490.117,
+          "strands": 31,
+          "tick_check": true
+        },
+        "60": {
+          "rows": 3600,
+          "t_end": 60.0,
+          "explosion": false,
+          "pen_max_mm": 0.0987,
+          "kink_max_deg": 113.241,
+          "stretch_max_pct": 46.3017,
+          "free_tip_max_deg": 26.578,
+          "eye_settled_max": 0,
+          "eye_frames_fraction": 0.0002777777777777778,
+          "bang_motion_mm": 53.437433592941204,
+          "swing_long_mm": 183.67734941739553,
+          "settle": [
+            {
+              "hold": [
+                0.0,
+                5.0
+              ],
+              "settle_s": 2.716667
+            },
+            {
+              "hold": [
+                5.5,
+                12.0
+              ],
+              "settle_s": 2.4166670000000003
+            },
+            {
+              "hold": [
+                12.5,
+                18.0
+              ],
+              "settle_s": 2.3666669999999996
+            },
+            {
+              "hold": [
+                18.5,
+                24.0
+              ],
+              "settle_s": 1.7666670000000018
+            },
+            {
+              "hold": [
+                24.5,
+                30.0
+              ],
+              "settle_s": 2.566666999999999
+            },
+            {
+              "hold": [
+                30.5,
+                36.0
+              ],
+              "settle_s": 2.6833329999999975
+            },
+            {
+              "hold": [
+                36.5,
+                42.0
+              ],
+              "settle_s": 2.8666669999999996
+            },
+            {
+              "hold": [
+                48.5,
+                54.0
+              ],
+              "settle_s": 2.549999999999997
+            },
+            {
+              "hold": [
+                54.5,
+                60.0
+              ],
+              "settle_s": 2.533332999999999
+            }
+          ],
+          "settle_max_s": 2.8666669999999996,
+          "overshoot": [
+            {
+              "transition_start": 5.0,
+              "overshoot": 6.210787938851991
+            },
+            {
+              "transition_start": 12.0,
+              "overshoot": 0.7600967912987282
+            },
+            {
+              "transition_start": 18.0,
+              "overshoot": 0.2922279415256763
+            },
+            {
+              "transition_start": 24.0,
+              "overshoot": 0.634452819941959
+            },
+            {
+              "transition_start": 30.0,
+              "overshoot": 0.13004397489045116
+            },
+            {
+              "transition_start": 36.0,
+              "overshoot": 0.29226784540144757
+            },
+            {
+              "transition_start": 54.0,
+              "overshoot": 0.7476178303572749
+            }
+          ],
+          "overshoot_max": 6.210787938851991,
+          "jitter_rms_mm": 0.010308033799977525,
+          "cpu_mean_ms": 131.98182972222224,
+          "cpu_p99_ms": 478.479,
+          "strands": 31,
+          "tick_check": true
+        },
+        "120": {
+          "rows": 3600,
+          "t_end": 60.0,
+          "explosion": false,
+          "pen_max_mm": 0.0987,
+          "kink_max_deg": 113.241,
+          "stretch_max_pct": 46.3017,
+          "free_tip_max_deg": 26.578,
+          "eye_settled_max": 0,
+          "eye_frames_fraction": 0.0002777777777777778,
+          "bang_motion_mm": 53.437433592941204,
+          "swing_long_mm": 183.67734941739553,
+          "settle": [
+            {
+              "hold": [
+                0.0,
+                5.0
+              ],
+              "settle_s": 2.716667
+            },
+            {
+              "hold": [
+                5.5,
+                12.0
+              ],
+              "settle_s": 2.4166670000000003
+            },
+            {
+              "hold": [
+                12.5,
+                18.0
+              ],
+              "settle_s": 2.3666669999999996
+            },
+            {
+              "hold": [
+                18.5,
+                24.0
+              ],
+              "settle_s": 1.7666670000000018
+            },
+            {
+              "hold": [
+                24.5,
+                30.0
+              ],
+              "settle_s": 2.566666999999999
+            },
+            {
+              "hold": [
+                30.5,
+                36.0
+              ],
+              "settle_s": 2.6833329999999975
+            },
+            {
+              "hold": [
+                36.5,
+                42.0
+              ],
+              "settle_s": 2.8666669999999996
+            },
+            {
+              "hold": [
+                48.5,
+                54.0
+              ],
+              "settle_s": 2.549999999999997
+            },
+            {
+              "hold": [
+                54.5,
+                60.0
+              ],
+              "settle_s": 2.533332999999999
+            }
+          ],
+          "settle_max_s": 2.8666669999999996,
+          "overshoot": [
+            {
+              "transition_start": 5.0,
+              "overshoot": 6.210787938851991
+            },
+            {
+              "transition_start": 12.0,
+              "overshoot": 0.7600967912987282
+            },
+            {
+              "transition_start": 18.0,
+              "overshoot": 0.2922279415256763
+            },
+            {
+              "transition_start": 24.0,
+              "overshoot": 0.634452819941959
+            },
+            {
+              "transition_start": 30.0,
+              "overshoot": 0.13004397489045116
+            },
+            {
+              "transition_start": 36.0,
+              "overshoot": 0.29226784540144757
+            },
+            {
+              "transition_start": 54.0,
+              "overshoot": 0.7476178303572749
+            }
+          ],
+          "overshoot_max": 6.210787938851991,
+          "jitter_rms_mm": 0.010308033799977525,
+          "cpu_mean_ms": 79.12686,
+          "cpu_p99_ms": 302.333,
+          "strands": 31,
+          "tick_check": true
+        }
+      }
+    }
+  },
+  "scaling": {
+    "C_F2": {
+      "points": [],
+      "ceiling_strands_at_budget": null
+    },
+    "D_F2": {
+      "points": [],
+      "ceiling_strands_at_budget": null
+    },
+    "C_F2_v2": {
+      "points": [],
+      "ceiling_strands_at_budget": null
+    },
+    "D_F2_v2": {
+      "points": [],
+      "ceiling_strands_at_budget": null
+    },
+    "C_F2_v3": {
+      "points": [
+        {
+          "scale": 1,
+          "strands": 31,
+          "cpu_mean_ms": 48.17096305555555,
+          "cpu_p99_ms": 171.674
+        }
+      ],
+      "ceiling_strands_at_budget": "< 31"
+    },
+    "D_F2_v3": {
+      "points": [],
+      "ceiling_strands_at_budget": null
+    },
+    "C_F2_v4": {
+      "points": [],
+      "ceiling_strands_at_budget": null
+    },
+    "D_F2_v4": {
+      "points": [],
+      "ceiling_strands_at_budget": null
+    },
+    "C_F2_v5": {
+      "points": [
+        {
+          "scale": 1,
+          "strands": 31,
+          "cpu_mean_ms": 131.98182972222224,
+          "cpu_p99_ms": 478.479
+        }
+      ],
+      "ceiling_strands_at_budget": "< 31"
+    }
+  },
+  "recommendation": {
+    "config": null,
+    "status": "nenhuma passa"
+  },
+  "closest": [
+    {
+      "config": "C_F2_v5_geom",
+      "failed_criteria": [
+        "C2a",
+        "C3",
+        "C4",
+        "C7"
+      ],
+      "n_failed": 4,
+      "normalized_violation": 17.757
+    },
+    {
+      "config": "C_F2_v5",
+      "failed_criteria": [
+        "C2a",
+        "C3",
+        "C4",
+        "C7",
+        "C8"
+      ],
+      "n_failed": 5,
+      "normalized_violation": 17.909
+    },
+    {
+      "config": "C_F2_v3",
+      "failed_criteria": [
+        "C2a",
+        "C3",
+        "C4",
+        "C5a",
+        "C7"
+      ],
+      "n_failed": 5,
+      "normalized_violation": 20.352
+    }
+  ]
+}

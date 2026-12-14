@@ -1,0 +1,8 @@
+{
+  "source": "reference_port_c_double",
+  "config": "D_F2",
+  "rate": 60,
+  "scale": 4,
+  "loop": "physics",
+  "warning": "Porta de referencia em C (double). Nao e Godot: CPU nao representativa; float32 do Godot pode diferir."
+}

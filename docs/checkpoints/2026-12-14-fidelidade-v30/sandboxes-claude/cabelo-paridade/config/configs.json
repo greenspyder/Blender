@@ -1,0 +1,760 @@
+{
+  "common": {
+    "physics_hz": 60,
+    "substeps": 4,
+    "gravity": 9.81,
+    "r_hit": 0.01,
+    "r_vis": 0.004,
+    "guard_x": 0.075,
+    "guard_y": 0.024,
+    "guard_z": 0.06
+  },
+  "strand_models": {
+    "vrm_naive": {
+      "model": "vrm",
+      "vrm_stiffness": 1.0,
+      "vrm_drag": 0.4,
+      "vrm_gravity_power": 0.2,
+      "collide": false,
+      "cone_deg": 0.0
+    },
+    "spring_si": {
+      "model": "spring",
+      "f_root": 3.0,
+      "f_tip": 1.0,
+      "spring_segments": -1,
+      "zeta": 0.7,
+      "drag": 1.0,
+      "collide": true,
+      "cone_deg": 0.0,
+      "asym": 1.0,
+      "guard": false
+    },
+    "spring_cone": {
+      "model": "spring",
+      "f_root": 3.0,
+      "f_tip": 1.0,
+      "spring_segments": -1,
+      "zeta": 0.7,
+      "drag": 1.0,
+      "collide": true,
+      "cone_deg": 25.0,
+      "asym": 1.0,
+      "guard": false
+    },
+    "cone_weak": {
+      "model": "spring",
+      "f_root": 2.5,
+      "f_tip": 2.5,
+      "spring_segments": 2,
+      "zeta": 0.7,
+      "drag": 6.0,
+      "collide": true,
+      "cone_deg": 35.0,
+      "asym": 1.0,
+      "guard": false
+    },
+    "spring_si_v2": {
+      "model": "spring",
+      "f_root": 3.0,
+      "f_tip": 1.0,
+      "spring_segments": -1,
+      "zeta": 0.7,
+      "drag": 1.0,
+      "collide": true,
+      "cone_deg": 0.0,
+      "asym": 1.0,
+      "guard": false,
+      "slide_iters": 2,
+      "kink_deg": 40.0,
+      "damp_ref": "root"
+    },
+    "spring_cone_v2": {
+      "model": "spring",
+      "f_root": 3.0,
+      "f_tip": 1.0,
+      "spring_segments": -1,
+      "zeta": 0.7,
+      "drag": 1.0,
+      "collide": true,
+      "cone_deg": 25.0,
+      "asym": 1.0,
+      "guard": false,
+      "slide_iters": 2,
+      "kink_deg": 40.0,
+      "damp_ref": "root"
+    },
+    "cone_weak_v2": {
+      "model": "spring",
+      "f_root": 2.5,
+      "f_tip": 2.5,
+      "spring_segments": 2,
+      "zeta": 0.7,
+      "drag": 6.0,
+      "collide": true,
+      "cone_deg": 35.0,
+      "asym": 1.0,
+      "guard": false,
+      "slide_iters": 2,
+      "kink_deg": 40.0,
+      "damp_ref": "root"
+    },
+    "spring_si_v3": {
+      "model": "spring",
+      "f_root": 3.0,
+      "f_tip": 1.0,
+      "spring_segments": -1,
+      "zeta": 0.7,
+      "drag": 1.0,
+      "collide": true,
+      "cone_deg": 0.0,
+      "asym": 1.0,
+      "guard": false,
+      "slide_iters": 2,
+      "kink_deg": 40.0,
+      "damp_ref": "root",
+      "inelastic": true
+    },
+    "spring_cone_v3": {
+      "model": "spring",
+      "f_root": 3.0,
+      "f_tip": 1.0,
+      "spring_segments": -1,
+      "zeta": 0.7,
+      "drag": 1.0,
+      "collide": true,
+      "cone_deg": 25.0,
+      "asym": 1.0,
+      "guard": false,
+      "slide_iters": 2,
+      "kink_deg": 40.0,
+      "damp_ref": "root",
+      "inelastic": true
+    },
+    "cone_weak_v3": {
+      "model": "spring",
+      "f_root": 2.5,
+      "f_tip": 2.5,
+      "spring_segments": 2,
+      "zeta": 0.7,
+      "drag": 6.0,
+      "collide": true,
+      "cone_deg": 35.0,
+      "asym": 1.0,
+      "guard": false,
+      "slide_iters": 2,
+      "kink_deg": 40.0,
+      "damp_ref": "root",
+      "inelastic": true
+    },
+    "spring_si_v4": {
+      "model": "spring",
+      "f_root": 3.0,
+      "f_tip": 1.0,
+      "spring_segments": -1,
+      "zeta": 1.0,
+      "drag": 2.0,
+      "collide": true,
+      "cone_deg": 0.0,
+      "asym": 1.0,
+      "guard": false,
+      "slide_iters": 3,
+      "kink_deg": 40.0,
+      "damp_ref": "root",
+      "inelastic": true,
+      "kink_in_slide": true
+    },
+    "spring_cone_v4": {
+      "model": "spring",
+      "f_root": 3.0,
+      "f_tip": 1.0,
+      "spring_segments": -1,
+      "zeta": 1.0,
+      "drag": 2.0,
+      "collide": true,
+      "cone_deg": 25.0,
+      "asym": 1.0,
+      "guard": false,
+      "slide_iters": 3,
+      "kink_deg": 40.0,
+      "damp_ref": "root",
+      "inelastic": true,
+      "kink_in_slide": true
+    },
+    "cone_weak_v4": {
+      "model": "spring",
+      "f_root": 2.5,
+      "f_tip": 2.5,
+      "spring_segments": 2,
+      "zeta": 1.0,
+      "drag": 2.0,
+      "collide": true,
+      "cone_deg": 35.0,
+      "asym": 1.0,
+      "guard": false,
+      "slide_iters": 3,
+      "kink_deg": 40.0,
+      "damp_ref": "root",
+      "inelastic": true,
+      "kink_in_slide": true
+    },
+    "spring_cone_v5_geom": {
+      "model": "spring",
+      "f_root": 3.0,
+      "f_tip": 1.0,
+      "spring_segments": -1,
+      "zeta": 0.7,
+      "drag": 1.0,
+      "collide": true,
+      "cone_deg": 25.0,
+      "asym": 1.0,
+      "guard": false,
+      "slide_iters": 2,
+      "kink_deg": 40.0,
+      "damp_ref": "root",
+      "inelastic": true,
+      "rest_predrape": true,
+      "crease_fillers": true
+    },
+    "spring_cone_v5": {
+      "model": "spring",
+      "f_root": 3.0,
+      "f_tip": 1.0,
+      "spring_segments": -1,
+      "zeta": 1.0,
+      "drag": 2.0,
+      "collide": true,
+      "cone_deg": 25.0,
+      "asym": 1.0,
+      "guard": false,
+      "slide_iters": 2,
+      "kink_deg": 40.0,
+      "damp_ref": "root",
+      "inelastic": true,
+      "rest_predrape": true,
+      "crease_fillers": true,
+      "inertia_alpha": 0.5
+    },
+    "spring_cone_v5_a25": {
+      "model": "spring",
+      "f_root": 3.0,
+      "f_tip": 1.0,
+      "spring_segments": -1,
+      "zeta": 1.0,
+      "drag": 2.0,
+      "collide": true,
+      "cone_deg": 25.0,
+      "asym": 1.0,
+      "guard": false,
+      "slide_iters": 2,
+      "kink_deg": 40.0,
+      "damp_ref": "root",
+      "inelastic": true,
+      "rest_predrape": true,
+      "crease_fillers": true,
+      "inertia_alpha": 0.25
+    },
+    "spring_cone_v5_a75": {
+      "model": "spring",
+      "f_root": 3.0,
+      "f_tip": 1.0,
+      "spring_segments": -1,
+      "zeta": 1.0,
+      "drag": 2.0,
+      "collide": true,
+      "cone_deg": 25.0,
+      "asym": 1.0,
+      "guard": false,
+      "slide_iters": 2,
+      "kink_deg": 40.0,
+      "damp_ref": "root",
+      "inelastic": true,
+      "rest_predrape": true,
+      "crease_fillers": true,
+      "inertia_alpha": 0.75
+    },
+    "spring_cone_v5_z07": {
+      "model": "spring",
+      "f_root": 3.0,
+      "f_tip": 1.0,
+      "spring_segments": -1,
+      "zeta": 0.7,
+      "drag": 1.0,
+      "collide": true,
+      "cone_deg": 25.0,
+      "asym": 1.0,
+      "guard": false,
+      "slide_iters": 2,
+      "kink_deg": 40.0,
+      "damp_ref": "root",
+      "inelastic": true,
+      "rest_predrape": true,
+      "crease_fillers": true,
+      "inertia_alpha": 0.5
+    }
+  },
+  "bang_models": {
+    "F1_rigid_cone": {
+      "model": "spring",
+      "f_root": 4.0,
+      "f_tip": 4.0,
+      "spring_segments": -1,
+      "zeta": 0.8,
+      "drag": 2.0,
+      "collide": true,
+      "cone_deg": 8.0,
+      "asym": 1.0,
+      "guard": false
+    },
+    "F2_face_guard": {
+      "model": "spring",
+      "f_root": 3.0,
+      "f_tip": 3.0,
+      "spring_segments": -1,
+      "zeta": 0.8,
+      "drag": 2.0,
+      "collide": true,
+      "cone_deg": 30.0,
+      "asym": 5.0,
+      "guard": true
+    },
+    "F1_rigid_cone_v2": {
+      "model": "spring",
+      "f_root": 4.0,
+      "f_tip": 4.0,
+      "spring_segments": -1,
+      "zeta": 0.8,
+      "drag": 2.0,
+      "collide": true,
+      "cone_deg": 8.0,
+      "asym": 1.0,
+      "guard": false,
+      "slide_iters": 2,
+      "kink_deg": 40.0,
+      "damp_ref": "root"
+    },
+    "F2_face_guard_v2": {
+      "model": "spring",
+      "f_root": 3.0,
+      "f_tip": 3.0,
+      "spring_segments": -1,
+      "zeta": 0.8,
+      "drag": 2.0,
+      "collide": true,
+      "cone_deg": 30.0,
+      "asym": 5.0,
+      "guard": true,
+      "slide_iters": 2,
+      "kink_deg": 40.0,
+      "damp_ref": "root"
+    },
+    "F1_rigid_cone_v3": {
+      "model": "spring",
+      "f_root": 4.0,
+      "f_tip": 4.0,
+      "spring_segments": -1,
+      "zeta": 0.8,
+      "drag": 2.0,
+      "collide": true,
+      "cone_deg": 8.0,
+      "asym": 1.0,
+      "guard": false,
+      "slide_iters": 2,
+      "kink_deg": 40.0,
+      "damp_ref": "root",
+      "inelastic": true
+    },
+    "F2_face_guard_v3": {
+      "model": "spring",
+      "f_root": 3.0,
+      "f_tip": 3.0,
+      "spring_segments": -1,
+      "zeta": 0.8,
+      "drag": 2.0,
+      "collide": true,
+      "cone_deg": 30.0,
+      "asym": 5.0,
+      "guard": true,
+      "slide_iters": 2,
+      "kink_deg": 40.0,
+      "damp_ref": "root",
+      "inelastic": true
+    },
+    "F2_face_guard_v4": {
+      "model": "spring",
+      "f_root": 3.0,
+      "f_tip": 3.0,
+      "spring_segments": -1,
+      "zeta": 0.8,
+      "drag": 2.0,
+      "collide": true,
+      "cone_deg": 30.0,
+      "asym": 5.0,
+      "guard": true,
+      "slide_iters": 3,
+      "kink_deg": 40.0,
+      "damp_ref": "root",
+      "inelastic": true,
+      "kink_in_slide": true
+    },
+    "F2_face_guard_v5_geom": {
+      "model": "spring",
+      "f_root": 3.0,
+      "f_tip": 3.0,
+      "spring_segments": -1,
+      "zeta": 0.8,
+      "drag": 2.0,
+      "collide": true,
+      "cone_deg": 30.0,
+      "asym": 5.0,
+      "guard": true,
+      "slide_iters": 2,
+      "kink_deg": 40.0,
+      "damp_ref": "root",
+      "inelastic": true,
+      "rest_predrape": true,
+      "crease_fillers": true
+    },
+    "F2_face_guard_v5": {
+      "model": "spring",
+      "f_root": 3.0,
+      "f_tip": 3.0,
+      "spring_segments": -1,
+      "zeta": 1.0,
+      "drag": 2.0,
+      "collide": true,
+      "cone_deg": 30.0,
+      "asym": 5.0,
+      "guard": true,
+      "slide_iters": 2,
+      "kink_deg": 40.0,
+      "damp_ref": "root",
+      "inelastic": true,
+      "rest_predrape": true,
+      "crease_fillers": true,
+      "inertia_alpha": 0.5
+    },
+    "F2_face_guard_v5_a25": {
+      "model": "spring",
+      "f_root": 3.0,
+      "f_tip": 3.0,
+      "spring_segments": -1,
+      "zeta": 1.0,
+      "drag": 2.0,
+      "collide": true,
+      "cone_deg": 30.0,
+      "asym": 5.0,
+      "guard": true,
+      "slide_iters": 2,
+      "kink_deg": 40.0,
+      "damp_ref": "root",
+      "inelastic": true,
+      "rest_predrape": true,
+      "crease_fillers": true,
+      "inertia_alpha": 0.25
+    },
+    "F2_face_guard_v5_a75": {
+      "model": "spring",
+      "f_root": 3.0,
+      "f_tip": 3.0,
+      "spring_segments": -1,
+      "zeta": 1.0,
+      "drag": 2.0,
+      "collide": true,
+      "cone_deg": 30.0,
+      "asym": 5.0,
+      "guard": true,
+      "slide_iters": 2,
+      "kink_deg": 40.0,
+      "damp_ref": "root",
+      "inelastic": true,
+      "rest_predrape": true,
+      "crease_fillers": true,
+      "inertia_alpha": 0.75
+    },
+    "F2_face_guard_v5_z07": {
+      "model": "spring",
+      "f_root": 3.0,
+      "f_tip": 3.0,
+      "spring_segments": -1,
+      "zeta": 0.8,
+      "drag": 2.0,
+      "collide": true,
+      "cone_deg": 30.0,
+      "asym": 5.0,
+      "guard": true,
+      "slide_iters": 2,
+      "kink_deg": 40.0,
+      "damp_ref": "root",
+      "inelastic": true,
+      "rest_predrape": true,
+      "crease_fillers": true,
+      "inertia_alpha": 0.5
+    }
+  },
+  "configs": {
+    "A_vrm_naive": {
+      "long": "vrm_naive",
+      "bangs": "same",
+      "loop": "physics"
+    },
+    "B_spring_si": {
+      "long": "spring_si",
+      "bangs": "same",
+      "loop": "physics"
+    },
+    "C_spring_cone": {
+      "long": "spring_cone",
+      "bangs": "same",
+      "loop": "physics"
+    },
+    "D_cone_weak": {
+      "long": "cone_weak",
+      "bangs": "same",
+      "loop": "physics"
+    },
+    "C_F1": {
+      "long": "spring_cone",
+      "bangs": "F1_rigid_cone",
+      "loop": "physics"
+    },
+    "C_F2": {
+      "long": "spring_cone",
+      "bangs": "F2_face_guard",
+      "loop": "physics"
+    },
+    "D_F1": {
+      "long": "cone_weak",
+      "bangs": "F1_rigid_cone",
+      "loop": "physics"
+    },
+    "D_F2": {
+      "long": "cone_weak",
+      "bangs": "F2_face_guard",
+      "loop": "physics"
+    },
+    "C_F2_process": {
+      "long": "spring_cone",
+      "bangs": "F2_face_guard",
+      "loop": "process",
+      "control": true
+    },
+    "D_F2_process": {
+      "long": "cone_weak",
+      "bangs": "F2_face_guard",
+      "loop": "process",
+      "control": true
+    },
+    "B_spring_si_v2": {
+      "long": "spring_si_v2",
+      "bangs": "same",
+      "loop": "physics",
+      "iteration": 2
+    },
+    "C_spring_cone_v2": {
+      "long": "spring_cone_v2",
+      "bangs": "same",
+      "loop": "physics",
+      "iteration": 2
+    },
+    "D_cone_weak_v2": {
+      "long": "cone_weak_v2",
+      "bangs": "same",
+      "loop": "physics",
+      "iteration": 2
+    },
+    "C_F1_v2": {
+      "long": "spring_cone_v2",
+      "bangs": "F1_rigid_cone_v2",
+      "loop": "physics",
+      "iteration": 2
+    },
+    "C_F2_v2": {
+      "long": "spring_cone_v2",
+      "bangs": "F2_face_guard_v2",
+      "loop": "physics",
+      "iteration": 2
+    },
+    "D_F1_v2": {
+      "long": "cone_weak_v2",
+      "bangs": "F1_rigid_cone_v2",
+      "loop": "physics",
+      "iteration": 2
+    },
+    "D_F2_v2": {
+      "long": "cone_weak_v2",
+      "bangs": "F2_face_guard_v2",
+      "loop": "physics",
+      "iteration": 2
+    },
+    "C_F2_v2_process": {
+      "long": "spring_cone_v2",
+      "bangs": "F2_face_guard_v2",
+      "loop": "process",
+      "control": true,
+      "iteration": 2
+    },
+    "D_F2_v2_process": {
+      "long": "cone_weak_v2",
+      "bangs": "F2_face_guard_v2",
+      "loop": "process",
+      "control": true,
+      "iteration": 2
+    },
+    "B_spring_si_v3": {
+      "long": "spring_si_v3",
+      "bangs": "same",
+      "loop": "physics",
+      "iteration": 3
+    },
+    "C_spring_cone_v3": {
+      "long": "spring_cone_v3",
+      "bangs": "same",
+      "loop": "physics",
+      "iteration": 3
+    },
+    "D_cone_weak_v3": {
+      "long": "cone_weak_v3",
+      "bangs": "same",
+      "loop": "physics",
+      "iteration": 3
+    },
+    "C_F1_v3": {
+      "long": "spring_cone_v3",
+      "bangs": "F1_rigid_cone_v3",
+      "loop": "physics",
+      "iteration": 3
+    },
+    "C_F2_v3": {
+      "long": "spring_cone_v3",
+      "bangs": "F2_face_guard_v3",
+      "loop": "physics",
+      "iteration": 3
+    },
+    "D_F1_v3": {
+      "long": "cone_weak_v3",
+      "bangs": "F1_rigid_cone_v3",
+      "loop": "physics",
+      "iteration": 3
+    },
+    "D_F2_v3": {
+      "long": "cone_weak_v3",
+      "bangs": "F2_face_guard_v3",
+      "loop": "physics",
+      "iteration": 3
+    },
+    "C_F2_v3_process": {
+      "long": "spring_cone_v3",
+      "bangs": "F2_face_guard_v3",
+      "loop": "process",
+      "iteration": 3,
+      "control": true
+    },
+    "D_F2_v3_process": {
+      "long": "cone_weak_v3",
+      "bangs": "F2_face_guard_v3",
+      "loop": "process",
+      "iteration": 3,
+      "control": true
+    },
+    "B_spring_si_v4": {
+      "long": "spring_si_v4",
+      "bangs": "same",
+      "loop": "physics",
+      "iteration": 4
+    },
+    "C_spring_cone_v4": {
+      "long": "spring_cone_v4",
+      "bangs": "same",
+      "loop": "physics",
+      "iteration": 4
+    },
+    "C_F2_v4": {
+      "long": "spring_cone_v4",
+      "bangs": "F2_face_guard_v4",
+      "loop": "physics",
+      "iteration": 4
+    },
+    "D_F2_v4": {
+      "long": "cone_weak_v4",
+      "bangs": "F2_face_guard_v4",
+      "loop": "physics",
+      "iteration": 4
+    },
+    "C_F2_v4_process": {
+      "long": "spring_cone_v4",
+      "bangs": "F2_face_guard_v4",
+      "loop": "process",
+      "iteration": 4,
+      "control": true
+    },
+    "C_F2_v5_geom": {
+      "long": "spring_cone_v5_geom",
+      "bangs": "F2_face_guard_v5_geom",
+      "loop": "physics",
+      "iteration": 5
+    },
+    "C_F2_v5": {
+      "long": "spring_cone_v5",
+      "bangs": "F2_face_guard_v5",
+      "loop": "physics",
+      "iteration": 5
+    },
+    "C_F2_v5_a25": {
+      "long": "spring_cone_v5_a25",
+      "bangs": "F2_face_guard_v5_a25",
+      "loop": "physics",
+      "iteration": 5
+    },
+    "C_F2_v5_a75": {
+      "long": "spring_cone_v5_a75",
+      "bangs": "F2_face_guard_v5_a75",
+      "loop": "physics",
+      "iteration": 5
+    },
+    "C_F2_v5_z07": {
+      "long": "spring_cone_v5_z07",
+      "bangs": "F2_face_guard_v5_z07",
+      "loop": "physics",
+      "iteration": 5
+    },
+    "C_F2_v5_process": {
+      "long": "spring_cone_v5",
+      "bangs": "F2_face_guard_v5",
+      "loop": "process",
+      "iteration": 5,
+      "control": true
+    }
+  },
+  "render_rates": [
+    30,
+    60,
+    120
+  ],
+  "cost_scaling": {
+    "configs": [
+      "C_F2",
+      "D_F2",
+      "C_F2_v2",
+      "D_F2_v2",
+      "C_F2_v3",
+      "D_F2_v3",
+      "C_F2_v4",
+      "D_F2_v4",
+      "C_F2_v5"
+    ],
+    "scales": [
+      1,
+      2,
+      4,
+      8
+    ]
+  },
+  "iterations": {
+    "1": "limiares e configs pré-registrados (hash em config/PRE_RUN_HASHES.txt)",
+    "2": "após v1: colisão com deslize (re-comprimento, 2 iterações), limite de dobra 40° relativo ao pai, amortecimento relativo à raiz. Limiares inalterados.",
+    "3": "após v2: contato inelástico — a componente para fora da velocidade gerada pela correção de colisão/guarda é descartada. Limiares inalterados.",
+    "4": "após v3 (última iteração planejada): limite de dobra reaplicado dentro do deslize (3 iterações) para fazer ponte sobre vincos côncavos nuca/tronco; mechas longas com amortecimento crítico (zeta 1.0, arrasto 2.0). Limiares inalterados.",
+    "5": "v5 pré-registrada (config/v5_prereg.json): repouso pré-assentado, colisores de preenchimento de vinco (nuca, alto das costas, trapézio), escala de inércia alfa (fração do movimento da cabeça herdada sem gerar velocidade), amortecimento. Limiares v1 inalterados + C8 (balanço) aditivo."
+  }
+}

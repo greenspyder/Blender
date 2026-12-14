@@ -1,0 +1,8 @@
+{
+  "source": "reference_port_c_double",
+  "config": "C_F2_v4_process",
+  "rate": 120,
+  "scale": 1,
+  "loop": "process",
+  "warning": "Porta de referencia em C (double). Nao e Godot: CPU nao representativa; float32 do Godot pode diferir."
+}

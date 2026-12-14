@@ -1,0 +1,35 @@
+{
+  "written_before_parity_run": true,
+  "reference_config": "C_F2_v3",
+  "trace_until_s": 6.0,
+  "step": {
+    "pos_exact_note": "igualdade bit a bit é registrada mas não exigida entre double e float32",
+    "pos_step_tol_m": 1e-5,
+    "pos_macro_tol_m": 1e-3,
+    "vel_step_tol_mps": 1e-3,
+    "rationale": "ULP float32 em |x|~1,6 m = 1,2e-7 m; 1e-5 m ~ 80 ULP: acima disso há amplificação, não arredondamento isolado"
+  },
+  "final_metrics_abs": {
+    "pen_max_mm": 0.1, "kink_max_deg": 2.0, "free_tip_max_deg": 2.0, "settle_max_s": 0.05,
+    "overshoot_max": 0.05, "jitter_rms_mm": 0.01, "eye_frames_fraction": 0.005, "eye_settled_max": 0,
+    "bang_motion_mm": 2.0, "render_invariance_mm": 0.1
+  },
+  "final_metrics_rel": {"swing_long_mm": 0.05},
+  "ladder": [
+    {"id": "L0_voo_livre",   "collide": 0, "guard": 0, "inelastic": -1, "mask": 511},
+    {"id": "L1_so_cabeca",   "collide": 1, "guard": 0, "inelastic": -1, "mask": 1},
+    {"id": "L2_so_pescoco",  "collide": 1, "guard": 0, "inelastic": -1, "mask": 2},
+    {"id": "L3_so_tronco",   "collide": 1, "guard": 0, "inelastic": -1, "mask": 4},
+    {"id": "L4_so_ombros",   "collide": 1, "guard": 0, "inelastic": -1, "mask": 8},
+    {"id": "L5_todos_sem_inelastico", "collide": 1, "guard": 1, "inelastic": 0, "mask": 511},
+    {"id": "L6_referencia",  "collide": 1, "guard": 1, "inelastic": -1, "mask": 511}
+  ],
+  "ladder_note": "collide/guard: 0 desliga, 1 mantém o da config; inelastic: -1 mantém, 0 desliga; mask: bits dos colisores (0 cabeça,1 pescoço,2 tronco,3 ombros,5..8 preenchimentos)",
+  "verdict_rules": [
+    "PARIDADE numa configuração = todas as métricas finais dentro de final_metrics_* em 60 Hz (física fixa; 30/120 idênticos por construção, verificado por C5b).",
+    "Primeiro passo de divergência = primeiro tick com max |Δx| > pos_step_tol_m; divergência macroscópica = > pos_macro_tol_m.",
+    "Atribuição: o degrau mais baixo da escada que perde paridade final (ou cujo primeiro passo macroscópico é o mais cedo) isola a fonte; se L0 já diverge, a fonte é integração/arredondamento, não contato.",
+    "Réplica double × réplica float32 é um experimento de precisão (proxy), não substitui réplica × engine; o veredito réplica × engine só existe com os rastros do Godot.",
+    "Nenhum limiar de qualidade muda nesta rodada."
+  ]
+}
