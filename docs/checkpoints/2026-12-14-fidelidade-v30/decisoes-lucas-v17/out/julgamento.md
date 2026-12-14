@@ -1,0 +1,3 @@
+# Julgamento visual — questionário v17 (olhado)
+Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.
+Olhei o cabeçalho/topo da folha 18 squeeze v26 (idêntica à do pacote v16, mesmo sha256) em tamanho real: cláusula literal, Q18 legível sem pergunta nova, NÃO fecha declarado, equivalência V30 parcial e DIAG sem equivalente declarados, hide normativo correto, recortes 1:1 pixel-idênticos. Q1–Q32 preservadas, sem Q33. Nenhuma dose presumida. Lucas/PC/S25 portão final.
