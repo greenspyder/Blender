@@ -1,0 +1,14 @@
+{
+ "base_3d_sha256": {
+  "RELATORIO.md": "40218b6f4d41179aa0d7910b043d08e80636e209915a49b3844cce189de3fcd3",
+  "checkpoint.json": "81beaffb9d1610c068c82cfd528e2c9168b41d75ffc9f42aaf4f36c837f73ada",
+  "DONE": "d3e7a35178d71c3281d87b2ae1e81844eb983f9046ea3ac29fe6899314a51e10",
+  "MANIFESTO.json": "08acbea878b7926d4c22a83d4a579ed6d006b7fd9dab3fc585142049ed619ebf",
+  "RECEITA_JANELA_EXCLUSIVA.md": "3b6ba964d4a59e290ec08d526c9e40bbc2c614a09e2c18aec3bc0b82a1f5e324"
+ },
+ "manifesto_3d": {
+  "arquivos": 30,
+  "integros": 30
+ },
+ "executor_3d_sha256": "3b1f72387c034c145186eff7b9cedfcbc7a0791ed61a465f102befc3295c2b2d"
+}

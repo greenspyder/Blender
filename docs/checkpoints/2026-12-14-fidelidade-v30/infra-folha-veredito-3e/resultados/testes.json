@@ -1,0 +1,77 @@
+{
+ "checks": [
+  {
+   "check": "snapshot_decisao_consistente",
+   "ok": true,
+   "detalhe": "{'quando_unix': 1797274302, 'metodo': 'snapshot unico /proc/*/exe + loadavg; sem polling/sleep', 'godot_vivos': 5, 'godot_cwds_amostra': ['/home/hatch/workspace/scratch/boca-blow-v17-2026-12-14/proj', '/home/hatch/workspace/scratch/nadegas-costura-v15-2026-12-14/game15', '/home/hatch/workspace/scrat"
+  },
+  {
+   "check": "base_3d_manifesto_integro",
+   "ok": true,
+   "detalhe": "{'arquivos': 30, 'integros': 30}"
+  },
+  {
+   "check": "executor_sem_sleep",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "c2_recusa_exit3_sem_janela",
+   "ok": true,
+   "detalhe": "rc=3 {\"recusado\": \"sem janela exclusiva livre; nao executar, nao fazer polling, declarar pendente\", \"snapshot\": {\"quando_unix\": 1797274346, \"godot_vivos\": 5, \"load1\""
+  },
+  {
+   "check": "c2_recusa_nao_cria_saida",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "passe_id_recusa_exit3_sem_janela",
+   "ok": true,
+   "detalhe": "rc=3 {\"recusado\": \"sem janela exclusiva livre; nao executar, nao fazer polling, declarar pendente\", \"snapshot\": {\"quando_unix\": 1797274346, \"godot_vivos\": 5, \"load1\""
+  },
+  {
+   "check": "passe_id_libera_checklist_com_janela",
+   "ok": true,
+   "detalhe": "rc=0"
+  },
+  {
+   "check": "stub_3_jobs",
+   "ok": true,
+   "detalhe": "rc=0 stub: 1/180 jobs prontos\nstub: 2/180 jobs prontos\nstub: 3/180 jobs prontos\nstub: 3/180 prontos (3 novos)"
+  },
+  {
+   "check": "stub_retomada_sem_duplicar",
+   "ok": true,
+   "detalhe": "6"
+  },
+  {
+   "check": "stub_estrutura_plano_180",
+   "ok": true,
+   "detalhe": "{'jobs': 180, 'estratos': 6, 'n_por_estrato': 30, 'celulas': 18, 'n_por_celula': 10}"
+  },
+  {
+   "check": "stub_recusa_dir_confirmatorio",
+   "ok": true,
+   "detalhe": "rc=2"
+  },
+  {
+   "check": "nenhum_confirmatorio_criado",
+   "ok": true,
+   "detalhe": ""
+  }
+ ],
+ "ok": 12,
+ "total": 12,
+ "snapshot_usado": {
+  "godot_vivos": 5,
+  "loadavg": [
+   13.91,
+   11.32,
+   5.14
+  ],
+  "ncpu": 4,
+  "janela_exclusiva_livre": false
+ },
+ "nota": "nenhum job confirmatorio, comparador real ou Godot executado; stub sem evidencia C2"
+}
