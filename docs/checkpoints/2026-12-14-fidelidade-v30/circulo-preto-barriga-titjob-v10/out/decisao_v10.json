@@ -1,0 +1,100 @@
+{
+ "snippet_sha256": "5caf288db26874e3deaa8230105dcd4b2d3df437ae6071575f5a9672335da855",
+ "centro": [
+  0.0,
+  0.415,
+  0.093
+ ],
+ "sigma": [
+  0.042,
+  0.05
+ ],
+ "doses_nascem": [
+  0.0,
+  0.0
+ ],
+ "furos_v9": {
+  "A_aplicacao_relativa": "validar_aplicacao_v9 aceita centro=remedido no apice H16 (0;0,65;0,093), centro (0,20;0,415;5,0) e dz+100mm; v10 caixa absoluta+elipsoide dz rejeita os tres",
+  "B_decisao_sem_identidade": "decidir_v9 aceita bool hide solto (body_010 oculto passaria) e metrica de qualquer GLB; v10 exige hide_lista normativa + glb_sha256 == candidato"
+ },
+ "validar_aplicacao_v10": {
+  "exata": {
+   "ok": true,
+   "motivo": "fill10+flat0,5 exatos, sigma snippet, caixa absoluta ok, dx=0.00 dy=0.00 dz=0.00mm elipsoide=0.000<=1, gate g1=0.540<0,65 apice H16 intacto"
+  },
+  "flat07": {
+   "ok": false,
+   "motivo": "flat 0.7 != 0,5 testado (0,7 sem ganho); dose nao testada nao aplica"
+  },
+  "centro_10mm_x": {
+   "ok": true,
+   "motivo": "fill10+flat0,5 exatos, sigma snippet, caixa absoluta ok, dx=10.00 dy=0.00 dz=0.00mm elipsoide=0.538<=1, gate g1=0.540<0,65 apice H16 intacto"
+  },
+  "centro_14mm_x": {
+   "ok": false,
+   "motivo": "centro fora do orcamento mask>=0,90: dx=14.00 dy=0.00 dz=0.00mm elipsoide=1.055>1"
+  },
+  "centro_16mm_y": {
+   "ok": true,
+   "motivo": "fill10+flat0,5 exatos, sigma snippet, caixa absoluta ok, dx=0.00 dy=16.00 dz=0.00mm elipsoide=0.972<=1, gate g1=0.540<0,65 apice H16 intacto"
+  },
+  "apice_h16": {
+   "ok": false,
+   "motivo": "centro y=0.65 > 0,50 teto g0 do snippet: pico da mascara acima da barriga (apice H16 y~0,65); ancora errada, re-medir"
+  },
+  "longe": {
+   "ok": false,
+   "motivo": "centro |x|=0.2 > sigma_x 0.042: fora da linha media da barriga; ancora errada, re-medir"
+  },
+  "dz_100mm": {
+   "ok": false,
+   "motivo": "centro z=0.193 fora de [0,03;0.135] (smoothstep z do snippet/snippet+sigma); ancora errada, re-medir"
+  },
+  "y_0,50_fronteira": {
+   "ok": true,
+   "motivo": "fill10+flat0,5 exatos, sigma snippet, caixa absoluta ok, dx=0.00 dy=0.00 dz=0.00mm elipsoide=0.000<=1, gate g1=0.540<0,65 apice H16 intacto"
+  }
+ },
+ "checks": {
+  "casos": "14/14",
+  "fronteiras_inclusivas": {
+   "max_local_0,30": "FILL10_FLAT05",
+   "max_local_0,300001": "REJEITAR_DOSE",
+   "peito_+0,5": "FILL10_FLAT05",
+   "peito_0,500001": "REJEITAR_DOSE"
+  },
+  "grade_exaustiva_n": 768,
+  "grade_distribuicao_v10": {
+   "NENHUMA_DOSE": 12,
+   "FILL10_FLAT05": 6,
+   "REJEITAR_DOSE": 6,
+   "BLOQUEADO_INCONSISTENTE": 384,
+   "BLOQUEADO_GUARDA": 360
+  },
+  "grade_hide_body010_ou_glb_velho": {
+   "BLOQUEADO_INCONSISTENTE": 576,
+   "BLOQUEADO_IDENTIDADE": 768,
+   "BLOQUEADO_GUARDA": 192
+  },
+  "furoA_v9_aceita_v10_rejeita": [
+   "apice_h16",
+   "longe",
+   "dz_100mm"
+  ],
+  "aplicacao_casos": {
+   "exata": true,
+   "flat07": false,
+   "centro_10mm_x": true,
+   "centro_14mm_x": false,
+   "centro_16mm_y": true,
+   "apice_h16": false,
+   "longe": false,
+   "dz_100mm": false,
+   "y_0,50_fronteira": true
+  },
+  "snippet_parse_defaults_zero": true,
+  "guarda_offline": true
+ },
+ "preflight_base_final": "trio fechado RELATORIO/MANIFESTO/DONE hash integral+fila livre+GLB unico (sha declarado) -> reimport/mtime -> hide so dress_001*+panties_001* nunca body_010* -> centro re-medido ancora triangulo+baricentricas -> variantes antes/fill10/fill10+flat0,5 frontal/zoom/perfil sem roupa V30 lado a lado mesma pose ou sem equivalente -> metricas finitas/consistentes com hide_lista+glb_sha256 -> decidir_v10(metricas, sha_candidato) -> se FILL validar_aplicacao_v10 -> olhar folha -> Lucas/PC/S25",
+ "veredito": "Offline: decidir_v10 amarra metrica ao GLB candidato e ao hide normativo (body_010 nunca); validar_aplicacao_v10 fecha centro absoluto/dz que a v9 aceitava ate no apice H16; grade/casos/fronteiras v9 preservados; nenhuma dose/render/compilacao com guarda offline."
+}
