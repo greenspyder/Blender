@@ -1,0 +1,727 @@
+{
+ "base_glb": "proj/cage_perna_p012.glb",
+ "base_glb_sha256": "92fb357367d6ae4250862702e88d8ce4af02954e606dd432a57cfdd9c3cee20b",
+ "eixo_longitudinal_pelve_mundo": [
+  0.0,
+  -0.7323,
+  -0.681
+ ],
+ "eixo_ap_pelve_mundo": [
+  0.0,
+  -0.681,
+  0.7323
+ ],
+ "nota_p99": "legmask por dom do p012 (p99 base 1,645); aplicacao publicou 1,656 com dom original - mesma malha",
+ "base_stack0": {
+  "virilha": {
+   "p99": 2.146,
+   "max": 2.579
+  },
+  "perna": {
+   "p99": 1.645,
+   "max": 3.035
+  },
+  "largura_perna_m": 1.163,
+  "L": {
+   "joelho": [
+    0.279,
+    0.326,
+    0.404
+   ],
+   "tornozelo": [
+    0.46,
+    0.083,
+    0.05
+   ],
+   "abd_desde_baixo_deg": 77.3,
+   "desvio_sagital_deg": 24.2,
+   "flexao_joelho_deg": 113.5
+  },
+  "R": {
+   "joelho": [
+    -0.279,
+    0.326,
+    0.404
+   ],
+   "tornozelo": [
+    -0.46,
+    0.083,
+    0.05
+   ],
+   "abd_desde_baixo_deg": 77.3,
+   "desvio_sagital_deg": 24.2,
+   "flexao_joelho_deg": 113.5
+  }
+ },
+ "base_stack05": {
+  "virilha": {
+   "p99": 2.164,
+   "max": 5.893
+  },
+  "perna": {
+   "p99": 1.653,
+   "max": 5.893
+  },
+  "largura_perna_m": 1.163,
+  "L": {
+   "joelho": [
+    0.279,
+    0.326,
+    0.404
+   ],
+   "tornozelo": [
+    0.46,
+    0.083,
+    0.05
+   ],
+   "abd_desde_baixo_deg": 77.3,
+   "desvio_sagital_deg": 24.2,
+   "flexao_joelho_deg": 113.5
+  },
+  "R": {
+   "joelho": [
+    -0.279,
+    0.326,
+    0.404
+   ],
+   "tornozelo": [
+    -0.46,
+    0.083,
+    0.05
+   ],
+   "abd_desde_baixo_deg": 77.3,
+   "desvio_sagital_deg": 24.2,
+   "flexao_joelho_deg": 113.5
+  }
+ },
+ "base_stack1": {
+  "virilha": {
+   "p99": 2.161,
+   "max": 2.889
+  },
+  "perna": {
+   "p99": 1.688,
+   "max": 3.235
+  },
+  "largura_perna_m": 1.163,
+  "L": {
+   "joelho": [
+    0.279,
+    0.326,
+    0.404
+   ],
+   "tornozelo": [
+    0.46,
+    0.083,
+    0.05
+   ],
+   "abd_desde_baixo_deg": 77.3,
+   "desvio_sagital_deg": 24.2,
+   "flexao_joelho_deg": 113.5
+  },
+  "R": {
+   "joelho": [
+    -0.279,
+    0.326,
+    0.404
+   ],
+   "tornozelo": [
+    -0.46,
+    0.083,
+    0.05
+   ],
+   "abd_desde_baixo_deg": 77.3,
+   "desvio_sagital_deg": 24.2,
+   "flexao_joelho_deg": 113.5
+  }
+ },
+ "candidatos_eixo_stack0": {
+  "mundoZ_-5": {
+   "virilha": {
+    "p99": 2.076,
+    "max": 2.411
+   },
+   "perna": {
+    "p99": 1.628,
+    "max": 2.921
+   },
+   "largura_perna_m": 1.096,
+   "L": {
+    "joelho": [
+     0.27,
+     0.311,
+     0.404
+    ],
+    "tornozelo": [
+     0.429,
+     0.052,
+     0.05
+    ],
+    "abd_desde_baixo_deg": 75.3,
+    "desvio_sagital_deg": 22.9,
+    "flexao_joelho_deg": 113.5
+   },
+   "R": {
+    "joelho": [
+     -0.27,
+     0.311,
+     0.404
+    ],
+    "tornozelo": [
+     -0.429,
+     0.052,
+     0.05
+    ],
+    "abd_desde_baixo_deg": 75.3,
+    "desvio_sagital_deg": 22.9,
+    "flexao_joelho_deg": 113.5
+   }
+  },
+  "pelveAP_+5": {
+   "virilha": {
+    "p99": 2.174,
+    "max": 2.612
+   },
+   "perna": {
+    "p99": 1.639,
+    "max": 3.028
+   },
+   "largura_perna_m": 1.187,
+   "L": {
+    "joelho": [
+     0.261,
+     0.338,
+     0.415
+    ],
+    "tornozelo": [
+     0.478,
+     0.107,
+     0.072
+    ],
+    "abd_desde_baixo_deg": 78.8,
+    "desvio_sagital_deg": 21.7,
+    "flexao_joelho_deg": 113.5
+   },
+   "R": {
+    "joelho": [
+     -0.261,
+     0.338,
+     0.415
+    ],
+    "tornozelo": [
+     -0.478,
+     0.107,
+     0.072
+    ],
+    "abd_desde_baixo_deg": 78.8,
+    "desvio_sagital_deg": 21.7,
+    "flexao_joelho_deg": 113.5
+   }
+  },
+  "pelveAP_-5": {
+   "virilha": {
+    "p99": 2.113,
+    "max": 2.544
+   },
+   "perna": {
+    "p99": 1.666,
+    "max": 3.038
+   },
+   "largura_perna_m": 1.131,
+   "L": {
+    "joelho": [
+     0.296,
+     0.314,
+     0.393
+    ],
+    "tornozelo": [
+     0.439,
+     0.06,
+     0.029
+    ],
+    "abd_desde_baixo_deg": 75.7,
+    "desvio_sagital_deg": 26.5,
+    "flexao_joelho_deg": 113.5
+   },
+   "R": {
+    "joelho": [
+     -0.296,
+     0.314,
+     0.393
+    ],
+    "tornozelo": [
+     -0.439,
+     0.06,
+     0.029
+    ],
+    "abd_desde_baixo_deg": 75.7,
+    "desvio_sagital_deg": 26.5,
+    "flexao_joelho_deg": 113.5
+   }
+  },
+  "longitudinal_+5": {
+   "virilha": {
+    "p99": 2.067,
+    "max": 2.368
+   },
+   "perna": {
+    "p99": 1.6,
+    "max": 2.857
+   },
+   "largura_perna_m": 1.097,
+   "L": {
+    "joelho": [
+     0.247,
+     0.316,
+     0.415
+    ],
+    "tornozelo": [
+     0.435,
+     0.062,
+     0.073
+    ],
+    "abd_desde_baixo_deg": 76.0,
+    "desvio_sagital_deg": 19.8,
+    "flexao_joelho_deg": 113.5
+   },
+   "R": {
+    "joelho": [
+     -0.247,
+     0.316,
+     0.415
+    ],
+    "tornozelo": [
+     -0.435,
+     0.062,
+     0.073
+    ],
+    "abd_desde_baixo_deg": 76.0,
+    "desvio_sagital_deg": 19.8,
+    "flexao_joelho_deg": 113.5
+   }
+  },
+  "longitudinal_+10": {
+   "virilha": {
+    "p99": 2.029,
+    "max": 2.215
+   },
+   "perna": {
+    "p99": 1.575,
+    "max": 2.674
+   },
+   "largura_perna_m": 1.024,
+   "L": {
+    "joelho": [
+     0.214,
+     0.308,
+     0.424
+    ],
+    "tornozelo": [
+     0.408,
+     0.043,
+     0.093
+    ],
+    "abd_desde_baixo_deg": 75.0,
+    "desvio_sagital_deg": 15.3,
+    "flexao_joelho_deg": 113.5
+   },
+   "R": {
+    "joelho": [
+     -0.214,
+     0.308,
+     0.424
+    ],
+    "tornozelo": [
+     -0.408,
+     0.043,
+     0.093
+    ],
+    "abd_desde_baixo_deg": 75.0,
+    "desvio_sagital_deg": 15.3,
+    "flexao_joelho_deg": 113.5
+   }
+  },
+  "swing_sagital_5": {
+   "virilha": {
+    "p99": 2.089,
+    "max": 2.41
+   },
+   "perna": {
+    "p99": 1.604,
+    "max": 2.874
+   },
+   "largura_perna_m": 1.118,
+   "L": {
+    "joelho": [
+     0.242,
+     0.323,
+     0.418
+    ],
+    "tornozelo": [
+     0.448,
+     0.075,
+     0.08
+    ],
+    "abd_desde_baixo_deg": 76.9,
+    "desvio_sagital_deg": 19.2,
+    "flexao_joelho_deg": 113.5
+   },
+   "R": {
+    "joelho": [
+     -0.242,
+     0.323,
+     0.418
+    ],
+    "tornozelo": [
+     -0.448,
+     0.075,
+     0.08
+    ],
+    "abd_desde_baixo_deg": 76.9,
+    "desvio_sagital_deg": 19.2,
+    "flexao_joelho_deg": 113.5
+   }
+  },
+  "localZ_antigo_-5": {
+   "virilha": {
+    "p99": 2.177,
+    "max": 2.7
+   },
+   "perna": {
+    "p99": 1.656,
+    "max": 3.093
+   },
+   "largura_perna_m": 1.21,
+   "L": {
+    "joelho": [
+     0.279,
+     0.326,
+     0.404
+    ],
+    "tornozelo": [
+     0.485,
+     0.111,
+     0.045
+    ],
+    "abd_desde_baixo_deg": 77.3,
+    "desvio_sagital_deg": 24.2,
+    "flexao_joelho_deg": 113.5
+   },
+   "R": {
+    "joelho": [
+     -0.279,
+     0.326,
+     0.404
+    ],
+    "tornozelo": [
+     -0.485,
+     0.111,
+     0.045
+    ],
+    "abd_desde_baixo_deg": 77.3,
+    "desvio_sagital_deg": 24.2,
+    "flexao_joelho_deg": 113.5
+   }
+  },
+  "localZ_antigo_-10": {
+   "virilha": {
+    "p99": 2.215,
+    "max": 2.822
+   },
+   "perna": {
+    "p99": 1.664,
+    "max": 3.155
+   },
+   "largura_perna_m": 1.253,
+   "L": {
+    "joelho": [
+     0.279,
+     0.326,
+     0.404
+    ],
+    "tornozelo": [
+     0.507,
+     0.14,
+     0.042
+    ],
+    "abd_desde_baixo_deg": 77.3,
+    "desvio_sagital_deg": 24.2,
+    "flexao_joelho_deg": 113.5
+   },
+   "R": {
+    "joelho": [
+     -0.279,
+     0.326,
+     0.404
+    ],
+    "tornozelo": [
+     -0.507,
+     0.14,
+     0.042
+    ],
+    "abd_desde_baixo_deg": 77.3,
+    "desvio_sagital_deg": 24.2,
+    "flexao_joelho_deg": 113.5
+   }
+  }
+ },
+ "P3long5_stack0": {
+  "virilha": {
+   "p99": 2.067,
+   "max": 2.368
+  },
+  "perna": {
+   "p99": 1.6,
+   "max": 2.857
+  },
+  "largura_perna_m": 1.097,
+  "L": {
+   "joelho": [
+    0.247,
+    0.316,
+    0.415
+   ],
+   "tornozelo": [
+    0.435,
+    0.062,
+    0.073
+   ],
+   "abd_desde_baixo_deg": 76.0,
+   "desvio_sagital_deg": 19.8,
+   "flexao_joelho_deg": 113.5
+  },
+  "R": {
+   "joelho": [
+    -0.247,
+    0.316,
+    0.415
+   ],
+   "tornozelo": [
+    -0.435,
+    0.062,
+    0.073
+   ],
+   "abd_desde_baixo_deg": 76.0,
+   "desvio_sagital_deg": 19.8,
+   "flexao_joelho_deg": 113.5
+  }
+ },
+ "P3long5_stack05": {
+  "virilha": {
+   "p99": 2.116,
+   "max": 5.451
+  },
+  "perna": {
+   "p99": 1.608,
+   "max": 5.451
+  },
+  "largura_perna_m": 1.097,
+  "L": {
+   "joelho": [
+    0.247,
+    0.316,
+    0.415
+   ],
+   "tornozelo": [
+    0.435,
+    0.062,
+    0.073
+   ],
+   "abd_desde_baixo_deg": 76.0,
+   "desvio_sagital_deg": 19.8,
+   "flexao_joelho_deg": 113.5
+  },
+  "R": {
+   "joelho": [
+    -0.247,
+    0.316,
+    0.415
+   ],
+   "tornozelo": [
+    -0.435,
+    0.062,
+    0.073
+   ],
+   "abd_desde_baixo_deg": 76.0,
+   "desvio_sagital_deg": 19.8,
+   "flexao_joelho_deg": 113.5
+  }
+ },
+ "P3long5_stack1": {
+  "virilha": {
+   "p99": 2.115,
+   "max": 2.692
+  },
+  "perna": {
+   "p99": 1.621,
+   "max": 3.026
+  },
+  "largura_perna_m": 1.097,
+  "L": {
+   "joelho": [
+    0.247,
+    0.316,
+    0.415
+   ],
+   "tornozelo": [
+    0.435,
+    0.062,
+    0.073
+   ],
+   "abd_desde_baixo_deg": 76.0,
+   "desvio_sagital_deg": 19.8,
+   "flexao_joelho_deg": 113.5
+  },
+  "R": {
+   "joelho": [
+    -0.247,
+    0.316,
+    0.415
+   ],
+   "tornozelo": [
+    -0.435,
+    0.062,
+    0.073
+   ],
+   "abd_desde_baixo_deg": 76.0,
+   "desvio_sagital_deg": 19.8,
+   "flexao_joelho_deg": 113.5
+  }
+ },
+ "P3long10_stack0": {
+  "virilha": {
+   "p99": 2.029,
+   "max": 2.215
+  },
+  "perna": {
+   "p99": 1.575,
+   "max": 2.674
+  },
+  "largura_perna_m": 1.024,
+  "L": {
+   "joelho": [
+    0.214,
+    0.308,
+    0.424
+   ],
+   "tornozelo": [
+    0.408,
+    0.043,
+    0.093
+   ],
+   "abd_desde_baixo_deg": 75.0,
+   "desvio_sagital_deg": 15.3,
+   "flexao_joelho_deg": 113.5
+  },
+  "R": {
+   "joelho": [
+    -0.214,
+    0.308,
+    0.424
+   ],
+   "tornozelo": [
+    -0.408,
+    0.043,
+    0.093
+   ],
+   "abd_desde_baixo_deg": 75.0,
+   "desvio_sagital_deg": 15.3,
+   "flexao_joelho_deg": 113.5
+  }
+ },
+ "P3long10_stack05": {
+  "virilha": {
+   "p99": 2.095,
+   "max": 5.017
+  },
+  "perna": {
+   "p99": 1.565,
+   "max": 5.017
+  },
+  "largura_perna_m": 1.024,
+  "L": {
+   "joelho": [
+    0.214,
+    0.308,
+    0.424
+   ],
+   "tornozelo": [
+    0.408,
+    0.043,
+    0.093
+   ],
+   "abd_desde_baixo_deg": 75.0,
+   "desvio_sagital_deg": 15.3,
+   "flexao_joelho_deg": 113.5
+  },
+  "R": {
+   "joelho": [
+    -0.214,
+    0.308,
+    0.424
+   ],
+   "tornozelo": [
+    -0.408,
+    0.043,
+    0.093
+   ],
+   "abd_desde_baixo_deg": 75.0,
+   "desvio_sagital_deg": 15.3,
+   "flexao_joelho_deg": 113.5
+  }
+ },
+ "P3long10_stack1": {
+  "virilha": {
+   "p99": 2.047,
+   "max": 2.614
+  },
+  "perna": {
+   "p99": 1.557,
+   "max": 2.814
+  },
+  "largura_perna_m": 1.024,
+  "L": {
+   "joelho": [
+    0.214,
+    0.308,
+    0.424
+   ],
+   "tornozelo": [
+    0.408,
+    0.043,
+    0.093
+   ],
+   "abd_desde_baixo_deg": 75.0,
+   "desvio_sagital_deg": 15.3,
+   "flexao_joelho_deg": 113.5
+  },
+  "R": {
+   "joelho": [
+    -0.214,
+    0.308,
+    0.424
+   ],
+   "tornozelo": [
+    -0.408,
+    0.043,
+    0.093
+   ],
+   "abd_desde_baixo_deg": 75.0,
+   "desvio_sagital_deg": 15.3,
+   "flexao_joelho_deg": 113.5
+  }
+ },
+ "costura_normal": {
+  "verts_mascara": 714,
+  "shade_proxy_antes": 0.129,
+  "shade_proxy_depois": 0.123,
+  "agree_face_antes": 0.901
+ },
+ "glb_v2": "proj/cage_perna_v2.glb",
+ "glb_v2_sha256": "facdda344f4b56ca5da8737842bd9f2e966aa08b0794aeac3d49fd5ff7302509",
+ "portoes_P3long5_stack0": {
+  "virilha_max_lt3": true,
+  "perna_p99_le1.65": true,
+  "largura_menor_que_base": true
+ }
+}
