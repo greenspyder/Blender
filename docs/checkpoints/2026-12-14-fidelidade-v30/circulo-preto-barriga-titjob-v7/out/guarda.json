@@ -1,0 +1,204 @@
+{
+ "clausula": "Validacao SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do video ou declarar sem equivalente direto; print isolado nao basta; portao max_local; Lucas/PC/S25 portao final.",
+ "v6_conferencia": {
+  "RELATORIO.md": {
+   "esperado": "0c84b77a9551c161c7ea81484417eb3d0589c3b9cdcd16e26eea996532c90ffa",
+   "medido": "0c84b77a9551c161c7ea81484417eb3d0589c3b9cdcd16e26eea996532c90ffa",
+   "ok": true
+  },
+  "MANIFESTO.sha256": {
+   "esperado": "73579e68f5ffc2d1b7868ebff78776ae227c9d0ec84e7e9b1a2db236c9f7cfe4",
+   "medido": "73579e68f5ffc2d1b7868ebff78776ae227c9d0ec84e7e9b1a2db236c9f7cfe4",
+   "ok": true
+  },
+  "checkpoint.json": {
+   "esperado": "bdae67adf5cc6a8c4b10c3458c78f9b54050addca7491fbf35ade0e0c5055988",
+   "medido": "bdae67adf5cc6a8c4b10c3458c78f9b54050addca7491fbf35ade0e0c5055988",
+   "ok": true
+  },
+  "DONE": {
+   "esperado": "4a58bf6b2f53fc080fe7a671eb64a5d69ccded45ca09778bd99b6a36f4696550",
+   "medido": "4a58bf6b2f53fc080fe7a671eb64a5d69ccded45ca09778bd99b6a36f4696550",
+   "ok": true
+  },
+  "out/guarda.json": {
+   "esperado": "30d8f311074891be0cb723e322fd11352c8b8fa06bbf982c5d6ade2608895cac",
+   "medido": "30d8f311074891be0cb723e322fd11352c8b8fa06bbf982c5d6ade2608895cac",
+   "ok": true
+  },
+  "out/sensibilidade.json": {
+   "esperado": "e37f1c5102585d401dfc33532ed9950a4bb360a8d377641a832bd28050d0be94",
+   "medido": "e37f1c5102585d401dfc33532ed9950a4bb360a8d377641a832bd28050d0be94",
+   "ok": true
+  },
+  "out/contrato_v6.md": {
+   "esperado": "8bfe24d6bff26c16502ce4b2d5d305ffb5c7e81fe2a396dd71c4f5aa7302dc3c",
+   "medido": "8bfe24d6bff26c16502ce4b2d5d305ffb5c7e81fe2a396dd71c4f5aa7302dc3c",
+   "ok": true
+  },
+  "out/navel_mask_uniforms.gdshaderinc": {
+   "esperado": "5caf288db26874e3deaa8230105dcd4b2d3df437ae6071575f5a9672335da855",
+   "medido": "5caf288db26874e3deaa8230105dcd4b2d3df437ae6071575f5a9672335da855",
+   "ok": true
+  },
+  "sheets/folha_v2_referencia.png": {
+   "esperado": "b3b322579aeee4a570b1b70beaba211207cce4ee8e86c77eaac79f3ec6bbd61f",
+   "medido": "b3b322579aeee4a570b1b70beaba211207cce4ee8e86c77eaac79f3ec6bbd61f",
+   "ok": true
+  }
+ },
+ "v6_manifesto": "14/14",
+ "versoes_mais_novas": {
+  "corpo-unificado": "corpo-unificado-v11-2026-12-14",
+  "barriga-umbigo": "barriga-umbigo-v9-2026-12-14",
+  "titjob-squeeze": "titjob-squeeze-v35-2026-12-14"
+ },
+ "frentes": {
+  "corpo-unificado-v11-2026-12-14": {
+   "dir": "/home/hatch/workspace/scratch/corpo-unificado-v11-2026-12-14",
+   "RELATORIO": [],
+   "MANIFESTO": [],
+   "folhas_sheets": [],
+   "DONE": false,
+   "checkpoint": true,
+   "glbs": [
+    "proj/penis_G.glb",
+    "proj/v11_unificado.glb"
+   ],
+   "glbs_n": 2,
+   "trio_fechado": false
+  },
+  "barriga-umbigo-v9-2026-12-14": {
+   "dir": "/home/hatch/workspace/scratch/barriga-umbigo-v9-2026-12-14",
+   "RELATORIO": [],
+   "MANIFESTO": [],
+   "folhas_sheets": [],
+   "DONE": false,
+   "checkpoint": true,
+   "glbs": [
+    "proj/antes_v5.glb",
+    "proj/penis_G.glb",
+    "proj/zM.glb",
+    "proj/zMblend.glb",
+    "proj/zMmask.glb",
+    "src/uB.glb",
+    "src/uC.glb"
+   ],
+   "glbs_n": 7,
+   "trio_fechado": false
+  },
+  "titjob-squeeze-v35-2026-12-14": {
+   "dir": "/home/hatch/workspace/scratch/titjob-squeeze-v35-2026-12-14",
+   "RELATORIO": [],
+   "MANIFESTO": [],
+   "folhas_sheets": [],
+   "DONE": false,
+   "checkpoint": true,
+   "glbs": [],
+   "glbs_n": 0,
+   "trio_fechado": false
+  }
+ },
+ "godot_rodando_n": 24,
+ "godot_rodando": [
+  {
+   "pid": 192126,
+   "cmd": "timeout 1500 xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --rendering-driver opengl3 --script res://render_v12.gd"
+  },
+  {
+   "pid": 192143,
+   "cmd": "/bin/sh /usr/bin/xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --rendering-driver opengl3 --script res://render_v12"
+  },
+  {
+   "pid": 192711,
+   "cmd": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --rendering-driver opengl3 --script res://render_v12.gd"
+  },
+  {
+   "pid": 196042,
+   "cmd": "timeout 1800 nice -n 10 xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --rendering-driver opengl3 --script res://ren"
+  },
+  {
+   "pid": 196043,
+   "cmd": "/bin/sh /usr/bin/xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --rendering-driver opengl3 --script res://render.gd "
+  },
+  {
+   "pid": 196112,
+   "cmd": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --rendering-driver opengl3 --script res://render.gd -- jobs=3,4"
+  },
+  {
+   "pid": 198593,
+   "cmd": "timeout 2400 xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path game --script res://tools_proto15/harness.gd -- /home/hatch/w"
+  },
+  {
+   "pid": 198594,
+   "cmd": "/bin/sh /usr/bin/xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path game --script res://tools_proto15/harness.gd -- /home/hat"
+  },
+  {
+   "pid": 198617,
+   "cmd": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path game --script res://tools_proto15/harness.gd -- /home/hatch/workspace/scratch/peca-pel"
+  },
+  {
+   "pid": 200131,
+   "cmd": "timeout 1800 xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --rendering-driver opengl3 --script res://render_v16.gd "
+  },
+  {
+   "pid": 200132,
+   "cmd": "/bin/sh /usr/bin/xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --rendering-driver opengl3 --script res://render_v16"
+  },
+  {
+   "pid": 200145,
+   "cmd": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --rendering-driver opengl3 --script res://render_v16.gd -- --mode=main"
+  },
+  {
+   "pid": 204265,
+   "cmd": "timeout 1200 xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_v11.gd -- variant=diag poses=ass,r"
+  },
+  {
+   "pid": 204272,
+   "cmd": "/bin/sh /usr/bin/xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_v11.gd -- variant=diag poses=a"
+  },
+  {
+   "pid": 204394,
+   "cmd": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_v11.gd -- variant=diag poses=ass,ride,amazon"
+  },
+  {
+   "pid": 205932,
+   "cmd": "timeout 300 xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --rendering-driver opengl3 --script res://render_bracos2."
+  },
+  {
+   "pid": 205933,
+   "cmd": "/bin/sh /usr/bin/xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --rendering-driver opengl3 --script res://render_bra"
+  },
+  {
+   "pid": 205951,
+   "cmd": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --rendering-driver opengl3 --script res://render_bracos2.gd -- cage=res://cage_O2"
+  },
+  {
+   "pid": 208194,
+   "cmd": "timeout 900 xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --rendering-driver opengl3 --script res://render_perna.gd"
+  },
+  {
+   "pid": 208195,
+   "cmd": "/bin/sh /usr/bin/xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --rendering-driver opengl3 --script res://render_per"
+  },
+  {
+   "pid": 208251,
+   "cmd": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --rendering-driver opengl3 --script res://render_perna.gd -- cage=res://cage_pern"
+  },
+  {
+   "pid": 209632,
+   "cmd": "timeout 1200 xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path . --resolution 720x720 --script res://render_v17.gd -- --mode"
+  },
+  {
+   "pid": 209633,
+   "cmd": "/bin/sh /usr/bin/xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path . --resolution 720x720 --script res://render_v17.gd -- --"
+  },
+  {
+   "pid": 209651,
+   "cmd": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path . --resolution 720x720 --script res://render_v17.gd -- --mode=fases --cand=V17F --pref"
+  }
+ ],
+ "trio_final_fechado": false,
+ "glb_unico_corpo_unificado": false,
+ "decisao": "OFFLINE: trio final nao fechado por hash+folha e/ou fila Godot ocupada e/ou sem GLB unico, competindo prioridades (perna/bracos/maos/rosto); snapshot unico sem polling, nenhum Godot lancado/compilado, nenhum GLB empilhado, dose nao presumida; entrega = validador executavel de decisao de dose + robustez deterministica da mask + contrato v7"
+}
