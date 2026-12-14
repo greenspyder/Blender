@@ -1,0 +1,153 @@
+{
+ "clausula": "Validacao SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do video ou declarar sem equivalente direto; print isolado nao basta; portao max_local; Lucas/PC/S25 portao final.",
+ "hide_normativo": "so dress_001*+panties_001*; nunca body_010* (DIAG com body_010 oculto nao e validacao normativa)",
+ "v24_conferencia": {
+  "RELATORIO.md": {
+   "esperado": "d62fc0b83e8b9a6f7aa630482462de32a34bb5a683aa17083c2211f0df3833f2",
+   "medido": "d62fc0b83e8b9a6f7aa630482462de32a34bb5a683aa17083c2211f0df3833f2",
+   "ok": true
+  },
+  "MANIFESTO.sha256": {
+   "esperado": "8860aa481013b11e3f91cffca6247d231531abd5f40c06e39f66be8763349ba9",
+   "medido": "8860aa481013b11e3f91cffca6247d231531abd5f40c06e39f66be8763349ba9",
+   "ok": true
+  },
+  "checkpoint.json": {
+   "esperado": "3521803881bb478b07b2f7be25b057a49ee0887dc1b7d2c609558c0d503da41c",
+   "medido": "3521803881bb478b07b2f7be25b057a49ee0887dc1b7d2c609558c0d503da41c",
+   "ok": true
+  },
+  "DONE": {
+   "esperado": "71a39d22ee709b08305b96acd0d1988ae32ef5bb45e8f6e7ba055d734950d931",
+   "medido": "71a39d22ee709b08305b96acd0d1988ae32ef5bb45e8f6e7ba055d734950d931",
+   "ok": true
+  },
+  "BRIEF.json": {
+   "esperado": "553a01f9005f1224f381dea6a4a23798804901e892a985be9746e693244db350",
+   "medido": "553a01f9005f1224f381dea6a4a23798804901e892a985be9746e693244db350",
+   "ok": true
+  },
+  "front.json": {
+   "esperado": "ebefb12a05cddbcc655c647de389ec675268d77d1cf72f0f873c74b76f3c7621",
+   "medido": "ebefb12a05cddbcc655c647de389ec675268d77d1cf72f0f873c74b76f3c7621",
+   "ok": true
+  },
+  "out/guarda.json": {
+   "esperado": "5bded6e65975a785c0da89734f2909445dc9605a4e6ab20ac89b7910a2fc9b93",
+   "medido": "5bded6e65975a785c0da89734f2909445dc9605a4e6ab20ac89b7910a2fc9b93",
+   "ok": true
+  },
+  "out/decisao_v24.json": {
+   "esperado": "9cb7f380d202cda0c6f654ffd8fe97f8a89afd66e3616e313d8a8c26e8bac74a",
+   "medido": "9cb7f380d202cda0c6f654ffd8fe97f8a89afd66e3616e313d8a8c26e8bac74a",
+   "ok": true
+  },
+  "out/contrato_v24.md": {
+   "esperado": "71428dd3afc6e3d71a5903bcc26689de2530ba4ac32e5f52fa13e8b7bd4ddc64",
+   "medido": "71428dd3afc6e3d71a5903bcc26689de2530ba4ac32e5f52fa13e8b7bd4ddc64",
+   "ok": true
+  },
+  "out/navel_mask_uniforms.gdshaderinc": {
+   "esperado": "5caf288db26874e3deaa8230105dcd4b2d3df437ae6071575f5a9672335da855",
+   "medido": "5caf288db26874e3deaa8230105dcd4b2d3df437ae6071575f5a9672335da855",
+   "ok": true
+  },
+  "scripts/decisao_v24.py": {
+   "esperado": "f911f59b4acd5182832546bd4270cf87593174caef18cae8c9564c97c2499c1d",
+   "medido": "f911f59b4acd5182832546bd4270cf87593174caef18cae8c9564c97c2499c1d",
+   "ok": true
+  },
+  "sheets/folha_v2_referencia.png": {
+   "esperado": "b3b322579aeee4a570b1b70beaba211207cce4ee8e86c77eaac79f3ec6bbd61f",
+   "medido": "b3b322579aeee4a570b1b70beaba211207cce4ee8e86c77eaac79f3ec6bbd61f",
+   "ok": true
+  }
+ },
+ "v24_manifesto": "14/14",
+ "versoes_mais_novas": {
+  "corpo-unificado": "corpo-unificado-v11-2026-12-14",
+  "barriga-umbigo": "barriga-umbigo-v22-2026-12-14",
+  "titjob-squeeze": "titjob-squeeze-v47-2026-12-14"
+ },
+ "frentes": {
+  "corpo-unificado-v11-2026-12-14": {
+   "dir": "/home/hatch/workspace/scratch/corpo-unificado-v11-2026-12-14",
+   "RELATORIO": [],
+   "RELATORIO_sha256": null,
+   "MANIFESTO": [],
+   "MANIFESTO_sha256": null,
+   "manifesto_conferencia": null,
+   "folhas_sheets": [],
+   "DONE": false,
+   "DONE_sha256": null,
+   "checkpoint": true,
+   "checkpoint_sha256": "7ea82e55c806455c913cc383762e4813d39c8ea95904ab07060064f24e564bc6",
+   "glbs": [
+    "proj/penis_G.glb",
+    "proj/v11_unificado.glb"
+   ],
+   "glbs_n": 2,
+   "glbs_sha256": {
+    "proj/penis_G.glb": "8c7a74e11c441595382fca20b5fe813fef2af9b84f327132fb08942adba15f43",
+    "proj/v11_unificado.glb": "f18f018a72d6ef445980e3f023794fbadf1b356cb989d43f0d526579c3df677f"
+   },
+   "trio_fechado": false
+  },
+  "barriga-umbigo-v22-2026-12-14": {
+   "dir": "/home/hatch/workspace/scratch/barriga-umbigo-v22-2026-12-14",
+   "RELATORIO": [
+    "RELATORIO.md"
+   ],
+   "RELATORIO_sha256": "a9d4dd77742740dca6c3b980454bbbe71e5c5adae4bf538c06980900b6dbff4e",
+   "MANIFESTO": [
+    "MANIFESTO.json"
+   ],
+   "MANIFESTO_sha256": "6fba1e6cbd2149af74f0ec290641c93be7ed75a8c251624fffa4954b1b466ac7",
+   "manifesto_conferencia": "0/55",
+   "folhas_sheets": [],
+   "DONE": true,
+   "DONE_sha256": "b10447cf446306b1b090e3bfd4a2d51b0f1884cf4edb59cccdb2b61d594b8dbf",
+   "checkpoint": true,
+   "checkpoint_sha256": "dd3ab90a4ef1ecd110616d844f9db1ece87b38cbe32a7e635b7d162549775276",
+   "glbs": [],
+   "glbs_n": 0,
+   "glbs_sha256": {},
+   "trio_fechado": false
+  },
+  "titjob-squeeze-v47-2026-12-14": {
+   "dir": "/home/hatch/workspace/scratch/titjob-squeeze-v47-2026-12-14",
+   "RELATORIO": [],
+   "RELATORIO_sha256": null,
+   "MANIFESTO": [],
+   "MANIFESTO_sha256": null,
+   "manifesto_conferencia": null,
+   "folhas_sheets": [],
+   "DONE": false,
+   "DONE_sha256": null,
+   "checkpoint": true,
+   "checkpoint_sha256": "05c641615e836515d18bbfc7c696c2bc5730e2698675fb84afbffe6d080e7e10",
+   "glbs": [],
+   "glbs_n": 0,
+   "glbs_sha256": {},
+   "trio_fechado": false
+  }
+ },
+ "godot_rodando_n": 3,
+ "godot_rodando": [
+  {
+   "pid": 97509,
+   "cmd": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path game --script res://tools_proto17/harness.gd -- /home/hatch/workspace/scratch/peca-pel"
+  },
+  {
+   "pid": 101271,
+   "cmd": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path . --resolution 720x720 --script res://render_v20.gd -- --mode=fases --cand=V20R --pref"
+  },
+  {
+   "pid": 102367,
+   "cmd": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path game --script res://tools_proto/proto_harness.gd -- render base v16b rearlow"
+  }
+ ],
+ "trio_final_fechado": false,
+ "glb_unico_corpo_unificado": false,
+ "decisao": "OFFLINE: trio final nao fechado por RELATORIO/MANIFESTO/DONE hash integral e/ou fila Godot ocupada e/ou sem GLB unico, competindo prioridades (perna/bracos/maos/rosto/nadegas-domo); snapshot unico sem polling, nenhum Godot lancado/compilado, nenhum GLB empilhado, dose nao presumida; entrega = decidir_v25 (side x lado/inner-outer fora + folha v25 sem zoom/espelhada/invertida/girada/detalhe/macro/reduzida/pequena/esticada/deformada + duplicata digito/grupo numerico embutido no meio) + contrato v25"
+}
