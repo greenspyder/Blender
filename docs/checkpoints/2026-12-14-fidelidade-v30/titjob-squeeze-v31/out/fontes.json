@@ -1,0 +1,57 @@
+{
+ "fontes_sha256": {
+  "BRIEF.json": "d8096ec53bd7d2bcfa0ceb9718fa9b2697dad9b138041fd26e348094bb8b8f2a",
+  "v30/RELATORIO_V30.md": "4b1f5a19881fc4da94b60141f5f65c804c55b6b1db468066a4359663fe98e584",
+  "v30/squeeze_v30.gdshader": "d9a60262e856c6551feb910a78e428cc1d4bcc83b8a211b06aefa7eac6c28f06",
+  "v30/receita_shader_v30.json": "9f10982e778b6030b4758d6d367f680c59cc610f1c6695b7477d7b3bf856167b",
+  "v30/MANIFESTO_V30.txt": "32f9bd33de7810741e6e2cfd15f947f4e69804f9bdfd35a2d4b312ff72752229",
+  "v31/squeeze_v31.gdshader(copia_identica_v30)": "d9a60262e856c6551feb910a78e428cc1d4bcc83b8a211b06aefa7eac6c28f06",
+  "v31/receita_base_v30.json(copia_identica)": "9f10982e778b6030b4758d6d367f680c59cc610f1c6695b7477d7b3bf856167b"
+ },
+ "manifesto_v30_linhas_conferidas": 10,
+ "manifesto_v30_integro": true,
+ "trio_estado_snapshot": {
+  "bracos_v7": {
+   "relatorios": [
+    "RELATORIO_v6_ref.md"
+   ],
+   "relatorio_da_versao": [],
+   "done": false,
+   "manifestos": [],
+   "out": [
+    "fontes.json",
+    "sweep_v7.json"
+   ],
+   "sheets": [],
+   "fechou_por_hash": false
+  },
+  "maos_v16": {
+   "relatorios": [],
+   "relatorio_da_versao": [],
+   "done": false,
+   "manifestos": [],
+   "out": [],
+   "sheets": [
+    "folha_DIAG_nao_normativo.png",
+    "folha_candidatos_AB.png",
+    "folha_interface_decurl.png",
+    "folha_poses_v15_v16.png",
+    "folha_principal_v15_v16.png",
+    "v30_lado_a_lado.png"
+   ],
+   "fechou_por_hash": false
+  },
+  "unificado_v11": {
+   "relatorios": [],
+   "relatorio_da_versao": [],
+   "done": false,
+   "manifestos": [],
+   "out": [
+    "diag.json"
+   ],
+   "sheets": [],
+   "fechou_por_hash": false
+  }
+ },
+ "trio_fechou_por_hash": false
+}

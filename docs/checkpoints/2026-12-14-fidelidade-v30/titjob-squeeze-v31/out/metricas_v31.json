@@ -1,0 +1,79 @@
+{
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "metodo": "offline: lint shader copia-identica v30 + uniforms x receita + guarda fila/trio; SEM compilar no Godot, SEM render (nao competir prioridades)",
+ "shader_v31_sha256": "d9a60262e856c6551feb910a78e428cc1d4bcc83b8a211b06aefa7eac6c28f06",
+ "shader_identico_ao_v30": true,
+ "receita_base_sha256": "9f10982e778b6030b4758d6d367f680c59cc610f1c6695b7477d7b3bf856167b",
+ "lint_erros": [],
+ "uniforms_shader": {
+  "apex_l": [
+   0.0943,
+   0.6478,
+   0.276
+  ],
+  "apex_r": [
+   -0.089,
+   0.6553,
+   0.278
+  ],
+  "axis_a": [
+   -0.0018,
+   0.5729,
+   0.1651
+  ],
+  "axis_b": [
+   0.0056,
+   0.7875,
+   0.1711
+  ],
+  "escala_extra": 0.7
+ },
+ "uniforms_conferem_receita": true,
+ "equivalencia_herdada_v30": {
+  "diff_max_mm_dose1_body011": 0.00038,
+  "diff_max_mm_grade_aleatoria": 0.00045,
+  "nota": "medida na v30 (espelho float32 x campo Python), NAO remedida nem compilacao Godot; sintaxe Godot continua devendo"
+ },
+ "max_local_provisorio_herdado_v30": {
+  "dose1": 9.69,
+  "dose0.5": 4.85,
+  "nota": "provisorio: eixo peca v29 sem claim de peca real; dose/Q18/tdose nao decididos"
+ },
+ "liberacao_snapshot": {
+  "trio": {
+   "bracos_v7": {
+    "relatorio_da_versao": [],
+    "done": false,
+    "manifestos": [],
+    "fechou_por_hash": false
+   },
+   "maos_v16": {
+    "relatorio_da_versao": [],
+    "done": false,
+    "manifestos": [],
+    "fechou_por_hash": false
+   },
+   "unificado_v11": {
+    "relatorio_da_versao": [],
+    "done": false,
+    "manifestos": [],
+    "fechou_por_hash": false
+   }
+  },
+  "trio_fechou_por_hash": false,
+  "godot_procs": 11,
+  "godot_scripts": [
+   "--import",
+   "res://render.gd",
+   "res://render_rosto_v2.gd",
+   "res://render_v11.gd",
+   "res://render_v17.gd",
+   "res://render_v2.gd",
+   "res://tools_proto14/harness.gd"
+  ],
+  "fila_livre": false,
+  "liberado_compilar_renderizar": false
+ },
+ "compilou_no_godot": false,
+ "renderizou": false
+}
