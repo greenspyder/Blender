@@ -1,0 +1,13 @@
+{
+ "fontes_sha256": {
+  "BRIEF.json": "158f388dd357aea35de705e5b502663ff01d44a4422a1314e15580bd8464000b",
+  "v13_RELATORIO.md": "985c76861488945684f6778266be29bd89093043136ca8dee12efbf2faebf470",
+  "v13_folha.png": "87c298c1b83438692376d2aa7eb5dda2212908ee8ceecf260c14c2f84a3badba",
+  "v13_stats.json": "9c8147a86a959d2a80c1b1a0f334330b4e93934a4bf3598a203e419dbb8e3d2a",
+  "v13_spec_ass_d55.json": "056794f5cc90a708249f90989b3c61d36e64ec1f31bd3109b334740c03a35229",
+  "v13_spec_ride_d55.json": "41b043a7eb6afa1769f874ee347b6cf94f25c540a98dcc25eb6806968b66cf5c",
+  "hibana.glb": "4d43f071ffb01949d675c6bce3c22075f4d9279241125ae81c655247b7fe4bb6",
+  "raw_ass.json": "c7a79146846a803efa00e220f5f45bc8768ac0425feb6f8c3fa01885ccc84ca4"
+ },
+ "coordenacao": "pelve/panties/peca/unificado: sem empilhar; receita = spec v13 + hibana.glb por hash acima; H16/tL pre/vestido preservados (fora desta frente)"
+}
