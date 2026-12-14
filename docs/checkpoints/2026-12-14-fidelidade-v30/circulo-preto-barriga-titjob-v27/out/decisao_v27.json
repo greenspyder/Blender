@@ -1,0 +1,463 @@
+{
+ "snippet_sha256": "5caf288db26874e3deaa8230105dcd4b2d3df437ae6071575f5a9672335da855",
+ "centro": [
+  0.0,
+  0.415,
+  0.093
+ ],
+ "sigma": [
+  0.042,
+  0.05
+ ],
+ "doses_nascem": [
+  0.0,
+  0.0
+ ],
+ "caixa_y": [
+  0.33,
+  0.5
+ ],
+ "x_max": 0.01363,
+ "furos_v26": {
+  "AT_declaracao_negada": "folha v26 com semfrontal/naoafastada/sembarriga/semtitjob/naov30/v30ausente/naosemequivalente decidia (token exigido presente mas negado); v27 bloqueia negacao de frontal/afastada/barriga/titjob/v30/semequivalente, semcasaco/semroupa/semequivalente preservados",
+  "AU_roupa_sinonima": "folha v26 vista declarada + saia/calcinha/sutia/manga/dress/panties/blazer/sobretudo/capuz/casaca/jaquetinha/colete/moletom/pijama/camisola/lingerie/biquini/shorts/blusa/camisa/regata/calca decidia; v27 bloqueia sinonimo de roupa (sem roupa de verdade, casaco body_010 oculto so excecao Lucas rotulada)",
+  "AV_ilegivel_close_longe_demais": "folha v26 vista declarada + close/colada/junto/grudada/ilegivel/escura/sombra/apagada/semluz/minuscula/afastadademais/muitolonge/longedemais/distantedemais decidia; v27 bloqueia (vista legivel afastada, render que nao mostra a parte nao conta)",
+  "_v25_AQARAS_preservados": {
+   "AQ_folha_sem_vista_declarada": "folha v25 generica folha_final/frontal/afastada/barriga/titjob/semcasaco isolados decidiam sem provar vista de julgamento; v26 basename compacto contem frontal+afastada+barriga+titjob+semcasaco (Lucas 17:25)",
+   "AR_casaco_perto_contraditorio": "vista declarada + comcasaco/jaqueta/perto/proxima/encostada decidia na v25; v26 bloqueia apos remover semcasaco",
+   "AS_sem_v30_semequivalente": "vista declarada sem v30 nem semequivalente decidia na v25; v26 exige v30|semequivalente",
+   "_v24_ANAOAP_preservados": {
+    "AN_side_x_lado_inner_outer": "side v24 so incompatível com centro/mirror: breast_side_l/hair_side_left/eye_side_r/breast_side_inner/hair_side_outer/breastl_side visiveis decidiam; v25 side incompatível com lado e inner/outer (sozinho e side+front/upper/base preservados)",
+    "AO_folha_zoom_espelhada_detalhe_reduzida": "folha v24 deixava folha_zoom/espelhada/invertida/girada/detalhe/macro/reduzida/pequena/esticada/deformada_final decidirem; v25 basename compacto sem zoom/espelhada/invertida/girada/rotacionada/flipped/mirrored/detalhe/detail/macro/reduzida/pequena/esticada/deformada/achatada (inteira/completa preservados)",
+    "AP_dup_digito_meio": "fold v24 deixava breast_l+breast2_l/eye_r+eye2_r/hair_front+hair2_front/hair_001+hair_002_001/breast_l_001+breast_l_002_001 decidirem; v25 remover digito no meio ou grupo numerico nao-final que reproduz outro no bloqueia (breast2_l sozinho, hair_002_003, breast_l_002+breast_l_003 preservados)",
+    "_v23_AKALAM_preservados": {
+     "AK_mirror_x_posicao_centro_x_inner_outer": "mirror v23 so incompatível com lado/centro/side e centro livre com inner/outer: breast_mirror_front/hair_mirror_upper/eye_mirror_inner/breast_mirror_base/breast_center_inner/hair_middle_outer visiveis decidiam; v24 mirror incompatível com qualquer outro qualificador posicional, centro incompatível com inner/outer (sozinhos, hair_mirror_mesh, front/upper+centro, centro+base/tip preservados)",
+     "AL_folha_blur_lowres_miniatura_closeup": "folha v23 deixava folha_blur/desfocada/lowres/miniatura/ampliada/closeup/metade_final decidirem; v24 basename compacto sem blur/desfocada/desfocado/lowres/miniatura/ampliada/ampliado/closeup/metade (semroupa/descoberta/ladoalado preservados)",
+     "AM_dup_digito_concatenado_base_presente": "fold v23 deixava breast_l+breast_l2/eye+eye2/breast+breast2/spine+spine2/hair_front+hair_front2/eye_r+eyer2 decidirem; v24 par base/base+digitos concatenados bloqueia (breast_l2 sozinho, breast_l_001+breast_l_002 preservados)",
+     "_v22_AHAIAJ_preservados": {
+      "AH_centro_mirror_x_lado": "eixos v22 nao cruzavam centro x lado nem mirror x lado/centro: breast_center_r/hair_middle_left/breast_centre_left/breast_mirror_l/eye_mirror_right/breast_side_mirror visiveis decidiam (hair_center_side ja bloqueava); v23 centro incompativel com lado, mirror incompativel com lado/centro/side (sozinhos e front/upper+centro preservados)",
+      "AI_folha_tapada_sozinha_crop_montagem": "folha v22 deixava folha_tapada/escondida/coberta/roupa/sozinha/single/crop/recorte/montagem/colagem/editada/thumbnail_final decidirem; v23 basename compacto sem tapada/escondida/coberta/roupa/sozinha/single/crop/recorte/montagem/colagem/editada/filtrada/thumbnail (descoberta/semroupa/nude preservados)",
+      "AJ_dup_sufixo_numerico_base_presente": "fold v22 deixava breast_l+breast_l_001/breast_left_001/hair_front_001/eye_r_001/hair_mesh_001/spine+spine_001/hair+hair_001/breast+breast_001 decidirem; v23 par base/base+separador+digitos bloqueia (breast_l_001+breast_l_002, hair_001+hair_002 preservados)",
+      "_v21_AEAFAG_preservados": {
+       "AE_qualificador_embutido": "gramatica v21 so contava token separado: breastl_r/eyer_l/hairl_right/breastl_left/breast_base_tip visiveis decidiam; v22 embutido conta no eixo + eixo base/tip",
+       "AF_folha_vestida_isolada_semv30": "folha v21 deixava folha_vestida/comroupa/dressed/clothed/isolada/semv30/censurada/borrada_final decidirem; v22 basename compacto sem esses",
+       "AG_fold_separador_blender": "fold v21 deixava hair_001.001/breast_l.001/hair_001_001 + original decidirem; v22 strip .NNN + grupo numerico repetido"
+      },
+      "_v20_ABACAD_preservados": {
+       "AB_lados_contraditorios": "gramatica v20 aceitava breast_l_r/breast_left_right/eye_l_r/hair_front_back/breast_l_l visiveis; v21 um qualificador por eixo, nenhum repetido",
+       "AC_folha_invisible_wip_parcial": "folha v20 deixava folha_invisible/wip/scratch/temp/parcial/provisoria/preview/sample/demo/ghost_final decidirem; v21 basename compacto sem invisible/wip/scratch/temp/parcial/provisoria/preview/sample/demo/ghost/exemplo/incompleta",
+       "AD_fold_plural_irregular_lr_concatenado": "fold v20 deixava tooth_001+teeth_001/breastl+breast_left/eyer+eye_right/hairl_001+hair_left_001 decidirem; v21 fold teeth->tooth/feet->foot + l/r concatenado apos haste conhecida (+tokens ordenados)",
+       "_v19_YZAA_preservados": {
+        "Y_no_composto_2a_haste": "gramatica v19 aceitava hand_breast/finger_breast/arm_breast/eye_breast/foot_chest/hand_hip visiveis; v20 resto so qualif posicional/mesh cabeca",
+        "Z_folha_debug_teste_old_nobody": "folha v19 deixava folha_debug/teste/old/prev/nobody/bodyoff/hide/mock/proto_final decidirem; v20 basename compacto sem debug/dbg/teste/test/tmp/draft/rascunho/old/legacy/backup/copia/copy/nobody/bodyoff/hide/invisivel/mock/fake/proto nem token prev*",
+        "AA_fold_sinonimo_plural_borda_inicial": "fold v19 deixava breast_l+breast_left/eye_r+eye_right/hairs_001+hair_001/hair_center+hair_centre decidirem; v20 fold sinonimo+plural (borda inicial ja bloqueava, defesa mantida)",
+        "_v18_VWX_preservados": {
+         "V_qualificador_acessorio_generico": "QUALIF v18 com chain/link/pair+genericos main/sub/part/segment/helper/ctrl/geo/node e mesh irrestrito deixava neck_chain/wrist_chain/ear_pair/chest_main/hip_part/chest_ctrl/chest_mesh/hip_mesh/head_mesh visiveis decidirem; v19 qualificadores so posicionais anatomicos e mesh so cabeca/cabelo",
+         "W_folha_diag_ref_sem_body_concatenada": "token exato diag/v2 da v18 deixava folha_diag2_final/folha_diagfinal/folha_ref_final/folha_v2final/folha_sem_body010/folha_body010_oculto/folha_antiga_final decidirem; v19 basename compacto sem diag/ref/v2/body010/sembody/semcorpo/ocult/hidden/antiga/velha/anterior/previa",
+         "X_fold_nao_canonico": "fold caixa/separador da v18 deixava hair001/hair_01/hair_1/hair_001_/hair_001- + hair_001 decidirem; v19 fold canonico fronteira letra-digito+zeros+borda e nenhum no terminando em separador"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "validar_aplicacao_v27": {
+  "exata": {
+   "ok": true,
+   "motivo": "fill10+flat0,5 exatos, sigma snippet, caixa absoluta com piso ok, dx=0.00 dy=0.00 dz=0.00mm elipsoide=0.000<=1, gate g1=0.540<0,65 apice H16 intacto; |x|<=0.01363 linha media; alvo GLB/folha/snippet/composicao amarrados; sigma declarado (sem default), alvo schema exato"
+  },
+  "sigma_none": {
+   "ok": false,
+   "motivo": "sigma ausente/None; v12 presumia o sigma do snippet em silencio — aplicacao incompleta nao doseia"
+  },
+  "sem_alvo": {
+   "ok": false,
+   "motivo": "aplicacao sem alvo; dose sem GLB/folha/snippet/composicao nao aplica"
+  }
+ },
+ "checks": {
+  "casos": "19/19",
+  "fronteiras_inclusivas": {
+   "max_local_0,30": "FILL10_FLAT05",
+   "max_local_0,300001": "REJEITAR_DOSE",
+   "peito_+0,5": "FILL10_FLAT05",
+   "peito_0,500001": "REJEITAR_DOSE",
+   "x_0,01363": "FILL10_FLAT05",
+   "x_0,013631": "BLOQUEADO_APLICACAO",
+   "conferencia_2de2": "FILL10_FLAT05",
+   "hide_sufixo_blender_exato_ok": "FILL10_FLAT05",
+   "body_sufixo_ok": "FILL10_FLAT05",
+   "folha_v27_ok": "FILL10_FLAT05",
+   "folha_v25_bloqueia": "BLOQUEADO_IDENTIDADE",
+   "gramatica_spine_breast_ok": "FILL10_FLAT05",
+   "gramatica_eyeball_ok": "FILL10_FLAT05",
+   "gramatica_posicao_ok": "FILL10_FLAT05",
+   "path_subdir_ok": "FILL10_FLAT05",
+   "embutido_legitimo_ok": "FILL10_FLAT05",
+   "centro_mirror_legitimo_ok": "FILL10_FLAT05",
+   "folha_negacao_ok": "FILL10_FLAT05",
+   "numerico_distinto_ok": "FILL10_FLAT05",
+   "mirror_centro_posicao_legitimo_ok": "FILL10_FLAT05",
+   "folha_ladoalado_ok": "FILL10_FLAT05",
+   "digito_concat_distinto_ok": "FILL10_FLAT05",
+   "side_posicao_legitimo_ok": "FILL10_FLAT05",
+   "folha_inteira_completa_ok": "FILL10_FLAT05",
+   "digito_meio_distinto_ok": "FILL10_FLAT05"
+  },
+  "grade_exaustiva_n": 768,
+  "grade_distribuicao_v27": {
+   "NENHUMA_DOSE": 12,
+   "FILL10_FLAT05": 6,
+   "REJEITAR_DOSE": 6,
+   "BLOQUEADO_INCONSISTENTE": 384,
+   "BLOQUEADO_GUARDA": 360
+  },
+  "grade_variantes_ruins": {
+   "BLOQUEADO_IDENTIDADE": 648,
+   "NENHUMA_DOSE": 12,
+   "BLOQUEADO_APLICACAO": 12,
+   "BLOQUEADO_INCONSISTENTE": 10752,
+   "BLOQUEADO_GUARDA": 10080
+  },
+  "furoAT_v26_decide_v27_bloqueia": [
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_semfrontal_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_naoafastada_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_sembarriga_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_semtitjob_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_naov30_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30ausente_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_naosemequivalente_final"
+  ],
+  "furoAU_v26_decide_v27_bloqueia": [
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_saia_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_calcinha_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_sutia_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_mangas_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_dress_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_panties_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_blazer_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_sobretudo_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_capuz_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_casaca_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_jaquetinha_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_colete_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_moletom_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_pijama_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_camisola_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_lingerie_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_biquini_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_shorts_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_blusa_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_camisa_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_regata_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_calca_final"
+  ],
+  "furoAV_v26_decide_v27_bloqueia": [
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_close_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_colada_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_junto_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_grudada_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_ilegivel_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_escura_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_sombra_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_apagada_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_semluz_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_minuscula_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_afastadademais_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_muitolonge_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_longedemais_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_v30_distantedemais_final"
+  ],
+  "furoAQ_v25_decide_v26_bloqueia": [
+   "folha_final",
+   "folha_frontal_final",
+   "folha_afastada_final",
+   "folha_barriga_final",
+   "folha_titjob_final",
+   "folha_semcasaco_final",
+   "folha_frontal_afastada_final",
+   "folha_frontal_barriga_titjob_final",
+   "folha_afastada_barriga_titjob_semcasaco_final",
+   "folha_frontal_afastada_barriga_semcasaco_final"
+  ],
+  "furoAR_v25_decide_v26_bloqueia": [
+   "folha_frontal_afastada_barriga_titjob_semcasaco_comcasaco_v30_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_jaqueta_v30_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_perto_v30_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_proxima_v30_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_encostada_v30_final"
+  ],
+  "furoAS_v25_decide_v26_bloqueia": [
+   "folha_frontal_afastada_barriga_titjob_semcasaco_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_ladoalado_final",
+   "folha_frontal_afastada_barriga_titjob_semcasaco_semroupa_final"
+  ],
+  "furoAN_v24_decide_v25_bloqueia": [
+   "breast_side_l",
+   "hair_side_left",
+   "eye_side_r",
+   "breast_side_right",
+   "breast_side_inner",
+   "hair_side_outer",
+   "eye_side_inner",
+   "breastl_side",
+   "eyer_side",
+   "hairl_side",
+   "breast_side_left",
+   "eye_side_outer"
+  ],
+  "furoAO_v24_decide_v25_bloqueia": [
+   "folha_zoom_final",
+   "folha_espelhada_final",
+   "folha_invertida_final",
+   "folha_girada_final",
+   "folha_rotacionada_final",
+   "folha_flipped_final",
+   "folha_detalhe_final",
+   "folha_macro_final",
+   "folha_reduzida_final",
+   "folha_pequena_final",
+   "folha_esticada_final",
+   "folha_deformada_final"
+  ],
+  "furoAP_v24_decide_v25_bloqueia": [
+   "breast2_l",
+   "eye2_r",
+   "hair2_front",
+   "breast2_left",
+   "hair2_mesh",
+   "breast2_tip",
+   "breast2_base",
+   "hair_002_001",
+   "breast_l_002_001",
+   "eye_003_001"
+  ],
+  "furoAK_v23_decide_v24_bloqueia": [
+   "breast_mirror_front",
+   "hair_mirror_upper",
+   "eye_mirror_inner",
+   "breast_mirror_base",
+   "breast_mirror_tip",
+   "hair_mirror_back",
+   "eye_mirror_outer",
+   "breast_mirror_lower",
+   "breast_center_inner",
+   "hair_middle_outer",
+   "eye_centre_inner",
+   "breast_center_outer"
+  ],
+  "furoAL_v23_decide_v24_bloqueia": [
+   "folha_blur_final",
+   "folha_desfocada_final",
+   "folha_desfocado_final",
+   "folha_lowres_final",
+   "folha_miniatura_final",
+   "folha_ampliada_final",
+   "folha_ampliado_final",
+   "folha_closeup_final",
+   "folha_metade_final",
+   "folha_blur2_final",
+   "folha_miniatura2_final",
+   "folha_closeup2_final"
+  ],
+  "furoAM_v23_decide_v24_bloqueia": [
+   "breast_l2",
+   "eye2",
+   "breast2",
+   "spine2",
+   "hair_front2",
+   "eyer2",
+   "breast_left2",
+   "hair_mesh2",
+   "breast_tip2",
+   "eye_l2"
+  ],
+  "furoAH_v22_decide_v23_bloqueia": [
+   "breast_center_r",
+   "hair_middle_left",
+   "breast_centre_left",
+   "eye_center_l",
+   "breast_middle_r",
+   "breast_mirror_l",
+   "eye_mirror_right",
+   "hair_mirror_left",
+   "breast_side_mirror",
+   "breast_center_left",
+   "hair_mirror_right",
+   "eye_middle_r"
+  ],
+  "furoAI_v22_decide_v23_bloqueia": [
+   "folha_tapada_final",
+   "folha_escondida_final",
+   "folha_coberta_final",
+   "folha_roupa_final",
+   "folha_sozinha_final",
+   "folha_single_final",
+   "folha_crop_final",
+   "folha_recorte_final",
+   "folha_montagem_final",
+   "folha_colagem_final",
+   "folha_editada_final",
+   "folha_thumbnail_final"
+  ],
+  "furoAJ_v22_decide_v23_bloqueia": [
+   "breast_l_001",
+   "breast_left_001",
+   "hair_front_001",
+   "eye_r_001",
+   "hair_mesh_001",
+   "breast_tip_001",
+   "spine_001",
+   "hair_base",
+   "breast_001",
+   "eye_001"
+  ],
+  "furoAE_v21_decide_v22_bloqueia": [
+   "breastl_r",
+   "eyer_l",
+   "hairl_right",
+   "breastr_left",
+   "breastl_left",
+   "eyer_right",
+   "hairl_l",
+   "armr_left",
+   "handl_r",
+   "breast_base_tip",
+   "hair_base_tip",
+   "breast_tip_base"
+  ],
+  "furoAF_v21_decide_v22_bloqueia": [
+   "folha_vestida_final",
+   "folha_comroupa_final",
+   "folha_dressed_final",
+   "folha_clothed_final",
+   "folha_isolada_final",
+   "folha_isolated_final",
+   "folha_semv30_final",
+   "folha_nov30_final",
+   "folha_censurada_final",
+   "folha_borrada_final",
+   "folha_blurred_final",
+   "folha_pixelada_final"
+  ],
+  "furoAG_v21_decide_v22_bloqueia": [
+   "blender_repetido",
+   "blender_002",
+   "blender_breast_l",
+   "blender_eye_l",
+   "blender_duplo",
+   "numerico_repetido"
+  ],
+  "furoAB_v20_decide_v21_bloqueia": [
+   "breast_l_r",
+   "breast_left_right",
+   "eye_l_r",
+   "hair_front_back",
+   "breast_upper_lower",
+   "breast_inner_outer",
+   "breast_l_l",
+   "hair_front_front",
+   "breast_center_middle",
+   "breast_center_side"
+  ],
+  "furoAC_v20_decide_v21_bloqueia": [
+   "folha_invisible_final",
+   "folha_wip_final",
+   "folha_scratch_final",
+   "folha_temp_final",
+   "folha_parcial_final",
+   "folha_provisoria_final",
+   "folha_preview_final",
+   "folha_sample_final",
+   "folha_demo_final",
+   "folha_ghost_final",
+   "folha_exemplo_final",
+   "folha_incompleta_final"
+  ],
+  "furoAD_v20_decide_v21_bloqueia": [
+   "plural_irregular_teeth",
+   "l_concatenado_breastl",
+   "r_concatenado_eyer",
+   "l_concatenado_hairl"
+  ],
+  "furoY_v19_decide_v20_bloqueia": [
+   "hand_breast",
+   "finger_breast",
+   "arm_breast",
+   "eye_breast",
+   "head_breast",
+   "thigh_breast",
+   "foot_chest",
+   "hand_hip",
+   "hair_breast",
+   "neck_chest",
+   "hand_neck",
+   "finger_hip"
+  ],
+  "furoZ_v19_decide_v20_bloqueia": [
+   "folha_debug_final",
+   "folha_dbg_final",
+   "folha_teste_final",
+   "folha_test_final",
+   "folha_tmp_final",
+   "folha_draft_final",
+   "folha_rascunho_final",
+   "folha_old_final",
+   "folha_legacy_final",
+   "folha_backup_final",
+   "folha_copia_final",
+   "folha_copy_final",
+   "folha_prev_final",
+   "folha_nobody_final",
+   "folha_bodyoff_final",
+   "folha_hide_final",
+   "folha_invisivel_final",
+   "folha_mock_final",
+   "folha_fake_final",
+   "folha_proto_final"
+  ],
+  "furoAA_v19_decide_v20_bloqueia": [
+   "l_left",
+   "r_right",
+   "plural_hairs",
+   "plural_eyes",
+   "centre_center"
+  ],
+  "furoW_v18_decide_v19_bloqueia": [
+   "folha_diag2_final",
+   "folha_diagfinal",
+   "folha_diagnostico2",
+   "folha_ref_final",
+   "folha_ref2_final",
+   "folha_v2final",
+   "folha_finalv2",
+   "folha_sem_body010",
+   "folha_sem_body010_final",
+   "folha_body010_oculto",
+   "folha_oculto_final",
+   "folha_hidden_final",
+   "folha_antiga_final",
+   "folha_sem_corpo"
+  ],
+  "furoX_v18_decide_v19_bloqueia": [
+   "fronteira_letra_digito",
+   "zeros_01",
+   "sem_zeros_1",
+   "borda_underscore",
+   "borda_hifen",
+   "borda_sozinho"
+  ],
+  "aplicacao_casos": {
+   "exata": true,
+   "sigma_none": false,
+   "sem_alvo": false
+  },
+  "snippet_parse_defaults_zero": true,
+  "guarda_offline": true,
+  "v11_a_v18_funcoes_via_ast_hash_conferido": true
+ },
+ "preflight_base_final": "trio fechado RELATORIO/MANIFESTO/DONE hash integral+folha propria+manifesto conferivel+fila livre+GLB unico origem (sha declarado) -> guarda.json do snapshot com sha declarado + versoes_mais_novas -> reimport/mtime -> ler nomes reais dos nos do GLB unico (nos_glb_sha256 = sha do GLB lido; nos_lista_sha256 = sha canonico da lista extraida, distinto das demais identidades) -> hide so dress_001*+panties_001* canonicos == nos de roupa reais, todo no fora do hide na gramatica v27 (haste exata+qualificadores posicionais sem 2a haste nem lados contraditorios/repetidos nem qualificador embutido contraditorio nem base/tip nem centro/mirror x lado nem mirror x posicao/centro x inner-outer nem side x lado/inner-outer, mesh so cabeca/cabelo; nome legitimo fora dela revisa a gramatica contra o observado, nunca afrouxando no escuro), exatamente um body_010* presente nunca oculto, nos sem duplicata sob fold canonico+sinonimo/plural+plural-irregular/l-r-concatenado+separador-nao-canonico/sufixo-Blender/sufixo-numerico-sobre-base/digito-concatenado-sobre-base/digito-ou-grupo-numerico-no-meio nem borda de separador -> centro re-medido ancora triangulo+baricentricas -> variantes antes/fill10/fill10+flat0,5 barriga frontal afastada legivel titjob sem casaco cobrindo (zoom so complemento) sem roupa de verdade V30 lado a lado mesma pose/enquadramento ou sem equivalente declarado, folha nova arquivada em circulo-...-v27/sheets/ sem marcador diag/ref/v2/sem-body/oculto/antiga/debug/teste/old/prev/nobody/bodyoff/hide/mock/proto/invisible/wip/scratch/temp/parcial/provisoria/preview/sample/demo/ghost/vestida/comroupa/isolada/semv30/censurada/borrada/tapada/escondida/coberta/roupa/sozinha/crop/recorte/montagem/editada/thumbnail/blur/desfocada/lowres/miniatura/ampliada/closeup/metade/zoom/espelhada/invertida/girada/detalhe/macro/reduzida/pequena/esticada/deformada (folha_arquivo_sha256 = sha do arquivo) -> metricas schema exato + aplicacao(sigma+alvo, obrigatoria FILL/REJEITAR) -> decidir_v27(metricas, sha_glb, sha_folha, sha_guarda, versoes_mais_novas, nos_reais_glb, folha_path, nos_glb_sha256, folha_arquivo_sha256, nos_lista_sha256) num passo so -> olhar folha -> Lucas/PC/S25",
+ "veredito": "Offline: decidir_v27 fecha declaracao negada, roupa sinonima e ilegivel/close/longe-demais da v26 (correcao Lucas 17:25) sem afrouxar; grade/casos/fronteiras v26 preservados; nenhuma dose/render/compilacao com guarda offline."
+}
