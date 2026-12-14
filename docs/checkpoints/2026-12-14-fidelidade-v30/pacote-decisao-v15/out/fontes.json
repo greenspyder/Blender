@@ -1,0 +1,21 @@
+{
+ "fontes_sha256": {
+  "pacote_v14_indice": {
+   "path": "scratch/pacote-decisao-v14-2026-12-14/INDICE.md",
+   "sha256": "689d831c0a84819984d6cfe3a3da45bc46218cb3ba7b8dbf90caf003b720f67c"
+  },
+  "pacote_v14_manifesto": {
+   "path": "scratch/pacote-decisao-v14-2026-12-14/MANIFESTO_V14.sha256",
+   "sha256": "913002cbe539f2f440c1c03471c16725ebd2105528aefeb05c95367c8bd30234"
+  },
+  "questionario_v15_indice": {
+   "path": "scratch/decisoes-lucas-v15-2026-12-14/INDICE.md",
+   "sha256": "54da7b8ee4f9a4bd5c4529bfc4e6c993a50219a1464cc92fe8a181f429111fbd"
+  },
+  "questionario_v15_manifesto": {
+   "path": "scratch/decisoes-lucas-v15-2026-12-14/MANIFESTO_V15.sha256",
+   "sha256": "dd393cec9839677ecc2d3e13f26cc93262227b823ef09b22a884f70d1a288b89"
+  },
+  "BRIEF.json": "87195d745b53af445a432bdac024690c02c2e54d9be6fef3f77900cb102e9fb1"
+ }
+}
