@@ -1,0 +1,4275 @@
+{
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "variants": {
+  "v11a": {
+   "params": {
+    "base": "v8h",
+    "alpha": 1.0,
+    "hem_fade": [
+     0.8,
+     0.92
+    ]
+   },
+   "sha256": "ac4e588576375b0a2724008f725abaf5ea2c0ebb0e8e81979cce503bd96baf03",
+   "prims": [
+    [
+     "body.010",
+     "casaco",
+     464,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     328,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     278,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     280,
+     0.86
+    ],
+    [
+     "body.010_hip_ass",
+     "casaco",
+     17,
+     1.0
+    ],
+    [
+     "body.010_torso",
+     "casaco",
+     293,
+     1.0
+    ],
+    [
+     "body.010_hip_ass_x_hip_ride",
+     "casaco",
+     10,
+     1.0
+    ],
+    [
+     "body.010_torso_x_hip_ass",
+     "casaco",
+     58,
+     1.0
+    ],
+    [
+     "body.010_torso_x_hip_ass_x_hip_ride",
+     "casaco",
+     34,
+     1.0
+    ]
+   ],
+   "n_casaco_alpha": 1762,
+   "dist_pele_mm": {
+    "med": 63.7,
+    "p90": 96.3,
+    "max": 111.3
+   },
+   "wL1_casaco": {
+    "antes_med": 0.485,
+    "depois_med": 0.036,
+    "depois_p90": 0.763
+   },
+   "metrics_ass": {
+    "sulco_pele": {
+     "Pcen_mm": -42.2,
+     "Pdom_mm": -20.8,
+     "sulco_mm": 21.5,
+     "n_cen": 53,
+     "n_dom": 96,
+     "edge_p95": 1.72
+    },
+    "sulco_casaco": {
+     "Pcen_mm": -63.6,
+     "Pdom_mm": -21.1,
+     "sulco_mm": 42.4,
+     "n_cen": 55,
+     "n_dom": 63,
+     "edge_p95": 15.66
+    },
+    "sulco_dress": {
+     "Pcen_mm": -17.6,
+     "Pdom_mm": 8.3,
+     "sulco_mm": 25.9,
+     "n_cen": 41,
+     "n_dom": 40,
+     "edge_p95": 3.6
+    },
+    "costura": {
+     "pares": 2728,
+     "med_mm": 0.0,
+     "p90_mm": 0.0,
+     "max_mm": 0.0
+    },
+    "poke_pele": {
+     "n_near80": 593,
+     "poke_gt2mm": 47,
+     "signed_p95_near_mm": 16.1
+    },
+    "poke_dress": {
+     "n_near80": 556,
+     "poke_gt2mm": 50,
+     "signed_p95_near_mm": 4.8
+    },
+    "clearance_pele_casaco": {
+     "celulas_com_outer": 118,
+     "celulas_poke_gt2mm": 10,
+     "poke_max_mm": 235.7,
+     "poke_p95_mm": 191.8,
+     "gap_med_mm": 32.6,
+     "piores": [
+      [
+       180,
+       -60,
+       235.7
+      ],
+      [
+       180,
+       -40,
+       218.9
+      ],
+      [
+       100,
+       -100,
+       217.3
+      ],
+      [
+       -100,
+       -60,
+       205.1
+      ],
+      [
+       80,
+       -100,
+       202.7
+      ],
+      [
+       200,
+       -40,
+       198.0
+      ],
+      [
+       -220,
+       20,
+       190.8
+      ],
+      [
+       80,
+       -120,
+       89.7
+      ]
+     ]
+    },
+    "clearance_dress_casaco": {
+     "celulas_com_outer": 121,
+     "celulas_poke_gt2mm": 31,
+     "poke_max_mm": 251.1,
+     "poke_p95_mm": 212.7,
+     "gap_med_mm": 4.5,
+     "piores": [
+      [
+       140,
+       -40,
+       251.1
+      ],
+      [
+       180,
+       -60,
+       237.7
+      ],
+      [
+       100,
+       -100,
+       234.7
+      ],
+      [
+       -220,
+       20,
+       230.7
+      ],
+      [
+       200,
+       -40,
+       221.4
+      ],
+      [
+       180,
+       -40,
+       219.0
+      ],
+      [
+       80,
+       -100,
+       212.7
+      ],
+      [
+       -280,
+       60,
+       161.2
+      ]
+     ]
+    }
+   },
+   "disp_vs_base_mm": {
+    "ass": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 75.7,
+      "max": 233.9
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    },
+    "base": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 8.1,
+      "max": 42.6
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    },
+    "titjob": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 12.2,
+      "max": 45.6
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    }
+   }
+  },
+  "v11b": {
+   "params": {
+    "base": "v8h",
+    "alpha": 1.0,
+    "hem_fade": null
+   },
+   "sha256": "a603929114605ad204a08f4062edf4c78453fff57b0abaaf82af84a128ccf9f9",
+   "prims": [
+    [
+     "body.010",
+     "casaco",
+     464,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     328,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     278,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     280,
+     1.0
+    ],
+    [
+     "body.010_hip_ass",
+     "casaco",
+     17,
+     1.0
+    ],
+    [
+     "body.010_torso",
+     "casaco",
+     293,
+     1.0
+    ],
+    [
+     "body.010_hip_ass_x_hip_ride",
+     "casaco",
+     10,
+     1.0
+    ],
+    [
+     "body.010_torso_x_hip_ass",
+     "casaco",
+     58,
+     1.0
+    ],
+    [
+     "body.010_torso_x_hip_ass_x_hip_ride",
+     "casaco",
+     34,
+     1.0
+    ]
+   ],
+   "n_casaco_alpha": 1762,
+   "dist_pele_mm": {
+    "med": 63.7,
+    "p90": 96.3,
+    "max": 111.3
+   },
+   "wL1_casaco": {
+    "antes_med": 0.485,
+    "depois_med": 0.0,
+    "depois_p90": 0.595
+   },
+   "metrics_ass": {
+    "sulco_pele": {
+     "Pcen_mm": -42.2,
+     "Pdom_mm": -20.8,
+     "sulco_mm": 21.5,
+     "n_cen": 53,
+     "n_dom": 96,
+     "edge_p95": 1.72
+    },
+    "sulco_casaco": {
+     "Pcen_mm": -63.6,
+     "Pdom_mm": -21.1,
+     "sulco_mm": 42.4,
+     "n_cen": 55,
+     "n_dom": 63,
+     "edge_p95": 15.66
+    },
+    "sulco_dress": {
+     "Pcen_mm": -17.6,
+     "Pdom_mm": 8.3,
+     "sulco_mm": 25.9,
+     "n_cen": 41,
+     "n_dom": 40,
+     "edge_p95": 3.6
+    },
+    "costura": {
+     "pares": 2728,
+     "med_mm": 0.0,
+     "p90_mm": 0.0,
+     "max_mm": 0.0
+    },
+    "poke_pele": {
+     "n_near80": 527,
+     "poke_gt2mm": 44,
+     "signed_p95_near_mm": 16.1
+    },
+    "poke_dress": {
+     "n_near80": 556,
+     "poke_gt2mm": 47,
+     "signed_p95_near_mm": 5.2
+    },
+    "clearance_pele_casaco": {
+     "celulas_com_outer": 120,
+     "celulas_poke_gt2mm": 12,
+     "poke_max_mm": 304.3,
+     "poke_p95_mm": 205.7,
+     "gap_med_mm": 30.3,
+     "piores": [
+      [
+       180,
+       -40,
+       304.3
+      ],
+      [
+       -220,
+       40,
+       297.5
+      ],
+      [
+       200,
+       0,
+       282.7
+      ],
+      [
+       -220,
+       20,
+       249.7
+      ],
+      [
+       180,
+       -60,
+       235.7
+      ],
+      [
+       100,
+       -100,
+       217.3
+      ],
+      [
+       -100,
+       -60,
+       205.1
+      ],
+      [
+       80,
+       -100,
+       202.7
+      ]
+     ]
+    },
+    "clearance_dress_casaco": {
+     "celulas_com_outer": 126,
+     "celulas_poke_gt2mm": 36,
+     "poke_max_mm": 341.9,
+     "poke_p95_mm": 237.0,
+     "gap_med_mm": 3.6,
+     "piores": [
+      [
+       140,
+       -40,
+       341.9
+      ],
+      [
+       -220,
+       40,
+       305.6
+      ],
+      [
+       180,
+       -40,
+       304.5
+      ],
+      [
+       -220,
+       20,
+       289.6
+      ],
+      [
+       220,
+       0,
+       279.3
+      ],
+      [
+       -240,
+       60,
+       274.3
+      ],
+      [
+       180,
+       -60,
+       237.7
+      ],
+      [
+       100,
+       -100,
+       234.7
+      ]
+     ]
+    }
+   },
+   "disp_vs_base_mm": {
+    "ass": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 93.6,
+      "max": 233.9
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    },
+    "base": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 9.0,
+      "max": 42.6
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    },
+    "titjob": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 13.2,
+      "max": 50.9
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    }
+   }
+  },
+  "v11c": {
+   "params": {
+    "base": "v8h",
+    "alpha": 0.55,
+    "hem_fade": [
+     0.8,
+     0.92
+    ]
+   },
+   "sha256": "7a1bdceedbe62cbff9a9bf1dddc3301eeffebd3ae01b75b0987d89633733edc8",
+   "prims": [
+    [
+     "body.010",
+     "casaco",
+     463,
+     0.55
+    ],
+    [
+     "body.010",
+     "casaco",
+     328,
+     0.55
+    ],
+    [
+     "body.010",
+     "casaco",
+     278,
+     0.55
+    ],
+    [
+     "body.010",
+     "casaco",
+     280,
+     0.473
+    ],
+    [
+     "body.010_hip_ass",
+     "casaco",
+     17,
+     0.55
+    ],
+    [
+     "body.010_torso",
+     "casaco",
+     293,
+     0.55
+    ],
+    [
+     "body.010_hip_ass_x_hip_ride",
+     "casaco",
+     10,
+     0.55
+    ],
+    [
+     "body.010_torso_x_hip_ass",
+     "casaco",
+     58,
+     0.55
+    ],
+    [
+     "body.010_torso_x_hip_ass_x_hip_ride",
+     "casaco",
+     34,
+     0.55
+    ]
+   ],
+   "n_casaco_alpha": 1761,
+   "dist_pele_mm": {
+    "med": 63.7,
+    "p90": 96.3,
+    "max": 111.3
+   },
+   "wL1_casaco": {
+    "antes_med": 0.486,
+    "depois_med": 0.255,
+    "depois_p90": 0.884
+   },
+   "metrics_ass": {
+    "sulco_pele": {
+     "Pcen_mm": -42.2,
+     "Pdom_mm": -20.8,
+     "sulco_mm": 21.5,
+     "n_cen": 53,
+     "n_dom": 96,
+     "edge_p95": 1.72
+    },
+    "sulco_casaco": {
+     "Pcen_mm": -38.4,
+     "Pdom_mm": -5.7,
+     "sulco_mm": 32.7,
+     "n_cen": 55,
+     "n_dom": 63,
+     "edge_p95": 10.53
+    },
+    "sulco_dress": {
+     "Pcen_mm": -17.6,
+     "Pdom_mm": 8.3,
+     "sulco_mm": 25.9,
+     "n_cen": 41,
+     "n_dom": 40,
+     "edge_p95": 3.6
+    },
+    "costura": {
+     "pares": 2728,
+     "med_mm": 0.0,
+     "p90_mm": 0.0,
+     "max_mm": 0.0
+    },
+    "poke_pele": {
+     "n_near80": 610,
+     "poke_gt2mm": 54,
+     "signed_p95_near_mm": 21.6
+    },
+    "poke_dress": {
+     "n_near80": 557,
+     "poke_gt2mm": 17,
+     "signed_p95_near_mm": -0.0
+    },
+    "clearance_pele_casaco": {
+     "celulas_com_outer": 122,
+     "celulas_poke_gt2mm": 10,
+     "poke_max_mm": 285.9,
+     "poke_p95_mm": 127.3,
+     "gap_med_mm": 25.1,
+     "piores": [
+      [
+       -20,
+       -40,
+       285.9
+      ],
+      [
+       20,
+       -60,
+       258.6
+      ],
+      [
+       -40,
+       -40,
+       254.2
+      ],
+      [
+       -40,
+       -60,
+       198.7
+      ],
+      [
+       20,
+       -80,
+       187.9
+      ],
+      [
+       100,
+       -100,
+       175.9
+      ],
+      [
+       -40,
+       -80,
+       128.0
+      ],
+      [
+       20,
+       -100,
+       114.2
+      ]
+     ]
+    },
+    "clearance_dress_casaco": {
+     "celulas_com_outer": 121,
+     "celulas_poke_gt2mm": 11,
+     "poke_max_mm": 320.1,
+     "poke_p95_mm": 10.8,
+     "gap_med_mm": 7.5,
+     "piores": [
+      [
+       -20,
+       -40,
+       320.1
+      ],
+      [
+       100,
+       -100,
+       193.3
+      ],
+      [
+       20,
+       -100,
+       160.7
+      ],
+      [
+       260,
+       -20,
+       124.9
+      ],
+      [
+       -280,
+       40,
+       111.7
+      ],
+      [
+       -80,
+       -80,
+       18.5
+      ],
+      [
+       -200,
+       -60,
+       10.8
+      ],
+      [
+       180,
+       -20,
+       6.3
+      ]
+     ]
+    }
+   },
+   "disp_vs_base_mm": {
+    "ass": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 40.3,
+      "max": 159.8
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    },
+    "base": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 4.4,
+      "max": 26.1
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    },
+    "titjob": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 6.7,
+      "max": 29.1
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    }
+   }
+  },
+  "v11d": {
+   "params": {
+    "base": "v8i",
+    "alpha": 1.0,
+    "hem_fade": [
+     0.8,
+     0.92
+    ]
+   },
+   "sha256": "37882ef53d57b0577a26e5d9ba2299bb1163a5e9eb047de8669a30cd389a6566",
+   "prims": [
+    [
+     "body.010",
+     "casaco",
+     464,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     328,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     278,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     280,
+     0.86
+    ],
+    [
+     "body.010_hip_ass",
+     "casaco",
+     17,
+     1.0
+    ],
+    [
+     "body.010_torso",
+     "casaco",
+     293,
+     1.0
+    ],
+    [
+     "body.010_hip_ass_x_hip_ride",
+     "casaco",
+     10,
+     1.0
+    ],
+    [
+     "body.010_torso_x_hip_ass",
+     "casaco",
+     58,
+     1.0
+    ],
+    [
+     "body.010_torso_x_hip_ass_x_hip_ride",
+     "casaco",
+     34,
+     1.0
+    ]
+   ],
+   "n_casaco_alpha": 1762,
+   "dist_pele_mm": {
+    "med": 63.7,
+    "p90": 96.3,
+    "max": 111.3
+   },
+   "wL1_casaco": {
+    "antes_med": 0.485,
+    "depois_med": 0.036,
+    "depois_p90": 0.763
+   },
+   "metrics_ass": {
+    "sulco_pele": {
+     "Pcen_mm": -48.7,
+     "Pdom_mm": -15.6,
+     "sulco_mm": 33.0,
+     "n_cen": 53,
+     "n_dom": 96,
+     "edge_p95": 1.74
+    },
+    "sulco_casaco": {
+     "Pcen_mm": -69.0,
+     "Pdom_mm": -14.9,
+     "sulco_mm": 54.2,
+     "n_cen": 55,
+     "n_dom": 63,
+     "edge_p95": 15.78
+    },
+    "sulco_dress": {
+     "Pcen_mm": -21.4,
+     "Pdom_mm": 13.6,
+     "sulco_mm": 35.0,
+     "n_cen": 41,
+     "n_dom": 40,
+     "edge_p95": 3.6
+    },
+    "costura": {
+     "pares": 2728,
+     "med_mm": 0.0,
+     "p90_mm": 0.0,
+     "max_mm": 0.0
+    },
+    "poke_pele": {
+     "n_near80": 609,
+     "poke_gt2mm": 63,
+     "signed_p95_near_mm": 28.4
+    },
+    "poke_dress": {
+     "n_near80": 556,
+     "poke_gt2mm": 52,
+     "signed_p95_near_mm": 4.6
+    },
+    "clearance_pele_casaco": {
+     "celulas_com_outer": 120,
+     "celulas_poke_gt2mm": 12,
+     "poke_max_mm": 327.3,
+     "poke_p95_mm": 158.4,
+     "gap_med_mm": 30.0,
+     "piores": [
+      [
+       -80,
+       0,
+       327.3
+      ],
+      [
+       -220,
+       40,
+       228.5
+      ],
+      [
+       180,
+       -40,
+       218.3
+      ],
+      [
+       100,
+       -100,
+       202.6
+      ],
+      [
+       200,
+       0,
+       184.1
+      ],
+      [
+       200,
+       -40,
+       162.3
+      ],
+      [
+       -220,
+       20,
+       158.2
+      ],
+      [
+       180,
+       0,
+       115.7
+      ]
+     ]
+    },
+    "clearance_dress_casaco": {
+     "celulas_com_outer": 127,
+     "celulas_poke_gt2mm": 35,
+     "poke_max_mm": 333.6,
+     "poke_p95_mm": 195.8,
+     "gap_med_mm": 4.0,
+     "piores": [
+      [
+       -80,
+       0,
+       333.6
+      ],
+      [
+       140,
+       -40,
+       244.2
+      ],
+      [
+       -220,
+       40,
+       236.7
+      ],
+      [
+       100,
+       -100,
+       219.9
+      ],
+      [
+       180,
+       -40,
+       218.6
+      ],
+      [
+       -240,
+       60,
+       206.3
+      ],
+      [
+       -220,
+       20,
+       197.8
+      ],
+      [
+       220,
+       0,
+       191.2
+      ]
+     ]
+    }
+   },
+   "disp_vs_base_mm": {
+    "ass": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 73.9,
+      "max": 215.3
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    },
+    "base": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 8.1,
+      "max": 42.6
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    },
+    "titjob": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 12.2,
+      "max": 45.6
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    }
+   }
+  },
+  "v11g": {
+   "params": {
+    "base": "v9a",
+    "alpha": 1.0,
+    "hem_fade": [
+     0.8,
+     0.92
+    ]
+   },
+   "sha256": "ab0c84a562befe3b1f07d46a6c46d2581a0e4fec505f2f1f30e10e56284d741a",
+   "prims": [
+    [
+     "body.010",
+     "casaco",
+     464,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     328,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     278,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     280,
+     0.86
+    ],
+    [
+     "body.010_hip_ass",
+     "casaco",
+     17,
+     1.0
+    ],
+    [
+     "body.010_torso",
+     "casaco",
+     293,
+     1.0
+    ],
+    [
+     "body.010_hip_ass_x_hip_ride",
+     "casaco",
+     10,
+     1.0
+    ],
+    [
+     "body.010_torso_x_hip_ass",
+     "casaco",
+     58,
+     1.0
+    ],
+    [
+     "body.010_torso_x_hip_ass_x_hip_ride",
+     "casaco",
+     34,
+     1.0
+    ]
+   ],
+   "n_casaco_alpha": 1762,
+   "dist_pele_mm": {
+    "med": 63.7,
+    "p90": 96.3,
+    "max": 111.3
+   },
+   "wL1_casaco": {
+    "antes_med": 0.485,
+    "depois_med": 0.036,
+    "depois_p90": 0.763
+   },
+   "metrics_ass": {
+    "sulco_pele": {
+     "Pcen_mm": -42.2,
+     "Pdom_mm": -20.8,
+     "sulco_mm": 21.5,
+     "n_cen": 53,
+     "n_dom": 96,
+     "edge_p95": 1.72
+    },
+    "sulco_casaco": {
+     "Pcen_mm": -68.8,
+     "Pdom_mm": 11.8,
+     "sulco_mm": 80.6,
+     "n_cen": 55,
+     "n_dom": 63,
+     "edge_p95": 16.41
+    },
+    "sulco_dress": {
+     "Pcen_mm": -22.0,
+     "Pdom_mm": 24.9,
+     "sulco_mm": 47.0,
+     "n_cen": 41,
+     "n_dom": 40,
+     "edge_p95": 3.66
+    },
+    "costura": {
+     "pares": 2728,
+     "med_mm": 0.0,
+     "p90_mm": 0.0,
+     "max_mm": 0.0
+    },
+    "poke_pele": {
+     "n_near80": 597,
+     "poke_gt2mm": 44,
+     "signed_p95_near_mm": 10.0
+    },
+    "poke_dress": {
+     "n_near80": 556,
+     "poke_gt2mm": 40,
+     "signed_p95_near_mm": 3.6
+    },
+    "clearance_pele_casaco": {
+     "celulas_com_outer": 118,
+     "celulas_poke_gt2mm": 10,
+     "poke_max_mm": 224.6,
+     "poke_p95_mm": 113.8,
+     "gap_med_mm": 32.6,
+     "piores": [
+      [
+       180,
+       -40,
+       224.6
+      ],
+      [
+       180,
+       -60,
+       213.1
+      ],
+      [
+       100,
+       -100,
+       206.1
+      ],
+      [
+       -220,
+       20,
+       199.7
+      ],
+      [
+       -120,
+       -80,
+       159.5
+      ],
+      [
+       200,
+       -40,
+       156.2
+      ],
+      [
+       80,
+       -120,
+       106.3
+      ],
+      [
+       60,
+       -120,
+       87.2
+      ]
+     ]
+    },
+    "clearance_dress_casaco": {
+     "celulas_com_outer": 121,
+     "celulas_poke_gt2mm": 33,
+     "poke_max_mm": 251.1,
+     "poke_p95_mm": 134.1,
+     "gap_med_mm": 4.5,
+     "piores": [
+      [
+       140,
+       -40,
+       251.1
+      ],
+      [
+       -220,
+       20,
+       241.9
+      ],
+      [
+       180,
+       -40,
+       225.9
+      ],
+      [
+       100,
+       -100,
+       223.5
+      ],
+      [
+       180,
+       -60,
+       216.5
+      ],
+      [
+       200,
+       -40,
+       182.0
+      ],
+      [
+       260,
+       -20,
+       134.1
+      ],
+      [
+       -280,
+       40,
+       133.7
+      ]
+     ]
+    }
+   },
+   "disp_vs_base_mm": {
+    "ass": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 70.0,
+      "max": 237.6
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    },
+    "base": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 8.1,
+      "max": 42.6
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    },
+    "titjob": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 12.2,
+      "max": 45.6
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    }
+   }
+  },
+  "v11e": {
+   "params": {
+    "base": "v10j",
+    "alpha": 1.0,
+    "hem_fade": [
+     0.8,
+     0.92
+    ]
+   },
+   "sha256": "092c356e3f7301621bcce395e8842b6119d24ef8eaff5c52e387b92c6922d25e",
+   "prims": [
+    [
+     "body.010",
+     "casaco",
+     464,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     328,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     278,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     280,
+     0.86
+    ],
+    [
+     "body.010_hip_ass",
+     "casaco",
+     17,
+     1.0
+    ],
+    [
+     "body.010_torso",
+     "casaco",
+     293,
+     1.0
+    ],
+    [
+     "body.010_hip_ass_x_hip_ride",
+     "casaco",
+     10,
+     1.0
+    ],
+    [
+     "body.010_torso_x_hip_ass",
+     "casaco",
+     58,
+     1.0
+    ],
+    [
+     "body.010_torso_x_hip_ass_x_hip_ride",
+     "casaco",
+     34,
+     1.0
+    ]
+   ],
+   "n_casaco_alpha": 1762,
+   "dist_pele_mm": {
+    "med": 63.7,
+    "p90": 96.3,
+    "max": 111.3
+   },
+   "wL1_casaco": {
+    "antes_med": 0.485,
+    "depois_med": 0.036,
+    "depois_p90": 0.763
+   },
+   "metrics_ass": {
+    "sulco_pele": {
+     "Pcen_mm": -42.2,
+     "Pdom_mm": -20.8,
+     "sulco_mm": 21.5,
+     "n_cen": 53,
+     "n_dom": 96,
+     "edge_p95": 1.72
+    },
+    "sulco_casaco": {
+     "Pcen_mm": -68.8,
+     "Pdom_mm": 123.2,
+     "sulco_mm": 192.0,
+     "n_cen": 55,
+     "n_dom": 63,
+     "edge_p95": 16.41
+    },
+    "sulco_dress": {
+     "Pcen_mm": -22.0,
+     "Pdom_mm": 64.8,
+     "sulco_mm": 86.9,
+     "n_cen": 41,
+     "n_dom": 40,
+     "edge_p95": 3.66
+    },
+    "costura": {
+     "pares": 2728,
+     "med_mm": 0.0,
+     "p90_mm": 0.0,
+     "max_mm": 0.0
+    },
+    "poke_pele": {
+     "n_near80": 581,
+     "poke_gt2mm": 58,
+     "signed_p95_near_mm": 32.2
+    },
+    "poke_dress": {
+     "n_near80": 556,
+     "poke_gt2mm": 73,
+     "signed_p95_near_mm": 9.0
+    },
+    "clearance_pele_casaco": {
+     "celulas_com_outer": 116,
+     "celulas_poke_gt2mm": 8,
+     "poke_max_mm": 229.8,
+     "poke_p95_mm": 81.5,
+     "gap_med_mm": 37.6,
+     "piores": [
+      [
+       180,
+       -40,
+       229.8
+      ],
+      [
+       100,
+       -100,
+       206.1
+      ],
+      [
+       180,
+       -60,
+       198.7
+      ],
+      [
+       -120,
+       -80,
+       159.5
+      ],
+      [
+       80,
+       -120,
+       106.3
+      ],
+      [
+       60,
+       -120,
+       87.2
+      ],
+      [
+       140,
+       -40,
+       79.5
+      ],
+      [
+       60,
+       -60,
+       2.2
+      ]
+     ]
+    },
+    "clearance_dress_casaco": {
+     "celulas_com_outer": 122,
+     "celulas_poke_gt2mm": 30,
+     "poke_max_mm": 251.4,
+     "poke_p95_mm": 25.3,
+     "gap_med_mm": 6.3,
+     "piores": [
+      [
+       140,
+       -40,
+       251.4
+      ],
+      [
+       180,
+       -40,
+       242.8
+      ],
+      [
+       100,
+       -100,
+       225.1
+      ],
+      [
+       180,
+       -60,
+       215.0
+      ],
+      [
+       60,
+       -120,
+       112.7
+      ],
+      [
+       -260,
+       -20,
+       101.8
+      ],
+      [
+       180,
+       -20,
+       25.9
+      ],
+      [
+       160,
+       -60,
+       14.2
+      ]
+     ]
+    }
+   },
+   "disp_vs_base_mm": {
+    "ass": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 55.9,
+      "max": 237.6
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    },
+    "base": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 8.1,
+      "max": 42.6
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    },
+    "titjob": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 12.2,
+      "max": 45.6
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    }
+   }
+  },
+  "v11f": {
+   "params": {
+    "base": "v8h",
+    "alpha": 1.0,
+    "hem_fade": [
+     0.8,
+     0.92
+    ],
+    "dress_alpha": 0.55
+   },
+   "sha256": "5c370a0bed6c3ccd4b8281c11b3b41e59407a513c486de804f6c6f4de47a9ed7",
+   "prims": [
+    [
+     "body.010",
+     "casaco",
+     464,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     328,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     278,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     280,
+     0.86
+    ],
+    [
+     "dress.001",
+     "dress",
+     96,
+     0.55
+    ],
+    [
+     "body.010_hip_ass",
+     "casaco",
+     17,
+     1.0
+    ],
+    [
+     "body.010_torso",
+     "casaco",
+     293,
+     1.0
+    ],
+    [
+     "body.010_hip_ass_x_hip_ride",
+     "casaco",
+     10,
+     1.0
+    ],
+    [
+     "body.010_torso_x_hip_ass",
+     "casaco",
+     58,
+     1.0
+    ],
+    [
+     "body.010_torso_x_hip_ass_x_hip_ride",
+     "casaco",
+     34,
+     1.0
+    ],
+    [
+     "dress.001_hip_ass",
+     "dress",
+     4,
+     0.55
+    ],
+    [
+     "dress.001_hip_ride",
+     "dress",
+     14,
+     0.55
+    ],
+    [
+     "dress.001_torso",
+     "dress",
+     307,
+     0.55
+    ],
+    [
+     "dress.001_torso",
+     "dress",
+     69,
+     0.55
+    ],
+    [
+     "dress.001_hip_ass_x_hip_ride",
+     "dress",
+     53,
+     0.55
+    ],
+    [
+     "dress.001_torso_x_hip_ass",
+     "dress",
+     37,
+     0.55
+    ],
+    [
+     "dress.001_torso_x_hip_ride",
+     "dress",
+     7,
+     0.55
+    ],
+    [
+     "dress.001_torso_x_hip_ass_x_hip_ride",
+     "dress",
+     134,
+     0.55
+    ]
+   ],
+   "n_casaco_alpha": 1762,
+   "dist_pele_mm": {
+    "med": 63.7,
+    "p90": 96.3,
+    "max": 111.3
+   },
+   "wL1_casaco": {
+    "antes_med": 0.485,
+    "depois_med": 0.036,
+    "depois_p90": 0.763
+   },
+   "metrics_ass": {
+    "sulco_pele": {
+     "Pcen_mm": -42.2,
+     "Pdom_mm": -20.8,
+     "sulco_mm": 21.5,
+     "n_cen": 53,
+     "n_dom": 96,
+     "edge_p95": 1.72
+    },
+    "sulco_casaco": {
+     "Pcen_mm": -63.6,
+     "Pdom_mm": -21.1,
+     "sulco_mm": 42.4,
+     "n_cen": 55,
+     "n_dom": 63,
+     "edge_p95": 15.66
+    },
+    "sulco_dress": {
+     "Pcen_mm": -39.1,
+     "Pdom_mm": -2.2,
+     "sulco_mm": 36.8,
+     "n_cen": 41,
+     "n_dom": 40,
+     "edge_p95": 3.75
+    },
+    "costura": {
+     "pares": 2728,
+     "med_mm": 0.0,
+     "p90_mm": 0.0,
+     "max_mm": 0.0
+    },
+    "poke_pele": {
+     "n_near80": 593,
+     "poke_gt2mm": 47,
+     "signed_p95_near_mm": 16.1
+    },
+    "poke_dress": {
+     "n_near80": 557,
+     "poke_gt2mm": 42,
+     "signed_p95_near_mm": 8.7
+    },
+    "clearance_pele_casaco": {
+     "celulas_com_outer": 118,
+     "celulas_poke_gt2mm": 10,
+     "poke_max_mm": 235.7,
+     "poke_p95_mm": 191.8,
+     "gap_med_mm": 32.6,
+     "piores": [
+      [
+       180,
+       -60,
+       235.7
+      ],
+      [
+       180,
+       -40,
+       218.9
+      ],
+      [
+       100,
+       -100,
+       217.3
+      ],
+      [
+       -100,
+       -60,
+       205.1
+      ],
+      [
+       80,
+       -100,
+       202.7
+      ],
+      [
+       200,
+       -40,
+       198.0
+      ],
+      [
+       -220,
+       20,
+       190.8
+      ],
+      [
+       80,
+       -120,
+       89.7
+      ]
+     ]
+    },
+    "clearance_dress_casaco": {
+     "celulas_com_outer": 126,
+     "celulas_poke_gt2mm": 21,
+     "poke_max_mm": 247.6,
+     "poke_p95_mm": 200.5,
+     "gap_med_mm": 5.9,
+     "piores": [
+      [
+       180,
+       -60,
+       247.6
+      ],
+      [
+       140,
+       -40,
+       243.9
+      ],
+      [
+       100,
+       -100,
+       229.7
+      ],
+      [
+       180,
+       -40,
+       221.4
+      ],
+      [
+       200,
+       -40,
+       220.2
+      ],
+      [
+       80,
+       -100,
+       205.9
+      ],
+      [
+       -220,
+       20,
+       205.7
+      ],
+      [
+       -280,
+       60,
+       184.6
+      ]
+     ]
+    }
+   },
+   "disp_vs_base_mm": {
+    "ass": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 75.7,
+      "max": 233.9
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 16.0,
+      "max": 128.3
+     }
+    },
+    "base": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 8.1,
+      "max": 42.6
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 3.0,
+      "max": 12.9
+     }
+    },
+    "titjob": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 12.2,
+      "max": 45.6
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 3.5,
+      "max": 17.7
+     }
+    }
+   }
+  },
+  "v11h": {
+   "params": {
+    "base": "v8h",
+    "alpha": 1.0,
+    "hem_fade": [
+     0.8,
+     0.92
+    ],
+    "center_fade": [
+     0.03,
+     0.07
+    ],
+    "xmax": [
+     0.19,
+     0.26
+    ],
+    "ytop": [
+     1.12,
+     1.2
+    ],
+    "side_constrained": true
+   },
+   "sha256": "cda86c66c58bbbc4ceb73cdded2eca03711af34d1e78f363cab96d7f3f766380",
+   "prims": [
+    [
+     "body.010",
+     "casaco",
+     229,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     256,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     230,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     232,
+     0.841
+    ],
+    [
+     "body.010_hip_ass",
+     "casaco",
+     9,
+     1.0
+    ],
+    [
+     "body.010_torso",
+     "casaco",
+     234,
+     1.0
+    ],
+    [
+     "body.010_hip_ass_x_hip_ride",
+     "casaco",
+     6,
+     1.0
+    ],
+    [
+     "body.010_torso_x_hip_ass",
+     "casaco",
+     51,
+     1.0
+    ],
+    [
+     "body.010_torso_x_hip_ass_x_hip_ride",
+     "casaco",
+     30,
+     1.0
+    ]
+   ],
+   "n_casaco_alpha": 1277,
+   "dist_pele_mm": {
+    "med": 69.2,
+    "p90": 92.4,
+    "max": 103.6
+   },
+   "wL1_casaco": {
+    "antes_med": 0.45,
+    "depois_med": 0.189,
+    "depois_p90": 0.898
+   },
+   "metrics_ass": {
+    "sulco_pele": {
+     "Pcen_mm": -42.2,
+     "Pdom_mm": -20.8,
+     "sulco_mm": 21.5,
+     "n_cen": 53,
+     "n_dom": 96,
+     "edge_p95": 1.72
+    },
+    "sulco_casaco": {
+     "Pcen_mm": -10.6,
+     "Pdom_mm": -21.1,
+     "sulco_mm": -10.6,
+     "n_cen": 55,
+     "n_dom": 63,
+     "edge_p95": 2.01
+    },
+    "sulco_dress": {
+     "Pcen_mm": -17.6,
+     "Pdom_mm": 8.3,
+     "sulco_mm": 25.9,
+     "n_cen": 41,
+     "n_dom": 40,
+     "edge_p95": 3.6
+    },
+    "costura": {
+     "pares": 2728,
+     "med_mm": 0.0,
+     "p90_mm": 0.0,
+     "max_mm": 0.0
+    },
+    "poke_pele": {
+     "n_near80": 619,
+     "poke_gt2mm": 59,
+     "signed_p95_near_mm": 16.3
+    },
+    "poke_dress": {
+     "n_near80": 557,
+     "poke_gt2mm": 34,
+     "signed_p95_near_mm": 4.0
+    },
+    "clearance_pele_casaco": {
+     "celulas_com_outer": 116,
+     "celulas_poke_gt2mm": 8,
+     "poke_max_mm": 208.9,
+     "poke_p95_mm": 33.5,
+     "gap_med_mm": 25.8,
+     "piores": [
+      [
+       60,
+       -60,
+       208.9
+      ],
+      [
+       80,
+       -60,
+       206.3
+      ],
+      [
+       -100,
+       -40,
+       181.2
+      ],
+      [
+       60,
+       -80,
+       138.4
+      ],
+      [
+       80,
+       -100,
+       128.7
+      ],
+      [
+       -80,
+       -60,
+       117.3
+      ],
+      [
+       80,
+       -80,
+       5.6
+      ],
+      [
+       100,
+       -120,
+       4.1
+      ]
+     ]
+    },
+    "clearance_dress_casaco": {
+     "celulas_com_outer": 119,
+     "celulas_poke_gt2mm": 10,
+     "poke_max_mm": 212.4,
+     "poke_p95_mm": 25.4,
+     "gap_med_mm": 10.9,
+     "piores": [
+      [
+       80,
+       -60,
+       212.4
+      ],
+      [
+       60,
+       -60,
+       198.8
+      ],
+      [
+       80,
+       -80,
+       154.4
+      ],
+      [
+       260,
+       -20,
+       146.4
+      ],
+      [
+       80,
+       -100,
+       138.8
+      ],
+      [
+       -280,
+       40,
+       108.3
+      ],
+      [
+       100,
+       -100,
+       16.2
+      ],
+      [
+       60,
+       -120,
+       10.0
+      ]
+     ]
+    }
+   },
+   "disp_vs_base_mm": {
+    "ass": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 28.6,
+      "max": 113.2
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    },
+    "base": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 3.4,
+      "max": 13.4
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    },
+    "titjob": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 5.7,
+      "max": 18.6
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    }
+   }
+  },
+  "v11i": {
+   "params": {
+    "base": "v8h",
+    "alpha": 1.0,
+    "hem_fade": null,
+    "center_fade": [
+     0.03,
+     0.07
+    ],
+    "xmax": [
+     0.19,
+     0.26
+    ],
+    "ytop": [
+     1.12,
+     1.2
+    ],
+    "side_constrained": true
+   },
+   "sha256": "b867c6b39bd95ca1c81b1e292c3aec2c19fdb79a7f987c9b98aa8185852edc3f",
+   "prims": [
+    [
+     "body.010",
+     "casaco",
+     229,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     256,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     230,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     232,
+     1.0
+    ],
+    [
+     "body.010_hip_ass",
+     "casaco",
+     9,
+     1.0
+    ],
+    [
+     "body.010_torso",
+     "casaco",
+     234,
+     1.0
+    ],
+    [
+     "body.010_hip_ass_x_hip_ride",
+     "casaco",
+     6,
+     1.0
+    ],
+    [
+     "body.010_torso_x_hip_ass",
+     "casaco",
+     51,
+     1.0
+    ],
+    [
+     "body.010_torso_x_hip_ass_x_hip_ride",
+     "casaco",
+     30,
+     1.0
+    ]
+   ],
+   "n_casaco_alpha": 1277,
+   "dist_pele_mm": {
+    "med": 69.2,
+    "p90": 92.4,
+    "max": 103.6
+   },
+   "wL1_casaco": {
+    "antes_med": 0.45,
+    "depois_med": 0.105,
+    "depois_p90": 0.876
+   },
+   "metrics_ass": {
+    "sulco_pele": {
+     "Pcen_mm": -42.2,
+     "Pdom_mm": -20.8,
+     "sulco_mm": 21.5,
+     "n_cen": 53,
+     "n_dom": 96,
+     "edge_p95": 1.72
+    },
+    "sulco_casaco": {
+     "Pcen_mm": -10.6,
+     "Pdom_mm": -21.1,
+     "sulco_mm": -10.6,
+     "n_cen": 55,
+     "n_dom": 63,
+     "edge_p95": 2.01
+    },
+    "sulco_dress": {
+     "Pcen_mm": -17.6,
+     "Pdom_mm": 8.3,
+     "sulco_mm": 25.9,
+     "n_cen": 41,
+     "n_dom": 40,
+     "edge_p95": 3.6
+    },
+    "costura": {
+     "pares": 2728,
+     "med_mm": 0.0,
+     "p90_mm": 0.0,
+     "max_mm": 0.0
+    },
+    "poke_pele": {
+     "n_near80": 611,
+     "poke_gt2mm": 87,
+     "signed_p95_near_mm": 38.5
+    },
+    "poke_dress": {
+     "n_near80": 557,
+     "poke_gt2mm": 23,
+     "signed_p95_near_mm": 0.9
+    },
+    "clearance_pele_casaco": {
+     "celulas_com_outer": 117,
+     "celulas_poke_gt2mm": 9,
+     "poke_max_mm": 282.7,
+     "poke_p95_mm": 119.6,
+     "gap_med_mm": 25.6,
+     "piores": [
+      [
+       200,
+       0,
+       282.7
+      ],
+      [
+       60,
+       -60,
+       208.9
+      ],
+      [
+       80,
+       -60,
+       206.3
+      ],
+      [
+       -100,
+       -40,
+       181.2
+      ],
+      [
+       60,
+       -80,
+       138.4
+      ],
+      [
+       80,
+       -100,
+       128.7
+      ],
+      [
+       -80,
+       -60,
+       117.3
+      ],
+      [
+       80,
+       -80,
+       5.6
+      ]
+     ]
+    },
+    "clearance_dress_casaco": {
+     "celulas_com_outer": 123,
+     "celulas_poke_gt2mm": 14,
+     "poke_max_mm": 279.3,
+     "poke_p95_mm": 153.6,
+     "gap_med_mm": 10.0,
+     "piores": [
+      [
+       220,
+       0,
+       279.3
+      ],
+      [
+       -240,
+       60,
+       274.3
+      ],
+      [
+       80,
+       -60,
+       212.4
+      ],
+      [
+       240,
+       20,
+       199.5
+      ],
+      [
+       60,
+       -60,
+       198.8
+      ],
+      [
+       -280,
+       80,
+       182.3
+      ],
+      [
+       80,
+       -80,
+       154.4
+      ],
+      [
+       260,
+       -20,
+       146.4
+      ]
+     ]
+    }
+   },
+   "disp_vs_base_mm": {
+    "ass": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 30.4,
+      "max": 201.7
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    },
+    "base": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 4.0,
+      "max": 13.4
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    },
+    "titjob": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 5.9,
+      "max": 30.2
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    }
+   }
+  },
+  "v11j": {
+   "params": {
+    "base": "v8h",
+    "alpha": 0.55,
+    "hem_fade": [
+     0.8,
+     0.92
+    ],
+    "center_fade": [
+     0.03,
+     0.07
+    ],
+    "xmax": [
+     0.19,
+     0.26
+    ],
+    "ytop": [
+     1.12,
+     1.2
+    ],
+    "side_constrained": true
+   },
+   "sha256": "464aab3839e2c0e897ad374dd283970ba02bf3bcb1707d0904cf1fdc8a6006c1",
+   "prims": [
+    [
+     "body.010",
+     "casaco",
+     229,
+     0.55
+    ],
+    [
+     "body.010",
+     "casaco",
+     256,
+     0.55
+    ],
+    [
+     "body.010",
+     "casaco",
+     230,
+     0.55
+    ],
+    [
+     "body.010",
+     "casaco",
+     232,
+     0.463
+    ],
+    [
+     "body.010_hip_ass",
+     "casaco",
+     9,
+     0.55
+    ],
+    [
+     "body.010_torso",
+     "casaco",
+     234,
+     0.55
+    ],
+    [
+     "body.010_hip_ass_x_hip_ride",
+     "casaco",
+     6,
+     0.55
+    ],
+    [
+     "body.010_torso_x_hip_ass",
+     "casaco",
+     51,
+     0.55
+    ],
+    [
+     "body.010_torso_x_hip_ass_x_hip_ride",
+     "casaco",
+     30,
+     0.55
+    ]
+   ],
+   "n_casaco_alpha": 1277,
+   "dist_pele_mm": {
+    "med": 69.2,
+    "p90": 92.4,
+    "max": 103.6
+   },
+   "wL1_casaco": {
+    "antes_med": 0.45,
+    "depois_med": 0.299,
+    "depois_p90": 0.925
+   },
+   "metrics_ass": {
+    "sulco_pele": {
+     "Pcen_mm": -42.2,
+     "Pdom_mm": -20.8,
+     "sulco_mm": 21.5,
+     "n_cen": 53,
+     "n_dom": 96,
+     "edge_p95": 1.72
+    },
+    "sulco_casaco": {
+     "Pcen_mm": -10.6,
+     "Pdom_mm": -5.7,
+     "sulco_mm": 4.9,
+     "n_cen": 55,
+     "n_dom": 63,
+     "edge_p95": 1.94
+    },
+    "sulco_dress": {
+     "Pcen_mm": -17.6,
+     "Pdom_mm": 8.3,
+     "sulco_mm": 25.9,
+     "n_cen": 41,
+     "n_dom": 40,
+     "edge_p95": 3.6
+    },
+    "costura": {
+     "pares": 2728,
+     "med_mm": 0.0,
+     "p90_mm": 0.0,
+     "max_mm": 0.0
+    },
+    "poke_pele": {
+     "n_near80": 596,
+     "poke_gt2mm": 58,
+     "signed_p95_near_mm": 17.7
+    },
+    "poke_dress": {
+     "n_near80": 557,
+     "poke_gt2mm": 18,
+     "signed_p95_near_mm": 0.8
+    },
+    "clearance_pele_casaco": {
+     "celulas_com_outer": 117,
+     "celulas_poke_gt2mm": 8,
+     "poke_max_mm": 208.9,
+     "poke_p95_mm": 119.6,
+     "gap_med_mm": 25.1,
+     "piores": [
+      [
+       60,
+       -60,
+       208.9
+      ],
+      [
+       80,
+       -60,
+       206.3
+      ],
+      [
+       180,
+       -60,
+       190.2
+      ],
+      [
+       -100,
+       -40,
+       181.2
+      ],
+      [
+       60,
+       -80,
+       138.4
+      ],
+      [
+       80,
+       -100,
+       128.7
+      ],
+      [
+       -80,
+       -60,
+       117.3
+      ],
+      [
+       80,
+       -80,
+       5.6
+      ]
+     ]
+    },
+    "clearance_dress_casaco": {
+     "celulas_com_outer": 117,
+     "celulas_poke_gt2mm": 12,
+     "poke_max_mm": 212.4,
+     "poke_p95_mm": 114.3,
+     "gap_med_mm": 9.9,
+     "piores": [
+      [
+       80,
+       -60,
+       212.4
+      ],
+      [
+       60,
+       -60,
+       198.8
+      ],
+      [
+       180,
+       -60,
+       192.2
+      ],
+      [
+       80,
+       -80,
+       154.4
+      ],
+      [
+       80,
+       -100,
+       138.8
+      ],
+      [
+       260,
+       -20,
+       124.9
+      ],
+      [
+       -280,
+       40,
+       111.7
+      ],
+      [
+       100,
+       -100,
+       13.3
+      ]
+     ]
+    }
+   },
+   "disp_vs_base_mm": {
+    "ass": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 15.3,
+      "max": 61.9
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    },
+    "base": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 1.9,
+      "max": 7.2
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    },
+    "titjob": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 3.1,
+      "max": 10.1
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    }
+   }
+  },
+  "v11k": {
+   "params": {
+    "base": "v8i",
+    "alpha": 1.0,
+    "hem_fade": [
+     0.8,
+     0.92
+    ],
+    "center_fade": [
+     0.03,
+     0.07
+    ],
+    "xmax": [
+     0.19,
+     0.26
+    ],
+    "ytop": [
+     1.12,
+     1.2
+    ],
+    "side_constrained": true
+   },
+   "sha256": "b9995137b98cd41c71368e059c6d25e70c2b30b40b743b171b022611ac04cbd4",
+   "prims": [
+    [
+     "body.010",
+     "casaco",
+     229,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     256,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     230,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     232,
+     0.841
+    ],
+    [
+     "body.010_hip_ass",
+     "casaco",
+     9,
+     1.0
+    ],
+    [
+     "body.010_torso",
+     "casaco",
+     234,
+     1.0
+    ],
+    [
+     "body.010_hip_ass_x_hip_ride",
+     "casaco",
+     6,
+     1.0
+    ],
+    [
+     "body.010_torso_x_hip_ass",
+     "casaco",
+     51,
+     1.0
+    ],
+    [
+     "body.010_torso_x_hip_ass_x_hip_ride",
+     "casaco",
+     30,
+     1.0
+    ]
+   ],
+   "n_casaco_alpha": 1277,
+   "dist_pele_mm": {
+    "med": 69.2,
+    "p90": 92.4,
+    "max": 103.6
+   },
+   "wL1_casaco": {
+    "antes_med": 0.45,
+    "depois_med": 0.189,
+    "depois_p90": 0.898
+   },
+   "metrics_ass": {
+    "sulco_pele": {
+     "Pcen_mm": -48.7,
+     "Pdom_mm": -15.6,
+     "sulco_mm": 33.0,
+     "n_cen": 53,
+     "n_dom": 96,
+     "edge_p95": 1.74
+    },
+    "sulco_casaco": {
+     "Pcen_mm": -14.4,
+     "Pdom_mm": -14.9,
+     "sulco_mm": -0.5,
+     "n_cen": 55,
+     "n_dom": 63,
+     "edge_p95": 2.07
+    },
+    "sulco_dress": {
+     "Pcen_mm": -21.4,
+     "Pdom_mm": 13.6,
+     "sulco_mm": 35.0,
+     "n_cen": 41,
+     "n_dom": 40,
+     "edge_p95": 3.6
+    },
+    "costura": {
+     "pares": 2728,
+     "med_mm": 0.0,
+     "p90_mm": 0.0,
+     "max_mm": 0.0
+    },
+    "poke_pele": {
+     "n_near80": 651,
+     "poke_gt2mm": 70,
+     "signed_p95_near_mm": 27.0
+    },
+    "poke_dress": {
+     "n_near80": 557,
+     "poke_gt2mm": 30,
+     "signed_p95_near_mm": 3.1
+    },
+    "clearance_pele_casaco": {
+     "celulas_com_outer": 120,
+     "celulas_poke_gt2mm": 12,
+     "poke_max_mm": 189.6,
+     "poke_p95_mm": 137.7,
+     "gap_med_mm": 24.8,
+     "piores": [
+      [
+       60,
+       -60,
+       189.6
+      ],
+      [
+       200,
+       0,
+       184.1
+      ],
+      [
+       80,
+       -60,
+       183.9
+      ],
+      [
+       -80,
+       -40,
+       163.3
+      ],
+      [
+       -100,
+       -40,
+       155.7
+      ],
+      [
+       60,
+       -80,
+       147.8
+      ],
+      [
+       80,
+       -100,
+       137.1
+      ],
+      [
+       -80,
+       -60,
+       126.2
+      ]
+     ]
+    },
+    "clearance_dress_casaco": {
+     "celulas_com_outer": 126,
+     "celulas_poke_gt2mm": 15,
+     "poke_max_mm": 214.9,
+     "poke_p95_mm": 156.9,
+     "gap_med_mm": 9.9,
+     "piores": [
+      [
+       60,
+       -40,
+       214.9
+      ],
+      [
+       -240,
+       60,
+       206.3
+      ],
+      [
+       220,
+       0,
+       191.2
+      ],
+      [
+       80,
+       -60,
+       189.9
+      ],
+      [
+       60,
+       -60,
+       179.6
+      ],
+      [
+       240,
+       20,
+       160.3
+      ],
+      [
+       80,
+       -80,
+       160.1
+      ],
+      [
+       80,
+       -100,
+       147.1
+      ]
+     ]
+    }
+   },
+   "disp_vs_base_mm": {
+    "ass": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 28.6,
+      "max": 105.2
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    },
+    "base": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 3.4,
+      "max": 13.4
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    },
+    "titjob": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 5.7,
+      "max": 18.6
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    }
+   }
+  },
+  "v11l": {
+   "params": {
+    "base": "v9a",
+    "alpha": 1.0,
+    "hem_fade": [
+     0.8,
+     0.92
+    ],
+    "center_fade": [
+     0.03,
+     0.07
+    ],
+    "xmax": [
+     0.19,
+     0.26
+    ],
+    "ytop": [
+     1.12,
+     1.2
+    ],
+    "side_constrained": true
+   },
+   "sha256": "180120c6ff78c527850a04bc25f98f2c930a4fb3fd73478629fbe74761ef631a",
+   "prims": [
+    [
+     "body.010",
+     "casaco",
+     229,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     256,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     230,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     232,
+     0.841
+    ],
+    [
+     "body.010_hip_ass",
+     "casaco",
+     9,
+     1.0
+    ],
+    [
+     "body.010_torso",
+     "casaco",
+     234,
+     1.0
+    ],
+    [
+     "body.010_hip_ass_x_hip_ride",
+     "casaco",
+     6,
+     1.0
+    ],
+    [
+     "body.010_torso_x_hip_ass",
+     "casaco",
+     51,
+     1.0
+    ],
+    [
+     "body.010_torso_x_hip_ass_x_hip_ride",
+     "casaco",
+     30,
+     1.0
+    ]
+   ],
+   "n_casaco_alpha": 1277,
+   "dist_pele_mm": {
+    "med": 69.2,
+    "p90": 92.4,
+    "max": 103.6
+   },
+   "wL1_casaco": {
+    "antes_med": 0.45,
+    "depois_med": 0.189,
+    "depois_p90": 0.898
+   },
+   "metrics_ass": {
+    "sulco_pele": {
+     "Pcen_mm": -42.2,
+     "Pdom_mm": -20.8,
+     "sulco_mm": 21.5,
+     "n_cen": 53,
+     "n_dom": 96,
+     "edge_p95": 1.72
+    },
+    "sulco_casaco": {
+     "Pcen_mm": -14.1,
+     "Pdom_mm": 11.8,
+     "sulco_mm": 25.9,
+     "n_cen": 55,
+     "n_dom": 63,
+     "edge_p95": 2.3
+    },
+    "sulco_dress": {
+     "Pcen_mm": -22.0,
+     "Pdom_mm": 24.9,
+     "sulco_mm": 47.0,
+     "n_cen": 41,
+     "n_dom": 40,
+     "edge_p95": 3.66
+    },
+    "costura": {
+     "pares": 2728,
+     "med_mm": 0.0,
+     "p90_mm": 0.0,
+     "max_mm": 0.0
+    },
+    "poke_pele": {
+     "n_near80": 614,
+     "poke_gt2mm": 59,
+     "signed_p95_near_mm": 16.3
+    },
+    "poke_dress": {
+     "n_near80": 557,
+     "poke_gt2mm": 29,
+     "signed_p95_near_mm": 2.0
+    },
+    "clearance_pele_casaco": {
+     "celulas_com_outer": 116,
+     "celulas_poke_gt2mm": 7,
+     "poke_max_mm": 209.9,
+     "poke_p95_mm": 42.0,
+     "gap_med_mm": 26.2,
+     "piores": [
+      [
+       60,
+       -60,
+       209.9
+      ],
+      [
+       80,
+       -60,
+       206.9
+      ],
+      [
+       -100,
+       -40,
+       184.3
+      ],
+      [
+       60,
+       -80,
+       151.2
+      ],
+      [
+       80,
+       -100,
+       139.2
+      ],
+      [
+       -80,
+       -60,
+       130.0
+      ],
+      [
+       80,
+       -80,
+       12.7
+      ],
+      [
+       20,
+       -60,
+       1.0
+      ]
+     ]
+    },
+    "clearance_dress_casaco": {
+     "celulas_com_outer": 123,
+     "celulas_poke_gt2mm": 13,
+     "poke_max_mm": 212.9,
+     "poke_p95_mm": 90.6,
+     "gap_med_mm": 10.0,
+     "piores": [
+      [
+       80,
+       -60,
+       212.9
+      ],
+      [
+       60,
+       -60,
+       199.8
+      ],
+      [
+       80,
+       -80,
+       161.4
+      ],
+      [
+       80,
+       -100,
+       149.4
+      ],
+      [
+       260,
+       -20,
+       134.1
+      ],
+      [
+       -280,
+       40,
+       133.7
+      ],
+      [
+       -240,
+       -20,
+       98.9
+      ],
+      [
+       100,
+       -100,
+       15.7
+      ]
+     ]
+    }
+   },
+   "disp_vs_base_mm": {
+    "ass": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 26.6,
+      "max": 108.0
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    },
+    "base": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 3.4,
+      "max": 13.4
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    },
+    "titjob": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 5.7,
+      "max": 18.6
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    }
+   }
+  },
+  "v11m": {
+   "params": {
+    "base": "v10j",
+    "alpha": 1.0,
+    "hem_fade": [
+     0.8,
+     0.92
+    ],
+    "center_fade": [
+     0.03,
+     0.07
+    ],
+    "xmax": [
+     0.19,
+     0.26
+    ],
+    "ytop": [
+     1.12,
+     1.2
+    ],
+    "side_constrained": true
+   },
+   "sha256": "f4f1ad250bc9725f024ad64d51c93857ed3defae836773c1b65d54509093e66e",
+   "prims": [
+    [
+     "body.010",
+     "casaco",
+     229,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     256,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     230,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     232,
+     0.841
+    ],
+    [
+     "body.010_hip_ass",
+     "casaco",
+     9,
+     1.0
+    ],
+    [
+     "body.010_torso",
+     "casaco",
+     234,
+     1.0
+    ],
+    [
+     "body.010_hip_ass_x_hip_ride",
+     "casaco",
+     6,
+     1.0
+    ],
+    [
+     "body.010_torso_x_hip_ass",
+     "casaco",
+     51,
+     1.0
+    ],
+    [
+     "body.010_torso_x_hip_ass_x_hip_ride",
+     "casaco",
+     30,
+     1.0
+    ]
+   ],
+   "n_casaco_alpha": 1277,
+   "dist_pele_mm": {
+    "med": 69.2,
+    "p90": 92.4,
+    "max": 103.6
+   },
+   "wL1_casaco": {
+    "antes_med": 0.45,
+    "depois_med": 0.189,
+    "depois_p90": 0.898
+   },
+   "metrics_ass": {
+    "sulco_pele": {
+     "Pcen_mm": -42.2,
+     "Pdom_mm": -20.8,
+     "sulco_mm": 21.5,
+     "n_cen": 53,
+     "n_dom": 96,
+     "edge_p95": 1.72
+    },
+    "sulco_casaco": {
+     "Pcen_mm": -14.1,
+     "Pdom_mm": 123.2,
+     "sulco_mm": 137.3,
+     "n_cen": 55,
+     "n_dom": 63,
+     "edge_p95": 2.93
+    },
+    "sulco_dress": {
+     "Pcen_mm": -22.0,
+     "Pdom_mm": 64.8,
+     "sulco_mm": 86.9,
+     "n_cen": 41,
+     "n_dom": 40,
+     "edge_p95": 3.66
+    },
+    "costura": {
+     "pares": 2728,
+     "med_mm": 0.0,
+     "p90_mm": 0.0,
+     "max_mm": 0.0
+    },
+    "poke_pele": {
+     "n_near80": 578,
+     "poke_gt2mm": 65,
+     "signed_p95_near_mm": 15.9
+    },
+    "poke_dress": {
+     "n_near80": 557,
+     "poke_gt2mm": 19,
+     "signed_p95_near_mm": 1.2
+    },
+    "clearance_pele_casaco": {
+     "celulas_com_outer": 116,
+     "celulas_poke_gt2mm": 7,
+     "poke_max_mm": 209.9,
+     "poke_p95_mm": 42.0,
+     "gap_med_mm": 27.8,
+     "piores": [
+      [
+       60,
+       -60,
+       209.9
+      ],
+      [
+       80,
+       -60,
+       206.9
+      ],
+      [
+       -100,
+       -40,
+       184.3
+      ],
+      [
+       60,
+       -80,
+       151.2
+      ],
+      [
+       80,
+       -100,
+       139.2
+      ],
+      [
+       -80,
+       -60,
+       130.0
+      ],
+      [
+       80,
+       -80,
+       12.7
+      ],
+      [
+       20,
+       -60,
+       1.0
+      ]
+     ]
+    },
+    "clearance_dress_casaco": {
+     "celulas_com_outer": 119,
+     "celulas_poke_gt2mm": 11,
+     "poke_max_mm": 212.9,
+     "poke_p95_mm": 12.5,
+     "gap_med_mm": 8.7,
+     "piores": [
+      [
+       80,
+       -60,
+       212.9
+      ],
+      [
+       60,
+       -60,
+       199.8
+      ],
+      [
+       80,
+       -80,
+       161.5
+      ],
+      [
+       80,
+       -100,
+       149.7
+      ],
+      [
+       -260,
+       -20,
+       101.8
+      ],
+      [
+       60,
+       -120,
+       12.8
+      ],
+      [
+       180,
+       -20,
+       12.5
+      ],
+      [
+       100,
+       -100,
+       12.0
+      ]
+     ]
+    }
+   },
+   "disp_vs_base_mm": {
+    "ass": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 22.3,
+      "max": 101.5
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    },
+    "base": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 3.4,
+      "max": 13.4
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    },
+    "titjob": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 5.7,
+      "max": 18.6
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    }
+   }
+  },
+  "v11n": {
+   "params": {
+    "base": "v8h",
+    "alpha": 1.0,
+    "hem_fade": [
+     0.8,
+     0.92
+    ],
+    "center_fade": null,
+    "xmax": [
+     0.19,
+     0.26
+    ],
+    "ytop": [
+     1.12,
+     1.2
+    ],
+    "side_constrained": true
+   },
+   "sha256": "341417b2a4930e9da4e95e4e4ab536331763edb177ff768b44862f9cec60c70a",
+   "prims": [
+    [
+     "body.010",
+     "casaco",
+     272,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     322,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     270,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     260,
+     0.847
+    ],
+    [
+     "body.010_hip_ass",
+     "casaco",
+     17,
+     1.0
+    ],
+    [
+     "body.010_torso",
+     "casaco",
+     245,
+     1.0
+    ],
+    [
+     "body.010_hip_ass_x_hip_ride",
+     "casaco",
+     10,
+     1.0
+    ],
+    [
+     "body.010_torso_x_hip_ass",
+     "casaco",
+     58,
+     1.0
+    ],
+    [
+     "body.010_torso_x_hip_ass_x_hip_ride",
+     "casaco",
+     34,
+     1.0
+    ]
+   ],
+   "n_casaco_alpha": 1488,
+   "dist_pele_mm": {
+    "med": 70.6,
+    "p90": 97.2,
+    "max": 111.3
+   },
+   "wL1_casaco": {
+    "antes_med": 0.447,
+    "depois_med": 0.134,
+    "depois_p90": 0.86
+   },
+   "metrics_ass": {
+    "sulco_pele": {
+     "Pcen_mm": -42.2,
+     "Pdom_mm": -20.8,
+     "sulco_mm": 21.5,
+     "n_cen": 53,
+     "n_dom": 96,
+     "edge_p95": 1.72
+    },
+    "sulco_casaco": {
+     "Pcen_mm": -63.6,
+     "Pdom_mm": -21.1,
+     "sulco_mm": 42.4,
+     "n_cen": 55,
+     "n_dom": 63,
+     "edge_p95": 2.07
+    },
+    "sulco_dress": {
+     "Pcen_mm": -17.6,
+     "Pdom_mm": 8.3,
+     "sulco_mm": 25.9,
+     "n_cen": 41,
+     "n_dom": 40,
+     "edge_p95": 3.6
+    },
+    "costura": {
+     "pares": 2728,
+     "med_mm": 0.0,
+     "p90_mm": 0.0,
+     "max_mm": 0.0
+    },
+    "poke_pele": {
+     "n_near80": 587,
+     "poke_gt2mm": 42,
+     "signed_p95_near_mm": 12.9
+    },
+    "poke_dress": {
+     "n_near80": 557,
+     "poke_gt2mm": 20,
+     "signed_p95_near_mm": -0.6
+    },
+    "clearance_pele_casaco": {
+     "celulas_com_outer": 108,
+     "celulas_poke_gt2mm": 8,
+     "poke_max_mm": 252.1,
+     "poke_p95_mm": 127.0,
+     "gap_med_mm": 27.1,
+     "piores": [
+      [
+       -100,
+       -40,
+       252.1
+      ],
+      [
+       100,
+       -100,
+       217.3
+      ],
+      [
+       -100,
+       -60,
+       207.1
+      ],
+      [
+       80,
+       -100,
+       206.2
+      ],
+      [
+       80,
+       -120,
+       135.1
+      ],
+      [
+       -80,
+       -80,
+       134.1
+      ],
+      [
+       80,
+       -80,
+       113.7
+      ],
+      [
+       60,
+       -120,
+       92.6
+      ]
+     ]
+    },
+    "clearance_dress_casaco": {
+     "celulas_com_outer": 120,
+     "celulas_poke_gt2mm": 12,
+     "poke_max_mm": 262.5,
+     "poke_p95_mm": 121.1,
+     "gap_med_mm": 9.0,
+     "piores": [
+      [
+       80,
+       -80,
+       262.5
+      ],
+      [
+       100,
+       -100,
+       234.7
+      ],
+      [
+       80,
+       -100,
+       216.3
+      ],
+      [
+       -80,
+       -80,
+       163.5
+      ],
+      [
+       260,
+       -20,
+       146.4
+      ],
+      [
+       -100,
+       -60,
+       145.5
+      ],
+      [
+       60,
+       -120,
+       119.8
+      ],
+      [
+       -280,
+       40,
+       108.3
+      ]
+     ]
+    }
+   },
+   "disp_vs_base_mm": {
+    "ass": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 46.3,
+      "max": 123.8
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    },
+    "base": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 4.2,
+      "max": 13.4
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    },
+    "titjob": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 8.2,
+      "max": 28.1
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    }
+   }
+  },
+  "v11o": {
+   "params": {
+    "base": "v8h",
+    "alpha": 1.0,
+    "dress_alpha": 0.55,
+    "hem_fade": [
+     0.8,
+     0.92
+    ],
+    "center_fade": [
+     0.03,
+     0.07
+    ],
+    "xmax": [
+     0.19,
+     0.26
+    ],
+    "ytop": [
+     1.12,
+     1.2
+    ],
+    "side_constrained": true
+   },
+   "sha256": "b9b3a73ee09954791bbee0a9800ca7685364e225d6f782201ff1bdcaa1a64b2b",
+   "prims": [
+    [
+     "body.010",
+     "casaco",
+     229,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     256,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     230,
+     1.0
+    ],
+    [
+     "body.010",
+     "casaco",
+     232,
+     0.841
+    ],
+    [
+     "dress.001",
+     "dress",
+     65,
+     0.55
+    ],
+    [
+     "body.010_hip_ass",
+     "casaco",
+     9,
+     1.0
+    ],
+    [
+     "body.010_torso",
+     "casaco",
+     234,
+     1.0
+    ],
+    [
+     "body.010_hip_ass_x_hip_ride",
+     "casaco",
+     6,
+     1.0
+    ],
+    [
+     "body.010_torso_x_hip_ass",
+     "casaco",
+     51,
+     1.0
+    ],
+    [
+     "body.010_torso_x_hip_ass_x_hip_ride",
+     "casaco",
+     30,
+     1.0
+    ],
+    [
+     "dress.001_hip_ass",
+     "dress",
+     1,
+     0.151
+    ],
+    [
+     "dress.001_hip_ride",
+     "dress",
+     14,
+     0.55
+    ],
+    [
+     "dress.001_torso",
+     "dress",
+     174,
+     0.55
+    ],
+    [
+     "dress.001_torso",
+     "dress",
+     39,
+     0.535
+    ],
+    [
+     "dress.001_hip_ass_x_hip_ride",
+     "dress",
+     42,
+     0.55
+    ],
+    [
+     "dress.001_torso_x_hip_ass",
+     "dress",
+     36,
+     0.55
+    ],
+    [
+     "dress.001_torso_x_hip_ride",
+     "dress",
+     7,
+     0.525
+    ],
+    [
+     "dress.001_torso_x_hip_ass_x_hip_ride",
+     "dress",
+     117,
+     0.55
+    ]
+   ],
+   "n_casaco_alpha": 1277,
+   "dist_pele_mm": {
+    "med": 69.2,
+    "p90": 92.4,
+    "max": 103.6
+   },
+   "wL1_casaco": {
+    "antes_med": 0.45,
+    "depois_med": 0.189,
+    "depois_p90": 0.898
+   },
+   "metrics_ass": {
+    "sulco_pele": {
+     "Pcen_mm": -42.2,
+     "Pdom_mm": -20.8,
+     "sulco_mm": 21.5,
+     "n_cen": 53,
+     "n_dom": 96,
+     "edge_p95": 1.72
+    },
+    "sulco_casaco": {
+     "Pcen_mm": -10.6,
+     "Pdom_mm": -21.1,
+     "sulco_mm": -10.6,
+     "n_cen": 55,
+     "n_dom": 63,
+     "edge_p95": 2.01
+    },
+    "sulco_dress": {
+     "Pcen_mm": -17.6,
+     "Pdom_mm": -2.2,
+     "sulco_mm": 15.4,
+     "n_cen": 41,
+     "n_dom": 40,
+     "edge_p95": 3.6
+    },
+    "costura": {
+     "pares": 2728,
+     "med_mm": 0.0,
+     "p90_mm": 0.0,
+     "max_mm": 0.0
+    },
+    "poke_pele": {
+     "n_near80": 619,
+     "poke_gt2mm": 59,
+     "signed_p95_near_mm": 16.3
+    },
+    "poke_dress": {
+     "n_near80": 557,
+     "poke_gt2mm": 35,
+     "signed_p95_near_mm": 3.8
+    },
+    "clearance_pele_casaco": {
+     "celulas_com_outer": 116,
+     "celulas_poke_gt2mm": 8,
+     "poke_max_mm": 208.9,
+     "poke_p95_mm": 33.5,
+     "gap_med_mm": 25.8,
+     "piores": [
+      [
+       60,
+       -60,
+       208.9
+      ],
+      [
+       80,
+       -60,
+       206.3
+      ],
+      [
+       -100,
+       -40,
+       181.2
+      ],
+      [
+       60,
+       -80,
+       138.4
+      ],
+      [
+       80,
+       -100,
+       128.7
+      ],
+      [
+       -80,
+       -60,
+       117.3
+      ],
+      [
+       80,
+       -80,
+       5.6
+      ],
+      [
+       100,
+       -120,
+       4.1
+      ]
+     ]
+    },
+    "clearance_dress_casaco": {
+     "celulas_com_outer": 123,
+     "celulas_poke_gt2mm": 8,
+     "poke_max_mm": 212.1,
+     "poke_p95_mm": 6.7,
+     "gap_med_mm": 12.6,
+     "piores": [
+      [
+       80,
+       -60,
+       212.1
+      ],
+      [
+       60,
+       -60,
+       198.8
+      ],
+      [
+       80,
+       -80,
+       153.8
+      ],
+      [
+       80,
+       -100,
+       138.0
+      ],
+      [
+       100,
+       -100,
+       13.6
+      ],
+      [
+       60,
+       -120,
+       10.0
+      ],
+      [
+       -120,
+       -20,
+       7.2
+      ],
+      [
+       -160,
+       -80,
+       2.2
+      ]
+     ]
+    }
+   },
+   "disp_vs_base_mm": {
+    "ass": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 28.6,
+      "max": 113.2
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 9.5,
+      "max": 46.8
+     }
+    },
+    "base": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 3.4,
+      "max": 13.4
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 1.3,
+      "max": 13.0
+     }
+    },
+    "titjob": {
+     "pele": {
+      "med": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "casaco": {
+      "med": 0.0,
+      "p95": 5.7,
+      "max": 18.6
+     },
+     "dress": {
+      "med": 0.0,
+      "p95": 2.0,
+      "max": 11.2
+     }
+    }
+   }
+  }
+ }
+}

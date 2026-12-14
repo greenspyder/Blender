@@ -1,0 +1,342 @@
+{
+	"clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+	"diag_pele_v11h_hidden": [
+		"body_010",
+		"dress_001",
+		"panties_001",
+		"body_010_breast_l",
+		"body_010_breast_r",
+		"body_010_hip_ass",
+		"body_010_torso",
+		"body_010_breast_l_x_torso",
+		"body_010_breast_r_x_torso",
+		"body_010_hip_ass_x_hip_ride",
+		"body_010_torso_x_hip_ass",
+		"body_010_torso_x_hip_ass_x_hip_ride",
+		"dress_001_hip_ass",
+		"dress_001_hip_ride",
+		"dress_001_torso",
+		"dress_001_breast_l_x_torso",
+		"dress_001_breast_r_x_torso",
+		"dress_001_hip_ass_x_hip_ride",
+		"dress_001_torso_x_hip_ass",
+		"dress_001_torso_x_hip_ride",
+		"dress_001_torso_x_hip_ass_x_hip_ride"
+	],
+	"v11h": {
+		"ass": {
+			"applied_dict": 931,
+			"comroupa_hidden": [],
+			"dict_dir": "/home/hatch/workspace/scratch/panties-pele-v11-2026-12-14/proj/dicts_v11h",
+			"semroupa_hidden": [
+				"dress_001",
+				"panties_001",
+				"dress_001_hip_ass",
+				"dress_001_hip_ride",
+				"dress_001_torso",
+				"dress_001_breast_l_x_torso",
+				"dress_001_breast_r_x_torso",
+				"dress_001_hip_ass_x_hip_ride",
+				"dress_001_torso_x_hip_ass",
+				"dress_001_torso_x_hip_ride",
+				"dress_001_torso_x_hip_ass_x_hip_ride"
+			],
+			"weights": {
+				"corr_breast_titjob_l": 0.0,
+				"corr_breast_titjob_r": 0.0890175648886284,
+				"corr_hip_flex_ass": 0.999941831214893,
+				"corr_hip_flex_ride": 0.000120662197137147,
+				"corr_torso_titjob": 0.00596971400384394
+			}
+		},
+		"base": {
+			"applied_dict": 931,
+			"comroupa_hidden": [],
+			"dict_dir": "/home/hatch/workspace/scratch/panties-pele-v11-2026-12-14/proj/dicts_v11h",
+			"semroupa_hidden": [
+				"dress_001",
+				"panties_001",
+				"dress_001_hip_ass",
+				"dress_001_hip_ride",
+				"dress_001_torso",
+				"dress_001_breast_l_x_torso",
+				"dress_001_breast_r_x_torso",
+				"dress_001_hip_ass_x_hip_ride",
+				"dress_001_torso_x_hip_ass",
+				"dress_001_torso_x_hip_ride",
+				"dress_001_torso_x_hip_ass_x_hip_ride"
+			],
+			"weights": {
+				"corr_breast_titjob_l": 0.0122465974271826,
+				"corr_breast_titjob_r": 0.0077735715922671,
+				"corr_hip_flex_ass": 0.000471541495195044,
+				"corr_hip_flex_ride": 0.0,
+				"corr_torso_titjob": 0.0
+			}
+		},
+		"titjob": {
+			"applied_dict": 931,
+			"comroupa_hidden": [],
+			"dict_dir": "/home/hatch/workspace/scratch/panties-pele-v11-2026-12-14/proj/dicts_v11h",
+			"semroupa_hidden": [
+				"dress_001",
+				"panties_001",
+				"dress_001_hip_ass",
+				"dress_001_hip_ride",
+				"dress_001_torso",
+				"dress_001_breast_l_x_torso",
+				"dress_001_breast_r_x_torso",
+				"dress_001_hip_ass_x_hip_ride",
+				"dress_001_torso_x_hip_ass",
+				"dress_001_torso_x_hip_ride",
+				"dress_001_torso_x_hip_ass_x_hip_ride"
+			],
+			"weights": {
+				"corr_breast_titjob_l": 0.466198087542573,
+				"corr_breast_titjob_r": 0.279216496207177,
+				"corr_hip_flex_ass": 0.199996854585707,
+				"corr_hip_flex_ride": 0.0,
+				"corr_torso_titjob": 0.681555605290381
+			}
+		}
+	},
+	"v11i": {
+		"ass": {
+			"applied_dict": 931,
+			"comroupa_hidden": [],
+			"dict_dir": "/home/hatch/workspace/scratch/panties-pele-v11-2026-12-14/proj/dicts_v11i",
+			"semroupa_hidden": [
+				"dress_001",
+				"panties_001",
+				"dress_001_hip_ass",
+				"dress_001_hip_ride",
+				"dress_001_torso",
+				"dress_001_breast_l_x_torso",
+				"dress_001_breast_r_x_torso",
+				"dress_001_hip_ass_x_hip_ride",
+				"dress_001_torso_x_hip_ass",
+				"dress_001_torso_x_hip_ride",
+				"dress_001_torso_x_hip_ass_x_hip_ride"
+			],
+			"weights": {
+				"corr_breast_titjob_l": 0.0,
+				"corr_breast_titjob_r": 0.0890175648886284,
+				"corr_hip_flex_ass": 0.999941831214893,
+				"corr_hip_flex_ride": 0.000120662197137147,
+				"corr_torso_titjob": 0.00596971400384394
+			}
+		}
+	},
+	"v11j": {
+		"ass": {
+			"applied_dict": 931,
+			"comroupa_hidden": [],
+			"dict_dir": "/home/hatch/workspace/scratch/panties-pele-v11-2026-12-14/proj/dicts_v11j",
+			"semroupa_hidden": [
+				"dress_001",
+				"panties_001",
+				"dress_001_hip_ass",
+				"dress_001_hip_ride",
+				"dress_001_torso",
+				"dress_001_breast_l_x_torso",
+				"dress_001_breast_r_x_torso",
+				"dress_001_hip_ass_x_hip_ride",
+				"dress_001_torso_x_hip_ass",
+				"dress_001_torso_x_hip_ride",
+				"dress_001_torso_x_hip_ass_x_hip_ride"
+			],
+			"weights": {
+				"corr_breast_titjob_l": 0.0,
+				"corr_breast_titjob_r": 0.0890175648886284,
+				"corr_hip_flex_ass": 0.999941831214893,
+				"corr_hip_flex_ride": 0.000120662197137147,
+				"corr_torso_titjob": 0.00596971400384394
+			}
+		}
+	},
+	"v11k": {
+		"ass": {
+			"applied_dict": 931,
+			"comroupa_hidden": [],
+			"dict_dir": "/home/hatch/workspace/scratch/panties-pele-v11-2026-12-14/proj/dicts_v11k",
+			"semroupa_hidden": [
+				"dress_001",
+				"panties_001",
+				"dress_001_hip_ass",
+				"dress_001_hip_ride",
+				"dress_001_torso",
+				"dress_001_breast_l_x_torso",
+				"dress_001_breast_r_x_torso",
+				"dress_001_hip_ass_x_hip_ride",
+				"dress_001_torso_x_hip_ass",
+				"dress_001_torso_x_hip_ride",
+				"dress_001_torso_x_hip_ass_x_hip_ride"
+			],
+			"weights": {
+				"corr_breast_titjob_l": 0.0,
+				"corr_breast_titjob_r": 0.0890175648886284,
+				"corr_hip_flex_ass": 0.999941831214893,
+				"corr_hip_flex_ride": 0.000120662197137147,
+				"corr_torso_titjob": 0.00596971400384394
+			}
+		}
+	},
+	"v11l": {
+		"ass": {
+			"applied_dict": 931,
+			"comroupa_hidden": [],
+			"dict_dir": "/home/hatch/workspace/scratch/panties-pele-v11-2026-12-14/proj/dicts_v11l",
+			"semroupa_hidden": [
+				"dress_001",
+				"panties_001",
+				"dress_001_hip_ass",
+				"dress_001_hip_ride",
+				"dress_001_torso",
+				"dress_001_breast_l_x_torso",
+				"dress_001_breast_r_x_torso",
+				"dress_001_hip_ass_x_hip_ride",
+				"dress_001_torso_x_hip_ass",
+				"dress_001_torso_x_hip_ride",
+				"dress_001_torso_x_hip_ass_x_hip_ride"
+			],
+			"weights": {
+				"corr_breast_titjob_l": 0.0,
+				"corr_breast_titjob_r": 0.0890175648886284,
+				"corr_hip_flex_ass": 0.999941831214893,
+				"corr_hip_flex_ride": 0.000120662197137147,
+				"corr_torso_titjob": 0.00596971400384394
+			}
+		}
+	},
+	"v11m": {
+		"ass": {
+			"applied_dict": 931,
+			"comroupa_hidden": [],
+			"dict_dir": "/home/hatch/workspace/scratch/panties-pele-v11-2026-12-14/proj/dicts_v11m",
+			"semroupa_hidden": [
+				"dress_001",
+				"panties_001",
+				"dress_001_hip_ass",
+				"dress_001_hip_ride",
+				"dress_001_torso",
+				"dress_001_breast_l_x_torso",
+				"dress_001_breast_r_x_torso",
+				"dress_001_hip_ass_x_hip_ride",
+				"dress_001_torso_x_hip_ass",
+				"dress_001_torso_x_hip_ride",
+				"dress_001_torso_x_hip_ass_x_hip_ride"
+			],
+			"weights": {
+				"corr_breast_titjob_l": 0.0,
+				"corr_breast_titjob_r": 0.0890175648886284,
+				"corr_hip_flex_ass": 0.999941831214893,
+				"corr_hip_flex_ride": 0.000120662197137147,
+				"corr_torso_titjob": 0.00596971400384394
+			}
+		},
+		"base": {
+			"applied_dict": 931,
+			"comroupa_hidden": [],
+			"dict_dir": "/home/hatch/workspace/scratch/panties-pele-v11-2026-12-14/proj/dicts_v11m",
+			"semroupa_hidden": [
+				"dress_001",
+				"panties_001",
+				"dress_001_hip_ass",
+				"dress_001_hip_ride",
+				"dress_001_torso",
+				"dress_001_breast_l_x_torso",
+				"dress_001_breast_r_x_torso",
+				"dress_001_hip_ass_x_hip_ride",
+				"dress_001_torso_x_hip_ass",
+				"dress_001_torso_x_hip_ride",
+				"dress_001_torso_x_hip_ass_x_hip_ride"
+			],
+			"weights": {
+				"corr_breast_titjob_l": 0.0122465974271826,
+				"corr_breast_titjob_r": 0.0077735715922671,
+				"corr_hip_flex_ass": 0.000471541495195044,
+				"corr_hip_flex_ride": 0.0,
+				"corr_torso_titjob": 0.0
+			}
+		},
+		"titjob": {
+			"applied_dict": 931,
+			"comroupa_hidden": [],
+			"dict_dir": "/home/hatch/workspace/scratch/panties-pele-v11-2026-12-14/proj/dicts_v11m",
+			"semroupa_hidden": [
+				"dress_001",
+				"panties_001",
+				"dress_001_hip_ass",
+				"dress_001_hip_ride",
+				"dress_001_torso",
+				"dress_001_breast_l_x_torso",
+				"dress_001_breast_r_x_torso",
+				"dress_001_hip_ass_x_hip_ride",
+				"dress_001_torso_x_hip_ass",
+				"dress_001_torso_x_hip_ride",
+				"dress_001_torso_x_hip_ass_x_hip_ride"
+			],
+			"weights": {
+				"corr_breast_titjob_l": 0.466198087542573,
+				"corr_breast_titjob_r": 0.279216496207177,
+				"corr_hip_flex_ass": 0.199996854585707,
+				"corr_hip_flex_ride": 0.0,
+				"corr_torso_titjob": 0.681555605290381
+			}
+		}
+	},
+	"v11n": {
+		"ass": {
+			"applied_dict": 931,
+			"comroupa_hidden": [],
+			"dict_dir": "/home/hatch/workspace/scratch/panties-pele-v11-2026-12-14/proj/dicts_v11n",
+			"semroupa_hidden": [
+				"dress_001",
+				"panties_001",
+				"dress_001_hip_ass",
+				"dress_001_hip_ride",
+				"dress_001_torso",
+				"dress_001_breast_l_x_torso",
+				"dress_001_breast_r_x_torso",
+				"dress_001_hip_ass_x_hip_ride",
+				"dress_001_torso_x_hip_ass",
+				"dress_001_torso_x_hip_ride",
+				"dress_001_torso_x_hip_ass_x_hip_ride"
+			],
+			"weights": {
+				"corr_breast_titjob_l": 0.0,
+				"corr_breast_titjob_r": 0.0890175648886284,
+				"corr_hip_flex_ass": 0.999941831214893,
+				"corr_hip_flex_ride": 0.000120662197137147,
+				"corr_torso_titjob": 0.00596971400384394
+			}
+		}
+	},
+	"v11o": {
+		"ass": {
+			"applied_dict": 931,
+			"comroupa_hidden": [],
+			"dict_dir": "/home/hatch/workspace/scratch/panties-pele-v11-2026-12-14/proj/dicts_v11o",
+			"semroupa_hidden": [
+				"dress_001",
+				"panties_001",
+				"dress_001_hip_ass",
+				"dress_001_hip_ride",
+				"dress_001_torso",
+				"dress_001_breast_l_x_torso",
+				"dress_001_breast_r_x_torso",
+				"dress_001_hip_ass_x_hip_ride",
+				"dress_001_torso_x_hip_ass",
+				"dress_001_torso_x_hip_ride",
+				"dress_001_torso_x_hip_ass_x_hip_ride"
+			],
+			"weights": {
+				"corr_breast_titjob_l": 0.0,
+				"corr_breast_titjob_r": 0.0890175648886284,
+				"corr_hip_flex_ass": 0.999941831214893,
+				"corr_hip_flex_ride": 0.000120662197137147,
+				"corr_torso_titjob": 0.00596971400384394
+			}
+		}
+	}
+}
