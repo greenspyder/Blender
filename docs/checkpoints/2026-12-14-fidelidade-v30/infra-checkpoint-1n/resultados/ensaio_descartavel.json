@@ -1,0 +1,77 @@
+{
+ "folha": {
+  "estado": "SIMULADA_NAO_DECISAO",
+  "decidido_por": "NINGUEM - simulacao 1n",
+  "D1_repo": "(a) repo do jogo se D6 ok",
+  "D2_branch": "(b) branch nova infra",
+  "D3_executor": "(b) agente infra dedicado janela exclusiva",
+  "D4_push": "(a) commit local, push apos varredura pos-integracao",
+  "D5_pythonpath": "(a) <repo>/tools mesmo movimento, nunca dois vivos + origem",
+  "D6_gdignore_export": "(a) .gdignore vazio + conferir PCK; (c) exclude tools/* so se vazar",
+  "D7_gerador_verificador": "(a) tools/gerar_frente.py + tools/verificar_inventario.py",
+  "baseline_pre": "1m (dirs 801, adocao 45, marcador v3 2/2 desde 1l)"
+ },
+ "casos": [
+  {
+   "caso": "folha_simulada_completa_nao_decisao",
+   "passou": true,
+   "detalhe": "SIMULADA_NAO_DECISAO"
+  },
+  {
+   "caso": "inventario_sha_autenticidade_sem_deriva",
+   "passou": true,
+   "detalhe": "b66a8b67ae089ccb0dd6d920142c33e60d05bd09eb9f04fc0ce2293ad41d46c2"
+  },
+  {
+   "caso": "fontes_reais_13_13_sem_deriva",
+   "passou": true,
+   "detalhe": "13"
+  },
+  {
+   "caso": "nascimento_atual_exit0",
+   "passou": true,
+   "detalhe": "exit=0 ocd/scratch/frente-descartavel-1n\",\n \"front_id\": \"frente-descartavel-1n\",\n \"tipo\": \"infra\",\n \"arquivos\": [\n  \"BRIEF.json\",\n  \"front.json\",\n  \"scripts/passo_fontes.py\"\n ],\n \"validacao_estrita\": \"ok\",\n \"proximo\": \"editar front.json com as etapas reais; python3 -m checkpoint_frentes plan . && run .\"\n}\n "
+  },
+  {
+   "caso": "nascimento_marcador_v3",
+   "passou": true,
+   "detalhe": "gerar_frente/3 (1g identidade-origem)"
+  },
+  {
+   "caso": "nascimento_sem_fork_biblioteca",
+   "passou": true,
+   "detalhe": "sem checkpoint_frentes/ na frente"
+  },
+  {
+   "caso": "nascimento_validar_estrito_ok",
+   "passou": true,
+   "detalhe": "exit=0 ok=True avisos=[]"
+  },
+  {
+   "caso": "plan_exit0_deterministico_2x",
+   "passou": true,
+   "detalhe": "exit=0 bytes=697"
+  },
+  {
+   "caso": "origem_importada_e_scratch_atual",
+   "passou": true,
+   "detalhe": "/home/hatch/workspace/scratch/infra-checkpoint-frentes-2026-12-14/checkpoint_frentes/ckpt.py"
+  },
+  {
+   "caso": "tmp_removido",
+   "passou": true,
+   "detalhe": "/tmp/ensaio1n-r3gbqocd"
+  }
+ ],
+ "ok": 10,
+ "total": 10,
+ "duracao_s": 9.859,
+ "nao_provado": [
+  "export/PCK real Godot e .gdignore no editor (D6)",
+  "repo/branch/push reais (D1/D2/D4)",
+  "troca do texto do kit (D5 texto)",
+  "varredura pos-integracao"
+ ],
+ "herdado_1m_22_22": "nascimento pos-troca, sombreamento PYTHONPATH dois sentidos, script direto ancora sys.path[0], fnmatch export, commit unico, rollback revert",
+ "nota": "biblioteca/verificador nao copiados/forkados/montados; tmp removido"
+}

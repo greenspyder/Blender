@@ -1,0 +1,98 @@
+{
+ "fontes": {
+  "BRIEF.json": {
+   "sha256": "da89e155b7aa818c2d09aed0a3cb61abd10bebf9e33c58f09541f87984e8c7ce",
+   "bytes": 1656
+  },
+  "../infra-checkpoint-auditoria-1m-2026-12-14/RELATORIO.md": {
+   "sha256": "cbb48d342e0c9ca7723146d331912836d00c5b0b667a4c739337dcb0ce65c646",
+   "bytes": 10244
+  },
+  "../infra-checkpoint-auditoria-1m-2026-12-14/MANIFESTO.json": {
+   "sha256": "6e16d8ce986f0a5d53e4e7b644f76f40094c4436d449bbe7bf48b02280131c04",
+   "bytes": 1593
+  },
+  "../infra-checkpoint-auditoria-1m-2026-12-14/out/brief_decisao_atualizado.md": {
+   "sha256": "521b86e4774711efc06fb6f1aa303132854f1bd412577e64acd993f1ade2261c",
+   "bytes": 6982
+  },
+  "../infra-checkpoint-auditoria-1m-2026-12-14/RECEITA_COMMIT_FUTURO.md": {
+   "sha256": "4c7f18c826d6dd3a178da06f4ceea72be7b8626e20e449e2b46834c6d419fc9c",
+   "bytes": 8437
+  },
+  "../infra-checkpoint-inventario-v3-2026-12-14/scripts/verificar_inventario.py": {
+   "sha256": "356c423db90454eae319d6e2cc43f8c82c43a77f753f0cceaf7e89d7b25841a3",
+   "bytes": 14450
+  },
+  "../infra-checkpoint-kit-v3-adocao-2026-12-14/pacote-simulado/PACOTE_DESTINO.json": {
+   "sha256": "b66a8b67ae089ccb0dd6d920142c33e60d05bd09eb9f04fc0ce2293ad41d46c2",
+   "bytes": 4727
+  },
+  "../infra-checkpoint-kit-v3-adocao-2026-12-14/pacote-simulado/ORIGEM.json": {
+   "sha256": "8d0caa0d6dd1728a7117437c930097de4774d97af27cf0b923c4dfd77438fc9f",
+   "bytes": 1814
+  },
+  "../infra-checkpoint-kit-v3-adocao-2026-12-14/pacote-simulado/SNIPPET_GITIGNORE.txt": {
+   "sha256": "69a3b168d9627bd2cd8633fb60e00cb7dd0d729e0a32d6efa4915932d5295c34",
+   "bytes": 327
+  },
+  "../infra-checkpoint-identidade-origem-2026-12-14/scripts/gerar_frente_v3.py": {
+   "sha256": "36b951e9ab4d28d90ec429b7a1e674ba6bb91276906d66ee9b975228dec8ffed",
+   "bytes": 27333
+  }
+ },
+ "problemas": [],
+ "manifesto_1m": {
+  "entradas": 15,
+  "ok": 15,
+  "problemas": []
+ },
+ "pacote": {
+  "arquivos_pacote": 12,
+  "snippet": 1,
+  "itens_commit": 13,
+  "bytes_pacote": 66631,
+  "bytes_snippet": 327,
+  "itens": 13,
+  "destinos": [
+   "tools/checkpoint_frentes/.gdignore",
+   "tools/checkpoint_frentes/ORIGEM.json",
+   "tools/checkpoint_frentes/README.md",
+   "tools/checkpoint_frentes/__init__.py",
+   "tools/checkpoint_frentes/__main__.py",
+   "tools/checkpoint_frentes/ckpt.py",
+   "tools/checkpoint_frentes/templates/front-corpo.json",
+   "tools/checkpoint_frentes/templates/front-infra.json",
+   "tools/checkpoint_frentes/templates/registro_exemplo.py",
+   "tools/checkpoint_frentes/testes/caos.py",
+   "tools/checkpoint_frentes/testes/caos_worker.py",
+   "tools/checkpoint_frentes/testes/test_ckpt.py",
+   ".gitignore (colar snippet)"
+  ]
+ },
+ "baseline_1m": {
+  "dirs": 801,
+  "adocao_valida": 45,
+  "sem_checkpoint": 756,
+  "validador_v3": "45/45",
+  "formatos": {
+   "legado": 8,
+   "schema": 33,
+   "ausente": 4
+  },
+  "geradores": {
+   "v3": 21,
+   "v2": 4,
+   "sem_campo": 20
+  },
+  "marcador_v3_adocoes_novas_desde_1l": "2/2 (15/15 janelas)",
+  "saude": {
+   "done": 23,
+   "em_andamento": 22,
+   "manuais_pendentes": 40
+  },
+  "ensaio_descartavel": "22/22 (nascimento pos-troca, sombreamento PYTHONPATH, fnmatch export)",
+  "rollback": "git revert (3 commits, historico preservado)",
+  "aviso": "objetivo BRIEF!=params em perna-titjob-prioridade-2026-12-14 persiste (dono corrige)"
+ }
+}
