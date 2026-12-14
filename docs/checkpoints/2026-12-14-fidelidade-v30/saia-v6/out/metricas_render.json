@@ -1,0 +1,331 @@
+{
+ "clause": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "ride": {
+  "semroupa_front": {
+   "v5b_x_v6a": {
+    "max_local": 0.0,
+    "arg": [
+     0,
+     0
+    ]
+   },
+   "v5b_x_v6b": {
+    "max_local": 0.0,
+    "arg": [
+     0,
+     0
+    ]
+   }
+  },
+  "semroupa_side": {
+   "v5b_x_v6a": {
+    "max_local": 0.0,
+    "arg": [
+     0,
+     0
+    ]
+   },
+   "v5b_x_v6b": {
+    "max_local": 0.0,
+    "arg": [
+     0,
+     0
+    ]
+   }
+  },
+  "comroupa_hip_front": {
+   "v5b_x_v6a": {
+    "max_local": 0.3527,
+    "arg": [
+     492,
+     357
+    ]
+   },
+   "v5b_x_v6b": {
+    "max_local": 0.8392,
+    "arg": [
+     658,
+     546
+    ]
+   }
+  },
+  "comroupa_hip_side": {
+   "v5b_x_v6a": {
+    "max_local": 0.5009,
+    "arg": [
+     0,
+     352
+    ]
+   },
+   "v5b_x_v6b": {
+    "max_local": 0.8392,
+    "arg": [
+     334,
+     816
+    ]
+   }
+  },
+  "comroupa_hip_back34": {
+   "v5b_x_v6a": {
+    "max_local": 0.51,
+    "arg": [
+     463,
+     290
+    ]
+   },
+   "v5b_x_v6b": {
+    "max_local": 0.8392,
+    "arg": [
+     529,
+     766
+    ]
+   }
+  }
+ },
+ "boner": {
+  "semroupa_front": {
+   "v5b_x_v6a": {
+    "max_local": 0.0,
+    "arg": [
+     0,
+     0
+    ]
+   },
+   "v5b_x_v6b": {
+    "max_local": 0.0,
+    "arg": [
+     0,
+     0
+    ]
+   }
+  },
+  "semroupa_side": {
+   "v5b_x_v6a": {
+    "max_local": 0.0,
+    "arg": [
+     0,
+     0
+    ]
+   },
+   "v5b_x_v6b": {
+    "max_local": 0.0,
+    "arg": [
+     0,
+     0
+    ]
+   }
+  },
+  "comroupa_hip_front": {
+   "v5b_x_v6a": {
+    "max_local": 0.1434,
+    "arg": [
+     520,
+     326
+    ]
+   },
+   "v5b_x_v6b": {
+    "max_local": 0.8392,
+    "arg": [
+     609,
+     696
+    ]
+   }
+  },
+  "comroupa_hip_side": {
+   "v5b_x_v6a": {
+    "max_local": 0.5865,
+    "arg": [
+     10,
+     334
+    ]
+   },
+   "v5b_x_v6b": {
+    "max_local": 0.8392,
+    "arg": [
+     343,
+     776
+    ]
+   }
+  },
+  "comroupa_hip_back34": {
+   "v5b_x_v6a": {
+    "max_local": 0.588,
+    "arg": [
+     455,
+     289
+    ]
+   },
+   "v5b_x_v6b": {
+    "max_local": 0.8392,
+    "arg": [
+     478,
+     773
+    ]
+   }
+  }
+ },
+ "amazon": {
+  "semroupa_front": {
+   "v5b_x_v6a": {
+    "max_local": 0.0,
+    "arg": [
+     0,
+     0
+    ]
+   },
+   "v5b_x_v6b": {
+    "max_local": 0.0,
+    "arg": [
+     0,
+     0
+    ]
+   }
+  },
+  "semroupa_side": {
+   "v5b_x_v6a": {
+    "max_local": 0.0,
+    "arg": [
+     0,
+     0
+    ]
+   },
+   "v5b_x_v6b": {
+    "max_local": 0.0,
+    "arg": [
+     0,
+     0
+    ]
+   }
+  },
+  "comroupa_hip_front": {
+   "v5b_x_v6a": {
+    "max_local": 0.0,
+    "arg": [
+     0,
+     0
+    ]
+   },
+   "v5b_x_v6b": {
+    "max_local": 0.8392,
+    "arg": [
+     701,
+     644
+    ]
+   }
+  },
+  "comroupa_hip_side": {
+   "v5b_x_v6a": {
+    "max_local": 0.0,
+    "arg": [
+     0,
+     0
+    ]
+   },
+   "v5b_x_v6b": {
+    "max_local": 0.8392,
+    "arg": [
+     613,
+     927
+    ]
+   }
+  },
+  "comroupa_hip_back34": {
+   "v5b_x_v6a": {
+    "max_local": 0.0,
+    "arg": [
+     0,
+     0
+    ]
+   },
+   "v5b_x_v6b": {
+    "max_local": 0.8392,
+    "arg": [
+     84,
+     902
+    ]
+   }
+  }
+ },
+ "base": {
+  "semroupa_front": {
+   "v5b_x_v6a": {
+    "max_local": 0.0,
+    "arg": [
+     0,
+     0
+    ]
+   },
+   "v5b_x_v6b": {
+    "max_local": 0.0,
+    "arg": [
+     0,
+     0
+    ]
+   }
+  },
+  "semroupa_side": {
+   "v5b_x_v6a": {
+    "max_local": 0.0,
+    "arg": [
+     0,
+     0
+    ]
+   },
+   "v5b_x_v6b": {
+    "max_local": 0.0,
+    "arg": [
+     0,
+     0
+    ]
+   }
+  },
+  "comroupa_hip_front": {
+   "v5b_x_v6a": {
+    "max_local": 0.0,
+    "arg": [
+     0,
+     0
+    ]
+   },
+   "v5b_x_v6b": {
+    "max_local": 0.5626,
+    "arg": [
+     2,
+     910
+    ]
+   }
+  },
+  "comroupa_hip_side": {
+   "v5b_x_v6a": {
+    "max_local": 0.0,
+    "arg": [
+     0,
+     0
+    ]
+   },
+   "v5b_x_v6b": {
+    "max_local": 0.1797,
+    "arg": [
+     566,
+     943
+    ]
+   }
+  },
+  "comroupa_hip_back34": {
+   "v5b_x_v6a": {
+    "max_local": 0.0,
+    "arg": [
+     0,
+     0
+    ]
+   },
+   "v5b_x_v6b": {
+    "max_local": 0.4949,
+    "arg": [
+     42,
+     906
+    ]
+   }
+  }
+ }
+}
