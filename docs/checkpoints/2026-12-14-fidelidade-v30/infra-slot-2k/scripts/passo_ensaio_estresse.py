@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""04: ensaio deterministico + estresse/fuzz semeado do avaliador.
+Invariante: GO/GO_CONDICIONAL so com todo roster contado e sem motivos;
+parser nunca levanta excecao com lixo."""
+import json, random, string, sys
+from pathlib import Path
+BASE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(BASE))
+import ensaio_ack, ensaio_deriva
+from ack_gate import GATE_SHA256, avaliar, parse_ack
+
+ensaio = ensaio_ack.rodar()
+deriva = ensaio_deriva.rodar()
+(BASE / "resultados").mkdir(exist_ok=True)
+(BASE / "resultados/deriva.json").write_text(
+    json.dumps(deriva, indent=1, ensure_ascii=False) + "\n")
+print("deriva", deriva["total_casos"], "casos", deriva["sha256_canonico"])
+(BASE / "resultados").mkdir(exist_ok=True)
+(BASE / "resultados/ensaio.json").write_text(
+    json.dumps(ensaio, indent=1, ensure_ascii=False) + "\n")
+
+rng = random.Random(20261214)
+ACK2G = f"ack-gate 2g {GATE_SHA256}"
+textos = [ACK2G, "sem-render", "ack-gate", f"ack-gate 2g {'0'*64}",
+          "ok", "", None, 42, f"`{ACK2G}`", "ack-gate\u00a02g " + GATE_SHA256,
+          ACK2G.upper(), " " + ACK2G, "ack-gate\t2g\t" + GATE_SHA256]
+rodadas, go, nogo, violacoes = 5000, 0, 0, 0
+for _ in range(rodadas):
+    n = rng.randint(0, 8)
+    roster = [{"front_id": f"f{i}", "capaz_render": rng.choice([True, False, None])}
+              for i in range(n)]
+    if n and rng.random() < 0.5:
+        # metade das rodadas: quorum valido (exercita o caminho GO)
+        acks = [{"front_id": f"f{i}",
+                 "texto": ACK2G if i == 0 else rng.choice([ACK2G, "sem-render"]),
+                 "t_s": rng.choice([0.0, 10.0, 120.0])} for i in range(n)]
+    else:
+        acks = [{"front_id": rng.choice([f"f{i}" for i in range(n)] + ["zz"])
+                 if n else "zz",
+                 "texto": rng.choice(textos),
+                 "t_s": rng.choice([0.0, 10.0, 120.0, 120.1, 999.0, -1.0, float("nan"), float("inf")])}
+                for _ in range(rng.randint(0, 12))]
+    # 1/10: dono externo/container (2j) + identidade/numeros (2k)
+    if rng.random() < 0.1:
+        d = avaliar(rng.choice([roster, 42, "lixo", [{"front_id": []}],
+                                [{"front_id": " A B "}]]),
+                    rng.choice([acks, 42, None,
+                                [{"front_id": [], "texto": ACK2G, "t_s": 1}],
+                                [{"front_id": "f0", "texto": ACK2G,
+                                  "t_s": 10**400}]]),
+                    dono_id=rng.choice(["f0", "externo", None, [], "Aé"]),
+                    excecoes_obediencia=rng.choice([(), [[]], 42, ["A B"]]),
+                    janela_s=rng.choice([120.0, "120", 10**400]))
+    else:
+        d = avaliar(roster, acks, dono_id="f0" if n else None)
+    if d["decisao"] == "NO-GO":
+        nogo += 1
+    else:
+        go += 1
+        if (d["motivos"] or d["ack_contados"] != d["roster_total"]
+                or d["roster_total"] == 0 or d["faltantes"]
+                or (d["dono_id"] is not None and not d["dono_ok"])):
+            violacoes += 1
+    assert d["cordao_ligado"] is False and d["mortos"] == 0
+lixo = 20000
+for _ in range(lixo):
+    s = "".join(rng.choice(string.printable) for _ in range(rng.randint(0, 80)))
+    p = parse_ack(s)
+    assert p["tipo"] in ("ack-gate", "ack-gate-condicional", "sem-render",
+                         "invalido")
+    if p["tipo"] == "ack-gate":
+        assert s.strip().split()[-1].lower() == GATE_SHA256
+doc = {"rodadas_avaliador": rodadas, "go_ou_condicional": go, "nogo": nogo,
+       "violacoes_invariante_go": violacoes, "fuzz_parser_entradas": lixo,
+       "seed": 20261214, "cordao_ligado": False, "mortos": 0}
+(BASE / "resultados/estresse.json").write_text(
+    json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
+print("ensaio", ensaio["total"], "cenarios", ensaio["decisoes"],
+      ensaio["sha256_canonico"])
+print("estresse", doc)
+sys.exit(0 if violacoes == 0 else 1)

@@ -1,0 +1,57 @@
+{
+ "fontes": {
+  "infra-render-slot-ack-2j-2026-12-14/RELATORIO.md": {
+   "sha256": "2f6a464d04ef81e398a741ea64afe07336ad813794b97fd3c91f4c0463d125fb",
+   "esperado": "2f6a464d04ef81e398a741ea64afe07336ad813794b97fd3c91f4c0463d125fb",
+   "confere": true
+  },
+  "infra-render-slot-ack-2j-2026-12-14/PACOTE_RODADA_ACK.md": {
+   "sha256": "f3d50d113dc173de6c1436d696a1d7624f820659f08754dbd980d264f2a47d84",
+   "esperado": "f3d50d113dc173de6c1436d696a1d7624f820659f08754dbd980d264f2a47d84",
+   "confere": true
+  },
+  "infra-render-slot-ack-2j-2026-12-14/MANIFESTO.json": {
+   "sha256": "f51a6fc3c45db730bcfdaa7045202d26978b16922d8ae4f69f2c179193d8c3f5",
+   "esperado": "f51a6fc3c45db730bcfdaa7045202d26978b16922d8ae4f69f2c179193d8c3f5",
+   "confere": true
+  },
+  "infra-render-slot-ack-2j-2026-12-14/resultados/auditoria.json": {
+   "sha256": "3196beb20789cd1a248e58331469321716656b5e15c1b4c7bae9a6dbd9b7b51e",
+   "esperado": "3196beb20789cd1a248e58331469321716656b5e15c1b4c7bae9a6dbd9b7b51e",
+   "confere": true
+  },
+  "infra-render-slot-rollback-fencing-2g-2026-12-14/gate_cliente.py": {
+   "sha256": "3a8ec17d8042a02cad6be35bd4b833f0265aee656ecffb741bf3a033b9f8c4e9",
+   "esperado": "3a8ec17d8042a02cad6be35bd4b833f0265aee656ecffb741bf3a033b9f8c4e9",
+   "confere": true
+  },
+  "infra-render-slot-adocao-2e-2026-12-14/gate_cliente.py": {
+   "sha256": "13238b4c8dd59f3fb32d82f95f61826a730e89191b0ab968cade96580cd93858",
+   "esperado": "13238b4c8dd59f3fb32d82f95f61826a730e89191b0ab968cade96580cd93858",
+   "confere": true
+  },
+  "BRIEF.json": {
+   "sha256": "d10d01c595e6956f5605ee14f46d06cce0343dbcda8419f00f0c09ff044c75ab"
+  }
+ },
+ "todas_conferem": true,
+ "herdado_2j": {
+  "testes": "50/50",
+  "ensaio_cenarios": 14,
+  "deriva_casos": 52,
+  "estresse_rodadas": 5000,
+  "fuzz_parser": 20000,
+  "auditoria_vivas": 15,
+  "capacidade": "9 provavel + 6 possivel",
+  "adocao_gate_2g": "0/15",
+  "store_real": "inexistente",
+  "cordao": "NO-GO"
+ },
+ "fontes_web": [
+  "https://learn.programmingline.com/learn/system-design/system-design-consensus-membership-and-split-brain-prevention",
+  "https://preproom.ai/guides-html/stale-leader.html",
+  "http://topicspectrum.com/research/Articles/research-below-the-radar-attacks/read/01_parser-differentials.html",
+  "https://cmagic.dev/lessons/safe-parsing",
+  "https://nhimg.org/faq/what-breaks-when-an-application-parses-the-same-input-differently-at-each-layer/"
+ ]
+}
