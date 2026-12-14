@@ -1,0 +1,271 @@
+{
+ "receita": "bind/juntas v19 oposicao CMC + flip anatomico (autoravel, sem warp opaco)",
+ "frame": "f=distal(pulso->f_middle.01), w=pinky-index, n=f x w; mm; origem pulso DEF-hand; anat=+1 L/-1 R (n R invertido)",
+ "parametros": {
+  "dir_des_frame_fwn": [
+   0.94,
+   -0.18,
+   -0.3
+  ],
+  "alonga_axial": 0.98,
+  "taper_perp": {
+   "proximal": 0.92,
+   "ponta": 0.62,
+   "axial_mm": [
+    35.0,
+    60.0
+   ]
+  },
+  "blend_base_mm": [
+   6.0,
+   38.0
+  ],
+  "blend_max": 0.92,
+  "curl_deg_MCP_PIP_DIP": {
+   "f_index": [
+    28,
+    42,
+    24
+   ],
+   "f_middle": [
+    34,
+    50,
+    28
+   ],
+   "f_ring": [
+    40,
+    58,
+    32
+   ],
+   "f_pinky": [
+    46,
+    66,
+    36
+   ],
+   "thumb": [
+    20,
+    30,
+    12
+   ]
+  },
+  "fan": {
+   "f_index": 0.38,
+   "f_middle": 0.06,
+   "f_ring": 0.22,
+   "f_pinky": 0.48,
+   "thumb": 0.0
+  },
+  "secao": {
+   "SEG_W": {
+    "01": 0.92,
+    "02": 0.88,
+    "03": 0.8
+   },
+   "SEG_N": {
+    "01": 1.5,
+    "02": 1.42,
+    "03": 1.3
+   },
+   "thumb_mult_w": 0.94,
+   "thumb_mult_n": 0.9,
+   "inflate_dedo": 1.15,
+   "inflate_palma": 1.14,
+   "pad_mm": 3.0,
+   "pad_thumb_mm": 2.1,
+   "knuckle_mm": 2.8,
+   "knuckle_thumb_mm": 2.0
+  },
+  "palma": {
+   "ancora_frame_mm": [
+    11.5,
+    8.4,
+    17.4
+   ],
+   "ancora_n_vezes_anat": true,
+   "concha_transversal_mm": 27.0,
+   "concha_longitudinal_mm": 11.5
+  },
+  "placement": {
+   "f_des": "(-s*0.48,0.64,0.27) norm",
+   "palm_des": "(-s*0.42,0.61,-0.49) norm",
+   "flip_xminus": "w_des=-w_des, n_des=-n_des (geometria R em frame e (f,w,-n) da L; sem flip = 180deg em torno de f)",
+   "alvo_palma_SQUEEZE_m": [
+    0.104,
+    0.628,
+    0.21
+   ],
+   "alvo_palma_CONTACT_m": [
+    0.11,
+    0.604,
+    0.198
+   ],
+   "escala": 0.92
+  },
+  "iluminacao": {
+   "key": {
+    "rot_deg": [
+     -35,
+     14,
+     0
+    ],
+    "energia": 0.64,
+    "sombra": true
+   },
+   "fills_espelhados": {
+    "rot_deg": [
+     [
+      -18,
+      52,
+      0
+     ],
+     [
+      -18,
+      -52,
+      0
+     ]
+    ],
+    "energia": 0.32,
+    "sombra": false
+   },
+   "ambiente": {
+    "cor": [
+     0.85,
+     0.85,
+     0.88
+    ],
+    "energia": 1.0
+   },
+   "v18": "key(-35,30)0.80 + fill tras(-10,-140)0.35 = x- plana"
+  },
+  "contato_preservado": "shader squeeze byte-identico v17/v18/v19; indent/AO/cap/doses 0/0.75/1.0 sem decidir dose"
+ },
+ "L_xplus": {
+  "anat": 1.0,
+  "eixo_bind_thumb01_03_frame": [
+   0.981341,
+   -0.151379,
+   -0.118547
+  ],
+  "dir_des_frame": [
+   0.937193,
+   -0.179462,
+   -0.299104
+  ],
+  "rotacao_CMC": {
+   "eixo_frame": [
+    0.128256,
+    0.974718,
+    -0.182963
+   ],
+   "angulo_deg": 10.787,
+   "nota": "abducao+flexao+rotacao medial do 1o metacarpo; aplicar em torno de thumb.01, blend tenar 6-38mm"
+  },
+  "juntas_alvo": {
+   "thumb.02": {
+    "bind_frame_mm": [
+     29.57542,
+     -36.54984,
+     -12.55146
+    ],
+    "alvo_oposicao_frame_mm": [
+     27.758,
+     -36.967,
+     -17.124
+    ],
+    "axial_mm": 31.894,
+    "taper": 0.92,
+    "blend": 0.8365
+   },
+   "thumb.03": {
+    "bind_frame_mm": [
+     56.39509,
+     -37.51811,
+     -15.02637
+    ],
+    "alvo_oposicao_frame_mm": [
+     53.001,
+     -38.84,
+     -24.447
+    ],
+    "axial_mm": 58.653,
+    "taper": 0.6225,
+    "blend": 0.92
+   }
+  },
+  "comprimento_cadeia_mm": {
+   "bind": 58.653,
+   "alvo_thumb03": 57.497
+  }
+ },
+ "R_xminus": {
+  "anat": -1.0,
+  "eixo_bind_thumb01_03_frame": [
+   0.980394,
+   -0.159755,
+   0.115353
+  ],
+  "dir_des_frame": [
+   0.937193,
+   -0.179462,
+   0.299104
+  ],
+  "rotacao_CMC": {
+   "eixo_frame": [
+    -0.143342,
+    -0.979892,
+    -0.138797
+   ],
+   "angulo_deg": 10.89,
+   "nota": "abducao+flexao+rotacao medial do 1o metacarpo; aplicar em torno de thumb.01, blend tenar 6-38mm"
+  },
+  "juntas_alvo": {
+   "thumb.02": {
+    "bind_frame_mm": [
+     29.49587,
+     -36.66753,
+     12.40578
+    ],
+    "alvo_oposicao_frame_mm": [
+     27.754,
+     -36.861,
+     17.109
+    ],
+    "axial_mm": 31.938,
+    "taper": 0.92,
+    "blend": 0.8379
+   },
+   "thumb.03": {
+    "bind_frame_mm": [
+     56.24126,
+     -37.70732,
+     15.07142
+    ],
+    "alvo_oposicao_frame_mm": [
+     52.9,
+     -38.577,
+     24.661
+    ],
+    "axial_mm": 58.633,
+    "taper": 0.6226,
+    "blend": 0.92
+   }
+  },
+  "comprimento_cadeia_mm": {
+   "bind": 58.633,
+   "alvo_thumb03": 57.476
+  }
+ },
+ "simetria_receita_erro_mm_df_dw_dn": {
+  "thumb.02": [
+   0.004,
+   0.106,
+   0.015
+  ],
+  "thumb.03": [
+   0.101,
+   0.263,
+   0.214
+  ],
+  "nota": "residuo = assimetria das juntas de entrada male.glb; parametros/formulas identicos L/R"
+ }
+}
