@@ -1,0 +1,57 @@
+{
+ "checks": [
+  {
+   "check": "s_alvo_amazon_k3",
+   "ok": true
+  },
+  {
+   "check": "s_alvo_clamp_fundo",
+   "ok": true
+  },
+  {
+   "check": "s_alvo_clamp_boca",
+   "ok": true
+  },
+  {
+   "check": "angulo_90",
+   "ok": true
+  },
+  {
+   "check": "angulo_0",
+   "ok": true
+  },
+  {
+   "check": "disp_cap8",
+   "ok": true
+  },
+  {
+   "check": "disp_fora_zero",
+   "ok": true
+  },
+  {
+   "check": "disp_longe_zero",
+   "ok": true
+  },
+  {
+   "check": "tris_288",
+   "ok": true
+  },
+  {
+   "check": "alpha0_identidade_radial_inalterado",
+   "ok": true
+  }
+ ],
+ "ok": true,
+ "alpha_variantes": [
+  0,
+  0.5,
+  1.0
+ ],
+ "gap_k_variantes": [
+  1.0,
+  1.185,
+  1.35
+ ],
+ "disp_cap_mm": 8.0,
+ "nota": "alpha/gap doses NAO decididas; pivo .002, raiz/ponta fixos"
+}

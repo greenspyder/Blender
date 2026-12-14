@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""Folhas v13 canal interno/abertura: normativo+DIAG+V30 lado a lado.
+Hide normativo dress_001*+panties_001* (panties ausente declarado),
+body_010* mantido; DIAG rotulado, nunca normativo."""
+from PIL import Image, ImageDraw, ImageFont
+import os, json, subprocess, sys
+ROOT = os.path.expanduser("~/workspace/scratch/peca-pelve-v14-2026-12-14")
+OUT = f"{ROOT}/out_v14"
+V30 = os.path.expanduser("~/workspace/rose-1.4.10/phase-2-2/reference_frames/hibana_code_arct_main")
+CLAUSE = "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final."
+FD = "/usr/share/fonts/truetype/dejavu/"
+def F(sz, bold=False): return ImageFont.truetype(FD + ("DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"), sz)
+IW, IH, LAB, CARDW = 880, 660, 50, 1040
+W = IW * 2 + CARDW
+BG, CARD, TXT, MUT, ACC = (16, 16, 20), (28, 28, 34), (245, 245, 245), (190, 190, 200), (255, 220, 120)
+
+def rows_of(name):
+    try: return json.load(open(f"{OUT}/{name}.json"))["rows"]
+    except Exception: return None
+
+def canal_card(title, name, leitura):
+    rs = rows_of(name)
+    if not rs: return [title, "SEM JSON " + name]
+    out = [title, "max_local %.2f | base %.1f | axial k1 %+.1f k3 %+.1f" % (
+        max(r["lateral_mm"] for r in rs), max(r["base_rel_male_disp_mm"] for r in rs),
+        rs[1]["axial_mm"], rs[3]["axial_mm"])]
+    for k in (1, 3):
+        c = rs[k]["v13_canal"]; prof = c["profile"]
+        def cnt(seg, st, key="state_med"):
+            return sum(1 for p in prof if p["seg"] == seg and p[key] == st)
+        pa = c["patch_abertura"]
+        out += ["k%d gap %.3f r_med %.1f R_boca %.1f: haste dentro %d/5 cruza %d fora %d" % (
+                    k, c["gap_k"], c["r_med_mm"], c["r_boca_mm"],
+                    cnt("shaft", "dentro_canal_sem_clip"), cnt("shaft", "cruza_parede_canal"),
+                    cnt("shaft", "fora_da_boca")),
+                "   distal dentro %d/4 cruza %d fora %d | r95 haste dentro %d cruza %d" % (
+                    cnt("distal", "dentro_canal_sem_clip"), cnt("distal", "cruza_parede_canal"),
+                    cnt("distal", "fora_da_boca"), cnt("shaft", "dentro_canal_sem_clip", "state_r95"),
+                    cnt("shaft", "cruza_parede_canal", "state_r95")),
+                "   slide lat %.1f guia %.1f resid %.1f | patch %s disp %d/%d max %.1f axial %.3f" % (
+                    c["slide_lat_mm"], c["slide_guia_mm"], c["slide_residual_mm"], pa["patch"],
+                    pa["verts_deslocados"], pa["verts_total"], pa["max_disp_mm"], pa["max_comp_axial_mm"])]
+    return out + leitura
+
+def img_cell(path, label):
+    cell = Image.new("RGB", (IW, IH + LAB), BG)
+    d = ImageDraw.Draw(cell)
+    d.text((10, 10), label, font=F(30, True), fill=TXT)
+    if os.path.exists(path):
+        im = Image.open(path).convert("RGB")
+        im.thumbnail((IW, IH))
+        cell.paste(im, ((IW - im.width) // 2, LAB + (IH - im.height) // 2))
+    else:
+        d.text((10, LAB + 40), "SEM PRINT " + os.path.basename(path), font=F(28), fill=(255, 120, 120))
+    return cell
+
+def card_cell(lines):
+    cell = Image.new("RGB", (CARDW, IH + LAB), CARD)
+    d = ImageDraw.Draw(cell)
+    y = 14
+    for i, ln in enumerate(lines):
+        d.text((16, y), ln, font=F(29 if i == 0 else 23, i == 0),
+               fill=ACC if i == 0 else TXT)
+        y += 38 if i == 0 else 32
+    return cell
+
+def sheet(title, sub, rows, fname):
+    H = 190 + len(rows) * (IH + LAB)
+    img = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(img)
+    d.text((16, 12), title, font=F(44, True), fill=TXT)
+    d.text((16, 72), CLAUSE, font=F(25), fill=ACC)
+    for i, ln in enumerate(sub):
+        d.text((16, 112 + i * 34), ln, font=F(26), fill=MUT)
+    y = 190
+    for left, right, card in rows:
+        img.paste(left, (0, y)); img.paste(right, (IW, y)); img.paste(card_cell(card), (IW * 2, y))
+        y += IH + LAB
+    img.save(f"{OUT}/{fname}")
+    print(fname, img.size)
+
+SUB = ["Hide normativo SOMENTE dress_001*+panties_001* (panties_001* AUSENTE nesta fonte, declarado; body_010* mantido, cobre tronco/pelve); DIAG separado/rotulado, nunca normativo.",
+       "v14: distal rotaciona no pivo .002 p/ centerline canal 288tris/120mm (alpha dose nao decidida); patch ancorado boca cap8mm; nenhum GLB pelve/costura/panties empilhado."]
+
+def main():
+    subprocess.run([sys.executable, f"{ROOT}/analyze_v14.py"], check=True, stdout=subprocess.DEVNULL)
+    sheet("FOLHA v14 DISTAL SEGUE CENTERLINE - AMAZON alpha 0 x 1", SUB, [
+        (img_cell(f"{OUT}/amazon_v14A_a0_g1185_diagT_k3_side.png", "DIAG-T amazon alpha0 k3 perfil (v13)"),
+         img_cell(f"{OUT}/amazon_v14A_a1_g1185_diagT_k3_side.png", "DIAG-T amazon alpha1 k3 perfil"),
+         canal_card("AMAZON alpha1 gap1,185 DIAG-T", "amazon_v14A_a1_g1185_diagT",
+                    ["Distal alinhado a centerline no pivo .002;",
+                     "raiz/ponta fixos (conexao dele intacta).",
+                     "Amazon SEM equivalente direto V30 neste",
+                     "enquadramento, declarado."])),
+        (img_cell(f"{OUT}/amazon_v14A_a05_g1185_diagT_k3_side.png", "DIAG-T amazon alpha0,5 k3 perfil"),
+         img_cell(f"{OUT}/amazon_v14A_a1_g1185_k3_close.png", "NORMATIVO amazon alpha1 k3 close"),
+         canal_card("AMAZON alpha1 NORMATIVO", "amazon_v14A_a1_g1185",
+                    ["Tubo ocluso; leitura = peca/patch na boca.",
+                     "alpha dose NAO decidida, Lucas julga."])),
+        (img_cell(f"{OUT}/amazon_v14A_a1_g100_diagT_k3_side.png", "DIAG-T alpha1 gap1,0 k3"),
+         img_cell(f"{OUT}/amazon_v14A_a1_g135_diagT_k3_side.png", "DIAG-T alpha1 gap1,35 k3"),
+         canal_card("DOSE gap pos-caminho (cartao 1,35)", "amazon_v14A_a1_g135_diagT",
+                    ["So depois do caminho a dose gap importa.",
+                     "1,185=costura/R2C. Dose NAO decidida."])),
+    ], "folha_v14_distal_amazon_v30.png")
+    sheet("FOLHA v14 DISTAL ASS/RIDE + V30 lado a lado", SUB, [
+        (img_cell(f"{V30}/f_001.png", "V30 f_001 ass/cadeira"),
+         img_cell(f"{OUT}/ass_v14adv_a1_g1185_k2_full.png", "JOGO ass alpha1 NORMATIVO k2"),
+         canal_card("ASS alpha1 NORMATIVO", "ass_v14adv_a1_g1185",
+                    ["V30 f_001 sem enquadramento exato, declarado.",
+                     "Ass sem patch na fonte, declarado."])),
+        (img_cell(f"{OUT}/ass_v14adv_a0_g1185_diagT_k2_side.png", "DIAG-T ass alpha0 k2 perfil"),
+         img_cell(f"{OUT}/ass_v14adv_a1_g1185_diagT_k2_side.png", "DIAG-T ass alpha1 k2 perfil"),
+         canal_card("ASS alpha1 DIAG-T", "ass_v14adv_a1_g1185_diagT", ["Canal ass reto (spine nao e direcao interna)."])),
+        (img_cell(f"{V30}/f_018.png", "V30 f_018 ride"),
+         img_cell(f"{OUT}/ride_v14_a1_g1185_k2_full.png", "JOGO ride alpha1 NORMATIVO k2"),
+         canal_card("RIDE alpha1 NORMATIVO", "ride_v14_a1_g1185",
+                    ["Familia igual V30 f_018, jogo mais aberto;",
+                     "sem mesmo enquadramento, declarado."])),
+        (img_cell(f"{OUT}/ride_v14_a0_g1185_diagT_k2_side.png", "DIAG-T ride alpha0 k2 perfil"),
+         img_cell(f"{OUT}/ride_v14_a1_g1185_diagT_k2_side.png", "DIAG-T ride alpha1 k2 perfil"),
+         canal_card("RIDE alpha1 DIAG-T", "ride_v14_a1_g1185_diagT",
+                    ["Patch Plane_001 offset 109-129mm da ancora;",
+                     "disp/min_dist no cartao/resumo."])),
+    ], "folha_v14_distal_ass_ride_v30.png")
+if __name__ == "__main__":
+    main()

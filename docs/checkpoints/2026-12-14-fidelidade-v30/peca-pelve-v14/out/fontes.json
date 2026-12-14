@@ -1,0 +1,11 @@
+{
+ "fontes_sha256": {
+  "BRIEF.json": "b6929e29bd179088c522f107030ee011ef5a44e7670bbf3e2cd40e7dec278208",
+  "RELATORIO_V13.md": "fee05440f398011a5cd5f2dbd9df46ff3b54b5e6396b826f1f935db334e9d413",
+  "game/ui/menu_v2/pose_stage.gd": "b645b15103d5a83961ad8c2e815b0c8a9a928ac0e1bc68ce65ed15ed959c0dfe",
+  "../pelve-v14-2026-12-14/BRIEF.json": "c781d9df82ff0431583528106774e5013ff578def8495e3d0cc8dd3f32d3cdad",
+  "../panties-pele-v11-2026-12-14/RELATORIO.md": "58603ed8eefb9aa4422d3bf89edede32c160f02d1148017ee553deed2252fd90",
+  "../nadegas-costura-v13-2026-12-14/out13/stats_v13.json": "9c8147a86a959d2a80c1b1a0f334330b4e93934a4bf3598a203e419dbb8e3d2a"
+ },
+ "nota": "pelve v14 sem RELATORIO fechado na leitura (so BRIEF); costura/panties receita/hash; nenhum GLB empilhado"
+}
