@@ -1,0 +1,160 @@
+{
+ "base_v42": {
+  "MANIFESTO_V42.txt": "664b754e1d728eea21f85e749c295348454a9eb2094442ff5f616eeb25f56492",
+  "RELATORIO_V42.md": "684aab734676af9db251abf1af9c461114870fe1a030c71360c1151fe13cde34",
+  "manifesto_linhas_ok": "17/17"
+ },
+ "base_v43": {
+  "DONE": "e6d529f8f291705b5d7db234ea4bfa0f54f872a80355c659d0e687dd05f5b1dd",
+  "MANIFESTO_V43.txt": "997cb5a1451b5c96ceaeff00aadc753665f81851c3f2637ae75e12e1c102a656",
+  "RELATORIO_V43.md": "eb04764edfe94ea3f7456a5a78bccf1f9ed09549f83fb263e2cda85405981fb6",
+  "checkpoint.json": "631e2b43d8dafa19ec82e003689ae2b1eedc5da5fb9d60b9871374524653ccef",
+  "contrato_v43.json": "68df25458c6dd3d2eb73e38cfce90704fb63b0914ec2773c506f994e510dfc72",
+  "guarda_snapshot_v43.py": "1c141fc141f715bfbf5d1b15f86a1f36df8827340527cc8c38fef01e1a282337",
+  "manifesto_linhas_ok": "17/17",
+  "snapshot_v43_bloqueado": "digest b4328cef2807500ca37c270250067d6b7cdf03a5aa458d75f1012a44efb08d60 exit2, testes 57/57"
+ },
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "condicao": "snapshot NOVO unico v44 liberado (trio bracos v7/maos v16/unificado v11 GLB unico autocontido COM mesh + barriga v19 fechados hash+folha, fila livre) + verificar(digest) identico antes de cada Godot; NESTA frente BLOQUEADO exit2, nao autoriza se fechar depois",
+ "contrato_render": {
+  "anti_toctou": "verificar(snapshot_digest) identico imediatamente antes de cada Godot; divergiu, abortar sem nova autorizacao",
+  "candidatos": "cubico padrao; cp50 so se zoom x=0 mostrar vinco e x=-h/2 limpo; quintico ref; centro-plano puro nao (vinco desloca, v36)",
+  "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+  "decisao": "BLOQUEADO exit2 no snapshot unico novo: offline, sem compilar/renderizar/adotar, sem polling/re-checagem",
+  "decisao_formato": "ACEITAR MANIFESTO.json conferivel (lista path/sha256/bytes ou dict path->{sha256,bytes}, canonico, sem duplicata/chave duplicada/symlink, bytes+hash sobre os mesmos bytes) + RELATORIO.md exato em diretorio versionado, herdado da v43 sem afrouxar; v44 endurece GLB-conteudo/data-URI/extra-fora-manifesto/DONE-exato/JSON-finito/completed",
+  "diag": "hide de body_010* somente DIAG rotulado, nunca normativo",
+  "dose": [
+   0,
+   0.5,
+   1
+  ],
+  "dose_q18_tdose_h_peso": "abertos, nao presumidos/adotados",
+  "exit_code_guarda": 2,
+  "folha": "V30 lado a lado sem roupa mesma pose/enquadramento ou sem equivalente direto declarado; olhar a folha",
+  "h_m": [
+   0.01,
+   0.02
+  ],
+  "hide_somente": [
+   "dress_001*",
+   "panties_001*"
+  ],
+  "liberado": false,
+  "max_local": "remedido (nao reusar provisorio dose1 9,69/dose0,5 4,85)",
+  "motivos_bloqueio": [
+   "bracos_v7: sem RELATORIO da versao",
+   "bracos_v7: sem DONE",
+   "bracos_v7: checkpoint status != done: 'running'",
+   "bracos_v7: checkpoint completed != steps_declared",
+   "bracos_v7: checkpoint current/next_step != None com status done",
+   "bracos_v7: sem MANIFESTO",
+   "bracos_v7: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)",
+   "maos_v16: sem RELATORIO da versao",
+   "maos_v16: sem DONE",
+   "maos_v16: sem checkpoint.json",
+   "maos_v16: sem MANIFESTO",
+   "maos_v16: folha extra fora do manifesto: sheets/folha_DIAG_nao_normativo.png",
+   "maos_v16: folha extra fora do manifesto: sheets/folha_candidatos_AB.png",
+   "maos_v16: folha extra fora do manifesto: sheets/folha_interface_decurl.png",
+   "maos_v16: folha extra fora do manifesto: sheets/folha_poses_v15_v16.png",
+   "maos_v16: folha extra fora do manifesto: sheets/folha_principal_v15_v16.png",
+   "maos_v16: folha extra fora do manifesto: sheets/v30_lado_a_lado.png",
+   "maos_v16: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)",
+   "unificado_v11: sem RELATORIO da versao",
+   "unificado_v11: sem DONE",
+   "unificado_v11: checkpoint status != done: 'running'",
+   "unificado_v11: checkpoint completed != steps_declared",
+   "unificado_v11: checkpoint current/next_step != None com status done",
+   "unificado_v11: sem MANIFESTO",
+   "unificado_v11: GLB unico exigido no manifesto: 0 linha(s) .glb",
+   "unificado_v11: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)",
+   "barriga_v19: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)",
+   "fila ocupada: 3 processo(s) Godot em /proc"
+  ],
+  "nunca_hide": [
+   "body_010*"
+  ],
+  "reimport_mtime": "reimportar; conferir mtime render x GLB x .scn; verificar(digest) identico antes de cada Godot",
+  "snapshot_capturado_em_utc": "2026-12-14T20:00:06.448740+00:00",
+  "snapshot_digest": "5011607aa9ee4c490a1b35bb74e7b18fb11ac82f68acab64ffccd3992b1b598c",
+  "trio": "bracos v7/maos v16/unificado v11 (GLB unico autocontido com mesh valido no manifesto) + barriga-umbigo v19; squeeze v43 fechada por hash (etapa 01); folha PNG completa nao-branca alfa-correto >=320x240 no manifesto",
+  "zoom": [
+   "x=0",
+   "x=+h/2",
+   "x=-h/2"
+  ]
+ },
+ "decisao": "BLOQUEADO exit2: offline, sem compilar/renderizar/adotar/integrar/commit/push, sem polling/re-checagem",
+ "dose": [
+  0,
+  0.5,
+  1
+ ],
+ "dose_q18_tdose_h_peso": "abertos, nao presumidos/adotados",
+ "h_m": [
+  0.01,
+  0.02
+ ],
+ "hide_somente": [
+  "dress_001*",
+  "panties_001*"
+ ],
+ "nunca_hide": [
+  "body_010*"
+ ],
+ "snapshot_v44": {
+  "capturado_em_utc": "2026-12-14T20:00:06.448740+00:00",
+  "digest": "5011607aa9ee4c490a1b35bb74e7b18fb11ac82f68acab64ffccd3992b1b598c",
+  "exit_code_guarda": 2,
+  "fila": {
+   "godot_procs": 3,
+   "godot_scripts": [
+    "res://render_v11.gd",
+    "res://render_v19.gd",
+    "res://tools_proto16/harness.gd"
+   ],
+   "leituras": [
+    3,
+    3,
+    3
+   ]
+  },
+  "leitura_consistente": true,
+  "liberado": false,
+  "motivos_bloqueio": [
+   "bracos_v7: sem RELATORIO da versao",
+   "bracos_v7: sem DONE",
+   "bracos_v7: checkpoint status != done: 'running'",
+   "bracos_v7: checkpoint completed != steps_declared",
+   "bracos_v7: checkpoint current/next_step != None com status done",
+   "bracos_v7: sem MANIFESTO",
+   "bracos_v7: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)",
+   "maos_v16: sem RELATORIO da versao",
+   "maos_v16: sem DONE",
+   "maos_v16: sem checkpoint.json",
+   "maos_v16: sem MANIFESTO",
+   "maos_v16: folha extra fora do manifesto: sheets/folha_DIAG_nao_normativo.png",
+   "maos_v16: folha extra fora do manifesto: sheets/folha_candidatos_AB.png",
+   "maos_v16: folha extra fora do manifesto: sheets/folha_interface_decurl.png",
+   "maos_v16: folha extra fora do manifesto: sheets/folha_poses_v15_v16.png",
+   "maos_v16: folha extra fora do manifesto: sheets/folha_principal_v15_v16.png",
+   "maos_v16: folha extra fora do manifesto: sheets/v30_lado_a_lado.png",
+   "maos_v16: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)",
+   "unificado_v11: sem RELATORIO da versao",
+   "unificado_v11: sem DONE",
+   "unificado_v11: checkpoint status != done: 'running'",
+   "unificado_v11: checkpoint completed != steps_declared",
+   "unificado_v11: checkpoint current/next_step != None com status done",
+   "unificado_v11: sem MANIFESTO",
+   "unificado_v11: GLB unico exigido no manifesto: 0 linha(s) .glb",
+   "unificado_v11: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)",
+   "barriga_v19: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)",
+   "fila ocupada: 3 processo(s) Godot em /proc"
+  ]
+ },
+ "zoom": [
+  "x=0",
+  "x=+h/2",
+  "x=-h/2"
+ ]
+}
