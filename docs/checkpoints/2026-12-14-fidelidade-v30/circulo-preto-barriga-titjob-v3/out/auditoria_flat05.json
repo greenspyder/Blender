@@ -1,0 +1,87 @@
+{
+ "receita_auditada": "fill10+flat0,5: navel_fill=0.010m, navel_flat=0.5, so superficies body_011* (render_v2.gd), centro posado (0,0.415,0.093) sigma x42/y50mm gate z30-70mm y<0.50-0.54, flat blend normal->(0,-0.08,1) clamp 0.92",
+ "hashes": {
+  "navel_v2.gdshader": "8be03a82ff112c5d8cb647e188994dce4d686987ec726db4ad5b8aa7c0993b25",
+  "squeeze_v33.gdshader": "d9a60262e856c6551feb910a78e428cc1d4bcc83b8a211b06aefa7eac6c28f06",
+  "metricas_v2": "44f0273fac56ab168b06532f4990559c8f90fed48a1db1e48b3aecb35040c69e"
+ },
+ "mask_analitica": {
+  "centro_barriga(0,0.415,0.093)": {
+   "mask": 1.0,
+   "fill_disp_mm": 10.0,
+   "flat_blend": 0.5
+  },
+  "y0.50": {
+   "mask": 0.055576,
+   "fill_disp_mm": 0.556,
+   "flat_blend": 0.027788
+  },
+  "y0.54": {
+   "mask": 0.0,
+   "fill_disp_mm": 0.0,
+   "flat_blend": 0.0
+  },
+  "apice_H16_L(0.0943,0.6478,0.276)": {
+   "mask": 0.0,
+   "fill_disp_mm": 0.0,
+   "flat_blend": 0.0
+  },
+  "apice_H16_R": {
+   "mask": 0.0,
+   "fill_disp_mm": 0.0,
+   "flat_blend": 0.0
+  },
+  "peito_y0.57": {
+   "mask": 0.0,
+   "fill_disp_mm": 0.0,
+   "flat_blend": 0.0
+  },
+  "pelve_y0.30": {
+   "mask": 0.005042,
+   "fill_disp_mm": 0.05,
+   "flat_blend": 0.002521
+  },
+  "x42mm": {
+   "mask": 0.367879,
+   "fill_disp_mm": 3.679,
+   "flat_blend": 0.18394
+  }
+ },
+ "squeeze_gates": {
+  "barriga_y0.415_z0.093": {
+   "indent_mask_y": 0.0,
+   "indent_gate_z": 0.4129,
+   "extra_gate_y": 0.0,
+   "strip_ao_gate_y": 0.0
+  },
+  "sobreposicao_y0.50_z0.093": {
+   "indent_mask_y": 0.6504,
+   "indent_gate_z": 0.4129,
+   "extra_gate_y": 0.0,
+   "strip_ao_gate_y": 0.0
+  },
+  "sobreposicao_y0.54_z0.16": {
+   "indent_mask_y": 0.9879,
+   "indent_gate_z": 1.0,
+   "extra_gate_y": 0.352,
+   "strip_ao_gate_y": 0.0
+  }
+ },
+ "medido_v2_fill10_flat05": {
+  "px_escuros_zoom_barriga": 0,
+  "max_local_barriga": 0.0185,
+  "max_local_frontal": 0.0119,
+  "max_local_metade_superior": 0.0002,
+  "max_local_perfil": 0.001,
+  "gate_max_local": 0.3,
+  "antes_px_escuros_zoom": 0
+ },
+ "achados": [
+  "Peito/H16: mask nos apices = 0 (gate y fecha em 0.54, apice y~0.65) => disp/blend 0 analitico, confere metade superior max_local 0.0002 medido v2. Receita nao itera H16.",
+  "Squeeze na barriga: extra_gate_y=0 e strip_ao=0 em y0.415; indent_mask_y~0 em y0.415 (gate inferior apice-0.22=0.428) => campo squeeze nao alcanca o centro do umbigo; sobreposicao real so na faixa y0.50-0.54, onde mask navel <=0.055 (flat blend <=0.028, fill <=0.55mm) e indent ainda parcial: interacao desprezivel, mas composicao de shaders (um material so) continua por fazer/provar na base final.",
+  "Risco principal nao e a dose: e o centro/gate em coordenadas posadas fixas (0,0.415,0.093). Se pose final/squeeze/barriga v9 moverem a superficie, mask cai gaussianamente (x42mm => mask 0.37; y+50mm => 0.37) e a receita vira no-op silencioso ou achata fora do dent. Re-medir centro posado na base final e pre-requisito, nao opcional.",
+  "fill10 sozinho ja era max_local 0.007 e flat0,5 sobe p/ 0.019 sem mudar px escuros (0->0): na base v11 a receita nao tem defeito p/ corrigir; flat0,5 so se justifica como seguro se o circulo REAPARECER medido nas condicoes finais. Dose nao presumida.",
+  "Shader troca o material inteiro de body_011* (albedo/tex/roughness copiados, sem specular/normal map/rim do material original): antes_material vs antes max_local 0.062 na v2 mostra custo de material > custo da dose; na base final, compor dentro do shader final (squeeze) em vez de override paralelo, e medir antes_material de novo."
+ ],
+ "veredito": "Receita flat0,5 SEGURA como seguro (gate, peito disp0, max_local 0.019<<0.30) e NAO indicada como dose na base atual (antes 0px). Aplicar so apos re-medicao final mostrar circulo; senao nenhuma dose."
+}
