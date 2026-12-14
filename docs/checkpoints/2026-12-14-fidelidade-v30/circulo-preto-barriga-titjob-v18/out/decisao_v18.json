@@ -1,0 +1,122 @@
+{
+ "snippet_sha256": "5caf288db26874e3deaa8230105dcd4b2d3df437ae6071575f5a9672335da855",
+ "centro": [
+  0.0,
+  0.415,
+  0.093
+ ],
+ "sigma": [
+  0.042,
+  0.05
+ ],
+ "doses_nascem": [
+  0.0,
+  0.0
+ ],
+ "caixa_y": [
+  0.33,
+  0.5
+ ],
+ "x_max": 0.01363,
+ "furos_v17": {
+  "S_allowlist_prefixo_segundo_run": "runs[0] startswith haste + runs seguintes livres deixavam headband/necktie/wristwatch/eyeglasses/chestplate/armband e hair_hat/hair_veil/hand_glove/foot_sock/neck_choker/root_hat visiveis decidirem; v18 gramatica estrita haste exata + qualificadores fechados em todos os runs",
+  "T_lista_sha_fora_distintos": "nos_lista_sha256 (v17) fora do conjunto distinto v13: folha/GLB/guarda/hash-trio igual ao sha da lista decidia; v18 lista sha distinta de glb/folha/guarda/snippet/folha_v2/trio",
+  "U_folha_diag_referencia_fold": "folha_diag_sem_body010/folha_referencia_final/folha_v2_final em sheets/ e nos Hair_001+hair_001/hair-001+hair_001 decidiam; v18 folha exatamente v18 sem token diag/referencia/reference/v2 e nos sem duplicata sob fold caixa/separador"
+ },
+ "validar_aplicacao_v18": {
+  "exata": {
+   "ok": true,
+   "motivo": "fill10+flat0,5 exatos, sigma snippet, caixa absoluta com piso ok, dx=0.00 dy=0.00 dz=0.00mm elipsoide=0.000<=1, gate g1=0.540<0,65 apice H16 intacto; |x|<=0.01363 linha media; alvo GLB/folha/snippet/composicao amarrados; sigma declarado (sem default), alvo schema exato"
+  },
+  "sigma_none": {
+   "ok": false,
+   "motivo": "sigma ausente/None; v12 presumia o sigma do snippet em silencio — aplicacao incompleta nao doseia"
+  },
+  "sem_alvo": {
+   "ok": false,
+   "motivo": "aplicacao sem alvo; dose sem GLB/folha/snippet/composicao nao aplica"
+  }
+ },
+ "checks": {
+  "casos": "19/19",
+  "fronteiras_inclusivas": {
+   "max_local_0,30": "FILL10_FLAT05",
+   "max_local_0,300001": "REJEITAR_DOSE",
+   "peito_+0,5": "FILL10_FLAT05",
+   "peito_0,500001": "REJEITAR_DOSE",
+   "x_0,01363": "FILL10_FLAT05",
+   "x_0,013631": "BLOQUEADO_APLICACAO",
+   "conferencia_2de2": "FILL10_FLAT05",
+   "hide_sufixo_blender_exato_ok": "FILL10_FLAT05",
+   "body_sufixo_ok": "FILL10_FLAT05",
+   "folha_v18_ok": "FILL10_FLAT05",
+   "folha_v17_bloqueia": "BLOQUEADO_IDENTIDADE",
+   "gramatica_spine_breast_ok": "FILL10_FLAT05",
+   "gramatica_eyeball_ok": "FILL10_FLAT05",
+   "path_subdir_ok": "FILL10_FLAT05"
+  },
+  "grade_exaustiva_n": 768,
+  "grade_distribuicao_v18": {
+   "NENHUMA_DOSE": 12,
+   "FILL10_FLAT05": 6,
+   "REJEITAR_DOSE": 6,
+   "BLOQUEADO_INCONSISTENTE": 384,
+   "BLOQUEADO_GUARDA": 360
+  },
+  "grade_variantes_ruins": {
+   "BLOQUEADO_IDENTIDADE": 72,
+   "NENHUMA_DOSE": 12,
+   "BLOQUEADO_APLICACAO": 12,
+   "BLOQUEADO_INCONSISTENTE": 1536,
+   "BLOQUEADO_GUARDA": 1440
+  },
+  "furoS_v17_decide_v18_bloqueia": [
+   "headband_001",
+   "necktie_001",
+   "wristwatch_001",
+   "eyeglasses_001",
+   "chestplate_001",
+   "armband_001",
+   "hairband_001",
+   "earmuff_001",
+   "hair_hat",
+   "hair_veil",
+   "hand_glove",
+   "foot_sock",
+   "neck_choker",
+   "root_hat",
+   "armature_hat",
+   "finger_ring",
+   "lip_stick",
+   "thigh_high"
+  ],
+  "furoT_v17_decide_v18_bloqueia": [
+   "folha_igual_lista",
+   "glb_igual_lista",
+   "guarda_igual_lista",
+   "trio_igual_lista"
+  ],
+  "furoU_folha_v17_decide_v18_bloqueia": [
+   "folha_diag_sem_body010",
+   "folha_referencia_final",
+   "folha_v2_final",
+   "referencia_final",
+   "folha_reference_v2"
+  ],
+  "furoU_nos_v17_decide_v18_bloqueia": [
+   "caixa",
+   "separador",
+   "ponto"
+  ],
+  "aplicacao_casos": {
+   "exata": true,
+   "sigma_none": false,
+   "sem_alvo": false
+  },
+  "snippet_parse_defaults_zero": true,
+  "guarda_offline": true,
+  "v11_a_v17_funcoes_via_ast_hash_conferido": true
+ },
+ "preflight_base_final": "trio fechado RELATORIO/MANIFESTO/DONE hash integral+folha propria+manifesto conferivel+fila livre+GLB unico origem (sha declarado) -> guarda.json do snapshot com sha declarado + versoes_mais_novas -> reimport/mtime -> ler nomes reais dos nos do GLB unico (nos_glb_sha256 = sha do GLB lido; nos_lista_sha256 = sha canonico da lista extraida, distinto das demais identidades) -> hide so dress_001*+panties_001* canonicos == nos de roupa reais, todo no fora do hide na gramatica estrita nao-roupa (haste exata+qualificadores fechados; nome legitimo fora dela revisa a gramatica contra o observado, nunca afrouxando no escuro), exatamente um body_010* presente nunca oculto, nos sem duplicata por fold -> centro re-medido ancora triangulo+baricentricas -> variantes antes/fill10/fill10+flat0,5 frontal/zoom/perfil sem roupa V30 lado a lado mesma pose/enquadramento ou sem equivalente declarado, folha nova arquivada em circulo-...-v18/sheets/ sem token diag/referencia/v2 (folha_arquivo_sha256 = sha do arquivo) -> metricas schema exato + aplicacao(sigma+alvo, obrigatoria FILL/REJEITAR) -> decidir_v18(metricas, sha_glb, sha_folha, sha_guarda, versoes_mais_novas, nos_reais_glb, folha_path, nos_glb_sha256, folha_arquivo_sha256, nos_lista_sha256) num passo so -> olhar folha -> Lucas/PC/S25",
+ "veredito": "Offline: decidir_v18 fecha acessorio por prefixo/2o run, lista sha reusado como identidade e folha diag/referencia/v2 + duplicata por fold da v17 sem afrouxar; grade/casos/fronteiras v17 preservados; nenhuma dose/render/compilacao com guarda offline."
+}
