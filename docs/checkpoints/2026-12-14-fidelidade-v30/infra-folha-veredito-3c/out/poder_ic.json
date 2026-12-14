@@ -1,0 +1,197 @@
+{
+ "tabela_poder_ic": {
+  "por_n": [
+   {
+    "n": 20,
+    "k_min_herdado_95": 19,
+    "poder_se_pod_0.80": 0.0692,
+    "poder_se_pod_0.90": 0.3917,
+    "poder_se_pod_0.95": 0.7358,
+    "poder_se_pod_0.99": 0.9831,
+    "wilson95_em_k_min": [
+     0.7639,
+     0.9911
+    ],
+    "cp95_em_k_min": [
+     0.7513,
+     0.9987
+    ],
+    "cp_lower95_unilateral_em_k_min": 0.7839,
+    "cp_lower95_unilateral_sem_falha": 0.8609,
+    "wilson95_sem_falha": [
+     0.8389,
+     1.0
+    ]
+   },
+   {
+    "n": 30,
+    "k_min_herdado_95": 29,
+    "poder_se_pod_0.80": 0.0105,
+    "poder_se_pod_0.90": 0.1837,
+    "poder_se_pod_0.95": 0.5535,
+    "poder_se_pod_0.99": 0.9639,
+    "wilson95_em_k_min": [
+     0.8333,
+     0.9941
+    ],
+    "cp95_em_k_min": [
+     0.8278,
+     0.9992
+    ],
+    "cp_lower95_unilateral_em_k_min": 0.8514,
+    "cp_lower95_unilateral_sem_falha": 0.905,
+    "wilson95_sem_falha": [
+     0.8865,
+     1.0
+    ]
+   },
+   {
+    "n": 40,
+    "k_min_herdado_95": 38,
+    "poder_se_pod_0.80": 0.0079,
+    "poder_se_pod_0.90": 0.2228,
+    "poder_se_pod_0.95": 0.6767,
+    "poder_se_pod_0.99": 0.9925,
+    "wilson95_em_k_min": [
+     0.835,
+     0.9862
+    ],
+    "cp95_em_k_min": [
+     0.8308,
+     0.9939
+    ],
+    "cp_lower95_unilateral_em_k_min": 0.8508,
+    "cp_lower95_unilateral_sem_falha": 0.9278,
+    "wilson95_sem_falha": [
+     0.9124,
+     1.0
+    ]
+   },
+   {
+    "n": 59,
+    "k_min_herdado_95": 57,
+    "poder_se_pod_0.80": 0.0002,
+    "poder_se_pod_0.90": 0.0573,
+    "poder_se_pod_0.95": 0.4289,
+    "poder_se_pod_0.99": 0.9785,
+    "wilson95_em_k_min": [
+     0.8846,
+     0.9907
+    ],
+    "cp95_em_k_min": [
+     0.8829,
+     0.9959
+    ],
+    "cp_lower95_unilateral_em_k_min": 0.8971,
+    "cp_lower95_unilateral_sem_falha": 0.9505,
+    "wilson95_sem_falha": [
+     0.9389,
+     1.0
+    ]
+   },
+   {
+    "n": 93,
+    "k_min_herdado_95": 89,
+    "poder_se_pod_0.80": 0.0,
+    "poder_se_pod_0.90": 0.0382,
+    "poder_se_pod_0.95": 0.5008,
+    "poder_se_pod_0.99": 0.9975,
+    "wilson95_em_k_min": [
+     0.8946,
+     0.9831
+    ],
+    "cp95_em_k_min": [
+     0.8935,
+     0.9882
+    ],
+    "cp_lower95_unilateral_em_k_min": 0.9043,
+    "cp_lower95_unilateral_sem_falha": 0.9683,
+    "wilson95_sem_falha": [
+     0.9603,
+     1.0
+    ]
+   }
+  ],
+  "n_minimo_forte": {
+   "pod>=0.9_conf95_falhas<=0": 29,
+   "pod>=0.9_conf95_falhas<=1": 46,
+   "pod>=0.9_conf95_falhas<=2": 61,
+   "pod>=0.95_conf95_falhas<=0": 59,
+   "pod>=0.95_conf95_falhas<=1": 93,
+   "pod>=0.95_conf95_falhas<=2": 124
+  },
+  "leitura": "n=20 herdado (19/20) tem CP inferior bilateral 0.751 / unilateral 0.784: NAO demonstra POD 95% a 95% de confianca (isso pede 59/59 ou 93 com <=1 falha). n=30 sem falha demonstra POD>=0.90 a 95% (a90/95). O herdado e criterio de triagem com continuidade; o forte e a afirmacao com confianca."
+ },
+ "simulacao_decisao": {
+  "A_salto_3b": {
+   "p_declara_limiar": {
+    "2.0": 0.0,
+    "2.828": 0.5903,
+    "4.0": 0.379
+   },
+   "p_sem_limiar": 0.0307,
+   "reps": 4000
+  },
+  "B_gradual": {
+   "p_declara_limiar": {
+    "2.0": 0.0,
+    "2.828": 0.0092,
+    "4.0": 0.4225
+   },
+   "p_sem_limiar": 0.5683,
+   "reps": 4000
+  },
+  "C_pele_atrasada": {
+   "p_declara_limiar": {
+    "2.0": 0.0,
+    "2.828": 0.0073,
+    "4.0": 0.742
+   },
+   "p_sem_limiar": 0.2507,
+   "reps": 4000
+  },
+  "D_tudo_fraco": {
+   "p_declara_limiar": {
+    "2.0": 0.023,
+    "2.828": 0.019,
+    "4.0": 0.027
+   },
+   "p_sem_limiar": 0.931,
+   "reps": 4000
+  }
+ },
+ "cenarios_pod": {
+  "A_salto_3b": {
+   "L2.0|borda": 0.35,
+   "L2.0|pele": 0.35,
+   "L2.828|borda": 0.97,
+   "L2.828|pele": 0.97,
+   "L4.0|borda": 0.99,
+   "L4.0|pele": 0.99
+  },
+  "B_gradual": {
+   "L2.0|borda": 0.8,
+   "L2.0|pele": 0.7,
+   "L2.828|borda": 0.9,
+   "L2.828|pele": 0.85,
+   "L4.0|borda": 0.97,
+   "L4.0|pele": 0.95
+  },
+  "C_pele_atrasada": {
+   "L2.0|borda": 0.5,
+   "L2.0|pele": 0.35,
+   "L2.828|borda": 0.97,
+   "L2.828|pele": 0.8,
+   "L4.0|borda": 0.99,
+   "L4.0|pele": 0.97
+  },
+  "D_tudo_fraco": {
+   "L2.0|borda": 0.9,
+   "L2.0|pele": 0.9,
+   "L2.828|borda": 0.9,
+   "L2.828|pele": 0.9,
+   "L4.0|borda": 0.9,
+   "L4.0|pele": 0.9
+  }
+ }
+}

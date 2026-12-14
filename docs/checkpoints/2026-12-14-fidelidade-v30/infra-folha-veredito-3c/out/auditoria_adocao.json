@@ -1,0 +1,321 @@
+{
+ "metodo": "somente leitura; dirs de topo do scratch; nomes conhecidos de manifesto (topo/out/folha); marcadores so em dirs com mtime>=2026-12-14; limite: manifesto com outro nome/caminho nao e visto",
+ "duracao_s": 92.4,
+ "dirs_topo": 855,
+ "com_front_json": 97,
+ "manifestos_encontrados": [
+  {
+   "frente": "barriga-umbigo-v4-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "barriga-umbigo-v5-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "barriga-umbigo-v6-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "barriga-umbigo-v7-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "barriga-umbigo-v8-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "decisoes-lucas-v10-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "decisoes-lucas-v11-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "decisoes-lucas-v12-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "decisoes-lucas-v13-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "decisoes-lucas-v14-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "decisoes-lucas-v15-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "decisoes-lucas-v16-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "decisoes-lucas-v17-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "decisoes-lucas-v18-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "decisoes-lucas-v8-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "decisoes-lucas-v9-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "infra-folha-veredito-id-2026-12-14",
+   "arquivo": "frente/out/manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "infra-folha-veredito-id-2026-12-14",
+   "arquivo": "frente/out/manifesto_demo.json",
+   "folha": true,
+   "veredito": "estrito_ok",
+   "hide": [
+    "dress_001*",
+    "panties_001*"
+   ],
+   "sem_roupa": true
+  },
+  {
+   "frente": "infra-render-medicao-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "infra-render-ponte-watchdog-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "infra-render-slot-ack-2h-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "infra-render-slot-ack-2i-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "infra-render-slot-ack-2j-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "infra-render-slot-ack-2k-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "infra-render-slot-ack-2l-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "infra-render-slot-ack-2m-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "infra-render-slot-ack-2n-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "infra-render-slot-ack-2o-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "infra-render-slot-ack-2p-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "infra-render-slot-adocao-2e-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "infra-render-slot-ensaio-2f-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "infra-render-slot-exclusivo-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "infra-render-slot-rollback-fencing-2g-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "pacote-decisao-v10-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "pacote-decisao-v11-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "pacote-decisao-v12-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "pacote-decisao-v13-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "pacote-decisao-v14-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "pacote-decisao-v15-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "pacote-decisao-v16-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "pacote-decisao-v17-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "pacote-decisao-v5-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "pacote-decisao-v6-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "pacote-decisao-v7-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "pacote-decisao-v8-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "pacote-decisao-v9-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "pacote-prints-manha-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  },
+  {
+   "frente": "pacote-prints-v4-2026-12-14",
+   "arquivo": "manifesto.json",
+   "folha": false,
+   "nota": "manifesto de outro tipo (sem vistas/variantes)"
+  }
+ ],
+ "folhas_estrito_ok": 1,
+ "folhas_estrito_recusa": 0,
+ "marcadores_adocao_dirs_recentes": [
+  {
+   "frente": "infra-folha-veredito-id-3b-2026-12-14",
+   "marcadores": [
+    "ADOCAO_MANIFESTO.md:manifesto_exemplo",
+    "ADOCAO_MANIFESTO.md:manifesto_folha",
+    "ADOCAO_MANIFESTO.md:validar_estrito",
+    "ADOCAO_MANIFESTO.md:validar_manifesto_estrito",
+    "README.md:ADOCAO_MANIFESTO",
+    "README.md:manifesto_exemplo",
+    "README.md:validar_manifesto_estrito",
+    "RELATORIO.md:ADOCAO_MANIFESTO",
+    "RELATORIO.md:manifesto_exemplo",
+    "RELATORIO.md:validar_manifesto_estrito"
+   ]
+  }
+ ],
+ "controle_positivo_exemplo_3b": "estrito_ok"
+}

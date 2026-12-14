@@ -1,0 +1,73 @@
+{
+ "desenho": {
+  "schema": "desenho-c2-3c/1",
+  "pergunta": "qual a menor largura visivel exata em que o comparador entrega a discrepancia (peak max_local>tau sobrepondo a pegada, top-5) de forma confiavel, por categoria borda/pele?",
+  "larguras_exatas": [
+   2.0,
+   2.828,
+   4.0
+  ],
+  "categorias": [
+   "borda",
+   "pele"
+  ],
+  "faixas_d_vis": [
+   [
+    6,
+    10
+   ],
+   [
+    10,
+    14
+   ],
+   [
+    14,
+    999
+   ]
+  ],
+  "n_por_estrato_primario": 30,
+  "n_por_celula_d_vis": 10,
+  "total_confirmatorio": 180,
+  "tau_vis": 0.04,
+  "entregue": "blob top-5 com peak>tau e bbox sobrepondo bbox da pegada +-2px (definicao entregue_c3 da spec infra3, congelada)",
+  "criterio_herdado": "taxa observada >=0.95 no estrato (n=30 => >=29/30); continuidade com o C2 infra3 (n>=20/faixa x categoria)",
+  "criterio_forte90": "30/30 => limite inferior CP unilateral 95% >=0.90 (analogo a90/95 do POD hit/miss, MIL-HDBK-1823A)",
+  "limiar_confiavel": "menor largura em que borda E pele passam no herdado E a largura seguinte nao reprova feio (taxa agrupada borda+pele >=0.90; guarda de monotonicidade); nao-monotono => sem limiar, anomalia reportada, modelo logistico vira leitura principal",
+  "dose_pele_delta_y": [
+   0.08,
+   -0.08,
+   0.16,
+   -0.16
+  ],
+  "subfamilias": {
+   "borda": [
+    "fora",
+    "dentro"
+   ],
+   "pele": [
+    "sombra",
+    "fronteira"
+   ]
+  },
+  "familias_forma": [
+   "capsula",
+   "elipse",
+   "arco"
+  ],
+  "aceitacao_gerador": "SO geometria medida pre-desfecho: largura exata do alvo (tol 0.01), d_vis na faixa, categoria pela pegada vs fundo, 1 componente, margem >=3px da borda do quadro; rejeitado nunca chega ao comparador (sem selecao por desfecho)",
+  "invalidos": "crash do comparador ou pegada divergente do plano: substituir pelo proximo da stream de seeds do estrato, contar e reportar; exclusao por desfecho proibida",
+  "parada": "n fixo; sem olhar intermediario confirmatorio; checkpoint retoma sem refazer",
+  "multiplicidade": "6 estratos; afirmacao forte reporta tambem CP com alpha/6 (Bonferroni)",
+  "secundarios": [
+   "logistica POD ~ largura + log(d_vis) + categoria + dose",
+   "peak (sinal, analogo a-vs-a) vs largura",
+   "celulas largura x categoria x d_vis descritivas (n=10, IC largo declarado)"
+  ],
+  "piloto": "18 jobs (1/celula) em namespace de seed separado, EXCLUIDOS do confirmatorio; serve so para provar gerador+pipeline",
+  "seed_confirmatorio": "c2-3c-confirmatorio-v1",
+  "seed_piloto": "c2-3c-piloto-v1"
+ },
+ "desenho_sha256_canonico": "2693f2d21d818c9cb89fad08c00dc806b0ac33ee899931b686507bb98a4dcbf2",
+ "biblioteca_sha256": "182a99b2a50488f9976148cef8ba32fbf575c62bca6f2bf548ef0227bc687f8f",
+ "base_3b": "largura 2.0: 6/17; >2.0: 11/11; falhas inclusive d_vis 17.77; pele inconclusivo (n=4); C2 aberto n>=20/faixa x categoria"
+}

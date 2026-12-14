@@ -1,0 +1,29 @@
+{
+ "schema": "manifesto-infra3c/1",
+ "frente": "infra-folha-veredito-id-3c-2026-12-14",
+ "arquivos_sha256": {
+  "BRIEF.json": "401d870486126f00e32a2925431c276a7ce6ef3f8cc6c37773c667ddc6cc06b1",
+  "DESENHO_C2_PREREGISTRADO.md": "8be8f59c1319635a8f2e836ef453591825a14ecff1a96f05deb10286876cf9bd",
+  "README.md": "58502834675adb2214dbf22d8eb84c4a376ec8c1b2e3839edf745bdfe4730146",
+  "RECEITA_C2_E_PASSE_ID.md": "4c6da2853a54d590ee3c46687bb55e05bd725de7d0623a87571de42c6ac65f5f",
+  "RELATORIO.md": "9fa434e6b208174ca982977133d77ccfc4881168cdb7bafa4ac021a41496d582",
+  "biblioteca/kit_folha_id.py": "182a99b2a50488f9976148cef8ba32fbf575c62bca6f2bf548ef0227bc687f8f",
+  "front.json": "54d10b9ec17577deb0894f55763778e712040878f6550d522ae3395e3c8c013d",
+  "out/auditoria_adocao.json": "67462d27bd1dc0f1c5da4697d9638e9821c7016fd15835dbf975663f6007f33b",
+  "out/desenho_c2.json": "9f2aba9cfc5d0e0989df3bd187622642db67a48f31e97cb49f1acd08069a97f4",
+  "out/fontes.json": "db4c72ba32067c73efadb93e4af8aaa9752b27c3110e6135310ab9a0a85181c8",
+  "out/plano_c2.json": "4562e3b2094741fb5fe3b98708d23ba7ad8fb1e6c351b7bdedb6791fdae473aa",
+  "out/plano_cache.json": "06afe541412f48d7c44fd2777fcf672993f42fbdbacb0a08210bbcaec09b3945",
+  "out/plano_piloto.json": "109e952438241ef12b166cd59672a5315fa8374378016c8d1de2461ab5f52e6f",
+  "out/poder_ic.json": "f269aa82826141b929bd3b44f5a52335ee2e3d8af841bf5008df88bfc3166a8f",
+  "resultados/testes.json": "7bc9e3e839f0eadc53a87ec7a408203cc971a4d11515b648a05fb433b6662de3",
+  "scripts/passo_auditoria.py": "8b24a806ce203d9c8957c7351859cfb1c202272e3e530548d99ace442c101649",
+  "scripts/passo_desenho.py": "eef779ad1f4748b3055a1c5df67d6ff1f4d5fd3d99b3242cc863e25da0449e7c",
+  "scripts/passo_fontes.py": "96d5e569d86344d3b979d8617f20d9f0496c3d3e2482c14c04b7976e8eaf009a",
+  "scripts/passo_gerador.py": "066fb80ea2e9385bbf691431bb4a5782bc1f466a1a6bfcfcd5b27d5eb45cefd5",
+  "scripts/passo_manifesto.py": "3cd0bb2a9652fa5c495f702de4a87f687cfc5fa4013e6b9879062e05e58366bc",
+  "scripts/passo_testes.py": "13a4dc884456d301f9d9adc7cfbc4f71bc52cd2eaa0050db7952170ff9e6145c"
+ },
+ "nota": "estado vivo (checkpoint.json/DONE/eventos) fora; conferir sha256 de cada arquivo",
+ "retomar": "export PYTHONPATH=~/workspace/scratch/infra-checkpoint-frentes-2026-12-14 && python3 -m checkpoint_frentes plan . && python3 -m checkpoint_frentes run ."
+}

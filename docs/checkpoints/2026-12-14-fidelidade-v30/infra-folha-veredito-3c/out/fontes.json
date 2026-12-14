@@ -1,0 +1,131 @@
+{
+ "fontes_sha256": {
+  "3b/RELATORIO.md": "a42759ea052d27bcb8a1b118150afe18e7a107740f76759beb576526781fd0da",
+  "3b/RECEITA_PASSE_ID_REAL.md": "56e59f71adb81c1972034d141aa0c52fb23fb0b61174ddb2a5872c644f6c5f41",
+  "3b/ADOCAO_MANIFESTO.md": "7d2bdc09565efd57cacbc2000520e6ae625949a9b56c741ffa0dc6646c1a5e7a",
+  "3b/MANIFESTO.json": "a4450f696db2935fdd3278388bdbeb9600b7291f63aeb91e1ee7b4b121bde40f",
+  "infra3/spec_c2_id.md": "1d9d6e87337c30139936aebd89a225b3d999fd21f102fc4bfbeb0c36b2b35daf",
+  "infra3/comparador_id.py": "7673c57af964cd12028f80f853555762bc29c1e0b8a9273f1042e2462277a08a",
+  "infra3/folha_veredito.py": "61f7a8d37b0044ec97d591a3ca54d774d471c175dc8e2044f7fd84a1e7e77e15",
+  "mirror/figure.py": "f51952efa4b6e9db06e4ce3d58dd05d3e02b0f93c5752dd772a22234442882b0",
+  "mirror/compare.py": "e41d3195c839aa2aa74414027f035a879e09685670dbf0477a330f4e2685370e",
+  "3b/out/calibracao_largura.json": "4100c7053f55bb07c10f3561da8bf726c886536d036112665b0a545aa8eaef3e",
+  "3b/out/manifesto_exemplo.json": "4109df9c2201d0f07846d0589009e8f2c071eb16c5221dba69f0f5dc37bf548f"
+ },
+ "manifesto_3b": {
+  "ok": 18,
+  "total": 18
+ },
+ "godot_render_vivo": [
+  {
+   "pid": 7008,
+   "cmd_resumo": "timeout 2400 xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_rosto.gd"
+  },
+  {
+   "pid": 7009,
+   "cmd_resumo": "/bin/sh /usr/bin/xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_rosto.gd"
+  },
+  {
+   "pid": 7033,
+   "cmd_resumo": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_rosto.gd"
+  },
+  {
+   "pid": 9021,
+   "cmd_resumo": "timeout 1800 nice -n 10 xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_h17.gd"
+  },
+  {
+   "pid": 9022,
+   "cmd_resumo": "/bin/sh /usr/bin/xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_h17.gd"
+  },
+  {
+   "pid": 9054,
+   "cmd_resumo": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_h17.gd"
+  },
+  {
+   "pid": 20561,
+   "cmd_resumo": "timeout 1500 xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_v11.gd"
+  },
+  {
+   "pid": 20562,
+   "cmd_resumo": "/bin/sh /usr/bin/xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_v11.gd"
+  },
+  {
+   "pid": 20575,
+   "cmd_resumo": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_v11.gd"
+  },
+  {
+   "pid": 37766,
+   "cmd_resumo": "timeout 1200 nice -n 10 xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --rendering-driver opengl3 --import --quit"
+  },
+  {
+   "pid": 37768,
+   "cmd_resumo": "/bin/sh /usr/bin/xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --rendering-driver opengl3 --import --quit"
+  },
+  {
+   "pid": 37828,
+   "cmd_resumo": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --rendering-driver opengl3 --import --quit"
+  },
+  {
+   "pid": 38859,
+   "cmd_resumo": "timeout 1500 xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_v6.gd"
+  },
+  {
+   "pid": 38872,
+   "cmd_resumo": "/bin/sh /usr/bin/xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_v6.gd"
+  },
+  {
+   "pid": 39685,
+   "cmd_resumo": "timeout 1200 xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path . --resolution 720x720 --script res://render_v17.gd -- --mode"
+  },
+  {
+   "pid": 39686,
+   "cmd_resumo": "/bin/sh /usr/bin/xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path . --resolution 720x720 --script res://render_v17.gd -- --"
+  },
+  {
+   "pid": 39741,
+   "cmd_resumo": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path . --resolution 720x720 --script res://render_v17.gd -- --mode=fases --cand=V17DIAG --p"
+  },
+  {
+   "pid": 39868,
+   "cmd_resumo": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_v6.gd"
+  },
+  {
+   "pid": 47564,
+   "cmd_resumo": "timeout 600 xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --rendering-driver opengl3 --import --quit"
+  },
+  {
+   "pid": 47569,
+   "cmd_resumo": "/bin/sh /usr/bin/xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --rendering-driver opengl3 --import --quit"
+  },
+  {
+   "pid": 47649,
+   "cmd_resumo": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --rendering-driver opengl3 --import --quit"
+  },
+  {
+   "pid": 48048,
+   "cmd_resumo": "timeout 600 xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --rendering-driver opengl3 --import --quit"
+  },
+  {
+   "pid": 48051,
+   "cmd_resumo": "/bin/sh /usr/bin/xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --rendering-driver opengl3 --import --quit"
+  },
+  {
+   "pid": 48116,
+   "cmd_resumo": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --rendering-driver opengl3 --import --quit"
+  },
+  {
+   "pid": 48281,
+   "cmd_resumo": "/bin/sh /usr/bin/xvfb-run -a -s -screen 0 1280x960x24 timeout 900 /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path . --resolution 960x7"
+  },
+  {
+   "pid": 48303,
+   "cmd_resumo": "timeout 900 /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path . --resolution 960x720 res://fluid_proto_render.tscn -- pose=blow out=/hom"
+  },
+  {
+   "pid": 48304,
+   "cmd_resumo": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path . --resolution 960x720 res://fluid_proto_render.tscn -- pose=blow out=/home/hatch/work"
+  }
+ ],
+ "janela_exclusiva": false,
+ "problemas": []
+}
