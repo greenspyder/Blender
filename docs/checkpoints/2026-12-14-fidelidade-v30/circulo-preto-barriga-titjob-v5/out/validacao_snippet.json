@@ -1,0 +1,100 @@
+{
+ "snippet": {
+  "origem": "/home/hatch/workspace/scratch/circulo-preto-barriga-titjob-v4-2026-12-14/out/navel_mask_uniforms.gdshaderinc",
+  "sha256": "5caf288db26874e3deaa8230105dcd4b2d3df437ae6071575f5a9672335da855",
+  "centro": [
+   0.0,
+   0.415,
+   0.093
+  ],
+  "sigma": [
+   0.042,
+   0.05
+  ],
+  "navel_fill": 0.0,
+  "navel_flat": 0.0
+ },
+ "checks": {
+  "hash_v4_esperado": true,
+  "doses_nascem_0": true,
+  "sigma_positivo": true,
+  "centro_v2": true,
+  "sem_shader_type_override": true,
+  "gate_teto_literal": true,
+  "smoothstep_z_bem_formado": true,
+  "clamp_flat_092": true,
+  "gate_teto_toda_varredura": true,
+  "mask_apice_H16_zero_toda_varredura": true,
+  "mask_dent_centro": 1.0,
+  "mask_erro_10_10mm": 0.9078,
+  "mask_erro_20mm_x": 0.7971
+ },
+ "varredura_cy_030_060_resumo": {
+  "0.375": {
+   "gate": [
+    0.46,
+    0.5
+   ],
+   "mask_apice_y065": 0.0,
+   "mask_y054": 0.0
+  },
+  "0.415": {
+   "gate": [
+    0.5,
+    0.54
+   ],
+   "mask_apice_y065": 0.0,
+   "mask_y054": 0.0
+  },
+  "0.455": {
+   "gate": [
+    0.5,
+    0.54
+   ],
+   "mask_apice_y065": 0.0,
+   "mask_y054": 0.0
+  },
+  "0.6": {
+   "gate": [
+    0.5,
+    0.54
+   ],
+   "mask_apice_y065": 0.0,
+   "mask_y054": 0.0
+  }
+ },
+ "orcamento_erro_centro_mm": {
+  "fontes_alocadas": {
+   "skinning_cpu_mm": 2.0,
+   "morph_final_mm": 3.0,
+   "ancora_baricentrica_mm": 2.0,
+   "projecao_conferencia_mm": 3.0
+  },
+  "rss": 5.1,
+  "pior_caso_soma": 10.0,
+  "criterio": "erro medido <=10mm/eixo (mask>=0.908); alocacao RSS 5.1mm deixa margem; se qualquer fonte estourar a alocacao, re-medir antes de setar uniform"
+ },
+ "ancora_schema": {
+  "glb_sha256": "<unico trio fechado>",
+  "surface": "body_011*",
+  "triangulo": [
+   0,
+   0,
+   0
+  ],
+  "baricentricas": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "xyz_posado_titjob": [
+   0.0,
+   0.415,
+   0.093
+  ],
+  "pose": "titjob final",
+  "morphs": "finais",
+  "nota": "ancora em coordenadas de superficie sobrevive a rebuild; xyz posado e derivado, nunca fonte"
+ },
+ "veredito": "Snippet estatico APROVADO p/ compor no shader final (doses 0, teto anti-H16 provado por varredura, sem override). Nao compilado em Godot nesta frente (guarda/fila/prioridades) — compilar e etapa da base final. flat0,5 seguro-nao-indicado; nenhuma dose decidida."
+}

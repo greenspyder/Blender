@@ -1,0 +1,128 @@
+{
+ "clausula": "Validacao SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do video ou declarar sem equivalente direto; print isolado nao basta; portao max_local; Lucas/PC/S25 portao final.",
+ "v4_conferencia": {
+  "RELATORIO.md": {
+   "esperado": "7758ff20897505404510123abb03d7c4b312e70e0efbe20adef898ba1f23096b",
+   "medido": "7758ff20897505404510123abb03d7c4b312e70e0efbe20adef898ba1f23096b",
+   "ok": true
+  },
+  "MANIFESTO.sha256": {
+   "esperado": "93f9ead26edd1ba277fa6d07062a4910a69442818ec94142c1ca37e06afd2559",
+   "medido": "93f9ead26edd1ba277fa6d07062a4910a69442818ec94142c1ca37e06afd2559",
+   "ok": true
+  },
+  "checkpoint.json": {
+   "esperado": "266ec429bf2385678060128e684c27857a54df4e1c5daf6fc3d313f6d6b4a8e8",
+   "medido": "266ec429bf2385678060128e684c27857a54df4e1c5daf6fc3d313f6d6b4a8e8",
+   "ok": true
+  },
+  "DONE": {
+   "esperado": "41bb874418187c1207e8aceb57fe166d50e200bc8e86006abe7339f3bb45b57d",
+   "medido": "41bb874418187c1207e8aceb57fe166d50e200bc8e86006abe7339f3bb45b57d",
+   "ok": true
+  },
+  "out/recentrar_mask.json": {
+   "esperado": "db87d3c451c3315d1baa1c064d98b08d90dd7793801e57341e4db297d6e8f2a2",
+   "medido": "db87d3c451c3315d1baa1c064d98b08d90dd7793801e57341e4db297d6e8f2a2",
+   "ok": true
+  },
+  "out/navel_mask_uniforms.gdshaderinc": {
+   "esperado": "5caf288db26874e3deaa8230105dcd4b2d3df437ae6071575f5a9672335da855",
+   "medido": "5caf288db26874e3deaa8230105dcd4b2d3df437ae6071575f5a9672335da855",
+   "ok": true
+  },
+  "out/contrato_v4.md": {
+   "esperado": "66b725972cd7eb6592ee72ee16a6a4d0b537604343bf9c4d965175dc21ff14ef",
+   "medido": "66b725972cd7eb6592ee72ee16a6a4d0b537604343bf9c4d965175dc21ff14ef",
+   "ok": true
+  }
+ },
+ "v4_manifesto": "14/14",
+ "versoes_mais_novas": {
+  "corpo-unificado": "corpo-unificado-v11-2026-12-14",
+  "barriga-umbigo": "barriga-umbigo-v9-2026-12-14",
+  "titjob-squeeze": "titjob-squeeze-v34-2026-12-14"
+ },
+ "frentes": {
+  "corpo-unificado-v11-2026-12-14": {
+   "dir": "/home/hatch/workspace/scratch/corpo-unificado-v11-2026-12-14",
+   "RELATORIO": [],
+   "MANIFESTO": [],
+   "folhas_sheets": [],
+   "DONE": false,
+   "checkpoint": true,
+   "trio_fechado": false
+  },
+  "barriga-umbigo-v9-2026-12-14": {
+   "dir": "/home/hatch/workspace/scratch/barriga-umbigo-v9-2026-12-14",
+   "RELATORIO": [],
+   "MANIFESTO": [],
+   "folhas_sheets": [],
+   "DONE": false,
+   "checkpoint": true,
+   "trio_fechado": false
+  },
+  "titjob-squeeze-v34-2026-12-14": {
+   "dir": "/home/hatch/workspace/scratch/titjob-squeeze-v34-2026-12-14",
+   "RELATORIO": [],
+   "MANIFESTO": [],
+   "folhas_sheets": [],
+   "DONE": false,
+   "checkpoint": true,
+   "trio_fechado": false
+  }
+ },
+ "godot_rodando_n": 12,
+ "godot_rodando": [
+  {
+   "pid": 138371,
+   "cmd": "timeout 2400 nice -n 10 xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_v17.gd"
+  },
+  {
+   "pid": 138372,
+   "cmd": "/bin/sh /usr/bin/xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_v17.gd"
+  },
+  {
+   "pid": 138450,
+   "cmd": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_v17.gd"
+  },
+  {
+   "pid": 188504,
+   "cmd": "timeout 1200 xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path game14 --script res://tools_costura/harness.gd -- ass v14 /ho"
+  },
+  {
+   "pid": 188505,
+   "cmd": "/bin/sh /usr/bin/xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path game14 --script res://tools_costura/harness.gd -- ass v14"
+  },
+  {
+   "pid": 188526,
+   "cmd": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path game14 --script res://tools_costura/harness.gd -- ass v14 /home/hatch/workspace/scratc"
+  },
+  {
+   "pid": 189221,
+   "cmd": "timeout 1200 xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_v11.gd -- variant=diag poses=base,"
+  },
+  {
+   "pid": 189224,
+   "cmd": "/bin/sh /usr/bin/xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_v11.gd -- variant=diag poses=b"
+  },
+  {
+   "pid": 189262,
+   "cmd": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_v11.gd -- variant=diag poses=base,titjob"
+  },
+  {
+   "pid": 189504,
+   "cmd": "timeout 900 xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --rendering-driver opengl3 --script res://render_perna.gd"
+  },
+  {
+   "pid": 189505,
+   "cmd": "/bin/sh /usr/bin/xvfb-run -a /home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --rendering-driver opengl3 --script res://render_per"
+  },
+  {
+   "pid": 189531,
+   "cmd": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --rendering-driver opengl3 --script res://render_perna.gd -- cage=res://cage_pern"
+  }
+ ],
+ "trio_final_fechado": false,
+ "decisao": "OFFLINE: trio final nao fechado por hash e/ou fila Godot ocupada competindo prioridades (perna/bracos/maos/rosto); snapshot unico sem polling, nenhum Godot lancado/compilado, nenhum GLB empilhado, dose nao presumida; entrega = validar snippet estaticamente + contrato centro ancora"
+}
