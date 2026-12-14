@@ -1,0 +1,12 @@
+titjob-squeeze-v29-2026-12-14 manifesto (scratch, sem integracao/commit/push, dose/Q18/tdose nao decididos)
+clausula: Validacao SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do video ou declarar sem equivalente direto; print isolado nao basta; portao max_local; Lucas/PC/S25 portao final.
+sem render/sem julgamento visual nesta rodada, render depois das prioridades perna/bracos/maos/rosto/circulo; etapa manual 04_julgamento_visual presente (correcao auditoria infra 1s)
+eca52039f1da302b1eba095c7b6ee5023d3db61d10ec639d663648b90020473f  BRIEF.json
+b1bcc573bf79138e8d94242c1525c6f0c80dfad7fd0db20a754c03d908ecdb60  front.json
+c8c938e244976a24e6008f473d2da6d26b4f30ca714a422aeb1cf22c3e9e5faf  campo_v29.py
+bd780a7a10fd45c26583b80562a7a9e17bc23a88d69a648cefe5bdc607467176  scripts/passo_fontes.py
+20cf98e1712cd8536c06c8427a2fa7cb1b72f932e0058ada9d285572c27ee02f  out/fontes.json
+8e1acc889449eaa5f2cf087704d1169f63aec4d9582504fd8b5d038e3605144f  out/campo_v29.json
+013b0661cf47a7a9b43b64701d52d257e0ef8200ee075c5c8ce9ac05185fd693  receita_campo_v29.json
+9e1a124cf5467ee4be4210bbfb45d998f6e9e30974e2dc724aab3822a6a7a22e  out/julgamento.md
+01328ca94477d622d03dd8c9ffb69299bfb425bfe15e450653aa52b8e678c659  RELATORIO_V29.md

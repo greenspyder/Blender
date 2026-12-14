@@ -1,0 +1,853 @@
+{
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "metodo": "offline LBS+morph (morph antes skinning, ordem glTF); sem render nesta rodada (render depois das prioridades); shelf/bulge/canal NAO empilhados sobre helper_domo H16",
+ "glb_v11_sha256": "f18f018a72d6ef445980e3f023794fbadf1b356cb989d43f0d526579c3df677f",
+ "dict": "titjob_OH",
+ "pesos_morph": {
+  "corr_breast_titjob_l": 0.0122,
+  "corr_breast_titjob_r": 0.0078,
+  "corr_hip_flex_ass": 0.0,
+  "corr_hip_flex_ride": 0.0001,
+  "corr_torso_titjob": 0.0,
+  "helper_domo_titjob": 1.0,
+  "protoG_thigh": 1.0,
+  "protoV3_volume": 0.0,
+  "protoV6_sulco": 1.0
+ },
+ "centros_reautorados": {
+  "L": {
+   "apice_mm": [
+    94.3,
+    647.8,
+    276.0
+   ],
+   "palma_mm": [
+    104.3,
+    577.8,
+    265.0
+   ],
+   "dedos_mm": [
+    72.3,
+    597.8,
+    280.0
+   ]
+  },
+  "R": {
+   "apice_mm": [
+    -89.0,
+    655.3,
+    278.0
+   ],
+   "palma_mm": [
+    -99.0,
+    585.3,
+    267.0
+   ],
+   "dedos_mm": [
+    -67.0,
+    605.3,
+    282.0
+   ]
+  }
+ },
+ "eixo_peca_remedido_provisorio": {
+  "glb_sha256": "8c7a74e11c441595382fca20b5fe813fef2af9b84f327132fb08942adba15f43",
+  "verts": 3455,
+  "bbox_cru_mm": [
+   [
+    -56.8,
+    1074.7,
+    121.8
+   ],
+   [
+    6.9,
+    1262.9,
+    235.1
+   ]
+  ],
+  "transform_declarado": "PENIS_POS(19,-592,513)mm rotX-24 escala1.12 (render_v11.gd, dict OH/OJ bracos v2/v3)",
+  "bbox_pos_transform_mm": [
+   [
+    -44.6,
+    572.3,
+    122.7
+   ],
+   [
+    26.7,
+    793.9,
+    213.3
+   ]
+  ],
+  "eixo_A_mm": [
+   -1.8,
+   572.9,
+   165.1
+  ],
+  "eixo_B_mm": [
+   5.6,
+   787.5,
+   171.1
+  ],
+  "comprimento_p2_p98_mm": 214.9,
+  "raio_terco_central_mm": {
+   "p50": 23.8,
+   "p90": 39.7,
+   "max": 48.8
+  },
+  "estado": "PROVISORIO: titjob do v11 ainda nao renderizado pela frente dona; sem claim de peca real/folga final"
+ },
+ "raio_ref_p90_mm": 23.8,
+ "trio_estado_ao_conferir": {
+  "bracos_v7": {
+   "relatorios": [
+    "RELATORIO_v6_ref.md"
+   ],
+   "out": [
+    "fontes.json",
+    "sweep_v7.json"
+   ]
+  },
+  "maos_v16": {
+   "relatorios": [],
+   "out": []
+  },
+  "unificado_v11": {
+   "relatorios": [],
+   "out": [
+    "diag.json"
+   ]
+  }
+ },
+ "sem_campo_eixo_remedido": {
+  "dose": 0,
+  "amount": 0,
+  "modo": "v29",
+  "escala_extra": 1.0,
+  "indent_depth_mm": 8.5,
+  "gate_z_mm": [
+   140,
+   280
+  ],
+  "max_local_mm": 0.0,
+  "pior_aresta": null,
+  "folga_eixo_provisorio_mm": -2.4,
+  "clipping_verts": 1,
+  "contato_0_2mm": 0,
+  "apice_L_mm": [
+   94.3,
+   647.8,
+   276.0
+  ],
+  "apice_R_mm": [
+   -89.0,
+   655.3,
+   278.0
+  ],
+  "parede_medial_min_absx_mm": 0.0,
+  "strip_ao_max": 0.0,
+  "strip_ao_grad_max_aresta": 0.0
+ },
+ "sem_campo_eixo_cage_v28_r21": {
+  "dose": 0,
+  "amount": 0,
+  "modo": "v29",
+  "escala_extra": 1.0,
+  "indent_depth_mm": 8.5,
+  "gate_z_mm": [
+   140,
+   280
+  ],
+  "max_local_mm": 0.0,
+  "pior_aresta": null,
+  "folga_eixo_provisorio_mm": -4.9,
+  "clipping_verts": 2,
+  "contato_0_2mm": 0,
+  "apice_L_mm": [
+   94.3,
+   647.8,
+   276.0
+  ],
+  "apice_R_mm": [
+   -89.0,
+   655.3,
+   278.0
+  ],
+  "parede_medial_min_absx_mm": 0.0,
+  "strip_ao_max": 0.0,
+  "strip_ao_grad_max_aresta": 0.0
+ },
+ "sweep_escala_extra_dose1": {
+  "esc1.0": {
+   "dose": 1.0,
+   "amount": 1.0,
+   "modo": "v29",
+   "escala_extra": 1.0,
+   "indent_depth_mm": 8.5,
+   "gate_z_mm": [
+    140,
+    280
+   ],
+   "max_local_mm": 13.76,
+   "pior_aresta": {
+    "mesh": "body.011_nova",
+    "aresta_mm": 43.9,
+    "p0_mm": [
+     57,
+     700,
+     251
+    ],
+    "p1_mm": [
+     33,
+     732,
+     232
+    ]
+   },
+   "folga_eixo_provisorio_mm": -2.4,
+   "clipping_verts": 1,
+   "contato_0_2mm": 0,
+   "apice_L_mm": [
+    94.3,
+    647.8,
+    276.0
+   ],
+   "apice_R_mm": [
+    -89.0,
+    655.3,
+    278.0
+   ],
+   "parede_medial_min_absx_mm": 0.0,
+   "strip_ao_max": 0.6,
+   "strip_ao_grad_max_aresta": 0.403
+  },
+  "esc0.7": {
+   "dose": 1.0,
+   "amount": 1.0,
+   "modo": "v29",
+   "escala_extra": 0.7,
+   "indent_depth_mm": 8.5,
+   "gate_z_mm": [
+    140,
+    280
+   ],
+   "max_local_mm": 9.69,
+   "pior_aresta": {
+    "mesh": "body.011_nova",
+    "aresta_mm": 43.9,
+    "p0_mm": [
+     57,
+     700,
+     251
+    ],
+    "p1_mm": [
+     33,
+     732,
+     232
+    ]
+   },
+   "folga_eixo_provisorio_mm": -2.4,
+   "clipping_verts": 1,
+   "contato_0_2mm": 0,
+   "apice_L_mm": [
+    94.3,
+    647.8,
+    276.0
+   ],
+   "apice_R_mm": [
+    -89.0,
+    655.3,
+    278.0
+   ],
+   "parede_medial_min_absx_mm": 0.0,
+   "strip_ao_max": 0.6,
+   "strip_ao_grad_max_aresta": 0.403
+  },
+  "esc0.55": {
+   "dose": 1.0,
+   "amount": 1.0,
+   "modo": "v29",
+   "escala_extra": 0.55,
+   "indent_depth_mm": 8.5,
+   "gate_z_mm": [
+    140,
+    280
+   ],
+   "max_local_mm": 8.48,
+   "pior_aresta": {
+    "mesh": "body.011_nova",
+    "aresta_mm": 44.0,
+    "p0_mm": [
+     107,
+     630,
+     256
+    ],
+    "p1_mm": [
+     82,
+     666,
+     259
+    ]
+   },
+   "folga_eixo_provisorio_mm": -2.4,
+   "clipping_verts": 1,
+   "contato_0_2mm": 0,
+   "apice_L_mm": [
+    94.3,
+    647.8,
+    276.0
+   ],
+   "apice_R_mm": [
+    -89.0,
+    655.3,
+    278.0
+   ],
+   "parede_medial_min_absx_mm": 0.0,
+   "strip_ao_max": 0.6,
+   "strip_ao_grad_max_aresta": 0.403
+  },
+  "esc0.45": {
+   "dose": 1.0,
+   "amount": 1.0,
+   "modo": "v29",
+   "escala_extra": 0.45,
+   "indent_depth_mm": 8.5,
+   "gate_z_mm": [
+    140,
+    280
+   ],
+   "max_local_mm": 7.85,
+   "pior_aresta": {
+    "mesh": "body.011_nova",
+    "aresta_mm": 44.0,
+    "p0_mm": [
+     107,
+     630,
+     256
+    ],
+    "p1_mm": [
+     82,
+     666,
+     259
+    ]
+   },
+   "folga_eixo_provisorio_mm": -2.4,
+   "clipping_verts": 1,
+   "contato_0_2mm": 0,
+   "apice_L_mm": [
+    94.3,
+    647.8,
+    276.0
+   ],
+   "apice_R_mm": [
+    -89.0,
+    655.3,
+    278.0
+   ],
+   "parede_medial_min_absx_mm": 0.0,
+   "strip_ao_max": 0.6,
+   "strip_ao_grad_max_aresta": 0.403
+  }
+ },
+ "vencedor": {
+  "escala_extra": 0.7,
+  "criterio": "maior escala do extra com max_local<=10 em dose1 comparacao"
+ },
+ "v29_dose0.5": {
+  "dose": 0.5,
+  "amount": 1.0,
+  "modo": "v29",
+  "escala_extra": 0.7,
+  "indent_depth_mm": 8.5,
+  "gate_z_mm": [
+   140,
+   280
+  ],
+  "max_local_mm": 4.85,
+  "pior_aresta": {
+   "mesh": "body.011_nova",
+   "aresta_mm": 43.9,
+   "p0_mm": [
+    57,
+    700,
+    251
+   ],
+   "p1_mm": [
+    33,
+    732,
+    232
+   ]
+  },
+  "folga_eixo_provisorio_mm": -2.4,
+  "clipping_verts": 1,
+  "contato_0_2mm": 0,
+  "apice_L_mm": [
+   94.3,
+   647.8,
+   276.0
+  ],
+  "apice_R_mm": [
+   -89.0,
+   655.3,
+   278.0
+  ],
+  "parede_medial_min_absx_mm": 0.0,
+  "strip_ao_max": 0.3,
+  "strip_ao_grad_max_aresta": 0.202
+ },
+ "v29_dose1.0": {
+  "dose": 1.0,
+  "amount": 1.0,
+  "modo": "v29",
+  "escala_extra": 0.7,
+  "indent_depth_mm": 8.5,
+  "gate_z_mm": [
+   140,
+   280
+  ],
+  "max_local_mm": 9.69,
+  "pior_aresta": {
+   "mesh": "body.011_nova",
+   "aresta_mm": 43.9,
+   "p0_mm": [
+    57,
+    700,
+    251
+   ],
+   "p1_mm": [
+    33,
+    732,
+    232
+   ]
+  },
+  "folga_eixo_provisorio_mm": -2.4,
+  "clipping_verts": 1,
+  "contato_0_2mm": 0,
+  "apice_L_mm": [
+   94.3,
+   647.8,
+   276.0
+  ],
+  "apice_R_mm": [
+   -89.0,
+   655.3,
+   278.0
+  ],
+  "parede_medial_min_absx_mm": 0.0,
+  "strip_ao_max": 0.6,
+  "strip_ao_grad_max_aresta": 0.403
+ },
+ "v29_dose1_indent_so": {
+  "dose": 1.0,
+  "amount": 1.0,
+  "modo": "indent",
+  "escala_extra": 0.7,
+  "indent_depth_mm": 8.5,
+  "gate_z_mm": [
+   140,
+   280
+  ],
+  "max_local_mm": 8.13,
+  "pior_aresta": {
+   "mesh": "body.011_nova",
+   "aresta_mm": 35.4,
+   "p0_mm": [
+    -79,
+    617,
+    230
+   ],
+   "p1_mm": [
+    -53,
+    608,
+    208
+   ]
+  },
+  "folga_eixo_provisorio_mm": -2.4,
+  "clipping_verts": 1,
+  "contato_0_2mm": 0,
+  "apice_L_mm": [
+   94.3,
+   647.8,
+   276.0
+  ],
+  "apice_R_mm": [
+   -89.0,
+   655.3,
+   278.0
+  ],
+  "parede_medial_min_absx_mm": 0.0,
+  "strip_ao_max": 0.6,
+  "strip_ao_grad_max_aresta": 0.403
+ },
+ "v29_dose1_extra_so": {
+  "dose": 1.0,
+  "amount": 1.0,
+  "modo": "extra",
+  "escala_extra": 0.7,
+  "indent_depth_mm": 8.5,
+  "gate_z_mm": [
+   140,
+   280
+  ],
+  "max_local_mm": 9.51,
+  "pior_aresta": {
+   "mesh": "body.011_nova",
+   "aresta_mm": 43.9,
+   "p0_mm": [
+    57,
+    700,
+    251
+   ],
+   "p1_mm": [
+    33,
+    732,
+    232
+   ]
+  },
+  "folga_eixo_provisorio_mm": -2.4,
+  "clipping_verts": 1,
+  "contato_0_2mm": 0,
+  "apice_L_mm": [
+   94.3,
+   647.8,
+   276.0
+  ],
+  "apice_R_mm": [
+   -89.0,
+   655.3,
+   278.0
+  ],
+  "parede_medial_min_absx_mm": 0.0,
+  "strip_ao_max": 0.6,
+  "strip_ao_grad_max_aresta": 0.403
+ },
+ "v29_dose1_gate_estreito_120_210": {
+  "dose": 1.0,
+  "amount": 1.0,
+  "modo": "v29",
+  "escala_extra": 0.7,
+  "indent_depth_mm": 8.5,
+  "gate_z_mm": [
+   120,
+   210
+  ],
+  "max_local_mm": 10.25,
+  "pior_aresta": {
+   "mesh": "body.011_nova",
+   "aresta_mm": 43.9,
+   "p0_mm": [
+    57,
+    700,
+    251
+   ],
+   "p1_mm": [
+    33,
+    732,
+    232
+   ]
+  },
+  "folga_eixo_provisorio_mm": -2.4,
+  "clipping_verts": 1,
+  "contato_0_2mm": 0,
+  "apice_L_mm": [
+   94.3,
+   647.8,
+   276.0
+  ],
+  "apice_R_mm": [
+   -89.0,
+   655.3,
+   278.0
+  ],
+  "parede_medial_min_absx_mm": 0.0,
+  "strip_ao_max": 0.6,
+  "strip_ao_grad_max_aresta": 0.403
+ },
+ "v29_dose1_gate_muito_largo_100_320": {
+  "dose": 1.0,
+  "amount": 1.0,
+  "modo": "v29",
+  "escala_extra": 0.7,
+  "indent_depth_mm": 8.5,
+  "gate_z_mm": [
+   100,
+   320
+  ],
+  "max_local_mm": 9.14,
+  "pior_aresta": {
+   "mesh": "body.011_nova",
+   "aresta_mm": 44.0,
+   "p0_mm": [
+    107,
+    630,
+    256
+   ],
+   "p1_mm": [
+    82,
+    666,
+    259
+   ]
+  },
+  "folga_eixo_provisorio_mm": -2.4,
+  "clipping_verts": 1,
+  "contato_0_2mm": 0,
+  "apice_L_mm": [
+   94.3,
+   647.8,
+   276.0
+  ],
+  "apice_R_mm": [
+   -89.0,
+   655.3,
+   278.0
+  ],
+  "parede_medial_min_absx_mm": 0.0,
+  "strip_ao_max": 0.6,
+  "strip_ao_grad_max_aresta": 0.403
+ },
+ "v29_dose1_amount055_r_mais3": {
+  "dose": 1.0,
+  "amount": 0.55,
+  "modo": "v29",
+  "escala_extra": 0.7,
+  "indent_depth_mm": 8.5,
+  "gate_z_mm": [
+   140,
+   280
+  ],
+  "max_local_mm": 9.69,
+  "pior_aresta": {
+   "mesh": "body.011_nova",
+   "aresta_mm": 43.9,
+   "p0_mm": [
+    57,
+    700,
+    251
+   ],
+   "p1_mm": [
+    33,
+    732,
+    232
+   ]
+  },
+  "folga_eixo_provisorio_mm": -5.4,
+  "clipping_verts": 1,
+  "contato_0_2mm": 2,
+  "apice_L_mm": [
+   94.3,
+   647.8,
+   276.0
+  ],
+  "apice_R_mm": [
+   -89.0,
+   655.3,
+   278.0
+  ],
+  "parede_medial_min_absx_mm": 0.0,
+  "strip_ao_max": 0.6,
+  "strip_ao_grad_max_aresta": 0.403
+ },
+ "v29_dose1_amount122_r_menos2": {
+  "dose": 1.0,
+  "amount": 1.22,
+  "modo": "v29",
+  "escala_extra": 0.7,
+  "indent_depth_mm": 8.5,
+  "gate_z_mm": [
+   140,
+   280
+  ],
+  "max_local_mm": 9.69,
+  "pior_aresta": {
+   "mesh": "body.011_nova",
+   "aresta_mm": 43.9,
+   "p0_mm": [
+    57,
+    700,
+    251
+   ],
+   "p1_mm": [
+    33,
+    732,
+    232
+   ]
+  },
+  "folga_eixo_provisorio_mm": -0.4,
+  "clipping_verts": 1,
+  "contato_0_2mm": 0,
+  "apice_L_mm": [
+   94.3,
+   647.8,
+   276.0
+  ],
+  "apice_R_mm": [
+   -89.0,
+   655.3,
+   278.0
+  ],
+  "parede_medial_min_absx_mm": 0.0,
+  "strip_ao_max": 0.6,
+  "strip_ao_grad_max_aresta": 0.403
+ },
+ "v29_dose1_eixo_cage_v28_r21": {
+  "dose": 1.0,
+  "amount": 1.0,
+  "modo": "v29",
+  "escala_extra": 0.7,
+  "indent_depth_mm": 8.5,
+  "gate_z_mm": [
+   140,
+   280
+  ],
+  "max_local_mm": 9.7,
+  "pior_aresta": {
+   "mesh": "body.011_nova",
+   "aresta_mm": 43.9,
+   "p0_mm": [
+    57,
+    700,
+    251
+   ],
+   "p1_mm": [
+    33,
+    732,
+    232
+   ]
+  },
+  "folga_eixo_provisorio_mm": -4.9,
+  "clipping_verts": 2,
+  "contato_0_2mm": 0,
+  "apice_L_mm": [
+   94.3,
+   647.8,
+   276.0
+  ],
+  "apice_R_mm": [
+   -89.0,
+   655.3,
+   278.0
+  ],
+  "parede_medial_min_absx_mm": 0.0,
+  "strip_ao_max": 0.6,
+  "strip_ao_grad_max_aresta": 0.403
+ },
+ "sem_campo_eixo_remedido_r21": {
+  "dose": 0,
+  "amount": 0,
+  "modo": "v29",
+  "escala_extra": 1.0,
+  "indent_depth_mm": 8.5,
+  "gate_z_mm": [
+   140,
+   280
+  ],
+  "max_local_mm": 0.0,
+  "pior_aresta": null,
+  "folga_eixo_provisorio_mm": 0.4,
+  "clipping_verts": 0,
+  "contato_0_2mm": 1,
+  "apice_L_mm": [
+   94.3,
+   647.8,
+   276.0
+  ],
+  "apice_R_mm": [
+   -89.0,
+   655.3,
+   278.0
+  ],
+  "parede_medial_min_absx_mm": 0.0,
+  "strip_ao_max": 0.0,
+  "strip_ao_grad_max_aresta": 0.0
+ },
+ "v29_dose1_eixo_remedido_r21": {
+  "dose": 1.0,
+  "amount": 1.0,
+  "modo": "v29",
+  "escala_extra": 0.7,
+  "indent_depth_mm": 8.5,
+  "gate_z_mm": [
+   140,
+   280
+  ],
+  "max_local_mm": 9.69,
+  "pior_aresta": {
+   "mesh": "body.011_nova",
+   "aresta_mm": 43.9,
+   "p0_mm": [
+    57,
+    700,
+    251
+   ],
+   "p1_mm": [
+    33,
+    732,
+    232
+   ]
+  },
+  "folga_eixo_provisorio_mm": 0.4,
+  "clipping_verts": 0,
+  "contato_0_2mm": 1,
+  "apice_L_mm": [
+   94.3,
+   647.8,
+   276.0
+  ],
+  "apice_R_mm": [
+   -89.0,
+   655.3,
+   278.0
+  ],
+  "parede_medial_min_absx_mm": 0.0,
+  "strip_ao_max": 0.6,
+  "strip_ao_grad_max_aresta": 0.403
+ },
+ "superficie_z_mm": {
+  "sem_campo": {
+   "domo_y060_068": 261.2,
+   "centro_y060_068": 263.4,
+   "topo_y070_078": 250.9,
+   "underside_y052_058": 271.9
+  },
+  "v29_dose1": {
+   "domo_y060_068": 274.7,
+   "centro_y060_068": 281.3,
+   "topo_y070_078": 273.2,
+   "underside_y052_058": 272.2
+  }
+ },
+ "apice_body011": {
+  "nota": "areola_bico_autorado (pre-tL) nao recebe campo; apice areola imovel e preservacao, nao centro errado (v28)",
+  "L": {
+   "sem_mm": [
+    102.1,
+    662.5,
+    263.3
+   ],
+   "com_v29_dose1_mm": [
+    98.9,
+    667.4,
+    273.6
+   ],
+   "disp_mm": [
+    -3.1,
+    4.9,
+    10.2
+   ]
+  },
+  "R": {
+   "sem_mm": [
+    -54.3,
+    575.5,
+    271.9
+   ],
+   "com_v29_dose1_mm": [
+    -47.7,
+    585.6,
+    277.0
+   ],
+   "disp_mm": [
+    6.6,
+    10.1,
+    5.1
+   ]
+  }
+ }
+}
