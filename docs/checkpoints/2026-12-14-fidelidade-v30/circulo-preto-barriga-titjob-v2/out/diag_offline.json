@@ -1,0 +1,456 @@
+{
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "hide_normativo": "somente dress_001* + panties_001* (nomes Godot); nunca body_010* normativo (DIAG rotulado)",
+ "equivalencia_nomes": "GLB usa ponto (dress.001* 10 + panties.001* 1 + body.010* 10); Godot sanitiza '.'->'_' (dress_001* 10 + panties_001* 1 = 11 ocultos no probe v1/v11; body_010* 10 so DIAG). Padroes com underscore casam 0 no GLB cru e 11/10 no Godot; padroes com ponto casam 11/10 no GLB cru e 0 no Godot. v1 escreveu dress.001*/panties.001*/body.010 = nomes GLB, equivalentes aos normativos Godot, sem divergencia de conjunto.",
+ "bases": {
+  "cage_v1": {
+   "sha256": "5d7bb3dd6a8bc3b2be8039f0752f485b3040c244ad47f5b708a1528229a41e62",
+   "mesh_nodes": 30,
+   "padroes": {
+    "dress_001*": {
+     "n": 0,
+     "nomes": []
+    },
+    "panties_001*": {
+     "n": 0,
+     "nomes": []
+    },
+    "body_010*": {
+     "n": 0,
+     "nomes": []
+    },
+    "dress.001*": {
+     "n": 10,
+     "nomes": [
+      "dress.001",
+      "dress.001_hip_ass",
+      "dress.001_hip_ride",
+      "dress.001_torso",
+      "dress.001_breast_l_x_torso",
+      "dress.001_breast_r_x_torso",
+      "dress.001_hip_ass_x_hip_ride",
+      "dress.001_torso_x_hip_ass",
+      "dress.001_torso_x_hip_ride",
+      "dress.001_torso_x_hip_ass_x_hip_ride"
+     ]
+    },
+    "panties.001*": {
+     "n": 1,
+     "nomes": [
+      "panties.001"
+     ]
+    },
+    "body.010*": {
+     "n": 10,
+     "nomes": [
+      "body.010",
+      "body.010_breast_l",
+      "body.010_breast_r",
+      "body.010_hip_ass",
+      "body.010_torso",
+      "body.010_breast_l_x_torso",
+      "body.010_breast_r_x_torso",
+      "body.010_hip_ass_x_hip_ride",
+      "body.010_torso_x_hip_ass",
+      "body.010_torso_x_hip_ass_x_hip_ride"
+     ]
+    },
+    "body.011*": {
+     "n": 1,
+     "nomes": [
+      "body.011"
+     ]
+    },
+    "pelve_decal_*": {
+     "n": 0,
+     "nomes": []
+    }
+   },
+   "body011_prims": 1,
+   "body011_prim0_mat": "skin.001",
+   "body011_prim0_attrs": [
+    "POSITION",
+    "NORMAL",
+    "TEXCOORD_0",
+    "JOINTS_0",
+    "WEIGHTS_0"
+   ],
+   "body011_targets": [
+    "corr_breast_titjob_l",
+    "corr_breast_titjob_r",
+    "corr_torso_titjob",
+    "corr_hip_flex_ass",
+    "corr_hip_flex_ride"
+   ],
+   "strip_centro_rest": {
+    "y1.06": {
+     "n": 3,
+     "zmax_mm": 89.3
+    },
+    "y1.08": {
+     "n": 3,
+     "zmax_mm": 90.5
+    },
+    "y1.10": {
+     "n": 3,
+     "zmax_mm": 89.3
+    },
+    "y1.12": {
+     "n": 6,
+     "zmax_mm": 93.2
+    },
+    "y1.14": {
+     "n": 3,
+     "zmax_mm": 124.7
+    }
+   },
+   "normal_barriga_rest_graus_vs_z": {
+    "n": 209,
+    "mediana": 16.4,
+    "p90": 27.6,
+    "max": 33.3
+   }
+  },
+  "unificado_v11_candidato": {
+   "sha256": "f18f018a72d6ef445980e3f023794fbadf1b356cb989d43f0d526579c3df677f",
+   "mesh_nodes": 38,
+   "padroes": {
+    "dress_001*": {
+     "n": 0,
+     "nomes": []
+    },
+    "panties_001*": {
+     "n": 0,
+     "nomes": []
+    },
+    "body_010*": {
+     "n": 0,
+     "nomes": []
+    },
+    "dress.001*": {
+     "n": 10,
+     "nomes": [
+      "dress.001",
+      "dress.001_hip_ass",
+      "dress.001_hip_ride",
+      "dress.001_torso",
+      "dress.001_breast_l_x_torso",
+      "dress.001_breast_r_x_torso",
+      "dress.001_hip_ass_x_hip_ride",
+      "dress.001_torso_x_hip_ass",
+      "dress.001_torso_x_hip_ride",
+      "dress.001_torso_x_hip_ass_x_hip_ride"
+     ]
+    },
+    "panties.001*": {
+     "n": 1,
+     "nomes": [
+      "panties.001"
+     ]
+    },
+    "body.010*": {
+     "n": 10,
+     "nomes": [
+      "body.010",
+      "body.010_breast_l",
+      "body.010_breast_r",
+      "body.010_hip_ass",
+      "body.010_torso",
+      "body.010_breast_l_x_torso",
+      "body.010_breast_r_x_torso",
+      "body.010_hip_ass_x_hip_ride",
+      "body.010_torso_x_hip_ass",
+      "body.010_torso_x_hip_ass_x_hip_ride"
+     ]
+    },
+    "body.011*": {
+     "n": 1,
+     "nomes": [
+      "body.011"
+     ]
+    },
+    "pelve_decal_*": {
+     "n": 3,
+     "nomes": [
+      "pelve_decal_base",
+      "pelve_decal_ass",
+      "pelve_decal_ride"
+     ]
+    }
+   },
+   "body011_prims": 4,
+   "body011_prim0_mat": "skin.001",
+   "body011_prim0_attrs": [
+    "POSITION",
+    "NORMAL",
+    "TEXCOORD_0",
+    "JOINTS_0",
+    "WEIGHTS_0",
+    "COLOR_0"
+   ],
+   "body011_targets": [
+    "corr_breast_titjob_l",
+    "corr_breast_titjob_r",
+    "corr_torso_titjob",
+    "corr_hip_flex_ass",
+    "corr_hip_flex_ride",
+    "protoD_squeeze",
+    "protoD_groin",
+    "protoE_wrap",
+    "protoF_breast",
+    "protoG_breast_a",
+    "protoG_breast_b",
+    "protoG_breast_c",
+    "protoG_thigh",
+    "protoH_cap",
+    "protoH_thigh2",
+    "protoH_breast_b2",
+    "protoI_squeeze",
+    "protoI_thigh3",
+    "protoV3_volume",
+    "helper_domo_titjob",
+    "protoV6_sulco"
+   ],
+   "strip_centro_rest": {
+    "y1.06": {
+     "n": 3,
+     "zmax_mm": 94.7
+    },
+    "y1.08": {
+     "n": 3,
+     "zmax_mm": 98.5
+    },
+    "y1.10": {
+     "n": 3,
+     "zmax_mm": 100.1
+    },
+    "y1.12": {
+     "n": 3,
+     "zmax_mm": 121.2
+    },
+    "y1.14": {
+     "n": 2,
+     "zmax_mm": 149.4
+    }
+   },
+   "normal_barriga_rest_graus_vs_z": {
+    "n": 169,
+    "mediana": 7.0,
+    "p90": 11.3,
+    "max": 14.9
+   }
+  },
+  "barriga_v9_zM": {
+   "sha256": "dd2e392c6c10ffe8c09f72eca6b46cb94849186505e14eb517f4eaf1f4321554",
+   "mesh_nodes": 35,
+   "padroes": {
+    "dress_001*": {
+     "n": 0,
+     "nomes": []
+    },
+    "panties_001*": {
+     "n": 0,
+     "nomes": []
+    },
+    "body_010*": {
+     "n": 0,
+     "nomes": []
+    },
+    "dress.001*": {
+     "n": 10,
+     "nomes": [
+      "dress.001",
+      "dress.001_hip_ass",
+      "dress.001_hip_ride",
+      "dress.001_torso",
+      "dress.001_breast_l_x_torso",
+      "dress.001_breast_r_x_torso",
+      "dress.001_hip_ass_x_hip_ride",
+      "dress.001_torso_x_hip_ass",
+      "dress.001_torso_x_hip_ride",
+      "dress.001_torso_x_hip_ass_x_hip_ride"
+     ]
+    },
+    "panties.001*": {
+     "n": 1,
+     "nomes": [
+      "panties.001"
+     ]
+    },
+    "body.010*": {
+     "n": 10,
+     "nomes": [
+      "body.010",
+      "body.010_breast_l",
+      "body.010_breast_r",
+      "body.010_hip_ass",
+      "body.010_torso",
+      "body.010_breast_l_x_torso",
+      "body.010_breast_r_x_torso",
+      "body.010_hip_ass_x_hip_ride",
+      "body.010_torso_x_hip_ass",
+      "body.010_torso_x_hip_ass_x_hip_ride"
+     ]
+    },
+    "body.011*": {
+     "n": 1,
+     "nomes": [
+      "body.011"
+     ]
+    },
+    "pelve_decal_*": {
+     "n": 3,
+     "nomes": [
+      "pelve_decal_base",
+      "pelve_decal_ass",
+      "pelve_decal_ride"
+     ]
+    }
+   },
+   "body011_prims": 1,
+   "body011_prim0_mat": "skin.001",
+   "body011_prim0_attrs": [
+    "POSITION",
+    "NORMAL",
+    "TEXCOORD_0",
+    "JOINTS_0",
+    "WEIGHTS_0"
+   ],
+   "body011_targets": [
+    "corr_breast_titjob_l",
+    "corr_breast_titjob_r",
+    "corr_torso_titjob",
+    "corr_hip_flex_ass",
+    "corr_hip_flex_ride",
+    "protoD_squeeze",
+    "protoD_groin",
+    "protoE_wrap",
+    "protoF_breast",
+    "protoG_breast_a",
+    "protoG_breast_b",
+    "protoG_breast_c",
+    "protoG_thigh",
+    "protoH_cap",
+    "protoH_thigh2",
+    "protoH_breast_b2",
+    "protoI_squeeze",
+    "protoI_thigh3",
+    "protoV3_volume"
+   ],
+   "strip_centro_rest": {
+    "y1.06": {
+     "n": 3,
+     "zmax_mm": 97.8
+    },
+    "y1.08": {
+     "n": 3,
+     "zmax_mm": 102.1
+    },
+    "y1.10": {
+     "n": 4,
+     "zmax_mm": 107.1
+    },
+    "y1.12": {
+     "n": 2,
+     "zmax_mm": 127.7
+    },
+    "y1.14": {
+     "n": 1,
+     "zmax_mm": 132.3
+    }
+   },
+   "normal_barriga_rest_graus_vs_z": {
+    "n": 166,
+    "mediana": 7.6,
+    "p90": 11.9,
+    "max": 14.4
+   }
+  }
+ },
+ "posado_titjob_OH_v11": {
+  "umbigo_rest_y1.09-1.12": {
+   "n": 6,
+   "centroide_posado": [
+    -0.0,
+    0.4149,
+    0.0928
+   ],
+   "min_posado": [
+    -0.017,
+    0.4072,
+    0.0921
+   ],
+   "max_posado": [
+    0.0168,
+    0.4226,
+    0.0931
+   ]
+  },
+  "barriga_rest_y1.02-1.18": {
+   "n": 128,
+   "centroide_posado": [
+    -0.0001,
+    0.4355,
+    0.0967
+   ],
+   "min_posado": [
+    -0.0734,
+    0.3793,
+    0.0761
+   ],
+   "max_posado": [
+    0.0734,
+    0.5193,
+    0.105
+   ]
+  },
+  "peito_rest_y1.30-1.40_z>0.08": {
+   "n": 294,
+   "centroide_posado": [
+    -0.0007,
+    0.6469,
+    0.1669
+   ],
+   "min_posado": [
+    -0.1613,
+    0.5707,
+    0.0677
+   ],
+   "max_posado": [
+    0.1625,
+    0.7919,
+    0.2596
+   ]
+  },
+  "normal_media_barriga_posada": [
+   -0.0,
+   -0.0759,
+   0.9617
+  ]
+ },
+ "receita_re_medida": {
+  "centro_posado": [
+   0.0,
+   0.415,
+   0.093
+  ],
+  "sigma_mm": [
+   42,
+   50
+  ],
+  "gate": "z smoothstep(0.03,0.07) * (1-smoothstep(0.50,0.54,y)); peito posado y>=0.57 fora do gate",
+  "navel_fill": "disp +z * fill (m), gaussiana centro/sigma acima",
+  "navel_flat": "blend da normal p/ normalize(0,-0.08,1), clamp 0.92",
+  "variantes": [
+   "antes(shader dose0)",
+   "antes_material(sem override)",
+   "fill10",
+   "fill10+flat0.5",
+   "fill7+flat0.7",
+   "flat0.7",
+   "ambiente_so DIAG",
+   "diag_sem_body010 DIAG"
+  ],
+  "dose": "NAO decidida: flat0.5 x flat0.7 x nenhuma x patch/fenda barriga v9 no unificado"
+ }
+}

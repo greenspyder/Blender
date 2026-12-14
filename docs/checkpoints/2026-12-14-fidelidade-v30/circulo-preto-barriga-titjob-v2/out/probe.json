@@ -1,0 +1,1528 @@
+{
+	"base": "candidato unificado v11 f18f018a titjob OH morphs/luzes/peca render_v11; trio incompleto, re-medicao declarada",
+	"hide_normativo": "somente dress_001*+panties_001*; body_010* so diag_sem_body010 rotulado DIAG",
+	"variantes": [
+		{
+			"applied": 931,
+			"cfg": "{  }",
+			"hidden": [
+				"dress_001",
+				"panties_001",
+				"dress_001_hip_ass",
+				"dress_001_hip_ride",
+				"dress_001_torso",
+				"dress_001_breast_l_x_torso",
+				"dress_001_breast_r_x_torso",
+				"dress_001_hip_ass_x_hip_ride",
+				"dress_001_torso_x_hip_ass",
+				"dress_001_torso_x_hip_ride",
+				"dress_001_torso_x_hip_ass_x_hip_ride",
+				"pelve_decal_base (outra pose)",
+				"pelve_decal_ass (outra pose)",
+				"pelve_decal_ride (outra pose)"
+			],
+			"morph_applied": {
+				"areola_bico_autorado": [
+					"corr_breast_titjob_l=0.012",
+					"corr_breast_titjob_r=0.008",
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_006_torso": [
+					"corr_torso_titjob=0.0"
+				],
+				"body_010": [
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_breast_l": [
+					"corr_breast_titjob_l=0.012",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_breast_l_x_torso": [
+					"corr_breast_titjob_l=0.012",
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_breast_r": [
+					"corr_breast_titjob_r=0.008",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_breast_r_x_torso": [
+					"corr_breast_titjob_r=0.008",
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_hip_ass": [
+					"corr_hip_flex_ass=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_hip_ass_x_hip_ride": [
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_torso": [
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_torso_x_hip_ass": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_torso_x_hip_ass_x_hip_ride": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_011": [
+					"corr_breast_titjob_l=0.012",
+					"corr_breast_titjob_r=0.008",
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0",
+					"protoG_thigh=1.0"
+				],
+				"dress_001": [
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_breast_l_x_torso": [
+					"corr_breast_titjob_l=0.012",
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_breast_r_x_torso": [
+					"corr_breast_titjob_r=0.008",
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_hip_ass": [
+					"corr_hip_flex_ass=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_hip_ass_x_hip_ride": [
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_hip_ride": [
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_torso": [
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_torso_x_hip_ass": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_torso_x_hip_ass_x_hip_ride": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_torso_x_hip_ride": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				]
+			},
+			"nome": "antes",
+			"weights": {
+				"corr_breast_titjob_l": 0.0122465974271826,
+				"corr_breast_titjob_r": 0.0077735715922671,
+				"corr_hip_flex_ass": 0.0,
+				"corr_hip_flex_ride": 0.0000789391761908182,
+				"corr_torso_titjob": 0.0,
+				"helper_domo_titjob": 1.0,
+				"protoG_thigh": 1.0,
+				"protoV3_volume": 0.0,
+				"protoV6_sulco": 1.0
+			}
+		},
+		{
+			"applied": 931,
+			"cfg": "{ \"sem_shader\": true }",
+			"hidden": [
+				"dress_001",
+				"panties_001",
+				"dress_001_hip_ass",
+				"dress_001_hip_ride",
+				"dress_001_torso",
+				"dress_001_breast_l_x_torso",
+				"dress_001_breast_r_x_torso",
+				"dress_001_hip_ass_x_hip_ride",
+				"dress_001_torso_x_hip_ass",
+				"dress_001_torso_x_hip_ride",
+				"dress_001_torso_x_hip_ass_x_hip_ride",
+				"pelve_decal_base (outra pose)",
+				"pelve_decal_ass (outra pose)",
+				"pelve_decal_ride (outra pose)"
+			],
+			"morph_applied": {
+				"areola_bico_autorado": [
+					"corr_breast_titjob_l=0.012",
+					"corr_breast_titjob_r=0.008",
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_006_torso": [
+					"corr_torso_titjob=0.0"
+				],
+				"body_010": [
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_breast_l": [
+					"corr_breast_titjob_l=0.012",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_breast_l_x_torso": [
+					"corr_breast_titjob_l=0.012",
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_breast_r": [
+					"corr_breast_titjob_r=0.008",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_breast_r_x_torso": [
+					"corr_breast_titjob_r=0.008",
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_hip_ass": [
+					"corr_hip_flex_ass=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_hip_ass_x_hip_ride": [
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_torso": [
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_torso_x_hip_ass": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_torso_x_hip_ass_x_hip_ride": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_011": [
+					"corr_breast_titjob_l=0.012",
+					"corr_breast_titjob_r=0.008",
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0",
+					"protoG_thigh=1.0"
+				],
+				"dress_001": [
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_breast_l_x_torso": [
+					"corr_breast_titjob_l=0.012",
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_breast_r_x_torso": [
+					"corr_breast_titjob_r=0.008",
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_hip_ass": [
+					"corr_hip_flex_ass=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_hip_ass_x_hip_ride": [
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_hip_ride": [
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_torso": [
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_torso_x_hip_ass": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_torso_x_hip_ass_x_hip_ride": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_torso_x_hip_ride": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				]
+			},
+			"nome": "antes_material",
+			"weights": {
+				"corr_breast_titjob_l": 0.0122465974271826,
+				"corr_breast_titjob_r": 0.0077735715922671,
+				"corr_hip_flex_ass": 0.0,
+				"corr_hip_flex_ride": 0.0000789391761908182,
+				"corr_torso_titjob": 0.0,
+				"helper_domo_titjob": 1.0,
+				"protoG_thigh": 1.0,
+				"protoV3_volume": 0.0,
+				"protoV6_sulco": 1.0
+			}
+		},
+		{
+			"applied": 931,
+			"cfg": "{ \"navel_fill\": 0.01 }",
+			"hidden": [
+				"dress_001",
+				"panties_001",
+				"dress_001_hip_ass",
+				"dress_001_hip_ride",
+				"dress_001_torso",
+				"dress_001_breast_l_x_torso",
+				"dress_001_breast_r_x_torso",
+				"dress_001_hip_ass_x_hip_ride",
+				"dress_001_torso_x_hip_ass",
+				"dress_001_torso_x_hip_ride",
+				"dress_001_torso_x_hip_ass_x_hip_ride",
+				"pelve_decal_base (outra pose)",
+				"pelve_decal_ass (outra pose)",
+				"pelve_decal_ride (outra pose)"
+			],
+			"morph_applied": {
+				"areola_bico_autorado": [
+					"corr_breast_titjob_l=0.012",
+					"corr_breast_titjob_r=0.008",
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_006_torso": [
+					"corr_torso_titjob=0.0"
+				],
+				"body_010": [
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_breast_l": [
+					"corr_breast_titjob_l=0.012",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_breast_l_x_torso": [
+					"corr_breast_titjob_l=0.012",
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_breast_r": [
+					"corr_breast_titjob_r=0.008",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_breast_r_x_torso": [
+					"corr_breast_titjob_r=0.008",
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_hip_ass": [
+					"corr_hip_flex_ass=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_hip_ass_x_hip_ride": [
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_torso": [
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_torso_x_hip_ass": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_torso_x_hip_ass_x_hip_ride": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_011": [
+					"corr_breast_titjob_l=0.012",
+					"corr_breast_titjob_r=0.008",
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0",
+					"protoG_thigh=1.0"
+				],
+				"dress_001": [
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_breast_l_x_torso": [
+					"corr_breast_titjob_l=0.012",
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_breast_r_x_torso": [
+					"corr_breast_titjob_r=0.008",
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_hip_ass": [
+					"corr_hip_flex_ass=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_hip_ass_x_hip_ride": [
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_hip_ride": [
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_torso": [
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_torso_x_hip_ass": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_torso_x_hip_ass_x_hip_ride": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_torso_x_hip_ride": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				]
+			},
+			"nome": "fill10",
+			"weights": {
+				"corr_breast_titjob_l": 0.0122465974271826,
+				"corr_breast_titjob_r": 0.0077735715922671,
+				"corr_hip_flex_ass": 0.0,
+				"corr_hip_flex_ride": 0.0000789391761908182,
+				"corr_torso_titjob": 0.0,
+				"helper_domo_titjob": 1.0,
+				"protoG_thigh": 1.0,
+				"protoV3_volume": 0.0,
+				"protoV6_sulco": 1.0
+			}
+		},
+		{
+			"applied": 931,
+			"cfg": "{ \"navel_fill\": 0.01, \"navel_flat\": 0.5 }",
+			"hidden": [
+				"dress_001",
+				"panties_001",
+				"dress_001_hip_ass",
+				"dress_001_hip_ride",
+				"dress_001_torso",
+				"dress_001_breast_l_x_torso",
+				"dress_001_breast_r_x_torso",
+				"dress_001_hip_ass_x_hip_ride",
+				"dress_001_torso_x_hip_ass",
+				"dress_001_torso_x_hip_ride",
+				"dress_001_torso_x_hip_ass_x_hip_ride",
+				"pelve_decal_base (outra pose)",
+				"pelve_decal_ass (outra pose)",
+				"pelve_decal_ride (outra pose)"
+			],
+			"morph_applied": {
+				"areola_bico_autorado": [
+					"corr_breast_titjob_l=0.012",
+					"corr_breast_titjob_r=0.008",
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_006_torso": [
+					"corr_torso_titjob=0.0"
+				],
+				"body_010": [
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_breast_l": [
+					"corr_breast_titjob_l=0.012",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_breast_l_x_torso": [
+					"corr_breast_titjob_l=0.012",
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_breast_r": [
+					"corr_breast_titjob_r=0.008",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_breast_r_x_torso": [
+					"corr_breast_titjob_r=0.008",
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_hip_ass": [
+					"corr_hip_flex_ass=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_hip_ass_x_hip_ride": [
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_torso": [
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_torso_x_hip_ass": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_torso_x_hip_ass_x_hip_ride": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_011": [
+					"corr_breast_titjob_l=0.012",
+					"corr_breast_titjob_r=0.008",
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0",
+					"protoG_thigh=1.0"
+				],
+				"dress_001": [
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_breast_l_x_torso": [
+					"corr_breast_titjob_l=0.012",
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_breast_r_x_torso": [
+					"corr_breast_titjob_r=0.008",
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_hip_ass": [
+					"corr_hip_flex_ass=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_hip_ass_x_hip_ride": [
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_hip_ride": [
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_torso": [
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_torso_x_hip_ass": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_torso_x_hip_ass_x_hip_ride": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_torso_x_hip_ride": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				]
+			},
+			"nome": "fill10_flat05",
+			"weights": {
+				"corr_breast_titjob_l": 0.0122465974271826,
+				"corr_breast_titjob_r": 0.0077735715922671,
+				"corr_hip_flex_ass": 0.0,
+				"corr_hip_flex_ride": 0.0000789391761908182,
+				"corr_torso_titjob": 0.0,
+				"helper_domo_titjob": 1.0,
+				"protoG_thigh": 1.0,
+				"protoV3_volume": 0.0,
+				"protoV6_sulco": 1.0
+			}
+		},
+		{
+			"applied": 931,
+			"cfg": "{ \"navel_fill\": 0.007, \"navel_flat\": 0.7 }",
+			"hidden": [
+				"dress_001",
+				"panties_001",
+				"dress_001_hip_ass",
+				"dress_001_hip_ride",
+				"dress_001_torso",
+				"dress_001_breast_l_x_torso",
+				"dress_001_breast_r_x_torso",
+				"dress_001_hip_ass_x_hip_ride",
+				"dress_001_torso_x_hip_ass",
+				"dress_001_torso_x_hip_ride",
+				"dress_001_torso_x_hip_ass_x_hip_ride",
+				"pelve_decal_base (outra pose)",
+				"pelve_decal_ass (outra pose)",
+				"pelve_decal_ride (outra pose)"
+			],
+			"morph_applied": {
+				"areola_bico_autorado": [
+					"corr_breast_titjob_l=0.012",
+					"corr_breast_titjob_r=0.008",
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_006_torso": [
+					"corr_torso_titjob=0.0"
+				],
+				"body_010": [
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_breast_l": [
+					"corr_breast_titjob_l=0.012",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_breast_l_x_torso": [
+					"corr_breast_titjob_l=0.012",
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_breast_r": [
+					"corr_breast_titjob_r=0.008",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_breast_r_x_torso": [
+					"corr_breast_titjob_r=0.008",
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_hip_ass": [
+					"corr_hip_flex_ass=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_hip_ass_x_hip_ride": [
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_torso": [
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_torso_x_hip_ass": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_torso_x_hip_ass_x_hip_ride": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_011": [
+					"corr_breast_titjob_l=0.012",
+					"corr_breast_titjob_r=0.008",
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0",
+					"protoG_thigh=1.0"
+				],
+				"dress_001": [
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_breast_l_x_torso": [
+					"corr_breast_titjob_l=0.012",
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_breast_r_x_torso": [
+					"corr_breast_titjob_r=0.008",
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_hip_ass": [
+					"corr_hip_flex_ass=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_hip_ass_x_hip_ride": [
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_hip_ride": [
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_torso": [
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_torso_x_hip_ass": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_torso_x_hip_ass_x_hip_ride": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_torso_x_hip_ride": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				]
+			},
+			"nome": "fill7_flat07",
+			"weights": {
+				"corr_breast_titjob_l": 0.0122465974271826,
+				"corr_breast_titjob_r": 0.0077735715922671,
+				"corr_hip_flex_ass": 0.0,
+				"corr_hip_flex_ride": 0.0000789391761908182,
+				"corr_torso_titjob": 0.0,
+				"helper_domo_titjob": 1.0,
+				"protoG_thigh": 1.0,
+				"protoV3_volume": 0.0,
+				"protoV6_sulco": 1.0
+			}
+		},
+		{
+			"applied": 931,
+			"cfg": "{ \"navel_flat\": 0.7 }",
+			"hidden": [
+				"dress_001",
+				"panties_001",
+				"dress_001_hip_ass",
+				"dress_001_hip_ride",
+				"dress_001_torso",
+				"dress_001_breast_l_x_torso",
+				"dress_001_breast_r_x_torso",
+				"dress_001_hip_ass_x_hip_ride",
+				"dress_001_torso_x_hip_ass",
+				"dress_001_torso_x_hip_ride",
+				"dress_001_torso_x_hip_ass_x_hip_ride",
+				"pelve_decal_base (outra pose)",
+				"pelve_decal_ass (outra pose)",
+				"pelve_decal_ride (outra pose)"
+			],
+			"morph_applied": {
+				"areola_bico_autorado": [
+					"corr_breast_titjob_l=0.012",
+					"corr_breast_titjob_r=0.008",
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_006_torso": [
+					"corr_torso_titjob=0.0"
+				],
+				"body_010": [
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_breast_l": [
+					"corr_breast_titjob_l=0.012",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_breast_l_x_torso": [
+					"corr_breast_titjob_l=0.012",
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_breast_r": [
+					"corr_breast_titjob_r=0.008",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_breast_r_x_torso": [
+					"corr_breast_titjob_r=0.008",
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_hip_ass": [
+					"corr_hip_flex_ass=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_hip_ass_x_hip_ride": [
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_torso": [
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_torso_x_hip_ass": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_torso_x_hip_ass_x_hip_ride": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_011": [
+					"corr_breast_titjob_l=0.012",
+					"corr_breast_titjob_r=0.008",
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0",
+					"protoG_thigh=1.0"
+				],
+				"dress_001": [
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_breast_l_x_torso": [
+					"corr_breast_titjob_l=0.012",
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_breast_r_x_torso": [
+					"corr_breast_titjob_r=0.008",
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_hip_ass": [
+					"corr_hip_flex_ass=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_hip_ass_x_hip_ride": [
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_hip_ride": [
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_torso": [
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_torso_x_hip_ass": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_torso_x_hip_ass_x_hip_ride": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_torso_x_hip_ride": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				]
+			},
+			"nome": "flat07",
+			"weights": {
+				"corr_breast_titjob_l": 0.0122465974271826,
+				"corr_breast_titjob_r": 0.0077735715922671,
+				"corr_hip_flex_ass": 0.0,
+				"corr_hip_flex_ride": 0.0000789391761908182,
+				"corr_torso_titjob": 0.0,
+				"helper_domo_titjob": 1.0,
+				"protoG_thigh": 1.0,
+				"protoV3_volume": 0.0,
+				"protoV6_sulco": 1.0
+			}
+		},
+		{
+			"applied": 931,
+			"cfg": "{ \"ambiente_so\": true }",
+			"hidden": [
+				"dress_001",
+				"panties_001",
+				"dress_001_hip_ass",
+				"dress_001_hip_ride",
+				"dress_001_torso",
+				"dress_001_breast_l_x_torso",
+				"dress_001_breast_r_x_torso",
+				"dress_001_hip_ass_x_hip_ride",
+				"dress_001_torso_x_hip_ass",
+				"dress_001_torso_x_hip_ride",
+				"dress_001_torso_x_hip_ass_x_hip_ride",
+				"pelve_decal_base (outra pose)",
+				"pelve_decal_ass (outra pose)",
+				"pelve_decal_ride (outra pose)"
+			],
+			"morph_applied": {
+				"areola_bico_autorado": [
+					"corr_breast_titjob_l=0.012",
+					"corr_breast_titjob_r=0.008",
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_006_torso": [
+					"corr_torso_titjob=0.0"
+				],
+				"body_010": [
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_breast_l": [
+					"corr_breast_titjob_l=0.012",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_breast_l_x_torso": [
+					"corr_breast_titjob_l=0.012",
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_breast_r": [
+					"corr_breast_titjob_r=0.008",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_breast_r_x_torso": [
+					"corr_breast_titjob_r=0.008",
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_hip_ass": [
+					"corr_hip_flex_ass=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_hip_ass_x_hip_ride": [
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_torso": [
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_torso_x_hip_ass": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_torso_x_hip_ass_x_hip_ride": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_011": [
+					"corr_breast_titjob_l=0.012",
+					"corr_breast_titjob_r=0.008",
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0",
+					"protoG_thigh=1.0"
+				],
+				"dress_001": [
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_breast_l_x_torso": [
+					"corr_breast_titjob_l=0.012",
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_breast_r_x_torso": [
+					"corr_breast_titjob_r=0.008",
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_hip_ass": [
+					"corr_hip_flex_ass=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_hip_ass_x_hip_ride": [
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_hip_ride": [
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_torso": [
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_torso_x_hip_ass": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_torso_x_hip_ass_x_hip_ride": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_torso_x_hip_ride": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				]
+			},
+			"nome": "diag_ambiente_so",
+			"weights": {
+				"corr_breast_titjob_l": 0.0122465974271826,
+				"corr_breast_titjob_r": 0.0077735715922671,
+				"corr_hip_flex_ass": 0.0,
+				"corr_hip_flex_ride": 0.0000789391761908182,
+				"corr_torso_titjob": 0.0,
+				"helper_domo_titjob": 1.0,
+				"protoG_thigh": 1.0,
+				"protoV3_volume": 0.0,
+				"protoV6_sulco": 1.0
+			}
+		},
+		{
+			"applied": 931,
+			"cfg": "{ \"diag_sem_body010\": true }",
+			"hidden": [
+				"body_010 (DIAG)",
+				"dress_001",
+				"panties_001",
+				"body_010_breast_l (DIAG)",
+				"body_010_breast_r (DIAG)",
+				"body_010_hip_ass (DIAG)",
+				"body_010_torso (DIAG)",
+				"body_010_breast_l_x_torso (DIAG)",
+				"body_010_breast_r_x_torso (DIAG)",
+				"body_010_hip_ass_x_hip_ride (DIAG)",
+				"body_010_torso_x_hip_ass (DIAG)",
+				"body_010_torso_x_hip_ass_x_hip_ride (DIAG)",
+				"dress_001_hip_ass",
+				"dress_001_hip_ride",
+				"dress_001_torso",
+				"dress_001_breast_l_x_torso",
+				"dress_001_breast_r_x_torso",
+				"dress_001_hip_ass_x_hip_ride",
+				"dress_001_torso_x_hip_ass",
+				"dress_001_torso_x_hip_ride",
+				"dress_001_torso_x_hip_ass_x_hip_ride",
+				"pelve_decal_base (outra pose)",
+				"pelve_decal_ass (outra pose)",
+				"pelve_decal_ride (outra pose)"
+			],
+			"morph_applied": {
+				"areola_bico_autorado": [
+					"corr_breast_titjob_l=0.012",
+					"corr_breast_titjob_r=0.008",
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_006_torso": [
+					"corr_torso_titjob=0.0"
+				],
+				"body_010": [
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_breast_l": [
+					"corr_breast_titjob_l=0.012",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_breast_l_x_torso": [
+					"corr_breast_titjob_l=0.012",
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_breast_r": [
+					"corr_breast_titjob_r=0.008",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_breast_r_x_torso": [
+					"corr_breast_titjob_r=0.008",
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_hip_ass": [
+					"corr_hip_flex_ass=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_hip_ass_x_hip_ride": [
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_torso": [
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_torso_x_hip_ass": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_010_torso_x_hip_ass_x_hip_ride": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"body_011": [
+					"corr_breast_titjob_l=0.012",
+					"corr_breast_titjob_r=0.008",
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0",
+					"protoG_thigh=1.0"
+				],
+				"dress_001": [
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_breast_l_x_torso": [
+					"corr_breast_titjob_l=0.012",
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_breast_r_x_torso": [
+					"corr_breast_titjob_r=0.008",
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_hip_ass": [
+					"corr_hip_flex_ass=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_hip_ass_x_hip_ride": [
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_hip_ride": [
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_torso": [
+					"corr_torso_titjob=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_torso_x_hip_ass": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_torso_x_hip_ass_x_hip_ride": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ass=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				],
+				"dress_001_torso_x_hip_ride": [
+					"corr_torso_titjob=0.0",
+					"corr_hip_flex_ride=0.0",
+					"protoV3_volume=0.0",
+					"protoV6_sulco=1.0",
+					"helper_domo_titjob=1.0"
+				]
+			},
+			"nome": "diag_sem_body010",
+			"weights": {
+				"corr_breast_titjob_l": 0.0122465974271826,
+				"corr_breast_titjob_r": 0.0077735715922671,
+				"corr_hip_flex_ass": 0.0,
+				"corr_hip_flex_ride": 0.0000789391761908182,
+				"corr_torso_titjob": 0.0,
+				"helper_domo_titjob": 1.0,
+				"protoG_thigh": 1.0,
+				"protoV3_volume": 0.0,
+				"protoV6_sulco": 1.0
+			}
+		}
+	]
+}
