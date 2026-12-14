@@ -1,0 +1,80 @@
+{
+ "base_legdose0": {
+  "L": {
+   "knee_x_mm": 279,
+   "ank_x_mm": 460,
+   "xmax_mm": 581,
+   "coxa_p95_t25": 88,
+   "coxa_p95_t50": 455,
+   "coxa_p95_t85": 478,
+   "canela_p95_t30": 407,
+   "canela_p95_t85": 175
+  },
+  "R": {
+   "knee_x_mm": -279,
+   "ank_x_mm": -460,
+   "xmax_mm": 581,
+   "coxa_p95_t25": 89,
+   "coxa_p95_t50": 457,
+   "coxa_p95_t85": 478,
+   "canela_p95_t30": 400,
+   "canela_p95_t85": 174
+  }
+ },
+ "legdose06": {
+  "L": {
+   "knee_x_mm": 279,
+   "ank_x_mm": 460,
+   "xmax_mm": 516,
+   "coxa_p95_t25": 84,
+   "coxa_p95_t50": 421,
+   "coxa_p95_t85": 422,
+   "canela_p95_t30": 406,
+   "canela_p95_t85": 132
+  },
+  "R": {
+   "knee_x_mm": -279,
+   "ank_x_mm": -460,
+   "xmax_mm": 516,
+   "coxa_p95_t25": 85,
+   "coxa_p95_t50": 423,
+   "coxa_p95_t85": 422,
+   "canela_p95_t30": 398,
+   "canela_p95_t85": 132
+  }
+ },
+ "legdose10": {
+  "L": {
+   "knee_x_mm": 279,
+   "ank_x_mm": 460,
+   "xmax_mm": 475,
+   "coxa_p95_t25": 82,
+   "coxa_p95_t50": 395,
+   "coxa_p95_t85": 390,
+   "canela_p95_t30": 406,
+   "canela_p95_t85": 111
+  },
+  "R": {
+   "knee_x_mm": -279,
+   "ank_x_mm": -460,
+   "xmax_mm": 474,
+   "coxa_p95_t25": 82,
+   "coxa_p95_t50": 399,
+   "coxa_p95_t85": 390,
+   "canela_p95_t30": 397,
+   "canela_p95_t85": 111
+  }
+ },
+ "maxlocal_0.0": "glob7.510/4.926 leg5.416/4.926 torso7.510/5.619",
+ "maxlocal_0.6": "glob7.510/4.928 leg5.416/4.928 torso7.510/5.619",
+ "maxlocal_1.0": "glob7.510/4.928 leg5.416/4.928 torso7.510/5.619",
+ "maxlocal_1.3": "glob7.510/4.928 leg5.416/4.928 torso7.510/5.619",
+ "peito_disp_max_mm": 0.0,
+ "geometria": {
+  "verts": 12154,
+  "targets": 52,
+  "rest_igual": true
+ },
+ "coxa_isolada_a": "glob6.621/3.448 leg5.184/3.448 torso6.621/3.601",
+ "coxa_isolada_b": "glob6.621/3.449 leg5.184/3.449 torso6.621/3.601"
+}

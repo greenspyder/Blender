@@ -1,0 +1,14 @@
+{
+ "fontes_sha256": {
+  "titjob-protoV/RELATORIO_V.md": "7366407f14d1f39ed73c1d07b1114dc0ce0771f60ef5528f1c08c51378fbd02f",
+  "titjob-protoV/proj/cage_V20_t10.glb": "7ccfebebd4e5917cf62a7020185922cda0fff263d9fd52008ab38d48b88e29f8",
+  "BRIEF.json": "8475dad2cf122bc2bd4ebdc1ee61992ff5ee493ec9d69bc0b7333b8b7dc0e8a0",
+  "pivo": "Lucas 2026-12-14 13:29: bico W parado, vestido ok, prioridade perna/bracos/maos/rosto"
+ },
+ "interface_disco_sem_empilhar": {
+  "titjob-bracos-v6-2026-12-14": true,
+  "maos-v15-2026-12-14": true,
+  "titjob-squeeze-v26-2026-12-14": true,
+  "corpo-unificado-v11-2026-12-14": true
+ }
+}

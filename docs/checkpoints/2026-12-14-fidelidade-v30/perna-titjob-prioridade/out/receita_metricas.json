@@ -1,0 +1,146 @@
+{
+ "base_stack1": {
+  "virilha": {
+   "p99": 3.175,
+   "max": 12.507
+  },
+  "perna": {
+   "p99": 1.958,
+   "max": 12.507
+  },
+  "largura_perna_m": 1.163
+ },
+ "base_stack0_P1": {
+  "virilha": {
+   "p99": 3.328,
+   "max": 9.118
+  },
+  "perna": {
+   "p99": 2.144,
+   "max": 9.118
+  },
+  "largura_perna_m": 1.163
+ },
+ "P0_stack1": {
+  "virilha": {
+   "p99": 5.38,
+   "max": 11.238
+  },
+  "perna": {
+   "p99": 2.288,
+   "max": 11.238
+  },
+  "largura_perna_m": 1.163
+ },
+ "P0_stack0": {
+  "virilha": {
+   "p99": 5.535,
+   "max": 6.471
+  },
+  "perna": {
+   "p99": 2.604,
+   "max": 6.608
+  },
+  "largura_perna_m": 1.163
+ },
+ "P0_stack05": {
+  "virilha": {
+   "p99": 5.918,
+   "max": 11.015
+  },
+  "perna": {
+   "p99": 2.479,
+   "max": 11.015
+  },
+  "largura_perna_m": 1.163
+ },
+ "P0P2_stack1": {
+  "virilha": {
+   "p99": 3.514,
+   "max": 4.709
+  },
+  "perna": {
+   "p99": 1.904,
+   "max": 4.709
+  },
+  "largura_perna_m": 1.163
+ },
+ "P0P2_stack0": {
+  "virilha": {
+   "p99": 3.309,
+   "max": 4.654
+  },
+  "perna": {
+   "p99": 1.878,
+   "max": 4.654
+  },
+  "largura_perna_m": 1.163
+ },
+ "P0P2_stack05": {
+  "virilha": {
+   "p99": 3.449,
+   "max": 5.54
+  },
+  "perna": {
+   "p99": 1.893,
+   "max": 5.54
+  },
+  "largura_perna_m": 1.163
+ },
+ "P0P2P4_stack1": {
+  "virilha": {
+   "p99": 3.514,
+   "max": 4.709
+  },
+  "perna": {
+   "p99": 1.904,
+   "max": 4.709
+  },
+  "largura_perna_m": 1.163
+ },
+ "P0P2P4_stack0": {
+  "virilha": {
+   "p99": 3.309,
+   "max": 4.654
+  },
+  "perna": {
+   "p99": 1.878,
+   "max": 4.654
+  },
+  "largura_perna_m": 1.163
+ },
+ "P0P2P4_stack05": {
+  "virilha": {
+   "p99": 3.449,
+   "max": 5.54
+  },
+  "perna": {
+   "p99": 1.893,
+   "max": 5.54
+  },
+  "largura_perna_m": 1.163
+ },
+ "P3_dict_menos5deg_stack0": {
+  "virilha": {
+   "p99": 3.405,
+   "max": 4.66
+  },
+  "perna": {
+   "p99": 1.878,
+   "max": 4.66
+  },
+  "largura_perna_m": 1.21
+ },
+ "P3_dict_menos10deg_stack0": {
+  "virilha": {
+   "p99": 3.439,
+   "max": 4.669
+  },
+  "perna": {
+   "p99": 1.894,
+   "max": 4.669
+  },
+  "largura_perna_m": 1.253
+ },
+ "glb_sha256": "1296f16e45fac634196b1142899b24ebe26fc2e82ab4ab23d3207f5e19b5d943"
+}
