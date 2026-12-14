@@ -1,0 +1,25 @@
+{
+ "checks": {
+  "guarda_livre": true,
+  "guarda_godot_recusa": true,
+  "guarda_load_recusa": true,
+  "sem_polling_no_codigo": true,
+  "plano_180_estrutura": true,
+  "hash_plano": true,
+  "hash_biblioteca": true,
+  "cli_recusa_sem_janela_exit3": true,
+  "cli_recusa_nao_cria_saida": true,
+  "passe_id_recusa_sem_janela": true,
+  "passe_id_checklist_janela_livre": true,
+  "stub_recusa_dir_confirmatorio": true,
+  "confirmatorio_recusa_limite": true,
+  "stub_limite_e_retomada": true,
+  "stub_retomada_repetida_noop": true,
+  "stub_sem_chave_confirmatoria": true,
+  "invalido_substitui_e_conta": true,
+  "analise_sem_dados_sem_limiar": true,
+  "exemplo_3b_estrito_ok": true
+ },
+ "todos_passam": true,
+ "nota": "stub/mecanica apenas; nenhum job confirmatorio executado; C2 180 e passe ID real pendentes de janela exclusiva"
+}

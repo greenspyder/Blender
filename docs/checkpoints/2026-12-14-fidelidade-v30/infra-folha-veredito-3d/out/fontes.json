@@ -1,0 +1,17 @@
+{
+ "base_3c_sha256": {
+  "RELATORIO.md": "9fa434e6b208174ca982977133d77ccfc4881168cdb7bafa4ac021a41496d582",
+  "DESENHO_C2_PREREGISTRADO.md": "8be8f59c1319635a8f2e836ef453591825a14ecff1a96f05deb10286876cf9bd",
+  "RECEITA_C2_E_PASSE_ID.md": "4c6da2853a54d590ee3c46687bb55e05bd725de7d0623a87571de42c6ac65f5f",
+  "biblioteca/kit_folha_id.py": "182a99b2a50488f9976148cef8ba32fbf575c62bca6f2bf548ef0227bc687f8f",
+  "out/plano_c2.json": "4562e3b2094741fb5fe3b98708d23ba7ad8fb1e6c351b7bdedb6791fdae473aa",
+  "MANIFESTO.json": "41219fa5f67ccb909b6749440bf7cf00f97be91354b78164b74baa21a45404fb",
+  "checkpoint.json": "d7c0e147f2b19d25875cc8d22c1ea853309fba4197b95c362af84ecdfc7365c1",
+  "DONE": "cf98655e7e7c8f599c9bc9d8ac2896b13c6c5f2c08534908bb16bb8d1f01ab53"
+ },
+ "manifesto_3c": {
+  "arquivos": 21,
+  "integros": 21
+ },
+ "herdado_3c": "larguras 2/2.828/4 x categoria x d_vis, n30/estrato, 180 jobs, herdado>=29/30, forte90 30/30, plano 180/180, testes 35/35, adocao 0 prioritarias, passe ID/C2 pendentes"
+}
