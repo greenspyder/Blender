@@ -1,0 +1,16 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+solver_curve           N=1   0.0349 ms
+solver_rbf             N=1   0.1020 ms
+solver_curve           N=4   0.0526 ms
+solver_rbf             N=4   0.4072 ms
+solver_curve           N=16  0.1983 ms
+solver_rbf             N=16  1.5016 ms
+solver_curve           N=64  0.7415 ms
+solver_rbf             N=64  7.0535 ms
+skin_lbs               N=0   2.6323 ms
+metrics_skin_lbs       N=0   38.2914 ms
+skin_dqs               N=0   5.0878 ms
+metrics_skin_dqs       N=0   18.0020 ms
+skin_lbs_aux           N=4   2.4127 ms
+metrics_skin_lbs_aux   N=4   34.1948 ms

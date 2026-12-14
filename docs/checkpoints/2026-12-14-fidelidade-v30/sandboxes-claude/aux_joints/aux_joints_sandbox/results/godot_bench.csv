@@ -1,0 +1,15 @@
+what,aux_bones,ms_per_frame
+solver_curve,1,0.0095
+solver_rbf,1,0.1063
+solver_curve,4,0.0442
+solver_rbf,4,0.4404
+solver_curve,16,0.2030
+solver_rbf,16,1.5495
+solver_curve,64,0.7451
+solver_rbf,64,6.6147
+skin_lbs,0,2.2716
+metrics_skin_lbs,0,7.1820
+skin_dqs,0,7.4342
+metrics_skin_dqs,0,40.9106
+skin_lbs_aux,4,5.1182
+metrics_skin_lbs_aux,4,22.6764

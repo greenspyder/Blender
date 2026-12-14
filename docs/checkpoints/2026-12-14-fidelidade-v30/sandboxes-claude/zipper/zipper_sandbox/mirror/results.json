@@ -1,0 +1,108 @@
+{
+  "top_down": {
+    "clip_vertices_inside_max": 0,
+    "clip_tri_centroids_inside_max": 0,
+    "min_clearance_mm": 2.857,
+    "min_edge_clearance_mm": 2.877,
+    "min_tri_centroid_clearance_mm": 2.088,
+    "release_time_s": 1.117,
+    "jiggle_freq_hz": 1.721,
+    "zero_crossings": 16,
+    "overshoot_mm": 4.52,
+    "settle_time_s_0p5mm": 1.2,
+    "max_mass_step_per_frame_mm": 1.74,
+    "dn_contained_mm": -8.0,
+    "dn_final_closed_mm": -8.0,
+    "clamp_events": [
+      0,
+      0
+    ],
+    "python_ms_per_frame": 3.12
+  },
+  "bottom_up": {
+    "clip_vertices_inside_max": 0,
+    "clip_tri_centroids_inside_max": 0,
+    "min_clearance_mm": 2.853,
+    "min_edge_clearance_mm": 2.871,
+    "min_tri_centroid_clearance_mm": 1.928,
+    "release_time_s": 1.45,
+    "jiggle_freq_hz": 1.721,
+    "zero_crossings": 15,
+    "overshoot_mm": 4.53,
+    "settle_time_s_0p5mm": 1.18,
+    "max_mass_step_per_frame_mm": 1.714,
+    "dn_contained_mm": -8.0,
+    "dn_final_closed_mm": -8.0,
+    "clamp_events": [
+      0,
+      0
+    ],
+    "python_ms_per_frame": 3.16
+  },
+  "impulse_closed": {
+    "peak_dev_normal_mm": 4.64,
+    "clip_vertices_inside_max": 0,
+    "min_clearance_mm": 2.836,
+    "clamp_events": [
+      0,
+      0
+    ]
+  },
+  "impulse_open": {
+    "peak_dev_normal_mm": 21.09,
+    "clip_vertices_inside_max": 0,
+    "min_clearance_mm": 2.999,
+    "clamp_events": [
+      1,
+      1
+    ],
+    "jiggle_freq_hz": 1.714,
+    "settle_time_s_0p5mm": 1.87
+  },
+  "scrub_3hz": {
+    "clip_vertices_inside_max": 0,
+    "min_clearance_mm": 2.86,
+    "min_edge_clearance_mm": 2.885,
+    "final_vs_contained_mm": -0.131,
+    "clamp_events": [
+      0,
+      0
+    ]
+  },
+  "geom_reversibility_max_err_m": 0.0,
+  "seam_gap_closed_m": 0.0,
+  "params": {
+    "n_theta": 128,
+    "n_rows": 48,
+    "height": 0.5,
+    "a": 0.15,
+    "b": 0.11,
+    "taper": 0.12,
+    "mass_theta": 0.55,
+    "mass_y": 0.33,
+    "mass_R": 0.075,
+    "mass_H": 0.055,
+    "weight_R_mul": 1.15,
+    "offset": 0.003,
+    "panel_cols": 96,
+    "gap_max": 1.25,
+    "gather_k": 1.5,
+    "zip_soft": 0.6,
+    "f_hz": 1.75,
+    "zeta": 0.18,
+    "contain_w_gain": 1.5,
+    "contain_z_gain": 0.4,
+    "compress_n": -0.008,
+    "compress_up": -0.004,
+    "lim_in_frac": 0.45,
+    "lim_out": 0.015,
+    "lim_tan": 0.02,
+    "release_lo": 0.35,
+    "release_hi": 0.65,
+    "dt": 0.016666666666666666
+  },
+  "analytic": {
+    "damped_freq_hz": 1.7214165678301112,
+    "step_overshoot_ratio": 0.5627744474671608
+  }
+}

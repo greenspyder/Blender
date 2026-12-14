@@ -1,0 +1,7 @@
+bend,twist,config,vol_elbow,vol_twist,vol_total,dihedral_max
+90,90,lbs,0.8943,0.7528,0.8767,56.57
+90,90,dqs,0.9993,1.0012,1.0,20.48
+90,90,aux(helper_curve+twist_bones_3),0.9999,0.9793,0.9937,28.99
+120,150,lbs,0.8412,0.5368,0.7871,163.56
+120,150,dqs,0.9986,1.0008,0.9996,93.73
+120,150,aux(helper_curve+twist_bones_3),0.9997,0.9415,0.9823,129.67

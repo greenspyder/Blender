@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+torção vs referência: { "ok": true, "missing": 0, "worst": { "vol_region": 0.00004984693481, "vol_total": 0.00004993308759, "dihedral_max": 0.00492192712747, "min_ring_radius": 0.00004981056452 } }
+dobra  vs referência: { "ok": true, "missing": 0, "worst": { "vol_region": 0.0000498371753, "vol_total": 0.00005015640202, "dihedral_max": 0.00566464077875, "min_ring_radius": 0.0000494440645 } }

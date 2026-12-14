@@ -1,0 +1,429 @@
+{
+ "params": {
+  "mass": 0.5,
+  "stiffness": 60.45132695667232,
+  "damping_ratio": 0.18,
+  "axial_mult": 3.0,
+  "gravity_scale": 1.0,
+  "max_disp": 0.035,
+  "cone_deg": 32.0,
+  "len_min": 0.85,
+  "len_max": 1.15,
+  "cloth_thickness": 0.003,
+  "swing_rotation": 0.4
+ },
+ "tests": {
+  "impulse": {
+   "clip": {
+    "cloth_in_mass_fast": 0,
+    "cloth_in_mass_full": 0,
+    "mass_out_cloth": 0,
+    "frill_in_mass": 0,
+    "frill_in_torso": 0,
+    "band_in_torso": 0,
+    "mass_in_torso": 0,
+    "pair_overlap": 0,
+    "inversions": 0,
+    "frames": 360
+   },
+   "worst": {
+    "cloth_min_gap_mm": 2.6184587939356554,
+    "frill_min_gap_mm": 14.258684756584929
+   },
+   "limit_frames": {
+    "chest.L": 0,
+    "chest.R": 0,
+    "pelvis.L": 0,
+    "pelvis.R": 0
+   },
+   "py_ms_per_frame_solver+frill": 8.639383319441801,
+   "masses": {
+    "chest.L": {
+     "freq_hz": 1.7284898449609094,
+     "zeta_est": 0.18084874451599606,
+     "peak_mm": 24.317241268053014,
+     "settle_1mm_s": 1.6166666666666667,
+     "settle_5pct_s": 1.6
+    },
+    "chest.R": {
+     "freq_hz": 1.7284898449609094,
+     "zeta_est": 0.18084874451599606,
+     "peak_mm": 24.317241268053014,
+     "settle_1mm_s": 1.6166666666666667,
+     "settle_5pct_s": 1.6
+    },
+    "pelvis.L": {
+     "freq_hz": 1.7284898449609,
+     "zeta_est": 0.18084874451600413,
+     "peak_mm": 24.317241268052904,
+     "settle_1mm_s": 1.6166666666666667,
+     "settle_5pct_s": 1.6
+    },
+    "pelvis.R": {
+     "freq_hz": 1.7284898449609,
+     "zeta_est": 0.18084874451600413,
+     "peak_mm": 24.317241268052904,
+     "settle_1mm_s": 1.6166666666666667,
+     "settle_5pct_s": 1.6
+    }
+   }
+  },
+  "stop_x": {
+   "clip": {
+    "cloth_in_mass_fast": 0,
+    "cloth_in_mass_full": 0,
+    "mass_out_cloth": 0,
+    "frill_in_mass": 0,
+    "frill_in_torso": 0,
+    "band_in_torso": 0,
+    "mass_in_torso": 0,
+    "pair_overlap": 0,
+    "inversions": 0,
+    "frames": 288
+   },
+   "worst": {
+    "cloth_min_gap_mm": 2.8207318433053405,
+    "frill_min_gap_mm": 13.59413434754405
+   },
+   "limit_frames": {
+    "chest.L": 0,
+    "chest.R": 0,
+    "pelvis.L": 0,
+    "pelvis.R": 0
+   },
+   "py_ms_per_frame_solver+frill": 8.031310534723465,
+   "masses": {
+    "chest.L": {
+     "lag_mm": 7.933539500891082,
+     "lag_deg": 6.703442760387029,
+     "overshoot_mm": 15.954669469267714,
+     "overshoot_deg": 13.298670027563814
+    },
+    "chest.R": {
+     "lag_mm": 7.933539500891082,
+     "lag_deg": 6.703442760387029,
+     "overshoot_mm": 15.954669469267643,
+     "overshoot_deg": 13.298670027563814
+    },
+    "pelvis.L": {
+     "lag_mm": 7.933539500891082,
+     "lag_deg": 7.234243932666652,
+     "overshoot_mm": 15.954669469267685,
+     "overshoot_deg": 14.320329691696033
+    },
+    "pelvis.R": {
+     "lag_mm": 7.933539500891082,
+     "lag_deg": 7.234243932666652,
+     "overshoot_mm": 15.954669469267657,
+     "overshoot_deg": 14.320329691695981
+    }
+   }
+  },
+  "stop_z": {
+   "clip": {
+    "cloth_in_mass_fast": 0,
+    "cloth_in_mass_full": 0,
+    "mass_out_cloth": 0,
+    "frill_in_mass": 0,
+    "frill_in_torso": 0,
+    "band_in_torso": 0,
+    "mass_in_torso": 0,
+    "pair_overlap": 0,
+    "inversions": 0,
+    "frames": 288
+   },
+   "worst": {
+    "cloth_min_gap_mm": 2.749481952849163,
+    "frill_min_gap_mm": 14.249407430113852
+   },
+   "limit_frames": {
+    "chest.L": 0,
+    "chest.R": 0,
+    "pelvis.L": 1,
+    "pelvis.R": 1
+   },
+   "py_ms_per_frame_solver+frill": 7.981342458341109,
+   "masses": {
+    "chest.L": {
+     "lag_mm": 2.0809790232035748,
+     "lag_deg": 0.0,
+     "overshoot_mm": 10.061242741100346,
+     "overshoot_deg": 0.0
+    },
+    "chest.R": {
+     "lag_mm": 2.0809790232035748,
+     "lag_deg": 0.0,
+     "overshoot_mm": 10.061242741100346,
+     "overshoot_deg": 0.0
+    },
+    "pelvis.L": {
+     "lag_mm": 2.0809790232036023,
+     "lag_deg": 0.0,
+     "overshoot_mm": 9.375000000000002,
+     "overshoot_deg": 0.0
+    },
+    "pelvis.R": {
+     "lag_mm": 2.0809790232036303,
+     "lag_deg": 0.0,
+     "overshoot_mm": 9.375000000000002,
+     "overshoot_deg": 0.0
+    }
+   }
+  },
+  "twist": {
+   "clip": {
+    "cloth_in_mass_fast": 0,
+    "cloth_in_mass_full": 0,
+    "mass_out_cloth": 0,
+    "frill_in_mass": 0,
+    "frill_in_torso": 0,
+    "band_in_torso": 0,
+    "mass_in_torso": 0,
+    "pair_overlap": 0,
+    "inversions": 0,
+    "frames": 288
+   },
+   "worst": {
+    "cloth_min_gap_mm": 2.753593101857837,
+    "frill_min_gap_mm": 13.898883869376705
+   },
+   "limit_frames": {
+    "chest.L": 0,
+    "chest.R": 0,
+    "pelvis.L": 0,
+    "pelvis.R": 0
+   },
+   "py_ms_per_frame_solver+frill": 8.05323420139814,
+   "masses": {
+    "chest.L": {
+     "lag_mm": 9.545625077304988,
+     "lag_deg": 7.932878281456955,
+     "overshoot_mm": 15.46513418959472,
+     "overshoot_deg": 13.224332706432063
+    },
+    "chest.R": {
+     "lag_mm": 10.514429626109155,
+     "lag_deg": 8.905878454425594,
+     "overshoot_mm": 14.907575475835241,
+     "overshoot_deg": 11.871975286854589
+    },
+    "pelvis.L": {
+     "lag_mm": 10.880619903498491,
+     "lag_deg": 9.947128305483936,
+     "overshoot_mm": 15.400892960696714,
+     "overshoot_deg": 13.077920586551702
+    },
+    "pelvis.R": {
+     "lag_mm": 9.799420334067532,
+     "lag_deg": 8.756895154611296,
+     "overshoot_mm": 16.07871332722745,
+     "overshoot_deg": 14.879673861451806
+    }
+   }
+  },
+  "hop": {
+   "clip": {
+    "cloth_in_mass_fast": 0,
+    "cloth_in_mass_full": 0,
+    "mass_out_cloth": 0,
+    "frill_in_mass": 0,
+    "frill_in_torso": 0,
+    "band_in_torso": 0,
+    "mass_in_torso": 0,
+    "pair_overlap": 0,
+    "inversions": 0,
+    "frames": 270
+   },
+   "worst": {
+    "cloth_min_gap_mm": 2.31066679414771,
+    "frill_min_gap_mm": 6.473716955263964
+   },
+   "limit_frames": {
+    "chest.L": 0,
+    "chest.R": 0,
+    "pelvis.L": 0,
+    "pelvis.R": 0
+   },
+   "py_ms_per_frame_solver+frill": 7.801300799992028,
+   "masses": {
+    "chest.L": {
+     "lag_mm": 0.0,
+     "lag_deg": 0.0,
+     "overshoot_mm": 34.92598655331447,
+     "overshoot_deg": 27.3580407056744
+    },
+    "chest.R": {
+     "lag_mm": 0.0,
+     "lag_deg": 0.0,
+     "overshoot_mm": 34.92598655331447,
+     "overshoot_deg": 27.3580407056744
+    },
+    "pelvis.L": {
+     "lag_mm": 2.7755575615628914e-14,
+     "lag_deg": 0.0,
+     "overshoot_mm": 34.925986553314246,
+     "overshoot_deg": 29.197147908830367
+    },
+    "pelvis.R": {
+     "lag_mm": 0.0,
+     "lag_deg": 0.0,
+     "overshoot_mm": 34.925986553314246,
+     "overshoot_deg": 29.197147908830367
+    }
+   }
+  },
+  "shake": {
+   "clip": {
+    "cloth_in_mass_fast": 0,
+    "cloth_in_mass_full": 0,
+    "mass_out_cloth": 0,
+    "frill_in_mass": 0,
+    "frill_in_torso": 0,
+    "band_in_torso": 0,
+    "mass_in_torso": 0,
+    "pair_overlap": 0,
+    "inversions": 0,
+    "frames": 360
+   },
+   "worst": {
+    "cloth_min_gap_mm": 2.3084700663480318,
+    "frill_min_gap_mm": 7.05509117489052
+   },
+   "limit_frames": {
+    "chest.L": 3,
+    "chest.R": 3,
+    "pelvis.L": 3,
+    "pelvis.R": 3
+   },
+   "py_ms_per_frame_solver+frill": 7.781244272234744,
+   "masses": {
+    "chest.L": {
+     "lag_mm": 0.0,
+     "lag_deg": 0.0,
+     "overshoot_mm": 34.99999999999992,
+     "overshoot_deg": 27.407575437818352
+    },
+    "chest.R": {
+     "lag_mm": 0.0,
+     "lag_deg": 0.0,
+     "overshoot_mm": 34.99999999999992,
+     "overshoot_deg": 27.407575437818352
+    },
+    "pelvis.L": {
+     "lag_mm": 2.7755575615628914e-14,
+     "lag_deg": 0.0,
+     "overshoot_mm": 35.00000000000003,
+     "overshoot_deg": 29.24882633654702
+    },
+    "pelvis.R": {
+     "lag_mm": 0.0,
+     "lag_deg": 0.0,
+     "overshoot_mm": 35.00000000000003,
+     "overshoot_deg": 29.24882633654699
+    }
+   }
+  },
+  "stop_x_hard": {
+   "clip": {
+    "cloth_in_mass_fast": 0,
+    "cloth_in_mass_full": 0,
+    "mass_out_cloth": 0,
+    "frill_in_mass": 0,
+    "frill_in_torso": 0,
+    "band_in_torso": 0,
+    "mass_in_torso": 0,
+    "pair_overlap": 0,
+    "inversions": 0,
+    "frames": 288
+   },
+   "worst": {
+    "cloth_min_gap_mm": 2.2975574301251362,
+    "frill_min_gap_mm": 2.176740874774947
+   },
+   "limit_frames": {
+    "chest.L": 1,
+    "chest.R": 1,
+    "pelvis.L": 1,
+    "pelvis.R": 1
+   },
+   "py_ms_per_frame_solver+frill": 7.739596861112672,
+   "masses": {
+    "chest.L": {
+     "lag_mm": 34.91942996592915,
+     "lag_deg": 27.35365046137707,
+     "overshoot_mm": 34.99999999999992,
+     "overshoot_deg": 27.407575437818352
+    },
+    "chest.R": {
+     "lag_mm": 34.91942996592913,
+     "lag_deg": 27.353650461377047,
+     "overshoot_mm": 35.00000000000003,
+     "overshoot_deg": 27.407575437818434
+    },
+    "pelvis.L": {
+     "lag_mm": 34.91942996592915,
+     "lag_deg": 29.192567386683596,
+     "overshoot_mm": 34.99999999999992,
+     "overshoot_deg": 29.248826336546916
+    },
+    "pelvis.R": {
+     "lag_mm": 34.91942996592915,
+     "lag_deg": 29.192567386683596,
+     "overshoot_mm": 35.00000000000003,
+     "overshoot_deg": 29.248826336547005
+    }
+   }
+  },
+  "twist_hard": {
+   "clip": {
+    "cloth_in_mass_fast": 0,
+    "cloth_in_mass_full": 0,
+    "mass_out_cloth": 0,
+    "frill_in_mass": 0,
+    "frill_in_torso": 0,
+    "band_in_torso": 0,
+    "mass_in_torso": 0,
+    "pair_overlap": 0,
+    "inversions": 0,
+    "frames": 276
+   },
+   "worst": {
+    "cloth_min_gap_mm": 1.8809763027959383,
+    "frill_min_gap_mm": 6.346320969294976
+   },
+   "limit_frames": {
+    "chest.L": 14,
+    "chest.R": 0,
+    "pelvis.L": 2,
+    "pelvis.R": 15
+   },
+   "py_ms_per_frame_solver+frill": 7.943941025354949,
+   "masses": {
+    "chest.L": {
+     "lag_mm": 31.6810942376334,
+     "lag_deg": 25.260679342434972,
+     "overshoot_mm": 35.00000000000001,
+     "overshoot_deg": 28.970229975452916
+    },
+    "chest.R": {
+     "lag_mm": 34.57101429547303,
+     "lag_deg": 29.5776369527111,
+     "overshoot_mm": 34.933223343319156,
+     "overshoot_deg": 27.4388094338234
+    },
+    "pelvis.L": {
+     "lag_mm": 34.931990012655106,
+     "lag_deg": 32.00000000000003,
+     "overshoot_mm": 34.93285544932578,
+     "overshoot_deg": 29.644840489531923
+    },
+    "pelvis.R": {
+     "lag_mm": 31.83739865440843,
+     "lag_deg": 26.49526677022322,
+     "overshoot_mm": 35.00000000000001,
+     "overshoot_deg": 31.23709323725764
+    }
+   }
+  }
+ }
+}
