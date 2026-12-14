@@ -40,12 +40,21 @@ Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do
   duas mãos (aperto > gravidade+colisão); o repouso divergente é
   camada de física posterior (0.2) — não despremer a forma estática
   do 0.1 por causa disso.
+- **Julgamento 08:07 BRT — domo estendido à base aprovado:** Lucas
+  aprovou estender o domo helper à base/rest (H12) para
+  **"todas as poses terem a mesma fundação"**; **H12 é direção
+  aprovada**, não dose/força fechada nem corpo fechado.
+- **Ressalva do mesmo julgamento:** o **perfil dos peitos ainda lê
+  comprido**; validar/corrigir contra V30/Blender **sem perder o
+  domo frontal** aprovado. **0.1 continua aberto** — fecha só com
+  prints sem roupa lado a lado com o V30 fiéis, no julgamento do
+  Lucas (PC/S25 portão final).
 
 ## Frentes arquivadas neste checkpoint
 
 | frente | origem scratch | estado declarado no relatório |
 |---|---|---|
-| helper H12 | `~/workspace/rose-1.4.10/phase-2-2/scratch/reconstrucao-malha/helper-domo-h12-2026-12-14/` | arco H11 estendido à base/rest, crease recuperado, cunha tuck; força não decidida (H12A/C moderado × H12B/D forte); aguarda julgamento H11×H12 |
+| helper H12 | `~/workspace/rose-1.4.10/phase-2-2/scratch/reconstrucao-malha/helper-domo-h12-2026-12-14/` | arco H11 estendido à base/rest, crease recuperado, cunha tuck; **direção aprovada por Lucas 08:07 BRT** ("todas as poses terem a mesma fundação"); força não decidida (H12A/C moderado × H12B/D forte); ressalva: perfil comprido a validar vs V30/Blender sem perder o domo frontal; 0.1 aberto |
 | corretivo titjob tG/tH/tI | `~/workspace/scratch/titjob-protoG-2026-12-14/`, `titjob-protoH-2026-12-14/`, `titjob-protoI-2026-12-14/` | protótipos G→H→I (mãos cupando, cap/bico, coxa, volume a/b/b2/c); volume/dose não decididos |
 | peça×pelve v9 | `~/workspace/scratch/peca-pelve-v9-2026-12-14/` | ass distal pseudonormal + variantes boner; sem decidir dose |
 | rosto variante J | `~/workspace/scratch/rosto-varianteJ-2026-12-14/` | dose intermediária do nariz + diagonal da bochecha; sem decidir dose/base |
