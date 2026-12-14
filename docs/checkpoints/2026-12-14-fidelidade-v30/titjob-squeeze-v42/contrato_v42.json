@@ -1,0 +1,48 @@
+{
+ "anti_toctou": "se um snapshot futuro liberar: verificar(digest) com digest IDENTICO e ainda liberado imediatamente antes de CADA Godot; divergiu (trio/barriga/fila/shader/guarda mexeu) = abortar, sem nova autorizacao implicita; snapshot velho nunca autoriza estado novo (teste 49/49)",
+ "base_v40": {
+  "MANIFESTO_V40.txt": "040697886e06eaea2d9c63b577ac0f35cba713d40ba5363ba8426267206651b9",
+  "RELATORIO_V40.md": "fd6e4e34869a6e30ae70511121e3cfa1e619449aa70efed2e16290d1f0b06eb3",
+  "manifesto_linhas_ok": "17/17"
+ },
+ "base_v41": {
+  "MANIFESTO_V41.txt": "0792e40d5779a62f6d0308ce22ca18a1d17d47372675fe433d26055f7d482264",
+  "RELATORIO_V41.md": "9a3132ade1e8c07f169e22f873bad712f8a392ff6a68d227f64d8177bcf037e9",
+  "checkpoint.json": "c309dabd49e8243af402d0da02672458c4caffe5b40eafa376165241a70c9f6a",
+  "contrato_v41.json": "389cbed0f992c50ddd7068e31c333cdf5f9f844c14e3aab1496c4126a5fa6945",
+  "guarda_snapshot_v41.py": "9250758f65daf4eb45176f350da904dc629563597237f0b22ae7210f801c39bd",
+  "manifesto_linhas_ok": "17/17 (17 ok/0 bad/0 miss)",
+  "snapshot_v41_bloqueado": "trio sem fechamento, fila 5 Godot, alfa-correta 43/43"
+ },
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "condicao": "snapshot NOVO unico v42 (scripts/guarda_snapshot_v42.py capturar, leitura dupla+unica, PNG-completa-nao-branca alfa-correto spec-estrito+folha>=320x240+tetos, GLB unico valido no unificado, checkpoint done/front_id, manifesto canonico, anti-symlink/hardlink, anti-duplicata intra+entre frentes, DONE-token, digest vinculado ao codigo da guarda) liberado: trio bracos v7/maos v16/unificado v11 + barriga-umbigo v15 fechados hash+folha+GLB no manifesto E fila livre; NESTA frente o snapshot 9af45d1b9d6333e4faabb0027400e90db4baad04a7d863ee7ae00d9c1b18304a (2026-12-14T19:45:27.893959+00:00) esta BLOQUEADO exit2 (bracos/unificado checkpoint running sem DONE/MANIFESTO/RELATORIO da versao/folha; maos sem checkpoint/DONE/MANIFESTO/RELATORIO/folha; unificado 0 linha .glb; barriga com MANIFESTO.json em formato JSON nao-txt e RELATORIO.md sem versao no nome, sem folha fechada no formato da guarda; fila 3 Godot res://render_perna.gd+res://render_v11.gd+res://render_v7.gd), logo nao autoriza nada mesmo se fechar depois -- liberacao exige snapshot novo em frente nova, sem polling nem re-checagem nesta frente",
+ "historico": "squeeze nao drop-in sobre H16/unificado; centros re-autorados; max_local provisorio dose0,5/1 4,85/9,69; blend smoothstep reduz salto x=0; residuo x=0 0,2279 intrinseco; apices0; cubico padrao, cp50 so se zoom x=0 vinco e x=-h/2 limpo",
+ "sem": "integracao/commit/push/adocao; H16 perfeito disp0 nao iterar; tL rejeitado/pre-tL preservado; vestido ok; dose/Q18/tdose/h/peso abertos nao presumidos; nao empilhar GLB vivo; nao competir perna/bracos/maos/rosto/circulo preto/nadegas domo; sem compilar/renderizar nesta frente bloqueada",
+ "sequencia": [
+  "indent real H16 (palma/dedos do trio+barriga fechados) antes de empilhar GLB/decurl; GLB unico do unificado conferido por hash integral",
+  "um Godot/projeto via /proc, nunca pkill amplo; verificar(digest) identico antes de cada Godot",
+  "shader so body.011/titjob_OH; reimportar; compilar original+cubico+quintico+centroplano a=0/0.5/1 (blend_cp_mix), cubico padrao, cp50 so se zoom x=0 mostrar vinco e x=-h/2 limpo",
+  "compilar dose 0/0.5/1 h=0.01/0.02, grep SCRIPT ERROR/shader error",
+  "render SEM ROUPA hide somente dress_001*+panties_001*, nunca body_010* normativo (DIAG rotulado)",
+  "frontal V30 mesma pose/enquadramento + perfil + zoom x=0 e x=+-h/2, folha lado a lado ou sem equivalente direto declarado, olhar a folha",
+  "julgamento manual; max_local remedido; conferir mtime render x GLB x .scn; Lucas/PC/S25 portao final"
+ ],
+ "shaders": {
+  "squeeze_v42.gdshader": "d9a60262e856c6551feb910a78e428cc1d4bcc83b8a211b06aefa7eac6c28f06",
+  "squeeze_v42_blend.gdshader": "939b4b7d562fe5e791fe5d5a6d2927893b041022162cd7bfe6d9de34df1ce30d",
+  "squeeze_v42_centroplano.gdshader": "d723a64094bcb6efc03f76f26f74d5ab928f20ca38d8eacd59a543f8780fd551",
+  "squeeze_v42_quintico.gdshader": "b957797cb6bbb4ed6b9f3634d60dae69f70db1f59beadf6a3a026a359d86cd90"
+ },
+ "snapshot_v42": {
+  "capturado_em_utc": "2026-12-14T19:45:27.893959+00:00",
+  "digest": "9af45d1b9d6333e4faabb0027400e90db4baad04a7d863ee7ae00d9c1b18304a",
+  "exit_code_guarda": 2,
+  "fila": "3 Godot res://render_perna.gd, res://render_v11.gd, res://render_v7.gd",
+  "leitura_consistente": true,
+  "liberado": false,
+  "out/contrato_render_v42.json": "0aba3fb27bc04513a7223c8380b94e64c85e6d0ee0ce502eae1dfe6ecb16e140",
+  "out/snapshot_v42.json": "89f7cbb64abc139434cceafe0e5ed550c4aa8436d9fdd4aa578a1c81943457a6",
+  "out/testes_snapshot_v42.json": "65026d70ae1ed6aad8637fa58063efcff4acb0eac85c2f0ad6d1c7defbc10740",
+  "testes": "49/49"
+ }
+}

@@ -1,0 +1,252 @@
+{
+ "testes": [
+  {
+   "teste": "liberado_sintetico_glb_unico_folha_320x240",
+   "ok": true,
+   "detalhe": "digest=4cea813cfab6ac40498c78fbc1c9729dc6b154afe6cea9ccc7a7a1f5e1e5c864"
+  },
+  {
+   "teste": "determinismo_digest",
+   "ok": true,
+   "detalhe": "mesmo conteudo, mesmo digest"
+  },
+  {
+   "teste": "digest_vincula_codigo_da_guarda",
+   "ok": true,
+   "detalhe": "sha256 da guarda no proprio/material do digest"
+  },
+  {
+   "teste": "furo_sem_glb_unificado",
+   "ok": true,
+   "detalhe": "v41_libera=True v42_libera=False motivos42=['unificado_v11: GLB unico exigido no manifesto: 0 linha(s) .glb']"
+  },
+  {
+   "teste": "furo_glb_falso_unificado",
+   "ok": true,
+   "detalhe": "v41_libera=True v42_libera=False motivos42=['unificado_v11: MANIFESTO_V11.txt: GLB invalido (magic/versao/length/chunks/JSON asset.version): out/modelo.glb']"
+  },
+  {
+   "teste": "furo_dois_glb_unificado",
+   "ok": true,
+   "detalhe": "v41_libera=True v42_libera=False motivos42=['unificado_v11: GLB unico exigido no manifesto: 2 linha(s) .glb']"
+  },
+  {
+   "teste": "furo_folha_thumbnail_64x48",
+   "ok": true,
+   "detalhe": "v41_libera=True v42_libera=False motivos42=['bracos_v7: MANIFESTO_V7.txt: folha abaixo do tamanho minimo 320x240: 64x48 sheets/folha_v30_lado_a_lado.png', 'bracos_v7: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)']"
+  },
+  {
+   "teste": "furo_sem_checkpoint_done_qualquer",
+   "ok": true,
+   "detalhe": "v41_libera=True v42_libera=False motivos42=['bracos_v7: sem checkpoint.json', 'maos_v16: sem checkpoint.json']"
+  },
+  {
+   "teste": "furo_checkpoint_status_running",
+   "ok": true,
+   "detalhe": "v41_libera=True v42_libera=False motivos42=[\"bracos_v7: checkpoint status != done: 'running'\", \"maos_v16: checkpoint status != done: 'running'\"]"
+  },
+  {
+   "teste": "furo_checkpoint_front_id_errado",
+   "ok": true,
+   "detalhe": "v41_libera=True v42_libera=False motivos42=[\"bracos_v7: checkpoint front_id != diretorio: 'outra-frente-2026-12-14' != 'titjob-bracos-v7-2026-12-14'\", \"maos_v16: checkpoint front_id != diretorio: 'outra-frente-2026-12-14' != 'maos-v16-2026-12-14'\"]"
+  },
+  {
+   "teste": "furo_folha_identica_entre_frentes",
+   "ok": true,
+   "detalhe": "v41_libera=True v42_libera=False motivos42=[\"folha identica entre frentes ['barriga_v15', 'bracos_v7', 'maos_v16', 'unificado_v11']: sha256 2310293f62bf2812c86487e672a9803de4d9d8cd2fb9c601faa8379c05190023\"]"
+  },
+  {
+   "teste": "furo_manifesto_path_nao_canonico_duplicata",
+   "ok": true,
+   "detalhe": "v41_libera=True v42_libera=False motivos42=['bracos_v7: MANIFESTO_V7.txt: path nao-canonico no manifesto: ./sheets/folha_v30_lado_a_lado.png', 'maos_v16: MANIFESTO_V16.txt: path nao-canonico no manifesto: ./sheets/folha_v30_lado_a_lado.png']"
+  },
+  {
+   "teste": "furo_hardlink_folha_de_fora",
+   "ok": true,
+   "detalhe": "v41_libera=True v42_libera=False motivos42=['bracos_v7: MANIFESTO_V7.txt: arquivo do manifesto hardlink nlink=2: sheets/folha_v30_lado_a_lado.png', 'bracos_v7: sem folha .png PNG-completa nao-branca >=320x240 fechada no manifesto (folha/sheets, hash conferindo, IDAT decodifica, pixels reconstruidos variados alfa-correto)']"
+  },
+  {
+   "teste": "furo_diretorio_trio_symlink",
+   "ok": true,
+   "detalhe": "v41_libera=True v42_libera=False motivos42=['unificado_v11: diretorio da frente e symlink']"
+  },
+  {
+   "teste": "furo_barriga_aberta_trio_v41_fechado",
+   "ok": true,
+   "detalhe": "v41_libera=True v42_libera=False motivos42=['barriga_v15: sem DONE', 'barriga_v15: sem MANIFESTO']"
+  },
+  {
+   "teste": "glb_info_valido_e_variantes_invalidas",
+   "ok": true,
+   "detalhe": "magic/versao/length/chunks/EOF"
+  },
+  {
+   "teste": "furo_plte_em_cinza_color_type0",
+   "ok": true,
+   "detalhe": "v41_nao_branca=True v42_info=None"
+  },
+  {
+   "teste": "furo_chunk_critico_desconhecido",
+   "ok": true,
+   "detalhe": "v41_nao_branca=True v42_info=None"
+  },
+  {
+   "teste": "furo_idat_nao_consecutivo_texto_entre",
+   "ok": true,
+   "detalhe": "v41_nao_branca=True v42_info=None"
+  },
+  {
+   "teste": "furo_amostragem_passo_periodica_v41_bloqueia_boa",
+   "ok": true,
+   "detalhe": "v41 cores=1 v42 cores=65537 dominante=0.5"
+  },
+  {
+   "teste": "folha_ihdr_gigante_teto_anti_bomba",
+   "ok": true,
+   "detalhe": "info=None dt=0.000s"
+  },
+  {
+   "teste": "folha_solida_branca_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO_V7.txt: folha PNG completa mas em branco/quase vazia/transparente (cores_opacas=1 dominante_opacos=1.0 desvio_lum_opacos=0.0 opacos=1.0 trns=False): sheets/folha_v30_lado_a_lado.png']"
+  },
+  {
+   "teste": "folha_transparente_rgb_variado_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO_V7.txt: folha PNG completa mas em branco/quase vazia/transparente (cores_opacas=0 dominante_opacos=1.0 desvio_lum_opacos=0.0 opacos=0.0 trns=False): sheets/folha_v30_lado_a_lado.png']"
+  },
+  {
+   "teste": "paleta_trns_alfa0_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO_V7.txt: folha PNG completa mas em branco/quase vazia/transparente (cores_opacas=0 dominante_opacos=1.0 desvio_lum_opacos=0.0 opacos=0.0 trns=True): sheets/folha_v30_lado_a_lado.png']"
+  },
+  {
+   "teste": "paleta_trns_alfa255_libera",
+   "ok": true,
+   "detalhe": "liberado=True motivos=[]"
+  },
+  {
+   "teste": "rgb_trns_60pct_transparente_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO_V7.txt: folha PNG completa mas em branco/quase vazia/transparente (cores_opacas=24576 dominante_opacos=6.5e-05 desvio_lum_opacos=55.8257 opacos=0.4 trns=True): sheets/folha_v30_lado_a_lado.png']"
+  },
+  {
+   "teste": "rgba_opaco_solido_transp_gradiente_bloqueia",
+   "ok": true,
+   "detalhe": "liberado=False motivos=['bracos_v7: MANIFESTO_V7.txt: folha PNG completa mas em branco/quase vazia/transparente (cores_opacas=1 dominante_opacos=1.0 desvio_lum_opacos=0.0 opacos=0.4 trns=False): sheets/folha_v30_lado_a_lado.png']"
+  },
+  {
+   "teste": "rgba_opaco_gradiente_transp_solido_libera",
+   "ok": true,
+   "detalhe": "liberado=True motivos=[]"
+  },
+  {
+   "teste": "folha_adam7_gradiente_libera",
+   "ok": true,
+   "detalhe": "liberado=True motivos=[]"
+  },
+  {
+   "teste": "folha_paleta_gradiente_libera",
+   "ok": true,
+   "detalhe": "liberado=True motivos=[]"
+  },
+  {
+   "teste": "folha_filtros_sub_up_average_paeth_reconstruidos",
+   "ok": true,
+   "detalhe": "unfilter 1-4 aplicado (64x48, direto)"
+  },
+  {
+   "teste": "trns_color_type6_invalida",
+   "ok": true,
+   "detalhe": "PNG completa spec-estrito"
+  },
+  {
+   "teste": "trns_apos_idat_invalida",
+   "ok": true,
+   "detalhe": "PNG completa spec-estrito"
+  },
+  {
+   "teste": "trns_duplicado_invalida",
+   "ok": true,
+   "detalhe": "PNG completa spec-estrito"
+  },
+  {
+   "teste": "folha_truncada_apos_ihdr_invalida",
+   "ok": true,
+   "detalhe": "PNG completa spec-estrito"
+  },
+  {
+   "teste": "folha_trailing_apos_iend_invalida",
+   "ok": true,
+   "detalhe": "PNG completa spec-estrito"
+  },
+  {
+   "teste": "folha_texto_png_invalida",
+   "ok": true,
+   "detalhe": "PNG completa spec-estrito"
+  },
+  {
+   "teste": "folha_idat_crc_errado_invalida",
+   "ok": true,
+   "detalhe": "CRC confere"
+  },
+  {
+   "teste": "cinza16_trns_compara_amostra_crua",
+   "ok": true,
+   "detalhe": "opacos igual=0.0 vizinho=1.0"
+  },
+  {
+   "teste": "bracos_sem_glb_libera_so_unificado_exige",
+   "ok": true,
+   "detalhe": "GLB unico exigido so no unificado"
+  },
+  {
+   "teste": "bracos_dois_glb_ambiguo_bloqueia",
+   "ok": true,
+   "detalhe": "motivos=['bracos_v7: GLB ambiguo no manifesto: 2 linhas .glb (maximo 1)']"
+  },
+  {
+   "teste": "folha_symlink_escape_bloqueia",
+   "ok": true,
+   "detalhe": "motivos=['bracos_v7: MANIFESTO_V7.txt: arquivo do manifesto symlink: sheets/folha_v30_lado_a_lado.png']"
+  },
+  {
+   "teste": "manifesto_duplicata_bloqueia",
+   "ok": true,
+   "detalhe": "duas linhas mesmo path"
+  },
+  {
+   "teste": "done_substring_nao_token_bloqueia",
+   "ok": true,
+   "detalhe": "substring de hex longo nao e token"
+  },
+  {
+   "teste": "mutacao_relatorio_rejeitada",
+   "ok": true,
+   "detalhe": "motivos=['bracos_v7: MANIFESTO_V7.txt: hash nao confere: RELATORIO_V7.md']"
+  },
+  {
+   "teste": "fila_ocupada_bloqueia_exit2",
+   "ok": true,
+   "detalhe": "motivos=['fila ocupada: 1 processo(s) Godot em /proc']"
+  },
+  {
+   "teste": "leitura_rasgada_invalida",
+   "ok": true,
+   "detalhe": "passa1 != passa2"
+  },
+  {
+   "teste": "folha_fora_manifesto_bloqueia",
+   "ok": true,
+   "detalhe": "hash+folha exige manifesto"
+  },
+  {
+   "teste": "snapshot_velho_nao_autoriza_apos_fechar",
+   "ok": true,
+   "detalhe": "exige snapshot novo/frente nova, sem polling"
+  }
+ ],
+ "ok": 49,
+ "total": 49,
+ "nota": "sintetico em tmp; furos provados importando a guarda v41 sobre o mesmo sintetico; trio real so no snapshot unico apos testes ok"
+}
