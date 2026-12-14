@@ -1,0 +1,3827 @@
+{
+ "resumo": {
+  "frentes_adocao": 188,
+  "concluidas_done": [
+   "barriga-umbigo-v10-2026-12-14",
+   "barriga-umbigo-v11-2026-12-14",
+   "barriga-umbigo-v12-2026-12-14",
+   "barriga-umbigo-v13-2026-12-14",
+   "barriga-umbigo-v14-2026-12-14",
+   "barriga-umbigo-v9-2026-12-14",
+   "boca-blow-v17-2026-12-14",
+   "checkpoints-graduais-fidelidade-v30-2026-12-14",
+   "checkpoints-graduais-rodada10-fidelidade-v30-2026-12-14",
+   "checkpoints-graduais-rodada11-fidelidade-v30-2026-12-14",
+   "checkpoints-graduais-rodada12-fidelidade-v30-2026-12-14",
+   "checkpoints-graduais-rodada13-fidelidade-v30-2026-12-14",
+   "checkpoints-graduais-rodada14-fidelidade-v30-2026-12-14",
+   "checkpoints-graduais-rodada3-fidelidade-v30-2026-12-14",
+   "checkpoints-graduais-rodada4-fidelidade-v30-2026-12-14",
+   "checkpoints-graduais-rodada5-fidelidade-v30-2026-12-14",
+   "checkpoints-graduais-rodada6-fidelidade-v30-2026-12-14",
+   "checkpoints-graduais-rodada7-fidelidade-v30-2026-12-14",
+   "checkpoints-graduais-rodada8-fidelidade-v30-2026-12-14",
+   "checkpoints-graduais-rodada9-fidelidade-v30-2026-12-14",
+   "circulo-preto-barriga-titjob-2026-12-14",
+   "circulo-preto-barriga-titjob-v10-2026-12-14",
+   "circulo-preto-barriga-titjob-v11-2026-12-14",
+   "circulo-preto-barriga-titjob-v12-2026-12-14",
+   "circulo-preto-barriga-titjob-v13-2026-12-14",
+   "circulo-preto-barriga-titjob-v14-2026-12-14",
+   "circulo-preto-barriga-titjob-v15-2026-12-14",
+   "circulo-preto-barriga-titjob-v16-2026-12-14",
+   "circulo-preto-barriga-titjob-v17-2026-12-14",
+   "circulo-preto-barriga-titjob-v2-2026-12-14",
+   "circulo-preto-barriga-titjob-v3-2026-12-14",
+   "circulo-preto-barriga-titjob-v4-2026-12-14",
+   "circulo-preto-barriga-titjob-v5-2026-12-14",
+   "circulo-preto-barriga-titjob-v6-2026-12-14",
+   "circulo-preto-barriga-titjob-v7-2026-12-14",
+   "circulo-preto-barriga-titjob-v8-2026-12-14",
+   "circulo-preto-barriga-titjob-v9-2026-12-14",
+   "decisoes-lucas-v15-2026-12-14",
+   "decisoes-lucas-v16-2026-12-14",
+   "decisoes-lucas-v17-2026-12-14",
+   "decisoes-lucas-v18-2026-12-14",
+   "decisoes-lucas-v20-2026-12-14",
+   "decisoes-lucas-v21-2026-12-14",
+   "infra-checkpoint-adocao-2026-12-14",
+   "infra-checkpoint-adocao-v3-1j-2026-12-14",
+   "infra-checkpoint-auditoria-1aa-2026-12-14",
+   "infra-checkpoint-auditoria-1ab-2026-12-14",
+   "infra-checkpoint-auditoria-1ac-2026-12-14",
+   "infra-checkpoint-auditoria-1ad-2026-12-14",
+   "infra-checkpoint-auditoria-1ae-2026-12-14",
+   "infra-checkpoint-auditoria-1af-2026-12-14",
+   "infra-checkpoint-auditoria-1ag-2026-12-14",
+   "infra-checkpoint-auditoria-1ah-2026-12-14",
+   "infra-checkpoint-auditoria-1ai-2026-12-14",
+   "infra-checkpoint-auditoria-1aj-2026-12-14",
+   "infra-checkpoint-auditoria-1ak-2026-12-14",
+   "infra-checkpoint-auditoria-1al-2026-12-14",
+   "infra-checkpoint-auditoria-1am-2026-12-14",
+   "infra-checkpoint-auditoria-1an-2026-12-14",
+   "infra-checkpoint-auditoria-1m-2026-12-14",
+   "infra-checkpoint-auditoria-1n-2026-12-14",
+   "infra-checkpoint-auditoria-1o-2026-12-14",
+   "infra-checkpoint-auditoria-1p-2026-12-14",
+   "infra-checkpoint-auditoria-1q-2026-12-14",
+   "infra-checkpoint-auditoria-1r-2026-12-14",
+   "infra-checkpoint-auditoria-1s-2026-12-14",
+   "infra-checkpoint-auditoria-1t-2026-12-14",
+   "infra-checkpoint-auditoria-1u-2026-12-14",
+   "infra-checkpoint-auditoria-1v-2026-12-14",
+   "infra-checkpoint-auditoria-1w-2026-12-14",
+   "infra-checkpoint-auditoria-1x-2026-12-14",
+   "infra-checkpoint-auditoria-1y-2026-12-14",
+   "infra-checkpoint-auditoria-1z-2026-12-14",
+   "infra-checkpoint-auditoria-2026-12-14",
+   "infra-checkpoint-brief-schema-2026-12-14",
+   "infra-checkpoint-decisao-destino-1k-2026-12-14",
+   "infra-checkpoint-ensaio-destino-1l-2026-12-14",
+   "infra-checkpoint-frentes-2026-12-14",
+   "infra-checkpoint-identidade-origem-2026-12-14",
+   "infra-checkpoint-integracao-2026-12-14",
+   "infra-checkpoint-inventario-v3-2026-12-14",
+   "infra-checkpoint-kit-v2-adocao-2026-12-14",
+   "infra-checkpoint-kit-v3-adocao-2026-12-14",
+   "infra-folha-veredito-id-3b-2026-12-14",
+   "infra-folha-veredito-id-3c-2026-12-14",
+   "infra-folha-veredito-id-3d-2026-12-14",
+   "infra-folha-veredito-id-3e-2026-12-14",
+   "infra-folha-veredito-id-3f-2026-12-14",
+   "infra-folha-veredito-id-3g-2026-12-14",
+   "infra-folha-veredito-id-3h-2026-12-14",
+   "infra-folha-veredito-id-3i-2026-12-14",
+   "infra-folha-veredito-id-3j-2026-12-14",
+   "infra-folha-veredito-id-3k-2026-12-14",
+   "infra-folha-veredito-id-3l-2026-12-14",
+   "infra-folha-veredito-id-3m-2026-12-14",
+   "infra-render-ponte-watchdog-2026-12-14",
+   "infra-render-slot-ack-2h-2026-12-14",
+   "infra-render-slot-ack-2i-2026-12-14",
+   "infra-render-slot-ack-2j-2026-12-14",
+   "infra-render-slot-ack-2k-2026-12-14",
+   "infra-render-slot-ack-2l-2026-12-14",
+   "infra-render-slot-ack-2m-2026-12-14",
+   "infra-render-slot-ack-2n-2026-12-14",
+   "infra-render-slot-ack-2o-2026-12-14",
+   "infra-render-slot-ack-2p-2026-12-14",
+   "infra-render-slot-ack-2q-2026-12-14",
+   "infra-render-slot-ack-2r-2026-12-14",
+   "infra-render-slot-ack-2s-2026-12-14",
+   "infra-render-slot-ack-2t-2026-12-14",
+   "infra-render-slot-ack-2u-2026-12-14",
+   "infra-render-slot-ack-2v-2026-12-14",
+   "infra-render-slot-ack-2w-2026-12-14",
+   "infra-render-slot-ack-2x-2026-12-14",
+   "infra-render-slot-adocao-2e-2026-12-14",
+   "infra-render-slot-ensaio-2f-2026-12-14",
+   "infra-render-slot-exclusivo-2026-12-14",
+   "infra-render-slot-rollback-fencing-2g-2026-12-14",
+   "nadegas-costura-v14-2026-12-14",
+   "nadegas-costura-v15-2026-12-14",
+   "nadegas-costura-v16-2026-12-14",
+   "pacote-decisao-v14-2026-12-14",
+   "pacote-decisao-v15-2026-12-14",
+   "pacote-decisao-v16-2026-12-14",
+   "pacote-decisao-v17-2026-12-14",
+   "pacote-decisao-v18-2026-12-14",
+   "pacote-decisao-v19-2026-12-14",
+   "pacote-decisao-v20-2026-12-14",
+   "panties-pele-v11-2026-12-14",
+   "peca-pelve-v13-2026-12-14",
+   "peca-pelve-v14-2026-12-14",
+   "peca-pelve-v15-2026-12-14",
+   "pelve-v14-2026-12-14",
+   "perna-titjob-aplicacao-2026-12-14",
+   "perna-titjob-aplicacao-v2-2026-12-14",
+   "perna-titjob-aplicacao-v3-2026-12-14",
+   "perna-titjob-aplicacao-v4-2026-12-14",
+   "perna-titjob-diagnostico-2026-12-14",
+   "perna-titjob-prioridade-2026-12-14",
+   "perna-titjob-v2-2026-12-14",
+   "perna-titjob-v3-2026-12-14",
+   "rosto-prioridade-2026-12-14",
+   "rosto-prioridade-v2-2026-12-14",
+   "rosto-prioridade-v3-2026-12-14",
+   "rosto-prioridade-v4-2026-12-14",
+   "saia-v6-2026-12-14",
+   "titjob-bracos-v6-2026-12-14",
+   "titjob-squeeze-v26-2026-12-14",
+   "titjob-squeeze-v27-2026-12-14",
+   "titjob-squeeze-v28-2026-12-14",
+   "titjob-squeeze-v29-2026-12-14",
+   "titjob-squeeze-v30-2026-12-14",
+   "titjob-squeeze-v31-2026-12-14",
+   "titjob-squeeze-v32-2026-12-14",
+   "titjob-squeeze-v33-2026-12-14",
+   "titjob-squeeze-v34-2026-12-14",
+   "titjob-squeeze-v35-2026-12-14",
+   "titjob-squeeze-v36-2026-12-14",
+   "titjob-squeeze-v37-2026-12-14",
+   "titjob-squeeze-v38-2026-12-14",
+   "titjob-squeeze-v39-2026-12-14",
+   "titjob-squeeze-v40-2026-12-14",
+   "titjob-squeeze-v41-2026-12-14"
+  ],
+  "em_andamento": [
+   "barriga-umbigo-v15-2026-12-14",
+   "boca-blow-v18-2026-12-14",
+   "cabelo-depois17-2026-12-14",
+   "checkpoints-graduais-rodada15-fidelidade-v30-2026-12-14",
+   "corpo-unificado-v11-2026-12-14",
+   "decisoes-lucas-v19-2026-12-14",
+   "decisoes-lucas-v22-2026-12-14",
+   "fluido-v26-2026-12-14",
+   "infra-checkpoint-auditoria-1ao-2026-12-14",
+   "infra-folha-veredito-id-3n-2026-12-14",
+   "infra-render-medicao-2026-12-14",
+   "maos-v16-2026-12-14",
+   "nadegas-costura-v17-2026-12-14",
+   "nadegas-domo-entradas-v1-2026-12-14",
+   "pacote-decisao-v21-2026-12-14",
+   "panties-pele-v12-2026-12-14",
+   "peca-pelve-v16-2026-12-14",
+   "pelve-v13-2026-12-14",
+   "pelve-v15-2026-12-14",
+   "perna-titjob-aplicacao-v5-2026-12-14",
+   "perna-titjob-v4-2026-12-14",
+   "perna-titjob-v5-2026-12-14",
+   "saia-v7-2026-12-14",
+   "titjob-bracos-v7-2026-12-14",
+   "titjob-protoW-2026-12-14",
+   "titjob-squeeze-v42-2026-12-14"
+  ],
+  "com_checkpoint_erro": {},
+  "saidas_de_concluida_ausentes": {},
+  "manuais_pendentes_total": 45,
+  "saidas_bytes_stat_total": 1448075410,
+  "baseline_1an": {
+   "done": 157,
+   "em_andamento": 24,
+   "manuais_pendentes": 39
+  },
+  "metodo": "stat+parse checkpoint (teto 4 MiB); nenhuma saida hasheada"
+ },
+ "frentes": {
+  "barriga-umbigo-v10-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_fontes",
+    "02_receita",
+    "03_julgamento_visual",
+    "04_relatorio",
+    "05_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 6365,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 23120,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "barriga-umbigo-v11-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_fontes",
+    "02_contrato",
+    "03_julgamento_visual",
+    "04_relatorio",
+    "05_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 6411,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 29253,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "barriga-umbigo-v12-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_fontes",
+    "02_guarda",
+    "03_julgamento_visual",
+    "04_relatorio",
+    "05_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 6142,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 29276,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "barriga-umbigo-v13-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_fontes",
+    "02_guarda",
+    "03_julgamento_visual",
+    "04_relatorio",
+    "05_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 6407,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 32623,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "barriga-umbigo-v14-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_fontes",
+    "02_guarda",
+    "03_julgamento_visual",
+    "04_relatorio",
+    "05_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 6841,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 35986,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "barriga-umbigo-v15-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_fontes",
+    "02_guarda"
+   ],
+   "pendentes": [
+    "03_julgamento_visual",
+    "04_relatorio",
+    "05_manifesto"
+   ],
+   "manuais_pendentes": [
+    "03_julgamento_visual",
+    "04_relatorio"
+   ],
+   "done": false,
+   "checkpoint_bytes": 4555,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 20355,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "barriga-umbigo-v9-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_build",
+    "03_render",
+    "04_folha",
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 6060,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 19,
+   "saidas_bytes_stat": 76253097,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "boca-blow-v17-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_gerador",
+    "03_render",
+    "04_folha",
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 5057,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 11,
+   "saidas_bytes_stat": 4813798,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "boca-blow-v18-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_gerador",
+    "04_folha"
+   ],
+   "pendentes": [
+    "03_render",
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "manuais_pendentes": [
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "done": false,
+   "checkpoint_bytes": 2992,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 11,
+   "saidas_bytes_stat": 4661388,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "cabelo-depois17-2026-12-14": {
+   "etapas_declaradas": 9,
+   "concluidas": [
+    "01_fontes",
+    "02_build",
+    "03_medir"
+   ],
+   "pendentes": [
+    "04_render",
+    "05_cor",
+    "06_folha",
+    "07_julgamento_visual",
+    "08_relatorio",
+    "09_manifesto"
+   ],
+   "manuais_pendentes": [
+    "07_julgamento_visual",
+    "08_relatorio"
+   ],
+   "done": false,
+   "checkpoint_bytes": 7180,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 212,
+   "saidas_bytes_stat": 121772409,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "checkpoints-graduais-fidelidade-v30-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_arquivar",
+    "04_docs",
+    "05_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 3519,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 50831,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "checkpoints-graduais-rodada10-fidelidade-v30-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_fontes",
+    "02_julgamento_visual",
+    "03_coleta_commits",
+    "04_docs",
+    "05_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 3580,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 6,
+   "saidas_bytes_stat": 22952,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "checkpoints-graduais-rodada11-fidelidade-v30-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_fontes",
+    "02_julgamento_visual",
+    "03_coleta_commits",
+    "04_docs",
+    "05_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 3526,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 6,
+   "saidas_bytes_stat": 34684,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "checkpoints-graduais-rodada12-fidelidade-v30-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_fontes",
+    "02_julgamento_visual",
+    "03_coleta_commits",
+    "04_docs",
+    "05_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 3526,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 6,
+   "saidas_bytes_stat": 27419,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "checkpoints-graduais-rodada13-fidelidade-v30-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_fontes",
+    "02_julgamento_visual",
+    "03_coleta_commits",
+    "04_docs",
+    "05_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 3524,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 6,
+   "saidas_bytes_stat": 38068,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "checkpoints-graduais-rodada14-fidelidade-v30-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_fontes",
+    "02_julgamento_visual",
+    "03_coleta_commits",
+    "04_docs",
+    "05_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 3333,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 6,
+   "saidas_bytes_stat": 31480,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "checkpoints-graduais-rodada15-fidelidade-v30-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [],
+   "pendentes": [
+    "01_fontes",
+    "02_julgamento_visual",
+    "03_coleta_commits",
+    "04_docs",
+    "05_manifesto"
+   ],
+   "manuais_pendentes": [
+    "02_julgamento_visual",
+    "04_docs"
+   ],
+   "done": false,
+   "checkpoint_bytes": null,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 6,
+   "saidas_bytes_stat": 0,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "checkpoints-graduais-rodada3-fidelidade-v30-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_fontes",
+    "02_julgamento_visual",
+    "03_coleta_commits",
+    "04_docs",
+    "05_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 3315,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 6,
+   "saidas_bytes_stat": 16599,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "checkpoints-graduais-rodada4-fidelidade-v30-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_fontes",
+    "02_julgamento_visual",
+    "03_coleta_commits",
+    "04_docs",
+    "05_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 3372,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 6,
+   "saidas_bytes_stat": 15776,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "checkpoints-graduais-rodada5-fidelidade-v30-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_fontes",
+    "02_julgamento_visual",
+    "03_coleta_commits",
+    "04_docs",
+    "05_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 3317,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 6,
+   "saidas_bytes_stat": 16867,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "checkpoints-graduais-rodada6-fidelidade-v30-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_fontes",
+    "02_julgamento_visual",
+    "03_coleta_commits",
+    "04_docs",
+    "05_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 3317,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 6,
+   "saidas_bytes_stat": 95571,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "checkpoints-graduais-rodada7-fidelidade-v30-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_fontes",
+    "02_julgamento_visual",
+    "03_coleta_commits",
+    "04_docs",
+    "05_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 3329,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 6,
+   "saidas_bytes_stat": 57595,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "checkpoints-graduais-rodada8-fidelidade-v30-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_fontes",
+    "02_julgamento_visual",
+    "03_coleta_commits",
+    "04_docs",
+    "05_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 3481,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 6,
+   "saidas_bytes_stat": 27249,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "checkpoints-graduais-rodada9-fidelidade-v30-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_fontes",
+    "02_julgamento_visual",
+    "03_coleta_commits",
+    "04_docs",
+    "05_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 3580,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 6,
+   "saidas_bytes_stat": 32441,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "circulo-preto-barriga-titjob-2026-12-14": {
+   "etapas_declaradas": 8,
+   "concluidas": [
+    "01_fontes",
+    "02_diag_offline",
+    "03_render_diag",
+    "04_folha",
+    "05_render_fix",
+    "06_folha_fix",
+    "07_julgamento_visual",
+    "08_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 18625,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 63,
+   "saidas_bytes_stat": 15233241,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "circulo-preto-barriga-titjob-v10-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_guarda",
+    "02_decisao_v10",
+    "03_julgamento_visual",
+    "04_relatorio",
+    "05_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 4682,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 23030,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "circulo-preto-barriga-titjob-v11-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_guarda",
+    "02_decisao_v11",
+    "03_julgamento_visual",
+    "04_relatorio",
+    "05_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 5003,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 22658,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "circulo-preto-barriga-titjob-v12-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_guarda",
+    "02_decisao_v12",
+    "03_julgamento_visual",
+    "04_relatorio",
+    "05_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 5046,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 26401,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "circulo-preto-barriga-titjob-v13-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_guarda",
+    "02_decisao_v13",
+    "03_julgamento_visual",
+    "04_relatorio",
+    "05_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 5221,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 27318,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "circulo-preto-barriga-titjob-v14-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_guarda",
+    "02_decisao_v14",
+    "03_julgamento_visual",
+    "04_relatorio",
+    "05_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 5282,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 27539,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "circulo-preto-barriga-titjob-v15-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_guarda",
+    "02_decisao_v15",
+    "03_julgamento_visual",
+    "04_relatorio",
+    "05_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 5296,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 25634,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "circulo-preto-barriga-titjob-v16-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_guarda",
+    "02_decisao_v16",
+    "03_julgamento_visual",
+    "04_relatorio",
+    "05_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 5676,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 25951,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "circulo-preto-barriga-titjob-v17-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_guarda",
+    "02_decisao_v17",
+    "03_julgamento_visual",
+    "04_relatorio",
+    "05_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 5855,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 25963,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "circulo-preto-barriga-titjob-v2-2026-12-14": {
+   "etapas_declaradas": 7,
+   "concluidas": [
+    "01_fontes",
+    "02_diag_offline",
+    "03_render",
+    "04_folha",
+    "05_julgamento_visual",
+    "06_relatorio",
+    "07_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 11406,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 32,
+   "saidas_bytes_stat": 5587538,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "circulo-preto-barriga-titjob-v3-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_guarda",
+    "02_auditoria_contrato",
+    "03_julgamento_visual",
+    "04_relatorio",
+    "05_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 4830,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 6,
+   "saidas_bytes_stat": 19968,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "circulo-preto-barriga-titjob-v4-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_guarda",
+    "02_recentralizar",
+    "03_julgamento_visual",
+    "04_relatorio",
+    "05_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 5036,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 19407,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "circulo-preto-barriga-titjob-v5-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_guarda",
+    "02_validar_snippet",
+    "03_julgamento_visual",
+    "04_relatorio",
+    "05_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 4825,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 18199,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "circulo-preto-barriga-titjob-v6-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_guarda",
+    "02_sensibilidade",
+    "03_julgamento_visual",
+    "04_relatorio",
+    "05_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 4733,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 20329,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "circulo-preto-barriga-titjob-v7-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_guarda",
+    "02_decisao",
+    "03_julgamento_visual",
+    "04_relatorio",
+    "05_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 4722,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 21974,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "circulo-preto-barriga-titjob-v8-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_guarda",
+    "02_decisao_v8",
+    "03_julgamento_visual",
+    "04_relatorio",
+    "05_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 4647,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 22927,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "circulo-preto-barriga-titjob-v9-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_guarda",
+    "02_decisao_v9",
+    "03_julgamento_visual",
+    "04_relatorio",
+    "05_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 4519,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 23314,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "corpo-unificado-v11-2026-12-14": {
+   "etapas_declaradas": 7,
+   "concluidas": [
+    "01_diag_posado",
+    "02_build"
+   ],
+   "pendentes": [
+    "03_render",
+    "04_folha",
+    "05_julgamento_visual",
+    "06_relatorio",
+    "07_manifesto"
+   ],
+   "manuais_pendentes": [
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "done": false,
+   "checkpoint_bytes": 2071,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 12,
+   "saidas_bytes_stat": 44750687,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "decisoes-lucas-v15-2026-12-14": {
+   "etapas_declaradas": 4,
+   "concluidas": [
+    "01_brief_checkpoint",
+    "02_build",
+    "03_julgamento_visual",
+    "04_verificacao"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 3262,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 9,
+   "saidas_bytes_stat": 48294,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "decisoes-lucas-v16-2026-12-14": {
+   "etapas_declaradas": 4,
+   "concluidas": [
+    "01_fontes",
+    "02_build",
+    "03_julgamento_visual",
+    "04_verificacao"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 3249,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 45624,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "decisoes-lucas-v17-2026-12-14": {
+   "etapas_declaradas": 4,
+   "concluidas": [
+    "01_fontes",
+    "02_build",
+    "03_julgamento_visual",
+    "04_verificacao"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 3396,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 43838,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "decisoes-lucas-v18-2026-12-14": {
+   "etapas_declaradas": 4,
+   "concluidas": [
+    "01_fontes",
+    "02_build",
+    "03_julgamento_visual",
+    "04_verificacao"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 3660,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 63955,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "decisoes-lucas-v19-2026-12-14": {
+   "etapas_declaradas": 4,
+   "concluidas": [
+    "01_fontes"
+   ],
+   "pendentes": [
+    "02_build",
+    "03_julgamento_visual",
+    "04_verificacao"
+   ],
+   "manuais_pendentes": [
+    "03_julgamento_visual"
+   ],
+   "done": false,
+   "checkpoint_bytes": 1851,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 78236,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "decisoes-lucas-v20-2026-12-14": {
+   "etapas_declaradas": 4,
+   "concluidas": [
+    "01_fontes",
+    "02_build",
+    "03_julgamento_visual",
+    "04_verificacao"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 3863,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 86791,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "decisoes-lucas-v21-2026-12-14": {
+   "etapas_declaradas": 4,
+   "concluidas": [
+    "01_fontes",
+    "02_build",
+    "03_julgamento_visual",
+    "04_verificacao"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 3879,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 104581,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "decisoes-lucas-v22-2026-12-14": {
+   "etapas_declaradas": 4,
+   "concluidas": [],
+   "pendentes": [
+    "01_fontes",
+    "02_build",
+    "03_julgamento_visual",
+    "04_verificacao"
+   ],
+   "manuais_pendentes": [
+    "03_julgamento_visual"
+   ],
+   "done": false,
+   "checkpoint_bytes": null,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 0,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "fluido-v26-2026-12-14": {
+   "etapas_declaradas": 10,
+   "concluidas": [
+    "01_fontes",
+    "02_offline",
+    "03_build",
+    "04_calib",
+    "05_escolha"
+   ],
+   "pendentes": [
+    "06_render",
+    "07_folha",
+    "08_julgamento_visual",
+    "09_relatorio",
+    "10_manifesto"
+   ],
+   "manuais_pendentes": [
+    "08_julgamento_visual",
+    "09_relatorio"
+   ],
+   "done": false,
+   "checkpoint_bytes": 3947,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 18,
+   "saidas_bytes_stat": 1368249,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-adocao-2026-12-14": {
+   "etapas_declaradas": 8,
+   "concluidas": [
+    "01_fontes",
+    "02_kit",
+    "03_gerador",
+    "04_testes_gerador",
+    "05_ensaio_commit",
+    "06_varredura",
+    "07_docs",
+    "08_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8037,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 12,
+   "saidas_bytes_stat": 56999,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-adocao-v3-1j-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_varredura",
+    "04_testes_descartavel",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8186,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 113421,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-auditoria-1aa-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_varredura",
+    "04_ensaio_descartavel",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8756,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 240993,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-auditoria-1ab-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_varredura",
+    "04_ensaio_descartavel",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8889,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 252092,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-auditoria-1ac-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_varredura",
+    "04_ensaio_descartavel",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8895,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 256927,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-auditoria-1ad-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_varredura",
+    "04_ensaio_descartavel",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8814,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 264061,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-auditoria-1ae-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_varredura",
+    "04_ensaio_descartavel",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8815,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 268760,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-auditoria-1af-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_varredura",
+    "04_ensaio_descartavel",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8840,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 283263,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-auditoria-1ag-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_varredura",
+    "04_ensaio_descartavel",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8861,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 292004,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-auditoria-1ah-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_varredura",
+    "04_ensaio_descartavel",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8855,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 309954,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-auditoria-1ai-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_varredura",
+    "04_ensaio_descartavel",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8857,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 314881,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-auditoria-1aj-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_varredura",
+    "04_ensaio_descartavel",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8820,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 328997,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-auditoria-1ak-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_varredura",
+    "04_ensaio_descartavel",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8837,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 340769,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-auditoria-1al-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_varredura",
+    "04_ensaio_descartavel",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8893,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 355620,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-auditoria-1am-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_varredura",
+    "04_ensaio_descartavel",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8851,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 362048,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-auditoria-1an-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_varredura",
+    "04_ensaio_descartavel",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8829,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 376993,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-auditoria-1ao-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao"
+   ],
+   "pendentes": [
+    "03_varredura",
+    "04_ensaio_descartavel",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "manuais_pendentes": [
+    "05_docs"
+   ],
+   "done": false,
+   "checkpoint_bytes": 3749,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 26766,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-auditoria-1m-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_varredura",
+    "04_ensaio_descartavel",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8942,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 153012,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-auditoria-1n-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_varredura",
+    "04_ensaio_descartavel",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8520,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 145821,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-auditoria-1o-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_varredura",
+    "04_ensaio_descartavel",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8583,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 146753,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-auditoria-1p-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_varredura",
+    "04_ensaio_descartavel",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8583,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 154049,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-auditoria-1q-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_varredura",
+    "04_ensaio_descartavel",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8588,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 161124,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-auditoria-1r-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_varredura",
+    "04_ensaio_descartavel",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8591,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 163851,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-auditoria-1s-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_varredura",
+    "04_ensaio_descartavel",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8614,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 173349,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-auditoria-1t-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_varredura",
+    "04_ensaio_descartavel",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8786,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 189081,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-auditoria-1u-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_varredura",
+    "04_ensaio_descartavel",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8865,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 196016,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-auditoria-1v-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_varredura",
+    "04_ensaio_descartavel",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8521,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 200690,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-auditoria-1w-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_varredura",
+    "04_ensaio_descartavel",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8521,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 207568,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-auditoria-1x-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_varredura",
+    "04_ensaio_descartavel",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8789,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 221124,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-auditoria-1y-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_varredura",
+    "04_ensaio_descartavel",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8854,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 227173,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-auditoria-1z-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_varredura",
+    "04_ensaio_descartavel",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8748,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 230575,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-auditoria-2026-12-14": {
+   "etapas_declaradas": 7,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_varredura",
+    "04_saude",
+    "05_destino",
+    "06_docs",
+    "07_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8002,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 14,
+   "saidas_bytes_stat": 115827,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-brief-schema-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_testes",
+    "04_varredura",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 7816,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 78389,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-decisao-destino-1k-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_varredura",
+    "04_testes_descartavel",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8346,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 130225,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-ensaio-destino-1l-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_varredura",
+    "04_ensaio_descartavel",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8754,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 138448,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-frentes-2026-12-14": {
+   "etapas_declaradas": 8,
+   "concluidas": [
+    "01_fontes",
+    "02_biblioteca",
+    "03_templates",
+    "04_exemplo",
+    "05_testes",
+    "06_caos",
+    "07_docs",
+    "08_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 9366,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 19,
+   "saidas_bytes_stat": 67133,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-identidade-origem-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_ensaio_opcoes",
+    "04_regressao",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 7852,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 14,
+   "saidas_bytes_stat": 84167,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-integracao-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_pacote",
+    "03_testes_destino",
+    "04_varredura",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 6123,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 20,
+   "saidas_bytes_stat": 92403,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-inventario-v3-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_varredura",
+    "04_testes_inventario",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 7839,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 121997,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-kit-v2-adocao-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_varredura",
+    "04_ensaio_origem",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 7737,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 80170,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-checkpoint-kit-v3-adocao-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_varredura",
+    "04_pacote_negativos",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8725,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 16,
+   "saidas_bytes_stat": 101100,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-folha-veredito-id-3b-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_largura",
+    "03_passe_id_e_adocao",
+    "04_testes",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 7715,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 40916,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-folha-veredito-id-3c-2026-12-14": {
+   "etapas_declaradas": 7,
+   "concluidas": [
+    "01_fontes",
+    "02_desenho_poder",
+    "03_gerador_plano",
+    "04_auditoria_adocao",
+    "05_testes",
+    "06_docs",
+    "07_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8743,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 319636,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-folha-veredito-id-3d-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_executor",
+    "03_auditoria_delta",
+    "04_testes",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 7823,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 10,
+   "saidas_bytes_stat": 29240,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-folha-veredito-id-3e-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_preparo",
+    "03_auditoria_delta",
+    "04_testes",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 7216,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 9,
+   "saidas_bytes_stat": 16760,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-folha-veredito-id-3f-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_preparo",
+    "03_auditoria_delta",
+    "04_testes",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 7220,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 9,
+   "saidas_bytes_stat": 17416,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-folha-veredito-id-3g-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_preparo",
+    "03_auditoria_delta",
+    "04_testes",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 7592,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 9,
+   "saidas_bytes_stat": 21279,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-folha-veredito-id-3h-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_preparo",
+    "03_auditoria_delta",
+    "04_testes",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 7848,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 9,
+   "saidas_bytes_stat": 22199,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-folha-veredito-id-3i-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_preparo",
+    "03_auditoria_delta",
+    "04_testes",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8007,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 9,
+   "saidas_bytes_stat": 22358,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-folha-veredito-id-3j-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_preparo",
+    "03_auditoria_delta",
+    "04_testes",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8009,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 9,
+   "saidas_bytes_stat": 22449,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-folha-veredito-id-3k-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_preparo",
+    "03_auditoria_delta",
+    "04_testes",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 7894,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 9,
+   "saidas_bytes_stat": 22682,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-folha-veredito-id-3l-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_preparo",
+    "03_auditoria_delta",
+    "04_testes",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 7850,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 9,
+   "saidas_bytes_stat": 23180,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-folha-veredito-id-3m-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_preparo",
+    "03_auditoria_delta",
+    "04_testes",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 7912,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 9,
+   "saidas_bytes_stat": 23262,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-folha-veredito-id-3n-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_preparo"
+   ],
+   "pendentes": [
+    "03_auditoria_delta",
+    "04_testes",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "manuais_pendentes": [
+    "05_docs"
+   ],
+   "done": false,
+   "checkpoint_bytes": 3982,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 9,
+   "saidas_bytes_stat": 5491,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-render-medicao-2026-12-14": {
+   "etapas_declaradas": 4,
+   "concluidas": [
+    "01_receita_e_instrumento"
+   ],
+   "pendentes": [
+    "02_janela_exclusiva_e_medicao",
+    "03_julgamento_visual",
+    "04_relatorio_e_manifesto"
+   ],
+   "manuais_pendentes": [
+    "03_julgamento_visual",
+    "04_relatorio_e_manifesto"
+   ],
+   "done": false,
+   "checkpoint_bytes": 2005,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 24453144,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-render-ponte-watchdog-2026-12-14": {
+   "etapas_declaradas": 3,
+   "concluidas": [
+    "instrumento_partida",
+    "manifesto",
+    "ponte_watchdog_fila_testes"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 2398,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 3,
+   "saidas_bytes_stat": 9031,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-render-slot-ack-2h-2026-12-14": {
+   "etapas_declaradas": 7,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_testes",
+    "04_ensaio_estresse",
+    "05_auditoria",
+    "06_docs",
+    "07_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 6777,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 14,
+   "saidas_bytes_stat": 63669,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-render-slot-ack-2i-2026-12-14": {
+   "etapas_declaradas": 7,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_testes",
+    "04_ensaio_estresse_deriva",
+    "05_auditoria",
+    "06_docs",
+    "07_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 7263,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 16,
+   "saidas_bytes_stat": 85667,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-render-slot-ack-2j-2026-12-14": {
+   "etapas_declaradas": 7,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_testes",
+    "04_ensaio_estresse_deriva",
+    "05_auditoria",
+    "06_docs",
+    "07_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 7179,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 16,
+   "saidas_bytes_stat": 89141,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-render-slot-ack-2k-2026-12-14": {
+   "etapas_declaradas": 7,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_testes",
+    "04_ensaio_estresse_deriva",
+    "05_auditoria",
+    "06_docs",
+    "07_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 7180,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 16,
+   "saidas_bytes_stat": 94099,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-render-slot-ack-2l-2026-12-14": {
+   "etapas_declaradas": 7,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_testes",
+    "04_ensaio_estresse_deriva",
+    "05_auditoria",
+    "06_docs",
+    "07_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 7180,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 16,
+   "saidas_bytes_stat": 100950,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-render-slot-ack-2m-2026-12-14": {
+   "etapas_declaradas": 7,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_testes",
+    "04_ensaio_estresse_deriva",
+    "05_auditoria",
+    "06_docs",
+    "07_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 7296,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 16,
+   "saidas_bytes_stat": 109614,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-render-slot-ack-2n-2026-12-14": {
+   "etapas_declaradas": 7,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_testes",
+    "04_ensaio_estresse_deriva",
+    "05_auditoria",
+    "06_docs",
+    "07_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 7312,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 16,
+   "saidas_bytes_stat": 129976,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-render-slot-ack-2o-2026-12-14": {
+   "etapas_declaradas": 7,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_testes",
+    "04_ensaio_estresse_deriva",
+    "05_auditoria",
+    "06_docs",
+    "07_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 7624,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 17,
+   "saidas_bytes_stat": 145710,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-render-slot-ack-2p-2026-12-14": {
+   "etapas_declaradas": 7,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_testes",
+    "04_ensaio_estresse_deriva",
+    "05_auditoria",
+    "06_docs",
+    "07_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 7605,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 17,
+   "saidas_bytes_stat": 160430,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-render-slot-ack-2q-2026-12-14": {
+   "etapas_declaradas": 7,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_testes",
+    "04_ensaio_estresse_deriva",
+    "05_auditoria",
+    "06_docs",
+    "07_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 7754,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 17,
+   "saidas_bytes_stat": 175930,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-render-slot-ack-2r-2026-12-14": {
+   "etapas_declaradas": 7,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_testes",
+    "04_ensaio_estresse_deriva",
+    "05_auditoria",
+    "06_docs",
+    "07_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 7794,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 17,
+   "saidas_bytes_stat": 192675,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-render-slot-ack-2s-2026-12-14": {
+   "etapas_declaradas": 7,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_testes",
+    "04_ensaio_estresse_deriva",
+    "05_auditoria",
+    "06_docs",
+    "07_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 7908,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 17,
+   "saidas_bytes_stat": 209498,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-render-slot-ack-2t-2026-12-14": {
+   "etapas_declaradas": 7,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_testes",
+    "04_ensaio_estresse_deriva",
+    "05_auditoria",
+    "06_docs",
+    "07_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 7901,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 17,
+   "saidas_bytes_stat": 226379,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-render-slot-ack-2u-2026-12-14": {
+   "etapas_declaradas": 7,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_testes",
+    "04_ensaio_estresse_deriva",
+    "05_auditoria",
+    "06_docs",
+    "07_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 7927,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 17,
+   "saidas_bytes_stat": 254654,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-render-slot-ack-2v-2026-12-14": {
+   "etapas_declaradas": 7,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_testes",
+    "04_ensaio_estresse_deriva",
+    "05_auditoria",
+    "06_docs",
+    "07_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8116,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 17,
+   "saidas_bytes_stat": 286492,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-render-slot-ack-2w-2026-12-14": {
+   "etapas_declaradas": 7,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_testes",
+    "04_ensaio_estresse_deriva",
+    "05_auditoria",
+    "06_docs",
+    "07_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8332,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 17,
+   "saidas_bytes_stat": 330356,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-render-slot-ack-2x-2026-12-14": {
+   "etapas_declaradas": 7,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_testes",
+    "04_ensaio_estresse_deriva",
+    "05_auditoria",
+    "06_docs",
+    "07_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8316,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 17,
+   "saidas_bytes_stat": 359493,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-render-slot-adocao-2e-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_testes",
+    "04_estresse",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 4645,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 12,
+   "saidas_bytes_stat": 30687,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-render-slot-ensaio-2f-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_testes",
+    "04_auditoria",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 4643,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 11,
+   "saidas_bytes_stat": 44033,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-render-slot-exclusivo-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_testes",
+    "04_estresse",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 4469,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 11,
+   "saidas_bytes_stat": 50955,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "infra-render-slot-rollback-fencing-2g-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_implementacao",
+    "03_testes",
+    "04_estresse",
+    "05_docs",
+    "06_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 4730,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 12,
+   "saidas_bytes_stat": 62059,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "maos-v16-2026-12-14": {
+   "etapas_declaradas": 7,
+   "concluidas": [],
+   "pendentes": [
+    "01_fontes",
+    "02_build",
+    "03_glb",
+    "04_render",
+    "05_folha",
+    "06_julgamento_visual",
+    "07_relatorio"
+   ],
+   "manuais_pendentes": [
+    "06_julgamento_visual",
+    "07_relatorio"
+   ],
+   "done": false,
+   "checkpoint_bytes": null,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 19,
+   "saidas_bytes_stat": 72257868,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "nadegas-costura-v14-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_build",
+    "03_render",
+    "04_folha",
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 4233,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 8,
+   "saidas_bytes_stat": 5280464,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "nadegas-costura-v15-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_build",
+    "03_render",
+    "04_folha",
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 4386,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 8,
+   "saidas_bytes_stat": 5427359,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "nadegas-costura-v16-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_build",
+    "03_render",
+    "04_folha",
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 4405,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 8,
+   "saidas_bytes_stat": 5419428,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "nadegas-costura-v17-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_build",
+    "04_folha"
+   ],
+   "pendentes": [
+    "03_render",
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "manuais_pendentes": [
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "done": false,
+   "checkpoint_bytes": 2769,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 8,
+   "saidas_bytes_stat": 5416427,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "nadegas-domo-entradas-v1-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_build"
+   ],
+   "pendentes": [
+    "03_render",
+    "04_folha",
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "manuais_pendentes": [
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "done": false,
+   "checkpoint_bytes": 2229,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 10,
+   "saidas_bytes_stat": 44751518,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "pacote-decisao-v14-2026-12-14": {
+   "etapas_declaradas": 4,
+   "concluidas": [
+    "01_brief_checkpoint",
+    "02_build",
+    "03_julgamento_visual",
+    "04_verificacao"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 3372,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 8,
+   "saidas_bytes_stat": 137896,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "pacote-decisao-v15-2026-12-14": {
+   "etapas_declaradas": 4,
+   "concluidas": [
+    "01_fontes",
+    "02_build",
+    "03_julgamento_visual",
+    "04_verificacao"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 3374,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 191018,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "pacote-decisao-v16-2026-12-14": {
+   "etapas_declaradas": 4,
+   "concluidas": [
+    "01_fontes",
+    "02_build",
+    "03_julgamento_visual",
+    "04_verificacao"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 3496,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 215201,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "pacote-decisao-v17-2026-12-14": {
+   "etapas_declaradas": 4,
+   "concluidas": [
+    "01_fontes",
+    "02_build",
+    "03_julgamento_visual",
+    "04_verificacao"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 3994,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 275571,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "pacote-decisao-v18-2026-12-14": {
+   "etapas_declaradas": 4,
+   "concluidas": [
+    "01_fontes",
+    "02_build",
+    "03_julgamento_visual",
+    "04_verificacao"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 3871,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 326892,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "pacote-decisao-v19-2026-12-14": {
+   "etapas_declaradas": 4,
+   "concluidas": [
+    "01_fontes",
+    "02_build",
+    "03_julgamento_visual",
+    "04_verificacao"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 3859,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 370285,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "pacote-decisao-v20-2026-12-14": {
+   "etapas_declaradas": 4,
+   "concluidas": [
+    "01_fontes",
+    "02_build",
+    "03_julgamento_visual",
+    "04_verificacao"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 3877,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 424221,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "pacote-decisao-v21-2026-12-14": {
+   "etapas_declaradas": 4,
+   "concluidas": [
+    "01_fontes"
+   ],
+   "pendentes": [
+    "02_build",
+    "03_julgamento_visual",
+    "04_verificacao"
+   ],
+   "manuais_pendentes": [
+    "03_julgamento_visual"
+   ],
+   "done": false,
+   "checkpoint_bytes": 2112,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 110,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "panties-pele-v11-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_build",
+    "03_render",
+    "04_folha",
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 5789,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 19,
+   "saidas_bytes_stat": 141753852,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "panties-pele-v12-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_build"
+   ],
+   "pendentes": [
+    "03_render",
+    "04_folha",
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "manuais_pendentes": [
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "done": false,
+   "checkpoint_bytes": 3059,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 18,
+   "saidas_bytes_stat": 105411648,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "peca-pelve-v13-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_canal_lib",
+    "03_render",
+    "04_folha",
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 5440,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 3333549,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "peca-pelve-v14-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_canal_lib",
+    "03_render",
+    "04_folha",
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 5359,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 12,
+   "saidas_bytes_stat": 2930863,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "peca-pelve-v15-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_canal_lib",
+    "03_render",
+    "04_folha",
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 5435,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 12,
+   "saidas_bytes_stat": 3810819,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "peca-pelve-v16-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [],
+   "pendentes": [
+    "01_fontes",
+    "02_canal_lib",
+    "03_render",
+    "04_folha",
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "manuais_pendentes": [
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "done": false,
+   "checkpoint_bytes": null,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 12,
+   "saidas_bytes_stat": 431369,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "pelve-v13-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_gen_v13",
+    "02_render_v13",
+    "03_audit_v13",
+    "04_folha_v13",
+    "05_relatorio_v13",
+    "06_manifesto_v13"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": false,
+   "checkpoint_bytes": 3673,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 11,
+   "saidas_bytes_stat": 11742358,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "pelve-v14-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_gen_v14",
+    "02_render_v14",
+    "03_audit_folha_v14",
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 5085,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 17,
+   "saidas_bytes_stat": 26952937,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "pelve-v15-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_gen_v15",
+    "02_render_v15"
+   ],
+   "pendentes": [
+    "03_audit_folha_v15",
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "manuais_pendentes": [
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "done": false,
+   "checkpoint_bytes": 3188,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 17,
+   "saidas_bytes_stat": 23017449,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "perna-titjob-aplicacao-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_build",
+    "03_render",
+    "04_folha",
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 5821,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 17,
+   "saidas_bytes_stat": 28426877,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "perna-titjob-aplicacao-v2-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_build",
+    "03_render",
+    "04_folha",
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 5608,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 15,
+   "saidas_bytes_stat": 27835649,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "perna-titjob-aplicacao-v3-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_build",
+    "03_render",
+    "04_folha",
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 5965,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 15,
+   "saidas_bytes_stat": 28456469,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "perna-titjob-aplicacao-v4-2026-12-14": {
+   "etapas_declaradas": 7,
+   "concluidas": [
+    "01_fontes",
+    "02_build",
+    "03_render",
+    "03b_render_fusao",
+    "04_folha",
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 8560,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 22,
+   "saidas_bytes_stat": 6196642,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "perna-titjob-aplicacao-v5-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_build"
+   ],
+   "pendentes": [
+    "03_render",
+    "04_folha",
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "manuais_pendentes": [
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "done": false,
+   "checkpoint_bytes": 3420,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 16,
+   "saidas_bytes_stat": 288176,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "perna-titjob-diagnostico-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_fontes",
+    "02_diagnostico_offline",
+    "03_receita",
+    "04_julgamento_visual",
+    "05_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 4060,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 54434,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "perna-titjob-prioridade-2026-12-14": {
+   "etapas_declaradas": 7,
+   "concluidas": [
+    "01_fontes",
+    "02_build",
+    "03_metricas",
+    "04_render",
+    "05_folha",
+    "06_julgamento_visual",
+    "07_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 6410,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 20,
+   "saidas_bytes_stat": 28216559,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "perna-titjob-v2-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_build",
+    "03_render",
+    "04_folha",
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 5112,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 14,
+   "saidas_bytes_stat": 28131287,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "perna-titjob-v3-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_build",
+    "03_render",
+    "04_folha",
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 5771,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 14,
+   "saidas_bytes_stat": 3771301,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "perna-titjob-v4-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_build",
+    "03_render",
+    "04_folha"
+   ],
+   "pendentes": [
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "manuais_pendentes": [
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "done": false,
+   "checkpoint_bytes": 5316,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 15,
+   "saidas_bytes_stat": 3276843,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "perna-titjob-v5-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_build"
+   ],
+   "pendentes": [
+    "03_render",
+    "04_folha",
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "manuais_pendentes": [
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "done": false,
+   "checkpoint_bytes": 3433,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 12,
+   "saidas_bytes_stat": 179284,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "rosto-prioridade-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_build",
+    "03_render",
+    "04_folha",
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 13923,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 55,
+   "saidas_bytes_stat": 90795770,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "rosto-prioridade-v2-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_build",
+    "03_render",
+    "04_folha",
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 13944,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 55,
+   "saidas_bytes_stat": 131850908,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "rosto-prioridade-v3-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_build",
+    "03_render",
+    "04_folha",
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 16009,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 64,
+   "saidas_bytes_stat": 120514020,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "rosto-prioridade-v4-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_fontes",
+    "02_build",
+    "03_render",
+    "04_folha",
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 13161,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 48,
+   "saidas_bytes_stat": 43745295,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "saia-v6-2026-12-14": {
+   "etapas_declaradas": 7,
+   "concluidas": [
+    "01_fontes",
+    "02_diag",
+    "03_build",
+    "04_render",
+    "05_folha",
+    "06_julgamento_visual",
+    "07_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 7628,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 15,
+   "saidas_bytes_stat": 38727511,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "saia-v7-2026-12-14": {
+   "etapas_declaradas": 7,
+   "concluidas": [
+    "01_fontes",
+    "02_diag",
+    "03_build"
+   ],
+   "pendentes": [
+    "04_render",
+    "05_folha",
+    "06_julgamento_visual",
+    "07_relatorio"
+   ],
+   "manuais_pendentes": [
+    "06_julgamento_visual",
+    "07_relatorio"
+   ],
+   "done": false,
+   "checkpoint_bytes": 4151,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 15,
+   "saidas_bytes_stat": 35623047,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "titjob-bracos-v6-2026-12-14": {
+   "etapas_declaradas": 10,
+   "concluidas": [
+    "01_fontes",
+    "02_sweep1",
+    "03_sweep2",
+    "03b_sweep3",
+    "04_finalize",
+    "05_render",
+    "06_folha",
+    "07_julgamento_visual",
+    "08_relatorio",
+    "09_manifesto"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 9908,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 28,
+   "saidas_bytes_stat": 6917126,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "titjob-bracos-v7-2026-12-14": {
+   "etapas_declaradas": 8,
+   "concluidas": [
+    "01_fontes",
+    "02_sweep_orientacao",
+    "03_finalize"
+   ],
+   "pendentes": [
+    "04_render",
+    "05_folha",
+    "06_julgamento_visual",
+    "07_relatorio",
+    "08_manifesto"
+   ],
+   "manuais_pendentes": [
+    "06_julgamento_visual",
+    "07_relatorio"
+   ],
+   "done": false,
+   "checkpoint_bytes": 3858,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 20,
+   "saidas_bytes_stat": 2314649,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "titjob-protoW-2026-12-14": {
+   "etapas_declaradas": 7,
+   "concluidas": [
+    "01_fontes",
+    "02_build",
+    "03_metricas"
+   ],
+   "pendentes": [
+    "04_render",
+    "05_folha",
+    "06_julgamento_visual",
+    "07_relatorio"
+   ],
+   "manuais_pendentes": [
+    "06_julgamento_visual",
+    "07_relatorio"
+   ],
+   "done": false,
+   "checkpoint_bytes": 2865,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 27,
+   "saidas_bytes_stat": 47564898,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "titjob-squeeze-v26-2026-12-14": {
+   "etapas_declaradas": 7,
+   "concluidas": [
+    "01_fontes_diag",
+    "02_sweep_campo",
+    "03_build_shader_render_script",
+    "04_render",
+    "05_folha",
+    "06_julgamento_visual",
+    "07_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 4866,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 13,
+   "saidas_bytes_stat": 1429070,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "titjob-squeeze-v27-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [
+    "01_sweep_campo",
+    "02_build_shader_render",
+    "03_render",
+    "04_folha",
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 4142,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 12,
+   "saidas_bytes_stat": 1398135,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "titjob-squeeze-v28-2026-12-14": {
+   "etapas_declaradas": 3,
+   "concluidas": [
+    "01_rebase_offline",
+    "02_receita_interface",
+    "03_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 2021,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 4,
+   "saidas_bytes_stat": 16828,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "titjob-squeeze-v29-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_fontes",
+    "02_campo_offline",
+    "03_receita",
+    "04_julgamento_visual",
+    "05_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 3372,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 6,
+   "saidas_bytes_stat": 26753,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "titjob-squeeze-v30-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_fontes",
+    "02_shader_equivalencia_offline",
+    "03_receita",
+    "04_julgamento_visual",
+    "05_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 4660,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 6,
+   "saidas_bytes_stat": 15464,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "titjob-squeeze-v31-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_fontes",
+    "02_preparo_offline",
+    "03_contrato",
+    "04_julgamento_visual",
+    "05_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 5118,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 15742,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "titjob-squeeze-v32-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_fontes",
+    "02_preparo_offline",
+    "03_contrato",
+    "04_julgamento_visual",
+    "05_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 5806,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 9,
+   "saidas_bytes_stat": 21395,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "titjob-squeeze-v33-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_fontes",
+    "02_preparo_offline",
+    "03_contrato",
+    "04_julgamento_visual",
+    "05_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 5497,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 13401,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "titjob-squeeze-v34-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_fontes",
+    "02_preparo_offline",
+    "03_contrato",
+    "04_julgamento_visual",
+    "05_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 6046,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 18479,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "titjob-squeeze-v35-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_fontes",
+    "02_preparo_offline",
+    "03_contrato",
+    "04_julgamento_visual",
+    "05_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 6396,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 25929,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "titjob-squeeze-v36-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_fontes",
+    "02_preparo_offline",
+    "03_contrato",
+    "04_julgamento_visual",
+    "05_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 6316,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 7,
+   "saidas_bytes_stat": 21472,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "titjob-squeeze-v37-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_fontes",
+    "02_snapshot_offline",
+    "03_contrato",
+    "04_julgamento_visual",
+    "05_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 7855,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 8,
+   "saidas_bytes_stat": 22391,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "titjob-squeeze-v38-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_fontes",
+    "02_snapshot_offline",
+    "03_contrato",
+    "04_julgamento_visual",
+    "05_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 7627,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 8,
+   "saidas_bytes_stat": 23164,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "titjob-squeeze-v39-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_fontes",
+    "02_snapshot_offline",
+    "03_contrato",
+    "04_julgamento_visual",
+    "05_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 7408,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 8,
+   "saidas_bytes_stat": 24479,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "titjob-squeeze-v40-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_fontes",
+    "02_snapshot_offline",
+    "03_contrato",
+    "04_julgamento_visual",
+    "05_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 7885,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 8,
+   "saidas_bytes_stat": 28380,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "titjob-squeeze-v41-2026-12-14": {
+   "etapas_declaradas": 5,
+   "concluidas": [
+    "01_fontes",
+    "02_snapshot_offline",
+    "03_contrato",
+    "04_julgamento_visual",
+    "05_relatorio"
+   ],
+   "pendentes": [],
+   "manuais_pendentes": [],
+   "done": true,
+   "checkpoint_bytes": 7412,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 8,
+   "saidas_bytes_stat": 31895,
+   "saidas_de_etapa_concluida_ausentes": []
+  },
+  "titjob-squeeze-v42-2026-12-14": {
+   "etapas_declaradas": 6,
+   "concluidas": [],
+   "pendentes": [
+    "01_fontes",
+    "02_build",
+    "03_render",
+    "04_folha",
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "manuais_pendentes": [
+    "05_julgamento_visual",
+    "06_relatorio"
+   ],
+   "done": false,
+   "checkpoint_bytes": null,
+   "checkpoint_erro": null,
+   "saidas_declaradas": 9,
+   "saidas_bytes_stat": 0,
+   "saidas_de_etapa_concluida_ausentes": []
+  }
+ }
+}
