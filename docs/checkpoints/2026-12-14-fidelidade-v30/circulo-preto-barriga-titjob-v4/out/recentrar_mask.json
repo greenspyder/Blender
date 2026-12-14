@@ -1,0 +1,78 @@
+{
+ "receita_v2_hardcoded": "centro (0,0.415,0.093) sigma x42/y50mm gate z30-70mm y0.50-0.54, navel_v2.gdshader",
+ "hashes": {
+  "navel_v2.gdshader": "8be03a82ff112c5d8cb647e188994dce4d686987ec726db4ad5b8aa7c0993b25",
+  "auditoria_v3": "088a9daf04531167352633a8597bddd62ca75339e9f53aa9a67ba192514bd5db",
+  "contrato_v3": "8a36d00e2ff7339763e486248f2c1d3a04563fae46525aac6a42659a108191f7"
+ },
+ "tolerancia_sem_recentralizar": {
+  "mask>=0.9": {
+   "dx_max_mm": 13.6,
+   "dy_max_mm": 16.2,
+   "nota": "elipse (dx/42)^2+(dy/50)^2 <= 0.105"
+  },
+  "mask>=0.8": {
+   "dx_max_mm": 19.8,
+   "dy_max_mm": 23.6,
+   "nota": "elipse (dx/42)^2+(dy/50)^2 <= 0.223"
+  },
+  "mask>=0.5": {
+   "dx_max_mm": 35.0,
+   "dy_max_mm": 41.6,
+   "nota": "elipse (dx/42)^2+(dy/50)^2 <= 0.693"
+  },
+  "mask>=0.37": {
+   "dx_max_mm": 41.9,
+   "dy_max_mm": 49.9,
+   "nota": "elipse (dx/42)^2+(dy/50)^2 <= 0.994"
+  }
+ },
+ "mask_no_dent_por_deslocamento": {
+  "dx0mm_dy0mm": 1.0,
+  "dx10mm_dy0mm": 0.9449,
+  "dx0mm_dy10mm": 0.9608,
+  "dx10mm_dy10mm": 0.9078,
+  "dx20mm_dy0mm": 0.7971,
+  "dx0mm_dy20mm": 0.8521,
+  "dx20mm_dy20mm": 0.6793,
+  "dx42mm_dy0mm": 0.3679,
+  "dx0mm_dy50mm": 0.3679
+ },
+ "gate_relativo_com_teto_absoluto": {
+  "cy0.375": [
+   0.46,
+   0.5
+  ],
+  "cy0.395": [
+   0.48,
+   0.52
+  ],
+  "cy0.415": [
+   0.5,
+   0.54
+  ],
+  "cy0.435": [
+   0.5,
+   0.54
+  ],
+  "cy0.455": [
+   0.5,
+   0.54
+  ]
+ },
+ "mask_apice_H16_cy0.455": 0.0,
+ "criterio_aceite_recentralizacao": [
+  "Centro posado re-medido na base final (skinning da pose titjob final, morphs finais) com erro <=10mm em x e y => mask no dent >=0.908 (dx10+dy10 medido analitico; eixo unico 10mm: >=0.945).",
+  "Se |centro_novo-centro_v2| <=10mm nos dois eixos: manter centro v2, sem tocar shader.",
+  "Se deslocou >10mm: setar uniforms navel_center/gate pelo snippet (gate relativo capado 0.50/0.54); NUNCA editar constantes no shader final sem registrar hash+centro medido.",
+  "Teto absoluto do gate garante peito/H16 disp 0 analitico mesmo com cy ate 0.455 (mask apice=0); cy>0.455 = pose mudou demais, re-auditar squeeze junto, nao so navel.",
+  "Dose continua nao presumida: recentrar so prepara; aplicar fill10+flat0,5 apenas se circulo reaparecer medido (antes 0px na v2, max_local 0.0185 gate 0.30)."
+ ],
+ "protocolo_re_medicao_centro": [
+  "1. GLB final unico por sha256 (trio fechado); copia local, reimport .scn mtime>GLB.",
+  "2. Offline (sem Godot): skinning CPU da pose titjob final nos vertices body_011* da barriga; dent = minimo local de z/normal na faixa y 0.35-0.48, |x|<0.05 (ancora de superficie: triangulo+baricentricas registrados, nao so xyz).",
+  "3. Conferir centro contra projecao frontal sem roupa (hide dress_001*+panties_001*, nunca body_010* normativo; DIAG rotulado).",
+  "4. Setar uniforms; variantes antes/antes_material/fill10/fill10+flat0,5; frontal/zoom/perfil, V30 mesma pose ou sem equivalente declarado; max_local gate 0.30, peito disp~0; OLHAR folha."
+ ],
+ "veredito": "Recentrar e barato e elimina o risco principal da v3 (no-op silencioso 42/50mm->mask0,37): tolerancia util sem recentrar e so ~20mm (mask0,8); com uniforms+gate capado, centro re-medido a <=10mm mantem mask>=0,908 e H16 disp0. Nenhuma dose decidida."
+}
