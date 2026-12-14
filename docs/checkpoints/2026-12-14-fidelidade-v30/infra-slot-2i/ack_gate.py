@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+"""Ack de adocao do gate 2g — parser + quorum (2i, offline, puro).
+
+Evolui a copia 2h com endurecimento anti-deriva (achados ensaiados em
+ensaio_deriva.py): t_s nao-finito (NaN/inf) NAO conta (na 2h, NaN passava
+nas comparacoes e virava GO espurio); entrada de ack/roster malformada
+vira rejeitado/NO-GO em vez de excecao; texto com caractere nao-ASCII ou
+de controle (NBSP, zero-width, homoglyph) e invalido — um so significado
+canonico, ambiguidade rejeitada, nunca resolvida por um parser leniente.
+
+Contrato herdado do pacote 2g (PACOTE_ACK_ATUALIZADO.md): toda frente viva
+capaz de render responde, em <=120s, `ack-gate 2g <sha256 do gate adotado>`
+ou `sem-render`; silencio = NO-GO. Esta frente NAO envia steer, NAO liga
+cordao e NAO toca frente viva: so avalia registros de ack ja coletados pelo
+coordenador e gera os textos de AVISO/DECISAO prontos p/ ele.
+
+Regras (fail-closed, tipo 2PC: qualquer NAO/timeout/conflito = abort/NO-GO):
+- ack-gate so conta com versao 2g E sha256 EXATO do gate 2g pinado abaixo
+  (digest identifica os bytes testados; rotulo de versao sozinho nao basta).
+- ack-gate 2e (sha exato do gate 2e) = condicional: so conta se o
+  coordenador registrou a excecao do pacote 2g (dono potencial confirma
+  obediencia ao steer ROLLBACK) em `excecoes_obediencia`; decisao vira
+  GO_CONDICIONAL, nunca GO limpo. Sem registro = pendente = NO-GO.
+- sha errado/curto, versao desconhecida, texto malformado = rejeitado.
+- sem-render conta como compromisso de nao spawnar Godot na janela
+  (regra 2f), exceto p/ o dono nomeado, que precisa ack-gate.
+- dono nomeado precisa ack-gate valido (2g, ou 2e+excecao registrada).
+- duplicado identico dentro da janela = idempotente; duplicado conflitante
+  (ack x sem-render, 2g x 2e, sha divergente) = conflito = NO-GO.
+- ack apos a janela nao retroage: listado em tardios, vale proximo ciclo.
+- remetente fora do roster = roster desatualizado = NO-GO (re-auditar).
+- roster vazio = NO-GO (quorum vacuo nao prova nada; provavel falha de
+  auditoria). Capacidade desconhecida (None) e tratada como capaz.
+"""
+from __future__ import annotations
+import math, re
+
+GATE_VERSAO = "2g"
+# sha256 do gate_cliente.py da base 2g fechada (conferido em passo_fontes).
+GATE_SHA256 = "3a8ec17d8042a02cad6be35bd4b833f0265aee656ecffb741bf3a033b9f8c4e9"
+GATE_2E_SHA256 = "13238b4c8dd59f3fb32d82f95f61826a730e89191b0ab968cade96580cd93858"
+JANELA_ACK_S = 120.0
+
+_RE_ACK = re.compile(r"^ack-gate\s+(2[egEG])\s+([0-9a-fA-F]{64})$")
+_RE_SEM = re.compile(r"^sem-render$")
+
+
+def parse_ack(texto):
+    """Texto cru -> dict normalizado. Nunca levanta excecao."""
+    if not isinstance(texto, str):
+        return {"tipo": "invalido", "motivo": "nao_texto"}
+    if any(not (32 <= ord(c) <= 126 or c in "\t\r\n") for c in texto):
+        return {"tipo": "invalido",
+                "motivo": "caractere_nao_ascii_ou_controle"}
+    t = " ".join(texto.strip().split())
+    if _RE_SEM.match(t):
+        return {"tipo": "sem-render"}
+    m = _RE_ACK.match(t)
+    if m:
+        versao, sha = m.group(1).lower(), m.group(2).lower()
+        if versao == "2g" and sha == GATE_SHA256:
+            return {"tipo": "ack-gate", "versao": "2g", "sha256": sha}
+        if versao == "2e" and sha == GATE_2E_SHA256:
+            return {"tipo": "ack-gate-condicional", "versao": "2e",
+                    "sha256": sha, "motivo": "gate_2e_sem_fencing_rollback"}
+        return {"tipo": "invalido", "versao": versao, "sha256": sha,
+                "motivo": "sha_divergente_do_pinado"}
+    if t.startswith("ack-gate"):
+        return {"tipo": "invalido", "motivo": "ack_malformado_ou_versao_desconhecida"}
+    return {"tipo": "invalido", "motivo": "texto_desconhecido"}
+
+
+def texto_aviso():
+    return (f"SLOT: em ~2min possivel cordao de render "
+            f"(drenagem<=180s+slot<=300s). Responder `ack-gate 2g {GATE_SHA256}` "
+            f"(sha256 do gate_cliente.py adotado) ou `sem-render` "
+            f"em <={JANELA_ACK_S:.0f}s; silencio = NO-GO. "
+            f"Ack com gate 2e exige atualizacao ou obediencia ao ROLLBACK "
+            f"confirmada e registrada.")
+
+
+def avaliar(roster, acks, dono_id=None, excecoes_obediencia=(),
+            janela_s=JANELA_ACK_S):
+    """roster: [{front_id, capaz_render: True|False|None}];
+    acks: [{front_id, texto, t_s}] relativos ao AVISO;
+    excecoes_obediencia: front_ids com excecao 2e registrada pelo coordenador.
+    Retorna decisao deterministica; nao envia nada, nao liga cordao."""
+    excecoes = set(excecoes_obediencia or ())
+    roster = [r if isinstance(r, dict) else {} for r in (roster or ())]
+    ids = [r.get("front_id") for r in roster]
+    roster_set = set(ids)
+    motivos, faltantes, rejeitados, condicionais = [], [], [], []
+    sem_render, tardios, conflitos, desconhecidos = [], [], [], []
+    validos = {}          # front_id -> tipo que conta
+    vistos = {}           # front_id -> set de tipos parseados na janela
+
+    if not roster:
+        motivos.append("roster_vazio")
+    if len(roster_set) != len(ids):
+        motivos.append("roster_com_front_id_duplicado")
+    if any(not isinstance(i, str) or not i for i in ids):
+        motivos.append("roster_com_front_id_invalido")
+    if (not isinstance(janela_s, (int, float)) or isinstance(janela_s, bool)
+            or not math.isfinite(janela_s) or janela_s <= 0):
+        motivos.append("janela_invalida")
+
+    for a in acks or ():
+        if not isinstance(a, dict):
+            rejeitados.append({"front_id": None,
+                               "motivo": "ack_malformado_nao_objeto"})
+            continue
+        fid, t = a.get("front_id"), a.get("t_s")
+        if fid not in roster_set and fid != dono_id:
+            if fid not in desconhecidos:
+                desconhecidos.append(fid)
+            continue
+        if (not isinstance(t, (int, float)) or isinstance(t, bool)
+                or not math.isfinite(t) or t < 0):
+            rejeitados.append({"front_id": fid, "motivo": "t_invalido"})
+            continue
+        p = parse_ack(a.get("texto"))
+        if t > janela_s:
+            tardios.append({"front_id": fid, "t_s": t, "tipo": p["tipo"],
+                            "vale_para": "proximo_ciclo"})
+            continue
+        chave = (p["tipo"], p.get("versao"), p.get("sha256"))
+        antes = vistos.setdefault(fid, set())
+        if antes and chave not in antes:
+            if fid not in conflitos:
+                conflitos.append(fid)
+            validos.pop(fid, None)
+            continue
+        antes.add(chave)
+        if fid in conflitos:
+            continue
+        if p["tipo"] == "ack-gate":
+            validos[fid] = "ack-gate-2g"
+        elif p["tipo"] == "sem-render":
+            if fid == dono_id:
+                rejeitados.append({"front_id": fid,
+                                   "motivo": "dono_nao_pode_sem_render"})
+            else:
+                validos[fid] = "sem-render"
+                if fid not in sem_render:
+                    sem_render.append(fid)
+        elif p["tipo"] == "ack-gate-condicional":
+            if fid in excecoes:
+                validos[fid] = "ack-gate-2e-condicional"
+                if fid not in condicionais:
+                    condicionais.append(fid)
+            else:
+                rejeitados.append({"front_id": fid,
+                                   "motivo": "gate_2e_sem_excecao_registrada"})
+        else:
+            rejeitados.append({"front_id": fid, "motivo": p["motivo"]})
+
+    for r in roster:
+        if r.get("front_id") not in validos \
+                and r.get("front_id") not in conflitos:
+            faltantes.append(r.get("front_id"))
+    dono_ok = None
+    if dono_id is not None:
+        dono_ok = validos.get(dono_id) in ("ack-gate-2g",
+                                           "ack-gate-2e-condicional")
+        if not dono_ok:
+            motivos.append("dono_sem_ack_gate_valido")
+    if faltantes:
+        motivos.append("ack_incompleto")
+    if conflitos:
+        motivos.append("ack_conflitante")
+    if rejeitados:
+        motivos.append("ack_rejeitado")
+    if desconhecidos:
+        motivos.append("remetente_fora_do_roster_reauditar")
+
+    contados = sum(1 for f in ids if f in validos)
+    if motivos:
+        decisao = "NO-GO"
+    elif condicionais:
+        decisao = "GO_CONDICIONAL"
+    else:
+        decisao = "GO"
+    if decisao == "GO":
+        steer = (f"GO ack {contados}/{len(ids)} "
+                 f"(gate 2g em todas as capazes de render)")
+    elif decisao == "GO_CONDICIONAL":
+        steer = (f"GO_CONDICIONAL ack {contados}/{len(ids)} "
+                 f"condicionais_2e={sorted(condicionais)} "
+                 f"(excecao de obediencia registrada; atualizar p/ 2g)")
+    else:
+        steer = (f"NO-GO ack {contados}/{len(ids)} faltantes={faltantes} "
+                 f"motivos={motivos}: cordao nao liga, trabalho segue normal.")
+    return {
+        "decisao": decisao, "ack_contados": contados, "roster_total": len(ids),
+        "janela_s": janela_s, "gate_versao": GATE_VERSAO,
+        "gate_sha256_esperado": GATE_SHA256, "dono_id": dono_id,
+        "dono_ok": dono_ok, "faltantes": faltantes, "rejeitados": rejeitados,
+        "condicionais_2e": sorted(condicionais),
+        "sem_render": sorted(sem_render), "tardios": tardios,
+        "conflitos": sorted(conflitos), "desconhecidos": desconhecidos,
+        "motivos": motivos, "steer_decisao_texto": steer,
+        "steer_enviado": False, "cordao_ligado": False, "mortos": 0,
+    }
