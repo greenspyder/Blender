@@ -1,0 +1,741 @@
+#!/usr/bin/env python3
+"""Testes ack 2g + auditoria read-only + deriva (herdados 2h-2r + novos 2s)."""
+from __future__ import annotations
+import hashlib, json, sys, tempfile
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent
+sys.path.insert(0, str(BASE))
+from ack_gate import (GATE_SHA256, GATE_2E_SHA256, avaliar, parse_ack,  # noqa: E402
+                      texto_aviso)
+from auditoria_capacidade import auditar  # noqa: E402
+import ensaio_ack  # noqa: E402
+
+ACK2G = f"ack-gate 2g {GATE_SHA256}"
+ACK2E = f"ack-gate 2e {GATE_2E_SHA256}"
+SCRATCH = Path.home() / "workspace/scratch"
+PASS = []
+
+
+def check(nome, cond):
+    assert cond, nome
+    PASS.append(nome)
+
+
+def roster2():
+    return [{"front_id": "a", "capaz_render": True},
+            {"front_id": "b", "capaz_render": None}]
+
+
+def acks2(ta=ACK2G, tb="sem-render", sa=1.0, sb=2.0):
+    return [{"front_id": "a", "texto": ta, "t_s": sa},
+            {"front_id": "b", "texto": tb, "t_s": sb}]
+
+
+# parser
+check("parse_2g_exato", parse_ack(ACK2G)["tipo"] == "ack-gate")
+check("parse_sha_maiusculo_invalido_2j", parse_ack(f"ack-gate 2g {GATE_SHA256.upper()}")["tipo"] == "invalido")
+check("parse_espacos_extras_invalido_2j", parse_ack(f"  ack-gate   2g   {GATE_SHA256} ")["tipo"] == "invalido")
+check("parse_2e_condicional", parse_ack(ACK2E)["tipo"] == "ack-gate-condicional")
+check("parse_sha_errado", parse_ack(f"ack-gate 2g {'f'*64}")["motivo"]
+      == "sha_divergente_do_pinado")
+check("parse_sha_2e_com_rotulo_2g", parse_ack(f"ack-gate 2g {GATE_2E_SHA256}")
+      ["tipo"] == "invalido")
+check("parse_sha_curto", parse_ack("ack-gate 2g abc123")["tipo"] == "invalido")
+check("parse_sem_versao", parse_ack(f"ack-gate {GATE_SHA256}")["tipo"] == "invalido")
+check("parse_versao_futura", parse_ack(f"ack-gate 2z {GATE_SHA256}")["tipo"]
+      == "invalido")
+check("parse_sem_render", parse_ack("sem-render")["tipo"] == "sem-render")
+check("parse_lixo_e_nao_texto", parse_ack("ok")["tipo"] == "invalido"
+      and parse_ack(None)["tipo"] == "invalido" and parse_ack(42)["tipo"]
+      == "invalido")
+check("aviso_contem_sha_e_janela", GATE_SHA256 in texto_aviso()
+      and "120s" in texto_aviso() and "NO-GO" in texto_aviso())
+
+# quorum
+d = avaliar(roster2(), acks2(), dono_id="a")
+check("quorum_go", d["decisao"] == "GO" and d["ack_contados"] == 2
+      and d["cordao_ligado"] is False and d["steer_enviado"] is False)
+check("silencio_nogo", avaliar(roster2(), acks2()[:1], dono_id="a")
+      ["decisao"] == "NO-GO")
+check("limite_120_exato_conta", avaliar(roster2(), acks2(sb=120.0), dono_id="a")
+      ["decisao"] == "GO")
+d = avaliar(roster2(), acks2(sb=120.001), dono_id="a")
+check("tardio_nao_conta_e_listado", d["decisao"] == "NO-GO"
+      and d["tardios"][0]["vale_para"] == "proximo_ciclo")
+check("t_negativo_rejeitado", avaliar(roster2(), acks2(sa=-1), dono_id="a")
+      ["decisao"] == "NO-GO")
+check("dono_sem_render_nogo", avaliar(roster2(), acks2(ta="sem-render"),
+                                      dono_id="a")["decisao"] == "NO-GO")
+check("dono_ausente_do_roster_sem_ack_nogo",
+      avaliar(roster2(), acks2(), dono_id="dono-x")["decisao"] == "NO-GO")
+check("2e_sem_excecao_nogo", avaliar(roster2(), acks2(tb=ACK2E), dono_id="a")
+      ["decisao"] == "NO-GO")
+d = avaliar(roster2(), acks2(tb=ACK2E), dono_id="a", excecoes_obediencia=["b"])
+check("2e_com_excecao_go_condicional", d["decisao"] == "GO_CONDICIONAL"
+      and d["condicionais_2e"] == ["b"])
+check("conflito_nogo", avaliar(roster2(), acks2() + [
+    {"front_id": "b", "texto": ACK2G, "t_s": 3.0}], dono_id="a")
+    ["decisao"] == "NO-GO")
+check("duplicado_identico_go", avaliar(roster2(), acks2() + [
+    {"front_id": "a", "texto": ACK2G, "t_s": 3.0}], dono_id="a")
+    ["decisao"] == "GO")
+check("desconhecido_nogo", avaliar(roster2(), acks2() + [
+    {"front_id": "zz", "texto": ACK2G, "t_s": 3.0}], dono_id="a")
+    ["decisao"] == "NO-GO")
+check("roster_vazio_nogo", avaliar([], [])["decisao"] == "NO-GO")
+check("roster_duplicado_nogo", avaliar(roster2() + roster2()[:1], acks2(),
+                                       dono_id="a")["decisao"] == "NO-GO")
+d1 = avaliar(roster2(), acks2(), dono_id="a")
+d2 = avaliar(roster2(), acks2(), dono_id="a")
+check("deterministico_byte_identico",
+      json.dumps(d1, sort_keys=True) == json.dumps(d2, sort_keys=True))
+
+# sha pinado confere com a base 2g fechada (somente leitura)
+gate2g = (SCRATCH / "infra-render-slot-rollback-fencing-2g-2026-12-14"
+          / "gate_cliente.py")
+check("sha_pinado_igual_base_2g",
+      hashlib.sha256(gate2g.read_bytes()).hexdigest() == GATE_SHA256)
+
+# ensaio: cenarios + determinismo
+e1, e2 = ensaio_ack.rodar(), ensaio_ack.rodar()
+check("ensaio_cenarios_e_determinismo", e1["total"] >= 14
+      and e1["sha256_canonico"] == e2["sha256_canonico"]
+      and e1["steers_reais_enviados"] == 0 and e1["cordao_ligado"] is False)
+
+# auditoria: arvore falsa, read-only provado por hash, classificacao
+with tempfile.TemporaryDirectory() as td:
+    root = Path(td)
+    viva = root / "corpo-falsa-v1"; viva.mkdir()
+    (viva / "checkpoint.json").write_text('{"status": "running"}')
+    (viva / "render.py").write_text(
+        "import subprocess\nsubprocess.run(['godot', '--headless'])\n")
+    infra = root / "infra-falsa"; infra.mkdir()
+    (infra / "checkpoint.json").write_text('{"status": "aguardando_manual"}')
+    (infra / "BRIEF.json").write_text('{"tipo": "infra"}')
+    (infra / "notas.md").write_text("sem mencao ao motor aqui\n")
+    adotante = root / "corpo-adotante"; adotante.mkdir()
+    (adotante / "checkpoint.json").write_text('{"status": "running"}')
+    (adotante / "doc.md").write_text(f"ack-gate 2g {GATE_SHA256}\n")
+    morta = root / "velha"; morta.mkdir()
+    (morta / "checkpoint.json").write_text('{"status": "done"}')
+
+    def hash_arvore():
+        h = hashlib.sha256()
+        for p in sorted(root.rglob("*")):
+            if p.is_file():
+                h.update(str(p.relative_to(root)).encode())
+                h.update(p.read_bytes())
+        return h.hexdigest()
+
+    antes = hash_arvore()
+    doc = auditar(root, agora=1_800_000_000.0)
+    check("auditoria_read_only_hash_igual", hash_arvore() == antes
+          and not (root / ".slot-exclusivo").exists())
+    por_nome = {v["frente"]: v for v in doc["vivas"]}
+    check("auditoria_classifica_spawn_provavel",
+          por_nome["corpo-falsa-v1"]["capacidade_render"] == "provavel"
+          and por_nome["corpo-falsa-v1"]["adocao"] == "nenhuma")
+    check("auditoria_sem_evidencia_mas_no_roster",
+          por_nome["infra-falsa"]["capacidade_render"] == "sem_evidencia"
+          and doc["frentes_vivas_declaradas"] == 3)
+    check("auditoria_detecta_evidencia_2g",
+          por_nome["corpo-adotante"]["adocao"] == "gate_2g_evidencia"
+          and doc["adocao_gate_2g_evidencia"] == "1/3")
+
+
+# --- 2i: endurecimento anti-deriva ---
+import math  # noqa: E402
+import ensaio_deriva  # noqa: E402
+from auditoria_capacidade import comparar_snapshot  # noqa: E402
+check("t_nan_nogo", avaliar(roster2(), acks2(sa=float("nan")), dono_id="a")
+      ["decisao"] == "NO-GO")
+check("t_inf_nogo", avaliar(roster2(), acks2(sa=float("inf")), dono_id="a")
+      ["decisao"] == "NO-GO")
+check("ack_nao_objeto_nogo_sem_crash",
+      avaliar(roster2(), acks2() + ["lixo"], dono_id="a")["decisao"] == "NO-GO")
+check("roster_entrada_invalida_nogo",
+      avaliar(roster2() + [{}], acks2(), dono_id="a")["decisao"] == "NO-GO")
+check("janela_nan_nogo", avaliar(roster2(), acks2(), dono_id="a",
+      janela_s=float("nan"))["decisao"] == "NO-GO")
+check("parse_nbsp_invalido",
+      parse_ack("ack-gate\u00a02g " + GATE_SHA256)["tipo"] == "invalido")
+check("parse_zero_width_invalido",
+      parse_ack("ack\u200b-gate 2g " + GATE_SHA256)["tipo"] == "invalido")
+check("parse_crase_invalido",
+      parse_ack(f"`{ACK2G}`")["tipo"] == "invalido")
+d1, d2 = ensaio_deriva.rodar(), ensaio_deriva.rodar()
+check("ensaio_deriva_deterministico",
+      d1["sha256_canonico"] == d2["sha256_canonico"]
+      and d1["total_casos"] >= 40 and d1["steers_reais_enviados"] == 0
+      and d1["store_real_tocado"] is False)
+snap_a = {"snapshot_utc": "t0", "vivas": [
+    {"frente": "x", "status": "running", "capacidade_render": "provavel",
+     "adocao": "nenhuma"}]}
+snap_b = {"snapshot_utc": "t1", "vivas": [
+    {"frente": "y", "status": "running", "capacidade_render": "possivel",
+     "adocao": "gate_2g_evidencia"}]}
+cmp_ = comparar_snapshot(snap_a, snap_b)
+check("deriva_snapshot_entradas_saidas",
+      cmp_["deriva"] and cmp_["entradas"] == ["y"] and cmp_["saidas"] == ["x"])
+check("deriva_snapshot_igual_sem_deriva",
+      comparar_snapshot(snap_a, snap_a)["deriva"] is False)
+
+# --- 2j: dono fora do roster / containers / canonico byte-exato ---
+check("dono_fora_do_roster_nogo_2j",
+      avaliar(roster2(), acks2() + [{"front_id": "externo", "texto": ACK2G,
+      "t_s": 1.0}], dono_id="externo")["decisao"] == "NO-GO")
+check("roster_nao_lista_nogo_sem_crash_2j",
+      avaliar(42, [])["decisao"] == "NO-GO")
+check("acks_nao_lista_nogo_sem_crash_2j",
+      avaliar(roster2(), 42, dono_id="a")["decisao"] == "NO-GO")
+check("excecao_unhashable_nogo_sem_crash_2j",
+      avaliar(roster2(), acks2(), dono_id="a",
+              excecoes_obediencia=[[]])["decisao"] == "NO-GO")
+check("parse_tab_e_newline_invalidos_2j",
+      parse_ack(f"ack-gate\t2g\t{GATE_SHA256}")["tipo"] == "invalido"
+      and parse_ack(ACK2G + "\n")["tipo"] == "invalido"
+      and parse_ack(" sem-render ")["tipo"] == "invalido")
+check("aviso_sem_crases_copiavel_2j", "`" not in texto_aviso()
+      and f"ack-gate 2g {GATE_SHA256}" in texto_aviso())
+
+# --- 2k: identidade canonica / fail-closed total (crash e GO na 2j) ---
+check("roster_id_unhashable_nogo_sem_crash_2k",
+      avaliar([{"front_id": []}], acks2(), dono_id="a")["decisao"] == "NO-GO")
+check("ack_fid_unhashable_nogo_sem_crash_2k",
+      avaliar(roster2(), [{"front_id": [], "texto": ACK2G, "t_s": 1.0}],
+              dono_id="a")["decisao"] == "NO-GO")
+check("dono_unhashable_nogo_sem_crash_2k",
+      avaliar(roster2(), acks2(), dono_id=[])["decisao"] == "NO-GO")
+check("janela_texto_e_gigante_nogo_sem_crash_2k",
+      avaliar(roster2(), acks2(), dono_id="a", janela_s="120")["decisao"] == "NO-GO"
+      and avaliar(roster2(), acks2(), dono_id="a",
+                  janela_s=10**400)["decisao"] == "NO-GO")
+check("t_gigante_nogo_sem_crash_2k",
+      avaliar(roster2(), acks2(sa=10**400), dono_id="a")["decisao"] == "NO-GO")
+check("front_id_ambiguo_nogo_2k",
+      avaliar([{"front_id": " a\nb "}],
+              [{"front_id": " a\nb ", "texto": ACK2G, "t_s": 1.0}],
+              dono_id=" a\nb ")["decisao"] == "NO-GO"
+      and avaliar([{"front_id": "Aé"}],
+                  [{"front_id": "Aé", "texto": ACK2G, "t_s": 1.0}],
+                  dono_id="Aé")["decisao"] == "NO-GO")
+check("excecao_nao_canonica_nogo_2k",
+      avaliar(roster2(), acks2(), dono_id="a",
+              excecoes_obediencia=["A B"])["decisao"] == "NO-GO")
+from ack_gate import front_id_canonico  # noqa: E402
+check("front_id_canonico_gramatica_2k",
+      front_id_canonico("infra-render-slot-ack-2k-2026-12-14")
+      and not front_id_canonico("-a") and not front_id_canonico("a--b")
+      and not front_id_canonico("a_b") and not front_id_canonico(""))
+
+# --- 2l: teto de janela + tipos exatos (GO/crash na 2k) ---
+check("janela_acima_do_contrato_nogo_2l",
+      avaliar(roster2(), acks2(sa=99999.0), dono_id="a",
+              janela_s=1e15)["decisao"] == "NO-GO"
+      and avaliar(roster2(), acks2(), dono_id="a",
+                  janela_s=120.1)["decisao"] == "NO-GO"
+      and avaliar(roster2(), acks2(sa=120.0), dono_id="a",
+                  janela_s=120.0)["decisao"] == "GO")
+class _SEvil(str):
+    def __hash__(self): raise RuntimeError("evil")
+check("front_id_subclasse_str_nogo_sem_crash_2l",
+      avaliar([{"front_id": _SEvil("a")}], acks2(), dono_id="a")["decisao"] == "NO-GO"
+      and avaliar(roster2(), acks2(), dono_id=_SEvil("a"))["decisao"] == "NO-GO")
+class _DEvil(dict):
+    def get(self, *a): raise RuntimeError("evil")
+check("roster_ack_subclasse_dict_nogo_sem_crash_2l",
+      avaliar([_DEvil(front_id="a")], acks2(), dono_id="a")["decisao"] == "NO-GO"
+      and avaliar(roster2(), [_DEvil(front_id="a")], dono_id="a")["decisao"] == "NO-GO")
+class _TEvil(str):
+    def __len__(self): raise RuntimeError("evil")
+check("texto_subclasse_str_invalido_sem_crash_2l",
+      parse_ack(_TEvil(ACK2G))["tipo"] == "invalido")
+class _FEvil(float): pass
+check("numero_subclasse_nogo_2l",
+      avaliar(roster2(), acks2(sa=_FEvil(1.0)), dono_id="a")["decisao"] == "NO-GO"
+      and avaliar(roster2(), acks2(), dono_id="a",
+                  janela_s=_FEvil(120.0))["decisao"] == "NO-GO")
+class _LEvil(list): pass
+check("container_subclasse_nogo_2l",
+      avaliar(_LEvil(roster2()), acks2(), dono_id="a")["decisao"] == "NO-GO")
+
+# --- 2m: dono obrigatorio, schema fechado, tetos, saida JSON-segura ---
+check("dono_omitido_todos_sem_render_nogo_2m",
+      avaliar(roster2(), acks2(ta="sem-render"))["decisao"] == "NO-GO"
+      and "dono_nao_nomeado" in avaliar(roster2(), acks2())["motivos"])
+check("retorno_json_seguro_2m",
+      len(json.dumps(avaliar(roster2(), acks2(), dono_id=object()))) < 2000
+      and len(json.dumps(avaliar(roster2(), acks2(), dono_id="a",
+                                 janela_s=10**5000))) < 2000)
+check("desconhecido_gigante_placeholder_2m",
+      avaliar(roster2(), [{"front_id": "x"*100000, "texto": ACK2G,
+                           "t_s": 1.0}], dono_id="a")["desconhecidos"]
+      == ["<front_id_invalido>"])
+check("schema_fechado_ack_roster_2m",
+      avaliar(roster2(), [dict(acks2()[0], dono=True), acks2()[1]],
+              dono_id="a")["decisao"] == "NO-GO"
+      and avaliar([dict(roster2()[0], dono=True), roster2()[1]], acks2(),
+                  dono_id="a")["decisao"] == "NO-GO"
+      and avaliar([{"front_id": "a", "capaz_render": "sim"}, roster2()[1]],
+                  acks2(), dono_id="a")["decisao"] == "NO-GO")
+check("excecao_fora_do_roster_nogo_2m",
+      avaliar(roster2(), acks2(), dono_id="a",
+              excecoes_obediencia=["zzz"])["decisao"] == "NO-GO")
+check("tetos_container_2m",
+      avaliar(roster2(), acks2()*3000, dono_id="a")["decisao"] == "NO-GO"
+      and len(avaliar(roster2(), [{"front_id": "a", "texto": "lixo",
+                                   "t_s": 1.0}]*200000,
+                      dono_id="a")["rejeitados"]) <= 4096
+      and avaliar([{"front_id": f"f{i}"} for i in range(513)], [],
+                  dono_id="f0")["decisao"] == "NO-GO")
+# --- 2n: capacidade x resposta, chaves exatas, None, eco, identidade ---
+check("dono_incapaz_ack_gate_nogo_2n",
+      avaliar([{"front_id": "a", "capaz_render": False}, roster2()[1]],
+              acks2(), dono_id="a")["decisao"] == "NO-GO")
+check("incapaz_nao_dono_ack_gate_conta_2n",
+      avaliar([roster2()[0], {"front_id": "b", "capaz_render": False}],
+              acks2(tb=ACK2G), dono_id="a")["decisao"] == "GO"
+      and avaliar([roster2()[0], {"front_id": "b", "capaz_render": False}],
+                  acks2(tb=ACK2E), dono_id="a",
+                  excecoes_obediencia=["b"])["decisao"] == "GO_CONDICIONAL")
+class _KEvil(str): pass
+check("chave_subclasse_schema_nogo_2n",
+      avaliar(roster2(), [{_KEvil("front_id"): "a", "texto": ACK2G,
+                           "t_s": 1.0}, acks2()[1]],
+              dono_id="a")["decisao"] == "NO-GO"
+      and avaliar([{_KEvil("front_id"): "a", "capaz_render": True},
+                   roster2()[1]], acks2(), dono_id="a")["decisao"] == "NO-GO")
+check("container_none_malformado_2n",
+      avaliar(roster2(), acks2(), dono_id="a",
+              excecoes_obediencia=None)["decisao"] == "NO-GO"
+      and avaliar(roster2(), None, dono_id="a")["decisao"] == "NO-GO"
+      and avaliar(None, acks2(), dono_id="a")["decisao"] == "NO-GO")
+d = avaliar(roster2(), acks2() + [{"front_id": f"z{i}-" + "x" * 110,
+                                  "texto": ACK2G, "t_s": 1.0}
+                                 for i in range(4094)], dono_id="a")
+check("eco_limitado_com_total_2n",
+      d["decisao"] == "NO-GO" and len(d["desconhecidos"]) <= 64
+      and d["desconhecidos_total"] == 4094
+      and len(json.dumps(d)) < 30000
+      and len(avaliar([{"front_id": f"f{i}-" + "x" * 110}
+                       for i in range(512)], [],
+                      dono_id="f0-" + "x" * 110)["steer_decisao_texto"]) < 10000)
+with tempfile.TemporaryDirectory() as td:
+    root = Path(td)
+    div = root / "titjob-protoW-2026-12-14"; div.mkdir()
+    (div / "checkpoint.json").write_text(json.dumps(
+        {"status": "running", "front_id": "titjob-protow-2026-12-14"}))
+    (div / "front.json").write_text(json.dumps(
+        {"front_id": "titjob-protow-2026-12-14"}))
+    okf = root / "corpo-ok"; okf.mkdir()
+    (okf / "checkpoint.json").write_text(
+        '{"status": "running", "front_id": "corpo-ok"}')
+    (okf / "front.json").write_text('{"front_id": "corpo-ok"}')
+    estranha = root / "status-estranho"; estranha.mkdir()
+    (estranha / "checkpoint.json").write_text('{"status": "Running"}')
+    ilegivel = root / "status-ilegivel"; ilegivel.mkdir()
+    (ilegivel / "checkpoint.json").write_text("{quebrado")
+    doc = auditar(root, agora=1_800_000_000.0)
+    # mtime real << agora falso: indeterminadas por idade nao disparam;
+    # status_desconhecidos registra mesmo assim
+    por_nome = {v["frente"]: v for v in doc["vivas"]}
+    check("auditoria_identidade_divergente_2n",
+          por_nome["titjob-protoW-2026-12-14"]["identidade_divergente"]
+          and por_nome["titjob-protoW-2026-12-14"]["front_id_canonico"]
+          == "titjob-protow-2026-12-14"
+          and not por_nome["corpo-ok"]["identidade_divergente"]
+          and len(doc["identidades_divergentes"]) == 1)
+    check("auditoria_status_desconhecido_registrado_2n",
+          {x["frente"] for x in doc["status_desconhecidos"]}
+          == {"status-estranho", "status-ilegivel"}
+          and doc["frentes_vivas_declaradas"] == 2)
+    import os as _os
+    for nome in ("status-estranho", "status-ilegivel"):
+        _os.utime(root / nome, (1_800_000_000.0, 1_800_000_000.0))
+    doc2 = auditar(root, agora=1_800_000_000.0)
+    check("auditoria_status_desconhecido_recente_indeterminada_2n",
+          {x["frente"] for x in doc2["indeterminadas_sem_checkpoint_mtime_2h"]}
+          == {"status-estranho", "status-ilegivel"})
+# --- 2o: steer condicional, eco auditoria, BRIEF, snapshot fail-closed ---
+roster512 = [{"front_id": f"f{i}-" + "x" * 110, "capaz_render": True}
+             for i in range(512)]
+d = avaliar(roster512,
+            [{"front_id": x["front_id"], "texto": ACK2E, "t_s": 1.0}
+             for x in roster512], dono_id=roster512[0]["front_id"],
+            excecoes_obediencia=[x["front_id"] for x in roster512])
+check("condicional_flood_steer_limitado_2o",
+      d["decisao"] == "GO_CONDICIONAL"
+      and len(d["steer_decisao_texto"]) < 10000
+      and "(total=512)" in d["steer_decisao_texto"]
+      and len(json.dumps(d)) < 30000)
+with tempfile.TemporaryDirectory() as td:
+    root = Path(td)
+    a = root / "viva-a"; a.mkdir()
+    (a / "checkpoint.json").write_text(json.dumps(
+        {"status": "running", "front_id": "y" * 200000}))
+    (a / "front.json").write_text(json.dumps({"front_id": ["z" * 1000]}))
+    (a / "BRIEF.json").write_text(json.dumps(
+        {"tipo": "t" * 200000, "nome": "outra-frente"}))
+    b = root / "status-gigante"; b.mkdir()
+    (b / "checkpoint.json").write_text(json.dumps({"status": "S" * 200000}))
+    okf = root / "corpo-ok"; okf.mkdir()
+    (okf / "checkpoint.json").write_text(
+        '{"status": "running", "front_id": "corpo-ok"}')
+    (okf / "front.json").write_text('{"front_id": "corpo-ok"}')
+    (okf / "BRIEF.json").write_text('{"nome": "corpo-outro", "tipo": "corpo"}')
+    gigante = root / "doc-gigante"; gigante.mkdir()
+    (gigante / "checkpoint.json").write_text(json.dumps(
+        {"status": "running", "front_id": "doc-gigante",
+         "enchimento": "x" * 400000}))
+    doc = auditar(root, agora=1_800_000_000.0)
+    por_nome = {v["frente"]: v for v in doc["vivas"]}
+    check("auditoria_eco_limitado_2o",
+          len(json.dumps(doc)) < 30000
+          and max(len(k) for k in doc["status_checkpoint"]) <= 64
+          and len(str(por_nome["viva-a"]["tipo_brief"])) <= 64
+          and len(str(por_nome["viva-a"]["identidade"]["checkpoint"])) <= 64)
+    check("auditoria_brief_divergente_2o",
+          por_nome["corpo-ok"]["identidade_divergente"] is True
+          and por_nome["corpo-ok"]["identidade"]["brief"] == "corpo-outro")
+    check("auditoria_doc_gigante_ilegivel_2o",
+          "doc-gigante" not in por_nome
+          and any(x["frente"] == "doc-gigante"
+                  for x in doc["status_desconhecidos"]))
+with tempfile.TemporaryDirectory() as td:
+    root = Path(td)
+    import os as _os2
+    for i in range(100):
+        a = root / f"estranha-{i}"; a.mkdir()
+        (a / "checkpoint.json").write_text('{"status": "Running"}')
+        _os2.utime(a, (1_800_000_000.0, 1_800_000_000.0))
+    doc = auditar(root, agora=1_800_000_000.0)
+    check("auditoria_status_desconhecidos_total_2o",
+          len(doc["status_desconhecidos"]) == 40
+          and doc["status_desconhecidos_total"] == 100
+          and doc["indeterminadas_total"] == 100)
+check("snapshot_malformado_deriva_sem_crash_2o",
+      comparar_snapshot({"vivas": 42}, {"vivas": []})["deriva"] is True
+      and comparar_snapshot({"vivas": ["x"]}, None)["deriva"] is True
+      and comparar_snapshot({"vivas": [{}]}, {"vivas": []})["deriva"] is True)
+_c = comparar_snapshot({"vivas": [{"frente": "x"}, {"frente": "x"}]},
+                       {"vivas": [{"frente": "x"}]})
+check("snapshot_duplicada_nao_colapsa_2o",
+      _c["deriva"] is True and _c["frentes_duplicadas"] == ["x"]
+      and _c["vivas_antes"] == 2)
+_snap = lambda vs: {"snapshot_utc": "t", "vivas": vs}  # noqa: E731
+_big = lambda st: _snap([{"frente": f"f{i}-" + "x" * 110, "status": st,  # noqa: E731
+                          "capacidade_render": "provavel",
+                          "adocao": "nenhuma"} for i in range(512)])
+_c = comparar_snapshot(_big("running"), _big("aguardando_manual"))
+check("snapshot_mudancas_limitadas_com_total_2o",
+      _c["mudancas_total"] == 512 and len(_c["mudancas"]) <= 64
+      and len(json.dumps(_c)) < 30000)
+# --- 2p: status nao-texto crashava auditoria; tetos reais ---
+import auditoria_capacidade as _ac2p  # noqa: E402
+with tempfile.TemporaryDirectory() as td:
+    root = Path(td)
+    import os as _os3
+    for nome, st in [("status-lista", ["running"]),
+                     ("status-dict", {"s": "running"}),
+                     ("status-bool", True)]:
+        a = root / nome; a.mkdir()
+        (a / "checkpoint.json").write_text(json.dumps(
+            {"status": st, "front_id": nome}))
+        _os3.utime(a, (1_800_000_000.0, 1_800_000_000.0))
+    viva = root / "viva-ok"; viva.mkdir()
+    (viva / "checkpoint.json").write_text(
+        '{"status": "running", "front_id": "viva-ok"}')
+    (viva / "front.json").write_text('{"front_id": "viva-ok"}')
+    doc = auditar(root, agora=1_800_000_000.0)  # 2o: TypeError aqui
+    check("auditoria_status_nao_texto_sem_crash_2p",
+          doc["frentes_vivas_declaradas"] == 1
+          and doc["status_checkpoint"].get("desconhecido") == 3
+          and {x["frente"] for x in doc["status_desconhecidos"]}
+          == {"status-lista", "status-dict", "status-bool"})
+    check("auditoria_status_nao_texto_indeterminada_2p",
+          {x["frente"] for x in doc["indeterminadas_sem_checkpoint_mtime_2h"]}
+          == {"status-lista", "status-dict", "status-bool"}
+          and len(json.dumps(doc)) < 30000)
+    check("auditoria_scan_campos_2p",
+          doc["vivas"][0]["scan_truncado"] is False
+          and doc["vivas"][0]["scan_entradas_examinadas"] >= 2)
+with tempfile.TemporaryDirectory() as td:
+    root = Path(td); a = root / "viva-gate"; a.mkdir()
+    (a / "checkpoint.json").write_text(
+        '{"status": "running", "front_id": "viva-gate"}')
+    (a / "front.json").write_text('{"front_id": "viva-gate"}')
+    with open(a / "gate_cliente.py", "wb") as f:
+        f.write(b"x" * (_ac2p.GATE_MAX + 1))
+    doc = auditar(root, agora=1_800_000_000.0)
+    check("auditoria_gate_gigante_divergente_2p",
+          doc["vivas"][0]["adocao"] == "gate_copia_divergente"
+          and any("tamanho_acima_do_teto" in h
+                  for h in doc["vivas"][0]["gate_hits"]))
+_scan_real = _ac2p.SCAN_MAX
+try:
+    _ac2p.SCAN_MAX = 10
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td); a = root / "viva-scan"; a.mkdir()
+        (a / "checkpoint.json").write_text(
+            '{"status": "running", "front_id": "viva-scan"}')
+        (a / "front.json").write_text('{"front_id": "viva-scan"}')
+        for i in range(30):
+            (a / f"f{i}.md").write_text("godot render\n")
+        doc = auditar(root, agora=1_800_000_000.0)
+        _v = doc["vivas"][0]
+    check("auditoria_scan_truncado_sinalizado_2p",
+          _v["scan_truncado"] is True
+          and _v["scan_entradas_examinadas"] == 10)
+finally:
+    _ac2p.SCAN_MAX = _scan_real
+_c = comparar_snapshot(
+    {"vivas": [{"frente": f"f{i}"} for i in range(_ac2p.VIVAS_MAX + 1)]},
+    {"vivas": [{"frente": f"f{i}"} for i in range(_ac2p.VIVAS_MAX + 1)]})
+check("snapshot_acima_do_teto_deriva_2p",
+      _c["deriva"] is True
+      and "vivas_acima_do_teto" in _c["snapshot_malformado"]
+      and _c["vivas_antes"] == _ac2p.VIVAS_MAX + 1
+      and len(json.dumps(_c)) < 30000)
+class _SnapEvil(dict):
+    def get(self, *a): raise RuntimeError("evil")
+check("snapshot_subclasse_dict_deriva_sem_crash_2p",
+      comparar_snapshot(_SnapEvil(vivas=[]), {"vivas": []})["deriva"] is True)
+check("tetos_2p_valores",
+      _ac2p.GATE_MAX == 1_000_000 and _ac2p.SCAN_MAX == 2000
+      and _ac2p.VIVAS_MAX == 4096
+      and (SCRATCH / "infra-render-slot-rollback-fencing-2g-2026-12-14"
+           / "gate_cliente.py").stat().st_size < _ac2p.GATE_MAX)
+# --- 2q: JSON estrito, scan incompleto, flip de scan, JSON seguro ---
+with tempfile.TemporaryDirectory() as td:
+    root = Path(td)
+    casos = {
+        "dup-a": b'{"status":"running","status":"done","front_id":"x"}',
+        "dup-b": b'{"status":"done","status":"running","front_id":"x"}',
+        "utf8": b'{"status":"run\xffning","front_id":"a\xff"}',
+        "nan": b'{"status":"running","front_id":"a","x":NaN}',
+        "inf": b'{"status":"running","front_id":"a","x":-Infinity}',
+        "bigfloat": b'{"status":"running","front_id":"a","x":1e999}',
+        "surr": b'{"status":"running","front_id":"a\\ud800x"}',
+    }
+    for nome, raw in casos.items():
+        a = root / nome; a.mkdir()
+        (a / "checkpoint.json").write_bytes(raw)
+        (a / "front.json").write_text('{"front_id": "x"}')
+    okf = root / "corpo-ok"; okf.mkdir()
+    (okf / "checkpoint.json").write_text(json.dumps(
+        {"status": "running", "front_id": "corpo-ok",
+         "nota": "valido \u00e9", "duracao_s": 1.5}))
+    (okf / "front.json").write_text('{"front_id": "corpo-ok"}')
+    (okf / "BRIEF.json").write_text('{"nome": "corpo-ok", "tipo": "corpo"}')
+    doc = auditar(root, agora=1_800_000_000.0)
+    check("auditoria_json_chave_duplicada_ilegivel_2q",
+          doc["status_desconhecidos_total"] == len(casos)
+          and {x["frente"] for x in doc["status_desconhecidos"]}
+          == set(casos))
+    check("auditoria_json_valido_continua_viva_2q",
+          doc["frentes_vivas_declaradas"] == 1
+          and doc["vivas"][0]["frente"] == "corpo-ok"
+          and doc["vivas"][0]["identidade_divergente"] is False
+          and doc["vivas"][0]["scan_incompleto"] is False)
+with tempfile.TemporaryDirectory() as td:
+    root = Path(td); a = root / "viva-grande"; a.mkdir()
+    (a / "checkpoint.json").write_text(
+        '{"status": "running", "front_id": "viva-grande"}')
+    (a / "front.json").write_text('{"front_id": "viva-grande"}')
+    (a / "render.py").write_text(
+        "#" + "x" * (_ac2p.DOC_MAX + 10) +
+        "\nimport subprocess\nsubprocess.run(['godot','--headless'])\n")
+    (a / "notas.md").write_text(
+        "x" * (_ac2p.DOC_MAX + 10) + f"\nack-gate 2g {GATE_SHA256}\n")
+    doc = auditar(root, agora=1_800_000_000.0)
+    _v = doc["vivas"][0]
+    check("auditoria_scan_incompleto_sinalizado_2q",
+          _v["scan_incompleto"] is True
+          and _v["scan_nao_examinados_total"] == 2
+          and _v["scan_nao_examinados"] == ["notas.md", "render.py"]
+          and doc["vivas_scan_incompleto_total"] == 1
+          and doc["vivas_scan_truncado_total"] == 0)
+_vq = {"frente": "x", "status": "running", "scan_truncado": False,
+       "scan_incompleto": False}
+check("snapshot_scan_truncado_flip_deriva_2q",
+      comparar_snapshot({"vivas": [_vq]},
+                        {"vivas": [dict(_vq, scan_truncado=True)]}
+                        )["deriva"] is True)
+check("snapshot_scan_incompleto_flip_deriva_2q",
+      comparar_snapshot({"vivas": [_vq]},
+                        {"vivas": [dict(_vq, scan_incompleto=True)]}
+                        )["deriva"] is True
+      and comparar_snapshot({"vivas": [_vq]}, {"vivas": [_vq]})
+      ["deriva"] is False)
+with tempfile.TemporaryDirectory() as td:
+    root = Path(td)
+    import os as _os4
+    b = root / _os4.fsdecode(b"frente-\xff"); b.mkdir()
+    (b / "checkpoint.json").write_text(
+        '{"status":"running","front_id":"x"}')
+    (b / "front.json").write_text('{"front_id": "x"}')
+    doc = auditar(root, agora=1_800_000_000.0)
+    _txt = json.dumps(doc, ensure_ascii=False)
+    _txt.encode("utf-8")  # 2p: UnicodeEncodeError aqui
+    check("auditoria_dir_bytes_invalidos_json_seguro_2q",
+          doc["frentes_vivas_declaradas"] == 1 and len(_txt) < 30000)
+# --- 2r: scan de codigo oculto, symlink, auto-evidencia, total ---
+import os as _os5
+_spawn2r = "import subprocess\nsubprocess.run(['godot','--headless'])\n"
+with tempfile.TemporaryDirectory() as td:
+    root = Path(td)
+    casos2r = {"profunda": ("a/b/c/render.py", _spawn2r),
+               "poda-out": ("out/render.py", _spawn2r),
+               "poda-resultados": ("resultados/render.py", _spawn2r),
+               "maiuscula": ("render.PY", _spawn2r),
+               "sem-ext": ("render", "#!/bin/sh\ngodot --headless\n"),
+               "gdscript": ("main.gd",
+                            "func _ready(): OS.execute('godot',[])\n")}
+    for nome, (rel, txt) in casos2r.items():
+        a = root / nome; (a / rel).parent.mkdir(parents=True)
+        (a / "checkpoint.json").write_text(json.dumps(
+            {"status": "running", "front_id": nome}))
+        (a / "front.json").write_text(json.dumps({"front_id": nome}))
+        (a / rel).write_text(txt)
+    _os5.chmod(root / "sem-ext/render", 0o755)
+    # doc em poda com sha do gate NAO fabrica adocao (auto-evidencia)
+    a = root / "autoevidencia"; (a / "resultados").mkdir(parents=True)
+    (a / "checkpoint.json").write_text(
+        '{"status": "running", "front_id": "autoevidencia"}')
+    (a / "front.json").write_text('{"front_id": "autoevidencia"}')
+    (a / "resultados/auditoria.json").write_text(
+        json.dumps({"sha": GATE_SHA256, "ack": "ack-gate 2g"}))
+    # .gd sem spawn = projeto Godot (possivel, nao sem_evidencia)
+    a = root / "projeto-gd"; a.mkdir()
+    (a / "checkpoint.json").write_text(
+        '{"status": "running", "front_id": "projeto-gd"}')
+    (a / "front.json").write_text('{"front_id": "projeto-gd"}')
+    (a / "main.gd").write_text("extends Node\n")
+    (a / "project.godot").write_text("[application]\n")
+    doc = auditar(root, agora=1_800_000_000.0)
+    _por = {v["frente"]: v for v in doc["vivas"]}
+    check("auditoria_scan_codigo_oculto_provavel_2r",
+          all(_por[n]["capacidade_render"] == "provavel"
+              and _por[n]["scan_incompleto"] is False for n in casos2r))
+    check("auditoria_doc_poda_sem_autoevidencia_2r",
+          _por["autoevidencia"]["adocao"] == "nenhuma"
+          and _por["autoevidencia"]["capacidade_render"]
+          == "sem_evidencia")
+    check("auditoria_projeto_godot_possivel_2r",
+          _por["projeto-gd"]["capacidade_render"] == "possivel")
+with tempfile.TemporaryDirectory() as td:
+    root = Path(td); a = root / "linkdir"; a.mkdir()
+    (a / "checkpoint.json").write_text(
+        '{"status": "running", "front_id": "linkdir"}')
+    (a / "front.json").write_text('{"front_id": "linkdir"}')
+    alvo = root / "alvo-fora"; alvo.mkdir()
+    (alvo / "render.py").write_text(_spawn2r)
+    (a / "codigo").symlink_to(alvo, target_is_directory=True)
+    (a / "quebrado.py").symlink_to(root / "nao-existe.py")
+    doc = auditar(root, agora=1_800_000_000.0)
+    _v = doc["vivas"][0]
+    check("auditoria_symlink_scan_incompleto_2r",
+          _v["scan_incompleto"] is True
+          and _v["scan_nao_examinados_total"] == 2
+          and doc["vivas_scan_incompleto_total"] == 1)
+_v2r = {"frente": "x", "status": "running", "scan_incompleto": True,
+        "scan_nao_examinados_total": 33}
+check("snapshot_scan_total_mudanca_deriva_2r",
+      comparar_snapshot({"vivas": [_v2r]},
+                        {"vivas": [dict(_v2r,
+                                        scan_nao_examinados_total=34)]}
+                        )["deriva"] is True
+      and comparar_snapshot({"vivas": [_v2r]}, {"vivas": [_v2r]})
+      ["deriva"] is False
+      and comparar_snapshot({"vivas": [_v2r]},
+                            {"vivas": [dict(_v2r,
+                                            scan_nao_examinados_total=34)]}
+                            )["mudancas"][0]["antes"] == 33)
+check("deriva_casos_2r_total",
+      ensaio_deriva.rodar()["total_casos"] == 107)
+# --- 2s: shebang/extensoes, oculta, recencia, deriva topo/campos ---
+with tempfile.TemporaryDirectory() as td:
+    root = Path(td)
+    casos2s = {"shebang-txt": ("render.txt",
+                               "#!/usr/bin/env python3\n" + _spawn2r),
+               "shebang-bak": ("render.py.bak",
+                               "#!/bin/sh\ngodot --headless\n"),
+               "pyw": ("render.pyw", _spawn2r),
+               "js": ("render.js",
+                      "require('child_process').exec('godot --headless')\n"),
+               "makefile": ("Makefile", "render:\n\tgodot --headless\n")}
+    for nome, (rel, txt) in casos2s.items():
+        a = root / nome; a.mkdir()
+        (a / "checkpoint.json").write_text(json.dumps(
+            {"status": "running", "front_id": nome}))
+        (a / "front.json").write_text(json.dumps({"front_id": nome}))
+        (a / rel).write_text(txt)
+    _os5.chmod(root / "shebang-txt/render.txt", 0o755)
+    _os5.chmod(root / "shebang-bak/render.py.bak", 0o755)
+    # executavel binario sem shebang nao vira codigo nem incompleto
+    a = root / "binario"; a.mkdir()
+    (a / "checkpoint.json").write_text(
+        '{"status": "running", "front_id": "binario"}')
+    (a / "front.json").write_text('{"front_id": "binario"}')
+    (a / "render.bin").write_bytes(b"\x7fELF godot --headless")
+    _os5.chmod(a / "render.bin", 0o755)
+    a = root / "cena"; a.mkdir()
+    (a / "checkpoint.json").write_text(
+        '{"status": "running", "front_id": "cena"}')
+    (a / "front.json").write_text('{"front_id": "cena"}')
+    (a / "main.tscn").write_text("[gd_scene]\n")
+    a = root / ".oculta"; a.mkdir()
+    (a / "checkpoint.json").write_text(
+        '{"status": "running", "front_id": "oculta"}')
+    (a / "front.json").write_text('{"front_id": "oculta"}')
+    (a / "render.py").write_text(_spawn2r)
+    doc = auditar(root, agora=1_800_000_000.0)
+    _por = {v["frente"]: v for v in doc["vivas"]}
+    check("auditoria_scan_shebang_extensoes_provavel_2s",
+          all(_por[n]["capacidade_render"] == "provavel"
+              and _por[n]["scan_incompleto"] is False for n in casos2s))
+    check("auditoria_binario_sem_shebang_sem_evidencia_2s",
+          _por["binario"]["capacidade_render"] == "sem_evidencia"
+          and _por["binario"]["scan_incompleto"] is False)
+    check("auditoria_cena_tscn_possivel_2s",
+          _por["cena"]["capacidade_render"] == "possivel")
+    check("auditoria_frente_oculta_no_roster_2s",
+          _por[".oculta"]["capacidade_render"] == "provavel")
+with tempfile.TemporaryDirectory() as td:
+    root = Path(td); agora = 1_800_000_000.0
+    a = root / "indet"; a.mkdir()
+    (a / "checkpoint.json").write_text('{"status": "???", "front_id": "i"}')
+    _os5.utime(a, (agora - 10 * 3600, agora - 10 * 3600))
+    _os5.utime(a / "checkpoint.json", (agora - 60, agora - 60))
+    doc = auditar(root, agora=agora)
+    check("auditoria_indeterminada_recencia_checkpoint_2s",
+          doc["indeterminadas_total"] == 1
+          and doc["indeterminadas_sem_checkpoint_mtime_2h"][0]["frente"]
+          == "indet")
+_base2s = {"vivas": [{"frente": "x", "status": "running",
+                      "scan_nao_examinados": ["z.py"],
+                      "identidade": {"dir": "x", "brief": "x"}}],
+           "indeterminadas_total": 0, "store_real_existe": False,
+           "frentes_vivas_declaradas": 1}
+import copy as _copy2s
+_atu2s = _copy2s.deepcopy(_base2s); _atu2s["indeterminadas_total"] = 1
+check("snapshot_indeterminada_nova_deriva_2s",
+      comparar_snapshot(_base2s, _atu2s)["deriva"] is True
+      and comparar_snapshot(_base2s, _copy2s.deepcopy(_base2s))["deriva"]
+      is False)
+_atu2s = _copy2s.deepcopy(_base2s)
+_atu2s["frentes_vivas_declaradas"] = 19
+check("snapshot_declaradas_diverge_malformado_2s",
+      "declaradas_diverge_da_lista" in
+      comparar_snapshot(_base2s, _atu2s)["snapshot_malformado"])
+_atu2s = _copy2s.deepcopy(_base2s)
+_atu2s["vivas"][0]["scan_nao_examinados"] = ["a.py"]
+_atu2s["vivas"][0]["identidade"]["brief"] = "y"
+_c2s = comparar_snapshot(_base2s, _atu2s)
+check("snapshot_exemplos_identidade_deriva_2s",
+      _c2s["deriva"] is True and _c2s["mudancas_total"] == 2
+      and len(json.dumps(_c2s)) < 30000)
+print(f"testes_ack: {len(PASS)}/{len(PASS)} PASS")
+for n in PASS:
+    print(" PASS", n)

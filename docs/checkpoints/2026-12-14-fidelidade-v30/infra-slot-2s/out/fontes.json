@@ -1,0 +1,64 @@
+{
+ "fontes": {
+  "infra-render-slot-ack-2r-2026-12-14/RELATORIO.md": {
+   "sha256": "12f140f7abb23d537160cd5526dd346071d935a9719ca50f4cbe50bd8288b570",
+   "esperado": "12f140f7abb23d537160cd5526dd346071d935a9719ca50f4cbe50bd8288b570",
+   "confere": true
+  },
+  "infra-render-slot-ack-2r-2026-12-14/PACOTE_RODADA_ACK.md": {
+   "sha256": "d9dfe14b12ec09e9074747467c0752f18b877cf6792880075e382756265844e3",
+   "esperado": "d9dfe14b12ec09e9074747467c0752f18b877cf6792880075e382756265844e3",
+   "confere": true
+  },
+  "infra-render-slot-ack-2r-2026-12-14/MANIFESTO.json": {
+   "sha256": "c0c0e87862e38bd20f53b914eaddd73da983490832a0d337be30231a6ab9608f",
+   "esperado": "c0c0e87862e38bd20f53b914eaddd73da983490832a0d337be30231a6ab9608f",
+   "confere": true
+  },
+  "infra-render-slot-ack-2r-2026-12-14/checkpoint.json": {
+   "sha256": "68a62173f7b327731c1af7b55093572b40f388b48720355534049d3c0f5fec75",
+   "esperado": "68a62173f7b327731c1af7b55093572b40f388b48720355534049d3c0f5fec75",
+   "confere": true
+  },
+  "infra-render-slot-ack-2r-2026-12-14/DONE": {
+   "sha256": "2e5ef8dfbb07cd563793c0da4d2bce0733c281162dd41173f1be75179ba56f60",
+   "esperado": "2e5ef8dfbb07cd563793c0da4d2bce0733c281162dd41173f1be75179ba56f60",
+   "confere": true
+  },
+  "infra-render-slot-rollback-fencing-2g-2026-12-14/gate_cliente.py": {
+   "sha256": "3a8ec17d8042a02cad6be35bd4b833f0265aee656ecffb741bf3a033b9f8c4e9",
+   "esperado": "3a8ec17d8042a02cad6be35bd4b833f0265aee656ecffb741bf3a033b9f8c4e9",
+   "confere": true
+  },
+  "infra-render-slot-adocao-2e-2026-12-14/gate_cliente.py": {
+   "sha256": "13238b4c8dd59f3fb32d82f95f61826a730e89191b0ab968cade96580cd93858",
+   "esperado": "13238b4c8dd59f3fb32d82f95f61826a730e89191b0ab968cade96580cd93858",
+   "confere": true
+  },
+  "BRIEF.json": {
+   "sha256": "4bf2d2966d3ec7e65f969ae4ff15b091186f7970b2e059afadbfae296ba502bd"
+  }
+ },
+ "todas_conferem": true,
+ "herdado_2r": {
+  "testes": "106/106",
+  "ensaio_cenarios": 14,
+  "deriva_casos": 103,
+  "estresse_rodadas": 5000,
+  "fuzz_parser": 20000,
+  "auditoria_vivas": 19,
+  "capacidade": "15 provavel + 4 possivel",
+  "adocao_gate_2g": "0/19",
+  "store_real": "inexistente",
+  "identidade_divergente": "titjob-protoW dir x titjob-protow front_id/BRIEF",
+  "scan_incompleto": "3 vivas (boca-blow-v17/cabelo-depois17/pelve-v15)",
+  "cordao": "NO-GO",
+  "ack_fila_declarados": false
+ },
+ "fontes_web": [
+  "https://docs.python.org/3/library/pathlib.html",
+  "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html",
+  "https://www.jsonprettifier.com/blog/json-duplicate-keys",
+  "https://docs.python.org/3.9/library/json.html#json.loads"
+ ]
+}
