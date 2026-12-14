@@ -1,0 +1,51 @@
+{
+ "gate": 0.3,
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "nota": "max_local imagem mede mudanca entre renders, nao fidelidade V30; mudanca intencional concentrada nao e PASS",
+ "pares": {
+  "v8_x_v7_diag_titjob_torso": {
+   "max_local": 0.2506,
+   "media_fg": 0.0574
+  },
+  "v8_x_v7_diag_base_rearwide": {
+   "max_local": 0.1275,
+   "media_fg": 0.0852
+  },
+  "v8_x_v7_titjob_front": {
+   "max_local": 0.3824,
+   "media_fg": 0.0649
+  },
+  "v8_x_v7_base_front": {
+   "max_local": 0.2047,
+   "media_fg": 0.0759
+  },
+  "v8_x_v7_base_rearwide": {
+   "max_local": 0.1275,
+   "media_fg": 0.0769
+  },
+  "v8_x_v7_ass_rear": {
+   "max_local": 0.3875,
+   "media_fg": 0.0923
+  },
+  "v8_x_v7_amazon_front": {
+   "max_local": 0.2884,
+   "media_fg": 0.0609
+  },
+  "v8_x_v7_ride_face": {
+   "max_local": 0.4467,
+   "media_fg": 0.1309
+  },
+  "v8OH_x_v7OH_titjob_torso": {
+   "max_local": 0.5333,
+   "media_fg": 0.0746
+  },
+  "normativo_x_DIAG_base_front": {
+   "max_local": 0.6805,
+   "media_fg": 0.3614
+  },
+  "normativo_x_DIAG_base_profile": {
+   "max_local": 0.7028,
+   "media_fg": 0.3685
+  }
+ }
+}

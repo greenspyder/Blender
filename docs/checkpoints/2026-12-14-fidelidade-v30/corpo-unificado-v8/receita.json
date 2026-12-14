@@ -1,0 +1,192 @@
+{
+ "fonte_v7": {
+  "path": "/home/hatch/workspace/scratch/corpo-unificado-v7-2026-12-14/proj/v7_unificado.glb",
+  "bytes": 37354008,
+  "sha256": "cb4e9840715ced23364c85b007b6ebae6337f171aa8d07b4d099f0d525b87a8d"
+ },
+ "notas": [
+  "sulco8: centro 26mm sigma20, domo -16mm, lateral 10+10mm, wy 0.72-1.20, shade sigma45 -0.58 nas paredes",
+  "helper vale: -22mm z sigma32 centro wy1.22-1.48 (carve -50mm virou buraco triangular no esterno, revertido), domo +14mm z/+10mm x/-5mm y; vale material x0.68 por campo; areola +20mm x fora/+15mm y no helper; so peso titjob=1",
+  "decal: dessaturado p/ rosa-pele + roughness 0.85; geometria/posicao NAO reaplicadas (distancia a pele base med 29-37mm medida, resíduo declarado)",
+  "farpas: despike hair.back arestas>45mm 2iter cap6mm/iter; alphaCutoff mecha13 0.4->0.55 em 6 materiais",
+  "cleft: split body.011 parede interna |x|<40mm nucleo pele x0.62, |x|<65mm banda x0.82, rest y0.98-1.20 z<-30mm (verts do canal rest y med 1.118; cap y1.08 excluía) (COLOR_0 ignorado no Godot, pixel centro v7=v8)"
+ ],
+ "sulco8_max_mm": 25.59,
+ "helper_vale_max_mm": 30.3,
+ "decal_materiais_antes_depois": [
+  [
+   "pelve_decal31_Material.004",
+   [
+    0.8419029712677002,
+    0.42767399549484253,
+    0.4558350145816803,
+    1
+   ],
+   [
+    0.8,
+    0.52,
+    0.5,
+    1.0
+   ]
+  ],
+  [
+   "pelve_decal31_Material.005",
+   [
+    1,
+    0.5063560009002686,
+    0.5398820042610168,
+    1
+   ],
+   [
+    0.88,
+    0.6,
+    0.57,
+    1.0
+   ]
+  ],
+  [
+   "pelve_decal31_slit",
+   [
+    0.42,
+    0.16,
+    0.2,
+    1
+   ],
+   [
+    0.38,
+    0.2,
+    0.22,
+    1.0
+   ]
+  ],
+  [
+   "pelve_decal31_Material.004",
+   [
+    0.8419029712677002,
+    0.42767399549484253,
+    0.4558350145816803,
+    1
+   ],
+   [
+    0.8,
+    0.52,
+    0.5,
+    1.0
+   ]
+  ],
+  [
+   "pelve_decal31_Material.005",
+   [
+    1,
+    0.5063560009002686,
+    0.5398820042610168,
+    1
+   ],
+   [
+    0.88,
+    0.6,
+    0.57,
+    1.0
+   ]
+  ],
+  [
+   "pelve_decal31_slit",
+   [
+    0.42,
+    0.16,
+    0.2,
+    1
+   ],
+   [
+    0.38,
+    0.2,
+    0.22,
+    1.0
+   ]
+  ],
+  [
+   "pelve_decal31_Material.004",
+   [
+    0.8419029712677002,
+    0.42767399549484253,
+    0.4558350145816803,
+    1
+   ],
+   [
+    0.8,
+    0.52,
+    0.5,
+    1.0
+   ]
+  ],
+  [
+   "pelve_decal31_Material.005",
+   [
+    1,
+    0.5063560009002686,
+    0.5398820042610168,
+    1
+   ],
+   [
+    0.88,
+    0.6,
+    0.57,
+    1.0
+   ]
+  ],
+  [
+   "pelve_decal31_slit",
+   [
+    0.42,
+    0.16,
+    0.2,
+    1
+   ],
+   [
+    0.38,
+    0.2,
+    0.22,
+    1.0
+   ]
+  ]
+ ],
+ "hair_back_despike_prim_verts_maxmm": [
+  [
+   0,
+   383,
+   12.0
+  ],
+  [
+   1,
+   76,
+   12.0
+  ]
+ ],
+ "sulco8_split_material_faces_verts": [
+  [
+   "pele",
+   20531,
+   10357
+  ],
+  [
+   "banda",
+   117,
+   114
+  ],
+  [
+   "nucleo",
+   284,
+   181
+  ],
+  [
+   "vale",
+   48,
+   38
+  ]
+ ],
+ "glb": {
+  "path": "/home/hatch/workspace/scratch/corpo-unificado-v8-2026-12-14/proj/v8_unificado.glb",
+  "bytes": 42635292,
+  "sha256": "6c57093108ee7574deb0f0aa43e881d0ed3c1491c2656df718b6bb886b658df1"
+ }
+}
