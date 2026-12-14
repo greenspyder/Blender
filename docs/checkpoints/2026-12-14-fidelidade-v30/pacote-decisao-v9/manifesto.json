@@ -1,0 +1,1810 @@
+{
+ "pacote": "pacote-decisao-v9-2026-12-14",
+ "versao": "0.0.10",
+ "nao_e_0_1": true,
+ "nao_e_0_2": true,
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "hide_normativo": "somente dress_001*+panties_001*, nunca body_010* normativo; DIAG separado/rotulado (barriga v6 bellyside), nunca validacao; panties ausente/inexistente declarado onde a frente mediu (H16, boca v14)",
+ "metodo": "recortes fieis 1:1 direto dos renders-fonte (720x960; boca 720x720) e frames V30 integrais 1280x720, sem resize/interpolacao/recoloracao; rotulos/molduras fora do recorte; verificacao pixel a pixel folha x fonte",
+ "verificacao_recortes": "50/50 identicos",
+ "atualizacoes_v9": [
+  "H16 topo/rampa+vinco H15A/H16A x H15B/H16B titjob (folha 01; item H15 do mestre atualizado)",
+  "barriga/umbigo v6 wD/xD x wE/xE + DIAG bellyside (folha 02; itens D2/barriga atualizados)",
+  "maos v13 v12 x v13 manga B/C + o1 decurl35 (folha 03; item maos/bracos titjob atualizado)",
+  "boca/blow v14 V13D x V14A/C/E (folha 04; item blow v13 atualizado)"
+ ],
+ "anteriores_preservados": {
+  "hash_antes": {
+   "pacote-decisao-v8-2026-12-14/INDICE.md": "5be3e82e00ea1c5a2c4118dd1695b05ef6c1fe1c3e85e6d7bfd28e160c0c92f9",
+   "pacote-decisao-v8-2026-12-14/manifesto.json": "b7da4eac830d39764e76a5aa5bf5b854174e5ab8071441c6b48248df8375fb26",
+   "helper-domo-h16-2026-12-14/RELATORIO_H16.md": "a9290223e856b180fbe3d5eb975c1fc224dca7aaf7544f1e1b5ffa2aea44f9da",
+   "barriga-umbigo-v6-2026-12-14/RELATORIO.md": "2591fc017e2087bac11a187ab0910d0b595c4241a19d006537f635ba8227dd0c",
+   "maos-v13-2026-12-14/RELATORIO.md": "5ddc50ece5e0607fcfcde352916dd84ce6ae101b0b65f1073f8f54e85af53227",
+   "boca-blow-v14-2026-12-14/RELATORIO.md": "92781e39b98b2c7accca1858920666cb3ad9363401df9be2998a2c1522f309e5"
+  },
+  "hash_depois": {
+   "pacote-decisao-v8-2026-12-14/INDICE.md": "5be3e82e00ea1c5a2c4118dd1695b05ef6c1fe1c3e85e6d7bfd28e160c0c92f9",
+   "pacote-decisao-v8-2026-12-14/manifesto.json": "b7da4eac830d39764e76a5aa5bf5b854174e5ab8071441c6b48248df8375fb26",
+   "helper-domo-h16-2026-12-14/RELATORIO_H16.md": "a9290223e856b180fbe3d5eb975c1fc224dca7aaf7544f1e1b5ffa2aea44f9da",
+   "barriga-umbigo-v6-2026-12-14/RELATORIO.md": "2591fc017e2087bac11a187ab0910d0b595c4241a19d006537f635ba8227dd0c",
+   "maos-v13-2026-12-14/RELATORIO.md": "5ddc50ece5e0607fcfcde352916dd84ce6ae101b0b65f1073f8f54e85af53227",
+   "boca-blow-v14-2026-12-14/RELATORIO.md": "92781e39b98b2c7accca1858920666cb3ad9363401df9be2998a2c1522f309e5"
+  },
+  "intactos": true
+ },
+ "sem_render": true,
+ "sem_commit": true,
+ "sem_integracao": true,
+ "sem_dose_decidida": true,
+ "sem_recomendacao": true,
+ "folhas": [
+  {
+   "file": "sheets/folha_decisao_01_H16_topo_vinco_H15_H16_V30.png",
+   "bytes": 2396694,
+   "sha256": "6fcad7806880fc0ecdd3ca9c8deeb822e78097d8e00893bfc9bfae0d34de07d3",
+   "tamanho": [
+    2690,
+    3854
+   ],
+   "titulo": "DECISÃO Nº1 v9 — H16 topo/rampa+vinco: H15A/H16A mod × H15B/H16B forte GRANDE (titjob)",
+   "decisoes": [
+    "Decisão Lucas, NADA presumido/integrado: julgar H16 (mod comparação × forte grande) — aceitar como fundação titjob, seguir refinando topo/perfil, ou outra direção; ordem não é preferência. Registro da frente: Lucas 10:09/10:10 BRT 'segue refinando'/'quero o grande' — menor só em comprimento/projeção, volume grande preservado.",
+    "Avanço registrado forte: torpedo 1,126→1,072, largura260 249,8→258,9 mm, vinco_topo p95 58,61→39,61°, bico protrusão 13,8→15,3 mm, base disp 0,0, driver×manual max_local 0 nas 16 vistas; custo crease p95 25,31→26,87°.",
+    "Não fechou: perfil ainda lê alongado (massa horizontal longa), faixa de sombra/vinco transversal no meio do topo no 3/4, vinco sob o peito perto do tronco persiste; braço atrás do tronco + cunha body_010 seguem (frentes próprias/D2). Não lê 'todo redondo' ainda."
+   ]
+  },
+  {
+   "file": "sheets/folha_decisao_02_barriga_v6_wD_xD_wE_xE_DIAG_V30.png",
+   "bytes": 1629533,
+   "sha256": "438d62f70e36be98d75158665064d751acf472ec527b38c267e2b30c24d628fa",
+   "tamanho": [
+    2530,
+    3820
+   ],
+   "titulo": "DECISÃO Nº2 v9 — BARRIGA/UMBIGO v6: wD×xD (médio) × wE×xE (forte), vale + pontinho",
+   "decisoes": [
+    "Decisão Lucas, NENHUMA dose presumida/integrada: xD médio × xE forte × nenhuma/reautorar na malha reconstruída; D2 (casaco oculto) segue pendente e atravessa a leitura do vale.",
+    "Avanço registrado: pontinho claro do forte sumiu no zoom base/titjob (gap corpo−patch máx −0,046 mm, 0 vértices positivos; v5 wE +2,66 mm), oval enfraqueceu; fundo do vale 77,2→81,7 mm (xD), domo H14 disp 0,0 mm; max_local w×x belly 0,025/0,050, DIAG bellyside 0,254/0,291 perto do gate 0,30.",
+    "Não fechou: vale melhorou sem fechar (dobra underbust ainda o ponto mais escavado; ganho corpo-inteiro modesto; no normativo o casaco cobre e o perfil quase não muda, max_local 0,001); círculo fraco residual no close titjob; xE lê maior/mais escuro (herdado)."
+   ]
+  },
+  {
+   "file": "sheets/folha_decisao_03_maos_v13_v12_v13BC_o1_V30.png",
+   "bytes": 1158972,
+   "sha256": "9e5486899e343af94e1c6b62efa2609774e99c1719068d85802c3a469128dcb0",
+   "tamanho": [
+    2690,
+    3854
+   ],
+   "titulo": "DECISÃO Nº3 v9 — MÃOS v13 entalhe/faceta + orientação titjob o1: v12 × v13 manga B/C",
+   "decisoes": [
+    "Decisão Lucas, NADA presumido/integrado: manga B × C × nenhuma; orientação titjob o1 decurl35 (proposta da frente) × o0 × outra — sem transformar a escolha da frente em decisão. Rotação de mão o2/o3/o4 registrada como rejeitada pela frente (abre entalhe).",
+    "Avanço registrado: subdivisão auditada por aresta (1340 splits, 249 podas), normais p90 35,7→29,6°, diedral p90 40,5→29,0°, max_local 8/8 ≤1,7 (titjob o1 1,556); unhas pálidas leem em 3–4 dedos no zoom, garra virou mão relaxada. Custo: blow p99 1,373→1,445, arestas >1,5 12→58 (nenhuma >1,7).",
+    "Não fechou: entalhe base palma/polegar mais suave mas presente (seam >110° + aresta crítica 22,78 mm = topologia/peso da fonte), dedos distais finos/osseos, mãos dela nas laterais na titjob vs enroladas em contato no V30 (pose/contato, outra frente)."
+   ]
+  },
+  {
+   "file": "sheets/folha_decisao_04_boca_blow_v14_V13D_V14ACE_V30.png",
+   "bytes": 1797662,
+   "sha256": "f95f3154744b65366288dc8cf6bf52f20e2e3d47a9a0d83b3de7412efff4cf89",
+   "tamanho": [
+    3010,
+    3854
+   ],
+   "titulo": "DECISÃO Nº4 v9 — BOCA/BLOW v14 estabilizar extensão + âncora/anel: V13D × V14A/C/E × V30 t36–37",
+   "decisoes": [
+    "Decisão Lucas, NADA presumido/integrado: julgar V14A/C/E (âncora +28 encosta × +42 funde anel/boca no v30roll) e o próximo passo registrado pela frente (drift-comp sem perseguir y na antecipação + selo nos lábios da malha); dose de k/extensão e D2 seguem sem decidir.",
+    "Avanço registrado V14E: âncora y 344–437→493–541 mm, mismatch colo contato −93,5→−11,3 mm, servo retirada 80 saturado→34,6, max_local limite 74,1/61,7→39,5/30,5, contato preservado (perp 1,0, centerline 5,5, sucção 1,0, bloqueio fora sem saturar).",
+    "Não fechou: boca visual pequena/deslocada à direita da ponta (selo lê pelo anel autorado, não pelos lábios), haste fina/escura vs clara/grossa V30, roll ~20°, wide fixo perfil com haste quase ocluída, retirada sem a boca acompanhar visualmente, mismatch antecipação −71,2 mm e max_local antecipação 51,8/44,2."
+   ]
+  }
+ ],
+ "fontes": [
+  {
+   "path": "/home/hatch/workspace/rose-1.4.10/phase-2-2/reference_frames/hibana_code_arct_main/f_080.png",
+   "bytes": 452409,
+   "sha256": "d8b89d76e4b00a18963a95f2c4efeab16faa80337726de284ecf2ff2a00d211b"
+  },
+  {
+   "path": "/home/hatch/workspace/rose-1.4.10/phase-2-2/reference_frames/hibana_code_arct_main/f_083.png",
+   "bytes": 471543,
+   "sha256": "2374998f5fbcce7aa08f721078db7b46dc55f555c51e48486d8d23e985d919ff"
+  },
+  {
+   "path": "/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/reconstrucao-malha/helper-domo-h16-2026-12-14/renders/H15A_mod_underside_arco_titjob_chestfront_semroupa.png",
+   "bytes": 252223,
+   "sha256": "db19be1188777927da933ec6883e96d30adf93cca30d7d2b029e219f44f65469"
+  },
+  {
+   "path": "/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/reconstrucao-malha/helper-domo-h16-2026-12-14/renders/H15A_mod_underside_arco_titjob_chestsidewide_semroupa.png",
+   "bytes": 173188,
+   "sha256": "d228bfcf26d91fe1ea7d69d14f656fdc3bc8eb95aac4608085e30526bb70a35a"
+  },
+  {
+   "path": "/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/reconstrucao-malha/helper-domo-h16-2026-12-14/renders/H15A_mod_underside_arco_titjob_chesttq_semroupa.png",
+   "bytes": 271206,
+   "sha256": "fd22f0ef2022fa511dae9c06a17d1c6b16e6bb516ddee3af2652748d97c120c3"
+  },
+  {
+   "path": "/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/reconstrucao-malha/helper-domo-h16-2026-12-14/renders/H15B_forte_underside_arco_titjob_chestfront_semroupa.png",
+   "bytes": 255927,
+   "sha256": "676468e9272adc7a6d47b91eba6bb2e05b925e3ce7e9a5df3c28f6aa7422312b"
+  },
+  {
+   "path": "/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/reconstrucao-malha/helper-domo-h16-2026-12-14/renders/H15B_forte_underside_arco_titjob_chestsidewide_semroupa.png",
+   "bytes": 175146,
+   "sha256": "5abc8b68470acd9b9b957c20673e96e9c5e3408851005ff588eb5aec123e3ac6"
+  },
+  {
+   "path": "/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/reconstrucao-malha/helper-domo-h16-2026-12-14/renders/H15B_forte_underside_arco_titjob_chesttq_semroupa.png",
+   "bytes": 274761,
+   "sha256": "b694275a4564bc844fa03d756a3cfcdc5c86f679f77ddfac0ab8c22b05a00619"
+  },
+  {
+   "path": "/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/reconstrucao-malha/helper-domo-h16-2026-12-14/renders/H16A_mod_topo_vinco_titjob_chestfront_semroupa.png",
+   "bytes": 248542,
+   "sha256": "954c9d53b7b775c52ea412001201b524de67873c2268dfa64a17ee7f7f34a9fe"
+  },
+  {
+   "path": "/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/reconstrucao-malha/helper-domo-h16-2026-12-14/renders/H16A_mod_topo_vinco_titjob_chestsidewide_semroupa.png",
+   "bytes": 174817,
+   "sha256": "46bd32edd559bcc809df1fbad0245e9108cbe2cf59cd7dc299929ce256d49bfb"
+  },
+  {
+   "path": "/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/reconstrucao-malha/helper-domo-h16-2026-12-14/renders/H16A_mod_topo_vinco_titjob_chesttq_semroupa.png",
+   "bytes": 269948,
+   "sha256": "fd9d9dd32af1609fb93ddd69ae2582255e9e770f499b9ee0c80aa6a99dc77234"
+  },
+  {
+   "path": "/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/reconstrucao-malha/helper-domo-h16-2026-12-14/renders/H16B_forte_topo_vinco_titjob_chestfront_semroupa.png",
+   "bytes": 249470,
+   "sha256": "82d9b57d0312c65a12b93aa557b66dbb104b7d278c9772deb0e4a4d2a6e7fc0f"
+  },
+  {
+   "path": "/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/reconstrucao-malha/helper-domo-h16-2026-12-14/renders/H16B_forte_topo_vinco_titjob_chestsidewide_semroupa.png",
+   "bytes": 175676,
+   "sha256": "c499cd5bca19a0e74c6c5ea0fa71606bf71227a298976324b205ca060aa7acd7"
+  },
+  {
+   "path": "/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/reconstrucao-malha/helper-domo-h16-2026-12-14/renders/H16B_forte_topo_vinco_titjob_chesttq_semroupa.png",
+   "bytes": 272457,
+   "sha256": "fa90ced6adf22941fea5e766945bb3e3b5752ea75a33d55a1a80807933c8073c"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v6-2026-12-14/renders/diag_wD_base_bellyside.png",
+   "bytes": 184080,
+   "sha256": "b3ccd33764fd623fe6bca06759ca8173e1b247cf8ac6a0e49b7a0de2a90760b9"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v6-2026-12-14/renders/diag_wE_base_bellyside.png",
+   "bytes": 184821,
+   "sha256": "eb4b1cc67f5f0349dddec0e1a0f1817caef4bf3127325d2060d0a229860f6278"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v6-2026-12-14/renders/diag_xD_base_bellyside.png",
+   "bytes": 183782,
+   "sha256": "59215914c6207a57671a4549b8d2ab9b1fe538e0ae67b94482818bd853231a00"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v6-2026-12-14/renders/diag_xE_base_bellyside.png",
+   "bytes": 184079,
+   "sha256": "06026e666bfdee1e4208d662d32a9528a42573421a7fb7c08de18807593eea87"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v6-2026-12-14/renders/wD_base_belly.png",
+   "bytes": 182024,
+   "sha256": "0fce3d55c3b0fc6bb0800c8a44255d81182813d92b9a61df6ddbe2b4d077ad5e"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v6-2026-12-14/renders/wD_titjob_belly.png",
+   "bytes": 234655,
+   "sha256": "4de3bb2812e69f607da6922f5528c429df1cc461bb6cb0c238e875bcd6b2470d"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v6-2026-12-14/renders/wE_base_belly.png",
+   "bytes": 184658,
+   "sha256": "9067698078f3a7a3eb42575dc043387f536bace563f7734845fcabf6e33b578f"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v6-2026-12-14/renders/wE_titjob_belly.png",
+   "bytes": 236703,
+   "sha256": "726f7bdc02af47c1bfe0dd78d4e92f9ddcba52607f0f97b75ae5724fb9cfca71"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v6-2026-12-14/renders/xD_base_belly.png",
+   "bytes": 182417,
+   "sha256": "860fcefc3b9f5a9acd2f264aac20f37a486357adf7893118d08afa4d66e8770c"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v6-2026-12-14/renders/xD_titjob_belly.png",
+   "bytes": 259082,
+   "sha256": "05e1b3a248fa3ce39a8f117e7ad359b6c705f9617c84de3c287136975b637172"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v6-2026-12-14/renders/xE_base_belly.png",
+   "bytes": 185398,
+   "sha256": "de9760b9a6461e65ddf1eaebe6436f7876367a248fe3dfa94b2f68fc57729d3f"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v6-2026-12-14/renders/xE_titjob_belly.png",
+   "bytes": 261247,
+   "sha256": "5f0e88ae59aa41c3e264b9bb4c0bc6c8b9f0d0e0727317f3f72af0d2c7c185df"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/boca-blow-v14-2026-12-14/renders/antes_v13d/v13d_depois_v30roll_2_contato.png",
+   "bytes": 104649,
+   "sha256": "5606bef19d1acb9078eec6f934652c9970dc519ef44a21fa7d2121a198edd0d1"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/boca-blow-v14-2026-12-14/renders/antes_v13d/v13d_depois_wide_2_contato.png",
+   "bytes": 115972,
+   "sha256": "29da85090a6f13390b909dcb6b8c24e0d2d70e6150e6b778579e6eaec644a545"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/boca-blow-v14-2026-12-14/renders/v14a_depois_v30roll_2_contato.png",
+   "bytes": 105662,
+   "sha256": "ad9a0fc519f11df079c01c9e4f51f301173aa58d60d7e6fd8c9d91bb42e7935d"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/boca-blow-v14-2026-12-14/renders/v14c_depois_v30roll_2_contato.png",
+   "bytes": 102348,
+   "sha256": "7a4d036a637cb5b2fd0e0609e4079b34d15f9abaa6290b89662c928f0cd0e7c9"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/boca-blow-v14-2026-12-14/renders/v14e_depois_v30roll_1_antecipacao.png",
+   "bytes": 92182,
+   "sha256": "895b6b909801f069c4d7b12aa9b1017b22307195789a750860ece26f2d3604d0"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/boca-blow-v14-2026-12-14/renders/v14e_depois_v30roll_2_contato.png",
+   "bytes": 100082,
+   "sha256": "0b5c8a52e5b7391641e6e50e84923053515eab337ab296dac0e12d3259d9891c"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/boca-blow-v14-2026-12-14/renders/v14e_depois_v30roll_3_retirada_succao.png",
+   "bytes": 92666,
+   "sha256": "96bf16d4a85dbe8c3ded68d28a2425a7f879daec28a6362777c27b9f3906003e"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/boca-blow-v14-2026-12-14/renders/v14e_depois_v30roll_4_bloqueio.png",
+   "bytes": 97640,
+   "sha256": "f60411a414e8c6336d02479ff12d16622ed63818ae7ac05bc520e1568f985a87"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/boca-blow-v14-2026-12-14/renders/v14e_depois_v30roll_5_limite.png",
+   "bytes": 93032,
+   "sha256": "a07eb3f6583afb594911da77ff7b0ba157eace57361c9c61f7ef09b2b5d10578"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/boca-blow-v14-2026-12-14/renders/v14e_depois_wide_2_contato.png",
+   "bytes": 110786,
+   "sha256": "1033ffa6de4edc81013253a7cf245d845b15aad0d3306810eff639c8ca3e62ea"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/boca-blow-v14-2026-12-14/renders/v14e_depois_widefront_2_contato.png",
+   "bytes": 85036,
+   "sha256": "bef3463f33c4e55636baa2721869c99f1abef4ad71956f7313703b2fad51b37d"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/boca-blow-v14-2026-12-14/v30/v30_t36.5.png",
+   "bytes": 500659,
+   "sha256": "65a4031ea3a7bfa803279510c55c6360df3a8d11839006eb3b1b86a1aa5d9abe"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/maos-v13-2026-12-14/renders/base_v13mangaB_palmaL.png",
+   "bytes": 123068,
+   "sha256": "a561fc4c99b367caf9f33bd19138c79a8ddf0e259434e9e0f206ceafbed07333"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/maos-v13-2026-12-14/renders/base_v13mangaB_unhaL.png",
+   "bytes": 75094,
+   "sha256": "6bc3aa34af55c31c09e06ed32e13a11852cc8b0367c34fe013a1acefb68c7669"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/maos-v13-2026-12-14/renders/base_v13mangaC_palmaL.png",
+   "bytes": 124264,
+   "sha256": "cafaa6b82a5303ef96deaed4c306dcb29f895ab1252009c439144724ebf95f75"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/maos-v13-2026-12-14/renders/base_v13mangaC_unhaL.png",
+   "bytes": 76198,
+   "sha256": "049423cbe7b958ed1f1a8d24b561ea15f8ef3d1c8628645c78f48e2a1d5c6510"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/maos-v13-2026-12-14/renders/titjob_v13_o0_original_unhaL.png",
+   "bytes": 97656,
+   "sha256": "f60e683ae4206dccc67ef527db894370aed35844199ad14093f254c75089952e"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/maos-v13-2026-12-14/renders/titjob_v13_o1_decurl35_unhaL.png",
+   "bytes": 104935,
+   "sha256": "9fd8eeb1018f6046541f4b15a5808789dda0eaf60c8db61cc0f9b177e6731182"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/maos-v13-2026-12-14/renders/titjob_v13mangaC_unhaL.png",
+   "bytes": 105846,
+   "sha256": "5f65bc1e669ab6804f54dc34c47e68329aac317ea51b72afc0e694ea1590b7e1"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/maos-v13-2026-12-14/renders_antes_v12/base_v12mangaB_palmaL.png",
+   "bytes": 123234,
+   "sha256": "8be73687a71b2c5dbd6c8cc00d0a67be102db71d12797a591bfed1e265b02fd2"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/maos-v13-2026-12-14/renders_antes_v12/base_v12mangaB_unhaL.png",
+   "bytes": 73552,
+   "sha256": "b5027bbd5303785567d33dcbac1b192008c81258798163198e2190d4bb03a3aa"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/maos-v13-2026-12-14/renders_antes_v12/titjob_v12mangaB_unhaL.png",
+   "bytes": 97457,
+   "sha256": "2aff3d17db846ed09676a8989d5de835682952241622cd23840fc14e9ca7156f"
+  }
+ ],
+ "folhas_originais_proveniencia": [
+  {
+   "path": "/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/reconstrucao-malha/helper-domo-h16-2026-12-14/sheets/folha_h16_h15_h16_base_titjob_v30.png",
+   "bytes": 2080623,
+   "sha256": "69b156cb67076490f2e23d1be75efb9a2ac2d356506671f35807b1615a4d7d0c"
+  },
+  {
+   "path": "/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/reconstrucao-malha/helper-domo-h16-2026-12-14/sheets/folha_h16_driver_8poses.png",
+   "bytes": 1395264,
+   "sha256": "d0fcdeae0a6172cf3b7dfe2a3fbefd649d1a9bf8134f0ccbf53c462fa01d9d56"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v6-2026-12-14/sheets/folha_decisao_v6.png",
+   "bytes": 1739336,
+   "sha256": "aaab8a14b6659afbb565498c76f09da05311b2531a4c09e9fe7fca4ac1a7ccd8"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/barriga-umbigo-v6-2026-12-14/sheets/folha_zoom_umbigo_v6.png",
+   "bytes": 252448,
+   "sha256": "a3a3923a8412d147a3734ebfdc6a2fd1693d21fd95eaab80c618aefd81f0156f"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/maos-v13-2026-12-14/sheets/folha_principal_v12_v13.png",
+   "bytes": 1926874,
+   "sha256": "955ff231954e22abebab37d0f264c9c7e9179cd4630c2785fac72b04e1d4fc3c"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/maos-v13-2026-12-14/sheets/folha_orient_titjob.png",
+   "bytes": 2022959,
+   "sha256": "d148e9e93005555b8b93fb8da1cbf45452a8373431de85b232d99ef2a471be77"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/maos-v13-2026-12-14/sheets/v30_lado_a_lado.png",
+   "bytes": 988304,
+   "sha256": "9af1147127ebc7aa6cfe2702ee912ceabdc2b0775eeb620683b0463260622e23"
+  },
+  {
+   "path": "/home/hatch/workspace/scratch/boca-blow-v14-2026-12-14/sheets/folha_blow_v14_v30.png",
+   "bytes": 3569106,
+   "sha256": "84e4bf7cefcb2766191cd359773bda730bebcf065f0a202d1b12a65b1d3de1d7"
+  }
+ ],
+ "decisoes_mestre_v5_v6_L_v8_v9": [
+  {
+   "pacote": "pacote-decisao-v5-2026-12-14",
+   "folha": "sheets/folha_decisao_01_titjob_frontal_bico.png",
+   "titulo": "DECISÃO Nº1 — TITJOB FRONTAL / BICO (S) × V30 f080",
+   "sha256": "24a034b48264f0110858f036e8dd9c08b3cbe75451eaa52d7c45960506284018",
+   "tamanho": [
+    2317,
+    1488
+   ],
+   "decisoes": [
+    "S ndose 0,6 × 1,0 × 1,3 (1,0 é candidata da frente, NÃO decidida) e polegar dele cobrindo a aréola na 1,3.",
+    "Resíduo vs V30 em todas: peitos menores que o vídeo, bico blob sem protrusão lateral forte, peça escura/estreita vs rosa grande, coxas dominam o frontal.",
+    "rdose / thighslim / grip / volume seguem abertos; nada integrado."
+   ],
+   "verificacao_recortes_pacote": "73/73 identicos"
+  },
+  {
+   "pacote": "pacote-decisao-v5-2026-12-14",
+   "folha": "sheets/folha_decisao_01b_titjob_perfil_forca_H14.png",
+   "titulo": "DECISÃO Nº1b — TITJOB PERFIL / FORÇA H14 (peito GRANDE, menor só em comprimento)",
+   "sha256": "e5f42fba255f04cdee9b704ab8c96625df496da979e96d61d83553d43eded522",
+   "tamanho": [
+    2317,
+    1514
+   ],
+   "decisoes": [
+    "Força moderado × FORTE não decidida — peito grande/forte é o alvo; 'menor' só em comprimento/projeção p/ ler redondo de perfil, sem reduzir volume.",
+    "Perfil titjob ainda alongado: seguir refinando (frente H15) sem despremer o estático; repouso com física derrubando = camada 0.2 sobre a forma (Lucas 09:48).",
+    "Braço atrás do tronco + cunha do casaco persistem (D2, folha 02)."
+   ],
+   "verificacao_recortes_pacote": "73/73 identicos"
+  },
+  {
+   "pacote": "pacote-decisao-v5-2026-12-14",
+   "folha": "sheets/folha_decisao_01c_titjob_maos_bracos.png",
+   "titulo": "DECISÃO Nº1c — TITJOB MÃOS/BRAÇOS DELA v3 × V30 f080/f083",
+   "sha256": "33c3abd1a13c354366bff09a61e9f39f45ddb0f9dd8de632c0ff2f072e62d1c8",
+   "tamanho": [
+    2317,
+    1534
+   ],
+   "decisoes": [
+    "OH × OJ não decididas (quase idênticas) — nenhuma presumida.",
+    "Não igual ao V30: palmas laterais em garra na base/bolas vs planas empilhadas; índice L/mindinhos sem contato; mãos dele nós escuros sobre os peitos (frente própria).",
+    "ATUALIZAÇÃO v9: mãos v13 (folha v9 03) — subdivisão auditada + o1 decurl35 proposta da frente; manga B×C e orientação seguem sem decidir; mãos nas laterais vs contato V30 segue pose/contato."
+   ],
+   "verificacao_recortes_pacote": "73/73 identicos",
+   "atualizacao_v9": "ATUALIZAÇÃO v9: mãos v13 (folha v9 03) — subdivisão auditada + o1 decurl35 proposta da frente; manga B×C e orientação seguem sem decidir; mãos nas laterais vs contato V30 segue pose/contato."
+  },
+  {
+   "pacote": "pacote-decisao-v5-2026-12-14",
+   "folha": "sheets/folha_decisao_01d_titjob_cap_tK_DIAG.png",
+   "titulo": "DECISÃO Nº1d — CAP/BICO tK (DIAG separado, NÃO é validação normativa)",
+   "sha256": "a442c007dbb4879d3c415c6189a5578c97b72a5c02e63922888826fd7d7241da",
+   "tamanho": [
+    2317,
+    1480
+   ],
+   "decisoes": [
+    "Cor/nub não decididos (mancha menor/mais escura que o V30, nub claro demais); método cap base: split por pose/morph é decisão de método, não de dose.",
+    "Dress vestido: bico fura em todas as doses tK — folga local no nub + casca, não dose global (folha original tK). tK72 fora desta folha, na original."
+   ],
+   "verificacao_recortes_pacote": "73/73 identicos"
+  },
+  {
+   "pacote": "pacote-decisao-v5-2026-12-14",
+   "folha": "sheets/folha_decisao_02_D2_casaco_normativo_vs_DIAG.png",
+   "titulo": "DECISÃO Nº2 — D2 / CASACO body_010: NORMATIVO × DIAG (mesma pose, perfil base)",
+   "sha256": "caf78262276bee726e8c4a4adb4ea5c89f293fbd8f5a9fe4ae023936c183325c",
+   "tamanho": [
+    2317,
+    2132
+   ],
+   "decisoes": [
+    "D2 NÃO decidida: body_010 oculto vira validação sem-roupa completa OU normativo (casaco visível) segue oficial — atravessa todas as coletas.",
+    "Enquanto D2 não decide: hide normativo somente dress_001*+panties_001*, nunca body_010* normativo; DIAG sempre separado/rotulado.",
+    "Barriga wD × wE × nenhuma/reautorar na malha reconstruída também aberta (não presumir pela folha DIAG).",
+    "ATUALIZAÇÃO v9: barriga v6 xD/xE (folha v9 02) entra no lugar de wD/wE como variantes vivas (pontinho resolvido, vale melhorou sem fechar); D2 segue NÃO decidida."
+   ],
+   "verificacao_recortes_pacote": "73/73 identicos",
+   "atualizacao_v9": "ATUALIZAÇÃO v9: barriga v6 xD/xE (folha v9 02) entra no lugar de wD/wE como variantes vivas (pontinho resolvido, vale melhorou sem fechar); D2 segue NÃO decidida."
+  },
+  {
+   "pacote": "pacote-decisao-v5-2026-12-14",
+   "folha": "sheets/folha_decisao_02b_D2_amazon_oclusao.png",
+   "titulo": "DECISÃO Nº2b — D2 / AMAZON: OCLUSÃO DO CASACO NOS DOIS LADOS",
+   "sha256": "6fdd2e8febad97f15d412d3128edc271faec46e37065339e9a621584e865b8bb",
+   "tamanho": [
+    2317,
+    1457
+   ],
+   "decisoes": [
+    "D2 segue a decisão-mãe (folha 02); janela visível rear amazon tem teto medido de 66 px — cap v11b × v11c × v10d não decidido.",
+    "Ela TEM desenho externo modelado na pelve (rearlow/below leem); canal interno 0 faces é trabalho futuro, pré-requisito do raio-X."
+   ],
+   "verificacao_recortes_pacote": "73/73 identicos"
+  },
+  {
+   "pacote": "pacote-decisao-v5-2026-12-14",
+   "folha": "sheets/folha_decisao_03_blow_selo_v30.png",
+   "titulo": "DECISÃO Nº3 — BLOW/BOCA v13 × V30 t36–37 (selo não abraça a boca)",
+   "sha256": "7aee6e5d87b3122ca5780de512fc2c70bffdbadfc2753aaa8fce75a04d207c1d",
+   "tamanho": [
+    2317,
+    1966
+   ],
+   "decisoes": [
+    "Não fecha: selo/anel abaixo da boca, roll de quadro ~20°, wide volta a perfil com haste ocluída. Pitch rígido não repetir (V13C descartada, folha original).",
+    "Próximo passo da frente (não dose nova): estabilizar cabeça estendida + recalibrar âncora/anel no quadro desacoplado. Dose/D2 não decididas.",
+    "ATUALIZAÇÃO v9: blow v14 (folha v9 04) — extensão estabilizada, anel/ponta na boca no v30roll (âncora +42), wide fixo ainda perfil/ocluído; dose k/extensão e D2 seguem sem decidir."
+   ],
+   "verificacao_recortes_pacote": "73/73 identicos",
+   "atualizacao_v9": "ATUALIZAÇÃO v9: blow v14 (folha v9 04) — extensão estabilizada, anel/ponta na boca no v30roll (âncora +42), wide fixo ainda perfil/ocluído; dose k/extensão e D2 seguem sem decidir."
+  },
+  {
+   "pacote": "pacote-decisao-v6-2026-12-14",
+   "folha": "sheets/folha_decisao_01_H15_forte_grande_x_H14_x_V30.png",
+   "titulo": "DECISÃO Nº1 — H15 FORTE GRANDE × H14 × V30 f080/f083 (perfil SEM equivalente)",
+   "sha256": "65b8cc9324fbf400f6d496a588e5cc5c70706814f4a18368d1451cfbc7002612",
+   "tamanho": [
+    2317,
+    2561
+   ],
+   "decisoes": [
+    "Julgar H15B forte GRANDE: underside/perfil em arco contínuo (torpedo 1,178→1,126, largura frontal 245,6→249,8 mm) mantendo volume grande — aprovar como fundação titjob ou seguir refinando o perfil sem reduzir volume (nenhuma dose presumida/integrada).",
+    "Resíduo honesto H15: perfil ainda alongado (topo em rampa longa), vinco sob o peito, cap frontal um pouco mais plano; braço atrás do tronco + cunha do casaco persistem (frentes próprias/D2).",
+    "Repouso com física derrubando os seios = camada posterior sobre a forma (Lucas 09:48), não despremer o estático. max_local: base 0/2-3px ruído, driver×manual 0 nas 16 vistas.",
+    "ATUALIZAÇÃO v8 (Lucas): direção H15 APROVADA; prioridade de render passa às outras frentes. Sem presumir dose final/integração/fechamento do 0.1; resíduo acima segue registrado e o alvo continua peito GRANDE (menor só em comprimento/projeção).",
+    "ATUALIZAÇÃO v9: H16 topo/rampa+vinco entregue (folha v9 01) — torpedo forte 1,126→1,072, base disp 0,0; perfil ainda alongado + faixa/vinco registrados. Julgamento H16 pendente, nada presumido/integrado; H15 direção aprovada segue valendo como registro."
+   ],
+   "verificacao_recortes_pacote": "51/51 identicos",
+   "atualizacao_v8": "H15 direcao aprovada; prioridade render outras frentes; dose/integracao/0.1 nao presumidos",
+   "atualizacao_v9": "ATUALIZAÇÃO v9: H16 topo/rampa+vinco entregue (folha v9 01) — torpedo forte 1,126→1,072, base disp 0,0; perfil ainda alongado + faixa/vinco registrados. Julgamento H16 pendente, nada presumido/integrado; H15 direção aprovada segue valendo como registro."
+  },
+  {
+   "pacote": "pacote-decisao-v6-2026-12-14",
+   "folha": "sheets/folha_decisao_02_peca_v10_avanco_curl_x_lat_ax.png",
+   "titulo": "DECISÃO Nº2 — PEÇA v10: avanço+15 curl100 × lat/ax1,0+avanço+15 (DIAG separado)",
+   "sha256": "b3e1c8cb849dbb320a8147b344cb26ac33217e4114bd65ffd3eba9aa35e04e73",
+   "tamanho": [
+    2690,
+    2180
+   ],
+   "decisoes": [
+    "Peça v10 NÃO decidida: avanço+15×curl100 paga axial além da âncora e curl é dobra de compensação (não canal autorado); lat/ax1,0+avanço+15 paga male/cabeça. Nenhuma dose presumida/integrada.",
+    "Amazon A/B/C segue pagando um dos preços (axial/curl/male) — julgar junto. Ponta ass ACTUAL +22 = centro do sulco, não penetração (métrica pseudo antiga corrigida)."
+   ],
+   "verificacao_recortes_pacote": "51/51 identicos"
+  },
+  {
+   "pacote": "pacote-decisao-v6-2026-12-14",
+   "folha": "sheets/folha_decisao_03_fluido_v22_x_v22a.png",
+   "titulo": "DECISÃO Nº3 — FLUIDO v22 × v22a (DIAG, SEM equivalente direto V30)",
+   "sha256": "f382bdb7fefdd5f6915471db44b2ca4b2552d2b6f3b9078fe04d6b5ee840363b",
+   "tamanho": [
+    2317,
+    1820
+   ],
+   "decisoes": [
+    "Fluido v22 × v22a NÃO decidido: v22 branco perto do meio com banding menor nas 3 ROIs; v22a meio exato com banding pior (parâmetros registrados). Nenhuma dose presumida/integrada.",
+    "Resíduo nas duas: bojo sombreado vs massa chapada V30, banding da ponta persiste. Gramática: oral jato aéreo, traseira sempre depositado, sem reação ao fluido."
+   ],
+   "verificacao_recortes_pacote": "51/51 identicos"
+  },
+  {
+   "pacote": "pacote-decisao-v6-2026-12-14",
+   "folha": "sheets/folha_decisao_04_cabelo_depois14_14e_x_14f.png",
+   "titulo": "DECISÃO Nº4 — CABELO depois14: 14e × 14f (DIAG body_010 mantido)",
+   "sha256": "48c592e2f60ce774762e2c25c535d158eda98c9e38bf777e235b20303459c47f",
+   "tamanho": [
+    2317,
+    1408
+   ],
+   "decisoes": [
+    "Cabelo 14e × 14f direção/dose NÃO decididas (quase indistinguíveis) e próximo passo aberto: cap/cor/comprimento lateral. Nenhuma dose presumida/integrada.",
+    "Não fechou: cap capacete branco/cinza com remendos/costuras, laterais curtas em laje até a mandíbula vs longas onduladas até o peito no V30, placas empilhadas. max_local cabelo ≤1,352; cap herdado 6,480 sem afrouxar portão."
+   ],
+   "verificacao_recortes_pacote": "51/51 identicos"
+  },
+  {
+   "pacote": "pacote-decisao-v6-2026-12-14",
+   "folha": "sheets/folha_decisao_05_cameras_canonicas_adocao.png",
+   "titulo": "DECISÃO Nº5 — ADOÇÃO CÂMERAS CANÔNICAS nas próximas folhas (infra, não corpo)",
+   "sha256": "ba824645ce77fd2bab63a0dfa7285c953dac9286ad6f972e6fe4a550f9458dde",
+   "tamanho": [
+    2317,
+    2099
+   ],
+   "decisoes": [
+    "Adoção NÃO presumida nesta folha: próximas folhas H15/R/S/pacote nas canônicas (CHECKLIST_ADOCAO.md) — acrescentar frontal_fit2+close_frontal+close_perfil onde as vistas são herdadas (folha H15 usa chestfront/chesttq/chestsidewide 0,95 m, não o trio close_*).",
+    "Crop de câmera não é quebra de malha (H13 provado); espelhos amazon só diagnóstico rotulado. Métricas bordas/cap/max_local e hashes em cada folha nova."
+   ],
+   "verificacao_recortes_pacote": "51/51 identicos"
+  },
+  {
+   "pacote": "pacote-decisao-v7-2026-12-14 (rosto L)",
+   "folha": "sheets/folha_decisao_01_rostoL_base_K80_K95_nariz.png",
+   "titulo": "DECISÃO ROSTO L Nº1 — BASE: K80/K95 × nariz 0,40/0,60/0,80 (SEM equivalente V30)",
+   "sha256": "5e6490e26730c3570f6024587e45e0b9153ae9b16e6fb2194711d18f8ee92e76",
+   "tamanho": [
+    2317,
+    2676
+   ],
+   "decisoes": [
+    "Base frontal: nariz p5 mod 202,7/210,3/216,7 (0,40/0,60/0,80) idêntico K80×K95; bochecha std/blush idênticos entre doses de nariz (K80 6,8/57,3; K95 6,8–6,9/56,9) — frontal não achatou em nenhuma das 12.",
+    "Decisão Lucas, NENHUMA presumida/integrada: bochecha K80 (resíduo fraco da diagonal, +0,4 de blush frontal) × K95 (diagonal de perfil apagada); nariz 0,40 (hint/narinas marcados) × 0,60 (hint suave) × 0,80 (quase some, sombra leve); base moderada × forte (quase não muda nariz/bochecha — diferença no resto do rosto).",
+    "Separação provada na L: máscaras nariz/bochecha disjuntas (produto máx. 0,0), max_local 1,000/1,000 vs H/K/J (zero geometria), olho 20,26 mm / lábio 9,76 mm nas 12, íris ciano −0,6%…+0,3% vs E12. Fora do escopo: cabelo espetado, casaco body_010*, pontinha do lábio no perfil."
+   ],
+   "verificacao_recortes_pacote": "73/73 identicos"
+  },
+  {
+   "pacote": "pacote-decisao-v7-2026-12-14 (rosto L)",
+   "folha": "sheets/folha_decisao_02_rostoL_cum_K80_K95_nariz.png",
+   "titulo": "DECISÃO ROSTO L Nº2 — CUM: K80/K95 × nariz 0,40/0,60/0,80 (SEM equivalente V30)",
+   "sha256": "947c3748bd9f63b79080212a1496afc70f4294e68383dcfb4265ecb06f8db925",
+   "tamanho": [
+    2317,
+    2676
+   ],
+   "decisoes": [
+    "Cum perfil (triângulo p25 mod): K80 183,0/183,7/184,0 × K95 184,0/185,7/186,0 p/ nariz 0,40/0,60/0,80 — degrau K80→K95 em toda dose, diagonal não reabre; caixa inclui o nariz (ler dentro da mesma dose). Nariz p5 frontal cum 179,7/184,0/189,0. Cum aprovado não regrediu em nenhuma das 12.",
+    "Decisão Lucas, NENHUMA presumida/integrada: bochecha K80 (resíduo fraco da diagonal, +0,4 de blush frontal) × K95 (diagonal de perfil apagada); nariz 0,40 (hint/narinas marcados) × 0,60 (hint suave) × 0,80 (quase some, sombra leve); base moderada × forte (quase não muda nariz/bochecha — diferença no resto do rosto).",
+    "Separação provada na L: máscaras nariz/bochecha disjuntas (produto máx. 0,0), max_local 1,000/1,000 vs H/K/J (zero geometria), olho 20,26 mm / lábio 9,76 mm nas 12, íris ciano −0,6%…+0,3% vs E12. Fora do escopo: cabelo espetado, casaco body_010*, pontinha do lábio no perfil."
+   ],
+   "verificacao_recortes_pacote": "73/73 identicos"
+  },
+  {
+   "pacote": "pacote-decisao-v7-2026-12-14 (rosto L)",
+   "folha": "sheets/folha_decisao_03_rostoL_blow_K80_K95_nariz_V30f040.png",
+   "titulo": "DECISÃO ROSTO L Nº3 — BLOW: K80/K95 × nariz 0,40/0,60/0,80 × V30 f_040 (sem equiv. direto)",
+   "sha256": "ddac60f92986ecc56972b1b46064a9a6329201cf7c8c486a636d5a403cd02ef1",
+   "tamanho": [
+    2317,
+    2923
+   ],
+   "decisoes": [
+    "Blow frontal: nariz p5 mod 168,0/171,3/174,3 (0,40/0,60/0,80), idêntico K80×K95; nenhuma combinação nova cria artefato de filtrum/lábio/olho. V30 f_040 não decide dose: enquadramento difere e a boca está oclusa — comparação só de proporção/tom/cabelo/sombra.",
+    "Decisão Lucas, NENHUMA presumida/integrada: bochecha K80 (resíduo fraco da diagonal, +0,4 de blush frontal) × K95 (diagonal de perfil apagada); nariz 0,40 (hint/narinas marcados) × 0,60 (hint suave) × 0,80 (quase some, sombra leve); base moderada × forte (quase não muda nariz/bochecha — diferença no resto do rosto).",
+    "Separação provada na L: máscaras nariz/bochecha disjuntas (produto máx. 0,0), max_local 1,000/1,000 vs H/K/J (zero geometria), olho 20,26 mm / lábio 9,76 mm nas 12, íris ciano −0,6%…+0,3% vs E12. Fora do escopo: cabelo espetado, casaco body_010*, pontinha do lábio no perfil."
+   ],
+   "verificacao_recortes_pacote": "73/73 identicos"
+  },
+  {
+   "pacote": "pacote-decisao-v8-2026-12-14",
+   "folha": "sheets/folha_decisao_01_cabelo_depois15_14f_15abcde_V30.png",
+   "titulo": "DECISÃO Nº1 v8 — CABELO depois15: 14f × 15a/15b/15c/15d/15e (DIAG rotulado; V30 sem equiv. direto)",
+   "sha256": "e7c8bfd66672d8b10c8f10467a03d7d34ec1e769585e5eeb9549dd4f031eb6e8",
+   "tamanho": [
+    3054,
+    3340
+   ],
+   "decisoes": [
+    "Decisão Lucas, NENHUMA dose presumida/integrada: 15a suave × 15b média × 15c forte × 15d (15b+cap inflado 2,5 mm) × 15e (15b cel liso) × nenhuma/seguir refinando — ordem não é preferência.",
+    "Avanço registrado vs 14f: cor lilás em todas as poses (capacete branco acabou), laterais até o peito, vãos pretos atrás da mandíbula sumiram (véu), franja sweep preservada; cap max_local 6,480→1,042–1,048 (edges >1,5 = 0), cabelo total pior 1,248 (15c).",
+    "Não fechou: cap ainda capacete com costuras/remendos laterais (15e suaviza o listrado, não apaga a costura), véu lê laje lilás lisa atrás da bochecha, onda sutil vs V30 mais ondulado/cheio, fios finos atrás sobre o casaco; 15d≈15b no rosto. Canal azul satura no close — cor julgada também por amazon/cum."
+   ],
+   "verificacao_recortes_pacote": "65/65 identicos"
+  },
+  {
+   "pacote": "pacote-decisao-v8-2026-12-14",
+   "folha": "sheets/folha_decisao_02_saia_v4_v3b_v4abcd_V30.png",
+   "titulo": "DECISÃO Nº2 v8 — SAIA v4: v3b × v4a/v4b/v4c/v4d (negativo visual; câmeras hip melhoraram)",
+   "sha256": "264b6879054b23955ef99a5c3900ad9d2d6cb8fa3a0ff79aeb569fefcc240954",
+   "tamanho": [
+    3752,
+    4642
+   ],
+   "decisoes": [
+    "NÃO decidida nenhuma variante: weld v4a / bridge v4b / bridge+wdiff v4c / bridge frontal v4d não fecharam o buraco central (membrana/farpa; diedro p90 12,98→13,5–14,3; max_local com saia saturado 0,839 ride/boner hip_side) — registrado como negativo de método, sem recomendar dose.",
+    "Causa provada: componentes dress desconectados + skinning sem corretivo ride (corr_hip_flex_ride delta zero); separação posada de dezenas de mm via pesos. Próximo passo registrado pela frente (não feito, não presumido aqui): corretivo autorado posado e/ou pesos do painel central seguindo as duas coxas — não mais ponte no bind.",
+    "Câmeras hip melhoraram (base útil; amazon white_frac hip_side 0,646→0,496, saiu do whiteout total mas saia branca ainda domina) — ganho de câmera não é ganho de saia. D2 segue aberta."
+   ],
+   "verificacao_recortes_pacote": "65/65 identicos"
+  },
+  {
+   "pacote": "pacote-decisao-v8-2026-12-14",
+   "folha": "sheets/folha_decisao_03_panties_v7_NEGATIVO_ass_DIAG_V30.png",
+   "titulo": "DECISÃO Nº3 v8 — PANTIES/PELE v7 NEGATIVO: ass antes/v6/v7a–f (não fecha no normativo)",
+   "sha256": "a14020286cbce7da792a26b896cbcea2e443f05e53cbdf127b6c24dcdabc198e",
+   "tamanho": [
+    3010,
+    5558
+   ],
+   "decisoes": [
+    "VEREDITO NEGATIVO registrado, nenhuma dose presumida/integrada: não lê duas massas/fenda no normativo em A–F; below cria abas/estrela pontuda + amassado, pior que o cone liso antes/v6 no olho; com roupa panties/dress rasgam (complemento, cloth intocado). Avanço parcial só no DIAG pele.",
+    "Causa provada: divergência de skinning/escala na ass (sulco posado domo−centro −228 mm invertido; domos a 366 mm vs 230 mm na base); transplante v7 leva o sulco a +5,8 (B) / +39,1 mm (C/F) mas destrói dobra inferior/lateral; máscara estreita piora edge stretch p95 (4,32); subdivisão custa regressão titjob/base mesmo t=0.",
+    "Registrado pela frente (não presumido aqui): gargalo é fundação pose/pesos — corretivo autorado posado (Blender, dobra/coxa/casaco juntos) ou conserto de pesos/escala, coordenado com nádegas/costura e casaco, antes de cloth; não empilhar v7 com patch de costura. D2 segue aberta."
+   ],
+   "verificacao_recortes_pacote": "65/65 identicos"
+  },
+  {
+   "pacote": "pacote-decisao-v8-2026-12-14",
+   "folha": "sheets/folha_decisao_04_questionario_v9_Q16_Q18_H15.png",
+   "titulo": "DECISÃO Nº4 v8 — QUESTIONÁRIO v9 Q16–Q18 + H15 direção aprovada (prioridade render: outras frentes)",
+   "sha256": "091e898ab296b3218ef068036bff3cd1a055bea1e021b0a3983bda7f7105c805",
+   "tamanho": [
+    2464,
+    3978
+   ],
+   "decisoes": [
+    "Q16 bdose 0,6/1,0/1,4/nenhuma · Q17a npdose 0,6/1,0/1,4/nenhuma · Q17b thdose 0/1/nenhuma · Q18a squeeze 0/0,75/1,0/nenhuma · Q18b caminho estático × camada física posterior × outro × adiar — TODAS abertas, nenhuma presumida; Q17 depende de Q16 (np/th autorados sobre bd1); equivalência V30 parcial/sem equivalente por pergunta.",
+    "H15: direção APROVADA por Lucas e prioridade de render passa às outras frentes (atualização v8 do item H15 do mestre v6). Isto NÃO presume dose final, integração nem fechamento do 0.1 — resíduo H15 registrado segue (perfil ainda alongado, vinco sob o peito, cap frontal mais plano; braço/cunha frentes próprias/D2) e peito GRANDE segue o alvo (menor só em comprimento/projeção).",
+    "Q16–Q18 são bases/frentes diferentes do H15 e entre si (T × squeeze v22) — não é um corpo único integrado; respostas parciais/fora de ordem valem."
+   ],
+   "verificacao_recortes_pacote": "65/65 identicos"
+  },
+  {
+   "pacote": "pacote-decisao-v9-2026-12-14",
+   "folha": "sheets/folha_decisao_01_H16_topo_vinco_H15_H16_V30.png",
+   "titulo": "DECISÃO Nº1 v9 — H16 topo/rampa+vinco: H15A/H16A mod × H15B/H16B forte GRANDE (titjob)",
+   "sha256": "6fcad7806880fc0ecdd3ca9c8deeb822e78097d8e00893bfc9bfae0d34de07d3",
+   "tamanho": [
+    2690,
+    3854
+   ],
+   "decisoes": [
+    "Decisão Lucas, NADA presumido/integrado: julgar H16 (mod comparação × forte grande) — aceitar como fundação titjob, seguir refinando topo/perfil, ou outra direção; ordem não é preferência. Registro da frente: Lucas 10:09/10:10 BRT 'segue refinando'/'quero o grande' — menor só em comprimento/projeção, volume grande preservado.",
+    "Avanço registrado forte: torpedo 1,126→1,072, largura260 249,8→258,9 mm, vinco_topo p95 58,61→39,61°, bico protrusão 13,8→15,3 mm, base disp 0,0, driver×manual max_local 0 nas 16 vistas; custo crease p95 25,31→26,87°.",
+    "Não fechou: perfil ainda lê alongado (massa horizontal longa), faixa de sombra/vinco transversal no meio do topo no 3/4, vinco sob o peito perto do tronco persiste; braço atrás do tronco + cunha body_010 seguem (frentes próprias/D2). Não lê 'todo redondo' ainda."
+   ],
+   "verificacao_recortes_pacote": "50/50 identicos"
+  },
+  {
+   "pacote": "pacote-decisao-v9-2026-12-14",
+   "folha": "sheets/folha_decisao_02_barriga_v6_wD_xD_wE_xE_DIAG_V30.png",
+   "titulo": "DECISÃO Nº2 v9 — BARRIGA/UMBIGO v6: wD×xD (médio) × wE×xE (forte), vale + pontinho",
+   "sha256": "438d62f70e36be98d75158665064d751acf472ec527b38c267e2b30c24d628fa",
+   "tamanho": [
+    2530,
+    3820
+   ],
+   "decisoes": [
+    "Decisão Lucas, NENHUMA dose presumida/integrada: xD médio × xE forte × nenhuma/reautorar na malha reconstruída; D2 (casaco oculto) segue pendente e atravessa a leitura do vale.",
+    "Avanço registrado: pontinho claro do forte sumiu no zoom base/titjob (gap corpo−patch máx −0,046 mm, 0 vértices positivos; v5 wE +2,66 mm), oval enfraqueceu; fundo do vale 77,2→81,7 mm (xD), domo H14 disp 0,0 mm; max_local w×x belly 0,025/0,050, DIAG bellyside 0,254/0,291 perto do gate 0,30.",
+    "Não fechou: vale melhorou sem fechar (dobra underbust ainda o ponto mais escavado; ganho corpo-inteiro modesto; no normativo o casaco cobre e o perfil quase não muda, max_local 0,001); círculo fraco residual no close titjob; xE lê maior/mais escuro (herdado)."
+   ],
+   "verificacao_recortes_pacote": "50/50 identicos"
+  },
+  {
+   "pacote": "pacote-decisao-v9-2026-12-14",
+   "folha": "sheets/folha_decisao_03_maos_v13_v12_v13BC_o1_V30.png",
+   "titulo": "DECISÃO Nº3 v9 — MÃOS v13 entalhe/faceta + orientação titjob o1: v12 × v13 manga B/C",
+   "sha256": "9e5486899e343af94e1c6b62efa2609774e99c1719068d85802c3a469128dcb0",
+   "tamanho": [
+    2690,
+    3854
+   ],
+   "decisoes": [
+    "Decisão Lucas, NADA presumido/integrado: manga B × C × nenhuma; orientação titjob o1 decurl35 (proposta da frente) × o0 × outra — sem transformar a escolha da frente em decisão. Rotação de mão o2/o3/o4 registrada como rejeitada pela frente (abre entalhe).",
+    "Avanço registrado: subdivisão auditada por aresta (1340 splits, 249 podas), normais p90 35,7→29,6°, diedral p90 40,5→29,0°, max_local 8/8 ≤1,7 (titjob o1 1,556); unhas pálidas leem em 3–4 dedos no zoom, garra virou mão relaxada. Custo: blow p99 1,373→1,445, arestas >1,5 12→58 (nenhuma >1,7).",
+    "Não fechou: entalhe base palma/polegar mais suave mas presente (seam >110° + aresta crítica 22,78 mm = topologia/peso da fonte), dedos distais finos/osseos, mãos dela nas laterais na titjob vs enroladas em contato no V30 (pose/contato, outra frente)."
+   ],
+   "verificacao_recortes_pacote": "50/50 identicos"
+  },
+  {
+   "pacote": "pacote-decisao-v9-2026-12-14",
+   "folha": "sheets/folha_decisao_04_boca_blow_v14_V13D_V14ACE_V30.png",
+   "titulo": "DECISÃO Nº4 v9 — BOCA/BLOW v14 estabilizar extensão + âncora/anel: V13D × V14A/C/E × V30 t36–37",
+   "sha256": "f95f3154744b65366288dc8cf6bf52f20e2e3d47a9a0d83b3de7412efff4cf89",
+   "tamanho": [
+    3010,
+    3854
+   ],
+   "decisoes": [
+    "Decisão Lucas, NADA presumido/integrado: julgar V14A/C/E (âncora +28 encosta × +42 funde anel/boca no v30roll) e o próximo passo registrado pela frente (drift-comp sem perseguir y na antecipação + selo nos lábios da malha); dose de k/extensão e D2 seguem sem decidir.",
+    "Avanço registrado V14E: âncora y 344–437→493–541 mm, mismatch colo contato −93,5→−11,3 mm, servo retirada 80 saturado→34,6, max_local limite 74,1/61,7→39,5/30,5, contato preservado (perp 1,0, centerline 5,5, sucção 1,0, bloqueio fora sem saturar).",
+    "Não fechou: boca visual pequena/deslocada à direita da ponta (selo lê pelo anel autorado, não pelos lábios), haste fina/escura vs clara/grossa V30, roll ~20°, wide fixo perfil com haste quase ocluída, retirada sem a boca acompanhar visualmente, mismatch antecipação −71,2 mm e max_local antecipação 51,8/44,2."
+   ],
+   "verificacao_recortes_pacote": "50/50 identicos"
+  }
+ ],
+ "recortes": [
+  {
+   "folha": "folha_decisao_01_H16_topo_vinco_H15_H16_V30.png",
+   "rotulo": "H15A mod antes titjob chestfront",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/reconstrucao-malha/helper-domo-h16-2026-12-14/renders/H15A_mod_underside_arco_titjob_chestfront_semroupa.png",
+   "box": [
+    40,
+    60,
+    680,
+    780
+   ],
+   "destino": [
+    32,
+    280
+   ],
+   "tamanho": [
+    640,
+    720
+   ],
+   "sha256_pixels": "6053c279b4eea82a811ba4ad984ddab1f5159fb5775c6c317050375181101ef3"
+  },
+  {
+   "folha": "folha_decisao_01_H16_topo_vinco_H15_H16_V30.png",
+   "rotulo": "H16A mod (comparação) titjob chestfront",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/reconstrucao-malha/helper-domo-h16-2026-12-14/renders/H16A_mod_topo_vinco_titjob_chestfront_semroupa.png",
+   "box": [
+    40,
+    60,
+    680,
+    780
+   ],
+   "destino": [
+    694,
+    280
+   ],
+   "tamanho": [
+    640,
+    720
+   ],
+   "sha256_pixels": "c65db2ee12cd63726eb3419ec7200940f33267f52dd01ffd71b0b3d79af649d3"
+  },
+  {
+   "folha": "folha_decisao_01_H16_topo_vinco_H15_H16_V30.png",
+   "rotulo": "H15B forte antes titjob chestfront",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/reconstrucao-malha/helper-domo-h16-2026-12-14/renders/H15B_forte_underside_arco_titjob_chestfront_semroupa.png",
+   "box": [
+    40,
+    60,
+    680,
+    780
+   ],
+   "destino": [
+    1356,
+    280
+   ],
+   "tamanho": [
+    640,
+    720
+   ],
+   "sha256_pixels": "630ec74ebf12bc7198af43deb6f04efbf9fd7e43ae83eb9142a4ffc4797e028e"
+  },
+  {
+   "folha": "folha_decisao_01_H16_topo_vinco_H15_H16_V30.png",
+   "rotulo": "H16B forte GRANDE titjob chestfront",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/reconstrucao-malha/helper-domo-h16-2026-12-14/renders/H16B_forte_topo_vinco_titjob_chestfront_semroupa.png",
+   "box": [
+    40,
+    60,
+    680,
+    780
+   ],
+   "destino": [
+    2018,
+    280
+   ],
+   "tamanho": [
+    640,
+    720
+   ],
+   "sha256_pixels": "8332fd78fb69d49a108d6c2bde4a08c583a0c5fd3ab38a8a7ca86397f0851452"
+  },
+  {
+   "folha": "folha_decisao_01_H16_topo_vinco_H15_H16_V30.png",
+   "rotulo": "H15A mod antes titjob chesttq",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/reconstrucao-malha/helper-domo-h16-2026-12-14/renders/H15A_mod_underside_arco_titjob_chesttq_semroupa.png",
+   "box": [
+    40,
+    60,
+    680,
+    780
+   ],
+   "destino": [
+    32,
+    1132
+   ],
+   "tamanho": [
+    640,
+    720
+   ],
+   "sha256_pixels": "f4cd99d424761aece18177c5fbbc50a48287adec9df8aacd232e2847fa3ad9bd"
+  },
+  {
+   "folha": "folha_decisao_01_H16_topo_vinco_H15_H16_V30.png",
+   "rotulo": "H16A mod (comparação) titjob chesttq",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/reconstrucao-malha/helper-domo-h16-2026-12-14/renders/H16A_mod_topo_vinco_titjob_chesttq_semroupa.png",
+   "box": [
+    40,
+    60,
+    680,
+    780
+   ],
+   "destino": [
+    694,
+    1132
+   ],
+   "tamanho": [
+    640,
+    720
+   ],
+   "sha256_pixels": "469bbbccd536e18579410f562ab7898670c4d36e8fd3caa86d8921182b240afe"
+  },
+  {
+   "folha": "folha_decisao_01_H16_topo_vinco_H15_H16_V30.png",
+   "rotulo": "H15B forte antes titjob chesttq",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/reconstrucao-malha/helper-domo-h16-2026-12-14/renders/H15B_forte_underside_arco_titjob_chesttq_semroupa.png",
+   "box": [
+    40,
+    60,
+    680,
+    780
+   ],
+   "destino": [
+    1356,
+    1132
+   ],
+   "tamanho": [
+    640,
+    720
+   ],
+   "sha256_pixels": "626099a0fd2442b7684c9a2e40ebb7b0711383a3ca177d3273c51d9b98951ef2"
+  },
+  {
+   "folha": "folha_decisao_01_H16_topo_vinco_H15_H16_V30.png",
+   "rotulo": "H16B forte GRANDE titjob chesttq",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/reconstrucao-malha/helper-domo-h16-2026-12-14/renders/H16B_forte_topo_vinco_titjob_chesttq_semroupa.png",
+   "box": [
+    40,
+    60,
+    680,
+    780
+   ],
+   "destino": [
+    2018,
+    1132
+   ],
+   "tamanho": [
+    640,
+    720
+   ],
+   "sha256_pixels": "4e75e9b1910e3aab587b7574661a8ab612454aad75b2827ef0e2ab58a2945ec9"
+  },
+  {
+   "folha": "folha_decisao_01_H16_topo_vinco_H15_H16_V30.png",
+   "rotulo": "H15A mod antes titjob chestsidewide",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/reconstrucao-malha/helper-domo-h16-2026-12-14/renders/H15A_mod_underside_arco_titjob_chestsidewide_semroupa.png",
+   "box": [
+    140,
+    60,
+    720,
+    780
+   ],
+   "destino": [
+    152,
+    1984
+   ],
+   "tamanho": [
+    580,
+    720
+   ],
+   "sha256_pixels": "be9d0dd43a8c656d25cf1211bc4310170832e7989cd1b27f33a668b43d1056d4"
+  },
+  {
+   "folha": "folha_decisao_01_H16_topo_vinco_H15_H16_V30.png",
+   "rotulo": "H16A mod (comparação) titjob chestsidewide",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/reconstrucao-malha/helper-domo-h16-2026-12-14/renders/H16A_mod_topo_vinco_titjob_chestsidewide_semroupa.png",
+   "box": [
+    140,
+    60,
+    720,
+    780
+   ],
+   "destino": [
+    754,
+    1984
+   ],
+   "tamanho": [
+    580,
+    720
+   ],
+   "sha256_pixels": "3aa61852944269dc94efe389754c54421643a00ddb303ca23ba1e967561c38c4"
+  },
+  {
+   "folha": "folha_decisao_01_H16_topo_vinco_H15_H16_V30.png",
+   "rotulo": "H15B forte antes titjob chestsidewide",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/reconstrucao-malha/helper-domo-h16-2026-12-14/renders/H15B_forte_underside_arco_titjob_chestsidewide_semroupa.png",
+   "box": [
+    140,
+    60,
+    720,
+    780
+   ],
+   "destino": [
+    1356,
+    1984
+   ],
+   "tamanho": [
+    580,
+    720
+   ],
+   "sha256_pixels": "413400f0d5b04ee1f0084b3498d59fc8874542b66825bff26527d92a343edf75"
+  },
+  {
+   "folha": "folha_decisao_01_H16_topo_vinco_H15_H16_V30.png",
+   "rotulo": "H16B forte GRANDE titjob chestsidewide",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/rose-1.4.10/phase-2-2/scratch/reconstrucao-malha/helper-domo-h16-2026-12-14/renders/H16B_forte_topo_vinco_titjob_chestsidewide_semroupa.png",
+   "box": [
+    140,
+    60,
+    720,
+    780
+   ],
+   "destino": [
+    1958,
+    1984
+   ],
+   "tamanho": [
+    580,
+    720
+   ],
+   "sha256_pixels": "e75279d2d7d49d0f1c33b8d01fb0c01d0b4a0674783cb9f078e4a9fe3452374e"
+  },
+  {
+   "folha": "folha_decisao_01_H16_topo_vinco_H15_H16_V30.png",
+   "rotulo": "V30 f_080 integral 1:1 frontal baixo, sem equiv. perfil",
+   "tipo": "v30",
+   "fonte": "/home/hatch/workspace/rose-1.4.10/phase-2-2/reference_frames/hibana_code_arct_main/f_080.png",
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "destino": [
+    54,
+    2836
+   ],
+   "tamanho": [
+    1280,
+    720
+   ],
+   "sha256_pixels": "354336848662a7251997c061c15a56603c3f3bcc4b2022f96bfe02d33daf3184"
+  },
+  {
+   "folha": "folha_decisao_01_H16_topo_vinco_H15_H16_V30.png",
+   "rotulo": "V30 f_083 integral 1:1 frontal baixo, sem equiv. perfil",
+   "tipo": "v30",
+   "fonte": "/home/hatch/workspace/rose-1.4.10/phase-2-2/reference_frames/hibana_code_arct_main/f_083.png",
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "destino": [
+    1356,
+    2836
+   ],
+   "tamanho": [
+    1280,
+    720
+   ],
+   "sha256_pixels": "64807a76e19979cc8a77a0378dc032170cbfc96e08fcf375fdc96c62ab54005b"
+  },
+  {
+   "folha": "folha_decisao_02_barriga_v6_wD_xD_wE_xE_DIAG_V30.png",
+   "rotulo": "wD base_belly médio",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/scratch/barriga-umbigo-v6-2026-12-14/renders/wD_base_belly.png",
+   "box": [
+    60,
+    0,
+    660,
+    720
+   ],
+   "destino": [
+    32,
+    280
+   ],
+   "tamanho": [
+    600,
+    720
+   ],
+   "sha256_pixels": "934ed81c54a48bb2316ff09cdd786ddc59e7509a742d237405fb43daac7da85e"
+  },
+  {
+   "folha": "folha_decisao_02_barriga_v6_wD_xD_wE_xE_DIAG_V30.png",
+   "rotulo": "xD base_belly médio",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/scratch/barriga-umbigo-v6-2026-12-14/renders/xD_base_belly.png",
+   "box": [
+    60,
+    0,
+    660,
+    720
+   ],
+   "destino": [
+    654,
+    280
+   ],
+   "tamanho": [
+    600,
+    720
+   ],
+   "sha256_pixels": "23ff24ff30336605f7ccb5de50717a46b78e17b840364ea427066aa4e3a9ff74"
+  },
+  {
+   "folha": "folha_decisao_02_barriga_v6_wD_xD_wE_xE_DIAG_V30.png",
+   "rotulo": "wE base_belly forte",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/scratch/barriga-umbigo-v6-2026-12-14/renders/wE_base_belly.png",
+   "box": [
+    60,
+    0,
+    660,
+    720
+   ],
+   "destino": [
+    1276,
+    280
+   ],
+   "tamanho": [
+    600,
+    720
+   ],
+   "sha256_pixels": "62dcf3ab2641b790932192a3d7f04236d09a2641f2bdce4f04582e739a3227f5"
+  },
+  {
+   "folha": "folha_decisao_02_barriga_v6_wD_xD_wE_xE_DIAG_V30.png",
+   "rotulo": "xE base_belly forte",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/scratch/barriga-umbigo-v6-2026-12-14/renders/xE_base_belly.png",
+   "box": [
+    60,
+    0,
+    660,
+    720
+   ],
+   "destino": [
+    1898,
+    280
+   ],
+   "tamanho": [
+    600,
+    720
+   ],
+   "sha256_pixels": "c01e9abd5598e37512633c990a7da57e93262620527ae0a67e1d0f23604f5bbb"
+  },
+  {
+   "folha": "folha_decisao_02_barriga_v6_wD_xD_wE_xE_DIAG_V30.png",
+   "rotulo": "wD titjob_belly médio",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/scratch/barriga-umbigo-v6-2026-12-14/renders/wD_titjob_belly.png",
+   "box": [
+    60,
+    0,
+    660,
+    720
+   ],
+   "destino": [
+    32,
+    1132
+   ],
+   "tamanho": [
+    600,
+    720
+   ],
+   "sha256_pixels": "6320c7f50b3d6410b4fc91a020d0d563b3825d327fea1b5f62c8a3f245607353"
+  },
+  {
+   "folha": "folha_decisao_02_barriga_v6_wD_xD_wE_xE_DIAG_V30.png",
+   "rotulo": "xD titjob_belly médio",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/scratch/barriga-umbigo-v6-2026-12-14/renders/xD_titjob_belly.png",
+   "box": [
+    60,
+    0,
+    660,
+    720
+   ],
+   "destino": [
+    654,
+    1132
+   ],
+   "tamanho": [
+    600,
+    720
+   ],
+   "sha256_pixels": "098b9d8813ac13fa46e53b1d8bb3943d8fbb770eda8551425a6981c8be92fe7d"
+  },
+  {
+   "folha": "folha_decisao_02_barriga_v6_wD_xD_wE_xE_DIAG_V30.png",
+   "rotulo": "wE titjob_belly forte",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/scratch/barriga-umbigo-v6-2026-12-14/renders/wE_titjob_belly.png",
+   "box": [
+    60,
+    0,
+    660,
+    720
+   ],
+   "destino": [
+    1276,
+    1132
+   ],
+   "tamanho": [
+    600,
+    720
+   ],
+   "sha256_pixels": "0486a44c8085844480877d0a3d2afac2ab72ca4906a004cee6072938bdde3838"
+  },
+  {
+   "folha": "folha_decisao_02_barriga_v6_wD_xD_wE_xE_DIAG_V30.png",
+   "rotulo": "xE titjob_belly forte",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/scratch/barriga-umbigo-v6-2026-12-14/renders/xE_titjob_belly.png",
+   "box": [
+    60,
+    0,
+    660,
+    720
+   ],
+   "destino": [
+    1898,
+    1132
+   ],
+   "tamanho": [
+    600,
+    720
+   ],
+   "sha256_pixels": "4f3aa2096547bd57374c228ddfe0e6d36d182b9349b7e5731c25a19327f672a3"
+  },
+  {
+   "folha": "folha_decisao_02_barriga_v6_wD_xD_wE_xE_DIAG_V30.png",
+   "rotulo": "diag_wD base_bellyside médio",
+   "tipo": "diag",
+   "fonte": "/home/hatch/workspace/scratch/barriga-umbigo-v6-2026-12-14/renders/diag_wD_base_bellyside.png",
+   "box": [
+    60,
+    120,
+    660,
+    840
+   ],
+   "destino": [
+    32,
+    1984
+   ],
+   "tamanho": [
+    600,
+    720
+   ],
+   "sha256_pixels": "9679e6d4425304bce29aaf58a736b1e892a4936b8c0b544863ab7bcde76cf347"
+  },
+  {
+   "folha": "folha_decisao_02_barriga_v6_wD_xD_wE_xE_DIAG_V30.png",
+   "rotulo": "diag_xD base_bellyside médio",
+   "tipo": "diag",
+   "fonte": "/home/hatch/workspace/scratch/barriga-umbigo-v6-2026-12-14/renders/diag_xD_base_bellyside.png",
+   "box": [
+    60,
+    120,
+    660,
+    840
+   ],
+   "destino": [
+    654,
+    1984
+   ],
+   "tamanho": [
+    600,
+    720
+   ],
+   "sha256_pixels": "71693494aed9174559669ebd0e36e38d850610f2ac5d70b1f545117777ceef10"
+  },
+  {
+   "folha": "folha_decisao_02_barriga_v6_wD_xD_wE_xE_DIAG_V30.png",
+   "rotulo": "diag_wE base_bellyside forte",
+   "tipo": "diag",
+   "fonte": "/home/hatch/workspace/scratch/barriga-umbigo-v6-2026-12-14/renders/diag_wE_base_bellyside.png",
+   "box": [
+    60,
+    120,
+    660,
+    840
+   ],
+   "destino": [
+    1276,
+    1984
+   ],
+   "tamanho": [
+    600,
+    720
+   ],
+   "sha256_pixels": "6e9f195463f906355e768d8513f3d7dba1d8bd6c591b6a926d2d187a746a28b8"
+  },
+  {
+   "folha": "folha_decisao_02_barriga_v6_wD_xD_wE_xE_DIAG_V30.png",
+   "rotulo": "diag_xE base_bellyside forte",
+   "tipo": "diag",
+   "fonte": "/home/hatch/workspace/scratch/barriga-umbigo-v6-2026-12-14/renders/diag_xE_base_bellyside.png",
+   "box": [
+    60,
+    120,
+    660,
+    840
+   ],
+   "destino": [
+    1898,
+    1984
+   ],
+   "tamanho": [
+    600,
+    720
+   ],
+   "sha256_pixels": "fc000a337f6e540e43fa4d595cf59e51c49ffcc8f20d180bbd7bcda62f81c46f"
+  },
+  {
+   "folha": "folha_decisao_02_barriga_v6_wD_xD_wE_xE_DIAG_V30.png",
+   "rotulo": "V30 f_083 integral 1:1 parcial titjob, sem equiv. base",
+   "tipo": "v30",
+   "fonte": "/home/hatch/workspace/rose-1.4.10/phase-2-2/reference_frames/hibana_code_arct_main/f_083.png",
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "destino": [
+    625,
+    2836
+   ],
+   "tamanho": [
+    1280,
+    720
+   ],
+   "sha256_pixels": "64807a76e19979cc8a77a0378dc032170cbfc96e08fcf375fdc96c62ab54005b"
+  },
+  {
+   "folha": "folha_decisao_03_maos_v13_v12_v13BC_o1_V30.png",
+   "rotulo": "v12 mangaB antes base unhaL",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/scratch/maos-v13-2026-12-14/renders_antes_v12/base_v12mangaB_unhaL.png",
+   "box": [
+    0,
+    120,
+    640,
+    840
+   ],
+   "destino": [
+    363,
+    280
+   ],
+   "tamanho": [
+    640,
+    720
+   ],
+   "sha256_pixels": "820c0876a94d46ab72b4937862e0acbd0ec8d524e5673ce351c3233e96198411"
+  },
+  {
+   "folha": "folha_decisao_03_maos_v13_v12_v13BC_o1_V30.png",
+   "rotulo": "v13 mangaB base unhaL",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/scratch/maos-v13-2026-12-14/renders/base_v13mangaB_unhaL.png",
+   "box": [
+    0,
+    120,
+    640,
+    840
+   ],
+   "destino": [
+    1025,
+    280
+   ],
+   "tamanho": [
+    640,
+    720
+   ],
+   "sha256_pixels": "b901e7b352f8d34fb3e7d40c62b995d3b50ac4e022cd7fd061a6b386468ff47b"
+  },
+  {
+   "folha": "folha_decisao_03_maos_v13_v12_v13BC_o1_V30.png",
+   "rotulo": "v13 mangaC base unhaL",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/scratch/maos-v13-2026-12-14/renders/base_v13mangaC_unhaL.png",
+   "box": [
+    0,
+    120,
+    640,
+    840
+   ],
+   "destino": [
+    1687,
+    280
+   ],
+   "tamanho": [
+    640,
+    720
+   ],
+   "sha256_pixels": "557d33765282e14448c7bf6ea995fde279057ba852b2bfe3dfa138666e4c0f17"
+  },
+  {
+   "folha": "folha_decisao_03_maos_v13_v12_v13BC_o1_V30.png",
+   "rotulo": "v12 mangaB antes base palmaL",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/scratch/maos-v13-2026-12-14/renders_antes_v12/base_v12mangaB_palmaL.png",
+   "box": [
+    80,
+    0,
+    720,
+    720
+   ],
+   "destino": [
+    363,
+    1132
+   ],
+   "tamanho": [
+    640,
+    720
+   ],
+   "sha256_pixels": "d0b577e47e6c6a035fde30752df80612d81e8fe7dbaf71f14207bed631ebd9d1"
+  },
+  {
+   "folha": "folha_decisao_03_maos_v13_v12_v13BC_o1_V30.png",
+   "rotulo": "v13 mangaB base palmaL",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/scratch/maos-v13-2026-12-14/renders/base_v13mangaB_palmaL.png",
+   "box": [
+    80,
+    0,
+    720,
+    720
+   ],
+   "destino": [
+    1025,
+    1132
+   ],
+   "tamanho": [
+    640,
+    720
+   ],
+   "sha256_pixels": "aaccf04b0cdab90d49561ac666344d68a179237a1084d9070ff08298fc9b553b"
+  },
+  {
+   "folha": "folha_decisao_03_maos_v13_v12_v13BC_o1_V30.png",
+   "rotulo": "v13 mangaC base palmaL",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/scratch/maos-v13-2026-12-14/renders/base_v13mangaC_palmaL.png",
+   "box": [
+    80,
+    0,
+    720,
+    720
+   ],
+   "destino": [
+    1687,
+    1132
+   ],
+   "tamanho": [
+    640,
+    720
+   ],
+   "sha256_pixels": "1f909db24fb6c3609b3369bca57d02e27c57c7d0e4950f97207beddcef577ee1"
+  },
+  {
+   "folha": "folha_decisao_03_maos_v13_v12_v13BC_o1_V30.png",
+   "rotulo": "v12 mangaB antes titjob unhaL garra",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/scratch/maos-v13-2026-12-14/renders_antes_v12/titjob_v12mangaB_unhaL.png",
+   "box": [
+    0,
+    120,
+    640,
+    840
+   ],
+   "destino": [
+    32,
+    1984
+   ],
+   "tamanho": [
+    640,
+    720
+   ],
+   "sha256_pixels": "ddb3eec8141b739806a3cb4e5cca6ebb3aa0b60c959c29ffd0a58407cd69c99e"
+  },
+  {
+   "folha": "folha_decisao_03_maos_v13_v12_v13BC_o1_V30.png",
+   "rotulo": "v13 o0 original titjob unhaL",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/scratch/maos-v13-2026-12-14/renders/titjob_v13_o0_original_unhaL.png",
+   "box": [
+    0,
+    120,
+    640,
+    840
+   ],
+   "destino": [
+    694,
+    1984
+   ],
+   "tamanho": [
+    640,
+    720
+   ],
+   "sha256_pixels": "6652bfa9f31655ee94c6c8f7a845d83e2ae843c5cc6a09995b919f1449fb35d1"
+  },
+  {
+   "folha": "folha_decisao_03_maos_v13_v12_v13BC_o1_V30.png",
+   "rotulo": "v13 o1 decurl35 titjob unhaL",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/scratch/maos-v13-2026-12-14/renders/titjob_v13_o1_decurl35_unhaL.png",
+   "box": [
+    0,
+    120,
+    640,
+    840
+   ],
+   "destino": [
+    1356,
+    1984
+   ],
+   "tamanho": [
+    640,
+    720
+   ],
+   "sha256_pixels": "3601c7b486db174abf234adfd920de41fb1b9918f9ac580aae7353f467d0b168"
+  },
+  {
+   "folha": "folha_decisao_03_maos_v13_v12_v13BC_o1_V30.png",
+   "rotulo": "v13 mangaC o1 titjob unhaL",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/scratch/maos-v13-2026-12-14/renders/titjob_v13mangaC_unhaL.png",
+   "box": [
+    0,
+    120,
+    640,
+    840
+   ],
+   "destino": [
+    2018,
+    1984
+   ],
+   "tamanho": [
+    640,
+    720
+   ],
+   "sha256_pixels": "3b4e97ec0c15e46d90f7545afd83de80e0c8bf526ab1173120e2d07333fb12c1"
+  },
+  {
+   "folha": "folha_decisao_03_maos_v13_v12_v13BC_o1_V30.png",
+   "rotulo": "V30 f_080 integral 1:1 parcial: manga/mão na haste",
+   "tipo": "v30",
+   "fonte": "/home/hatch/workspace/rose-1.4.10/phase-2-2/reference_frames/hibana_code_arct_main/f_080.png",
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "destino": [
+    705,
+    2836
+   ],
+   "tamanho": [
+    1280,
+    720
+   ],
+   "sha256_pixels": "354336848662a7251997c061c15a56603c3f3bcc4b2022f96bfe02d33daf3184"
+  },
+  {
+   "folha": "folha_decisao_04_boca_blow_v14_V13D_V14ACE_V30.png",
+   "rotulo": "ANTES V13D v30roll contato",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/scratch/boca-blow-v14-2026-12-14/renders/antes_v13d/v13d_depois_v30roll_2_contato.png",
+   "box": [
+    0,
+    0,
+    720,
+    720
+   ],
+   "destino": [
+    32,
+    280
+   ],
+   "tamanho": [
+    720,
+    720
+   ],
+   "sha256_pixels": "1c652f84a41842919f7a01b3e9856574227a1b4e236ae23ce2fd5797775db87a"
+  },
+  {
+   "folha": "folha_decisao_04_boca_blow_v14_V13D_V14ACE_V30.png",
+   "rotulo": "V14A estabilização v30roll contato",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/scratch/boca-blow-v14-2026-12-14/renders/v14a_depois_v30roll_2_contato.png",
+   "box": [
+    0,
+    0,
+    720,
+    720
+   ],
+   "destino": [
+    774,
+    280
+   ],
+   "tamanho": [
+    720,
+    720
+   ],
+   "sha256_pixels": "bac568b66311c3ac1474cfcb0d2ed6a98695f0f7d4b45bef4d991b02804ee050"
+  },
+  {
+   "folha": "folha_decisao_04_boca_blow_v14_V13D_V14ACE_V30.png",
+   "rotulo": "V14C âncora +28 v30roll contato",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/scratch/boca-blow-v14-2026-12-14/renders/v14c_depois_v30roll_2_contato.png",
+   "box": [
+    0,
+    0,
+    720,
+    720
+   ],
+   "destino": [
+    1516,
+    280
+   ],
+   "tamanho": [
+    720,
+    720
+   ],
+   "sha256_pixels": "1360fd76449ed598da7a071078d0d2fd437aee5ef631e382b985c0c63cedb4ea"
+  },
+  {
+   "folha": "folha_decisao_04_boca_blow_v14_V13D_V14ACE_V30.png",
+   "rotulo": "V14E âncora +42 v30roll contato",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/scratch/boca-blow-v14-2026-12-14/renders/v14e_depois_v30roll_2_contato.png",
+   "box": [
+    0,
+    0,
+    720,
+    720
+   ],
+   "destino": [
+    2258,
+    280
+   ],
+   "tamanho": [
+    720,
+    720
+   ],
+   "sha256_pixels": "6679c6db2b1a14722d91d61f5e342c3cc52be6557407b1666633e54a0dea6302"
+  },
+  {
+   "folha": "folha_decisao_04_boca_blow_v14_V13D_V14ACE_V30.png",
+   "rotulo": "ANTES V13D wide contato",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/scratch/boca-blow-v14-2026-12-14/renders/antes_v13d/v13d_depois_wide_2_contato.png",
+   "box": [
+    0,
+    0,
+    720,
+    720
+   ],
+   "destino": [
+    403,
+    1132
+   ],
+   "tamanho": [
+    720,
+    720
+   ],
+   "sha256_pixels": "ab7a1f757a97d06d62a6ded8aea223e4e2a1f4c40fd7be1dc68533e4fd94f953"
+  },
+  {
+   "folha": "folha_decisao_04_boca_blow_v14_V13D_V14ACE_V30.png",
+   "rotulo": "V14E wide contato",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/scratch/boca-blow-v14-2026-12-14/renders/v14e_depois_wide_2_contato.png",
+   "box": [
+    0,
+    0,
+    720,
+    720
+   ],
+   "destino": [
+    1145,
+    1132
+   ],
+   "tamanho": [
+    720,
+    720
+   ],
+   "sha256_pixels": "96765fb966bc4f50ce9572b4d5a9733f4e139c63a0ff1882c1097c45ea936b1c"
+  },
+  {
+   "folha": "folha_decisao_04_boca_blow_v14_V13D_V14ACE_V30.png",
+   "rotulo": "V14E widefront contato",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/scratch/boca-blow-v14-2026-12-14/renders/v14e_depois_widefront_2_contato.png",
+   "box": [
+    0,
+    0,
+    720,
+    720
+   ],
+   "destino": [
+    1887,
+    1132
+   ],
+   "tamanho": [
+    720,
+    720
+   ],
+   "sha256_pixels": "8c5d48b49a6af6c6fb5ebecd5d9eaa67f96cb600452fc6f4409cd06d2409332d"
+  },
+  {
+   "folha": "folha_decisao_04_boca_blow_v14_V13D_V14ACE_V30.png",
+   "rotulo": "V14E antecipação v30roll",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/scratch/boca-blow-v14-2026-12-14/renders/v14e_depois_v30roll_1_antecipacao.png",
+   "box": [
+    0,
+    0,
+    720,
+    720
+   ],
+   "destino": [
+    32,
+    1984
+   ],
+   "tamanho": [
+    720,
+    720
+   ],
+   "sha256_pixels": "095955544d24f4b8d6eb011bb5a2beb3d9fc5c7a9e49090c950e1c00bf08bfea"
+  },
+  {
+   "folha": "folha_decisao_04_boca_blow_v14_V13D_V14ACE_V30.png",
+   "rotulo": "V14E retirada/sucção v30roll",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/scratch/boca-blow-v14-2026-12-14/renders/v14e_depois_v30roll_3_retirada_succao.png",
+   "box": [
+    0,
+    0,
+    720,
+    720
+   ],
+   "destino": [
+    774,
+    1984
+   ],
+   "tamanho": [
+    720,
+    720
+   ],
+   "sha256_pixels": "417388f9d3c6a95c839e92cf0adaa6fcda6b61931bf0bb144cb6894ee6ef73d1"
+  },
+  {
+   "folha": "folha_decisao_04_boca_blow_v14_V13D_V14ACE_V30.png",
+   "rotulo": "V14E bloqueio a=45 v30roll",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/scratch/boca-blow-v14-2026-12-14/renders/v14e_depois_v30roll_4_bloqueio.png",
+   "box": [
+    0,
+    0,
+    720,
+    720
+   ],
+   "destino": [
+    1516,
+    1984
+   ],
+   "tamanho": [
+    720,
+    720
+   ],
+   "sha256_pixels": "65dfbc61e38a8dc832f2a4e4e62b29e3714b2d192407c1f2966d415d27235a89"
+  },
+  {
+   "folha": "folha_decisao_04_boca_blow_v14_V13D_V14ACE_V30.png",
+   "rotulo": "V14E limite clamp v30roll",
+   "tipo": "norm",
+   "fonte": "/home/hatch/workspace/scratch/boca-blow-v14-2026-12-14/renders/v14e_depois_v30roll_5_limite.png",
+   "box": [
+    0,
+    0,
+    720,
+    720
+   ],
+   "destino": [
+    2258,
+    1984
+   ],
+   "tamanho": [
+    720,
+    720
+   ],
+   "sha256_pixels": "b71da977ed0d28d21476f697e2d988fcaf5592c479c541e0ce8819f9bad3c01c"
+  },
+  {
+   "folha": "folha_decisao_04_boca_blow_v14_V13D_V14ACE_V30.png",
+   "rotulo": "V30 t=36,5 integral 1:1 close, sem equiv. wide",
+   "tipo": "v30",
+   "fonte": "/home/hatch/workspace/scratch/boca-blow-v14-2026-12-14/v30/v30_t36.5.png",
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "destino": [
+    865,
+    2836
+   ],
+   "tamanho": [
+    1280,
+    720
+   ],
+   "sha256_pixels": "8bc0eb5cc79bb7eaf10a70af481cb0212365cf07f7172c941b2e51ce634fee9f"
+  }
+ ]
+}
