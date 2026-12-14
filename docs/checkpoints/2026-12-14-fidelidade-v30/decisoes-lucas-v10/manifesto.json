@@ -1,0 +1,545 @@
+{
+  "pacote": "decisoes-lucas-v10-2026-12-14",
+  "versao": "0.0.10",
+  "nao_e_0_1": true,
+  "nao_e_0_2": true,
+  "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+  "hide_normativo": "Hide normativo somente `dress_001*` + `panties_001*`, nunca `body_010*` normativo; DIAG separado/rotulado quando houver, nunca é validação.",
+  "classificacao_1_4_10": "produto antigo/Menu V1, só caminho do relatório H16; versão vigente 0.0.10",
+  "metodo": "recortes 1:1 direto das folhas do pacote v9 (painel+rotulo+moldura), paste sem resize/interpolacao/recoloracao; verificacao pixel a pixel folha v10 x folha v9",
+  "verificacao_recortes": "19/19 identicos",
+  "fontes": {
+    "v8_indice": {
+      "path": "scratch/decisoes-lucas-v8-2026-12-14/INDICE.md",
+      "sha256": "ad593f814318c593860c8b9857cadbf85fe13e2a330bc083f0c3838a4d45b245"
+    },
+    "v8_questionario": {
+      "path": "scratch/decisoes-lucas-v8-2026-12-14/questionario.json",
+      "sha256": "1cdd4ebc3f189b0f56a9e34277f4223bc96b0c0c282b0482721a186dc5cedf48"
+    },
+    "v9_indice": {
+      "path": "scratch/decisoes-lucas-v9-2026-12-14/INDICE.md",
+      "sha256": "7ba2546f4e46984a49568134abf166d94fb0089554922c99555d5cb66dc43a07"
+    },
+    "v9_questionario": {
+      "path": "scratch/decisoes-lucas-v9-2026-12-14/questionario.json",
+      "sha256": "8e92b9f620b4b8cec9b95c3142ce5d5327ae6b8014e414ca5ed8dd07a498d0e2"
+    },
+    "pacote_v9_indice": {
+      "path": "scratch/pacote-decisao-v9-2026-12-14/INDICE.md",
+      "sha256": "03882932462390f97abad9d0916aca214c651115789267f1e4b9f5895946b09f"
+    },
+    "folha_v9_01_h16": {
+      "path": "scratch/pacote-decisao-v9-2026-12-14/sheets/folha_decisao_01_H16_topo_vinco_H15_H16_V30.png",
+      "sha256": "6fcad7806880fc0ecdd3ca9c8deeb822e78097d8e00893bfc9bfae0d34de07d3"
+    },
+    "folha_v9_02_barriga": {
+      "path": "scratch/pacote-decisao-v9-2026-12-14/sheets/folha_decisao_02_barriga_v6_wD_xD_wE_xE_DIAG_V30.png",
+      "sha256": "438d62f70e36be98d75158665064d751acf472ec527b38c267e2b30c24d628fa"
+    },
+    "folha_v9_03_maos": {
+      "path": "scratch/pacote-decisao-v9-2026-12-14/sheets/folha_decisao_03_maos_v13_v12_v13BC_o1_V30.png",
+      "sha256": "9e5486899e343af94e1c6b62efa2609774e99c1719068d85802c3a469128dcb0"
+    },
+    "folha_v9_04_boca": {
+      "path": "scratch/pacote-decisao-v9-2026-12-14/sheets/folha_decisao_04_boca_blow_v14_V13D_V14ACE_V30.png",
+      "sha256": "f95f3154744b65366288dc8cf6bf52f20e2e3d47a9a0d83b3de7412efff4cf89"
+    },
+    "relatorio_h16": {
+      "path": "rose-1.4.10/phase-2-2/scratch/reconstrucao-malha/helper-domo-h16-2026-12-14/RELATORIO_H16.md",
+      "sha256": "a9290223e856b180fbe3d5eb975c1fc224dca7aaf7544f1e1b5ffa2aea44f9da"
+    },
+    "relatorio_barriga_v6": {
+      "path": "scratch/barriga-umbigo-v6-2026-12-14/RELATORIO.md",
+      "sha256": "2591fc017e2087bac11a187ab0910d0b595c4241a19d006537f635ba8227dd0c"
+    },
+    "relatorio_maos_v13": {
+      "path": "scratch/maos-v13-2026-12-14/RELATORIO.md",
+      "sha256": "5ddc50ece5e0607fcfcde352916dd84ce6ae101b0b65f1073f8f54e85af53227"
+    },
+    "relatorio_boca_v14": {
+      "path": "scratch/boca-blow-v14-2026-12-14/RELATORIO.md",
+      "sha256": "92781e39b98b2c7accca1858920666cb3ad9363401df9be2998a2c1522f309e5"
+    }
+  },
+  "fontes_preservadas_antes_depois": {
+    "antes": {
+      "v8_indice": "ad593f814318c593860c8b9857cadbf85fe13e2a330bc083f0c3838a4d45b245",
+      "v8_questionario": "1cdd4ebc3f189b0f56a9e34277f4223bc96b0c0c282b0482721a186dc5cedf48",
+      "v9_indice": "7ba2546f4e46984a49568134abf166d94fb0089554922c99555d5cb66dc43a07",
+      "v9_questionario": "8e92b9f620b4b8cec9b95c3142ce5d5327ae6b8014e414ca5ed8dd07a498d0e2",
+      "pacote_v9_indice": "03882932462390f97abad9d0916aca214c651115789267f1e4b9f5895946b09f",
+      "folha_v9_01_h16": "6fcad7806880fc0ecdd3ca9c8deeb822e78097d8e00893bfc9bfae0d34de07d3",
+      "folha_v9_02_barriga": "438d62f70e36be98d75158665064d751acf472ec527b38c267e2b30c24d628fa",
+      "folha_v9_03_maos": "9e5486899e343af94e1c6b62efa2609774e99c1719068d85802c3a469128dcb0",
+      "folha_v9_04_boca": "f95f3154744b65366288dc8cf6bf52f20e2e3d47a9a0d83b3de7412efff4cf89",
+      "relatorio_h16": "a9290223e856b180fbe3d5eb975c1fc224dca7aaf7544f1e1b5ffa2aea44f9da",
+      "relatorio_barriga_v6": "2591fc017e2087bac11a187ab0910d0b595c4241a19d006537f635ba8227dd0c",
+      "relatorio_maos_v13": "5ddc50ece5e0607fcfcde352916dd84ce6ae101b0b65f1073f8f54e85af53227",
+      "relatorio_boca_v14": "92781e39b98b2c7accca1858920666cb3ad9363401df9be2998a2c1522f309e5"
+    },
+    "depois": {
+      "v8_indice": "ad593f814318c593860c8b9857cadbf85fe13e2a330bc083f0c3838a4d45b245",
+      "v8_questionario": "1cdd4ebc3f189b0f56a9e34277f4223bc96b0c0c282b0482721a186dc5cedf48",
+      "v9_indice": "7ba2546f4e46984a49568134abf166d94fb0089554922c99555d5cb66dc43a07",
+      "v9_questionario": "8e92b9f620b4b8cec9b95c3142ce5d5327ae6b8014e414ca5ed8dd07a498d0e2",
+      "pacote_v9_indice": "03882932462390f97abad9d0916aca214c651115789267f1e4b9f5895946b09f",
+      "folha_v9_01_h16": "6fcad7806880fc0ecdd3ca9c8deeb822e78097d8e00893bfc9bfae0d34de07d3",
+      "folha_v9_02_barriga": "438d62f70e36be98d75158665064d751acf472ec527b38c267e2b30c24d628fa",
+      "folha_v9_03_maos": "9e5486899e343af94e1c6b62efa2609774e99c1719068d85802c3a469128dcb0",
+      "folha_v9_04_boca": "f95f3154744b65366288dc8cf6bf52f20e2e3d47a9a0d83b3de7412efff4cf89",
+      "relatorio_h16": "a9290223e856b180fbe3d5eb975c1fc224dca7aaf7544f1e1b5ffa2aea44f9da",
+      "relatorio_barriga_v6": "2591fc017e2087bac11a187ab0910d0b595c4241a19d006537f635ba8227dd0c",
+      "relatorio_maos_v13": "5ddc50ece5e0607fcfcde352916dd84ce6ae101b0b65f1073f8f54e85af53227",
+      "relatorio_boca_v14": "92781e39b98b2c7accca1858920666cb3ad9363401df9be2998a2c1522f309e5"
+    },
+    "igual": true
+  },
+  "perguntas": [
+    "Q19",
+    "Q20",
+    "Q21a",
+    "Q21b",
+    "Q22a",
+    "Q22b"
+  ],
+  "formato_resposta": "19_ 20_ 21a_ 21b_ 22a_ 22b_",
+  "sem_render": true,
+  "sem_godot": true,
+  "sem_commit": true,
+  "sem_push": true,
+  "sem_integracao": true,
+  "sem_recomendacao": true,
+  "sem_presuncao": true,
+  "folha_px": [
+    4320,
+    6730
+  ],
+  "recortes": [
+    {
+      "pergunta": "Q19",
+      "fonte": "scratch/pacote-decisao-v9-2026-12-14/sheets/folha_decisao_01_H16_topo_vinco_H15_H16_V30.png",
+      "fonte_sha256": "6fcad7806880fc0ecdd3ca9c8deeb822e78097d8e00893bfc9bfae0d34de07d3",
+      "rotulo": "H16A mod (comparação, não direção final) titjob chesttq",
+      "tipo": "norm",
+      "box_na_folha_v9": [
+        692,
+        1052,
+        1336,
+        1854
+      ],
+      "destino_na_folha_v10": [
+        32,
+        1066
+      ],
+      "tamanho": [
+        644,
+        802
+      ],
+      "sha256_pixels": "1016a3bc7695b442b86b9f603056926055d88e99c9775463bb7d5341ae86c595"
+    },
+    {
+      "pergunta": "Q19",
+      "fonte": "scratch/pacote-decisao-v9-2026-12-14/sheets/folha_decisao_01_H16_topo_vinco_H15_H16_V30.png",
+      "fonte_sha256": "6fcad7806880fc0ecdd3ca9c8deeb822e78097d8e00893bfc9bfae0d34de07d3",
+      "rotulo": "H16B forte GRANDE titjob chesttq",
+      "tipo": "norm",
+      "box_na_folha_v9": [
+        2016,
+        1052,
+        2660,
+        1854
+      ],
+      "destino_na_folha_v10": [
+        692,
+        1066
+      ],
+      "tamanho": [
+        644,
+        802
+      ],
+      "sha256_pixels": "cc758cc16196cf0c327ca51b123846ba93e51f4bd225ea8b0e620ef8fdbcb038"
+    },
+    {
+      "pergunta": "Q19",
+      "fonte": "scratch/pacote-decisao-v9-2026-12-14/sheets/folha_decisao_01_H16_topo_vinco_H15_H16_V30.png",
+      "fonte_sha256": "6fcad7806880fc0ecdd3ca9c8deeb822e78097d8e00893bfc9bfae0d34de07d3",
+      "rotulo": "H16B forte GRANDE titjob chestsidewide (perfil, SEM equivalente V30)",
+      "tipo": "norm",
+      "box_na_folha_v9": [
+        1956,
+        1904,
+        2540,
+        2706
+      ],
+      "destino_na_folha_v10": [
+        1352,
+        1066
+      ],
+      "tamanho": [
+        584,
+        802
+      ],
+      "sha256_pixels": "0b71258131a492c4af602774b2a61367f4e35c9b3c679edc9e6971eaa4f03065"
+    },
+    {
+      "pergunta": "Q19",
+      "fonte": "scratch/pacote-decisao-v9-2026-12-14/sheets/folha_decisao_01_H16_topo_vinco_H15_H16_V30.png",
+      "fonte_sha256": "6fcad7806880fc0ecdd3ca9c8deeb822e78097d8e00893bfc9bfae0d34de07d3",
+      "rotulo": "V30 f_083 integral 1:1 (família frontal titjob; SEM equivalente direto base/perfil)",
+      "tipo": "v30",
+      "box_na_folha_v9": [
+        1354,
+        2756,
+        2638,
+        3558
+      ],
+      "destino_na_folha_v10": [
+        1952,
+        1066
+      ],
+      "tamanho": [
+        1284,
+        802
+      ],
+      "sha256_pixels": "6437002dcbf413230689d924aa83d8784a10d927b1c8eaa345875e63325dd140"
+    },
+    {
+      "pergunta": "Q20",
+      "fonte": "scratch/pacote-decisao-v9-2026-12-14/sheets/folha_decisao_02_barriga_v6_wD_xD_wE_xE_DIAG_V30.png",
+      "fonte_sha256": "438d62f70e36be98d75158665064d751acf472ec527b38c267e2b30c24d628fa",
+      "rotulo": "xD base_belly médio (normativo)",
+      "tipo": "norm",
+      "box_na_folha_v9": [
+        652,
+        200,
+        1256,
+        1002
+      ],
+      "destino_na_folha_v10": [
+        32,
+        2580
+      ],
+      "tamanho": [
+        604,
+        802
+      ],
+      "sha256_pixels": "f780600573fe0ae18dd5572fac99d9737c125f080250e8aecbf2dfaea07557be"
+    },
+    {
+      "pergunta": "Q20",
+      "fonte": "scratch/pacote-decisao-v9-2026-12-14/sheets/folha_decisao_02_barriga_v6_wD_xD_wE_xE_DIAG_V30.png",
+      "fonte_sha256": "438d62f70e36be98d75158665064d751acf472ec527b38c267e2b30c24d628fa",
+      "rotulo": "xE base_belly forte (normativo)",
+      "tipo": "norm",
+      "box_na_folha_v9": [
+        1896,
+        200,
+        2500,
+        1002
+      ],
+      "destino_na_folha_v10": [
+        652,
+        2580
+      ],
+      "tamanho": [
+        604,
+        802
+      ],
+      "sha256_pixels": "847287e0afb3b5cce8a3b47c87a35394d5d49fc8baf9461ecf8b01eb4d8efb18"
+    },
+    {
+      "pergunta": "Q20",
+      "fonte": "scratch/pacote-decisao-v9-2026-12-14/sheets/folha_decisao_02_barriga_v6_wD_xD_wE_xE_DIAG_V30.png",
+      "fonte_sha256": "438d62f70e36be98d75158665064d751acf472ec527b38c267e2b30c24d628fa",
+      "rotulo": "DIAG diag_xD base_bellyside médio (DIAG separado, moldura laranja, não é validação)",
+      "tipo": "diag",
+      "box_na_folha_v9": [
+        652,
+        1904,
+        1256,
+        2706
+      ],
+      "destino_na_folha_v10": [
+        1272,
+        2580
+      ],
+      "tamanho": [
+        604,
+        802
+      ],
+      "sha256_pixels": "8184d13a2da52b378025f9d995244b5ecd9a8bea1d7acfcfa63462ad19a0fe16"
+    },
+    {
+      "pergunta": "Q20",
+      "fonte": "scratch/pacote-decisao-v9-2026-12-14/sheets/folha_decisao_02_barriga_v6_wD_xD_wE_xE_DIAG_V30.png",
+      "fonte_sha256": "438d62f70e36be98d75158665064d751acf472ec527b38c267e2b30c24d628fa",
+      "rotulo": "DIAG diag_xE base_bellyside forte (DIAG separado, moldura laranja, não é validação)",
+      "tipo": "diag",
+      "box_na_folha_v9": [
+        1896,
+        1904,
+        2500,
+        2706
+      ],
+      "destino_na_folha_v10": [
+        1892,
+        2580
+      ],
+      "tamanho": [
+        604,
+        802
+      ],
+      "sha256_pixels": "ceeaee89291f240e6c264928b7a51148aaf3a31b66a134a73d97f031ddd3805e"
+    },
+    {
+      "pergunta": "Q20",
+      "fonte": "scratch/pacote-decisao-v9-2026-12-14/sheets/folha_decisao_02_barriga_v6_wD_xD_wE_xE_DIAG_V30.png",
+      "fonte_sha256": "438d62f70e36be98d75158665064d751acf472ec527b38c267e2b30c24d628fa",
+      "rotulo": "V30 f_083 integral 1:1 (parcial titjob; base SEM equivalente direto)",
+      "tipo": "v30",
+      "box_na_folha_v9": [
+        623,
+        2756,
+        1907,
+        3558
+      ],
+      "destino_na_folha_v10": [
+        2512,
+        2580
+      ],
+      "tamanho": [
+        1284,
+        802
+      ],
+      "sha256_pixels": "c78abf842e61fce0d06ce350a1c75267cd980bbf709bbce7259901d9f748fe96"
+    },
+    {
+      "pergunta": "Q21",
+      "fonte": "scratch/pacote-decisao-v9-2026-12-14/sheets/folha_decisao_03_maos_v13_v12_v13BC_o1_V30.png",
+      "fonte_sha256": "9e5486899e343af94e1c6b62efa2609774e99c1719068d85802c3a469128dcb0",
+      "rotulo": "v13 mangaB base palmaL (idle SEM equivalente V30)",
+      "tipo": "norm",
+      "box_na_folha_v9": [
+        1023,
+        1052,
+        1667,
+        1854
+      ],
+      "destino_na_folha_v10": [
+        32,
+        4116
+      ],
+      "tamanho": [
+        644,
+        802
+      ],
+      "sha256_pixels": "4a77a2d113d44bb967bca8b43e071ba741e328fdef6f063b0c695ada595a87c1"
+    },
+    {
+      "pergunta": "Q21",
+      "fonte": "scratch/pacote-decisao-v9-2026-12-14/sheets/folha_decisao_03_maos_v13_v12_v13BC_o1_V30.png",
+      "fonte_sha256": "9e5486899e343af94e1c6b62efa2609774e99c1719068d85802c3a469128dcb0",
+      "rotulo": "v13 mangaC base palmaL (idle SEM equivalente V30)",
+      "tipo": "norm",
+      "box_na_folha_v9": [
+        1685,
+        1052,
+        2329,
+        1854
+      ],
+      "destino_na_folha_v10": [
+        692,
+        4116
+      ],
+      "tamanho": [
+        644,
+        802
+      ],
+      "sha256_pixels": "a25be1a570d79611613ab563454440cbe1593b30f79d4f2ed2afede038e50360"
+    },
+    {
+      "pergunta": "Q21",
+      "fonte": "scratch/pacote-decisao-v9-2026-12-14/sheets/folha_decisao_03_maos_v13_v12_v13BC_o1_V30.png",
+      "fonte_sha256": "9e5486899e343af94e1c6b62efa2609774e99c1719068d85802c3a469128dcb0",
+      "rotulo": "v13 o0 original titjob unhaL",
+      "tipo": "norm",
+      "box_na_folha_v9": [
+        692,
+        1904,
+        1336,
+        2706
+      ],
+      "destino_na_folha_v10": [
+        1352,
+        4116
+      ],
+      "tamanho": [
+        644,
+        802
+      ],
+      "sha256_pixels": "c746992f1018dc36d1f0c18a34434f224bb8895c34f3d90d86b17f8b298e680f"
+    },
+    {
+      "pergunta": "Q21",
+      "fonte": "scratch/pacote-decisao-v9-2026-12-14/sheets/folha_decisao_03_maos_v13_v12_v13BC_o1_V30.png",
+      "fonte_sha256": "9e5486899e343af94e1c6b62efa2609774e99c1719068d85802c3a469128dcb0",
+      "rotulo": "v13 o1 decurl35 titjob unhaL (proposta da frente, não decisão)",
+      "tipo": "norm",
+      "box_na_folha_v9": [
+        1354,
+        1904,
+        1998,
+        2706
+      ],
+      "destino_na_folha_v10": [
+        2012,
+        4116
+      ],
+      "tamanho": [
+        644,
+        802
+      ],
+      "sha256_pixels": "b4a9ac0cd5cc6ac2ff002aff5265ac8ba2d0d42e29ea1d9440d95a532b3b896e"
+    },
+    {
+      "pergunta": "Q21",
+      "fonte": "scratch/pacote-decisao-v9-2026-12-14/sheets/folha_decisao_03_maos_v13_v12_v13BC_o1_V30.png",
+      "fonte_sha256": "9e5486899e343af94e1c6b62efa2609774e99c1719068d85802c3a469128dcb0",
+      "rotulo": "V30 f_080 integral 1:1 (equivalente PARCIAL manga/mão)",
+      "tipo": "v30",
+      "box_na_folha_v9": [
+        703,
+        2756,
+        1987,
+        3558
+      ],
+      "destino_na_folha_v10": [
+        2672,
+        4116
+      ],
+      "tamanho": [
+        1284,
+        802
+      ],
+      "sha256_pixels": "fbc2cf0714a7c27e291cd3e2f81c1aeafa03e033dbd1193ac491b61d2c90e325"
+    },
+    {
+      "pergunta": "Q22",
+      "fonte": "scratch/pacote-decisao-v9-2026-12-14/sheets/folha_decisao_04_boca_blow_v14_V13D_V14ACE_V30.png",
+      "fonte_sha256": "f95f3154744b65366288dc8cf6bf52f20e2e3d47a9a0d83b3de7412efff4cf89",
+      "rotulo": "ANTES V13D v30roll contato",
+      "tipo": "norm",
+      "box_na_folha_v9": [
+        30,
+        200,
+        754,
+        1002
+      ],
+      "destino_na_folha_v10": [
+        32,
+        5760
+      ],
+      "tamanho": [
+        724,
+        802
+      ],
+      "sha256_pixels": "0f4e21064dbedece78a5b74266c04521ac07763007d3db8eb466f398c0d219ce"
+    },
+    {
+      "pergunta": "Q22",
+      "fonte": "scratch/pacote-decisao-v9-2026-12-14/sheets/folha_decisao_04_boca_blow_v14_V13D_V14ACE_V30.png",
+      "fonte_sha256": "f95f3154744b65366288dc8cf6bf52f20e2e3d47a9a0d83b3de7412efff4cf89",
+      "rotulo": "V14A estabilização v30roll contato",
+      "tipo": "norm",
+      "box_na_folha_v9": [
+        772,
+        200,
+        1496,
+        1002
+      ],
+      "destino_na_folha_v10": [
+        772,
+        5760
+      ],
+      "tamanho": [
+        724,
+        802
+      ],
+      "sha256_pixels": "707be83c8f37d8c7b295403d0955f3a9e9502c48060757391420eb269702333d"
+    },
+    {
+      "pergunta": "Q22",
+      "fonte": "scratch/pacote-decisao-v9-2026-12-14/sheets/folha_decisao_04_boca_blow_v14_V13D_V14ACE_V30.png",
+      "fonte_sha256": "f95f3154744b65366288dc8cf6bf52f20e2e3d47a9a0d83b3de7412efff4cf89",
+      "rotulo": "V14C âncora +28 v30roll contato",
+      "tipo": "norm",
+      "box_na_folha_v9": [
+        1514,
+        200,
+        2238,
+        1002
+      ],
+      "destino_na_folha_v10": [
+        1512,
+        5760
+      ],
+      "tamanho": [
+        724,
+        802
+      ],
+      "sha256_pixels": "adf0c46cd2cdc7a50d89ae78c0051830e1f1f9bda156b83ea63736ec98260787"
+    },
+    {
+      "pergunta": "Q22",
+      "fonte": "scratch/pacote-decisao-v9-2026-12-14/sheets/folha_decisao_04_boca_blow_v14_V13D_V14ACE_V30.png",
+      "fonte_sha256": "f95f3154744b65366288dc8cf6bf52f20e2e3d47a9a0d83b3de7412efff4cf89",
+      "rotulo": "V14E âncora +42 v30roll contato (sem presumir)",
+      "tipo": "norm",
+      "box_na_folha_v9": [
+        2256,
+        200,
+        2980,
+        1002
+      ],
+      "destino_na_folha_v10": [
+        2252,
+        5760
+      ],
+      "tamanho": [
+        724,
+        802
+      ],
+      "sha256_pixels": "3c325d45792b95bb70eccd9f4a1087c530038721f2d5ab9231cfca5654395037"
+    },
+    {
+      "pergunta": "Q22",
+      "fonte": "scratch/pacote-decisao-v9-2026-12-14/sheets/folha_decisao_04_boca_blow_v14_V13D_V14ACE_V30.png",
+      "fonte_sha256": "f95f3154744b65366288dc8cf6bf52f20e2e3d47a9a0d83b3de7412efff4cf89",
+      "rotulo": "V30 t=36,5 integral 1:1 (close; wide SEM equivalente direto)",
+      "tipo": "v30",
+      "box_na_folha_v9": [
+        863,
+        2756,
+        2147,
+        3558
+      ],
+      "destino_na_folha_v10": [
+        2992,
+        5760
+      ],
+      "tamanho": [
+        1284,
+        802
+      ],
+      "sha256_pixels": "c095b7d4bcf9d9c2d1214eda7d3a3f4933f5859d45a8fd07e53f75f9df95d46b"
+    }
+  ],
+  "saidas": {
+    "INDICE.md": "afc26ce4ffff3533659032668e7056ddb48611fb45558dd0dc749204d1f7c3cf",
+    "index.html": "adaf516e083405d9c21555302332b0dcc8ba87773c825d9eb7da7bb76252ed91",
+    "questionario.json": "730e0255713db218a39221eff11d056336c47c247a27bfb3d7ad8a6be5b51827",
+    "make_decisoes_v10.py": "59c8fb9b14b33dba2b35b786082855f829ca35eb969686d960167209c06c446d",
+    "sheets/folha_decisao_v10_adendo_Q19_Q22_1pagina.png": "ab0b76393b6b40bbf86e6613b29e1022e1fd8f281ed0ba6bde1313815ccc17d8"
+  }
+}
