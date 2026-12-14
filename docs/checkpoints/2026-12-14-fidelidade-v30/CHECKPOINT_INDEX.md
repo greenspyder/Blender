@@ -1082,3 +1082,53 @@ Fora da rodada 22: frentes vivas/parciais sem trio fechado no momento
 da coleta (circulo-preto-barriga-titjob-v30-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); barriga-umbigo-v27-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); infra-folha-veredito-id-3x-2026-12-14: ausente; rosto-prioridade-v12-2026-12-14: trio presente mas manifesto divergente (0 bad/1 miss: ['MISS folha_guarda_v12_v30.png']), nao coletado sem tolerar divergencia; rosto-prioridade-v13-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); nadegas-domo-entradas-v1-2026-12-14: trio presente mas manifesto divergente (1 bad/0 miss: ['BAD MANIFEST.sha256']), nao coletado sem tolerar divergencia; nadegas-domo-entradas-v2-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); nadegas-domo-entradas-v3-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); pacote-decisao-v24-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); decisoes-lucas-v25-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); titjob-squeeze-v50-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); infra-render-slot-ack-2ad-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); boca-blow-v20-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); perna-titjob-aplicacao-v7-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); pelve-v16-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); peca-pelve-v16-2026-12-14: trio presente mas manifesto divergente (2 bad/0 miss: ['BAD checkpoint.json', 'BAD eventos.jsonl']), nao coletado sem tolerar divergencia; peca-pelve-v18-2026-12-14: sem trio fechado (relatorio=True manifesto=False DONE=False); saia-v8-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); perna-titjob-v3-2026-12-14: trio presente mas manifesto divergente (2 bad/0 miss: ['BAD checkpoint.json', 'BAD eventos.jsonl']), nao coletado sem tolerar divergencia; perna-titjob-v4-2026-12-14: sem trio fechado (relatorio=True manifesto=True DONE=False); nadegas-costura-v19-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); maos-v16-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); corpo-unificado-v11-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); titjob-bracos-v7-2026-12-14: sem trio fechado (relatorio=True manifesto=False DONE=False); panties-pele-v12-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); cabelo-depois17-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); fluido-v26-2026-12-14: sem trio fechado (relatorio=True manifesto=False DONE=False); infra-checkpoint-auditoria-1aq-2026-12-14: ausente); binarios/folhas PNG/GLB/npz/logs/
 index.html e dumps de texto >400 kB (hashes nos manifestos);
 BRIEF/front/checkpoint/eventos/DONE (hashes nos manifestos).
+
+## Rodada 23 de commits graduais (2026-12-14, pos-rodada 22)
+
+Sobre `4d13367bc87c5814f964fa7a4b4f4129b77d150f` (246 a frente da ref local `origin/rose/menu-v2`, sem
+fetch/stale possivel): coletas completas posteriores com trio
+RELATORIO/INDICE+MANIFESTO+DONE/checkpoint verificados (0 bad/0 miss,
+nenhuma divergencia tolerada), em commits locais separados + este
+indice, so texto verbatim cmp/sha, zero
+binarios/PNG/GLB/npz/logs/index.html, dumps >400 kB fora declarados,
+nenhuma dose nao decidida integrada nem recomendada, reshape/tL fora,
+`proj-hibana` intocada.
+**H16 perfeito estacionado** (peito nao iterar), **bico tL rejeitado**
+(voltar ao pre-tL), vestido ok, prioridades
+**perna/bracos/maos/rosto/circulo/nadegas**. Coletas desta rodada
+(snapshot): circulo v30 e barriga v27, sem
+integracao presumida; guardas bloqueadas/doses nao decididas
+conforme relatorios. Rosto v12 divergente (1 miss folha, como v3-v11),
+nadegas-domo v1 (1 bad manifesto, nao corrigida), perna v3 e
+peca-pelve v16 (2 bad cada, reverificados) fora sem tolerar
+divergencia; demais posteriores parciais sem trio no snapshot fora. Worktree reconciliada
+limpa no HEAD da rodada 22, sem commits pre-existentes nem sujeira, nada duplicado.
+**Refinamento integral Lucas 2026-12-14 17:22-17:26 registrado:
+render que nao mostra a parte julgada nao conta como entrega** — sem
+roupa de verdade (casaco `body_010` oculto tambem, nao so
+vestido/calcinha; excecao Lucas rotulada, nao normativo),
+enquadramento afastado/aberto, parte para a camera em angulo legivel
+(ex.: nadega de tras afastada e de perfil), V30 lado a lado na mesma
+pose ou declarar sem equivalente direto; vistas/folhas legiveis para
+ele julgar. Registrar e aplicar nas entregas visuais, sem presumir
+dose/caminho por isto.
+Commits graduais autorizados por Lucas, mesmo sem frente pronta, so
+estado parcial verificado.
+**Total aguardando push: 249 commits locais** a frente da ref
+local; push pendente de palavra explicita nova de Lucas, sem
+push/fetch/rebase/force.
+Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.
+Hide normativo somente `dress_001*` + `panties_001*`, nunca
+`body_010*` normativo; excecao somente se Lucas pedir, rotulada
+como excecao dele, sem virar normativo. Clausula literal:
+V30/max_local/Lucas. 0.0.10, corpo nao fecha, nao 0.2.
+
+| frente | origem scratch | estado declarado no relatorio |
+|---|---|---|
+| circulo-preto-barriga-titjob-v30 | `~/workspace/scratch/circulo-preto-barriga-titjob-v30-2026-12-14/` | guarda snapshot trio nao fechado/fila ocupada/sem GLB unico, decidir_v30 vista contraria3/roupa sinonima4/ilegivel4 bloqueiam; nenhuma dose presumida/recomendada neste indice; H16 perfeito estacionado, tL rejeitado/vestido ok; DONE confere; manifesto: MANIFESTO.sha256 14 ok/0 bad/0 miss; RELATORIO.md sha256 `8cf1cd95442d13bd3ed819147cbe0f66fa2515b22ad3103aac5dcb346dc1f393`; commit `9a07cb6230fccb7f071dd6de0d4d60343d12e19b` (11 arquivos, 201316 bytes) |
+| barriga-umbigo-v27 | `~/workspace/scratch/barriga-umbigo-v27-2026-12-14/` | guarda offline teto circulo-v29, avaliar_v27 fecha 14 furos v26 incl vista legivel por camera completa Lucas 17:22-17:26, dose nao decidida; nenhuma dose presumida/recomendada neste indice; H16 perfeito estacionado, tL rejeitado/vestido ok; DONE confere; manifesto: MANIFESTO.json 11 ok/0 bad/0 miss; RELATORIO.md sha256 `930be12fe6a310f780d679432513a0ceed0cea26afd0363da863b168dbe45588`; commit `9beb1e86b13c007b7ee982cefbfd0ea1429d2d40` (10 arquivos, 95651 bytes) |
+
+Fora da rodada 23: frentes vivas/parciais sem trio fechado no momento
+da coleta (circulo-preto-barriga-titjob-v31-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); barriga-umbigo-v28-2026-12-14: ausente; infra-folha-veredito-id-3x-2026-12-14: ausente; rosto-prioridade-v12-2026-12-14: trio presente mas manifesto divergente (0 bad/1 miss: ['MISS folha_guarda_v12_v30.png']), nao coletado sem tolerar divergencia; rosto-prioridade-v13-2026-12-14: trio presente mas manifesto divergente (0 bad/1 miss: ['MISS folha_guarda_v13_v30.png']), nao coletado sem tolerar divergencia; nadegas-domo-entradas-v1-2026-12-14: trio presente mas manifesto divergente (1 bad/0 miss: ['BAD MANIFEST.sha256']), nao coletado sem tolerar divergencia; nadegas-domo-entradas-v2-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); nadegas-domo-entradas-v3-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); pacote-decisao-v24-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); decisoes-lucas-v25-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); titjob-squeeze-v50-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); infra-render-slot-ack-2ad-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); boca-blow-v20-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); perna-titjob-aplicacao-v7-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); pelve-v16-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); peca-pelve-v16-2026-12-14: trio presente mas manifesto divergente (2 bad/0 miss: ['BAD checkpoint.json', 'BAD eventos.jsonl']), nao coletado sem tolerar divergencia; peca-pelve-v18-2026-12-14: sem trio fechado (relatorio=True manifesto=False DONE=False); saia-v8-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); perna-titjob-v3-2026-12-14: trio presente mas manifesto divergente (2 bad/0 miss: ['BAD checkpoint.json', 'BAD eventos.jsonl']), nao coletado sem tolerar divergencia; perna-titjob-v4-2026-12-14: sem trio fechado (relatorio=True manifesto=True DONE=False); nadegas-costura-v19-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); maos-v16-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); corpo-unificado-v11-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); titjob-bracos-v7-2026-12-14: sem trio fechado (relatorio=True manifesto=False DONE=False); panties-pele-v12-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); cabelo-depois17-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); fluido-v26-2026-12-14: sem trio fechado (relatorio=True manifesto=False DONE=False); infra-checkpoint-auditoria-1aq-2026-12-14: ausente); binarios/folhas PNG/GLB/npz/logs/
+index.html e dumps de texto >400 kB (hashes nos manifestos);
+BRIEF/front/checkpoint/eventos/DONE (hashes nos manifestos).
