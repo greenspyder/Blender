@@ -1,0 +1,82 @@
+{
+ "checks": [
+  {
+   "check": "snapshot_decisao_consistente",
+   "ok": true,
+   "detalhe": "{'quando_unix': 1797275625, 'metodo': 'snapshot unico /proc/*/exe + loadavg no mesmo instante; sem polling/sleep', 'godot_vivos': 3, 'godot_cwds_amostra': ['/home/hatch/workspace/scratch/nadegas-costura-v16-2026-12-14/game16', '/home/hatch/workspace/scratch/peca-pelve-v16-2026-12-14/game', '/home/ha"
+  },
+  {
+   "check": "base_3i_manifesto_integro",
+   "ok": true,
+   "detalhe": "{'arquivos': 21, 'integros': 21}"
+  },
+  {
+   "check": "executor_sem_sleep",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "c2_recusa_exit3_sem_janela",
+   "ok": true,
+   "detalhe": "rc=3 {\"recusado\": \"sem janela exclusiva livre; nao executar, nao fazer polling, declarar pendente\", \"snapshot\": {\"quando_unix\": 1797275663, \"godot_vivos\": 3, \"load1\""
+  },
+  {
+   "check": "c2_recusa_nao_cria_saida",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "passe_id_recusa_so_por_load",
+   "ok": true,
+   "detalhe": "rc=3 {\"recusado\": \"sem janela exclusiva livre; nao executar, nao fazer polling, declarar pendente\", \"snapshot\": {\"quando_unix\": 1797275663, \"godot_vivos\": 0, \"load1\""
+  },
+  {
+   "check": "passe_id_recusa_exit3_sem_janela",
+   "ok": true,
+   "detalhe": "rc=3 {\"recusado\": \"sem janela exclusiva livre; nao executar, nao fazer polling, declarar pendente\", \"snapshot\": {\"quando_unix\": 1797275664, \"godot_vivos\": 3, \"load1\""
+  },
+  {
+   "check": "passe_id_libera_checklist_com_janela",
+   "ok": true,
+   "detalhe": "rc=0 {\"passe_id\": \"janela livre: seguir RECEITA 3c B (sem roupa, hide dress_001*+panties_001*, nunca body_010*, ID x16, MSAA off, conferir-id estrito, V30 lado a lado ou sem-equivalente com motivo)\", \"snap"
+  },
+  {
+   "check": "stub_3_jobs",
+   "ok": true,
+   "detalhe": "rc=0 stub: 1/180 jobs prontos\nstub: 2/180 jobs prontos\nstub: 3/180 jobs prontos\nstub: 3/180 prontos (3 novos)"
+  },
+  {
+   "check": "stub_retomada_sem_duplicar",
+   "ok": true,
+   "detalhe": "6"
+  },
+  {
+   "check": "stub_estrutura_plano_180",
+   "ok": true,
+   "detalhe": "{'jobs': 180, 'estratos': 6, 'n_por_estrato': 30, 'celulas': 18, 'n_por_celula': 10}"
+  },
+  {
+   "check": "stub_recusa_dir_confirmatorio",
+   "ok": true,
+   "detalhe": "rc=2"
+  },
+  {
+   "check": "nenhum_confirmatorio_criado",
+   "ok": true,
+   "detalhe": ""
+  }
+ ],
+ "ok": 13,
+ "total": 13,
+ "snapshot_usado": {
+  "godot_vivos": 3,
+  "loadavg": [
+   15.11,
+   11.21,
+   9.77
+  ],
+  "ncpu": 4,
+  "janela_exclusiva_livre": false
+ },
+ "nota": "nenhum job confirmatorio, comparador real ou Godot executado; stub sem evidencia C2; liberacao so do checklist, sem render"
+}
