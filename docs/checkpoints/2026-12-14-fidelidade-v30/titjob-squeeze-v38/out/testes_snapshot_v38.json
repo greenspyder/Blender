@@ -1,0 +1,67 @@
+{
+ "testes": [
+  {
+   "teste": "liberado_sintetico_png_valida",
+   "ok": true,
+   "detalhe": "digest=6b8dd9f6630c3a0901e7e43598b632df72cfadbf76ec6470f96618c835e6e648"
+  },
+  {
+   "teste": "determinismo_digest",
+   "ok": true,
+   "detalhe": "mesmo conteudo, mesmo digest"
+  },
+  {
+   "teste": "folha_png_falsa_bloqueia",
+   "ok": true,
+   "detalhe": "motivos=['bracos_v7: MANIFESTO_V7.txt: folha nao e PNG valido (assinatura/IHDR/CRC/dimensoes): sheets/folha_v30_lado_a_lado.png', 'bracos_v7: sem folha .png PNG-valida fechada no manifesto (folha/sheets, hash conferindo, IHDR>0)']"
+  },
+  {
+   "teste": "folha_ihdr_crc_errado_bloqueia",
+   "ok": true,
+   "detalhe": "CRC IHDR nao confere"
+  },
+  {
+   "teste": "folha_symlink_escape_bloqueia",
+   "ok": true,
+   "detalhe": "motivos=['bracos_v7: MANIFESTO_V7.txt: symlink/escape para fora: sheets/folha_v30_lado_a_lado.png', 'bracos_v7: sem folha .png PNG-valida fechada no manifesto (folha/sheets, hash conferindo, IHDR>0)']"
+  },
+  {
+   "teste": "manifesto_duplicata_bloqueia",
+   "ok": true,
+   "detalhe": "duas linhas mesmo path"
+  },
+  {
+   "teste": "done_substring_nao_token_bloqueia",
+   "ok": true,
+   "detalhe": "substring de hex longo nao e token"
+  },
+  {
+   "teste": "mutacao_relatorio_rejeitada",
+   "ok": true,
+   "detalhe": "motivos=['bracos_v7: MANIFESTO_V7.txt: hash nao confere: RELATORIO_V7.md']"
+  },
+  {
+   "teste": "fila_ocupada_bloqueia_exit2",
+   "ok": true,
+   "detalhe": "motivos=['fila ocupada: 1 processo(s) Godot em /proc']"
+  },
+  {
+   "teste": "leitura_rasgada_invalida",
+   "ok": true,
+   "detalhe": "passa1 != passa2"
+  },
+  {
+   "teste": "folha_fora_manifesto_bloqueia",
+   "ok": true,
+   "detalhe": "hash+folha exige manifesto"
+  },
+  {
+   "teste": "snapshot_velho_nao_autoriza_apos_fechar",
+   "ok": true,
+   "detalhe": "exige snapshot novo/frente nova, sem polling"
+  }
+ ],
+ "ok": 12,
+ "total": 12,
+ "nota": "sintetico em tmp; trio real so no snapshot unico"
+}

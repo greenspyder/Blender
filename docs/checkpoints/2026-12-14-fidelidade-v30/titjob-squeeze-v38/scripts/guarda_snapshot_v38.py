@@ -1,0 +1,285 @@
+#!/usr/bin/env python3
+"""Guarda anti-TOCTOU de SNAPSHOT UNICO v38 (offline, somente leitura).
+
+Base v37 (leitura dupla, digest canonico de conteudo, decisao vinculada
+ao digest, sem polling; bloqueado nao autoriza depois, liberado so com
+verificar(digest) identico antes de cada Godot; exit 0 liberado / 2
+bloqueado). Endurecimento NOVO v38 sobre o criterio trio hash+folha --
+a v37 aceitava qualquer arquivo nao-vazio chamado folha*.png:
+1. Folha tem de ser PNG de verdade: assinatura de 8 bytes, primeiro
+   chunk IHDR (len 13) com CRC conferindo e largura/altura > 0.
+   Dimensoes entram no digest. Texto renomeado .png bloqueia.
+2. Escape por symlink: todo alvo de manifesto, e RELATORIO/DONE/
+   checkpoint/MANIFESTO do trio, tem de resolver (realpath) para
+   dentro do diretorio da frente. A v37 so barrava '..' e absoluto;
+   symlink interno apontando para fora passava com hash conferindo.
+3. Linha duplicada de path no manifesto bloqueia (ambiguidade: duas
+   linhas para o mesmo path com hashes diferentes nao podem uma
+   'cobrir' a outra).
+4. DONE tem de conter o sha256 do checkpoint como token isolado
+   (linha/token exato de 64 hex), nao substring de hex mais longo.
+Proprios (4 shaders+receita) idem: symlink para fora da base bloqueia.
+Limites herdados: hash prova integridade, nao autoria; leitura dupla
+nao ve ABA; fila /proc e fotografia (janela residual sem lock).
+Nao compila/renderiza/escreve nada."""
+import argparse, hashlib, json, os, re, struct, sys, time, zlib
+from datetime import datetime, timezone
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent.parent
+SCR = BASE.parent
+TRIO = [("bracos_v7", "titjob-bracos-v7-2026-12-14", "v7"),
+        ("maos_v16", "maos-v16-2026-12-14", "v16"),
+        ("unificado_v11", "corpo-unificado-v11-2026-12-14", "v11")]
+ESPERADO_PROPRIO = {
+    "squeeze_v38.gdshader":
+        "d9a60262e856c6551feb910a78e428cc1d4bcc83b8a211b06aefa7eac6c28f06",
+    "squeeze_v38_blend.gdshader":
+        "939b4b7d562fe5e791fe5d5a6d2927893b041022162cd7bfe6d9de34df1ce30d",
+    "squeeze_v38_quintico.gdshader":
+        "b957797cb6bbb4ed6b9f3634d60dae69f70db1f59beadf6a3a026a359d86cd90",
+    "squeeze_v38_centroplano.gdshader":
+        "d723a64094bcb6efc03f76f26f74d5ab928f20ca38d8eacd59a543f8780fd551",
+    "receita_base_v30.json":
+        "9f10982e778b6030b4758d6d367f680c59cc610f1c6695b7477d7b3bf856167b"}
+PNG_SIG = b"\x89PNG\r\n\x1a\n"
+
+def sha(p):
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+def canonico(obj):
+    return json.dumps(obj, sort_keys=True, ensure_ascii=False,
+                      separators=(",", ":"))
+
+def dentro(alvo, raiz):
+    """realpath do alvo dentro da raiz resolvida (anti-symlink)."""
+    try:
+        Path(alvo).resolve().relative_to(Path(raiz).resolve())
+        return True
+    except (ValueError, OSError):
+        return False
+
+def png_info(p):
+    """(largura, altura) se PNG valido (assinatura+IHDR+CRC), senao None."""
+    try:
+        dados = Path(p).read_bytes()[:64]
+    except OSError:
+        return None
+    if len(dados) < 33 or dados[:8] != PNG_SIG:
+        return None
+    (clen,) = struct.unpack(">I", dados[8:12])
+    if clen != 13 or dados[12:16] != b"IHDR":
+        return None
+    ihdr = dados[16:29]
+    (crc,) = struct.unpack(">I", dados[29:33])
+    if zlib.crc32(b"IHDR" + ihdr) & 0xFFFFFFFF != crc:
+        return None
+    w, h = struct.unpack(">II", ihdr[:8])
+    return (w, h) if w > 0 and h > 0 else None
+
+def frente_estado(p, versao):
+    motivos = []
+    if not p.is_dir():
+        return {"existe": False, "fechou_hash_folha": False,
+                "motivos": ["diretorio ausente"]}
+    rels = sorted(x.name for x in p.glob("RELATORIO*.md")
+                  if versao in x.name.lower())
+    rel_detalhe = []
+    for r in rels:
+        escapa = not dentro(p / r, p)
+        if escapa:
+            motivos.append(f"RELATORIO symlink/escape para fora: {r}")
+        rel_detalhe.append({"nome": r, "sha256": sha(p / r),
+                            "bytes": (p / r).stat().st_size,
+                            "escape_symlink": escapa})
+    rel_ok = [d["nome"] for d in rel_detalhe
+              if d["bytes"] >= 200 and not d["escape_symlink"]]
+    if not rels:
+        motivos.append("sem RELATORIO da versao")
+    elif not rel_ok and not any("escape" in m for m in motivos):
+        motivos.append("RELATORIO da versao vazio/curto (<200B)")
+    done, ck = p / "DONE", p / "checkpoint.json"
+    for nome, alvo in (("DONE", done), ("checkpoint.json", ck)):
+        if alvo.exists() and not dentro(alvo, p):
+            motivos.append(f"{nome} symlink/escape para fora")
+    done_det = {"existe": done.exists(),
+                "sha256": sha(done) if done.exists() else None,
+                "bytes": done.stat().st_size if done.exists() else None}
+    ck_det = {"existe": ck.exists(),
+              "sha256": sha(ck) if ck.exists() else None}
+    if not done.exists():
+        motivos.append("sem DONE")
+    elif done_det["bytes"] == 0:
+        motivos.append("DONE vazio")
+    ck_ok = None
+    if ck.exists():
+        tokens = re.findall(r"[0-9a-fA-F]+",
+                            done.read_text(errors="replace")) \
+            if done_det["bytes"] else []
+        ck_ok = bool(done_det["bytes"] and
+                     ck_det["sha256"] in [t.lower() for t in tokens])
+        if done_det["bytes"] and not ck_ok:
+            motivos.append("DONE nao contem sha256 do checkpoint.json "
+                           "como token isolado")
+    mans = sorted(x.name for x in p.glob("MANIFESTO*") if x.is_file())
+    man_detalhe, folhas_fechadas = [], []
+    if not mans:
+        motivos.append("sem MANIFESTO")
+    for mn in mans:
+        if not dentro(p / mn, p):
+            motivos.append(f"{mn} symlink/escape para fora")
+        linhas = [l for l in (p / mn).read_text(errors="replace").splitlines()
+                  if l.strip()]
+        erros, inclui_rel, vistos = [], False, set()
+        if not linhas:
+            erros.append("manifesto vazio")
+        for ln in linhas:
+            m = re.fullmatch(r"([0-9a-f]{64})  (.+)", ln)
+            if not m:
+                erros.append(f"linha malformada: {ln[:60]!r}")
+                continue
+            rel, alvo = m.group(2), p / m.group(2)
+            if rel in vistos:
+                erros.append(f"path duplicado no manifesto: {rel}")
+                continue
+            vistos.add(rel)
+            if rel in rel_ok:
+                inclui_rel = True
+            if Path(rel).is_absolute() or ".." in Path(rel).parts:
+                erros.append(f"path com escape: {rel}")
+            elif not alvo.is_file():
+                erros.append(f"arquivo do manifesto ausente: {rel}")
+            elif not dentro(alvo, p):
+                erros.append(f"symlink/escape para fora: {rel}")
+            elif sha(alvo) != m.group(1):
+                erros.append(f"hash nao confere: {rel}")
+            elif (rel.lower().endswith(".png")
+                  and ("folha" in Path(rel).name.lower()
+                       or rel.startswith("sheets/"))):
+                info = png_info(alvo)
+                if info is None:
+                    erros.append(f"folha nao e PNG valido "
+                                 f"(assinatura/IHDR/CRC/dimensoes): {rel}")
+                else:
+                    folhas_fechadas.append(
+                        {"path": rel, "largura": info[0], "altura": info[1]})
+        if linhas and not inclui_rel:
+            erros.append("manifesto nao inclui o RELATORIO da versao")
+        man_detalhe.append({"nome": mn, "sha256": sha(p / mn),
+                            "linhas": len(linhas), "erros": erros,
+                            "inclui_relatorio": inclui_rel})
+        motivos += [f"{mn}: {e}" for e in erros]
+    if not folhas_fechadas:
+        motivos.append("sem folha .png PNG-valida fechada no manifesto "
+                       "(folha/sheets, hash conferindo, IHDR>0)")
+    return {"existe": True, "relatorios": rel_detalhe,
+            "relatorio_ok": rel_ok, "done": done_det,
+            "checkpoint": ck_det, "checkpoint_done_confere": ck_ok,
+            "manifestos": man_detalhe,
+            "folhas_fechadas": sorted(folhas_fechadas,
+                                      key=lambda f: f["path"]),
+            "fechou_hash_folha": not motivos, "motivos": motivos}
+
+def godot_procs():
+    n, scripts = 0, set()
+    for pid in os.listdir("/proc"):
+        if not pid.isdigit():
+            continue
+        try:
+            exe = os.readlink(f"/proc/{pid}/exe")
+            if "godot" not in Path(exe).name.lower():
+                continue
+            cmd = Path(f"/proc/{pid}/cmdline").read_bytes() \
+                .replace(b"\0", b" ").decode(errors="replace")
+        except OSError:
+            continue
+        n += 1
+        for tok in cmd.split():
+            if tok.endswith(".gd") or tok == "--import":
+                scripts.add(tok)
+    return n, sorted(scripts)
+
+def _passa(scr, base):
+    trio = {nome: frente_estado(Path(scr) / d, v) for nome, d, v in TRIO}
+    proprio, proprio_escape = {}, []
+    for k in ESPERADO_PROPRIO:
+        alvo = Path(base) / k
+        proprio[k] = sha(alvo) if alvo.exists() else None
+        if alvo.exists() and not dentro(alvo, base):
+            proprio_escape.append(k)
+    return {"trio": trio, "proprio_sha256": proprio,
+            "proprio_escape_symlink": sorted(proprio_escape)}
+
+def capturar(scr=SCR, base=BASE, proc_fn=godot_procs, hook=None):
+    """Um snapshot. hook (so testes) roda entre a fila e a passa 2."""
+    passa1 = _passa(scr, base)
+    n, scripts = proc_fn()
+    if hook is not None:
+        hook()
+    passa2 = _passa(scr, base)
+    consistente = canonico(passa1) == canonico(passa2)
+    material = {"trio": passa2["trio"],
+                "proprio_sha256": passa2["proprio_sha256"],
+                "proprio_escape_symlink": passa2["proprio_escape_symlink"],
+                "fila": {"godot_procs": n, "godot_scripts": scripts}}
+    digest = hashlib.sha256(canonico(material).encode()).hexdigest()
+    trio = passa2["trio"]
+    fechou = all(v["fechou_hash_folha"] for v in trio.values())
+    proprio_ok = (passa2["proprio_sha256"] == ESPERADO_PROPRIO
+                  and not passa2["proprio_escape_symlink"])
+    motivos = [f"{k}: {m}" for k, v in trio.items() for m in v["motivos"]]
+    if not consistente:
+        motivos.append("leitura rasgada: estado mudou durante a captura "
+                       "(passa1 != passa2), snapshot invalido")
+    if passa2["proprio_sha256"] != ESPERADO_PROPRIO:
+        motivos.append(f"shader/receita hash != esperado: "
+                       f"{passa2['proprio_sha256']}")
+    if passa2["proprio_escape_symlink"]:
+        motivos.append(f"proprio symlink/escape para fora: "
+                       f"{passa2['proprio_escape_symlink']}")
+    if n:
+        motivos.append(f"fila ocupada: {n} processo(s) Godot em /proc")
+    liberado = bool(consistente and fechou and proprio_ok and n == 0)
+    return {"guarda": "v38 snapshot unico anti-TOCTOU (leitura dupla, "
+                      "digest canonico, PNG-valida+anti-symlink+"
+                      "anti-duplicata+DONE-token)",
+            "capturado_em_utc": datetime.now(timezone.utc).isoformat(),
+            "capturado_em_epoch": time.time(),
+            "leitura_consistente": consistente,
+            "trio": trio, "trio_fechou_hash_folha": fechou,
+            "proprio_sha256": passa2["proprio_sha256"],
+            "proprio_ok": proprio_ok,
+            "fila": material["fila"], "fila_livre": n == 0,
+            "digest": digest,
+            "liberado_compilar_renderizar": liberado,
+            "exit_code_guarda": 0 if liberado else 2,
+            "motivos_bloqueio": motivos,
+            "anti_toctou": "bloqueado (exit2) nao autoriza mesmo se "
+                           "fechar depois (snapshot novo/frente nova, "
+                           "sem polling/re-checagem); liberado so com "
+                           "verificar(digest) identico imediatamente "
+                           "antes de cada Godot"}
+
+def verificar(digest_esperado, scr=SCR, base=BASE, proc_fn=godot_procs):
+    """Recaptura e exige liberado E digest identico ao snapshot unico."""
+    snap = capturar(scr=scr, base=base, proc_fn=proc_fn)
+    snap["digest_esperado"] = digest_esperado
+    snap["digest_confere"] = snap["digest"] == digest_esperado
+    snap["autoriza_godot_agora"] = bool(
+        snap["liberado_compilar_renderizar"] and snap["digest_confere"])
+    return snap
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--scr", default=str(SCR))
+    ap.add_argument("--base", default=str(BASE))
+    ap.add_argument("--esperado", default=None,
+                    help="digest do snapshot unico a conferir")
+    a = ap.parse_args()
+    if a.esperado:
+        s = verificar(a.esperado, scr=Path(a.scr), base=Path(a.base))
+        print(json.dumps(s, indent=1, ensure_ascii=False))
+        sys.exit(0 if s["autoriza_godot_agora"] else 2)
+    s = capturar(scr=Path(a.scr), base=Path(a.base))
+    print(json.dumps(s, indent=1, ensure_ascii=False))
+    sys.exit(0 if s["liberado_compilar_renderizar"] else 2)
