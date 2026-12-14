@@ -1,0 +1,20 @@
+{
+ "clausula": "Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.",
+ "fontes_sha256": {
+  "BRIEF.json": "f28abb4992aa19b054ea8379a1a8badd1a3637dae15c991c9497c53cbc8bf039",
+  "../barriga-umbigo-v11-2026-12-14/RELATORIO.md": "e5cea4a49cc6b29680fac37089be39637b7d9e99707dce5e9c45c62735444102",
+  "../barriga-umbigo-v11-2026-12-14/MANIFESTO.json": "03151edd4244dcac7592ac913fb1dffa41ee167f1ea1120e68713fdd679a20ab",
+  "../barriga-umbigo-v11-2026-12-14/checkpoint.json": "a2177140dbb48645f2e83b466e8c12c21dce6a7577ad644f880f1831326f4c23",
+  "../barriga-umbigo-v11-2026-12-14/receita_contrato_v11.json": "cfcbe2025a73c457088f6f1a37268c3a115b0c9cf14626a09407b15cdb4b881e",
+  "../barriga-umbigo-v11-2026-12-14/scripts/gerar_contrato.py": "e8a8c01ea76a094dd53deea91e9270f66369f3aed778ac68e82e8b27bc360a51",
+  "../barriga-umbigo-v9-2026-12-14/sheets/folha_decisao_v9.png": "7a9b3d14b39ff2673dc0310fe8005db6fe7c66c401c7bc457065ea6fcde64510",
+  "../pelve-v14-2026-12-14/RELATORIO_V14.md": "0e6e5ec0acf363dabcc61dd55f35f44993accaccd80dad3c160b25e6ecb75a3a",
+  "../pelve-v14-2026-12-14/checkpoint.json": "d7ba3d88e7567a14624e320631ed7d4bcd32027aff1b951e87a6de14bfcbf5a6",
+  "../pelve-v14-2026-12-14/MANIFESTO_V14.sha256": "bb3e220f2fb49d6ae23fa04a8511791ea33573c73cfd657db636fcb5369e669c",
+  "../circulo-preto-barriga-titjob-v16-2026-12-14/RELATORIO.md": "86adee9f7be50dc782fc15ca492cfa0c69e250976bb22966775b48bcc2504912",
+  "../circulo-preto-barriga-titjob-v16-2026-12-14/checkpoint.json": "1a4c96adc6b0564d02d1cc81a28e209f559e9aeb73de8bed38d14459db049704",
+  "../circulo-preto-barriga-titjob-v16-2026-12-14/MANIFESTO.sha256": "21df130164801e6707200852a9292be426ceaa078afe507123a8ec86cbbdb41b",
+  "../circulo-preto-barriga-titjob-v16-2026-12-14/sheets/folha_v2_referencia.png": "b3b322579aeee4a570b1b70beaba211207cce4ee8e86c77eaac79f3ec6bbd61f"
+ },
+ "nota": "somente fontes fechadas; unificado-v11/pelve-v15 vivas sao snapshot em guarda, nao input hash"
+}
