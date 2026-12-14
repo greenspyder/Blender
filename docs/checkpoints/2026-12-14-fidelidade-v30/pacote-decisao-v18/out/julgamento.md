@@ -1,0 +1,5 @@
+# Julgamento visual — pacote decisão v18 (manual, após olhar)
+
+Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.
+
+Olhei cabeçalhos com zoom das folhas novas 28 (círculo v2–v5 Q33), 29 (peça v14 Q9), 30 (rosto D Q13–Q15) e 31 (perna P4 Q34/Q35): títulos/cláusula literal/rótulos de fonte+sha256 integral legíveis, recortes 1:1 pixel-idênticos 111/111, fontes antes=depois. Folha 28: antes/variantes barriga lisa sem círculo legível no cabeçalho, V30 parcial/sem equivalente declarados, hide normativo `dress_001*`+`panties_001*`, `body_010*` só DIAG. Folha 29: DIAG-T rotulado na fonte, amazon sem equivalente declarado. Folha 30: A/B/C/D w50/w100 comparáveis no close, V30 sem equivalente direto declarado, DIAG sem cabelo rotulado. Folha 31: V30 f080 sem equivalente de perna inteira declarado na própria folha, variantes P4/legfix legíveis. DIAG rotulado nunca é validação. Nenhuma dose/caminho presumido; Q33/Q35 e demais aguardam Lucas. Sem render/Godot/commit/push/integração nesta frente.
