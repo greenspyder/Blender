@@ -1,0 +1,601 @@
+{
+ "parser": [
+  {
+   "caso": "canonico",
+   "tipo": "ack-gate",
+   "esperado": "ack-gate"
+  },
+  {
+   "caso": "espacos_ascii_extras",
+   "tipo": "invalido",
+   "esperado": "invalido"
+  },
+  {
+   "caso": "tab_separador",
+   "tipo": "invalido",
+   "esperado": "invalido"
+  },
+  {
+   "caso": "newline_final",
+   "tipo": "invalido",
+   "esperado": "invalido"
+  },
+  {
+   "caso": "sem_render_espacos",
+   "tipo": "invalido",
+   "esperado": "invalido"
+  },
+  {
+   "caso": "texto_longo",
+   "tipo": "invalido",
+   "esperado": "invalido"
+  },
+  {
+   "caso": "sha_maiusculo",
+   "tipo": "invalido",
+   "esperado": "invalido"
+  },
+  {
+   "caso": "versao_maiuscula",
+   "tipo": "invalido",
+   "esperado": "invalido"
+  },
+  {
+   "caso": "comando_maiusculo",
+   "tipo": "invalido",
+   "esperado": "invalido"
+  },
+  {
+   "caso": "nbsp_separador",
+   "tipo": "invalido",
+   "esperado": "invalido"
+  },
+  {
+   "caso": "zero_width_no_comando",
+   "tipo": "invalido",
+   "esperado": "invalido"
+  },
+  {
+   "caso": "homoglyph_cirilico",
+   "tipo": "invalido",
+   "esperado": "invalido"
+  },
+  {
+   "caso": "crase_markdown",
+   "tipo": "invalido",
+   "esperado": "invalido"
+  },
+  {
+   "caso": "prefixo_ok",
+   "tipo": "invalido",
+   "esperado": "invalido"
+  },
+  {
+   "caso": "sufixo_ponto",
+   "tipo": "invalido",
+   "esperado": "invalido"
+  },
+  {
+   "caso": "sha_prefixo_0x",
+   "tipo": "invalido",
+   "esperado": "invalido"
+  },
+  {
+   "caso": "sha_com_hifens",
+   "tipo": "invalido",
+   "esperado": "invalido"
+  },
+  {
+   "caso": "duas_linhas",
+   "tipo": "invalido",
+   "esperado": "invalido"
+  },
+  {
+   "caso": "sem_render_ponto",
+   "tipo": "invalido",
+   "esperado": "invalido"
+  },
+  {
+   "caso": "sem_render_espaco_interno",
+   "tipo": "invalido",
+   "esperado": "invalido"
+  },
+  {
+   "caso": "versao_2h_futura",
+   "tipo": "invalido",
+   "esperado": "invalido"
+  },
+  {
+   "caso": "rotulo_2g_sha_2e",
+   "tipo": "invalido",
+   "esperado": "invalido"
+  },
+  {
+   "caso": "controle_nul",
+   "tipo": "invalido",
+   "esperado": "invalido"
+  }
+ ],
+ "quorum": [
+  {
+   "cenario": "base_sem_deriva_go",
+   "decisao": "GO",
+   "motivos": [],
+   "faltantes": [],
+   "desconhecidos": []
+  },
+  {
+   "cenario": "frente_nova_na_janela_nogo",
+   "decisao": "NO-GO",
+   "motivos": [
+    "remetente_fora_do_roster_reauditar"
+   ],
+   "faltantes": [],
+   "desconhecidos": [
+    "corpo-nova"
+   ]
+  },
+  {
+   "cenario": "ack_de_frente_que_saiu_nogo",
+   "decisao": "NO-GO",
+   "motivos": [
+    "remetente_fora_do_roster_reauditar"
+   ],
+   "faltantes": [],
+   "desconhecidos": [
+    "corpo-sim-3"
+   ]
+  },
+  {
+   "cenario": "roster_recongelado_go",
+   "decisao": "GO",
+   "motivos": [],
+   "faltantes": [],
+   "desconhecidos": []
+  },
+  {
+   "cenario": "dono_trocado_sem_ack_gate_nogo",
+   "decisao": "NO-GO",
+   "motivos": [
+    "dono_sem_ack_gate_valido",
+    "ack_incompleto",
+    "ack_rejeitado"
+   ],
+   "faltantes": [
+    "corpo-sim-2"
+   ],
+   "desconhecidos": []
+  },
+  {
+   "cenario": "excecao_2e_de_outra_frente_nogo",
+   "decisao": "NO-GO",
+   "motivos": [
+    "ack_incompleto",
+    "ack_rejeitado"
+   ],
+   "faltantes": [
+    "corpo-sim-2"
+   ],
+   "desconhecidos": []
+  },
+  {
+   "cenario": "excecao_2e_certa_go_condicional",
+   "decisao": "GO_CONDICIONAL",
+   "motivos": [],
+   "faltantes": [],
+   "desconhecidos": []
+  },
+  {
+   "cenario": "t_nan_nogo",
+   "decisao": "NO-GO",
+   "motivos": [
+    "dono_sem_ack_gate_valido",
+    "ack_incompleto",
+    "ack_rejeitado"
+   ],
+   "faltantes": [
+    "corpo-sim-1"
+   ],
+   "desconhecidos": []
+  },
+  {
+   "cenario": "t_inf_nogo",
+   "decisao": "NO-GO",
+   "motivos": [
+    "dono_sem_ack_gate_valido",
+    "ack_incompleto",
+    "ack_rejeitado"
+   ],
+   "faltantes": [
+    "corpo-sim-1"
+   ],
+   "desconhecidos": []
+  },
+  {
+   "cenario": "t_bool_nogo",
+   "decisao": "NO-GO",
+   "motivos": [
+    "dono_sem_ack_gate_valido",
+    "ack_incompleto",
+    "ack_rejeitado"
+   ],
+   "faltantes": [
+    "corpo-sim-1"
+   ],
+   "desconhecidos": []
+  },
+  {
+   "cenario": "t_texto_nogo",
+   "decisao": "NO-GO",
+   "motivos": [
+    "dono_sem_ack_gate_valido",
+    "ack_incompleto",
+    "ack_rejeitado"
+   ],
+   "faltantes": [
+    "corpo-sim-1"
+   ],
+   "desconhecidos": []
+  },
+  {
+   "cenario": "ack_nao_objeto_nogo",
+   "decisao": "NO-GO",
+   "motivos": [
+    "ack_rejeitado"
+   ],
+   "faltantes": [],
+   "desconhecidos": []
+  },
+  {
+   "cenario": "roster_entrada_invalida_nogo",
+   "decisao": "NO-GO",
+   "motivos": [
+    "roster_com_front_id_invalido"
+   ],
+   "faltantes": [],
+   "desconhecidos": []
+  },
+  {
+   "cenario": "janela_nan_nogo",
+   "decisao": "NO-GO",
+   "motivos": [
+    "janela_invalida"
+   ],
+   "faltantes": [],
+   "desconhecidos": []
+  },
+  {
+   "cenario": "tardio_ciclo1_nogo",
+   "decisao": "NO-GO",
+   "motivos": [
+    "ack_incompleto"
+   ],
+   "faltantes": [
+    "corpo-sim-3"
+   ],
+   "desconhecidos": []
+  },
+  {
+   "cenario": "recoleta_ciclo2_go",
+   "decisao": "GO",
+   "motivos": [],
+   "faltantes": [],
+   "desconhecidos": []
+  },
+  {
+   "cenario": "dono_fora_do_roster_nogo",
+   "decisao": "NO-GO",
+   "motivos": [
+    "dono_fora_do_roster_reauditar",
+    "dono_sem_ack_gate_valido",
+    "remetente_fora_do_roster_reauditar"
+   ],
+   "faltantes": [],
+   "desconhecidos": [
+    "dono-externo"
+   ]
+  },
+  {
+   "cenario": "roster_nao_lista_nogo",
+   "decisao": "NO-GO",
+   "motivos": [
+    "roster_malformado",
+    "roster_vazio",
+    "dono_fora_do_roster_reauditar",
+    "dono_sem_ack_gate_valido",
+    "remetente_fora_do_roster_reauditar"
+   ],
+   "faltantes": [],
+   "desconhecidos": [
+    "corpo-sim-1",
+    "corpo-sim-2",
+    "corpo-sim-3",
+    "infra-sim"
+   ]
+  },
+  {
+   "cenario": "acks_nao_lista_nogo",
+   "decisao": "NO-GO",
+   "motivos": [
+    "acks_malformados",
+    "dono_sem_ack_gate_valido",
+    "ack_incompleto"
+   ],
+   "faltantes": [
+    "corpo-sim-1",
+    "corpo-sim-2",
+    "corpo-sim-3",
+    "infra-sim"
+   ],
+   "desconhecidos": []
+  },
+  {
+   "cenario": "excecao_unhashable_nogo",
+   "decisao": "NO-GO",
+   "motivos": [
+    "excecoes_malformadas"
+   ],
+   "faltantes": [],
+   "desconhecidos": []
+  },
+  {
+   "cenario": "roster_texto_nogo",
+   "decisao": "NO-GO",
+   "motivos": [
+    "roster_malformado",
+    "roster_vazio",
+    "dono_fora_do_roster_reauditar",
+    "dono_sem_ack_gate_valido",
+    "remetente_fora_do_roster_reauditar"
+   ],
+   "faltantes": [],
+   "desconhecidos": [
+    "corpo-sim-1",
+    "corpo-sim-2",
+    "corpo-sim-3",
+    "infra-sim"
+   ]
+  },
+  {
+   "cenario": "roster_id_unhashable_nogo",
+   "decisao": "NO-GO",
+   "motivos": [
+    "roster_com_front_id_invalido",
+    "dono_fora_do_roster_reauditar",
+    "dono_sem_ack_gate_valido",
+    "remetente_fora_do_roster_reauditar"
+   ],
+   "faltantes": [],
+   "desconhecidos": [
+    "corpo-sim-1",
+    "corpo-sim-2",
+    "corpo-sim-3",
+    "infra-sim"
+   ]
+  },
+  {
+   "cenario": "ack_fid_unhashable_nogo",
+   "decisao": "NO-GO",
+   "motivos": [
+    "dono_sem_ack_gate_valido",
+    "ack_incompleto",
+    "remetente_fora_do_roster_reauditar"
+   ],
+   "faltantes": [
+    "corpo-sim-1",
+    "corpo-sim-2",
+    "corpo-sim-3",
+    "infra-sim"
+   ],
+   "desconhecidos": [
+    "<list>"
+   ]
+  },
+  {
+   "cenario": "dono_unhashable_nogo",
+   "decisao": "NO-GO",
+   "motivos": [
+    "dono_fora_do_roster_reauditar",
+    "dono_sem_ack_gate_valido"
+   ],
+   "faltantes": [],
+   "desconhecidos": []
+  },
+  {
+   "cenario": "janela_texto_nogo",
+   "decisao": "NO-GO",
+   "motivos": [
+    "janela_invalida"
+   ],
+   "faltantes": [],
+   "desconhecidos": []
+  },
+  {
+   "cenario": "t_int_gigante_nogo",
+   "decisao": "NO-GO",
+   "motivos": [
+    "dono_sem_ack_gate_valido",
+    "ack_incompleto",
+    "ack_rejeitado"
+   ],
+   "faltantes": [
+    "corpo-sim-1"
+   ],
+   "desconhecidos": []
+  },
+  {
+   "cenario": "front_id_espaco_newline_nogo",
+   "decisao": "NO-GO",
+   "motivos": [
+    "roster_com_front_id_invalido",
+    "dono_fora_do_roster_reauditar",
+    "dono_sem_ack_gate_valido",
+    "remetente_fora_do_roster_reauditar"
+   ],
+   "faltantes": [],
+   "desconhecidos": [
+    " a\nb "
+   ]
+  },
+  {
+   "cenario": "front_id_maiuscula_unicode_nogo",
+   "decisao": "NO-GO",
+   "motivos": [
+    "roster_com_front_id_invalido",
+    "dono_fora_do_roster_reauditar",
+    "dono_sem_ack_gate_valido",
+    "remetente_fora_do_roster_reauditar"
+   ],
+   "faltantes": [],
+   "desconhecidos": [
+    "Aé"
+   ]
+  },
+  {
+   "cenario": "excecao_nao_canonica_nogo",
+   "decisao": "NO-GO",
+   "motivos": [
+    "excecoes_malformadas"
+   ],
+   "faltantes": [],
+   "desconhecidos": []
+  },
+  {
+   "cenario": "janela_acima_contrato_nogo",
+   "decisao": "NO-GO",
+   "motivos": [
+    "janela_invalida",
+    "dono_sem_ack_gate_valido",
+    "ack_incompleto"
+   ],
+   "faltantes": [
+    "corpo-sim-1"
+   ],
+   "desconhecidos": []
+  },
+  {
+   "cenario": "janela_120_1_nogo",
+   "decisao": "NO-GO",
+   "motivos": [
+    "janela_invalida"
+   ],
+   "faltantes": [],
+   "desconhecidos": []
+  },
+  {
+   "cenario": "front_id_subclasse_str_nogo",
+   "decisao": "NO-GO",
+   "motivos": [
+    "roster_com_front_id_invalido",
+    "dono_fora_do_roster_reauditar",
+    "dono_sem_ack_gate_valido",
+    "remetente_fora_do_roster_reauditar"
+   ],
+   "faltantes": [],
+   "desconhecidos": [
+    "corpo-sim-1",
+    "corpo-sim-2",
+    "corpo-sim-3",
+    "infra-sim"
+   ]
+  },
+  {
+   "cenario": "ack_subclasse_dict_nogo",
+   "decisao": "NO-GO",
+   "motivos": [
+    "dono_sem_ack_gate_valido",
+    "ack_incompleto",
+    "ack_rejeitado"
+   ],
+   "faltantes": [
+    "corpo-sim-1",
+    "corpo-sim-2",
+    "corpo-sim-3",
+    "infra-sim"
+   ],
+   "desconhecidos": []
+  },
+  {
+   "cenario": "t_subclasse_float_nogo",
+   "decisao": "NO-GO",
+   "motivos": [
+    "dono_sem_ack_gate_valido",
+    "ack_incompleto",
+    "ack_rejeitado"
+   ],
+   "faltantes": [
+    "corpo-sim-1"
+   ],
+   "desconhecidos": []
+  },
+  {
+   "cenario": "roster_subclasse_list_nogo",
+   "decisao": "NO-GO",
+   "motivos": [
+    "roster_malformado",
+    "roster_vazio",
+    "dono_fora_do_roster_reauditar",
+    "dono_sem_ack_gate_valido",
+    "remetente_fora_do_roster_reauditar"
+   ],
+   "faltantes": [],
+   "desconhecidos": [
+    "corpo-sim-1",
+    "corpo-sim-2",
+    "corpo-sim-3",
+    "infra-sim"
+   ]
+  }
+ ],
+ "rollback": [
+  {
+   "passo": "dono_reservado",
+   "token": 1
+  },
+  {
+   "passo": "rollback_1",
+   "ok": true,
+   "token_velho": 1,
+   "dono_velho": "dono-sim",
+   "estado_velho": "reservado",
+   "maior_token_visto": 2
+  },
+  {
+   "passo": "dono_zumbi_negado",
+   "motivo": "rollback_fenceia_dono"
+  },
+  {
+   "passo": "nao_dono_gate_aberto_por_rollback"
+  },
+  {
+   "passo": "rollback_2_idempotente",
+   "ok": true,
+   "token_velho": 1,
+   "dono_velho": null,
+   "estado_velho": "livre",
+   "maior_token_visto": 2
+  },
+  {
+   "passo": "remover_rollback_nao_ressuscita",
+   "motivo": "auto_fenceado_ou_sem_token"
+  },
+  {
+   "passo": "ciclo_novo_token_maior",
+   "token": 2
+  },
+  {
+   "passo": "rollback_ciclo_novo_fenceia",
+   "ok": true,
+   "token_velho": 2,
+   "dono_velho": "dono-novo-sim",
+   "estado_velho": "reservado",
+   "maior_token_visto": 3
+  }
+ ],
+ "steers_reais_enviados": 0,
+ "cordao_ligado": false,
+ "store_real_tocado": false,
+ "mortos": 0,
+ "total_casos": 66,
+ "sha256_canonico": "5bd11461bce1a4fb42ae4921c5b79e1bfffec355e9de303a285aa06ba86835ac"
+}
