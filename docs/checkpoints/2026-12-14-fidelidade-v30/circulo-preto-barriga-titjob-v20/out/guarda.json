@@ -1,0 +1,153 @@
+{
+ "clausula": "Validacao SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do video ou declarar sem equivalente direto; print isolado nao basta; portao max_local; Lucas/PC/S25 portao final.",
+ "hide_normativo": "so dress_001*+panties_001*; nunca body_010* (DIAG com body_010 oculto nao e validacao normativa)",
+ "v19_conferencia": {
+  "RELATORIO.md": {
+   "esperado": "76b03f00376e769dbcbd119a4dd7728930e40b0e78308a0888f1f747ccc5fdcc",
+   "medido": "76b03f00376e769dbcbd119a4dd7728930e40b0e78308a0888f1f747ccc5fdcc",
+   "ok": true
+  },
+  "MANIFESTO.sha256": {
+   "esperado": "8972ceb358afe8414c056c8d41242765eaf1292183ba900a3cd07f37c3744715",
+   "medido": "8972ceb358afe8414c056c8d41242765eaf1292183ba900a3cd07f37c3744715",
+   "ok": true
+  },
+  "checkpoint.json": {
+   "esperado": "899e27780c684a9276b2da7b4fed9e5814c204e62b2b9320fbb3aac19d834503",
+   "medido": "899e27780c684a9276b2da7b4fed9e5814c204e62b2b9320fbb3aac19d834503",
+   "ok": true
+  },
+  "DONE": {
+   "esperado": "f95dfbf25eeff132df38ccf5328123b3418e611a7ac17c33c00b023ec1083352",
+   "medido": "f95dfbf25eeff132df38ccf5328123b3418e611a7ac17c33c00b023ec1083352",
+   "ok": true
+  },
+  "BRIEF.json": {
+   "esperado": "43c836d98523875b88bb467a7cb1d1bdc3211e4b700a041c27406826ad31f0c5",
+   "medido": "43c836d98523875b88bb467a7cb1d1bdc3211e4b700a041c27406826ad31f0c5",
+   "ok": true
+  },
+  "front.json": {
+   "esperado": "5d459d3cba3b4de5cec0bd2ad3ace42807bd4343454bcbf1b4f78b0633e3b248",
+   "medido": "5d459d3cba3b4de5cec0bd2ad3ace42807bd4343454bcbf1b4f78b0633e3b248",
+   "ok": true
+  },
+  "out/guarda.json": {
+   "esperado": "80817d4973fc5ae4b6789000e124be5765f39962d3e64e742c5230277c4bd863",
+   "medido": "80817d4973fc5ae4b6789000e124be5765f39962d3e64e742c5230277c4bd863",
+   "ok": true
+  },
+  "out/decisao_v19.json": {
+   "esperado": "a930864a568ca0c6c9d733f8654ab1cce0f33204e9e53d5752631210b93c67a6",
+   "medido": "a930864a568ca0c6c9d733f8654ab1cce0f33204e9e53d5752631210b93c67a6",
+   "ok": true
+  },
+  "out/contrato_v19.md": {
+   "esperado": "5dfbb9d3e44110fc5193cbb8ec0cac912df8a1e137f6665e994e30f18544bb6a",
+   "medido": "5dfbb9d3e44110fc5193cbb8ec0cac912df8a1e137f6665e994e30f18544bb6a",
+   "ok": true
+  },
+  "out/navel_mask_uniforms.gdshaderinc": {
+   "esperado": "5caf288db26874e3deaa8230105dcd4b2d3df437ae6071575f5a9672335da855",
+   "medido": "5caf288db26874e3deaa8230105dcd4b2d3df437ae6071575f5a9672335da855",
+   "ok": true
+  },
+  "scripts/decisao_v19.py": {
+   "esperado": "4303088b23962dcac32f12f9f495e68b2672167d0504b696b6508a33b986d417",
+   "medido": "4303088b23962dcac32f12f9f495e68b2672167d0504b696b6508a33b986d417",
+   "ok": true
+  },
+  "sheets/folha_v2_referencia.png": {
+   "esperado": "b3b322579aeee4a570b1b70beaba211207cce4ee8e86c77eaac79f3ec6bbd61f",
+   "medido": "b3b322579aeee4a570b1b70beaba211207cce4ee8e86c77eaac79f3ec6bbd61f",
+   "ok": true
+  }
+ },
+ "v19_manifesto": "14/14",
+ "versoes_mais_novas": {
+  "corpo-unificado": "corpo-unificado-v11-2026-12-14",
+  "barriga-umbigo": "barriga-umbigo-v18-2026-12-14",
+  "titjob-squeeze": "titjob-squeeze-v42-2026-12-14"
+ },
+ "frentes": {
+  "corpo-unificado-v11-2026-12-14": {
+   "dir": "/home/hatch/workspace/scratch/corpo-unificado-v11-2026-12-14",
+   "RELATORIO": [],
+   "RELATORIO_sha256": null,
+   "MANIFESTO": [],
+   "MANIFESTO_sha256": null,
+   "manifesto_conferencia": null,
+   "folhas_sheets": [],
+   "DONE": false,
+   "DONE_sha256": null,
+   "checkpoint": true,
+   "checkpoint_sha256": "7ea82e55c806455c913cc383762e4813d39c8ea95904ab07060064f24e564bc6",
+   "glbs": [
+    "proj/penis_G.glb",
+    "proj/v11_unificado.glb"
+   ],
+   "glbs_n": 2,
+   "glbs_sha256": {
+    "proj/penis_G.glb": "8c7a74e11c441595382fca20b5fe813fef2af9b84f327132fb08942adba15f43",
+    "proj/v11_unificado.glb": "f18f018a72d6ef445980e3f023794fbadf1b356cb989d43f0d526579c3df677f"
+   },
+   "trio_fechado": false
+  },
+  "barriga-umbigo-v18-2026-12-14": {
+   "dir": "/home/hatch/workspace/scratch/barriga-umbigo-v18-2026-12-14",
+   "RELATORIO": [],
+   "RELATORIO_sha256": null,
+   "MANIFESTO": [],
+   "MANIFESTO_sha256": null,
+   "manifesto_conferencia": null,
+   "folhas_sheets": [],
+   "DONE": false,
+   "DONE_sha256": null,
+   "checkpoint": false,
+   "checkpoint_sha256": null,
+   "glbs": [],
+   "glbs_n": 0,
+   "glbs_sha256": {},
+   "trio_fechado": false
+  },
+  "titjob-squeeze-v42-2026-12-14": {
+   "dir": "/home/hatch/workspace/scratch/titjob-squeeze-v42-2026-12-14",
+   "RELATORIO": [
+    "RELATORIO_V42.md"
+   ],
+   "RELATORIO_sha256": "684aab734676af9db251abf1af9c461114870fe1a030c71360c1151fe13cde34",
+   "MANIFESTO": [
+    "MANIFESTO_V42.txt"
+   ],
+   "MANIFESTO_sha256": "664b754e1d728eea21f85e749c295348454a9eb2094442ff5f616eeb25f56492",
+   "manifesto_conferencia": "17/17",
+   "folhas_sheets": [],
+   "DONE": true,
+   "DONE_sha256": "70d139f33471b3ed58c4cf16a9cb97dc8a9c78a2bd6cec738f1520dc8f12b4fc",
+   "checkpoint": true,
+   "checkpoint_sha256": "8aa9fd61f628fbe6b64a1fd831865688e68b96d239c259bd3a7fa535ec07b8b6",
+   "glbs": [],
+   "glbs_n": 0,
+   "glbs_sha256": {},
+   "trio_fechado": false
+  }
+ },
+ "godot_rodando_n": 3,
+ "godot_rodando": [
+  {
+   "pid": 72718,
+   "cmd": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path game --script res://tools_proto16/harness.gd -- /home/hatch/workspace/scratch/peca-pel"
+  },
+  {
+   "pid": 76428,
+   "cmd": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path proj --script res://render_v11.gd -- variant=nd05"
+  },
+  {
+   "pid": 76810,
+   "cmd": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --path . --resolution 720x720 --script res://render_v19.gd -- --mode=fases --cand=V19A --pref"
+  }
+ ],
+ "trio_final_fechado": false,
+ "glb_unico_corpo_unificado": false,
+ "decisao": "OFFLINE: trio final nao fechado por RELATORIO/MANIFESTO/DONE hash integral e/ou fila Godot ocupada e/ou sem GLB unico, competindo prioridades (perna/bracos/maos/rosto/nadegas-domo); snapshot unico sem polling, nenhum Godot lancado/compilado, nenhum GLB empilhado, dose nao presumida; entrega = decidir_v20 (no composto 2a haste fora + folha v20 sem debug/teste/old/nobody/bodyoff/hide/mock/proto + fold sinonimo/plural/borda inicial) + contrato v20"
+}
