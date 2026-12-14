@@ -1,0 +1,29 @@
+# Manifesto v11 peca/pelve folha decisao legivel + preco amazon/canal local 2026-12-14
+
+Validação SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do vídeo ou declarar sem equivalente direto; print isolado não basta; portão `max_local`; Lucas/PC/S25 portão final.
+
+## Arquivos
+c4f9e129a52df8fe0ba4bb43ade2bdce7c792ce8d8b0eaf0b6f2eb1306b982a9  REPORT.md
+16d069a4c7241dc816096ca2eac8ebd25d0f888d216fc80ec0fccf3107c1d3f5  REPORT_V10.md
+2f06811f65108ccedbe469aecdc2e56c869be351ee21318009c6610b547613e8  game/ui/menu_v2/pose_stage.gd
+fe82d32ce84b865cd6e5ea9c1191535464812a9a556f3230b3f671bb8c6c0064  game/tools_proto11/harness.gd
+6b78192a3efbf7efff52299c029b818debdacf41f004934c6875ccaf1d52dba5  make_sheet_v11.py
+a096bdb479b27d46c1d3e931fe6f523b16c2401718a28f305091949ef4d37d0e  analyze_v11.py
+d7de12253187bf3f6312c8d66520dbd7c9b075df8e4a822440b3944e02d2e091  run_v11.sh
+e31ed932a81dda4cd82c69ae54050b581d7c71f41a17e5e698efb26e539912a3  pose_stage_v11_vs_v10.diff
+fcd529fe317e5234a698d77e4db744eb29ea178f0bb46285686a538ecc6e25fa  CHECKPOINT.md
+3500f6a9b987be4022729789a029936cbf82af8659bbc152670ad77fec731af3  out_v11/folha_decisao_amazon_diagT.png
+62bc9574a24d1e4957cdbd621a0ba90eebfbe2b9a405a53845cb2abc452c2a39  out_v11/folha_decisao_amazon_parte1.png
+bd2c472f27e197fd83432a2bdc6a611534cbe930da9107f65dc8b4c3245ccac7  out_v11/folha_decisao_amazon_parte2.png
+dd69dfb042daf75b35783022de28617cb3f9019182e048fb9b07989466e87813  out_v11/folha_decisao_amazon_parte3.png
+e0e2d73dc6986b750cfc2d225e3e41fcf833b097157311b8f0792659eee61180  out_v11/folha_decisao_amazon_parte4.png
+32f685789fc82b44a0d389207cba6abef6efdaedb7e88106ad8db18da66a1e7c  out_v11/folha_decisao_amazon_parte5.png
+7304201208e215a5e0fa81c77a62996c41c7517f5b907128834465633fa0dc69  out_v11/folha_decisao_ass_parte1.png
+fa4f5d41c5aca942d8f27d8b5e0be52db2407044badabb6c78142b14a0a573ad  out_v11/folha_decisao_ass_parte2.png
+08bb070d95011ef28e0a0305960aa3e8d0909f22eda0d4fe898270b722a5b46d  out_v11/folha_decisao_diagc_v30.png
+cc11a2cef658a75486c3a74123249263d6b656fd45696d30472a3e41ed4330f8  out_v11/resumo.txt
+
+## Contagens
+png_out_v11=332prints+9folhas json_out_v11=36
+script_errors=0 (probe1+batch_ass+batch_amazon+batch_rest+batch_ride; batch_amazon interrompido por reinicio da VM apos N/A_diagT, retomado com restantes)
+clausula_grep=1 (REPORT.md, MANIFESTO.md, make_sheet_v11.py, analyze_v11.py, harness.gd, resumo.txt linha1, campo clause de cada JSON, cabecalho de cada folha)

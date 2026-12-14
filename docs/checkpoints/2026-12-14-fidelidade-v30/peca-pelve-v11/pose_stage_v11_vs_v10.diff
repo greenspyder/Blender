@@ -1,0 +1,134 @@
+--- pose_stage_v10_base.gd.bak	2026-12-14 13:30:39.148861920 +0000
++++ game/ui/menu_v2/pose_stage.gd	2026-12-14 13:30:52.519846129 +0000
+@@ -315,6 +315,19 @@
+ var _v10_male_ax_ass := -1.0
+ var _v10_slide_gain_ass := -1.0
+ var _v10_slide_cap_ass := -1.0
++## PROTO v11 (scratch 2026-12-14): preco amazon + canal local. Metas SO
++## amazon (ass/ride/boner intocados): cap raso, bend_gain, male_lat/ax,
++## slide_gain, head_w e distribuicao do stretch da coluna dele
++## (even_mm/sqrt/lumbar em vez de % uniforme). Canal local: perfil
++## pseudonormal amostrado raiz->ponta->distal no osso renderizado
++## (sinal local em pele aberta, sem canal autorado, sem raio da haste).
++var _v11_cap_shallow := -1.0
++var _v11_bend_gain_amazon := -1.0
++var _v11_male_lat_amazon := -1.0
++var _v11_male_ax_amazon := -1.0
++var _v11_slide_gain_amazon := -1.0
++var _v11_head_w_amazon := -1.0
++var _v11_spine_mode := ""
+ var _v10_root_pred := Vector3.ZERO
+ var _v10_tip_pred := Vector3.ZERO
+ var _v10_distal_pred := Vector3.ZERO
+@@ -773,6 +786,21 @@
+ 			_v10_slide_gain_ass = float(get_meta("v10_slide_gain_ass"))
+ 		if _v8 and has_meta("v10_slide_cap_ass"):
+ 			_v10_slide_cap_ass = float(get_meta("v10_slide_cap_ass"))
++		if _v8 and has_meta("v11_cap_shallow"):
++			_v11_cap_shallow = float(get_meta("v11_cap_shallow"))
++		if _v8 and has_meta("v11_bend_gain_amazon"):
++			_v11_bend_gain_amazon = float(get_meta("v11_bend_gain_amazon"))
++		if _v8 and has_meta("v11_male_lat_amazon"):
++			_v11_male_lat_amazon = float(get_meta("v11_male_lat_amazon"))
++		if _v8 and has_meta("v11_male_ax_amazon"):
++			_v11_male_ax_amazon = float(get_meta("v11_male_ax_amazon"))
++		if _v8 and has_meta("v11_slide_gain_amazon"):
++			_v11_slide_gain_amazon = float(get_meta("v11_slide_gain_amazon"))
++		if _v8 and has_meta("v11_head_w_amazon"):
++			_v11_head_w_amazon = float(get_meta("v11_head_w_amazon"))
++			_v6_head_w = _v11_head_w_amazon
++		if _v8 and has_meta("v11_spine_mode"):
++			_v11_spine_mode = String(get_meta("v11_spine_mode"))
+ 	if _piece_mode == "v6":
+ 		_v6_capture(skel)
+ 		if _v7 and _pose_id in ["ass", "boner"]:
+@@ -1386,7 +1414,7 @@
+ 		"cp_mm": [best_cp.x * 1000.0, best_cp.y * 1000.0, best_cp.z * 1000.0],
+ 		"pseudo_n": [pseudo.x, pseudo.y, pseudo.z], "bary": [best_bary.x, best_bary.y, best_bary.z]}
+ 
+-func _v8_pseudo_distances(root_w: Vector3, tip_w: Vector3, distal_w: Vector3) -> Dictionary:
++func _v8_pseudo_distances(root_w: Vector3, tip_w: Vector3, distal_w: Vector3, profile: bool = false) -> Dictionary:
+ 	if _v8_pseudo_tris.is_empty() or _v5_contact_skel == null:
+ 		return {}
+ 	var posed: Array = []
+@@ -1418,7 +1446,16 @@
+ 		var qq := _v8_pseudo_query(tip_w.lerp(distal_w, tt), posed, posed_n, face_n, edge_map, vert_map)
+ 		if float(qq["signed_mm"]) < dmin:
+ 			dmin = float(qq["signed_mm"]); dmin_feat = String(qq["feature"])
+-	return {"pseudo_tip_mm": tip_q["signed_mm"], "pseudo_distal_end_mm": end_q["signed_mm"],
++	var prof: Array = []
++	if profile:
++		# v11 canal local: perfil ao longo da peca renderizada.
++		for tt in [0.0, 0.25, 0.5, 0.75, 1.0]:
++			var qs := _v8_pseudo_query(root_w.lerp(tip_w, tt), posed, posed_n, face_n, edge_map, vert_map)
++			prof.append({"seg": "shaft", "t": tt, "signed_mm": qs["signed_mm"], "dist_mm": qs["dist_mm"], "feature": qs["feature"], "cp_mm": qs.get("cp_mm", [])})
++		for tt in [0.25, 0.5, 0.75, 1.0]:
++			var qd := _v8_pseudo_query(tip_w.lerp(distal_w, tt), posed, posed_n, face_n, edge_map, vert_map)
++			prof.append({"seg": "distal", "t": tt, "signed_mm": qd["signed_mm"], "dist_mm": qd["dist_mm"], "feature": qd["feature"], "cp_mm": qd.get("cp_mm", [])})
++	return {"pseudo_profile": prof, "pseudo_tip_mm": tip_q["signed_mm"], "pseudo_distal_end_mm": end_q["signed_mm"],
+ 		"pseudo_distal_min_mm": dmin, "pseudo_shaft_mid_mm": shaft_q["signed_mm"],
+ 		"pseudo_tip_feature": tip_q["feature"], "pseudo_distal_feature": end_q["feature"],
+ 		"pseudo_distal_min_feature": dmin_feat, "pseudo_tris": _v8_pseudo_tris.size(),
+@@ -1639,8 +1676,25 @@
+ 		1.0, spine_budget)
+ 	_v4_last_head_w = head_w
+ 	_v4_last_spine_scale = spine_scale
+-	for j in lens.size():
+-		lens[j] = float(lens[j]) * spine_scale
++	if _pose_id == "amazon" and _v11_spine_mode != "" and spine_scale > 1.0:
++		# v11: mesmo alongamento total (spine_scale-1)*total_len, outra
++		# distribuicao entre segmentos (preco max seg mm x %).
++		var extra_total: float = (spine_scale - 1.0) * total_len
++		var wts: Array = []
++		var wsum := 0.0
++		for j in lens.size():
++			var w := 1.0
++			if _v11_spine_mode == "sqrt":
++				w = sqrt(float(lens[j]) * 1000.0)
++			elif _v11_spine_mode == "lumbar":
++				w = [3.0, 2.0, 1.0, 0.5, 0.25, 0.25][j]
++			wts.append(w)
++			wsum += w
++		for j in lens.size():
++			lens[j] = float(lens[j]) + extra_total * float(wts[j]) / wsum
++	else:
++		for j in lens.size():
++			lens[j] = float(lens[j]) * spine_scale
+ 	for _iter in 24:
+ 		pts[pts.size() - 1] = head_target
+ 		for j in range(pts.size() - 2, -1, -1):
+@@ -1886,6 +1940,16 @@
+ 		if _pose_id == "amazon":
+ 			if v6:
+ 				male_cap = _v6_cap_shallow if ax > 0.0 else _v6_cap_deep
++				if _v11_cap_shallow > 0.0 and ax > 0.0:
++					male_cap = _v11_cap_shallow
++				if _v11_bend_gain_amazon > 0.0:
++					bend_gain = _v11_bend_gain_amazon
++				if _v11_male_lat_amazon >= 0.0:
++					male_lat = _v11_male_lat_amazon
++				if _v11_male_ax_amazon >= 0.0:
++					male_ax = _v11_male_ax_amazon
++				if _v11_slide_gain_amazon >= 0.0:
++					slide_gain = _v11_slide_gain_amazon
+ 				bend_cap = _v6_bend_cap_amazon
+ 			else:
+ 				male_cap = V5_AMAZON_CAP_SHALLOW if ax > 0.0 else V5_AMAZON_CAP_DEEP
+@@ -2080,7 +2144,7 @@
+ 			var ra: Vector3 = chain_origin[ia]
+ 			var ta: Vector3 = chain_origin[ib]
+ 			var ea: Vector3 = chain_origin[ic]
+-			var pa := _v8_pseudo_distances(ra, ta, ea)
++			var pa := _v8_pseudo_distances(ra, ta, ea, true)
+ 			var ca := _v5_contact_distances(ra, ta, ea)
+ 			_v2_last["pseudo_actual_tip_mm"] = float(pa.get("pseudo_tip_mm", 999.0))
+ 			_v2_last["pseudo_actual_end_mm"] = float(pa.get("pseudo_distal_end_mm", 999.0))
+@@ -2090,6 +2154,8 @@
+ 			_v2_last["pseudo_actual_end_feature"] = String(pa.get("pseudo_distal_feature", ""))
+ 			_v2_last["pseudo_actual_tip_cp_mm"] = pa.get("pseudo_tip_cp_mm", [])
+ 			_v2_last["pseudo_actual_end_cp_mm"] = pa.get("pseudo_end_cp_mm", [])
++			_v2_last["pseudo_actual_profile"] = pa.get("pseudo_profile", [])
++			_v2_last["v11_spine_mode"] = _v11_spine_mode
+ 			_v2_last["contact_actual_tip_mm"] = float(ca.get("tip", -1.0))
+ 			_v2_last["contact_actual_distal_mm"] = float(ca.get("distal", -1.0))
+ 			_v2_last["actual_root_mm"] = [ra.x * 1000.0, ra.y * 1000.0, ra.z * 1000.0]
