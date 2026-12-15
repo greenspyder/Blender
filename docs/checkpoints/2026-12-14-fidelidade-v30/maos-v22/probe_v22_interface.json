@@ -1,0 +1,734 @@
+{
+	"titjob_formaA_bracos20AY_semroupa": {
+		"applied": 931,
+		"her": {
+			"L": {
+				"elbow": "(0.169222, 0.653633, 0.183423)",
+				"palm": "(0.05904, 0.778052, 0.176065)",
+				"tip_to_palm_m": {
+					"f_index": 0.150842919945717,
+					"f_middle": 0.165962159633636,
+					"f_pinky": 0.135010585188866,
+					"f_ring": 0.159905910491943,
+					"thumb": 0.0921475887298584
+				},
+				"upper_arm": "(0.143914, 0.822218, 0.034034)",
+				"wrist_to_forearm_m": 0.166355356574059
+			},
+			"R": {
+				"elbow": "(-0.219423, 0.623535, 0.112783)",
+				"palm": "(-0.051655, 0.707954, 0.180911)",
+				"tip_to_palm_m": {
+					"f_index": 0.149356678128242,
+					"f_middle": 0.165205031633377,
+					"f_pinky": 0.139926269650459,
+					"f_ring": 0.160272687673569,
+					"thumb": 0.0777265205979347
+				},
+				"upper_arm": "(-0.143696, 0.822218, 0.034034)",
+				"wrist_to_forearm_m": 0.199785590171814
+			}
+		},
+		"hidden": [
+			"body_010",
+			"dress_001",
+			"panties_001",
+			"body_010_breast_l",
+			"body_010_breast_r",
+			"body_010_hip_ass",
+			"body_010_torso",
+			"body_010_breast_l_x_torso",
+			"body_010_breast_r_x_torso",
+			"body_010_hip_ass_x_hip_ride",
+			"body_010_torso_x_hip_ass",
+			"body_010_torso_x_hip_ass_x_hip_ride",
+			"dress_001_hip_ass",
+			"dress_001_hip_ride",
+			"dress_001_torso",
+			"dress_001_breast_l_x_torso",
+			"dress_001_breast_r_x_torso",
+			"dress_001_hip_ass_x_hip_ride",
+			"dress_001_torso_x_hip_ass",
+			"dress_001_torso_x_hip_ride",
+			"dress_001_torso_x_hip_ass_x_hip_ride"
+		],
+		"weights": {
+			"corr_breast_titjob_l": 0.0122465974271826,
+			"corr_breast_titjob_r": 0.0077735715922671,
+			"corr_hip_flex_ass": 0.0,
+			"corr_hip_flex_ride": 0.0000789391761908182,
+			"corr_torso_titjob": 0.0
+		}
+	},
+	"titjob_formaA_bracos20AZ_semroupa": {
+		"applied": 931,
+		"her": {
+			"L": {
+				"elbow": "(0.181548, 0.665954, 0.193858)",
+				"palm": "(0.056995, 0.775433, 0.207088)",
+				"tip_to_palm_m": {
+					"f_index": 0.150842994451523,
+					"f_middle": 0.165962159633636,
+					"f_pinky": 0.135010600090027,
+					"f_ring": 0.159905984997749,
+					"thumb": 0.0921477004885674
+				},
+				"upper_arm": "(0.143914, 0.822218, 0.034034)",
+				"wrist_to_forearm_m": 0.166355386376381
+			},
+			"R": {
+				"elbow": "(-0.219423, 0.623535, 0.112783)",
+				"palm": "(-0.051655, 0.707954, 0.180911)",
+				"tip_to_palm_m": {
+					"f_index": 0.149356678128242,
+					"f_middle": 0.165205031633377,
+					"f_pinky": 0.139926269650459,
+					"f_ring": 0.160272687673569,
+					"thumb": 0.0777265205979347
+				},
+				"upper_arm": "(-0.143696, 0.822218, 0.034034)",
+				"wrist_to_forearm_m": 0.199785590171814
+			}
+		},
+		"hidden": [
+			"body_010",
+			"dress_001",
+			"panties_001",
+			"body_010_breast_l",
+			"body_010_breast_r",
+			"body_010_hip_ass",
+			"body_010_torso",
+			"body_010_breast_l_x_torso",
+			"body_010_breast_r_x_torso",
+			"body_010_hip_ass_x_hip_ride",
+			"body_010_torso_x_hip_ass",
+			"body_010_torso_x_hip_ass_x_hip_ride",
+			"dress_001_hip_ass",
+			"dress_001_hip_ride",
+			"dress_001_torso",
+			"dress_001_breast_l_x_torso",
+			"dress_001_breast_r_x_torso",
+			"dress_001_hip_ass_x_hip_ride",
+			"dress_001_torso_x_hip_ass",
+			"dress_001_torso_x_hip_ride",
+			"dress_001_torso_x_hip_ass_x_hip_ride"
+		],
+		"weights": {
+			"corr_breast_titjob_l": 0.0122465974271826,
+			"corr_breast_titjob_r": 0.0077735715922671,
+			"corr_hip_flex_ass": 0.0,
+			"corr_hip_flex_ride": 0.0000789391761908182,
+			"corr_torso_titjob": 0.0
+		}
+	},
+	"titjob_formaA_bracos20BA_semroupa": {
+		"applied": 931,
+		"her": {
+			"L": {
+				"elbow": "(0.182716, 0.668137, 0.195687)",
+				"palm": "(0.055196, 0.772607, 0.218024)",
+				"tip_to_palm_m": {
+					"f_index": 0.150843009352684,
+					"f_middle": 0.165962293744087,
+					"f_pinky": 0.135010614991188,
+					"f_ring": 0.159906044602394,
+					"thumb": 0.0921476408839226
+				},
+				"upper_arm": "(0.143914, 0.822218, 0.034034)",
+				"wrist_to_forearm_m": 0.166355341672897
+			},
+			"R": {
+				"elbow": "(-0.219423, 0.623535, 0.112783)",
+				"palm": "(-0.051655, 0.707954, 0.180911)",
+				"tip_to_palm_m": {
+					"f_index": 0.149356678128242,
+					"f_middle": 0.165205031633377,
+					"f_pinky": 0.139926269650459,
+					"f_ring": 0.160272687673569,
+					"thumb": 0.0777265205979347
+				},
+				"upper_arm": "(-0.143696, 0.822218, 0.034034)",
+				"wrist_to_forearm_m": 0.199785590171814
+			}
+		},
+		"hidden": [
+			"body_010",
+			"dress_001",
+			"panties_001",
+			"body_010_breast_l",
+			"body_010_breast_r",
+			"body_010_hip_ass",
+			"body_010_torso",
+			"body_010_breast_l_x_torso",
+			"body_010_breast_r_x_torso",
+			"body_010_hip_ass_x_hip_ride",
+			"body_010_torso_x_hip_ass",
+			"body_010_torso_x_hip_ass_x_hip_ride",
+			"dress_001_hip_ass",
+			"dress_001_hip_ride",
+			"dress_001_torso",
+			"dress_001_breast_l_x_torso",
+			"dress_001_breast_r_x_torso",
+			"dress_001_hip_ass_x_hip_ride",
+			"dress_001_torso_x_hip_ass",
+			"dress_001_torso_x_hip_ride",
+			"dress_001_torso_x_hip_ass_x_hip_ride"
+		],
+		"weights": {
+			"corr_breast_titjob_l": 0.0122465974271826,
+			"corr_breast_titjob_r": 0.0077735715922671,
+			"corr_hip_flex_ass": 0.0,
+			"corr_hip_flex_ride": 0.0000789391761908182,
+			"corr_torso_titjob": 0.0
+		}
+	},
+	"titjob_formaA_bracos20BB_semroupa": {
+		"applied": 931,
+		"her": {
+			"L": {
+				"elbow": "(0.171045, 0.64525, 0.173046)",
+				"palm": "(0.059151, 0.76832, 0.175795)",
+				"tip_to_palm_m": {
+					"f_index": 0.150842919945717,
+					"f_middle": 0.165962159633636,
+					"f_pinky": 0.135010570287704,
+					"f_ring": 0.159905925393105,
+					"thumb": 0.0921476557850838
+				},
+				"upper_arm": "(0.143914, 0.822218, 0.034034)",
+				"wrist_to_forearm_m": 0.166355401277542
+			},
+			"R": {
+				"elbow": "(-0.217465, 0.624925, 0.117967)",
+				"palm": "(-0.051509, 0.717794, 0.179191)",
+				"tip_to_palm_m": {
+					"f_index": 0.149356752634048,
+					"f_middle": 0.165205076336861,
+					"f_pinky": 0.139926329255104,
+					"f_ring": 0.160272687673569,
+					"thumb": 0.0777265280485153
+				},
+				"upper_arm": "(-0.143696, 0.822218, 0.034034)",
+				"wrist_to_forearm_m": 0.199785560369492
+			}
+		},
+		"hidden": [
+			"body_010",
+			"dress_001",
+			"panties_001",
+			"body_010_breast_l",
+			"body_010_breast_r",
+			"body_010_hip_ass",
+			"body_010_torso",
+			"body_010_breast_l_x_torso",
+			"body_010_breast_r_x_torso",
+			"body_010_hip_ass_x_hip_ride",
+			"body_010_torso_x_hip_ass",
+			"body_010_torso_x_hip_ass_x_hip_ride",
+			"dress_001_hip_ass",
+			"dress_001_hip_ride",
+			"dress_001_torso",
+			"dress_001_breast_l_x_torso",
+			"dress_001_breast_r_x_torso",
+			"dress_001_hip_ass_x_hip_ride",
+			"dress_001_torso_x_hip_ass",
+			"dress_001_torso_x_hip_ride",
+			"dress_001_torso_x_hip_ass_x_hip_ride"
+		],
+		"weights": {
+			"corr_breast_titjob_l": 0.0122465974271826,
+			"corr_breast_titjob_r": 0.0077735715922671,
+			"corr_hip_flex_ass": 0.0,
+			"corr_hip_flex_ride": 0.0000789391761908182,
+			"corr_torso_titjob": 0.0
+		}
+	},
+	"titjob_formaA_bracos20BC_semroupa": {
+		"applied": 931,
+		"her": {
+			"L": {
+				"elbow": "(0.182013, 0.657864, 0.185409)",
+				"palm": "(0.05702, 0.765535, 0.206803)",
+				"tip_to_palm_m": {
+					"f_index": 0.150842860341072,
+					"f_middle": 0.165962129831314,
+					"f_pinky": 0.135010540485382,
+					"f_ring": 0.15990586578846,
+					"thumb": 0.0921476036310196
+				},
+				"upper_arm": "(0.143914, 0.822218, 0.034034)",
+				"wrist_to_forearm_m": 0.166355341672897
+			},
+			"R": {
+				"elbow": "(-0.217465, 0.624925, 0.117967)",
+				"palm": "(-0.051509, 0.717794, 0.179191)",
+				"tip_to_palm_m": {
+					"f_index": 0.149356752634048,
+					"f_middle": 0.165205076336861,
+					"f_pinky": 0.139926329255104,
+					"f_ring": 0.160272687673569,
+					"thumb": 0.0777265280485153
+				},
+				"upper_arm": "(-0.143696, 0.822218, 0.034034)",
+				"wrist_to_forearm_m": 0.199785560369492
+			}
+		},
+		"hidden": [
+			"body_010",
+			"dress_001",
+			"panties_001",
+			"body_010_breast_l",
+			"body_010_breast_r",
+			"body_010_hip_ass",
+			"body_010_torso",
+			"body_010_breast_l_x_torso",
+			"body_010_breast_r_x_torso",
+			"body_010_hip_ass_x_hip_ride",
+			"body_010_torso_x_hip_ass",
+			"body_010_torso_x_hip_ass_x_hip_ride",
+			"dress_001_hip_ass",
+			"dress_001_hip_ride",
+			"dress_001_torso",
+			"dress_001_breast_l_x_torso",
+			"dress_001_breast_r_x_torso",
+			"dress_001_hip_ass_x_hip_ride",
+			"dress_001_torso_x_hip_ass",
+			"dress_001_torso_x_hip_ride",
+			"dress_001_torso_x_hip_ass_x_hip_ride"
+		],
+		"weights": {
+			"corr_breast_titjob_l": 0.0122465974271826,
+			"corr_breast_titjob_r": 0.0077735715922671,
+			"corr_hip_flex_ass": 0.0,
+			"corr_hip_flex_ride": 0.0000789391761908182,
+			"corr_torso_titjob": 0.0
+		}
+	},
+	"titjob_formaA_bracos20BD_semroupa": {
+		"applied": 931,
+		"her": {
+			"L": {
+				"elbow": "(0.182942, 0.660375, 0.187859)",
+				"palm": "(0.055197, 0.762661, 0.217743)",
+				"tip_to_palm_m": {
+					"f_index": 0.150842994451523,
+					"f_middle": 0.165962234139442,
+					"f_pinky": 0.135010600090027,
+					"f_ring": 0.159906059503555,
+					"thumb": 0.0921477153897285
+				},
+				"upper_arm": "(0.143914, 0.822218, 0.034034)",
+				"wrist_to_forearm_m": 0.166355386376381
+			},
+			"R": {
+				"elbow": "(-0.217465, 0.624925, 0.117967)",
+				"palm": "(-0.051509, 0.717794, 0.179191)",
+				"tip_to_palm_m": {
+					"f_index": 0.149356752634048,
+					"f_middle": 0.165205076336861,
+					"f_pinky": 0.139926329255104,
+					"f_ring": 0.160272687673569,
+					"thumb": 0.0777265280485153
+				},
+				"upper_arm": "(-0.143696, 0.822218, 0.034034)",
+				"wrist_to_forearm_m": 0.199785560369492
+			}
+		},
+		"hidden": [
+			"body_010",
+			"dress_001",
+			"panties_001",
+			"body_010_breast_l",
+			"body_010_breast_r",
+			"body_010_hip_ass",
+			"body_010_torso",
+			"body_010_breast_l_x_torso",
+			"body_010_breast_r_x_torso",
+			"body_010_hip_ass_x_hip_ride",
+			"body_010_torso_x_hip_ass",
+			"body_010_torso_x_hip_ass_x_hip_ride",
+			"dress_001_hip_ass",
+			"dress_001_hip_ride",
+			"dress_001_torso",
+			"dress_001_breast_l_x_torso",
+			"dress_001_breast_r_x_torso",
+			"dress_001_hip_ass_x_hip_ride",
+			"dress_001_torso_x_hip_ass",
+			"dress_001_torso_x_hip_ride",
+			"dress_001_torso_x_hip_ass_x_hip_ride"
+		],
+		"weights": {
+			"corr_breast_titjob_l": 0.0122465974271826,
+			"corr_breast_titjob_r": 0.0077735715922671,
+			"corr_hip_flex_ass": 0.0,
+			"corr_hip_flex_ride": 0.0000789391761908182,
+			"corr_torso_titjob": 0.0
+		}
+	},
+	"titjob_thumbA_bracos20AY_semroupa": {
+		"applied": 931,
+		"her": {
+			"L": {
+				"elbow": "(0.169222, 0.653633, 0.183423)",
+				"palm": "(0.05904, 0.778052, 0.176065)",
+				"tip_to_palm_m": {
+					"f_index": 0.150842919945717,
+					"f_middle": 0.165962159633636,
+					"f_pinky": 0.135010585188866,
+					"f_ring": 0.159905910491943,
+					"thumb": 0.0921475887298584
+				},
+				"upper_arm": "(0.143914, 0.822218, 0.034034)",
+				"wrist_to_forearm_m": 0.166355356574059
+			},
+			"R": {
+				"elbow": "(-0.219423, 0.623535, 0.112783)",
+				"palm": "(-0.051655, 0.707954, 0.180911)",
+				"tip_to_palm_m": {
+					"f_index": 0.149356678128242,
+					"f_middle": 0.165205031633377,
+					"f_pinky": 0.139926269650459,
+					"f_ring": 0.160272687673569,
+					"thumb": 0.0777265205979347
+				},
+				"upper_arm": "(-0.143696, 0.822218, 0.034034)",
+				"wrist_to_forearm_m": 0.199785590171814
+			}
+		},
+		"hidden": [
+			"body_010",
+			"dress_001",
+			"panties_001",
+			"body_010_breast_l",
+			"body_010_breast_r",
+			"body_010_hip_ass",
+			"body_010_torso",
+			"body_010_breast_l_x_torso",
+			"body_010_breast_r_x_torso",
+			"body_010_hip_ass_x_hip_ride",
+			"body_010_torso_x_hip_ass",
+			"body_010_torso_x_hip_ass_x_hip_ride",
+			"dress_001_hip_ass",
+			"dress_001_hip_ride",
+			"dress_001_torso",
+			"dress_001_breast_l_x_torso",
+			"dress_001_breast_r_x_torso",
+			"dress_001_hip_ass_x_hip_ride",
+			"dress_001_torso_x_hip_ass",
+			"dress_001_torso_x_hip_ride",
+			"dress_001_torso_x_hip_ass_x_hip_ride"
+		],
+		"weights": {
+			"corr_breast_titjob_l": 0.0122465974271826,
+			"corr_breast_titjob_r": 0.0077735715922671,
+			"corr_hip_flex_ass": 0.0,
+			"corr_hip_flex_ride": 0.0000789391761908182,
+			"corr_torso_titjob": 0.0
+		}
+	},
+	"titjob_thumbA_bracos20AZ_semroupa": {
+		"applied": 931,
+		"her": {
+			"L": {
+				"elbow": "(0.181548, 0.665954, 0.193858)",
+				"palm": "(0.056995, 0.775433, 0.207088)",
+				"tip_to_palm_m": {
+					"f_index": 0.150842994451523,
+					"f_middle": 0.165962159633636,
+					"f_pinky": 0.135010600090027,
+					"f_ring": 0.159905984997749,
+					"thumb": 0.0921477004885674
+				},
+				"upper_arm": "(0.143914, 0.822218, 0.034034)",
+				"wrist_to_forearm_m": 0.166355386376381
+			},
+			"R": {
+				"elbow": "(-0.219423, 0.623535, 0.112783)",
+				"palm": "(-0.051655, 0.707954, 0.180911)",
+				"tip_to_palm_m": {
+					"f_index": 0.149356678128242,
+					"f_middle": 0.165205031633377,
+					"f_pinky": 0.139926269650459,
+					"f_ring": 0.160272687673569,
+					"thumb": 0.0777265205979347
+				},
+				"upper_arm": "(-0.143696, 0.822218, 0.034034)",
+				"wrist_to_forearm_m": 0.199785590171814
+			}
+		},
+		"hidden": [
+			"body_010",
+			"dress_001",
+			"panties_001",
+			"body_010_breast_l",
+			"body_010_breast_r",
+			"body_010_hip_ass",
+			"body_010_torso",
+			"body_010_breast_l_x_torso",
+			"body_010_breast_r_x_torso",
+			"body_010_hip_ass_x_hip_ride",
+			"body_010_torso_x_hip_ass",
+			"body_010_torso_x_hip_ass_x_hip_ride",
+			"dress_001_hip_ass",
+			"dress_001_hip_ride",
+			"dress_001_torso",
+			"dress_001_breast_l_x_torso",
+			"dress_001_breast_r_x_torso",
+			"dress_001_hip_ass_x_hip_ride",
+			"dress_001_torso_x_hip_ass",
+			"dress_001_torso_x_hip_ride",
+			"dress_001_torso_x_hip_ass_x_hip_ride"
+		],
+		"weights": {
+			"corr_breast_titjob_l": 0.0122465974271826,
+			"corr_breast_titjob_r": 0.0077735715922671,
+			"corr_hip_flex_ass": 0.0,
+			"corr_hip_flex_ride": 0.0000789391761908182,
+			"corr_torso_titjob": 0.0
+		}
+	},
+	"titjob_thumbA_bracos20BA_semroupa": {
+		"applied": 931,
+		"her": {
+			"L": {
+				"elbow": "(0.182716, 0.668137, 0.195687)",
+				"palm": "(0.055196, 0.772607, 0.218024)",
+				"tip_to_palm_m": {
+					"f_index": 0.150843009352684,
+					"f_middle": 0.165962293744087,
+					"f_pinky": 0.135010614991188,
+					"f_ring": 0.159906044602394,
+					"thumb": 0.0921476408839226
+				},
+				"upper_arm": "(0.143914, 0.822218, 0.034034)",
+				"wrist_to_forearm_m": 0.166355341672897
+			},
+			"R": {
+				"elbow": "(-0.219423, 0.623535, 0.112783)",
+				"palm": "(-0.051655, 0.707954, 0.180911)",
+				"tip_to_palm_m": {
+					"f_index": 0.149356678128242,
+					"f_middle": 0.165205031633377,
+					"f_pinky": 0.139926269650459,
+					"f_ring": 0.160272687673569,
+					"thumb": 0.0777265205979347
+				},
+				"upper_arm": "(-0.143696, 0.822218, 0.034034)",
+				"wrist_to_forearm_m": 0.199785590171814
+			}
+		},
+		"hidden": [
+			"body_010",
+			"dress_001",
+			"panties_001",
+			"body_010_breast_l",
+			"body_010_breast_r",
+			"body_010_hip_ass",
+			"body_010_torso",
+			"body_010_breast_l_x_torso",
+			"body_010_breast_r_x_torso",
+			"body_010_hip_ass_x_hip_ride",
+			"body_010_torso_x_hip_ass",
+			"body_010_torso_x_hip_ass_x_hip_ride",
+			"dress_001_hip_ass",
+			"dress_001_hip_ride",
+			"dress_001_torso",
+			"dress_001_breast_l_x_torso",
+			"dress_001_breast_r_x_torso",
+			"dress_001_hip_ass_x_hip_ride",
+			"dress_001_torso_x_hip_ass",
+			"dress_001_torso_x_hip_ride",
+			"dress_001_torso_x_hip_ass_x_hip_ride"
+		],
+		"weights": {
+			"corr_breast_titjob_l": 0.0122465974271826,
+			"corr_breast_titjob_r": 0.0077735715922671,
+			"corr_hip_flex_ass": 0.0,
+			"corr_hip_flex_ride": 0.0000789391761908182,
+			"corr_torso_titjob": 0.0
+		}
+	},
+	"titjob_thumbA_bracos20BB_semroupa": {
+		"applied": 931,
+		"her": {
+			"L": {
+				"elbow": "(0.171045, 0.64525, 0.173046)",
+				"palm": "(0.059151, 0.76832, 0.175795)",
+				"tip_to_palm_m": {
+					"f_index": 0.150842919945717,
+					"f_middle": 0.165962159633636,
+					"f_pinky": 0.135010570287704,
+					"f_ring": 0.159905925393105,
+					"thumb": 0.0921476557850838
+				},
+				"upper_arm": "(0.143914, 0.822218, 0.034034)",
+				"wrist_to_forearm_m": 0.166355401277542
+			},
+			"R": {
+				"elbow": "(-0.217465, 0.624925, 0.117967)",
+				"palm": "(-0.051509, 0.717794, 0.179191)",
+				"tip_to_palm_m": {
+					"f_index": 0.149356752634048,
+					"f_middle": 0.165205076336861,
+					"f_pinky": 0.139926329255104,
+					"f_ring": 0.160272687673569,
+					"thumb": 0.0777265280485153
+				},
+				"upper_arm": "(-0.143696, 0.822218, 0.034034)",
+				"wrist_to_forearm_m": 0.199785560369492
+			}
+		},
+		"hidden": [
+			"body_010",
+			"dress_001",
+			"panties_001",
+			"body_010_breast_l",
+			"body_010_breast_r",
+			"body_010_hip_ass",
+			"body_010_torso",
+			"body_010_breast_l_x_torso",
+			"body_010_breast_r_x_torso",
+			"body_010_hip_ass_x_hip_ride",
+			"body_010_torso_x_hip_ass",
+			"body_010_torso_x_hip_ass_x_hip_ride",
+			"dress_001_hip_ass",
+			"dress_001_hip_ride",
+			"dress_001_torso",
+			"dress_001_breast_l_x_torso",
+			"dress_001_breast_r_x_torso",
+			"dress_001_hip_ass_x_hip_ride",
+			"dress_001_torso_x_hip_ass",
+			"dress_001_torso_x_hip_ride",
+			"dress_001_torso_x_hip_ass_x_hip_ride"
+		],
+		"weights": {
+			"corr_breast_titjob_l": 0.0122465974271826,
+			"corr_breast_titjob_r": 0.0077735715922671,
+			"corr_hip_flex_ass": 0.0,
+			"corr_hip_flex_ride": 0.0000789391761908182,
+			"corr_torso_titjob": 0.0
+		}
+	},
+	"titjob_thumbA_bracos20BC_semroupa": {
+		"applied": 931,
+		"her": {
+			"L": {
+				"elbow": "(0.182013, 0.657864, 0.185409)",
+				"palm": "(0.05702, 0.765535, 0.206803)",
+				"tip_to_palm_m": {
+					"f_index": 0.150842860341072,
+					"f_middle": 0.165962129831314,
+					"f_pinky": 0.135010540485382,
+					"f_ring": 0.15990586578846,
+					"thumb": 0.0921476036310196
+				},
+				"upper_arm": "(0.143914, 0.822218, 0.034034)",
+				"wrist_to_forearm_m": 0.166355341672897
+			},
+			"R": {
+				"elbow": "(-0.217465, 0.624925, 0.117967)",
+				"palm": "(-0.051509, 0.717794, 0.179191)",
+				"tip_to_palm_m": {
+					"f_index": 0.149356752634048,
+					"f_middle": 0.165205076336861,
+					"f_pinky": 0.139926329255104,
+					"f_ring": 0.160272687673569,
+					"thumb": 0.0777265280485153
+				},
+				"upper_arm": "(-0.143696, 0.822218, 0.034034)",
+				"wrist_to_forearm_m": 0.199785560369492
+			}
+		},
+		"hidden": [
+			"body_010",
+			"dress_001",
+			"panties_001",
+			"body_010_breast_l",
+			"body_010_breast_r",
+			"body_010_hip_ass",
+			"body_010_torso",
+			"body_010_breast_l_x_torso",
+			"body_010_breast_r_x_torso",
+			"body_010_hip_ass_x_hip_ride",
+			"body_010_torso_x_hip_ass",
+			"body_010_torso_x_hip_ass_x_hip_ride",
+			"dress_001_hip_ass",
+			"dress_001_hip_ride",
+			"dress_001_torso",
+			"dress_001_breast_l_x_torso",
+			"dress_001_breast_r_x_torso",
+			"dress_001_hip_ass_x_hip_ride",
+			"dress_001_torso_x_hip_ass",
+			"dress_001_torso_x_hip_ride",
+			"dress_001_torso_x_hip_ass_x_hip_ride"
+		],
+		"weights": {
+			"corr_breast_titjob_l": 0.0122465974271826,
+			"corr_breast_titjob_r": 0.0077735715922671,
+			"corr_hip_flex_ass": 0.0,
+			"corr_hip_flex_ride": 0.0000789391761908182,
+			"corr_torso_titjob": 0.0
+		}
+	},
+	"titjob_thumbA_bracos20BD_semroupa": {
+		"applied": 931,
+		"her": {
+			"L": {
+				"elbow": "(0.182942, 0.660375, 0.187859)",
+				"palm": "(0.055197, 0.762661, 0.217743)",
+				"tip_to_palm_m": {
+					"f_index": 0.150842994451523,
+					"f_middle": 0.165962234139442,
+					"f_pinky": 0.135010600090027,
+					"f_ring": 0.159906059503555,
+					"thumb": 0.0921477153897285
+				},
+				"upper_arm": "(0.143914, 0.822218, 0.034034)",
+				"wrist_to_forearm_m": 0.166355386376381
+			},
+			"R": {
+				"elbow": "(-0.217465, 0.624925, 0.117967)",
+				"palm": "(-0.051509, 0.717794, 0.179191)",
+				"tip_to_palm_m": {
+					"f_index": 0.149356752634048,
+					"f_middle": 0.165205076336861,
+					"f_pinky": 0.139926329255104,
+					"f_ring": 0.160272687673569,
+					"thumb": 0.0777265280485153
+				},
+				"upper_arm": "(-0.143696, 0.822218, 0.034034)",
+				"wrist_to_forearm_m": 0.199785560369492
+			}
+		},
+		"hidden": [
+			"body_010",
+			"dress_001",
+			"panties_001",
+			"body_010_breast_l",
+			"body_010_breast_r",
+			"body_010_hip_ass",
+			"body_010_torso",
+			"body_010_breast_l_x_torso",
+			"body_010_breast_r_x_torso",
+			"body_010_hip_ass_x_hip_ride",
+			"body_010_torso_x_hip_ass",
+			"body_010_torso_x_hip_ass_x_hip_ride",
+			"dress_001_hip_ass",
+			"dress_001_hip_ride",
+			"dress_001_torso",
+			"dress_001_breast_l_x_torso",
+			"dress_001_breast_r_x_torso",
+			"dress_001_hip_ass_x_hip_ride",
+			"dress_001_torso_x_hip_ass",
+			"dress_001_torso_x_hip_ride",
+			"dress_001_torso_x_hip_ass_x_hip_ride"
+		],
+		"weights": {
+			"corr_breast_titjob_l": 0.0122465974271826,
+			"corr_breast_titjob_r": 0.0077735715922671,
+			"corr_hip_flex_ass": 0.0,
+			"corr_hip_flex_ride": 0.0000789391761908182,
+			"corr_torso_titjob": 0.0
+		}
+	}
+}

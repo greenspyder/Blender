@@ -1,0 +1,146 @@
+{
+ "clausula": "Valida\u00e7\u00e3o SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do v\u00eddeo ou declarar sem equivalente direto; print isolado n\u00e3o basta; port\u00e3o `max_local`; Lucas/PC/S25 port\u00e3o final.",
+ "bracos21_relatorio_sha256": "13dbf1a77220e4eafda23878d6024587765527e168a6d67e0f8e2c5f9d2c1f2d",
+ "bracos21_checkpoint_sha256": "10eb2025c5d95bb2d18d0c7e727079793ba44c7dfaa5718ffc3fcd60eeec956b",
+ "bracos21_folha_principal_sha256": "1c2b6f5816de88cf435193de091b3f816d095a272c0fc92be59c58183a53f9de",
+ "dicts_sha256": {
+  "bracos21BE": "e28bf8edf075eda844855a72558b39ed2ed58add507122cc3316165efb57cd4f",
+  "bracos21BF": "f0b76528993325f5e2220ca7dbf460711607737d99215cccd7f6bdc51bdb27e6",
+  "bracos21BG": "d4d873bfcb33c2b734128059053413f7aee854b37a96cd25b92bf078c7f02160"
+ },
+ "nota": "fechou durante render v22; build/render interface = bracos20 (coleta sem DONE); sonda offline sem empilhar, candidata nao presumida",
+ "variants": {
+  "formaA": {
+   "bracos21BE": {
+    "banda_t": [
+     1.887,
+     1.696,
+     877,
+     89
+    ],
+    "metric": [
+     1.798,
+     1.594,
+     857,
+     11
+    ]
+   },
+   "bracos21BF": {
+    "banda_t": [
+     1.952,
+     1.712,
+     933,
+     114
+    ],
+    "metric": [
+     1.952,
+     1.598,
+     879,
+     17
+    ]
+   },
+   "bracos21BG": {
+    "banda_t": [
+     2.024,
+     1.72,
+     948,
+     124
+    ],
+    "metric": [
+     2.024,
+     1.598,
+     885,
+     20
+    ]
+   }
+  },
+  "thumbA": {
+   "bracos21BE": {
+    "banda_t": [
+     1.886,
+     1.696,
+     904,
+     90
+    ],
+    "metric": [
+     1.798,
+     1.598,
+     892,
+     12
+    ]
+   },
+   "bracos21BF": {
+    "banda_t": [
+     1.952,
+     1.713,
+     960,
+     115
+    ],
+    "metric": [
+     1.952,
+     1.604,
+     914,
+     18
+    ]
+   },
+   "bracos21BG": {
+    "banda_t": [
+     2.024,
+     1.721,
+     975,
+     125
+    ],
+    "metric": [
+     2.024,
+     1.607,
+     920,
+     21
+    ]
+   }
+  },
+  "thumbB": {
+   "bracos21BE": {
+    "banda_t": [
+     1.915,
+     1.7,
+     899,
+     101
+    ],
+    "metric": [
+     1.786,
+     1.6,
+     874,
+     15
+    ]
+   },
+   "bracos21BF": {
+    "banda_t": [
+     1.931,
+     1.714,
+     955,
+     125
+    ],
+    "metric": [
+     1.931,
+     1.605,
+     894,
+     19
+    ]
+   },
+   "bracos21BG": {
+    "banda_t": [
+     2.002,
+     1.721,
+     976,
+     138
+    ],
+    "metric": [
+     2.002,
+     1.608,
+     907,
+     25
+    ]
+   }
+  }
+ }
+}

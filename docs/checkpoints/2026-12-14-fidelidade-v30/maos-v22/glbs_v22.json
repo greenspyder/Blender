@@ -1,0 +1,150 @@
+{
+ "cage_v22_thumbA75_mangaB.glb": {
+  "sha256": "eb82aa4f215b1bbe661fb8a52bf49640972f3092b05288855a6d090a661145f4",
+  "nail": {
+   "f_index.L": {
+    "tip_s": 0.812
+   },
+   "f_index.R": {
+    "tip_s": 0.841
+   },
+   "f_middle.L": {
+    "tip_s": 0.92
+   },
+   "f_middle.R": {
+    "tip_s": 0.92
+   },
+   "f_ring.L": {
+    "tip_s": 0.92
+   },
+   "f_ring.R": {
+    "tip_s": 0.92
+   },
+   "f_pinky.L": {
+    "tip_s": 0.92
+   },
+   "f_pinky.R": {
+    "tip_s": 0.92
+   },
+   "thumb.L": {
+    "tip_s": 0.899
+   },
+   "thumb.R": {
+    "tip_s": 0.92
+   }
+  },
+  "verts": 14248,
+  "tris": 28368
+ },
+ "cage_v22_thumbA_mangaB.glb": {
+  "sha256": "2032ea627dd2938bf86f8108e10c4f9cf5b70604d3db8ddd2eb0c5caa487abe1",
+  "nail": {
+   "f_index.L": {
+    "tip_s": 0.812
+   },
+   "f_index.R": {
+    "tip_s": 0.841
+   },
+   "f_middle.L": {
+    "tip_s": 0.92
+   },
+   "f_middle.R": {
+    "tip_s": 0.92
+   },
+   "f_ring.L": {
+    "tip_s": 0.92
+   },
+   "f_ring.R": {
+    "tip_s": 0.92
+   },
+   "f_pinky.L": {
+    "tip_s": 0.92
+   },
+   "f_pinky.R": {
+    "tip_s": 0.92
+   },
+   "thumb.L": {
+    "tip_s": 0.899
+   },
+   "thumb.R": {
+    "tip_s": 0.92
+   }
+  },
+  "verts": 14248,
+  "tris": 28368
+ },
+ "cage_v22_thumbB_mangaB.glb": {
+  "sha256": "280450acf36e9a58867852d52ac8328eab403a60de899bbcf190a050db92539b",
+  "nail": {
+   "f_index.L": {
+    "tip_s": 0.814
+   },
+   "f_index.R": {
+    "tip_s": 0.843
+   },
+   "f_middle.L": {
+    "tip_s": 0.92
+   },
+   "f_middle.R": {
+    "tip_s": 0.92
+   },
+   "f_ring.L": {
+    "tip_s": 0.92
+   },
+   "f_ring.R": {
+    "tip_s": 0.92
+   },
+   "f_pinky.L": {
+    "tip_s": 0.92
+   },
+   "f_pinky.R": {
+    "tip_s": 0.92
+   },
+   "thumb.L": {
+    "tip_s": 0.916
+   },
+   "thumb.R": {
+    "tip_s": 0.92
+   }
+  },
+  "verts": 14248,
+  "tris": 28368
+ },
+ "cage_v22_thumbA_mangaC.glb": {
+  "sha256": "9042a60f5e81d0b2863a6551c817adf6b99554aebf0ed6fd37cd75593f9781b5",
+  "nail": {
+   "f_index.L": {
+    "tip_s": 0.812
+   },
+   "f_index.R": {
+    "tip_s": 0.841
+   },
+   "f_middle.L": {
+    "tip_s": 0.92
+   },
+   "f_middle.R": {
+    "tip_s": 0.92
+   },
+   "f_ring.L": {
+    "tip_s": 0.92
+   },
+   "f_ring.R": {
+    "tip_s": 0.92
+   },
+   "f_pinky.L": {
+    "tip_s": 0.92
+   },
+   "f_pinky.R": {
+    "tip_s": 0.92
+   },
+   "thumb.L": {
+    "tip_s": 0.899
+   },
+   "thumb.R": {
+    "tip_s": 0.92
+   }
+  },
+  "verts": 14248,
+  "tris": 28368
+ }
+}

@@ -1,0 +1,9239 @@
+{
+ "clausula": "Valida\u00e7\u00e3o SEM ROUPA; V30 lado a lado com o jogo na mesma pose/enquadramento do v\u00eddeo ou declarar sem equivalente direto; print isolado n\u00e3o basta; port\u00e3o `max_local`; Lucas/PC/S25 port\u00e3o final.",
+ "metodo": "eixo pos-v21: sem dose axial/radial; geometria formaA/B intacta (pos identica, H16 disp 0). Pesos polegar R restaurados p/ distribuicao retopoA mesma topologia (blend denso feather massa thumb.R, L intocado) alpha sonda 0.5/0.75/1.0 + authored65R sonda; escolhidos thumbA75/thumbA(1.0)/thumbB(1.0) opcoes separadas. Posicao empilhada/orientacao: dicts separados empilhaY/rollX15/rollXm15/rollZ15 sobre cascataA + interface bracos20 AY/AZ/BA controles x BB/BC/BD juntaY (bracos21 sem DONE+REL+folha na coleta=nao usada), sem empilhar candidata, sem presumir Q31/comb/saddleW/cascata/dose/manga/prop. Grip dele 0.2.",
+ "sonda_thumb": {
+  "formaA_restore0.5": {
+   "gate": {
+    "metric": {
+     "pior": 1.686,
+     "pose": "ass",
+     "n_le17": 8,
+     "por_pose": {
+      "base": 1.554,
+      "amazon": 1.561,
+      "ass": 1.686,
+      "blow": 1.626,
+      "boner": 1.461,
+      "cum": 1.396,
+      "ride": 1.439,
+      "titjob": 1.572
+     }
+    },
+    "punho_palma": {
+     "pior": 1.717,
+     "pose": "ass",
+     "n_le17": 7,
+     "por_pose": {
+      "base": 1.554,
+      "amazon": 1.591,
+      "ass": 1.717,
+      "blow": 1.692,
+      "boner": 1.518,
+      "cum": 1.514,
+      "ride": 1.556,
+      "titjob": 1.588
+     }
+    },
+    "banda_t": {
+     "pior": 1.717,
+     "pose": "ass",
+     "n_le17": 7,
+     "por_pose": {
+      "base": 1.554,
+      "amazon": 1.591,
+      "ass": 1.717,
+      "blow": 1.692,
+      "boner": 1.518,
+      "cum": 1.514,
+      "ride": 1.556,
+      "titjob": 1.588
+     }
+    }
+   },
+   "thumb_dom": {
+    "thumb.01.L": 126,
+    "thumb.02.L": 98,
+    "thumb.03.L": 105,
+    "thumb.01.R": 332,
+    "thumb.02.R": 3,
+    "thumb.03.R": 41
+   },
+   "alpha": 0.5,
+   "verts_feather_gt0": 1171,
+   "verts_peso_gt01": 318,
+   "massa_movida_max": 0.064
+  },
+  "formaA_restore0.75": {
+   "gate": {
+    "metric": {
+     "pior": 1.687,
+     "pose": "ass",
+     "n_le17": 8,
+     "por_pose": {
+      "base": 1.553,
+      "amazon": 1.572,
+      "ass": 1.687,
+      "blow": 1.626,
+      "boner": 1.461,
+      "cum": 1.396,
+      "ride": 1.439,
+      "titjob": 1.572
+     }
+    },
+    "punho_palma": {
+     "pior": 1.718,
+     "pose": "ass",
+     "n_le17": 7,
+     "por_pose": {
+      "base": 1.553,
+      "amazon": 1.593,
+      "ass": 1.718,
+      "blow": 1.692,
+      "boner": 1.518,
+      "cum": 1.514,
+      "ride": 1.556,
+      "titjob": 1.588
+     }
+    },
+    "banda_t": {
+     "pior": 1.718,
+     "pose": "ass",
+     "n_le17": 7,
+     "por_pose": {
+      "base": 1.553,
+      "amazon": 1.593,
+      "ass": 1.718,
+      "blow": 1.692,
+      "boner": 1.518,
+      "cum": 1.514,
+      "ride": 1.556,
+      "titjob": 1.588
+     }
+    }
+   },
+   "thumb_dom": {
+    "thumb.01.L": 126,
+    "thumb.02.L": 98,
+    "thumb.03.L": 105,
+    "thumb.01.R": 298,
+    "thumb.02.R": 18,
+    "thumb.03.R": 61
+   },
+   "alpha": 0.75,
+   "verts_feather_gt0": 1171,
+   "verts_peso_gt01": 393,
+   "massa_movida_max": 0.097
+  },
+  "formaA_restore1.0": {
+   "gate": {
+    "metric": {
+     "pior": 1.687,
+     "pose": "ass",
+     "n_le17": 8,
+     "por_pose": {
+      "base": 1.553,
+      "amazon": 1.588,
+      "ass": 1.687,
+      "blow": 1.626,
+      "boner": 1.461,
+      "cum": 1.396,
+      "ride": 1.439,
+      "titjob": 1.572
+     }
+    },
+    "punho_palma": {
+     "pior": 1.72,
+     "pose": "ass",
+     "n_le17": 7,
+     "por_pose": {
+      "base": 1.553,
+      "amazon": 1.596,
+      "ass": 1.72,
+      "blow": 1.692,
+      "boner": 1.518,
+      "cum": 1.514,
+      "ride": 1.556,
+      "titjob": 1.588
+     }
+    },
+    "banda_t": {
+     "pior": 1.72,
+     "pose": "ass",
+     "n_le17": 7,
+     "por_pose": {
+      "base": 1.553,
+      "amazon": 1.596,
+      "ass": 1.72,
+      "blow": 1.692,
+      "boner": 1.518,
+      "cum": 1.514,
+      "ride": 1.556,
+      "titjob": 1.588
+     }
+    }
+   },
+   "thumb_dom": {
+    "thumb.01.L": 126,
+    "thumb.02.L": 98,
+    "thumb.03.L": 105,
+    "thumb.01.R": 259,
+    "thumb.02.R": 41,
+    "thumb.03.R": 78
+   },
+   "alpha": 1.0,
+   "verts_feather_gt0": 1171,
+   "verts_peso_gt01": 428,
+   "massa_movida_max": 0.129
+  },
+  "formaA_authored65R": {
+   "gate": {
+    "metric": {
+     "pior": 2.177,
+     "pose": "amazon",
+     "n_le17": 3,
+     "por_pose": {
+      "base": 1.554,
+      "amazon": 2.177,
+      "ass": 1.823,
+      "blow": 1.834,
+      "boner": 1.582,
+      "cum": 2.132,
+      "ride": 1.85,
+      "titjob": 1.572
+     }
+    },
+    "punho_palma": {
+     "pior": 1.844,
+     "pose": "amazon",
+     "n_le17": 6,
+     "por_pose": {
+      "base": 1.554,
+      "amazon": 1.844,
+      "ass": 1.713,
+      "blow": 1.692,
+      "boner": 1.518,
+      "cum": 1.514,
+      "ride": 1.556,
+      "titjob": 1.588
+     }
+    },
+    "banda_t": {
+     "pior": 2.177,
+     "pose": "amazon",
+     "n_le17": 3,
+     "por_pose": {
+      "base": 1.554,
+      "amazon": 2.177,
+      "ass": 1.823,
+      "blow": 1.834,
+      "boner": 1.582,
+      "cum": 2.132,
+      "ride": 1.85,
+      "titjob": 1.588
+     }
+    }
+   },
+   "thumb_dom": {
+    "thumb.01.L": 126,
+    "thumb.02.L": 98,
+    "thumb.03.L": 105,
+    "thumb.01.R": 165,
+    "thumb.02.R": 89,
+    "thumb.03.R": 119
+   },
+   "nota": "rejeitado medido se gate explode; nao vira GLB"
+  },
+  "formaB_restore0.5": {
+   "gate": {
+    "metric": {
+     "pior": 1.701,
+     "pose": "ass",
+     "n_le17": 7,
+     "por_pose": {
+      "base": 1.605,
+      "amazon": 1.589,
+      "ass": 1.701,
+      "blow": 1.623,
+      "boner": 1.487,
+      "cum": 1.398,
+      "ride": 1.433,
+      "titjob": 1.567
+     }
+    },
+    "punho_palma": {
+     "pior": 1.718,
+     "pose": "ass",
+     "n_le17": 7,
+     "por_pose": {
+      "base": 1.605,
+      "amazon": 1.592,
+      "ass": 1.718,
+      "blow": 1.638,
+      "boner": 1.507,
+      "cum": 1.517,
+      "ride": 1.545,
+      "titjob": 1.586
+     }
+    },
+    "banda_t": {
+     "pior": 1.718,
+     "pose": "ass",
+     "n_le17": 7,
+     "por_pose": {
+      "base": 1.605,
+      "amazon": 1.592,
+      "ass": 1.718,
+      "blow": 1.638,
+      "boner": 1.507,
+      "cum": 1.517,
+      "ride": 1.545,
+      "titjob": 1.586
+     }
+    }
+   },
+   "thumb_dom": {
+    "thumb.01.L": 128,
+    "thumb.02.L": 100,
+    "thumb.03.L": 100,
+    "thumb.01.R": 326,
+    "thumb.02.R": 5,
+    "thumb.03.R": 42
+   },
+   "alpha": 0.5,
+   "verts_feather_gt0": 1171,
+   "verts_peso_gt01": 327,
+   "massa_movida_max": 0.061
+  },
+  "formaB_restore0.75": {
+   "gate": {
+    "metric": {
+     "pior": 1.701,
+     "pose": "ass",
+     "n_le17": 7,
+     "por_pose": {
+      "base": 1.605,
+      "amazon": 1.622,
+      "ass": 1.701,
+      "blow": 1.623,
+      "boner": 1.487,
+      "cum": 1.398,
+      "ride": 1.433,
+      "titjob": 1.567
+     }
+    },
+    "punho_palma": {
+     "pior": 1.72,
+     "pose": "ass",
+     "n_le17": 7,
+     "por_pose": {
+      "base": 1.605,
+      "amazon": 1.622,
+      "ass": 1.72,
+      "blow": 1.638,
+      "boner": 1.507,
+      "cum": 1.517,
+      "ride": 1.545,
+      "titjob": 1.586
+     }
+    },
+    "banda_t": {
+     "pior": 1.72,
+     "pose": "ass",
+     "n_le17": 7,
+     "por_pose": {
+      "base": 1.605,
+      "amazon": 1.622,
+      "ass": 1.72,
+      "blow": 1.638,
+      "boner": 1.507,
+      "cum": 1.517,
+      "ride": 1.545,
+      "titjob": 1.586
+     }
+    }
+   },
+   "thumb_dom": {
+    "thumb.01.L": 128,
+    "thumb.02.L": 100,
+    "thumb.03.L": 100,
+    "thumb.01.R": 298,
+    "thumb.02.R": 18,
+    "thumb.03.R": 60
+   },
+   "alpha": 0.75,
+   "verts_feather_gt0": 1171,
+   "verts_peso_gt01": 407,
+   "massa_movida_max": 0.091
+  },
+  "formaB_restore1.0": {
+   "gate": {
+    "metric": {
+     "pior": 1.701,
+     "pose": "ass",
+     "n_le17": 7,
+     "por_pose": {
+      "base": 1.605,
+      "amazon": 1.656,
+      "ass": 1.701,
+      "blow": 1.623,
+      "boner": 1.487,
+      "cum": 1.398,
+      "ride": 1.433,
+      "titjob": 1.567
+     }
+    },
+    "punho_palma": {
+     "pior": 1.723,
+     "pose": "ass",
+     "n_le17": 7,
+     "por_pose": {
+      "base": 1.605,
+      "amazon": 1.656,
+      "ass": 1.723,
+      "blow": 1.638,
+      "boner": 1.507,
+      "cum": 1.517,
+      "ride": 1.545,
+      "titjob": 1.586
+     }
+    },
+    "banda_t": {
+     "pior": 1.723,
+     "pose": "ass",
+     "n_le17": 7,
+     "por_pose": {
+      "base": 1.605,
+      "amazon": 1.656,
+      "ass": 1.723,
+      "blow": 1.638,
+      "boner": 1.507,
+      "cum": 1.517,
+      "ride": 1.545,
+      "titjob": 1.586
+     }
+    }
+   },
+   "thumb_dom": {
+    "thumb.01.L": 128,
+    "thumb.02.L": 100,
+    "thumb.03.L": 100,
+    "thumb.01.R": 258,
+    "thumb.02.R": 41,
+    "thumb.03.R": 78
+   },
+   "alpha": 1.0,
+   "verts_feather_gt0": 1171,
+   "verts_peso_gt01": 439,
+   "massa_movida_max": 0.121
+  },
+  "formaB_authored65R": {
+   "gate": {
+    "metric": {
+     "pior": 2.173,
+     "pose": "amazon",
+     "n_le17": 3,
+     "por_pose": {
+      "base": 1.606,
+      "amazon": 2.173,
+      "ass": 1.809,
+      "blow": 1.812,
+      "boner": 1.549,
+      "cum": 2.131,
+      "ride": 1.831,
+      "titjob": 1.567
+     }
+    },
+    "punho_palma": {
+     "pior": 1.866,
+     "pose": "amazon",
+     "n_le17": 6,
+     "por_pose": {
+      "base": 1.606,
+      "amazon": 1.866,
+      "ass": 1.714,
+      "blow": 1.638,
+      "boner": 1.507,
+      "cum": 1.519,
+      "ride": 1.545,
+      "titjob": 1.586
+     }
+    },
+    "banda_t": {
+     "pior": 2.173,
+     "pose": "amazon",
+     "n_le17": 3,
+     "por_pose": {
+      "base": 1.606,
+      "amazon": 2.173,
+      "ass": 1.809,
+      "blow": 1.812,
+      "boner": 1.549,
+      "cum": 2.131,
+      "ride": 1.831,
+      "titjob": 1.586
+     }
+    }
+   },
+   "thumb_dom": {
+    "thumb.01.L": 128,
+    "thumb.02.L": 100,
+    "thumb.03.L": 100,
+    "thumb.01.R": 162,
+    "thumb.02.R": 89,
+    "thumb.03.R": 121
+   },
+   "nota": "rejeitado medido se gate explode; nao vira GLB"
+  }
+ },
+ "variants": {
+  "controle_prop": {
+   "auditoria": {
+    "base": {
+     "metric": [
+      1.5,
+      1.164,
+      1,
+      0
+     ],
+     "punho_palma": [
+      1.5,
+      1.164,
+      1,
+      0
+     ],
+     "banda_t": [
+      1.5,
+      1.201,
+      1,
+      0
+     ]
+    },
+    "amazon": {
+     "metric": [
+      1.556,
+      1.341,
+      5,
+      0
+     ],
+     "punho_palma": [
+      1.549,
+      1.321,
+      10,
+      0
+     ],
+     "banda_t": [
+      1.602,
+      1.368,
+      12,
+      0
+     ]
+    },
+    "ass": {
+     "metric": [
+      1.556,
+      1.267,
+      10,
+      0
+     ],
+     "punho_palma": [
+      1.7,
+      1.352,
+      30,
+      1
+     ],
+     "banda_t": [
+      1.7,
+      1.419,
+      31,
+      1
+     ]
+    },
+    "blow": {
+     "metric": [
+      1.518,
+      1.387,
+      5,
+      0
+     ],
+     "punho_palma": [
+      1.591,
+      1.361,
+      3,
+      0
+     ],
+     "banda_t": [
+      1.817,
+      1.395,
+      7,
+      1
+     ]
+    },
+    "boner": {
+     "metric": [
+      1.382,
+      1.209,
+      0,
+      0
+     ],
+     "punho_palma": [
+      1.481,
+      1.196,
+      0,
+      0
+     ],
+     "banda_t": [
+      1.481,
+      1.214,
+      0,
+      0
+     ]
+    },
+    "cum": {
+     "metric": [
+      1.428,
+      1.275,
+      0,
+      0
+     ],
+     "punho_palma": [
+      1.66,
+      1.241,
+      2,
+      0
+     ],
+     "banda_t": [
+      1.66,
+      1.265,
+      3,
+      0
+     ]
+    },
+    "ride": {
+     "metric": [
+      1.586,
+      1.294,
+      2,
+      0
+     ],
+     "punho_palma": [
+      1.545,
+      1.264,
+      2,
+      0
+     ],
+     "banda_t": [
+      1.545,
+      1.303,
+      3,
+      0
+     ]
+    },
+    "titjob": {
+     "metric": [
+      1.513,
+      1.146,
+      1,
+      0
+     ],
+     "punho_palma": [
+      1.577,
+      1.12,
+      2,
+      0
+     ],
+     "banda_t": [
+      1.577,
+      1.185,
+      2,
+      0
+     ]
+    },
+    "bracos20AY": {
+     "metric": [
+      2.276,
+      1.622,
+      493,
+      30
+     ],
+     "punho_palma": [
+      2.453,
+      1.758,
+      443,
+      108
+     ],
+     "banda_t": [
+      2.454,
+      1.883,
+      495,
+      116
+     ]
+    },
+    "bracos20AZ": {
+     "metric": [
+      2.276,
+      1.626,
+      501,
+      32
+     ],
+     "punho_palma": [
+      2.355,
+      1.768,
+      453,
+      113
+     ],
+     "banda_t": [
+      2.454,
+      1.865,
+      505,
+      121
+     ]
+    },
+    "bracos20BA": {
+     "metric": [
+      2.276,
+      1.626,
+      500,
+      34
+     ],
+     "punho_palma": [
+      2.318,
+      1.764,
+      460,
+      115
+     ],
+     "banda_t": [
+      2.454,
+      1.867,
+      512,
+      123
+     ]
+    },
+    "bracos20BB": {
+     "metric": [
+      2.276,
+      1.622,
+      496,
+      29
+     ],
+     "punho_palma": [
+      2.455,
+      1.755,
+      437,
+      105
+     ],
+     "banda_t": [
+      2.455,
+      1.883,
+      489,
+      113
+     ]
+    },
+    "bracos20BC": {
+     "metric": [
+      2.276,
+      1.625,
+      498,
+      30
+     ],
+     "punho_palma": [
+      2.368,
+      1.764,
+      451,
+      113
+     ],
+     "banda_t": [
+      2.454,
+      1.868,
+      503,
+      121
+     ]
+    },
+    "bracos20BD": {
+     "metric": [
+      2.276,
+      1.626,
+      503,
+      32
+     ],
+     "punho_palma": [
+      2.334,
+      1.767,
+      460,
+      113
+     ],
+     "banda_t": [
+      2.454,
+      1.869,
+      512,
+      121
+     ]
+    },
+    "titjob_empilhaY": {
+     "metric": [
+      1.687,
+      1.074,
+      3,
+      0
+     ],
+     "punho_palma": [
+      1.464,
+      1.131,
+      0,
+      0
+     ],
+     "banda_t": [
+      1.557,
+      1.234,
+      3,
+      0
+     ]
+    },
+    "titjob_rollX15": {
+     "metric": [
+      1.774,
+      1.094,
+      3,
+      1
+     ],
+     "punho_palma": [
+      1.512,
+      1.159,
+      1,
+      0
+     ],
+     "banda_t": [
+      1.604,
+      1.246,
+      4,
+      0
+     ]
+    },
+    "titjob_rollXm15": {
+     "metric": [
+      1.583,
+      1.035,
+      1,
+      0
+     ],
+     "punho_palma": [
+      1.392,
+      1.063,
+      0,
+      0
+     ],
+     "banda_t": [
+      1.491,
+      1.145,
+      0,
+      0
+     ]
+    },
+    "titjob_rollZ15": {
+     "metric": [
+      1.681,
+      1.051,
+      3,
+      0
+     ],
+     "punho_palma": [
+      1.464,
+      1.108,
+      0,
+      0
+     ],
+     "banda_t": [
+      1.555,
+      1.194,
+      3,
+      0
+     ]
+    },
+    "titjob_cascataA": {
+     "metric": [
+      1.687,
+      1.066,
+      3,
+      0
+     ],
+     "punho_palma": [
+      1.464,
+      1.11,
+      0,
+      0
+     ],
+     "banda_t": [
+      1.557,
+      1.197,
+      3,
+      0
+     ]
+    },
+    "titjob_cascataB": {
+     "metric": [
+      2.021,
+      1.092,
+      7,
+      2
+     ],
+     "punho_palma": [
+      1.535,
+      1.126,
+      2,
+      0
+     ],
+     "banda_t": [
+      1.616,
+      1.227,
+      5,
+      0
+     ]
+    }
+   },
+   "gate": {
+    "metric": {
+     "pior": 1.586,
+     "pose": "ride",
+     "n_le17": 8,
+     "por_pose": {
+      "base": 1.5,
+      "amazon": 1.556,
+      "ass": 1.556,
+      "blow": 1.518,
+      "boner": 1.382,
+      "cum": 1.428,
+      "ride": 1.586,
+      "titjob": 1.513
+     }
+    },
+    "punho_palma": {
+     "pior": 1.7,
+     "pose": "ass",
+     "n_le17": 8,
+     "por_pose": {
+      "base": 1.5,
+      "amazon": 1.549,
+      "ass": 1.7,
+      "blow": 1.591,
+      "boner": 1.481,
+      "cum": 1.66,
+      "ride": 1.545,
+      "titjob": 1.577
+     }
+    },
+    "banda_t": {
+     "pior": 1.817,
+     "pose": "blow",
+     "n_le17": 7,
+     "por_pose": {
+      "base": 1.5,
+      "amazon": 1.602,
+      "ass": 1.7,
+      "blow": 1.817,
+      "boner": 1.481,
+      "cum": 1.66,
+      "ride": 1.545,
+      "titjob": 1.577
+     }
+    }
+   },
+   "wdisc": {
+    "edges": 5185,
+    "med": 0.091,
+    "p90": 0.193,
+    "p99": 0.394,
+    "max": 0.602
+   },
+   "band": {
+    "edges": 5185,
+    "len_med": 5.69,
+    "len_p90": 9.26,
+    "len_max": 22.17,
+    "n_gt12mm": 80,
+    "n_gt16mm": 18,
+    "fold_n": 194,
+    "fold_len_total_mm": 890.8,
+    "fold_len_max": 16.72
+   },
+   "saddle": {
+    "verts": 537,
+    "rest": {
+     "edges": 1453,
+     "len_med": 5.01,
+     "len_p90": 8.6,
+     "len_max": 20.18,
+     "n_gt12mm": 16,
+     "n_gt16mm": 4,
+     "fold_n": 75,
+     "fold_len_total_mm": 307.4,
+     "fold_len_max": 16.72
+    },
+    "titjob_cascataA": {
+     "dih_med": 16.5,
+     "dih_p90": 69.0,
+     "dih_p99": 173.6,
+     "fold_n": 78,
+     "fold_len_mm": 241.9
+    },
+    "base": {
+     "dih_med": 14.6,
+     "dih_p90": 69.9,
+     "dih_p99": 172.6,
+     "fold_n": 77,
+     "fold_len_mm": 310.9
+    },
+    "bracos20AY": {
+     "dih_med": 16.3,
+     "dih_p90": 75.1,
+     "dih_p99": 171.3,
+     "fold_n": 77,
+     "fold_len_mm": 428.8
+    },
+    "wdisc_local": {
+     "edges": 1453,
+     "med": 0.078,
+     "p90": 0.148,
+     "p99": 0.283,
+     "max": 0.464
+    }
+   },
+   "area_dedos": {
+    "tris": 1804,
+    "area_cm2": 282.29
+   },
+   "thumb_dom": {
+    "thumb.01.L": 110,
+    "thumb.02.L": 14,
+    "thumb.03.L": 61,
+    "thumb.01.R": 182,
+    "thumb.02.R": 1,
+    "thumb.03.R": 53
+   },
+   "diag_L": {
+    "dedos": {
+     "f_index": {
+      "verts_w035": 78,
+      "comprimento_along_mm": [
+       -21.6,
+       48.4
+      ],
+      "osso_01_02_mm": 37.9,
+      "osso_02_03_mm": 21.0,
+      "centroide_menos_osso_mm": [
+       [
+        13.3,
+        -19.7,
+        16.7
+       ],
+       [
+        -4.6,
+        -2.3,
+        18.7
+       ],
+       [
+        -10.5,
+        0.6,
+        22.1
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 14,
+        "largura_z_mm": 14.9,
+        "espessura_y_mm": 13.0
+       },
+       "20-40": {
+        "n": 28,
+        "largura_z_mm": 13.2,
+        "espessura_y_mm": 11.6
+       },
+       "40-70": {
+        "n": 8,
+        "largura_z_mm": 12.7,
+        "espessura_y_mm": 10.0
+       }
+      }
+     },
+     "f_middle": {
+      "verts_w035": 85,
+      "comprimento_along_mm": [
+       -20.8,
+       68.7
+      ],
+      "osso_01_02_mm": 45.1,
+      "osso_02_03_mm": 18.9,
+      "centroide_menos_osso_mm": [
+       [
+        1.3,
+        -21.3,
+        22.0
+       ],
+       [
+        -11.9,
+        -7.6,
+        25.1
+       ],
+       [
+        -16.1,
+        -5.3,
+        27.0
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 14,
+        "largura_z_mm": 21.4,
+        "espessura_y_mm": 14.7
+       },
+       "20-40": {
+        "n": 28,
+        "largura_z_mm": 21.4,
+        "espessura_y_mm": 14.5
+       },
+       "40-70": {
+        "n": 22,
+        "largura_z_mm": 18.5,
+        "espessura_y_mm": 12.2
+       }
+      }
+     },
+     "f_ring": {
+      "verts_w035": 80,
+      "comprimento_along_mm": [
+       -11.0,
+       68.4
+      ],
+      "osso_01_02_mm": 45.4,
+      "osso_02_03_mm": 17.9,
+      "centroide_menos_osso_mm": [
+       [
+        -10.6,
+        -22.4,
+        20.6
+       ],
+       [
+        -19.9,
+        -12.1,
+        24.5
+       ],
+       [
+        -27.2,
+        -10.0,
+        24.1
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 17,
+        "largura_z_mm": 19.7,
+        "espessura_y_mm": 13.3
+       },
+       "20-40": {
+        "n": 25,
+        "largura_z_mm": 18.5,
+        "espessura_y_mm": 12.8
+       },
+       "40-70": {
+        "n": 29,
+        "largura_z_mm": 15.6,
+        "espessura_y_mm": 11.4
+       }
+      }
+     },
+     "f_pinky": {
+      "verts_w035": 130,
+      "comprimento_along_mm": [
+       -5.6,
+       59.0
+      ],
+      "osso_01_02_mm": 33.4,
+      "osso_02_03_mm": 14.8,
+      "centroide_menos_osso_mm": [
+       [
+        -20.7,
+        -18.0,
+        24.3
+       ],
+       [
+        -25.4,
+        -13.7,
+        22.0
+       ],
+       [
+        -28.7,
+        -14.3,
+        20.7
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 28,
+        "largura_z_mm": 14.9,
+        "espessura_y_mm": 10.2
+       },
+       "20-40": {
+        "n": 35,
+        "largura_z_mm": 17.9,
+        "espessura_y_mm": 12.0
+       },
+       "40-70": {
+        "n": 29,
+        "largura_z_mm": 14.9,
+        "espessura_y_mm": 9.6
+       }
+      }
+     },
+     "thumb": {
+      "verts_w035": 199,
+      "comprimento_along_mm": [
+       -19.2,
+       61.2
+      ],
+      "osso_01_02_mm": 63.7,
+      "osso_02_03_mm": 23.1,
+      "centroide_menos_osso_mm": [
+       [
+        28.5,
+        -29.8,
+        21.2
+       ],
+       [
+        -3.3,
+        -6.2,
+        4.4
+       ],
+       [
+        -7.0,
+        -6.1,
+        11.4
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 40,
+        "largura_z_mm": 15.9,
+        "espessura_y_mm": 15.8
+       },
+       "20-40": {
+        "n": 34,
+        "largura_z_mm": 16.1,
+        "espessura_y_mm": 16.3
+       },
+       "40-70": {
+        "n": 43,
+        "largura_z_mm": 19.5,
+        "espessura_y_mm": 14.1
+       }
+      }
+     }
+    },
+    "palma": {
+     "verts_w035": 707,
+     "bbox_mm": [
+      78.5,
+      99.1,
+      64.1
+     ],
+     "hand_bone_mm": [
+      476.3,
+      1183.1,
+      6.2
+     ],
+     "mcp_medio_mm": [
+      537.5,
+      1141.1,
+      3.0
+     ],
+     "palma_hand_a_mcp_mm": 74.3
+    },
+    "arestas_mao": {
+     "n": 3065,
+     "med": 6.2,
+     "p90": 10.0,
+     "p99": 14.7,
+     "max": 22.6,
+     "gt8": 769,
+     "gt12": 104
+    },
+    "verts_dom_por_junta": {
+     "f_index.01": 15,
+     "f_index.02": 16,
+     "f_index.03": 38,
+     "f_middle.01": 12,
+     "f_middle.02": 14,
+     "f_middle.03": 42,
+     "f_ring.01": 0,
+     "f_ring.02": 19,
+     "f_ring.03": 46,
+     "f_pinky.01": 2,
+     "f_pinky.02": 16,
+     "f_pinky.03": 48,
+     "thumb.01": 110,
+     "thumb.02": 14,
+     "thumb.03": 61
+    },
+    "mcp_espacamento_mm": [
+     21.8,
+     18.2,
+     16.3
+    ],
+    "abducao_adjacente_deg": [
+     2.0,
+     1.7,
+     4.5
+    ],
+    "thenar_z_alto": {
+     "verts": 519,
+     "espessura_y_mm": 95.9
+    },
+    "hipotenar_z_baixo": {
+     "verts": 73,
+     "espessura_y_mm": 37.7
+    }
+   },
+   "diag_R": {
+    "dedos": {
+     "f_index": {
+      "verts_w035": 81,
+      "comprimento_along_mm": [
+       -22.5,
+       53.3
+      ],
+      "osso_01_02_mm": 37.9,
+      "osso_02_03_mm": 21.0,
+      "centroide_menos_osso_mm": [
+       [
+        -8.8,
+        -16.0,
+        15.1
+       ],
+       [
+        5.6,
+        -1.0,
+        18.3
+       ],
+       [
+        11.5,
+        1.6,
+        21.9
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 16,
+        "largura_z_mm": 15.8,
+        "espessura_y_mm": 13.3
+       },
+       "20-40": {
+        "n": 29,
+        "largura_z_mm": 13.1,
+        "espessura_y_mm": 11.7
+       },
+       "40-70": {
+        "n": 14,
+        "largura_z_mm": 12.2,
+        "espessura_y_mm": 10.0
+       }
+      }
+     },
+     "f_middle": {
+      "verts_w035": 81,
+      "comprimento_along_mm": [
+       -21.7,
+       64.2
+      ],
+      "osso_01_02_mm": 45.1,
+      "osso_02_03_mm": 18.9,
+      "centroide_menos_osso_mm": [
+       [
+        -2.1,
+        -21.8,
+        22.1
+       ],
+       [
+        14.5,
+        -4.7,
+        23.7
+       ],
+       [
+        16.9,
+        -5.1,
+        27.0
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 17,
+        "largura_z_mm": 21.4,
+        "espessura_y_mm": 14.5
+       },
+       "20-40": {
+        "n": 27,
+        "largura_z_mm": 20.9,
+        "espessura_y_mm": 14.3
+       },
+       "40-70": {
+        "n": 20,
+        "largura_z_mm": 16.6,
+        "espessura_y_mm": 12.5
+       }
+      }
+     },
+     "f_ring": {
+      "verts_w035": 80,
+      "comprimento_along_mm": [
+       -7.9,
+       70.5
+      ],
+      "osso_01_02_mm": 45.4,
+      "osso_02_03_mm": 17.9,
+      "centroide_menos_osso_mm": [
+       [
+        12.4,
+        -19.9,
+        19.4
+       ],
+       [
+        21.0,
+        -11.4,
+        23.8
+       ],
+       [
+        27.0,
+        -9.3,
+        24.1
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 14,
+        "largura_z_mm": 19.0,
+        "espessura_y_mm": 13.3
+       },
+       "20-40": {
+        "n": 25,
+        "largura_z_mm": 18.5,
+        "espessura_y_mm": 13.1
+       },
+       "40-70": {
+        "n": 31,
+        "largura_z_mm": 15.7,
+        "espessura_y_mm": 12.0
+       }
+      }
+     },
+     "f_pinky": {
+      "verts_w035": 97,
+      "comprimento_along_mm": [
+       -3.0,
+       56.7
+      ],
+      "osso_01_02_mm": 33.4,
+      "osso_02_03_mm": 14.8,
+      "centroide_menos_osso_mm": [
+       [
+        18.2,
+        -19.7,
+        21.1
+       ],
+       [
+        24.4,
+        -14.3,
+        21.2
+       ],
+       [
+        28.7,
+        -14.0,
+        20.1
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 21,
+        "largura_z_mm": 17.1,
+        "espessura_y_mm": 11.5
+       },
+       "20-40": {
+        "n": 35,
+        "largura_z_mm": 17.5,
+        "espessura_y_mm": 11.8
+       },
+       "40-70": {
+        "n": 22,
+        "largura_z_mm": 14.8,
+        "espessura_y_mm": 9.1
+       }
+      }
+     },
+     "thumb": {
+      "verts_w035": 249,
+      "comprimento_along_mm": [
+       -30.2,
+       55.6
+      ],
+      "osso_01_02_mm": 63.7,
+      "osso_02_03_mm": 23.1,
+      "centroide_menos_osso_mm": [
+       [
+        -31.4,
+        -34.2,
+        24.0
+       ],
+       [
+        3.2,
+        -7.0,
+        6.0
+       ],
+       [
+        10.0,
+        -4.3,
+        11.0
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 52,
+        "largura_z_mm": 17.2,
+        "espessura_y_mm": 16.5
+       },
+       "20-40": {
+        "n": 49,
+        "largura_z_mm": 18.7,
+        "espessura_y_mm": 16.9
+       },
+       "40-70": {
+        "n": 28,
+        "largura_z_mm": 16.1,
+        "espessura_y_mm": 13.0
+       }
+      }
+     }
+    },
+    "palma": {
+     "verts_w035": 557,
+     "bbox_mm": [
+      74.1,
+      80.4,
+      58.0
+     ],
+     "hand_bone_mm": [
+      -476.3,
+      1183.1,
+      6.2
+     ],
+     "mcp_medio_mm": [
+      -537.5,
+      1141.1,
+      3.0
+     ],
+     "palma_hand_a_mcp_mm": 74.3
+    },
+    "arestas_mao": {
+     "n": 2697,
+     "med": 6.0,
+     "p90": 9.7,
+     "p99": 13.5,
+     "max": 18.6,
+     "gt8": 668,
+     "gt12": 70
+    },
+    "verts_dom_por_junta": {
+     "f_index.01": 17,
+     "f_index.02": 14,
+     "f_index.03": 42,
+     "f_middle.01": 9,
+     "f_middle.02": 16,
+     "f_middle.03": 43,
+     "f_ring.01": 4,
+     "f_ring.02": 16,
+     "f_ring.03": 46,
+     "f_pinky.01": 0,
+     "f_pinky.02": 17,
+     "f_pinky.03": 53,
+     "thumb.01": 182,
+     "thumb.02": 1,
+     "thumb.03": 53
+    },
+    "mcp_espacamento_mm": [
+     21.8,
+     18.2,
+     16.3
+    ],
+    "abducao_adjacente_deg": [
+     2.0,
+     1.7,
+     4.5
+    ],
+    "thenar_z_alto": {
+     "verts": 37,
+     "espessura_y_mm": 27.8
+    },
+    "hipotenar_z_baixo": {
+     "verts": 406,
+     "espessura_y_mm": 80.4
+    }
+   },
+   "verts": 12010,
+   "tris": 23925,
+   "controle_v21_npz_sha256": "8e26c43eb331e703aed834f37e985c7788a78794a709edd075d8c160f69641ad",
+   "origem": "/home/hatch/workspace/scratch/maos-v21-2026-12-14/v21_controle_prop.npz"
+  },
+  "retopoA": {
+   "auditoria": {
+    "base": {
+     "metric": [
+      1.5,
+      1.158,
+      1,
+      0
+     ],
+     "punho_palma": [
+      1.515,
+      1.184,
+      2,
+      0
+     ],
+     "banda_t": [
+      1.515,
+      1.196,
+      2,
+      0
+     ]
+    },
+    "amazon": {
+     "metric": [
+      1.52,
+      1.306,
+      3,
+      0
+     ],
+     "punho_palma": [
+      1.608,
+      1.356,
+      13,
+      0
+     ],
+     "banda_t": [
+      1.608,
+      1.372,
+      13,
+      0
+     ]
+    },
+    "ass": {
+     "metric": [
+      1.695,
+      1.253,
+      18,
+      0
+     ],
+     "punho_palma": [
+      1.71,
+      1.402,
+      51,
+      2
+     ],
+     "banda_t": [
+      1.71,
+      1.425,
+      51,
+      2
+     ]
+    },
+    "blow": {
+     "metric": [
+      1.58,
+      1.361,
+      8,
+      0
+     ],
+     "punho_palma": [
+      1.697,
+      1.402,
+      30,
+      0
+     ],
+     "banda_t": [
+      1.697,
+      1.412,
+      30,
+      0
+     ]
+    },
+    "boner": {
+     "metric": [
+      1.382,
+      1.206,
+      0,
+      0
+     ],
+     "punho_palma": [
+      1.504,
+      1.209,
+      1,
+      0
+     ],
+     "banda_t": [
+      1.504,
+      1.221,
+      1,
+      0
+     ]
+    },
+    "cum": {
+     "metric": [
+      1.413,
+      1.229,
+      0,
+      0
+     ],
+     "punho_palma": [
+      1.448,
+      1.246,
+      0,
+      0
+     ],
+     "banda_t": [
+      1.448,
+      1.246,
+      0,
+      0
+     ]
+    },
+    "ride": {
+     "metric": [
+      1.445,
+      1.31,
+      0,
+      0
+     ],
+     "punho_palma": [
+      1.722,
+      1.295,
+      6,
+      1
+     ],
+     "banda_t": [
+      1.722,
+      1.314,
+      6,
+      1
+     ]
+    },
+    "titjob": {
+     "metric": [
+      1.567,
+      1.211,
+      2,
+      0
+     ],
+     "punho_palma": [
+      1.599,
+      1.174,
+      4,
+      0
+     ],
+     "banda_t": [
+      1.599,
+      1.207,
+      4,
+      0
+     ]
+    },
+    "bracos20AY": {
+     "metric": [
+      1.85,
+      1.619,
+      1018,
+      12
+     ],
+     "punho_palma": [
+      1.963,
+      1.707,
+      891,
+      131
+     ],
+     "banda_t": [
+      1.963,
+      1.719,
+      1029,
+      134
+     ]
+    },
+    "bracos20AZ": {
+     "metric": [
+      1.921,
+      1.625,
+      1043,
+      28
+     ],
+     "punho_palma": [
+      2.019,
+      1.722,
+      928,
+      165
+     ],
+     "banda_t": [
+      2.019,
+      1.735,
+      1066,
+      168
+     ]
+    },
+    "bracos20BA": {
+     "metric": [
+      1.94,
+      1.625,
+      1048,
+      33
+     ],
+     "punho_palma": [
+      2.092,
+      1.734,
+      932,
+      168
+     ],
+     "banda_t": [
+      2.092,
+      1.745,
+      1070,
+      171
+     ]
+    },
+    "bracos20BB": {
+     "metric": [
+      1.835,
+      1.616,
+      1010,
+      12
+     ],
+     "punho_palma": [
+      1.987,
+      1.704,
+      871,
+      127
+     ],
+     "banda_t": [
+      1.987,
+      1.714,
+      1009,
+      130
+     ]
+    },
+    "bracos20BC": {
+     "metric": [
+      1.916,
+      1.626,
+      1039,
+      23
+     ],
+     "punho_palma": [
+      1.992,
+      1.723,
+      925,
+      158
+     ],
+     "banda_t": [
+      1.992,
+      1.736,
+      1063,
+      161
+     ]
+    },
+    "bracos20BD": {
+     "metric": [
+      1.921,
+      1.626,
+      1047,
+      31
+     ],
+     "punho_palma": [
+      2.068,
+      1.732,
+      938,
+      167
+     ],
+     "banda_t": [
+      2.068,
+      1.749,
+      1076,
+      170
+     ]
+    },
+    "titjob_empilhaY": {
+     "metric": [
+      1.704,
+      1.169,
+      6,
+      1
+     ],
+     "punho_palma": [
+      1.576,
+      1.141,
+      1,
+      0
+     ],
+     "banda_t": [
+      1.576,
+      1.233,
+      3,
+      0
+     ]
+    },
+    "titjob_rollX15": {
+     "metric": [
+      1.802,
+      1.197,
+      10,
+      2
+     ],
+     "punho_palma": [
+      1.519,
+      1.173,
+      1,
+      0
+     ],
+     "banda_t": [
+      1.644,
+      1.259,
+      3,
+      0
+     ]
+    },
+    "titjob_rollXm15": {
+     "metric": [
+      1.627,
+      1.111,
+      2,
+      0
+     ],
+     "punho_palma": [
+      1.483,
+      1.073,
+      0,
+      0
+     ],
+     "banda_t": [
+      1.483,
+      1.158,
+      0,
+      0
+     ]
+    },
+    "titjob_rollZ15": {
+     "metric": [
+      1.754,
+      1.152,
+      5,
+      1
+     ],
+     "punho_palma": [
+      1.427,
+      1.115,
+      0,
+      0
+     ],
+     "banda_t": [
+      1.577,
+      1.199,
+      2,
+      0
+     ]
+    },
+    "titjob_cascataA": {
+     "metric": [
+      1.704,
+      1.163,
+      6,
+      1
+     ],
+     "punho_palma": [
+      1.449,
+      1.122,
+      0,
+      0
+     ],
+     "banda_t": [
+      1.558,
+      1.215,
+      2,
+      0
+     ]
+    },
+    "titjob_cascataB": {
+     "metric": [
+      2.12,
+      1.199,
+      17,
+      8
+     ],
+     "punho_palma": [
+      1.541,
+      1.139,
+      1,
+      0
+     ],
+     "banda_t": [
+      1.721,
+      1.243,
+      7,
+      1
+     ]
+    }
+   },
+   "gate": {
+    "metric": {
+     "pior": 1.695,
+     "pose": "ass",
+     "n_le17": 8,
+     "por_pose": {
+      "base": 1.5,
+      "amazon": 1.52,
+      "ass": 1.695,
+      "blow": 1.58,
+      "boner": 1.382,
+      "cum": 1.413,
+      "ride": 1.445,
+      "titjob": 1.567
+     }
+    },
+    "punho_palma": {
+     "pior": 1.722,
+     "pose": "ride",
+     "n_le17": 6,
+     "por_pose": {
+      "base": 1.515,
+      "amazon": 1.608,
+      "ass": 1.71,
+      "blow": 1.697,
+      "boner": 1.504,
+      "cum": 1.448,
+      "ride": 1.722,
+      "titjob": 1.599
+     }
+    },
+    "banda_t": {
+     "pior": 1.722,
+     "pose": "ride",
+     "n_le17": 6,
+     "por_pose": {
+      "base": 1.515,
+      "amazon": 1.608,
+      "ass": 1.71,
+      "blow": 1.697,
+      "boner": 1.504,
+      "cum": 1.448,
+      "ride": 1.722,
+      "titjob": 1.599
+     }
+    }
+   },
+   "wdisc": {
+    "edges": 7878,
+    "med": 0.078,
+    "p90": 0.179,
+    "p99": 0.35,
+    "max": 1.071
+   },
+   "band": {
+    "edges": 7878,
+    "len_med": 4.2,
+    "len_p90": 8.09,
+    "len_max": 13.42,
+    "n_gt12mm": 2,
+    "n_gt16mm": 0,
+    "fold_n": 210,
+    "fold_len_total_mm": 865.6,
+    "fold_len_max": 8.36
+   },
+   "saddle": {
+    "verts": 864,
+    "rest": {
+     "edges": 2320,
+     "len_med": 3.92,
+     "len_p90": 6.1,
+     "len_max": 12.93,
+     "n_gt12mm": 1,
+     "n_gt16mm": 0,
+     "fold_n": 69,
+     "fold_len_total_mm": 266.7,
+     "fold_len_max": 8.36
+    },
+    "titjob_cascataA": {
+     "dih_med": 11.3,
+     "dih_p90": 59.8,
+     "dih_p99": 169.2,
+     "fold_n": 89,
+     "fold_len_mm": 270.0
+    },
+    "base": {
+     "dih_med": 10.2,
+     "dih_p90": 49.9,
+     "dih_p99": 168.6,
+     "fold_n": 69,
+     "fold_len_mm": 256.0
+    },
+    "bracos20AY": {
+     "dih_med": 11.0,
+     "dih_p90": 53.5,
+     "dih_p99": 166.6,
+     "fold_n": 74,
+     "fold_len_mm": 397.7
+    },
+    "wdisc_local": {
+     "edges": 2320,
+     "med": 0.067,
+     "p90": 0.132,
+     "p99": 0.252,
+     "max": 0.395
+    }
+   },
+   "area_dedos": {
+    "tris": 4476,
+    "area_cm2": 311.3
+   },
+   "thumb_dom": {
+    "thumb.01.L": 122,
+    "thumb.02.L": 92,
+    "thumb.03.L": 115,
+    "thumb.01.R": 262,
+    "thumb.02.R": 41,
+    "thumb.03.R": 78
+   },
+   "diag_L": {
+    "dedos": {
+     "f_index": {
+      "verts_w035": 210,
+      "comprimento_along_mm": [
+       -23.1,
+       49.2
+      ],
+      "osso_01_02_mm": 37.9,
+      "osso_02_03_mm": 21.0,
+      "centroide_menos_osso_mm": [
+       [
+        12.9,
+        -18.7,
+        16.9
+       ],
+       [
+        -6.4,
+        -0.0,
+        17.8
+       ],
+       [
+        -9.0,
+        -0.0,
+        22.5
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 45,
+        "largura_z_mm": 15.1,
+        "espessura_y_mm": 13.2
+       },
+       "20-40": {
+        "n": 61,
+        "largura_z_mm": 13.2,
+        "espessura_y_mm": 11.7
+       },
+       "40-70": {
+        "n": 23,
+        "largura_z_mm": 12.7,
+        "espessura_y_mm": 10.0
+       }
+      }
+     },
+     "f_middle": {
+      "verts_w035": 279,
+      "comprimento_along_mm": [
+       -26.6,
+       67.0
+      ],
+      "osso_01_02_mm": 45.1,
+      "osso_02_03_mm": 18.9,
+      "centroide_menos_osso_mm": [
+       [
+        2.4,
+        -22.5,
+        22.4
+       ],
+       [
+        -12.9,
+        -6.5,
+        24.4
+       ],
+       [
+        -15.3,
+        -6.2,
+        26.7
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 59,
+        "largura_z_mm": 21.6,
+        "espessura_y_mm": 14.6
+       },
+       "20-40": {
+        "n": 71,
+        "largura_z_mm": 20.9,
+        "espessura_y_mm": 14.1
+       },
+       "40-70": {
+        "n": 65,
+        "largura_z_mm": 17.4,
+        "espessura_y_mm": 12.1
+       }
+      }
+     },
+     "f_ring": {
+      "verts_w035": 253,
+      "comprimento_along_mm": [
+       -14.8,
+       64.6
+      ],
+      "osso_01_02_mm": 45.4,
+      "osso_02_03_mm": 17.9,
+      "centroide_menos_osso_mm": [
+       [
+        -7.9,
+        -24.9,
+        22.1
+       ],
+       [
+        -21.1,
+        -10.8,
+        24.2
+       ],
+       [
+        -27.6,
+        -9.6,
+        24.0
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 63,
+        "largura_z_mm": 19.5,
+        "espessura_y_mm": 13.3
+       },
+       "20-40": {
+        "n": 77,
+        "largura_z_mm": 18.2,
+        "espessura_y_mm": 12.6
+       },
+       "40-70": {
+        "n": 70,
+        "largura_z_mm": 15.7,
+        "espessura_y_mm": 11.0
+       }
+      }
+     },
+     "f_pinky": {
+      "verts_w035": 244,
+      "comprimento_along_mm": [
+       -5.7,
+       58.7
+      ],
+      "osso_01_02_mm": 33.4,
+      "osso_02_03_mm": 14.8,
+      "centroide_menos_osso_mm": [
+       [
+        -20.6,
+        -18.4,
+        25.0
+       ],
+       [
+        -25.0,
+        -13.5,
+        21.9
+       ],
+       [
+        -29.3,
+        -13.0,
+        20.7
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 59,
+        "largura_z_mm": 15.1,
+        "espessura_y_mm": 10.5
+       },
+       "20-40": {
+        "n": 93,
+        "largura_z_mm": 17.9,
+        "espessura_y_mm": 12.2
+       },
+       "40-70": {
+        "n": 50,
+        "largura_z_mm": 14.9,
+        "espessura_y_mm": 9.8
+       }
+      }
+     },
+     "thumb": {
+      "verts_w035": 349,
+      "comprimento_along_mm": [
+       -22.4,
+       58.3
+      ],
+      "osso_01_02_mm": 63.7,
+      "osso_02_03_mm": 23.1,
+      "centroide_menos_osso_mm": [
+       [
+        30.8,
+        -30.7,
+        23.4
+       ],
+       [
+        -1.1,
+        -7.2,
+        7.0
+       ],
+       [
+        -8.5,
+        -4.8,
+        11.6
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 81,
+        "largura_z_mm": 15.8,
+        "espessura_y_mm": 15.8
+       },
+       "20-40": {
+        "n": 86,
+        "largura_z_mm": 17.4,
+        "espessura_y_mm": 15.7
+       },
+       "40-70": {
+        "n": 71,
+        "largura_z_mm": 19.5,
+        "espessura_y_mm": 12.6
+       }
+      }
+     }
+    },
+    "palma": {
+     "verts_w035": 1243,
+     "bbox_mm": [
+      72.6,
+      98.6,
+      60.7
+     ],
+     "hand_bone_mm": [
+      476.3,
+      1183.1,
+      6.2
+     ],
+     "mcp_medio_mm": [
+      537.5,
+      1141.1,
+      3.0
+     ],
+     "palma_hand_a_mcp_mm": 74.3
+    },
+    "arestas_mao": {
+     "n": 6618,
+     "med": 4.2,
+     "p90": 6.5,
+     "p99": 8.7,
+     "max": 13.4,
+     "gt8": 135,
+     "gt12": 2
+    },
+    "verts_dom_por_junta": {
+     "f_index.01": 90,
+     "f_index.02": 25,
+     "f_index.03": 83,
+     "f_middle.01": 64,
+     "f_middle.02": 50,
+     "f_middle.03": 119,
+     "f_ring.01": 22,
+     "f_ring.02": 53,
+     "f_ring.03": 129,
+     "f_pinky.01": 11,
+     "f_pinky.02": 65,
+     "f_pinky.03": 95,
+     "thumb.01": 122,
+     "thumb.02": 92,
+     "thumb.03": 115
+    },
+    "mcp_espacamento_mm": [
+     21.8,
+     18.2,
+     16.3
+    ],
+    "abducao_adjacente_deg": [
+     2.0,
+     1.7,
+     4.5
+    ],
+    "thenar_z_alto": {
+     "verts": 925,
+     "espessura_y_mm": 97.3
+    },
+    "hipotenar_z_baixo": {
+     "verts": 104,
+     "espessura_y_mm": 36.0
+    }
+   },
+   "diag_R": {
+    "dedos": {
+     "f_index": {
+      "verts_w035": 222,
+      "comprimento_along_mm": [
+       -23.6,
+       52.2
+      ],
+      "osso_01_02_mm": 37.9,
+      "osso_02_03_mm": 21.0,
+      "centroide_menos_osso_mm": [
+       [
+        -9.8,
+        -16.3,
+        15.8
+       ],
+       [
+        7.3,
+        0.8,
+        17.7
+       ],
+       [
+        10.5,
+        1.0,
+        22.5
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 48,
+        "largura_z_mm": 15.8,
+        "espessura_y_mm": 13.3
+       },
+       "20-40": {
+        "n": 63,
+        "largura_z_mm": 13.0,
+        "espessura_y_mm": 11.7
+       },
+       "40-70": {
+        "n": 30,
+        "largura_z_mm": 12.2,
+        "espessura_y_mm": 9.4
+       }
+      }
+     },
+     "f_middle": {
+      "verts_w035": 273,
+      "comprimento_along_mm": [
+       -26.5,
+       63.3
+      ],
+      "osso_01_02_mm": 45.1,
+      "osso_02_03_mm": 18.9,
+      "centroide_menos_osso_mm": [
+       [
+        -2.6,
+        -22.4,
+        22.3
+       ],
+       [
+        15.5,
+        -3.7,
+        22.7
+       ],
+       [
+        16.4,
+        -5.6,
+        26.4
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 59,
+        "largura_z_mm": 21.4,
+        "espessura_y_mm": 14.5
+       },
+       "20-40": {
+        "n": 70,
+        "largura_z_mm": 20.8,
+        "espessura_y_mm": 13.8
+       },
+       "40-70": {
+        "n": 63,
+        "largura_z_mm": 17.7,
+        "espessura_y_mm": 12.6
+       }
+      }
+     },
+     "f_ring": {
+      "verts_w035": 252,
+      "comprimento_along_mm": [
+       -15.1,
+       63.3
+      ],
+      "osso_01_02_mm": 45.4,
+      "osso_02_03_mm": 17.9,
+      "centroide_menos_osso_mm": [
+       [
+        7.4,
+        -24.9,
+        21.5
+       ],
+       [
+        22.1,
+        -9.9,
+        23.4
+       ],
+       [
+        26.8,
+        -9.8,
+        24.1
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 58,
+        "largura_z_mm": 19.4,
+        "espessura_y_mm": 13.3
+       },
+       "20-40": {
+        "n": 83,
+        "largura_z_mm": 17.9,
+        "espessura_y_mm": 12.7
+       },
+       "40-70": {
+        "n": 64,
+        "largura_z_mm": 15.4,
+        "espessura_y_mm": 11.1
+       }
+      }
+     },
+     "f_pinky": {
+      "verts_w035": 222,
+      "comprimento_along_mm": [
+       -8.7,
+       52.6
+      ],
+      "osso_01_02_mm": 33.4,
+      "osso_02_03_mm": 14.8,
+      "centroide_menos_osso_mm": [
+       [
+        15.5,
+        -22.8,
+        21.0
+       ],
+       [
+        24.3,
+        -14.0,
+        21.4
+       ],
+       [
+        29.7,
+        -12.4,
+        20.3
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 76,
+        "largura_z_mm": 17.4,
+        "espessura_y_mm": 11.8
+       },
+       "20-40": {
+        "n": 77,
+        "largura_z_mm": 17.1,
+        "espessura_y_mm": 11.4
+       },
+       "40-70": {
+        "n": 29,
+        "largura_z_mm": 13.2,
+        "espessura_y_mm": 8.2
+       }
+      }
+     },
+     "thumb": {
+      "verts_w035": 409,
+      "comprimento_along_mm": [
+       -33.6,
+       51.1
+      ],
+      "osso_01_02_mm": 63.7,
+      "osso_02_03_mm": 23.1,
+      "centroide_menos_osso_mm": [
+       [
+        -34.0,
+        -36.9,
+        26.3
+       ],
+       [
+        2.4,
+        -7.8,
+        7.3
+       ],
+       [
+        10.4,
+        -4.0,
+        11.2
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 95,
+        "largura_z_mm": 15.3,
+        "espessura_y_mm": 17.1
+       },
+       "20-40": {
+        "n": 100,
+        "largura_z_mm": 19.9,
+        "espessura_y_mm": 15.9
+       },
+       "40-70": {
+        "n": 33,
+        "largura_z_mm": 14.6,
+        "espessura_y_mm": 11.5
+       }
+      }
+     }
+    },
+    "palma": {
+     "verts_w035": 938,
+     "bbox_mm": [
+      68.3,
+      83.1,
+      57.5
+     ],
+     "hand_bone_mm": [
+      -476.3,
+      1183.1,
+      6.2
+     ],
+     "mcp_medio_mm": [
+      -537.5,
+      1141.1,
+      3.0
+     ],
+     "palma_hand_a_mcp_mm": 74.3
+    },
+    "arestas_mao": {
+     "n": 5791,
+     "med": 4.2,
+     "p90": 6.3,
+     "p99": 8.0,
+     "max": 10.8,
+     "gt8": 55,
+     "gt12": 0
+    },
+    "verts_dom_por_junta": {
+     "f_index.01": 97,
+     "f_index.02": 18,
+     "f_index.03": 88,
+     "f_middle.01": 64,
+     "f_middle.02": 46,
+     "f_middle.03": 125,
+     "f_ring.01": 24,
+     "f_ring.02": 62,
+     "f_ring.03": 119,
+     "f_pinky.01": 28,
+     "f_pinky.02": 60,
+     "f_pinky.03": 98,
+     "thumb.01": 262,
+     "thumb.02": 41,
+     "thumb.03": 78
+    },
+    "mcp_espacamento_mm": [
+     21.8,
+     18.2,
+     16.3
+    ],
+    "abducao_adjacente_deg": [
+     2.0,
+     1.7,
+     4.5
+    ],
+    "thenar_z_alto": {
+     "verts": 44,
+     "espessura_y_mm": 25.9
+    },
+    "hipotenar_z_baixo": {
+     "verts": 717,
+     "espessura_y_mm": 83.1
+    }
+   },
+   "verts": 14248,
+   "tris": 28368,
+   "controle_v21_npz_sha256": "14b2a6aeede6d15e89d0bc0df849b4ab5b4caabc4c257fadff78ecafecde62f1",
+   "origem": "/home/hatch/workspace/scratch/maos-v21-2026-12-14/v21_retopoA.npz"
+  },
+  "banda_blow": {
+   "auditoria": {
+    "base": {
+     "metric": [
+      1.5,
+      1.134,
+      1,
+      0
+     ],
+     "punho_palma": [
+      1.5,
+      1.156,
+      1,
+      0
+     ],
+     "banda_t": [
+      1.5,
+      1.183,
+      1,
+      0
+     ]
+    },
+    "amazon": {
+     "metric": [
+      1.49,
+      1.282,
+      0,
+      0
+     ],
+     "punho_palma": [
+      1.587,
+      1.318,
+      5,
+      0
+     ],
+     "banda_t": [
+      1.587,
+      1.352,
+      5,
+      0
+     ]
+    },
+    "ass": {
+     "metric": [
+      1.575,
+      1.26,
+      12,
+      0
+     ],
+     "punho_palma": [
+      1.699,
+      1.364,
+      33,
+      0
+     ],
+     "banda_t": [
+      1.699,
+      1.429,
+      33,
+      0
+     ]
+    },
+    "blow": {
+     "metric": [
+      1.524,
+      1.367,
+      4,
+      0
+     ],
+     "punho_palma": [
+      1.57,
+      1.387,
+      11,
+      0
+     ],
+     "banda_t": [
+      1.57,
+      1.413,
+      11,
+      0
+     ]
+    },
+    "boner": {
+     "metric": [
+      1.382,
+      1.193,
+      0,
+      0
+     ],
+     "punho_palma": [
+      1.504,
+      1.195,
+      1,
+      0
+     ],
+     "banda_t": [
+      1.504,
+      1.209,
+      1,
+      0
+     ]
+    },
+    "cum": {
+     "metric": [
+      1.413,
+      1.234,
+      0,
+      0
+     ],
+     "punho_palma": [
+      1.477,
+      1.244,
+      0,
+      0
+     ],
+     "banda_t": [
+      1.477,
+      1.265,
+      0,
+      0
+     ]
+    },
+    "ride": {
+     "metric": [
+      1.408,
+      1.29,
+      0,
+      0
+     ],
+     "punho_palma": [
+      1.722,
+      1.27,
+      4,
+      1
+     ],
+     "banda_t": [
+      1.722,
+      1.299,
+      4,
+      1
+     ]
+    },
+    "titjob": {
+     "metric": [
+      1.457,
+      1.144,
+      0,
+      0
+     ],
+     "punho_palma": [
+      1.571,
+      1.118,
+      3,
+      0
+     ],
+     "banda_t": [
+      1.571,
+      1.19,
+      3,
+      0
+     ]
+    },
+    "bracos20AY": {
+     "metric": [
+      1.85,
+      1.584,
+      411,
+      7
+     ],
+     "punho_palma": [
+      1.863,
+      1.69,
+      519,
+      72
+     ],
+     "banda_t": [
+      1.863,
+      1.707,
+      547,
+      72
+     ]
+    },
+    "bracos20AZ": {
+     "metric": [
+      1.921,
+      1.584,
+      412,
+      7
+     ],
+     "punho_palma": [
+      1.921,
+      1.693,
+      531,
+      73
+     ],
+     "banda_t": [
+      1.921,
+      1.718,
+      559,
+      73
+     ]
+    },
+    "bracos20BA": {
+     "metric": [
+      1.922,
+      1.584,
+      410,
+      9
+     ],
+     "punho_palma": [
+      1.93,
+      1.696,
+      534,
+      82
+     ],
+     "banda_t": [
+      1.93,
+      1.727,
+      562,
+      82
+     ]
+    },
+    "bracos20BB": {
+     "metric": [
+      1.835,
+      1.584,
+      411,
+      7
+     ],
+     "punho_palma": [
+      1.909,
+      1.687,
+      508,
+      61
+     ],
+     "banda_t": [
+      1.909,
+      1.703,
+      536,
+      61
+     ]
+    },
+    "bracos20BC": {
+     "metric": [
+      1.916,
+      1.586,
+      411,
+      7
+     ],
+     "punho_palma": [
+      1.916,
+      1.694,
+      526,
+      73
+     ],
+     "banda_t": [
+      1.916,
+      1.713,
+      554,
+      73
+     ]
+    },
+    "bracos20BD": {
+     "metric": [
+      1.921,
+      1.586,
+      411,
+      7
+     ],
+     "punho_palma": [
+      1.921,
+      1.695,
+      534,
+      80
+     ],
+     "banda_t": [
+      1.921,
+      1.726,
+      562,
+      80
+     ]
+    },
+    "titjob_empilhaY": {
+     "metric": [
+      1.649,
+      1.09,
+      2,
+      0
+     ],
+     "punho_palma": [
+      1.349,
+      1.107,
+      0,
+      0
+     ],
+     "banda_t": [
+      1.649,
+      1.238,
+      6,
+      0
+     ]
+    },
+    "titjob_rollX15": {
+     "metric": [
+      1.735,
+      1.122,
+      6,
+      1
+     ],
+     "punho_palma": [
+      1.37,
+      1.137,
+      0,
+      0
+     ],
+     "banda_t": [
+      1.735,
+      1.266,
+      10,
+      1
+     ]
+    },
+    "titjob_rollXm15": {
+     "metric": [
+      1.548,
+      1.051,
+      1,
+      0
+     ],
+     "punho_palma": [
+      1.297,
+      1.048,
+      0,
+      0
+     ],
+     "banda_t": [
+      1.548,
+      1.163,
+      1,
+      0
+     ]
+    },
+    "titjob_rollZ15": {
+     "metric": [
+      1.665,
+      1.079,
+      2,
+      0
+     ],
+     "punho_palma": [
+      1.313,
+      1.076,
+      0,
+      0
+     ],
+     "banda_t": [
+      1.665,
+      1.207,
+      6,
+      0
+     ]
+    },
+    "titjob_cascataA": {
+     "metric": [
+      1.649,
+      1.086,
+      2,
+      0
+     ],
+     "punho_palma": [
+      1.349,
+      1.084,
+      0,
+      0
+     ],
+     "banda_t": [
+      1.649,
+      1.224,
+      6,
+      0
+     ]
+    },
+    "titjob_cascataB": {
+     "metric": [
+      1.812,
+      1.1,
+      9,
+      1
+     ],
+     "punho_palma": [
+      1.485,
+      1.091,
+      0,
+      0
+     ],
+     "banda_t": [
+      1.812,
+      1.257,
+      11,
+      1
+     ]
+    }
+   },
+   "gate": {
+    "metric": {
+     "pior": 1.575,
+     "pose": "ass",
+     "n_le17": 8,
+     "por_pose": {
+      "base": 1.5,
+      "amazon": 1.49,
+      "ass": 1.575,
+      "blow": 1.524,
+      "boner": 1.382,
+      "cum": 1.413,
+      "ride": 1.408,
+      "titjob": 1.457
+     }
+    },
+    "punho_palma": {
+     "pior": 1.722,
+     "pose": "ride",
+     "n_le17": 7,
+     "por_pose": {
+      "base": 1.5,
+      "amazon": 1.587,
+      "ass": 1.699,
+      "blow": 1.57,
+      "boner": 1.504,
+      "cum": 1.477,
+      "ride": 1.722,
+      "titjob": 1.571
+     }
+    },
+    "banda_t": {
+     "pior": 1.722,
+     "pose": "ride",
+     "n_le17": 7,
+     "por_pose": {
+      "base": 1.5,
+      "amazon": 1.587,
+      "ass": 1.699,
+      "blow": 1.57,
+      "boner": 1.504,
+      "cum": 1.477,
+      "ride": 1.722,
+      "titjob": 1.571
+     }
+    }
+   },
+   "wdisc": {
+    "edges": 5157,
+    "med": 0.092,
+    "p90": 0.201,
+    "p99": 0.401,
+    "max": 0.589
+   },
+   "band": {
+    "edges": 5157,
+    "len_med": 5.78,
+    "len_p90": 9.29,
+    "len_max": 22.17,
+    "n_gt12mm": 79,
+    "n_gt16mm": 18,
+    "fold_n": 193,
+    "fold_len_total_mm": 889.3,
+    "fold_len_max": 16.72
+   },
+   "saddle": {
+    "verts": 557,
+    "rest": {
+     "edges": 1509,
+     "len_med": 5.1,
+     "len_p90": 8.75,
+     "len_max": 21.98,
+     "n_gt12mm": 21,
+     "n_gt16mm": 6,
+     "fold_n": 70,
+     "fold_len_total_mm": 290.9,
+     "fold_len_max": 16.72
+    },
+    "titjob_cascataA": {
+     "dih_med": 16.9,
+     "dih_p90": 67.9,
+     "dih_p99": 173.8,
+     "fold_n": 69,
+     "fold_len_mm": 213.8
+    },
+    "base": {
+     "dih_med": 15.0,
+     "dih_p90": 69.2,
+     "dih_p99": 171.0,
+     "fold_n": 70,
+     "fold_len_mm": 286.4
+    },
+    "bracos20AY": {
+     "dih_med": 16.3,
+     "dih_p90": 74.8,
+     "dih_p99": 169.1,
+     "fold_n": 80,
+     "fold_len_mm": 489.9
+    },
+    "wdisc_local": {
+     "edges": 1509,
+     "med": 0.075,
+     "p90": 0.146,
+     "p99": 0.325,
+     "max": 0.462
+    }
+   },
+   "area_dedos": {
+    "tris": 1842,
+    "area_cm2": 286.93
+   },
+   "thumb_dom": {
+    "thumb.01.L": 113,
+    "thumb.02.L": 14,
+    "thumb.03.L": 55,
+    "thumb.01.R": 197,
+    "thumb.02.R": 0,
+    "thumb.03.R": 28
+   },
+   "diag_L": {
+    "dedos": {
+     "f_index": {
+      "verts_w035": 78,
+      "comprimento_along_mm": [
+       -21.8,
+       48.1
+      ],
+      "osso_01_02_mm": 37.9,
+      "osso_02_03_mm": 21.0,
+      "centroide_menos_osso_mm": [
+       [
+        13.2,
+        -20.2,
+        17.0
+       ],
+       [
+        -2.6,
+        -3.6,
+        19.4
+       ],
+       [
+        -10.8,
+        1.1,
+        21.7
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 14,
+        "largura_z_mm": 15.0,
+        "espessura_y_mm": 13.1
+       },
+       "20-40": {
+        "n": 28,
+        "largura_z_mm": 13.2,
+        "espessura_y_mm": 11.6
+       },
+       "40-70": {
+        "n": 8,
+        "largura_z_mm": 12.8,
+        "espessura_y_mm": 10.0
+       }
+      }
+     },
+     "f_middle": {
+      "verts_w035": 84,
+      "comprimento_along_mm": [
+       -22.1,
+       67.2
+      ],
+      "osso_01_02_mm": 45.1,
+      "osso_02_03_mm": 18.9,
+      "centroide_menos_osso_mm": [
+       [
+        2.2,
+        -22.4,
+        22.2
+       ],
+       [
+        -10.8,
+        -8.0,
+        25.7
+       ],
+       [
+        -16.5,
+        -5.0,
+        26.4
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 21,
+        "largura_z_mm": 21.8,
+        "espessura_y_mm": 14.5
+       },
+       "20-40": {
+        "n": 22,
+        "largura_z_mm": 20.4,
+        "espessura_y_mm": 13.6
+       },
+       "40-70": {
+        "n": 21,
+        "largura_z_mm": 16.5,
+        "espessura_y_mm": 11.9
+       }
+      }
+     },
+     "f_ring": {
+      "verts_w035": 83,
+      "comprimento_along_mm": [
+       -12.2,
+       70.3
+      ],
+      "osso_01_02_mm": 45.4,
+      "osso_02_03_mm": 17.9,
+      "centroide_menos_osso_mm": [
+       [
+        -11.9,
+        -20.8,
+        20.7
+       ],
+       [
+        -19.1,
+        -13.2,
+        24.4
+       ],
+       [
+        -27.6,
+        -9.5,
+        24.0
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 14,
+        "largura_z_mm": 19.2,
+        "espessura_y_mm": 13.1
+       },
+       "20-40": {
+        "n": 25,
+        "largura_z_mm": 18.6,
+        "espessura_y_mm": 12.9
+       },
+       "40-70": {
+        "n": 31,
+        "largura_z_mm": 15.8,
+        "espessura_y_mm": 11.8
+       }
+      }
+     },
+     "f_pinky": {
+      "verts_w035": 139,
+      "comprimento_along_mm": [
+       -9.6,
+       59.1
+      ],
+      "osso_01_02_mm": 33.4,
+      "osso_02_03_mm": 14.8,
+      "centroide_menos_osso_mm": [
+       [
+        -20.7,
+        -17.9,
+        24.2
+       ],
+       [
+        -28.4,
+        -10.2,
+        22.3
+       ],
+       [
+        -27.5,
+        -15.8,
+        20.5
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 28,
+        "largura_z_mm": 14.9,
+        "espessura_y_mm": 10.1
+       },
+       "20-40": {
+        "n": 36,
+        "largura_z_mm": 17.8,
+        "espessura_y_mm": 11.9
+       },
+       "40-70": {
+        "n": 29,
+        "largura_z_mm": 14.9,
+        "espessura_y_mm": 9.5
+       }
+      }
+     },
+     "thumb": {
+      "verts_w035": 198,
+      "comprimento_along_mm": [
+       -20.9,
+       59.4
+      ],
+      "osso_01_02_mm": 63.7,
+      "osso_02_03_mm": 23.1,
+      "centroide_menos_osso_mm": [
+       [
+        29.6,
+        -30.7,
+        22.1
+       ],
+       [
+        -3.0,
+        -6.6,
+        4.3
+       ],
+       [
+        -7.8,
+        -5.2,
+        11.1
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 43,
+        "largura_z_mm": 16.0,
+        "espessura_y_mm": 15.9
+       },
+       "20-40": {
+        "n": 30,
+        "largura_z_mm": 16.0,
+        "espessura_y_mm": 16.3
+       },
+       "40-70": {
+        "n": 41,
+        "largura_z_mm": 19.5,
+        "espessura_y_mm": 13.3
+       }
+      }
+     }
+    },
+    "palma": {
+     "verts_w035": 694,
+     "bbox_mm": [
+      73.3,
+      101.4,
+      63.2
+     ],
+     "hand_bone_mm": [
+      476.3,
+      1183.1,
+      6.2
+     ],
+     "mcp_medio_mm": [
+      537.5,
+      1141.1,
+      3.0
+     ],
+     "palma_hand_a_mcp_mm": 74.3
+    },
+    "arestas_mao": {
+     "n": 3077,
+     "med": 6.2,
+     "p90": 10.0,
+     "p99": 14.7,
+     "max": 22.6,
+     "gt8": 769,
+     "gt12": 104
+    },
+    "verts_dom_por_junta": {
+     "f_index.01": 30,
+     "f_index.02": 3,
+     "f_index.03": 38,
+     "f_middle.01": 11,
+     "f_middle.02": 15,
+     "f_middle.03": 43,
+     "f_ring.01": 3,
+     "f_ring.02": 14,
+     "f_ring.03": 47,
+     "f_pinky.01": 35,
+     "f_pinky.02": 24,
+     "f_pinky.03": 46,
+     "thumb.01": 113,
+     "thumb.02": 14,
+     "thumb.03": 55
+    },
+    "mcp_espacamento_mm": [
+     21.8,
+     18.2,
+     16.3
+    ],
+    "abducao_adjacente_deg": [
+     2.0,
+     1.7,
+     4.5
+    ],
+    "thenar_z_alto": {
+     "verts": 519,
+     "espessura_y_mm": 95.9
+    },
+    "hipotenar_z_baixo": {
+     "verts": 68,
+     "espessura_y_mm": 28.6
+    }
+   },
+   "diag_R": {
+    "dedos": {
+     "f_index": {
+      "verts_w035": 83,
+      "comprimento_along_mm": [
+       -23.4,
+       52.3
+      ],
+      "osso_01_02_mm": 37.9,
+      "osso_02_03_mm": 21.0,
+      "centroide_menos_osso_mm": [
+       [
+        -9.5,
+        -16.7,
+        15.5
+       ],
+       [
+        3.5,
+        -2.9,
+        18.9
+       ],
+       [
+        11.2,
+        1.4,
+        22.0
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 14,
+        "largura_z_mm": 15.8,
+        "espessura_y_mm": 13.4
+       },
+       "20-40": {
+        "n": 30,
+        "largura_z_mm": 13.0,
+        "espessura_y_mm": 11.8
+       },
+       "40-70": {
+        "n": 13,
+        "largura_z_mm": 12.2,
+        "espessura_y_mm": 10.0
+       }
+      }
+     },
+     "f_middle": {
+      "verts_w035": 83,
+      "comprimento_along_mm": [
+       -25.9,
+       63.4
+      ],
+      "osso_01_02_mm": 45.1,
+      "osso_02_03_mm": 18.9,
+      "centroide_menos_osso_mm": [
+       [
+        -2.7,
+        -22.2,
+        22.6
+       ],
+       [
+        13.2,
+        -6.1,
+        24.2
+       ],
+       [
+        17.4,
+        -4.6,
+        26.6
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 21,
+        "largura_z_mm": 21.5,
+        "espessura_y_mm": 14.4
+       },
+       "20-40": {
+        "n": 24,
+        "largura_z_mm": 20.2,
+        "espessura_y_mm": 13.4
+       },
+       "40-70": {
+        "n": 19,
+        "largura_z_mm": 16.7,
+        "espessura_y_mm": 12.6
+       }
+      }
+     },
+     "f_ring": {
+      "verts_w035": 80,
+      "comprimento_along_mm": [
+       -8.1,
+       70.3
+      ],
+      "osso_01_02_mm": 45.4,
+      "osso_02_03_mm": 17.9,
+      "centroide_menos_osso_mm": [
+       [
+        12.3,
+        -20.1,
+        19.7
+       ],
+       [
+        19.7,
+        -12.5,
+        23.7
+       ],
+       [
+        27.7,
+        -8.7,
+        24.0
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 14,
+        "largura_z_mm": 19.0,
+        "espessura_y_mm": 13.3
+       },
+       "20-40": {
+        "n": 25,
+        "largura_z_mm": 18.5,
+        "espessura_y_mm": 13.2
+       },
+       "40-70": {
+        "n": 31,
+        "largura_z_mm": 15.7,
+        "espessura_y_mm": 12.0
+       }
+      }
+     },
+     "f_pinky": {
+      "verts_w035": 94,
+      "comprimento_along_mm": [
+       -3.0,
+       56.8
+      ],
+      "osso_01_02_mm": 33.4,
+      "osso_02_03_mm": 14.8,
+      "centroide_menos_osso_mm": [
+       [
+        18.2,
+        -19.6,
+        21.0
+       ],
+       [
+        23.8,
+        -15.0,
+        21.3
+       ],
+       [
+        28.7,
+        -13.9,
+        20.1
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 21,
+        "largura_z_mm": 17.1,
+        "espessura_y_mm": 11.5
+       },
+       "20-40": {
+        "n": 35,
+        "largura_z_mm": 17.5,
+        "espessura_y_mm": 11.8
+       },
+       "40-70": {
+        "n": 22,
+        "largura_z_mm": 14.8,
+        "espessura_y_mm": 9.0
+       }
+      }
+     },
+     "thumb": {
+      "verts_w035": 246,
+      "comprimento_along_mm": [
+       -30.4,
+       53.2
+      ],
+      "osso_01_02_mm": 63.7,
+      "osso_02_03_mm": 23.1,
+      "centroide_menos_osso_mm": [
+       [
+        -32.7,
+        -35.5,
+        25.3
+       ],
+       [
+        2.3,
+        -8.1,
+        6.2
+       ],
+       [
+        10.8,
+        -3.7,
+        11.0
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 54,
+        "largura_z_mm": 14.2,
+        "espessura_y_mm": 17.1
+       },
+       "20-40": {
+        "n": 44,
+        "largura_z_mm": 20.7,
+        "espessura_y_mm": 16.0
+       },
+       "40-70": {
+        "n": 22,
+        "largura_z_mm": 14.5,
+        "espessura_y_mm": 12.7
+       }
+      }
+     }
+    },
+    "palma": {
+     "verts_w035": 560,
+     "bbox_mm": [
+      65.1,
+      83.1,
+      58.0
+     ],
+     "hand_bone_mm": [
+      -476.3,
+      1183.1,
+      6.2
+     ],
+     "mcp_medio_mm": [
+      -537.5,
+      1141.1,
+      3.0
+     ],
+     "palma_hand_a_mcp_mm": 74.3
+    },
+    "arestas_mao": {
+     "n": 2697,
+     "med": 6.0,
+     "p90": 9.7,
+     "p99": 13.5,
+     "max": 18.6,
+     "gt8": 668,
+     "gt12": 70
+    },
+    "verts_dom_por_junta": {
+     "f_index.01": 31,
+     "f_index.02": 1,
+     "f_index.03": 41,
+     "f_middle.01": 9,
+     "f_middle.02": 15,
+     "f_middle.03": 44,
+     "f_ring.01": 3,
+     "f_ring.02": 14,
+     "f_ring.03": 47,
+     "f_pinky.01": 1,
+     "f_pinky.02": 14,
+     "f_pinky.03": 53,
+     "thumb.01": 197,
+     "thumb.02": 0,
+     "thumb.03": 28
+    },
+    "mcp_espacamento_mm": [
+     21.8,
+     18.2,
+     16.3
+    ],
+    "abducao_adjacente_deg": [
+     2.0,
+     1.7,
+     4.5
+    ],
+    "thenar_z_alto": {
+     "verts": 37,
+     "espessura_y_mm": 27.8
+    },
+    "hipotenar_z_baixo": {
+     "verts": 409,
+     "espessura_y_mm": 83.1
+    }
+   },
+   "verts": 12014,
+   "tris": 23933,
+   "controle_v21_npz_sha256": "d62e72cc6ee3f63624336eefb7704d84eb6680c290aa61feedb13617babdbcdd",
+   "origem": "/home/hatch/workspace/scratch/maos-v21-2026-12-14/v21_banda_blow.npz"
+  },
+  "formaA": {
+   "auditoria": {
+    "base": {
+     "metric": [
+      1.554,
+      1.159,
+      2,
+      0
+     ],
+     "punho_palma": [
+      1.554,
+      1.188,
+      3,
+      0
+     ],
+     "banda_t": [
+      1.554,
+      1.198,
+      3,
+      0
+     ]
+    },
+    "amazon": {
+     "metric": [
+      1.571,
+      1.312,
+      9,
+      0
+     ],
+     "punho_palma": [
+      1.587,
+      1.359,
+      18,
+      0
+     ],
+     "banda_t": [
+      1.587,
+      1.38,
+      18,
+      0
+     ]
+    },
+    "ass": {
+     "metric": [
+      1.686,
+      1.238,
+      24,
+      0
+     ],
+     "punho_palma": [
+      1.713,
+      1.404,
+      59,
+      2
+     ],
+     "banda_t": [
+      1.713,
+      1.426,
+      59,
+      2
+     ]
+    },
+    "blow": {
+     "metric": [
+      1.626,
+      1.361,
+      7,
+      0
+     ],
+     "punho_palma": [
+      1.692,
+      1.396,
+      26,
+      0
+     ],
+     "banda_t": [
+      1.692,
+      1.409,
+      26,
+      0
+     ]
+    },
+    "boner": {
+     "metric": [
+      1.461,
+      1.203,
+      0,
+      0
+     ],
+     "punho_palma": [
+      1.518,
+      1.214,
+      1,
+      0
+     ],
+     "banda_t": [
+      1.518,
+      1.218,
+      1,
+      0
+     ]
+    },
+    "cum": {
+     "metric": [
+      1.396,
+      1.22,
+      0,
+      0
+     ],
+     "punho_palma": [
+      1.514,
+      1.249,
+      1,
+      0
+     ],
+     "banda_t": [
+      1.514,
+      1.253,
+      1,
+      0
+     ]
+    },
+    "ride": {
+     "metric": [
+      1.439,
+      1.285,
+      0,
+      0
+     ],
+     "punho_palma": [
+      1.556,
+      1.288,
+      2,
+      0
+     ],
+     "banda_t": [
+      1.556,
+      1.292,
+      2,
+      0
+     ]
+    },
+    "titjob": {
+     "metric": [
+      1.572,
+      1.258,
+      4,
+      0
+     ],
+     "punho_palma": [
+      1.588,
+      1.177,
+      3,
+      0
+     ],
+     "banda_t": [
+      1.588,
+      1.229,
+      6,
+      0
+     ]
+    },
+    "bracos20AY": {
+     "metric": [
+      1.825,
+      1.595,
+      869,
+      10
+     ],
+     "punho_palma": [
+      1.887,
+      1.685,
+      824,
+      90
+     ],
+     "banda_t": [
+      1.887,
+      1.697,
+      912,
+      93
+     ]
+    },
+    "bracos20AZ": {
+     "metric": [
+      1.999,
+      1.598,
+      889,
+      20
+     ],
+     "punho_palma": [
+      1.999,
+      1.693,
+      851,
+      105
+     ],
+     "banda_t": [
+      1.999,
+      1.705,
+      939,
+      108
+     ]
+    },
+    "bracos20BA": {
+     "metric": [
+      2.066,
+      1.599,
+      886,
+      24
+     ],
+     "punho_palma": [
+      2.066,
+      1.698,
+      853,
+      113
+     ],
+     "banda_t": [
+      2.066,
+      1.72,
+      941,
+      116
+     ]
+    },
+    "bracos20BB": {
+     "metric": [
+      1.811,
+      1.595,
+      862,
+      11
+     ],
+     "punho_palma": [
+      1.887,
+      1.688,
+      803,
+      90
+     ],
+     "banda_t": [
+      1.887,
+      1.699,
+      891,
+      93
+     ]
+    },
+    "bracos20BC": {
+     "metric": [
+      1.975,
+      1.598,
+      884,
+      18
+     ],
+     "punho_palma": [
+      1.975,
+      1.696,
+      845,
+      108
+     ],
+     "banda_t": [
+      1.975,
+      1.708,
+      933,
+      111
+     ]
+    },
+    "bracos20BD": {
+     "metric": [
+      2.045,
+      1.599,
+      883,
+      24
+     ],
+     "punho_palma": [
+      2.045,
+      1.702,
+      861,
+      122
+     ],
+     "banda_t": [
+      2.045,
+      1.715,
+      949,
+      125
+     ]
+    },
+    "titjob_empilhaY": {
+     "metric": [
+      1.601,
+      1.176,
+      5,
+      0
+     ],
+     "punho_palma": [
+      1.583,
+      1.142,
+      2,
+      0
+     ],
+     "banda_t": [
+      1.583,
+      1.235,
+      2,
+      0
+     ]
+    },
+    "titjob_rollX15": {
+     "metric": [
+      1.693,
+      1.208,
+      11,
+      0
+     ],
+     "punho_palma": [
+      1.611,
+      1.173,
+      2,
+      0
+     ],
+     "banda_t": [
+      1.611,
+      1.266,
+      4,
+      0
+     ]
+    },
+    "titjob_rollXm15": {
+     "metric": [
+      1.519,
+      1.118,
+      1,
+      0
+     ],
+     "punho_palma": [
+      1.493,
+      1.086,
+      0,
+      0
+     ],
+     "banda_t": [
+      1.493,
+      1.167,
+      0,
+      0
+     ]
+    },
+    "titjob_rollZ15": {
+     "metric": [
+      1.653,
+      1.16,
+      4,
+      0
+     ],
+     "punho_palma": [
+      1.538,
+      1.121,
+      1,
+      0
+     ],
+     "banda_t": [
+      1.538,
+      1.205,
+      1,
+      0
+     ]
+    },
+    "titjob_cascataA": {
+     "metric": [
+      1.601,
+      1.164,
+      5,
+      0
+     ],
+     "punho_palma": [
+      1.541,
+      1.126,
+      1,
+      0
+     ],
+     "banda_t": [
+      1.541,
+      1.226,
+      1,
+      0
+     ]
+    },
+    "titjob_cascataB": {
+     "metric": [
+      2.024,
+      1.208,
+      24,
+      5
+     ],
+     "punho_palma": [
+      1.592,
+      1.146,
+      1,
+      0
+     ],
+     "banda_t": [
+      1.628,
+      1.27,
+      8,
+      0
+     ]
+    }
+   },
+   "gate": {
+    "metric": {
+     "pior": 1.686,
+     "pose": "ass",
+     "n_le17": 8,
+     "por_pose": {
+      "base": 1.554,
+      "amazon": 1.571,
+      "ass": 1.686,
+      "blow": 1.626,
+      "boner": 1.461,
+      "cum": 1.396,
+      "ride": 1.439,
+      "titjob": 1.572
+     }
+    },
+    "punho_palma": {
+     "pior": 1.713,
+     "pose": "ass",
+     "n_le17": 7,
+     "por_pose": {
+      "base": 1.554,
+      "amazon": 1.587,
+      "ass": 1.713,
+      "blow": 1.692,
+      "boner": 1.518,
+      "cum": 1.514,
+      "ride": 1.556,
+      "titjob": 1.588
+     }
+    },
+    "banda_t": {
+     "pior": 1.713,
+     "pose": "ass",
+     "n_le17": 7,
+     "por_pose": {
+      "base": 1.554,
+      "amazon": 1.587,
+      "ass": 1.713,
+      "blow": 1.692,
+      "boner": 1.518,
+      "cum": 1.514,
+      "ride": 1.556,
+      "titjob": 1.588
+     }
+    }
+   },
+   "wdisc": {
+    "edges": 8202,
+    "med": 0.079,
+    "p90": 0.18,
+    "p99": 0.367,
+    "max": 1.117
+   },
+   "band": {
+    "edges": 8202,
+    "len_med": 4.25,
+    "len_p90": 8.05,
+    "len_max": 14.3,
+    "n_gt12mm": 4,
+    "n_gt16mm": 0,
+    "fold_n": 209,
+    "fold_len_total_mm": 879.9,
+    "fold_len_max": 8.76
+   },
+   "saddle": {
+    "verts": 973,
+    "rest": {
+     "edges": 2667,
+     "len_med": 3.87,
+     "len_p90": 6.07,
+     "len_max": 13.49,
+     "n_gt12mm": 2,
+     "n_gt16mm": 0,
+     "fold_n": 66,
+     "fold_len_total_mm": 262.7,
+     "fold_len_max": 8.76
+    },
+    "titjob_cascataA": {
+     "dih_med": 10.8,
+     "dih_p90": 55.9,
+     "dih_p99": 169.5,
+     "fold_n": 86,
+     "fold_len_mm": 271.0
+    },
+    "base": {
+     "dih_med": 9.9,
+     "dih_p90": 49.1,
+     "dih_p99": 165.0,
+     "fold_n": 68,
+     "fold_len_mm": 251.5
+    },
+    "bracos20AY": {
+     "dih_med": 10.6,
+     "dih_p90": 55.9,
+     "dih_p99": 166.4,
+     "fold_n": 93,
+     "fold_len_mm": 448.2
+    },
+    "wdisc_local": {
+     "edges": 2667,
+     "med": 0.064,
+     "p90": 0.133,
+     "p99": 0.263,
+     "max": 0.463
+    }
+   },
+   "area_dedos": {
+    "tris": 4442,
+    "area_cm2": 294.88
+   },
+   "thumb_dom": {
+    "thumb.01.L": 126,
+    "thumb.02.L": 98,
+    "thumb.03.L": 105,
+    "thumb.01.R": 369,
+    "thumb.02.R": 0,
+    "thumb.03.R": 4
+   },
+   "diag_L": {
+    "dedos": {
+     "f_index": {
+      "verts_w035": 210,
+      "comprimento_along_mm": [
+       -26.8,
+       48.8
+      ],
+      "osso_01_02_mm": 37.9,
+      "osso_02_03_mm": 21.0,
+      "centroide_menos_osso_mm": [
+       [
+        13.4,
+        -18.9,
+        17.0
+       ],
+       [
+        -6.4,
+        -0.8,
+        17.4
+       ],
+       [
+        -9.2,
+        -1.1,
+        21.5
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 44,
+        "largura_z_mm": 15.6,
+        "espessura_y_mm": 13.2
+       },
+       "20-40": {
+        "n": 58,
+        "largura_z_mm": 13.4,
+        "espessura_y_mm": 11.3
+       },
+       "40-70": {
+        "n": 22,
+        "largura_z_mm": 12.9,
+        "espessura_y_mm": 9.6
+       }
+      }
+     },
+     "f_middle": {
+      "verts_w035": 272,
+      "comprimento_along_mm": [
+       -26.8,
+       62.5
+      ],
+      "osso_01_02_mm": 45.1,
+      "osso_02_03_mm": 18.9,
+      "centroide_menos_osso_mm": [
+       [
+        2.9,
+        -22.7,
+        22.5
+       ],
+       [
+        -13.9,
+        -5.8,
+        24.4
+       ],
+       [
+        -17.4,
+        -4.3,
+        26.0
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 59,
+        "largura_z_mm": 22.3,
+        "espessura_y_mm": 14.9
+       },
+       "20-40": {
+        "n": 81,
+        "largura_z_mm": 21.3,
+        "espessura_y_mm": 14.1
+       },
+       "40-70": {
+        "n": 55,
+        "largura_z_mm": 17.4,
+        "espessura_y_mm": 11.4
+       }
+      }
+     },
+     "f_ring": {
+      "verts_w035": 252,
+      "comprimento_along_mm": [
+       -14.2,
+       59.8
+      ],
+      "osso_01_02_mm": 45.4,
+      "osso_02_03_mm": 17.9,
+      "centroide_menos_osso_mm": [
+       [
+        -8.6,
+        -24.8,
+        21.7
+       ],
+       [
+        -22.6,
+        -8.8,
+        24.6
+       ],
+       [
+        -30.6,
+        -5.3,
+        24.5
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 66,
+        "largura_z_mm": 20.2,
+        "espessura_y_mm": 14.8
+       },
+       "20-40": {
+        "n": 98,
+        "largura_z_mm": 18.6,
+        "espessura_y_mm": 13.7
+       },
+       "40-70": {
+        "n": 46,
+        "largura_z_mm": 14.9,
+        "espessura_y_mm": 10.9
+       }
+      }
+     },
+     "f_pinky": {
+      "verts_w035": 244,
+      "comprimento_along_mm": [
+       -4.8,
+       52.5
+      ],
+      "osso_01_02_mm": 33.4,
+      "osso_02_03_mm": 14.8,
+      "centroide_menos_osso_mm": [
+       [
+        -21.8,
+        -18.7,
+        24.2
+       ],
+       [
+        -26.8,
+        -11.4,
+        22.4
+       ],
+       [
+        -33.2,
+        -8.2,
+        22.1
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 79,
+        "largura_z_mm": 18.8,
+        "espessura_y_mm": 12.4
+       },
+       "20-40": {
+        "n": 97,
+        "largura_z_mm": 19.3,
+        "espessura_y_mm": 13.3
+       },
+       "40-70": {
+        "n": 29,
+        "largura_z_mm": 14.0,
+        "espessura_y_mm": 9.3
+       }
+      }
+     },
+     "thumb": {
+      "verts_w035": 345,
+      "comprimento_along_mm": [
+       -22.3,
+       50.6
+      ],
+      "osso_01_02_mm": 63.7,
+      "osso_02_03_mm": 23.1,
+      "centroide_menos_osso_mm": [
+       [
+        32.5,
+        -31.3,
+        24.3
+       ],
+       [
+        -1.1,
+        -4.9,
+        4.8
+       ],
+       [
+        -9.1,
+        -1.4,
+        8.3
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 88,
+        "largura_z_mm": 17.7,
+        "espessura_y_mm": 17.5
+       },
+       "20-40": {
+        "n": 98,
+        "largura_z_mm": 20.2,
+        "espessura_y_mm": 15.5
+       },
+       "40-70": {
+        "n": 38,
+        "largura_z_mm": 14.8,
+        "espessura_y_mm": 12.2
+       }
+      }
+     }
+    },
+    "palma": {
+     "verts_w035": 1241,
+     "bbox_mm": [
+      72.6,
+      99.1,
+      64.3
+     ],
+     "hand_bone_mm": [
+      476.3,
+      1183.1,
+      6.2
+     ],
+     "mcp_medio_mm": [
+      537.5,
+      1141.1,
+      3.0
+     ],
+     "palma_hand_a_mcp_mm": 74.3
+    },
+    "arestas_mao": {
+     "n": 6615,
+     "med": 4.2,
+     "p90": 6.5,
+     "p99": 8.9,
+     "max": 14.3,
+     "gt8": 135,
+     "gt12": 3
+    },
+    "verts_dom_por_junta": {
+     "f_index.01": 104,
+     "f_index.02": 15,
+     "f_index.03": 80,
+     "f_middle.01": 66,
+     "f_middle.02": 49,
+     "f_middle.03": 117,
+     "f_ring.01": 27,
+     "f_ring.02": 47,
+     "f_ring.03": 131,
+     "f_pinky.01": 12,
+     "f_pinky.02": 55,
+     "f_pinky.03": 96,
+     "thumb.01": 126,
+     "thumb.02": 98,
+     "thumb.03": 105
+    },
+    "mcp_espacamento_mm": [
+     21.8,
+     18.2,
+     16.3
+    ],
+    "abducao_adjacente_deg": [
+     2.0,
+     1.7,
+     4.5
+    ],
+    "thenar_z_alto": {
+     "verts": 912,
+     "espessura_y_mm": 93.3
+    },
+    "hipotenar_z_baixo": {
+     "verts": 127,
+     "espessura_y_mm": 36.2
+    }
+   },
+   "diag_R": {
+    "dedos": {
+     "f_index": {
+      "verts_w035": 222,
+      "comprimento_along_mm": [
+       -24.8,
+       51.4
+      ],
+      "osso_01_02_mm": 37.9,
+      "osso_02_03_mm": 21.0,
+      "centroide_menos_osso_mm": [
+       [
+        -10.7,
+        -16.7,
+        16.2
+       ],
+       [
+        7.0,
+        -0.1,
+        17.6
+       ],
+       [
+        10.5,
+        0.1,
+        21.7
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 49,
+        "largura_z_mm": 16.4,
+        "espessura_y_mm": 13.4
+       },
+       "20-40": {
+        "n": 63,
+        "largura_z_mm": 13.2,
+        "espessura_y_mm": 11.7
+       },
+       "40-70": {
+        "n": 27,
+        "largura_z_mm": 12.4,
+        "espessura_y_mm": 9.1
+       }
+      }
+     },
+     "f_middle": {
+      "verts_w035": 275,
+      "comprimento_along_mm": [
+       -26.6,
+       58.8
+      ],
+      "osso_01_02_mm": 45.1,
+      "osso_02_03_mm": 18.9,
+      "centroide_menos_osso_mm": [
+       [
+        -2.7,
+        -22.1,
+        22.6
+       ],
+       [
+        15.9,
+        -3.5,
+        22.6
+       ],
+       [
+        18.6,
+        -3.3,
+        26.0
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 59,
+        "largura_z_mm": 21.9,
+        "espessura_y_mm": 15.0
+       },
+       "20-40": {
+        "n": 79,
+        "largura_z_mm": 21.1,
+        "espessura_y_mm": 14.2
+       },
+       "40-70": {
+        "n": 54,
+        "largura_z_mm": 17.7,
+        "espessura_y_mm": 11.9
+       }
+      }
+     },
+     "f_ring": {
+      "verts_w035": 248,
+      "comprimento_along_mm": [
+       -14.4,
+       56.6
+      ],
+      "osso_01_02_mm": 45.4,
+      "osso_02_03_mm": 17.9,
+      "centroide_menos_osso_mm": [
+       [
+        7.5,
+        -25.2,
+        21.1
+       ],
+       [
+        23.5,
+        -8.2,
+        23.4
+       ],
+       [
+        30.1,
+        -5.4,
+        24.6
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 66,
+        "largura_z_mm": 19.9,
+        "espessura_y_mm": 15.0
+       },
+       "20-40": {
+        "n": 95,
+        "largura_z_mm": 18.3,
+        "espessura_y_mm": 13.8
+       },
+       "40-70": {
+        "n": 42,
+        "largura_z_mm": 14.7,
+        "espessura_y_mm": 11.0
+       }
+      }
+     },
+     "f_pinky": {
+      "verts_w035": 215,
+      "comprimento_along_mm": [
+       -6.3,
+       46.3
+      ],
+      "osso_01_02_mm": 33.4,
+      "osso_02_03_mm": 14.8,
+      "centroide_menos_osso_mm": [
+       [
+        16.0,
+        -23.2,
+        20.0
+       ],
+       [
+        26.1,
+        -12.2,
+        21.5
+       ],
+       [
+        32.9,
+        -8.3,
+        20.9
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 90,
+        "largura_z_mm": 18.2,
+        "espessura_y_mm": 13.2
+       },
+       "20-40": {
+        "n": 76,
+        "largura_z_mm": 16.9,
+        "espessura_y_mm": 11.9
+       },
+       "40-70": {
+        "n": 14,
+        "largura_z_mm": 10.8,
+        "espessura_y_mm": 7.9
+       }
+      }
+     },
+     "thumb": {
+      "verts_w035": 409,
+      "comprimento_along_mm": [
+       -32.6,
+       46.0
+      ],
+      "osso_01_02_mm": 63.7,
+      "osso_02_03_mm": 23.1,
+      "centroide_menos_osso_mm": [
+       [
+        -35.1,
+        -36.5,
+        26.4
+       ],
+       [
+        2.0,
+        -6.0,
+        5.5
+       ],
+       [
+        10.9,
+        -1.1,
+        8.4
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 103,
+        "largura_z_mm": 16.2,
+        "espessura_y_mm": 16.6
+       },
+       "20-40": {
+        "n": 99,
+        "largura_z_mm": 21.8,
+        "espessura_y_mm": 15.7
+       },
+       "40-70": {
+        "n": 15,
+        "largura_z_mm": 9.0,
+        "espessura_y_mm": 9.2
+       }
+      }
+     }
+    },
+    "palma": {
+     "verts_w035": 936,
+     "bbox_mm": [
+      67.5,
+      83.3,
+      60.9
+     ],
+     "hand_bone_mm": [
+      -476.3,
+      1183.1,
+      6.2
+     ],
+     "mcp_medio_mm": [
+      -537.5,
+      1141.1,
+      3.0
+     ],
+     "palma_hand_a_mcp_mm": 74.3
+    },
+    "arestas_mao": {
+     "n": 5791,
+     "med": 4.2,
+     "p90": 6.3,
+     "p99": 8.0,
+     "max": 11.1,
+     "gt8": 58,
+     "gt12": 0
+    },
+    "verts_dom_por_junta": {
+     "f_index.01": 102,
+     "f_index.02": 19,
+     "f_index.03": 85,
+     "f_middle.01": 65,
+     "f_middle.02": 39,
+     "f_middle.03": 128,
+     "f_ring.01": 29,
+     "f_ring.02": 54,
+     "f_ring.03": 123,
+     "f_pinky.01": 30,
+     "f_pinky.02": 57,
+     "f_pinky.03": 97,
+     "thumb.01": 369,
+     "thumb.02": 0,
+     "thumb.03": 4
+    },
+    "mcp_espacamento_mm": [
+     21.8,
+     18.2,
+     16.3
+    ],
+    "abducao_adjacente_deg": [
+     2.0,
+     1.7,
+     4.5
+    ],
+    "thenar_z_alto": {
+     "verts": 69,
+     "espessura_y_mm": 29.1
+    },
+    "hipotenar_z_baixo": {
+     "verts": 700,
+     "espessura_y_mm": 83.3
+    }
+   },
+   "verts": 14248,
+   "tris": 28368,
+   "controle_v21_npz_sha256": "7b49a501406eb5dd80dfa2cade92ddebc4b1ffd120a2aa07cf42ce67dcd2a6fd",
+   "origem": "/home/hatch/workspace/scratch/maos-v21-2026-12-14/v21_formaA.npz"
+  },
+  "formaB": {
+   "auditoria": {
+    "base": {
+     "metric": [
+      1.606,
+      1.156,
+      2,
+      0
+     ],
+     "punho_palma": [
+      1.606,
+      1.189,
+      4,
+      0
+     ],
+     "banda_t": [
+      1.606,
+      1.202,
+      4,
+      0
+     ]
+    },
+    "amazon": {
+     "metric": [
+      1.574,
+      1.314,
+      12,
+      0
+     ],
+     "punho_palma": [
+      1.583,
+      1.364,
+      21,
+      0
+     ],
+     "banda_t": [
+      1.583,
+      1.385,
+      21,
+      0
+     ]
+    },
+    "ass": {
+     "metric": [
+      1.7,
+      1.24,
+      25,
+      1
+     ],
+     "punho_palma": [
+      1.714,
+      1.413,
+      67,
+      2
+     ],
+     "banda_t": [
+      1.714,
+      1.446,
+      67,
+      2
+     ]
+    },
+    "blow": {
+     "metric": [
+      1.623,
+      1.36,
+      7,
+      0
+     ],
+     "punho_palma": [
+      1.638,
+      1.406,
+      25,
+      0
+     ],
+     "banda_t": [
+      1.638,
+      1.416,
+      25,
+      0
+     ]
+    },
+    "boner": {
+     "metric": [
+      1.487,
+      1.202,
+      0,
+      0
+     ],
+     "punho_palma": [
+      1.507,
+      1.215,
+      1,
+      0
+     ],
+     "banda_t": [
+      1.507,
+      1.217,
+      1,
+      0
+     ]
+    },
+    "cum": {
+     "metric": [
+      1.403,
+      1.219,
+      0,
+      0
+     ],
+     "punho_palma": [
+      1.517,
+      1.244,
+      1,
+      0
+     ],
+     "banda_t": [
+      1.517,
+      1.252,
+      1,
+      0
+     ]
+    },
+    "ride": {
+     "metric": [
+      1.433,
+      1.282,
+      0,
+      0
+     ],
+     "punho_palma": [
+      1.545,
+      1.286,
+      1,
+      0
+     ],
+     "banda_t": [
+      1.545,
+      1.291,
+      1,
+      0
+     ]
+    },
+    "titjob": {
+     "metric": [
+      1.567,
+      1.262,
+      3,
+      0
+     ],
+     "punho_palma": [
+      1.586,
+      1.181,
+      2,
+      0
+     ],
+     "banda_t": [
+      1.586,
+      1.256,
+      3,
+      0
+     ]
+    },
+    "bracos20AY": {
+     "metric": [
+      1.802,
+      1.595,
+      852,
+      9
+     ],
+     "punho_palma": [
+      1.918,
+      1.688,
+      823,
+      96
+     ],
+     "banda_t": [
+      1.918,
+      1.701,
+      903,
+      101
+     ]
+    },
+    "bracos20AZ": {
+     "metric": [
+      1.977,
+      1.599,
+      873,
+      17
+     ],
+     "punho_palma": [
+      1.977,
+      1.696,
+      850,
+      106
+     ],
+     "banda_t": [
+      1.977,
+      1.707,
+      930,
+      111
+     ]
+    },
+    "bracos20BA": {
+     "metric": [
+      2.044,
+      1.6,
+      877,
+      20
+     ],
+     "punho_palma": [
+      2.044,
+      1.698,
+      865,
+      113
+     ],
+     "banda_t": [
+      2.044,
+      1.711,
+      945,
+      118
+     ]
+    },
+    "bracos20BB": {
+     "metric": [
+      1.794,
+      1.593,
+      844,
+      10
+     ],
+     "punho_palma": [
+      1.918,
+      1.689,
+      803,
+      91
+     ],
+     "banda_t": [
+      1.918,
+      1.699,
+      883,
+      96
+     ]
+    },
+    "bracos20BC": {
+     "metric": [
+      1.954,
+      1.6,
+      868,
+      16
+     ],
+     "punho_palma": [
+      1.954,
+      1.699,
+      846,
+      113
+     ],
+     "banda_t": [
+      1.954,
+      1.709,
+      926,
+      118
+     ]
+    },
+    "bracos20BD": {
+     "metric": [
+      2.023,
+      1.601,
+      877,
+      20
+     ],
+     "punho_palma": [
+      2.023,
+      1.703,
+      864,
+      119
+     ],
+     "banda_t": [
+      2.023,
+      1.716,
+      944,
+      124
+     ]
+    },
+    "titjob_empilhaY": {
+     "metric": [
+      1.546,
+      1.17,
+      6,
+      0
+     ],
+     "punho_palma": [
+      1.558,
+      1.153,
+      3,
+      0
+     ],
+     "banda_t": [
+      1.558,
+      1.24,
+      3,
+      0
+     ]
+    },
+    "titjob_rollX15": {
+     "metric": [
+      1.646,
+      1.198,
+      10,
+      0
+     ],
+     "punho_palma": [
+      1.627,
+      1.177,
+      6,
+      0
+     ],
+     "banda_t": [
+      1.627,
+      1.28,
+      8,
+      0
+     ]
+    },
+    "titjob_rollXm15": {
+     "metric": [
+      1.46,
+      1.115,
+      0,
+      0
+     ],
+     "punho_palma": [
+      1.471,
+      1.093,
+      0,
+      0
+     ],
+     "banda_t": [
+      1.471,
+      1.172,
+      0,
+      0
+     ]
+    },
+    "titjob_rollZ15": {
+     "metric": [
+      1.584,
+      1.155,
+      6,
+      0
+     ],
+     "punho_palma": [
+      1.556,
+      1.127,
+      2,
+      0
+     ],
+     "banda_t": [
+      1.556,
+      1.212,
+      2,
+      0
+     ]
+    },
+    "titjob_cascataA": {
+     "metric": [
+      1.546,
+      1.164,
+      6,
+      0
+     ],
+     "punho_palma": [
+      1.558,
+      1.135,
+      2,
+      0
+     ],
+     "banda_t": [
+      1.558,
+      1.238,
+      2,
+      0
+     ]
+    },
+    "titjob_cascataB": {
+     "metric": [
+      1.96,
+      1.217,
+      18,
+      5
+     ],
+     "punho_palma": [
+      1.608,
+      1.149,
+      3,
+      0
+     ],
+     "banda_t": [
+      1.608,
+      1.271,
+      11,
+      0
+     ]
+    }
+   },
+   "gate": {
+    "metric": {
+     "pior": 1.7,
+     "pose": "ass",
+     "n_le17": 8,
+     "por_pose": {
+      "base": 1.606,
+      "amazon": 1.574,
+      "ass": 1.7,
+      "blow": 1.623,
+      "boner": 1.487,
+      "cum": 1.403,
+      "ride": 1.433,
+      "titjob": 1.567
+     }
+    },
+    "punho_palma": {
+     "pior": 1.714,
+     "pose": "ass",
+     "n_le17": 7,
+     "por_pose": {
+      "base": 1.606,
+      "amazon": 1.583,
+      "ass": 1.714,
+      "blow": 1.638,
+      "boner": 1.507,
+      "cum": 1.517,
+      "ride": 1.545,
+      "titjob": 1.586
+     }
+    },
+    "banda_t": {
+     "pior": 1.714,
+     "pose": "ass",
+     "n_le17": 7,
+     "por_pose": {
+      "base": 1.606,
+      "amazon": 1.583,
+      "ass": 1.714,
+      "blow": 1.638,
+      "boner": 1.507,
+      "cum": 1.517,
+      "ride": 1.545,
+      "titjob": 1.586
+     }
+    }
+   },
+   "wdisc": {
+    "edges": 8217,
+    "med": 0.079,
+    "p90": 0.18,
+    "p99": 0.367,
+    "max": 1.112
+   },
+   "band": {
+    "edges": 8217,
+    "len_med": 4.32,
+    "len_p90": 8.15,
+    "len_max": 15.02,
+    "n_gt12mm": 17,
+    "n_gt16mm": 0,
+    "fold_n": 207,
+    "fold_len_total_mm": 886.8,
+    "fold_len_max": 9.03
+   },
+   "saddle": {
+    "verts": 974,
+    "rest": {
+     "edges": 2681,
+     "len_med": 3.87,
+     "len_p90": 6.07,
+     "len_max": 13.9,
+     "n_gt12mm": 4,
+     "n_gt16mm": 0,
+     "fold_n": 65,
+     "fold_len_total_mm": 268.0,
+     "fold_len_max": 9.03
+    },
+    "titjob_cascataA": {
+     "dih_med": 11.8,
+     "dih_p90": 55.5,
+     "dih_p99": 169.7,
+     "fold_n": 89,
+     "fold_len_mm": 285.4
+    },
+    "base": {
+     "dih_med": 10.2,
+     "dih_p90": 47.5,
+     "dih_p99": 165.0,
+     "fold_n": 68,
+     "fold_len_mm": 254.8
+    },
+    "bracos20AY": {
+     "dih_med": 10.6,
+     "dih_p90": 56.6,
+     "dih_p99": 166.0,
+     "fold_n": 91,
+     "fold_len_mm": 450.2
+    },
+    "wdisc_local": {
+     "edges": 2681,
+     "med": 0.064,
+     "p90": 0.134,
+     "p99": 0.267,
+     "max": 0.464
+    }
+   },
+   "area_dedos": {
+    "tris": 4445,
+    "area_cm2": 293.95
+   },
+   "thumb_dom": {
+    "thumb.01.L": 128,
+    "thumb.02.L": 100,
+    "thumb.03.L": 100,
+    "thumb.01.R": 369,
+    "thumb.02.R": 0,
+    "thumb.03.R": 3
+   },
+   "diag_L": {
+    "dedos": {
+     "f_index": {
+      "verts_w035": 210,
+      "comprimento_along_mm": [
+       -26.7,
+       49.8
+      ],
+      "osso_01_02_mm": 37.9,
+      "osso_02_03_mm": 21.0,
+      "centroide_menos_osso_mm": [
+       [
+        13.4,
+        -18.8,
+        16.9
+       ],
+       [
+        -6.5,
+        -1.2,
+        17.2
+       ],
+       [
+        -9.1,
+        -2.1,
+        20.8
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 42,
+        "largura_z_mm": 16.2,
+        "espessura_y_mm": 13.5
+       },
+       "20-40": {
+        "n": 60,
+        "largura_z_mm": 13.7,
+        "espessura_y_mm": 11.4
+       },
+       "40-70": {
+        "n": 24,
+        "largura_z_mm": 13.2,
+        "espessura_y_mm": 9.4
+       }
+      }
+     },
+     "f_middle": {
+      "verts_w035": 270,
+      "comprimento_along_mm": [
+       -26.6,
+       60.9
+      ],
+      "osso_01_02_mm": 45.1,
+      "osso_02_03_mm": 18.9,
+      "centroide_menos_osso_mm": [
+       [
+        2.7,
+        -22.4,
+        22.4
+       ],
+       [
+        -14.4,
+        -5.3,
+        24.3
+       ],
+       [
+        -18.4,
+        -3.4,
+        25.8
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 59,
+        "largura_z_mm": 22.8,
+        "espessura_y_mm": 15.3
+       },
+       "20-40": {
+        "n": 81,
+        "largura_z_mm": 21.8,
+        "espessura_y_mm": 14.4
+       },
+       "40-70": {
+        "n": 55,
+        "largura_z_mm": 17.6,
+        "espessura_y_mm": 11.5
+       }
+      }
+     },
+     "f_ring": {
+      "verts_w035": 250,
+      "comprimento_along_mm": [
+       -13.9,
+       58.0
+      ],
+      "osso_01_02_mm": 45.4,
+      "osso_02_03_mm": 17.9,
+      "centroide_menos_osso_mm": [
+       [
+        -9.0,
+        -24.8,
+        21.3
+       ],
+       [
+        -23.3,
+        -7.6,
+        24.9
+       ],
+       [
+        -31.6,
+        -3.4,
+        25.2
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 71,
+        "largura_z_mm": 21.2,
+        "espessura_y_mm": 16.3
+       },
+       "20-40": {
+        "n": 101,
+        "largura_z_mm": 19.1,
+        "espessura_y_mm": 14.6
+       },
+       "40-70": {
+        "n": 38,
+        "largura_z_mm": 14.4,
+        "espessura_y_mm": 11.8
+       }
+      }
+     },
+     "f_pinky": {
+      "verts_w035": 245,
+      "comprimento_along_mm": [
+       -7.6,
+       49.8
+      ],
+      "osso_01_02_mm": 33.4,
+      "osso_02_03_mm": 14.8,
+      "centroide_menos_osso_mm": [
+       [
+        -22.4,
+        -19.2,
+        23.1
+       ],
+       [
+        -28.0,
+        -10.2,
+        22.6
+       ],
+       [
+        -34.5,
+        -6.3,
+        22.9
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 91,
+        "largura_z_mm": 21.6,
+        "espessura_y_mm": 14.4
+       },
+       "20-40": {
+        "n": 91,
+        "largura_z_mm": 19.3,
+        "espessura_y_mm": 13.7
+       },
+       "40-70": {
+        "n": 22,
+        "largura_z_mm": 13.7,
+        "espessura_y_mm": 10.0
+       }
+      }
+     },
+     "thumb": {
+      "verts_w035": 344,
+      "comprimento_along_mm": [
+       -20.9,
+       48.9
+      ],
+      "osso_01_02_mm": 63.7,
+      "osso_02_03_mm": 23.1,
+      "centroide_menos_osso_mm": [
+       [
+        32.5,
+        -30.4,
+        23.9
+       ],
+       [
+        -1.1,
+        -3.7,
+        3.6
+       ],
+       [
+        -9.2,
+        0.6,
+        6.2
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 92,
+        "largura_z_mm": 18.1,
+        "espessura_y_mm": 18.0
+       },
+       "20-40": {
+        "n": 104,
+        "largura_z_mm": 20.4,
+        "espessura_y_mm": 15.3
+       },
+       "40-70": {
+        "n": 27,
+        "largura_z_mm": 14.1,
+        "espessura_y_mm": 10.6
+       }
+      }
+     }
+    },
+    "palma": {
+     "verts_w035": 1236,
+     "bbox_mm": [
+      73.0,
+      99.7,
+      68.8
+     ],
+     "hand_bone_mm": [
+      476.3,
+      1183.1,
+      6.2
+     ],
+     "mcp_medio_mm": [
+      537.5,
+      1141.1,
+      3.0
+     ],
+     "palma_hand_a_mcp_mm": 74.3
+    },
+    "arestas_mao": {
+     "n": 6615,
+     "med": 4.3,
+     "p90": 6.6,
+     "p99": 9.0,
+     "max": 15.0,
+     "gt8": 158,
+     "gt12": 13
+    },
+    "verts_dom_por_junta": {
+     "f_index.01": 99,
+     "f_index.02": 19,
+     "f_index.03": 81,
+     "f_middle.01": 65,
+     "f_middle.02": 49,
+     "f_middle.03": 117,
+     "f_ring.01": 29,
+     "f_ring.02": 45,
+     "f_ring.03": 130,
+     "f_pinky.01": 20,
+     "f_pinky.02": 53,
+     "f_pinky.03": 96,
+     "thumb.01": 128,
+     "thumb.02": 100,
+     "thumb.03": 100
+    },
+    "mcp_espacamento_mm": [
+     21.8,
+     18.2,
+     16.3
+    ],
+    "abducao_adjacente_deg": [
+     2.0,
+     1.7,
+     4.5
+    ],
+    "thenar_z_alto": {
+     "verts": 895,
+     "espessura_y_mm": 94.1
+    },
+    "hipotenar_z_baixo": {
+     "verts": 138,
+     "espessura_y_mm": 37.4
+    }
+   },
+   "diag_R": {
+    "dedos": {
+     "f_index": {
+      "verts_w035": 222,
+      "comprimento_along_mm": [
+       -25.0,
+       52.5
+      ],
+      "osso_01_02_mm": 37.9,
+      "osso_02_03_mm": 21.0,
+      "centroide_menos_osso_mm": [
+       [
+        -10.8,
+        -16.6,
+        16.4
+       ],
+       [
+        7.0,
+        -0.5,
+        17.4
+       ],
+       [
+        10.3,
+        -0.7,
+        21.2
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 48,
+        "largura_z_mm": 17.0,
+        "espessura_y_mm": 13.7
+       },
+       "20-40": {
+        "n": 61,
+        "largura_z_mm": 13.5,
+        "espessura_y_mm": 11.8
+       },
+       "40-70": {
+        "n": 31,
+        "largura_z_mm": 12.7,
+        "espessura_y_mm": 9.6
+       }
+      }
+     },
+     "f_middle": {
+      "verts_w035": 274,
+      "comprimento_along_mm": [
+       -26.3,
+       56.7
+      ],
+      "osso_01_02_mm": 45.1,
+      "osso_02_03_mm": 18.9,
+      "centroide_menos_osso_mm": [
+       [
+        -2.5,
+        -21.8,
+        22.6
+       ],
+       [
+        16.2,
+        -3.1,
+        22.5
+       ],
+       [
+        19.6,
+        -2.2,
+        25.9
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 59,
+        "largura_z_mm": 22.5,
+        "espessura_y_mm": 15.6
+       },
+       "20-40": {
+        "n": 80,
+        "largura_z_mm": 21.6,
+        "espessura_y_mm": 14.5
+       },
+       "40-70": {
+        "n": 53,
+        "largura_z_mm": 17.9,
+        "espessura_y_mm": 12.1
+       }
+      }
+     },
+     "f_ring": {
+      "verts_w035": 249,
+      "comprimento_along_mm": [
+       -14.0,
+       54.8
+      ],
+      "osso_01_02_mm": 45.4,
+      "osso_02_03_mm": 17.9,
+      "centroide_menos_osso_mm": [
+       [
+        8.1,
+        -24.9,
+        20.6
+       ],
+       [
+        24.1,
+        -7.4,
+        23.6
+       ],
+       [
+        31.3,
+        -3.4,
+        25.1
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 71,
+        "largura_z_mm": 20.6,
+        "espessura_y_mm": 16.6
+       },
+       "20-40": {
+        "n": 100,
+        "largura_z_mm": 18.7,
+        "espessura_y_mm": 14.7
+       },
+       "40-70": {
+        "n": 33,
+        "largura_z_mm": 14.1,
+        "espessura_y_mm": 10.9
+       }
+      }
+     },
+     "f_pinky": {
+      "verts_w035": 215,
+      "comprimento_along_mm": [
+       -6.0,
+       43.5
+      ],
+      "osso_01_02_mm": 33.4,
+      "osso_02_03_mm": 14.8,
+      "centroide_menos_osso_mm": [
+       [
+        16.3,
+        -23.5,
+        19.0
+       ],
+       [
+        27.1,
+        -11.4,
+        21.5
+       ],
+       [
+        34.2,
+        -6.5,
+        21.3
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 96,
+        "largura_z_mm": 18.8,
+        "espessura_y_mm": 14.5
+       },
+       "20-40": {
+        "n": 76,
+        "largura_z_mm": 16.7,
+        "espessura_y_mm": 13.0
+       },
+       "40-70": {
+        "n": 6,
+        "largura_z_mm": 7.5,
+        "espessura_y_mm": 8.5
+       }
+      }
+     },
+     "thumb": {
+      "verts_w035": 409,
+      "comprimento_along_mm": [
+       -31.4,
+       44.1
+      ],
+      "osso_01_02_mm": 63.7,
+      "osso_02_03_mm": 23.1,
+      "centroide_menos_osso_mm": [
+       [
+        -35.2,
+        -35.5,
+        25.9
+       ],
+       [
+        1.8,
+        -4.8,
+        4.4
+       ],
+       [
+        10.8,
+        0.8,
+        6.6
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 111,
+        "largura_z_mm": 18.0,
+        "espessura_y_mm": 16.7
+       },
+       "20-40": {
+        "n": 98,
+        "largura_z_mm": 22.0,
+        "espessura_y_mm": 15.1
+       },
+       "40-70": {
+        "n": 9,
+        "largura_z_mm": 5.6,
+        "espessura_y_mm": 8.7
+       }
+      }
+     }
+    },
+    "palma": {
+     "verts_w035": 935,
+     "bbox_mm": [
+      67.5,
+      84.0,
+      65.0
+     ],
+     "hand_bone_mm": [
+      -476.3,
+      1183.1,
+      6.2
+     ],
+     "mcp_medio_mm": [
+      -537.5,
+      1141.1,
+      3.0
+     ],
+     "palma_hand_a_mcp_mm": 74.3
+    },
+    "arestas_mao": {
+     "n": 5789,
+     "med": 4.3,
+     "p90": 6.4,
+     "p99": 8.1,
+     "max": 11.4,
+     "gt8": 72,
+     "gt12": 0
+    },
+    "verts_dom_por_junta": {
+     "f_index.01": 100,
+     "f_index.02": 22,
+     "f_index.03": 84,
+     "f_middle.01": 64,
+     "f_middle.02": 39,
+     "f_middle.03": 128,
+     "f_ring.01": 31,
+     "f_ring.02": 51,
+     "f_ring.03": 124,
+     "f_pinky.01": 28,
+     "f_pinky.02": 57,
+     "f_pinky.03": 98,
+     "thumb.01": 369,
+     "thumb.02": 0,
+     "thumb.03": 3
+    },
+    "mcp_espacamento_mm": [
+     21.8,
+     18.2,
+     16.3
+    ],
+    "abducao_adjacente_deg": [
+     2.0,
+     1.7,
+     4.5
+    ],
+    "thenar_z_alto": {
+     "verts": 85,
+     "espessura_y_mm": 30.5
+    },
+    "hipotenar_z_baixo": {
+     "verts": 692,
+     "espessura_y_mm": 84.0
+    }
+   },
+   "verts": 14248,
+   "tris": 28368,
+   "controle_v21_npz_sha256": "fa117bf58b675e9291f5686c232b3e1e7c275c015614d5ad9f45700ab1b1ba10",
+   "origem": "/home/hatch/workspace/scratch/maos-v21-2026-12-14/v21_formaB.npz"
+  },
+  "thumbA75": {
+   "auditoria": {
+    "base": {
+     "metric": [
+      1.553,
+      1.158,
+      2,
+      0
+     ],
+     "punho_palma": [
+      1.553,
+      1.188,
+      3,
+      0
+     ],
+     "banda_t": [
+      1.553,
+      1.198,
+      3,
+      0
+     ]
+    },
+    "amazon": {
+     "metric": [
+      1.572,
+      1.313,
+      9,
+      0
+     ],
+     "punho_palma": [
+      1.593,
+      1.353,
+      17,
+      0
+     ],
+     "banda_t": [
+      1.593,
+      1.379,
+      17,
+      0
+     ]
+    },
+    "ass": {
+     "metric": [
+      1.687,
+      1.247,
+      24,
+      0
+     ],
+     "punho_palma": [
+      1.718,
+      1.405,
+      57,
+      2
+     ],
+     "banda_t": [
+      1.718,
+      1.424,
+      57,
+      2
+     ]
+    },
+    "blow": {
+     "metric": [
+      1.626,
+      1.361,
+      7,
+      0
+     ],
+     "punho_palma": [
+      1.692,
+      1.397,
+      26,
+      0
+     ],
+     "banda_t": [
+      1.692,
+      1.409,
+      26,
+      0
+     ]
+    },
+    "boner": {
+     "metric": [
+      1.461,
+      1.202,
+      0,
+      0
+     ],
+     "punho_palma": [
+      1.518,
+      1.21,
+      1,
+      0
+     ],
+     "banda_t": [
+      1.518,
+      1.218,
+      1,
+      0
+     ]
+    },
+    "cum": {
+     "metric": [
+      1.396,
+      1.226,
+      0,
+      0
+     ],
+     "punho_palma": [
+      1.514,
+      1.248,
+      1,
+      0
+     ],
+     "banda_t": [
+      1.514,
+      1.253,
+      1,
+      0
+     ]
+    },
+    "ride": {
+     "metric": [
+      1.439,
+      1.294,
+      0,
+      0
+     ],
+     "punho_palma": [
+      1.556,
+      1.288,
+      2,
+      0
+     ],
+     "banda_t": [
+      1.556,
+      1.3,
+      2,
+      0
+     ]
+    },
+    "titjob": {
+     "metric": [
+      1.572,
+      1.258,
+      4,
+      0
+     ],
+     "punho_palma": [
+      1.588,
+      1.179,
+      3,
+      0
+     ],
+     "banda_t": [
+      1.588,
+      1.229,
+      6,
+      0
+     ]
+    },
+    "bracos20AY": {
+     "metric": [
+      1.825,
+      1.598,
+      894,
+      9
+     ],
+     "punho_palma": [
+      1.886,
+      1.687,
+      834,
+      89
+     ],
+     "banda_t": [
+      1.886,
+      1.698,
+      936,
+      92
+     ]
+    },
+    "bracos20AZ": {
+     "metric": [
+      1.999,
+      1.604,
+      914,
+      19
+     ],
+     "punho_palma": [
+      1.999,
+      1.695,
+      861,
+      104
+     ],
+     "banda_t": [
+      1.999,
+      1.705,
+      963,
+      107
+     ]
+    },
+    "bracos20BA": {
+     "metric": [
+      2.066,
+      1.605,
+      911,
+      23
+     ],
+     "punho_palma": [
+      2.066,
+      1.699,
+      863,
+      112
+     ],
+     "banda_t": [
+      2.066,
+      1.72,
+      965,
+      115
+     ]
+    },
+    "bracos20BB": {
+     "metric": [
+      1.811,
+      1.598,
+      887,
+      9
+     ],
+     "punho_palma": [
+      1.886,
+      1.691,
+      810,
+      90
+     ],
+     "banda_t": [
+      1.886,
+      1.699,
+      912,
+      93
+     ]
+    },
+    "bracos20BC": {
+     "metric": [
+      1.975,
+      1.604,
+      909,
+      16
+     ],
+     "punho_palma": [
+      1.975,
+      1.698,
+      852,
+      108
+     ],
+     "banda_t": [
+      1.975,
+      1.71,
+      954,
+      111
+     ]
+    },
+    "bracos20BD": {
+     "metric": [
+      2.045,
+      1.604,
+      908,
+      22
+     ],
+     "punho_palma": [
+      2.045,
+      1.703,
+      868,
+      122
+     ],
+     "banda_t": [
+      2.045,
+      1.717,
+      970,
+      125
+     ]
+    },
+    "titjob_empilhaY": {
+     "metric": [
+      1.601,
+      1.176,
+      5,
+      0
+     ],
+     "punho_palma": [
+      1.583,
+      1.143,
+      2,
+      0
+     ],
+     "banda_t": [
+      1.583,
+      1.234,
+      2,
+      0
+     ]
+    },
+    "titjob_rollX15": {
+     "metric": [
+      1.693,
+      1.208,
+      11,
+      0
+     ],
+     "punho_palma": [
+      1.611,
+      1.174,
+      2,
+      0
+     ],
+     "banda_t": [
+      1.611,
+      1.266,
+      4,
+      0
+     ]
+    },
+    "titjob_rollXm15": {
+     "metric": [
+      1.519,
+      1.118,
+      1,
+      0
+     ],
+     "punho_palma": [
+      1.493,
+      1.087,
+      0,
+      0
+     ],
+     "banda_t": [
+      1.493,
+      1.167,
+      0,
+      0
+     ]
+    },
+    "titjob_rollZ15": {
+     "metric": [
+      1.653,
+      1.16,
+      4,
+      0
+     ],
+     "punho_palma": [
+      1.538,
+      1.121,
+      1,
+      0
+     ],
+     "banda_t": [
+      1.538,
+      1.205,
+      1,
+      0
+     ]
+    },
+    "titjob_cascataA": {
+     "metric": [
+      1.601,
+      1.164,
+      5,
+      0
+     ],
+     "punho_palma": [
+      1.541,
+      1.127,
+      1,
+      0
+     ],
+     "banda_t": [
+      1.541,
+      1.226,
+      1,
+      0
+     ]
+    },
+    "titjob_cascataB": {
+     "metric": [
+      2.024,
+      1.208,
+      24,
+      5
+     ],
+     "punho_palma": [
+      1.592,
+      1.148,
+      1,
+      0
+     ],
+     "banda_t": [
+      1.628,
+      1.27,
+      8,
+      0
+     ]
+    }
+   },
+   "gate": {
+    "metric": {
+     "pior": 1.687,
+     "pose": "ass",
+     "n_le17": 8,
+     "por_pose": {
+      "base": 1.553,
+      "amazon": 1.572,
+      "ass": 1.687,
+      "blow": 1.626,
+      "boner": 1.461,
+      "cum": 1.396,
+      "ride": 1.439,
+      "titjob": 1.572
+     }
+    },
+    "punho_palma": {
+     "pior": 1.718,
+     "pose": "ass",
+     "n_le17": 7,
+     "por_pose": {
+      "base": 1.553,
+      "amazon": 1.593,
+      "ass": 1.718,
+      "blow": 1.692,
+      "boner": 1.518,
+      "cum": 1.514,
+      "ride": 1.556,
+      "titjob": 1.588
+     }
+    },
+    "banda_t": {
+     "pior": 1.718,
+     "pose": "ass",
+     "n_le17": 7,
+     "por_pose": {
+      "base": 1.553,
+      "amazon": 1.593,
+      "ass": 1.718,
+      "blow": 1.692,
+      "boner": 1.518,
+      "cum": 1.514,
+      "ride": 1.556,
+      "titjob": 1.588
+     }
+    }
+   },
+   "wdisc": {
+    "edges": 8030,
+    "med": 0.08,
+    "p90": 0.182,
+    "p99": 0.367,
+    "max": 1.117
+   },
+   "band": {
+    "edges": 8030,
+    "len_med": 4.26,
+    "len_p90": 8.15,
+    "len_max": 14.3,
+    "n_gt12mm": 4,
+    "n_gt16mm": 0,
+    "fold_n": 209,
+    "fold_len_total_mm": 879.9,
+    "fold_len_max": 8.76
+   },
+   "saddle": {
+    "verts": 902,
+    "rest": {
+     "edges": 2421,
+     "len_med": 3.88,
+     "len_p90": 6.08,
+     "len_max": 13.49,
+     "n_gt12mm": 2,
+     "n_gt16mm": 0,
+     "fold_n": 66,
+     "fold_len_total_mm": 262.7,
+     "fold_len_max": 8.76
+    },
+    "titjob_cascataA": {
+     "dih_med": 11.0,
+     "dih_p90": 56.9,
+     "dih_p99": 171.0,
+     "fold_n": 86,
+     "fold_len_mm": 270.8
+    },
+    "base": {
+     "dih_med": 10.0,
+     "dih_p90": 48.7,
+     "dih_p99": 166.3,
+     "fold_n": 68,
+     "fold_len_mm": 251.6
+    },
+    "bracos20AY": {
+     "dih_med": 10.2,
+     "dih_p90": 54.1,
+     "dih_p99": 168.2,
+     "fold_n": 79,
+     "fold_len_mm": 401.2
+    },
+    "wdisc_local": {
+     "edges": 2421,
+     "med": 0.067,
+     "p90": 0.137,
+     "p99": 0.268,
+     "max": 0.463
+    }
+   },
+   "area_dedos": {
+    "tris": 4453,
+    "area_cm2": 295.05
+   },
+   "thumb_dom": {
+    "thumb.01.L": 126,
+    "thumb.02.L": 98,
+    "thumb.03.L": 105,
+    "thumb.01.R": 298,
+    "thumb.02.R": 18,
+    "thumb.03.R": 61
+   },
+   "diag_L": {
+    "dedos": {
+     "f_index": {
+      "verts_w035": 210,
+      "comprimento_along_mm": [
+       -26.8,
+       48.8
+      ],
+      "osso_01_02_mm": 37.9,
+      "osso_02_03_mm": 21.0,
+      "centroide_menos_osso_mm": [
+       [
+        13.4,
+        -18.9,
+        17.0
+       ],
+       [
+        -6.4,
+        -0.8,
+        17.4
+       ],
+       [
+        -9.2,
+        -1.1,
+        21.5
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 44,
+        "largura_z_mm": 15.6,
+        "espessura_y_mm": 13.2
+       },
+       "20-40": {
+        "n": 58,
+        "largura_z_mm": 13.4,
+        "espessura_y_mm": 11.3
+       },
+       "40-70": {
+        "n": 22,
+        "largura_z_mm": 12.9,
+        "espessura_y_mm": 9.6
+       }
+      }
+     },
+     "f_middle": {
+      "verts_w035": 272,
+      "comprimento_along_mm": [
+       -26.8,
+       62.5
+      ],
+      "osso_01_02_mm": 45.1,
+      "osso_02_03_mm": 18.9,
+      "centroide_menos_osso_mm": [
+       [
+        2.9,
+        -22.7,
+        22.5
+       ],
+       [
+        -13.9,
+        -5.8,
+        24.4
+       ],
+       [
+        -17.4,
+        -4.3,
+        26.0
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 59,
+        "largura_z_mm": 22.3,
+        "espessura_y_mm": 14.9
+       },
+       "20-40": {
+        "n": 81,
+        "largura_z_mm": 21.3,
+        "espessura_y_mm": 14.1
+       },
+       "40-70": {
+        "n": 55,
+        "largura_z_mm": 17.4,
+        "espessura_y_mm": 11.4
+       }
+      }
+     },
+     "f_ring": {
+      "verts_w035": 252,
+      "comprimento_along_mm": [
+       -14.2,
+       59.8
+      ],
+      "osso_01_02_mm": 45.4,
+      "osso_02_03_mm": 17.9,
+      "centroide_menos_osso_mm": [
+       [
+        -8.6,
+        -24.8,
+        21.7
+       ],
+       [
+        -22.6,
+        -8.8,
+        24.6
+       ],
+       [
+        -30.6,
+        -5.3,
+        24.5
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 66,
+        "largura_z_mm": 20.2,
+        "espessura_y_mm": 14.8
+       },
+       "20-40": {
+        "n": 98,
+        "largura_z_mm": 18.6,
+        "espessura_y_mm": 13.7
+       },
+       "40-70": {
+        "n": 46,
+        "largura_z_mm": 14.9,
+        "espessura_y_mm": 10.9
+       }
+      }
+     },
+     "f_pinky": {
+      "verts_w035": 244,
+      "comprimento_along_mm": [
+       -4.8,
+       52.5
+      ],
+      "osso_01_02_mm": 33.4,
+      "osso_02_03_mm": 14.8,
+      "centroide_menos_osso_mm": [
+       [
+        -21.8,
+        -18.7,
+        24.2
+       ],
+       [
+        -26.8,
+        -11.4,
+        22.4
+       ],
+       [
+        -33.2,
+        -8.2,
+        22.1
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 79,
+        "largura_z_mm": 18.8,
+        "espessura_y_mm": 12.4
+       },
+       "20-40": {
+        "n": 97,
+        "largura_z_mm": 19.3,
+        "espessura_y_mm": 13.3
+       },
+       "40-70": {
+        "n": 29,
+        "largura_z_mm": 14.0,
+        "espessura_y_mm": 9.3
+       }
+      }
+     },
+     "thumb": {
+      "verts_w035": 345,
+      "comprimento_along_mm": [
+       -22.3,
+       50.6
+      ],
+      "osso_01_02_mm": 63.7,
+      "osso_02_03_mm": 23.1,
+      "centroide_menos_osso_mm": [
+       [
+        32.5,
+        -31.3,
+        24.3
+       ],
+       [
+        -1.1,
+        -4.9,
+        4.8
+       ],
+       [
+        -9.1,
+        -1.4,
+        8.3
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 88,
+        "largura_z_mm": 17.7,
+        "espessura_y_mm": 17.5
+       },
+       "20-40": {
+        "n": 98,
+        "largura_z_mm": 20.2,
+        "espessura_y_mm": 15.5
+       },
+       "40-70": {
+        "n": 38,
+        "largura_z_mm": 14.8,
+        "espessura_y_mm": 12.2
+       }
+      }
+     }
+    },
+    "palma": {
+     "verts_w035": 1241,
+     "bbox_mm": [
+      72.6,
+      99.1,
+      64.3
+     ],
+     "hand_bone_mm": [
+      476.3,
+      1183.1,
+      6.2
+     ],
+     "mcp_medio_mm": [
+      537.5,
+      1141.1,
+      3.0
+     ],
+     "palma_hand_a_mcp_mm": 74.3
+    },
+    "arestas_mao": {
+     "n": 6615,
+     "med": 4.2,
+     "p90": 6.5,
+     "p99": 8.9,
+     "max": 14.3,
+     "gt8": 135,
+     "gt12": 3
+    },
+    "verts_dom_por_junta": {
+     "f_index.01": 104,
+     "f_index.02": 15,
+     "f_index.03": 80,
+     "f_middle.01": 66,
+     "f_middle.02": 49,
+     "f_middle.03": 117,
+     "f_ring.01": 27,
+     "f_ring.02": 47,
+     "f_ring.03": 131,
+     "f_pinky.01": 12,
+     "f_pinky.02": 55,
+     "f_pinky.03": 96,
+     "thumb.01": 126,
+     "thumb.02": 98,
+     "thumb.03": 105
+    },
+    "mcp_espacamento_mm": [
+     21.8,
+     18.2,
+     16.3
+    ],
+    "abducao_adjacente_deg": [
+     2.0,
+     1.7,
+     4.5
+    ],
+    "thenar_z_alto": {
+     "verts": 912,
+     "espessura_y_mm": 93.3
+    },
+    "hipotenar_z_baixo": {
+     "verts": 127,
+     "espessura_y_mm": 36.2
+    }
+   },
+   "diag_R": {
+    "dedos": {
+     "f_index": {
+      "verts_w035": 222,
+      "comprimento_along_mm": [
+       -24.7,
+       51.4
+      ],
+      "osso_01_02_mm": 37.9,
+      "osso_02_03_mm": 21.0,
+      "centroide_menos_osso_mm": [
+       [
+        -10.7,
+        -16.7,
+        16.2
+       ],
+       [
+        7.0,
+        -0.1,
+        17.6
+       ],
+       [
+        10.5,
+        0.1,
+        21.7
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 49,
+        "largura_z_mm": 16.4,
+        "espessura_y_mm": 13.4
+       },
+       "20-40": {
+        "n": 63,
+        "largura_z_mm": 13.2,
+        "espessura_y_mm": 11.7
+       },
+       "40-70": {
+        "n": 27,
+        "largura_z_mm": 12.4,
+        "espessura_y_mm": 9.1
+       }
+      }
+     },
+     "f_middle": {
+      "verts_w035": 275,
+      "comprimento_along_mm": [
+       -26.6,
+       58.8
+      ],
+      "osso_01_02_mm": 45.1,
+      "osso_02_03_mm": 18.9,
+      "centroide_menos_osso_mm": [
+       [
+        -2.7,
+        -22.1,
+        22.6
+       ],
+       [
+        15.9,
+        -3.5,
+        22.6
+       ],
+       [
+        18.6,
+        -3.3,
+        26.0
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 59,
+        "largura_z_mm": 21.9,
+        "espessura_y_mm": 15.0
+       },
+       "20-40": {
+        "n": 79,
+        "largura_z_mm": 21.1,
+        "espessura_y_mm": 14.2
+       },
+       "40-70": {
+        "n": 54,
+        "largura_z_mm": 17.7,
+        "espessura_y_mm": 11.9
+       }
+      }
+     },
+     "f_ring": {
+      "verts_w035": 248,
+      "comprimento_along_mm": [
+       -14.4,
+       56.6
+      ],
+      "osso_01_02_mm": 45.4,
+      "osso_02_03_mm": 17.9,
+      "centroide_menos_osso_mm": [
+       [
+        7.5,
+        -25.2,
+        21.1
+       ],
+       [
+        23.6,
+        -8.2,
+        23.4
+       ],
+       [
+        30.1,
+        -5.4,
+        24.6
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 66,
+        "largura_z_mm": 19.9,
+        "espessura_y_mm": 15.0
+       },
+       "20-40": {
+        "n": 95,
+        "largura_z_mm": 18.3,
+        "espessura_y_mm": 13.8
+       },
+       "40-70": {
+        "n": 42,
+        "largura_z_mm": 14.7,
+        "espessura_y_mm": 11.0
+       }
+      }
+     },
+     "f_pinky": {
+      "verts_w035": 215,
+      "comprimento_along_mm": [
+       -6.3,
+       46.3
+      ],
+      "osso_01_02_mm": 33.4,
+      "osso_02_03_mm": 14.8,
+      "centroide_menos_osso_mm": [
+       [
+        16.0,
+        -23.2,
+        20.0
+       ],
+       [
+        26.1,
+        -12.2,
+        21.5
+       ],
+       [
+        32.9,
+        -8.3,
+        20.9
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 90,
+        "largura_z_mm": 18.2,
+        "espessura_y_mm": 13.2
+       },
+       "20-40": {
+        "n": 76,
+        "largura_z_mm": 16.9,
+        "espessura_y_mm": 11.9
+       },
+       "40-70": {
+        "n": 14,
+        "largura_z_mm": 10.8,
+        "espessura_y_mm": 7.9
+       }
+      }
+     },
+     "thumb": {
+      "verts_w035": 410,
+      "comprimento_along_mm": [
+       -30.6,
+       47.2
+      ],
+      "osso_01_02_mm": 63.7,
+      "osso_02_03_mm": 23.1,
+      "centroide_menos_osso_mm": [
+       [
+        -34.4,
+        -35.8,
+        25.7
+       ],
+       [
+        2.1,
+        -6.0,
+        5.6
+       ],
+       [
+        10.6,
+        -1.0,
+        8.5
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 106,
+        "largura_z_mm": 16.2,
+        "espessura_y_mm": 16.9
+       },
+       "20-40": {
+        "n": 102,
+        "largura_z_mm": 21.9,
+        "espessura_y_mm": 15.9
+       },
+       "40-70": {
+        "n": 17,
+        "largura_z_mm": 10.3,
+        "espessura_y_mm": 9.3
+       }
+      }
+     }
+    },
+    "palma": {
+     "verts_w035": 936,
+     "bbox_mm": [
+      67.5,
+      83.3,
+      60.9
+     ],
+     "hand_bone_mm": [
+      -476.3,
+      1183.1,
+      6.2
+     ],
+     "mcp_medio_mm": [
+      -537.5,
+      1141.1,
+      3.0
+     ],
+     "palma_hand_a_mcp_mm": 74.3
+    },
+    "arestas_mao": {
+     "n": 5791,
+     "med": 4.2,
+     "p90": 6.3,
+     "p99": 8.0,
+     "max": 11.1,
+     "gt8": 58,
+     "gt12": 0
+    },
+    "verts_dom_por_junta": {
+     "f_index.01": 102,
+     "f_index.02": 19,
+     "f_index.03": 85,
+     "f_middle.01": 65,
+     "f_middle.02": 39,
+     "f_middle.03": 128,
+     "f_ring.01": 29,
+     "f_ring.02": 54,
+     "f_ring.03": 123,
+     "f_pinky.01": 30,
+     "f_pinky.02": 57,
+     "f_pinky.03": 97,
+     "thumb.01": 298,
+     "thumb.02": 18,
+     "thumb.03": 61
+    },
+    "mcp_espacamento_mm": [
+     21.8,
+     18.2,
+     16.3
+    ],
+    "abducao_adjacente_deg": [
+     2.0,
+     1.7,
+     4.5
+    ],
+    "thenar_z_alto": {
+     "verts": 69,
+     "espessura_y_mm": 29.1
+    },
+    "hipotenar_z_baixo": {
+     "verts": 700,
+     "espessura_y_mm": 83.3
+    }
+   },
+   "verts": 14248,
+   "tris": 28368,
+   "base_forma": "formaA",
+   "restore": {
+    "alpha": 0.75,
+    "verts_feather_gt0": 1171,
+    "verts_peso_gt01": 393,
+    "massa_movida_max": 0.097
+   },
+   "disp_pos_max_m_vs_forma": 0.0,
+   "H16_disp": 0
+  },
+  "thumbA": {
+   "auditoria": {
+    "base": {
+     "metric": [
+      1.553,
+      1.158,
+      2,
+      0
+     ],
+     "punho_palma": [
+      1.553,
+      1.188,
+      3,
+      0
+     ],
+     "banda_t": [
+      1.553,
+      1.198,
+      3,
+      0
+     ]
+    },
+    "amazon": {
+     "metric": [
+      1.588,
+      1.313,
+      10,
+      0
+     ],
+     "punho_palma": [
+      1.596,
+      1.356,
+      18,
+      0
+     ],
+     "banda_t": [
+      1.596,
+      1.378,
+      18,
+      0
+     ]
+    },
+    "ass": {
+     "metric": [
+      1.687,
+      1.253,
+      24,
+      0
+     ],
+     "punho_palma": [
+      1.72,
+      1.407,
+      58,
+      2
+     ],
+     "banda_t": [
+      1.72,
+      1.423,
+      58,
+      2
+     ]
+    },
+    "blow": {
+     "metric": [
+      1.626,
+      1.361,
+      7,
+      0
+     ],
+     "punho_palma": [
+      1.692,
+      1.398,
+      26,
+      0
+     ],
+     "banda_t": [
+      1.692,
+      1.409,
+      26,
+      0
+     ]
+    },
+    "boner": {
+     "metric": [
+      1.461,
+      1.202,
+      0,
+      0
+     ],
+     "punho_palma": [
+      1.518,
+      1.207,
+      1,
+      0
+     ],
+     "banda_t": [
+      1.518,
+      1.218,
+      1,
+      0
+     ]
+    },
+    "cum": {
+     "metric": [
+      1.396,
+      1.227,
+      0,
+      0
+     ],
+     "punho_palma": [
+      1.514,
+      1.248,
+      1,
+      0
+     ],
+     "banda_t": [
+      1.514,
+      1.253,
+      1,
+      0
+     ]
+    },
+    "ride": {
+     "metric": [
+      1.439,
+      1.299,
+      0,
+      0
+     ],
+     "punho_palma": [
+      1.556,
+      1.274,
+      2,
+      0
+     ],
+     "banda_t": [
+      1.556,
+      1.303,
+      2,
+      0
+     ]
+    },
+    "titjob": {
+     "metric": [
+      1.572,
+      1.258,
+      4,
+      0
+     ],
+     "punho_palma": [
+      1.588,
+      1.18,
+      3,
+      0
+     ],
+     "banda_t": [
+      1.588,
+      1.229,
+      6,
+      0
+     ]
+    },
+    "bracos20AY": {
+     "metric": [
+      1.825,
+      1.6,
+      901,
+      11
+     ],
+     "punho_palma": [
+      1.886,
+      1.69,
+      824,
+      92
+     ],
+     "banda_t": [
+      1.886,
+      1.699,
+      940,
+      95
+     ]
+    },
+    "bracos20AZ": {
+     "metric": [
+      1.999,
+      1.608,
+      921,
+      21
+     ],
+     "punho_palma": [
+      1.999,
+      1.698,
+      851,
+      107
+     ],
+     "banda_t": [
+      1.999,
+      1.705,
+      967,
+      110
+     ]
+    },
+    "bracos20BA": {
+     "metric": [
+      2.066,
+      1.608,
+      918,
+      25
+     ],
+     "punho_palma": [
+      2.066,
+      1.702,
+      853,
+      115
+     ],
+     "banda_t": [
+      2.066,
+      1.721,
+      969,
+      118
+     ]
+    },
+    "bracos20BB": {
+     "metric": [
+      1.811,
+      1.598,
+      896,
+      10
+     ],
+     "punho_palma": [
+      1.886,
+      1.692,
+      801,
+      91
+     ],
+     "banda_t": [
+      1.886,
+      1.699,
+      917,
+      94
+     ]
+    },
+    "bracos20BC": {
+     "metric": [
+      1.975,
+      1.605,
+      918,
+      17
+     ],
+     "punho_palma": [
+      1.975,
+      1.699,
+      843,
+      109
+     ],
+     "banda_t": [
+      1.975,
+      1.711,
+      959,
+      112
+     ]
+    },
+    "bracos20BD": {
+     "metric": [
+      2.045,
+      1.608,
+      917,
+      23
+     ],
+     "punho_palma": [
+      2.045,
+      1.707,
+      859,
+      123
+     ],
+     "banda_t": [
+      2.045,
+      1.718,
+      975,
+      126
+     ]
+    },
+    "titjob_empilhaY": {
+     "metric": [
+      1.601,
+      1.176,
+      5,
+      0
+     ],
+     "punho_palma": [
+      1.583,
+      1.144,
+      2,
+      0
+     ],
+     "banda_t": [
+      1.583,
+      1.234,
+      2,
+      0
+     ]
+    },
+    "titjob_rollX15": {
+     "metric": [
+      1.693,
+      1.208,
+      11,
+      0
+     ],
+     "punho_palma": [
+      1.611,
+      1.174,
+      2,
+      0
+     ],
+     "banda_t": [
+      1.611,
+      1.266,
+      4,
+      0
+     ]
+    },
+    "titjob_rollXm15": {
+     "metric": [
+      1.519,
+      1.118,
+      1,
+      0
+     ],
+     "punho_palma": [
+      1.493,
+      1.087,
+      0,
+      0
+     ],
+     "banda_t": [
+      1.493,
+      1.167,
+      0,
+      0
+     ]
+    },
+    "titjob_rollZ15": {
+     "metric": [
+      1.653,
+      1.16,
+      4,
+      0
+     ],
+     "punho_palma": [
+      1.538,
+      1.121,
+      1,
+      0
+     ],
+     "banda_t": [
+      1.538,
+      1.205,
+      1,
+      0
+     ]
+    },
+    "titjob_cascataA": {
+     "metric": [
+      1.601,
+      1.164,
+      5,
+      0
+     ],
+     "punho_palma": [
+      1.541,
+      1.128,
+      1,
+      0
+     ],
+     "banda_t": [
+      1.541,
+      1.226,
+      1,
+      0
+     ]
+    },
+    "titjob_cascataB": {
+     "metric": [
+      2.024,
+      1.208,
+      24,
+      5
+     ],
+     "punho_palma": [
+      1.592,
+      1.149,
+      1,
+      0
+     ],
+     "banda_t": [
+      1.628,
+      1.27,
+      8,
+      0
+     ]
+    }
+   },
+   "gate": {
+    "metric": {
+     "pior": 1.687,
+     "pose": "ass",
+     "n_le17": 8,
+     "por_pose": {
+      "base": 1.553,
+      "amazon": 1.588,
+      "ass": 1.687,
+      "blow": 1.626,
+      "boner": 1.461,
+      "cum": 1.396,
+      "ride": 1.439,
+      "titjob": 1.572
+     }
+    },
+    "punho_palma": {
+     "pior": 1.72,
+     "pose": "ass",
+     "n_le17": 7,
+     "por_pose": {
+      "base": 1.553,
+      "amazon": 1.596,
+      "ass": 1.72,
+      "blow": 1.692,
+      "boner": 1.518,
+      "cum": 1.514,
+      "ride": 1.556,
+      "titjob": 1.588
+     }
+    },
+    "banda_t": {
+     "pior": 1.72,
+     "pose": "ass",
+     "n_le17": 7,
+     "por_pose": {
+      "base": 1.553,
+      "amazon": 1.596,
+      "ass": 1.72,
+      "blow": 1.692,
+      "boner": 1.518,
+      "cum": 1.514,
+      "ride": 1.556,
+      "titjob": 1.588
+     }
+    }
+   },
+   "wdisc": {
+    "edges": 7909,
+    "med": 0.081,
+    "p90": 0.183,
+    "p99": 0.367,
+    "max": 1.117
+   },
+   "band": {
+    "edges": 7909,
+    "len_med": 4.28,
+    "len_p90": 8.18,
+    "len_max": 14.3,
+    "n_gt12mm": 4,
+    "n_gt16mm": 0,
+    "fold_n": 209,
+    "fold_len_total_mm": 879.9,
+    "fold_len_max": 8.76
+   },
+   "saddle": {
+    "verts": 863,
+    "rest": {
+     "edges": 2300,
+     "len_med": 3.91,
+     "len_p90": 6.11,
+     "len_max": 13.49,
+     "n_gt12mm": 2,
+     "n_gt16mm": 0,
+     "fold_n": 66,
+     "fold_len_total_mm": 262.7,
+     "fold_len_max": 8.76
+    },
+    "titjob_cascataA": {
+     "dih_med": 11.0,
+     "dih_p90": 58.1,
+     "dih_p99": 172.1,
+     "fold_n": 86,
+     "fold_len_mm": 270.7
+    },
+    "base": {
+     "dih_med": 10.0,
+     "dih_p90": 49.5,
+     "dih_p99": 167.2,
+     "fold_n": 68,
+     "fold_len_mm": 251.6
+    },
+    "bracos20AY": {
+     "dih_med": 10.3,
+     "dih_p90": 54.5,
+     "dih_p99": 169.1,
+     "fold_n": 77,
+     "fold_len_mm": 394.7
+    },
+    "wdisc_local": {
+     "edges": 2300,
+     "med": 0.068,
+     "p90": 0.14,
+     "p99": 0.277,
+     "max": 0.463
+    }
+   },
+   "area_dedos": {
+    "tris": 4454,
+    "area_cm2": 295.07
+   },
+   "thumb_dom": {
+    "thumb.01.L": 126,
+    "thumb.02.L": 98,
+    "thumb.03.L": 105,
+    "thumb.01.R": 259,
+    "thumb.02.R": 41,
+    "thumb.03.R": 78
+   },
+   "diag_L": {
+    "dedos": {
+     "f_index": {
+      "verts_w035": 210,
+      "comprimento_along_mm": [
+       -26.8,
+       48.8
+      ],
+      "osso_01_02_mm": 37.9,
+      "osso_02_03_mm": 21.0,
+      "centroide_menos_osso_mm": [
+       [
+        13.4,
+        -18.9,
+        17.0
+       ],
+       [
+        -6.4,
+        -0.8,
+        17.4
+       ],
+       [
+        -9.2,
+        -1.1,
+        21.5
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 44,
+        "largura_z_mm": 15.6,
+        "espessura_y_mm": 13.2
+       },
+       "20-40": {
+        "n": 58,
+        "largura_z_mm": 13.4,
+        "espessura_y_mm": 11.3
+       },
+       "40-70": {
+        "n": 22,
+        "largura_z_mm": 12.9,
+        "espessura_y_mm": 9.6
+       }
+      }
+     },
+     "f_middle": {
+      "verts_w035": 272,
+      "comprimento_along_mm": [
+       -26.8,
+       62.5
+      ],
+      "osso_01_02_mm": 45.1,
+      "osso_02_03_mm": 18.9,
+      "centroide_menos_osso_mm": [
+       [
+        2.9,
+        -22.7,
+        22.5
+       ],
+       [
+        -13.9,
+        -5.8,
+        24.4
+       ],
+       [
+        -17.4,
+        -4.3,
+        26.0
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 59,
+        "largura_z_mm": 22.3,
+        "espessura_y_mm": 14.9
+       },
+       "20-40": {
+        "n": 81,
+        "largura_z_mm": 21.3,
+        "espessura_y_mm": 14.1
+       },
+       "40-70": {
+        "n": 55,
+        "largura_z_mm": 17.4,
+        "espessura_y_mm": 11.4
+       }
+      }
+     },
+     "f_ring": {
+      "verts_w035": 252,
+      "comprimento_along_mm": [
+       -14.2,
+       59.8
+      ],
+      "osso_01_02_mm": 45.4,
+      "osso_02_03_mm": 17.9,
+      "centroide_menos_osso_mm": [
+       [
+        -8.6,
+        -24.8,
+        21.7
+       ],
+       [
+        -22.6,
+        -8.8,
+        24.6
+       ],
+       [
+        -30.6,
+        -5.3,
+        24.5
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 66,
+        "largura_z_mm": 20.2,
+        "espessura_y_mm": 14.8
+       },
+       "20-40": {
+        "n": 98,
+        "largura_z_mm": 18.6,
+        "espessura_y_mm": 13.7
+       },
+       "40-70": {
+        "n": 46,
+        "largura_z_mm": 14.9,
+        "espessura_y_mm": 10.9
+       }
+      }
+     },
+     "f_pinky": {
+      "verts_w035": 244,
+      "comprimento_along_mm": [
+       -4.8,
+       52.5
+      ],
+      "osso_01_02_mm": 33.4,
+      "osso_02_03_mm": 14.8,
+      "centroide_menos_osso_mm": [
+       [
+        -21.8,
+        -18.7,
+        24.2
+       ],
+       [
+        -26.8,
+        -11.4,
+        22.4
+       ],
+       [
+        -33.2,
+        -8.2,
+        22.1
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 79,
+        "largura_z_mm": 18.8,
+        "espessura_y_mm": 12.4
+       },
+       "20-40": {
+        "n": 97,
+        "largura_z_mm": 19.3,
+        "espessura_y_mm": 13.3
+       },
+       "40-70": {
+        "n": 29,
+        "largura_z_mm": 14.0,
+        "espessura_y_mm": 9.3
+       }
+      }
+     },
+     "thumb": {
+      "verts_w035": 345,
+      "comprimento_along_mm": [
+       -22.3,
+       50.6
+      ],
+      "osso_01_02_mm": 63.7,
+      "osso_02_03_mm": 23.1,
+      "centroide_menos_osso_mm": [
+       [
+        32.5,
+        -31.3,
+        24.3
+       ],
+       [
+        -1.1,
+        -4.9,
+        4.8
+       ],
+       [
+        -9.1,
+        -1.4,
+        8.3
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 88,
+        "largura_z_mm": 17.7,
+        "espessura_y_mm": 17.5
+       },
+       "20-40": {
+        "n": 98,
+        "largura_z_mm": 20.2,
+        "espessura_y_mm": 15.5
+       },
+       "40-70": {
+        "n": 38,
+        "largura_z_mm": 14.8,
+        "espessura_y_mm": 12.2
+       }
+      }
+     }
+    },
+    "palma": {
+     "verts_w035": 1241,
+     "bbox_mm": [
+      72.6,
+      99.1,
+      64.3
+     ],
+     "hand_bone_mm": [
+      476.3,
+      1183.1,
+      6.2
+     ],
+     "mcp_medio_mm": [
+      537.5,
+      1141.1,
+      3.0
+     ],
+     "palma_hand_a_mcp_mm": 74.3
+    },
+    "arestas_mao": {
+     "n": 6615,
+     "med": 4.2,
+     "p90": 6.5,
+     "p99": 8.9,
+     "max": 14.3,
+     "gt8": 135,
+     "gt12": 3
+    },
+    "verts_dom_por_junta": {
+     "f_index.01": 104,
+     "f_index.02": 15,
+     "f_index.03": 80,
+     "f_middle.01": 66,
+     "f_middle.02": 49,
+     "f_middle.03": 117,
+     "f_ring.01": 27,
+     "f_ring.02": 47,
+     "f_ring.03": 131,
+     "f_pinky.01": 12,
+     "f_pinky.02": 55,
+     "f_pinky.03": 96,
+     "thumb.01": 126,
+     "thumb.02": 98,
+     "thumb.03": 105
+    },
+    "mcp_espacamento_mm": [
+     21.8,
+     18.2,
+     16.3
+    ],
+    "abducao_adjacente_deg": [
+     2.0,
+     1.7,
+     4.5
+    ],
+    "thenar_z_alto": {
+     "verts": 912,
+     "espessura_y_mm": 93.3
+    },
+    "hipotenar_z_baixo": {
+     "verts": 127,
+     "espessura_y_mm": 36.2
+    }
+   },
+   "diag_R": {
+    "dedos": {
+     "f_index": {
+      "verts_w035": 222,
+      "comprimento_along_mm": [
+       -24.7,
+       51.4
+      ],
+      "osso_01_02_mm": 37.9,
+      "osso_02_03_mm": 21.0,
+      "centroide_menos_osso_mm": [
+       [
+        -10.7,
+        -16.7,
+        16.2
+       ],
+       [
+        7.0,
+        -0.1,
+        17.6
+       ],
+       [
+        10.5,
+        0.1,
+        21.7
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 49,
+        "largura_z_mm": 16.4,
+        "espessura_y_mm": 13.4
+       },
+       "20-40": {
+        "n": 63,
+        "largura_z_mm": 13.2,
+        "espessura_y_mm": 11.7
+       },
+       "40-70": {
+        "n": 27,
+        "largura_z_mm": 12.4,
+        "espessura_y_mm": 9.1
+       }
+      }
+     },
+     "f_middle": {
+      "verts_w035": 275,
+      "comprimento_along_mm": [
+       -26.6,
+       58.8
+      ],
+      "osso_01_02_mm": 45.1,
+      "osso_02_03_mm": 18.9,
+      "centroide_menos_osso_mm": [
+       [
+        -2.7,
+        -22.1,
+        22.6
+       ],
+       [
+        15.9,
+        -3.5,
+        22.6
+       ],
+       [
+        18.6,
+        -3.3,
+        26.0
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 59,
+        "largura_z_mm": 21.9,
+        "espessura_y_mm": 15.0
+       },
+       "20-40": {
+        "n": 79,
+        "largura_z_mm": 21.1,
+        "espessura_y_mm": 14.2
+       },
+       "40-70": {
+        "n": 54,
+        "largura_z_mm": 17.7,
+        "espessura_y_mm": 11.9
+       }
+      }
+     },
+     "f_ring": {
+      "verts_w035": 248,
+      "comprimento_along_mm": [
+       -14.4,
+       56.6
+      ],
+      "osso_01_02_mm": 45.4,
+      "osso_02_03_mm": 17.9,
+      "centroide_menos_osso_mm": [
+       [
+        7.5,
+        -25.2,
+        21.1
+       ],
+       [
+        23.6,
+        -8.2,
+        23.4
+       ],
+       [
+        30.1,
+        -5.4,
+        24.6
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 66,
+        "largura_z_mm": 19.9,
+        "espessura_y_mm": 15.0
+       },
+       "20-40": {
+        "n": 95,
+        "largura_z_mm": 18.3,
+        "espessura_y_mm": 13.8
+       },
+       "40-70": {
+        "n": 42,
+        "largura_z_mm": 14.7,
+        "espessura_y_mm": 11.0
+       }
+      }
+     },
+     "f_pinky": {
+      "verts_w035": 215,
+      "comprimento_along_mm": [
+       -6.3,
+       46.3
+      ],
+      "osso_01_02_mm": 33.4,
+      "osso_02_03_mm": 14.8,
+      "centroide_menos_osso_mm": [
+       [
+        16.0,
+        -23.2,
+        20.0
+       ],
+       [
+        26.1,
+        -12.2,
+        21.5
+       ],
+       [
+        32.9,
+        -8.3,
+        20.9
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 90,
+        "largura_z_mm": 18.2,
+        "espessura_y_mm": 13.2
+       },
+       "20-40": {
+        "n": 76,
+        "largura_z_mm": 16.9,
+        "espessura_y_mm": 11.9
+       },
+       "40-70": {
+        "n": 14,
+        "largura_z_mm": 10.8,
+        "espessura_y_mm": 7.9
+       }
+      }
+     },
+     "thumb": {
+      "verts_w035": 408,
+      "comprimento_along_mm": [
+       -30.0,
+       47.6
+      ],
+      "osso_01_02_mm": 63.7,
+      "osso_02_03_mm": 23.1,
+      "centroide_menos_osso_mm": [
+       [
+        -34.1,
+        -35.6,
+        25.5
+       ],
+       [
+        2.2,
+        -6.0,
+        5.6
+       ],
+       [
+        10.6,
+        -1.0,
+        8.5
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 107,
+        "largura_z_mm": 16.2,
+        "espessura_y_mm": 16.9
+       },
+       "20-40": {
+        "n": 101,
+        "largura_z_mm": 21.9,
+        "espessura_y_mm": 16.0
+       },
+       "40-70": {
+        "n": 20,
+        "largura_z_mm": 10.3,
+        "espessura_y_mm": 11.1
+       }
+      }
+     }
+    },
+    "palma": {
+     "verts_w035": 936,
+     "bbox_mm": [
+      67.5,
+      83.3,
+      60.9
+     ],
+     "hand_bone_mm": [
+      -476.3,
+      1183.1,
+      6.2
+     ],
+     "mcp_medio_mm": [
+      -537.5,
+      1141.1,
+      3.0
+     ],
+     "palma_hand_a_mcp_mm": 74.3
+    },
+    "arestas_mao": {
+     "n": 5791,
+     "med": 4.2,
+     "p90": 6.3,
+     "p99": 8.0,
+     "max": 11.1,
+     "gt8": 58,
+     "gt12": 0
+    },
+    "verts_dom_por_junta": {
+     "f_index.01": 102,
+     "f_index.02": 19,
+     "f_index.03": 85,
+     "f_middle.01": 65,
+     "f_middle.02": 39,
+     "f_middle.03": 128,
+     "f_ring.01": 29,
+     "f_ring.02": 54,
+     "f_ring.03": 123,
+     "f_pinky.01": 30,
+     "f_pinky.02": 57,
+     "f_pinky.03": 97,
+     "thumb.01": 259,
+     "thumb.02": 41,
+     "thumb.03": 78
+    },
+    "mcp_espacamento_mm": [
+     21.8,
+     18.2,
+     16.3
+    ],
+    "abducao_adjacente_deg": [
+     2.0,
+     1.7,
+     4.5
+    ],
+    "thenar_z_alto": {
+     "verts": 69,
+     "espessura_y_mm": 29.1
+    },
+    "hipotenar_z_baixo": {
+     "verts": 700,
+     "espessura_y_mm": 83.3
+    }
+   },
+   "verts": 14248,
+   "tris": 28368,
+   "base_forma": "formaA",
+   "restore": {
+    "alpha": 1.0,
+    "verts_feather_gt0": 1171,
+    "verts_peso_gt01": 428,
+    "massa_movida_max": 0.129
+   },
+   "disp_pos_max_m_vs_forma": 0.0,
+   "H16_disp": 0
+  },
+  "thumbB": {
+   "auditoria": {
+    "base": {
+     "metric": [
+      1.605,
+      1.157,
+      2,
+      0
+     ],
+     "punho_palma": [
+      1.605,
+      1.191,
+      3,
+      0
+     ],
+     "banda_t": [
+      1.605,
+      1.202,
+      3,
+      0
+     ]
+    },
+    "amazon": {
+     "metric": [
+      1.656,
+      1.315,
+      17,
+      0
+     ],
+     "punho_palma": [
+      1.656,
+      1.365,
+      25,
+      0
+     ],
+     "banda_t": [
+      1.656,
+      1.383,
+      25,
+      0
+     ]
+    },
+    "ass": {
+     "metric": [
+      1.701,
+      1.259,
+      24,
+      1
+     ],
+     "punho_palma": [
+      1.723,
+      1.419,
+      64,
+      2
+     ],
+     "banda_t": [
+      1.723,
+      1.447,
+      64,
+      2
+     ]
+    },
+    "blow": {
+     "metric": [
+      1.623,
+      1.36,
+      7,
+      0
+     ],
+     "punho_palma": [
+      1.638,
+      1.407,
+      25,
+      0
+     ],
+     "banda_t": [
+      1.638,
+      1.416,
+      25,
+      0
+     ]
+    },
+    "boner": {
+     "metric": [
+      1.487,
+      1.201,
+      0,
+      0
+     ],
+     "punho_palma": [
+      1.507,
+      1.21,
+      1,
+      0
+     ],
+     "banda_t": [
+      1.507,
+      1.22,
+      1,
+      0
+     ]
+    },
+    "cum": {
+     "metric": [
+      1.398,
+      1.228,
+      0,
+      0
+     ],
+     "punho_palma": [
+      1.517,
+      1.246,
+      1,
+      0
+     ],
+     "banda_t": [
+      1.517,
+      1.253,
+      1,
+      0
+     ]
+    },
+    "ride": {
+     "metric": [
+      1.433,
+      1.296,
+      0,
+      0
+     ],
+     "punho_palma": [
+      1.545,
+      1.273,
+      1,
+      0
+     ],
+     "banda_t": [
+      1.545,
+      1.302,
+      1,
+      0
+     ]
+    },
+    "titjob": {
+     "metric": [
+      1.567,
+      1.262,
+      3,
+      0
+     ],
+     "punho_palma": [
+      1.586,
+      1.186,
+      2,
+      0
+     ],
+     "banda_t": [
+      1.586,
+      1.256,
+      3,
+      0
+     ]
+    },
+    "bracos20AY": {
+     "metric": [
+      1.802,
+      1.602,
+      885,
+      12
+     ],
+     "punho_palma": [
+      1.915,
+      1.692,
+      820,
+      101
+     ],
+     "banda_t": [
+      1.915,
+      1.703,
+      933,
+      106
+     ]
+    },
+    "bracos20AZ": {
+     "metric": [
+      1.977,
+      1.609,
+      906,
+      20
+     ],
+     "punho_palma": [
+      1.977,
+      1.699,
+      847,
+      111
+     ],
+     "banda_t": [
+      1.977,
+      1.708,
+      960,
+      116
+     ]
+    },
+    "bracos20BA": {
+     "metric": [
+      2.044,
+      1.609,
+      910,
+      23
+     ],
+     "punho_palma": [
+      2.044,
+      1.703,
+      862,
+      118
+     ],
+     "banda_t": [
+      2.044,
+      1.716,
+      975,
+      123
+     ]
+    },
+    "bracos20BB": {
+     "metric": [
+      1.794,
+      1.601,
+      877,
+      12
+     ],
+     "punho_palma": [
+      1.915,
+      1.694,
+      800,
+      93
+     ],
+     "banda_t": [
+      1.915,
+      1.7,
+      913,
+      98
+     ]
+    },
+    "bracos20BC": {
+     "metric": [
+      1.954,
+      1.607,
+      901,
+      18
+     ],
+     "punho_palma": [
+      1.954,
+      1.702,
+      843,
+      115
+     ],
+     "banda_t": [
+      1.954,
+      1.71,
+      956,
+      120
+     ]
+    },
+    "bracos20BD": {
+     "metric": [
+      2.023,
+      1.608,
+      910,
+      22
+     ],
+     "punho_palma": [
+      2.023,
+      1.706,
+      861,
+      121
+     ],
+     "banda_t": [
+      2.023,
+      1.717,
+      974,
+      126
+     ]
+    },
+    "titjob_empilhaY": {
+     "metric": [
+      1.546,
+      1.17,
+      6,
+      0
+     ],
+     "punho_palma": [
+      1.558,
+      1.154,
+      3,
+      0
+     ],
+     "banda_t": [
+      1.558,
+      1.24,
+      3,
+      0
+     ]
+    },
+    "titjob_rollX15": {
+     "metric": [
+      1.646,
+      1.198,
+      10,
+      0
+     ],
+     "punho_palma": [
+      1.627,
+      1.182,
+      6,
+      0
+     ],
+     "banda_t": [
+      1.627,
+      1.28,
+      8,
+      0
+     ]
+    },
+    "titjob_rollXm15": {
+     "metric": [
+      1.46,
+      1.114,
+      0,
+      0
+     ],
+     "punho_palma": [
+      1.471,
+      1.097,
+      0,
+      0
+     ],
+     "banda_t": [
+      1.471,
+      1.172,
+      0,
+      0
+     ]
+    },
+    "titjob_rollZ15": {
+     "metric": [
+      1.584,
+      1.155,
+      6,
+      0
+     ],
+     "punho_palma": [
+      1.556,
+      1.129,
+      2,
+      0
+     ],
+     "banda_t": [
+      1.556,
+      1.212,
+      2,
+      0
+     ]
+    },
+    "titjob_cascataA": {
+     "metric": [
+      1.546,
+      1.164,
+      6,
+      0
+     ],
+     "punho_palma": [
+      1.558,
+      1.139,
+      2,
+      0
+     ],
+     "banda_t": [
+      1.558,
+      1.235,
+      2,
+      0
+     ]
+    },
+    "titjob_cascataB": {
+     "metric": [
+      1.96,
+      1.217,
+      18,
+      5
+     ],
+     "punho_palma": [
+      1.608,
+      1.161,
+      3,
+      0
+     ],
+     "banda_t": [
+      1.608,
+      1.271,
+      11,
+      0
+     ]
+    }
+   },
+   "gate": {
+    "metric": {
+     "pior": 1.701,
+     "pose": "ass",
+     "n_le17": 7,
+     "por_pose": {
+      "base": 1.605,
+      "amazon": 1.656,
+      "ass": 1.701,
+      "blow": 1.623,
+      "boner": 1.487,
+      "cum": 1.398,
+      "ride": 1.433,
+      "titjob": 1.567
+     }
+    },
+    "punho_palma": {
+     "pior": 1.723,
+     "pose": "ass",
+     "n_le17": 7,
+     "por_pose": {
+      "base": 1.605,
+      "amazon": 1.656,
+      "ass": 1.723,
+      "blow": 1.638,
+      "boner": 1.507,
+      "cum": 1.517,
+      "ride": 1.545,
+      "titjob": 1.586
+     }
+    },
+    "banda_t": {
+     "pior": 1.723,
+     "pose": "ass",
+     "n_le17": 7,
+     "por_pose": {
+      "base": 1.605,
+      "amazon": 1.656,
+      "ass": 1.723,
+      "blow": 1.638,
+      "boner": 1.507,
+      "cum": 1.517,
+      "ride": 1.545,
+      "titjob": 1.586
+     }
+    }
+   },
+   "wdisc": {
+    "edges": 7913,
+    "med": 0.081,
+    "p90": 0.182,
+    "p99": 0.366,
+    "max": 1.112
+   },
+   "band": {
+    "edges": 7913,
+    "len_med": 4.36,
+    "len_p90": 8.23,
+    "len_max": 15.02,
+    "n_gt12mm": 17,
+    "n_gt16mm": 0,
+    "fold_n": 207,
+    "fold_len_total_mm": 886.8,
+    "fold_len_max": 9.03
+   },
+   "saddle": {
+    "verts": 863,
+    "rest": {
+     "edges": 2306,
+     "len_med": 3.93,
+     "len_p90": 6.15,
+     "len_max": 13.9,
+     "n_gt12mm": 4,
+     "n_gt16mm": 0,
+     "fold_n": 65,
+     "fold_len_total_mm": 268.0,
+     "fold_len_max": 9.03
+    },
+    "titjob_cascataA": {
+     "dih_med": 12.0,
+     "dih_p90": 58.5,
+     "dih_p99": 172.1,
+     "fold_n": 89,
+     "fold_len_mm": 284.3
+    },
+    "base": {
+     "dih_med": 10.3,
+     "dih_p90": 48.2,
+     "dih_p99": 166.6,
+     "fold_n": 68,
+     "fold_len_mm": 255.1
+    },
+    "bracos20AY": {
+     "dih_med": 10.5,
+     "dih_p90": 54.8,
+     "dih_p99": 168.7,
+     "fold_n": 80,
+     "fold_len_mm": 419.5
+    },
+    "wdisc_local": {
+     "edges": 2306,
+     "med": 0.068,
+     "p90": 0.14,
+     "p99": 0.278,
+     "max": 0.464
+    }
+   },
+   "area_dedos": {
+    "tris": 4456,
+    "area_cm2": 294.12
+   },
+   "thumb_dom": {
+    "thumb.01.L": 128,
+    "thumb.02.L": 100,
+    "thumb.03.L": 100,
+    "thumb.01.R": 258,
+    "thumb.02.R": 41,
+    "thumb.03.R": 78
+   },
+   "diag_L": {
+    "dedos": {
+     "f_index": {
+      "verts_w035": 210,
+      "comprimento_along_mm": [
+       -26.7,
+       49.8
+      ],
+      "osso_01_02_mm": 37.9,
+      "osso_02_03_mm": 21.0,
+      "centroide_menos_osso_mm": [
+       [
+        13.4,
+        -18.8,
+        16.9
+       ],
+       [
+        -6.5,
+        -1.2,
+        17.2
+       ],
+       [
+        -9.1,
+        -2.1,
+        20.8
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 42,
+        "largura_z_mm": 16.2,
+        "espessura_y_mm": 13.5
+       },
+       "20-40": {
+        "n": 60,
+        "largura_z_mm": 13.7,
+        "espessura_y_mm": 11.4
+       },
+       "40-70": {
+        "n": 24,
+        "largura_z_mm": 13.2,
+        "espessura_y_mm": 9.4
+       }
+      }
+     },
+     "f_middle": {
+      "verts_w035": 270,
+      "comprimento_along_mm": [
+       -26.6,
+       60.9
+      ],
+      "osso_01_02_mm": 45.1,
+      "osso_02_03_mm": 18.9,
+      "centroide_menos_osso_mm": [
+       [
+        2.7,
+        -22.4,
+        22.4
+       ],
+       [
+        -14.4,
+        -5.3,
+        24.3
+       ],
+       [
+        -18.4,
+        -3.4,
+        25.8
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 59,
+        "largura_z_mm": 22.8,
+        "espessura_y_mm": 15.3
+       },
+       "20-40": {
+        "n": 81,
+        "largura_z_mm": 21.8,
+        "espessura_y_mm": 14.4
+       },
+       "40-70": {
+        "n": 55,
+        "largura_z_mm": 17.6,
+        "espessura_y_mm": 11.5
+       }
+      }
+     },
+     "f_ring": {
+      "verts_w035": 250,
+      "comprimento_along_mm": [
+       -13.9,
+       58.0
+      ],
+      "osso_01_02_mm": 45.4,
+      "osso_02_03_mm": 17.9,
+      "centroide_menos_osso_mm": [
+       [
+        -9.0,
+        -24.8,
+        21.3
+       ],
+       [
+        -23.3,
+        -7.6,
+        24.9
+       ],
+       [
+        -31.6,
+        -3.4,
+        25.2
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 71,
+        "largura_z_mm": 21.2,
+        "espessura_y_mm": 16.3
+       },
+       "20-40": {
+        "n": 101,
+        "largura_z_mm": 19.1,
+        "espessura_y_mm": 14.6
+       },
+       "40-70": {
+        "n": 38,
+        "largura_z_mm": 14.4,
+        "espessura_y_mm": 11.8
+       }
+      }
+     },
+     "f_pinky": {
+      "verts_w035": 245,
+      "comprimento_along_mm": [
+       -7.6,
+       49.8
+      ],
+      "osso_01_02_mm": 33.4,
+      "osso_02_03_mm": 14.8,
+      "centroide_menos_osso_mm": [
+       [
+        -22.4,
+        -19.2,
+        23.1
+       ],
+       [
+        -28.0,
+        -10.2,
+        22.6
+       ],
+       [
+        -34.5,
+        -6.3,
+        22.9
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 91,
+        "largura_z_mm": 21.6,
+        "espessura_y_mm": 14.4
+       },
+       "20-40": {
+        "n": 91,
+        "largura_z_mm": 19.3,
+        "espessura_y_mm": 13.7
+       },
+       "40-70": {
+        "n": 22,
+        "largura_z_mm": 13.7,
+        "espessura_y_mm": 10.0
+       }
+      }
+     },
+     "thumb": {
+      "verts_w035": 344,
+      "comprimento_along_mm": [
+       -20.9,
+       48.9
+      ],
+      "osso_01_02_mm": 63.7,
+      "osso_02_03_mm": 23.1,
+      "centroide_menos_osso_mm": [
+       [
+        32.5,
+        -30.4,
+        23.9
+       ],
+       [
+        -1.1,
+        -3.7,
+        3.6
+       ],
+       [
+        -9.2,
+        0.6,
+        6.2
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 92,
+        "largura_z_mm": 18.1,
+        "espessura_y_mm": 18.0
+       },
+       "20-40": {
+        "n": 104,
+        "largura_z_mm": 20.4,
+        "espessura_y_mm": 15.3
+       },
+       "40-70": {
+        "n": 27,
+        "largura_z_mm": 14.1,
+        "espessura_y_mm": 10.6
+       }
+      }
+     }
+    },
+    "palma": {
+     "verts_w035": 1236,
+     "bbox_mm": [
+      73.0,
+      99.7,
+      68.8
+     ],
+     "hand_bone_mm": [
+      476.3,
+      1183.1,
+      6.2
+     ],
+     "mcp_medio_mm": [
+      537.5,
+      1141.1,
+      3.0
+     ],
+     "palma_hand_a_mcp_mm": 74.3
+    },
+    "arestas_mao": {
+     "n": 6615,
+     "med": 4.3,
+     "p90": 6.6,
+     "p99": 9.0,
+     "max": 15.0,
+     "gt8": 158,
+     "gt12": 13
+    },
+    "verts_dom_por_junta": {
+     "f_index.01": 99,
+     "f_index.02": 19,
+     "f_index.03": 81,
+     "f_middle.01": 65,
+     "f_middle.02": 49,
+     "f_middle.03": 117,
+     "f_ring.01": 29,
+     "f_ring.02": 45,
+     "f_ring.03": 130,
+     "f_pinky.01": 20,
+     "f_pinky.02": 53,
+     "f_pinky.03": 96,
+     "thumb.01": 128,
+     "thumb.02": 100,
+     "thumb.03": 100
+    },
+    "mcp_espacamento_mm": [
+     21.8,
+     18.2,
+     16.3
+    ],
+    "abducao_adjacente_deg": [
+     2.0,
+     1.7,
+     4.5
+    ],
+    "thenar_z_alto": {
+     "verts": 895,
+     "espessura_y_mm": 94.1
+    },
+    "hipotenar_z_baixo": {
+     "verts": 138,
+     "espessura_y_mm": 37.4
+    }
+   },
+   "diag_R": {
+    "dedos": {
+     "f_index": {
+      "verts_w035": 222,
+      "comprimento_along_mm": [
+       -24.9,
+       52.5
+      ],
+      "osso_01_02_mm": 37.9,
+      "osso_02_03_mm": 21.0,
+      "centroide_menos_osso_mm": [
+       [
+        -10.8,
+        -16.6,
+        16.4
+       ],
+       [
+        7.0,
+        -0.5,
+        17.4
+       ],
+       [
+        10.3,
+        -0.7,
+        21.2
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 48,
+        "largura_z_mm": 17.0,
+        "espessura_y_mm": 13.7
+       },
+       "20-40": {
+        "n": 61,
+        "largura_z_mm": 13.5,
+        "espessura_y_mm": 11.8
+       },
+       "40-70": {
+        "n": 31,
+        "largura_z_mm": 12.7,
+        "espessura_y_mm": 9.6
+       }
+      }
+     },
+     "f_middle": {
+      "verts_w035": 274,
+      "comprimento_along_mm": [
+       -26.3,
+       56.7
+      ],
+      "osso_01_02_mm": 45.1,
+      "osso_02_03_mm": 18.9,
+      "centroide_menos_osso_mm": [
+       [
+        -2.5,
+        -21.8,
+        22.6
+       ],
+       [
+        16.2,
+        -3.1,
+        22.5
+       ],
+       [
+        19.6,
+        -2.2,
+        25.9
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 59,
+        "largura_z_mm": 22.5,
+        "espessura_y_mm": 15.6
+       },
+       "20-40": {
+        "n": 80,
+        "largura_z_mm": 21.6,
+        "espessura_y_mm": 14.5
+       },
+       "40-70": {
+        "n": 53,
+        "largura_z_mm": 17.9,
+        "espessura_y_mm": 12.1
+       }
+      }
+     },
+     "f_ring": {
+      "verts_w035": 249,
+      "comprimento_along_mm": [
+       -14.0,
+       54.8
+      ],
+      "osso_01_02_mm": 45.4,
+      "osso_02_03_mm": 17.9,
+      "centroide_menos_osso_mm": [
+       [
+        8.1,
+        -24.9,
+        20.6
+       ],
+       [
+        24.2,
+        -7.4,
+        23.6
+       ],
+       [
+        31.3,
+        -3.4,
+        25.1
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 71,
+        "largura_z_mm": 20.6,
+        "espessura_y_mm": 16.6
+       },
+       "20-40": {
+        "n": 100,
+        "largura_z_mm": 18.7,
+        "espessura_y_mm": 14.7
+       },
+       "40-70": {
+        "n": 33,
+        "largura_z_mm": 14.1,
+        "espessura_y_mm": 10.9
+       }
+      }
+     },
+     "f_pinky": {
+      "verts_w035": 215,
+      "comprimento_along_mm": [
+       -6.0,
+       43.5
+      ],
+      "osso_01_02_mm": 33.4,
+      "osso_02_03_mm": 14.8,
+      "centroide_menos_osso_mm": [
+       [
+        16.3,
+        -23.5,
+        19.0
+       ],
+       [
+        27.1,
+        -11.4,
+        21.5
+       ],
+       [
+        34.2,
+        -6.5,
+        21.3
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 96,
+        "largura_z_mm": 18.8,
+        "espessura_y_mm": 14.5
+       },
+       "20-40": {
+        "n": 76,
+        "largura_z_mm": 16.7,
+        "espessura_y_mm": 13.0
+       },
+       "40-70": {
+        "n": 6,
+        "largura_z_mm": 7.5,
+        "espessura_y_mm": 8.5
+       }
+      }
+     },
+     "thumb": {
+      "verts_w035": 408,
+      "comprimento_along_mm": [
+       -28.8,
+       45.8
+      ],
+      "osso_01_02_mm": 63.7,
+      "osso_02_03_mm": 23.1,
+      "centroide_menos_osso_mm": [
+       [
+        -34.2,
+        -34.6,
+        25.0
+       ],
+       [
+        2.0,
+        -4.7,
+        4.5
+       ],
+       [
+        10.5,
+        0.9,
+        6.8
+       ]
+      ],
+      "fatias": {
+       "5-20": {
+        "n": 110,
+        "largura_z_mm": 16.9,
+        "espessura_y_mm": 17.2
+       },
+       "20-40": {
+        "n": 102,
+        "largura_z_mm": 22.2,
+        "espessura_y_mm": 16.1
+       },
+       "40-70": {
+        "n": 15,
+        "largura_z_mm": 9.1,
+        "espessura_y_mm": 9.5
+       }
+      }
+     }
+    },
+    "palma": {
+     "verts_w035": 935,
+     "bbox_mm": [
+      67.5,
+      84.0,
+      65.0
+     ],
+     "hand_bone_mm": [
+      -476.3,
+      1183.1,
+      6.2
+     ],
+     "mcp_medio_mm": [
+      -537.5,
+      1141.1,
+      3.0
+     ],
+     "palma_hand_a_mcp_mm": 74.3
+    },
+    "arestas_mao": {
+     "n": 5791,
+     "med": 4.3,
+     "p90": 6.4,
+     "p99": 8.1,
+     "max": 11.4,
+     "gt8": 72,
+     "gt12": 0
+    },
+    "verts_dom_por_junta": {
+     "f_index.01": 100,
+     "f_index.02": 22,
+     "f_index.03": 84,
+     "f_middle.01": 64,
+     "f_middle.02": 39,
+     "f_middle.03": 128,
+     "f_ring.01": 31,
+     "f_ring.02": 51,
+     "f_ring.03": 124,
+     "f_pinky.01": 28,
+     "f_pinky.02": 57,
+     "f_pinky.03": 98,
+     "thumb.01": 258,
+     "thumb.02": 41,
+     "thumb.03": 78
+    },
+    "mcp_espacamento_mm": [
+     21.8,
+     18.2,
+     16.3
+    ],
+    "abducao_adjacente_deg": [
+     2.0,
+     1.7,
+     4.5
+    ],
+    "thenar_z_alto": {
+     "verts": 85,
+     "espessura_y_mm": 30.5
+    },
+    "hipotenar_z_baixo": {
+     "verts": 692,
+     "espessura_y_mm": 84.0
+    }
+   },
+   "verts": 14248,
+   "tris": 28368,
+   "base_forma": "formaB",
+   "restore": {
+    "alpha": 1.0,
+    "verts_feather_gt0": 1171,
+    "verts_peso_gt01": 439,
+    "massa_movida_max": 0.121
+   },
+   "disp_pos_max_m_vs_forma": 0.0,
+   "H16_disp": 0
+  }
+ }
+}
