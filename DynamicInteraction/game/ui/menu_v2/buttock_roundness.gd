@@ -88,6 +88,22 @@ const BONES_THIGH := ["DEF-thigh.L", "DEF-thigh.R"]
 const PANTIES_COVERED_POSES := ["base"]
 const MORPH_ROLES := ["body_011", "dress_001", "panties_001"]
 
+## Transicao coxa/cintura (nadegas6-base, 2026-12-15): campo
+## complementar mascarado na casca posterior de repouso. O morph A/B
+## nao toca abaixo do centro (mid->0 em y_bot, upper=0) nem acima de
+## y_top (topfade): dobra/coxa em painel reto e cintura pinçada
+## ficavam intactos. Termos: encher cintura (x fora + z tras),
+## afunilar painel externo da coxa (x dentro crescente p/ baixo),
+## preencher o corte sob a dobra (z tras, pico y~0,88) e arredondar
+## a coroa baixa. So base/boner/amazon; ass/ride/cum/blow = 0.
+const TRANSITION_WEIGHT := {
+	"base": 1.0,
+	"amazon": 0.8,
+	"boner": 0.6,
+}
+## Dose da variante (1.0 = v1; v2 = 1.5 cintura/coxa).
+const TRANS_DOSE := 1.0  # v2: doses nos termos
+
 const POSE_WEIGHT := {
 	"base": 0.2,
 	"ass": 0.0,
@@ -126,7 +142,7 @@ static func apply_to_model(model: Node3D, pose_id: String, weight_override: floa
 				break
 		if not hit:
 			continue
-		moved += _morph_mesh(mi, weight)
+		moved += _morph_mesh(mi, weight, float(TRANSITION_WEIGHT.get(pose_id, 0.0)))
 	print("[ButtockRoundness] pose %s peso %.2f: %d vertices deslocados" % [pose_id, weight, moved])
 	return moved
 
@@ -134,7 +150,7 @@ static func apply_to_model(model: Node3D, pose_id: String, weight_override: floa
 ## Desloca os vertices de UMA malha (duplicada; o recurso do GLB nunca
 ## e modificado). Usa ARRAY_BONES/ARRAY_WEIGHTS da propria malha e os
 ## nomes de junta do Skin para achar pelve/coxa.
-static func _morph_mesh(mi: MeshInstance3D, weight: float) -> int:
+static func _morph_mesh(mi: MeshInstance3D, weight: float, trans_weight: float = 0.0) -> int:
 	var skin: Skin = mi.skin
 	if skin == null:
 		push_warning("[ButtockRoundness] %s sem Skin, sem morph." % mi.name)
@@ -177,6 +193,7 @@ static func _morph_mesh(mi: MeshInstance3D, weight: float) -> int:
 		if arrays.is_empty():
 			continue
 		var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var verts_normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
 		var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
 		var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
 		var has_skinning := not bones.is_empty() and not weights.is_empty()
@@ -194,7 +211,7 @@ static func _morph_mesh(mi: MeshInstance3D, weight: float) -> int:
 					if j in thigh_joints:
 						w_thigh = maxf(w_thigh, w)
 			var infl := smoothstep(0.05, 0.5, maxf(w_pelvis, w_thigh))
-			if infl <= 0.0:
+			if infl <= 0.0 and trans_weight <= 0.0:
 				continue
 			var p: Vector3 = verts[vi]
 			var side: Dictionary = SIDE_L if p.x < XC else SIDE_R
@@ -215,9 +232,13 @@ static func _morph_mesh(mi: MeshInstance3D, weight: float) -> int:
 			var raw_a := Vector3(0.3 * sgn * w_a, w_a, 0.0)
 			var raw_b := Vector3(0.3 * sgn * w_b, 0.0, -w_b)
 			var off: Vector3 = weight * UNIT_MAX_MM * (raw_a / A_RAW_MAX + raw_b / B_RAW_MAX)
+			if trans_weight > 0.0:
+				var toff := _transition_off(p, verts_normals[vi], infl, trans_weight)
+				off += toff
 			if off.length_squared() > 0.0:
 				verts[vi] = p + off
 				moved += 1
+		# V3: normais ORIGINAIS (recalcular facetou/manchou na v2).
 		arrays[Mesh.ARRAY_VERTEX] = verts
 		new_mesh.add_surface_from_arrays(mesh.surface_get_primitive_type(s), arrays, mesh.surface_get_blend_shape_arrays(s))
 		var ns := new_mesh.get_surface_count() - 1
@@ -227,3 +248,52 @@ static func _morph_mesh(mi: MeshInstance3D, weight: float) -> int:
 			new_mesh.surface_set_name(ns, nm)
 	mi.mesh = new_mesh
 	return moved
+
+
+## Campo de transicao (repouso, casca posterior nz<-0,15, |x|<0,20).
+## infl = influencia pelve/coxa; cintura usa mascara propria (spine).
+static func _transition_off(p: Vector3, n: Vector3, infl: float, tw: float) -> Vector3:
+	# V2: mascara por POSICAO (metade posterior z<0,06), nao por
+	# normal: os verts da silhueta lateral (painel/cintura) tem
+	# nz~0 e a mascara v1 os excluía — imagem nao mudava.
+	if p.z >= 0.06 or absf(p.x) >= 0.20 or p.y < 0.62 or p.y > 1.32:
+		return Vector3.ZERO
+	var ax := absf(p.x)
+	var sgn := signf(p.x) if ax > 0.0005 else 0.0
+	var shell := 1.0 - smoothstep(-0.02, 0.06, p.z)
+	var d := Vector3.ZERO
+	# Cintura: encher o pinçamento acima do quadril (y 1,08-1,28),
+	# pico 1,17, banda lateral |x| 0,04-0,17. Fora + tras.
+	var waist := smoothstep(1.06, 1.13, p.y) * (1.0 - smoothstep(1.22, 1.30, p.y)) \
+		* smoothstep(0.03, 0.08, ax) * (1.0 - smoothstep(0.14, 0.19, ax))
+	d.x += sgn * 0.024 * waist
+	d.z += -0.009 * waist
+	# Topo do quadril: recolher levemente o canto externo da
+	# prateleira (y~1,04, |x|~0,17) p/ a silhueta virar arco.
+	var shelf := exp(-pow((p.y - 1.04) / 0.045, 2.0)) \
+		* smoothstep(0.12, 0.17, ax)
+	d.x += -sgn * 0.012 * shelf
+	# Dobra: preencher o corte sob a nadega (z tras), pico y 0,88,
+	# centro de cada bochecha |x|~0,09; some no sulco e na lateral.
+	var fold := exp(-pow((p.y - 0.88) / 0.055, 2.0)) \
+		* exp(-pow((ax - 0.09) / 0.055, 2.0))
+	d.z += -0.020 * fold
+	d.y += -0.010 * fold
+	# Coroa baixa: volume posterior y 0,94-1,02 (boner achatado).
+	var lowcrown := exp(-pow((p.y - 0.97) / 0.05, 2.0)) \
+		* exp(-pow((ax - 0.09) / 0.06, 2.0))
+	d.z += -0.010 * lowcrown
+	# Painel da coxa: afunilar o externo reto (x dentro), crescente
+	# de y 0,92 ate 0,70, so banda lateral |x|>0,10.
+	var panel := (1.0 - smoothstep(0.70, 0.92, p.y)) \
+		* smoothstep(0.10, 0.15, ax) * smoothstep(0.58, 0.68, p.y)
+	d.x += -sgn * 0.016 * panel
+	# Coxa posterior media: arredondar (z tras leve) y 0,72-0,86.
+	var thigh := exp(-pow((p.y - 0.79) / 0.06, 2.0)) \
+		* exp(-pow((ax - 0.08) / 0.06, 2.0))
+	d.z += -0.010 * thigh
+	var mask := shell * tw * TRANS_DOSE
+	# Cintura nao depende de infl (spine); resto exige pelve/coxa.
+	return d * mask * clampf(maxf(infl, waist), 0.0, 1.0)
+
+
