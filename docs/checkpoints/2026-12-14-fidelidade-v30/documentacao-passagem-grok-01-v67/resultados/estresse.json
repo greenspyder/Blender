@@ -1,0 +1,10 @@
+{
+ "ok": false,
+ "conferidos": 22416,
+ "bad": 2,
+ "miss": 0,
+ "divergencias": [
+  "BAD nadegas-domo-entradas-v44/checkpoint.json",
+  "BAD boca-blow-v31/checkpoint.json"
+ ]
+}

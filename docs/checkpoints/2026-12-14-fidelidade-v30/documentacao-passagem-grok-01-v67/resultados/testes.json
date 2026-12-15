@@ -1,0 +1,11 @@
+{
+ "ok": true,
+ "checks": {
+  "regra_linha_unica_doc": true,
+  "regra_indice": true,
+  "q1_q36": true,
+  "temas": true,
+  "hashes_integrais_indice": 22444,
+  "sem_prefixo_como_hash": true
+ }
+}

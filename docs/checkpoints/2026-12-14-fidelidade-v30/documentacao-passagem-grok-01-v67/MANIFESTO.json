@@ -1,0 +1,49 @@
+{
+ "frente": "documentacao-passagem-grok-01-v67",
+ "arquivos": {
+  "BRIEF.json": {
+   "sha256": "7ab2e893fa86b3012a58b19bee599d14d9156d8cc9084c1b95d00145f3cf3fc1",
+   "bytes": 1627
+  },
+  "front.json": {
+   "sha256": "58bba8bb8ee73f2a990a7498165f0416e4b8ff837a2949a34dd35aaf07cdf656",
+   "bytes": 3290
+  },
+  "PASSAGEM_GROK_01.md": {
+   "sha256": "179eeefd044f5551f49742f766a9eae11b09a07e5359bbaab5acde3bf00dc5e8",
+   "bytes": 488751
+  },
+  "INDICE_PATHS_HASHES.md": {
+   "sha256": "343b6eda93c4c96b541f9033372c6801f828b39c11768ef586f6aa6570bc9a92",
+   "bytes": 3179503
+  },
+  "README.md": {
+   "sha256": "38e781af7be30d9f2681c26806465bf966a1905a93c307436376575793dcb577",
+   "bytes": 5064
+  },
+  "RELATORIO.md": {
+   "sha256": "1abf35f218d80bd78a5f8a845884065797dde6c82b834b3a09f622ee32c522b2",
+   "bytes": 7669
+  },
+  "out/fontes.json": {
+   "sha256": "0f89cc8ade7b48db03ad0b3bf0b2574307a51f56d2ed82f7d17472b0d189e20b",
+   "bytes": 3799033
+  },
+  "out/indice_coletado.md": {
+   "sha256": "022e8a9dccec5b1c812e74103d13cd961e064d05c0dc4822c21774a331585b7b",
+   "bytes": 3178857
+  },
+  "out/implementacao.md": {
+   "sha256": "5103633da271bf435d385519da3ac88d3d86fa22f1e35d245f0f206c76194d07",
+   "bytes": 3750
+  },
+  "resultados/testes.json": {
+   "sha256": "50a01041e7589e9e92325f2feec6c55af9806bce5e9e438e9f53fe76008158d4",
+   "bytes": 193
+  },
+  "resultados/estresse.json": {
+   "sha256": "dd890c84bfd589ea3ccd9c30f0f0ab96d4e5f465ad0c45693ec35e39a252becc",
+   "bytes": 174
+  }
+ }
+}
