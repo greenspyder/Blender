@@ -133,19 +133,19 @@ O still do posterior (Cycles, luz de cima da câmera) continua uma massa
 só no topo das nádegas. A fenda para antes da faixa de cima. Não houve
 bake nem export. Não há folha.
 
-## Folha afastada — posterior e três-quartos
+## Folha afastada — silhueta arredondada
 
-Oclusão alisada em quatro passes, sem o corte seco do casco. A fenda
-fica cheia até o topo da faixa e cai 14 cm na coxa; o volume da coroa
-não entra na perna. Enquadramento a 1,85 m, com a coxa no quadro.
+A saia vinha do empurrão lateral. A ponta do quadril agora entra
+(~16 mm) e a coroa fica atrás, fora da borda. A fenda e a queda na
+coxa continuam.
 
 [folha_base_posterior.png](folha_base_posterior.png). Luz do jogo.
 Esquerda o posterior, direita o três-quartos.
 
-Leitura: o serrilhado do topo sumiu. O degrau da coxa não aparece mais
-como prateleira. A fenda agora existe onde a faixa era plana (notch de
-~0 vai a ~39 no topo, vale ~165). Não é cratera. O que resta: ainda é
-um degradê macio no meio, não duas massas arredondadas separadas.
+Leitura: a ponta lateral sumiu. O contorno das duas massas é curva,
+não saia. A fenda continua. O que resta: uma linha horizontal ainda
+lê na transição da nádega com a coxa.
+
 
 
 
