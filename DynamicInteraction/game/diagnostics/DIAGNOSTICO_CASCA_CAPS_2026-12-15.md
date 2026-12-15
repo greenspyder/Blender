@@ -133,20 +133,21 @@ O still do posterior (Cycles, luz de cima da câmera) continua uma massa
 só no topo das nádegas. A fenda para antes da faixa de cima. Não houve
 bake nem export. Não há folha.
 
-## Folha — volume e profundidade
+## Folha — fechamento da base
 
-A prateleira da coxa é profundidade, não largura: as costas saltam de
--44 mm para -117 mm em 8 cm. A forma agora leva essa casca a uma curva
-(pico -140 mm, caindo até a coxa e a cintura), mais cheia na bochecha
-do que na fenda. A barriga só perde o excesso da frente. A largura
-continua na curva. 1512 verts, até 57 mm.
+Largura, profundidade e barriga na mesma malha de repouso. A ponta
+lateral entra na conta (o |x| máximo, não só as costas). O pico de
+largura cai de 226 mm para 182 mm. A barriga da frente vai de cerca
+de 110 mm para 75–86 mm. A fenda fica.
 
 [folha_base_posterior.png](folha_base_posterior.png). Luz do jogo.
 Posterior, três-quartos e perfil. Esquerda a anterior, direita agora.
 
-Leitura: o perfil arredonda um pouco. A ponta lateral continua. A linha
-horizontal na coxa continua. A barriga no perfil continua à frente.
-Não está resolvido.
+Leitura: no perfil a barriga recua e o quadril lê mais redondo; a
+linha da coxa enfraquece e não some. No posterior a ponta lateral
+continua, e a linha horizontal na coxa continua. A base não fecha.
+Sem flexão.
+
 
 
 
