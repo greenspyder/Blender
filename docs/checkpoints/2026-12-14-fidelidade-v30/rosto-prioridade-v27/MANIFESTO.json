@@ -1,0 +1,15 @@
+{
+ "folhas_sha256": {},
+ "arquivos_sha256": {
+  "BRIEF.json": "cd2c35c561e31da8cf15babc1d893b933dc45d1a422e5419fd39102ee33fe2d9",
+  "build.py": "5c196720a8be126637e97323d13f80db9666aec54316fb5267b6554360e1fcc5",
+  "front.json": "c677824b8e56568ec5b37be12bb07115f2b2ff02379ad476c353a2994e884d2a",
+  "make_manifesto.py": "74175d2f34c1bb6a39a879eba3397318cfcc823ebdfcf25b1b4db324a1ce6360",
+  "out/fontes.json": "a09cce8c9e0ec066391e3d2d97e9087e2b2d826d61f7d1df8a5361df0d2993b4",
+  "out/metricas.json": "9ef52fa84d473df25fc516884b9f9dc9d834e096c2d75ce857643f4e6b6a0b81",
+  "out/preflight.json": "f302261da875478491c286d4c685153d54d136b1825ad15001c1411c0096c144",
+  "out/receita_v27.json": "2386e9c6caf154e5cdeca9be1045bd1ba6550c1d3d09b8879c7d2310c444ed96",
+  "scripts/passo_fontes.py": "c0150a8d2c8cb71320dcfb38bfab988c2071b3ffa8cf0d460ec03437c1ed08bf"
+ },
+ "fora_do_manifesto": "checkpoint.json/eventos.jsonl/DONE/.lock (estado vivo); out/julgamento.md/RELATORIO.md (hash no relatorio); nenhuma folha (sem render novo, 0 folhas)"
+}

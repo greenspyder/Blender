@@ -1,0 +1,58 @@
+{
+ "fontes_sha256": {
+  "BRIEF.json": "cd2c35c561e31da8cf15babc1d893b933dc45d1a422e5419fd39102ee33fe2d9",
+  "v26/RELATORIO.md": "e9f2d62d56540d99006a6dda7a38d6c019c0a8ef53b364f6a6695484ae6b8242",
+  "v26/MANIFESTO.json": "96c972f101fea59266e8358ee87a5e92925482abbb5266ea45071d68977ffe26",
+  "v26/checkpoint.json": "00b0eb129af75c83321f66b46df134211d2fa98156c21258b60c1e2f8ba96a81",
+  "v26/DONE": "7bb16c240cd91a8190f07a17787f785f9cb1244a2eb37c50b2f975e1c64854e3",
+  "v26/build.py": "ee00fcde5fe53b87e80cafac4448e149fe97f4b9b1510b9709ba68c1ff12f517",
+  "v26/out/receita_v26.json": "f143be2c4bf090d7aa921804750715a321d926717b81d94e3ef6947902b1d2eb",
+  "v26/out/preflight.json": "716d4c8397fbee4dec84a598ace689135de6d15474c3447bfedc40259d9c1606",
+  "v26/out/fontes.json": "360c30964e171c2732af3a09d72797f497cde0ba0a93894bd670433101212c93",
+  "v26/out/metricas.json": "9c9a21fbe58415cab73ae370e59516b8aab117b8cb20a88f9dbd87b8cb811a3f",
+  "v26/out/julgamento.md": "7e28a178e23b5d6dc1f6aeb7afd6d9f214abe4960be2bca79a995ec2afca9163",
+  "v3/out/rosto_E_split.glb": "6e35fd80e57937910c4d8773fb3685b0f8cfcd707d6b930f82a9f393f1610531"
+ },
+ "coordenacao_por_hash": {
+  "cabelo-depois17": {
+   "pasta": "cabelo-depois17-2026-12-14",
+   "fechado_DONE": false,
+   "done_conteudo": null,
+   "checkpoint_sha256": "8f6c46ccd6d2ae72c3fcc7b39b67c3882bf9522a125b911791800265420452b0",
+   "done_igual_hash_checkpoint": false,
+   "manifesto": false,
+   "manifesto_sha256": null,
+   "folhas_proprias_sheets": [],
+   "glbs_no_manifesto": [],
+   "registro_arquivo": "out/fontes.json",
+   "registro_sha256": "bb2979af8d075a73f2c0eb551edd1284ed36dc356b6adbc54259424b535a721e",
+   "checkpoint_status": "running",
+   "checkpoint_current_step": "04_render"
+  },
+  "corpo-unificado-v11": {
+   "pasta": "corpo-unificado-v11-2026-12-14",
+   "fechado_DONE": false,
+   "done_conteudo": null,
+   "checkpoint_sha256": "7ea82e55c806455c913cc383762e4813d39c8ea95904ab07060064f24e564bc6",
+   "done_igual_hash_checkpoint": false,
+   "manifesto": false,
+   "manifesto_sha256": null,
+   "folhas_proprias_sheets": [],
+   "glbs_no_manifesto": [],
+   "registro_arquivo": "receita.json",
+   "registro_sha256": "5f18e83c06c7ed65ffb1ff3d78b8f03a9d292b3ccd7addf8d4e359079151c1a6",
+   "checkpoint_status": "running",
+   "checkpoint_current_step": "03_render"
+  }
+ },
+ "godot_processos_no_snapshot": 1,
+ "godot_pids_no_snapshot": [
+  {
+   "pid": 76804,
+   "exe": "/home/hatch/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64"
+  }
+ ],
+ "pacote_fechado_compativel": false,
+ "fila_godot_livre": false,
+ "nota": "snapshot unico: re-render so se cabelo-depois17 e corpo-unificado-v11 fecharem DONE contendo hash do checkpoint + manifesto conferivel + GLB unico de origem declarada + folha propria E fila Godot livre; faltando qualquer condicao: offline, nenhum Godot, sem avanco visual, sem reutilizar folha antiga como entrega nova, 0 folhas, nenhum GLB vivo empilhado/lido; re-render: rosto inteiro afastado legivel frontal/perfil/3-4 com contexto do tronco, sem roupa de verdade para julgamento (body_010 oculto somente excecao declarada/rotulada; hide normativo dress_001*+panties_001*, body_010* nunca normativo), V30 mesma pose/enquadramento ou sem equivalente direto declarado, render que nao mostra o rosto inteiro em angulo legivel nao conta; H16 disp0/olhos/cabelo intocados"
+}
