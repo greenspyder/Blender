@@ -56,3 +56,10 @@ Todo ajuste é no mesmo corpo/esqueleto que vai se mover, preso por direção e 
 
 ## Entrega esperada
 Prints novos sem roupa, afastados, parte para a câmera (trás, perfil e três-quartos onde couber), referência lado a lado na mesma pose, por frente corrigida — até o Lucas julgar o conjunto fiel e fechar o 0.1. Aí, e só aí, partimos para o 0.2: motor, toque e o híbrido com ragdoll.
+
+## Adendo 2026-12-15 11:07 BRT — julgamento v25 e leitura visual prévia (regra nova)
+
+- **Push confirmado:** commit `f709430daa6f3ea798330f740a629defd5b21994` ("docs: passagem Grok 0.1 com adendos v22b-v24 e prompt de referencias") empurrado para `origin/master` (greenspyder/Blender), confirmado por `ls-remote`. Checkpoint documental rodada 24 também no remoto: `7ed0d49731d9e658a649d0fbbd1bc9acf7f0a1f6` em `rose/fidelidade-v30-checkpoints`.
+- **Julgamento do Lucas na folha v25 (11:07 BRT):** os círculos ainda estão e o problema maior é a **enorme cratera preta**. Cobrança justa dele: temos ferramentas de comparação e está claro o que está errado — por que não lemos isso antes de entregar?
+- **Regra de leitura visual prévia (dura, a partir de agora):** nenhuma folha chega ao Lucas sem **leitura visual prévia registrada contra a referência** (comparador + olho humano do agente), nomeando por escrito os defeitos visíveis de cada vista antes da entrega. Folha com **cratera preta** ou **círculo branco/marrom** de domo destacado **não é entregue como avanço** — é diagnosticada internamente e a rota pivota. Métrica que melhora sem a vista de trás/três-quartos ler igual à referência não conta como avanço.
+- Alvo inalterado: duas bandas redondas com divisão lendo em **luz normal** igual aos vídeos de referência (V29/V25/V30), outline da divisão no três-quartos, desenho externo de vagina/ânus lendo, perfil do `ride` redondo, sem regredir perfis aprovados (base/`ass`/`amazon`), sem cratera, sem círculo, sem folha central entre as coxas.
