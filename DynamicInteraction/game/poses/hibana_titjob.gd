@@ -224,8 +224,6 @@ func _chan_dev(phase: float, amp: float, peak: float) -> float:
 ## Amostra do movimento no tempo t (segundos): {nome do osso: {"rot": Vector3
 ## (radianos), "pos": Vector3 (metros)}}. Offsets em torno da pose base.
 func sample(t: float) -> Dictionary:
-	var w := sin(TAU * fposmod(t * 0.6, 1.0))
-	return {"DEF-spine": {"rot": Vector3(0.10 * w, 0.0, 0.0), "pos": Vector3(0.0, 0.018 * w, 0.0)}}
 	var phase: float = cycle_phase(t)
 	var out: Dictionary = {}
 	for ch in CHANNELS:
@@ -245,6 +243,13 @@ func sample(t: float) -> Dictionary:
 			1.0 + _chan_dev(phase, ch.get("amp_scale", Vector3.ZERO).z, ch.get("peak_scale", Vector3(0.5, 0.5, 0.5)).z)
 		)
 		out[ch["bone"]] = {"rot": rot, "pos": pos, "scale": scale}
+	# Aperto (frente 4): os canais medidos de DEF-breast sao zero;
+	# a deformacao estatica esta no BASE_POSE (yaw p/ centro +
+	# pitch p/ cima) e aqui pulsa no ciclo. Eixos locais do seio:
+	# +X local ~ levanta, +-Y local ~ fecha p/ centro (L/R espelho).
+	var sq := 0.5 + 0.5 * cos(TAU * phase)
+	out["DEF-breast.L"] = {"rot": Vector3(0.10 * sq, 0.13 * sq, 0.0), "pos": Vector3.ZERO}
+	out["DEF-breast.R"] = {"rot": Vector3(0.10 * sq, -0.13 * sq, 0.0), "pos": Vector3.ZERO}
 	return out
 
 
@@ -270,8 +275,8 @@ func lineart_available() -> bool:
 const BASE_POSE := {
 	"DEF-ass.L": {"rot": Quaternion(-0.629614, 0.021809, -0.03004, -0.776021), "pos": Vector3(-0.000148, 0.002435, 0.001213), "scale": Vector3(1, 1, 1)},
 	"DEF-ass.R": {"rot": Quaternion(-0.629613, -0.021809, 0.03004, -0.776021), "pos": Vector3(0.000148, 0.002435, 0.001213), "scale": Vector3(1, 1, 1)},
-	"DEF-breast.L": {"rot": Quaternion(0.173567, -0.00169, -0.005289, -0.984806), "pos": Vector3(-0, -0, 0), "scale": Vector3(1, 1, 1)},
-	"DEF-breast.R": {"rot": Quaternion(0.173567, 0.00169, 0.005289, -0.984806), "pos": Vector3(0, -0, 0), "scale": Vector3(1, 1, 1)},
+	"DEF-breast.L": {"rot": Quaternion(-0.1189881, 0.08008338, -0.06215985, 0.9877068), "pos": Vector3(-1.387779e-17, -2.220446e-16, 0), "scale": Vector3(1, 1, 1)},
+	"DEF-breast.R": {"rot": Quaternion(-0.1189879, -0.08008325, 0.06215981, 0.9877068), "pos": Vector3(0, -1.110223e-16, 0), "scale": Vector3(1, 1, 1)},
 	"DEF-brow.B.L": {"rot": Quaternion(0.056108, 0.552141, 0.519168, 0.649967), "pos": Vector3(0.123332, 0.062465, 0.147639), "scale": Vector3(1, 1, 1)},
 	"DEF-brow.B.L.001": {"rot": Quaternion(-0.229537, 0.003129, 0.013927, 0.973195), "pos": Vector3(0, 0.034678, -0), "scale": Vector3(1, 1, 1)},
 	"DEF-brow.B.L.002": {"rot": Quaternion(-0.258753, 0.007961, 0.051266, 0.964549), "pos": Vector3(-0, 0.035312, -0), "scale": Vector3(1, 1, 1)},
@@ -344,9 +349,9 @@ const BASE_POSE := {
 	"DEF-f_ring.03.R": {"rot": Quaternion(-0.016414, 0.064039, -0.003846, 0.997805), "pos": Vector3(0, 0.023893, 0), "scale": Vector3(1, 1, 1)},
 	"DEF-foot.L": {"rot": Quaternion(-0.559871, -0.000837, 0.002992, 0.828574), "pos": Vector3(-0, 0.238056, -0), "scale": Vector3(1, 1, 1)},
 	"DEF-foot.R": {"rot": Quaternion(-0.559873, 0.001116, -0.002791, 0.828573), "pos": Vector3(-0, 0.238056, -0), "scale": Vector3(1, 1, 1)},
-	"DEF-forearm.L": {"rot": Quaternion(0.93331, -0.1934866, 0.1071417, 0.2828712), "pos": Vector3(-1.110223e-16, 0.115659, 0), "scale": Vector3(1, 1, 1)},
+	"DEF-forearm.L": {"rot": Quaternion(0.8972544, -0.1661762, 0.07360093, 0.4023715), "pos": Vector3(0, 0.115659, 1.110223e-16), "scale": Vector3(1, 1, 1)},
 	"DEF-forearm.L.001": {"rot": Quaternion(-0, -0.569007, -0, 0.822332), "pos": Vector3(0, 0.091738, 0), "scale": Vector3(1, 1, 1)},
-	"DEF-forearm.R": {"rot": Quaternion(0.9333604, 0.1939867, -0.10724, 0.2823246), "pos": Vector3(1.110223e-16, 0.115697, -1.110223e-16), "scale": Vector3(1, 1, 1)},
+	"DEF-forearm.R": {"rot": Quaternion(0.8974331, 0.1665686, -0.07363675, 0.401804), "pos": Vector3(2.220446e-16, 0.115697, -5.551115e-17), "scale": Vector3(1, 1, 1)},
 	"DEF-forearm.R.001": {"rot": Quaternion(1e-06, 0.569014, -1e-06, 0.822328), "pos": Vector3(-0, 0.091775, -0), "scale": Vector3(1, 1, 1)},
 	"DEF-forehead.L": {"rot": Quaternion(0.706849, -0.028558, 0.704882, 0.051861), "pos": Vector3(0.035284, 0.132859, 0.203684), "scale": Vector3(1, 1, 1)},
 	"DEF-forehead.L.001": {"rot": Quaternion(0.771849, -0.027702, 0.620559, 0.135606), "pos": Vector3(0.081553, 0.135743, 0.188066), "scale": Vector3(1, 1, 1)},
@@ -354,8 +359,8 @@ const BASE_POSE := {
 	"DEF-forehead.R": {"rot": Quaternion(0.706853, 0.028557, -0.704879, 0.05186), "pos": Vector3(-0.035284, 0.132859, 0.203684), "scale": Vector3(1, 1, 1)},
 	"DEF-forehead.R.001": {"rot": Quaternion(0.771849, 0.027703, -0.620558, 0.135605), "pos": Vector3(-0.081553, 0.135743, 0.188066), "scale": Vector3(1, 1, 1)},
 	"DEF-forehead.R.002": {"rot": Quaternion(0.93732, 0.056438, -0.34387, -0.000183), "pos": Vector3(-0.135652, 0.13274, 0.129914), "scale": Vector3(1, 1, 1)},
-	"DEF-hand.L": {"rot": Quaternion(0.015318, -0.568992, -0.059525, 0.820043), "pos": Vector3(0, 0.091738, -0), "scale": Vector3(1, 1, 1)},
-	"DEF-hand.R": {"rot": Quaternion(0.015128, 0.568999, 0.059465, 0.820046), "pos": Vector3(-0, 0.091775, 0), "scale": Vector3(1, 1, 1)},
+	"DEF-hand.L": {"rot": Quaternion(-0.2562386, -0.750586, -0.05248923, 0.6068009), "pos": Vector3(-2.220446e-16, 0.091738, -1.110223e-16), "scale": Vector3(1, 1, 1)},
+	"DEF-hand.R": {"rot": Quaternion(-0.256255, 0.7507051, 0.0519155, 0.606696), "pos": Vector3(1.110223e-16, 0.091775, -2.220446e-16), "scale": Vector3(1, 1, 1)},
 	"DEF-jaw": {"rot": Quaternion(-0.410708, 1e-06, -1e-06, 0.911767), "pos": Vector3(0, 0.135588, 0.048109), "scale": Vector3(1, 1, 1)},
 	"DEF-jaw.L": {"rot": Quaternion(0.290804, -0.046983, 0.162035, 0.941791), "pos": Vector3(0.135877, 0, 0), "scale": Vector3(1, 1, 1)},
 	"DEF-jaw.L.001": {"rot": Quaternion(-0.300644, 0.000699, 0.160882, 0.940069), "pos": Vector3(-0, 0.068086, -0), "scale": Vector3(1, 1, 1)},
@@ -405,9 +410,9 @@ const BASE_POSE := {
 	"DEF-palm.04.R": {"rot": Quaternion(0, 0, 0, 1), "pos": Vector3(0, -0, 0), "scale": Vector3(1, 1, 1)},
 	"DEF-pelvis.L": {"rot": Quaternion(0, -0, 0, 1), "pos": Vector3(0, 0, -0), "scale": Vector3(1, 1, 1)},
 	"DEF-pelvis.R": {"rot": Quaternion(0, 0, 0, 1), "pos": Vector3(-0, 0, -0), "scale": Vector3(1, 1, 1)},
-	"DEF-shin.L": {"rot": Quaternion(0.7245543, 0.1142435, -0.04129607, 0.6784277), "pos": Vector3(1.665335e-16, 0.230021, 2.220446e-16), "scale": Vector3(1, 1, 1)},
+	"DEF-shin.L": {"rot": Quaternion(0.7362658, 0.1383317, -0.06759012, 0.658945), "pos": Vector3(5.551115e-17, 0.230021, 1.665335e-16), "scale": Vector3(1, 1, 1)},
 	"DEF-shin.L.001": {"rot": Quaternion(0, -0.000928, -0, 1), "pos": Vector3(-0, 0.238056, -0), "scale": Vector3(1, 1, 1)},
-	"DEF-shin.R": {"rot": Quaternion(0.7245625, -0.1142171, 0.04117014, 0.6784311), "pos": Vector3(-5.551115e-17, 0.230021, 0), "scale": Vector3(1, 1, 1)},
+	"DEF-shin.R": {"rot": Quaternion(0.7362771, -0.1383113, 0.06746683, 0.6589493), "pos": Vector3(0, 0.230021, 5.551115e-17), "scale": Vector3(1, 1, 1)},
 	"DEF-shin.R.001": {"rot": Quaternion(-0, 0.000804, 0, 1), "pos": Vector3(0, 0.238056, 0), "scale": Vector3(1, 1, 1)},
 	"DEF-shoulder.L": {"rot": Quaternion(-0, 0, -0, 1), "pos": Vector3(-0, -0, 0), "scale": Vector3(1, 1, 1)},
 	"DEF-shoulder.R": {"rot": Quaternion(-0, -0, 0, 1), "pos": Vector3(0, -0, 0), "scale": Vector3(1, 1, 1)},
@@ -422,9 +427,9 @@ const BASE_POSE := {
 	"DEF-teeth.T": {"rot": Quaternion(0, 0, -0, 1), "pos": Vector3(-0, 0, 0), "scale": Vector3(1, 1, 1)},
 	"DEF-temple.L": {"rot": Quaternion(-0.993983, 0.093444, -0.008642, 0.056495), "pos": Vector3(0.1495, 0.082951, 0.074725), "scale": Vector3(1, 1, 1)},
 	"DEF-temple.R": {"rot": Quaternion(-0.993983, -0.093444, 0.008642, 0.056495), "pos": Vector3(-0.1495, 0.082951, 0.074725), "scale": Vector3(1, 1, 1)},
-	"DEF-thigh.L": {"rot": Quaternion(0.8111318, 0.1587492, -0.2365979, 0.5107694), "pos": Vector3(0.096384, 0.067777, 0.01991), "scale": Vector3(1, 1, 1)},
+	"DEF-thigh.L": {"rot": Quaternion(0.8826728, -0.003951848, -0.1691623, 0.4384715), "pos": Vector3(0.096384, 0.067777, 0.01991), "scale": Vector3(1, 1, 1)},
 	"DEF-thigh.L.001": {"rot": Quaternion(-0, 8.5e-05, 0, 1), "pos": Vector3(0, 0.230021, -0), "scale": Vector3(1, 1, 1)},
-	"DEF-thigh.R": {"rot": Quaternion(0.811127, -0.1587502, 0.2366094, 0.5107713), "pos": Vector3(-0.096384, 0.067777, 0.01991), "scale": Vector3(1, 1, 1)},
+	"DEF-thigh.R": {"rot": Quaternion(0.882671, 0.003956562, 0.1691717, 0.4384715), "pos": Vector3(-0.096384, 0.067777, 0.01991), "scale": Vector3(1, 1, 1)},
 	"DEF-thigh.R.001": {"rot": Quaternion(-0, -0.000195, 0, 1), "pos": Vector3(-0, 0.230021, -0), "scale": Vector3(1, 1, 1)},
 	"DEF-thumb.01.L": {"rot": Quaternion(-0.064849, 0.70803, 0.171975, 0.681845), "pos": Vector3(0.000174, -0.002335, 0.01387), "scale": Vector3(1, 1, 1)},
 	"DEF-thumb.01.R": {"rot": Quaternion(-0.064849, -0.70803, -0.171976, 0.681845), "pos": Vector3(-0.000174, -0.002334, 0.01387), "scale": Vector3(1, 1, 1)},
@@ -437,9 +442,9 @@ const BASE_POSE := {
 	"DEF-tongue": {"rot": Quaternion(0.928352, 0, 0, 0.371702), "pos": Vector3(-0, 0.134071, -0.046123), "scale": Vector3(1, 1, 1)},
 	"DEF-tongue.001": {"rot": Quaternion(-0.179217, -0, -0, 0.98381), "pos": Vector3(-0, 0.025104, 0), "scale": Vector3(1, 1, 1)},
 	"DEF-tongue.002": {"rot": Quaternion(-0.355449, 0, -0, 0.934696), "pos": Vector3(0, 0.033328, 0), "scale": Vector3(1, 1, 1)},
-	"DEF-upper_arm.L": {"rot": Quaternion(-0.02439378, 0.7926776, -0.5416445, 0.2787262), "pos": Vector3(-0.000862, 0.115608, -0.031376), "scale": Vector3(1, 1, 1)},
+	"DEF-upper_arm.L": {"rot": Quaternion(0.07284367, 0.7073473, -0.6271829, 0.3177974), "pos": Vector3(-0.000862, 0.115608, -0.031376), "scale": Vector3(1, 1, 1)},
 	"DEF-upper_arm.L.001": {"rot": Quaternion(0, 0.001342, 1e-06, 0.999999), "pos": Vector3(0, 0.11566, 0), "scale": Vector3(1, 1, 1)},
-	"DEF-upper_arm.R": {"rot": Quaternion(0.02486731, 0.7927541, -0.5417031, -0.2783526), "pos": Vector3(0.000862, 0.115608, -0.031376), "scale": Vector3(1, 1, 1)},
+	"DEF-upper_arm.R": {"rot": Quaternion(-0.07239827, 0.7075624, -0.6271008, -0.3175823), "pos": Vector3(0.000862, 0.115608, -0.031376), "scale": Vector3(1, 1, 1)},
 	"DEF-upper_arm.R.001": {"rot": Quaternion(-0, -0.001338, 1e-06, 0.999999), "pos": Vector3(-0, 0.115697, -0), "scale": Vector3(1, 1, 1)},
 	"MCH-eye.L": {"rot": Quaternion(0.00229, -1e-06, 0.022724, 0.999739), "pos": Vector3(0, -0.036917, 0), "scale": Vector3(1, 1, 1)},
 	"MCH-eye.R": {"rot": Quaternion(0.00229, 1e-06, -0.022724, 0.999739), "pos": Vector3(-0, -0.036917, 0), "scale": Vector3(1, 1, 1)},
@@ -712,6 +717,11 @@ const PENIS_BASE_POSE := {
 func penis_base_pose() -> Dictionary:
 	return PENIS_BASE_POSE
 
+
+## Ancora (frente 4): desloca masculino+peca juntos p/
+## selar o engajamento medido (ver RELATORIO).
+func male_shift() -> Vector3:
+	return Vector3(0.0, 0.04, -0.01)
 
 func male_base_pose() -> Dictionary:
 	return MALE_BASE_POSE
