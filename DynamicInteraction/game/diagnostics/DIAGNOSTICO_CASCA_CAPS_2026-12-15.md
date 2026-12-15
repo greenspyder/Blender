@@ -61,3 +61,24 @@ máximo 29 mm. Fora dela, nada.
   essa linha seria o vinco de novo.
 
 Não há folha. Não entrou na pose.
+
+## Sulco de forma — medido, não integrado
+
+O sulco foi forma, não normal pintada. Cosseno na casca, normal
+recalculada da malha deformada (a normal geométrica saía invertida;
+foi alinhada à normal skinada). Só a casca. Fora dela, nada.
+
+Duas provas, mesma câmera e mesma luz:
+
+- Fundo: 26 mm no centro, meia-largura 58 mm, a borda de cima desce
+  até 32 mm. Relevo da faixa de cima 26 → 43 mm. Normal do fundo a
+  68° do posterior, Ny −0,50. A linha de cima que tinha notch 80
+  (vale 143) foi a notch 77 (vale 153). Não abriu.
+- Mais largo e mais raso: 15 mm, meia-largura 86 mm, 467 verts. A
+  faixa acima da casca (notch ~46, vale ~168) não se move. A primeira
+  linha que é casca cai no 133 herdado.
+
+A faixa que continua uma banda só está acima da casca. No limite da
+casca o sulco só encontra o rasgo escuro que já existia. Descer além
+disso corta a lombar, fora da casca. Não há folha.
+
