@@ -1,0 +1,290 @@
+{
+ "pa_amazon_profile.png": {
+  "borda_top": 0,
+  "borda_bot": 0,
+  "borda_L": 0,
+  "borda_R": 0,
+  "frac_nao_fundo": 0.1266,
+  "diff_media_vs_v22b": 0.221,
+  "frac_pixels_diff>8_vs_v22b": 0.0054,
+  "diff_media_vs_v23": 0.193,
+  "frac_pixels_diff>8_vs_v23": 0.0046
+ },
+ "pa_amazon_rear.png": {
+  "borda_top": 0,
+  "borda_bot": 0,
+  "borda_L": 0,
+  "borda_R": 0,
+  "frac_nao_fundo": 0.2109,
+  "diff_media_vs_v22b": 0.38,
+  "frac_pixels_diff>8_vs_v22b": 0.0028,
+  "diff_media_vs_v23": 0.354,
+  "frac_pixels_diff>8_vs_v23": 0.0028
+ },
+ "pa_ass_profile.png": {
+  "borda_top": 0,
+  "borda_bot": 0,
+  "borda_L": 0,
+  "borda_R": 0,
+  "frac_nao_fundo": 0.1597,
+  "diff_media_vs_v22b": 1.056,
+  "frac_pixels_diff>8_vs_v22b": 0.012,
+  "diff_media_vs_v23": 0.733,
+  "frac_pixels_diff>8_vs_v23": 0.008
+ },
+ "pa_ass_rear.png": {
+  "borda_top": 16,
+  "borda_bot": 0,
+  "borda_L": 0,
+  "borda_R": 0,
+  "frac_nao_fundo": 0.2164,
+  "diff_media_vs_v22b": 2.255,
+  "frac_pixels_diff>8_vs_v22b": 0.0443,
+  "diff_media_vs_v23": 1.545,
+  "frac_pixels_diff>8_vs_v23": 0.0259
+ },
+ "pa_base_profile.png": {
+  "borda_top": 0,
+  "borda_bot": 0,
+  "borda_L": 0,
+  "borda_R": 0,
+  "frac_nao_fundo": 0.1024,
+  "diff_media_vs_v22b": 0.041,
+  "frac_pixels_diff>8_vs_v22b": 0.0021,
+  "diff_media_vs_v23": 0.038,
+  "frac_pixels_diff>8_vs_v23": 0.0021
+ },
+ "pa_base_rear.png": {
+  "borda_top": 0,
+  "borda_bot": 0,
+  "borda_L": 0,
+  "borda_R": 0,
+  "frac_nao_fundo": 0.1587,
+  "diff_media_vs_v22b": 0.637,
+  "frac_pixels_diff>8_vs_v22b": 0.0205,
+  "diff_media_vs_v23": 0.577,
+  "frac_pixels_diff>8_vs_v23": 0.0167
+ },
+ "pa_ride_profile.png": {
+  "borda_top": 0,
+  "borda_bot": 0,
+  "borda_L": 0,
+  "borda_R": 0,
+  "frac_nao_fundo": 0.1933,
+  "diff_media_vs_v22b": 1.614,
+  "frac_pixels_diff>8_vs_v22b": 0.0177,
+  "diff_media_vs_v23": 1.361,
+  "frac_pixels_diff>8_vs_v23": 0.0148
+ },
+ "pa_ride_rear.png": {
+  "borda_top": 0,
+  "borda_bot": 0,
+  "borda_L": 0,
+  "borda_R": 0,
+  "frac_nao_fundo": 0.2224,
+  "diff_media_vs_v22b": 1.532,
+  "frac_pixels_diff>8_vs_v22b": 0.0511,
+  "diff_media_vs_v23": 1.0,
+  "frac_pixels_diff>8_vs_v23": 0.0252
+ },
+ "pb_amazon_profile.png": {
+  "borda_top": 0,
+  "borda_bot": 0,
+  "borda_L": 0,
+  "borda_R": 0,
+  "frac_nao_fundo": 0.1266,
+  "diff_media_vs_v22b": 0.221,
+  "frac_pixels_diff>8_vs_v22b": 0.0054,
+  "diff_media_vs_v23": 0.193,
+  "frac_pixels_diff>8_vs_v23": 0.0046
+ },
+ "pb_amazon_rear.png": {
+  "borda_top": 0,
+  "borda_bot": 0,
+  "borda_L": 0,
+  "borda_R": 0,
+  "frac_nao_fundo": 0.2109,
+  "diff_media_vs_v22b": 0.38,
+  "frac_pixels_diff>8_vs_v22b": 0.0028,
+  "diff_media_vs_v23": 0.354,
+  "frac_pixels_diff>8_vs_v23": 0.0028
+ },
+ "pb_ass_profile.png": {
+  "borda_top": 0,
+  "borda_bot": 0,
+  "borda_L": 0,
+  "borda_R": 0,
+  "frac_nao_fundo": 0.1544,
+  "diff_media_vs_v22b": 2.46,
+  "frac_pixels_diff>8_vs_v22b": 0.0302,
+  "diff_media_vs_v23": 2.277,
+  "frac_pixels_diff>8_vs_v23": 0.0289
+ },
+ "pb_ass_rear.png": {
+  "borda_top": 16,
+  "borda_bot": 0,
+  "borda_L": 0,
+  "borda_R": 0,
+  "frac_nao_fundo": 0.2126,
+  "diff_media_vs_v22b": 2.606,
+  "frac_pixels_diff>8_vs_v22b": 0.0432,
+  "diff_media_vs_v23": 2.744,
+  "frac_pixels_diff>8_vs_v23": 0.0467
+ },
+ "pb_base_profile.png": {
+  "borda_top": 0,
+  "borda_bot": 0,
+  "borda_L": 0,
+  "borda_R": 0,
+  "frac_nao_fundo": 0.1024,
+  "diff_media_vs_v22b": 0.041,
+  "frac_pixels_diff>8_vs_v22b": 0.0021,
+  "diff_media_vs_v23": 0.04,
+  "frac_pixels_diff>8_vs_v23": 0.0021
+ },
+ "pb_base_rear.png": {
+  "borda_top": 0,
+  "borda_bot": 0,
+  "borda_L": 0,
+  "borda_R": 0,
+  "frac_nao_fundo": 0.1587,
+  "diff_media_vs_v22b": 0.638,
+  "frac_pixels_diff>8_vs_v22b": 0.0205,
+  "diff_media_vs_v23": 0.579,
+  "frac_pixels_diff>8_vs_v23": 0.0167
+ },
+ "pb_ride_profile.png": {
+  "borda_top": 0,
+  "borda_bot": 0,
+  "borda_L": 0,
+  "borda_R": 0,
+  "frac_nao_fundo": 0.1929,
+  "diff_media_vs_v22b": 1.892,
+  "frac_pixels_diff>8_vs_v22b": 0.0253,
+  "diff_media_vs_v23": 1.727,
+  "frac_pixels_diff>8_vs_v23": 0.0252
+ },
+ "pb_ride_rear.png": {
+  "borda_top": 0,
+  "borda_bot": 0,
+  "borda_L": 0,
+  "borda_R": 0,
+  "frac_nao_fundo": 0.2204,
+  "diff_media_vs_v22b": 2.631,
+  "frac_pixels_diff>8_vs_v22b": 0.0536,
+  "diff_media_vs_v23": 2.694,
+  "frac_pixels_diff>8_vs_v23": 0.0519
+ },
+ "v22b_amazon_profile.png": {
+  "borda_top": 0,
+  "borda_bot": 0,
+  "borda_L": 0,
+  "borda_R": 0,
+  "frac_nao_fundo": 0.1262
+ },
+ "v22b_amazon_rear.png": {
+  "borda_top": 0,
+  "borda_bot": 0,
+  "borda_L": 0,
+  "borda_R": 0,
+  "frac_nao_fundo": 0.2087
+ },
+ "v22b_ass_profile.png": {
+  "borda_top": 0,
+  "borda_bot": 0,
+  "borda_L": 0,
+  "borda_R": 0,
+  "frac_nao_fundo": 0.1569
+ },
+ "v22b_ass_rear.png": {
+  "borda_top": 16,
+  "borda_bot": 0,
+  "borda_L": 0,
+  "borda_R": 0,
+  "frac_nao_fundo": 0.2076
+ },
+ "v22b_base_profile.png": {
+  "borda_top": 0,
+  "borda_bot": 0,
+  "borda_L": 0,
+  "borda_R": 0,
+  "frac_nao_fundo": 0.1023
+ },
+ "v22b_base_rear.png": {
+  "borda_top": 0,
+  "borda_bot": 0,
+  "borda_L": 0,
+  "borda_R": 0,
+  "frac_nao_fundo": 0.1574
+ },
+ "v22b_ride_profile.png": {
+  "borda_top": 0,
+  "borda_bot": 0,
+  "borda_L": 0,
+  "borda_R": 0,
+  "frac_nao_fundo": 0.1862
+ },
+ "v22b_ride_rear.png": {
+  "borda_top": 0,
+  "borda_bot": 0,
+  "borda_L": 0,
+  "borda_R": 0,
+  "frac_nao_fundo": 0.2205
+ },
+ "v23_amazon_profile.png": {
+  "borda_top": 0,
+  "borda_bot": 0,
+  "borda_L": 0,
+  "borda_R": 0,
+  "frac_nao_fundo": 0.126
+ },
+ "v23_amazon_rear.png": {
+  "borda_top": 0,
+  "borda_bot": 0,
+  "borda_L": 0,
+  "borda_R": 0,
+  "frac_nao_fundo": 0.2088
+ },
+ "v23_ass_profile.png": {
+  "borda_top": 0,
+  "borda_bot": 0,
+  "borda_L": 0,
+  "borda_R": 0,
+  "frac_nao_fundo": 0.1558
+ },
+ "v23_ass_rear.png": {
+  "borda_top": 16,
+  "borda_bot": 0,
+  "borda_L": 0,
+  "borda_R": 0,
+  "frac_nao_fundo": 0.2098
+ },
+ "v23_base_profile.png": {
+  "borda_top": 0,
+  "borda_bot": 0,
+  "borda_L": 0,
+  "borda_R": 0,
+  "frac_nao_fundo": 0.1024
+ },
+ "v23_base_rear.png": {
+  "borda_top": 0,
+  "borda_bot": 0,
+  "borda_L": 0,
+  "borda_R": 0,
+  "frac_nao_fundo": 0.1574
+ },
+ "v23_ride_profile.png": {
+  "borda_top": 0,
+  "borda_bot": 0,
+  "borda_L": 0,
+  "borda_R": 0,
+  "frac_nao_fundo": 0.1869
+ },
+ "v23_ride_rear.png": {
+  "borda_top": 0,
+  "borda_bot": 0,
+  "borda_L": 0,
+  "borda_R": 0,
+  "frac_nao_fundo": 0.2207
+ }
+}

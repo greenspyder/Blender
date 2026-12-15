@@ -1,0 +1,123 @@
+{
+ "origem_v23_pb_sha256": "679cb562daad078045153624c4a4049ba5c8e9de70d067d4f9f5b6759a9a901f",
+ "h16_morph_prim0_sha256": "b6eb53c99271dd78d9791a7fcaf265a2bd04249a57e85f045414abe928980f95",
+ "renders_controle_reutilizados_sha256": {
+  "v22b_base_rear.png": "6423f21773f7aff587a72414410f2cc64e9fce473cae2f5afc855ba3fb8e659b",
+  "v22b_base_profile.png": "a3c2c12906ad7060b43953e7bb6da5fa18ee9d7b0d3fb9961488b5fed7acd412",
+  "v22b_ass_rear.png": "9b5beb26317b68dc750a1ec96c645ef4dd3e8842f797b829ec7bb96e286d2d73",
+  "v22b_ass_profile.png": "55e6095071d46cdb06662cc680a9e0367c8dfae8536d84838b8ec9cdd94d39f7",
+  "v22b_ride_rear.png": "2ccf21a9a2176dc01f5e01376150d159eb45620944f7ba2735c5507777ebe871",
+  "v22b_ride_profile.png": "807ea5f2c7bb5145c929e63531a1b582813284af6a6c156eaeb29c9a380b63a2",
+  "v22b_amazon_rear.png": "d15268191116acf95074f64d4a38594619c82a49f92582935d9ccb08208d8e94",
+  "v22b_amazon_profile.png": "660aebc0c7676ac4a55167b2fa1fe2ace5995458d861b16a5601592ebce2957c",
+  "v23_base_rear.png": "e9f0ded332b4389bcebbf29c64e2fa8e926d535f65ea8a56c306cae9ea89c866",
+  "v23_base_profile.png": "bbd4a071b09874eaeff508ed7ee8d3fe8bfae37882220607a89c1720b853999a",
+  "v23_ass_rear.png": "d8f69569cf99ac78c6ba77c79f9883f6eed9a99d7837b9c74f8420e2b06b9832",
+  "v23_ass_profile.png": "e30e8dcf22adfdf4926355930f3de28a01b62de78e7a649864a3c9bf8bce56ce",
+  "v23_ride_rear.png": "be0c6b3ad8bb99bfa658fcda13963f862c7fba436bc05ab350451930decc0dfc",
+  "v23_ride_profile.png": "d51eeb915c2900ab83348f276e0f71298fe4c1754de32c9c128c3a108f262739",
+  "v23_amazon_rear.png": "b17ff598a440fd681ca6f1cc1839f8bb0599a3c883637c6a7793bdfddfe51374",
+  "v23_amazon_profile.png": "f733417e25c00c78cafbd76f1db6b823b1532ea510201d40ed9da78aa7f22eb7"
+ },
+ "metodo": "v24 pivot: domos helper L/R geometria propria loops concentricos 16x56 cap elipsoide centro(+-92,1040,-72)mm radii(92,108,68) achatado posterior-140 medial0 sulco0, ossos DEF-domo rigidos pelve60/ass40 (driver) rim feather coxa55, AO medial COLOR_0; pa=domos, pb=domos+recolhimento folha prim0/1/2 corr ass/ride shrink posado82% centro domo cap260 smooth12; dose PSD v7 inalterada Q26 aberta H16 exato; base/amazon corr inalterados",
+ "portao_visual_preregistrado": "1 tras duas bandas separadas sulco base/ass/ride (amazon rear oclusa nao conta); 2 perfil ride arco redondo sem cauda; 3 perfis base/ass/amazon sem regressao; max_local contado, metrica sem ganho visual nao conta",
+ "variantes": {
+  "pa": {
+   "supressao": false,
+   "poses": {},
+   "domo_joints": {
+    "L": 939,
+    "R": 940
+   },
+   "domo_L": {
+    "verts": 952,
+    "tris": 1792,
+    "rest_bbox_min": [
+     0.004,
+     0.937,
+     -0.14
+    ],
+    "rest_bbox_max": [
+     0.17987942538563131,
+     1.1431628037135673,
+     -0.04939129008567239
+    ]
+   },
+   "domo_R": {
+    "verts": 952,
+    "tris": 1792,
+    "rest_bbox_min": [
+     -0.18,
+     0.937,
+     -0.14
+    ],
+    "rest_bbox_max": [
+     -0.004120574614368683,
+     1.1431628037135673,
+     -0.04939129008567239
+    ]
+   },
+   "domo_node": 980,
+   "domo_parent": 936,
+   "sha256": "649eebbda65037314d2f795a67d12486e59f8f89749382159c4a8295aa0cb46b"
+  },
+  "pb": {
+   "supressao": true,
+   "poses": {
+    "ass": {
+     "disp_p95_mm": 118.5,
+     "disp_max_mm": 260.0,
+     "max_local_disp": [
+      0.7375,
+      7.899
+     ],
+     "verts_w>0.5": 680
+    },
+    "ride": {
+     "disp_p95_mm": 65.7,
+     "disp_max_mm": 223.3,
+     "max_local_disp": [
+      0.642,
+      6.38
+     ],
+     "verts_w>0.5": 680
+    }
+   },
+   "domo_joints": {
+    "L": 939,
+    "R": 940
+   },
+   "domo_L": {
+    "verts": 952,
+    "tris": 1792,
+    "rest_bbox_min": [
+     0.004,
+     0.937,
+     -0.14
+    ],
+    "rest_bbox_max": [
+     0.17987942538563131,
+     1.1431628037135673,
+     -0.04939129008567239
+    ]
+   },
+   "domo_R": {
+    "verts": 952,
+    "tris": 1792,
+    "rest_bbox_min": [
+     -0.18,
+     0.937,
+     -0.14
+    ],
+    "rest_bbox_max": [
+     -0.004120574614368683,
+     1.1431628037135673,
+     -0.04939129008567239
+    ]
+   },
+   "domo_node": 980,
+   "domo_parent": 936,
+   "sha256": "6b510dc1fc8845d5a602ed6a262adf67287b1a8f5954c3d9b5cf4a6cc5df4715"
+  }
+ }
+}
