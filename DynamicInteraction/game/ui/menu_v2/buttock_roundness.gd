@@ -97,9 +97,9 @@ const MORPH_ROLES := ["body_011", "dress_001", "panties_001"]
 ## preencher o corte sob a dobra (z tras, pico y~0,88) e arredondar
 ## a coroa baixa. So base/boner/amazon; ass/ride/cum/blow = 0.
 const TRANSITION_WEIGHT := {
-	"base": 1.0,
-	"amazon": 0.8,
-	"boner": 0.6,
+	"base": 0.0,
+	"amazon": 0.25,
+	"boner": 0.2,
 }
 ## Dose da variante (1.0 = v1; v2 = 1.5 cintura/coxa).
 const TRANS_DOSE := 1.0  # v2: doses nos termos
