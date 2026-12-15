@@ -100,4 +100,22 @@ velha, 140 de um lado e 129 do outro. Fora desse meio, nada.
 Profundidade que a luz vê vira o 133. Profundidade que não é o 133
 não parte a faixa. Não há folha.
 
+## AO e duas cascas — medido, não integrado
+
+AO autorado, só cor de vértice, geometria intacta. Piso 0,70 na faixa
+de cima, some antes da fenda de baixo. 464 verts, 133 e 122 de cada
+lado. A fenda de baixo não se move (y330, mad 0,1).
+
+A faixa de cima se mexe: notch ~45 vai a ~84, vale 162 vai a 120, num
+degradê largo (~200 px), não num risco. 120 é mais escuro que o 133
+que já foi reprovado como rasgo. Não é cratera preta, e também não é
+leitura de duas massas. Não há folha.
+
+Duas cascas sobrepostas no lugar do AO: 652 verts novos, 1118 tris, a
+faixa interna original removida, a borda compartilhada, o meio de cada
+lóbulo passa do centro e enfia por baixo do outro. A faixa de cima
+fecha em vez de abrir — y230, notch 63 vai a 23, o vale sobe de 154
+para 170. O lóbulo encara o key. Não há folha.
+
+
 
