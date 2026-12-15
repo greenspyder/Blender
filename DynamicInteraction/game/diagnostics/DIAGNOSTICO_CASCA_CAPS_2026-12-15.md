@@ -133,20 +133,21 @@ O still do posterior (Cycles, luz de cima da câmera) continua uma massa
 só no topo das nádegas. A fenda para antes da faixa de cima. Não houve
 bake nem export. Não há folha.
 
-## Folha — fechamento da base
+## Modelo — a forma está no GLB
 
-Largura, profundidade e barriga na mesma malha de repouso. A ponta
-lateral entra na conta (o |x| máximo, não só as costas). O pico de
-largura cai de 226 mm para 182 mm. A barriga da frente vai de cerca
-de 110 mm para 75–86 mm. A fenda fica.
+A escultura de repouso (largura, profundidade, barriga) foi gravada em
+`assets/hibana.glb`, malha `body.011`. O vestido e a calcinha acompanham
+o mesmo delta, sem serem esmagados na curva do corpo. A fenda de
+runtime da sonda não entra no arquivo: o que está no modelo é a forma
+de repouso.
 
-[folha_base_posterior.png](folha_base_posterior.png). Luz do jogo.
-Posterior, três-quartos e perfil. Esquerda a anterior, direita agora.
+[folha_base_posterior.png](folha_base_posterior.png). Luz do jogo,
+render do GLB gravado, sem corretivo em runtime (as duas metades da
+sonda saem iguais). Esquerda a sonda anterior, direita o modelo.
 
-Leitura: no perfil a barriga recua e o quadril lê mais redondo; a
-linha da coxa enfraquece e não some. No posterior a ponta lateral
-continua, e a linha horizontal na coxa continua. A base não fecha.
-Sem flexão.
+Leitura do modelo: a ponta lateral continua. A linha horizontal na
+coxa continua. A barriga no perfil continua à frente. A base não fecha.
+
 
 
 
