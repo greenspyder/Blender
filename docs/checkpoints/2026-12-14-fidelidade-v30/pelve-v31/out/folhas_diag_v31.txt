@@ -1,0 +1,6 @@
+out/ass_diagv31b_rearfar.png
+out/ass_diagv31b_sidefar.png
+out/base_diagv31b_rearfar.png
+out/base_diagv31b_sidefar.png
+out/ride_diagv31b_rearfar.png
+out/ride_diagv31b_sidefar.png

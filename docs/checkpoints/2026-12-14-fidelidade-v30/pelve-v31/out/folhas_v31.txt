@@ -1,0 +1,4 @@
+total 3764
+-rw-rw---- 1 root nogroup  974030 Dec 15 12:12 folha_v31_below_taper_top_v19f_v27x_v28a_v29a_v30b_v31a_v31b_v30video.png
+-rw-rw---- 1 root nogroup 2054336 Dec 15 12:11 folha_v31_principal_afastada_v19f_v27x_v28a_v29a_v30b_v31b_v30video.png
+-rw-rw---- 1 root nogroup  820305 Dec 15 12:12 folha_v31_zoom_below_complemento_v30video.png
