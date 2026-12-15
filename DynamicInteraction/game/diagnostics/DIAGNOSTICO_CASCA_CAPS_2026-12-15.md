@@ -133,20 +133,20 @@ O still do posterior (Cycles, luz de cima da câmera) continua uma massa
 só no topo das nádegas. A fenda para antes da faixa de cima. Não houve
 bake nem export. Não há folha.
 
-## Folha da base — forma, oclusão e paredes juntas
+## Folha afastada — posterior e três-quartos
 
-A bancada usava key 1,05 apontado na câmera posterior e ambiente 0,85.
-O palco do jogo é outro: key 0,5 de frente (`-50°, 30°`), rim 1,0
-atrás e de cima (`-60°, 180°`), ambiente 1,15. A folha nova usa essa luz.
+Oclusão alisada em quatro passes, sem o corte seco do casco. A fenda
+fica cheia até o topo da faixa e cai 14 cm na coxa; o volume da coroa
+não entra na perna. Enquadramento a 1,85 m, com a coxa no quadro.
 
-[folha_base_posterior.png](folha_base_posterior.png). Esquerda, a base
-nessa luz. Direita, os três juntos no casco denso: sulco de 26 mm,
-oclusão 0,86 no sulco, normal das paredes tirada do key e do rim.
+[folha_base_posterior.png](folha_base_posterior.png). Luz do jogo.
+Esquerda o posterior, direita o três-quartos.
 
-Leitura: o centro do topo deixou de clarear (y160, vale 221 vai a 182).
-Não é cratera. O que resta: o notch fica em ~40, o vale em ~175. É um
-escurecimento macio no meio da faixa, não duas massas separadas. A fenda
-sobe mais do que na folha anterior e ainda não parte o topo.
+Leitura: o serrilhado do topo sumiu. O degrau da coxa não aparece mais
+como prateleira. A fenda agora existe onde a faixa era plana (notch de
+~0 vai a ~39 no topo, vale ~165). Não é cratera. O que resta: ainda é
+um degradê macio no meio, não duas massas arredondadas separadas.
+
 
 
 
