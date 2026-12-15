@@ -42,10 +42,22 @@ Corrente aditiva de 36 mm no meio, e puxar a coroa para a esfera,
 ou não desenharam dois picos ou apagaram o relevo que o hull já
 tinha (banda média 31 mm → 25 mm). Foram deixadas fora.
 
-## Próximo passo (não feito)
+## Lateral e faixa de cima — medido, não integrado
 
-O cap tem que alcançar a faixa de cima e, no meio dessa faixa, a
-normal não pode apontar para o key. Enquanto o topo for uma banda
-só, a leitura é uma massa com um vinco — o que já estava reprovado.
-Não integrar até a banda de cima ter dois picos internos e o vale
-não ser o escuro de ~133 herdado.
+O cap foi alongado até o topo da casca. No meio dessa faixa a normal
+perdeu o Y (não aponta para o key) e ganhou um pouco de X. Junto,
+deslocamento no plano da câmera: 18 mm para fora em cada coroa, mais
+14 mm no topo, o meio de baixo sobe 18 mm. Só a casca. 1123 verts,
+máximo 29 mm. Fora dela, nada.
+
+- O contorno de baixo alarga: +22 a +58 px na faixa inferior da
+  nádega. O de cima quase não (+3 a +8 px). Abrir em X não parte o
+  topo.
+- A faixa de cima piorou. A linha que tinha notch 80 (vale 143) foi
+  a vale 210, notch 21. A normal "fora do key" continua com Nz
+  dominante, de frente para a câmera. Sob este key isso é mais claro
+  que a superfície original, e a faixa fecha.
+- O vale do meio continua em 133, herdado. Empurrar Nx até escurecer
+  essa linha seria o vinco de novo.
+
+Não há folha. Não entrou na pose.
