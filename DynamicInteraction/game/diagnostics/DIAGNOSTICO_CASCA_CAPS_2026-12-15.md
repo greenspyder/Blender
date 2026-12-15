@@ -82,3 +82,22 @@ A faixa que continua uma banda só está acima da casca. No limite da
 casca o sulco só encontra o rasgo escuro que já existia. Descer além
 disso corta a lombar, fora da casca. Não há folha.
 
+## Transição com a lombar — medido, não integrado
+
+A região subiu. A caixa foi de `rest.y` 1,16 para 1,38. A casca passa
+a ir até y local 0,26 (antes 0,09). O sulco nasce em 0,24 e só fica
+cheio em 0,08, cosseno com queda nas bordas. 269 verts acima da casca
+velha, 140 de um lado e 129 do outro. Fora desse meio, nada.
+
+- 22 mm, nascendo em 0,16: a faixa de cima não abre (y220, notch 56 →
+  48). A primeira linha que muda (y260) cai no 133, e só de um lado
+  da imagem — o fill lateral acende a parede oposta. É o rasgo, não
+  duas massas.
+- 16 mm, nascendo em 0,24: os dois lados entram, e a faixa não se
+  mexe (mad ~3). O notch de cima até cai (y180, 43 → 31): o fundo
+  raso continua de frente para o key e acende.
+
+Profundidade que a luz vê vira o 133. Profundidade que não é o 133
+não parte a faixa. Não há folha.
+
+
