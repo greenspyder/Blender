@@ -133,20 +133,24 @@ O still do posterior (Cycles, luz de cima da câmera) continua uma massa
 só no topo das nádegas. A fenda para antes da faixa de cima. Não houve
 bake nem export. Não há folha.
 
-## Folha afastada — comparação com a anterior
+## Folha afastada — a origem do salto
 
-A leitura anterior estava errada: a ponta continuava na imagem. A saia
-medida no posterior é um salto de 16 cm para 24 cm na altura da nádega.
-Puxar essa borda para uma curva (até 55 mm, 190 verts) não tirou a ponta
-da imagem.
+Não é peso nem helper. A pose do `DEF-ass` é o próprio repouso, a
+escala é 1, e a largura posada é igual à do vértice de repouso
+(18 cm na coxa, 25 cm no pico). O corretivo de redondeza empurra no
+máximo 15 mm para fora e ficou de fora desta folha.
+
+O salto foi editado no vértice de repouso, não puxado depois do
+skinning. 60 verts, até 30 mm.
 
 [folha_base_posterior.png](folha_base_posterior.png). Luz do jogo.
-Em cima o posterior, embaixo o três-quartos. Esquerda a folha anterior,
+Em cima o posterior, embaixo o três-quartos. Esquerda a anterior,
 direita esta.
 
-Leitura: a ponta lateral continua. A linha horizontal na transição com
-a coxa continua. A diferença para a folha anterior é pequena. Não está
-resolvido.
+Leitura: o pico visível estreita (cerca de 20 px). A ponta continua.
+A linha horizontal na coxa continua, mais fraca. Cintura e barriga
+não foram mexidas. Não está resolvido.
+
 
 
 
