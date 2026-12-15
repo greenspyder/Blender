@@ -1,0 +1,140 @@
+{
+ "frames": [
+  {
+   "video": "V29",
+   "t_s": 0.0,
+   "rotulo": "tras aberta: entradas desenhadas",
+   "categoria": "tras/desenho externo",
+   "arquivo": "frames/v29_t0p0.png",
+   "sha256": "63596b442cd6a17350bc5c4ef760943f26233709936d90fd60c943c9cd6f02f4",
+   "bytes": 117477
+  },
+  {
+   "video": "V29",
+   "t_s": 0.75,
+   "rotulo": "tras fechada: bandas redondas divisao",
+   "categoria": "tras/outline divisao",
+   "arquivo": "frames/v29_t0p75.png",
+   "sha256": "d4c60546f4defc71554e01eee8f2160515ba07c84a0e9395add936c8c980aea6",
+   "bytes": 136774
+  },
+  {
+   "video": "V29",
+   "t_s": 1.5,
+   "rotulo": "tras: entradas expostas",
+   "categoria": "tras/desenho externo",
+   "arquivo": "frames/v29_t1p5.png",
+   "sha256": "5c5676d72071e3c17579ae41a6e4d28a1cdcf1a8752098fd4dbec7254d9b6a0d",
+   "bytes": 132641
+  },
+  {
+   "video": "V29",
+   "t_s": 3.25,
+   "rotulo": "tras fechada: outline/sulco",
+   "categoria": "tras/outline divisao",
+   "arquivo": "frames/v29_t3p25.png",
+   "sha256": "c22885a903857c4297c8240a868b9ff8d35e0922685a22550a97ac9ccc752537",
+   "bytes": 138595
+  },
+  {
+   "video": "V29",
+   "t_s": 5.0,
+   "rotulo": "tras aberta (peca fora)",
+   "categoria": "tras/abertura bandas lateral",
+   "arquivo": "frames/v29_t5p0.png",
+   "sha256": "752b8839ccc4cd68aca8f0d9f870095f8120e06b5d2ec6e16a388bc2c7feb5c6",
+   "bytes": 137992
+  },
+  {
+   "video": "V29",
+   "t_s": 6.5,
+   "rotulo": "tras: desenho vagina/anus",
+   "categoria": "tras/desenho externo",
+   "arquivo": "frames/v29_t6p5.png",
+   "sha256": "ed8c64488e29a9adc7e6e9f7e87976ec14ae43b73ea8b63c1107557f1049945b",
+   "bytes": 129852
+  },
+  {
+   "video": "V25",
+   "t_s": 0.5,
+   "rotulo": "tres-quartos/perfil tras: outline",
+   "categoria": "tres-quartos/perfil",
+   "arquivo": "frames/v25_t0p5.png",
+   "sha256": "c6203f12ee5468a36e3ff5695139c18af1d3450e9bdb2aa1a924e430e530411b",
+   "bytes": 203666
+  },
+  {
+   "video": "V25",
+   "t_s": 1.75,
+   "rotulo": "tras: duas bandas divisao sulco",
+   "categoria": "tras/outline divisao",
+   "arquivo": "frames/v25_t1p75.png",
+   "sha256": "477a6e33e0f6c2c97250546d4007d0e239ee2ceb9fa27025fd61c9c35a20ca74",
+   "bytes": 208684
+  },
+  {
+   "video": "V25",
+   "t_s": 3.45,
+   "rotulo": "tres-quartos: banda/perfil",
+   "categoria": "tres-quartos/perfil",
+   "arquivo": "frames/v25_t3p45.png",
+   "sha256": "5cfb8fca70c11ff6e6c8fb34df963e71027a5aa01b9791c0fe75e4ec7866aa62",
+   "bytes": 209365
+  },
+  {
+   "video": "V25",
+   "t_s": 4.17,
+   "rotulo": "close: fenda + anus acima, pregas",
+   "categoria": "desenho externo/interior visivel",
+   "arquivo": "frames/v25_t4p17.png",
+   "sha256": "8d06b5c670e577b5d1c06d30b6233ba79bf401354148481df232098401816405",
+   "bytes": 150421
+  },
+  {
+   "video": "V25",
+   "t_s": 4.58,
+   "rotulo": "close: abertura abre ANTES contato",
+   "categoria": "abertura antes penetracao",
+   "arquivo": "frames/v25_t4p58.png",
+   "sha256": "9a00fbedb2951178eb57b0bfd4fef15e2645e51267725844f02c54217f916801",
+   "bytes": 157049
+  },
+  {
+   "video": "V25",
+   "t_s": 5.0,
+   "rotulo": "close: glande entra, abertura guiada",
+   "categoria": "abertura guiada tamanho",
+   "arquivo": "frames/v25_t5p0.png",
+   "sha256": "139d3b82af306fc6e5185a985569cefe09e0af3436d2b596ce6621608b035856",
+   "bytes": 158249
+  },
+  {
+   "video": "V25",
+   "t_s": 5.42,
+   "rotulo": "close: haste entra, fecha parcial",
+   "categoria": "abertura guiada tamanho",
+   "arquivo": "frames/v25_t5p42.png",
+   "sha256": "fdc138d7ccf03693f6ffa1b681a4b40c3f79b83c97a2ec3f1b0727ddf91b98f2",
+   "bytes": 108635
+  },
+  {
+   "video": "V25",
+   "t_s": 6.5,
+   "rotulo": "tres-quartos engajada",
+   "categoria": "tres-quartos/engajada",
+   "arquivo": "frames/v25_t6p5.png",
+   "sha256": "02741c79551ecefc5a8cacaa85aa21de780a284c9c0a7f5570b51294ddc11320",
+   "bytes": 201090
+  }
+ ],
+ "folha": {
+  "arquivo": "sheets/folha_referencia_v29_v25.png",
+  "sha256": "52870a442f4963f3ec54d63ac421ba73eff0bc5f59ad173bc3774b9b2c92ff1b",
+  "bytes": 1381153,
+  "dimensoes": [
+   1680,
+   1430
+  ]
+ },
+ "nota": "timestamps por -ss antes do -i (keyframe-seek aprox.); rotulos de vista observada, sem equivalencia de pose"
+}

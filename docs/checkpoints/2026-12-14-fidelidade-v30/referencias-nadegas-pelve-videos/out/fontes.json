@@ -1,0 +1,300 @@
+{
+ "videos": {
+  "V29_b1": {
+   "path": "~/workspace/user/media_library/video/b1/b1dbcb3ed10323ee9dd14c7a93034176bce10a74353840522ff46d0518d25aa4.mp4",
+   "sha256": "b1dbcb3ed10323ee9dd14c7a93034176bce10a74353840522ff46d0518d25aa4",
+   "bytes": 628824,
+   "nome_arquivo_e_o_hash": true,
+   "ffprobe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+     {
+      "codec_name": "h264",
+      "width": 368,
+      "height": 368,
+      "r_frame_rate": "24/1"
+     }
+    ],
+    "format": {
+     "duration": "6.916667",
+     "size": "628824"
+    }
+   }
+  },
+  "V25_81": {
+   "path": "~/workspace/user/media_library/video/81/81209057e077068ae3efc141d7a7d7fcad4a9838c7549b1e1840678c2fc602c7.mp4",
+   "sha256": "81209057e077068ae3efc141d7a7d7fcad4a9838c7549b1e1840678c2fc602c7",
+   "bytes": 528451,
+   "nome_arquivo_e_o_hash": true,
+   "ffprobe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+     {
+      "codec_name": "h264",
+      "width": 640,
+      "height": 362,
+      "r_frame_rate": "24/1"
+     }
+    ],
+    "format": {
+     "duration": "6.833333",
+     "size": "528451"
+    }
+   }
+  }
+ },
+ "spec": {
+  "path": "~/workspace/rose-1.4.10/phase-2-2/VIDEO_REPRODUCTION_SPEC.md",
+  "sha256": "f919f98a4a71661503d0ab04dea770e7096f6a17418bf595fe84cbb36ef2266d",
+  "bytes": 623745,
+  "ocorrencias": {
+   "V29_b1": [
+    {
+     "linha": 6764,
+     "trecho": "**Arquivo:** `b1/b1dbcb3ed10323ee9dd14c7a93034176bce10a74353840522ff46d0518d25aa4.mp4` (628.824 bytes, 6,92 s, 368×368@24, sem áudio). Toon 3D. Enviado por Lucas em 2026-12-08 22:44 como referência exata da abertura/fech"
+    },
+    {
+     "linha": 7523,
+     "trecho": "`b1/b1dbcb3ed10323ee9dd14c7a93034176bce10a74353840522ff46d0518d25aa4.mp4`"
+    }
+   ],
+   "V25_81": [
+    {
+     "linha": 6225,
+     "trecho": "**Arquivo:** `81/81209057e077068ae3efc141d7a7d7fcad4a9838c7549b1e1840678c2fc602c7.mp4`"
+    },
+    {
+     "linha": 7519,
+     "trecho": "640×360@30, sem áudio); V25 `81/81209057…mp4` (6,83 s, 640×362@24, sem"
+    }
+   ]
+  }
+ },
+ "reference_frames": {
+  "reference-frames": [
+   "v29"
+  ],
+  "reference_frames": [
+   "hibana_code_arct_main",
+   "ui_game"
+  ],
+  "v29_frames": 28,
+  "v25_dir_existe": false
+ },
+ "memoria": {
+  "topicos": [
+   {
+    "arquivo": "memory/topics/rose-references-and-reaction.md",
+    "linha": 11,
+    "trecho": "- O mapeamento exato de quais vídeos V1–V25 são do amplected ainda está por confirmar. Candidatos mais prováveis: os toon 3D V19–V22 e V23–V25. Não afirmar sem conferir. O Lucas já enviou vídeos desse artista, então os f"
+   },
+   {
+    "arquivo": "memory/topics/rose-references-and-reaction.md",
+    "linha": 31,
+    "trecho": "- Tamanhos de abertura do V25 (para o trabalho de toque): fenda ~30–35 px, oval ~45–47 px antes da entrada, ~60+ px ao redor da glande, ~40 px ao redor da haste; as mãos do parceiro afastam as nádegas. A abertura segue o"
+   },
+   {
+    "arquivo": "memory/topics/rose-touch-hands-and-clipping.md",
+    "linha": 24,
+    "trecho": "- Números de referência: a abertura do V25 segue o diâmetro local (ver rose-references-and-reaction.md); V5/V15 movem as nádegas juntas como massa inteira (rolamento ~3–5°, balanço lateral ~1,5%, alongamento vertical ~30"
+   }
+  ],
+  "diaria": [
+   {
+    "arquivo": "memory/2026-12-08.md",
+    "linha": 62,
+    "trecho": "- **Correção de estado — frames agora comitados:** substituindo a nota anterior de que `phase-2-2/` não estava em repositório git, foi criado um git próprio em `~/workspace/rose-1.4.10/phase-2-2/`, separado do checkout d"
+   },
+   {
+    "arquivo": "memory/2026-12-08.md",
+    "linha": 63,
+    "trecho": "- **V23–V25 recebidos e frames representativos incluídos no commit:** Lucas enviou três clipes curtos e pediu atenção a: no oral, ela puxa/suga com a boca e a bochecha evidencia a sucção; nos outros dois, como a vagina s"
+   },
+   {
+    "arquivo": "memory/2026-12-08.md",
+    "linha": 67,
+    "trecho": "- **Artista amplected e referências-chave:** Lucas informou que os 8 modelos Blender são do artista **amplected** e que já enviou alguns vídeos desse artista. Como agora há modelos e vídeos do mesmo artista, os frames de"
+   },
+   {
+    "arquivo": "memory/2026-12-08.md",
+    "linha": 75,
+    "trecho": "- **Correção/atualização: análise de V23–V25 concluída**, substituindo a nota anterior de que ela permanecia pendente e de que ainda não se sabia qual era o oral. As seções §2.23–§2.25 foram registradas em `~/workspace/r"
+   },
+   {
+    "arquivo": "memory/2026-12-08.md",
+    "linha": 78,
+    "trecho": "- **V25 identificado:** vaginal com close-up da inserção, mesma personagem, cenário e peça do V23, em toon 3D e três partes separadas por dois cortes. No close-up, a abertura passa de fenda vertical estreita de cerca de "
+   },
+   {
+    "arquivo": "memory/2026-12-08.md",
+    "linha": 79,
+    "trecho": "- **Frames de V23–V25 refinados (2026-12-08, commit `a47faba`):** os cinco frames representativos de cada um foram substituídos pelos momentos medidos — V23 olhos abertos → fechados (q1/q8/q15/q22/q30), V24 bochecha chei"
+   },
+   {
+    "arquivo": "memory/2026-12-08.md",
+    "linha": 104,
+    "trecho": "- [event|medium] Lucas sent three new reference videos, V23–V25, on 2026-12-08 (~7 s each, same short-clip format as V19–V22): V23 d7/d760879a… (640×362 @ 24 fps, 6.96 s), V24 93/93a0c5cd… (640×360 @ 30 fps, 6.77 s), V25"
+   },
+   {
+    "arquivo": "memory/2026-12-08.md",
+    "linha": 108,
+    "trecho": "- [fact|medium] Reference keyframes are now committed in a dedicated git repo in phase-2-2/ (separate from the game checkout), commit 4036b17: 167 files — 165 PNG frames (48 MB) plus the README and the extraction script."
+   },
+   {
+    "arquivo": "memory/2026-12-08.md",
+    "linha": 189,
+    "trecho": "- [event|high] V23–V25 frame-by-frame analysis completed and delivered to Lucas on 2026-12-08 (spec §2.23–§2.25; it had been ready since ~05:35 UTC but was never sent until the 10:37 message). V24 (oral, 2D anime): the c"
+   },
+   {
+    "arquivo": "memory/2026-12-08.md",
+    "linha": 288,
+    "trecho": "## Atualização — entrega V23–V25 (2026-12-08)"
+   },
+   {
+    "arquivo": "memory/2026-12-08.md",
+    "linha": 290,
+    "trecho": "- **Correção de estado:** substituindo a nota anterior de que o resultado da análise V23–V25 nunca havia sido enviado a Lucas no chat, os achados foram finalmente entregues a ele nesta conversa (bochecha/sucção no V24, a"
+   },
+   {
+    "arquivo": "memory/2026-12-08.md",
+    "linha": 759,
+    "trecho": "- **Requisito central do toque — nádegas abrem caminho, não afundam:** Lucas alertou que o erro do Grok foi a nádega reagir afundando onde a peça encosta, de forma artificial, contrária às referências e mais feia que o p"
+   },
+   {
+    "arquivo": "memory/2026-12-08.md",
+    "linha": 769,
+    "trecho": "- **V29 salvo e analisado como referência de abertura/fechamento das nádegas:** Lucas enviou às 22:44 `~/workspace/user/media_library/video/b1/b1dbcb3ed10323ee9dd14c7a93034176bce10a74353840522ff46d0518d25aa4.mp4` (628.82"
+   },
+   {
+    "arquivo": "memory/2026-12-08.md",
+    "linha": 770,
+    "trecho": "- **Índice de referências para desenvolvimento concluído:** Lucas pediu um agente em paralelo para avaliar quais dos vídeos realmente ajudam e podem facilitar o desenvolvimento por documentação e referências aos arquivos"
+   },
+   {
+    "arquivo": "memory/2026-12-09.md",
+    "linha": 15,
+    "trecho": "- **Índice de referências para a IA (concluído 2026-12-08 22:54):** `REFERENCE_INDEX_FOR_AI.md` (277 linhas, 47.305 bytes), commit `6787811` no repo local `phase-2-2/` (\"Add AI-usable reference index mapping code areas t"
+   },
+   {
+    "arquivo": "memory/2026-12-09.md",
+    "linha": 37,
+    "trecho": "- **V29 salvo como referência de abertura/fechamento das nádegas (Lucas, 2026-12-08 22:44):** arquivo `~/workspace/user/media_library/video/b1/b1dbcb3ed10323ee9dd14c7a93034176bce10a74353840522ff46d0518d25aa4.mp4` (628.82"
+   },
+   {
+    "arquivo": "memory/2026-12-09.md",
+    "linha": 42,
+    "trecho": "- **Frentes noturnas apenas em definição, não ativadas:** Lucas quer foco em só 3 frentes. Foram propostas boca com mecanismo novo e personagem viva (reação/respiração), mas ele respondeu \"Ainda nao\" e pediu conversa ant"
+   },
+   {
+    "arquivo": "memory/2026-12-09.md",
+    "linha": 100,
+    "trecho": "- **Titjob + nádegas + proporção da peça — `6e1f575` (concluído 2026-12-08 23:34, ZIP entregue para S25):** commit `6e1f575` \"Center the titjob piece, thrust it along the chest, and hold the buttocks open until the piece"
+   },
+   {
+    "arquivo": "memory/2026-12-09.md",
+    "linha": 114,
+    "trecho": "- **Frentes dos agentes da noite (em definição, 2026-12-08 23:52 — NÃO começar ainda):** (1) análise de como melhorar o esqueleto/rig do Blender para a melhor simulação (seios e nádegas \"interagíveis\", pontos de contato "
+   },
+   {
+    "arquivo": "memory/2026-12-09.md",
+    "linha": 215,
+    "trecho": "- **Agentes da noite — Hibana (proposta, Lucas 2026-12-09 02:06):** o Lucas vai dormir em breve; primeiro espera o Grok terminar o bake e comitar; depois vai pedir ao Muse para criar agentes separados para inspecionar e "
+   },
+   {
+    "arquivo": "memory/2026-12-09.md",
+    "linha": 217,
+    "trecho": "- **Agentes da noite — Hibana, 6 agentes (Lucas, 2026-12-09 02:07):** o Lucas propôs 6 agentes (2 por frente), cada um com uma parte diferente do mesmo trabalho. **Não começar ainda** — só a proposta; ele cria quando o G"
+   },
+   {
+    "arquivo": "memory/2026-12-09.md",
+    "linha": 219,
+    "trecho": "- **Agentes da noite — Hibana, +3 de análise (Lucas, 2026-12-09 02:11):** o Lucas propôs mais 3 agentes (total 9: 6 de implementação + 3 de análise), para olhar tudo que pode melhorar considerando o novo modelo (Hibana) "
+   },
+   {
+    "arquivo": "memory/2026-12-09.md",
+    "linha": 571,
+    "trecho": "- **NOVA REFERÊNCIA PRINCIPAL — vídeo completo da Hibana enviado por Lucas (2026-12-09 22:31):** Lucas enviou `~/workspace/user/media_library/video/11/11fa7664a202d6e00f68037b9eca49fca2e927ff5c880b3ddaf90a39013f7ec9.mp4`"
+   },
+   {
+    "arquivo": "memory/2026-12-09.md",
+    "linha": 615,
+    "trecho": "- **CORREÇÃO/ATUALIZAÇÃO — vídeo completo da Hibana analisado como V30, não V29 (2026-12-09 23:02):** supersede qualquer nota que mandasse documentá-lo como V29; V29 já existia no spec. Foram extraídos 663 PNGs em `~/wor"
+   },
+   {
+    "arquivo": "memory/2026-12-10.md",
+    "linha": 48,
+    "trecho": "- **Anatomy plan completed (`phase-2-2/ANATOMY_PLAN.md`):** Vaginal anchor is correctly placed at rest (2.9 mm from skin, inside pink patch in `ride`); oral anchor is exact (0.3 mm). Mouth depth is 72 mm and throat does "
+   },
+   {
+    "arquivo": "memory/2026-12-10.md",
+    "linha": 77,
+    "trecho": "- **Vídeo completo da Hibana — referência principal (Lucas, 2026-12-09 22:31):** ele enviou o vídeo completo da personagem que estamos usando agora (`~/workspace/user/media_library/video/11/11fa7664a202d6e00f68037b9eca49"
+   },
+   {
+    "arquivo": "memory/2026-12-11.md",
+    "linha": 154,
+    "trecho": "- V23–V25 (Lucas, 2026-12-08; análise CONCLUÍDA, spec §2.23–§2.25, commit `a47faba`): V23 (loop exato de 15 quadros a 1,6 Hz, peça engajada); V24 (oral: a bochecha afunda com a sucção na retirada — sucção é canal de fase"
+   },
+   {
+    "arquivo": "memory/2026-12-11.md",
+    "linha": 198,
+    "trecho": "- **Planejamento da anatomia — CONCLUÍDO (2026-12-10 ~00:44, `~/workspace/rose-1.4.10/phase-2-2/ANATOMY_PLAN.md`):** **Medições novas:** âncora vaginal **no lugar em repouso** (2,9 mm da pele, dentro do rosa do patch da "
+   },
+   {
+    "arquivo": "memory/2026-12-12.md",
+    "linha": 62,
+    "trecho": "- **V29 — referência de abertura/fechamento das nádegas (Lucas, 2026-12-08 22:44):** vídeo novo salvo em `~/workspace/user/media_library/video/b1/b1dbcb3ed10323ee9dd14c7a93034176bce10a74353840522ff46d0518d25aa4.mp4` (628"
+   },
+   {
+    "arquivo": "memory/2026-12-12.md",
+    "linha": 64,
+    "trecho": "- **Detalhe genital do V29 (Lucas, 2026-12-08 23:52):** no V29 a vagina e o ânus estão bem desenhados no modelo — quando as bandas abrem, as duas aberturas aparecem distintas e detalhadas (não é só uma fenda). **Uma das "
+   },
+   {
+    "arquivo": "memory/2026-12-12.md",
+    "linha": 209,
+    "trecho": "- **V30 — análise do vídeo completo da Hibana CONCLUÍDA (2026-12-09 23:02, commit local `e8f75fb` no repo `phase-2-2`, sem remote):** **o vídeo é V30, não V29** (o V29 já existe no spec §2.29, traseira debruçada na mesa)"
+   }
+  ]
+ },
+ "documentacao_v67": {
+  "RELATORIO.md": {
+   "sha256": "1abf35f218d80bd78a5f8a845884065797dde6c82b834b3a09f622ee32c522b2",
+   "bytes": 7669,
+   "mencoes_hash_b1": 0,
+   "mencoes_hash_81": 0
+  },
+  "PASSAGEM_GROK_01.md": {
+   "sha256": "179eeefd044f5551f49742f766a9eae11b09a07e5359bbaab5acde3bf00dc5e8",
+   "bytes": 488751,
+   "mencoes_hash_b1": 0,
+   "mencoes_hash_81": 0
+  },
+  "INDICE_PATHS_HASHES.md": {
+   "sha256": "343b6eda93c4c96b541f9033372c6801f828b39c11768ef586f6aa6570bc9a92",
+   "bytes": 3179503,
+   "mencoes_hash_b1": 0,
+   "mencoes_hash_81": 0
+  }
+ },
+ "nadegas_v24_v25": {
+  "v24": {
+   "dir": "workspace/scratch/nadegas-pose-deformacao-v24-2026-12-14",
+   "existe": true,
+   "DONE": true,
+   "RELATORIO": true,
+   "MANIFESTO": true,
+   "RELATORIO_sha256": "5d78ac448cc15c737c8d66e2eb6f32a4bcb58b9727c359bef78caccbf3eac282"
+  },
+  "v25": {
+   "dir": "workspace/scratch/nadegas-pose-deformacao-v25-2026-12-14",
+   "existe": true,
+   "DONE": false,
+   "RELATORIO": false,
+   "MANIFESTO": false
+  }
+ },
+ "BRIEF.json": "3cf6677d475ff4d583bb7226cc32e26e0f5350dcfd2c8ee78b196bffe0fd3151"
+}

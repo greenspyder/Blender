@@ -1,0 +1,161 @@
+{
+ "ok": true,
+ "n_checks": 31,
+ "checks": [
+  {
+   "check": "hash_nome_V29_b1",
+   "ok": true,
+   "detalhe": "b1dbcb3ed10323ee9dd14c7a93034176bce10a74353840522ff46d0518d25aa4"
+  },
+  {
+   "check": "hash_nome_V25_81",
+   "ok": true,
+   "detalhe": "81209057e077068ae3efc141d7a7d7fcad4a9838c7549b1e1840678c2fc602c7"
+  },
+  {
+   "check": "spec_tem_os_dois",
+   "ok": true,
+   "detalhe": "{'V29_b1': 2, 'V25_81': 2}"
+  },
+  {
+   "check": "reference_frames_v29_28",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "frames_14",
+   "ok": true,
+   "detalhe": "14"
+  },
+  {
+   "check": "frame_frames/v29_t0p0.png",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "frame_frames/v29_t0p75.png",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "frame_frames/v29_t1p5.png",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "frame_frames/v29_t3p25.png",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "frame_frames/v29_t5p0.png",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "frame_frames/v29_t6p5.png",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "frame_frames/v25_t0p5.png",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "frame_frames/v25_t1p75.png",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "frame_frames/v25_t3p45.png",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "frame_frames/v25_t4p17.png",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "frame_frames/v25_t4p58.png",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "frame_frames/v25_t5p0.png",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "frame_frames/v25_t5p42.png",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "frame_frames/v25_t6p5.png",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "folha_hash",
+   "ok": true,
+   "detalhe": "52870a442f4963f3ec54d63ac421ba73eff0bc5f59ad173bc3774b9b2c92ff1b"
+  },
+  {
+   "check": "categoria_tras/outline divisao",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "categoria_tres-quartos/perfil",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "categoria_abertura antes penetracao",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "analise_contem_JA SALVO",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "analise_contem_V29",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "analise_contem_V25",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "analise_contem_sem equivalente",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "analise_contem_canal",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "analise_contem_v24",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "analise_contem_v25",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "analise_contem_Grok",
+   "ok": true,
+   "detalhe": ""
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "frente": "referencias-nadegas-pelve-videos-2026-12-15",
+ "arquivos": {
+  ".lock": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  "BRIEF.json": {
+   "sha256": "3cf6677d475ff4d583bb7226cc32e26e0f5350dcfd2c8ee78b196bffe0fd3151",
+   "bytes": 1398
+  },
+  "README.md": {
+   "sha256": "f414d8634aebd344159105a1a079ed51c3c4a6a042c92c4fb18151fa74082177",
+   "bytes": 1437
+  },
+  "RELATORIO.md": {
+   "sha256": "a1871ca885588ce574e26639bd5e363b281a2ed605fe50a92abd94241dc0234c",
+   "bytes": 3300
+  },
+  "frames/v25_t0p5.png": {
+   "sha256": "c6203f12ee5468a36e3ff5695139c18af1d3450e9bdb2aa1a924e430e530411b",
+   "bytes": 203666
+  },
+  "frames/v25_t1p75.png": {
+   "sha256": "477a6e33e0f6c2c97250546d4007d0e239ee2ceb9fa27025fd61c9c35a20ca74",
+   "bytes": 208684
+  },
+  "frames/v25_t3p45.png": {
+   "sha256": "5cfb8fca70c11ff6e6c8fb34df963e71027a5aa01b9791c0fe75e4ec7866aa62",
+   "bytes": 209365
+  },
+  "frames/v25_t4p17.png": {
+   "sha256": "8d06b5c670e577b5d1c06d30b6233ba79bf401354148481df232098401816405",
+   "bytes": 150421
+  },
+  "frames/v25_t4p58.png": {
+   "sha256": "9a00fbedb2951178eb57b0bfd4fef15e2645e51267725844f02c54217f916801",
+   "bytes": 157049
+  },
+  "frames/v25_t5p0.png": {
+   "sha256": "139d3b82af306fc6e5185a985569cefe09e0af3436d2b596ce6621608b035856",
+   "bytes": 158249
+  },
+  "frames/v25_t5p42.png": {
+   "sha256": "fdc138d7ccf03693f6ffa1b681a4b40c3f79b83c97a2ec3f1b0727ddf91b98f2",
+   "bytes": 108635
+  },
+  "frames/v25_t6p5.png": {
+   "sha256": "02741c79551ecefc5a8cacaa85aa21de780a284c9c0a7f5570b51294ddc11320",
+   "bytes": 201090
+  },
+  "frames/v29_t0p0.png": {
+   "sha256": "63596b442cd6a17350bc5c4ef760943f26233709936d90fd60c943c9cd6f02f4",
+   "bytes": 117477
+  },
+  "frames/v29_t0p75.png": {
+   "sha256": "d4c60546f4defc71554e01eee8f2160515ba07c84a0e9395add936c8c980aea6",
+   "bytes": 136774
+  },
+  "frames/v29_t1p5.png": {
+   "sha256": "5c5676d72071e3c17579ae41a6e4d28a1cdcf1a8752098fd4dbec7254d9b6a0d",
+   "bytes": 132641
+  },
+  "frames/v29_t3p25.png": {
+   "sha256": "c22885a903857c4297c8240a868b9ff8d35e0922685a22550a97ac9ccc752537",
+   "bytes": 138595
+  },
+  "frames/v29_t5p0.png": {
+   "sha256": "752b8839ccc4cd68aca8f0d9f870095f8120e06b5d2ec6e16a388bc2c7feb5c6",
+   "bytes": 137992
+  },
+  "frames/v29_t6p5.png": {
+   "sha256": "ed8c64488e29a9adc7e6e9f7e87976ec14ae43b73ea8b63c1107557f1049945b",
+   "bytes": 129852
+  },
+  "front.json": {
+   "sha256": "2a52ce4ea91ce7e76cceb26820290fa8b9fa9b61e074f7abb406a876c764c948",
+   "bytes": 2914
+  },
+  "out/analise.md": {
+   "sha256": "f3f9bf8758f800fb0f7515f157f09ab0306c84b59a057118efefe695c8cfb4be",
+   "bytes": 6713
+  },
+  "out/extracao.json": {
+   "sha256": "a1e5a91c8028cf5c1cfd57fae9e91323b8f94514a9d1895f416da5255c6ca51d",
+   "bytes": 4121
+  },
+  "out/fontes.json": {
+   "sha256": "6f5d104287749b4fe67ce58365290a7071032486e1a0511d8b19e834419870ad",
+   "bytes": 13868
+  },
+  "resultados/testes.json": {
+   "sha256": "bee0d6c72b91b5b9e32f7be0e679aca074e1a7aa295032a1ee435d52cb3ccbc0",
+   "bytes": 2741
+  },
+  "scripts/extrair_frames.py": {
+   "sha256": "a18298d18825a89a2ff7b52cd4e0af1b9230aef409bb2abb2c31b5ded7323e6d",
+   "bytes": 4039
+  },
+  "scripts/passo_fontes.py": {
+   "sha256": "8946cc756607fd08c872a9281f8e94ae11702c72d9d333a14fd469b19de45374",
+   "bytes": 4265
+  },
+  "scripts/passo_manifesto.py": {
+   "sha256": "91ae10a968134f201e98a3711412de6ad442d9c2c70db0d742f0ef3d9b108143",
+   "bytes": 823
+  },
+  "scripts/passo_testes.py": {
+   "sha256": "8f4b8a9849ea81c52aa73e30e38cb57ba97a642dfa6236c8fd2728919c10562b",
+   "bytes": 1836
+  },
+  "sheets/folha_referencia_v29_v25.png": {
+   "sha256": "52870a442f4963f3ec54d63ac421ba73eff0bc5f59ad173bc3774b9b2c92ff1b",
+   "bytes": 1381153
+  }
+ }
+}
