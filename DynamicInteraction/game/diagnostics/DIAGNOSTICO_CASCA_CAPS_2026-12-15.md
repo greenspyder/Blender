@@ -133,17 +133,21 @@ O still do posterior (Cycles, luz de cima da câmera) continua uma massa
 só no topo das nádegas. A fenda para antes da faixa de cima. Não houve
 bake nem export. Não há folha.
 
-## Folha da base — malha densa
+## Folha da base — forma, oclusão e paredes juntas
 
-[folha_base_posterior.png](folha_base_posterior.png). Pose base, eixo
-posterior, a mesma luz do julgamento. À esquerda o corpo como está. À
-direita, 671 verts do casco denso, até 31 mm: o centro recua, as coroas
-saem, a fenda sobe até a lombar.
+A bancada usava key 1,05 apontado na câmera posterior e ambiente 0,85.
+O palco do jogo é outro: key 0,5 de frente (`-50°, 30°`), rim 1,0
+atrás e de cima (`-60°, 180°`), ambiente 1,15. A folha nova usa essa luz.
 
-Leitura: a fenda não alcança o topo da faixa. O topo das nádegas
-continua uma massa só, lisa. Na faixa, o centro clareia em vez de abrir
-(y220, notch 50 vai a 25). A fenda que já existia mais abaixo permanece,
-e não sobe.
+[folha_base_posterior.png](folha_base_posterior.png). Esquerda, a base
+nessa luz. Direita, os três juntos no casco denso: sulco de 26 mm,
+oclusão 0,86 no sulco, normal das paredes tirada do key e do rim.
+
+Leitura: o centro do topo deixou de clarear (y160, vale 221 vai a 182).
+Não é cratera. O que resta: o notch fica em ~40, o vale em ~175. É um
+escurecimento macio no meio da faixa, não duas massas separadas. A fenda
+sobe mais do que na folha anterior e ainda não parte o topo.
+
 
 
 
