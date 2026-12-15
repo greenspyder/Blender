@@ -588,10 +588,15 @@ func _apply_base_pose() -> void:
 ## malha atual e chaveado pela posicao de repouso quantizada (0,1 mm),
 ## no molde do corretivo de cabelo (4eb2057).
 const AMAZON_BUTTOCK_FIX_JSON := "res://ui/menu_v2/amazon_buttock_corrective.json"
+## Frente C nadegas6 (2026-12-15): mesmo molde por pose p/ cum/titjob/blow
+## (buttock_corrective_<pose>.json, campo pose-space mascarado pelos
+## vertices visiveis posterior/perfil/tres-quartos, convertido p/ repouso
+## via J^-1; ver gerar_corretivos.py no scratch da frente).
+const BUTTOCK_FIX_POSES := ["amazon", "cum", "titjob", "blow"]
 
 
 func _apply_amazon_buttock_fix() -> void:
-	if _pose_id != "amazon" or _model == null:
+	if not (_pose_id in BUTTOCK_FIX_POSES) or _model == null:
 		return
 	var body_mi: MeshInstance3D = null
 	var body_verts := -1
@@ -613,10 +618,12 @@ func _apply_amazon_buttock_fix() -> void:
 	var src := body_mi.mesh as ArrayMesh
 	if src == null or src.get_surface_count() == 0:
 		return
-	if not FileAccess.file_exists(AMAZON_BUTTOCK_FIX_JSON):
-		push_warning("[PoseStage] amazon buttock fix: JSON nao encontrado")
+	var fix_json := AMAZON_BUTTOCK_FIX_JSON if _pose_id == "amazon" \
+		else "res://ui/menu_v2/buttock_corrective_%s.json" % _pose_id
+	if not FileAccess.file_exists(fix_json):
+		push_warning("[PoseStage] buttock fix: JSON nao encontrado")
 		return
-	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(AMAZON_BUTTOCK_FIX_JSON))
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(fix_json))
 	var verts_list: Array = data.get("verts", [])
 	if verts_list.is_empty():
 		return
@@ -626,25 +633,25 @@ func _apply_amazon_buttock_fix() -> void:
 	for entry in verts_list:
 		var k := Vector3i(int(entry[0]), int(entry[1]), int(entry[2]))
 		per_pos[k] = Vector3(float(entry[3]), float(entry[4]), float(entry[5])) * 0.0001
-	var arrays0: Array = src.surface_get_arrays(0)
-	var verts: PackedVector3Array = arrays0[Mesh.ARRAY_VERTEX]
+	# Todas as superficies: a casca lateral do quadril (asa do titjob)
+	# vive na superficie 1; chave por posicao nao casa fora da regiao.
 	var applied := 0
 	var missed := 0
-	for vi in verts.size():
-		var v := verts[vi]
-		var k := Vector3i(roundi(v.x * 10000.0), roundi(v.y * 10000.0), roundi(v.z * 10000.0))
-		if per_pos.has(k):
-			verts[vi] = v + per_pos[k]
-			applied += 1
-		else:
-			missed += 1
 	var fixed := ArrayMesh.new()
 	for b in src.get_blend_shape_count():
 		fixed.add_blend_shape(src.get_blend_shape_name(b))
 	for s in src.get_surface_count():
 		var arr: Array = src.surface_get_arrays(s)
-		if s == 0:
-			arr[Mesh.ARRAY_VERTEX] = verts
+		var verts: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+		for vi in verts.size():
+			var v := verts[vi]
+			var k := Vector3i(roundi(v.x * 10000.0), roundi(v.y * 10000.0), roundi(v.z * 10000.0))
+			if per_pos.has(k):
+				verts[vi] = v + per_pos[k]
+				applied += 1
+			else:
+				missed += 1
+		arr[Mesh.ARRAY_VERTEX] = verts
 		fixed.add_surface_from_arrays(src.surface_get_primitive_type(s), arr, src.surface_get_blend_shape_arrays(s))
 		var ns := fixed.get_surface_count() - 1
 		fixed.surface_set_material(ns, src.surface_get_material(s))
@@ -652,7 +659,7 @@ func _apply_amazon_buttock_fix() -> void:
 		if nm != "":
 			fixed.surface_set_name(ns, nm)
 	body_mi.mesh = fixed
-	print("[PoseStage] amazon buttock fix aplicado: %d verts, %d sem delta" % [applied, missed])
+	print("[PoseStage] buttock fix %s aplicado: %d verts, %d sem delta" % [_pose_id, applied, missed])
 
 
 ## Cabelo da frente (D-N5, rota b2): corretivo por pose em espaco de
