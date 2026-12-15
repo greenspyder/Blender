@@ -133,6 +133,19 @@ O still do posterior (Cycles, luz de cima da câmera) continua uma massa
 só no topo das nádegas. A fenda para antes da faixa de cima. Não houve
 bake nem export. Não há folha.
 
+## Folha da base — malha densa
+
+[folha_base_posterior.png](folha_base_posterior.png). Pose base, eixo
+posterior, a mesma luz do julgamento. À esquerda o corpo como está. À
+direita, 671 verts do casco denso, até 31 mm: o centro recua, as coroas
+saem, a fenda sobe até a lombar.
+
+Leitura: a fenda não alcança o topo da faixa. O topo das nádegas
+continua uma massa só, lisa. Na faixa, o centro clareia em vez de abrir
+(y220, notch 50 vai a 25). A fenda que já existia mais abaixo permanece,
+e não sobe.
+
+
 
 
 
