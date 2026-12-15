@@ -133,23 +133,21 @@ O still do posterior (Cycles, luz de cima da câmera) continua uma massa
 só no topo das nádegas. A fenda para antes da faixa de cima. Não houve
 bake nem export. Não há folha.
 
-## Folha afastada — a origem do salto
+## Folha — forma de repouso, curva inteira
 
-Não é peso nem helper. A pose do `DEF-ass` é o próprio repouso, a
-escala é 1, e a largura posada é igual à do vértice de repouso
-(18 cm na coxa, 25 cm no pico). O corretivo de redondeza empurra no
-máximo 15 mm para fora e ficou de fora desta folha.
-
-O salto foi editado no vértice de repouso, não puxado depois do
-skinning. 60 verts, até 30 mm.
+A faixa externa do repouso, da coxa à cintura, foi levada a uma curva
+contínua. Não é corte da ponta: o trecho de |x| > 10 cm escala junto.
+596 verts, até 53 mm. O pico medido cai (226 mm vai a 188 mm). O centro
+da fenda não entra.
 
 [folha_base_posterior.png](folha_base_posterior.png). Luz do jogo.
-Em cima o posterior, embaixo o três-quartos. Esquerda a anterior,
-direita esta.
+Posterior e três-quartos: esquerda a anterior, direita agora.
+Perfil: esquerda sem a forma, direita com a forma.
 
-Leitura: o pico visível estreita (cerca de 20 px). A ponta continua.
-A linha horizontal na coxa continua, mais fraca. Cintura e barriga
-não foram mexidas. Não está resolvido.
+Leitura: a ponta lateral continua, no posterior e no perfil. A linha
+horizontal na transição com a coxa continua. A curva ainda não é uma
+massa redonda. Não está resolvido.
+
 
 
 
