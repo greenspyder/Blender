@@ -117,5 +117,22 @@ lóbulo passa do centro e enfia por baixo do outro. A faixa de cima
 fecha em vez de abrir — y230, notch 63 vai a 23, o vale sobe de 154
 para 170. O lóbulo encara o key. Não há folha.
 
+## Malha fonte — medido, não exportado
+
+`body.011` na `hibana_base.blend`, frame 2. A gaiola tem 3299 verts,
+espelho, subsurf e um smooth de fator 0,5. O posterior é −Y. A fenda
+já existe na nádega. A faixa de cima, na pose, é quase plana: relevo
+5 mm em z 1,12 e 1 mm em z 1,20.
+
+86 verts da gaiola que caem nessa faixa foram esculpidos, no máximo
+27 mm, com queda até a lombar e sem cavar a fenda que já é funda. Depois
+do subsurf e do smooth, o relevo em z 1,12 vai de 5 mm para 25 mm, e
+em z 1,20 de 1 mm para 11 mm. Em z 1,24 sobra 3 mm.
+
+O still do posterior (Cycles, luz de cima da câmera) continua uma massa
+só no topo das nádegas. A fenda para antes da faixa de cima. Não houve
+bake nem export. Não há folha.
+
+
 
 
