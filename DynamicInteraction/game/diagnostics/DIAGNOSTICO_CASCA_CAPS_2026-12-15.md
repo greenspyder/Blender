@@ -133,18 +133,21 @@ O still do posterior (Cycles, luz de cima da câmera) continua uma massa
 só no topo das nádegas. A fenda para antes da faixa de cima. Não houve
 bake nem export. Não há folha.
 
-## Folha afastada — silhueta arredondada
+## Folha afastada — comparação com a anterior
 
-A saia vinha do empurrão lateral. A ponta do quadril agora entra
-(~16 mm) e a coroa fica atrás, fora da borda. A fenda e a queda na
-coxa continuam.
+A leitura anterior estava errada: a ponta continuava na imagem. A saia
+medida no posterior é um salto de 16 cm para 24 cm na altura da nádega.
+Puxar essa borda para uma curva (até 55 mm, 190 verts) não tirou a ponta
+da imagem.
 
 [folha_base_posterior.png](folha_base_posterior.png). Luz do jogo.
-Esquerda o posterior, direita o três-quartos.
+Em cima o posterior, embaixo o três-quartos. Esquerda a folha anterior,
+direita esta.
 
-Leitura: a ponta lateral sumiu. O contorno das duas massas é curva,
-não saia. A fenda continua. O que resta: uma linha horizontal ainda
-lê na transição da nádega com a coxa.
+Leitura: a ponta lateral continua. A linha horizontal na transição com
+a coxa continua. A diferença para a folha anterior é pequena. Não está
+resolvido.
+
 
 
 
