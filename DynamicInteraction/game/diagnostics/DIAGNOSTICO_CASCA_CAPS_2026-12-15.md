@@ -133,20 +133,21 @@ O still do posterior (Cycles, luz de cima da câmera) continua uma massa
 só no topo das nádegas. A fenda para antes da faixa de cima. Não houve
 bake nem export. Não há folha.
 
-## Folha — forma de repouso, curva inteira
+## Folha — volume e profundidade
 
-A faixa externa do repouso, da coxa à cintura, foi levada a uma curva
-contínua. Não é corte da ponta: o trecho de |x| > 10 cm escala junto.
-596 verts, até 53 mm. O pico medido cai (226 mm vai a 188 mm). O centro
-da fenda não entra.
+A prateleira da coxa é profundidade, não largura: as costas saltam de
+-44 mm para -117 mm em 8 cm. A forma agora leva essa casca a uma curva
+(pico -140 mm, caindo até a coxa e a cintura), mais cheia na bochecha
+do que na fenda. A barriga só perde o excesso da frente. A largura
+continua na curva. 1512 verts, até 57 mm.
 
 [folha_base_posterior.png](folha_base_posterior.png). Luz do jogo.
-Posterior e três-quartos: esquerda a anterior, direita agora.
-Perfil: esquerda sem a forma, direita com a forma.
+Posterior, três-quartos e perfil. Esquerda a anterior, direita agora.
 
-Leitura: a ponta lateral continua, no posterior e no perfil. A linha
-horizontal na transição com a coxa continua. A curva ainda não é uma
-massa redonda. Não está resolvido.
+Leitura: o perfil arredonda um pouco. A ponta lateral continua. A linha
+horizontal na coxa continua. A barriga no perfil continua à frente.
+Não está resolvido.
+
 
 
 
