@@ -1,0 +1,51 @@
+# Diagnóstico — caps na casca, pose base (2026-12-15)
+
+Estado: só diagnóstico. Nada entrou na pose. A base do jogo não foi
+editada. Não há folha: a traseira ainda não mostra duas massas
+separadas em luz normal.
+
+A câmera é o −Z da pelve (`DEF-spine`), a mesma do julgamento
+anterior. Luz igual (ambiente 0,85, key 1,05 vindo de cima da
+câmera, sem sombra). Sem roupa.
+
+## O que a casca aceita
+
+O corretivo, na prova, só mexe em vértices da `body_011` cuja normal
+skinada encara esse posterior, na caixa de repouso da nádega. O
+delta volta ao repouso pela inversa do skinning misturado. Não houve
+slerp de `DEF-thigh`.
+
+Uma normal de dois caps (esfera 12,5 cm, centros em ±7 cm no quadro
+da pelve) sobrevive ao skinning. Shader sem luz, cor = normal de
+mundo, desenha dois hemisférios com um degrau de Nx no meio
+(esquerda sobe de ~−0,2 para ~+0,5, o meio cai para ~−0,8, a direita
+sobe de novo). Isso é a casca que o render vê, não o casco interno.
+
+## O que a luz faz com esses caps
+
+Na mesma vista, com a pele:
+
+- A coroa esquerda sai do bordo (o pico de luminância anda para
+  dentro). A direita continua no bordo iluminado.
+- A banda de cima, onde o key acerta, segue quase contínua: notch
+  ~22 entre os dois lados (ombros ~231, meio ~210). Os caps não
+  cortam essa faixa.
+- O vale mais baixo continua em ~133, o mesmo número da base sem
+  corretivo. Não é sulco novo. Escurecer o meio com a componente Y
+  da normal só aprofundou a banda do meio (169 → 133) e não abriu
+  a de cima.
+- A silhueta traseira não muda (170 px no diff, largura por linha
+  ±2 px). Deslocar só em Z não parte o contorno: o contorno é X/Y
+  na projeção.
+
+Corrente aditiva de 36 mm no meio, e puxar a coroa para a esfera,
+ou não desenharam dois picos ou apagaram o relevo que o hull já
+tinha (banda média 31 mm → 25 mm). Foram deixadas fora.
+
+## Próximo passo (não feito)
+
+O cap tem que alcançar a faixa de cima e, no meio dessa faixa, a
+normal não pode apontar para o key. Enquanto o topo for uma banda
+só, a leitura é uma massa com um vinco — o que já estava reprovado.
+Não integrar até a banda de cima ter dois picos internos e o vale
+não ser o escuro de ~133 herdado.
