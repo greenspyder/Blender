@@ -426,6 +426,7 @@ func _setup(pose_id: String, script_path: String) -> void:
 	# verts da banda das nadegas (1035 entradas por posicao) e nao toca
 	# nenhum osso. So na amazon.
 	_apply_amazon_buttock_fix()
+	_apply_buttock_clothes_fix()
 	# Cabelo da frente (D-N5, rota b2): corretivo por pose em espaco de
 	# repouso (hair_front_corrective_<pose>.json). Mesma ideia da cauda
 	# da amazon, nas mechas da frente + topo do capuz, nunca na cortina.
@@ -592,12 +593,12 @@ const AMAZON_BUTTOCK_FIX_JSON := "res://ui/menu_v2/amazon_buttock_corrective.jso
 ## (buttock_corrective_<pose>.json, campo pose-space mascarado pelos
 ## vertices visiveis posterior/perfil/tres-quartos, convertido p/ repouso
 ## via J^-1; ver gerar_corretivos.py no scratch da frente).
-## Nadegas7 frente1 (2026-12-15): boner/ride entram;
+## Nadegas7 (2026-12-15): boner/ride (frente1) e ass (frente3) entram;
 ## amazon_buttock_corrective.json substituido (o antigo casava 0 verts
 ## no GLB atual, chaves em frame errado) pelo campo pose-space J^-1 novo.
 ## Chaves remapeadas p/ posicao de repouso do GLB editado da frente2
 ## (cintura/prateleira assadas na malha fonte); delta inalterado.
-const BUTTOCK_FIX_POSES := ["amazon", "cum", "titjob", "blow", "boner", "ride"]
+const BUTTOCK_FIX_POSES := ["amazon", "cum", "titjob", "blow", "boner", "ride", "ass"]
 
 
 func _apply_amazon_buttock_fix() -> void:
@@ -705,6 +706,57 @@ func _apply_amazon_buttock_fix() -> void:
 					cfixed.surface_set_name(ns2, nm2)
 			mi.mesh = cfixed
 			print("[PoseStage] buttock fix %s roupa %s aplicado: %d verts" % [_pose_id, role, capplied])
+
+
+## Companheiro da roupa (nadegas7 residuos, 2026-12-15): o mesmo campo
+## extra do corretivo do corpo avaliado nas malhas de roupa
+## (buttock_corrective_<pose>_clothes.json: {meshes:{nome:{verts:[...]}}},
+## chave por posicao original 0,1 mm), p/ a pele corrigida nao atravessar
+## casaco/vestido/calcinha. So nas poses do corretivo; malha duplicada.
+func _apply_buttock_clothes_fix() -> void:
+	if not (_pose_id in BUTTOCK_FIX_POSES) or _model == null:
+		return
+	var path := "res://ui/menu_v2/buttock_corrective_%s_clothes.json" % _pose_id
+	if not FileAccess.file_exists(path):
+		return
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+	var meshes: Dictionary = data.get("meshes", {})
+	var total := 0
+	for node in _model.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		var nm := String(mi.name)
+		if not meshes.has(nm):
+			continue
+		var src := mi.mesh as ArrayMesh
+		if src == null:
+			continue
+		var per_pos := {}
+		for entry in meshes[nm].get("verts", []):
+			var k := Vector3i(int(entry[0]), int(entry[1]), int(entry[2]))
+			per_pos[k] = Vector3(float(entry[3]), float(entry[4]), float(entry[5])) * 0.0001
+		var fixed := ArrayMesh.new()
+		fixed.blend_shape_mode = src.blend_shape_mode
+		for b in src.get_blend_shape_count():
+			fixed.add_blend_shape(src.get_blend_shape_name(b))
+		for si in src.get_surface_count():
+			var arr: Array = src.surface_get_arrays(si)
+			var verts: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+			for vi in verts.size():
+				var v := verts[vi]
+				var k := Vector3i(roundi(v.x * 10000.0), roundi(v.y * 10000.0), roundi(v.z * 10000.0))
+				if per_pos.has(k):
+					verts[vi] = v + per_pos[k]
+					total += 1
+			arr[Mesh.ARRAY_VERTEX] = verts
+			fixed.add_surface_from_arrays(src.surface_get_primitive_type(si), arr, src.surface_get_blend_shape_arrays(si))
+			var ns := fixed.get_surface_count() - 1
+			fixed.surface_set_material(ns, src.surface_get_material(si))
+			var snm := src.surface_get_name(si)
+			if snm != "":
+				fixed.surface_set_name(ns, snm)
+		mi.mesh = fixed
+	print("[PoseStage] buttock clothes fix %s aplicado: %d verts" % [_pose_id, total])
+
 
 
 ## Cabelo da frente (D-N5, rota b2): corretivo por pose em espaco de
