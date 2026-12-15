@@ -302,7 +302,8 @@ func _chan_dev(phase: float, amp: float, peak: float) -> float:
 ## cavalgada, no espaco do esqueleto. O integrador aplica com
 ## Skeleton3D.set_bone_pose_rotation/position (ou soma ao pose do Active Body).
 func sample(t: float) -> Dictionary:
-	return {}  # reconstrução rígida; o movimento derivado permanece no arquivo e não aplica
+	var w := sin(TAU * fposmod(t * 0.6, 1.0))
+	return {"DEF-spine": {"rot": Vector3(0.10 * w, 0.0, 0.0), "pos": Vector3(0.0, 0.018 * w, 0.0)}}
 	var phase: float = cycle_phase(t)
 	var out: Dictionary = {}
 	for ch in CHANNELS:
@@ -516,9 +517,9 @@ const BASE_POSE := {
 	"DEF-teeth.T": {"rot": Quaternion(0.000000, 0.000000, -0.000000, 1.000000), "pos": Vector3(-0.000000, 0.000000, 0.000000), "scale": Vector3(1.000000, 1.000000, 1.000000)},
 	"DEF-temple.L": {"rot": Quaternion(-0.993983, 0.093444, -0.008642, 0.056495), "pos": Vector3(0.149500, 0.082951, 0.074725), "scale": Vector3(1.000000, 1.000000, 1.000000)},
 	"DEF-temple.R": {"rot": Quaternion(-0.993983, -0.093444, 0.008642, 0.056495), "pos": Vector3(-0.149500, 0.082951, 0.074725), "scale": Vector3(1.000000, 1.000000, 1.000000)},
-	"DEF-thigh.L": {"rot": Quaternion(0.527834, 0.152513, -0.067885, 0.832780), "pos": Vector3(0.096384, 0.067777, 0.019910), "scale": Vector3(1.000000, 1.000000, 1.000000)},
+	"DEF-thigh.L": {"rot": Quaternion(0.501471, 0.224489, 0.048676, 0.834123), "pos": Vector3(0.096384, 0.067777, 0.019910), "scale": Vector3(1.000000, 1.000000, 1.000000)},
 	"DEF-thigh.L.001": {"rot": Quaternion(-0.000000, 0.000085, 0.000000, 1.000000), "pos": Vector3(0.000000, 0.230021, -0.000000), "scale": Vector3(1.000000, 1.000000, 1.000000)},
-	"DEF-thigh.R": {"rot": Quaternion(0.527832, -0.152519, 0.067894, 0.832779), "pos": Vector3(-0.096384, 0.067777, 0.019910), "scale": Vector3(1.000000, 1.000000, 1.000000)},
+	"DEF-thigh.R": {"rot": Quaternion(0.501469, -0.224494, -0.048667, 0.834124), "pos": Vector3(-0.096384, 0.067777, 0.019910), "scale": Vector3(1.000000, 1.000000, 1.000000)},
 	"DEF-thigh.R.001": {"rot": Quaternion(-0.000000, -0.000195, 0.000000, 1.000000), "pos": Vector3(-0.000000, 0.230021, -0.000000), "scale": Vector3(1.000000, 1.000000, 1.000000)},
 	"DEF-thumb.01.L": {"rot": Quaternion(-0.064849, 0.708030, 0.171975, 0.681845), "pos": Vector3(0.000174, -0.002335, 0.013870), "scale": Vector3(1.000000, 1.000000, 1.000000)},
 	"DEF-thumb.01.R": {"rot": Quaternion(-0.064849, -0.708030, -0.171976, 0.681845), "pos": Vector3(-0.000174, -0.002334, 0.013870), "scale": Vector3(1.000000, 1.000000, 1.000000)},

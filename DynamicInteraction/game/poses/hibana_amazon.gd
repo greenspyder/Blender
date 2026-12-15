@@ -334,7 +334,8 @@ func _chan_dev(phase: float, amp: float, peak: float) -> float:
 ## amazona, no espaco do esqueleto. O integrador aplica com
 ## Skeleton3D.set_bone_pose_rotation/position (ou soma ao pose do Active Body).
 func sample(t: float) -> Dictionary:
-	return {}  # reconstrução rígida; o movimento derivado permanece no arquivo e não aplica
+	var w := sin(TAU * fposmod(t * 0.6, 1.0))
+	return {"DEF-spine": {"rot": Vector3(0.10 * w, 0.0, 0.0), "pos": Vector3(0.0, 0.018 * w, 0.0)}}
 	var phase: float = cycle_phase(t)
 	var out: Dictionary = {}
 	for ch in CHANNELS:
