@@ -89,13 +89,13 @@ const PANTIES_COVERED_POSES := ["base"]
 const MORPH_ROLES := ["body_011", "dress_001", "panties_001"]
 
 const POSE_WEIGHT := {
-	"base": 0.5,
+	"base": 0.2,
 	"ass": 0.0,
 	"ride": 0.0,
-	"amazon": 0.5,
-	"boner": 0.25,
-	"cum": 1.0,
-	"blow": 0.5,
+	"amazon": 0.2,
+	"boner": 0.1,
+	"cum": 0.4,
+	"blow": 0.2,
 }
 
 

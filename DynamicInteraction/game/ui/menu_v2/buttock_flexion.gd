@@ -58,13 +58,13 @@ static var enabled := true
 ## >= 0 força o peso (sonda); -1 = peso pelo swing medido.
 static var weight_override := -1.0
 
-const SWING_MIN_DEG := 35.0
-const SWING_MAX_DEG := 85.0
+const SWING_MIN_DEG := 25.0
+const SWING_MAX_DEG := 75.0
 ## Direção thigh→shin no quadro da pelve na pose base (medida no
 ## palco, c7e9064; ver RELATORIO da frente). Swing = ângulo contra ela.
-const REF_THIGH_DIR := Vector3(0.0, -0.776621, 0.629734)
+const REF_THIGH_DIR := Vector3(0.0, -0.714745, 0.699385)
 
-const DEPTH := 0.024        # sulco, para dentro (+z de repouso)
+const DEPTH := 0.018        # sulco, para dentro (+z de repouso)
 const GROOVE_SIGMA := 0.040
 const LAT := 0.014          # paredes abrem lateral
 const WALL_X := 0.065
@@ -72,8 +72,8 @@ const WALL_SIGMA := 0.045
 const CROWN := 0.012        # volume posterior das coroas (−z)
 const CROWN_X := 0.095
 const CROWN_SIGMA := 0.055
-const AO := 0.34            # oclusão do sulco (cor de vértice)
-const CROWN_SHADE := 0.18   # anti-lavagem local das coroas
+const AO := 0.26            # oclusão do sulco (cor de vértice)
+const CROWN_SHADE := 0.12   # anti-lavagem local das coroas
 const N_WALL := 0.50        # normal da parede para fora
 const N_CROWN := 0.70       # normal da coroa para fora
 const MAX_DISP := 0.035
@@ -105,7 +105,8 @@ static func measure_swing(skeleton: Skeleton3D) -> Dictionary:
 		if dir_world.length() < 0.001:
 			continue
 		var dir_pelvis := (pelvis_basis.transposed() * dir_world).normalized()
-		var deg := rad_to_deg(dir_pelvis.angle_to(REF_THIGH_DIR))
+		var dir_yz := Vector3(0.0, dir_pelvis.y, dir_pelvis.z).normalized()
+		var deg := rad_to_deg(dir_yz.angle_to(REF_THIGH_DIR))
 		out[side.to_lower()] = deg
 		out["dir_" + side.to_lower()] = dir_pelvis
 		total += deg
