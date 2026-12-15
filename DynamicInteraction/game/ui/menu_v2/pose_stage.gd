@@ -182,7 +182,7 @@ const HAIR_ALBEDO_SCALE := Vector3(0.82, 0.52, 0.85)
 ## modelo linear v0/v4 para o alvo V30 (auréola f_085: sRGB 226,154,183,
 ## R-G 72): render com ela 218,152,178 / 228,160,187 (L/R), rosa 89–93%,
 ## branco 0%. A luz global não muda (V-VAL-22 intacto).
-const NIPPLE_ALBEDO_SCALE := Vector3(0.50, 0.30, 0.45)
+const NIPPLE_ALBEDO_SCALE := Vector3(1.0, 1.0, 1.0) # H16: albedo do GLB ja e o rosa autorado (0.86,0.30,0.40); escala antiga escurecia p/ roxo
 ## Haste da peça (titjob R5, aparência — "Fidelidade V30"): o albedo
 ## exportado da haste é bege pálido (skin.coc.001 linear 0,805/0,690/0,524,
 ## medido no penis_hibana.glb, HEAD 531b294) e, sob a luz do palco
@@ -439,7 +439,7 @@ func _setup(pose_id: String, script_path: String) -> void:
 	# convertido para delta de repouso via J^-1 do skinning da pose
 	# (chest_corrective_<pose>.json, mesmo molde do cabelo). So pele
 	# (body_011 superficies 0/2/3); forma grossa intacta.
-	_apply_chest_fix()
+	# _apply_chest_fix() DESLIGADO (frente seios H16): os JSONs chaveiam posicoes da malha amassada antiga (232/2223 aplicavam); o peito agora e o patch H16 no GLB.
 	# Aparência "Fidelidade V30": albedo de pele/cabelo, sapatos fora,
 	# enrolamento dos dedos. Depois da base (usa o modelo + a pose).
 	_apply_appearance_fixes()
