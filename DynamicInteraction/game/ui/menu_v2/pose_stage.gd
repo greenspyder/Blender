@@ -501,7 +501,7 @@ func _cache_bones() -> void:
 		names = _pose.bone_names()
 	# Canais por frame (blow: mandíbula; boner: quadril) e a cabeça
 	# (DEF-spine.006, o alvo do close frontal do N2).
-	for extra in ["DEF-jaw", "DEF-jaw_master", "DEF-spine", "DEF-spine.006"]:
+	for extra in ["DEF-jaw", "DEF-jaw_master", "DEF-spine", "DEF-spine.004", "DEF-spine.005", "DEF-spine.006", "ORG-spine.004", "ORG-spine.005", "ORG-spine.006"]:
 		if not names.has(extra):
 			names.append(extra)
 	# Ossos da postura base.
@@ -1232,6 +1232,35 @@ func _base_of(bone_name: String) -> Dictionary:
 
 
 func _drive_motion() -> void:
+	_drive_motion_inner()
+	_glue_org_face_chain()
+
+
+## Rosto legível (rodada 5, F2): olhos/cílios/lábios/dentes/boca pendem
+## da cadeia ORG (ORG-face <- ORG-spine.006/.005/.004 <- spine_fk.003),
+## enquanto couro cabeludo, cabelo e pele do pescoço pendem da cadeia
+## DEF (DEF-spine.004/.005/.006). Na BASE_POSE as duas cadeias coincidem
+## (0 mm/0° medidos), mas o movimento só dirige ossos DEF (sample():
+## DEF-spine/.002; boner: DEF-spine; blow: sample do corpo) — a cadeia
+## ORG ficava parada e o rosto descolava do couro/cabelo no ciclo
+## (divergência DEF-spine.006 x ORG-spine.006 medida por fase: amazon
+## até 244 mm, ass 158 mm, ride 66 mm, boner 67 mm, blow 21 mm).
+## Cola: a cada frame de movimento, o global de ORG-spine.004/.005/.006
+## é forçado ao global do DEF de mesmo número (override de pose global;
+## filhos — ORG-face e todo o rig facial — acompanham). ORG-spine.004
+## só tem ORG-spine.005 de filho, então nada fora do rosto é tocado.
+func _glue_org_face_chain() -> void:
+	if _skeleton == null:
+		return
+	for suffix in [".004", ".005", ".006"]:
+		var def_idx: int = _bone_index.get("DEF-spine" + suffix, -1)
+		var org_idx: int = _bone_index.get("ORG-spine" + suffix, -1)
+		if def_idx < 0 or org_idx < 0:
+			continue
+		_skeleton.set_bone_global_pose_override(org_idx, _skeleton.get_bone_global_pose(def_idx), 1.0, true)
+
+
+func _drive_motion_inner() -> void:
 	# 1. Poses com sample(t) (ride, amazon, ass): offsets por osso,
 	# SOMADOS à postura base (rotação: base * offset; posição: base + offset;
 	# escala: base * fator, quando o canal traz "scale" -- a escala da
