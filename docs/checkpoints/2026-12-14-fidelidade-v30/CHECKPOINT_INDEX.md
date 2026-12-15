@@ -1132,3 +1132,50 @@ Fora da rodada 23: frentes vivas/parciais sem trio fechado no momento
 da coleta (circulo-preto-barriga-titjob-v31-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); barriga-umbigo-v28-2026-12-14: ausente; infra-folha-veredito-id-3x-2026-12-14: ausente; rosto-prioridade-v12-2026-12-14: trio presente mas manifesto divergente (0 bad/1 miss: ['MISS folha_guarda_v12_v30.png']), nao coletado sem tolerar divergencia; rosto-prioridade-v13-2026-12-14: trio presente mas manifesto divergente (0 bad/1 miss: ['MISS folha_guarda_v13_v30.png']), nao coletado sem tolerar divergencia; nadegas-domo-entradas-v1-2026-12-14: trio presente mas manifesto divergente (1 bad/0 miss: ['BAD MANIFEST.sha256']), nao coletado sem tolerar divergencia; nadegas-domo-entradas-v2-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); nadegas-domo-entradas-v3-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); pacote-decisao-v24-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); decisoes-lucas-v25-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); titjob-squeeze-v50-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); infra-render-slot-ack-2ad-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); boca-blow-v20-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); perna-titjob-aplicacao-v7-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); pelve-v16-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); peca-pelve-v16-2026-12-14: trio presente mas manifesto divergente (2 bad/0 miss: ['BAD checkpoint.json', 'BAD eventos.jsonl']), nao coletado sem tolerar divergencia; peca-pelve-v18-2026-12-14: sem trio fechado (relatorio=True manifesto=False DONE=False); saia-v8-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); perna-titjob-v3-2026-12-14: trio presente mas manifesto divergente (2 bad/0 miss: ['BAD checkpoint.json', 'BAD eventos.jsonl']), nao coletado sem tolerar divergencia; perna-titjob-v4-2026-12-14: sem trio fechado (relatorio=True manifesto=True DONE=False); nadegas-costura-v19-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); maos-v16-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); corpo-unificado-v11-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); titjob-bracos-v7-2026-12-14: sem trio fechado (relatorio=True manifesto=False DONE=False); panties-pele-v12-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); cabelo-depois17-2026-12-14: sem trio fechado (relatorio=False manifesto=False DONE=False); fluido-v26-2026-12-14: sem trio fechado (relatorio=True manifesto=False DONE=False); infra-checkpoint-auditoria-1aq-2026-12-14: ausente); binarios/folhas PNG/GLB/npz/logs/
 index.html e dumps de texto >400 kB (hashes nos manifestos);
 BRIEF/front/checkpoint/eventos/DONE (hashes nos manifestos).
+
+## Rodada 24 de commits graduais (2026-12-15, pos-rodada 23 + sandboxes/skills)
+
+Sobre `55dc6b99dd0da77ad750bbe010998112c076232e` (259 locais declarados
+sem fetch na coleta anterior; fetch nesta rodada conferiu remoto
+`origin/rose/fidelidade-v30-checkpoints` em
+`72c71f7dea74c7b001a7e6af23698276f4d0d111`, ancestral do HEAD, 252 a
+frente/0 atras antes desta rodada — push fast-forward, sem
+force/rebase). Lucas autorizou explicitamente em 2026-12-15 10:35 BRT:
+"documentar e fazer push para ajudar o Grok — commits graduais
+verificados, passagem/adendos atualizados com cada veredito, sem
+acumular em scratch." Coletas verificadas uma vez nos originais
+(manifesto conferido arquivo a arquivo, DONE presente, texto verbatim
+cmp/sha, zero binarios/PNG/GLB/npz/logs/index.html, dumps >400 kB fora
+declarados salvo a PASSAGEM v67 que e o documento de entrega,
+BRIEF/front/checkpoint/eventos/DONE fora, hashes nos manifestos),
+render/folhas ja olhadas pelo coordenador, sem segredo (varredura
+limpa), `proj-hibana` intocada, reshape/tL fora, nenhuma dose nao
+decidida integrada nem recomendada, sem integracao de corpo, nao 0.2.
+**H16 perfeito estacionado**, **bico tL rejeitado** (voltar ao pre-tL).
+Adendo de julgamentos de Lucas 2026-12-15 em
+`ADENDO_JULGAMENTOS_LUCAS_2026-12-15.md`: 09:54 v23 tras preto/reto nao
+conta como avanco; 10:04 tres-quartos outline/entradas; 10:16 videos
+V29/V25 ja catalogados, folha
+`52870a442f4963f3ec54d63ac421ba73eff0bc5f59ad173bc3774b9b2c92ff1b`;
+10:19 v24 ainda nao le; 10:22 circulos brancos falha; 10:35 push
+autorizado. Validacao SEM ROUPA; V30 lado a lado com o jogo na mesma
+pose/enquadramento do video ou declarar sem equivalente direto; print
+isolado nao basta; portao `max_local`; Lucas/PC/S25 portao final.
+0.0.10, corpo nao fecha, nao 0.2.
+
+| frente | origem scratch | estado declarado no relatorio |
+|---|---|---|
+| documentacao-passagem-grok-01-v67 | `~/workspace/scratch/documentacao-passagem-grok-01-v67-2026-12-14/` | passagem Grok 0.1 v67 snapshot 2026-12-15 ~09:06 BRT, supersede v66 ao fechar; PASSAGEM sha256 `179eeefd044f5551f49742f766a9eae11b09a07e5359bbaab5acde3bf00dc5e8`, INDICE/out dumps >400kB fora declarados por hash no manifesto; manifesto 11 ok/0 bad/0 miss; commit `b749d9de398e6fbd16c160816f18fb375b383b57` (11 arquivos, 590378 bytes) |
+| nadegas-pose-deformacao-v24 | `~/workspace/scratch/nadegas-pose-deformacao-v24-2026-12-14/` | pivo representacao domos helper DEF-domo.L/R: base rear divisao avanco, ass/ride rear folha central larga/escura+costura, ride profile bola destacada, ass profile aleta, max_local reprovado; Lucas 10:19 ainda nao le; RELATORIO sha256 `5d78ac448cc15c737c8d66e2eb6f32a4bcb58b9727c359bef78caccbf3eac282`; manifesto 55 ok/0 bad/0 miss; commit `253637b35a00e43624d7135be4b3591c538836f7` (12 arquivos, 136815 bytes) |
+| titjob-bracos-v22 | `~/workspace/scratch/titjob-bracos-v22-2026-12-14/` | orientacao/dorso BH/BI/BJ dedos mais verticais, contato sobe, dorso plano V30 nao le, nao fechamento visual; RELATORIO sha256 `78610cae625ef6e038025d24cce92a13cb02e71180b1fcb3bce0a40f4d52f02c`; manifesto 277 ok/0 bad/0 miss; commit `2ea36b1545b69baf8c87fc0a5425a9961e6d7b5d` (52 arquivos, 426301 bytes) |
+| maos-v22 | `~/workspace/scratch/maos-v22-2026-12-14/` | dominancia polegar R corrigida thumbA/B, banda 7/8, garra fina persiste, NAO fecha visual; RELATORIO sha256 `32d9c19ffc0a5167df21c9880c4700021ba2a6c45cc68bb2c15ec8524b082933`; manifesto 624 ok/0 bad/0 miss; commit `6f777063c732ff50a1a4f2d2967d5e2d4e77c335` (18 arquivos, 335794 bytes) |
+| pelve-v31 | `~/workspace/scratch/pelve-v31-2026-12-14/` | taper_top s>2 negativo: nenhuma vence v19f, nenhuma dose util, pixel-identica v27x, Q25/D2 abertos; RELATORIO_V31 sha256 `6e4ff91c295e5221608dc1e8ff38457d07729c17ee357855e7c4ffcb0216bdac`; manifesto 310 ok/0 bad/0 miss; commit `91ce67af762b36164e40b9fa388fe52524d7f116` (12 arquivos, 65960 bytes) |
+| perna-titjob-aplicacao-v8 | `~/workspace/scratch/perna-titjob-aplicacao-v8-2026-12-14/` | refino F10 hip50: hip37,5 joelho 0,339, F11,25 estreita sem subir joelho, fronteiras tor2eq medidas, doses Lucas/Q pendentes; RELATORIO sha256 `00f8e1a0e1d645d67742124c72d64de0198c3addb0dd4fb0fc3f90d28f34b72e`; manifesto 174 ok/1 bad/0 miss declarado (BAD eventos.jsonl, estado vivo anexado pelo kit 1s apos o manifesto, fora do arquivo como sempre); commit `0caa3645d1102bde99839f2b30b739e93525a8a2` (31 arquivos, 179527 bytes) |
+| rosto-prioridade-v27 | `~/workspace/scratch/rosto-prioridade-v27-2026-12-14/` | recuperacao guarda v26 offline, 0 folhas novas, receita >400kB fora declarada por hash, Q13-Q15 Lucas abertos; RELATORIO sha256 `eda806ae5cb6e73311ceab215225e5a9752ecddc4700cd9e666c3f2a0ac8f78d`; manifesto 9 ok/0 bad/0 miss; commit `d18cecb22e3a5043e6cebec2699dd4340186a057` (9 arquivos, 131721 bytes) |
+| referencias-nadegas-pelve-videos | `~/workspace/scratch/referencias-nadegas-pelve-videos-2026-12-15/` | reenvio Lucas 10:16 = V29+V25 ja catalogados, nenhum video novo, folha `52870a442f4963f3ec54d63ac421ba73eff0bc5f59ad173bc3774b9b2c92ff1b` olhada inteira; RELATORIO sha256 `a1871ca885588ce574e26639bd5e363b281a2ed605fe50a92abd94241dc0234c`; manifesto 28 ok/0 bad/0 miss; commit `179c0d4b0f84543819947516c8bbb9d4f2e77a13` (11 arquivos, 46877 bytes) |
+
+Fora da rodada 24: binarios/folhas PNG/GLB/npz/logs/index.html e dumps
+de texto >400 kB (hashes nos manifestos; excecao declarada PASSAGEM
+v67 488751 bytes, documento de entrega ao Grok);
+BRIEF/front/checkpoint/eventos/DONE (hashes nos manifestos); frentes
+vivas posteriores ao snapshot nao perseguidas (alvo movel).
