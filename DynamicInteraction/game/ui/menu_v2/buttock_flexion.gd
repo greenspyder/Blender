@@ -68,19 +68,34 @@ const SWING_MAX_DEG := 75.0
 ## palco, c7e9064; ver RELATORIO da frente). Swing = ângulo contra ela.
 const REF_THIGH_DIR := Vector3(0.0, -0.714745, 0.699385)
 
-const DEPTH := 0.007        # sulco, para dentro (+z de repouso)
-const GROOVE_SIGMA := 0.040
-const LAT := 0.010          # paredes abrem lateral
+const DEPTH := 0.011        # sulco, para dentro (+z de repouso)
+const GROOVE_SIGMA := 0.024
+const LAT := 0.018          # paredes abrem lateral
 const WALL_X := 0.065
 const WALL_SIGMA := 0.045
-const CROWN := 0.008        # volume posterior das coroas (−z)
+const CROWN := 0.020        # volume posterior das coroas (−z)
 const CROWN_X := 0.095
-const CROWN_SIGMA := 0.055
-const AO := 0.10            # oclusão do sulco (cor de vértice)
-const CROWN_SHADE := 0.06   # anti-lavagem local das coroas
+const CROWN_SIGMA := 0.050
+const AO := 0.05            # oclusão do sulco (cor de vértice)
+const CROWN_SHADE := 0.04   # anti-lavagem local das coroas
 const N_WALL := 0.30        # normal da parede para fora
 const N_CROWN := 0.35       # normal da coroa para fora
 const MAX_DISP := 0.035
+## Nadegas6 (2026-12-15, base 04eb8e2): ID pass posterior ride/ass
+## (raycast offline sobre malha skinada do palco) mostrou a prateleira
+## = banda sacral de repouso y 1,11-1,18 (peso coluna, z~-0,02,
+## nz~-0,80) contra a coroa y 1,00-1,10 (transicao coxa 58-76%);
+## residuo escuro = vale COLOR_0 0,74 (y 0,80-1,00, fora do piso da
+## rodada5) x AO largo (sigma 40mm). Dose: sulco estreito (sigma
+## 24mm), coroa mais cheia com forma em y, helper de transicao por
+## peso de coxa (4*wt*(1-wt), maximo no 50/50 coluna x coxa), arco
+## do topo sacral preenchendo o degrau, contra-escuro central na
+## flexao. Tudo multiplicado pelo peso continuo do swing: base
+## (swing ~0) continua sem reconstruir malha.
+const BRIDGE := 0.024       # helper transicao coluna x coxa (-z)
+const TOPARC := 0.026       # arco do topo sacral (-z, y~1,14)
+const TOPARC_X := 0.016     # abertura lateral do arco/cintura
+const LIFT := 0.55          # contra-escuro do vale na flexao
 
 const PANTIES_COVERED_POSES := ["base"]
 const FIELD_ROLES := ["body_011", "dress_001", "panties_001"]
@@ -195,6 +210,18 @@ static func _field_mesh(mi: MeshInstance3D, w_mean: float, w_l: float, w_r: floa
 		var norms: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
 		var colors: PackedColorArray = arrays[Mesh.ARRAY_COLOR] \
 			if arrays[Mesh.ARRAY_COLOR] != null else PackedColorArray()
+		var bidx: PackedInt32Array = arrays[Mesh.ARRAY_BONES] \
+			if arrays[Mesh.ARRAY_BONES] != null else PackedInt32Array()
+		var bw: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS] \
+			if arrays[Mesh.ARRAY_WEIGHTS] != null else PackedFloat32Array()
+		var per_vert := 0
+		if verts.size() > 0 and bidx.size() >= verts.size():
+			per_vert = bidx.size() / verts.size()
+		var thigh_binds := {}
+		if mi.skin != null:
+			for bi in mi.skin.get_bind_count():
+				if String(mi.skin.get_bind_name(bi)).begins_with("DEF-thigh"):
+					thigh_binds[bi] = true
 		var has_color := colors.size() == verts.size()
 		if not has_color and with_color:
 			colors.resize(verts.size())
@@ -209,7 +236,7 @@ static func _field_mesh(mi: MeshInstance3D, w_mean: float, w_l: float, w_r: floa
 			if n.z >= -0.20:
 				continue
 			var env_base := smoothstep(0.72, 0.84, p.y) \
-				* (1.0 - smoothstep(1.20, 1.34, p.y)) \
+				* (1.0 - smoothstep(1.26, 1.40, p.y)) \
 				* (1.0 - smoothstep(-0.55, -0.25, n.z))
 			if env_base <= 0.001:
 				continue
@@ -221,11 +248,25 @@ static func _field_mesh(mi: MeshInstance3D, w_mean: float, w_l: float, w_r: floa
 			var env_side := env_base * w_side
 			var groove := exp(-pow(p.x / GROOVE_SIGMA, 2.0))
 			var wall := exp(-pow((ax - WALL_X) / WALL_SIGMA, 2.0))
-			var crown := exp(-pow((ax - CROWN_X) / CROWN_SIGMA, 2.0))
+			var crown := exp(-pow((ax - CROWN_X) / CROWN_SIGMA, 2.0)) \
+				* (0.45 + 0.55 * exp(-pow((p.y - 0.99) / 0.14, 2.0)))
+			# Helper de transicao: volume onde coluna e coxa dividem o
+			# vertice (a dobra que vira prateleira/cunha na flexao).
+			var wt := 0.0
+			if per_vert > 0:
+				for k in per_vert:
+					if thigh_binds.has(bidx[vi * per_vert + k]):
+						wt += bw[vi * per_vert + k]
+			var bridge := 4.0 * wt * (1.0 - wt)
+			# Arco do topo: banda sacral y~1,14 desce em arco p/ a coroa
+			# (sem degrau/prateleira) e abre a cintura pinçada.
+			var toparc := exp(-pow((p.y - 1.16) / 0.10, 2.0)) \
+				* exp(-pow((ax - 0.075) / 0.065, 2.0))
 			var d := Vector3(
-				sgn * LAT * wall * env_side,
+				sgn * (LAT * wall + TOPARC_X * toparc) * env_side,
 				0.0,
-				DEPTH * groove * env_mean - CROWN * crown * env_side)
+				DEPTH * groove * env_mean - CROWN * crown * env_side \
+				- BRIDGE * bridge * env_side - TOPARC * toparc * env_side)
 			if d.length() > MAX_DISP:
 				d = d.normalized() * MAX_DISP
 			if d.length_squared() > 0.0:
@@ -235,14 +276,24 @@ static func _field_mesh(mi: MeshInstance3D, w_mean: float, w_l: float, w_r: floa
 			# em vez de clipar no rim; sulco gira p/ dentro.
 			var rn := n
 			rn.x += sgn * (N_WALL * wall + N_CROWN * crown) * env_side
+			rn.y += clampf((p.y - 1.16) / 0.10, -1.0, 1.0) * 0.40 * toparc * env_side
 			rn.z += 0.20 * N_WALL * groove * env_mean
 			norms[vi] = n.lerp(rn.normalized(), clampf(maxf(env_mean, env_side), 0.0, 1.0)).normalized()
 			if has_color:
 				var f := (1.0 - AO * groove * env_mean) \
 					* (1.0 - CROWN_SHADE * crown * env_side)
-				if f < 0.999:
+				# Contra-escuro: o vale COLOR_0 (0,74) gira p/ a camera
+				# entre as pernas na flexao; levanta so o centro, so com
+				# swing (na base o sulco escuro e a divisao correta).
+				var lift := LIFT * exp(-pow(p.x / 0.045, 2.0)) * env_mean \
+					* (1.0 - smoothstep(1.06, 1.22, p.y))
+				if f < 0.999 or lift > 0.01:
 					var c := colors[vi]
-					colors[vi] = Color(c.r * f, c.g * f, c.b * f, c.a)
+					var r := c.r * f
+					var g := c.g * f
+					var b := c.b * f
+					colors[vi] = Color(r + (1.0 - r) * lift,
+						g + (1.0 - g) * lift, b + (1.0 - b) * lift, c.a)
 					touched_color = true
 		arrays[Mesh.ARRAY_VERTEX] = verts
 		arrays[Mesh.ARRAY_NORMAL] = norms
