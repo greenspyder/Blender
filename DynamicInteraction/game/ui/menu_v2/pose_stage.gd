@@ -236,6 +236,17 @@ const MALE_SKIN_ALBEDO_SCALE := Vector3(0.65, 0.43, 0.34)
 const MALE_SKIN_SHADOW_ALBEDO_SCALE := Vector3(0.80, 0.68, 0.62)
 const MALE_CLOTHES_DARK_SCALE := Vector3(0.055, 0.05, 0.055)
 const MALE_PANTS_DARK_SCALE := Vector3(0.11, 0.11, 0.11)
+## Barra ciano da bermuda (masculino aa270fe, 2026-12-15): o override
+## so cobria clothes.010/.027 — os demais clothes.* do male.glb (medidos
+## nos primitivos: clothes.020 ciano 0,306/0,678/0,728 e clothes.006
+## quase branco 0,870/0,884/0,939 na body_007; clothes.011 marrom
+## 0,243/0,165/0,096 e clothes.019 escuro 0,079/0,073/0,085) passavam
+## crus. Escalas levam todos ao mesmo carvao do tecido principal
+## (~0,028 linear), com leve variacao entre pecas.
+const MALE_CLOTHES_CYAN_SCALE := Vector3(0.092, 0.041, 0.038)
+const MALE_CLOTHES_WHITE_SCALE := Vector3(0.032, 0.032, 0.032)
+const MALE_CLOTHES_BROWN_SCALE := Vector3(0.11, 0.11, 0.11)
+const MALE_CLOTHES_TRIM_SCALE := Vector3(0.35, 0.35, 0.35)
 ## Enrolamento dos dedos (V-VAL-13): as poses trazem os dedos retos
 ## (quats ~identidade) — o aspecto de ancinho. Ângulos em radianos sobre
 ## o X local do osso do dedo (mesmo eixo da dobra que já existe na pose).
@@ -1082,6 +1093,18 @@ func _override_male_albedo() -> void:
 				n_cloth += 1
 			elif nm == "clothes.027":
 				scale = MALE_PANTS_DARK_SCALE
+				n_cloth += 1
+			elif nm == "clothes.020":
+				scale = MALE_CLOTHES_CYAN_SCALE
+				n_cloth += 1
+			elif nm == "clothes.006":
+				scale = MALE_CLOTHES_WHITE_SCALE
+				n_cloth += 1
+			elif nm == "clothes.011":
+				scale = MALE_CLOTHES_BROWN_SCALE
+				n_cloth += 1
+			elif nm == "clothes.019":
+				scale = MALE_CLOTHES_TRIM_SCALE
 				n_cloth += 1
 			if scale == Vector3.ZERO:
 				continue
