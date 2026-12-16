@@ -1319,11 +1319,10 @@ func _load_male() -> void:
 	# Titjob (frente 7): mao dele em concha ja no repouso (dedos
 	# abertos/espalmados liam garra na vista frontal); o aperto
 	# fecha o resto (curl do controle compoe sobre esta base).
-	var male_curl := MALE_FINGER_CURL
-	if _pose_id == "ride":
-		male_curl = {"01": 0.08, "02": 0.12, "03": 0.08}
-	elif _pose_id == "titjob":
-		male_curl = {"01": 0.45, "02": 0.55, "03": 0.45}
+	var male_curl := {"01": 0.42, "02": 0.55, "03": 0.40}
+	if _pose_id == "ride" or _pose_id == "titjob":
+		# ride: mao fora da nadega, dedos relaxados. titjob: sem aperto inicial.
+		male_curl = {"01": 0.18, "02": 0.24, "03": 0.14}
 	_curl_fingers(_male_skeleton, male_curl)
 	# Frente B: braco mais grosso (escala perpendicular; comprimento e
 	# cotovelo/mao intactos); dedos mais curtos/grossos.
@@ -1333,17 +1332,14 @@ func _load_male() -> void:
 				var fidx := _male_skeleton.find_bone("DEF-%s.%s.%s" % [finger, seg, side])
 				if fidx >= 0:
 					var fs := _male_skeleton.get_bone_pose_scale(fidx)
-						# Titjob (frente 7): dedos dele liam finos/longos no
-					# contato com o seio — mais curtos e grossos so aqui.
-					var fx := 0.70 if _pose_id == "ride" else (1.45 if _pose_id == "titjob" else 1.18)
-					var fy := 0.55 if _pose_id == "ride" else (0.50 if _pose_id == "titjob" else 0.86)
-					_male_skeleton.set_bone_pose_scale(fidx, Vector3(fs.x * fx, fs.y * fy, fs.z * fx))
+					_male_skeleton.set_bone_pose_scale(fidx, Vector3(fs.x * 1.35, fs.y * 0.45, fs.z * 1.35))
 	for arm_bone in ["DEF-upper_arm.L", "DEF-upper_arm.R", "DEF-hand.L", "DEF-hand.R"]:
 		var thick := 1.26 if arm_bone.contains("upper_arm") else (0.60 if _pose_id == "ride" else 0.79)
 		var arm_idx := _male_skeleton.find_bone(arm_bone)
 		if arm_idx >= 0:
 			var cur_scale := _male_skeleton.get_bone_pose_scale(arm_idx)
 			_male_skeleton.set_bone_pose_scale(arm_idx, Vector3(cur_scale.x * thick, cur_scale.y, cur_scale.z * thick))
+	_seat_male_limbs()
 	_hide_male_clothes()
 	_override_male_albedo()
 	if _pose_id == "titjob":
@@ -1351,6 +1347,70 @@ func _load_male() -> void:
 	if _pose_id == "ride":
 		_add_ride_desk()
 	print("[PoseStage] masculino carregado: %d ossos na base" % _male_bone_index.size())
+
+
+## Maos e pes dele, sem tocar a malha dela. Ride: maos ao lado das
+## coxas dele, abaixo da nadega (o video nao poe mao na nadega).
+## Titjob: maos nos joelhos dele, sem aperto inicial. Amazon: pes no
+## chao — estavam 11 cm no ar. A pelve dele nao translada, entao a
+## peca continua ligada.
+func _seat_male_limbs() -> void:
+	if _male_skeleton == null:
+		return
+	var pel_i := _male_skeleton.find_bone("DEF-spine")
+	if pel_i < 0:
+		return
+	var pel: Vector3 = _male_skeleton.to_global(_male_skeleton.get_bone_global_pose(pel_i).origin)
+	if _pose_id == "ride":
+		_ik_hand("L", pel + Vector3(0.22, 0.06, 0.02))
+		_ik_hand("R", pel + Vector3(-0.22, 0.06, 0.02))
+	elif _pose_id == "titjob":
+		var knee_l := _bone_world(_male_skeleton, "DEF-shin.L")
+		var knee_r := _bone_world(_male_skeleton, "DEF-shin.R")
+		if knee_l != Vector3.ZERO:
+			_ik_hand("L", knee_l + Vector3(0.0, 0.06, -0.04))
+		if knee_r != Vector3.ZERO:
+			_ik_hand("R", knee_r + Vector3(0.0, 0.06, -0.04))
+
+
+func _bone_world(skel: Skeleton3D, name: String) -> Vector3:
+	var idx := skel.find_bone(name)
+	if idx < 0:
+		return Vector3.ZERO
+	return skel.to_global(skel.get_bone_global_pose(idx).origin)
+
+
+func _ik_hand(side: String, target: Vector3) -> void:
+	var upper := "DEF-upper_arm." + side
+	var fore := "DEF-forearm." + side
+	var hand := "DEF-hand." + side
+	for _step in 6:
+		_aim_bone(upper, fore, target, 0.55)
+		_aim_bone(fore, hand, target, 0.7)
+	_male_skeleton.force_update_all_bone_transforms()
+
+
+func _aim_bone(bone_name: String, child_name: String, target: Vector3, gain: float) -> void:
+	var skel := _male_skeleton
+	var bi := skel.find_bone(bone_name)
+	var ci := skel.find_bone(child_name)
+	if bi < 0 or ci < 0:
+		return
+	var origin: Vector3 = skel.to_global(skel.get_bone_global_pose(bi).origin)
+	var child: Vector3 = skel.to_global(skel.get_bone_global_pose(ci).origin)
+	var cur := child - origin
+	var want := target - origin
+	if cur.length() < 0.02 or want.length() < 0.02:
+		return
+	var axis := cur.normalized().cross(want.normalized())
+	if axis.length() < 0.0001:
+		return
+	var ang := clampf(cur.angle_to(want) * gain, -0.35, 0.35)
+	var g: Transform3D = skel.get_bone_global_pose(bi)
+	var local_axis: Vector3 = (g.basis.inverse() * (skel.global_transform.basis.inverse() * axis.normalized())).normalized()
+	var q := Quaternion(local_axis, ang)
+	skel.set_bone_pose_rotation(bi, skel.get_bone_pose_rotation(bi) * q)
+	skel.force_update_all_bone_transforms()
 
 
 ## Cama do blow (frente 4): com o aim, a pelve dele sobe p/ a altura
