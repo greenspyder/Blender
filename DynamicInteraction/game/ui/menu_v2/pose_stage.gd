@@ -46,6 +46,7 @@ const ButtockRoundnessScript := preload("res://ui/menu_v2/buttock_roundness.gd")
 const ButtockFlexionScript := preload("res://ui/menu_v2/buttock_flexion.gd")
 const ButtockBonerFormaScript := preload("res://ui/menu_v2/buttock_boner_forma.gd")
 const ButtockSulcoScript := preload("res://ui/menu_v2/buttock_sulco.gd")
+const RoupaFixScript := preload("res://ui/menu_v2/roupa_fix.gd")
 const InternalAnatomy := preload("res://ui/menu_v2/internal_anatomy.gd")
 const Controles02 := preload("res://ui/menu_v2/controles_02.gd")
 const ErectionModel := preload("res://ui/menu_v2/erection_model.gd")
@@ -647,6 +648,9 @@ func _setup(pose_id: String, script_path: String) -> void:
 	# giram p/ fora + AO da fenda + dobra inferior/sino. Centro
 	# baixo intocado (patch/engajamento nao se movem).
 	ButtockSulcoScript.apply_to_model(_model, _pose_id)
+	# Roupa sem fenda/slit (frente 8): casaco fecha no centro das
+	# costas e ganha folga no quadril; calcinha cobre o patch.
+	RoupaFixScript.apply_to_model(_model, _pose_id)
 	# Guarda-roupa V30 (D-N7): calcinha no lugar do vestido, com o
 	# estado por pose (cobrindo no ato 1, afastada nos atos 2/4/3/5).
 	_apply_wardrobe_v30()
