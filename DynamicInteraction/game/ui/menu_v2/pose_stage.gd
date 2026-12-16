@@ -44,6 +44,7 @@ const AffordanceLayerScript := preload("res://ui/menu_v2/affordance_layer.gd")
 const FluidRendererScript := preload("res://ui/menu_v2/fluid_renderer.gd")
 const ButtockRoundnessScript := preload("res://ui/menu_v2/buttock_roundness.gd")
 const ButtockFlexionScript := preload("res://ui/menu_v2/buttock_flexion.gd")
+const ButtockBonerFormaScript := preload("res://ui/menu_v2/buttock_boner_forma.gd")
 const PROFILE_PATH := "res://rig/hibana.tres"
 const MALE_PROFILE_PATH := "res://rig/male.tres"
 const PENIS_PATH := "res://assets/penis_hibana.glb"
@@ -470,6 +471,8 @@ func _setup(pose_id: String, script_path: String) -> void:
 	# base = peso 0, sem reconstruir malha). Pele + roupa pelo mesmo
 	# campo. Ver buttock_flexion.gd.
 	# LIMPA-OFF malha limpa v2 integrada (2026-12-15): ButtockFlexionScript.apply_to_model(_model, _skeleton, _pose_id) # buttock_flexion.gd
+	# Forma da boner igual a ride no posterior (Lucas 2026-12-16): so forma.
+	ButtockBonerFormaScript.apply_to_model(_model, _pose_id)
 	# Guarda-roupa V30 (D-N7): calcinha no lugar do vestido, com o
 	# estado por pose (cobrindo no ato 1, afastada nos atos 2/4/3/5).
 	_apply_wardrobe_v30()
