@@ -46,13 +46,15 @@ const OFF_QUATS := {
 
 ## Puxao ao abrir (euler local, rad, x opening_amount): maos p/ fora,
 ## bandas acompanham (DEF-ass), pelve apresenta um pouco mais.
+## Frente 5: puxao forte + dedos fechando = ela agarra e abre de
+## fato (antes maos pousadas abertas, bandas quase nao partiam).
 const OPEN_PULL := {
-	"DEF-upper_arm.L": Vector3(0.0, 0.0, 0.04),
-	"DEF-upper_arm.R": Vector3(0.0, 0.0, -0.04),
-	"DEF-forearm.L": Vector3(-0.06, 0.0, 0.05),
-	"DEF-forearm.R": Vector3(-0.06, 0.0, -0.05),
-	"DEF-hand.L": Vector3(0.04, 0.0, 0.03),
-	"DEF-hand.R": Vector3(0.04, 0.0, -0.03),
+	"DEF-upper_arm.L": Vector3(0.0, 0.0, 0.07),
+	"DEF-upper_arm.R": Vector3(0.0, 0.0, -0.07),
+	"DEF-forearm.L": Vector3(-0.08, 0.0, 0.10),
+	"DEF-forearm.R": Vector3(-0.08, 0.0, -0.10),
+	"DEF-hand.L": Vector3(0.06, 0.0, 0.05),
+	"DEF-hand.R": Vector3(0.06, 0.0, -0.05),
 	"DEF-spine": Vector3(0.05, 0.0, 0.0),
 }
 
@@ -328,11 +330,11 @@ func base_pose() -> Dictionary:
 		if OFF_QUATS.has(bone_name):
 			ch["rot"] = ch["rot"] * OFF_QUATS[bone_name]
 		if bone_name.begins_with("DEF-f_"):
-			var curl := -0.30
+			var curl := -0.45
 			if bone_name.contains(".02."):
-				curl = -0.42
+				curl = -0.62
 			elif bone_name.contains(".03."):
-				curl = -0.32
+				curl = -0.45
 			ch["rot"] = ch["rot"] * Quaternion.from_euler(Vector3(curl, 0.0, 0.0))
 		out[bone_name] = ch
 	return out
