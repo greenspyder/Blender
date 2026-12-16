@@ -1213,7 +1213,10 @@ func _apply_hair_front_fix() -> void:
 		# cortina de tras fica (esconder tudo lia calota careca rosa).
 		for node in _model.find_children("*", "MeshInstance3D", true, false):
 			var nm := String(node.name)
-			if nm.contains("hair_front") or (_pose_id == "blow" and nm.contains("hair_back")):
+			if (_pose_id == "blow" and (nm.contains("hair_front_004") or nm.contains("hair_back"))) \
+					or (_pose_id == "blow_grossa" and nm.contains("hair_front_004")):
+				# grossa: mecha lateral cobria bochecha/boca;
+				# recolhe, franja e cortina de tras enquadram.
 				(node as MeshInstance3D).visible = false
 
 
@@ -1644,7 +1647,7 @@ func _shape_blow_lips() -> void:
 	# 0,15 da abertura autorada: o anel existe para dilatar, a boca nao fica aberta.
 	var extra := 0.15 * (1.0 - frac)
 	if _pose_id == "blow_grossa":
-		extra *= 0.5 # boca ja autorada; nao abrir mais o rosto
+		extra *= 0.25 # boca ja autorada; nao abrir mais o rosto
 	if extra < 0.001:
 		return
 	for bn in ["DEF-lip.B.L", "DEF-lip.B.R"]:
@@ -1674,7 +1677,7 @@ func _press_blow_tongue() -> void:
 		return
 	# +Y local entra na boca. -Y avanca a ponta. -Z desce ao labio inferior.
 	var p := _skeleton.get_bone_pose_position(root_i)
-	p += Vector3(0.0, -0.070 * press, -0.030 * press)
+	p += Vector3(0.0, -0.018 * press, -0.010 * press)
 	_skeleton.set_bone_pose_position(root_i, p)
 
 
@@ -2052,11 +2055,11 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 	for vi in n:
 		var world := _blow_skin_one(src[vi], bones, weights, per, vi, xf)
 		worlds[vi] = world
-		if world.distance_to(lip_c) > 0.20:
+		if world.distance_to(lip_c) > 0.11:
 			continue
 		var rel: Vector3 = world - origin
 		var along := rel.dot(axis)
-		if along < -0.12 or along > 0.18:
+		if along < -0.05 or along > 0.10:
 			continue
 		active[vi] = 1
 		var at := _blow_cl_at(cl, along)
@@ -2071,7 +2074,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			continue
 		# Labio/lingua encostam na haste (anel selado, ref d9988248);
 		# parede/bochecha/dentes mantem folga p/ nao recriar cruzamento.
-		var seal_off := 0.0030 if mat_name == "skin.lips" else (0.0040 if mat_name == "tongue" else 0.010)
+		var seal_off := 0.0060 if mat_name == "skin.lips" else (0.0080 if mat_name == "tongue" else 0.010)
 		var seal_r := goal_r + seal_off
 		if r >= seal_r:
 			# Bochecha cheia da referencia: massa ao redor da haste
@@ -2164,7 +2167,7 @@ func _make_unit_torus() -> ArrayMesh:
 		# REVERTIDO 2026-12-16 (Lucas: rosto bufou/destruiu): o tubo
 		# variavel da v2 (comissura/eversao) virou argola rosa
 		# pendurada fora da boca. Tubo fino uniforme, recolhido.
-		var tube := 0.085
+		var tube := 0.055
 		var center := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
 			var b := TAU * float(j) / float(minor)
@@ -2203,7 +2206,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		_lip_ring.name = "LipRing"
 		_lip_ring.mesh = _make_unit_torus()
 		var lip_mat := StandardMaterial3D.new()
-		lip_mat.albedo_color = Color(0.86, 0.46, 0.50)
+		lip_mat.albedo_color = Color(0.62, 0.18, 0.24)
 		lip_mat.roughness = 0.38
 		_lip_ring.material_override = lip_mat
 		_lip_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -2217,7 +2220,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		sph.rings = 12
 		_tongue_tip.mesh = sph
 		var tongue_mat := StandardMaterial3D.new()
-		tongue_mat.albedo_color = Color(0.86, 0.38, 0.44)
+		tongue_mat.albedo_color = Color(0.70, 0.24, 0.30)
 		tongue_mat.roughness = 0.42
 		_tongue_tip.material_override = tongue_mat
 		_tongue_tip.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -2225,10 +2228,10 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# Loop d5c89b7: raio de setor (65-78 mm) e maximo inflado por
 	# glande/bolas; p50 real da haste e ~40-48 mm. Anel de 50-56 mm
 	# centrado na haste e fora da boca le fechado sem virar fita.
-	var ring_r := clampf(shaft_r * 0.82, 0.047, 0.052)
-	var ring_basis := Basis(side * ring_r, upv * ring_r * 0.95, axis * ring_r * 0.55)
-	var ring_c: Vector3 = origin.lerp(fr["lip_c"], 0.25)
-	_lip_ring.global_transform = Transform3D(ring_basis, ring_c - axis * 0.012)
+	var ring_r := clampf(shaft_r * 0.64, 0.039, 0.044)
+	var ring_basis := Basis(side * ring_r, upv * ring_r * 0.95, axis * ring_r * 0.65)
+	var ring_c: Vector3 = origin.lerp(fr["lip_c"], 0.65)
+	_lip_ring.global_transform = Transform3D(ring_basis, ring_c - axis * 0.006)
 	# Lingua sob a haste: na fase rasa (profundidade baixa) avanca p/
 	# fora do anel e cresce; no pico recolhe sob a haste (ref d9988248).
 	var depth := float(_canal_state.get("depth", 0.07))
@@ -2237,10 +2240,10 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		shallow = clampf(1.0 - float(_pose.engagement_fraction(_pose.frame_for_time(_time))), 0.0, 1.0)
 	# Continuidade sem salto (sandbox v2): smoothstep da fase rasa.
 	shallow = shallow * shallow * (3.0 - 2.0 * shallow)
-	var tongue_basis := Basis(side * (0.015 + 0.003 * shallow),
-		upv * (0.0055 + 0.0015 * shallow), axis * (0.017 + 0.008 * shallow))
-	var tongue_pos := ring_c - axis * (0.010 + 0.013 * shallow) \
-		- upv * (ring_r * 0.76)
+	var tongue_basis := Basis(side * (0.011 + 0.002 * shallow),
+		upv * (0.0040 + 0.001 * shallow), axis * (0.012 + 0.005 * shallow))
+	var tongue_pos := ring_c - axis * (0.004 + 0.006 * shallow) \
+		- upv * (ring_r * 0.60)
 	_tongue_tip.global_transform = Transform3D(tongue_basis, tongue_pos)
 	if has_meta("seal_log"):
 		print("[anel] raio_mm ", snapped(ring_r * 1000.0, 0.1), " haste_mm ", snapped(shaft_r * 1000.0, 0.1),
@@ -3468,6 +3471,22 @@ func _update_blow_aim() -> void:
 	var caxis: Vector3 = tw["axis"]
 	var along := (entry - _aim_entry0).dot(_aim_axis0)
 	var depth := clampf(float(AIM_GLANDE_DEPTH["blow"]) - along, 0.018, GAG_DEPTH)
+	if _pose_id == "blow_grossa":
+		# Contato manda, nao a garganta inclinada: o eixo da pele
+		# descia 28-47 graus e punha a haste no nariz/olho, com a
+		# boca/anel/lingua soltos embaixo. Eixo de contato quase
+		# horizontal (ref d9988248), entrada no centro dos labios,
+		# profundidade pelo engajamento e teto anatomico. O rosto
+		# nao e deformado p/ perseguir a peca; quem cede e ela.
+		caxis.y = clampf(caxis.y, -0.08, 0.02)
+		caxis = caxis.normalized()
+		var lips := _blow_lips_snapshot()
+		if lips.size() >= 8:
+			entry = _vmean(lips) + caxis * 0.012
+		var eng := 0.5
+		if _pose != null and _pose.has_method("engagement_fraction") and _pose.has_method("frame_for_time"):
+			eng = clampf(float(_pose.engagement_fraction(_pose.frame_for_time(_time))), 0.0, 1.0)
+		depth = lerpf(0.030, 0.054, eng)
 	_apply_aim(entry, caxis, depth)
 
 

@@ -34,14 +34,14 @@ const APERTURE_OPEN_MM := 96.0 # Lucas: rosto intacto, entra ate onde der
 ## Drive extra sobre o herdado (62 bot + 28 top = 90 mm de osso
 ## para 70 mm de abertura): +42 mm de osso ~ +32 mm de abertura
 ## pela resposta sub-linear medida na pose mae.
-const EXTRA_LIP_BOT_MM := 10.0
-const EXTRA_LIP_TOP_MM := 7.0
-const EXTRA_CHIN_MM := 3.0
-const EXTRA_JAW_DEG := 2.0
+const EXTRA_LIP_BOT_MM := 4.0
+const EXTRA_LIP_TOP_MM := 3.0
+const EXTRA_CHIN_MM := 1.0
+const EXTRA_JAW_DEG := 0.0
 ## Cabeca erguida: pitch extra distribuido pescoco/cabeca, alem
 ## dos -0,50 rad herdados. Negativo levanta o rosto (medido).
-const EXTRA_PITCH_NECK := -0.16 # rosto erguido p/ olhar p/ cima (Lucas: olhando baixo quebrava)
-const EXTRA_PITCH_HEAD := -0.20
+const EXTRA_PITCH_NECK := -0.21 # rosto erguido p/ olhar p/ cima (Lucas: olhando baixo quebrava)
+const EXTRA_PITCH_HEAD := -0.26
 ## Bochecha/mandibula para fora com o volume (m, por lado, no
 ## quadro local do osso; sinal espelhado L/R no sample).
 ## Postura (Lucas 2026-12-16): cabeca menos inclinada p/ baixo,
@@ -50,12 +50,12 @@ const EXTRA_PITCH_HEAD := -0.20
 ## do palco re-mira o par na garganta (selo nao regride).
 const STRAIGHTEN_PITCH := -0.16
 const BODY_LOWER_M := 0.090
-const CHEEK_OUT_M := 0.008 # era 40mm/lado: bufou o rosto
-const JAW_OUT_M := 0.006
+const CHEEK_OUT_M := 0.014 # era 40mm/lado: bufou o rosto
+const JAW_OUT_M := 0.008
 const CHIN_OUT_M := 0.003
 ## Lingua: alem da retracao herdada, avanco da ponta sob a haste
 ## na fase rasa (pressao por baixo, d9988248).
-const TONGUE_FWD_MM := 40.0
+const TONGUE_FWD_MM := 8.0
 ## Porte manual do sandbox generico de boca (Claude, 2026-12-16;
 ## tecnica provada fora do produto, numeros da cabeca procedural
 ## dele, nao desta malha): mandibula = rotacao + deslize do
@@ -82,8 +82,8 @@ const JAW_GLIDE_SPAN_DEG := 26.0
 ## estavam (selo nao regride), peitos encaram a camera nova do
 ## lado -X. Sinal medido no palco (render variante).
 const TORSO_YAW := 0.17
-const GROSSA_CAMERA_EYE := Vector3(-0.42, 1.00, -0.82)
-const GROSSA_CAMERA_LOOK := Vector3(0.44, 0.87, -0.46)
+const GROSSA_CAMERA_EYE := Vector3(-0.18, 0.97, -0.72)
+const GROSSA_CAMERA_LOOK := Vector3(0.36, 0.84, -0.47)
 
 
 func id() -> String:
@@ -122,6 +122,22 @@ func _add(out: Dictionary, bone: String, rot: Vector3, pos: Vector3) -> void:
 func sample(t: float) -> Dictionary:
 	var out: Dictionary = super.sample(t)
 	var frame := frame_for_time(t)
+	# Motor V4 / rosto intacto: a tabela herdada balanca a cabeca
+	# ~23 graus e rola o rosto no ciclo; a mira perseguia a garganta
+	# e a haste subia p/ o nariz/olho. Nesta pose a cabeca fica
+	# erguida e quase estavel (35% da variacao), quem faz o vaivem
+	# e a peca no eixo de contato. Labio/queixo tambem nao sao
+	# esticados p/ caber a grossura: abertura menor, limite barra.
+	var engaged: Dictionary = super.sample(0.0)
+	for bone in ["DEF-spine.002", "DEF-spine.003", "DEF-spine.004", "DEF-spine.006"]:
+		if out.has(bone) and engaged.has(bone):
+			out[bone]["rot"] = engaged[bone]["rot"] + (out[bone]["rot"] - engaged[bone]["rot"]) * 0.35
+			out[bone]["pos"] = engaged[bone]["pos"] + (out[bone]["pos"] - engaged[bone]["pos"]) * 0.35
+	for bone in LIP_BOT_BONES + LIP_TOP_BONES:
+		if out.has(bone):
+			out[bone]["pos"] *= 0.55
+	if out.has(CHIN_BONE):
+		out[CHIN_BONE]["pos"] *= 0.35
 	var frac := lip_fraction(frame)
 	# Cabeca/pescoco erguidos o ciclo inteiro (nao so no pico):
 	# rosto legivel em perfil e garganta dobrando junto.
@@ -190,7 +206,7 @@ func sample(t: float) -> Dictionary:
 	# Olhar p/ cima (ref d9988248/V10): iris sobe sem girar a cabeca
 	# alem do pitch; olho acompanhando ele/camera, nao o chao.
 	for bone in ["DEF-eye.L", "DEF-eye.R"]:
-		_add(out, bone, Vector3(-0.38, 0.0, 0.0), Vector3.ZERO)
+		_add(out, bone, Vector3(-0.32, 0.0, 0.0), Vector3.ZERO)
 	var shallow := clampf(1.0 - frac, 0.0, 1.0)
 	shallow = shallow * shallow * (3.0 - 2.0 * shallow) # continuo, sem salto
 	var tongue_fwd := TONGUE_FWD_MM * shallow / 1000.0
