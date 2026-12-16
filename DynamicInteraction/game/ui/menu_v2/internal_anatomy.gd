@@ -1,0 +1,109 @@
+extends RefCounted
+## Anatomia interna (frente 5, noite 2026-12-16): canais autorados no
+## hibana.glb (canal vaginal em body.011, garganta em head.002; ver
+## docs/phase-2-2/malha-limpa/interna/) como ALVO da peca + modelo de
+## FRICCAO. Satisfacao = friccao em todo o comprimento inserido:
+## aperto radial (raio da peca - raio do canal) integrado ao longo da
+## profundidade, vezes coeficiente efetivo (lubrificacao reduz) e
+## velocidade de vaivem. Numeros medidos no GLB (repouso) e na peca
+## (contact_query: ponta r=22 mm, haste r=24 mm).
+
+const PIECE_TIP_RADIUS := 0.022
+const PIECE_SHAFT_RADIUS := 0.024
+
+## entry/axis em espaco de repouso do modelo; bone = osso que carrega
+## o canal (pesos da malha); radius = perfil [profundidade01, raio m].
+const CANALS := {
+	"vaginal": {
+		"bone": "DEF-spine",
+		"entry": Vector3(0.0, 0.872, -0.004),
+		"axis": Vector3(0.0, 0.62, 0.79),
+		"length": 0.152,
+		"radius": [[0.0, 0.0155], [0.3, 0.0185], [0.7, 0.0170], [1.0, 0.0130]],
+		"friction": 0.55,
+	},
+	"garganta": {
+		"bone": "DEF-spine.006",
+		"entry": Vector3(0.0, 1.598, 0.074),
+		"axis": Vector3(0.0, -0.55, -0.83),
+		"length": 0.175,
+		"radius": [[0.0, 0.0190], [0.3, 0.0215], [0.7, 0.0195], [1.0, 0.0160]],
+		"friction": 0.45,
+	},
+}
+
+## Pose -> canal que a peca mira ("" = sem canal: base/titjob).
+const POSE_CANAL := {
+	"blow": "garganta",
+	"ride": "vaginal", "amazon": "vaginal", "ass": "vaginal",
+	"boner": "vaginal", "cum": "vaginal", "opening": "vaginal",
+}
+
+static func canal_for_pose(pose_id: String) -> String:
+	return String(POSE_CANAL.get(pose_id, ""))
+
+static func radius_at(canal: String, depth01: float) -> float:
+	var prof: Array = CANALS[canal]["radius"]
+	var t := clampf(depth01, 0.0, 1.0)
+	for i in range(prof.size() - 1):
+		var a: Array = prof[i]
+		var b: Array = prof[i + 1]
+		if t <= float(b[0]):
+			var k := (t - float(a[0])) / maxf(float(b[0]) - float(a[0]), 1e-6)
+			return lerpf(float(a[1]), float(b[1]), k)
+	return float(prof[prof.size() - 1][1])
+
+## Aperto medio (m) sobre o trecho inserido: peca mais grossa que o
+## canal aperta; canal mais largo que a peca nao gera friccao.
+static func mean_squeeze(canal: String, depth_m: float, piece_radius: float) -> float:
+	var length := float(CANALS[canal]["length"])
+	var d := clampf(depth_m, 0.0, length)
+	if d <= 0.0:
+		return 0.0
+	var total := 0.0
+	var n := 12
+	for i in n:
+		var s := d * (float(i) + 0.5) / float(n)
+		total += maxf(piece_radius - radius_at(canal, s / length), 0.0)
+	return total / float(n)
+
+## Forca de friccao (unidade do modelo, ~N): mu efetivo x aperto x
+## comprimento de contato. Lubrificacao 0..1 reduz mu ate 60%.
+static func friction_force(canal: String, depth_m: float, piece_radius: float,
+		lubrication: float = 0.0) -> float:
+	var mu := float(CANALS[canal]["friction"]) * (1.0 - 0.6 * clampf(lubrication, 0.0, 1.0))
+	var d := clampf(depth_m, 0.0, float(CANALS[canal]["length"]))
+	return mu * mean_squeeze(canal, d, piece_radius) * d * 4000.0
+
+## Taxa de satisfacao = friccao x velocidade do vaivem (m/s).
+static func satisfaction_rate(canal: String, depth_m: float, piece_radius: float,
+		speed_m_s: float, lubrication: float = 0.0) -> float:
+	return friction_force(canal, depth_m, piece_radius, lubrication) * absf(speed_m_s)
+
+## Alvo no mundo: entrada e eixo do canal seguindo o osso que o
+## carrega (offset de repouso transformado pela pose global do osso).
+static func target_world(canal: String, skeleton: Skeleton3D) -> Dictionary:
+	var def: Dictionary = CANALS[canal]
+	var bi := skeleton.find_bone(String(def["bone"]))
+	if bi < 0:
+		return {}
+	var rest := skeleton.get_bone_global_rest(bi)
+	var pose := skeleton.get_bone_global_pose(bi)
+	var entry_local: Vector3 = rest.affine_inverse() * (def["entry"] as Vector3)
+	var axis_local: Vector3 = rest.affine_inverse().basis * (def["axis"] as Vector3)
+	var entry_w: Vector3 = skeleton.global_transform * (pose * entry_local)
+	var axis_w: Vector3 = (skeleton.global_transform.basis * (pose.basis * axis_local)).normalized()
+	return {"entry": entry_w, "axis": axis_w, "length": float(def["length"])}
+
+## Profundidade inserida da ponta da peca no canal (m, 0 fora) e
+## desalinhamento lateral da ponta em relacao ao eixo (m).
+static func insertion(canal: String, skeleton: Skeleton3D, tip_world: Vector3) -> Dictionary:
+	var t := target_world(canal, skeleton)
+	if t.is_empty():
+		return {"depth": 0.0, "lateral": 0.0}
+	var rel: Vector3 = tip_world - (t["entry"] as Vector3)
+	var axis: Vector3 = t["axis"]
+	var along := rel.dot(axis)
+	var lateral := (rel - axis * along).length()
+	return {"depth": clampf(along, 0.0, float(t["length"])), "lateral": lateral,
+		"entry": t["entry"], "axis": axis}

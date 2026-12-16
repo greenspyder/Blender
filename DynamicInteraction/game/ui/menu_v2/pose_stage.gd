@@ -45,6 +45,7 @@ const FluidRendererScript := preload("res://ui/menu_v2/fluid_renderer.gd")
 const ButtockRoundnessScript := preload("res://ui/menu_v2/buttock_roundness.gd")
 const ButtockFlexionScript := preload("res://ui/menu_v2/buttock_flexion.gd")
 const ButtockBonerFormaScript := preload("res://ui/menu_v2/buttock_boner_forma.gd")
+const InternalAnatomy := preload("res://ui/menu_v2/internal_anatomy.gd")
 const PROFILE_PATH := "res://rig/hibana.tres"
 const MALE_PROFILE_PATH := "res://rig/male.tres"
 const PENIS_PATH := "res://assets/penis_hibana.glb"
@@ -345,6 +346,11 @@ var _piece_dragging := false
 var _piece_drag_last := Vector2.ZERO
 var _piece_drag_axis := Vector2.ZERO
 var _piece_slider: HSlider = null
+## Canal interno alvo da peca nesta pose (frente 5): estado medido por
+## frame (profundidade inserida, lateral, friccao, satisfacao acumulada).
+var _canal_state: Dictionary = {}
+var _canal_prev_depth := 0.0
+var _satisfaction := 0.0
 
 @onready var _camera: Camera3D = $Camera3D
 @onready var _light: DirectionalLight3D = $Light
@@ -420,6 +426,7 @@ func _process(delta: float) -> void:
 	if _motion_on:
 		_time += delta * _motion_speed
 		_drive_motion()
+	_update_canal(delta)
 	_update_camera()
 	_update_status()
 
@@ -2013,8 +2020,34 @@ func _pose_name() -> String:
 	return _pose_id
 
 
+## Mede a peca contra o canal interno da pose (alvo + friccao).
+## Ponta no mundo = ponta medida + eixo * profundidade do slider.
+func _update_canal(delta: float) -> void:
+	var canal := InternalAnatomy.canal_for_pose(_pose_id)
+	if canal == "" or _skeleton == null or _piece_axis == Vector3.ZERO:
+		_canal_state = {}
+		return
+	var tip_w := _piece_tip_w + _piece_axis * _piece_depth
+	var ins := InternalAnatomy.insertion(canal, _skeleton, tip_w)
+	var depth := float(ins["depth"])
+	var speed := absf(depth - _canal_prev_depth) / maxf(delta, 1e-4) if delta > 0.0 else 0.0
+	_canal_prev_depth = depth
+	var fric := InternalAnatomy.friction_force(canal, depth, InternalAnatomy.PIECE_SHAFT_RADIUS)
+	_satisfaction += InternalAnatomy.satisfaction_rate(canal, depth,
+		InternalAnatomy.PIECE_SHAFT_RADIUS, speed) * delta
+	_canal_state = {"canal": canal, "depth": depth, "lateral": float(ins["lateral"]),
+		"friction": fric, "satisfaction": _satisfaction}
+
+
+func canal_state() -> Dictionary:
+	return _canal_state
+
+
 func _update_status() -> void:
 	var text := "Pose: %s" % _pose_name()
+	if not _canal_state.is_empty() and float(_canal_state["depth"]) > 0.002:
+		text += "  · canal %s %.0f mm · fricção %.1f" % [_canal_state["canal"],
+			float(_canal_state["depth"]) * 1000.0, float(_canal_state["friction"])]
 	if _pose.has_method("fluid_amount") and _pose.has_method("frame_for_time"):
 		var fluid: float = _pose.fluid_amount(_pose.frame_for_time(_time))
 		if fluid > 0.0:
