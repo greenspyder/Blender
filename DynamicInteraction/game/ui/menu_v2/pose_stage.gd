@@ -1078,7 +1078,45 @@ func _load_male() -> void:
 			_male_skeleton.set_bone_pose_scale(arm_idx, Vector3(cur_scale.x * thick, cur_scale.y, cur_scale.z * thick))
 	_hide_male_clothes()
 	_override_male_albedo()
+	if _pose_id == "titjob":
+		_add_titjob_chair()
 	print("[PoseStage] masculino carregado: %d ossos na base" % _male_bone_index.size())
+
+
+## Cadeira do titjob (Lucas, 2026-12-15): ele sentado de frente para ela
+## ajoelhada. Assento sob a pelve dele (y~1,04, pelve em 1,21 — ela
+## ajoelha em superficie a ~0,55 e os seios estao a 1,45, entao a
+## cadeira e alta, com apoio de pes a 0,47 onde os pes dele pousam).
+## Encosto atras dele (+Z); ele olha -Z, para ela. So nesta pose.
+func _add_titjob_chair() -> void:
+	var chair := Node3D.new()
+	chair.name = "TitjobChair"
+	add_child(chair)
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.23, 0.15, 0.10)
+	mat.roughness = 0.85
+	var parts := [
+		[Vector3(0.0, 1.02, 0.41), Vector3(0.52, 0.05, 0.42)], # assento
+		[Vector3(0.0, 1.40, 0.615), Vector3(0.52, 0.72, 0.05)], # encosto
+		[Vector3(-0.23, 0.50, 0.23), Vector3(0.05, 1.0, 0.05)], # perna frente L
+		[Vector3(0.23, 0.50, 0.23), Vector3(0.05, 1.0, 0.05)], # perna frente R
+		[Vector3(-0.23, 0.50, 0.59), Vector3(0.05, 1.0, 0.05)], # perna tras L
+		[Vector3(0.23, 0.50, 0.59), Vector3(0.05, 1.0, 0.05)], # perna tras R
+		[Vector3(0.0, 0.47, 0.16), Vector3(0.52, 0.04, 0.18)], # apoio de pes
+		[Vector3(-0.30, 1.33, 0.31), Vector3(0.06, 0.04, 0.44)], # braco L (mao dele em repouso, sem aperto)
+		[Vector3(0.30, 1.33, 0.31), Vector3(0.06, 0.04, 0.44)], # braco R
+		[Vector3(-0.30, 1.17, 0.15), Vector3(0.05, 0.30, 0.05)], # suporte braco L
+		[Vector3(0.30, 1.17, 0.15), Vector3(0.05, 0.30, 0.05)], # suporte braco R
+	]
+	for part in parts:
+		var mi := MeshInstance3D.new()
+		var box := BoxMesh.new()
+		box.size = part[1]
+		box.material = mat
+		mi.mesh = box
+		mi.position = part[0]
+		chair.add_child(mi)
+	print("[PoseStage] cadeira do titjob adicionada")
 
 
 ## Override de albedo na pele e na roupa do masculino (M-BODY-2/M-BODY-3).
