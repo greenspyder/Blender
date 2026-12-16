@@ -514,6 +514,8 @@ var _blow_snap_done := false
 var _blow_snap := {}
 var _blow_over := {}
 var _blow_bw := {}
+var _lip_ring: MeshInstance3D = null ## anel labial geometrico (loop 02799cd)
+var _tongue_tip: MeshInstance3D = null ## ponta da lingua geometrica sob a haste
 var _male_finger_base := {} ## rot base dos dedos dele (curl do palco)
 ## Deslocamento do male_track (amazon/boner) neste frame: sem somar
 ## isto, reaplicar a profundidade manual apagava o acompanhamento.
@@ -1912,6 +1914,7 @@ func _blow_pin_ring() -> void:
 				_blow_bw[id] = {}
 			_blow_bw[id][int(s)] = {"b": bones, "w": weights}
 	_blow_flush()
+	_update_lip_ring(fr, rads)
 	if has_meta("seal_log"):
 		_blow_log_gap(rads, fr, n_pin, n_cheek)
 
@@ -2079,6 +2082,94 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		var ln := normals[vi].length()
 		normals[vi] = normals[vi] / ln if ln > 1e-9 else Vector3(0, 0, 1)
 	return {"v": outv, "n": normals, "b": bones, "w": weights, "n_pin": n_pin}
+
+## Anel labial + ponta da lingua como GEOMETRIA (loop 02799cd): a
+## pinagem de vertices selava em numero (labios 0 na maioria das
+## fases) mas lia linha vermelha sob a haste, nao anel ao redor
+## (ref d9988248: labios como anel selado acompanhando o diametro
+## local, lingua por baixo pressionando, ponta visivel na fase
+## rasa). Toro achatado no plano dos labios, raio = raio local da
+## haste + 4 mm, e elipsoide achatado sob a haste avancando p/
+## fora. Segue o frame do selo a cada quadro (desliza com o
+## vaivem porque origin/axis sao do quadro). So poses orais.
+func _make_unit_torus() -> ArrayMesh:
+	var verts := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var idx := PackedInt32Array()
+	var major := 48
+	var minor := 16
+	var tube := 0.11
+	for i in major + 1:
+		var a := TAU * float(i) / float(major)
+		var ca := cos(a)
+		var sa := sin(a)
+		for j in minor + 1:
+			var b := TAU * float(j) / float(minor)
+			var cb := cos(b)
+			var sb := sin(b)
+			var nrm := Vector3(ca * cb, sa * cb, sb)
+			verts.append(Vector3(ca, sa, 0.0) + nrm * tube)
+			normals.append(nrm)
+	for i in major:
+		for j in minor:
+			var a0 := i * (minor + 1) + j
+			var b0 := (i + 1) * (minor + 1) + j
+			idx.append_array([a0, b0, a0 + 1, b0, b0 + 1, a0 + 1])
+	var arr: Array = []
+	arr.resize(Mesh.ARRAY_MAX)
+	arr[Mesh.ARRAY_VERTEX] = verts
+	arr[Mesh.ARRAY_NORMAL] = normals
+	arr[Mesh.ARRAY_INDEX] = idx
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	return mesh
+
+
+func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
+	if not _is_blow_pose() or rads.is_empty():
+		return
+	var shaft_r: float = float(rads[0])
+	if shaft_r < 0.01:
+		return
+	var axis: Vector3 = fr["axis"]
+	var origin: Vector3 = fr["origin"]
+	var side: Vector3 = fr["side"]
+	var upv: Vector3 = fr["up"]
+	if _lip_ring == null:
+		_lip_ring = MeshInstance3D.new()
+		_lip_ring.name = "LipRing"
+		_lip_ring.mesh = _make_unit_torus()
+		var lip_mat := StandardMaterial3D.new()
+		lip_mat.albedo_color = Color(0.68, 0.26, 0.32)
+		lip_mat.roughness = 0.38
+		_lip_ring.material_override = lip_mat
+		_lip_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(_lip_ring)
+		_tongue_tip = MeshInstance3D.new()
+		_tongue_tip.name = "TongueTip"
+		var sph := SphereMesh.new()
+		sph.radius = 1.0
+		sph.height = 2.0
+		sph.radial_segments = 24
+		sph.rings = 12
+		_tongue_tip.mesh = sph
+		var tongue_mat := StandardMaterial3D.new()
+		tongue_mat.albedo_color = Color(0.80, 0.34, 0.40)
+		tongue_mat.roughness = 0.42
+		_tongue_tip.material_override = tongue_mat
+		_tongue_tip.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(_tongue_tip)
+	var ring_r := minf(shaft_r, 0.048) + 0.004 # teto boca autorada 112 mm; rads e maximo de setor (glange/bolas inflam)
+	var ring_basis := Basis(side * ring_r * 1.02, upv * ring_r * 0.92, axis * ring_r * 0.72)
+	var ring_c: Vector3 = origin.lerp(fr["lip_c"], 0.35)
+	_lip_ring.global_transform = Transform3D(ring_basis, ring_c - axis * 0.010)
+	# Lingua sob a haste: centro abaixo do raio, ponta avancando p/ fora
+	# do anel (fase rasa da ref). Achata contra a haste sem cruzar.
+	var tongue_basis := Basis(side * 0.024, upv * 0.010, axis * 0.030)
+	var tongue_pos := ring_c - axis * 0.012 - upv * (ring_r * 0.62)
+	_tongue_tip.global_transform = Transform3D(tongue_basis, tongue_pos)
+	if has_meta("seal_log"):
+		print("[anel] raio_mm ", snapped(ring_r * 1000.0, 0.1), " haste_mm ", snapped(shaft_r * 1000.0, 0.1))
 
 func _blow_log_gap(rads: Array, fr: Dictionary, n_pin: int, n_cheek: int) -> void:
 	var lips := _blow_verts("skin.lips")
@@ -3389,6 +3480,21 @@ func _reapply_male_hands() -> void:
 				_male_skeleton.set_bone_pose_rotation(fi, _male_finger_base[bn])
 	if _is_blow_pose():
 		_seat_blow_hands()
+	if _pose_id == "amazon" and _skeleton != null:
+		# Maos dele nos quadris dela (loop 02799cd): autoradas ficavam
+		# ~220 mm atras da pelve dela e o braco lia massa entrelacada
+		# sobre a nadega. Alvo lateral+tras do osso DEF-ass de cada
+		# lado, a cada quadro (segue o vaivem sem entrar nela).
+		for side in ["L", "R"]:
+			var ass_w := _bone_world(_skeleton, "DEF-ass." + side)
+			if ass_w == Vector3.ZERO:
+				continue
+			var out_x := 0.11 if ass_w.x >= 0.0 else -0.11
+			_ik_hand(side, ass_w + Vector3(out_x, 0.05, -0.08))
+			var hs2: String = "." + side
+			var hand_i2 := _male_skeleton.find_bone("DEF-hand" + hs2)
+			if hand_i2 >= 0 and _male_hand_rot.has(hs2):
+				_male_skeleton.set_bone_pose_rotation(hand_i2, _male_hand_rot[hs2])
 	if _pose_id in ["amazon", "ass"]:
 		_plant_foot_limited("L", _foot_bone_target_y())
 		_plant_foot_limited("R", _foot_bone_target_y())
@@ -4538,6 +4644,10 @@ func _override_skin_hair_albedo() -> void:
 				scale = SKIN_ALBEDO_SCALE
 				textured = true
 				n_skin += 1
+			elif nm == "skin.patch.interior" and _pose_id == "opening":
+				scale = Vector3(0.85, 0.42, 0.52)
+			elif nm == "patch.mesh.anatomica" and _pose_id == "opening":
+				scale = Vector3(0.90, 0.58, 0.68)
 			elif nm == "skin.nipple.005":
 				# V-VAL-26 aparência: ver NIPPLE_ALBEDO_SCALE.
 				scale = NIPPLE_ALBEDO_SCALE

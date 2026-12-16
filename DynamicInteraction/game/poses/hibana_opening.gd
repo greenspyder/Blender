@@ -49,10 +49,10 @@ const OFF_QUATS := {
 ## Frente 5: puxao forte + dedos fechando = ela agarra e abre de
 ## fato (antes maos pousadas abertas, bandas quase nao partiam).
 const OPEN_PULL := {
-	"DEF-upper_arm.L": Vector3(0.0, 0.14, 0.06),
-	"DEF-upper_arm.R": Vector3(0.0, -0.14, -0.06),
-	"DEF-forearm.L": Vector3(-0.05, 0.14, 0.07),
-	"DEF-forearm.R": Vector3(-0.05, -0.14, -0.07),
+	"DEF-upper_arm.L": Vector3(0.0, 0.24, 0.10),
+	"DEF-upper_arm.R": Vector3(0.0, -0.24, -0.10),
+	"DEF-forearm.L": Vector3(-0.08, 0.22, 0.10),
+	"DEF-forearm.R": Vector3(-0.08, -0.22, -0.10),
 	"DEF-hand.L": Vector3(0.05, 0.0, 0.04),
 	"DEF-hand.R": Vector3(0.05, 0.0, -0.04),
 	"DEF-spine": Vector3(0.05, 0.0, 0.0),
@@ -66,7 +66,7 @@ func _smooth(a: float, b: float, x: float) -> float:
 ## segura aberta 1,8-2,8s, fecha 2,8-3,8s.
 func opening_amount(t: float) -> float:
 	var ph := fposmod(t * CYCLE_HZ, 1.0)
-	return _smooth(0.20, 0.45, ph) * (1.0 - _smooth(0.70, 0.95, ph))
+	return 0.88 * _smooth(0.20, 0.45, ph) * (1.0 - _smooth(0.70, 0.95, ph))
 
 func sample(t: float) -> Dictionary:
 	var a := opening_amount(t)
@@ -77,7 +77,7 @@ func sample(t: float) -> Dictionary:
 	# curl extra no X local, mesmo eixo do FINGER_CURL do palco.
 	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
 		for seg in ["01", "02", "03"]:
-			var curl: float = {"01": 0.25, "02": 0.38, "03": 0.25}[seg]
+			var curl: float = {"01": 0.42, "02": 0.58, "03": 0.42}[seg]
 			for sfx in [".L", ".R"]:
 				out["DEF-%s.%s%s" % [finger, seg, sfx]] = {"rot": Vector3(curl * a, 0.0, 0.0), "pos": Vector3.ZERO}
 	return out

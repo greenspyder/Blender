@@ -40,10 +40,16 @@ const EXTRA_CHIN_MM := 6.0
 const EXTRA_JAW_DEG := 4.0
 ## Cabeca erguida: pitch extra distribuido pescoco/cabeca, alem
 ## dos -0,50 rad herdados. Negativo levanta o rosto (medido).
-const EXTRA_PITCH_NECK := -0.12
-const EXTRA_PITCH_HEAD := -0.22
+const EXTRA_PITCH_NECK := -0.15
+const EXTRA_PITCH_HEAD := -0.30
 ## Bochecha/mandibula para fora com o volume (m, por lado, no
 ## quadro local do osso; sinal espelhado L/R no sample).
+## Postura (Lucas 2026-12-16): cabeca menos inclinada p/ baixo,
+## corpo um pouco mais baixo e mais reto. Tronco endireita por
+## pitch negativo distribuido e a pelve desce BODY_LOWER_M; a mira
+## do palco re-mira o par na garganta (selo nao regride).
+const STRAIGHTEN_PITCH := -0.04
+const BODY_LOWER_M := 0.050
 const CHEEK_OUT_M := 0.020
 const JAW_OUT_M := 0.014
 const CHIN_OUT_M := 0.010
@@ -114,6 +120,9 @@ func sample(t: float) -> Dictionary:
 	_add(out, "DEF-spine.004", Vector3(EXTRA_PITCH_NECK, 0.0, 0.0), Vector3.ZERO)
 	_add(out, "DEF-spine.005", Vector3(EXTRA_PITCH_NECK * 0.5, 0.0, 0.0), Vector3.ZERO)
 	_add(out, "DEF-spine.006", Vector3(EXTRA_PITCH_HEAD, 0.0, 0.0), Vector3.ZERO)
+	for spine_bone in ["DEF-spine.001", "DEF-spine.002", "DEF-spine.003"]:
+		_add(out, spine_bone, Vector3(STRAIGHTEN_PITCH, 0.0, 0.0), Vector3.ZERO)
+	_add(out, "DEF-spine", Vector3.ZERO, Vector3(0.0, 0.0, -BODY_LOWER_M))
 	# Boca para a grossura: labios e queixo acompanham a abertura.
 	for bone in LIP_BOT_BONES:
 		_add(out, bone, Vector3.ZERO,
@@ -162,7 +171,8 @@ func bone_names() -> Array:
 	var out: Array = super.bone_names()
 	for bone in ["DEF-spine.005", "DEF-cheek.B.L", "DEF-cheek.B.R",
 			"DEF-cheek.T.L", "DEF-cheek.T.R", "DEF-jaw.L", "DEF-jaw.R",
-			"DEF-chin.L", "DEF-chin.R", "DEF-chin.001"]:
+			"DEF-chin.L", "DEF-chin.R", "DEF-chin.001", "DEF-spine",
+		"DEF-spine.001", "DEF-spine.002", "DEF-spine.003"]:
 		if not out.has(bone):
 			out.append(bone)
 	return out
