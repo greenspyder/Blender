@@ -40,8 +40,25 @@ const EXTRA_CHIN_MM := 1.0
 const EXTRA_JAW_DEG := 0.0
 ## Cabeca erguida: pitch extra distribuido pescoco/cabeca, alem
 ## dos -0,50 rad herdados. Negativo levanta o rosto (medido).
-const EXTRA_PITCH_NECK := -0.21 # rosto erguido p/ olhar p/ cima (Lucas: olhando baixo quebrava)
-const EXTRA_PITCH_HEAD := -0.26
+## Porte sandbox v3 (Claude, 2026-12-16): pitch dividido 60%
+## pescoco / 40% cabeca (pitch todo na cabeca esmagava a
+## garganta e vincava sob o queixo la). Total extra mantido
+## (-0,575 rad; o limite de 25 graus dele era sobre o pedido
+## da cabeca procedural, aqui cortar o total baixaria o rosto
+## que o Lucas mandou erguer): pescoco -0,345 (spine.004
+## -0,23 + spine.005 -0,115), cabeca -0,23.
+const EXTRA_PITCH_NECK := -0.23 # rosto erguido p/ olhar p/ cima (Lucas: olhando baixo quebrava)
+const EXTRA_PITCH_HEAD := -0.23
+## Olhar p/ cima com limite (sandbox v3): olhar limitado a
+## 16 graus (o que a palpebra aguenta sem cruzar la; aqui
+## eram 18,3) e a palpebra superior acompanha so o que passa
+## da folga de 8 graus: clamp(olhar-8, 0, 8) = 8 graus no
+## total, distribuidos pelos 4 segmentos; a inferior 35%
+## disso. Sem o acompanhamento a iris some sob a palpebra
+## ("olho revirado", O2 5,39 mm la).
+const GAZE_UP_RAD := -0.279 # 16 graus
+const LID_FOLLOW_TOP_RAD := 0.035 # 8 graus / 4 segmentos, abre
+const LID_FOLLOW_BOT_RAD := -0.012 # 35% do superior, sinal inverso
 ## Bochecha/mandibula para fora com o volume (m, por lado, no
 ## quadro local do osso; sinal espelhado L/R no sample).
 ## Postura (Lucas 2026-12-16): cabeca menos inclinada p/ baixo,
@@ -203,13 +220,14 @@ func sample(t: float) -> Dictionary:
 	# antigo: +0,10 rad por segmento no pico de fechamento).
 	var lid_f := lid_close_fraction(frame)
 	for bone in LID_TOP_BONES:
-		_add(out, bone, Vector3(-0.10 * lid_f, 0.0, 0.0), Vector3.ZERO)
+		_add(out, bone, Vector3(-0.10 * lid_f + LID_FOLLOW_TOP_RAD, 0.0, 0.0), Vector3.ZERO)
 	for bone in LID_BOT_BONES:
-		_add(out, bone, Vector3(0.10 * lid_f, 0.0, 0.0), Vector3.ZERO)
+		_add(out, bone, Vector3(0.10 * lid_f + LID_FOLLOW_BOT_RAD, 0.0, 0.0), Vector3.ZERO)
 	# Olhar p/ cima (ref d9988248/V10): iris sobe sem girar a cabeca
 	# alem do pitch; olho acompanhando ele/camera, nao o chao.
+	# Limite de 16 graus + palpebra acompanhando (sandbox v3).
 	for bone in ["DEF-eye.L", "DEF-eye.R"]:
-		_add(out, bone, Vector3(-0.32, 0.0, 0.0), Vector3.ZERO)
+		_add(out, bone, Vector3(GAZE_UP_RAD, 0.0, 0.0), Vector3.ZERO)
 	var shallow := clampf(1.0 - frac, 0.0, 1.0)
 	shallow = shallow * shallow * (3.0 - 2.0 * shallow) # continuo, sem salto
 	var tongue_fwd := TONGUE_FWD_MM * shallow / 1000.0
