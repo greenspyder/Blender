@@ -29,7 +29,14 @@ Osso de cada dedo sentado no volume que ele pesa (`body.008`), bind refeito. Des
 
 Com o osso no volume, giro local X de 1,2 rad move a ponta do indicador 69 mm e fecha a mão. Y move 20 mm (torção). Z abre os dedos. No palco, agarrar (ass/amazon/boner/cum) usa X 1,05/1,15/0,95 rad. Escala de encurtar o dedo foi retirada: agora ela amassaria o volume certo.
 
-Folha `folha_maos_antes_depois.png`: ela oculta, zoom na mão direita, sem UI. Antes dedos esticados; depois mão fechada nas quatro poses. Sem equivalente V30 (POV). Ride e titjob ficam com curl menor (0,35), sem aperto inicial.
+Folha `folha_maos_antes_depois.png` não serve de prova: a câmera mirava o osso, não a malha, e a mão não ocupava o quadro.
+
+## Folha de zoom da mão — `folha_maos_zoom.png`
+
+A câmera mira o volume dos dedos (não o osso) e vem de fora do corpo. A barra amarela tem 10 cm. Sem close do V30 (ele é POV). O ciclo da pose apagava o giro antes do quadro; o teste reaplica o curl com o processo parado. No jogo o curl continua no `_ready`, antes desse ciclo — se o ciclo regravar o dedo, a mão abre de novo. Isso fica anotado.
+
+Diferença de pixel antes/depois, mesma câmera: ass 9,6%, amazon 7,1%, boner 11,7%, cum 15,2%, titjob 14,1%, ride 3,6%. Ride é o menor de propósito (giro 0,35 rad, sem aperto). Ass/boner/cum/titjob leem mão fechada contra dedos abertos. Amazon fecha, com a mão ainda sobre a cintura dela.
+
 
 Pés, clipping exato, lateral da glande e eixo da ass não fecharam nesta gravação.
 

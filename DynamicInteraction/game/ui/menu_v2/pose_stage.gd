@@ -1323,6 +1323,11 @@ func _load_male() -> void:
 	if _pose_id == "ride" or _pose_id == "titjob":
 		# ride: mao fora da nadega. titjob: sem aperto inicial.
 		male_curl = {"01": 0.35, "02": 0.40, "03": 0.28}
+	var curl_mul := 1.0
+	if has_meta("male_curl_mul"):
+		curl_mul = float(get_meta("male_curl_mul"))
+	for seg in male_curl.keys():
+		male_curl[seg] = float(male_curl[seg]) * curl_mul
 	_snap_finger_to_rest()
 	_curl_fingers(_male_skeleton, male_curl)
 	# Frente B: braco mais grosso (escala perpendicular; comprimento e
@@ -1378,7 +1383,7 @@ func _snap_finger_to_rest() -> void:
 		return
 	for i in _male_skeleton.get_bone_count():
 		var name := _male_skeleton.get_bone_name(i)
-		if name.begins_with("DEF-f_") or name.begins_with("DEF-thumb"):
+		if name.begins_with("DEF-f_") or name.begins_with("DEF-thumb") or name.begins_with("DEF-foot") or name.begins_with("DEF-toe"):
 			_male_skeleton.set_bone_pose_position(i, _male_skeleton.get_bone_rest(i).origin)
 
 
