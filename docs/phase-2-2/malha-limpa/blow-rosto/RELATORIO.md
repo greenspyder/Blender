@@ -1,3 +1,64 @@
+# Boca do blow — depois de d6b9831
+
+Medido em SceneTree, Godot 4.7.2 headless, sem folha. Script: `selo/medida.gd`. Cruzamento: `cross.py` (triângulo×triângulo). Bins em `selo/`.
+
+Os quatro tempos t=0/0,25/0,5/0,75 de d6b9831 são os frames 630/636/642/648 (o relógio antigo era 24 fps). Com FPS 19,8 esses frames continuam os mesmos; a fase do loop neles é 0 / 0,38 / 0,75 / 0,11, não 0/0,25/0,5/0,75. A fase de verdade do ciclo de 18 frames (f646–f664) está na segunda tabela.
+
+## O que entrou
+
+- `lip_fraction` não devolve mais 1. Abre no mergulho e segura sucção na retirada. Nos frames acima: fração 0 / 0,85 / 0,85 / 0,12.
+- FPS 19,8. O ciclo de 18 frames dura 0,91 s, 1,10 Hz. O primeiro ciclo tem 16 frames (1,24 Hz). A cabeça não foi virada para baixo. A peça não foi encolhida. A pálpebra continua em 0,08 rad; o pino recusa vértice com peso de olho, cílio ou sobrancelha.
+- Anel: vértices de lábio dentro do raio local (p95 do setor, com vizinhos) são reescritos no osso da cabeça, 1,2 mm fora da haste. O vão de vértice nesse plano deu +1,2 mm nas oito amostras. Isso não é o cruzamento de triângulo.
+
+## Tabela contra d6b9831 (mesmos frames)
+
+Cruzamentos / pior mm. Antes = boca presa aberta (fração 1).
+
+| frame | fração | face antes | face agora | lábios antes | lábios agora | canal antes | canal agora |
+|---|---|---|---|---|---|---|---|
+| 630 | 0 | 241 / 11,9 | 232 / 11,7 | 18 / 4,2 | 0 / 0 | 103 / 14,7 | 103 / 14,7 |
+| 636 | 0,85 | 271 / 13,0 | 267 / 13,0 | 33 / 6,2 | 103 / 8,7 | 155 / 13,0 | 155 / 13,0 |
+| 642 | 0,85 | 288 / 13,2 | 278 / 13,2 | 30 / 3,3 | 65 / 10,4 | 140 / 13,0 | 140 / 13,0 |
+| 648 | 0,12 | 283 / 12,9 | 245 / 14,4 | 44 / 5,0 | 0 / 0 | 125 / 12,5 | 125 / 12,5 |
+
+Glande na malha, mesmo frame. Profundidade quase igual. Lateral pior.
+
+| frame | prof antes | prof agora | lat antes | lat agora |
+|---|---|---|---|---|
+| 630 | 54,9 | 54,5 | 1,1 | 5,2 |
+| 636 | 88,0 | 87,6 | 1,1 | 5,2 |
+| 642 | 79,7 | 79,3 | 1,1 | 5,2 |
+| 648 | 75,0 | 74,6 | 1,1 | 5,2 |
+
+Dobra residual da haste: 5,2°. Mão (malha do braço até a pele dela, vértices): 45 / 58 / 55 / 51 mm. Em d6b9831, t=0 era 46 mm e o cruzamento braço×face era 0. O cruzamento do braço não foi recontado: o IK da nuca não chegou (pulso acima de 80 mm) e o quadro medido usa o alvo antigo, do lado da câmera (`para_cam` +74 a +281 mm).
+
+Língua, ponta do osso até o vértice de lábio mais baixo: 36 / 16 / 16 / 37 mm. Na fase rasa continua a 36 mm. Não está junto do lábio inferior.
+
+## Ciclo de 18 frames (fases 0 / 0,25 / 0,5 / 0,75)
+
+| fase | frame | fração | lábios | canal | glande prof / lat | língua |
+|---|---|---|---|---|---|---|
+| 0 | 646 | 0 | 0 / 0 | 103 / 14,7 | 54,5 / 5,2 | 36 mm |
+| 0,25 | 650,5 | 0,5 | 0 / 0 | 151 / 12,5 | 85,4 / 5,2 | 24 mm |
+| 0,5 | 655 | 1,0 | 135 / 13,2 | 154 / 13,2 | 88,1 / 5,2 | 15 mm |
+| 0,75 | 659,5 | 0,85 | 65 / 10,4 | 140 / 13,0 | 79,3 / 5,2 | 16 mm |
+
+## Travado, com número
+
+- Pico da boca, fase 0,5, fração 1: lábios 135 cruzamentos, 13,2 mm. O pino empurra o anel para o p95 e o triângulo até o lábio de dentro, que não foi preso, fura mais do que os 3–6 mm da boca presa aberta. Nas fases fechadas (fração 0 e 0,12, e fração 0,5 na fase 0,25) o triângulo dos lábios chega a 0. Não é o ciclo inteiro. Parei aqui.
+- Face: 11,7 a 14,4 mm. Em f648 o pior subiu de 12,9 para 14,4. O anel dos lábios não tira a haste da bochecha.
+- Canal: os quatro números de d6b9831 repetiram exatamente. Pior 14,7 mm. O tubo não foi alargado. A casca do pescoço medida na rodada anterior é p10 32 mm; a haste neste plano deu p50 58–61 mm (p90 71–77). Esticar o anel de entrada/meio da garganta já deslocou a glande. Não repeti.
+- Glande: lateral 5,2 mm nas quatro fases, era 1,1. A profundidade não saiu. A boca não está mais travada aberta, o maxilar muda o eixo da pele, e o centro da malha fica 5,2 mm ao lado. Não dobrei a peça de novo.
+- Língua na fase rasa: 36 mm. Um deslocamento de osso (30 mm para a frente, 14 mm para baixo, sem rotação) não chegou. Sem girar a língua.
+- Mão na nuca: o IK não fica a menos de 80 mm do alvo de trás no ciclo. Volta o alvo do d6b9831. Malha a 45–58 mm da pele, do lado da câmera. Não encosta e cobre a boca.
+- Cabelo na frente da boca: a contagem de pixels não foi refeita. Headless, sem X11.
+
+Fora desta rodada, como pedido: clipping das outras poses, canal vaginal, titjob, ass, sola, garra.
+
+---
+
+# Rodada d6b9831 (arquivo anterior)
+
 # Rosto da blow — medidas, sem folha
 
 Script: `blow_frame.gd` (SceneTree, quadro real: drive + canal + dobra inserida). Cruzamento: `cross.py` (triângulo × triângulo, sem teto). Bins deste diretório são o estado integrado. Godot 4.7.2, pose `blow`, fases 0 / 0,25 / 0,5 / 0,75.

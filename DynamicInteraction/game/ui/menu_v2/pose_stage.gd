@@ -462,6 +462,10 @@ var _drag_side := "" ## "l"/"r" (lado dela: l = +x, sonda 2026-12-16)
 var _male_hand_suffix_for_side := {}
 var _male_hand_base := {} ## pos local base DEF-hand.L/R (sem acumular)
 var _male_hand_rot := {} ## rot local autorada da mao, antes do aim
+var _blow_snap_done := false
+var _blow_snap := {}
+var _blow_over := {}
+var _blow_bw := {}
 var _male_finger_base := {} ## rot base dos dedos dele (curl do palco)
 ## Deslocamento do male_track (amazon/boner) neste frame: sem somar
 ## isto, reaplicar a profundidade manual apagava o acompanhamento.
@@ -1376,6 +1380,9 @@ func _load_male() -> void:
 ## Antes: mao L a 142 mm da pele, R a 376 mm. A malha do braco
 ## ficou a 46 mm (t=0), sem cruzar. O giro cheio do dedo entrava
 ## na cabeca; fica um passo de 0,45 a partir da rotacao autorada.
+## Nuca: alvo no lado oposto a camera, ~0,20 m do osso da cabeca.
+## Se o pulso fica a mais de 80 mm, volta o alvo antigo (lado da camera,
+## alcance medido). Nao acumula: a pose do braco e salva e restaurada.
 func _seat_blow_hands() -> void:
 	if _skeleton == null or _male_skeleton == null:
 		return
@@ -1383,31 +1390,536 @@ func _seat_blow_hands() -> void:
 	if hi < 0:
 		return
 	var head_g := _skeleton.global_transform * _skeleton.get_bone_global_pose(hi)
-	var local := {
+	var old := {
 		"L": Vector3(-0.101, 0.186, 0.113),
 		"R": Vector3(0.091, 0.171, 0.130),
 	}
-	for side in local.keys():
-		var target: Vector3 = head_g * (local[side] as Vector3)
-		for _pass in 2:
-			_ik_hand(side, target)
-		# Restaura a rotacao autorada e da UM passo em direcao a cabeca.
-		# Sem restaurar, cada frame soma e a ponta entra na cabeca
-		# (medido: 4 passos deixam a ponta a 135 mm do osso, pulso a 239).
+	var nuca := {}
+	if _camera != null:
+		var cam_l: Vector3 = head_g.affine_inverse() * _camera.global_position
+		var away: Vector3 = -cam_l
+		away.y *= 0.25
+		if away.length() < 0.02:
+			away = Vector3(0.0, 0.0, -1.0)
+		away = away.normalized()
+		var side_l := Vector3(-away.z, 0.0, away.x)
+		if side_l.length() < 0.1:
+			side_l = Vector3(1.0, 0.0, 0.0)
+		side_l = side_l.normalized()
+		nuca["L"] = away * 0.195 + side_l * 0.06 + Vector3(0.0, -0.02, 0.0)
+		nuca["R"] = away * 0.195 - side_l * 0.06 + Vector3(0.0, -0.02, 0.0)
+	for side in ["L", "R"]:
+		var use_nuca := nuca.has(side)
+		var target: Vector3 = head_g * (nuca[side] as Vector3) if use_nuca else head_g * (old[side] as Vector3)
+		if use_nuca:
+			var saved := _arm_rot_save(side)
+			for _pass in 2:
+				_ik_hand(side, target)
+			var err := _bone_world(_male_skeleton, "DEF-hand." + side).distance_to(target)
+			if err > 0.08:
+				_arm_rot_restore(saved)
+				use_nuca = false
+				target = head_g * (old[side] as Vector3)
+				for _pass2 in 2:
+					_ik_hand(side, target)
+		else:
+			for _pass3 in 2:
+				_ik_hand(side, target)
 		var hs: String = "." + side
 		var hand_i := _male_skeleton.find_bone("DEF-hand" + hs)
 		if hand_i >= 0 and _male_hand_rot.has(hs):
 			_male_skeleton.set_bone_pose_rotation(hand_i, _male_hand_rot[hs])
 		var finger: String = "DEF-f_middle.01." + side
+		var aim_at: Vector3 = target if use_nuca else head_g.origin
 		if _male_skeleton.find_bone(finger) >= 0:
-			_aim_bone("DEF-hand." + side, finger, head_g.origin, 0.45)
+			_aim_bone("DEF-hand." + side, finger, aim_at, 0.45)
+		if has_meta("seal_log"):
+			var wrist := _bone_world(_male_skeleton, "DEF-hand." + side)
+			var cam_dot := 0.0
+			if _camera != null:
+				var to_cam := (_camera.global_position - head_g.origin).normalized()
+				cam_dot = (wrist - head_g.origin).dot(to_cam)
+			print("[mao] ", side, " nuca ", use_nuca, " pulso_alvo_mm ", snapped(wrist.distance_to(target) * 1000.0, 1.0), " para_cam_mm ", snapped(cam_dot * 1000.0, 1.0))
 
+
+func _arm_rot_save(side: String) -> Dictionary:
+	var out := {}
+	if _male_skeleton == null:
+		return out
+	for bn in ["DEF-upper_arm.", "DEF-forearm.", "DEF-hand."]:
+		var nm: String = String(bn) + side
+		var i: int = _male_skeleton.find_bone(nm)
+		if i >= 0:
+			out[nm] = _male_skeleton.get_bone_pose_rotation(i)
+	return out
+
+
+func _arm_rot_restore(saved: Dictionary) -> void:
+	if _male_skeleton == null:
+		return
+	for nm in saved.keys():
+		var i: int = _male_skeleton.find_bone(String(nm))
+		if i >= 0:
+			_male_skeleton.set_bone_pose_rotation(i, saved[nm])
+	_male_skeleton.force_update_all_bone_transforms()
 
 ## Maos e pes dele, sem tocar a malha dela. Ride: maos ao lado das
 ## coxas dele, abaixo da nadega (o video nao poe mao na nadega).
 ## Titjob: maos nos joelhos dele, sem aperto inicial. Amazon: pes no
 ## chao — estavam 11 cm no ar. A pelve dele nao translada, entao a
 ## peca continua ligada.
+func _seal_blow_mouth() -> void:
+	if _skeleton == null or _penis == null or _piece_axis.length() < 0.5:
+		_reapply_male_hands()
+		return
+	_shape_blow_lips()
+	_press_blow_tongue()
+	_skeleton.force_update_all_bone_transforms()
+	# Labio e lingua movem aneis da garganta. Remira, depois prende o anel.
+	_update_blow_aim()
+	if _penis_skeleton != null:
+		_penis_skeleton.force_update_all_bone_transforms()
+	_reapply_male_hands()
+	_blow_pin_ring()
+
+
+func _shape_blow_lips() -> void:
+	if _pose == null or not _pose.has_method("lip_fraction") or not _pose.has_method("frame_for_time"):
+		return
+	var frac: float = _pose.lip_fraction(_pose.frame_for_time(_time))
+	# 0,15 da abertura autorada: o anel existe para dilatar, a boca nao fica aberta.
+	var extra := 0.15 * (1.0 - frac)
+	if extra < 0.001:
+		return
+	for bn in ["DEF-lip.B.L", "DEF-lip.B.R"]:
+		var i := _skeleton.find_bone(bn)
+		if i >= 0:
+			var p := _skeleton.get_bone_pose_position(i)
+			p.y -= 0.062 * extra
+			_skeleton.set_bone_pose_position(i, p)
+	for bn in ["DEF-lip.T.L", "DEF-lip.T.R"]:
+		var i := _skeleton.find_bone(bn)
+		if i >= 0:
+			var p := _skeleton.get_bone_pose_position(i)
+			p.y += 0.028 * extra
+			_skeleton.set_bone_pose_position(i, p)
+
+
+func _press_blow_tongue() -> void:
+	if _pose == null or not _pose.has_method("lip_fraction"):
+		return
+	var frac: float = _pose.lip_fraction(_pose.frame_for_time(_time))
+	var press := 1.0 - frac
+	if press < 0.08:
+		return
+	var root_i := _skeleton.find_bone("DEF-tongue")
+	if root_i < 0:
+		return
+	# +Y local entra na boca. -Y avanca a ponta. -Z desce ao labio inferior.
+	var p := _skeleton.get_bone_pose_position(root_i)
+	p += Vector3(0.0, -0.030 * press, -0.014 * press)
+	_skeleton.set_bone_pose_position(root_i, p)
+
+
+func _blow_snapshot() -> void:
+	if _blow_snap_done or _model == null:
+		return
+	_blow_snap_done = true
+	for node in _model.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if mi.mesh == null or mi.skin == null or not (mi.mesh is ArrayMesh):
+			continue
+		var mesh := mi.mesh as ArrayMesh
+		var pack := {}
+		for s in mesh.get_surface_count():
+			var mat := mesh.surface_get_material(s)
+			var nm := String(mat.resource_name) if mat != null else ""
+			if nm != "skin.lips" and nm != "skin.face.003":
+				continue
+			var arr: Array = mesh.surface_get_arrays(s)
+			pack[s] = {
+				"v": (arr[Mesh.ARRAY_VERTEX] as PackedVector3Array).duplicate(),
+				"b": (arr[Mesh.ARRAY_BONES] as PackedInt32Array).duplicate(),
+				"w": (arr[Mesh.ARRAY_WEIGHTS] as PackedFloat32Array).duplicate(),
+				"mat": nm,
+			}
+		if not pack.is_empty():
+			_blow_snap[mi.get_instance_id()] = pack
+
+
+func _blow_frame_basis(piece: PackedVector3Array, lips: PackedVector3Array) -> Dictionary:
+	var axis := _piece_axis.normalized()
+	var lip_c := _vmean(lips)
+	var pcen := _vmean(piece)
+	var origin := pcen + axis * ((lip_c - pcen).dot(axis))
+	var side := axis.cross(Vector3.UP)
+	if side.length() < 0.2:
+		side = axis.cross(Vector3.RIGHT)
+	side = side.normalized()
+	var upv := side.cross(axis).normalized()
+	return {"axis": axis, "origin": origin, "side": side, "up": upv, "lip_c": lip_c}
+
+
+func _blow_shaft_bins(piece: PackedVector3Array, fr: Dictionary) -> Array:
+	var axis: Vector3 = fr["axis"]
+	var origin: Vector3 = fr["origin"]
+	var side: Vector3 = fr["side"]
+	var upv: Vector3 = fr["up"]
+	var bins: Array = []
+	bins.resize(16)
+	for i in 16:
+		bins[i] = []
+	for p in piece:
+		var relp: Vector3 = p - origin
+		if absf(relp.dot(axis)) > 0.035:
+			continue
+		var radialp := relp - axis * relp.dot(axis)
+		var ang := atan2(radialp.dot(upv), radialp.dot(side))
+		var ia := clampi(int(floor((ang + PI) / TAU * 16.0)), 0, 15)
+		(bins[ia] as Array).append(radialp.length())
+	var rads: Array = []
+	rads.resize(16)
+	var filled: Array = []
+	for i in 16:
+		var acc: Array = bins[i]
+		if acc.is_empty():
+			rads[i] = -1.0
+		else:
+			acc.sort()
+			rads[i] = float(acc[int(float(acc.size() - 1) * 0.95)])
+			filled.append(rads[i])
+	if filled.is_empty():
+		return rads
+	filled.sort()
+	var med: float = float(filled[filled.size() / 2])
+	for i in 16:
+		var best: float = float(rads[i])
+		var j: int = -2
+		while j <= 2:
+			var k: int = (i + j + 16) % 16
+			var rv: float = float(rads[k])
+			if rv > best:
+				best = rv
+			j += 1
+		if best < med * 0.92:
+			best = med
+		rads[i] = best
+	return rads
+
+
+func _blow_pin_ring() -> void:
+	_blow_snapshot()
+	if _blow_snap.is_empty() or _model == null:
+		return
+	var piece := _blow_piece_verts()
+	var lips := _blow_verts("skin.lips")
+	if piece.size() < 8 or lips.size() < 8:
+		return
+	var fr := _blow_frame_basis(piece, lips)
+	var rads := _blow_shaft_bins(piece, fr)
+	var axis: Vector3 = fr["axis"]
+	var origin: Vector3 = fr["origin"]
+	var side: Vector3 = fr["side"]
+	var upv: Vector3 = fr["up"]
+	var lip_c: Vector3 = fr["lip_c"]
+	var margin := 0.0012
+	var n_pin := 0
+	var n_cheek := 0
+	for node in _model.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		var id := mi.get_instance_id()
+		if not _blow_snap.has(id) or mi.skin == null:
+			continue
+		var head_b := -1
+		for bb in mi.skin.get_bind_count():
+			if mi.skin.get_bind_name(bb) == "DEF-spine.006":
+				head_b = bb
+				break
+		if head_b < 0:
+			continue
+		var xf := _bind_xf(mi, _skeleton)
+		if head_b >= xf.size():
+			continue
+		var head_xf: Transform3D = xf[head_b]
+		var pack: Dictionary = _blow_snap[id]
+		for s in pack.keys():
+			var mat_name := String(pack[s]["mat"])
+			var is_lip := mat_name == "skin.lips"
+			var src: PackedVector3Array = pack[s]["v"]
+			var bones: PackedInt32Array = (pack[s]["b"] as PackedInt32Array).duplicate()
+			var weights: PackedFloat32Array = (pack[s]["w"] as PackedFloat32Array).duplicate()
+			if src.is_empty() or bones.is_empty():
+				continue
+			var per := bones.size() / src.size()
+			var outv := src.duplicate()
+			for vi in outv.size():
+				var world := _blow_skin_one(outv[vi], bones, weights, per, vi, xf)
+				var rel: Vector3 = world - origin
+				var along := rel.dot(axis)
+				if absf(along) > 0.04:
+					continue
+				if not is_lip:
+					if world.distance_to(lip_c) > 0.055:
+						continue
+					if _blow_eye_w(bones, weights, per, vi, mi.skin):
+						continue
+				var radial := rel - axis * along
+				var r := radial.length()
+				if r < 0.002:
+					if not is_lip:
+						continue
+					radial = -upv
+					r = 0.002
+				var ang := atan2(radial.dot(upv), radial.dot(side))
+				var ia := clampi(int(floor((ang + PI) / TAU * 16.0)), 0, 15)
+				var goal_r: float = float(rads[ia]) + margin
+				if goal_r < 0.01:
+					continue
+				var target_r := r
+				var do_pin := false
+				if r < goal_r:
+					if is_lip or r >= goal_r - 0.016:
+						target_r = goal_r
+						do_pin = true
+				elif not is_lip and _blow_cheek(bones, weights, per, vi, mi.skin) and r < goal_r + 0.012:
+					target_r = maxf(goal_r + 0.003, r - 0.005)
+					if target_r < r - 0.0005:
+						do_pin = true
+						n_cheek += 1
+				if not do_pin:
+					continue
+				var goal := origin + axis * along + radial / r * target_r
+				outv[vi] = head_xf.affine_inverse() * goal
+				var kk: int = 0
+				while kk < per:
+					if kk == 0:
+						bones[vi * per] = head_b
+						weights[vi * per] = 1.0
+					else:
+						weights[vi * per + kk] = 0.0
+					kk += 1
+				n_pin += 1
+			if not _blow_over.has(id):
+				_blow_over[id] = {}
+			_blow_over[id][int(s)] = outv
+			if not _blow_bw.has(id):
+				_blow_bw[id] = {}
+			_blow_bw[id][int(s)] = {"b": bones, "w": weights}
+	_blow_flush()
+	if has_meta("seal_log"):
+		_blow_log_gap(rads, fr, n_pin, n_cheek)
+
+
+func _blow_log_gap(rads: Array, fr: Dictionary, n_pin: int, n_cheek: int) -> void:
+	var lips := _blow_verts("skin.lips")
+	var piece := _blow_piece_verts()
+	if lips.size() < 8 or piece.size() < 8:
+		return
+	var axis: Vector3 = fr["axis"]
+	var origin: Vector3 = fr["origin"]
+	var side: Vector3 = fr["side"]
+	var upv: Vector3 = fr["up"]
+	var lip_c: Vector3 = fr["lip_c"]
+	var off := lip_c - origin
+	off = off - axis * off.dot(axis)
+	var gaps: Array = []
+	var band: Array = []
+	for p in lips:
+		var rel: Vector3 = p - origin
+		var along := rel.dot(axis)
+		if absf(along) > 0.04:
+			continue
+		var radial := rel - axis * along
+		var r := radial.length()
+		band.append(r)
+		var ang := atan2(radial.dot(upv), radial.dot(side))
+		var ia := clampi(int(floor((ang + PI) / TAU * 16.0)), 0, 15)
+		var gr: float = float(rads[ia])
+		if gr > 0.01:
+			gaps.append(r - gr)
+	var shaft: Array = []
+	for p in piece:
+		var relp: Vector3 = p - origin
+		if absf(relp.dot(axis)) > 0.035:
+			continue
+		shaft.append((relp - axis * relp.dot(axis)).length())
+	if gaps.is_empty() or shaft.is_empty() or band.is_empty():
+		return
+	gaps.sort()
+	band.sort()
+	shaft.sort()
+	var frame := _time
+	var phase := -1.0
+	var frac := -1.0
+	if _pose != null and _pose.has_method("frame_for_time"):
+		frame = _pose.frame_for_time(_time)
+		phase = _pose._loop_phase(frame)
+		frac = _pose.lip_fraction(frame)
+	var p10g: float = float(gaps[int(float(gaps.size() - 1) * 0.10)])
+	var pior: float = float(gaps[0])
+	var anel: float = float(band[int(float(band.size() - 1) * 0.10)])
+	var p50: float = float(shaft[shaft.size() / 2])
+	var p90: float = float(shaft[int(float(shaft.size() - 1) * 0.90)])
+	print("[selo] frame ", snapped(frame, 0.1), " fase ", snapped(phase, 0.01), " frac ", snapped(frac, 0.01), " anel_p10_mm ", snapped(anel * 1000.0, 0.1), " haste_p50_mm ", snapped(p50 * 1000.0, 0.1), " haste_p90_mm ", snapped(p90 * 1000.0, 0.1), " vao_p10_mm ", snapped(p10g * 1000.0, 0.1), " vao_pior_mm ", snapped(pior * 1000.0, 0.1), " fora_eixo_mm ", snapped(off.length() * 1000.0, 0.1), " n_pin ", n_pin, " n_cheek ", n_cheek)
+	_blow_log_tongue()
+
+
+func _blow_log_tongue() -> void:
+	if _skeleton == null:
+		return
+	var ti := _skeleton.find_bone("DEF-tongue.002")
+	var li := _skeleton.find_bone("DEF-lip.B.L")
+	if ti < 0 or li < 0:
+		return
+	var tip := _skeleton.to_global(_skeleton.get_bone_global_pose(ti).origin)
+	var lipb := _skeleton.to_global(_skeleton.get_bone_global_pose(li).origin)
+	var lips := _blow_verts("skin.lips")
+	var best := tip.distance_to(lipb)
+	if lips.size() > 8:
+		var c := _vmean(lips)
+		for p in lips:
+			if p.y > c.y:
+				continue
+			best = minf(best, tip.distance_to(p))
+	print("[lingua] ponta_labio_mm ", snapped(best * 1000.0, 0.1), " ponta_osso_mm ", snapped(tip.distance_to(lipb) * 1000.0, 0.1))
+
+
+func _blow_flush() -> void:
+	if _model == null or _blow_over.is_empty():
+		return
+	for node in _model.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		var id := mi.get_instance_id()
+		if not _blow_over.has(id) or mi.mesh == null or not (mi.mesh is ArrayMesh):
+			continue
+		var over: Dictionary = _blow_over[id]
+		var bw: Dictionary = _blow_bw[id] if _blow_bw.has(id) else {}
+		var mesh := mi.mesh as ArrayMesh
+		var rebuilt := ArrayMesh.new()
+		for s in mesh.get_surface_count():
+			var arr: Array = mesh.surface_get_arrays(s)
+			if over.has(s):
+				arr[Mesh.ARRAY_VERTEX] = over[s]
+			if bw.has(s):
+				var rec: Dictionary = bw[s]
+				arr[Mesh.ARRAY_BONES] = rec["b"]
+				arr[Mesh.ARRAY_WEIGHTS] = rec["w"]
+			rebuilt.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+			rebuilt.surface_set_material(rebuilt.get_surface_count() - 1, mesh.surface_get_material(s))
+		mi.mesh = rebuilt
+
+
+func _blow_skin_one(rest: Vector3, bones: PackedInt32Array, weights: PackedFloat32Array, per: int, vi: int, xf: Array) -> Vector3:
+	var p := Vector3.ZERO
+	var wsum := 0.0
+	for k in per:
+		var w := weights[vi * per + k]
+		if w < 0.001:
+			continue
+		p += ((xf[bones[vi * per + k]] as Transform3D) * rest) * w
+		wsum += w
+	if wsum <= 0.0:
+		return rest
+	return p / wsum
+
+
+func _blow_eye_w(bones: PackedInt32Array, weights: PackedFloat32Array, per: int, vi: int, skin: Skin) -> bool:
+	for k in per:
+		var w := weights[vi * per + k]
+		if w < 0.12:
+			continue
+		var bi: int = bones[vi * per + k]
+		if bi < 0 or bi >= skin.get_bind_count():
+			continue
+		var nm: String = String(skin.get_bind_name(bi)).to_lower()
+		if nm.contains("lid") or nm.contains("eye") or nm.contains("lash") or nm.contains("brow"):
+			return true
+	return false
+
+
+func _blow_cheek(bones: PackedInt32Array, weights: PackedFloat32Array, per: int, vi: int, skin: Skin) -> bool:
+	var best_w := 0.0
+	var best := ""
+	for k in per:
+		var w := weights[vi * per + k]
+		if w <= best_w:
+			continue
+		best_w = w
+		var bi: int = bones[vi * per + k]
+		if bi >= 0 and bi < skin.get_bind_count():
+			best = skin.get_bind_name(bi).to_lower()
+	return best.contains("cheek")
+
+
+func _blow_verts(mat_name: String) -> PackedVector3Array:
+	var out := PackedVector3Array()
+	if _model == null or _skeleton == null:
+		return out
+	for node in _model.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if mi.mesh == null or mi.skin == null or not (mi.mesh is ArrayMesh):
+			continue
+		var mesh := mi.mesh as ArrayMesh
+		var xf := _bind_xf(mi, _skeleton)
+		for s in mesh.get_surface_count():
+			var mat := mesh.surface_get_material(s)
+			if mat == null or String(mat.resource_name) != mat_name:
+				continue
+			var arr: Array = mesh.surface_get_arrays(s)
+			var verts: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+			var bones: PackedInt32Array = arr[Mesh.ARRAY_BONES]
+			var weights: PackedFloat32Array = arr[Mesh.ARRAY_WEIGHTS]
+			if verts.is_empty() or bones.is_empty():
+				continue
+			var per := bones.size() / verts.size()
+			for vi in verts.size():
+				out.append(_blow_skin_one(verts[vi], bones, weights, per, vi, xf))
+	return out
+
+
+func _blow_piece_verts() -> PackedVector3Array:
+	var out := PackedVector3Array()
+	if _penis == null or _penis_skeleton == null:
+		return out
+	for node in _penis.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if mi.mesh == null or mi.skin == null or not (mi.mesh is ArrayMesh):
+			continue
+		var xf := _bind_xf(mi, _penis_skeleton)
+		var mesh := mi.mesh as ArrayMesh
+		for s in mesh.get_surface_count():
+			var arr: Array = mesh.surface_get_arrays(s)
+			var verts: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+			var bones: PackedInt32Array = arr[Mesh.ARRAY_BONES]
+			var weights: PackedFloat32Array = arr[Mesh.ARRAY_WEIGHTS]
+			if verts.is_empty() or bones.is_empty():
+				continue
+			var per := bones.size() / verts.size()
+			for vi in verts.size():
+				out.append(_blow_skin_one(verts[vi], bones, weights, per, vi, xf))
+	return out
+
+
+func _bind_xf(mi: MeshInstance3D, skel: Skeleton3D) -> Array:
+	var bone_of := {}
+	for i in skel.get_bone_count():
+		bone_of[skel.get_bone_name(i)] = i
+	var xf: Array = []
+	xf.resize(mi.skin.get_bind_count())
+	for b in mi.skin.get_bind_count():
+		var bi: int = int(bone_of.get(mi.skin.get_bind_name(b), -1))
+		xf[b] = Transform3D.IDENTITY if bi < 0 else skel.global_transform * skel.get_bone_global_pose(bi) * mi.skin.get_bind_pose(b)
+	return xf
+
+
+func _vmean(pts: PackedVector3Array) -> Vector3:
+	var acc := Vector3.ZERO
+	if pts.is_empty():
+		return acc
+	for p in pts:
+		acc += p
+	return acc / float(pts.size())
+
 func _seat_male_limbs() -> void:
 	if _male_skeleton == null:
 		return
@@ -2418,7 +2930,10 @@ func _drive_motion() -> void:
 	_update_dyn_aim()
 	_glue_org_face_chain()
 	_update_blow_aim()
-	_reapply_male_hands()
+	if _pose_id == "blow":
+		_seal_blow_mouth()
+	else:
+		_reapply_male_hands()
 
 
 func _reapply_male_hands() -> void:

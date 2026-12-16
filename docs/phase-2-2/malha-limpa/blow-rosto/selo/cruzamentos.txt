@@ -1,0 +1,12 @@
+peca x labios / canal / face. cross.py trixtri.
+t00 labios 0/0  canal 103/14.7  face 232/11.7
+t25 labios 103/8.7  canal 155/13.0  face 267/13.0
+t50 labios 65/10.4  canal 140/13.0  face 278/13.2
+t75 labios 0/0  canal 125/12.5  face 245/14.4
+c00 labios 0/0  canal 103/14.7
+c25 labios 0/0  canal 151/12.5
+c50 labios 135/13.2  canal 154/13.2
+c75 labios 65/10.4  canal 140/13.0
+glande lat 5.2 todas. prof 54.5 87.6 79.3 74.6 nos frames 630 636 642 648.
+mao_pele_mm 44.7 57.8 55.3 50.8
+lingua ponta_labio_mm 36.1 15.9 16.1 36.7 nesses frames.

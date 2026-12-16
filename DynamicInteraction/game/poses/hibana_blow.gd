@@ -110,8 +110,8 @@ func camera_look() -> Vector3:
 	return CAMERA_LOOK
 
 
-## Linha do tempo do source (frames do Blender, 24 fps).
-const FPS := 24.0
+## 19,8 fps: ciclo de 18 frames ~1,10 Hz (pedido 1,0–1,2; 24/18 era 1,333).
+const FPS := 19.8
 const FOCUS_START_FRAME := 630
 const FOCUS_END_FRAME := 775
 const ACTION_END_CHARACTER_FRAME := 693
@@ -1110,14 +1110,20 @@ func engagement_fraction(frame: float) -> float:
 ## em vez de fechar no fim do ciclo — sem salto em f684. Depois da
 ## parada, 1 (boca segurada aberta ao redor da peça, como no source).
 func lip_fraction(frame: float) -> float:
-	# A mira segura a glande 55-88 mm dentro em todas as fases.
-	# Fechar a boca no vaivem (vao 11 mm em t=0 e t=0.75) atravessa
-	# o rosto. Aberta no autorado (70 mm) o cruzamento com a face
-	# continua 13 mm: a haste na boca tem raio p50 ~40 mm e o tubo
-	# da garganta 22-44 mm. Alargar o drive para 96 mm piorou o
-	# labio (4,9 -> 7,4 mm) e nao moveu cilios nem o canal. Boca
-	# fica aberta no tamanho autorado; nao encolhe a peca.
-	return 1.0
+	# Vaivem: abre no mergulho, succao segura na retirada.
+	# Nao trava em 1. O anel na malha (palco) impede o furo fechar
+	# dentro da haste; a fracao continua o deslizamento.
+	if frame >= HEAD_STOP_FRAME:
+		return 1.0
+	var phase := _loop_phase(frame)
+	var l := engagement_fraction(frame)
+	if phase > 0.5:
+		l = clampf(l + SUCTION_HOLD * sin(TAU * (phase - 0.5)), 0.0, 1.0)
+	if frame >= DECEL_CYCLE_2_END and phase > 0.5:
+		var u := (phase - 0.5) / 0.5
+		var s := u * u * (3.0 - 2.0 * u)
+		l = clampf(l + (1.0 - l) * s, 0.0, 1.0)
+	return l
 
 
 ## Fração de fechamento das pálpebras (0..1): 0 = aberta (baseline),
@@ -1395,4 +1401,4 @@ func bone_names() -> Array:
 	return out
 
 func describe() -> String:
-	return "blow: oral frontal (f630-775, ciclos 16/18/20f @ 1,33 Hz media, ease cubico no ultimo), boca por engajamento (abertura 70 mm = diametro da peca, pico no engajamento maximo; succao na retirada), cabeca freia e para em f684 (1,58 s antes do fluido f722) e segura aberta, fluido em 1 evento f722-775, saco sem contracao"
+	return "blow: oral frontal (f630-775, ciclos 16/18/20f @ 19,8 fps, ~1,10 Hz no ciclo de 18, ease cubico no ultimo), boca por engajamento (abertura 70 mm = diametro da peca, pico no engajamento maximo; succao na retirada), cabeca freia e para em f684 (1,58 s antes do fluido f722) e segura aberta, fluido em 1 evento f722-775, saco sem contracao"
