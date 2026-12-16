@@ -99,7 +99,7 @@ const JAW_GLIDE_SPAN_DEG := 26.0
 ## estavam (selo nao regride), peitos encaram a camera nova do
 ## lado -X. Sinal medido no palco (render variante).
 const TORSO_YAW := 0.17
-const GROSSA_CAMERA_EYE := Vector3(0.14, 1.01, -0.90) # desloca o quadro: ele cortado a esquerda, cabeca/peitos no quadro
+const GROSSA_CAMERA_EYE := Vector3(0.14, 1.01, -0.90) # variante 0.24 rejeitada: massa preta no quadro # desloca o quadro: ele cortado a esquerda, cabeca/peitos no quadro
 const GROSSA_CAMERA_LOOK := Vector3(0.53, 0.81, -0.46)
 
 
