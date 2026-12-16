@@ -36,6 +36,9 @@ static func attach(camera: Camera3D) -> MeshInstance3D:
 	mat.shader = shader
 	mat.set_shader_parameter("camera_near", camera.near)
 	mat.set_shader_parameter("camera_far", camera.far)
+	# Prioridade baixa: o quad le SCREEN_TEXTURE (copia do passe opaco) e
+	# desenhava por ultimo no passe transparente, apagando blush/saliva/fluido.
+	mat.render_priority = -10
 	var quad := QuadMesh.new()
 	quad.size = Vector2(2.0, 2.0)
 	var mi := MeshInstance3D.new()

@@ -67,8 +67,8 @@ const LID_FOLLOW_BOT_RAD := -0.012 # 35% do superior, sinal inverso
 ## do palco re-mira o par na garganta (selo nao regride).
 const STRAIGHTEN_PITCH := -0.16
 const BODY_LOWER_M := 0.090
-const CHEEK_OUT_M := 0.046 # 40 bufou; 24 c/ base no ciclo enche sem tocar vertice
-const JAW_OUT_M := 0.024
+const CHEEK_OUT_M := 0.048 # bochecha cheia da ref, so por osso e sem tocar vertice
+const JAW_OUT_M := 0.025
 const CHIN_OUT_M := 0.005
 ## Lingua: alem da retracao herdada, avanco da ponta sob a haste
 ## na fase rasa (pressao por baixo, d9988248).
@@ -99,8 +99,8 @@ const JAW_GLIDE_SPAN_DEG := 26.0
 ## estavam (selo nao regride), peitos encaram a camera nova do
 ## lado -X. Sinal medido no palco (render variante).
 const TORSO_YAW := 0.17
-const GROSSA_CAMERA_EYE := Vector3(0.10, 0.98, -0.72) # corta pernas dele a esquerda como ref
-const GROSSA_CAMERA_LOOK := Vector3(0.48, 0.79, -0.46)
+const GROSSA_CAMERA_EYE := Vector3(0.18, 1.00, -0.82) # desloca o quadro: ele cortado a esquerda, cabeca/peitos no quadro
+const GROSSA_CAMERA_LOOK := Vector3(0.54, 0.80, -0.46)
 
 
 func id() -> String:
@@ -202,7 +202,7 @@ func sample(t: float) -> Dictionary:
 	# lados (nunca afundar/cratera), escalado pelo engajamento.
 	# Bochecha cheia tambem na fase rasa (ref): base de volume no
 	# ciclo inteiro + abertura com o engajamento, so por osso.
-	var cheek_f := 0.80 + 0.20 * frac
+	var cheek_f := 0.88 + 0.12 * frac
 	for side in ["L", "R"]:
 		var s := 1.0 if side == "L" else -1.0
 		_add(out, "DEF-cheek.B." + side, Vector3.ZERO,

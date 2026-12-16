@@ -2168,27 +2168,44 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 ## fora. Segue o frame do selo a cada quadro (desliza com o
 ## vaivem porque origin/axis sao do quadro). So poses orais.
 func _make_unit_torus() -> ArrayMesh:
+	# Labios naturais, nao toro: caminho assimetrico (arco superior
+	# baixo, inferior mais fundo), tubo fino em cima e nas comissuras,
+	# cheio embaixo, secao achatada contra o rosto e gradiente de cor
+	# pele (borda externa) -> rosa (contato interno) por vertice.
 	var verts := PackedVector3Array()
 	var normals := PackedVector3Array()
+	var colors := PackedColorArray()
 	var idx := PackedInt32Array()
-	var major := 48
-	var minor := 16
+	var major := 64
+	var minor := 20
+	var skin := Color(0.93, 0.72, 0.62)
+	var lip := Color(0.87, 0.52, 0.50)
+	var inner := Color(0.76, 0.37, 0.39)
 	for i in major + 1:
 		var a := TAU * float(i) / float(major)
 		var ca := cos(a)
 		var sa := sin(a)
-		# Tubo ovalado de labio: mais volume embaixo/nas comissuras e
-		# fino em cima. Uniforme lia argola/linha; variacao suave nao
-		# desloca o centro nem deforma o rosto.
-		var tube := 0.150 + 0.110 * maxf(-sa, 0.0) + 0.055 * maxf(sa, 0.0) - 0.025 * absf(ca) # tubo grosso: fino lia fio pendurado sob o queixo (loop-14258a0)
-		var center := Vector3(ca, sa, 0.0)
+		var tube := 0.055 + 0.105 * pow(maxf(-sa, 0.0), 1.5) \
+			+ 0.035 * maxf(sa, 0.0) - 0.018 * pow(absf(ca), 3.0)
+		var center := Vector3(ca * 0.94, sa * (0.74 if sa > 0.0 else 0.86), 0.0)
+		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
 			var b := TAU * float(j) / float(minor)
 			var cb := cos(b)
 			var sb := sin(b)
-			var nrm := Vector3(ca * cb, sa * cb, sb)
-			verts.append(center + nrm * tube)
-			normals.append(nrm)
+			var axial := tube * 1.7 * sb
+			if sb < 0.0:
+				axial *= 0.45 # achata contra o rosto, sem argola saliente
+			verts.append(center + radial * (tube * cb) + Vector3(0.0, 0.0, axial))
+			normals.append(Vector3(radial.x * cb, radial.y * cb, sb).normalized())
+			var col := lip
+			if cb > 0.35:
+				col = lip.lerp(skin, smoothstep(0.35, 1.0, cb) * 0.85)
+			elif cb < -0.25:
+				col = lip.lerp(inner, smoothstep(-0.25, -1.0, cb))
+			if sa > 0.4:
+				col = col.lerp(skin, 0.25 * sa) # labio superior mais palido
+			colors.append(col)
 	for i in major:
 		for j in minor:
 			var a0 := i * (minor + 1) + j
@@ -2198,11 +2215,11 @@ func _make_unit_torus() -> ArrayMesh:
 	arr.resize(Mesh.ARRAY_MAX)
 	arr[Mesh.ARRAY_VERTEX] = verts
 	arr[Mesh.ARRAY_NORMAL] = normals
+	arr[Mesh.ARRAY_COLOR] = colors
 	arr[Mesh.ARRAY_INDEX] = idx
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
 	return mesh
-
 
 func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	if not _is_blow_pose() or rads.is_empty():
@@ -2219,9 +2236,10 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		_lip_ring.name = "LipRing"
 		_lip_ring.mesh = _make_unit_torus()
 		var lip_mat := StandardMaterial3D.new()
-		lip_mat.albedo_color = Color(0.88, 0.50, 0.48)
-		lip_mat.roughness = 0.28
-		lip_mat.metallic_specular = 0.7
+		lip_mat.albedo_color = Color.WHITE
+		lip_mat.vertex_color_use_as_albedo = true
+		lip_mat.roughness = 0.48
+		lip_mat.metallic_specular = 0.55
 		_lip_ring.material_override = lip_mat
 		_lip_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(_lip_ring)
@@ -2246,12 +2264,13 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		var saliva_mat := StandardMaterial3D.new()
 		saliva_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		saliva_mat.cull_mode = BaseMaterial3D.CULL_DISABLED # base (side,up,axis) tem determinante negativo
-		saliva_mat.albedo_color = Color(0.94, 0.99, 1.0, 0.85)
+		saliva_mat.albedo_color = Color(0.94, 0.99, 1.0, 0.30)
 		saliva_mat.roughness = 0.03
 		saliva_mat.metallic_specular = 1.0
 		saliva_mat.emission_enabled = true
 		saliva_mat.emission = Color(0.55, 0.72, 0.85)
-		saliva_mat.emission_energy_multiplier = 0.70
+		saliva_mat.emission_energy_multiplier = 0.12
+		saliva_mat.render_priority = 10 # depois do lineart (SCREEN_TEXTURE apagava o transparente)
 		for i in 4:
 			var drop := MeshInstance3D.new()
 			drop.name = "Saliva%d" % i
@@ -2269,12 +2288,13 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# Blush da referencia: mancha rosada translucida sobre a
 		# bochecha cheia, sem tocar vertice do rosto. Elipsoide
 		# achatado encostado na superficie, um por lado.
-		var blush_mat := StandardMaterial3D.new()
-		blush_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		blush_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-		blush_mat.albedo_color = Color(0.96, 0.34, 0.40, 0.48)
-		blush_mat.roughness = 0.85
-		blush_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		# Shader radial: borda macia (elipsoide StandardMaterial lia
+		# oval duro colado na bochecha).
+		var blush_shader := Shader.new()
+		blush_shader.code = "shader_type spatial;\nrender_mode unshaded, blend_mix, depth_draw_never, cull_back, fog_disabled, shadows_disabled;\nvarying vec3 lp;\nvoid vertex() { lp = VERTEX; }\nvoid fragment() { float r = length(lp.xy); ALBEDO = vec3(0.98, 0.38, 0.42); ALPHA = smoothstep(1.0, 0.25, r) * 0.38; }"
+		var blush_mat := ShaderMaterial.new()
+		blush_mat.shader = blush_shader
+		blush_mat.render_priority = 10 # depois do lineart (SCREEN_TEXTURE apagava o transparente)
 		for i in 2:
 			var cheek := MeshInstance3D.new()
 			cheek.name = "Blush%d" % i
@@ -2302,12 +2322,17 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# estranho flutuando na frente do rosto. Na retirada o tubo
 	# alonga no eixo (labio esticando) e o raio fecha um pouco
 	# (succao), sem deformar vertice do rosto.
-	var ring_r := clampf(shaft_r * 0.97, 0.055, 0.061) * (1.0 - 0.03 * shallow)
-	var ring_basis := Basis(side * ring_r * 1.05, upv * ring_r * 0.72, # oval largo: circulo pendia ate o queixo em perfil
-		axis * ring_r * lerpf(0.55, 0.85, shallow)) # volume axial: labio envolve, nao arruela
+	var ring_r := clampf(shaft_r * 0.94, 0.052, 0.058) * (1.0 - 0.03 * shallow)
+	var cam_dir0 := -axis
+	if _camera != null:
+		cam_dir0 = (_camera.global_position - origin).normalized()
+	var cam_radial0 := cam_dir0 - axis * cam_dir0.dot(axis)
+	cam_radial0 = cam_radial0.normalized() if cam_radial0.length() > 0.2 else side
+	var ring_basis := Basis(side * ring_r * 0.92, upv * ring_r * 0.76, # topo sobre a haste sem circulo pendendo ao queixo
+		axis * ring_r * lerpf(0.62, 0.90, shallow)) # volume axial: labio envolve, nao arruela
 	var ring_c: Vector3 = origin.lerp(fr["lip_c"], 0.75)
-	var ring_proj := lerpf(0.004, -0.010, shallow) # + dentro, - frente
-	_lip_ring.global_transform = Transform3D(ring_basis, ring_c + axis * ring_proj)
+	var ring_proj := lerpf(0.008, -0.004, shallow) # + dentro, - frente
+	_lip_ring.global_transform = Transform3D(ring_basis, ring_c + axis * ring_proj) # centro assimetrico: arco superior fora da glande, inferior sem pendurar
 	# Lingua sob a haste: na fase rasa (profundidade baixa) avanca p/
 	# fora do anel e cresce; no pico recolhe sob a haste (ref d9988248).
 	var tongue_basis := Basis(side * (0.019 + 0.002 * shallow),
@@ -2324,34 +2349,37 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		var lub := clampf(float(_canal_state.get("lubrication", 0.15)), 0.0, 1.0)
 		var wet := 0.45 + 0.55 * lub
 		# 0: brilho molhado ao longo da haste fora da boca (lubrificacao)
-		var gloss_len := 0.075 + 0.045 * shallow
+		var gloss_len := 0.035 + 0.022 * shallow
 		_saliva[0].global_transform = Transform3D(
-			Basis(side * 0.030, upv * 0.013, axis * gloss_len * 0.5),
-			ring_c - axis * (0.055 + gloss_len * 0.4) + upv * (ring_r * 0.78) + cam_radial * (ring_r * 0.88))
+			Basis(side * 0.004, upv * 0.002, axis * gloss_len * 0.5),
+			ring_c - axis * (0.055 + gloss_len * 0.4) + upv * (ring_r * 0.18) + cam_radial * (ring_r * 0.74))
 		# 1: fio escorrendo do labio inferior pela haste (estica na retirada)
 		var strand_len := (0.030 + 0.055 * shallow) * wet
 		_saliva[1].global_transform = Transform3D(
-			Basis(side * 0.008, upv * strand_len * 0.5, axis * 0.008),
-			ring_c - axis * (0.034 + 0.018 * shallow) + cam_radial * (ring_r * 0.98) - upv * (ring_r * 0.62 + strand_len * 0.5))
+			Basis(side * 0.0035, upv * strand_len * 0.5, axis * 0.0035),
+			ring_c - axis * (0.040 + 0.014 * shallow) + cam_radial * (ring_r * 0.98) - upv * (ring_r * 0.72 + strand_len * 0.5))
 		# 2: gota na ponta do fio
 		_saliva[2].global_transform = Transform3D(
-			Basis(side * 0.011, upv * 0.016, axis * 0.011),
-			ring_c - axis * (0.034 + 0.018 * shallow) + cam_radial * (ring_r * 0.98) - upv * (ring_r * 0.62 + strand_len + 0.010))
+			Basis(side * 0.006, upv * 0.009, axis * 0.006),
+			ring_c - axis * (0.040 + 0.014 * shallow) + cam_radial * (ring_r * 0.98) - upv * (ring_r * 0.72 + strand_len + 0.006))
 		# 3: ponte fina de saliva labio->haste no canto da boca
 		var bridge_len := 0.020 + 0.030 * shallow
 		_saliva[3].global_transform = Transform3D(
-			Basis(side * 0.008, upv * 0.008, axis * bridge_len * 0.5),
-			ring_c - axis * (0.010 + bridge_len * 0.5) + cam_radial * (ring_r * 0.88) - upv * (ring_r * 0.35))
+			Basis(side * 0.0035, upv * 0.0035, axis * bridge_len * 0.5),
+			ring_c - axis * (0.010 + bridge_len * 0.5) + cam_radial * (ring_r * 0.92) - upv * (ring_r * 0.38))
 	if _blush.size() == 2 and _skeleton != null:
 		for i in 2:
-			var cheek_w := _bone_world(_skeleton, "DEF-cheek.B." + ("L" if i == 0 else "R"))
-			if cheek_w == Vector3.ZERO:
+			var side_name := "L" if i == 0 else "R"
+			var cheek_b := _bone_world(_skeleton, "DEF-cheek.B." + side_name)
+			var cheek_t := _bone_world(_skeleton, "DEF-cheek.T." + side_name)
+			if cheek_b == Vector3.ZERO:
 				continue
-			var bx := upv.cross(cam_dir).normalized() * 0.045
-			var by := cam_dir.cross(bx.normalized()).normalized() * 0.028
+			var cheek_w := cheek_b.lerp(cheek_t, 0.55) if cheek_t != Vector3.ZERO else cheek_b
+			var bx := upv.cross(cam_dir).normalized() * 0.020
+			var by := cam_dir.cross(bx.normalized()).normalized() * 0.012
 			_blush[i].global_transform = Transform3D(
-				Basis(bx, by, cam_dir * 0.012),
-				cheek_w + cam_dir * 0.072 + upv * 0.052) # 45mm dentro da malha; 95mm flutuava como blob # osso da bochecha nasce junto a boca; blush da ref fica sob o olho
+				Basis(bx, by, cam_dir * 0.006),
+				cheek_w + cam_dir * 0.058 + upv * 0.025 + bx.normalized() * (-0.030 if i == 0 else 0.030)) # bx aponta p/ esquerda da tela: sinal p/ dentro # meio cheek.T/B: cheek.B + camera caia no centro do rosto, atras da glande
 	if has_meta("seal_log"):
 		print("[anel] raio_mm ", snapped(ring_r * 1000.0, 0.1), " haste_mm ", snapped(shaft_r * 1000.0, 0.1),
 			" proj_mm ", snapped(ring_proj * 1000.0, 0.1),
@@ -3093,7 +3121,8 @@ func _piece_vein_textures(tip: bool) -> Array:
 	if _piece_tex_cache.has(key):
 		return _piece_tex_cache[key]
 	var out := [load("res://assets/piece_%s_albedo.png" % key),
-		load("res://assets/piece_%s_normal.png" % key)]
+		load("res://assets/piece_%s_normal.png" % key),
+		load("res://assets/piece_%s_roughness.png" % key)]
 	_piece_tex_cache[key] = out
 	return out
 
@@ -3119,16 +3148,18 @@ func _override_piece_albedo() -> void:
 			# Glande rosa palida fora da boca lia punho/manga na blow
 			# (folha loop-35c34b8) e mauve com B alto (loop-4ddd9fe):
 			# tom quente perto da haste, so oral.
-			var pscale := (Vector3(0.55, 0.34, 0.22) if _is_blow_pose() else Vector3(0.88, 0.80, 0.76)) if is_tip else PIECE_ALBEDO_SCALE
+			var pscale := (Vector3(0.46, 0.36, 0.18) if _is_blow_pose() else Vector3(0.88, 0.80, 0.76)) if is_tip else PIECE_ALBEDO_SCALE
 			var scaled := Color(lin.r * pscale.x, lin.g * pscale.y, lin.b * pscale.z, mat.albedo_color.a)
 			dup.albedo_color = scaled.linear_to_srgb()
 			var texs := _piece_vein_textures(is_tip)
 			dup.albedo_texture = texs[0]
 			dup.normal_enabled = true
 			dup.normal_texture = texs[1]
-			dup.normal_scale = 0.85 if not is_tip else 0.45 # veia so relevo (Lucas): albedo branco puro, normal amplificado # relevo sem linha escura: normal forte lia veia pintada # veia e relevo, quase sem cor (Lucas)
-			dup.roughness = 0.28 if not is_tip else 0.36 # brilho molhado revela o relevo
-			dup.metallic_specular = 0.90
+			dup.normal_scale = 1.70 if not is_tip else 0.80 # veia so relevo (Lucas): albedo branco puro, normal amplificado # relevo sem linha escura: normal forte lia veia pintada # veia e relevo, quase sem cor (Lucas)
+			dup.roughness = 0.62 if not is_tip else 0.55
+			dup.roughness_texture = texs[2]
+			dup.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_RED # brilho molhado revela o relevo sem clarear a glande
+			dup.metallic_specular = 1.0
 			mi.set_surface_override_material(s, dup)
 			n_shaft += 1
 	print("[PoseStage] aparência peça: %d superfície(s) de haste com albedo corrigido" % n_shaft)
