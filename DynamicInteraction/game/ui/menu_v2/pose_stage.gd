@@ -48,6 +48,7 @@ const ButtockBonerFormaScript := preload("res://ui/menu_v2/buttock_boner_forma.g
 const ButtockSulcoScript := preload("res://ui/menu_v2/buttock_sulco.gd")
 const InternalAnatomy := preload("res://ui/menu_v2/internal_anatomy.gd")
 const Controles02 := preload("res://ui/menu_v2/controles_02.gd")
+const ErectionModel := preload("res://ui/menu_v2/erection_model.gd")
 const PROFILE_PATH := "res://rig/hibana.tres"
 const MALE_PROFILE_PATH := "res://rig/male.tres"
 const PENIS_PATH := "res://assets/penis_hibana.glb"
@@ -403,7 +404,16 @@ var _piece_slider: HSlider = null
 ## frame (profundidade inserida, lateral, friccao, satisfacao acumulada).
 var _canal_state: Dictionary = {}
 var _canal_prev_depth := 0.0
+var _canal_speed := 0.0 ## |d profundidade/dt| suavizada (m/s)
 var _satisfaction := 0.0
+## Erecao por atrito + lubrificacao (erection_model.gd): estado h/L
+## alimentado pelo contato medido; geometria relativa ao tamanho
+## NORMAL duro autorado (teto). Dobra: rotacao autorada do osso do
+## meio da haste -> rigida do _straighten_piece, por ease(h).
+var _erection = null
+var _piece_bend_idx := -1
+var _piece_bend_base_rot := Quaternion.IDENTITY
+var _piece_bend_hard_rot := Quaternion.IDENTITY
 ## Controles do jogador 0.2 (frente 6, integrados frente 2
 ## 2026-12-16): abrir bandas por lado, apertar seios na titjob
 ## (maos dele), peca em linha reta com limite/resistencia. Logica
@@ -528,6 +538,7 @@ func _process(delta: float) -> void:
 	if _controles != null:
 		_controles.update(delta)
 		_apply_player_controls()
+	_update_erection(delta)
 	_update_canal(delta)
 	_update_gag(delta)
 	_update_camera()
@@ -653,6 +664,15 @@ func _setup(pose_id: String, script_path: String) -> void:
 	# tracks aplicados, canal medido na pele posada, nao no repouso).
 	_drive_motion()
 	_solve_pair_aim()
+	# Erecao: nasce no h0 da pose (blow murcho) e endurece no
+	# atrito; titjob nao tem canal/aim, mas a dobra rigida de
+	# referencia e capturada igual p/ interpolar com h.
+	if _pose_id == "titjob":
+		_straighten_piece()
+	if _penis_skeleton != null and ErectionModel.POSE_PARAMS.has(_pose_id):
+		_erection = ErectionModel.new()
+		_erection.reset(_pose_id)
+		_apply_erection_geometry()
 	if _pose_id == "blow":
 		_add_blow_bed()
 	# Fluido renderizado (cum/blow): o visual do fluido desenhado (um
@@ -1838,6 +1858,9 @@ func _straighten_piece() -> void:
 	var seg1 := (b1 - b0).normalized()
 	var seg2 := (b2 - b1).normalized()
 	var bend := rad_to_deg(seg1.angle_to(seg2))
+	_piece_bend_idx = i1
+	_piece_bend_base_rot = sk.get_bone_pose_rotation(i1)
+	_piece_bend_hard_rot = _piece_bend_base_rot
 	if bend <= PIECE_RIGID_BEND_DEG + 0.5:
 		return
 	var desired := Basis(Quaternion.IDENTITY.slerp(
@@ -1848,6 +1871,7 @@ func _straighten_piece() -> void:
 	var frame := parent_basis * rest_basis
 	var q_local := Quaternion(frame.inverse() * Basis(qd) * frame)
 	sk.set_bone_pose_rotation(i1, q_local * sk.get_bone_pose_rotation(i1))
+	_piece_bend_hard_rot = sk.get_bone_pose_rotation(i1)
 	var nb2 := _piece_bone_world("DEF-Bone.001")
 	var nb1 := _piece_bone_world("DEF-Bone.002")
 	var nb0 := _piece_bone_world("DEF-Bone")
@@ -2677,6 +2701,89 @@ func _pose_name() -> String:
 	return _pose_id
 
 
+## Erecao por atrito + lubrificacao: alimenta o modelo com o
+## contato medido do frame anterior (profundidade/velocidade/
+## aperto do canal ou garganta; seios+maos na titjob, velocidade
+## do bombeamento dela 2,4 Hz V30 como proxy declarado) e aplica
+## a geometria. Boner: a curva de crescimento do root ja e o
+## visual da erecao gradual — o estado acompanha, a geometria nao
+## dobra o crescimento.
+func _update_erection(delta: float) -> void:
+	if _erection == null or _penis_skeleton == null or delta <= 0.0:
+		return
+	var params: Dictionary = ErectionModel.params_for(_pose_id)
+	var canal := InternalAnatomy.canal_for_pose(_pose_id)
+	var pressure := float(params.get("pressure", 0.0))
+	var speed := 0.0
+	var frac := float(params.get("contact_frac", 0.0))
+	if canal != "" and not _canal_state.is_empty():
+		# A profundidade medida e quase estatica no palco (ponta
+		# engajada, quem se move e o corpo dela) — a velocidade
+		# axial do vaivem vem do ciclo da pose (freq/v_pico do
+		# modelo), com PORTAO pelo contato real medido: sem
+		# profundidade ou desalinhado, nao ha atrito. Murcho
+		# alcanca menos fundo (portao menor); conforme endurece,
+		# entra mais e o atrito sobe — realimentacao do mecanismo.
+		var depth := float(_canal_state["depth"])
+		var lateral := float(_canal_state["lateral"])
+		var squeeze_mm := InternalAnatomy.mean_squeeze(canal, depth,
+			InternalAnatomy.PIECE_SHAFT_RADIUS) * 1000.0
+		var gate := clampf(depth / 0.03, 0.0, 1.0) \
+			* (1.0 - clampf(lateral / 0.08, 0.0, 1.0))
+		pressure = clampf(pressure + squeeze_mm / 20.0, 0.0, 1.0)
+		speed = absf(sin(TAU * float(params.get("freq", 0.0)) * _time)) \
+			* float(params.get("v_peak", 0.0)) + _canal_speed
+		frac = frac * gate
+	elif _pose_id == "titjob":
+		var squeeze01 := 0.0
+		if _controles != null:
+			squeeze01 = maxf(_controles.breast_squeeze("l"),
+				_controles.breast_squeeze("r"))
+		pressure = 0.35 + 0.55 * squeeze01
+		frac = 0.45 + 0.30 * squeeze01
+		speed = absf(sin(TAU * 2.40 * _time)) * 0.18
+	else:
+		return
+	_erection.step(delta, pressure, speed, frac)
+	_apply_erection_geometry()
+
+
+## Geometria da erecao sobre o autorado (teto = tamanho normal
+## duro): escala do DEF-Bone = base autorada x track da fase x
+## (diametro, comprimento, diametro) — Y local e o eixo da haste.
+## O track continua sendo alcance/engajamento da fase; a erecao e
+## rigidez sobre ele. Dobra: rotacao do meio da haste da autorada
+## p/ a rigida (4deg) por ease(h) — blow nasce dobrado/murcho e
+## endireita duro igual as outras conforme o atrito sobe h.
+func _apply_erection_geometry() -> void:
+	if _erection == null or _penis_skeleton == null:
+		return
+	if _pose_id == "boner":
+		return
+	var g: Dictionary = ErectionModel.geometry(_erection.hardness)
+	var def_idx := _penis_skeleton.find_bone("DEF-Bone")
+	if def_idx >= 0:
+		var base_def: Dictionary = _penis_base_pose.get("DEF-Bone", {})
+		var track_s := 1.0
+		if _pose != null and _pose.has_method("penis_track"):
+			track_s = float(_pose.penis_track(_time).get("scale", 1.0))
+		var diam := float(g["diameter_factor"])
+		_penis_skeleton.set_bone_pose_scale(def_idx,
+			(base_def.get("scale", Vector3.ONE) as Vector3) * track_s
+			* Vector3(diam, float(g["length_factor"]), diam))
+	if _piece_bend_idx >= 0:
+		_penis_skeleton.set_bone_pose_rotation(_piece_bend_idx,
+			_piece_bend_base_rot.slerp(_piece_bend_hard_rot,
+				float(g["ease"])))
+
+
+## Estado da erecao p/ sonda/teste/status.
+func erection_state() -> Dictionary:
+	if _erection == null:
+		return {}
+	return _erection.state()
+
+
 ## Mede a peca contra o canal interno da pose (alvo + friccao).
 ## Ponta no mundo = ponta medida + eixo * profundidade do slider.
 func _update_canal(delta: float) -> void:
@@ -2684,7 +2791,14 @@ func _update_canal(delta: float) -> void:
 	if canal == "" or _skeleton == null or _piece_axis == Vector3.ZERO:
 		_canal_state = {}
 		return
-	var tip_w := _piece_tip_w + _aim_corr.basis * _piece_track_offset + _piece_axis * _piece_depth
+	# Ponta dinamica: murcho nao alcanca tao fundo; duro (h=1) a
+	# glande esta no alvo autorado. Boner/sem modelo: fator 1.
+	var len_f := 1.0
+	if _erection != null and _pose_id != "boner":
+		len_f = float(ErectionModel.geometry(
+			_erection.hardness)["length_factor"])
+	var tip_w := _piece_root_w + (_piece_tip_w - _piece_root_w) * len_f \
+		+ _aim_corr.basis * _piece_track_offset + _piece_axis * _piece_depth
 	var ins := InternalAnatomy.insertion(canal, _skeleton, tip_w)
 	var skin_tw := _canal_skin_target(canal)
 	if not skin_tw.is_empty():
@@ -2698,11 +2812,19 @@ func _update_canal(delta: float) -> void:
 	var depth := float(ins["depth"])
 	var speed := absf(depth - _canal_prev_depth) / maxf(delta, 1e-4) if delta > 0.0 else 0.0
 	_canal_prev_depth = depth
-	var fric := InternalAnatomy.friction_force(canal, depth, InternalAnatomy.PIECE_SHAFT_RADIUS)
+	_canal_speed = lerpf(_canal_speed, speed, 0.20)
+	# Lubrificacao do modelo de erecao entra na friccao/satisfacao:
+	# lubrificado reduz mu (desliza), mas sustenta velocidade.
+	var lub: float = _erection.lubrication if _erection != null else 0.0
+	var hard: float = _erection.hardness if _erection != null else 1.0
+	var fric := InternalAnatomy.friction_force(canal, depth,
+		InternalAnatomy.PIECE_SHAFT_RADIUS, lub)
 	_satisfaction += InternalAnatomy.satisfaction_rate(canal, depth,
-		InternalAnatomy.PIECE_SHAFT_RADIUS, speed) * delta
+		InternalAnatomy.PIECE_SHAFT_RADIUS, speed, lub) * delta
 	_canal_state = {"canal": canal, "depth": depth, "lateral": float(ins["lateral"]),
-		"friction": fric, "satisfaction": _satisfaction}
+		"friction": fric, "satisfaction": _satisfaction,
+		"hardness": hard,
+		"lubrication": lub}
 
 
 func canal_state() -> Dictionary:
@@ -2714,6 +2836,8 @@ func _update_status() -> void:
 	if not _canal_state.is_empty() and float(_canal_state["depth"]) > 0.002:
 		text += "  · canal %s %.0f mm · fricção %.1f" % [_canal_state["canal"],
 			float(_canal_state["depth"]) * 1000.0, float(_canal_state["friction"])]
+	if _erection != null:
+		text += "  · rigidez %.0f%%" % (_erection.hardness * 100.0)
 	if _controles != null and _controles.status_text() != "":
 		text += "  · " + _controles.status_text()
 	if _pose.has_method("fluid_amount") and _pose.has_method("frame_for_time"):
