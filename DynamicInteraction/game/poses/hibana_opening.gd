@@ -28,7 +28,7 @@ const FRAMING := {"zoom": 1.0, "height": -0.05, "face": "back", "pose": "rear"}
 ## Deltas locais (pos-multiplicam a BASE_POSE): tilt da pelve/tronco,
 ## pernas afastadas, bracos p/ tras, maos nas bandas.
 const OFF_QUATS := {
-	"DEF-spine": Quaternion(0.149438, 0.0, 0.0, 0.988771),
+	"DEF-spine": Quaternion(0.190809, 0.0, 0.0, 0.981627), # tilt pelve 22deg apresenta patch (ref 81)
 	"DEF-spine.001": Quaternion(-0.069943, -1.3e-05, -1e-06, 0.997551),
 	"DEF-spine.002": Quaternion(-0.069943, -5.2e-05, 0.0, 0.997551),
 	"DEF-spine.003": Quaternion(-0.059964, -3.4e-05, -0.0, 0.998201),
@@ -49,13 +49,13 @@ const OFF_QUATS := {
 ## Frente 5: puxao forte + dedos fechando = ela agarra e abre de
 ## fato (antes maos pousadas abertas, bandas quase nao partiam).
 const OPEN_PULL := {
-	"DEF-upper_arm.L": Vector3(0.0, 0.32, 0.10),
-	"DEF-upper_arm.R": Vector3(0.0, -0.32, -0.10),
-	"DEF-forearm.L": Vector3(-0.08, 0.28, 0.10),
-	"DEF-forearm.R": Vector3(-0.08, -0.28, -0.10),
+	"DEF-upper_arm.L": Vector3(0.0, 0.45, 0.14),
+	"DEF-upper_arm.R": Vector3(0.0, -0.45, -0.14),
+	"DEF-forearm.L": Vector3(-0.11, 0.40, 0.14),
+	"DEF-forearm.R": Vector3(-0.11, -0.40, -0.14),
 	"DEF-hand.L": Vector3(0.05, 0.0, 0.04),
 	"DEF-hand.R": Vector3(0.05, 0.0, -0.04),
-	"DEF-spine": Vector3(0.05, 0.0, 0.0),
+	"DEF-spine": Vector3(0.08, 0.0, 0.0),
 }
 
 func _smooth(a: float, b: float, x: float) -> float:
@@ -66,7 +66,7 @@ func _smooth(a: float, b: float, x: float) -> float:
 ## segura aberta 1,8-2,8s, fecha 2,8-3,8s.
 func opening_amount(t: float) -> float:
 	var ph := fposmod(t * CYCLE_HZ, 1.0)
-	return 0.88 * _smooth(0.20, 0.45, ph) * (1.0 - _smooth(0.70, 0.95, ph))
+	return 0.62 * _smooth(0.20, 0.45, ph) * (1.0 - _smooth(0.70, 0.95, ph))
 
 func sample(t: float) -> Dictionary:
 	var a := opening_amount(t)
@@ -79,12 +79,12 @@ func sample(t: float) -> Dictionary:
 	# no pico aberto (medido 2026-12-16, folha antes).
 	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
 		for seg in ["01", "02", "03"]:
-			var curl: float = {"01": 0.35, "02": 0.45, "03": 0.32}[seg]
+			var curl: float = {"01": 0.50, "02": 0.64, "03": 0.46}[seg]
 			for sfx in [".L", ".R"]:
 				out["DEF-%s.%s%s" % [finger, seg, sfx]] = {"rot": Vector3(curl * a, 0.0, 0.0), "pos": Vector3.ZERO}
 	# Polegar opoe contra a banda (sem ele a mao le palma aberta).
 	for seg in ["01", "02", "03"]:
-		var tcurl: float = {"01": 0.30, "02": 0.38, "03": 0.28}[seg]
+		var tcurl: float = {"01": 0.43, "02": 0.54, "03": 0.40}[seg]
 		for sfx in [".L", ".R"]:
 			out["DEF-thumb.%s%s" % [seg, sfx]] = {"rot": Vector3(tcurl * a, 0.0, 0.0), "pos": Vector3.ZERO}
 	return out
@@ -98,10 +98,10 @@ func bone_names() -> Array:
 	return out
 
 func camera_eye() -> Vector3:
-	return Vector3(0.22, 0.85, -0.88)
+	return Vector3(0.20, 0.83, -0.78)
 
 func camera_look() -> Vector3:
-	return Vector3(0.0, 0.97, -0.02)
+	return Vector3(0.0, 0.95, -0.02)
 
 func spec() -> Dictionary:
 	return {

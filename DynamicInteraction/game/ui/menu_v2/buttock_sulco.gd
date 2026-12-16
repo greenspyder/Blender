@@ -81,19 +81,33 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 		for i in verts.size():
 			var v := verts[i]
 			var ax := absf(v.x)
-			if ax > 0.28 or v.y < 0.74 or v.y > 1.16 or v.z > -0.02:
+			if ax > 0.28 or v.y < 0.74 or v.y > 1.16:
+				continue
+			# Esfera por banda (opening, Lucas insatisfeito cc2e6da):
+			# centro (0,105; 0,935), raios 0,095x0,105 — perfil
+			# sqrt(1-r2) da domo de verdade, nao gaussiana larga/slab.
+			var er2 := pow((ax - 0.105) / 0.095, 2.0) + pow((v.y - 0.935) / 0.105, 2.0)
+			var esfera_prof := sqrt(maxf(0.0, 1.0 - er2)) if er2 < 1.0 else 0.0
+			# Face inferior (z>-0,02) so entra na opening dentro da
+			# esfera: era o plano reto sob as bandas, fora do campo.
+			if v.z > -0.02 and not (extra > 0.0 and esfera_prof > 0.05 and v.z < 0.06):
 				continue
 			var sx := signf(v.x) if ax > 0.001 else 0.0
 			var yband := smoothstep(0.80, 0.90, v.y) * (1.0 - smoothstep(1.08, 1.16, v.y))
 			var post := clampf((-v.z - 0.02) / 0.09, 0.0, 1.0)
 			var env := yband * post * dose
+			if extra > 0.0:
+				env = maxf(env, esfera_prof * yband * dose)
 			if env < 0.01:
 				continue
 			var d := Vector3.ZERO
-			# Sulco: aprofunda so acima do anus (centro baixo intocado)
+			# Sulco: aprofunda so acima do anus (centro baixo intocado);
+			# opening: longo e estreito, do anus ao topo das coroas.
 			var sulco_y := smoothstep(0.84, 0.92, v.y) * (1.0 - smoothstep(1.08, 1.15, v.y))
-			d.z += (0.010 + 0.034 * extra) * _gauss(v.x, 0.0, 0.026 + 0.008 * extra) \
-				* smoothstep(0.90 - 0.04 * extra, 0.97 - 0.03 * extra, v.y) * (1.0 - smoothstep(1.08, 1.15, v.y))
+			if extra > 0.0:
+				sulco_y = smoothstep(0.855, 0.895, v.y) * (1.0 - smoothstep(1.06, 1.13, v.y))
+			d.z += (0.010 + 0.034 * extra) * _gauss(v.x, 0.0, 0.026 - 0.006 * extra) \
+				* smoothstep(0.90 - 0.06 * extra, 0.97 - 0.05 * extra, v.y) * (1.0 - smoothstep(1.08, 1.15, v.y))
 			# Paredes abrem lateral (bandas partem, nunca afundam)
 			d.x += sx * (0.009 + 0.026 * extra) * _gauss(ax, 0.058, 0.036 + 0.010 * extra) * yband
 			# Coroas: volume posterior, massa de cima pendendo p/ baixo
@@ -101,14 +115,28 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 			d.z -= (0.010 + 0.038 * extra) * coroa
 			d.x += sx * 0.018 * extra * coroa
 			d.y -= 0.018 * extra * coroa
+			if extra > 0.0:
+				# Domo esferico: centro protrude, borda recolhe —
+				# duas esferas separadas pelo sulco (ref 81).
+				d.z -= 0.034 * esfera_prof
+				d.x += sx * 0.010 * esfera_prof * ((ax - 0.105) / 0.095)
+				# Fundo da esfera pende e arredonda (sem plano reto)
+				d.y -= 0.034 * esfera_prof * maxf(0.0, (0.935 - v.y) / 0.105)
+				d.z -= 0.018 * esfera_prof * maxf(0.0, (0.935 - v.y) / 0.105)
 			d.y -= (0.007 + 0.010 * extra) * _gauss(ax, 0.14, 0.065) * _gauss(v.y, 0.93, 0.09)
 			# Topo: prateleira plana arredonda caindo p/ os lados
 			d.y -= 0.022 * extra * _gauss(ax, 0.125, 0.07) * _gauss(v.y, 1.065, 0.05)
 			d.z -= 0.008 * extra * _gauss(ax, 0.125, 0.07) * _gauss(v.y, 1.04, 0.06)
-			# Dobra inferior: pinca a linha nadega x coxa
+			# Dobra inferior: pinca a linha nadega x coxa. Opening:
+			# curva sob cada esfera (minimo em ax=0,105, sobe p/
+			# centro e lateral, some no centro) — a reta antiga
+			# lia linha horizontal atravessando a bunda.
 			var dobra_y := 0.812 + extra * (1.50 * ax * ax - 0.012)
 			var dobra := _gauss(v.y, dobra_y, 0.026) * _gauss(ax, 0.135, 0.075)
-			d.z += (0.013 + 0.028 * extra) * dobra
+			if extra > 0.0:
+				dobra_y = 0.808 + 1.35 * pow(ax - 0.105, 2.0)
+				dobra = _gauss(v.y, dobra_y, 0.020) * _gauss(ax, 0.105, 0.068)
+			d.z += (0.013 + 0.012 * extra) * dobra
 			d.y += (0.004 + 0.007 * extra) * dobra
 			# Sino baixo afunila: quadril nao funde com a coxa
 			var sino := smoothstep(0.175, 0.255, ax) \
@@ -140,17 +168,16 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 				nn.y -= (0.45 + 0.40 * extra) * dobra * dose
 				nn.y += 0.18 * _gauss(ax, 0.10, 0.06) * _gauss(v.y, 1.05, 0.06) * dose
 				if extra > 0.0:
-					# Normais esfericas por banda: gradiente de volume
-					# redondo na luz do jogo (silhueta so nao basta).
-					var esfera := _gauss(ax, 0.105, 0.075) * yband
-					nn.x += sx * 1.25 * esfera
-					nn.y += 4.2 * (v.y - 0.925) * esfera
-					nn.z -= 0.35 * esfera
+					# Normais esfericas por banda: radial do centro
+					# da esfera, gradiente redondo na luz do jogo.
+					nn.x += sx * 1.55 * esfera_prof * ((ax - 0.105) / 0.095 + 0.55)
+					nn.y += 1.35 * esfera_prof * ((v.y - 0.935) / 0.105)
+					nn.z -= 0.55 * esfera_prof
 				norms[i] = nn.normalized()
 			# AO da fenda (fundo do sulco + dobra), nao da pele
 			if has_col:
-				var ao := 1.0 - (0.30 + 0.34 * extra) * _gauss(v.x, 0.0, 0.036 + 0.020 * extra) * sulco_y * dose \
-					- (0.18 + 0.14 * extra) * dobra * dose
+				var ao := 1.0 - (0.30 + 0.34 * extra) * _gauss(v.x, 0.0, 0.036 - 0.010 * extra) * sulco_y * dose \
+					- (0.18 + 0.02 * extra) * dobra * dose
 				var c := cols[i]
 				cols[i] = Color(c.r * ao, c.g * ao, c.b * ao, c.a)
 		arrays[Mesh.ARRAY_VERTEX] = verts
