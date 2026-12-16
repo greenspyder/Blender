@@ -109,6 +109,13 @@ const BODY_SEP := {
 	"boner": Vector3.ZERO, "ass": Vector3.ZERO, "cum": Vector3.ZERO,
 	"titjob": Vector3.ZERO, "blow": Vector3.ZERO, "blow_grossa": Vector3.ZERO,
 }
+## Fracao do afastamento que a PECA acompanha (Lucas 2026-12-16,
+## ride/amazon): afastar par inteiro pagava em engajamento (amazon
+## glande recuou ~41 mm, depth 49/lateral 18,5 mm medidos). O corpo
+## dele afasta inteiro (clipping), a peca fica na mira do canal; a
+## base descola da pelve dele pelo resto do vetor, atras dela.
+## Meta body_sep_piece_frac sobrescreve, para medir variantes.
+const BODY_SEP_PIECE_FRAC := {"amazon": 0.0}
 ## Engasgo (blow): glande alem disto na garganta dispara retracao
 ## automatica de ~25 mm (profundidade maxima com engasgo, regra do
 ## dono); entrada desalinhada (lateral da ponta > limiar fora do
@@ -187,6 +194,17 @@ static var _xray_on: bool = false
 static var _xray_loaded: bool = false
 const XRAY_CONFIG_PATH := "user://menu_v2_stage.cfg"
 var _xray_button: Button = null
+## Corpo do homem (Lucas 2026-12-16): toggle esconde so o corpo
+## dele, deixando visiveis apenas as maos e a peca (modelo
+## separado, intocado). A pele dele e malha unica (body_008,
+## maos inclusas): a copia "so maos" e filtrada por peso de osso
+## DEF-hand/DEF-f_*/DEF-thumb na carga. Padrao ON (corpo visivel),
+## estado preservado entre poses e sessoes (static + ConfigFile,
+## mesma cfg do raio-X). Meta "male_body_on" sobrescreve sem salvar.
+static var _male_body_on: bool = true
+static var _male_body_loaded: bool = false
+var _male_body_button: Button = null
+var _male_body_pairs: Array = [] ## [{full, hands}] MeshInstance3D
 var _pose: RefCounted = null
 var _profile: Resource = null
 var _skeleton: Skeleton3D = null
@@ -537,6 +555,7 @@ var _canal_skin: Dictionary = {}
 @onready var _anim_button: Button = $CanvasLayer/AnimButton
 @onready var _speed_button: Button = $CanvasLayer/SpeedButton
 @onready var _xray_btn: Button = $CanvasLayer/RaioXButton
+@onready var _male_body_btn: Button = $CanvasLayer/MaleBodyButton
 
 
 func _ready() -> void:
@@ -553,6 +572,10 @@ func _ready() -> void:
 	_load_xray_state()
 	_xray_button.pressed.connect(_on_xray_pressed)
 	_update_xray_button()
+	_male_body_button = _male_body_btn
+	_load_male_body_state()
+	_male_body_button.pressed.connect(_on_male_body_pressed)
+	_update_male_body_button()
 	# Luz vindo da frente e de cima, para a personagem não ficar escura.
 	_light.rotation_degrees = Vector3(-50.0, 30.0, 0.0)
 	# V-VAL-22: reequilíbrio da luz (ver constantes acima).
@@ -794,6 +817,7 @@ func _setup(pose_id: String, script_path: String) -> void:
 					if fi >= 0 and not _male_finger_base.has(bn):
 						_male_finger_base[bn] = _male_skeleton.get_bone_pose_rotation(fi)
 	_apply_xray()
+	_apply_male_body()
 	_frame_camera()
 	_status_label.text = "Pose: %s" % _pose_name()
 	print("[PoseStage] pose %s loaded" % _pose_id)
@@ -1416,6 +1440,7 @@ func _load_male() -> void:
 		_add_titjob_chair()
 	if _pose_id == "ride":
 		_add_ride_desk()
+	_build_male_hands_only()
 	print("[PoseStage] masculino carregado: %d ossos na base" % _male_bone_index.size())
 
 
@@ -2858,6 +2883,12 @@ func _body_sep() -> Vector3:
 	return BODY_SEP.get(_pose_id, Vector3.ZERO)
 
 
+func _body_sep_piece_frac() -> float:
+	if has_meta("body_sep_piece_frac"):
+		return float(get_meta("body_sep_piece_frac"))
+	return float(BODY_SEP_PIECE_FRAC.get(_pose_id, 1.0))
+
+
 ## Aplica os transforms do par peca+masculino com o aim composto:
 ## peca = aim * (base + track + eixo*profundidade); masculino =
 ## shift + delta_do_aim + track + eixo*profundidade (translacao pura,
@@ -2876,7 +2907,7 @@ func _apply_pair_transforms() -> void:
 		# (abaixo), entao base x pelve dele segue constante.
 		var pivot := _dyn_pivot if _dyn_pivot != Vector3.ZERO \
 			else _piece_root_w
-		var sep := _body_sep()
+		var sep := _body_sep() * _body_sep_piece_frac()
 		_penis.transform = Transform3D(_dyn_rot,
 				pivot - _dyn_rot * pivot) \
 			* Transform3D(Basis.IDENTITY, _pair_follow + sep) \
@@ -3164,9 +3195,10 @@ func _solve_pair_aim() -> void:
 	if base_w == Vector3.ZERO:
 		base_w = _piece_root_w
 	var glans := _piece_glans_world(_piece_axis, base_w)
-	# O drive anterior ja somou o afastamento. A mira resolve sem ele;
-	# a composicao soma de novo, senao o delta cancela o afastamento.
-	var sep_now := _body_sep()
+	# O drive anterior ja somou o afastamento (na peca, so a fracao
+	# dela). A mira resolve sem ele; a composicao soma de novo,
+	# senao o delta cancela o afastamento.
+	var sep_now := _body_sep() * _body_sep_piece_frac()
 	base_w -= sep_now
 	glans -= sep_now
 	var shaft := glans - base_w
@@ -4246,8 +4278,9 @@ func _update_canal(delta: float) -> void:
 	if _erection != null and _pose_id != "boner":
 		len_f = float(ErectionModel.geometry(
 			_erection.hardness)["length_factor"])
-	var tip_full := _dyn_pivot + _dyn_rot * (_piece_tip_w + _pair_follow + _aim_corr.basis * _piece_track_offset + _piece_axis_base * _piece_depth - _dyn_pivot) if _dyn_pivot != Vector3.ZERO else _piece_tip_w + _pair_follow + _aim_corr.basis * _piece_track_offset + _piece_axis * _piece_depth
-	var root_pt := _piece_root_w + _pair_follow + _aim_corr.basis * _piece_track_offset
+	var sep_piece := _body_sep() * _body_sep_piece_frac()
+	var tip_full := _dyn_pivot + _dyn_rot * (_piece_tip_w + _pair_follow + sep_piece + _aim_corr.basis * _piece_track_offset + _piece_axis_base * _piece_depth - _dyn_pivot) if _dyn_pivot != Vector3.ZERO else _piece_tip_w + _pair_follow + sep_piece + _aim_corr.basis * _piece_track_offset + _piece_axis * _piece_depth
+	var root_pt := _piece_root_w + _pair_follow + sep_piece + _aim_corr.basis * _piece_track_offset
 	var tip_w := root_pt + (tip_full - root_pt) * len_f
 	var ins := InternalAnatomy.insertion(canal, _skeleton, tip_w)
 	var skin_tw := _canal_skin_target(canal)
@@ -4681,6 +4714,158 @@ func _apply_xray() -> void:
 			var smat := mi.mesh.surface_get_material(surf)
 			if smat != null and String(smat.resource_name) == "canal.garganta":
 				mi.set_surface_override_material(surf, mat)
+
+
+## Corpo do homem: estado salvo (padrao ON = corpo visivel).
+## Meta "male_body_on" sobrescreve sem salvar (prints/testes).
+func _load_male_body_state() -> void:
+	if has_meta("male_body_on"):
+		_male_body_on = bool(get_meta("male_body_on"))
+		_male_body_loaded = true
+		return
+	if _male_body_loaded:
+		return
+	_male_body_loaded = true
+	var cfg := ConfigFile.new()
+	if cfg.load(XRAY_CONFIG_PATH) == OK:
+		_male_body_on = bool(cfg.get_value("palco", "corpo_dele", true))
+	else:
+		_male_body_on = true
+
+
+func _save_male_body_state() -> void:
+	var cfg := ConfigFile.new()
+	cfg.load(XRAY_CONFIG_PATH)
+	cfg.set_value("palco", "corpo_dele", _male_body_on)
+	cfg.save(XRAY_CONFIG_PATH)
+
+
+func _update_male_body_button() -> void:
+	if _male_body_button != null:
+		_male_body_button.text = "Corpo dele: ON" if _male_body_on else "Corpo dele: OFF"
+
+
+func _on_male_body_pressed() -> void:
+	_male_body_on = not _male_body_on
+	_save_male_body_state()
+	_apply_male_body()
+	print("[PoseStage] corpo dele %s (OFF = so maos + peca)" % ("ON" if _male_body_on else "OFF"))
+
+
+## Aplica o toggle: ON = pele inteira dele; OFF = so a copia
+## filtrada das maos. A peca e modelo separado e nunca some.
+## Roupa/cabelo/rosto dele ja estao escondidos e nao voltam.
+func _apply_male_body() -> void:
+	_update_male_body_button()
+	for pair in _male_body_pairs:
+		var full := pair["full"] as MeshInstance3D
+		var hands := pair["hands"] as MeshInstance3D
+		if full != null:
+			full.visible = _male_body_on
+		if hands != null:
+			hands.visible = not _male_body_on
+
+
+## Constroi, para cada malha visivel dele com skin (pele body_008),
+## uma copia so com triangulos de mao/dedos: peso somado dos ossos
+## DEF-hand/DEF-f_*/DEF-thumb >= 0,4 nos tres vertices (pulso
+## fecha sem puxar antebraco). Mesmo material/skin/esqueleto da
+## original, entao a mao segue pose, curl e IK identicos.
+func _build_male_hands_only() -> void:
+	_male_body_pairs.clear()
+	if _male_model == null or _male_skeleton == null:
+		return
+	for node in _male_model.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if mi == null or not mi.visible or mi.mesh == null or mi.skin == null:
+			continue
+		var hand_binds := {}
+		for b in mi.skin.get_bind_count():
+			var bn := String(mi.skin.get_bind_name(b))
+			if bn.begins_with("DEF-hand") or bn.begins_with("DEF-f_") or bn.begins_with("DEF-thumb"):
+				hand_binds[b] = true
+		if hand_binds.is_empty():
+			continue
+		var new_mesh := ArrayMesh.new()
+		var kept_total := 0
+		for surf in mi.mesh.get_surface_count():
+			var arrays: Array = mi.mesh.surface_get_arrays(surf)
+			var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+			var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+			if verts.is_empty() or bones.is_empty() or weights.is_empty():
+				continue
+			var per := bones.size() / verts.size()
+			if per <= 0:
+				continue
+			var hand_w := PackedFloat32Array()
+			hand_w.resize(verts.size())
+			for v in verts.size():
+				var acc := 0.0
+				for k in per:
+					if hand_binds.has(bones[v * per + k]):
+						acc += weights[v * per + k]
+				hand_w[v] = acc
+			var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+			var tri_count := (indices.size() / 3) if not indices.is_empty() else (verts.size() / 3)
+			var remap := {}
+			var order: Array[int] = []
+			var new_indices := PackedInt32Array()
+			for t in tri_count:
+				var tri := [0, 0, 0]
+				for k in 3:
+					tri[k] = indices[t * 3 + k] if not indices.is_empty() else t * 3 + k
+				if hand_w[tri[0]] < 0.4 or hand_w[tri[1]] < 0.4 or hand_w[tri[2]] < 0.4:
+					continue
+				for k in 3:
+					var old_v: int = tri[k]
+					if not remap.has(old_v):
+						remap[old_v] = order.size()
+						order.append(old_v)
+					new_indices.append(remap[old_v])
+			if new_indices.is_empty():
+				continue
+			var new_arrays: Array = []
+			new_arrays.resize(Mesh.ARRAY_MAX)
+			for a in Mesh.ARRAY_MAX:
+				var src = arrays[a]
+				if src == null:
+					continue
+				if a == Mesh.ARRAY_INDEX:
+					new_arrays[a] = new_indices
+					continue
+				var stride := 1
+				if a == Mesh.ARRAY_TANGENT:
+					stride = 4
+				elif a == Mesh.ARRAY_BONES or a == Mesh.ARRAY_WEIGHTS:
+					stride = per
+				var dst = src.duplicate()
+				dst.resize(0)
+				for old_v in order:
+					for k in stride:
+						dst.append(src[old_v * stride + k])
+				new_arrays[a] = dst
+			var flags := Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS if per == 8 else 0
+			new_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, new_arrays, [], {}, flags)
+			var mat := mi.get_surface_override_material(surf)
+			if mat == null:
+				mat = mi.mesh.surface_get_material(surf)
+			if mat != null:
+				new_mesh.surface_set_material(new_mesh.get_surface_count() - 1, mat)
+			kept_total += new_indices.size() / 3
+		if kept_total == 0:
+			continue
+		var hands := MeshInstance3D.new()
+		hands.name = String(mi.name) + "_maos"
+		hands.mesh = new_mesh
+		hands.skin = mi.skin
+		hands.skeleton = mi.skeleton
+		hands.transform = mi.transform
+		hands.cast_shadow = mi.cast_shadow
+		mi.get_parent().add_child(hands)
+		_male_body_pairs.append({"full": mi, "hands": hands, "kept": kept_total})
+		print("[PoseStage] maos dele filtradas: %s %d triangulos" % [mi.name, kept_total])
+	_apply_male_body()
 
 
 func _on_clothes_pressed() -> void:
