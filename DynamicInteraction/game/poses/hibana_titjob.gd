@@ -20,8 +20,10 @@ extends RefCounted
 ## - Peça: `penis.001` + `RIG-Armature.001`. Ponta (-0,006, 0,039, 0,657),
 ##   base (0, 0,038, 0,493) (Blender, metros; haste DEF, 163,7 mm).
 ##   Base->pelve dele 76,2 mm (pelve dele (0, 0,008, 0,423)).
-## - Câmera: médio-fechado frontal do torso, cabeça fora do quadro
-##   (f_080); olho (0, 1,45, -1,15), alvo (0, 1,39, 0) no palco.
+## - Câmera: a frontal do ato 5 (f_080) ficou atrás do encosto da
+##   cadeira dele no palco (tela marrom, nada julgável); adotada
+##   lateral três-quartos do par, olho (-1,75, 1,45, 0,15), alvo
+##   (0, 1,15, 0,05) — ela, ele, cadeira e apoio no quadro.
 ## - Fluido (evento 3, V30-C6): UM evento crescente (não ondas): filete fino
 ##   f148 -> dois filetes f172 -> grosso + gotejamento f244, depois vazamento
 ##   por gravidade (filete + gota + poça, taxas do cum). Sem jato, sem pulso.
@@ -72,12 +74,13 @@ const FRAMING := {"base": 6, "zoom": 1.0, "reach": 0.60, "height": 0.10, "floor"
 const PENIS_PATH := "res://assets/penis_hibana.glb"
 const LINEART_PATH := "res://assets/hibana_lineart.glb"
 
-## Câmera do par (Menu V2): olho e alvo em coordenadas do palco
-## (centrado na raiz dela no frame 100), medidos a partir do peito
-## (meio dos seios no palco) e do enquadramento do ato 5 do V30
-## (médio-fechado frontal do torso, cabeça fora do quadro).
-const CAMERA_EYE := Vector3(0.000000, 1.450000, 1.150000)
-const CAMERA_LOOK := Vector3(0.000000, 1.394000, 0.000000)
+## Câmera do par (Menu V2): lateral três-quartos, fora da cadeira.
+## A frontal antiga (0, 1,45, 1,15) caía atrás do encosto (z=0,695,
+## topo 1,76) e a tela abria marrom; o POV dele (0, 1,85, 0,35) cai
+## dentro do cabelo dela. Renderizado e lido: esta vista mostra o
+## par inteiro, o apoio dos joelhos e as mãos no contato.
+const CAMERA_EYE := Vector3(-1.750000, 1.450000, 0.150000)
+const CAMERA_LOOK := Vector3(0.000000, 1.150000, 0.050000)
 
 
 func camera_eye() -> Vector3:
@@ -102,7 +105,7 @@ const CYCLE_PERIOD := 1.0 / CYCLE_HZ
 const HIPS_POS := Vector3(0.000000, 1.050000, -0.069000)
 const HEAD_POS := Vector3(0.000000, 1.581000, -0.025000)
 const PENIS_TIP := Vector3(-0.005190, 1.324878, 0.121703)
-const CAMERA_POS := Vector3(0.000000, 1.450000, 1.150000)
+const CAMERA_POS := Vector3(-1.750000, 1.450000, 0.150000)
 
 ## O corpo NÃO se move no foco (só as mãos bombeiam, via sample()).
 const BODY_FROZEN := false

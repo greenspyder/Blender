@@ -91,11 +91,13 @@ const SKELETON_PATH := "ArmatureHibana/Skeleton3D"
 ## Peça global nova (agente 2) e lineart (agente 3).
 const PIECE_PATH := "res://assets/penis_hibana.glb"
 const LINEART_PATH := "res://assets/hibana_lineart.glb"
-## Camera do par (Menu V2): olho e alvo em coordenadas Godot, medidos a
-## partir da Dolly_Camera do .blend (direcao do render) e dos limites do
-## par no palco (Hibana + masculino no quadro, com margem).
-const CAMERA_EYE := Vector3(1.908, 0.666, -1.582)
-const CAMERA_LOOK := Vector3(0.032, 0.444, -0.341)
+## Câmera do par (Menu V2): close frontal três-quartos da boca, como
+## o ato 3 do V30 (f_040–f_055). A antiga (1,908, 0,666, -1,582)
+## enquadrava o par inteiro na diagonal e a boca não era julgável.
+## Olho perto da cabeça dele, alvo na mandíbula dela (0,47, 0,78,
+## -0,42 medido no palco); renderizado e lido nas fases do ciclo.
+const CAMERA_EYE := Vector3(0.300, 1.280, -1.280)
+const CAMERA_LOOK := Vector3(0.470, 0.720, -0.400)
 
 
 func camera_eye() -> Vector3:

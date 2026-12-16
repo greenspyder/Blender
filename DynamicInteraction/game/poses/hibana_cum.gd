@@ -797,6 +797,19 @@ func camera_pos() -> Vector3:
 	return CAMERA_POS
 
 
+## Câmera do par (Menu V2): três-quartos do lado da cabeça dela,
+## torso/fluido/engajamento julgáveis. A `camera_pos` do Blender
+## convertida caía longe e atrás dele (só pernas e costas dele no
+## quadro). O palco prefere `camera_eye`/`camera_look` quando a
+## pose os expõe; `camera_pos` fica como referência da fonte.
+func camera_eye() -> Vector3:
+	return Vector3(-1.250, 1.150, -1.250)
+
+
+func camera_look() -> Vector3:
+	return Vector3(0.000, 0.340, -0.120)
+
+
 ## Frame de Blender correspondente a `seconds` dentro do foco.
 func frame_for_time(seconds: float) -> float:
 	return FOCUS_START_FRAME + seconds * FPS

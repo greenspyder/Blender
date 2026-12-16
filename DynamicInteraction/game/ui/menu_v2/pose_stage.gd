@@ -387,12 +387,31 @@ func _ready() -> void:
 	rim.light_energy = RIM_LIGHT_ENERGY
 	rim.shadow_enabled = false
 	add_child(rim)
+	_add_floor()
 	var pose_id := str(get_meta("pose_id", ""))
 	var script_path := str(get_meta("pose_script_path", ""))
 	if pose_id.is_empty() or script_path.is_empty():
 		_fail("Pose não informada.")
 		return
 	_setup(pose_id, script_path)
+
+
+## Chão do palco (apoio julgável): sem ele, poses de chão/cama
+## (`blow` ajoelhada, `cum` reclinada) e os pés dele flutuavam no
+## vazio e o apoio não lia contra as referências. Plano simples em
+## y=0, cor neutra quente; não toca corpos nem engajamento.
+func _add_floor() -> void:
+	var floor_mi := MeshInstance3D.new()
+	floor_mi.name = "PalcoChao"
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(30.0, 30.0)
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.42, 0.38, 0.36)
+	mat.roughness = 0.95
+	plane.material = mat
+	floor_mi.mesh = plane
+	floor_mi.position = Vector3(0.0, -0.001, 0.0)
+	add_child(floor_mi)
 
 
 func _process(delta: float) -> void:
@@ -1132,6 +1151,14 @@ func _add_titjob_chair() -> void:
 		[Vector3(0.31, 1.31, 0.40), Vector3(0.06, 0.04, 0.44)], # braco R
 		[Vector3(-0.31, 1.17, 0.24), Vector3(0.05, 0.30, 0.05)], # suporte braco L
 		[Vector3(0.31, 1.17, 0.24), Vector3(0.05, 0.30, 0.05)], # suporte braco R
+		# Plataforma dos joelhos dela: canelas/pes a 0,55-0,61 m no
+		# vazio (medido no palco) — tampo a 0,50 sob joelhos/canelas,
+		# atras do apoio de pes dele, sem tocar nos corpos.
+		[Vector3(0.0, 0.47, -0.18), Vector3(0.66, 0.06, 0.70)], # tampo joelhos
+		[Vector3(-0.28, 0.22, -0.45), Vector3(0.05, 0.44, 0.05)], # pe plataforma L
+		[Vector3(0.28, 0.22, -0.45), Vector3(0.05, 0.44, 0.05)], # pe plataforma R
+		[Vector3(-0.28, 0.22, 0.09), Vector3(0.05, 0.44, 0.05)], # pe plataforma L frente
+		[Vector3(0.28, 0.22, 0.09), Vector3(0.05, 0.44, 0.05)], # pe plataforma R frente
 	]
 	for part in parts:
 		var mi := MeshInstance3D.new()
