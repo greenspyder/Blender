@@ -50,8 +50,8 @@ const EXTRA_PITCH_HEAD := -0.26
 ## do palco re-mira o par na garganta (selo nao regride).
 const STRAIGHTEN_PITCH := -0.16
 const BODY_LOWER_M := 0.090
-const CHEEK_OUT_M := 0.020 # 40 bufou, 14 plano: bochecha cheia ref, so osso
-const JAW_OUT_M := 0.012
+const CHEEK_OUT_M := 0.028 # 40 bufou; 24 c/ base no ciclo enche sem tocar vertice
+const JAW_OUT_M := 0.014
 const CHIN_OUT_M := 0.005
 ## Lingua: alem da retracao herdada, avanco da ponta sob a haste
 ## na fase rasa (pressao por baixo, d9988248).
@@ -82,7 +82,7 @@ const JAW_GLIDE_SPAN_DEG := 26.0
 ## estavam (selo nao regride), peitos encaram a camera nova do
 ## lado -X. Sinal medido no palco (render variante).
 const TORSO_YAW := 0.17
-const GROSSA_CAMERA_EYE := Vector3(-0.10, 0.95, -0.62) # mais perto: corta pernas dele a esquerda como ref
+const GROSSA_CAMERA_EYE := Vector3(-0.08, 0.96, -0.66) # corta pernas dele a esquerda como ref
 const GROSSA_CAMERA_LOOK := Vector3(0.40, 0.82, -0.47)
 
 
@@ -183,14 +183,17 @@ func sample(t: float) -> Dictionary:
 		CHIN_DOWN_DIR * (EXTRA_CHIN_MM * 0.5 * frac / 1000.0) + glide * 0.5)
 	# Volume lateral: bochecha e mandibula abrem caminho para os
 	# lados (nunca afundar/cratera), escalado pelo engajamento.
+	# Bochecha cheia tambem na fase rasa (ref): base de volume no
+	# ciclo inteiro + abertura com o engajamento, so por osso.
+	var cheek_f := 0.65 + 0.35 * frac
 	for side in ["L", "R"]:
 		var s := 1.0 if side == "L" else -1.0
 		_add(out, "DEF-cheek.B." + side, Vector3.ZERO,
-			Vector3(s * CHEEK_OUT_M * frac, 0.0, 0.0))
+			Vector3(s * CHEEK_OUT_M * cheek_f, 0.0, 0.0))
 		_add(out, "DEF-cheek.T." + side, Vector3.ZERO,
-			Vector3(s * CHEEK_OUT_M * 0.7 * frac, 0.0, 0.0))
+			Vector3(s * CHEEK_OUT_M * 0.7 * cheek_f, 0.0, 0.0))
 		_add(out, "DEF-jaw." + side, Vector3.ZERO,
-			Vector3(s * JAW_OUT_M * frac, 0.0, 0.0))
+			Vector3(s * JAW_OUT_M * cheek_f, 0.0, 0.0))
 		_add(out, "DEF-chin." + side, Vector3.ZERO,
 			Vector3(s * CHIN_OUT_M * frac, 0.0, 0.0))
 	# Lingua sob a haste: ponta avanca na fase rasa (frac baixo) e
