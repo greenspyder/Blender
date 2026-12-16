@@ -517,6 +517,7 @@ var _blow_bw := {}
 var _lip_ring: MeshInstance3D = null ## anel labial geometrico (loop 02799cd)
 var _tongue_tip: MeshInstance3D = null ## ponta da lingua geometrica sob a haste
 var _saliva: Array = [] ## fios/brilho de saliva (Lucas: lubrificacao visivel igual ref)
+var _blush: Array = [] ## blush translucido nas bochechas (ref d9988248)
 var _male_finger_base := {} ## rot base dos dedos dele (curl do palco)
 ## Deslocamento do male_track (amazon/boner) neste frame: sem somar
 ## isto, reaplicar a profundidade manual apagava o acompanhamento.
@@ -2061,8 +2062,8 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		var rel: Vector3 = world - origin
 		var along := rel.dot(axis)
 		# Labio so perto da boca: banda larga esticava o punho p/ fora.
-		var along_min := -0.015 if mat_name == "skin.lips" else -0.05
-		var along_max := 0.010 if mat_name == "skin.lips" else 0.10
+		var along_min := -0.006 if mat_name == "skin.lips" else (-0.02 if mat_name == "tongue" else -0.05)
+		var along_max := 0.006 if mat_name == "skin.lips" else (0.06 if mat_name == "tongue" else 0.10)
 		if along < along_min or along > along_max:
 			continue
 		active[vi] = 1
@@ -2078,7 +2079,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			continue
 		# Labio/lingua encostam na haste (anel selado, ref d9988248);
 		# parede/bochecha/dentes mantem folga p/ nao recriar cruzamento.
-		var seal_off := 0.0030 if mat_name == "skin.lips" else (0.0080 if mat_name == "tongue" else 0.010)
+		var seal_off := 0.0015 if mat_name == "skin.lips" else (0.0040 if mat_name == "tongue" else 0.010)
 		var seal_r := goal_r + seal_off
 		if r >= seal_r:
 			# Bochecha cheia da referencia: massa ao redor da haste
@@ -2091,6 +2092,9 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 				disp[vi] = radial / r * 0.014 * fall * fall
 			continue
 		var dir := radial / r if r > 0.004 else -upv
+		if mat_name == "tongue" and dir.dot(upv) > -0.15:
+			active[vi] = 0
+			continue # lingua so pressiona por baixo, nao vira punho
 		var target: Vector3
 		if mat_name == "tongue" or mat_name == "skin.lips" or along > 0.085:
 			# Lingua pressiona sob a haste; parede ja funda so abre caminho.
@@ -2171,7 +2175,7 @@ func _make_unit_torus() -> ArrayMesh:
 		# Tubo ovalado de labio: mais volume embaixo/nas comissuras e
 		# fino em cima. Uniforme lia argola/linha; variacao suave nao
 		# desloca o centro nem deforma o rosto.
-		var tube := 0.120 + 0.075 * maxf(-sa, 0.0) + 0.035 * absf(ca) - 0.025 * maxf(sa, 0.0)
+		var tube := 0.105 + 0.090 * maxf(-sa, 0.0) + 0.040 * absf(ca) - 0.035 * maxf(sa, 0.0)
 		var center := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
 			var b := TAU * float(j) / float(minor)
@@ -2210,8 +2214,8 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		_lip_ring.name = "LipRing"
 		_lip_ring.mesh = _make_unit_torus()
 		var lip_mat := StandardMaterial3D.new()
-		lip_mat.albedo_color = Color(0.93, 0.64, 0.62)
-		lip_mat.roughness = 0.52
+		lip_mat.albedo_color = Color(0.90, 0.55, 0.55)
+		lip_mat.roughness = 0.45
 		_lip_ring.material_override = lip_mat
 		_lip_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(_lip_ring)
@@ -2224,7 +2228,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		sph.rings = 12
 		_tongue_tip.mesh = sph
 		var tongue_mat := StandardMaterial3D.new()
-		tongue_mat.albedo_color = Color(0.90, 0.50, 0.52)
+		tongue_mat.albedo_color = Color(0.88, 0.45, 0.48)
 		tongue_mat.roughness = 0.42
 		_tongue_tip.material_override = tongue_mat
 		_tongue_tip.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -2240,7 +2244,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		saliva_mat.metallic_specular = 1.0
 		saliva_mat.emission_enabled = true
 		saliva_mat.emission = Color(0.55, 0.72, 0.85)
-		saliva_mat.emission_energy_multiplier = 0.35
+		saliva_mat.emission_energy_multiplier = 0.55
 		for i in 4:
 			var drop := MeshInstance3D.new()
 			drop.name = "Saliva%d" % i
@@ -2254,6 +2258,28 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			drop.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			add_child(drop)
 			_saliva.append(drop)
+	if _blush.is_empty():
+		# Blush da referencia: mancha rosada translucida sobre a
+		# bochecha cheia, sem tocar vertice do rosto. Elipsoide
+		# achatado encostado na superficie, um por lado.
+		var blush_mat := StandardMaterial3D.new()
+		blush_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		blush_mat.albedo_color = Color(0.96, 0.48, 0.52, 0.42)
+		blush_mat.roughness = 0.85
+		blush_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		for i in 2:
+			var cheek := MeshInstance3D.new()
+			cheek.name = "Blush%d" % i
+			var csph := SphereMesh.new()
+			csph.radius = 1.0
+			csph.height = 2.0
+			csph.radial_segments = 24
+			csph.rings = 12
+			cheek.mesh = csph
+			cheek.material_override = blush_mat
+			cheek.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			add_child(cheek)
+			_blush.append(cheek)
 	# Fase rasa primeiro: ela decide a projecao do anel (sucção).
 	var depth := float(_canal_state.get("depth", 0.07))
 	var shallow := 0.0
@@ -2268,18 +2294,18 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# estranho flutuando na frente do rosto. Na retirada o tubo
 	# alonga no eixo (labio esticando) e o raio fecha um pouco
 	# (succao), sem deformar vertice do rosto.
-	var ring_r := clampf(shaft_r * 1.00, 0.059, 0.063) * (1.0 - 0.03 * shallow)
+	var ring_r := clampf(shaft_r * 0.99, 0.058, 0.062) * (1.0 - 0.03 * shallow)
 	var ring_basis := Basis(side * ring_r * 0.98, upv * ring_r * 1.04,
 		axis * ring_r * lerpf(0.14, 0.26, shallow))
 	var ring_c: Vector3 = origin.lerp(fr["lip_c"], 0.92)
-	var ring_proj := lerpf(0.004, -0.010, shallow) # + dentro, - frente
+	var ring_proj := lerpf(0.005, -0.012, shallow) # + dentro, - frente
 	_lip_ring.global_transform = Transform3D(ring_basis, ring_c + axis * ring_proj)
 	# Lingua sob a haste: na fase rasa (profundidade baixa) avanca p/
 	# fora do anel e cresce; no pico recolhe sob a haste (ref d9988248).
-	var tongue_basis := Basis(side * (0.014 + 0.002 * shallow),
-		upv * (0.0060 + 0.0010 * shallow), axis * (0.015 + 0.006 * shallow))
-	var tongue_pos := ring_c - axis * (0.010 + 0.010 * shallow) \
-		- upv * (ring_r * 0.54)
+	var tongue_basis := Basis(side * (0.015 + 0.002 * shallow),
+		upv * (0.0050 + 0.0010 * shallow), axis * (0.014 + 0.005 * shallow))
+	var tongue_pos := ring_c - axis * (0.012 + 0.012 * shallow) \
+		- upv * (ring_r * 0.38)
 	_tongue_tip.global_transform = Transform3D(tongue_basis, tongue_pos)
 	if _saliva.size() == 4:
 		var cam_side := 1.0
@@ -2290,22 +2316,31 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# 0: brilho molhado ao longo da haste fora da boca (lubrificacao)
 		var gloss_len := 0.075 + 0.045 * shallow
 		_saliva[0].global_transform = Transform3D(
-			Basis(side * 0.016, upv * 0.006, axis * gloss_len * 0.5),
-			ring_c - axis * (0.055 + gloss_len * 0.4) + upv * (ring_r * 0.82) + side * cam_side * (ring_r * 0.68))
+			Basis(side * 0.022, upv * 0.008, axis * gloss_len * 0.5),
+			ring_c - axis * (0.055 + gloss_len * 0.4) + upv * (ring_r * 0.65) + side * cam_side * (ring_r * 0.85))
 		# 1: fio escorrendo do labio inferior pela haste (estica na retirada)
-		var strand_len := (0.016 + 0.034 * shallow) * wet
+		var strand_len := (0.018 + 0.035 * shallow) * wet
 		_saliva[1].global_transform = Transform3D(
 			Basis(side * 0.0050, upv * strand_len * 0.5, axis * 0.0050),
 			ring_c - axis * (0.030 + 0.024 * shallow) + side * cam_side * (ring_r * 0.35) - upv * (ring_r * 0.72 + strand_len * 0.5))
 		# 2: gota na ponta do fio
 		_saliva[2].global_transform = Transform3D(
-			Basis(side * 0.006, upv * 0.009, axis * 0.006),
+			Basis(side * 0.008, upv * 0.012, axis * 0.008),
 			ring_c - axis * (0.030 + 0.024 * shallow) + side * cam_side * (ring_r * 0.35) - upv * (ring_r * 0.72 + strand_len + 0.010))
 		# 3: ponte fina de saliva labio->haste no canto da boca
 		var bridge_len := 0.020 + 0.030 * shallow
 		_saliva[3].global_transform = Transform3D(
-			Basis(side * 0.0040, upv * 0.0040, axis * bridge_len * 0.5),
+			Basis(side * 0.0055, upv * 0.0055, axis * bridge_len * 0.5),
 			ring_c - axis * (0.010 + bridge_len * 0.5) + side * cam_side * (ring_r * 0.85) - upv * (ring_r * 0.35))
+	if _blush.size() == 2 and _skeleton != null:
+		for i in 2:
+			var cheek_w := _bone_world(_skeleton, "DEF-cheek.B." + ("L" if i == 0 else "R"))
+			if cheek_w == Vector3.ZERO:
+				continue
+			var sgn := 1.0 if (cheek_w - ring_c).dot(side) >= 0.0 else -1.0
+			_blush[i].global_transform = Transform3D(
+				Basis(side * 0.035, upv * 0.022, axis * 0.006),
+				ring_c + side * sgn * (ring_r + 0.035) + upv * 0.045 - axis * 0.010)
 	if has_meta("seal_log"):
 		print("[anel] raio_mm ", snapped(ring_r * 1000.0, 0.1), " haste_mm ", snapped(shaft_r * 1000.0, 0.1),
 			" proj_mm ", snapped(ring_proj * 1000.0, 0.1),
@@ -3043,11 +3078,16 @@ func _override_piece_albedo() -> void:
 			var mat := mi.mesh.surface_get_material(s) as StandardMaterial3D
 			if mat == null:
 				continue
-			if String(mat.resource_name) != "skin.coc.001":
+			var mname := String(mat.resource_name)
+			var is_tip := mname.begins_with("skin.coc.tip")
+			if mname != "skin.coc.001" and not (is_tip and _is_blow_pose()):
 				continue
 			var dup := mat.duplicate() as StandardMaterial3D
 			var lin := mat.albedo_color.srgb_to_linear()
-			var scaled := Color(lin.r * PIECE_ALBEDO_SCALE.x, lin.g * PIECE_ALBEDO_SCALE.y, lin.b * PIECE_ALBEDO_SCALE.z, mat.albedo_color.a)
+			# Glande rosa palida fora da boca lia punho/manga na blow
+			# (folha loop-35c34b8): tom perto da haste, so oral.
+			var pscale := Vector3(0.55, 0.38, 0.42) if is_tip else PIECE_ALBEDO_SCALE
+			var scaled := Color(lin.r * pscale.x, lin.g * pscale.y, lin.b * pscale.z, mat.albedo_color.a)
 			dup.albedo_color = scaled.linear_to_srgb()
 			mi.set_surface_override_material(s, dup)
 			n_shaft += 1
@@ -3893,20 +3933,60 @@ func _apply_player_controls() -> void:
 ## os dedos fecham ao agarrar, compondo sobre o curl do palco.
 func _apply_male_hand_contact(control: String, side: String) -> void:
 	var sfx: String = _male_hand_suffix_for_side.get(side, "")
+	if control == "buttock" and _skeleton != null:
+		# Agarre na banda: a mao dele mais perto da banda daquele
+		# lado vai ate ela por IK (offset so em x era o eixo errado
+		# na ass, onde o lateral dela e z, e a mao nem chegava).
+		var ass_w := _bone_world(_skeleton, "DEF-ass." + ("L" if side == "l" else "R"))
+		var pelvis_w := _bone_world(_skeleton, "DEF-spine")
+		if ass_w != Vector3.ZERO and pelvis_w != Vector3.ZERO:
+			var other_w := _bone_world(_skeleton, "DEF-ass." + ("R" if side == "l" else "L"))
+			var lateral := ass_w - other_w
+			lateral.y = 0.0
+			lateral = lateral.normalized() if lateral.length() > 0.01 else Vector3.RIGHT
+			# Mao do mesmo lado lateral da banda (distancia escolhia a
+			# mesma mao p/ os dois lados na ass).
+			var dot_l := (_bone_world(_male_skeleton, "DEF-hand.L") - pelvis_w).dot(lateral)
+			var dot_r := (_bone_world(_male_skeleton, "DEF-hand.R") - pelvis_w).dot(lateral)
+			sfx = ".L" if dot_l >= dot_r else ".R"
+			var male_pelvis := _bone_world(_male_skeleton, "DEF-spine")
+			var posterior := male_pelvis - pelvis_w
+			posterior.y = 0.0
+			posterior = posterior.normalized() if posterior.length() > 0.01 else -lateral
+			var amount := clampf(float(_controles.buttock[side]["value"]), 0.0, 1.0)
+			var hand_w := _bone_world(_male_skeleton, "DEF-hand" + sfx)
+			var target := ass_w + posterior * 0.22 + lateral * (0.03 + 0.045 * amount) \
+				- Vector3.UP * 0.04
+			_ik_hand(sfx.substr(1), hand_w.lerp(target, amount))
+			var hi2 := _male_skeleton.find_bone("DEF-hand" + sfx)
+			if hi2 >= 0:
+				var now_w := _bone_world(_male_skeleton, "DEF-hand" + sfx)
+				var delta := (target - now_w) * amount
+				if delta.length() > 0.22:
+					delta = delta.normalized() * 0.22
+				var par2 := _male_skeleton.get_bone_parent(hi2)
+				var local2 := delta
+				if par2 >= 0:
+					var pb2: Basis = _male_skeleton.global_transform.basis \
+						* _male_skeleton.get_bone_global_pose(par2).basis
+					local2 = pb2.inverse() * delta
+				_male_skeleton.set_bone_pose_position(hi2,
+					_male_skeleton.get_bone_pose_position(hi2) + local2)
 	if sfx.is_empty() or not _male_hand_base.has(sfx):
 		return
 	var hand_idx := _male_skeleton.find_bone("DEF-hand" + sfx)
 	if hand_idx < 0:
 		return
-	var off_world: Vector3 = _controles.male_hand_offset(control, side)
-	var parent_idx := _male_skeleton.get_bone_parent(hand_idx)
-	var local_delta := off_world
-	if parent_idx >= 0:
-		var parent_basis: Basis = _male_skeleton.global_transform.basis \
-			* _male_skeleton.get_bone_global_pose(parent_idx).basis
-		local_delta = parent_basis.inverse() * off_world
-	_male_skeleton.set_bone_pose_position(hand_idx,
-		(_male_hand_base[sfx] as Vector3) + local_delta)
+	if control != "buttock":
+		var off_world: Vector3 = _controles.male_hand_offset(control, side)
+		var parent_idx := _male_skeleton.get_bone_parent(hand_idx)
+		var local_delta := off_world
+		if parent_idx >= 0:
+			var parent_basis: Basis = _male_skeleton.global_transform.basis \
+				* _male_skeleton.get_bone_global_pose(parent_idx).basis
+			local_delta = parent_basis.inverse() * off_world
+		_male_skeleton.set_bone_pose_position(hand_idx,
+			(_male_hand_base[sfx] as Vector3) + local_delta)
 	var curl: float = _controles.male_hand_curl(control, side)
 	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
 		for seg in ["01", "02", "03"]:
@@ -4237,6 +4317,13 @@ func _frame_camera() -> void:
 			# isso umas ficavam longe demais e outras perto demais.
 			var aabb := _skeleton_aabb()
 			var center := aabb.get_center()
+			if _pose_id == "ass":
+				# Centro da AABB caia longe da pelve (cam x 0,264 vs
+				# pelve -0,020 medidos): par pequeno no canto. Alvo
+				# puxado p/ a pelve, onde banda/mao dele acontecem.
+				var pelvis_w := _bone_world(_skeleton, "DEF-spine")
+				if pelvis_w != Vector3.ZERO:
+					center = pelvis_w.lerp(center, 0.50)
 			var vp_size := _camera.get_viewport().get_visible_rect().size
 			var aspect := 16.0 / 9.0
 			if vp_size.x > 0.0 and vp_size.y > 0.0:

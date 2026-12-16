@@ -49,7 +49,7 @@ const CYCLE_PERIOD := 1.0 / CYCLE_HZ
 ## Enquadramento da estacao traseira (mesmo da "rear" legada e do ride):
 ## base 6, zoom 1,00, reach 0,60, altura 0,10, chao 0,10, push 0,090,
 ## pull 0,50, shift 0,03, de costas. Reusado do ride — nao medido no ass.
-const FRAMING := {"base": 6, "zoom": 1.0, "reach": 0.60, "height": 0.10, "floor": 0.10, "push": 0.090, "pull": 0.50, "shift": 0.03, "face": "back", "pose": "rear"}
+const FRAMING := {"base": 6, "zoom": 1.18, "reach": 0.60, "height": 0.04, "floor": 0.10, "push": 0.090, "pull": 0.50, "shift": 0.03, "face": "back", "pose": "rear"}
 
 const PENIS_PATH := "res://assets/penis_hibana.glb"
 const LINEART_PATH := "res://assets/hibana_lineart.glb"

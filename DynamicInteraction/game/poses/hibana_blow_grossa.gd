@@ -51,7 +51,7 @@ const EXTRA_PITCH_HEAD := -0.26
 const STRAIGHTEN_PITCH := -0.16
 const BODY_LOWER_M := 0.090
 const CHEEK_OUT_M := 0.037 # 40 bufou; 24 c/ base no ciclo enche sem tocar vertice
-const JAW_OUT_M := 0.016
+const JAW_OUT_M := 0.018
 const CHIN_OUT_M := 0.005
 ## Lingua: alem da retracao herdada, avanco da ponta sob a haste
 ## na fase rasa (pressao por baixo, d9988248).
@@ -185,7 +185,7 @@ func sample(t: float) -> Dictionary:
 	# lados (nunca afundar/cratera), escalado pelo engajamento.
 	# Bochecha cheia tambem na fase rasa (ref): base de volume no
 	# ciclo inteiro + abertura com o engajamento, so por osso.
-	var cheek_f := 0.65 + 0.35 * frac
+	var cheek_f := 0.80 + 0.20 * frac
 	for side in ["L", "R"]:
 		var s := 1.0 if side == "L" else -1.0
 		_add(out, "DEF-cheek.B." + side, Vector3.ZERO,
