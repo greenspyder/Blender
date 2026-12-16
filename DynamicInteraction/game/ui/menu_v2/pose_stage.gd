@@ -461,6 +461,7 @@ var _drag_side := "" ## "l"/"r" (lado dela: l = +x, sonda 2026-12-16)
 ## Mapeado por sinal de x no mundo no setup, nao por sufixo.
 var _male_hand_suffix_for_side := {}
 var _male_hand_base := {} ## pos local base DEF-hand.L/R (sem acumular)
+var _male_hand_rot := {} ## rot local autorada da mao, antes do aim
 var _male_finger_base := {} ## rot base dos dedos dele (curl do palco)
 ## Deslocamento do male_track (amazon/boner) neste frame: sem somar
 ## isto, reaplicar a profundidade manual apagava o acompanhamento.
@@ -763,7 +764,7 @@ func _setup(pose_id: String, script_path: String) -> void:
 				for sfx in [".L", ".R"]:
 					var bn := "DEF-%s.%s%s" % [finger, seg, sfx]
 					var fi := _male_skeleton.find_bone(bn)
-					if fi >= 0:
+					if fi >= 0 and not _male_finger_base.has(bn):
 						_male_finger_base[bn] = _male_skeleton.get_bone_pose_rotation(fi)
 	_frame_camera()
 	_status_label.text = "Pose: %s" % _pose_name()
@@ -1350,11 +1351,56 @@ func _load_male() -> void:
 	_seat_male_limbs()
 	_hide_male_clothes()
 	_override_male_albedo()
+	# Curl do palco, uma vez, antes de qualquer _drive_motion. O reapply
+	# restaura estas rotacoes; capturar depois do drive gravava o curl dobrado.
+	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
+		for seg in ["01", "02", "03"]:
+			for sfx in [".L", ".R"]:
+				var bn := "DEF-%s.%s%s" % [finger, seg, sfx]
+				var fi := _male_skeleton.find_bone(bn)
+				if fi >= 0:
+					_male_finger_base[bn] = _male_skeleton.get_bone_pose_rotation(fi)
+	for sfx in [".L", ".R"]:
+		var hbi := _male_skeleton.find_bone("DEF-hand" + sfx)
+		if hbi >= 0:
+			_male_hand_rot[sfx] = _male_skeleton.get_bone_pose_rotation(hbi)
 	if _pose_id == "titjob":
 		_add_titjob_chair()
 	if _pose_id == "ride":
 		_add_ride_desk()
 	print("[PoseStage] masculino carregado: %d ossos na base" % _male_bone_index.size())
+
+
+## Blow: pulso na nuca, lados de tras. Offsets no DEF-spine.006 dela,
+## o ponto da pele mais perto de cada mao em t=0, 40 mm para fora.
+## Antes: mao L a 142 mm da pele, R a 376 mm. A malha do braco
+## ficou a 46 mm (t=0), sem cruzar. O giro cheio do dedo entrava
+## na cabeca; fica um passo de 0,45 a partir da rotacao autorada.
+func _seat_blow_hands() -> void:
+	if _skeleton == null or _male_skeleton == null:
+		return
+	var hi := _skeleton.find_bone("DEF-spine.006")
+	if hi < 0:
+		return
+	var head_g := _skeleton.global_transform * _skeleton.get_bone_global_pose(hi)
+	var local := {
+		"L": Vector3(-0.101, 0.186, 0.113),
+		"R": Vector3(0.091, 0.171, 0.130),
+	}
+	for side in local.keys():
+		var target: Vector3 = head_g * (local[side] as Vector3)
+		for _pass in 2:
+			_ik_hand(side, target)
+		# Restaura a rotacao autorada e da UM passo em direcao a cabeca.
+		# Sem restaurar, cada frame soma e a ponta entra na cabeca
+		# (medido: 4 passos deixam a ponta a 135 mm do osso, pulso a 239).
+		var hs: String = "." + side
+		var hand_i := _male_skeleton.find_bone("DEF-hand" + hs)
+		if hand_i >= 0 and _male_hand_rot.has(hs):
+			_male_skeleton.set_bone_pose_rotation(hand_i, _male_hand_rot[hs])
+		var finger: String = "DEF-f_middle.01." + side
+		if _male_skeleton.find_bone(finger) >= 0:
+			_aim_bone("DEF-hand." + side, finger, head_g.origin, 0.45)
 
 
 ## Maos e pes dele, sem tocar a malha dela. Ride: maos ao lado das
@@ -2014,6 +2060,7 @@ func _piece_glans_world(axis: Vector3, base_w: Vector3) -> Vector3:
 	if _penis == null or _penis_skeleton == null:
 		return best
 	var bone_xf: Array = []
+	var near: Array = []
 	for node in _penis.find_children("*", "MeshInstance3D", true, false):
 		var mi := node as MeshInstance3D
 		if mi.mesh == null or mi.skin == null:
@@ -2045,6 +2092,19 @@ func _piece_glans_world(axis: Vector3, base_w: Vector3) -> Vector3:
 				if s > best_s:
 					best_s = s
 					best = p
+				near.append({"s": s, "p": p})
+	# Blow: a glande e o centro do bulbo, nao o vertice extremo.
+	# O extremo cai na borda e a mira deixava o centro ~33 mm
+	# fora do eixo da garganta.
+	if _pose_id == "blow" and best_s > -1e8:
+		var acc := Vector3.ZERO
+		var n := 0
+		for item in near:
+			if float(item["s"]) > best_s - 0.008:
+				acc += item["p"]
+				n += 1
+		if n > 0:
+			best = acc / float(n)
 	return best
 
 
@@ -2364,18 +2424,29 @@ func _drive_motion() -> void:
 func _reapply_male_hands() -> void:
 	# O sample do ciclo regrava a pose do dict, inclusive a translacao
 	# velha dos dedos e do pe. Sem isto o giro e o apoio somem no quadro.
+	# O curl do palco ja esta em _male_finger_base (capturado uma vez).
+	# Somar de novo a cada frame girava o dedo ~60 graus por quadro:
+	# a mao da blow virava garra conforme o tempo de tela.
 	if _male_skeleton == null:
 		return
 	_snap_finger_to_rest()
-	var male_curl := {"01": 1.05, "02": 1.15, "03": 0.95}
-	if _pose_id == "ride" or _pose_id == "titjob":
-		male_curl = {"01": 0.35, "02": 0.40, "03": 0.28}
-	var curl_mul := 1.0
-	if has_meta("male_curl_mul"):
-		curl_mul = float(get_meta("male_curl_mul"))
-	for seg in male_curl.keys():
-		male_curl[seg] = float(male_curl[seg]) * curl_mul
-	_curl_fingers(_male_skeleton, male_curl)
+	if _male_finger_base.is_empty():
+		var male_curl := {"01": 1.05, "02": 1.15, "03": 0.95}
+		if _pose_id == "ride" or _pose_id == "titjob":
+			male_curl = {"01": 0.35, "02": 0.40, "03": 0.28}
+		var curl_mul := 1.0
+		if has_meta("male_curl_mul"):
+			curl_mul = float(get_meta("male_curl_mul"))
+		for seg in male_curl.keys():
+			male_curl[seg] = float(male_curl[seg]) * curl_mul
+		_curl_fingers(_male_skeleton, male_curl)
+	else:
+		for bn in _male_finger_base.keys():
+			var fi := _male_skeleton.find_bone(String(bn))
+			if fi >= 0:
+				_male_skeleton.set_bone_pose_rotation(fi, _male_finger_base[bn])
+	if _pose_id == "blow":
+		_seat_blow_hands()
 	if _pose_id == "amazon":
 		_plant_foot_limited("L")
 		_plant_foot_limited("R")
@@ -3215,8 +3286,12 @@ func _apply_erection_geometry() -> void:
 ## reta e dura (rotacao da erecao/rigidez, sem dobra extra); inserida,
 ## a segunda metade da haste dobra seguindo a curva do canal (eixo da
 ## entrada -> eixo profundo) proporcional a profundidade, sem
-## atravessar a parede/rosto. A garganta curva ~80deg boca->pescoco;
-## a peca acompanha a fracao inserida dessa curva. Sem canal
+## atravessar a parede/rosto. Garganta: o tubo na pele e reto
+## (aneis <=17 mm, raio 22-44 mm). O deep_axis autoral esta 59 graus
+## fora e a curva punha a glande 26-63 mm na parede baixa; girar o
+## osso distal "para o eixo" por quaternion local abria 13 graus e
+## 35 mm. Na garganta nao ha curva extra: haste reta no eixo da pele
+## (centro da glande a 1,1 mm com h=1, medido). Sem canal
 ## (base/titjob) ou profundidade zero: nenhuma dobra.
 func _apply_inserted_bend() -> void:
 	if _penis_skeleton == null or _piece_bend_idx < 0:
@@ -3233,6 +3308,8 @@ func _apply_inserted_bend() -> void:
 		base_rot = _piece_bend_base_rot.slerp(_piece_bend_hard_rot,
 			float(g["ease"]))
 	_penis_skeleton.set_bone_pose_rotation(_piece_bend_idx, base_rot)
+	if canal == "garganta":
+		return
 	var ins := smoothstep(0.0, 0.045, depth)
 	if canal == "" or ins <= 0.001 or _skeleton == null:
 		return
@@ -3246,8 +3323,6 @@ func _apply_inserted_bend() -> void:
 	var deep: Vector3 = bw["deep_axis"]
 	var length := float(InternalAnatomy.CANALS[canal]["length"])
 	var depth01 := clampf(depth / maxf(length, 0.01), 0.0, 1.0)
-	# Direcao desejada da ponta: gira do eixo de entrada p/ o profundo
-	# conforme a fracao inserida da curva (teto 0,85 da curva total).
 	var desired := axis.slerp(deep, depth01 * 0.85).normalized()
 	var b0 := _piece_bone_world("DEF-Bone")
 	var b1 := _piece_bone_world("DEF-Bone.002")

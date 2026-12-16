@@ -243,8 +243,8 @@ const CHIN_BONE := "DEF-chin"
 ## ciclo (o mergulho fecha — V30 t=53), aberto na retirada.
 const LID_TOP_BONES := ["DEF-lid.T.L", "DEF-lid.T.L.001", "DEF-lid.T.L.002", "DEF-lid.T.L.003", "DEF-lid.T.R", "DEF-lid.T.R.001", "DEF-lid.T.R.002", "DEF-lid.T.R.003"]
 const LID_BOT_BONES := ["DEF-lid.B.L", "DEF-lid.B.L.001", "DEF-lid.B.L.002", "DEF-lid.B.L.003", "DEF-lid.B.R", "DEF-lid.B.R.001", "DEF-lid.B.R.002", "DEF-lid.B.R.003"]
-const LID_TOP_CLOSE_RAD := 0.7
-const LID_BOT_CLOSE_RAD := 0.7
+const LID_TOP_CLOSE_RAD := 0.08
+const LID_BOT_CLOSE_RAD := 0.08
 const LID_CLOSE_HELD := 0.45
 const LID_CLOSE_MIN := 0.15
 
@@ -1110,22 +1110,14 @@ func engagement_fraction(frame: float) -> float:
 ## em vez de fechar no fim do ciclo — sem salto em f684. Depois da
 ## parada, 1 (boca segurada aberta ao redor da peça, como no source).
 func lip_fraction(frame: float) -> float:
-	if frame >= HEAD_STOP_FRAME:
-		return 1.0
-	var phase := _loop_phase(frame)
-	var l := engagement_fraction(frame)
-	if phase > 0.5:
-		# Retirada: sucção — a boca segue a peça para fora.
-		l = clampf(l + SUCTION_HOLD * sin(TAU * (phase - 0.5)), 0.0, 1.0)
-	if frame >= DECEL_CYCLE_2_END and phase > 0.5:
-		# Último ciclo: depois do mergulho final o lábio amolece até
-		# a parada (1,0) em vez de fechar no fim do ciclo — a cabeça
-		# segura a posição engajada com a boca aberta (V30 ato 3);
-		# sem salto em f684. Ease suave (smoothstep) de 0,5 a 1,0.
-		var u := (phase - 0.5) / 0.5
-		var s := u * u * (3.0 - 2.0 * u)
-		l = clampf(l + (1.0 - l) * s, 0.0, 1.0)
-	return l
+	# A mira segura a glande 55-88 mm dentro em todas as fases.
+	# Fechar a boca no vaivem (vao 11 mm em t=0 e t=0.75) atravessa
+	# o rosto. Aberta no autorado (70 mm) o cruzamento com a face
+	# continua 13 mm: a haste na boca tem raio p50 ~40 mm e o tubo
+	# da garganta 22-44 mm. Alargar o drive para 96 mm piorou o
+	# labio (4,9 -> 7,4 mm) e nao moveu cilios nem o canal. Boca
+	# fica aberta no tamanho autorado; nao encolhe a peca.
+	return 1.0
 
 
 ## Fração de fechamento das pálpebras (0..1): 0 = aberta (baseline),

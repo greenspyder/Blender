@@ -30,13 +30,16 @@ const MU_LUB := 0.12
 const STIMULUS_NORM := 0.012
 
 ## h0 inicial, pressao, v_pico, fracao, freq do ciclo, zona.
-## blow nasce murcho (0,55) e endurece no atrito da garganta;
+## blow engajada: dura desde o quadro (h0 1). O 0,55 deixava ~10 graus
+## de dobra mole e o centro da glande ~31 mm fora do eixo da pele,
+## com a haste abaixo do tamanho duro. Fora da boca a haste fica
+## reta; a dobra inserida, se houver, segue o tubo.
 ## ride/amazon ja engajadas duras; titjob seios+maos; boner gradual
 ## (a curva de crescimento do root ja e o visual; o estado aqui
 ## acompanha o mesmo estimulo). ass = canal como amazon; cum =
 ## climax, h segurado (hold) p/ nao murchar com o corpo congelado.
 const POSE_PARAMS := {
-	"blow": {"h0": 0.55, "pressure": 0.85, "v_peak": 0.16,
+	"blow": {"h0": 1.0, "pressure": 0.85, "v_peak": 0.16,
 		"contact_frac": 0.75, "freq": 1.10, "zone": "garganta"},
 	"ride": {"h0": 0.90, "pressure": 0.70, "v_peak": 0.14,
 		"contact_frac": 0.65, "freq": 1.33, "zone": "canal"},
