@@ -15,6 +15,8 @@ const POSES: Array[String] = [
 	"ass",
 	"boner",
 	"cum",
+	"titjob",
+	"opening",
 	"base",
 ]
 
@@ -25,6 +27,8 @@ const POSE_DISPLAY: Dictionary = {
 	"ass": "Ass",
 	"boner": "Boner",
 	"cum": "Cum",
+	"titjob": "Titjob",
+	"opening": "Opening (tilt)",
 	"base": "Base (referência)",
 }
 
