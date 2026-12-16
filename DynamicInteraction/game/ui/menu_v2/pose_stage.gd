@@ -1136,6 +1136,13 @@ func _apply_hair_front_fix() -> void:
 				fixed.surface_set_name(ns, nm)
 		mi.mesh = fixed
 	print("[PoseStage] hair front fix aplicado (%s): %d verts, %d sem delta" % [_pose_id, applied, missed])
+	if _pose_id == "blow":
+		# Mechas frontais recolhidas: a lamina cobria boca/olho no ciclo
+		# inteiro e o selo nao lia em nenhuma camera (ref d9988248 tem
+		# rosto/boca expostos). Couro e cortina de tras ficam.
+		for node in _model.find_children("*", "MeshInstance3D", true, false):
+			if String(node.name).contains("hair_front") or String(node.name).contains("hair_back"):
+				(node as MeshInstance3D).visible = false
 
 
 ## Peito centro/underbust (F1e): corretivo por pose em espaco de repouso
@@ -1406,8 +1413,8 @@ func _seat_blow_hands() -> void:
 		if side_l.length() < 0.1:
 			side_l = Vector3(1.0, 0.0, 0.0)
 		side_l = side_l.normalized()
-		nuca["L"] = away * 0.195 + side_l * 0.06 + Vector3(0.0, -0.02, 0.0)
-		nuca["R"] = away * 0.195 - side_l * 0.06 + Vector3(0.0, -0.02, 0.0)
+		nuca["L"] = away * 0.155 + side_l * 0.09 + Vector3(0.0, -0.02, 0.0)
+		nuca["R"] = away * 0.155 - side_l * 0.09 + Vector3(0.0, -0.02, 0.0)
 	for side in ["L", "R"]:
 		var use_nuca := nuca.has(side)
 		var target: Vector3 = head_g * (nuca[side] as Vector3) if use_nuca else head_g * (old[side] as Vector3)
@@ -1416,7 +1423,7 @@ func _seat_blow_hands() -> void:
 			for _pass in 2:
 				_ik_hand(side, target)
 			var err := _bone_world(_male_skeleton, "DEF-hand." + side).distance_to(target)
-			if err > 0.08:
+			if err > 0.12:
 				_arm_rot_restore(saved)
 				use_nuca = false
 				target = head_g * (old[side] as Vector3)
@@ -1432,7 +1439,7 @@ func _seat_blow_hands() -> void:
 		var finger: String = "DEF-f_middle.01." + side
 		var aim_at: Vector3 = target if use_nuca else head_g.origin
 		if _male_skeleton.find_bone(finger) >= 0:
-			_aim_bone("DEF-hand." + side, finger, aim_at, 0.45)
+			_aim_bone("DEF-hand." + side, finger, aim_at, 0.70)
 		if has_meta("seal_log"):
 			var wrist := _bone_world(_male_skeleton, "DEF-hand." + side)
 			var cam_dot := 0.0
@@ -1472,11 +1479,13 @@ func _seal_blow_mouth() -> void:
 	if _skeleton == null or _penis == null or _piece_axis.length() < 0.5:
 		_reapply_male_hands()
 		return
+	# Mira ANTES de labios/lingua: os ossos do labio movem o anel de
+	# entrada da garganta e a remira depois deslocava a glande 5,2 mm
+	# do eixo (era 1,1 mm em d6b9831). Depois prende o anel na haste.
+	_update_blow_aim()
 	_shape_blow_lips()
 	_press_blow_tongue()
 	_skeleton.force_update_all_bone_transforms()
-	# Labio e lingua movem aneis da garganta. Remira, depois prende o anel.
-	_update_blow_aim()
 	if _penis_skeleton != null:
 		_penis_skeleton.force_update_all_bone_transforms()
 	_reapply_male_hands()
@@ -1509,15 +1518,15 @@ func _press_blow_tongue() -> void:
 	if _pose == null or not _pose.has_method("lip_fraction"):
 		return
 	var frac: float = _pose.lip_fraction(_pose.frame_for_time(_time))
-	var press := 1.0 - frac
-	if press < 0.08:
-		return
+	# Lingua sob a haste o ciclo inteiro (ref d9988248), ponta visivel
+	# na fase rasa: pressao minima mesmo com a boca aberta no pico.
+	var press := clampf(0.90 - frac, 0.25, 0.65)
 	var root_i := _skeleton.find_bone("DEF-tongue")
 	if root_i < 0:
 		return
 	# +Y local entra na boca. -Y avanca a ponta. -Z desce ao labio inferior.
 	var p := _skeleton.get_bone_pose_position(root_i)
-	p += Vector3(0.0, -0.030 * press, -0.014 * press)
+	p += Vector3(0.0, -0.058 * press, -0.026 * press)
 	_skeleton.set_bone_pose_position(root_i, p)
 
 
@@ -1534,7 +1543,7 @@ func _blow_snapshot() -> void:
 		for s in mesh.get_surface_count():
 			var mat := mesh.surface_get_material(s)
 			var nm := String(mat.resource_name) if mat != null else ""
-			if nm != "skin.lips" and nm != "skin.face.003":
+			if nm != "skin.lips" and nm != "skin.face.003" and nm != "canal.garganta":
 				continue
 			var arr: Array = mesh.surface_get_arrays(s)
 			pack[s] = {
@@ -1550,8 +1559,17 @@ func _blow_snapshot() -> void:
 func _blow_frame_basis(piece: PackedVector3Array, lips: PackedVector3Array) -> Dictionary:
 	var axis := _piece_axis.normalized()
 	var lip_c := _vmean(lips)
+	# Origem = centro LOCAL da haste na boca. A linha do eixo global
+	# passava 50-84 mm do centro dos labios (dobra/escala da peca) e
+	# o anel pinava ao redor do centro errado, furando a bochecha.
+	var acc := Vector3.ZERO
+	var nacc := 0
+	for pp in piece:
+		if pp.distance_to(lip_c) < 0.06:
+			acc += pp
+			nacc += 1
 	var pcen := _vmean(piece)
-	var origin := pcen + axis * ((lip_c - pcen).dot(axis))
+	var origin := acc / float(nacc) if nacc > 8 else pcen + axis * ((lip_c - pcen).dot(axis))
 	var side := axis.cross(Vector3.UP)
 	if side.length() < 0.2:
 		side = axis.cross(Vector3.RIGHT)
@@ -1560,7 +1578,7 @@ func _blow_frame_basis(piece: PackedVector3Array, lips: PackedVector3Array) -> D
 	return {"axis": axis, "origin": origin, "side": side, "up": upv, "lip_c": lip_c}
 
 
-func _blow_shaft_bins(piece: PackedVector3Array, fr: Dictionary) -> Array:
+func _blow_shaft_bins(piece: PackedVector3Array, fr: Dictionary, along_c := 0.0) -> Array:
 	var axis: Vector3 = fr["axis"]
 	var origin: Vector3 = fr["origin"]
 	var side: Vector3 = fr["side"]
@@ -1571,9 +1589,9 @@ func _blow_shaft_bins(piece: PackedVector3Array, fr: Dictionary) -> Array:
 		bins[i] = []
 	for p in piece:
 		var relp: Vector3 = p - origin
-		if absf(relp.dot(axis)) > 0.035:
+		if absf(relp.dot(axis) - along_c) > 0.035:
 			continue
-		var radialp := relp - axis * relp.dot(axis)
+		var radialp := relp - axis * relp.dot(axis)  # raio no plano do anel
 		var ang := atan2(radialp.dot(upv), radialp.dot(side))
 		var ia := clampi(int(floor((ang + PI) / TAU * 16.0)), 0, 15)
 		(bins[ia] as Array).append(radialp.length())
@@ -1617,6 +1635,7 @@ func _blow_pin_ring() -> void:
 		return
 	var fr := _blow_frame_basis(piece, lips)
 	var rads := _blow_shaft_bins(piece, fr)
+	var rads_cache := {0: rads}
 	var axis: Vector3 = fr["axis"]
 	var origin: Vector3 = fr["origin"]
 	var side: Vector3 = fr["side"]
@@ -1645,6 +1664,7 @@ func _blow_pin_ring() -> void:
 		for s in pack.keys():
 			var mat_name := String(pack[s]["mat"])
 			var is_lip := mat_name == "skin.lips"
+			var is_canal := mat_name == "canal.garganta"
 			var src: PackedVector3Array = pack[s]["v"]
 			var bones: PackedInt32Array = (pack[s]["b"] as PackedInt32Array).duplicate()
 			var weights: PackedFloat32Array = (pack[s]["w"] as PackedFloat32Array).duplicate()
@@ -1656,10 +1676,16 @@ func _blow_pin_ring() -> void:
 				var world := _blow_skin_one(outv[vi], bones, weights, per, vi, xf)
 				var rel: Vector3 = world - origin
 				var along := rel.dot(axis)
-				if absf(along) > 0.04:
+				# Banda larga: labio interno/bochecha fora dos +-40 mm
+				# antigos furavam no pico aberto (13,2 mm). Canal pinado
+				# ao longo da profundidade: tubo estica ao diametro local.
+				if is_canal:
+					if along < -0.03 or along > 0.17:
+						continue
+				elif absf(along) > 0.075:
 					continue
-				if not is_lip:
-					if world.distance_to(lip_c) > 0.055:
+				if not is_lip and not is_canal:
+					if world.distance_to(lip_c) > 0.07:
 						continue
 					if _blow_eye_w(bones, weights, per, vi, mi.skin):
 						continue
@@ -1672,20 +1698,28 @@ func _blow_pin_ring() -> void:
 					r = 0.002
 				var ang := atan2(radial.dot(upv), radial.dot(side))
 				var ia := clampi(int(floor((ang + PI) / TAU * 16.0)), 0, 15)
-				var goal_r: float = float(rads[ia]) + margin
+				var bucket := int(round(along / 0.02))
+				if not rads_cache.has(bucket):
+					rads_cache[bucket] = _blow_shaft_bins(piece, fr, float(bucket) * 0.02)
+				var goal_r: float = float((rads_cache[bucket] as Array)[ia]) + margin
 				if goal_r < 0.01:
 					continue
 				var target_r := r
 				var do_pin := false
-				if r < goal_r:
-					if is_lip or r >= goal_r - 0.016:
-						target_r = goal_r
+				# Empurra para fora ate o anel: labio sela, bochecha enche
+				# ao redor da haste, tubo estica. Nada e puxado para dentro
+				# (o pull antigo da bochecha aumentava o cruzamento).
+				var seal_r := goal_r + (0.006 if is_canal else 0.004)
+				if is_lip or is_canal:
+					if r < seal_r:
+						target_r = seal_r
 						do_pin = true
-				elif not is_lip and _blow_cheek(bones, weights, per, vi, mi.skin) and r < goal_r + 0.012:
-					target_r = maxf(goal_r + 0.003, r - 0.005)
-					if target_r < r - 0.0005:
-						do_pin = true
-						n_cheek += 1
+				elif _blow_cheek(bones, weights, per, vi, mi.skin) and r >= goal_r - 0.016 and r < seal_r:
+					# Bochecha so perto do anel: empurrar a face inteira
+					# estica triangulos sobre a haste e cria cruzamento novo.
+					target_r = seal_r
+					do_pin = true
+					n_cheek += 1
 				if not do_pin:
 					continue
 				var goal := origin + axis * along + radial / r * target_r

@@ -98,8 +98,8 @@ const LINEART_PATH := "res://assets/hibana_lineart.glb"
 ## "rosto muito baixo, nao da pra ver o blowjob"). Olho deslocado
 ## para o lado dele (+x) e alvo na boca/cabeça (0,47, 0,82, -0,50
 ## medidos no palco com HEAD_UP_PITCH); renderizado e lido no ciclo.
-const CAMERA_EYE := Vector3(0.950, 1.150, -1.100)
-const CAMERA_LOOK := Vector3(0.470, 0.820, -0.500)
+const CAMERA_EYE := Vector3(-0.150, 1.350, -1.350)
+const CAMERA_LOOK := Vector3(0.340, 0.780, -0.470)
 
 
 func camera_eye() -> Vector3:
