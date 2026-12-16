@@ -425,8 +425,8 @@ func _setup(pose_id: String, script_path: String) -> void:
 	# cadeia (shear 0,42 no DEF-spine.002); o blendshape local move so os
 	# verts da banda das nadegas (1035 entradas por posicao) e nao toca
 	# nenhum osso. So na amazon.
-	_apply_amazon_buttock_fix()
-	_apply_buttock_clothes_fix()
+	# LIMPA-OFF malha limpa v2 integrada (2026-12-15): _apply_amazon_buttock_fix() # buttock_corrective_<pose>.json + amazon_buttock_corrective.json
+	# LIMPA-OFF malha limpa v2 integrada (2026-12-15): _apply_buttock_clothes_fix() # buttock_corrective_<pose>_clothes.json
 	# Cabelo da frente (D-N5, rota b2): corretivo por pose em espaco de
 	# repouso (hair_front_corrective_<pose>.json). Mesma ideia da cauda
 	# da amazon, nas mechas da frente + topo do capuz, nunca na cortina.
@@ -434,7 +434,7 @@ func _setup(pose_id: String, script_path: String) -> void:
 	# lamina tem duas camadas — o cabelo lilas e a pele da coroa,
 	# esticadas pelas mesmas escalas da cabeca; o corretivo remove so
 	# a componente de estiramento (.005/.006), o rosto fica ~intacto.
-	_apply_hair_front_fix()
+	# LIMPA-OFF malha limpa v2 integrada (2026-12-15): _apply_hair_front_fix() # hair_front_corrective_<pose>.json
 	# Peito centro/underbust (F1e): corretivo por pose desenhado em
 	# espaco posado (suavizacao Taubin sobre a superficie posada) e
 	# convertido para delta de repouso via J^-1 do skinning da pose
@@ -447,13 +447,13 @@ func _setup(pose_id: String, script_path: String) -> void:
 	# Redondeza das nádegas por pose (Corpo Redondo): morph analítico
 	# da pele + roupas, com peso por pose (0 = sem efeito: ass/ride).
 	# Aplica uma vez ao carregar; o skinning carrega o deslocamento.
-	ButtockRoundnessScript.apply_to_model(_model, _pose_id)
+	# LIMPA-OFF malha limpa v2 integrada (2026-12-15): ButtockRoundnessScript.apply_to_model(_model, _pose_id) # buttock_roundness.gd
 	# Divisao das nadegas na flexao (frente C): campo simetrico de
 	# repouso (sulco/paredes/coroas + oclusao + normais), peso continuo
 	# pelo swing medio das coxas (smoothstep 35-85 graus vs pose base;
 	# base = peso 0, sem reconstruir malha). Pele + roupa pelo mesmo
 	# campo. Ver buttock_flexion.gd.
-	ButtockFlexionScript.apply_to_model(_model, _skeleton, _pose_id)
+	# LIMPA-OFF malha limpa v2 integrada (2026-12-15): ButtockFlexionScript.apply_to_model(_model, _skeleton, _pose_id) # buttock_flexion.gd
 	# Guarda-roupa V30 (D-N7): calcinha no lugar do vestido, com o
 	# estado por pose (cobrindo no ato 1, afastada nos atos 2/4/3/5).
 	_apply_wardrobe_v30()
@@ -1914,9 +1914,11 @@ func _apply_wardrobe_v30() -> void:
 			mi.visible = false
 			continue
 		if mname.contains("panties_001"):
-			var shape_idx := 0
-			if mi.mesh != null:
-				shape_idx = maxi(mi.find_blend_shape_by_name("pulled_down"), 0)
+			# Malha limpa v2: fonte sem calcinha/morphs de roupa; guarda
+			# evita erro de blendshape ausente (roupa e frente separada).
+			if mi.mesh == null or mi.mesh.get_blend_shape_count() == 0:
+				continue
+			var shape_idx := maxi(mi.find_blend_shape_by_name("pulled_down"), 0)
 			mi.set_blend_shape_value(shape_idx, pulled)
 			var own := String(PANTIES_PULLED_DOWN_SHAPE.get(_pose_id, ""))
 			if own != "" and mi.mesh != null:
@@ -1931,7 +1933,11 @@ func _apply_wardrobe_v30() -> void:
 				print("[PoseStage] calcinha pulled_down=%.1f (%s)" % [pulled, _pose_id])
 		if mname.contains("body_010"):
 			# O GLB nao nomeia targets: o unico blend shape do casaco
-			# e o `shortened` (indice 0).
+			# e o `shortened` (indice 0). Malha limpa v2 nao traz morph
+			# de roupa: sem target, nao chama set_blend_shape_value.
+			if mi.mesh == null or mi.mesh.get_blend_shape_count() == 0:
+				print("[PoseStage] casaco sem morph shortened na malha limpa (%s)" % _pose_id)
+				continue
 			mi.set_blend_shape_value(0, shortened)
 			print("[PoseStage] casaco shortened=%.1f (%s)" % [shortened, _pose_id])
 
