@@ -98,10 +98,10 @@ func bone_names() -> Array:
 	return out
 
 func camera_eye() -> Vector3:
-	return Vector3(0.34, 0.97, -0.96)
+	return Vector3(0.22, 0.85, -0.88)
 
 func camera_look() -> Vector3:
-	return Vector3(0.0, 0.94, -0.02)
+	return Vector3(0.0, 0.97, -0.02)
 
 func spec() -> Dictionary:
 	return {
