@@ -292,7 +292,15 @@ const AMBIENT_ENERGY := 1.15
 ## do cabelo lilás (0,14% px brancos, −17% px lilás); 1,0 é o joelho
 ## da curva. Sem sombras (custo zero no S25; a modelagem vem do ângulo,
 ## não da sombra). Só luz — geometria, poses e delta da `ride` intactos.
-const RIM_LIGHT_ENERGY := 1.0
+## Desenhos brancos ride/boner posterior (Lucas 2026-12-16): a franja
+## inferior da prim1 (casca do tronco sobreposta as nadegas em flexao)
+## + topo das bandas tinham normais p/ cima/tras e o rim 1.0 clipava
+## p/ branco-creme serrilhado (ride 6,1% / boner 6,9% px quase-brancos
+## no zoom posterior; sem rim 0,2%/0,0%; sem lineart nao mudava).
+## Franja recolhida sob a prim0 + normais igualadas no GLB
+## (docs/phase-2-2/malha-limpa/brancos-ride-boner/) e rim 1.0 -> 0.4:
+## branco 0,2%/0,0% sem escurecer albedo/ambiente da pele.
+const RIM_LIGHT_ENERGY := 0.4
 const RIM_LIGHT_ROTATION := Vector3(-60.0, 180.0, 0.0)
 ## Parceiro masculino (segundo modelo, mesmo palco): só quando a pose
 ## declara male_base_pose(). O modelo fica na identidade — o deslocamento
