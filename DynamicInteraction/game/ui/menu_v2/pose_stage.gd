@@ -46,6 +46,7 @@ const ButtockRoundnessScript := preload("res://ui/menu_v2/buttock_roundness.gd")
 const ButtockFlexionScript := preload("res://ui/menu_v2/buttock_flexion.gd")
 const ButtockBonerFormaScript := preload("res://ui/menu_v2/buttock_boner_forma.gd")
 const InternalAnatomy := preload("res://ui/menu_v2/internal_anatomy.gd")
+const Controles02 := preload("res://ui/menu_v2/controles_02.gd")
 const PROFILE_PATH := "res://rig/hibana.tres"
 const MALE_PROFILE_PATH := "res://rig/male.tres"
 const PENIS_PATH := "res://assets/penis_hibana.glb"
@@ -351,6 +352,22 @@ var _piece_slider: HSlider = null
 var _canal_state: Dictionary = {}
 var _canal_prev_depth := 0.0
 var _satisfaction := 0.0
+## Controles do jogador 0.2 (frente 6, integrados frente 2
+## 2026-12-16): abrir bandas por lado, apertar seios na titjob
+## (maos dele), peca em linha reta com limite/resistencia. Logica
+## pura em controles_02.gd; aqui so fiacao (input + aplicacao).
+var _controles = null
+var _drag_control := "" ## "", "buttock", "breast", "piece"
+var _drag_side := "" ## "l"/"r" (lado dela: l = +x, sonda 2026-12-16)
+## Mao dele por lado dela: na titjob ele esta de frente p/ ela, entao
+## o lado +x dela e a mao DEF-hand.R dele (sonda: hand.L dele em -x).
+## Mapeado por sinal de x no mundo no setup, nao por sufixo.
+var _male_hand_suffix_for_side := {}
+var _male_hand_base := {} ## pos local base DEF-hand.L/R (sem acumular)
+var _male_finger_base := {} ## rot base dos dedos dele (curl do palco)
+## Deslocamento do male_track (amazon/boner) neste frame: sem somar
+## isto, reaplicar a profundidade manual apagava o acompanhamento.
+var _piece_track_offset := Vector3.ZERO
 
 @onready var _camera: Camera3D = $Camera3D
 @onready var _light: DirectionalLight3D = $Light
@@ -425,7 +442,13 @@ func _process(delta: float) -> void:
 		return
 	if _motion_on:
 		_time += delta * _motion_speed
-		_drive_motion()
+	# Drive todo frame (mesmo pausado, com o mesmo _time = congelado):
+	# os controles 0.2 compoem SOBRE a pose do frame e precisam da
+	# base fresca a cada frame, senao rolamento/giro acumulariam.
+	_drive_motion()
+	if _controles != null:
+		_controles.update(delta)
+		_apply_player_controls()
 	_update_canal(delta)
 	_update_camera()
 	_update_status()
@@ -550,6 +573,28 @@ func _setup(pose_id: String, script_path: String) -> void:
 	_affordances = AffordanceLayerScript.new()
 	add_child(_affordances)
 	_affordances.setup(_skeleton, _camera, _pose_id)
+	# Controles 0.2: nasce com a peca engajada (invariante do
+	# controles_02). Captura base das maos/dedos dele DEPOIS do
+	# _load_male (curl do palco ja aplicado) p/ compor sem acumular.
+	_controles = Controles02.new()
+	if _male_skeleton != null:
+		var hand_x := {}
+		for sfx in [".L", ".R"]:
+			var hi := _male_skeleton.find_bone("DEF-hand" + sfx)
+			if hi >= 0:
+				_male_hand_base[sfx] = _male_skeleton.get_bone_pose_position(hi)
+				hand_x[sfx] = (_male_skeleton.global_transform
+					* _male_skeleton.get_bone_global_pose(hi)).origin.x
+		if hand_x.size() == 2:
+			_male_hand_suffix_for_side["l"] = ".L" if hand_x[".L"] >= hand_x[".R"] else ".R"
+			_male_hand_suffix_for_side["r"] = ".R" if hand_x[".L"] >= hand_x[".R"] else ".L"
+		for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
+			for seg in ["01", "02", "03"]:
+				for sfx in [".L", ".R"]:
+					var bn := "DEF-%s.%s%s" % [finger, seg, sfx]
+					var fi := _male_skeleton.find_bone(bn)
+					if fi >= 0:
+						_male_finger_base[bn] = _male_skeleton.get_bone_pose_rotation(fi)
 	_frame_camera()
 	_status_label.text = "Pose: %s" % _pose_name()
 	print("[PoseStage] pose %s loaded" % _pose_id)
@@ -1384,11 +1429,10 @@ func _load_penis() -> void:
 	print("[PoseStage] peça carregada: %d ossos na base" % items.size())
 	_piece_measure_axis()
 	_override_piece_albedo()
-	# O slider da peça foi removido (Lucas, 2026-12-09 23:20): ele
-	# puxava a peça para fora da personagem e ela parecia flutuar.
-	# O controle da peça (slider + arrasto) fica desligado por enquanto;
-	# a peça fica engajada. set_piece_depth() continua existindo para
-	# quando o controle for redesenhado.
+	# O slider da peça foi removido (Lucas, 2026-12-09 23:20). O
+	# arraste voltou no 0.2 (2026-12-16) pela bolinha da peça, em
+	# linha reta com limite/resistência (controles_02.gd); sem
+	# arraste a peça fica engajada (0 mm).
 
 
 func _override_piece_albedo() -> void:
@@ -1474,7 +1518,8 @@ func set_piece_depth(depth_m: float) -> void:
 	if _penis == null or _piece_axis_mount == Vector3.ZERO:
 		return
 	_piece_depth = clampf(depth_m, -PIECE_TIP_LENGTH, PIECE_INSERT_PAST)
-	_penis.position = _piece_node_base + _piece_axis_mount * _piece_depth
+	_penis.position = _piece_node_base + _piece_track_offset \
+		+ _piece_axis_mount * _piece_depth
 	if _piece_slider != null:
 		_piece_slider.set_value_no_signal(_piece_depth)
 	_update_status()
@@ -1495,8 +1540,8 @@ func piece_axis() -> Vector3:
 func _piece_screen_axis() -> Vector2:
 	if _camera == null or _piece_axis == Vector3.ZERO:
 		return Vector2.ZERO
-	var base_w := _piece_root_w + _piece_axis * _piece_depth
-	var tip_w := _piece_tip_w + _piece_axis * _piece_depth
+	var base_w := _piece_root_w + _piece_track_offset + _piece_axis * _piece_depth
+	var tip_w := _piece_tip_w + _piece_track_offset + _piece_axis * _piece_depth
 	if _camera.is_position_behind(base_w) or _camera.is_position_behind(tip_w):
 		return Vector2.ZERO
 	var shaft := _camera.unproject_position(tip_w) - _camera.unproject_position(base_w)
@@ -1510,8 +1555,8 @@ func _piece_screen_axis() -> Vector2:
 func _piece_grab_at(screen_pos: Vector2) -> bool:
 	if _camera == null or _piece_axis == Vector3.ZERO:
 		return false
-	var base_w := _piece_root_w + _piece_axis * _piece_depth
-	var tip_w := _piece_tip_w + _piece_axis * _piece_depth
+	var base_w := _piece_root_w + _piece_track_offset + _piece_axis * _piece_depth
+	var tip_w := _piece_tip_w + _piece_track_offset + _piece_axis * _piece_depth
 	if _camera.is_position_behind(base_w) or _camera.is_position_behind(tip_w):
 		return false
 	var a := _camera.unproject_position(base_w)
@@ -1561,7 +1606,9 @@ func _glue_org_face_chain() -> void:
 ## preservam blendshapes) e do guarda-roupa.
 func _collect_opening_meshes() -> void:
 	_opening_meshes.clear()
-	if _pose == null or not _pose.has_method("opening_amount") or _model == null:
+	# 0.2: o morph vale em toda pose (jogador abre as bandas em
+	# qualquer pose), nao so na opening dela.
+	if _model == null:
 		return
 	for node in _model.find_children("*", "MeshInstance3D", true, false):
 		var mi := node as MeshInstance3D
@@ -1574,11 +1621,176 @@ func _collect_opening_meshes() -> void:
 
 
 func _apply_opening_amount(t: float) -> void:
-	if _opening_meshes.is_empty() or _pose == null:
+	if _opening_meshes.is_empty():
 		return
-	var amt := clampf(float(_pose.opening_amount(t)), 0.0, 1.0)
+	# Jogador no comando apos pegar uma banda (min(L,R) apos faixa
+	# morta); senao o ciclo dela na pose opening; senao fechada.
+	var amt := 0.0
+	if _controles != null and _controles.opening_manual:
+		amt = _controles.opening_morph()
+	elif _pose != null and _pose.has_method("opening_amount"):
+		amt = clampf(float(_pose.opening_amount(t)), 0.0, 1.0)
 	for entry in _opening_meshes:
 		(entry[0] as MeshInstance3D).set_blend_shape_value(int(entry[1]), amt)
+
+
+## Rot/escala do frame (base * sample) de um osso, p/ compor o
+## controle por cima do ciclo sem apagar o jiggle nem acumular.
+func _frame_bone(bone_name: String, offsets: Dictionary) -> Dictionary:
+	var base: Dictionary = _base_of(bone_name)
+	var rot: Quaternion = base["rot"]
+	var scale: Vector3 = base.get("scale", Vector3.ONE)
+	if offsets.has(bone_name):
+		var ch: Dictionary = offsets[bone_name]
+		if ch.has("rot"):
+			rot = rot * Quaternion.from_euler(ch["rot"])
+		if ch.has("scale"):
+			scale = scale * (ch["scale"] as Vector3)
+	return {"rot": rot, "scale": scale}
+
+
+## Aplica os tres controles sobre a pose do frame (depois do
+## _drive_motion, todo frame). Sinais medidos na sonda de eixos
+## (frente 2): DEF-ass/breast.L dela em +x; rolamento/giro em
+## controles_02 ja corrigidos. Mao dele so se move na titjob (nas
+## outras poses ela e apoio — ride sem mao na nadega, regra vigente;
+## quem abre e o jogador, a mao dele nao finge agarrar a banda).
+func _apply_player_controls() -> void:
+	_apply_opening_amount(_time)
+	var offsets: Dictionary = {}
+	if _pose != null and _pose.has_method("sample"):
+		offsets = _pose.sample(_time)
+	for side in ["l", "r"]:
+		var sfx := ".L" if side == "l" else ".R"
+		var ass_idx := _skeleton.find_bone("DEF-ass" + sfx)
+		if ass_idx >= 0:
+			var fr := _frame_bone("DEF-ass" + sfx, offsets)
+			_skeleton.set_bone_pose_rotation(ass_idx,
+				fr["rot"] * Quaternion(Vector3.UP, _controles.buttock_roll(side)))
+		var br_idx := _skeleton.find_bone("DEF-breast" + sfx)
+		if br_idx >= 0:
+			var bfr := _frame_bone("DEF-breast" + sfx, offsets)
+			_skeleton.set_bone_pose_rotation(br_idx,
+				bfr["rot"] * Quaternion(Vector3.UP, _controles.breast_turn(side)))
+			_skeleton.set_bone_pose_scale(br_idx,
+				(bfr["scale"] as Vector3) * _controles.breast_scale(side))
+		if _pose_id == "titjob" and _male_skeleton != null:
+			_apply_male_hand_squeeze(side)
+	# Opening dela: maos/braco/pelve seguem a abertura do JOGADOR
+	# (OPEN_PULL x morph manual), nao o ciclo dela.
+	if _pose_id == "opening" and _controles.opening_manual and _pose != null:
+		var script := _pose.get_script() as GDScript
+		if script != null:
+			var pull: Dictionary = script.get_script_constant_map().get("OPEN_PULL", {})
+			for bone_name in pull.keys():
+				var idx: int = _bone_index.get(String(bone_name), -1)
+				if idx < 0:
+					idx = _skeleton.find_bone(String(bone_name))
+				if idx >= 0:
+					var base: Dictionary = _base_of(String(bone_name))
+					_skeleton.set_bone_pose_rotation(idx, base["rot"]
+						* Quaternion.from_euler((pull[bone_name] as Vector3)
+							* _controles.opening_morph()))
+	if _controles.piece_manual:
+		set_piece_depth(_controles.piece_depth_m())
+	elif _piece_depth != 0.0:
+		# Sem manual a peca e engajada (0 mm): nao deixar profundidade
+		# velha no no se o controle foi resetado.
+		set_piece_depth(0.0)
+
+
+## Mao dele na titjob: acompanha o aperto p/ dentro (offset em
+## espaco do palco convertido p/ o espaco local do pai do osso) e
+## os dedos fecham ao agarrar, compondo sobre o curl do palco.
+func _apply_male_hand_squeeze(side: String) -> void:
+	var sfx: String = _male_hand_suffix_for_side.get(side, "")
+	if sfx.is_empty() or not _male_hand_base.has(sfx):
+		return
+	var hand_idx := _male_skeleton.find_bone("DEF-hand" + sfx)
+	if hand_idx < 0:
+		return
+	var off_world: Vector3 = _controles.male_hand_offset("breast", side)
+	var parent_idx := _male_skeleton.get_bone_parent(hand_idx)
+	var local_delta := off_world
+	if parent_idx >= 0:
+		var parent_basis: Basis = _male_skeleton.global_transform.basis \
+			* _male_skeleton.get_bone_global_pose(parent_idx).basis
+		local_delta = parent_basis.inverse() * off_world
+	_male_skeleton.set_bone_pose_position(hand_idx,
+		(_male_hand_base[sfx] as Vector3) + local_delta)
+	var curl: float = _controles.male_hand_curl("breast", side)
+	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
+		for seg in ["01", "02", "03"]:
+			var bn := "DEF-%s.%s%s" % [finger, seg, sfx]
+			if not _male_finger_base.has(bn):
+				continue
+			var fi := _male_skeleton.find_bone(bn)
+			if fi >= 0:
+				var seg_factor := 0.7 if seg != "02" else 1.0
+				_male_skeleton.set_bone_pose_rotation(fi,
+					(_male_finger_base[bn] as Quaternion)
+					* Quaternion(Vector3.RIGHT, curl * seg_factor))
+
+
+## Eixo de arraste na tela do controle selecionado: banda = do
+## centro p/ fora; seio = do seio p/ o centro; peca = eixo da
+## haste (colapsado p/ camera: vertical, p/ cima aprofunda).
+func _control_axis_screen() -> Vector2:
+	if _drag_control == "piece":
+		var ax := _piece_screen_axis()
+		return ax if ax != Vector2.ZERO else Vector2(0.0, -1.0)
+	var pair := ["buttock_l", "buttock_r"] if _drag_control == "buttock" \
+		else ["breast_l", "breast_r"]
+	var a: Vector2 = _affordances.ball_screen_position(pair[0])
+	var b: Vector2 = _affordances.ball_screen_position(pair[1])
+	if a == Vector2.INF or b == Vector2.INF:
+		return Vector2.ZERO
+	# Par colapsado na tela (titjob lateral: bolinhas dos seios a
+	# ~7 px, sonda frente 2): o eixo lateral nao le; convencao
+	# vertical como a peca colapsada — arrastar p/ cima abre/aperta.
+	if a.distance_to(b) < 48.0:
+		return Vector2(0.0, -1.0)
+	var outward := (a if _drag_side == "l" else b) - (a + b) * 0.5
+	if outward.length_squared() < 1.0:
+		return Vector2.ZERO
+	return outward.normalized() if _drag_control == "buttock" \
+		else -outward.normalized()
+
+
+func _begin_control_drag() -> bool:
+	var sel := String(_affordances.selected_id())
+	_drag_control = ""
+	_drag_side = ""
+	if sel.begins_with("buttock_"):
+		_drag_control = "buttock"
+		_drag_side = sel.substr(8)
+	elif sel.begins_with("breast_"):
+		_drag_control = "breast"
+		_drag_side = sel.substr(7)
+	elif sel == "piece":
+		_drag_control = "piece"
+	return _drag_control != ""
+
+
+func _drag_control_by(relative_px: Vector2) -> void:
+	if _controles == null:
+		return
+	var axis := _control_axis_screen()
+	match _drag_control:
+		"buttock":
+			_controles.drag_buttock(_drag_side, relative_px, axis)
+		"breast":
+			_controles.drag_breast(_drag_side, relative_px, axis)
+		"piece":
+			var canal := InternalAnatomy.canal_for_pose(_pose_id)
+			var squeeze_mm := 0.0
+			var depth01 := 1.0
+			if canal != "" and not _canal_state.is_empty():
+				var depth := float(_canal_state["depth"])
+				squeeze_mm = InternalAnatomy.mean_squeeze(canal, depth,
+					InternalAnatomy.PIECE_SHAFT_RADIUS) * 1000.0
+				depth01 = depth / float(InternalAnatomy.CANALS[canal]["length"])
+			_controles.drag_piece(relative_px, axis, squeeze_mm, depth01)
 
 
 func _drive_motion_inner() -> void:
@@ -1643,7 +1855,12 @@ func _drive_motion_inner() -> void:
 		if _pose.has_method("male_shift"):
 			mshift = _pose.male_shift()
 		_male_model.transform = Transform3D(Basis.IDENTITY, mshift + moff)
-		_penis.transform = Transform3D(Basis.IDENTITY, mshift + moff)
+		# A peca acompanha a pelve dele E mantem a profundidade
+		# manual do jogador (0.2): sem o termo do eixo, o track
+		# apagava o arraste a cada frame (amazon/boner).
+		_piece_track_offset = moff
+		_penis.transform = Transform3D(Basis.IDENTITY,
+			mshift + moff + _piece_axis_mount * _piece_depth)
 	# Fluido (blow: sample() + corpo congelado em f694 — o fluido usa o
 	# frame linear, não o loop, então cresce uma vez e fica).
 	if _fluid != null and _pose.has_method("frame_for_time"):
@@ -2027,7 +2244,7 @@ func _update_canal(delta: float) -> void:
 	if canal == "" or _skeleton == null or _piece_axis == Vector3.ZERO:
 		_canal_state = {}
 		return
-	var tip_w := _piece_tip_w + _piece_axis * _piece_depth
+	var tip_w := _piece_tip_w + _piece_track_offset + _piece_axis * _piece_depth
 	var ins := InternalAnatomy.insertion(canal, _skeleton, tip_w)
 	var depth := float(ins["depth"])
 	var speed := absf(depth - _canal_prev_depth) / maxf(delta, 1e-4) if delta > 0.0 else 0.0
@@ -2048,6 +2265,8 @@ func _update_status() -> void:
 	if not _canal_state.is_empty() and float(_canal_state["depth"]) > 0.002:
 		text += "  · canal %s %.0f mm · fricção %.1f" % [_canal_state["canal"],
 			float(_canal_state["depth"]) * 1000.0, float(_canal_state["friction"])]
+	if _controles != null and _controles.status_text() != "":
+		text += "  · " + _controles.status_text()
 	if _pose.has_method("fluid_amount") and _pose.has_method("frame_for_time"):
 		var fluid: float = _pose.fluid_amount(_pose.frame_for_time(_time))
 		if fluid > 0.0:
@@ -2324,6 +2543,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			# desligado junto com o slider — Lucas, 2026-12-09 23:20 —
 			# então não há prioridade da peça aqui.)
 			if _affordances != null and _affordances.handle_click(btn.position):
+				# 0.2: bolinha de controle comeca o arraste do
+				# controle (prioridade sobre a orbita). Toque sem
+				# arraste nao vira manual (guarda no controles_02).
+				_begin_control_drag()
 				get_viewport().set_input_as_handled()
 			elif not _cam_locked:
 				_free_dragging = true
@@ -2331,9 +2554,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			_piece_dragging = false
 			_free_dragging = false
+			_drag_control = ""
+			_drag_side = ""
 	elif event is InputEventMouseMotion:
 		var motion := event as InputEventMouseMotion
-		if _free_dragging:
+		if _drag_control != "":
+			_drag_control_by(motion.relative)
+			get_viewport().set_input_as_handled()
+		elif _free_dragging:
 			_free_yaw -= motion.relative.x * 0.005
 			_free_pitch = clampf(_free_pitch - motion.relative.y * 0.005, -1.2, 1.2)
 			get_viewport().set_input_as_handled()
@@ -2342,12 +2570,18 @@ func _unhandled_input(event: InputEvent) -> void:
 		if touch.pressed:
 			if _affordances != null and _affordances.handle_click(touch.position):
 				_touch_on_ball = true
+				_begin_control_drag()
 				get_viewport().set_input_as_handled()
 		else:
 			_touch_on_ball = false
+			_drag_control = ""
+			_drag_side = ""
 	elif event is InputEventScreenDrag:
 		var sd := event as InputEventScreenDrag
-		if not _piece_dragging and not _cam_locked and not _touch_on_ball:
+		if _drag_control != "":
+			_drag_control_by(sd.relative)
+			get_viewport().set_input_as_handled()
+		elif not _piece_dragging and not _cam_locked and not _touch_on_ball:
 			_free_yaw -= sd.relative.x * 0.005
 			_free_pitch = clampf(_free_pitch - sd.relative.y * 0.005, -1.2, 1.2)
 			get_viewport().set_input_as_handled()

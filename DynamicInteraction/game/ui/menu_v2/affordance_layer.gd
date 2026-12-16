@@ -4,8 +4,9 @@ extends Node3D
 ## Mostra os locais interagíveis da pose como uma pequena bolinha azul
 ## de luz acima de cada local, e a direção da interação como uma linha
 ## branca quando o local é selecionado. A camada é só visual: não move
-## mãos, não escreve no esqueleto nem no Active Body — a interação
-## (mãos do parceiro, arraste, peça) pertence a outros trabalhos.
+## mãos, não escreve no esqueleto nem no Active Body — desde o 0.2
+## (2026-12-16) o arraste a partir da bolinha selecionada é do palco
+## (pose_stage + controles_02.gd: bandas/seios por lado, peça reta).
 ##
 ## Desenho (Lucas, 2026-12-09 17:21, DECIDIDO; CONTROL_INTERFACE_DESIGN.md
 ## §8.1 e docs/AFFORDANCES.md na V1):
@@ -41,14 +42,21 @@ const PENIS_TIP_BONE := "DEF-Bone.002"
 const PENIS_BASE_BONE := "DEF-Bone"
 const DISCOVERY_SECONDS := 3.0
 
+## 0.2 (frente 2, 2026-12-16): bandas/seios POR LADO (pegar por lado
+## e requisito) — buttock_l/r e breast_l/r sao os controles do
+## jogador (controles_02.gd via pose_stage); titjob/opening nao
+## tinham bolinha nenhuma. "hips"/"chest" seguem definidos em KINDS
+## (base mantem chest; hips sai das poses de ato em favor das bandas).
 const LOCATIONS_BY_POSE := {
-	"base": ["hips", "chest"],
-	"ride": ["hips", "piece"],
+	"base": ["buttock_l", "buttock_r", "chest"],
+	"ride": ["buttock_l", "buttock_r", "piece"],
 	"blow": ["mouth", "piece"],
-	"amazon": ["hips", "piece"],
-	"ass": ["hips", "piece"],
-	"boner": ["hips", "piece"],
-	"cum": ["hips", "piece"],
+	"amazon": ["buttock_l", "buttock_r", "piece"],
+	"ass": ["buttock_l", "buttock_r", "piece"],
+	"boner": ["buttock_l", "buttock_r", "piece"],
+	"cum": ["buttock_l", "buttock_r", "piece"],
+	"titjob": ["breast_l", "breast_r", "piece"],
+	"opening": ["buttock_l", "buttock_r"],
 }
 
 ## Por tipo de local: âncora da bolinha (ossos na Hibana, salvo "piece"),
@@ -76,6 +84,22 @@ const KINDS := {
 		"ball": {"bones": ["DEF-spine.006"], "offset": Vector3(0.0, 0.20, 0.0), "fwd": 0.20},
 		"line": {"bones": ["DEF-jaw"], "fallback": "DEF-spine.006", "mode": "facing", "half": 0.045},
 	},
+	"buttock_l": {
+		"ball": {"bones": ["DEF-ass.L"], "offset": Vector3(0.0, 0.06, 0.0), "fwd": 0.15},
+		"line": {"bones": ["DEF-ass.L"], "mode": "lateral", "half": 0.08},
+	},
+	"buttock_r": {
+		"ball": {"bones": ["DEF-ass.R"], "offset": Vector3(0.0, 0.06, 0.0), "fwd": 0.15},
+		"line": {"bones": ["DEF-ass.R"], "mode": "lateral", "half": 0.08},
+	},
+	"breast_l": {
+		"ball": {"bones": ["DEF-breast.L"], "offset": Vector3(0.0, 0.08, 0.0), "fwd": 0.15},
+		"line": {"bones": ["DEF-breast.L"], "mode": "lateral", "half": 0.08},
+	},
+	"breast_r": {
+		"ball": {"bones": ["DEF-breast.R"], "offset": Vector3(0.0, 0.08, 0.0), "fwd": 0.15},
+		"line": {"bones": ["DEF-breast.R"], "mode": "lateral", "half": 0.08},
+	},
 	"piece": {
 		# A ponta da peça fica dentro da boca/corpo (engajada) — sem
 		# `fwd` a bolinha ficava dentro da cabeça (0 px no blow). O
@@ -83,7 +107,9 @@ const KINDS := {
 		# cabelo comprido cobre a boca por frente no `blow`, por isso
 		# o `fwd` é maior que o do quadril/peito (0,30) e a bola fica
 		# um pouco acima da ponta.
-		"ball": {"bones": [PENIS_TIP_BONE], "offset": Vector3(0.0, 0.08, 0.0), "fwd": 0.30, "penis": true},
+		# offset 0,18 (frente 2): com 0,08 a bolinha da ride caia fora
+		# da tela (y=850/800 na vista do jogo) e a peca nao era agarrável.
+		"ball": {"bones": [PENIS_TIP_BONE], "offset": Vector3(0.0, 0.18, 0.0), "fwd": 0.30, "penis": true},
 		"line": {"bones": [PENIS_TIP_BONE], "mode": "piece_axis", "half": 0.06, "penis": true},
 	},
 }
