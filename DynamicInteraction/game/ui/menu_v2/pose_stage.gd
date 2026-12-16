@@ -1279,7 +1279,15 @@ func _load_male() -> void:
 	print("[PoseStage] cabeca do masculino escondida: %d malhas" % hidden_male_head)
 	# ride: maos sob as nadegas como no video (Lucas 2026-12-16) — curl
 	# menor; retos p/ cima liam garra no zoom posterior.
-	_curl_fingers(_male_skeleton, {"01": 0.08, "02": 0.12, "03": 0.08} if _pose_id == "ride" else MALE_FINGER_CURL)
+	# Titjob (frente 7): mao dele em concha ja no repouso (dedos
+	# abertos/espalmados liam garra na vista frontal); o aperto
+	# fecha o resto (curl do controle compoe sobre esta base).
+	var male_curl := MALE_FINGER_CURL
+	if _pose_id == "ride":
+		male_curl = {"01": 0.08, "02": 0.12, "03": 0.08}
+	elif _pose_id == "titjob":
+		male_curl = {"01": 0.45, "02": 0.55, "03": 0.45}
+	_curl_fingers(_male_skeleton, male_curl)
 	# Frente B: braco mais grosso (escala perpendicular; comprimento e
 	# cotovelo/mao intactos); dedos mais curtos/grossos.
 	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
@@ -1288,7 +1296,11 @@ func _load_male() -> void:
 				var fidx := _male_skeleton.find_bone("DEF-%s.%s.%s" % [finger, seg, side])
 				if fidx >= 0:
 					var fs := _male_skeleton.get_bone_pose_scale(fidx)
-					_male_skeleton.set_bone_pose_scale(fidx, Vector3(fs.x * (0.70 if _pose_id == "ride" else 1.18), fs.y * (0.55 if _pose_id == "ride" else 0.86), fs.z * (0.70 if _pose_id == "ride" else 1.18)))
+						# Titjob (frente 7): dedos dele liam finos/longos no
+					# contato com o seio — mais curtos e grossos so aqui.
+					var fx := 0.70 if _pose_id == "ride" else (1.45 if _pose_id == "titjob" else 1.18)
+					var fy := 0.55 if _pose_id == "ride" else (0.50 if _pose_id == "titjob" else 0.86)
+					_male_skeleton.set_bone_pose_scale(fidx, Vector3(fs.x * fx, fs.y * fy, fs.z * fx))
 	for arm_bone in ["DEF-upper_arm.L", "DEF-upper_arm.R", "DEF-hand.L", "DEF-hand.R"]:
 		var thick := 1.26 if arm_bone.contains("upper_arm") else (0.60 if _pose_id == "ride" else 0.79)
 		var arm_idx := _male_skeleton.find_bone(arm_bone)
@@ -1348,18 +1360,20 @@ func _add_titjob_chair() -> void:
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = Color(0.23, 0.15, 0.10)
 	mat.roughness = 0.85
+	# Frente 7: SEM bracos da cadeira — as maos dele nao repousam
+	# neles (nascem a +-233 mm, y 1,35, z 0,08; braco a x +-0,31,
+	# y 1,31) e a barra cruzava as maos dela/a peca na vista lateral
+	# e o tronco dele na frontal. Encosto mais baixo/estreito (topo
+	# 1,76 -> 1,63) p/ nao virar parede atras dele; apoio de pes
+	# largo o bastante p/ os pes dele (x +-0,33, y 0,52, z 0,18).
 	var parts := [
-		[Vector3(0.0, 1.02, 0.48), Vector3(0.52, 0.05, 0.42)], # assento
-		[Vector3(0.0, 1.40, 0.695), Vector3(0.52, 0.72, 0.05)], # encosto
-		[Vector3(-0.23, 0.50, 0.30), Vector3(0.05, 1.0, 0.05)], # perna frente L
-		[Vector3(0.23, 0.50, 0.30), Vector3(0.05, 1.0, 0.05)], # perna frente R
-		[Vector3(-0.23, 0.50, 0.66), Vector3(0.05, 1.0, 0.05)], # perna tras L
-		[Vector3(0.23, 0.50, 0.66), Vector3(0.05, 1.0, 0.05)], # perna tras R
-		[Vector3(0.0, 0.47, 0.24), Vector3(0.52, 0.04, 0.18)], # apoio de pes
-		[Vector3(-0.31, 1.31, 0.40), Vector3(0.06, 0.04, 0.44)], # braco L (mao dele em repouso, sem aperto)
-		[Vector3(0.31, 1.31, 0.40), Vector3(0.06, 0.04, 0.44)], # braco R
-		[Vector3(-0.31, 1.17, 0.24), Vector3(0.05, 0.30, 0.05)], # suporte braco L
-		[Vector3(0.31, 1.17, 0.24), Vector3(0.05, 0.30, 0.05)], # suporte braco R
+		[Vector3(0.0, 1.02, 0.48), Vector3(0.48, 0.05, 0.42)], # assento
+		[Vector3(0.0, 1.32, 0.695), Vector3(0.46, 0.62, 0.05)], # encosto
+		[Vector3(-0.21, 0.50, 0.30), Vector3(0.05, 1.0, 0.05)], # perna frente L
+		[Vector3(0.21, 0.50, 0.30), Vector3(0.05, 1.0, 0.05)], # perna frente R
+		[Vector3(-0.21, 0.50, 0.66), Vector3(0.05, 1.0, 0.05)], # perna tras L
+		[Vector3(0.21, 0.50, 0.66), Vector3(0.05, 1.0, 0.05)], # perna tras R
+		[Vector3(0.0, 0.47, 0.24), Vector3(0.78, 0.04, 0.20)], # apoio de pes (pes dele em cima)
 		# Plataforma dos joelhos dela: canelas/pes a 0,55-0,61 m no
 		# vazio (medido no palco) — tampo a 0,50 sob joelhos/canelas,
 		# atras do apoio de pes dele, sem tocar nos corpos.

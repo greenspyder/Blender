@@ -181,9 +181,16 @@ func male_hand_offset(control: String, side: String) -> Vector3:
 	if control == "buttock":
 		return Vector3(sign * 0.06 * float(buttock[side]["value"]), 0.0, 0.0)
 	if control == "breast":
-		# 85 mm: maos dele nascem a +-233 mm e os seios a +-90 mm;
-		# 50 mm nao chegava no contato (render frente 2).
-		return Vector3(-sign * 0.085 * breast_squeeze(side), 0.0, 0.0)
+		# Frente 7 (render medido): maos dele nasciam a +-233 mm,
+		# 95 mm abaixo do osso do seio (+-91 mm) — longe demais e o
+		# aperto cheio (+-148 mm, so em x) so encostava parcial.
+		# Agora nascem perto (35 mm p/ dentro, 15 mm p/ cima, sem
+		# aperto: seio em repouso H16, mao sem deformar) e o aperto
+		# leva a mao p/ dentro/cima/frente ate o contato na lateral
+		# do seio (total 105/45/25 mm, punho a +-128 mm no cheio).
+		var sq := breast_squeeze(side)
+		return Vector3(-sign * (0.035 + 0.070 * sq),
+			0.015 + 0.030 * sq, 0.005 + 0.020 * sq)
 	return Vector3.ZERO
 
 
@@ -191,7 +198,7 @@ func male_hand_curl(control: String, side: String) -> float:
 	if control == "buttock":
 		return 0.35 * float(buttock[side]["value"])
 	if control == "breast":
-		return 0.28 * breast_squeeze(side) # .45 lia garra no perfil (render frente 2)
+		return 0.20 * breast_squeeze(side) # base em concha no palco (frente 7) + este fechamento = agarre sem garra
 	return 0.0
 
 
