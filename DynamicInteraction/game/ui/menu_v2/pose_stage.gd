@@ -1063,7 +1063,9 @@ func _load_male() -> void:
 			(node as MeshInstance3D).visible = false
 			hidden_male_head += 1
 	print("[PoseStage] cabeca do masculino escondida: %d malhas" % hidden_male_head)
-	_curl_fingers(_male_skeleton, MALE_FINGER_CURL)
+	# ride: maos sob as nadegas como no video (Lucas 2026-12-16) — curl
+	# menor; retos p/ cima liam garra no zoom posterior.
+	_curl_fingers(_male_skeleton, {"01": 0.08, "02": 0.12, "03": 0.08} if _pose_id == "ride" else MALE_FINGER_CURL)
 	# Frente B: braco mais grosso (escala perpendicular; comprimento e
 	# cotovelo/mao intactos); dedos mais curtos/grossos.
 	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
@@ -1072,9 +1074,9 @@ func _load_male() -> void:
 				var fidx := _male_skeleton.find_bone("DEF-%s.%s.%s" % [finger, seg, side])
 				if fidx >= 0:
 					var fs := _male_skeleton.get_bone_pose_scale(fidx)
-					_male_skeleton.set_bone_pose_scale(fidx, Vector3(fs.x * 1.18, fs.y * 0.86, fs.z * 1.18))
+					_male_skeleton.set_bone_pose_scale(fidx, Vector3(fs.x * (0.70 if _pose_id == "ride" else 1.18), fs.y * (0.55 if _pose_id == "ride" else 0.86), fs.z * (0.70 if _pose_id == "ride" else 1.18)))
 	for arm_bone in ["DEF-upper_arm.L", "DEF-upper_arm.R", "DEF-hand.L", "DEF-hand.R"]:
-		var thick := 1.26 if arm_bone.contains("upper_arm") else 0.79
+		var thick := 1.26 if arm_bone.contains("upper_arm") else (0.60 if _pose_id == "ride" else 0.79)
 		var arm_idx := _male_skeleton.find_bone(arm_bone)
 		if arm_idx >= 0:
 			var cur_scale := _male_skeleton.get_bone_pose_scale(arm_idx)
