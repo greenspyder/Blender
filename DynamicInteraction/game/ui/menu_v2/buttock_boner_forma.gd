@@ -42,6 +42,9 @@ static func _field_mesh(mi: MeshInstance3D, pose_id: String) -> int:
 	if mesh == null:
 		return 0
 	var new_mesh := ArrayMesh.new()
+	# Sem isto o morph "opening" (RELATIVE/delta) vira NORMALIZED
+	# (absoluto) e a malha dobra de posicao ao abrir.
+	new_mesh.blend_shape_mode = mesh.blend_shape_mode
 	for b in mesh.get_blend_shape_count():
 		new_mesh.add_blend_shape(mesh.get_blend_shape_name(b))
 	var moved := 0

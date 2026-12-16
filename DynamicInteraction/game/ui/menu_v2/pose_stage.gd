@@ -140,6 +140,10 @@ var _bone_index: Dictionary = {}
 ## "scale"?: Vector3}}), aplicada em _apply_base_pose(); o movimento soma
 ## por cima dela.
 var _base_pose: Dictionary = {}
+## Morph "opening" (pose opening): meshes com o blendshape e o indice
+## dele; dirigido por opening_amount(t) da pose, em sincronia com o
+## sample(t) (maos puxam as bandas). Vazio nas outras poses.
+var _opening_meshes: Array = []
 ## Roupa: malhas de vestuário do perfil (upper/lower clothes), ligadas
 ## por padrão; o botão "Roupa" no canto superior direito desliga/liga.
 ## Sapatos escondidos sempre (D-N8: o V30 é descalço, f_080); acessórios
@@ -487,6 +491,8 @@ func _setup(pose_id: String, script_path: String) -> void:
 	# Guarda-roupa V30 (D-N7): calcinha no lugar do vestido, com o
 	# estado por pose (cobrindo no ato 1, afastada nos atos 2/4/3/5).
 	_apply_wardrobe_v30()
+	_collect_opening_meshes()
+	_apply_opening_amount(0.0)
 	# Desenho da pelve (Plane.001 do hibana_ride.blend): o patch segue a
 	# pelve via DEF-spine. Não quebra se o GLB não existir.
 	PelvisPlaneLoaderScript.attach_pelvis_plane(_skeleton)
@@ -1516,7 +1522,33 @@ func _glue_org_face_chain() -> void:
 		_skeleton.set_bone_global_pose_override(org_idx, _skeleton.get_bone_global_pose(def_idx), 1.0, true)
 
 
+## Coleta as MeshInstance3D com blendshape "opening" (body.011 do
+## hibana.glb). Depois dos corretivos que reconstroem malha (eles
+## preservam blendshapes) e do guarda-roupa.
+func _collect_opening_meshes() -> void:
+	_opening_meshes.clear()
+	if _pose == null or not _pose.has_method("opening_amount") or _model == null:
+		return
+	for node in _model.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if mi == null or mi.mesh == null:
+			continue
+		var idx := mi.find_blend_shape_by_name("opening")
+		if idx >= 0:
+			_opening_meshes.append([mi, idx])
+	print("[PoseStage] opening morph: %d malhas" % _opening_meshes.size())
+
+
+func _apply_opening_amount(t: float) -> void:
+	if _opening_meshes.is_empty() or _pose == null:
+		return
+	var amt := clampf(float(_pose.opening_amount(t)), 0.0, 1.0)
+	for entry in _opening_meshes:
+		(entry[0] as MeshInstance3D).set_blend_shape_value(int(entry[1]), amt)
+
+
 func _drive_motion_inner() -> void:
+	_apply_opening_amount(_time)
 	# 1. Poses com sample(t) (ride, amazon, ass): offsets por osso,
 	# SOMADOS à postura base (rotação: base * offset; posição: base + offset;
 	# escala: base * fator, quando o canal traz "scale" -- a escala da
