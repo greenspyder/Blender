@@ -48,6 +48,32 @@ const POSE_CANAL := {
 	"boner": "vaginal", "cum": "vaginal", "opening": "vaginal",
 }
 
+## Capacidade anatomica (V4 motor>pose, Lucas 2026-12-16): alem
+## disto o canal barra/retrai, nunca atravessa o corpo. Garganta
+## 60 mm = teto de engasgo; vaginal 115 mm acima das profundidades
+## autoradas (ride/amazon/ass 90-95, cum 70) sem forcar a pelve.
+const CAPACITY_M := {"garganta": 0.060, "vaginal": 0.115}
+const ENTRY_ALIGN_MAX_LAT := 0.035
+
+static func capacity_m(canal: String) -> float:
+	return float(CAPACITY_M.get(canal, 0.0))
+
+## Estado de contato do motor: fora/alinhado/contato/no_limite/
+## alem_do_limite/desalinhado. Pose e alvo; quem decide e o contato.
+static func contact_state(canal: String, depth_m: float,
+		lateral_m: float) -> String:
+	if canal == "":
+		return "sem_canal"
+	if depth_m > capacity_m(canal) + 0.001:
+		return "alem_do_limite"
+	if depth_m >= capacity_m(canal) - 0.005:
+		return "no_limite"
+	if depth_m > 0.01:
+		return "contato"
+	if lateral_m > ENTRY_ALIGN_MAX_LAT:
+		return "desalinhado"
+	return "alinhado"
+
 static func canal_for_pose(pose_id: String) -> String:
 	return String(POSE_CANAL.get(pose_id, ""))
 

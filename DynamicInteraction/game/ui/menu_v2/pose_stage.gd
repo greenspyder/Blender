@@ -3471,14 +3471,17 @@ func _update_blow_aim() -> void:
 	_apply_aim(entry, caxis, depth)
 
 
-## Engasgo do blow: glande alem de GAG_DEPTH na garganta retrai a peca
-## ~25 mm sozinha (e nao deixa aprofundar de novo no mesmo gesto).
-## Cooldown p/ nao oscilar; so no blow (garganta), nao no vaginal.
+## Limite de canal (V4 motor>pose): glande alem da capacidade
+## anatomica retrai a peca ~25 mm sozinha, em qualquer pose com
+## canal (garganta=engasgo 60 mm; vaginal=115 mm). Cooldown p/
+## nao oscilar. Rosto/corpo intactos: quem cede e a profundidade.
 func _update_gag(delta: float) -> void:
 	_gag_cooldown = maxf(_gag_cooldown - delta, 0.0)
-	if not _is_blow_pose() or _controles == null or _canal_state.is_empty():
+	if _controles == null or _canal_state.is_empty():
 		return
-	if _gag_cooldown > 0.0 or float(_canal_state["depth"]) <= GAG_DEPTH:
+	var cap := InternalAnatomy.capacity_m(String(_canal_state["canal"]))
+	if cap <= 0.0 or _gag_cooldown > 0.0 \
+			or float(_canal_state["depth"]) <= cap:
 		return
 	_gag_cooldown = 0.8
 	var span := Controles02.PIECE_MAX_M - Controles02.PIECE_MIN_M
@@ -3489,7 +3492,7 @@ func _update_gag(delta: float) -> void:
 	_controles.piece["target"] = clampf(
 		float(_controles.piece["target"]) - back, 0.0, 1.0)
 	set_piece_depth(_controles.piece_depth_m())
-	print("[PoseStage] engasgo: retracao de %.0f mm" % (GAG_RETRACT_M * 1000.0))
+	print("[PoseStage] limite %s: retracao de %.0f mm" % [_canal_state["canal"], GAG_RETRACT_M * 1000.0])
 
 
 ## Eixo da haste projetado na tela (ponta - base, normalizado), para o
@@ -3895,7 +3898,10 @@ func _drag_control_by(relative_px: Vector2) -> void:
 			var misaligned := canal != "" and not _canal_state.is_empty() \
 				and float(_canal_state["depth"]) < 0.01 \
 				and float(_canal_state["lateral"]) > ENTRY_ALIGN_MAX_LAT
-			if not (deepening and misaligned):
+			var over_cap := canal != "" and not _canal_state.is_empty() \
+				and float(_canal_state["depth"]) \
+				>= InternalAnatomy.capacity_m(canal)
+			if not (deepening and (misaligned or over_cap)):
 				_controles.drag_piece(relative_px, axis, squeeze_mm, depth01)
 
 
@@ -4536,7 +4542,12 @@ func _update_canal(delta: float) -> void:
 	_canal_state = {"canal": canal, "depth": depth, "lateral": float(ins["lateral"]),
 		"friction": fric, "satisfaction": _satisfaction,
 		"hardness": hard,
-		"lubrication": lub}
+		"lubrication": lub,
+		"capacity": InternalAnatomy.capacity_m(canal),
+		"contact": InternalAnatomy.contact_state(canal, depth,
+			float(ins["lateral"])),
+		"squeeze_mm": InternalAnatomy.mean_squeeze(canal, depth,
+			InternalAnatomy.PIECE_SHAFT_RADIUS) * 1000.0}
 
 
 func canal_state() -> Dictionary:

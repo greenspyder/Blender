@@ -40,8 +40,8 @@ const EXTRA_CHIN_MM := 3.0
 const EXTRA_JAW_DEG := 2.0
 ## Cabeca erguida: pitch extra distribuido pescoco/cabeca, alem
 ## dos -0,50 rad herdados. Negativo levanta o rosto (medido).
-const EXTRA_PITCH_NECK := -0.08 # rosto erguido p/ receber (ref V10 hurry up)
-const EXTRA_PITCH_HEAD := -0.10
+const EXTRA_PITCH_NECK := -0.16 # rosto erguido p/ olhar p/ cima (Lucas: olhando baixo quebrava)
+const EXTRA_PITCH_HEAD := -0.20
 ## Bochecha/mandibula para fora com o volume (m, por lado, no
 ## quadro local do osso; sinal espelhado L/R no sample).
 ## Postura (Lucas 2026-12-16): cabeca menos inclinada p/ baixo,
@@ -187,6 +187,10 @@ func sample(t: float) -> Dictionary:
 		_add(out, bone, Vector3(-0.10 * lid_f, 0.0, 0.0), Vector3.ZERO)
 	for bone in LID_BOT_BONES:
 		_add(out, bone, Vector3(0.10 * lid_f, 0.0, 0.0), Vector3.ZERO)
+	# Olhar p/ cima (ref d9988248/V10): iris sobe sem girar a cabeca
+	# alem do pitch; olho acompanhando ele/camera, nao o chao.
+	for bone in ["DEF-eye.L", "DEF-eye.R"]:
+		_add(out, bone, Vector3(-0.38, 0.0, 0.0), Vector3.ZERO)
 	var shallow := clampf(1.0 - frac, 0.0, 1.0)
 	shallow = shallow * shallow * (3.0 - 2.0 * shallow) # continuo, sem salto
 	var tongue_fwd := TONGUE_FWD_MM * shallow / 1000.0
@@ -199,7 +203,8 @@ func bone_names() -> Array:
 	for bone in ["DEF-spine.005", "DEF-cheek.B.L", "DEF-cheek.B.R",
 			"DEF-cheek.T.L", "DEF-cheek.T.R", "DEF-jaw.L", "DEF-jaw.R",
 			"DEF-chin.L", "DEF-chin.R", "DEF-chin.001", "DEF-spine",
-		"DEF-spine.001", "DEF-spine.002", "DEF-spine.003", "ORG-spine.003"]:
+		"DEF-spine.001", "DEF-spine.002", "DEF-spine.003", "ORG-spine.003",
+		"DEF-eye.L", "DEF-eye.R"]:
 		if not out.has(bone):
 			out.append(bone)
 	return out
