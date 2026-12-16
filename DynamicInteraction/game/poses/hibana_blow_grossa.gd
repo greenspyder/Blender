@@ -50,6 +50,23 @@ const CHIN_OUT_M := 0.010
 ## Lingua: alem da retracao herdada, avanco da ponta sob a haste
 ## na fase rasa (pressao por baixo, d9988248).
 const TONGUE_FWD_MM := 72.0
+## Porte manual do sandbox generico de boca (Claude, 2026-12-16;
+## tecnica provada fora do produto, numeros da cabeca procedural
+## dele, nao desta malha): mandibula = rotacao + deslize do
+## condilo depois de ~4 graus, f = clamp((alfa-4)/26)^1,2, com
+## 26 mm no pico de 30 graus la. Aqui a mandibula abre ~14 graus
+## no pico, entao o deslize entra escalado pela mesma curva
+## (~8 mm no pico), para a frente no quadro do pai
+## (ORG-jaw_master; sinal medido no palco: -Z local avanca o
+## queixo para a frente da boca, +Z recuava ~8 mm no pico),
+## aplicado em DEF-jaw e DEF-chin juntos para o queixo nao
+## ficar para tras nem virar espinho. O corretivo de garganta
+## dele (morph mascarado) ja tem equivalente aqui na difusao
+## da cavidade do palco (_blow_cavity); a cavidade autorada
+## dele confirma a rota do saco em meia ja integrada.
+const JAW_GLIDE_MM := 26.0
+const JAW_GLIDE_START_DEG := 4.0
+const JAW_GLIDE_SPAN_DEG := 26.0
 
 const GROSSA_CAMERA_EYE := Vector3(1.38, 0.98, -0.74)
 const GROSSA_CAMERA_LOOK := Vector3(0.44, 0.80, -0.64)
@@ -106,6 +123,22 @@ func sample(t: float) -> Dictionary:
 			Vector3(0.0, EXTRA_LIP_TOP_MM * frac / 1000.0, 0.0))
 	_add(out, CHIN_BONE, Vector3.ZERO,
 		CHIN_DOWN_DIR * (EXTRA_CHIN_MM * frac / 1000.0))
+	# Deslize do condilo (porte do sandbox generico, ver constantes):
+	# rotacao pura puxa o queixo para tras/baixo e dobra o perfil
+	# sob o queixo; o deslize para a frente depois de ~4 graus
+	# mantem o queixo redondo na abertura larga. DEF-jaw e DEF-chin
+	# no mesmo quadro do pai, mesmo vetor.
+	var jaw_deg := jaw_angle_deg(frame)
+	var glide_f := pow(clampf((jaw_deg - JAW_GLIDE_START_DEG) \
+		/ JAW_GLIDE_SPAN_DEG, 0.0, 1.0), 1.2)
+	var glide := Vector3(0.0, 0.0, -JAW_GLIDE_MM * glide_f / 1000.0)
+	_add(out, JAW_BONE_DEF, Vector3.ZERO, glide)
+	_add(out, CHIN_BONE, Vector3.ZERO, glide)
+	# Fade do queixo ao longo do perfil (sandbox: nunca por altura):
+	# o segmento seguinte acompanha metade da descida extra para
+	# nao concentrar a dobra num osso so (espinho).
+	_add(out, "DEF-chin.001", Vector3.ZERO,
+		CHIN_DOWN_DIR * (EXTRA_CHIN_MM * 0.5 * frac / 1000.0) + glide * 0.5)
 	# Volume lateral: bochecha e mandibula abrem caminho para os
 	# lados (nunca afundar/cratera), escalado pelo engajamento.
 	for side in ["L", "R"]:
@@ -129,7 +162,7 @@ func bone_names() -> Array:
 	var out: Array = super.bone_names()
 	for bone in ["DEF-spine.005", "DEF-cheek.B.L", "DEF-cheek.B.R",
 			"DEF-cheek.T.L", "DEF-cheek.T.R", "DEF-jaw.L", "DEF-jaw.R",
-			"DEF-chin.L", "DEF-chin.R"]:
+			"DEF-chin.L", "DEF-chin.R", "DEF-chin.001"]:
 		if not out.has(bone):
 			out.append(bone)
 	return out
