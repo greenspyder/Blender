@@ -104,9 +104,17 @@ const AIM_ROT_FRAC := {"blow": 1.0, "blow_grossa": 1.0, "ride": 1.0, "amazon": 1
 ## Afastamento do par (mundo), somado na mesma composicao do follow:
 ## masculino e peca recebem o mesmo vetor, a base nao solta. Zero ate
 ## a medida sem teto dizer o quanto. Meta body_sep sobrescreve, para o teste.
+# Vetores medidos tri x tri sobre bins de 7f950dd (busca em grade,
+# peca na mira/frac 0): ass cruz 1289->385 e pior 63,6->18,7 mm;
+# boner 937->386, pior 15,7->11,7; cum moderado (-15,+5,+35) cruz
+# 948->274/fase sem descolar 90 mm; amazon soma (+10,+10,-30) ao
+# vetor antigo: cruz 2841->2469, meio do ciclo continua fundido
+# (translacao pura nao fecha pernas/maos entrelacadas).
 const BODY_SEP := {
-	"ride": Vector3.ZERO, "amazon": Vector3(-0.013, -0.049, -0.021),
-	"boner": Vector3.ZERO, "ass": Vector3.ZERO, "cum": Vector3.ZERO,
+	"ride": Vector3.ZERO, "amazon": Vector3(-0.003, -0.039, -0.051),
+	"boner": Vector3(-0.006, -0.015, -0.013),
+	"ass": Vector3(-0.087, -0.015, 0.002),
+	"cum": Vector3(-0.015, 0.005, 0.035),
 	"titjob": Vector3.ZERO, "blow": Vector3.ZERO, "blow_grossa": Vector3.ZERO,
 }
 ## Fracao do afastamento que a PECA acompanha (Lucas 2026-12-16,
@@ -1623,13 +1631,13 @@ func _press_blow_tongue() -> void:
 	var frac: float = _pose.lip_fraction(_pose.frame_for_time(_time))
 	# Lingua sob a haste o ciclo inteiro (ref d9988248), ponta visivel
 	# na fase rasa: pressao minima mesmo com a boca aberta no pico.
-	var press := clampf(1.05 - frac, 0.30, 0.85)
+	var press := clampf(1.20 - frac, 0.45, 1.0)
 	var root_i := _skeleton.find_bone("DEF-tongue")
 	if root_i < 0:
 		return
 	# +Y local entra na boca. -Y avanca a ponta. -Z desce ao labio inferior.
 	var p := _skeleton.get_bone_pose_position(root_i)
-	p += Vector3(0.0, -0.110 * press, -0.050 * press)
+	p += Vector3(0.0, -0.135 * press, -0.062 * press)
 	_skeleton.set_bone_pose_position(root_i, p)
 
 
@@ -1871,7 +1879,7 @@ func _blow_pin_ring() -> void:
 				# Empurra para fora ate o anel: labio sela, bochecha enche
 				# ao redor da haste, tubo estica. Nada e puxado para dentro
 				# (o pull antigo da bochecha aumentava o cruzamento).
-				var seal_r := goal_r + (0.010 if is_canal else 0.006)
+				var seal_r := goal_r + (0.010 if is_canal else (0.0030 if is_lip else 0.006))
 				if is_lip or is_canal:
 					if r < seal_r:
 						target_r = seal_r
@@ -2007,7 +2015,10 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		var goal_r: float = float(at["radius"])
 		if goal_r < 0.01:
 			continue
-		var seal_r := goal_r + 0.010
+		# Labio/lingua encostam na haste (anel selado, ref d9988248);
+		# parede/bochecha/dentes mantem folga p/ nao recriar cruzamento.
+		var seal_off := 0.0030 if mat_name == "skin.lips" else (0.0040 if mat_name == "tongue" else 0.010)
+		var seal_r := goal_r + seal_off
 		if r >= seal_r:
 			continue
 		var dir := radial / r if r > 0.004 else -upv

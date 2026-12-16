@@ -49,12 +49,12 @@ const OFF_QUATS := {
 ## Frente 5: puxao forte + dedos fechando = ela agarra e abre de
 ## fato (antes maos pousadas abertas, bandas quase nao partiam).
 const OPEN_PULL := {
-	"DEF-upper_arm.L": Vector3(0.0, 0.0, 0.07),
-	"DEF-upper_arm.R": Vector3(0.0, 0.0, -0.07),
-	"DEF-forearm.L": Vector3(-0.08, 0.0, 0.10),
-	"DEF-forearm.R": Vector3(-0.08, 0.0, -0.10),
-	"DEF-hand.L": Vector3(0.06, 0.0, 0.05),
-	"DEF-hand.R": Vector3(0.06, 0.0, -0.05),
+	"DEF-upper_arm.L": Vector3(0.0, 0.14, 0.06),
+	"DEF-upper_arm.R": Vector3(0.0, -0.14, -0.06),
+	"DEF-forearm.L": Vector3(-0.05, 0.14, 0.07),
+	"DEF-forearm.R": Vector3(-0.05, -0.14, -0.07),
+	"DEF-hand.L": Vector3(0.05, 0.0, 0.04),
+	"DEF-hand.R": Vector3(0.05, 0.0, -0.04),
 	"DEF-spine": Vector3(0.05, 0.0, 0.0),
 }
 
@@ -73,16 +73,28 @@ func sample(t: float) -> Dictionary:
 	var out: Dictionary = {}
 	for bone_name in OPEN_PULL.keys():
 		out[bone_name] = {"rot": OPEN_PULL[bone_name] * a, "pos": Vector3.ZERO}
+	# Dedos fecham sobre a banda ao abrir (agarre, nao palma pousada):
+	# curl extra no X local, mesmo eixo do FINGER_CURL do palco.
+	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
+		for seg in ["01", "02", "03"]:
+			var curl: float = {"01": 0.25, "02": 0.38, "03": 0.25}[seg]
+			for sfx in [".L", ".R"]:
+				out["DEF-%s.%s%s" % [finger, seg, sfx]] = {"rot": Vector3(curl * a, 0.0, 0.0), "pos": Vector3.ZERO}
 	return out
 
 func bone_names() -> Array:
-	return OPEN_PULL.keys()
+	var out: Array = OPEN_PULL.keys()
+	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
+		for seg in ["01", "02", "03"]:
+			for sfx in [".L", ".R"]:
+				out.append("DEF-%s.%s%s" % [finger, seg, sfx])
+	return out
 
 func camera_eye() -> Vector3:
-	return Vector3(0.28, 0.90, -1.28)
+	return Vector3(0.34, 0.97, -0.96)
 
 func camera_look() -> Vector3:
-	return Vector3(0.0, 0.86, 0.0)
+	return Vector3(0.0, 0.94, -0.02)
 
 func spec() -> Dictionary:
 	return {

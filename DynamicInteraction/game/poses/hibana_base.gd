@@ -46,8 +46,8 @@ const ORAL_ANCHOR := Vector3(0., -.030, .138)
 ## Enquadramento de referência: câmera reta à frente (+Z), na altura do
 ## meio do corpo, longe o bastante para o corpo inteiro (1,595 m) entrar
 ## no quadro. É o ângulo em que a lineart alinha com a personagem.
-const CAMERA_EYE := Vector3(0., 0.98, 2.05)
-const CAMERA_LOOK := Vector3(0., 1.0, 0.)
+const CAMERA_EYE := Vector3(0.38, 1.02, 1.82)
+const CAMERA_LOOK := Vector3(0., 0.94, 0.)
 
 ## A peça, na pose de referência, repousa na âncora oral (apontada para a
 ## boca), sem inserção. É o estado de repouso do POV; o engajamento
