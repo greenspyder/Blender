@@ -38,7 +38,7 @@ const FOCUS_START := 221
 const FOCUS_END := 261
 const CYCLE_FRAMES := 40
 const CYCLE_FPS := 24.0
-const CYCLE_HZ := 0.6
+const CYCLE_HZ := 1.33
 const CYCLE_PERIOD := 1.0 / CYCLE_HZ
 
 ## Enquadramento da estacao traseira (mesmo da "rear" legada):
@@ -51,8 +51,8 @@ const LINEART_PATH := "res://assets/hibana_lineart.glb"
 ## Camera do par (Menu V2): olho e alvo em coordenadas Godot, medidos a
 ## partir da Dolly_Camera do .blend (direcao do render) e dos limites do
 ## par no palco (Hibana + masculino no quadro, com margem).
-const CAMERA_EYE := Vector3(1.485, 1.148, 1.375)
-const CAMERA_LOOK := Vector3(-0.071, 0.333, 0.162)
+const CAMERA_EYE := Vector3(0.18, 0.95, -1.15)
+const CAMERA_LOOK := Vector3(-0.02, 0.74, 0.10)
 
 
 func camera_eye() -> Vector3:
@@ -117,6 +117,8 @@ const CHANNELS := [
 		"peak_rot": Vector3(0.011000, 0.554000, 0.188000),
 		"amp_pos": Vector3(0.020554, 0.005026, 0.006967),
 		"peak_pos": Vector3(0.730951, 0.218064, 0.768156),
+		"amp_scale": Vector3(0.14, -0.16, 0.08),
+		"peak_scale": Vector3(0.5, 0.5, 0.5),
 	},
 	{
 		"bone": "DEF-upper_arm.R", "label": "DEF-upper_arm.R",
@@ -138,6 +140,8 @@ const CHANNELS := [
 		"peak_rot": Vector3(0.999000, 0.915000, 0.348000),
 		"amp_pos": Vector3(0.022535, 0.004184, 0.006051),
 		"peak_pos": Vector3(0.700045, 0.346249, 0.292378),
+		"amp_scale": Vector3(0.14, -0.16, 0.08),
+		"peak_scale": Vector3(0.5, 0.5, 0.5),
 	},
 	{
 		"bone": "DEF-shin.L", "label": "DEF-shin.L",

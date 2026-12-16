@@ -1083,6 +1083,8 @@ func _load_male() -> void:
 	_override_male_albedo()
 	if _pose_id == "titjob":
 		_add_titjob_chair()
+	if _pose_id == "ride":
+		_add_ride_desk()
 	print("[PoseStage] masculino carregado: %d ossos na base" % _male_bone_index.size())
 
 
@@ -1122,6 +1124,52 @@ func _add_titjob_chair() -> void:
 		chair.add_child(mi)
 	print("[PoseStage] cadeira do titjob adicionada")
 
+
+## Mesa/PC da ride (Lucas, 2026-12-16, video 659ee4ae): ela sentada de
+## costas para a camera sobre ele, tronco ereto de frente para a mesa
+## (+Z), monitor a esquerda e celular a direita sobre o tampo.
+## So nesta pose; nao toca corpos/engajamento.
+func _add_ride_desk() -> void:
+	var desk := Node3D.new()
+	desk.name = "RideDesk"
+	add_child(desk)
+	var wood := StandardMaterial3D.new()
+	wood.albedo_color = Color(0.16, 0.20, 0.30)
+	wood.roughness = 0.85
+	var top_mat := StandardMaterial3D.new()
+	top_mat.albedo_color = Color(0.85, 0.72, 0.52)
+	top_mat.roughness = 0.8
+	var screen := StandardMaterial3D.new()
+	screen.albedo_color = Color(0.75, 0.88, 0.95)
+	screen.emission_enabled = true
+	screen.emission = Color(0.65, 0.82, 0.92)
+	screen.emission_energy_multiplier = 1.2
+	var dark := StandardMaterial3D.new()
+	dark.albedo_color = Color(0.05, 0.06, 0.09)
+	dark.roughness = 0.6
+	var parts := [
+		[Vector3(0.10, 0.78, 0.52), Vector3(1.60, 0.05, 0.55), top_mat], # tampo
+		[Vector3(0.82, 0.39, 0.52), Vector3(0.06, 0.78, 0.50), wood], # lateral L
+		[Vector3(-0.62, 0.39, 0.52), Vector3(0.06, 0.78, 0.50), wood], # lateral R
+		[Vector3(0.10, 0.60, 0.76), Vector3(1.44, 0.32, 0.04), wood], # fundo
+		[Vector3(0.45, 1.06, 0.68), Vector3(0.62, 0.40, 0.04), dark], # monitor
+		[Vector3(0.45, 1.06, 0.655), Vector3(0.56, 0.34, 0.01), screen], # tela
+		[Vector3(0.45, 0.83, 0.68), Vector3(0.08, 0.12, 0.04), dark], # pe monitor
+		[Vector3(0.38, 0.815, 0.42), Vector3(0.42, 0.02, 0.15), dark], # teclado
+		[Vector3(-0.48, 0.92, 0.64), Vector3(0.09, 0.19, 0.02), screen], # celular
+		[Vector3(0.45, 1.14, 0.648), Vector3(0.48, 0.03, 0.01), dark], # barra tela
+		[Vector3(0.45, 1.06, 0.648), Vector3(0.48, 0.03, 0.01), dark], # barra tela
+		[Vector3(0.45, 0.98, 0.648), Vector3(0.48, 0.03, 0.01), dark], # barra tela
+	]
+	for part in parts:
+		var mi := MeshInstance3D.new()
+		var box := BoxMesh.new()
+		box.size = part[1]
+		box.material = part[2]
+		mi.mesh = box
+		mi.position = part[0]
+		desk.add_child(mi)
+	print("[PoseStage] mesa/PC da ride adicionados")
 
 ## Override de albedo na pele e na roupa do masculino (M-BODY-2/M-BODY-3).
 ## Mesmo padrão do D-N4 dela: o material importado é duplicado por
