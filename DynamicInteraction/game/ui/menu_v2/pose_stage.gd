@@ -2765,7 +2765,12 @@ func _spin_bone(bi: int, world_axis: Vector3, ang: float) -> void:
 
 
 func _aim_bone(bone_name: String, child_name: String, target: Vector3, gain: float) -> void:
-	var skel := _male_skeleton
+	_aim_bone_skel(_male_skeleton, bone_name, child_name, target, gain)
+
+
+func _aim_bone_skel(skel: Skeleton3D, bone_name: String, child_name: String, target: Vector3, gain: float) -> void:
+	if skel == null:
+		return
 	var bi := skel.find_bone(bone_name)
 	var ci := skel.find_bone(child_name)
 	if bi < 0 or ci < 0:
@@ -3689,8 +3694,33 @@ func _base_of(bone_name: String) -> Dictionary:
 	return {"rot": Quaternion.IDENTITY, "pos": Vector3.ZERO}
 
 
+
+## Opening: maos dela agarrando as bandas (Lucas insatisfeito:
+## flutuavam ao lado/top shelf). IK CCD no esqueleto dela mirando o
+## punho na coroa externa-inferior de cada banda; ao abrir o alvo
+## parte lateral com a banda. Dedos/curl vem do sample da pose.
+func _seat_opening_hands() -> void:
+	if _skeleton == null or _pose == null:
+		return
+	var amt := 0.0
+	if _pose.has_method("opening_amount"):
+		amt = clampf(float(_pose.opening_amount(_time)), 0.0, 1.0)
+	for side in ["L", "R"]:
+		var ass_w := _bone_world(_skeleton, "DEF-ass." + side)
+		if ass_w == Vector3.ZERO:
+			continue
+		var sx := 1.0 if ass_w.x >= 0.0 else -1.0
+		var target := Vector3(sx * (0.175 + 0.028 * amt), 0.995 - 0.012 * amt, -0.118 - 0.018 * amt)
+		for _step in 8:
+			_aim_bone_skel(_skeleton, "DEF-upper_arm." + side, "DEF-forearm." + side, target, 0.55)
+			_aim_bone_skel(_skeleton, "DEF-forearm." + side, "DEF-hand." + side, target, 0.7)
+	_skeleton.force_update_all_bone_transforms()
+
+
 func _drive_motion() -> void:
 	_drive_motion_inner()
+	if _pose_id == "opening":
+		_seat_opening_hands()
 	_update_pair_follow()
 	_update_dyn_aim()
 	_glue_org_face_chain()

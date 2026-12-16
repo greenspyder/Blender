@@ -105,24 +105,24 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 			# opening: longo e estreito, do anus ao topo das coroas.
 			var sulco_y := smoothstep(0.84, 0.92, v.y) * (1.0 - smoothstep(1.08, 1.15, v.y))
 			if extra > 0.0:
-				sulco_y = smoothstep(0.855, 0.895, v.y) * (1.0 - smoothstep(1.06, 1.13, v.y))
-			d.z += (0.010 + 0.034 * extra) * _gauss(v.x, 0.0, 0.026 - 0.006 * extra) \
+				sulco_y = smoothstep(0.885, 0.925, v.y) * (1.0 - smoothstep(1.03, 1.10, v.y))
+			d.z += (0.010 + 0.020 * extra) * _gauss(v.x, 0.0, 0.026 - 0.006 * extra) \
 				* smoothstep(0.90 - 0.06 * extra, 0.97 - 0.05 * extra, v.y) * (1.0 - smoothstep(1.08, 1.15, v.y))
 			# Paredes abrem lateral (bandas partem, nunca afundam)
-			d.x += sx * (0.009 + 0.026 * extra) * _gauss(ax, 0.058, 0.036 + 0.010 * extra) * yband
+			d.x += sx * (0.009 + 0.014 * extra) * _gauss(ax, 0.058, 0.036 + 0.010 * extra) * yband
 			# Coroas: volume posterior, massa de cima pendendo p/ baixo
 			var coroa := _gauss(ax, 0.105 + 0.012 * extra, 0.055 + 0.020 * extra) * _gauss(v.y, 0.96 - 0.035 * extra, 0.085 + 0.025 * extra)
-			d.z -= (0.010 + 0.038 * extra) * coroa
+			d.z -= (0.010 + 0.020 * extra) * coroa
 			d.x += sx * 0.018 * extra * coroa
 			d.y -= 0.018 * extra * coroa
 			if extra > 0.0:
 				# Domo esferico: centro protrude, borda recolhe —
 				# duas esferas separadas pelo sulco (ref 81).
-				d.z -= 0.034 * esfera_prof
+				d.z -= 0.010 * esfera_prof
 				d.x += sx * 0.010 * esfera_prof * ((ax - 0.105) / 0.095)
 				# Fundo da esfera pende e arredonda (sem plano reto)
-				d.y -= 0.034 * esfera_prof * maxf(0.0, (0.935 - v.y) / 0.105)
-				d.z -= 0.018 * esfera_prof * maxf(0.0, (0.935 - v.y) / 0.105)
+				d.y -= 0.020 * esfera_prof * maxf(0.0, (0.935 - v.y) / 0.105)
+				d.z -= 0.010 * esfera_prof * maxf(0.0, (0.935 - v.y) / 0.105)
 			d.y -= (0.007 + 0.010 * extra) * _gauss(ax, 0.14, 0.065) * _gauss(v.y, 0.93, 0.09)
 			# Topo: prateleira plana arredonda caindo p/ os lados
 			d.y -= 0.022 * extra * _gauss(ax, 0.125, 0.07) * _gauss(v.y, 1.065, 0.05)
@@ -141,20 +141,20 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 			# Sino baixo afunila: quadril nao funde com a coxa
 			var sino := smoothstep(0.175, 0.255, ax) \
 				* (1.0 - smoothstep(0.87, 0.97, v.y)) * smoothstep(0.75, 0.83, v.y)
-			d.x -= sx * (0.016 + 0.038 * extra) * sino
+			d.x -= sx * (0.016 + 0.016 * extra) * sino
 			d *= env
 			if extra > 0.0:
 				# Silhueta fora do envelope post (ele zera nas laterais,
 				# onde mora o sino): afunila sino, arredonda canto
 				# superior, bojo lateral da banda e fundo curvo.
-				d.x -= sx * 0.040 * smoothstep(0.14, 0.28, ax) \
+				d.x -= sx * 0.018 * smoothstep(0.14, 0.28, ax) \
 					* (1.0 - smoothstep(0.86, 1.02, v.y)) \
 					* smoothstep(0.74, 0.84, v.y)
 				d.y -= 0.034 * _gauss(ax, 0.17, 0.07) * _gauss(v.y, 1.05, 0.07)
-				d.x -= sx * 0.052 * _gauss(ax, 0.19, 0.06) * _gauss(v.y, 1.02, 0.09)
+				d.x -= sx * 0.024 * _gauss(ax, 0.19, 0.06) * _gauss(v.y, 1.02, 0.09)
 				d.x += sx * 0.016 * _gauss(ax, 0.16, 0.05) * _gauss(v.y, 0.93, 0.07)
 				d.y += 0.014 * _gauss(ax, 0.11, 0.07) * _gauss(v.y, 0.815, 0.035)
-				d.x -= sx * 0.040 * smoothstep(0.13, 0.24, ax) * _gauss(v.y, 1.09, 0.055)
+				d.x -= sx * 0.020 * smoothstep(0.13, 0.24, ax) * _gauss(v.y, 1.09, 0.055)
 				d.z += 0.010 * _gauss(ax, 0.12, 0.06) * _gauss(v.y, 0.80, 0.03)
 			if d.length() > 0.0004:
 				verts[i] = v + d
@@ -170,13 +170,13 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 				if extra > 0.0:
 					# Normais esfericas por banda: radial do centro
 					# da esfera, gradiente redondo na luz do jogo.
-					nn.x += sx * 1.55 * esfera_prof * ((ax - 0.105) / 0.095 + 0.55)
-					nn.y += 1.35 * esfera_prof * ((v.y - 0.935) / 0.105)
+					nn.x += sx * 0.95 * esfera_prof * ((ax - 0.105) / 0.095 + 0.55)
+					nn.y += 0.85 * esfera_prof * ((v.y - 0.935) / 0.105)
 					nn.z -= 0.55 * esfera_prof
 				norms[i] = nn.normalized()
 			# AO da fenda (fundo do sulco + dobra), nao da pele
 			if has_col:
-				var ao := 1.0 - (0.30 + 0.34 * extra) * _gauss(v.x, 0.0, 0.036 - 0.010 * extra) * sulco_y * dose \
+				var ao := 1.0 - (0.30 + 0.18 * extra) * _gauss(v.x, 0.0, 0.036 - 0.010 * extra) * sulco_y * dose \
 					- (0.18 + 0.02 * extra) * dobra * dose
 				var c := cols[i]
 				cols[i] = Color(c.r * ao, c.g * ao, c.b * ao, c.a)
