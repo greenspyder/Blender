@@ -37,6 +37,13 @@ A câmera mira o volume dos dedos (não o osso) e vem de fora do corpo. A barra 
 
 Diferença de pixel antes/depois, mesma câmera: ass 9,6%, amazon 7,1%, boner 11,7%, cum 15,2%, titjob 14,1%, ride 3,6%. Ride é o menor de propósito (giro 0,35 rad, sem aperto). Ass/boner/cum/titjob leem mão fechada contra dedos abertos. Amazon fecha, com a mão ainda sobre a cintura dela.
 
+O sample do ciclo regrava o dict e apagava o giro. `_reapply_male_hands` recoloca o osso e o curl depois do sample, senão a mão abre no quadro seguinte.
+
+## Pé — não fechado
+
+Osso do pé a 45 mm do volume, dedo do pé a 58 mm. Sentei e o repouso fechou em 0,0003 mm, mas na amazon agachada a sola continuou a −32 mm e depois −45 mm com o osso em +9 a +18 mm. O quadro não mostrou os dedos do pé. O GLB do pé não entrou. O plantio antigo só descia e, quando o osso já estava abaixo de zero, desistia.
+
+
 
 Pés, clipping exato, lateral da glande e eixo da ass não fecharam nesta gravação.
 

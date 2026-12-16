@@ -1413,11 +1413,16 @@ func _plant_foot_limited(side: String) -> void:
 	var foot := skel.find_bone("DEF-foot." + side)
 	if shin < 0 or foot < 0:
 		return
-	var pel_before := _bone_world(skel, "DEF-spine")
 	var y0 := _bone_world(skel, "DEF-foot." + side).y
-	if y0 <= 0.03:
-		return
+	var pel_before := _bone_world(skel, "DEF-spine")
 	var saved: Quaternion = skel.get_bone_pose_rotation(shin)
+	if y0 < -0.005:
+		_raise_foot(side, shin, saved, pel_before)
+		_level_toe(side)
+		return
+	if y0 <= 0.03:
+		_level_toe(side)
+		return
 	var knee := _bone_world(skel, "DEF-shin." + side)
 	var foot_p := _bone_world(skel, "DEF-foot." + side)
 	var axis := (foot_p - knee).cross(Vector3(0, -1, 0))
@@ -1457,6 +1462,71 @@ func _plant_foot_limited(side: String) -> void:
 		skel.force_update_all_bone_transforms()
 		return
 	print("[PoseStage] pe amazon ", side, " y ", y0, " -> ", _bone_world(skel, "DEF-foot." + side).y)
+
+
+func _raise_foot(side: String, shin: int, saved: Quaternion, pel_before: Vector3) -> void:
+	var skel := _male_skeleton
+	var knee := _bone_world(skel, "DEF-shin." + side)
+	var foot_p := _bone_world(skel, "DEF-foot." + side)
+	var axis := (foot_p - knee).cross(Vector3(0, 1, 0))
+	if axis.length() < 0.0001:
+		return
+	axis = axis.normalized()
+	var y0 := foot_p.y
+	_spin_bone(shin, axis, 0.05)
+	var sign := 1.0
+	if _bone_world(skel, "DEF-foot." + side).y <= y0:
+		skel.set_bone_pose_rotation(shin, saved)
+		skel.force_update_all_bone_transforms()
+		sign = -1.0
+	var guard := y0
+	for _step in 12:
+		var y_now := _bone_world(skel, "DEF-foot." + side).y
+		if y_now >= 0.01:
+			break
+		_spin_bone(shin, axis, sign * 0.05)
+		var y_next := _bone_world(skel, "DEF-foot." + side).y
+		if y_next < guard - 0.002:
+			skel.set_bone_pose_rotation(shin, saved)
+			skel.force_update_all_bone_transforms()
+			print("[PoseStage] pe amazon ", side, " nao sobe, y ", y_now)
+			return
+		guard = y_next
+	if pel_before.distance_to(_bone_world(skel, "DEF-spine")) > 0.002:
+		skel.set_bone_pose_rotation(shin, saved)
+		skel.force_update_all_bone_transforms()
+		return
+	print("[PoseStage] pe amazon ", side, " sobe ", y0, " -> ", _bone_world(skel, "DEF-foot." + side).y)
+
+
+func _level_toe(side: String) -> void:
+	var skel := _male_skeleton
+	var foot := skel.find_bone("DEF-foot." + side)
+	var toe := skel.find_bone("DEF-toe." + side)
+	if foot < 0 or toe < 0:
+		return
+	var saved: Quaternion = skel.get_bone_pose_rotation(foot)
+	var foot_p := _bone_world(skel, "DEF-foot." + side)
+	var toe_p := _bone_world(skel, "DEF-toe." + side)
+	var axis := (toe_p - foot_p).cross(Vector3(0, 1, 0))
+	if axis.length() < 0.0001:
+		return
+	axis = axis.normalized()
+	for _step in 8:
+		toe_p = _bone_world(skel, "DEF-toe." + side)
+		foot_p = _bone_world(skel, "DEF-foot." + side)
+		if toe_p.y >= foot_p.y - 0.012:
+			break
+		var before := toe_p.y
+		_spin_bone(foot, axis, 0.08)
+		if _bone_world(skel, "DEF-toe." + side).y <= before:
+			skel.set_bone_pose_rotation(foot, saved)
+			skel.force_update_all_bone_transforms()
+			_spin_bone(foot, axis, -0.08)
+			if _bone_world(skel, "DEF-toe." + side).y <= before:
+				skel.set_bone_pose_rotation(foot, saved)
+				skel.force_update_all_bone_transforms()
+				return
 
 
 func _spin_bone(bi: int, world_axis: Vector3, ang: float) -> void:
@@ -2267,6 +2337,27 @@ func _drive_motion() -> void:
 	_update_dyn_aim()
 	_glue_org_face_chain()
 	_update_blow_aim()
+	_reapply_male_hands()
+
+
+func _reapply_male_hands() -> void:
+	# O sample do ciclo regrava a pose do dict, inclusive a translacao
+	# velha dos dedos e do pe. Sem isto o giro e o apoio somem no quadro.
+	if _male_skeleton == null:
+		return
+	_snap_finger_to_rest()
+	var male_curl := {"01": 1.05, "02": 1.15, "03": 0.95}
+	if _pose_id == "ride" or _pose_id == "titjob":
+		male_curl = {"01": 0.35, "02": 0.40, "03": 0.28}
+	var curl_mul := 1.0
+	if has_meta("male_curl_mul"):
+		curl_mul = float(get_meta("male_curl_mul"))
+	for seg in male_curl.keys():
+		male_curl[seg] = float(male_curl[seg]) * curl_mul
+	_curl_fingers(_male_skeleton, male_curl)
+	if _pose_id == "amazon":
+		_plant_foot_limited("L")
+		_plant_foot_limited("R")
 
 
 ## Follow lateral (frente 6): entrada do canal agora vs t=0, so a
