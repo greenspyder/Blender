@@ -1,0 +1,134 @@
+class_name ButtockSulco
+extends RefCounted
+## Menu V2 — sulco/nadegas legiveis na luz do jogo (frente 5,
+## 2026-12-16). Diagnostico medido no GLB: o sulco geometrico ja
+## existe (fundo 54-62 mm a frente das coroas em repouso), mas as
+## normais gravadas da parede/coroa apontam todas para tras
+## (0,-0,25,-0,9) — sem gradiente lateral a luz do jogo lava a
+## divisao e le massa unica/sino fundido com a coxa.
+## Campo analitico de repouso (molde buttock_boner_forma), pele +
+## vestido, sem tocar osso/pose/peca/patch/canal:
+## - normais das paredes giram para fora (gradiente do sulco);
+## - AO suave so no fundo do sulco e na dobra inferior (oclusao da
+##   fenda, nao escurecer a pele — regra vigente);
+## - sulco aprofunda um pouco acima do anus, paredes abrem lateral,
+##   coroas ganham volume posterior (massa de cima pendendo);
+## - dobra inferior pinca (linha nadega x coxa) e o sino baixo
+##   afunila, quebrando a fusao quadril-coxa de base/amazon/titjob.
+## Centro baixo (|x|<4 cm, y<0,96) intocado: patch/anus/vagina e o
+## engajamento solver medido na pele nao se movem.
+
+const FIELD_ROLES := ["body_011", "dress_001"]
+const DOSE := {
+	"base": 1.0, "titjob": 1.0, "opening": 1.0, "amazon": 0.9,
+	"ass": 0.7, "blow": 0.7, "cum": 0.7, "ride": 0.65, "boner": 0.65,
+}
+
+static func _gauss(v: float, c: float, s: float) -> float:
+	var t := (v - c) / s
+	return exp(-0.5 * t * t)
+
+static func apply_to_model(model: Node3D, pose_id: String) -> int:
+	if model == null:
+		return 0
+	if model.has_meta("buttock_sulco_applied"):
+		return 0
+	model.set_meta("buttock_sulco_applied", true)
+	var dose: float = DOSE.get(pose_id, 0.8)
+	var moved := 0
+	for node in model.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if mi == null or mi.mesh == null:
+			continue
+		var hit := false
+		for role in FIELD_ROLES:
+			if String(mi.name).contains(role):
+				hit = true
+		if not hit:
+			continue
+		moved += _field_mesh(mi, dose)
+	print("[ButtockSulco] %s dose %.2f: %d vertices" % [pose_id, dose, moved])
+	return moved
+
+static func _field_mesh(mi: MeshInstance3D, dose: float) -> int:
+	var mesh := mi.mesh as ArrayMesh
+	if mesh == null:
+		return 0
+	var new_mesh := ArrayMesh.new()
+	# Sem isto o morph "opening" (RELATIVE/delta) vira NORMALIZED
+	# (absoluto) e a malha dobra de posicao ao abrir.
+	new_mesh.blend_shape_mode = mesh.blend_shape_mode
+	for b in mesh.get_blend_shape_count():
+		new_mesh.add_blend_shape(mesh.get_blend_shape_name(b))
+	var moved := 0
+	for s in mesh.get_surface_count():
+		var arrays: Array = mesh.surface_get_arrays(s)
+		if arrays.is_empty():
+			continue
+		var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var norms: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+		var cols := PackedColorArray()
+		if arrays[Mesh.ARRAY_COLOR] != null:
+			cols = arrays[Mesh.ARRAY_COLOR]
+		var has_col := cols.size() == verts.size()
+		for i in verts.size():
+			var v := verts[i]
+			var ax := absf(v.x)
+			if ax > 0.28 or v.y < 0.74 or v.y > 1.16 or v.z > -0.02:
+				continue
+			var sx := signf(v.x) if ax > 0.001 else 0.0
+			var yband := smoothstep(0.80, 0.90, v.y) * (1.0 - smoothstep(1.08, 1.16, v.y))
+			var post := clampf((-v.z - 0.02) / 0.09, 0.0, 1.0)
+			var env := yband * post * dose
+			if env < 0.01:
+				continue
+			var d := Vector3.ZERO
+			# Sulco: aprofunda so acima do anus (centro baixo intocado)
+			var sulco_y := smoothstep(0.90, 0.97, v.y) * (1.0 - smoothstep(1.08, 1.15, v.y))
+			d.z += 0.010 * _gauss(v.x, 0.0, 0.026) \
+				* smoothstep(0.96, 1.01, v.y) * (1.0 - smoothstep(1.08, 1.15, v.y))
+			# Paredes abrem lateral (bandas partem, nunca afundam)
+			d.x += sx * 0.009 * _gauss(ax, 0.058, 0.036) * yband
+			# Coroas: volume posterior, massa de cima pendendo p/ baixo
+			var coroa := _gauss(ax, 0.105, 0.055) * _gauss(v.y, 0.96, 0.085)
+			d.z -= 0.010 * coroa
+			d.y -= 0.007 * _gauss(ax, 0.14, 0.065) * _gauss(v.y, 0.93, 0.09)
+			# Dobra inferior: pinca a linha nadega x coxa
+			var dobra := _gauss(v.y, 0.812, 0.026) * _gauss(ax, 0.135, 0.075)
+			d.z += 0.013 * dobra
+			d.y += 0.004 * dobra
+			# Sino baixo afunila: quadril nao funde com a coxa
+			var sino := smoothstep(0.175, 0.255, ax) \
+				* (1.0 - smoothstep(0.87, 0.97, v.y)) * smoothstep(0.75, 0.83, v.y)
+			d.x -= sx * 0.016 * sino
+			d *= env
+			if d.length() > 0.0004:
+				verts[i] = v + d
+				moved += 1
+			# Normais: parede gira p/ fora (gradiente), coroa p/ tras,
+			# dobra p/ baixo. E o conserto principal do sulco lavado.
+			if i < norms.size():
+				var nn := norms[i]
+				nn.x += sx * 0.62 * _gauss(ax, 0.045, 0.038) * yband * dose
+				nn.z -= 0.30 * coroa * dose
+				nn.y -= 0.45 * dobra * dose
+				nn.y += 0.18 * _gauss(ax, 0.10, 0.06) * _gauss(v.y, 1.05, 0.06) * dose
+				norms[i] = nn.normalized()
+			# AO da fenda (fundo do sulco + dobra), nao da pele
+			if has_col:
+				var ao := 1.0 - 0.30 * _gauss(v.x, 0.0, 0.036) * sulco_y * dose \
+					- 0.18 * dobra * dose
+				var c := cols[i]
+				cols[i] = Color(c.r * ao, c.g * ao, c.b * ao, c.a)
+		arrays[Mesh.ARRAY_VERTEX] = verts
+		arrays[Mesh.ARRAY_NORMAL] = norms
+		if has_col:
+			arrays[Mesh.ARRAY_COLOR] = cols
+		new_mesh.add_surface_from_arrays(mesh.surface_get_primitive_type(s), arrays, mesh.surface_get_blend_shape_arrays(s))
+		var ns := new_mesh.get_surface_count() - 1
+		new_mesh.surface_set_material(ns, mesh.surface_get_material(s))
+		var nm := mesh.surface_get_name(s)
+		if nm != "":
+			new_mesh.surface_set_name(ns, nm)
+	mi.mesh = new_mesh
+	return moved

@@ -45,6 +45,7 @@ const FluidRendererScript := preload("res://ui/menu_v2/fluid_renderer.gd")
 const ButtockRoundnessScript := preload("res://ui/menu_v2/buttock_roundness.gd")
 const ButtockFlexionScript := preload("res://ui/menu_v2/buttock_flexion.gd")
 const ButtockBonerFormaScript := preload("res://ui/menu_v2/buttock_boner_forma.gd")
+const ButtockSulcoScript := preload("res://ui/menu_v2/buttock_sulco.gd")
 const InternalAnatomy := preload("res://ui/menu_v2/internal_anatomy.gd")
 const Controles02 := preload("res://ui/menu_v2/controles_02.gd")
 const PROFILE_PATH := "res://rig/hibana.tres"
@@ -355,8 +356,13 @@ const AMBIENT_ENERGY := 1.15
 ## Contornos restantes (Lucas, mesma noite): faixa da prim1 estendida
 ## + pesos copiados da prim0 (senao separava posada) e rim 0.4 -> 0.15
 ## (docs/phase-2-2/malha-limpa/contornos-brancos/).
-const RIM_LIGHT_ENERGY := 0.15
-const RIM_LIGHT_ROTATION := Vector3(-60.0, 180.0, 0.0)
+## Frente 5 (2026-12-16): com as normais das paredes do sulco
+## giradas p/ fora (buttock_sulco.gd) + AO da fenda, o rim traseiro
+## volta a modelar sem o clip branco da franja prim1: energia 0,15
+## lavava o sulco (diff p99 1,7 nivel no posterior). Angulo rasante
+## lateral (155) p/ uma parede acender e a outra sombrear.
+const RIM_LIGHT_ENERGY := 0.55
+const RIM_LIGHT_ROTATION := Vector3(-38.0, 155.0, 0.0)
 ## Parceiro masculino (segundo modelo, mesmo palco): só quando a pose
 ## declara male_base_pose(). O modelo fica na identidade — o deslocamento
 ## relativo à Hibana está nos locais dos ossos do MALE_BASE_POSE.
@@ -607,6 +613,10 @@ func _setup(pose_id: String, script_path: String) -> void:
 	# LIMPA-OFF malha limpa v2 integrada (2026-12-15): ButtockFlexionScript.apply_to_model(_model, _skeleton, _pose_id) # buttock_flexion.gd
 	# Forma da boner igual a ride no posterior (Lucas 2026-12-16): so forma.
 	ButtockBonerFormaScript.apply_to_model(_model, _pose_id)
+	# Sulco legivel na luz do jogo (frente 5): normais das paredes
+	# giram p/ fora + AO da fenda + dobra inferior/sino. Centro
+	# baixo intocado (patch/engajamento nao se movem).
+	ButtockSulcoScript.apply_to_model(_model, _pose_id)
 	# Guarda-roupa V30 (D-N7): calcinha no lugar do vestido, com o
 	# estado por pose (cobrindo no ato 1, afastada nos atos 2/4/3/5).
 	_apply_wardrobe_v30()
