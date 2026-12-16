@@ -232,8 +232,12 @@ const PIECE_ALBEDO_SCALE := Vector3(0.70, 0.46, 0.36)
 ## follow-up de re-calibração do §6 da auditoria masculina. As escalas
 ## abaixo são as do HEAD 110d5eb, intocadas; o tom escuro dele NÃO é
 ## defeito e não se mede contra o tom novo dela.
-const MALE_SKIN_ALBEDO_SCALE := Vector3(0.65, 0.43, 0.34)
-const MALE_SKIN_SHADOW_ALBEDO_SCALE := Vector3(0.80, 0.68, 0.62)
+## Frente B (2026-12-15): pele dele mais escura (braco claro/fino lia
+## desconectado do tronco) — linear final ~(0,35/0,19/0,11). Roupa dele
+## removida em 92446eb fica removida; sem escala de tronco-vestuario.
+const MALE_SKIN_ALBEDO_SCALE := Vector3(0.40, 0.26, 0.20)
+const MALE_SKIN_SHADOW_ALBEDO_SCALE := Vector3(0.40, 0.33, 0.28)
+const MALE_NAILS_ALBEDO_SCALE := Vector3(0.42, 0.34, 0.34)
 const MALE_CLOTHES_DARK_SCALE := Vector3(0.055, 0.05, 0.055)
 const MALE_PANTS_DARK_SCALE := Vector3(0.11, 0.11, 0.11)
 ## Barra ciano da bermuda (masculino aa270fe, 2026-12-15): o override
@@ -263,7 +267,8 @@ const FINGER_CURL := {"01": 0.30, "02": 0.45, "03": 0.30}
 ## (~25–35° no total), polegar acompanhando. Para ele, o enrolamento
 ## adicional é zero — o dict/repouso (totais ~27–37°) já é a mão
 ## relaxada. Dela não muda (FINGER_CURL intacto).
-const MALE_FINGER_CURL := {"01": 0.0, "02": 0.0, "03": 0.0}
+## Frente B: maos no alvo — curl de agarre fecha dedos sobre o alvo.
+const MALE_FINGER_CURL := {"01": 0.18, "02": 0.25, "03": 0.18}
 ## Reequilíbrio da luz (V-VAL-22): chave frontal 1,2 -> 0,5, ambiente
 ## 0,7 -> 1,15 — frente menos estourada, traseira menos escura; o V30 é
 ## cel chapado, quase sem contraste frente/trás. Medido: frente #C4987E
@@ -436,7 +441,6 @@ func _setup(pose_id: String, script_path: String) -> void:
 	# cadeia (shear 0,42 no DEF-spine.002); o blendshape local move so os
 	# verts da banda das nadegas (1035 entradas por posicao) e nao toca
 	# nenhum osso. So na amazon.
-	# LIMPA-OFF malha limpa v2 integrada (2026-12-15): _apply_amazon_buttock_fix() # buttock_corrective_<pose>.json + amazon_buttock_corrective.json
 	# LIMPA-OFF malha limpa v2 integrada (2026-12-15): _apply_buttock_clothes_fix() # buttock_corrective_<pose>_clothes.json
 	# Cabelo da frente (D-N5, rota b2): corretivo por pose em espaco de
 	# repouso (hair_front_corrective_<pose>.json). Mesma ideia da cauda
@@ -445,7 +449,8 @@ func _setup(pose_id: String, script_path: String) -> void:
 	# lamina tem duas camadas — o cabelo lilas e a pele da coroa,
 	# esticadas pelas mesmas escalas da cabeca; o corretivo remove so
 	# a componente de estiramento (.005/.006), o rosto fica ~intacto.
-	# LIMPA-OFF malha limpa v2 integrada (2026-12-15): _apply_hair_front_fix() # hair_front_corrective_<pose>.json
+	## Frente B: corretivos regenerados p/ malha limpa — religado.
+	_apply_hair_front_fix()
 	# Peito centro/underbust (F1e): corretivo por pose desenhado em
 	# espaco posado (suavizacao Taubin sobre a superficie posada) e
 	# convertido para delta de repouso via J^-1 do skinning da pose
@@ -1056,6 +1061,21 @@ func _load_male() -> void:
 			hidden_male_head += 1
 	print("[PoseStage] cabeca do masculino escondida: %d malhas" % hidden_male_head)
 	_curl_fingers(_male_skeleton, MALE_FINGER_CURL)
+	# Frente B: braco mais grosso (escala perpendicular; comprimento e
+	# cotovelo/mao intactos); dedos mais curtos/grossos.
+	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
+		for seg in ["01", "02", "03"]:
+			for side in ["L", "R"]:
+				var fidx := _male_skeleton.find_bone("DEF-%s.%s.%s" % [finger, seg, side])
+				if fidx >= 0:
+					var fs := _male_skeleton.get_bone_pose_scale(fidx)
+					_male_skeleton.set_bone_pose_scale(fidx, Vector3(fs.x * 1.18, fs.y * 0.86, fs.z * 1.18))
+	for arm_bone in ["DEF-upper_arm.L", "DEF-upper_arm.R", "DEF-hand.L", "DEF-hand.R"]:
+		var thick := 1.26 if arm_bone.contains("upper_arm") else 0.79
+		var arm_idx := _male_skeleton.find_bone(arm_bone)
+		if arm_idx >= 0:
+			var cur_scale := _male_skeleton.get_bone_pose_scale(arm_idx)
+			_male_skeleton.set_bone_pose_scale(arm_idx, Vector3(cur_scale.x * thick, cur_scale.y, cur_scale.z * thick))
 	_hide_male_clothes()
 	_override_male_albedo()
 	print("[PoseStage] masculino carregado: %d ossos na base" % _male_bone_index.size())
@@ -1106,6 +1126,9 @@ func _override_male_albedo() -> void:
 			elif nm == "clothes.019":
 				scale = MALE_CLOTHES_TRIM_SCALE
 				n_cloth += 1
+			elif nm == "nails.001":
+				scale = MALE_NAILS_ALBEDO_SCALE
+				n_skin += 1
 			if scale == Vector3.ZERO:
 				continue
 			var dup := mat.duplicate() as StandardMaterial3D
