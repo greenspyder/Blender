@@ -613,6 +613,14 @@ func _setup(pose_id: String, script_path: String) -> void:
 	## franja na testa, topo recolhido na touca; blow/cum abertura
 	## lateral + franja levantada). Base/titjob/opening ganharam arquivo
 	## (delta so da curvatura, glue do rosto intacto).
+	## Blow rosto (2026-12-16): o corretivo antigo aplicava alvo rigido
+	## + gravidade 0,6x78deg a TODOS os verts, inclusive o couro
+	## (head_002 surf4): centroide do couro +87mm, calota descolada do
+	## rosto com buraco no topo (Lucas). Regenerado: couro SEM delta
+	## (skinning original + glue ORG, divergencia DEF x ORG 0,0mm nas
+	## fases), cabelo com curvatura + queda so nas pontas (peso por
+	## altura, topo/franja presos). Cum tem o mesmo defeito (+71mm),
+	## ainda nao regenerado.
 	_apply_hair_front_fix()
 	# Peito centro/underbust (F1e): corretivo por pose desenhado em
 	# espaco posado (suavizacao Taubin sobre a superficie posada) e
