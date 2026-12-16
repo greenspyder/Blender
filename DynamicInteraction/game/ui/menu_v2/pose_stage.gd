@@ -426,6 +426,17 @@ var _piece_track_offset := Vector3.ZERO
 ## girar o corpo dele). Identidade/zero fora das poses com canal.
 var _aim_corr := Transform3D.IDENTITY
 var _aim_male_delta := Vector3.ZERO
+## Mira dinamica do blow (Lucas 2026-12-16): base/glans/eixo crus (sem
+## correcao) medidos no solve estatico t=0 + entrada/eixo do canal na
+## fase de referencia. A cabeca dela gira o eixo da garganta ate ~25
+## graus e translada ~24 mm no ciclo (medido); a peca parada lia 39 mm
+## lateral no meio do ciclo. _update_blow_aim() re-mira a cada frame a
+## partir dos crus, preservando a variacao de profundidade do vaivem.
+var _aim_raw_base := Vector3.ZERO
+var _aim_raw_glans := Vector3.ZERO
+var _aim_raw_axis := Vector3.ZERO
+var _aim_entry0 := Vector3.ZERO
+var _aim_axis0 := Vector3.ZERO
 var _male_shift := Vector3.ZERO
 var _gag_cooldown := 0.0
 ## Tubo do canal medido na pele posada (frente 4): a ancora do
@@ -1878,25 +1889,59 @@ func _solve_pair_aim() -> void:
 	var shaft := glans - base_w
 	if shaft.length() < 0.03:
 		return
-	var axis := shaft.normalized()
+	# Crus guardados p/ a mira dinamica do blow re-mirar por frame.
+	_aim_raw_base = base_w
+	_aim_raw_glans = glans
+	_aim_raw_axis = shaft.normalized()
+	_aim_entry0 = entry
+	_aim_axis0 = caxis
+	_apply_aim(entry, caxis, float(AIM_GLANDE_DEPTH[_pose_id]))
+	print("[PoseStage] aim %s: canal %s entrada_pele %s eixo %s glande %s -> %s delta_masc %s ang %.1f deg" % [
+		_pose_id, canal, str(entry), str(caxis), str(glans), str(_piece_tip_w),
+		str(_aim_male_delta), rad_to_deg(_aim_raw_axis.angle_to(caxis))])
+
+
+## Aplica a correcao de aim p/ entrada/eixo dados, a partir da base e
+## da glande CRUS (sem correcao) do solve estatico: gira a peca sobre
+## a base ate o eixo do canal e poe a glande em entry + eixo*depth.
+## O masculino translada o mesmo delta da base (apoio intacto).
+func _apply_aim(entry: Vector3, caxis: Vector3, depth_m: float) -> void:
+	var axis := _aim_raw_axis
 	var frac := float(AIM_ROT_FRAC.get(_pose_id, 1.0))
 	var q := Quaternion.IDENTITY.slerp(Quaternion(axis, caxis), frac)
 	var rot := Basis(q)
-	var target: Vector3 = entry + caxis * float(AIM_GLANDE_DEPTH[_pose_id])
-	var t := target - rot * glans
+	var target: Vector3 = entry + caxis * depth_m
+	var t := target - rot * _aim_raw_glans
 	_aim_corr = Transform3D(rot, t)
-	_aim_male_delta = (rot * base_w + t) - base_w
+	_aim_male_delta = (rot * _aim_raw_base + t) - _aim_raw_base
 	# Eixo/pontas de referencia passam a ser os corrigidos (controle em
 	# linha reta ao longo do eixo do canal; canal/friccao medem a
 	# glande de verdade, nao o meio da haste).
 	_piece_axis_mount = axis
 	_piece_axis = (rot * axis).normalized()
-	_piece_root_w = rot * base_w + t
+	_piece_root_w = rot * _aim_raw_base + t
 	_piece_tip_w = target
 	_apply_pair_transforms()
-	print("[PoseStage] aim %s: canal %s entrada_pele %s eixo %s glande %s -> %s delta_masc %s ang %.1f deg" % [
-		_pose_id, canal, str(entry), str(caxis), str(glans), str(target),
-		str(_aim_male_delta), rad_to_deg(axis.angle_to(caxis))])
+
+
+## Mira dinamica do blow: a cabeca gira/translada a garganta no ciclo
+## (ate ~25 graus / ~24 mm medidos) e a peca estatica lia 39 mm
+## lateral da boca no meio do ciclo. Re-mira a peca (e o masculino
+## junto, pela base) ao canal de pele ATUAL a cada frame, preservando
+## a variacao de profundidade do vaivem: a entrada recua ao longo do
+## eixo (−27 mm medidos) e a glande aprofunda o mesmo tanto, teto no
+## engasgo (GAG_DEPTH). So no blow (garganta); demais poses intactas.
+func _update_blow_aim() -> void:
+	if _pose_id != "blow" or _aim_raw_base == Vector3.ZERO or _skeleton == null:
+		return
+	var tw := _canal_skin_target("garganta")
+	if tw.is_empty():
+		return
+	var entry: Vector3 = tw["entry"]
+	var caxis: Vector3 = tw["axis"]
+	var along := (entry - _aim_entry0).dot(_aim_axis0)
+	var depth := clampf(float(AIM_GLANDE_DEPTH["blow"]) - along, 0.030, GAG_DEPTH)
+	_apply_aim(entry, caxis, depth)
 
 
 ## Engasgo do blow: glande alem de GAG_DEPTH na garganta retrai a peca
@@ -1961,6 +2006,7 @@ func _base_of(bone_name: String) -> Dictionary:
 func _drive_motion() -> void:
 	_drive_motion_inner()
 	_glue_org_face_chain()
+	_update_blow_aim()
 
 
 ## Rosto legível (rodada 5, F2): olhos/cílios/lábios/dentes/boca pendem
