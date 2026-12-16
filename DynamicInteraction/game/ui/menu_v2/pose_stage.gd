@@ -2129,6 +2129,14 @@ func _override_skin_hair_albedo() -> void:
 			if scale == Vector3.ZERO:
 				continue
 			var dup := mat.duplicate() as StandardMaterial3D
+			if nm == "skin.001":
+				# COLOR_0 mescla cor nadega/costas/lados (2026-12-16); sem
+				# isto o importador ignora a cor por vertice da pele.
+				dup.vertex_color_use_as_albedo = true
+				# mesma leitura de pele no corpo inteiro: especular baixo
+				# (lados da nadega estouravam branco vs centro/costas)
+				dup.metallic_specular = 0.12
+				dup.roughness = 0.92
 			if textured:
 				# Albedo branco x textura: a escala multiplica a textura.
 				dup.albedo_color = Color(scale.x, scale.y, scale.z, 1.0).linear_to_srgb()
