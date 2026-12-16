@@ -52,8 +52,8 @@ func _run() -> void:
 	check(pose_script != null, "hibana_blow_grossa.gd carrega")
 	var pose = pose_script.new()
 	check(pose.id() == "blow_grossa", "id blow_grossa")
-	check(pose.lip_gap_mm(655.0) > 100.0,
-		"boca alvo >100 mm no pico (%.0f mm)" % pose.lip_gap_mm(655.0))
+	check(pose.lip_gap_mm(655.0) > 90.0 and pose.lip_gap_mm(655.0) <= 96.0,
+		"boca alvo 96 mm rosto intacto (%.0f mm)" % pose.lip_gap_mm(655.0))
 	check(IA.canal_for_pose("blow_grossa") == "garganta", "grossa mira garganta")
 	var em = EM.new()
 	em.reset("blow_grossa")
@@ -69,7 +69,7 @@ func _run() -> void:
 	stage.call("_drive_motion")
 	stage.call("_update_canal", 0.016)
 	var st: Dictionary = stage.call("canal_state")
-	check(float(st.get("depth", 0.0)) > 0.03,
+	check(float(st.get("depth", 0.0)) > 0.02 and float(st.get("depth", 0.0)) <= 0.061,
 		"grossa glande na garganta (%.0f mm)" % (float(st.get("depth", 0.0)) * 1000.0))
 	var btn := stage.get_node("CanvasLayer/RaioXButton") as Button
 	check(btn != null and btn.text == "Raio-X: OFF",

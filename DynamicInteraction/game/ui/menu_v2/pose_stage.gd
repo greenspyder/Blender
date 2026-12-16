@@ -545,6 +545,13 @@ var _aim_caxis_t0 := Vector3.ZERO
 var _dyn_pivot := Vector3.ZERO
 var _male_shift := Vector3.ZERO
 var _gag_cooldown := 0.0
+## Camada fisica V4 (pose autorada = alvo, fisica por cima):
+## mandibula como mola-amortecedor de contato, limite duro de
+## abertura; garganta com teto de engasgo+retracao (GAG_DEPTH).
+## Rosto nao deforma para caber a peca: contato limita, nao empurra.
+var _jaw_phys := 0.0
+var _jaw_vel := 0.0
+var _jaw_phys_init := false
 ## Tubo do canal medido na pele posada (frente 4): a ancora do
 ## internal_anatomy (osso unico DEF-spine) esta velha pos-rebuild —
 ## medido: ride entrada 63-69 mm FORA da superficie do patch, amazon/
@@ -1594,6 +1601,7 @@ func _seal_blow_mouth() -> void:
 	# entrada da garganta e a remira depois deslocava a glande 5,2 mm
 	# do eixo (era 1,1 mm em d6b9831). Depois prende o anel na haste.
 	_update_blow_aim()
+	_jaw_physics()
 	_shape_blow_lips()
 	_press_blow_tongue()
 	_skeleton.force_update_all_bone_transforms()
@@ -1601,6 +1609,32 @@ func _seal_blow_mouth() -> void:
 		_penis_skeleton.force_update_all_bone_transforms()
 	_reapply_male_hands()
 	_blow_pin_ring()
+
+
+## Fisica de contato da mandibula (V4): alvo = abertura autorada
+## da pose; mola-amortecedor a 240 Hz (4 subpassos) persegue o
+## alvo com atraso/overshoot de contato real, clamp 0..1 = limite
+## anatomico. Aplica so o delta fisico-autorado, teto +-0,06 rad,
+## no osso da mandibula — nenhum vertice do rosto e empurrado.
+func _jaw_physics() -> void:
+	if _pose == null or not _pose.has_method("lip_fraction") or not _pose.has_method("frame_for_time"):
+		return
+	var target: float = clampf(_pose.lip_fraction(_pose.frame_for_time(_time)), 0.0, 1.0)
+	if not _jaw_phys_init:
+		_jaw_phys = target
+		_jaw_phys_init = true
+	var dt := 1.0 / 240.0
+	for _i in 4:
+		var acc := 180.0 * (target - _jaw_phys) - 22.0 * _jaw_vel
+		_jaw_vel += acc * dt
+		_jaw_phys = clampf(_jaw_phys + _jaw_vel * dt, 0.0, 1.0)
+	var delta_rad := clampf((_jaw_phys - target) * 0.10, -0.06, 0.06)
+	var ji := _skeleton.find_bone("DEF-jaw")
+	if ji >= 0 and absf(delta_rad) > 0.0005:
+		var q := _skeleton.get_bone_pose_rotation(ji)
+		_skeleton.set_bone_pose_rotation(ji, q * Quaternion(Vector3.RIGHT, delta_rad))
+	if has_meta("seal_log"):
+		print("[fisica] mandibula alvo ", snapped(target, 0.01), " fisica ", snapped(_jaw_phys, 0.01), " delta_mrad ", snapped(delta_rad * 1000.0, 0.1))
 
 
 func _shape_blow_lips() -> void:

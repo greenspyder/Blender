@@ -30,18 +30,18 @@ const POSE_DESCRIPTION := "Oral autorado para a grossura real da haste (boca 112
 
 ## Abertura alvo (mm): haste p50 40-61 mm de raio -> boca precisa
 ## abrir na faixa do diametro local, nao nos 70 mm herdados.
-const APERTURE_OPEN_MM := 112.0
+const APERTURE_OPEN_MM := 96.0 # Lucas: rosto intacto, entra ate onde der
 ## Drive extra sobre o herdado (62 bot + 28 top = 90 mm de osso
 ## para 70 mm de abertura): +42 mm de osso ~ +32 mm de abertura
 ## pela resposta sub-linear medida na pose mae.
-const EXTRA_LIP_BOT_MM := 20.0
-const EXTRA_LIP_TOP_MM := 14.0
-const EXTRA_CHIN_MM := 6.0
-const EXTRA_JAW_DEG := 4.0
+const EXTRA_LIP_BOT_MM := 10.0
+const EXTRA_LIP_TOP_MM := 7.0
+const EXTRA_CHIN_MM := 3.0
+const EXTRA_JAW_DEG := 2.0
 ## Cabeca erguida: pitch extra distribuido pescoco/cabeca, alem
 ## dos -0,50 rad herdados. Negativo levanta o rosto (medido).
-const EXTRA_PITCH_NECK := 0.0
-const EXTRA_PITCH_HEAD := -0.02
+const EXTRA_PITCH_NECK := -0.08 # rosto erguido p/ receber (ref V10 hurry up)
+const EXTRA_PITCH_HEAD := -0.10
 ## Bochecha/mandibula para fora com o volume (m, por lado, no
 ## quadro local do osso; sinal espelhado L/R no sample).
 ## Postura (Lucas 2026-12-16): cabeca menos inclinada p/ baixo,
@@ -50,12 +50,12 @@ const EXTRA_PITCH_HEAD := -0.02
 ## do palco re-mira o par na garganta (selo nao regride).
 const STRAIGHTEN_PITCH := -0.16
 const BODY_LOWER_M := 0.090
-const CHEEK_OUT_M := 0.040
-const JAW_OUT_M := 0.026
-const CHIN_OUT_M := 0.010
+const CHEEK_OUT_M := 0.008 # era 40mm/lado: bufou o rosto
+const JAW_OUT_M := 0.006
+const CHIN_OUT_M := 0.003
 ## Lingua: alem da retracao herdada, avanco da ponta sob a haste
 ## na fase rasa (pressao por baixo, d9988248).
-const TONGUE_FWD_MM := 72.0
+const TONGUE_FWD_MM := 40.0
 ## Porte manual do sandbox generico de boca (Claude, 2026-12-16;
 ## tecnica provada fora do produto, numeros da cabeca procedural
 ## dele, nao desta malha): mandibula = rotacao + deslize do
