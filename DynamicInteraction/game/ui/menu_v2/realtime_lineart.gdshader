@@ -61,7 +61,7 @@ uniform vec4 line_color : source_color = vec4(0.0, 0.0, 0.0, 1.0);
 uniform float line_width_px : hint_range(1.0, 4.0, 0.5) = 1.5;
 // Relative depth step that counts as an edge (0.01 = 1% of the local
 // distance: ~24 mm at the 2.4 m stage distance).
-uniform float depth_threshold : hint_range(0.001, 0.2, 0.001) = 0.01;
+uniform float depth_threshold : hint_range(0.001, 0.2, 0.001) = 0.040;
 // Far-sample baseline multiplier for the thin-feature persistence
 // test: far samples sit at +/-line_width_px * far_factor. A feature
 // thinner than ~2 * far_factor px reads as a bump, not a cliff.
@@ -69,8 +69,8 @@ uniform float far_factor : hint_range(1.5, 4.0, 0.5) = 2.0;
 // Persistence range for the smoothstep: below persist_low the edge
 // is a thin feature (suppressed), above persist_high it is a real
 // contour (kept). Between, the weight ramps.
-uniform float persist_low : hint_range(0.0, 1.0, 0.05) = 0.2;
-uniform float persist_high : hint_range(0.0, 1.0, 0.05) = 0.6;
+uniform float persist_low : hint_range(0.0, 1.0, 0.05) = 0.45; // Lucas 2026-12-16: sem furos — losango de profundidade na coxa suprimido
+uniform float persist_high : hint_range(0.0, 1.0, 0.05) = 0.75;
 uniform float camera_near = 0.05;
 uniform float camera_far = 4000.0;
 

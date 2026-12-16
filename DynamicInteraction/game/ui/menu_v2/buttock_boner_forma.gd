@@ -17,7 +17,7 @@ static func _gauss(v: float, c: float, s: float) -> float:
 	return exp(-0.5 * t * t)
 
 static func apply_to_model(model: Node3D, pose_id: String) -> int:
-	if (pose_id != "boner" and pose_id != "ride") or model == null:
+	if model == null: # dobra selada em todas as poses (Lucas sem furos)
 		return 0
 	if model.has_meta("buttock_boner_forma_applied"):
 		return 0
@@ -58,7 +58,7 @@ static func _field_mesh(mi: MeshInstance3D, pose_id: String) -> int:
 			post = maxf(post, 1.0 - smoothstep(-0.06, -0.01, v.z))
 			var yband := smoothstep(0.66, 0.80, v.y) * (1.0 - smoothstep(1.10, 1.24, v.y))
 			var crown := exp(-pow((absf(v.x) - 0.110) / 0.100, 2.0))
-			var env := post * yband
+			var env := maxf(post, smoothstep(0.10, 0.20, absf(v.x)) * 0.85) * yband
 			if env < 0.01:
 				continue
 			var d := Vector3.ZERO
@@ -66,13 +66,24 @@ static func _field_mesh(mi: MeshInstance3D, pose_id: String) -> int:
 			# e perfil das duas com prateleira. Causa: doses p/ baixo no
 			# centro da banda criavam ponta; campo vira arredondamento
 			# esferico: topo recua, meio alarga/volta, ponta sobe.
-			var topo := _gauss(v.y, 1.07, 0.055) * crown
+			var topo := _gauss(v.y, 1.07, 0.055) * crown * (1.0 if pose_id in ["ride", "boner"] else 0.0)
 			d.z += 0.045 * topo
 			d.y -= 0.018 * topo
-			# perfil: massa menos disco/prateleira, topo inclinado
-			var perfil := _gauss(v.y, 0.94, 0.110) * crown
-			d.z += 0.070 * perfil
-			d.y -= 0.010 * perfil
+			# Lucas 00:21: zoom perfil ainda estranho (massa
+			# horizontal/disco). Causa: recuo grande no meio achatava
+			# a coroa e deixava a massa baixa como prateleira. Perfil
+			# vira arco convexo continuo cintura->coroa->dobra:
+			# topo desce p/ tras, coroa volta, fundo sobe p/ frente.
+			var arco_dose := 1.25 if pose_id == "boner" else (1.0 if pose_id == "ride" else 0.0)
+			var arco_topo := _gauss(v.y, 1.08, 0.050) * crown * arco_dose
+			d.z += 0.025 * arco_topo
+			d.y -= 0.090 * arco_topo
+			var arco_coroa := _gauss(v.y, 0.96, 0.070) * crown * arco_dose
+			d.z += 0.055 * arco_coroa
+			d.y -= 0.030 * arco_coroa
+			var arco_fundo := _gauss(v.y, 0.81, 0.055) * crown * arco_dose
+			d.z += 0.110 * arco_fundo
+			d.y += 0.080 * arco_fundo
 			if pose_id == "boner":
 				# coroa redonda: para tras, quase sem descer
 				var coroa := _gauss(v.y, 0.95, 0.090) * crown
@@ -88,6 +99,11 @@ static func _field_mesh(mi: MeshInstance3D, pose_id: String) -> int:
 				# lateral alta afunila (sem prateleira dos lados)
 				var lat := smoothstep(0.16, 0.24, absf(v.x)) * _gauss(v.y, 1.02, 0.07)
 				d.x -= signf(v.x) * 0.022 * lat
+			# Lucas 00:23: sem furos — selar dobra coxa/nadega
+			# expandindo massa lateral da dobra (fecha vao perfil).
+			var dobra := _gauss(v.y, 0.92, 0.10) * smoothstep(0.06, 0.16, absf(v.x))
+			d.x += signf(v.x) * 0.035 * dobra
+			d.z -= 0.020 * dobra
 			# sulco leve preservado
 			d.z += 0.006 * exp(-pow(v.x / 0.018, 2.0)) * _gauss(v.y, 0.96, 0.10)
 			d *= env * DOSE
