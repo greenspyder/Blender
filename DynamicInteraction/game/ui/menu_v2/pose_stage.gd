@@ -1056,7 +1056,7 @@ func _load_male() -> void:
 			hidden_male_head += 1
 	print("[PoseStage] cabeca do masculino escondida: %d malhas" % hidden_male_head)
 	_curl_fingers(_male_skeleton, MALE_FINGER_CURL)
-	_collect_male_clothes_meshes()
+	_hide_male_clothes()
 	_override_male_albedo()
 	print("[PoseStage] masculino carregado: %d ossos na base" % _male_bone_index.size())
 
@@ -1149,9 +1149,12 @@ func _bone_depth_male(idx: int) -> int:
 	return depth
 
 
-## Malhas de vestuário do masculino (upper/lower do male.tres), para o
-## mesmo botão "Roupa" do palco.
-func _collect_male_clothes_meshes() -> void:
+## Roupa do masculino removida (Lucas, 2026-12-15): as malhas de
+## vestuário (upper/lower do male.tres: body_005/body_007, só materiais
+## clothes.*) ficam ocultas sempre — fora do botão "Roupa", que passa a
+## valer só para ela. Embaixo há pele completa (body_008, skin.sam.001
+## com o albedo escuro dele, sem clarear).
+func _hide_male_clothes() -> void:
 	if _male_model == null:
 		return
 	var roles: Array = []
@@ -1166,7 +1169,7 @@ func _collect_male_clothes_meshes() -> void:
 			continue
 		for role in roles:
 			if String(mesh_instance.name).contains(String(role)):
-				_clothes_meshes.append(mesh_instance)
+				mesh_instance.visible = false
 				break
 
 
