@@ -49,10 +49,10 @@ const JAW_OUT_M := 0.014
 const CHIN_OUT_M := 0.010
 ## Lingua: alem da retracao herdada, avanco da ponta sob a haste
 ## na fase rasa (pressao por baixo, d9988248).
-const TONGUE_FWD_MM := 30.0
+const TONGUE_FWD_MM := 45.0
 
-const GROSSA_CAMERA_EYE := Vector3(-0.88, 1.06, -0.62)
-const GROSSA_CAMERA_LOOK := Vector3(0.42, 0.84, -0.50)
+const GROSSA_CAMERA_EYE := Vector3(-0.72, 1.05, 0.30)
+const GROSSA_CAMERA_LOOK := Vector3(0.30, 0.84, -0.50)
 
 
 func id() -> String:

@@ -115,7 +115,11 @@ const BODY_SEP := {
 ## dele afasta inteiro (clipping), a peca fica na mira do canal; a
 ## base descola da pelve dele pelo resto do vetor, atras dela.
 ## Meta body_sep_piece_frac sobrescreve, para medir variantes.
-const BODY_SEP_PIECE_FRAC := {"amazon": 0.0}
+const BODY_SEP_PIECE_FRAC := {"amazon": 0.0, "ass": 0.0, "boner": 0.0, "cum": 0.0}
+## Afastamento axial do corpo dele (mm ao longo de -eixo da haste):
+## ass/boner/cum ele lia fundido atras dela; o corpo recua, a peca
+## fica na mira do canal (frac 0 acima), base descola atras dela.
+const BODY_SEP_AXIS_MM := {"ass": 30.0, "boner": 25.0, "cum": 20.0}
 ## Engasgo (blow): glande alem disto na garganta dispara retracao
 ## automatica de ~25 mm (profundidade maxima com engasgo, regra do
 ## dono); entrada desalinhada (lateral da ponta > limiar fora do
@@ -1625,7 +1629,7 @@ func _press_blow_tongue() -> void:
 		return
 	# +Y local entra na boca. -Y avanca a ponta. -Z desce ao labio inferior.
 	var p := _skeleton.get_bone_pose_position(root_i)
-	p += Vector3(0.0, -0.082 * press, -0.034 * press)
+	p += Vector3(0.0, -0.110 * press, -0.050 * press)
 	_skeleton.set_bone_pose_position(root_i, p)
 
 
@@ -2300,9 +2304,9 @@ func _seat_male_limbs() -> void:
 		# controle leva ao contato lateral no aperto cheio.
 		_ik_hand("L", Vector3(-0.30, 1.42, 0.24))
 		_ik_hand("R", Vector3(0.30, 1.42, 0.24))
-	elif _pose_id == "amazon":
-		_plant_foot_limited("L")
-		_plant_foot_limited("R")
+	elif _pose_id in ["amazon", "ass"]:
+		_plant_foot_limited("L", _foot_bone_target_y())
+		_plant_foot_limited("R", _foot_bone_target_y())
 
 
 func _snap_finger_to_rest() -> void:
@@ -2336,7 +2340,13 @@ func _ik_hand(side: String, target: Vector3) -> void:
 ## Amazon: o pe estava 109 mm acima da origem. O CCD antigo, sem
 ## limite, levava o pe a -240 mm. Aqui so o joelho gira, no sinal que
 ## desce, e para em y=0,02. A pelve nao se move.
-func _plant_foot_limited(side: String) -> void:
+## Osso do pe -> sola da malha: ~55-60 mm abaixo do osso nestas
+## poses (medido exportando a pele posada); alvo do osso p/ sola ~0.
+func _foot_bone_target_y() -> float:
+	return float({"amazon": 0.055, "ass": 0.065, "boner": 0.055, "cum": 0.060}.get(_pose_id, 0.02))
+
+
+func _plant_foot_limited(side: String, target_y: float = 0.02) -> void:
 	var skel := _male_skeleton
 	var shin := skel.find_bone("DEF-shin." + side)
 	var foot := skel.find_bone("DEF-foot." + side)
@@ -2345,11 +2355,11 @@ func _plant_foot_limited(side: String) -> void:
 	var y0 := _bone_world(skel, "DEF-foot." + side).y
 	var pel_before := _bone_world(skel, "DEF-spine")
 	var saved: Quaternion = skel.get_bone_pose_rotation(shin)
-	if y0 < -0.005:
-		_raise_foot(side, shin, saved, pel_before)
+	if y0 < target_y - 0.025:
+		_raise_foot(side, shin, saved, pel_before, target_y)
 		_level_toe(side)
 		return
-	if y0 <= 0.03:
+	if y0 <= target_y + 0.01:
 		_level_toe(side)
 		return
 	var knee := _bone_world(skel, "DEF-shin." + side)
@@ -2375,11 +2385,11 @@ func _plant_foot_limited(side: String) -> void:
 	var guard := y0
 	for _step in 10:
 		var y_now := _bone_world(skel, "DEF-foot." + side).y
-		if y_now <= 0.02:
+		if y_now <= target_y:
 			break
 		_spin_bone(shin, axis, sign * 0.05)
 		var y_next := _bone_world(skel, "DEF-foot." + side).y
-		if y_next < -0.01 or y_next > guard + 0.01:
+		if y_next < target_y - 0.03 or y_next > guard + 0.01:
 			skel.set_bone_pose_rotation(shin, saved)
 			skel.force_update_all_bone_transforms()
 			print("[PoseStage] pe amazon ", side, " revertido, y ", y_next)
@@ -2393,7 +2403,7 @@ func _plant_foot_limited(side: String) -> void:
 	print("[PoseStage] pe amazon ", side, " y ", y0, " -> ", _bone_world(skel, "DEF-foot." + side).y)
 
 
-func _raise_foot(side: String, shin: int, saved: Quaternion, pel_before: Vector3) -> void:
+func _raise_foot(side: String, shin: int, saved: Quaternion, pel_before: Vector3, target_y: float = 0.02) -> void:
 	var skel := _male_skeleton
 	var knee := _bone_world(skel, "DEF-shin." + side)
 	var foot_p := _bone_world(skel, "DEF-foot." + side)
@@ -2411,7 +2421,7 @@ func _raise_foot(side: String, shin: int, saved: Quaternion, pel_before: Vector3
 	var guard := y0
 	for _step in 12:
 		var y_now := _bone_world(skel, "DEF-foot." + side).y
-		if y_now >= 0.01:
+		if y_now >= target_y - 0.01:
 			break
 		_spin_bone(shin, axis, sign * 0.05)
 		var y_next := _bone_world(skel, "DEF-foot." + side).y
@@ -2880,7 +2890,16 @@ func piece_axis() -> Vector3:
 func _body_sep() -> Vector3:
 	if has_meta("body_sep"):
 		return get_meta("body_sep")
-	return BODY_SEP.get(_pose_id, Vector3.ZERO)
+	var sep: Vector3 = BODY_SEP.get(_pose_id, Vector3.ZERO)
+	if _pose_id == "amazon":
+		# Meio do ciclo cruzava 66,8 mm contra 23,8 em t=0 (medido
+		# tri x tri): afastamento cresce no meio, volta no inicio.
+		var ph := fposmod(_time * 1.2, 1.0)
+		sep *= 1.0 + 0.85 * pow(sin(ph * PI), 2.0)
+	var axis_mm := float(BODY_SEP_AXIS_MM.get(_pose_id, 0.0))
+	if axis_mm > 0.0 and _piece_axis.length() > 0.5:
+		sep += -_piece_axis.normalized() * axis_mm / 1000.0
+	return sep
 
 
 func _body_sep_piece_frac() -> float:
@@ -3359,9 +3378,9 @@ func _reapply_male_hands() -> void:
 				_male_skeleton.set_bone_pose_rotation(fi, _male_finger_base[bn])
 	if _is_blow_pose():
 		_seat_blow_hands()
-	if _pose_id == "amazon":
-		_plant_foot_limited("L")
-		_plant_foot_limited("R")
+	if _pose_id in ["amazon", "ass"]:
+		_plant_foot_limited("L", _foot_bone_target_y())
+		_plant_foot_limited("R", _foot_bone_target_y())
 
 
 ## Follow lateral (frente 6): entrada do canal agora vs t=0, so a
@@ -4499,6 +4518,10 @@ func _override_skin_hair_albedo() -> void:
 				n_skin += 1
 			elif nm == "skin.face.003" or nm == "skin.face.004" or nm == "skin.lips":
 				scale = SKIN_ALBEDO_SCALE
+				if nm == "skin.lips" and _is_blow_pose():
+					# Anel labial le como anel (ref d9988248): labio
+					# rosado saturado contra a bochecha clara, so blow.
+					scale = Vector3(scale.x * 1.20, scale.y * 0.52, scale.z * 0.62)
 				n_skin += 1
 			elif nm == "skin.face.002":
 				scale = SKIN_ALBEDO_SCALE
