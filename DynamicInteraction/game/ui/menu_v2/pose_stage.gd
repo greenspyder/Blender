@@ -76,7 +76,7 @@ const PIECE_INSERT_PAST := 0.068
 ## labios, entao 45 mm passado a entrada = glande profunda com os
 ## labios selando a haste, sem sair pela nuca (canal 175 mm).
 const AIM_GLANDE_DEPTH := {
-	"blow": 0.055, "blow_grossa": 0.055, "ride": 0.095, "amazon": 0.090,
+	"blow": 0.032, "blow_grossa": 0.032, "ride": 0.095, "amazon": 0.090,
 	"ass": 0.090, "boner": 0.060, "cum": 0.070,
 }
 ## Peca no tamanho ORIGINAL autorado (Lucas 2026-12-16: nao diminuir
@@ -158,7 +158,7 @@ const PAIR_FOLLOW_MAX := {"blow": 0.04, "blow_grossa": 0.04, "ride": 0.12, "amaz
 ## profundidade da erecao; cum e congelada.
 const DYN_AIM_GAIN := {"blow": 0.0, "blow_grossa": 0.0, "ride": 0.0, "amazon": 0.0,
 	"ass": 0.70, "boner": 0.0, "cum": 0.0}
-const GAG_DEPTH := 0.105
+const GAG_DEPTH := 0.060 # Lucas 2026-12-16: limite anatomico, alem engasgo+retracao
 const GAG_RETRACT_M := 0.025
 const ENTRY_ALIGN_MAX_LAT := 0.035
 const MENU_V2_SCENE := "res://ui/menu_v2/menu_v2.tscn"
@@ -1610,7 +1610,7 @@ func _shape_blow_lips() -> void:
 	# 0,15 da abertura autorada: o anel existe para dilatar, a boca nao fica aberta.
 	var extra := 0.15 * (1.0 - frac)
 	if _pose_id == "blow_grossa":
-		extra *= 1.6
+		extra *= 0.5 # boca ja autorada; nao abrir mais o rosto
 	if extra < 0.001:
 		return
 	for bn in ["DEF-lip.B.L", "DEF-lip.B.R"]:
@@ -1640,7 +1640,7 @@ func _press_blow_tongue() -> void:
 		return
 	# +Y local entra na boca. -Y avanca a ponta. -Z desce ao labio inferior.
 	var p := _skeleton.get_bone_pose_position(root_i)
-	p += Vector3(0.0, -0.135 * press, -0.062 * press)
+	p += Vector3(0.0, -0.070 * press, -0.030 * press)
 	_skeleton.set_bone_pose_position(root_i, p)
 
 
@@ -1826,7 +1826,10 @@ func _blow_pin_ring() -> void:
 			if src.is_empty() or bones.is_empty():
 				continue
 			var per := bones.size() / src.size()
-			var is_cavity_mat := mat_name == "skin.face.003" or mat_name == "mouth" or mat_name == "teeth.002" or mat_name == "tongue" or mat_name == "skin.lips"
+			# Lucas 2026-12-16: nao alterar o rosto p/ caber a peca.
+			# Cavidade so labio/lingua; face/boca/dentes intocados,
+			# garganta (canal) alarga por dentro no pin abaixo.
+			var is_cavity_mat := mat_name == "tongue" or mat_name == "skin.lips"
 			if is_cavity_mat and _pose_id == "blow_grossa":
 				var cav := _blow_cavity(src, bones, weights, per, pack[s]["idx"], pack[s]["adj"], mi.skin, head_b, head_xf, xf, fr, rads_cache, piece, mat_name)
 				if not _blow_over.has(id):
@@ -1837,8 +1840,21 @@ func _blow_pin_ring() -> void:
 				_blow_bw[id][int(s)] = {"b": cav["b"], "w": cav["w"]}
 				n_pin += int(cav["n_pin"])
 				continue
-			if mat_name == "mouth" or mat_name == "teeth.002" or mat_name == "tongue":
+			if mat_name == "mouth" or mat_name == "teeth.002":
+				# Interior da boca nao acompanha a peca grande e vazava
+				# placa rosa/branca pela bochecha/nuca com o rosto
+				# preservado: esconde so nesta pose, rosto intocado.
+				if _pose_id == "blow_grossa" and mi.get_surface_override_material(int(s)) == null:
+					var hide := StandardMaterial3D.new()
+					hide.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+					hide.albedo_color = Color(0, 0, 0, 0)
+					hide.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+					mi.set_surface_override_material(int(s), hide)
 				continue
+			if mat_name == "tongue":
+				continue
+			if _pose_id == "blow_grossa" and not is_lip and not is_canal:
+				continue # rosto preservado: so labio sela e canal alarga
 			var outv := src.duplicate()
 			for vi in outv.size():
 				var world := _blow_skin_one(outv[vi], bones, weights, per, vi, xf)
@@ -2059,25 +2075,6 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 				acc += disp[vj]
 			nd[vi] = disp[vi] * 0.25 + (acc / float(nb.size())) * 0.75
 		disp = nd
-	# Corretivo laplaciano so na bochecha (porte sandbox boca v2 C1:
-	# vinco 41,0 -> 20,3 graus la; na garganta o mesmo corretivo
-	# piorou p/ 12 graus, por isso aqui nunca no tubo/canal). Suaviza
-	# o campo de deslocamento dos verts livres da face preservando
-	# os pinados do selo/cavidade; olho recebe so difusao, sem pin.
-	if mat_name == "skin.face.003":
-		for _sit in 14:
-			var snd := disp.duplicate()
-			for vi in n:
-				if active[vi] == 0 or pinned[vi] == 1:
-					continue
-				var snb: PackedInt32Array = adj[vi] if vi < adj.size() else PackedInt32Array()
-				if snb.is_empty():
-					continue
-				var sacc := Vector3.ZERO
-				for vj in snb:
-					sacc += disp[vj]
-				snd[vi] = disp[vi] * 0.45 + (sacc / float(snb.size())) * 0.55
-			disp = snd
 	var outv := src.duplicate()
 	var n_pin := 0
 	var inv := head_xf.affine_inverse()
@@ -2130,17 +2127,11 @@ func _make_unit_torus() -> ArrayMesh:
 		var a := TAU * float(i) / float(major)
 		var ca := cos(a)
 		var sa := sin(a)
-		# Labio autorado (porte sandbox boca v2 rota A/A2, unica que
-		# leu anel a 8 graus; morph/pinagem nao mudaram o perfil):
-		# volume horizontal + borda + enrolamento interno, volume
-		# extra na comissura (|cos|) e eversao do labio inferior.
-		# Eversao sem colisao cruzava o queixo la (48-74 pares);
-		# aqui o anel e geometria do palco, sem tocar a malha dela.
-		var commissure := pow(absf(ca), 3.0)
-		var lower := maxf(-sa, 0.0)
-		var upper := maxf(sa, 0.0)
-		var tube := 0.13 + 0.07 * commissure + 0.05 * lower + 0.02 * upper
-		var center := Vector3(ca * (1.0 + 0.05 * commissure), sa * (1.0 - 0.04 * commissure), 0.10 * lower - 0.03 * commissure)
+		# REVERTIDO 2026-12-16 (Lucas: rosto bufou/destruiu): o tubo
+		# variavel da v2 (comissura/eversao) virou argola rosa
+		# pendurada fora da boca. Tubo fino uniforme, recolhido.
+		var tube := 0.085
+		var center := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
 			var b := TAU * float(j) / float(minor)
 			var cb := cos(b)
@@ -2200,10 +2191,10 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# Loop d5c89b7: raio de setor (65-78 mm) e maximo inflado por
 	# glande/bolas; p50 real da haste e ~40-48 mm. Anel de 50-56 mm
 	# centrado na haste e fora da boca le fechado sem virar fita.
-	var ring_r := clampf(shaft_r * 0.86, 0.055, 0.062)
-	var ring_basis := Basis(side * ring_r * 1.04, upv * ring_r * 0.98, axis * ring_r * 0.62)
+	var ring_r := clampf(shaft_r * 0.82, 0.047, 0.052)
+	var ring_basis := Basis(side * ring_r, upv * ring_r * 0.95, axis * ring_r * 0.55)
 	var ring_c: Vector3 = origin.lerp(fr["lip_c"], 0.25)
-	_lip_ring.global_transform = Transform3D(ring_basis, ring_c - axis * 0.030)
+	_lip_ring.global_transform = Transform3D(ring_basis, ring_c - axis * 0.012)
 	# Lingua sob a haste: na fase rasa (profundidade baixa) avanca p/
 	# fora do anel e cresce; no pico recolhe sob a haste (ref d9988248).
 	var depth := float(_canal_state.get("depth", 0.07))
@@ -2212,10 +2203,10 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		shallow = clampf(1.0 - float(_pose.engagement_fraction(_pose.frame_for_time(_time))), 0.0, 1.0)
 	# Continuidade sem salto (sandbox v2): smoothstep da fase rasa.
 	shallow = shallow * shallow * (3.0 - 2.0 * shallow)
-	var tongue_basis := Basis(side * (0.026 + 0.008 * shallow),
-		upv * (0.011 + 0.004 * shallow), axis * (0.034 + 0.018 * shallow))
-	var tongue_pos := ring_c - axis * (0.024 + 0.032 * shallow) \
-		- upv * (ring_r * (0.80 - 0.08 * shallow))
+	var tongue_basis := Basis(side * (0.015 + 0.003 * shallow),
+		upv * (0.0055 + 0.0015 * shallow), axis * (0.017 + 0.008 * shallow))
+	var tongue_pos := ring_c - axis * (0.010 + 0.013 * shallow) \
+		- upv * (ring_r * 0.76)
 	_tongue_tip.global_transform = Transform3D(tongue_basis, tongue_pos)
 	if has_meta("seal_log"):
 		print("[anel] raio_mm ", snapped(ring_r * 1000.0, 0.1), " haste_mm ", snapped(shaft_r * 1000.0, 0.1),
@@ -3442,7 +3433,7 @@ func _update_blow_aim() -> void:
 	var entry: Vector3 = tw["entry"]
 	var caxis: Vector3 = tw["axis"]
 	var along := (entry - _aim_entry0).dot(_aim_axis0)
-	var depth := clampf(float(AIM_GLANDE_DEPTH["blow"]) - along, 0.030, GAG_DEPTH)
+	var depth := clampf(float(AIM_GLANDE_DEPTH["blow"]) - along, 0.018, GAG_DEPTH)
 	_apply_aim(entry, caxis, depth)
 
 
