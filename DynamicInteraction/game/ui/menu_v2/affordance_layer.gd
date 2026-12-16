@@ -51,6 +51,7 @@ const LOCATIONS_BY_POSE := {
 	"base": ["buttock_l", "buttock_r", "chest"],
 	"ride": ["buttock_l", "buttock_r", "piece"],
 	"blow": ["mouth", "piece"],
+	"blow_grossa": ["mouth", "piece"],
 	"amazon": ["buttock_l", "buttock_r", "piece"],
 	"ass": ["buttock_l", "buttock_r", "piece"],
 	"boner": ["buttock_l", "buttock_r", "piece"],

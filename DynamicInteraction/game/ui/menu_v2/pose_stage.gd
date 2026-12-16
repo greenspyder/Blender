@@ -76,7 +76,7 @@ const PIECE_INSERT_PAST := 0.068
 ## labios, entao 45 mm passado a entrada = glande profunda com os
 ## labios selando a haste, sem sair pela nuca (canal 175 mm).
 const AIM_GLANDE_DEPTH := {
-	"blow": 0.055, "ride": 0.095, "amazon": 0.090,
+	"blow": 0.055, "blow_grossa": 0.055, "ride": 0.095, "amazon": 0.090,
 	"ass": 0.090, "boner": 0.060, "cum": 0.070,
 }
 ## Peca no tamanho ORIGINAL autorado (Lucas 2026-12-16: nao diminuir
@@ -99,7 +99,7 @@ const AIM_AXIS_U_MIX := {"ride": 0.20, "amazon": 0.10, "ass": 0.25,
 	"boner": 0.80, "cum": 0.30}
 ## Fracao da rotacao de alinhamento aplicada (1 = eixo da haste no eixo
 ## do canal). Menor so onde alinhar tudo quebra a leitura do par.
-const AIM_ROT_FRAC := {"blow": 1.0, "ride": 1.0, "amazon": 1.0,
+const AIM_ROT_FRAC := {"blow": 1.0, "blow_grossa": 1.0, "ride": 1.0, "amazon": 1.0,
 	"ass": 0.7, "boner": 1.0, "cum": 0.45}
 ## Afastamento do par (mundo), somado na mesma composicao do follow:
 ## masculino e peca recebem o mesmo vetor, a base nao solta. Zero ate
@@ -107,7 +107,7 @@ const AIM_ROT_FRAC := {"blow": 1.0, "ride": 1.0, "amazon": 1.0,
 const BODY_SEP := {
 	"ride": Vector3.ZERO, "amazon": Vector3(-0.013, -0.049, -0.021),
 	"boner": Vector3.ZERO, "ass": Vector3.ZERO, "cum": Vector3.ZERO,
-	"titjob": Vector3.ZERO, "blow": Vector3.ZERO,
+	"titjob": Vector3.ZERO, "blow": Vector3.ZERO, "blow_grossa": Vector3.ZERO,
 }
 ## Engasgo (blow): glande alem disto na garganta dispara retracao
 ## automatica de ~25 mm (profundidade maxima com engasgo, regra do
@@ -125,9 +125,9 @@ const BODY_SEP := {
 ## nos), controle em linha reta intacto. Blow ganho menor: a cabeca
 ## dela se move ao redor da peca; seguir metade tira o desalinho sem
 ## apagar o movimento dela (e a mao dele acompanha a cabeca).
-const PAIR_FOLLOW_GAIN := {"blow": 0.0, "ride": 0.90, "amazon": 0.95,
+const PAIR_FOLLOW_GAIN := {"blow": 0.0, "blow_grossa": 0.0, "ride": 0.90, "amazon": 0.95,
 	"ass": 0.95, "boner": 0.0, "cum": 0.0}
-const PAIR_FOLLOW_MAX := {"blow": 0.04, "ride": 0.12, "amazon": 0.25,
+const PAIR_FOLLOW_MAX := {"blow": 0.04, "blow_grossa": 0.04, "ride": 0.12, "amazon": 0.25,
 	"ass": 0.14, "boner": 0.0, "cum": 0.0}
 ## Aim dinamico no ciclo (frente 6): o follow tira o deslocamento da
 ## entrada, mas o EIXO do canal gira no ciclo (blow ~25 graus, ass
@@ -137,7 +137,7 @@ const PAIR_FOLLOW_MAX := {"blow": 0.04, "ride": 0.12, "amazon": 0.25,
 ## (mesma mistura com o eixo do corpo do solver). Boner/cum 0: o
 ## eixo-alvo da boner ja e mistura forte e o follow/dyn roubava a
 ## profundidade da erecao; cum e congelada.
-const DYN_AIM_GAIN := {"blow": 0.0, "ride": 0.0, "amazon": 0.0,
+const DYN_AIM_GAIN := {"blow": 0.0, "blow_grossa": 0.0, "ride": 0.0, "amazon": 0.0,
 	"ass": 0.70, "boner": 0.0, "cum": 0.0}
 const GAG_DEPTH := 0.105
 const GAG_RETRACT_M := 0.025
@@ -169,6 +169,24 @@ const N2_POSE_FRAMING := {
 }
 
 var _pose_id: String = ""
+
+## Pose oral (blow herdada ou blow_grossa especifica): mesmo
+## mecanismo de mira/selo/mao/cama; a especifica muda a autoria
+## da cabeca/boca no arquivo da pose.
+func _is_blow_pose() -> bool:
+	return _pose_id == "blow" or _pose_id == "blow_grossa"
+
+## Raio-X da garganta (Lucas 2026-12-16): a malha canal.garganta
+## aparecia no palco sem controle. Padrao DESLIGADO (superficie
+## invisivel); ligado, tubo magenta sem teste de profundidade
+## (visivel atraves da cabeca, como nos prints de raio-X).
+## Estado preservado entre poses e sessoes (static + ConfigFile
+## em user://). Meta "xray_on" no palco sobrescreve sem salvar
+## (prints/testes deterministicos).
+static var _xray_on: bool = false
+static var _xray_loaded: bool = false
+const XRAY_CONFIG_PATH := "user://menu_v2_stage.cfg"
+var _xray_button: Button = null
 var _pose: RefCounted = null
 var _profile: Resource = null
 var _skeleton: Skeleton3D = null
@@ -518,6 +536,7 @@ var _canal_skin: Dictionary = {}
 @onready var _lock_button: Button = $CanvasLayer/LockButton
 @onready var _anim_button: Button = $CanvasLayer/AnimButton
 @onready var _speed_button: Button = $CanvasLayer/SpeedButton
+@onready var _xray_btn: Button = $CanvasLayer/RaioXButton
 
 
 func _ready() -> void:
@@ -530,6 +549,10 @@ func _ready() -> void:
 	_lock_button.pressed.connect(_on_lock_pressed)
 	_anim_button.pressed.connect(_on_anim_pressed)
 	_speed_button.pressed.connect(_on_speed_pressed)
+	_xray_button = _xray_btn
+	_load_xray_state()
+	_xray_button.pressed.connect(_on_xray_pressed)
+	_update_xray_button()
 	# Luz vindo da frente e de cima, para a personagem não ficar escura.
 	_light.rotation_degrees = Vector3(-50.0, 30.0, 0.0)
 	# V-VAL-22: reequilíbrio da luz (ver constantes acima).
@@ -731,7 +754,7 @@ func _setup(pose_id: String, script_path: String) -> void:
 		_erection = ErectionModel.new()
 		_erection.reset(_pose_id)
 		_apply_erection_geometry()
-	if _pose_id == "blow":
+	if _is_blow_pose():
 		_add_blow_bed()
 	# Fluido renderizado (cum/blow): o visual do fluido desenhado (um
 	# evento crescente) + gozar dentro (vaza/escorre por gravidade).
@@ -770,6 +793,7 @@ func _setup(pose_id: String, script_path: String) -> void:
 					var fi := _male_skeleton.find_bone(bn)
 					if fi >= 0 and not _male_finger_base.has(bn):
 						_male_finger_base[bn] = _male_skeleton.get_bone_pose_rotation(fi)
+	_apply_xray()
 	_frame_camera()
 	_status_label.text = "Pose: %s" % _pose_name()
 	print("[PoseStage] pose %s loaded" % _pose_id)
@@ -880,7 +904,7 @@ const AMAZON_BUTTOCK_FIX_JSON := "res://ui/menu_v2/amazon_buttock_corrective.jso
 ## no GLB atual, chaves em frame errado) pelo campo pose-space J^-1 novo.
 ## Chaves remapeadas p/ posicao de repouso do GLB editado da frente2
 ## (cintura/prateleira assadas na malha fonte); delta inalterado.
-const BUTTOCK_FIX_POSES := ["amazon", "cum", "titjob", "blow", "boner", "ride", "ass"]
+const BUTTOCK_FIX_POSES := ["amazon", "cum", "titjob", "blow", "blow_grossa", "boner", "ride", "ass"]
 
 
 func _apply_amazon_buttock_fix() -> void:
@@ -907,7 +931,7 @@ func _apply_amazon_buttock_fix() -> void:
 	if src == null or src.get_surface_count() == 0:
 		return
 	var fix_json := AMAZON_BUTTOCK_FIX_JSON if _pose_id == "amazon" \
-		else "res://ui/menu_v2/buttock_corrective_%s.json" % _pose_id
+		else "res://ui/menu_v2/buttock_corrective_%s.json" % ("blow" if _pose_id == "blow_grossa" else _pose_id)
 	if not FileAccess.file_exists(fix_json):
 		push_warning("[PoseStage] buttock fix: JSON nao encontrado")
 		return
@@ -1074,7 +1098,8 @@ func _apply_buttock_clothes_fix() -> void:
 func _apply_hair_front_fix() -> void:
 	if _model == null:
 		return
-	var path := "res://ui/menu_v2/hair_front_corrective_%s.json" % _pose_id
+	var hair_pose_id := "blow" if _pose_id == "blow_grossa" else _pose_id
+	var path := "res://ui/menu_v2/hair_front_corrective_%s.json" % hair_pose_id
 	if not FileAccess.file_exists(path):
 		return
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
@@ -1136,12 +1161,14 @@ func _apply_hair_front_fix() -> void:
 				fixed.surface_set_name(ns, nm)
 		mi.mesh = fixed
 	print("[PoseStage] hair front fix aplicado (%s): %d verts, %d sem delta" % [_pose_id, applied, missed])
-	if _pose_id == "blow":
+	if _is_blow_pose():
 		# Mechas frontais recolhidas: a lamina cobria boca/olho no ciclo
 		# inteiro e o selo nao lia em nenhuma camera (ref d9988248 tem
-		# rosto/boca expostos). Couro e cortina de tras ficam.
+		# rosto/boca expostos). Na blow_grossa so a frente recolhe: a
+		# cortina de tras fica (esconder tudo lia calota careca rosa).
 		for node in _model.find_children("*", "MeshInstance3D", true, false):
-			if String(node.name).contains("hair_front") or String(node.name).contains("hair_back"):
+			var nm := String(node.name)
+			if nm.contains("hair_front") or (_pose_id == "blow" and nm.contains("hair_back")):
 				(node as MeshInstance3D).visible = false
 
 
@@ -1256,7 +1283,7 @@ func _apply_chest_fix() -> void:
 ## Poses ajoelhadas/supinas: o corpo apoia no chão (joelhos, canelas,
 ## costas), não só nos pés. As demais ficam em pé.
 func _pose_is_floor_pose() -> bool:
-	return _pose_id in ["ride", "blow", "cum"]
+	return _pose_id in ["ride", "blow", "blow_grossa", "cum"]
 
 
 ## Carrega o parceiro masculino na pose, se a pose o declara
@@ -1415,15 +1442,43 @@ func _seat_blow_hands() -> void:
 		side_l = side_l.normalized()
 		nuca["L"] = away * 0.155 + side_l * 0.09 + Vector3(0.0, -0.02, 0.0)
 		nuca["R"] = away * 0.155 - side_l * 0.09 + Vector3(0.0, -0.02, 0.0)
+	# blow_grossa: mao do lado da camera sai do rosto (desce p/ a
+	# propria coxa dele); a de tras mira a nuca mais perto. Na blow
+	# herdada as duas tentam a nuca e a da camera cai no alvo antigo
+	# cobrindo a boca (medido 45-58 mm da pele, sem tocar).
+	var cam_side := ""
+	if _pose_id == "blow_grossa" and _camera != null:
+		var to_cam := (_camera.global_position - head_g.origin).normalized()
+		var dot_l := ((head_g * (old["L"] as Vector3)) - head_g.origin).dot(to_cam)
+		var dot_r := ((head_g * (old["R"] as Vector3)) - head_g.origin).dot(to_cam)
+		cam_side = "L" if dot_l >= dot_r else "R"
 	for side in ["L", "R"]:
 		var use_nuca := nuca.has(side)
 		var target: Vector3 = head_g * (nuca[side] as Vector3) if use_nuca else head_g * (old[side] as Vector3)
+		if _pose_id == "blow_grossa" and side == cam_side:
+			var thigh_w := _bone_world(_male_skeleton, "DEF-thigh." + side)
+			if thigh_w != Vector3.ZERO:
+				# Mao da camera na propria coxa dele, fora do rosto
+				# (alvo baixo/joelho inalcancavel p/ o IK: erro 349-433 mm
+				# medido; na coxa o erro fica em 48 mm).
+				target = thigh_w + Vector3(0.0, -0.06, 0.06)
+				use_nuca = false
+				for _pass_t in 2:
+					_ik_hand(side, target)
+				var hs_t: String = "." + side
+				var hand_t := _male_skeleton.find_bone("DEF-hand" + hs_t)
+				if hand_t >= 0 and _male_hand_rot.has(hs_t):
+					_male_skeleton.set_bone_pose_rotation(hand_t, _male_hand_rot[hs_t])
+				if has_meta("seal_log"):
+					var wrist_t := _bone_world(_male_skeleton, "DEF-hand." + side)
+					print("[seal] mao %s coxa pulso=%s alvo=%s err=%.0fmm" % [side, str(wrist_t), str(target), wrist_t.distance_to(target) * 1000.0])
+				continue
 		if use_nuca:
 			var saved := _arm_rot_save(side)
 			for _pass in 2:
 				_ik_hand(side, target)
 			var err := _bone_world(_male_skeleton, "DEF-hand." + side).distance_to(target)
-			if err > 0.12:
+			if err > (0.16 if _pose_id == "blow_grossa" else 0.12):
 				_arm_rot_restore(saved)
 				use_nuca = false
 				target = head_g * (old[side] as Vector3)
@@ -1498,6 +1553,8 @@ func _shape_blow_lips() -> void:
 	var frac: float = _pose.lip_fraction(_pose.frame_for_time(_time))
 	# 0,15 da abertura autorada: o anel existe para dilatar, a boca nao fica aberta.
 	var extra := 0.15 * (1.0 - frac)
+	if _pose_id == "blow_grossa":
+		extra *= 1.6
 	if extra < 0.001:
 		return
 	for bn in ["DEF-lip.B.L", "DEF-lip.B.R"]:
@@ -1685,7 +1742,12 @@ func _blow_pin_ring() -> void:
 				elif absf(along) > 0.075:
 					continue
 				if not is_lip and not is_canal:
-					if world.distance_to(lip_c) > 0.07:
+					# blow_grossa: cavidade da boca autorada p/ a grossura —
+					# verts da face mais fundo dentro do raio da haste sao
+					# empurrados ao anel (antes so bochecha a <=16 mm do
+					# anel; o interior cruzava a haste ~13 mm em toda fase).
+					var face_dist := 0.09 if _pose_id == "blow_grossa" else 0.07
+					if world.distance_to(lip_c) > face_dist:
 						continue
 					if _blow_eye_w(bones, weights, per, vi, mi.skin):
 						continue
@@ -1714,7 +1776,7 @@ func _blow_pin_ring() -> void:
 					if r < seal_r:
 						target_r = seal_r
 						do_pin = true
-				elif _blow_cheek(bones, weights, per, vi, mi.skin) and r >= goal_r - 0.016 and r < seal_r:
+				elif _blow_cheek(bones, weights, per, vi, mi.skin) and r >= goal_r - (0.040 if _pose_id == "blow_grossa" else 0.016) and r < seal_r:
 					# Bochecha so perto do anel: empurrar a face inteira
 					# estica triangulos sobre a haste e cria cruzamento novo.
 					target_r = seal_r
@@ -2642,7 +2704,7 @@ func _piece_glans_world(axis: Vector3, base_w: Vector3) -> Vector3:
 	# Blow: a glande e o centro do bulbo, nao o vertice extremo.
 	# O extremo cai na borda e a mira deixava o centro ~33 mm
 	# fora do eixo da garganta.
-	if _pose_id == "blow" and best_s > -1e8:
+	if _is_blow_pose() and best_s > -1e8:
 		var acc := Vector3.ZERO
 		var n := 0
 		for item in near:
@@ -2887,7 +2949,7 @@ func _apply_aim(entry: Vector3, caxis: Vector3, depth_m: float) -> void:
 ## eixo (−27 mm medidos) e a glande aprofunda o mesmo tanto, teto no
 ## engasgo (GAG_DEPTH). So no blow (garganta); demais poses intactas.
 func _update_blow_aim() -> void:
-	if _pose_id != "blow" or _aim_raw_base == Vector3.ZERO or _skeleton == null:
+	if not _is_blow_pose() or _aim_raw_base == Vector3.ZERO or _skeleton == null:
 		return
 	var tw := _canal_skin_target("garganta")
 	if tw.is_empty():
@@ -2904,7 +2966,7 @@ func _update_blow_aim() -> void:
 ## Cooldown p/ nao oscilar; so no blow (garganta), nao no vaginal.
 func _update_gag(delta: float) -> void:
 	_gag_cooldown = maxf(_gag_cooldown - delta, 0.0)
-	if _pose_id != "blow" or _controles == null or _canal_state.is_empty():
+	if not _is_blow_pose() or _controles == null or _canal_state.is_empty():
 		return
 	if _gag_cooldown > 0.0 or float(_canal_state["depth"]) <= GAG_DEPTH:
 		return
@@ -2964,7 +3026,7 @@ func _drive_motion() -> void:
 	_update_dyn_aim()
 	_glue_org_face_chain()
 	_update_blow_aim()
-	if _pose_id == "blow":
+	if _is_blow_pose():
 		_seal_blow_mouth()
 	else:
 		_reapply_male_hands()
@@ -2994,7 +3056,7 @@ func _reapply_male_hands() -> void:
 			var fi := _male_skeleton.find_bone(String(bn))
 			if fi >= 0:
 				_male_skeleton.set_bone_pose_rotation(fi, _male_finger_base[bn])
-	if _pose_id == "blow":
+	if _is_blow_pose():
 		_seat_blow_hands()
 	if _pose_id == "amazon":
 		_plant_foot_limited("L")
@@ -3077,7 +3139,7 @@ func _update_dyn_aim() -> void:
 	# Pivo por pose (medido frente 6): blow na entrada (haste longa,
 	# lateral 35 -> 6 mm); ass na base (entrada piorava 14 -> 33 mm,
 	# a base dela ja fica perto da entrada).
-	_dyn_pivot = tw["entry"] if _pose_id == "blow" else \
+	_dyn_pivot = tw["entry"] if _is_blow_pose() else \
 		_piece_root_w + _pair_follow \
 		+ _aim_corr.basis * _piece_track_offset
 	var q := Quaternion.IDENTITY.slerp(
@@ -4028,6 +4090,7 @@ const PANTIES_PULLED_DOWN := {
 	"boner": 1.0,
 	"cum": 1.0,
 	"blow": 1.0,
+	"blow_grossa": 1.0,
 	"titjob": 1.0,
 	"opening": 1.0,
 }
@@ -4039,6 +4102,7 @@ const COAT_SHORTENED := {
 	"boner": 0.0,
 	"cum": 1.0,
 	"blow": 1.0,
+	"blow_grossa": 1.0,
 	"titjob": 1.0,
 	"opening": 1.0,
 }
@@ -4054,6 +4118,7 @@ const COAT_SHORTENED := {
 const PANTIES_PULLED_DOWN_SHAPE := {
 	"cum": "pulled_down_cum",
 	"blow": "pulled_down_blow",
+	"blow_grossa": "pulled_down_blow",
 	"boner": "pulled_down_boner",
 }
 
@@ -4277,6 +4342,76 @@ func _unhandled_input(event: InputEvent) -> void:
 			_free_yaw -= sd.relative.x * 0.005
 			_free_pitch = clampf(_free_pitch - sd.relative.y * 0.005, -1.2, 1.2)
 			get_viewport().set_input_as_handled()
+
+
+## Raio-X da garganta: carrega o estado salvo (padrao OFF na
+## primeira vez). Meta "xray_on" sobrescreve sem salvar.
+func _load_xray_state() -> void:
+	if has_meta("xray_on"):
+		_xray_on = bool(get_meta("xray_on"))
+		_xray_loaded = true
+		return
+	if _xray_loaded:
+		return
+	_xray_loaded = true
+	var cfg := ConfigFile.new()
+	if cfg.load(XRAY_CONFIG_PATH) == OK:
+		_xray_on = bool(cfg.get_value("palco", "raio_x", false))
+	else:
+		_xray_on = false
+
+
+func _save_xray_state() -> void:
+	var cfg := ConfigFile.new()
+	cfg.load(XRAY_CONFIG_PATH)
+	cfg.set_value("palco", "raio_x", _xray_on)
+	cfg.save(XRAY_CONFIG_PATH)
+
+
+func _update_xray_button() -> void:
+	if _xray_button != null:
+		_xray_button.text = "Raio-X: ON" if _xray_on else "Raio-X: OFF"
+
+
+func _on_xray_pressed() -> void:
+	_xray_on = not _xray_on
+	_save_xray_state()
+	_update_xray_button()
+	_apply_xray()
+	print("[PoseStage] raio-x garganta %s" % ("ON" if _xray_on else "OFF"))
+
+
+## Aplica o estado na superficie canal.garganta do modelo dela:
+## OFF = invisivel (a garganta nao aparece no palco); ON = tubo
+## magenta sem teste de profundidade, visivel atraves da cabeca.
+## So a garganta: o canal vaginal mantem o material autorado
+## (interior do opening/ride nao e raio-X). O override sobrevive
+## ao _blow_flush (material da superficie e preservado la).
+func _apply_xray() -> void:
+	_update_xray_button()
+	if _model == null:
+		return
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	if _xray_on:
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		mat.albedo_color = Color(1.0, 0.0, 1.0, 0.55)
+		mat.no_depth_test = true
+		mat.render_priority = 4
+	else:
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		mat.albedo_color = Color(0.0, 0.0, 0.0, 0.0)
+		mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+		mat.render_priority = -2
+	for node in _model.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if mi == null or mi.mesh == null:
+			continue
+		for surf in mi.mesh.get_surface_count():
+			var smat := mi.mesh.surface_get_material(surf)
+			if smat != null and String(smat.resource_name) == "canal.garganta":
+				mi.set_surface_override_material(surf, mat)
 
 
 func _on_clothes_pressed() -> void:

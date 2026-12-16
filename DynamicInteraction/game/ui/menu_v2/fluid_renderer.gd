@@ -93,7 +93,9 @@ func setup(pose: RefCounted, skeleton: Skeleton3D, pose_id: String) -> bool:
 	_event_end_frame = float(_event.get("end", 0.0))
 	_event_end_time = (_event_end_frame - _focus_start) / _fps
 	# Dados bakados (loops resampleados, em coordenadas Godot).
-	var path: String = FLUID_DATA_PATH_FMT % pose_id
+	# blow_grossa reusa o fluido bakado da blow (mesmo evento/ancora).
+	var data_pose_id := "blow" if pose_id == "blow_grossa" else pose_id
+	var path: String = FLUID_DATA_PATH_FMT % data_pose_id
 	if not FileAccess.file_exists(path):
 		return false
 	var file := FileAccess.open(path, FileAccess.READ)

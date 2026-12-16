@@ -1,0 +1,139 @@
+extends "res://poses/hibana_blow.gd"
+## Menu V2 — pose especifica `blow_grossa` (Lucas 2026-12-16).
+##
+## A `blow` herdada foi autorada para boca de ~70 mm. A haste
+## renderizada no palco tem raio p50 de ~40-61 mm (diametro
+## ~80-122 mm, medido nos bins de blow-rosto/selo), entao pinagem
+## sozinha furava labio/bochecha/canal no pico aberto. Esta pose
+## NAO encolhe a peca: ela autora cabeca/rosto/boca para a
+## grossura real, sobre o mesmo corpo/mecanismo da `blow`:
+## - cabeca/pescoco mais erguidos (rosto legivel em perfil, como
+##   na referencia d9988248 e no V30 ato 3; garganta continua
+##   dentro de cabeca/pescoco e a mira do palco re-mira o par);
+## - abertura labial alvo de 112 mm (mandibula + labios + queixo
+##   acompanhando), com o anel do palco selando no diametro local;
+## - bochechas/mandibula afastadas lateralmente com o volume
+##   (boca cheia da referencia, sem o bulge rosa gigante);
+## - lingua sob a haste o ciclo inteiro, ponta junto ao labio
+##   inferior na fase rasa (d9988248);
+## - vaivem/succao/ritmo herdados: ciclo de 18 frames a 19,8 fps
+##   = 1,10 Hz, boca abre no mergulho e segue a peca na retirada.
+## Cabelo: corretivo proprio (copia do da blow) e o palco recolhe
+## so a mecha frontal nesta pose — a cortina de tras fica, para
+## nao ler calota careca. Mao dele: palco assenta uma mao na
+## nuca pelo lado de tras e a outra fora do rosto (ver
+## _seat_blow_hands em pose_stage.gd).
+
+const POSE_ID := "blow_grossa"
+const POSE_NAME := "Blow (grossura)"
+const POSE_DESCRIPTION := "Oral autorado para a grossura real da haste (boca 112 mm)"
+
+## Abertura alvo (mm): haste p50 40-61 mm de raio -> boca precisa
+## abrir na faixa do diametro local, nao nos 70 mm herdados.
+const APERTURE_OPEN_MM := 112.0
+## Drive extra sobre o herdado (62 bot + 28 top = 90 mm de osso
+## para 70 mm de abertura): +42 mm de osso ~ +32 mm de abertura
+## pela resposta sub-linear medida na pose mae.
+const EXTRA_LIP_BOT_MM := 20.0
+const EXTRA_LIP_TOP_MM := 14.0
+const EXTRA_CHIN_MM := 6.0
+const EXTRA_JAW_DEG := 4.0
+## Cabeca erguida: pitch extra distribuido pescoco/cabeca, alem
+## dos -0,50 rad herdados. Negativo levanta o rosto (medido).
+const EXTRA_PITCH_NECK := -0.12
+const EXTRA_PITCH_HEAD := -0.22
+## Bochecha/mandibula para fora com o volume (m, por lado, no
+## quadro local do osso; sinal espelhado L/R no sample).
+const CHEEK_OUT_M := 0.020
+const JAW_OUT_M := 0.014
+const CHIN_OUT_M := 0.010
+## Lingua: alem da retracao herdada, avanco da ponta sob a haste
+## na fase rasa (pressao por baixo, d9988248).
+const TONGUE_FWD_MM := 30.0
+
+const GROSSA_CAMERA_EYE := Vector3(-0.88, 1.06, -0.62)
+const GROSSA_CAMERA_LOOK := Vector3(0.42, 0.84, -0.50)
+
+
+func id() -> String:
+	return POSE_ID
+
+
+func display_name() -> String:
+	return POSE_NAME
+
+
+func camera_eye() -> Vector3:
+	return GROSSA_CAMERA_EYE
+
+
+func camera_look() -> Vector3:
+	return GROSSA_CAMERA_LOOK
+
+
+func lip_gap_mm(frame: float) -> float:
+	return LIP_APERTURE_CLOSED_MM \
+		+ (APERTURE_OPEN_MM - LIP_APERTURE_CLOSED_MM) * lip_fraction(frame)
+
+
+func jaw_angle_deg(frame: float) -> float:
+	return (JAW_OPEN_DEG + EXTRA_JAW_DEG) * jaw_fraction(frame)
+
+
+func _add(out: Dictionary, bone: String, rot: Vector3, pos: Vector3) -> void:
+	if out.has(bone):
+		out[bone]["rot"] = (out[bone]["rot"] as Vector3) + rot
+		out[bone]["pos"] = (out[bone]["pos"] as Vector3) + pos
+	else:
+		out[bone] = {"rot": rot, "pos": pos}
+
+
+func sample(t: float) -> Dictionary:
+	var out: Dictionary = super.sample(t)
+	var frame := frame_for_time(t)
+	var frac := lip_fraction(frame)
+	# Cabeca/pescoco erguidos o ciclo inteiro (nao so no pico):
+	# rosto legivel em perfil e garganta dobrando junto.
+	_add(out, "DEF-spine.004", Vector3(EXTRA_PITCH_NECK, 0.0, 0.0), Vector3.ZERO)
+	_add(out, "DEF-spine.005", Vector3(EXTRA_PITCH_NECK * 0.5, 0.0, 0.0), Vector3.ZERO)
+	_add(out, "DEF-spine.006", Vector3(EXTRA_PITCH_HEAD, 0.0, 0.0), Vector3.ZERO)
+	# Boca para a grossura: labios e queixo acompanham a abertura.
+	for bone in LIP_BOT_BONES:
+		_add(out, bone, Vector3.ZERO,
+			Vector3(0.0, -EXTRA_LIP_BOT_MM * frac / 1000.0, 0.0))
+	for bone in LIP_TOP_BONES:
+		_add(out, bone, Vector3.ZERO,
+			Vector3(0.0, EXTRA_LIP_TOP_MM * frac / 1000.0, 0.0))
+	_add(out, CHIN_BONE, Vector3.ZERO,
+		CHIN_DOWN_DIR * (EXTRA_CHIN_MM * frac / 1000.0))
+	# Volume lateral: bochecha e mandibula abrem caminho para os
+	# lados (nunca afundar/cratera), escalado pelo engajamento.
+	for side in ["L", "R"]:
+		var s := 1.0 if side == "L" else -1.0
+		_add(out, "DEF-cheek.B." + side, Vector3.ZERO,
+			Vector3(s * CHEEK_OUT_M * frac, 0.0, 0.0))
+		_add(out, "DEF-cheek.T." + side, Vector3.ZERO,
+			Vector3(s * CHEEK_OUT_M * 0.7 * frac, 0.0, 0.0))
+		_add(out, "DEF-jaw." + side, Vector3.ZERO,
+			Vector3(s * JAW_OUT_M * frac, 0.0, 0.0))
+		_add(out, "DEF-chin." + side, Vector3.ZERO,
+			Vector3(s * CHIN_OUT_M * frac, 0.0, 0.0))
+	# Lingua sob a haste: ponta avanca na fase rasa (frac baixo) e
+	# pressiona por baixo; no pico a retracao herdada domina.
+	var tongue_fwd := TONGUE_FWD_MM * clampf(1.0 - frac, 0.0, 1.0) / 1000.0
+	_add(out, "DEF-tongue", Vector3.ZERO, Vector3(0.0, tongue_fwd, 0.0))
+	return out
+
+
+func bone_names() -> Array:
+	var out: Array = super.bone_names()
+	for bone in ["DEF-spine.005", "DEF-cheek.B.L", "DEF-cheek.B.R",
+			"DEF-cheek.T.L", "DEF-cheek.T.R", "DEF-jaw.L", "DEF-jaw.R",
+			"DEF-chin.L", "DEF-chin.R"]:
+		if not out.has(bone):
+			out.append(bone)
+	return out
+
+
+func describe() -> String:
+	return "blow_grossa: oral especifico p/ haste de 80-122 mm (boca alvo 112 mm, cabeca erguida, bochecha/mandibula abrindo caminho, lingua sob a haste, selo/deslizamento/succao 1,10 Hz; peca no tamanho normal duro)"

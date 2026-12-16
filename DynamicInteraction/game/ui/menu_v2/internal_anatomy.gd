@@ -43,7 +43,7 @@ const CANALS := {
 
 ## Pose -> canal que a peca mira ("" = sem canal: base/titjob).
 const POSE_CANAL := {
-	"blow": "garganta",
+	"blow": "garganta", "blow_grossa": "garganta",
 	"ride": "vaginal", "amazon": "vaginal", "ass": "vaginal",
 	"boner": "vaginal", "cum": "vaginal", "opening": "vaginal",
 }

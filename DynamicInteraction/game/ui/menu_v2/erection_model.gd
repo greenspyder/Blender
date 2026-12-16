@@ -41,6 +41,8 @@ const STIMULUS_NORM := 0.012
 const POSE_PARAMS := {
 	"blow": {"h0": 1.0, "pressure": 0.85, "v_peak": 0.16,
 		"contact_frac": 0.75, "freq": 1.10, "zone": "garganta"},
+	"blow_grossa": {"h0": 1.0, "pressure": 0.85, "v_peak": 0.16,
+		"contact_frac": 0.75, "freq": 1.10, "zone": "garganta"},
 	"ride": {"h0": 0.90, "pressure": 0.70, "v_peak": 0.14,
 		"contact_frac": 0.65, "freq": 1.33, "zone": "canal"},
 	"amazon": {"h0": 0.88, "pressure": 0.75, "v_peak": 0.12,

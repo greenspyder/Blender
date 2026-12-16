@@ -11,6 +11,7 @@ const STAGE_SCENE := "res://ui/menu_v2/pose_stage.tscn"
 const POSES: Array[String] = [
 	"ride",
 	"blow",
+	"blow_grossa",
 	"amazon",
 	"ass",
 	"boner",
@@ -23,6 +24,7 @@ const POSES: Array[String] = [
 const POSE_DISPLAY: Dictionary = {
 	"ride": "Ride",
 	"blow": "Blow",
+	"blow_grossa": "Blow (grossura)",
 	"amazon": "Amazon",
 	"ass": "Ass",
 	"boner": "Boner",
