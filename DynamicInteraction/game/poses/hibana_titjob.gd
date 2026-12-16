@@ -11,9 +11,15 @@ extends RefCounted
 ## enquadramento, conectada à base da peça (padrão amazon, ~78 mm).
 ##
 ## Dados medidos no `hibana_titjob_pose.blend` (frame base 100):
-## - Cena: frames 100-148 (ciclo de bombeio, 48 fr @ 24 fps = 0,5 Hz ADOTADO;
-##   sem período limpo medido no vídeo: autocorrelação dos dense_fluid_titjob
-##   é plana — ver TITJOB_CHEST_REPORT.md).
+## - Cena: frames 100-148 (ciclo de bombeio da fonte). A VELOCIDADE no
+##   jogo segue a referencia V30 ato 5 (frente 7, 2026-12-16): maos dela
+##   na haste a 2,40 Hz subindo p/ 3,00 Hz (rampa de 6 s, depois segura
+##   3,00) — o 0,5 Hz adotado da fonte lia parado contra o video. A
+##   amplitude foi reequilibrada p/ a frequencia nova: giro de punho
+##   x0,45 (a 2,7 Hz o giro cheio virava batida de punho e soltava a
+##   haste) e translacao do braco x1,9 (excursao da mao ~11 -> ~21 mm,
+##   bombeio legivel sem sair do contato). Squeeze do jogador (0.2) e
+##   seios H16 intactos: canais de seio seguem zero, sem aperto inicial.
 ## - Postura no frame base: quadril (0, 0,050, 0,390), cabeça (0, 0,007,
 ##   0,911), peito (0, -0,064, 0,587) (Blender, metros); seios L/R
 ##   (+-0,113, -0,018, 0,727), meio (0, -0,018, 0,727).
@@ -74,13 +80,22 @@ const FRAMING := {"base": 6, "zoom": 1.0, "reach": 0.60, "height": 0.10, "floor"
 const PENIS_PATH := "res://assets/penis_hibana.glb"
 const LINEART_PATH := "res://assets/hibana_lineart.glb"
 
-## Câmera do par (Menu V2): lateral três-quartos, fora da cadeira.
-## A frontal antiga (0, 1,45, 1,15) caía atrás do encosto (z=0,695,
-## topo 1,76) e a tela abria marrom; o POV dele (0, 1,85, 0,35) cai
-## dentro do cabelo dela. Renderizado e lido: esta vista mostra o
-## par inteiro, o apoio dos joelhos e as mãos no contato.
-const CAMERA_EYE := Vector3(-1.750000, 1.450000, 0.150000)
-const CAMERA_LOOK := Vector3(0.000000, 1.150000, 0.050000)
+## Câmera do par (Menu V2, frente 7): FRONTAL julgavel do par —
+## diagonal frontal tres-quartos alta (-1,55, 1,80, -0,85
+## -> 0, 1,15, 0,10). Renderizadas e lidas as alternativas: frontal
+## dela/POV dele e impossivel nesta geometria (encosto da cadeira
+## atras, tronco dele curvado sobre ela na frente — a tela vira
+## parede marrom/tronco, candidatas pov/alto da frente 7); a lateral
+## antiga (-1,75, 1,45, 0,15) mostrava o contato mas as bolinhas dos
+## seios colapsavam (7 px) e o aperto nao lia de frente. Nesta vista:
+## par inteiro, apoio (plataforma dos joelhos dela, apoio de pes e
+## assento dele), peca entre os seios, maos dela na haste e maos dele
+## sem/com aperto; bolinhas dos seios separadas o bastante p/
+## arrastar cada um p/ o centro. A vista de tras/frontal do par e a
+## LATERAL de perfil ficam a uma orbita de distancia (alvo no centro
+## do par) — folha frente 7 mostra frontal, perfil e forma.
+const CAMERA_EYE := Vector3(-1.550000, 1.800000, -0.850000)
+const CAMERA_LOOK := Vector3(0.000000, 1.150000, 0.100000)
 
 
 func camera_eye() -> Vector3:
@@ -99,13 +114,17 @@ const FOCUS_START_FRAME := 100
 const FOCUS_END_FRAME := 148
 const CYCLE_FRAMES := 48
 const CYCLE_FPS := 24.0
-const CYCLE_HZ := 0.5
+## Bombeio na velocidade da referencia (V30 ato 5): 2,40 -> 3,00 Hz.
+const CYCLE_HZ_START := 2.40
+const CYCLE_HZ_END := 3.00
+const CYCLE_RAMP_S := 6.0
+const CYCLE_HZ := CYCLE_HZ_END
 const CYCLE_PERIOD := 1.0 / CYCLE_HZ
 ## TODO: postura medida no foco (mundo, metros).
 const HIPS_POS := Vector3(0.000000, 1.050000, -0.069000)
 const HEAD_POS := Vector3(0.000000, 1.581000, -0.025000)
 const PENIS_TIP := Vector3(-0.005190, 1.324878, 0.121703)
-const CAMERA_POS := Vector3(-1.750000, 1.450000, 0.150000)
+const CAMERA_POS := Vector3(-1.550000, 1.800000, -0.850000)
 
 ## O corpo NÃO se move no foco (só as mãos bombeiam, via sample()).
 const BODY_FROZEN := false
@@ -169,14 +188,14 @@ const CHANNELS := [
 		"bone": "DEF-upper_arm.L", "label": "upper_arm_L",
 		"amp_rot": Vector3(0.00000, 0.00000, 0.00000),
 		"peak_rot": Vector3(0.50000, 0.50000, 0.50000),
-		"amp_pos": Vector3(0.00229, 0.01136, 0.01069),
+		"amp_pos": Vector3(0.00435, 0.02158, 0.02031),
 		"peak_pos": Vector3(0.25000, 0.75000, 0.75000),
 	},
 	{
 		"bone": "DEF-upper_arm.R", "label": "upper_arm_R",
 		"amp_rot": Vector3(0.00000, 0.00000, 0.00000),
 		"peak_rot": Vector3(0.50000, 0.50000, 0.50000),
-		"amp_pos": Vector3(0.00697, 0.01263, 0.01249),
+		"amp_pos": Vector3(0.01324, 0.02400, 0.02373),
 		"peak_pos": Vector3(0.75000, 0.75000, 0.75000),
 	},
 	{
@@ -195,14 +214,14 @@ const CHANNELS := [
 	},
 	{
 		"bone": "DEF-hand.L", "label": "hand_L",
-		"amp_rot": Vector3(0.36637, 0.24791, 0.05415),
+		"amp_rot": Vector3(0.16487, 0.11156, 0.02437),
 		"peak_rot": Vector3(0.24978, 0.24939, 0.25557),
 		"amp_pos": Vector3(0.00000, 0.00000, 0.00000),
 		"peak_pos": Vector3(0.50000, 0.50000, 0.50000),
 	},
 	{
 		"bone": "DEF-hand.R", "label": "hand_R",
-		"amp_rot": Vector3(0.07919, 0.39038, 0.23041),
+		"amp_rot": Vector3(0.03564, 0.17567, 0.10368),
 		"peak_rot": Vector3(0.24588, 0.25062, 0.24871),
 		"amp_pos": Vector3(0.00000, 0.00000, 0.00000),
 		"peak_pos": Vector3(0.50000, 0.50000, 0.50000),
@@ -210,9 +229,25 @@ const CHANNELS := [
 ]
 
 
-## Fase do ciclo de bombeio (0-1) para o tempo t em segundos.
+## Frequencia instantanea do bombeio (Hz): rampa 2,40 -> 3,00 em 6 s.
+func cycle_hz(t: float) -> float:
+	var k := clampf(t / CYCLE_RAMP_S, 0.0, 1.0)
+	return lerpf(CYCLE_HZ_START, CYCLE_HZ_END, k)
+
+
+## Fase do ciclo de bombeio (0-1) para o tempo t: integral da rampa
+## (sem salto de fase quando a frequencia sobe).
 func cycle_phase(t: float) -> float:
-	return fposmod(t * CYCLE_HZ, 1.0)
+	var tt := maxf(t, 0.0)
+	var slope := (CYCLE_HZ_END - CYCLE_HZ_START) / CYCLE_RAMP_S
+	var cycles: float
+	if tt <= CYCLE_RAMP_S:
+		cycles = CYCLE_HZ_START * tt + 0.5 * slope * tt * tt
+	else:
+		cycles = CYCLE_HZ_START * CYCLE_RAMP_S \
+			+ 0.5 * slope * CYCLE_RAMP_S * CYCLE_RAMP_S \
+			+ CYCLE_HZ_END * (tt - CYCLE_RAMP_S)
+	return fposmod(cycles, 1.0)
 
 
 func _chan(phase: float, amp: float, peak: float) -> float:
@@ -870,4 +905,4 @@ func fluid_mode(zone: String, piece_engaged: bool) -> String:
 
 
 func describe() -> String:
-	return "titjob: ajoelhada, peça vertical entre os seios, duas mãos bombeando 0,5 Hz, fluido crescente no peito f148-244, saco sem contracao"
+	return "titjob: ajoelhada, peça vertical entre os seios, duas mãos bombeando 2,40-3,00 Hz, fluido crescente no peito f148-244, saco sem contracao"
