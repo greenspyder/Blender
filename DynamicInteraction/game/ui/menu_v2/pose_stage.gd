@@ -1084,7 +1084,8 @@ func _load_male() -> void:
 
 
 ## Cadeira do titjob (Lucas, 2026-12-15): ele sentado de frente para ela
-## ajoelhada. Assento sob a pelve dele (y~1,04, pelve em 1,21 — ela
+## ajoelhada, recuado e deitado para tras (sem clipping nela).
+## Assento sob a pelve dele (y~1,02, pelve em 1,20 z=0,40 — ela
 ## ajoelha em superficie a ~0,55 e os seios estao a 1,45, entao a
 ## cadeira e alta, com apoio de pes a 0,47 onde os pes dele pousam).
 ## Encosto atras dele (+Z); ele olha -Z, para ela. So nesta pose.
@@ -1096,17 +1097,17 @@ func _add_titjob_chair() -> void:
 	mat.albedo_color = Color(0.23, 0.15, 0.10)
 	mat.roughness = 0.85
 	var parts := [
-		[Vector3(0.0, 1.02, 0.41), Vector3(0.52, 0.05, 0.42)], # assento
-		[Vector3(0.0, 1.40, 0.615), Vector3(0.52, 0.72, 0.05)], # encosto
-		[Vector3(-0.23, 0.50, 0.23), Vector3(0.05, 1.0, 0.05)], # perna frente L
-		[Vector3(0.23, 0.50, 0.23), Vector3(0.05, 1.0, 0.05)], # perna frente R
-		[Vector3(-0.23, 0.50, 0.59), Vector3(0.05, 1.0, 0.05)], # perna tras L
-		[Vector3(0.23, 0.50, 0.59), Vector3(0.05, 1.0, 0.05)], # perna tras R
-		[Vector3(0.0, 0.47, 0.16), Vector3(0.52, 0.04, 0.18)], # apoio de pes
-		[Vector3(-0.30, 1.33, 0.31), Vector3(0.06, 0.04, 0.44)], # braco L (mao dele em repouso, sem aperto)
-		[Vector3(0.30, 1.33, 0.31), Vector3(0.06, 0.04, 0.44)], # braco R
-		[Vector3(-0.30, 1.17, 0.15), Vector3(0.05, 0.30, 0.05)], # suporte braco L
-		[Vector3(0.30, 1.17, 0.15), Vector3(0.05, 0.30, 0.05)], # suporte braco R
+		[Vector3(0.0, 1.02, 0.48), Vector3(0.52, 0.05, 0.42)], # assento
+		[Vector3(0.0, 1.40, 0.695), Vector3(0.52, 0.72, 0.05)], # encosto
+		[Vector3(-0.23, 0.50, 0.30), Vector3(0.05, 1.0, 0.05)], # perna frente L
+		[Vector3(0.23, 0.50, 0.30), Vector3(0.05, 1.0, 0.05)], # perna frente R
+		[Vector3(-0.23, 0.50, 0.66), Vector3(0.05, 1.0, 0.05)], # perna tras L
+		[Vector3(0.23, 0.50, 0.66), Vector3(0.05, 1.0, 0.05)], # perna tras R
+		[Vector3(0.0, 0.47, 0.24), Vector3(0.52, 0.04, 0.18)], # apoio de pes
+		[Vector3(-0.31, 1.31, 0.40), Vector3(0.06, 0.04, 0.44)], # braco L (mao dele em repouso, sem aperto)
+		[Vector3(0.31, 1.31, 0.40), Vector3(0.06, 0.04, 0.44)], # braco R
+		[Vector3(-0.31, 1.17, 0.24), Vector3(0.05, 0.30, 0.05)], # suporte braco L
+		[Vector3(0.31, 1.17, 0.24), Vector3(0.05, 0.30, 0.05)], # suporte braco R
 	]
 	for part in parts:
 		var mi := MeshInstance3D.new()
