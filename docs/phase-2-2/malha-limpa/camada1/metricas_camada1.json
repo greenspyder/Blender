@@ -1,0 +1,139 @@
+{
+ "limpa_sha256": "65dcf9e8287e6d86d6880f2a606246b200791c5c5a0ee6c841bfe08e486cb93e",
+ "patch_sha256": "5dd461c3317dc755e90272914058cc84311476f20b0cbc2e46ad06ed685b3b0d",
+ "atual_sha256": "348dce878072dfc9d307c08ee9d7577b00dd6b7c4c31bbb266624365a09101ea",
+ "juntas": 927,
+ "body011_tris": {
+  "limpa": 51956,
+  "cortados": 7606,
+  "ficam": 44350
+ },
+ "patch": {
+  "verts": 3609,
+  "tris": 6941,
+  "borda_verts": 281,
+  "banda_blend_verts": 667,
+  "borda_dist_limpa_mm": {
+   "med": 7.6,
+   "p95": 32.3,
+   "max": 49.9
+  },
+  "deslocamento_mm": {
+   "med_banda": 3.5,
+   "p95_banda": 25.0,
+   "max": 49.9
+  },
+  "interior_intacto_verts": 2942
+ },
+ "areola": {
+  "verts": 770,
+  "tris": 1440,
+  "verbatim": true
+ },
+ "rosto": {
+  "eye.white.002": {
+   "imagem": "emit_eye_white_002",
+   "bytes": 27492,
+   "sha256": "af8632b6fba6f401eabd222658fd7d4b1c1efe1ca4fc2d198b5c11cdada06ed0",
+   "uv_verts": 660,
+   "uv_range": [
+    [
+     0.101,
+     0.049
+    ],
+    [
+     0.997,
+     0.621
+    ]
+   ]
+  },
+  "eyelashes.002": {
+   "imagem": "emit_eyelashes_002",
+   "bytes": 51512,
+   "sha256": "fe94557908f8f06050bbb2a6947c35473e4d7fb2b2dfa64dbb7a4a7538a03190",
+   "uv_verts": 2495,
+   "uv_range": [
+    [
+     0.003,
+     0.434
+    ],
+    [
+     0.424,
+     0.997
+    ]
+   ]
+  },
+  "skin.face.002": {
+   "imagem": "emit_skin_face_002",
+   "bytes": 36683,
+   "sha256": "cdb142c598d50f1d7f348f59cb32f1a6b8396c68663a404b186d649f7e5829ea",
+   "uv_verts": 342,
+   "uv_range": [
+    [
+     -0.409,
+     0.503
+    ],
+    [
+     0.339,
+     0.86
+    ]
+   ]
+  },
+  "eyes.002": {
+   "imagem": "emit_eyes_002",
+   "bytes": 31089,
+   "sha256": "06894999ab3713bc19f9946fe03ae0db147c245b642c1ee5f97d0b354e8381cc",
+   "uv_verts": 1482,
+   "uv_range": [
+    [
+     0.331,
+     0.22
+    ],
+    [
+     0.881,
+     0.952
+    ]
+   ]
+  }
+ },
+ "hair_back": {
+  "metodo": "hair.front.004 limpa espelhada z=2*0.045-z, pesos rigidos DEF-spine.006",
+  "prims": [
+   {
+    "mat": "hair.sam.007",
+    "verts": 17056,
+    "tris": 8528,
+    "bbox_min": [
+     -0.13899999856948853,
+     1.406999945640564,
+     -0.08500000089406967
+    ],
+    "bbox_max": [
+     0.13899999856948853,
+     1.8480000495910645,
+     -0.04899999871850014
+    ]
+   },
+   {
+    "mat": "hair.sam.009",
+    "verts": 672,
+    "tris": 336,
+    "bbox_min": [
+     -0.11699999868869781,
+     1.503000020980835,
+     -0.08299999684095383
+    ],
+    "bbox_max": [
+     0.11699999868869781,
+     1.6230000257492065,
+     -0.07500000298023224
+    ]
+   }
+  ]
+ },
+ "out": {
+  "path": "/home/hatch/workspace/scratch/malha-limpa-2026-12-15/camada1/hibana_limpa_v1.glb",
+  "bytes": 11282916,
+  "sha256": "1efeb596128ae88b29606bab7d47341ab6c4bdc2f0e7bea4907ef49642177666"
+ }
+}

@@ -1,0 +1,364 @@
+{
+ "blend": "/home/hatch/workspace/rose-1.4.10/phase-2-1-2/proj-hibana/blender-models/hibana_base.blend",
+ "blend_sha256": "7ae57bdd61579862cd0f38699d1f31a25f70d48f3c721ed3c7b087955ffb99aa",
+ "blender": "4.0.2",
+ "saida": "/home/hatch/workspace/scratch/malha-limpa-2026-12-15/export/hibana_limpa.glb",
+ "saida_sha256": "65dcf9e8287e6d86d6880f2a606246b200791c5c5a0ee6c841bfe08e486cb93e",
+ "saida_bytes": 8896256,
+ "rest_juntas": "herdado do GLB de referencia hibana.glb sha256 799d83809ff1fc4ebfe9706f976e6e0e2ab91711e6fdc247da9e69a5c9f65d3c",
+ "juntas": 927,
+ "erro_max_pos_junta_vs_pose_frame2_m": 7.358932240076181e-07,
+ "meshes": [
+  {
+   "objeto": "body.006",
+   "verts_avaliados": 250,
+   "tris": 320,
+   "vertices_sem_peso_osso": 0,
+   "aabb_min": [
+    -0.057676151394844055,
+    1.4812166690826416,
+    0.06383071094751358
+   ],
+   "aabb_max": [
+    0.05716355890035629,
+    1.5060161352157593,
+    0.0867420956492424
+   ],
+   "prims": [
+    {
+     "material": "clothes.007",
+     "verts": 250,
+     "tris": 320
+    }
+   ],
+   "forma": "pose kat.001 frame 2"
+  },
+  {
+   "objeto": "body.009",
+   "verts_avaliados": 1466,
+   "tris": 2828,
+   "vertices_sem_peso_osso": 0,
+   "aabb_min": [
+    -0.14326539635658264,
+    -0.007130136713385582,
+    -0.05357382819056511
+   ],
+   "aabb_max": [
+    0.14326535165309906,
+    0.12357629090547562,
+    0.2153618335723877
+   ],
+   "prims": [
+    {
+     "material": "clothes.019",
+     "verts": 1573,
+     "tris": 2828
+    }
+   ],
+   "forma": "pose kat.001 frame 2"
+  },
+  {
+   "objeto": "body.010",
+   "verts_avaliados": 21400,
+   "tris": 41760,
+   "vertices_sem_peso_osso": 0,
+   "aabb_min": [
+    -0.5529584884643555,
+    0.7788066864013672,
+    -0.20257917046546936
+   ],
+   "aabb_max": [
+    0.5529582500457764,
+    1.8331483602523804,
+    0.17430680990219116
+   ],
+   "prims": [
+    {
+     "material": "clothes.019",
+     "verts": 17000,
+     "tris": 31600
+    },
+    {
+     "material": "clothes.020",
+     "verts": 2917,
+     "tris": 4608
+    },
+    {
+     "material": "clothes.006",
+     "verts": 1453,
+     "tris": 2304
+    },
+    {
+     "material": "clothes.015",
+     "verts": 2993,
+     "tris": 3248
+    }
+   ],
+   "forma": "rest (pose_position=REST)"
+  },
+  {
+   "objeto": "body.011",
+   "verts_avaliados": 26390,
+   "tris": 52604,
+   "vertices_sem_peso_osso": 0,
+   "aabb_min": [
+    -0.6157177090644836,
+    -0.0009648319100961089,
+    -0.11667422950267792
+   ],
+   "aabb_max": [
+    0.615717887878418,
+    1.5619964599609375,
+    0.15829846262931824
+   ],
+   "prims": [
+    {
+     "material": "skin.001",
+     "verts": 29191,
+     "tris": 51956
+    },
+    {
+     "material": "glare.014",
+     "verts": 70,
+     "tris": 72
+    },
+    {
+     "material": "skin.nipple.005",
+     "verts": 317,
+     "tris": 544
+    },
+    {
+     "material": "glare.003",
+     "verts": 36,
+     "tris": 32
+    }
+   ],
+   "forma": "rest (pose_position=REST)"
+  },
+  {
+   "objeto": "dress.001",
+   "verts_avaliados": 3897,
+   "tris": 7356,
+   "vertices_sem_peso_osso": 0,
+   "aabb_min": [
+    -0.20415553450584412,
+    0.6284809708595276,
+    -0.15840378403663635
+   ],
+   "aabb_max": [
+    0.20500509440898895,
+    1.5054652690887451,
+    0.19534051418304443
+   ],
+   "prims": [
+    {
+     "material": "clothes.033",
+     "verts": 3940,
+     "tris": 6700
+    },
+    {
+     "material": "clothes.011",
+     "verts": 272,
+     "tris": 408
+    },
+    {
+     "material": "clothes.007",
+     "verts": 81,
+     "tris": 104
+    },
+    {
+     "material": "skin.001",
+     "verts": 120,
+     "tris": 144
+    }
+   ],
+   "forma": "rest (pose_position=REST)"
+  },
+  {
+   "objeto": "hair.front.004",
+   "verts_avaliados": 4442,
+   "tris": 8864,
+   "vertices_sem_peso_osso": 4442,
+   "aabb_min": [
+    -0.1388871818780899,
+    1.4065816402435303,
+    0.13862299919128418
+   ],
+   "aabb_max": [
+    0.13911034166812897,
+    1.8482251167297363,
+    0.17496705055236816
+   ],
+   "prims": [
+    {
+     "material": "hair.sam.007",
+     "verts": 17056,
+     "tris": 8528
+    },
+    {
+     "material": "hair.sam.009",
+     "verts": 672,
+     "tris": 336
+    }
+   ],
+   "forma": "pose kat.001 frame 2"
+  },
+  {
+   "objeto": "hair.front.005",
+   "verts_avaliados": 3312,
+   "tris": 6608,
+   "vertices_sem_peso_osso": 3312,
+   "aabb_min": [
+    -0.16356979310512543,
+    1.435441255569458,
+    -0.02233215607702732
+   ],
+   "aabb_max": [
+    0.16379298269748688,
+    1.766599416732788,
+    0.11274318397045135
+   ],
+   "prims": [
+    {
+     "material": "hair.sam.007",
+     "verts": 5088,
+     "tris": 2544
+    },
+    {
+     "material": "hair.sam.009",
+     "verts": 8128,
+     "tris": 4064
+    }
+   ],
+   "forma": "pose kat.001 frame 2"
+  },
+  {
+   "objeto": "head.002",
+   "verts_avaliados": 24478,
+   "tris": 48144,
+   "vertices_sem_peso_osso": 0,
+   "aabb_min": [
+    -0.1273770034313202,
+    1.503578543663025,
+    -0.04250286519527435
+   ],
+   "aabb_max": [
+    0.12759995460510254,
+    1.8424792289733887,
+    0.17305001616477966
+   ],
+   "prims": [
+    {
+     "material": "skin.face.003",
+     "verts": 10777,
+     "tris": 19664
+    },
+    {
+     "material": "glare.014",
+     "verts": 50,
+     "tris": 64
+    },
+    {
+     "material": "eye.white.002",
+     "verts": 660,
+     "tris": 1024
+    },
+    {
+     "material": "eyelashes.002",
+     "verts": 2495,
+     "tris": 1248
+    },
+    {
+     "material": "hair.sam.007",
+     "verts": 6519,
+     "tris": 12016
+    },
+    {
+     "material": "teeth.002",
+     "verts": 1386,
+     "tris": 2560
+    },
+    {
+     "material": "mouth",
+     "verts": 2213,
+     "tris": 3984
+    },
+    {
+     "material": "tongue",
+     "verts": 1009,
+     "tris": 1968
+    },
+    {
+     "material": "skin.lips",
+     "verts": 656,
+     "tris": 1088
+    },
+    {
+     "material": "skin.face.002",
+     "verts": 342,
+     "tris": 528
+    },
+    {
+     "material": "eyes.002",
+     "verts": 1482,
+     "tris": 2784
+    },
+    {
+     "material": "skin.face.004",
+     "verts": 726,
+     "tris": 1216
+    }
+   ],
+   "forma": "pose kat.001 frame 2"
+  },
+  {
+   "objeto": "head.003",
+   "verts_avaliados": 45,
+   "tris": 64,
+   "vertices_sem_peso_osso": 0,
+   "aabb_min": [
+    0.004960519261658192,
+    1.5742994546890259,
+    0.14681120216846466
+   ],
+   "aabb_max": [
+    0.00993270706385374,
+    1.5786439180374146,
+    0.14934507012367249
+   ],
+   "prims": [
+    {
+     "material": "glare.014",
+     "verts": 45,
+     "tris": 64
+    }
+   ],
+   "forma": "pose kat.001 frame 2"
+  }
+ ],
+ "materiais": [
+  "clothes.007",
+  "clothes.019",
+  "hair.sam.007",
+  "hair.sam.009",
+  "skin.face.003",
+  "glare.014",
+  "eye.white.002",
+  "eyelashes.002",
+  "teeth.002",
+  "mouth",
+  "tongue",
+  "skin.lips",
+  "skin.face.002",
+  "eyes.002",
+  "skin.face.004",
+  "clothes.020",
+  "clothes.006",
+  "clothes.015",
+  "skin.001",
+  "skin.nipple.005",
+  "glare.003",
+  "clothes.033",
+  "clothes.011"
+ ]
+}

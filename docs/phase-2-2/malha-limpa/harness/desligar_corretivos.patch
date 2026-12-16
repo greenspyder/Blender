@@ -1,0 +1,40 @@
+diff --git a/DynamicInteraction/game/ui/menu_v2/pose_stage.gd b/DynamicInteraction/game/ui/menu_v2/pose_stage.gd
+index b27b205..d6d4a75 100644
+--- a/DynamicInteraction/game/ui/menu_v2/pose_stage.gd
++++ b/DynamicInteraction/game/ui/menu_v2/pose_stage.gd
+@@ -425,8 +425,8 @@ func _setup(pose_id: String, script_path: String) -> void:
+ 	# cadeia (shear 0,42 no DEF-spine.002); o blendshape local move so os
+ 	# verts da banda das nadegas (1035 entradas por posicao) e nao toca
+ 	# nenhum osso. So na amazon.
+-	_apply_amazon_buttock_fix()
+-	_apply_buttock_clothes_fix()
++	# LIMPA-OFF harness malha-limpa: _apply_amazon_buttock_fix() # buttock_corrective_<pose>.json + amazon_buttock_corrective.json
++	# LIMPA-OFF harness malha-limpa: _apply_buttock_clothes_fix() # buttock_corrective_<pose>_clothes.json
+ 	# Cabelo da frente (D-N5, rota b2): corretivo por pose em espaco de
+ 	# repouso (hair_front_corrective_<pose>.json). Mesma ideia da cauda
+ 	# da amazon, nas mechas da frente + topo do capuz, nunca na cortina.
+@@ -434,7 +434,7 @@ func _setup(pose_id: String, script_path: String) -> void:
+ 	# lamina tem duas camadas — o cabelo lilas e a pele da coroa,
+ 	# esticadas pelas mesmas escalas da cabeca; o corretivo remove so
+ 	# a componente de estiramento (.005/.006), o rosto fica ~intacto.
+-	_apply_hair_front_fix()
++	# LIMPA-OFF harness malha-limpa: _apply_hair_front_fix() # hair_front_corrective_<pose>.json
+ 	# Peito centro/underbust (F1e): corretivo por pose desenhado em
+ 	# espaco posado (suavizacao Taubin sobre a superficie posada) e
+ 	# convertido para delta de repouso via J^-1 do skinning da pose
+@@ -447,13 +447,13 @@ func _setup(pose_id: String, script_path: String) -> void:
+ 	# Redondeza das nádegas por pose (Corpo Redondo): morph analítico
+ 	# da pele + roupas, com peso por pose (0 = sem efeito: ass/ride).
+ 	# Aplica uma vez ao carregar; o skinning carrega o deslocamento.
+-	ButtockRoundnessScript.apply_to_model(_model, _pose_id)
++	# LIMPA-OFF harness malha-limpa: ButtockRoundnessScript.apply_to_model(_model, _pose_id) # buttock_roundness.gd
+ 	# Divisao das nadegas na flexao (frente C): campo simetrico de
+ 	# repouso (sulco/paredes/coroas + oclusao + normais), peso continuo
+ 	# pelo swing medio das coxas (smoothstep 35-85 graus vs pose base;
+ 	# base = peso 0, sem reconstruir malha). Pele + roupa pelo mesmo
+ 	# campo. Ver buttock_flexion.gd.
+-	ButtockFlexionScript.apply_to_model(_model, _skeleton, _pose_id)
++	# LIMPA-OFF harness malha-limpa: ButtockFlexionScript.apply_to_model(_model, _skeleton, _pose_id) # buttock_flexion.gd
+ 	# Guarda-roupa V30 (D-N7): calcinha no lugar do vestido, com o
+ 	# estado por pose (cobrindo no ato 1, afastada nos atos 2/4/3/5).
+ 	_apply_wardrobe_v30()

@@ -1,0 +1,33 @@
+== degraus LIMPA v0 (fonte, sem reparo)  (hibana_limpa.glb)
+  body.011 prim0   arestas mascara   1849 | L1>0,12   588 >0,25   160 >0,50   50 | verts env.   427 | L1 p95 0.413 p99 0.525 max 0.532
+  todas as prims   arestas mascara   6720 | L1>0,12   826 >0,25   194 >0,50   50 | verts env.   659 | L1 p95 0.184 p99 0.463 max 0.532
+  mascara>0,5: 424 verts; massa/junta DEF-thigh.R=170 DEF-thigh.L=165 DEF-thigh.R.001=26 DEF-thigh.L.001=25 DEF-spine=15 DEF-pelvis.R=12 DEF-pelvis.L=12 root=0
+  fora-mascara lateral (|x|0,18-0,32,post): arestas 0 L1>0,12 0 >0,25 0 max 0.000
+  degraus fortes L1>0,25 na mascara: y med 0.860 (p10 0.841 p90 0.865), |x| med 0.077, z med -0.039
+== degraus ATUAL ce3b786 (com reparo 4154991)  (hibana_ce3b786.glb)
+  body.011 prim0   arestas mascara   2562 | L1>0,12   541 >0,25    69 >0,50   27 | verts env.   427 | L1 p95 0.196 p99 0.510 max 0.709
+  todas as prims   arestas mascara   9546 | L1>0,12   957 >0,25   138 >0,50   60 | verts env.   804 | L1 p95 0.158 p99 0.313 max 0.833
+  mascara>0,5: 405 verts; massa/junta DEF-thigh.R=154 DEF-thigh.L=152 DEF-spine=27 DEF-pelvis.R=22 DEF-pelvis.L=22 DEF-thigh.L.001=14 DEF-thigh.R.001=14 root=0
+  fora-mascara lateral (|x|0,18-0,32,post): arestas 0 L1>0,12 0 >0,25 0 max 0.000
+  degraus fortes L1>0,25 na mascara: y med 0.843 (p10 0.797 p90 0.914), |x| med 0.003, z med -0.007
+== degraus VARIANTE limpa+dobra  (hibana_limpa_dobra.glb)
+  body.011 prim0   arestas mascara   1849 | L1>0,12    40 >0,25     0 >0,50    0 | verts env.    69 | L1 p95 0.119 p99 0.124 max 0.143
+  todas as prims   arestas mascara   6720 | L1>0,12   247 >0,25     0 >0,50    0 | verts env.   294 | L1 p95 0.119 p99 0.131 max 0.198
+  mascara>0,5: 424 verts; massa/junta DEF-thigh.R=165 DEF-thigh.L=160 DEF-thigh.R.001=30 DEF-thigh.L.001=30 DEF-spine=15 DEF-pelvis.R=12 DEF-pelvis.L=12 root=0
+  fora-mascara lateral (|x|0,18-0,32,post): arestas 0 L1>0,12 0 >0,25 0 max 0.000
+== esticamento dobra LIMPA v0 (tris 730, laterais |x|>0,10: 260)
+  base   aresta p50 1.03 p95 1.16 p99 1.34 max 1.63 | >2x 0 | lateral p95 1.12 max 1.41 | area<0,2 0 flips 0
+  ride   aresta p50 1.01 p95 1.73 p99 2.63 max 4.19 | >2x 60 | lateral p95 1.52 max 2.70 | area<0,2 0 flips 28
+  boner  aresta p50 1.00 p95 1.63 p99 2.40 max 3.88 | >2x 48 | lateral p95 1.43 max 2.47 | area<0,2 0 flips 30
+== esticamento dobra ATUAL ce3b786 (tris 996, laterais |x|>0,10: 499)
+  base   aresta p50 1.02 p95 1.48 p99 1.80 max 2.57 | >2x 6 | lateral p95 1.49 max 2.57 | area<0,2 0 flips 0
+  ride   aresta p50 1.03 p95 4.31 p99 6.12 max 8.62 | >2x 566 | lateral p95 4.40 max 8.62 | area<0,2 0 flips 17
+  boner  aresta p50 1.00 p95 4.14 p99 5.79 max 8.06 | >2x 550 | lateral p95 4.16 max 8.06 | area<0,2 0 flips 3
+== esticamento dobra VARIANTE limpa+dobra (tris 730, laterais |x|>0,10: 260)
+  base   aresta p50 1.03 p95 1.17 p99 1.41 max 1.85 | >2x 0 | lateral p95 1.11 max 1.65 | area<0,2 0 flips 0
+  ride   aresta p50 1.02 p95 1.66 p99 2.84 max 5.39 | >2x 69 | lateral p95 1.54 max 4.23 | area<0,2 0 flips 31
+  boner  aresta p50 1.00 p95 1.53 p99 2.65 max 5.06 | >2x 66 | lateral p95 1.45 max 3.84 | area<0,2 2 flips 32
+== deslocamento variante vs limpa (mesma pose, LBS)
+  base   regiao dobra p50 0.0mm p95 1.3mm max 2.7mm | fora max 0.11mm
+  ride   regiao dobra p50 0.0mm p95 6.0mm max 13.2mm | fora max 0.65mm
+  boner  regiao dobra p50 0.0mm p95 5.4mm max 11.9mm | fora max 0.68mm
