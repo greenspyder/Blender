@@ -56,7 +56,7 @@ static func _field_mesh(mi: MeshInstance3D) -> int:
 			var n := norms[i] if i < norms.size() else Vector3.ZERO
 			var post := clampf((-n.z - 0.02) / 0.40, 0.0, 1.0)
 			post = maxf(post, 1.0 - smoothstep(-0.06, -0.01, v.z))
-			var yband := smoothstep(0.74, 0.86, v.y) * (1.0 - smoothstep(1.10, 1.24, v.y))
+			var yband := smoothstep(0.66, 0.80, v.y) * (1.0 - smoothstep(1.10, 1.24, v.y))
 			var crown := exp(-pow((absf(v.x) - 0.105) / 0.070, 2.0))
 			var env := post * yband
 			if env < 0.01:
@@ -64,16 +64,22 @@ static func _field_mesh(mi: MeshInstance3D) -> int:
 			var d := Vector3.ZERO
 			# topo/prateleira: recua (+z) e desce, fundindo na cintura
 			var topo := _gauss(v.y, 1.07, 0.055) * crown
-			d.z += 0.038 * topo
-			d.y -= 0.026 * topo
+			d.z += 0.055 * topo
+			d.y -= 0.040 * topo
 			# coroa: desce e vai para tras (massa continua igual ride)
-			var coroa := _gauss(v.y, 0.94, 0.075) * crown
-			d.z -= 0.032 * coroa
-			d.y -= 0.034 * coroa
+			# v2 Lucas 00:15: mais redonda e caida pela gravidade
+			var coroa := _gauss(v.y, 0.94, 0.085) * crown
+			d.z -= 0.048 * coroa
+			d.y -= 0.058 * coroa
+			# massa baixa pende sobre a dobra, abrindo p/ lados
+			var baixa := _gauss(v.y, 0.83, 0.065) * crown
+			d.z -= 0.030 * baixa
+			d.y -= 0.042 * baixa
+			d.x += signf(v.x) * 0.020 * baixa
 			# lateral alta afunila (sem prateleira dos lados)
 			var lat := smoothstep(0.16, 0.24, absf(v.x)) * _gauss(v.y, 1.02, 0.07)
-			d.x -= signf(v.x) * 0.022 * lat
-			d.x += signf(v.x) * 0.010 * _gauss(v.y, 0.90, 0.06) * crown
+			d.x -= signf(v.x) * 0.030 * lat
+			d.x += signf(v.x) * 0.016 * _gauss(v.y, 0.88, 0.07) * crown
 			# sulco leve preservado
 			d.z += 0.006 * exp(-pow(v.x / 0.018, 2.0)) * _gauss(v.y, 0.96, 0.10)
 			d *= env * DOSE
