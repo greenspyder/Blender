@@ -78,6 +78,17 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 		if arrays[Mesh.ARRAY_COLOR] != null:
 			cols = arrays[Mesh.ARRAY_COLOR]
 		var has_col := cols.size() == verts.size()
+		# O importador descarta COLOR_0 das superficies skin.001
+		# (medido 7f32365: cols=0 no Godot), entao o AO do sulco
+		# nunca chegava a pele e a divisao lavava. Recria branco;
+		# o albedo da pele multiplica e so a fenda escurece.
+		if not has_col:
+			var smat := mesh.surface_get_material(s)
+			if smat != null and String(smat.resource_name).contains("skin.001"):
+				cols.resize(verts.size())
+				for ci in verts.size():
+					cols[ci] = Color(1, 1, 1, 1)
+				has_col = true
 		for i in verts.size():
 			var v := verts[i]
 			var ax := absf(v.x)
@@ -105,11 +116,11 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 			# opening: longo e estreito, do anus ao topo das coroas.
 			var sulco_y := smoothstep(0.84, 0.92, v.y) * (1.0 - smoothstep(1.08, 1.15, v.y))
 			if extra > 0.0:
-				sulco_y = smoothstep(0.905, 0.935, v.y) * (1.0 - smoothstep(1.04, 1.10, v.y))
-			d.z += (0.010 + 0.020 * extra) * _gauss(v.x, 0.0, 0.026 - 0.006 * extra) \
-				* smoothstep(0.90 - 0.06 * extra, 0.97 - 0.05 * extra, v.y) * (1.0 - smoothstep(1.08, 1.15, v.y))
+				sulco_y = smoothstep(0.940, 0.965, v.y) * (1.0 - smoothstep(1.02, 1.08, v.y))
+			d.z += (0.010 + 0.028 * extra) * _gauss(v.x, 0.0, 0.026 - 0.010 * extra) \
+				* smoothstep(0.90 - 0.06 * extra, 0.97 - 0.05 * extra, v.y) * (1.0 - smoothstep(1.10, 1.16, v.y))
 			# Paredes abrem lateral (bandas partem, nunca afundam)
-			d.x += sx * (0.009 + 0.014 * extra) * _gauss(ax, 0.058, 0.036 + 0.010 * extra) * yband
+			d.x += sx * (0.009 + 0.021 * extra) * _gauss(ax, 0.058, 0.036 + 0.010 * extra) * yband
 			# Coroas: volume posterior, massa de cima pendendo p/ baixo
 			var coroa := _gauss(ax, 0.105 + 0.012 * extra, 0.055 + 0.020 * extra) * _gauss(v.y, 0.96 - 0.035 * extra, 0.085 + 0.025 * extra)
 			d.z -= (0.010 + 0.020 * extra) * coroa
@@ -150,11 +161,12 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 				d.x -= sx * 0.018 * smoothstep(0.14, 0.28, ax) \
 					* (1.0 - smoothstep(0.86, 1.02, v.y)) \
 					* smoothstep(0.74, 0.84, v.y)
-				d.y -= 0.034 * _gauss(ax, 0.17, 0.07) * _gauss(v.y, 1.05, 0.07)
-				d.x -= sx * 0.024 * _gauss(ax, 0.19, 0.06) * _gauss(v.y, 1.02, 0.09)
+				d.y -= 0.065 * _gauss(ax, 0.17, 0.07) * _gauss(v.y, 1.05, 0.07)
+				d.x -= sx * 0.048 * _gauss(ax, 0.19, 0.06) * _gauss(v.y, 1.02, 0.09)
+				d.z += 0.012 * _gauss(ax, 0.18, 0.06) * _gauss(v.y, 1.06, 0.055)
 				d.x += sx * 0.016 * _gauss(ax, 0.16, 0.05) * _gauss(v.y, 0.93, 0.07)
 				d.y += 0.014 * _gauss(ax, 0.11, 0.07) * _gauss(v.y, 0.815, 0.035)
-				d.x -= sx * 0.020 * smoothstep(0.13, 0.24, ax) * _gauss(v.y, 1.09, 0.055)
+				d.x -= sx * 0.044 * smoothstep(0.13, 0.24, ax) * _gauss(v.y, 1.09, 0.055)
 				d.z += 0.010 * _gauss(ax, 0.12, 0.06) * _gauss(v.y, 0.80, 0.03)
 			if d.length() > 0.0004:
 				verts[i] = v + d
@@ -163,7 +175,7 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 			# dobra p/ baixo. E o conserto principal do sulco lavado.
 			if i < norms.size():
 				var nn := norms[i]
-				nn.x += sx * (0.62 + 0.45 * extra) * _gauss(ax, 0.045, 0.038) * yband * dose
+				nn.x += sx * (0.62 + 0.78 * extra) * _gauss(ax, 0.040, 0.030) * yband * dose
 				nn.z -= (0.30 + 0.35 * extra) * coroa * dose
 				nn.y -= (0.45 + 0.40 * extra) * dobra * dose
 				nn.y += 0.18 * _gauss(ax, 0.10, 0.06) * _gauss(v.y, 1.05, 0.06) * dose
@@ -176,8 +188,8 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 				norms[i] = nn.normalized()
 			# AO da fenda (fundo do sulco + dobra), nao da pele
 			if has_col:
-				var ao := 1.0 - (0.30 - 0.08 * extra) * _gauss(v.x, 0.0, 0.036 - 0.008 * extra) * sulco_y * dose \
-					- (0.18 + 0.02 * extra) * dobra * dose
+				var ao := 1.0 - (0.30 + 0.06 * extra) * _gauss(v.x, 0.0, 0.036 - 0.026 * extra) * sulco_y * dose \
+					- (0.18 - 0.04 * extra) * dobra * dose
 				var c := cols[i]
 				cols[i] = Color(c.r * ao, c.g * ao, c.b * ao, c.a)
 		arrays[Mesh.ARRAY_VERTEX] = verts

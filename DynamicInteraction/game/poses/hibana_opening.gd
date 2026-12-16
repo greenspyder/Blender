@@ -80,16 +80,16 @@ func sample(t: float) -> Dictionary:
 	var amt := opening_amount(t)
 	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
 		for seg in ["01", "02", "03"]:
-			var curl: float = {"01": 0.85, "02": 1.00, "03": 0.75}[seg]
+			var curl: float = {"01": 0.75, "02": 0.90, "03": 0.68}[seg]
 			# Adducao: dedos juntos enrolando a banda, sem leque/garra.
-			var spread: float = {"f_index": -0.20, "f_middle": -0.06,
-				"f_ring": 0.08, "f_pinky": 0.22}[finger] if seg == "01" else 0.0
+			var spread: float = {"f_index": -0.16, "f_middle": -0.05,
+				"f_ring": 0.06, "f_pinky": 0.18}[finger] if seg == "01" else 0.0
 			for sfx in [".L", ".R"]:
 				var sgn := 1.0 if sfx == ".L" else -1.0
 				out["DEF-%s.%s%s" % [finger, seg, sfx]] = {"rot": Vector3(curl * amt, 0.0, spread * sgn * amt), "pos": Vector3.ZERO}
 	# Polegar opoe contra a banda (sem ele a mao le palma aberta).
 	for seg in ["01", "02", "03"]:
-		var tcurl: float = {"01": 0.85, "02": 1.00, "03": 0.80}[seg]
+		var tcurl: float = {"01": 0.78, "02": 0.90, "03": 0.72}[seg]
 		for sfx in [".L", ".R"]:
 			out["DEF-thumb.%s%s" % [seg, sfx]] = {"rot": Vector3(tcurl * amt, 0.0, 0.0), "pos": Vector3.ZERO}
 	return out

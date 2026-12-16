@@ -3741,7 +3741,7 @@ func _seat_opening_hands() -> void:
 		if ass_w == Vector3.ZERO:
 			continue
 		var sx := 1.0 if ass_w.x >= 0.0 else -1.0
-		var target := Vector3(sx * (0.163 + 0.026 * amt), 0.982 - 0.010 * amt, -0.126 - 0.016 * amt)
+		var target := Vector3(sx * (0.150 + 0.020 * amt), 0.995 - 0.018 * amt, -0.150 - 0.012 * amt)
 		for _step in 8:
 			_aim_bone_skel(_skeleton, "DEF-upper_arm." + side, "DEF-forearm." + side, target, 0.55)
 			_aim_bone_skel(_skeleton, "DEF-forearm." + side, "DEF-hand." + side, target, 0.7)
@@ -3751,9 +3751,9 @@ func _seat_opening_hands() -> void:
 		# enrolando a coroa externa, palma contra a banda.
 		var hi := _skeleton.find_bone("DEF-hand." + side)
 		if hi >= 0:
-			for spin in [[Vector3(0, 0, 1), -sx * (0.12 + 0.53 * amt)],
-					[Vector3(0, 1, 0), -sx * (0.10 + 0.50 * amt)],
-					[Vector3(1, 0, 0), -0.08 - 0.37 * amt]]:
+			for spin in [[Vector3(0, 0, 1), -sx * (0.12 + 0.48 * amt)],
+					[Vector3(0, 1, 0), -sx * (0.10 + 0.42 * amt)],
+					[Vector3(1, 0, 0), -0.08 - 0.32 * amt]]:
 				var g: Transform3D = _skeleton.get_bone_global_pose(hi)
 				var la: Vector3 = (g.basis.inverse() * (_skeleton.global_transform.basis.inverse() * spin[0])).normalized()
 				_skeleton.set_bone_pose_rotation(hi,
