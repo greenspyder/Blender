@@ -21,7 +21,7 @@ func _initialize() -> void:
 	check(IA.contact_state("vaginal", 0.0, 0.010) == "alinhado", "alinhado entra")
 	var pose = load("res://poses/hibana_blow_grossa.gd").new()
 	var s: Dictionary = pose.sample(0.25)
-	check(s.has("DEF-eye.L") and s["DEF-eye.L"]["rot"].x < -0.3,
+	check(s.has("DEF-eye.L") and s["DEF-eye.L"]["rot"].x < -0.25 and s["DEF-eye.L"]["rot"].x > -0.30 # limite v3: olhar 16 graus,
 		"olhar p/ cima DEF-eye")
 	check(pose.EXTRA_PITCH_HEAD <= -0.20 and pose.EXTRA_PITCH_NECK <= -0.16,
 		"rosto erguido pitch extra")
