@@ -573,6 +573,7 @@ func _process(delta: float) -> void:
 		_apply_player_controls()
 	_update_erection(delta)
 	_update_canal(delta)
+	_apply_inserted_bend()
 	_update_gag(delta)
 	_update_camera()
 	_update_status()
@@ -1831,7 +1832,6 @@ func _collect_canal_skin(canal: String) -> void:
 		return
 	var def: Dictionary = InternalAnatomy.CANALS[canal]
 	var entry_rest: Vector3 = def["entry"]
-	var mid_rest: Vector3 = entry_rest + (def["axis"] as Vector3) * 0.07
 	var mat_name := "canal.vaginal" if canal == "vaginal" else "canal.garganta"
 	for node in _model.find_children("*", "MeshInstance3D", true, false):
 		var mi := node as MeshInstance3D
@@ -1849,10 +1849,22 @@ func _collect_canal_skin(canal: String) -> void:
 				continue
 			var entry_idx: Array = []
 			var mid_idx: Array = []
+			# Classifica por profundidade ao longo do eixo de repouso,
+			# nao por distancia ao centro: o anel de entrada tem raio
+			# 30-50mm e a esfera antiga pegava aneis fundos, pondo a
+			# "entrada" da garganta ~160mm acima da boca (dentro do
+			# rosto). Entrada = primeiro anel; meio = 50-90mm dentro.
+			var axis_rest: Vector3 = (def["axis"] as Vector3).normalized()
+			var r_max := InternalAnatomy.radius_at(canal, 0.3) + 0.016
 			for vi in verts.size():
-				if verts[vi].distance_to(entry_rest) < 0.022:
+				var rel: Vector3 = verts[vi] - entry_rest
+				var along := rel.dot(axis_rest)
+				var radial := (rel - axis_rest * along).length()
+				if radial > r_max:
+					continue
+				if along < 0.014:
 					entry_idx.append(vi)
-				elif verts[vi].distance_to(mid_rest) < 0.025:
+				elif along > 0.050 and along < 0.090:
 					mid_idx.append(vi)
 			if entry_idx.size() < 4 or mid_idx.size() < 4:
 				continue
@@ -2948,6 +2960,63 @@ func _apply_erection_geometry() -> void:
 		_penis_skeleton.set_bone_pose_rotation(_piece_bend_idx,
 			_piece_bend_base_rot.slerp(_piece_bend_hard_rot,
 				float(g["ease"])))
+
+
+## Dobra so inserido (Lucas 2026-12-16): fora do canal a peca fica
+## reta e dura (rotacao da erecao/rigidez, sem dobra extra); inserida,
+## a segunda metade da haste dobra seguindo a curva do canal (eixo da
+## entrada -> eixo profundo) proporcional a profundidade, sem
+## atravessar a parede/rosto. A garganta curva ~80deg boca->pescoco;
+## a peca acompanha a fracao inserida dessa curva. Sem canal
+## (base/titjob) ou profundidade zero: nenhuma dobra.
+func _apply_inserted_bend() -> void:
+	if _penis_skeleton == null or _piece_bend_idx < 0:
+		return
+	var canal := InternalAnatomy.canal_for_pose(_pose_id)
+	var depth := 0.0
+	if canal != "" and not _canal_state.is_empty():
+		depth = float(_canal_state["depth"])
+	# Rotacao base: a da geometria da erecao (murcho dobrado -> duro
+	# reto); boner/sem modelo: a rigida do _straighten_piece.
+	var base_rot := _piece_bend_hard_rot
+	if _erection != null and _pose_id != "boner":
+		var g: Dictionary = ErectionModel.geometry(_erection.hardness)
+		base_rot = _piece_bend_base_rot.slerp(_piece_bend_hard_rot,
+			float(g["ease"]))
+	_penis_skeleton.set_bone_pose_rotation(_piece_bend_idx, base_rot)
+	var ins := smoothstep(0.0, 0.045, depth)
+	if canal == "" or ins <= 0.001 or _skeleton == null:
+		return
+	var tw := _canal_skin_target(canal)
+	var bw := InternalAnatomy.target_world(canal, _skeleton)
+	if tw.is_empty():
+		tw = bw
+	if tw.is_empty() or bw.is_empty():
+		return
+	var axis: Vector3 = tw["axis"]
+	var deep: Vector3 = bw["deep_axis"]
+	var length := float(InternalAnatomy.CANALS[canal]["length"])
+	var depth01 := clampf(depth / maxf(length, 0.01), 0.0, 1.0)
+	# Direcao desejada da ponta: gira do eixo de entrada p/ o profundo
+	# conforme a fracao inserida da curva (teto 0,85 da curva total).
+	var desired := axis.slerp(deep, depth01 * 0.85).normalized()
+	var b0 := _piece_bone_world("DEF-Bone")
+	var b1 := _piece_bone_world("DEF-Bone.002")
+	var b2 := _piece_bone_world("DEF-Bone.001")
+	if b0 == Vector3.ZERO or b1 == Vector3.ZERO or b2 == Vector3.ZERO:
+		return
+	var seg2 := (b2 - b1).normalized()
+	if seg2.length() < 0.5 or desired.length() < 0.5:
+		return
+	var qd := Quaternion.IDENTITY.slerp(Quaternion(seg2, desired), ins)
+	var i0 := _penis_skeleton.find_bone("DEF-Bone")
+	if i0 < 0:
+		return
+	var parent_basis := _penis_skeleton.get_bone_global_pose(i0).basis.orthonormalized()
+	var rest_basis := _penis_skeleton.get_bone_rest(_piece_bend_idx).basis.orthonormalized()
+	var frame := parent_basis * rest_basis
+	var q_local := Quaternion(frame.inverse() * Basis(qd) * frame)
+	_penis_skeleton.set_bone_pose_rotation(_piece_bend_idx, q_local * base_rot)
 
 
 ## Estado da erecao p/ sonda/teste/status.

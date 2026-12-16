@@ -21,15 +21,22 @@ const CANALS := {
 		"entry": Vector3(0.0, 0.872, -0.004),
 		"axis": Vector3(0.0, 0.62, 0.79),
 		"length": 0.253,  # adaptado 2026-12-16: raio/largura da peca original (ref raio-X V16-V18)
+		"deep_axis": Vector3(0.0, 0.99, -0.12),
 		"radius": [[0.0, 0.0480], [0.3, 0.0560], [0.7, 0.0520], [1.0, 0.0420]],
 		"friction": 0.55,
 	},
 	"garganta": {
 		"bone": "DEF-spine.006",
-		"entry": Vector3(0.0, 1.598, 0.074),
-		"axis": Vector3(0.0, -0.55, -0.83),
-		"length": 0.242,  # adaptado 2026-12-16: largura da peca original
-		"radius": [[0.0, 0.0500], [0.3, 0.0570], [0.7, 0.0540], [1.0, 0.0440]],
+		# Entrada na boca (labios repouso y1,575-1,586 z0,138-0,156;
+		# a antiga y1,598 com raio 50-57mm lia saindo pelo rosto no
+		# raio-X — Lucas 2026-12-16). Tubo refeito menor/mais fundo
+		# dentro de cabeca/pescoco (blow-angulo-garganta); a peca
+		# dobra so inserida, fora fica reta e dura.
+		"entry": Vector3(0.0, 1.580, 0.120),
+		"axis": Vector3(0.0, -0.478, -0.878),
+		"deep_axis": Vector3(0.0, -0.99, 0.10),
+		"length": 0.240,
+		"radius": [[0.0, 0.0300], [0.3, 0.0430], [0.7, 0.0420], [1.0, 0.0340]],
 		"friction": 0.45,
 	},
 }
@@ -96,7 +103,10 @@ static func target_world(canal: String, skeleton: Skeleton3D) -> Dictionary:
 	var axis_local: Vector3 = rest.affine_inverse().basis * (def["axis"] as Vector3)
 	var entry_w: Vector3 = skeleton.global_transform * (pose * entry_local)
 	var axis_w: Vector3 = (skeleton.global_transform.basis * (pose.basis * axis_local)).normalized()
-	return {"entry": entry_w, "axis": axis_w, "length": float(def["length"])}
+	var deep_local: Vector3 = rest.affine_inverse().basis * (def.get("deep_axis", def["axis"]) as Vector3)
+	var deep_w: Vector3 = (skeleton.global_transform.basis * (pose.basis * deep_local)).normalized()
+	return {"entry": entry_w, "axis": axis_w, "deep_axis": deep_w,
+		"length": float(def["length"])}
 
 ## Profundidade inserida da ponta da peca no canal (m, 0 fora) e
 ## desalinhamento lateral da ponta em relacao ao eixo (m).

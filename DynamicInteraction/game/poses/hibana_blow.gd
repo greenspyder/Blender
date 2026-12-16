@@ -91,18 +91,15 @@ const SKELETON_PATH := "ArmatureHibana/Skeleton3D"
 ## Peça global nova (agente 2) e lineart (agente 3).
 const PIECE_PATH := "res://assets/penis_hibana.glb"
 const LINEART_PATH := "res://assets/hibana_lineart.glb"
-## Câmera do par (Menu V2): close frontal três-quartos da boca, como
-## o ato 3 do V30 (f_040–f_055). A antiga (1,908, 0,666, -1,582)
-## enquadrava o par inteiro na diagonal e a boca não era julgável.
-## Olho perto da cabeça dele, alvo na mandíbula dela (0,47, 0,78,
-## -0,42 medido no palco); renderizado e lido nas fases do ciclo.
-## Frente 6 (2026-12-16): olho deslocado p/ -x e mais alto, alvo na
-## boca/cabeca dela — a camera antiga (0,30;1,28;-1,28) punha o
-## tronco dele no meio do quadro e a boca/lábios ficavam oclusos
-## atras dele no palco; de 3/4 a haste entrando e os labios selando
-## leem ao lado do corpo dele, rosto aberto como no ato 3 do V30.
-const CAMERA_EYE := Vector3(-0.450, 1.550, -0.950)
-const CAMERA_LOOK := Vector3(0.480, 0.820, -0.500)
+## Câmera do par (Menu V2): três-quartos lateral alto, como o ato 3
+## do V30 (f_040–f_055) — ela olhando para cima/câmera. A anterior
+## (0,300, 1,280, -1,280) ficava atrás do ombro dele e só via o topo
+## da cabeça dela com o rosto baixo escondido (Lucas 2026-12-16:
+## "rosto muito baixo, nao da pra ver o blowjob"). Olho deslocado
+## para o lado dele (+x) e alvo na boca/cabeça (0,47, 0,82, -0,50
+## medidos no palco com HEAD_UP_PITCH); renderizado e lido no ciclo.
+const CAMERA_EYE := Vector3(0.950, 1.150, -1.100)
+const CAMERA_LOOK := Vector3(0.470, 0.820, -0.500)
 
 
 func camera_eye() -> Vector3:
@@ -962,6 +959,11 @@ const MALE_BASE_POSE := {
 ## Só a coluna (.002/.003/.004/.006) é escalada; peito/mãos/braços
 ## mantêm o gesto cheio. Ver BLOW_REPOSE_PUSH_REPORT.md.
 const HEAD_TRAVEL_SCALE := 1.0
+## Rosto para cima (Lucas 2026-12-16): pitch extra em radianos,
+## negativo levanta o rosto (medido no palco: olho sobe e a face
+## gira p/ a camera/masculino). Total -0,50 rad (~29deg).
+const HEAD_UP_PITCH_NECK := -0.20
+const HEAD_UP_PITCH_HEAD := -0.30
 const SPINE_SCALE_BONES: Array[String] = [
 	"DEF-spine.002", "DEF-spine.003", "DEF-spine.004", "DEF-spine.006"]
 
@@ -1320,6 +1322,17 @@ func sample(t: float) -> Dictionary:
 			rot = rot_e + (rot - rot_e) * HEAD_TRAVEL_SCALE
 			pos = pos_e + (pos - pos_e) * HEAD_TRAVEL_SCALE
 		out[bone] = {"rot": rot, "pos": pos}
+	# Rosto para cima (Lucas 2026-12-16): a cabeca inclinada ~78deg
+	# p/ baixo escondia o rosto e o blowjob; no V30 ato 3 ela olha
+	# p/ cima/camara com a peca na boca. Rotacao de angulo apenas,
+	# distribuida pescoco (spine.004) + cabeca (spine.006) p/ a
+	# garganta dobrar junto sem sair do pescoco; a mira dinamica do
+	# palco re-mira peca+masculino ao eixo da garganta a cada frame
+	# e a mao dele acompanha pelo delta do aim.
+	if out.has("DEF-spine.004"):
+		out["DEF-spine.004"]["rot"] += Vector3(HEAD_UP_PITCH_NECK, 0.0, 0.0)
+	if out.has("DEF-spine.006"):
+		out["DEF-spine.006"]["rot"] += Vector3(HEAD_UP_PITCH_HEAD, 0.0, 0.0)
 	var lip_frac := lip_fraction(frame)
 	# Mandíbula e lábios seguem o ENGAGEMENT: a boca abre no mergulho
 	# da cabeça (peça mais introduzida) e segue a peça para fora na
