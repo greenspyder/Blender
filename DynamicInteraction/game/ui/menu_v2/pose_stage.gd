@@ -515,6 +515,13 @@ func _setup(pose_id: String, script_path: String) -> void:
 	# esticadas pelas mesmas escalas da cabeca; o corretivo remove so
 	# a componente de estiramento (.005/.006), o rosto fica ~intacto.
 	## Frente B: corretivos regenerados p/ malha limpa — religado.
+	## Frente 3 cabelo (2026-12-16): hair.front.004/hair.back.001 sao o
+	## mesmo card plano XY deslocado em z (lamina de perfil em toda pose,
+	## inclusive base/print Blender fonte). Corretivos regenerados com o
+	## card curvado ao redor da cabeca (mechas ao lado das bochechas,
+	## franja na testa, topo recolhido na touca; blow/cum abertura
+	## lateral + franja levantada). Base/titjob/opening ganharam arquivo
+	## (delta so da curvatura, glue do rosto intacto).
 	_apply_hair_front_fix()
 	# Peito centro/underbust (F1e): corretivo por pose desenhado em
 	# espaco posado (suavizacao Taubin sobre a superficie posada) e
