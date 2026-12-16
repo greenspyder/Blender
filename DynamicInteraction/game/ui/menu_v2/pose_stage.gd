@@ -1481,7 +1481,14 @@ func _seat_blow_hands() -> void:
 			if err > (0.16 if _pose_id == "blow_grossa" else 0.12):
 				_arm_rot_restore(saved)
 				use_nuca = false
-				target = head_g * (old[side] as Vector3)
+				if _pose_id == "blow_grossa":
+					# Nuca inalcancavel p/ o IK: alvo antigo lia garra
+					# flutuando ao lado da cabeca (pulso a 105 mm do alvo).
+					# Desce p/ a propria coxa, fora do rosto dela.
+					var thigh_w2 := _bone_world(_male_skeleton, "DEF-thigh." + side)
+					target = thigh_w2 + Vector3(0.0, -0.06, 0.06) if thigh_w2 != Vector3.ZERO else head_g * (old[side] as Vector3)
+				else:
+					target = head_g * (old[side] as Vector3)
 				for _pass2 in 2:
 					_ik_hand(side, target)
 		else:
@@ -1577,13 +1584,13 @@ func _press_blow_tongue() -> void:
 	var frac: float = _pose.lip_fraction(_pose.frame_for_time(_time))
 	# Lingua sob a haste o ciclo inteiro (ref d9988248), ponta visivel
 	# na fase rasa: pressao minima mesmo com a boca aberta no pico.
-	var press := clampf(0.90 - frac, 0.25, 0.65)
+	var press := clampf(1.05 - frac, 0.30, 0.85)
 	var root_i := _skeleton.find_bone("DEF-tongue")
 	if root_i < 0:
 		return
 	# +Y local entra na boca. -Y avanca a ponta. -Z desce ao labio inferior.
 	var p := _skeleton.get_bone_pose_position(root_i)
-	p += Vector3(0.0, -0.058 * press, -0.026 * press)
+	p += Vector3(0.0, -0.082 * press, -0.034 * press)
 	_skeleton.set_bone_pose_position(root_i, p)
 
 
@@ -1600,18 +1607,63 @@ func _blow_snapshot() -> void:
 		for s in mesh.get_surface_count():
 			var mat := mesh.surface_get_material(s)
 			var nm := String(mat.resource_name) if mat != null else ""
-			if nm != "skin.lips" and nm != "skin.face.003" and nm != "canal.garganta":
+			if nm != "skin.lips" and nm != "skin.face.003" and nm != "canal.garganta" and nm != "mouth" and nm != "teeth.002" and nm != "tongue":
 				continue
 			var arr: Array = mesh.surface_get_arrays(s)
+			var sidx := (arr[Mesh.ARRAY_INDEX] as PackedInt32Array).duplicate()
+			var nv: int = (arr[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
+			var adj: Array = []
+			adj.resize(nv)
+			for ai in nv:
+				adj[ai] = PackedInt32Array()
+			for ti in range(0, sidx.size() - 2, 3):
+				for e in 3:
+					var va: int = sidx[ti + e]
+					var vb: int = sidx[ti + (e + 1) % 3]
+					if va < 0 or vb < 0 or va >= nv or vb >= nv:
+						continue
+					if not (adj[va] as PackedInt32Array).has(vb):
+						(adj[va] as PackedInt32Array).append(vb)
+					if not (adj[vb] as PackedInt32Array).has(va):
+						(adj[vb] as PackedInt32Array).append(va)
 			pack[s] = {
 				"v": (arr[Mesh.ARRAY_VERTEX] as PackedVector3Array).duplicate(),
 				"b": (arr[Mesh.ARRAY_BONES] as PackedInt32Array).duplicate(),
 				"w": (arr[Mesh.ARRAY_WEIGHTS] as PackedFloat32Array).duplicate(),
+				"idx": sidx,
+				"adj": adj,
 				"mat": nm,
 			}
 		if not pack.is_empty():
 			_blow_snap[mi.get_instance_id()] = pack
 
+
+
+## Labios da malha original (snapshot) skinados: ler do override fazia o
+## centro do anel oscilar (lip_c y 0,43-0,89 entre quadros medidos) e a
+## origem da haste ir junto, furando bochecha num quadro e nao no outro.
+func _blow_lips_snapshot() -> PackedVector3Array:
+	var out := PackedVector3Array()
+	if _model == null or _skeleton == null:
+		return out
+	_blow_snapshot()
+	for node in _model.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		var id := mi.get_instance_id()
+		if not _blow_snap.has(id) or mi.skin == null:
+			continue
+		var xf := _bind_xf(mi, _skeleton)
+		var pack: Dictionary = _blow_snap[id]
+		for s in pack.keys():
+			if String(pack[s]["mat"]) != "skin.lips":
+				continue
+			var src: PackedVector3Array = pack[s]["v"]
+			var bones: PackedInt32Array = pack[s]["b"]
+			var weights: PackedFloat32Array = pack[s]["w"]
+			var per := bones.size() / maxi(src.size(), 1)
+			for vi in src.size():
+				out.append(_blow_skin_one(src[vi], bones, weights, per, vi, xf))
+	return out
 
 func _blow_frame_basis(piece: PackedVector3Array, lips: PackedVector3Array) -> Dictionary:
 	var axis := _piece_axis.normalized()
@@ -1666,19 +1718,15 @@ func _blow_shaft_bins(piece: PackedVector3Array, fr: Dictionary, along_c := 0.0)
 	if filled.is_empty():
 		return rads
 	filled.sort()
-	var med: float = float(filled[filled.size() / 2])
+	# Raio circular unico = maior setor: a seccao da haste e redonda e a
+	# variacao por setor e dobra/origem fora do centro; meta por setor
+	# subestimava e o triangulo vizinho furava (face 2370 cruzamentos
+	# em aabb8a0, cavidade v1 por setor piorou p/ 2410).
+	var rmax := 0.0
+	for v in filled:
+		rmax = maxf(rmax, float(v))
 	for i in 16:
-		var best: float = float(rads[i])
-		var j: int = -2
-		while j <= 2:
-			var k: int = (i + j + 16) % 16
-			var rv: float = float(rads[k])
-			if rv > best:
-				best = rv
-			j += 1
-		if best < med * 0.92:
-			best = med
-		rads[i] = best
+		rads[i] = rmax
 	return rads
 
 
@@ -1687,7 +1735,7 @@ func _blow_pin_ring() -> void:
 	if _blow_snap.is_empty() or _model == null:
 		return
 	var piece := _blow_piece_verts()
-	var lips := _blow_verts("skin.lips")
+	var lips := _blow_lips_snapshot()
 	if piece.size() < 8 or lips.size() < 8:
 		return
 	var fr := _blow_frame_basis(piece, lips)
@@ -1728,6 +1776,19 @@ func _blow_pin_ring() -> void:
 			if src.is_empty() or bones.is_empty():
 				continue
 			var per := bones.size() / src.size()
+			var is_cavity_mat := mat_name == "skin.face.003" or mat_name == "mouth" or mat_name == "teeth.002" or mat_name == "tongue" or mat_name == "skin.lips"
+			if is_cavity_mat and _pose_id == "blow_grossa":
+				var cav := _blow_cavity(src, bones, weights, per, pack[s]["idx"], pack[s]["adj"], mi.skin, head_b, head_xf, xf, fr, rads_cache, piece, mat_name)
+				if not _blow_over.has(id):
+					_blow_over[id] = {}
+				_blow_over[id][int(s)] = {"v": cav["v"], "n": cav["n"]}
+				if not _blow_bw.has(id):
+					_blow_bw[id] = {}
+				_blow_bw[id][int(s)] = {"b": cav["b"], "w": cav["w"]}
+				n_pin += int(cav["n_pin"])
+				continue
+			if mat_name == "mouth" or mat_name == "teeth.002" or mat_name == "tongue":
+				continue
 			var outv := src.duplicate()
 			for vi in outv.size():
 				var world := _blow_skin_one(outv[vi], bones, weights, per, vi, xf)
@@ -1737,7 +1798,7 @@ func _blow_pin_ring() -> void:
 				# antigos furavam no pico aberto (13,2 mm). Canal pinado
 				# ao longo da profundidade: tubo estica ao diametro local.
 				if is_canal:
-					if along < -0.03 or along > 0.17:
+					if along < -0.05 or along > 0.19:
 						continue
 				elif absf(along) > 0.075:
 					continue
@@ -1771,7 +1832,7 @@ func _blow_pin_ring() -> void:
 				# Empurra para fora ate o anel: labio sela, bochecha enche
 				# ao redor da haste, tubo estica. Nada e puxado para dentro
 				# (o pull antigo da bochecha aumentava o cruzamento).
-				var seal_r := goal_r + (0.006 if is_canal else 0.004)
+				var seal_r := goal_r + (0.010 if is_canal else 0.006)
 				if is_lip or is_canal:
 					if r < seal_r:
 						target_r = seal_r
@@ -1785,6 +1846,8 @@ func _blow_pin_ring() -> void:
 				if not do_pin:
 					continue
 				var goal := origin + axis * along + radial / r * target_r
+				if goal.distance_to(world) > 0.30:
+					continue
 				outv[vi] = head_xf.affine_inverse() * goal
 				var kk: int = 0
 				while kk < per:
@@ -1805,6 +1868,167 @@ func _blow_pin_ring() -> void:
 	if has_meta("seal_log"):
 		_blow_log_gap(rads, fr, n_pin, n_cheek)
 
+
+
+## Linha central da haste por fatia ao longo do eixo: centroide dos
+## vertices da peca + raio maximo da fatia. A haste dobra inserida
+## (segue a garganta); tubo reto ao redor do eixo reto cruzava a parede
+## da meia no fundo, onde o centro real ja desviou do eixo.
+func _blow_centerline(piece: PackedVector3Array, fr: Dictionary) -> Array:
+	var axis: Vector3 = fr["axis"]
+	var origin: Vector3 = fr["origin"]
+	var out: Array = []
+	for bi in range(-5, 9):
+		var a0 := float(bi) * 0.02
+		var acc := Vector3.ZERO
+		var cnt := 0
+		for pp in piece:
+			var al := (pp - origin).dot(axis)
+			if absf(al - a0) <= 0.02:
+				acc += pp
+				cnt += 1
+		var center := origin + axis * a0
+		if cnt > 8:
+			center = acc / float(cnt)
+			center = center - axis * ((center - origin).dot(axis) - a0)
+		var rads: Array = []
+		for pp in piece:
+			var al2 := (pp - origin).dot(axis)
+			if absf(al2 - a0) <= 0.02:
+				var rad := pp - center
+				rad = rad - axis * rad.dot(axis)
+				rads.append(rad.length())
+		rads.sort()
+		var r90: float = float(rads[int(float(rads.size() - 1) * 0.98)]) if not rads.is_empty() else 0.0
+		out.append({"along": a0, "center": center, "radius": r90})
+	return out
+
+
+func _blow_cl_at(cl: Array, along: float) -> Dictionary:
+	if cl.is_empty():
+		return {}
+	if along <= float(cl[0]["along"]):
+		return cl[0]
+	for i in range(cl.size() - 1):
+		var a0: float = cl[i]["along"]
+		var a1: float = cl[i + 1]["along"]
+		if along <= a1:
+			var k := (along - a0) / maxf(a1 - a0, 1e-6)
+			return {"center": (cl[i]["center"] as Vector3).lerp(cl[i + 1]["center"], k),
+				"radius": lerpf(float(cl[i]["radius"]), float(cl[i + 1]["radius"]), k)}
+	return cl[cl.size() - 1]
+
+## Cavidade bucal da blow_grossa: a haste (raio p50 38-61 mm, max ~68)
+## dentro da malha fechada do rosto cruzava o interior ~11-15 mm em toda
+## fase (2370 cruzamentos em aabb8a0). Empurrar vertice solto ao anel
+## radial piorou (2410/2543 medidos): a parede atras da boca e um disco;
+## vertice perto do eixo empurrado radial vira espinho e o triangulo
+## esticado cruza a haste em outro lugar. Mapeamento certo e meia:
+## disco -> tubo. Vertice dentro do cilindro da haste vai p/ a parede do
+## tubo (r = selo) e aprofunda proporcional a (selo - r): o centro da
+## parede vira fundo da cavidade atras da glande, as linhas radiais do
+## disco viram linhas ao longo do tubo, sem cruzar a haste. Vertice
+## mapeado fica pinado; vizinho livre difunde (bochecha enche como massa,
+## ref d9988248, sem espinho de queixo). Lingua so radial: pressiona sob
+## a haste. Olho nao e mapeado direto, so recebe difusao. Normais
+## recalculadas da superficie deslocada.
+func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: PackedFloat32Array, per: int, sidx: PackedInt32Array, adj: Array, skin: Skin, head_b: int, head_xf: Transform3D, xf: Array, fr: Dictionary, rads_cache: Dictionary, piece: PackedVector3Array, mat_name: String) -> Dictionary:
+	var axis: Vector3 = fr["axis"]
+	var origin: Vector3 = fr["origin"]
+	var side: Vector3 = fr["side"]
+	var upv: Vector3 = fr["up"]
+	var lip_c: Vector3 = fr["lip_c"]
+	var cl := _blow_centerline(piece, fr)
+	var n := src.size()
+	var worlds := PackedVector3Array()
+	worlds.resize(n)
+	var disp := PackedVector3Array()
+	disp.resize(n)
+	var pinned := PackedByteArray()
+	pinned.resize(n)
+	var active := PackedByteArray()
+	active.resize(n)
+	for vi in n:
+		var world := _blow_skin_one(src[vi], bones, weights, per, vi, xf)
+		worlds[vi] = world
+		if world.distance_to(lip_c) > 0.20:
+			continue
+		var rel: Vector3 = world - origin
+		var along := rel.dot(axis)
+		if along < -0.12 or along > 0.18:
+			continue
+		active[vi] = 1
+		var at := _blow_cl_at(cl, along)
+		if at.is_empty():
+			continue
+		var center: Vector3 = at["center"]
+		var radial := world - center
+		radial = radial - axis * radial.dot(axis)
+		var r := radial.length()
+		var goal_r: float = float(at["radius"])
+		if goal_r < 0.01:
+			continue
+		var seal_r := goal_r + 0.010
+		if r >= seal_r:
+			continue
+		var dir := radial / r if r > 0.004 else -upv
+		var target: Vector3
+		if mat_name == "tongue" or mat_name == "skin.lips" or along > 0.085:
+			# Lingua pressiona sob a haste; parede ja funda so abre caminho.
+			target = center + dir * seal_r
+		else:
+			# Meia: parede do tubo seguindo a curva + fundo atras da glande.
+			var deep := along + (seal_r - r) * 3.0
+			var at_deep := _blow_cl_at(cl, deep)
+			var c_deep: Vector3 = at_deep["center"] if not at_deep.is_empty() else center + axis * (deep - along)
+			target = c_deep + dir * seal_r
+		disp[vi] = target - world
+		pinned[vi] = 1
+	for _it in 40:
+		var nd := disp.duplicate()
+		for vi in n:
+			if active[vi] == 0 or pinned[vi] == 1:
+				continue
+			var nb: PackedInt32Array = adj[vi] if vi < adj.size() else PackedInt32Array()
+			if nb.is_empty():
+				continue
+			var acc := Vector3.ZERO
+			for vj in nb:
+				acc += disp[vj]
+			nd[vi] = disp[vi] * 0.25 + (acc / float(nb.size())) * 0.75
+		disp = nd
+	var outv := src.duplicate()
+	var n_pin := 0
+	var inv := head_xf.affine_inverse()
+	for vi in n:
+		if disp[vi].length() < 0.0005:
+			continue
+		if disp[vi].length() > 0.35:
+			disp[vi] = disp[vi].normalized() * 0.35
+		outv[vi] = inv * (worlds[vi] + disp[vi])
+		for k in per:
+			if k == 0:
+				bones[vi * per] = head_b
+				weights[vi * per] = 1.0
+			else:
+				weights[vi * per + k] = 0.0
+		n_pin += 1
+	var normals := PackedVector3Array()
+	normals.resize(n)
+	for ti in range(0, sidx.size() - 2, 3):
+		var a: int = sidx[ti]
+		var b: int = sidx[ti + 1]
+		var c: int = sidx[ti + 2]
+		if a < 0 or b < 0 or c < 0 or a >= n or b >= n or c >= n:
+			continue
+		var fn := (outv[b] - outv[a]).cross(outv[c] - outv[a])
+		normals[a] += fn
+		normals[b] += fn
+		normals[c] += fn
+	for vi in n:
+		var ln := normals[vi].length()
+		normals[vi] = normals[vi] / ln if ln > 1e-9 else Vector3(0, 0, 1)
+	return {"v": outv, "n": normals, "b": bones, "w": weights, "n_pin": n_pin}
 
 func _blow_log_gap(rads: Array, fr: Dictionary, n_pin: int, n_cheek: int) -> void:
 	var lips := _blow_verts("skin.lips")
@@ -1895,7 +2119,12 @@ func _blow_flush() -> void:
 		for s in mesh.get_surface_count():
 			var arr: Array = mesh.surface_get_arrays(s)
 			if over.has(s):
-				arr[Mesh.ARRAY_VERTEX] = over[s]
+				if over[s] is Dictionary:
+					arr[Mesh.ARRAY_VERTEX] = over[s]["v"]
+					if (over[s] as Dictionary).has("n"):
+						arr[Mesh.ARRAY_NORMAL] = over[s]["n"]
+				else:
+					arr[Mesh.ARRAY_VERTEX] = over[s]
 			if bw.has(s):
 				var rec: Dictionary = bw[s]
 				arr[Mesh.ARRAY_BONES] = rec["b"]
@@ -1919,7 +2148,7 @@ func _blow_skin_one(rest: Vector3, bones: PackedInt32Array, weights: PackedFloat
 	return p / wsum
 
 
-func _blow_eye_w(bones: PackedInt32Array, weights: PackedFloat32Array, per: int, vi: int, skin: Skin) -> bool:
+func _blow_eye_w(bones: PackedInt32Array, weights: PackedFloat32Array, per: int, vi: int, skin: Skin, include_brow := true) -> bool:
 	for k in per:
 		var w := weights[vi * per + k]
 		if w < 0.12:
@@ -1928,7 +2157,7 @@ func _blow_eye_w(bones: PackedInt32Array, weights: PackedFloat32Array, per: int,
 		if bi < 0 or bi >= skin.get_bind_count():
 			continue
 		var nm: String = String(skin.get_bind_name(bi)).to_lower()
-		if nm.contains("lid") or nm.contains("eye") or nm.contains("lash") or nm.contains("brow"):
+		if nm.contains("lid") or nm.contains("eye") or nm.contains("lash") or (include_brow and nm.contains("brow")):
 			return true
 	return false
 
