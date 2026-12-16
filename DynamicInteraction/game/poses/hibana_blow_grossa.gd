@@ -170,7 +170,9 @@ func sample(t: float) -> Dictionary:
 		_add(out, bone, Vector3(-0.10 * lid_f, 0.0, 0.0), Vector3.ZERO)
 	for bone in LID_BOT_BONES:
 		_add(out, bone, Vector3(0.10 * lid_f, 0.0, 0.0), Vector3.ZERO)
-	var tongue_fwd := TONGUE_FWD_MM * clampf(1.0 - frac, 0.0, 1.0) / 1000.0
+	var shallow := clampf(1.0 - frac, 0.0, 1.0)
+	shallow = shallow * shallow * (3.0 - 2.0 * shallow) # continuo, sem salto
+	var tongue_fwd := TONGUE_FWD_MM * shallow / 1000.0
 	_add(out, "DEF-tongue", Vector3.ZERO, Vector3(0.0, tongue_fwd, 0.0))
 	return out
 

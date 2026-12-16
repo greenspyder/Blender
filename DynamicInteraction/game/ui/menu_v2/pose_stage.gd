@@ -1633,7 +1633,8 @@ func _press_blow_tongue() -> void:
 	var frac: float = _pose.lip_fraction(_pose.frame_for_time(_time))
 	# Lingua sob a haste o ciclo inteiro (ref d9988248), ponta visivel
 	# na fase rasa: pressao minima mesmo com a boca aberta no pico.
-	var press := clampf(1.20 - frac, 0.45, 1.0)
+	var press_raw := clampf(1.20 - frac, 0.45, 1.0)
+	var press := clampf(press_raw * press_raw * (3.0 - 2.0 * press_raw) / 0.75, 0.35, 1.0)
 	var root_i := _skeleton.find_bone("DEF-tongue")
 	if root_i < 0:
 		return
@@ -2050,6 +2051,25 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 				acc += disp[vj]
 			nd[vi] = disp[vi] * 0.25 + (acc / float(nb.size())) * 0.75
 		disp = nd
+	# Corretivo laplaciano so na bochecha (porte sandbox boca v2 C1:
+	# vinco 41,0 -> 20,3 graus la; na garganta o mesmo corretivo
+	# piorou p/ 12 graus, por isso aqui nunca no tubo/canal). Suaviza
+	# o campo de deslocamento dos verts livres da face preservando
+	# os pinados do selo/cavidade; olho recebe so difusao, sem pin.
+	if mat_name == "skin.face.003":
+		for _sit in 14:
+			var snd := disp.duplicate()
+			for vi in n:
+				if active[vi] == 0 or pinned[vi] == 1:
+					continue
+				var snb: PackedInt32Array = adj[vi] if vi < adj.size() else PackedInt32Array()
+				if snb.is_empty():
+					continue
+				var sacc := Vector3.ZERO
+				for vj in snb:
+					sacc += disp[vj]
+				snd[vi] = disp[vi] * 0.45 + (sacc / float(snb.size())) * 0.55
+			disp = snd
 	var outv := src.duplicate()
 	var n_pin := 0
 	var inv := head_xf.affine_inverse()
@@ -2098,17 +2118,27 @@ func _make_unit_torus() -> ArrayMesh:
 	var idx := PackedInt32Array()
 	var major := 48
 	var minor := 16
-	var tube := 0.13 # loop d5c89b7: volume de labio legivel em perfil
 	for i in major + 1:
 		var a := TAU * float(i) / float(major)
 		var ca := cos(a)
 		var sa := sin(a)
+		# Labio autorado (porte sandbox boca v2 rota A/A2, unica que
+		# leu anel a 8 graus; morph/pinagem nao mudaram o perfil):
+		# volume horizontal + borda + enrolamento interno, volume
+		# extra na comissura (|cos|) e eversao do labio inferior.
+		# Eversao sem colisao cruzava o queixo la (48-74 pares);
+		# aqui o anel e geometria do palco, sem tocar a malha dela.
+		var commissure := pow(absf(ca), 3.0)
+		var lower := maxf(-sa, 0.0)
+		var upper := maxf(sa, 0.0)
+		var tube := 0.13 + 0.07 * commissure + 0.05 * lower + 0.02 * upper
+		var center := Vector3(ca * (1.0 + 0.05 * commissure), sa * (1.0 - 0.04 * commissure), 0.10 * lower - 0.03 * commissure)
 		for j in minor + 1:
 			var b := TAU * float(j) / float(minor)
 			var cb := cos(b)
 			var sb := sin(b)
 			var nrm := Vector3(ca * cb, sa * cb, sb)
-			verts.append(Vector3(ca, sa, 0.0) + nrm * tube)
+			verts.append(center + nrm * tube)
 			normals.append(nrm)
 	for i in major:
 		for j in minor:
@@ -2162,20 +2192,23 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# Loop d5c89b7: raio de setor (65-78 mm) e maximo inflado por
 	# glande/bolas; p50 real da haste e ~40-48 mm. Anel de 50-56 mm
 	# centrado na haste e fora da boca le fechado sem virar fita.
-	var ring_r := clampf(shaft_r * 0.82, 0.052, 0.057)
-	var ring_basis := Basis(side * ring_r, upv * ring_r * 0.98, axis * ring_r * 0.62)
+	var ring_r := clampf(shaft_r * 0.82 + 0.004, 0.054, 0.060)
+	var ring_basis := Basis(side * ring_r * 1.04, upv * ring_r * 0.90, axis * ring_r * 0.70)
 	var ring_c: Vector3 = origin.lerp(fr["lip_c"], 0.25)
-	_lip_ring.global_transform = Transform3D(ring_basis, ring_c - axis * 0.022)
+	_lip_ring.global_transform = Transform3D(ring_basis, ring_c - axis * 0.030)
 	# Lingua sob a haste: na fase rasa (profundidade baixa) avanca p/
 	# fora do anel e cresce; no pico recolhe sob a haste (ref d9988248).
 	var depth := float(_canal_state.get("depth", 0.07))
 	var shallow := 0.0
 	if _pose != null and _pose.has_method("engagement_fraction") and _pose.has_method("frame_for_time"):
 		shallow = clampf(1.0 - float(_pose.engagement_fraction(_pose.frame_for_time(_time))), 0.0, 1.0)
-	var tongue_basis := Basis(side * (0.020 + 0.006 * shallow),
-		upv * (0.008 + 0.003 * shallow), axis * (0.026 + 0.014 * shallow))
-	var tongue_pos := ring_c - axis * (0.018 + 0.026 * shallow) \
-		- upv * (ring_r * (0.80 - 0.08 * shallow))
+	# Continuidade sem salto (sandbox v2: salto de 10,7 mm vinha do
+	# waypoint que expirava): smoothstep da fase rasa, sem waypoint.
+	shallow = shallow * shallow * (3.0 - 2.0 * shallow)
+	var tongue_basis := Basis(side * (0.024 + 0.004 * shallow),
+		upv * (0.010 + 0.002 * shallow), axis * (0.026 + 0.010 * shallow))
+	var tongue_pos := ring_c - axis * (0.030 + 0.016 * shallow) \
+		- upv * (ring_r * 0.82)
 	_tongue_tip.global_transform = Transform3D(tongue_basis, tongue_pos)
 	if has_meta("seal_log"):
 		print("[anel] raio_mm ", snapped(ring_r * 1000.0, 0.1), " haste_mm ", snapped(shaft_r * 1000.0, 0.1),
