@@ -5,11 +5,12 @@ extends RefCounted
 ## FRICCAO. Satisfacao = friccao em todo o comprimento inserido:
 ## aperto radial (raio da peca - raio do canal) integrado ao longo da
 ## profundidade, vezes coeficiente efetivo (lubrificacao reduz) e
-## velocidade de vaivem. Numeros medidos no GLB (repouso) e na peca
-## (contact_query: ponta r=22 mm, haste r=24 mm).
+## velocidade de vaivem. Raios da peca CALIBRADA (Lucas 2026-12-16,
+## raio-X: peca mais larga/comprida que o canal): diametro p50
+## 32 mm no palco, glande um pouco maior; canal nao alargado.
 
-const PIECE_TIP_RADIUS := 0.022
-const PIECE_SHAFT_RADIUS := 0.024
+const PIECE_TIP_RADIUS := 0.018
+const PIECE_SHAFT_RADIUS := 0.016
 
 ## entry/axis em espaco de repouso do modelo; bone = osso que carrega
 ## o canal (pesos da malha); radius = perfil [profundidade01, raio m].
@@ -54,7 +55,8 @@ static func radius_at(canal: String, depth01: float) -> float:
 	return float(prof[prof.size() - 1][1])
 
 ## Aperto medio (m) sobre o trecho inserido: peca mais grossa que o
-## canal aperta; canal mais largo que a peca nao gera friccao.
+## canal aperta; onde o canal e mais largo, a parede colapsa sobre a
+## peca e mantem contato base de 1,5 mm (friccao nao some).
 static func mean_squeeze(canal: String, depth_m: float, piece_radius: float) -> float:
 	var length := float(CANALS[canal]["length"])
 	var d := clampf(depth_m, 0.0, length)
@@ -64,7 +66,7 @@ static func mean_squeeze(canal: String, depth_m: float, piece_radius: float) -> 
 	var n := 12
 	for i in n:
 		var s := d * (float(i) + 0.5) / float(n)
-		total += maxf(piece_radius - radius_at(canal, s / length), 0.0)
+		total += maxf(piece_radius - radius_at(canal, s / length), 0.0015)
 	return total / float(n)
 
 ## Forca de friccao (unidade do modelo, ~N): mu efetivo x aperto x
