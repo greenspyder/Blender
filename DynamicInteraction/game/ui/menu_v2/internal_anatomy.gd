@@ -5,12 +5,13 @@ extends RefCounted
 ## FRICCAO. Satisfacao = friccao em todo o comprimento inserido:
 ## aperto radial (raio da peca - raio do canal) integrado ao longo da
 ## profundidade, vezes coeficiente efetivo (lubrificacao reduz) e
-## velocidade de vaivem. Raios da peca CALIBRADA (Lucas 2026-12-16,
-## raio-X: peca mais larga/comprida que o canal): diametro p50
-## 32 mm no palco, glande um pouco maior; canal nao alargado.
+## velocidade de vaivem. Peca no tamanho ORIGINAL autorado (Lucas
+## 2026-12-16: nao diminuir a peca; adaptar o canal). Raios medidos
+## da haste posada (diametro p50 60-110 mm por pose; valor medio de
+## contato abaixo). Canais alargados/aprofundados p/ acomodar.
 
-const PIECE_TIP_RADIUS := 0.018
-const PIECE_SHAFT_RADIUS := 0.016
+const PIECE_TIP_RADIUS := 0.052
+const PIECE_SHAFT_RADIUS := 0.048
 
 ## entry/axis em espaco de repouso do modelo; bone = osso que carrega
 ## o canal (pesos da malha); radius = perfil [profundidade01, raio m].
@@ -19,16 +20,16 @@ const CANALS := {
 		"bone": "DEF-spine",
 		"entry": Vector3(0.0, 0.872, -0.004),
 		"axis": Vector3(0.0, 0.62, 0.79),
-		"length": 0.204,  # aprofundado 2026-12-16: acomoda peca 124 mm passando (ref raio-X V16-V18)
-		"radius": [[0.0, 0.0155], [0.3, 0.0185], [0.7, 0.0170], [1.0, 0.0130]],
+		"length": 0.253,  # adaptado 2026-12-16: raio/largura da peca original (ref raio-X V16-V18)
+		"radius": [[0.0, 0.0480], [0.3, 0.0560], [0.7, 0.0520], [1.0, 0.0420]],
 		"friction": 0.55,
 	},
 	"garganta": {
 		"bone": "DEF-spine.006",
 		"entry": Vector3(0.0, 1.598, 0.074),
 		"axis": Vector3(0.0, -0.55, -0.83),
-		"length": 0.175,
-		"radius": [[0.0, 0.0190], [0.3, 0.0215], [0.7, 0.0195], [1.0, 0.0160]],
+		"length": 0.242,  # adaptado 2026-12-16: largura da peca original
+		"radius": [[0.0, 0.0500], [0.3, 0.0570], [0.7, 0.0540], [1.0, 0.0440]],
 		"friction": 0.45,
 	},
 }

@@ -76,19 +76,14 @@ const AIM_GLANDE_DEPTH := {
 	"blow": 0.055, "ride": 0.095, "amazon": 0.090,
 	"ass": 0.090, "boner": 0.060, "cum": 0.070,
 }
-## Calibre da peca (Lucas 2026-12-16, raio-X): a escala autorada por
-## pose variava demais — haste posada 171-362 mm e diametro p50
-## 60-110 mm contra canal vaginal de 31-37 mm e garganta de 38-43 mm;
-## na ride a dobra de 13 graus lia mole. Calibracao central no
-## _load_penis: comprimento da malha da haste -> 135 mm (canal
-## vaginal 204, garganta 175: cabe sem passar do fundo), diametro
-## p50 -> 32 mm (aperto leve no introito de 31, folga no meio de 37;
-## canal NAO alargado), dobra -> 4 graus (erecao rigida). A
-## profundidade-alvo acima sobe junto: glande bem dentro do canal,
-## haste externa curta, base segue na pelve dele pelo aim.
-const PIECE_TARGET_LENGTH := 0.135
-const PIECE_TARGET_DIAMETER := 0.032
-const PIECE_TARGET_BEND_DEG := 4.0
+## Peca no tamanho ORIGINAL autorado (Lucas 2026-12-16: nao diminuir
+## a peca; adaptar o canal). O calibre 4b35763 que encolhia haste
+## p/ 135 mm / diametro 32 mm foi revertido: escala autorada por pose
+## intacta (haste 171-362 mm, diametro p50 60-110 mm). Quem se adapta
+## e o canal: vaginal raio ~48-56 mm / 253 mm e garganta raio
+## ~50-57 mm / 242 mm no hibana.glb (internal_anatomy.gd). So a
+## rigidez fica: dobra endireitada p/ erecao rigida (ride nao mole).
+const PIECE_RIGID_BEND_DEG := 4.0
 ## Mistura do eixo-alvo vaginal com o eixo do corpo dela (pelve->cintura
 ## na fase t=0): o eixo do canal transformado so pelo DEF-spine fica
 ## horizontal demais nas poses sentadas (ride 79 graus da haste vertical,
@@ -423,8 +418,6 @@ var _piece_track_offset := Vector3.ZERO
 ## (rotacao sobre a base + translacao da glande ao alvo) e delta de
 ## translacao do masculino (mesmo deslocamento da base da peca, sem
 ## girar o corpo dele). Identidade/zero fora das poses com canal.
-var _piece_calib_ku := 1.0 ## escala uniforme de calibre (comprimento)
-var _piece_calib_kr := 1.0 ## escala radial de calibre (diametro)
 var _aim_corr := Transform3D.IDENTITY
 var _aim_male_delta := Vector3.ZERO
 var _male_shift := Vector3.ZERO
@@ -1542,7 +1535,6 @@ func _load_penis() -> void:
 		if ch.has("scale"):
 			_penis_skeleton.set_bone_pose_scale(idx, ch["scale"])
 	print("[PoseStage] peça carregada: %d ossos na base" % items.size())
-	_calibrate_piece()
 	_piece_measure_axis()
 	_override_piece_albedo()
 	# O slider da peça foi removido (Lucas, 2026-12-09 23:20). O
@@ -1550,103 +1542,6 @@ func _load_penis() -> void:
 	# linha reta com limite/resistência (controles_02.gd); sem
 	# arraste a peça fica engajada (0 mm).
 
-
-## Calibra comprimento/diametro/rigidez da peca posada (ver constantes
-## PIECE_TARGET_*). Mede a malha skinned da haste (sem balls), escala
-## o root uniformemente p/ o comprimento-alvo, afina radialmente os
-## ossos DEF p/ o diametro-alvo e endireita a dobra seg1->seg2 p/
-## erecao rigida (override global do osso da ponta, persistente; o
-## ciclo so mexe no root). Aim depois reposiciona glande/base.
-func _calibrate_piece() -> void:
-	_piece_calib_ku = 1.0
-	_piece_calib_kr = 1.0
-	if _penis == null or _penis_skeleton == null:
-		return
-	var sk := _penis_skeleton
-	var i0 := sk.find_bone("DEF-Bone")
-	var i1 := sk.find_bone("DEF-Bone.002")
-	var i2 := sk.find_bone("DEF-Bone.001")
-	var iroot := sk.find_bone("root")
-	if i0 < 0 or i1 < 0 or i2 < 0 or iroot < 0:
-		return
-	var b0 := _piece_bone_world("DEF-Bone")
-	var b1 := _piece_bone_world("DEF-Bone.002")
-	var b2 := _piece_bone_world("DEF-Bone.001")
-	var axis := (b2 - b0).normalized()
-	if axis.length() < 0.5:
-		return
-	var bone_xf: Array = []
-	var bone_nm: Array = []
-	var smin := 1e9
-	var smax := -1e9
-	var rads: Array = []
-	for node in _penis.find_children("*", "MeshInstance3D", true, false):
-		var mi := node as MeshInstance3D
-		if mi.mesh == null or mi.skin == null:
-			continue
-		if bone_xf.is_empty():
-			for i in mi.skin.get_bind_count():
-				var bi := sk.find_bone(mi.skin.get_bind_name(i))
-				bone_nm.append(mi.skin.get_bind_name(i))
-				bone_xf.append((sk.global_transform * sk.get_bone_global_pose(bi)
-					* mi.skin.get_bind_pose(i)) if bi >= 0 else Transform3D.IDENTITY)
-		for surf in mi.mesh.get_surface_count():
-			var arr := mi.mesh.surface_get_arrays(surf)
-			var verts: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
-			var bones: PackedInt32Array = arr[Mesh.ARRAY_BONES]
-			var weights: PackedFloat32Array = arr[Mesh.ARRAY_WEIGHTS]
-			if verts.is_empty() or bones.is_empty():
-				continue
-			var per := bones.size() / verts.size()
-			for vi in verts.size():
-				var p := Vector3.ZERO
-				var best_w := -1.0
-				var best_b := ""
-				for k in per:
-					var w := weights[vi * per + k]
-					if w > 0.001:
-						p += (bone_xf[bones[vi * per + k]] * verts[vi]) * w
-					if w > best_w:
-						best_w = w
-						best_b = bone_nm[bones[vi * per + k]]
-				if best_b == "balls.bone":
-					continue
-				var s := (p - b0).dot(axis)
-				smin = minf(smin, s)
-				smax = maxf(smax, s)
-				var a := b0
-				var bb := b1
-				if best_b == "DEF-Bone.001":
-					a = b1
-					bb = b2
-				var ab := bb - a
-				var t := clampf((p - a).dot(ab) / maxf(ab.length_squared(), 1e-9), 0.0, 1.0)
-				if t > 0.05 and t < 0.98:
-					rads.append((p - (a + ab * t)).length())
-	if rads.is_empty() or smax <= smin:
-		return
-	rads.sort()
-	var length_m := smax - smin
-	var diam_m := float(rads[rads.size() / 2]) * 2.0
-	var ku := clampf(PIECE_TARGET_LENGTH / length_m, 0.35, 1.1)
-	var kr := clampf(PIECE_TARGET_DIAMETER / maxf(diam_m * ku, 1e-6), 0.35, 1.0)
-	_piece_calib_ku = ku
-	_piece_calib_kr = kr
-	sk.set_bone_pose_scale(iroot, sk.get_bone_pose_scale(iroot) * ku)
-	for bi in [i0, i1, i2]:
-		var sc := sk.get_bone_pose_scale(bi)
-		sk.set_bone_pose_scale(bi, Vector3(sc.x * kr, sc.y, sc.z * kr))
-	var iballs := sk.find_bone("balls.bone")
-	if iballs >= 0:
-		var scb := sk.get_bone_pose_scale(iballs)
-		sk.set_bone_pose_scale(iballs, Vector3(scb.x * kr, scb.y, scb.z * kr))
-	var nb0 := _piece_bone_world("DEF-Bone")
-	var nb1 := _piece_bone_world("DEF-Bone.002")
-	var nb2 := _piece_bone_world("DEF-Bone.001")
-	var bend := rad_to_deg((nb1 - nb0).normalized().angle_to((nb2 - nb1).normalized()))
-	print("[PoseStage] calibre peca %s: comp %.0f->%.0fmm diam p50 %.0f->%.0fmm dobra_base %.1fdeg ku=%.2f kr=%.2f" % [
-		_pose_id, length_m * 1000, length_m * ku * 1000,
-		diam_m * 1000, diam_m * ku * kr * 1000, bend, ku, kr])
 
 func _override_piece_albedo() -> void:
 	if _penis == null:
@@ -1903,7 +1798,7 @@ func _canal_skin_target(canal: String) -> Dictionary:
 ## Sem canal (base/titjob/opening) ou sem peca: identidade.
 ## Rigidez da erecao (Lucas 2026-12-16: ride lia mole): gira o osso
 ## do meio da haste (DEF-Bone.002) p/ a segunda metade alinhar a
-## primeira, sobrando PIECE_TARGET_BEND_DEG de curva natural. Correcao
+## primeira, sobrando PIECE_RIGID_BEND_DEG de curva natural. Correcao
 ## na rotacao LOCAL (persiste no ciclo; track so mexe root/DEF-Bone),
 ## conjugada p/ o quadro do osso. Chamado no aim, ja com track de t=0
 ## aplicado (a dobra posada ride/amazon so aparece depois do track).
@@ -1922,10 +1817,10 @@ func _straighten_piece() -> void:
 	var seg1 := (b1 - b0).normalized()
 	var seg2 := (b2 - b1).normalized()
 	var bend := rad_to_deg(seg1.angle_to(seg2))
-	if bend <= PIECE_TARGET_BEND_DEG + 0.5:
+	if bend <= PIECE_RIGID_BEND_DEG + 0.5:
 		return
 	var desired := Basis(Quaternion.IDENTITY.slerp(
-		Quaternion(seg1, seg2), PIECE_TARGET_BEND_DEG / bend)) * seg1
+		Quaternion(seg1, seg2), PIECE_RIGID_BEND_DEG / bend)) * seg1
 	var qd := Quaternion(seg2, desired.normalized())
 	var parent_basis := sk.get_bone_global_pose(i0).basis.orthonormalized()
 	var rest_basis := sk.get_bone_rest(i1).basis.orthonormalized()
@@ -2332,7 +2227,7 @@ func _drive_motion_inner() -> void:
 		var pdef_idx := _penis_skeleton.find_bone("DEF-Bone")
 		if pdef_idx >= 0 and trk.has("scale"):
 			var pbase_def: Dictionary = _penis_base_pose.get("DEF-Bone", {})
-			_penis_skeleton.set_bone_pose_scale(pdef_idx, pbase_def.get("scale", Vector3.ONE) * float(trk["scale"]) * Vector3(_piece_calib_kr, 1.0, _piece_calib_kr))
+			_penis_skeleton.set_bone_pose_scale(pdef_idx, pbase_def.get("scale", Vector3.ONE) * float(trk["scale"]))
 	# Movimento do masculino por fase (V-VAL-17c, amazon): a pelve dele
 	# sobe/desce com o ciclo (fonte: pen_base no Blender, 48,9 mm de
 	# curso). Translacao de NO em quadro mundo, igual ao male_shift —
@@ -2379,7 +2274,7 @@ func _drive_motion_inner() -> void:
 	if _pose.has_method("piece_root_scale") and _penis_skeleton != null:
 		var root_idx := _penis_skeleton.find_bone("root")
 		if root_idx >= 0:
-			_penis_skeleton.set_bone_pose_scale(root_idx, _pose.piece_root_scale(_time) * _piece_calib_ku)
+			_penis_skeleton.set_bone_pose_scale(root_idx, _pose.piece_root_scale(_time))
 	# Cum: corpo congelado — nenhum movimento de osso (só o fluido,
 	# que é estado: o evento crescente renderizado + o vazamento por
 	# gravidade).
