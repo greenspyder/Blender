@@ -1214,7 +1214,7 @@ func _apply_hair_front_fix() -> void:
 		for node in _model.find_children("*", "MeshInstance3D", true, false):
 			var nm := String(node.name)
 			if (_pose_id == "blow" and (nm.contains("hair_front_004") or nm.contains("hair_back"))) \
-					or (_pose_id == "blow_grossa" and nm.contains("hair_front_004")):
+					or (_pose_id == "blow_grossa" and (nm.contains("hair_front_004") or nm.contains("hair_front_005"))):
 				# grossa: mecha lateral cobria bochecha/boca;
 				# recolhe, franja e cortina de tras enquadram.
 				(node as MeshInstance3D).visible = false
@@ -2059,7 +2059,9 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			continue
 		var rel: Vector3 = world - origin
 		var along := rel.dot(axis)
-		if along < -0.05 or along > 0.10:
+		# Labio so perto da boca: banda larga esticava o punho p/ fora.
+		var along_min := -0.015 if mat_name == "skin.lips" else -0.05
+		if along < along_min or along > 0.10:
 			continue
 		active[vi] = 1
 		var at := _blow_cl_at(cl, along)
@@ -2074,7 +2076,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			continue
 		# Labio/lingua encostam na haste (anel selado, ref d9988248);
 		# parede/bochecha/dentes mantem folga p/ nao recriar cruzamento.
-		var seal_off := 0.0060 if mat_name == "skin.lips" else (0.0080 if mat_name == "tongue" else 0.010)
+		var seal_off := 0.0030 if mat_name == "skin.lips" else (0.0080 if mat_name == "tongue" else 0.010)
 		var seal_r := goal_r + seal_off
 		if r >= seal_r:
 			# Bochecha cheia da referencia: massa ao redor da haste
@@ -2167,7 +2169,7 @@ func _make_unit_torus() -> ArrayMesh:
 		# REVERTIDO 2026-12-16 (Lucas: rosto bufou/destruiu): o tubo
 		# variavel da v2 (comissura/eversao) virou argola rosa
 		# pendurada fora da boca. Tubo fino uniforme, recolhido.
-		var tube := 0.055
+		var tube := 0.13 # anel legivel: tubo ~6mm, nao linha fina
 		var center := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
 			var b := TAU * float(j) / float(minor)
@@ -2206,7 +2208,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		_lip_ring.name = "LipRing"
 		_lip_ring.mesh = _make_unit_torus()
 		var lip_mat := StandardMaterial3D.new()
-		lip_mat.albedo_color = Color(0.62, 0.18, 0.24)
+		lip_mat.albedo_color = Color(0.74, 0.24, 0.32)
 		lip_mat.roughness = 0.38
 		_lip_ring.material_override = lip_mat
 		_lip_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -2220,7 +2222,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		sph.rings = 12
 		_tongue_tip.mesh = sph
 		var tongue_mat := StandardMaterial3D.new()
-		tongue_mat.albedo_color = Color(0.70, 0.24, 0.30)
+		tongue_mat.albedo_color = Color(0.80, 0.32, 0.38)
 		tongue_mat.roughness = 0.42
 		_tongue_tip.material_override = tongue_mat
 		_tongue_tip.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -2228,10 +2230,10 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# Loop d5c89b7: raio de setor (65-78 mm) e maximo inflado por
 	# glande/bolas; p50 real da haste e ~40-48 mm. Anel de 50-56 mm
 	# centrado na haste e fora da boca le fechado sem virar fita.
-	var ring_r := clampf(shaft_r * 0.64, 0.039, 0.044)
-	var ring_basis := Basis(side * ring_r, upv * ring_r * 0.95, axis * ring_r * 0.65)
+	var ring_r := clampf(shaft_r * 0.68, 0.043, 0.049)
+	var ring_basis := Basis(side * ring_r, upv * ring_r * 0.98, axis * ring_r * 0.50)
 	var ring_c: Vector3 = origin.lerp(fr["lip_c"], 0.65)
-	_lip_ring.global_transform = Transform3D(ring_basis, ring_c - axis * 0.006)
+	_lip_ring.global_transform = Transform3D(ring_basis, ring_c - axis * 0.017) # a frente do punho labial: anel inteiro visivel
 	# Lingua sob a haste: na fase rasa (profundidade baixa) avanca p/
 	# fora do anel e cresce; no pico recolhe sob a haste (ref d9988248).
 	var depth := float(_canal_state.get("depth", 0.07))
@@ -2240,10 +2242,10 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		shallow = clampf(1.0 - float(_pose.engagement_fraction(_pose.frame_for_time(_time))), 0.0, 1.0)
 	# Continuidade sem salto (sandbox v2): smoothstep da fase rasa.
 	shallow = shallow * shallow * (3.0 - 2.0 * shallow)
-	var tongue_basis := Basis(side * (0.011 + 0.002 * shallow),
-		upv * (0.0040 + 0.001 * shallow), axis * (0.012 + 0.005 * shallow))
-	var tongue_pos := ring_c - axis * (0.004 + 0.006 * shallow) \
-		- upv * (ring_r * 0.60)
+	var tongue_basis := Basis(side * (0.016 + 0.004 * shallow),
+		upv * (0.0060 + 0.002 * shallow), axis * (0.018 + 0.009 * shallow))
+	var tongue_pos := ring_c - axis * (0.011 + 0.013 * shallow) \
+		- upv * (ring_r * 0.80)
 	_tongue_tip.global_transform = Transform3D(tongue_basis, tongue_pos)
 	if has_meta("seal_log"):
 		print("[anel] raio_mm ", snapped(ring_r * 1000.0, 0.1), " haste_mm ", snapped(shaft_r * 1000.0, 0.1),
@@ -4761,7 +4763,7 @@ func _override_skin_hair_albedo() -> void:
 				if nm == "skin.lips" and _is_blow_pose():
 					# Anel labial le como anel (ref d9988248): labio
 					# rosado saturado contra a bochecha clara, so blow.
-					scale = Vector3(scale.x * 1.20, scale.y * 0.52, scale.z * 0.62)
+					scale = Vector3(scale.x * 1.02, scale.y * 0.80, scale.z * 0.84) # punho em tom de pele; anel vermelho marca o selo
 				n_skin += 1
 			elif nm == "skin.face.002":
 				scale = SKIN_ALBEDO_SCALE

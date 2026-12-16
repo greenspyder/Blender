@@ -50,9 +50,9 @@ const EXTRA_PITCH_HEAD := -0.26
 ## do palco re-mira o par na garganta (selo nao regride).
 const STRAIGHTEN_PITCH := -0.16
 const BODY_LOWER_M := 0.090
-const CHEEK_OUT_M := 0.014 # era 40mm/lado: bufou o rosto
-const JAW_OUT_M := 0.008
-const CHIN_OUT_M := 0.003
+const CHEEK_OUT_M := 0.020 # 40 bufou, 14 plano: bochecha cheia ref, so osso
+const JAW_OUT_M := 0.012
+const CHIN_OUT_M := 0.005
 ## Lingua: alem da retracao herdada, avanco da ponta sob a haste
 ## na fase rasa (pressao por baixo, d9988248).
 const TONGUE_FWD_MM := 8.0
@@ -82,8 +82,8 @@ const JAW_GLIDE_SPAN_DEG := 26.0
 ## estavam (selo nao regride), peitos encaram a camera nova do
 ## lado -X. Sinal medido no palco (render variante).
 const TORSO_YAW := 0.17
-const GROSSA_CAMERA_EYE := Vector3(-0.18, 0.97, -0.72)
-const GROSSA_CAMERA_LOOK := Vector3(0.36, 0.84, -0.47)
+const GROSSA_CAMERA_EYE := Vector3(-0.10, 0.95, -0.62) # mais perto: corta pernas dele a esquerda como ref
+const GROSSA_CAMERA_LOOK := Vector3(0.40, 0.82, -0.47)
 
 
 func id() -> String:
