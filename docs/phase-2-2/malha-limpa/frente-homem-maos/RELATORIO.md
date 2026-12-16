@@ -22,3 +22,20 @@ Ponta de partida `331c7a8`. Integrado no palco (`pose_stage.gd`), malha dela int
 Mão dele se corrige por IK de braço com a pelve imóvel. IK de perna no mesmo CCD, sem pólo, empurra o pé para o lado errado — não repetir sem pólo medido. Encurtar o dedo pela escala do osso não muda a imagem se o peso não está nesse osso.
 
 Sem prova no S25. 0.1 segue para o julgamento do Lucas.
+
+## Rodada 2eff778 — dedos e pés (2026-12-16)
+
+### Dedos — diagnóstico, não integrado
+Controle sem pose no `male.glb`, malha `body.008`:
+- Os pesos existem. O conjunto do indicador direito tem 33×34×19 mm, não é a mão inteira.
+- O osso `DEF-f_index.01.R` nascia 130 mm abaixo desse conjunto. O bind no repouso fecha (erro 0,0002 mm): a fórmula `osso_global * bind * vértice` reproduz o vértice.
+- Giro local X (o que o palco usava) não muda a silhueta: é torção. Giro local Z, com o osso 130 mm fora, abre alavanca e explode a mão.
+- Variante 2: osso sentado no conjunto, erro de repouso continua 0. Curl Z de ~50–80° por segmento ainda lê garra aberta no zoom da ass. O dict da pose regrava a translação velha; sem encaixar a pose na nova origem o osso volta e explode. Duas variantes sem punho fechado. GLB revertido. Travado: o eixo que fecha a malha não é o X do palco, e o Z no osso sentado não chega a punho na imagem.
+
+### Pés da amazon — integrado
+Joelho só, sinal que desce, para em y=0,02, aborta se passar de 0 ou se a pelve mover.
+Medido: pé L 104,5 → 15,1 mm, pé R 104,5 → 16,4 mm. Pelve dele no mesmo lugar (194 mm dela). A peça não foi solta.
+A folha `folha_amazon_pes.png` mostra a sola no chão; antes flutuava. O corpo dele continua massa atrás dela.
+
+### Não fechado nesta rodada
+Interpenetração exata, lateral da glande e o eixo do rosto na ass. A glande não é o osso `DEF-Bone.002` (o palco já mede a glande 56–106 mm além dele). Sem prova no S25.

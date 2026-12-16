@@ -1371,6 +1371,9 @@ func _seat_male_limbs() -> void:
 			_ik_hand("L", knee_l + Vector3(0.0, 0.06, -0.04))
 		if knee_r != Vector3.ZERO:
 			_ik_hand("R", knee_r + Vector3(0.0, 0.06, -0.04))
+	elif _pose_id == "amazon":
+		_plant_foot_limited("L")
+		_plant_foot_limited("R")
 
 
 func _bone_world(skel: Skeleton3D, name: String) -> Vector3:
@@ -1388,6 +1391,69 @@ func _ik_hand(side: String, target: Vector3) -> void:
 		_aim_bone(upper, fore, target, 0.55)
 		_aim_bone(fore, hand, target, 0.7)
 	_male_skeleton.force_update_all_bone_transforms()
+
+
+## Amazon: o pe estava 109 mm acima da origem. O CCD antigo, sem
+## limite, levava o pe a -240 mm. Aqui so o joelho gira, no sinal que
+## desce, e para em y=0,02. A pelve nao se move.
+func _plant_foot_limited(side: String) -> void:
+	var skel := _male_skeleton
+	var shin := skel.find_bone("DEF-shin." + side)
+	var foot := skel.find_bone("DEF-foot." + side)
+	if shin < 0 or foot < 0:
+		return
+	var pel_before := _bone_world(skel, "DEF-spine")
+	var y0 := _bone_world(skel, "DEF-foot." + side).y
+	if y0 <= 0.03:
+		return
+	var saved: Quaternion = skel.get_bone_pose_rotation(shin)
+	var knee := _bone_world(skel, "DEF-shin." + side)
+	var foot_p := _bone_world(skel, "DEF-foot." + side)
+	var axis := (foot_p - knee).cross(Vector3(0, -1, 0))
+	if axis.length() < 0.0001:
+		return
+	axis = axis.normalized()
+	_spin_bone(shin, axis, 0.06)
+	var y_plus := _bone_world(skel, "DEF-foot." + side).y
+	skel.set_bone_pose_rotation(shin, saved)
+	skel.force_update_all_bone_transforms()
+	var sign := 1.0
+	if y_plus >= y0 - 0.002:
+		sign = -1.0
+		_spin_bone(shin, axis, -0.06)
+		var y_minus := _bone_world(skel, "DEF-foot." + side).y
+		if y_minus >= y0 - 0.002:
+			skel.set_bone_pose_rotation(shin, saved)
+			skel.force_update_all_bone_transforms()
+			print("[PoseStage] pe amazon ", side, " sem sinal que desca, y ", y0)
+			return
+	var guard := y0
+	for _step in 10:
+		var y_now := _bone_world(skel, "DEF-foot." + side).y
+		if y_now <= 0.02:
+			break
+		_spin_bone(shin, axis, sign * 0.05)
+		var y_next := _bone_world(skel, "DEF-foot." + side).y
+		if y_next < -0.01 or y_next > guard + 0.01:
+			skel.set_bone_pose_rotation(shin, saved)
+			skel.force_update_all_bone_transforms()
+			print("[PoseStage] pe amazon ", side, " revertido, y ", y_next)
+			return
+		guard = y_next
+	var pel_after := _bone_world(skel, "DEF-spine")
+	if pel_before.distance_to(pel_after) > 0.002:
+		skel.set_bone_pose_rotation(shin, saved)
+		skel.force_update_all_bone_transforms()
+		return
+	print("[PoseStage] pe amazon ", side, " y ", y0, " -> ", _bone_world(skel, "DEF-foot." + side).y)
+
+
+func _spin_bone(bi: int, world_axis: Vector3, ang: float) -> void:
+	var skel := _male_skeleton
+	var g: Transform3D = skel.get_bone_global_pose(bi)
+	var local_axis: Vector3 = (g.basis.inverse() * (skel.global_transform.basis.inverse() * world_axis)).normalized()
+	skel.set_bone_pose_rotation(bi, skel.get_bone_pose_rotation(bi) * Quaternion(local_axis, ang))
+	skel.force_update_all_bone_transforms()
 
 
 func _aim_bone(bone_name: String, child_name: String, target: Vector3, gain: float) -> void:
