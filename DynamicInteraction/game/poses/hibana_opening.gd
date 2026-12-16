@@ -49,10 +49,10 @@ const OFF_QUATS := {
 ## Frente 5: puxao forte + dedos fechando = ela agarra e abre de
 ## fato (antes maos pousadas abertas, bandas quase nao partiam).
 const OPEN_PULL := {
-	"DEF-upper_arm.L": Vector3(0.0, 0.24, 0.10),
-	"DEF-upper_arm.R": Vector3(0.0, -0.24, -0.10),
-	"DEF-forearm.L": Vector3(-0.08, 0.22, 0.10),
-	"DEF-forearm.R": Vector3(-0.08, -0.22, -0.10),
+	"DEF-upper_arm.L": Vector3(0.0, 0.32, 0.10),
+	"DEF-upper_arm.R": Vector3(0.0, -0.32, -0.10),
+	"DEF-forearm.L": Vector3(-0.08, 0.28, 0.10),
+	"DEF-forearm.R": Vector3(-0.08, -0.28, -0.10),
 	"DEF-hand.L": Vector3(0.05, 0.0, 0.04),
 	"DEF-hand.R": Vector3(0.05, 0.0, -0.04),
 	"DEF-spine": Vector3(0.05, 0.0, 0.0),
@@ -73,18 +73,25 @@ func sample(t: float) -> Dictionary:
 	var out: Dictionary = {}
 	for bone_name in OPEN_PULL.keys():
 		out[bone_name] = {"rot": OPEN_PULL[bone_name] * a, "pos": Vector3.ZERO}
-	# Dedos fecham sobre a banda ao abrir (agarre, nao palma pousada):
-	# curl extra no X local, mesmo eixo do FINGER_CURL do palco.
+	# Dedos fecham sobre a banda ao abrir (agarre, nao palma pousada).
+	# Mesmo sinal do curl da base_pose (-0,45/-0,62/-0,45): o sinal
+	# positivo antigo cancelava a base e os dedos liam retos/planos
+	# no pico aberto (medido 2026-12-16, folha antes).
 	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
 		for seg in ["01", "02", "03"]:
-			var curl: float = {"01": 0.42, "02": 0.58, "03": 0.42}[seg]
+			var curl: float = {"01": 0.35, "02": 0.45, "03": 0.32}[seg]
 			for sfx in [".L", ".R"]:
 				out["DEF-%s.%s%s" % [finger, seg, sfx]] = {"rot": Vector3(curl * a, 0.0, 0.0), "pos": Vector3.ZERO}
+	# Polegar opoe contra a banda (sem ele a mao le palma aberta).
+	for seg in ["01", "02", "03"]:
+		var tcurl: float = {"01": 0.30, "02": 0.38, "03": 0.28}[seg]
+		for sfx in [".L", ".R"]:
+			out["DEF-thumb.%s%s" % [seg, sfx]] = {"rot": Vector3(tcurl * a, 0.0, 0.0), "pos": Vector3.ZERO}
 	return out
 
 func bone_names() -> Array:
 	var out: Array = OPEN_PULL.keys()
-	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
+	for finger in ["f_index", "f_middle", "f_ring", "f_pinky", "thumb"]:
 		for seg in ["01", "02", "03"]:
 			for sfx in [".L", ".R"]:
 				out.append("DEF-%s.%s%s" % [finger, seg, sfx])
@@ -342,11 +349,11 @@ func base_pose() -> Dictionary:
 		if OFF_QUATS.has(bone_name):
 			ch["rot"] = ch["rot"] * OFF_QUATS[bone_name]
 		if bone_name.begins_with("DEF-f_"):
-			var curl := -0.45
+			var curl := 0.25
 			if bone_name.contains(".02."):
-				curl = -0.62
+				curl = 0.35
 			elif bone_name.contains(".03."):
-				curl = -0.45
+				curl = 0.25
 			ch["rot"] = ch["rot"] * Quaternion.from_euler(Vector3(curl, 0.0, 0.0))
 		out[bone_name] = ch
 	return out

@@ -882,6 +882,12 @@ func fluid_gloss() -> float:
 	return FLUID_GLOSS
 
 
+## Filetes do deposito mais grossos (referencia: filetes brancos
+## largos no peito/barriga; no palco liam fio fino, 2026-12-16).
+func fluid_widen() -> float:
+	return 1.38
+
+
 ## Gozar dentro (vaginal): o fluido entra na vagina, fica dentro
 ## como estado do loop e depois vaza/escorre por gravidade (coxas
 ## internas, lençol), fazendo poça e estrias. Frações por segundo.

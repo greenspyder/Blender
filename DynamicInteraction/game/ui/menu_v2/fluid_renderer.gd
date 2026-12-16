@@ -56,6 +56,7 @@ var _leak_rate := 0.12
 var _drip_rate := 0.08
 var _pool_rate := 0.10
 var _zone := "vaginal"
+var _widen := 1.0
 var _ready := false
 
 
@@ -116,6 +117,10 @@ func setup(pose: RefCounted, skeleton: Skeleton3D, pose_id: String) -> bool:
 	_flat_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_flat_mat.albedo_color = Color(1.0, 1.0, 1.0, 1.0)
 	_flat_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	# Alargamento do deposito por pose (cum: filetes liam fio fino
+	# contra os filetes grossos da referencia; blow nao define = 1).
+	if _pose.has_method("fluid_widen"):
+		_widen = clampf(float(_pose.fluid_widen()), 1.0, 1.6)
 	var gloss := 0.35
 	if _pose.has_method("fluid_gloss"):
 		gloss = float(_pose.fluid_gloss())
@@ -312,6 +317,16 @@ func _to_vec3(arr: Array) -> PackedVector3Array:
 func _loop_mesh(points: PackedVector3Array) -> ArrayMesh:
 	if points.size() < 3:
 		return null
+	if _widen > 1.001:
+		var cen := Vector3.ZERO
+		for p in points:
+			cen += p
+		cen /= float(points.size())
+		var wide := PackedVector3Array()
+		wide.resize(points.size())
+		for i in points.size():
+			wide[i] = cen + (points[i] - cen) * _widen
+		points = wide
 	# Normal do plano (Newell).
 	var n := Vector3.ZERO
 	for i in points.size():
