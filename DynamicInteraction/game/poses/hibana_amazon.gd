@@ -866,7 +866,7 @@ func penis_base_pose() -> Dictionary:
 ## mira fiel nao fecha nem no fundo (58 deg) nem no topo. O palco aplica
 ## este deslocamento aos nos do masculino e da peca (pose_stage).
 func male_shift() -> Vector3:
-	return Vector3(0.0764, -0.0318, 0.0082)
+	return Vector3(-0.099, -0.005, -0.097) # alvo peca 2026-12-15: ponta->ancora+15mm eixo t=0, medido palco 349b80c
 
 
 ## Acompanhamento por fase da peca (V-VAL-17, iteracao 1; V-VAL-17b, iteracao

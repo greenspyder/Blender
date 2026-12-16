@@ -719,7 +719,7 @@ func penis_base_pose() -> Dictionary:
 ## Ancora (frente 4): desloca masculino+peca juntos p/
 ## selar o engajamento medido (ver RELATORIO).
 func male_shift() -> Vector3:
-	return Vector3(0.0, 0.05, 0.01)
+	return Vector3(0.019, 0.092, -0.060) # alvo peca 2026-12-15: ponta->ancora+15mm eixo, medido palco 349b80c
 
 ## Thrust dele em fase com o quadril dela (frente 4): masculino+
 ## peca sobem juntos +-18 mm no pico do ciclo (frame 220, fase 0),

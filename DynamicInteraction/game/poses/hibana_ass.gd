@@ -680,6 +680,12 @@ func penis_base_pose() -> Dictionary:
 	return PENIS_BASE_POSE
 
 
+## Alvo peca 2026-12-15: masculino+peca juntos, ponta->ancora+15mm
+## eixo em t=0 (medido palco 349b80c; ponta 110mm da pele dela).
+func male_shift() -> Vector3:
+	return Vector3(-0.034, 0.142, -0.184)
+
+
 func male_base_pose() -> Dictionary:
 	return MALE_BASE_POSE
 
