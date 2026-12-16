@@ -919,6 +919,13 @@ func male_shift() -> Vector3:
 ## [-0,790; -0,253], rot_x em [-0,245; +0,014], rot_y em [-0,126; +0,016]
 ## — sem batida no clamp [0,5; 1,7], sem oscilacao entre fases.
 const TRACK_S := {"c": 1.1167, "amp": 0.4592, "peak": 0.5563, "amp2": 0.0305, "peak2": 0.0426}
+## CORRECAO MURCHO (Lucas 2026-12-16, mesma da ride 3765fb1): a escala
+## do track encolhia/esticava a peca no ciclo (0,712 na fase 0 -> 1,574
+## na fase 0,5; haste medida 91 -> 200 mm). Peca nao muda de tamanho:
+## escala CONSTANTE no valor da fase de referencia t=0 (TRACK_S(0) =
+## 0,7122, fase em que o aim do palco foi resolvido) e quem varia e a
+## profundidade no canal vaginal adaptado (253 mm, ecbb8fc).
+const TRACK_S_FIXED := 0.7122
 const TRACK_RX := {"c": -0.1133, "amp": 0.0703, "peak": 0.5323, "amp2": 0.0766, "peak2": 0.3981}
 const TRACK_RY := {"c": -0.0515, "amp": 0.0443, "peak": 0.5377, "amp2": 0.0370, "peak2": 0.3895}
 const TRACK_RZ := {"c": -0.4999, "amp": 0.2685, "peak": 0.5091, "amp2": 0.0220, "peak2": 0.2546}
@@ -926,7 +933,7 @@ const TRACK_RZ := {"c": -0.4999, "amp": 0.2685, "peak": 0.5091, "amp2": 0.0220, 
 
 func penis_track(t: float) -> Dictionary:
 	var phase: float = cycle_phase(t)
-	var s: float = clampf(TRACK_S["c"] + _chan(phase, TRACK_S["amp"], TRACK_S["peak"]) + _chan2(phase, TRACK_S["amp2"], TRACK_S["peak2"]), 0.5, 1.7)
+	var s: float = TRACK_S_FIXED
 	var rot := Vector3(
 		TRACK_RX["c"] + _chan(phase, TRACK_RX["amp"], TRACK_RX["peak"]),
 		TRACK_RY["c"] + _chan(phase, TRACK_RY["amp"], TRACK_RY["peak"]),
