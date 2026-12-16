@@ -1319,20 +1319,15 @@ func _load_male() -> void:
 	# Titjob (frente 7): mao dele em concha ja no repouso (dedos
 	# abertos/espalmados liam garra na vista frontal); o aperto
 	# fecha o resto (curl do controle compoe sobre esta base).
-	var male_curl := {"01": 0.42, "02": 0.55, "03": 0.40}
+	var male_curl := {"01": 1.05, "02": 1.15, "03": 0.95}
 	if _pose_id == "ride" or _pose_id == "titjob":
-		# ride: mao fora da nadega, dedos relaxados. titjob: sem aperto inicial.
-		male_curl = {"01": 0.18, "02": 0.24, "03": 0.14}
+		# ride: mao fora da nadega. titjob: sem aperto inicial.
+		male_curl = {"01": 0.35, "02": 0.40, "03": 0.28}
+	_snap_finger_to_rest()
 	_curl_fingers(_male_skeleton, male_curl)
 	# Frente B: braco mais grosso (escala perpendicular; comprimento e
-	# cotovelo/mao intactos); dedos mais curtos/grossos.
-	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
-		for seg in ["01", "02", "03"]:
-			for side in ["L", "R"]:
-				var fidx := _male_skeleton.find_bone("DEF-%s.%s.%s" % [finger, seg, side])
-				if fidx >= 0:
-					var fs := _male_skeleton.get_bone_pose_scale(fidx)
-					_male_skeleton.set_bone_pose_scale(fidx, Vector3(fs.x * 1.35, fs.y * 0.45, fs.z * 1.35))
+	# cotovelo/mao intactos). Dedo nao se encurta por escala: o osso
+	# senta no volume e o fechamento e giro.
 	for arm_bone in ["DEF-upper_arm.L", "DEF-upper_arm.R", "DEF-hand.L", "DEF-hand.R"]:
 		var thick := 1.26 if arm_bone.contains("upper_arm") else (0.60 if _pose_id == "ride" else 0.79)
 		var arm_idx := _male_skeleton.find_bone(arm_bone)
@@ -1374,6 +1369,17 @@ func _seat_male_limbs() -> void:
 	elif _pose_id == "amazon":
 		_plant_foot_limited("L")
 		_plant_foot_limited("R")
+
+
+func _snap_finger_to_rest() -> void:
+	# O dict da pose ainda grava a translacao de quando o osso nascia
+	# ~13 cm abaixo do dedo. Sem este encaixe o giro explode a mao.
+	if _male_skeleton == null:
+		return
+	for i in _male_skeleton.get_bone_count():
+		var name := _male_skeleton.get_bone_name(i)
+		if name.begins_with("DEF-f_") or name.begins_with("DEF-thumb"):
+			_male_skeleton.set_bone_pose_position(i, _male_skeleton.get_bone_rest(i).origin)
 
 
 func _bone_world(skel: Skeleton3D, name: String) -> Vector3:

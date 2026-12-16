@@ -4,7 +4,7 @@ Ponta de partida `331c7a8`. Integrado no palco (`pose_stage.gd`), malha dela int
 
 ## O que a folha mostrou
 
-`folha_perfil_antes_depois.png`: perfil antes × depois, ela sem roupa, ele e a peça no palco real. Sem print Blender do homem (os 56 PNGs são só ela). `lista-consolidada-gaps-0.1.md` não está no repo. Não há comparador Python de diferença ref×jogo; a montagem segue o `folha.py` do harness.
+`folha_perfil_antes_depois.png`: perfil antes × depois, ela sem roupa, ele e a peça no palco real. Sem print Blender do homem (os 56 PNGs são só ela). A lista consolidada está em `docs/phase-2-2/lista-consolidada-gaps-0.1.md` desde `f280e47`. As folhas ref×jogo estão em `reference_frames/folhas_poses/` desde `2eff778`. Não há comparador numérico ref×jogo; a montagem segue o `folha.py` do harness. O V30 é POV: não há close da mão dele para pôr em cima.
 
 - ride: as mãos saíram de baixo da nádega (y 0,42 / 0,41) para o lado das coxas dele (y 0,26 / 0,24). A pelve dela está em y 0,50. Pelve dele imóvel (peça não foi solta). Os pés seguem em y −0,065.
 - titjob: mãos desceram de y 1,33 (peito dela) para y 1,24, na direção dos joelhos, sem aperto inicial. Pés no apoio da cadeira (y 0,48).
@@ -23,6 +23,17 @@ Mão dele se corrige por IK de braço com a pelve imóvel. IK de perna no mesmo 
 
 Sem prova no S25. 0.1 segue para o julgamento do Lucas.
 
+## Rodada 830b03a — dedos na causa
+
+Osso de cada dedo sentado no volume que ele pesa (`body.008`), bind refeito. Deslocamento 93–186 mm. Erro de repouso 0,0002 mm (`osso_global * bind * vértice`). O dict ainda grava a translação velha; `_snap_finger_to_rest` reaplica a origem nova depois do dict, senão o giro explode.
+
+Com o osso no volume, giro local X de 1,2 rad move a ponta do indicador 69 mm e fecha a mão. Y move 20 mm (torção). Z abre os dedos. No palco, agarrar (ass/amazon/boner/cum) usa X 1,05/1,15/0,95 rad. Escala de encurtar o dedo foi retirada: agora ela amassaria o volume certo.
+
+Folha `folha_maos_antes_depois.png`: ela oculta, zoom na mão direita, sem UI. Antes dedos esticados; depois mão fechada nas quatro poses. Sem equivalente V30 (POV). Ride e titjob ficam com curl menor (0,35), sem aperto inicial.
+
+Pés, clipping exato, lateral da glande e eixo da ass não fecharam nesta gravação.
+
+
 ## Rodada 2eff778 — dedos e pés (2026-12-16)
 
 ### Dedos — diagnóstico, não integrado
@@ -30,7 +41,7 @@ Controle sem pose no `male.glb`, malha `body.008`:
 - Os pesos existem. O conjunto do indicador direito tem 33×34×19 mm, não é a mão inteira.
 - O osso `DEF-f_index.01.R` nascia 130 mm abaixo desse conjunto. O bind no repouso fecha (erro 0,0002 mm): a fórmula `osso_global * bind * vértice` reproduz o vértice.
 - Giro local X (o que o palco usava) não muda a silhueta: é torção. Giro local Z, com o osso 130 mm fora, abre alavanca e explode a mão.
-- Variante 2: osso sentado no conjunto, erro de repouso continua 0. Curl Z de ~50–80° por segmento ainda lê garra aberta no zoom da ass. O dict da pose regrava a translação velha; sem encaixar a pose na nova origem o osso volta e explode. Duas variantes sem punho fechado. GLB revertido. Travado: o eixo que fecha a malha não é o X do palco, e o Z no osso sentado não chega a punho na imagem.
+- Variante 2, nesta data: curl Z ainda aberto. Superado na rodada seguinte: com o osso sentado, o giro que fecha é o X local (ponta anda 69 mm).
 
 ### Pés da amazon — integrado
 Joelho só, sinal que desce, para em y=0,02, aborta se passar de 0 ou se a pelve mover.
