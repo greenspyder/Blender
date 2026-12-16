@@ -1386,6 +1386,16 @@ func _load_male() -> void:
 		if arm_idx >= 0:
 			var cur_scale := _male_skeleton.get_bone_pose_scale(arm_idx)
 			_male_skeleton.set_bone_pose_scale(arm_idx, Vector3(cur_scale.x * thick, cur_scale.y, cur_scale.z * thick))
+	if _pose_id == "titjob":
+		# Rosto dela colado no peito dele (Lucas 2026-12-16): olho dela a
+		# 62 mm do osso do peito dele, tronco quase ereto (9 deg). Reclina
+		# a coluna dele ~34 deg p/ tras (ele sentado recuado/deitado, como
+		# o comentario da cadeira ja dizia) antes do IK das maos nos
+		# joelhos: pelve/peca nao se movem, peito sai da cara dela.
+		for spine_bone in ["DEF-spine.001", "DEF-spine.002", "DEF-spine.003"]:
+			var sbi := _male_skeleton.find_bone(spine_bone)
+			if sbi >= 0:
+				_spin_bone(sbi, Vector3.RIGHT, 0.20)
 	_seat_male_limbs()
 	_hide_male_clothes()
 	_override_male_albedo()
@@ -2256,12 +2266,15 @@ func _seat_male_limbs() -> void:
 		_ik_hand("L", pel + Vector3(0.22, 0.06, 0.02))
 		_ik_hand("R", pel + Vector3(-0.22, 0.06, 0.02))
 	elif _pose_id == "titjob":
-		var knee_l := _bone_world(_male_skeleton, "DEF-shin.L")
-		var knee_r := _bone_world(_male_skeleton, "DEF-shin.R")
-		if knee_l != Vector3.ZERO:
-			_ik_hand("L", knee_l + Vector3(0.0, 0.06, -0.04))
-		if knee_r != Vector3.ZERO:
-			_ik_hand("R", knee_r + Vector3(0.0, 0.06, -0.04))
+		# Maos dele nas laterais, na altura dos seios dela e fora do
+		# centro (2026-12-16): nos joelhos o braco cruzava a barriga
+		# dela e tampava a peca vertical; e o aperto nunca alcancava o
+		# seio (punho 194 mm abaixo do osso). Alvo no espaco do load
+		# (o aim translada ele -41/-83 mm depois): punho final em
+		# (+-0,30, 1,38, 0,16), sem aperto inicial; o offset do
+		# controle leva ao contato lateral no aperto cheio.
+		_ik_hand("L", Vector3(-0.30, 1.42, 0.24))
+		_ik_hand("R", Vector3(0.30, 1.42, 0.24))
 	elif _pose_id == "amazon":
 		_plant_foot_limited("L")
 		_plant_foot_limited("R")
@@ -2502,13 +2515,13 @@ func _add_titjob_chair() -> void:
 	# 1,76 -> 1,63) p/ nao virar parede atras dele; apoio de pes
 	# largo o bastante p/ os pes dele (x +-0,33, y 0,52, z 0,18).
 	var parts := [
-		[Vector3(0.0, 1.02, 0.48), Vector3(0.48, 0.05, 0.42)], # assento
-		[Vector3(0.0, 1.32, 0.695), Vector3(0.46, 0.62, 0.05)], # encosto
+		[Vector3(0.0, 0.98, 0.42), Vector3(0.48, 0.05, 0.42)], # assento (aim titjob: ele desce 41/recula 63 mm)
+		[Vector3(0.0, 1.28, 0.66), Vector3(0.46, 0.62, 0.05)], # encosto
 		[Vector3(-0.21, 0.50, 0.30), Vector3(0.05, 1.0, 0.05)], # perna frente L
 		[Vector3(0.21, 0.50, 0.30), Vector3(0.05, 1.0, 0.05)], # perna frente R
 		[Vector3(-0.21, 0.50, 0.66), Vector3(0.05, 1.0, 0.05)], # perna tras L
 		[Vector3(0.21, 0.50, 0.66), Vector3(0.05, 1.0, 0.05)], # perna tras R
-		[Vector3(0.0, 0.47, 0.24), Vector3(0.78, 0.04, 0.20)], # apoio de pes (pes dele em cima)
+		[Vector3(0.0, 0.43, 0.18), Vector3(0.78, 0.04, 0.20)], # apoio de pes (pes dele em cima)
 		# Plataforma dos joelhos dela: canelas/pes a 0,55-0,61 m no
 		# vazio (medido no palco) — tampo a 0,50 sob joelhos/canelas,
 		# atras do apoio de pes dele, sem tocar nos corpos.
@@ -3093,6 +3106,33 @@ func _straighten_piece() -> void:
 func _solve_pair_aim() -> void:
 	_aim_corr = Transform3D.IDENTITY
 	_aim_male_delta = Vector3.ZERO
+	if _pose_id == "titjob" and _penis != null and _skeleton != null:
+		# Mira da titjob (Lucas 2026-12-16, ref V30 ato 5): peca VERTICAL
+		# entre os seios, glande visivel acima das maos dela. Antes: eixo
+		# a 53 deg da vertical apontando p/ a barriga, glande 99 mm abaixo
+		# do meio dos seios e 111 mm atras das maos dela (maos bombeando
+		# ar, peca ilegivel no palco). Mesmo mecanismo das poses com
+		# canal: _apply_aim gira sobre a base e o masculino translada o
+		# mesmo delta (base x pelve dele constante, tamanho intacto).
+		# Alvo: meio dos seios + 156 mm p/ a frente (superficie/maos dela
+		# em z~0,21), glande 49 mm abaixo do meio dos seios.
+		_skeleton.force_update_all_bone_transforms()
+		var bl := _bone_world(_skeleton, "DEF-breast.L")
+		var br := _bone_world(_skeleton, "DEF-breast.R")
+		var base_w := _piece_bone_world("DEF-Bone")
+		if bl != Vector3.ZERO and br != Vector3.ZERO and base_w != Vector3.ZERO:
+			var entry := (bl + br) * 0.5 + Vector3(0.0, 0.0, 0.156)
+			var glans := _piece_glans_world(_piece_axis, base_w)
+			var shaft := glans - base_w
+			if shaft.length() > 0.03:
+				_aim_raw_base = base_w
+				_aim_raw_glans = glans
+				_aim_raw_axis = shaft.normalized()
+				_aim_entry0 = entry
+				_aim_axis0 = Vector3.UP
+				_apply_aim(entry, Vector3.UP, -0.049)
+				print("[PoseStage] aim titjob: glande %s -> %s eixo %s delta_masc %s" % [str(glans), str(_piece_tip_w), str(_piece_axis), str(_aim_male_delta)])
+				return
 	var canal := InternalAnatomy.canal_for_pose(_pose_id)
 	if canal == "" or _penis == null or _skeleton == null \
 			or not AIM_GLANDE_DEPTH.has(_pose_id):

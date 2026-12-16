@@ -94,8 +94,12 @@ const LINEART_PATH := "res://assets/hibana_lineart.glb"
 ## arrastar cada um p/ o centro. A vista de tras/frontal do par e a
 ## LATERAL de perfil ficam a uma orbita de distancia (alvo no centro
 ## do par) — folha frente 7 mostra frontal, perfil e forma.
-const CAMERA_EYE := Vector3(-1.550000, 1.800000, -0.850000)
-const CAMERA_LOOK := Vector3(0.000000, 1.150000, 0.100000)
+## 2026-12-16: perfil lateral levemente frontal: peca vertical, maos dela e o
+## vao rosto x peito dele legiveis. A antiga (-1,55/1,80/-0,85, costas
+## dela) escondia a peca atras do tronco/braco e colava o rosto dela
+## no peito dele na leitura; a frontal POV cai atras do encosto.
+const CAMERA_EYE := Vector3(-1.750000, 1.550000, 0.550000)
+const CAMERA_LOOK := Vector3(0.000000, 1.180000, 0.100000)
 
 
 func camera_eye() -> Vector3:
@@ -124,7 +128,7 @@ const CYCLE_PERIOD := 1.0 / CYCLE_HZ
 const HIPS_POS := Vector3(0.000000, 1.050000, -0.069000)
 const HEAD_POS := Vector3(0.000000, 1.581000, -0.025000)
 const PENIS_TIP := Vector3(-0.005190, 1.324878, 0.121703)
-const CAMERA_POS := Vector3(-1.550000, 1.800000, -0.850000)
+const CAMERA_POS := Vector3(-1.750000, 1.550000, 0.550000)
 
 ## O corpo NÃO se move no foco (só as mãos bombeiam, via sample()).
 const BODY_FROZEN := false

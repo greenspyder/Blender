@@ -188,9 +188,12 @@ func male_hand_offset(control: String, side: String) -> Vector3:
 		# aperto: seio em repouso H16, mao sem deformar) e o aperto
 		# leva a mao p/ dentro/cima/frente ate o contato na lateral
 		# do seio (total 105/45/25 mm, punho a +-128 mm no cheio).
+		# 2026-12-16: punho nasce largo/alto (+-300 mm, y 1,38, sem
+		# aperto); aperto cheio leva a +-105 mm/y 1,445 = contato na
+		# lateral do seio (osso +-91 mm, y 1,449 medidos no palco).
 		var sq := breast_squeeze(side)
-		return Vector3(-sign * (0.035 + 0.070 * sq),
-			0.015 + 0.030 * sq, 0.005 + 0.020 * sq)
+		return Vector3(-sign * (0.035 + 0.160 * sq),
+			0.015 + 0.050 * sq, 0.005 + 0.020 * sq)
 	return Vector3.ZERO
 
 
