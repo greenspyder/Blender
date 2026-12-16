@@ -40,18 +40,18 @@ const EXTRA_CHIN_MM := 6.0
 const EXTRA_JAW_DEG := 4.0
 ## Cabeca erguida: pitch extra distribuido pescoco/cabeca, alem
 ## dos -0,50 rad herdados. Negativo levanta o rosto (medido).
-const EXTRA_PITCH_NECK := -0.15
-const EXTRA_PITCH_HEAD := -0.22
+const EXTRA_PITCH_NECK := 0.0
+const EXTRA_PITCH_HEAD := -0.02
 ## Bochecha/mandibula para fora com o volume (m, por lado, no
 ## quadro local do osso; sinal espelhado L/R no sample).
 ## Postura (Lucas 2026-12-16): cabeca menos inclinada p/ baixo,
 ## corpo um pouco mais baixo e mais reto. Tronco endireita por
 ## pitch negativo distribuido e a pelve desce BODY_LOWER_M; a mira
 ## do palco re-mira o par na garganta (selo nao regride).
-const STRAIGHTEN_PITCH := -0.085
-const BODY_LOWER_M := 0.050
-const CHEEK_OUT_M := 0.027
-const JAW_OUT_M := 0.018
+const STRAIGHTEN_PITCH := -0.16
+const BODY_LOWER_M := 0.090
+const CHEEK_OUT_M := 0.040
+const JAW_OUT_M := 0.026
 const CHIN_OUT_M := 0.010
 ## Lingua: alem da retracao herdada, avanco da ponta sob a haste
 ## na fase rasa (pressao por baixo, d9988248).
@@ -74,8 +74,16 @@ const JAW_GLIDE_MM := 26.0
 const JAW_GLIDE_START_DEG := 4.0
 const JAW_GLIDE_SPAN_DEG := 26.0
 
-const GROSSA_CAMERA_EYE := Vector3(1.20, 0.93, -0.68)
-const GROSSA_CAMERA_LOOK := Vector3(0.45, 0.79, -0.58)
+## Encenacao ref d9988248 (Lucas 2026-12-16): ela ereta de frente
+## 3/4 p/ camera (peitos virados p/ camera), cabeca virada p/ ele
+## cortado a esquerda, haste horizontal entrando da esquerda.
+## Tronco gira TORSO_YAW por vertebra (spine.001-.003) e pescoco/
+## cabeca contra-giram o mesmo total: boca/garganta/mira ficam onde
+## estavam (selo nao regride), peitos encaram a camera nova do
+## lado -X. Sinal medido no palco (render variante).
+const TORSO_YAW := 0.17
+const GROSSA_CAMERA_EYE := Vector3(-0.42, 1.00, -0.82)
+const GROSSA_CAMERA_LOOK := Vector3(0.44, 0.87, -0.46)
 
 
 func id() -> String:
@@ -121,8 +129,17 @@ func sample(t: float) -> Dictionary:
 	_add(out, "DEF-spine.005", Vector3(EXTRA_PITCH_NECK * 0.5, 0.0, 0.0), Vector3.ZERO)
 	_add(out, "DEF-spine.006", Vector3(EXTRA_PITCH_HEAD, 0.0, 0.0), Vector3.ZERO)
 	for spine_bone in ["DEF-spine.001", "DEF-spine.002", "DEF-spine.003"]:
-		_add(out, spine_bone, Vector3(STRAIGHTEN_PITCH, 0.0, 0.0), Vector3.ZERO)
-	_add(out, "DEF-spine", Vector3.ZERO, Vector3(0.0, 0.0, -BODY_LOWER_M))
+		_add(out, spine_bone, Vector3(STRAIGHTEN_PITCH, TORSO_YAW, 0.0), Vector3.ZERO)
+	# Contra-giro do pescoco/cabeca: mantem rosto/boca no eixo dele.
+	_add(out, "DEF-spine.004", Vector3(0.0, -TORSO_YAW, 0.0), Vector3.ZERO)
+	_add(out, "DEF-spine.005", Vector3(0.0, -TORSO_YAW, 0.0), Vector3.ZERO)
+	_add(out, "DEF-spine.006", Vector3(0.0, -TORSO_YAW + 0.18, 0.0), Vector3.ZERO)
+	# Peitos/ombros/bracos pendem de ORG-spine.003 (nao da cadeia
+	# DEF): sem girar o ORG, o tronco gira e os peitos ficam de
+	# perfil (medido: DEF-breast imovel com TORSO_YAW). ORG .004+
+	# e colado no DEF pelo palco, entao o rosto nao gira junto.
+	_add(out, "ORG-spine.003", Vector3(STRAIGHTEN_PITCH, 0.69, 0.0), Vector3.ZERO)
+	_add(out, "DEF-spine", Vector3.ZERO, Vector3(0.0, 0.04, -BODY_LOWER_M))
 	# Boca para a grossura: labios e queixo acompanham a abertura.
 	for bone in LIP_BOT_BONES:
 		_add(out, bone, Vector3.ZERO,
@@ -182,7 +199,7 @@ func bone_names() -> Array:
 	for bone in ["DEF-spine.005", "DEF-cheek.B.L", "DEF-cheek.B.R",
 			"DEF-cheek.T.L", "DEF-cheek.T.R", "DEF-jaw.L", "DEF-jaw.R",
 			"DEF-chin.L", "DEF-chin.R", "DEF-chin.001", "DEF-spine",
-		"DEF-spine.001", "DEF-spine.002", "DEF-spine.003"]:
+		"DEF-spine.001", "DEF-spine.002", "DEF-spine.003", "ORG-spine.003"]:
 		if not out.has(bone):
 			out.append(bone)
 	return out

@@ -2024,6 +2024,14 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		var seal_off := 0.0030 if mat_name == "skin.lips" else (0.0040 if mat_name == "tongue" else 0.010)
 		var seal_r := goal_r + seal_off
 		if r >= seal_r:
+			# Bochecha cheia da referencia: massa ao redor da haste
+			# empurrada p/ fora com queda suave (nao so o tubo da
+			# cavidade). So face, perto da boca, sem olho (distancia
+			# ao lip_c ja limita a 0,20 m; along limita a banda).
+			if mat_name == "skin.face.003" and r < seal_r + 0.055 \
+					and along > -0.07 and along < 0.09 and r > 0.004:
+				var fall := 1.0 - (r - seal_r) / 0.055
+				disp[vi] = radial / r * 0.014 * fall * fall
 			continue
 		var dir := radial / r if r > 0.004 else -upv
 		var target: Vector3
@@ -2170,7 +2178,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		_lip_ring.name = "LipRing"
 		_lip_ring.mesh = _make_unit_torus()
 		var lip_mat := StandardMaterial3D.new()
-		lip_mat.albedo_color = Color(0.78, 0.30, 0.36)
+		lip_mat.albedo_color = Color(0.86, 0.46, 0.50)
 		lip_mat.roughness = 0.38
 		_lip_ring.material_override = lip_mat
 		_lip_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -2192,8 +2200,8 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# Loop d5c89b7: raio de setor (65-78 mm) e maximo inflado por
 	# glande/bolas; p50 real da haste e ~40-48 mm. Anel de 50-56 mm
 	# centrado na haste e fora da boca le fechado sem virar fita.
-	var ring_r := clampf(shaft_r * 0.82 + 0.004, 0.054, 0.060)
-	var ring_basis := Basis(side * ring_r * 1.04, upv * ring_r * 0.90, axis * ring_r * 0.70)
+	var ring_r := clampf(shaft_r * 0.86, 0.055, 0.062)
+	var ring_basis := Basis(side * ring_r * 1.04, upv * ring_r * 0.98, axis * ring_r * 0.62)
 	var ring_c: Vector3 = origin.lerp(fr["lip_c"], 0.25)
 	_lip_ring.global_transform = Transform3D(ring_basis, ring_c - axis * 0.030)
 	# Lingua sob a haste: na fase rasa (profundidade baixa) avanca p/
@@ -2202,13 +2210,12 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	var shallow := 0.0
 	if _pose != null and _pose.has_method("engagement_fraction") and _pose.has_method("frame_for_time"):
 		shallow = clampf(1.0 - float(_pose.engagement_fraction(_pose.frame_for_time(_time))), 0.0, 1.0)
-	# Continuidade sem salto (sandbox v2: salto de 10,7 mm vinha do
-	# waypoint que expirava): smoothstep da fase rasa, sem waypoint.
+	# Continuidade sem salto (sandbox v2): smoothstep da fase rasa.
 	shallow = shallow * shallow * (3.0 - 2.0 * shallow)
-	var tongue_basis := Basis(side * (0.024 + 0.004 * shallow),
-		upv * (0.010 + 0.002 * shallow), axis * (0.026 + 0.010 * shallow))
-	var tongue_pos := ring_c - axis * (0.030 + 0.016 * shallow) \
-		- upv * (ring_r * 0.82)
+	var tongue_basis := Basis(side * (0.026 + 0.008 * shallow),
+		upv * (0.011 + 0.004 * shallow), axis * (0.034 + 0.018 * shallow))
+	var tongue_pos := ring_c - axis * (0.024 + 0.032 * shallow) \
+		- upv * (ring_r * (0.80 - 0.08 * shallow))
 	_tongue_tip.global_transform = Transform3D(tongue_basis, tongue_pos)
 	if has_meta("seal_log"):
 		print("[anel] raio_mm ", snapped(ring_r * 1000.0, 0.1), " haste_mm ", snapped(shaft_r * 1000.0, 0.1),
@@ -3090,10 +3097,23 @@ func _apply_pair_transforms() -> void:
 		var dyn_male_off: Vector3 = _dyn_rot * (base_pt - pivot_m) \
 			- (base_pt - pivot_m)
 		var sep_m := _body_sep()
-		_male_model.transform = Transform3D(Basis.IDENTITY,
-			_male_shift + _aim_male_delta + _pair_follow + sep_m + dyn_male_off
-			+ _aim_corr.basis * _piece_track_offset
-			+ _piece_axis * _piece_depth)
+		var male_t: Vector3 = _male_shift + _aim_male_delta + _pair_follow \
+				+ sep_m + dyn_male_off \
+				+ _aim_corr.basis * _piece_track_offset \
+				+ _piece_axis * _piece_depth
+		if _pose_id == "blow_grossa":
+			# Encenacao ref d9988248: ele cortado a esquerda. Sem
+			# giro, as pernas abertas em X cruzam o rosto dela na
+			# camera frontal 3/4 (joelhos x 0,05/0,91, pelve x 0,48
+			# medidos). Giro rigido de -60 graus em Y sobre a base
+			# da peca: coxa direita vira massa na borda esquerda,
+			# esquerda some atras dela, pelve/base intactas (pivo
+			# na base), maos re-assentam por IK no mundo.
+			var rot_m := Basis(Vector3.UP, -1.05)
+			_male_model.transform = Transform3D(rot_m,
+					base_pt - rot_m * base_pt + rot_m * male_t)
+		else:
+			_male_model.transform = Transform3D(Basis.IDENTITY, male_t)
 
 
 ## Ponto mais avancado da MALHA da peca (glande) no mundo, projetado no
