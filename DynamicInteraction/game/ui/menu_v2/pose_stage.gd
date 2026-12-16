@@ -2117,6 +2117,8 @@ const PANTIES_PULLED_DOWN := {
 	"boner": 1.0,
 	"cum": 1.0,
 	"blow": 1.0,
+	"titjob": 1.0,
+	"opening": 1.0,
 }
 const COAT_SHORTENED := {
 	"base": 1.0,
@@ -2126,6 +2128,8 @@ const COAT_SHORTENED := {
 	"boner": 0.0,
 	"cum": 1.0,
 	"blow": 1.0,
+	"titjob": 1.0,
+	"opening": 1.0,
 }
 ## D-N7b: `pulled_down` re-autorado por pose (o original desloca em
 ## espaco de rest e balona para o torso/costas com a pelve rodada).
