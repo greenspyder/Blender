@@ -93,5 +93,16 @@ func _init() -> void:
 	novo.drag_buttock("x", Vector2(240, 0), Vector2.RIGHT)
 	_check("lado invalido ignorado", not novo.opening_manual)
 
+	# Contato macio/agarre: mao dele acompanha a banda p/ fora e
+	# fecha ao abrir (espelhado por lado); fechada, sem offset/curl.
+	_check("mao dele abre com a banda e fecha",
+		c.male_hand_offset("buttock", "l").x > 0.0
+		and c.male_hand_offset("buttock", "r").x < 0.0
+		and c.male_hand_curl("buttock", "l") > 0.0)
+	var fechado = Controles.new()
+	_check("sem abertura mao dele nao mexe",
+		fechado.male_hand_offset("buttock", "l") == Vector3.ZERO
+		and fechado.male_hand_curl("buttock", "l") == 0.0)
+
 	print("controles_02: %d falhas" % _fails)
 	quit(1 if _fails > 0 else 0)
