@@ -46,7 +46,7 @@ Controle sem pose no `male.glb`, malha `body.008`:
 ### Pés da amazon — integrado
 Joelho só, sinal que desce, para em y=0,02, aborta se passar de 0 ou se a pelve mover.
 Medido: pé L 104,5 → 15,1 mm, pé R 104,5 → 16,4 mm. Pelve dele no mesmo lugar (194 mm dela). A peça não foi solta.
-A folha `folha_amazon_pes.png` mostra a sola no chão; antes flutuava. O corpo dele continua massa atrás dela.
+A folha `folha_amazon_pes.png` não prova sola: não tem chão desenhado e mede o osso. Correção medida depois: com o chão em y=0, a sola da malha (vértices de pé/canela) fica em −130 mm, o osso `DEF-foot` em +15 mm. A sola está ~145 mm abaixo do osso — o mesmo tipo de bind fora do volume dos dedos. O joelho que desce o osso enfia a sola no chão. Não está plantado.
 
 ### Não fechado nesta rodada
 Interpenetração exata, lateral da glande e o eixo do rosto na ass. A glande não é o osso `DEF-Bone.002` (o palco já mede a glande 56–106 mm além dele). Sem prova no S25.
