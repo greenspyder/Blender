@@ -18,7 +18,7 @@ const CANALS := {
 		"bone": "DEF-spine",
 		"entry": Vector3(0.0, 0.872, -0.004),
 		"axis": Vector3(0.0, 0.62, 0.79),
-		"length": 0.152,
+		"length": 0.204,  # aprofundado 2026-12-16: acomoda peca 124 mm passando (ref raio-X V16-V18)
 		"radius": [[0.0, 0.0155], [0.3, 0.0185], [0.7, 0.0170], [1.0, 0.0130]],
 		"friction": 0.55,
 	},
