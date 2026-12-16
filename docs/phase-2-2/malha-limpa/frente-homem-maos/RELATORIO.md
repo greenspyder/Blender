@@ -64,3 +64,19 @@ A folha `folha_amazon_pes.png` não prova sola: não tem chão desenhado e mede 
 
 ### Não fechado nesta rodada
 Interpenetração exata, lateral da glande e o eixo do rosto na ass. A glande não é o osso `DEF-Bone.002` (o palco já mede a glande 56–106 mm além dele). Sem prova no S25.
+
+## Clipping exato — medido, não corrigido
+
+Todos os vértices da pele dele (`body.008`, 32725) contra todos os triângulos da pele dela (`body.011` superfície 0, 24927). Dentro = lado interno da normal, até 8 cm da superfície. Fases t = 0, 0,25, 0,5 e 0,75. A cabeça dela não entrou no teste.
+
+| pose | pior mm | vértices no pico | onde |
+|---|---|---|---|
+| cum | 73 | 4022 em t=0 | pelve, y 0,43 |
+| amazon | 80 | 2862 em t=0 | tronco/quadril |
+| ass | 80 | 1715 em t=0 | tronco, y 0,51 |
+| titjob | 77 | 3263 em t=0,75 | peito, y 1,28–1,49 |
+| boner | 78 | 835 em t=0,75 | quadril |
+| ride | 61 | 2873 em t=0,25 | pernas, y 0 |
+| blow | 0 | 0 nas quatro fases | corpo fora do tronco dela |
+
+Afastei o nó dele e a peça 5 cm para não soltar a base. `global_position +=` leu de volta o mesmo ponto e a malha não andou. Não integrei. Canal, garganta e a peça não mudaram: a mira em t=0 põe a glande no eixo por construção (lateral 0, profundidade = o alvo autorado, 55–95 mm). Isso não é medida nova da malha da glande.
