@@ -105,7 +105,7 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 			# opening: longo e estreito, do anus ao topo das coroas.
 			var sulco_y := smoothstep(0.84, 0.92, v.y) * (1.0 - smoothstep(1.08, 1.15, v.y))
 			if extra > 0.0:
-				sulco_y = smoothstep(0.885, 0.925, v.y) * (1.0 - smoothstep(1.03, 1.10, v.y))
+				sulco_y = smoothstep(0.905, 0.935, v.y) * (1.0 - smoothstep(1.04, 1.10, v.y))
 			d.z += (0.010 + 0.020 * extra) * _gauss(v.x, 0.0, 0.026 - 0.006 * extra) \
 				* smoothstep(0.90 - 0.06 * extra, 0.97 - 0.05 * extra, v.y) * (1.0 - smoothstep(1.08, 1.15, v.y))
 			# Paredes abrem lateral (bandas partem, nunca afundam)
@@ -163,7 +163,7 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 			# dobra p/ baixo. E o conserto principal do sulco lavado.
 			if i < norms.size():
 				var nn := norms[i]
-				nn.x += sx * (0.62 + 0.85 * extra) * _gauss(ax, 0.045, 0.038) * yband * dose
+				nn.x += sx * (0.62 + 0.45 * extra) * _gauss(ax, 0.045, 0.038) * yband * dose
 				nn.z -= (0.30 + 0.35 * extra) * coroa * dose
 				nn.y -= (0.45 + 0.40 * extra) * dobra * dose
 				nn.y += 0.18 * _gauss(ax, 0.10, 0.06) * _gauss(v.y, 1.05, 0.06) * dose
@@ -176,7 +176,7 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 				norms[i] = nn.normalized()
 			# AO da fenda (fundo do sulco + dobra), nao da pele
 			if has_col:
-				var ao := 1.0 - (0.30 + 0.18 * extra) * _gauss(v.x, 0.0, 0.036 - 0.010 * extra) * sulco_y * dose \
+				var ao := 1.0 - (0.30 - 0.08 * extra) * _gauss(v.x, 0.0, 0.036 - 0.008 * extra) * sulco_y * dose \
 					- (0.18 + 0.02 * extra) * dobra * dose
 				var c := cols[i]
 				cols[i] = Color(c.r * ao, c.g * ao, c.b * ao, c.a)
