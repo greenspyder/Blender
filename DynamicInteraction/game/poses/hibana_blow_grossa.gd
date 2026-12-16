@@ -41,17 +41,17 @@ const EXTRA_JAW_DEG := 4.0
 ## Cabeca erguida: pitch extra distribuido pescoco/cabeca, alem
 ## dos -0,50 rad herdados. Negativo levanta o rosto (medido).
 const EXTRA_PITCH_NECK := -0.15
-const EXTRA_PITCH_HEAD := -0.30
+const EXTRA_PITCH_HEAD := -0.22
 ## Bochecha/mandibula para fora com o volume (m, por lado, no
 ## quadro local do osso; sinal espelhado L/R no sample).
 ## Postura (Lucas 2026-12-16): cabeca menos inclinada p/ baixo,
 ## corpo um pouco mais baixo e mais reto. Tronco endireita por
 ## pitch negativo distribuido e a pelve desce BODY_LOWER_M; a mira
 ## do palco re-mira o par na garganta (selo nao regride).
-const STRAIGHTEN_PITCH := -0.04
+const STRAIGHTEN_PITCH := -0.085
 const BODY_LOWER_M := 0.050
-const CHEEK_OUT_M := 0.020
-const JAW_OUT_M := 0.014
+const CHEEK_OUT_M := 0.027
+const JAW_OUT_M := 0.018
 const CHIN_OUT_M := 0.010
 ## Lingua: alem da retracao herdada, avanco da ponta sob a haste
 ## na fase rasa (pressao por baixo, d9988248).
@@ -74,8 +74,8 @@ const JAW_GLIDE_MM := 26.0
 const JAW_GLIDE_START_DEG := 4.0
 const JAW_GLIDE_SPAN_DEG := 26.0
 
-const GROSSA_CAMERA_EYE := Vector3(1.38, 0.98, -0.74)
-const GROSSA_CAMERA_LOOK := Vector3(0.44, 0.80, -0.64)
+const GROSSA_CAMERA_EYE := Vector3(1.20, 0.93, -0.68)
+const GROSSA_CAMERA_LOOK := Vector3(0.45, 0.79, -0.58)
 
 
 func id() -> String:
@@ -162,6 +162,14 @@ func sample(t: float) -> Dictionary:
 			Vector3(s * CHIN_OUT_M * frac, 0.0, 0.0))
 	# Lingua sob a haste: ponta avanca na fase rasa (frac baixo) e
 	# pressiona por baixo; no pico a retracao herdada domina.
+	# Referencia d9988248: palpebras baixas/semicerradas o ciclo
+	# inteiro (alem do fechamento herdado, sem o borrao de 0,70 rad
+	# antigo: +0,10 rad por segmento no pico de fechamento).
+	var lid_f := lid_close_fraction(frame)
+	for bone in LID_TOP_BONES:
+		_add(out, bone, Vector3(-0.10 * lid_f, 0.0, 0.0), Vector3.ZERO)
+	for bone in LID_BOT_BONES:
+		_add(out, bone, Vector3(0.10 * lid_f, 0.0, 0.0), Vector3.ZERO)
 	var tongue_fwd := TONGUE_FWD_MM * clampf(1.0 - frac, 0.0, 1.0) / 1000.0
 	_add(out, "DEF-tongue", Vector3.ZERO, Vector3(0.0, tongue_fwd, 0.0))
 	return out

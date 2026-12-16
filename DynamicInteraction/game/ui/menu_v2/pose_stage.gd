@@ -2098,7 +2098,7 @@ func _make_unit_torus() -> ArrayMesh:
 	var idx := PackedInt32Array()
 	var major := 48
 	var minor := 16
-	var tube := 0.11
+	var tube := 0.13 # loop d5c89b7: volume de labio legivel em perfil
 	for i in major + 1:
 		var a := TAU * float(i) / float(major)
 		var ca := cos(a)
@@ -2140,7 +2140,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		_lip_ring.name = "LipRing"
 		_lip_ring.mesh = _make_unit_torus()
 		var lip_mat := StandardMaterial3D.new()
-		lip_mat.albedo_color = Color(0.68, 0.26, 0.32)
+		lip_mat.albedo_color = Color(0.78, 0.30, 0.36)
 		lip_mat.roughness = 0.38
 		_lip_ring.material_override = lip_mat
 		_lip_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -2154,22 +2154,32 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		sph.rings = 12
 		_tongue_tip.mesh = sph
 		var tongue_mat := StandardMaterial3D.new()
-		tongue_mat.albedo_color = Color(0.80, 0.34, 0.40)
+		tongue_mat.albedo_color = Color(0.86, 0.38, 0.44)
 		tongue_mat.roughness = 0.42
 		_tongue_tip.material_override = tongue_mat
 		_tongue_tip.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(_tongue_tip)
-	var ring_r := minf(shaft_r, 0.048) + 0.004 # teto boca autorada 112 mm; rads e maximo de setor (glange/bolas inflam)
-	var ring_basis := Basis(side * ring_r * 1.02, upv * ring_r * 0.92, axis * ring_r * 0.72)
-	var ring_c: Vector3 = origin.lerp(fr["lip_c"], 0.35)
-	_lip_ring.global_transform = Transform3D(ring_basis, ring_c - axis * 0.010)
-	# Lingua sob a haste: centro abaixo do raio, ponta avancando p/ fora
-	# do anel (fase rasa da ref). Achata contra a haste sem cruzar.
-	var tongue_basis := Basis(side * 0.024, upv * 0.010, axis * 0.030)
-	var tongue_pos := ring_c - axis * 0.012 - upv * (ring_r * 0.62)
+	# Loop d5c89b7: raio de setor (65-78 mm) e maximo inflado por
+	# glande/bolas; p50 real da haste e ~40-48 mm. Anel de 50-56 mm
+	# centrado na haste e fora da boca le fechado sem virar fita.
+	var ring_r := clampf(shaft_r * 0.82, 0.052, 0.057)
+	var ring_basis := Basis(side * ring_r, upv * ring_r * 0.98, axis * ring_r * 0.62)
+	var ring_c: Vector3 = origin.lerp(fr["lip_c"], 0.25)
+	_lip_ring.global_transform = Transform3D(ring_basis, ring_c - axis * 0.022)
+	# Lingua sob a haste: na fase rasa (profundidade baixa) avanca p/
+	# fora do anel e cresce; no pico recolhe sob a haste (ref d9988248).
+	var depth := float(_canal_state.get("depth", 0.07))
+	var shallow := 0.0
+	if _pose != null and _pose.has_method("engagement_fraction") and _pose.has_method("frame_for_time"):
+		shallow = clampf(1.0 - float(_pose.engagement_fraction(_pose.frame_for_time(_time))), 0.0, 1.0)
+	var tongue_basis := Basis(side * (0.020 + 0.006 * shallow),
+		upv * (0.008 + 0.003 * shallow), axis * (0.026 + 0.014 * shallow))
+	var tongue_pos := ring_c - axis * (0.018 + 0.026 * shallow) \
+		- upv * (ring_r * (0.80 - 0.08 * shallow))
 	_tongue_tip.global_transform = Transform3D(tongue_basis, tongue_pos)
 	if has_meta("seal_log"):
-		print("[anel] raio_mm ", snapped(ring_r * 1000.0, 0.1), " haste_mm ", snapped(shaft_r * 1000.0, 0.1))
+		print("[anel] raio_mm ", snapped(ring_r * 1000.0, 0.1), " haste_mm ", snapped(shaft_r * 1000.0, 0.1),
+			" profundidade_mm ", snapped(depth * 1000.0, 0.1), " rasa ", snapped(shallow, 0.01))
 
 func _blow_log_gap(rads: Array, fr: Dictionary, n_pin: int, n_cheek: int) -> void:
 	var lips := _blow_verts("skin.lips")

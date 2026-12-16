@@ -66,8 +66,8 @@ const LINEART_PATH := "res://assets/hibana_lineart.glb"
 ## Camera do par (Menu V2): olho e alvo em coordenadas Godot, medidos a
 ## partir da Dolly_Camera do .blend (direcao do render) e dos limites do
 ## par no palco (Hibana + masculino no quadro, com margem).
-const CAMERA_EYE := Vector3(1.478, 0.833, 0.413) # loop 02799cd: par legivel no quadro
-const CAMERA_LOOK := Vector3(-0.002, 0.418, 0.091)
+const CAMERA_EYE := Vector3(1.740, 0.920, 0.470) # loop d5c89b7: cabeca no quadro com corpo ON
+const CAMERA_LOOK := Vector3(-0.002, 0.520, 0.091)
 
 
 func camera_eye() -> Vector3:
