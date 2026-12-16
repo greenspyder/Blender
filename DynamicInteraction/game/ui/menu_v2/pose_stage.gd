@@ -300,7 +300,10 @@ const AMBIENT_ENERGY := 1.15
 ## Franja recolhida sob a prim0 + normais igualadas no GLB
 ## (docs/phase-2-2/malha-limpa/brancos-ride-boner/) e rim 1.0 -> 0.4:
 ## branco 0,2%/0,0% sem escurecer albedo/ambiente da pele.
-const RIM_LIGHT_ENERGY := 0.4
+## Contornos restantes (Lucas, mesma noite): faixa da prim1 estendida
+## + pesos copiados da prim0 (senao separava posada) e rim 0.4 -> 0.15
+## (docs/phase-2-2/malha-limpa/contornos-brancos/).
+const RIM_LIGHT_ENERGY := 0.15
 const RIM_LIGHT_ROTATION := Vector3(-60.0, 180.0, 0.0)
 ## Parceiro masculino (segundo modelo, mesmo palco): só quando a pose
 ## declara male_base_pose(). O modelo fica na identidade — o deslocamento
