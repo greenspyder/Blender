@@ -101,6 +101,14 @@ const AIM_AXIS_U_MIX := {"ride": 0.20, "amazon": 0.10, "ass": 0.25,
 ## do canal). Menor so onde alinhar tudo quebra a leitura do par.
 const AIM_ROT_FRAC := {"blow": 1.0, "ride": 1.0, "amazon": 1.0,
 	"ass": 0.7, "boner": 1.0, "cum": 0.45}
+## Afastamento do par (mundo), somado na mesma composicao do follow:
+## masculino e peca recebem o mesmo vetor, a base nao solta. Zero ate
+## a medida sem teto dizer o quanto. Meta body_sep sobrescreve, para o teste.
+const BODY_SEP := {
+	"ride": Vector3.ZERO, "amazon": Vector3(-0.013, -0.049, -0.021),
+	"boner": Vector3.ZERO, "ass": Vector3.ZERO, "cum": Vector3.ZERO,
+	"titjob": Vector3.ZERO, "blow": Vector3.ZERO,
+}
 ## Engasgo (blow): glande alem disto na garganta dispara retracao
 ## automatica de ~25 mm (profundidade maxima com engasgo, regra do
 ## dono); entrada desalinhada (lateral da ponta > limiar fora do
@@ -1948,6 +1956,12 @@ func piece_axis() -> Vector3:
 	return _piece_axis
 
 
+func _body_sep() -> Vector3:
+	if has_meta("body_sep"):
+		return get_meta("body_sep")
+	return BODY_SEP.get(_pose_id, Vector3.ZERO)
+
+
 ## Aplica os transforms do par peca+masculino com o aim composto:
 ## peca = aim * (base + track + eixo*profundidade); masculino =
 ## shift + delta_do_aim + track + eixo*profundidade (translacao pura,
@@ -1966,9 +1980,10 @@ func _apply_pair_transforms() -> void:
 		# (abaixo), entao base x pelve dele segue constante.
 		var pivot := _dyn_pivot if _dyn_pivot != Vector3.ZERO \
 			else _piece_root_w
+		var sep := _body_sep()
 		_penis.transform = Transform3D(_dyn_rot,
 				pivot - _dyn_rot * pivot) \
-			* Transform3D(Basis.IDENTITY, _pair_follow) \
+			* Transform3D(Basis.IDENTITY, _pair_follow + sep) \
 			* _aim_corr * Transform3D(Basis.IDENTITY,
 			_piece_node_base + _piece_track_offset
 			+ _piece_axis_mount * _piece_depth)
@@ -1983,8 +1998,9 @@ func _apply_pair_transforms() -> void:
 			else _piece_root_w
 		var dyn_male_off: Vector3 = _dyn_rot * (base_pt - pivot_m) \
 			- (base_pt - pivot_m)
+		var sep_m := _body_sep()
 		_male_model.transform = Transform3D(Basis.IDENTITY,
-			_male_shift + _aim_male_delta + _pair_follow + dyn_male_off
+			_male_shift + _aim_male_delta + _pair_follow + sep_m + dyn_male_off
 			+ _aim_corr.basis * _piece_track_offset
 			+ _piece_axis * _piece_depth)
 
@@ -2211,6 +2227,11 @@ func _solve_pair_aim() -> void:
 	if base_w == Vector3.ZERO:
 		base_w = _piece_root_w
 	var glans := _piece_glans_world(_piece_axis, base_w)
+	# O drive anterior ja somou o afastamento. A mira resolve sem ele;
+	# a composicao soma de novo, senao o delta cancela o afastamento.
+	var sep_now := _body_sep()
+	base_w -= sep_now
+	glans -= sep_now
 	var shaft := glans - base_w
 	if shaft.length() < 0.03:
 		return
