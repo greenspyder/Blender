@@ -51,13 +51,15 @@ func _run() -> void:
 				"ride ponta dentro do canal (%.0f mm, lateral %.0f mm)" % [
 					float(best.get("depth", 0.0)) * 1000.0, float(best.get("lateral", 0.0)) * 1000.0])
 		else:
-			# RESIDUAL MEDIDO (frente 5): na blow a ponta fica 19-32 cm
-			# fora do eixo da garganta em todo o ciclo — o alvo da peca
-			# na pose nao engaja a boca. O canal/alvo existe e mede; o
-			# engajamento oral e frente da pose blow, nao deste modelo.
-			check(not best.is_empty() and float(best["lateral"]) > 0.15,
-				"blow residual: ponta fora do eixo da garganta (lateral %.0f mm)" % (
-					float(best.get("lateral", 0.0)) * 1000.0))
+			# Frente 4 (2026-12-16): aim peca x garganta resolvido no
+			# palco (glande na pele do tubo, eixo alinhado) — antes a
+			# ponta ficava 19-32 cm fora do eixo (residual da frente 5).
+			# Agora: profundidade 40-62 mm no ciclo, lateral <= 34 mm.
+			check(not best.is_empty() and float(best["depth"]) > 0.03
+				and float(best["lateral"]) < 0.04,
+				"blow glande dentro da garganta (%.0f mm, lateral %.0f mm)" % [
+					float(best.get("depth", 0.0)) * 1000.0,
+					float(best.get("lateral", 0.0)) * 1000.0])
 		root.remove_child(stage)
 		stage.queue_free()
 		await process_frame

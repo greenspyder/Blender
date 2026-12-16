@@ -59,6 +59,44 @@ const PENIS_PATH := "res://assets/penis_hibana.glb"
 ## INSERT_PAST do V1 (quanto a peça passa do alvo na inserção máxima).
 const PIECE_TIP_LENGTH := 0.124
 const PIECE_INSERT_PAST := 0.068
+## Aim peca x canal (frente 4, 2026-12-16): profundidade-alvo da GLANDE
+## (malha, nao o osso DEF-Bone.002 = meio da haste) dentro do canal na
+## fase de referencia t=0, por pose. Medido antes: blow glande 147 mm
+## abaixo da entrada da garganta e eixo 41-62 graus fora; ride ponta
+## 73 mm lateral da linha do canal (encostava sobre a banda); amazon/
+## ass/boner/cum 32-157 mm laterais. O solver gira a PECA sobre a base
+## (angulo de erecao) ate o eixo da haste alinhar o eixo do canal e
+## translada o PAR peca+masculino (orientacao/apoio dele intactos) ate
+## a glande no alvo: base continua grudada na pelve dele por construcao,
+## inclusive nos extremos do controle (o masculino acompanha a
+## profundidade em linha reta). Garganta: entrada fica ~70 mm atras dos
+## labios, entao 45 mm passado a entrada = glande profunda com os
+## labios selando a haste, sem sair pela nuca (canal 175 mm).
+const AIM_GLANDE_DEPTH := {
+	"blow": 0.040, "ride": 0.070, "amazon": 0.065,
+	"ass": 0.070, "boner": 0.045, "cum": 0.050,
+}
+## Mistura do eixo-alvo vaginal com o eixo do corpo dela (pelve->cintura
+## na fase t=0): o eixo do canal transformado so pelo DEF-spine fica
+## horizontal demais nas poses sentadas (ride 79 graus da haste vertical,
+## boner 97 — o pitch do quadril gira o osso sem girar a pelve de pele
+## igual). Medido: caxis a 28 graus do eixo corporal em ride/ass/cum,
+## 7 na amazon, 84 na boner. Misturar traz a haste p/ cima/frente como
+## na referencia sem sair da linha da entrada. Blow: 0 (garganta
+## validada contra a normal da pele da boca, 20 graus).
+const AIM_AXIS_U_MIX := {"ride": 0.45, "amazon": 0.20, "ass": 0.25,
+	"boner": 0.80, "cum": 0.30}
+## Fracao da rotacao de alinhamento aplicada (1 = eixo da haste no eixo
+## do canal). Menor so onde alinhar tudo quebra a leitura do par.
+const AIM_ROT_FRAC := {"blow": 1.0, "ride": 0.9, "amazon": 0.7,
+	"ass": 0.7, "boner": 1.0, "cum": 0.45}
+## Engasgo (blow): glande alem disto na garganta dispara retracao
+## automatica de ~25 mm (profundidade maxima com engasgo, regra do
+## dono); entrada desalinhada (lateral da ponta > limiar fora do
+## canal) bloqueia aprofundar — so alinhada entra.
+const GAG_DEPTH := 0.105
+const GAG_RETRACT_M := 0.025
+const ENTRY_ALIGN_MAX_LAT := 0.035
 const MENU_V2_SCENE := "res://ui/menu_v2/menu_v2.tscn"
 
 ## Enquadramento padrão quando a pose não dá câmera nem enquadramento.
@@ -368,6 +406,22 @@ var _male_finger_base := {} ## rot base dos dedos dele (curl do palco)
 ## Deslocamento do male_track (amazon/boner) neste frame: sem somar
 ## isto, reaplicar a profundidade manual apagava o acompanhamento.
 var _piece_track_offset := Vector3.ZERO
+## Correcao de aim (frente 4): transform rigido aplicado SO na peca
+## (rotacao sobre a base + translacao da glande ao alvo) e delta de
+## translacao do masculino (mesmo deslocamento da base da peca, sem
+## girar o corpo dele). Identidade/zero fora das poses com canal.
+var _aim_corr := Transform3D.IDENTITY
+var _aim_male_delta := Vector3.ZERO
+var _male_shift := Vector3.ZERO
+var _gag_cooldown := 0.0
+## Tubo do canal medido na pele posada (frente 4): a ancora do
+## internal_anatomy (osso unico DEF-spine) esta velha pos-rebuild —
+## medido: ride entrada 63-69 mm FORA da superficie do patch, amazon/
+## ass/boner a linha do eixo nem passa a 25 mm do patch, cum 14-136 mm
+## dentro. O tubo autorado no GLB (canal.vaginal/garganta) segue os
+## pesos da pele: anel de entrada e meio do tubo, identificados no
+## repouso, dao entrada/eixo verdadeiros em qualquer fase.
+var _canal_skin: Dictionary = {}
 
 @onready var _camera: Camera3D = $Camera3D
 @onready var _light: DirectionalLight3D = $Light
@@ -450,6 +504,7 @@ func _process(delta: float) -> void:
 		_controles.update(delta)
 		_apply_player_controls()
 	_update_canal(delta)
+	_update_gag(delta)
 	_update_camera()
 	_update_status()
 
@@ -565,6 +620,12 @@ func _setup(pose_id: String, script_path: String) -> void:
 	# A peça (penis.001) é posada pelo esqueleto no lugar medido.
 	_load_male()
 	_load_penis()
+	# Aim peca x canal na fase de referencia (t=0 ja dirigido: sample/
+	# tracks aplicados, canal medido na pele posada, nao no repouso).
+	_drive_motion()
+	_solve_pair_aim()
+	if _pose_id == "blow":
+		_add_blow_bed()
 	# Fluido renderizado (cum/blow): o visual do fluido desenhado (um
 	# evento crescente) + gozar dentro (vaza/escorre por gravidade).
 	# Só quando a pose declara o fluido (fluid_event) e há dados bakados.
@@ -1115,7 +1176,8 @@ func _load_male() -> void:
 		return
 	_male_model.transform = Transform3D.IDENTITY
 	if _pose.has_method("male_shift"):
-		_male_model.transform = Transform3D(Basis.IDENTITY, _pose.male_shift())
+		_male_shift = _pose.male_shift()
+		_male_model.transform = Transform3D(Basis.IDENTITY, _male_shift)
 	_male_bone_index.clear()
 	for bone_name in male_base.keys():
 		var idx := _male_skeleton.find_bone(String(bone_name))
@@ -1183,6 +1245,37 @@ func _load_male() -> void:
 	if _pose_id == "ride":
 		_add_ride_desk()
 	print("[PoseStage] masculino carregado: %d ossos na base" % _male_bone_index.size())
+
+
+## Cama do blow (frente 4): com o aim, a pelve dele sobe p/ a altura
+## da boca dela (delta +21 cm) e o corpo reclinado flutuava. Plataforma
+## sob o quadril/tronco dele (topo y=0,44, pelve dele em y~0,57 apos o
+## aim) le como ele sentado/deitado na beira da cama e ela ajoelhada
+## no chao ao lado, como na referencia. So nesta pose; nao toca corpos.
+func _add_blow_bed() -> void:
+	var bed := Node3D.new()
+	bed.name = "BlowBed"
+	add_child(bed)
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.30, 0.24, 0.30)
+	mat.roughness = 0.9
+	var top := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = Vector3(0.85, 0.44, 0.85)
+	top.mesh = box
+	top.material_override = mat
+	top.position = Vector3(0.38, 0.22, -0.78)
+	bed.add_child(top)
+	var sheet := MeshInstance3D.new()
+	var sbox := BoxMesh.new()
+	sbox.size = Vector3(0.89, 0.05, 0.89)
+	sheet.mesh = sbox
+	var smat := StandardMaterial3D.new()
+	smat.albedo_color = Color(0.75, 0.72, 0.78)
+	smat.roughness = 0.95
+	sheet.material_override = smat
+	sheet.position = Vector3(0.38, 0.455, -0.78)
+	bed.add_child(sheet)
 
 
 ## Cadeira do titjob (Lucas, 2026-12-15): ele sentado de frente para ela
@@ -1525,8 +1618,7 @@ func set_piece_depth(depth_m: float) -> void:
 	if _penis == null or _piece_axis_mount == Vector3.ZERO:
 		return
 	_piece_depth = clampf(depth_m, -PIECE_TIP_LENGTH, PIECE_INSERT_PAST)
-	_penis.position = _piece_node_base + _piece_track_offset \
-		+ _piece_axis_mount * _piece_depth
+	_apply_pair_transforms()
 	if _piece_slider != null:
 		_piece_slider.set_value_no_signal(_piece_depth)
 	_update_status()
@@ -1541,14 +1633,244 @@ func piece_axis() -> Vector3:
 	return _piece_axis
 
 
+## Aplica os transforms do par peca+masculino com o aim composto:
+## peca = aim * (base + track + eixo*profundidade); masculino =
+## shift + delta_do_aim + track + eixo*profundidade (translacao pura,
+## orientacao dele intacta). A base da peca e a pelve dele se movem
+## juntas em todo o ciclo e nos extremos -124/+68 mm: sem desconectar.
+func _apply_pair_transforms() -> void:
+	if _penis != null:
+		_penis.transform = _aim_corr * Transform3D(Basis.IDENTITY,
+			_piece_node_base + _piece_track_offset
+			+ _piece_axis_mount * _piece_depth)
+	if _male_model != null:
+		# Mesmo deslocamento MUNDO da base da peca (track e profundidade
+		# ja girados pelo aim): senao a base desconecta da pelve dele
+		# nos extremos (medido 97-190 mm osso-osso antes, frente 4).
+		_male_model.transform = Transform3D(Basis.IDENTITY,
+			_male_shift + _aim_male_delta
+			+ _aim_corr.basis * _piece_track_offset
+			+ _piece_axis * _piece_depth)
+
+
+## Ponto mais avancado da MALHA da peca (glande) no mundo, projetado no
+## eixo base->ponta: o osso DEF-Bone.002 e o meio da haste (medido
+## frente 4: glande 56-106 mm alem dele conforme a pose/escala).
+func _piece_glans_world(axis: Vector3, base_w: Vector3) -> Vector3:
+	var best := _piece_tip_w
+	var best_s := -1e9
+	if _penis == null or _penis_skeleton == null:
+		return best
+	var bone_xf: Array = []
+	for node in _penis.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if mi.mesh == null or mi.skin == null:
+			continue
+		if bone_xf.is_empty():
+			for i in mi.skin.get_bind_count():
+				var bi := _penis_skeleton.find_bone(mi.skin.get_bind_name(i))
+				if bi < 0:
+					bone_xf.append(Transform3D.IDENTITY)
+				else:
+					bone_xf.append(_penis_skeleton.global_transform
+						* _penis_skeleton.get_bone_global_pose(bi)
+						* mi.skin.get_bind_pose(i))
+		for surf in mi.mesh.get_surface_count():
+			var arr := mi.mesh.surface_get_arrays(surf)
+			var verts: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+			var bones: PackedInt32Array = arr[Mesh.ARRAY_BONES]
+			var weights: PackedFloat32Array = arr[Mesh.ARRAY_WEIGHTS]
+			if verts.is_empty() or bones.is_empty():
+				continue
+			var per := bones.size() / verts.size()
+			for vi in verts.size():
+				var p := Vector3.ZERO
+				for k in per:
+					var w := weights[vi * per + k]
+					if w > 0.001:
+						p += (bone_xf[bones[vi * per + k]] * verts[vi]) * w
+				var s := (p - base_w).dot(axis)
+				if s > best_s:
+					best_s = s
+					best = p
+	return best
+
+
+## Coleta (uma vez) os verts do tubo do canal e classifica anel de
+## entrada / meio do tubo pela posicao de REPOUSO no GLB.
+func _collect_canal_skin(canal: String) -> void:
+	if not _canal_skin.is_empty() or _model == null or _skeleton == null:
+		return
+	var def: Dictionary = InternalAnatomy.CANALS[canal]
+	var entry_rest: Vector3 = def["entry"]
+	var mid_rest: Vector3 = entry_rest + (def["axis"] as Vector3) * 0.07
+	var mat_name := "canal.vaginal" if canal == "vaginal" else "canal.garganta"
+	for node in _model.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if mi.mesh == null or mi.skin == null:
+			continue
+		for surf in mi.mesh.get_surface_count():
+			var mat := mi.mesh.surface_get_material(surf)
+			if mat == null or String(mat.resource_name) != mat_name:
+				continue
+			var arr := mi.mesh.surface_get_arrays(surf)
+			var verts: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+			var bones: PackedInt32Array = arr[Mesh.ARRAY_BONES]
+			var weights: PackedFloat32Array = arr[Mesh.ARRAY_WEIGHTS]
+			if verts.is_empty() or bones.is_empty():
+				continue
+			var entry_idx: Array = []
+			var mid_idx: Array = []
+			for vi in verts.size():
+				if verts[vi].distance_to(entry_rest) < 0.022:
+					entry_idx.append(vi)
+				elif verts[vi].distance_to(mid_rest) < 0.025:
+					mid_idx.append(vi)
+			if entry_idx.size() < 4 or mid_idx.size() < 4:
+				continue
+			var bind_bones: Array = []
+			var bind_poses: Array = []
+			for i in mi.skin.get_bind_count():
+				bind_bones.append(_skeleton.find_bone(mi.skin.get_bind_name(i)))
+				bind_poses.append(mi.skin.get_bind_pose(i))
+			_canal_skin = {"verts": verts, "bones": bones, "weights": weights,
+				"per": bones.size() / verts.size(), "bind_bones": bind_bones,
+				"bind_poses": bind_poses, "entry_idx": entry_idx,
+				"mid_idx": mid_idx}
+			print("[PoseStage] canal pele %s: entrada %d verts, meio %d verts" % [
+				canal, entry_idx.size(), mid_idx.size()])
+			return
+
+
+## Entrada/eixo do canal na pele posada AGORA (centroides skinned do
+## anel de entrada e do meio do tubo). {} sem coleta.
+func _canal_skin_target(canal: String) -> Dictionary:
+	_collect_canal_skin(canal)
+	if _canal_skin.is_empty() or _skeleton == null:
+		return {}
+	var verts: PackedVector3Array = _canal_skin["verts"]
+	var bones: PackedInt32Array = _canal_skin["bones"]
+	var weights: PackedFloat32Array = _canal_skin["weights"]
+	var per: int = _canal_skin["per"]
+	var bind_bones: Array = _canal_skin["bind_bones"]
+	var bind_poses: Array = _canal_skin["bind_poses"]
+	var bone_xf: Array = []
+	bone_xf.resize(bind_bones.size())
+	var centroids := {}
+	for key in ["entry_idx", "mid_idx"]:
+		var idxs: Array = _canal_skin[key]
+		var sum := Vector3.ZERO
+		for vi in idxs:
+			var p := Vector3.ZERO
+			for k in per:
+				var w := weights[vi * per + k]
+				if w <= 0.001:
+					continue
+				var bind_i: int = bones[vi * per + k]
+				if bone_xf[bind_i] == null:
+					var bi: int = bind_bones[bind_i]
+					bone_xf[bind_i] = (_skeleton.global_transform
+						* _skeleton.get_bone_global_pose(bi)
+						* bind_poses[bind_i]) if bi >= 0 else Transform3D.IDENTITY
+				p += (bone_xf[bind_i] * verts[vi]) * w
+			sum += p
+		centroids[key] = sum / float(idxs.size())
+	var entry: Vector3 = centroids["entry_idx"]
+	var axis: Vector3 = (centroids["mid_idx"] as Vector3) - entry
+	if axis.length() < 0.01:
+		return {}
+	return {"entry": entry, "axis": axis.normalized(),
+		"length": float(InternalAnatomy.CANALS[canal]["length"])}
+
+
+## Solver de aim (frente 4): alinha o eixo da haste ao eixo do canal
+## da pose e poe a glande na profundidade-alvo, na fase t=0 ja
+## dirigida. So gira a peca (sobre a base); o masculino translada o
+## mesmo delta da base (apoio/orientacao/maos dele preservados).
+## Sem canal (base/titjob/opening) ou sem peca: identidade.
+func _solve_pair_aim() -> void:
+	_aim_corr = Transform3D.IDENTITY
+	_aim_male_delta = Vector3.ZERO
+	var canal := InternalAnatomy.canal_for_pose(_pose_id)
+	if canal == "" or _penis == null or _skeleton == null \
+			or not AIM_GLANDE_DEPTH.has(_pose_id):
+		return
+	var tw := _canal_skin_target(canal)
+	if tw.is_empty():
+		tw = InternalAnatomy.target_world(canal, _skeleton)
+	if tw.is_empty():
+		return
+	var entry: Vector3 = tw["entry"]
+	var caxis: Vector3 = tw["axis"]
+	if canal == "vaginal" and AIM_AXIS_U_MIX.has(_pose_id):
+		var pelvis_i := _skeleton.find_bone("DEF-spine")
+		var waist_i := _skeleton.find_bone("DEF-spine.002")
+		if pelvis_i >= 0 and waist_i >= 0:
+			var pelvis_w: Vector3 = (_skeleton.global_transform
+				* _skeleton.get_bone_global_pose(pelvis_i)).origin
+			var waist_w: Vector3 = (_skeleton.global_transform
+				* _skeleton.get_bone_global_pose(waist_i)).origin
+			var body_up := (waist_w - pelvis_w).normalized()
+			if body_up.length() > 0.5:
+				caxis = caxis.slerp(body_up,
+					float(AIM_AXIS_U_MIX[_pose_id])).normalized()
+	var base_w := _piece_bone_world("DEF-Bone")
+	if base_w == Vector3.ZERO:
+		base_w = _piece_root_w
+	var glans := _piece_glans_world(_piece_axis, base_w)
+	var shaft := glans - base_w
+	if shaft.length() < 0.03:
+		return
+	var axis := shaft.normalized()
+	var frac := float(AIM_ROT_FRAC.get(_pose_id, 1.0))
+	var q := Quaternion.IDENTITY.slerp(Quaternion(axis, caxis), frac)
+	var rot := Basis(q)
+	var target: Vector3 = entry + caxis * float(AIM_GLANDE_DEPTH[_pose_id])
+	var t := target - rot * glans
+	_aim_corr = Transform3D(rot, t)
+	_aim_male_delta = (rot * base_w + t) - base_w
+	# Eixo/pontas de referencia passam a ser os corrigidos (controle em
+	# linha reta ao longo do eixo do canal; canal/friccao medem a
+	# glande de verdade, nao o meio da haste).
+	_piece_axis_mount = axis
+	_piece_axis = (rot * axis).normalized()
+	_piece_root_w = rot * base_w + t
+	_piece_tip_w = target
+	_apply_pair_transforms()
+	print("[PoseStage] aim %s: canal %s entrada_pele %s eixo %s glande %s -> %s delta_masc %s ang %.1f deg" % [
+		_pose_id, canal, str(entry), str(caxis), str(glans), str(target),
+		str(_aim_male_delta), rad_to_deg(axis.angle_to(caxis))])
+
+
+## Engasgo do blow: glande alem de GAG_DEPTH na garganta retrai a peca
+## ~25 mm sozinha (e nao deixa aprofundar de novo no mesmo gesto).
+## Cooldown p/ nao oscilar; so no blow (garganta), nao no vaginal.
+func _update_gag(delta: float) -> void:
+	_gag_cooldown = maxf(_gag_cooldown - delta, 0.0)
+	if _pose_id != "blow" or _controles == null or _canal_state.is_empty():
+		return
+	if _gag_cooldown > 0.0 or float(_canal_state["depth"]) <= GAG_DEPTH:
+		return
+	_gag_cooldown = 0.8
+	var span := Controles02.PIECE_MAX_M - Controles02.PIECE_MIN_M
+	var back := GAG_RETRACT_M / span
+	_controles.piece_manual = true
+	_controles.piece["value"] = clampf(
+		float(_controles.piece["value"]) - back, 0.0, 1.0)
+	_controles.piece["target"] = clampf(
+		float(_controles.piece["target"]) - back, 0.0, 1.0)
+	set_piece_depth(_controles.piece_depth_m())
+	print("[PoseStage] engasgo: retracao de %.0f mm" % (GAG_RETRACT_M * 1000.0))
+
+
 ## Eixo da haste projetado na tela (ponta - base, normalizado), para o
 ## arrasto — mesma ideia do _depth_axis() do V1. Zero quando a haste está
 ## de frente para a câmera (menos de 4 px na tela).
 func _piece_screen_axis() -> Vector2:
 	if _camera == null or _piece_axis == Vector3.ZERO:
 		return Vector2.ZERO
-	var base_w := _piece_root_w + _piece_track_offset + _piece_axis * _piece_depth
-	var tip_w := _piece_tip_w + _piece_track_offset + _piece_axis * _piece_depth
+	var base_w := _piece_root_w + _aim_corr.basis * _piece_track_offset + _piece_axis * _piece_depth
+	var tip_w := _piece_tip_w + _aim_corr.basis * _piece_track_offset + _piece_axis * _piece_depth
 	if _camera.is_position_behind(base_w) or _camera.is_position_behind(tip_w):
 		return Vector2.ZERO
 	var shaft := _camera.unproject_position(tip_w) - _camera.unproject_position(base_w)
@@ -1562,8 +1884,8 @@ func _piece_screen_axis() -> Vector2:
 func _piece_grab_at(screen_pos: Vector2) -> bool:
 	if _camera == null or _piece_axis == Vector3.ZERO:
 		return false
-	var base_w := _piece_root_w + _piece_track_offset + _piece_axis * _piece_depth
-	var tip_w := _piece_tip_w + _piece_track_offset + _piece_axis * _piece_depth
+	var base_w := _piece_root_w + _aim_corr.basis * _piece_track_offset + _piece_axis * _piece_depth
+	var tip_w := _piece_tip_w + _aim_corr.basis * _piece_track_offset + _piece_axis * _piece_depth
 	if _camera.is_position_behind(base_w) or _camera.is_position_behind(tip_w):
 		return false
 	var a := _camera.unproject_position(base_w)
@@ -1797,7 +2119,16 @@ func _drag_control_by(relative_px: Vector2) -> void:
 				squeeze_mm = InternalAnatomy.mean_squeeze(canal, depth,
 					InternalAnatomy.PIECE_SHAFT_RADIUS) * 1000.0
 				depth01 = depth / float(InternalAnatomy.CANALS[canal]["length"])
-			_controles.drag_piece(relative_px, axis, squeeze_mm, depth01)
+			# Entrada desalinhada bloqueada (frente 4): ponta fora do
+			# canal e lateral alem do limiar -> aprofundar nao entra
+			# (desliza/recua livre; alinhada entra). Vale p/ boca e
+			# vagina: e a regra de contato, nao so do blow.
+			var deepening := Controles02.drag_delta(relative_px, axis) > 0.0001
+			var misaligned := canal != "" and not _canal_state.is_empty() \
+				and float(_canal_state["depth"]) < 0.01 \
+				and float(_canal_state["lateral"]) > ENTRY_ALIGN_MAX_LAT
+			if not (deepening and misaligned):
+				_controles.drag_piece(relative_px, axis, squeeze_mm, depth01)
 
 
 func _drive_motion_inner() -> void:
@@ -1861,13 +2192,12 @@ func _drive_motion_inner() -> void:
 		var mshift := Vector3.ZERO
 		if _pose.has_method("male_shift"):
 			mshift = _pose.male_shift()
-		_male_model.transform = Transform3D(Basis.IDENTITY, mshift + moff)
 		# A peca acompanha a pelve dele E mantem a profundidade
 		# manual do jogador (0.2): sem o termo do eixo, o track
-		# apagava o arraste a cada frame (amazon/boner).
+		# apagava o arraste a cada frame (amazon/boner). O aim
+		# (frente 4) compoe por fora nos dois nos.
 		_piece_track_offset = moff
-		_penis.transform = Transform3D(Basis.IDENTITY,
-			mshift + moff + _piece_axis_mount * _piece_depth)
+		_apply_pair_transforms()
 	# Fluido (blow: sample() + corpo congelado em f694 — o fluido usa o
 	# frame linear, não o loop, então cresce uma vez e fica).
 	if _fluid != null and _pose.has_method("frame_for_time"):
@@ -2251,8 +2581,17 @@ func _update_canal(delta: float) -> void:
 	if canal == "" or _skeleton == null or _piece_axis == Vector3.ZERO:
 		_canal_state = {}
 		return
-	var tip_w := _piece_tip_w + _piece_track_offset + _piece_axis * _piece_depth
+	var tip_w := _piece_tip_w + _aim_corr.basis * _piece_track_offset + _piece_axis * _piece_depth
 	var ins := InternalAnatomy.insertion(canal, _skeleton, tip_w)
+	var skin_tw := _canal_skin_target(canal)
+	if not skin_tw.is_empty():
+		var rel: Vector3 = tip_w - (skin_tw["entry"] as Vector3)
+		var ax: Vector3 = skin_tw["axis"]
+		var along := rel.dot(ax)
+		ins = {"depth": clampf(along, 0.0,
+				float(InternalAnatomy.CANALS[canal]["length"])),
+			"lateral": (rel - ax * along).length(),
+			"entry": skin_tw["entry"], "axis": ax}
 	var depth := float(ins["depth"])
 	var speed := absf(depth - _canal_prev_depth) / maxf(delta, 1e-4) if delta > 0.0 else 0.0
 	_canal_prev_depth = depth
