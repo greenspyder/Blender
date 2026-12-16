@@ -516,6 +516,7 @@ var _blow_over := {}
 var _blow_bw := {}
 var _lip_ring: MeshInstance3D = null ## anel labial geometrico (loop 02799cd)
 var _tongue_tip: MeshInstance3D = null ## ponta da lingua geometrica sob a haste
+var _saliva: Array = [] ## fios/brilho de saliva (Lucas: lubrificacao visivel igual ref)
 var _male_finger_base := {} ## rot base dos dedos dele (curl do palco)
 ## Deslocamento do male_track (amazon/boner) neste frame: sem somar
 ## isto, reaplicar a profundidade manual apagava o acompanhamento.
@@ -2061,7 +2062,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		var along := rel.dot(axis)
 		# Labio so perto da boca: banda larga esticava o punho p/ fora.
 		var along_min := -0.015 if mat_name == "skin.lips" else -0.05
-		var along_max := 0.035 if mat_name == "skin.lips" else 0.10
+		var along_max := 0.018 if mat_name == "skin.lips" else 0.10
 		if along < along_min or along > along_max:
 			continue
 		active[vi] = 1
@@ -2209,7 +2210,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		_lip_ring.name = "LipRing"
 		_lip_ring.mesh = _make_unit_torus()
 		var lip_mat := StandardMaterial3D.new()
-		lip_mat.albedo_color = Color(0.66, 0.32, 0.36)
+		lip_mat.albedo_color = Color(0.76, 0.42, 0.44)
 		lip_mat.roughness = 0.52
 		_lip_ring.material_override = lip_mat
 		_lip_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -2228,14 +2229,36 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		_tongue_tip.material_override = tongue_mat
 		_tongue_tip.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(_tongue_tip)
+		# Saliva visivel (ref d9988248): brilho molhado na haste +
+		# fios escorrendo da boca. Elipsoides translucidos brilhantes,
+		# sem tocar vertice do rosto; comprimento segue o vaivem e a
+		# lubrificacao do canal (retirada estica o fio, mergulho recolhe).
+		var saliva_mat := StandardMaterial3D.new()
+		saliva_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		saliva_mat.albedo_color = Color(0.85, 0.94, 1.0, 0.82)
+		saliva_mat.roughness = 0.05
+		saliva_mat.metallic_specular = 1.0
+		for i in 4:
+			var drop := MeshInstance3D.new()
+			drop.name = "Saliva%d" % i
+			var dsph := SphereMesh.new()
+			dsph.radius = 1.0
+			dsph.height = 2.0
+			dsph.radial_segments = 16
+			dsph.rings = 8
+			drop.mesh = dsph
+			drop.material_override = saliva_mat
+			drop.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			add_child(drop)
+			_saliva.append(drop)
 	# O toro antigo (43 mm) ficava dentro da superficie da haste
 	# (58-63 mm no setor medido) e so a borda frontal aparecia como
 	# linha. Anel ovalado logo fora da superficie, encostado no
 	# plano dos labios: fecha o perfil sem virar argola solta.
-	var ring_r := clampf(shaft_r * 0.88, 0.053, 0.056)
-	var ring_basis := Basis(side * ring_r, upv * ring_r * 0.84, axis * ring_r * 0.42)
-	var ring_c: Vector3 = origin.lerp(fr["lip_c"], 0.80)
-	_lip_ring.global_transform = Transform3D(ring_basis, ring_c - axis * 0.010)
+	var ring_r := clampf(shaft_r * 1.00, 0.059, 0.063)
+	var ring_basis := Basis(side * ring_r * 0.92, upv * ring_r * 1.02, axis * ring_r * 0.36)
+	var ring_c: Vector3 = origin.lerp(fr["lip_c"], 0.92)
+	_lip_ring.global_transform = Transform3D(ring_basis, ring_c - axis * 0.016)
 	# Lingua sob a haste: na fase rasa (profundidade baixa) avanca p/
 	# fora do anel e cresce; no pico recolhe sob a haste (ref d9988248).
 	var depth := float(_canal_state.get("depth", 0.07))
@@ -2245,10 +2268,32 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# Continuidade sem salto (sandbox v2): smoothstep da fase rasa.
 	shallow = shallow * shallow * (3.0 - 2.0 * shallow)
 	var tongue_basis := Basis(side * (0.012 + 0.002 * shallow),
-		upv * (0.0060 + 0.0010 * shallow), axis * (0.014 + 0.006 * shallow))
+		upv * (0.0055 + 0.0010 * shallow), axis * (0.014 + 0.006 * shallow))
 	var tongue_pos := ring_c - axis * (0.006 + 0.009 * shallow) \
-		- upv * (ring_r * 0.48)
+		- upv * (ring_r * 0.58)
 	_tongue_tip.global_transform = Transform3D(tongue_basis, tongue_pos)
+	if _saliva.size() == 4:
+		var lub := clampf(float(_canal_state.get("lubrication", 0.15)), 0.0, 1.0)
+		var wet := 0.45 + 0.55 * lub
+		# 0: brilho molhado ao longo da haste fora da boca (lubrificacao)
+		var gloss_len := 0.075 + 0.045 * shallow
+		_saliva[0].global_transform = Transform3D(
+			Basis(side * 0.020, upv * 0.007, axis * gloss_len),
+			ring_c - axis * (0.055 + gloss_len * 0.4) + upv * (ring_r * 0.90) + side * (ring_r * 0.52))
+		# 1: fio escorrendo do labio inferior pela haste (estica na retirada)
+		var strand_len := (0.030 + 0.055 * shallow) * wet
+		_saliva[1].global_transform = Transform3D(
+			Basis(side * 0.0055, upv * strand_len, axis * 0.0055),
+			ring_c - axis * (0.030 + 0.024 * shallow) - upv * (ring_r * 0.72 + strand_len * 0.85))
+		# 2: gota na ponta do fio
+		_saliva[2].global_transform = Transform3D(
+			Basis(side * 0.008, upv * 0.012, axis * 0.008),
+			ring_c - axis * (0.030 + 0.024 * shallow) - upv * (ring_r * 0.72 + strand_len * 1.85))
+		# 3: ponte fina de saliva labio->haste no canto da boca
+		var bridge_len := 0.020 + 0.030 * shallow
+		_saliva[3].global_transform = Transform3D(
+			Basis(side * 0.0045, upv * 0.0045, axis * bridge_len),
+			ring_c - axis * (0.010 + bridge_len * 0.5) + side * (ring_r * 0.85) - upv * (ring_r * 0.35))
 	if has_meta("seal_log"):
 		print("[anel] raio_mm ", snapped(ring_r * 1000.0, 0.1), " haste_mm ", snapped(shaft_r * 1000.0, 0.1),
 			" profundidade_mm ", snapped(depth * 1000.0, 0.1), " rasa ", snapped(shallow, 0.01))
@@ -4765,7 +4810,7 @@ func _override_skin_hair_albedo() -> void:
 				if nm == "skin.lips" and _is_blow_pose():
 					# Anel labial le como anel (ref d9988248): labio
 					# rosado saturado contra a bochecha clara, so blow.
-					scale = Vector3(scale.x * 1.12, scale.y * 0.54, scale.z * 0.62) # punho rosado le labio, nao manga de pele
+					scale = Vector3(scale.x * 1.30, scale.y * 0.26, scale.z * 0.38) # punho rosado le labio, nao manga de pele
 				n_skin += 1
 			elif nm == "skin.face.002":
 				scale = SKIN_ALBEDO_SCALE
