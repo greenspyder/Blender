@@ -4409,9 +4409,14 @@ func _apply_erection_geometry() -> void:
 		if _pose != null and _pose.has_method("penis_track"):
 			track_s = float(_pose.penis_track(_time).get("scale", 1.0))
 		var diam := float(g["diameter_factor"])
+		# Lucas 2026-12-16: peca da blow um pouco menos comprida,
+		# como nas referencias (d9988248/V10 hurry up: haste visivel
+		# ~1,2x a altura do rosto). So comprimento, so oral: -10%,
+		# diametro/mira/profundidade/mecanismo intactos.
+		var len_f := float(g["length_factor"]) * (0.90 if _is_blow_pose() else 1.0)
 		_penis_skeleton.set_bone_pose_scale(def_idx,
 			(base_def.get("scale", Vector3.ONE) as Vector3) * track_s
-			* Vector3(diam, float(g["length_factor"]), diam))
+			* Vector3(diam, len_f, diam))
 	if _piece_bend_idx >= 0:
 		_penis_skeleton.set_bone_pose_rotation(_piece_bend_idx,
 			_piece_bend_base_rot.slerp(_piece_bend_hard_rot,
