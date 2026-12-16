@@ -808,11 +808,13 @@ func camera_pos() -> Vector3:
 ## quadro). O palco prefere `camera_eye`/`camera_look` quando a
 ## pose os expõe; `camera_pos` fica como referência da fonte.
 func camera_eye() -> Vector3:
-	return Vector3(-1.250, 1.150, -1.250)
+	# Frente 8: mais alta/do lado da cabeca — torso frontal dela e
+	# fluido no abdomen julgaveis sem perder o par/apoio no quadro.
+	return Vector3(-1.050, 1.300, -0.900)
 
 
 func camera_look() -> Vector3:
-	return Vector3(0.000, 0.340, -0.120)
+	return Vector3(0.000, 0.340, -0.150)
 
 
 ## Frame de Blender correspondente a `seconds` dentro do foco.
@@ -850,6 +852,14 @@ func fluid_anchor_blend() -> Vector3:
 
 func fluid_anchor_bones() -> Array:
 	return ["DEF-thigh.L", "DEF-thigh.R"]
+
+
+## Deslocamento do deposito apos a ancora (frente 8, medido em
+## render A/B): os loops assados nascem 20-45 cm acima da pelve
+## dela e caiam no abdomen DELE; -19 cm em y e -22 cm em z poe os
+## filetes sobre o abdomen dela (ref V30 ato 5: fluido nela).
+func fluid_offset() -> Vector3:
+	return Vector3(0.0, -0.19, -0.22)
 
 
 ## Quantidade total de fluido (0..1): rampa única e contínua de f779 a

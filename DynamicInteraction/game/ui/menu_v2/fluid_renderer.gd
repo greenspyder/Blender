@@ -174,6 +174,17 @@ func setup(pose: RefCounted, skeleton: Skeleton3D, pose_id: String) -> bool:
 						v = Vector3(2.0 * blend_anchor.x - v.x, v.y, 2.0 * blend_anchor.z - v.z)
 					v += offset
 					kf[pi] = [v.x, v.y, v.z]
+	# Deslocamento fino da pose (fluid_offset): pousa o deposito
+	# sobre ela quando a ancora anatomica nao basta (cum, frente 8).
+	if _pose.has_method("fluid_offset"):
+		var foff: Vector3 = _pose.fluid_offset()
+		if foff != Vector3.ZERO:
+			for lp in _loops:
+				for kf in lp["points"]:
+					for pi in kf.size():
+						var p: Array = kf[pi]
+						kf[pi] = [float(p[0]) + foff.x, float(p[1]) + foff.y,
+							float(p[2]) + foff.z]
 	# Âncora do vazamento: o ponto mais baixo do depósito (cheio).
 	_leak_anchor = _deposit_low_point()
 	# Filete (cilindro unitário, escalado por transform).
