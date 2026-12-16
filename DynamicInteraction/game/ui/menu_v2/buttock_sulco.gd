@@ -18,10 +18,12 @@ extends RefCounted
 ## Centro baixo (|x|<4 cm, y<0,96) intocado: patch/anus/vagina e o
 ## engajamento solver medido na pele nao se movem.
 
-const FIELD_ROLES := ["body_011", "dress_001"]
+# Frente 8: casaco/calcinha seguem o mesmo campo, senao a pele
+# corrigida (coroas/paredes) vaza pela roupa (fenda/slits).
+const FIELD_ROLES := ["body_011", "dress_001", "body_010", "panties_001"]
 const DOSE := {
 	"base": 1.0, "titjob": 1.0, "opening": 1.0, "amazon": 0.9,
-	"ass": 0.7, "blow": 0.7, "cum": 0.7, "ride": 0.65, "boner": 0.65,
+	"ass": 0.7, "blow": 0.7, "cum": 0.7, "ride": 0.9, "boner": 0.65,
 }
 
 static func _gauss(v: float, c: float, s: float) -> float:
