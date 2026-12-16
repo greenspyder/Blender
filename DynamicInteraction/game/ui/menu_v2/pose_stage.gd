@@ -105,6 +105,32 @@ const AIM_ROT_FRAC := {"blow": 1.0, "ride": 1.0, "amazon": 1.0,
 ## automatica de ~25 mm (profundidade maxima com engasgo, regra do
 ## dono); entrada desalinhada (lateral da ponta > limiar fora do
 ## canal) bloqueia aprofundar — so alinhada entra.
+## Follow lateral do par no ciclo (frente 6, 2026-12-16): o aim da
+## frente 4 vale em t=0; no ciclo a entrada do canal se move com o
+## bounce/sway dela e a peca parada desalinhava (medido em bff73f8,
+## 8 fases: amazon lat max 242 mm, ass 104, ride 102, blow 38,
+## boner 41). O par peca+masculino translada junto a componente
+## LATERAL (perpendicular ao eixo da haste) do deslocamento da
+## entrada desde t=0, com ganho e teto por pose: profundidade ao
+## longo do eixo nao muda (o vaivem dela continua sendo o thrust),
+## base x pelve dele constante por construcao (mesmo delta nos dois
+## nos), controle em linha reta intacto. Blow ganho menor: a cabeca
+## dela se move ao redor da peca; seguir metade tira o desalinho sem
+## apagar o movimento dela (e a mao dele acompanha a cabeca).
+const PAIR_FOLLOW_GAIN := {"blow": 0.0, "ride": 0.90, "amazon": 0.95,
+	"ass": 0.95, "boner": 0.0, "cum": 0.0}
+const PAIR_FOLLOW_MAX := {"blow": 0.04, "ride": 0.12, "amazon": 0.25,
+	"ass": 0.14, "boner": 0.0, "cum": 0.0}
+## Aim dinamico no ciclo (frente 6): o follow tira o deslocamento da
+## entrada, mas o EIXO do canal gira no ciclo (blow ~25 graus, ass
+## ~18 no meio) e sobrava lateral 33-35 mm. A peca gira sobre a
+## propria base (base nao se move: base x pelve dele constante,
+## masculino plantado) uma fracao do caminho p/ o eixo-alvo atual
+## (mesma mistura com o eixo do corpo do solver). Boner/cum 0: o
+## eixo-alvo da boner ja e mistura forte e o follow/dyn roubava a
+## profundidade da erecao; cum e congelada.
+const DYN_AIM_GAIN := {"blow": 0.0, "ride": 0.0, "amazon": 0.0,
+	"ass": 0.70, "boner": 0.0, "cum": 0.0}
 const GAG_DEPTH := 0.105
 const GAG_RETRACT_M := 0.025
 const ENTRY_ALIGN_MAX_LAT := 0.035
@@ -448,6 +474,12 @@ var _aim_raw_glans := Vector3.ZERO
 var _aim_raw_axis := Vector3.ZERO
 var _aim_entry0 := Vector3.ZERO
 var _aim_axis0 := Vector3.ZERO
+var _aim_entry_t0 := Vector3.ZERO
+var _pair_follow := Vector3.ZERO
+var _piece_axis_base := Vector3.ZERO
+var _dyn_rot := Basis.IDENTITY
+var _aim_caxis_t0 := Vector3.ZERO
+var _dyn_pivot := Vector3.ZERO
 var _male_shift := Vector3.ZERO
 var _gag_cooldown := 0.0
 ## Tubo do canal medido na pele posada (frente 4): a ancora do
@@ -1715,15 +1747,36 @@ func piece_axis() -> Vector3:
 ## juntas em todo o ciclo e nos extremos -124/+68 mm: sem desconectar.
 func _apply_pair_transforms() -> void:
 	if _penis != null:
-		_penis.transform = _aim_corr * Transform3D(Basis.IDENTITY,
+		# Follow em mundo: pre-multiplicar translacao pura (o aim gira
+		# so a peca; o follow nao pode girar com ele). Aim dinamico:
+		# rotacao sobre o ponto da base atual (root+follow+track+
+		# profundidade no eixo dinamico) — a base nao se move.
+		# Pivo na ENTRADA do canal (frente 6): girar sobre a base
+		# varria a glande (haste longa do blow, lateral 35 -> 80 mm);
+		# sobre a entrada a glande acompanha o eixo e a base se move
+		# pouco — o masculino translada o mesmo deslocamento da base
+		# (abaixo), entao base x pelve dele segue constante.
+		var pivot := _dyn_pivot if _dyn_pivot != Vector3.ZERO \
+			else _piece_root_w
+		_penis.transform = Transform3D(_dyn_rot,
+				pivot - _dyn_rot * pivot) \
+			* Transform3D(Basis.IDENTITY, _pair_follow) \
+			* _aim_corr * Transform3D(Basis.IDENTITY,
 			_piece_node_base + _piece_track_offset
 			+ _piece_axis_mount * _piece_depth)
 	if _male_model != null:
 		# Mesmo deslocamento MUNDO da base da peca (track e profundidade
 		# ja girados pelo aim): senao a base desconecta da pelve dele
 		# nos extremos (medido 97-190 mm osso-osso antes, frente 4).
+		var base_pt := _piece_root_w + _pair_follow \
+			+ _aim_corr.basis * _piece_track_offset \
+			+ _piece_axis_base * _piece_depth
+		var pivot_m := _dyn_pivot if _dyn_pivot != Vector3.ZERO \
+			else _piece_root_w
+		var dyn_male_off: Vector3 = _dyn_rot * (base_pt - pivot_m) \
+			- (base_pt - pivot_m)
 		_male_model.transform = Transform3D(Basis.IDENTITY,
-			_male_shift + _aim_male_delta
+			_male_shift + _aim_male_delta + _pair_follow + dyn_male_off
 			+ _aim_corr.basis * _piece_track_offset
 			+ _piece_axis * _piece_depth)
 
@@ -1918,6 +1971,8 @@ func _solve_pair_aim() -> void:
 	if tw.is_empty():
 		return
 	var entry: Vector3 = tw["entry"]
+	_aim_entry_t0 = entry
+	_pair_follow = Vector3.ZERO
 	var caxis: Vector3 = tw["axis"]
 	if canal == "vaginal" and AIM_AXIS_U_MIX.has(_pose_id):
 		var pelvis_i := _skeleton.find_bone("DEF-spine")
@@ -1931,6 +1986,7 @@ func _solve_pair_aim() -> void:
 			if body_up.length() > 0.5:
 				caxis = caxis.slerp(body_up,
 					float(AIM_AXIS_U_MIX[_pose_id])).normalized()
+	_aim_caxis_t0 = caxis
 	_straighten_piece()
 	var base_w := _piece_bone_world("DEF-Bone")
 	if base_w == Vector3.ZERO:
@@ -1969,6 +2025,9 @@ func _apply_aim(entry: Vector3, caxis: Vector3, depth_m: float) -> void:
 	# glande de verdade, nao o meio da haste).
 	_piece_axis_mount = axis
 	_piece_axis = (rot * axis).normalized()
+	_piece_axis_base = _piece_axis
+	_dyn_rot = Basis.IDENTITY
+	_dyn_pivot = Vector3.ZERO
 	_piece_root_w = rot * _aim_raw_base + t
 	_piece_tip_w = target
 	_apply_pair_transforms()
@@ -2021,8 +2080,8 @@ func _update_gag(delta: float) -> void:
 func _piece_screen_axis() -> Vector2:
 	if _camera == null or _piece_axis == Vector3.ZERO:
 		return Vector2.ZERO
-	var base_w := _piece_root_w + _aim_corr.basis * _piece_track_offset + _piece_axis * _piece_depth
-	var tip_w := _piece_tip_w + _aim_corr.basis * _piece_track_offset + _piece_axis * _piece_depth
+	var base_w := _piece_root_w + _pair_follow + _aim_corr.basis * _piece_track_offset + _piece_axis * _piece_depth
+	var tip_w := _dyn_pivot + _dyn_rot * (_piece_tip_w + _pair_follow + _aim_corr.basis * _piece_track_offset + _piece_axis_base * _piece_depth - _dyn_pivot) if _dyn_pivot != Vector3.ZERO else _piece_tip_w + _pair_follow + _aim_corr.basis * _piece_track_offset + _piece_axis * _piece_depth
 	if _camera.is_position_behind(base_w) or _camera.is_position_behind(tip_w):
 		return Vector2.ZERO
 	var shaft := _camera.unproject_position(tip_w) - _camera.unproject_position(base_w)
@@ -2036,8 +2095,8 @@ func _piece_screen_axis() -> Vector2:
 func _piece_grab_at(screen_pos: Vector2) -> bool:
 	if _camera == null or _piece_axis == Vector3.ZERO:
 		return false
-	var base_w := _piece_root_w + _aim_corr.basis * _piece_track_offset + _piece_axis * _piece_depth
-	var tip_w := _piece_tip_w + _aim_corr.basis * _piece_track_offset + _piece_axis * _piece_depth
+	var base_w := _piece_root_w + _pair_follow + _aim_corr.basis * _piece_track_offset + _piece_axis * _piece_depth
+	var tip_w := _dyn_pivot + _dyn_rot * (_piece_tip_w + _pair_follow + _aim_corr.basis * _piece_track_offset + _piece_axis_base * _piece_depth - _dyn_pivot) if _dyn_pivot != Vector3.ZERO else _piece_tip_w + _pair_follow + _aim_corr.basis * _piece_track_offset + _piece_axis * _piece_depth
 	if _camera.is_position_behind(base_w) or _camera.is_position_behind(tip_w):
 		return false
 	var a := _camera.unproject_position(base_w)
@@ -2055,8 +2114,96 @@ func _base_of(bone_name: String) -> Dictionary:
 
 func _drive_motion() -> void:
 	_drive_motion_inner()
+	_update_pair_follow()
+	_update_dyn_aim()
 	_glue_org_face_chain()
 	_update_blow_aim()
+
+
+## Follow lateral (frente 6): entrada do canal agora vs t=0, so a
+## componente perpendicular ao eixo da haste, ganho/teto por pose.
+## Roda depois do movimento dela (sample/tracks/frame) e antes dos
+## controles do jogador, que compoem por cima via _apply_pair_transforms.
+func _update_pair_follow() -> void:
+	var gain := float(PAIR_FOLLOW_GAIN.get(_pose_id, 0.0))
+	if gain <= 0.0 or _penis == null or _piece_axis == Vector3.ZERO \
+			or _aim_entry_t0 == Vector3.ZERO:
+		if _pair_follow != Vector3.ZERO:
+			_pair_follow = Vector3.ZERO
+			_apply_pair_transforms()
+		return
+	var canal := InternalAnatomy.canal_for_pose(_pose_id)
+	if canal == "" or _skeleton == null:
+		return
+	# Globais stale logo apos set_bone_pose_* (medido frente 6: sem
+	# isto a entrada lida e sempre a de t=0 e o follow fica zero).
+	_skeleton.force_update_all_bone_transforms()
+	# Fonte = target_world (osso), a mesma do aim e do canal_state:
+	# a coleta da pele do tubo (_collect_canal_skin) esta quebrada
+	# desde que o canal foi recolhido/alargado no GLB (vertice mais
+	# perto da entrada de repouso a 89 mm, ne=0 — medido frente 6),
+	# entao o aim ja cai no fallback de osso; seguir a pele aqui
+	# misturaria fontes e deslocaria o par do alvo do aim.
+	var tw := InternalAnatomy.target_world(canal, _skeleton)
+	if tw.is_empty():
+		return
+	var delta: Vector3 = (tw["entry"] as Vector3) - _aim_entry_t0
+	var lateral := delta - _piece_axis * delta.dot(_piece_axis)
+	var follow := lateral * gain
+	var max_m := float(PAIR_FOLLOW_MAX.get(_pose_id, 0.0))
+	if follow.length() > max_m:
+		follow = follow.normalized() * max_m
+	if follow.distance_squared_to(_pair_follow) > 1e-10:
+		_pair_follow = follow
+		_apply_pair_transforms()
+
+
+## Aim dinamico (frente 6): gira a peca sobre a base p/ o eixo-alvo
+## atual do canal (mistura do solver nas vaginais), fracao por pose.
+## _piece_axis passa a ser o eixo dinamico: o controle em linha reta
+## e o deslocamento do masculino usam o mesmo eixo, entao a base
+## continua grudada na pelve dele nos extremos.
+func _update_dyn_aim() -> void:
+	var gain := float(DYN_AIM_GAIN.get(_pose_id, 0.0))
+	if gain <= 0.0 or _penis == null or _piece_axis_base == Vector3.ZERO \
+			or _skeleton == null:
+		return
+	var canal := InternalAnatomy.canal_for_pose(_pose_id)
+	if canal == "":
+		return
+	_skeleton.force_update_all_bone_transforms()
+	var tw := InternalAnatomy.target_world(canal, _skeleton)
+	if tw.is_empty():
+		return
+	var caxis: Vector3 = tw["axis"]
+	if canal == "vaginal" and AIM_AXIS_U_MIX.has(_pose_id):
+		var pelvis_i := _skeleton.find_bone("DEF-spine")
+		var waist_i := _skeleton.find_bone("DEF-spine.002")
+		if pelvis_i >= 0 and waist_i >= 0:
+			var pelvis_w: Vector3 = (_skeleton.global_transform
+				* _skeleton.get_bone_global_pose(pelvis_i)).origin
+			var waist_w: Vector3 = (_skeleton.global_transform
+				* _skeleton.get_bone_global_pose(waist_i)).origin
+			var body_up := (waist_w - pelvis_w).normalized()
+			if body_up.length() > 0.5:
+				caxis = caxis.slerp(body_up,
+					float(AIM_AXIS_U_MIX[_pose_id])).normalized()
+	# Rotacao do eixo-alvo desde t=0, fracao dela aplicada a peca:
+	# em t=0 identidade (aim do solver intacto), no meio do ciclo a
+	# haste acompanha a inclinacao do canal sem mover a base.
+	if _aim_caxis_t0 == Vector3.ZERO:
+		return
+	# Pivo por pose (medido frente 6): blow na entrada (haste longa,
+	# lateral 35 -> 6 mm); ass na base (entrada piorava 14 -> 33 mm,
+	# a base dela ja fica perto da entrada).
+	_dyn_pivot = tw["entry"] if _pose_id == "blow" else \
+		_piece_root_w + _pair_follow \
+		+ _aim_corr.basis * _piece_track_offset
+	var q := Quaternion.IDENTITY.slerp(
+		Quaternion(_aim_caxis_t0, caxis), gain)
+	_dyn_rot = Basis(q)
+	_piece_axis = (_dyn_rot * _piece_axis_base).normalized()
+	_apply_pair_transforms()
 
 
 ## Rosto legível (rodada 5, F2): olhos/cílios/lábios/dentes/boca pendem
@@ -2819,12 +2966,16 @@ func _update_canal(delta: float) -> void:
 		return
 	# Ponta dinamica: murcho nao alcanca tao fundo; duro (h=1) a
 	# glande esta no alvo autorado. Boner/sem modelo: fator 1.
+	# Composta com follow/aim dinamico da frente 6 (rebase bc50c1f):
+	# ponta cheia pelo transform dinamico, encurtada em direcao a
+	# base pelo fator de comprimento da erecao.
 	var len_f := 1.0
 	if _erection != null and _pose_id != "boner":
 		len_f = float(ErectionModel.geometry(
 			_erection.hardness)["length_factor"])
-	var tip_w := _piece_root_w + (_piece_tip_w - _piece_root_w) * len_f \
-		+ _aim_corr.basis * _piece_track_offset + _piece_axis * _piece_depth
+	var tip_full := _dyn_pivot + _dyn_rot * (_piece_tip_w + _pair_follow + _aim_corr.basis * _piece_track_offset + _piece_axis_base * _piece_depth - _dyn_pivot) if _dyn_pivot != Vector3.ZERO else _piece_tip_w + _pair_follow + _aim_corr.basis * _piece_track_offset + _piece_axis * _piece_depth
+	var root_pt := _piece_root_w + _pair_follow + _aim_corr.basis * _piece_track_offset
+	var tip_w := root_pt + (tip_full - root_pt) * len_f
 	var ins := InternalAnatomy.insertion(canal, _skeleton, tip_w)
 	var skin_tw := _canal_skin_target(canal)
 	if not skin_tw.is_empty():
