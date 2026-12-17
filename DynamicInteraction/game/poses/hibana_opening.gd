@@ -76,8 +76,8 @@ func sample(t: float) -> Dictionary:
 	# Perfil (Lucas 2026-12-17): massa menos ovo vertical e coxa
 	# menos fina. Escala local dos ossos, sem tocar morph/patch/canal.
 	for sfx in [".L", ".R"]:
-		out["DEF-ass" + sfx] = {"rot": Vector3.ZERO, "pos": Vector3.ZERO, "scale": Vector3(0.70, 0.82, 0.70)}
-		out["DEF-thigh" + sfx] = {"rot": Vector3(0.0, 0.0, -0.04 if sfx == ".L" else 0.04), "pos": Vector3.ZERO, "scale": Vector3(0.92, 1.0, 0.92)}
+		out["DEF-ass" + sfx] = {"rot": Vector3.ZERO, "pos": Vector3.ZERO, "scale": Vector3(0.64, 0.85, 0.64)}
+		out["DEF-thigh" + sfx] = {"rot": Vector3(0.0, 0.0, -0.07 if sfx == ".L" else 0.07), "pos": Vector3.ZERO, "scale": Vector3(0.92, 1.0, 0.92)}
 	for bn in ["DEF-spine.001", "DEF-spine.002"]:
 		out[bn] = {"rot": Vector3.ZERO, "pos": Vector3.ZERO, "scale": Vector3(1.02, 1.0, 1.02)}
 	# Dedos fecham sobre a banda ao abrir (agarre, nao palma pousada).
@@ -103,7 +103,7 @@ func sample(t: float) -> Dictionary:
 	var adduct := {"f_index": -0.05, "f_middle": 0.0, "f_ring": 0.04, "f_pinky": 0.05}
 	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
 		for seg in ["01", "02", "03"]:
-			var curl: float = {"01": -0.06, "02": -0.08, "03": -0.06}[seg]
+			var curl: float = {"01": -0.10, "02": -0.13, "03": -0.10}[seg]
 			for sfx in [".L", ".R"]:
 				var zz: float = adduct[finger] * a if seg == "01" else 0.0
 				if sfx == ".R":
@@ -111,12 +111,12 @@ func sample(t: float) -> Dictionary:
 				out["DEF-%s.%s%s" % [finger, seg, sfx]] = {"rot": Vector3(curl * a, 0.0, zz), "pos": Vector3.ZERO}
 	# Polegar opoe contra a banda (sem ele a mao le palma aberta).
 	for seg in ["01", "02", "03"]:
-		var tcurl: float = {"01": -0.06, "02": -0.08, "03": -0.06}[seg]
+		var tcurl: float = {"01": -0.10, "02": -0.13, "03": -0.10}[seg]
 		for sfx in [".L", ".R"]:
 			out["DEF-thumb.%s%s" % [seg, sfx]] = {"rot": Vector3(tcurl * a, 0.0, 0.0), "pos": Vector3.ZERO}
 	for sfx in [".L", ".R"]:
 		if out.has("DEF-hand" + sfx):
-			out["DEF-hand" + sfx]["scale"] = Vector3(1.34, 1.34, 1.34)
+			out["DEF-hand" + sfx]["scale"] = Vector3(1.27, 1.27, 1.27)
 	return out
 
 func bone_names() -> Array:
