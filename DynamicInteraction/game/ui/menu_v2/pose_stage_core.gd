@@ -570,6 +570,10 @@ var _aim_entry0 := Vector3.ZERO
 var _aim_axis0 := Vector3.ZERO
 var _aim_entry_t0 := Vector3.ZERO
 var _pair_follow := Vector3.ZERO
+## Cedencia axial do par no limite anatomico: quando o vaivem dela
+## levaria a glande alem da capacidade, peca+masculino recuam juntos
+## so o excesso ao longo do eixo (contato limita; nao e retracao seca).
+var _pair_axial_yield := Vector3.ZERO
 var _piece_axis_base := Vector3.ZERO
 var _dyn_rot := Basis.IDENTITY
 var _aim_caxis_t0 := Vector3.ZERO
@@ -1657,8 +1661,7 @@ func _seat_male_limbs() -> void:
 		return
 	var pel: Vector3 = _male_skeleton.to_global(_male_skeleton.get_bone_global_pose(pel_i).origin)
 	if _pose_id == "ride":
-		_ik_hand("L", pel + Vector3(0.22, 0.06, 0.02))
-		_ik_hand("R", pel + Vector3(-0.22, 0.06, 0.02))
+		_seat_ride_male(pel)
 	elif _pose_id == "titjob":
 		# Maos dele nas laterais, na altura dos seios dela e fora do
 		# centro (2026-12-16): nos joelhos o braco cruzava a barriga
@@ -1673,6 +1676,34 @@ func _seat_male_limbs() -> void:
 		_plant_foot_limited("L", _foot_bone_target_y())
 		_plant_foot_limited("R", _foot_bone_target_y())
 
+
+## Staging ride (loop 823842a8): sem cadeira ele flutuava sob a mesa
+## e a sola media 7 mm abaixo do piso. Variantes medidas: tronco
+## ereto/encosto alto e giro lateral cobriam mais as nadegas dela;
+## pernas recolhidas punham o pe a -190 mm. Escolhida a reclinada
+## sob ela, com encosto baixo: pelve/peca nao se movem, ombros
+## descem/recuam, maos ao lado das coxas e sola volta ao piso.
+## Meta ride_stage_variant=0 reproduz a base p/ comparacao.
+func _seat_ride_male(pel: Vector3) -> void:
+	var variant := 1
+	if has_meta("ride_stage_variant"):
+		variant = int(get_meta("ride_stage_variant"))
+	if variant != 0:
+		for item in [["DEF-spine.001", -0.121], ["DEF-spine.002", -0.109],
+				["DEF-spine.003", -0.081]]:
+			var bi := _male_skeleton.find_bone(String(item[0]))
+			if bi >= 0:
+				_spin_bone(bi, Vector3.RIGHT, float(item[1]))
+	_ik_hand("L", pel + Vector3(0.24, 0.02, 0.02))
+	_ik_hand("R", pel + Vector3(-0.24, 0.02, 0.02))
+	if variant != 0:
+		# Giro pequeno da canela levanta a sola sem mover pelve/joelho.
+		for side in ["L", "R"]:
+			var shin := _male_skeleton.find_bone("DEF-shin." + side)
+			if shin >= 0:
+				_spin_bone(shin, Vector3.RIGHT, -0.035)
+			_level_toe(side)
+	_male_skeleton.force_update_all_bone_transforms()
 
 func _snap_finger_to_rest() -> void:
 	# O dict da pose ainda grava a translacao de quando o osso nascia
@@ -1997,6 +2028,32 @@ func _add_ride_desk() -> void:
 		mi.mesh = box
 		mi.position = part[0]
 		desk.add_child(mi)
+	# Cadeira dele (loop 823842a8): assento sob a pelve final
+	# (y 0,29; topo do assento 0,24), encosto atras do tronco sentado
+	# e pes no chao. Sem ela o par flutuava sobre o piso do palco.
+	var stage_variant := 1
+	if has_meta("ride_stage_variant"):
+		stage_variant = int(get_meta("ride_stage_variant"))
+	if stage_variant != 0:
+		var chair_mat := StandardMaterial3D.new()
+		chair_mat.albedo_color = Color(0.13, 0.16, 0.24)
+		chair_mat.roughness = 0.9
+		var chair_parts := [
+			[Vector3(0.0, 0.215, 0.02), Vector3(0.54, 0.05, 0.50)],
+			[Vector3(0.0, 0.40, -0.25), Vector3(0.50, 0.30, 0.05)],
+			[Vector3(-0.23, 0.10, -0.19), Vector3(0.05, 0.20, 0.05)],
+			[Vector3(0.23, 0.10, -0.19), Vector3(0.05, 0.20, 0.05)],
+			[Vector3(-0.23, 0.10, 0.21), Vector3(0.05, 0.20, 0.05)],
+			[Vector3(0.23, 0.10, 0.21), Vector3(0.05, 0.20, 0.05)],
+		]
+		for part in chair_parts:
+			var mi := MeshInstance3D.new()
+			var box := BoxMesh.new()
+			box.size = part[1]
+			box.material = chair_mat
+			mi.mesh = box
+			mi.position = part[0]
+			desk.add_child(mi)
 	print("[PoseStage] mesa/PC da ride adicionados")
 
 ## Override de albedo na pele e na roupa do masculino (M-BODY-2/M-BODY-3).
@@ -2316,6 +2373,26 @@ func _body_sep_piece_frac() -> float:
 	return float(BODY_SEP_PIECE_FRAC.get(_pose_id, 1.0))
 
 
+## Overrides de sonda/teste p/ variantes medidas sem editar constante
+## entre renders (mesmo padrao de body_sep). Sem meta, vale a tabela.
+func _pair_follow_gain() -> float:
+	if has_meta("pair_follow_gain"):
+		return float(get_meta("pair_follow_gain"))
+	return float(PAIR_FOLLOW_GAIN.get(_pose_id, 0.0))
+
+
+func _aim_rot_frac() -> float:
+	if has_meta("aim_rot_frac"):
+		return float(get_meta("aim_rot_frac"))
+	return float(AIM_ROT_FRAC.get(_pose_id, 1.0))
+
+
+func _dyn_aim_gain() -> float:
+	if has_meta("dyn_aim_gain"):
+		return float(get_meta("dyn_aim_gain"))
+	return float(DYN_AIM_GAIN.get(_pose_id, 0.0))
+
+
 ## Aplica os transforms do par peca+masculino com o aim composto:
 ## peca = aim * (base + track + eixo*profundidade); masculino =
 ## shift + delta_do_aim + track + eixo*profundidade (translacao pura,
@@ -2337,7 +2414,7 @@ func _apply_pair_transforms() -> void:
 		var sep := _body_sep() * _body_sep_piece_frac()
 		_penis.transform = Transform3D(_dyn_rot,
 				pivot - _dyn_rot * pivot) \
-			* Transform3D(Basis.IDENTITY, _pair_follow + sep) \
+			* Transform3D(Basis.IDENTITY, _pair_follow + _pair_axial_yield + sep) \
 			* _aim_corr * Transform3D(Basis.IDENTITY,
 			_piece_node_base + _piece_track_offset
 			+ _piece_axis_mount * _piece_depth)
@@ -2345,7 +2422,7 @@ func _apply_pair_transforms() -> void:
 		# Mesmo deslocamento MUNDO da base da peca (track e profundidade
 		# ja girados pelo aim): senao a base desconecta da pelve dele
 		# nos extremos (medido 97-190 mm osso-osso antes, frente 4).
-		var base_pt := _piece_root_w + _pair_follow \
+		var base_pt := _piece_root_w + _pair_follow + _pair_axial_yield \
 			+ _aim_corr.basis * _piece_track_offset \
 			+ _piece_axis_base * _piece_depth
 		var pivot_m := _dyn_pivot if _dyn_pivot != Vector3.ZERO \
@@ -2353,7 +2430,7 @@ func _apply_pair_transforms() -> void:
 		var dyn_male_off: Vector3 = _dyn_rot * (base_pt - pivot_m) \
 			- (base_pt - pivot_m)
 		var sep_m := _body_sep()
-		var male_t: Vector3 = _male_shift + _aim_male_delta + _pair_follow \
+		var male_t: Vector3 = _male_shift + _aim_male_delta + _pair_follow + _pair_axial_yield \
 				+ sep_m + dyn_male_off \
 				+ _aim_corr.basis * _piece_track_offset \
 				+ _piece_axis * _piece_depth
@@ -2662,7 +2739,7 @@ func _solve_pair_aim() -> void:
 ## O masculino translada o mesmo delta da base (apoio intacto).
 func _apply_aim(entry: Vector3, caxis: Vector3, depth_m: float) -> void:
 	var axis := _aim_raw_axis
-	var frac := float(AIM_ROT_FRAC.get(_pose_id, 1.0))
+	var frac := _aim_rot_frac()
 	var q := Quaternion.IDENTITY.slerp(Quaternion(axis, caxis), frac)
 	var rot := Basis(q)
 	var target: Vector3 = entry + caxis * depth_m
@@ -2751,8 +2828,8 @@ func _update_gag(delta: float) -> void:
 func _piece_screen_axis() -> Vector2:
 	if _camera == null or _piece_axis == Vector3.ZERO:
 		return Vector2.ZERO
-	var base_w := _piece_root_w + _pair_follow + _aim_corr.basis * _piece_track_offset + _piece_axis * _piece_depth
-	var tip_w := _dyn_pivot + _dyn_rot * (_piece_tip_w + _pair_follow + _aim_corr.basis * _piece_track_offset + _piece_axis_base * _piece_depth - _dyn_pivot) if _dyn_pivot != Vector3.ZERO else _piece_tip_w + _pair_follow + _aim_corr.basis * _piece_track_offset + _piece_axis * _piece_depth
+	var base_w := _piece_root_w + _pair_follow + _pair_axial_yield + _aim_corr.basis * _piece_track_offset + _piece_axis * _piece_depth
+	var tip_w := _dyn_pivot + _dyn_rot * (_piece_tip_w + _pair_follow + _pair_axial_yield + _aim_corr.basis * _piece_track_offset + _piece_axis_base * _piece_depth - _dyn_pivot) if _dyn_pivot != Vector3.ZERO else _piece_tip_w + _pair_follow + _pair_axial_yield + _aim_corr.basis * _piece_track_offset + _piece_axis * _piece_depth
 	if _camera.is_position_behind(base_w) or _camera.is_position_behind(tip_w):
 		return Vector2.ZERO
 	var shaft := _camera.unproject_position(tip_w) - _camera.unproject_position(base_w)
@@ -2766,8 +2843,8 @@ func _piece_screen_axis() -> Vector2:
 func _piece_grab_at(screen_pos: Vector2) -> bool:
 	if _camera == null or _piece_axis == Vector3.ZERO:
 		return false
-	var base_w := _piece_root_w + _pair_follow + _aim_corr.basis * _piece_track_offset + _piece_axis * _piece_depth
-	var tip_w := _dyn_pivot + _dyn_rot * (_piece_tip_w + _pair_follow + _aim_corr.basis * _piece_track_offset + _piece_axis_base * _piece_depth - _dyn_pivot) if _dyn_pivot != Vector3.ZERO else _piece_tip_w + _pair_follow + _aim_corr.basis * _piece_track_offset + _piece_axis * _piece_depth
+	var base_w := _piece_root_w + _pair_follow + _pair_axial_yield + _aim_corr.basis * _piece_track_offset + _piece_axis * _piece_depth
+	var tip_w := _dyn_pivot + _dyn_rot * (_piece_tip_w + _pair_follow + _pair_axial_yield + _aim_corr.basis * _piece_track_offset + _piece_axis_base * _piece_depth - _dyn_pivot) if _dyn_pivot != Vector3.ZERO else _piece_tip_w + _pair_follow + _pair_axial_yield + _aim_corr.basis * _piece_track_offset + _piece_axis * _piece_depth
 	if _camera.is_position_behind(base_w) or _camera.is_position_behind(tip_w):
 		return false
 	var a := _camera.unproject_position(base_w)
@@ -2879,16 +2956,28 @@ func _reapply_male_hands() -> void:
 		_plant_foot_limited("R", _foot_bone_target_y())
 
 
+func _canal_depth_with_follow(follow: Vector3, entry: Vector3,
+		caxis: Vector3, sep_piece: Vector3, len_f: float) -> float:
+	var tip_full := _piece_tip_w + follow + sep_piece \
+		+ _aim_corr.basis * _piece_track_offset \
+		+ _piece_axis * _piece_depth
+	var root_pt := _piece_root_w + follow + sep_piece \
+		+ _aim_corr.basis * _piece_track_offset
+	var tip_w := root_pt + (tip_full - root_pt) * len_f
+	return (tip_w - entry).dot(caxis)
+
+
 ## Follow lateral (frente 6): entrada do canal agora vs t=0, so a
 ## componente perpendicular ao eixo da haste, ganho/teto por pose.
 ## Roda depois do movimento dela (sample/tracks/frame) e antes dos
 ## controles do jogador, que compoem por cima via _apply_pair_transforms.
 func _update_pair_follow() -> void:
-	var gain := float(PAIR_FOLLOW_GAIN.get(_pose_id, 0.0))
-	if gain <= 0.0 or _penis == null or _piece_axis == Vector3.ZERO \
+	var gain := _pair_follow_gain()
+	if _penis == null or _piece_axis == Vector3.ZERO \
 			or _aim_entry_t0 == Vector3.ZERO:
-		if _pair_follow != Vector3.ZERO:
+		if _pair_follow != Vector3.ZERO or _pair_axial_yield != Vector3.ZERO:
 			_pair_follow = Vector3.ZERO
+			_pair_axial_yield = Vector3.ZERO
 			_apply_pair_transforms()
 		return
 	var canal := InternalAnatomy.canal_for_pose(_pose_id)
@@ -2906,14 +2995,56 @@ func _update_pair_follow() -> void:
 	var tw := InternalAnatomy.target_world(canal, _skeleton)
 	if tw.is_empty():
 		return
-	var delta: Vector3 = (tw["entry"] as Vector3) - _aim_entry_t0
-	var lateral := delta - _piece_axis * delta.dot(_piece_axis)
+	var lateral := Vector3.ZERO
+	if gain > 0.0:
+		var delta: Vector3 = (tw["entry"] as Vector3) - _aim_entry_t0
+		lateral = delta - _piece_axis * delta.dot(_piece_axis)
 	var follow := lateral * gain
 	var max_m := float(PAIR_FOLLOW_MAX.get(_pose_id, 0.0))
 	if follow.length() > max_m:
 		follow = follow.normalized() * max_m
-	if follow.distance_squared_to(_pair_follow) > 1e-10:
+	# Limite anatomico por contato (ride loop 823842a8): em t25 a
+	# entrada desce e a profundidade media 118,8 mm contra capacidade
+	# 115. O par cede so o excesso ao longo do eixo da haste; a
+	# lateral e o vaivem abaixo do teto ficam intactos. Meta
+	# axial_limit_on=false reproduz a base p/ variante medida.
+	var axial := Vector3.ZERO
+	var axial_on := true
+	if has_meta("axial_limit_on"):
+		axial_on = bool(get_meta("axial_limit_on"))
+	if canal == "vaginal":
+		var skin_tw := _canal_skin_target(canal)
+		var measure_tw := skin_tw if not skin_tw.is_empty() else tw
+		var entry: Vector3 = measure_tw["entry"]
+		var caxis: Vector3 = (measure_tw["axis"] as Vector3).normalized()
+		var sep_piece := _body_sep() * _body_sep_piece_frac()
+		var len_f := 1.0
+		if _erection != null and _pose_id != "boner":
+			len_f = float(ErectionModel.geometry(
+				_erection.hardness)["length_factor"])
+		var depth := _canal_depth_with_follow(follow, entry, caxis,
+			sep_piece, len_f)
+		# Contato fundo segue mais a entrada: ganho fixo 0,50 centrava
+		# t25 (lateral 9,2 -> 7,4 mm) mas piorava t00/t75 (9,3 ->
+		# 11,7/11,9). Na ride o ganho sobe 0,35 -> 0,50 entre 95 e
+		# 115 mm de profundidade; meta de sonda fixa o ganho exato.
+		if _pose_id == "ride" and not has_meta("pair_follow_gain"):
+			var deep := clampf((depth - 0.095) / 0.020, 0.0, 1.0)
+			follow = lateral * lerpf(gain, 0.50, deep)
+			if follow.length() > max_m:
+				follow = follow.normalized() * max_m
+			depth = _canal_depth_with_follow(follow, entry, caxis,
+				sep_piece, len_f)
+		if axial_on:
+			var excess := depth - InternalAnatomy.capacity_m(canal)
+			if excess > 0.0:
+				var denom := maxf(caxis.dot(_piece_axis.normalized()), 0.5)
+				axial = -_piece_axis.normalized() \
+					* clampf(excess / denom, 0.0, 0.025)
+	if follow.distance_squared_to(_pair_follow) > 1e-10 \
+			or axial.distance_squared_to(_pair_axial_yield) > 1e-10:
 		_pair_follow = follow
+		_pair_axial_yield = axial
 		_apply_pair_transforms()
 
 
@@ -2923,7 +3054,7 @@ func _update_pair_follow() -> void:
 ## e o deslocamento do masculino usam o mesmo eixo, entao a base
 ## continua grudada na pelve dele nos extremos.
 func _update_dyn_aim() -> void:
-	var gain := float(DYN_AIM_GAIN.get(_pose_id, 0.0))
+	var gain := _dyn_aim_gain()
 	if gain <= 0.0 or _penis == null or _piece_axis_base == Vector3.ZERO \
 			or _skeleton == null:
 		return
@@ -4074,8 +4205,8 @@ func _update_canal(delta: float) -> void:
 		len_f = float(ErectionModel.geometry(
 			_erection.hardness)["length_factor"])
 	var sep_piece := _body_sep() * _body_sep_piece_frac()
-	var tip_full := _dyn_pivot + _dyn_rot * (_piece_tip_w + _pair_follow + sep_piece + _aim_corr.basis * _piece_track_offset + _piece_axis_base * _piece_depth - _dyn_pivot) if _dyn_pivot != Vector3.ZERO else _piece_tip_w + _pair_follow + sep_piece + _aim_corr.basis * _piece_track_offset + _piece_axis * _piece_depth
-	var root_pt := _piece_root_w + _pair_follow + sep_piece + _aim_corr.basis * _piece_track_offset
+	var tip_full := _dyn_pivot + _dyn_rot * (_piece_tip_w + _pair_follow + _pair_axial_yield + sep_piece + _aim_corr.basis * _piece_track_offset + _piece_axis_base * _piece_depth - _dyn_pivot) if _dyn_pivot != Vector3.ZERO else _piece_tip_w + _pair_follow + _pair_axial_yield + sep_piece + _aim_corr.basis * _piece_track_offset + _piece_axis * _piece_depth
+	var root_pt := _piece_root_w + _pair_follow + _pair_axial_yield + sep_piece + _aim_corr.basis * _piece_track_offset
 	var tip_w := root_pt + (tip_full - root_pt) * len_f
 	var ins := InternalAnatomy.insertion(canal, _skeleton, tip_w)
 	var skin_tw := _canal_skin_target(canal)

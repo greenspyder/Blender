@@ -98,3 +98,44 @@ render normal sem canal vazando. Residual: glande palida ainda
 visivel a esquerda da parede no t25 perfil; profundidade t25
 118 mm segue `alem_do_limite` (capacidade 115); staging normal da
 ride segue quebrado (masculino sob o piso, pre-existente).
+
+## Loop 823842a8 (staging ride + limite 115 + glande a esquerda)
+
+Base reproduzida no Godot real, corpo dele ON, sem roupa dela
+(inclusive `body_010`): profundidade t00/t25/t50/t75
+92,9/118,8/111,7/92,9 mm, lateral 9,3/9,5/19,7/9,5 mm, pares
+peca x parede 0/154/110/0 (media 66/fase). O masculino nao estava
+inteiro sob o piso: bounds min y -7,0 mm; o defeito era apoio/
+orientacao/cobertura — sem cadeira, tronco reclinado cobrindo as
+nadegas dela na traseira e pernas diagonais sob a mesa.
+
+Variantes de staging renderizadas na mesma camera/luz/fase:
+cadeira so; cadeira+tronco ereto; +pernas recolhidas (pe a
+-190 mm, rejeitada); reclinado sob ela+encosto baixo; reclinado
+mais forte; giro lateral do tronco +/-0,45 rad (braco cruzava,
+rejeitado). Aplicada a reclinada: cadeira com assento topo
+0,24 m sob a pelve final (0,29 m), encosto baixo, coluna
+-0,121/-0,109/-0,081 rad sem mover pelve/peca, maos ao lado das
+coxas e giro de canela -0,035 rad. Bounds min y t00 -7,0 ->
++3,7 mm (t25 -1,0 mm com a cedencia axial). Folha lida: apoio
+le no perfil; tronco dele ainda cobre as nadegas na traseira.
+
+Limite por contato: quando a profundidade prevista passa da
+capacidade vaginal (115 mm), peca+masculino recuam juntos so o
+excesso ao longo do eixo da haste (teto 25 mm), sem encolher a
+peca nem retracao seca de 25 mm. Follow medido: 0,20 media
+54,5 pares mas lateral t25 11,4 mm; 0,35 media 61/lat 9,2;
+0,50 lat t25 7,4 mas t00/t75 11,7/11,9; 0,65 pior; rot 0,10 e
+dyn 0,15 piores. Aplicado follow da ride subindo 0,35 -> 0,50
+entre 95 e 115 mm de profundidade (contato fundo segue mais a
+entrada; meta de sonda fixa ganho exato p/ reproduzir variantes).
+
+Final: profundidade 92,9/**115,0**/111,8/92,8 mm
+(`no_limite` em t25), lateral 9,3/**7,4**/18,3/9,5 mm, pares
+0/134/112/0 (media 61,5/fase). Raio-X t25 lido: parede magenta
+abracando, mas glande palida ainda visivel a esquerda da parede;
+lateral t50 segue 18,3 mm. Testes SceneTree: canal_wall,
+internal_anatomy (ride 115 mm/lat 7 mm), v4_contact_limit,
+male_body_toggle, pose_registry_contract, erection_model e
+teste_controles_02 PASS.
+Sem prova no S25; 0.1 aberto.
