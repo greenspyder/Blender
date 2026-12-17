@@ -104,8 +104,11 @@ static func _field_mesh(mi: MeshInstance3D, pose_id: String) -> int:
 				d.x -= signf(v.x) * 0.022 * lat
 			# Lucas 00:23: sem furos — selar dobra coxa/nadega
 			# expandindo massa lateral da dobra (fecha vao perfil).
+			# A dobra nao abre a massa para o lado: +35 mm em X, em toda
+			# pose, era o empurrão que engrossava o salto da nádega.
+			# O selo em Z fica; o lateral cai para 8 mm.
 			var dobra := _gauss(v.y, 0.92, 0.10) * smoothstep(0.06, 0.16, absf(v.x))
-			d.x += signf(v.x) * 0.035 * dobra
+			d.x += signf(v.x) * 0.008 * dobra
 			d.z -= 0.020 * dobra
 			# sulco leve preservado
 			d.z += 0.006 * exp(-pow(v.x / 0.018, 2.0)) * _gauss(v.y, 0.96, 0.10)
