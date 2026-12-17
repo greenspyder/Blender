@@ -1,8 +1,10 @@
 extends SceneTree
 ## Erecao por atrito + lubrificacao: modelo puro (curvas do
-## scratch erecao-atrito-2026-12-16) e palco real (blow nasce
-## murcho e endurece no atrito da garganta ate o tamanho normal
-## autorado; ride ja dura e nao murcha no ciclo).
+## scratch erecao-atrito-2026-12-16) e palco real (blow engajada
+## dura desde o quadro no tamanho normal autorado — d6b9831: o
+## h0 0,55 deixava dobra mole e a glande fora do eixo da garganta;
+## ride ja dura e nao murcha no ciclo). O mecanismo de atrito
+## continua provado no modelo puro partindo murcho (0,55).
 const EM := preload("res://ui/menu_v2/erection_model.gd")
 var failures := PackedStringArray()
 
@@ -19,9 +21,11 @@ func _initialize() -> void:
 
 ## Simula a pose com os parametros do modelo (velocidade do ciclo
 ## |sin| * v_pico), igual ao Python do scratch.
-func _sim(pose_id: String, secs: float) -> Dictionary:
+func _sim(pose_id: String, secs: float, h_start := -1.0) -> Dictionary:
 	var m = EM.new()
 	m.reset(pose_id)
+	if h_start >= 0.0:
+		m.hardness = h_start
 	var params: Dictionary = EM.params_for(pose_id)
 	var dt := 0.02
 	var t95 := -1.0
@@ -49,10 +53,13 @@ func _run() -> void:
 		and absf(float(g1["bend_deg"]) - 2.0) < 0.01,
 		"duro = tamanho normal autorado, dobra 2deg")
 	# Curvas por pose (scratch: blow 3,1 s; ride 1,4 s; amazon
-	# 1,8 s; titjob 4,7 s p/ h>=0,95; boner gradual).
-	var blow := _sim("blow", 20.0)
-	check(float(blow["t95"]) > 0.0 and float(blow["t95"]) < 5.0,
-		"blow murcho->duro h>=0.95 em %.1fs (<5s)" % float(blow["t95"]))
+	# 1,8 s; titjob 4,7 s p/ h>=0,95; boner gradual). Blow no
+	# palco ja nasce dura (h0 1, d6b9831), entao o mecanismo de
+	# atrito e provado partindo do murcho historico 0,55 — sem
+	# isso o t95 seria 0,0 s trivial e nao provaria nada.
+	var blow := _sim("blow", 20.0, 0.55)
+	check(float(blow["t95"]) > 0.5 and float(blow["t95"]) < 5.0,
+		"blow atrito murcho 0.55->duro h>=0.95 em %.1fs (<5s)" % float(blow["t95"]))
 	check(blow["model"].hardness > 0.95
 		and blow["model"].lubrication > 0.5,
 		"blow fecha duro e lubrificado h=%.3f L=%.3f" % [
@@ -78,9 +85,10 @@ func _run() -> void:
 		rest.step(0.02, 0.0, 0.0, 0.0)
 	check(rest.hardness > 0.35 and rest.hardness < 0.55,
 		"repouso 30s decai lento h=%.3f" % rest.hardness)
-	# Palco real: blow endurece com o contato medido; ride nao
-	# murcha. 6 s a 60 Hz dirigindo motion+erecao+canal.
-	for pose_id in ["blow", "ride"]:
+	# Palco real: blow/blow_grossa engajadas duras desde o quadro
+	# e sem murchar no ciclo; ride nao murcha. 6 s a 60 Hz
+	# dirigindo motion+erecao+canal.
+	for pose_id in ["blow", "blow_grossa", "ride"]:
 		var packed := load("res://ui/menu_v2/pose_stage.tscn") as PackedScene
 		var stage: Node3D = packed.instantiate()
 		stage.set_meta("pose_id", pose_id)
@@ -108,14 +116,18 @@ func _run() -> void:
 		print("ERECAO ", pose_id, " h0=", st0.get("hardness"),
 			" h6s=", st1.get("hardness"), " L=", st1.get("lubrication"),
 			" canal=", stage.call("canal_state"))
-		if pose_id == "blow":
-			check(float(st0["hardness"]) < 0.6
+		if pose_id in ["blow", "blow_grossa"]:
+			check(float(st0["hardness"]) >= 0.95
+				and h_min > 0.90
 				and float(st1["hardness"]) > 0.90,
-				"palco blow murcho %.2f -> duro %.2f em 6s" % [
-					float(st0["hardness"]), float(st1["hardness"])])
-			check(scale1.y > scale0.y * 1.05,
-				"palco blow haste cresce ate o normal (escala Y %.3f->%.3f)" % [
-					scale0.y, scale1.y])
+				"palco %s dura desde o quadro %.2f, h_min %.2f, 6s %.2f" % [
+					pose_id, float(st0["hardness"]), h_min,
+					float(st1["hardness"])])
+			check(absf(scale1.y - scale0.y) <= scale0.y * 0.02
+				and float(st1["length_factor"]) > 0.99,
+				"palco %s haste no teto autorado (escala Y %.3f->%.3f, comp x%.3f)" % [
+					pose_id, scale0.y, scale1.y,
+					float(st1["length_factor"])])
 		else:
 			check(h_min > 0.85 and float(st1["hardness"]) > 0.90,
 				"palco ride nao murcha no ciclo h_min=%.2f h6s=%.2f" % [
