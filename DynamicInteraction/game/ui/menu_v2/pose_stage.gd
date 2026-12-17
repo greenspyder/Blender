@@ -531,6 +531,9 @@ var _lip_ring: MeshInstance3D = null ## anel labial geometrico (loop 02799cd)
 var _tongue_tip: MeshInstance3D = null ## ponta da lingua geometrica sob a haste
 var _saliva: Array = [] ## fios/brilho de saliva (Lucas: lubrificacao visivel igual ref)
 var _blush: Array = [] ## blush translucido nas bochechas (ref d9988248)
+var _patch_lineart: Node3D = null ## lineart/entrada vagina+anus (Lucas 2026-12-17)
+var _patch_slit: MeshInstance3D = null
+var _opening_amt := 0.0
 var _male_finger_base := {} ## rot base dos dedos dele (curl do palco)
 ## Deslocamento do male_track (amazon/boner) neste frame: sem somar
 ## isto, reaplicar a profundidade manual apagava o acompanhamento.
@@ -4282,6 +4285,79 @@ func _collect_opening_meshes() -> void:
 	print("[PoseStage] opening morph: %d malhas" % _opening_meshes.size())
 
 
+## Lineart + entrada da vagina/anus (Lucas 2026-12-17): o patch da
+## malha fica ocluido pelas maos/pele e nao le entrada; geometria
+## procedural ancorada entre as bandas (como o anel labial):
+## contorno escuro dos labios, labios rosa em relevo, fenda/interior
+## escuros recuados e anel do anus. Abre com o morph opening.
+func _patch_ribbon(rx: float, ry: float, width: float, col: Color) -> MeshInstance3D:
+	var verts := PackedVector3Array(); var normals := PackedVector3Array(); var colors := PackedColorArray(); var idx := PackedInt32Array()
+	var seg := 72
+	for i in seg + 1:
+		var a := TAU * float(i) / float(seg)
+		var c := Vector3(cos(a) * rx, sin(a) * ry, 0.0)
+		var tang := Vector3(-sin(a) * rx, cos(a) * ry, 0.0).normalized()
+		var nrm := Vector3(tang.y, -tang.x, 0.0)
+		verts.append(c - nrm * width * 0.5); verts.append(c + nrm * width * 0.5)
+		normals.append(Vector3(0, 0, -1)); normals.append(Vector3(0, 0, -1))
+		colors.append(col); colors.append(col)
+	for i in seg:
+		var a0 := i * 2
+		idx.append_array([a0, a0 + 1, a0 + 2, a0 + 1, a0 + 3, a0 + 2])
+	var arr: Array = []; arr.resize(Mesh.ARRAY_MAX)
+	arr[Mesh.ARRAY_VERTEX] = verts; arr[Mesh.ARRAY_NORMAL] = normals; arr[Mesh.ARRAY_COLOR] = colors; arr[Mesh.ARRAY_INDEX] = idx
+	var mesh := ArrayMesh.new(); mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	var mi := MeshInstance3D.new(); mi.mesh = mesh
+	var mat := StandardMaterial3D.new(); mat.vertex_color_use_as_albedo = true; mat.cull_mode = BaseMaterial3D.CULL_DISABLED; mat.roughness = 0.65
+	mi.material_override = mat; mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return mi
+
+func _patch_disc(rx: float, ry: float, col: Color) -> MeshInstance3D:
+	var mi := MeshInstance3D.new(); var sph := SphereMesh.new()
+	sph.radius = 1.0; sph.height = 2.0; sph.radial_segments = 32; sph.rings = 16
+	mi.mesh = sph; mi.scale = Vector3(rx, ry, 0.006)
+	var mat := StandardMaterial3D.new(); mat.albedo_color = col; mat.cull_mode = BaseMaterial3D.CULL_DISABLED; mat.roughness = 0.55
+	mi.material_override = mat; mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return mi
+
+func _update_patch_lineart() -> void:
+	if _skeleton == null:
+		return
+	if _patch_lineart == null:
+		_patch_lineart = Node3D.new(); _patch_lineart.name = "PatchLineartEntrada"; add_child(_patch_lineart)
+		var line := Color(0.30, 0.10, 0.14); var deep := Color(0.48, 0.18, 0.24); var pink := Color(0.93, 0.66, 0.62)
+		var interior := _patch_disc(0.015, 0.034, deep); interior.position = Vector3(0, 0, 0.014); _patch_lineart.add_child(interior)
+		for sx in [-1.0, 1.0]:
+			var lip := _patch_disc(0.009, 0.036, pink); lip.position = Vector3(sx * 0.013, 0, -0.004); _patch_lineart.add_child(lip)
+		var outline := _patch_ribbon(0.023, 0.040, 0.0022, line); outline.position.z = -0.008; _patch_lineart.add_child(outline)
+		_patch_slit = _patch_disc(0.003, 0.032, line); _patch_slit.position.z = -0.002; _patch_lineart.add_child(_patch_slit)
+		var anus_in := _patch_disc(0.008, 0.010, deep); anus_in.position = Vector3(0, 0.052, 0.008); _patch_lineart.add_child(anus_in)
+		var anus := _patch_ribbon(0.012, 0.014, 0.002, line); anus.position = Vector3(0, 0.052, -0.006); _patch_lineart.add_child(anus)
+	_patch_lineart.visible = (not _clothes_on) or _pose_id == "opening"
+	if not _patch_lineart.visible:
+		return
+	_skeleton.force_update_all_bone_transforms()
+	var ai := _skeleton.find_bone("DEF-ass.L"); var aj := _skeleton.find_bone("DEF-ass.R")
+	if ai < 0 or aj < 0:
+		return
+	var ass_l := (_skeleton.global_transform * _skeleton.get_bone_global_pose(ai)).origin
+	var ass_r := (_skeleton.global_transform * _skeleton.get_bone_global_pose(aj)).origin
+	var mid := (ass_l + ass_r) * 0.5
+	var lateral := (ass_l - ass_r).normalized()
+	var post := Vector3(0, 0, -1)
+	post = (post - lateral * post.dot(lateral)).normalized()
+	var upv := lateral.cross(post).normalized()
+	var sc := 0.85
+	var oz := 0.12
+	var oy := 0.10
+	var tilt := 0.0
+	var upt := (upv * cos(tilt) + post * sin(tilt)).normalized()
+	var postt := (post * cos(tilt) - upv * sin(tilt)).normalized()
+	var basis := Basis(lateral, upt, -postt).orthonormalized().scaled(Vector3(sc * (1.0 + 0.45 * _opening_amt), sc, sc))
+	_patch_lineart.global_transform = Transform3D(basis, mid - upv * oy + post * oz)
+	if _patch_slit != null:
+		_patch_slit.scale.x = 0.003 * (1.0 + 2.2 * _opening_amt)
+
 func _apply_opening_amount(t: float) -> void:
 	if _opening_meshes.is_empty():
 		return
@@ -4292,8 +4368,10 @@ func _apply_opening_amount(t: float) -> void:
 		amt = _controles.opening_morph()
 	elif _pose != null and _pose.has_method("opening_amount"):
 		amt = clampf(float(_pose.opening_amount(t)), 0.0, 1.0)
+	_opening_amt = amt
 	for entry in _opening_meshes:
 		(entry[0] as MeshInstance3D).set_blend_shape_value(int(entry[1]), amt)
+	_update_patch_lineart()
 
 
 ## Rot/escala do frame (base * sample) de um osso, p/ compor o
@@ -5898,6 +5976,7 @@ func _on_clothes_pressed() -> void:
 		mesh_instance.visible = _clothes_on
 	_clothes_button.text = "Roupa: ON" if _clothes_on else "Roupa: OFF"
 	print("[PoseStage] roupa %s" % ("ON" if _clothes_on else "OFF"))
+	_update_patch_lineart()
 
 
 ## Olhar para trás (N2): muda a visão na hora — clicar liga o close do
