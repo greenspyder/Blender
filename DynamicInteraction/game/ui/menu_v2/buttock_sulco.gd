@@ -109,7 +109,7 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 				var contato := _gauss(ax, 0.150, 0.050) * _gauss(v.y, 0.925, 0.060) \
 					* clampf((-v.z - 0.06) / 0.08, 0.0, 1.0)
 				if contato > 0.01:
-					var ck := 1.0 - 0.28 * contato
+					var ck := 1.0 - 0.32 * contato
 					var cc2 := cols[i]
 					cols[i] = Color(cc2.r * ck, cc2.g * ck, cc2.b * ck, cc2.a)
 			# Face inferior (z>-0,02) so entra na opening dentro da
@@ -209,8 +209,8 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 						* (1.0 - smoothstep(-0.02, 0.12, v.z)) \
 						* (1.0 - smoothstep(0.19, 0.24, ax)) \
 						* smoothstep(0.74, 0.82, v.y) * (1.0 - smoothstep(0.90, 1.00, v.y))
-					nn.x += sx * 0.42 * ((ax - 0.105) / 0.095) * lw
-					nn.y += 0.42 * ((v.y - 0.935) / 0.105) * lw
+					nn.x += sx * 0.50 * ((ax - 0.105) / 0.095) * lw
+					nn.y += 0.50 * ((v.y - 0.935) / 0.105) * lw
 					nn.z -= 0.10 * lw
 				nn.z -= (0.30 + 0.35 * extra) * coroa * dose * soft
 				nn.y -= (0.45 + 0.40 * extra) * dobra * dose * soft
@@ -263,8 +263,8 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 								* (1.0 - smoothstep(-0.02, 0.12, v.z)) \
 								* (1.0 - smoothstep(0.19, 0.24, ax)) \
 								* smoothstep(0.74, 0.82, v.y) * (1.0 - smoothstep(0.90, 1.00, v.y))
-							nn.x += sx * 0.42 * ((ax - 0.105) / 0.095) * lw
-							nn.y += 0.42 * ((v.y - 0.935) / 0.105) * lw
+							nn.x += sx * 0.50 * ((ax - 0.105) / 0.095) * lw
+							nn.y += 0.50 * ((v.y - 0.935) / 0.105) * lw
 							nn.z -= 0.10 * lw
 						bn[i] = nn.normalized()
 					ba[Mesh.ARRAY_NORMAL] = bn
