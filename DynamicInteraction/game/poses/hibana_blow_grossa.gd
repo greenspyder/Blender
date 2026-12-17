@@ -77,7 +77,7 @@ const JAW_OUT_M := 0.025
 const CHIN_OUT_M := 0.005
 ## Lingua: alem da retracao herdada, avanco da ponta sob a haste
 ## na fase rasa (pressao por baixo, d9988248).
-const TONGUE_FWD_MM := 8.0
+const TONGUE_FWD_MM := 16.0 # camada 2 (refs novas): ponta visivel na fase rasa (era 8 mm, lia aba curta)
 ## Porte manual do sandbox generico de boca (Claude, 2026-12-16;
 ## tecnica provada fora do produto, numeros da cabeca procedural
 ## dele, nao desta malha): mandibula = rotacao + deslize do

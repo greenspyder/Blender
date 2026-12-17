@@ -2383,8 +2383,8 @@ func _make_unit_torus() -> ArrayMesh:
 	var major := 64
 	var minor := 20
 	var skin := Color(0.94, 0.76, 0.68)
-	var lip := Color(0.92, 0.66, 0.62) # palido como ref 5e/d9988248, nao vermelho
-	var inner := Color(0.90, 0.68, 0.66)
+	var lip := Color(0.91, 0.72, 0.68) # palido como ref 5e/d9988248, nao vermelho (camada 2: menos saturado ainda)
+	var inner := Color(0.89, 0.71, 0.68)
 	for i in major + 1:
 		var a := TAU * float(i) / float(major)
 		var ca := cos(a)
@@ -2442,8 +2442,8 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		var lip_mat := StandardMaterial3D.new()
 		lip_mat.albedo_color = Color.WHITE
 		lip_mat.vertex_color_use_as_albedo = true
-		lip_mat.roughness = 0.48
-		lip_mat.metallic_specular = 0.55
+		lip_mat.roughness = 0.58 # camada 2: menos plastico, labio de pele
+		lip_mat.metallic_specular = 0.35
 		_lip_ring.material_override = lip_mat
 		_lip_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(_lip_ring)
@@ -2496,9 +2496,11 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# bochecha cheia, sem tocar vertice do rosto. Elipsoide
 		# achatado encostado na superficie, um por lado.
 		# Shader radial: borda macia (elipsoide StandardMaterial lia
-		# oval duro colado na bochecha).
+		# oval duro colado na bochecha). Camada 2 (refs novas): blush
+		# largo e continuo bochechas+nariz, alpha maior — na base ele
+		# quase nao lia no palco.
 		var blush_shader := Shader.new()
-		blush_shader.code = "shader_type spatial;\nrender_mode unshaded, blend_mix, depth_draw_never, cull_back, fog_disabled, shadows_disabled;\nvarying vec3 lp;\nvoid vertex() { lp = VERTEX; }\nvoid fragment() { float r = length(lp.xy); ALBEDO = vec3(0.99, 0.58, 0.56); ALPHA = pow(smoothstep(1.0, 0.0, r), 1.6) * 0.32; }"
+		blush_shader.code = "shader_type spatial;\nrender_mode unshaded, blend_mix, depth_draw_never, cull_back, fog_disabled, shadows_disabled;\nvarying vec3 lp;\nvoid vertex() { lp = VERTEX; }\nvoid fragment() { float r = length(lp.xy); ALBEDO = vec3(0.99, 0.58, 0.56); ALPHA = pow(smoothstep(1.0, 0.0, r), 1.4) * 0.45; }"
 		var blush_mat := ShaderMaterial.new()
 		blush_mat.shader = blush_shader
 		blush_mat.render_priority = 10 # depois do lineart (SCREEN_TEXTURE apagava o transparente)
@@ -2540,14 +2542,16 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	cam_radial0 = cam_radial0.normalized() if cam_radial0.length() > 0.2 else side
 	var ring_basis := Basis(side * ring_r * 0.94, upv * ring_r * 0.82, # caminho 0,94/0,70-0,80: fatores levam o labio a superficie
 		axis * ring_r * lerpf(0.62, 0.90, shallow)) # volume axial: labio envolve, nao arruela
-	var ring_c: Vector3 = origin.lerp(fr["lip_c"], 0.60)
-	var ring_proj := lerpf(0.005, -0.010, shallow) # + dentro, - frente
+	var ring_c: Vector3 = origin.lerp(fr["lip_c"], 0.68) # camada 2: centro mais junto da boca, anel sela na haste (sem circulo solto)
+	var ring_proj := lerpf(0.004, -0.007, shallow) # + dentro, - frente; projecao menor na rasa: o selo abraca a glande visivel, nao flutua
 	_lip_ring.global_transform = Transform3D(ring_basis, ring_c + axis * ring_proj) # centro assimetrico: arco superior fora da glande, inferior sem pendurar
 	# Lingua sob a haste: na fase rasa (profundidade baixa) avanca p/
 	# fora do anel e cresce; no pico recolhe sob a haste (ref d9988248).
-	var tongue_basis := Basis(side * (0.019 + 0.002 * shallow),
-		upv * (0.0042 + 0.0008 * shallow), axis * (0.011 + 0.004 * shallow))
-	var tongue_pos := ring_c - axis * (0.008 + 0.009 * shallow) \
+	# Camada 2: ponta maior e mais a frente na rasa — a ponta tem de
+	# ficar visivel sob a haste (refs novas; d9988248 t=1,5 s).
+	var tongue_basis := Basis(side * (0.021 + 0.003 * shallow),
+		upv * (0.0048 + 0.0010 * shallow), axis * (0.012 + 0.004 * shallow))
+	var tongue_pos := ring_c - axis * (0.010 + 0.011 * shallow) \
 		- upv * (ring_r * 0.30)
 	_tongue_tip.global_transform = Transform3D(tongue_basis, tongue_pos)
 	var cam_dir := -axis
@@ -2559,19 +2563,24 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		var lub := clampf(float(_canal_state.get("lubrication", 0.15)), 0.0, 1.0)
 		var wet := 0.45 + 0.55 * lub
 		# 0: brilho molhado ao longo da haste fora da boca (lubrificacao)
-		var gloss_len := 0.060 + 0.035 * shallow
+		# Camada 2 (refs novas): brilho mais longo e mais fraco — filme
+		# de sheen continuo, nao ovals brancos no zoom.
+		var gloss_len := 0.085 + 0.045 * shallow
 		_saliva[0].global_transform = Transform3D(
 			Basis(side * 0.013, upv * 0.0028, axis * gloss_len * 0.5), # brilho largo translucido, nao placa
-			ring_c - axis * (0.085 + gloss_len * 0.4) + upv * (ring_r * 0.18) + cam_radial * (ring_r * 0.80))
+			ring_c - axis * (0.105 + gloss_len * 0.4) + upv * (ring_r * 0.18) + cam_radial * (ring_r * 0.80))
 		# 1: fio escorrendo do labio inferior pela haste (estica na retirada)
-		var strand_len := (0.030 + 0.055 * shallow) * wet
+		# Camada 2: fio mais grosso e mais curto — liga o labio a gota
+		# sem o fio invisivel que deixava a gota solta no ar.
+		var strand_len := (0.022 + 0.045 * shallow) * wet
 		_saliva[1].global_transform = Transform3D(
-			Basis(side * 0.0042, upv * strand_len * 0.5, axis * 0.0042),
-			ring_c - axis * (0.040 + 0.014 * shallow) + cam_radial * (ring_r * 0.98) - upv * (ring_r * 0.72 + strand_len * 0.5))
-		# 2: gota na ponta do fio
+			Basis(side * 0.0058, upv * strand_len * 0.5, axis * 0.0058),
+			ring_c - axis * (0.040 + 0.014 * shallow) + cam_radial * (ring_r * 0.94) - upv * (ring_r * 0.72 + strand_len * 0.5))
+		# 2: gota na ponta do fio (menor, junto do fio — ref: gota no
+		# labio inferior na retirada, nao blob flutuante)
 		_saliva[2].global_transform = Transform3D(
-			Basis(side * 0.0055, upv * 0.0090, axis * 0.0055),
-			ring_c - axis * (0.040 + 0.014 * shallow) + cam_radial * (ring_r * 0.98) - upv * (ring_r * 0.72 + strand_len + 0.006))
+			Basis(side * 0.0042, upv * 0.0070, axis * 0.0042),
+			ring_c - axis * (0.040 + 0.014 * shallow) + cam_radial * (ring_r * 0.94) - upv * (ring_r * 0.72 + strand_len + 0.005))
 		# 3: ponte fina de saliva labio->haste no canto da boca
 		var bridge_len := 0.020 + 0.030 * shallow
 		_saliva[3].global_transform = Transform3D(
@@ -2580,11 +2589,11 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# 4: segunda faixa de brilho molhado, lado inferior da haste
 		_saliva[4].global_transform = Transform3D(
 			Basis(side * 0.012, upv * 0.0025, axis * gloss_len * 0.42),
-			ring_c - axis * (0.070 + gloss_len * 0.35) - upv * (ring_r * 0.30) + cam_radial * (ring_r * 0.86))
+			ring_c - axis * (0.085 + gloss_len * 0.35) - upv * (ring_r * 0.30) + cam_radial * (ring_r * 0.86))
 		# 5: fio escorrendo do queixo (ref: saliva pingando do queixo)
 		var chin_len := (0.025 + 0.060 * shallow) * wet
 		_saliva[5].global_transform = Transform3D(
-			Basis(side * 0.0036, upv * chin_len * 0.5, axis * 0.0036),
+			Basis(side * 0.0050, upv * chin_len * 0.5, axis * 0.0050),
 			ring_c + axis * 0.012 + cam_radial * (ring_r * 0.55) - upv * (ring_r * 1.05 + chin_len * 0.5))
 	if _blush.size() == 3 and _skeleton != null:
 		for i in 2:
@@ -2594,16 +2603,16 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			if cheek_b == Vector3.ZERO:
 				continue
 			var cheek_w := cheek_b.lerp(cheek_t, 0.55) if cheek_t != Vector3.ZERO else cheek_b
-			var bx := upv.cross(cam_dir).normalized() * 0.052 # blush grande ref: cobre bochecha e ponte
-			var by := cam_dir.cross(bx.normalized()).normalized() * 0.032
+			var bx := upv.cross(cam_dir).normalized() * 0.060 # blush grande ref: cobre bochecha e ponte
+			var by := cam_dir.cross(bx.normalized()).normalized() * 0.038
 			_blush[i].global_transform = Transform3D(
 				Basis(bx, by, cam_dir * 0.006),
 				cheek_w + cam_dir * 0.050 + upv * 0.010 + bx.normalized() * (-0.020 if i == 0 else 0.020)) # bx aponta p/ esquerda da tela: sinal p/ dentro
 		# Ponte do nariz: une as bochechas como na ref (blush continuo)
 		var nose_w := (_bone_world(_skeleton, "DEF-cheek.T.L") + _bone_world(_skeleton, "DEF-cheek.T.R")) * 0.5
 		if nose_w != Vector3.ZERO:
-			var nbx := upv.cross(cam_dir).normalized() * 0.042
-			var nby := cam_dir.cross(nbx.normalized()).normalized() * 0.026
+			var nbx := upv.cross(cam_dir).normalized() * 0.050
+			var nby := cam_dir.cross(nbx.normalized()).normalized() * 0.031
 			_blush[2].global_transform = Transform3D(
 				Basis(nbx, nby, cam_dir * 0.006),
 				nose_w + cam_dir * 0.050 + upv * 0.004)
@@ -4632,8 +4641,13 @@ func _frame_camera() -> void:
 				# Paisagem: par alternativo na mesma linha de mira, recuo
 				# curto e alvo no peito — cintura corta o rodapé, sem a
 				# faixa preta do pull largo nem o corpo dele inteiro.
+				# Camada 2 (refs novas blow_novas): fov fechado e alvo no
+				# peito — o quadro corta na cintura (sem patch nem perna
+				# dominando) e a cabeca continua inteira. Variante lida em
+				# folha (fov 31 cortava o topo da cabeca; 44 deixava perna).
 				eye = GROSSA_CAMERA_EYE_LAND
 				look = GROSSA_CAMERA_LOOK_LAND
+		# Paisagem restaurada ao GAP1 (fov 50): fov 34 cortava a cabeca nas fases ON t25/t50 (leitura da folha).
 				_camera.fov = 50.0
 			else:
 				# Retrato (celular): a camera fixa de paisagem virava close
@@ -4641,11 +4655,13 @@ func _frame_camera() -> void:
 				# Recuo curto na linha do retrato: cabeca perto do topo,
 				# cintura corta o quadro (ref 5e). O pull 2,05 antigo
 				# revelava o corpo inteiro diagonal com a perna dele no
-				# quadro.
+				# quadro. Camada 2: fov 36 fecha no torso — corta na cintura
+				# (patch so encosta no canto) sem cortar a cabeca (folha lida;
+				# fov 40/dy 0,20 cortava o topo da cabeca).
 				look.y -= 0.13
 				var pull := clampf(0.58 / maxf(aspect, 0.2), 1.0, 1.04)
 				eye = look + (GROSSA_CAMERA_EYE - look) * pull
-				_camera.fov = 45.0
+				_camera.fov = 36.0
 	elif _pose.has_method("camera_pos"):
 		# Cum: camera_pos/hips_pos estão em mundo do Blender (Z é a
 		# altura) — converte (x, y, z) Blender -> (x, z, y) Godot.
