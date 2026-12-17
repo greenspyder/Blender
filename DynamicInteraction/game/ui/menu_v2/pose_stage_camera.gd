@@ -27,7 +27,7 @@ func _frame_camera() -> void:
 				# (revertido); 42 com mira 0,74 mantém folga medida.
 				eye = GROSSA_CAMERA_EYE_LAND
 				look = GROSSA_CAMERA_LOOK_LAND
-				_camera.fov = 40.0
+				_camera.fov = 46.0 # loop32c paisagem peitos inteiros
 			else:
 				# Retrato (celular): a camera fixa de paisagem virava close
 				# gigante com a cabeca cortada (teste do Lucas no aparelho).

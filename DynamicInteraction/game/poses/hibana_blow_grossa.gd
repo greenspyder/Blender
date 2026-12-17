@@ -103,7 +103,7 @@ const JAW_GLIDE_SPAN_DEG := 26.0
 ## cabeca contra-giram o mesmo total: boca/garganta/mira ficam onde
 ## estavam (selo nao regride), peitos encaram a camera nova do
 ## lado -X. Sinal medido no palco (render variante).
-const TORSO_YAW := 0.09 # loop8: tronco menos diagonal no retrato
+const TORSO_YAW := 0.18 # loop32c tronco mais de frente
 const GROSSA_CAMERA_EYE := Vector3(-0.28, 1.16, -1.14) # lado alto: perna dele sai da diagonal, ela cabeca/peitos/cintura (ref 5e, variantes lidas)
 const GROSSA_CAMERA_LOOK := Vector3(0.36, 0.96, -0.45)
 
@@ -280,9 +280,9 @@ func sample(t: float) -> Dictionary:
 	# antigo: +0,10 rad por segmento no pico de fechamento).
 	var lid_f := lid_close_fraction(frame)
 	for bone in LID_TOP_BONES:
-		_add(out, bone, Vector3(-0.09 * lid_f + LID_FOLLOW_TOP_RAD, 0.0, 0.0), Vector3.ZERO) # loop9: palpebra semicerrada expressao
+		_add(out, bone, Vector3(-0.22 * lid_f + LID_FOLLOW_TOP_RAD, 0.0, 0.0), Vector3.ZERO) # loop9: palpebra semicerrada expressao
 	for bone in LID_BOT_BONES:
-		_add(out, bone, Vector3(0.06 * lid_f + LID_FOLLOW_BOT_RAD, 0.0, 0.0), Vector3.ZERO)
+		_add(out, bone, Vector3(0.10 * lid_f + LID_FOLLOW_BOT_RAD, 0.0, 0.0), Vector3.ZERO)
 	# Olhar p/ cima (ref d9988248/V10): iris sobe sem girar a cabeca
 	# alem do pitch; olho acompanhando ele/camera, nao o chao.
 	# Limite de 16 graus + palpebra acompanhando (sandbox v3).
