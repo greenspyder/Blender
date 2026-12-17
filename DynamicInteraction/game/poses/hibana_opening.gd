@@ -32,9 +32,9 @@ const OFF_QUATS := {
 	"DEF-spine.001": Quaternion(-0.069943, -1.3e-05, -1e-06, 0.997551),
 	"DEF-spine.002": Quaternion(-0.069943, -5.2e-05, 0.0, 0.997551),
 	"DEF-spine.003": Quaternion(-0.059964, -3.4e-05, -0.0, 0.998201),
-	"DEF-thigh.L": Quaternion(-0.012274, -0.004263, 0.048261, 0.99875),
+	"DEF-thigh.L": Quaternion(-0.012274, -0.004263, 0.020261, 0.99974),
 	"DEF-shin.L": Quaternion(0.007452, -0.000806, -0.029044, 0.99955),
-	"DEF-thigh.R": Quaternion(-0.012274, 0.004263, -0.048261, 0.99875),
+	"DEF-thigh.R": Quaternion(-0.012274, 0.004263, -0.020261, 0.99974),
 	"DEF-shin.R": Quaternion(0.007465, 0.000806, 0.029041, 0.99955),
 	"DEF-upper_arm.L": Quaternion(-0.026871, -0.0, 0.157103, 0.987217),
 	"DEF-forearm.L": Quaternion(-0.137681, 0.025492, -0.056344, 0.988544),
@@ -53,8 +53,8 @@ const OPEN_PULL := {
 	"DEF-upper_arm.R": Vector3(0.0, -0.20, -0.06),
 	"DEF-forearm.L": Vector3(-0.05, 0.18, 0.06),
 	"DEF-forearm.R": Vector3(-0.05, -0.18, -0.06),
-	"DEF-hand.L": Vector3(0.72, 0.0, 0.30),
-	"DEF-hand.R": Vector3(0.72, 0.0, -0.30),
+	"DEF-hand.L": Vector3(0.58, 0.0, 0.24),
+	"DEF-hand.R": Vector3(0.58, 0.0, -0.24),
 	"DEF-spine": Vector3(0.08, 0.0, 0.0),
 }
 
@@ -86,10 +86,10 @@ func sample(t: float) -> Dictionary:
 	# dedos juntos pressionando a coroa (menos palidos/aranha).
 	# Loop 9c4c4fc: aducao maior + curl menor + giro da mao = palma
 	# contra a banda, dedos agrupados descendo (menos garra).
-	var adduct := {"f_index": -0.70, "f_middle": 0.0, "f_ring": 0.46, "f_pinky": 0.86}
+	var adduct := {"f_index": -0.52, "f_middle": 0.0, "f_ring": 0.34, "f_pinky": 0.62}
 	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
 		for seg in ["01", "02", "03"]:
-			var curl: float = {"01": 0.82, "02": 1.05, "03": 0.78}[seg]
+			var curl: float = {"01": 0.62, "02": 0.80, "03": 0.58}[seg]
 			for sfx in [".L", ".R"]:
 				var zz: float = adduct[finger] * a if seg == "01" else 0.0
 				if sfx == ".R":

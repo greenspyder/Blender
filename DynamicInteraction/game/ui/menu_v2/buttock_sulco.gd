@@ -100,13 +100,15 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 				# central do patch (fora do envelope post). Sombra
 				# interior estreita so na opening, sem tocar canal.
 				var inner := _gauss(v.x, 0.0, 0.006) \
-					* smoothstep(0.795, 0.825, v.y) * (1.0 - smoothstep(0.865, 0.895, v.y))
+					* smoothstep(0.832, 0.855, v.y) * (1.0 - smoothstep(0.865, 0.895, v.y))
 				if inner > 0.01:
 					var cc := cols[i]
 					cols[i] = cc.lerp(Color(0.24, 0.07, 0.08, cc.a), 0.96 * inner)
 			# Face inferior (z>-0,02) so entra na opening dentro da
 			# esfera: era o plano reto sob as bandas, fora do campo.
-			if v.z > -0.02 and not (extra > 0.0 and esfera_prof > 0.05 and v.z < 0.06):
+			var lower_face := pose_id == "opening" and ax > 0.015 and ax < 0.24 \
+				and v.y > 0.76 and v.y < 0.95 and v.z < 0.08
+			if v.z > -0.02 and not lower_face and not (extra > 0.0 and esfera_prof > 0.05 and v.z < 0.06):
 				continue
 			var sx := signf(v.x) if ax > 0.001 else 0.0
 			var yband := smoothstep(0.80, 0.90, v.y) * (1.0 - smoothstep(1.08, 1.16, v.y))
@@ -114,7 +116,7 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 			var env := yband * post * dose
 			if extra > 0.0:
 				env = maxf(env, esfera_prof * yband * dose)
-			if env < 0.01:
+			if env < 0.01 and not lower_face:
 				continue
 			var d := Vector3.ZERO
 			# Sulco: aprofunda so acima do anus (centro baixo intocado);
@@ -149,6 +151,10 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 			# lia linha horizontal atravessando a bunda.
 			var dobra_y := 0.812 + extra * (1.50 * ax * ax - 0.012)
 			var dobra := _gauss(v.y, dobra_y, 0.026) * _gauss(ax, 0.135, 0.075)
+			if pose_id == "opening":
+				# Dobra curva sob cada banda (ref b1/81): sombra da
+				# dobra quebra o plano triangular da face inferior.
+				dobra = _gauss(v.y, 0.798 + 1.15 * pow(ax - 0.105, 2.0), 0.024) * _gauss(ax, 0.105, 0.085)
 			if extra > 0.0:
 				dobra_y = 0.808 + 1.35 * pow(ax - 0.105, 2.0)
 				dobra = _gauss(v.y, dobra_y, 0.020) * _gauss(ax, 0.105, 0.068)
@@ -186,6 +192,13 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 				var wall_s := 0.024 if pose_id == "opening" else 0.038
 				var soft := 0.45 if pose_id == "opening" else 1.0
 				nn.x += sx * (0.62 + 0.85 * extra) * _gauss(ax, 0.038, wall_s) * yband * dose
+				if lower_face:
+					# Face inferior plana do morph lia triangulo: normal
+					# radial da banda quebra o plano em gradiente redondo.
+					var lw := _gauss(ax, 0.105, 0.085) * _gauss(v.y, 0.88, 0.075)
+					nn.x += sx * 1.30 * ((ax - 0.105) / 0.095) * lw
+					nn.y += 1.30 * ((v.y - 0.935) / 0.105) * lw
+					nn.z -= 0.35 * lw
 				nn.z -= (0.30 + 0.35 * extra) * coroa * dose * soft
 				nn.y -= (0.45 + 0.40 * extra) * dobra * dose * soft
 				nn.y += 0.18 * _gauss(ax, 0.10, 0.06) * _gauss(v.y, 1.05, 0.06) * dose
@@ -204,7 +217,7 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 				if pose_id == "opening":
 					ao_k = 0.55 # sulco continuo estreito, sem sombra larga
 					ao_s = 0.013
-					dobra_k = 0.06
+					dobra_k = 0.90
 				var ao := 1.0 - ao_k * _gauss(v.x, 0.0, ao_s) * sulco_y * dose \
 					- dobra_k * dobra * dose
 				var c := cols[i]
@@ -224,12 +237,19 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 					for i in mini(bn.size(), verts.size()):
 						var v := verts[i]
 						var ax := absf(v.x)
-						if ax > 0.28 or v.y < 0.74 or v.y > 1.16 or v.z > -0.02:
+						var lower_face := ax > 0.015 and ax < 0.24 and v.y > 0.76 \
+							and v.y < 0.95 and v.z < 0.08
+						if ax > 0.28 or v.y < 0.74 or v.y > 1.16 or (v.z > -0.02 and not lower_face):
 							continue
 						var sx := signf(v.x) if ax > 0.001 else 0.0
 						var yband := smoothstep(0.80, 0.90, v.y) * (1.0 - smoothstep(1.08, 1.16, v.y))
 						var nn := bn[i]
 						nn.x += sx * 0.62 * _gauss(ax, 0.038, 0.024) * yband * dose
+						if lower_face:
+							var lw := _gauss(ax, 0.105, 0.085) * _gauss(v.y, 0.88, 0.075)
+							nn.x += sx * 1.30 * ((ax - 0.105) / 0.095) * lw
+							nn.y += 1.30 * ((v.y - 0.935) / 0.105) * lw
+							nn.z -= 0.35 * lw
 						bn[i] = nn.normalized()
 					ba[Mesh.ARRAY_NORMAL] = bn
 		new_mesh.add_surface_from_arrays(mesh.surface_get_primitive_type(s), arrays, blend_arrays)
