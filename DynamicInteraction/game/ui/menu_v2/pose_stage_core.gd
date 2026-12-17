@@ -3457,25 +3457,36 @@ func _update_front_outline() -> void:
 			var hup := hfront.cross(hlat).normalized()
 			node.global_transform = Transform3D(Basis(hlat, hup, hfront).orthonormalized(),
 				(lip_t + lip_b) * 0.5 + hfront * 0.024)
-	# Clavicula no frame do tronco.
+	# Clavicula no frame do tronco. Na blow a altura atual le
+	# saboneteira abaixo do choker; na frontal em pe a mesma altura
+	# cai sob o queixo e duplica o choker, entao fora da blow o
+	# arco desce 26 mm e recua 10 mm (variantes y34/y18/y8 lidas).
+	var clav_offset := Vector3.ZERO
+	if _pose_id not in ["blow", "blow_grossa"]:
+		clav_offset = upv * -0.026 + front * -0.010
 	for sx in [-1, 1]:
 		var clav := _front_outline["clav_%d" % sx] as Node3D
 		clav.visible = unclothed
-		clav.global_transform = Transform3D(body_basis, chest)
+		clav.global_transform = Transform3D(body_basis, chest + clav_offset)
 		var cova := _front_outline["cova_%d" % sx] as Node3D
 		cova.visible = unclothed
-		cova.global_transform = Transform3D(body_basis, chest)
-	# Choker no eixo do pescoco (spine.005 -> .006), so na blow.
+		cova.global_transform = Transform3D(body_basis, chest + clav_offset)
+	# Choker preto continuo no eixo do pescoco (spine.005 -> .006)
+	# em todas as poses: o body_006 clothes.007 original lia como
+	# colar amarelo pontilhado na clavicula fora da blow. Na blow a
+	# altura ja julgada fica; nas demais a banda desce um pouco e
+	# le reta na frontal, sem efeito gravata-borboleta sob o queixo.
 	var choker := _front_outline["choker"] as Node3D
 	var neck := _bone_world(_skeleton, "DEF-spine.005")
 	var head := _bone_world(_skeleton, "DEF-spine.006")
-	choker.visible = _pose_id == "blow_grossa" and neck != Vector3.ZERO and head != Vector3.ZERO
+	choker.visible = neck != Vector3.ZERO and head != Vector3.ZERO
 	if choker.visible:
 		var naxis := (head - neck).normalized()
 		var nfront := lateral.cross(naxis).normalized()
 		var nlat := naxis.cross(nfront).normalized()
+		var neck_lerp := 0.08 if _pose_id in ["blow", "blow_grossa"] else -0.25
 		choker.global_transform = Transform3D(Basis(nlat, naxis, nfront).orthonormalized(),
-			neck.lerp(head, 0.08) + nfront * 0.035)
+			neck.lerp(head, neck_lerp) + nfront * 0.035)
 	# Peitos ancorados no osso do bico (breast.*.002), frame do tronco.
 	for sx in [-1, 1]:
 		var side := "L" if sx > 0 else "R"
@@ -4518,11 +4529,21 @@ func _override_skin_hair_albedo() -> void:
 				scale = Vector3(1.95, 1.80, 1.84) # interior rosa, nao vermelho saturado (ref 81)
 			elif nm == "canal.vaginal" and _pose_id == "opening":
 				scale = Vector3(1.02, 0.90, 0.94) # interior rosa claro (ref 81), nao blob violeta
-			elif nm == "patch.mesh.anatomica" and _pose_id == "opening":
-				scale = Vector3(1.80, 1.72, 1.76) # rosa menos saturado: lobos vermelhos nas coxas (r4)
-			elif nm == "clothes.007" and _pose_id == "blow_grossa":
-				# loop15: choker preto da ref d9988248 (era tracos amarelos
-				# na clavicula -- body_006 clothes.007).
+			elif nm == "patch.mesh.anatomica" and _pose_id in ["base", "opening"]:
+				# Filete rosa junto da entrada (base/opening): a sonda
+				# escondendo esta superficie remove o filete e o
+				# desenho procedural da entrada continua limpo, sem
+				# buraco visivel. Nas poses de contato a superficie
+				# fica, para nao perder o selo ao redor da peca.
+				var dup_patch := mat.duplicate() as StandardMaterial3D
+				dup_patch.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+				dup_patch.albedo_color = Color(0, 0, 0, 0)
+				mi.set_surface_override_material(s, dup_patch)
+				continue
+			elif nm == "clothes.007":
+				# Choker preto da ref d9988248 em todas as poses (era
+				# colar amarelo pontilhado na clavicula -- body_006
+				# clothes.007; a banda continua e desenhada no outline).
 				var dup_choker := mat.duplicate() as StandardMaterial3D
 				dup_choker.albedo_color = Color(0.05, 0.05, 0.06)
 				dup_choker.roughness = 0.55
