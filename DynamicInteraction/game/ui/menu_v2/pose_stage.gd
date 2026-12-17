@@ -1263,18 +1263,21 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 				# sem queda no topo que segurava o arco alto).
 				# Baixar so a faixa da borda expos a testa (variante
 				# loop-ddd3bcf renderizada e rejeitada).
+				# Estica a borda p/ baixo e o topo fica: descer a
+				# folha inteira abria faixa de testa entre a franja
+				# e o escalpo (lido no retrato 1f06437).
 				var f := (1.0 - smoothstep(0.085, 0.115, ax)) \
-						* smoothstep(1.62, 1.70, v.y)
-				v.y -= 0.048 * f
-				v.z += 0.012 * f
+						* (1.0 - smoothstep(1.66, 1.82, v.y))
+				v.y -= 0.044 * f
+				v.z += 0.010 * f
 			if v.y < 1.60 and ax > 0.060:
 				var f2 := clampf((1.60 - v.y) / 0.16, 0.0, 1.0) \
 						* smoothstep(0.060, 0.105, ax)
-				v.x = lerpf(v.x, signf(v.x) * 0.125, 0.88 * f2)
+				v.x = lerpf(v.x, signf(v.x) * 0.138, 0.88 * f2)
 				# ponta termina na mandibula/pescoco, nao no peito
 				if v.y < 1.60:
-					v.y = lerpf(v.y, 1.56 + (v.y - 1.56) * 0.10, f2)
-				v.z -= 0.160 * f2
+					v.y = lerpf(v.y, 1.59 + (v.y - 1.59) * 0.10, f2)
+				v.z -= 0.195 * f2
 			verts[i] = v
 		arrays[Mesh.ARRAY_VERTEX] = verts
 		fixed.add_surface_from_arrays(src.surface_get_primitive_type(s), arrays, src.surface_get_blend_shape_arrays(s))
@@ -1308,8 +1311,8 @@ func _shape_blow_hair_back(mi: MeshInstance3D) -> void:
 			if is_hair and v.y < 1.62:
 				var f := clampf((1.62 - v.y) / 0.25, 0.0, 1.0)
 				v.y = lerpf(v.y, 1.56 + (v.y - 1.56) * 0.05, f * 0.98)
-				v.x *= 1.0 - 0.50 * f
-				v.z -= 0.090 * f
+				v.x *= 1.0 - 0.62 * f
+				v.z -= 0.120 * f
 			verts[i] = v
 		arrays[Mesh.ARRAY_VERTEX] = verts
 		fixed.add_surface_from_arrays(src.surface_get_primitive_type(s), arrays, src.surface_get_blend_shape_arrays(s))
@@ -2074,8 +2077,8 @@ func _blow_pin_ring() -> void:
 					# subir ao olho no raio-X (raio da haste grossa +
 					# folga punha o topo do anel na altura do olho);
 					# fundo mantem volume acompanhando a peca.
-					var ry := tube_r * (0.40 if dy > 0.0 else 0.50)
-					var goal_c := center + side * dx * tube_r * 0.74 + upv * dy * ry
+					var ry := tube_r * (0.32 if dy > 0.0 else 0.36)
+					var goal_c := center + side * dx * tube_r * 0.60 + upv * dy * ry
 					outv[vi] = head_xf.affine_inverse() * goal_c
 					var kc: int = 0
 					while kc < per:
@@ -4582,6 +4585,7 @@ func _fit_distance(points: Array, look: Vector3, dir: Vector3, fov_rad: float, a
 
 
 func _frame_camera() -> void:
+	_camera.fov = 50.0
 	var eye := DEFAULT_EYE
 	var look := DEFAULT_LOOK
 	if _pose.has_method("camera_eye") and _pose.has_method("camera_look"):
@@ -4594,8 +4598,13 @@ func _frame_camera() -> void:
 			# Afasta pelo aspecto p/ manter cabeca/cintura no quadro.
 			var vp := _camera.get_viewport().get_visible_rect().size
 			var aspect := vp.aspect() if vp.y > 0.0 else 16.0 / 9.0
-			var pull := clampf(1.15 / maxf(aspect, 0.2), 1.0, 2.05)
+			# Camera nova de lado alto ja compoe em retrato (cabeca/
+			# peitos/cintura, ele cortado a esquerda, ref 5e): so um
+			# recuo curto no celular. O pull 2,05 antigo revelava o
+			# corpo inteiro diagonal com a perna dele no quadro.
+			var pull := clampf(0.72 / maxf(aspect, 0.2), 1.0, 1.28)
 			eye = look + (eye - look) * pull
+			_camera.fov = 45.0 if aspect < 1.0 else 50.0
 	elif _pose.has_method("camera_pos"):
 		# Cum: camera_pos/hips_pos estão em mundo do Blender (Z é a
 		# altura) — converte (x, y, z) Blender -> (x, z, y) Godot.
