@@ -168,6 +168,19 @@ const DEFAULT_EYE := Vector3(0.0, 1.0, 2.4)
 const DEFAULT_LOOK := Vector3(0.0, 1.0, 0.0)
 const DEFAULT_DIST := 2.4
 
+## GAP 1 (PLANO_GLM_BLOW_REFERENCIAS.md §GAP 1, 2026-12-16): composição
+## retrato/paisagem da `blow_grossa` no palco. Retrato espelha as
+## constantes GROSSA_CAMERA_EYE/LOOK de `hibana_blow_grossa.gd` (mesmos
+## valores; a mira do palco re-mira o par à parte). Paisagem: par
+## alternativo na MESMA linha de mira do retrato, recuo curto (1,06× a
+## distância do retrato) e alvo baixado para o peito — a referência
+## (d9988248) corta na cintura; o pull largo 1,28 antigo enquadrava o
+## corpo dele inteiro com faixa preta no topo e o rodapé descia à coxa.
+const GROSSA_CAMERA_EYE := Vector3(-0.24, 1.05, -0.98)
+const GROSSA_CAMERA_LOOK := Vector3(0.42, 0.85, -0.45)
+const GROSSA_CAMERA_LOOK_LAND := Vector3(0.42, 0.72, -0.45)
+const GROSSA_CAMERA_EYE_LAND := Vector3(-0.28, 1.06, -1.01)
+
 ## N2 — olhar para trás (V15): o giro de ~180° é impossível por torção,
 ## então o botão "Olhar" muda a visão para um close frontal do rosto nas
 ## poses traseiras (face "back" explícita: ass, ride, boner). O close
@@ -3043,8 +3056,13 @@ func _add_blow_bed() -> void:
 	var bed := Node3D.new()
 	bed.name = "BlowBed"
 	add_child(bed)
+	# GAP 1 (PLANO_GLM_BLOW_REFERENCIAS §GAP 1): a referência corta na
+	# cintura — na `blow_grossa` a mesa lê recolhida/escura no rodapé
+	# (o enquadramento de paisagem novo desce mais que o de retrato).
+	# Só cor de material de palco; nem corpos nem engajamento.
+	var grossa := _pose_id == "blow_grossa"
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.27, 0.25, 0.24)
+	mat.albedo_color = Color(0.16, 0.15, 0.14) if grossa else Color(0.27, 0.25, 0.24)
 	mat.roughness = 0.9
 	var top := MeshInstance3D.new()
 	var box := BoxMesh.new()
@@ -3058,7 +3076,8 @@ func _add_blow_bed() -> void:
 	sbox.size = Vector3(0.54, 0.05, 0.58)
 	sheet.mesh = sbox
 	var smat := StandardMaterial3D.new()
-	smat.albedo_color = Color(0.30, 0.28, 0.26) # neutro escuro: roxo lia mesa no rodapé
+	# neutro escuro: roxo lia mesa no rodapé; na grossa, mais escuro ainda
+	smat.albedo_color = Color(0.18, 0.17, 0.16) if grossa else Color(0.30, 0.28, 0.26)
 	smat.roughness = 0.95
 	sheet.material_override = smat
 	sheet.position = Vector3(0.05, 0.385, -1.20)
@@ -4604,24 +4623,29 @@ func _frame_camera() -> void:
 		eye = _pose.camera_eye()
 		look = _pose.camera_look()
 		if _pose_id == "blow_grossa":
-			# Retrato (celular): a camera fixa de paisagem virava close
-			# gigante com a cabeca cortada (teste do Lucas no aparelho).
-			# Afasta pelo aspecto p/ manter cabeca/cintura no quadro.
+			# GAP 1 (PLANO_GLM_BLOW_REFERENCIAS §GAP 1): composição
+			# retrato e paisagem com as constantes do palco (acima),
+			# escolhidas pelo aspecto da janela.
 			var vp := _camera.get_viewport().get_visible_rect().size
 			var aspect := vp.aspect() if vp.y > 0.0 else 16.0 / 9.0
-			# Camera nova de lado alto ja compoe em retrato (cabeca/
-			# peitos/cintura, ele cortado a esquerda, ref 5e): so um
-			# recuo curto no celular. O pull 2,05 antigo revelava o
-			# corpo inteiro diagonal com a perna dele no quadro.
-			var pull := clampf(0.72 / maxf(aspect, 0.2), 1.0, 1.28)
-			if aspect < 1.0:
-				# Retrato 958b102: terco superior vazio, patch na
-				# borda inferior. Mira baixa + recuo menor: cabeca
-				# perto do topo, cintura corta o quadro (ref 5e).
+			if aspect >= 1.0:
+				# Paisagem: par alternativo na mesma linha de mira, recuo
+				# curto e alvo no peito — cintura corta o rodapé, sem a
+				# faixa preta do pull largo nem o corpo dele inteiro.
+				eye = GROSSA_CAMERA_EYE_LAND
+				look = GROSSA_CAMERA_LOOK_LAND
+				_camera.fov = 50.0
+			else:
+				# Retrato (celular): a camera fixa de paisagem virava close
+				# gigante com a cabeca cortada (teste do Lucas no aparelho).
+				# Recuo curto na linha do retrato: cabeca perto do topo,
+				# cintura corta o quadro (ref 5e). O pull 2,05 antigo
+				# revelava o corpo inteiro diagonal com a perna dele no
+				# quadro.
 				look.y -= 0.13
-				pull = clampf(0.58 / maxf(aspect, 0.2), 1.0, 1.04)
-			eye = look + (eye - look) * pull
-			_camera.fov = 45.0 if aspect < 1.0 else 50.0
+				var pull := clampf(0.58 / maxf(aspect, 0.2), 1.0, 1.04)
+				eye = look + (GROSSA_CAMERA_EYE - look) * pull
+				_camera.fov = 45.0
 	elif _pose.has_method("camera_pos"):
 		# Cum: camera_pos/hips_pos estão em mundo do Blender (Z é a
 		# altura) — converte (x, y, z) Blender -> (x, z, y) Godot.
