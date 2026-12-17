@@ -91,7 +91,9 @@ func sample(t: float) -> Dictionary:
 	for seg in ["01", "02", "03"]:
 		var tcurl: float = {"01": 0.78, "02": 0.90, "03": 0.72}[seg]
 		for sfx in [".L", ".R"]:
-			out["DEF-thumb.%s%s" % [seg, sfx]] = {"rot": Vector3(tcurl * amt, 0.0, 0.0), "pos": Vector3.ZERO}
+			var tsgn := 1.0 if sfx == ".L" else -1.0
+			var opp := 0.18 if seg == "01" else 0.06
+			out["DEF-thumb.%s%s" % [seg, sfx]] = {"rot": Vector3(tcurl * amt, opp * tsgn * amt, -0.15 * tsgn * amt), "pos": Vector3.ZERO}
 	return out
 
 func bone_names() -> Array:
