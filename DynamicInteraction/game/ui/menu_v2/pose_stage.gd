@@ -3991,7 +3991,7 @@ func _seat_opening_hands() -> void:
 		# medial/frente/baixo: palma e dedos pousam na coroa externa.
 		# Loop 9c4c4fc: alvo mais medial/alto/frente agrupou as pontas
 		# (x212-220 -> ~200mm) sobre a coroa, menos aranha.
-		var target := Vector3(sx * (0.130 + 0.010 * amt), 0.962 - 0.004 * amt, -0.088 - 0.006 * amt)
+		var target := Vector3(sx * (0.124 + 0.008 * amt), 0.948 - 0.004 * amt, -0.082 - 0.006 * amt)
 		for _step in 8:
 			_aim_bone_skel(_skeleton, "DEF-upper_arm." + side, "DEF-forearm." + side, target, 0.55)
 			_aim_bone_skel(_skeleton, "DEF-forearm." + side, "DEF-hand." + side, target, 0.7)
@@ -5373,11 +5373,11 @@ func _override_skin_hair_albedo() -> void:
 				textured = true
 				n_skin += 1
 			elif nm == "skin.patch.interior" and _pose_id == "opening":
-				scale = Vector3(1.80, 1.64, 1.68) # interior rosa, nao vermelho saturado (ref 81)
+				scale = Vector3(2.04, 1.88, 1.92) # interior rosa, nao vermelho saturado (ref 81)
 			elif nm == "canal.vaginal" and _pose_id == "opening":
 				scale = Vector3(1.42, 1.28, 1.34) # entrada escura, nao dente palido
 			elif nm == "patch.mesh.anatomica" and _pose_id == "opening":
-				scale = Vector3(2.42, 2.08, 2.08) # patch palido/rosa ref b1/81, sem coracao vermelho
+				scale = Vector3(2.74, 2.36, 2.36) # patch palido/rosa ref b1/81, sem coracao vermelho
 			elif nm == "skin.nipple.005":
 				# V-VAL-26 aparência: ver NIPPLE_ALBEDO_SCALE.
 				scale = NIPPLE_ALBEDO_SCALE
