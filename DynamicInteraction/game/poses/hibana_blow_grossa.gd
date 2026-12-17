@@ -171,7 +171,7 @@ func sample(t: float) -> Dictionary:
 	# DEF): sem girar o ORG, o tronco gira e os peitos ficam de
 	# perfil (medido: DEF-breast imovel com TORSO_YAW). ORG .004+
 	# e colado no DEF pelo palco, entao o rosto nao gira junto.
-	_add(out, "ORG-spine.003", Vector3(STRAIGHTEN_PITCH, 0.69, 0.0), Vector3.ZERO)
+	_add(out, "ORG-spine.003", Vector3(STRAIGHTEN_PITCH, 0.72, 0.0), Vector3.ZERO) # peitos redondinhos virados p/ camera, forma H16 intacta
 	_add(out, "DEF-spine", Vector3.ZERO, Vector3(0.0, 0.04, -BODY_LOWER_M))
 	# Boca para a grossura: labios e queixo acompanham a abertura.
 	for bone in LIP_BOT_BONES:

@@ -1209,17 +1209,70 @@ func _apply_hair_front_fix() -> void:
 		mi.mesh = fixed
 	print("[PoseStage] hair front fix aplicado (%s): %d verts, %d sem delta" % [_pose_id, applied, missed])
 	if _is_blow_pose():
-		# Mechas frontais recolhidas: a lamina cobria boca/olho no ciclo
-		# inteiro e o selo nao lia em nenhuma camera (ref d9988248 tem
-		# rosto/boca expostos). Na blow_grossa so a frente recolhe: a
-		# cortina de tras fica (esconder tudo lia calota careca rosa).
+		# Referencia d9988248 (Lucas 2026-12-16): cabelo preto com
+		# franjinha e mechas laterais emoldurando o rosto. Na
+		# blow_grossa a hair_front_004 volta visivel e moldada
+		# (_shape_blow_hair_front): franja desce no centro e a massa
+		# lateral inferior recolhe p/ tras/baixo virando ponta, sem
+		# cobrir olho/boca. A 005 continua recolhida (lamina sobre a
+		# bochecha) e a cortina de tras fica. Na blow herdada, o
+		# recolhimento antigo fica p/ comparacao.
 		for node in _model.find_children("*", "MeshInstance3D", true, false):
 			var nm := String(node.name)
-			if (_pose_id == "blow" and (nm.contains("hair_front_004") or nm.contains("hair_back"))) \
-					or (_pose_id == "blow_grossa" and (nm.contains("hair_front_004") or nm.contains("hair_front_005"))):
-				# grossa: mecha lateral cobria bochecha/boca;
-				# recolhe, franja e cortina de tras enquadram.
+			if _pose_id == "blow" and (nm.contains("hair_front_004") or nm.contains("hair_back")):
 				(node as MeshInstance3D).visible = false
+			elif _pose_id == "blow_grossa" and nm.contains("hair_front_005"):
+				(node as MeshInstance3D).visible = false
+			elif _pose_id == "blow_grossa" and nm.contains("hair_front_004"):
+				(node as MeshInstance3D).visible = true
+				_shape_blow_hair_front(node as MeshInstance3D)
+
+
+## Molde da franja/mechas da blow_grossa sobre a hair_front_004 ja
+## corrigida (espaco de repouso do GLB: x lateral, y altura, z frente).
+## Variantes renderizadas e lidas (scratch/cabelo-preto-franjinha):
+## franja procedural lia viseira retangular e foi rejeitada; a 004
+## crua lia arco alto + massa em laco na mandibula. Aqui o centro da
+## franja desce 30 mm e avanca 6 mm (franjinha sobre a testa, sem
+## tocar olho) e a massa lateral baixa (|x| > 70 mm, y < 1,60 m)
+## recolhe p/ x +-70 mm, desce 60 mm e recua 90 mm no pico do peso:
+## o laco vira mecha lateral em ponta junto a mandibula/ombro, como
+## na referencia. So esta pose; base/H16 e as outras poses intactas.
+func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
+	var src := mi.mesh as ArrayMesh
+	if src == null:
+		return
+	var fixed := ArrayMesh.new()
+	for b in src.get_blend_shape_count():
+		fixed.add_blend_shape(src.get_blend_shape_name(b))
+	for s in src.get_surface_count():
+		var arrays: Array = src.surface_get_arrays(s)
+		if arrays.is_empty():
+			continue
+		var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		for i in verts.size():
+			var v := verts[i]
+			var ax := absf(v.x)
+			if v.y > 1.58 and v.y < 1.76 and ax < 0.095:
+				var f := (1.0 - ax / 0.095) * smoothstep(1.58, 1.66, v.y) \
+						* (1.0 - smoothstep(1.70, 1.76, v.y))
+				v.y -= 0.030 * f
+				v.z += 0.006 * f
+			if v.y < 1.60 and ax > 0.070:
+				var f2 := clampf((1.60 - v.y) / 0.20, 0.0, 1.0) \
+						* smoothstep(0.070, 0.115, ax)
+				v.x = lerpf(v.x, signf(v.x) * 0.070, 0.75 * f2)
+				v.y -= 0.060 * f2
+				v.z -= 0.090 * f2
+			verts[i] = v
+		arrays[Mesh.ARRAY_VERTEX] = verts
+		fixed.add_surface_from_arrays(src.surface_get_primitive_type(s), arrays, src.surface_get_blend_shape_arrays(s))
+		var ns := fixed.get_surface_count() - 1
+		fixed.surface_set_material(ns, src.surface_get_material(s))
+		var snm := src.surface_get_name(s)
+		if snm != "":
+			fixed.surface_set_name(ns, snm)
+	mi.mesh = fixed
 
 
 ## Peito centro/underbust (F1e): corretivo por pose em espaco de repouso
@@ -5070,6 +5123,20 @@ func _override_skin_hair_albedo() -> void:
 			if scale == Vector3.ZERO:
 				continue
 			var dup := mat.duplicate() as StandardMaterial3D
+			if _pose_id == "blow_grossa" and (nm == "hair.sam.007" or nm == "hair.sam.009"):
+				# Cabelo preto da referencia d9988248 (Lucas
+				# 2026-12-16), so nesta pose: preto azulado com
+				# brilho, nao preto chapado. Pega franja, mechas,
+				# cortina e o couro cabeludo (head_002 superficie
+				# hair.sam.007 — sem ele ficava faixa lilas no topo,
+				# medido nas variantes). A 009 e a camada sombra.
+				dup.albedo_color = Color(0.035, 0.030, 0.052) if nm == "hair.sam.009" \
+						else Color(0.016, 0.015, 0.026)
+				dup.roughness = 0.55 if nm == "hair.sam.009" else 0.40
+				dup.metallic_specular = 0.55 if nm == "hair.sam.009" else 0.74
+				dup.cull_mode = BaseMaterial3D.CULL_DISABLED
+				mi.set_surface_override_material(s, dup)
+				continue
 			if nm == "skin.001":
 				# COLOR_0 mescla cor nadega/costas/lados (2026-12-16); sem
 				# isto o importador ignora a cor por vertice da pele.
