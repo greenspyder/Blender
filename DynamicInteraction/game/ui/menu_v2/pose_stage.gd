@@ -4082,9 +4082,9 @@ func _seat_opening_hands() -> void:
 		# baixo-tras e passam ~130 mm atras da superficie. Gira DEF-hand
 		# (punho parado, palma fora) para o f_middle.01 mirar um ponto na
 		# banda, medial e a frente da coroa: dedos envolvem a banda.
-		var wrap := Vector3(sx * 0.095, target.y - 0.055, target.z + 0.030)
-		for _step2 in 4:
-			_aim_bone_skel(_skeleton, "DEF-hand." + side, "DEF-f_middle.01." + side, wrap, 0.6)
+		var wrap := Vector3(sx * 0.078, target.y - 0.060, target.z + 0.042)
+		for _step2 in 5:
+			_aim_bone_skel(_skeleton, "DEF-hand." + side, "DEF-f_middle.01." + side, wrap, 0.7)
 	_skeleton.force_update_all_bone_transforms()
 
 
