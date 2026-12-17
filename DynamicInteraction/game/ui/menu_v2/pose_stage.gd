@@ -1968,13 +1968,17 @@ func _blow_shaft_bins(piece: PackedVector3Array, fr: Dictionary, along_c := 0.0)
 ## _apply_inserted_bend); fora/saindo volta reta e dura.
 func _garganta_drop(s_m: float) -> float:
 	if s_m <= 0.060:
-		var ang := deg_to_rad(12.0) * smoothstep(0.025, 0.060, s_m)
+		var ang := deg_to_rad(6.0) * smoothstep(0.025, 0.060, s_m)
 		return 0.065 * sin(ang)
-	return 0.0135 + 0.045 * smoothstep(0.060, 0.180, s_m)
+	return 0.0068 + 0.045 * smoothstep(0.060, 0.180, s_m) # continuo c/ sin(6deg)*0,065
 
 
+# Dobra 6deg (loop7 d887d09): 12deg jogava a ponta sob a mandibula
+# (massa marrom separada pelo queixo na funda); 6deg mantem a curva
+# da garganta e a haste some dentro da boca. 3/0deg expunham a
+# lingua da malha como lamina rosa (pinagem removida abaixo).
 func _garganta_bend_deg(depth_m: float) -> float:
-	return 12.0 * smoothstep(0.025, 0.060, depth_m)
+	return 6.0 * smoothstep(0.025, 0.060, depth_m)
 
 
 func _blow_pin_ring() -> void:
@@ -2304,7 +2308,10 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 	for vi in n:
 		var world := _blow_skin_one(src[vi], bones, weights, per, vi, xf)
 		worlds[vi] = world
-		if world.distance_to(lip_c) > 0.11:
+		# Lingua da malha nao pina: pinada no raio da haste (~65 mm)
+		# ela saia sob o queixo como lamina rosa; a ponta geometrica
+		# sob a haste ja le na rasa (loop6).
+		if mat_name == "tongue" or world.distance_to(lip_c) > 0.11:
 			continue
 		var rel: Vector3 = world - origin
 		var along := rel.dot(axis)
