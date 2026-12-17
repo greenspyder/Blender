@@ -53,8 +53,8 @@ const OPEN_PULL := {
 	"DEF-upper_arm.R": Vector3(0.0, -0.20, -0.06),
 	"DEF-forearm.L": Vector3(-0.05, 0.18, 0.06),
 	"DEF-forearm.R": Vector3(-0.05, -0.18, -0.06),
-	"DEF-hand.L": Vector3(0.05, 0.0, 0.04),
-	"DEF-hand.R": Vector3(0.05, 0.0, -0.04),
+	"DEF-hand.L": Vector3(0.40, 0.0, 0.30),
+	"DEF-hand.R": Vector3(0.40, 0.0, -0.30),
 	"DEF-spine": Vector3(0.08, 0.0, 0.0),
 }
 
@@ -80,10 +80,12 @@ func sample(t: float) -> Dictionary:
 	# Aducao (loop 5cddde0): dedos liam espalhados em garra (ponta
 	# do mindinho 36mm fora da do indicador na fechada). Fecha o
 	# leque p/ o medio ao agarrar; sinal espelhado por lado.
-	var adduct := {"f_index": -0.30, "f_middle": 0.0, "f_ring": 0.18, "f_pinky": 0.38}
+	# Loop 9c4c4fc: aducao maior + curl menor + giro da mao = palma
+	# contra a banda, dedos agrupados descendo (menos garra).
+	var adduct := {"f_index": -0.45, "f_middle": 0.0, "f_ring": 0.28, "f_pinky": 0.55}
 	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
 		for seg in ["01", "02", "03"]:
-			var curl: float = {"01": 1.05, "02": 1.28, "03": 0.95}[seg]
+			var curl: float = {"01": 0.80, "02": 1.00, "03": 0.75}[seg]
 			for sfx in [".L", ".R"]:
 				var zz: float = adduct[finger] * a if seg == "01" else 0.0
 				if sfx == ".R":
