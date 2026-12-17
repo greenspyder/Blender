@@ -536,6 +536,8 @@ var _blush: Array = []
 var _clavicle: Array = [] ## marca bochecha sugando (Lucas 2026-12-17) ## blush translucido nas bochechas (ref d9988248)
 var _patch_lineart: Node3D = null ## lineart/entrada vagina+anus (Lucas 2026-12-17)
 var _patch_slit: MeshInstance3D = null
+var _patch_lips: Array = [] ## [no, x_base] labios externos/internos que abrem
+var _patch_interior: MeshInstance3D = null
 var _opening_amt := 0.0
 var _male_finger_base := {} ## rot base dos dedos dele (curl do palco)
 ## Deslocamento do male_track (amazon/boner) neste frame: sem somar
@@ -2994,54 +2996,136 @@ func _collect_opening_meshes() -> void:
 	print("[PoseStage] opening morph: %d malhas" % _opening_meshes.size())
 
 
-## Lineart + entrada da vagina/anus (Lucas 2026-12-17): o patch da
-## malha fica ocluido pelas maos/pele e nao le entrada; geometria
-## procedural ancorada entre as bandas (como o anel labial):
-## contorno escuro dos labios, labios rosa em relevo, fenda/interior
-## escuros recuados e anel do anus. Abre com o morph opening.
-func _patch_ribbon(rx: float, ry: float, width: float, col: Color) -> MeshInstance3D:
-	var verts := PackedVector3Array(); var normals := PackedVector3Array(); var colors := PackedColorArray(); var idx := PackedInt32Array()
-	var seg := 72
-	for i in seg + 1:
-		var a := TAU * float(i) / float(seg)
-		var taper := 0.58 + 0.42 * (0.5 - 0.5 * sin(a)) # gota: topo estreito no sulco, base larga (ref b1/81, nao oval)
-		var c := Vector3(cos(a) * rx * taper, sin(a) * ry, 0.0)
-		var tang := Vector3(-sin(a) * rx, cos(a) * ry, 0.0).normalized()
-		var nrm := Vector3(tang.y, -tang.x, 0.0)
-		verts.append(c - nrm * width * 0.5); verts.append(c + nrm * width * 0.5)
-		normals.append(Vector3(0, 0, -1)); normals.append(Vector3(0, 0, -1))
-		colors.append(col); colors.append(col)
-	for i in seg:
-		var a0 := i * 2
-		idx.append_array([a0, a0 + 1, a0 + 2, a0 + 1, a0 + 3, a0 + 2])
+## Desenho do zero (Lucas 2026-12-17, refs b1/81): nada de badge
+## oval. Labios externos = montes em gota tom de pele afilando nas
+## pontas; internos = fitas rosas ao longo da fenda; interior
+## recuado escuro atras; lineart em arcos quebrados na borda externa
+## (nao oval fechado); anus = anel pequeno separado acima, com
+## interior e crescente de lineart. Abre com o morph opening:
+## labios separam, interior e fenda alargam.
+func _patch_mat(col: Color, rough: float = 0.6) -> StandardMaterial3D:
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = col; mat.cull_mode = BaseMaterial3D.CULL_DISABLED; mat.roughness = rough
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED # tom exato da ref, luz do palco lavava p/ branco
+	return mat
+
+func _patch_mesh(verts: PackedVector3Array, idx: PackedInt32Array, col: Color) -> MeshInstance3D:
+	var normals := PackedVector3Array()
+	for i in verts.size():
+		normals.append(Vector3(0, 0, -1))
 	var arr: Array = []; arr.resize(Mesh.ARRAY_MAX)
-	arr[Mesh.ARRAY_VERTEX] = verts; arr[Mesh.ARRAY_NORMAL] = normals; arr[Mesh.ARRAY_COLOR] = colors; arr[Mesh.ARRAY_INDEX] = idx
+	arr[Mesh.ARRAY_VERTEX] = verts; arr[Mesh.ARRAY_NORMAL] = normals; arr[Mesh.ARRAY_INDEX] = idx
 	var mesh := ArrayMesh.new(); mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
 	var mi := MeshInstance3D.new(); mi.mesh = mesh
-	var mat := StandardMaterial3D.new(); mat.vertex_color_use_as_albedo = true; mat.cull_mode = BaseMaterial3D.CULL_DISABLED; mat.roughness = 0.65
-	mi.material_override = mat; mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.material_override = _patch_mat(col)
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return mi
 
-func _patch_disc(rx: float, ry: float, col: Color) -> MeshInstance3D:
-	var mi := MeshInstance3D.new(); var sph := SphereMesh.new()
-	sph.radius = 1.0; sph.height = 2.0; sph.radial_segments = 32; sph.rings = 16
-	mi.mesh = sph; mi.scale = Vector3(rx, ry, 0.006)
-	var mat := StandardMaterial3D.new(); mat.albedo_color = col; mat.cull_mode = BaseMaterial3D.CULL_DISABLED; mat.roughness = 0.55
-	mi.material_override = mat; mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	return mi
+## Monte em gota: grade parametrica v=-1..1 (vertical), u=-1..1.
+## Largura afila nas pontas (topo mais estreito que a base, ref b1);
+## relevo em z com pico deslocado para fora do centro.
+func _patch_mound(sx: float, half_w: float, half_h: float, bulge: float, col: Color) -> MeshInstance3D:
+	var verts := PackedVector3Array(); var idx := PackedInt32Array()
+	var nv := 25; var nu := 13
+	for j in nv:
+		var v := -1.0 + 2.0 * float(j) / float(nv - 1)
+		var prof := pow(maxf(0.0, 1.0 - v * v), 0.62) * (1.0 - 0.30 * maxf(0.0, v))
+		for i in nu:
+			var u := -1.0 + 2.0 * float(i) / float(nu - 1)
+			var x := sx * half_w * prof * (0.5 + 0.5 * u)
+			var z := -bulge * prof * (1.0 - u * u) * (0.75 + 0.25 * sx * u)
+			verts.append(Vector3(x, v * half_h, z))
+	for j in nv - 1:
+		for i in nu - 1:
+			var a0 := j * nu + i
+			idx.append_array([a0, a0 + 1, a0 + nu, a0 + 1, a0 + nu + 1, a0 + nu])
+	return _patch_mesh(verts, idx, col)
+
+## Fita ao longo de uma curva 2D (pontos xy), largura constante, z fixo.
+func _patch_curve(points: Array, width: float, z: float, col: Color) -> MeshInstance3D:
+	var verts := PackedVector3Array(); var idx := PackedInt32Array()
+	for k in points.size():
+		var p: Vector2 = points[k]
+		var q: Vector2 = points[mini(k + 1, points.size() - 1)]
+		var r: Vector2 = points[maxi(k - 1, 0)]
+		var tang := (q - r).normalized()
+		var nrm := Vector2(tang.y, -tang.x)
+		verts.append(Vector3(p.x - nrm.x * width * 0.5, p.y - nrm.y * width * 0.5, z))
+		verts.append(Vector3(p.x + nrm.x * width * 0.5, p.y + nrm.y * width * 0.5, z))
+	for k in points.size() - 1:
+		var a0 := k * 2
+		idx.append_array([a0, a0 + 1, a0 + 2, a0 + 1, a0 + 3, a0 + 2])
+	return _patch_mesh(verts, idx, col)
+
+## Arco de elipse (lineart quebrado / anel do anus).
+func _patch_arc(cx: float, cy: float, rx: float, ry: float, a0: float, a1: float, width: float, z: float, col: Color) -> MeshInstance3D:
+	var points: Array = []
+	var seg := 40
+	for i in seg + 1:
+		var a := a0 + (a1 - a0) * float(i) / float(seg)
+		points.append(Vector2(cx + cos(a) * rx, cy + sin(a) * ry))
+	return _patch_curve(points, width, z, col)
+
+## Disco em gota recuado (interior): leque com perfil afilado no topo.
+func _patch_teardrop(rx: float, ry: float, col: Color) -> MeshInstance3D:
+	var verts := PackedVector3Array(); var idx := PackedInt32Array()
+	verts.append(Vector3(0, 0, 0))
+	var seg := 48
+	for i in seg + 1:
+		var a := TAU * float(i) / float(seg)
+		var taper := 0.55 + 0.45 * (0.5 - 0.5 * sin(a))
+		verts.append(Vector3(cos(a) * rx * taper, sin(a) * ry, 0.0))
+	for i in seg:
+		idx.append_array([0, i + 2, i + 1])
+	return _patch_mesh(verts, idx, col)
 
 func _update_patch_lineart() -> void:
 	if _skeleton == null:
 		return
 	if _patch_lineart == null:
 		_patch_lineart = Node3D.new(); _patch_lineart.name = "PatchLineartEntrada"; add_child(_patch_lineart)
-		var line := Color(0.55, 0.34, 0.34); var deep := Color(0.62, 0.36, 0.38); var pink := Color(0.95, 0.76, 0.70) # tons de pele/rosa da ref, nao badge rosa
-		var interior := _patch_disc(0.011, 0.030, deep); interior.position = Vector3(0, 0, 0.014); _patch_lineart.add_child(interior)
+		var skin := Color(0.96, 0.79, 0.68) # labio externo: pele levemente rosada
+		var rose := Color(0.90, 0.58, 0.54) # labio interno
+		var deep := Color(0.63, 0.37, 0.39) # interior recuado
+		var line := Color(0.48, 0.28, 0.27) # lineart marrom-rosado da ref
+		# Interior recuado atras dos labios (profundidade da entrada).
+		_patch_interior = _patch_teardrop(0.0080, 0.022, deep)
+		_patch_interior.position = Vector3(0, -0.002, 0.010)
+		_patch_lineart.add_child(_patch_interior)
+		_patch_lips = []
 		for sx in [-1.0, 1.0]:
-			var lip := _patch_disc(0.0075, 0.033, pink); lip.position = Vector3(sx * 0.009, 0, 0.002); lip.rotation.y = -sx * 0.38; lip.scale.z = 0.016; _patch_lineart.add_child(lip)
-		var outline := _patch_ribbon(0.018, 0.037, 0.0011, line); outline.position.z = -0.008; _patch_lineart.add_child(outline)
-		_patch_slit = _patch_disc(0.0016, 0.028, line); _patch_slit.position.z = -0.002; _patch_lineart.add_child(_patch_slit)
-		var anus_in := _patch_disc(0.0035, 0.005, deep); anus_in.position = Vector3(0, 0.040, 0.004); _patch_lineart.add_child(anus_in)
+			# Labio externo em gota, relevo para tras (z negativo = fora).
+			var outer := _patch_mound(sx, 0.0145, 0.031, 0.0075, skin)
+			outer.position = Vector3(sx * 0.0015, 0, -0.001)
+			_patch_lineart.add_child(outer)
+			_patch_lips.append([outer, sx * 0.0015, sx])
+			# Labio interno: fita rosa acompanhando a fenda.
+			var pts: Array = []
+			for k in 21:
+				var v := -1.0 + 2.0 * float(k) / 20.0
+				var prof := pow(maxf(0.0, 1.0 - v * v), 0.7)
+				pts.append(Vector2(sx * (0.0018 + 0.0022 * prof), v * 0.026))
+			var inner := _patch_curve(pts, 0.0026, -0.0045, rose)
+			_patch_lineart.add_child(inner)
+			_patch_lips.append([inner, 0.0, sx])
+			# Lineart: arco quebrado na borda externa do labio.
+			var a_from := -1.15 if sx > 0.0 else PI - 1.95
+			var a_to := 1.95 if sx > 0.0 else PI + 1.15
+			var arc := _patch_arc(sx * 0.0015, 0, 0.0155, 0.0325, a_from, a_to, 0.0009, -0.0035, line)
+			_patch_lineart.add_child(arc)
+			_patch_lips.append([arc, 0.0, sx])
+		# Fenda central (lineart fina, alarga abrindo).
+		_patch_slit = _patch_teardrop(0.0008, 0.020, line)
+		_patch_slit.position = Vector3(0, -0.002, -0.003)
+		_patch_lineart.add_child(_patch_slit)
+		# Anus do zero: anel pequeno separado acima da entrada,
+		# interior escuro + crescente de lineart embaixo (ref b1).
+		var anus_y := 0.047
+		var anus_in := _patch_teardrop(0.0036, 0.0022, deep)
+		anus_in.position = Vector3(0, anus_y, 0.002)
+		_patch_lineart.add_child(anus_in)
+		var anus_ring := _patch_arc(0, anus_y, 0.0068, 0.0039, 0.0, TAU, 0.0010, -0.002, line)
+		_patch_lineart.add_child(anus_ring)
 	_patch_lineart.visible = (not _clothes_on) or _pose_id == "opening"
 	if not _patch_lineart.visible:
 		return
@@ -3062,10 +3146,16 @@ func _update_patch_lineart() -> void:
 	var tilt := 0.15 # leve acompanhamento da pelve sem embutir a entrada (0,38 escondia)
 	var upt := (upv * cos(tilt) + post * sin(tilt)).normalized()
 	var postt := (post * cos(tilt) - upv * sin(tilt)).normalized()
-	var basis := Basis(lateral, upt, -postt).orthonormalized().scaled(Vector3(sc * (1.0 + 0.45 * _opening_amt), sc, sc))
+	var basis := Basis(lateral, upt, -postt).orthonormalized().scaled(Vector3(sc, sc, sc))
 	_patch_lineart.global_transform = Transform3D(basis, mid - upv * oy + post * oz)
+	# Abrir: labios separam lateralmente, interior/fenda alargam.
+	for entry in _patch_lips:
+		var node := entry[0] as Node3D
+		node.position.x = float(entry[1]) + float(entry[2]) * 0.0035 * _opening_amt
+	if _patch_interior != null:
+		_patch_interior.scale.x = 1.0 + 0.45 * _opening_amt
 	if _patch_slit != null:
-		_patch_slit.scale.x = 0.0016 * (1.0 + 2.2 * _opening_amt)
+		_patch_slit.scale.x = 1.0 + 1.4 * _opening_amt
 
 func _apply_opening_amount(t: float) -> void:
 	if _opening_meshes.is_empty():
