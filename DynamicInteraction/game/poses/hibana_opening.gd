@@ -28,7 +28,7 @@ const FRAMING := {"zoom": 1.0, "height": -0.05, "face": "back", "pose": "rear"}
 ## Deltas locais (pos-multiplicam a BASE_POSE): tilt da pelve/tronco,
 ## pernas afastadas, bracos p/ tras, maos nas bandas.
 const OFF_QUATS := {
-	"DEF-spine": Quaternion(0.190809, 0.0, 0.0, 0.981627), # tilt pelve 22deg apresenta patch (ref 81)
+	"DEF-spine": Quaternion(0.17, 0.0, 0.0, 0.98545), # tilt pelve 22deg apresenta patch (ref 81)
 	"DEF-spine.001": Quaternion(-0.069943, -1.3e-05, -1e-06, 0.997551),
 	"DEF-spine.002": Quaternion(-0.069943, -5.2e-05, 0.0, 0.997551),
 	"DEF-spine.003": Quaternion(-0.059964, -3.4e-05, -0.0, 0.998201),
@@ -55,7 +55,7 @@ const OPEN_PULL := {
 	"DEF-forearm.R": Vector3(-0.05, -0.18, -0.06),
 	"DEF-hand.L": Vector3(0.25, 0.0, 0.04),
 	"DEF-hand.R": Vector3(0.25, 0.0, -0.04),
-	"DEF-spine": Vector3(0.08, 0.0, 0.0),
+	"DEF-spine": Vector3(0.06, 0.0, 0.0),
 }
 
 func _smooth(a: float, b: float, x: float) -> float:
@@ -78,6 +78,8 @@ func sample(t: float) -> Dictionary:
 	for sfx in [".L", ".R"]:
 		out["DEF-ass" + sfx] = {"rot": Vector3.ZERO, "pos": Vector3.ZERO, "scale": Vector3(0.90, 0.84, 0.86)}
 		out["DEF-thigh" + sfx] = {"rot": Vector3.ZERO, "pos": Vector3.ZERO, "scale": Vector3(1.10, 1.0, 1.10)}
+	for bn in ["DEF-spine.001", "DEF-spine.002"]:
+		out[bn] = {"rot": Vector3.ZERO, "pos": Vector3.ZERO, "scale": Vector3(1.10, 1.0, 1.10)}
 	# Dedos fecham sobre a banda ao abrir (agarre, nao palma pousada).
 	# Mesmo sinal do curl da base_pose (-0,45/-0,62/-0,45): o sinal
 	# positivo antigo cancelava a base e os dedos liam retos/planos
