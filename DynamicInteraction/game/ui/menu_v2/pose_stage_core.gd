@@ -1295,7 +1295,13 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 		for i in verts.size():
 			var v := verts[i]
 			var ax := absf(v.x)
-			if v.y > 1.62 and ax < 0.115 and v.z > 0.04:
+			if true:
+				# olhos10: fonte hair_front_004 lia capacete+lamina diagonal
+				# sobre mandibula (sonda sem ela: rosto limpo, orelha visivel).
+				# Colapsa a fonte atras da cabeca; franja/mechas desenhadas
+				# skinned abaixo fazem o cabelo da ref (bob + franja reta).
+				v = Vector3(signf(v.x) * 0.07, 1.74, -0.18)
+			elif v.y > 1.62 and ax < 0.115 and v.z > 0.04:
 				# plato reto: a folha inteira desce (borda incluida,
 				# sem queda no topo que segurava o arco alto).
 				# Baixar so a faixa da borda expos a testa (variante
@@ -1353,22 +1359,22 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 		var verts := PackedVector3Array(); var idx := PackedInt32Array()
 		var bones := PackedInt32Array(); var weights := PackedFloat32Array()
 		var normals := PackedVector3Array(); var colors := PackedColorArray()
-		var rows := 6
+		var rows := 12
 		var cols := 33
 		for row in rows:
 			var t := float(row) / float(rows - 1)
 			for k in cols:
 				var u := -1.0 + 2.0 * float(k) / float(cols - 1)
 				var au := absf(u)
-				var x := u * 0.084 * (1.0 - 0.10 * t)
-				var bottom := 1.680 - 0.008 * pow(au, 3.0) \
-						+ 0.0050 * (0.5 - 0.5 * cos(u * PI * 9.0))
-				var y := bottom + (0.030 - 0.015 * au * au) * t
-				var z := 0.172 - 0.028 * au * au - 0.008 * t \
+				var x := u * 0.124 * (1.0 - 0.04 * t)
+				var bottom := 1.674 - 0.022 * pow(au, 3.0) \
+						+ 0.0015 * (0.5 - 0.5 * cos(u * PI * 9.0))
+				var y := bottom + (0.138 - 0.030 * au * au) * t
+				var z := 0.184 - 0.038 * au * au - 0.062 * t * t \
 						+ 0.003 * sin(t * PI) + 0.0015 * sin(u * PI * 9.0) * (1.0 - t)
 				verts.append(Vector3(x, y, z))
 				normals.append(Vector3(u * 0.55, 0.55, 1.0).normalized())
-				colors.append(Color(1.0, 1.0, 1.0, (0.82 + 0.18 * t) * (1.0 - 0.30 * pow(au, 4.0))))
+				colors.append(Color(1.0, 1.0, 1.0, (1.0 - 0.70 * smoothstep(0.93, 1.0, t)) * (1.0 - 0.20 * pow(au, 4.0))))
 				bones.append_array([head_bind, 0, 0, 0]); weights.append_array([1.0, 0.0, 0.0, 0.0])
 		for row in rows - 1:
 			for k in cols - 1:
@@ -1382,6 +1388,36 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 		var ns := fixed.get_surface_count() - 1
 		fixed.surface_set_material(ns, src.surface_get_material(0))
 		fixed.surface_set_name(ns, "franja_curva_olhos8")
+		# olhos10: mechas laterais do bob (ref) em fitas skinned
+		# afunilando ate a mandibula, emoldurando sem lamina diagonal.
+		for sx in [-1.0, 1.0]:
+			var lv := PackedVector3Array(); var li := PackedInt32Array()
+			var lb := PackedInt32Array(); var lw := PackedFloat32Array()
+			var ln := PackedVector3Array(); var lc := PackedColorArray()
+			var lrows := 10; var lcols := 5
+			for lrow in lrows:
+				var lt := float(lrow) / float(lrows - 1)
+				var cy := 1.720 - 0.190 * lt
+				var cx: float = sx * (0.092 - 0.004 * lt)
+				var cz := 0.088 - 0.038 * lt + 0.012 * sin(lt * PI)
+				var halfw := 0.020 * (1.0 - 0.75 * lt * lt)
+				for lk in lcols:
+					var u := -1.0 + 2.0 * float(lk) / float(lcols - 1)
+					lv.append(Vector3(cx + u * halfw, cy + 0.010 * u * sx, cz + 0.010 * (1.0 - u * u)))
+					ln.append(Vector3(sx * 0.6, 0.2, 1.0).normalized())
+					lc.append(Color(1.0, 1.0, 1.0, 1.0 - 0.55 * smoothstep(0.75, 1.0, lt)))
+					lb.append_array([head_bind, 0, 0, 0]); lw.append_array([1.0, 0.0, 0.0, 0.0])
+			for lrow in lrows - 1:
+				for lk in lcols - 1:
+					var la := lrow * lcols + lk
+					li.append_array([la, la + 1, la + lcols, la + 1, la + lcols + 1, la + lcols])
+			var larr: Array = []; larr.resize(Mesh.ARRAY_MAX)
+			larr[Mesh.ARRAY_VERTEX] = lv; larr[Mesh.ARRAY_NORMAL] = ln; larr[Mesh.ARRAY_COLOR] = lc
+			larr[Mesh.ARRAY_BONES] = lb; larr[Mesh.ARRAY_WEIGHTS] = lw; larr[Mesh.ARRAY_INDEX] = li
+			fixed.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, larr)
+			var lns := fixed.get_surface_count() - 1
+			fixed.surface_set_material(lns, src.surface_get_material(0))
+			fixed.surface_set_name(lns, "mecha_lateral_olhos10")
 	mi.mesh = fixed
 
 
@@ -3479,8 +3515,8 @@ func _build_face_draw() -> void:
 	for sx in [-1, 1]:
 		# Olhos7: abertura estreita da referencia, nao elipse/disco.
 		var eye := Vector3(0.0, -0.007, 0.0040)
-		var rx := 0.0230
-		var up := 0.0080
+		var rx := 0.0210
+		var up := 0.0092
 		var low_h := 0.0050
 		var tilt := -float(sx) * 0.0025
 		# Base unica da orbita: cobre os recortes da malha com o tom
@@ -3498,8 +3534,8 @@ func _build_face_draw() -> void:
 		var lid_shadow := _outline_curve3d(shadow_pts, 0.0042, Color(0.93, 0.64, 0.59))
 		lid_shadow.name = "RostoSombraPalpebra"; add_child(lid_shadow)
 		_front_outline["face_lid_shadow_%d" % sx] = lid_shadow
-		var iris_c := Vector3(-0.0015, -0.0038, 0.0025)
-		var iris := _face_iris_clipped(iris_c, 0.0100, eye, rx, up, low_h, tilt, Color(0.30, 0.14, 0.08))
+		var iris_c := Vector3(-0.0015, -0.0028, 0.0025)
+		var iris := _face_iris_clipped(iris_c, 0.0112, eye, rx, up, low_h, tilt, Color(0.30, 0.14, 0.08))
 		iris.name = "RostoIris"; add_child(iris)
 		_front_outline["face_iris_%d" % sx] = iris
 		var iris_light := _face_iris_clipped(Vector3(iris_c.x, iris_c.y - 0.0015, 0.0022), 0.0072, eye, rx, up, low_h, tilt, Color(0.46, 0.23, 0.13))
@@ -3517,7 +3553,7 @@ func _build_face_draw() -> void:
 			var u := -1.0 + 2.0 * float(k) / 32.0
 			lash_pts.append(Vector3(u * rx, eye.y + tilt * u + up * (1.0 - u * u), 0.0015))
 			low_pts.append(Vector3(u * rx, eye.y + tilt * u - low_h * (1.0 - u * u), 0.0016))
-		var lash := _outline_curve3d(lash_pts, 0.0026, Color(0.05, 0.03, 0.04))
+		var lash := _outline_curve3d(lash_pts, 0.0033, Color(0.05, 0.03, 0.04))
 		lash.name = "RostoCilios"; add_child(lash)
 		_front_outline["face_lash_%d" % sx] = lash
 		var low := _outline_curve3d(low_pts, 0.0010, Color(0.42, 0.24, 0.24))
@@ -4844,8 +4880,8 @@ func _override_skin_hair_albedo() -> void:
 				# medido nas variantes). A 009 e a camada sombra.
 				dup.albedo_color = Color(0.035, 0.030, 0.052) if nm == "hair.sam.009" \
 						else Color(0.016, 0.015, 0.026)
-				dup.roughness = 0.60 if nm == "hair.sam.009" else 0.58
-				dup.metallic_specular = 0.40 if nm == "hair.sam.009" else 0.45
+				dup.roughness = 0.88 if nm == "hair.sam.009" else 0.86
+				dup.metallic_specular = 0.10 if nm == "hair.sam.009" else 0.12
 				dup.cull_mode = BaseMaterial3D.CULL_DISABLED
 				mi.set_surface_override_material(s, dup)
 				continue
