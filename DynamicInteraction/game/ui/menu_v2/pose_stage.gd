@@ -158,7 +158,7 @@ const PAIR_FOLLOW_MAX := {"blow": 0.04, "blow_grossa": 0.04, "ride": 0.12, "amaz
 ## profundidade da erecao; cum e congelada.
 const DYN_AIM_GAIN := {"blow": 0.0, "blow_grossa": 0.0, "ride": 0.0, "amazon": 0.0,
 	"ass": 0.70, "boner": 0.0, "cum": 0.0}
-const GAG_DEPTH := 0.135 # Lucas 2026-12-16: limite anatomico, alem engasgo+retracao
+const GAG_DEPTH := 0.150 # loop9 Lucas: entrar tanto quanto a ref # Lucas 2026-12-16: limite anatomico, alem engasgo+retracao
 const GAG_RETRACT_M := 0.025
 const ENTRY_ALIGN_MAX_LAT := 0.035
 const MENU_V2_SCENE := "res://ui/menu_v2/menu_v2.tscn"
@@ -176,8 +176,8 @@ const DEFAULT_DIST := 2.4
 ## distância do retrato) e alvo baixado para o peito — a referência
 ## (d9988248) corta na cintura; o pull largo 1,28 antigo enquadrava o
 ## corpo dele inteiro com faixa preta no topo e o rodapé descia à coxa.
-const GROSSA_CAMERA_EYE := Vector3(-0.24, 1.05, -0.98)
-const GROSSA_CAMERA_LOOK := Vector3(0.42, 0.85, -0.45)
+const GROSSA_CAMERA_EYE := Vector3(-0.24, 0.99, -0.98) # loop9: peitos mais de frente/redondos
+const GROSSA_CAMERA_LOOK := Vector3(0.42, 0.81, -0.45)
 const GROSSA_CAMERA_LOOK_LAND := Vector3(0.40, 0.83, -0.45)
 const GROSSA_CAMERA_EYE_LAND := Vector3(-0.06, 1.04, -0.90)
 
@@ -527,10 +527,13 @@ var _blow_snap_done := false
 var _blow_snap := {}
 var _blow_over := {}
 var _blow_bw := {}
+var _piece_snap := {} ## verts originais da peca p/ compressao do selo (loop9)
+var _blow_compression_mm := 0.0
 var _lip_ring: MeshInstance3D = null ## anel labial geometrico (loop 02799cd)
 var _tongue_tip: MeshInstance3D = null ## ponta da lingua geometrica sob a haste
 var _saliva: Array = [] ## fios/brilho de saliva (Lucas: lubrificacao visivel igual ref)
-var _blush: Array = [] ## blush translucido nas bochechas (ref d9988248)
+var _blush: Array = []
+var _clavicle: Array = [] ## marca bochecha sugando (Lucas 2026-12-17) ## blush translucido nas bochechas (ref d9988248)
 var _patch_lineart: Node3D = null ## lineart/entrada vagina+anus (Lucas 2026-12-17)
 var _patch_slit: MeshInstance3D = null
 var _opening_amt := 0.0
@@ -1290,6 +1293,7 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 				# borda desce ~62 mm p/ 1,689, franja reta baixa (ref 5e).
 				v.y -= 0.0 * f # franja na fonte GLB (loop4)
 				v.z += 0.010 * f
+				v.y -= 0.014 * smoothstep(0.070, 0.095, ax) * (1.0 - smoothstep(0.105, 0.130, ax)) * (1.0 - smoothstep(1.72, 1.84, v.y)) # loop9: fecha entalhe lateral
 			if v.y < 1.64 and ax > 0.045:
 				# lamina: mecha baixa colapsa atras da mandibula (ref bob curto)
 				v = Vector3(signf(v.x) * 0.095, 1.66, -0.10)
@@ -1981,6 +1985,80 @@ func _garganta_bend_deg(depth_m: float) -> float:
 	return 6.0 * smoothstep(0.025, 0.060, depth_m)
 
 
+## Contato real do selo (Lucas 2026-12-17): labios/garganta comprimem
+## levemente glande/haste onde selam, sem deformar o rosto. Perfil
+## gaussiano ao longo do eixo: aperto maximo no plano dos labios,
+## aperto menor na garganta inserida e leve volume deslocado logo
+## fora da boca. Delta radial no mundo convertido ao repouso pelo
+## osso dominante; snapshot original evita acumular entre frames.
+func _blow_compress_piece(fr: Dictionary, canal_depth: float) -> void:
+	if _penis == null or _penis_skeleton == null:
+		return
+	var axis: Vector3 = fr["axis"]
+	var origin: Vector3 = fr["origin"]
+	var deep := clampf(canal_depth / 0.126, 0.0, 1.0)
+	var seal_amt := lerpf(0.055, 0.085, deep) # rasa glande no selo, funda haste
+	var max_mm := 0.0
+	for node in _penis.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if mi.mesh == null or mi.skin == null or not (mi.mesh is ArrayMesh):
+			continue
+		var id := mi.get_instance_id()
+		var mesh := mi.mesh as ArrayMesh
+		if not _piece_snap.has(id):
+			var pack := {}
+			for si in mesh.get_surface_count():
+				var arr0: Array = mesh.surface_get_arrays(si)
+				pack[si] = (arr0[Mesh.ARRAY_VERTEX] as PackedVector3Array).duplicate()
+			_piece_snap[id] = pack
+		var xf := _bind_xf(mi, _penis_skeleton)
+		var rebuilt := ArrayMesh.new()
+		for si in mesh.get_surface_count():
+			var arr: Array = mesh.surface_get_arrays(si)
+			var src: PackedVector3Array = _piece_snap[id][si]
+			var bones: PackedInt32Array = arr[Mesh.ARRAY_BONES]
+			var weights: PackedFloat32Array = arr[Mesh.ARRAY_WEIGHTS]
+			if src.is_empty() or bones.is_empty():
+				rebuilt.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+				rebuilt.surface_set_material(rebuilt.get_surface_count() - 1, mesh.surface_get_material(si))
+				continue
+			var per := bones.size() / src.size()
+			var outv := src.duplicate()
+			for vi in src.size():
+				var world := _blow_skin_one(src[vi], bones, weights, per, vi, xf)
+				var rel: Vector3 = world - origin
+				var along := rel.dot(axis)
+				if along < -0.09 or along > 0.17:
+					continue
+				var radial := rel - axis * along
+				var r := radial.length()
+				if r < 0.008:
+					continue
+				var g_seal := exp(-pow((along - 0.012) / 0.026, 2.0))
+				var g_throat := exp(-pow((along - 0.085) / 0.042, 2.0)) * deep
+				var g_bulge := exp(-pow((along + 0.038) / 0.020, 2.0))
+				var frac := seal_amt * g_seal + 0.040 * g_throat - 0.022 * g_bulge
+				if absf(frac) < 0.002:
+					continue
+				var delta_w := -radial * frac
+				max_mm = maxf(max_mm, delta_w.length() * 1000.0)
+				var dom := 0
+				var best := -1.0
+				for k in per:
+					if weights[vi * per + k] > best:
+						best = weights[vi * per + k]
+						dom = bones[vi * per + k]
+				var inv_basis := (xf[dom] as Transform3D).basis.inverse()
+				outv[vi] = src[vi] + inv_basis * delta_w
+			arr[Mesh.ARRAY_VERTEX] = outv
+			rebuilt.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+			rebuilt.surface_set_material(rebuilt.get_surface_count() - 1, mesh.surface_get_material(si))
+		mi.mesh = rebuilt
+	_blow_compression_mm = max_mm
+	if has_meta("seal_log"):
+		print("[compressao] selo_mm ", snapped(max_mm, 0.1), " fracao ", snapped(seal_amt, 0.001), " profundidade_mm ", snapped(canal_depth * 1000.0, 0.1))
+
+
 func _blow_pin_ring() -> void:
 	_blow_snapshot()
 	if _blow_snap.is_empty() or _model == null:
@@ -2001,6 +2079,7 @@ func _blow_pin_ring() -> void:
 	var canal_cl := _blow_centerline(piece, fr)
 	var canal_tw := _canal_skin_target("garganta")
 	var canal_depth := float(_canal_state.get("depth", 0.04))
+	_blow_compress_piece(fr, canal_depth)
 	var n_pin := 0
 	var n_cheek := 0
 	for node in _model.find_children("*", "MeshInstance3D", true, false):
@@ -2033,7 +2112,7 @@ func _blow_pin_ring() -> void:
 			# Lucas 2026-12-16: nao alterar o rosto p/ caber a peca.
 			# Cavidade so labio/lingua; face/boca/dentes intocados,
 			# garganta (canal) alarga por dentro no pin abaixo.
-			var is_cavity_mat := mat_name == "tongue" or mat_name == "skin.lips"
+			var is_cavity_mat := mat_name == "tongue" or mat_name == "skin.lips" or mat_name == "skin.face.003" # loop9: bochecha propria acompanha o selo
 			if is_cavity_mat and _pose_id == "blow_grossa":
 				var cav := _blow_cavity(src, bones, weights, per, pack[s]["idx"], pack[s]["adj"], mi.skin, head_b, head_xf, xf, fr, rads_cache, piece, mat_name)
 				if not _blow_over.has(id):
@@ -2284,6 +2363,18 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 	# byte-identicos; so a funda ativa. Banda ±14 mm simetrica da R1
 	# era SEM gate e mediu 42/27 — pior em todas as fases.
 	var deep_gate := smoothstep(0.050, 0.058, float(_canal_state.get("depth", 0.0)))
+	# Bochecha acompanha o selo (Lucas: overlay e a propria bochecha
+	# indo junto): avanco recolhe, retirada/succao projeta com a boca.
+	var cheek_shallow := 0.0
+	var cheek_suction := 0.0
+	if _pose != null and _pose.has_method("engagement_fraction") and _pose.has_method("frame_for_time"):
+		cheek_shallow = clampf(1.0 - float(_pose.engagement_fraction(_pose.frame_for_time(_time))), 0.0, 1.0)
+		cheek_shallow = cheek_shallow * cheek_shallow * (3.0 - 2.0 * cheek_shallow)
+	if _pose != null and _pose.has_method("frame_for_time") and _pose.has_method("_loop_phase"):
+		var ccyc: float = float(_pose._loop_phase(_pose.frame_for_time(_time)))
+		if ccyc > 0.5:
+			cheek_suction = sin(TAU * (ccyc - 0.5))
+	var cheek_follow := lerpf(-0.002, -0.015, cheek_shallow) - 0.005 * cheek_suction
 	var corona_env := 0.0
 	if mat_name == "skin.lips" and deep_gate > 0.0:
 		var env_r: Array = []
@@ -2313,6 +2404,8 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		# sob a haste ja le na rasa (loop6).
 		if mat_name == "tongue" or world.distance_to(lip_c) > 0.11:
 			continue
+		if mat_name == "skin.face.003" and _blow_eye_w(bones, weights, per, vi, skin):
+			continue # bochecha acompanha, olho/palpebra intactos
 		var rel: Vector3 = world - origin
 		var along := rel.dot(axis)
 		# Labio so perto da boca: banda larga esticava o punho p/ fora;
@@ -2346,6 +2439,8 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		# ~60 mm — pior 5,3-6,6 mm medido na R1).
 		if mat_name == "skin.lips" and corona_env > 0.0:
 			seal_r = maxf(seal_r, corona_env + 0.0015)
+		if mat_name == "skin.face.003" and r < seal_r + 0.004:
+			continue # bochecha nao pina dentro da haste (amassava o rosto, candC)
 		if r >= seal_r:
 			# Bochecha cheia da referencia: massa ao redor da haste
 			# empurrada p/ fora com queda suave (nao so o tubo da
@@ -2354,7 +2449,8 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			if mat_name == "skin.face.003" and r < seal_r + 0.055 \
 					and along > -0.07 and along < 0.09 and r > 0.004:
 				var fall := 1.0 - (r - seal_r) / 0.055
-				disp[vi] = radial / r * 0.014 * fall * fall
+				var bulge := 0.008 * deep_frac - 0.004 * cheek_suction
+				disp[vi] = radial / r * bulge * fall * fall + axis * cheek_follow * fall
 			continue
 		var dir := radial / r if r > 0.004 else -upv
 		if mat_name == "tongue" and dir.dot(upv) > -0.15:
@@ -2393,13 +2489,24 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			continue
 		if disp[vi].length() > 0.35:
 			disp[vi] = disp[vi].normalized() * 0.35
-		outv[vi] = inv * (worlds[vi] + disp[vi])
-		for k in per:
-			if k == 0:
-				bones[vi * per] = head_b
-				weights[vi * per] = 1.0
-			else:
-				weights[vi * per + k] = 0.0
+		if mat_name == "skin.face.003":
+			# Bochecha: delta no repouso pelo osso dominante, pesos
+			# originais intactos (reweight p/ cabeca amassava, candD).
+			var dom := 0
+			var best := -1.0
+			for k in per:
+				if weights[vi * per + k] > best:
+					best = weights[vi * per + k]
+					dom = bones[vi * per + k]
+			outv[vi] = src[vi] + (xf[dom] as Transform3D).basis.inverse() * disp[vi]
+		else:
+			outv[vi] = inv * (worlds[vi] + disp[vi])
+			for k in per:
+				if k == 0:
+					bones[vi * per] = head_b
+					weights[vi * per] = 1.0
+				else:
+					weights[vi * per + k] = 0.0
 		n_pin += 1
 	var normals := PackedVector3Array()
 	normals.resize(n)
@@ -2446,7 +2553,7 @@ func _make_unit_torus() -> ArrayMesh:
 		var ca := cos(a)
 		var sa := sin(a)
 		var tube := 0.084 + 0.070 * pow(maxf(-sa, 0.0), 1.5) \
-			 + 0.105 * maxf(sa, 0.0) - 0.014 * pow(absf(ca), 3.0) # anel fechado legivel (loop4)
+			 + 0.135 * maxf(sa, 0.0) - 0.014 * pow(absf(ca), 3.0) # loop9: arco superior cheio cobre massa marrom
 		var center := Vector3(ca * 0.96, sa * (0.80 if sa > 0.0 else 0.96), 0.0)
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
@@ -2576,6 +2683,25 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			cheek.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			add_child(cheek)
 			_blush.append(cheek)
+	if _clavicle.is_empty():
+		var suck_shader := Shader.new()
+		suck_shader.code = "shader_type spatial;\nrender_mode unshaded, blend_mix, depth_draw_never, cull_back, fog_disabled, shadows_disabled;\nvarying vec3 lp;\nvoid vertex() { lp = VERTEX; }\nvoid fragment() { float r = length(lp.xy); ALBEDO = vec3(0.72, 0.40, 0.38); ALPHA = pow(smoothstep(1.0, 0.0, r), 1.6) * 0.38; }\n"
+		var suck_mat := ShaderMaterial.new()
+		suck_mat.shader = suck_shader
+		suck_mat.render_priority = 10
+		for i in 2:
+			var mark := MeshInstance3D.new()
+			mark.name = "SuckMark%d" % i
+			var msph := SphereMesh.new()
+			msph.radius = 1.0
+			msph.height = 2.0
+			msph.radial_segments = 24
+			msph.rings = 12
+			mark.mesh = msph
+			mark.material_override = suck_mat
+			mark.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			add_child(mark)
+			_clavicle.append(mark)
 	# Fase rasa primeiro: ela decide a projecao do anel (sucção).
 	var depth := float(_canal_state.get("depth", 0.07))
 	var shallow := 0.0
@@ -2626,10 +2752,20 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	var cam_radial0 := cam_dir0 - axis * cam_dir0.dot(axis)
 	cam_radial0 = cam_radial0.normalized() if cam_radial0.length() > 0.2 else side
 	var ring_basis := Basis(side * ring_r * 0.94, upv * ring_r * lerpf(0.93, 0.99, shallow), # caminho 0,94/0,70-0,80: fatores levam o labio a superficie
-		axis * ring_r * lerpf(0.98, 1.22, shallow)) # volume axial: labio envolve, nao arruela
-	var ring_c: Vector3 = origin.lerp(fr["lip_c"], 0.85 + 0.08 * suction) # camada 2: centro mais junto da boca; succao acompanha a retirada
+		axis * ring_r * lerpf(0.88, 1.05, shallow)) # loop9: anel encostado na bochecha, sem flutuar
+	var ring_c: Vector3 = origin.lerp(fr["lip_c"], 0.92 + 0.05 * suction) # camada 2: centro mais junto da boca; succao acompanha a retirada
 	var ring_proj := lerpf(-0.007, -0.020, shallow) - 0.004 * suction # + dentro, - frente; projecao menor na rasa, sobe no pico de sucção (ref d9988248)
-	_lip_ring.global_transform = Transform3D(ring_basis, ring_c + axis * ring_proj - upv * 0.012) # centro assimetrico: arco superior fora da glande, inferior sem pendurar
+	_lip_ring.global_transform = Transform3D(ring_basis, ring_c + axis * ring_proj - upv * lerpf(0.004, 0.012, shallow)) # loop9: centro sobe na funda, arco superior cobre a massa marrom
+	if _clavicle.size() == 2 and _skeleton != null:
+		for i in 2:
+			var cheek_w := _bone_world(_skeleton, "DEF-cheek.B.L" if i == 0 else "DEF-cheek.B.R")
+			if cheek_w != Vector3.ZERO:
+				var suck_amt := clampf(suction, 0.0, 1.0)
+				var mscale := 0.25 + 0.75 * suck_amt
+				_clavicle[i].visible = suck_amt > 0.08
+				_clavicle[i].global_transform = Transform3D(
+					Basis(side * 0.030 * mscale, upv * 0.020 * mscale, cam_dir0 * 0.006),
+					cheek_w + cam_dir0 * 0.045 - upv * 0.010)
 	# Lingua sob a haste: na fase rasa (profundidade baixa) avanca p/
 	# fora do anel e cresce; no pico recolhe sob a haste (ref d9988248).
 	# Camada 2: ponta maior e mais a frente na rasa — a ponta tem de
@@ -4012,7 +4148,7 @@ func _update_blow_aim() -> void:
 		# Lucas 2026-12-16: 54 mm lia pouco ("nem entrou"); ciclo
 		# aprofunda ate perto do teto anatomico de 60 mm, sem passar
 		# (alem dele engasgo+retracao, rosto intacto).
-		depth = lerpf(0.045, 0.128, eng)
+		depth = lerpf(0.045, 0.145, pow(eng, 1.30)) # loop9: funda perto da base como a ref, rasa preservada
 	_apply_aim(entry, caxis, depth)
 
 

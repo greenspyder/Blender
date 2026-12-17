@@ -61,7 +61,7 @@ const EXTRA_PITCH_HEAD := -0.34
 ## total, distribuidos pelos 4 segmentos; a inferior 35%
 ## disso. Sem o acompanhamento a iris some sob a palpebra
 ## ("olho revirado", O2 5,39 mm la).
-const GAZE_UP_RAD := -0.260 # olhar p/ cima no limite v3; iris visivel pelo material sem estourar (ref 5e)
+const GAZE_UP_RAD := -0.285 # loop9: expressao olhar p/ cima # olhar p/ cima no limite v3; iris visivel pelo material sem estourar (ref 5e)
 const LID_FOLLOW_TOP_RAD := 0.035 # 8 graus / 4 segmentos, abre
 const LID_FOLLOW_BOT_RAD := -0.012 # 35% do superior, sinal inverso
 ## Bochecha/mandibula para fora com o volume (m, por lado, no
@@ -280,14 +280,19 @@ func sample(t: float) -> Dictionary:
 	# antigo: +0,10 rad por segmento no pico de fechamento).
 	var lid_f := lid_close_fraction(frame)
 	for bone in LID_TOP_BONES:
-		_add(out, bone, Vector3(-0.06 * lid_f + LID_FOLLOW_TOP_RAD, 0.0, 0.0), Vector3.ZERO)
+		_add(out, bone, Vector3(-0.09 * lid_f + LID_FOLLOW_TOP_RAD, 0.0, 0.0), Vector3.ZERO) # loop9: palpebra semicerrada expressao
 	for bone in LID_BOT_BONES:
 		_add(out, bone, Vector3(0.06 * lid_f + LID_FOLLOW_BOT_RAD, 0.0, 0.0), Vector3.ZERO)
 	# Olhar p/ cima (ref d9988248/V10): iris sobe sem girar a cabeca
 	# alem do pitch; olho acompanhando ele/camera, nao o chao.
 	# Limite de 16 graus + palpebra acompanhando (sandbox v3).
-	for bone in ["DEF-eye.L", "DEF-eye.R"]:
+	for bone in ["DEF-eye.L", "DEF-eye.R", "DEF-brow.B.L", "DEF-brow.B.R"]:
 		_add(out, bone, Vector3(GAZE_UP_RAD, 0.0, 0.0), Vector3.ZERO)
+	# Sobrancelhas expressivas (Lucas/ref): interno sobe e arqueia
+	# com o engajamento, sem deformar o rosto.
+	var brow_f := engagement_fraction(frame)
+	for bone in ["DEF-brow.B.L", "DEF-brow.B.R"]:
+		_add(out, bone, Vector3(-0.05 - 0.04 * brow_f, 0.0, 0.0), Vector3(0.0, 0.002 + 0.002 * brow_f, 0.0))
 	var shallow := clampf(1.0 - frac, 0.0, 1.0)
 	shallow = shallow * shallow * (3.0 - 2.0 * shallow) # continuo, sem salto
 	var tongue_fwd := TONGUE_FWD_MM * shallow / 1000.0
@@ -301,7 +306,7 @@ func bone_names() -> Array:
 			"DEF-cheek.T.L", "DEF-cheek.T.R", "DEF-jaw.L", "DEF-jaw.R",
 			"DEF-chin.L", "DEF-chin.R", "DEF-chin.001", "DEF-spine",
 		"DEF-spine.001", "DEF-spine.002", "DEF-spine.003", "ORG-spine.003",
-		"DEF-eye.L", "DEF-eye.R"]:
+		"DEF-eye.L", "DEF-eye.R", "DEF-brow.B.L", "DEF-brow.B.R"]:
 		if not out.has(bone):
 			out.append(bone)
 	return out

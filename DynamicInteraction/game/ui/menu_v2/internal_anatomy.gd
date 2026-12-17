@@ -65,7 +65,7 @@ const POSE_CANAL := {
 ## disto o canal barra/retrai, nunca atravessa o corpo. Garganta
 ## 60 mm = teto de engasgo; vaginal 115 mm acima das profundidades
 ## autoradas (ride/amazon/ass 90-95, cum 70) sem forcar a pelve.
-const CAPACITY_M := {"garganta": 0.135, "vaginal": 0.115}
+const CAPACITY_M := {"garganta": 0.150, "vaginal": 0.115} # loop9 Lucas: funda igual a ref
 const ENTRY_ALIGN_MAX_LAT := 0.035
 
 static func capacity_m(canal: String) -> float:
