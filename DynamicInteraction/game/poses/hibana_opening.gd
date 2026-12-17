@@ -88,7 +88,7 @@ func sample(t: float) -> Dictionary:
 	# = dedos agrupados na lateral da coroa, menos garra branca.
 	# Loop 9c4c4fc: aducao maior + curl menor + giro da mao = palma
 	# contra a banda, dedos agrupados descendo (menos garra).
-	var adduct := {"f_index": -0.60, "f_middle": 0.0, "f_ring": 0.40, "f_pinky": 0.72}
+	var adduct := {"f_index": -0.80, "f_middle": 0.0, "f_ring": 0.55, "f_pinky": 0.95}
 	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
 		for seg in ["01", "02", "03"]:
 			var curl: float = {"01": 0.55, "02": 0.70, "03": 0.50}[seg]
