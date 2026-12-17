@@ -3961,7 +3961,9 @@ func _seat_opening_hands() -> void:
 		# Loop 5cddde0: pontas abertas mediam x 220-242mm, fora da banda
 		# (213mm) e atras da superficie = garra flutuando. Alvo mais
 		# medial/frente/baixo: palma e dedos pousam na coroa externa.
-		var target := Vector3(sx * (0.152 + 0.020 * amt), 0.975 - 0.010 * amt, -0.098 - 0.012 * amt)
+		# Criterio folha 2026-12-16: alvo intermediario entre base boa
+		# (dedos ao lado) e cd044c9 (garra sobre a coroa).
+		var target := Vector3(sx * (0.165 + 0.024 * amt), 0.985 - 0.011 * amt, -0.108 - 0.015 * amt)
 		for _step in 8:
 			_aim_bone_skel(_skeleton, "DEF-upper_arm." + side, "DEF-forearm." + side, target, 0.55)
 			_aim_bone_skel(_skeleton, "DEF-forearm." + side, "DEF-hand." + side, target, 0.7)

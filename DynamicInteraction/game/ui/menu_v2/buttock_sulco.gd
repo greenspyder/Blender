@@ -22,7 +22,7 @@ extends RefCounted
 # corrigida (coroas/paredes) vaza pela roupa (fenda/slits).
 const FIELD_ROLES := ["body_011", "dress_001", "body_010", "panties_001"]
 const DOSE := {
-	"base": 1.0, "titjob": 1.0, "opening": 1.0, "amazon": 0.9,
+	"base": 1.0, "titjob": 1.0, "opening": 0.0, "amazon": 0.9, # opening: casca restaurada sem campo (criterio folha)
 	"ass": 0.7, "blow": 0.7, "cum": 0.7, "ride": 0.9, "boner": 0.65,
 }
 
@@ -57,7 +57,7 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 	# b1/81/V30 — slab larga plana, sulco fendinha, sino fundido.
 	# Extra so nesta pose: coroas esfericas pendendo, sulco fundo
 	# com paredes partindo lateral, dobra curva pinçada, sino fora.
-	var extra := 1.0 if pose_id == "opening" else 0.0
+	var extra := 0.0 # extra opening removido: ondulava a fechada
 	var mesh := mi.mesh as ArrayMesh
 	if mesh == null:
 		return 0
