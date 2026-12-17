@@ -1664,6 +1664,7 @@ func _seal_blow_mouth() -> void:
 	# entrada da garganta e a remira depois deslocava a glande 5,2 mm
 	# do eixo (era 1,1 mm em d6b9831). Depois prende o anel na haste.
 	_update_blow_aim()
+	_apply_inserted_bend()
 	_jaw_physics()
 	_shape_blow_lips()
 	_press_blow_tongue()
@@ -1877,6 +1878,27 @@ func _blow_shaft_bins(piece: PackedVector3Array, fr: Dictionary, along_c := 0.0)
 	return rads
 
 
+
+## Curva da garganta (Lucas 2026-12-16): o tubo nao e a placa
+## diagonal autorada no GLB (ponta 23,3 mm lateral do eixo da pele
+## no maximo do ciclo, tubo grosso descendo ate o peito no raio-X).
+## A garganta alarga e curva acompanhando a peca: linha central
+## entra pelo eixo de contato (quase horizontal, centro dos labios)
+## e desce pelo pescoco depois da ponta; raio = raio local da
+## haste + folga fina que cresce ao aprofundar (alarga), afinando
+## depois da ponta. A peca curva junto so inserida (ver
+## _apply_inserted_bend); fora/saindo volta reta e dura.
+func _garganta_drop(s_m: float) -> float:
+	if s_m <= 0.060:
+		var ang := deg_to_rad(12.0) * smoothstep(0.025, 0.060, s_m)
+		return 0.065 * sin(ang)
+	return 0.0135 + 0.045 * smoothstep(0.060, 0.180, s_m)
+
+
+func _garganta_bend_deg(depth_m: float) -> float:
+	return 12.0 * smoothstep(0.025, 0.060, depth_m)
+
+
 func _blow_pin_ring() -> void:
 	_blow_snapshot()
 	if _blow_snap.is_empty() or _model == null:
@@ -1894,6 +1916,9 @@ func _blow_pin_ring() -> void:
 	var upv: Vector3 = fr["up"]
 	var lip_c: Vector3 = fr["lip_c"]
 	var margin := 0.0012
+	var canal_cl := _blow_centerline(piece, fr)
+	var canal_tw := _canal_skin_target("garganta")
+	var canal_depth := float(_canal_state.get("depth", 0.04))
 	var n_pin := 0
 	var n_cheek := 0
 	for node in _model.find_children("*", "MeshInstance3D", true, false):
@@ -1955,6 +1980,50 @@ func _blow_pin_ring() -> void:
 			var outv := src.duplicate()
 			for vi in outv.size():
 				var world := _blow_skin_one(outv[vi], bones, weights, per, vi, xf)
+				if is_canal:
+					# Tubo fino centrado na peca: cada vertice do tubo
+					# autorado vai p/ o anel ao redor da linha central
+					# real da haste (curvada inserida), na profundidade
+					# de repouso dele; depois da ponta a linha central
+					# curva p/ baixo pelo pescoco e o raio afina.
+					var cdef: Dictionary = InternalAnatomy.CANALS["garganta"]
+					var entry_rest: Vector3 = cdef["entry"]
+					var axis_rest: Vector3 = (cdef["axis"] as Vector3).normalized()
+					var s_rest := clampf((src[vi] - entry_rest).dot(axis_rest), 0.0, 0.240)
+					var center: Vector3
+					var tube_r: float
+					var widen := 0.002 + 0.003 * clampf(canal_depth / 0.060, 0.0, 1.0)
+					if s_rest <= 0.085:
+						var cl := _blow_cl_at(canal_cl, s_rest - 0.012)
+						center = cl["center"]
+						tube_r = clampf(float(cl["radius"]), 0.020, 0.062) + widen
+					else:
+						var cl85 := _blow_cl_at(canal_cl, 0.073)
+						var d := s_rest - 0.085
+						center = (cl85["center"] as Vector3) + axis * (d * 0.35) \
+							- upv * (_garganta_drop(s_rest) - _garganta_drop(0.085))
+						tube_r = lerpf(maxf(float(cl85["radius"]), 0.020) + widen,
+							0.016, clampf(d / 0.155, 0.0, 1.0))
+					# Angulo do anel preservado do tubo original: radial
+					# em relacao ao centro autorado na mesma profundidade.
+					# Angulo do anel no repouso do tubo (topologia
+					# preservada, sem aba pontuda do centro autorado).
+					var rel_rest: Vector3 = src[vi] - entry_rest
+					var radial_rest: Vector3 = rel_rest - axis_rest * rel_rest.dot(axis_rest)
+					var up_rest := Vector3.RIGHT.cross(axis_rest).normalized()
+					var dir := -upv
+					if radial_rest.length() > 0.002:
+						var rn := radial_rest.normalized()
+						dir = (side * rn.dot(Vector3.RIGHT) + upv * rn.dot(up_rest)).normalized()
+					var goal_c := center + dir * tube_r
+					outv[vi] = head_xf.affine_inverse() * goal_c
+					var kc: int = 0
+					while kc < per:
+						bones[vi * per + kc] = head_b if kc == 0 else bones[vi * per + kc]
+						weights[vi * per + kc] = 1.0 if kc == 0 else 0.0
+						kc += 1
+					n_pin += 1
+					continue
 				var rel: Vector3 = world - origin
 				var along := rel.dot(axis)
 				# Banda larga: labio interno/bochecha fora dos +-40 mm
@@ -4815,6 +4884,37 @@ func _apply_inserted_bend() -> void:
 			float(g["ease"]))
 	_penis_skeleton.set_bone_pose_rotation(_piece_bend_idx, base_rot)
 	if canal == "garganta":
+		# Curva so inserida, junto da garganta: rasa/saindo (<=25 mm
+		# da entrada interna) reta e dura; aprofundando ate o teto
+		# de 60 mm a metade distal desce ate 12 graus seguindo a
+		# curva do tubo. Fora da boca nada curva.
+		var bend_deg := _garganta_bend_deg(depth)
+		if bend_deg < 0.1 or _piece_axis.length() < 0.5:
+			return
+		var gaxis := _piece_axis.normalized()
+		var gside := gaxis.cross(Vector3.UP)
+		if gside.length() < 0.2:
+			return
+		gside = gside.normalized()
+		var gb0 := _piece_bone_world("DEF-Bone")
+		var gb1 := _piece_bone_world("DEF-Bone.002")
+		var gb2 := _piece_bone_world("DEF-Bone.001")
+		if gb0 == Vector3.ZERO or gb1 == Vector3.ZERO or gb2 == Vector3.ZERO:
+			return
+		var gseg2 := (gb2 - gb1).normalized()
+		# A partir da direcao distal atual (reta dura fora): girar
+		# p/ baixo so o trecho inserido. Mirar no eixo de contato
+		# endireitava a curva natural (dobra medida caia ao fundo).
+		var desired_g := (Basis(gside, -deg_to_rad(bend_deg)) * gseg2).normalized()
+		var gqd := Quaternion(gseg2, desired_g)
+		var gi0 := _penis_skeleton.find_bone("DEF-Bone")
+		if gi0 < 0:
+			return
+		var gparent := _penis_skeleton.get_bone_global_pose(gi0).basis.orthonormalized()
+		var grest := _penis_skeleton.get_bone_rest(_piece_bend_idx).basis.orthonormalized()
+		var gframe := gparent * grest
+		var gq_local := Quaternion(gframe.inverse() * Basis(gqd) * gframe)
+		_penis_skeleton.set_bone_pose_rotation(_piece_bend_idx, gq_local * base_rot)
 		return
 	var ins := smoothstep(0.0, 0.045, depth)
 	if canal == "" or ins <= 0.001 or _skeleton == null:
@@ -4878,7 +4978,28 @@ func _update_canal(delta: float) -> void:
 	var tip_w := root_pt + (tip_full - root_pt) * len_f
 	var ins := InternalAnatomy.insertion(canal, _skeleton, tip_w)
 	var skin_tw := _canal_skin_target(canal)
-	if not skin_tw.is_empty():
+	if canal == "garganta" and _pose_id == "blow_grossa" and not skin_tw.is_empty():
+		# Medida no eixo de contato que o tubo agora segue (centrado
+		# na peca, curvando p/ baixo), nao no eixo inclinado da pele
+		# autorada: entrada = centro dos labios + 12 mm, eixo quase
+		# horizontal (mesma mira de _update_blow_aim), ponta real
+		# curvada inserida. Antes: profundidade 25,7 mm e lateral
+		# 23,3 mm no maximo, contra 66 mm alem dos labios.
+		var caxis: Vector3 = skin_tw["axis"]
+		caxis.y = clampf(caxis.y, -0.08, 0.02)
+		caxis = caxis.normalized()
+		var lips_s := _blow_lips_snapshot()
+		var entry_c: Vector3 = skin_tw["entry"]
+		if lips_s.size() >= 8:
+			entry_c = _vmean(lips_s) + caxis * 0.012
+		var up_c := caxis.cross(Vector3.UP).cross(caxis).normalized()
+		var depth_c := clampf((tip_w - entry_c).dot(caxis), 0.0,
+			float(InternalAnatomy.CANALS[canal]["length"]))
+		var tip_curved := tip_w - up_c * _garganta_drop(depth_c)
+		var path_c := entry_c + caxis * depth_c - up_c * _garganta_drop(depth_c)
+		ins = {"depth": depth_c, "lateral": tip_curved.distance_to(path_c),
+			"entry": entry_c, "axis": caxis}
+	elif not skin_tw.is_empty():
 		var rel: Vector3 = tip_w - (skin_tw["entry"] as Vector3)
 		var ax: Vector3 = skin_tw["axis"]
 		var along := rel.dot(ax)
@@ -4906,7 +5027,10 @@ func _update_canal(delta: float) -> void:
 		"contact": InternalAnatomy.contact_state(canal, depth,
 			float(ins["lateral"])),
 		"squeeze_mm": InternalAnatomy.mean_squeeze(canal, depth,
-			InternalAnatomy.PIECE_SHAFT_RADIUS) * 1000.0}
+			InternalAnatomy.PIECE_SHAFT_RADIUS) * 1000.0,
+		"entry": ins.get("entry", Vector3.ZERO),
+		"axis": ins.get("axis", _piece_axis),
+		"bend_deg": _garganta_bend_deg(depth) if canal == "garganta" else 0.0}
 
 
 func canal_state() -> Dictionary:
@@ -5321,7 +5445,7 @@ func _apply_xray() -> void:
 	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	if _xray_on:
 		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		mat.albedo_color = Color(1.0, 0.0, 1.0, 0.55)
+		mat.albedo_color = Color(1.0, 0.0, 1.0, 0.38)
 		mat.no_depth_test = true
 		mat.render_priority = 4
 	else:

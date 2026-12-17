@@ -36,7 +36,10 @@ const CANALS := {
 		"axis": Vector3(0.0, -0.478, -0.878),
 		"deep_axis": Vector3(0.0, -0.99, 0.10),
 		"length": 0.240,
-		"radius": [[0.0, 0.0300], [0.3, 0.0430], [0.7, 0.0420], [1.0, 0.0340]],
+		# Tubo fino que alarga acompanhando a peca (Lucas
+		# 2026-12-16): raio perto do raio local da haste + folga
+		# fina, nao a placa grossa autorada; afina depois da ponta.
+		"radius": [[0.0, 0.0520], [0.3, 0.0580], [0.7, 0.0460], [1.0, 0.0160]],
 		"friction": 0.45,
 	},
 }
