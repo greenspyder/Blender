@@ -76,8 +76,8 @@ func sample(t: float) -> Dictionary:
 	# Perfil (Lucas 2026-12-17): massa menos ovo vertical e coxa
 	# menos fina. Escala local dos ossos, sem tocar morph/patch/canal.
 	for sfx in [".L", ".R"]:
-		out["DEF-ass" + sfx] = {"rot": Vector3.ZERO, "pos": Vector3.ZERO, "scale": Vector3(0.94, 0.78, 0.94)}
-		out["DEF-thigh" + sfx] = {"rot": Vector3(0.0, 0.0, -0.06 if sfx == ".L" else 0.06), "pos": Vector3.ZERO, "scale": Vector3(0.90, 1.0, 0.90)}
+		out["DEF-ass" + sfx] = {"rot": Vector3.ZERO, "pos": Vector3.ZERO, "scale": Vector3(0.90, 0.74, 0.90)}
+		out["DEF-thigh" + sfx] = {"rot": Vector3(0.0, 0.0, -0.06 if sfx == ".L" else 0.06), "pos": Vector3.ZERO, "scale": Vector3(0.86, 1.0, 0.86)}
 	for bn in ["DEF-spine.001", "DEF-spine.002"]:
 		out[bn] = {"rot": Vector3.ZERO, "pos": Vector3.ZERO, "scale": Vector3(1.02, 1.0, 1.02)}
 	# Dedos fecham sobre a banda ao abrir (agarre, nao palma pousada).
@@ -100,10 +100,10 @@ func sample(t: float) -> Dictionary:
 	# p/ o centro como garra fantasma (variantes renderizadas).
 	# Loop b715df4e: curl de sample negativo cancela parte do curl
 	# da base_pose; dedos leem longos/agrupados, nao cacos curtos.
-	var adduct := {"f_index": -0.10, "f_middle": 0.0, "f_ring": 0.08, "f_pinky": 0.12}
+	var adduct := {"f_index": -0.05, "f_middle": 0.0, "f_ring": 0.04, "f_pinky": 0.06}
 	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
 		for seg in ["01", "02", "03"]:
-			var curl: float = {"01": -0.16, "02": -0.19, "03": -0.16}[seg]
+			var curl: float = {"01": -0.10, "02": -0.13, "03": -0.10}[seg]
 			for sfx in [".L", ".R"]:
 				var zz: float = adduct[finger] * a if seg == "01" else 0.0
 				if sfx == ".R":
@@ -111,12 +111,12 @@ func sample(t: float) -> Dictionary:
 				out["DEF-%s.%s%s" % [finger, seg, sfx]] = {"rot": Vector3(curl * a, 0.0, zz), "pos": Vector3.ZERO}
 	# Polegar opoe contra a banda (sem ele a mao le palma aberta).
 	for seg in ["01", "02", "03"]:
-		var tcurl: float = {"01": -0.16, "02": -0.19, "03": -0.16}[seg]
+		var tcurl: float = {"01": -0.10, "02": -0.13, "03": -0.10}[seg]
 		for sfx in [".L", ".R"]:
 			out["DEF-thumb.%s%s" % [seg, sfx]] = {"rot": Vector3(tcurl * a, 0.0, 0.0), "pos": Vector3.ZERO}
 	for sfx in [".L", ".R"]:
 		if out.has("DEF-hand" + sfx):
-			out["DEF-hand" + sfx]["scale"] = Vector3(1.18, 1.18, 1.18)
+			out["DEF-hand" + sfx]["scale"] = Vector3(1.32, 1.32, 1.32)
 	return out
 
 func bone_names() -> Array:
