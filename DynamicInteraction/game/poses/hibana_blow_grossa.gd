@@ -56,7 +56,7 @@ const EXTRA_PITCH_HEAD := -0.23
 ## total, distribuidos pelos 4 segmentos; a inferior 35%
 ## disso. Sem o acompanhamento a iris some sob a palpebra
 ## ("olho revirado", O2 5,39 mm la).
-const GAZE_UP_RAD := -0.279 # 16 graus
+const GAZE_UP_RAD := -0.260 # olhar p/ cima no limite v3; iris visivel pelo material sem estourar (ref 5e)
 const LID_FOLLOW_TOP_RAD := 0.035 # 8 graus / 4 segmentos, abre
 const LID_FOLLOW_BOT_RAD := -0.012 # 35% do superior, sinal inverso
 ## Bochecha/mandibula para fora com o volume (m, por lado, no
@@ -99,8 +99,8 @@ const JAW_GLIDE_SPAN_DEG := 26.0
 ## estavam (selo nao regride), peitos encaram a camera nova do
 ## lado -X. Sinal medido no palco (render variante).
 const TORSO_YAW := 0.14
-const GROSSA_CAMERA_EYE := Vector3(0.04, 0.94, -0.92) # mais perto/baixo: cintura p/ cima como na ref, peitos grandes no quadro, ele cortado a esquerda
-const GROSSA_CAMERA_LOOK := Vector3(0.52, 0.74, -0.44)
+const GROSSA_CAMERA_EYE := Vector3(-0.02, 0.99, -1.05) # cintura p/ cima, cabeca inteira, ele cortado a esquerda (ref 5e)
+const GROSSA_CAMERA_LOOK := Vector3(0.46, 0.74, -0.45)
 
 
 func id() -> String:
@@ -220,9 +220,9 @@ func sample(t: float) -> Dictionary:
 	# antigo: +0,10 rad por segmento no pico de fechamento).
 	var lid_f := lid_close_fraction(frame)
 	for bone in LID_TOP_BONES:
-		_add(out, bone, Vector3(-0.10 * lid_f + LID_FOLLOW_TOP_RAD, 0.0, 0.0), Vector3.ZERO)
+		_add(out, bone, Vector3(-0.06 * lid_f + LID_FOLLOW_TOP_RAD, 0.0, 0.0), Vector3.ZERO)
 	for bone in LID_BOT_BONES:
-		_add(out, bone, Vector3(0.10 * lid_f + LID_FOLLOW_BOT_RAD, 0.0, 0.0), Vector3.ZERO)
+		_add(out, bone, Vector3(0.06 * lid_f + LID_FOLLOW_BOT_RAD, 0.0, 0.0), Vector3.ZERO)
 	# Olhar p/ cima (ref d9988248/V10): iris sobe sem girar a cabeca
 	# alem do pitch; olho acompanhando ele/camera, nao o chao.
 	# Limite de 16 graus + palpebra acompanhando (sandbox v3).
