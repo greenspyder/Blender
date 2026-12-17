@@ -14,14 +14,13 @@ extends RefCounted
 ##       const POSE_DESCRIPTION := "..."      # one-line description
 ##   - When absent, the display name is derived from the id.
 ##
-## Wiring (menu_v2.gd, agent 1):
-##   var poses: Array = PoseRegistry.get_poses()
-##   for pose in poses: build one selection button per pose using
-##   pose["id"], pose["name"], pose["description"], pose["script_path"].
-##
-## V1 access (V2 settings, "Menu V1" item):
-##   PoseRegistry.open_menu_v1()
-## V1 is not deleted; it is only reachable from V2 settings.
+## Wiring (menu_v2.gd):
+##   The button list and labels are the static POSES / POSE_DISPLAY
+##   constants. This registry only resolves id -> script_path
+##   (menu_v2._script_path_for). It does not choose order or the
+##   label: several pose files use DISPLAY_NAME, not POSE_NAME, and
+##   the menu does not read either.
+##   PoseRegistry.open_menu_v1() is the "Menu V1" button.
 
 const POSES_DIR := "res://poses"
 const POSE_PREFIX := "hibana_"
@@ -50,19 +49,6 @@ static func get_poses() -> Array:
 	return poses
 
 
-## Pose ids only, sorted. Empty when no pose file exists.
-static func get_pose_ids() -> PackedStringArray:
-	var ids := PackedStringArray()
-	for pose in get_poses():
-		ids.append(pose["id"])
-	return ids
-
-
-## True when at least one Hibana pose file exists.
-static func has_poses() -> bool:
-	return not get_poses().is_empty()
-
-
 ## Opens the legacy Menu V1 (res://gameplay/main.tscn).
 ## Called by the "Menu V1" item in the V2 settings.
 static func open_menu_v1() -> void:
@@ -77,11 +63,11 @@ static func _is_pose_file(file_name: String) -> bool:
 	return (
 		file_name.begins_with(POSE_PREFIX)
 		and file_name.ends_with(POSE_SUFFIX)
-		and not dir_is_directory(file_name)
+		and not _is_directory(file_name)
 	)
 
 
-static func dir_is_directory(file_name: String) -> bool:
+static func _is_directory(file_name: String) -> bool:
 	return DirAccess.dir_exists_absolute(POSES_DIR + "/" + file_name)
 
 
