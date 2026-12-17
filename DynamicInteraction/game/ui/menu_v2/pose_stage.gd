@@ -2446,7 +2446,7 @@ func _make_unit_torus() -> ArrayMesh:
 		var ca := cos(a)
 		var sa := sin(a)
 		var tube := 0.084 + 0.070 * pow(maxf(-sa, 0.0), 1.5) \
-			 + 0.078 * maxf(sa, 0.0) - 0.014 * pow(absf(ca), 3.0) # anel fechado legivel (loop4)
+			 + 0.105 * maxf(sa, 0.0) - 0.014 * pow(absf(ca), 3.0) # anel fechado legivel (loop4)
 		var center := Vector3(ca * 0.96, sa * (0.80 if sa > 0.0 else 0.96), 0.0)
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
@@ -2464,7 +2464,7 @@ func _make_unit_torus() -> ArrayMesh:
 			elif cb < -0.25:
 				col = lip.lerp(inner, smoothstep(-0.25, -1.0, cb))
 			if sa > 0.4:
-				col = col.lerp(skin, 0.38 * sa) # labio superior palido sobre a glande (ref: labios palidos selados)
+				col = col.lerp(skin, 0.12 * sa) # loop8: labio superior rosa-palido legivel # labio superior palido sobre a glande (ref: labios palidos selados)
 			colors.append(col)
 	for i in major:
 		for j in minor:
@@ -2625,7 +2625,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		cam_dir0 = (_camera.global_position - origin).normalized()
 	var cam_radial0 := cam_dir0 - axis * cam_dir0.dot(axis)
 	cam_radial0 = cam_radial0.normalized() if cam_radial0.length() > 0.2 else side
-	var ring_basis := Basis(side * ring_r * 0.94, upv * ring_r * lerpf(0.84, 0.97, shallow), # caminho 0,94/0,70-0,80: fatores levam o labio a superficie
+	var ring_basis := Basis(side * ring_r * 0.94, upv * ring_r * lerpf(0.93, 0.99, shallow), # caminho 0,94/0,70-0,80: fatores levam o labio a superficie
 		axis * ring_r * lerpf(0.98, 1.22, shallow)) # volume axial: labio envolve, nao arruela
 	var ring_c: Vector3 = origin.lerp(fr["lip_c"], 0.85 + 0.08 * suction) # camada 2: centro mais junto da boca; succao acompanha a retirada
 	var ring_proj := lerpf(-0.007, -0.020, shallow) - 0.004 * suction # + dentro, - frente; projecao menor na rasa, sobe no pico de sucção (ref d9988248)
