@@ -1311,8 +1311,10 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 				# borda desce ~62 mm p/ 1,689, franja reta baixa (ref 5e).
 				v.y -= 0.018 * f # franja baixa: ref d9988248 franja reta ate sobre a sobrancelha (a folha inteira desce, sem faixa de testa)
 				v.z += 0.010 * f
-				if ax < 0.105 and v.y > 1.650 and v.y < 1.735:
+				if ax < 0.125 and v.y > 1.650 and v.y < 1.735:
 					v.y = maxf(v.y, 1.680) # plato reto mais baixo (a 1,695 lia capacete)
+				if ax < 0.115 and v.y > 1.660 and v.y < 1.710:
+					v.y = lerpf(v.y, 1.686, 0.65) # borda da franja suavizada p/ reta (serrilhado)
 				v.y -= 0.014 * smoothstep(0.070, 0.095, ax) * (1.0 - smoothstep(0.105, 0.130, ax)) * (1.0 - smoothstep(1.72, 1.84, v.y)) # loop9: fecha entalhe lateral
 			if v.y < 1.64 and ax > 0.045:
 				# lamina: mecha baixa colapsa atras da mandibula (ref bob curto)
@@ -3434,8 +3436,8 @@ func _build_face_draw() -> void:
 		var lash_pts: Array = []
 		for k in 25:
 			var u := -1.0 + 2.0 * float(k) / 24.0
-			lash_pts.append(Vector3(u * 0.032, -0.011 * (1.0 - u * u) - 0.006 - 0.007 * pow(absf(u), 2.0), 0.0015))
-		var lash := _outline_curve3d(lash_pts, 0.0068, Color(0.08, 0.05, 0.06))
+			lash_pts.append(Vector3(u * 0.028, -0.011 * (1.0 - u * u) - 0.006 - 0.007 * pow(absf(u), 2.0), 0.0015))
+		var lash := _outline_curve3d(lash_pts, 0.0058, Color(0.08, 0.05, 0.06))
 		lash.name = "RostoCilios"; add_child(lash)
 		_front_outline["face_lash_%d" % sx] = lash
 		var low_pts: Array = []
@@ -3448,17 +3450,17 @@ func _build_face_draw() -> void:
 		var brow_pts: Array = []
 		for k in 25:
 			var u := -1.0 + 2.0 * float(k) / 24.0
-			brow_pts.append(Vector3(u * 0.030, -0.006 * (1.0 - u * u) + 0.003 * u * float(sx), 0.0))
-		var brow := _outline_curve3d(brow_pts, 0.0026, Color(0.20, 0.14, 0.12))
+			brow_pts.append(Vector3(u * 0.033, -0.006 * (1.0 - u * u) + 0.003 * u * float(sx), 0.0))
+		var brow := _outline_curve3d(brow_pts, 0.0034, Color(0.16, 0.10, 0.09))
 		brow.name = "RostoSobrancelha"; add_child(brow)
 		_front_outline["face_brow_%d" % sx] = brow
-		var pb := _face_skin_cap(Vector3(-sx * 0.0314, -0.026, 0.0627), 0.26, skin_mat)
+		var pb := _face_skin_cap(Vector3(-sx * 0.0314, -0.026, 0.0627), 0.22, skin_mat)
 		pb.name = "RostoRemendo_brow_%d" % sx; add_child(pb)
 		_front_outline["face_patch_brow_%d" % sx] = pb
-		var pl := _face_skin_cap(Vector3(-sx * 0.020, 0.014, 0.0694), 0.22, skin_mat)
+		var pl := _face_skin_cap(Vector3(-sx * 0.012, 0.010, 0.070), 0.06, skin_mat)
 		pl.name = "RostoRemendo_low_%d" % sx; add_child(pl)
 		_front_outline["face_patch_low_%d" % sx] = pl
-		var pu2 := _face_skin_cap(Vector3(-sx * 0.0255, -0.045, 0.0545), 0.22, skin_mat)
+		var pu2 := _face_skin_cap(Vector3(-sx * 0.0255, -0.045, 0.0545), 0.16, skin_mat)
 		pu2.name = "RostoRemendo_up_%d" % sx; add_child(pu2)
 		_front_outline["face_patch_up_%d" % sx] = pu2
 
@@ -3639,7 +3641,7 @@ func _update_front_outline() -> void:
 			n.global_transform = Transform3D(fbasis, eye_c + hfront2 * 0.046 + hup2 * 0.014)
 		var brow_n := _front_outline["face_brow_%d" % sx] as Node3D
 		brow_n.visible = face_on and brow_b != Vector3.ZERO # malha afundada; arco fino desenhado
-		brow_n.global_transform = Transform3D(fbasis, brow_b + hfront2 * 0.048 + hup2 * 0.004)
+		brow_n.global_transform = Transform3D(fbasis, brow_b + hfront2 * 0.055 + hup2 * 0.004)
 		# Remendos de pele (calotas da esfera da cabeca) sobre os
 		# buracos da malha: a pele DELE aparece por tras. O arco
 		# fino desenhado fica POR CIMA do remendo.
