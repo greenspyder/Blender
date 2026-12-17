@@ -1261,9 +1261,11 @@ func _apply_hair_front_fix() -> void:
 			elif _pose_id == "blow_grossa" and nm.contains("hair_front_004"):
 				(node as MeshInstance3D).visible = true
 				_shape_blow_hair_front(node as MeshInstance3D)
-			elif _pose_id == "blow_grossa" and (nm.contains("hair_back") or nm.contains("head_002") or nm.contains("head_003")):
+			elif _pose_id == "blow_grossa" and (nm.contains("hair_back") or nm.contains("head_003")):
 				(node as MeshInstance3D).visible = true
 				_shape_blow_hair_back(node as MeshInstance3D)
+			elif _pose_id == "blow_grossa" and nm.contains("head_002"):
+				_shape_blow_face_eyes(node as MeshInstance3D)
 
 
 ## Molde da franja/mechas da blow_grossa sobre a hair_front_004 ja
@@ -1335,6 +1337,73 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 			fixed.surface_set_name(ns, snm)
 	mi.mesh = fixed
 
+
+## Olho da blow_grossa (rodada 3, ref d9988248/5edcd3fc): o rosto dela
+## e o head_002. O globo `eyes.002` lia disco escuro enorme abaixo da
+## palpebra — a iris dominava o rosto. Encolhe o globo POR OLHO
+## (cluster pelo sinal de x no espaco de repouso do GLB) em x/y e
+## recua a cornea em z, para a iris virar fresta sob a linha do cilio
+## desenhado. A cunha cinza na testa, o triangulo preto e os cacos no
+## canto do olho NAO sao esta malha: sao BURACOS da pele do rosto
+## (skin.face.003) por onde o rosto DELE aparece — sondas de ocultacao
+## (surf a surf, no head_002 inteiro e nos body_*) fecharam nisso.
+## Quem cobre sao as calotas de pele (RostoRemendo_*) ancoradas no
+## centro do craniao; o arco fino desenhado (RostoSobrancelha) marca
+## a sobrancelha. Os cilios de malha (`eyelashes.002`) saem por
+## alpha 0 em _override_skin_hair_albedo.
+func _shape_blow_face_eyes(mi: MeshInstance3D) -> void:
+	var src := mi.mesh as ArrayMesh
+	if src == null:
+		return
+	var fixed := ArrayMesh.new()
+	for b in src.get_blend_shape_count():
+		fixed.add_blend_shape(src.get_blend_shape_name(b))
+	var shrink := Vector3(0.72, 0.46, 0.92)
+	for s in src.get_surface_count():
+		var arrays: Array = src.surface_get_arrays(s)
+		if arrays.is_empty():
+			continue
+		var mat := src.surface_get_material(s)
+		var mnm := String(mat.resource_name) if mat != null else ""
+		if mnm == "eyes.002":
+			var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			var lo := verts[0]
+			var hi := verts[0]
+			for v in verts:
+				lo = lo.min(v)
+				hi = hi.max(v)
+			var c := (lo + hi) * 0.5
+			for side in [-1.0, 1.0]:
+				var n := 0
+				var ctr := Vector3.ZERO
+				for v in verts:
+					if signf(v.x - c.x) == side:
+						ctr += v
+						n += 1
+				if n == 0:
+					continue
+				ctr /= float(n)
+				for i in verts.size():
+					var v := verts[i]
+					if signf(v.x - c.x) == side:
+						var d := v - ctr
+						verts[i] = ctr + Vector3(d.x * shrink.x, d.y * shrink.y, d.z * shrink.z)
+			arrays[Mesh.ARRAY_VERTEX] = verts
+		elif mnm == "hair.sam.007":
+			# Os fios de hair.sam.007 na testa ficam DENTRO da cabeca
+			# (z 0,00-0,08 contra pele 0,13) e os buracos da pele
+			# mostram o rosto DELE por tras. Mover os fios nao cobre
+			# (o skinning leva a banda para o lado, medido nas
+			# variantes +0,095/+0,120/+0,150): quem cobre sao os
+			# remendos de pele (RostoRemendo_*) ancorados nos ossos.
+			pass
+		fixed.add_surface_from_arrays(src.surface_get_primitive_type(s), arrays, src.surface_get_blend_shape_arrays(s))
+		var ns := fixed.get_surface_count() - 1
+		fixed.surface_set_material(ns, src.surface_get_material(s))
+		var snm := src.surface_get_name(s)
+		if snm != "":
+			fixed.surface_set_name(ns, snm)
+	mi.mesh = fixed
 
 ## Cortina/rabode cavalo da blow_grossa: ref 5e e bob curto ate
 ## mandibula/pescoco, nao massa preta descendo ao peito. Comprime
@@ -3352,6 +3421,15 @@ func _outline_curve3d(points: Array, width: float, col: Color) -> MeshInstance3D
 ## rejeitadas: palpebra 0,38 rad (abre mais), olho escondido
 ## (buraco escuro), amendoa desenhada (patch palido + crescente).
 func _build_face_draw() -> void:
+	# Remendos de pele (ref d9988248): a pele do rosto tem recortes em
+	# forma de sobrancelha/fresta inferior/triangulo na testa; na
+	# blow_grossa a geometria que os cobria nao acompanha, e o rosto
+	# DELE aparece por tras (cunha cinza na testa, cacos no canto do
+	# olho, triangulo preto). Cada remendo e uma CALOTA da esfera da
+	# cabeca (R 75 mm, centro atras do olho), curvada como a testa, e
+	# ancora no centro do craniao no _update_front_outline. Direcoes
+	# medidas no palco (vermelho r22-r26, jacobiano tela/local).
+	var skin_mat := _patch_mat(Color(0.97, 0.78, 0.66))
 	for sx in [-1, 1]:
 		var lash_pts: Array = []
 		for k in 25:
@@ -3374,6 +3452,48 @@ func _build_face_draw() -> void:
 		var brow := _outline_curve3d(brow_pts, 0.0026, Color(0.20, 0.14, 0.12))
 		brow.name = "RostoSobrancelha"; add_child(brow)
 		_front_outline["face_brow_%d" % sx] = brow
+		var pb := _face_skin_cap(Vector3(-sx * 0.0314, -0.026, 0.0627), 0.26, skin_mat)
+		pb.name = "RostoRemendo_brow_%d" % sx; add_child(pb)
+		_front_outline["face_patch_brow_%d" % sx] = pb
+		var pl := _face_skin_cap(Vector3(-sx * 0.020, 0.014, 0.0694), 0.22, skin_mat)
+		pl.name = "RostoRemendo_low_%d" % sx; add_child(pl)
+		_front_outline["face_patch_low_%d" % sx] = pl
+		var pu2 := _face_skin_cap(Vector3(-sx * 0.0255, -0.045, 0.0545), 0.22, skin_mat)
+		pu2.name = "RostoRemendo_up_%d" % sx; add_child(pu2)
+		_front_outline["face_patch_up_%d" % sx] = pu2
+
+
+## Calota esferica: direcao central d0 (na moldura local hlat/hup/
+## hfront, do centro da esfera da cabeca), raio angular `ang`.
+## R da cabeca fixo em 75 mm; o raio da calota acompanha a testa.
+func _face_skin_cap(d0: Vector3, ang: float, mat: StandardMaterial3D) -> MeshInstance3D:
+	var R := 0.075
+	var d := d0.normalized()
+	var e1 := d.cross(Vector3.UP)
+	if e1.length() < 0.1:
+		e1 = d.cross(Vector3.RIGHT)
+	e1 = e1.normalized()
+	var e2 := d.cross(e1).normalized()
+	var na := 8
+	var nph := 14
+	var verts := PackedVector3Array()
+	var idx := PackedInt32Array()
+	for ia in na + 1:
+		var a := ang * float(ia) / float(na)
+		for iph in nph:
+			var ph := TAU * float(iph) / float(nph)
+			var dirv := d * cos(a) + (e1 * cos(ph) + e2 * sin(ph)) * sin(a)
+			verts.append(dirv * R)
+	for ia in na:
+		for iph in nph:
+			var a0 := ia * nph + iph
+			var a1 := ia * nph + (iph + 1) % nph
+			var b0 := (ia + 1) * nph + iph
+			var b1 := (ia + 1) * nph + (iph + 1) % nph
+			idx.append_array([a0, a1, b0, a1, b1, b0])
+	var mi := _patch_mesh(verts, idx, mat.albedo_color)
+	mi.material_override = mat
+	return mi
 
 func _build_front_outline() -> void:
 	var line := Color(0.55, 0.36, 0.34) # lineart marrom-rosado suave
@@ -3520,6 +3640,20 @@ func _update_front_outline() -> void:
 		var brow_n := _front_outline["face_brow_%d" % sx] as Node3D
 		brow_n.visible = face_on and brow_b != Vector3.ZERO # malha afundada; arco fino desenhado
 		brow_n.global_transform = Transform3D(fbasis, brow_b + hfront2 * 0.048 + hup2 * 0.004)
+		# Remendos de pele (calotas da esfera da cabeca) sobre os
+		# buracos da malha: a pele DELE aparece por tras. O arco
+		# fino desenhado fica POR CIMA do remendo.
+		var cr := 0.075
+		var c_world := eye_c - hfront2 * (cr - 0.046)
+		var pb := _front_outline["face_patch_brow_%d" % sx] as Node3D
+		pb.visible = face_on and brow_b != Vector3.ZERO
+		pb.global_transform = Transform3D(fbasis, c_world)
+		var pl := _front_outline["face_patch_low_%d" % sx] as Node3D
+		pl.visible = face_on and brow_b != Vector3.ZERO
+		pl.global_transform = Transform3D(fbasis, c_world)
+		var pu := _front_outline["face_patch_up_%d" % sx] as Node3D
+		pu.visible = face_on and brow_b != Vector3.ZERO
+		pu.global_transform = Transform3D(fbasis, c_world)
 	# Clavicula no frame do tronco. Na blow a altura atual le
 	# saboneteira abaixo do choker; na frontal em pe a mesma altura
 	# cai sob o queixo e duplica o choker, entao fora da blow o
@@ -4588,6 +4722,17 @@ func _override_skin_hair_albedo() -> void:
 				scale = SKIN_ALBEDO_SCALE
 				textured = true
 				n_skin += 1
+			elif _pose_id == "blow_grossa" and nm == "eyelashes.002":
+				# Rodada 3 olhos (2026-12-17): os cilios de malha liam
+				# cacos cinza/violeta no canto externo do olho. Saem
+				# por alpha 0; a linha de cilios desenhada
+				# (RostoCilios) fica no lugar.
+				var dup_hide := mat.duplicate() as StandardMaterial3D
+				dup_hide.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+				dup_hide.albedo_color = Color(1.0, 1.0, 1.0, 0.0)
+				dup_hide.roughness = 1.0
+				mi.set_surface_override_material(s, dup_hide)
+				continue
 			elif nm == "skin.patch.interior" and _pose_id == "opening":
 				scale = Vector3(1.95, 1.80, 1.84) # interior rosa, nao vermelho saturado (ref 81)
 			elif nm == "canal.vaginal" and _pose_id == "opening":
