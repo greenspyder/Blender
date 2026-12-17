@@ -77,7 +77,7 @@ const JAW_OUT_M := 0.025
 const CHIN_OUT_M := 0.005
 ## Lingua: alem da retracao herdada, avanco da ponta sob a haste
 ## na fase rasa (pressao por baixo, d9988248).
-const TONGUE_FWD_MM := 20.0 # noite R1 (refs novas): ponta mais perto do labio na rasa (medida 24-27 mm; era 16)
+const TONGUE_FWD_MM := 4.0 # R7 passo 3 (escada -2 mm/por passo, folha por passo; passo 2 (6) = 15,0 mm t00)
 ## Porte manual do sandbox generico de boca (Claude, 2026-12-16;
 ## tecnica provada fora do produto, numeros da cabeca procedural
 ## dele, nao desta malha): mandibula = rotacao + deslize do
