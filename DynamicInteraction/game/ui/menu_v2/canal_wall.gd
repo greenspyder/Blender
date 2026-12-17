@@ -19,8 +19,8 @@ extends RefCounted
 ## (0 = base, 1 = ponta): haste ~34 mm de raio de contato, glande
 ## um pouco mais larga perto da ponta. Medido: haste real 22-31 mm
 ## de raio (secao eliptica), margem de contato por cima.
-const RADIUS_TABLE := [[0.0, 0.031], [0.5, 0.032], [0.82, 0.033],
-	[0.95, 0.036], [1.0, 0.034]]
+const RADIUS_TABLE := [[0.0, 0.031], [0.5, 0.032], [0.82, 0.035],
+	[0.95, 0.040], [1.0, 0.038]]
 const MAX_DISP := 0.045
 
 var _mi: MeshInstance3D = null
@@ -161,8 +161,8 @@ func update(skeleton: Skeleton3D, piece_pts: Array, strength: float) -> void:
 						best_s = (acc + t * seg_len[i]) / total
 					acc += seg_len[i]
 				# Peso: regiao inserida; some na base e alem da ponta.
-				var peso := clampf((best_s - 0.20) / 0.15, 0.0, 1.0) \
-					* clampf((1.02 - best_s) / 0.10, 0.0, 1.0) * strength
+				var peso := clampf((best_s - 0.12) / 0.25, 0.0, 1.0) \
+					* clampf((1.06 - best_s) / 0.08, 0.0, 1.0) * strength
 				if peso <= 0.001 or best_d < 1e-6:
 					continue
 				var falta := clampf(radius_target(best_s) - best_d,
@@ -172,7 +172,24 @@ func update(skeleton: Skeleton3D, piece_pts: Array, strength: float) -> void:
 				pos[vi] += (pos[vi] - best_q) / best_d * falta
 				last_moved += 1
 				last_max_disp_mm = maxf(last_max_disp_mm, absf(falta) * 1000.0)
-			pos = _smooth(pos, 3, 0.35)
+			# Tampa do fundo: verts alem da ponta recolhem para a
+			# cupula da glande (parede nao passa da glande no fundo).
+			var tip: Vector3 = piece_pts[piece_pts.size() - 1]
+			var prev: Vector3 = piece_pts[piece_pts.size() - 2]
+			var axis := (tip - prev).normalized()
+			var cen := tip - axis * 0.010
+			for vi in pos.size():
+				var along := (pos[vi] - tip).dot(axis)
+				if along <= 0.0:
+					continue
+				var rel := pos[vi] - cen
+				var r := rel.length()
+				if r < 1e-6:
+					continue
+				var alvo := cen + rel / r * 0.034
+				var k := clampf(along / 0.03, 0.0, 1.0) * 0.85 * strength
+				pos[vi] = pos[vi].lerp(alvo, k)
+			pos = _smooth(pos, 6, 0.4)
 	_rebuild(pos)
 
 

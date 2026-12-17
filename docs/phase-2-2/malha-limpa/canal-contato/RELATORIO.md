@@ -55,3 +55,17 @@ calibre), borda inferior da parede serrilhada perto da base.
 Poses: ride/amazon/ass/boner/cum com parede (amazon guarda lateral
 zera a deformacao), opening/blow_grossa/base sem parede. Sem prova
 no S25; 0.1 aberto.
+
+## Loop c61 (residuais: fundo/glande t25/borda)
+
+Variantes simuladas nos bins ride (pares/fase, alem da ponta):
+A atual 384/56mm; B tampa fundo 326/26; C glande larga 377/42;
+D borda suave 276/48; E tampa+glande+borda+floor 272/30;
+**F E sem floor 242/24 (aplicada)**. Tampa: verts alem da ponta
+recolhem p/ cupula raio 34mm centrada 10mm atras da ponta;
+tabela glande 40/38mm; fade base 0,12-0,37; suavizacao 6x0,4.
+Aim t25: lateral da ponta 4,7mm (eixo osso); deslocar a peca
+p/ o eixo corta pares 220->196 (k=1); follow ride 0,90->1,0.
+Raio-X: parede menor abraçando, borda inferior mais lisa.
+Residual: glande ainda visivel a esquerda no t25 perfil;
+parede ainda 24mm alem da ponta no pior vertice.

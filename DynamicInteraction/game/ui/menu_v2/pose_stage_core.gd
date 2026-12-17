@@ -145,7 +145,7 @@ const BODY_SEP_AXIS_MM := {"ass": 30.0, "boner": 25.0, "cum": 20.0}
 ## nos), controle em linha reta intacto. Blow ganho menor: a cabeca
 ## dela se move ao redor da peca; seguir metade tira o desalinho sem
 ## apagar o movimento dela (e a mao dele acompanha a cabeca).
-const PAIR_FOLLOW_GAIN := {"blow": 0.0, "blow_grossa": 0.0, "ride": 0.90, "amazon": 0.95,
+const PAIR_FOLLOW_GAIN := {"blow": 0.0, "blow_grossa": 0.0, "ride": 1.0, "amazon": 0.95,
 	"ass": 0.95, "boner": 0.0, "cum": 0.0}
 const PAIR_FOLLOW_MAX := {"blow": 0.04, "blow_grossa": 0.04, "ride": 0.12, "amazon": 0.25,
 	"ass": 0.14, "boner": 0.0, "cum": 0.0}
