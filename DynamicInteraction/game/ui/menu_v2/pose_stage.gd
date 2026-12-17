@@ -4480,14 +4480,13 @@ func _update_patch_lineart() -> void:
 		return
 	if _patch_lineart == null:
 		_patch_lineart = Node3D.new(); _patch_lineart.name = "PatchLineartEntrada"; add_child(_patch_lineart)
-		var line := Color(0.40, 0.20, 0.22); var deep := Color(0.56, 0.27, 0.31); var pink := Color(0.90, 0.63, 0.59) # tons de pele/rosa da ref, nao badge rosa
+		var line := Color(0.55, 0.34, 0.34); var deep := Color(0.62, 0.36, 0.38); var pink := Color(0.93, 0.72, 0.66) # tons de pele/rosa da ref, nao badge rosa
 		var interior := _patch_disc(0.011, 0.030, deep); interior.position = Vector3(0, 0, 0.014); _patch_lineart.add_child(interior)
 		for sx in [-1.0, 1.0]:
 			var lip := _patch_disc(0.0075, 0.033, pink); lip.position = Vector3(sx * 0.010, 0, -0.004); _patch_lineart.add_child(lip)
-		var outline := _patch_ribbon(0.018, 0.037, 0.0018, line); outline.position.z = -0.008; _patch_lineart.add_child(outline)
-		_patch_slit = _patch_disc(0.003, 0.032, line); _patch_slit.position.z = -0.002; _patch_lineart.add_child(_patch_slit)
-		var anus_in := _patch_disc(0.006, 0.008, deep); anus_in.position = Vector3(0, 0.046, 0.008); _patch_lineart.add_child(anus_in)
-		var anus := _patch_ribbon(0.009, 0.011, 0.0016, line); anus.position = Vector3(0, 0.046, -0.006); _patch_lineart.add_child(anus)
+		var outline := _patch_ribbon(0.018, 0.037, 0.0011, line); outline.position.z = -0.008; _patch_lineart.add_child(outline)
+		_patch_slit = _patch_disc(0.0016, 0.028, line); _patch_slit.position.z = -0.002; _patch_lineart.add_child(_patch_slit)
+		var anus_in := _patch_disc(0.0035, 0.005, deep); anus_in.position = Vector3(0, 0.044, 0.004); _patch_lineart.add_child(anus_in)
 	_patch_lineart.visible = (not _clothes_on) or _pose_id == "opening"
 	if not _patch_lineart.visible:
 		return
@@ -4511,7 +4510,7 @@ func _update_patch_lineart() -> void:
 	var basis := Basis(lateral, upt, -postt).orthonormalized().scaled(Vector3(sc * (1.0 + 0.45 * _opening_amt), sc, sc))
 	_patch_lineart.global_transform = Transform3D(basis, mid - upv * oy + post * oz)
 	if _patch_slit != null:
-		_patch_slit.scale.x = 0.003 * (1.0 + 2.2 * _opening_amt)
+		_patch_slit.scale.x = 0.0016 * (1.0 + 2.2 * _opening_amt)
 
 func _apply_opening_amount(t: float) -> void:
 	if _opening_meshes.is_empty():

@@ -105,7 +105,7 @@ func sample(t: float) -> Dictionary:
 	var adduct := {"f_index": -0.05, "f_middle": 0.0, "f_ring": 0.04, "f_pinky": 0.05}
 	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
 		for seg in ["01", "02", "03"]:
-			var curl: float = {"01": -0.04, "02": -0.05, "03": -0.04}[seg]
+			var curl: float = {"01": 0.10, "02": 0.12, "03": 0.08}[seg]
 			for sfx in [".L", ".R"]:
 				var zz: float = adduct[finger] * a if seg == "01" else 0.0
 				if sfx == ".R":
@@ -113,12 +113,12 @@ func sample(t: float) -> Dictionary:
 				out["DEF-%s.%s%s" % [finger, seg, sfx]] = {"rot": Vector3(curl * a, 0.0, zz), "pos": Vector3.ZERO}
 	# Polegar opoe contra a banda (sem ele a mao le palma aberta).
 	for seg in ["01", "02", "03"]:
-		var tcurl: float = {"01": -0.04, "02": -0.05, "03": -0.04}[seg]
+		var tcurl: float = {"01": 0.08, "02": 0.10, "03": 0.06}[seg]
 		for sfx in [".L", ".R"]:
 			out["DEF-thumb.%s%s" % [seg, sfx]] = {"rot": Vector3(tcurl * a, 0.0, 0.0), "pos": Vector3.ZERO}
 	for sfx in [".L", ".R"]:
 		if out.has("DEF-hand" + sfx):
-			out["DEF-hand" + sfx]["scale"] = Vector3(1.38, 1.38, 1.38)
+			out["DEF-hand" + sfx]["scale"] = Vector3(1.16, 1.16, 1.16)
 	return out
 
 func bone_names() -> Array:
