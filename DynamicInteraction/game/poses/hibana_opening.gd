@@ -53,8 +53,8 @@ const OPEN_PULL := {
 	"DEF-upper_arm.R": Vector3(0.0, -0.20, -0.06),
 	"DEF-forearm.L": Vector3(-0.05, 0.18, 0.06),
 	"DEF-forearm.R": Vector3(-0.05, -0.18, -0.06),
-	"DEF-hand.L": Vector3(0.25, 0.0, 0.40),
-	"DEF-hand.R": Vector3(0.25, 0.0, -0.40),
+	"DEF-hand.L": Vector3(-0.35, 0.0, 0.25),
+	"DEF-hand.R": Vector3(-0.35, 0.0, -0.25),
 	"DEF-spine": Vector3(0.06, 0.0, 0.0),
 }
 
@@ -95,6 +95,9 @@ func sample(t: float) -> Dictionary:
 	# = dedos agrupados na lateral da coroa, menos garra branca.
 	# Loop 9c4c4fc: aducao maior + curl menor + giro da mao = palma
 	# contra a banda, dedos agrupados descendo (menos garra).
+	# Loop a681f8b3: punho x negativo desce a mao pela lateral da
+	# coroa (dedos p/ baixo, ref 81); x positivo jogava as pontas
+	# p/ o centro como garra fantasma (variantes renderizadas).
 	var adduct := {"f_index": -0.65, "f_middle": 0.0, "f_ring": 0.45, "f_pinky": 0.75}
 	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
 		for seg in ["01", "02", "03"]:
@@ -106,12 +109,12 @@ func sample(t: float) -> Dictionary:
 				out["DEF-%s.%s%s" % [finger, seg, sfx]] = {"rot": Vector3(curl * a, 0.0, zz), "pos": Vector3.ZERO}
 	# Polegar opoe contra a banda (sem ele a mao le palma aberta).
 	for seg in ["01", "02", "03"]:
-		var tcurl: float = {"01": 0.30, "02": 0.40, "03": 0.30}[seg]
+		var tcurl: float = {"01": 0.22, "02": 0.30, "03": 0.22}[seg]
 		for sfx in [".L", ".R"]:
 			out["DEF-thumb.%s%s" % [seg, sfx]] = {"rot": Vector3(tcurl * a, 0.0, 0.0), "pos": Vector3.ZERO}
 	for sfx in [".L", ".R"]:
 		if out.has("DEF-hand" + sfx):
-			out["DEF-hand" + sfx]["scale"] = Vector3(1.12, 1.12, 1.12)
+			out["DEF-hand" + sfx]["scale"] = Vector3(1.18, 1.18, 1.18)
 	return out
 
 func bone_names() -> Array:
