@@ -65,7 +65,7 @@ const LID_FOLLOW_BOT_RAD := -0.012 # 35% do superior, sinal inverso
 ## corpo um pouco mais baixo e mais reto. Tronco endireita por
 ## pitch negativo distribuido e a pelve desce BODY_LOWER_M; a mira
 ## do palco re-mira o par na garganta (selo nao regride).
-const STRAIGHTEN_PITCH := -0.16
+const STRAIGHTEN_PITCH := -0.19 # tronco mais ereto, cintura no quadro (ref)
 const BODY_LOWER_M := 0.090
 const CHEEK_OUT_M := 0.048 # bochecha cheia da ref, so por osso e sem tocar vertice
 const JAW_OUT_M := 0.025
@@ -99,8 +99,8 @@ const JAW_GLIDE_SPAN_DEG := 26.0
 ## estavam (selo nao regride), peitos encaram a camera nova do
 ## lado -X. Sinal medido no palco (render variante).
 const TORSO_YAW := 0.17
-const GROSSA_CAMERA_EYE := Vector3(0.14, 1.01, -0.90) # variante 0.24 rejeitada: massa preta no quadro # desloca o quadro: ele cortado a esquerda, cabeca/peitos no quadro
-const GROSSA_CAMERA_LOOK := Vector3(0.53, 0.81, -0.46)
+const GROSSA_CAMERA_EYE := Vector3(0.10, 0.97, -0.98) # recuada: cintura visivel abaixo dos peitos como na ref, ele cortado a esquerda
+const GROSSA_CAMERA_LOOK := Vector3(0.52, 0.76, -0.46)
 
 
 func id() -> String:
