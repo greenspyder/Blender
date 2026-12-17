@@ -3363,6 +3363,14 @@ func _build_front_outline() -> void:
 			var y := 0.034 - 0.008 * sin(u * PI * 0.82) + 0.004 * u * u
 			var z := 0.108 - 0.020 * u - 0.005 * sin(u * PI)
 			pts.append(Vector3(x, y, z))
+		# loopdc D: cova sombreada da saboneteira -- faixa larga tom
+		# de sombra de pele logo abaixo do arco (ref d9988248).
+		var cova_pts: Array = []
+		for pt in pts:
+			cova_pts.append(pt + Vector3(0, -0.0075, -0.0015))
+		var cova := _outline_curve3d(cova_pts, 0.0085, Color(0.88, 0.64, 0.56))
+		cova.name = "CovaSaboneteira"; add_child(cova)
+		_front_outline["cova_%d" % int(sx)] = cova
 		var clav := _outline_curve3d(pts, 0.0030, Color(0.42, 0.26, 0.25))
 		clav.name = "OutlineClavicula"; add_child(clav)
 		_front_outline["clav_%d" % int(sx)] = clav
@@ -3454,6 +3462,9 @@ func _update_front_outline() -> void:
 		var clav := _front_outline["clav_%d" % sx] as Node3D
 		clav.visible = unclothed
 		clav.global_transform = Transform3D(body_basis, chest)
+		var cova := _front_outline["cova_%d" % sx] as Node3D
+		cova.visible = unclothed
+		cova.global_transform = Transform3D(body_basis, chest)
 	# Choker no eixo do pescoco (spine.005 -> .006), so na blow.
 	var choker := _front_outline["choker"] as Node3D
 	var neck := _bone_world(_skeleton, "DEF-spine.005")

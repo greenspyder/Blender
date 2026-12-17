@@ -862,7 +862,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			target = c_deep + dir * seal_r
 		disp[vi] = target - world
 		pinned[vi] = 1
-	for _it in 8: # loop3d: difusao mais curta, sem risco do selo
+	for _it in 14: # loopdc B: difusao longa suaviza aba do labio
 		var nd := disp.duplicate()
 		for vi in n:
 			if active[vi] == 0 or pinned[vi] == 1:
@@ -883,10 +883,9 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			continue
 		if disp[vi].length() > 0.35:
 			disp[vi] = disp[vi].normalized() * 0.35
-		if disp[vi].length() > 0.018:
-			# loop3d: teto 18 mm -- 25 mm deixava risco pontudo marrom
-			# junto ao selo na funda.
-			disp[vi] = disp[vi].normalized() * 0.018
+		var disp_cap := 0.011 if mat_name == "skin.lips" else 0.018 # loopdc A: labio sem aba pontuda
+		if disp[vi].length() > disp_cap:
+			disp[vi] = disp[vi].normalized() * disp_cap
 		if mat_name == "skin.face.003":
 			# Bochecha: delta no repouso pelo osso dominante, pesos
 			# originais intactos (reweight p/ cabeca amassava, candD).
@@ -955,14 +954,14 @@ func _make_unit_torus() -> ArrayMesh:
 		var ca := cos(a)
 		var sa := sin(a)
 		var tube := 0.052 + 0.046 * pow(maxf(-sa, 0.0), 1.5) \
-			 + 0.062 * maxf(sa, 0.0) - 0.010 * pow(absf(ca), 3.0) # loop9: arco superior cheio cobre massa marrom
+			 + 0.040 * maxf(sa, 0.0) - 0.010 * pow(absf(ca), 3.0) # loopdc F: tubo superior fino, sem aba pontuda
 		var center := Vector3(ca * 0.96, sa * (0.80 if sa > 0.0 else 0.96), 0.0)
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
 			var b := TAU * float(j) / float(minor)
 			var cb := cos(b)
 			var sb := sin(b)
-			var axial := tube * 1.35 * sb
+			var axial := tube * 0.90 * sb # loopdc F: secao achatada
 			if sb < 0.0:
 				axial *= 0.35 # achata contra o rosto, sem argola saliente
 			verts.append(center + radial * (tube * cb) + Vector3(0.0, 0.0, axial))
@@ -1158,7 +1157,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	var ring_basis := Basis(side * ring_r * 0.94, upv * ring_r * lerpf(0.93, 0.99, shallow), # caminho 0,94/0,70-0,80: fatores levam o labio a superficie
 		axis * ring_r * lerpf(0.88, 1.05, shallow)) # loop9: anel encostado na bochecha, sem flutuar
 	var ring_c: Vector3 = origin.lerp(fr["lip_c"], 0.92 + 0.05 * suction) # camada 2: centro mais junto da boca; succao acompanha a retirada
-	var ring_proj := lerpf(-0.018, -0.032, shallow) - 0.004 * suction # + dentro, - frente; projecao menor na rasa, sobe no pico de sucção (ref d9988248)
+	var ring_proj := lerpf(-0.006, -0.032, shallow) # loopdc G: comissura atras da haste na funda - 0.004 * suction # + dentro, - frente; projecao menor na rasa, sobe no pico de sucção (ref d9988248)
 	_lip_ring.global_transform = Transform3D(ring_basis, ring_c + axis * ring_proj - upv * lerpf(0.004, 0.012, shallow)) # loop9: centro sobe na funda, arco superior cobre a massa marrom, arco superior cobre a massa marrom
 	if _clavicle.size() == 2 and _skeleton != null:
 		for i in 2:
@@ -1189,9 +1188,9 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# so um pouco mais legivel que o filme base, sem placa branca.
 		var exit_saliva := _saliva[1].material_override as StandardMaterial3D
 		var exit_gloss := _saliva[0].material_override as StandardMaterial3D
-		exit_saliva.albedo_color.a = lerpf(0.05, 0.10, wet_exit)
+		exit_saliva.albedo_color.a = lerpf(0.070, 0.12, wet_exit) # loopdc H # loopdc C: fio legivel na funda
 		exit_saliva.emission_energy_multiplier = lerpf(0.025, 0.055, wet_exit)
-		exit_gloss.albedo_color.a = lerpf(0.045, 0.09, wet_exit)
+		exit_gloss.albedo_color.a = lerpf(0.075, 0.10, wet_exit) # loopdc C: filme molhado na funda
 		exit_gloss.emission_energy_multiplier = lerpf(0.015, 0.035, wet_exit)
 		var lub := clampf(float(_canal_state.get("lubrication", 0.15)), 0.0, 1.0)
 		var wet := 0.45 + 0.55 * lub
@@ -1211,7 +1210,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# (+30 mm no pico), ROMPE no fim do ciclo (afina 40% e recolhe
 		# metade do esticamento) — d9988248 t2.8→t3.4 s.
 		var stretch := 0.030 * wet_exit * (1.0 - 0.5 * snap)
-		var strand_len := ((0.014 + 0.028 * shallow) * wet) + stretch * 0.6
+		var strand_len := ((0.018 + 0.028 * shallow) * wet) # loopdc H: fio curto na funda + stretch * 0.6 # loopdc C
 		var thin := 1.0 - 0.4 * snap
 		_saliva[1].global_transform = Transform3D(
 			Basis(side * 0.0013 * thin, upv * strand_len * 0.5, axis * 0.0013 * thin),
