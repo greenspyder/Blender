@@ -711,6 +711,14 @@ func penis_base_pose() -> Dictionary:
 
 ## Alvo peca 2026-12-15: masculino+peca juntos, ponta->ancora+15mm
 ## eixo em t=0 (medido palco 349b80c; ponta 110mm da pele dela).
+func camera_eye() -> Vector3:
+	return Vector3(0.0, 0.82, 2.30)
+
+
+func camera_look() -> Vector3:
+	return Vector3(0.08, 0.60, 0.0)
+
+
 func male_shift() -> Vector3:
 	return Vector3(-0.034, 0.142, -0.184)
 
