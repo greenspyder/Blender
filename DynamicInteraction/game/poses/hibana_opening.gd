@@ -77,11 +77,18 @@ func sample(t: float) -> Dictionary:
 	# Mesmo sinal do curl da base_pose (-0,45/-0,62/-0,45): o sinal
 	# positivo antigo cancelava a base e os dedos liam retos/planos
 	# no pico aberto (medido 2026-12-16, folha antes).
+	# Aducao (loop 5cddde0): dedos liam espalhados em garra (ponta
+	# do mindinho 36mm fora da do indicador na fechada). Fecha o
+	# leque p/ o medio ao agarrar; sinal espelhado por lado.
+	var adduct := {"f_index": -0.20, "f_middle": 0.0, "f_ring": 0.12, "f_pinky": 0.26}
 	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
 		for seg in ["01", "02", "03"]:
 			var curl: float = {"01": 0.95, "02": 1.15, "03": 0.85}[seg]
 			for sfx in [".L", ".R"]:
-				out["DEF-%s.%s%s" % [finger, seg, sfx]] = {"rot": Vector3(curl * a, 0.0, 0.0), "pos": Vector3.ZERO}
+				var zz: float = adduct[finger] * a if seg == "01" else 0.0
+				if sfx == ".R":
+					zz = -zz
+				out["DEF-%s.%s%s" % [finger, seg, sfx]] = {"rot": Vector3(curl * a, 0.0, zz), "pos": Vector3.ZERO}
 	# Polegar opoe contra a banda (sem ele a mao le palma aberta).
 	for seg in ["01", "02", "03"]:
 		var tcurl: float = {"01": 0.75, "02": 0.90, "03": 0.70}[seg]

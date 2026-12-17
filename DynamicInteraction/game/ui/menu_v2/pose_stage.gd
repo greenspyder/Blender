@@ -3946,7 +3946,10 @@ func _seat_opening_hands() -> void:
 		if ass_w == Vector3.ZERO:
 			continue
 		var sx := 1.0 if ass_w.x >= 0.0 else -1.0
-		var target := Vector3(sx * (0.175 + 0.028 * amt), 0.995 - 0.012 * amt, -0.118 - 0.018 * amt)
+		# Loop 5cddde0: pontas abertas mediam x 220-242mm, fora da banda
+		# (213mm) e atras da superficie = garra flutuando. Alvo mais
+		# medial/frente/baixo: palma e dedos pousam na coroa externa.
+		var target := Vector3(sx * (0.152 + 0.020 * amt), 0.975 - 0.010 * amt, -0.098 - 0.012 * amt)
 		for _step in 8:
 			_aim_bone_skel(_skeleton, "DEF-upper_arm." + side, "DEF-forearm." + side, target, 0.55)
 			_aim_bone_skel(_skeleton, "DEF-forearm." + side, "DEF-hand." + side, target, 0.7)
