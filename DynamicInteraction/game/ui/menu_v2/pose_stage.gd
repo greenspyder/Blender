@@ -1805,8 +1805,10 @@ func _press_blow_tongue() -> void:
 	if root_i < 0:
 		return
 	# +Y local entra na boca. -Y avanca a ponta. -Z desce ao labio inferior.
+	# Noite R1 (refs novas): pressao um pouco maior para a ponta ler
+	# junto ao labio inferior na fase rasa (medida ponta->labio 24-27 mm).
 	var p := _skeleton.get_bone_pose_position(root_i)
-	p += Vector3(0.0, -0.018 * press, -0.010 * press)
+	p += Vector3(0.0, -0.022 * press, -0.012 * press)
 	_skeleton.set_bone_pose_position(root_i, p)
 
 
@@ -2060,7 +2062,10 @@ func _blow_pin_ring() -> void:
 					var s_rest := clampf((src[vi] - entry_rest).dot(axis_rest), 0.0, 0.240)
 					var center: Vector3
 					var tube_r: float
-					var widen := 0.0006 + 0.0014 * clampf(canal_depth / 0.060, 0.0, 1.0)
+					# Ref 5e: a garganta alarga por dentro conforme a
+					# profundidade — folga fina na rasa, abrindo ate
+					# ~6 mm no fundo do engasgo (era 0,6-2,0 mm fixo).
+					var widen := 0.0008 + 0.0050 * pow(clampf(canal_depth / 0.060, 0.0, 1.0), 1.15)
 					# Entrada recolhida atras dos labios e tubo comprimido
 					# ao longo do eixo: o anel de entrada no plano da boca
 					# lia balao magenta no palco e a cauda autorada (240 mm)
@@ -2270,9 +2275,12 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			continue
 		var rel: Vector3 = world - origin
 		var along := rel.dot(axis)
-		# Labio so perto da boca: banda larga esticava o punho p/ fora.
-		var along_min := -0.006 if mat_name == "skin.lips" else (-0.02 if mat_name == "tongue" else -0.05)
-		var along_max := 0.006 if mat_name == "skin.lips" else (0.06 if mat_name == "tongue" else 0.10)
+		# Labio so perto da boca: banda larga esticava o punho p/ fora;
+		# +/-9 mm (medido: +/-14 mm piorava o selo em todas as fases,
+		# 42/27 contra 18-20/14 cruzamentos; +/-6 mm deixava a borda
+		# externa cruzar na rasa, 48/46).
+		var along_min := -0.009 if mat_name == "skin.lips" else (-0.02 if mat_name == "tongue" else -0.05)
+		var along_max := 0.009 if mat_name == "skin.lips" else (0.06 if mat_name == "tongue" else 0.10)
 		if along < along_min or along > along_max:
 			continue
 		active[vi] = 1
@@ -2287,8 +2295,11 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		if goal_r < 0.01:
 			continue
 		# Labio/lingua encostam na haste (anel selado, ref d9988248);
-		# parede/bochecha/dentes mantem folga p/ nao recriar cruzamento.
-		var seal_off := 0.0015 if mat_name == "skin.lips" else (0.0040 if mat_name == "tongue" else 0.010)
+		# parede/bochecha/dentes mantem folga p/ nao recriar cruzamento,
+		# e a folga da parede abre com a profundidade (garganta alarga
+		# por dentro, ref 5e).
+		var deep_frac := clampf(float(_canal_state.get("depth", 0.0)) / 0.060, 0.0, 1.0)
+		var seal_off := 0.0015 if mat_name == "skin.lips" else (0.0040 if mat_name == "tongue" else 0.010 + 0.003 * deep_frac)
 		var seal_r := goal_r + seal_off
 		if r >= seal_r:
 			# Bochecha cheia da referencia: massa ao redor da haste
@@ -2524,6 +2535,16 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		shallow = clampf(1.0 - float(_pose.engagement_fraction(_pose.frame_for_time(_time))), 0.0, 1.0)
 	# Continuidade sem salto (sandbox v2): smoothstep da fase rasa.
 	shallow = shallow * shallow * (3.0 - 2.0 * shallow)
+	# Succao (ref d9988248, segunda metade do ciclo): no pico de
+	# sucção o anel projeta um pouco mais e a boca acompanha a peca
+	# (centro puxa para a haste); o raio fecha — sempre sutil, sem
+	# circulo solto na frente do rosto.
+	var suction := 0.0
+	if _pose != null and _pose.has_method("frame_for_time") \
+			and _pose.has_method("_loop_phase"):
+		var cyc: float = float(_pose._loop_phase(_pose.frame_for_time(_time)))
+		if cyc > 0.5:
+			suction = sin(TAU * (cyc - 0.5))
 	# Regra da succao (Lucas 2026-12-16, ref d9988248): o anel so
 	# projeta p/ a frente quando a peca e puxada p/ fora — os labios
 	# acompanham a retirada selando. No avanco/mergulho o anel
@@ -2534,7 +2555,8 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# Anel na superficie da haste: fatores antigos punham o topo
 	# ~28 mm do centro contra raio ~55 mm (anel dentro da secao,
 	# boca lia pontos rosa). Agora sela no diametro local (ref 5e).
-	var ring_r := clampf(shaft_r * 0.96, 0.050, 0.057) * (1.0 - 0.03 * shallow)
+	var ring_r := clampf(shaft_r * 0.96, 0.050, 0.057) \
+		* (1.0 - 0.03 * shallow - 0.02 * suction)
 	var cam_dir0 := -axis
 	if _camera != null:
 		cam_dir0 = (_camera.global_position - origin).normalized()
@@ -2542,8 +2564,8 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	cam_radial0 = cam_radial0.normalized() if cam_radial0.length() > 0.2 else side
 	var ring_basis := Basis(side * ring_r * 0.94, upv * ring_r * 0.82, # caminho 0,94/0,70-0,80: fatores levam o labio a superficie
 		axis * ring_r * lerpf(0.62, 0.90, shallow)) # volume axial: labio envolve, nao arruela
-	var ring_c: Vector3 = origin.lerp(fr["lip_c"], 0.68) # camada 2: centro mais junto da boca, anel sela na haste (sem circulo solto)
-	var ring_proj := lerpf(0.004, -0.007, shallow) # + dentro, - frente; projecao menor na rasa: o selo abraca a glande visivel, nao flutua
+	var ring_c: Vector3 = origin.lerp(fr["lip_c"], 0.68 + 0.10 * suction) # camada 2: centro mais junto da boca; succao acompanha a retirada
+	var ring_proj := lerpf(0.004, -0.007, shallow) - 0.004 * suction # + dentro, - frente; projecao menor na rasa, sobe no pico de sucção (ref d9988248)
 	_lip_ring.global_transform = Transform3D(ring_basis, ring_c + axis * ring_proj) # centro assimetrico: arco superior fora da glande, inferior sem pendurar
 	# Lingua sob a haste: na fase rasa (profundidade baixa) avanca p/
 	# fora do anel e cresce; no pico recolhe sob a haste (ref d9988248).
@@ -4979,11 +5001,15 @@ func _apply_erection_geometry() -> void:
 			* Vector3(diam, len_f, diam))
 	# Glande proporcional ao exemplo (Lucas 2026-12-16): um pouco
 	# menor p/ a introducao inicial ser facil, aumento gradual sem
-	# escada ponta->haste — meio da haste -3% e glande -10% no
-	# diametro, transicao suave pelos pesos entre os ossos; o resto
-	# do caminho e a garganta alargando por dentro. So oral.
+	# escada ponta->haste — degraus de diametro uniformes nos pesos
+	# abaixo, transicao suave entre os ossos; o resto do caminho e
+	# a garganta alargando por dentro. So oral.
 	if _is_blow_pose():
-		for spec in [["DEF-Bone.002", 0.97], ["DEF-Bone.001", 0.90]]:
+		# Glande proporcional sem escada (ref 5e: aumento gradual
+		# ponta->haste): degraus de diametro mais uniformes entre os
+		# ossos (2,5% / 4,5% em vez de 3% / 7%); a glande segue "um
+		# pouco menor que a haste", sem banda distinta na juncao.
+		for spec in [["DEF-Bone.002", 0.975], ["DEF-Bone.001", 0.93]]:
 			var bidx := _penis_skeleton.find_bone(String(spec[0]))
 			if bidx < 0:
 				continue
