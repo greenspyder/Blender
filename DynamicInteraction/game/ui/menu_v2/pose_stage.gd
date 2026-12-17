@@ -5474,11 +5474,9 @@ func _override_skin_hair_albedo() -> void:
 				scale = BODY_SKIN_ALBEDO_SCALE
 				n_skin += 1
 			elif nm == "skin.face.003" or nm == "skin.face.004" or nm == "skin.lips":
+				# Lábios pálidos da referência: mesmo tratamento da pele do
+				# rosto, sem a linha vermelha separada do selo no blow.
 				scale = SKIN_ALBEDO_SCALE
-				if nm == "skin.lips" and _is_blow_pose():
-					# Anel labial le como anel (ref d9988248): labio
-					# rosado saturado contra a bochecha clara, so blow.
-					scale = Vector3(scale.x * 1.08, scale.y * 0.52, scale.z * 0.56) # labio palido selado ref 5e, sem listra vermelha
 				n_skin += 1
 			elif nm == "skin.face.002":
 				scale = SKIN_ALBEDO_SCALE
