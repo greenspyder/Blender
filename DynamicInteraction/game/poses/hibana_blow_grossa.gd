@@ -65,7 +65,7 @@ const LID_FOLLOW_BOT_RAD := -0.012 # 35% do superior, sinal inverso
 ## corpo um pouco mais baixo e mais reto. Tronco endireita por
 ## pitch negativo distribuido e a pelve desce BODY_LOWER_M; a mira
 ## do palco re-mira o par na garganta (selo nao regride).
-const STRAIGHTEN_PITCH := -0.19 # tronco mais ereto, cintura no quadro (ref)
+const STRAIGHTEN_PITCH := -0.22 # tronco mais ereto, cintura no quadro (ref)
 const BODY_LOWER_M := 0.090
 const CHEEK_OUT_M := 0.048 # bochecha cheia da ref, so por osso e sem tocar vertice
 const JAW_OUT_M := 0.025
@@ -98,9 +98,9 @@ const JAW_GLIDE_SPAN_DEG := 26.0
 ## cabeca contra-giram o mesmo total: boca/garganta/mira ficam onde
 ## estavam (selo nao regride), peitos encaram a camera nova do
 ## lado -X. Sinal medido no palco (render variante).
-const TORSO_YAW := 0.17
-const GROSSA_CAMERA_EYE := Vector3(0.10, 0.97, -0.98) # recuada: cintura visivel abaixo dos peitos como na ref, ele cortado a esquerda
-const GROSSA_CAMERA_LOOK := Vector3(0.52, 0.76, -0.46)
+const TORSO_YAW := 0.14
+const GROSSA_CAMERA_EYE := Vector3(0.04, 0.94, -0.92) # mais perto/baixo: cintura p/ cima como na ref, peitos grandes no quadro, ele cortado a esquerda
+const GROSSA_CAMERA_LOOK := Vector3(0.52, 0.74, -0.44)
 
 
 func id() -> String:
@@ -171,7 +171,7 @@ func sample(t: float) -> Dictionary:
 	# DEF): sem girar o ORG, o tronco gira e os peitos ficam de
 	# perfil (medido: DEF-breast imovel com TORSO_YAW). ORG .004+
 	# e colado no DEF pelo palco, entao o rosto nao gira junto.
-	_add(out, "ORG-spine.003", Vector3(STRAIGHTEN_PITCH, 0.72, 0.0), Vector3.ZERO) # peitos redondinhos virados p/ camera, forma H16 intacta
+	_add(out, "ORG-spine.003", Vector3(STRAIGHTEN_PITCH, 0.48, 0.0), Vector3.ZERO) # peitos redondinhos virados p/ camera, forma H16 intacta
 	_add(out, "DEF-spine", Vector3.ZERO, Vector3(0.0, 0.04, -BODY_LOWER_M))
 	# Boca para a grossura: labios e queixo acompanham a abertura.
 	for bone in LIP_BOT_BONES:

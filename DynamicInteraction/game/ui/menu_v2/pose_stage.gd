@@ -1226,6 +1226,8 @@ func _apply_hair_front_fix() -> void:
 			elif _pose_id == "blow_grossa" and nm.contains("hair_front_004"):
 				(node as MeshInstance3D).visible = true
 				_shape_blow_hair_front(node as MeshInstance3D)
+			elif _pose_id == "blow_grossa" and nm.contains("hair_back"):
+				_shape_blow_hair_back(node as MeshInstance3D)
 
 
 ## Molde da franja/mechas da blow_grossa sobre a hair_front_004 ja
@@ -1257,7 +1259,9 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 			var ax := absf(v.x)
 			if v.y > 1.62 and ax < 0.115 and v.z > 0.09:
 				# plato reto: a folha inteira desce (borda incluida,
-				# sem queda no topo que segurava o arco alto)
+				# sem queda no topo que segurava o arco alto).
+				# Baixar so a faixa da borda expos a testa (variante
+				# loop-ddd3bcf renderizada e rejeitada).
 				var f := (1.0 - smoothstep(0.085, 0.115, ax)) \
 						* smoothstep(1.62, 1.70, v.y)
 				v.y -= 0.048 * f
@@ -1265,11 +1269,46 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 			if v.y < 1.60 and ax > 0.060:
 				var f2 := clampf((1.60 - v.y) / 0.16, 0.0, 1.0) \
 						* smoothstep(0.060, 0.105, ax)
-				v.x = lerpf(v.x, signf(v.x) * 0.095, 0.65 * f2)
+				v.x = lerpf(v.x, signf(v.x) * 0.105, 0.75 * f2)
 				# ponta termina na mandibula/pescoco, nao no peito
 				if v.y < 1.60:
-					v.y = lerpf(v.y, 1.52 + (v.y - 1.52) * 0.15, f2)
-				v.z -= 0.040 * f2
+					v.y = lerpf(v.y, 1.54 + (v.y - 1.54) * 0.10, f2)
+				v.z -= 0.060 * f2
+			verts[i] = v
+		arrays[Mesh.ARRAY_VERTEX] = verts
+		fixed.add_surface_from_arrays(src.surface_get_primitive_type(s), arrays, src.surface_get_blend_shape_arrays(s))
+		var ns := fixed.get_surface_count() - 1
+		fixed.surface_set_material(ns, src.surface_get_material(s))
+		var snm := src.surface_get_name(s)
+		if snm != "":
+			fixed.surface_set_name(ns, snm)
+	mi.mesh = fixed
+
+
+## Cortina de tras da blow_grossa: na ref a mecha emoldura fina
+## ate mandibula/pescoco; a cortina crua desce ao peito de um
+## lado e lia massa preta sobre bochecha/tronco. Comprime a
+## parte baixa (y < 1,52 m) p/ terminar no pescoco, recua e
+## estreita um pouco. So esta pose.
+func _shape_blow_hair_back(mi: MeshInstance3D) -> void:
+	var src := mi.mesh as ArrayMesh
+	if src == null:
+		return
+	var fixed := ArrayMesh.new()
+	for b in src.get_blend_shape_count():
+		fixed.add_blend_shape(src.get_blend_shape_name(b))
+	for s in src.get_surface_count():
+		var arrays: Array = src.surface_get_arrays(s)
+		if arrays.is_empty():
+			continue
+		var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		for i in verts.size():
+			var v := verts[i]
+			if v.y < 1.55:
+				var f := clampf((1.55 - v.y) / 0.25, 0.0, 1.0)
+				v.y = lerpf(v.y, 1.52 + (v.y - 1.52) * 0.08, f)
+				v.x = lerpf(v.x, v.x * 0.82, f)
+				v.z -= 0.060 * f
 			verts[i] = v
 		arrays[Mesh.ARRAY_VERTEX] = verts
 		fixed.add_surface_from_arrays(src.surface_get_primitive_type(s), arrays, src.surface_get_blend_shape_arrays(s))
@@ -2406,16 +2445,16 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		var saliva_mat := StandardMaterial3D.new()
 		saliva_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		saliva_mat.cull_mode = BaseMaterial3D.CULL_DISABLED # base (side,up,axis) tem determinante negativo
-		saliva_mat.albedo_color = Color(0.94, 0.99, 1.0, 0.62)
+		saliva_mat.albedo_color = Color(0.94, 0.99, 1.0, 0.55)
 		saliva_mat.roughness = 0.03
 		saliva_mat.metallic_specular = 1.0
 		saliva_mat.emission_enabled = true
 		saliva_mat.emission = Color(0.55, 0.72, 0.85)
-		saliva_mat.emission_energy_multiplier = 0.34
+		saliva_mat.emission_energy_multiplier = 0.18
 		saliva_mat.render_priority = 10 # depois do lineart (SCREEN_TEXTURE apagava o transparente)
 		var gloss_mat := saliva_mat.duplicate() as StandardMaterial3D
-		gloss_mat.albedo_color = Color(0.94, 0.99, 1.0, 0.30)
-		gloss_mat.emission_energy_multiplier = 0.12
+		gloss_mat.albedo_color = Color(0.94, 0.99, 1.0, 0.18)
+		gloss_mat.emission_energy_multiplier = 0.05
 		for i in 6: # +brilho largo haste +fio queixo (ref: brilho molhado largo)
 			var drop := MeshInstance3D.new()
 			drop.name = "Saliva%d" % i
@@ -2436,7 +2475,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# Shader radial: borda macia (elipsoide StandardMaterial lia
 		# oval duro colado na bochecha).
 		var blush_shader := Shader.new()
-		blush_shader.code = "shader_type spatial;\nrender_mode unshaded, blend_mix, depth_draw_never, cull_back, fog_disabled, shadows_disabled;\nvarying vec3 lp;\nvoid vertex() { lp = VERTEX; }\nvoid fragment() { float r = length(lp.xy); ALBEDO = vec3(0.99, 0.52, 0.52); ALPHA = smoothstep(1.0, 0.05, r) * 0.38; }"
+		blush_shader.code = "shader_type spatial;\nrender_mode unshaded, blend_mix, depth_draw_never, cull_back, fog_disabled, shadows_disabled;\nvarying vec3 lp;\nvoid vertex() { lp = VERTEX; }\nvoid fragment() { float r = length(lp.xy); ALBEDO = vec3(0.99, 0.58, 0.56); ALPHA = pow(smoothstep(1.0, 0.0, r), 1.6) * 0.32; }"
 		var blush_mat := ShaderMaterial.new()
 		blush_mat.shader = blush_shader
 		blush_mat.render_priority = 10 # depois do lineart (SCREEN_TEXTURE apagava o transparente)
@@ -2496,7 +2535,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# 0: brilho molhado ao longo da haste fora da boca (lubrificacao)
 		var gloss_len := 0.060 + 0.035 * shallow
 		_saliva[0].global_transform = Transform3D(
-			Basis(side * 0.011, upv * 0.004, axis * gloss_len * 0.5), # brilho largo translucido, nao placa
+			Basis(side * 0.013, upv * 0.0028, axis * gloss_len * 0.5), # brilho largo translucido, nao placa
 			ring_c - axis * (0.085 + gloss_len * 0.4) + upv * (ring_r * 0.18) + cam_radial * (ring_r * 0.80))
 		# 1: fio escorrendo do labio inferior pela haste (estica na retirada)
 		var strand_len := (0.030 + 0.055 * shallow) * wet
@@ -2514,7 +2553,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			ring_c - axis * (0.010 + bridge_len * 0.5) + cam_radial * (ring_r * 0.92) - upv * (ring_r * 0.38))
 		# 4: segunda faixa de brilho molhado, lado inferior da haste
 		_saliva[4].global_transform = Transform3D(
-			Basis(side * 0.010, upv * 0.0035, axis * gloss_len * 0.42),
+			Basis(side * 0.012, upv * 0.0025, axis * gloss_len * 0.42),
 			ring_c - axis * (0.070 + gloss_len * 0.35) - upv * (ring_r * 0.30) + cam_radial * (ring_r * 0.86))
 		# 5: fio escorrendo do queixo (ref: saliva pingando do queixo)
 		var chin_len := (0.025 + 0.060 * shallow) * wet
@@ -2529,11 +2568,11 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			if cheek_b == Vector3.ZERO:
 				continue
 			var cheek_w := cheek_b.lerp(cheek_t, 0.55) if cheek_t != Vector3.ZERO else cheek_b
-			var bx := upv.cross(cam_dir).normalized() * 0.056 # blush grande ref: cobre bochecha e ponte
-			var by := cam_dir.cross(bx.normalized()).normalized() * 0.036
+			var bx := upv.cross(cam_dir).normalized() * 0.052 # blush grande ref: cobre bochecha e ponte
+			var by := cam_dir.cross(bx.normalized()).normalized() * 0.032
 			_blush[i].global_transform = Transform3D(
 				Basis(bx, by, cam_dir * 0.006),
-				cheek_w + cam_dir * 0.042 + upv * 0.010 + bx.normalized() * (-0.020 if i == 0 else 0.020)) # bx aponta p/ esquerda da tela: sinal p/ dentro
+				cheek_w + cam_dir * 0.050 + upv * 0.010 + bx.normalized() * (-0.020 if i == 0 else 0.020)) # bx aponta p/ esquerda da tela: sinal p/ dentro
 		# Ponte do nariz: une as bochechas como na ref (blush continuo)
 		var nose_w := (_bone_world(_skeleton, "DEF-cheek.T.L") + _bone_world(_skeleton, "DEF-cheek.T.R")) * 0.5
 		if nose_w != Vector3.ZERO:
@@ -3006,7 +3045,7 @@ func _add_blow_bed() -> void:
 	sbox.size = Vector3(0.74, 0.05, 0.76)
 	sheet.mesh = sbox
 	var smat := StandardMaterial3D.new()
-	smat.albedo_color = Color(0.42, 0.38, 0.46) # lencol claro dominava o quadro (mesa branca)
+	smat.albedo_color = Color(0.33, 0.31, 0.36) # lencol claro dominava o quadro (mesa branca)
 	smat.roughness = 0.95
 	sheet.material_override = smat
 	sheet.position = Vector3(0.30, 0.455, -0.84)
@@ -5289,8 +5328,8 @@ func _override_skin_hair_albedo() -> void:
 				# medido nas variantes). A 009 e a camada sombra.
 				dup.albedo_color = Color(0.035, 0.030, 0.052) if nm == "hair.sam.009" \
 						else Color(0.016, 0.015, 0.026)
-				dup.roughness = 0.55 if nm == "hair.sam.009" else 0.40
-				dup.metallic_specular = 0.55 if nm == "hair.sam.009" else 0.74
+				dup.roughness = 0.60 if nm == "hair.sam.009" else 0.58
+				dup.metallic_specular = 0.40 if nm == "hair.sam.009" else 0.45
 				dup.cull_mode = BaseMaterial3D.CULL_DISABLED
 				mi.set_surface_override_material(s, dup)
 				continue
