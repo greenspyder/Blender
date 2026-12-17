@@ -115,7 +115,7 @@ func sample(t: float) -> Dictionary:
 	for seg in ["01", "02", "03"]:
 		var tcurl: float = {"01": 0.08, "02": 0.10, "03": 0.06}[seg]
 		for sfx in [".L", ".R"]:
-			out["DEF-thumb.%s%s" % [seg, sfx]] = {"rot": Vector3(tcurl * a, 0.0, 0.0), "pos": Vector3.ZERO}
+			out["DEF-thumb.%s%s" % [seg, sfx]] = {"rot": Vector3(tcurl * a, 0.0, (-0.30 if sfx == ".L" else 0.30) * a), "pos": Vector3.ZERO, "scale": Vector3(0.82, 0.82, 0.82)}
 	for sfx in [".L", ".R"]:
 		if out.has("DEF-hand" + sfx):
 			out["DEF-hand" + sfx]["scale"] = Vector3(1.16, 1.16, 1.16)

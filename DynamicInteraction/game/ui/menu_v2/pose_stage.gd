@@ -4480,13 +4480,13 @@ func _update_patch_lineart() -> void:
 		return
 	if _patch_lineart == null:
 		_patch_lineart = Node3D.new(); _patch_lineart.name = "PatchLineartEntrada"; add_child(_patch_lineart)
-		var line := Color(0.55, 0.34, 0.34); var deep := Color(0.62, 0.36, 0.38); var pink := Color(0.93, 0.72, 0.66) # tons de pele/rosa da ref, nao badge rosa
+		var line := Color(0.55, 0.34, 0.34); var deep := Color(0.62, 0.36, 0.38); var pink := Color(0.95, 0.76, 0.70) # tons de pele/rosa da ref, nao badge rosa
 		var interior := _patch_disc(0.011, 0.030, deep); interior.position = Vector3(0, 0, 0.014); _patch_lineart.add_child(interior)
 		for sx in [-1.0, 1.0]:
-			var lip := _patch_disc(0.0075, 0.033, pink); lip.position = Vector3(sx * 0.010, 0, -0.004); _patch_lineart.add_child(lip)
+			var lip := _patch_disc(0.0075, 0.033, pink); lip.position = Vector3(sx * 0.009, 0, 0.002); lip.rotation.y = -sx * 0.38; lip.scale.z = 0.016; _patch_lineart.add_child(lip)
 		var outline := _patch_ribbon(0.018, 0.037, 0.0011, line); outline.position.z = -0.008; _patch_lineart.add_child(outline)
 		_patch_slit = _patch_disc(0.0016, 0.028, line); _patch_slit.position.z = -0.002; _patch_lineart.add_child(_patch_slit)
-		var anus_in := _patch_disc(0.0035, 0.005, deep); anus_in.position = Vector3(0, 0.044, 0.004); _patch_lineart.add_child(anus_in)
+		var anus_in := _patch_disc(0.0035, 0.005, deep); anus_in.position = Vector3(0, 0.040, 0.004); _patch_lineart.add_child(anus_in)
 	_patch_lineart.visible = (not _clothes_on) or _pose_id == "opening"
 	if not _patch_lineart.visible:
 		return
@@ -4501,9 +4501,9 @@ func _update_patch_lineart() -> void:
 	var post := Vector3(0, 0, -1)
 	post = (post - lateral * post.dot(lateral)).normalized()
 	var upv := lateral.cross(post).normalized()
-	var sc := 0.80
+	var sc := 0.76
 	var oz := 0.115
-	var oy := 0.092
+	var oy := 0.080
 	var tilt := 0.15 # leve acompanhamento da pelve sem embutir a entrada (0,38 escondia)
 	var upt := (upv * cos(tilt) + post * sin(tilt)).normalized()
 	var postt := (post * cos(tilt) - upv * sin(tilt)).normalized()
