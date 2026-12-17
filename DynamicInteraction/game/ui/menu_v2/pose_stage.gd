@@ -954,7 +954,7 @@ func _make_unit_torus() -> ArrayMesh:
 		var ca := cos(a)
 		var sa := sin(a)
 		var tube := 0.052 + 0.046 * pow(maxf(-sa, 0.0), 1.5) \
-			 + 0.040 * maxf(sa, 0.0) - 0.010 * pow(absf(ca), 3.0) # loopdc F: tubo superior fino, sem aba pontuda
+			 + 0.040 * maxf(sa, 0.0) - 0.026 * pow(absf(ca), 2.0) # loop3ae A: comissura afilada, sem pontinha palida
 		var center := Vector3(ca * 0.96, sa * (0.80 if sa > 0.0 else 0.96), 0.0)
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
@@ -1157,7 +1157,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	var ring_basis := Basis(side * ring_r * 0.94, upv * ring_r * lerpf(0.93, 0.99, shallow), # caminho 0,94/0,70-0,80: fatores levam o labio a superficie
 		axis * ring_r * lerpf(0.88, 1.05, shallow)) # loop9: anel encostado na bochecha, sem flutuar
 	var ring_c: Vector3 = origin.lerp(fr["lip_c"], 0.92 + 0.05 * suction) # camada 2: centro mais junto da boca; succao acompanha a retirada
-	var ring_proj := lerpf(-0.006, -0.032, shallow) # loopdc G: comissura atras da haste na funda - 0.004 * suction # + dentro, - frente; projecao menor na rasa, sobe no pico de sucção (ref d9988248)
+	var ring_proj := lerpf(0.006, -0.032, shallow) # loop3ae B: comissura atras da haste na funda; + dentro, - frente
 	_lip_ring.global_transform = Transform3D(ring_basis, ring_c + axis * ring_proj - upv * lerpf(0.004, 0.012, shallow)) # loop9: centro sobe na funda, arco superior cobre a massa marrom, arco superior cobre a massa marrom
 	if _clavicle.size() == 2 and _skeleton != null:
 		for i in 2:
