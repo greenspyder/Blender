@@ -1288,7 +1288,7 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 				# 1,666-1,696): a janela antiga so aplicava ~18 mm na
 				# borda e a testa lia enorme. Stretch cheio ate 1,78:
 				# borda desce ~62 mm p/ 1,689, franja reta baixa (ref 5e).
-				v.y -= 0.075 * f
+				v.y -= 0.0 * f # franja na fonte GLB (loop4)
 				v.z += 0.010 * f
 			if v.y < 1.64 and ax > 0.045:
 				# lamina: mecha baixa colapsa atras da mandibula (ref bob curto)
@@ -2438,8 +2438,8 @@ func _make_unit_torus() -> ArrayMesh:
 		var a := TAU * float(i) / float(major)
 		var ca := cos(a)
 		var sa := sin(a)
-		var tube := 0.060 + 0.062 * pow(maxf(-sa, 0.0), 1.5) \
-			 + 0.058 * maxf(sa, 0.0) - 0.014 * pow(absf(ca), 3.0)
+		var tube := 0.084 + 0.070 * pow(maxf(-sa, 0.0), 1.5) \
+			 + 0.078 * maxf(sa, 0.0) - 0.014 * pow(absf(ca), 3.0) # anel fechado legivel (loop4)
 		var center := Vector3(ca * 0.96, sa * (0.80 if sa > 0.0 else 0.96), 0.0)
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
@@ -2610,17 +2610,17 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# Anel na superficie da haste: fatores antigos punham o topo
 	# ~28 mm do centro contra raio ~55 mm (anel dentro da secao,
 	# boca lia pontos rosa). Agora sela no diametro local (ref 5e).
-	var ring_r := clampf(shaft_r * 1.06, 0.058, 0.066) \
+	var ring_r := clampf(shaft_r * 1.13, 0.065, 0.075) \
 		* (1.0 - 0.03 * shallow - 0.02 * suction)
 	var cam_dir0 := -axis
 	if _camera != null:
 		cam_dir0 = (_camera.global_position - origin).normalized()
 	var cam_radial0 := cam_dir0 - axis * cam_dir0.dot(axis)
 	cam_radial0 = cam_radial0.normalized() if cam_radial0.length() > 0.2 else side
-	var ring_basis := Basis(side * ring_r * 0.98, upv * ring_r * 0.92, # caminho 0,94/0,70-0,80: fatores levam o labio a superficie
-		axis * ring_r * lerpf(0.78, 1.05, shallow)) # volume axial: labio envolve, nao arruela
+	var ring_basis := Basis(side * ring_r * 0.94, upv * ring_r * 0.84, # caminho 0,94/0,70-0,80: fatores levam o labio a superficie
+		axis * ring_r * lerpf(0.98, 1.22, shallow)) # volume axial: labio envolve, nao arruela
 	var ring_c: Vector3 = origin.lerp(fr["lip_c"], 0.85 + 0.08 * suction) # camada 2: centro mais junto da boca; succao acompanha a retirada
-	var ring_proj := lerpf(0.000, -0.010, shallow) - 0.004 * suction # + dentro, - frente; projecao menor na rasa, sobe no pico de sucção (ref d9988248)
+	var ring_proj := lerpf(-0.007, -0.014, shallow) - 0.004 * suction # + dentro, - frente; projecao menor na rasa, sobe no pico de sucção (ref d9988248)
 	_lip_ring.global_transform = Transform3D(ring_basis, ring_c + axis * ring_proj - upv * 0.012) # centro assimetrico: arco superior fora da glande, inferior sem pendurar
 	# Lingua sob a haste: na fase rasa (profundidade baixa) avanca p/
 	# fora do anel e cresce; no pico recolhe sob a haste (ref d9988248).
