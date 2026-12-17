@@ -5401,9 +5401,9 @@ func _override_skin_hair_albedo() -> void:
 			elif nm == "skin.patch.interior" and _pose_id == "opening":
 				scale = Vector3(1.95, 1.80, 1.84) # interior rosa, nao vermelho saturado (ref 81)
 			elif nm == "canal.vaginal" and _pose_id == "opening":
-				scale = Vector3(0.78, 0.70, 0.74) # entrada escura, nao dente palido
+				scale = Vector3(1.02, 0.90, 0.94) # interior rosa claro (ref 81), nao blob violeta
 			elif nm == "patch.mesh.anatomica" and _pose_id == "opening":
-				scale = Vector3(2.05, 1.88, 1.88) # patch palido/rosa ref b1/81, sem coracao vermelho
+				scale = Vector3(1.80, 1.72, 1.76) # rosa menos saturado: lobos vermelhos nas coxas (r4)
 			elif nm == "skin.nipple.005":
 				# V-VAL-26 aparência: ver NIPPLE_ALBEDO_SCALE.
 				scale = NIPPLE_ALBEDO_SCALE

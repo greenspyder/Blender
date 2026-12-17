@@ -103,7 +103,9 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 					* smoothstep(0.832, 0.855, v.y) * (1.0 - smoothstep(0.865, 0.895, v.y))
 				if inner > 0.01:
 					var cc := cols[i]
-					cols[i] = cc.lerp(Color(0.24, 0.07, 0.08, cc.a), 0.96 * inner)
+					# R4: fenda escura estreita (ref 81), nao blob marrom —
+					# lerp 0.96/0.24,0.07,0.08 lia mancha larga no zoom.
+					cols[i] = cc.lerp(Color(0.30, 0.09, 0.10, cc.a), 0.72 * inner)
 				# Sombra de contato sob os dedos na coroa: mao palida
 				# flutuando vira mao pressionando (ref b1/81).
 				var contato := _gauss(ax, 0.132, 0.055) * _gauss(v.y, 0.950, 0.070) \
@@ -228,7 +230,10 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 				var ao_s := 0.024
 				var dobra_k := 0.18 + 0.02 * extra
 				if pose_id == "opening":
-					ao_k = 0.55 # sulco continuo estreito, sem sombra larga
+					# R4: AO central 0.55->0.35 — o disco interior do patch
+					# (vcol salmao assado) lia blob marrom escuro; ref 81 e
+					# parede rosada com fenda estreita.
+					ao_k = 0.35
 					ao_s = 0.013
 					dobra_k = 0.0
 				var ao := 1.0 - ao_k * _gauss(v.x, 0.0, ao_s) * sulco_y * dose \
