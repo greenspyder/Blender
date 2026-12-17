@@ -80,10 +80,10 @@ func sample(t: float) -> Dictionary:
 	# Aducao (loop 5cddde0): dedos liam espalhados em garra (ponta
 	# do mindinho 36mm fora da do indicador na fechada). Fecha o
 	# leque p/ o medio ao agarrar; sinal espelhado por lado.
-	var adduct := {"f_index": -0.20, "f_middle": 0.0, "f_ring": 0.12, "f_pinky": 0.26}
+	var adduct := {"f_index": -0.30, "f_middle": 0.0, "f_ring": 0.18, "f_pinky": 0.38}
 	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
 		for seg in ["01", "02", "03"]:
-			var curl: float = {"01": 0.95, "02": 1.15, "03": 0.85}[seg]
+			var curl: float = {"01": 1.05, "02": 1.28, "03": 0.95}[seg]
 			for sfx in [".L", ".R"]:
 				var zz: float = adduct[finger] * a if seg == "01" else 0.0
 				if sfx == ".R":
