@@ -1309,10 +1309,10 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 				# 1,666-1,696): a janela antiga so aplicava ~18 mm na
 				# borda e a testa lia enorme. Stretch cheio ate 1,78:
 				# borda desce ~62 mm p/ 1,689, franja reta baixa (ref 5e).
-				v.y -= 0.0 * f # franja na fonte GLB (loop4)
+				v.y -= 0.018 * f # franja baixa: ref d9988248 franja reta ate sobre a sobrancelha (a folha inteira desce, sem faixa de testa)
 				v.z += 0.010 * f
 				if ax < 0.105 and v.y > 1.650 and v.y < 1.735:
-					v.y = maxf(v.y, 1.695) # loop15: plato reto mais largo, sem dentes
+					v.y = maxf(v.y, 1.680) # plato reto mais baixo (a 1,695 lia capacete)
 				v.y -= 0.014 * smoothstep(0.070, 0.095, ax) * (1.0 - smoothstep(0.105, 0.130, ax)) * (1.0 - smoothstep(1.72, 1.84, v.y)) # loop9: fecha entalhe lateral
 			if v.y < 1.64 and ax > 0.045:
 				# lamina: mecha baixa colapsa atras da mandibula (ref bob curto)
