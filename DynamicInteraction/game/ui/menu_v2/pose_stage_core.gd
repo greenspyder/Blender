@@ -3111,7 +3111,7 @@ func _update_patch_lineart() -> void:
 			# Lineart: arco quebrado na borda externa do labio.
 			var a_from := -1.15 if sx > 0.0 else PI - 1.95
 			var a_to := 1.95 if sx > 0.0 else PI + 1.15
-			var arc := _patch_arc(sx * 0.0015, 0, 0.0155, 0.0325, a_from, a_to, 0.0009, -0.0035, line)
+			var arc := _patch_arc(sx * 0.0015, 0, 0.0155, 0.0325, a_from, a_to, 0.0016, -0.0035, line)
 			_patch_lineart.add_child(arc)
 			_patch_lips.append([arc, 0.0, sx])
 		# Fenda central (lineart fina, alarga abrindo).
@@ -3120,19 +3120,19 @@ func _update_patch_lineart() -> void:
 		_patch_lineart.add_child(_patch_slit)
 		# Anus do zero: anel pequeno separado acima da entrada,
 		# interior escuro + crescente de lineart embaixo (ref b1).
-		var anus_y := 0.044
+		var anus_y := 0.050
 		# Anus visivel sem alvo/badge: anel unico de lineart maior e
 		# mais grosso que o anterior (sumia no palco/base), centro em
 		# tom de pele com fenda minima e crescente rosado inferior.
-		var anus_center := _patch_teardrop(0.0078, 0.0054, skin)
+		var anus_center := _patch_teardrop(0.0102, 0.0088, Color(0.93, 0.62, 0.58))
 		anus_center.position = Vector3(0, anus_y, 0.001)
 		_patch_lineart.add_child(anus_center)
-		var anus_in := _patch_teardrop(0.0015, 0.0032, deep)
+		var anus_in := _patch_teardrop(0.0036, 0.0058, Color(0.50, 0.25, 0.27))
 		anus_in.position = Vector3(0, anus_y, -0.001)
 		_patch_lineart.add_child(anus_in)
-		var anus_rose := _patch_arc(0, anus_y - 0.0008, 0.0062, 0.0042, PI + 0.35, TAU - 0.35, 0.0022, -0.002, rose)
+		var anus_rose := _patch_arc(0, anus_y - 0.0008, 0.0078, 0.0064, PI + 0.35, TAU - 0.35, 0.0032, -0.002, Color(0.88, 0.52, 0.50))
 		_patch_lineart.add_child(anus_rose)
-		var anus_ring := _patch_arc(0, anus_y, 0.0095, 0.0068, 0.0, TAU, 0.0016, -0.0025, line)
+		var anus_ring := _patch_arc(0, anus_y, 0.0115, 0.0098, 0.0, TAU, 0.0026, -0.0025, Color(0.38, 0.20, 0.19))
 		_patch_lineart.add_child(anus_ring)
 	_patch_lineart.visible = (not _clothes_on) or _pose_id == "opening"
 	if not _patch_lineart.visible:
@@ -3156,14 +3156,18 @@ func _update_patch_lineart() -> void:
 	var postt := (post * cos(tilt) - upv * sin(tilt)).normalized()
 	var basis := Basis(lateral, upt, -postt).orthonormalized().scaled(Vector3(sc, sc, sc))
 	_patch_lineart.global_transform = Transform3D(basis, mid - upv * oy + post * oz)
-	# Abrir: labios separam lateralmente, interior/fenda alargam.
+	# Abrir (Lucas 2026-12-17): o desenho abre junto do morph, na
+	# mesma entrada -- labios separam de verdade, interior/fenda
+	# alargam e os montes cobrem os fragmentos do patch ao lado.
 	for entry in _patch_lips:
 		var node := entry[0] as Node3D
-		node.position.x = float(entry[1]) + float(entry[2]) * 0.0035 * _opening_amt
+		node.position.x = float(entry[1]) + float(entry[2]) * 0.0090 * _opening_amt
+		node.scale.x = 1.0 + 0.35 * _opening_amt
 	if _patch_interior != null:
-		_patch_interior.scale.x = 1.0 + 0.45 * _opening_amt
+		_patch_interior.scale.x = 1.0 + 1.6 * _opening_amt
+		_patch_interior.scale.y = 1.0 + 0.15 * _opening_amt
 	if _patch_slit != null:
-		_patch_slit.scale.x = 1.0 + 1.4 * _opening_amt
+		_patch_slit.scale.x = 1.0 + 3.0 * _opening_amt
 
 func _apply_opening_amount(t: float) -> void:
 	if _opening_meshes.is_empty():
