@@ -3883,24 +3883,10 @@ func _seat_opening_hands() -> void:
 		if ass_w == Vector3.ZERO:
 			continue
 		var sx := 1.0 if ass_w.x >= 0.0 else -1.0
-		var target := Vector3(sx * (0.142 + 0.018 * amt), 0.985 - 0.015 * amt, -0.158 - 0.010 * amt)
+		var target := Vector3(sx * (0.175 + 0.028 * amt), 0.995 - 0.012 * amt, -0.118 - 0.018 * amt)
 		for _step in 8:
 			_aim_bone_skel(_skeleton, "DEF-upper_arm." + side, "DEF-forearm." + side, target, 0.55)
 			_aim_bone_skel(_skeleton, "DEF-forearm." + side, "DEF-hand." + side, target, 0.7)
-		# Rotacao do punho (loop 6e8ea8b): sem ela a palma lia para
-		# cima, dedos retos p/ dentro sobre a prateleira e polegar
-		# pendurado lateral em garra. Gira no mundo: dedos p/ baixo
-		# enrolando a coroa externa, palma contra a banda.
-		var hi := _skeleton.find_bone("DEF-hand." + side)
-		if hi >= 0:
-			for spin in [[Vector3(0, 0, 1), -sx * (0.12 + 0.38 * amt)],
-					[Vector3(0, 1, 0), -sx * (0.10 + 0.34 * amt)],
-					[Vector3(1, 0, 0), -0.08 - 0.32 * amt]]:
-				var g: Transform3D = _skeleton.get_bone_global_pose(hi)
-				var la: Vector3 = (g.basis.inverse() * (_skeleton.global_transform.basis.inverse() * spin[0])).normalized()
-				_skeleton.set_bone_pose_rotation(hi,
-					_skeleton.get_bone_pose_rotation(hi) * Quaternion(la, float(spin[1])))
-				_skeleton.force_update_all_bone_transforms()
 	_skeleton.force_update_all_bone_transforms()
 
 
