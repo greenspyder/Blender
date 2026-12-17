@@ -1270,11 +1270,11 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 			if v.y < 1.60 and ax > 0.060:
 				var f2 := clampf((1.60 - v.y) / 0.16, 0.0, 1.0) \
 						* smoothstep(0.060, 0.105, ax)
-				v.x = lerpf(v.x, signf(v.x) * 0.115, 0.82 * f2)
+				v.x = lerpf(v.x, signf(v.x) * 0.125, 0.88 * f2)
 				# ponta termina na mandibula/pescoco, nao no peito
 				if v.y < 1.60:
-					v.y = lerpf(v.y, 1.54 + (v.y - 1.54) * 0.12, f2)
-				v.z -= 0.100 * f2
+					v.y = lerpf(v.y, 1.56 + (v.y - 1.56) * 0.10, f2)
+				v.z -= 0.160 * f2
 			verts[i] = v
 		arrays[Mesh.ARRAY_VERTEX] = verts
 		fixed.add_surface_from_arrays(src.surface_get_primitive_type(s), arrays, src.surface_get_blend_shape_arrays(s))
@@ -1307,9 +1307,9 @@ func _shape_blow_hair_back(mi: MeshInstance3D) -> void:
 			var v := verts[i]
 			if is_hair and v.y < 1.62:
 				var f := clampf((1.62 - v.y) / 0.25, 0.0, 1.0)
-				v.y = lerpf(v.y, 1.52 + (v.y - 1.52) * 0.08, f * 0.95)
-				v.x *= 1.0 - 0.30 * f
-				v.z -= 0.060 * f
+				v.y = lerpf(v.y, 1.56 + (v.y - 1.56) * 0.05, f * 0.98)
+				v.x *= 1.0 - 0.50 * f
+				v.z -= 0.090 * f
 			verts[i] = v
 		arrays[Mesh.ARRAY_VERTEX] = verts
 		fixed.add_surface_from_arrays(src.surface_get_primitive_type(s), arrays, src.surface_get_blend_shape_arrays(s))
@@ -2038,7 +2038,7 @@ func _blow_pin_ring() -> void:
 					var s_rest := clampf((src[vi] - entry_rest).dot(axis_rest), 0.0, 0.240)
 					var center: Vector3
 					var tube_r: float
-					var widen := 0.0010 + 0.0020 * clampf(canal_depth / 0.060, 0.0, 1.0)
+					var widen := 0.0006 + 0.0014 * clampf(canal_depth / 0.060, 0.0, 1.0)
 					# Entrada recolhida atras dos labios e tubo comprimido
 					# ao longo do eixo: o anel de entrada no plano da boca
 					# lia balao magenta no palco e a cauda autorada (240 mm)
@@ -2049,14 +2049,14 @@ func _blow_pin_ring() -> void:
 						tube_r = clampf(float(cl["radius"]), 0.020, 0.062) + widen
 						# Boca do tubo nasce selando atras do labio, nao
 						# circulo cheio na frente do rosto.
-						tube_r *= 0.48 + 0.52 * smoothstep(0.0, 0.055, s_rest)
+						tube_r *= 0.40 + 0.60 * smoothstep(0.0, 0.070, s_rest)
 					else:
 						var cl85 := _blow_cl_at(canal_cl, 0.070)
 						var d := s_rest - 0.085
 						center = (cl85["center"] as Vector3) + axis * (d * 0.14) \
 							- upv * ((_garganta_drop(s_rest) - _garganta_drop(0.085)) * 1.15)
 						tube_r = lerpf(maxf(float(cl85["radius"]), 0.020) + widen,
-							0.006, clampf(d / 0.070, 0.0, 1.0))
+							0.004, clampf(d / 0.070, 0.0, 1.0))
 					# Angulo do anel preservado do tubo original: radial
 					# em relacao ao centro autorado na mesma profundidade.
 					# Angulo do anel no repouso do tubo (topologia
@@ -2074,8 +2074,8 @@ func _blow_pin_ring() -> void:
 					# subir ao olho no raio-X (raio da haste grossa +
 					# folga punha o topo do anel na altura do olho);
 					# fundo mantem volume acompanhando a peca.
-					var ry := tube_r * (0.46 if dy > 0.0 else 0.58)
-					var goal_c := center + side * dx * tube_r * 0.82 + upv * dy * ry
+					var ry := tube_r * (0.40 if dy > 0.0 else 0.50)
+					var goal_c := center + side * dx * tube_r * 0.74 + upv * dy * ry
 					outv[vi] = head_xf.affine_inverse() * goal_c
 					var kc: int = 0
 					while kc < per:
@@ -2361,14 +2361,14 @@ func _make_unit_torus() -> ArrayMesh:
 	var major := 64
 	var minor := 20
 	var skin := Color(0.94, 0.76, 0.68)
-	var lip := Color(0.93, 0.74, 0.70) # palido como ref 5e/d9988248, nao vermelho
-	var inner := Color(0.88, 0.62, 0.62)
+	var lip := Color(0.94, 0.78, 0.74) # palido como ref 5e/d9988248, nao vermelho
+	var inner := Color(0.90, 0.68, 0.66)
 	for i in major + 1:
 		var a := TAU * float(i) / float(major)
 		var ca := cos(a)
 		var sa := sin(a)
-		var tube := 0.045 + 0.075 * pow(maxf(-sa, 0.0), 1.5) \
-			 + 0.055 * maxf(sa, 0.0) - 0.014 * pow(absf(ca), 3.0)
+		var tube := 0.038 + 0.058 * pow(maxf(-sa, 0.0), 1.5) \
+			 + 0.042 * maxf(sa, 0.0) - 0.012 * pow(absf(ca), 3.0)
 		var center := Vector3(ca * 0.94, sa * (0.70 if sa > 0.0 else 0.80), 0.0)
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
@@ -2434,7 +2434,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		sph.rings = 12
 		_tongue_tip.mesh = sph
 		var tongue_mat := StandardMaterial3D.new()
-		tongue_mat.albedo_color = Color(0.87, 0.56, 0.57)
+		tongue_mat.albedo_color = Color(0.88, 0.64, 0.63)
 		tongue_mat.roughness = 0.42
 		_tongue_tip.material_override = tongue_mat
 		_tongue_tip.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -2446,15 +2446,15 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		var saliva_mat := StandardMaterial3D.new()
 		saliva_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		saliva_mat.cull_mode = BaseMaterial3D.CULL_DISABLED # base (side,up,axis) tem determinante negativo
-		saliva_mat.albedo_color = Color(0.94, 0.99, 1.0, 0.55)
+		saliva_mat.albedo_color = Color(0.94, 0.99, 1.0, 0.38)
 		saliva_mat.roughness = 0.03
 		saliva_mat.metallic_specular = 1.0
 		saliva_mat.emission_enabled = true
 		saliva_mat.emission = Color(0.55, 0.72, 0.85)
-		saliva_mat.emission_energy_multiplier = 0.18
+		saliva_mat.emission_energy_multiplier = 0.08
 		saliva_mat.render_priority = 10 # depois do lineart (SCREEN_TEXTURE apagava o transparente)
 		var gloss_mat := saliva_mat.duplicate() as StandardMaterial3D
-		gloss_mat.albedo_color = Color(0.94, 0.99, 1.0, 0.18)
+		gloss_mat.albedo_color = Color(0.94, 0.99, 1.0, 0.12)
 		gloss_mat.emission_energy_multiplier = 0.05
 		for i in 6: # +brilho largo haste +fio queixo (ref: brilho molhado largo)
 			var drop := MeshInstance3D.new()
@@ -2507,13 +2507,13 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# estranho flutuando na frente do rosto. Na retirada o tubo
 	# alonga no eixo (labio esticando) e o raio fecha um pouco
 	# (succao), sem deformar vertice do rosto.
-	var ring_r := clampf(shaft_r * 0.96, 0.052, 0.060) * (1.0 - 0.03 * shallow)
+	var ring_r := clampf(shaft_r * 0.94, 0.050, 0.057) * (1.0 - 0.03 * shallow)
 	var cam_dir0 := -axis
 	if _camera != null:
 		cam_dir0 = (_camera.global_position - origin).normalized()
 	var cam_radial0 := cam_dir0 - axis * cam_dir0.dot(axis)
 	cam_radial0 = cam_radial0.normalized() if cam_radial0.length() > 0.2 else side
-	var ring_basis := Basis(side * ring_r * 0.90, upv * ring_r * 0.78, # topo achatado: anel nao sobe ao olho nem pende ao queixo
+	var ring_basis := Basis(side * ring_r * 0.90, upv * ring_r * 0.72, # topo achatado: anel nao sobe ao olho nem pende ao queixo
 		axis * ring_r * lerpf(0.62, 0.90, shallow)) # volume axial: labio envolve, nao arruela
 	var ring_c: Vector3 = origin.lerp(fr["lip_c"], 0.60)
 	var ring_proj := lerpf(0.005, -0.010, shallow) # + dentro, - frente
@@ -3032,24 +3032,24 @@ func _add_blow_bed() -> void:
 	bed.name = "BlowBed"
 	add_child(bed)
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.30, 0.24, 0.30)
+	mat.albedo_color = Color(0.27, 0.25, 0.24)
 	mat.roughness = 0.9
 	var top := MeshInstance3D.new()
 	var box := BoxMesh.new()
-	box.size = Vector3(0.70, 0.44, 0.72)
+	box.size = Vector3(0.50, 0.36, 0.54)
 	top.mesh = box
 	top.material_override = mat
-	top.position = Vector3(0.30, 0.22, -0.84)
+	top.position = Vector3(0.05, 0.18, -1.20)
 	bed.add_child(top)
 	var sheet := MeshInstance3D.new()
 	var sbox := BoxMesh.new()
-	sbox.size = Vector3(0.74, 0.05, 0.76)
+	sbox.size = Vector3(0.54, 0.05, 0.58)
 	sheet.mesh = sbox
 	var smat := StandardMaterial3D.new()
-	smat.albedo_color = Color(0.33, 0.31, 0.36) # lencol claro dominava o quadro (mesa branca)
+	smat.albedo_color = Color(0.30, 0.28, 0.26) # neutro escuro: roxo lia mesa no rodapé
 	smat.roughness = 0.95
 	sheet.material_override = smat
-	sheet.position = Vector3(0.30, 0.455, -0.84)
+	sheet.position = Vector3(0.05, 0.385, -1.20)
 	bed.add_child(sheet)
 
 
@@ -3512,7 +3512,7 @@ func _apply_pair_transforms() -> void:
 			# da peca: coxa direita vira massa na borda esquerda,
 			# esquerda some atras dela, pelve/base intactas (pivo
 			# na base), maos re-assentam por IK no mundo.
-			var rot_m := Basis(Vector3.UP, -1.05)
+			var rot_m := Basis(Vector3.UP, -1.02)
 			_male_model.transform = Transform3D(rot_m,
 					base_pt - rot_m * base_pt + rot_m * male_t)
 		else:
@@ -4588,6 +4588,14 @@ func _frame_camera() -> void:
 		# Base: já em coordenadas Godot.
 		eye = _pose.camera_eye()
 		look = _pose.camera_look()
+		if _pose_id == "blow_grossa":
+			# Retrato (celular): a camera fixa de paisagem virava close
+			# gigante com a cabeca cortada (teste do Lucas no aparelho).
+			# Afasta pelo aspecto p/ manter cabeca/cintura no quadro.
+			var vp := _camera.get_viewport().get_visible_rect().size
+			var aspect := vp.aspect() if vp.y > 0.0 else 16.0 / 9.0
+			var pull := clampf(1.15 / maxf(aspect, 0.2), 1.0, 2.05)
+			eye = look + (eye - look) * pull
 	elif _pose.has_method("camera_pos"):
 		# Cum: camera_pos/hips_pos estão em mundo do Blender (Z é a
 		# altura) — converte (x, y, z) Blender -> (x, z, y) Godot.
@@ -5538,7 +5546,7 @@ func _apply_xray() -> void:
 		# So faces frontais: frente+verso empilhados liam balao
 		# magenta solido sob a boca no palco.
 		mat.cull_mode = BaseMaterial3D.CULL_BACK
-		mat.albedo_color = Color(0.85, 0.0, 0.75, 0.31)
+		mat.albedo_color = Color(1.0, 0.45, 0.92, 0.32)
 		mat.no_depth_test = true
 		mat.render_priority = 4
 	else:
