@@ -1337,8 +1337,12 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 		var snm := src.surface_get_name(s)
 		if snm != "":
 			fixed.surface_set_name(ns, snm)
-	# Ponte baixa da franja na propria malha skinned. A borda acompanha
-	# o mesmo osso da cabeca da franja fonte; o topo recua 4 mm sob ela.
+	# Franja baixa curva na propria malha skinned (olhos8): a ponte
+	# plana da rodada 7 lia placa/retangulo preto. Esta folha abraça
+	# a testa (laterais recuam em z), afunila no topo sob a franja
+	# fonte e tem borda inferior com ondulacao leve de mechas, sem
+	# cobrir sobrancelha/olhos. Cobre o entalhe/triangulo da testa
+	# que volta sem ela (variante A renderizada).
 	var head_bind := -1
 	if mi.skin != null:
 		for b in mi.skin.get_bind_count():
@@ -1349,17 +1353,26 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 		var verts := PackedVector3Array(); var idx := PackedInt32Array()
 		var bones := PackedInt32Array(); var weights := PackedFloat32Array()
 		var normals := PackedVector3Array()
-		for row in 2:
-			for k in 17:
-				var u := -1.0 + 2.0 * float(k) / 16.0
-				var x := u * 0.095
-				var y := 1.655 + 0.030 * absf(x) + float(row) * (0.095 - 0.030 * absf(x))
-				var z := 0.185 - 0.004 * float(row)
-				verts.append(Vector3(x, y, z)); normals.append(Vector3(0, 0, 1))
+		var rows := 6
+		var cols := 33
+		for row in rows:
+			var t := float(row) / float(rows - 1)
+			for k in cols:
+				var u := -1.0 + 2.0 * float(k) / float(cols - 1)
+				var au := absf(u)
+				var x := u * 0.080 * (1.0 - 0.10 * t)
+				var bottom := 1.677 + 0.024 * pow(au, 2.2) \
+						+ 0.0030 * (0.5 - 0.5 * cos(u * PI * 7.0))
+				var y := bottom + (0.032 - 0.016 * au * au) * t
+				var z := 0.174 - 0.048 * au * au - 0.008 * t \
+						+ 0.003 * sin(t * PI)
+				verts.append(Vector3(x, y, z))
+				normals.append(Vector3(u * 0.55, 0.55, 1.0).normalized())
 				bones.append_array([head_bind, 0, 0, 0]); weights.append_array([1.0, 0.0, 0.0, 0.0])
-		for k in 16:
-			var a := k
-			idx.append_array([a, a + 1, a + 17, a + 1, a + 18, a + 17])
+		for row in rows - 1:
+			for k in cols - 1:
+				var a := row * cols + k
+				idx.append_array([a, a + 1, a + cols, a + 1, a + cols + 1, a + cols])
 		var arrays: Array = []; arrays.resize(Mesh.ARRAY_MAX)
 		arrays[Mesh.ARRAY_VERTEX] = verts; arrays[Mesh.ARRAY_NORMAL] = normals
 		arrays[Mesh.ARRAY_BONES] = bones; arrays[Mesh.ARRAY_WEIGHTS] = weights
@@ -1367,7 +1380,7 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 		fixed.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 		var ns := fixed.get_surface_count() - 1
 		fixed.surface_set_material(ns, src.surface_get_material(0))
-		fixed.surface_set_name(ns, "franja_baixa_olhos7")
+		fixed.surface_set_name(ns, "franja_curva_olhos8")
 	mi.mesh = fixed
 
 
@@ -3466,12 +3479,12 @@ func _build_face_draw() -> void:
 		# Olhos7: abertura estreita da referencia, nao elipse/disco.
 		var eye := Vector3(0.0, -0.007, 0.0040)
 		var rx := 0.024
-		var up := 0.0040
-		var low_h := 0.0030
+		var up := 0.0070
+		var low_h := 0.0045
 		var tilt := -float(sx) * 0.0025
 		# Base unica da orbita: cobre os recortes da malha com o tom
 		# medido na pele (254,185,161), atras de branco/iris/cilios.
-		var socket := _face_disc(Vector3(0.0, -0.007, 0.0055), 0.038 if sx < 0 else 0.030, 0.023 if sx < 0 else 0.018, Color(0.99, 0.73, 0.63))
+		var socket := _face_disc(Vector3(0.0, -0.007, 0.0055), 0.038 if sx < 0 else 0.030, 0.023 if sx < 0 else 0.018, Color(0.99, 0.76, 0.65))
 		socket.name = "RostoBaseOrbital"; add_child(socket)
 		_front_outline["face_socket_%d" % sx] = socket
 		var almond := _face_almond(eye, rx, up, low_h, tilt, Color(0.99, 0.93, 0.89))
@@ -3493,7 +3506,7 @@ func _build_face_draw() -> void:
 			var u := -1.0 + 2.0 * float(k) / 32.0
 			lash_pts.append(Vector3(u * rx, eye.y + tilt * u - low_h * (1.0 - u * u), 0.0015))
 			low_pts.append(Vector3(u * rx, eye.y + tilt * u + up * (1.0 - u * u), 0.0016))
-		var lash := _outline_curve3d(lash_pts, 0.0030, Color(0.05, 0.03, 0.04))
+		var lash := _outline_curve3d(lash_pts, 0.0024, Color(0.05, 0.03, 0.04))
 		lash.name = "RostoCilios"; add_child(lash)
 		_front_outline["face_lash_%d" % sx] = lash
 		var low := _outline_curve3d(low_pts, 0.0011, Color(0.42, 0.24, 0.24))
@@ -3503,7 +3516,7 @@ func _build_face_draw() -> void:
 		for k in 25:
 			var u := -1.0 + 2.0 * float(k) / 24.0
 			brow_pts.append(Vector3(u * 0.033, -0.006 * (1.0 - u * u) + 0.003 * u * float(sx), 0.0))
-		var brow_fill := _face_disc(Vector3(0.0, 0.0, 0.0015), 0.040, 0.040, Color(1.0, 0.760, 0.660))
+		var brow_fill := _face_disc(Vector3(0.0, 0.0, 0.0015), 0.036, 0.032, Color(1.0, 0.760, 0.660))
 		brow_fill.name = "RostoBaseSobrancelha"; add_child(brow_fill)
 		_front_outline["face_brow_fill_%d" % sx] = brow_fill
 		var brow := _outline_curve3d(brow_pts, 0.0034, Color(0.16, 0.10, 0.09))
@@ -4710,6 +4723,18 @@ func _override_skin_hair_albedo() -> void:
 			if mat == null:
 				continue
 			var nm := String(mat.resource_name)
+			if mi.mesh.surface_get_name(s) == "franja_curva_olhos8":
+				# Folha curva da franja: tom da franja fonte no palco,
+				# nao o preto chapado da placa da rodada 7.
+				var dup_fringe := mat.duplicate() as StandardMaterial3D
+				dup_fringe.albedo_texture = null
+				dup_fringe.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+				dup_fringe.albedo_color = Color(0.165, 0.165, 0.180)
+				dup_fringe.roughness = 0.62
+				dup_fringe.metallic_specular = 0.35
+				dup_fringe.cull_mode = BaseMaterial3D.CULL_DISABLED
+				mi.set_surface_override_material(s, dup_fringe)
+				continue
 			var scale := Vector3.ZERO
 			var textured := false
 			if nm == "skin.001":
