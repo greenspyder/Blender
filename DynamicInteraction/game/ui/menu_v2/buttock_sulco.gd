@@ -162,7 +162,7 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 			if pose_id == "opening":
 				# Dobra curva sob cada banda (ref b1/81): sombra da
 				# dobra quebra o plano triangular da face inferior.
-				dobra = _gauss(v.y, 0.798 + 1.15 * pow(ax - 0.105, 2.0), 0.034) * _gauss(ax, 0.105, 0.095)
+				dobra = _gauss(v.y, 0.798 + 1.15 * pow(ax - 0.105, 2.0), 0.052) * _gauss(ax, 0.105, 0.095)
 			if extra > 0.0:
 				dobra_y = 0.808 + 1.35 * pow(ax - 0.105, 2.0)
 				dobra = _gauss(v.y, dobra_y, 0.020) * _gauss(ax, 0.105, 0.068)
@@ -230,7 +230,7 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 				if pose_id == "opening":
 					ao_k = 0.55 # sulco continuo estreito, sem sombra larga
 					ao_s = 0.013
-					dobra_k = 0.35
+					dobra_k = 0.22
 				var ao := 1.0 - ao_k * _gauss(v.x, 0.0, ao_s) * sulco_y * dose \
 					- dobra_k * dobra * dose
 				var c := cols[i]

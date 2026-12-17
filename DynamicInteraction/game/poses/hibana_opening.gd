@@ -32,9 +32,9 @@ const OFF_QUATS := {
 	"DEF-spine.001": Quaternion(-0.069943, -1.3e-05, -1e-06, 0.997551),
 	"DEF-spine.002": Quaternion(-0.069943, -5.2e-05, 0.0, 0.997551),
 	"DEF-spine.003": Quaternion(-0.059964, -3.4e-05, -0.0, 0.998201),
-	"DEF-thigh.L": Quaternion(-0.012274, -0.004263, 0.006261, 0.99996),
+	"DEF-thigh.L": Quaternion(-0.012274, -0.004263, -0.004, 0.99996),
 	"DEF-shin.L": Quaternion(0.007452, -0.000806, -0.029044, 0.99955),
-	"DEF-thigh.R": Quaternion(-0.012274, 0.004263, -0.006261, 0.99996),
+	"DEF-thigh.R": Quaternion(-0.012274, 0.004263, 0.004, 0.99996),
 	"DEF-shin.R": Quaternion(0.007465, 0.000806, 0.029041, 0.99955),
 	"DEF-upper_arm.L": Quaternion(-0.026871, -0.0, 0.157103, 0.987217),
 	"DEF-forearm.L": Quaternion(-0.137681, 0.025492, -0.056344, 0.988544),
@@ -53,8 +53,8 @@ const OPEN_PULL := {
 	"DEF-upper_arm.R": Vector3(0.0, -0.20, -0.06),
 	"DEF-forearm.L": Vector3(-0.05, 0.18, 0.06),
 	"DEF-forearm.R": Vector3(-0.05, -0.18, -0.06),
-	"DEF-hand.L": Vector3(0.38, 0.0, 0.34),
-	"DEF-hand.R": Vector3(0.38, 0.0, -0.34),
+	"DEF-hand.L": Vector3(0.52, 0.0, 0.08),
+	"DEF-hand.R": Vector3(0.52, 0.0, -0.08),
 	"DEF-spine": Vector3(0.08, 0.0, 0.0),
 }
 
@@ -84,12 +84,14 @@ func sample(t: float) -> Dictionary:
 	# pressionando (curl menor, aducao maior, giro maior).
 	# Loop 7299540: giro/curl/aducao maiores = dorso cheio p/ camera,
 	# dedos juntos pressionando a coroa (menos palidos/aranha).
+	# Loop 9a839ee: giro z menor + curl medio + polegar sem pendurar
+	# = dedos agrupados na lateral da coroa, menos garra branca.
 	# Loop 9c4c4fc: aducao maior + curl menor + giro da mao = palma
 	# contra a banda, dedos agrupados descendo (menos garra).
 	var adduct := {"f_index": -0.60, "f_middle": 0.0, "f_ring": 0.40, "f_pinky": 0.72}
 	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
 		for seg in ["01", "02", "03"]:
-			var curl: float = {"01": 0.72, "02": 0.92, "03": 0.66}[seg]
+			var curl: float = {"01": 0.55, "02": 0.70, "03": 0.50}[seg]
 			for sfx in [".L", ".R"]:
 				var zz: float = adduct[finger] * a if seg == "01" else 0.0
 				if sfx == ".R":
@@ -97,7 +99,7 @@ func sample(t: float) -> Dictionary:
 				out["DEF-%s.%s%s" % [finger, seg, sfx]] = {"rot": Vector3(curl * a, 0.0, zz), "pos": Vector3.ZERO}
 	# Polegar opoe contra a banda (sem ele a mao le palma aberta).
 	for seg in ["01", "02", "03"]:
-		var tcurl: float = {"01": 0.65, "02": 0.82, "03": 0.62}[seg]
+		var tcurl: float = {"01": 0.30, "02": 0.40, "03": 0.30}[seg]
 		for sfx in [".L", ".R"]:
 			out["DEF-thumb.%s%s" % [seg, sfx]] = {"rot": Vector3(tcurl * a, 0.0, 0.0), "pos": Vector3.ZERO}
 	return out
