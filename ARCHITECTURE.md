@@ -1,4 +1,59 @@
+# ROSE · arquitetura
+
+Ponta de código: branch `rose/menu-v2`. Cena que o jogo abre: `res://ui/menu_v2/menu_v2.tscn` (`project.godot` → `run/main_scene`). O texto a partir de «Legado V1» descreve o ragdoll de `gameplay/main.tscn`. Esse caminho ainda existe e abre pelo botão Menu V1. Não é mais a cena principal. Vários parágrafos de lá foram escritos na ponta `b0f218c` e não foram revalidados nesta ponta.
+
+## Menu V2 — quem chama quem
+
+```
+menu_v2.tscn
+  menu_v2.gd
+    POSES / POSE_DISPLAY          ordem e rótulo dos botões (lista estática)
+    PoseRegistry.get_poses()      só id -> res://poses/hibana_<id>.gd
+    PoseRegistry.open_menu_v1()   troca para gameplay/main.tscn
+    pose_stage.tscn               meta pose_id + pose_script_path
+      pose_stage.gd               carrega o script da pose e dirige o quadro
+        poses/hibana_<id>.gd      sample / frações / câmera / âncora
+        internal_anatomy.gd       canais (não é parâmetro da pose)
+        erection_model.gd         curvas por pose_id
+        fluid_renderer.gd         fluido, json por pose
+        lineart / roupa / nádega  corretivos json ao lado do palco
+gameplay/main.tscn                V1, só pelo botão
+  gameplay.gd extends rig/active/lab.gd
+```
+
+`pose_stage.gd` é o maior arquivo do jogo (o palco conhece cada pose). Os scripts em `poses/` não chamam o palco; o palco chama `sample()` e lê constantes. Há dois vocabulários de nome no arquivo da pose: `POSE_ID`/`POSE_NAME` (ride, amazon, ass, titjob, opening, blow_grossa) e `ID`/`DISPLAY_NAME` (blow, base, boner, cum). O menu não lê nenhum dos dois. O registro só lê `POSE_NAME` e `POSE_DESCRIPTION`, e hoje ninguém usa o nome que ele devolve para desenhar botão.
+
+`amazon_limpa` está no disco e no registro, e não está em `POSES`. `male_base.gd` não entra no registro (prefixo obrigatório `hibana_`); o botão Male é outro caminho em `menu_v2.gd`.
+
+Prova automática, sem palco: `tests/pose_registry_contract_test.gd` (SceneTree, não gdUnit4). Exige que `get_poses()` seja exatamente os `hibana_*.gd` e que cada id de `POSES` exista nessa lista.
+
+## Onde fica o parâmetro
+
+| Sistema | Arquivo | O que é parâmetro |
+|---|---|---|
+| Lista do menu | `ui/menu_v2/menu_v2.gd` | `POSES`, `POSE_DISPLAY` |
+| Descoberta | `ui/menu_v2/pose_registry.gd` | `POSES_DIR`, `POSE_PREFIX`, `V1_SCENE` |
+| Pose | `poses/hibana_<id>.gd` | câmera, fps, ciclo, base pose, âncora. Não copiar número de uma pose para outra |
+| Palco | `ui/menu_v2/pose_stage.gd` | mira, separação, corretivo de malha por pose |
+| Ereção | `ui/menu_v2/erection_model.gd` | `params_for(pose_id)` |
+| Canal | `ui/menu_v2/internal_anatomy.gd` | `CANALS` |
+| Fluido | `ui/menu_v2/fluid_*.json` | evento por pose |
+| V1 corpo | `rig/active/*.gd`, `gameplay/*.gd` | perfil, compositor, câmera orbital |
+
+## Fila de refatoração (não feita)
+
+Risco alto, não nesta leva: fatiar `pose_stage.gd` por pose. Um erro muda o quadro. Benefício alto (arquivo de ~270 KB, blow e as outras poses no mesmo `_drive_motion`).
+
+Risco médio: uma lista só para o menu. Hoje a ordem e o rótulo estão em `menu_v2.gd` e o arquivo em `poses/`. Unificar troca rótulo visível (`Oral / Blow` no script contra `Blow` no menu). O teste de contrato trava o subconjunto; não troca o botão.
+
+Risco baixo, feito: `get_pose_ids`, `has_poses` e `dir_is_directory` não tinham chamador. Os dois primeiros saíram; o terceiro virou `_is_directory`.
+
+Não mexer nesta frente: anatomia, número de pose, malha, teste que instancia `pose_stage.tscn`. 104 scripts em `tests/`; 91 estendem `SceneTree`. Não há gdUnit4.
+
+## Legado V1
+
 # ROSE · arquitetura em 1.4.9.3
+
 
 O que o código faz na ponta `b0f218c` (com atualizações da branch `rose/piece-initial-entry-1.4.10` em `29853c4`; próximos passos em [NEXT_STEPS.md](NEXT_STEPS.md), [next_steps_2.md](next_steps_2.md) e [NEXT_STEPS_3.md](NEXT_STEPS_3.md)). Não descreve sistemas planejados. Árvore de jogo: `DynamicInteraction/game`. Cena principal: `res://gameplay/main.tscn`. `gameplay.gd` estende `rig/active/lab.gd`.
 
