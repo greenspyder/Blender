@@ -77,7 +77,7 @@ func sample(t: float) -> Dictionary:
 	# menos fina. Escala local dos ossos, sem tocar morph/patch/canal.
 	for sfx in [".L", ".R"]:
 		out["DEF-ass" + sfx] = {"rot": Vector3.ZERO, "pos": Vector3.ZERO, "scale": Vector3(0.88, 0.80, 0.84)}
-		out["DEF-thigh" + sfx] = {"rot": Vector3(0.0, 0.0, -0.09 if sfx == ".L" else 0.09), "pos": Vector3.ZERO, "scale": Vector3(1.18, 1.0, 1.18)}
+		out["DEF-thigh" + sfx] = {"rot": Vector3(0.0, 0.0, -0.09 if sfx == ".L" else 0.09), "pos": Vector3.ZERO, "scale": Vector3(1.10, 1.0, 1.10)}
 	for bn in ["DEF-spine.001", "DEF-spine.002"]:
 		out[bn] = {"rot": Vector3.ZERO, "pos": Vector3.ZERO, "scale": Vector3(1.10, 1.0, 1.10)}
 	# Dedos fecham sobre a banda ao abrir (agarre, nao palma pousada).
