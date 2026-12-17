@@ -3120,11 +3120,19 @@ func _update_patch_lineart() -> void:
 		_patch_lineart.add_child(_patch_slit)
 		# Anus do zero: anel pequeno separado acima da entrada,
 		# interior escuro + crescente de lineart embaixo (ref b1).
-		var anus_y := 0.047
-		var anus_in := _patch_teardrop(0.0036, 0.0022, deep)
-		anus_in.position = Vector3(0, anus_y, 0.002)
+		var anus_y := 0.044
+		# Anus visivel sem alvo/badge: anel unico de lineart maior e
+		# mais grosso que o anterior (sumia no palco/base), centro em
+		# tom de pele com fenda minima e crescente rosado inferior.
+		var anus_center := _patch_teardrop(0.0078, 0.0054, skin)
+		anus_center.position = Vector3(0, anus_y, 0.001)
+		_patch_lineart.add_child(anus_center)
+		var anus_in := _patch_teardrop(0.0015, 0.0032, deep)
+		anus_in.position = Vector3(0, anus_y, -0.001)
 		_patch_lineart.add_child(anus_in)
-		var anus_ring := _patch_arc(0, anus_y, 0.0068, 0.0039, 0.0, TAU, 0.0010, -0.002, line)
+		var anus_rose := _patch_arc(0, anus_y - 0.0008, 0.0062, 0.0042, PI + 0.35, TAU - 0.35, 0.0022, -0.002, rose)
+		_patch_lineart.add_child(anus_rose)
+		var anus_ring := _patch_arc(0, anus_y, 0.0095, 0.0068, 0.0, TAU, 0.0016, -0.0025, line)
 		_patch_lineart.add_child(anus_ring)
 	_patch_lineart.visible = (not _clothes_on) or _pose_id == "opening"
 	if not _patch_lineart.visible:
