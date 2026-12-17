@@ -3356,8 +3356,8 @@ func _build_face_draw() -> void:
 		var lash_pts: Array = []
 		for k in 25:
 			var u := -1.0 + 2.0 * float(k) / 24.0
-			lash_pts.append(Vector3(u * 0.034, -0.006 * (1.0 - u * u) - 0.004 - 0.005 * pow(absf(u), 2.0), 0.0015))
-		var lash := _outline_curve3d(lash_pts, 0.0058, Color(0.08, 0.05, 0.06))
+			lash_pts.append(Vector3(u * 0.032, -0.011 * (1.0 - u * u) - 0.006 - 0.007 * pow(absf(u), 2.0), 0.0015))
+		var lash := _outline_curve3d(lash_pts, 0.0068, Color(0.08, 0.05, 0.06))
 		lash.name = "RostoCilios"; add_child(lash)
 		_front_outline["face_lash_%d" % sx] = lash
 		var low_pts: Array = []
@@ -3515,11 +3515,11 @@ func _update_front_outline() -> void:
 		var fbasis := Basis(hlat2, hup2, hfront2).orthonormalized()
 		for key in ["face_lash_%d", "face_low_%d"]:
 			var n := _front_outline[key % sx] as Node3D
-			n.visible = face_on and brow_b != Vector3.ZERO
-			n.global_transform = Transform3D(fbasis, eye_c + hfront2 * 0.046)
+			n.visible = face_on and brow_b != Vector3.ZERO and not key.begins_with("face_low")
+			n.global_transform = Transform3D(fbasis, eye_c + hfront2 * 0.046 + hup2 * 0.014)
 		var brow_n := _front_outline["face_brow_%d" % sx] as Node3D
-		brow_n.visible = false # sobrancelha da malha afinada (fb250) ja le; arco desenhado duplicava em triangulo
-		brow_n.global_transform = Transform3D(fbasis, brow_b + hfront2 * 0.048 + hup2 * 0.016)
+		brow_n.visible = face_on and brow_b != Vector3.ZERO # malha afundada; arco fino desenhado
+		brow_n.global_transform = Transform3D(fbasis, brow_b + hfront2 * 0.048 + hup2 * 0.004)
 	# Clavicula no frame do tronco. Na blow a altura atual le
 	# saboneteira abaixo do choker; na frontal em pe a mesma altura
 	# cai sob o queixo e duplica o choker, entao fora da blow o
@@ -4624,8 +4624,8 @@ func _override_skin_hair_albedo() -> void:
 				# Branco/glare estouravam no palco e apagavam a iris
 				# castanha (ref 5e: olho semicerrado, iris visivel).
 				var dup_white := mat.duplicate() as StandardMaterial3D
-				dup_white.albedo_color = Color(0.93, 0.78, 0.70, 0.0 if nm.begins_with("glare.") else 1.0)
-				if nm.begins_with("glare."):
+				dup_white.albedo_color = Color(0.93, 0.78, 0.70, 0.0) # esclera/glare fora: lavavam a iris encolhida
+				if true:
 					dup_white.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 				if nm.begins_with("glare."):
 					dup_white.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
