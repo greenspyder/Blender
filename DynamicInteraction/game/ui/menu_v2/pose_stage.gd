@@ -1998,18 +1998,25 @@ func _blow_pin_ring() -> void:
 					var s_rest := clampf((src[vi] - entry_rest).dot(axis_rest), 0.0, 0.240)
 					var center: Vector3
 					var tube_r: float
-					var widen := 0.002 + 0.003 * clampf(canal_depth / 0.060, 0.0, 1.0)
+					var widen := 0.0015 + 0.0025 * clampf(canal_depth / 0.060, 0.0, 1.0)
+					# Entrada recolhida atras dos labios e tubo comprimido
+					# ao longo do eixo: o anel de entrada no plano da boca
+					# lia balao magenta no palco e a cauda autorada (240 mm)
+					# virava aba pontuda atras do pescoco no perfil.
 					if s_rest <= 0.085:
-						var cl := _blow_cl_at(canal_cl, s_rest - 0.012)
+						var cl := _blow_cl_at(canal_cl, s_rest * 0.85 - 0.002)
 						center = cl["center"]
 						tube_r = clampf(float(cl["radius"]), 0.020, 0.062) + widen
+						# Boca do tubo nasce selando atras do labio, nao
+						# circulo cheio na frente do rosto.
+						tube_r *= 0.62 + 0.38 * smoothstep(0.0, 0.045, s_rest)
 					else:
-						var cl85 := _blow_cl_at(canal_cl, 0.073)
+						var cl85 := _blow_cl_at(canal_cl, 0.070)
 						var d := s_rest - 0.085
-						center = (cl85["center"] as Vector3) + axis * (d * 0.35) \
-							- upv * (_garganta_drop(s_rest) - _garganta_drop(0.085))
+						center = (cl85["center"] as Vector3) + axis * (d * 0.20) \
+							- upv * ((_garganta_drop(s_rest) - _garganta_drop(0.085)) * 1.35)
 						tube_r = lerpf(maxf(float(cl85["radius"]), 0.020) + widen,
-							0.016, clampf(d / 0.155, 0.0, 1.0))
+							0.009, clampf(d / 0.095, 0.0, 1.0))
 					# Angulo do anel preservado do tubo original: radial
 					# em relacao ao centro autorado na mesma profundidade.
 					# Angulo do anel no repouso do tubo (topologia
@@ -2017,11 +2024,18 @@ func _blow_pin_ring() -> void:
 					var rel_rest: Vector3 = src[vi] - entry_rest
 					var radial_rest: Vector3 = rel_rest - axis_rest * rel_rest.dot(axis_rest)
 					var up_rest := Vector3.RIGHT.cross(axis_rest).normalized()
-					var dir := -upv
+					var dx := 0.0
+					var dy := -1.0
 					if radial_rest.length() > 0.002:
 						var rn := radial_rest.normalized()
-						dir = (side * rn.dot(Vector3.RIGHT) + upv * rn.dot(up_rest)).normalized()
-					var goal_c := center + dir * tube_r
+						dx = rn.dot(Vector3.RIGHT)
+						dy = rn.dot(up_rest)
+					# Garganta oval, nao circulo: topo achatado p/ nao
+					# subir ao olho no raio-X (raio da haste grossa +
+					# folga punha o topo do anel na altura do olho);
+					# fundo mantem volume acompanhando a peca.
+					var ry := tube_r * (0.62 if dy > 0.0 else 0.82)
+					var goal_c := center + side * dx * tube_r * 1.02 + upv * dy * ry
 					outv[vi] = head_xf.affine_inverse() * goal_c
 					var kc: int = 0
 					while kc < per:
@@ -2459,7 +2473,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		cam_dir0 = (_camera.global_position - origin).normalized()
 	var cam_radial0 := cam_dir0 - axis * cam_dir0.dot(axis)
 	cam_radial0 = cam_radial0.normalized() if cam_radial0.length() > 0.2 else side
-	var ring_basis := Basis(side * ring_r * 0.92, upv * ring_r * 0.88, # topo sobre a haste sem circulo pendendo ao queixo
+	var ring_basis := Basis(side * ring_r * 0.92, upv * ring_r * 0.82, # topo achatado: anel nao sobe ao olho nem pende ao queixo
 		axis * ring_r * lerpf(0.62, 0.90, shallow)) # volume axial: labio envolve, nao arruela
 	var ring_c: Vector3 = origin.lerp(fr["lip_c"], 0.45)
 	var ring_proj := lerpf(0.005, -0.010, shallow) # + dentro, - frente
@@ -3807,7 +3821,10 @@ func _update_blow_aim() -> void:
 		var eng := 0.5
 		if _pose != null and _pose.has_method("engagement_fraction") and _pose.has_method("frame_for_time"):
 			eng = clampf(float(_pose.engagement_fraction(_pose.frame_for_time(_time))), 0.0, 1.0)
-		depth = lerpf(0.030, 0.054, eng)
+		# Lucas 2026-12-16: 54 mm lia pouco ("nem entrou"); ciclo
+		# aprofunda ate perto do teto anatomico de 60 mm, sem passar
+		# (alem dele engasgo+retracao, rosto intacto).
+		depth = lerpf(0.032, 0.058, eng)
 	_apply_aim(entry, caxis, depth)
 
 
@@ -4843,6 +4860,21 @@ func _apply_erection_geometry() -> void:
 		_penis_skeleton.set_bone_pose_scale(def_idx,
 			(base_def.get("scale", Vector3.ONE) as Vector3) * track_s
 			* Vector3(diam, len_f, diam))
+	# Glande proporcional ao exemplo (Lucas 2026-12-16): um pouco
+	# menor p/ a introducao inicial ser facil, aumento gradual sem
+	# escada ponta->haste — meio da haste -3% e glande -10% no
+	# diametro, transicao suave pelos pesos entre os ossos; o resto
+	# do caminho e a garganta alargando por dentro. So oral.
+	if _is_blow_pose():
+		for spec in [["DEF-Bone.002", 0.97], ["DEF-Bone.001", 0.90]]:
+			var bidx := _penis_skeleton.find_bone(String(spec[0]))
+			if bidx < 0:
+				continue
+			var bbase: Dictionary = _penis_base_pose.get(String(spec[0]), {})
+			var bf := float(spec[1])
+			_penis_skeleton.set_bone_pose_scale(bidx,
+				(bbase.get("scale", Vector3.ONE) as Vector3)
+				* Vector3(bf, 1.0, bf))
 	if _piece_bend_idx >= 0:
 		_penis_skeleton.set_bone_pose_rotation(_piece_bend_idx,
 			_piece_bend_base_rot.slerp(_piece_bend_hard_rot,
@@ -5446,7 +5478,10 @@ func _apply_xray() -> void:
 	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	if _xray_on:
 		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		mat.albedo_color = Color(1.0, 0.0, 1.0, 0.38)
+		# So faces frontais: frente+verso empilhados liam balao
+		# magenta solido sob a boca no palco.
+		mat.cull_mode = BaseMaterial3D.CULL_BACK
+		mat.albedo_color = Color(1.0, 0.0, 1.0, 0.32)
 		mat.no_depth_test = true
 		mat.render_priority = 4
 	else:
