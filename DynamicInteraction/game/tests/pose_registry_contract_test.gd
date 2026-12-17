@@ -3,6 +3,7 @@ extends SceneTree
 ## Nao instancia o palco. Lista no disco == PoseRegistry.get_poses(),
 ## e cada id do menu estatico resolve para um script hibana_*.gd.
 const Registry = preload("res://ui/menu_v2/pose_registry.gd")
+const AMAZON_LIMPA_ARCHIVED := "res://archive/poses/hibana_amazon_limpa.gd"
 
 const BUTTON_LABELS := {
 	"ride": "Ride",
@@ -90,6 +91,20 @@ func _run() -> void:
 			failures.append("POSE_NAME vazio %s" % id)
 		elif str(pose["name"]) != pose_name:
 			failures.append("registro nome %s != POSE_NAME" % id)
+	if FileAccess.file_exists("res://poses/hibana_amazon_limpa.gd"):
+		failures.append("amazon_limpa ainda em poses/")
+	if registered.has("amazon_limpa"):
+		failures.append("amazon_limpa ainda no registro")
+	if listed.has("amazon_limpa"):
+		failures.append("amazon_limpa entrou em POSES")
+	if not FileAccess.file_exists(AMAZON_LIMPA_ARCHIVED):
+		failures.append("amazon_limpa sumiu do arquivo")
+	else:
+		var archived := load(AMAZON_LIMPA_ARCHIVED) as GDScript
+		if archived == null:
+			failures.append("amazon_limpa arquivada nao carrega")
+		elif str(archived.get_script_constant_map().get("POSE_ID", "")) != "amazon_limpa":
+			failures.append("arquivo amazon_limpa sem POSE_ID")
 	_finish(failures, listed.size())
 
 
