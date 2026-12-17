@@ -178,7 +178,7 @@ const DEFAULT_DIST := 2.4
 ## corpo dele inteiro com faixa preta no topo e o rodapé descia à coxa.
 const GROSSA_CAMERA_EYE := Vector3(-0.24, 1.05, -0.98)
 const GROSSA_CAMERA_LOOK := Vector3(0.42, 0.85, -0.45)
-const GROSSA_CAMERA_LOOK_LAND := Vector3(0.42, 0.72, -0.45)
+const GROSSA_CAMERA_LOOK_LAND := Vector3(0.42, 0.74, -0.45)
 const GROSSA_CAMERA_EYE_LAND := Vector3(-0.28, 1.06, -1.01)
 
 ## N2 — olhar para trás (V15): o giro de ~180° é impossível por torção,
@@ -4731,14 +4731,16 @@ func _frame_camera() -> void:
 				# Paisagem: par alternativo na mesma linha de mira, recuo
 				# curto e alvo no peito — cintura corta o rodapé, sem a
 				# faixa preta do pull largo nem o corpo dele inteiro.
-				# Camada 2 (refs novas blow_novas): fov fechado e alvo no
-				# peito — o quadro corta na cintura (sem patch nem perna
-				# dominando) e a cabeca continua inteira. Variante lida em
-				# folha (fov 31 cortava o topo da cabeca; 44 deixava perna).
+				# R13 (2026-12-17): fov 50→42 e alvo 0,72→0,74 — fecha o
+				# quadro (menos faixa escura no topo, corte mais perto da
+				# cintura como na ref d9988248) com GUARDA NUMERICA de
+				# cabeca inteira: margem do topo da cabeca/franja ≥ 20 px
+				# medida nas 8 fases (t00..t95) contra o estado GAP1
+				# (margem 77–83 px). fov 34 da camada 2 cortava a cabeca
+				# (revertido); 42 com mira 0,74 mantém folga medida.
 				eye = GROSSA_CAMERA_EYE_LAND
 				look = GROSSA_CAMERA_LOOK_LAND
-		# Paisagem restaurada ao GAP1 (fov 50): fov 34 cortava a cabeca nas fases ON t25/t50 (leitura da folha).
-				_camera.fov = 50.0
+				_camera.fov = 42.0
 			else:
 				# Retrato (celular): a camera fixa de paisagem virava close
 				# gigante com a cabeca cortada (teste do Lucas no aparelho).
