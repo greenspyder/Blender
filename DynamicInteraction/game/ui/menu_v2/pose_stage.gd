@@ -4013,7 +4013,7 @@ func _seat_opening_hands() -> void:
 		# medial/frente/baixo: palma e dedos pousam na coroa externa.
 		# Loop 9c4c4fc: alvo mais medial/alto/frente agrupou as pontas
 		# (x212-220 -> ~200mm) sobre a coroa, menos aranha.
-		var target := Vector3(sx * (0.136 + 0.008 * amt), 1.005 - 0.004 * amt, -0.095 - 0.006 * amt)
+		var target := Vector3(sx * (0.128 + 0.008 * amt), 1.020 - 0.004 * amt, -0.115 - 0.006 * amt)
 		for _step in 8:
 			_aim_bone_skel(_skeleton, "DEF-upper_arm." + side, "DEF-forearm." + side, target, 0.55)
 			_aim_bone_skel(_skeleton, "DEF-forearm." + side, "DEF-hand." + side, target, 0.7)
