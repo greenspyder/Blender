@@ -12,6 +12,7 @@ menu_v2.tscn
     PoseRegistry.open_menu_v1()   troca para gameplay/main.tscn
     pose_stage.tscn               meta pose_id + pose_script_path
       pose_stage.gd               filho: selo oral do blow (a cena aponta aqui)
+        pose_stage_camera.gd      meio: enquadramento, órbita, zoom, trava, N2
         pose_stage_core.gd        pai: o resto do palco
         poses/hibana_<id>.gd      sample / frações / câmera / âncora
         internal_anatomy.gd       canais (não é parâmetro da pose)
@@ -22,13 +23,13 @@ gameplay/main.tscn                V1, só pelo botão
   gameplay.gd extends rig/active/lab.gd
 ```
 
-`pose_stage.gd` (1473 linhas, 30 funções) estende `pose_stage_core.gd` (4720 linhas, 131 funções). O filho tem o bloco do selo oral, de `_seat_blow_hands` a `_vmean`. O pai declara seis desses métodos vazios (`_seat_blow_hands`, `_seal_blow_mouth`, `_blow_lips_snapshot`, `_garganta_drop`, `_garganta_bend_deg`, `_vmean`) só para o parser; no nó da cena roda o filho. A cena não mudou de script.
+`pose_stage.gd` (1475 linhas, 30 funções) estende `pose_stage_camera.gd` (241 linhas, 9 funções), que estende `pose_stage_core.gd` (4785 linhas, 136 funções). O filho tem o bloco do selo oral, de `_seat_blow_hands` a `_vmean`. O pai declara seis desses métodos vazios (`_seat_blow_hands`, `_seal_blow_mouth`, `_blow_lips_snapshot`, `_garganta_drop`, `_garganta_bend_deg`, `_vmean`) só para o parser; no nó da cena roda o filho. A câmera, de `_frame_camera` a `_on_lock_pressed`, está no script do meio. O pai declara vazios `_frame_camera`, `_update_n2_camera`, `_update_camera`, `_zoom_by`, `_on_zoom_in_pressed`, `_on_zoom_out_pressed` e `_on_lock_pressed`. `_update_free_camera` e `_enter_free_camera` só são chamados de dentro do módulo da câmera. A cena não mudou de script.
 
 Cada `poses/hibana_*.gd` expõe `POSE_ID` (igual ao nome do arquivo) e `POSE_NAME` (não vazio). O registro usa `POSE_NAME` no campo `name`. O menu não lê esse campo: o botão continua `POSE_DISPLAY`. O teste trava os dez rótulos atuais. `blow` não declara `POSE_ID` no mesmo arquivo que o corpo, porque `hibana_blow_grossa.gd` estende o corpo e o GDScript não deixa o filho redeclarar `const`. O corpo está em `poses/blow_body.gd` (não entra no registro: o prefixo obrigatório é `hibana_`). `hibana_blow.gd` só acrescenta `POSE_ID` e `POSE_NAME`. `DISPLAY_NAME`, onde ainda existe, é o mesmo texto que `POSE_NAME`.
 
 `amazon_limpa` não está em `POSES` e não está em `res://poses/`. O script está em `res://archive/poses/hibana_amazon_limpa.gd`, com `POSE_ID` `amazon_limpa`. `male_base.gd` não entra no registro; o botão Male é outro caminho em `menu_v2.gd`.
 
-Prova sem palco: `tests/pose_registry_contract_test.gd`. O runner `tests/run_scenetree_no_stage.sh` lista os SceneTree cujo fonte não menciona `pose_stage` (88) e pula o resto (17 de 105 `tests/*.gd`; 92 estendem `SceneTree`, 4 citam `pose_stage`). Nesta leva o runner executou dois: o contrato do registro e `observation_test.gd`. Os outros 86 da lista não rodaram.
+Prova sem palco: `tests/pose_registry_contract_test.gd`. O runner `tests/run_scenetree_no_stage.sh` lista os SceneTree cujo fonte não menciona `pose_stage` (88) e pula o resto (18 de 106 `tests/*.gd`; 93 estendem `SceneTree`, 5 citam `pose_stage`, entre eles `canal_wall_test.gd`). Cada teste tem prazo (`TIMEOUT_SECS`, padrão 180): um SceneTree que erra e não chama `quit()` não trava a lista. Na ponta `a353467` os 88 rodaram: 55 PASS, 24 FAIL, 9 TIMEOUT. As falhas são testes V1 anteriores a este corte; o prazo estourou em teste que segue imprimindo ou que aborta sem `quit()`.
 
 ## Onde fica o parâmetro
 
@@ -38,7 +39,7 @@ Prova sem palco: `tests/pose_registry_contract_test.gd`. O runner `tests/run_sce
 | Descoberta | `ui/menu_v2/pose_registry.gd` | `POSES_DIR`, `POSE_PREFIX`, `V1_SCENE` |
 | Pose | `poses/hibana_<id>.gd` | `POSE_ID`, `POSE_NAME`, câmera, fps, ciclo, base pose, âncora. Não copiar número de uma pose para outra |
 | Corpo da blow | `poses/blow_body.gd` | o que `blow` e `blow_grossa` herdam, menos o id |
-| Palco | `ui/menu_v2/pose_stage.gd` + `pose_stage_core.gd` | selo oral no filho; mira, separação e corretivo no pai |
+| Palco | `ui/menu_v2/pose_stage.gd` + `pose_stage_camera.gd` + `pose_stage_core.gd` | selo oral no filho; câmera no meio; mira, separação e corretivo no pai |
 | Ereção | `ui/menu_v2/erection_model.gd` | `params_for(pose_id)` |
 | Canal | `ui/menu_v2/internal_anatomy.gd` | `CANALS` |
 | Fluido | `ui/menu_v2/fluid_*.json` | evento por pose |
@@ -47,11 +48,13 @@ Prova sem palco: `tests/pose_registry_contract_test.gd`. O runner `tests/run_sce
 
 ## Fila de refatoração
 
-Feito, um corte: o selo oral saiu de `pose_stage_core.gd` para o filho. Os quatro testes que instanciam `pose_stage.tscn` (`male_body_toggle_test`, `blow_grossa_xray_test`, `internal_anatomy_test`, `erection_model_test`) repetiram as mesmas linhas PASS/FAIL depois do corte. `erection_model_test` já falhava, antes do corte, «palco blow murcho 1.00 -> duro 0.99 em 6s» e «palco blow haste cresce ate o normal (escala Y 0.981->0.981)». Não foi investigado.
+Feito, um corte: o selo oral saiu de `pose_stage_core.gd` para o filho.
 
-Feito: um vocabulário `POSE_ID`/`POSE_NAME`, sem trocar `POSE_DISPLAY`. Feito: `amazon_limpa` arquivada, com prova no teste de registro. Feito: o runner dos SceneTree sem palco.
+Feito, outro corte: a câmera saiu para `pose_stage_camera.gd`. Os quatro testes que instanciam `pose_stage.tscn` (`male_body_toggle_test`, `blow_grossa_xray_test`, `internal_anatomy_test`, `erection_model_test`) repetiram as mesmas linhas PASS/FAIL depois desse corte, na ponta `bb8c0a6`. Nessa ponta `erection_model_test` já falhava «palco blow murcho 1.00 -> duro 0.99 em 6s» e «palco blow haste cresce ate o normal (escala Y 0.981->0.981)». Não foi investigado. O commit posterior `dd0f01c` reescreveu essas asserções; esta leva não reexecutou o teste.
 
-Próximo corte do palco: o bloco da câmera em `pose_stage_core.gd`, a partir de `_frame_camera` (145 linhas) e os handlers de zoom/trava logo abaixo. Um commit, os mesmos quatro testes de palco antes e depois. Não é o selo, nem a mira da peça.
+Feito: um vocabulário `POSE_ID`/`POSE_NAME`, sem trocar `POSE_DISPLAY`. Feito: `amazon_limpa` arquivada, com prova no teste de registro. Feito: o runner dos SceneTree sem palco, com prazo.
+
+Próximo corte do palco: o bloco do corpo dele em `pose_stage_core.gd`, de `_load_male_body_state` a `_build_male_hands_only`. Um commit, com `male_body_toggle_test` antes e depois. Não é câmera, nem selo, nem corretivo de malha.
 
 Não mexer nesta frente: anatomia, número de pose, malha, conteúdo adulto. Não há gdUnit4.
 
