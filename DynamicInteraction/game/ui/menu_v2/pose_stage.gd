@@ -4750,7 +4750,15 @@ func _frame_camera() -> void:
 				# quadro. Camada 2: fov 36 fecha no torso — corta na cintura
 				# (patch so encosta no canto) sem cortar a cabeca (folha lida;
 				# fov 40/dy 0,20 cortava o topo da cabeca).
-				look.y -= 0.13
+				# R15 (2026-12-17): mira 0,13 -> 0,065 — sobe o alvo ~65 mm
+				# (~140 px no quadro): o sliver do patch.mesh.anatomica no
+				# canto inferior (a 50 px da borda, x 549–556, t00/t50/t90)
+				# sai do quadro e a cabeca inteira ganha margem de topo
+				# medida (0 -> ~30 px, guarda >= 20 px, mesmo criterio da
+				# R13). Sonda fov 50 na mesma mira mediu o corte do cabelo
+				# (~23 px acima do quadro em 0,13->0,09) para dimensionar
+				# o valor unico; 0,095/0,09 deixavam o cabelo cortado.
+				look.y -= 0.065
 				var pull := clampf(0.58 / maxf(aspect, 0.2), 1.0, 1.04)
 				eye = look + (GROSSA_CAMERA_EYE - look) * pull
 				_camera.fov = 36.0
