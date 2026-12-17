@@ -5,14 +5,19 @@
 # Uso, a partir de DynamicInteraction/game:
 #   GODOT=/caminho/Godot tests/run_scenetree_no_stage.sh
 #   GODOT=/caminho/Godot tests/run_scenetree_no_stage.sh --list
-#   GODOT=/caminho/Godot tests/run_scenetree_no_stage.sh pose_registry_contract_test.gd
+#   TIMEOUT_SECS=180 GODOT=/caminho/Godot tests/run_scenetree_no_stage.sh
 set -u
 cd "$(dirname "$0")/.."
 
 GODOT="${GODOT:-godot}"
+TIMEOUT_SECS="${TIMEOUT_SECS:-180}"
 if [ "${1:-}" != "--list" ]; then
 	if [ ! -x "$GODOT" ] && ! command -v "$GODOT" >/dev/null 2>&1; then
 		echo "GODOT nao encontrado: $GODOT" >&2
+		exit 2
+	fi
+	if ! command -v timeout >/dev/null 2>&1; then
+		echo "timeout nao encontrado" >&2
 		exit 2
 	fi
 fi
@@ -54,9 +59,19 @@ for arg in "$@"; do
 		continue
 	fi
 	echo "RUN $path"
-	if "$GODOT" --headless --path . --audio-driver Dummy --script "res://tests/$(basename "$path")"; then
+	# Sem prazo, um SceneTree que erra e nao chama quit() trava a lista.
+	runner="timeout"
+	if command -v stdbuf >/dev/null 2>&1; then
+		runner="stdbuf -oL -eL timeout"
+	fi
+	# shellcheck disable=SC2086
+	if $runner "$TIMEOUT_SECS" "$GODOT" --headless --path . --audio-driver Dummy --script "res://tests/$(basename "$path")"; then
 		echo "PASS $path"
 	else
+		code=$?
+		if [ "$code" -eq 124 ]; then
+			echo "TIMEOUT $path ${TIMEOUT_SECS}s"
+		fi
 		echo "FAIL $path"
 		failed=$((failed + 1))
 	fi
