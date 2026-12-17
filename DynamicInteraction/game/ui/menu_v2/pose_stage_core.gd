@@ -1305,8 +1305,8 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 				# borda desce ~62 mm p/ 1,689, franja reta baixa (ref 5e).
 				v.y -= 0.0 * f # franja na fonte GLB (loop4)
 				v.z += 0.010 * f
-				if ax < 0.090 and v.y > 1.655 and v.y < 1.715:
-					v.y = maxf(v.y, 1.690) # loop8: nivela dentes da borda da franja
+				if ax < 0.105 and v.y > 1.650 and v.y < 1.735:
+					v.y = maxf(v.y, 1.695) # loop15: plato reto mais largo, sem dentes
 				v.y -= 0.014 * smoothstep(0.070, 0.095, ax) * (1.0 - smoothstep(0.105, 0.130, ax)) * (1.0 - smoothstep(1.72, 1.84, v.y)) # loop9: fecha entalhe lateral
 			if v.y < 1.64 and ax > 0.045:
 				# lamina: mecha baixa colapsa atras da mandibula (ref bob curto)
@@ -3226,11 +3226,11 @@ func _build_front_outline() -> void:
 		var pts: Array = []
 		for k in 25:
 			var u := float(k) / 24.0
-			var x: float = sx * (0.014 + 0.092 * u)
-			var y := -0.014 - 0.016 * sin(u * PI * 0.82) + 0.010 * u * u
-			var z := 0.125 - 0.040 * u - 0.008 * sin(u * PI)
+			var x: float = sx * (0.012 + 0.118 * u)
+			var y := -0.052 - 0.014 * sin(u * PI * 0.82) + 0.010 * u * u # loop15: arco na saboneteira, nao sob o peito
+			var z := 0.172 - 0.046 * u - 0.008 * sin(u * PI) # loop15: fora da pele, saboneteira legivel
 			pts.append(Vector3(x, y, z))
-		var clav := _outline_curve3d(pts, 0.0023, line)
+		var clav := _outline_curve3d(pts, 0.0032, Color(0.42, 0.26, 0.25))
 		clav.name = "OutlineClavicula"; add_child(clav)
 		_front_outline["clav_%d" % int(sx)] = clav
 	# Peitos: curva inferior desenhada + contorno da areola.
@@ -4332,7 +4332,8 @@ func _override_skin_hair_albedo() -> void:
 			var textured := false
 			if nm == "skin.001":
 				# Corpo: tom do rosto (D-N4 revisado, ver BODY_SKIN_ALBEDO_SCALE).
-				scale = BODY_SKIN_ALBEDO_SCALE
+				# loop15: blow sem estouro amarelo no topo do peito/clavicula.
+				scale = Vector3(1.02, 0.92, 0.94) if _pose_id == "blow_grossa" else BODY_SKIN_ALBEDO_SCALE
 				n_skin += 1
 			elif nm == "skin.face.003" or nm == "skin.face.004" or nm == "skin.lips":
 				# Lábios pálidos da referência: mesmo tratamento da pele do
@@ -4349,6 +4350,14 @@ func _override_skin_hair_albedo() -> void:
 				scale = Vector3(1.02, 0.90, 0.94) # interior rosa claro (ref 81), nao blob violeta
 			elif nm == "patch.mesh.anatomica" and _pose_id == "opening":
 				scale = Vector3(1.80, 1.72, 1.76) # rosa menos saturado: lobos vermelhos nas coxas (r4)
+			elif nm == "clothes.007" and _pose_id == "blow_grossa":
+				# loop15: choker preto da ref d9988248 (era tracos amarelos
+				# na clavicula -- body_006 clothes.007).
+				var dup_choker := mat.duplicate() as StandardMaterial3D
+				dup_choker.albedo_color = Color(0.05, 0.05, 0.06)
+				dup_choker.roughness = 0.55
+				mi.set_surface_override_material(s, dup_choker)
+				continue
 			elif nm == "skin.nipple.005":
 				# V-VAL-26 aparência: ver NIPPLE_ALBEDO_SCALE.
 				scale = NIPPLE_ALBEDO_SCALE

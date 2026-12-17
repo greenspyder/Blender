@@ -862,7 +862,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			target = c_deep + dir * seal_r
 		disp[vi] = target - world
 		pinned[vi] = 1
-	for _it in 40:
+	for _it in 12: # loop15: difusao curta, sem aba pontuda
 		var nd := disp.duplicate()
 		for vi in n:
 			if active[vi] == 0 or pinned[vi] == 1:
@@ -883,6 +883,10 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			continue
 		if disp[vi].length() > 0.35:
 			disp[vi] = disp[vi].normalized() * 0.35
+		if disp[vi].length() > 0.025:
+			# loop15: teto do labio pinado -- sem teto a coroa empurrava
+			# folha pontuda marrom sobre a bochecha na funda.
+			disp[vi] = disp[vi].normalized() * 0.025
 		if mat_name == "skin.face.003":
 			# Bochecha: delta no repouso pelo osso dominante, pesos
 			# originais intactos (reweight p/ cabeca amassava, candD).
