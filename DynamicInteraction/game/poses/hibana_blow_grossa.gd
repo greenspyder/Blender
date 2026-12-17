@@ -72,7 +72,7 @@ const LID_FOLLOW_BOT_RAD := -0.012 # 35% do superior, sinal inverso
 ## do palco re-mira o par na garganta (selo nao regride).
 const STRAIGHTEN_PITCH := -0.22 # tronco mais ereto (camera nova segura a cabeca; -0,34 empurrava p/ borda)
 const BODY_LOWER_M := 0.090
-const CHEEK_OUT_M := 0.048 # bochecha cheia da ref, so por osso e sem tocar vertice
+const CHEEK_OUT_M := 0.056 # bochecha cheia da ref: +8 mm sobre a base, so por osso e sem tocar vertice
 const JAW_OUT_M := 0.025
 const CHIN_OUT_M := 0.005
 ## Lingua: alem da retracao herdada, avanco da ponta sob a haste
