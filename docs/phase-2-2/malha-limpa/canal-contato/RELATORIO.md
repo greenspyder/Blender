@@ -139,3 +139,24 @@ internal_anatomy (ride 115 mm/lat 7 mm), v4_contact_limit,
 male_body_toggle, pose_registry_contract, erection_model e
 teste_controles_02 PASS.
 Sem prova no S25; 0.1 aberto.
+
+## Verificacao 19e94e1c no tip 3ae8fe99 (ride)
+
+O commit da ride ja estava no remoto (dc926c53 pousou sobre
+19e94e1c). Reproduzido no Godot real, sem roupa dela, dele ON:
+profundidade 92,9/115,0/111,8/92,8 mm, lateral
+9,3/7,4/18,3/9,5 mm, pares 0/134/112/0 (media 61,5/fase),
+bounds dele min y +3,7 mm t00 e -1,0 mm t25. Cadeira/apoio leem
+no perfil; tronco dele ainda cobre as nadegas na traseira e a
+glande palida ainda aparece a esquerda da parede no raio-X t25.
+
+Variantes novas (metas de sonda `ride_deep_gain` e
+`ride_stage_variant=2`, padrao inalterado): deep 0,65 lateral
+t25/t50 6,2/17,1 mm mas pares 158/119; deep 0,80 lateral
+6,2/16,1 mas pares 156/127; deep 1,0 lateral 7,9/15,2
+(overshoot t25). Todas piores em cruzamentos que deep 0,50
+(134/112) — rejeitadas, padrao segue 0,50. Reclinacao x1,7:
+costas mais estreitas/pontudas na traseira, cabeca mais baixa
+no perfil, nadegas seguem cobertas — sem ganho claro, rejeitada.
+Folha em scratch ride-loop-19e94e1c-2026-12-17. Sem prova no
+S25; 0.1 aberto.

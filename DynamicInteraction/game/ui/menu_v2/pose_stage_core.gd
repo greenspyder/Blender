@@ -1689,8 +1689,10 @@ func _seat_ride_male(pel: Vector3) -> void:
 	if has_meta("ride_stage_variant"):
 		variant = int(get_meta("ride_stage_variant"))
 	if variant != 0:
-		for item in [["DEF-spine.001", -0.121], ["DEF-spine.002", -0.109],
-				["DEF-spine.003", -0.081]]:
+		var recline := 1.7 if variant == 2 else 1.0
+		for item in [["DEF-spine.001", -0.121 * recline],
+				["DEF-spine.002", -0.109 * recline],
+				["DEF-spine.003", -0.081 * recline]]:
 			var bi := _male_skeleton.find_bone(String(item[0]))
 			if bi >= 0:
 				_spin_bone(bi, Vector3.RIGHT, float(item[1]))
@@ -3030,7 +3032,10 @@ func _update_pair_follow() -> void:
 		# 115 mm de profundidade; meta de sonda fixa o ganho exato.
 		if _pose_id == "ride" and not has_meta("pair_follow_gain"):
 			var deep := clampf((depth - 0.095) / 0.020, 0.0, 1.0)
-			follow = lateral * lerpf(gain, 0.50, deep)
+			var deep_gain := 0.50
+			if has_meta("ride_deep_gain"):
+				deep_gain = float(get_meta("ride_deep_gain"))
+			follow = lateral * lerpf(gain, deep_gain, deep)
 			if follow.length() > max_m:
 				follow = follow.normalized() * max_m
 			depth = _canal_depth_with_follow(follow, entry, caxis,
