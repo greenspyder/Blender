@@ -158,7 +158,7 @@ const PAIR_FOLLOW_MAX := {"blow": 0.04, "blow_grossa": 0.04, "ride": 0.12, "amaz
 ## profundidade da erecao; cum e congelada.
 const DYN_AIM_GAIN := {"blow": 0.0, "blow_grossa": 0.0, "ride": 0.0, "amazon": 0.0,
 	"ass": 0.70, "boner": 0.0, "cum": 0.0}
-const GAG_DEPTH := 0.060 # Lucas 2026-12-16: limite anatomico, alem engasgo+retracao
+const GAG_DEPTH := 0.135 # Lucas 2026-12-16: limite anatomico, alem engasgo+retracao
 const GAG_RETRACT_M := 0.025
 const ENTRY_ALIGN_MAX_LAT := 0.035
 const MENU_V2_SCENE := "res://ui/menu_v2/menu_v2.tscn"
@@ -1285,18 +1285,18 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 				# 1,666-1,696): a janela antiga so aplicava ~18 mm na
 				# borda e a testa lia enorme. Stretch cheio ate 1,78:
 				# borda desce ~62 mm p/ 1,689, franja reta baixa (ref 5e).
-				v.y -= 0.060 * f
+				v.y -= 0.075 * f
 				v.z += 0.010 * f
 			if v.y < 1.60 and ax > 0.060:
 				var f2 := clampf((1.60 - v.y) / 0.16, 0.0, 1.0) \
 						* smoothstep(0.060, 0.105, ax)
-				v.x = lerpf(v.x, signf(v.x) * 0.125, 0.88 * f2)
+				v.x = lerpf(v.x, signf(v.x) * 0.078, 0.92 * f2)
 				# ponta termina na mandibula/pescoco, nao no peito
 				if v.y < 1.60:
-					v.y = lerpf(v.y, 1.50 + (v.y - 1.50) * 0.25, f2)
+					v.y = lerpf(v.y, 1.565 + (v.y - 1.565) * 0.12, f2)
 				# Recuo z curto: -195 mm virava lamina horizontal
 				# pontuda sobre a mandibula; ref = mecha vertical fina.
-				v.z -= 0.040 * f2
+				v.z -= 0.170 * f2
 			verts[i] = v
 		arrays[Mesh.ARRAY_VERTEX] = verts
 		fixed.add_surface_from_arrays(src.surface_get_primitive_type(s), arrays, src.surface_get_blend_shape_arrays(s))
@@ -1329,7 +1329,7 @@ func _shape_blow_hair_back(mi: MeshInstance3D) -> void:
 			var v := verts[i]
 			if is_hair and v.y < 1.62:
 				var f := clampf((1.62 - v.y) / 0.25, 0.0, 1.0)
-				v.y = lerpf(v.y, 1.56 + (v.y - 1.56) * 0.05, f * 0.98)
+				v.y = lerpf(v.y, 1.585 + (v.y - 1.585) * 0.05, f * 0.98)
 				v.x *= 1.0 - 0.55 * f
 				v.z -= 0.050 * f
 			verts[i] = v
@@ -2509,7 +2509,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		var saliva_mat := StandardMaterial3D.new()
 		saliva_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		saliva_mat.cull_mode = BaseMaterial3D.CULL_DISABLED # base (side,up,axis) tem determinante negativo
-		saliva_mat.albedo_color = Color(0.94, 0.99, 1.0, 0.38)
+		saliva_mat.albedo_color = Color(0.94, 0.99, 1.0, 0.48)
 		saliva_mat.roughness = 0.03
 		saliva_mat.metallic_specular = 1.0
 		saliva_mat.emission_enabled = true
@@ -2541,7 +2541,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# largo e continuo bochechas+nariz, alpha maior — na base ele
 		# quase nao lia no palco.
 		var blush_shader := Shader.new()
-		blush_shader.code = "shader_type spatial;\nrender_mode unshaded, blend_mix, depth_draw_never, cull_back, fog_disabled, shadows_disabled;\nvarying vec3 lp;\nvoid vertex() { lp = VERTEX; }\nvoid fragment() { float r = length(lp.xy); ALBEDO = vec3(0.99, 0.58, 0.56); ALPHA = pow(smoothstep(1.0, 0.0, r), 1.4) * 0.45; }"
+		blush_shader.code = "shader_type spatial;\nrender_mode unshaded, blend_mix, depth_draw_never, cull_back, fog_disabled, shadows_disabled;\nvarying vec3 lp;\nvoid vertex() { lp = VERTEX; }\nvoid fragment() { float r = length(lp.xy); ALBEDO = vec3(0.99, 0.58, 0.56); ALPHA = pow(smoothstep(1.0, 0.0, r), 1.4) * 0.58; }"
 		var blush_mat := ShaderMaterial.new()
 		blush_mat.shader = blush_shader
 		blush_mat.render_priority = 10 # depois do lineart (SCREEN_TEXTURE apagava o transparente)
@@ -2600,7 +2600,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# Anel na superficie da haste: fatores antigos punham o topo
 	# ~28 mm do centro contra raio ~55 mm (anel dentro da secao,
 	# boca lia pontos rosa). Agora sela no diametro local (ref 5e).
-	var ring_r := clampf(shaft_r * 0.96, 0.050, 0.057) \
+	var ring_r := clampf(shaft_r * 1.02, 0.055, 0.063) \
 		* (1.0 - 0.03 * shallow - 0.02 * suction)
 	var cam_dir0 := -axis
 	if _camera != null:
@@ -2608,8 +2608,8 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	var cam_radial0 := cam_dir0 - axis * cam_dir0.dot(axis)
 	cam_radial0 = cam_radial0.normalized() if cam_radial0.length() > 0.2 else side
 	var ring_basis := Basis(side * ring_r * 0.94, upv * ring_r * 0.82, # caminho 0,94/0,70-0,80: fatores levam o labio a superficie
-		axis * ring_r * lerpf(0.62, 0.90, shallow)) # volume axial: labio envolve, nao arruela
-	var ring_c: Vector3 = origin.lerp(fr["lip_c"], 0.68 + 0.10 * suction) # camada 2: centro mais junto da boca; succao acompanha a retirada
+		axis * ring_r * lerpf(0.78, 1.05, shallow)) # volume axial: labio envolve, nao arruela
+	var ring_c: Vector3 = origin.lerp(fr["lip_c"], 0.85 + 0.08 * suction) # camada 2: centro mais junto da boca; succao acompanha a retirada
 	var ring_proj := lerpf(0.004, -0.007, shallow) - 0.004 * suction # + dentro, - frente; projecao menor na rasa, sobe no pico de sucção (ref d9988248)
 	_lip_ring.global_transform = Transform3D(ring_basis, ring_c + axis * ring_proj) # centro assimetrico: arco superior fora da glande, inferior sem pendurar
 	# Lingua sob a haste: na fase rasa (profundidade baixa) avanca p/
@@ -3986,7 +3986,7 @@ func _update_blow_aim() -> void:
 		# Lucas 2026-12-16: 54 mm lia pouco ("nem entrou"); ciclo
 		# aprofunda ate perto do teto anatomico de 60 mm, sem passar
 		# (alem dele engasgo+retracao, rosto intacto).
-		depth = lerpf(0.032, 0.058, eng)
+		depth = lerpf(0.045, 0.128, eng)
 	_apply_aim(entry, caxis, depth)
 
 

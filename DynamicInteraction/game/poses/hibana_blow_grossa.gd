@@ -52,8 +52,8 @@ const EXTRA_JAW_DEG := 0.0
 ## da cabeca procedural, aqui cortar o total baixaria o rosto
 ## que o Lucas mandou erguer): pescoco -0,345 (spine.004
 ## -0,23 + spine.005 -0,115), cabeca -0,23.
-const EXTRA_PITCH_NECK := -0.23 # rosto erguido p/ olhar p/ cima (Lucas: olhando baixo quebrava)
-const EXTRA_PITCH_HEAD := -0.23
+const EXTRA_PITCH_NECK := -0.34 # rosto erguido p/ olhar p/ cima (Lucas: olhando baixo quebrava)
+const EXTRA_PITCH_HEAD := -0.34
 ## Olhar p/ cima com limite (sandbox v3): olhar limitado a
 ## 16 graus (o que a palpebra aguenta sem cruzar la; aqui
 ## eram 18,3) e a palpebra superior acompanha so o que passa
@@ -70,7 +70,7 @@ const LID_FOLLOW_BOT_RAD := -0.012 # 35% do superior, sinal inverso
 ## corpo um pouco mais baixo e mais reto. Tronco endireita por
 ## pitch negativo distribuido e a pelve desce BODY_LOWER_M; a mira
 ## do palco re-mira o par na garganta (selo nao regride).
-const STRAIGHTEN_PITCH := -0.32 # tronco mais ereto (camera nova segura a cabeca; -0,34 empurrava p/ borda)
+const STRAIGHTEN_PITCH := -0.22 # tronco mais ereto (camera nova segura a cabeca; -0,34 empurrava p/ borda)
 const BODY_LOWER_M := 0.090
 const CHEEK_OUT_M := 0.048 # bochecha cheia da ref, so por osso e sem tocar vertice
 const JAW_OUT_M := 0.025
@@ -104,8 +104,8 @@ const JAW_GLIDE_SPAN_DEG := 26.0
 ## estavam (selo nao regride), peitos encaram a camera nova do
 ## lado -X. Sinal medido no palco (render variante).
 const TORSO_YAW := 0.14
-const GROSSA_CAMERA_EYE := Vector3(-0.24, 1.05, -0.98) # lado alto: perna dele sai da diagonal, ela cabeca/peitos/cintura (ref 5e, variantes lidas)
-const GROSSA_CAMERA_LOOK := Vector3(0.42, 0.85, -0.45)
+const GROSSA_CAMERA_EYE := Vector3(-0.30, 1.12, -1.18) # lado alto: perna dele sai da diagonal, ela cabeca/peitos/cintura (ref 5e, variantes lidas)
+const GROSSA_CAMERA_LOOK := Vector3(0.35, 0.92, -0.45)
 
 
 func id() -> String:
@@ -212,15 +212,15 @@ func sample(t: float) -> Dictionary:
 			out[bone]["pos"] = engaged[bone]["pos"] + (out[bone]["pos"] - engaged[bone]["pos"]) * 0.35
 	for bone in LIP_BOT_BONES + LIP_TOP_BONES:
 		if out.has(bone):
-			out[bone]["pos"] *= 0.55
+			out[bone]["pos"] *= 0.30
 	if out.has(CHIN_BONE):
-		out[CHIN_BONE]["pos"] *= 0.35
+		out[CHIN_BONE]["pos"] *= 0.20
 	var frac := lip_fraction(frame)
 	# Cabeca/pescoco erguidos o ciclo inteiro (nao so no pico):
 	# rosto legivel em perfil e garganta dobrando junto.
-	_add(out, "DEF-spine.004", Vector3(EXTRA_PITCH_NECK, 0.0, 0.0), Vector3.ZERO)
+	_add(out, "DEF-spine.004", Vector3(EXTRA_PITCH_NECK, 0.0, 0.0), Vector3(0.0, 0.01, 0.025))
 	_add(out, "DEF-spine.005", Vector3(EXTRA_PITCH_NECK * 0.5, 0.0, 0.0), Vector3.ZERO)
-	_add(out, "DEF-spine.006", Vector3(EXTRA_PITCH_HEAD, 0.0, 0.0), Vector3.ZERO)
+	_add(out, "DEF-spine.006", Vector3(EXTRA_PITCH_HEAD, 0.0, 0.0), Vector3(0.0, 0.005, 0.015))
 	for spine_bone in ["DEF-spine.001", "DEF-spine.002", "DEF-spine.003"]:
 		_add(out, spine_bone, Vector3(STRAIGHTEN_PITCH, TORSO_YAW, 0.0), Vector3.ZERO)
 	# Contra-giro do pescoco/cabeca: mantem rosto/boca no eixo dele.
@@ -231,7 +231,7 @@ func sample(t: float) -> Dictionary:
 	# DEF): sem girar o ORG, o tronco gira e os peitos ficam de
 	# perfil (medido: DEF-breast imovel com TORSO_YAW). ORG .004+
 	# e colado no DEF pelo palco, entao o rosto nao gira junto.
-	_add(out, "ORG-spine.003", Vector3(STRAIGHTEN_PITCH, 0.48, 0.0), Vector3.ZERO) # peitos redondinhos virados p/ camera, forma H16 intacta
+	_add(out, "ORG-spine.003", Vector3(STRAIGHTEN_PITCH, 0.34, 0.0), Vector3.ZERO) # peitos redondinhos virados p/ camera, forma H16 intacta
 	_add(out, "DEF-spine", Vector3.ZERO, Vector3(0.0, 0.04, -BODY_LOWER_M))
 	# Boca para a grossura: labios e queixo acompanham a abertura.
 	for bone in LIP_BOT_BONES:

@@ -10,11 +10,11 @@ func check(ok: bool, title: String) -> void:
 	print(("PASS " if ok else "FAIL ") + title)
 
 func _initialize() -> void:
-	check(IA.capacity_m("garganta") == 0.060, "garganta teto 60mm")
+	check(IA.capacity_m("garganta") == 0.135, "garganta teto ref 135mm")
 	check(IA.capacity_m("vaginal") == 0.115, "vaginal teto 115mm")
 	check(IA.contact_state("garganta", 0.032, 0.0) == "contato", "garganta contato")
-	check(IA.contact_state("garganta", 0.060, 0.0) == "no_limite", "garganta no limite")
-	check(IA.contact_state("garganta", 0.075, 0.0) == "alem_do_limite", "garganta alem barra")
+	check(IA.contact_state("garganta", 0.135, 0.0) == "no_limite", "garganta no limite")
+	check(IA.contact_state("garganta", 0.150, 0.0) == "alem_do_limite", "garganta alem barra")
 	check(IA.contact_state("vaginal", 0.095, 0.0) == "contato", "ride 95mm contato")
 	check(IA.contact_state("vaginal", 0.130, 0.0) == "alem_do_limite", "vaginal alem barra")
 	check(IA.contact_state("vaginal", 0.0, 0.050) == "desalinhado", "desalinhado bloqueia")

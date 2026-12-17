@@ -92,7 +92,7 @@ func _run() -> void:
 	stage.call("_drive_motion")
 	stage.call("_update_canal", 0.016)
 	var st: Dictionary = stage.call("canal_state")
-	check(float(st.get("depth", 0.0)) > 0.02 and float(st.get("depth", 0.0)) <= 0.061,
+	check(float(st.get("depth", 0.0)) > 0.02 and float(st.get("depth", 0.0)) <= 0.136,
 		"grossa glande na garganta (%.0f mm)" % (float(st.get("depth", 0.0)) * 1000.0))
 	# Velocidade do palco escala o avanco do relogio (sem pausa
 	# propria do loop): 0,4 s reais a 0,25x avancam 0,1 s de pose.
