@@ -838,10 +838,10 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			# empurrada p/ fora com queda suave (nao so o tubo da
 			# cavidade). So face, perto da boca, sem olho (distancia
 			# ao lip_c ja limita a 0,20 m; along limita a banda).
-			if mat_name == "skin.face.003" and r < seal_r + 0.055 \
+			if mat_name == "skin.face.003" and r < seal_r + 0.080 \
 					and along > -0.07 and along < 0.09 and r > 0.004:
-				var fall := 1.0 - (r - seal_r) / 0.055
-				var bulge := 0.016 * deep_frac - 0.004 * cheek_suction
+				var fall := 1.0 - (r - seal_r) / 0.080
+				var bulge := 0.009 * deep_frac - 0.003 * cheek_suction # massa suave, sem enrugar a bochecha
 				disp[vi] = radial / r * bulge * fall * fall + axis * cheek_follow * fall
 			continue
 		var dir := radial / r if r > 0.004 else -upv
@@ -944,8 +944,8 @@ func _make_unit_torus() -> ArrayMesh:
 		var a := TAU * float(i) / float(major)
 		var ca := cos(a)
 		var sa := sin(a)
-		var tube := 0.084 + 0.070 * pow(maxf(-sa, 0.0), 1.5) \
-			 + 0.100 * maxf(sa, 0.0) - 0.014 * pow(absf(ca), 3.0) # loop9: arco superior cheio cobre massa marrom
+		var tube := 0.052 + 0.046 * pow(maxf(-sa, 0.0), 1.5) \
+			 + 0.062 * maxf(sa, 0.0) - 0.010 * pow(absf(ca), 3.0) # loop9: arco superior cheio cobre massa marrom
 		var center := Vector3(ca * 0.96, sa * (0.80 if sa > 0.0 else 0.96), 0.0)
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
@@ -1136,7 +1136,9 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# Anel na superficie da haste: fatores antigos punham o topo
 	# ~28 mm do centro contra raio ~55 mm (anel dentro da secao,
 	# boca lia pontos rosa). Agora sela no diametro local (ref 5e).
-	var ring_r := clampf(shaft_r * 1.06, 0.062, 0.072) \
+	# Raio real da haste ~33 mm; o rmax por setor inflava p/ 72 mm
+	# (origem fora do centro) e o anel virava argola na bochecha.
+	var ring_r := clampf(shaft_r * 1.02, 0.034, 0.043) \
 		* (1.0 - 0.03 * shallow - 0.02 * suction)
 	var cam_dir0 := -axis
 	if _camera != null:
@@ -1146,7 +1148,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	var ring_basis := Basis(side * ring_r * 0.94, upv * ring_r * lerpf(0.93, 0.99, shallow), # caminho 0,94/0,70-0,80: fatores levam o labio a superficie
 		axis * ring_r * lerpf(0.88, 1.05, shallow)) # loop9: anel encostado na bochecha, sem flutuar
 	var ring_c: Vector3 = origin.lerp(fr["lip_c"], 0.92 + 0.05 * suction) # camada 2: centro mais junto da boca; succao acompanha a retirada
-	var ring_proj := lerpf(-0.007, -0.020, shallow) - 0.004 * suction # + dentro, - frente; projecao menor na rasa, sobe no pico de sucção (ref d9988248)
+	var ring_proj := lerpf(-0.018, -0.032, shallow) - 0.004 * suction # + dentro, - frente; projecao menor na rasa, sobe no pico de sucção (ref d9988248)
 	_lip_ring.global_transform = Transform3D(ring_basis, ring_c + axis * ring_proj - upv * lerpf(0.004, 0.012, shallow)) # loop9: centro sobe na funda, arco superior cobre a massa marrom
 	if _clavicle.size() == 2 and _skeleton != null:
 		for i in 2:
@@ -1165,7 +1167,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	var tongue_basis := Basis(side * (0.020 + 0.004 * shallow),
 		upv * (0.0080 + 0.0050 * shallow), axis * (0.014 + 0.012 * shallow))
 	var tongue_pos := ring_c - axis * (0.018 + 0.034 * shallow) \
-		- upv * (ring_r * lerpf(0.85, 1.08, shallow))
+		- upv * (ring_r * lerpf(1.02, 1.28, shallow))
 	_tongue_tip.global_transform = Transform3D(tongue_basis, tongue_pos)
 	var cam_dir := -axis
 	if _camera != null:
