@@ -16,8 +16,13 @@ extends "res://poses/hibana_blow.gd"
 ##   (boca cheia da referencia, sem o bulge rosa gigante);
 ## - lingua sob a haste o ciclo inteiro, ponta junto ao labio
 ##   inferior na fase rasa (d9988248);
-## - vaivem/succao/ritmo herdados: ciclo de 18 frames a 19,8 fps
+## - vaivem/succao em loop continuo de 18 frames a 19,8 fps
 ##   = 1,10 Hz, boca abre no mergulho e segue a peca na retirada.
+##   A `blow` herdada desacelera por 3 ciclos e para em f684
+##   (~2,73 s, comportamento do V30 ato 3); nesta pose especifica
+##   a animacao NAO para (Lucas 2026-12-16): o relogio do corpo/
+##   boca envolve no ciclo uniforme, sem a parada herdada. O
+##   frame_for_time continua linear p/ o evento de fluido.
 ## Cabelo: corretivo proprio (copia do da blow) e o palco recolhe
 ## so a mecha frontal nesta pose — a cortina de tras fica, para
 ## nao ler calota careca. Mao dele: palco assenta uma mao na
@@ -119,6 +124,55 @@ func camera_look() -> Vector3:
 	return GROSSA_CAMERA_LOOK
 
 
+## Loop continuo (Lucas 2026-12-16): a pose mae desacelera nos
+## ciclos 16/18/20 frames e congela em HEAD_STOP_FRAME (f684,
+## ~2,73 s) segurando engajamento/labios em 1. Aqui a fase envolve
+## sempre no ciclo uniforme de LOOP_PERIOD_FRAMES (18 frames a
+## 19,8 fps = 1,10 Hz, o ritmo da referencia), sem desaceleracao
+## nem parada. frame_for_time() segue linear (herdado) para o
+## evento de fluido e para a derivacao de fps do fluid_renderer;
+## so a fase do corpo/boca e periodica.
+func _loop_phase(frame: float) -> float:
+	return fposmod(frame - BODY_START_FRAME, LOOP_PERIOD_FRAMES) \
+		/ LOOP_PERIOD_FRAMES
+
+
+func _loop_frame(frame: float) -> float:
+	return BODY_START_FRAME \
+		+ fposmod(frame - BODY_START_FRAME, LOOP_PERIOD_FRAMES)
+
+
+func is_frozen(_frame: float) -> bool:
+	return false
+
+
+func engagement_fraction(frame: float) -> float:
+	return loop_fraction(frame)
+
+
+func lip_fraction(frame: float) -> float:
+	var phase := _loop_phase(frame)
+	var l := engagement_fraction(frame)
+	if phase > 0.5:
+		l = clampf(l + SUCTION_HOLD * sin(TAU * (phase - 0.5)), 0.0, 1.0)
+	return l
+
+
+func lid_close_fraction(frame: float) -> float:
+	return clampf(LID_CLOSE_MIN + 0.55 * engagement_fraction(frame), 0.0, 1.0)
+
+
+func jaw_fraction(frame: float) -> float:
+	var phase := fposmod(_loop_frame(frame) - 635.0, STROKE_PERIOD_FRAMES) \
+		/ STROKE_PERIOD_FRAMES
+	return 0.5 * (1.0 - cos(TAU * phase))
+
+
+func stroke_phase(frame: float) -> float:
+	return fposmod(_loop_frame(frame) - 635.0, STROKE_PERIOD_FRAMES) \
+		/ STROKE_PERIOD_FRAMES
+
+
 func lip_gap_mm(frame: float) -> float:
 	return LIP_APERTURE_CLOSED_MM \
 		+ (APERTURE_OPEN_MM - LIP_APERTURE_CLOSED_MM) * lip_fraction(frame)
@@ -137,8 +191,14 @@ func _add(out: Dictionary, bone: String, rot: Vector3, pos: Vector3) -> void:
 
 
 func sample(t: float) -> Dictionary:
-	var out: Dictionary = super.sample(t)
-	var frame := frame_for_time(t)
+	# Amostra a mae dentro do primeiro ciclo uniforme: sem envolver
+	# o tempo, o sample() herdado congela a tabela em f684 mesmo com
+	# a fase periodica acima. O wrap cai em indices identicos da
+	# tabela (0/12), sem salto; a velocidade do palco (0,25-1,5x)
+	# so escala o avanco de _time, o loop nao tem pausa propria.
+	var loop_t := fposmod(t, LOOP_PERIOD_FRAMES / FPS)
+	var out: Dictionary = super.sample(loop_t)
+	var frame := _loop_frame(frame_for_time(t))
 	# Motor V4 / rosto intacto: a tabela herdada balanca a cabeca
 	# ~23 graus e rola o rosto no ciclo; a mira perseguia a garganta
 	# e a haste subia p/ o nariz/olho. Nesta pose a cabeca fica
@@ -248,4 +308,4 @@ func bone_names() -> Array:
 
 
 func describe() -> String:
-	return "blow_grossa: oral especifico p/ haste de 80-122 mm (boca alvo 112 mm, cabeca erguida, bochecha/mandibula abrindo caminho, lingua sob a haste, selo/deslizamento/succao 1,10 Hz; peca no tamanho normal duro)"
+	return "blow_grossa: oral especifico p/ haste de 80-122 mm (boca alvo 96 mm rosto intacto, cabeca erguida, bochecha/mandibula abrindo caminho, lingua sob a haste, selo/deslizamento/succao em loop continuo 1,10 Hz sem a parada herdada; peca no tamanho normal duro)"

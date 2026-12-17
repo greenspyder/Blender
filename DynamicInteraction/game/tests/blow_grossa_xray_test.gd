@@ -52,12 +52,35 @@ func _run() -> void:
 	check(pose_script != null, "hibana_blow_grossa.gd carrega")
 	var pose = pose_script.new()
 	check(pose.id() == "blow_grossa", "id blow_grossa")
-	check(pose.lip_gap_mm(655.0) > 90.0 and pose.lip_gap_mm(655.0) <= 96.0,
-		"boca alvo 96 mm rosto intacto (%.0f mm)" % pose.lip_gap_mm(655.0))
+	var lip_peak := 0.0
+	for i in range(37):
+		lip_peak = maxf(lip_peak, pose.lip_gap_mm(630.0 + float(i) * 0.5))
+	check(lip_peak > 90.0 and lip_peak <= 96.0,
+		"boca alvo 96 mm rosto intacto (pico %.0f mm)" % lip_peak)
 	check(IA.canal_for_pose("blow_grossa") == "garganta", "grossa mira garganta")
 	var em = EM.new()
 	em.reset("blow_grossa")
 	check(em.hardness >= 0.99, "grossa dura do quadro (h=%.2f)" % em.hardness)
+	# Loop continuo (Lucas 2026-12-16): a mae para em f684 (~2,73 s)
+	# com engajamento/labios travados em 1; a grossa nao para.
+	var period := 18.0 / 19.8
+	var eng_late_a: float = pose.engagement_fraction(pose.frame_for_time(3.227))
+	var eng_late_b: float = pose.engagement_fraction(pose.frame_for_time(3.682))
+	check(absf(eng_late_a - eng_late_b) > 0.5,
+		"grossa segue animando apos a parada herdada (eng %.2f -> %.2f)"
+		% [eng_late_a, eng_late_b])
+	check(pose.lip_fraction(pose.frame_for_time(3.682)) < 0.5,
+		"labios nao travam em 1 apos f684 (%.2f)"
+		% pose.lip_fraction(pose.frame_for_time(3.682)))
+	check(not pose.is_frozen(pose.frame_for_time(10.0)),
+		"grossa nunca congela")
+	var rot_a: Vector3 = pose.sample(3.227)["DEF-spine.006"]["rot"]
+	var rot_b: Vector3 = pose.sample(3.227 + period)["DEF-spine.006"]["rot"]
+	var rot_c: Vector3 = pose.sample(3.682)["DEF-spine.006"]["rot"]
+	check(rot_a.distance_to(rot_b) < 0.0001,
+		"sample repete apos um periodo de %.3f s" % period)
+	check(rot_a.distance_to(rot_c) > 0.01,
+		"corpo varia entre fases apos a parada herdada")
 	# Menu lista a pose.
 	var menu_src := FileAccess.get_file_as_string("res://ui/menu_v2/menu_v2.gd")
 	check(menu_src.contains("\"blow_grossa\""), "menu lista blow_grossa")
@@ -71,6 +94,15 @@ func _run() -> void:
 	var st: Dictionary = stage.call("canal_state")
 	check(float(st.get("depth", 0.0)) > 0.02 and float(st.get("depth", 0.0)) <= 0.061,
 		"grossa glande na garganta (%.0f mm)" % (float(st.get("depth", 0.0)) * 1000.0))
+	# Velocidade do palco escala o avanco do relogio (sem pausa
+	# propria do loop): 0,4 s reais a 0,25x avancam 0,1 s de pose.
+	stage.set("_time", 3.0)
+	stage.set("_motion_speed", 0.25)
+	stage.set("_motion_on", true)
+	stage.call("_process", 0.4)
+	check(absf(float(stage.get("_time")) - 3.1) < 0.001,
+		"velocidade 0,25x avanca o loop (t=%.3f)" % float(stage.get("_time")))
+	stage.set("_motion_on", false)
 	var btn := stage.get_node("CanvasLayer/RaioXButton") as Button
 	check(btn != null and btn.text == "Raio-X: OFF",
 		"botao raio-X padrao OFF (%s)" % (btn.text if btn else "sem botao"))
