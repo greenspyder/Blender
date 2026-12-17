@@ -250,6 +250,7 @@ func _blow_snapshot() -> void:
 						(adj[vb] as PackedInt32Array).append(va)
 			pack[s] = {
 				"v": (arr[Mesh.ARRAY_VERTEX] as PackedVector3Array).duplicate(),
+				"n0": (arr[Mesh.ARRAY_NORMAL] as PackedVector3Array).duplicate() if arr[Mesh.ARRAY_NORMAL] != null else PackedVector3Array(),
 				"b": (arr[Mesh.ARRAY_BONES] as PackedInt32Array).duplicate(),
 				"w": (arr[Mesh.ARRAY_WEIGHTS] as PackedFloat32Array).duplicate(),
 				"idx": sidx,
@@ -506,7 +507,7 @@ func _blow_pin_ring() -> void:
 			# garganta (canal) alarga por dentro no pin abaixo.
 			var is_cavity_mat := mat_name == "tongue" or mat_name == "skin.lips" or mat_name == "skin.face.003" # loop9: bochecha propria acompanha o selo
 			if is_cavity_mat and _pose_id == "blow_grossa":
-				var cav := _blow_cavity(src, bones, weights, per, pack[s]["idx"], pack[s]["adj"], mi.skin, head_b, head_xf, xf, fr, rads_cache, piece, mat_name)
+				var cav := _blow_cavity(src, bones, weights, per, pack[s]["idx"], pack[s]["adj"], pack[s].get("n0", PackedVector3Array()), mi.skin, head_b, head_xf, xf, fr, rads_cache, piece, mat_name)
 				if not _blow_over.has(id):
 					_blow_over[id] = {}
 				_blow_over[id][int(s)] = {"v": cav["v"], "n": cav["n"]}
@@ -735,7 +736,7 @@ func _blow_cl_at(cl: Array, along: float) -> Dictionary:
 ## ref d9988248, sem espinho de queixo). Lingua so radial: pressiona sob
 ## a haste. Olho nao e mapeado direto, so recebe difusao. Normais
 ## recalculadas da superficie deslocada.
-func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: PackedFloat32Array, per: int, sidx: PackedInt32Array, adj: Array, skin: Skin, head_b: int, head_xf: Transform3D, xf: Array, fr: Dictionary, rads_cache: Dictionary, piece: PackedVector3Array, mat_name: String) -> Dictionary:
+func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: PackedFloat32Array, per: int, sidx: PackedInt32Array, adj: Array, n0: PackedVector3Array, skin: Skin, head_b: int, head_xf: Transform3D, xf: Array, fr: Dictionary, rads_cache: Dictionary, piece: PackedVector3Array, mat_name: String) -> Dictionary:
 	var axis: Vector3 = fr["axis"]
 	var origin: Vector3 = fr["origin"]
 	var side: Vector3 = fr["side"]
@@ -832,17 +833,18 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		if mat_name == "skin.lips" and corona_env > 0.0:
 			seal_r = maxf(seal_r, corona_env + 0.0015)
 		if mat_name == "skin.face.003" and r < seal_r + 0.004:
-			continue # bochecha nao pina dentro da haste (amassava o rosto, candC)
+			active[vi] = 0 # loop8: fora da difusao (puxava aba pontuda marrom na funda)
+			continue
 		if r >= seal_r:
 			# Bochecha cheia da referencia: massa ao redor da haste
 			# empurrada p/ fora com queda suave (nao so o tubo da
 			# cavidade). So face, perto da boca, sem olho (distancia
 			# ao lip_c ja limita a 0,20 m; along limita a banda).
-			if mat_name == "skin.face.003" and r < seal_r + 0.080 \
+			if mat_name == "skin.face.003" and r < seal_r + 0.110 \
 					and along > -0.07 and along < 0.09 and r > 0.004:
-				var fall := 1.0 - (r - seal_r) / 0.080
-				var bulge := 0.009 * deep_frac - 0.003 * cheek_suction # massa suave, sem enrugar a bochecha
-				disp[vi] = radial / r * bulge * fall * fall + axis * cheek_follow * fall
+				var fall := 1.0 - smoothstep(0.0, 0.110, r - seal_r)
+				var bulge := 0.006 * deep_frac - 0.002 * cheek_suction # loop8: massa suave larga, sem enrugar
+				disp[vi] = radial / r * bulge * fall + axis * cheek_follow * fall
 			continue
 		var dir := radial / r if r > 0.004 else -upv
 		if mat_name == "tongue" and dir.dot(upv) > -0.15:
@@ -915,6 +917,10 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 	for vi in n:
 		var ln := normals[vi].length()
 		normals[vi] = normals[vi] / ln if ln > 1e-9 else Vector3(0, 0, 1)
+	if (mat_name == "skin.face.003" or mat_name == "skin.lips") and n0.size() == n:
+		# loop8: normal recalculada do outv (repouso via osso dominante)
+		# lia enrugada no zoom; bochecha mantem a normal autorada lisa.
+		normals = n0.duplicate()
 	return {"v": outv, "n": normals, "b": bones, "w": weights, "n_pin": n_pin}
 
 ## Anel labial + ponta da lingua como GEOMETRIA (loop 02799cd): a
@@ -1149,7 +1155,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		axis * ring_r * lerpf(0.88, 1.05, shallow)) # loop9: anel encostado na bochecha, sem flutuar
 	var ring_c: Vector3 = origin.lerp(fr["lip_c"], 0.92 + 0.05 * suction) # camada 2: centro mais junto da boca; succao acompanha a retirada
 	var ring_proj := lerpf(-0.018, -0.032, shallow) - 0.004 * suction # + dentro, - frente; projecao menor na rasa, sobe no pico de sucção (ref d9988248)
-	_lip_ring.global_transform = Transform3D(ring_basis, ring_c + axis * ring_proj - upv * lerpf(0.004, 0.012, shallow)) # loop9: centro sobe na funda, arco superior cobre a massa marrom
+	_lip_ring.global_transform = Transform3D(ring_basis, ring_c + axis * ring_proj - upv * lerpf(0.004, 0.012, shallow)) # loop9: centro sobe na funda, arco superior cobre a massa marrom, arco superior cobre a massa marrom
 	if _clavicle.size() == 2 and _skeleton != null:
 		for i in 2:
 			var cheek_w := _bone_world(_skeleton, "DEF-cheek.B.L" if i == 0 else "DEF-cheek.B.R")
@@ -1179,7 +1185,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# so um pouco mais legivel que o filme base, sem placa branca.
 		var exit_saliva := _saliva[1].material_override as StandardMaterial3D
 		var exit_gloss := _saliva[0].material_override as StandardMaterial3D
-		exit_saliva.albedo_color.a = lerpf(0.07, 0.15, wet_exit)
+		exit_saliva.albedo_color.a = lerpf(0.05, 0.10, wet_exit)
 		exit_saliva.emission_energy_multiplier = lerpf(0.025, 0.055, wet_exit)
 		exit_gloss.albedo_color.a = lerpf(0.045, 0.09, wet_exit)
 		exit_gloss.emission_energy_multiplier = lerpf(0.015, 0.035, wet_exit)
@@ -1204,7 +1210,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		var strand_len := ((0.014 + 0.028 * shallow) * wet) + stretch * 0.6
 		var thin := 1.0 - 0.4 * snap
 		_saliva[1].global_transform = Transform3D(
-			Basis(side * 0.0020 * thin, upv * strand_len * 0.5, axis * 0.0020 * thin),
+			Basis(side * 0.0013 * thin, upv * strand_len * 0.5, axis * 0.0013 * thin),
 			ring_c - axis * (0.040 + 0.014 * shallow) + cam_radial * (ring_r * 0.94) - upv * (ring_r * 0.72 + strand_len * 0.5))
 		# 2: gota na ponta do fio (menor, junto do fio — ref: gota no
 		# labio inferior na retirada, nao blob flutuante)
@@ -1214,7 +1220,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		var fall := 0.016 * snap
 		var dfade := 1.0 - 0.8 * smoothstep(0.96, 0.995, cyc8)
 		_saliva[2].global_transform = Transform3D(
-			Basis(side * 0.0022 * dfade, upv * 0.0038 * dfade, axis * 0.0022 * dfade),
+			Basis(side * 0.0016 * dfade, upv * 0.0028 * dfade, axis * 0.0016 * dfade),
 			ring_c - axis * (0.040 + 0.014 * shallow) + cam_radial * (ring_r * 0.94) - upv * (ring_r * 0.72 + strand_len + 0.005 + fall))
 		# 3: ponte fina de saliva labio->haste no canto da boca
 		var bridge_len := 0.020 + 0.030 * shallow

@@ -834,7 +834,9 @@ func _setup(pose_id: String, script_path: String) -> void:
 	# Fluido renderizado (cum/blow): o visual do fluido desenhado (um
 	# evento crescente) + gozar dentro (vaza/escorre por gravidade).
 	# Só quando a pose declara o fluido (fluid_event) e há dados bakados.
-	if _pose.has_method("fluid_event"):
+	if _pose.has_method("fluid_event") and _pose_id != "blow_grossa":
+		# loop8: blow_grossa e loop; deposito de fluido no peito
+		# (marcas amarelas) so com ejaculacao por satisfacao (0.4).
 		_fluid = FluidRendererScript.new()
 		add_child(_fluid)
 		if not _fluid.setup(_pose, _skeleton, _pose_id):
@@ -1287,7 +1289,7 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 		for i in verts.size():
 			var v := verts[i]
 			var ax := absf(v.x)
-			if v.y > 1.62 and ax < 0.115 and v.z > 0.09:
+			if v.y > 1.62 and ax < 0.115 and v.z > 0.04:
 				# plato reto: a folha inteira desce (borda incluida,
 				# sem queda no topo que segurava o arco alto).
 				# Baixar so a faixa da borda expos a testa (variante
@@ -1303,6 +1305,8 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 				# borda desce ~62 mm p/ 1,689, franja reta baixa (ref 5e).
 				v.y -= 0.0 * f # franja na fonte GLB (loop4)
 				v.z += 0.010 * f
+				if ax < 0.090 and v.y > 1.655 and v.y < 1.715:
+					v.y = maxf(v.y, 1.690) # loop8: nivela dentes da borda da franja
 				v.y -= 0.014 * smoothstep(0.070, 0.095, ax) * (1.0 - smoothstep(0.105, 0.130, ax)) * (1.0 - smoothstep(1.72, 1.84, v.y)) # loop9: fecha entalhe lateral
 			if v.y < 1.64 and ax > 0.045:
 				# lamina: mecha baixa colapsa atras da mandibula (ref bob curto)
@@ -4370,7 +4374,7 @@ func _override_skin_hair_albedo() -> void:
 				# brilho quente), so nesta pose.
 				var dup_eye := mat.duplicate() as StandardMaterial3D
 				dup_eye.albedo_texture = load("res://assets/hibana_eyes_castanho_claro.png")
-				dup_eye.albedo_color = Color(0.86, 0.82, 0.80) # sem estourar branco no palco
+				dup_eye.albedo_color = Color(0.42, 0.30, 0.26) # loop8: castanho escuro ref, nao laranja (199,130,78)
 				dup_eye.roughness = 0.38
 				dup_eye.metallic_specular = 0.35
 				mi.set_surface_override_material(s, dup_eye)
@@ -4398,8 +4402,8 @@ func _override_skin_hair_albedo() -> void:
 				dup.vertex_color_use_as_albedo = true
 				# mesma leitura de pele no corpo inteiro: especular baixo
 				# (lados da nadega estouravam branco vs centro/costas)
-				dup.metallic_specular = 0.12
-				dup.roughness = 0.92
+				dup.metallic_specular = 0.02 if _pose_id == "blow_grossa" else 0.12 # loop8: tracos amarelos = especular na clavicula
+				dup.roughness = 0.98 if _pose_id == "blow_grossa" else 0.92
 			if textured:
 				# Albedo branco x textura: a escala multiplica a textura.
 				dup.albedo_color = Color(scale.x, scale.y, scale.z, 1.0).linear_to_srgb()
