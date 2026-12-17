@@ -178,8 +178,8 @@ const DEFAULT_DIST := 2.4
 ## corpo dele inteiro com faixa preta no topo e o rodapé descia à coxa.
 const GROSSA_CAMERA_EYE := Vector3(-0.24, 1.05, -0.98)
 const GROSSA_CAMERA_LOOK := Vector3(0.42, 0.85, -0.45)
-const GROSSA_CAMERA_LOOK_LAND := Vector3(0.42, 0.74, -0.45)
-const GROSSA_CAMERA_EYE_LAND := Vector3(-0.28, 1.06, -1.01)
+const GROSSA_CAMERA_LOOK_LAND := Vector3(0.40, 0.83, -0.45)
+const GROSSA_CAMERA_EYE_LAND := Vector3(-0.06, 1.04, -0.90)
 
 ## N2 — olhar para trás (V15): o giro de ~180° é impossível por torção,
 ## então o botão "Olhar" muda a visão para um close frontal do rosto nas
@@ -2505,7 +2505,8 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		sph.rings = 12
 		_tongue_tip.mesh = sph
 		var tongue_mat := StandardMaterial3D.new()
-		tongue_mat.albedo_color = Color(0.88, 0.64, 0.63)
+		tongue_mat.albedo_color = Color(0.90, 0.52, 0.52)
+		tongue_mat.cull_mode = BaseMaterial3D.CULL_DISABLED # base (side,up,axis) determinante negativo: sem isto a esfera some
 		tongue_mat.roughness = 0.42
 		_tongue_tip.material_override = tongue_mat
 		_tongue_tip.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -2626,10 +2627,10 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# fora do anel e cresce; no pico recolhe sob a haste (ref d9988248).
 	# Camada 2: ponta maior e mais a frente na rasa — a ponta tem de
 	# ficar visivel sob a haste (refs novas; d9988248 t=1,5 s).
-	var tongue_basis := Basis(side * (0.021 + 0.003 * shallow),
-		upv * (0.0048 + 0.0010 * shallow), axis * (0.012 + 0.004 * shallow))
-	var tongue_pos := ring_c - axis * (0.010 + 0.011 * shallow) \
-		- upv * (ring_r * 0.30)
+	var tongue_basis := Basis(side * (0.020 + 0.004 * shallow),
+		upv * (0.0080 + 0.0050 * shallow), axis * (0.014 + 0.012 * shallow))
+	var tongue_pos := ring_c - axis * (0.018 + 0.034 * shallow) \
+		- upv * (ring_r * lerpf(0.85, 1.08, shallow))
 	_tongue_tip.global_transform = Transform3D(tongue_basis, tongue_pos)
 	var cam_dir := -axis
 	if _camera != null:
