@@ -2575,6 +2575,21 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		var cyc: float = float(_pose._loop_phase(_pose.frame_for_time(_time)))
 		if cyc > 0.5:
 			suction = sin(TAU * (cyc - 0.5))
+	# R8 sucção do fio (refs d9988248 t2.8/t3.4 s: fio estica na retirada
+	# e a gota desce; 5edcd3fc t4.4 s: haste sai molhada): na retirada o
+	# fio estica sobre a haste recém-exposta, rompe no fim do ciclo
+	# (afina/recolhe) e a gota solta continua descendo; no mergulho
+	# recolhe. Determinístico pela fase do loop — a sonda R8 mede por
+	# fase; nada de vértice de rosto.
+	var wet_exit := 0.0
+	var snap := 0.0
+	var cyc8 := 0.0
+	if _pose != null and _pose.has_method("frame_for_time") \
+			and _pose.has_method("_loop_phase"):
+		cyc8 = float(_pose._loop_phase(_pose.frame_for_time(_time)))
+		wet_exit = smoothstep(0.50, 0.78, cyc8) \
+			* (1.0 - smoothstep(0.96, 1.00, cyc8)) # recolhe antes do wrap
+		snap = smoothstep(0.86, 0.97, cyc8) # fim da retirada: rompe
 	# Regra da succao (Lucas 2026-12-16, ref d9988248): o anel so
 	# projeta p/ a frente quando a peca e puxada p/ fora — os labios
 	# acompanham a retirada selando. No avanco/mergulho o anel
@@ -2617,22 +2632,34 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# 0: brilho molhado ao longo da haste fora da boca (lubrificacao)
 		# Camada 2 (refs novas): brilho mais longo e mais fraco — filme
 		# de sheen continuo, nao ovals brancos no zoom.
-		var gloss_len := 0.085 + 0.045 * shallow
+		# R8: a haste recem-exposta na retirada sai molhada (ref
+		# 5edcd3fc t4.4 s) — brilho ganha o termo da retirada.
+		var gloss_len := 0.085 + 0.045 * shallow + 0.015 * wet_exit
 		_saliva[0].global_transform = Transform3D(
 			Basis(side * 0.013, upv * 0.0028, axis * gloss_len * 0.5), # brilho largo translucido, nao placa
 			ring_c - axis * (0.105 + gloss_len * 0.4) + upv * (ring_r * 0.18) + cam_radial * (ring_r * 0.80))
 		# 1: fio escorrendo do labio inferior pela haste (estica na retirada)
 		# Camada 2: fio mais grosso e mais curto — liga o labio a gota
 		# sem o fio invisivel que deixava a gota solta no ar.
-		var strand_len := (0.022 + 0.045 * shallow) * wet
+		# R8: na retirada o fio ESTICA sobre a haste recem-exposta
+		# (+30 mm no pico), ROMPE no fim do ciclo (afina 40% e recolhe
+		# metade do esticamento) — d9988248 t2.8→t3.4 s.
+		var stretch := 0.030 * wet_exit * (1.0 - 0.5 * snap)
+		var strand_len := ((0.022 + 0.045 * shallow) * wet) + stretch
+		var thin := 1.0 - 0.4 * snap
 		_saliva[1].global_transform = Transform3D(
-			Basis(side * 0.0058, upv * strand_len * 0.5, axis * 0.0058),
+			Basis(side * 0.0058 * thin, upv * strand_len * 0.5, axis * 0.0058 * thin),
 			ring_c - axis * (0.040 + 0.014 * shallow) + cam_radial * (ring_r * 0.94) - upv * (ring_r * 0.72 + strand_len * 0.5))
 		# 2: gota na ponta do fio (menor, junto do fio — ref: gota no
 		# labio inferior na retirada, nao blob flutuante)
+		# R8: depois do rompimento a gota solta SEGUE DESCENDO (queda
+		# própria +16 mm) e pinga no fim do ciclo (fade antes do wrap,
+		# novo ciclo recomeça no lábio) — d9988248 t3.4 s.
+		var fall := 0.016 * snap
+		var dfade := 1.0 - 0.8 * smoothstep(0.96, 0.995, cyc8)
 		_saliva[2].global_transform = Transform3D(
-			Basis(side * 0.0042, upv * 0.0070, axis * 0.0042),
-			ring_c - axis * (0.040 + 0.014 * shallow) + cam_radial * (ring_r * 0.94) - upv * (ring_r * 0.72 + strand_len + 0.005))
+			Basis(side * 0.0042 * dfade, upv * 0.0070 * dfade, axis * 0.0042 * dfade),
+			ring_c - axis * (0.040 + 0.014 * shallow) + cam_radial * (ring_r * 0.94) - upv * (ring_r * 0.72 + strand_len + 0.005 + fall))
 		# 3: ponte fina de saliva labio->haste no canto da boca
 		var bridge_len := 0.020 + 0.030 * shallow
 		_saliva[3].global_transform = Transform3D(
@@ -2643,7 +2670,10 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			Basis(side * 0.012, upv * 0.0025, axis * gloss_len * 0.42),
 			ring_c - axis * (0.085 + gloss_len * 0.35) - upv * (ring_r * 0.30) + cam_radial * (ring_r * 0.86))
 		# 5: fio escorrendo do queixo (ref: saliva pingando do queixo)
-		var chin_len := (0.025 + 0.060 * shallow) * wet
+		# R8: acompanha a retirada (fio do queixo cresce com a haste
+		# recem-exposta e recolhe ao romper).
+		var chin_len := ((0.025 + 0.060 * shallow) * wet) \
+			+ 0.012 * wet_exit * (1.0 - 0.5 * snap)
 		_saliva[5].global_transform = Transform3D(
 			Basis(side * 0.0050, upv * chin_len * 0.5, axis * 0.0050),
 			ring_c + axis * 0.012 + cam_radial * (ring_r * 0.55) - upv * (ring_r * 1.05 + chin_len * 0.5))
