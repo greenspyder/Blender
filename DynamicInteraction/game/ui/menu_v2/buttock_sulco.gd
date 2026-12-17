@@ -22,7 +22,7 @@ extends RefCounted
 # corrigida (coroas/paredes) vaza pela roupa (fenda/slits).
 const FIELD_ROLES := ["body_011", "dress_001", "body_010", "panties_001"]
 const DOSE := {
-	"base": 1.0, "titjob": 1.0, "opening": 0.0, "amazon": 0.9, # opening: casca restaurada sem campo (criterio folha)
+	"base": 1.0, "titjob": 1.0, "opening": 0.38, "amazon": 0.9, # opening: so normais/AO do sulco, sem deslocar a casca boa
 	"ass": 0.7, "blow": 0.7, "cum": 0.7, "ride": 0.9, "boner": 0.65,
 }
 
@@ -78,6 +78,13 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 		if arrays[Mesh.ARRAY_COLOR] != null:
 			cols = arrays[Mesh.ARRAY_COLOR]
 		var has_col := cols.size() == verts.size()
+		if not has_col and String(mi.name).contains("body_011"):
+			# Importador descarta COLOR_0 da skin: sem recriar, o AO do
+			# sulco nunca chega a pele (medido loop b26b9ab).
+			cols.resize(verts.size())
+			for ci in verts.size():
+				cols[ci] = Color.WHITE
+			has_col = true
 		for i in verts.size():
 			var v := verts[i]
 			var ax := absf(v.x)
@@ -143,6 +150,8 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 				* (1.0 - smoothstep(0.87, 0.97, v.y)) * smoothstep(0.75, 0.83, v.y)
 			d.x -= sx * (0.016 + 0.016 * extra) * sino
 			d *= env
+			if pose_id == "opening":
+				d = Vector3.ZERO # sulco continuo suave: gradiente, nao geometria
 			if extra > 0.0:
 				# Silhueta fora do envelope post (ele zera nas laterais,
 				# onde mora o sino): afunila sino, arredonda canto
@@ -176,7 +185,10 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 				norms[i] = nn.normalized()
 			# AO da fenda (fundo do sulco + dobra), nao da pele
 			if has_col:
-				var ao := 1.0 - (0.30 + 0.18 * extra) * _gauss(v.x, 0.0, 0.036 - 0.010 * extra) * sulco_y * dose \
+				var ao_k := 0.30 + 0.18 * extra
+				if pose_id == "opening":
+					ao_k = 0.46 # sulco continuo suave, sem fenda
+				var ao := 1.0 - ao_k * _gauss(v.x, 0.0, 0.024) * sulco_y * dose \
 					- (0.18 + 0.02 * extra) * dobra * dose
 				var c := cols[i]
 				cols[i] = Color(c.r * ao, c.g * ao, c.b * ao, c.a)
@@ -184,11 +196,40 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 		arrays[Mesh.ARRAY_NORMAL] = norms
 		if has_col:
 			arrays[Mesh.ARRAY_COLOR] = cols
-		new_mesh.add_surface_from_arrays(mesh.surface_get_primitive_type(s), arrays, mesh.surface_get_blend_shape_arrays(s))
+		var blend_arrays: Array = mesh.surface_get_blend_shape_arrays(s)
+		if pose_id == "opening":
+			# O morph opening sobrescreve a normal base: sem girar a
+			# normal do blend, o sulco some ao abrir (medido b26b9ab).
+			for ba in blend_arrays:
+				if ba is Array and ba.size() > Mesh.ARRAY_NORMAL and ba[Mesh.ARRAY_NORMAL] != null:
+					var bn: PackedVector3Array = ba[Mesh.ARRAY_NORMAL]
+					for i in mini(bn.size(), verts.size()):
+						var v := verts[i]
+						var ax := absf(v.x)
+						if ax > 0.28 or v.y < 0.74 or v.y > 1.16 or v.z > -0.02:
+							continue
+						var sx := signf(v.x) if ax > 0.001 else 0.0
+						var yband := smoothstep(0.80, 0.90, v.y) * (1.0 - smoothstep(1.08, 1.16, v.y))
+						var nn := bn[i]
+						nn.x += sx * 0.62 * _gauss(ax, 0.045, 0.038) * yband * dose
+						bn[i] = nn.normalized()
+					ba[Mesh.ARRAY_NORMAL] = bn
+		new_mesh.add_surface_from_arrays(mesh.surface_get_primitive_type(s), arrays, blend_arrays)
 		var ns := new_mesh.get_surface_count() - 1
-		new_mesh.surface_set_material(ns, mesh.surface_get_material(s))
+		var mat: Material = mesh.surface_get_material(s)
+		if has_col and mat is StandardMaterial3D and not (mat as StandardMaterial3D).vertex_color_use_as_albedo:
+			var dm := (mat as StandardMaterial3D).duplicate() as StandardMaterial3D
+			dm.vertex_color_use_as_albedo = true
+			mat = dm
+		new_mesh.surface_set_material(ns, mat)
 		var nm := mesh.surface_get_name(s)
 		if nm != "":
 			new_mesh.surface_set_name(ns, nm)
 	mi.mesh = new_mesh
+	for s2 in new_mesh.get_surface_count():
+		var ov := mi.get_surface_override_material(s2)
+		if ov is StandardMaterial3D and not (ov as StandardMaterial3D).vertex_color_use_as_albedo:
+			var dm2 := (ov as StandardMaterial3D).duplicate() as StandardMaterial3D
+			dm2.vertex_color_use_as_albedo = true
+			mi.set_surface_override_material(s2, dm2)
 	return moved

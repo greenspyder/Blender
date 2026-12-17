@@ -53,8 +53,8 @@ const OPEN_PULL := {
 	"DEF-upper_arm.R": Vector3(0.0, -0.20, -0.06),
 	"DEF-forearm.L": Vector3(-0.05, 0.18, 0.06),
 	"DEF-forearm.R": Vector3(-0.05, -0.18, -0.06),
-	"DEF-hand.L": Vector3(0.40, 0.0, 0.30),
-	"DEF-hand.R": Vector3(0.40, 0.0, -0.30),
+	"DEF-hand.L": Vector3(0.52, 0.0, 0.38),
+	"DEF-hand.R": Vector3(0.52, 0.0, -0.38),
 	"DEF-spine": Vector3(0.08, 0.0, 0.0),
 }
 
@@ -80,12 +80,14 @@ func sample(t: float) -> Dictionary:
 	# Aducao (loop 5cddde0): dedos liam espalhados em garra (ponta
 	# do mindinho 36mm fora da do indicador na fechada). Fecha o
 	# leque p/ o medio ao agarrar; sinal espelhado por lado.
+	# Loop b26b9ab: mao cheia — dorso p/ camera, dedos juntos
+	# pressionando (curl menor, aducao maior, giro maior).
 	# Loop 9c4c4fc: aducao maior + curl menor + giro da mao = palma
 	# contra a banda, dedos agrupados descendo (menos garra).
-	var adduct := {"f_index": -0.45, "f_middle": 0.0, "f_ring": 0.28, "f_pinky": 0.55}
+	var adduct := {"f_index": -0.58, "f_middle": 0.0, "f_ring": 0.38, "f_pinky": 0.72}
 	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
 		for seg in ["01", "02", "03"]:
-			var curl: float = {"01": 0.80, "02": 1.00, "03": 0.75}[seg]
+			var curl: float = {"01": 0.68, "02": 0.92, "03": 0.68}[seg]
 			for sfx in [".L", ".R"]:
 				var zz: float = adduct[finger] * a if seg == "01" else 0.0
 				if sfx == ".R":
@@ -93,7 +95,7 @@ func sample(t: float) -> Dictionary:
 				out["DEF-%s.%s%s" % [finger, seg, sfx]] = {"rot": Vector3(curl * a, 0.0, zz), "pos": Vector3.ZERO}
 	# Polegar opoe contra a banda (sem ele a mao le palma aberta).
 	for seg in ["01", "02", "03"]:
-		var tcurl: float = {"01": 0.75, "02": 0.90, "03": 0.70}[seg]
+		var tcurl: float = {"01": 0.65, "02": 0.82, "03": 0.62}[seg]
 		for sfx in [".L", ".R"]:
 			out["DEF-thumb.%s%s" % [seg, sfx]] = {"rot": Vector3(tcurl * a, 0.0, 0.0), "pos": Vector3.ZERO}
 	return out
