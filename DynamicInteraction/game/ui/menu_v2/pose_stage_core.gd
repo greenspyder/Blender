@@ -3339,6 +3339,40 @@ func _outline_curve3d(points: Array, width: float, col: Color) -> MeshInstance3D
 		idx.append_array([a0, a0 + 1, a0 + 2, a0 + 1, a0 + 3, a0 + 2])
 	return _patch_mesh(verts, idx, col)
 
+
+## Rosto desenhado do zero (Lucas 2026-12-17): o olho da malha lia
+## esclera triangular enorme + iris vermelha baixa + sobrancelha
+## triangular, nada a ver com a ref blow_novas (olho semicerrado,
+## cilios escuros, iris pequena, sobrancelha fina). Igual a vagina:
+## desenho procedural ancorado nos ossos do rosto por cima, olho da
+## malha recolorido (esclera tom de pele, iris escura) + arcos
+## desenhados de cilios/palpebra/sobrancelha por cima. Variantes
+## rejeitadas: palpebra 0,38 rad (abre mais), olho escondido
+## (buraco escuro), amendoa desenhada (patch palido + crescente).
+func _build_face_draw() -> void:
+	for sx in [-1, 1]:
+		var lash_pts: Array = []
+		for k in 25:
+			var u := -1.0 + 2.0 * float(k) / 24.0
+			lash_pts.append(Vector3(u * 0.033, -0.0095 * (1.0 - u * u) - 0.0015 + 0.004 * pow(absf(u), 3.0), 0.001))
+		var lash := _outline_curve3d(lash_pts, 0.0042, Color(0.10, 0.07, 0.08))
+		lash.name = "RostoCilios"; add_child(lash)
+		_front_outline["face_lash_%d" % sx] = lash
+		var low_pts: Array = []
+		for k in 25:
+			var u := -1.0 + 2.0 * float(k) / 24.0
+			low_pts.append(Vector3(u * 0.028, 0.0075 * (1.0 - u * u) + 0.001, 0.0))
+		var low := _outline_curve3d(low_pts, 0.0016, Color(0.55, 0.36, 0.34))
+		low.name = "RostoPalpebraBaixa"; add_child(low)
+		_front_outline["face_low_%d" % sx] = low
+		var brow_pts: Array = []
+		for k in 25:
+			var u := -1.0 + 2.0 * float(k) / 24.0
+			brow_pts.append(Vector3(u * 0.030, -0.006 * (1.0 - u * u) + 0.003 * u * float(sx), 0.0))
+		var brow := _outline_curve3d(brow_pts, 0.0048, Color(0.16, 0.11, 0.10))
+		brow.name = "RostoSobrancelha"; add_child(brow)
+		_front_outline["face_brow_%d" % sx] = brow
+
 func _build_front_outline() -> void:
 	var line := Color(0.55, 0.36, 0.34) # lineart marrom-rosado suave
 	var lip_line := Color(0.62, 0.34, 0.36)
@@ -3427,6 +3461,8 @@ func _build_front_outline() -> void:
 				cyl.name = "OutlineDedo"; add_child(cyl)
 				_front_outline["finger_%s_%s_%d" % [side, finger, seg]] = cyl
 
+	_build_face_draw()
+
 func _update_front_outline() -> void:
 	if _skeleton == null:
 		return
@@ -3462,6 +3498,26 @@ func _update_front_outline() -> void:
 			var hup := hfront.cross(hlat).normalized()
 			node.global_transform = Transform3D(Basis(hlat, hup, hfront).orthonormalized(),
 				(lip_t + lip_b) * 0.5 + hfront * 0.024)
+
+	# Rosto desenhado (so blow_grossa): olho semicerrado da ref.
+	var face_on := _pose_id == "blow_grossa"
+	for sx in [-1, 1]:
+		var fside := "L" if sx > 0 else "R"
+		var brow_b := _bone_world(_skeleton, "DEF-brow.B.%s.002" % fside)
+		var cheek_t := _bone_world(_skeleton, "DEF-cheek.T.%s.001" % fside)
+		var eye_c := brow_b.lerp(cheek_t, 0.18)
+		var hlat2 := (cheek_l - cheek_r).normalized()
+		var hup02 := (head_top - lip_b).normalized()
+		var hfront2 := hlat2.cross(hup02).normalized()
+		var hup2 := hfront2.cross(hlat2).normalized()
+		var fbasis := Basis(hlat2, hup2, hfront2).orthonormalized()
+		for key in ["face_lash_%d", "face_low_%d"]:
+			var n := _front_outline[key % sx] as Node3D
+			n.visible = face_on and brow_b != Vector3.ZERO
+			n.global_transform = Transform3D(fbasis, eye_c + hfront2 * 0.046)
+		var brow_n := _front_outline["face_brow_%d" % sx] as Node3D
+		brow_n.visible = face_on and brow_b != Vector3.ZERO
+		brow_n.global_transform = Transform3D(fbasis, brow_b + hfront2 * 0.048 + hup2 * 0.016)
 	# Clavicula no frame do tronco. Na blow a altura atual le
 	# saboneteira abaixo do choker; na frontal em pe a mesma altura
 	# cai sob o queixo e duplica o choker, entao fora da blow o
@@ -4566,7 +4622,9 @@ func _override_skin_hair_albedo() -> void:
 				# Branco/glare estouravam no palco e apagavam a iris
 				# castanha (ref 5e: olho semicerrado, iris visivel).
 				var dup_white := mat.duplicate() as StandardMaterial3D
-				dup_white.albedo_color = Color(0.80, 0.78, 0.76, 0.45 if nm.begins_with("glare.") else 1.0)
+				dup_white.albedo_color = Color(0.93, 0.78, 0.70, 0.0 if nm.begins_with("glare.") else 1.0)
+				if nm.begins_with("glare."):
+					dup_white.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 				if nm.begins_with("glare."):
 					dup_white.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 				dup_white.roughness = 0.50
@@ -4580,7 +4638,7 @@ func _override_skin_hair_albedo() -> void:
 				# brilho quente), so nesta pose.
 				var dup_eye := mat.duplicate() as StandardMaterial3D
 				dup_eye.albedo_texture = load("res://assets/hibana_eyes_castanho_claro.png")
-				dup_eye.albedo_color = Color(0.42, 0.30, 0.26) # loop8: castanho escuro ref, nao laranja (199,130,78)
+				dup_eye.albedo_color = Color(0.16, 0.09, 0.07) # loop8: castanho escuro ref, nao laranja (199,130,78)
 				dup_eye.roughness = 0.38
 				dup_eye.metallic_specular = 0.35
 				mi.set_surface_override_material(s, dup_eye)
