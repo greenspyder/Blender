@@ -1,6 +1,6 @@
 # ROSE · arquitetura
 
-Ponta de código: branch `rose/menu-v2`. Cena que o jogo abre: `res://ui/menu_v2/menu_v2.tscn` (`project.godot` → `run/main_scene`). O texto a partir de «Legado V1» descreve o ragdoll de `gameplay/main.tscn`. Esse caminho ainda existe e abre pelo botão Menu V1. Não é mais a cena principal. Vários parágrafos de lá foram escritos na ponta `b0f218c` e não foram revalidados nesta ponta.
+Ponta de código: branch `rose/menu-v2`. Cena que o jogo abre: `res://ui/menu_v2/menu_v2.tscn` (`project.godot` → `run/main_scene`). O texto a partir de «Legado V1» descreve o ragdoll de `gameplay/main.tscn`. Esse caminho ainda existe e abre pelo botão Menu V1. Não é mais a cena principal. A seção «Legado V1» está marcada como não conferida: não foi relida contra o código nesta leva.
 
 ## Menu V2 — quem chama quem
 
@@ -11,7 +11,8 @@ menu_v2.tscn
     PoseRegistry.get_poses()      só id -> res://poses/hibana_<id>.gd
     PoseRegistry.open_menu_v1()   troca para gameplay/main.tscn
     pose_stage.tscn               meta pose_id + pose_script_path
-      pose_stage.gd               carrega o script da pose e dirige o quadro
+      pose_stage.gd               filho: selo oral do blow (a cena aponta aqui)
+        pose_stage_core.gd        pai: o resto do palco
         poses/hibana_<id>.gd      sample / frações / câmera / âncora
         internal_anatomy.gd       canais (não é parâmetro da pose)
         erection_model.gd         curvas por pose_id
@@ -21,11 +22,13 @@ gameplay/main.tscn                V1, só pelo botão
   gameplay.gd extends rig/active/lab.gd
 ```
 
-`pose_stage.gd` é o maior arquivo do jogo (o palco conhece cada pose). Os scripts em `poses/` não chamam o palco; o palco chama `sample()` e lê constantes. Há dois vocabulários de nome no arquivo da pose: `POSE_ID`/`POSE_NAME` (ride, amazon, ass, titjob, opening, blow_grossa) e `ID`/`DISPLAY_NAME` (blow, base, boner, cum). O menu não lê nenhum dos dois. O registro só lê `POSE_NAME` e `POSE_DESCRIPTION`, e hoje ninguém usa o nome que ele devolve para desenhar botão.
+`pose_stage.gd` (1473 linhas, 30 funções) estende `pose_stage_core.gd` (4720 linhas, 131 funções). O filho tem o bloco do selo oral, de `_seat_blow_hands` a `_vmean`. O pai declara seis desses métodos vazios (`_seat_blow_hands`, `_seal_blow_mouth`, `_blow_lips_snapshot`, `_garganta_drop`, `_garganta_bend_deg`, `_vmean`) só para o parser; no nó da cena roda o filho. A cena não mudou de script.
 
-`amazon_limpa` está no disco e no registro, e não está em `POSES`. `male_base.gd` não entra no registro (prefixo obrigatório `hibana_`); o botão Male é outro caminho em `menu_v2.gd`.
+Cada `poses/hibana_*.gd` expõe `POSE_ID` (igual ao nome do arquivo) e `POSE_NAME` (não vazio). O registro usa `POSE_NAME` no campo `name`. O menu não lê esse campo: o botão continua `POSE_DISPLAY`. O teste trava os dez rótulos atuais. `blow` não declara `POSE_ID` no mesmo arquivo que o corpo, porque `hibana_blow_grossa.gd` estende o corpo e o GDScript não deixa o filho redeclarar `const`. O corpo está em `poses/blow_body.gd` (não entra no registro: o prefixo obrigatório é `hibana_`). `hibana_blow.gd` só acrescenta `POSE_ID` e `POSE_NAME`. `DISPLAY_NAME`, onde ainda existe, é o mesmo texto que `POSE_NAME`.
 
-Prova automática, sem palco: `tests/pose_registry_contract_test.gd` (SceneTree, não gdUnit4). Exige que `get_poses()` seja exatamente os `hibana_*.gd` e que cada id de `POSES` exista nessa lista.
+`amazon_limpa` não está em `POSES` e não está em `res://poses/`. O script está em `res://archive/poses/hibana_amazon_limpa.gd`, com `POSE_ID` `amazon_limpa`. `male_base.gd` não entra no registro; o botão Male é outro caminho em `menu_v2.gd`.
+
+Prova sem palco: `tests/pose_registry_contract_test.gd`. O runner `tests/run_scenetree_no_stage.sh` lista os SceneTree cujo fonte não menciona `pose_stage` (88) e pula o resto (17 de 105 `tests/*.gd`; 92 estendem `SceneTree`, 4 citam `pose_stage`). Nesta leva o runner executou dois: o contrato do registro e `observation_test.gd`. Os outros 86 da lista não rodaram.
 
 ## Onde fica o parâmetro
 
@@ -33,24 +36,26 @@ Prova automática, sem palco: `tests/pose_registry_contract_test.gd` (SceneTree,
 |---|---|---|
 | Lista do menu | `ui/menu_v2/menu_v2.gd` | `POSES`, `POSE_DISPLAY` |
 | Descoberta | `ui/menu_v2/pose_registry.gd` | `POSES_DIR`, `POSE_PREFIX`, `V1_SCENE` |
-| Pose | `poses/hibana_<id>.gd` | câmera, fps, ciclo, base pose, âncora. Não copiar número de uma pose para outra |
-| Palco | `ui/menu_v2/pose_stage.gd` | mira, separação, corretivo de malha por pose |
+| Pose | `poses/hibana_<id>.gd` | `POSE_ID`, `POSE_NAME`, câmera, fps, ciclo, base pose, âncora. Não copiar número de uma pose para outra |
+| Corpo da blow | `poses/blow_body.gd` | o que `blow` e `blow_grossa` herdam, menos o id |
+| Palco | `ui/menu_v2/pose_stage.gd` + `pose_stage_core.gd` | selo oral no filho; mira, separação e corretivo no pai |
 | Ereção | `ui/menu_v2/erection_model.gd` | `params_for(pose_id)` |
 | Canal | `ui/menu_v2/internal_anatomy.gd` | `CANALS` |
 | Fluido | `ui/menu_v2/fluid_*.json` | evento por pose |
 | V1 corpo | `rig/active/*.gd`, `gameplay/*.gd` | perfil, compositor, câmera orbital |
+| Fora do menu | `archive/poses/hibana_amazon_limpa.gd` | pose antiga, não descoberta |
 
-## Fila de refatoração (não feita)
+## Fila de refatoração
 
-Risco alto, não nesta leva: fatiar `pose_stage.gd` por pose. Um erro muda o quadro. Benefício alto (arquivo de ~270 KB, blow e as outras poses no mesmo `_drive_motion`).
+Feito, um corte: o selo oral saiu de `pose_stage_core.gd` para o filho. Os quatro testes que instanciam `pose_stage.tscn` (`male_body_toggle_test`, `blow_grossa_xray_test`, `internal_anatomy_test`, `erection_model_test`) repetiram as mesmas linhas PASS/FAIL depois do corte. `erection_model_test` já falhava, antes do corte, «palco blow murcho 1.00 -> duro 0.99 em 6s» e «palco blow haste cresce ate o normal (escala Y 0.981->0.981)». Não foi investigado.
 
-Risco médio: uma lista só para o menu. Hoje a ordem e o rótulo estão em `menu_v2.gd` e o arquivo em `poses/`. Unificar troca rótulo visível (`Oral / Blow` no script contra `Blow` no menu). O teste de contrato trava o subconjunto; não troca o botão.
+Feito: um vocabulário `POSE_ID`/`POSE_NAME`, sem trocar `POSE_DISPLAY`. Feito: `amazon_limpa` arquivada, com prova no teste de registro. Feito: o runner dos SceneTree sem palco.
 
-Risco baixo, feito: `get_pose_ids`, `has_poses` e `dir_is_directory` não tinham chamador. Os dois primeiros saíram; o terceiro virou `_is_directory`.
+Próximo corte do palco: o bloco da câmera em `pose_stage_core.gd`, a partir de `_frame_camera` (145 linhas) e os handlers de zoom/trava logo abaixo. Um commit, os mesmos quatro testes de palco antes e depois. Não é o selo, nem a mira da peça.
 
-Não mexer nesta frente: anatomia, número de pose, malha, teste que instancia `pose_stage.tscn`. 104 scripts em `tests/`; 91 estendem `SceneTree`. Não há gdUnit4.
+Não mexer nesta frente: anatomia, número de pose, malha, conteúdo adulto. Não há gdUnit4.
 
-## Legado V1
+## Legado V1 — não conferido
 
 # ROSE · arquitetura em 1.4.9.3
 
