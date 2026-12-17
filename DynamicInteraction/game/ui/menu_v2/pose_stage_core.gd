@@ -2080,7 +2080,9 @@ func _override_male_albedo() -> void:
 			var nm := String(mat.resource_name)
 			var scale := Vector3.ZERO
 			if nm == "skin.face.sam" or nm == "skin.002.sam" or nm == "skin.sam.001":
-				scale = MALE_SKIN_ALBEDO_SCALE
+				# loop-ebfc: ele escuro como na ref d9988248 (cortado a
+				# esquerda, nao massa clara dominando a paisagem).
+				scale = MALE_SKIN_ALBEDO_SCALE * (0.45 if _pose_id == "blow_grossa" else 1.0)
 				n_skin += 1
 			elif nm == "skin.face.shadow.sam":
 				scale = MALE_SKIN_SHADOW_ALBEDO_SCALE
