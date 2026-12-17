@@ -174,10 +174,13 @@ func update(skeleton: Skeleton3D, piece_pts: Array, strength: float) -> void:
 				last_max_disp_mm = maxf(last_max_disp_mm, absf(falta) * 1000.0)
 			# Tampa do fundo: verts alem da ponta recolhem para a
 			# cupula da glande (parede nao passa da glande no fundo).
+			# Loop 124aeb98: cupula r28 mm centrada 16 mm atras da
+			# ponta, tampa total em 15 mm — alem da ponta 24 -> ~11 mm
+			# e pares menores que a cupula r34/0,85 anterior.
 			var tip: Vector3 = piece_pts[piece_pts.size() - 1]
 			var prev: Vector3 = piece_pts[piece_pts.size() - 2]
 			var axis := (tip - prev).normalized()
-			var cen := tip - axis * 0.010
+			var cen := tip - axis * 0.016
 			for vi in pos.size():
 				var along := (pos[vi] - tip).dot(axis)
 				if along <= 0.0:
@@ -186,8 +189,8 @@ func update(skeleton: Skeleton3D, piece_pts: Array, strength: float) -> void:
 				var r := rel.length()
 				if r < 1e-6:
 					continue
-				var alvo := cen + rel / r * 0.034
-				var k := clampf(along / 0.03, 0.0, 1.0) * 0.85 * strength
+				var alvo := cen + rel / r * 0.028
+				var k := clampf(along / 0.015, 0.0, 1.0) * strength
 				pos[vi] = pos[vi].lerp(alvo, k)
 			pos = _smooth(pos, 6, 0.4)
 	_rebuild(pos)

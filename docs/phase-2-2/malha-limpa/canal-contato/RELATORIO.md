@@ -69,3 +69,32 @@ p/ o eixo corta pares 220->196 (k=1); follow ride 0,90->1,0.
 Raio-X: parede menor abraçando, borda inferior mais lisa.
 Residual: glande ainda visivel a esquerda no t25 perfil;
 parede ainda 24mm alem da ponta no pior vertice.
+
+## Loop 124aeb98 (aim eixo glande t25 + fundo 24 mm)
+
+Sonda fresca ride 4 fases sobre `124aeb98` (rebase `08d3ac71`):
+pares 482/180/196/546 (media 351), alem da ponta 28/19/24/22 mm,
+lateral t25 13,6 mm, profundidade t25 118 mm (`alem_do_limite`,
+capacidade 115). Variantes medidas no Godot real (bins + tri x tri):
+
+| Variante | Pares/fase | Lateral t25 |
+|---|---|---|
+| Base 124aeb98 | 351 | 13,6 mm |
+| Cupula fundo r28/cen16/tampa total | 334 | 13,6 |
+| + follow ride 1,0->0,35 | 149 | 14,3 |
+| + rot aim ride 1,0->0,35 (sem follow) | 315 | 6,6 |
+| + dyn aim ride 0,35 (sem follow) | 203 | 25,1 |
+| follow 0,35 + rot 0,2 | 82 | 10,4 |
+| **follow 0,35 + rot 0 (aplicada)** | **66** | **9,5** |
+| follow 0,35 + dyn 0,35 | 149 | 22,0 |
+| dyn 1,0 | 672 | 44,6 (rejeitada) |
+
+Aplicado: `PAIR_FOLLOW_GAIN ride 0,35`, `AIM_ROT_FRAC ride 0`
+(peca mantem o angulo autorado; o solver ainda translada a glande
+ao alvo), cupula do fundo r28 mm/centro -16 mm/tampa total.
+Alem da ponta ~11 mm no pior vertice. Folha raio-X lida: parede
+magenta menor e dentro da pelve em t00/t25, sem vazar pelo topo;
+render normal sem canal vazando. Residual: glande palida ainda
+visivel a esquerda da parede no t25 perfil; profundidade t25
+118 mm segue `alem_do_limite` (capacidade 115); staging normal da
+ride segue quebrado (masculino sob o piso, pre-existente).

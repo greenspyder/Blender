@@ -100,7 +100,10 @@ const AIM_AXIS_U_MIX := {"ride": 0.20, "amazon": 0.10, "ass": 0.25,
 	"boner": 0.80, "cum": 0.30}
 ## Fracao da rotacao de alinhamento aplicada (1 = eixo da haste no eixo
 ## do canal). Menor so onde alinhar tudo quebra a leitura do par.
-const AIM_ROT_FRAC := {"blow": 1.0, "blow_grossa": 1.0, "ride": 1.0, "amazon": 1.0,
+## Ride 0 (loop 124aeb98, sonda tri x tri 4 fases): girar a peca p/ o
+## eixo do canal piorava o contato; sem rotacao + follow 0,35 os pares
+## peca x parede caem 351 -> 66/fase e a lateral t25 13,6 -> 9,5 mm.
+const AIM_ROT_FRAC := {"blow": 1.0, "blow_grossa": 1.0, "ride": 0.0, "amazon": 1.0,
 	"ass": 0.7, "boner": 1.0, "cum": 0.45}
 ## Afastamento do par (mundo), somado na mesma composicao do follow:
 ## masculino e peca recebem o mesmo vetor, a base nao solta. Zero ate
@@ -145,7 +148,9 @@ const BODY_SEP_AXIS_MM := {"ass": 30.0, "boner": 25.0, "cum": 20.0}
 ## nos), controle em linha reta intacto. Blow ganho menor: a cabeca
 ## dela se move ao redor da peca; seguir metade tira o desalinho sem
 ## apagar o movimento dela (e a mao dele acompanha a cabeca).
-const PAIR_FOLLOW_GAIN := {"blow": 0.0, "blow_grossa": 0.0, "ride": 1.0, "amazon": 0.95,
+## Ride 0,35 medido no loop 124aeb98 (1,0 arrastava o par p/ fora do
+## eixo: pares 334/fase com cupula nova; 0,35 -> 149, + rot 0 -> 66).
+const PAIR_FOLLOW_GAIN := {"blow": 0.0, "blow_grossa": 0.0, "ride": 0.35, "amazon": 0.95,
 	"ass": 0.95, "boner": 0.0, "cum": 0.0}
 const PAIR_FOLLOW_MAX := {"blow": 0.04, "blow_grossa": 0.04, "ride": 0.12, "amazon": 0.25,
 	"ass": 0.14, "boner": 0.0, "cum": 0.0}
