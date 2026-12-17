@@ -1360,7 +1360,7 @@ func _shape_blow_face_eyes(mi: MeshInstance3D) -> void:
 	var fixed := ArrayMesh.new()
 	for b in src.get_blend_shape_count():
 		fixed.add_blend_shape(src.get_blend_shape_name(b))
-	var shrink := Vector3(0.72, 0.46, 0.92)
+	var shrink := Vector3(0.60, 0.27, 0.80) # olhos5: cunha marrom sob o cilio = metade baixa do globo
 	for s in src.get_surface_count():
 		var arrays: Array = src.surface_get_arrays(s)
 		if arrays.is_empty():
@@ -1389,7 +1389,7 @@ func _shape_blow_face_eyes(mi: MeshInstance3D) -> void:
 					var v := verts[i]
 					if signf(v.x - c.x) == side:
 						var d := v - ctr
-						verts[i] = ctr + Vector3(d.x * shrink.x, d.y * shrink.y, d.z * shrink.z)
+						verts[i] = ctr + Vector3(d.x * shrink.x, d.y * shrink.y + 0.005, d.z * shrink.z - 0.004)
 			arrays[Mesh.ARRAY_VERTEX] = verts
 		elif mnm == "hair.sam.007":
 			# Os fios de hair.sam.007 na testa ficam DENTRO da cabeca
@@ -3454,13 +3454,13 @@ func _build_face_draw() -> void:
 		var brow := _outline_curve3d(brow_pts, 0.0034, Color(0.16, 0.10, 0.09))
 		brow.name = "RostoSobrancelha"; add_child(brow)
 		_front_outline["face_brow_%d" % sx] = brow
-		var pb := _face_skin_cap(Vector3(-sx * 0.0314, -0.026, 0.0627), 0.22, skin_mat)
+		var pb := _face_skin_cap(Vector3(-sx * 0.0314, -0.026, 0.0627), 0.31, skin_mat, 1.70, 0.85)
 		pb.name = "RostoRemendo_brow_%d" % sx; add_child(pb)
 		_front_outline["face_patch_brow_%d" % sx] = pb
 		var pl := _face_skin_cap(Vector3(-sx * 0.012, 0.010, 0.070), 0.06, skin_mat)
 		pl.name = "RostoRemendo_low_%d" % sx; add_child(pl)
 		_front_outline["face_patch_low_%d" % sx] = pl
-		var pu2 := _face_skin_cap(Vector3(-sx * 0.0255, -0.045, 0.0545), 0.16, skin_mat)
+		var pu2 := _face_skin_cap(Vector3(-sx * 0.0255, -0.045, 0.0545), 0.21, skin_mat, 1.45, 0.82)
 		pu2.name = "RostoRemendo_up_%d" % sx; add_child(pu2)
 		_front_outline["face_patch_up_%d" % sx] = pu2
 
@@ -3468,7 +3468,10 @@ func _build_face_draw() -> void:
 ## Calota esferica: direcao central d0 (na moldura local hlat/hup/
 ## hfront, do centro da esfera da cabeca), raio angular `ang`.
 ## R da cabeca fixo em 75 mm; o raio da calota acompanha a testa.
-func _face_skin_cap(d0: Vector3, ang: float, mat: StandardMaterial3D) -> MeshInstance3D:
+func _face_skin_cap(d0: Vector3, ang: float, mat: StandardMaterial3D, ex: float = 1.0, ey: float = 1.0) -> MeshInstance3D:
+	# Olhos5: calota eliptica (larga/baixa, forma da fresta) com
+	# alpha suave na borda -- a calota circular opaca lia disco
+	# palido na testa e nao cobria o entalhe preto sob a franja.
 	var R := 0.075
 	var d := d0.normalized()
 	var e1 := d.cross(Vector3.UP)
@@ -3476,16 +3479,20 @@ func _face_skin_cap(d0: Vector3, ang: float, mat: StandardMaterial3D) -> MeshIns
 		e1 = d.cross(Vector3.RIGHT)
 	e1 = e1.normalized()
 	var e2 := d.cross(e1).normalized()
-	var na := 8
-	var nph := 14
+	var na := 10
+	var nph := 20
 	var verts := PackedVector3Array()
+	var cols := PackedColorArray()
 	var idx := PackedInt32Array()
 	for ia in na + 1:
 		var a := ang * float(ia) / float(na)
+		var alpha := 1.0 - smoothstep(0.45, 1.0, float(ia) / float(na))
 		for iph in nph:
 			var ph := TAU * float(iph) / float(nph)
-			var dirv := d * cos(a) + (e1 * cos(ph) + e2 * sin(ph)) * sin(a)
+			var dirv := (d * cos(a) + (e1 * cos(ph) * ex + e2 * sin(ph) * ey) * sin(a)).normalized()
 			verts.append(dirv * R)
+			var c := mat.albedo_color
+			cols.append(Color(c.r, c.g, c.b, alpha))
 	for ia in na:
 		for iph in nph:
 			var a0 := ia * nph + iph
@@ -3493,8 +3500,20 @@ func _face_skin_cap(d0: Vector3, ang: float, mat: StandardMaterial3D) -> MeshIns
 			var b0 := (ia + 1) * nph + iph
 			var b1 := (ia + 1) * nph + (iph + 1) % nph
 			idx.append_array([a0, a1, b0, a1, b1, b0])
-	var mi := _patch_mesh(verts, idx, mat.albedo_color)
-	mi.material_override = mat
+	var normals := PackedVector3Array()
+	for v in verts:
+		normals.append(v.normalized())
+	var arr: Array = []; arr.resize(Mesh.ARRAY_MAX)
+	arr[Mesh.ARRAY_VERTEX] = verts; arr[Mesh.ARRAY_NORMAL] = normals
+	arr[Mesh.ARRAY_COLOR] = cols; arr[Mesh.ARRAY_INDEX] = idx
+	var mesh := ArrayMesh.new(); mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	var mi := MeshInstance3D.new(); mi.mesh = mesh
+	var m := mat.duplicate() as StandardMaterial3D
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.vertex_color_use_as_albedo = true
+	m.albedo_color = Color(1, 1, 1, 1)
+	mi.material_override = m
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return mi
 
 func _build_front_outline() -> void:
