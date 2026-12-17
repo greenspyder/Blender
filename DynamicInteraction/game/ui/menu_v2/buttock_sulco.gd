@@ -209,8 +209,8 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 						* (1.0 - smoothstep(-0.02, 0.12, v.z)) \
 						* (1.0 - smoothstep(0.19, 0.24, ax)) \
 						* smoothstep(0.74, 0.82, v.y) * (1.0 - smoothstep(0.90, 1.00, v.y))
-					nn.x += sx * 0.55 * ((ax - 0.105) / 0.095) * lw
-					nn.y += 0.55 * ((v.y - 0.935) / 0.105) * lw
+					nn.x += sx * 0.35 * ((ax - 0.105) / 0.095) * lw
+					nn.y += 0.35 * ((v.y - 0.935) / 0.105) * lw
 					nn.z -= 0.10 * lw
 				nn.z -= (0.30 + 0.35 * extra) * coroa * dose * soft
 				nn.y -= (0.45 + 0.40 * extra) * dobra * dose * soft
@@ -263,8 +263,8 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 								* (1.0 - smoothstep(-0.02, 0.12, v.z)) \
 								* (1.0 - smoothstep(0.19, 0.24, ax)) \
 								* smoothstep(0.74, 0.82, v.y) * (1.0 - smoothstep(0.90, 1.00, v.y))
-							nn.x += sx * 0.55 * ((ax - 0.105) / 0.095) * lw
-							nn.y += 0.55 * ((v.y - 0.935) / 0.105) * lw
+							nn.x += sx * 0.35 * ((ax - 0.105) / 0.095) * lw
+							nn.y += 0.35 * ((v.y - 0.935) / 0.105) * lw
 							nn.z -= 0.10 * lw
 						bn[i] = nn.normalized()
 					ba[Mesh.ARRAY_NORMAL] = bn
