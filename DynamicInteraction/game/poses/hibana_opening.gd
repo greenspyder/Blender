@@ -76,8 +76,8 @@ func sample(t: float) -> Dictionary:
 	# Perfil (Lucas 2026-12-17): massa menos ovo vertical e coxa
 	# menos fina. Escala local dos ossos, sem tocar morph/patch/canal.
 	for sfx in [".L", ".R"]:
-		out["DEF-ass" + sfx] = {"rot": Vector3.ZERO, "pos": Vector3.ZERO, "scale": Vector3(0.88, 0.80, 0.84)}
-		out["DEF-thigh" + sfx] = {"rot": Vector3(0.0, 0.0, -0.09 if sfx == ".L" else 0.09), "pos": Vector3.ZERO, "scale": Vector3(1.10, 1.0, 1.10)}
+		out["DEF-ass" + sfx] = {"rot": Vector3.ZERO, "pos": Vector3.ZERO, "scale": Vector3(0.92, 0.82, 0.86)}
+		out["DEF-thigh" + sfx] = {"rot": Vector3(0.0, 0.0, -0.09 if sfx == ".L" else 0.09), "pos": Vector3.ZERO, "scale": Vector3(1.04, 1.0, 1.04)}
 	for bn in ["DEF-spine.001", "DEF-spine.002"]:
 		out[bn] = {"rot": Vector3.ZERO, "pos": Vector3.ZERO, "scale": Vector3(1.10, 1.0, 1.10)}
 	# Dedos fecham sobre a banda ao abrir (agarre, nao palma pousada).
@@ -101,7 +101,7 @@ func sample(t: float) -> Dictionary:
 	var adduct := {"f_index": -0.16, "f_middle": 0.0, "f_ring": 0.11, "f_pinky": 0.19}
 	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
 		for seg in ["01", "02", "03"]:
-			var curl: float = {"01": 0.05, "02": 0.08, "03": 0.05}[seg]
+			var curl: float = {"01": 0.16, "02": 0.22, "03": 0.16}[seg]
 			for sfx in [".L", ".R"]:
 				var zz: float = adduct[finger] * a if seg == "01" else 0.0
 				if sfx == ".R":
@@ -109,12 +109,12 @@ func sample(t: float) -> Dictionary:
 				out["DEF-%s.%s%s" % [finger, seg, sfx]] = {"rot": Vector3(curl * a, 0.0, zz), "pos": Vector3.ZERO}
 	# Polegar opoe contra a banda (sem ele a mao le palma aberta).
 	for seg in ["01", "02", "03"]:
-		var tcurl: float = {"01": 0.05, "02": 0.08, "03": 0.05}[seg]
+		var tcurl: float = {"01": 0.16, "02": 0.22, "03": 0.16}[seg]
 		for sfx in [".L", ".R"]:
 			out["DEF-thumb.%s%s" % [seg, sfx]] = {"rot": Vector3(tcurl * a, 0.0, 0.0), "pos": Vector3.ZERO}
 	for sfx in [".L", ".R"]:
 		if out.has("DEF-hand" + sfx):
-			out["DEF-hand" + sfx]["scale"] = Vector3(1.18, 1.18, 1.18)
+			out["DEF-hand" + sfx]["scale"] = Vector3(1.32, 1.32, 1.32)
 	return out
 
 func bone_names() -> Array:
