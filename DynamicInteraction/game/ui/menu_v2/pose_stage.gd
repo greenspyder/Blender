@@ -1,4 +1,4 @@
-extends "res://ui/menu_v2/pose_stage_core.gd"
+extends "res://ui/menu_v2/pose_stage_camera.gd"
 
 ## Blow: pulso na nuca, lados de tras. Offsets no DEF-spine.006 dela,
 ## o ponto da pele mais perto de cada mao em t=0, 40 mm para fora.
