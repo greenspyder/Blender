@@ -18,11 +18,21 @@ const PIECE_SHAFT_RADIUS := 0.048
 const CANALS := {
 	"vaginal": {
 		"bone": "DEF-spine",
-		"entry": Vector3(0.0, 0.872, -0.004),
-		"axis": Vector3(0.0, 0.62, 0.79),
-		"length": 0.253,  # adaptado 2026-12-16: raio/largura da peca original (ref raio-X V16-V18)
-		"deep_axis": Vector3(0.0, 0.99, -0.12),
-		"radius": [[0.0, 0.0480], [0.3, 0.0560], [0.7, 0.0520], [1.0, 0.0420]],
+		# R3 (2026-12-17): entry/axis/length/radius medidos no prim
+		# canal.vaginal do hibana.glb (48 aneis x 24 segs, aneis lidos
+		# pelo UV v; linha central por TLS nos centros dos aneis). A
+		# declaracao antiga (entry y0.872, eixo 45 graus, 253 mm)
+		# descrevia o tubo pre-adaptacao: a colecao de pele falhava
+		# (entry_i 0, verts do tubo comegam a along 70 mm da entry
+		# antiga) e mira/medida caian no fallback do osso, ~95 mm
+		# alem da boca real. Tubo real: boca (0, 0.9575, 0.047),
+		# eixo quase vertical, fundo (0, 1.0974, 0.0354), 140 mm,
+		# raio 33 mm na boca -> 43 mm a 43 mm -> 28 mm no fundo.
+		"entry": Vector3(0.0, 0.9575, 0.047),
+		"axis": Vector3(0.0, 0.9962, -0.0874),
+		"length": 0.140,
+		"deep_axis": Vector3(0.0, 0.9966, -0.0827),
+		"radius": [[0.0, 0.0333], [0.31, 0.0432], [0.64, 0.0348], [1.0, 0.0282]],
 		"friction": 0.55,
 	},
 	"garganta": {
