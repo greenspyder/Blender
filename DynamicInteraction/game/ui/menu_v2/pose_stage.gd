@@ -4077,6 +4077,14 @@ func _seat_opening_hands() -> void:
 		for _step in 8:
 			_aim_bone_skel(_skeleton, "DEF-upper_arm." + side, "DEF-forearm." + side, target, 0.55)
 			_aim_bone_skel(_skeleton, "DEF-forearm." + side, "DEF-hand." + side, target, 0.7)
+		# R10: re-aim da mao apos o IK. Sonda R4/base10: as pontas ficam a
+		# 122-160 mm da pele (sinal +, fora) porque os dedos apontam
+		# baixo-tras e passam ~130 mm atras da superficie. Gira DEF-hand
+		# (punho parado, palma fora) para o f_middle.01 mirar um ponto na
+		# banda, medial e a frente da coroa: dedos envolvem a banda.
+		var wrap := Vector3(sx * 0.095, target.y - 0.055, target.z + 0.030)
+		for _step2 in 4:
+			_aim_bone_skel(_skeleton, "DEF-hand." + side, "DEF-f_middle.01." + side, wrap, 0.6)
 	_skeleton.force_update_all_bone_transforms()
 
 
