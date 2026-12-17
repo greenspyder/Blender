@@ -48,6 +48,7 @@ const ButtockBonerFormaScript := preload("res://ui/menu_v2/buttock_boner_forma.g
 const ButtockSulcoScript := preload("res://ui/menu_v2/buttock_sulco.gd")
 const RoupaFixScript := preload("res://ui/menu_v2/roupa_fix.gd")
 const InternalAnatomy := preload("res://ui/menu_v2/internal_anatomy.gd")
+const CanalWallScript := preload("res://ui/menu_v2/canal_wall.gd")
 const Controles02 := preload("res://ui/menu_v2/controles_02.gd")
 const ErectionModel := preload("res://ui/menu_v2/erection_model.gd")
 const PROFILE_PATH := "res://rig/hibana.tres"
@@ -499,6 +500,7 @@ var _piece_slider: HSlider = null
 ## Canal interno alvo da peca nesta pose (frente 5): estado medido por
 ## frame (profundidade inserida, lateral, friccao, satisfacao acumulada).
 var _canal_state: Dictionary = {}
+var _canal_wall = null ## parede vaginal por contato (canal_wall.gd)
 var _canal_prev_depth := 0.0
 var _canal_speed := 0.0 ## |d profundidade/dt| suavizada (m/s)
 var _satisfaction := 0.0
@@ -3963,6 +3965,19 @@ func _update_canal(delta: float) -> void:
 		"entry": ins.get("entry", Vector3.ZERO),
 		"axis": ins.get("axis", _piece_axis),
 		"bend_deg": _garganta_bend_deg(depth) if canal == "garganta" else 0.0}
+	if canal == "vaginal" and _model != null:
+		# Parede cede/abraca a haste posada (canal_wall.gd): fade pela
+		# profundidade inserida; opening sem peca inserida nao deforma.
+		if _canal_wall == null:
+			_canal_wall = CanalWallScript.new()
+			_canal_wall.setup(_model, _skeleton, self)
+		# Guarda lateral: amazon/ass com o par fora do furo (lateral
+		# grande) nao arrastam a parede para fora da pelve.
+		var wall_strength := clampf((depth - 0.020) / 0.040, 0.0, 1.0) \
+			* clampf((0.045 - float(ins["lateral"])) / 0.020, 0.0, 1.0)
+		_canal_wall.update(_skeleton, [_piece_bone_world("DEF-Bone"),
+			_piece_bone_world("DEF-Bone.002"),
+			_piece_bone_world("DEF-Bone.001")], wall_strength)
 
 
 func canal_state() -> Dictionary:

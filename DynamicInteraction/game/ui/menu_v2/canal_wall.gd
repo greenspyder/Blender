@@ -1,0 +1,223 @@
+extends RefCounted
+## Parede do canal vaginal por contato (Lucas 2026-12-17: fisica de
+## contato, nao massa forcada; a peca nao encolhe, quem cede e o
+## canal). Variantes estaticas no GLB medidas na sonda ride
+## (alargar fundo/tabela por anel/uniforme 53 mm) PIORARAM os
+## cruzamentos peca x parede (1071 -> 1150-1696 pares/fase): a peca
+## nao esta coaxial (lateral 14-25 mm) e a parede larga encontra
+## flanco/base. A parede abraçando a haste posada (expande onde
+## aperta, recolhe onde sobra cone vazio) cortou para ~335/fase.
+##
+## Implementacao: a superficie canal.vaginal (1153 verts) e extraida
+## para um MeshInstance3D proprio em coordenadas de mundo; a original
+## fica invisivel. Cada frame os verts sao skinned na CPU, movidos
+## radialmente em relacao ao segmento base->meio->ponta da peca ate
+## o raio-alvo da tabela por profundidade, suavizados pelas arestas
+## e a malha e reconstruida (2280 tris, barato).
+
+## Raio-alvo da parede (m) por fracao s ao longo da peca
+## (0 = base, 1 = ponta): haste ~34 mm de raio de contato, glande
+## um pouco mais larga perto da ponta. Medido: haste real 22-31 mm
+## de raio (secao eliptica), margem de contato por cima.
+const RADIUS_TABLE := [[0.0, 0.031], [0.5, 0.032], [0.82, 0.033],
+	[0.95, 0.036], [1.0, 0.034]]
+const MAX_DISP := 0.045
+
+var _mi: MeshInstance3D = null
+var _verts := PackedVector3Array()
+var _bones := PackedInt32Array()
+var _weights := PackedFloat32Array()
+var _per := 4
+var _bind_bones: Array = []
+var _bind_poses: Array = []
+var _indices := PackedInt32Array()
+var _uv := PackedVector2Array()
+var _material: Material = null
+var _edges_a := PackedInt32Array()
+var _edges_b := PackedInt32Array()
+var last_max_disp_mm := 0.0
+var last_moved := 0
+
+
+static func radius_target(s: float) -> float:
+	var t := clampf(s, 0.0, 1.0)
+	for i in range(RADIUS_TABLE.size() - 1):
+		var a: Array = RADIUS_TABLE[i]
+		var b: Array = RADIUS_TABLE[i + 1]
+		if t <= float(b[0]):
+			var k := (t - float(a[0])) / maxf(float(b[0]) - float(a[0]), 1e-6)
+			return lerpf(float(a[1]), float(b[1]), k)
+	return float(RADIUS_TABLE[RADIUS_TABLE.size() - 1][1])
+
+
+## Coleta a superficie e cria a copia deformavel. Retorna false se a
+## superficie nao existe (pose sem canal vaginal autorado).
+func setup(model: Node3D, skeleton: Skeleton3D, parent: Node) -> bool:
+	if _mi != null:
+		return true
+	if model == null or skeleton == null:
+		return false
+	for node in model.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if mi.mesh == null or mi.skin == null:
+			continue
+		for surf in mi.mesh.get_surface_count():
+			var mat := mi.mesh.surface_get_material(surf)
+			if mat == null or String(mat.resource_name) != "canal.vaginal":
+				continue
+			var arr := mi.mesh.surface_get_arrays(surf)
+			_verts = arr[Mesh.ARRAY_VERTEX]
+			_bones = arr[Mesh.ARRAY_BONES]
+			_weights = arr[Mesh.ARRAY_WEIGHTS]
+			_indices = arr[Mesh.ARRAY_INDEX]
+			_uv = arr[Mesh.ARRAY_TEX_UV]
+			if _verts.is_empty() or _bones.is_empty() or _indices.is_empty():
+				return false
+			_per = _bones.size() / _verts.size()
+			_material = mat
+			for i in mi.skin.get_bind_count():
+				_bind_bones.append(skeleton.find_bone(mi.skin.get_bind_name(i)))
+				_bind_poses.append(mi.skin.get_bind_pose(i))
+			_build_edges()
+			# Original invisivel; a copia deformavel assume o desenho.
+			var hide := StandardMaterial3D.new()
+			hide.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			hide.albedo_color = Color(0, 0, 0, 0)
+			hide.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+			hide.render_priority = -2
+			mi.set_surface_override_material(surf, hide)
+			_mi = MeshInstance3D.new()
+			_mi.name = "CanalVaginalContato"
+			parent.add_child(_mi)
+			print("[CanalWall] superficie extraida: %d verts, %d tris" % [
+				_verts.size(), _indices.size() / 3])
+			return true
+	return false
+
+
+func _build_edges() -> void:
+	var seen := {}
+	for j in range(0, _indices.size(), 3):
+		for e in [[_indices[j], _indices[j + 1]],
+				[_indices[j + 1], _indices[j + 2]],
+				[_indices[j + 2], _indices[j]]]:
+			var key := "%d_%d" % [mini(e[0], e[1]), maxi(e[0], e[1])]
+			if not seen.has(key):
+				seen[key] = true
+				_edges_a.append(e[0])
+				_edges_b.append(e[1])
+
+
+## Deforma a parede ao redor da peca posada. piece_pts = [base, meio,
+## ponta] no mundo; strength 0..1 (fade pela profundidade inserida).
+func update(skeleton: Skeleton3D, piece_pts: Array, strength: float) -> void:
+	if _mi == null or skeleton == null or piece_pts.size() < 3:
+		return
+	var bone_xf: Array = []
+	bone_xf.resize(_bind_bones.size())
+	var pos := PackedVector3Array()
+	pos.resize(_verts.size())
+	for vi in _verts.size():
+		var p := Vector3.ZERO
+		var wsum := 0.0
+		for k in _per:
+			var w := _weights[vi * _per + k]
+			if w <= 0.001:
+				continue
+			var bind_i: int = _bones[vi * _per + k]
+			if bone_xf[bind_i] == null:
+				var bi: int = _bind_bones[bind_i]
+				bone_xf[bind_i] = (skeleton.global_transform
+					* skeleton.get_bone_global_pose(bi)
+					* _bind_poses[bind_i]) if bi >= 0 else Transform3D.IDENTITY
+			p += (bone_xf[bind_i] * _verts[vi]) * w
+			wsum += w
+		pos[vi] = p / wsum if wsum > 0.0 else _verts[vi]
+	last_max_disp_mm = 0.0
+	last_moved = 0
+	if strength > 0.001:
+		var seg_len: Array = []
+		var total := 0.0
+		for i in range(piece_pts.size() - 1):
+			var l: float = (piece_pts[i + 1] as Vector3).distance_to(piece_pts[i])
+			seg_len.append(l)
+			total += l
+		if total > 0.01:
+			for vi in pos.size():
+				var best_d := 1e9
+				var best_q := Vector3.ZERO
+				var best_s := 0.0
+				var acc := 0.0
+				for i in range(piece_pts.size() - 1):
+					var a: Vector3 = piece_pts[i]
+					var ab: Vector3 = (piece_pts[i + 1] as Vector3) - a
+					var l2 := ab.length_squared()
+					var t := clampf((pos[vi] - a).dot(ab) / maxf(l2, 1e-9), 0.0, 1.0)
+					var q := a + ab * t
+					var d := pos[vi].distance_to(q)
+					if d < best_d:
+						best_d = d
+						best_q = q
+						best_s = (acc + t * seg_len[i]) / total
+					acc += seg_len[i]
+				# Peso: regiao inserida; some na base e alem da ponta.
+				var peso := clampf((best_s - 0.20) / 0.15, 0.0, 1.0) \
+					* clampf((1.02 - best_s) / 0.10, 0.0, 1.0) * strength
+				if peso <= 0.001 or best_d < 1e-6:
+					continue
+				var falta := clampf(radius_target(best_s) - best_d,
+					-MAX_DISP, MAX_DISP) * peso
+				if absf(falta) < 0.0005:
+					continue
+				pos[vi] += (pos[vi] - best_q) / best_d * falta
+				last_moved += 1
+				last_max_disp_mm = maxf(last_max_disp_mm, absf(falta) * 1000.0)
+			pos = _smooth(pos, 3, 0.35)
+	_rebuild(pos)
+
+
+func _smooth(pos: PackedVector3Array, iters: int, lam: float) -> PackedVector3Array:
+	var out := pos.duplicate()
+	for _it in iters:
+		var acc := PackedVector3Array()
+		acc.resize(out.size())
+		var cnt := PackedFloat32Array()
+		cnt.resize(out.size())
+		for e in _edges_a.size():
+			var a := _edges_a[e]
+			var b := _edges_b[e]
+			acc[a] += out[b]
+			cnt[a] += 1.0
+			acc[b] += out[a]
+			cnt[b] += 1.0
+		for vi in out.size():
+			if cnt[vi] > 0.0:
+				out[vi] += (acc[vi] / cnt[vi] - out[vi]) * lam
+	return out
+
+
+func _rebuild(pos: PackedVector3Array) -> void:
+	var normals := PackedVector3Array()
+	normals.resize(pos.size())
+	for j in range(0, _indices.size(), 3):
+		var a := _indices[j]
+		var b := _indices[j + 1]
+		var c := _indices[j + 2]
+		var fn := (pos[b] - pos[a]).cross(pos[c] - pos[a])
+		normals[a] += fn
+		normals[b] += fn
+		normals[c] += fn
+	for vi in normals.size():
+		var l := normals[vi].length()
+		normals[vi] = normals[vi] / l if l > 1e-12 else Vector3.UP
+	var arr: Array = []
+	arr.resize(Mesh.ARRAY_MAX)
+	arr[Mesh.ARRAY_VERTEX] = pos
+	arr[Mesh.ARRAY_NORMAL] = normals
+	arr[Mesh.ARRAY_TEX_UV] = _uv
+	arr[Mesh.ARRAY_INDEX] = _indices
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	if _material != null:
+		mesh.surface_set_material(0, _material)
+	_mi.mesh = mesh
