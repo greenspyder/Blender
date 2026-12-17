@@ -540,6 +540,7 @@ var _patch_lineart: Node3D = null ## lineart/entrada vagina+anus (Lucas 2026-12-
 var _patch_slit: MeshInstance3D = null
 var _patch_lips: Array = [] ## [no, x_base] labios externos/internos que abrem
 var _patch_interior: MeshInstance3D = null
+var _front_outline: Dictionary = {} ## outline frontal boca/clavicula/peitos/maos (Lucas 2026-12-17)
 var _opening_amt := 0.0
 var _male_finger_base := {} ## rot base dos dedos dele (curl do palco)
 ## Deslocamento do male_track (amazon/boner) neste frame: sem somar
@@ -3034,7 +3035,7 @@ func _patch_mound(sx: float, half_w: float, half_h: float, bulge: float, col: Co
 		var prof := pow(maxf(0.0, 1.0 - v * v), 0.62) * (1.0 - 0.30 * maxf(0.0, v))
 		for i in nu:
 			var u := -1.0 + 2.0 * float(i) / float(nu - 1)
-			var x := sx * half_w * prof * (0.5 + 0.5 * u)
+			var x: float = sx * half_w * prof * (0.5 + 0.5 * u)
 			var z := -bulge * prof * (1.0 - u * u) * (0.75 + 0.25 * sx * u)
 			verts.append(Vector3(x, v * half_h, z))
 	for j in nv - 1:
@@ -3171,6 +3172,162 @@ func _update_patch_lineart() -> void:
 	if _patch_slit != null:
 		_patch_slit.scale.x = 1.0 + 3.0 * _opening_amt
 
+## Outline frontal desenhado igual ao da entrada (Lucas 2026-12-17):
+## boca, clavicula (saboneteira), curva inferior dos peitos, areola
+## e separacao dos dedos, em fitas unshaded ancoradas nos ossos e
+## no frame do tronco/cabeca -- sem arco flutuante solto no mundo.
+func _outline_curve3d(points: Array, width: float, col: Color) -> MeshInstance3D:
+	var verts := PackedVector3Array(); var idx := PackedInt32Array()
+	for k in points.size():
+		var pt: Vector3 = points[k]
+		var q: Vector3 = points[mini(k + 1, points.size() - 1)]
+		var r: Vector3 = points[maxi(k - 1, 0)]
+		var tang := (q - r).normalized()
+		var nrm := tang.cross(Vector3(0, 0, 1))
+		if nrm.length() < 0.2:
+			nrm = tang.cross(Vector3(0, 1, 0))
+		nrm = nrm.normalized()
+		verts.append(pt - nrm * width * 0.5)
+		verts.append(pt + nrm * width * 0.5)
+	for k in points.size() - 1:
+		var a0 := k * 2
+		idx.append_array([a0, a0 + 1, a0 + 2, a0 + 1, a0 + 3, a0 + 2])
+	return _patch_mesh(verts, idx, col)
+
+func _build_front_outline() -> void:
+	var line := Color(0.55, 0.36, 0.34) # lineart marrom-rosado suave
+	var lip_line := Color(0.62, 0.34, 0.36)
+	# Boca: linha dos labios + arco inferior curto (nao no blow: o
+	# selo/anel ja desenha a boca ocupada).
+	var mouth_pts: Array = []
+	for k in 25:
+		var u := -1.0 + 2.0 * float(k) / 24.0
+		mouth_pts.append(Vector3(u * 0.024, -0.0022 * (1.0 - u * u) + 0.0012 * absf(u), 0.0))
+	var mouth := _outline_curve3d(mouth_pts, 0.0021, lip_line)
+	mouth.name = "OutlineBoca"; add_child(mouth); _front_outline["mouth"] = mouth
+	var lower_pts: Array = []
+	for k in 17:
+		var u := -1.0 + 2.0 * float(k) / 16.0
+		lower_pts.append(Vector3(u * 0.014, -0.0075 - 0.0028 * (1.0 - u * u), -0.001))
+	var lower := _outline_curve3d(lower_pts, 0.0013, Color(0.78, 0.52, 0.50))
+	lower.name = "OutlineLabioInferior"; add_child(lower); _front_outline["mouth_lower"] = lower
+	# Clavicula/saboneteira: arco do centro do pescoco ao ombro,
+	# mergulhando no meio (cova), z acompanhando a superficie.
+	for sx in [-1.0, 1.0]:
+		var pts: Array = []
+		for k in 25:
+			var u := float(k) / 24.0
+			var x: float = sx * (0.014 + 0.092 * u)
+			var y := -0.014 - 0.016 * sin(u * PI * 0.82) + 0.010 * u * u
+			var z := 0.125 - 0.040 * u - 0.008 * sin(u * PI)
+			pts.append(Vector3(x, y, z))
+		var clav := _outline_curve3d(pts, 0.0023, line)
+		clav.name = "OutlineClavicula"; add_child(clav)
+		_front_outline["clav_%d" % int(sx)] = clav
+	# Peitos: curva inferior desenhada + contorno da areola.
+	for sx in [-1.0, 1.0]:
+		var pts: Array = []
+		for k in 33:
+			var a := PI + PI * float(k) / 32.0 # meia elipse inferior
+			var x := cos(a) * 0.067
+			var y := sin(a) * 0.054 - 0.002
+			var z := -0.030 + 0.028 * absf(sin(a)) - 0.020 * absf(cos(a))
+			pts.append(Vector3(x, y, z))
+		var under := _outline_curve3d(pts, 0.0021, line)
+		under.name = "OutlinePeito"; add_child(under)
+		_front_outline["breast_%d" % int(sx)] = under
+		var apts: Array = []
+		for k in 25:
+			var a := TAU * float(k) / 24.0
+			apts.append(Vector3(cos(a) * 0.028, sin(a) * 0.026, 0.014 - 0.006 * absf(cos(a))))
+		var areola := _outline_curve3d(apts, 0.0014, Color(0.72, 0.42, 0.44))
+		areola.name = "OutlineAreola"; add_child(areola)
+		_front_outline["areola_%d" % int(sx)] = areola
+	# Dedos: cilindro fino entre juntas, deslocado p/ o dorso.
+	var finger_mat := _patch_mat(Color(0.60, 0.42, 0.38))
+	for side in ["L", "R"]:
+		for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
+			for seg in 2:
+				var cyl := MeshInstance3D.new()
+				var cm := CylinderMesh.new()
+				cm.top_radius = 0.0006; cm.bottom_radius = 0.0006; cm.height = 1.0
+				cm.radial_segments = 6
+				cyl.mesh = cm; cyl.material_override = finger_mat
+				cyl.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				cyl.name = "OutlineDedo"; add_child(cyl)
+				_front_outline["finger_%s_%s_%d" % [side, finger, seg]] = cyl
+
+func _update_front_outline() -> void:
+	if _skeleton == null:
+		return
+	if _front_outline.is_empty():
+		_build_front_outline()
+	_skeleton.force_update_all_bone_transforms()
+	var sh_l := _bone_world(_skeleton, "DEF-shoulder.L")
+	var sh_r := _bone_world(_skeleton, "DEF-shoulder.R")
+	var chest := _bone_world(_skeleton, "DEF-spine.004")
+	var waist := _bone_world(_skeleton, "DEF-spine.002")
+	if sh_l == Vector3.ZERO or chest == Vector3.ZERO:
+		return
+	var lateral := (sh_l - sh_r).normalized()
+	var up0 := (chest - waist).normalized()
+	var front := lateral.cross(up0).normalized()
+	var upv := front.cross(lateral).normalized()
+	var body_basis := Basis(lateral, upv, front).orthonormalized()
+	var unclothed := not _clothes_on
+	# Boca no frame da cabeca.
+	var lip_t := (_bone_world(_skeleton, "lip.T.L.001") + _bone_world(_skeleton, "lip.T.R.001")) * 0.5
+	var lip_b := (_bone_world(_skeleton, "lip.B.L.001") + _bone_world(_skeleton, "lip.B.R.001")) * 0.5
+	var cheek_l := _bone_world(_skeleton, "DEF-cheek.B.L")
+	var cheek_r := _bone_world(_skeleton, "DEF-cheek.B.R")
+	var head_top := _bone_world(_skeleton, "DEF-spine.006")
+	var mouth_on := _pose_id != "blow" and _pose_id != "blow_grossa"
+	for key in ["mouth", "mouth_lower"]:
+		var node := _front_outline[key] as Node3D
+		node.visible = mouth_on and lip_t != Vector3.ZERO
+		if node.visible:
+			var hlat := (cheek_l - cheek_r).normalized()
+			var hup0 := (head_top - lip_b).normalized()
+			var hfront := hlat.cross(hup0).normalized()
+			var hup := hfront.cross(hlat).normalized()
+			node.global_transform = Transform3D(Basis(hlat, hup, hfront).orthonormalized(),
+				(lip_t + lip_b) * 0.5 + hfront * 0.024)
+	# Clavicula no frame do tronco.
+	for sx in [-1, 1]:
+		var clav := _front_outline["clav_%d" % sx] as Node3D
+		clav.visible = unclothed
+		clav.global_transform = Transform3D(body_basis, chest)
+	# Peitos ancorados no osso do bico (breast.*.002), frame do tronco.
+	for sx in [-1, 1]:
+		var side := "L" if sx > 0 else "R"
+		var nip := _bone_world(_skeleton, "breast.%s.004" % side)
+		for key in ["breast_%d" % sx, "areola_%d" % sx]:
+			var node := _front_outline[key] as Node3D
+			node.visible = unclothed and nip != Vector3.ZERO
+			node.global_transform = Transform3D(body_basis, nip + front * 0.065)
+	# Dedos: dorso p/ tras nas poses de costas, p/ frente nas demais.
+	var dorsal := -front if _pose_id in ["opening", "ass", "amazon", "ride"] else front
+	for side in ["L", "R"]:
+		for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
+			for seg in 2:
+				var a := _bone_world(_skeleton, "DEF-%s.0%d.%s" % [finger, seg + 1, side])
+				var b := _bone_world(_skeleton, "DEF-%s.0%d.%s" % [finger, seg + 2, side])
+				var cyl := _front_outline["finger_%s_%s_%d" % [side, finger, seg]] as Node3D
+				cyl.visible = seg == 0 and a != Vector3.ZERO and b != Vector3.ZERO
+				if not cyl.visible:
+					continue
+				var dir := b - a
+				var len := dir.length()
+				var yaxis := dir.normalized()
+				var xaxis := yaxis.cross(dorsal)
+				if xaxis.length() < 0.2:
+					xaxis = yaxis.cross(lateral)
+				xaxis = xaxis.normalized()
+				var zaxis := xaxis.cross(yaxis).normalized()
+				cyl.global_transform = Transform3D(
+					Basis(xaxis, yaxis * len * 0.35, zaxis),
+					a + dir * 0.18 + dorsal * 0.020)
+
 func _apply_opening_amount(t: float) -> void:
 	if _opening_meshes.is_empty():
 		return
@@ -3185,6 +3342,7 @@ func _apply_opening_amount(t: float) -> void:
 	for entry in _opening_meshes:
 		(entry[0] as MeshInstance3D).set_blend_shape_value(int(entry[1]), amt)
 	_update_patch_lineart()
+	_update_front_outline()
 
 
 ## Rot/escala do frame (base * sample) de um osso, p/ compor o
