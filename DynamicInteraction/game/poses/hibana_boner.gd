@@ -54,6 +54,8 @@ extends RefCounted
 
 const ID := "boner"
 const DISPLAY_NAME := "Boner"
+const POSE_ID := ID
+const POSE_NAME := DISPLAY_NAME
 const SOURCE_BLEND := "blender-models/hibana_boner.blend"
 
 ## Perfil e modelo da personagem (totalmente Hibana — sem escolha).

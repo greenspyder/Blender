@@ -65,6 +65,8 @@ extends RefCounted
 
 const ID := "cum"
 const DISPLAY_NAME := "Cum / Clímax"
+const POSE_ID := ID
+const POSE_NAME := DISPLAY_NAME
 const SOURCE_BLEND := "blender-models/hibana_cum.blend"
 
 ## Perfil e modelo da personagem (totalmente Hibana — sem escolha).

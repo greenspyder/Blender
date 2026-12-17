@@ -1,4 +1,4 @@
-extends "res://poses/hibana_blow.gd"
+extends "res://poses/blow_body.gd"
 ## Menu V2 — pose especifica `blow_grossa` (Lucas 2026-12-16).
 ##
 ## A `blow` herdada foi autorada para boca de ~70 mm. A haste

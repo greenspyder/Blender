@@ -18,8 +18,9 @@ extends RefCounted
 ##   The button list and labels are the static POSES / POSE_DISPLAY
 ##   constants. This registry only resolves id -> script_path
 ##   (menu_v2._script_path_for). It does not choose order or the
-##   label: several pose files use DISPLAY_NAME, not POSE_NAME, and
-##   the menu does not read either.
+##   button label. Pose scripts expose POSE_ID and POSE_NAME.
+##   DISPLAY_NAME, when present, is the same string as POSE_NAME.
+##   The menu does not read either.
 ##   PoseRegistry.open_menu_v1() is the "Menu V1" button.
 
 const POSES_DIR := "res://poses"

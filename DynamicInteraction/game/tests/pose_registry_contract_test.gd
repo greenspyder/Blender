@@ -4,6 +4,19 @@ extends SceneTree
 ## e cada id do menu estatico resolve para um script hibana_*.gd.
 const Registry = preload("res://ui/menu_v2/pose_registry.gd")
 
+const BUTTON_LABELS := {
+	"ride": "Ride",
+	"blow": "Blow",
+	"blow_grossa": "Blow (grossura)",
+	"amazon": "Amazon",
+	"ass": "Ass",
+	"boner": "Boner",
+	"cum": "Cum",
+	"titjob": "Titjob",
+	"opening": "Opening (tilt)",
+	"base": "Base (referência)",
+}
+
 
 func _initialize() -> void:
 	_run()
@@ -57,6 +70,26 @@ func _run() -> void:
 		var menu_id := str(item)
 		if not registered.has(menu_id):
 			failures.append("botao sem registro %s" % menu_id)
+	var labels: Dictionary = constants["POSE_DISPLAY"]
+	for pose_id in BUTTON_LABELS.keys():
+		if str(labels.get(pose_id, "")) != str(BUTTON_LABELS[pose_id]):
+			failures.append("rotulo de botao mudou %s" % pose_id)
+	if labels.size() != BUTTON_LABELS.size():
+		failures.append("POSE_DISPLAY tamanho %d" % labels.size())
+	for pose in poses:
+		var id := str(pose["id"])
+		var script := load(str(pose["script_path"])) as GDScript
+		if script == null:
+			failures.append("script de pose nao carrega %s" % id)
+			continue
+		var pose_constants: Dictionary = script.get_script_constant_map()
+		if str(pose_constants.get("POSE_ID", "")) != id:
+			failures.append("POSE_ID %s != arquivo" % id)
+		var pose_name := str(pose_constants.get("POSE_NAME", ""))
+		if pose_name.is_empty():
+			failures.append("POSE_NAME vazio %s" % id)
+		elif str(pose["name"]) != pose_name:
+			failures.append("registro nome %s != POSE_NAME" % id)
 	_finish(failures, listed.size())
 
 
