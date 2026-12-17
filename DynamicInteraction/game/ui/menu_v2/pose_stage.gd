@@ -2536,7 +2536,9 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			dsph.radial_segments = 16
 			dsph.rings = 8
 			drop.mesh = dsph
-			drop.material_override = gloss_mat if i == 0 or i == 4 else saliva_mat
+			# O fio do queixo ja tem leitura forte: mantem o material original
+			# quando os fios labio->glande e a gota ganham opacidade na retirada.
+			drop.material_override = gloss_mat if i == 0 or i == 4 else (saliva_mat.duplicate() if i == 5 else saliva_mat)
 			drop.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			add_child(drop)
 			_saliva.append(drop)
@@ -2635,6 +2637,15 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	var cam_radial := cam_dir - axis * cam_dir.dot(axis)
 	cam_radial = cam_radial.normalized() if cam_radial.length() > 0.2 else side
 	if _saliva.size() == 6:
+		# R22: leitura forte apenas na retirada (t75-t95). A ponte labio->
+		# glande, a gota e o sheen saem do filme quase invisivel sem alterar
+		# comprimento, posicao, selo ou o fio do queixo; t50 fica intacto.
+		var exit_saliva := _saliva[1].material_override as StandardMaterial3D
+		var exit_gloss := _saliva[0].material_override as StandardMaterial3D
+		exit_saliva.albedo_color.a = lerpf(0.17, 0.58, wet_exit)
+		exit_saliva.emission_energy_multiplier = lerpf(0.08, 0.32, wet_exit)
+		exit_gloss.albedo_color.a = lerpf(0.12, 0.42, wet_exit)
+		exit_gloss.emission_energy_multiplier = lerpf(0.05, 0.28, wet_exit)
 		var lub := clampf(float(_canal_state.get("lubrication", 0.15)), 0.0, 1.0)
 		var wet := 0.45 + 0.55 * lub
 		# 0: brilho molhado ao longo da haste fora da boca (lubrificacao)
