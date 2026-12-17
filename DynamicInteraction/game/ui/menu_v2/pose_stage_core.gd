@@ -1352,7 +1352,7 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 	if head_bind >= 0:
 		var verts := PackedVector3Array(); var idx := PackedInt32Array()
 		var bones := PackedInt32Array(); var weights := PackedFloat32Array()
-		var normals := PackedVector3Array()
+		var normals := PackedVector3Array(); var colors := PackedColorArray()
 		var rows := 6
 		var cols := 33
 		for row in rows:
@@ -1360,21 +1360,22 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 			for k in cols:
 				var u := -1.0 + 2.0 * float(k) / float(cols - 1)
 				var au := absf(u)
-				var x := u * 0.080 * (1.0 - 0.10 * t)
-				var bottom := 1.677 + 0.024 * pow(au, 2.2) \
-						+ 0.0030 * (0.5 - 0.5 * cos(u * PI * 7.0))
-				var y := bottom + (0.032 - 0.016 * au * au) * t
-				var z := 0.174 - 0.048 * au * au - 0.008 * t \
-						+ 0.003 * sin(t * PI)
+				var x := u * 0.084 * (1.0 - 0.10 * t)
+				var bottom := 1.680 - 0.008 * pow(au, 3.0) \
+						+ 0.0050 * (0.5 - 0.5 * cos(u * PI * 9.0))
+				var y := bottom + (0.030 - 0.015 * au * au) * t
+				var z := 0.172 - 0.028 * au * au - 0.008 * t \
+						+ 0.003 * sin(t * PI) + 0.0015 * sin(u * PI * 9.0) * (1.0 - t)
 				verts.append(Vector3(x, y, z))
 				normals.append(Vector3(u * 0.55, 0.55, 1.0).normalized())
+				colors.append(Color(1.0, 1.0, 1.0, (0.82 + 0.18 * t) * (1.0 - 0.30 * pow(au, 4.0))))
 				bones.append_array([head_bind, 0, 0, 0]); weights.append_array([1.0, 0.0, 0.0, 0.0])
 		for row in rows - 1:
 			for k in cols - 1:
 				var a := row * cols + k
 				idx.append_array([a, a + 1, a + cols, a + 1, a + cols + 1, a + cols])
 		var arrays: Array = []; arrays.resize(Mesh.ARRAY_MAX)
-		arrays[Mesh.ARRAY_VERTEX] = verts; arrays[Mesh.ARRAY_NORMAL] = normals
+		arrays[Mesh.ARRAY_VERTEX] = verts; arrays[Mesh.ARRAY_NORMAL] = normals; arrays[Mesh.ARRAY_COLOR] = colors
 		arrays[Mesh.ARRAY_BONES] = bones; arrays[Mesh.ARRAY_WEIGHTS] = weights
 		arrays[Mesh.ARRAY_INDEX] = idx
 		fixed.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
@@ -3439,13 +3440,13 @@ func _face_disc(center: Vector3, rx: float, ry: float, col: Color) -> MeshInstan
 ## Amendoa de cantos pontiagudos e abertura vertical independente nas
 ## palpebras superior/inferior. O tilt levanta o canto externo.
 func _face_almond(center: Vector3, rx: float, up: float, low: float, tilt: float, col: Color) -> MeshInstance3D:
-	var verts := PackedVector3Array([center]); var idx := PackedInt32Array()
+	var verts := PackedVector3Array([center + Vector3(0, 0, -0.0022)]); var idx := PackedInt32Array()
 	for k in 33:
 		var u := -1.0 + 2.0 * float(k) / 32.0
-		verts.append(center + Vector3(u * rx, tilt * u + up * (1.0 - u * u), 0.0))
+		verts.append(center + Vector3(u * rx, tilt * u + up * (1.0 - u * u), -0.0012 * (1.0 - u * u)))
 	for k in 32:
 		var u := 1.0 - 2.0 * float(k) / 32.0
-		verts.append(center + Vector3(u * rx, tilt * u - low * (1.0 - u * u), 0.0))
+		verts.append(center + Vector3(u * rx, tilt * u - low * (1.0 - u * u), -0.0012 * (1.0 - u * u)))
 	var count := verts.size() - 1
 	for k in count:
 		idx.append_array([0, k + 1, (k + 1) % count + 1])
@@ -3478,23 +3479,33 @@ func _build_face_draw() -> void:
 	for sx in [-1, 1]:
 		# Olhos7: abertura estreita da referencia, nao elipse/disco.
 		var eye := Vector3(0.0, -0.007, 0.0040)
-		var rx := 0.024
-		var up := 0.0070
-		var low_h := 0.0045
+		var rx := 0.0230
+		var up := 0.0080
+		var low_h := 0.0050
 		var tilt := -float(sx) * 0.0025
 		# Base unica da orbita: cobre os recortes da malha com o tom
 		# medido na pele (254,185,161), atras de branco/iris/cilios.
-		var socket := _face_disc(Vector3(0.0, -0.007, 0.0055), 0.038 if sx < 0 else 0.030, 0.023 if sx < 0 else 0.018, Color(0.99, 0.76, 0.65))
+		var socket := _face_disc(Vector3(0.0, -0.007, 0.0055), 0.033 if sx < 0 else 0.028, 0.020 if sx < 0 else 0.017, Color(0.98, 0.72, 0.62))
 		socket.name = "RostoBaseOrbital"; add_child(socket)
 		_front_outline["face_socket_%d" % sx] = socket
 		var almond := _face_almond(eye, rx, up, low_h, tilt, Color(0.99, 0.93, 0.89))
 		almond.name = "RostoOlhoAmendoa"; add_child(almond)
 		_front_outline["face_eye_%d" % sx] = almond
-		var iris_c := Vector3(-0.0015, -0.0045, 0.0025)
-		var iris := _face_iris_clipped(iris_c, 0.0090, eye, rx, up, low_h, tilt, Color(0.30, 0.14, 0.08))
+		var shadow_pts: Array = []
+		for k in 33:
+			var u2 := -1.0 + 2.0 * float(k) / 32.0
+			shadow_pts.append(Vector3(u2 * rx * 0.92, eye.y + tilt * u2 + up * (1.0 - u2 * u2) + 0.0035, 0.0022))
+		var lid_shadow := _outline_curve3d(shadow_pts, 0.0042, Color(0.93, 0.64, 0.59))
+		lid_shadow.name = "RostoSombraPalpebra"; add_child(lid_shadow)
+		_front_outline["face_lid_shadow_%d" % sx] = lid_shadow
+		var iris_c := Vector3(-0.0015, -0.0038, 0.0025)
+		var iris := _face_iris_clipped(iris_c, 0.0100, eye, rx, up, low_h, tilt, Color(0.30, 0.14, 0.08))
 		iris.name = "RostoIris"; add_child(iris)
 		_front_outline["face_iris_%d" % sx] = iris
-		var pupil := _face_iris_clipped(Vector3(iris_c.x, iris_c.y, 0.0018), 0.0038, eye, rx, up, low_h, tilt, Color(0.05, 0.03, 0.03))
+		var iris_light := _face_iris_clipped(Vector3(iris_c.x, iris_c.y - 0.0015, 0.0022), 0.0072, eye, rx, up, low_h, tilt, Color(0.46, 0.23, 0.13))
+		iris_light.name = "RostoIrisClara"; add_child(iris_light)
+		_front_outline["face_iris_light_%d" % sx] = iris_light
+		var pupil := _face_iris_clipped(Vector3(iris_c.x, iris_c.y, 0.0018), 0.0042, eye, rx, up, low_h, tilt, Color(0.05, 0.03, 0.03))
 		pupil.name = "RostoPupila"; add_child(pupil)
 		_front_outline["face_pupil_%d" % sx] = pupil
 		var glint := _face_disc(Vector3(iris_c.x - 0.002, -0.0055, 0.0012), 0.0012, 0.0010, Color(1.0, 0.98, 0.94))
@@ -3504,19 +3515,19 @@ func _build_face_draw() -> void:
 		var low_pts: Array = []
 		for k in 33:
 			var u := -1.0 + 2.0 * float(k) / 32.0
-			lash_pts.append(Vector3(u * rx, eye.y + tilt * u - low_h * (1.0 - u * u), 0.0015))
-			low_pts.append(Vector3(u * rx, eye.y + tilt * u + up * (1.0 - u * u), 0.0016))
-		var lash := _outline_curve3d(lash_pts, 0.0024, Color(0.05, 0.03, 0.04))
+			lash_pts.append(Vector3(u * rx, eye.y + tilt * u + up * (1.0 - u * u), 0.0015))
+			low_pts.append(Vector3(u * rx, eye.y + tilt * u - low_h * (1.0 - u * u), 0.0016))
+		var lash := _outline_curve3d(lash_pts, 0.0026, Color(0.05, 0.03, 0.04))
 		lash.name = "RostoCilios"; add_child(lash)
 		_front_outline["face_lash_%d" % sx] = lash
-		var low := _outline_curve3d(low_pts, 0.0011, Color(0.42, 0.24, 0.24))
+		var low := _outline_curve3d(low_pts, 0.0010, Color(0.42, 0.24, 0.24))
 		low.name = "RostoPalpebraBaixa"; add_child(low)
 		_front_outline["face_low_%d" % sx] = low
 		var brow_pts: Array = []
 		for k in 25:
 			var u := -1.0 + 2.0 * float(k) / 24.0
 			brow_pts.append(Vector3(u * 0.033, -0.006 * (1.0 - u * u) + 0.003 * u * float(sx), 0.0))
-		var brow_fill := _face_disc(Vector3(0.0, 0.0, 0.0015), 0.036, 0.032, Color(1.0, 0.760, 0.660))
+		var brow_fill := _face_disc(Vector3(0.0, 0.0, 0.0015), 0.032, 0.024, Color(0.99, 0.74, 0.64))
 		brow_fill.name = "RostoBaseSobrancelha"; add_child(brow_fill)
 		_front_outline["face_brow_fill_%d" % sx] = brow_fill
 		var brow := _outline_curve3d(brow_pts, 0.0034, Color(0.16, 0.10, 0.09))
@@ -3661,7 +3672,7 @@ func _update_front_outline() -> void:
 		var hfront2 := hlat2.cross(hup02).normalized()
 		var hup2 := hfront2.cross(hlat2).normalized()
 		var fbasis := Basis(hlat2, hup2, hfront2).orthonormalized()
-		for key in ["face_socket_%d", "face_eye_%d", "face_iris_%d", "face_pupil_%d", "face_glint_%d", "face_lash_%d", "face_low_%d"]:
+		for key in ["face_socket_%d", "face_eye_%d", "face_lid_shadow_%d", "face_iris_%d", "face_iris_light_%d", "face_pupil_%d", "face_glint_%d", "face_lash_%d", "face_low_%d"]:
 			var n := _front_outline[key % sx] as Node3D
 			n.visible = face_on and brow_b != Vector3.ZERO
 			n.global_transform = Transform3D(fbasis, eye_c + hfront2 * 0.046 + hup2 * 0.014)
@@ -4729,7 +4740,9 @@ func _override_skin_hair_albedo() -> void:
 				var dup_fringe := mat.duplicate() as StandardMaterial3D
 				dup_fringe.albedo_texture = null
 				dup_fringe.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-				dup_fringe.albedo_color = Color(0.165, 0.165, 0.180)
+				dup_fringe.albedo_color = Color(0.150, 0.150, 0.165)
+				dup_fringe.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+				dup_fringe.vertex_color_use_as_albedo = true
 				dup_fringe.roughness = 0.62
 				dup_fringe.metallic_specular = 0.35
 				dup_fringe.cull_mode = BaseMaterial3D.CULL_DISABLED
