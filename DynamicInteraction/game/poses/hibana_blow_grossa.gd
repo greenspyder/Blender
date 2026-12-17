@@ -104,8 +104,8 @@ const JAW_GLIDE_SPAN_DEG := 26.0
 ## estavam (selo nao regride), peitos encaram a camera nova do
 ## lado -X. Sinal medido no palco (render variante).
 const TORSO_YAW := 0.14
-const GROSSA_CAMERA_EYE := Vector3(-0.30, 1.12, -1.18) # lado alto: perna dele sai da diagonal, ela cabeca/peitos/cintura (ref 5e, variantes lidas)
-const GROSSA_CAMERA_LOOK := Vector3(0.35, 0.92, -0.45)
+const GROSSA_CAMERA_EYE := Vector3(-0.28, 1.16, -1.14) # lado alto: perna dele sai da diagonal, ela cabeca/peitos/cintura (ref 5e, variantes lidas)
+const GROSSA_CAMERA_LOOK := Vector3(0.36, 0.96, -0.45)
 
 
 func id() -> String:

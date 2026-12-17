@@ -1287,16 +1287,19 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 				# borda desce ~62 mm p/ 1,689, franja reta baixa (ref 5e).
 				v.y -= 0.075 * f
 				v.z += 0.010 * f
-			if v.y < 1.60 and ax > 0.060:
+			if v.y < 1.64 and ax > 0.045:
+				# lamina: mecha baixa colapsa atras da mandibula (ref bob curto)
+				v = Vector3(signf(v.x) * 0.095, 1.66, -0.10)
+			elif v.y < 1.60 and ax > 0.060:
 				var f2 := clampf((1.60 - v.y) / 0.16, 0.0, 1.0) \
 						* smoothstep(0.060, 0.105, ax)
-				v.x = lerpf(v.x, signf(v.x) * 0.078, 0.92 * f2)
+				v.x = lerpf(v.x, signf(v.x) * 0.108, 0.92 * f2)
 				# ponta termina na mandibula/pescoco, nao no peito
 				if v.y < 1.60:
-					v.y = lerpf(v.y, 1.565 + (v.y - 1.565) * 0.12, f2)
+					v.y = lerpf(v.y, 1.60 + (v.y - 1.60) * 0.10, f2)
 				# Recuo z curto: -195 mm virava lamina horizontal
 				# pontuda sobre a mandibula; ref = mecha vertical fina.
-				v.z -= 0.170 * f2
+				v.z -= 0.085 * f2
 			verts[i] = v
 		arrays[Mesh.ARRAY_VERTEX] = verts
 		fixed.add_surface_from_arrays(src.surface_get_primitive_type(s), arrays, src.surface_get_blend_shape_arrays(s))
@@ -1327,7 +1330,9 @@ func _shape_blow_hair_back(mi: MeshInstance3D) -> void:
 		var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 		for i in verts.size():
 			var v := verts[i]
-			if is_hair and v.y < 1.62:
+			if is_hair and v.y < 1.64:
+				v = Vector3(signf(v.x) * 0.07, 1.66, -0.13)
+			elif is_hair and v.y < 1.62:
 				var f := clampf((1.62 - v.y) / 0.25, 0.0, 1.0)
 				v.y = lerpf(v.y, 1.585 + (v.y - 1.585) * 0.05, f * 0.98)
 				v.x *= 1.0 - 0.55 * f
@@ -2509,7 +2514,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		var saliva_mat := StandardMaterial3D.new()
 		saliva_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		saliva_mat.cull_mode = BaseMaterial3D.CULL_DISABLED # base (side,up,axis) tem determinante negativo
-		saliva_mat.albedo_color = Color(0.94, 0.99, 1.0, 0.48)
+		saliva_mat.albedo_color = Color(0.94, 0.99, 1.0, 0.30)
 		saliva_mat.roughness = 0.03
 		saliva_mat.metallic_specular = 1.0
 		saliva_mat.emission_enabled = true
@@ -2645,7 +2650,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# (+30 mm no pico), ROMPE no fim do ciclo (afina 40% e recolhe
 		# metade do esticamento) — d9988248 t2.8→t3.4 s.
 		var stretch := 0.030 * wet_exit * (1.0 - 0.5 * snap)
-		var strand_len := ((0.022 + 0.045 * shallow) * wet) + stretch
+		var strand_len := ((0.014 + 0.028 * shallow) * wet) + stretch * 0.6
 		var thin := 1.0 - 0.4 * snap
 		_saliva[1].global_transform = Transform3D(
 			Basis(side * 0.0058 * thin, upv * strand_len * 0.5, axis * 0.0058 * thin),
