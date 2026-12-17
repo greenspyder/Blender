@@ -1366,11 +1366,17 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 			for k in cols:
 				var u := -1.0 + 2.0 * float(k) / float(cols - 1)
 				var au := absf(u)
-				var x := u * 0.124 * (1.0 - 0.04 * t)
-				var bottom := 1.674 - 0.022 * pow(au, 3.0) \
+				# olhos11: canto retangular da folha na tempora ->
+				# borda inferior sobe arredondando nas laterais e
+				# mergulha no centro fechando o triangulo de pele.
+				var corner := smoothstep(0.70, 1.0, au)
+				var x := u * 0.124 * (1.0 - 0.04 * t) * (1.0 - 0.16 * corner * (1.0 - t))
+				var bottom := 1.674 - 0.010 * pow(au, 3.0) \
+						- 0.024 * corner * corner \
+						- 0.007 * (1.0 - au * au) \
 						+ 0.0015 * (0.5 - 0.5 * cos(u * PI * 9.0))
 				var y := bottom + (0.138 - 0.030 * au * au) * t
-				var z := 0.184 - 0.038 * au * au - 0.062 * t * t \
+				var z := 0.184 - 0.038 * au * au - 0.034 * corner * (1.0 - t) - 0.062 * t * t \
 						+ 0.003 * sin(t * PI) + 0.0015 * sin(u * PI * 9.0) * (1.0 - t)
 				verts.append(Vector3(x, y, z))
 				normals.append(Vector3(u * 0.55, 0.55, 1.0).normalized())
@@ -1397,10 +1403,12 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 			var lrows := 10; var lcols := 5
 			for lrow in lrows:
 				var lt := float(lrow) / float(lrows - 1)
-				var cy := 1.720 - 0.190 * lt
-				var cx: float = sx * (0.092 - 0.004 * lt)
-				var cz := 0.088 - 0.038 * lt + 0.012 * sin(lt * PI)
-				var halfw := 0.020 * (1.0 - 0.75 * lt * lt)
+				# olhos11: mecha mais larga/alta/a frente cobrindo
+				# faixa de pele da tempora e parte da orelha (ref).
+				var cy := 1.755 - 0.270 * lt
+				var cx: float = sx * (0.088 - 0.002 * lt)
+				var cz := 0.100 - 0.044 * lt + 0.012 * sin(lt * PI)
+				var halfw := 0.025 * (1.0 - 0.68 * lt * lt)
 				for lk in lcols:
 					var u := -1.0 + 2.0 * float(lk) / float(lcols - 1)
 					lv.append(Vector3(cx + u * halfw, cy + 0.010 * u * sx, cz + 0.010 * (1.0 - u * u)))
@@ -3476,13 +3484,13 @@ func _face_disc(center: Vector3, rx: float, ry: float, col: Color) -> MeshInstan
 ## Amendoa de cantos pontiagudos e abertura vertical independente nas
 ## palpebras superior/inferior. O tilt levanta o canto externo.
 func _face_almond(center: Vector3, rx: float, up: float, low: float, tilt: float, col: Color) -> MeshInstance3D:
-	var verts := PackedVector3Array([center + Vector3(0, 0, -0.0022)]); var idx := PackedInt32Array()
+	var verts := PackedVector3Array([center + Vector3(0, 0, -0.0042)]); var idx := PackedInt32Array()
 	for k in 33:
 		var u := -1.0 + 2.0 * float(k) / 32.0
-		verts.append(center + Vector3(u * rx, tilt * u + up * (1.0 - u * u), -0.0012 * (1.0 - u * u)))
+		verts.append(center + Vector3(u * rx, tilt * u + up * (1.0 - u * u), -0.0042 * (1.0 - u * u)))
 	for k in 32:
 		var u := 1.0 - 2.0 * float(k) / 32.0
-		verts.append(center + Vector3(u * rx, tilt * u - low * (1.0 - u * u), -0.0012 * (1.0 - u * u)))
+		verts.append(center + Vector3(u * rx, tilt * u - low * (1.0 - u * u), -0.0042 * (1.0 - u * u)))
 	var count := verts.size() - 1
 	for k in count:
 		idx.append_array([0, k + 1, (k + 1) % count + 1])
@@ -3501,8 +3509,9 @@ func _face_iris_clipped(center: Vector3, radius: float, eye: Vector3, rx: float,
 		var middle := eye.y + tilt * u
 		var y0 := maxf(center.y - circle, middle - low * (1.0 - u * u))
 		var y1 := minf(center.y + circle, middle + up * (1.0 - u * u))
-		verts.append(Vector3(gx, y0, center.z))
-		verts.append(Vector3(gx, y1, center.z))
+		var zz := center.z - 0.0030 * (1.0 - u * u) # olhos11: iris curva com a amendoa
+		verts.append(Vector3(gx, y0, zz))
+		verts.append(Vector3(gx, y1, zz))
 	for k in 32:
 		var a := k * 2
 		idx.append_array([a, a + 1, a + 2, a + 1, a + 3, a + 2])
@@ -3518,7 +3527,7 @@ func _build_face_draw() -> void:
 		var rx := 0.0210
 		var up := 0.0092
 		var low_h := 0.0050
-		var tilt := -float(sx) * 0.0025
+		var tilt := -float(sx) * 0.0012 # olhos11: menos inclinado/plano
 		# Base unica da orbita: cobre os recortes da malha com o tom
 		# medido na pele (254,185,161), atras de branco/iris/cilios.
 		var socket := _face_disc(Vector3(0.0, -0.007, 0.0055), 0.033 if sx < 0 else 0.028, 0.020 if sx < 0 else 0.017, Color(0.98, 0.72, 0.62))
@@ -3551,8 +3560,8 @@ func _build_face_draw() -> void:
 		var low_pts: Array = []
 		for k in 33:
 			var u := -1.0 + 2.0 * float(k) / 32.0
-			lash_pts.append(Vector3(u * rx, eye.y + tilt * u + up * (1.0 - u * u), 0.0015))
-			low_pts.append(Vector3(u * rx, eye.y + tilt * u - low_h * (1.0 - u * u), 0.0016))
+			lash_pts.append(Vector3(u * rx, eye.y + tilt * u + up * (1.0 - u * u), 0.0015 - 0.0035 * (1.0 - u * u)))
+			low_pts.append(Vector3(u * rx, eye.y + tilt * u - low_h * (1.0 - u * u), 0.0016 - 0.0035 * (1.0 - u * u)))
 		var lash := _outline_curve3d(lash_pts, 0.0033, Color(0.05, 0.03, 0.04))
 		lash.name = "RostoCilios"; add_child(lash)
 		_front_outline["face_lash_%d" % sx] = lash
@@ -3569,6 +3578,24 @@ func _build_face_draw() -> void:
 		var brow := _outline_curve3d(brow_pts, 0.0034, Color(0.16, 0.10, 0.09))
 		brow.name = "RostoSobrancelha"; add_child(brow)
 		_front_outline["face_brow_%d" % sx] = brow
+
+	# olhos11: nariz desenhado (ref: sombra curta + ponta entre
+	# os olhos, sobre o blush) -- nao havia nariz nenhum.
+	var nose_pts: Array = []
+	for k in 17:
+		var u := float(k) / 16.0
+		nose_pts.append(Vector3(0.0055 * sin(u * PI * 0.9), -0.038 * u, -0.006 - 0.005 * sin(u * PI)))
+	var nose := _outline_curve3d(nose_pts, 0.0018, Color(0.66, 0.40, 0.38))
+	nose.name = "RostoNariz"; (nose.material_override as StandardMaterial3D).render_priority = 20; (nose.material_override as StandardMaterial3D).no_depth_test = true; add_child(nose)
+	_front_outline["face_nose"] = nose
+	var tip_pts: Array = []
+	for k in 13:
+		var u := -1.0 + 2.0 * float(k) / 12.0
+		tip_pts.append(Vector3(u * 0.008, 0.001 + 0.0026 * (1.0 - u * u), -0.0105))
+	var nose_tip := _outline_curve3d(tip_pts, 0.0018, Color(0.55, 0.31, 0.30))
+	nose_tip.name = "RostoNarizPonta"; (nose_tip.material_override as StandardMaterial3D).render_priority = 20; (nose_tip.material_override as StandardMaterial3D).no_depth_test = true; add_child(nose_tip)
+	_front_outline["face_nose_tip"] = nose_tip
+
 
 func _build_front_outline() -> void:
 	var line := Color(0.55, 0.36, 0.34) # lineart marrom-rosado suave
@@ -3718,6 +3745,13 @@ func _update_front_outline() -> void:
 		var brow_n := _front_outline["face_brow_%d" % sx] as Node3D
 		brow_n.visible = face_on and brow_b != Vector3.ZERO # malha afundada; arco fino desenhado
 		brow_n.global_transform = Transform3D(fbasis, brow_b + hfront2 * 0.055 + hup2 * 0.004)
+		# olhos11: nariz no centro entre as sobrancelhas, descendo.
+		if _front_outline.has("face_nose"):
+			var brow_c := (_bone_world(_skeleton, "DEF-nose.L") + _bone_world(_skeleton, "DEF-nose.R")) * 0.5
+			for nkey in ["face_nose", "face_nose_tip"]:
+				var nn := _front_outline[nkey] as Node3D
+				nn.visible = face_on and brow_c != Vector3.ZERO
+				nn.global_transform = Transform3D(fbasis, brow_c + hfront2 * 0.070 - hup2 * 0.020)
 	# Clavicula no frame do tronco. Na blow a altura atual le
 	# saboneteira abaixo do choker; na frontal em pe a mesma altura
 	# cai sob o queixo e duplica o choker, entao fora da blow o
