@@ -162,7 +162,7 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 			if pose_id == "opening":
 				# Dobra curva sob cada banda (ref b1/81): sombra da
 				# dobra quebra o plano triangular da face inferior.
-				dobra = _gauss(v.y, 0.798 + 1.15 * pow(ax - 0.105, 2.0), 0.065) * _gauss(ax, 0.105, 0.095)
+				dobra = _gauss(v.y, 0.798 + 1.15 * pow(ax - 0.105, 2.0), 0.090) * _gauss(ax, 0.105, 0.095)
 			if extra > 0.0:
 				dobra_y = 0.808 + 1.35 * pow(ax - 0.105, 2.0)
 				dobra = _gauss(v.y, dobra_y, 0.020) * _gauss(ax, 0.105, 0.068)
@@ -205,12 +205,12 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 					# radial da banda quebra o plano em gradiente redondo.
 					# Envelope com fade em z/bordas: corte duro lia
 					# diagonal reta no zoom (loop a14f316).
-					var lw := _gauss(ax, 0.105, 0.11) * _gauss(v.y, 0.88, 0.11) \
+					var lw := _gauss(ax, 0.105, 0.14) * _gauss(v.y, 0.88, 0.14) \
 						* (1.0 - smoothstep(-0.04, 0.10, v.z)) \
 						* (1.0 - smoothstep(0.19, 0.24, ax)) \
 						* smoothstep(0.74, 0.82, v.y) * (1.0 - smoothstep(0.92, 0.98, v.y))
-					nn.x += sx * 0.65 * ((ax - 0.105) / 0.095) * lw
-					nn.y += 0.65 * ((v.y - 0.935) / 0.105) * lw
+					nn.x += sx * 0.85 * ((ax - 0.105) / 0.095) * lw
+					nn.y += 0.85 * ((v.y - 0.935) / 0.105) * lw
 					nn.z -= 0.25 * lw
 				nn.z -= (0.30 + 0.35 * extra) * coroa * dose * soft
 				nn.y -= (0.45 + 0.40 * extra) * dobra * dose * soft
@@ -230,7 +230,7 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 				if pose_id == "opening":
 					ao_k = 0.55 # sulco continuo estreito, sem sombra larga
 					ao_s = 0.013
-					dobra_k = 0.16
+					dobra_k = 0.07
 				var ao := 1.0 - ao_k * _gauss(v.x, 0.0, ao_s) * sulco_y * dose \
 					- dobra_k * dobra * dose
 				var c := cols[i]
@@ -259,12 +259,12 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 						var nn := bn[i]
 						nn.x += sx * 0.62 * _gauss(ax, 0.038, 0.024) * yband * dose
 						if lower_face:
-							var lw := _gauss(ax, 0.105, 0.11) * _gauss(v.y, 0.88, 0.11) \
+							var lw := _gauss(ax, 0.105, 0.14) * _gauss(v.y, 0.88, 0.14) \
 								* (1.0 - smoothstep(-0.04, 0.10, v.z)) \
 								* (1.0 - smoothstep(0.19, 0.24, ax)) \
 								* smoothstep(0.74, 0.82, v.y) * (1.0 - smoothstep(0.92, 0.98, v.y))
-							nn.x += sx * 0.65 * ((ax - 0.105) / 0.095) * lw
-							nn.y += 0.65 * ((v.y - 0.935) / 0.105) * lw
+							nn.x += sx * 0.85 * ((ax - 0.105) / 0.095) * lw
+							nn.y += 0.85 * ((v.y - 0.935) / 0.105) * lw
 							nn.z -= 0.25 * lw
 						bn[i] = nn.normalized()
 					ba[Mesh.ARRAY_NORMAL] = bn
