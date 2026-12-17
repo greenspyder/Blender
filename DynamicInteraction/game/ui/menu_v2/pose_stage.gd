@@ -1266,18 +1266,24 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 				# Estica a borda p/ baixo e o topo fica: descer a
 				# folha inteira abria faixa de testa entre a franja
 				# e o escalpo (lido no retrato 1f06437).
-				var f := (1.0 - smoothstep(0.085, 0.115, ax)) \
-						* (1.0 - smoothstep(1.66, 1.82, v.y))
-				v.y -= 0.044 * f
+				var f := (1.0 - smoothstep(0.060, 0.100, ax)) \
+						* (1.0 - smoothstep(1.72, 1.84, v.y))
+				# Borda central medida no GLB em y=1,751 (sobrancelha
+				# 1,666-1,696): a janela antiga so aplicava ~18 mm na
+				# borda e a testa lia enorme. Stretch cheio ate 1,78:
+				# borda desce ~62 mm p/ 1,689, franja reta baixa (ref 5e).
+				v.y -= 0.060 * f
 				v.z += 0.010 * f
 			if v.y < 1.60 and ax > 0.060:
 				var f2 := clampf((1.60 - v.y) / 0.16, 0.0, 1.0) \
 						* smoothstep(0.060, 0.105, ax)
-				v.x = lerpf(v.x, signf(v.x) * 0.138, 0.88 * f2)
+				v.x = lerpf(v.x, signf(v.x) * 0.125, 0.88 * f2)
 				# ponta termina na mandibula/pescoco, nao no peito
 				if v.y < 1.60:
-					v.y = lerpf(v.y, 1.59 + (v.y - 1.59) * 0.10, f2)
-				v.z -= 0.195 * f2
+					v.y = lerpf(v.y, 1.50 + (v.y - 1.50) * 0.25, f2)
+				# Recuo z curto: -195 mm virava lamina horizontal
+				# pontuda sobre a mandibula; ref = mecha vertical fina.
+				v.z -= 0.040 * f2
 			verts[i] = v
 		arrays[Mesh.ARRAY_VERTEX] = verts
 		fixed.add_surface_from_arrays(src.surface_get_primitive_type(s), arrays, src.surface_get_blend_shape_arrays(s))
@@ -1311,8 +1317,8 @@ func _shape_blow_hair_back(mi: MeshInstance3D) -> void:
 			if is_hair and v.y < 1.62:
 				var f := clampf((1.62 - v.y) / 0.25, 0.0, 1.0)
 				v.y = lerpf(v.y, 1.56 + (v.y - 1.56) * 0.05, f * 0.98)
-				v.x *= 1.0 - 0.62 * f
-				v.z -= 0.120 * f
+				v.x *= 1.0 - 0.55 * f
+				v.z -= 0.050 * f
 			verts[i] = v
 		arrays[Mesh.ARRAY_VERTEX] = verts
 		fixed.add_surface_from_arrays(src.surface_get_primitive_type(s), arrays, src.surface_get_blend_shape_arrays(s))
@@ -2077,8 +2083,8 @@ func _blow_pin_ring() -> void:
 					# subir ao olho no raio-X (raio da haste grossa +
 					# folga punha o topo do anel na altura do olho);
 					# fundo mantem volume acompanhando a peca.
-					var ry := tube_r * (0.32 if dy > 0.0 else 0.36)
-					var goal_c := center + side * dx * tube_r * 0.60 + upv * dy * ry
+					var ry := tube_r * (0.26 if dy > 0.0 else 0.30)
+					var goal_c := center + side * dx * tube_r * 0.50 + upv * dy * ry
 					outv[vi] = head_xf.affine_inverse() * goal_c
 					var kc: int = 0
 					while kc < per:
@@ -2364,7 +2370,7 @@ func _make_unit_torus() -> ArrayMesh:
 	var major := 64
 	var minor := 20
 	var skin := Color(0.94, 0.76, 0.68)
-	var lip := Color(0.94, 0.78, 0.74) # palido como ref 5e/d9988248, nao vermelho
+	var lip := Color(0.92, 0.66, 0.62) # palido como ref 5e/d9988248, nao vermelho
 	var inner := Color(0.90, 0.68, 0.66)
 	for i in major + 1:
 		var a := TAU * float(i) / float(major)
@@ -2510,13 +2516,16 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# estranho flutuando na frente do rosto. Na retirada o tubo
 	# alonga no eixo (labio esticando) e o raio fecha um pouco
 	# (succao), sem deformar vertice do rosto.
-	var ring_r := clampf(shaft_r * 0.94, 0.050, 0.057) * (1.0 - 0.03 * shallow)
+	# Anel na superficie da haste: fatores antigos punham o topo
+	# ~28 mm do centro contra raio ~55 mm (anel dentro da secao,
+	# boca lia pontos rosa). Agora sela no diametro local (ref 5e).
+	var ring_r := clampf(shaft_r * 0.96, 0.050, 0.057) * (1.0 - 0.03 * shallow)
 	var cam_dir0 := -axis
 	if _camera != null:
 		cam_dir0 = (_camera.global_position - origin).normalized()
 	var cam_radial0 := cam_dir0 - axis * cam_dir0.dot(axis)
 	cam_radial0 = cam_radial0.normalized() if cam_radial0.length() > 0.2 else side
-	var ring_basis := Basis(side * ring_r * 0.90, upv * ring_r * 0.72, # topo achatado: anel nao sobe ao olho nem pende ao queixo
+	var ring_basis := Basis(side * ring_r * 0.94, upv * ring_r * 0.82, # caminho 0,94/0,70-0,80: fatores levam o labio a superficie
 		axis * ring_r * lerpf(0.62, 0.90, shallow)) # volume axial: labio envolve, nao arruela
 	var ring_c: Vector3 = origin.lerp(fr["lip_c"], 0.60)
 	var ring_proj := lerpf(0.005, -0.010, shallow) # + dentro, - frente
@@ -4603,6 +4612,12 @@ func _frame_camera() -> void:
 			# recuo curto no celular. O pull 2,05 antigo revelava o
 			# corpo inteiro diagonal com a perna dele no quadro.
 			var pull := clampf(0.72 / maxf(aspect, 0.2), 1.0, 1.28)
+			if aspect < 1.0:
+				# Retrato 958b102: terco superior vazio, patch na
+				# borda inferior. Mira baixa + recuo menor: cabeca
+				# perto do topo, cintura corta o quadro (ref 5e).
+				look.y -= 0.13
+				pull = clampf(0.58 / maxf(aspect, 0.2), 1.0, 1.04)
 			eye = look + (eye - look) * pull
 			_camera.fov = 45.0 if aspect < 1.0 else 50.0
 	elif _pose.has_method("camera_pos"):
