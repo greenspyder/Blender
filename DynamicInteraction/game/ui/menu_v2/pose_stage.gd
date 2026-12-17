@@ -832,7 +832,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		# ~60 mm — pior 5,3-6,6 mm medido na R1).
 		if mat_name == "skin.lips" and corona_env > 0.0:
 			seal_r = maxf(seal_r, corona_env + 0.0015)
-		if mat_name == "skin.face.003" and r < seal_r + 0.004:
+		if mat_name == "skin.face.003" and r < seal_r + 0.012: # loop3d: exclusao larga, sem aba
 			active[vi] = 0 # loop8: fora da difusao (puxava aba pontuda marrom na funda)
 			continue
 		if r >= seal_r:
@@ -840,9 +840,9 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			# empurrada p/ fora com queda suave (nao so o tubo da
 			# cavidade). So face, perto da boca, sem olho (distancia
 			# ao lip_c ja limita a 0,20 m; along limita a banda).
-			if mat_name == "skin.face.003" and r < seal_r + 0.110 \
+			if mat_name == "skin.face.003" and r < seal_r + 0.130 \
 					and along > -0.07 and along < 0.09 and r > 0.004:
-				var fall := 1.0 - smoothstep(0.0, 0.110, r - seal_r)
+				var fall := 1.0 - smoothstep(0.0, 0.130, r - seal_r)
 				var bulge := 0.006 * deep_frac - 0.002 * cheek_suction # loop8: massa suave larga, sem enrugar
 				disp[vi] = radial / r * bulge * fall + axis * cheek_follow * fall
 			continue
@@ -862,7 +862,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			target = c_deep + dir * seal_r
 		disp[vi] = target - world
 		pinned[vi] = 1
-	for _it in 12: # loop15: difusao curta, sem aba pontuda
+	for _it in 8: # loop3d: difusao mais curta, sem risco do selo
 		var nd := disp.duplicate()
 		for vi in n:
 			if active[vi] == 0 or pinned[vi] == 1:
@@ -883,10 +883,10 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			continue
 		if disp[vi].length() > 0.35:
 			disp[vi] = disp[vi].normalized() * 0.35
-		if disp[vi].length() > 0.025:
-			# loop15: teto do labio pinado -- sem teto a coroa empurrava
-			# folha pontuda marrom sobre a bochecha na funda.
-			disp[vi] = disp[vi].normalized() * 0.025
+		if disp[vi].length() > 0.018:
+			# loop3d: teto 18 mm -- 25 mm deixava risco pontudo marrom
+			# junto ao selo na funda.
+			disp[vi] = disp[vi].normalized() * 0.018
 		if mat_name == "skin.face.003":
 			# Bochecha: delta no repouso pelo osso dominante, pesos
 			# originais intactos (reweight p/ cabeca amassava, candD).

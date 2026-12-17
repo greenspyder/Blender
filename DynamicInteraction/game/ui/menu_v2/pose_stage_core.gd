@@ -3357,13 +3357,30 @@ func _build_front_outline() -> void:
 		var pts: Array = []
 		for k in 25:
 			var u := float(k) / 24.0
-			var x: float = sx * (0.012 + 0.118 * u)
-			var y := -0.052 - 0.014 * sin(u * PI * 0.82) + 0.010 * u * u # loop15: arco na saboneteira, nao sob o peito
-			var z := 0.172 - 0.046 * u - 0.008 * sin(u * PI) # loop15: fora da pele, saboneteira legivel
+			var x: float = sx * (0.012 + 0.078 * u)
+			# loop3d: saboneteira logo abaixo do pescoco (chest+40 mm);
+			# o arco antigo (y -52, z 172) flutuava sob o peito, invisivel.
+			var y := 0.034 - 0.008 * sin(u * PI * 0.82) + 0.004 * u * u
+			var z := 0.108 - 0.020 * u - 0.005 * sin(u * PI)
 			pts.append(Vector3(x, y, z))
-		var clav := _outline_curve3d(pts, 0.0032, Color(0.42, 0.26, 0.25))
+		var clav := _outline_curve3d(pts, 0.0030, Color(0.42, 0.26, 0.25))
 		clav.name = "OutlineClavicula"; add_child(clav)
 		_front_outline["clav_%d" % int(sx)] = clav
+	# Choker preto continuo da ref d9988248: fita eliptica ao redor
+	# do pescoco (o body_006 clothes.007 lia em fragmentos no peito).
+	var ck_verts := PackedVector3Array(); var ck_idx := PackedInt32Array()
+	for k in 33:
+		var a := TAU * float(k) / 32.0
+		var px := cos(a) * 0.056
+		var pz := sin(a) * 0.056
+		ck_verts.append(Vector3(px, -0.007, pz))
+		ck_verts.append(Vector3(px, 0.007, pz))
+	for k in 32:
+		var a0 := k * 2
+		ck_idx.append_array([a0, a0 + 1, a0 + 2, a0 + 1, a0 + 3, a0 + 2])
+	var choker := _patch_mesh(ck_verts, ck_idx, Color(0.04, 0.04, 0.05))
+	choker.name = "ChokerPreto"; add_child(choker)
+	_front_outline["choker"] = choker
 	# Peitos: curva inferior desenhada + contorno da areola.
 	for sx in [-1.0, 1.0]:
 		var pts: Array = []
@@ -3437,6 +3454,17 @@ func _update_front_outline() -> void:
 		var clav := _front_outline["clav_%d" % sx] as Node3D
 		clav.visible = unclothed
 		clav.global_transform = Transform3D(body_basis, chest)
+	# Choker no eixo do pescoco (spine.005 -> .006), so na blow.
+	var choker := _front_outline["choker"] as Node3D
+	var neck := _bone_world(_skeleton, "DEF-spine.005")
+	var head := _bone_world(_skeleton, "DEF-spine.006")
+	choker.visible = _pose_id == "blow_grossa" and neck != Vector3.ZERO and head != Vector3.ZERO
+	if choker.visible:
+		var naxis := (head - neck).normalized()
+		var nfront := lateral.cross(naxis).normalized()
+		var nlat := naxis.cross(nfront).normalized()
+		choker.global_transform = Transform3D(Basis(nlat, naxis, nfront).orthonormalized(),
+			neck.lerp(head, 0.08) + nfront * 0.035)
 	# Peitos ancorados no osso do bico (breast.*.002), frame do tronco.
 	for sx in [-1, 1]:
 		var side := "L" if sx > 0 else "R"
@@ -4488,6 +4516,7 @@ func _override_skin_hair_albedo() -> void:
 				dup_choker.albedo_color = Color(0.05, 0.05, 0.06)
 				dup_choker.roughness = 0.55
 				mi.set_surface_override_material(s, dup_choker)
+				mi.visible = false # loop3d: fragmentos fora; choker continuo desenhado
 				continue
 			elif nm == "skin.nipple.005":
 				# V-VAL-26 aparência: ver NIPPLE_ALBEDO_SCALE.
