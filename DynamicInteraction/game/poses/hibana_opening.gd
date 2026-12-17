@@ -53,8 +53,8 @@ const OPEN_PULL := {
 	"DEF-upper_arm.R": Vector3(0.0, -0.20, -0.06),
 	"DEF-forearm.L": Vector3(-0.05, 0.18, 0.06),
 	"DEF-forearm.R": Vector3(-0.05, -0.18, -0.06),
-	"DEF-hand.L": Vector3(0.38, 0.0, 0.04),
-	"DEF-hand.R": Vector3(0.38, 0.0, -0.04),
+	"DEF-hand.L": Vector3(0.25, 0.0, 0.04),
+	"DEF-hand.R": Vector3(0.25, 0.0, -0.04),
 	"DEF-spine": Vector3(0.08, 0.0, 0.0),
 }
 
@@ -73,6 +73,11 @@ func sample(t: float) -> Dictionary:
 	var out: Dictionary = {}
 	for bone_name in OPEN_PULL.keys():
 		out[bone_name] = {"rot": OPEN_PULL[bone_name] * a, "pos": Vector3.ZERO}
+	# Perfil (Lucas 2026-12-17): massa menos ovo vertical e coxa
+	# menos fina. Escala local dos ossos, sem tocar morph/patch/canal.
+	for sfx in [".L", ".R"]:
+		out["DEF-ass" + sfx] = {"rot": Vector3.ZERO, "pos": Vector3.ZERO, "scale": Vector3(0.90, 0.84, 0.86)}
+		out["DEF-thigh" + sfx] = {"rot": Vector3.ZERO, "pos": Vector3.ZERO, "scale": Vector3(1.10, 1.0, 1.10)}
 	# Dedos fecham sobre a banda ao abrir (agarre, nao palma pousada).
 	# Mesmo sinal do curl da base_pose (-0,45/-0,62/-0,45): o sinal
 	# positivo antigo cancelava a base e os dedos liam retos/planos
@@ -91,7 +96,7 @@ func sample(t: float) -> Dictionary:
 	var adduct := {"f_index": -0.55, "f_middle": 0.0, "f_ring": 0.38, "f_pinky": 0.65}
 	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
 		for seg in ["01", "02", "03"]:
-			var curl: float = {"01": 0.42, "02": 0.55, "03": 0.40}[seg]
+			var curl: float = {"01": 0.35, "02": 0.45, "03": 0.32}[seg]
 			for sfx in [".L", ".R"]:
 				var zz: float = adduct[finger] * a if seg == "01" else 0.0
 				if sfx == ".R":
