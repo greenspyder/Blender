@@ -280,9 +280,9 @@ func sample(t: float) -> Dictionary:
 	# antigo: +0,10 rad por segmento no pico de fechamento).
 	var lid_f := lid_close_fraction(frame)
 	for bone in LID_TOP_BONES:
-		_add(out, bone, Vector3(-0.22 * lid_f + LID_FOLLOW_TOP_RAD, 0.0, 0.0), Vector3.ZERO) # loop9: palpebra semicerrada expressao
+		_add(out, bone, Vector3(0.45 * lid_f + LID_FOLLOW_TOP_RAD, 0.0, 0.0), Vector3.ZERO) # olhos 2026-12-17: sinal invertido FECHA (o -0,22 abria a esclera triangular); +0,45 semicerra como a ref
 	for bone in LID_BOT_BONES:
-		_add(out, bone, Vector3(0.10 * lid_f + LID_FOLLOW_BOT_RAD, 0.0, 0.0), Vector3.ZERO)
+		_add(out, bone, Vector3(-0.15 * lid_f + LID_FOLLOW_BOT_RAD, 0.0, 0.0), Vector3.ZERO)
 	# Olhar p/ cima (ref d9988248/V10): iris sobe sem girar a cabeca
 	# alem do pitch; olho acompanhando ele/camera, nao o chao.
 	# Limite de 16 graus + palpebra acompanhando (sandbox v3).

@@ -3356,8 +3356,8 @@ func _build_face_draw() -> void:
 		var lash_pts: Array = []
 		for k in 25:
 			var u := -1.0 + 2.0 * float(k) / 24.0
-			lash_pts.append(Vector3(u * 0.033, -0.0095 * (1.0 - u * u) - 0.0015 + 0.004 * pow(absf(u), 3.0), 0.001))
-		var lash := _outline_curve3d(lash_pts, 0.0042, Color(0.10, 0.07, 0.08))
+			lash_pts.append(Vector3(u * 0.034, -0.006 * (1.0 - u * u) - 0.004 - 0.005 * pow(absf(u), 2.0), 0.0015))
+		var lash := _outline_curve3d(lash_pts, 0.0058, Color(0.08, 0.05, 0.06))
 		lash.name = "RostoCilios"; add_child(lash)
 		_front_outline["face_lash_%d" % sx] = lash
 		var low_pts: Array = []
@@ -3371,7 +3371,7 @@ func _build_face_draw() -> void:
 		for k in 25:
 			var u := -1.0 + 2.0 * float(k) / 24.0
 			brow_pts.append(Vector3(u * 0.030, -0.006 * (1.0 - u * u) + 0.003 * u * float(sx), 0.0))
-		var brow := _outline_curve3d(brow_pts, 0.0048, Color(0.16, 0.11, 0.10))
+		var brow := _outline_curve3d(brow_pts, 0.0026, Color(0.20, 0.14, 0.12))
 		brow.name = "RostoSobrancelha"; add_child(brow)
 		_front_outline["face_brow_%d" % sx] = brow
 
@@ -3518,7 +3518,7 @@ func _update_front_outline() -> void:
 			n.visible = face_on and brow_b != Vector3.ZERO
 			n.global_transform = Transform3D(fbasis, eye_c + hfront2 * 0.046)
 		var brow_n := _front_outline["face_brow_%d" % sx] as Node3D
-		brow_n.visible = face_on and brow_b != Vector3.ZERO
+		brow_n.visible = false # sobrancelha da malha afinada (fb250) ja le; arco desenhado duplicava em triangulo
 		brow_n.global_transform = Transform3D(fbasis, brow_b + hfront2 * 0.048 + hup2 * 0.016)
 	# Clavicula no frame do tronco. Na blow a altura atual le
 	# saboneteira abaixo do choker; na frontal em pe a mesma altura
