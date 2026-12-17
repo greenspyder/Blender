@@ -5079,6 +5079,9 @@ func _apply_erection_geometry() -> void:
 		# ponta->haste): degraus de diametro mais uniformes entre os
 		# ossos (2,5% / 4,5% em vez de 3% / 7%); a glande segue "um
 		# pouco menor que a haste", sem banda distinta na juncao.
+		# R14: 0,98/0,95 medido — degrau 5,1 -> 5,2 mm (sem ganho) e
+		# raios da glande +1,4 mm; revertido. Restante e costura de
+		# textura (asset), fora do codigo.
 		for spec in [["DEF-Bone.002", 0.975], ["DEF-Bone.001", 0.93]]:
 			var bidx := _penis_skeleton.find_bone(String(spec[0]))
 			if bidx < 0:
