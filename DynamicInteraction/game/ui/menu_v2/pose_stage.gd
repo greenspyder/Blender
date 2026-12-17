@@ -4449,7 +4449,8 @@ func _patch_ribbon(rx: float, ry: float, width: float, col: Color) -> MeshInstan
 	var seg := 72
 	for i in seg + 1:
 		var a := TAU * float(i) / float(seg)
-		var c := Vector3(cos(a) * rx, sin(a) * ry, 0.0)
+		var taper := 0.58 + 0.42 * (0.5 - 0.5 * sin(a)) # gota: topo estreito no sulco, base larga (ref b1/81, nao oval)
+		var c := Vector3(cos(a) * rx * taper, sin(a) * ry, 0.0)
 		var tang := Vector3(-sin(a) * rx, cos(a) * ry, 0.0).normalized()
 		var nrm := Vector3(tang.y, -tang.x, 0.0)
 		verts.append(c - nrm * width * 0.5); verts.append(c + nrm * width * 0.5)
@@ -4479,14 +4480,14 @@ func _update_patch_lineart() -> void:
 		return
 	if _patch_lineart == null:
 		_patch_lineart = Node3D.new(); _patch_lineart.name = "PatchLineartEntrada"; add_child(_patch_lineart)
-		var line := Color(0.30, 0.10, 0.14); var deep := Color(0.48, 0.18, 0.24); var pink := Color(0.93, 0.66, 0.62)
-		var interior := _patch_disc(0.015, 0.034, deep); interior.position = Vector3(0, 0, 0.014); _patch_lineart.add_child(interior)
+		var line := Color(0.40, 0.20, 0.22); var deep := Color(0.56, 0.27, 0.31); var pink := Color(0.90, 0.63, 0.59) # tons de pele/rosa da ref, nao badge rosa
+		var interior := _patch_disc(0.011, 0.030, deep); interior.position = Vector3(0, 0, 0.014); _patch_lineart.add_child(interior)
 		for sx in [-1.0, 1.0]:
-			var lip := _patch_disc(0.009, 0.036, pink); lip.position = Vector3(sx * 0.013, 0, -0.004); _patch_lineart.add_child(lip)
-		var outline := _patch_ribbon(0.023, 0.040, 0.0022, line); outline.position.z = -0.008; _patch_lineart.add_child(outline)
+			var lip := _patch_disc(0.0075, 0.033, pink); lip.position = Vector3(sx * 0.010, 0, -0.004); _patch_lineart.add_child(lip)
+		var outline := _patch_ribbon(0.018, 0.037, 0.0018, line); outline.position.z = -0.008; _patch_lineart.add_child(outline)
 		_patch_slit = _patch_disc(0.003, 0.032, line); _patch_slit.position.z = -0.002; _patch_lineart.add_child(_patch_slit)
-		var anus_in := _patch_disc(0.008, 0.010, deep); anus_in.position = Vector3(0, 0.052, 0.008); _patch_lineart.add_child(anus_in)
-		var anus := _patch_ribbon(0.012, 0.014, 0.002, line); anus.position = Vector3(0, 0.052, -0.006); _patch_lineart.add_child(anus)
+		var anus_in := _patch_disc(0.006, 0.008, deep); anus_in.position = Vector3(0, 0.046, 0.008); _patch_lineart.add_child(anus_in)
+		var anus := _patch_ribbon(0.009, 0.011, 0.0016, line); anus.position = Vector3(0, 0.046, -0.006); _patch_lineart.add_child(anus)
 	_patch_lineart.visible = (not _clothes_on) or _pose_id == "opening"
 	if not _patch_lineart.visible:
 		return
@@ -4501,10 +4502,10 @@ func _update_patch_lineart() -> void:
 	var post := Vector3(0, 0, -1)
 	post = (post - lateral * post.dot(lateral)).normalized()
 	var upv := lateral.cross(post).normalized()
-	var sc := 0.85
-	var oz := 0.12
-	var oy := 0.10
-	var tilt := 0.0
+	var sc := 0.80
+	var oz := 0.115
+	var oy := 0.092
+	var tilt := 0.15 # leve acompanhamento da pelve sem embutir a entrada (0,38 escondia)
 	var upt := (upv * cos(tilt) + post * sin(tilt)).normalized()
 	var postt := (post * cos(tilt) - upv * sin(tilt)).normalized()
 	var basis := Basis(lateral, upt, -postt).orthonormalized().scaled(Vector3(sc * (1.0 + 0.45 * _opening_amt), sc, sc))

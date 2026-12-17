@@ -130,10 +130,10 @@ func bone_names() -> Array:
 	return out
 
 func camera_eye() -> Vector3:
-	return Vector3(0.30, 0.86, -0.80)
+	return Vector3(0.16, 0.82, -0.92) # loop11: palco mais traseiro, entrada le no 3/4 sem coxa cobrindo
 
 func camera_look() -> Vector3:
-	return Vector3(0.0, 0.90, -0.02)
+	return Vector3(0.0, 0.84, -0.02)
 
 func spec() -> Dictionary:
 	return {
