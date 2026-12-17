@@ -178,8 +178,8 @@ const DEFAULT_DIST := 2.4
 ## corpo dele inteiro com faixa preta no topo e o rodapé descia à coxa.
 const GROSSA_CAMERA_EYE := Vector3(-0.24, 0.99, -0.98) # loop9: peitos mais de frente/redondos
 const GROSSA_CAMERA_LOOK := Vector3(0.42, 0.81, -0.45)
-const GROSSA_CAMERA_LOOK_LAND := Vector3(0.40, 0.83, -0.45)
-const GROSSA_CAMERA_EYE_LAND := Vector3(-0.06, 1.04, -0.90)
+const GROSSA_CAMERA_LOOK_LAND := Vector3(0.46, 0.84, -0.45)
+const GROSSA_CAMERA_EYE_LAND := Vector3(0.00, 1.01, -0.86) # loop10 fecha paisagem, perna cortada
 
 ## N2 — olhar para trás (V15): o giro de ~180° é impossível por torção,
 ## então o botão "Olhar" muda a visão para um close frontal do rosto nas
@@ -1997,7 +1997,7 @@ func _blow_compress_piece(fr: Dictionary, canal_depth: float) -> void:
 	var axis: Vector3 = fr["axis"]
 	var origin: Vector3 = fr["origin"]
 	var deep := clampf(canal_depth / 0.126, 0.0, 1.0)
-	var seal_amt := lerpf(0.055, 0.085, deep) # rasa glande no selo, funda haste
+	var seal_amt := lerpf(0.090, 0.130, deep) # loop10 fisica selo comprime mais # rasa glande no selo, funda haste
 	var max_mm := 0.0
 	for node in _penis.find_children("*", "MeshInstance3D", true, false):
 		var mi := node as MeshInstance3D
@@ -2449,7 +2449,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			if mat_name == "skin.face.003" and r < seal_r + 0.055 \
 					and along > -0.07 and along < 0.09 and r > 0.004:
 				var fall := 1.0 - (r - seal_r) / 0.055
-				var bulge := 0.008 * deep_frac - 0.004 * cheek_suction
+				var bulge := 0.016 * deep_frac - 0.004 * cheek_suction
 				disp[vi] = radial / r * bulge * fall * fall + axis * cheek_follow * fall
 			continue
 		var dir := radial / r if r > 0.004 else -upv
@@ -2553,7 +2553,7 @@ func _make_unit_torus() -> ArrayMesh:
 		var ca := cos(a)
 		var sa := sin(a)
 		var tube := 0.084 + 0.070 * pow(maxf(-sa, 0.0), 1.5) \
-			 + 0.135 * maxf(sa, 0.0) - 0.014 * pow(absf(ca), 3.0) # loop9: arco superior cheio cobre massa marrom
+			 + 0.100 * maxf(sa, 0.0) - 0.014 * pow(absf(ca), 3.0) # loop9: arco superior cheio cobre massa marrom
 		var center := Vector3(ca * 0.96, sa * (0.80 if sa > 0.0 else 0.96), 0.0)
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
@@ -2744,7 +2744,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# Anel na superficie da haste: fatores antigos punham o topo
 	# ~28 mm do centro contra raio ~55 mm (anel dentro da secao,
 	# boca lia pontos rosa). Agora sela no diametro local (ref 5e).
-	var ring_r := clampf(shaft_r * 1.13, 0.065, 0.075) \
+	var ring_r := clampf(shaft_r * 1.06, 0.062, 0.072) \
 		* (1.0 - 0.03 * shallow - 0.02 * suction)
 	var cam_dir0 := -axis
 	if _camera != null:
@@ -4977,7 +4977,7 @@ func _frame_camera() -> void:
 				# (revertido); 42 com mira 0,74 mantém folga medida.
 				eye = GROSSA_CAMERA_EYE_LAND
 				look = GROSSA_CAMERA_LOOK_LAND
-				_camera.fov = 42.0
+				_camera.fov = 40.0
 			else:
 				# Retrato (celular): a camera fixa de paisagem virava close
 				# gigante com a cabeca cortada (teste do Lucas no aparelho).
@@ -4995,10 +4995,10 @@ func _frame_camera() -> void:
 				# R13). Sonda fov 50 na mesma mira mediu o corte do cabelo
 				# (~23 px acima do quadro em 0,13->0,09) para dimensionar
 				# o valor unico; 0,095/0,09 deixavam o cabelo cortado.
-				look.y -= 0.065
+				look.y -= 0.095 # loop10 peitos no retrato sem patch
 				var pull := clampf(0.58 / maxf(aspect, 0.2), 1.0, 1.04)
 				eye = look + (GROSSA_CAMERA_EYE - look) * pull
-				_camera.fov = 36.0
+				_camera.fov = 38.0
 	elif _pose.has_method("camera_pos"):
 		# Cum: camera_pos/hips_pos estão em mundo do Blender (Z é a
 		# altura) — converte (x, y, z) Blender -> (x, z, y) Godot.
