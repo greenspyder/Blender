@@ -106,10 +106,10 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 					cols[i] = cc.lerp(Color(0.24, 0.07, 0.08, cc.a), 0.96 * inner)
 				# Sombra de contato sob os dedos na coroa: mao palida
 				# flutuando vira mao pressionando (ref b1/81).
-				var contato := _gauss(ax, 0.165, 0.060) * _gauss(v.y, 0.940, 0.045) \
+				var contato := _gauss(ax, 0.150, 0.050) * _gauss(v.y, 0.925, 0.060) \
 					* clampf((-v.z - 0.06) / 0.08, 0.0, 1.0)
 				if contato > 0.01:
-					var ck := 1.0 - 0.08 * contato
+					var ck := 1.0 - 0.06 * contato
 					var cc2 := cols[i]
 					cols[i] = Color(cc2.r * ck, cc2.g * ck, cc2.b * ck, cc2.a)
 			# Face inferior (z>-0,02) so entra na opening dentro da
@@ -205,12 +205,12 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 					# radial da banda quebra o plano em gradiente redondo.
 					# Envelope com fade em z/bordas: corte duro lia
 					# diagonal reta no zoom (loop a14f316).
-					var lw := _gauss(ax, 0.105, 0.22) * _gauss(v.y, 0.88, 0.22) \
-						* (1.0 - smoothstep(-0.04, 0.10, v.z)) \
+					var lw := _gauss(ax, 0.105, 0.26) * _gauss(v.y, 0.88, 0.26) \
+						* (1.0 - smoothstep(-0.02, 0.12, v.z)) \
 						* (1.0 - smoothstep(0.19, 0.24, ax)) \
-						* smoothstep(0.74, 0.82, v.y) * (1.0 - smoothstep(0.92, 0.98, v.y))
-					nn.x += sx * 0.18 * ((ax - 0.105) / 0.095) * lw
-					nn.y += 0.18 * ((v.y - 0.935) / 0.105) * lw
+						* smoothstep(0.74, 0.82, v.y) * (1.0 - smoothstep(0.90, 1.00, v.y))
+					nn.x += sx * 0.26 * ((ax - 0.105) / 0.095) * lw
+					nn.y += 0.26 * ((v.y - 0.935) / 0.105) * lw
 					nn.z -= 0.08 * lw
 				nn.z -= (0.30 + 0.35 * extra) * coroa * dose * soft
 				nn.y -= (0.45 + 0.40 * extra) * dobra * dose * soft
@@ -259,12 +259,12 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 						var nn := bn[i]
 						nn.x += sx * 0.62 * _gauss(ax, 0.038, 0.024) * yband * dose
 						if lower_face:
-							var lw := _gauss(ax, 0.105, 0.22) * _gauss(v.y, 0.88, 0.22) \
-								* (1.0 - smoothstep(-0.04, 0.10, v.z)) \
+							var lw := _gauss(ax, 0.105, 0.26) * _gauss(v.y, 0.88, 0.26) \
+								* (1.0 - smoothstep(-0.02, 0.12, v.z)) \
 								* (1.0 - smoothstep(0.19, 0.24, ax)) \
-								* smoothstep(0.74, 0.82, v.y) * (1.0 - smoothstep(0.92, 0.98, v.y))
-							nn.x += sx * 0.18 * ((ax - 0.105) / 0.095) * lw
-							nn.y += 0.18 * ((v.y - 0.935) / 0.105) * lw
+								* smoothstep(0.74, 0.82, v.y) * (1.0 - smoothstep(0.90, 1.00, v.y))
+							nn.x += sx * 0.26 * ((ax - 0.105) / 0.095) * lw
+							nn.y += 0.26 * ((v.y - 0.935) / 0.105) * lw
 							nn.z -= 0.08 * lw
 						bn[i] = nn.normalized()
 					ba[Mesh.ARRAY_NORMAL] = bn
