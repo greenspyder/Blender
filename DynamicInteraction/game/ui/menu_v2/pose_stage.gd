@@ -2259,6 +2259,31 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 	var upv: Vector3 = fr["up"]
 	var lip_c: Vector3 = fr["lip_c"]
 	var cl := _blow_centerline(piece, fr)
+	# R6 selo na borda externa (funda): na fase funda o plato da coroa
+	# (raio ~68 mm medido) atravessa a pele do labio dos DOIS lados da
+	# banda — dentro (along +9..+36) e fora (along -9..-28, onde a
+	# coroa avanca alem do plano da boca): os verts alem da banda nao
+	# sao pinados e a coroa cruza 12-14 tris (pior 5,3-6,6 mm, R1 §7;
+	# localizado in-game na R6: al -14..-3, rad 7-42, peca 64-70).
+	# Ate o fim do plato a banda do labio estende dos dois lados e o
+	# selo usa o envelope local da coroa (raio da peca na profundidade
+	# de chegada do vertice — a rota deep_r da R1 §11). Gate pela
+	# profundidade: rasa/meio (t00/t25, 18/41 cruzamentos) ficam
+	# byte-identicos; so a funda ativa. Banda ±14 mm simetrica da R1
+	# era SEM gate e mediu 42/27 — pior em todas as fases.
+	var deep_gate := smoothstep(0.050, 0.058, float(_canal_state.get("depth", 0.0)))
+	var corona_env := 0.0
+	if mat_name == "skin.lips" and deep_gate > 0.0:
+		var env_r: Array = []
+		for pp in piece:
+			var apl: float = (pp - origin).dot(axis)
+			if apl > -0.006 and apl < 0.042:
+				var rp: Vector3 = pp - origin
+				rp = rp - axis * apl
+				env_r.append(rp.length())
+		if not env_r.is_empty():
+			env_r.sort()
+			corona_env = float(env_r[int(float(env_r.size() - 1) * 0.98)])
 	var n := src.size()
 	var worlds := PackedVector3Array()
 	worlds.resize(n)
@@ -2279,8 +2304,8 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		# +/-9 mm (medido: +/-14 mm piorava o selo em todas as fases,
 		# 42/27 contra 18-20/14 cruzamentos; +/-6 mm deixava a borda
 		# externa cruzar na rasa, 48/46).
-		var along_min := -0.009 if mat_name == "skin.lips" else (-0.02 if mat_name == "tongue" else -0.05)
-		var along_max := 0.009 if mat_name == "skin.lips" else (0.06 if mat_name == "tongue" else 0.10)
+		var along_min := (-0.009 - 0.030 * deep_gate) if mat_name == "skin.lips" else (-0.02 if mat_name == "tongue" else -0.05)
+		var along_max := (0.009 + 0.029 * deep_gate) if mat_name == "skin.lips" else (0.06 if mat_name == "tongue" else 0.10)
 		if along < along_min or along > along_max:
 			continue
 		active[vi] = 1
@@ -2301,6 +2326,11 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		var deep_frac := clampf(float(_canal_state.get("depth", 0.0)) / 0.060, 0.0, 1.0)
 		var seal_off := 0.0015 if mat_name == "skin.lips" else (0.0040 if mat_name == "tongue" else 0.010 + 0.003 * deep_frac)
 		var seal_r := goal_r + seal_off
+		# R6: na funda o selo do labio nao fica abaixo do envelope da
+		# coroa (o plato ~68 mm atravessava a pele interna pinada a
+		# ~60 mm — pior 5,3-6,6 mm medido na R1).
+		if mat_name == "skin.lips" and corona_env > 0.0:
+			seal_r = maxf(seal_r, corona_env + 0.0015)
 		if r >= seal_r:
 			# Bochecha cheia da referencia: massa ao redor da haste
 			# empurrada p/ fora com queda suave (nao so o tubo da
