@@ -19,9 +19,12 @@ extends RefCounted
 ## (0 = base, 1 = ponta): haste ~34 mm de raio de contato, glande
 ## um pouco mais larga perto da ponta. Medido: haste real 22-31 mm
 ## de raio (secao eliptica), margem de contato por cima.
-const RADIUS_TABLE := [[0.0, 0.031], [0.5, 0.032], [0.82, 0.035],
-	[0.95, 0.040], [1.0, 0.038]]
-const MAX_DISP := 0.045
+# Lucas 2026-12-17 (raio-X): a tabela antiga (31-40 mm) ficava
+# DENTRO da peca (haste r~50 mm posada) — a parede nao esticava
+# ao diametro dela. Tabela no diametro real + folga fina.
+const RADIUS_TABLE := [[0.0, 0.038], [0.5, 0.044], [0.82, 0.048],
+	[0.95, 0.054], [1.0, 0.050]]
+const MAX_DISP := 0.060
 
 var _mi: MeshInstance3D = null
 var _verts := PackedVector3Array()
@@ -180,7 +183,9 @@ func update(skeleton: Skeleton3D, piece_pts: Array, strength: float) -> void:
 			var tip: Vector3 = piece_pts[piece_pts.size() - 1]
 			var prev: Vector3 = piece_pts[piece_pts.size() - 2]
 			var axis := (tip - prev).normalized()
-			var cen := tip - axis * 0.016
+			# Lucas 2026-12-17: canal mais comprido — a cupula nasce
+			# alem da ponta (era 16 mm atras, encurtando a parede).
+			var cen := tip + axis * 0.018
 			for vi in pos.size():
 				var along := (pos[vi] - tip).dot(axis)
 				if along <= 0.0:
@@ -189,8 +194,8 @@ func update(skeleton: Skeleton3D, piece_pts: Array, strength: float) -> void:
 				var r := rel.length()
 				if r < 1e-6:
 					continue
-				var alvo := cen + rel / r * 0.028
-				var k := clampf(along / 0.015, 0.0, 1.0) * strength
+				var alvo := cen + rel / r * 0.040
+				var k := clampf(along / 0.030, 0.0, 1.0) * strength
 				pos[vi] = pos[vi].lerp(alvo, k)
 			pos = _smooth(pos, 6, 0.4)
 	_rebuild(pos)

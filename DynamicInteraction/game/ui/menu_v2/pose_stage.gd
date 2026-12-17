@@ -554,20 +554,25 @@ func _blow_pin_ring() -> void:
 					# ao longo do eixo: o anel de entrada no plano da boca
 					# lia balao magenta no palco e a cauda autorada (240 mm)
 					# virava aba pontuda atras do pescoco no perfil.
-					if s_rest <= 0.085:
-						var cl := _blow_cl_at(canal_cl, s_rest * 0.85 - 0.002)
+					# Lucas 2026-12-17 (raio-X): a parede nao esticava
+					# ao tamanho da peca nem tinha comprimento — tubo
+					# comprimido (0,85x ate 85 mm, cauda 0,14x) acabava
+					# aos 88 mm com a ponta a 142 mm. Agora acompanha a
+					# profundidade real e segue alem da ponta afinando.
+					if s_rest <= 0.140:
+						var cl := _blow_cl_at(canal_cl, s_rest * 0.98 - 0.002)
 						center = cl["center"]
 						tube_r = clampf(float(cl["radius"]), 0.020, 0.062) + widen
 						# Boca do tubo nasce selando atras do labio, nao
 						# circulo cheio na frente do rosto.
-						tube_r *= 0.40 + 0.60 * smoothstep(0.0, 0.070, s_rest)
+						tube_r *= 0.55 + 0.45 * smoothstep(0.0, 0.050, s_rest)
 					else:
-						var cl85 := _blow_cl_at(canal_cl, 0.070)
-						var d := s_rest - 0.085
-						center = (cl85["center"] as Vector3) + axis * (d * 0.14) \
-							- upv * ((_garganta_drop(s_rest) - _garganta_drop(0.085)) * 1.15)
+						var cl85 := _blow_cl_at(canal_cl, 0.135)
+						var d := s_rest - 0.140
+						center = (cl85["center"] as Vector3) + axis * (d * 0.35) \
+							- upv * ((_garganta_drop(s_rest) - _garganta_drop(0.140)) * 1.15)
 						tube_r = lerpf(maxf(float(cl85["radius"]), 0.020) + widen,
-							0.004, clampf(d / 0.070, 0.0, 1.0))
+							0.010, clampf(d / 0.100, 0.0, 1.0))
 					# Angulo do anel preservado do tubo original: radial
 					# em relacao ao centro autorado na mesma profundidade.
 					# Angulo do anel no repouso do tubo (topologia
@@ -585,8 +590,12 @@ func _blow_pin_ring() -> void:
 					# subir ao olho no raio-X (raio da haste grossa +
 					# folga punha o topo do anel na altura do olho);
 					# fundo mantem volume acompanhando a peca.
-					var ry := tube_r * (0.26 if dy > 0.0 else 0.30)
-					var goal_c := center + side * dx * tube_r * 0.50 + upv * dy * ry
+					# Oval largo que estica ao diametro da peca (era
+					# x0,50/y0,26-0,30: parede a 14-19 mm da linha
+					# central contra haste r~50 mm, dentro da peca).
+					# Topo segue mais achatado p/ nao subir ao olho.
+					var ry := tube_r * (0.62 if dy > 0.0 else 0.72)
+					var goal_c := center + side * dx * tube_r * 0.92 + upv * dy * ry
 					outv[vi] = head_xf.affine_inverse() * goal_c
 					var kc: int = 0
 					while kc < per:
