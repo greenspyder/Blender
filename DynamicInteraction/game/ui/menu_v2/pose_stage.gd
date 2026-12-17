@@ -2617,10 +2617,10 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		cam_dir0 = (_camera.global_position - origin).normalized()
 	var cam_radial0 := cam_dir0 - axis * cam_dir0.dot(axis)
 	cam_radial0 = cam_radial0.normalized() if cam_radial0.length() > 0.2 else side
-	var ring_basis := Basis(side * ring_r * 0.94, upv * ring_r * 0.84, # caminho 0,94/0,70-0,80: fatores levam o labio a superficie
+	var ring_basis := Basis(side * ring_r * 0.94, upv * ring_r * lerpf(0.84, 0.97, shallow), # caminho 0,94/0,70-0,80: fatores levam o labio a superficie
 		axis * ring_r * lerpf(0.98, 1.22, shallow)) # volume axial: labio envolve, nao arruela
 	var ring_c: Vector3 = origin.lerp(fr["lip_c"], 0.85 + 0.08 * suction) # camada 2: centro mais junto da boca; succao acompanha a retirada
-	var ring_proj := lerpf(-0.007, -0.014, shallow) - 0.004 * suction # + dentro, - frente; projecao menor na rasa, sobe no pico de sucção (ref d9988248)
+	var ring_proj := lerpf(-0.007, -0.020, shallow) - 0.004 * suction # + dentro, - frente; projecao menor na rasa, sobe no pico de sucção (ref d9988248)
 	_lip_ring.global_transform = Transform3D(ring_basis, ring_c + axis * ring_proj - upv * 0.012) # centro assimetrico: arco superior fora da glande, inferior sem pendurar
 	# Lingua sob a haste: na fase rasa (profundidade baixa) avanca p/
 	# fora do anel e cresce; no pico recolhe sob a haste (ref d9988248).
