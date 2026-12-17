@@ -209,9 +209,9 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 						* (1.0 - smoothstep(-0.04, 0.10, v.z)) \
 						* (1.0 - smoothstep(0.19, 0.24, ax)) \
 						* smoothstep(0.74, 0.82, v.y) * (1.0 - smoothstep(0.92, 0.98, v.y))
-					nn.x += sx * 0.35 * ((ax - 0.105) / 0.095) * lw
-					nn.y += 0.35 * ((v.y - 0.935) / 0.105) * lw
-					nn.z -= 0.15 * lw
+					nn.x += sx * 0.22 * ((ax - 0.105) / 0.095) * lw
+					nn.y += 0.22 * ((v.y - 0.935) / 0.105) * lw
+					nn.z -= 0.08 * lw
 				nn.z -= (0.30 + 0.35 * extra) * coroa * dose * soft
 				nn.y -= (0.45 + 0.40 * extra) * dobra * dose * soft
 				nn.y += 0.18 * _gauss(ax, 0.10, 0.06) * _gauss(v.y, 1.05, 0.06) * dose
@@ -263,9 +263,9 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 								* (1.0 - smoothstep(-0.04, 0.10, v.z)) \
 								* (1.0 - smoothstep(0.19, 0.24, ax)) \
 								* smoothstep(0.74, 0.82, v.y) * (1.0 - smoothstep(0.92, 0.98, v.y))
-							nn.x += sx * 0.35 * ((ax - 0.105) / 0.095) * lw
-							nn.y += 0.35 * ((v.y - 0.935) / 0.105) * lw
-							nn.z -= 0.15 * lw
+							nn.x += sx * 0.22 * ((ax - 0.105) / 0.095) * lw
+							nn.y += 0.22 * ((v.y - 0.935) / 0.105) * lw
+							nn.z -= 0.08 * lw
 						bn[i] = nn.normalized()
 					ba[Mesh.ARRAY_NORMAL] = bn
 		new_mesh.add_surface_from_arrays(mesh.surface_get_primitive_type(s), arrays, blend_arrays)
