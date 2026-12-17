@@ -74,9 +74,11 @@ func sample(t: float) -> Dictionary:
 	for bone_name in OPEN_PULL.keys():
 		out[bone_name] = {"rot": OPEN_PULL[bone_name] * a, "pos": Vector3.ZERO}
 	# Perfil (Lucas 2026-12-17): massa menos ovo vertical e coxa
-	# menos fina. Escala local dos ossos, sem tocar morph/patch/canal.
+	# menos fina. Escala local dos ossos. DEF-ass 0,64 encolhia o
+	# patch (peso ass) p/ fora do sulco: vagina saiu do lugar;
+	# 0,76 mantem lados redondos e o patch no lugar (folha lida).
 	for sfx in [".L", ".R"]:
-		out["DEF-ass" + sfx] = {"rot": Vector3.ZERO, "pos": Vector3.ZERO, "scale": Vector3(0.64, 0.85, 0.64)}
+		out["DEF-ass" + sfx] = {"rot": Vector3.ZERO, "pos": Vector3.ZERO, "scale": Vector3(0.76, 0.90, 0.76)}
 		out["DEF-thigh" + sfx] = {"rot": Vector3(0.0, 0.0, -0.09 if sfx == ".L" else 0.09), "pos": Vector3.ZERO, "scale": Vector3(0.92, 1.0, 0.92)}
 	for bn in ["DEF-spine.001", "DEF-spine.002"]:
 		out[bn] = {"rot": Vector3.ZERO, "pos": Vector3.ZERO, "scale": Vector3(1.02, 1.0, 1.02)}
