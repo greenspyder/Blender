@@ -95,6 +95,15 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 			# sqrt(1-r2) da domo de verdade, nao gaussiana larga/slab.
 			var er2 := pow((ax - 0.105) / 0.095, 2.0) + pow((v.y - 0.935) / 0.105, 2.0)
 			var esfera_prof := sqrt(maxf(0.0, 1.0 - er2)) if er2 < 1.0 else 0.0
+			if pose_id == "opening" and has_col and String(mi.name).contains("body_011"):
+				# Isolamento: a "chama palida" e pele atras do buraco
+				# central do patch (fora do envelope post). Sombra
+				# interior estreita so na opening, sem tocar canal.
+				var inner := _gauss(v.x, 0.0, 0.006) \
+					* smoothstep(0.795, 0.825, v.y) * (1.0 - smoothstep(0.865, 0.895, v.y))
+				if inner > 0.01:
+					var cc := cols[i]
+					cols[i] = cc.lerp(Color(0.24, 0.07, 0.08, cc.a), 0.96 * inner)
 			# Face inferior (z>-0,02) so entra na opening dentro da
 			# esfera: era o plano reto sob as bandas, fora do campo.
 			if v.z > -0.02 and not (extra > 0.0 and esfera_prof > 0.05 and v.z < 0.06):
@@ -172,9 +181,13 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 			# dobra p/ baixo. E o conserto principal do sulco lavado.
 			if i < norms.size():
 				var nn := norms[i]
-				nn.x += sx * (0.62 + 0.85 * extra) * _gauss(ax, 0.045, 0.038) * yband * dose
-				nn.z -= (0.30 + 0.35 * extra) * coroa * dose
-				nn.y -= (0.45 + 0.40 * extra) * dobra * dose
+				# opening: gradiente estreito no sulco; coroa/dobra
+				# suaves p/ nao ler plano triangular largo no palco 3/4
+				var wall_s := 0.024 if pose_id == "opening" else 0.038
+				var soft := 0.45 if pose_id == "opening" else 1.0
+				nn.x += sx * (0.62 + 0.85 * extra) * _gauss(ax, 0.038, wall_s) * yband * dose
+				nn.z -= (0.30 + 0.35 * extra) * coroa * dose * soft
+				nn.y -= (0.45 + 0.40 * extra) * dobra * dose * soft
 				nn.y += 0.18 * _gauss(ax, 0.10, 0.06) * _gauss(v.y, 1.05, 0.06) * dose
 				if extra > 0.0:
 					# Normais esfericas por banda: radial do centro
@@ -186,12 +199,17 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 			# AO da fenda (fundo do sulco + dobra), nao da pele
 			if has_col:
 				var ao_k := 0.30 + 0.18 * extra
+				var ao_s := 0.024
+				var dobra_k := 0.18 + 0.02 * extra
 				if pose_id == "opening":
-					ao_k = 0.46 # sulco continuo suave, sem fenda
-				var ao := 1.0 - ao_k * _gauss(v.x, 0.0, 0.024) * sulco_y * dose \
-					- (0.18 + 0.02 * extra) * dobra * dose
+					ao_k = 0.55 # sulco continuo estreito, sem sombra larga
+					ao_s = 0.013
+					dobra_k = 0.06
+				var ao := 1.0 - ao_k * _gauss(v.x, 0.0, ao_s) * sulco_y * dose \
+					- dobra_k * dobra * dose
 				var c := cols[i]
-				cols[i] = Color(c.r * ao, c.g * ao, c.b * ao, c.a)
+				c = Color(c.r * ao, c.g * ao, c.b * ao, c.a)
+				cols[i] = c
 		arrays[Mesh.ARRAY_VERTEX] = verts
 		arrays[Mesh.ARRAY_NORMAL] = norms
 		if has_col:
@@ -211,7 +229,7 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 						var sx := signf(v.x) if ax > 0.001 else 0.0
 						var yband := smoothstep(0.80, 0.90, v.y) * (1.0 - smoothstep(1.08, 1.16, v.y))
 						var nn := bn[i]
-						nn.x += sx * 0.62 * _gauss(ax, 0.045, 0.038) * yband * dose
+						nn.x += sx * 0.62 * _gauss(ax, 0.038, 0.024) * yband * dose
 						bn[i] = nn.normalized()
 					ba[Mesh.ARRAY_NORMAL] = bn
 		new_mesh.add_surface_from_arrays(mesh.surface_get_primitive_type(s), arrays, blend_arrays)
