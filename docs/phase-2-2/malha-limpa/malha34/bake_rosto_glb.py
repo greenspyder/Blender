@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""malha55: franja borda sobe gaps M-bangs olho visivel, blush largo macio, mecha longa split, bico palido. malha54: topo franja chato/baixa (layer compensa), camera retrato peitos inteiros, olho maior, blush macio, mecha fina, bico. malha53: franja borda sobe olho visivel (M-bangs gaps), olho maior, mecha fina/curta, blush rosa. malha52: franja folha mais baixa (layer compensa), mecha cheia gaps fechados/orelha, olho/blush/bico, tronco/espinho. malha51: franja 5 clumps baixa sem pente, mecha cheia/orelha, olho/blush/bico, tronco/espinho. malha50: topo franja liso (TOP_SMOOTH), olho chato, blush largo, mecha larga. malha49: franja 6 clumps baixa, mecha split afunilando, olho/blush largos, bico/areola fonte. malha48: areola/bico gradiente COLOR_0 na fonte + topo franja chato. malha47: topo franja chato+layer alta, blush largo macio, olho largo. malha45: franja clumps em camadas (NOTCH+LAYER) + mecha afunilando; malha44 (base malha43): blush macio + olho largo + mecha afunilando na malha; franja baixa abriu escalpo (rejeitada). malha43: olho maior + mecha; cap rejeitado. Env CAP experimental default off; LOCK_SPLIT malha49 default on.
+"""malha57: blush X2.6/A0.20/POW0.7 (disco fora da bochecha menor na base, blow segue largo). malha55: franja borda sobe gaps M-bangs olho visivel, blush largo macio, mecha longa split, bico palido. malha54: topo franja chato/baixa (layer compensa), camera retrato peitos inteiros, olho maior, blush macio, mecha fina, bico. malha53: franja borda sobe olho visivel (M-bangs gaps), olho maior, mecha fina/curta, blush rosa. malha52: franja folha mais baixa (layer compensa), mecha cheia gaps fechados/orelha, olho/blush/bico, tronco/espinho. malha51: franja 5 clumps baixa sem pente, mecha cheia/orelha, olho/blush/bico, tronco/espinho. malha50: topo franja liso (TOP_SMOOTH), olho chato, blush largo, mecha larga. malha49: franja 6 clumps baixa, mecha split afunilando, olho/blush largos, bico/areola fonte. malha48: areola/bico gradiente COLOR_0 na fonte + topo franja chato. malha47: topo franja chato+layer alta, blush largo macio, olho largo. malha45: franja clumps em camadas (NOTCH+LAYER) + mecha afunilando; malha44 (base malha43): blush macio + olho largo + mecha afunilando na malha; franja baixa abriu escalpo (rejeitada). malha43: olho maior + mecha; cap rejeitado. Env CAP experimental default off; LOCK_SPLIT malha49 default on.
 malha42: blush largo/mecha orelha/olho semicerrado.
 malha41: tronco/franja/olho/labio forma.
 malha40 (base malha34/35/36/39): passa remendo do rosto p/ malha GLB + estreita mandibula/bochecha.
@@ -185,11 +185,11 @@ for node in patch['nodes']:
         if E('EYE_CURVE',0.022): # malha41 olho menos planar, bulge z no centro
             rr=np.linalg.norm((rest-c)[:,:2],axis=1); rest[:,2]+=E('EYE_CURVE',0.022)*np.clip(1-(rr/0.030)**2,0,1)
     if node['name'].startswith('Blush'):
-        c = rest.mean(0); rest[:,0]=c[0]+(rest[:,0]-c[0])*E('BLUSH_X',3.2); rest[:,1]=c[1]+(rest[:,1]-c[1])*E('BLUSH_Y',1.15)
+        c = rest.mean(0); rest[:,0]=c[0]+(rest[:,0]-c[0])*E('BLUSH_X',2.6); rest[:,1]=c[1]+(rest[:,1]-c[1])*E('BLUSH_Y',1.15)
         # achata a esfera contra a bochecha: disco macio na superficie
         rest[:,2] = 0.168 + (rest[:,2]-c[2])*0.15
         r = np.linalg.norm(rest[:,:2]-c[:2], axis=1)
-        alpha = np.power(np.clip(1.0-r/max(r.max(),1e-6),0,1), E('BLUSH_POW',0.5))*E('BLUSH_A',0.18)
+        alpha = np.power(np.clip(1.0-r/max(r.max(),1e-6),0,1), E('BLUSH_POW',0.7))*E('BLUSH_A',0.20)
         colors = np.column_stack([np.ones(len(rest)),np.ones(len(rest)),np.ones(len(rest)),alpha])
         mat = material('rosto.blush', [0.99,0.50,0.51,1.0], blend=True)
         g['meshes'][HEAD]['primitives'].append(prim(rest, node['idx'], mat, colors))

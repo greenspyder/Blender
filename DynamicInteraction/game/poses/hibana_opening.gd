@@ -381,11 +381,11 @@ func base_pose() -> Dictionary:
 		if OFF_QUATS.has(bone_name):
 			ch["rot"] = ch["rot"] * OFF_QUATS[bone_name]
 		if bone_name.begins_with("DEF-f_"):
-			var curl := 0.25
+			var curl := 0.10
 			if bone_name.contains(".02."):
-				curl = 0.35
+				curl = 0.16
 			elif bone_name.contains(".03."):
-				curl = 0.25
+				curl = 0.08
 			ch["rot"] = ch["rot"] * Quaternion.from_euler(Vector3(curl, 0.0, 0.0))
 		out[bone_name] = ch
 	return out

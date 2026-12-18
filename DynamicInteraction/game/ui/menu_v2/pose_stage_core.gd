@@ -3176,8 +3176,8 @@ func _update_patch_lineart() -> void:
 		_patch_lineart = Node3D.new(); _patch_lineart.name = "PatchLineartEntrada"; add_child(_patch_lineart)
 		var skin := Color(0.96, 0.79, 0.68) # labio externo: pele levemente rosada
 		var rose := Color(0.90, 0.58, 0.54) # labio interno
-		var deep := Color(0.74, 0.47, 0.47) # interior recuado
-		var line := Color(0.62, 0.42, 0.40) # lineart marrom-rosado da ref
+		var deep := Color(0.82, 0.58, 0.56) # interior recuado
+		var line := Color(0.72, 0.52, 0.48) # lineart marrom-rosado da ref
 		# Interior recuado atras dos labios (profundidade da entrada).
 		_patch_interior = _patch_teardrop(0.0080, 0.022, deep)
 		_patch_interior.position = Vector3(0, -0.002, 0.010)
@@ -3201,7 +3201,7 @@ func _update_patch_lineart() -> void:
 			# Lineart: arco quebrado na borda externa do labio.
 			var a_from := -1.15 if sx > 0.0 else PI - 1.95
 			var a_to := 1.95 if sx > 0.0 else PI + 1.15
-			var arc := _patch_arc(sx * 0.0015, 0, 0.0155, 0.0325, a_from, a_to, 0.0010, -0.0035, line)
+			var arc := _patch_arc(sx * 0.0015, 0, 0.0155, 0.0325, a_from, a_to, 0.0007, -0.0035, line)
 			_patch_lineart.add_child(arc)
 			_patch_lips.append([arc, 0.0, sx])
 		# Fenda central (lineart fina, alarga abrindo).
@@ -3222,7 +3222,7 @@ func _update_patch_lineart() -> void:
 		_patch_lineart.add_child(anus_in)
 		var anus_rose := _patch_arc(0, anus_y - 0.0008, 0.0078, 0.0064, PI + 0.35, TAU - 0.35, 0.0032, -0.002, Color(0.88, 0.52, 0.50))
 		_patch_lineart.add_child(anus_rose)
-		var anus_ring := _patch_arc(0, anus_y, 0.0098, 0.0084, 0.0, TAU, 0.0014, -0.0025, Color(0.58, 0.36, 0.34))
+		var anus_ring := _patch_arc(0, anus_y, 0.0090, 0.0078, 0.0, TAU, 0.0010, -0.0025, Color(0.70, 0.50, 0.46))
 		_patch_lineart.add_child(anus_ring)
 	_patch_lineart.visible = (not _clothes_on) or _pose_id == "opening"
 	if not _patch_lineart.visible:
@@ -4492,8 +4492,14 @@ func _override_skin_hair_albedo() -> void:
 				scale = SKIN_ALBEDO_SCALE
 				textured = true
 				n_skin += 1
-			elif nm == "skin.patch.interior" and _pose_id == "opening":
+			elif nm == "skin.patch.interior" and _pose_id in ["base", "opening"]:
 				scale = Vector3(1.95, 1.80, 1.84) # interior rosa, nao vermelho saturado (ref 81)
+			elif nm == "canal.vaginal" and _pose_id == "base":
+				var dup_canal := mat.duplicate() as StandardMaterial3D
+				dup_canal.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+				dup_canal.albedo_color = Color(0, 0, 0, 0)
+				mi.set_surface_override_material(s, dup_canal)
+				continue
 			elif nm == "canal.vaginal" and _pose_id == "opening":
 				scale = Vector3(1.02, 0.90, 0.94) # interior rosa claro (ref 81), nao blob violeta
 			elif nm == "patch.mesh.anatomica" and _pose_id in ["base", "opening"]:
@@ -4517,6 +4523,8 @@ func _override_skin_hair_albedo() -> void:
 				mi.set_surface_override_material(s, dup_choker)
 				mi.visible = false # loop3d: fragmentos fora; choker continuo desenhado
 				continue
+			elif nm == "skin.navel.tint":
+				scale = Vector3(1.35, 1.15, 1.10)
 			elif nm == "skin.nipple.005":
 				# V-VAL-26 aparência: ver NIPPLE_ALBEDO_SCALE.
 				scale = NIPPLE_ALBEDO_SCALE
