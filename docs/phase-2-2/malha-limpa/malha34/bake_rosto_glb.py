@@ -179,17 +179,17 @@ for node in patch['nodes']:
         rest[:,0] -= rest[:,0].mean()
     rest = narrow(rest)
     if node['name'].startswith(('face_eye','face_lash','face_low','face_lid','face_limbal','face_iris','face_pupil','face_glint')):
-        c = rest.mean(0); rest = c + (rest-c)*np.array([E('EYE_X',1.32),E('EYE_Y',1.12),1.0])
+        c = rest.mean(0); rest = c + (rest-c)*np.array([E('EYE_X',1.32),E('EYE_Y',1.18),1.0])
         if 'iris' in node['name'] or 'pupil' in node['name'] or 'limbal' in node['name']:
-            rest = c + (rest-c)*E('IRIS_S',1.05)
+            rest = c + (rest-c)*E('IRIS_S',1.12)
         if E('EYE_CURVE',0.008): # malha41 olho menos planar, bulge z no centro
             rr=np.linalg.norm((rest-c)[:,:2],axis=1); rest[:,2]+=E('EYE_CURVE',0.008)*np.clip(1-(rr/0.030)**2,0,1)
     if node['name'].startswith('Blush'):
-        c = rest.mean(0); rest[:,0]=c[0]+(rest[:,0]-c[0])*E('BLUSH_X',1.14); rest[:,1]=c[1]+(rest[:,1]-c[1])*E('BLUSH_Y',1.08)
+        c = rest.mean(0); rest[:,0]=c[0]+(rest[:,0]-c[0])*E('BLUSH_X',1.32); rest[:,1]=c[1]+(rest[:,1]-c[1])*E('BLUSH_Y',1.22)
         # achata a esfera contra a bochecha: disco macio na superficie
         rest[:,2] = 0.168 + (rest[:,2]-c[2])*0.15
         r = np.linalg.norm(rest[:,:2]-c[:2], axis=1)
-        alpha = np.power(np.clip(1.0-r/max(r.max(),1e-6),0,1), E('BLUSH_POW',2.2))*E('BLUSH_A',0.52)
+        alpha = np.power(np.clip(1.0-r/max(r.max(),1e-6),0,1), E('BLUSH_POW',1.5))*E('BLUSH_A',0.46)
         colors = np.column_stack([np.ones(len(rest)),np.ones(len(rest)),np.ones(len(rest)),alpha])
         mat = material('rosto.blush', [0.99,0.50,0.51,1.0], blend=True)
         g['meshes'][HEAD]['primitives'].append(prim(rest, node['idx'], mat, colors))
@@ -223,8 +223,8 @@ for row in range(rows):
         x = u*fw*(1-0.04*t)
         tip = (0.5+0.5*math.sin(u*11+1.3))*(0.45+0.55*(0.5+0.5*math.sin(u*4-0.7)))
         clump_c=(u+1)/2*E('CLUMPS',7)
-        notch=E('NOTCH',0.010)*(0.5+0.5*math.cos(2*math.pi*clump_c))**E('NOTCH_POW',1.5)
-        bottom = 1.682-E('FRINGE_DROP',0.0)-0.010*au**3-0.013*corner**2-0.007*(1-au*au)-E('TIP',0.017)*tip**1.6+notch*(1-0.35*corner)
+        notch=E('NOTCH',0.014)*(0.5+0.5*math.cos(2*math.pi*clump_c))**E('NOTCH_POW',1.5)
+        bottom = 1.682-E('FRINGE_DROP',0.0)-0.010*au**3-0.013*corner**2-0.007*(1-au*au)-E('TIP',0.026)*tip**1.6+notch*(1-0.35*corner)
         y = bottom+(E('FRINGE_H',0.145)-0.034*au*au)*t-E('FRINGE_FLAT',0.010)*t*t*(1-au*au) # malha41 domo mais chato
         clump = 0.5+0.5*math.sin(u*5.0+0.9+1.4*t)
         z = 0.184-0.038*au*au-0.034*corner*(1-t)-0.048*t*t+0.003*math.sin(t*math.pi)+E('FRINGE_Z',0.0045)*math.sin(u*math.pi*7+0.8)*(1-t)+E('CLUMP_Z',0.005)*(clump**2-0.35)*math.sin(t*math.pi)
@@ -253,8 +253,8 @@ if E('LAYER',1):  # malha45 hair cards em camadas: folha tras mais escura,
             x = u*fw*E('LAYER_W',1.03)*(1-0.04*t)
             tip = (0.5+0.5*math.sin(u*11+1.3+2.2))*(0.45+0.55*(0.5+0.5*math.sin(u*4-0.7+1.1)))
             clump_c=(u+1)/2*E('CLUMPS',7)+0.5
-            notch=E('NOTCH',0.010)*(0.5+0.5*math.cos(2*math.pi*clump_c))**E('NOTCH_POW',1.5)
-            bottom = 1.682-E('LAYER_DROP',0.010)-0.010*au**3-0.013*corner**2-0.007*(1-au*au)-E('TIP',0.017)*tip**1.6+notch*(1-0.35*corner)
+            notch=E('NOTCH',0.014)*(0.5+0.5*math.cos(2*math.pi*clump_c))**E('NOTCH_POW',1.5)
+            bottom = 1.682-E('LAYER_DROP',0.016)-0.010*au**3-0.013*corner**2-0.007*(1-au*au)-E('TIP',0.026)*tip**1.6+notch*(1-0.35*corner)
             y = bottom+(E('FRINGE_H',0.145)-0.034*au*au)*t-E('FRINGE_FLAT',0.010)*t*t*(1-au*au)
             z = 0.184-E('LAYER_Z',0.005)-0.038*au*au-0.034*corner*(1-t)-0.048*t*t+0.003*math.sin(t*math.pi)
             lv2.append([x,y,z])
@@ -292,12 +292,12 @@ for sx in (-1.0,1.0):
         cy = 1.765-E('LOCK_LEN',0.185)*len_mul*lt
         cx = sx*(E('LOCK_CX',0.114)*(1-A*0.6)-0.004*lt)
         cz = ((E('LOCK_CZ',0.068)) if sx>0 else 0.060)+dz_off-0.012*lt+0.008*math.sin(lt*math.pi)
-        halfw = E('LOCK_HALFW',0.038)*hw_mul*(1-E('LOCK_TAPER',0.88)*lt*lt)*(1-0.55*smoothstep(0.68,1.0,lt)**2)
+        halfw = E('LOCK_HALFW',0.034)*hw_mul*(1-E('LOCK_TAPER',0.92)*lt*lt)*(1-0.55*smoothstep(0.68,1.0,lt)**2)
         for lk in range(lcols):
             u = -1+2*lk/(lcols-1)
             lv.append([cx+0.010*(1-u*u), cy+0.008*u-0.014*lt**6*(0.5+0.5*math.sin(u*4.5+0.6)), cz+u*halfw])
             ls = 0.22+1.15*(0.5+0.5*math.sin(u*4.5+lt))
-            la = (1-0.80*smoothstep(0.78,1.0,lt))*(1-E('LOCK_GAP',0.70)*math.exp(-((u-0.18)*5)**2)*(1-0.35*lt))*(1-E('LOCK_GAP2',0.32)*math.exp(-((u+0.42)*6)**2)*smoothstep(0.25,0.75,lt))
+            la = (1-0.80*smoothstep(0.78,1.0,lt))*(1-E('LOCK_GAP',0.85)*math.exp(-((u-0.18)*5)**2)*(1-0.35*lt))*(1-E('LOCK_GAP2',0.50)*math.exp(-((u+0.42)*6)**2)*smoothstep(0.25,0.75,lt))
             lc.append([ls*E('VC_R',1.05), ls*E('VC_G',0.95), ls*E('VC_B',1.0), la*E('LOCK_A',1.0)])
     for lrow in range(lrows-1):
         for lk in range(lcols-1):

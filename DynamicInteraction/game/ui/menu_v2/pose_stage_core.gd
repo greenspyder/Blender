@@ -3327,7 +3327,7 @@ func _build_front_outline() -> void:
 		var pts: Array = []
 		for k in 25:
 			var u := float(k) / 24.0
-			var x: float = sx * (0.012 + 0.064 * u) # malha45: clavicula curta, nao olho fechado
+			var x: float = sx * (0.014 + 0.052 * u) # malha46: clavicula mais curta/suave, nao arranhao
 			# loop3d: saboneteira logo abaixo do pescoco (chest+40 mm);
 			# o arco antigo (y -52, z 172) flutuava sob o peito, invisivel.
 			var y := 0.034 - 0.008 * sin(u * PI * 0.82) + 0.004 * u * u
@@ -3338,10 +3338,10 @@ func _build_front_outline() -> void:
 		var cova_pts: Array = []
 		for pt in pts:
 			cova_pts.append(pt + Vector3(0, -0.0075, -0.0015))
-		var cova := _outline_curve3d(cova_pts, 0.0032, Color(0.93, 0.76, 0.69)) # malha44: cova sutil, nao olho fechado no peito
+		var cova := _outline_curve3d(cova_pts, 0.0026, Color(0.94, 0.79, 0.72)) # malha44: cova sutil, nao olho fechado no peito
 		cova.name = "CovaSaboneteira"; add_child(cova)
 		_front_outline["cova_%d" % int(sx)] = cova
-		var clav := _outline_curve3d(pts, 0.0013, Color(0.66, 0.48, 0.45)) # malha44: clavicula fina da ref
+		var clav := _outline_curve3d(pts, 0.0011, Color(0.72, 0.55, 0.51)) # malha44: clavicula fina da ref
 		clav.name = "OutlineClavicula"; add_child(clav)
 		_front_outline["clav_%d" % int(sx)] = clav
 	# Choker preto continuo da ref d9988248: fita eliptica ao redor

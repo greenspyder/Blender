@@ -103,7 +103,7 @@ const JAW_GLIDE_SPAN_DEG := 26.0
 ## cabeca contra-giram o mesmo total: boca/garganta/mira ficam onde
 ## estavam (selo nao regride), peitos encaram a camera nova do
 ## lado -X. Sinal medido no palco (render variante).
-const TORSO_YAW := 0.24 # malha41 tronco menos diagonal # loop32c tronco mais de frente
+const TORSO_YAW := 0.28 # malha46 tronco mais de frente # malha41 tronco menos diagonal # loop32c tronco mais de frente
 const GROSSA_CAMERA_EYE := Vector3(-0.28, 1.16, -1.14) # lado alto: perna dele sai da diagonal, ela cabeca/peitos/cintura (ref 5e, variantes lidas)
 const GROSSA_CAMERA_LOOK := Vector3(0.36, 0.96, -0.45)
 
