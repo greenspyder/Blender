@@ -1389,6 +1389,7 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 				var strand := 0.86 + 0.14 * (0.5 + 0.5 * sin(u * 26.0 + t * 2.5)) # olhos13: mechas na massa
 				# olhos15: ponta da mecha levemente mais clara na borda
 				strand *= 1.0 + 0.20 * pow(1.0 - t, 3.0) * tip_dip
+				strand *= 1.0 + 0.55 * exp(-pow((t - 0.72) * 4.5, 2.0)) # olhos18: brilho macio do cabelo (ref), sem sulco
 				colors.append(Color(strand, strand, strand * 1.06, 1.0))
 				bones.append_array([head_bind, 0, 0, 0]); weights.append_array([1.0, 0.0, 0.0, 0.0])
 		for row in rows - 1:
@@ -1414,7 +1415,7 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 				var lt := float(lrow) / float(lrows - 1)
 				# olhos11: mecha mais larga/alta/a frente cobrindo
 				# faixa de pele da tempora e parte da orelha (ref).
-				var cy := 1.765 - 0.150 * lt # olhos13: mecha curta, sem ponta de lamina # olhos12: mecha cobre topo da orelha
+				var cy := 1.765 - 0.132 * lt # olhos18: mecha curta, sem ponta/espinho # olhos13: mecha curta, sem ponta de lamina # olhos12: mecha cobre topo da orelha
 				var cx: float = sx * (0.116 - 0.005 * lt)
 				var cz := 0.042 - 0.010 * lt + 0.008 * sin(lt * PI)
 				# olhos15: ponta da mecha afunila e arredonda (sem espinho)
@@ -1487,9 +1488,9 @@ func _shape_blow_hair_back(mi: MeshInstance3D) -> void:
 		var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 		for i in verts.size():
 			var v := verts[i]
-			if is_hair and v.y < 1.68:
-				# olhos15: recolhe mais alto, sem espinho atras da orelha
-				v = Vector3(signf(v.x) * 0.07, 1.70, -0.14)
+			if is_hair and v.y < 1.715:
+				# olhos18: recolhe acima do espinho atras da orelha
+				v = Vector3(signf(v.x) * 0.06, 1.725, -0.15)
 			elif is_hair and v.y < 1.62:
 				var f := clampf((1.62 - v.y) / 0.25, 0.0, 1.0)
 				v.y = lerpf(v.y, 1.585 + (v.y - 1.585) * 0.05, f * 0.98)
@@ -3569,13 +3570,13 @@ func _build_face_draw() -> void:
 	for sx in [-1, 1]:
 		# Olhos7: abertura estreita da referencia, nao elipse/disco.
 		var eye := Vector3(0.0, -0.007, 0.0040)
-		var rx := 0.0225 # olhos16: olho mais largo/visivel
-		var up := 0.0052 # olhos17: +y local e baixo na tela (palpebra inferior)
-		var low_h := 0.0084 # olhos17: -y local e cima na tela (palpebra superior)
+		var rx := 0.0275 # olhos18: olho bem maior (Lucas: muito pequeno)
+		var up := 0.0070 # olhos18: abertura inferior maior
+		var low_h := 0.0118 # olhos18: abertura superior maior
 		var tilt := -float(sx) * 0.0012 # olhos11: menos inclinado/plano
 		# Base unica da orbita: cobre os recortes da malha com o tom
 		# medido na pele (254,185,161), atras de branco/iris/cilios.
-		var socket := _face_disc(Vector3(float(sx) * 0.008, -0.007, 0.0055), 0.042 if sx < 0 else 0.038, 0.024 if sx < 0 else 0.021, Color(0.99, 0.81, 0.71))
+		var socket := _face_disc(Vector3(float(sx) * 0.008, -0.007, 0.0055), 0.048 if sx < 0 else 0.044, 0.028 if sx < 0 else 0.025, Color(0.99, 0.81, 0.71))
 		socket.name = "RostoBaseOrbital"; add_child(socket)
 		_front_outline["face_socket_%d" % sx] = socket
 		var almond := _face_almond(eye, rx, up, low_h, tilt, Color(0.99, 0.93, 0.89))
@@ -3588,20 +3589,20 @@ func _build_face_draw() -> void:
 		var lid_shadow := _outline_curve3d(shadow_pts, 0.0042, Color(0.94, 0.70, 0.64)) # olhos16: sombra macia
 		lid_shadow.name = "RostoSombraPalpebra"; add_child(lid_shadow)
 		_front_outline["face_lid_shadow_%d" % sx] = lid_shadow
-		var iris_c := Vector3(-0.0015, -0.0032, 0.0025) # olhos16: iris menos baixa
-		var limbal := _face_iris_clipped(Vector3(iris_c.x, iris_c.y, 0.0028), 0.0126, eye, rx, up, low_h, tilt, Color(0.15, 0.06, 0.04)) # olhos16: anel escuro
+		var iris_c := Vector3(-0.0015, -0.0052, 0.0025) # olhos18: iris sobe no olho maior
+		var limbal := _face_iris_clipped(Vector3(iris_c.x, iris_c.y, 0.0028), 0.0158, eye, rx, up, low_h, tilt, Color(0.15, 0.06, 0.04)) # olhos16: anel escuro
 		limbal.name = "RostoAnelLimbico"; add_child(limbal)
 		_front_outline["face_limbal_%d" % sx] = limbal
-		var iris := _face_iris_clipped(iris_c, 0.0116, eye, rx, up, low_h, tilt, Color(0.34, 0.16, 0.08))
+		var iris := _face_iris_clipped(iris_c, 0.0146, eye, rx, up, low_h, tilt, Color(0.34, 0.16, 0.08))
 		iris.name = "RostoIris"; add_child(iris)
 		_front_outline["face_iris_%d" % sx] = iris
-		var iris_light := _face_iris_clipped(Vector3(iris_c.x, iris_c.y + 0.0020, 0.0022), 0.0074, eye, rx, up, low_h, tilt, Color(0.52, 0.27, 0.14)) # olhos16
+		var iris_light := _face_iris_clipped(Vector3(iris_c.x, iris_c.y + 0.0024, 0.0022), 0.0094, eye, rx, up, low_h, tilt, Color(0.52, 0.27, 0.14)) # olhos16
 		iris_light.name = "RostoIrisClara"; add_child(iris_light)
 		_front_outline["face_iris_light_%d" % sx] = iris_light
-		var pupil := _face_iris_clipped(Vector3(iris_c.x, iris_c.y, 0.0018), 0.0040, eye, rx, up, low_h, tilt, Color(0.04, 0.02, 0.02))
+		var pupil := _face_iris_clipped(Vector3(iris_c.x, iris_c.y, 0.0018), 0.0052, eye, rx, up, low_h, tilt, Color(0.04, 0.02, 0.02))
 		pupil.name = "RostoPupila"; add_child(pupil)
 		_front_outline["face_pupil_%d" % sx] = pupil
-		var glint := _face_disc(Vector3(iris_c.x - 0.0025, -0.0048, 0.0012), 0.0016, 0.0013, Color(1.0, 0.98, 0.94)) # olhos16: brilho legivel
+		var glint := _face_disc(Vector3(iris_c.x - 0.0032, -0.0072, 0.0012), 0.0021, 0.0017, Color(1.0, 0.98, 0.94)) # olhos16: brilho legivel
 		glint.name = "RostoBrilhoOlho"; add_child(glint)
 		_front_outline["face_glint_%d" % sx] = glint
 		var lash_pts: Array = []
@@ -3612,7 +3613,7 @@ func _build_face_draw() -> void:
 			var outer := clampf(float(sx) * u, 0.0, 1.0) # canto externo
 			var flick := 0.0075 * pow(smoothstep(0.68, 1.0, outer), 2.0) # olhos17: flick afiado
 			lash_pts.append(Vector3(u * rx + float(sx) * flick, eye.y + tilt * u - _eye_low_profile(u, low_h) - 0.42 * flick, 0.0015 - 0.0035 * (1.0 - u * u)))
-			lash_widths.append((0.0014 + 0.0046 * pow(1.0 - u * u, 0.55) + 0.0038 * outer * (1.0 - outer)) * (1.0 - 0.88 * smoothstep(0.80, 1.0, outer))) # olhos17: ponta fina
+			lash_widths.append((0.0016 + 0.0058 * pow(1.0 - u * u, 0.55) + 0.0038 * outer * (1.0 - outer)) * (1.0 - 0.88 * smoothstep(0.80, 1.0, outer))) # olhos17: ponta fina
 			low_pts.append(Vector3(u * rx, eye.y + tilt * u + _eye_up_profile(u, up), 0.0016 - 0.0035 * (1.0 - u * u)))
 		var lash := _outline_curve3d_tapered(lash_pts, lash_widths, Color(0.04, 0.02, 0.03))
 		lash.name = "RostoCilios"; add_child(lash)
