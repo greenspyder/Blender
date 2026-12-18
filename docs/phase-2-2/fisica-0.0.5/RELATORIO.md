@@ -2389,3 +2389,25 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   dobra titjob e peca pouco legivel; ride ele massa reclinada,
   rosto dela quebrado pelo cabelo; amazon garra/apontando e
   ele fundido seguem. Diferenca ref x jogo ainda reconhecivel.
+
+## 0.0.5cr — nadega titjob quadrada: vertical do corretivo (Lucas)
+- Variantes Godot real: A tuck 0,120->0,070 + janela sin^1,15
+  quase igual; B TOPARC 0,040->0,075 largo quase igual (campo
+  saturado no teto tanh, dose em z nao move silhueta); C
+  componente vertical do corretivo (topo sacral desce, dobra
+  sobe, X travado) move o perfil; D vertical forte pinca a
+  cintura, rejeitada; E final moderado (-0,070 toparc /
+  +0,060 tuck) — topo menos quadrado, arco desce suave no
+  zoom titjob, ride/amazon acompanham. Base frontal diff
+  24 px, frente/tras preservadas. Blow/opening com DeepSeek,
+  nao duplicados.
+- Medidas: blow funda 149,9 / rasa 67,2 mm, lateral 0,0/0,0,
+  dobra 10,4/4,6; ride 92,4-92,5/9,4, t25 115,0/7,4;
+  amazon 68,6/99,4. Diff final x base >10: titjob 4.396,
+  ride 15.914, amazon 7.017, base 24 px. PASS
+  contact_physics, blow_grossa_xray, internal_anatomy,
+  male_body_toggle, pose_registry_contract (FAILURES 0).
+- Residual honesto: bico inferior da dobra titjob e peca
+  pouco legivel seguem; ride ele massa reclinada, rosto dela
+  quebrado pelo cabelo; amazon garra/apontando e ele fundido
+  seguem. Diferenca ref x jogo ainda reconhecivel.
