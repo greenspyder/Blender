@@ -776,7 +776,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		var ccyc: float = float(_pose._loop_phase(_pose.frame_for_time(_time)))
 		if ccyc > 0.5:
 			cheek_suction = sin(TAU * (ccyc - 0.5))
-	var cheek_follow := lerpf(-0.018, -0.038, cheek_shallow) - 0.010 * cheek_suction # olhos23: mandibula/bochecha vem p/ a boca
+	var cheek_follow := lerpf(-0.022, -0.042, cheek_shallow) - 0.010 * cheek_suction # olhos23: mandibula/bochecha vem p/ a boca
 	var corona_env := 0.0
 	if mat_name == "skin.lips" and deep_gate > 0.0:
 		var env_r: Array = []
@@ -852,7 +852,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			if mat_name == "skin.face.003" and r < seal_r + 0.130 \
 					and along > -0.07 and along < 0.09 and r > 0.004:
 				var fall := 1.0 - smoothstep(0.015, 0.135, world.distance_to(lip_c)) # olhos23: queda pela distancia a boca, chega na silhueta
-				var bulge := 0.022 * deep_frac - 0.010 * cheek_suction # olhos23: silhueta da bochecha segue a boca
+				var bulge := 0.026 * deep_frac - 0.010 * cheek_suction # olhos23: silhueta da bochecha segue a boca
 				disp[vi] = (radial / r - upv * 0.55) * bulge * fall + axis * cheek_follow * fall # olhos23: massa desce por baixo da haste, fecha anel-mandibula
 				pinned[vi] = 1 # olhos23: difusao achatava o bulge, silhueta nao seguia
 			continue
@@ -960,15 +960,15 @@ func _make_unit_torus() -> ArrayMesh:
 	var major := 64
 	var minor := 20
 	var skin := Color(0.96, 0.78, 0.70) # olhos19: labio legivel
-	var lip := Color(0.98, 0.72, 0.68) # olhos28: labio rosa-palido legivel no selo (ref) # olhos21: labio pele-rosa, sem fio rosa
+	var lip := Color(0.99, 0.68, 0.64) # olhos29: labio do selo legivel # olhos28: labio rosa-palido legivel no selo (ref) # olhos21: labio pele-rosa, sem fio rosa
 	var inner := Color(0.90, 0.58, 0.56) # olhos20: contato interno legivel
 	for i in major + 1:
 		var a := TAU * float(i) / float(major)
 		var ca := cos(a)
 		var sa := sin(a)
 		# olhos24: labio inferior nao pendura
-		var tube := 0.096 + 0.008 * pow(maxf(-sa, 0.0), 1.5) \
-			 + 0.034 * maxf(sa, 0.0) - 0.042 * pow(absf(ca), 2.0) # olhos25: arco fino encostado na haste, sem crescente solto na bochecha
+		var tube := 0.108 + 0.008 * pow(maxf(-sa, 0.0), 1.5) \
+			 + 0.040 * maxf(sa, 0.0) - 0.042 * pow(absf(ca), 2.0) # olhos25: arco fino encostado na haste, sem crescente solto na bochecha
 		var center := Vector3(ca * 0.96, sa * (0.80 if sa > 0.0 else 0.64), 0.0) # olhos24: arco inferior recolhe ao queixo
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
@@ -1083,7 +1083,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# largo e continuo bochechas+nariz, alpha maior — na base ele
 		# quase nao lia no palco.
 		var blush_shader := Shader.new()
-		blush_shader.code = "shader_type spatial;\nrender_mode unshaded, blend_mix, depth_draw_never, cull_back, fog_disabled, shadows_disabled;\nvarying vec3 lp;\nvoid vertex() { lp = VERTEX; }\nvoid fragment() { float r = length(lp.xy); ALBEDO = vec3(0.99, 0.55, 0.55); ALPHA = pow(smoothstep(1.0, 0.0, r), 2.0) * 0.50; /* olhos27: blush largo rosa da ref d9988248, bochecha nao palida */ }"
+		blush_shader.code = "shader_type spatial;\nrender_mode unshaded, blend_mix, depth_draw_never, cull_back, fog_disabled, shadows_disabled;\nvarying vec3 lp;\nvoid vertex() { lp = VERTEX; }\nvoid fragment() { float r = length(lp.xy); ALBEDO = vec3(0.99, 0.55, 0.55); ALPHA = pow(smoothstep(1.0, 0.0, r), 2.0) * 0.56; /* olhos29: blush acompanha bochecha cheia */ /* olhos27: blush largo rosa da ref d9988248, bochecha nao palida */ }"
 		var blush_mat := ShaderMaterial.new()
 		blush_mat.shader = blush_shader
 		blush_mat.render_priority = 10 # depois do lineart (SCREEN_TEXTURE apagava o transparente)

@@ -1391,7 +1391,7 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 				strand *= 1.0 + 0.20 * pow(1.0 - t, 3.0) * tip_dip
 				strand *= 1.0 - 0.22 * pow(1.0 - tip_dip, 2.0) * pow(1.0 - t, 1.5) # olhos26: vao escuro entre pontas, some p/ cima (sem nervura)
 				strand *= 1.0 + 0.42 * exp(-pow((t - 0.72) * 4.5, 2.0)) # olhos19: brilho macio (olhos25: banda forte nao leu, revertida)
-				strand *= 1.0 + 0.30 * exp(-pow((t - 0.52 - 0.16 * u) * 3.6, 2.0)) # olhos26: brilho diagonal quebra o domo liso
+				strand *= 1.0 + 0.38 * exp(-pow((t - 0.52 - 0.16 * u) * 3.6, 2.0)) # olhos26: brilho diagonal quebra o domo liso
 				colors.append(Color(strand, strand, strand * 1.06, 1.0))
 				bones.append_array([head_bind, 0, 0, 0]); weights.append_array([1.0, 0.0, 0.0, 0.0])
 		for row in rows - 1:
@@ -1427,7 +1427,7 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 					var u := -1.0 + 2.0 * float(lk) / float(lcols - 1)
 					lv.append(Vector3(cx + 0.010 * (1.0 - u * u), cy + 0.008 * u - 0.014 * pow(lt, 6.0) * (0.5 + 0.5 * sin(u * 4.5 + 0.6)), cz + u * halfw)) # olhos26: pontas de mecha na borda inferior
 					ln.append(Vector3(sx, 0.2, 0.25).normalized())
-					var lstrand := 0.62 + 0.42 * (0.5 + 0.5 * sin(u * 4.5 + lt * 1.0)) # olhos26: mechas laterais com contraste, sem massa unica
+					var lstrand := 0.54 + 0.54 * (0.5 + 0.5 * sin(u * 4.5 + lt * 1.0)) # olhos26: mechas laterais com contraste, sem massa unica
 					var lalpha := (1.0 - 0.80 * smoothstep(0.78, 1.0, lt)) * (1.0 - 0.62 * exp(-pow((u - 0.18) * 5.0, 2.0)) * (1.0 - 0.35 * lt)) # olhos19: fenda entre mechas (olhos25: 2a fenda expoe espinho cinza, revertida)
 					lc.append(Color(lstrand, lstrand, lstrand * 1.06, lalpha))
 					lb.append_array([head_bind, 0, 0, 0]); lw.append_array([1.0, 0.0, 0.0, 0.0])
@@ -3573,9 +3573,9 @@ func _build_face_draw() -> void:
 	for sx in [-1, 1]:
 		# Olhos7: abertura estreita da referencia, nao elipse/disco.
 		var eye := Vector3(0.0, -0.007, 0.0040)
-		var rx := 0.0275 # olhos18: olho bem maior (Lucas: muito pequeno)
-		var up := 0.0058 # olhos28: amendoa mais estreita, semicerrada da ref
-		var low_h := 0.0096 # olhos28: palpebra superior cobre o topo da iris (ref), sem apagar o olho
+		var rx := 0.0290 # olhos29: olho maior da ref # olhos18: olho bem maior (Lucas: muito pequeno)
+		var up := 0.0064 # olhos29: semicerrado sem apagar # olhos28: amendoa mais estreita, semicerrada da ref
+		var low_h := 0.0102 # olhos29 # olhos28: palpebra superior cobre o topo da iris (ref), sem apagar o olho
 		var tilt := -float(sx) * 0.0012 # olhos11: menos inclinado/plano
 		# Base unica da orbita: cobre os recortes da malha com o tom
 		# medido na pele (254,185,161), atras de branco/iris/cilios.
@@ -3593,13 +3593,13 @@ func _build_face_draw() -> void:
 		lid_shadow.name = "RostoSombraPalpebra"; add_child(lid_shadow)
 		_front_outline["face_lid_shadow_%d" % sx] = lid_shadow
 		var iris_c := Vector3(-0.0015, -0.0052, 0.0025) # olhos18: iris sobe no olho maior
-		var limbal := _face_iris_clipped(Vector3(iris_c.x, iris_c.y, 0.0028), 0.0158, eye, rx, up, low_h, tilt, Color(0.15, 0.06, 0.04)) # olhos16: anel escuro
+		var limbal := _face_iris_clipped(Vector3(iris_c.x, iris_c.y, 0.0028), 0.0166, eye, rx, up, low_h, tilt, Color(0.15, 0.06, 0.04)) # olhos16: anel escuro
 		limbal.name = "RostoAnelLimbico"; add_child(limbal)
 		_front_outline["face_limbal_%d" % sx] = limbal
-		var iris := _face_iris_clipped(iris_c, 0.0146, eye, rx, up, low_h, tilt, Color(0.34, 0.16, 0.08))
+		var iris := _face_iris_clipped(iris_c, 0.0154, eye, rx, up, low_h, tilt, Color(0.34, 0.16, 0.08))
 		iris.name = "RostoIris"; add_child(iris)
 		_front_outline["face_iris_%d" % sx] = iris
-		var iris_light := _face_iris_clipped(Vector3(iris_c.x, iris_c.y + 0.0024, 0.0022), 0.0094, eye, rx, up, low_h, tilt, Color(0.52, 0.27, 0.14)) # olhos16
+		var iris_light := _face_iris_clipped(Vector3(iris_c.x, iris_c.y + 0.0024, 0.0022), 0.0100, eye, rx, up, low_h, tilt, Color(0.52, 0.27, 0.14)) # olhos16
 		iris_light.name = "RostoIrisClara"; add_child(iris_light)
 		_front_outline["face_iris_light_%d" % sx] = iris_light
 		var pupil := _face_iris_clipped(Vector3(iris_c.x, iris_c.y, 0.0018), 0.0052, eye, rx, up, low_h, tilt, Color(0.04, 0.02, 0.02))
@@ -3631,7 +3631,7 @@ func _build_face_draw() -> void:
 		var brow_fill := _face_disc(Vector3(float(sx) * 0.014, -0.006, 0.0015), 0.047, 0.024, Color(0.98, 0.81, 0.72)) # olhos25
 		brow_fill.name = "RostoBaseSobrancelha"; add_child(brow_fill)
 		_front_outline["face_brow_fill_%d" % sx] = brow_fill
-		var brow := _outline_curve3d(brow_pts, 0.0036, Color(0.18, 0.11, 0.10)) # olhos19: sobrancelha legivel sob a franja
+		var brow := _outline_curve3d(brow_pts, 0.0042, Color(0.18, 0.11, 0.10)) # olhos19: sobrancelha legivel sob a franja
 		(brow.material_override as StandardMaterial3D).render_priority = 15
 		(brow.material_override as StandardMaterial3D).no_depth_test = true
 		brow.name = "RostoSobrancelha"; add_child(brow)
