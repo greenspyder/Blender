@@ -1005,7 +1005,7 @@ func _make_unit_torus() -> ArrayMesh:
 		# da linha anulava pow/comissura: tubo uniforme lia oval rosa);
 		# massa cima/baixo, comissura fina seguindo a bochecha (contato)
 		# 0.0.5r comissura mais fina seguindo bochecha, massa cima/baixo (contato)
-		var tube := 0.042 + 0.124 * pow(absf(sa), 1.7) + 0.016 * maxf(-sa, 0.0) - 0.064 * pow(absf(ca), 3.0) # 0.0.5s comissura fina bochecha
+		var tube := 0.042 + 0.124 * pow(absf(sa), 1.7) + 0.016 * maxf(-sa, 0.0) - 0.075 * pow(absf(ca), 3.0) # 0.0.5t comissura mais fina # 0.0.5s comissura fina bochecha
 		var center := Vector3(ca * 0.94, sa * (0.98 if sa > 0.0 else 0.90), -0.12 * pow(absf(sa), 2.0)) # 0.0.5r menos laco projetado # malha88 labios superior/inferior avancam sobre a haste (contato runtime)
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
@@ -1216,7 +1216,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		cam_dir0 = (_camera.global_position - origin).normalized()
 	var cam_radial0 := cam_dir0 - axis * cam_dir0.dot(axis)
 	cam_radial0 = cam_radial0.normalized() if cam_radial0.length() > 0.2 else side
-	var ring_tilt := 0.10 # 0.0.5r menos gancho p/ camera # 0.0.5q selo acompanha haste sem virar gancho p/ camera # malha88 plano do selo vira p/ camera sem soltar da haste
+	var ring_tilt := 0.06 # 0.0.5t menos gancho # 0.0.5r menos gancho p/ camera # 0.0.5q selo acompanha haste sem virar gancho p/ camera # malha88 plano do selo vira p/ camera sem soltar da haste
 	var ring_up := (upv * cos(ring_tilt) + axis * sin(ring_tilt)).normalized()
 	var ring_axis := (-upv * sin(ring_tilt) + axis * cos(ring_tilt)).normalized()
 	var ring_basis := Basis(side * ring_r * 1.02, ring_up * ring_r * lerpf(1.00, 1.04, shallow),

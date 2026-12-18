@@ -575,3 +575,27 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   rosa no perfil com fio; titjob braco dela ainda cruza os seios
   e massa dele a direita; franja domo; mancha coxa opening.
   Sem prova no S25; 0.1/0.0.5 abertos.
+
+## 0.0.5t — olho castanho da Hibana no perfil, caco menor
+
+- Lucas: olho asset mais feio; usar o olho castanho da Hibana
+  adaptado/melhorado. Fisica x pose: olho e forma da fonte;
+  labio/saliva contato runtime; titjob encenacao-alvo sem aperto.
+- Variantes Godot real: A sombra palpebra sobe (LID_Y0.40/UP0.010,
+  iris1.12, EYE_Y1.05) — quase igual no perfil. B A + cilio sem asa
+  LASH_X0.55 + EYE_X0.64 — caco igual (nao era cilio). Sonda sem
+  sobrancelha (SKIP=face_brow) — caco persiste: borda do buraco da
+  pele. C B + socket SOCK0.88/1.00 IN0.012 cobrindo a borda —
+  caco menor, iris castanha visivel na rasa, frontal sem arregalar
+  nem voltar ao grande demais. D final C (defaults do bake
+  reproduzem GLB por md5 91547005) + labio contato comissura mais
+  fina (-0.075) e tilt0.06 + titjob camera lateral
+  (-1.52/1.72/1.26) braco dela abre do peito.
+- Medidas: funda 142,0/rasa 63,5 mm, lateral 0,0/0,0, dobra 6;
+  ride 92,5/9,4. PASS contact_physics, blow_grossa_xray,
+  internal_anatomy, male_body_toggle, pose_registry_contract.
+- Residual honesto: olho ainda desenho planar na malha, fenda na
+  funda e caco preto menor no canto externo; labio crescente rosa
+  no perfil com fio; titjob braco dela ainda cruza os seios e
+  massa dele a direita; franja domo; mancha coxa opening.
+  Sem prova no S25; 0.1/0.0.5 abertos.
