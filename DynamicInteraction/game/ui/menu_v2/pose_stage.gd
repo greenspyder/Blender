@@ -1001,16 +1001,16 @@ func _make_unit_torus() -> ArrayMesh:
 		# olhos24: labio inferior nao pendura
 		# olhos30: labio um pouco mais cheio no selo
 		# malha38: arco fino, sem fio rosa pendurado
-		var tube := 0.115 + 0.260 * pow(absf(sa), 1.5) # 0.0.5c labio em massa no perfil, comissura fina + 0.020 * maxf(-sa, 0.0) - 0.040 * pow(absf(ca), 3.0) # 0.0.5b labio em massa, comissura fina
+		var tube := 0.120 + 0.270 * pow(absf(sa), 1.5) # 0.0.5c labio em massa no perfil, comissura fina + 0.020 * maxf(-sa, 0.0) - 0.040 * pow(absf(ca), 3.0) # 0.0.5b labio em massa, comissura fina
 		var center := Vector3(ca * 0.92, sa * (1.02 if sa > 0.0 else 0.88), -0.46 * pow(absf(sa), 2.0)) # malha88 labios superior/inferior avancam sobre a haste (contato runtime)
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
 			var b := TAU * float(j) / float(minor)
 			var cb := cos(b)
 			var sb := sin(b)
-			var axial := tube * 1.00 * sb # loopdc F: secao achatada
+			var axial := tube * 1.18 * sb # loopdc F: secao achatada
 			if sb < 0.0:
-				axial *= 0.35 # achata contra o rosto, sem argola saliente
+				axial *= 0.45 # achata contra o rosto, sem argola saliente
 			verts.append(center + radial * (tube * cb) + Vector3(0.0, 0.0, axial))
 			normals.append(Vector3(radial.x * cb, radial.y * cb, sb).normalized())
 			var col := lip

@@ -4414,6 +4414,22 @@ func _update_contact_physics(delta: float) -> void:
 					q * Quaternion(Vector3.RIGHT, -0.16 * lid))
 
 
+	# 0.0.5e reacao fisica aplicada: sobrancelha sobe e cabeca
+	# arqueia pela magnitude do estimulo (comprimento+grossura),
+	# nao por tempo/fase autorada. Teto pequeno, rosto intacto.
+	if _skeleton != null:
+		var react: float = _contact_phys.value("reaction")
+		for bi in _skeleton.get_bone_count():
+			if _skeleton.get_bone_name(bi).contains("brow"):
+				var bq := _skeleton.get_bone_pose_rotation(bi)
+				_skeleton.set_bone_pose_rotation(bi,
+					bq * Quaternion(Vector3.RIGHT, -0.10 * react))
+		var hi2 := _skeleton.find_bone("DEF-spine.006")
+		if hi2 >= 0:
+			var hq2 := _skeleton.get_bone_pose_rotation(hi2)
+			_skeleton.set_bone_pose_rotation(hi2,
+				hq2 * Quaternion(Vector3.RIGHT, -0.030 * react))
+
 	# 0.0.5c cabelo/roupa/apoio: lag secundario contra a velocidade
 	# do corpo e assentamento no apoio, canais fisicos (nao pose).
 	# Rotacao pequena nos ossos de cauda/ombro; teto anatomico no canal.

@@ -154,3 +154,32 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
 - Residual honesto: boca le aberta com crescente labial mais
   cheio, ainda fino no perfil; olho planar na malha; titjob
   massa dele fecha a direita; sistemas seguem fila.
+
+## 0.0.5e — labio perfil, olho menos planar, titjob massa direita, reacao
+
+- Labio no perfil (contato runtime): secao axial do tubo do selo
+  mais cheia (axial 1,00->1,18, costas 0,35->0,45, tubo
+  0,120+0,270). Variante A forte (0,125+0,285, axial 1,30) lia
+  bolha rosa — moderada. Boca le aberta com crescente mais cheio
+  nas duas fases, ainda fino no perfil (residual).
+- Olho menos planar na fonte: EYE_CURVE 0,014->0,030 (bulge
+  esferico maior) + franja DROP -0,048->-0,054 sem cobrir; olho
+  grande/visivel/semicerrado no frontal, perfil e titjob.
+  Defaults do bake reproduzem o GLB por md5 973859f2.
+- Titjob massa direita: camera lateral (-1,15/1,80/1,95, mira
+  1,05/-0,18) — ela maior, rosto/seios/peca legiveis, massa dele
+  cortada na borda direita. Variante C frontal/alta
+  (-0,65/1,90/2,20) encosto dominava a direita — rejeitada.
+- Sistema: canal reaction (magnitude comprimento+grossura, nao
+  tempo) estava calculado e nao aplicado; agora sobrancelha sobe
+  e cabeca arqueia pelo canal fisico, teto pequeno, rosto
+  intacto. Support segue hibrido; fila sistema a sistema segue.
+- Medidas: funda 142,0 / rasa 63,5 mm, lateral 0,0/0,0, dobra
+  6 graus; ride 92,5/9,4. Diff final x base >10: funda 11.439,
+  rasa 11.330, base 2.519, titjob 330.197 (camera), ride 3.701.
+- Testes PASS: contact_physics, blow_grossa_xray,
+  internal_anatomy, male_body_toggle, pose_registry_contract.
+- Residual honesto: labio ainda crescente fino no perfil; olho
+  desenho na malha (curva maior, nao olho 3D); titjob tronco/
+  coxa dele ainda fecham o centro a direita; franja domo alto;
+  blush localizado; mancha da coxa na opening.

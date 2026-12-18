@@ -98,8 +98,8 @@ const LINEART_PATH := "res://assets/hibana_lineart.glb"
 ## vao rosto x peito dele legiveis. A antiga (-1,55/1,80/-0,85, costas
 ## dela) escondia a peca atras do tronco/braco e colava o rosto dela
 ## no peito dele na leitura; a frontal POV cai atras do encosto.
-const CAMERA_EYE := Vector3(-0.880000, 1.740000, 2.120000) # malha88 orbita frontal/alta: camadas separam, centro direito abre
-const CAMERA_LOOK := Vector3(0.000000, 1.070000, -0.220000)
+const CAMERA_EYE := Vector3(-1.150000, 1.800000, 1.950000) # malha88 orbita frontal/alta: camadas separam, centro direito abre
+const CAMERA_LOOK := Vector3(0.000000, 1.050000, -0.180000)
 
 
 func camera_eye() -> Vector3:
