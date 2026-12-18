@@ -1380,7 +1380,7 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 				var bottom := 1.668 - 0.010 * pow(au, 3.0) \
 						- 0.013 * corner * corner \
 						- 0.007 * (1.0 - au * au) \
-						- 0.0110 * tip_dip # olhos25: pontas de mecha mais legiveis na borda
+						- 0.0160 * pow(tip_dip, 1.6) # olhos26: pontas pontiagudas de mecha na borda (ref), sem sulco
 				var y := bottom + (0.178 - 0.034 * au * au) * t # olhos24: topo sobrepoe escalpo, sem buraco # olhos15: topo mantido c/ franja baixa
 				var z := 0.184 - 0.038 * au * au - 0.034 * corner * (1.0 - t) - 0.048 * t * t \
 						+ 0.003 * sin(t * PI) + 0.0015 * sin(u * PI * 9.0) * (1.0 - t)
@@ -1389,7 +1389,9 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 				var strand := 0.76 + 0.24 * (0.5 + 0.5 * sin(u * 13.0 + t * 1.2)) # olhos19: faixas largas, sem nervura
 				# olhos15: ponta da mecha levemente mais clara na borda
 				strand *= 1.0 + 0.20 * pow(1.0 - t, 3.0) * tip_dip
+				strand *= 1.0 - 0.22 * pow(1.0 - tip_dip, 2.0) * pow(1.0 - t, 1.5) # olhos26: vao escuro entre pontas, some p/ cima (sem nervura)
 				strand *= 1.0 + 0.42 * exp(-pow((t - 0.72) * 4.5, 2.0)) # olhos19: brilho macio (olhos25: banda forte nao leu, revertida)
+				strand *= 1.0 + 0.30 * exp(-pow((t - 0.52 - 0.16 * u) * 3.6, 2.0)) # olhos26: brilho diagonal quebra o domo liso
 				colors.append(Color(strand, strand, strand * 1.06, 1.0))
 				bones.append_array([head_bind, 0, 0, 0]); weights.append_array([1.0, 0.0, 0.0, 0.0])
 		for row in rows - 1:
@@ -1423,9 +1425,9 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 						* (1.0 - 0.55 * pow(smoothstep(0.68, 1.0, lt), 2.0))
 				for lk in lcols:
 					var u := -1.0 + 2.0 * float(lk) / float(lcols - 1)
-					lv.append(Vector3(cx + 0.010 * (1.0 - u * u), cy + 0.008 * u, cz + u * halfw)) # olhos12: fita lateral, nao lamina frontal
+					lv.append(Vector3(cx + 0.010 * (1.0 - u * u), cy + 0.008 * u - 0.014 * pow(lt, 6.0) * (0.5 + 0.5 * sin(u * 4.5 + 0.6)), cz + u * halfw)) # olhos26: pontas de mecha na borda inferior
 					ln.append(Vector3(sx, 0.2, 0.25).normalized())
-					var lstrand := 0.70 + 0.30 * (0.5 + 0.5 * sin(u * 4.5 + lt * 1.0)) # olhos19: duas mechas largas
+					var lstrand := 0.62 + 0.42 * (0.5 + 0.5 * sin(u * 4.5 + lt * 1.0)) # olhos26: mechas laterais com contraste, sem massa unica
 					var lalpha := (1.0 - 0.80 * smoothstep(0.78, 1.0, lt)) * (1.0 - 0.62 * exp(-pow((u - 0.18) * 5.0, 2.0)) * (1.0 - 0.35 * lt)) # olhos19: fenda entre mechas (olhos25: 2a fenda expoe espinho cinza, revertida)
 					lc.append(Color(lstrand, lstrand, lstrand * 1.06, lalpha))
 					lb.append_array([head_bind, 0, 0, 0]); lw.append_array([1.0, 0.0, 0.0, 0.0])
@@ -3580,7 +3582,7 @@ func _build_face_draw() -> void:
 		var socket := _face_disc(Vector3(float(sx) * 0.008, -0.007, 0.0055), 0.048 if sx < 0 else 0.044, 0.021 if sx < 0 else 0.019, Color(0.98, 0.80, 0.71)) # olhos25: base orbital sem oval palido sob o olho
 		socket.name = "RostoBaseOrbital"; add_child(socket)
 		_front_outline["face_socket_%d" % sx] = socket
-		var almond := _face_almond(eye, rx, up, low_h, tilt, Color(0.99, 0.93, 0.89))
+		var almond := _face_almond(eye, rx, up, low_h, tilt, Color(0.96, 0.86, 0.82)) # olhos26: esclera rosada da ref, sem cunha branca no canto
 		almond.name = "RostoOlhoAmendoa"; add_child(almond)
 		_front_outline["face_eye_%d" % sx] = almond
 		var shadow_pts: Array = []
