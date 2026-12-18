@@ -1555,7 +1555,7 @@ func _load_male() -> void:
 				# yaw +0,16 fechava e -0,22 apontava o ombro — rejeitados.
 				_spin_bone(sbi, Vector3.BACK, -0.70) # malha84 lean mais
 				_spin_bone(sbi, Vector3.UP, -0.19)
-		# malha77/82/83/84/85: tronco/ombro dele 0,70 (85: mesa estreita+camera compensam a janela), coxa 0,68, braco 0,86/0,58 so na titjob (0,40 lia
+		# malha77/82/83/84/85: tronco/ombro dele 0,74 (86: mira nela+prop claro compensam a janela), coxa 0,68, braco 0,86/0,58 so na titjob (0,40 lia
 		# emaciado; reclina/lean compensam a janela) (escala
 		# perpendicular, comprimento/pelve/peca intactos) — a massa
 		# diagonal dele fechava o centro (peca/rosto dela).
@@ -1565,7 +1565,7 @@ func _load_male() -> void:
 			var tbi := _male_skeleton.find_bone(thin_bone)
 			if tbi >= 0:
 				var ts := _male_skeleton.get_bone_pose_scale(tbi)
-				var thin := 0.70 if thin_bone.contains("spine") or thin_bone.contains("shoulder") else 0.68
+				var thin := 0.74 if thin_bone.contains("spine") or thin_bone.contains("shoulder") else 0.68
 				_male_skeleton.set_bone_pose_scale(tbi, Vector3(ts.x * thin, ts.y, ts.z * thin))
 	_seat_male_limbs()
 	_hide_male_clothes()
@@ -1929,7 +1929,7 @@ func _add_titjob_chair() -> void:
 	chair.name = "TitjobChair"
 	add_child(chair)
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.23, 0.15, 0.10)
+	mat.albedo_color = Color(0.42, 0.36, 0.31)
 	mat.roughness = 0.85
 	# Frente 7: SEM bracos da cadeira — as maos dele nao repousam
 	# neles (nascem a +-233 mm, y 1,35, z 0,08; braco a x +-0,31,
@@ -4399,9 +4399,9 @@ func _collect_clothes_meshes() -> void:
 func _apply_appearance_fixes() -> void:
 	_override_skin_hair_albedo()
 	_hide_shoes()
-	# malha66/70/72/73/74/75/76/77/78/79/80/81/82/83/84/85: amazon maos dela apontando — curl mais forte so nela (85: 3,10/3,25/2,95)
+	# malha66/70/72/73/74/75/76/77/78/79/80/81/82/83/84/85: amazon maos dela apontando — curl mais forte so nela (86: 3,25/3,40/3,10)
 	# nesta pose (indicador da pose base segue residual).
-	_curl_fingers(_skeleton, {"01": 3.10, "02": 3.25, "03": 2.95} if _pose_id == "amazon" else FINGER_CURL)
+	_curl_fingers(_skeleton, {"01": 3.25, "02": 3.40, "03": 3.10} if _pose_id == "amazon" else FINGER_CURL)
 
 
 ## Guarda-roupa V30 (D-N7): o vestido branco comprido sai — no V30 nao ha
