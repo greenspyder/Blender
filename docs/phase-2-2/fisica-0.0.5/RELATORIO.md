@@ -1616,3 +1616,32 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   marrom mandibula, lagrima olho rasa, franja domo
   menor. Sem S25; 0.1/0.0.5 abertos. Venice/DeepSeek/
   MCP aguardando aprovacao do Lucas (prompt mostrado).
+
+## 0.0.5bn — vagina lugar exato; selo colado; antebraco fisico
+
+- Lucas: vagina ainda lugar exato errado; teto local antes do
+  DeepSeek; prompt DeepSeek (quando mandar, ainda nao) inclui
+  fisica de insercao boca/garganta, jiggle e formato redondo
+  natural — acrescimo salvo no arquivo do prompt.
+- Medida folha/zoom tras: entrada bm oy0.062 lia alta na dobra
+  das bandas, anus ponto solto acima. A oy0.084 oz0.108
+  anus_y0.046: centro abaixo da dobra, entre coxas, abre no
+  meio entre as maos. B oy0.096 tilt0.30 escondia atras da
+  dobra, rejeitada.
+- Boca fonte limpa: pads/bolsa visiveis viraram ovos rosa
+  nariz/queixo de novo (C), rejeitados; selo colado no plano
+  labial lerp0.78/0.84 cam0.004, contato runtime. Fenda/bolsa
+  na pele segue rota da fonte limpa/DeepSeek.
+- Fisica outras poses: canal forearm_jiggle subamortecido pela
+  velocidade do corpo, aplicado DEF-forearm volume conserva;
+  teste novo PASS.
+- Medidas blow funda 142,0/rasa 63,5 mm lateral 0,0 dobra 6;
+  ride 92,4/9,4. PASS contact_physics FAILURES 0,
+  blow_grossa_xray FAILURES 0, internal_anatomy,
+  male_body_toggle, pose_registry_contract. Folha scratch
+  fisica005bn folha_005bn.jpg + zoom boca/opening.
+- Residual honesto: entrada procedural/badge zoom maximo,
+  anus ponto pequeno, maos palidas, mancha coxa; boca
+  flutuante segue (fenda/bolsa fonte limpa), massa marrom
+  mandibula, lagrima olho rasa, franja domo menor. Sem S25;
+  0.1/0.0.5 abertos. DeepSeek/MCP ainda nao enviado.

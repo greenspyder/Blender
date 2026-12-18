@@ -3270,7 +3270,7 @@ func _update_patch_lineart() -> void:
 		_patch_lineart.add_child(_patch_slit)
 		# Anus do zero: anel pequeno separado acima da entrada,
 		# interior escuro + crescente de lineart embaixo (ref b1).
-		var anus_y := 0.050
+		var anus_y := 0.046
 		# Anus visivel sem alvo/badge: anel unico de lineart maior e
 		# mais grosso que o anterior (sumia no palco/base), centro em
 		# tom de pele com fenda minima e crescente rosado inferior.
@@ -3299,8 +3299,8 @@ func _update_patch_lineart() -> void:
 	post = (post - lateral * post.dot(lateral)).normalized()
 	var upv := lateral.cross(post).normalized()
 	var sc := 0.80 # 0.0.5bm entrada no sulco, abre no meio
-	var oz := 0.115
-	var oy := 0.062 # 0.0.5bm centro no sulco (era 0.080, lugar errado)
+	var oz := 0.108
+	var oy := 0.084 # 0.0.5bn lugar exato: abaixo da dobra, entre coxas (bm 0.062 alto, B 0.096 escondia) # 0.0.5bm centro no sulco (era 0.080, lugar errado)
 	var tilt := 0.15 # leve acompanhamento da pelve sem embutir a entrada (0,38 escondia)
 	var upt := (upv * cos(tilt) + post * sin(tilt)).normalized()
 	var postt := (post * cos(tilt) - upv * sin(tilt)).normalized()
@@ -3625,6 +3625,11 @@ func _apply_player_controls() -> void:
 			var tfr := _frame_bone("DEF-thigh" + sfx, offsets)
 			var tjig := 1.0 + 0.018 * _phys_value("thigh_jiggle", 0.0) # 0.0.5l massa da coxa fisica, comprimento/apoio intactos
 			_skeleton.set_bone_pose_scale(thigh_idx, (tfr["scale"] as Vector3) * Vector3(tjig, 1.0, 1.0 / tjig))
+		var fore_idx := _skeleton.find_bone("DEF-forearm" + sfx)
+		if fore_idx >= 0:
+			var ffr := _frame_bone("DEF-forearm" + sfx, offsets)
+			var fjig := 1.0 + 0.012 * _phys_value("forearm_jiggle", 0.0) # 0.0.5bn massa do antebraco fisica, volume conserva
+			_skeleton.set_bone_pose_scale(fore_idx, (ffr["scale"] as Vector3) * Vector3(fjig, 1.0, 1.0 / fjig))
 		var calf_idx := _skeleton.find_bone("DEF-shin" + sfx)
 		if calf_idx >= 0:
 			var cfr := _frame_bone("DEF-shin" + sfx, offsets)

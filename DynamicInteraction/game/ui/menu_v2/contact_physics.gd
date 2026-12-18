@@ -44,6 +44,7 @@ const CHANNELS := {
 	"belly_jiggle": [60.0, 5.0, -1.0, 1.0], ## 0.0.5bk subamortecido: barriga assenta nas poses
 	"arm_jiggle": [65.0, 5.0, -1.0, 1.0], ## 0.0.5bl subamortecido: braco assenta nas poses
 	"calf_jiggle": [75.0, 5.0, -1.0, 1.0], ## 0.0.5bm subamortecido: panturrilha assenta nas poses
+	"forearm_jiggle": [70.0, 5.0, -1.0, 1.0], ## 0.0.5bn subamortecido: antebraco assenta nas poses
 }
 
 var _x := {} ## valor fisico atual por canal
@@ -139,6 +140,7 @@ static func targets_from_contact(inp: Dictionary) -> Dictionary:
 		"belly_jiggle": clampf(body_speed * 1.9, -1.0, 1.0), # 0.0.5bk barriga segue velocidade do corpo
 		"arm_jiggle": clampf(body_speed * 1.8, -1.0, 1.0), # 0.0.5bl braco segue velocidade do corpo
 		"calf_jiggle": clampf(body_speed * 1.6, -1.0, 1.0), # 0.0.5bm panturrilha segue velocidade do corpo
+		"forearm_jiggle": clampf(body_speed * 1.7, -1.0, 1.0), # 0.0.5bn antebraco segue velocidade do corpo
 		"reaction": clampf(stim * (0.6 + 0.4 * clampf(fric / 4.0, 0.0, 1.0)), 0.0, 1.0),
 	}
 
