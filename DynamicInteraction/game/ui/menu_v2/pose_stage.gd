@@ -1006,7 +1006,7 @@ func _make_unit_torus() -> ArrayMesh:
 		# massa cima/baixo, comissura fina seguindo a bochecha (contato)
 		# 0.0.5r comissura mais fina seguindo bochecha, massa cima/baixo (contato)
 		# 0.0.5y labio contato comissura fina seguindo bochecha
-		var tube := 0.045 + 0.120 * pow(absf(sa), 1.7) + 0.016 * maxf(-sa, 0.0) - 0.090 * pow(absf(ca), 3.0)
+		var tube := 0.042 + 0.112 * pow(absf(sa), 1.7) + 0.016 * maxf(-sa, 0.0) - 0.090 * pow(absf(ca), 3.0)
 		var center := Vector3(ca * 0.94, sa * (0.98 if sa > 0.0 else 0.90), -0.12 * pow(absf(sa), 2.0)) # 0.0.5r menos laco projetado # malha88 labios superior/inferior avancam sobre a haste (contato runtime)
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:

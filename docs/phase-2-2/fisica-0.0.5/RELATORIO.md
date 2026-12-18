@@ -702,3 +702,24 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   desenho planar; perfil ride ainda achatado sob a massa dele;
   labio crescente rosa; titjob braco cruza seios; franja domo;
   mancha coxa opening. Sem prova S25; 0.1/0.0.5 abertos.
+
+## 0.0.5z — arco do perfil ride/titjob, oval menor, jiggle restaurado
+- Lucas: bunda frente/tras perfeita preservar, lado/perfil nao
+  redondo (ride); desenho oval do olho ainda visivel.
+- Achado: comentario no meio da linha engolia a multiplicacao do
+  buttock_jiggle (fisica calculada e nao aplicada) — restaurada.
+- Variantes Godot real: A bojo posterior mais alto/largo na fonte
+  (BUTT_PROFILE 0.034/Y0.98/SY0.26, so z) + escala DEF-ass flexao
+  1.14->1.10 (bico baixo vira arco, frente base intacta diff 86px).
+  B A + socket estreito/rosado (SOCK 0.66/0.64 IN0.016 cor
+  0.94/0.66/0.58) oval menor frontal + labio contato tubo
+  0.042+0.112 comissura fina. C final B + titjob camera lateral
+  (-1.88/1.88/0.90) perfil dela redondo. Defaults bake = final,
+  md5 691a3b67 reproduz GLB.
+- Medidas: funda 142,0/rasa 63,5 mm, lateral 0,0/0,0, dobra 6;
+  ride 92,5/9,4. PASS contact_physics, blow_grossa_xray,
+  internal_anatomy, male_body_toggle, pose_registry_contract.
+- Residual honesto: oval socket menor mas presente de perto, olho
+  desenho planar; perfil ride ainda achatado sob a massa dele;
+  labio crescente rosa; titjob braco cruza seios; franja domo;
+  mancha coxa opening. Sem prova S25; 0.1/0.0.5 abertos.
