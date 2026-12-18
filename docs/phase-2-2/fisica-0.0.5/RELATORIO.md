@@ -2323,3 +2323,27 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   peca pouco legivel; ride ele massa reclinada, rosto dela quebrado
   pelo cabelo; amazon garra/apontando e ele fundido seguem.
   Diferenca ref x jogo ainda reconhecivel.
+
+## 0.0.5co — nadega titjob quadrada de perfil arredondada (Lucas)
+- Diagnostico na folha: prateleira plana no topo sacral, face
+  vertical atras, bico na dobra — clamp duro MAX_DISP somando
+  gaussianas virava plato quadrado no corretivo de flexao.
+- Variantes Godot real: A clamp suave tanh + toparc centro
+  1,16->1,10 sigma 0,10->0,15 + lowarc 0,88->0,84 sigma
+  0,22->0,17 — atras arredonda, prateleira/bico seguem; B final
+  A + janela em arco sin^0,65 (y 0,72-1,24) no deslocamento +
+  dobra recolhendo +z 0,030 — prateleira some, perfil fecha em
+  arco; C dobra mais forte 0,055 centro 0,78 sigma 0,09 — bico
+  menor. So profundidade, X travado, so ride/ass/amazon/titjob:
+  base frontal diff 0 px, frente/tras preservadas.
+- Medidas: blow funda 149,9 / rasa 67,2 mm, lateral 0,0/0,0,
+  dobra 10,4/4,6; ride 92,5/9,4, t25 115,0/7,4; amazon 68,6/99,4.
+  Diff final x base >10: titjob 5.538, ride 18.541, amazon
+  9.351, base 0 px. PASS contact_physics, blow_grossa_xray,
+  internal_anatomy, male_body_toggle, pose_registry_contract
+  (FAILURES 0).
+- Residual honesto: bico menor mas presente na dobra titjob;
+  peca pouco legivel; ride ele massa reclinada, rosto dela
+  quebrado pelo cabelo; amazon garra/apontando e ele fundido
+  seguem. Blow/opening com DeepSeek, nao duplicados.
+  Diferenca ref x jogo ainda reconhecivel.

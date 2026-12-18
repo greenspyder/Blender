@@ -268,21 +268,29 @@ static func _field_mesh(mi: MeshInstance3D, w_mean: float, w_l: float, w_r: floa
 			var bridge := 4.0 * wt * (1.0 - wt)
 			# Arco do topo: banda sacral y~1,14 desce em arco p/ a coroa
 			# (sem degrau/prateleira) e abre a cintura pinçada.
-			var toparc := exp(-pow((p.y - 1.16) / 0.10, 2.0)) \
+			var toparc := exp(-pow((p.y - 1.10) / 0.15, 2.0)) \
 				* exp(-pow((ax - 0.075) / 0.065, 2.0))
 			# Arco inferior: enche o ombro abaixo da coroa (y~0,86)
 			# p/ o perfil fechar em arco, sem bico pontudo embaixo.
 			# So -z (profundidade), X travado: frente/tras preservadas.
 			# 0.0.5cj arco largo sem bico
-			var lowarc := exp(-pow((p.y - 0.88) / 0.22, 2.0)) \
+			var lowarc := exp(-pow((p.y - 0.84) / 0.17, 2.0)) \
+				* exp(-pow((ax - 0.085) / 0.090, 2.0))
+			# 0.0.5co janela em arco: deslocamento nasce/morre suave
+			# no topo sacral e na dobra, sem prateleira nem bico
+			var arc_win := pow(sin(PI * clampf((p.y - 0.72) / 0.52, 0.0, 1.0)), 0.65)
+			var tuck := exp(-pow((p.y - 0.78) / 0.09, 2.0)) \
 				* exp(-pow((ax - 0.085) / 0.090, 2.0))
 			var d := Vector3(
 				sgn * (LAT * wall + TOPARC_X * toparc) * env_side,
 				0.0,
-				DEPTH * groove * env_mean - CROWN * crown * env_side \
-				- BRIDGE * bridge * env_side - TOPARC * toparc * env_side - LOWARC * lowarc * env_side)
-			if d.length() > MAX_DISP:
-				d = d.normalized() * MAX_DISP
+				(DEPTH * groove * env_mean - CROWN * crown * env_side \
+				- BRIDGE * bridge * env_side - TOPARC * toparc * env_side - LOWARC * lowarc * env_side) * arc_win \
+				+ 0.055 * tuck * env_side)
+			# 0.0.5co clamp suave: plato do clamp duro lia quadrado
+			var dl := d.length()
+			if dl > 0.0001:
+				d = d * (MAX_DISP * tanh(dl / MAX_DISP) / dl)
 			if d.length_squared() > 0.0:
 				verts[vi] = p + d
 				moved += 1
