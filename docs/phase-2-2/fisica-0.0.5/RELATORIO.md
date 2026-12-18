@@ -508,3 +508,42 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   ainda crescente rosa com fio no perfil, titjob braco dela e
   massa/cadeira dele ainda fecham a direita, franja domo,
   mancha coxa opening; sistemas seguem fila sistema a sistema.
+
+## 0.0.5r — olho asset CC0 direto, labio/saliva, titjob braco
+
+- Lucas: olho ainda nao bom, baixar mesh so do olho semelhante a
+  ref e usar direto. Pesquisa de licenca: Sketchfab CC-BY exige
+  credito e download com conta; Mint CC0 mas olho low-poly
+  turquesa/realista e cabeca anime sem olhos; MakeHuman core
+  assets CC0 (https://static.makehumancommunity.org/about/license.html),
+  header CC0 no proprio .obj. Baixado so o olho:
+  makehuman/data/eyes/low-poly/low-poly.obj (96 verts, camada
+  unica) em malha34/eye_cc0/ com licenca junto.
+- Adaptacao 3D (nao copiar 2D): globo achatado em amendoa
+  36x22x14mm em +-55mm, textura anime pintada no mesmo layout UV
+  do asset (iris marrom grande, esclera rosada da ref, sombra de
+  palpebra semicerrado, brilhos), primitiva skinned no head.002
+  pelo bake; olho/iris/pupila desenhados saem, socket/cilio
+  assados seguem cobrindo a borda do buraco da pele.
+- Variantes Godot real: A olho/socket desenhado menor (ganho
+  modesto, caco igual); B labio contato comissura fina/tilt menor
+  (gancho menor, selo aberto); C titjob camera (-1,38/1,76/1,40)
+  espaco negativo braco/tronco (silhueta/espaco negativo:
+  https://sarahclaritystudios.com/chapter-4-pose-readability-and-tangents/);
+  D asset high-poly = oval branco sem iris (cornea na frente,
+  UV no circulo branco da textura) rejeitada; E low-poly + flip
+  V OBJ->glTF = iris marrom visivel frontal/perfil/titjob,
+  socket oval some no frontal, sem voltar ao tamanho grande
+  demais. F final = E, defaults do bake reproduzem GLB md5
+  3ed6a3e5.
+- Fisica x pose: labio/saliva contato runtime; olho e forma da
+  fonte (asset na malha); titjob encenacao-alvo sem aperto
+  inicial; sistemas seguem fila sistema a sistema.
+- Medidas: funda 142,0/rasa 63,5 mm, lateral 0,0/0,0, dobra 6;
+  ride 92,5/9,4. PASS contact_physics, blow_grossa_xray,
+  internal_anatomy, male_body_toggle, pose_registry_contract.
+- Residual honesto: caco preto no canto externo segue (cilio/
+  borda socket), olho globo low-poly facetado de perto, labio
+  ainda crescente rosa no perfil com fio, titjob braco dela
+  cruzando seios e massa dele a direita, franja domo, mancha
+  coxa opening. Sem prova no S25; 0.1/0.0.5 abertos.
