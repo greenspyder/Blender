@@ -1001,14 +1001,17 @@ func _make_unit_torus() -> ArrayMesh:
 		# olhos24: labio inferior nao pendura
 		# olhos30: labio um pouco mais cheio no selo
 		# malha38: arco fino, sem fio rosa pendurado
-		var tube := 0.062 + 0.172 # 0.0.5o oval menor contato * pow(absf(sa), 1.7) + 0.024 * maxf(-sa, 0.0) - 0.060 * pow(absf(ca), 3.0) # 0.0.5n oval menor, contato runtime # 0.0.5k massa labial menos bolha, contato runtime seguindo bochecha # 0.0.5g formula restaurada (estava comentada: tubo uniforme 0,335 lia crescente rosa); massa em cima/baixo, comissura fina seguindo a bochecha
+		# 0.0.5p: formula do tubo restaurada de verdade (comentario no meio
+		# da linha anulava pow/comissura: tubo uniforme lia oval rosa);
+		# massa cima/baixo, comissura fina seguindo a bochecha (contato)
+		var tube := 0.055 + 0.160 * pow(absf(sa), 1.7) + 0.024 * maxf(-sa, 0.0) - 0.060 * pow(absf(ca), 3.0)
 		var center := Vector3(ca * 0.92, sa * (0.98 if sa > 0.0 else 0.90), -0.27 * pow(absf(sa), 2.0)) # malha88 labios superior/inferior avancam sobre a haste (contato runtime)
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
 			var b := TAU * float(j) / float(minor)
 			var cb := cos(b)
 			var sb := sin(b)
-			var axial := tube * 0.88 # 0.0.5o * sb # 0.0.5n # 0.0.5k secao axial cheia moderada # loopdc F: secao achatada
+			var axial := tube * 0.88 * sb # 0.0.5p: *sb restaurado (comentario anulava)
 			if sb < 0.0:
 				axial *= 0.45 # achata contra o rosto, sem argola saliente
 			verts.append(center + radial * (tube * cb) + Vector3(0.0, 0.0, axial))
@@ -1267,7 +1270,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# so um pouco mais legivel que o filme base, sem placa branca.
 		var exit_saliva := _saliva[1].material_override as StandardMaterial3D
 		var exit_gloss := _saliva[0].material_override as StandardMaterial3D
-		exit_saliva.albedo_color.a = lerpf(0.04, 0.07, wet_exit) # 0.0.5o * (0.6 + 0.4 * _phys_value("saliva", 0.5)) # olhos19: fio legivel sem icicle
+		exit_saliva.albedo_color.a = lerpf(0.04, 0.07, wet_exit) * (0.6 + 0.4 * _phys_value("saliva", 0.5)) # 0.0.5p multiplicador restaurado
 		exit_saliva.emission_energy_multiplier = lerpf(0.025, 0.055, wet_exit)
 		exit_gloss.albedo_color.a = lerpf(0.03, 0.05, wet_exit) # olhos21: filme sem placa cinza
 		exit_gloss.emission_energy_multiplier = lerpf(0.015, 0.035, wet_exit)
@@ -1293,7 +1296,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# (+30 mm no pico), ROMPE no fim do ciclo (afina 40% e recolhe
 		# metade do esticamento) — d9988248 t2.8→t3.4 s.
 		var stretch := 0.030 * wet_exit * (1.0 - 0.5 * snap)
-		var strand_len := ((0.007 + 0.011 * shallow) * wet) # 0.0.5o * (1.0 + 0.25 * fluid_phys) # 0.0.5n fio curto sem icicle # 0.0.5f gravidade estica o fio # loopdc H: fio curto na funda + stretch * 0.6 # loopdc C
+		var strand_len := (0.007 + 0.011 * shallow) * wet * (1.0 + 0.25 * fluid_phys) # 0.0.5p gravidade restaurada
 		var thin := 1.0 - 0.4 * snap
 		_saliva[1].global_transform = Transform3D(
 			Basis(side * 0.0018 * thin, upv * strand_len * 0.5, axis * 0.0018 * thin), # olhos19

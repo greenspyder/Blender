@@ -452,3 +452,23 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   crescente/oval rosa no perfil, fio de saliva presente,
   titjob cadeira/massa dele a direita, franja domo,
   mancha coxa opening; sistemas seguem fila.
+
+## 0.0.5p — formulas labio/saliva restauradas, socket menor
+- Achado: comentario no meio da linha anulava de novo a formula
+  do tubo do selo (uniforme 0,234 = oval rosa), o *sb da secao
+  axial, o multiplicador fisico do alpha da saliva e o termo
+  de gravidade do fio. Restaurados de verdade, comentarios em
+  linha propria: tubo 0,055+0,160*|sa|^1,7 (massa cima/baixo,
+  comissura fina seguindo a bochecha, contato runtime).
+- Variantes Godot real: A socket SOCK_X0,94/IN0,004 oval largo
+  no frontal e caco igual — rejeitada. B formulas restauradas:
+  oval menor, fio de saliva sem icicle na funda. C B + socket
+  SOCK_Y0,88 + camera titjob perto cortou o topo da cabeca —
+  camera revertida. Final B + SOCK_Y0,88 (defaults do bake
+  reproduzem GLB md5 fecaa212).
+- Medidas: funda 142,0/rasa 63,5 mm, lateral 0,0/0,0, dobra
+  6; ride 92,5/9,4. PASS contact_physics, blow_grossa_xray,
+  internal_anatomy, male_body_toggle, pose_registry_contract.
+- Residual: caco preto presente, socket oval moderado, labio
+  ainda crescente rosa no perfil, titjob massa dele a direita,
+  franja domo, mancha coxa opening.
