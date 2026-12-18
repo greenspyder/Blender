@@ -1533,6 +1533,10 @@ func _load_male() -> void:
 			var sbi := _male_skeleton.find_bone(spine_bone)
 			if sbi >= 0:
 				_spin_bone(sbi, Vector3.RIGHT, 0.30)
+				# malha66: inclinacao lateral moderada (-0,18x3) abre a
+				# janela central (bochecha/choker dela aparecem); +0,12
+				# nao moveu e -0,28 lia ombro deslocado — rejeitadas.
+				_spin_bone(sbi, Vector3.BACK, -0.18)
 	_seat_male_limbs()
 	_hide_male_clothes()
 	_override_male_albedo()
@@ -1607,6 +1611,11 @@ func _seat_male_limbs() -> void:
 		# malha64: joelho dobrado (canela -0,35) — perna reta longa
 		# cruzava ela; pe no apoio, pelve/peca intactos.
 		for side in ["L", "R"]:
+			# malha66: joelhos dele abertos (yaw +-0,25) — coxa nao
+			# fecha o centro; pelve/peca intactos, pe segue no apoio.
+			var thigh_i := _male_skeleton.find_bone("DEF-thigh." + side)
+			if thigh_i >= 0:
+				_spin_bone(thigh_i, Vector3.UP, 0.25 if side == "L" else -0.25)
 			var shin_i := _male_skeleton.find_bone("DEF-shin." + side)
 			if shin_i >= 0:
 				_spin_bone(shin_i, Vector3.RIGHT, -0.35)
@@ -4355,7 +4364,9 @@ func _collect_clothes_meshes() -> void:
 func _apply_appearance_fixes() -> void:
 	_override_skin_hair_albedo()
 	_hide_shoes()
-	_curl_fingers(_skeleton, FINGER_CURL)
+	# malha66: amazon maos dela apontando — curl mais forte so nela
+	# nesta pose (indicador da pose base segue residual).
+	_curl_fingers(_skeleton, {"01": 0.55, "02": 0.70, "03": 0.50} if _pose_id == "amazon" else FINGER_CURL)
 
 
 ## Guarda-roupa V30 (D-N7): o vestido branco comprido sai — no V30 nao ha
