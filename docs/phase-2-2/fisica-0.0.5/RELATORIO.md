@@ -599,3 +599,23 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   no perfil com fio; titjob braco dela ainda cruza os seios e
   massa dele a direita; franja domo; mancha coxa opening.
   Sem prova no S25; 0.1/0.0.5 abertos.
+
+## 0.0.5u — fenda da funda abre, caco coberto pelo socket
+
+- Lucas: olho da Hibana castanho adaptado/melhorado, asset nao.
+  Fisica x pose: olho/socket forma da fonte; labio/saliva contato
+  runtime; titjob encenacao-alvo sem aperto inicial.
+- Variantes Godot real: A olho EYE_Y1.25 LID_Y0.30/UP0.016 iris1.20
+  — iris castanha visivel na funda (fenda abre) e na rasa, sem
+  arregalar frontal. B A + socket SOCK_X0.98/IN0.006 cobrindo a
+  borda do buraco da pele — caco triangular do canto externo some,
+  fica linha fina de cilio. C final B (defaults do bake reproduzem
+  GLB por md5 08f63066) + labio contato tubo 0.048+0.130 comissura
+  -0.085 + titjob camera lateral (-1.58/1.74/1.20).
+- Medidas: funda 142,0/rasa 63,5 mm, lateral 0,0/0,0, dobra 6;
+  ride 92,4/9,4. PASS contact_physics, blow_grossa_xray,
+  internal_anatomy, male_body_toggle, pose_registry_contract.
+- Residual honesto: olho ainda desenho planar na malha; labio
+  crescente rosa no perfil com fio; titjob braco dela ainda cruza
+  os seios e massa dele a direita; franja domo; mancha coxa
+  opening. Sem prova no S25; 0.1/0.0.5 abertos.
