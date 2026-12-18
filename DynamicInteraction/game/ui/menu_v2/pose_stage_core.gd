@@ -2886,7 +2886,11 @@ func _seat_opening_hands() -> void:
 		# medial/frente/baixo: palma e dedos pousam na coroa externa.
 		# Loop 9c4c4fc: alvo mais medial/alto/frente agrupou as pontas
 		# (x212-220 -> ~200mm) sobre a coroa, menos aranha.
-		var target := Vector3(sx * (0.132 + 0.040 * amt), 1.020 - 0.004 * amt, -0.115 - 0.006 * amt) # malha58 palma na banda, nao sobre a entrada
+		# 0.0.5ci alvo RELATIVO ao osso da banda (antes absoluto: a mao
+		# ficava 18->37 mm da pele ao abrir). Corona externa/baixa da
+		# banda, 22 mm para fora e 55 mm abaixo, 35 mm para tras: vale
+		# frente e tras do corpo porque segue o osso.
+		var target := ass_w + Vector3(sx * (0.035 + 0.030 * amt), -0.080, -0.030)
 		for _step in 8:
 			_aim_bone_skel(_skeleton, "DEF-upper_arm." + side, "DEF-forearm." + side, target, 0.55)
 			_aim_bone_skel(_skeleton, "DEF-forearm." + side, "DEF-hand." + side, target, 0.7)
@@ -2895,7 +2899,7 @@ func _seat_opening_hands() -> void:
 		# baixo-tras e passam ~130 mm atras da superficie. Gira DEF-hand
 		# (punho parado, palma fora) para o f_middle.01 mirar um ponto na
 		# banda, medial e a frente da coroa: dedos envolvem a banda.
-		var wrap := Vector3(sx * 0.050, target.y - 0.062, target.z + 0.048) # 0.0.5bw dedos agrupam na banda, menos garra
+		var wrap := ass_w + Vector3(sx * (0.008 + 0.026 * amt), -0.058, -0.050) # 0.0.5ci dedos na coroa relativa a banda
 		for _step2 in 5:
 			_aim_bone_skel(_skeleton, "DEF-hand." + side, "DEF-f_middle.01." + side, wrap, 0.7)
 	_skeleton.force_update_all_bone_transforms()
@@ -3237,16 +3241,16 @@ func _update_patch_lineart() -> void:
 		_patch_lineart = Node3D.new(); _patch_lineart.name = "PatchLineartEntrada"; add_child(_patch_lineart)
 		var skin := Color(0.96, 0.79, 0.68) # 0.0.5cg monte funde no corpo # 0.0.5bw monte tom do corpo, sem borda badge # labio externo: pele levemente rosada
 		var rose := Color(0.88, 0.55, 0.52) # 0.0.5cd labio interno legivel sem badge # labio interno
-		var deep := Color(0.83, 0.63, 0.59) # 0.0.5cg interior menos badge # 0.0.5cd interior fundo legivel # 0.0.5cb menos badge interior macio menos badge # 0.0.5bw interior macio menos badge # 0.0.5bu interior fundo menos badge # 0.0.5bq interior menos badge # 0.0.5bm interior escuro le aberto no meio
+		var deep := Color(0.60, 0.32, 0.33) # 0.0.5cg interior menos badge # 0.0.5cd interior fundo legivel # 0.0.5cb menos badge interior macio menos badge # 0.0.5bw interior macio menos badge # 0.0.5bu interior fundo menos badge # 0.0.5bq interior menos badge # 0.0.5bm interior escuro le aberto no meio
 		var line := Color(0.90, 0.74, 0.70) # 0.0.5bq lineart palida menos badge # lineart marrom-rosado da ref
 		# Interior recuado atras dos labios (profundidade da entrada).
-		_patch_interior = _patch_teardrop(0.0095, 0.027, deep) # 0.0.5bs interior abre igual ref # malha58 entrada gota estreita/alta, nao badge oval
+		_patch_interior = _patch_teardrop(0.0058, 0.023, deep) # 0.0.5bs interior abre igual ref # malha58 entrada gota estreita/alta, nao badge oval
 		_patch_interior.position = Vector3(0, -0.002, 0.010)
 		_patch_lineart.add_child(_patch_interior)
 		_patch_lips = []
 		for sx in [-1.0, 1.0]:
 			# Labio externo em gota, relevo para tras (z negativo = fora).
-			var outer := _patch_mound(sx, 0.0125, 0.034, 0.0110, skin) # 0.0.5bu labio massa # 0.0.5bs labios massa colada sulco # malha60 entrada estreita, menos badge
+			var outer := _patch_mound(sx, 0.0086, 0.033, 0.0104, skin) # 0.0.5bu labio massa # 0.0.5bs labios massa colada sulco # malha60 entrada estreita, menos badge
 			outer.position = Vector3(sx * 0.0015, 0, -0.001)
 			_patch_lineart.add_child(outer)
 			_patch_lips.append([outer, sx * 0.0015, sx])
@@ -3266,7 +3270,7 @@ func _update_patch_lineart() -> void:
 			_patch_lineart.add_child(arc)
 			_patch_lips.append([arc, 0.0, sx])
 		# Fenda central (lineart fina, alarga abrindo).
-		_patch_slit = _patch_teardrop(0.0022, 0.021, Color(0.66, 0.48, 0.50)) # 0.0.5cd fenda legivel # 0.0.5cb fenda macia # 0.0.5bu fenda fundo
+		_patch_slit = _patch_teardrop(0.0019, 0.021, Color(0.36, 0.19, 0.21)) # 0.0.5cd fenda legivel # 0.0.5cb fenda macia # 0.0.5bu fenda fundo
 		_patch_slit.position = Vector3(0, -0.002, -0.003)
 		_patch_lineart.add_child(_patch_slit)
 		# Anus do zero: anel pequeno separado acima da entrada,
@@ -3312,13 +3316,13 @@ func _update_patch_lineart() -> void:
 	# alargam e os montes cobrem os fragmentos do patch ao lado.
 	for entry in _patch_lips:
 		var node := entry[0] as Node3D
-		node.position.x = float(entry[1]) + float(entry[2]) * 0.0420 * _opening_amt # 0.0.5bs labios separam fisica bandas
+		node.position.x = float(entry[1]) + float(entry[2]) * 0.0125 * _opening_amt # 0.0.5bs labios separam fisica bandas
 		node.scale.x = 1.0 + 0.35 * _opening_amt
 	if _patch_interior != null:
-		_patch_interior.scale.x = 1.0 + 1.70 * _opening_amt # 0.0.5cg abre sem oval badge # 0.0.5bs interior abre ref
-		_patch_interior.scale.y = 1.0 + 0.15 * _opening_amt
+		_patch_interior.scale.x = 1.0 + 1.05 * _opening_amt # 0.0.5cg abre sem oval badge # 0.0.5bs interior abre ref
+		_patch_interior.scale.y = 1.0 + 0.28 * _opening_amt
 	if _patch_slit != null:
-		_patch_slit.scale.x = 1.0 + 2.4 * _opening_amt # 0.0.5cg fenda sem alvo # 0.0.5bs fenda abre ref
+		_patch_slit.scale.x = 1.0 + 1.15 * _opening_amt # 0.0.5cg fenda sem alvo # 0.0.5bs fenda abre ref
 
 ## Outline frontal desenhado igual ao da entrada (Lucas 2026-12-17):
 ## boca, clavicula (saboneteira), curva inferior dos peitos, areola
@@ -3560,11 +3564,15 @@ func _apply_opening_amount(t: float) -> void:
 	# mola-amortecedor), nao morph congelado na fase autorada.
 	if _contact_phys != null and (_pose_id == "opening" \
 			or (_controles != null and _controles.opening_manual)):
-		var phys_open := minf(_contact_phys.value("buttock_l"),
-			_contact_phys.value("buttock_r"))
+		# 0.0.5ci lados NOMINAIS (min) + pequena assimetria: a direita
+		# abre ~7% depois da esquerda (ref 81 abre desigual, sem
+		# espelho perfeito).
+		var pl: float = _contact_phys.value("buttock_l")
+		var pr: float = _contact_phys.value("buttock_r")
+		var phys_open := minf(pl, pr * 0.93)
 		amt = clampf((phys_open - Controles02.OPENING_DEAD_BAND) \
 			/ (1.0 - Controles02.OPENING_DEAD_BAND), 0.0, 1.0)
-	_opening_amt = amt
+	_opening_amt = lerpf(_opening_amt, amt, 0.42)
 	for entry in _opening_meshes:
 		(entry[0] as MeshInstance3D).set_blend_shape_value(int(entry[1]), amt)
 	_update_patch_lineart()
@@ -4469,7 +4477,7 @@ func _update_contact_physics(delta: float) -> void:
 			if li >= 0:
 				var q := _skeleton.get_bone_pose_rotation(li)
 				_skeleton.set_bone_pose_rotation(li,
-					q * Quaternion(Vector3.RIGHT, -0.16 * lid))
+					q * Quaternion(Vector3.RIGHT, -0.26 * lid))
 
 
 	# 0.0.5e reacao fisica aplicada: sobrancelha sobe e cabeca
@@ -4791,7 +4799,9 @@ func _override_skin_hair_albedo() -> void:
 				scale = NIPPLE_ALBEDO_SCALE
 				n_nipple += 1
 			elif nm == "hair.sam.007" or nm == "hair.sam.009":
-				scale = HAIR_ALBEDO_SCALE
+				# 0.0.5ci refs blow_novas: cabelo PRETO (a fonte desta ponta
+				# veio quase branca e e a maior mancha da folha).
+				scale = Vector3(0.075, 0.070, 0.085) if _pose_id == "blow_grossa" else HAIR_ALBEDO_SCALE
 				n_hair += 1
 			if scale == Vector3.ZERO:
 				continue

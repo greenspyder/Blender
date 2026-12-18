@@ -54,6 +54,7 @@ const CHANNELS := {
 	"trunk_jiggle": [50.0, 5.0, -1.0, 1.0], ## 0.0.5ch tronco assenta sem diagonal rigida
 	"foot_jiggle": [80.0, 6.0, -1.0, 1.0], ## 0.0.5ci pe assenta nas poses
 	"throat_bend": [260.0, 28.0, 0.0, 1.0], ## 0.0.5ch garganta entorta a peca inserida p/ baixo
+	"tongue_jiggle": [90.0, 4.5, -1.0, 1.4], ## 0.0.5ci lingua massa amortecida (jiggle secundario)
 }
 
 var _x := {} ## valor fisico atual por canal
@@ -167,6 +168,7 @@ static func targets_from_contact(inp: Dictionary) -> Dictionary:
 		"throat_bend": clampf(smoothstep(0.045, 0.135, depth) * clampf(shaft_r / 0.045, 0.0, 1.0), 0.0, 1.0) if canal == "garganta" else 0.0, # 0.0.5ch curva baixo na penetracao inteira
 		"trunk_jiggle": clampf(body_speed * 1.7, -1.0, 1.0), # 0.0.5ch tronco segue velocidade do corpo
 		"foot_jiggle": clampf(body_speed * 1.4, -1.0, 1.0), # 0.0.5ci pe segue velocidade do corpo
+		"tongue_jiggle": clampf(body_speed * 1.9 + absf(speed) * 2.4, 0.0, 1.0) if canal == "garganta" else 0.0, # 0.0.5ci lingua reage a peca/cabeca com massa
 		"reaction": clampf(stim * (0.6 + 0.4 * clampf(fric / 4.0, 0.0, 1.0)), 0.0, 1.0),
 	}
 
