@@ -993,8 +993,8 @@ func _make_unit_torus() -> ArrayMesh:
 	var major := 64
 	var minor := 20
 	var skin := Color(0.94, 0.72, 0.63) # malha88 boca aberta legivel no contato
-	var lip := Color(0.94, 0.76, 0.70) # 0.0.5b labio palido da ref # malha38: labio palido da ref # olhos30: arco labial rosa encostado na haste # olhos28: labio rosa-palido legivel no selo (ref) # olhos21: labio pele-rosa, sem fio rosa
-	var inner := Color(0.82, 0.52, 0.50) # malha88 borda interna escura: abertura le no 3D
+	var lip := Color(0.93, 0.68, 0.62) # 0.0.5b labio palido da ref # malha38: labio palido da ref # olhos30: arco labial rosa encostado na haste # olhos28: labio rosa-palido legivel no selo (ref) # olhos21: labio pele-rosa, sem fio rosa
+	var inner := Color(0.78, 0.42, 0.42) # malha88 borda interna escura: abertura le no 3D
 	for i in major + 1:
 		var a := TAU * float(i) / float(major)
 		var ca := cos(a)
@@ -1007,7 +1007,8 @@ func _make_unit_torus() -> ArrayMesh:
 		# massa cima/baixo, comissura fina seguindo a bochecha (contato)
 		# 0.0.5r comissura mais fina seguindo bochecha, massa cima/baixo (contato)
 		# 0.0.5y labio contato comissura fina seguindo bochecha
-		var tube := 0.012 + 0.052 * pow(absf(sa), 1.7) + 0.058 * maxf(-sa, 0.0) # 0.0.5bf selo cheio de lado, massa inferior - 0.040 * pow(absf(ca), 3.0) # 0.0.5bd selo massa baixo cobre mandibula # 0.0.5bc selo cheio visivel perfil # 0.0.5bb HyperDeep selo cheio palido abracando haste, comissura fina # 0.0.5av comissura fina, massa baixo, contato runtime
+		# 0.0.5bg comissura restaurada (comentario inline anulava o termo)
+		var tube := maxf(0.004, 0.010 + 0.058 * pow(absf(sa), 1.6) + 0.062 * maxf(-sa, 0.0) - 0.046 * pow(absf(ca), 3.0))
 		var center := Vector3(ca * 0.94, sa * (0.98 if sa > 0.0 else 0.90), -0.12 * pow(absf(sa), 2.0)) # 0.0.5r menos laco projetado # malha88 labios superior/inferior avancam sobre a haste (contato runtime)
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:

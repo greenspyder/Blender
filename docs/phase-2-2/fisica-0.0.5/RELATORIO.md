@@ -1397,3 +1397,30 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   (juncao, cavidade no pescoco deformou ombro/peito);
   selo ainda fio palido no perfil; bico inferior titjob
   segue; franja domo. Sem S25; 0.1/0.0.5 abertos.
+
+## 0.0.5bg — HyperDeep selo fio perfil, bunda teto, franja/olho
+
+- Selo fio no perfil: comentario inline anulava o termo de
+  comissura (-0.040*ca^3) da formula do tubo — restaurado de
+  verdade, tubo massa cima/baixo comissura fina (max 0.004),
+  labio/inner mais rosa p/ abertura ler no contato runtime.
+  A so selo quase igual no zoom (selo atras da haste nessa
+  camera); ganho vem do conjunto.
+- Bunda bico: MAX_DISP 0.065 saturava LOWARC 0.126/BRIDGE —
+  doses recentes quase nao moviam. Teto 0.085: arco inferior
+  titjob/ride/ass mais cheio, so-z X travado, opening diff 0,
+  frente/tras preservadas.
+- Franja domo mais chata/baixa (FLAT 0.046->0.058, H
+  0.060->0.054) sem buraco de escalpo; olho Claude refeito
+  CEYE SX1.12 SY0.64 semicerrado castanho visivel, sem
+  oval/asa. Defaults do bake reproduzem GLB md5 5e9809ad.
+- Medidas blow funda 142,0/rasa 63,5 mm lateral 0,0/0,0
+  dobra 6; ride 92,5/9,4. Diff final x base >10: funda 5565
+  rasa 6091 base 543 opening 0 titjob 3841 ride 6401 ass
+  8728. PASS contact_physics, blow_grossa_xray FAILURES 0,
+  internal_anatomy, male_body_toggle, pose_registry_contract.
+  Folha scratch fisica005bg folha_005bg.jpg + zoom.
+- Residual honesto: selo ainda fio palido atras da haste no
+  perfil, massa marrom sob mandibula segue, bico inferior
+  titjob menor/mais cheio nao fora, franja domo alto menor.
+  Sem S25; 0.1/0.0.5 abertos.

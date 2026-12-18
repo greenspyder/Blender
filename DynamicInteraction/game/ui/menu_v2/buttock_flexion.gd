@@ -80,7 +80,7 @@ const AO := 0.0            # oclusão do sulco (cor de vértice)
 const CROWN_SHADE := 0.0   # anti-lavagem local das coroas
 const N_WALL := 0.30        # normal da parede para fora
 const N_CROWN := 0.35       # normal da coroa para fora
-const MAX_DISP := 0.065
+const MAX_DISP := 0.085 # 0.0.5bg teto saturava LOWARC/BRIDGE
 ## Nadegas6 (2026-12-15, base 04eb8e2): ID pass posterior ride/ass
 ## (raycast offline sobre malha skinada do palco) mostrou a prateleira
 ## = banda sacral de repouso y 1,11-1,18 (peso coluna, z~-0,02,
