@@ -1078,32 +1078,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			drop.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			add_child(drop)
 			_saliva.append(drop)
-	if _blush.is_empty():
-		# Blush da referencia: mancha rosada translucida sobre a
-		# bochecha cheia, sem tocar vertice do rosto. Elipsoide
-		# achatado encostado na superficie, um por lado.
-		# Shader radial: borda macia (elipsoide StandardMaterial lia
-		# oval duro colado na bochecha). Camada 2 (refs novas): blush
-		# largo e continuo bochechas+nariz, alpha maior — na base ele
-		# quase nao lia no palco.
-		var blush_shader := Shader.new()
-		blush_shader.code = "shader_type spatial;\nrender_mode unshaded, blend_mix, depth_draw_never, cull_back, fog_disabled, shadows_disabled;\nvarying vec3 lp;\nvoid vertex() { lp = VERTEX; }\nvoid fragment() { float r = length(lp.xy); ALBEDO = vec3(0.99, 0.50, 0.51); ALPHA = pow(smoothstep(1.0, 0.0, r), 1.8) * 0.64; /* olhos30: blush rosa largo da ref, bochecha cheia */ /* olhos27: blush largo rosa da ref d9988248, bochecha nao palida */ }"
-		var blush_mat := ShaderMaterial.new()
-		blush_mat.shader = blush_shader
-		blush_mat.render_priority = 10 # depois do lineart (SCREEN_TEXTURE apagava o transparente)
-		for i in 3: # bochechas + ponte do nariz (blush grande da ref)
-			var cheek := MeshInstance3D.new()
-			cheek.name = "Blush%d" % i
-			var csph := SphereMesh.new()
-			csph.radius = 1.0
-			csph.height = 2.0
-			csph.radial_segments = 24
-			csph.rings = 12
-			cheek.mesh = csph
-			cheek.material_override = blush_mat
-			cheek.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			add_child(cheek)
-			_blush.append(cheek)
+	# malha34: blush e primitiva do GLB; SuckMark fica (contato/succao).
 	if _clavicle.is_empty():
 		var suck_shader := Shader.new()
 		suck_shader.code = "shader_type spatial;\nrender_mode unshaded, blend_mix, depth_draw_never, cull_back, fog_disabled, shadows_disabled;\nvarying vec3 lp;\nvoid vertex() { lp = VERTEX; }\nvoid fragment() { float r = length(lp.xy); ALBEDO = vec3(0.72, 0.40, 0.38); ALPHA = pow(smoothstep(1.0, 0.0, r), 1.6) * 0.36; /* olhos30: marca de succao acompanha a boca */ }\n"
@@ -1262,27 +1237,6 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		_saliva[5].global_transform = Transform3D(
 			Basis(side * 0.0012, upv * chin_len * 0.34, axis * 0.0012),
 			ring_c + axis * 0.012 + cam_radial * (ring_r * 0.55) - upv * (ring_r * 1.05 + chin_len * 0.34))
-	if _blush.size() == 3 and _skeleton != null:
-		for i in 2:
-			var side_name := "L" if i == 0 else "R"
-			var cheek_b := _bone_world(_skeleton, "DEF-cheek.B." + side_name)
-			var cheek_t := _bone_world(_skeleton, "DEF-cheek.T." + side_name)
-			if cheek_b == Vector3.ZERO:
-				continue
-			var cheek_w := cheek_b.lerp(cheek_t, 0.55) if cheek_t != Vector3.ZERO else cheek_b
-			var bx := upv.cross(cam_dir).normalized() * 0.047 # olhos33: blush estreito, rosto menos largo, rosto menos largo # olhos15 # blush grande ref: cobre bochecha e ponte
-			var by := cam_dir.cross(bx.normalized()).normalized() * 0.044 # olhos33 # olhos21: blush desce ate a boca
-			_blush[i].global_transform = Transform3D(
-				Basis(bx, by, cam_dir * 0.006),
-				cheek_w.lerp(ring_c, 0.28 * shallow + 0.14 * suction) + cam_dir * 0.050 - upv * 0.012 + bx.normalized() * (-0.020 if i == 0 else 0.020)) # olhos22: blush acompanha o selo
-		# Ponte do nariz: une as bochechas como na ref (blush continuo)
-		var nose_w := (_bone_world(_skeleton, "DEF-cheek.T.L") + _bone_world(_skeleton, "DEF-cheek.T.R")) * 0.5
-		if nose_w != Vector3.ZERO:
-			var nbx := upv.cross(cam_dir).normalized() * 0.050
-			var nby := cam_dir.cross(nbx.normalized()).normalized() * 0.031
-			_blush[2].global_transform = Transform3D(
-				Basis(nbx, nby, cam_dir * 0.006),
-				nose_w + cam_dir * 0.050 + upv * 0.004)
 	if has_meta("seal_log"):
 		print("[anel] raio_mm ", snapped(ring_r * 1000.0, 0.1), " haste_mm ", snapped(shaft_r * 1000.0, 0.1),
 			" proj_mm ", snapped(ring_proj * 1000.0, 0.1),
