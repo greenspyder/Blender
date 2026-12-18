@@ -547,3 +547,31 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   ainda crescente rosa no perfil com fio, titjob braco dela
   cruzando seios e massa dele a direita, franja domo, mancha
   coxa opening. Sem prova no S25; 0.1/0.0.5 abertos.
+
+## 0.0.5s — olho da Hibana de volta, asset rejeitado por Lucas
+
+- Lucas: olho asset mais feio; usar o mesmo olho castanho da
+  Hibana adaptado/melhorado e integrado. Pesquisa: palpebra
+  envolve o globo, iris parcialmente sob a palpebra superior,
+  canto externo sem pole/pinca (https://reformsculpt.com/blog/how-to-sculpt-eyes);
+  olho anime achatado evita olhar vesgo de esfera
+  (https://blenderartists.org/t/its-manga-thyme-eye-setup/420312/10).
+- Variantes Godot real: A asset subdividido/menor (MH_EYE_SUBDIV=2,
+  33x19x12mm, cilio sem asa) — silhueta lisa mas segue redondo
+  arregalado, rejeitada pelo julgamento de Lucas. B olho Hibana
+  EYE0.60/0.84 — quase fechado no perfil. C olho Hibana
+  EYE0.58/1.15 IN0.020 iris1.00, cilio LASH_X0.78/Y0.08, sombra
+  palpebra LID_Y0.55/UP0.004, socket SOCK0.84/0.90 — castanho
+  semicerrado visivel frontal/titjob, iris no perfil, sem
+  arregalar. D final C (defaults do bake, MH_EYE=0; asset CC0
+  fica experimental) + labio contato comissura fina/tilt0.10 +
+  titjob camera (-1.46/1.72/1.32) braco dela abre do peito.
+  Textura extraida do asset removida do jogo.
+- Medidas: funda 142,0/rasa 63,5 mm, lateral 0,0/0,0, dobra 6;
+  ride 92,5/9,4. PASS contact_physics, blow_grossa_xray,
+  internal_anatomy, male_body_toggle, pose_registry_contract.
+- Residual honesto: olho ainda desenho planar na malha, fenda e
+  caco preto no canto externo no perfil do blow; labio crescente
+  rosa no perfil com fio; titjob braco dela ainda cruza os seios
+  e massa dele a direita; franja domo; mancha coxa opening.
+  Sem prova no S25; 0.1/0.0.5 abertos.
