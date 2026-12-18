@@ -973,8 +973,8 @@ func _make_unit_torus() -> ArrayMesh:
 		# olhos30: labio um pouco mais cheio no selo
 		# malha38: arco fino, sem fio rosa pendurado
 		var tube := 0.095 + 0.008 * pow(maxf(-sa, 0.0), 1.5) \
-			 + 0.040 * maxf(sa, 0.0) - 0.052 * pow(absf(ca), 3.0) # malha49 comissura recolhida, espinho menor # malha47: comissura mais recolhida, espinho menor # malha46 # malha44: comissura redonda, sem espinho rosa # malha38: comissura afilada # olhos25: arco fino encostado na haste, sem crescente solto na bochecha
-		var center := Vector3(ca * 0.86, sa * (0.80 if sa > 0.0 else 0.52), 0.0) # olhos24: arco inferior recolhe ao queixo
+			 + 0.040 * maxf(sa, 0.0) - 0.058 * pow(absf(ca), 3.0) # malha50 comissura recolhida, espinho menor # malha49 comissura recolhida, espinho menor # malha47: comissura mais recolhida, espinho menor # malha46 # malha44: comissura redonda, sem espinho rosa # malha38: comissura afilada # olhos25: arco fino encostado na haste, sem crescente solto na bochecha
+		var center := Vector3(ca * 0.84, sa * (0.80 if sa > 0.0 else 0.52), 0.0) # olhos24: arco inferior recolhe ao queixo
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
 			var b := TAU * float(j) / float(minor)

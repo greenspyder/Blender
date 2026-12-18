@@ -103,7 +103,7 @@ const JAW_GLIDE_SPAN_DEG := 26.0
 ## cabeca contra-giram o mesmo total: boca/garganta/mira ficam onde
 ## estavam (selo nao regride), peitos encaram a camera nova do
 ## lado -X. Sinal medido no palco (render variante).
-const TORSO_YAW := 0.34 # malha49 tronco mais de frente # malha47 tronco mais de frente # malha46 tronco mais de frente # malha41 tronco menos diagonal # loop32c tronco mais de frente
+const TORSO_YAW := 0.36 # malha50 tronco mais de frente # malha49 tronco mais de frente # malha47 tronco mais de frente # malha46 tronco mais de frente # malha41 tronco menos diagonal # loop32c tronco mais de frente
 const GROSSA_CAMERA_EYE := Vector3(-0.28, 1.16, -1.14) # lado alto: perna dele sai da diagonal, ela cabeca/peitos/cintura (ref 5e, variantes lidas)
 const GROSSA_CAMERA_LOOK := Vector3(0.36, 0.96, -0.45)
 
@@ -231,7 +231,7 @@ func sample(t: float) -> Dictionary:
 	# DEF): sem girar o ORG, o tronco gira e os peitos ficam de
 	# perfil (medido: DEF-breast imovel com TORSO_YAW). ORG .004+
 	# e colado no DEF pelo palco, entao o rosto nao gira junto.
-	_add(out, "ORG-spine.003", Vector3(STRAIGHTEN_PITCH, 0.30, 0.0), Vector3.ZERO) # malha49 peitos alinhados ao tronco # peitos redondinhos virados p/ camera, forma H16 intacta
+	_add(out, "ORG-spine.003", Vector3(STRAIGHTEN_PITCH, 0.32, 0.0), Vector3.ZERO) # malha50 peitos alinhados ao tronco # peitos redondinhos virados p/ camera, forma H16 intacta
 	_add(out, "DEF-spine", Vector3.ZERO, Vector3(0.0, 0.04, -BODY_LOWER_M))
 	# Boca para a grossura: labios e queixo acompanham a abertura.
 	for bone in LIP_BOT_BONES:
