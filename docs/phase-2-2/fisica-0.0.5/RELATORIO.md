@@ -1244,3 +1244,29 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   bunda oclusa pela cadeira/massa dele; labio crescente rosa;
   franja domo. Folha scratch fisica005ba folha_005ba.jpg.
   Sem S25; 0.1/0.0.5 abertos.
+
+## 0.0.5bb — HyperDeep fisica+visual blow + bunda lado + olho refeito
+- Lucas: HyperDeep na questao fisica e visual do blow; refazer
+  nadegas/olhos autorizado se ajudar, frente/tras perfeitas.
+- Selo cheio palido abracando a haste (tubo 0.004+0.030 massa
+  baixo, comissura fina, tilt 0.18 p/ camera), bochecha/succao
+  pelo canal cheek fisico (nao so fase), lingua encaixada sob a
+  haste sem oval rosa solto; saliva/garganta/antecipatoria seguem
+  canais de contato runtime (ba). Variantes Godot real: A selo
+  quase igual sozinho (contato ocluso pela haste no perfil);
+  B camera frontal-lateral quase igual, revertida; C bochecha/
+  lingua/bunda ganho modesto; D olho ganho.
+- Bunda lado: LOWARC 0.055->0.072 so-z, X travado, opening
+  diff 0, frente/tras preservadas; titjob quase igual (296px).
+- Olho Claude refeito CEYE SX1.12 SY0.62: maior, visivel,
+  semicerrado sem arregalar; defaults bake reproduzem GLB
+  md5 979418fc.
+- Medidas blow funda 142,0/rasa 63,5mm lateral 0,0 dobra 6;
+  ride 92,5/9,4. Diff final x base >10: funda 1117 rasa 2071
+  base 499 opening 0 titjob 296 ride 1464 ass 1613. PASS
+  contact_physics, blow_grossa_xray, internal_anatomy,
+  male_body_toggle, pose_registry_contract. Folha scratch
+  fisica005bb folha_005bb.jpg.
+- Residual honesto: boca ainda oclusa pela haste no perfil,
+  massa marrom sob a mandibula na funda, bico inferior titjob
+  segue, franja domo. Sem S25; 0.1/0.0.5 abertos.

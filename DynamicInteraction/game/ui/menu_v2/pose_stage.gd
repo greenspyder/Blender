@@ -1006,7 +1006,7 @@ func _make_unit_torus() -> ArrayMesh:
 		# massa cima/baixo, comissura fina seguindo a bochecha (contato)
 		# 0.0.5r comissura mais fina seguindo bochecha, massa cima/baixo (contato)
 		# 0.0.5y labio contato comissura fina seguindo bochecha
-		var tube := 0.001 + 0.013 * pow(absf(sa), 1.7) + 0.013 * maxf(-sa, 0.0) - 0.012 * pow(absf(ca), 3.0) # 0.0.5av comissura fina, massa baixo, contato runtime
+		var tube := 0.004 + 0.030 * pow(absf(sa), 1.7) + 0.020 * maxf(-sa, 0.0) - 0.028 * pow(absf(ca), 3.0) # 0.0.5bb HyperDeep selo cheio palido abracando haste, comissura fina # 0.0.5av comissura fina, massa baixo, contato runtime
 		var center := Vector3(ca * 0.94, sa * (0.98 if sa > 0.0 else 0.90), -0.12 * pow(absf(sa), 2.0)) # 0.0.5r menos laco projetado # malha88 labios superior/inferior avancam sobre a haste (contato runtime)
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
@@ -1217,7 +1217,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		cam_dir0 = (_camera.global_position - origin).normalized()
 	var cam_radial0 := cam_dir0 - axis * cam_dir0.dot(axis)
 	cam_radial0 = cam_radial0.normalized() if cam_radial0.length() > 0.2 else side
-	var ring_tilt := 0.06 # 0.0.5t menos gancho # 0.0.5r menos gancho p/ camera # 0.0.5q selo acompanha haste sem virar gancho p/ camera # malha88 plano do selo vira p/ camera sem soltar da haste
+	var ring_tilt := 0.18 # 0.0.5bb HyperDeep selo vira p/ camera # 0.0.5t menos gancho # 0.0.5r menos gancho p/ camera # 0.0.5q selo acompanha haste sem virar gancho p/ camera # malha88 plano do selo vira p/ camera sem soltar da haste
 	var ring_up := (upv * cos(ring_tilt) + axis * sin(ring_tilt)).normalized()
 	var ring_axis := (-upv * sin(ring_tilt) + axis * cos(ring_tilt)).normalized()
 	var ring_basis := Basis(side * ring_r * 1.02, ring_up * ring_r * lerpf(1.00, 1.04, shallow),
@@ -1247,7 +1247,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		for i in 2:
 			var cheek_w := _bone_world(_skeleton, "DEF-cheek.B.L" if i == 0 else "DEF-cheek.B.R")
 			if cheek_w != Vector3.ZERO:
-				var suck_amt := clampf(suction, 0.0, 1.0)
+				var suck_amt := clampf(maxf(suction, _phys_value("cheek", 0.0)), 0.0, 1.0) # 0.0.5bb HyperDeep bochecha acompanha boca pelo contato
 				var mscale := 0.25 + 0.75 * suck_amt
 				_clavicle[i].visible = suck_amt > 0.08
 				_clavicle[i].global_transform = Transform3D(
@@ -1257,10 +1257,10 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# fora do anel e cresce; no pico recolhe sob a haste (ref d9988248).
 	# Camada 2: ponta maior e mais a frente na rasa — a ponta tem de
 	# ficar visivel sob a haste (refs novas; d9988248 t=1,5 s).
-	var tongue_basis := Basis(side * (0.024 + 0.006 * shallow),
+	var tongue_basis := Basis(side * (0.022 + 0.005 * shallow),
 		upv * (0.0060 + 0.0060 * shallow), axis * (0.012 + 0.018 * shallow)) # malha88 lingua sob a haste legivel # olhos19: lingua recolhe na funda # olhos19: lingua sob a haste legivel
 	var tongue_pos := ring_c - axis * (0.010 + 0.058 * shallow) \
-		- upv * (ring_r * lerpf(1.12, 1.28, shallow)) # olhos20: lingua encaixada sob a haste # olhos19: pressiona a haste
+		- upv * (ring_r * lerpf(1.02, 1.10, shallow)) # 0.0.5bb lingua encaixada, sem oval solto # olhos20: lingua encaixada sob a haste # olhos19: pressiona a haste
 	_tongue_tip.global_transform = Transform3D(tongue_basis, tongue_pos)
 	var cam_dir := -axis
 	if _camera != null:
