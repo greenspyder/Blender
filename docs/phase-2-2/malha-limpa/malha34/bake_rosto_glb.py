@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""malha42 (base malha41): blush largo/mecha orelha/olho semicerrado; ver malha42/RELATORIO.md.
+"""malha43 (base malha42): olho maior na malha + mecha afunilando; cap/escalpo e mecha separada rejeitados na folha (ver malha43/RELATORIO.md). Envs CAP/LOCK_SPLIT experimentais, default off.
+malha42: blush largo/mecha orelha/olho semicerrado.
 malha41: tronco/franja/olho/labio forma.
 malha40 (base malha34/35/36/39): passa remendo do rosto p/ malha GLB + estreita mandibula/bochecha.
 Uso: bake.py <A_estreitamento> <saida.glb>
@@ -178,9 +179,9 @@ for node in patch['nodes']:
         rest[:,0] -= rest[:,0].mean()
     rest = narrow(rest)
     if node['name'].startswith(('face_eye','face_lash','face_low','face_lid','face_limbal','face_iris','face_pupil','face_glint')):
-        c = rest.mean(0); rest = c + (rest-c)*np.array([E('EYE_X',1.14),E('EYE_Y',1.12),1.0])
+        c = rest.mean(0); rest = c + (rest-c)*np.array([E('EYE_X',1.28),E('EYE_Y',1.24),1.0])
         if 'iris' in node['name'] or 'pupil' in node['name'] or 'limbal' in node['name']:
-            rest = c + (rest-c)*E('IRIS_S',1.05)
+            rest = c + (rest-c)*E('IRIS_S',1.12)
         if E('EYE_CURVE',0.004): # malha41 olho menos planar, bulge z no centro
             rr=np.linalg.norm((rest-c)[:,:2],axis=1); rest[:,2]+=E('EYE_CURVE',0.004)*np.clip(1-(rr/0.030)**2,0,1)
     if node['name'].startswith('Blush'):
@@ -239,14 +240,35 @@ for row in range(rows-1):
     for k in range(cols-1):
         a = row*cols+k; idx += [a,a+1,a+cols, a+1,a+cols+1,a+cols]
 g['meshes'][HAIRF]['primitives'].append(prim(np.array(verts), idx, hair_mat, colors))
+if E('CAP',0):  # malha43 cap de escalpo assado sob a franja: folha estendida
+    # atras/abaixo da franja (z-8mm, mais larga/alta) p/ baixar a borda sem
+    # abrir escalpo de pele; cor cabelo chapada, sem fio (fundo, nao superficie)
+    cv=[]; cc=[]; ci=[]; crows,ccols = 22,49
+    for row in range(crows):
+        t = E('CAP_T0',-0.18) + (E('CAP_T1',1.37)-E('CAP_T0',-0.18))*row/(crows-1)
+        for k in range(ccols):
+            u = -1+2*k/(ccols-1); au = abs(u)
+            corner = smoothstep(0.70,1.0,au)
+            x = u*fw*E('CAP_W',1.05)*(1-0.04*max(t,0.0))
+            bottom = 1.682-0.010*au**3-0.013*corner**2-0.007*(1-au*au)
+            y = bottom+(E('FRINGE_H',0.145)-0.034*au*au)*t-E('FRINGE_FLAT',0.010)*t*t*(1-au*au)
+            z = 0.184-0.038*au*au-0.034*corner*(1-min(max(t,0.0),1.0))-0.048*t*t+0.003*math.sin(min(max(t,0.0),1.0)*math.pi)-E('CAP_ZOFF',0.008)
+            cv.append([x,y,z]); cc.append([E('CAP_COL',0.35)*E('VC_R',1.05),E('CAP_COL',0.35)*E('VC_G',0.95),E('CAP_COL',0.35)*E('VC_B',1.0),1.0])
+    for row in range(crows-1):
+        for k in range(ccols-1):
+            a = row*ccols+k; ci += [a,a+1,a+ccols, a+1,a+ccols+1,a+ccols]
+    g['meshes'][HAIRF]['primitives'].append(prim(np.array(cv), ci, hair_mat, cc))
+# malha43 LOCK_SPLIT=1: 2 clumps/lado (frente curta + tras), afunilando
+LOCK_SPECS = [(0.0,1.0,1.0)] if not E('LOCK_SPLIT',0) else [(0.024,0.52,0.90),(-0.028,0.60,1.02)]
 for sx in (-1.0,1.0):
+  for dz_off,hw_mul,len_mul in LOCK_SPECS:
     lv=[]; lc=[]; li=[]; lrows,lcols = 12,9
     for lrow in range(lrows):
         lt = lrow/(lrows-1)
-        cy = 1.765-E('LOCK_LEN',0.185)*lt
+        cy = 1.765-E('LOCK_LEN',0.185)*len_mul*lt
         cx = sx*(E('LOCK_CX',0.114)*(1-A*0.6)-0.004*lt)
-        cz = ((E('LOCK_CZ',0.068)) if sx>0 else 0.060)-0.012*lt+0.008*math.sin(lt*math.pi)
-        halfw = E('LOCK_HALFW',0.042)*(1-0.42*lt*lt)*(1-0.55*smoothstep(0.68,1.0,lt)**2)
+        cz = ((E('LOCK_CZ',0.068)) if sx>0 else 0.060)+dz_off-0.012*lt+0.008*math.sin(lt*math.pi)
+        halfw = E('LOCK_HALFW',0.042)*hw_mul*(1-E('LOCK_TAPER',0.60)*lt*lt)*(1-0.55*smoothstep(0.68,1.0,lt)**2)
         for lk in range(lcols):
             u = -1+2*lk/(lcols-1)
             lv.append([cx+0.010*(1-u*u), cy+0.008*u-0.014*lt**6*(0.5+0.5*math.sin(u*4.5+0.6)), cz+u*halfw])
