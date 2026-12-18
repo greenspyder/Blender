@@ -3570,8 +3570,8 @@ func _build_face_draw() -> void:
 		# Olhos7: abertura estreita da referencia, nao elipse/disco.
 		var eye := Vector3(0.0, -0.007, 0.0040)
 		var rx := 0.0225 # olhos16: olho mais largo/visivel
-		var up := 0.0098 # olhos16: abertura maior, iris nao some
-		var low_h := 0.0052 # olhos16
+		var up := 0.0052 # olhos17: +y local e baixo na tela (palpebra inferior)
+		var low_h := 0.0084 # olhos17: -y local e cima na tela (palpebra superior)
 		var tilt := -float(sx) * 0.0012 # olhos11: menos inclinado/plano
 		# Base unica da orbita: cobre os recortes da malha com o tom
 		# medido na pele (254,185,161), atras de branco/iris/cilios.
@@ -3584,18 +3584,18 @@ func _build_face_draw() -> void:
 		var shadow_pts: Array = []
 		for k in 33:
 			var u2 := -1.0 + 2.0 * float(k) / 32.0
-			shadow_pts.append(Vector3(u2 * rx * 0.92, eye.y + tilt * u2 + _eye_up_profile(u2, up) + 0.0055, 0.0022)) # olhos16: dobra
+			shadow_pts.append(Vector3(u2 * rx * 0.92, eye.y + tilt * u2 - _eye_low_profile(u2, low_h) - 0.0045, 0.0022)) # olhos16: dobra
 		var lid_shadow := _outline_curve3d(shadow_pts, 0.0042, Color(0.94, 0.70, 0.64)) # olhos16: sombra macia
 		lid_shadow.name = "RostoSombraPalpebra"; add_child(lid_shadow)
 		_front_outline["face_lid_shadow_%d" % sx] = lid_shadow
-		var iris_c := Vector3(-0.0015, -0.0022, 0.0025) # olhos16: iris menos baixa
-		var limbal := _face_iris_clipped(Vector3(iris_c.x, iris_c.y, 0.0028), 0.0120, eye, rx, up, low_h, tilt, Color(0.15, 0.06, 0.04)) # olhos16: anel escuro
+		var iris_c := Vector3(-0.0015, -0.0032, 0.0025) # olhos16: iris menos baixa
+		var limbal := _face_iris_clipped(Vector3(iris_c.x, iris_c.y, 0.0028), 0.0126, eye, rx, up, low_h, tilt, Color(0.15, 0.06, 0.04)) # olhos16: anel escuro
 		limbal.name = "RostoAnelLimbico"; add_child(limbal)
 		_front_outline["face_limbal_%d" % sx] = limbal
-		var iris := _face_iris_clipped(iris_c, 0.0110, eye, rx, up, low_h, tilt, Color(0.34, 0.16, 0.08))
+		var iris := _face_iris_clipped(iris_c, 0.0116, eye, rx, up, low_h, tilt, Color(0.34, 0.16, 0.08))
 		iris.name = "RostoIris"; add_child(iris)
 		_front_outline["face_iris_%d" % sx] = iris
-		var iris_light := _face_iris_clipped(Vector3(iris_c.x, iris_c.y - 0.0020, 0.0022), 0.0074, eye, rx, up, low_h, tilt, Color(0.52, 0.27, 0.14)) # olhos16
+		var iris_light := _face_iris_clipped(Vector3(iris_c.x, iris_c.y + 0.0020, 0.0022), 0.0074, eye, rx, up, low_h, tilt, Color(0.52, 0.27, 0.14)) # olhos16
 		iris_light.name = "RostoIrisClara"; add_child(iris_light)
 		_front_outline["face_iris_light_%d" % sx] = iris_light
 		var pupil := _face_iris_clipped(Vector3(iris_c.x, iris_c.y, 0.0018), 0.0040, eye, rx, up, low_h, tilt, Color(0.04, 0.02, 0.02))
@@ -3610,10 +3610,10 @@ func _build_face_draw() -> void:
 		for k in 33:
 			var u := -1.0 + 2.0 * float(k) / 32.0
 			var outer := clampf(float(sx) * u, 0.0, 1.0) # canto externo
-			var flick := 0.0032 * pow(smoothstep(0.72, 1.0, outer), 2.0)
-			lash_pts.append(Vector3(u * rx + float(sx) * flick, eye.y + tilt * u + _eye_up_profile(u, up) - 0.35 * flick, 0.0015 - 0.0035 * (1.0 - u * u)))
-			lash_widths.append(0.0018 + 0.0058 * pow(1.0 - u * u, 0.60) + 0.0026 * outer * (1.0 - outer)) # olhos16: cilio afilado
-			low_pts.append(Vector3(u * rx, eye.y + tilt * u - _eye_low_profile(u, low_h), 0.0016 - 0.0035 * (1.0 - u * u)))
+			var flick := 0.0075 * pow(smoothstep(0.68, 1.0, outer), 2.0) # olhos17: flick afiado
+			lash_pts.append(Vector3(u * rx + float(sx) * flick, eye.y + tilt * u - _eye_low_profile(u, low_h) - 0.42 * flick, 0.0015 - 0.0035 * (1.0 - u * u)))
+			lash_widths.append((0.0014 + 0.0046 * pow(1.0 - u * u, 0.55) + 0.0038 * outer * (1.0 - outer)) * (1.0 - 0.88 * smoothstep(0.80, 1.0, outer))) # olhos17: ponta fina
+			low_pts.append(Vector3(u * rx, eye.y + tilt * u + _eye_up_profile(u, up), 0.0016 - 0.0035 * (1.0 - u * u)))
 		var lash := _outline_curve3d_tapered(lash_pts, lash_widths, Color(0.04, 0.02, 0.03))
 		lash.name = "RostoCilios"; add_child(lash)
 		_front_outline["face_lash_%d" % sx] = lash
