@@ -926,3 +926,28 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   oval socket presente; perfil ride/titjob ainda bico baixo
   da flexao; labio crescente rosa; titjob braco cruza seios;
   franja domo; mancha coxa opening. Sem S25; 0.1/0.0.5 abertos.
+
+## 0.0.5ak/al — olho tecnica sandbox, bunda perfil, labio, titjob
+- Lucas: prova generica do Claude (anime_eye_proof, sem produto)
+  portada manualmente: superficie do olho curva com o rosto
+  (EYE_WRAP 0.006 + EYE_CURVE 0.007; plano = caco no perfil),
+  socket fechado em cor de sombra/cilio nunca pele
+  (SOCK 0.46/0.44 cor 0.68/0.42/0.38; A forte 0.55/0.32/0.30
+  escureceu demais, moderada p/ B final). Olho castanho da
+  Hibana mantido, sem bege oval descolado.
+- Bunda perfil: bojo posterior so z menor/largo/liso
+  (BUTT_PROFILE 0.034/Y0.94/SY0.72/SX0.16, x intocado frente/
+  tras preservadas) + recolhe posterior flexao 0.97 so
+  ride/ass/amazon/titjob (base/opening intactos; B quase nao
+  moveu titjob, bico e da flexao da pose).
+- Labio contato tubo 0.010+0.070 massa baixo +0.020
+  comissura -0.018 (runtime); titjob camera lateral-frontal
+  (-2.04/1.78/0.98). Defaults bake = final, md5 241c3ced.
+- Medidas: funda 142,0/rasa 63,5 mm, lateral 0,0/0,0, dobra 6;
+  ride 92,5/9,4. PASS contact_physics, blow_grossa_xray,
+  internal_anatomy, male_body_toggle, pose_registry_contract.
+- Residual honesto: olho blow ainda estranho no perfil (asa
+  preta do cilio/caco menor), socket oval presente de perto;
+  perfil ride/titjob bico baixo da flexao; labio crescente
+  rosa; titjob braco cruza seios; franja domo; mancha coxa
+  opening. Sem S25; 0.1/0.0.5 abertos.

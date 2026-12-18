@@ -192,8 +192,10 @@ for node in patch['nodes']:
             rest = c + (rest-c)*E('IRIS_S',1.20)
         if 'lid_shadow' in node['name']: # 0.0.5s sombra palpebra nao apaga iris
             rest[:,1] = c[1]+(rest[:,1]-c[1])*E('LID_Y',0.30)+E('LID_UP',0.016)
-        if E('EYE_CURVE',0.004): # malha41 olho menos planar, bulge z no centro
-            rr=np.linalg.norm((rest-c)[:,:2],axis=1); rest[:,2]+=E('EYE_CURVE',0.004)*np.clip(1-(rr/0.030)**2,0,1)
+        if E('EYE_CURVE',0.007): # malha41 olho menos planar, bulge z no centro
+            rr=np.linalg.norm((rest-c)[:,:2],axis=1); rest[:,2]+=E('EYE_CURVE',0.007)*np.clip(1-(rr/0.030)**2,0,1)
+        if E('EYE_WRAP',0.006): # tecnica sandbox olho: superficie curva com o rosto (plano = caco perfil)
+            rest[:,2]-=E('EYE_WRAP',0.006)*((rest[:,0]-c[0])/0.030)**2
     if node['name'].startswith('Blush'):
         c = rest.mean(0); rest[:,0]=c[0]+(rest[:,0]-c[0])*E('BLUSH_X',1.40); rest[:,1]=c[1]+(rest[:,1]-c[1])*E('BLUSH_Y',1.25)
         # achata a esfera contra a bochecha: disco macio na superficie
@@ -210,9 +212,9 @@ for node in patch['nodes']:
         g['meshes'][HEAD]['primitives'].append(prim(rest, node['idx'], mat, colors))
     else:
         if 'socket' in node['name'] or 'brow_fill' in node['name']:
-            c = rest.mean(0); rest = c + (rest-c)*np.array([E('SOCK_X',0.42),E('SOCK_Y',0.40),1.0])
+            c = rest.mean(0); rest = c + (rest-c)*np.array([E('SOCK_X',0.46),E('SOCK_Y',0.44),1.0])
             rest[:,0] -= np.sign(c[0])*E('SOCK_IN',0.032) # 0.0.5h socket acompanha olho
-            node = dict(node); node['color'] = [E('SOCK_R',0.90),E('SOCK_G',0.58),E('SOCK_B',0.50),1.0]
+            node = dict(node); node['color'] = [E('SOCK_R',0.68),E('SOCK_G',0.42),E('SOCK_B',0.38),1.0]
             if E('SOCK_FADE',0):
                 rr = np.linalg.norm((rest-c)[:,:2]/np.maximum(np.abs(rest-c)[:,:2].max(0),1e-6),axis=1)
                 al = np.clip(1.15-rr,0,1)**1.5
@@ -548,16 +550,16 @@ if E('THIGH_POS',0): # experimental off: losangos brancos na coxa (malha59 C4 re
 # Bojo posterior so em z na faixa da nadega (x intocado: silhueta
 # frente/tras preservada por construcao), envelope gaussiano por
 # banda; centro do sulco quase nao move. BUTT_PROFILE=0 reproduz base.
-if E('BUTT_PROFILE',0.040):
+if E('BUTT_PROFILE',0.034):
     for mesh in g['meshes']:
         for pr in mesh['primitives']:
             if g['materials'][pr['material']].get('name') != 'skin.001': continue
             pos = acc(pr['attributes']['POSITION']).astype(float)
             ax = np.abs(pos[:,0])
-            w = np.exp(-0.5*((ax-E('BUTT_AX',0.10))/E('BUTT_SX',0.13))**2) \
-              * np.exp(-0.5*((pos[:,1]-E('BUTT_Y',0.98))/E('BUTT_SY',0.60))**2) \
+            w = np.exp(-0.5*((ax-E('BUTT_AX',0.10))/E('BUTT_SX',0.16))**2) \
+              * np.exp(-0.5*((pos[:,1]-E('BUTT_Y',0.94))/E('BUTT_SY',0.72))**2) \
               * np.clip((-pos[:,2]-0.02)/0.08,0,1)
-            pos[:,2] -= E('BUTT_PROFILE',0.040)*w
+            pos[:,2] -= E('BUTT_PROFILE',0.034)*w
             write_acc(pr['attributes']['POSITION'], pos.astype('f4'))
 
 # malha59: mancha escura coxa interna opening (t0 e t2, dose0 do campo
