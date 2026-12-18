@@ -1300,3 +1300,40 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   funda segue (haste oclui mandibula no perfil), selo ainda
   fio palido, bico inferior titjob segue, franja domo.
   Sem S25; 0.1/0.0.5 abertos.
+
+## 0.0.5bd — HyperDeep mandibula antecipatoria, massa marrom sondada, bunda LOWARC
+
+- Sondas Godot real: massa marrom sob a mandibula na funda
+  persiste sem lingua, sem saliva, sem LipRing e sem corpo
+  dele (body_008); some sem a peca = peca inserida aparecendo
+  sob a mandibula no perfil, nao remendo. Fio palido persiste
+  sem saliva = lineart/selo, nao icicle.
+- Fisica (nao pose): mandibula nasce antecipada no alvo de
+  contato (antes nascia fechada e atrasava delta -40 mrad
+  contra o contato; agora delta +24 mrad abrindo), clamp sem
+  fechar contra o contato; labio inferior desce 0,020 e
+  superior sobe 0,010 com a abertura fisica; bochecha bulge
+  0,030 descendo (upv 0,55) e follow -0,034/-0,066 cobrindo
+  a mandibula; selo massa baixo tubo +0,034, centro p/ camera
+  0,020; lingua encaixada menor/recuada; saliva fio/ponte
+  finos alpha menor, sem fio solto.
+- Variantes rejeitadas (cuidado com o feio): camera eye.x
+  -0,46 (cabeca menor, massa igual); dobra 3/4,5/5,25 graus
+  (massa marrom menor, mas shard no rosto/nariz e medida de
+  dobra regride de 6 — mantida 6); bake olho CEYE SX1.12
+  SY0.60 com argumento A errado encolheu a cabeca — revertido
+  na hora, GLB restaurado md5 8290c65c, olho atual mantido
+  semicerrado castanho sem oval/asa.
+- Bunda lado: LOWARC 0,085->0,098 so-z, X travado, opening
+  diff 0, frente/tras preservadas; titjob/ride arco inferior
+  mais cheio no perfil.
+- Medidas blow funda 142,0/rasa 63,5 mm lateral 0,0/0,0
+  dobra 6; ride 92,5/9,4. Diff final x base >10: funda 5294
+  rasa 6422 base 39 opening 0 titjob 124 ride 2969 ass 584
+  amazon 118. PASS contact_physics, blow_grossa_xray,
+  internal_anatomy, male_body_toggle, pose_registry_contract.
+  Folha scratch fisica005bd folha_005bd.jpg + zoom_folha_005bd.jpg.
+- Residual honesto: massa marrom da peca sob a mandibula segue
+  menor na leitura mas presente; selo ainda fio palido no
+  perfil; bico inferior titjob segue; franja domo. Sem S25;
+  0.1/0.0.5 abertos.

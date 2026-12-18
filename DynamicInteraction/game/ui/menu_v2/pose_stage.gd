@@ -181,8 +181,9 @@ func _jaw_physics() -> void:
 	# succao via contact_physics), nao a fase autorada da pose.
 	var authored: float = clampf(_pose.lip_fraction(_pose.frame_for_time(_time)), 0.0, 1.0)
 	var target: float = _phys_value("mouth_open", authored) if _contact_phys != null else authored
-	if not _jaw_phys_init:
+	if not _jaw_phys_init and target > 0.05: # 0.0.5bd HyperDeep: mandibula nasce antecipada no contato, nao fechada atrasando
 		_jaw_phys = target
+		_jaw_vel = 0.0
 		_jaw_phys_init = true
 	var dt := 1.0 / 240.0
 	for _i in 4:
@@ -191,7 +192,7 @@ func _jaw_physics() -> void:
 		_jaw_phys = clampf(_jaw_phys + _jaw_vel * dt, 0.0, 1.0)
 	# Delta fisico sobre a pose autorada: boca abre o quanto o
 	# contato pede alem do autorado (limite anatomico no clamp).
-	var delta_rad := clampf((_jaw_phys - authored) * 0.08, -0.04, 0.07) # sem regredir profundidade/lateral
+	var delta_rad := clampf((_jaw_phys - authored) * 0.08, -0.015, 0.07) # 0.0.5bd sem fechar contra o contato # sem regredir profundidade/lateral
 	for bn in ["DEF-jaw", "DEF-chin"]:
 		var ji := _skeleton.find_bone(bn)
 		if ji >= 0 and absf(delta_rad) > 0.0005:
@@ -215,13 +216,13 @@ func _shape_blow_lips() -> void:
 		var i := _skeleton.find_bone(bn)
 		if i >= 0:
 			var p := _skeleton.get_bone_pose_position(i)
-			p.y -= 0.016 * extra # 0.0.5 labio inferior desce com a abertura fisica
+			p.y -= 0.020 * extra # 0.0.5bd labio inferior acompanha mandibula fisica # 0.0.5 labio inferior desce com a abertura fisica
 			_skeleton.set_bone_pose_position(i, p)
 	for bn in ["DEF-lip.T.L", "DEF-lip.T.R"]:
 		var i := _skeleton.find_bone(bn)
 		if i >= 0:
 			var p := _skeleton.get_bone_pose_position(i)
-			p.y += 0.008 * extra # 0.0.5 labio superior sobe menos (rosto intacto)
+			p.y += 0.010 * extra # 0.0.5bd # 0.0.5 labio superior sobe menos (rosto intacto)
 			_skeleton.set_bone_pose_position(i, p)
 
 
@@ -403,7 +404,7 @@ func _garganta_drop(s_m: float) -> float:
 # da garganta e a haste some dentro da boca. 3/0deg expunham a
 # lingua da malha como lamina rosa (pinagem removida abaixo).
 func _garganta_bend_deg(depth_m: float) -> float:
-	return 6.0 * smoothstep(0.025, 0.060, depth_m)
+	return 6.0 * smoothstep(0.025, 0.060, depth_m) # 0.0.5bd dobra 3/4.5/5.25 sondadas: massa menor mas shard rosto e medida regride
 
 
 ## Contato real do selo (Lucas 2026-12-17): labios/garganta comprimem
@@ -805,7 +806,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		if ccyc > 0.5:
 			cheek_suction = sin(TAU * (ccyc - 0.5))
 	var cheek_phys := _phys_value("cheek", cheek_shallow)
-	var cheek_follow := lerpf(-0.028, -0.060, clampf(cheek_phys, 0.0, 1.0)) - 0.012 * cheek_suction # 0.0.5 bochecha segue o selo fisico
+	var cheek_follow := lerpf(-0.034, -0.066, clampf(cheek_phys, 0.0, 1.0)) - 0.012 * cheek_suction # 0.0.5bd bochecha cobre mandibula # 0.0.5 bochecha segue o selo fisico
 	var corona_env := 0.0
 	if mat_name == "skin.lips" and deep_gate > 0.0:
 		var env_r: Array = []
@@ -881,11 +882,11 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			if mat_name == "skin.face.003" and r < seal_r + 0.130 \
 					and along > -0.07 and along < 0.09 and r > 0.004:
 				var fall := 1.0 - smoothstep(0.015, 0.135, world.distance_to(lip_c)) # olhos23: queda pela distancia a boca, chega na silhueta
-				var bulge := 0.027 * clampf(cheek_phys, 0.0, 1.0) # 0.0.5bc bochecha cheia cobre selo - 0.010 * cheek_suction # 0.0.5 massa da bochecha ao redor do selo
+				var bulge := 0.030 * clampf(cheek_phys, 0.0, 1.0) # 0.0.5bd massa desce p/ mandibula # 0.0.5bc bochecha cheia cobre selo - 0.010 * cheek_suction # 0.0.5 massa da bochecha ao redor do selo
 				var lat: float = radial.dot(side)
 				# olhos31: mandibula/bochecha estreitam p/ o eixo, boca segue selada
 				var taper: float = 0.030 * fall * smoothstep(0.020, 0.120, absf(lat)) # malha38: taper suave, sem degrau na bochecha
-				disp[vi] = (radial / r - upv * 0.35) * bulge * fall + axis * cheek_follow * fall - side * signf(lat) * taper
+				disp[vi] = (radial / r - upv * 0.55) * bulge * fall + axis * cheek_follow * fall - side * signf(lat) * taper
 				pinned[vi] = 1 # olhos23: difusao achatava o bulge, silhueta nao seguia
 			continue
 		var dir := radial / r if r > 0.004 else -upv
@@ -1006,7 +1007,7 @@ func _make_unit_torus() -> ArrayMesh:
 		# massa cima/baixo, comissura fina seguindo a bochecha (contato)
 		# 0.0.5r comissura mais fina seguindo bochecha, massa cima/baixo (contato)
 		# 0.0.5y labio contato comissura fina seguindo bochecha
-		var tube := 0.006 + 0.042 * pow(absf(sa), 1.7) + 0.028 * maxf(-sa, 0.0) - 0.036 * pow(absf(ca), 3.0) # 0.0.5bc selo cheio visivel perfil # 0.0.5bb HyperDeep selo cheio palido abracando haste, comissura fina # 0.0.5av comissura fina, massa baixo, contato runtime
+		var tube := 0.006 + 0.044 * pow(absf(sa), 1.7) + 0.034 * maxf(-sa, 0.0) - 0.038 * pow(absf(ca), 3.0) # 0.0.5bd selo massa baixo cobre mandibula # 0.0.5bc selo cheio visivel perfil # 0.0.5bb HyperDeep selo cheio palido abracando haste, comissura fina # 0.0.5av comissura fina, massa baixo, contato runtime
 		var center := Vector3(ca * 0.94, sa * (0.98 if sa > 0.0 else 0.90), -0.12 * pow(absf(sa), 2.0)) # 0.0.5r menos laco projetado # malha88 labios superior/inferior avancam sobre a haste (contato runtime)
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
@@ -1222,9 +1223,9 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	var ring_axis := (-upv * sin(ring_tilt) + axis * cos(ring_tilt)).normalized()
 	var ring_basis := Basis(side * ring_r * 1.02, ring_up * ring_r * lerpf(1.00, 1.04, shallow),
 		ring_axis * ring_r * lerpf(0.88, 1.05, shallow))
-	var ring_c: Vector3 = origin.lerp(fr["lip_c"], lerpf(0.83, 0.87, shallow) + 0.03 * suction) + cam_radial0 * 0.016 # 0.0.5bc centro do selo p/ camera, sem flutuar # olhos25: centro na boca, arco nao flutua na bochecha # olhos24: arco encostado, nao na frente da bochecha # olhos21: arco sobre a haste sem argola
+	var ring_c: Vector3 = origin.lerp(fr["lip_c"], lerpf(0.83, 0.87, shallow) + 0.03 * suction) + cam_radial0 * 0.020 # 0.0.5bd selo frente da haste # 0.0.5bc centro do selo p/ camera, sem flutuar # olhos25: centro na boca, arco nao flutua na bochecha # olhos24: arco encostado, nao na frente da bochecha # olhos21: arco sobre a haste sem argola
 	var ring_proj := lerpf(-0.008, -0.018, shallow) # malha88 selo na frente do contato, acompanhando a retirada # olhos20: sem laco na rasa # olhos19: labio na frente do selo, sem flutuar
-	_lip_ring.global_transform = Transform3D(ring_basis, ring_c + axis * ring_proj + upv * lerpf(0.002, -0.002, shallow)) # olhos24: centro sobe, sem arco no queixo # loop9: centro sobe na funda, arco superior cobre a massa marrom, arco superior cobre a massa marrom
+	_lip_ring.global_transform = Transform3D(ring_basis, ring_c + axis * ring_proj + upv * lerpf(0.004, -0.001, shallow)) # 0.0.5bd # olhos24: centro sobe, sem arco no queixo # loop9: centro sobe na funda, arco superior cobre a massa marrom, arco superior cobre a massa marrom
 	# 0.0.5: pads/cavidade seguem o contato fisico (abertura,
 	# succao na retirada, bochecha) ao redor da haste real.
 	var mouth_phys := _phys_value("mouth_open", 0.7)
@@ -1257,9 +1258,9 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# fora do anel e cresce; no pico recolhe sob a haste (ref d9988248).
 	# Camada 2: ponta maior e mais a frente na rasa — a ponta tem de
 	# ficar visivel sob a haste (refs novas; d9988248 t=1,5 s).
-	var tongue_basis := Basis(side * (0.018 + 0.004 * shallow), # 0.0.5bc lingua sem oval solto
-		upv * (0.0060 + 0.0060 * shallow), axis * (0.012 + 0.018 * shallow)) # malha88 lingua sob a haste legivel # olhos19: lingua recolhe na funda # olhos19: lingua sob a haste legivel
-	var tongue_pos := ring_c - axis * (0.010 + 0.058 * shallow) \
+	var tongue_basis := Basis(side * (0.016 + 0.004 * shallow),
+		upv * (0.0050 + 0.0050 * shallow), axis * (0.010 + 0.016 * shallow)) # 0.0.5bd # malha88 lingua sob a haste legivel # olhos19: lingua recolhe na funda # olhos19: lingua sob a haste legivel
+	var tongue_pos := ring_c - axis * (0.014 + 0.052 * shallow) \
 		- upv * (ring_r * lerpf(1.02, 1.10, shallow)) # 0.0.5bb lingua encaixada, sem oval solto # olhos20: lingua encaixada sob a haste # olhos19: pressiona a haste
 	_tongue_tip.global_transform = Transform3D(tongue_basis, tongue_pos)
 	var cam_dir := -axis
@@ -1272,7 +1273,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# so um pouco mais legivel que o filme base, sem placa branca.
 		var exit_saliva := _saliva[1].material_override as StandardMaterial3D
 		var exit_gloss := _saliva[0].material_override as StandardMaterial3D
-		exit_saliva.albedo_color.a = lerpf(0.025, 0.050, wet_exit) * (0.6 + 0.4 * _phys_value("saliva", 0.5)) # 0.0.5p multiplicador restaurado
+		exit_saliva.albedo_color.a = lerpf(0.018, 0.038, wet_exit) * (0.6 + 0.4 * _phys_value("saliva", 0.5)) # 0.0.5p multiplicador restaurado
 		exit_saliva.emission_energy_multiplier = lerpf(0.010, 0.030, wet_exit)
 		exit_gloss.albedo_color.a = lerpf(0.020, 0.038, wet_exit) # olhos21: filme sem placa cinza
 		exit_gloss.emission_energy_multiplier = lerpf(0.008, 0.020, wet_exit)
@@ -1309,7 +1310,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		var strand_axis := strand_side.cross(gravity_dir).normalized()
 		var strand_anchor := ring_c - axis * (0.034 + 0.010 * shallow) + cam_radial * (ring_r * 0.82) - upv * (ring_r * 0.72)
 		_saliva[1].global_transform = Transform3D(
-			Basis(strand_side * 0.0015 * thin, gravity_dir * strand_len * 0.5, strand_axis * 0.0015 * thin),
+			Basis(strand_side * 0.0011 * thin, gravity_dir * strand_len * 0.5, strand_axis * 0.0011 * thin),
 			strand_anchor + gravity_dir * strand_len * 0.5)
 		# 2: gota na ponta do fio (menor, junto do fio — ref: gota no
 		# labio inferior na retirada, nao blob flutuante)
@@ -1324,7 +1325,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# 3: ponte fina de saliva labio->haste no canto da boca
 		var bridge_len := 0.020 + 0.030 * shallow
 		_saliva[3].global_transform = Transform3D(
-			Basis(side * 0.0016, upv * 0.0016, axis * bridge_len * 0.5), # olhos21: ponte fina, sem oval
+			Basis(side * 0.0011, upv * 0.0011, axis * bridge_len * 0.5), # olhos21: ponte fina, sem oval
 			ring_c - axis * (0.010 + bridge_len * 0.5) + cam_radial * (ring_r * 0.92) - upv * (ring_r * 0.38))
 		# 4: segunda faixa de brilho molhado, lado inferior da haste
 		_saliva[4].global_transform = Transform3D(
