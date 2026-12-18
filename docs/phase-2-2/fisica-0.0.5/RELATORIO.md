@@ -1454,3 +1454,32 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   ainda nao abre com massa cima/baixo separada pela haste;
   massa marrom sob mandibula segue; bico inferior titjob
   menor nao fora; franja domo. Sem S25; 0.1/0.0.5 abertos.
+
+## 0.0.5bi — rosto quebrado, bege frente do olho, boca grudada
+
+- Lucas: blow destruida, rosto quebrado, olhos saindo fora,
+  bege na frente do olho, boca grudada na personagem.
+  Diagnostico por variantes no Godot real: o oval bege/laranja
+  frontal era o disco fill atras do olho multiplicado duas
+  vezes (material x cor de vertice, bege ao quadrado) somado
+  ao patch do socket; sem fill o buraco preto volta enorme
+  (B), socket em sombra vira disco laranja (G/H/I/J).
+- Final L: fill material pele uma vez (0.97/0.81/0.72) com
+  vertice branco, socket e brow fora (brow era shard preto no
+  perfil), olho do Claude assentado castanho semicerrado sem
+  bege/asa/oval frontal e perfil. Selo colado no contato
+  (lerp 0.68/0.74 -> 0.45/0.52, cam 0.055 -> 0.035), contato
+  runtime, boca abre pelo contato medido.
+- Rejeitadas cuidado com o feio: A olho baixo/menor + brow
+  shard, C olho alto, D pads labiais ovos rosa, E/F olho
+  branco arregalado. Defaults do bake reproduzem GLB md5
+  0f4cdc21 (A=0.13).
+- Medidas blow funda 142,0/rasa 63,5 mm lateral 0,0/0,0
+  dobra 6; ride 92,5/9,4. Diff final x base >10: funda 1638
+  rasa 2342 base 122 opening 937 titjob 12 ride 393.
+  PASS contact_physics, blow_grossa_xray FAILURES 0,
+  internal_anatomy, male_body_toggle, pose_registry_contract.
+  Folha scratch fisica005bi folha_005bi.jpg + zoom.
+- Residual honesto: nariz/bochecha ainda shard no perfil,
+  massa marrom sob mandibula segue, selo ainda fio, franja
+  domo, bico inferior titjob. Sem S25; 0.1/0.0.5 abertos.
