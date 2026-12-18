@@ -845,3 +845,23 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   oval socket menor presente; perfil ride ainda achatado sob
   massa dele; labio crescente rosa; titjob braco cruza seios;
   franja domo; mancha coxa opening. Sem S25; 0.1/0.0.5 abertos.
+
+## 0.0.5ag — arco perfil bunda, labio comissura, titjob lateral
+- Lucas: enquanto Claude ajusta olho, outras frentes: bunda
+  frente/tras perfeita preservar, lado/perfil nao redondo;
+  labio/titjob/fisica.
+- Variantes Godot real: A bojo posterior so z mais largo/liso
+  (BUTT_PROFILE 0.056/Y1.02/SY0.40/SX0.095; x intocado, frente
+  base diff 363px) arco titjob/ride mais cheio/redondo. C final
+  A + labio contato comissura fina positiva (tubo 0.018+0.092
+  massa baixo +0.022 comissura -0.010; runtime, nao forma
+  congelada) selo aberto mantido + titjob camera lateral
+  (-2.30/1.70/0.58). Defaults bake = final, md5 f9b89e60
+  reproduz GLB.
+- Medidas: funda 142,0/rasa 63,5 mm, lateral 0,0/0,0, dobra 6;
+  ride 92,5/9,4. PASS contact_physics, blow_grossa_xray,
+  internal_anatomy, male_body_toggle, pose_registry_contract.
+- Residual honesto: olho blow estranho (frente do Claude),
+  oval socket menor presente; perfil ride ainda achatado sob
+  massa dele; labio crescente rosa; titjob braco cruza seios;
+  franja domo; mancha coxa opening. Sem S25; 0.1/0.0.5 abertos.

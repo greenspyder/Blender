@@ -548,16 +548,16 @@ if E('THIGH_POS',0): # experimental off: losangos brancos na coxa (malha59 C4 re
 # Bojo posterior so em z na faixa da nadega (x intocado: silhueta
 # frente/tras preservada por construcao), envelope gaussiano por
 # banda; centro do sulco quase nao move. BUTT_PROFILE=0 reproduz base.
-if E('BUTT_PROFILE',0.052):
+if E('BUTT_PROFILE',0.056):
     for mesh in g['meshes']:
         for pr in mesh['primitives']:
             if g['materials'][pr['material']].get('name') != 'skin.001': continue
             pos = acc(pr['attributes']['POSITION']).astype(float)
             ax = np.abs(pos[:,0])
-            w = np.exp(-0.5*((ax-E('BUTT_AX',0.10))/E('BUTT_SX',0.090))**2) \
-              * np.exp(-0.5*((pos[:,1]-E('BUTT_Y',1.00))/E('BUTT_SY',0.34))**2) \
+            w = np.exp(-0.5*((ax-E('BUTT_AX',0.10))/E('BUTT_SX',0.095))**2) \
+              * np.exp(-0.5*((pos[:,1]-E('BUTT_Y',1.02))/E('BUTT_SY',0.40))**2) \
               * np.clip((-pos[:,2]-0.02)/0.08,0,1)
-            pos[:,2] -= E('BUTT_PROFILE',0.052)*w
+            pos[:,2] -= E('BUTT_PROFILE',0.056)*w
             write_acc(pr['attributes']['POSITION'], pos.astype('f4'))
 
 # malha59: mancha escura coxa interna opening (t0 e t2, dose0 do campo
