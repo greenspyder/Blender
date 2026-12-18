@@ -1532,13 +1532,13 @@ func _load_male() -> void:
 		for spine_bone in ["DEF-spine.001", "DEF-spine.002", "DEF-spine.003"]:
 			var sbi := _male_skeleton.find_bone(spine_bone)
 			if sbi >= 0:
-				_spin_bone(sbi, Vector3.RIGHT, 0.44)
-				# malha66/67/69/70: reclina 0,44x3 + lean -0,26x3 + yaw -0,19x3
+				_spin_bone(sbi, Vector3.RIGHT, 0.50)
+				# malha71: reclina 0,50x3 + lean -0,30x3 + yaw -0,19x3 (malha66/67/69/70: 0,44/-0,26)
 				# abre a janela central (olho/choker/seio dela aparecem);
 				# yaw +0,16 fechava e -0,22 apontava o ombro — rejeitados.
-				_spin_bone(sbi, Vector3.BACK, -0.26)
+				_spin_bone(sbi, Vector3.BACK, -0.30)
 				_spin_bone(sbi, Vector3.UP, -0.19)
-		# malha68/69/70: tronco/ombro/coxa dele finos 0,78 so na titjob (escala
+		# malha71: tronco/ombro dele finos 0,70, coxa 0,78 so na titjob (escala
 		# perpendicular, comprimento/pelve/peca intactos) — a massa
 		# diagonal dele fechava o centro (peca/rosto dela).
 		for thin_bone in ["DEF-spine.001", "DEF-spine.002", "DEF-spine.003",
@@ -1547,7 +1547,7 @@ func _load_male() -> void:
 			var tbi := _male_skeleton.find_bone(thin_bone)
 			if tbi >= 0:
 				var ts := _male_skeleton.get_bone_pose_scale(tbi)
-				var thin := 0.78 if thin_bone.contains("spine") else 0.78
+				var thin := 0.70 if thin_bone.contains("spine") or thin_bone.contains("shoulder") else 0.78
 				_male_skeleton.set_bone_pose_scale(tbi, Vector3(ts.x * thin, ts.y, ts.z * thin))
 	_seat_male_limbs()
 	_hide_male_clothes()
@@ -1615,11 +1615,11 @@ func _seat_male_limbs() -> void:
 		# dela e tampava a peca vertical; e o aperto nunca alcancava o
 		# seio (punho 194 mm abaixo do osso). Alvo no espaco do load
 		# (o aim translada ele -41/-83 mm depois): punho final em
-		# (+-0,27, 1,22, 0,22) malha63: maos baixas ao lado sem
+		# (+-0,27, 1,22, 0,22) malha63/71: maos baixas/largas/recuadas (+-0,43/0,90/0,44) sem
 		# aperto (largas na altura do seio cruzavam o braco sobre
 		# ela); offset do controle sobe ao contato no aperto cheio.
-		_ik_hand("L", Vector3(-0.37, 0.98, 0.36))
-		_ik_hand("R", Vector3(0.37, 0.98, 0.36))
+		_ik_hand("L", Vector3(-0.43, 0.90, 0.44))
+		_ik_hand("R", Vector3(0.43, 0.90, 0.44))
 		# malha64: joelho dobrado (canela -0,35) — perna reta longa
 		# cruzava ela; pe no apoio, pelve/peca intactos.
 		for side in ["L", "R"]:
