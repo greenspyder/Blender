@@ -80,7 +80,7 @@ const AO := 0.0            # oclusão do sulco (cor de vértice)
 const CROWN_SHADE := 0.0   # anti-lavagem local das coroas
 const N_WALL := 0.30        # normal da parede para fora
 const N_CROWN := 0.35       # normal da coroa para fora
-const MAX_DISP := 0.080 # 0.0.5bh teto acompanha LOWARC # 0.0.5bg teto saturava LOWARC/BRIDGE
+const MAX_DISP := 0.090 # 0.0.5bh teto acompanha LOWARC # 0.0.5bg teto saturava LOWARC/BRIDGE
 ## Nadegas6 (2026-12-15, base 04eb8e2): ID pass posterior ride/ass
 ## (raycast offline sobre malha skinada do palco) mostrou a prateleira
 ## = banda sacral de repouso y 1,11-1,18 (peso coluna, z~-0,02,
@@ -96,7 +96,7 @@ const BRIDGE := 0.040       # helper transicao coluna x coxa (-z)
 const TOPARC := 0.040       # arco do topo sacral (-z, y~1,14)
 const TOPARC_X := 0.0     # abertura lateral do arco/cintura
 const LIFT := 0.0          # contra-escuro do vale na flexao
-const LOWARC := 0.085 # 0.0.5bh arco inferior mais cheio X travado # 0.0.5bf arco inferior mais cheio, X travado # 0.0.5be arco inferior cheio X travado # 0.0.5bd arco inferior mais cheio, X travado # 0.0.5bc arco inferior cheio X travado # 0.0.5bb arco inferior mais cheio, X travado      # 0.0.5ba arco inferior (bico baixo), so -z, X travado
+const LOWARC := 0.100 # 0.0.5bh arco inferior mais cheio X travado # 0.0.5bf arco inferior mais cheio, X travado # 0.0.5be arco inferior cheio X travado # 0.0.5bd arco inferior mais cheio, X travado # 0.0.5bc arco inferior cheio X travado # 0.0.5bb arco inferior mais cheio, X travado      # 0.0.5ba arco inferior (bico baixo), so -z, X travado
 
 const PANTIES_COVERED_POSES := ["base"]
 const FIELD_ROLES := ["body_011", "dress_001", "panties_001"]
@@ -274,7 +274,7 @@ static func _field_mesh(mi: MeshInstance3D, w_mean: float, w_l: float, w_r: floa
 			# p/ o perfil fechar em arco, sem bico pontudo embaixo.
 			# So -z (profundidade), X travado: frente/tras preservadas.
 			# 0.0.5cj arco largo sem bico
-			var lowarc := exp(-pow((p.y - 0.92) / 0.18, 2.0)) \
+			var lowarc := exp(-pow((p.y - 0.90) / 0.20, 2.0)) \
 				* exp(-pow((ax - 0.085) / 0.090, 2.0))
 			var d := Vector3(
 				sgn * (LAT * wall + TOPARC_X * toparc) * env_side,

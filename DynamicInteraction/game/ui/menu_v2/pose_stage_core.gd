@@ -342,7 +342,7 @@ const HAIR_ALBEDO_SCALE := Vector3(1.0, 1.0, 1.0)
 ## modelo linear v0/v4 para o alvo V30 (auréola f_085: sRGB 226,154,183,
 ## R-G 72): render com ela 218,152,178 / 228,160,187 (L/R), rosa 89–93%,
 ## branco 0%. A luz global não muda (V-VAL-22 intacto).
-const NIPPLE_ALBEDO_SCALE := Vector3(1.10, 0.74, 0.84) # 0.0.5cj areola/bico legiveis ref blow, forma H16 intacta
+const NIPPLE_ALBEDO_SCALE := Vector3(1.16, 0.66, 0.78) # 0.0.5cj areola/bico legiveis ref blow, forma H16 intacta
 ## Haste da peça (titjob R5, aparência — "Fidelidade V30"): o albedo
 ## exportado da haste é bege pálido (skin.coc.001 linear 0,805/0,690/0,524,
 ## medido no penis_hibana.glb, HEAD 531b294) e, sob a luz do palco
@@ -1544,7 +1544,7 @@ func _load_male() -> void:
 	# senta no volume e o fechamento e giro.
 	for arm_bone in ["DEF-upper_arm.L", "DEF-upper_arm.R", "DEF-hand.L", "DEF-hand.R"]:
 		# 0.0.5ci ride: braco dele nao vira massa
-		var thick := (0.86 if _pose_id == "titjob" else (0.78 if _pose_id == "ride" else 1.26)) if arm_bone.contains("upper_arm") else (0.55 if _pose_id == "ride" else (0.58 if _pose_id == "titjob" else 0.79)) # 0.0.5cj ride braco sem massa
+		var thick := (0.86 if _pose_id == "titjob" else (0.84 if _pose_id == "ride" else 1.26)) if arm_bone.contains("upper_arm") else (0.70 if _pose_id == "ride" else (0.58 if _pose_id == "titjob" else 0.79)) # 0.0.5cj ride braco sem massa
 		var arm_idx := _male_skeleton.find_bone(arm_bone)
 		if arm_idx >= 0:
 			var cur_scale := _male_skeleton.get_bone_pose_scale(arm_idx)
@@ -4592,7 +4592,7 @@ func _apply_appearance_fixes() -> void:
 	_hide_shoes()
 	# malha88: amazon curl saturou (3,25 lia gaiola de dedos); volta p/ 2,35/2,50/2,20, mao 3D menos fragmentada sem copiar desenho 2D
 	# nesta pose (indicador da pose base segue residual).
-	_curl_fingers(_skeleton, {"01": 1.55, "02": 2.30, "03": 2.10} if _pose_id == "amazon" else FINGER_CURL) # 0.0.5cj amazon: dobra distal, menos garra
+	_curl_fingers(_skeleton, {"01": 1.75, "02": 2.45, "03": 2.25} if _pose_id == "amazon" else FINGER_CURL) # 0.0.5cj amazon: dobra distal, menos garra
 
 
 ## Guarda-roupa V30 (D-N7): o vestido branco comprido sai — no V30 nao ha

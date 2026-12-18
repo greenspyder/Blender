@@ -2258,3 +2258,21 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
 - Variantes renderizadas/lidas no Godot real: A arco inferior da nadega mais largo/cheio (`LOWARC 0,085`, centro y0,92 sigma 0,18, `BRIDGE/TOPARC 0,040`, teto 0,080; so profundidade, X travado, frente/tras preservadas) — perfil titjob fecha em arco mais cheio sem bico; B final A + areola/bico mais legiveis (`NIPPLE_ALBEDO_SCALE 1,10/0,74/0,84`, forma H16 intacta), `breast_jiggle` fisico gira/escala mais (0,070/0,050, volume conservado), amazon curl agrupado (1,55/2,30/2,10) dedos menos espalmados/garra.
 - Medidas: blow funda 149,9 / rasa 67,2 mm, lateral 0,0/0,0, dobra 10,4/4,6; ride 92,5/9,4, t25 115,0/7,4; amazon 68,6/99,4. PASS contact_physics, blow_grossa_xray, internal_anatomy, male_body_toggle, pose_registry_contract (FAILURES 0).
 - Residual honesto: titjob prateleira/bico menor mas presente e peca pouco legivel; ride ele massa reclinada sem rosto/braco legivel, rosto dela quebrado pelo cabelo; amazon garra/apontando e ele fundido seguem; blow/opening com DeepSeek, nao duplicados. Diferenca ref x jogo ainda reconhecivel.
+
+## 0.0.5cl — peitos, nadegas, ride/amazon (DeepSeek dono blow/opening)
+- Variantes Godot real: A arco inferior nadega mais cheio/largo
+  (LOWARC 0,085->0,100, centro y0,90 sigma 0,20, teto 0,090; so
+  profundidade/X travado) quase igual na folha, arco mais cheio no
+  zoom titjob; B areola/bico mais legiveis (NIPPLE 1,16/0,66/0,78,
+  H16 intacta) + amazon curl agrupado (1,75/2,45/2,25) dedos menos
+  espalmados; C final B + braco/mao dele no ride menos finos/garra
+  (upper 0,78->0,84, mao 0,55->0,70).
+- Medidas: blow funda 149,9 / rasa 67,2 mm, lateral 0,0/0,0, dobra
+  10,4/4,6; ride 92,5/9,4, t25 115,0/7,4; amazon 68,6/99,4. Diff
+  final x base >10: ride 10.056, amazon 10.871, titjob 696, base 0,
+  blow 122/115 px. PASS contact_physics, blow_grossa_xray,
+  internal_anatomy, male_body_toggle, pose_registry_contract.
+- Residual honesto: titjob bico/prateleira menor mas presente, peca
+  pouco legivel; ride ele massa reclinada, rosto dela quebrado pelo
+  cabelo; amazon garra/apontando e ele fundido seguem; areola ponto
+  rosa no zoom. Blow/opening com DeepSeek, nao duplicados.
