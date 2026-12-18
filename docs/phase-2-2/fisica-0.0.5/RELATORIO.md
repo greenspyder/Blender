@@ -1003,3 +1003,28 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   perfil ride/titjob bico baixo da flexao; labio crescente rosa;
   titjob braco cruza seios; franja domo; mancha coxa opening.
   Sem S25; 0.1/0.0.5 abertos.
+
+## 0.0.5ao — olho parede socket curva sombra, bunda flexao, labio
+- Lucas: tecnica generica do Claude (anime_eye_proof) na Hibana
+  castanha; buraco da pele/asa/socket parede; bunda flexao; labio.
+  Sonda sem face_brow_fill/face_lid_shadow: asa preta do perfil
+  persiste = buraco da pele, nao brow/lid desenhados. A lid fino
+  quase igual (71px funda). B parede socket curva maior em sombra
+  marrom (SOCK0.85/0.55 Z0.002 WRAP0.030 cor0.62/0.38/0.34) asa
+  preta vira sombra marrom; C forte (0.95/0.62 WRAP0.040) menor
+  ainda; D final intermediario SOCK0.90/0.58 Z0.003 WRAP0.035
+  cor0.66/0.41/0.37 EYE_Z0.007 WRAP0.012 — asa menor/marrom,
+  iris castanha visivel funda/rasa/frontal, sem bege oval.
+- Bunda: recolhe posterior flexao 0.91->0.89 so
+  ride/ass/amazon/titjob (base/opening intactos, frente/tras
+  preservadas). Labio contato tubo 0.005+0.052 comissura fina
+  (runtime). Defaults bake = final, md5 c6c14d7f reproduz GLB.
+- Medidas: funda 142,0/rasa 63,5 mm, lateral 0,0/0,0, dobra 6;
+  ride fase varia entre renders (92,4/9,4 base). PASS
+  contact_physics, blow_grossa_xray, internal_anatomy,
+  male_body_toggle, pose_registry_contract.
+- Residual honesto: olho blow ainda estranho no perfil (asa do
+  buraco menor/marrom, nao fora), socket sombra presente de
+  perto; perfil ride/titjob bico baixo da flexao; labio crescente
+  rosa; titjob braco cruza seios; franja domo; mancha coxa
+  opening. Sem S25; 0.1/0.0.5 abertos.
