@@ -3371,13 +3371,7 @@ func _build_front_outline() -> void:
 		var under := _outline_curve3d(pts, 0.0014, line) # malha44: curva peito sutil
 		under.name = "OutlinePeito"; add_child(under)
 		_front_outline["breast_%d" % int(sx)] = under
-		var apts: Array = []
-		for k in 25:
-			var a := TAU * float(k) / 24.0
-			apts.append(Vector3(cos(a) * 0.021, sin(a) * 0.018, 0.016 - 0.006 * absf(cos(a)))) # malha47: areola maior/macia em volta do bico
-		var areola := _outline_curve3d(apts, 0.0016, Color(0.80, 0.52, 0.54)) # malha47
-		areola.name = "OutlineAreola"; add_child(areola)
-		_front_outline["areola_%d" % int(sx)] = areola
+		# malha48: areola assada na fonte (COLOR_0), outline desenhado removido
 	# Dedos: cilindro fino entre juntas, deslocado p/ o dorso.
 	var finger_mat := _patch_mat(Color(0.60, 0.42, 0.38))
 	for side in ["L", "R"]:
@@ -3464,7 +3458,7 @@ func _update_front_outline() -> void:
 	for sx in [-1, 1]:
 		var side := "L" if sx > 0 else "R"
 		var nip := _bone_world(_skeleton, "breast.%s.004" % side)
-		for key in ["breast_%d" % sx, "areola_%d" % sx]:
+		for key in ["breast_%d" % sx]:
 			var node := _front_outline[key] as Node3D
 			node.visible = unclothed and nip != Vector3.ZERO
 			node.global_transform = Transform3D(body_basis, nip + front * 0.065)
@@ -4536,6 +4530,8 @@ func _override_skin_hair_albedo() -> void:
 			if nm.begins_with("hair.sam."):
 				dup.metallic_specular = 0.12 # cabelo preto sem placa roxa brilhante
 				dup.cull_mode = BaseMaterial3D.CULL_DISABLED
+			if nm == "skin.nipple.005":
+				dup.vertex_color_use_as_albedo = true # malha48: gradiente areola/bico no COLOR_0
 			if nm == "skin.001":
 				# COLOR_0 mescla cor nadega/costas/lados (2026-12-16); sem
 				# isto o importador ignora a cor por vertice da pele.

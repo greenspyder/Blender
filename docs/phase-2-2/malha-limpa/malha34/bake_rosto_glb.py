@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""malha47: topo franja chato+layer alta, blush largo macio, olho largo. malha45: franja clumps em camadas (NOTCH+LAYER) + mecha afunilando; malha44 (base malha43): blush macio + olho largo + mecha afunilando na malha; franja baixa abriu escalpo (rejeitada). malha43: olho maior + mecha; cap rejeitado. Envs CAP/LOCK_SPLIT experimentais, default off.
+"""malha48: areola/bico gradiente COLOR_0 na fonte + topo franja chato. malha47: topo franja chato+layer alta, blush largo macio, olho largo. malha45: franja clumps em camadas (NOTCH+LAYER) + mecha afunilando; malha44 (base malha43): blush macio + olho largo + mecha afunilando na malha; franja baixa abriu escalpo (rejeitada). malha43: olho maior + mecha; cap rejeitado. Envs CAP/LOCK_SPLIT experimentais, default off.
 malha42: blush largo/mecha orelha/olho semicerrado.
 malha41: tronco/franja/olho/labio forma.
 malha40 (base malha34/35/36/39): passa remendo do rosto p/ malha GLB + estreita mandibula/bochecha.
@@ -225,7 +225,7 @@ for row in range(rows):
         clump_c=(u+1)/2*E('CLUMPS',7)
         notch=E('NOTCH',0.014)*(0.5+0.5*math.cos(2*math.pi*clump_c))**E('NOTCH_POW',1.5)
         bottom = 1.682-E('FRINGE_DROP',0.0)-0.010*au**3-0.013*corner**2-0.007*(1-au*au)-E('TIP',0.026)*tip**1.6+notch*(1-0.35*corner)
-        y = bottom+(E('FRINGE_H',0.145)-0.034*au*au)*t-E('FRINGE_FLAT',0.022)*t*t*(1-au*au) # malha41 domo mais chato
+        y = bottom+(E('FRINGE_H',0.145)-0.034*au*au)*t-E('FRINGE_FLAT',0.027)*t*t*(1-au*au) # malha41 domo mais chato
         clump = 0.5+0.5*math.sin(u*5.0+0.9+1.4*t)
         z = 0.184-0.038*au*au-0.034*corner*(1-t)-0.048*t*t+0.003*math.sin(t*math.pi)+E('FRINGE_Z',0.0045)*math.sin(u*math.pi*7+0.8)*(1-t)+E('CLUMP_Z',0.003)*(clump**2-0.35)*math.sin(t*math.pi)
         verts.append([x,y,z])
@@ -255,7 +255,7 @@ if E('LAYER',1):  # malha45 hair cards em camadas: folha tras mais escura,
             clump_c=(u+1)/2*E('CLUMPS',7)+0.5
             notch=E('NOTCH',0.014)*(0.5+0.5*math.cos(2*math.pi*clump_c))**E('NOTCH_POW',1.5)
             bottom = 1.682-E('LAYER_DROP',0.016)-0.010*au**3-0.013*corner**2-0.007*(1-au*au)-E('TIP',0.026)*tip**1.6+notch*(1-0.35*corner)
-            y = bottom+(E('FRINGE_H',0.145)*E('LAYER_HM',1.14)-0.034*au*au)*t-E('FRINGE_FLAT',0.022)*0.5*t*t*(1-au*au) # malha47 layer mais alta cobre escalpo c/ topo chato
+            y = bottom+(E('FRINGE_H',0.145)*E('LAYER_HM',1.20)-0.034*au*au)*t-E('FRINGE_FLAT',0.027)*0.5*t*t*(1-au*au) # malha47 layer mais alta cobre escalpo c/ topo chato
             z = 0.184-E('LAYER_Z',0.005)-0.038*au*au-0.034*corner*(1-t)-0.048*t*t+0.003*math.sin(t*math.pi)
             lv2.append([x,y,z])
             strand = E('LAYER_COL',0.45)*(0.7+0.6*(0.5+0.5*math.sin(u*13+t*1.2+2.0)))
@@ -275,7 +275,7 @@ if E('CAP',0):  # malha43 cap de escalpo assado sob a franja: folha estendida
             corner = smoothstep(0.70,1.0,au)
             x = u*fw*E('CAP_W',1.05)*(1-0.04*max(t,0.0))
             bottom = 1.682-0.010*au**3-0.013*corner**2-0.007*(1-au*au)
-            y = bottom+(E('FRINGE_H',0.145)-0.034*au*au)*t-E('FRINGE_FLAT',0.022)*t*t*(1-au*au)
+            y = bottom+(E('FRINGE_H',0.145)-0.034*au*au)*t-E('FRINGE_FLAT',0.027)*t*t*(1-au*au)
             z = 0.184-0.038*au*au-0.034*corner*(1-min(max(t,0.0),1.0))-0.048*t*t+0.003*math.sin(min(max(t,0.0),1.0)*math.pi)-E('CAP_ZOFF',0.008)
             cv.append([x,y,z]); cc.append([E('CAP_COL',0.35)*E('VC_R',1.05),E('CAP_COL',0.35)*E('VC_G',0.95),E('CAP_COL',0.35)*E('VC_B',1.0),1.0])
     for row in range(crows-1):
@@ -303,6 +303,45 @@ for sx in (-1.0,1.0):
         for lk in range(lcols-1):
             a = lrow*lcols+lk; li += [a,a+1,a+lcols, a+1,a+lcols+1,a+lcols]
     g['meshes'][HAIRF]['primitives'].append(prim(np.array(lv), li, lock_mat, lc))
+
+# malha48: areola na fonte -- tint radial no COLOR_0 da pele (skin.001,
+# vertex_color_use_as_albedo no runtime multiplica o albedo) ao redor do
+# centro do bico (+-0.075, 1.349 medido na prim skin.nipple.005), queda
+# suave; bico material mais palido via env. Remendo OutlineAreola sai.
+if E('AREOLA_A',0.85) > 0:
+    for mesh in g['meshes']:
+        for pr in mesh['primitives']:
+            if g['materials'][pr['material']].get('name') != 'skin.001': continue
+            if 'COLOR_0' not in pr['attributes']: continue
+            pos = acc(pr['attributes']['POSITION'])
+            _a = g['accessors'][pr['attributes']['COLOR_0']]; _bv = g['bufferViews'][_a['bufferView']]
+            col = np.frombuffer(bytes(buf), dtype='f4', count=len(pos)*3, offset=_bv.get('byteOffset',0)).reshape(-1,3).copy().astype(float)  # COLOR_0 VEC4 no accessor, VEC3 empacotado
+            for sx in (-1.0, 1.0):
+                dxy = np.hypot((pos[:,0]-sx*0.075)/E('AREOLA_RX',1.0), (pos[:,1]-1.349)/E('AREOLA_RY',1.0))
+                w = np.clip(1.0-dxy/E('AREOLA_R',0.042), 0, 1)**1.5
+                w = w * np.clip((pos[:,2]-0.04)/0.06, 0, 1) * E('AREOLA_A',0.85)
+                tgt = np.array([E('AREOLA_TR',1.02), E('AREOLA_TG',0.68), E('AREOLA_TB',0.74)])
+                col *= (1.0-w[:,None]) + w[:,None]*tgt[None,:]
+            _raw = np.ascontiguousarray(col.astype('f4')).tobytes()
+            buf[_bv.get('byteOffset',0):_bv.get('byteOffset',0)+len(_raw)] = _raw
+for m in g['materials']:
+    if m.get('name') == 'skin.nipple.005' and E('NIP_SOFT',1):
+        m['pbrMetallicRoughness']['baseColorFactor'] = [E('NIP_R',0.88),E('NIP_G',0.52),E('NIP_B',0.55),1.0]
+
+
+# malha48 D: gradiente na prim do bico (COLOR_0 novo): centro rosa,
+# borda palida fundindo na pele = areola+bico na fonte, sem geometria nova
+if E('NIP_GRAD',1):
+    for mesh in g['meshes']:
+        for pr in mesh['primitives']:
+            if g['materials'][pr['material']].get('name') != 'skin.nipple.005': continue
+            pos = acc(pr['attributes']['POSITION'])
+            dxy = np.hypot((np.abs(pos[:,0])-0.075)/E('NIP_GX',1.0), (pos[:,1]-1.349)/E('NIP_GY',1.0))
+            t = np.clip(dxy/E('NIP_GR',0.030), 0, 1)**E('NIP_GPOW',1.4)
+            cen = np.array([1.0, E('NIP_CG',0.72), E('NIP_CB',0.78)])
+            edg = np.array([1.02, E('NIP_EG',1.50), E('NIP_EB',1.42)])
+            col = cen[None,:]*(1-t[:,None]) + edg[None,:]*t[:,None]
+            pr['attributes']['COLOR_0'] = add_acc(col.astype('f4'), 'VEC3', 5126)
 
 g['buffers'][0]['byteLength'] = len(buf)
 js = json.dumps(g).encode()
