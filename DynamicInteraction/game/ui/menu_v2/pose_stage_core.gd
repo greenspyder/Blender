@@ -1414,7 +1414,7 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 					var u := -1.0 + 2.0 * float(lk) / float(lcols - 1)
 					lv.append(Vector3(cx + 0.010 * (1.0 - u * u), cy + 0.008 * u, cz + u * halfw)) # olhos12: fita lateral, nao lamina frontal
 					ln.append(Vector3(sx, 0.2, 0.25).normalized())
-					var lstrand := 0.72 + 0.28 * (0.5 + 0.5 * sin(u * 9.0 + lt * 1.5)) # olhos13: fios na mecha
+					var lstrand := 0.86 + 0.14 * (0.5 + 0.5 * sin(u * 9.0 + lt * 1.5)) # olhos14: fio sutil
 					lc.append(Color(lstrand, lstrand, lstrand * 1.06, 1.0 - 0.35 * smoothstep(0.85, 1.0, lt)))
 					lb.append_array([head_bind, 0, 0, 0]); lw.append_array([1.0, 0.0, 0.0, 0.0])
 			for lrow in lrows - 1:
@@ -3532,7 +3532,7 @@ func _build_face_draw() -> void:
 		var tilt := -float(sx) * 0.0012 # olhos11: menos inclinado/plano
 		# Base unica da orbita: cobre os recortes da malha com o tom
 		# medido na pele (254,185,161), atras de branco/iris/cilios.
-		var socket := _face_disc(Vector3(float(sx) * 0.005, -0.007, 0.0055), 0.037 if sx < 0 else 0.033, 0.022 if sx < 0 else 0.019, Color(0.99, 0.81, 0.71))
+		var socket := _face_disc(Vector3(float(sx) * 0.008, -0.007, 0.0055), 0.042 if sx < 0 else 0.038, 0.024 if sx < 0 else 0.021, Color(0.99, 0.81, 0.71))
 		socket.name = "RostoBaseOrbital"; add_child(socket)
 		_front_outline["face_socket_%d" % sx] = socket
 		var almond := _face_almond(eye, rx, up, low_h, tilt, Color(0.99, 0.93, 0.89))
@@ -4812,7 +4812,7 @@ func _override_skin_hair_albedo() -> void:
 				var dup_fringe := mat.duplicate() as StandardMaterial3D
 				dup_fringe.albedo_texture = null
 				dup_fringe.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-				dup_fringe.albedo_color = Color(0.150, 0.150, 0.165)
+				dup_fringe.albedo_color = Color(0.095, 0.095, 0.108) # olhos14: preto da ref, nao placa cinza
 				dup_fringe.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 				dup_fringe.vertex_color_use_as_albedo = true
 				dup_fringe.roughness = 0.62
