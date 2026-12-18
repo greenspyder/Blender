@@ -2219,3 +2219,36 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   cabelo; amazon garra/apontando e ele fundido seguem;
   blow peitos forma H16 intacta, leitura segue com
   DeepSeek. Sem S25; 0.1/0.0.5 abertos.
+
+## 0.0.5cj — peitos/nadegas sem duplicar DeepSeek
+
+- Lucas: DeepSeek dono de blow/opening; melhorar outras frentes
+  (titjob/ride/amazon), peitos igual ref do blow por leitura/fisica e
+  nadegas redondas de perfil preservando frente/tras.
+- Variantes Godot real A-F lidas em folha/zoom: A camera titjob
+  frontal demais (perna dele domina, patch aparece) rejeitada; B
+  titjob 3/4 moderado + ride par/rosto; C areola/curva/brilho dos
+  peitos; D perna dele titjob e braco ride menos massa, amazon curl
+  distal; E arco nadega largo; F final arco inferior mais suave/largo
+  (LOWARC 0,140->0,070, centro y0,86->0,94, sigma y0,09->0,16/x0,06->
+  0,09, BRIDGE/TOPARC/MAX_DISP menores), so profundidade/X travado e
+  so ride/ass/amazon/titjob — base/opening/blow fora do campo.
+- Peitos: forma H16 intacta; areola/bico mais legiveis
+  (NIPPLE_ALBEDO_SCALE 1,05/0,82/0,90), curva inferior mais presente
+  na superficie, brilho de volume fora da blow e breast_jiggle gira
+  o osso (0,055 rad x canal) alem de escalar com volume conservado.
+- Titjob camera 3/4 moderada (rosto/peitos/peca mais legiveis sem a
+  perna dele dominar como na A); ride camera par/rosto; amazon maos
+  com dobra mais distal (1,35/2,45/2,30), menos garra/apontando.
+- Medidas: blow funda 149,9 / rasa 67,2 mm, lateral 0,0/0,0, dobra
+  10,4/4,6; ride 92,4-92,5/9,4 e t25 115,0/7,4 no limite; amazon
+  68,6/99,4. Diff final x base >10: base frente 1.248 (so leitura
+  peitos, silhueta preservada), titjob 320.164, ride 239.037,
+  amazon 13.499, blow 2.577 px. PASS contact_physics FAILURES 0,
+  blow_grossa_xray FAILURES 0, internal_anatomy, male_body_toggle,
+  pose_registry_contract.
+- Residual honesto: titjob bico inferior da nadega e perna dele a
+  direita seguem; ride rosto quebrado pelo cabelo e ele massa
+  reclinada; amazon garra/apontando e ele fundido seguem; peitos
+  areola ainda ponto rosa no zoom, nao disco largo da ref. Sem S25;
+  0.1/0.0.5 abertos.

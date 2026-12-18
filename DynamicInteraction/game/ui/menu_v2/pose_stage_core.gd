@@ -342,7 +342,7 @@ const HAIR_ALBEDO_SCALE := Vector3(1.0, 1.0, 1.0)
 ## modelo linear v0/v4 para o alvo V30 (auréola f_085: sRGB 226,154,183,
 ## R-G 72): render com ela 218,152,178 / 228,160,187 (L/R), rosa 89–93%,
 ## branco 0%. A luz global não muda (V-VAL-22 intacto).
-const NIPPLE_ALBEDO_SCALE := Vector3(1.0, 1.0, 1.0) # H16: albedo do GLB ja e o rosa autorado (0.86,0.30,0.40); escala antiga escurecia p/ roxo
+const NIPPLE_ALBEDO_SCALE := Vector3(1.05, 0.82, 0.90) # 0.0.5cj areola/bico legiveis ref blow, forma H16 intacta
 ## Haste da peça (titjob R5, aparência — "Fidelidade V30"): o albedo
 ## exportado da haste é bege pálido (skin.coc.001 linear 0,805/0,690/0,524,
 ## medido no penis_hibana.glb, HEAD 531b294) e, sob a luz do palco
@@ -1544,7 +1544,7 @@ func _load_male() -> void:
 	# senta no volume e o fechamento e giro.
 	for arm_bone in ["DEF-upper_arm.L", "DEF-upper_arm.R", "DEF-hand.L", "DEF-hand.R"]:
 		# 0.0.5ci ride: braco dele nao vira massa
-		var thick := (0.86 if _pose_id == "titjob" else (0.85 if _pose_id == "ride" else 1.26)) if arm_bone.contains("upper_arm") else (0.60 if _pose_id == "ride" else (0.58 if _pose_id == "titjob" else 0.79))
+		var thick := (0.86 if _pose_id == "titjob" else (0.78 if _pose_id == "ride" else 1.26)) if arm_bone.contains("upper_arm") else (0.55 if _pose_id == "ride" else (0.58 if _pose_id == "titjob" else 0.79)) # 0.0.5cj ride braco sem massa
 		var arm_idx := _male_skeleton.find_bone(arm_bone)
 		if arm_idx >= 0:
 			var cur_scale := _male_skeleton.get_bone_pose_scale(arm_idx)
@@ -1574,7 +1574,7 @@ func _load_male() -> void:
 			var tbi := _male_skeleton.find_bone(thin_bone)
 			if tbi >= 0:
 				var ts := _male_skeleton.get_bone_pose_scale(tbi)
-				var thin := 0.78 if thin_bone.contains("spine") or thin_bone.contains("shoulder") else 0.68
+				var thin := 0.78 if thin_bone.contains("spine") or thin_bone.contains("shoulder") else 0.60 # 0.0.5cj perna dele nao domina titjob
 				_male_skeleton.set_bone_pose_scale(tbi, Vector3(ts.x * thin, ts.y, ts.z * thin))
 	_seat_male_limbs()
 	_hide_male_clothes()
@@ -3429,7 +3429,7 @@ func _build_front_outline() -> void:
 			var y := sin(a) * 0.054 - 0.002
 			var z := -0.030 + 0.028 * absf(sin(a)) - 0.020 * absf(cos(a))
 			pts.append(Vector3(x, y, z))
-		var under := _outline_curve3d(pts, 0.0014, line) # malha44: curva peito sutil
+		var under := _outline_curve3d(pts, 0.0017, Color(0.50, 0.32, 0.32)) # 0.0.5cj curva inferior peito ref blow
 		under.name = "OutlinePeito"; add_child(under)
 		_front_outline["breast_%d" % int(sx)] = under
 		# malha48: areola assada na fonte (COLOR_0), outline desenhado removido
@@ -3522,7 +3522,7 @@ func _update_front_outline() -> void:
 		for key in ["breast_%d" % sx]:
 			var node := _front_outline[key] as Node3D
 			node.visible = unclothed and nip != Vector3.ZERO
-			node.global_transform = Transform3D(body_basis, nip + front * 0.065)
+			node.global_transform = Transform3D(body_basis, nip + front * 0.072) # 0.0.5cj curva na superficie
 	# Dedos: dorso p/ tras nas poses de costas, p/ frente nas demais.
 	var dorsal := -front if _pose_id in ["opening", "ass", "amazon", "ride"] else front
 	for side in ["L", "R"]:
@@ -3611,9 +3611,10 @@ func _apply_player_controls() -> void:
 		if br_idx >= 0:
 			var bfr := _frame_bone("DEF-breast" + sfx, offsets)
 			_skeleton.set_bone_pose_rotation(br_idx,
-				bfr["rot"] * Quaternion(Vector3.UP, _controles.breast_turn(side, _phys_value("breast_" + side, float(_controles.breast[side]["value"])))))
+				bfr["rot"] * Quaternion(Vector3.UP, _controles.breast_turn(side, _phys_value("breast_" + side, float(_controles.breast[side]["value"]))))
+				* Quaternion(Vector3.RIGHT, 0.055 * _phys_value("breast_jiggle", 0.0))) # 0.0.5cj balanco fisico gira, nao so escala
 			var dent := 1.0 - 0.12 * _phys_value("hand_mass", 0.0) * _phys_value("breast_" + side, 0.0) # 0.0.5f mao-massa denta
-			var jig := 1.0 + 0.050 * _phys_value("breast_jiggle", 0.0) # 0.0.5h balanco fisico, volume conserva
+			var jig := 1.0 + 0.040 * _phys_value("breast_jiggle", 0.0) # 0.0.5h balanco fisico, volume conserva
 			_skeleton.set_bone_pose_scale(br_idx,
 				(bfr["scale"] as Vector3) * _controles.breast_scale(side, _phys_value("breast_" + side, float(_controles.breast[side]["value"]))) * Vector3((1.0 + (1.0 - dent) * 0.5) / sqrt(jig), dent * jig, (1.0 + (1.0 - dent) * 0.5) / sqrt(jig)))
 		var arm_idx := _skeleton.find_bone("DEF-upper_arm" + sfx)
@@ -4591,7 +4592,7 @@ func _apply_appearance_fixes() -> void:
 	_hide_shoes()
 	# malha88: amazon curl saturou (3,25 lia gaiola de dedos); volta p/ 2,35/2,50/2,20, mao 3D menos fragmentada sem copiar desenho 2D
 	# nesta pose (indicador da pose base segue residual).
-	_curl_fingers(_skeleton, {"01": 2.05, "02": 2.20, "03": 1.95} if _pose_id == "amazon" else FINGER_CURL) # 0.0.5ci amazon: mao relaxada, menos garra/apontando
+	_curl_fingers(_skeleton, {"01": 1.35, "02": 2.45, "03": 2.30} if _pose_id == "amazon" else FINGER_CURL) # 0.0.5cj amazon: dobra distal, menos garra
 
 
 ## Guarda-roupa V30 (D-N7): o vestido branco comprido sai — no V30 nao ha
@@ -4806,8 +4807,8 @@ func _override_skin_hair_albedo() -> void:
 				dup.vertex_color_use_as_albedo = true
 				# mesma leitura de pele no corpo inteiro: especular baixo
 				# (lados da nadega estouravam branco vs centro/costas)
-				dup.metallic_specular = 0.02 if _pose_id == "blow_grossa" else 0.12 # loop8: tracos amarelos = especular na clavicula
-				dup.roughness = 0.98 if _pose_id == "blow_grossa" else 0.92
+				dup.metallic_specular = 0.02 if _pose_id == "blow_grossa" else 0.22 # 0.0.5cj brilho volume peitos ref blow
+				dup.roughness = 0.98 if _pose_id == "blow_grossa" else 0.82 # 0.0.5cj volume sem estourar
 			if textured:
 				# Albedo branco x textura: a escala multiplica a textura.
 				dup.albedo_color = Color(scale.x, scale.y, scale.z, 1.0).linear_to_srgb()
