@@ -1380,18 +1380,18 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 				var bottom := 1.668 - 0.010 * pow(au, 3.0) \
 						- 0.013 * corner * corner \
 						- 0.007 * (1.0 - au * au) \
-						- 0.0160 * pow(tip_dip, 1.6) # olhos26: pontas pontiagudas de mecha na borda (ref), sem sulco
+						- 0.0190 * pow(tip_dip, 1.6) # olhos30: pontas de mecha mais legiveis na borda
 				var y := bottom + (0.178 - 0.034 * au * au) * t # olhos24: topo sobrepoe escalpo, sem buraco # olhos15: topo mantido c/ franja baixa
 				var z := 0.184 - 0.038 * au * au - 0.034 * corner * (1.0 - t) - 0.048 * t * t \
 						+ 0.003 * sin(t * PI) + 0.0015 * sin(u * PI * 9.0) * (1.0 - t)
 				verts.append(Vector3(x, y, z))
 				normals.append(Vector3(u * 0.55, 0.55, 1.0).normalized())
-				var strand := 0.76 + 0.24 * (0.5 + 0.5 * sin(u * 13.0 + t * 1.2)) # olhos19: faixas largas, sem nervura
+				var strand := 0.64 + 0.36 * (0.5 + 0.5 * sin(u * 13.0 + t * 1.2)) # olhos30: separacao de mecha da franja, sem nervura
 				# olhos15: ponta da mecha levemente mais clara na borda
 				strand *= 1.0 + 0.20 * pow(1.0 - t, 3.0) * tip_dip
 				strand *= 1.0 - 0.22 * pow(1.0 - tip_dip, 2.0) * pow(1.0 - t, 1.5) # olhos26: vao escuro entre pontas, some p/ cima (sem nervura)
 				strand *= 1.0 + 0.42 * exp(-pow((t - 0.72) * 4.5, 2.0)) # olhos19: brilho macio (olhos25: banda forte nao leu, revertida)
-				strand *= 1.0 + 0.38 * exp(-pow((t - 0.52 - 0.16 * u) * 3.6, 2.0)) # olhos26: brilho diagonal quebra o domo liso
+				strand *= 1.0 + 0.38 * exp(-pow((t - 0.52 - 0.16 * u) * 3.6, 2.0)) # olhos26: brilho diagonal quebra o domo liso (olhos30: forte nao leu, revertido)
 				colors.append(Color(strand, strand, strand * 1.06, 1.0))
 				bones.append_array([head_bind, 0, 0, 0]); weights.append_array([1.0, 0.0, 0.0, 0.0])
 		for row in rows - 1:
@@ -1427,8 +1427,8 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 					var u := -1.0 + 2.0 * float(lk) / float(lcols - 1)
 					lv.append(Vector3(cx + 0.010 * (1.0 - u * u), cy + 0.008 * u - 0.014 * pow(lt, 6.0) * (0.5 + 0.5 * sin(u * 4.5 + 0.6)), cz + u * halfw)) # olhos26: pontas de mecha na borda inferior
 					ln.append(Vector3(sx, 0.2, 0.25).normalized())
-					var lstrand := 0.54 + 0.54 * (0.5 + 0.5 * sin(u * 4.5 + lt * 1.0)) # olhos26: mechas laterais com contraste, sem massa unica
-					var lalpha := (1.0 - 0.80 * smoothstep(0.78, 1.0, lt)) * (1.0 - 0.62 * exp(-pow((u - 0.18) * 5.0, 2.0)) * (1.0 - 0.35 * lt)) # olhos19: fenda entre mechas (olhos25: 2a fenda expoe espinho cinza, revertida)
+					var lstrand := 0.44 + 0.62 * (0.5 + 0.5 * sin(u * 4.5 + lt * 1.0)) # olhos30: mecha lateral separada, sem massa unica
+					var lalpha := (1.0 - 0.80 * smoothstep(0.78, 1.0, lt)) * (1.0 - 0.62 * exp(-pow((u - 0.18) * 5.0, 2.0)) * (1.0 - 0.35 * lt)) * (1.0 - 0.38 * exp(-pow((u + 0.42) * 6.0, 2.0)) * smoothstep(0.25, 0.75, lt)) # olhos30: 2a fenda parcial so embaixo, sem espinho
 					lc.append(Color(lstrand, lstrand, lstrand * 1.06, lalpha))
 					lb.append_array([head_bind, 0, 0, 0]); lw.append_array([1.0, 0.0, 0.0, 0.0])
 			for lrow in lrows - 1:
@@ -3579,7 +3579,7 @@ func _build_face_draw() -> void:
 		var tilt := -float(sx) * 0.0012 # olhos11: menos inclinado/plano
 		# Base unica da orbita: cobre os recortes da malha com o tom
 		# medido na pele (254,185,161), atras de branco/iris/cilios.
-		var socket := _face_disc(Vector3(float(sx) * 0.008, -0.007, 0.0055), 0.048 if sx < 0 else 0.044, 0.021 if sx < 0 else 0.019, Color(0.98, 0.80, 0.71)) # olhos25: base orbital sem oval palido sob o olho
+		var socket := _face_disc(Vector3(float(sx) * 0.008, -0.007, 0.0055), 0.044 if sx < 0 else 0.041, 0.017 if sx < 0 else 0.016, Color(0.99, 0.78, 0.70)) # olhos30: base orbital menor/rosada, sem oval palido sob o olho
 		socket.name = "RostoBaseOrbital"; add_child(socket)
 		_front_outline["face_socket_%d" % sx] = socket
 		var almond := _face_almond(eye, rx, up, low_h, tilt, Color(0.96, 0.86, 0.82)) # olhos26: esclera rosada da ref, sem cunha branca no canto
@@ -3599,13 +3599,13 @@ func _build_face_draw() -> void:
 		var iris := _face_iris_clipped(iris_c, 0.0154, eye, rx, up, low_h, tilt, Color(0.34, 0.16, 0.08))
 		iris.name = "RostoIris"; add_child(iris)
 		_front_outline["face_iris_%d" % sx] = iris
-		var iris_light := _face_iris_clipped(Vector3(iris_c.x, iris_c.y + 0.0024, 0.0022), 0.0100, eye, rx, up, low_h, tilt, Color(0.52, 0.27, 0.14)) # olhos16
+		var iris_light := _face_iris_clipped(Vector3(iris_c.x, iris_c.y + 0.0024, 0.0022), 0.0100, eye, rx, up, low_h, tilt, Color(0.58, 0.31, 0.16)) # olhos30: luz da iris
 		iris_light.name = "RostoIrisClara"; add_child(iris_light)
 		_front_outline["face_iris_light_%d" % sx] = iris_light
 		var pupil := _face_iris_clipped(Vector3(iris_c.x, iris_c.y, 0.0018), 0.0052, eye, rx, up, low_h, tilt, Color(0.04, 0.02, 0.02))
 		pupil.name = "RostoPupila"; add_child(pupil)
 		_front_outline["face_pupil_%d" % sx] = pupil
-		var glint := _face_disc(Vector3(iris_c.x - 0.0032, -0.0072, 0.0012), 0.0021, 0.0017, Color(1.0, 0.98, 0.94)) # olhos16: brilho legivel
+		var glint := _face_disc(Vector3(iris_c.x - 0.0032, -0.0072, 0.0012), 0.0028, 0.0022, Color(1.0, 0.98, 0.94)) # olhos30: brilho maior da ref
 		glint.name = "RostoBrilhoOlho"; add_child(glint)
 		_front_outline["face_glint_%d" % sx] = glint
 		var lash_pts: Array = []
@@ -3621,7 +3621,7 @@ func _build_face_draw() -> void:
 		var lash := _outline_curve3d_tapered(lash_pts, lash_widths, Color(0.04, 0.02, 0.03))
 		lash.name = "RostoCilios"; add_child(lash)
 		_front_outline["face_lash_%d" % sx] = lash
-		var low := _outline_curve3d(low_pts, 0.0024, Color(0.50, 0.28, 0.27)) # olhos27: linha inferior legivel da ref, olho menos adesivo
+		var low := _outline_curve3d(low_pts, 0.0030, Color(0.55, 0.30, 0.29)) # olhos30: linha inferior legivel
 		low.name = "RostoPalpebraBaixa"; add_child(low)
 		_front_outline["face_low_%d" % sx] = low
 		var brow_pts: Array = []
