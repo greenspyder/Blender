@@ -200,6 +200,8 @@ for node in patch['nodes']:
             rr=np.linalg.norm((rest-c)[:,:2],axis=1); rest[:,2]+=E('EYE_CURVE',0.010)*np.clip(1-(rr/0.030)**2,0,1)
         if E('EYE_WRAP',0.024): # tecnica sandbox olho: superficie curva com o rosto (plano = caco perfil)
             rest[:,2]-=E('EYE_WRAP',0.024)*((rest[:,0]-c[0])/0.030)**2
+    if node['name'] == 'Blush2' and not E('BLUSH2',0):
+        continue # 0.0.5br Blush2 entre olhos lia fio vermelho no nariz
     if node['name'].startswith('Blush'):
         c = rest.mean(0); rest[:,0]=c[0]+(rest[:,0]-c[0])*E('BLUSH_X',1.70); rest[:,1]=c[1]+(rest[:,1]-c[1])*E('BLUSH_Y',1.25)
         # achata a esfera contra a bochecha: disco macio na superficie

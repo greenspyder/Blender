@@ -459,7 +459,8 @@ func _blow_compress_piece(fr: Dictionary, canal_depth: float) -> void:
 				var g_seal := exp(-pow((along - 0.012) / 0.026, 2.0))
 				var g_throat := exp(-pow((along - 0.085) / 0.042, 2.0)) * deep
 				var g_bulge := exp(-pow((along + 0.038) / 0.020, 2.0))
-				var frac := seal_amt * g_seal + 0.040 * g_throat - 0.022 * g_bulge
+				var g_inserted := smoothstep(-0.010, 0.050, along) * (1.0 - smoothstep(0.125, 0.165, along)) * deep
+				var frac := seal_amt * g_seal + 0.040 * g_throat + 0.200 * g_inserted - 0.022 * g_bulge
 				if absf(frac) < 0.002:
 					continue
 				var delta_w := -radial * frac
@@ -880,7 +881,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			# cavidade). So face, perto da boca, sem olho (distancia
 			# ao lip_c ja limita a 0,20 m; along limita a banda).
 			if mat_name == "skin.face.003" and r < seal_r + 0.170 \
-					and along > -0.07 and along < 0.14 and r > 0.004 and rel.dot(upv) < -0.005: # 0.0.5bq campo abaixo da boca: fio vermelho nariz era crease do campo
+					and along > -0.07 and along < 0.14 and r > 0.004 and rel.dot(upv) < -0.035: # 0.0.5bq campo abaixo da boca: fio vermelho nariz era crease do campo
 				var fall := 1.0 - smoothstep(0.015, 0.110, world.distance_to(lip_c)) # olhos23: queda pela distancia a boca, chega na silhueta
 				var bulge := 0.028 * lerpf(0.55, 1.0, clampf(cheek_phys, 0.0, 1.0)) # 0.0.5be massa deslocada na funda cobre mandibula # 0.0.5bd massa desce p/ mandibula # 0.0.5bc bochecha cheia cobre selo - 0.010 * cheek_suction # 0.0.5 massa da bochecha ao redor do selo
 				var lat: float = radial.dot(side)
@@ -1131,7 +1132,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			pmat.roughness = 0.55
 			pad.material_override = pmat
 			pad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			pad.visible = false # 0.0.5bn pads ovos rosa nariz/queixo de novo, rejeitados
+			pad.visible = false # 0.0.5br pads ovos rosa, rejeitados
 			add_child(pad)
 			_lip_pads.append(pad)
 		_oral_cavity = MeshInstance3D.new()
@@ -1146,7 +1147,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		cmat.roughness = 0.9
 		_oral_cavity.material_override = cmat
 		_oral_cavity.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		_oral_cavity.visible = false # 0.0.5bn bolsa nao leu com pads, rejeitada
+		_oral_cavity.visible = true # 0.0.5br bolsa oral interior
 		add_child(_oral_cavity)
 	# malha34: blush e primitiva do GLB; SuckMark fica (contato/succao).
 	if _clavicle.is_empty():
@@ -1236,18 +1237,18 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# 0.0.5bl prova cabeca portada: labio superior ancorado no
 		# cranio, inferior segue mandibula/abertura fisica, cantos
 		# recuam; fitas chatas na pele, nao ovos nem anel solto.
-		var gap := ring_r * lerpf(0.78, 0.98, mouth_phys)
-		var pad_h := 0.005 + 0.003 * mouth_phys
+		var gap := ring_r * lerpf(0.52, 0.66, mouth_phys)
+		var pad_h := 0.0045 + 0.0025 * mouth_phys
 		var contact_c: Vector3 = (origin - axis * 0.012).lerp(fr["lip_c"], 0.55)
 		_lip_pads[0].global_transform = Transform3D(
-			Basis(side * ring_r * 0.85, upv * pad_h, axis * 0.012),
-			contact_c + upv * gap + cam_radial0 * ring_r * 0.55 - axis * 0.004)
+			Basis(side * ring_r * 0.52, upv * pad_h, axis * 0.020),
+			contact_c + upv * gap + cam_radial0 * ring_r * 0.16 - axis * 0.010)
 		_lip_pads[1].global_transform = Transform3D(
-			Basis(side * ring_r * 0.88, upv * (pad_h * 1.2), axis * 0.014),
-			contact_c - upv * (gap + 0.006 * mouth_phys) + cam_radial0 * ring_r * 0.55 - axis * (0.006 + 0.006 * shallow))
+			Basis(side * ring_r * 0.55, upv * (pad_h * 1.25), axis * 0.022),
+			contact_c - upv * (gap + 0.006 * mouth_phys) + cam_radial0 * ring_r * 0.16 - axis * (0.010 + 0.006 * shallow))
 		_oral_cavity.global_transform = Transform3D(
-			Basis(side * ring_r * 0.50, upv * gap * 0.70, axis * 0.004),
-			origin + axis * 0.010)
+			Basis(side * ring_r * 0.42, upv * gap * 0.55, axis * 0.014),
+			origin + axis * 0.018 + cam_radial0 * ring_r * 0.18)
 	if _clavicle.size() == 2 and _skeleton != null:
 		for i in 2:
 			var cheek_w := _bone_world(_skeleton, "DEF-cheek.B.L" if i == 0 else "DEF-cheek.B.R")

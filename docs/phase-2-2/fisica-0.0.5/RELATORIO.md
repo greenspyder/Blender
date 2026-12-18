@@ -1724,3 +1724,33 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   fonte limpa / DeepSeek e a rota), boca ainda arco fino,
   entrada badge zoom maximo, maos palidas, mancha coxa,
   franja domo. Sem S25; 0.1/0.0.5 abertos.
+
+## 0.0.5br — fonte limpa boca: bolsa oral, clipping, fio
+
+- Lucas: fazer fonte limpa rosto nos (fenda/bolsa boca grudada,
+  massa marrom, fio vermelho, olhos assentados); vagina fisica
+  depois. DeepSeek aguardando ordem, nao enviado.
+- Variantes Godot real: A/B compressao inserida 0.15/0.35 quase
+  iguais sozinhas; C pads+bag ovos rosa nariz/queixo rejeitada;
+  D pads pequenos ainda ovos; E bolsa oral escura + compressao
+  inserida 0.20 (garganta comprime a haste inserida, contato
+  runtime) massa marrom menor e interior da boca le no perfil;
+  F sem Blush2 na fonte (bake) quase igual; G final campo da
+  bochecha so abaixo de rel.upv<-0.035 — massa marrom sob a
+  mandibula menor na funda, boca com interior escuro grudado
+  no contato. Pads seguem invisiveis (ovos). Defaults do bake
+  reproduzem GLB md5 8a37c116.
+- Sondas fio vermelho: persiste sem outline/lineart, LipRing,
+  SuckMark, TongueTip, Saliva, face_nose (bake SKIP), blush
+  inteiro (bake SKIP) e Blush2 fora — crease da pele do nariz
+  no perfil, residual nomeado, nao remendo novo.
+- Medidas: blow funda 142,0 / rasa 63,5 mm, lateral 0,0/0,0,
+  dobra 6. PASS contact_physics FAILURES 0, blow_grossa_xray
+  FAILURES 0, internal_anatomy, male_body_toggle,
+  pose_registry_contract.
+- Residual honesto: massa marrom menor mas presente, fio
+  vermelho do nariz segue, boca ainda sem massa labial
+  cima/baixo separada (pads viram ovo), lagrima olho rasa,
+  franja domo, entrada badge zoom maximo. Sem S25;
+  0.1/0.0.5 abertos. Proxima: vagina fisica colada no sulco
+  abrindo igual referencia, ou fenda/bolsa na pele da fonte.
