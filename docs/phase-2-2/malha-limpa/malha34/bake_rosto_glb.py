@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""malha52: franja folha mais baixa (layer compensa), mecha cheia gaps fechados/orelha, olho/blush/bico, tronco/espinho. malha51: franja 5 clumps baixa sem pente, mecha cheia/orelha, olho/blush/bico, tronco/espinho. malha50: topo franja liso (TOP_SMOOTH), olho chato, blush largo, mecha larga. malha49: franja 6 clumps baixa, mecha split afunilando, olho/blush largos, bico/areola fonte. malha48: areola/bico gradiente COLOR_0 na fonte + topo franja chato. malha47: topo franja chato+layer alta, blush largo macio, olho largo. malha45: franja clumps em camadas (NOTCH+LAYER) + mecha afunilando; malha44 (base malha43): blush macio + olho largo + mecha afunilando na malha; franja baixa abriu escalpo (rejeitada). malha43: olho maior + mecha; cap rejeitado. Env CAP experimental default off; LOCK_SPLIT malha49 default on.
+"""malha53: franja borda sobe olho visivel (M-bangs gaps), olho maior, mecha fina/curta, blush rosa. malha52: franja folha mais baixa (layer compensa), mecha cheia gaps fechados/orelha, olho/blush/bico, tronco/espinho. malha51: franja 5 clumps baixa sem pente, mecha cheia/orelha, olho/blush/bico, tronco/espinho. malha50: topo franja liso (TOP_SMOOTH), olho chato, blush largo, mecha larga. malha49: franja 6 clumps baixa, mecha split afunilando, olho/blush largos, bico/areola fonte. malha48: areola/bico gradiente COLOR_0 na fonte + topo franja chato. malha47: topo franja chato+layer alta, blush largo macio, olho largo. malha45: franja clumps em camadas (NOTCH+LAYER) + mecha afunilando; malha44 (base malha43): blush macio + olho largo + mecha afunilando na malha; franja baixa abriu escalpo (rejeitada). malha43: olho maior + mecha; cap rejeitado. Env CAP experimental default off; LOCK_SPLIT malha49 default on.
 malha42: blush largo/mecha orelha/olho semicerrado.
 malha41: tronco/franja/olho/labio forma.
 malha40 (base malha34/35/36/39): passa remendo do rosto p/ malha GLB + estreita mandibula/bochecha.
@@ -179,17 +179,17 @@ for node in patch['nodes']:
         rest[:,0] -= rest[:,0].mean()
     rest = narrow(rest)
     if node['name'].startswith(('face_eye','face_lash','face_low','face_lid','face_limbal','face_iris','face_pupil','face_glint')):
-        c = rest.mean(0); rest = c + (rest-c)*np.array([E('EYE_X',1.50),E('EYE_Y',1.10),1.0])
+        c = rest.mean(0); rest = c + (rest-c)*np.array([E('EYE_X',1.50),E('EYE_Y',1.30),1.0])
         if 'iris' in node['name'] or 'pupil' in node['name'] or 'limbal' in node['name']:
-            rest = c + (rest-c)*E('IRIS_S',1.12)
-        if E('EYE_CURVE',0.014): # malha41 olho menos planar, bulge z no centro
-            rr=np.linalg.norm((rest-c)[:,:2],axis=1); rest[:,2]+=E('EYE_CURVE',0.014)*np.clip(1-(rr/0.030)**2,0,1)
+            rest = c + (rest-c)*E('IRIS_S',1.20)
+        if E('EYE_CURVE',0.018): # malha41 olho menos planar, bulge z no centro
+            rr=np.linalg.norm((rest-c)[:,:2],axis=1); rest[:,2]+=E('EYE_CURVE',0.018)*np.clip(1-(rr/0.030)**2,0,1)
     if node['name'].startswith('Blush'):
         c = rest.mean(0); rest[:,0]=c[0]+(rest[:,0]-c[0])*E('BLUSH_X',2.35); rest[:,1]=c[1]+(rest[:,1]-c[1])*E('BLUSH_Y',1.55)
         # achata a esfera contra a bochecha: disco macio na superficie
         rest[:,2] = 0.168 + (rest[:,2]-c[2])*0.15
         r = np.linalg.norm(rest[:,:2]-c[:2], axis=1)
-        alpha = np.power(np.clip(1.0-r/max(r.max(),1e-6),0,1), E('BLUSH_POW',0.45))*E('BLUSH_A',0.22)
+        alpha = np.power(np.clip(1.0-r/max(r.max(),1e-6),0,1), E('BLUSH_POW',0.60))*E('BLUSH_A',0.32)
         colors = np.column_stack([np.ones(len(rest)),np.ones(len(rest)),np.ones(len(rest)),alpha])
         mat = material('rosto.blush', [0.99,0.50,0.51,1.0], blend=True)
         g['meshes'][HEAD]['primitives'].append(prim(rest, node['idx'], mat, colors))
@@ -223,9 +223,9 @@ for row in range(rows):
         x = u*fw*(1-0.04*t)
         tip = (0.5+0.5*math.sin(u*11+1.3))*(0.45+0.55*(0.5+0.5*math.sin(u*4-0.7)))
         clump_c=(u+1)/2*E('CLUMPS',5)
-        notch=E('NOTCH',0.007)*(0.5+0.5*math.cos(2*math.pi*clump_c))**E('NOTCH_POW',2.2)
-        bottom = 1.682-E('FRINGE_DROP',0.002)-0.010*au**3-0.013*corner**2-0.007*(1-au*au)-E('TIP',0.027)*tip**1.6+notch*(1-0.35*corner)
-        y = bottom+(E('FRINGE_H',0.128)-0.034*au*au)*t-E('FRINGE_FLAT',0.034)*t*t*(1-au*au) # malha41 domo mais chato
+        notch=E('NOTCH',0.012)*(0.5+0.5*math.cos(2*math.pi*clump_c))**E('NOTCH_POW',2.2)
+        bottom = 1.682-E('FRINGE_DROP',0.002)-0.010*au**3-0.013*corner**2-0.007*(1-au*au)-E('TIP',0.018)*tip**1.6+notch*(1-0.35*corner)
+        y = bottom+(E('FRINGE_H',0.122)-0.034*au*au)*t-E('FRINGE_FLAT',0.034)*t*t*(1-au*au) # malha41 domo mais chato
         # malha50 TOP_SMOOTH: variacao tip/notch da borda inferior nao pode
         # propagar ate o topo (silhueta espinhosa); amortece com t^2
         _bs = 1.682-E('FRINGE_DROP',0.002)-0.010*au**3-0.013*corner**2-0.007*(1-au*au)
@@ -257,9 +257,9 @@ if E('LAYER',1):  # malha45 hair cards em camadas: folha tras mais escura,
             x = u*fw*E('LAYER_W',1.03)*(1-0.04*t)
             tip = (0.5+0.5*math.sin(u*11+1.3+2.2))*(0.45+0.55*(0.5+0.5*math.sin(u*4-0.7+1.1)))
             clump_c=(u+1)/2*E('CLUMPS',5)+0.5
-            notch=E('NOTCH',0.007)*(0.5+0.5*math.cos(2*math.pi*clump_c))**E('NOTCH_POW',2.2)
-            bottom = 1.682-E('LAYER_DROP',0.016)-0.010*au**3-0.013*corner**2-0.007*(1-au*au)-E('TIP',0.027)*tip**1.6+notch*(1-0.35*corner)
-            y = bottom+(E('FRINGE_H',0.128)*E('LAYER_HM',1.36)-0.034*au*au)*t-E('FRINGE_FLAT',0.034)*0.5*t*t*(1-au*au) # malha47 layer mais alta cobre escalpo c/ topo chato
+            notch=E('NOTCH',0.012)*(0.5+0.5*math.cos(2*math.pi*clump_c))**E('NOTCH_POW',2.2)
+            bottom = 1.682-E('LAYER_DROP',0.016)-0.010*au**3-0.013*corner**2-0.007*(1-au*au)-E('TIP',0.018)*tip**1.6+notch*(1-0.35*corner)
+            y = bottom+(E('FRINGE_H',0.122)*E('LAYER_HM',1.42)-0.034*au*au)*t-E('FRINGE_FLAT',0.034)*0.5*t*t*(1-au*au) # malha47 layer mais alta cobre escalpo c/ topo chato
             _bs = 1.682-E('LAYER_DROP',0.016)-0.010*au**3-0.013*corner**2-0.007*(1-au*au)
             y += (_bs-bottom)*t*t*E('TOP_SMOOTH',0.85)
             z = 0.184-E('LAYER_Z',0.005)-0.038*au*au-0.034*corner*(1-t)-0.048*t*t+0.003*math.sin(t*math.pi)
@@ -281,7 +281,7 @@ if E('CAP',0):  # malha43 cap de escalpo assado sob a franja: folha estendida
             corner = smoothstep(0.70,1.0,au)
             x = u*fw*E('CAP_W',1.05)*(1-0.04*max(t,0.0))
             bottom = 1.682-0.010*au**3-0.013*corner**2-0.007*(1-au*au)
-            y = bottom+(E('FRINGE_H',0.128)-0.034*au*au)*t-E('FRINGE_FLAT',0.034)*t*t*(1-au*au)
+            y = bottom+(E('FRINGE_H',0.122)-0.034*au*au)*t-E('FRINGE_FLAT',0.034)*t*t*(1-au*au)
             z = 0.184-0.038*au*au-0.034*corner*(1-min(max(t,0.0),1.0))-0.048*t*t+0.003*math.sin(min(max(t,0.0),1.0)*math.pi)-E('CAP_ZOFF',0.008)
             cv.append([x,y,z]); cc.append([E('CAP_COL',0.35)*E('VC_R',1.05),E('CAP_COL',0.35)*E('VC_G',0.95),E('CAP_COL',0.35)*E('VC_B',1.0),1.0])
     for row in range(crows-1):
@@ -295,10 +295,10 @@ for sx in (-1.0,1.0):
     lv=[]; lc=[]; li=[]; lrows,lcols = 12,9
     for lrow in range(lrows):
         lt = lrow/(lrows-1)
-        cy = 1.765-E('LOCK_LEN',0.186)*len_mul*lt
+        cy = 1.765-E('LOCK_LEN',0.170)*len_mul*lt
         cx = sx*(E('LOCK_CX',0.118)*(1-A*0.6)-0.004*lt)
         cz = ((E('LOCK_CZ',0.068)) if sx>0 else 0.060)+dz_off-0.012*lt+0.008*math.sin(lt*math.pi)
-        halfw = E('LOCK_HALFW',0.062)*hw_mul*(1-E('LOCK_TAPER',0.52)*lt*lt)*(1-0.55*smoothstep(0.68,1.0,lt)**2)
+        halfw = E('LOCK_HALFW',0.050)*hw_mul*(1-E('LOCK_TAPER',0.45)*lt*lt)*(1-0.55*smoothstep(0.68,1.0,lt)**2)
         for lk in range(lcols):
             u = -1+2*lk/(lcols-1)
             lv.append([cx+0.010*(1-u*u), cy+0.008*u-0.014*lt**6*(0.5+0.5*math.sin(u*4.5+0.6)), cz+u*halfw])
