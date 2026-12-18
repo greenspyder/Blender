@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""malha43 (base malha42): olho maior na malha + mecha afunilando; cap/escalpo e mecha separada rejeitados na folha (ver malha43/RELATORIO.md). Envs CAP/LOCK_SPLIT experimentais, default off.
+"""malha44 (base malha43): blush macio + olho largo + mecha afunilando na malha; franja baixa abriu escalpo (rejeitada). malha43: olho maior + mecha; cap rejeitado. Envs CAP/LOCK_SPLIT experimentais, default off.
 malha42: blush largo/mecha orelha/olho semicerrado.
 malha41: tronco/franja/olho/labio forma.
 malha40 (base malha34/35/36/39): passa remendo do rosto p/ malha GLB + estreita mandibula/bochecha.
@@ -179,9 +179,9 @@ for node in patch['nodes']:
         rest[:,0] -= rest[:,0].mean()
     rest = narrow(rest)
     if node['name'].startswith(('face_eye','face_lash','face_low','face_lid','face_limbal','face_iris','face_pupil','face_glint')):
-        c = rest.mean(0); rest = c + (rest-c)*np.array([E('EYE_X',1.28),E('EYE_Y',1.24),1.0])
+        c = rest.mean(0); rest = c + (rest-c)*np.array([E('EYE_X',1.32),E('EYE_Y',1.12),1.0])
         if 'iris' in node['name'] or 'pupil' in node['name'] or 'limbal' in node['name']:
-            rest = c + (rest-c)*E('IRIS_S',1.12)
+            rest = c + (rest-c)*E('IRIS_S',1.05)
         if E('EYE_CURVE',0.004): # malha41 olho menos planar, bulge z no centro
             rr=np.linalg.norm((rest-c)[:,:2],axis=1); rest[:,2]+=E('EYE_CURVE',0.004)*np.clip(1-(rr/0.030)**2,0,1)
     if node['name'].startswith('Blush'):
@@ -189,7 +189,7 @@ for node in patch['nodes']:
         # achata a esfera contra a bochecha: disco macio na superficie
         rest[:,2] = 0.168 + (rest[:,2]-c[2])*0.15
         r = np.linalg.norm(rest[:,:2]-c[:2], axis=1)
-        alpha = np.power(np.clip(1.0-r/max(r.max(),1e-6),0,1), E('BLUSH_POW',1.65))*E('BLUSH_A',0.70)
+        alpha = np.power(np.clip(1.0-r/max(r.max(),1e-6),0,1), E('BLUSH_POW',2.2))*E('BLUSH_A',0.52)
         colors = np.column_stack([np.ones(len(rest)),np.ones(len(rest)),np.ones(len(rest)),alpha])
         mat = material('rosto.blush', [0.99,0.50,0.51,1.0], blend=True)
         g['meshes'][HEAD]['primitives'].append(prim(rest, node['idx'], mat, colors))
@@ -268,7 +268,7 @@ for sx in (-1.0,1.0):
         cy = 1.765-E('LOCK_LEN',0.185)*len_mul*lt
         cx = sx*(E('LOCK_CX',0.114)*(1-A*0.6)-0.004*lt)
         cz = ((E('LOCK_CZ',0.068)) if sx>0 else 0.060)+dz_off-0.012*lt+0.008*math.sin(lt*math.pi)
-        halfw = E('LOCK_HALFW',0.042)*hw_mul*(1-E('LOCK_TAPER',0.60)*lt*lt)*(1-0.55*smoothstep(0.68,1.0,lt)**2)
+        halfw = E('LOCK_HALFW',0.038)*hw_mul*(1-E('LOCK_TAPER',0.78)*lt*lt)*(1-0.55*smoothstep(0.68,1.0,lt)**2)
         for lk in range(lcols):
             u = -1+2*lk/(lcols-1)
             lv.append([cx+0.010*(1-u*u), cy+0.008*u-0.014*lt**6*(0.5+0.5*math.sin(u*4.5+0.6)), cz+u*halfw])

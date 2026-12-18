@@ -3338,10 +3338,10 @@ func _build_front_outline() -> void:
 		var cova_pts: Array = []
 		for pt in pts:
 			cova_pts.append(pt + Vector3(0, -0.0075, -0.0015))
-		var cova := _outline_curve3d(cova_pts, 0.0085, Color(0.88, 0.64, 0.56))
+		var cova := _outline_curve3d(cova_pts, 0.0045, Color(0.92, 0.72, 0.64)) # malha44: cova sutil, nao olho fechado no peito
 		cova.name = "CovaSaboneteira"; add_child(cova)
 		_front_outline["cova_%d" % int(sx)] = cova
-		var clav := _outline_curve3d(pts, 0.0030, Color(0.42, 0.26, 0.25))
+		var clav := _outline_curve3d(pts, 0.0016, Color(0.58, 0.40, 0.38)) # malha44: clavicula fina da ref
 		clav.name = "OutlineClavicula"; add_child(clav)
 		_front_outline["clav_%d" % int(sx)] = clav
 	# Choker preto continuo da ref d9988248: fita eliptica ao redor
@@ -3368,14 +3368,14 @@ func _build_front_outline() -> void:
 			var y := sin(a) * 0.054 - 0.002
 			var z := -0.030 + 0.028 * absf(sin(a)) - 0.020 * absf(cos(a))
 			pts.append(Vector3(x, y, z))
-		var under := _outline_curve3d(pts, 0.0021, line)
+		var under := _outline_curve3d(pts, 0.0014, line) # malha44: curva peito sutil
 		under.name = "OutlinePeito"; add_child(under)
 		_front_outline["breast_%d" % int(sx)] = under
 		var apts: Array = []
 		for k in 25:
 			var a := TAU * float(k) / 24.0
-			apts.append(Vector3(cos(a) * 0.028, sin(a) * 0.026, 0.014 - 0.006 * absf(cos(a))))
-		var areola := _outline_curve3d(apts, 0.0014, Color(0.72, 0.42, 0.44))
+			apts.append(Vector3(cos(a) * 0.020, sin(a) * 0.018, 0.014 - 0.006 * absf(cos(a)))) # malha44: areola menor
+		var areola := _outline_curve3d(apts, 0.0010, Color(0.72, 0.42, 0.44))
 		areola.name = "OutlineAreola"; add_child(areola)
 		_front_outline["areola_%d" % int(sx)] = areola
 	# Dedos: cilindro fino entre juntas, deslocado p/ o dorso.
