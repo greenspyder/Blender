@@ -1995,3 +1995,30 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   DeepSeek aguardando ordem), entrada badge zoom maximo,
   maos palidas, mancha coxa, franja domo menor. Sem S25;
   0.1/0.0.5 abertos.
+
+## 0.0.5cc — penetracao total no limite, garganta alarga mais
+
+- Lucas: ajustar ate a penetracao total possivel, diminuindo
+  um pouco diametro/comprimento se necessario; garganta
+  alargando com a peca entrando por fisica; massa marrom e
+  fio seguem nomeados.
+- Variantes Godot real: A total forte (profundidade alvo
+  155 mm, diametro 0,86, comprimento 0,76, widen 17 mm) —
+  funda 151,8 mm alem_do_limite, rejeitada pelo limite
+  anatomico; B total no limite (153 mm pow 1,22, diametro
+  0,87, comprimento 0,77, widen 16 mm x canal fisico
+  throat_widen) — funda 149,9 mm no_limite; C opening
+  interior/fenda mais macios, menos badge. Final B+C,
+  contato runtime, nao forma congelada.
+- Medidas: blow funda 149,9 / rasa 67,2 mm, lateral
+  0,0/0,0, dobra 6; ride 92,5/9,4. Diff final x base >10:
+  funda 6.293, rasa 9.569, opening 3.359, base 146 px.
+  PASS contact_physics FAILURES 0, blow_grossa_xray
+  FAILURES 0, internal_anatomy, male_body_toggle,
+  pose_registry_contract.
+- Residual honesto: massa marrom sob a mandibula e fio
+  vermelho do nariz seguem (fenda/bolsa na pele da fonte /
+  DeepSeek aguardando ordem), boca arco fino sem massa
+  labial cima/baixo separada, entrada badge zoom maximo,
+  maos palidas, mancha coxa, franja domo menor. Sem S25;
+  0.1/0.0.5 abertos.

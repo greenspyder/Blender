@@ -582,7 +582,7 @@ func _blow_pin_ring() -> void:
 					# Ref 5e: a garganta alarga por dentro conforme a
 					# profundidade — folga fina na rasa, abrindo ate
 					# ~6 mm no fundo do engasgo (era 0,6-2,0 mm fixo).
-					var widen := 0.0008 + 0.0140 * _phys_value("throat_widen", pow(clampf(canal_depth / 0.060, 0.0, 1.0), 1.15)) # 0.0.5ca canal fisico alarga a garganta
+					var widen := 0.0008 + 0.0160 * _phys_value("throat_widen", pow(clampf(canal_depth / 0.060, 0.0, 1.0), 1.15)) # 0.0.5ca canal fisico alarga a garganta
 					# Entrada recolhida atras dos labios e tubo comprimido
 					# ao longo do eixo: o anel de entrada no plano da boca
 					# lia balao magenta no palco e a cauda autorada (240 mm)
