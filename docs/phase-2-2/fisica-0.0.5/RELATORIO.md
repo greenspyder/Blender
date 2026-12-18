@@ -472,3 +472,39 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
 - Residual: caco preto presente, socket oval moderado, labio
   ainda crescente rosa no perfil, titjob massa dele a direita,
   franja domo, mancha coxa opening.
+
+## 0.0.5q — caco/olho, labio/saliva por gravidade, titjob
+
+- Fisica x pose: labio/saliva sao contato runtime; olho/socket
+  e forma da fonte; titjob e encenacao (alvo autorado, sem
+  aperto inicial). Pesquisa: olho assenta em socket com
+  palpebras envolvendo o globo e iris parcialmente sob a
+  palpebra superior (https://reformsculpt.com/blog/how-to-sculpt-eyes);
+  saliva e filamento viscoelastico que afina, forma contas e
+  rompe ao esticar (https://news.mit.edu/2010/physics-saliva-0811);
+  dois corpos pedem zonas/silhuetas distintas, espaco negativo
+  e limite de oclusao (https://bouncingballacademy.net/resources/staging.html).
+- Variantes Godot real: A olho/socket EYE0,56/0,78 IN0,022
+  LASH0,16 SOCK0,84/0,82 IN0,016 cor0,93/0,72/0,60 — socket
+  oval menos saliente no frontal, olho visivel semicerrado no
+  perfil/frontal/titjob, sem voltar ao tamanho que Lucas
+  julgou grande demais. B saliva: fio/gota/fio do queixo
+  presos ao labio inferior e orientados pela gravidade do
+  mundo, afinando ao esticar/romper, alpha/emissao menores;
+  leitura quase igual sozinha. Sondas: gancho branco do blow
+  persiste sem Saliva e sem TongueTip, some sem LipRing — era
+  o anel. C labio: tubo 0,050+0,142, centro avanca menos,
+  tilt 0,18, cores menos brancas — gancho menor, selo aberto
+  mantido. D final C + material do labio rugoso/sem especular
+  branco + titjob camera (-1,30/1,72/1,48, mira
+  -0,03/1,10/-0,16) cabeca mais inteira e zonas separadas.
+  Defaults do bake reproduzem o GLB final por md5.
+- Medidas: funda 142,0/rasa 63,5 mm, lateral 0,0/0,0, dobra
+  6; ride 92,5/9,4. Testes PASS: contact_physics,
+  blow_grossa_xray, internal_anatomy, male_body_toggle,
+  pose_registry_contract.
+- Residual honesto: caco preto ainda presente no canto externo
+  do olho no perfil, socket oval moderado no frontal, labio
+  ainda crescente rosa com fio no perfil, titjob braco dela e
+  massa/cadeira dele ainda fecham a direita, franja domo,
+  mancha coxa opening; sistemas seguem fila sistema a sistema.

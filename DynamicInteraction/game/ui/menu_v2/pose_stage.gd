@@ -991,9 +991,9 @@ func _make_unit_torus() -> ArrayMesh:
 	var idx := PackedInt32Array()
 	var major := 64
 	var minor := 20
-	var skin := Color(0.96, 0.76, 0.68) # malha88 boca aberta legivel no contato
-	var lip := Color(0.97, 0.82, 0.76) # 0.0.5b labio palido da ref # malha38: labio palido da ref # olhos30: arco labial rosa encostado na haste # olhos28: labio rosa-palido legivel no selo (ref) # olhos21: labio pele-rosa, sem fio rosa
-	var inner := Color(0.88, 0.60, 0.57) # malha88 borda interna escura: abertura le no 3D
+	var skin := Color(0.94, 0.72, 0.63) # malha88 boca aberta legivel no contato
+	var lip := Color(0.94, 0.76, 0.70) # 0.0.5b labio palido da ref # malha38: labio palido da ref # olhos30: arco labial rosa encostado na haste # olhos28: labio rosa-palido legivel no selo (ref) # olhos21: labio pele-rosa, sem fio rosa
+	var inner := Color(0.82, 0.52, 0.50) # malha88 borda interna escura: abertura le no 3D
 	for i in major + 1:
 		var a := TAU * float(i) / float(major)
 		var ca := cos(a)
@@ -1004,14 +1004,14 @@ func _make_unit_torus() -> ArrayMesh:
 		# 0.0.5p: formula do tubo restaurada de verdade (comentario no meio
 		# da linha anulava pow/comissura: tubo uniforme lia oval rosa);
 		# massa cima/baixo, comissura fina seguindo a bochecha (contato)
-		var tube := 0.055 + 0.160 * pow(absf(sa), 1.7) + 0.024 * maxf(-sa, 0.0) - 0.060 * pow(absf(ca), 3.0)
-		var center := Vector3(ca * 0.92, sa * (0.98 if sa > 0.0 else 0.90), -0.27 * pow(absf(sa), 2.0)) # malha88 labios superior/inferior avancam sobre a haste (contato runtime)
+		var tube := 0.050 + 0.142 * pow(absf(sa), 1.7) + 0.020 * maxf(-sa, 0.0) - 0.052 * pow(absf(ca), 3.0) # 0.0.5q sonda: gancho branco era o anel
+		var center := Vector3(ca * 0.94, sa * (0.98 if sa > 0.0 else 0.90), -0.15 * pow(absf(sa), 2.0)) # 0.0.5q menos laco projetado # malha88 labios superior/inferior avancam sobre a haste (contato runtime)
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
 			var b := TAU * float(j) / float(minor)
 			var cb := cos(b)
 			var sb := sin(b)
-			var axial := tube * 0.88 * sb # 0.0.5p: *sb restaurado (comentario anulava)
+			var axial := tube * 0.80 * sb # 0.0.5p: *sb restaurado (comentario anulava)
 			if sb < 0.0:
 				axial *= 0.45 # achata contra o rosto, sem argola saliente
 			verts.append(center + radial * (tube * cb) + Vector3(0.0, 0.0, axial))
@@ -1058,8 +1058,8 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		var lip_mat := StandardMaterial3D.new()
 		lip_mat.albedo_color = Color.WHITE
 		lip_mat.vertex_color_use_as_albedo = true
-		lip_mat.roughness = 0.74 # camada 2: menos plastico, labio de pele
-		lip_mat.metallic_specular = 0.35
+		lip_mat.roughness = 0.88 # 0.0.5q pele/labio sem brilho branco # camada 2: menos plastico, labio de pele
+		lip_mat.metallic_specular = 0.08 # 0.0.5q sonda gancho
 		_lip_ring.material_override = lip_mat
 		_lip_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(_lip_ring)
@@ -1085,12 +1085,12 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		var saliva_mat := StandardMaterial3D.new()
 		saliva_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		saliva_mat.cull_mode = BaseMaterial3D.CULL_DISABLED # base (side,up,axis) tem determinante negativo
-		saliva_mat.albedo_color = Color(0.94, 0.99, 1.0, 0.07)
+		saliva_mat.albedo_color = Color(0.94, 0.99, 1.0, 0.045) # 0.0.5q fio fisico sem icicle branco
 		saliva_mat.roughness = 0.03
 		saliva_mat.metallic_specular = 1.0
 		saliva_mat.emission_enabled = true
 		saliva_mat.emission = Color(0.55, 0.72, 0.85)
-		saliva_mat.emission_energy_multiplier = 0.025
+		saliva_mat.emission_energy_multiplier = 0.012 # 0.0.5q
 		saliva_mat.render_priority = 10 # depois do lineart (SCREEN_TEXTURE apagava o transparente)
 		var gloss_mat := saliva_mat.duplicate() as StandardMaterial3D
 		gloss_mat.albedo_color = Color(0.94, 0.99, 1.0, 0.045)
@@ -1215,7 +1215,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		cam_dir0 = (_camera.global_position - origin).normalized()
 	var cam_radial0 := cam_dir0 - axis * cam_dir0.dot(axis)
 	cam_radial0 = cam_radial0.normalized() if cam_radial0.length() > 0.2 else side
-	var ring_tilt := 0.26 # malha88 plano do selo vira p/ camera sem soltar da haste
+	var ring_tilt := 0.18 # 0.0.5q selo acompanha haste sem virar gancho p/ camera # malha88 plano do selo vira p/ camera sem soltar da haste
 	var ring_up := (upv * cos(ring_tilt) + axis * sin(ring_tilt)).normalized()
 	var ring_axis := (-upv * sin(ring_tilt) + axis * cos(ring_tilt)).normalized()
 	var ring_basis := Basis(side * ring_r * 1.02, ring_up * ring_r * lerpf(1.00, 1.04, shallow),
@@ -1270,10 +1270,10 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# so um pouco mais legivel que o filme base, sem placa branca.
 		var exit_saliva := _saliva[1].material_override as StandardMaterial3D
 		var exit_gloss := _saliva[0].material_override as StandardMaterial3D
-		exit_saliva.albedo_color.a = lerpf(0.04, 0.07, wet_exit) * (0.6 + 0.4 * _phys_value("saliva", 0.5)) # 0.0.5p multiplicador restaurado
-		exit_saliva.emission_energy_multiplier = lerpf(0.025, 0.055, wet_exit)
-		exit_gloss.albedo_color.a = lerpf(0.03, 0.05, wet_exit) # olhos21: filme sem placa cinza
-		exit_gloss.emission_energy_multiplier = lerpf(0.015, 0.035, wet_exit)
+		exit_saliva.albedo_color.a = lerpf(0.025, 0.050, wet_exit) * (0.6 + 0.4 * _phys_value("saliva", 0.5)) # 0.0.5p multiplicador restaurado
+		exit_saliva.emission_energy_multiplier = lerpf(0.010, 0.030, wet_exit)
+		exit_gloss.albedo_color.a = lerpf(0.020, 0.038, wet_exit) # olhos21: filme sem placa cinza
+		exit_gloss.emission_energy_multiplier = lerpf(0.008, 0.020, wet_exit)
 		var lub := clampf(float(_canal_state.get("lubrication", 0.15)), 0.0, 1.0)
 		# 0.0.5c: saliva/fluido sao canais fisicos (contato+gravidade),
 		# nao fase autorada: molhado segue o canal, queda segue fluido.
@@ -1296,11 +1296,19 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# (+30 mm no pico), ROMPE no fim do ciclo (afina 40% e recolhe
 		# metade do esticamento) — d9988248 t2.8→t3.4 s.
 		var stretch := 0.030 * wet_exit * (1.0 - 0.5 * snap)
-		var strand_len := (0.007 + 0.011 * shallow) * wet * (1.0 + 0.25 * fluid_phys) # 0.0.5p gravidade restaurada
-		var thin := 1.0 - 0.4 * snap
+		var strand_len := (0.007 + 0.011 * shallow + stretch * 0.35) * wet * (1.0 + 0.25 * fluid_phys)
+		var thin := (1.0 - 0.4 * snap) / sqrt(1.0 + strand_len * 18.0)
+		# 0.0.5q: fio viscoelastico preso ao labio inferior e orientado
+		# pela gravidade do mundo, nao pelo frame inclinado da cabeca;
+		# estica afinando e a gota segue a mesma vertical ao romper.
+		var gravity_dir := Vector3.DOWN
+		var strand_side := side - gravity_dir * side.dot(gravity_dir)
+		strand_side = strand_side.normalized() if strand_side.length() > 0.2 else Vector3.RIGHT
+		var strand_axis := strand_side.cross(gravity_dir).normalized()
+		var strand_anchor := ring_c - axis * (0.034 + 0.010 * shallow) + cam_radial * (ring_r * 0.82) - upv * (ring_r * 0.72)
 		_saliva[1].global_transform = Transform3D(
-			Basis(side * 0.0018 * thin, upv * strand_len * 0.5, axis * 0.0018 * thin), # olhos19
-			ring_c - axis * (0.040 + 0.014 * shallow) + cam_radial * (ring_r * 0.94) - upv * (ring_r * 0.72 + strand_len * 0.5))
+			Basis(strand_side * 0.0015 * thin, gravity_dir * strand_len * 0.5, strand_axis * 0.0015 * thin),
+			strand_anchor + gravity_dir * strand_len * 0.5)
 		# 2: gota na ponta do fio (menor, junto do fio — ref: gota no
 		# labio inferior na retirada, nao blob flutuante)
 		# R8: depois do rompimento a gota solta SEGUE DESCENDO (queda
@@ -1309,8 +1317,8 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		var fall := 0.016 * snap + 0.010 * fluid_phys * snap # gravidade do canal fluido
 		var dfade := 1.0 - 0.8 * smoothstep(0.96, 0.995, cyc8)
 		_saliva[2].global_transform = Transform3D(
-			Basis(side * 0.0020 * dfade, upv * 0.0034 * dfade, axis * 0.0020 * dfade), # olhos19
-			ring_c - axis * (0.040 + 0.014 * shallow) + cam_radial * (ring_r * 0.94) - upv * (ring_r * 0.72 + strand_len + 0.005 + fall))
+			Basis(strand_side * 0.0018 * dfade, gravity_dir * 0.0030 * dfade, strand_axis * 0.0018 * dfade),
+			strand_anchor + gravity_dir * (strand_len + 0.004 + fall))
 		# 3: ponte fina de saliva labio->haste no canto da boca
 		var bridge_len := 0.020 + 0.030 * shallow
 		_saliva[3].global_transform = Transform3D(
@@ -1325,9 +1333,10 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# recem-exposta e recolhe ao romper).
 		var chin_len := ((0.009 + 0.022 * shallow) * wet) + 0.010 * fluid_phys \
 			+ 0.012 * wet_exit * (1.0 - 0.5 * snap)
+		var chin_anchor := ring_c + axis * 0.012 + cam_radial * (ring_r * 0.48) - upv * (ring_r * 1.02)
 		_saliva[5].global_transform = Transform3D(
-			Basis(side * 0.0012, upv * chin_len * 0.34, axis * 0.0012),
-			ring_c + axis * 0.012 + cam_radial * (ring_r * 0.55) - upv * (ring_r * 1.05 + chin_len * 0.34))
+			Basis(strand_side * 0.0010, gravity_dir * chin_len * 0.34, strand_axis * 0.0010),
+			chin_anchor + gravity_dir * chin_len * 0.34)
 	if has_meta("seal_log"):
 		print("[anel] raio_mm ", snapped(ring_r * 1000.0, 0.1), " haste_mm ", snapped(shaft_r * 1000.0, 0.1),
 			" proj_mm ", snapped(ring_proj * 1000.0, 0.1),
