@@ -2885,7 +2885,7 @@ func _seat_opening_hands() -> void:
 		# medial/frente/baixo: palma e dedos pousam na coroa externa.
 		# Loop 9c4c4fc: alvo mais medial/alto/frente agrupou as pontas
 		# (x212-220 -> ~200mm) sobre a coroa, menos aranha.
-		var target := Vector3(sx * (0.132 + 0.020 * amt), 1.020 - 0.004 * amt, -0.115 - 0.006 * amt) # malha58 palma na banda, nao sobre a entrada
+		var target := Vector3(sx * (0.132 + 0.026 * amt), 1.020 - 0.004 * amt, -0.115 - 0.006 * amt) # malha58 palma na banda, nao sobre a entrada
 		for _step in 8:
 			_aim_bone_skel(_skeleton, "DEF-upper_arm." + side, "DEF-forearm." + side, target, 0.55)
 			_aim_bone_skel(_skeleton, "DEF-forearm." + side, "DEF-hand." + side, target, 0.7)
@@ -2894,7 +2894,7 @@ func _seat_opening_hands() -> void:
 		# baixo-tras e passam ~130 mm atras da superficie. Gira DEF-hand
 		# (punho parado, palma fora) para o f_middle.01 mirar um ponto na
 		# banda, medial e a frente da coroa: dedos envolvem a banda.
-		var wrap := Vector3(sx * 0.070, target.y - 0.056, target.z + 0.042)
+		var wrap := Vector3(sx * 0.062, target.y - 0.056, target.z + 0.042)
 		for _step2 in 5:
 			_aim_bone_skel(_skeleton, "DEF-hand." + side, "DEF-f_middle.01." + side, wrap, 0.7)
 	_skeleton.force_update_all_bone_transforms()
@@ -3236,8 +3236,8 @@ func _update_patch_lineart() -> void:
 		_patch_lineart = Node3D.new(); _patch_lineart.name = "PatchLineartEntrada"; add_child(_patch_lineart)
 		var skin := Color(0.96, 0.79, 0.68) # labio externo: pele levemente rosada
 		var rose := Color(0.90, 0.58, 0.54) # labio interno
-		var deep := Color(0.62, 0.34, 0.36) # 0.0.5bm interior escuro le aberto no meio
-		var line := Color(0.76, 0.57, 0.53) # lineart marrom-rosado da ref
+		var deep := Color(0.66, 0.40, 0.40) # 0.0.5bq interior menos badge # 0.0.5bm interior escuro le aberto no meio
+		var line := Color(0.84, 0.66, 0.61) # 0.0.5bq lineart palida menos badge # lineart marrom-rosado da ref
 		# Interior recuado atras dos labios (profundidade da entrada).
 		_patch_interior = _patch_teardrop(0.0075, 0.024, deep) # malha58 entrada gota estreita/alta, nao badge oval
 		_patch_interior.position = Vector3(0, -0.002, 0.010)
@@ -3261,7 +3261,7 @@ func _update_patch_lineart() -> void:
 			# Lineart: arco quebrado na borda externa do labio.
 			var a_from := -1.15 if sx > 0.0 else PI - 1.95
 			var a_to := 1.95 if sx > 0.0 else PI + 1.15
-			var arc := _patch_arc(sx * 0.0015, 0, 0.0115, 0.0355, a_from, a_to, 0.0005, -0.0035, line)
+			var arc := _patch_arc(sx * 0.0015, 0, 0.0115, 0.0355, a_from, a_to, 0.0003, -0.0035, line)
 			_patch_lineart.add_child(arc)
 			_patch_lips.append([arc, 0.0, sx])
 		# Fenda central (lineart fina, alarga abrindo).
@@ -3645,6 +3645,11 @@ func _apply_player_controls() -> void:
 			var nfr := _frame_bone("DEF-spine.005", offsets)
 			var njig := 1.0 + 0.008 * _phys_value("neck_jiggle", 0.0) # 0.0.5bp massa do pescoco fisica, volume conserva
 			_skeleton.set_bone_pose_scale(neck_idx, (nfr["scale"] as Vector3) * Vector3(njig, 1.0, 1.0 / njig))
+		var hip_idx := _skeleton.find_bone("DEF-spine")
+		if hip_idx >= 0:
+			var hfr := _frame_bone("DEF-spine", offsets)
+			var hjig := 1.0 + 0.010 * _phys_value("hip_jiggle", 0.0) # 0.0.5bq massa do quadril fisica, volume conserva
+			_skeleton.set_bone_pose_scale(hip_idx, (hfr["scale"] as Vector3) * Vector3(hjig, 1.0, 1.0 / hjig))
 		if _male_skeleton != null and _pose_id == "titjob":
 			_apply_male_hand_contact("breast", side)
 		elif _male_skeleton != null and _controles.opening_manual \

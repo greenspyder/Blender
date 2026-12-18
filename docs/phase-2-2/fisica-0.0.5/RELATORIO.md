@@ -1695,3 +1695,32 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
 - Residual honesto: entrada badge zoom maximo, maos palidas,
   mancha coxa, boca flutuante, massa marrom mandibula,
   lagrima olho, franja domo. Sem S25; 0.1/0.0.5 abertos.
+
+## 0.0.5bq — blow foco: clipping/fio/boca; opening maos; quadril fisico
+
+- Lucas: foco blow primeiro (clipping peca fora da mandibula,
+  fio vermelho entre olhos, boca descolada), vagina depois.
+  DeepSeek/MCP pronto, aguardando ordem (nao enviado).
+- Sondas fio vermelho: persiste sem outline, sem LipRing, sem
+  SuckMark, sem face_nose/face_nose_tip (bake SKIP) e sem blush
+  (bake SKIP) — nao e brow/lineart/nariz desenhado; e crease da
+  pele do rosto no perfil. Campo da bochecha limitado abaixo do
+  plano da boca (rel.upv < -0.005), bulge 0.022->0.028 descendo
+  (upv 1.0), follow -0.024/-0.042 cobrindo a mandibula; selo
+  colado no plano labial (lerp 0.86/0.90, cam 0.002), contato
+  runtime. Variante C bochecha forte (bulge 0.040/fall 0.145/
+  follow -0.055) quase igual — campo saturado, revertida.
+- Opening: maos partem com a banda (alvo +26mm no amt), wrap
+  medial 0.062 dedos agrupados, lineart palida/fina e interior
+  menos saturado — menos badge, entrada aberta no meio.
+- Mais fisica: canal hip_jiggle subamortecido pela velocidade
+  do corpo, aplicado DEF-spine volume conserva; teste PASS.
+- Medidas: blow funda 142,0 / rasa 63,5 mm, lateral 0,0,
+  dobra 6; ride 92,5/9,4. PASS contact_physics FAILURES 0,
+  blow_grossa_xray FAILURES 0, internal_anatomy,
+  male_body_toggle, pose_registry_contract.
+- Residual honesto: fio vermelho e massa marrom sob a
+  mandibula seguem (campo bochecha saturado; fenda/bolsa na
+  fonte limpa / DeepSeek e a rota), boca ainda arco fino,
+  entrada badge zoom maximo, maos palidas, mancha coxa,
+  franja domo. Sem S25; 0.1/0.0.5 abertos.
