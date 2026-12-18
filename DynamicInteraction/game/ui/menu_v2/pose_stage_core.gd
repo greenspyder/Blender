@@ -3179,13 +3179,13 @@ func _update_patch_lineart() -> void:
 		var deep := Color(0.85, 0.62, 0.60) # malha59 interior palido, nao badge # interior recuado
 		var line := Color(0.76, 0.57, 0.53) # lineart marrom-rosado da ref
 		# Interior recuado atras dos labios (profundidade da entrada).
-		_patch_interior = _patch_teardrop(0.0055, 0.024, deep) # malha58 entrada gota estreita/alta, nao badge oval
+		_patch_interior = _patch_teardrop(0.0048, 0.022, deep) # malha58 entrada gota estreita/alta, nao badge oval
 		_patch_interior.position = Vector3(0, -0.002, 0.010)
 		_patch_lineart.add_child(_patch_interior)
 		_patch_lips = []
 		for sx in [-1.0, 1.0]:
 			# Labio externo em gota, relevo para tras (z negativo = fora).
-			var outer := _patch_mound(sx, 0.0105, 0.034, 0.0090, skin)
+			var outer := _patch_mound(sx, 0.0095, 0.032, 0.0080, skin) # malha60 entrada estreita, menos badge
 			outer.position = Vector3(sx * 0.0015, 0, -0.001)
 			_patch_lineart.add_child(outer)
 			_patch_lips.append([outer, sx * 0.0015, sx])
@@ -3214,15 +3214,15 @@ func _update_patch_lineart() -> void:
 		# Anus visivel sem alvo/badge: anel unico de lineart maior e
 		# mais grosso que o anterior (sumia no palco/base), centro em
 		# tom de pele com fenda minima e crescente rosado inferior.
-		var anus_center := _patch_teardrop(0.0072, 0.0062, Color(0.96, 0.78, 0.70)) # malha58 anus visivel sem alvo
+		var anus_center := _patch_teardrop(0.0062, 0.0054, Color(0.96, 0.80, 0.73)) # malha60 menor/palido, sem alvo
 		anus_center.position = Vector3(0, anus_y, 0.001)
 		_patch_lineart.add_child(anus_center)
-		var anus_in := _patch_teardrop(0.0020, 0.0036, Color(0.68, 0.46, 0.44))
+		var anus_in := _patch_teardrop(0.0016, 0.0030, Color(0.74, 0.55, 0.52))
 		anus_in.position = Vector3(0, anus_y, -0.001)
 		_patch_lineart.add_child(anus_in)
 		var anus_rose := _patch_arc(0, anus_y - 0.0008, 0.0066, 0.0054, PI + 0.35, TAU - 0.35, 0.0022, -0.002, Color(0.90, 0.62, 0.58))
 		_patch_lineart.add_child(anus_rose)
-		var anus_ring := _patch_arc(0, anus_y, 0.0076, 0.0066, 0.0, TAU, 0.0008, -0.0025, Color(0.76, 0.58, 0.52))
+		var anus_ring := _patch_arc(0, anus_y, 0.0066, 0.0058, 0.0, TAU, 0.0006, -0.0025, Color(0.80, 0.64, 0.58))
 		_patch_lineart.add_child(anus_ring)
 	_patch_lineart.visible = (not _clothes_on) or _pose_id == "opening"
 	if not _patch_lineart.visible:
@@ -4494,7 +4494,7 @@ func _override_skin_hair_albedo() -> void:
 				n_skin += 1
 			elif nm == "skin.patch.interior" and _pose_id in ["base", "opening"]:
 				scale = Vector3(1.95, 1.80, 1.84) # interior rosa, nao vermelho saturado (ref 81)
-			elif nm == "canal.vaginal" and _pose_id == "base":
+			elif nm == "canal.vaginal" and _pose_id in ["base", "opening"]: # malha60 cunha vermelha era o canal exposto na opening
 				var dup_canal := mat.duplicate() as StandardMaterial3D
 				dup_canal.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 				dup_canal.albedo_color = Color(0, 0, 0, 0)
