@@ -1144,3 +1144,9 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   Residual honesto: olho dele le maior/arregalado no frontal vs
   base semicerrada, asa preta de lineart no perfil segue; bico
   flexao menor; labio crescente rosa. Sem S25; 0.1/0.0.5 abertos.
+
+## 0.0.5au — olho do personagem do sandbox semicerrado, asa/oval preto resolvido
+- Sondas: asa preta persistia sem cilio/brow/socket largo/chato/flush, sem cabelo da cabeca e sem malhas de cabelo; sem skin.face o olho ficava limpo; sondas vermelhas provaram que o oval nao era skin.face/socket/superficie do olho — era o buraco da pele sem parede atras (o socket do sandbox e so um anel).
+- Correcao na fonte: disco fill claro atras do olho (CEYE_FILL_RX0.026/RY0.019), olho SY0.44 SZ0.25 Z0.148, cilio 0.68/0.34, brow 0.45; rosto/skin.face unshaded sem textura antiga; lineart outline 0 sobre o tom do socket.
+- Bunda corretivo BUTT_PROFILE0.056 so z (frente/tras preservadas), labio tubo 0.001+0.028 contato runtime.
+- Medidas: blow funda 142,0/rasa 63,5 mm lateral 0,0 dobra 6; ride 92,4/9,4. Testes contact_physics, blow_grossa_xray FAILURES 0, internal_anatomy, male_body_toggle, pose_registry_contract PASS. Folha scratch fisica005au folha_005au.jpg lida no Godot real; residual rosto palido/chato, franja domo, bico de flexao menor.

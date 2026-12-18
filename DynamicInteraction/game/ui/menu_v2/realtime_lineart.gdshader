@@ -123,6 +123,12 @@ void fragment() {
 	float edge = sqrt(e0 * e0 + e1 * e1);
 	float is_edge = step(depth_threshold, edge);
 	vec3 col = texture(SCREEN_TEXTURE, uv).rgb;
+	// 0.0.5au: outline width 0 ao redor dos olhos (prova do sandbox):
+	// a parede do socket (tom rosado de sombra) tem gradiente de
+	// profundidade ingreme e a lineart preenchia a asa/oval de preto.
+	if (distance(col, vec3(0.74, 0.55, 0.51)) < 0.22) {
+		is_edge = 0.0;
+	}
 	ALBEDO = mix(col, line_color.rgb, is_edge * line_color.a);
 	ALPHA = 1.0;
 }

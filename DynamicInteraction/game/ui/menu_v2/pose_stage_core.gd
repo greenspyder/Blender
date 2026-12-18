@@ -4667,6 +4667,19 @@ func _override_skin_hair_albedo() -> void:
 			var nm := String(mat.resource_name)
 			var scale := Vector3.ZERO
 			var textured := false
+			if nm.begins_with("rosto.") or nm.begins_with("skin.face."):
+				# 0.0.5au: geometria do rosto (olho do sandbox/socket/
+				# franja/blush) e unlit + cor por vertice; sem isto o
+				# socket sombreava preto (asa/oval) no perfil/frontal.
+				var dup_rosto := mat.duplicate() as StandardMaterial3D
+				dup_rosto.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+				dup_rosto.vertex_color_use_as_albedo = nm.begins_with("rosto.")
+				if nm.begins_with("skin.face."):
+					dup_rosto.albedo_color = Color(0.98, 0.84, 0.76)
+					dup_rosto.albedo_texture = null # textura trazia oval preto do olho antigo
+				dup_rosto.cull_mode = BaseMaterial3D.CULL_DISABLED
+				mi.set_surface_override_material(s, dup_rosto)
+				continue
 			if nm == "skin.001":
 				# Corpo: tom do rosto (D-N4 revisado, ver BODY_SKIN_ALBEDO_SCALE).
 				# loop15: blow sem estouro amarelo no topo do peito/clavicula.
