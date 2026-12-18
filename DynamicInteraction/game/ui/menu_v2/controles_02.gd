@@ -194,8 +194,10 @@ func male_hand_offset(control: String, side: String) -> Vector3:
 		# +-105 mm/y 1,445 = contato na
 		# lateral do seio (osso +-91 mm, y 1,449 medidos no palco).
 		var sq := breast_squeeze(side)
-		return Vector3(-sign * (0.035 + 0.250 * sq),
-			0.015 + 0.470 * sq, 0.005 - 0.060 * sq)
+		# malha84: punho nasce 40mm mais largo/baixo (titjob centro alto);
+		# aperto compensa +40/+40 p/ mesmo contato cheio.
+		return Vector3(-sign * (0.035 + 0.290 * sq),
+			0.015 + 0.510 * sq, 0.005 - 0.060 * sq)
 	return Vector3.ZERO
 
 
