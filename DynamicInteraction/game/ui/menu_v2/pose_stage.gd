@@ -137,10 +137,32 @@ func _seal_blow_mouth() -> void:
 	# do eixo (era 1,1 mm em d6b9831). Depois prende o anel na haste.
 	_update_blow_aim()
 	_apply_inserted_bend()
+	# 0.0.5b compensacao de mira: a abertura fisica (mandibula/
+	# labios) move a entrada depois da mira e a profundidade caiu
+	# 142,0->139,9 / lateral 0,0->3,2 mm. Snapshot do centro dos
+	# labios antes, delta depois: peca+masculino transladam o
+	# mesmo tanto (sem girar, base x pelve constante), contato
+	# decide a abertura e a mira acompanha a entrada real.
+	var lips_pre := _blow_lips_snapshot()
+	var entry_pre := _vmean(lips_pre) if lips_pre.size() >= 8 else Vector3.ZERO
 	_jaw_physics()
 	_shape_blow_lips()
 	_press_blow_tongue()
 	_skeleton.force_update_all_bone_transforms()
+	if entry_pre != Vector3.ZERO:
+		var lips_post := _blow_lips_snapshot()
+		if lips_post.size() >= 8:
+			var comp := _vmean(lips_post) - entry_pre
+			if comp.length() > 0.020:
+				comp = comp.normalized() * 0.020
+			if comp.length() > 0.0002:
+				_aim_corr.origin += comp
+				_aim_male_delta += comp
+				_piece_root_w += comp
+				_piece_tip_w += comp
+				_apply_pair_transforms()
+				if has_meta("seal_log"):
+					print("[fisica] compensacao mira mm ", snapped(comp.length() * 1000.0, 0.1), " ", comp)
 	if _penis_skeleton != null:
 		_penis_skeleton.force_update_all_bone_transforms()
 	_reapply_male_hands()
@@ -783,7 +805,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		if ccyc > 0.5:
 			cheek_suction = sin(TAU * (ccyc - 0.5))
 	var cheek_phys := _phys_value("cheek", cheek_shallow)
-	var cheek_follow := lerpf(-0.020, -0.050, clampf(cheek_phys, 0.0, 1.0)) - 0.012 * cheek_suction # 0.0.5 bochecha segue o selo fisico
+	var cheek_follow := lerpf(-0.024, -0.056, clampf(cheek_phys, 0.0, 1.0)) - 0.012 * cheek_suction # 0.0.5 bochecha segue o selo fisico
 	var corona_env := 0.0
 	if mat_name == "skin.lips" and deep_gate > 0.0:
 		var env_r: Array = []
@@ -859,7 +881,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			if mat_name == "skin.face.003" and r < seal_r + 0.130 \
 					and along > -0.07 and along < 0.09 and r > 0.004:
 				var fall := 1.0 - smoothstep(0.015, 0.135, world.distance_to(lip_c)) # olhos23: queda pela distancia a boca, chega na silhueta
-				var bulge := 0.016 * clampf(cheek_phys, 0.0, 1.0) - 0.010 * cheek_suction # 0.0.5 massa da bochecha ao redor do selo
+				var bulge := 0.020 * clampf(cheek_phys, 0.0, 1.0) - 0.010 * cheek_suction # 0.0.5 massa da bochecha ao redor do selo
 				var lat: float = radial.dot(side)
 				# olhos31: mandibula/bochecha estreitam p/ o eixo, boca segue selada
 				var taper: float = 0.030 * fall * smoothstep(0.020, 0.120, absf(lat)) # malha38: taper suave, sem degrau na bochecha
@@ -970,7 +992,7 @@ func _make_unit_torus() -> ArrayMesh:
 	var major := 64
 	var minor := 20
 	var skin := Color(0.96, 0.76, 0.68) # malha88 boca aberta legivel no contato
-	var lip := Color(0.94, 0.66, 0.62) # malha38: labio palido da ref # olhos30: arco labial rosa encostado na haste # olhos28: labio rosa-palido legivel no selo (ref) # olhos21: labio pele-rosa, sem fio rosa
+	var lip := Color(0.95, 0.73, 0.69) # 0.0.5b labio palido da ref # malha38: labio palido da ref # olhos30: arco labial rosa encostado na haste # olhos28: labio rosa-palido legivel no selo (ref) # olhos21: labio pele-rosa, sem fio rosa
 	var inner := Color(0.82, 0.44, 0.44) # malha88 borda interna escura: abertura le no 3D
 	for i in major + 1:
 		var a := TAU * float(i) / float(major)
@@ -979,7 +1001,7 @@ func _make_unit_torus() -> ArrayMesh:
 		# olhos24: labio inferior nao pendura
 		# olhos30: labio um pouco mais cheio no selo
 		# malha38: arco fino, sem fio rosa pendurado
-		var tube := 0.070 + 0.135 * pow(absf(sa), 1.5) + 0.020 * maxf(-sa, 0.0) - 0.040 * pow(absf(ca), 3.0) # malha88 labios superior/inferior cheios, comissura fina sem fio vertical # malha55 comissura recolhida, espinho menor # malha54 comissura recolhida, espinho menor # malha53 comissura recolhida, espinho menor # malha52 comissura recolhida, espinho menor # malha51 comissura recolhida, espinho menor # malha50 comissura recolhida, espinho menor # malha49 comissura recolhida, espinho menor # malha47: comissura mais recolhida, espinho menor # malha46 # malha44: comissura redonda, sem espinho rosa # malha38: comissura afilada # olhos25: arco fino encostado na haste, sem crescente solto na bochecha
+		var tube := 0.085 + 0.195 * pow(absf(sa), 1.5) + 0.020 * maxf(-sa, 0.0) - 0.040 * pow(absf(ca), 3.0) # 0.0.5b labio em massa, comissura fina
 		var center := Vector3(ca * 0.92, sa * (1.02 if sa > 0.0 else 0.88), -0.55 * pow(absf(sa), 2.0)) # malha88 labios superior/inferior avancam sobre a haste (contato runtime)
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
@@ -1102,7 +1124,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			pmat.roughness = 0.55
 			pad.material_override = pmat
 			pad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			pad.visible = false # candC: petala branca, rejeitada; abertura le na mandibula/labios/bochecha
+			pad.visible = false # 0.0.5b pads=discos rosa soltos (candB/C rejeitadas); massa vem do tubo do selo
 			add_child(pad)
 			_lip_pads.append(pad)
 		_oral_cavity = MeshInstance3D.new()

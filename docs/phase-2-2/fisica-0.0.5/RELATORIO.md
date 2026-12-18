@@ -66,3 +66,35 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   física, compensação de mira é a próxima frente. Ride 92,4/9,4.
 - Testes: contact_physics (novo) + blow_grossa_xray,
   internal_anatomy, male_body_toggle, pose_registry_contract PASS.
+
+## 0.0.5b — compensacao de mira, labio em massa, olho
+
+- Compensacao de mira: snapshot do centro dos labios antes da
+  fisica mandibula/labios, delta depois translada peca+masculino
+  (sem girar, base x pelve constante, teto 20 mm). Medidas
+  recuperadas: funda 142,0 / rasa 63,5 mm, lateral 0,0/0,0,
+  dobra 6 graus (base 5fcb3c83: 139,9/61,5, lateral 3,2/3,4).
+  Ride 92,5/9,4 inalterada.
+- Labio palido em massa: tubo do selo superior/inferior mais
+  cheio (0,085+0,195) e cor palida (0,95/0,73/0,69), bochecha
+  acompanha mais (follow -24/-56 mm, bulge 20 mm pelo canal
+  fisico). Pads labiais testados de novo (largos e curtos):
+  discos rosa soltos acima/abaixo da haste — rejeitados, massa
+  vem do tubo seguindo o contato, nao de geometria solta.
+- Olho grande/visivel: bake EYE_X2.05/EYE_Y1.90, franja
+  DROP-0.048/NOTCH0.022 sem cobrir; defaults reproduzem o GLB
+  por md5. Bake tinha erro de sintaxe (comentario dentro do
+  array do olho) — corrigido preservando a semantica (defaults
+  reproduziam o GLB anterior por md5 antes da mudanca).
+- Variantes renderizadas/lidas no Godot real (funda+rasa):
+  A mira (medidas voltam), B pads largos (disco/cogumelo,
+  rejeitada), C pads curtos (discos soltos, rejeitada),
+  D tubo em massa + bochecha (ganho), E olho/franja (ganho),
+  F final D+E com formula do tubo corrigida.
+- Testes PASS: contact_physics, blow_grossa_xray,
+  internal_anatomy, male_body_toggle, pose_registry_contract.
+- Residual honesto: boca le aberta no selo com crescente labial
+  mais cheio, mas ainda fino no perfil; olho maior/visivel no
+  frontal, fenda no perfil do blow sob a franja domo; sistemas
+  de fisica seguem fila sistema a sistema (saliva/fluido/
+  cabelo/roupa/apoio/mao-massa com canais parciais).
