@@ -1123,3 +1123,24 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   ride/titjob bico baixo da flexao menor; labio crescente rosa;
   titjob braco cruza seios; franja domo; mancha coxa opening.
   Sem S25; 0.1/0.0.5 abertos.
+
+## 0.0.5at — olho do personagem do sandbox castanho, bunda corretivo, labio
+- Lucas: usar os olhos da personagem do Claude (foi pra isso que
+  enviou), nao so a tecnica solta. Primitivas eye/socket/lash/brow
+  de head_good.gltf extraidas p/ eye_claude/eye_prims.npz e
+  adaptadas castanhas na Hibana pelo bake (CLAUDE_EYE default on;
+  desenho/socket/cilio/brow assados saem). Iris marrom/rosada por
+  vertice pela formula do shader dele; semicerrado SY0.52.
+  Variantes Godot real: A SX1.13/SY0.79 arregalado/branco; B
+  0.95/0.62 menor; C cores socket/cilio marrom-rosado, esclera
+  rosada, iris maior; D cilio fino sem asa grossa; E socket
+  parede clara/menor (SOCK_SY0.75) final; F olho p/ frente quase
+  igual. Sonda sem cilio/brow: asa preta persiste (lineart de
+  profundidade/borda do buraco, nao cilio) — residual nomeado.
+- Bunda corretivos flexao: BUTT_PROFILE 0.048->0.052 so z (X
+  travado, frente/tras preservadas). Labio contato tubo
+  0.001+0.032 comissura fina (runtime).
+- Medidas: funda 142,0/rasa 63,5 mm, lateral 0,0/0,0, dobra 6.
+  Residual honesto: olho dele le maior/arregalado no frontal vs
+  base semicerrada, asa preta de lineart no perfil segue; bico
+  flexao menor; labio crescente rosa. Sem S25; 0.1/0.0.5 abertos.
