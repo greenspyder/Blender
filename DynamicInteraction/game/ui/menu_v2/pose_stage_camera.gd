@@ -8,6 +8,13 @@ func _frame_camera() -> void:
 		# Base: já em coordenadas Godot.
 		eye = _pose.camera_eye()
 		look = _pose.camera_look()
+		var vp0 := _camera.get_viewport().get_visible_rect().size
+		if vp0.y > vp0.x and _pose_id in ["ass", "titjob", "amazon"]:
+			# malha61 retrato (celular): camera de paisagem deixava o par
+			# na metade inferior com topo vazio. Fecha na mesma linha de
+			# mira so no retrato; paisagem intacta.
+			var pull_p := 0.70 if _pose_id == "ass" else 0.76
+			eye = look + (eye - look) * pull_p
 		if _pose_id == "blow_grossa":
 			# GAP 1 (PLANO_GLM_BLOW_REFERENCIAS §GAP 1): composição
 			# retrato e paisagem com as constantes do palco (acima),

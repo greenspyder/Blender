@@ -3176,7 +3176,7 @@ func _update_patch_lineart() -> void:
 		_patch_lineart = Node3D.new(); _patch_lineart.name = "PatchLineartEntrada"; add_child(_patch_lineart)
 		var skin := Color(0.96, 0.79, 0.68) # labio externo: pele levemente rosada
 		var rose := Color(0.90, 0.58, 0.54) # labio interno
-		var deep := Color(0.85, 0.62, 0.60) # malha59 interior palido, nao badge # interior recuado
+		var deep := Color(0.88, 0.68, 0.65) # malha61 interior mais palido, nao badge # interior recuado
 		var line := Color(0.76, 0.57, 0.53) # lineart marrom-rosado da ref
 		# Interior recuado atras dos labios (profundidade da entrada).
 		_patch_interior = _patch_teardrop(0.0048, 0.022, deep) # malha58 entrada gota estreita/alta, nao badge oval
@@ -3238,7 +3238,7 @@ func _update_patch_lineart() -> void:
 	var post := Vector3(0, 0, -1)
 	post = (post - lateral * post.dot(lateral)).normalized()
 	var upv := lateral.cross(post).normalized()
-	var sc := 0.76
+	var sc := 0.70 # malha61 entrada menor, menos badge procedural
 	var oz := 0.115
 	var oy := 0.080
 	var tilt := 0.15 # leve acompanhamento da pelve sem embutir a entrada (0,38 escondia)
