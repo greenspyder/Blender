@@ -1270,8 +1270,8 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			if cheek_b == Vector3.ZERO:
 				continue
 			var cheek_w := cheek_b.lerp(cheek_t, 0.55) if cheek_t != Vector3.ZERO else cheek_b
-			var bx := upv.cross(cam_dir).normalized() * 0.056 # olhos31: blush estreito, rosto menos largo # olhos15 # blush grande ref: cobre bochecha e ponte
-			var by := cam_dir.cross(bx.normalized()).normalized() * 0.050 # olhos31 # olhos21: blush desce ate a boca
+			var bx := upv.cross(cam_dir).normalized() * 0.047 # olhos33: blush estreito, rosto menos largo, rosto menos largo # olhos15 # blush grande ref: cobre bochecha e ponte
+			var by := cam_dir.cross(bx.normalized()).normalized() * 0.044 # olhos33 # olhos21: blush desce ate a boca
 			_blush[i].global_transform = Transform3D(
 				Basis(bx, by, cam_dir * 0.006),
 				cheek_w.lerp(ring_c, 0.28 * shallow + 0.14 * suction) + cam_dir * 0.050 - upv * 0.012 + bx.normalized() * (-0.020 if i == 0 else 0.020)) # olhos22: blush acompanha o selo

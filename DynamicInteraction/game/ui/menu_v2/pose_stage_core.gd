@@ -1370,7 +1370,7 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 				# borda inferior sobe arredondando nas laterais e
 				# mergulha no centro fechando o triangulo de pele.
 				var corner := smoothstep(0.70, 1.0, au)
-				var x := u * 0.117 * (1.0 - 0.04 * t) # olhos31: franja estreita, rosto menos largo # olhos13: mais larga, cobre escalpo # olhos12 * (1.0 - 0.16 * corner * (1.0 - t))
+				var x := u * 0.117 * (1.0 - 0.04 * t) # olhos33: largura mantida (estreita expos lamina) # olhos31: franja estreita, rosto menos largo # olhos13: mais larga, cobre escalpo # olhos12 * (1.0 - 0.16 * corner * (1.0 - t))
 				# olhos15: pontas de mecha irregulares na borda (sem
 				# sulco/nervura): mergulhos assimetricos de ate ~2 mm
 				# so na borda inferior, quebrando a reta de tigela.
@@ -1381,7 +1381,7 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 						- 0.013 * corner * corner \
 						- 0.007 * (1.0 - au * au) \
 						- 0.0190 * pow(tip_dip, 1.6) # olhos30: pontas de mecha mais legiveis na borda
-				var y := bottom + (0.178 - 0.034 * au * au) * t # olhos24: topo sobrepoe escalpo, sem buraco # olhos15: topo mantido c/ franja baixa
+				var y := bottom + (0.178 - 0.034 * au * au) * t # olhos33: domo mantido (baixo expos lamina) # olhos24: topo sobrepoe escalpo, sem buraco # olhos15: topo mantido c/ franja baixa
 				var z := 0.184 - 0.038 * au * au - 0.034 * corner * (1.0 - t) - 0.048 * t * t \
 						+ 0.003 * sin(t * PI) + 0.0045 * sin(u * PI * 7.0 + 0.8) * (1.0 - t) # olhos31: relevo de mecha na franja, sem nervura
 				verts.append(Vector3(x, y, z))
@@ -1417,11 +1417,11 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 				var lt := float(lrow) / float(lrows - 1)
 				# olhos11: mecha mais larga/alta/a frente cobrindo
 				# faixa de pele da tempora e parte da orelha (ref).
-				var cy := 1.765 - 0.152 * lt # olhos28: mecha desce emoldurando a orelha como a ref # olhos18: mecha curta, sem ponta/espinho # olhos13: mecha curta, sem ponta de lamina # olhos12: mecha cobre topo da orelha
-				var cx: float = sx * (0.112 - 0.005 * lt) # olhos32 # olhos31: mecha fecha o rosto estreito
-				var cz := 0.060 - 0.012 * lt + 0.008 * sin(lt * PI) # olhos28: mecha mais a frente sobre a orelha
+				var cy := 1.765 - 0.162 * lt # olhos33: mecha desce emoldurando # olhos28: mecha desce emoldurando a orelha como a ref # olhos18: mecha curta, sem ponta/espinho # olhos13: mecha curta, sem ponta de lamina # olhos12: mecha cobre topo da orelha
+				var cx: float = sx * (0.118 - 0.004 * lt) # olhos33: mecha por fora cobre borda # olhos32 # olhos31: mecha fecha o rosto estreito
+				var cz := (0.084 if sx > 0.0 else 0.060) - 0.012 * lt + 0.008 * sin(lt * PI) # olhos33: so lado orelha avanca (oposto vira lamina) # olhos28: mecha mais a frente sobre a orelha
 				# olhos15: ponta da mecha afunila e arredonda (sem espinho)
-				var halfw := 0.050 * (1.0 - 0.45 * lt * lt) \
+				var halfw := 0.058 * (1.0 - 0.42 * lt * lt) \
 						* (1.0 - 0.55 * pow(smoothstep(0.68, 1.0, lt), 2.0)) # olhos31: mecha menos massa larga
 				for lk in lcols:
 					var u := -1.0 + 2.0 * float(lk) / float(lcols - 1)
