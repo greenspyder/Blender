@@ -1532,11 +1532,21 @@ func _load_male() -> void:
 		for spine_bone in ["DEF-spine.001", "DEF-spine.002", "DEF-spine.003"]:
 			var sbi := _male_skeleton.find_bone(spine_bone)
 			if sbi >= 0:
-				_spin_bone(sbi, Vector3.RIGHT, 0.30)
+				_spin_bone(sbi, Vector3.RIGHT, 0.38)
 				# malha66/67: inclinacao lateral moderada (-0,22x3) abre a
 				# janela central (bochecha/choker dela aparecem); +0,12
 				# nao moveu e -0,28 lia ombro deslocado — rejeitadas.
 				_spin_bone(sbi, Vector3.BACK, -0.22)
+		# malha68: tronco/coxa dele finos so na titjob (escala
+		# perpendicular, comprimento/pelve/peca intactos) — a massa
+		# diagonal dele fechava o centro (peca/rosto dela).
+		for thin_bone in ["DEF-spine.001", "DEF-spine.002", "DEF-spine.003",
+				"DEF-thigh.L", "DEF-thigh.R", "DEF-shin.L", "DEF-shin.R"]:
+			var tbi := _male_skeleton.find_bone(thin_bone)
+			if tbi >= 0:
+				var ts := _male_skeleton.get_bone_pose_scale(tbi)
+				var thin := 0.84 if thin_bone.contains("spine") else 0.86
+				_male_skeleton.set_bone_pose_scale(tbi, Vector3(ts.x * thin, ts.y, ts.z * thin))
 	_seat_male_limbs()
 	_hide_male_clothes()
 	_override_male_albedo()
@@ -1615,7 +1625,7 @@ func _seat_male_limbs() -> void:
 			# fecha o centro; pelve/peca intactos, pe segue no apoio.
 			var thigh_i := _male_skeleton.find_bone("DEF-thigh." + side)
 			if thigh_i >= 0:
-				_spin_bone(thigh_i, Vector3.UP, 0.25 if side == "L" else -0.25)
+				_spin_bone(thigh_i, Vector3.UP, 0.38 if side == "L" else -0.38)
 			var shin_i := _male_skeleton.find_bone("DEF-shin." + side)
 			if shin_i >= 0:
 				_spin_bone(shin_i, Vector3.RIGHT, -0.35)
@@ -4366,7 +4376,7 @@ func _apply_appearance_fixes() -> void:
 	_hide_shoes()
 	# malha66: amazon maos dela apontando — curl mais forte so nela
 	# nesta pose (indicador da pose base segue residual).
-	_curl_fingers(_skeleton, {"01": 0.55, "02": 0.70, "03": 0.50} if _pose_id == "amazon" else FINGER_CURL)
+	_curl_fingers(_skeleton, {"01": 0.75, "02": 0.90, "03": 0.65} if _pose_id == "amazon" else FINGER_CURL)
 
 
 ## Guarda-roupa V30 (D-N7): o vestido branco comprido sai — no V30 nao ha
