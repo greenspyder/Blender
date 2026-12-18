@@ -776,7 +776,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		var ccyc: float = float(_pose._loop_phase(_pose.frame_for_time(_time)))
 		if ccyc > 0.5:
 			cheek_suction = sin(TAU * (ccyc - 0.5))
-	var cheek_follow := lerpf(-0.022, -0.042, cheek_shallow) - 0.010 * cheek_suction # olhos23: mandibula/bochecha vem p/ a boca
+	var cheek_follow := lerpf(-0.028, -0.048, cheek_shallow) - 0.012 * cheek_suction # malha88 bochecha acompanha a boca no contato # olhos23: mandibula/bochecha vem p/ a boca
 	var corona_env := 0.0
 	if mat_name == "skin.lips" and deep_gate > 0.0:
 		var env_r: Array = []
@@ -852,7 +852,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			if mat_name == "skin.face.003" and r < seal_r + 0.130 \
 					and along > -0.07 and along < 0.09 and r > 0.004:
 				var fall := 1.0 - smoothstep(0.015, 0.135, world.distance_to(lip_c)) # olhos23: queda pela distancia a boca, chega na silhueta
-				var bulge := 0.008 * deep_frac - 0.008 * cheek_suction # olhos31: bochecha cheia sem alargar o rosto (Lucas: muito largo)
+				var bulge := 0.014 * deep_frac - 0.010 * cheek_suction # malha88 bochecha cheia ao redor do selo, sem alargar o rosto # olhos31: bochecha cheia sem alargar o rosto (Lucas: muito largo)
 				var lat: float = radial.dot(side)
 				# olhos31: mandibula/bochecha estreitam p/ o eixo, boca segue selada
 				var taper: float = 0.030 * fall * smoothstep(0.020, 0.120, absf(lat)) # malha38: taper suave, sem degrau na bochecha
@@ -962,9 +962,9 @@ func _make_unit_torus() -> ArrayMesh:
 	var idx := PackedInt32Array()
 	var major := 64
 	var minor := 20
-	var skin := Color(0.96, 0.78, 0.70) # olhos19: labio legivel
-	var lip := Color(0.97, 0.72, 0.68) # malha38: labio palido da ref # olhos30: arco labial rosa encostado na haste # olhos28: labio rosa-palido legivel no selo (ref) # olhos21: labio pele-rosa, sem fio rosa
-	var inner := Color(0.90, 0.58, 0.56) # olhos20: contato interno legivel
+	var skin := Color(0.96, 0.76, 0.68) # malha88 boca aberta legivel no contato
+	var lip := Color(0.94, 0.66, 0.62) # malha38: labio palido da ref # olhos30: arco labial rosa encostado na haste # olhos28: labio rosa-palido legivel no selo (ref) # olhos21: labio pele-rosa, sem fio rosa
+	var inner := Color(0.82, 0.44, 0.44) # malha88 borda interna escura: abertura le no 3D
 	for i in major + 1:
 		var a := TAU * float(i) / float(major)
 		var ca := cos(a)
@@ -972,9 +972,8 @@ func _make_unit_torus() -> ArrayMesh:
 		# olhos24: labio inferior nao pendura
 		# olhos30: labio um pouco mais cheio no selo
 		# malha38: arco fino, sem fio rosa pendurado
-		var tube := 0.095 + 0.008 * pow(maxf(-sa, 0.0), 1.5) \
-			 + 0.040 * maxf(sa, 0.0) - 0.088 * pow(absf(ca), 3.0) # malha55 comissura recolhida, espinho menor # malha54 comissura recolhida, espinho menor # malha53 comissura recolhida, espinho menor # malha52 comissura recolhida, espinho menor # malha51 comissura recolhida, espinho menor # malha50 comissura recolhida, espinho menor # malha49 comissura recolhida, espinho menor # malha47: comissura mais recolhida, espinho menor # malha46 # malha44: comissura redonda, sem espinho rosa # malha38: comissura afilada # olhos25: arco fino encostado na haste, sem crescente solto na bochecha
-		var center := Vector3(ca * 0.74, sa * (0.80 if sa > 0.0 else 0.52), 0.0) # olhos24: arco inferior recolhe ao queixo
+		var tube := 0.070 + 0.135 * pow(absf(sa), 1.5) + 0.020 * maxf(-sa, 0.0) - 0.040 * pow(absf(ca), 3.0) # malha88 labios superior/inferior cheios, comissura fina sem fio vertical # malha55 comissura recolhida, espinho menor # malha54 comissura recolhida, espinho menor # malha53 comissura recolhida, espinho menor # malha52 comissura recolhida, espinho menor # malha51 comissura recolhida, espinho menor # malha50 comissura recolhida, espinho menor # malha49 comissura recolhida, espinho menor # malha47: comissura mais recolhida, espinho menor # malha46 # malha44: comissura redonda, sem espinho rosa # malha38: comissura afilada # olhos25: arco fino encostado na haste, sem crescente solto na bochecha
+		var center := Vector3(ca * 0.92, sa * (1.02 if sa > 0.0 else 0.88), -0.55 * pow(absf(sa), 2.0)) # malha88 labios superior/inferior avancam sobre a haste (contato runtime)
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
 			var b := TAU * float(j) / float(minor)
@@ -987,13 +986,13 @@ func _make_unit_torus() -> ArrayMesh:
 			normals.append(Vector3(radial.x * cb, radial.y * cb, sb).normalized())
 			var col := lip
 			if cb > 0.35:
-				col = lip.lerp(skin, smoothstep(0.35, 1.0, cb) * 0.85)
+				col = lip.lerp(skin, smoothstep(0.35, 1.0, cb) * 0.55)
 			elif cb < -0.25:
 				col = lip.lerp(inner, smoothstep(-0.25, -1.0, cb))
 			if sa > 0.4:
 				col = col.lerp(skin, 0.12 * sa)
 			elif sa < -0.25:
-				col = col.lerp(skin, 0.45 * -sa) # olhos24: labio inferior pele, sem fio rosa no queixo # loop8: labio superior rosa-palido legivel # labio superior palido sobre a glande (ref: labios palidos selados)
+				col = col.lerp(skin, 0.20 * -sa) # olhos24: labio inferior pele, sem fio rosa no queixo # loop8: labio superior rosa-palido legivel # labio superior palido sobre a glande (ref: labios palidos selados)
 			colors.append(col)
 	for i in major:
 		for j in minor:
@@ -1150,10 +1149,13 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		cam_dir0 = (_camera.global_position - origin).normalized()
 	var cam_radial0 := cam_dir0 - axis * cam_dir0.dot(axis)
 	cam_radial0 = cam_radial0.normalized() if cam_radial0.length() > 0.2 else side
-	var ring_basis := Basis(side * ring_r * 0.97, upv * ring_r * lerpf(1.00, 1.06, shallow), # olhos19: selo fechado ao redor
-		axis * ring_r * lerpf(0.88, 1.05, shallow)) # loop9: anel encostado na bochecha, sem flutuar
-	var ring_c: Vector3 = origin.lerp(fr["lip_c"], lerpf(0.86, 0.90, shallow) + 0.03 * suction) - cam_radial0 * 0.004 # olhos25: centro na boca, arco nao flutua na bochecha # olhos24: arco encostado, nao na frente da bochecha # olhos21: arco sobre a haste sem argola
-	var ring_proj := lerpf(-0.002, -0.014, shallow) # olhos20: sem laco na rasa # olhos19: labio na frente do selo, sem flutuar
+	var ring_tilt := 0.32 # malha88 plano do selo vira p/ camera sem soltar da haste
+	var ring_up := (upv * cos(ring_tilt) + axis * sin(ring_tilt)).normalized()
+	var ring_axis := (-upv * sin(ring_tilt) + axis * cos(ring_tilt)).normalized()
+	var ring_basis := Basis(side * ring_r * 1.02, ring_up * ring_r * lerpf(1.00, 1.04, shallow),
+		ring_axis * ring_r * lerpf(0.88, 1.05, shallow))
+	var ring_c: Vector3 = origin.lerp(fr["lip_c"], lerpf(0.86, 0.90, shallow) + 0.03 * suction) + cam_radial0 * 0.006 # olhos25: centro na boca, arco nao flutua na bochecha # olhos24: arco encostado, nao na frente da bochecha # olhos21: arco sobre a haste sem argola
+	var ring_proj := lerpf(-0.008, -0.018, shallow) # malha88 selo na frente do contato, acompanhando a retirada # olhos20: sem laco na rasa # olhos19: labio na frente do selo, sem flutuar
 	_lip_ring.global_transform = Transform3D(ring_basis, ring_c + axis * ring_proj + upv * lerpf(0.002, -0.002, shallow)) # olhos24: centro sobe, sem arco no queixo # loop9: centro sobe na funda, arco superior cobre a massa marrom, arco superior cobre a massa marrom
 	if _clavicle.size() == 2 and _skeleton != null:
 		for i in 2:
@@ -1169,8 +1171,8 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# fora do anel e cresce; no pico recolhe sob a haste (ref d9988248).
 	# Camada 2: ponta maior e mais a frente na rasa — a ponta tem de
 	# ficar visivel sob a haste (refs novas; d9988248 t=1,5 s).
-	var tongue_basis := Basis(side * (0.020 + 0.004 * shallow),
-		upv * (0.0050 + 0.0070 * shallow), axis * (0.010 + 0.016 * shallow)) # olhos19: lingua recolhe na funda # olhos19: lingua sob a haste legivel
+	var tongue_basis := Basis(side * (0.024 + 0.006 * shallow),
+		upv * (0.0070 + 0.0080 * shallow), axis * (0.012 + 0.018 * shallow)) # malha88 lingua sob a haste legivel # olhos19: lingua recolhe na funda # olhos19: lingua sob a haste legivel
 	var tongue_pos := ring_c - axis * (0.010 + 0.058 * shallow) \
 		- upv * (ring_r * lerpf(1.05, 1.22, shallow)) # olhos20: lingua encaixada sob a haste # olhos19: pressiona a haste
 	_tongue_tip.global_transform = Transform3D(tongue_basis, tongue_pos)
