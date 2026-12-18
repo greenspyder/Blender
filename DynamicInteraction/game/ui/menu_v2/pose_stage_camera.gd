@@ -45,8 +45,8 @@ func _frame_camera() -> void:
 				# R13). Sonda fov 50 na mesma mira mediu o corte do cabelo
 				# (~23 px acima do quadro em 0,13->0,09) para dimensionar
 				# o valor unico; 0,095/0,09 deixavam o cabelo cortado.
-				look.y -= 0.06 # malha40: mira alta, patch fora
-				var pull := clampf(0.58 / maxf(aspect, 0.2), 1.0, 1.04) * 1.06 # malha40: cabeca/peitos inteiros, patch fora
+				look.y -= 0.09 # malha54: mira desce, peitos inteiros sem topo vazio, patch fora
+				var pull := clampf(0.58 / maxf(aspect, 0.2), 1.0, 1.04) * 1.06 # malha54: retrato recua, cabeca/peitos inteiros, patch fora
 				eye = look + (GROSSA_CAMERA_EYE - look) * pull
 				_camera.fov = 38.0
 	elif _pose.has_method("camera_pos"):
