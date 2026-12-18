@@ -186,8 +186,8 @@ const LIP_APERTURE_OPEN_MM := 70.0
 ## davam 77,0 mm — por isso 90 mm). Repartida inferior 62,0 /
 ## superior 28,0. A fração é lip_fraction() (engajamento + sucção na
 ## retirada) — ver engagement_fraction().
-const LIP_BOT_MM := 62.0
-const LIP_TOP_MM := 28.0
+const LIP_BOT_MM := 34.0 # 0.0.5cg sem avanco autorado; abertura pelo contato
+const LIP_TOP_MM := 16.0 # 0.0.5cg idem
 ## Ossos dos lábios (filhos de DEF-spine.006; já estão em BASE_POSE com
 ## o rest pose, então o palco soma base+offset — sample() devolve só o
 ## offset). Os .001 (DEF-lip.B.L.001 etc.) estão em BASE_POSE mas NÃO
@@ -214,8 +214,8 @@ const LIP_TOP_BONES := ["DEF-lip.T.L", "DEF-lip.T.R"]
 ## v8 (b05fd5a; a face nao mudou vs v3). O labio inferior ja sela
 ## (clrB -1,3 mm) e nao se toca; LIP_TOP_MM fica 28,0.
 const LIP_TOP_RIM_OFF := {
-	"DEF-lip.T.L.001": Vector3(0.02498, 0.00370, 0.02048),
-	"DEF-lip.T.R.001": Vector3(-0.01762, 0.00372, 0.02801),
+	"DEF-lip.T.L.001": Vector3(0.01374, 0.00204, 0.01126),
+	"DEF-lip.T.R.001": Vector3(-0.00969, 0.00205, 0.01541),
 }
 ## Queixo acompanha o lábio inferior: o lábio desce ~52 mm (vértices)
 ## mas o queixo só desce ~9 mm com a rotação de 10° da mandíbula, e o
@@ -224,8 +224,8 @@ const LIP_TOP_RIM_OFF := {
 ## é o -Y da cabeça nesse quadro, medida no rest do GLB) traz o queixo
 ## junto e elimina o fio: 43 mm + 9 mm da mandíbula = ~52 mm, igual à
 ## descida do lábio. 43 mm em lip_frac = 1, escalado por ele.
-const CHIN_DOWN_MM := 22.0
-const CHIN_DOWN_DIR := Vector3(0.0, 0.995, 0.100)
+const CHIN_DOWN_MM := 12.0 # 0.0.5cg queixo nao avanca nem despenca
+const CHIN_DOWN_DIR := Vector3(0.0, 1.0, 0.0) # 0.0.5cg queixo so desce, zero avanco
 const CHIN_BONE := "DEF-chin"
 
 ## Pálpebras (BV-03): a base só tem DEF-lid.* na BASE_POSE estática —

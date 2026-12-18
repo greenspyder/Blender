@@ -50,6 +50,7 @@ const CHANNELS := {
 	"hip_jiggle": [55.0, 5.0, -1.0, 1.0], ## 0.0.5bq subamortecido: quadril assenta nas poses
 	"hand_jiggle": [85.0, 6.0, -1.0, 1.0], ## 0.0.5bw subamortecido: mao assenta nas poses
 	"throat_widen": [110.0, 18.0, 0.0, 1.0], ## 0.0.5ca garganta alarga pelo contato (profundidade+diametro)
+	"lip_pull": [150.0, 20.0, -1.0, 1.0], ## 0.0.5cg peca arrasta labios: retirada puxa, avanco recolhe
 }
 
 var _x := {} ## valor fisico atual por canal
@@ -105,6 +106,14 @@ static func targets_from_contact(inp: Dictionary) -> Dictionary:
 	var cheek := 0.0
 	if canal == "garganta":
 		cheek = clampf(engaged * 0.8 + anticip * 0.25 + clampf(-speed, 0.0, 0.3), -1.0, 1.0)
+	# Arrasto labial por atrito: sem avanco autorado do queixo/
+	# labios. Retirada (speed<0) puxa pra fora (+), avanco
+	# empurra/recolhe (-), parado fica no plano da boca.
+	var lip_pull := 0.0
+	if canal == "garganta":
+		lip_pull = engaged * clampf(-speed / 0.22, -1.0, 1.0) \
+			* (0.55 + 0.45 * clampf(fric / 3.0, 0.0, 1.0)) \
+			* (1.0 - lub * 0.35)
 	# Nadega: bandas partem LATERAL pelo diametro no ponto +
 	# controle do jogador por lado; nunca afundar (alvo >= 0).
 	var spread := 0.0
@@ -122,6 +131,7 @@ static func targets_from_contact(inp: Dictionary) -> Dictionary:
 	return {
 		"mouth_open": clampf(mouth, 0.0, 1.0),
 		"cheek": cheek,
+		"lip_pull": clampf(lip_pull, -1.0, 1.0),
 		"tongue": clampf(engaged + anticip * 0.30, 0.0, 1.0) if canal == "garganta" else 0.0,
 		"saliva": clampf(lub * 0.7 + engaged * 0.3 + anticip * 0.15, 0.0, 1.0),
 		# Palpebra: semicerrada pela reacao, nunca apagada (olho

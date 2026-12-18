@@ -216,13 +216,13 @@ func _shape_blow_lips() -> void:
 		var i := _skeleton.find_bone(bn)
 		if i >= 0:
 			var p := _skeleton.get_bone_pose_position(i)
-			p.y -= 0.020 * extra # 0.0.5bd labio inferior acompanha mandibula fisica # 0.0.5 labio inferior desce com a abertura fisica
+			p.y -= 0.008 * extra # 0.0.5bd labio inferior acompanha mandibula fisica # 0.0.5 labio inferior desce com a abertura fisica
 			_skeleton.set_bone_pose_position(i, p)
 	for bn in ["DEF-lip.T.L", "DEF-lip.T.R"]:
 		var i := _skeleton.find_bone(bn)
 		if i >= 0:
 			var p := _skeleton.get_bone_pose_position(i)
-			p.y += 0.010 * extra # 0.0.5bd # 0.0.5 labio superior sobe menos (rosto intacto)
+			p.y += 0.004 * extra # 0.0.5bd # 0.0.5 labio superior sobe menos (rosto intacto)
 			_skeleton.set_bone_pose_position(i, p)
 
 
@@ -812,7 +812,8 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		if ccyc > 0.5:
 			cheek_suction = sin(TAU * (ccyc - 0.5))
 	var cheek_phys := _phys_value("cheek", cheek_shallow)
-	var cheek_follow := lerpf(0.012, 0.004, clampf(cheek_phys, 0.0, 1.0)) - 0.012 * cheek_suction # 0.0.5cd mandibula frente recua # 0.0.5bd bochecha cobre mandibula # 0.0.5 bochecha segue o selo fisico
+	var lip_pull := _phys_value("lip_pull", 0.0)
+	var cheek_follow := 0.010 - 0.026 * lip_pull # 0.0.5cd mandibula frente recua # 0.0.5bd bochecha cobre mandibula # 0.0.5 bochecha segue o selo fisico
 	var corona_env := 0.0
 	if mat_name == "skin.lips" and deep_gate > 0.0:
 		var env_r: Array = []
@@ -911,6 +912,8 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			var c_deep: Vector3 = at_deep["center"] if not at_deep.is_empty() else center + axis * (deep - along)
 			target = c_deep + dir * seal_r
 		disp[vi] = target - world
+		if mat_name == "skin.lips":
+			disp[vi] -= axis * (0.010 * lip_pull)
 		pinned[vi] = 1
 	for _it in 14: # loopdc B: difusao longa suaviza aba do labio
 		var nd := disp.duplicate()
@@ -1233,7 +1236,8 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	var ring_basis := Basis(side * ring_r * 1.02, ring_up * ring_r * lerpf(1.00, 1.04, shallow) * lerpf(0.96, 1.06, clampf(mouth_phys, 0.0, 1.0)),
 		ring_axis * ring_r * lerpf(0.88, 1.05, shallow))
 	var ring_c: Vector3 = origin.lerp(fr["lip_c"], lerpf(0.86, 0.90, shallow) + 0.03 * suction) + cam_radial0 * 0.002 # 0.0.5bq selo colado plano labial # 0.0.5bh selo na frente da haste no perfil # 0.0.5bd selo frente da haste # 0.0.5bc centro do selo p/ camera, sem flutuar # olhos25: centro na boca, arco nao flutua na bochecha # olhos24: arco encostado, nao na frente da bochecha # olhos21: arco sobre a haste sem argola
-	var ring_proj := lerpf(-0.028, -0.044, shallow) # malha88 selo na frente do contato, acompanhando a retirada # olhos20: sem laco na rasa # olhos19: labio na frente do selo, sem flutuar
+	var lip_pull := _phys_value("lip_pull", 0.0)
+	var ring_proj := -0.004 - 0.020 * maxf(lip_pull, 0.0) + 0.006 * maxf(-lip_pull, 0.0) # malha88 selo na frente do contato, acompanhando a retirada # olhos20: sem laco na rasa # olhos19: labio na frente do selo, sem flutuar
 	_lip_ring.global_transform = Transform3D(ring_basis, ring_c + axis * ring_proj + upv * lerpf(0.008, 0.002, shallow)) # 0.0.5bd # olhos24: centro sobe, sem arco no queixo # loop9: centro sobe na funda, arco superior cobre a massa marrom, arco superior cobre a massa marrom
 	# 0.0.5: pads/cavidade seguem o contato fisico (abertura,
 	# succao na retirada, bochecha) ao redor da haste real.
@@ -1248,10 +1252,10 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		var contact_c: Vector3 = (origin - axis * 0.012).lerp(fr["lip_c"], 0.55)
 		_lip_pads[0].global_transform = Transform3D(
 			Basis(side * ring_r * 0.52, upv * pad_h, axis * 0.020),
-			contact_c + upv * gap + cam_radial0 * ring_r * 0.16 - axis * 0.010)
+			contact_c + upv * gap + cam_radial0 * ring_r * 0.16 - axis * (0.002 + 0.012 * maxf(lip_pull, 0.0)))
 		_lip_pads[1].global_transform = Transform3D(
 			Basis(side * ring_r * 0.55, upv * (pad_h * 1.25), axis * 0.022),
-			contact_c - upv * (gap + 0.006 * mouth_phys) + cam_radial0 * ring_r * 0.16 - axis * (0.010 + 0.006 * shallow))
+			contact_c - upv * (gap + 0.006 * mouth_phys) + cam_radial0 * ring_r * 0.16 - axis * (0.002 + 0.016 * maxf(lip_pull, 0.0)))
 		_oral_cavity.global_transform = Transform3D(
 			Basis(side * ring_r * 0.36, upv * gap * 0.46, axis * 0.012),
 			origin.lerp(fr["lip_c"], 0.35) + axis * 0.010 + cam_radial0 * ring_r * 0.08) # 0.0.5bw bolsa recuada, sem oval descolado
@@ -1271,7 +1275,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# ficar visivel sob a haste (refs novas; d9988248 t=1,5 s).
 	var tongue_basis := Basis(side * (0.016 + 0.004 * shallow),
 		upv * (0.0050 + 0.0050 * shallow), axis * (0.010 + 0.016 * shallow)) # 0.0.5bd # malha88 lingua sob a haste legivel # olhos19: lingua recolhe na funda # olhos19: lingua sob a haste legivel
-	var tongue_pos := ring_c - axis * (0.014 + 0.052 * shallow) \
+	var tongue_pos := ring_c - axis * (0.006 + 0.030 * shallow + 0.012 * maxf(lip_pull, 0.0)) \
 		- upv * (ring_r * lerpf(1.02, 1.10, shallow)) # 0.0.5bb lingua encaixada, sem oval solto # olhos20: lingua encaixada sob a haste # olhos19: pressiona a haste
 	_tongue_tip.global_transform = Transform3D(tongue_basis, tongue_pos)
 	var cam_dir := -axis

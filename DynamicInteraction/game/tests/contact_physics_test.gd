@@ -75,6 +75,11 @@ func _initialize() -> void:
 	var garg_rasa := CP.targets_from_contact({"canal": "garganta", "depth_m": 0.030, "shaft_r_m": 0.055})
 	check(float(garg_funda["throat_widen"]) > 0.9 and float(garg_rasa["throat_widen"]) < 0.5,
 		"garganta alarga com a peca entrando (fisica de contato)")
+	var pull_out := CP.targets_from_contact({"canal": "garganta", "depth_m": 0.090, "shaft_r_m": 0.045, "speed_mps": -0.20, "lubrication": 0.3, "friction": 2.0})
+	var push_in := CP.targets_from_contact({"canal": "garganta", "depth_m": 0.090, "shaft_r_m": 0.045, "speed_mps": 0.20, "lubrication": 0.3, "friction": 2.0})
+	var still_lip := CP.targets_from_contact({"canal": "garganta", "depth_m": 0.090, "shaft_r_m": 0.045, "speed_mps": 0.0, "lubrication": 0.3, "friction": 2.0})
+	check(float(pull_out["lip_pull"]) > 0.4 and float(push_in["lip_pull"]) < -0.4 and float(still_lip["lip_pull"]) == 0.0,
+		"peca puxa labios na retirada, recolhe no avanco, parado sem avanco")
 	# Dinamica: nasce no alvo, persegue mudanca com atraso fisico,
 	# estabiliza sem explodir e respeita limites.
 	var phys = CP.new()

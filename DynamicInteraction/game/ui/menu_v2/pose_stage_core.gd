@@ -3234,9 +3234,9 @@ func _update_patch_lineart() -> void:
 		return
 	if _patch_lineart == null:
 		_patch_lineart = Node3D.new(); _patch_lineart.name = "PatchLineartEntrada"; add_child(_patch_lineart)
-		var skin := Color(0.94, 0.75, 0.65) # 0.0.5bw monte tom do corpo, sem borda badge # labio externo: pele levemente rosada
+		var skin := Color(0.96, 0.79, 0.68) # 0.0.5cg monte funde no corpo # 0.0.5bw monte tom do corpo, sem borda badge # labio externo: pele levemente rosada
 		var rose := Color(0.88, 0.55, 0.52) # 0.0.5cd labio interno legivel sem badge # labio interno
-		var deep := Color(0.72, 0.48, 0.48) # 0.0.5cd interior fundo legivel # 0.0.5cb menos badge interior macio menos badge # 0.0.5bw interior macio menos badge # 0.0.5bu interior fundo menos badge # 0.0.5bq interior menos badge # 0.0.5bm interior escuro le aberto no meio
+		var deep := Color(0.78, 0.55, 0.52) # 0.0.5cg interior menos badge # 0.0.5cd interior fundo legivel # 0.0.5cb menos badge interior macio menos badge # 0.0.5bw interior macio menos badge # 0.0.5bu interior fundo menos badge # 0.0.5bq interior menos badge # 0.0.5bm interior escuro le aberto no meio
 		var line := Color(0.90, 0.74, 0.70) # 0.0.5bq lineart palida menos badge # lineart marrom-rosado da ref
 		# Interior recuado atras dos labios (profundidade da entrada).
 		_patch_interior = _patch_teardrop(0.0095, 0.027, deep) # 0.0.5bs interior abre igual ref # malha58 entrada gota estreita/alta, nao badge oval
@@ -3314,10 +3314,10 @@ func _update_patch_lineart() -> void:
 		node.position.x = float(entry[1]) + float(entry[2]) * 0.0420 * _opening_amt # 0.0.5bs labios separam fisica bandas
 		node.scale.x = 1.0 + 0.35 * _opening_amt
 	if _patch_interior != null:
-		_patch_interior.scale.x = 1.0 + 3.00 * _opening_amt # 0.0.5bs interior abre ref
+		_patch_interior.scale.x = 1.0 + 2.20 * _opening_amt # 0.0.5cg abre sem oval badge # 0.0.5bs interior abre ref
 		_patch_interior.scale.y = 1.0 + 0.15 * _opening_amt
 	if _patch_slit != null:
-		_patch_slit.scale.x = 1.0 + 4.4 * _opening_amt # 0.0.5bs fenda abre ref
+		_patch_slit.scale.x = 1.0 + 3.2 * _opening_amt # 0.0.5cg fenda sem alvo # 0.0.5bs fenda abre ref
 
 ## Outline frontal desenhado igual ao da entrada (Lucas 2026-12-17):
 ## boca, clavicula (saboneteira), curva inferior dos peitos, areola

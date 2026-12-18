@@ -2113,3 +2113,38 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   labial cima/baixo separada, entrada badge zoom maximo,
   maos palidas, mancha coxa, franja domo menor. Sem S25;
   0.1/0.0.5 abertos.
+
+## 0.0.5cg — sem avanco do queixo/labios, peca puxa por fisica
+
+- Lucas: queixo avancando tudo avancando horrivel; tirar o
+  avanco do queixo e dos labios e resolver com fisica, a
+  peca puxando eles. DeepSeek aguardando ordem, nao enviado.
+- Novo canal fisico `lip_pull` (-1..1, mola 240 Hz): alvo
+  pelo contato medido (engajamento x velocidade assinada x
+  atrito x lubrificacao). Retirada puxa labios/bochecha/
+  selo/pads/lingua pra fora, avanco recolhe, parado fica
+  no plano da boca — sem projecao estatica autorada.
+  Selo -28/-44 mm estatico virou -4 mm base + arrasto;
+  cheek_follow virou funcao do arrasto; vertices skin.lips
+  recebem deslocamento axial do arrasto.
+- Sondas: aba rosa persistiu sem LipPad e sem LipRing — era
+  a malha dos labios deslocada pelos ossos autorados
+  (LIP_BOT 62 + extra fisico 20 mm). Drive autorado caiu
+  pra bot 34/top 16 mm, rim x0,55, extra fisico 8/4 mm,
+  CHIN_DOWN 12 mm direcao pura pra baixo (zero avanco).
+- Variantes Godot real: A canal+sem projecao quase igual;
+  B drive labial/queixo menor — aba rosa menor, interior
+  escuro legivel funda/rasa, queixo menos descolado;
+  C final B + opening interior/fenda mais estreitos e
+  macios, monte funde no corpo — badge menor no zoom.
+  Diff >10: funda 22.435 / rasa 17.087 / opening 3.101 px.
+- Medidas: blow funda 149,9 / rasa 67,2 mm, lateral
+  0,0/0,0, dobra 12; ride 92,5/9,4. PASS contact_physics
+  (teste novo do arrasto), blow_grossa_xray FAILURES 0,
+  internal_anatomy, male_body_toggle, pose_registry_contract.
+- Residual honesto: massa marrom sob a mandibula menor mas
+  presente, fio vermelho do nariz segue, boca ainda arco
+  fino sem massa labial cima/baixo separada (fenda/bolsa
+  na pele da fonte / DeepSeek aguardando ordem), entrada
+  badge zoom maximo, maos palidas, mancha coxa, franja
+  domo menor, tronco diagonal. Sem S25; 0.1/0.0.5 abertos.
