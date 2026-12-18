@@ -3176,16 +3176,16 @@ func _update_patch_lineart() -> void:
 		_patch_lineart = Node3D.new(); _patch_lineart.name = "PatchLineartEntrada"; add_child(_patch_lineart)
 		var skin := Color(0.96, 0.79, 0.68) # labio externo: pele levemente rosada
 		var rose := Color(0.90, 0.58, 0.54) # labio interno
-		var deep := Color(0.82, 0.58, 0.56) # interior recuado
-		var line := Color(0.72, 0.52, 0.48) # lineart marrom-rosado da ref
+		var deep := Color(0.85, 0.62, 0.60) # malha59 interior palido, nao badge # interior recuado
+		var line := Color(0.76, 0.57, 0.53) # lineart marrom-rosado da ref
 		# Interior recuado atras dos labios (profundidade da entrada).
-		_patch_interior = _patch_teardrop(0.0062, 0.024, deep) # malha58 entrada gota estreita/alta, nao badge oval
+		_patch_interior = _patch_teardrop(0.0055, 0.024, deep) # malha58 entrada gota estreita/alta, nao badge oval
 		_patch_interior.position = Vector3(0, -0.002, 0.010)
 		_patch_lineart.add_child(_patch_interior)
 		_patch_lips = []
 		for sx in [-1.0, 1.0]:
 			# Labio externo em gota, relevo para tras (z negativo = fora).
-			var outer := _patch_mound(sx, 0.0115, 0.034, 0.0090, skin)
+			var outer := _patch_mound(sx, 0.0105, 0.034, 0.0090, skin)
 			outer.position = Vector3(sx * 0.0015, 0, -0.001)
 			_patch_lineart.add_child(outer)
 			_patch_lips.append([outer, sx * 0.0015, sx])
@@ -3201,7 +3201,7 @@ func _update_patch_lineart() -> void:
 			# Lineart: arco quebrado na borda externa do labio.
 			var a_from := -1.15 if sx > 0.0 else PI - 1.95
 			var a_to := 1.95 if sx > 0.0 else PI + 1.15
-			var arc := _patch_arc(sx * 0.0015, 0, 0.0125, 0.0355, a_from, a_to, 0.0005, -0.0035, line)
+			var arc := _patch_arc(sx * 0.0015, 0, 0.0115, 0.0355, a_from, a_to, 0.0005, -0.0035, line)
 			_patch_lineart.add_child(arc)
 			_patch_lips.append([arc, 0.0, sx])
 		# Fenda central (lineart fina, alarga abrindo).

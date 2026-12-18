@@ -51,10 +51,10 @@ const OFF_QUATS := {
 const OPEN_PULL := {
 	"DEF-upper_arm.L": Vector3(0.0, 0.20, 0.06),
 	"DEF-upper_arm.R": Vector3(0.0, -0.20, -0.06),
-	"DEF-forearm.L": Vector3(-0.05, 0.18, 0.06),
-	"DEF-forearm.R": Vector3(-0.05, -0.18, -0.06),
-	"DEF-hand.L": Vector3(-0.18, 0.0, 0.14),
-	"DEF-hand.R": Vector3(-0.18, 0.0, -0.14),
+	"DEF-forearm.L": Vector3(-0.03, 0.12, 0.04),
+	"DEF-forearm.R": Vector3(-0.03, -0.12, -0.04),
+	"DEF-hand.L": Vector3(-0.10, 0.0, 0.08), # malha59 puxao suave
+	"DEF-hand.R": Vector3(-0.10, 0.0, -0.08),
 	"DEF-spine": Vector3(0.06, 0.0, 0.0),
 }
 
@@ -105,7 +105,7 @@ func sample(t: float) -> Dictionary:
 	var adduct := {"f_index": -0.08, "f_middle": 0.0, "f_ring": 0.06, "f_pinky": 0.08} # malha58 dedos agrupados, nao leque garra
 	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
 		for seg in ["01", "02", "03"]:
-			var curl: float = {"01": 0.13, "02": 0.15, "03": 0.10}[seg]
+			var curl: float = {"01": 0.07, "02": 0.08, "03": 0.05}[seg] # malha59 curl baixo
 			for sfx in [".L", ".R"]:
 				var zz: float = adduct[finger] * a if seg == "01" else 0.0
 				if sfx == ".R":
@@ -113,9 +113,9 @@ func sample(t: float) -> Dictionary:
 				out["DEF-%s.%s%s" % [finger, seg, sfx]] = {"rot": Vector3(curl * a, 0.0, zz), "pos": Vector3.ZERO}
 	# Polegar opoe contra a banda (sem ele a mao le palma aberta).
 	for seg in ["01", "02", "03"]:
-		var tcurl: float = {"01": 0.08, "02": 0.10, "03": 0.06}[seg]
+		var tcurl: float = {"01": 0.05, "02": 0.06, "03": 0.04}[seg]
 		for sfx in [".L", ".R"]:
-			out["DEF-thumb.%s%s" % [seg, sfx]] = {"rot": Vector3(tcurl * a, 0.0, (-0.30 if sfx == ".L" else 0.30) * a), "pos": Vector3.ZERO, "scale": Vector3(0.90, 0.90, 0.90)}
+			out["DEF-thumb.%s%s" % [seg, sfx]] = {"rot": Vector3(tcurl * a, 0.0, (-0.18 if sfx == ".L" else 0.18) * a), "pos": Vector3.ZERO, "scale": Vector3(0.90, 0.90, 0.90)}
 	for sfx in [".L", ".R"]:
 		if out.has("DEF-hand" + sfx):
 			out["DEF-hand" + sfx]["scale"] = Vector3(1.08, 1.08, 1.08) # malha58 mao forma real, 1.16 lia garra longa
