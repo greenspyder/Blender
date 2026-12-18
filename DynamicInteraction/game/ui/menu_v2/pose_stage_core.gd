@@ -3176,8 +3176,8 @@ func _update_patch_lineart() -> void:
 		_patch_lineart = Node3D.new(); _patch_lineart.name = "PatchLineartEntrada"; add_child(_patch_lineart)
 		var skin := Color(0.96, 0.79, 0.68) # labio externo: pele levemente rosada
 		var rose := Color(0.90, 0.58, 0.54) # labio interno
-		var deep := Color(0.63, 0.37, 0.39) # interior recuado
-		var line := Color(0.48, 0.28, 0.27) # lineart marrom-rosado da ref
+		var deep := Color(0.74, 0.47, 0.47) # interior recuado
+		var line := Color(0.62, 0.42, 0.40) # lineart marrom-rosado da ref
 		# Interior recuado atras dos labios (profundidade da entrada).
 		_patch_interior = _patch_teardrop(0.0080, 0.022, deep)
 		_patch_interior.position = Vector3(0, -0.002, 0.010)
@@ -3201,7 +3201,7 @@ func _update_patch_lineart() -> void:
 			# Lineart: arco quebrado na borda externa do labio.
 			var a_from := -1.15 if sx > 0.0 else PI - 1.95
 			var a_to := 1.95 if sx > 0.0 else PI + 1.15
-			var arc := _patch_arc(sx * 0.0015, 0, 0.0155, 0.0325, a_from, a_to, 0.0016, -0.0035, line)
+			var arc := _patch_arc(sx * 0.0015, 0, 0.0155, 0.0325, a_from, a_to, 0.0010, -0.0035, line)
 			_patch_lineart.add_child(arc)
 			_patch_lips.append([arc, 0.0, sx])
 		# Fenda central (lineart fina, alarga abrindo).
@@ -3214,15 +3214,15 @@ func _update_patch_lineart() -> void:
 		# Anus visivel sem alvo/badge: anel unico de lineart maior e
 		# mais grosso que o anterior (sumia no palco/base), centro em
 		# tom de pele com fenda minima e crescente rosado inferior.
-		var anus_center := _patch_teardrop(0.0102, 0.0088, Color(0.93, 0.62, 0.58))
+		var anus_center := _patch_teardrop(0.0086, 0.0074, Color(0.95, 0.72, 0.66))
 		anus_center.position = Vector3(0, anus_y, 0.001)
 		_patch_lineart.add_child(anus_center)
-		var anus_in := _patch_teardrop(0.0036, 0.0058, Color(0.50, 0.25, 0.27))
+		var anus_in := _patch_teardrop(0.0026, 0.0044, Color(0.62, 0.38, 0.38))
 		anus_in.position = Vector3(0, anus_y, -0.001)
 		_patch_lineart.add_child(anus_in)
 		var anus_rose := _patch_arc(0, anus_y - 0.0008, 0.0078, 0.0064, PI + 0.35, TAU - 0.35, 0.0032, -0.002, Color(0.88, 0.52, 0.50))
 		_patch_lineart.add_child(anus_rose)
-		var anus_ring := _patch_arc(0, anus_y, 0.0115, 0.0098, 0.0, TAU, 0.0026, -0.0025, Color(0.38, 0.20, 0.19))
+		var anus_ring := _patch_arc(0, anus_y, 0.0098, 0.0084, 0.0, TAU, 0.0014, -0.0025, Color(0.58, 0.36, 0.34))
 		_patch_lineart.add_child(anus_ring)
 	_patch_lineart.visible = (not _clothes_on) or _pose_id == "opening"
 	if not _patch_lineart.visible:
@@ -3254,10 +3254,10 @@ func _update_patch_lineart() -> void:
 		node.position.x = float(entry[1]) + float(entry[2]) * 0.0090 * _opening_amt
 		node.scale.x = 1.0 + 0.35 * _opening_amt
 	if _patch_interior != null:
-		_patch_interior.scale.x = 1.0 + 1.6 * _opening_amt
+		_patch_interior.scale.x = 1.0 + 1.05 * _opening_amt
 		_patch_interior.scale.y = 1.0 + 0.15 * _opening_amt
 	if _patch_slit != null:
-		_patch_slit.scale.x = 1.0 + 3.0 * _opening_amt
+		_patch_slit.scale.x = 1.0 + 1.8 * _opening_amt
 
 ## Outline frontal desenhado igual ao da entrada (Lucas 2026-12-17):
 ## boca, clavicula (saboneteira), curva inferior dos peitos, areola
