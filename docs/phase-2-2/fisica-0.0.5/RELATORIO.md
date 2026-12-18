@@ -1943,3 +1943,32 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   DeepSeek aguardando ordem), entrada badge zoom maximo,
   maos palidas, mancha coxa, franja domo menor. Sem S25;
   0.1/0.0.5 abertos.
+
+## 0.0.5ca — garganta alarga por fisica, peca oral um pouco menor
+
+- Lucas: garganta nao parecia alargar com a peca entrando
+  (fisica); penetracao total possivel diminuindo um pouco
+  diametro/comprimento da peca; rosto intacto.
+- Novo canal throat_widen em contact_physics.gd: alvo por
+  profundidade+diametro do contato, mola 240 Hz, recolhe
+  saindo; pose_stage aplica widen 0,8+11,5 mm x canal no
+  tubo da garganta. Teste novo PASS (funda >0,9, rasa <0,5).
+- Peca oral: diametro x0,94, comprimento 0,90->0,84, teto
+  de profundidade 148->150 mm (limite anatomico). Selo
+  massa labial mais cheia; opening interior/fenda macios.
+- Variantes Godot real: A canal garganta — X-ray banda rosa
+  mais larga/alta na funda; B selo quase igual sozinho;
+  C peca menor — haste mais fina, arco do selo visivel,
+  massa marrom menor, funda 146,8 mm no_limite; D opening
+  macio. Final A+B+C+D, contato runtime.
+- Medidas: blow funda 146,8 / rasa 64,4 mm, lateral
+  0,0/0,0, dobra 6; ride 92,5/9,4. PASS contact_physics
+  FAILURES 0, blow_grossa_xray FAILURES 0,
+  internal_anatomy, male_body_toggle,
+  pose_registry_contract.
+- Residual honesto: massa marrom menor mas presente, fio
+  vermelho do nariz segue, boca arco fino sem massa labial
+  cima/baixo separada (fenda/bolsa na pele da fonte /
+  DeepSeek aguardando ordem), entrada badge zoom maximo,
+  maos palidas, mancha coxa, franja domo menor. Sem S25;
+  0.1/0.0.5 abertos.

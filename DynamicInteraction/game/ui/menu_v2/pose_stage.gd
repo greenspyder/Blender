@@ -582,7 +582,7 @@ func _blow_pin_ring() -> void:
 					# Ref 5e: a garganta alarga por dentro conforme a
 					# profundidade — folga fina na rasa, abrindo ate
 					# ~6 mm no fundo do engasgo (era 0,6-2,0 mm fixo).
-					var widen := 0.0008 + 0.0090 * pow(clampf(canal_depth / 0.060, 0.0, 1.0), 1.15)
+					var widen := 0.0008 + 0.0115 * _phys_value("throat_widen", pow(clampf(canal_depth / 0.060, 0.0, 1.0), 1.15)) # 0.0.5ca canal fisico alarga a garganta
 					# Entrada recolhida atras dos labios e tubo comprimido
 					# ao longo do eixo: o anel de entrada no plano da boca
 					# lia balao magenta no palco e a cauda autorada (240 mm)
@@ -1014,14 +1014,14 @@ func _make_unit_torus() -> ArrayMesh:
 		# 0.0.5r comissura mais fina seguindo bochecha, massa cima/baixo (contato)
 		# 0.0.5y labio contato comissura fina seguindo bochecha
 		# 0.0.5bg comissura restaurada (comentario inline anulava o termo)
-		var tube := maxf(0.010, 0.022 + 0.105 * pow(absf(sa), 1.6) + 0.095 * maxf(-sa, 0.0) - 0.075 * pow(absf(ca), 3.0)) # 0.0.5bh massa labial cheia: tubo 3,5mm lia fio atras da haste
+		var tube := maxf(0.012, 0.030 + 0.130 * pow(absf(sa), 1.6) + 0.120 * maxf(-sa, 0.0) - 0.085 * pow(absf(ca), 3.0)) # 0.0.5ca massa labial cobre juncao haste/bochecha # 0.0.5bh massa labial cheia: tubo 3,5mm lia fio atras da haste
 		var center := Vector3(ca * 0.94, sa * (0.98 if sa > 0.0 else 0.90), -0.12 * pow(absf(sa), 2.0)) # 0.0.5r menos laco projetado # malha88 labios superior/inferior avancam sobre a haste (contato runtime)
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
 			var b := TAU * float(j) / float(minor)
 			var cb := cos(b)
 			var sb := sin(b)
-			var axial := tube * 0.80 * sb # 0.0.5p: *sb restaurado (comentario anulava)
+			var axial := tube * 0.95 * sb # 0.0.5p: *sb restaurado (comentario anulava)
 			if sb < 0.0:
 				axial *= 0.45 # achata contra o rosto, sem argola saliente
 			verts.append(center + radial * (tube * cb) + Vector3(0.0, 0.0, axial))

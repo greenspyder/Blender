@@ -49,6 +49,7 @@ const CHANNELS := {
 	"neck_jiggle": [80.0, 6.0, -1.0, 1.0], ## 0.0.5bp subamortecido: pescoco assenta nas poses
 	"hip_jiggle": [55.0, 5.0, -1.0, 1.0], ## 0.0.5bq subamortecido: quadril assenta nas poses
 	"hand_jiggle": [85.0, 6.0, -1.0, 1.0], ## 0.0.5bw subamortecido: mao assenta nas poses
+	"throat_widen": [110.0, 18.0, 0.0, 1.0], ## 0.0.5ca garganta alarga pelo contato (profundidade+diametro)
 }
 
 var _x := {} ## valor fisico atual por canal
@@ -149,6 +150,7 @@ static func targets_from_contact(inp: Dictionary) -> Dictionary:
 		"neck_jiggle": clampf(body_speed * 1.4, -1.0, 1.0), # 0.0.5bp pescoco segue velocidade do corpo
 		"hip_jiggle": clampf(body_speed * 1.8, -1.0, 1.0), # 0.0.5bq quadril segue velocidade do corpo
 		"hand_jiggle": clampf(body_speed * 1.5, -1.0, 1.0), # 0.0.5bw mao segue velocidade do corpo
+		"throat_widen": clampf(pow(clampf(depth / 0.060, 0.0, 1.0), 1.15) * clampf(shaft_r / 0.055, 0.0, 1.0), 0.0, 1.0) if canal == "garganta" else 0.0, # 0.0.5ca alarga entrando, recolhe saindo
 		"reaction": clampf(stim * (0.6 + 0.4 * clampf(fric / 4.0, 0.0, 1.0)), 0.0, 1.0),
 	}
 
