@@ -1518,7 +1518,7 @@ func _load_male() -> void:
 	# cotovelo/mao intactos). Dedo nao se encurta por escala: o osso
 	# senta no volume e o fechamento e giro.
 	for arm_bone in ["DEF-upper_arm.L", "DEF-upper_arm.R", "DEF-hand.L", "DEF-hand.R"]:
-		var thick := (0.86 if _pose_id == "titjob" else 1.26) if arm_bone.contains("upper_arm") else (0.60 if _pose_id == "ride" else (0.58 if _pose_id == "titjob" else 0.79))
+		var thick := (0.80 if _pose_id == "titjob" else 1.26) if arm_bone.contains("upper_arm") else (0.60 if _pose_id == "ride" else (0.53 if _pose_id == "titjob" else 0.79))
 		var arm_idx := _male_skeleton.find_bone(arm_bone)
 		if arm_idx >= 0:
 			var cur_scale := _male_skeleton.get_bone_pose_scale(arm_idx)
@@ -1532,13 +1532,13 @@ func _load_male() -> void:
 		for spine_bone in ["DEF-spine.001", "DEF-spine.002", "DEF-spine.003"]:
 			var sbi := _male_skeleton.find_bone(spine_bone)
 			if sbi >= 0:
-				_spin_bone(sbi, Vector3.RIGHT, 0.80)
-				# malha75: reclina 0,80x3 + lean -0,52x3 + yaw -0,19x3 (malha74: 0,72/-0,46)
+				_spin_bone(sbi, Vector3.RIGHT, 0.88)
+				# malha76: reclina 0,88x3 + lean -0,58x3 + yaw -0,19x3 (malha74: 0,72/-0,46)
 				# abre a janela central (olho/choker/seio dela aparecem);
 				# yaw +0,16 fechava e -0,22 apontava o ombro — rejeitados.
-				_spin_bone(sbi, Vector3.BACK, -0.52)
+				_spin_bone(sbi, Vector3.BACK, -0.58)
 				_spin_bone(sbi, Vector3.UP, -0.19)
-		# malha75: tronco/ombro dele finos 0,44, coxa 0,66, braco 0,86/0,58 so na titjob (escala
+		# malha76: tronco/ombro dele finos 0,40, coxa 0,62, braco 0,80/0,53 so na titjob (escala
 		# perpendicular, comprimento/pelve/peca intactos) — a massa
 		# diagonal dele fechava o centro (peca/rosto dela).
 		for thin_bone in ["DEF-spine.001", "DEF-spine.002", "DEF-spine.003",
@@ -1547,7 +1547,7 @@ func _load_male() -> void:
 			var tbi := _male_skeleton.find_bone(thin_bone)
 			if tbi >= 0:
 				var ts := _male_skeleton.get_bone_pose_scale(tbi)
-				var thin := 0.44 if thin_bone.contains("spine") or thin_bone.contains("shoulder") else 0.66
+				var thin := 0.40 if thin_bone.contains("spine") or thin_bone.contains("shoulder") else 0.62
 				_male_skeleton.set_bone_pose_scale(tbi, Vector3(ts.x * thin, ts.y, ts.z * thin))
 	_seat_male_limbs()
 	_hide_male_clothes()
@@ -4376,9 +4376,9 @@ func _collect_clothes_meshes() -> void:
 func _apply_appearance_fixes() -> void:
 	_override_skin_hair_albedo()
 	_hide_shoes()
-	# malha66/70/72/73/74/75: amazon maos dela apontando — curl mais forte so nela (75: 1,60/1,75/1,45)
+	# malha66/70/72/73/74/75/76: amazon maos dela apontando — curl mais forte so nela (76: 1,75/1,90/1,60)
 	# nesta pose (indicador da pose base segue residual).
-	_curl_fingers(_skeleton, {"01": 1.60, "02": 1.75, "03": 1.45} if _pose_id == "amazon" else FINGER_CURL)
+	_curl_fingers(_skeleton, {"01": 1.75, "02": 1.90, "03": 1.60} if _pose_id == "amazon" else FINGER_CURL)
 
 
 ## Guarda-roupa V30 (D-N7): o vestido branco comprido sai — no V30 nao ha
