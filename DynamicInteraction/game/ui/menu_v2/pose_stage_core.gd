@@ -2798,7 +2798,7 @@ func _update_blow_aim() -> void:
 		# Lucas 2026-12-16: 54 mm lia pouco ("nem entrou"); ciclo
 		# aprofunda ate perto do teto anatomico de 60 mm, sem passar
 		# (alem dele engasgo+retracao, rosto intacto).
-		depth = lerpf(0.045, 0.150, pow(eng, 1.30)) # 0.0.5ca teto anatomico 150 # loop9: funda perto da base como a ref, rasa preservada
+		depth = lerpf(0.045, 0.152, pow(eng, 1.18)) # 0.0.5cb penetracao total possivel # loop9: funda perto da base como a ref, rasa preservada
 	_apply_aim(entry, caxis, depth)
 
 
@@ -3236,7 +3236,7 @@ func _update_patch_lineart() -> void:
 		_patch_lineart = Node3D.new(); _patch_lineart.name = "PatchLineartEntrada"; add_child(_patch_lineart)
 		var skin := Color(0.94, 0.75, 0.65) # 0.0.5bw monte tom do corpo, sem borda badge # labio externo: pele levemente rosada
 		var rose := Color(0.92, 0.66, 0.60) # 0.0.5bw labio interno macio # labio interno
-		var deep := Color(0.72, 0.50, 0.48) # 0.0.5ca interior macio menos badge # 0.0.5bw interior macio menos badge # 0.0.5bu interior fundo menos badge # 0.0.5bq interior menos badge # 0.0.5bm interior escuro le aberto no meio
+		var deep := Color(0.78, 0.58, 0.55) # 0.0.5cb menos badge interior macio menos badge # 0.0.5bw interior macio menos badge # 0.0.5bu interior fundo menos badge # 0.0.5bq interior menos badge # 0.0.5bm interior escuro le aberto no meio
 		var line := Color(0.84, 0.66, 0.61) # 0.0.5bq lineart palida menos badge # lineart marrom-rosado da ref
 		# Interior recuado atras dos labios (profundidade da entrada).
 		_patch_interior = _patch_teardrop(0.0095, 0.027, deep) # 0.0.5bs interior abre igual ref # malha58 entrada gota estreita/alta, nao badge oval
@@ -3265,7 +3265,7 @@ func _update_patch_lineart() -> void:
 			_patch_lineart.add_child(arc)
 			_patch_lips.append([arc, 0.0, sx])
 		# Fenda central (lineart fina, alarga abrindo).
-		_patch_slit = _patch_teardrop(0.0022, 0.021, Color(0.48, 0.28, 0.30)) # 0.0.5ca fenda macia # 0.0.5bu fenda fundo
+		_patch_slit = _patch_teardrop(0.0022, 0.021, Color(0.56, 0.38, 0.40)) # 0.0.5cb fenda macia # 0.0.5bu fenda fundo
 		_patch_slit.position = Vector3(0, -0.002, -0.003)
 		_patch_lineart.add_child(_patch_slit)
 		# Anus do zero: anel pequeno separado acima da entrada,
@@ -4182,12 +4182,12 @@ func _apply_erection_geometry() -> void:
 		var track_s := 1.0
 		if _pose != null and _pose.has_method("penis_track"):
 			track_s = float(_pose.penis_track(_time).get("scale", 1.0))
-		var diam := float(g["diameter_factor"]) * (0.94 if _is_blow_pose() else 1.0) # 0.0.5ca oral um pouco menos grossa, garganta alarga por fisica
+		var diam := float(g["diameter_factor"]) * (0.90 if _is_blow_pose() else 1.0) # 0.0.5cb oral um pouco menos grossa, garganta alarga por fisica
 		# Lucas 2026-12-16: peca da blow um pouco menos comprida,
 		# como nas referencias (d9988248/V10 hurry up: haste visivel
 		# ~1,2x a altura do rosto). So comprimento, so oral: -10%,
 		# diametro/mira/profundidade/mecanismo intactos.
-		var len_f := float(g["length_factor"]) * (0.84 if _is_blow_pose() else 1.0) # 0.0.5ca oral um pouco menos comprida: penetracao quase total
+		var len_f := float(g["length_factor"]) * (0.80 if _is_blow_pose() else 1.0) # 0.0.5cb oral um pouco menos comprida: penetracao quase total
 		_penis_skeleton.set_bone_pose_scale(def_idx,
 			(base_def.get("scale", Vector3.ONE) as Vector3) * track_s
 			* Vector3(diam, len_f, diam))

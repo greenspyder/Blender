@@ -1972,3 +1972,26 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   DeepSeek aguardando ordem), entrada badge zoom maximo,
   maos palidas, mancha coxa, franja domo menor. Sem S25;
   0.1/0.0.5 abertos.
+
+## 0.0.5cb — penetracao total possivel, garganta alarga mais
+
+- Lucas: ajustar ate a penetracao total possivel, diminuindo
+  um pouco diametro/comprimento se necessario; garganta
+  alargando com a peca entrando por fisica.
+- Peca oral diametro 0,94->0,90, comprimento 0,84->0,80;
+  profundidade alvo 150->152 mm com engajamento pow 1,18;
+  widen da garganta 11,5->14,0 mm x canal fisico
+  throat_widen. Opening interior/fenda mais macios.
+- Variantes Godot real: A total — haste mais fina, massa
+  marrom menor, funda 149,0 mm no_limite, X-ray banda rosa
+  mais larga; B opening menos badge. Final A+B.
+- Medidas: blow funda 149,0 / rasa 68,1 mm, lateral
+  0,0/0,0, dobra 6; ride 92,5/9,4. PASS contact_physics,
+  blow_grossa_xray, internal_anatomy, male_body_toggle,
+  pose_registry_contract, FAILURES 0.
+- Residual honesto: massa marrom menor mas presente, fio
+  vermelho do nariz, boca arco fino sem massa labial
+  cima/baixo separada (fenda/bolsa na pele da fonte /
+  DeepSeek aguardando ordem), entrada badge zoom maximo,
+  maos palidas, mancha coxa, franja domo menor. Sem S25;
+  0.1/0.0.5 abertos.
