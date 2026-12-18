@@ -2301,3 +2301,25 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   pelo cabelo; amazon garra/apontando e ele fundido seguem; areola
   ponto rosa no zoom, nao disco da referencia. Blow/opening com
   DeepSeek, nao duplicados. Diferenca ref x jogo ainda reconhecivel.
+
+## 0.0.5cn — areola disco na fonte, amazon (DeepSeek dono blow/opening)
+- Variantes Godot real: A tint areola mais largo (AREOLA_R 0,105) quase
+  igual (diff base 47 px, tint nao le); B tint/gradiente fortes so
+  saturaram a gota rosa, nao virou disco; C prim do bico escalada na
+  fonte (NIP_SX 1,70/SY 1,45) disco maior mas lascas rosa laterais
+  fora da superficie do seio, rejeitada; D final escala moderada
+  (NIP_SX 1,40/SY 1,28, AREOLA_R 0,110 RX1,35/RY1,05, gradiente
+  NIP_GR 0,090 borda palida) — areola le disco mais largo/redondo na
+  base frontal e no zoom, sem lascas, forma H16 do seio intacta;
+  defaults do bake reproduzem o GLB por md5 cc472442.
+- E final D + amazon curl agrupado (2,15/2,65/2,45) dedos menos
+  espalmados/apontando. Blow/opening nao duplicados (DeepSeek dono);
+  blow so mudou a areola da fonte.
+- Medidas: blow funda 149,9 / rasa 67,2 mm, lateral 0,0/0,0, dobra
+  10,4/4,6; ride 92,4-92,5/9,4, t25 115,0/7,4; amazon 68,6/99,4.
+  Diff final x base >10: base 1.476, titjob 202, blow 2.483/2.497 px.
+- Residual honesto: areola disco ainda gota larga no zoom maximo, nao
+  disco perfeito da referencia; titjob bico/prateleira da nadega e
+  peca pouco legivel; ride ele massa reclinada, rosto dela quebrado
+  pelo cabelo; amazon garra/apontando e ele fundido seguem.
+  Diferenca ref x jogo ainda reconhecivel.

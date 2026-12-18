@@ -485,10 +485,10 @@ if E('AREOLA_A',0.95) > 0:
             _a = g['accessors'][pr['attributes']['COLOR_0']]; _bv = g['bufferViews'][_a['bufferView']]
             col = np.frombuffer(bytes(buf), dtype='f4', count=len(pos)*3, offset=_bv.get('byteOffset',0)).reshape(-1,3).copy().astype(float)  # COLOR_0 VEC4 no accessor, VEC3 empacotado
             for sx in (-1.0, 1.0):
-                dxy = np.hypot((pos[:,0]-sx*0.075)/E('AREOLA_RX',1.15), (pos[:,1]-1.349)/E('AREOLA_RY',0.85))
-                w = np.clip(1.0-dxy/E('AREOLA_R',0.078), 0, 1)**1.5
+                dxy = np.hypot((pos[:,0]-sx*0.075)/E('AREOLA_RX',1.35), (pos[:,1]-1.349)/E('AREOLA_RY',1.05))
+                w = np.clip(1.0-dxy/E('AREOLA_R',0.110), 0, 1)**1.5
                 w = w * np.clip((pos[:,2]-0.04)/0.06, 0, 1) * E('AREOLA_A',0.95)
-                tgt = np.array([E('AREOLA_TR',1.02), E('AREOLA_TG',0.68), E('AREOLA_TB',0.74)])
+                tgt = np.array([E('AREOLA_TR',1.02), E('AREOLA_TG',0.64), E('AREOLA_TB',0.70)])
                 col *= (1.0-w[:,None]) + w[:,None]*tgt[None,:]
             _raw = np.ascontiguousarray(col.astype('f4')).tobytes()
             buf[_bv.get('byteOffset',0):_bv.get('byteOffset',0)+len(_raw)] = _raw
@@ -522,10 +522,17 @@ if E('NIP_GRAD',1):
         for pr in mesh['primitives']:
             if g['materials'][pr['material']].get('name') != 'skin.nipple.005': continue
             pos = acc(pr['attributes']['POSITION'])
+            # 0.0.5cn areola disco na fonte: prim do bico escala em x/y
+            # ao redor de cada centro (forma H16 do seio intacta)
+            if E('NIP_SX',1.40) != 1.0 or E('NIP_SY',1.28) != 1.0:
+                pos = pos.copy()
+                pos[:,0] = np.sign(pos[:,0])*(0.075+(np.abs(pos[:,0])-0.075)*E('NIP_SX',1.40))
+                pos[:,1] = 1.349+(pos[:,1]-1.349)*E('NIP_SY',1.28)
+                write_acc(pr['attributes']['POSITION'], pos.astype('f4'))
             dxy = np.hypot((np.abs(pos[:,0])-0.075)/E('NIP_GX',1.0), (pos[:,1]-1.349)/E('NIP_GY',1.0))
-            t = np.clip(dxy/E('NIP_GR',0.062), 0, 1)**E('NIP_GPOW',1.15)
-            cen = np.array([1.0, E('NIP_CG',0.72), E('NIP_CB',0.78)])
-            edg = np.array([1.02, E('NIP_EG',1.35), E('NIP_EB',1.30)])
+            t = np.clip(dxy/E('NIP_GR',0.090), 0, 1)**E('NIP_GPOW',1.15)
+            cen = np.array([1.0, E('NIP_CG',0.66), E('NIP_CB',0.72)])
+            edg = np.array([1.02, E('NIP_EG',1.25), E('NIP_EB',1.20)])
             col = cen[None,:]*(1-t[:,None]) + edg[None,:]*t[:,None]
             pr['attributes']['COLOR_0'] = add_acc(col.astype('f4'), 'VEC3', 5126)
 

@@ -4592,7 +4592,7 @@ func _apply_appearance_fixes() -> void:
 	_hide_shoes()
 	# malha88: amazon curl saturou (3,25 lia gaiola de dedos); volta p/ 2,35/2,50/2,20, mao 3D menos fragmentada sem copiar desenho 2D
 	# nesta pose (indicador da pose base segue residual).
-	_curl_fingers(_skeleton, {"01": 1.95, "02": 2.55, "03": 2.35} if _pose_id == "amazon" else FINGER_CURL) # 0.0.5cj amazon: dobra distal, menos garra
+	_curl_fingers(_skeleton, {"01": 2.15, "02": 2.65, "03": 2.45} if _pose_id == "amazon" else FINGER_CURL) # 0.0.5cj amazon: dobra distal, menos garra
 
 
 ## Guarda-roupa V30 (D-N7): o vestido branco comprido sai — no V30 nao ha
