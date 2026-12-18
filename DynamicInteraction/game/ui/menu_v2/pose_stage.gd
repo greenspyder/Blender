@@ -602,10 +602,12 @@ func _blow_pin_ring() -> void:
 					else:
 						var cl85 := _blow_cl_at(canal_cl, 0.135)
 						var d := s_rest - 0.140
-						center = (cl85["center"] as Vector3) + axis * (d * 0.35) \
-							- upv * ((_garganta_drop(s_rest) - _garganta_drop(0.140)) * 1.15)
+						# 0.0.5by cauda curva p/ baixo pelo pescoco: eixo 0,35
+						# jogava a ponta do tubo alem da nuca no raio-X funda.
+						center = (cl85["center"] as Vector3) + axis * (d * 0.02) \
+							- upv * ((_garganta_drop(s_rest) - _garganta_drop(0.140)) * 3.20)
 						tube_r = lerpf(maxf(float(cl85["radius"]), 0.020) + widen,
-							0.010, clampf(d / 0.100, 0.0, 1.0))
+							0.006, clampf(d / 0.100, 0.0, 1.0))
 					# Angulo do anel preservado do tubo original: radial
 					# em relacao ao centro autorado na mesma profundidade.
 					# Angulo do anel no repouso do tubo (topologia

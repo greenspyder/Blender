@@ -1884,3 +1884,25 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   DeepSeek), boca arco fino sem massa labial separada,
   entrada badge zoom maximo, maos palidas, mancha coxa,
   franja domo menor. Sem S25; 0.1/0.0.5 abertos.
+
+## 0.0.5by — garganta raio-X ponta nao sai pela nuca
+
+- Lucas: maxima penetracao na garganta; leitura Xray da
+  ponta da peca. Base 0cc0adc5 funda 142,0 mm: tubo rosa da
+  garganta seguia reto e a cauda roxa saia alem da nuca.
+- Variantes Godot real raio-X funda: A cauda eixo 0,12 /
+  queda 2,20 — ponta desce, ainda aba roxa atras da
+  mandibula; B final eixo 0,02 / queda 3,20 / afina p/
+  0,006 — cauda curva p/ baixo pelo pescoco, sem saida
+  horizontal pela nuca. Contato runtime, nao forma congelada.
+- Medidas: blow funda 142,0 / rasa 63,5 mm, lateral 0,0/0,0,
+  dobra 6; ride 92,5/9,4. Normal quase igual (canal fora do
+  raio-X invisivel): funda 13, rasa 70, opening 0 px.
+  PASS contact_physics FAILURES 0, blow_grossa_xray
+  FAILURES 0, internal_anatomy, male_body_toggle,
+  pose_registry_contract.
+- Residual honesto: massa marrom sob mandibula e fio
+  vermelho nariz seguem (fenda/bolsa na pele da fonte /
+  DeepSeek), boca arco fino sem massa labial separada,
+  entrada badge zoom maximo, maos palidas, mancha coxa,
+  franja domo menor. Sem S25; 0.1/0.0.5 abertos.
