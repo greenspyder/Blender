@@ -1483,3 +1483,35 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
 - Residual honesto: nariz/bochecha ainda shard no perfil,
   massa marrom sob mandibula segue, selo ainda fio, franja
   domo, bico inferior titjob. Sem S25; 0.1/0.0.5 abertos.
+
+## 0.0.5bj — blow imediatamente, boca grudada, olhos assentados
+
+- Lucas autorizou be3ff0e7: blow destruida, rosto quebrado,
+  olhos saindo fora, bege frente do olho, boca desgrudada.
+  Sonda A sem nariz desenhado (SKIP=face_nose) identica a
+  base: shard nariz/bochecha nao era desenho, era o campo
+  da bochecha deslocando o rosto inteiro (bulge 36 mm,
+  follow -40/-72 mm, alcance 190 mm do lip_c).
+- Final: campo so bochecha/mandibula abaixo do plano da
+  boca (rel.upv < 0,015), bulge 0,022, follow
+  -0,018/-0,034, fall 0,110, taper 0,015 — shard some,
+  rosto intacto, dois olhos castanhos visiveis funda/rasa.
+  Selo colado no plano dos labios (lerp lip_c 0,62/0,68,
+  cam 0,018) e abertura fisica mouth_open escala o selo;
+  contato runtime, boca abre pelo contato medido.
+  Olho assentado no bake CEYE Z0,143 SZ0,28 SX1,06
+  SY0,56 fill 0,030/0,031 cilio SX0,34, sem bege/oval.
+- Rejeitada cuidado com o feio: C pads labiais ovos rosa
+  desgrudados. Defaults do bake reproduzem GLB md5
+  c233d7af (A=0,13).
+- Medidas blow funda 142,0/rasa 63,5 mm lateral 0,0/0,0
+  dobra 6; ride 92,5/9,4. Diff final x base >10: funda
+  11338 rasa 10548 base 834 opening 0 titjob 548 ride
+  555 ass 1930 amazon 1789. PASS contact_physics,
+  blow_grossa_xray FAILURES 0, internal_anatomy,
+  male_body_toggle, pose_registry_contract. Folha scratch
+  fisica005bj folha_005bj.jpg + zoom.
+- Residual honesto: massa marrom sob mandibula segue,
+  selo ainda arco fino atras da haste, cilio shard preto,
+  franja domo, bico inferior titjob. Sem S25; 0.1/0.0.5
+  abertos, mais fisica nas outras poses rumo ao 0.1.
