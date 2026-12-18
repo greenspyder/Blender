@@ -3349,10 +3349,10 @@ func _build_front_outline() -> void:
 	var ck_verts := PackedVector3Array(); var ck_idx := PackedInt32Array()
 	for k in 33:
 		var a := TAU * float(k) / 32.0
-		var px := cos(a) * 0.056
-		var pz := sin(a) * 0.056
-		ck_verts.append(Vector3(px, -0.007, pz))
-		ck_verts.append(Vector3(px, 0.007, pz))
+		var px := cos(a) * 0.052 # malha55 choker banda grossa encostada no pescoco (ref), nao arco fino flutuando
+		var pz := sin(a) * 0.050
+		ck_verts.append(Vector3(px, -0.011, pz))
+		ck_verts.append(Vector3(px, 0.011, pz))
 	for k in 32:
 		var a0 := k * 2
 		ck_idx.append_array([a0, a0 + 1, a0 + 2, a0 + 1, a0 + 3, a0 + 2])
@@ -3453,7 +3453,7 @@ func _update_front_outline() -> void:
 		var nlat := naxis.cross(nfront).normalized()
 		var neck_lerp := 0.08 if _pose_id in ["blow", "blow_grossa"] else -0.25
 		choker.global_transform = Transform3D(Basis(nlat, naxis, nfront).orthonormalized(),
-			neck.lerp(head, neck_lerp) + nfront * 0.035)
+			neck.lerp(head, neck_lerp) + nfront * 0.018) # malha55 choker encostado
 	# Peitos ancorados no osso do bico (breast.*.002), frame do tronco.
 	for sx in [-1, 1]:
 		var side := "L" if sx > 0 else "R"
