@@ -1176,3 +1176,11 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   domo alto, bico flexao titjob/ride, labio crescente rosa.
   Folha scratch fisica005av folha_005av.jpg + zoomC.jpg.
   Sem S25; 0.1/0.0.5 abertos.
+
+## 0.0.5ax — bunda de lado prioridade: arco de perfil, frente/tras preservadas; olho sem triangulo
+- Lucas: bunda de lado ainda ruim, prioridade; preservar frente/tras (perfeitas), perfil redondo.
+- Diagnostico medido no GLB (skin.001, |x|0,06-0,12): extensao posterior plato y0,90-1,00 (-201/-209/-202mm) com penhascos y0,85->0,90 (+54mm) e y1,05->1,10 (-42mm) = bico/cone no perfil base e titjob, dobra diagonal. O bojo estatico BUTT_PROFILE sozinho nao fecha arco; campo de flexao buttock_flexion segue LIMPA-OFF.
+- Corretivo na fonte (bake): BUTT_SHOULDER0.040 sy0.065 enche ombros (dobra inferior y0,84 + transicao sacral y1,08), pico BUTT_PROFILE 0.064->0.049. So z, x intocado: silhueta frente/tras preservada por construcao e identica na folha. Variantes Godot real: E (0.052/0.030) arco melhor; F (0.046/0.045) redondo mas cheio; G (0.058) bico volta, rejeitada; F2 final (0.049/0.040/0.065) arco continuo base/titjob, ride mais redonda embaixo.
+- Olho (frente anterior incorporada): fill CEYE_FILL_RX0.034/RY0.036 fecha o buraco da pele — triangulo preto do perfil e brow-buraco frontal somem sem oval; sondas provaram que nao era lineart/cilio/brow/cabelo. Olho Claude semicerrado SX1.12 SY0.60, cilio 0.45/0.22, franja NOTCH0.006/TIP0.003 lisa, blush0.14.
+- Defaults bake = final, reproduzem GLB md5 e3182cb8. Medidas blow funda 142,0/rasa 63,5mm lateral 0,0 dobra 6; ride 92,5/9,4. PASS contact_physics, blow_grossa_xray FAILURES 0, internal_anatomy, male_body_toggle, pose_registry_contract.
+- Residual honesto: dobra inferior ainda com rugas diagonais na coxa, leve prateleira sob a coroa no perfil base, ride em flexao ainda massa blob (skinning), rosto chato, franja domo. Folha scratch bunda005ax folha_final_bunda.jpg (frente/tras/perfil/titjob base x final) + folha_EFG.jpg. Sem S25; 0.1/0.0.5 abertos.
