@@ -1671,3 +1671,27 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
 - Residual honesto: entrada badge zoom máximo, mãos pálidas/
   garra, mancha coxa, lágrima olho, boca flutuante, massa
   marrom mandíbula, franja domo. Sem S25; 0.1/0.0.5 abertos.
+
+## 0.0.5bp — opening massa abrindo; maos menos garra; pescoco fisico
+
+- Lucas: opening nao abre igual a referencia; teto local antes
+  do DeepSeek (ainda nao enviado).
+- Variante A: labios separam 20->30mm pelo opening, interior
+  1,60->2,20x, fenda 2,6->3,4x, maos partem lateral com a
+  banda (alvo +20mm no amt) — entrada le aberta no meio,
+  interior escuro maior entre as maos.
+- B final = A + wrap dos dedos mais medial (0,084->0,070,
+  dedos agrupados na banda, menos garra) + anus centro pele
+  mais fundo sem ponto branco. Diff opening 40.517 px.
+- Boca flutuante segue esperando fenda/bolsa na fonte limpa
+  (prova de cabeca) / DeepSeek — sem remendo novo.
+- Mais fisica: canal neck_jiggle subamortecido pela
+  velocidade do corpo, aplicado DEF-spine.005 volume
+  conserva; teste novo PASS.
+- Medidas: blow funda 142,0 / rasa 63,5 mm, lateral 0,0,
+  dobra 6; ride 92,5/9,4. PASS contact_physics FAILURES 0,
+  blow_grossa_xray FAILURES 0, internal_anatomy,
+  male_body_toggle, pose_registry_contract.
+- Residual honesto: entrada badge zoom maximo, maos palidas,
+  mancha coxa, boca flutuante, massa marrom mandibula,
+  lagrima olho, franja domo. Sem S25; 0.1/0.0.5 abertos.

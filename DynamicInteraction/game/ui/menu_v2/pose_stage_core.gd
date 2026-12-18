@@ -2885,7 +2885,7 @@ func _seat_opening_hands() -> void:
 		# medial/frente/baixo: palma e dedos pousam na coroa externa.
 		# Loop 9c4c4fc: alvo mais medial/alto/frente agrupou as pontas
 		# (x212-220 -> ~200mm) sobre a coroa, menos aranha.
-		var target := Vector3(sx * (0.132 + 0.008 * amt), 1.020 - 0.004 * amt, -0.115 - 0.006 * amt) # malha58 palma na banda, nao sobre a entrada
+		var target := Vector3(sx * (0.132 + 0.020 * amt), 1.020 - 0.004 * amt, -0.115 - 0.006 * amt) # malha58 palma na banda, nao sobre a entrada
 		for _step in 8:
 			_aim_bone_skel(_skeleton, "DEF-upper_arm." + side, "DEF-forearm." + side, target, 0.55)
 			_aim_bone_skel(_skeleton, "DEF-forearm." + side, "DEF-hand." + side, target, 0.7)
@@ -2894,7 +2894,7 @@ func _seat_opening_hands() -> void:
 		# baixo-tras e passam ~130 mm atras da superficie. Gira DEF-hand
 		# (punho parado, palma fora) para o f_middle.01 mirar um ponto na
 		# banda, medial e a frente da coroa: dedos envolvem a banda.
-		var wrap := Vector3(sx * 0.084, target.y - 0.056, target.z + 0.042)
+		var wrap := Vector3(sx * 0.070, target.y - 0.056, target.z + 0.042)
 		for _step2 in 5:
 			_aim_bone_skel(_skeleton, "DEF-hand." + side, "DEF-f_middle.01." + side, wrap, 0.7)
 	_skeleton.force_update_all_bone_transforms()
@@ -3274,7 +3274,7 @@ func _update_patch_lineart() -> void:
 		# Anus visivel sem alvo/badge: anel unico de lineart maior e
 		# mais grosso que o anterior (sumia no palco/base), centro em
 		# tom de pele com fenda minima e crescente rosado inferior.
-		var anus_center := _patch_teardrop(0.0062, 0.0054, Color(0.97, 0.83, 0.76)) # 0.0.5bo centro pele sem alvo # malha60 menor/palido, sem alvo
+		var anus_center := _patch_teardrop(0.0062, 0.0054, Color(0.93, 0.76, 0.69)) # 0.0.5bp centro pele sem ponto branco # 0.0.5bo centro pele sem alvo # malha60 menor/palido, sem alvo
 		anus_center.position = Vector3(0, anus_y, 0.001)
 		_patch_lineart.add_child(anus_center)
 		var anus_in := _patch_teardrop(0.0016, 0.0030, Color(0.74, 0.55, 0.52))
@@ -3311,13 +3311,13 @@ func _update_patch_lineart() -> void:
 	# alargam e os montes cobrem os fragmentos do patch ao lado.
 	for entry in _patch_lips:
 		var node := entry[0] as Node3D
-		node.position.x = float(entry[1]) + float(entry[2]) * 0.0200 * _opening_amt
+		node.position.x = float(entry[1]) + float(entry[2]) * 0.0300 * _opening_amt
 		node.scale.x = 1.0 + 0.35 * _opening_amt
 	if _patch_interior != null:
-		_patch_interior.scale.x = 1.0 + 1.60 * _opening_amt
+		_patch_interior.scale.x = 1.0 + 2.20 * _opening_amt
 		_patch_interior.scale.y = 1.0 + 0.15 * _opening_amt
 	if _patch_slit != null:
-		_patch_slit.scale.x = 1.0 + 2.6 * _opening_amt
+		_patch_slit.scale.x = 1.0 + 3.4 * _opening_amt
 
 ## Outline frontal desenhado igual ao da entrada (Lucas 2026-12-17):
 ## boca, clavicula (saboneteira), curva inferior dos peitos, areola
@@ -3640,6 +3640,11 @@ func _apply_player_controls() -> void:
 			var cfr := _frame_bone("DEF-shin" + sfx, offsets)
 			var cjig := 1.0 + 0.014 * _phys_value("calf_jiggle", 0.0) # 0.0.5bm massa da panturrilha fisica, volume conserva
 			_skeleton.set_bone_pose_scale(calf_idx, (cfr["scale"] as Vector3) * Vector3(cjig, 1.0, 1.0 / cjig))
+		var neck_idx := _skeleton.find_bone("DEF-spine.005")
+		if neck_idx >= 0:
+			var nfr := _frame_bone("DEF-spine.005", offsets)
+			var njig := 1.0 + 0.008 * _phys_value("neck_jiggle", 0.0) # 0.0.5bp massa do pescoco fisica, volume conserva
+			_skeleton.set_bone_pose_scale(neck_idx, (nfr["scale"] as Vector3) * Vector3(njig, 1.0, 1.0 / njig))
 		if _male_skeleton != null and _pose_id == "titjob":
 			_apply_male_hand_contact("breast", side)
 		elif _male_skeleton != null and _controles.opening_manual \
