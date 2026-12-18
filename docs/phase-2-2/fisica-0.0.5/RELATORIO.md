@@ -123,3 +123,34 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
 - Medidas: funda 142,0 / rasa 63,5 mm, lateral 0,0/0,0, dobra
   6 graus; ride 92,5/9,4. Diff final x base >10: funda 24.388,
   rasa 29.384, frontal 2.274 px.
+
+## 0.0.5d — massa labial seguindo a bochecha, olho na fonte
+
+- Pesquisa: contato facial como corpo macio com restricao de
+  contato/volume (IPC/Projective Dynamics, Li et al.
+  https://arxiv.org/pdf/2312.02999; tecido macio com preservacao
+  de volume, Sheen et al.
+  https://elrnv.com/projects/volume-preserving-simulation-of-soft-tissue-with-skin/).
+  Aplicado no nosso canal fisico: massa deslocada pelo contato
+  aparece ao redor do selo (bochecha), nao some nem vira fio.
+- Olho na fonte: EYE 2,20/2,20 lia cacos horizontais sob a
+  franja (Lucas: cade o olho). Bake EYE 1,60/1,50, franja
+  DROP -0,048/NOTCH 0,020/H 0,066/LAYER 3,0: olho limpo,
+  grande/visivel/semicerrado no frontal e no perfil do blow,
+  franja sem cobrir. Variante B (1,85/1,75) fragmentou de novo
+  — rejeitada. Defaults reproduzem o GLB por md5 4f9023b2.
+- Labio em massa seguindo a bochecha (contato runtime): tubo do
+  selo 0,115+0,260, secao axial 1,00, tilt 0,26, centro
+  0,83/0,87 rumo a bochecha, cor palida; bochecha bulge 23 mm
+  e follow -28/-60 mm pelo canal fisico. Variante C forte
+  (tubo 0,130+0,300) virou oval rosa — moderada pra D.
+- Titjob: camera mais frontal (-0,55/1,62/2,35) bloqueada pelo
+  encosto — rejeitada e revertida; oclusao segue residual.
+- Medidas: funda 142,0 / rasa 63,5 mm, lateral 0,0/0,0, dobra
+  6 graus; ride 92,5/9,4. Diff final x base >10: funda 20.072,
+  rasa 24.204, base 3.657, titjob 13.459 px.
+- Testes PASS: contact_physics, blow_grossa_xray,
+  internal_anatomy, male_body_toggle, pose_registry_contract.
+- Residual honesto: boca le aberta com crescente labial mais
+  cheio, ainda fino no perfil; olho planar na malha; titjob
+  massa dele fecha a direita; sistemas seguem fila.
