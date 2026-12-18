@@ -1518,7 +1518,7 @@ func _load_male() -> void:
 	# cotovelo/mao intactos). Dedo nao se encurta por escala: o osso
 	# senta no volume e o fechamento e giro.
 	for arm_bone in ["DEF-upper_arm.L", "DEF-upper_arm.R", "DEF-hand.L", "DEF-hand.R"]:
-		var thick := 1.26 if arm_bone.contains("upper_arm") else (0.60 if _pose_id == "ride" else 0.79)
+		var thick := (1.02 if _pose_id == "titjob" else 1.26) if arm_bone.contains("upper_arm") else (0.60 if _pose_id == "ride" else (0.70 if _pose_id == "titjob" else 0.79))
 		var arm_idx := _male_skeleton.find_bone(arm_bone)
 		if arm_idx >= 0:
 			var cur_scale := _male_skeleton.get_bone_pose_scale(arm_idx)
@@ -1533,10 +1533,10 @@ func _load_male() -> void:
 			var sbi := _male_skeleton.find_bone(spine_bone)
 			if sbi >= 0:
 				_spin_bone(sbi, Vector3.RIGHT, 0.30)
-				# malha66: inclinacao lateral moderada (-0,18x3) abre a
+				# malha66/67: inclinacao lateral moderada (-0,22x3) abre a
 				# janela central (bochecha/choker dela aparecem); +0,12
 				# nao moveu e -0,28 lia ombro deslocado — rejeitadas.
-				_spin_bone(sbi, Vector3.BACK, -0.18)
+				_spin_bone(sbi, Vector3.BACK, -0.22)
 	_seat_male_limbs()
 	_hide_male_clothes()
 	_override_male_albedo()
@@ -1606,8 +1606,8 @@ func _seat_male_limbs() -> void:
 		# (+-0,27, 1,22, 0,22) malha63: maos baixas ao lado sem
 		# aperto (largas na altura do seio cruzavam o braco sobre
 		# ela); offset do controle sobe ao contato no aperto cheio.
-		_ik_hand("L", Vector3(-0.33, 1.04, 0.30))
-		_ik_hand("R", Vector3(0.33, 1.04, 0.30))
+		_ik_hand("L", Vector3(-0.37, 0.98, 0.36))
+		_ik_hand("R", Vector3(0.37, 0.98, 0.36))
 		# malha64: joelho dobrado (canela -0,35) — perna reta longa
 		# cruzava ela; pe no apoio, pelve/peca intactos.
 		for side in ["L", "R"]:
