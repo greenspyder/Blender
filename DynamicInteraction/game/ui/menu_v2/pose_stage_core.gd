@@ -3341,7 +3341,7 @@ func _build_front_outline() -> void:
 		var cova := _outline_curve3d(cova_pts, 0.0026, Color(0.94, 0.79, 0.72)) # malha44: cova sutil, nao olho fechado no peito
 		cova.name = "CovaSaboneteira"; add_child(cova)
 		_front_outline["cova_%d" % int(sx)] = cova
-		var clav := _outline_curve3d(pts, 0.0011, Color(0.72, 0.55, 0.51)) # malha44: clavicula fina da ref
+		var clav := _outline_curve3d(pts, 0.0008, Color(0.78, 0.62, 0.58)) # malha47: clavicula mais fina/palida, nao arranhao
 		clav.name = "OutlineClavicula"; add_child(clav)
 		_front_outline["clav_%d" % int(sx)] = clav
 	# Choker preto continuo da ref d9988248: fita eliptica ao redor
@@ -3374,8 +3374,8 @@ func _build_front_outline() -> void:
 		var apts: Array = []
 		for k in 25:
 			var a := TAU * float(k) / 24.0
-			apts.append(Vector3(cos(a) * 0.016, sin(a) * 0.014, 0.014 - 0.006 * absf(cos(a)))) # malha44: areola menor
-		var areola := _outline_curve3d(apts, 0.0010, Color(0.72, 0.42, 0.44))
+			apts.append(Vector3(cos(a) * 0.021, sin(a) * 0.018, 0.016 - 0.006 * absf(cos(a)))) # malha47: areola maior/macia em volta do bico
+		var areola := _outline_curve3d(apts, 0.0016, Color(0.80, 0.52, 0.54)) # malha47
 		areola.name = "OutlineAreola"; add_child(areola)
 		_front_outline["areola_%d" % int(sx)] = areola
 	# Dedos: cilindro fino entre juntas, deslocado p/ o dorso.
