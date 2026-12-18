@@ -192,7 +192,7 @@ func _jaw_physics() -> void:
 		_jaw_phys = clampf(_jaw_phys + _jaw_vel * dt, 0.0, 1.0)
 	# Delta fisico sobre a pose autorada: boca abre o quanto o
 	# contato pede alem do autorado (limite anatomico no clamp).
-	var delta_rad := clampf((_jaw_phys - authored) * 0.08, -0.015, 0.07) # 0.0.5bd sem fechar contra o contato # sem regredir profundidade/lateral
+	var delta_rad := clampf((_jaw_phys - authored) * 0.03, -0.015, 0.025) # 0.0.5bd sem fechar contra o contato # sem regredir profundidade/lateral
 	for bn in ["DEF-jaw", "DEF-chin"]:
 		var ji := _skeleton.find_bone(bn)
 		if ji >= 0 and absf(delta_rad) > 0.0005:
@@ -812,7 +812,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		if ccyc > 0.5:
 			cheek_suction = sin(TAU * (ccyc - 0.5))
 	var cheek_phys := _phys_value("cheek", cheek_shallow)
-	var cheek_follow := lerpf(-0.010, -0.022, clampf(cheek_phys, 0.0, 1.0)) - 0.012 * cheek_suction # 0.0.5cd mandibula frente recua # 0.0.5bd bochecha cobre mandibula # 0.0.5 bochecha segue o selo fisico
+	var cheek_follow := lerpf(0.012, 0.004, clampf(cheek_phys, 0.0, 1.0)) - 0.012 * cheek_suction # 0.0.5cd mandibula frente recua # 0.0.5bd bochecha cobre mandibula # 0.0.5 bochecha segue o selo fisico
 	var corona_env := 0.0
 	if mat_name == "skin.lips" and deep_gate > 0.0:
 		var env_r: Array = []
@@ -892,7 +892,8 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 				var lat: float = radial.dot(side)
 				# olhos31: mandibula/bochecha estreitam p/ o eixo, boca segue selada
 				var taper: float = 0.015 * fall * smoothstep(0.020, 0.120, absf(lat)) # malha38: taper suave, sem degrau na bochecha
-				disp[vi] = (radial / r - upv * 1.0) * bulge * fall + axis * cheek_follow * fall - side * signf(lat) * taper
+				var chin_gate := smoothstep(-0.095, -0.045, rel.dot(upv))
+				disp[vi] = ((radial / r - upv * 1.0) * bulge + axis * cheek_follow) * fall * chin_gate - side * signf(lat) * taper * chin_gate
 				pinned[vi] = 1 # olhos23: difusao achatava o bulge, silhueta nao seguia
 			continue
 		var dir := radial / r if r > 0.004 else -upv
@@ -1232,7 +1233,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	var ring_basis := Basis(side * ring_r * 1.02, ring_up * ring_r * lerpf(1.00, 1.04, shallow) * lerpf(0.96, 1.06, clampf(mouth_phys, 0.0, 1.0)),
 		ring_axis * ring_r * lerpf(0.88, 1.05, shallow))
 	var ring_c: Vector3 = origin.lerp(fr["lip_c"], lerpf(0.86, 0.90, shallow) + 0.03 * suction) + cam_radial0 * 0.002 # 0.0.5bq selo colado plano labial # 0.0.5bh selo na frente da haste no perfil # 0.0.5bd selo frente da haste # 0.0.5bc centro do selo p/ camera, sem flutuar # olhos25: centro na boca, arco nao flutua na bochecha # olhos24: arco encostado, nao na frente da bochecha # olhos21: arco sobre a haste sem argola
-	var ring_proj := lerpf(-0.016, -0.028, shallow) # malha88 selo na frente do contato, acompanhando a retirada # olhos20: sem laco na rasa # olhos19: labio na frente do selo, sem flutuar
+	var ring_proj := lerpf(-0.028, -0.044, shallow) # malha88 selo na frente do contato, acompanhando a retirada # olhos20: sem laco na rasa # olhos19: labio na frente do selo, sem flutuar
 	_lip_ring.global_transform = Transform3D(ring_basis, ring_c + axis * ring_proj + upv * lerpf(0.008, 0.002, shallow)) # 0.0.5bd # olhos24: centro sobe, sem arco no queixo # loop9: centro sobe na funda, arco superior cobre a massa marrom, arco superior cobre a massa marrom
 	# 0.0.5: pads/cavidade seguem o contato fisico (abertura,
 	# succao na retirada, bochecha) ao redor da haste real.

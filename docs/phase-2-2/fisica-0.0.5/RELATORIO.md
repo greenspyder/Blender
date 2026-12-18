@@ -2083,3 +2083,33 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   fino sem massa labial cima/baixo separada, entrada badge
   zoom maximo, maos palidas, mancha coxa, franja domo
   menor. Sem S25; 0.1/0.0.5 abertos.
+
+## 0.0.5cf — queixo sem avanco, so labios puxam na retirada
+
+- Lucas: queixo indo la pra frente estranho, era so a boca
+  dar uma avancada; tirar avanco do queixo, labios puxados
+  pela peca na retirada/succao (fisica de contato runtime).
+  DeepSeek aguardando ordem, nao enviado.
+- Causa: CHIN_DOWN 43 mm na direcao com componente frontal
+  0,598 empurrava o queixo ~26 mm pra frente, somado ao
+  delta fisico da mandibula e ao cheek_follow negativo.
+- Variantes Godot real: A gate do campo da bochecha abaixo
+  da boca (chin_gate) + selo projeta mais — quase igual;
+  B delta da mandibula menor e cheek_follow perto de zero
+  — quase igual; C CHIN_DOWN 43->30 mm e direcao quase so
+  pra baixo — queixo recua um pouco; D final CHIN_DOWN
+  22 mm direcao (0; 0,995; 0,100), cheek_follow positivo
+  (bochecha/queixo recuam, succao ainda puxa), selo projeta
+  -0,028/-0,044 — arco labial rosa avancado na funda/rasa,
+  queixo sem o avanco, massa marrom menor. Diff funda
+  2.427 / rasa 1.931 px.
+- Medidas: blow funda 149,9 / rasa 67,2 mm, lateral
+  0,0/0,0, dobra 12; ride 92,5/9,4. PASS contact_physics,
+  blow_grossa_xray, internal_anatomy, male_body_toggle,
+  pose_registry_contract.
+- Residual honesto: massa marrom sob a mandibula e fio
+  vermelho do nariz seguem (fenda/bolsa na pele da fonte /
+  DeepSeek aguardando ordem), boca arco fino sem massa
+  labial cima/baixo separada, entrada badge zoom maximo,
+  maos palidas, mancha coxa, franja domo menor. Sem S25;
+  0.1/0.0.5 abertos.

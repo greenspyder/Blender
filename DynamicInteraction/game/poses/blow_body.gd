@@ -224,8 +224,8 @@ const LIP_TOP_RIM_OFF := {
 ## é o -Y da cabeça nesse quadro, medida no rest do GLB) traz o queixo
 ## junto e elimina o fio: 43 mm + 9 mm da mandíbula = ~52 mm, igual à
 ## descida do lábio. 43 mm em lip_frac = 1, escalado por ele.
-const CHIN_DOWN_MM := 43.0
-const CHIN_DOWN_DIR := Vector3(0.0, 0.802, 0.598)
+const CHIN_DOWN_MM := 22.0
+const CHIN_DOWN_DIR := Vector3(0.0, 0.995, 0.100)
 const CHIN_BONE := "DEF-chin"
 
 ## Pálpebras (BV-03): a base só tem DEF-lid.* na BASE_POSE estática —
