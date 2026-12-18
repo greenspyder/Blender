@@ -1555,7 +1555,7 @@ func _load_male() -> void:
 				# yaw +0,16 fechava e -0,22 apontava o ombro — rejeitados.
 				_spin_bone(sbi, Vector3.BACK, -0.70) # malha84 lean mais
 				_spin_bone(sbi, Vector3.UP, -0.19)
-		# malha77/82/83/84/85: tronco/ombro dele 0,74 (86: mira nela+prop claro compensam a janela), coxa 0,68, braco 0,86/0,58 so na titjob (0,40 lia
+		# malha77/82/83/84/85: tronco/ombro dele 0,78 (87: pernas assimetricas compensam a janela), coxa 0,68, braco 0,86/0,58 so na titjob (0,40 lia
 		# emaciado; reclina/lean compensam a janela) (escala
 		# perpendicular, comprimento/pelve/peca intactos) — a massa
 		# diagonal dele fechava o centro (peca/rosto dela).
@@ -1565,7 +1565,7 @@ func _load_male() -> void:
 			var tbi := _male_skeleton.find_bone(thin_bone)
 			if tbi >= 0:
 				var ts := _male_skeleton.get_bone_pose_scale(tbi)
-				var thin := 0.74 if thin_bone.contains("spine") or thin_bone.contains("shoulder") else 0.68
+				var thin := 0.78 if thin_bone.contains("spine") or thin_bone.contains("shoulder") else 0.68
 				_male_skeleton.set_bone_pose_scale(tbi, Vector3(ts.x * thin, ts.y, ts.z * thin))
 	_seat_male_limbs()
 	_hide_male_clothes()
@@ -1646,10 +1646,10 @@ func _seat_male_limbs() -> void:
 			var thigh_i := _male_skeleton.find_bone("DEF-thigh." + side)
 			if thigh_i >= 0:
 				_spin_bone(thigh_i, Vector3.UP, 0.52 if side == "L" else -0.52)
-				_spin_bone(thigh_i, Vector3.RIGHT, 0.22) # malha83: coxa dele desce (pitch +0,22, malha82 +0,55 lia barra horizontal sobre os seios) — centro alto abre, pe no banco
+				_spin_bone(thigh_i, Vector3.RIGHT, 0.02 if side == "L" else 0.38) # malha87 pernas assimetricas: barra diagonal quebra, pe no banco: coxa dele desce (pitch +0,22, malha82 +0,55 lia barra horizontal sobre os seios) — centro alto abre, pe no banco
 			var shin_i := _male_skeleton.find_bone("DEF-shin." + side)
 			if shin_i >= 0:
-				_spin_bone(shin_i, Vector3.RIGHT, -0.38)
+				_spin_bone(shin_i, Vector3.RIGHT, -0.20 if side == "L" else -0.50)
 			_level_toe(side)
 	elif _pose_id in ["amazon", "ass"]:
 		_plant_foot_limited("L", _foot_bone_target_y())
