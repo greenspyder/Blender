@@ -109,7 +109,7 @@ static func targets_from_contact(inp: Dictionary) -> Dictionary:
 		"saliva": clampf(lub * 0.7 + engaged * 0.3, 0.0, 1.0),
 		# Palpebra: semicerrada pela reacao, nunca apagada (olho
 		# visivel e regra): teto 0,72 do fechamento.
-		"eyelid": clampf(0.25 + stim * 0.47, 0.0, 0.72),
+		"eyelid": clampf(0.16 + stim * 0.34, 0.0, 0.50), # 0.0.5c olho visivel: semicerrado sem virar fenda
 		"buttock_l": butt_l,
 		"buttock_r": butt_r,
 		"breast_l": br_l,

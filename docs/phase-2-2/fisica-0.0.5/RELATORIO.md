@@ -98,3 +98,28 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   frontal, fenda no perfil do blow sob a franja domo; sistemas
   de fisica seguem fila sistema a sistema (saliva/fluido/
   cabelo/roupa/apoio/mao-massa com canais parciais).
+
+## 0.0.5c — sistemas saliva/fluido/cabelo/roupa/apoio/mao-massa, olho/franja
+
+- Lucas: olho nao aparecia (fenda sob franja domo). Causa: layer
+  traseira da franja alta (LAYER_HM 3,75) + borda cobrindo meio
+  olho + palpebra fisica fechando ate 0,72. Bake: EYE 2,20/2,20,
+  FRINGE_DROP -0,062, NOTCH 0,028, FRINGE_H 0,062, LAYER_HM 2,6
+  (domo baixo, borda acima do olho, sem buraco de escalpo).
+  Variante B (LAYER 1,8/H 0,055) expos escalpo/testa em blocos —
+  rejeitada, cuidado com o feio. A (so olho/borda) ganho parcial.
+- Palpebra fisica: alvo 0,16+estimulo*0,34, teto 0,50 —
+  semicerrado sem virar fenda; olho grande/visivel e regra.
+- Saliva/fluido: canal fisico saliva dirige molhado/alpha do fio,
+  canal fluido (gravidade) dirige queda da gota e fio do queixo —
+  nao mais so lubrificacao/fase autorada.
+- Cabelo/roupa: lag secundario dos canais hair/cloth aplicado na
+  cabeca (teto pequeno, contra velocidade do corpo); apoio segue
+  hibrido + canal support; mao-massa: dedos dele fecham pela
+  pressao fisica (hand_mass) sobre o curl autorado.
+- Boca: tubo do selo superior/inferior mais em massa
+  (0,095+0,235) — crescente mais cheio no perfil, ainda fino:
+  residual nomeado, proxima rota massa labial seguindo bochecha.
+- Medidas: funda 142,0 / rasa 63,5 mm, lateral 0,0/0,0, dobra
+  6 graus; ride 92,5/9,4. Diff final x base >10: funda 24.388,
+  rasa 29.384, frontal 2.274 px.

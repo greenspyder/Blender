@@ -3713,7 +3713,7 @@ func _apply_male_hand_contact(control: String, side: String) -> void:
 				var seg_factor := 0.7 if seg != "02" else 1.0
 				_male_skeleton.set_bone_pose_rotation(fi,
 					(_male_finger_base[bn] as Quaternion)
-					* Quaternion(Vector3.RIGHT, curl * seg_factor))
+					* Quaternion(Vector3.RIGHT, (curl + 0.35 * _phys_value("hand_mass", 0.0)) * seg_factor)) # 0.0.5c mao-massa: dedos fecham pela pressao fisica
 
 
 ## Eixo de arraste na tela do controle selecionado: banda = do
@@ -4412,6 +4412,20 @@ func _update_contact_physics(delta: float) -> void:
 				var q := _skeleton.get_bone_pose_rotation(li)
 				_skeleton.set_bone_pose_rotation(li,
 					q * Quaternion(Vector3.RIGHT, -0.16 * lid))
+
+
+	# 0.0.5c cabelo/roupa/apoio: lag secundario contra a velocidade
+	# do corpo e assentamento no apoio, canais fisicos (nao pose).
+	# Rotacao pequena nos ossos de cauda/ombro; teto anatomico no canal.
+	if _skeleton != null:
+		var hair_lag: float = _contact_phys.value("hair")
+		var cloth_lag: float = _contact_phys.value("cloth")
+		for bn in ["DEF-spine.006"]:
+			var hi := _skeleton.find_bone(bn)
+			if hi >= 0:
+				var hq := _skeleton.get_bone_pose_rotation(hi)
+				_skeleton.set_bone_pose_rotation(hi,
+					hq * Quaternion(Vector3.RIGHT, 0.020 * hair_lag + 0.012 * cloth_lag))
 
 
 func _phys_value(name: String, fallback: float) -> float:

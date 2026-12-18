@@ -1001,7 +1001,7 @@ func _make_unit_torus() -> ArrayMesh:
 		# olhos24: labio inferior nao pendura
 		# olhos30: labio um pouco mais cheio no selo
 		# malha38: arco fino, sem fio rosa pendurado
-		var tube := 0.085 + 0.195 * pow(absf(sa), 1.5) + 0.020 * maxf(-sa, 0.0) - 0.040 * pow(absf(ca), 3.0) # 0.0.5b labio em massa, comissura fina
+		var tube := 0.095 + 0.235 * pow(absf(sa), 1.5) # 0.0.5c labio em massa no perfil, comissura fina + 0.020 * maxf(-sa, 0.0) - 0.040 * pow(absf(ca), 3.0) # 0.0.5b labio em massa, comissura fina
 		var center := Vector3(ca * 0.92, sa * (1.02 if sa > 0.0 else 0.88), -0.55 * pow(absf(sa), 2.0)) # malha88 labios superior/inferior avancam sobre a haste (contato runtime)
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
@@ -1267,12 +1267,16 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# so um pouco mais legivel que o filme base, sem placa branca.
 		var exit_saliva := _saliva[1].material_override as StandardMaterial3D
 		var exit_gloss := _saliva[0].material_override as StandardMaterial3D
-		exit_saliva.albedo_color.a = lerpf(0.09, 0.14, wet_exit) # olhos19: fio legivel sem icicle
+		exit_saliva.albedo_color.a = lerpf(0.09, 0.16, wet_exit) * (0.6 + 0.4 * _phys_value("saliva", 0.5)) # olhos19: fio legivel sem icicle
 		exit_saliva.emission_energy_multiplier = lerpf(0.025, 0.055, wet_exit)
 		exit_gloss.albedo_color.a = lerpf(0.03, 0.05, wet_exit) # olhos21: filme sem placa cinza
 		exit_gloss.emission_energy_multiplier = lerpf(0.015, 0.035, wet_exit)
 		var lub := clampf(float(_canal_state.get("lubrication", 0.15)), 0.0, 1.0)
-		var wet := 0.45 + 0.55 * lub
+		# 0.0.5c: saliva/fluido sao canais fisicos (contato+gravidade),
+		# nao fase autorada: molhado segue o canal, queda segue fluido.
+		var saliva_phys := _phys_value("saliva", lub)
+		var fluid_phys := _phys_value("fluid", 0.0)
+		var wet := 0.35 + 0.65 * saliva_phys
 		# 0: brilho molhado ao longo da haste fora da boca (lubrificacao)
 		# Camada 2 (refs novas): brilho mais longo e mais fraco — filme
 		# de sheen continuo, nao ovals brancos no zoom.
@@ -1299,7 +1303,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# R8: depois do rompimento a gota solta SEGUE DESCENDO (queda
 		# própria +16 mm) e pinga no fim do ciclo (fade antes do wrap,
 		# novo ciclo recomeça no lábio) — d9988248 t3.4 s.
-		var fall := 0.016 * snap
+		var fall := 0.016 * snap + 0.010 * fluid_phys * snap # gravidade do canal fluido
 		var dfade := 1.0 - 0.8 * smoothstep(0.96, 0.995, cyc8)
 		_saliva[2].global_transform = Transform3D(
 			Basis(side * 0.0020 * dfade, upv * 0.0034 * dfade, axis * 0.0020 * dfade), # olhos19
@@ -1316,7 +1320,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# 5: fio escorrendo do queixo (ref: saliva pingando do queixo)
 		# R8: acompanha a retirada (fio do queixo cresce com a haste
 		# recem-exposta e recolhe ao romper).
-		var chin_len := ((0.025 + 0.060 * shallow) * wet) \
+		var chin_len := ((0.025 + 0.060 * shallow) * wet) + 0.020 * fluid_phys \
 			+ 0.012 * wet_exit * (1.0 - 0.5 * snap)
 		_saliva[5].global_transform = Transform3D(
 			Basis(side * 0.0012, upv * chin_len * 0.34, axis * 0.0012),
