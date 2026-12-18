@@ -992,7 +992,7 @@ func _make_unit_torus() -> ArrayMesh:
 	var major := 64
 	var minor := 20
 	var skin := Color(0.96, 0.76, 0.68) # malha88 boca aberta legivel no contato
-	var lip := Color(0.96, 0.78, 0.72) # 0.0.5b labio palido da ref # malha38: labio palido da ref # olhos30: arco labial rosa encostado na haste # olhos28: labio rosa-palido legivel no selo (ref) # olhos21: labio pele-rosa, sem fio rosa
+	var lip := Color(0.97, 0.82, 0.76) # 0.0.5b labio palido da ref # malha38: labio palido da ref # olhos30: arco labial rosa encostado na haste # olhos28: labio rosa-palido legivel no selo (ref) # olhos21: labio pele-rosa, sem fio rosa
 	var inner := Color(0.82, 0.44, 0.44) # malha88 borda interna escura: abertura le no 3D
 	for i in major + 1:
 		var a := TAU * float(i) / float(major)
@@ -1001,14 +1001,14 @@ func _make_unit_torus() -> ArrayMesh:
 		# olhos24: labio inferior nao pendura
 		# olhos30: labio um pouco mais cheio no selo
 		# malha38: arco fino, sem fio rosa pendurado
-		var tube := 0.120 + 0.270 * pow(absf(sa), 1.5) # 0.0.5c labio em massa no perfil, comissura fina + 0.020 * maxf(-sa, 0.0) - 0.040 * pow(absf(ca), 3.0) # 0.0.5b labio em massa, comissura fina
-		var center := Vector3(ca * 0.92, sa * (1.02 if sa > 0.0 else 0.88), -0.46 * pow(absf(sa), 2.0)) # malha88 labios superior/inferior avancam sobre a haste (contato runtime)
+		var tube := 0.105 + 0.230 # 0.0.5f menos balao rosa no perfil * pow(absf(sa), 1.5) # 0.0.5c labio em massa no perfil, comissura fina + 0.020 * maxf(-sa, 0.0) - 0.040 * pow(absf(ca), 3.0) # 0.0.5b labio em massa, comissura fina
+		var center := Vector3(ca * 0.92, sa * (1.02 if sa > 0.0 else 0.88), -0.34 * pow(absf(sa), 2.0)) # malha88 labios superior/inferior avancam sobre a haste (contato runtime)
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
 			var b := TAU * float(j) / float(minor)
 			var cb := cos(b)
 			var sb := sin(b)
-			var axial := tube * 1.18 * sb # loopdc F: secao achatada
+			var axial := tube * 1.05 * sb # loopdc F: secao achatada
 			if sb < 0.0:
 				axial *= 0.45 # achata contra o rosto, sem argola saliente
 			verts.append(center + radial * (tube * cb) + Vector3(0.0, 0.0, axial))
@@ -1293,7 +1293,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# (+30 mm no pico), ROMPE no fim do ciclo (afina 40% e recolhe
 		# metade do esticamento) — d9988248 t2.8→t3.4 s.
 		var stretch := 0.030 * wet_exit * (1.0 - 0.5 * snap)
-		var strand_len := ((0.018 + 0.028 * shallow) * wet) # loopdc H: fio curto na funda + stretch * 0.6 # loopdc C
+		var strand_len := ((0.018 + 0.028 * shallow) * wet) * (1.0 + 0.45 * fluid_phys) # 0.0.5f gravidade estica o fio # loopdc H: fio curto na funda + stretch * 0.6 # loopdc C
 		var thin := 1.0 - 0.4 * snap
 		_saliva[1].global_transform = Transform3D(
 			Basis(side * 0.0018 * thin, upv * strand_len * 0.5, axis * 0.0018 * thin), # olhos19

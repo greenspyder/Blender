@@ -52,12 +52,12 @@ func _frame_camera() -> void:
 				# R13). Sonda fov 50 na mesma mira mediu o corte do cabelo
 				# (~23 px acima do quadro em 0,13->0,09) para dimensionar
 				# o valor unico; 0,095/0,09 deixavam o cabelo cortado.
-				look.y -= 0.05 # 0.0.5 patch fora do rodapé: mira desce, peitos inteiros sem topo vazio, patch fora
-				look.x -= 0.06 # 0.0.5 boca dentro do quadro (ref d9988248 3/4)
-				var pull := clampf(0.58 / maxf(aspect, 0.2), 1.0, 1.04) * 1.04 # 0.0.5 recuo: rosto/boca legiveis
+				look.y -= 0.075 # 0.0.5f quadro sobe, topo vazio some # 0.0.5 patch fora do rodapé: mira desce, peitos inteiros sem topo vazio, patch fora
+				look.x += 0.05 # 0.0.5f boca sai da borda esquerda # 0.0.5 boca dentro do quadro (ref d9988248 3/4)
+				var pull := clampf(0.58 / maxf(aspect, 0.2), 1.0, 1.04) * 1.00 # 0.0.5f fecha no rosto/boca # 0.0.5 recuo: rosto/boca legiveis
 				eye = look + (GROSSA_CAMERA_EYE - look) * pull
 				eye.x -= 0.20 # 0.0.5 orbita p/ 3/4 frontal, olho/boca leem
-				_camera.fov = 38.0
+				_camera.fov = 39.0 # 0.0.5f
 	elif _pose.has_method("camera_pos"):
 		# Cum: camera_pos/hips_pos estão em mundo do Blender (Z é a
 		# altura) — converte (x, y, z) Blender -> (x, z, y) Godot.

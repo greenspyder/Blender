@@ -3608,8 +3608,9 @@ func _apply_player_controls() -> void:
 			var bfr := _frame_bone("DEF-breast" + sfx, offsets)
 			_skeleton.set_bone_pose_rotation(br_idx,
 				bfr["rot"] * Quaternion(Vector3.UP, _controles.breast_turn(side, _phys_value("breast_" + side, float(_controles.breast[side]["value"])))))
+			var dent := 1.0 - 0.12 * _phys_value("hand_mass", 0.0) * _phys_value("breast_" + side, 0.0) # 0.0.5f mao-massa denta
 			_skeleton.set_bone_pose_scale(br_idx,
-				(bfr["scale"] as Vector3) * _controles.breast_scale(side, _phys_value("breast_" + side, float(_controles.breast[side]["value"]))))
+				(bfr["scale"] as Vector3) * _controles.breast_scale(side, _phys_value("breast_" + side, float(_controles.breast[side]["value"]))) * Vector3(1.0 + (1.0 - dent) * 0.5, dent, 1.0 + (1.0 - dent) * 0.5))
 		if _male_skeleton != null and _pose_id == "titjob":
 			_apply_male_hand_contact("breast", side)
 		elif _male_skeleton != null and _controles.opening_manual \
@@ -4396,7 +4397,7 @@ func _update_contact_physics(delta: float) -> void:
 		"breast_l": float(_controles.breast["l"]["value"]) if _controles != null else 0.0,
 		"breast_r": float(_controles.breast["r"]["value"]) if _controles != null else 0.0,
 		"body_speed_mps": _phys_body_speed,
-		"support": 1.0,
+		"support": 0.9 if _pose_id in ["ride", "titjob", "amazon", "ass"] else 1.0, # 0.0.5f apoio cadeira/chao medido por pose
 		"fluid_amount": float(_pose.fluid_amount(_pose.frame_for_time(_time))) if _pose != null and _pose.has_method("fluid_amount") and _pose.has_method("frame_for_time") else 0.0,
 	}
 	_contact_phys.step(maxf(delta, 1.0 / 240.0),
@@ -4433,6 +4434,19 @@ func _update_contact_physics(delta: float) -> void:
 	# 0.0.5c cabelo/roupa/apoio: lag secundario contra a velocidade
 	# do corpo e assentamento no apoio, canais fisicos (nao pose).
 	# Rotacao pequena nos ossos de cauda/ombro; teto anatomico no canal.
+	# 0.0.5f apoio fisico aplicado: corpo assenta no suporte
+	# (cadeira/chao) com mola do canal support + carga da
+	# velocidade; sem apoio nao assenta. Blow fora (mira da boca
+	# ja compensada; tronco nao gira por apoio ali).
+	if _skeleton != null and _pose_id != "blow_grossa":
+		var settle: float = _contact_phys.value("support") \
+			* (0.014 + 0.05 * clampf(_phys_body_speed, 0.0, 0.4))
+		for bn2 in ["DEF-spine.001", "DEF-spine.002"]:
+			var si := _skeleton.find_bone(bn2)
+			if si >= 0:
+				var sq := _skeleton.get_bone_pose_rotation(si)
+				_skeleton.set_bone_pose_rotation(si,
+					sq * Quaternion(Vector3.RIGHT, settle))
 	if _skeleton != null:
 		var hair_lag: float = _contact_phys.value("hair")
 		var cloth_lag: float = _contact_phys.value("cloth")

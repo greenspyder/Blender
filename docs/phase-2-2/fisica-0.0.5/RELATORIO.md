@@ -183,3 +183,33 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   desenho na malha (curva maior, nao olho 3D); titjob tronco/
   coxa dele ainda fecham o centro a direita; franja domo alto;
   blush localizado; mancha da coxa na opening.
+
+## 0.0.5f — apoio/fluido/mao-massa aplicados, labio perfil, olho, titjob
+
+- Fisica x pose (Lucas): apoio era canal calculado e nao aplicado
+  (input fixo 1.0). Agora support por pose (cadeira 0.9, chao 1.0)
+  e assentamento aplicado: spine.001/.002 sag pela mola do canal
+  + carga da velocidade do corpo, fora do blow (mira compensada).
+  Mao-massa: alem dos dedos fechando, a massa do seio denta sob a
+  pressao fisica (escala achata e espalha, volume desloca).
+  Fluido: gravidade do canal estica o fio de saliva alem da queda
+  da gota/fio do queixo ja aplicados.
+- Camera blow retrato: boca caia na borda esquerda com topo vazio.
+  Mira y-0.075/x+0.05, fov 39 — boca dentro do quadro nas duas
+  fases. Variante A forte (y-0.17/x-0.16/fov42) expos patch
+  vermelho e cortou a boca — rejeitada, cuidado com o feio.
+- Labio no perfil: balao rosa na bochecha (tubo 0.120+0.270,
+  avanco -0.46) -> tubo 0.105+0.230, axial 1.05, avanco -0.34,
+  cor mais palida. Crescente menor, ainda fino (residual).
+- Olho na fonte: EYE 1.50/1.42, CURVE 0.022, franja DROP -0.060
+  NOTCH 0.016 sem cobrir; defaults reproduzem GLB md5 dbaab170.
+- Titjob: camera (-1.30/1.72/1.78, mira -0.05/1.08/-0.24) — ela
+  maior, olho/seios legiveis, mesa menor; perna dele segue na
+  diagonal central (residual).
+- Medidas: funda 142,0 / rasa 63,5 mm, lateral 0,0/0,0, dobra
+  6 graus; ride 92,4-92,5/9,4. Testes PASS: contact_physics,
+  blow_grossa_xray, internal_anatomy, male_body_toggle,
+  pose_registry_contract.
+- Residual honesto: olho ainda cacos sob a franja no perfil do
+  blow; labio crescente fino; titjob perna dele no centro; ride
+  ele sem rosto/braco legivel; franja domo; mancha coxa opening.
