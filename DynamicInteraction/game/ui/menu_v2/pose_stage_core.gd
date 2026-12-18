@@ -1653,11 +1653,11 @@ func _seat_male_limbs() -> void:
 			# fecha o centro; pelve/peca intactos, pe segue no apoio.
 			var thigh_i := _male_skeleton.find_bone("DEF-thigh." + side)
 			if thigh_i >= 0:
-				_spin_bone(thigh_i, Vector3.UP, 0.52 if side == "L" else -0.52)
-				_spin_bone(thigh_i, Vector3.RIGHT, 0.02 if side == "L" else 0.38) # malha87 pernas assimetricas: barra diagonal quebra, pe no banco: coxa dele desce (pitch +0,22, malha82 +0,55 lia barra horizontal sobre os seios) — centro alto abre, pe no banco
+				_spin_bone(thigh_i, Vector3.UP, 0.62 if side == "L" else -0.62)
+				_spin_bone(thigh_i, Vector3.RIGHT, -0.06 if side == "L" else 0.30) # 0.0.5g perna dele sai do centro (yaw abre, coxa desce), pe no banco; malha87 assimetria mantida
 			var shin_i := _male_skeleton.find_bone("DEF-shin." + side)
 			if shin_i >= 0:
-				_spin_bone(shin_i, Vector3.RIGHT, -0.20 if side == "L" else -0.50)
+				_spin_bone(shin_i, Vector3.RIGHT, -0.14 if side == "L" else -0.44)
 			_level_toe(side)
 	elif _pose_id in ["amazon", "ass"]:
 		_plant_foot_limited("L", _foot_bone_target_y())

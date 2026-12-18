@@ -213,3 +213,29 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
 - Residual honesto: olho ainda cacos sob a franja no perfil do
   blow; labio crescente fino; titjob perna dele no centro; ride
   ele sem rosto/braco legivel; franja domo; mancha coxa opening.
+
+## 0.0.5g — olho menor equilibrado, camada da franja, labio, perna titjob
+
+- Lucas: olho grande demais, reduzir com equilibrio visivel
+  semicerrado adaptando a ref pro 3D. Causa dos cacos no perfil:
+  a folha traseira da franja (LAYER_DROP 0,016, borda y~1,666)
+  ficava abaixo da borda da franja (y~1,742) cruzando olho/testa.
+- Variantes Godot real: A camada sobe forte (-0,040) expos
+  triangulo preto na testa e olho enorme — rejeitada; B olho
+  1,28/1,18 + camada -0,020 ainda grande; C 1,15/1,05 +
+  camada -0,010 equilibrado; D final 1,05/0,98 + camada -0,006
+  + franja DROP -0,040 NOTCH 0,012 — olho menor, visivel
+  semicerrado no perfil/frontal/titjob, triangulo quase coberto.
+  Defaults reproduzem GLB md5 3ac67649.
+- Labio: formula do tubo estava comentada no meio da linha
+  (tubo uniforme 0,335 ate nas comissuras = crescente rosa).
+  Restaurada: massa em cima/baixo (0,085+0,210*|sa|^1,5),
+  comissura fina seguindo a bochecha, contato runtime.
+- Titjob: perna dele yaw 0,52->0,62, coxa desce (L -0,06/R 0,30),
+  canela ajustada, pe no banco — sai um pouco do centro.
+- Medidas: funda 142,0 / rasa 63,5 mm, lateral 0,0/0,0, dobra
+  6 graus; ride 92,5/9,4.
+- Residual honesto: olho desenho planar na malha, cacos nos
+  cantos externos no frontal; labio ainda crescente fino no
+  perfil; titjob tronco/perna dele ainda no centro a direita;
+  franja domo; mancha coxa opening; sistemas seguem fila.

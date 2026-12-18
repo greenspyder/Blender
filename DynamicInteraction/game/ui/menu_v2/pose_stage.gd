@@ -1001,7 +1001,7 @@ func _make_unit_torus() -> ArrayMesh:
 		# olhos24: labio inferior nao pendura
 		# olhos30: labio um pouco mais cheio no selo
 		# malha38: arco fino, sem fio rosa pendurado
-		var tube := 0.105 + 0.230 # 0.0.5f menos balao rosa no perfil * pow(absf(sa), 1.5) # 0.0.5c labio em massa no perfil, comissura fina + 0.020 * maxf(-sa, 0.0) - 0.040 * pow(absf(ca), 3.0) # 0.0.5b labio em massa, comissura fina
+		var tube := 0.085 + 0.210 * pow(absf(sa), 1.5) + 0.015 * maxf(-sa, 0.0) - 0.045 * pow(absf(ca), 3.0) # 0.0.5g formula restaurada (estava comentada: tubo uniforme 0,335 lia crescente rosa); massa em cima/baixo, comissura fina seguindo a bochecha
 		var center := Vector3(ca * 0.92, sa * (1.02 if sa > 0.0 else 0.88), -0.34 * pow(absf(sa), 2.0)) # malha88 labios superior/inferior avancam sobre a haste (contato runtime)
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
