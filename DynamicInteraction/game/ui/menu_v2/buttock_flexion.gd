@@ -92,11 +92,11 @@ const MAX_DISP := 0.100 # 0.0.5bh teto acompanha LOWARC # 0.0.5bg teto saturava 
 ## do topo sacral preenchendo o degrau, contra-escuro central na
 ## flexao. Tudo multiplicado pelo peso continuo do swing: base
 ## (swing ~0) continua sem reconstruir malha.
-const BRIDGE := 0.040       # helper transicao coluna x coxa (-z)
-const TOPARC := 0.040       # arco do topo sacral (-z, y~1,14)
+const BRIDGE := 0.055       # helper transicao coluna x coxa (-z)
+const TOPARC := 0.080       # arco do topo sacral (-z, y~1,14)
 const TOPARC_X := 0.0     # abertura lateral do arco/cintura
 const LIFT := 0.0          # contra-escuro do vale na flexao
-const LOWARC := 0.115 # 0.0.5bh arco inferior mais cheio X travado # 0.0.5bf arco inferior mais cheio, X travado # 0.0.5be arco inferior cheio X travado # 0.0.5bd arco inferior mais cheio, X travado # 0.0.5bc arco inferior cheio X travado # 0.0.5bb arco inferior mais cheio, X travado      # 0.0.5ba arco inferior (bico baixo), so -z, X travado
+const LOWARC := 0.070 # 0.0.5bh arco inferior mais cheio X travado # 0.0.5bf arco inferior mais cheio, X travado # 0.0.5be arco inferior cheio X travado # 0.0.5bd arco inferior mais cheio, X travado # 0.0.5bc arco inferior cheio X travado # 0.0.5bb arco inferior mais cheio, X travado      # 0.0.5ba arco inferior (bico baixo), so -z, X travado
 
 const PANTIES_COVERED_POSES := ["base"]
 const FIELD_ROLES := ["body_011", "dress_001", "panties_001"]
@@ -268,7 +268,7 @@ static func _field_mesh(mi: MeshInstance3D, w_mean: float, w_l: float, w_r: floa
 			var bridge := 4.0 * wt * (1.0 - wt)
 			# Arco do topo: banda sacral y~1,14 desce em arco p/ a coroa
 			# (sem degrau/prateleira) e abre a cintura pinçada.
-			var toparc := exp(-pow((p.y - 1.10) / 0.15, 2.0)) \
+			var toparc := exp(-pow((p.y - 1.08) / 0.18, 2.0)) \
 				* exp(-pow((ax - 0.075) / 0.065, 2.0))
 			# Arco inferior: enche o ombro abaixo da coroa (y~0,86)
 			# p/ o perfil fechar em arco, sem bico pontudo embaixo.
@@ -278,15 +278,15 @@ static func _field_mesh(mi: MeshInstance3D, w_mean: float, w_l: float, w_r: floa
 				* exp(-pow((ax - 0.085) / 0.090, 2.0))
 			# 0.0.5co janela em arco: deslocamento nasce/morre suave
 			# no topo sacral e na dobra, sem prateleira nem bico
-			var arc_win := pow(sin(PI * clampf((p.y - 0.72) / 0.52, 0.0, 1.0)), 0.65)
-			var tuck := exp(-pow((p.y - 0.78) / 0.09, 2.0)) \
+			var arc_win := pow(sin(PI * clampf((p.y - 0.70) / 0.56, 0.0, 1.0)), 1.10)
+			var tuck := exp(-pow((p.y - 0.76) / 0.11, 2.0)) \
 				* exp(-pow((ax - 0.085) / 0.090, 2.0))
 			var d := Vector3(
 				sgn * (LAT * wall + TOPARC_X * toparc) * env_side,
 				0.0,
 				(DEPTH * groove * env_mean - CROWN * crown * env_side \
 				- BRIDGE * bridge * env_side - TOPARC * toparc * env_side - LOWARC * lowarc * env_side) * arc_win \
-				+ 0.055 * tuck * env_side)
+				+ 0.075 * tuck * env_side)
 			# 0.0.5co clamp suave: plato do clamp duro lia quadrado
 			var dl := d.length()
 			if dl > 0.0001:

@@ -2347,3 +2347,24 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   quebrado pelo cabelo; amazon garra/apontando e ele fundido
   seguem. Blow/opening com DeepSeek, nao duplicados.
   Diferenca ref x jogo ainda reconhecivel.
+
+## 0.0.5cp — nadega titjob menos quadrada, arco de perfil (Lucas)
+- Variantes Godot real: A janela em arco sin^1,10 (y 0,70-1,26)
+  + tuck da dobra 0,075 centro 0,76 sigma 0,11 — quase igual;
+  B arco do topo mais forte/largo (TOPARC 0,080 centro 1,08
+  sigma 0,18), helper BRIDGE 0,055, LOWARC 0,115->0,070 —
+  prateleira do topo some, perfil fecha em arco mais cheio sem
+  bico; C final B na dose forte, sem exagero. So profundidade,
+  X travado, so flexao (ride/ass/amazon/titjob): base frontal
+  diff 9 px, frente/tras preservadas. Blow/opening com
+  DeepSeek, nao duplicados.
+- Medidas: blow funda 149,9 / rasa 67,2 mm, lateral 0,0/0,0,
+  dobra 10,4/4,6; ride 92,4-92,5/9,4, t25 115,0/7,4 no limite;
+  amazon 68,6/99,4. Diff final x base >10: titjob 1.266, ride
+  4.438, amazon 5.696, base 9 px. PASS contact_physics,
+  blow_grossa_xray, internal_anatomy, male_body_toggle,
+  pose_registry_contract (FAILURES 0).
+- Residual honesto: bico menor mas presente na dobra titjob e
+  peca pouco legivel; ride ele massa reclinada, rosto dela
+  quebrado pelo cabelo; amazon garra/apontando e ele fundido
+  seguem. Diferenca ref x jogo ainda reconhecivel.
