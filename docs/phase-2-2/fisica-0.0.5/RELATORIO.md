@@ -374,3 +374,28 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   externo e socket oval em tom de pele no frontal; titjob
   tronco/cadeira dele ainda fecham a direita; franja domo;
   mancha coxa opening; sistemas seguem fila.
+
+## 0.0.5m — sondas caco/saliva/labio, titjob perto
+
+- Fisica x pose: labio/saliva sao contato runtime; olho/socket
+  e forma da fonte; titjob e encenacao (alvo). Sondas Godot
+  real: caco preto do canto externo persiste sem face_lash e
+  sem face_low/face_lid, cresce sem socket/brow_fill (discos
+  pretos no frontal) — e borda do buraco da pele, socket cobre.
+  Sem LipRing o oval rosa some; sem Saliva o fio persiste
+  (lingua/fluido). Variantes: A socket forte SOCK_X0,88/
+  IN-0,004 expos discos palidos no frontal — rejeitada;
+  B socket moderado 0,80/0,004 cor 0,95/0,77/0,65 — caco
+  menor no perfil, oval moderado no frontal; C labio tubo
+  0,075+0,205 axial1,00 + saliva fio/queixo curtos e alpha
+  menor — oval menor, fio sem icicle, selo aberto mantido;
+  D titjob camera perto (-1,30/1,70/1,45, mira
+  -0,05/1,05/-0,18) — ela maior, cadeira sai do centro.
+  Defaults do bake reproduzem o GLB (md5 no relatorio da
+  rodada em scratch).
+- Medidas: funda 142,0 / rasa 63,5 mm, lateral 0,0/0,0,
+  dobra 6 graus; ride 92,5/9,4.
+- Residual honesto: caco menor mas presente, socket oval no
+  frontal, labio ainda crescente/oval rosa no perfil, fio de
+  saliva presente, titjob cadeira/massa dele a direita,
+  franja domo, mancha coxa opening; sistemas seguem fila.
