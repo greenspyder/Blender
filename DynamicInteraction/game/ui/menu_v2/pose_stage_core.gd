@@ -1555,7 +1555,7 @@ func _load_male() -> void:
 				# yaw +0,16 fechava e -0,22 apontava o ombro — rejeitados.
 				_spin_bone(sbi, Vector3.BACK, -0.70) # malha84 lean mais
 				_spin_bone(sbi, Vector3.UP, -0.19)
-		# malha77/82/83/84: tronco/ombro dele 0,66 (84: camera frontal compensa a janela), coxa 0,68, braco 0,86/0,58 so na titjob (0,40 lia
+		# malha77/82/83/84/85: tronco/ombro dele 0,70 (85: mesa estreita+camera compensam a janela), coxa 0,68, braco 0,86/0,58 so na titjob (0,40 lia
 		# emaciado; reclina/lean compensam a janela) (escala
 		# perpendicular, comprimento/pelve/peca intactos) — a massa
 		# diagonal dele fechava o centro (peca/rosto dela).
@@ -1565,7 +1565,7 @@ func _load_male() -> void:
 			var tbi := _male_skeleton.find_bone(thin_bone)
 			if tbi >= 0:
 				var ts := _male_skeleton.get_bone_pose_scale(tbi)
-				var thin := 0.66 if thin_bone.contains("spine") or thin_bone.contains("shoulder") else 0.68
+				var thin := 0.70 if thin_bone.contains("spine") or thin_bone.contains("shoulder") else 0.68
 				_male_skeleton.set_bone_pose_scale(tbi, Vector3(ts.x * thin, ts.y, ts.z * thin))
 	_seat_male_limbs()
 	_hide_male_clothes()
@@ -1942,17 +1942,17 @@ func _add_titjob_chair() -> void:
 		# (+0,14/+0,11, peca fixa na mira) e encosto mais baixo
 		# (topo 1,59->1,47) — assento segue sob a pelve, mesa sai
 		# do primeiro plano e encosto nao vira parede atras dele.
-		[Vector3(0.14, 0.98, 0.53), Vector3(0.48, 0.05, 0.42)], # assento
+		[Vector3(0.14, 0.98, 0.55), Vector3(0.42, 0.05, 0.36)], # assento
 		[Vector3(0.14, 1.22, 0.77), Vector3(0.46, 0.50, 0.05)], # encosto
 		[Vector3(-0.07, 0.50, 0.41), Vector3(0.05, 1.0, 0.05)], # perna frente L
 		[Vector3(0.35, 0.50, 0.41), Vector3(0.05, 1.0, 0.05)], # perna frente R
 		[Vector3(-0.07, 0.50, 0.77), Vector3(0.05, 1.0, 0.05)], # perna tras L
 		[Vector3(0.35, 0.50, 0.77), Vector3(0.05, 1.0, 0.05)], # perna tras R
-		[Vector3(0.14, 0.43, 0.29), Vector3(0.78, 0.04, 0.20)], # apoio de pes
+		[Vector3(0.14, 0.43, 0.33), Vector3(0.54, 0.04, 0.16)], # apoio de pes
 		# Plataforma dos joelhos dela: canelas/pes a 0,55-0,61 m no
 		# vazio (medido no palco) — tampo a 0,50 sob joelhos/canelas,
 		# atras do apoio de pes dele, sem tocar nos corpos.
-		[Vector3(0.0, 0.47, -0.18), Vector3(0.66, 0.06, 0.70)], # tampo joelhos
+		[Vector3(0.0, 0.47, -0.20), Vector3(0.60, 0.06, 0.62)], # tampo joelhos
 		[Vector3(-0.28, 0.22, -0.45), Vector3(0.05, 0.44, 0.05)], # pe plataforma L
 		[Vector3(0.28, 0.22, -0.45), Vector3(0.05, 0.44, 0.05)], # pe plataforma R
 		[Vector3(-0.28, 0.22, 0.09), Vector3(0.05, 0.44, 0.05)], # pe plataforma L frente
@@ -4399,9 +4399,9 @@ func _collect_clothes_meshes() -> void:
 func _apply_appearance_fixes() -> void:
 	_override_skin_hair_albedo()
 	_hide_shoes()
-	# malha66/70/72/73/74/75/76/77/78/79/80/81/82/83/84: amazon maos dela apontando — curl mais forte so nela (84: 2,95/3,10/2,80)
+	# malha66/70/72/73/74/75/76/77/78/79/80/81/82/83/84/85: amazon maos dela apontando — curl mais forte so nela (85: 3,10/3,25/2,95)
 	# nesta pose (indicador da pose base segue residual).
-	_curl_fingers(_skeleton, {"01": 2.95, "02": 3.10, "03": 2.80} if _pose_id == "amazon" else FINGER_CURL)
+	_curl_fingers(_skeleton, {"01": 3.10, "02": 3.25, "03": 2.95} if _pose_id == "amazon" else FINGER_CURL)
 
 
 ## Guarda-roupa V30 (D-N7): o vestido branco comprido sai — no V30 nao ha
