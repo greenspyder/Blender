@@ -24,6 +24,19 @@ func _initialize() -> void:
 	var shallow := CP.targets_from_contact({
 		"pose_id": "blow_grossa", "canal": "garganta",
 		"depth_m": 0.010, "shaft_r_m": 0.035, "lateral_m": 0.0})
+	var anticip: Dictionary = CP.targets_from_contact({
+		"pose_id": "blow_grossa", "canal": "garganta", "depth_m": 0.030,
+		"shaft_r_m": 0.050, "lateral_m": 0.0, "speed_mps": 0.25,
+		"lubrication": 0.5})
+	var parado: Dictionary = CP.targets_from_contact({
+		"pose_id": "blow_grossa", "canal": "garganta", "depth_m": 0.030,
+		"shaft_r_m": 0.050, "lateral_m": 0.0, "speed_mps": 0.0,
+		"lubrication": 0.5})
+	check(float(anticip["mouth_open"]) > float(parado["mouth_open"]),
+		"boca antecipatoria abre pelo avanco (HyperDeep)")
+	check(float(anticip["tongue"]) > float(parado["tongue"])
+		and float(anticip["saliva"]) > float(parado["saliva"]),
+		"lingua/saliva preparam pelo avanco")
 	check(float(shallow["mouth_open"]) < float(blow["mouth_open"]),
 		"boca responde ao contato, nao a fase autorada")
 	var ride := CP.targets_from_contact({

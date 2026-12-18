@@ -83,14 +83,19 @@ static func targets_from_contact(inp: Dictionary) -> Dictionary:
 	# Boca: abre pelo DIAMETRO que precisa passar (contato), nao
 	# pela fase autorada; retirada suga (fecha um pouco e projeta),
 	# avanco recolhe. Limite anatomico = clamp do canal.
+	# HyperDeep (referencia tecnica): boca ANTECIPATORIA — abre e
+	# prepara selo/bochecha/lingua/saliva pelo AVANCO medido, antes
+	# do contato fundo; retirada suga. Adaptado pro 3D: quem decide
+	# e velocidade+diametro do contato, nao fase autorada.
+	var anticip := clampf(speed, 0.0, 0.30) / 0.30 if canal == "garganta" else 0.0
 	var mouth := 0.0
 	if canal == "garganta":
 		mouth = clampf(0.35 + (shaft_r - 0.032) / 0.030, 0.0, 1.0) \
-			* clampf(0.25 + engaged, 0.0, 1.0)
+			* clampf(0.25 + engaged + anticip * 0.45, 0.0, 1.0)
 		mouth += clampf(-speed, 0.0, 0.30) * 0.35 ## succao na retirada
 	var cheek := 0.0
 	if canal == "garganta":
-		cheek = clampf(engaged * 0.8 + clampf(-speed, 0.0, 0.3), -1.0, 1.0)
+		cheek = clampf(engaged * 0.8 + anticip * 0.25 + clampf(-speed, 0.0, 0.3), -1.0, 1.0)
 	# Nadega: bandas partem LATERAL pelo diametro no ponto +
 	# controle do jogador por lado; nunca afundar (alvo >= 0).
 	var spread := 0.0
@@ -108,8 +113,8 @@ static func targets_from_contact(inp: Dictionary) -> Dictionary:
 	return {
 		"mouth_open": clampf(mouth, 0.0, 1.0),
 		"cheek": cheek,
-		"tongue": clampf(engaged, 0.0, 1.0) if canal == "garganta" else 0.0,
-		"saliva": clampf(lub * 0.7 + engaged * 0.3, 0.0, 1.0),
+		"tongue": clampf(engaged + anticip * 0.30, 0.0, 1.0) if canal == "garganta" else 0.0,
+		"saliva": clampf(lub * 0.7 + engaged * 0.3 + anticip * 0.15, 0.0, 1.0),
 		# Palpebra: semicerrada pela reacao, nunca apagada (olho
 		# visivel e regra): teto 0,72 do fechamento.
 		"eyelid": clampf(0.16 + stim * 0.34, 0.0, 0.50), # 0.0.5c olho visivel: semicerrado sem virar fenda

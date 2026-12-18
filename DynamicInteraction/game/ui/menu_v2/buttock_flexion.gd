@@ -73,7 +73,7 @@ const GROOVE_SIGMA := 0.024
 const LAT := 0.0          # paredes abrem lateral
 const WALL_X := 0.065
 const WALL_SIGMA := 0.045
-const CROWN := 0.020        # volume posterior das coroas (−z)
+const CROWN := 0.012        # volume posterior das coroas (−z)
 const CROWN_X := 0.095
 const CROWN_SIGMA := 0.050
 const AO := 0.0            # oclusão do sulco (cor de vértice)
@@ -96,6 +96,7 @@ const BRIDGE := 0.050       # helper transicao coluna x coxa (-z)
 const TOPARC := 0.040       # arco do topo sacral (-z, y~1,14)
 const TOPARC_X := 0.0     # abertura lateral do arco/cintura
 const LIFT := 0.0          # contra-escuro do vale na flexao
+const LOWARC := 0.055      # 0.0.5ba arco inferior (bico baixo), so -z, X travado
 
 const PANTIES_COVERED_POSES := ["base"]
 const FIELD_ROLES := ["body_011", "dress_001", "panties_001"]
@@ -269,11 +270,16 @@ static func _field_mesh(mi: MeshInstance3D, w_mean: float, w_l: float, w_r: floa
 			# (sem degrau/prateleira) e abre a cintura pinçada.
 			var toparc := exp(-pow((p.y - 1.16) / 0.10, 2.0)) \
 				* exp(-pow((ax - 0.075) / 0.065, 2.0))
+			# Arco inferior: enche o ombro abaixo da coroa (y~0,86)
+			# p/ o perfil fechar em arco, sem bico pontudo embaixo.
+			# So -z (profundidade), X travado: frente/tras preservadas.
+			var lowarc := exp(-pow((p.y - 0.86) / 0.09, 2.0)) \
+				* exp(-pow((ax - 0.085) / 0.060, 2.0))
 			var d := Vector3(
 				sgn * (LAT * wall + TOPARC_X * toparc) * env_side,
 				0.0,
 				DEPTH * groove * env_mean - CROWN * crown * env_side \
-				- BRIDGE * bridge * env_side - TOPARC * toparc * env_side)
+				- BRIDGE * bridge * env_side - TOPARC * toparc * env_side - LOWARC * lowarc * env_side)
 			if d.length() > MAX_DISP:
 				d = d.normalized() * MAX_DISP
 			if d.length_squared() > 0.0:

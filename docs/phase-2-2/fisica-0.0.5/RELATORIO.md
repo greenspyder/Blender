@@ -1218,3 +1218,29 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   ride bunda oclusa pela cadeira/massa dele, olho Claude
   semicerrado mantido, labio crescente rosa, franja domo.
   Sem S25; 0.1/0.0.5 abertos.
+
+## 0.0.5ba — HyperDeep boca antecipatoria + bunda bico inferior + olho refeito
+- Lucas: HyperDeep como referencia tecnica do blow (controle/boca
+  antecipatoria/contato fisico, adaptar 3D); refazer nadegas/olhos
+  autorizado se ajudar, preservar frente/tras perfeitas.
+- Boca antecipatoria (contact_physics): avanco medido prepara
+  mouth_open (+0,45 do termo), bochecha (+0,25), lingua (+0,30) e
+  saliva (+0,15) antes do contato fundo; retirada segue sugando.
+  Selo/bochecha/lingua/saliva/garganta seguem canais de contato
+  runtime, nao forma congelada. Teste novo PASS.
+- Bunda lado bico inferior: LOWARC0.055 arco inferior y0,86 so -z,
+  X travado, coroa 0,020->0,012; so ride/ass/amazon/titjob,
+  opening diff 0, frente/tras preservadas. Camera ride alta
+  (1,48/1,04/-0,94) e moderada (1,36/0,97/-0,84) rejeitadas:
+  par menor e bunda segue oclusa pela cadeira/massa dele.
+- Olho Claude refeito semicerrado CEYE SX1.05 SY0.52 (bake
+  defaults = final, GLB md5 ef02384a); labio tubo0.001+0.013.
+- Medidas blow funda 142,0/rasa 63,5mm lateral 0,0 dobra 6;
+  ride 92,4/9,4. Diff final x base >10: funda 1214 rasa 1317
+  base 479 opening 0 titjob 1032 ride 2230 ass 15019.
+  PASS contact_physics (antecipatoria), blow_grossa_xray,
+  internal_anatomy, male_body_toggle, pose_registry_contract.
+- Residual honesto: bico inferior menor/cheio, nao fora; ride
+  bunda oclusa pela cadeira/massa dele; labio crescente rosa;
+  franja domo. Folha scratch fisica005ba folha_005ba.jpg.
+  Sem S25; 0.1/0.0.5 abertos.
