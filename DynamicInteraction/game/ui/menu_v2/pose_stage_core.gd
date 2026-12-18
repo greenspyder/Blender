@@ -1653,11 +1653,11 @@ func _seat_male_limbs() -> void:
 			# fecha o centro; pelve/peca intactos, pe segue no apoio.
 			var thigh_i := _male_skeleton.find_bone("DEF-thigh." + side)
 			if thigh_i >= 0:
-				_spin_bone(thigh_i, Vector3.UP, 0.62 if side == "L" else -0.62)
-				_spin_bone(thigh_i, Vector3.RIGHT, -0.06 if side == "L" else 0.30) # 0.0.5g perna dele sai do centro (yaw abre, coxa desce), pe no banco; malha87 assimetria mantida
+				_spin_bone(thigh_i, Vector3.UP, 0.72 if side == "L" else -0.72) # 0.0.5i perna dele sai do centro direito
+				_spin_bone(thigh_i, Vector3.RIGHT, -0.10 if side == "L" else 0.36) # 0.0.5g perna dele sai do centro (yaw abre, coxa desce), pe no banco; malha87 assimetria mantida
 			var shin_i := _male_skeleton.find_bone("DEF-shin." + side)
 			if shin_i >= 0:
-				_spin_bone(shin_i, Vector3.RIGHT, -0.14 if side == "L" else -0.44)
+				_spin_bone(shin_i, Vector3.RIGHT, -0.18 if side == "L" else -0.50)
 			_level_toe(side)
 	elif _pose_id in ["amazon", "ass"]:
 		_plant_foot_limited("L", _foot_bone_target_y())
@@ -3603,6 +3603,8 @@ func _apply_player_controls() -> void:
 			var fr := _frame_bone("DEF-ass" + sfx, offsets)
 			_skeleton.set_bone_pose_rotation(ass_idx,
 				fr["rot"] * Quaternion(Vector3.UP, _controles.buttock_roll(side, _phys_value("buttock_" + side, float(_controles.buttock[side]["value"])) if _controles.opening_manual else float(_controles.buttock[side]["value"]))))
+			var bjig := 1.0 + 0.028 * _phys_value("buttock_jiggle", 0.0) # 0.0.5i balanco nadega fisico, volume conserva
+			_skeleton.set_bone_pose_scale(ass_idx, (fr["scale"] as Vector3) * Vector3(1.0 / sqrt(bjig), bjig, 1.0 / sqrt(bjig)))
 		var br_idx := _skeleton.find_bone("DEF-breast" + sfx)
 		if br_idx >= 0:
 			var bfr := _frame_bone("DEF-breast" + sfx, offsets)

@@ -267,3 +267,28 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   em tom de pele ainda legivel no frontal; labio crescente fino
   no perfil; titjob tronco/perna dele no centro a direita;
   franja domo; mancha coxa opening; sistemas seguem fila.
+
+## 0.0.5i — labio em massa, titjob perna, jiggle de nadega fisico
+
+- Fisica x pose: labio e contato runtime (tubo do selo segue a
+  haste/bochecha), titjob e encenacao (alvo), balanco da nadega
+  e do motor. Variantes Godot real: A labio tubo
+  0,100+0,260*|sa|^1,5, secao axial 1,25 — crescente mais cheio
+  nas duas fases sem virar bolha/fio, ganho modesto; B socket
+  menor+claro (SOCK 0,72/0,98 cor 0,97/0,82/0,70) expos oval
+  palido no frontal — rejeitada; C socket maior+claro
+  (0,85/1,12) oval palido pior — rejeitada, socket da 0.0.5h
+  fica; D final A + titjob perna dele yaw 0,72/coxa
+  -0,10/0,36/canela -0,18/-0,50 (pe no banco, centro direito
+  abre um pouco) + canal buttock_jiggle subamortecido (k70/c5,
+  alvo pela velocidade do corpo) aplicado na escala da nadega
+  com volume conservado.
+- Medidas: funda 142,0 / rasa 63,5 mm, lateral 0,0/0,0, dobra
+  6 graus; ride 92,5/9,4. Diff final x base >10: funda 1.730,
+  rasa 806, titjob 42.729, ride 4.000 px. Testes PASS:
+  contact_physics, blow_grossa_xray, internal_anatomy,
+  male_body_toggle, pose_registry_contract.
+- Residual honesto: labio ainda crescente fino no perfil;
+  olho desenho planar, socket oval em tom de pele no frontal;
+  titjob tronco/perna dele ainda no centro a direita; franja
+  domo; mancha coxa opening; sistemas seguem fila.
