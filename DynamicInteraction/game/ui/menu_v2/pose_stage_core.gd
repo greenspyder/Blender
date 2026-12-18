@@ -1532,12 +1532,12 @@ func _load_male() -> void:
 		for spine_bone in ["DEF-spine.001", "DEF-spine.002", "DEF-spine.003"]:
 			var sbi := _male_skeleton.find_bone(spine_bone)
 			if sbi >= 0:
-				_spin_bone(sbi, Vector3.RIGHT, 0.38)
-				# malha66/67: inclinacao lateral moderada (-0,22x3) abre a
+				_spin_bone(sbi, Vector3.RIGHT, 0.44)
+				# malha66/67/69: inclinacao lateral -0,26x3 + reclina 0,44x3 abre a
 				# janela central (bochecha/choker dela aparecem); +0,12
 				# nao moveu e -0,28 lia ombro deslocado — rejeitadas.
-				_spin_bone(sbi, Vector3.BACK, -0.22)
-		# malha68: tronco/coxa dele finos so na titjob (escala
+				_spin_bone(sbi, Vector3.BACK, -0.26)
+		# malha68/69: tronco/coxa dele finos 0,78 so na titjob (escala
 		# perpendicular, comprimento/pelve/peca intactos) — a massa
 		# diagonal dele fechava o centro (peca/rosto dela).
 		for thin_bone in ["DEF-spine.001", "DEF-spine.002", "DEF-spine.003",
@@ -1545,7 +1545,7 @@ func _load_male() -> void:
 			var tbi := _male_skeleton.find_bone(thin_bone)
 			if tbi >= 0:
 				var ts := _male_skeleton.get_bone_pose_scale(tbi)
-				var thin := 0.84 if thin_bone.contains("spine") else 0.86
+				var thin := 0.78 if thin_bone.contains("spine") else 0.78
 				_male_skeleton.set_bone_pose_scale(tbi, Vector3(ts.x * thin, ts.y, ts.z * thin))
 	_seat_male_limbs()
 	_hide_male_clothes()
