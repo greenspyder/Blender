@@ -993,7 +993,7 @@ func _make_unit_torus() -> ArrayMesh:
 	var minor := 20
 	var skin := Color(0.96, 0.76, 0.68) # malha88 boca aberta legivel no contato
 	var lip := Color(0.97, 0.82, 0.76) # 0.0.5b labio palido da ref # malha38: labio palido da ref # olhos30: arco labial rosa encostado na haste # olhos28: labio rosa-palido legivel no selo (ref) # olhos21: labio pele-rosa, sem fio rosa
-	var inner := Color(0.82, 0.44, 0.44) # malha88 borda interna escura: abertura le no 3D
+	var inner := Color(0.86, 0.52, 0.50) # malha88 borda interna escura: abertura le no 3D
 	for i in major + 1:
 		var a := TAU * float(i) / float(major)
 		var ca := cos(a)
@@ -1001,14 +1001,14 @@ func _make_unit_torus() -> ArrayMesh:
 		# olhos24: labio inferior nao pendura
 		# olhos30: labio um pouco mais cheio no selo
 		# malha38: arco fino, sem fio rosa pendurado
-		var tube := 0.100 + 0.275 * pow(absf(sa), 1.5) + 0.020 * maxf(-sa, 0.0) - 0.055 * pow(absf(ca), 3.0) # 0.0.5j massa labial perfil (A forte 0,095+0,290/1,45 lia bolha, moderada) # 0.0.5g formula restaurada (estava comentada: tubo uniforme 0,335 lia crescente rosa); massa em cima/baixo, comissura fina seguindo a bochecha
+		var tube := 0.095 + 0.260 * pow(absf(sa), 1.5) + 0.020 * maxf(-sa, 0.0) - 0.055 * pow(absf(ca), 3.0) # 0.0.5k massa labial menos bolha, contato runtime seguindo bochecha # 0.0.5g formula restaurada (estava comentada: tubo uniforme 0,335 lia crescente rosa); massa em cima/baixo, comissura fina seguindo a bochecha
 		var center := Vector3(ca * 0.92, sa * (1.02 if sa > 0.0 else 0.88), -0.34 * pow(absf(sa), 2.0)) # malha88 labios superior/inferior avancam sobre a haste (contato runtime)
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
 			var b := TAU * float(j) / float(minor)
 			var cb := cos(b)
 			var sb := sin(b)
-			var axial := tube * 1.35 * sb # 0.0.5j secao axial cheia moderada # loopdc F: secao achatada
+			var axial := tube * 1.28 * sb # 0.0.5k secao axial cheia moderada # loopdc F: secao achatada
 			if sb < 0.0:
 				axial *= 0.45 # achata contra o rosto, sem argola saliente
 			verts.append(center + radial * (tube * cb) + Vector3(0.0, 0.0, axial))

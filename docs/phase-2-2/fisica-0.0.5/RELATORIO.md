@@ -315,3 +315,28 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   desenho planar, socket oval em tom de pele no frontal; titjob
   tronco/perna dele ainda no centro a direita; franja domo;
   mancha coxa opening; sistemas seguem fila.
+
+## 0.0.5k — labio menos bolha, olho menor, titjob perna, roupa fisica
+
+- Fisica x pose: labio e contato runtime seguindo haste/bochecha;
+  olho e forma da fonte; titjob e encenacao (alvo); balanco da
+  roupa e do motor. Variantes Godot real: A labio tubo
+  0,095+0,260, secao axial 1,28, borda interna mais palida —
+  crescente menos bolha nas duas fases, ganho modesto; B olho na
+  fonte EYE_Y 0,86/LASH_Y 0,32/SOCK_Y 0,98 (Lucas: grande
+  demais) — olho menor, visivel semicerrado no perfil/frontal/
+  titjob, sem caco novo; C final A+B + titjob perna dele yaw
+  0,98/coxa R 0,52/canela R -0,62 (pe no banco, centro direito
+  abre um pouco) + canal cloth subamortecido (k40/c4) aplicado
+  na cintura/saia contra a velocidade do corpo. Defaults do
+  bake reproduzem o GLB por md5 ac371d5a.
+- Medidas: funda 142,0 / rasa 63,5 mm, lateral 0,0/0,0, dobra
+  6 graus; ride 92,4/9,4. Diff final x base >10: funda 2.202,
+  rasa 1.178, base 385, titjob 40.152, ride 4.269 px. Testes
+  PASS: contact_physics, blow_grossa_xray, internal_anatomy,
+  male_body_toggle, pose_registry_contract.
+- Residual honesto: labio ainda crescente fino no perfil; olho
+  desenho planar, caco preto no canto externo e socket oval em
+  tom de pele no frontal; titjob tronco/perna dele ainda no
+  centro a direita; franja domo; mancha coxa opening; sistemas
+  seguem fila.

@@ -1653,11 +1653,11 @@ func _seat_male_limbs() -> void:
 			# fecha o centro; pelve/peca intactos, pe segue no apoio.
 			var thigh_i := _male_skeleton.find_bone("DEF-thigh." + side)
 			if thigh_i >= 0:
-				_spin_bone(thigh_i, Vector3.UP, 0.85 if side == "L" else -0.85) # 0.0.5j perna dele sai mais do centro direito, pe no banco
-				_spin_bone(thigh_i, Vector3.RIGHT, -0.10 if side == "L" else 0.44) # 0.0.5g perna dele sai do centro (yaw abre, coxa desce), pe no banco; malha87 assimetria mantida
+				_spin_bone(thigh_i, Vector3.UP, 0.98 if side == "L" else -0.98) # 0.0.5k perna dele sai mais do centro direito, pe no banco
+				_spin_bone(thigh_i, Vector3.RIGHT, -0.10 if side == "L" else 0.52) # 0.0.5g perna dele sai do centro (yaw abre, coxa desce), pe no banco; malha87 assimetria mantida
 			var shin_i := _male_skeleton.find_bone("DEF-shin." + side)
 			if shin_i >= 0:
-				_spin_bone(shin_i, Vector3.RIGHT, -0.18 if side == "L" else -0.56)
+				_spin_bone(shin_i, Vector3.RIGHT, -0.18 if side == "L" else -0.62)
 			_level_toe(side)
 	elif _pose_id in ["amazon", "ass"]:
 		_plant_foot_limited("L", _foot_bone_target_y())
@@ -4459,6 +4459,13 @@ func _update_contact_physics(delta: float) -> void:
 				var hq := _skeleton.get_bone_pose_rotation(hi)
 				_skeleton.set_bone_pose_rotation(hi,
 					hq * Quaternion(Vector3.RIGHT, 0.032 * hair_lag + 0.012 * cloth_lag))
+		# 0.0.5k roupa fisica: cintura/saia atrasa contra a velocidade
+		# do corpo pelo canal cloth subamortecido (motor, nao pose).
+		var wi := _skeleton.find_bone("DEF-spine.002")
+		if wi >= 0:
+			var wq := _skeleton.get_bone_pose_rotation(wi)
+			_skeleton.set_bone_pose_rotation(wi,
+				wq * Quaternion(Vector3.RIGHT, 0.020 * cloth_lag))
 
 
 func _phys_value(name: String, fallback: float) -> float:
