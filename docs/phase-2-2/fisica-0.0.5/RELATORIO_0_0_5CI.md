@@ -86,7 +86,7 @@ Branch `rose/menu-v2` (base `c561df42`). Godot 4.7.2
 
 ## Testes
 
-- Novo `tests/blow_opening_contact_test.gd`: 17 PASS, 0 FAIL — canal da
+- Novo `tests/blow_opening_contact_test.gd`: 18 PASS, 0 FAIL — canal da
   língua com massa e assentamento, alvo de boca 96 mm, massa labial e
   íris presentes e persistentes, profundidade ≤160 mm, ciclo de
   abertura progressivo, sulco 0→21,2 mm, mão 19,6 mm, perfil 1,26,
