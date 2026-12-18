@@ -32,7 +32,7 @@ const CHANNELS := {
 	"buttock_r": [120.0, 18.0, 0.0, 1.0],
 	"breast_l": [90.0, 14.0, 0.0, 1.0],
 	"breast_r": [90.0, 14.0, 0.0, 1.0],
-	"hair": [45.0, 7.0, -1.0, 1.0],
+	"hair": [35.0, 3.0, -1.0, 1.0], ## 0.0.5j subamortecido: cabelo balanca e assenta
 	"cloth": [55.0, 9.0, -1.0, 1.0],
 	"support": [200.0, 30.0, 0.0, 1.0],
 	"hand_mass": [130.0, 20.0, 0.0, 1.0],

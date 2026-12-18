@@ -292,3 +292,26 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   olho desenho planar, socket oval em tom de pele no frontal;
   titjob tronco/perna dele ainda no centro a direita; franja
   domo; mancha coxa opening; sistemas seguem fila.
+
+## 0.0.5j — labio em massa moderado, titjob perna, cabelo fisico
+
+- Fisica x pose: labio e contato runtime seguindo haste/bochecha;
+  titjob e encenacao (alvo); balanco do cabelo e do motor.
+  Variantes Godot real: A labio forte (tubo 0,095+0,290, axial
+  1,45) lia bolha rosa na funda — moderada pra A2 (0,100+0,275,
+  axial 1,35), crescente mais cheio nas duas fases sem bolha/fio;
+  B olho na fonte (EYE_Y 1,00, LASH_Y 0,38, SOCK_Y 1,10) quase
+  nao mudou e o socket oval apareceu mais no frontal — rejeitada,
+  olho equilibrado da 0.0.5h fica (Lucas: grande demais antes);
+  C final A2 + titjob perna dele yaw 0,85/coxa R 0,44/canela
+  R -0,56 (pe no banco, centro direito abre um pouco) + canal
+  hair subamortecido (k35/c3) com lag aplicado maior (0,032) —
+  cabelo balanca e assenta pela velocidade do corpo.
+- Medidas: funda 142,0 / rasa 63,5 mm, lateral 0,0/0,0, dobra
+  6 graus; ride 92,5/9,4. Testes PASS: contact_physics,
+  blow_grossa_xray, internal_anatomy, male_body_toggle,
+  pose_registry_contract.
+- Residual honesto: labio ainda crescente fino no perfil; olho
+  desenho planar, socket oval em tom de pele no frontal; titjob
+  tronco/perna dele ainda no centro a direita; franja domo;
+  mancha coxa opening; sistemas seguem fila.
