@@ -2055,3 +2055,31 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   entrada badge zoom maximo, maos palidas/fragmentadas,
   mancha coxa, franja domo menor. Sem S25; 0.1/0.0.5
   abertos.
+
+## 0.0.5ce — garganta curva baixo, queixo recua, labios projetam
+
+- Lucas: garganta nao sair pela nuca, curvar para baixo
+  antes do pescoco; mandibula/queixo frente estranho, so a
+  boca avancar, queixo recuar e labios projetar. Fisica de
+  contato runtime, nao forma congelada. DeepSeek aguardando
+  ordem, nao enviado.
+- Variantes Godot real: A centro do tubo desce 55 mm entre
+  45-120 mm e cauda idem — X-ray banda rosa curva para
+  baixo antes do pescoco, sem faixa horizontal ate a nuca,
+  normal igual; B dobra inserida 9->12 graus e cheek_follow
+  menor — arco labial inferior mais legivel, massa marrom
+  menor; C opening lineart/fenda mais macias — menos badge
+  no zoom; D cheek_follow menor ainda, selo projeta mais e
+  centro sobe — arco sai do queixo, so labios avancam,
+  quase igual sozinha. Final A+B+C+D.
+- Medidas: blow funda 149,9 / rasa 67,2 mm, lateral
+  0,0/0,0, dobra 12; ride 92,5/9,4. PASS contact_physics
+  FAILURES 0, blow_grossa_xray FAILURES 0,
+  internal_anatomy, male_body_toggle,
+  pose_registry_contract.
+- Residual honesto: massa marrom sob a mandibula menor mas
+  presente e fio vermelho do nariz seguem (fenda/bolsa na
+  pele da fonte / DeepSeek aguardando ordem), boca arco
+  fino sem massa labial cima/baixo separada, entrada badge
+  zoom maximo, maos palidas, mancha coxa, franja domo
+  menor. Sem S25; 0.1/0.0.5 abertos.

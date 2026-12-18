@@ -3237,7 +3237,7 @@ func _update_patch_lineart() -> void:
 		var skin := Color(0.94, 0.75, 0.65) # 0.0.5bw monte tom do corpo, sem borda badge # labio externo: pele levemente rosada
 		var rose := Color(0.88, 0.55, 0.52) # 0.0.5cd labio interno legivel sem badge # labio interno
 		var deep := Color(0.72, 0.48, 0.48) # 0.0.5cd interior fundo legivel # 0.0.5cb menos badge interior macio menos badge # 0.0.5bw interior macio menos badge # 0.0.5bu interior fundo menos badge # 0.0.5bq interior menos badge # 0.0.5bm interior escuro le aberto no meio
-		var line := Color(0.84, 0.66, 0.61) # 0.0.5bq lineart palida menos badge # lineart marrom-rosado da ref
+		var line := Color(0.90, 0.74, 0.70) # 0.0.5bq lineart palida menos badge # lineart marrom-rosado da ref
 		# Interior recuado atras dos labios (profundidade da entrada).
 		_patch_interior = _patch_teardrop(0.0095, 0.027, deep) # 0.0.5bs interior abre igual ref # malha58 entrada gota estreita/alta, nao badge oval
 		_patch_interior.position = Vector3(0, -0.002, 0.010)
@@ -3265,7 +3265,7 @@ func _update_patch_lineart() -> void:
 			_patch_lineart.add_child(arc)
 			_patch_lips.append([arc, 0.0, sx])
 		# Fenda central (lineart fina, alarga abrindo).
-		_patch_slit = _patch_teardrop(0.0022, 0.021, Color(0.50, 0.32, 0.36)) # 0.0.5cd fenda legivel # 0.0.5cb fenda macia # 0.0.5bu fenda fundo
+		_patch_slit = _patch_teardrop(0.0022, 0.021, Color(0.58, 0.40, 0.44)) # 0.0.5cd fenda legivel # 0.0.5cb fenda macia # 0.0.5bu fenda fundo
 		_patch_slit.position = Vector3(0, -0.002, -0.003)
 		_patch_lineart.add_child(_patch_slit)
 		# Anus do zero: anel pequeno separado acima da entrada,

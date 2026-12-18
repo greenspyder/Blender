@@ -394,7 +394,7 @@ func _blow_shaft_bins(piece: PackedVector3Array, fr: Dictionary, along_c := 0.0)
 ## _apply_inserted_bend); fora/saindo volta reta e dura.
 func _garganta_drop(s_m: float) -> float:
 	if s_m <= 0.060:
-		var ang := deg_to_rad(9.0) * smoothstep(0.020, 0.055, s_m) # 0.0.5cd garganta curva baixo antes pescoco
+		var ang := deg_to_rad(12.0) * smoothstep(0.020, 0.055, s_m) # 0.0.5cd garganta curva baixo antes pescoco
 		return 0.065 * sin(ang)
 	return 0.0068 + 0.045 * smoothstep(0.060, 0.180, s_m) # continuo c/ sin(6deg)*0,065
 
@@ -404,7 +404,7 @@ func _garganta_drop(s_m: float) -> float:
 # da garganta e a haste some dentro da boca. 3/0deg expunham a
 # lingua da malha como lamina rosa (pinagem removida abaixo).
 func _garganta_bend_deg(depth_m: float) -> float:
-	return 9.0 * smoothstep(0.020, 0.055, depth_m) # 0.0.5cd curva baixo antes nuca # 0.0.5bd dobra 3/4.5/5.25 sondadas: massa menor mas shard rosto e medida regride
+	return 12.0 * smoothstep(0.020, 0.055, depth_m) # 0.0.5cd curva baixo antes nuca # 0.0.5bd dobra 3/4.5/5.25 sondadas: massa menor mas shard rosto e medida regride
 
 
 ## Contato real do selo (Lucas 2026-12-17): labios/garganta comprimem
@@ -594,7 +594,7 @@ func _blow_pin_ring() -> void:
 					# profundidade real e segue alem da ponta afinando.
 					if s_rest <= 0.140:
 						var cl := _blow_cl_at(canal_cl, s_rest * 0.98 - 0.002)
-						center = (cl["center"] as Vector3) - upv * (0.030 * smoothstep(0.065, 0.140, s_rest)) # 0.0.5cd tubo curva baixo antes pescoco
+						center = (cl["center"] as Vector3) - upv * (0.055 * smoothstep(0.045, 0.120, s_rest)) # 0.0.5cd tubo curva baixo antes pescoco
 						tube_r = clampf(float(cl["radius"]), 0.020, 0.062) + widen
 						# Boca do tubo nasce selando atras do labio, nao
 						# circulo cheio na frente do rosto.
@@ -604,7 +604,7 @@ func _blow_pin_ring() -> void:
 						var d := s_rest - 0.140
 						# 0.0.5by cauda curva p/ baixo pelo pescoco: eixo 0,35
 						# jogava a ponta do tubo alem da nuca no raio-X funda.
-						center = (cl85["center"] as Vector3) - upv * 0.030 + axis * (d * 0.0) \
+						center = (cl85["center"] as Vector3) - upv * 0.055 + axis * (d * 0.0) \
 							- upv * ((_garganta_drop(s_rest) - _garganta_drop(0.140)) * 3.20)
 						tube_r = lerpf(maxf(float(cl85["radius"]), 0.020) + widen,
 							0.006, clampf(d / 0.100, 0.0, 1.0))
@@ -812,7 +812,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		if ccyc > 0.5:
 			cheek_suction = sin(TAU * (ccyc - 0.5))
 	var cheek_phys := _phys_value("cheek", cheek_shallow)
-	var cheek_follow := lerpf(-0.026, -0.044, clampf(cheek_phys, 0.0, 1.0)) - 0.012 * cheek_suction # 0.0.5cd mandibula frente recua # 0.0.5bd bochecha cobre mandibula # 0.0.5 bochecha segue o selo fisico
+	var cheek_follow := lerpf(-0.010, -0.022, clampf(cheek_phys, 0.0, 1.0)) - 0.012 * cheek_suction # 0.0.5cd mandibula frente recua # 0.0.5bd bochecha cobre mandibula # 0.0.5 bochecha segue o selo fisico
 	var corona_env := 0.0
 	if mat_name == "skin.lips" and deep_gate > 0.0:
 		var env_r: Array = []
@@ -1232,8 +1232,8 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	var ring_basis := Basis(side * ring_r * 1.02, ring_up * ring_r * lerpf(1.00, 1.04, shallow) * lerpf(0.96, 1.06, clampf(mouth_phys, 0.0, 1.0)),
 		ring_axis * ring_r * lerpf(0.88, 1.05, shallow))
 	var ring_c: Vector3 = origin.lerp(fr["lip_c"], lerpf(0.86, 0.90, shallow) + 0.03 * suction) + cam_radial0 * 0.002 # 0.0.5bq selo colado plano labial # 0.0.5bh selo na frente da haste no perfil # 0.0.5bd selo frente da haste # 0.0.5bc centro do selo p/ camera, sem flutuar # olhos25: centro na boca, arco nao flutua na bochecha # olhos24: arco encostado, nao na frente da bochecha # olhos21: arco sobre a haste sem argola
-	var ring_proj := lerpf(-0.008, -0.018, shallow) # malha88 selo na frente do contato, acompanhando a retirada # olhos20: sem laco na rasa # olhos19: labio na frente do selo, sem flutuar
-	_lip_ring.global_transform = Transform3D(ring_basis, ring_c + axis * ring_proj + upv * lerpf(0.004, -0.001, shallow)) # 0.0.5bd # olhos24: centro sobe, sem arco no queixo # loop9: centro sobe na funda, arco superior cobre a massa marrom, arco superior cobre a massa marrom
+	var ring_proj := lerpf(-0.016, -0.028, shallow) # malha88 selo na frente do contato, acompanhando a retirada # olhos20: sem laco na rasa # olhos19: labio na frente do selo, sem flutuar
+	_lip_ring.global_transform = Transform3D(ring_basis, ring_c + axis * ring_proj + upv * lerpf(0.008, 0.002, shallow)) # 0.0.5bd # olhos24: centro sobe, sem arco no queixo # loop9: centro sobe na funda, arco superior cobre a massa marrom, arco superior cobre a massa marrom
 	# 0.0.5: pads/cavidade seguem o contato fisico (abertura,
 	# succao na retirada, bochecha) ao redor da haste real.
 	if _lip_pads.size() == 2 and _oral_cavity != null:
