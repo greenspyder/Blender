@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""malha39 (base malha34/35/36): passa remendo do rosto p/ malha GLB + estreita mandibula/bochecha.
+"""malha40 (base malha34/35/36/39): passa remendo do rosto p/ malha GLB + estreita mandibula/bochecha.
 Uso: bake.py <A_estreitamento> <saida.glb>
 - olho/sobrancelha/nariz/blush desenhados (export posado) -> primitivas
   skinned no head.002 (joint DEF-spine.006), materiais rosto.* unlit
@@ -217,8 +217,8 @@ for row in range(rows):
         corner = smoothstep(0.70,1.0,au)
         x = u*fw*(1-0.04*t)
         tip = (0.5+0.5*math.sin(u*11+1.3))*(0.45+0.55*(0.5+0.5*math.sin(u*4-0.7)))
-        bottom = 1.682-0.010*au**3-0.013*corner**2-0.007*(1-au*au)-E('TIP',0.022)*tip**1.6
-        y = bottom+(E('FRINGE_H',0.165)-0.034*au*au)*t
+        bottom = 1.682-0.010*au**3-0.013*corner**2-0.007*(1-au*au)-E('TIP',0.014)*tip**1.6
+        y = bottom+(E('FRINGE_H',0.145)-0.034*au*au)*t
         clump = 0.5+0.5*math.sin(u*5.0+0.9+1.4*t)
         z = 0.184-0.038*au*au-0.034*corner*(1-t)-0.048*t*t+0.003*math.sin(t*math.pi)+E('FRINGE_Z',0.0045)*math.sin(u*math.pi*7+0.8)*(1-t)+E('CLUMP_Z',0.0)*(clump**2-0.35)*math.sin(t*math.pi)
         verts.append([x,y,z])
@@ -239,10 +239,10 @@ for sx in (-1.0,1.0):
     lv=[]; lc=[]; li=[]; lrows,lcols = 12,9
     for lrow in range(lrows):
         lt = lrow/(lrows-1)
-        cy = 1.765-E('LOCK_LEN',0.135)*lt
-        cx = sx*(E('LOCK_CX',0.124)*(1-A*0.6)-0.004*lt)
-        cz = ((E('LOCK_CZ',0.040)) if sx>0 else 0.060)-0.012*lt+0.008*math.sin(lt*math.pi)
-        halfw = E('LOCK_HALFW',0.046)*(1-0.42*lt*lt)*(1-0.55*smoothstep(0.68,1.0,lt)**2)
+        cy = 1.765-E('LOCK_LEN',0.16)*lt
+        cx = sx*(E('LOCK_CX',0.118)*(1-A*0.6)-0.004*lt)
+        cz = ((E('LOCK_CZ',0.055)) if sx>0 else 0.060)-0.012*lt+0.008*math.sin(lt*math.pi)
+        halfw = E('LOCK_HALFW',0.038)*(1-0.42*lt*lt)*(1-0.55*smoothstep(0.68,1.0,lt)**2)
         for lk in range(lcols):
             u = -1+2*lk/(lcols-1)
             lv.append([cx+0.010*(1-u*u), cy+0.008*u-0.014*lt**6*(0.5+0.5*math.sin(u*4.5+0.6)), cz+u*halfw])

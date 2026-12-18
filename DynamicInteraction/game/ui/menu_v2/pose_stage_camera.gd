@@ -25,8 +25,8 @@ func _frame_camera() -> void:
 				# medida nas 8 fases (t00..t95) contra o estado GAP1
 				# (margem 77–83 px). fov 34 da camada 2 cortava a cabeca
 				# (revertido); 42 com mira 0,74 mantém folga medida.
-				eye = GROSSA_CAMERA_EYE_LAND
-				look = GROSSA_CAMERA_LOOK_LAND
+				look = GROSSA_CAMERA_LOOK_LAND + Vector3(0.0, 0.03, 0.0) # malha40
+				eye = look + (GROSSA_CAMERA_EYE_LAND - look) * 1.12 # malha40: cabeca/peitos inteiros, patch fora
 				_camera.fov = 46.0 # loop32c paisagem peitos inteiros
 			else:
 				# Retrato (celular): a camera fixa de paisagem virava close
@@ -45,8 +45,8 @@ func _frame_camera() -> void:
 				# R13). Sonda fov 50 na mesma mira mediu o corte do cabelo
 				# (~23 px acima do quadro em 0,13->0,09) para dimensionar
 				# o valor unico; 0,095/0,09 deixavam o cabelo cortado.
-				look.y -= 0.095 # loop10 peitos no retrato sem patch
-				var pull := clampf(0.58 / maxf(aspect, 0.2), 1.0, 1.04)
+				look.y -= 0.06 # malha40: mira alta, patch fora
+				var pull := clampf(0.58 / maxf(aspect, 0.2), 1.0, 1.04) * 1.06 # malha40: cabeca/peitos inteiros, patch fora
 				eye = look + (GROSSA_CAMERA_EYE - look) * pull
 				_camera.fov = 38.0
 	elif _pose.has_method("camera_pos"):
