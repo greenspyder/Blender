@@ -3236,7 +3236,7 @@ func _update_patch_lineart() -> void:
 		_patch_lineart = Node3D.new(); _patch_lineart.name = "PatchLineartEntrada"; add_child(_patch_lineart)
 		var skin := Color(0.96, 0.79, 0.68) # labio externo: pele levemente rosada
 		var rose := Color(0.90, 0.58, 0.54) # labio interno
-		var deep := Color(0.66, 0.40, 0.40) # 0.0.5bq interior menos badge # 0.0.5bm interior escuro le aberto no meio
+		var deep := Color(0.58, 0.33, 0.35) # 0.0.5bu interior fundo menos badge # 0.0.5bq interior menos badge # 0.0.5bm interior escuro le aberto no meio
 		var line := Color(0.84, 0.66, 0.61) # 0.0.5bq lineart palida menos badge # lineart marrom-rosado da ref
 		# Interior recuado atras dos labios (profundidade da entrada).
 		_patch_interior = _patch_teardrop(0.0095, 0.027, deep) # 0.0.5bs interior abre igual ref # malha58 entrada gota estreita/alta, nao badge oval
@@ -3245,7 +3245,7 @@ func _update_patch_lineart() -> void:
 		_patch_lips = []
 		for sx in [-1.0, 1.0]:
 			# Labio externo em gota, relevo para tras (z negativo = fora).
-			var outer := _patch_mound(sx, 0.0115, 0.034, 0.0090, skin) # 0.0.5bs labios massa colada sulco # malha60 entrada estreita, menos badge
+			var outer := _patch_mound(sx, 0.0125, 0.034, 0.0110, skin) # 0.0.5bu labio massa # 0.0.5bs labios massa colada sulco # malha60 entrada estreita, menos badge
 			outer.position = Vector3(sx * 0.0015, 0, -0.001)
 			_patch_lineart.add_child(outer)
 			_patch_lips.append([outer, sx * 0.0015, sx])
@@ -3265,7 +3265,7 @@ func _update_patch_lineart() -> void:
 			_patch_lineart.add_child(arc)
 			_patch_lips.append([arc, 0.0, sx])
 		# Fenda central (lineart fina, alarga abrindo).
-		_patch_slit = _patch_teardrop(0.0022, 0.021, Color(0.45, 0.24, 0.26))
+		_patch_slit = _patch_teardrop(0.0022, 0.021, Color(0.40, 0.20, 0.22)) # 0.0.5bu fenda fundo
 		_patch_slit.position = Vector3(0, -0.002, -0.003)
 		_patch_lineart.add_child(_patch_slit)
 		# Anus do zero: anel pequeno separado acima da entrada,

@@ -807,7 +807,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		if ccyc > 0.5:
 			cheek_suction = sin(TAU * (ccyc - 0.5))
 	var cheek_phys := _phys_value("cheek", cheek_shallow)
-	var cheek_follow := lerpf(-0.024, -0.042, clampf(cheek_phys, 0.0, 1.0)) - 0.012 * cheek_suction # 0.0.5bd bochecha cobre mandibula # 0.0.5 bochecha segue o selo fisico
+	var cheek_follow := lerpf(-0.030, -0.050, clampf(cheek_phys, 0.0, 1.0)) - 0.012 * cheek_suction # 0.0.5bd bochecha cobre mandibula # 0.0.5 bochecha segue o selo fisico
 	var corona_env := 0.0
 	if mat_name == "skin.lips" and deep_gate > 0.0:
 		var env_r: Array = []
@@ -883,7 +883,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			if mat_name == "skin.face.003" and r < seal_r + 0.170 \
 					and along > -0.07 and along < 0.14 and r > 0.004 and rel.dot(upv) < -0.035: # 0.0.5bq campo abaixo da boca: fio vermelho nariz era crease do campo
 				var fall := 1.0 - smoothstep(0.015, 0.110, world.distance_to(lip_c)) # olhos23: queda pela distancia a boca, chega na silhueta
-				var bulge := 0.028 * lerpf(0.55, 1.0, clampf(cheek_phys, 0.0, 1.0)) # 0.0.5be massa deslocada na funda cobre mandibula # 0.0.5bd massa desce p/ mandibula # 0.0.5bc bochecha cheia cobre selo - 0.010 * cheek_suction # 0.0.5 massa da bochecha ao redor do selo
+				var bulge := 0.032 * lerpf(0.55, 1.0, clampf(cheek_phys, 0.0, 1.0)) - 0.010 * cheek_suction # 0.0.5bu termo succao restaurado (comentario inline anulava)
 				var lat: float = radial.dot(side)
 				# olhos31: mandibula/bochecha estreitam p/ o eixo, boca segue selada
 				var taper: float = 0.015 * fall * smoothstep(0.020, 0.120, absf(lat)) # malha38: taper suave, sem degrau na bochecha

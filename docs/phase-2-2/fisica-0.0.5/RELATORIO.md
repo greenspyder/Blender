@@ -1810,3 +1810,22 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
 - Residual honesto: boca flutuante/massa marrom/fio seguem
   (fonte limpa/DeepSeek), entrada badge zoom maximo, franja
   domo. Sem S25; 0.1/0.0.5 abertos.
+
+## 0.0.5bu — blow franja/blush/bochecha; opening menos badge
+
+- Lucas: continuar blow aqui fonte limpa fenda boca massa
+  marrom fio franja blush; vagina badge/maos fisica;
+  DeepSeek analise pronta aguardando ordem, nao enviado.
+- Variantes Godot real: A opening interior/fenda fundos +
+  labio massa quase igual sozinha; B bochecha bulge0.032
+  com termo de succao restaurado (comentario inline anulava
+  -0.010*cheek_suction) + follow -0.030/-0.050 quase igual;
+  C final franja DROP-0.034 FLAT0.082 + blush A0.14 X1.85
+  no bake — domo mais chato/baixa sem escalpo, olho visivel.
+  Defaults reproduzem GLB md5 09773ff7.
+- Medidas: blow funda 142,0 / rasa 63,5 mm, lateral 0,0/0,0,
+  dobra 6; ride 92,5/9,4.
+- Residual honesto: massa marrom sob mandibula e fio vermelho
+  nariz seguem (fenda/bolsa na pele da fonte / DeepSeek),
+  boca arco fino, entrada badge zoom maximo, maos palidas,
+  mancha coxa, franja domo menor. Sem S25; 0.1/0.0.5 abertos.
