@@ -1005,7 +1005,7 @@ func _make_unit_torus() -> ArrayMesh:
 		# da linha anulava pow/comissura: tubo uniforme lia oval rosa);
 		# massa cima/baixo, comissura fina seguindo a bochecha (contato)
 		# 0.0.5r comissura mais fina seguindo bochecha, massa cima/baixo (contato)
-		var tube := 0.048 + 0.130 * pow(absf(sa), 1.7) + 0.016 * maxf(-sa, 0.0) - 0.085 * pow(absf(ca), 3.0) # 0.0.5u labio cheio, comissura fina # 0.0.5t comissura mais fina # 0.0.5s comissura fina bochecha
+		var tube := 0.052 + 0.136 * pow(absf(sa), 1.7) + 0.016 * maxf(-sa, 0.0) - 0.090 * pow(absf(ca), 3.0) # 0.0.5w labio cheio comissura fina # 0.0.5u labio cheio, comissura fina # 0.0.5t comissura mais fina # 0.0.5s comissura fina bochecha
 		var center := Vector3(ca * 0.94, sa * (0.98 if sa > 0.0 else 0.90), -0.12 * pow(absf(sa), 2.0)) # 0.0.5r menos laco projetado # malha88 labios superior/inferior avancam sobre a haste (contato runtime)
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:

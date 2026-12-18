@@ -637,3 +637,26 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   oval moderado de perto; labio crescente rosa no perfil; titjob
   braco cruza seios; franja domo; mancha coxa opening. Sem prova
   no S25; 0.1/0.0.5 abertos.
+
+## 0.0.5w — oval do socket menor, perfil da bunda redondo
+- Lucas: desenho oval do olho ainda visivel, tirar oval socket
+  integrar rosto; bunda frente/tras perfeita preservar, ajustar so
+  lado/perfil.
+- Variantes Godot real: A socket fade (SOCK_FADE, 0.88/0.90) expos
+  buraco escuro frontal/perfil, rejeitada. B socket estreito
+  (SOCK 0.85/0.82, cor 0.94/0.74/0.64) oval menor, iris castanha
+  visivel. C/D campo buttock_flexion mais forte quase nao moveu:
+  modulo esta LIMPA-OFF no palco, nao e a rota. E teto idem.
+  F/G bojo posterior na fonte (BUTT_PROFILE 0.025/0.045, so z,
+  x intocado): perfil ass/ride mais redondo, frente base e tras
+  opening preservadas; G domo demais atras. H final B +
+  BUTT_PROFILE 0.035 default bake (md5 953283a0) + labio contato
+  tubo 0.052+0.136 comissura fina + titjob camera lateral
+  (-1.64/1.76/1.14) braco abre.
+- Medidas: funda 142,0/rasa 63,5 mm, lateral 0,0/0,0, dobra 6;
+  ride 92,5/9,4. PASS contact_physics, blow_grossa_xray,
+  internal_anatomy, male_body_toggle, pose_registry_contract.
+- Residual honesto: oval socket menor mas presente de perto, olho
+  desenho planar; perfil ride ainda achatado sob a massa dele;
+  labio crescente rosa; titjob braco cruza seios; franja domo;
+  mancha coxa opening. Sem prova S25; 0.1/0.0.5 abertos.
