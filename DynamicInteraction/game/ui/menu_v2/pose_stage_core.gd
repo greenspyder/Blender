@@ -1461,9 +1461,17 @@ func _shape_blow_face_eyes(mi: MeshInstance3D) -> void:
 			continue
 		var mat := src.surface_get_material(s)
 		var mnm := String(mat.resource_name) if mat != null else ""
-		# Olhos7: nenhuma carta ocular original concorre com a amendoa.
-		if mnm in ["eyes.002", "eye.white.002", "eyelashes.002", "skin.face.002"] or mnm.begins_with("glare."):
+		# A malha original tem globo/iris/cilios com 6-12 mm de profundidade.
+		# Reusar essa topologia; so as texturas auxiliares/glare saem.
+		if mnm in ["skin.face.002", "eyelashes.002"] or mnm.begins_with("glare."):
 			continue
+		if mnm in ["eyes.002", "eye.white.002"]:
+			var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			for vi in verts.size():
+				var v := verts[vi]
+				v.y = 1.6525 + (v.y - 1.6525) * 0.45
+				verts[vi] = v
+			arrays[Mesh.ARRAY_VERTEX] = verts
 		fixed.add_surface_from_arrays(src.surface_get_primitive_type(s), arrays, src.surface_get_blend_shape_arrays(s))
 		var ns := fixed.get_surface_count() - 1
 		fixed.surface_set_material(ns, src.surface_get_material(s))
@@ -3795,13 +3803,13 @@ func _update_front_outline() -> void:
 		var fbasis := Basis(hlat2, hup2, hfront2).orthonormalized()
 		for key in ["face_socket_%d", "face_eye_%d", "face_lid_shadow_%d", "face_limbal_%d", "face_iris_%d", "face_iris_light_%d", "face_pupil_%d", "face_glint_%d", "face_lash_%d", "face_low_%d"]:
 			var n := _front_outline[key % sx] as Node3D
-			n.visible = face_on and brow_b != Vector3.ZERO
+			n.visible = face_on and key in ["face_lash_%d", "face_low_%d"] and brow_b != Vector3.ZERO
 			n.global_transform = Transform3D(fbasis, eye_c + hfront2 * 0.046 + hup2 * 0.014)
 		var brow_fill := _front_outline["face_brow_fill_%d" % sx] as Node3D
-		brow_fill.visible = face_on and brow_b != Vector3.ZERO
+		brow_fill.visible = false
 		brow_fill.global_transform = Transform3D(fbasis, brow_b + hfront2 * 0.063 - hup2 * 0.020)
 		var brow_n := _front_outline["face_brow_%d" % sx] as Node3D
-		brow_n.visible = face_on and brow_b != Vector3.ZERO # malha afundada; arco fino desenhado
+		brow_n.visible = face_on and brow_b != Vector3.ZERO # traco fino; globo e iris na malha
 		brow_n.global_transform = Transform3D(fbasis, brow_b + hfront2 * 0.058 - hup2 * 0.002)
 		# olhos11: nariz no centro entre as sobrancelhas, descendo.
 		if _front_outline.has("face_nose"):
@@ -4899,7 +4907,7 @@ func _override_skin_hair_albedo() -> void:
 				# (RostoCilios) fica no lugar.
 				var dup_hide := mat.duplicate() as StandardMaterial3D
 				dup_hide.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-				dup_hide.albedo_color = Color(1.0, 1.0, 1.0, 0.0)
+				dup_hide.albedo_color = Color(1.0, 1.0, 1.0, 1.0)
 				dup_hide.roughness = 1.0
 				mi.set_surface_override_material(s, dup_hide)
 				continue
@@ -4939,13 +4947,15 @@ func _override_skin_hair_albedo() -> void:
 				# Branco/glare estouravam no palco e apagavam a iris
 				# castanha (ref 5e: olho semicerrado, iris visivel).
 				var dup_white := mat.duplicate() as StandardMaterial3D
-				dup_white.albedo_color = Color(0.96, 0.86, 0.82, 0.0) if nm == "eye.white.002" else Color(1.0, 0.98, 0.95, 0.85) # olhos6: esclera da malha fora (amendoa desenhada), brilho fica
-				if true:
-					dup_white.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+				dup_white.albedo_color = Color(0.96, 0.86, 0.82, 1.0) if nm == "eye.white.002" else Color(1.0, 0.98, 0.95, 0.85)
+				if nm == "eye.white.002":
+					dup_white.albedo_texture = null
+					dup_white.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
 				if nm.begins_with("glare."):
 					dup_white.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 				dup_white.roughness = 0.50
 				dup_white.metallic_specular = 0.20
+				dup_white.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 				mi.set_surface_override_material(s, dup_white)
 				continue
 			elif nm == "eyes.002" and _pose_id == "blow_grossa":
@@ -4958,6 +4968,7 @@ func _override_skin_hair_albedo() -> void:
 				dup_eye.albedo_color = Color(0.48, 0.27, 0.18) # olhos6: iris castanha legivel, nao mancha preta
 				dup_eye.roughness = 0.38
 				dup_eye.metallic_specular = 0.35
+				dup_eye.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 				mi.set_surface_override_material(s, dup_eye)
 				continue
 			if scale == Vector3.ZERO:
