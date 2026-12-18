@@ -1546,3 +1546,38 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
 - Residual honesto: boca flutuante/desgrudada segue
   esperando Claude, massa marrom sob mandibula, franja
   domo, rosto chato. Sem S25; 0.1/0.0.5 abertos.
+
+## 0.0.5bl — prova de cabeca portada; franja chata; braco fisico
+
+- Lucas: prova generica de cabeca (boca grudada labios pele
+  mandibula bochecha, olhos assentados) portar manualmente;
+  fonte limpa depois; Venice/DeepSeek/MCP a partir dela com
+  prompt mostrado antes de enviar (nao enviado nesta rodada).
+- Tecnica da prova: labios parte da pele (fenda + bolsa oral),
+  superior no cranio, inferior na mandibula, cantos 50/50,
+  bochecha segue pela banda de peso ate a dobradica, corretivo
+  de abertura, interior com cartao escuro; olho recuado atras
+  da superficie, palpebra casca esferica sem bege. Numeros da
+  prova: separacao labial 0/0,067/0,133, bochecha 0,84x,
+  protrusao olho negativa, bege 0.
+- Porte aqui: fitas labiais chatas ancoradas viraram ovos
+  rosa no nariz/queixo e o cartao escuro nao leu (variante C
+  rejeitada, cuidado com o feio). Entrou selo colado no plano
+  labial (lerp lip_c 0,70/0,76, cam 0,010) dirigido pelo
+  contato fisico; boca grudada de verdade pede fenda/bolsa na
+  fonte limpa do rosto (plano pos-prova).
+- Franja domo mais baixa/chata DROP-0,031 H0,043 FLAT0,076
+  LAYER_HM3,6 sem buraco de escalpo, olho visivel; variante A
+  forte expos crescente palido de escalpo, rejeitada.
+- Fisica outras poses: canal arm_jiggle subamortecido pela
+  velocidade do corpo, aplicado DEF-upper_arm volume conserva;
+  teste novo PASS.
+- Medidas blow funda 142,0/rasa 63,5 mm lateral 0,0 dobra 6;
+  ride 92,5/9,4. Defaults do bake reproduzem GLB md5 c1c93063.
+  PASS contact_physics, blow_grossa_xray FAILURES 0,
+  internal_anatomy, male_body_toggle, pose_registry_contract.
+  Folha scratch fisica005bl folha_005bl.jpg + zoom.
+- Residual honesto: boca ainda flutuante/desgrudada no perfil
+  (fenda/bolsa na fonte limpa e a rota), massa marrom sob
+  mandibula, franja domo menor, rosto chato. Sem S25;
+  0.1/0.0.5 abertos.
