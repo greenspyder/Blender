@@ -1369,3 +1369,31 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   proxima frente estender cavidade ao material do pescoco
   ou selo com massa cheia visivel de lado. Bico inferior
   titjob segue; franja domo. Sem S25; 0.1/0.0.5 abertos.
+
+## 0.0.5bf — HyperDeep cavidade pescoco sondada, selo cheio de lado, bunda LOWARC
+
+- Cavidade estendida ao material do pescoco (skin.001 como
+  face.003): A alcance mandibula quase igual no zoom;
+  B alcance ponta funda (distancia 0,260, along 0,17) —
+  ombros/peito serrilhados no blow, massa marrom igual,
+  rejeitada, cuidado com o feio; C bochecha descendo mais
+  (bulge 0,046, upv 1,05, fall 0,240) — shards pretos
+  franja/orelha, rejeitada. Rota cavidade->pescoco nao
+  cobre a massa: ela e a peca na juncao mandibula/pescoco,
+  fora do campo sem deformar ombro/peito. Revertido.
+- Selo cheio de lado: tubo 0,012+0,052, massa inferior
+  +0,058, comissura fina, contato runtime seguindo
+  haste/bochecha; boca abre pelo contato medido.
+- Bunda lado: LOWARC 0,112->0,126 so-z, X travado,
+  opening diff 0, frente/tras preservadas; arco inferior
+  titjob/ride mais cheio. Olho Claude semicerrado mantido.
+- Medidas blow funda 142,0/rasa 63,5 mm lateral 0,0/0,0
+  dobra 6; ride 92,5/9,4. Diff final x base >10: funda 622
+  rasa 487 base 84 opening 0 titjob 151 ride 728.
+  PASS contact_physics, blow_grossa_xray, internal_anatomy,
+  male_body_toggle, pose_registry_contract.
+  Folha scratch fisica005bf folha_005bf.jpg + zoom.
+- Residual honesto: massa marrom sob a mandibula segue
+  (juncao, cavidade no pescoco deformou ombro/peito);
+  selo ainda fio palido no perfil; bico inferior titjob
+  segue; franja domo. Sem S25; 0.1/0.0.5 abertos.
