@@ -1098,3 +1098,28 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   perto; perfil ride/titjob bico baixo da flexao; labio crescente
   rosa; titjob braco cruza seios; franja domo; mancha coxa
   opening. Sem S25; 0.1/0.0.5 abertos.
+
+## 0.0.5as — corretivo flexao sandbox, olho pacote, labio
+- Lucas: prova generica do Claude (soft_mass_profile_proof)
+  portada manualmente + olho dele adaptado castanho pacote
+  completo na Hibana. Tecnica: corretivo de flexao com delta
+  so em profundidade, X travado (frente/tras preservadas por
+  construcao); escala do osso DEF-ass de flexao (alargava X)
+  sai, fica so jiggle fisico. Variantes Godot real: A
+  BUTT_PROFILE 0.034->0.048 (so z) + bjig flexao 1.0 — perfil
+  titjob mais redondo, frente preservada; B A + olho pacote
+  (SOCK0.74/0.46 WRAP0.070 EYE_WRAP0.024 LASH_X0.16) asa
+  rosada menor, iris castanha visivel frontal/perfil. C final
+  = B + labio contato tubo 0.001+0.036 comissura fina
+  (runtime). Defaults bake = final, md5 846c9451 reproduz GLB.
+- Medidas: funda 142,0/rasa 63,5 mm, lateral 0,0/0,0, dobra 6;
+  ride 92,5/9,4 (base t0 fase diferente). Diff final x base
+  >10: funda 2137, rasa 1855, base 1009, titjob 6182, ride
+  fase, opening 6457 (fase/bojo z). PASS contact_physics,
+  blow_grossa_xray (FAILURES 0), internal_anatomy,
+  male_body_toggle, pose_registry_contract.
+- Residual honesto: olho blow ainda estranho no perfil (asa
+  rosada menor, nao fora), socket sombra de perto; perfil
+  ride/titjob bico baixo da flexao menor; labio crescente rosa;
+  titjob braco cruza seios; franja domo; mancha coxa opening.
+  Sem S25; 0.1/0.0.5 abertos.
