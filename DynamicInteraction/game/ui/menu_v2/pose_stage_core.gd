@@ -1532,7 +1532,7 @@ func _load_male() -> void:
 		for spine_bone in ["DEF-spine.001", "DEF-spine.002", "DEF-spine.003"]:
 			var sbi := _male_skeleton.find_bone(spine_bone)
 			if sbi >= 0:
-				_spin_bone(sbi, Vector3.RIGHT, 0.26)
+				_spin_bone(sbi, Vector3.RIGHT, 0.30)
 	_seat_male_limbs()
 	_hide_male_clothes()
 	_override_male_albedo()
@@ -1602,8 +1602,8 @@ func _seat_male_limbs() -> void:
 		# (+-0,27, 1,22, 0,22) malha63: maos baixas ao lado sem
 		# aperto (largas na altura do seio cruzavam o braco sobre
 		# ela); offset do controle sobe ao contato no aperto cheio.
-		_ik_hand("L", Vector3(-0.27, 1.22, 0.22))
-		_ik_hand("R", Vector3(0.27, 1.22, 0.22))
+		_ik_hand("L", Vector3(-0.33, 1.04, 0.30))
+		_ik_hand("R", Vector3(0.33, 1.04, 0.30))
 		# malha64: joelho dobrado (canela -0,35) — perna reta longa
 		# cruzava ela; pe no apoio, pelve/peca intactos.
 		for side in ["L", "R"]:
