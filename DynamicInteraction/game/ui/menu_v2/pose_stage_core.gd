@@ -3614,6 +3614,11 @@ func _apply_player_controls() -> void:
 			var jig := 1.0 + 0.035 * _phys_value("breast_jiggle", 0.0) # 0.0.5h balanco fisico, volume conserva
 			_skeleton.set_bone_pose_scale(br_idx,
 				(bfr["scale"] as Vector3) * _controles.breast_scale(side, _phys_value("breast_" + side, float(_controles.breast[side]["value"]))) * Vector3((1.0 + (1.0 - dent) * 0.5) / sqrt(jig), dent * jig, (1.0 + (1.0 - dent) * 0.5) / sqrt(jig)))
+		var thigh_idx := _skeleton.find_bone("DEF-thigh" + sfx)
+		if thigh_idx >= 0:
+			var tfr := _frame_bone("DEF-thigh" + sfx, offsets)
+			var tjig := 1.0 + 0.018 * _phys_value("thigh_jiggle", 0.0) # 0.0.5l massa da coxa fisica, comprimento/apoio intactos
+			_skeleton.set_bone_pose_scale(thigh_idx, (tfr["scale"] as Vector3) * Vector3(tjig, 1.0, 1.0 / tjig))
 		if _male_skeleton != null and _pose_id == "titjob":
 			_apply_male_hand_contact("breast", side)
 		elif _male_skeleton != null and _controles.opening_manual \

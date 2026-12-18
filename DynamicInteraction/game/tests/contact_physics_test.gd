@@ -38,6 +38,10 @@ func _initialize() -> void:
 		"pose_id": "titjob", "canal": "", "shaft_r_m": 0.045})
 	check(float(tit["breast_l"]) < 0.4 and float(tit["breast_r"]) < 0.4,
 		"titjob sem aperto inicial forcado")
+	var moving := CP.targets_from_contact({"body_speed_mps": 0.30})
+	var still := CP.targets_from_contact({"body_speed_mps": 0.0})
+	check(float(moving["thigh_jiggle"]) > 0.4 and float(still["thigh_jiggle"]) == 0.0,
+		"coxa jiggle responde a velocidade do corpo")
 	# Dinamica: nasce no alvo, persegue mudanca com atraso fisico,
 	# estabiliza sem explodir e respeita limites.
 	var phys = CP.new()

@@ -340,3 +340,37 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   tom de pele no frontal; titjob tronco/perna dele ainda no
   centro a direita; franja domo; mancha coxa opening; sistemas
   seguem fila.
+
+## 0.0.5l — caco do olho, labio perfil, titjob centro, coxa fisica
+
+- Fisica x pose: labio/coxa sao contato/motor runtime; olho e
+  forma da fonte; titjob e encenacao (alvo). Pesquisa: olho
+  anime pede cilio superior curvo/grosso afinando, inferior
+  fino/quebrado e iris sob a palpebra, sem caixa fechada
+  (gootaku.com/blog/how-to-draw-anime-eyes); tecido macio
+  conserva volume ao redor do contato
+  (arxiv.org/pdf/2109.01170); encenacao de dois corpos pede
+  zonas/silhuetas distintas e limite de oclusao
+  (bouncingballacademy.net/resources/staging.html).
+  Variantes Godot real: A labio perfil tubo
+  0,082+0,235*|sa|^1,7, centro 0,98/0,90, avanco -0,27,
+  secao axial 1,12, borda interna mais palida — menos bolha,
+  ganho modesto, selo aberto mantido; B olho fonte
+  EYE 0,58/0,82, EYE_IN 0,020, LASH_Y 0,20, SOCK 0,72/0,92
+  (Lucas: grande demais) — menor, visivel semicerrado, caco
+  externo reduzido mas residual; C socket maior/palido
+  (0,88/1,08, cor 0,96/0,78/0,66) expos oval palido no
+  frontal e nao matou o caco — rejeitada; D titjob camera
+  lateral (-1,45/1,78/1,62, mira -0,08/1,08/-0,20) — canela
+  dele sai p/ a borda, centro/seio/peca leem melhor, sem
+  aperto inicial; E canal thigh_jiggle subamortecido
+  (k55/c5, alvo pela velocidade do corpo) aplicado na coxa
+  com volume conservado e comprimento/apoio intactos.
+  Defaults do bake reproduzem o GLB por md5 fa2f7ccf.
+- Medidas: funda 142,0 / rasa 63,5 mm, lateral 0,0/0,0, dobra
+  6 graus; ride 92,5/9,4.
+- Residual honesto: labio ainda oval/crescente rosa no perfil
+  com fio de saliva; olho desenho planar, caco preto no canto
+  externo e socket oval em tom de pele no frontal; titjob
+  tronco/cadeira dele ainda fecham a direita; franja domo;
+  mancha coxa opening; sistemas seguem fila.
