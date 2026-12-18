@@ -314,7 +314,7 @@ if E('CLAUDE_EYE',1):
         band=1-_ss(0.0012,0.0042,up-t)
         c=np.tile(np.array([0.96,0.82,0.80]),(len(pos),1))  # esclera rosada ref
         c=c*(1-0.25*band[:,None])+np.array([0.80,0.62,0.60])*0.25*band[:,None]
-        t0=0.0015; dd=np.column_stack([s/0.0105,(t-t0)/0.0120]); r=np.linalg.norm(dd,axis=1)
+        t0=E('CEYE_IRIS_T0',0.0035); dd=np.column_stack([s/E('CEYE_IRIS_RX',0.0105),(t-t0)/E('CEYE_IRIS_RY',0.0100)]); r=np.linalg.norm(dd,axis=1)
         iris=r<1.0; v=(t-(t0-0.0100))/0.0200
         ic=np.array([0.62,0.38,0.22])*(1-_ss(0.2,0.95,v)[:,None])+np.array([0.30,0.16,0.09])*_ss(0.2,0.95,v)[:,None]
         ic=ic*(1-_ss(0.84,0.92,r)[:,None])+np.array([0.16,0.08,0.05])*_ss(0.84,0.92,r)[:,None]
@@ -323,6 +323,8 @@ if E('CLAUDE_EYE',1):
         h1=np.linalg.norm(np.column_stack([s+0.30*0.0085,t-(t0+0.42*0.0100)]),axis=1)/(0.26*0.0085)
         h2=np.linalg.norm(np.column_stack([s-0.32*0.0085,t-(t0-0.48*0.0100)]),axis=1)/(0.11*0.0085)
         c[h1<1]=[1,1,1]; c[h2<1]=[0.98,0.94,0.92]
+        low=_ss(E('CEYE_LOWER_FADE',0.000),E('CEYE_LOWER_CLIP',0.000)-0.004,t)  # polo inferior: iris nao vaza lagrima preta
+        c=c*(1-low[:,None])+np.array([0.96,0.82,0.80])*low[:,None]
         return np.column_stack([c,np.ones(len(pos))])
     def _wall_cols(pos,col):
         side=np.sign(pos[:,0]); s=side*pos[:,0]-0.029; t=pos[:,1]+0.012+0.00552
@@ -345,6 +347,7 @@ if E('CLAUDE_EYE',1):
         if _name=='lash':  # cilio dele fino, sem asa preta grossa no perfil
             _x=_side*E('CEYE_X',0.052)+(_x-_side*E('CEYE_X',0.052))*E('CEYE_LASH_SX',0.12)
             _y=E('CEYE_Y',1.660)+(_y-E('CEYE_Y',1.660))*E('CEYE_LASH_SY',0.08)
+        if _name=='eye': _y=np.maximum(_y,E('CEYE_Y',1.660)+E('CEYE_Y_FLOOR',-0.0035))  # polo inferior nao vaza lagrima
         _verts=np.column_stack([_x,_y,_z])
         _c=_cols(_pos,_d[_name+'_col']) if _name=='socket' else _cols(_pos)
         _mat=material('rosto.olho.claude.'+_name,{'socket':[E('CEYE_SOCK_R',1.0),E('CEYE_SOCK_G',1.0),E('CEYE_SOCK_B',1.0),1],'lash':[0.30,0.18,0.16,1],'brow':[1,1,1,1]}.get(_name,[1,1,1,1]))

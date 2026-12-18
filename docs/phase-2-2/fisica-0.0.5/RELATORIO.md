@@ -1781,3 +1781,32 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   maos palidas, mancha coxa; boca arco fino, massa marrom
   e fio vermelho do nariz seguem, franja domo. Sem S25;
   0.1/0.0.5 abertos.
+
+## 0.0.5bt — lagrima olho polo inferior; analise DeepSeek blow
+
+- Lucas: ajustar lagrima preta olho polo inferior na fonte;
+  DeepSeek blow mais bonito/detalhado — analisar estado atual
+  contra refs blow_novas antes do prompt, preparar analise
+  detalhada, nao enviar ainda. Vagina fisica (0.0.5bs) mantida.
+- Sondas: lagrima persiste sem cilio (socket sem cilio), sem
+  outline, e com fade da iris sozinho — geometria/cor do polo
+  inferior da primitiva do olho do sandbox.
+- Fonte (bake): iris sobe CEYE_IRIS_T0 0,0015->0,0035,
+  CEYE_IRIS_RY 0,0120->0,0100, fade polo inferior p/ esclera
+  rosada (LOWER_FADE/CLIP 0,000) e chao geometrico
+  CEYE_Y_FLOOR -0,0035. Variantes: A iris/fade quase igual,
+  E chao encurta, F final lagrima some (ponta minima sob a
+  iris), olho castanho semicerrado visivel sem bege/oval.
+  Defaults reproduzem GLB md5 0b74eb09.
+- Analise DeepSeek preparada, nao enviada:
+  workspace/proactivity/analise-deepseek-blow-2026-12-18.md
+  (ref d9988248/5edcd3fc x jogo: boca desgrudada, massa
+  marrom/clipping, fio vermelho nariz, rosto chato, franja
+  domo, blush localizado; fisica ja aplicada e medidas).
+- Medidas: blow funda 142,0 / rasa 63,5 mm, lateral 0,0/0,0,
+  dobra 6; ride 92,5/9,4. PASS contact_physics FAILURES 0,
+  blow_grossa_xray FAILURES 0, internal_anatomy,
+  male_body_toggle, pose_registry_contract.
+- Residual honesto: boca flutuante/massa marrom/fio seguem
+  (fonte limpa/DeepSeek), entrada badge zoom maximo, franja
+  domo. Sem S25; 0.1/0.0.5 abertos.
