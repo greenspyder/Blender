@@ -2182,3 +2182,40 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   massa labial cima/baixo separada (fenda/bolsa na pele da
   fonte), entrada badge zoom maximo, maos palidas, mancha
   coxa segue, franja domo menor. Sem S25; 0.1/0.0.5 abertos.
+
+## 0.0.5ci — titjob/ride/amazon sem duplicar DeepSeek, peitos jiggle
+
+- Lucas: DeepSeek rodando no blow/opening, nao duplicar;
+  melhorar outras frentes (titjob/ride/amazon, fisica,
+  variantes/folha/zoom) e peitos igual ref no blow por
+  leitura/camera/luz/jiggle, forma H16 estacionada.
+- Variantes Godot real: A ride braco dele 1,26->0,92,
+  amazon curl relaxado 1,55/1,75/1,45, titjob retrato
+  pull 0,76->0,84, blow pull 1,10, breast_jiggle aplicado
+  0,035->0,050, novo canal foot_jiggle (mola 240 Hz,
+  velocidade do corpo, DEF-foot volume conservado).
+  Leitura A: titjob/ride ganham pouco; amazon mao ficou
+  esqueletica (rejeitada); blow recuado expoe patch no
+  rodape (rejeitado, tambem evita conflito DeepSeek).
+  B final: ride braco 0,85 (mao na cadeira legivel, massa
+  menor), amazon curl 2,05/2,20/1,95 (dedos menos
+  espalmados, garra residual), titjob pull 0,88 (par e
+  mao dela inteiros, peitos sem dominar), blow camera
+  intacta e peitos so jiggle fisico mais presente.
+  Um comentario inline anulou o else do ternario do braco
+  na primeira A (parse error pego no render, corrigido
+  pra linha propria antes de valer).
+- Medidas: blow funda 149,9 / rasa 67,2 mm, lateral
+  0,0/0,0, dobra 10,4/4,6; ride 92,4-92,5/9,4, t25
+  115,0/7,4 no limite; amazon 68,6/99,4. Diff final x
+  base >10: titjob 317.081, ride 32.040, amazon 14.623,
+  blow 109 px. PASS contact_physics FAILURES 0 (teste
+  novo foot_jiggle), blow_grossa_xray FAILURES 0,
+  internal_anatomy, male_body_toggle,
+  pose_registry_contract.
+- Residual honesto: titjob perfil prateleira/bico da
+  nadega e peca pouco legivel; ride ele massa reclinada
+  sem rosto/braco legivel e rosto dela quebrado pelo
+  cabelo; amazon garra/apontando e ele fundido seguem;
+  blow peitos forma H16 intacta, leitura segue com
+  DeepSeek. Sem S25; 0.1/0.0.5 abertos.

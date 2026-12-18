@@ -73,6 +73,8 @@ func _initialize() -> void:
 		"mao jiggle responde a velocidade do corpo")
 	check(float(moving["trunk_jiggle"]) > 0.4 and float(still["trunk_jiggle"]) == 0.0,
 		"tronco jiggle responde a velocidade do corpo")
+	check(float(moving["foot_jiggle"]) > 0.4 and float(still["foot_jiggle"]) == 0.0,
+		"pe jiggle responde a velocidade do corpo")
 	var garg_funda := CP.targets_from_contact({"canal": "garganta", "depth_m": 0.145, "shaft_r_m": 0.055})
 	var garg_rasa := CP.targets_from_contact({"canal": "garganta", "depth_m": 0.030, "shaft_r_m": 0.055})
 	check(float(garg_funda["throat_widen"]) > 0.9 and float(garg_rasa["throat_widen"]) < 0.5,
