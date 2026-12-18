@@ -1532,13 +1532,13 @@ func _load_male() -> void:
 		for spine_bone in ["DEF-spine.001", "DEF-spine.002", "DEF-spine.003"]:
 			var sbi := _male_skeleton.find_bone(spine_bone)
 			if sbi >= 0:
-				_spin_bone(sbi, Vector3.RIGHT, 0.50)
-				# malha71: reclina 0,50x3 + lean -0,30x3 + yaw -0,19x3 (malha66/67/69/70: 0,44/-0,26)
+				_spin_bone(sbi, Vector3.RIGHT, 0.56)
+				# malha72: reclina 0,56x3 + lean -0,34x3 + yaw -0,19x3 (malha71: 0,50/-0,30)
 				# abre a janela central (olho/choker/seio dela aparecem);
 				# yaw +0,16 fechava e -0,22 apontava o ombro — rejeitados.
-				_spin_bone(sbi, Vector3.BACK, -0.30)
+				_spin_bone(sbi, Vector3.BACK, -0.34)
 				_spin_bone(sbi, Vector3.UP, -0.19)
-		# malha71: tronco/ombro dele finos 0,70, coxa 0,78 so na titjob (escala
+		# malha72: tronco/ombro dele finos 0,62, coxa 0,74 so na titjob (escala
 		# perpendicular, comprimento/pelve/peca intactos) — a massa
 		# diagonal dele fechava o centro (peca/rosto dela).
 		for thin_bone in ["DEF-spine.001", "DEF-spine.002", "DEF-spine.003",
@@ -1547,7 +1547,7 @@ func _load_male() -> void:
 			var tbi := _male_skeleton.find_bone(thin_bone)
 			if tbi >= 0:
 				var ts := _male_skeleton.get_bone_pose_scale(tbi)
-				var thin := 0.70 if thin_bone.contains("spine") or thin_bone.contains("shoulder") else 0.78
+				var thin := 0.62 if thin_bone.contains("spine") or thin_bone.contains("shoulder") else 0.74
 				_male_skeleton.set_bone_pose_scale(tbi, Vector3(ts.x * thin, ts.y, ts.z * thin))
 	_seat_male_limbs()
 	_hide_male_clothes()
@@ -4376,9 +4376,9 @@ func _collect_clothes_meshes() -> void:
 func _apply_appearance_fixes() -> void:
 	_override_skin_hair_albedo()
 	_hide_shoes()
-	# malha66/70: amazon maos dela apontando — curl mais forte so nela
+	# malha66/70/72: amazon maos dela apontando — curl mais forte so nela (72: 1,15/1,30/1,00)
 	# nesta pose (indicador da pose base segue residual).
-	_curl_fingers(_skeleton, {"01": 0.90, "02": 1.05, "03": 0.80} if _pose_id == "amazon" else FINGER_CURL)
+	_curl_fingers(_skeleton, {"01": 1.15, "02": 1.30, "03": 1.00} if _pose_id == "amazon" else FINGER_CURL)
 
 
 ## Guarda-roupa V30 (D-N7): o vestido branco comprido sai — no V30 nao ha
