@@ -56,7 +56,7 @@ func _frame_camera() -> void:
 				look.x += 0.05 # 0.0.5f boca sai da borda esquerda # 0.0.5 boca dentro do quadro (ref d9988248 3/4)
 				var pull := clampf(0.58 / maxf(aspect, 0.2), 1.0, 1.04) * 1.00 # 0.0.5f fecha no rosto/boca # 0.0.5 recuo: rosto/boca legiveis
 				eye = look + (GROSSA_CAMERA_EYE - look) * pull
-				eye.x -= 0.20 # 0.0.5 orbita p/ 3/4 frontal, olho/boca leem
+				eye.x -= 0.34 # 0.0.5bc HyperDeep visual orbita frontal-lateral, selo na frente da haste # 0.0.5 orbita p/ 3/4 frontal, olho/boca leem
 				_camera.fov = 39.0 # 0.0.5f
 	elif _pose.has_method("camera_pos"):
 		# Cum: camera_pos/hips_pos estão em mundo do Blender (Z é a

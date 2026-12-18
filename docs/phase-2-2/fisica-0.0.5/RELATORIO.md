@@ -1270,3 +1270,33 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
 - Residual honesto: boca ainda oclusa pela haste no perfil,
   massa marrom sob a mandibula na funda, bico inferior titjob
   segue, franja domo. Sem S25; 0.1/0.0.5 abertos.
+
+## 0.0.5bc — HyperDeep fisica+visual blow, bunda lado, olho refeito
+- Lucas: HyperDeep na questao fisica e visual do blow; refazer
+  nadegas/olhos autorizado se ajudar, frente/tras perfeitas.
+- Sonda sem LipRing identica a base: selo estava dentro da secao
+  da haste, invisivel no perfil. Selo cheio palido visivel:
+  anel clamp 0.040-0.054 (fora da secao), centro p/ camera
+  0.016, tilt 0.30, tubo 0.006+0.042 massa baixo/comissura
+  fina; bochecha bulge 0.027 cap 0.048 pelo canal cheek;
+  lingua menor sem oval rosa solto; saliva fio legivel sem
+  icicle. Camera retrato orbita frontal-lateral eye.x -0.34
+  (HyperDeep visual: selo/boca na frente da haste).
+- Variantes Godot real: A selo lingua/saliva aparecem, massa
+  marrom igual; B pin da bochecha na parede do tubo virou aba
+  pontuda — rejeitada, cuidado com o feio; C camera ganho
+  modesto; D final C + bunda/olho.
+- Bunda lado: LOWARC 0.072->0.085 so-z, X travado, opening
+  diff 0, frente/tras preservadas; titjob arco inferior mais
+  cheio. Olho Claude refeito CEYE SX1.08 SY0.58 semicerrado
+  sem arregalar; defaults bake reproduzem GLB md5 8290c65c.
+- Medidas blow funda 142,0/rasa 63,5mm lateral 0,0 dobra 6;
+  ride 92,5/9,4. Diff final x base >10: funda/rasa camera
+  move o quadro, base 425 opening 0 titjob 216 ride 4427.
+  PASS contact_physics, blow_grossa_xray, internal_anatomy,
+  male_body_toggle, pose_registry_contract. Folha scratch
+  fisica005bc folha_005bc.jpg + zoom_cmpC.jpg.
+- Residual honesto: massa marrom da haste sob a mandibula na
+  funda segue (haste oclui mandibula no perfil), selo ainda
+  fio palido, bico inferior titjob segue, franja domo.
+  Sem S25; 0.1/0.0.5 abertos.
