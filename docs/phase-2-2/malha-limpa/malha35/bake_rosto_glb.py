@@ -1,0 +1,256 @@
+#!/usr/bin/env python3
+"""malha35 (sobre malha34): socket opaco cor da pele cobre a cunha
+preta sob o olho, blush mais suave, cabelo tras preto na fonte.
+malha34: passa remendo do rosto p/ malha GLB + estreita mandibula/bochecha.
+Uso: bake.py <A_estreitamento> <saida.glb>
+- olho/sobrancelha/nariz/blush desenhados (export posado) -> primitivas
+  skinned no head.002 (joint DEF-spine.006), materiais rosto.* unlit
+- franja/mechas (formulas do runtime) -> primitivas no hair.front.004;
+  fonte hair_front colapsada no GLB (era colapso runtime)
+- cartas oculares da malha removidas do GLB (era remocao runtime)
+- cabelo preto no material GLB (era override runtime so no blow)
+- estreitamento x por faixa de altura: cabeca/cabelo tras/remendos
+Fica runtime (contato): LipRing, lingua, saliva, SuckMark, garganta/canal.
+"""
+import json, struct, sys, math, os
+E=lambda k,d: float(os.environ.get(k,d))
+import numpy as np
+
+WT = "/home/hatch/workspace/scratch/olhos16-2026-12-17/wt"
+SRC = "/home/hatch/workspace/scratch/malha34-2026-12-17/hibana.base.glb"
+PATCH = "/home/hatch/workspace/scratch/malha34-2026-12-17/base_92ee802e/patch_posed.json"
+A = float(sys.argv[1]); OUT = sys.argv[2]
+
+d = open(SRC, 'rb').read()
+ln = struct.unpack('<I', d[12:16])[0]
+g = json.loads(d[20:20+ln])
+off = 20 + ln
+bln = struct.unpack('<I', d[off:off+4])[0]
+buf = bytearray(d[off+8:off+8+bln])
+
+def acc(i):
+    a = g['accessors'][i]; bv = g['bufferViews'][a['bufferView']]
+    ct = {5126:'f4',5123:'u2',5125:'u4',5121:'u1'}[a['componentType']]
+    n = {'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4,'MAT4':16}[a['type']]
+    return np.frombuffer(bytes(buf), dtype=ct, count=a['count']*n,
+        offset=bv.get('byteOffset',0)+a.get('byteOffset',0)).reshape(-1,n).copy()
+
+def add_view(raw):
+    while len(buf) % 4: buf.append(0)
+    g['bufferViews'].append(dict(buffer=0, byteOffset=len(buf), byteLength=len(raw)))
+    buf.extend(raw)
+    return len(g['bufferViews'])-1
+
+def add_acc(values, kind, comp):
+    values = np.ascontiguousarray(values)
+    a = dict(bufferView=add_view(values.tobytes()), componentType=comp,
+             count=len(values), type=kind)
+    if kind == 'VEC3':
+        a.update(min=values.min(0).tolist(), max=values.max(0).tolist())
+    g['accessors'].append(a)
+    return len(g['accessors'])-1
+
+def write_acc(i, values):
+    a = g['accessors'][i]; bv = g['bufferViews'][a['bufferView']]
+    raw = np.ascontiguousarray(values).tobytes()
+    assert len(raw) == bv['byteLength'], (len(raw), bv['byteLength'])
+    buf[bv.get('byteOffset',0):bv.get('byteOffset',0)+len(raw)] = raw
+    if a['type'] == 'VEC3':
+        a['min'] = values.min(0).tolist(); a['max'] = values.max(0).tolist()
+
+# --- estreitamento por faixa de altura (silhueta = malha) ---
+CTRL = [(1.45,1.0),(1.52,1-A),(1.58,1-A),(1.63,1-A*0.85),(1.68,1-A*0.55),
+        (1.74,1-A*0.40),(1.80,1-A*0.30),(1.90,1-A*0.30)]
+def xscale(y):
+    y = np.asarray(y, dtype=float)
+    xs = np.array([c[0] for c in CTRL]); fs = np.array([c[1] for c in CTRL])
+    return np.interp(y, xs, fs)
+
+def narrow(pos, nrm=None, strength=1.0):
+    pos = pos.copy()
+    f = 1.0 - (1.0 - xscale(pos[:,1])) * strength
+    pos[:,0] *= f
+    if nrm is not None:
+        nrm = nrm.copy(); nrm[:,0] /= np.maximum(f, 0.5)
+        nrm /= np.maximum(1e-9, np.linalg.norm(nrm, axis=1, keepdims=True))
+        return pos, nrm
+    return pos
+
+HEAD = 7; HAIRF = 5; HAIRB = 9
+for mi, strength in [(HEAD,1.0),(HAIRB,0.75)]:
+    for p in g['meshes'][mi]['primitives']:
+        pos = acc(p['attributes']['POSITION'])
+        if pos[:,1].max() < 1.40: continue
+        nrm = acc(p['attributes']['NORMAL'])
+        pos2, nrm2 = narrow(pos, nrm, strength)
+        write_acc(p['attributes']['POSITION'], pos2.astype('f4'))
+        write_acc(p['attributes']['NORMAL'], nrm2.astype('f4'))
+
+# --- cabelo preto na fonte (material GLB) ---
+for m in g['materials']:
+    if m.get('name') == 'hair.sam.007':
+        m['pbrMetallicRoughness']['baseColorFactor'] = [0.008,0.007,0.012,1.0]
+        m['pbrMetallicRoughness']['roughnessFactor'] = 0.86
+    if m.get('name') == 'hair.sam.009':
+        m['pbrMetallicRoughness']['baseColorFactor'] = [0.008,0.008*0.8,0.008*1.5,1.0]
+        m['pbrMetallicRoughness']['roughnessFactor'] = 0.88
+    if m.get('name') == 'skin.lips':  # labio forma/cor na malha
+        m['pbrMetallicRoughness']['baseColorFactor'] = [0.80,0.52,0.50,1.0]
+
+# --- remove cartas oculares (era _shape_blow_face_eyes runtime) ---
+DROP = {'eyes.002','eye.white.002','eyelashes.002','skin.face.002'}
+g['meshes'][HEAD]['primitives'] = [
+    p for p in g['meshes'][HEAD]['primitives']
+    if g['materials'][p['material']].get('name') not in DROP
+    and not g['materials'][p['material']].get('name','').startswith('glare.')]
+
+# --- colapsa fonte hair_front no GLB (era colapso runtime olhos10) ---
+for p in g['meshes'][HAIRF]['primitives']:
+    pos = acc(p['attributes']['POSITION'])
+    pos[:] = np.column_stack([np.sign(pos[:,0])*0.07,
+                              np.full(len(pos),1.74), np.full(len(pos),-0.18)])
+    write_acc(p['attributes']['POSITION'], pos.astype('f4'))
+
+# --- materiais rosto.* unlit ---
+g.setdefault('extensionsUsed', [])
+if 'KHR_materials_unlit' not in g['extensionsUsed']:
+    g['extensionsUsed'].append('KHR_materials_unlit')
+def srgb2lin(c):
+    return [((v+0.055)/1.055)**2.4 if v > 0.04045 else v/12.92 for v in c[:3]] + [c[3] if len(c)>3 else 1.0]
+def material(name, color, blend=False, vcolor=False):
+    m = dict(name=name, doubleSided=True,
+             pbrMetallicRoughness=dict(baseColorFactor=srgb2lin(color),
+                                       metallicFactor=0.0, roughnessFactor=1.0),
+             extensions={'KHR_materials_unlit': {}})
+    if blend: m['alphaMode'] = 'BLEND'
+    g['materials'].append(m)
+    return len(g['materials'])-1
+
+HEAD_JOINT = 7  # DEF-spine.006 na lista de joints (verificado)
+def prim(verts, idx, mat, colors=None):
+    verts = np.asarray(verts, dtype='f4'); idx = np.asarray(idx, dtype='u4').ravel()
+    # normais por face acumuladas
+    nrm = np.zeros_like(verts)
+    tri = idx.reshape(-1,3)
+    fn = np.cross(verts[tri[:,1]]-verts[tri[:,0]], verts[tri[:,2]]-verts[tri[:,0]])
+    for k in range(3): np.add.at(nrm, tri[:,k], fn)
+    ln_ = np.linalg.norm(nrm, axis=1, keepdims=True)
+    nrm = np.where(ln_ > 1e-9, nrm/np.maximum(ln_,1e-9), np.array([0,0,1.0],'f4'))
+    attrs = dict(POSITION=add_acc(verts,'VEC3',5126), NORMAL=add_acc(nrm.astype('f4'),'VEC3',5126),
+                 JOINTS_0=add_acc(np.tile([HEAD_JOINT,0,0,0],(len(verts),1)).astype('u2'),'VEC4',5123),
+                 WEIGHTS_0=add_acc(np.tile([1,0,0,0],(len(verts),1)).astype('f4'),'VEC4',5126))
+    if colors is not None:
+        attrs['COLOR_0'] = add_acc(np.asarray(colors,dtype='f4'),'VEC4',5126)
+    return dict(attributes=attrs, indices=add_acc(idx,'SCALAR',5125), material=mat)
+
+# --- remendos posados -> repouso: rest = IBM^-1 * inv(head_global) * posed ---
+patch = json.load(open(PATCH))
+hg = patch['head_global']
+B = np.array([[hg[0],hg[3],hg[6]],[hg[1],hg[4],hg[7]],[hg[2],hg[5],hg[8]]])
+HG = np.eye(4); HG[:3,:3] = B; HG[:3,3] = hg[9:12]
+ibm = acc(g['skins'][0]['inverseBindMatrices'])[HEAD_JOINT].reshape(4,4).T
+M = np.linalg.inv(ibm) @ np.linalg.inv(HG)
+# blush posado e assimetrico (ancora camera/selo): simetriza p/ malha
+_bl = {n['name']: n for n in patch['nodes']}
+if 'Blush0' in _bl and 'Blush1' in _bl:
+    import copy
+    m = copy.deepcopy(_bl['Blush1']); m['name'] = 'Blush0'
+    # espelha no espaco posado nao serve; espelho aplicado no repouso abaixo
+    _bl['Blush0']['mirror_of'] = 'Blush1'
+for node in patch['nodes']:
+    if node['name'] in ('mouth','mouth_lower'): continue  # linha boca: fora do blow, residual
+    v = np.array(node['verts'], dtype=float)
+    rest = (M[:3,:3] @ v.T).T + M[:3,3]
+    print(node['name'], 'rest centro', np.round(rest.mean(0),3),
+          'x[%.3f,%.3f] y[%.3f,%.3f] z[%.3f,%.3f]' % (rest[:,0].min(),rest[:,0].max(),
+          rest[:,1].min(),rest[:,1].max(),rest[:,2].min(),rest[:,2].max()))
+    if node.get('mirror_of'):
+        src = [n for n in patch['nodes'] if n['name'] == node['mirror_of']][0]
+        v = np.array(src['verts'], dtype=float)
+        rest = (M[:3,:3] @ v.T).T + M[:3,3]
+        rest[:,0] *= -1
+        node = dict(node); node['idx'] = np.array(src['idx']).reshape(-1,3)[:, ::-1].ravel().tolist()
+    if node['name'] == 'Blush2':
+        rest[:,0] -= rest[:,0].mean()
+    rest = narrow(rest)
+    if node['name'].startswith('Blush'):
+        c = rest.mean(0)
+        # achata a esfera contra a bochecha: disco macio na superficie
+        rest[:,2] = 0.168 + (rest[:,2]-c[2])*0.15
+        r = np.linalg.norm(rest[:,:2]-c[:2], axis=1)
+        alpha = np.power(np.clip(1.0-r/max(r.max(),1e-6),0,1), 2.5)*0.50
+        colors = np.column_stack([np.ones(len(rest)),np.ones(len(rest)),np.ones(len(rest)),alpha])
+        mat = material('rosto.blush', [0.99,0.50,0.51,1.0], blend=True)
+        g['meshes'][HEAD]['primitives'].append(prim(rest, node['idx'], mat, colors))
+    else:
+        if 'socket' in node['name'] or 'brow_fill' in node['name']:
+            c = rest.mean(0); rest = c + (rest-c)*np.array([1.0,0.85,1.0])
+            node = dict(node); node['color'] = [0.97,0.82,0.70,1.0]
+            if 0:
+                rr = np.linalg.norm((rest-c)[:,:2]/np.maximum(np.abs(rest-c)[:,:2].max(0),1e-6),axis=1)
+                al = np.clip(1.15-rr,0,1)**1.5
+                cols = np.column_stack([np.ones(len(rest))]*3+[al])
+                mat = material('rosto.'+node['name'], node['color'], blend=True)
+                g['meshes'][HEAD]['primitives'].append(prim(rest, node['idx'], mat, cols))
+                continue
+        mat = material('rosto.'+node['name'], node['color'])
+        g['meshes'][HEAD]['primitives'].append(prim(rest, node['idx'], mat))
+
+# --- franja + mechas: formulas do runtime, agora geometria da malha ---
+def smoothstep(a,b,x):
+    t = min(max((x-a)/(b-a),0.0),1.0); return t*t*(3-2*t)
+hair_mat = material('rosto.cabelo', [0.17,0.16,0.19,1.0])
+lock_mat = material('rosto.cabelo.mecha', [0.17,0.16,0.19,1.0], blend=True)
+rows, cols = 18, 49
+verts=[]; colors=[]; idx=[]
+fw = 0.117*(1-A*0.5)
+for row in range(rows):
+    t = row/(rows-1)
+    for k in range(cols):
+        u = -1+2*k/(cols-1); au = abs(u)
+        corner = smoothstep(0.70,1.0,au)
+        x = u*fw*(1-0.04*t)
+        tip = (0.5+0.5*math.sin(u*11+1.3))*(0.45+0.55*(0.5+0.5*math.sin(u*4-0.7)))
+        bottom = 1.682-0.010*au**3-0.013*corner**2-0.007*(1-au*au)-0.019*tip**1.6
+        y = bottom+(0.178-0.034*au*au)*t
+        z = 0.184-0.038*au*au-0.034*corner*(1-t)-0.048*t*t+0.003*math.sin(t*math.pi)+0.0045*math.sin(u*math.pi*7+0.8)*(1-t)
+        verts.append([x,y,z])
+        strand = 0.22+1.15*(0.5+0.5*math.sin(u*13+t*1.2))
+        strand *= 1+0.20*(1-t)**3*tip
+        strand *= 1-0.22*(1-tip)**2*(1-t)**1.5
+        strand *= 1+0.42*math.exp(-((t-0.72)*4.5)**2)
+        strand *= 1+0.38*math.exp(-((t-0.52-0.16*u)*3.6)**2)
+        colors.append([strand*1.22, strand*0.80, strand*0.86, 1.0])
+for row in range(rows-1):
+    for k in range(cols-1):
+        a = row*cols+k; idx += [a,a+1,a+cols, a+1,a+cols+1,a+cols]
+g['meshes'][HAIRF]['primitives'].append(prim(np.array(verts), idx, hair_mat, colors))
+for sx in (-1.0,1.0):
+    lv=[]; lc=[]; li=[]; lrows,lcols = 12,9
+    for lrow in range(lrows):
+        lt = lrow/(lrows-1)
+        cy = 1.765-0.162*lt
+        cx = sx*(0.118*(1-A*0.6)-0.004*lt)
+        cz = (0.084 if sx>0 else 0.060)-0.012*lt+0.008*math.sin(lt*math.pi)
+        halfw = 0.058*(1-0.42*lt*lt)*(1-0.55*smoothstep(0.68,1.0,lt)**2)
+        for lk in range(lcols):
+            u = -1+2*lk/(lcols-1)
+            lv.append([cx+0.010*(1-u*u), cy+0.008*u-0.014*lt**6*(0.5+0.5*math.sin(u*4.5+0.6)), cz+u*halfw])
+            ls = 0.22+1.15*(0.5+0.5*math.sin(u*4.5+lt))
+            la = (1-0.80*smoothstep(0.78,1.0,lt))*(1-0.62*math.exp(-((u-0.18)*5)**2)*(1-0.35*lt))*(1-0.38*math.exp(-((u+0.42)*6)**2)*smoothstep(0.25,0.75,lt))
+            lc.append([ls*1.22, ls*0.80, ls*0.86, la])
+    for lrow in range(lrows-1):
+        for lk in range(lcols-1):
+            a = lrow*lcols+lk; li += [a,a+1,a+lcols, a+1,a+lcols+1,a+lcols]
+    g['meshes'][HAIRF]['primitives'].append(prim(np.array(lv), li, lock_mat, lc))
+
+g['buffers'][0]['byteLength'] = len(buf)
+js = json.dumps(g).encode()
+js += b' ' * (-len(js) % 4)
+bb = bytes(buf) + b'\x00' * (-len(buf) % 4)
+total = 12 + 8 + len(js) + 8 + len(bb)
+with open(OUT,'wb') as f:
+    f.write(struct.pack('<III', 0x46546C67, 2, total))
+    f.write(struct.pack('<II', len(js), 0x4E4F534A)); f.write(js)
+    f.write(struct.pack('<II', len(bb), 0x004E4942)); f.write(bb)
+print('OK', OUT, total, 'A=', A)
