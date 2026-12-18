@@ -210,9 +210,9 @@ for node in patch['nodes']:
         g['meshes'][HEAD]['primitives'].append(prim(rest, node['idx'], mat, colors))
     else:
         if 'socket' in node['name'] or 'brow_fill' in node['name']:
-            c = rest.mean(0); rest = c + (rest-c)*np.array([E('SOCK_X',0.85),E('SOCK_Y',0.82),1.0])
-            rest[:,0] -= np.sign(c[0])*E('SOCK_IN',0.006) # 0.0.5h socket acompanha olho
-            node = dict(node); node['color'] = [E('SOCK_R',0.94),E('SOCK_G',0.74),E('SOCK_B',0.64),1.0]
+            c = rest.mean(0); rest = c + (rest-c)*np.array([E('SOCK_X',0.80),E('SOCK_Y',0.78),1.0])
+            rest[:,0] -= np.sign(c[0])*E('SOCK_IN',0.010) # 0.0.5h socket acompanha olho
+            node = dict(node); node['color'] = [E('SOCK_R',0.93),E('SOCK_G',0.71),E('SOCK_B',0.62),1.0]
             if E('SOCK_FADE',0):
                 rr = np.linalg.norm((rest-c)[:,:2]/np.maximum(np.abs(rest-c)[:,:2].max(0),1e-6),axis=1)
                 al = np.clip(1.15-rr,0,1)**1.5
@@ -554,8 +554,8 @@ if E('BUTT_PROFILE',0.035):
             if g['materials'][pr['material']].get('name') != 'skin.001': continue
             pos = acc(pr['attributes']['POSITION']).astype(float)
             ax = np.abs(pos[:,0])
-            w = np.exp(-0.5*((ax-E('BUTT_AX',0.095))/E('BUTT_SX',0.055))**2) \
-              * np.exp(-0.5*((pos[:,1]-E('BUTT_Y',1.00))/E('BUTT_SY',0.13))**2) \
+            w = np.exp(-0.5*((ax-E('BUTT_AX',0.10))/E('BUTT_SX',0.06))**2) \
+              * np.exp(-0.5*((pos[:,1]-E('BUTT_Y',0.95))/E('BUTT_SY',0.17))**2) \
               * np.clip((-pos[:,2]-0.02)/0.08,0,1)
             pos[:,2] -= E('BUTT_PROFILE',0.035)*w
             write_acc(pr['attributes']['POSITION'], pos.astype('f4'))
