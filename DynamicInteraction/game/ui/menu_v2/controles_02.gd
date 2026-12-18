@@ -145,14 +145,16 @@ func opening_morph() -> float:
 ## angulo positivo move a massa abaixo do osso para -x (para DENTRO
 ## no lado L). Para a banda rolar para fora: L negativo, R positivo
 ## (o patch da frente 6 tinha o sinal invertido).
-func buttock_roll(side: String) -> float:
+func buttock_roll(side: String, phys_value := -1.0) -> float:
 	var sign := -1.0 if side == "l" else 1.0
-	return sign * 0.10 * float(buttock[side]["value"])
+	# 0.0.5: valor fisico (mola de contato) quando o palco passa.
+	var v := phys_value if phys_value >= 0.0 else float(buttock[side]["value"])
+	return sign * 0.10 * clampf(v, 0.0, 1.0)
 
 
 ## Aperto de cada seio apos a faixa de contato (0..1).
-func breast_squeeze(side: String) -> float:
-	var v := float(breast[side]["value"])
+func breast_squeeze(side: String, phys_value := -1.0) -> float:
+	var v := phys_value if phys_value >= 0.0 else float(breast[side]["value"])
 	return clampf((v - SQUEEZE_CONTACT_BAND) / (1.0 - SQUEEZE_CONTACT_BAND), 0.0, 1.0)
 
 
@@ -160,13 +162,13 @@ func breast_squeeze(side: String) -> float:
 ## Sinal MEDIDO na sonda (frente 2): DEF-breast.L em +x, Y local
 ## ~baixo/frente; angulo positivo move a massa da frente para -x
 ## (centro no lado L). L positivo, R negativo — invertido vs patch.
-func breast_turn(side: String) -> float:
+func breast_turn(side: String, phys_value := -1.0) -> float:
 	var sign := 1.0 if side == "l" else -1.0
-	return sign * 0.20 * breast_squeeze(side)
+	return sign * 0.20 * breast_squeeze(side, phys_value)
 
 
-func breast_scale(side: String) -> Vector3:
-	var s := breast_squeeze(side)
+func breast_scale(side: String, phys_value := -1.0) -> Vector3:
+	var s := breast_squeeze(side, phys_value)
 	# Amplitude julgada no render (frente 2): 0,12 rad/8% nao lia
 	# como aperto deliberado; 0,20 rad + volume maior le sem cratera.
 	return Vector3(1.0 + 0.14 * s, 1.0 - 0.06 * s, 1.0 + 0.10 * s)

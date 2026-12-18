@@ -155,7 +155,10 @@ func _seal_blow_mouth() -> void:
 func _jaw_physics() -> void:
 	if _pose == null or not _pose.has_method("lip_fraction") or not _pose.has_method("frame_for_time"):
 		return
-	var target: float = clampf(_pose.lip_fraction(_pose.frame_for_time(_time)), 0.0, 1.0)
+	# 0.0.5: alvo da mandibula e o contato (diametro/profundidade/
+	# succao via contact_physics), nao a fase autorada da pose.
+	var authored: float = clampf(_pose.lip_fraction(_pose.frame_for_time(_time)), 0.0, 1.0)
+	var target: float = _phys_value("mouth_open", authored) if _contact_phys != null else authored
 	if not _jaw_phys_init:
 		_jaw_phys = target
 		_jaw_phys_init = true
@@ -164,11 +167,14 @@ func _jaw_physics() -> void:
 		var acc := 180.0 * (target - _jaw_phys) - 22.0 * _jaw_vel
 		_jaw_vel += acc * dt
 		_jaw_phys = clampf(_jaw_phys + _jaw_vel * dt, 0.0, 1.0)
-	var delta_rad := clampf((_jaw_phys - target) * 0.10, -0.06, 0.06)
-	var ji := _skeleton.find_bone("DEF-jaw")
-	if ji >= 0 and absf(delta_rad) > 0.0005:
-		var q := _skeleton.get_bone_pose_rotation(ji)
-		_skeleton.set_bone_pose_rotation(ji, q * Quaternion(Vector3.RIGHT, delta_rad))
+	# Delta fisico sobre a pose autorada: boca abre o quanto o
+	# contato pede alem do autorado (limite anatomico no clamp).
+	var delta_rad := clampf((_jaw_phys - authored) * 0.08, -0.04, 0.07) # sem regredir profundidade/lateral
+	for bn in ["DEF-jaw", "DEF-chin"]:
+		var ji := _skeleton.find_bone(bn)
+		if ji >= 0 and absf(delta_rad) > 0.0005:
+			var q := _skeleton.get_bone_pose_rotation(ji)
+			_skeleton.set_bone_pose_rotation(ji, q * Quaternion(Vector3.RIGHT, delta_rad))
 	if has_meta("seal_log"):
 		print("[fisica] mandibula alvo ", snapped(target, 0.01), " fisica ", snapped(_jaw_phys, 0.01), " delta_mrad ", snapped(delta_rad * 1000.0, 0.1))
 
@@ -176,31 +182,31 @@ func _jaw_physics() -> void:
 func _shape_blow_lips() -> void:
 	if _pose == null or not _pose.has_method("lip_fraction") or not _pose.has_method("frame_for_time"):
 		return
-	var frac: float = _pose.lip_fraction(_pose.frame_for_time(_time))
-	# 0,15 da abertura autorada: o anel existe para dilatar, a boca nao fica aberta.
-	var extra := 0.15 * (1.0 - frac)
-	if _pose_id == "blow_grossa":
-		extra *= 0.25 # boca ja autorada; nao abrir mais o rosto
+	# 0.0.5: labios abrem pelo contato fisico (mouth_open), com
+	# massa superior/inferior separando ao redor da haste.
+	var frac: float = _phys_value("mouth_open",
+		_pose.lip_fraction(_pose.frame_for_time(_time)))
+	var extra := clampf(frac, 0.0, 1.0)
 	if extra < 0.001:
 		return
 	for bn in ["DEF-lip.B.L", "DEF-lip.B.R"]:
 		var i := _skeleton.find_bone(bn)
 		if i >= 0:
 			var p := _skeleton.get_bone_pose_position(i)
-			p.y -= 0.062 * extra
+			p.y -= 0.016 * extra # 0.0.5 labio inferior desce com a abertura fisica
 			_skeleton.set_bone_pose_position(i, p)
 	for bn in ["DEF-lip.T.L", "DEF-lip.T.R"]:
 		var i := _skeleton.find_bone(bn)
 		if i >= 0:
 			var p := _skeleton.get_bone_pose_position(i)
-			p.y += 0.028 * extra
+			p.y += 0.008 * extra # 0.0.5 labio superior sobe menos (rosto intacto)
 			_skeleton.set_bone_pose_position(i, p)
 
 
 func _press_blow_tongue() -> void:
 	if _pose == null or not _pose.has_method("lip_fraction"):
 		return
-	var frac: float = _pose.lip_fraction(_pose.frame_for_time(_time))
+	var frac: float = 1.0 - _phys_value("tongue", 0.5)
 	# Lingua sob a haste o ciclo inteiro (ref d9988248), ponta visivel
 	# na fase rasa: pressao minima mesmo com a boca aberta no pico.
 	var press_raw := clampf(1.20 - frac, 0.45, 1.0)
@@ -776,7 +782,8 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		var ccyc: float = float(_pose._loop_phase(_pose.frame_for_time(_time)))
 		if ccyc > 0.5:
 			cheek_suction = sin(TAU * (ccyc - 0.5))
-	var cheek_follow := lerpf(-0.028, -0.048, cheek_shallow) - 0.012 * cheek_suction # malha88 bochecha acompanha a boca no contato # olhos23: mandibula/bochecha vem p/ a boca
+	var cheek_phys := _phys_value("cheek", cheek_shallow)
+	var cheek_follow := lerpf(-0.020, -0.050, clampf(cheek_phys, 0.0, 1.0)) - 0.012 * cheek_suction # 0.0.5 bochecha segue o selo fisico
 	var corona_env := 0.0
 	if mat_name == "skin.lips" and deep_gate > 0.0:
 		var env_r: Array = []
@@ -852,7 +859,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			if mat_name == "skin.face.003" and r < seal_r + 0.130 \
 					and along > -0.07 and along < 0.09 and r > 0.004:
 				var fall := 1.0 - smoothstep(0.015, 0.135, world.distance_to(lip_c)) # olhos23: queda pela distancia a boca, chega na silhueta
-				var bulge := 0.014 * deep_frac - 0.010 * cheek_suction # malha88 bochecha cheia ao redor do selo, sem alargar o rosto # olhos31: bochecha cheia sem alargar o rosto (Lucas: muito largo)
+				var bulge := 0.016 * clampf(cheek_phys, 0.0, 1.0) - 0.010 * cheek_suction # 0.0.5 massa da bochecha ao redor do selo
 				var lat: float = radial.dot(side)
 				# olhos31: mandibula/bochecha estreitam p/ o eixo, boca segue selada
 				var taper: float = 0.030 * fall * smoothstep(0.020, 0.120, absf(lat)) # malha38: taper suave, sem degrau na bochecha
@@ -1078,6 +1085,40 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			drop.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			add_child(drop)
 			_saliva.append(drop)
+	# 0.0.5: massas labiais + cavidade oral por contato. No perfil
+	# 3D o anel sozinho lia fio rosa; boca aberta le como labio
+	# superior/inferior separados pela haste com interior escuro.
+	if _lip_pads.is_empty():
+		for i in 2:
+			var pad := MeshInstance3D.new()
+			pad.name = "LipPadTop" if i == 0 else "LipPadBottom"
+			var psph := SphereMesh.new()
+			psph.radius = 1.0; psph.height = 2.0
+			psph.radial_segments = 24; psph.rings = 12
+			pad.mesh = psph
+			var pmat := StandardMaterial3D.new()
+			pmat.albedo_color = Color(0.96, 0.80, 0.74) # labio palido da ref
+			pmat.cull_mode = BaseMaterial3D.CULL_DISABLED
+			pmat.roughness = 0.55
+			pad.material_override = pmat
+			pad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			pad.visible = false # candC: petala branca, rejeitada; abertura le na mandibula/labios/bochecha
+			add_child(pad)
+			_lip_pads.append(pad)
+		_oral_cavity = MeshInstance3D.new()
+		_oral_cavity.name = "OralCavity"
+		var csph := SphereMesh.new()
+		csph.radius = 1.0; csph.height = 2.0
+		csph.radial_segments = 24; csph.rings = 12
+		_oral_cavity.mesh = csph
+		var cmat := StandardMaterial3D.new()
+		cmat.albedo_color = Color(0.30, 0.10, 0.10)
+		cmat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		cmat.roughness = 0.9
+		_oral_cavity.material_override = cmat
+		_oral_cavity.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_oral_cavity.visible = false # candB: fenda escura na bochecha, rejeitada
+		add_child(_oral_cavity)
 	# malha34: blush e primitiva do GLB; SuckMark fica (contato/succao).
 	if _clavicle.is_empty():
 		var suck_shader := Shader.new()
@@ -1157,6 +1198,24 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	var ring_c: Vector3 = origin.lerp(fr["lip_c"], lerpf(0.86, 0.90, shallow) + 0.03 * suction) + cam_radial0 * 0.006 # olhos25: centro na boca, arco nao flutua na bochecha # olhos24: arco encostado, nao na frente da bochecha # olhos21: arco sobre a haste sem argola
 	var ring_proj := lerpf(-0.008, -0.018, shallow) # malha88 selo na frente do contato, acompanhando a retirada # olhos20: sem laco na rasa # olhos19: labio na frente do selo, sem flutuar
 	_lip_ring.global_transform = Transform3D(ring_basis, ring_c + axis * ring_proj + upv * lerpf(0.002, -0.002, shallow)) # olhos24: centro sobe, sem arco no queixo # loop9: centro sobe na funda, arco superior cobre a massa marrom, arco superior cobre a massa marrom
+	# 0.0.5: pads/cavidade seguem o contato fisico (abertura,
+	# succao na retirada, bochecha) ao redor da haste real.
+	var mouth_phys := _phys_value("mouth_open", 0.7)
+	if _lip_pads.size() == 2 and _oral_cavity != null:
+		# Centro no contato real da haste (origin), nao no centro
+		# dos labios dentro da bochecha (candA: oval rosa na bochecha).
+		var gap := ring_r * lerpf(0.60, 0.80, mouth_phys)
+		var pad_h := 0.008 + 0.005 * mouth_phys
+		var contact_c := origin - axis * 0.012
+		_lip_pads[0].global_transform = Transform3D(
+			Basis(side * ring_r * 0.50, upv * pad_h, axis * 0.026),
+			contact_c + upv * gap)
+		_lip_pads[1].global_transform = Transform3D(
+			Basis(side * ring_r * 0.50, upv * (pad_h * 1.3), axis * 0.028),
+			contact_c - upv * gap - axis * 0.008 * shallow)
+		_oral_cavity.global_transform = Transform3D(
+			Basis(side * ring_r * 0.60, upv * gap * 0.88, axis * 0.010),
+			origin + axis * 0.004)
 	if _clavicle.size() == 2 and _skeleton != null:
 		for i in 2:
 			var cheek_w := _bone_world(_skeleton, "DEF-cheek.B.L" if i == 0 else "DEF-cheek.B.R")

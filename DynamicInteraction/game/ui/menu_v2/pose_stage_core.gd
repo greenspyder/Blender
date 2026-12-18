@@ -51,6 +51,7 @@ const InternalAnatomy := preload("res://ui/menu_v2/internal_anatomy.gd")
 const CanalWallScript := preload("res://ui/menu_v2/canal_wall.gd")
 const Controles02 := preload("res://ui/menu_v2/controles_02.gd")
 const ErectionModel := preload("res://ui/menu_v2/erection_model.gd")
+const ContactPhysics := preload("res://ui/menu_v2/contact_physics.gd") ## 0.0.5 fisica de contato do motor
 const PROFILE_PATH := "res://rig/hibana.tres"
 const MALE_PROFILE_PATH := "res://rig/male.tres"
 const PENIS_PATH := "res://assets/penis_hibana.glb"
@@ -538,7 +539,13 @@ var _blow_over := {}
 var _blow_bw := {}
 var _piece_snap := {} ## verts originais da peca p/ compressao do selo (loop9)
 var _blow_compression_mm := 0.0
+var _contact_phys = null ## 0.0.5: sistema fisico de contato (contact_physics.gd)
+var _phys_prev_depth := 0.0
+var _phys_body_prev := Vector3.ZERO
+var _phys_body_speed := 0.0
 var _lip_ring: MeshInstance3D = null ## anel labial geometrico (loop 02799cd)
+var _lip_pads: Array = [] ## 0.0.5: massas labiais superior/inferior por contato
+var _oral_cavity: MeshInstance3D = null ## 0.0.5: interior escuro da boca aberta
 var _tongue_tip: MeshInstance3D = null ## ponta da lingua geometrica sob a haste
 var _saliva: Array = [] ## fios/brilho de saliva (Lucas: lubrificacao visivel igual ref)
 var _clavicle: Array = [] ## marca bochecha sugando (Lucas 2026-12-17) ## blush translucido nas bochechas (ref d9988248)
@@ -688,7 +695,7 @@ func _process(delta: float) -> void:
 		_controles.update(delta)
 		_apply_player_controls()
 	_update_erection(delta)
-	_update_canal(delta)
+	_update_canal(delta) ## fisica de contato anda dentro do canal/drive
 	_apply_inserted_bend()
 	_update_gag(delta)
 	_update_camera()
@@ -857,6 +864,7 @@ func _setup(pose_id: String, script_path: String) -> void:
 	# controles_02). Captura base das maos/dedos dele DEPOIS do
 	# _load_male (curl do palco ja aplicado) p/ compor sem acumular.
 	_controles = Controles02.new()
+	_contact_phys = ContactPhysics.new() ## 0.0.5
 	if _male_skeleton != null:
 		var hand_x := {}
 		for sfx in [".L", ".R"]:
@@ -3547,6 +3555,14 @@ func _apply_opening_amount(t: float) -> void:
 		amt = _controles.opening_morph()
 	elif _pose != null and _pose.has_method("opening_amount"):
 		amt = clampf(float(_pose.opening_amount(t)), 0.0, 1.0)
+	# 0.0.5: abertura e fisica (bandas partem pelo contato/controle,
+	# mola-amortecedor), nao morph congelado na fase autorada.
+	if _contact_phys != null and (_pose_id == "opening" \
+			or (_controles != null and _controles.opening_manual)):
+		var phys_open := minf(_contact_phys.value("buttock_l"),
+			_contact_phys.value("buttock_r"))
+		amt = clampf((phys_open - Controles02.OPENING_DEAD_BAND) \
+			/ (1.0 - Controles02.OPENING_DEAD_BAND), 0.0, 1.0)
 	_opening_amt = amt
 	for entry in _opening_meshes:
 		(entry[0] as MeshInstance3D).set_blend_shape_value(int(entry[1]), amt)
@@ -3586,14 +3602,14 @@ func _apply_player_controls() -> void:
 		if ass_idx >= 0:
 			var fr := _frame_bone("DEF-ass" + sfx, offsets)
 			_skeleton.set_bone_pose_rotation(ass_idx,
-				fr["rot"] * Quaternion(Vector3.UP, _controles.buttock_roll(side)))
+				fr["rot"] * Quaternion(Vector3.UP, _controles.buttock_roll(side, _phys_value("buttock_" + side, float(_controles.buttock[side]["value"])) if _controles.opening_manual else float(_controles.buttock[side]["value"]))))
 		var br_idx := _skeleton.find_bone("DEF-breast" + sfx)
 		if br_idx >= 0:
 			var bfr := _frame_bone("DEF-breast" + sfx, offsets)
 			_skeleton.set_bone_pose_rotation(br_idx,
-				bfr["rot"] * Quaternion(Vector3.UP, _controles.breast_turn(side)))
+				bfr["rot"] * Quaternion(Vector3.UP, _controles.breast_turn(side, _phys_value("breast_" + side, float(_controles.breast[side]["value"])))))
 			_skeleton.set_bone_pose_scale(br_idx,
-				(bfr["scale"] as Vector3) * _controles.breast_scale(side))
+				(bfr["scale"] as Vector3) * _controles.breast_scale(side, _phys_value("breast_" + side, float(_controles.breast[side]["value"]))))
 		if _male_skeleton != null and _pose_id == "titjob":
 			_apply_male_hand_contact("breast", side)
 		elif _male_skeleton != null and _controles.opening_manual \
@@ -4263,6 +4279,7 @@ func _update_canal(delta: float) -> void:
 	var canal := InternalAnatomy.canal_for_pose(_pose_id)
 	if canal == "" or _skeleton == null or _piece_axis == Vector3.ZERO:
 		_canal_state = {}
+		_update_contact_physics(delta) ## titjob/base: contato sem canal
 		return
 	# Ponta dinamica: murcho nao alcanca tao fundo; duro (h=1) a
 	# glande esta no alvo autorado. Boner/sem modelo: fator 1.
@@ -4345,6 +4362,64 @@ func _update_canal(delta: float) -> void:
 		_canal_wall.update(_skeleton, [_piece_bone_world("DEF-Bone"),
 			_piece_bone_world("DEF-Bone.002"),
 			_piece_bone_world("DEF-Bone.001")], wall_strength)
+	_update_contact_physics(delta)
+
+
+## 0.0.5: passo do sistema fisico de contato. Alvos vem do contato
+## medido (canal, controles, velocidade do corpo); saidas dirigem
+## boca/bochecha/lingua/saliva/palpebra/nadega/seio/mao na aplicacao.
+func _update_contact_physics(delta: float) -> void:
+	if _contact_phys == null:
+		_contact_phys = ContactPhysics.new()
+	var canal := String(_canal_state.get("canal", ""))
+	var depth := float(_canal_state.get("depth", 0.0))
+	var signed_speed := (depth - _phys_prev_depth) / maxf(delta, 1e-4) if delta > 0.0 else 0.0
+	_phys_prev_depth = depth
+	var pelvis := _bone_world(_skeleton, "DEF-spine") if _skeleton != null else Vector3.ZERO
+	if pelvis != Vector3.ZERO and _phys_body_prev != Vector3.ZERO and delta > 0.0:
+		_phys_body_speed = lerpf(_phys_body_speed,
+			(pelvis - _phys_body_prev).length() / delta, 0.25)
+	if pelvis != Vector3.ZERO:
+		_phys_body_prev = pelvis
+	var authored_open := 0.0
+	if _pose != null and _pose.has_method("opening_amount"):
+		authored_open = clampf(float(_pose.opening_amount(_time)), 0.0, 1.0)
+	var inp := {
+		"pose_id": _pose_id, "canal": canal, "depth_m": depth,
+		"shaft_r_m": InternalAnatomy.PIECE_SHAFT_RADIUS,
+		"lateral_m": float(_canal_state.get("lateral", 0.0)),
+		"speed_mps": clampf(signed_speed, -0.6, 0.6),
+		"lubrication": float(_canal_state.get("lubrication", 0.15)),
+		"friction": float(_canal_state.get("friction", 0.0)),
+		"buttock_l": maxf(authored_open, float(_controles.buttock["l"]["value"])) if _controles != null else authored_open,
+		"buttock_r": maxf(authored_open, float(_controles.buttock["r"]["value"])) if _controles != null else authored_open,
+		"breast_l": float(_controles.breast["l"]["value"]) if _controles != null else 0.0,
+		"breast_r": float(_controles.breast["r"]["value"]) if _controles != null else 0.0,
+		"body_speed_mps": _phys_body_speed,
+		"support": 1.0,
+		"fluid_amount": float(_pose.fluid_amount(_pose.frame_for_time(_time))) if _pose != null and _pose.has_method("fluid_amount") and _pose.has_method("frame_for_time") else 0.0,
+	}
+	_contact_phys.step(maxf(delta, 1.0 / 240.0),
+		ContactPhysics.targets_from_contact(inp))
+	# Palpebra por reacao fisica: semicerrada pelo estimulo, teto
+	# no canal (olho grande/visivel nunca apaga). Franja nao cobre:
+	# forma da franja e malha, reacao e fisica.
+	if _skeleton != null:
+		var lid: float = _contact_phys.value("eyelid")
+		for bn in ["DEF-lid.T.L", "DEF-lid.T.R"]:
+			var li := _skeleton.find_bone(bn)
+			if li >= 0:
+				var q := _skeleton.get_bone_pose_rotation(li)
+				_skeleton.set_bone_pose_rotation(li,
+					q * Quaternion(Vector3.RIGHT, -0.16 * lid))
+
+
+func _phys_value(name: String, fallback: float) -> float:
+	return _contact_phys.value(name) if _contact_phys != null else fallback
+
+
+func contact_physics_state() -> Dictionary:
+	return _contact_phys.state() if _contact_phys != null else {}
 
 
 func canal_state() -> Dictionary:

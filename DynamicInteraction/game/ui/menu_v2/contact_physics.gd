@@ -1,0 +1,166 @@
+extends RefCounted
+## Fisica de contato do motor (0.0.5, Lucas 2026-12-18): antes de
+## qualquer alteracao, considerar se e papel da fisica do motor ou
+## se e pose. Pose = alvo autorado. Contato = este sistema: canais
+## mola-amortecedor (semi-implicit Euler, passo fixo 240 Hz com
+## acumulador — Fiedler "Fix Your Timestep"; restricao geometrica
+## estilo PBD/Jakobsen: alvo e limite anatomico projetados, nunca
+## forma congelada) perseguidos a partir do contato MEDIDO
+## (profundidade, diametro local, velocidade, lateral,
+## lubrificacao, friccao, controles do jogador, velocidade do
+## corpo). A referencia 2D e adaptada pro nosso 3D: o que decide e
+## o contato no volume, nao o desenho literal.
+##
+## Canais (0..1 salvo nota): boca aberta/selo, bochecha, lingua,
+## saliva, palpebra (reacao), nadega L/R, seio L/R, cabelo, roupa,
+## apoio, mao-massa (agarre), fluido (gravidade), reacao (estimulo).
+## Canal vaginal/garganta ja tem parede por contato (canal_wall.gd)
+## e erecao por atrito+lubrificacao (erection_model.gd): este
+## sistema alimenta e e alimentado por eles, nao os substitui.
+
+const STEP := 1.0 / 240.0
+const MAX_FRAME := 0.05 ## teto anti-espiral do acumulador
+
+## nome -> [rigidez k, amortecimento c, min, max]
+const CHANNELS := {
+	"mouth_open": [180.0, 22.0, 0.0, 1.0],
+	"cheek": [140.0, 20.0, -1.0, 1.0],
+	"tongue": [160.0, 24.0, 0.0, 1.0],
+	"saliva": [60.0, 10.0, 0.0, 1.0],
+	"eyelid": [160.0, 24.0, 0.0, 1.0],
+	"buttock_l": [120.0, 18.0, 0.0, 1.0],
+	"buttock_r": [120.0, 18.0, 0.0, 1.0],
+	"breast_l": [90.0, 14.0, 0.0, 1.0],
+	"breast_r": [90.0, 14.0, 0.0, 1.0],
+	"hair": [45.0, 7.0, -1.0, 1.0],
+	"cloth": [55.0, 9.0, -1.0, 1.0],
+	"support": [200.0, 30.0, 0.0, 1.0],
+	"hand_mass": [130.0, 20.0, 0.0, 1.0],
+	"fluid": [35.0, 6.0, 0.0, 1.0],
+	"reaction": [25.0, 8.0, 0.0, 1.0],
+}
+
+var _x := {} ## valor fisico atual por canal
+var _v := {} ## velocidade por canal
+var _target := {}
+var _acc := 0.0
+var _born := false
+
+
+func _init() -> void:
+	for name in CHANNELS:
+		_x[name] = 0.0
+		_v[name] = 0.0
+		_target[name] = 0.0
+
+
+## Alvos derivados do contato medido. inp (todos opcionais):
+## pose_id, canal ("garganta"/"vaginal"/""), depth_m, shaft_r_m,
+## lateral_m, speed_mps (assinada: + aprofunda, - retira),
+## lubrication 0..1, friction, buttock_l/r 0..1 (controle),
+## breast_l/r 0..1 (controle), body_speed_mps, support 0..1,
+## hand_pressure 0..1, fluid_amount 0..1.
+static func targets_from_contact(inp: Dictionary) -> Dictionary:
+	var pose_id := String(inp.get("pose_id", ""))
+	var canal := String(inp.get("canal", ""))
+	var depth := maxf(float(inp.get("depth_m", 0.0)), 0.0)
+	var shaft_r := clampf(float(inp.get("shaft_r_m", 0.040)), 0.010, 0.075)
+	var lateral := maxf(float(inp.get("lateral_m", 0.0)), 0.0)
+	var speed := float(inp.get("speed_mps", 0.0))
+	var lub := clampf(float(inp.get("lubrication", 0.15)), 0.0, 1.0)
+	var fric := maxf(float(inp.get("friction", 0.0)), 0.0)
+	var body_speed := float(inp.get("body_speed_mps", 0.0))
+	# Estimulo = magnitude (comprimento + grossura), nao tempo.
+	var stim := clampf(depth / 0.140, 0.0, 1.0) * 0.65 \
+		+ clampf((shaft_r - 0.030) / 0.035, 0.0, 1.0) * 0.35
+	if canal == "":
+		stim *= 0.35
+	var align := clampf(1.0 - lateral / 0.060, 0.0, 1.0)
+	var engaged := clampf(depth / 0.050, 0.0, 1.0) * align
+	# Boca: abre pelo DIAMETRO que precisa passar (contato), nao
+	# pela fase autorada; retirada suga (fecha um pouco e projeta),
+	# avanco recolhe. Limite anatomico = clamp do canal.
+	var mouth := 0.0
+	if canal == "garganta":
+		mouth = clampf(0.35 + (shaft_r - 0.032) / 0.030, 0.0, 1.0) \
+			* clampf(0.25 + engaged, 0.0, 1.0)
+		mouth += clampf(-speed, 0.0, 0.30) * 0.35 ## succao na retirada
+	var cheek := 0.0
+	if canal == "garganta":
+		cheek = clampf(engaged * 0.8 + clampf(-speed, 0.0, 0.3), -1.0, 1.0)
+	# Nadega: bandas partem LATERAL pelo diametro no ponto +
+	# controle do jogador por lado; nunca afundar (alvo >= 0).
+	var spread := 0.0
+	if canal == "vaginal":
+		spread = engaged * clampf(shaft_r / 0.055, 0.0, 1.0)
+	var butt_l := clampf(maxf(spread, float(inp.get("buttock_l", 0.0))), 0.0, 1.0)
+	var butt_r := clampf(maxf(spread, float(inp.get("buttock_r", 0.0))), 0.0, 1.0)
+	# Seio: aperto deliberado do jogador; na titjob a peca entre os
+	# seios pressiona o centro (contato), sem aperto inicial forcado.
+	var breast_press := 0.0
+	if pose_id == "titjob":
+		breast_press = 0.0 ## contato registra, aperto e deliberado do jogador
+	var br_l := clampf(maxf(breast_press, float(inp.get("breast_l", 0.0))), 0.0, 1.0)
+	var br_r := clampf(maxf(breast_press, float(inp.get("breast_r", 0.0))), 0.0, 1.0)
+	return {
+		"mouth_open": clampf(mouth, 0.0, 1.0),
+		"cheek": cheek,
+		"tongue": clampf(engaged, 0.0, 1.0) if canal == "garganta" else 0.0,
+		"saliva": clampf(lub * 0.7 + engaged * 0.3, 0.0, 1.0),
+		# Palpebra: semicerrada pela reacao, nunca apagada (olho
+		# visivel e regra): teto 0,72 do fechamento.
+		"eyelid": clampf(0.25 + stim * 0.47, 0.0, 0.72),
+		"buttock_l": butt_l,
+		"buttock_r": butt_r,
+		"breast_l": br_l,
+		"breast_r": br_r,
+		# Cabelo/roupa: lag contra a velocidade do corpo (secundario).
+		"hair": clampf(-body_speed * 1.6, -1.0, 1.0),
+		"cloth": clampf(-body_speed * 1.2, -1.0, 1.0),
+		"support": clampf(float(inp.get("support", 1.0)), 0.0, 1.0),
+		"hand_mass": clampf(maxf(float(inp.get("hand_pressure", 0.0)),
+			maxf(butt_l, maxf(butt_r, maxf(br_l, br_r)))), 0.0, 1.0),
+		# Fluido: gravidade manda no escorrimento apos o deposito.
+		"fluid": clampf(float(inp.get("fluid_amount", 0.0)), 0.0, 1.0),
+		"reaction": clampf(stim * (0.6 + 0.4 * clampf(fric / 4.0, 0.0, 1.0)), 0.0, 1.0),
+	}
+
+
+## Avanca o sistema: alvos novos + passo fixo 240 Hz.
+func step(delta: float, targets: Dictionary) -> void:
+	for name in targets:
+		if CHANNELS.has(name):
+			var lim: Array = CHANNELS[name]
+			_target[name] = clampf(float(targets[name]),
+				float(lim[2]), float(lim[3]))
+	if not _born:
+		# Nasce no alvo (sem salto no primeiro quadro); a fisica
+		# aparece na MUDANCA de contato, nao no nascimento.
+		for name in CHANNELS:
+			_x[name] = _target[name]
+		_born = true
+	_acc += minf(maxf(delta, 0.0), MAX_FRAME)
+	while _acc >= STEP:
+		_acc -= STEP
+		for name in CHANNELS:
+			var lim: Array = CHANNELS[name]
+			var acc := float(lim[0]) * (float(_target[name]) - float(_x[name])) \
+				- float(lim[1]) * float(_v[name])
+			_v[name] = float(_v[name]) + acc * STEP
+			_x[name] = clampf(float(_x[name]) + float(_v[name]) * STEP,
+				float(lim[2]), float(lim[3]))
+
+
+func value(name: String) -> float:
+	return float(_x.get(name, 0.0))
+
+
+func velocity(name: String) -> float:
+	return float(_v.get(name, 0.0))
+
+
+func state() -> Dictionary:
+	var out := {}
+	for name in CHANNELS:
+		out[name] = float(_x[name])
+	return out

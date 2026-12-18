@@ -1,0 +1,56 @@
+extends SceneTree
+## 0.0.5 fisica de contato: canais mola-amortecedor a 240 Hz,
+## alvos do contato medido, limites anatomicos, olho nunca apaga,
+## nadega parte lateral por lado, seio sem aperto inicial forcado.
+const CP := preload("res://ui/menu_v2/contact_physics.gd")
+var failures := PackedStringArray()
+
+
+func check(ok: bool, title: String) -> void:
+	if not ok:
+		failures.append(title)
+	print(("PASS " if ok else "FAIL ") + title)
+
+
+func _initialize() -> void:
+	var blow := CP.targets_from_contact({
+		"pose_id": "blow_grossa", "canal": "garganta",
+		"depth_m": 0.142, "shaft_r_m": 0.045, "lateral_m": 0.0,
+		"speed_mps": -0.10, "lubrication": 0.6, "friction": 2.0})
+	check(float(blow["mouth_open"]) > 0.75, "boca abre pelo diametro/profundidade")
+	check(float(blow["cheek"]) > 0.5, "bochecha acompanha o selo")
+	check(float(blow["tongue"]) > 0.9, "lingua pressiona sob a haste")
+	check(float(blow["eyelid"]) <= 0.72, "palpebra semicerrada sem apagar o olho")
+	var shallow := CP.targets_from_contact({
+		"pose_id": "blow_grossa", "canal": "garganta",
+		"depth_m": 0.010, "shaft_r_m": 0.035, "lateral_m": 0.0})
+	check(float(shallow["mouth_open"]) < float(blow["mouth_open"]),
+		"boca responde ao contato, nao a fase autorada")
+	var ride := CP.targets_from_contact({
+		"pose_id": "ride", "canal": "vaginal", "depth_m": 0.115,
+		"shaft_r_m": 0.045, "lateral_m": 0.009,
+		"buttock_l": 0.9, "buttock_r": 0.2})
+	check(float(ride["buttock_l"]) > float(ride["buttock_r"]),
+		"nadega por lado independente")
+	check(float(ride["buttock_r"]) > 0.3,
+		"bandas partem lateral pelo diametro")
+	var tit := CP.targets_from_contact({
+		"pose_id": "titjob", "canal": "", "shaft_r_m": 0.045})
+	check(float(tit["breast_l"]) < 0.4 and float(tit["breast_r"]) < 0.4,
+		"titjob sem aperto inicial forcado")
+	# Dinamica: nasce no alvo, persegue mudanca com atraso fisico,
+	# estabiliza sem explodir e respeita limites.
+	var phys = CP.new()
+	phys.step(1.0 / 60.0, {"mouth_open": 0.0, "hair": 0.0})
+	for i in 18:
+		phys.step(1.0 / 60.0, {"mouth_open": 1.0, "hair": 1.0})
+	check(phys.value("mouth_open") > 0.85 and phys.value("mouth_open") <= 1.0,
+		"boca persegue o contato e estabiliza no limite")
+	check(phys.value("hair") > 0.3 and phys.value("hair") < phys.value("mouth_open"),
+		"cabelo com lag secundario mais lento que a boca")
+	for i in 120:
+		phys.step(1.0 / 60.0, {"mouth_open": 5.0, "eyelid": 5.0})
+	check(phys.value("mouth_open") <= 1.0 and phys.value("eyelid") <= 1.0,
+		"limites anatomicos clampados")
+	print("FAILURES ", failures.size())
+	quit(1 if failures.size() > 0 else 0)
