@@ -210,9 +210,9 @@ for node in patch['nodes']:
         g['meshes'][HEAD]['primitives'].append(prim(rest, node['idx'], mat, colors))
     else:
         if 'socket' in node['name'] or 'brow_fill' in node['name']:
-            c = rest.mean(0); rest = c + (rest-c)*np.array([E('SOCK_X',0.48),E('SOCK_Y',0.46),1.0])
-            rest[:,0] -= np.sign(c[0])*E('SOCK_IN',0.028) # 0.0.5h socket acompanha olho
-            node = dict(node); node['color'] = [E('SOCK_R',0.91),E('SOCK_G',0.60),E('SOCK_B',0.52),1.0]
+            c = rest.mean(0); rest = c + (rest-c)*np.array([E('SOCK_X',0.42),E('SOCK_Y',0.40),1.0])
+            rest[:,0] -= np.sign(c[0])*E('SOCK_IN',0.032) # 0.0.5h socket acompanha olho
+            node = dict(node); node['color'] = [E('SOCK_R',0.90),E('SOCK_G',0.58),E('SOCK_B',0.50),1.0]
             if E('SOCK_FADE',0):
                 rr = np.linalg.norm((rest-c)[:,:2]/np.maximum(np.abs(rest-c)[:,:2].max(0),1e-6),axis=1)
                 al = np.clip(1.15-rr,0,1)**1.5
@@ -548,16 +548,16 @@ if E('THIGH_POS',0): # experimental off: losangos brancos na coxa (malha59 C4 re
 # Bojo posterior so em z na faixa da nadega (x intocado: silhueta
 # frente/tras preservada por construcao), envelope gaussiano por
 # banda; centro do sulco quase nao move. BUTT_PROFILE=0 reproduz base.
-if E('BUTT_PROFILE',0.048):
+if E('BUTT_PROFILE',0.052):
     for mesh in g['meshes']:
         for pr in mesh['primitives']:
             if g['materials'][pr['material']].get('name') != 'skin.001': continue
             pos = acc(pr['attributes']['POSITION']).astype(float)
             ax = np.abs(pos[:,0])
-            w = np.exp(-0.5*((ax-E('BUTT_AX',0.10))/E('BUTT_SX',0.075))**2) \
-              * np.exp(-0.5*((pos[:,1]-E('BUTT_Y',1.00))/E('BUTT_SY',0.30))**2) \
+            w = np.exp(-0.5*((ax-E('BUTT_AX',0.10))/E('BUTT_SX',0.080))**2) \
+              * np.exp(-0.5*((pos[:,1]-E('BUTT_Y',0.96))/E('BUTT_SY',0.24))**2) \
               * np.clip((-pos[:,2]-0.02)/0.08,0,1)
-            pos[:,2] -= E('BUTT_PROFILE',0.048)*w
+            pos[:,2] -= E('BUTT_PROFILE',0.052)*w
             write_acc(pr['attributes']['POSITION'], pos.astype('f4'))
 
 # malha59: mancha escura coxa interna opening (t0 e t2, dose0 do campo
