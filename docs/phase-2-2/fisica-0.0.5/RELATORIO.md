@@ -2252,3 +2252,9 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   reclinada; amazon garra/apontando e ele fundido seguem; peitos
   areola ainda ponto rosa no zoom, nao disco largo da ref. Sem S25;
   0.1/0.0.5 abertos.
+
+## 0.0.5ck — peitos, nadegas redondas, amazon (DeepSeek dono blow/opening)
+
+- Variantes renderizadas/lidas no Godot real: A arco inferior da nadega mais largo/cheio (`LOWARC 0,085`, centro y0,92 sigma 0,18, `BRIDGE/TOPARC 0,040`, teto 0,080; so profundidade, X travado, frente/tras preservadas) — perfil titjob fecha em arco mais cheio sem bico; B final A + areola/bico mais legiveis (`NIPPLE_ALBEDO_SCALE 1,10/0,74/0,84`, forma H16 intacta), `breast_jiggle` fisico gira/escala mais (0,070/0,050, volume conservado), amazon curl agrupado (1,55/2,30/2,10) dedos menos espalmados/garra.
+- Medidas: blow funda 149,9 / rasa 67,2 mm, lateral 0,0/0,0, dobra 10,4/4,6; ride 92,5/9,4, t25 115,0/7,4; amazon 68,6/99,4. PASS contact_physics, blow_grossa_xray, internal_anatomy, male_body_toggle, pose_registry_contract (FAILURES 0).
+- Residual honesto: titjob prateleira/bico menor mas presente e peca pouco legivel; ride ele massa reclinada sem rosto/braco legivel, rosto dela quebrado pelo cabelo; amazon garra/apontando e ele fundido seguem; blow/opening com DeepSeek, nao duplicados. Diferenca ref x jogo ainda reconhecivel.
