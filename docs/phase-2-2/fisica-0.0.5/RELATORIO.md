@@ -2276,3 +2276,28 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   pouco legivel; ride ele massa reclinada, rosto dela quebrado pelo
   cabelo; amazon garra/apontando e ele fundido seguem; areola ponto
   rosa no zoom. Blow/opening com DeepSeek, nao duplicados.
+
+## 0.0.5cm — peitos, nadegas, titjob/ride/amazon (DeepSeek dono blow/opening)
+- Variantes Godot real: A arco inferior nadega mais cheio/baixo
+  (LOWARC 0,100->0,115, centro y0,88 sigma 0,22, teto 0,100; so
+  profundidade/X travado, frente/tras preservadas) + areola/bico
+  mais legiveis (NIPPLE 1,22/0,58/0,72, H16 intacta) + amazon curl
+  agrupado (1,95/2,55/2,35) — quase igual sozinha, dose saturada;
+  B camera titjob retrato mais perto (pull 0,88->0,82, par maior,
+  peitos/braco legiveis, cabeca inteira) + braco/mao dele no ride
+  menos massa (0,84->0,76 / 0,70->0,62) + breast_jiggle fisico
+  gira/escala mais (0,085/0,058, volume conservado); C final B +
+  camera amazon retrato mais longe (pull 0,76->0,82, par inteiro,
+  garra menos dominante) + perna dele na titjob menos massa
+  (thin 0,60->0,54).
+- Medidas: blow funda 149,9 / rasa 67,2 mm, lateral 0,0/0,0, dobra
+  10,4/4,6; ride 92,5/9,4, t25 115,0/7,4; amazon 68,6/99,4. Diff
+  final x base >10: titjob 243.827, amazon 152.091, ride 10.598,
+  base 38, blow 76/26 px. PASS contact_physics, blow_grossa_xray,
+  internal_anatomy, male_body_toggle, pose_registry_contract
+  (FAILURES 0).
+- Residual honesto: titjob bico/prateleira da nadega e peca pouco
+  legivel seguem; ride ele massa reclinada, rosto dela quebrado
+  pelo cabelo; amazon garra/apontando e ele fundido seguem; areola
+  ponto rosa no zoom, nao disco da referencia. Blow/opening com
+  DeepSeek, nao duplicados. Diferenca ref x jogo ainda reconhecivel.
