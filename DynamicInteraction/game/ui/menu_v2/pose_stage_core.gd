@@ -4675,7 +4675,10 @@ func _override_skin_hair_albedo() -> void:
 				dup_rosto.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 				dup_rosto.vertex_color_use_as_albedo = nm.begins_with("rosto.")
 				if nm.begins_with("skin.face."):
-					dup_rosto.albedo_color = Color(0.98, 0.84, 0.76)
+					# 0.0.5av: tom do rosto mais fundo (unshaded au lia
+					# palido/chato; sombreado estourou branco no blow,
+					# variante A rejeitada). Textura antiga fora (oval).
+					dup_rosto.albedo_color = Color(0.95, 0.77, 0.69)
 					dup_rosto.albedo_texture = null # textura trazia oval preto do olho antigo
 				dup_rosto.cull_mode = BaseMaterial3D.CULL_DISABLED
 				mi.set_surface_override_material(s, dup_rosto)

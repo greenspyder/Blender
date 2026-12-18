@@ -1150,3 +1150,29 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
 - Correcao na fonte: disco fill claro atras do olho (CEYE_FILL_RX0.026/RY0.019), olho SY0.44 SZ0.25 Z0.148, cilio 0.68/0.34, brow 0.45; rosto/skin.face unshaded sem textura antiga; lineart outline 0 sobre o tom do socket.
 - Bunda corretivo BUTT_PROFILE0.056 so z (frente/tras preservadas), labio tubo 0.001+0.028 contato runtime.
 - Medidas: blow funda 142,0/rasa 63,5 mm lateral 0,0 dobra 6; ride 92,4/9,4. Testes contact_physics, blow_grossa_xray FAILURES 0, internal_anatomy, male_body_toggle, pose_registry_contract PASS. Folha scratch fisica005au folha_005au.jpg lida no Godot real; residual rosto palido/chato, franja domo, bico de flexao menor.
+
+## 0.0.5av — olho Claude semicerrado, tom/volume rosto sem oval, franja/bunda/labio
+- Base au 4a3e2896 lida na folha: asa resolvida, mas rosto
+  palido/chato (skin.face unshaded 0.98/0.84/0.76 + fill claro
+  lia oval branco no frontal), blush mancha rosa no nariz,
+  brow triangulo preto no perfil, franja domo.
+- Variantes Godot real: A pele do rosto sombreada per-pixel
+  estourou branco no blow — rejeitada, cuidado com o feio.
+  B tom mais fundo unshaded (0.95/0.77/0.69) + fill no tom da
+  pele + olho SY0.50 + blush macio + franja H0.060/LAYER3.3 +
+  bunda BUTT_PROFILE0.060 so z: oval branco some, iris castanha
+  visivel funda/rasa/frontal semicerrada. C final B + brow
+  marrom menor (SX0.72/SY0.34, cor so no vertice) + blush
+  A0.18/X1.55 + olho SY0.52 + labio contato tubo0.001+0.024
+  comissura fina (runtime, nao forma congelada).
+- Defaults bake = final, reproduzem GLB md5 375cff24.
+  Medidas funda 142,0/rasa 63,5 mm lateral 0,0 dobra 6;
+  ride 92,5/9,4. Diff final x base >10: funda 46891, rasa
+  49539, base 14313, titjob 12872, ride 9255, opening 3481.
+  PASS contact_physics, blow_grossa_xray FAILURES 0,
+  internal_anatomy, male_body_toggle, pose_registry_contract.
+- Residual honesto: rosto ainda chato (volume nao voltou sem
+  estourar), triangulo preto brow/cabelo no perfil, franja
+  domo alto, bico flexao titjob/ride, labio crescente rosa.
+  Folha scratch fisica005av folha_005av.jpg + zoomC.jpg.
+  Sem S25; 0.1/0.0.5 abertos.
