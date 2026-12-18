@@ -855,7 +855,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 				var bulge := 0.008 * deep_frac - 0.008 * cheek_suction # olhos31: bochecha cheia sem alargar o rosto (Lucas: muito largo)
 				var lat: float = radial.dot(side)
 				# olhos31: mandibula/bochecha estreitam p/ o eixo, boca segue selada
-				var taper: float = 0.045 * fall * smoothstep(0.020, 0.095, absf(lat))
+				var taper: float = 0.030 * fall * smoothstep(0.020, 0.120, absf(lat)) # malha38: taper suave, sem degrau na bochecha
 				disp[vi] = (radial / r - upv * 0.35) * bulge * fall + axis * cheek_follow * fall - side * signf(lat) * taper
 				pinned[vi] = 1 # olhos23: difusao achatava o bulge, silhueta nao seguia
 			continue
@@ -939,7 +939,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		# olhos22: mistura normal autorada com recalculada p/ a
 		# bochecha cheia/sugada sombrear (autorada pura = invisivel).
 		for vi in n:
-			normals[vi] = n0[vi].lerp(normals[vi], 0.30).normalized() # olhos23: volume da bochecha sombreia
+			normals[vi] = n0[vi].lerp(normals[vi], 0.10).normalized() # malha38: normal suave, sem arranhao cinza na bochecha
 	return {"v": outv, "n": normals, "b": bones, "w": weights, "n_pin": n_pin}
 
 ## Anel labial + ponta da lingua como GEOMETRIA (loop 02799cd): a
@@ -963,7 +963,7 @@ func _make_unit_torus() -> ArrayMesh:
 	var major := 64
 	var minor := 20
 	var skin := Color(0.96, 0.78, 0.70) # olhos19: labio legivel
-	var lip := Color(0.99, 0.63, 0.60) # olhos30: arco labial rosa encostado na haste # olhos28: labio rosa-palido legivel no selo (ref) # olhos21: labio pele-rosa, sem fio rosa
+	var lip := Color(0.97, 0.72, 0.68) # malha38: labio palido da ref # olhos30: arco labial rosa encostado na haste # olhos28: labio rosa-palido legivel no selo (ref) # olhos21: labio pele-rosa, sem fio rosa
 	var inner := Color(0.90, 0.58, 0.56) # olhos20: contato interno legivel
 	for i in major + 1:
 		var a := TAU * float(i) / float(major)
@@ -971,9 +971,10 @@ func _make_unit_torus() -> ArrayMesh:
 		var sa := sin(a)
 		# olhos24: labio inferior nao pendura
 		# olhos30: labio um pouco mais cheio no selo
-		var tube := 0.122 + 0.008 * pow(maxf(-sa, 0.0), 1.5) \
-			 + 0.040 * maxf(sa, 0.0) - 0.042 * pow(absf(ca), 2.0) # olhos25: arco fino encostado na haste, sem crescente solto na bochecha
-		var center := Vector3(ca * 0.96, sa * (0.80 if sa > 0.0 else 0.64), 0.0) # olhos24: arco inferior recolhe ao queixo
+		# malha38: arco fino, sem fio rosa pendurado
+		var tube := 0.105 + 0.008 * pow(maxf(-sa, 0.0), 1.5) \
+			 + 0.040 * maxf(sa, 0.0) - 0.068 * pow(absf(ca), 3.0) # malha38: comissura afilada, sem fio rosa lateral # olhos25: arco fino encostado na haste, sem crescente solto na bochecha
+		var center := Vector3(ca * 0.96, sa * (0.80 if sa > 0.0 else 0.52), 0.0) # olhos24: arco inferior recolhe ao queixo
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
 			var b := TAU * float(j) / float(minor)
