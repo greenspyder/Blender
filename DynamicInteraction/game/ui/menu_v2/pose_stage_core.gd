@@ -3589,7 +3589,7 @@ func _build_face_draw() -> void:
 		for k in 33:
 			var u2 := -1.0 + 2.0 * float(k) / 32.0
 			shadow_pts.append(Vector3(u2 * rx * 0.92, eye.y + tilt * u2 - _eye_low_profile(u2, low_h) - 0.0045, 0.0022)) # olhos16: dobra
-		var lid_shadow := _outline_curve3d(shadow_pts, 0.0042, Color(0.94, 0.70, 0.64)) # olhos16: sombra macia
+		var lid_shadow := _outline_curve3d(shadow_pts, 0.0052, Color(0.93, 0.62, 0.58)) # olhos27: sombra rosada da ref sobre o olho
 		lid_shadow.name = "RostoSombraPalpebra"; add_child(lid_shadow)
 		_front_outline["face_lid_shadow_%d" % sx] = lid_shadow
 		var iris_c := Vector3(-0.0015, -0.0052, 0.0025) # olhos18: iris sobe no olho maior
@@ -3621,7 +3621,7 @@ func _build_face_draw() -> void:
 		var lash := _outline_curve3d_tapered(lash_pts, lash_widths, Color(0.04, 0.02, 0.03))
 		lash.name = "RostoCilios"; add_child(lash)
 		_front_outline["face_lash_%d" % sx] = lash
-		var low := _outline_curve3d(low_pts, 0.0015, Color(0.58, 0.36, 0.34)) # olhos16: palpebra baixa macia
+		var low := _outline_curve3d(low_pts, 0.0024, Color(0.50, 0.28, 0.27)) # olhos27: linha inferior legivel da ref, olho menos adesivo
 		low.name = "RostoPalpebraBaixa"; add_child(low)
 		_front_outline["face_low_%d" % sx] = low
 		var brow_pts: Array = []
