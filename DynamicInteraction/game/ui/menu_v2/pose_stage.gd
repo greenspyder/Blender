@@ -956,14 +956,14 @@ func _make_unit_torus() -> ArrayMesh:
 	var major := 64
 	var minor := 20
 	var skin := Color(0.96, 0.78, 0.70) # olhos19: labio legivel
-	var lip := Color(0.96, 0.78, 0.72) # olhos19: rosa-palido legivel, sem vermelho
-	var inner := Color(0.92, 0.68, 0.64) # olhos19: contato interno
+	var lip := Color(0.96, 0.74, 0.70) # olhos20: rosa-palido com contraste no selo
+	var inner := Color(0.90, 0.58, 0.56) # olhos20: contato interno legivel
 	for i in major + 1:
 		var a := TAU * float(i) / float(major)
 		var ca := cos(a)
 		var sa := sin(a)
-		var tube := 0.110 + 0.090 * pow(maxf(-sa, 0.0), 1.5) \
-			 + 0.070 * maxf(sa, 0.0) - 0.055 * pow(absf(ca), 2.0) # olhos19: labio cheio, comissura afilada
+		var tube := 0.105 + 0.085 * pow(maxf(-sa, 0.0), 1.5) \
+			 + 0.068 * maxf(sa, 0.0) - 0.052 * pow(absf(ca), 2.0) # olhos19: labio cheio, comissura afilada
 		var center := Vector3(ca * 0.96, sa * (0.80 if sa > 0.0 else 0.96), 0.0)
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
@@ -1029,7 +1029,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		sph.rings = 12
 		_tongue_tip.mesh = sph
 		var tongue_mat := StandardMaterial3D.new()
-		tongue_mat.albedo_color = Color(0.90, 0.52, 0.52)
+		tongue_mat.albedo_color = Color(0.88, 0.52, 0.52) # olhos20: lingua menos saturada
 		tongue_mat.cull_mode = BaseMaterial3D.CULL_DISABLED # base (side,up,axis) determinante negativo: sem isto a esfera some
 		tongue_mat.roughness = 0.42
 		_tongue_tip.material_override = tongue_mat
@@ -1156,17 +1156,17 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# boca lia pontos rosa). Agora sela no diametro local (ref 5e).
 	# Raio real da haste ~33 mm; o rmax por setor inflava p/ 72 mm
 	# (origem fora do centro) e o anel virava argola na bochecha.
-	var ring_r := clampf(shaft_r * 1.05, 0.034, 0.046) \
-		* (1.0 - 0.03 * shallow - 0.02 * suction)
+	var ring_r := clampf(shaft_r * 1.10, 0.036, 0.049) \
+		* (1.0 - 0.12 * shallow - 0.02 * suction) # olhos20: anel abraça a glande na rasa
 	var cam_dir0 := -axis
 	if _camera != null:
 		cam_dir0 = (_camera.global_position - origin).normalized()
 	var cam_radial0 := cam_dir0 - axis * cam_dir0.dot(axis)
 	cam_radial0 = cam_radial0.normalized() if cam_radial0.length() > 0.2 else side
-	var ring_basis := Basis(side * ring_r * 0.97, upv * ring_r * lerpf(0.96, 1.02, shallow), # olhos19: selo fechado ao redor
+	var ring_basis := Basis(side * ring_r * 0.97, upv * ring_r * lerpf(1.00, 1.06, shallow), # olhos19: selo fechado ao redor
 		axis * ring_r * lerpf(0.88, 1.05, shallow)) # loop9: anel encostado na bochecha, sem flutuar
-	var ring_c: Vector3 = origin.lerp(fr["lip_c"], 0.72 + 0.05 * suction) + cam_radial0 * 0.008 # olhos19: anel no centro da haste, lado da camera
-	var ring_proj := lerpf(-0.002, -0.034, shallow) # olhos19: labio na frente do selo, sem flutuar
+	var ring_c: Vector3 = origin.lerp(fr["lip_c"], lerpf(0.72, 0.80, shallow) + 0.05 * suction) + cam_radial0 * 0.008 # olhos20: centro segue a boca na retirada
+	var ring_proj := lerpf(-0.002, -0.014, shallow) # olhos20: sem laco na rasa # olhos19: labio na frente do selo, sem flutuar
 	_lip_ring.global_transform = Transform3D(ring_basis, ring_c + axis * ring_proj - upv * lerpf(0.004, 0.012, shallow)) # loop9: centro sobe na funda, arco superior cobre a massa marrom, arco superior cobre a massa marrom
 	if _clavicle.size() == 2 and _skeleton != null:
 		for i in 2:
@@ -1182,10 +1182,10 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# fora do anel e cresce; no pico recolhe sob a haste (ref d9988248).
 	# Camada 2: ponta maior e mais a frente na rasa — a ponta tem de
 	# ficar visivel sob a haste (refs novas; d9988248 t=1,5 s).
-	var tongue_basis := Basis(side * (0.022 + 0.005 * shallow),
-		upv * (0.0060 + 0.0090 * shallow), axis * (0.011 + 0.019 * shallow)) # olhos19: lingua recolhe na funda # olhos19: lingua sob a haste legivel
-	var tongue_pos := ring_c - axis * (0.010 + 0.042 * shallow) \
-		- upv * (ring_r * lerpf(1.05, 1.27, shallow)) # olhos19: pressiona a haste
+	var tongue_basis := Basis(side * (0.020 + 0.004 * shallow),
+		upv * (0.0050 + 0.0070 * shallow), axis * (0.010 + 0.016 * shallow)) # olhos19: lingua recolhe na funda # olhos19: lingua sob a haste legivel
+	var tongue_pos := ring_c - axis * (0.010 + 0.058 * shallow) \
+		- upv * (ring_r * lerpf(1.05, 1.22, shallow)) # olhos20: lingua encaixada sob a haste # olhos19: pressiona a haste
 	_tongue_tip.global_transform = Transform3D(tongue_basis, tongue_pos)
 	var cam_dir := -axis
 	if _camera != null:
