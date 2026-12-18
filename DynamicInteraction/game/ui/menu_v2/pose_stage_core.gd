@@ -1381,8 +1381,8 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 						- 0.013 * corner * corner \
 						- 0.007 * (1.0 - au * au) \
 						- 0.0075 * tip_dip # olhos21: pontas de mecha legiveis na borda
-				var y := bottom + (0.172 - 0.034 * au * au) * t # olhos15: topo mantido c/ franja baixa
-				var z := 0.184 - 0.038 * au * au - 0.034 * corner * (1.0 - t) - 0.085 * t * t \
+				var y := bottom + (0.178 - 0.034 * au * au) * t # olhos24: topo sobrepoe escalpo, sem buraco # olhos15: topo mantido c/ franja baixa
+				var z := 0.184 - 0.038 * au * au - 0.034 * corner * (1.0 - t) - 0.048 * t * t \
 						+ 0.003 * sin(t * PI) + 0.0015 * sin(u * PI * 9.0) * (1.0 - t)
 				verts.append(Vector3(x, y, z))
 				normals.append(Vector3(u * 0.55, 0.55, 1.0).normalized())
@@ -1485,13 +1485,13 @@ func _shape_blow_hair_back(mi: MeshInstance3D) -> void:
 		if arrays.is_empty():
 			continue
 		var smat := src.surface_get_material(s)
-		var is_hair := smat != null and String(smat.resource_name).begins_with("hair.")
+		var is_hair := smat != null and String(smat.resource_name).contains("hair") # olhos24: material do back nao comecava com hair.
 		var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 		for i in verts.size():
 			var v := verts[i]
-			if is_hair and v.y < 1.715:
+			if is_hair and (v.y < 1.760 or (absf(v.x) > 0.085 and v.y < 1.840) or v.z < -0.020): # olhos24: lateral do back era o espinho
 				# olhos18: recolhe acima do espinho atras da orelha
-				v = Vector3(signf(v.x) * 0.06, 1.725, -0.15)
+				v = Vector3(signf(v.x) * 0.02, 1.765, -0.22) # olhos24: colapso dentro da cabeca, sem espinho atras da orelha
 			elif is_hair and v.y < 1.62:
 				var f := clampf((1.62 - v.y) / 0.25, 0.0, 1.0)
 				v.y = lerpf(v.y, 1.585 + (v.y - 1.585) * 0.05, f * 0.98)

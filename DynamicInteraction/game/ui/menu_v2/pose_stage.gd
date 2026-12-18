@@ -966,9 +966,10 @@ func _make_unit_torus() -> ArrayMesh:
 		var a := TAU * float(i) / float(major)
 		var ca := cos(a)
 		var sa := sin(a)
-		var tube := 0.145 + 0.105 * pow(maxf(-sa, 0.0), 1.5) \
+		# olhos24: labio inferior nao pendura
+		var tube := 0.135 + 0.010 * pow(maxf(-sa, 0.0), 1.5) \
 			 + 0.090 * maxf(sa, 0.0) - 0.070 * pow(absf(ca), 2.0) # olhos21: labio cheio selando, comissura afilada
-		var center := Vector3(ca * 0.96, sa * (0.80 if sa > 0.0 else 0.96), 0.0)
+		var center := Vector3(ca * 0.96, sa * (0.80 if sa > 0.0 else 0.64), 0.0) # olhos24: arco inferior recolhe ao queixo
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
 			var b := TAU * float(j) / float(minor)
@@ -985,7 +986,9 @@ func _make_unit_torus() -> ArrayMesh:
 			elif cb < -0.25:
 				col = lip.lerp(inner, smoothstep(-0.25, -1.0, cb))
 			if sa > 0.4:
-				col = col.lerp(skin, 0.12 * sa) # loop8: labio superior rosa-palido legivel # labio superior palido sobre a glande (ref: labios palidos selados)
+				col = col.lerp(skin, 0.12 * sa)
+			elif sa < -0.25:
+				col = col.lerp(skin, 0.45 * -sa) # olhos24: labio inferior pele, sem fio rosa no queixo # loop8: labio superior rosa-palido legivel # labio superior palido sobre a glande (ref: labios palidos selados)
 			colors.append(col)
 	for i in major:
 		for j in minor:
@@ -1169,9 +1172,9 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	cam_radial0 = cam_radial0.normalized() if cam_radial0.length() > 0.2 else side
 	var ring_basis := Basis(side * ring_r * 0.97, upv * ring_r * lerpf(1.00, 1.06, shallow), # olhos19: selo fechado ao redor
 		axis * ring_r * lerpf(0.88, 1.05, shallow)) # loop9: anel encostado na bochecha, sem flutuar
-	var ring_c: Vector3 = origin.lerp(fr["lip_c"], lerpf(0.72, 0.80, shallow) + 0.05 * suction) + cam_radial0 * 0.012 # olhos21: arco sobre a haste sem argola
+	var ring_c: Vector3 = origin.lerp(fr["lip_c"], lerpf(0.72, 0.80, shallow) + 0.05 * suction) + cam_radial0 * 0.005 # olhos24: arco encostado, nao na frente da bochecha # olhos21: arco sobre a haste sem argola
 	var ring_proj := lerpf(-0.002, -0.014, shallow) # olhos20: sem laco na rasa # olhos19: labio na frente do selo, sem flutuar
-	_lip_ring.global_transform = Transform3D(ring_basis, ring_c + axis * ring_proj - upv * lerpf(0.004, 0.012, shallow)) # loop9: centro sobe na funda, arco superior cobre a massa marrom, arco superior cobre a massa marrom
+	_lip_ring.global_transform = Transform3D(ring_basis, ring_c + axis * ring_proj + upv * lerpf(0.002, -0.002, shallow)) # olhos24: centro sobe, sem arco no queixo # loop9: centro sobe na funda, arco superior cobre a massa marrom, arco superior cobre a massa marrom
 	if _clavicle.size() == 2 and _skeleton != null:
 		for i in 2:
 			var cheek_w := _bone_world(_skeleton, "DEF-cheek.B.L" if i == 0 else "DEF-cheek.B.R")
