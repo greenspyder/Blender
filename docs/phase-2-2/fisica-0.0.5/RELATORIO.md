@@ -1581,3 +1581,38 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   (fenda/bolsa na fonte limpa e a rota), massa marrom sob
   mandibula, franja domo menor, rosto chato. Sem S25;
   0.1/0.0.5 abertos.
+
+## 0.0.5bm — opening abre no meio; franja reta; panturrilha fisica
+
+- Lucas: opening vagina nao abre no meio, lugar errado;
+  melhorar nos mesmos ate o teto antes do DeepSeek; fonte
+  limpa fenda/bolsa boca grudada segue rota pos-prova.
+- Diagnostico: entrada 80 mm abaixo do meio das bandas
+  (oy0.080), interior palido lavado, labios separavam so
+  7 mm — badge pequeno fora do sulco, nao lia aberta.
+- Final C/D: centro sobe p/ sulco oy0.062, escala 0.80,
+  interior escuro maior (0.62/0.34/0.36, rx0.0075),
+  fenda escura rx0.0022, labios separam 20 mm pelo
+  opening, interior alarga 1.60x, fenda 2.6x. Folha/zoom
+  tras: entrada le aberta no meio entre as maos. B
+  (oy0.055 esc0.85 interior palido) maior mas badge,
+  nao entrou sozinha.
+- Rosto/franja: NOTCH0.002 TIP0.001 borda reta sem onda,
+  cilio menor 0.12/0.08 (lagrima preta rasa persiste —
+  nao era cilio, residual). Defaults do bake reproduzem
+  GLB md5 74c1ca49.
+- Fisica outras poses: canal calf_jiggle subamortecido
+  pela velocidade do corpo, aplicado DEF-shin volume
+  conserva; teste novo PASS.
+- Medidas blow funda 142,0/rasa 63,5 mm lateral 0,0
+  dobra 6; ride 92,4/9,4. PASS contact_physics
+  FAILURES 0, blow_grossa_xray FAILURES 0,
+  internal_anatomy, male_body_toggle,
+  pose_registry_contract. Folha scratch fisica005bm
+  folha_005bm.jpg + zoom boca + zoom opening.
+- Residual honesto: entrada ainda procedural/badge no
+  zoom maximo, maos palidas, mancha coxa; boca
+  flutuante segue (fenda/bolsa fonte limpa), massa
+  marrom mandibula, lagrima olho rasa, franja domo
+  menor. Sem S25; 0.1/0.0.5 abertos. Venice/DeepSeek/
+  MCP aguardando aprovacao do Lucas (prompt mostrado).

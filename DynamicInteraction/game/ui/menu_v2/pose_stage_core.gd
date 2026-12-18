@@ -3236,10 +3236,10 @@ func _update_patch_lineart() -> void:
 		_patch_lineart = Node3D.new(); _patch_lineart.name = "PatchLineartEntrada"; add_child(_patch_lineart)
 		var skin := Color(0.96, 0.79, 0.68) # labio externo: pele levemente rosada
 		var rose := Color(0.90, 0.58, 0.54) # labio interno
-		var deep := Color(0.88, 0.68, 0.65) # malha61 interior mais palido, nao badge # interior recuado
+		var deep := Color(0.62, 0.34, 0.36) # 0.0.5bm interior escuro le aberto no meio
 		var line := Color(0.76, 0.57, 0.53) # lineart marrom-rosado da ref
 		# Interior recuado atras dos labios (profundidade da entrada).
-		_patch_interior = _patch_teardrop(0.0048, 0.022, deep) # malha58 entrada gota estreita/alta, nao badge oval
+		_patch_interior = _patch_teardrop(0.0075, 0.024, deep) # malha58 entrada gota estreita/alta, nao badge oval
 		_patch_interior.position = Vector3(0, -0.002, 0.010)
 		_patch_lineart.add_child(_patch_interior)
 		_patch_lips = []
@@ -3265,7 +3265,7 @@ func _update_patch_lineart() -> void:
 			_patch_lineart.add_child(arc)
 			_patch_lips.append([arc, 0.0, sx])
 		# Fenda central (lineart fina, alarga abrindo).
-		_patch_slit = _patch_teardrop(0.0008, 0.020, line)
+		_patch_slit = _patch_teardrop(0.0022, 0.021, Color(0.45, 0.24, 0.26))
 		_patch_slit.position = Vector3(0, -0.002, -0.003)
 		_patch_lineart.add_child(_patch_slit)
 		# Anus do zero: anel pequeno separado acima da entrada,
@@ -3298,9 +3298,9 @@ func _update_patch_lineart() -> void:
 	var post := Vector3(0, 0, -1)
 	post = (post - lateral * post.dot(lateral)).normalized()
 	var upv := lateral.cross(post).normalized()
-	var sc := 0.70 # malha61 entrada menor, menos badge procedural
+	var sc := 0.80 # 0.0.5bm entrada no sulco, abre no meio
 	var oz := 0.115
-	var oy := 0.080
+	var oy := 0.062 # 0.0.5bm centro no sulco (era 0.080, lugar errado)
 	var tilt := 0.15 # leve acompanhamento da pelve sem embutir a entrada (0,38 escondia)
 	var upt := (upv * cos(tilt) + post * sin(tilt)).normalized()
 	var postt := (post * cos(tilt) - upv * sin(tilt)).normalized()
@@ -3311,13 +3311,13 @@ func _update_patch_lineart() -> void:
 	# alargam e os montes cobrem os fragmentos do patch ao lado.
 	for entry in _patch_lips:
 		var node := entry[0] as Node3D
-		node.position.x = float(entry[1]) + float(entry[2]) * 0.0070 * _opening_amt
+		node.position.x = float(entry[1]) + float(entry[2]) * 0.0200 * _opening_amt
 		node.scale.x = 1.0 + 0.35 * _opening_amt
 	if _patch_interior != null:
-		_patch_interior.scale.x = 1.0 + 0.85 * _opening_amt
+		_patch_interior.scale.x = 1.0 + 1.60 * _opening_amt
 		_patch_interior.scale.y = 1.0 + 0.15 * _opening_amt
 	if _patch_slit != null:
-		_patch_slit.scale.x = 1.0 + 1.4 * _opening_amt
+		_patch_slit.scale.x = 1.0 + 2.6 * _opening_amt
 
 ## Outline frontal desenhado igual ao da entrada (Lucas 2026-12-17):
 ## boca, clavicula (saboneteira), curva inferior dos peitos, areola
@@ -3625,6 +3625,11 @@ func _apply_player_controls() -> void:
 			var tfr := _frame_bone("DEF-thigh" + sfx, offsets)
 			var tjig := 1.0 + 0.018 * _phys_value("thigh_jiggle", 0.0) # 0.0.5l massa da coxa fisica, comprimento/apoio intactos
 			_skeleton.set_bone_pose_scale(thigh_idx, (tfr["scale"] as Vector3) * Vector3(tjig, 1.0, 1.0 / tjig))
+		var calf_idx := _skeleton.find_bone("DEF-shin" + sfx)
+		if calf_idx >= 0:
+			var cfr := _frame_bone("DEF-shin" + sfx, offsets)
+			var cjig := 1.0 + 0.014 * _phys_value("calf_jiggle", 0.0) # 0.0.5bm massa da panturrilha fisica, volume conserva
+			_skeleton.set_bone_pose_scale(calf_idx, (cfr["scale"] as Vector3) * Vector3(cjig, 1.0, 1.0 / cjig))
 		if _male_skeleton != null and _pose_id == "titjob":
 			_apply_male_hand_contact("breast", side)
 		elif _male_skeleton != null and _controles.opening_manual \
