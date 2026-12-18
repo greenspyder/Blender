@@ -776,7 +776,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		var ccyc: float = float(_pose._loop_phase(_pose.frame_for_time(_time)))
 		if ccyc > 0.5:
 			cheek_suction = sin(TAU * (ccyc - 0.5))
-	var cheek_follow := lerpf(-0.003, -0.018, cheek_shallow) - 0.007 * cheek_suction # olhos19: bochecha acompanha
+	var cheek_follow := lerpf(-0.004, -0.022, cheek_shallow) - 0.008 * cheek_suction # olhos22: bochecha segue o selo na retirada
 	var corona_env := 0.0
 	if mat_name == "skin.lips" and deep_gate > 0.0:
 		var env_r: Array = []
@@ -852,7 +852,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			if mat_name == "skin.face.003" and r < seal_r + 0.130 \
 					and along > -0.07 and along < 0.09 and r > 0.004:
 				var fall := 1.0 - smoothstep(0.0, 0.095, r - seal_r) # olhos21: massa concentrada ao redor da boca
-				var bulge := 0.015 * deep_frac - 0.002 * cheek_suction # olhos21: bochecha cheia visivel
+				var bulge := 0.018 * deep_frac - 0.007 * cheek_suction # olhos22: cheia na funda, afunda na succao
 				disp[vi] = radial / r * bulge * fall + axis * cheek_follow * fall
 			continue
 		var dir := radial / r if r > 0.004 else -upv
@@ -892,7 +892,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			continue
 		if disp[vi].length() > 0.35:
 			disp[vi] = disp[vi].normalized() * 0.35
-		var disp_cap := 0.011 if mat_name == "skin.lips" else 0.018 # loopdc A: labio sem aba pontuda
+		var disp_cap := 0.011 if mat_name == "skin.lips" else (0.030 if mat_name == "skin.face.003" else 0.018) # olhos22: bochecha acompanha sem teto curto
 		if disp[vi].length() > disp_cap:
 			disp[vi] = disp[vi].normalized() * disp_cap
 		if mat_name == "skin.face.003":
@@ -929,10 +929,13 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 	for vi in n:
 		var ln := normals[vi].length()
 		normals[vi] = normals[vi] / ln if ln > 1e-9 else Vector3(0, 0, 1)
-	if (mat_name == "skin.face.003" or mat_name == "skin.lips") and n0.size() == n:
-		# loop8: normal recalculada do outv (repouso via osso dominante)
-		# lia enrugada no zoom; bochecha mantem a normal autorada lisa.
+	if mat_name == "skin.lips" and n0.size() == n:
 		normals = n0.duplicate()
+	elif mat_name == "skin.face.003" and n0.size() == n:
+		# olhos22: mistura normal autorada com recalculada p/ a
+		# bochecha cheia/sugada sombrear (autorada pura = invisivel).
+		for vi in n:
+			normals[vi] = n0[vi].lerp(normals[vi], 0.15).normalized()
 	return {"v": outv, "n": normals, "b": bones, "w": weights, "n_pin": n_pin}
 
 ## Anel labial + ponta da lingua como GEOMETRIA (loop 02799cd): a
@@ -1095,7 +1098,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			_blush.append(cheek)
 	if _clavicle.is_empty():
 		var suck_shader := Shader.new()
-		suck_shader.code = "shader_type spatial;\nrender_mode unshaded, blend_mix, depth_draw_never, cull_back, fog_disabled, shadows_disabled;\nvarying vec3 lp;\nvoid vertex() { lp = VERTEX; }\nvoid fragment() { float r = length(lp.xy); ALBEDO = vec3(0.72, 0.40, 0.38); ALPHA = pow(smoothstep(1.0, 0.0, r), 1.6) * 0.38; }\n"
+		suck_shader.code = "shader_type spatial;\nrender_mode unshaded, blend_mix, depth_draw_never, cull_back, fog_disabled, shadows_disabled;\nvarying vec3 lp;\nvoid vertex() { lp = VERTEX; }\nvoid fragment() { float r = length(lp.xy); ALBEDO = vec3(0.72, 0.40, 0.38); ALPHA = pow(smoothstep(1.0, 0.0, r), 1.6) * 0.30; }\n"
 		var suck_mat := ShaderMaterial.new()
 		suck_mat.shader = suck_shader
 		suck_mat.render_priority = 10
@@ -1263,7 +1266,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			var by := cam_dir.cross(bx.normalized()).normalized() * 0.058 # olhos21: blush desce ate a boca
 			_blush[i].global_transform = Transform3D(
 				Basis(bx, by, cam_dir * 0.006),
-				cheek_w + cam_dir * 0.050 - upv * 0.012 + bx.normalized() * (-0.020 if i == 0 else 0.020)) # bx aponta p/ esquerda da tela: sinal p/ dentro
+				cheek_w.lerp(ring_c, 0.28 * shallow + 0.14 * suction) + cam_dir * 0.050 - upv * 0.012 + bx.normalized() * (-0.020 if i == 0 else 0.020)) # olhos22: blush acompanha o selo
 		# Ponte do nariz: une as bochechas como na ref (blush continuo)
 		var nose_w := (_bone_world(_skeleton, "DEF-cheek.T.L") + _bone_world(_skeleton, "DEF-cheek.T.R")) * 0.5
 		if nose_w != Vector3.ZERO:
