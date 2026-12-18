@@ -852,8 +852,11 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			if mat_name == "skin.face.003" and r < seal_r + 0.130 \
 					and along > -0.07 and along < 0.09 and r > 0.004:
 				var fall := 1.0 - smoothstep(0.015, 0.135, world.distance_to(lip_c)) # olhos23: queda pela distancia a boca, chega na silhueta
-				var bulge := 0.026 * deep_frac - 0.010 * cheek_suction # olhos23: silhueta da bochecha segue a boca
-				disp[vi] = (radial / r - upv * 0.55) * bulge * fall + axis * cheek_follow * fall # olhos23: massa desce por baixo da haste, fecha anel-mandibula
+				var bulge := 0.008 * deep_frac - 0.008 * cheek_suction # olhos31: bochecha cheia sem alargar o rosto (Lucas: muito largo)
+				var lat: float = radial.dot(side)
+				# olhos31: mandibula/bochecha estreitam p/ o eixo, boca segue selada
+				var taper: float = 0.045 * fall * smoothstep(0.020, 0.095, absf(lat))
+				disp[vi] = (radial / r - upv * 0.35) * bulge * fall + axis * cheek_follow * fall - side * signf(lat) * taper
 				pinned[vi] = 1 # olhos23: difusao achatava o bulge, silhueta nao seguia
 			continue
 		var dir := radial / r if r > 0.004 else -upv
@@ -893,7 +896,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			continue
 		if disp[vi].length() > 0.35:
 			disp[vi] = disp[vi].normalized() * 0.35
-		var disp_cap := 0.011 if mat_name == "skin.lips" else (0.030 if mat_name == "skin.face.003" else 0.018) # olhos22: bochecha acompanha sem teto curto
+		var disp_cap := 0.011 if mat_name == "skin.lips" else (0.042 if mat_name == "skin.face.003" else 0.018) # olhos22: bochecha acompanha sem teto curto
 		if disp[vi].length() > disp_cap:
 			disp[vi] = disp[vi].normalized() * disp_cap
 		if mat_name == "skin.face.003":
@@ -1267,8 +1270,8 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			if cheek_b == Vector3.ZERO:
 				continue
 			var cheek_w := cheek_b.lerp(cheek_t, 0.55) if cheek_t != Vector3.ZERO else cheek_b
-			var bx := upv.cross(cam_dir).normalized() * 0.068 # olhos15 # blush grande ref: cobre bochecha e ponte
-			var by := cam_dir.cross(bx.normalized()).normalized() * 0.058 # olhos21: blush desce ate a boca
+			var bx := upv.cross(cam_dir).normalized() * 0.056 # olhos31: blush estreito, rosto menos largo # olhos15 # blush grande ref: cobre bochecha e ponte
+			var by := cam_dir.cross(bx.normalized()).normalized() * 0.050 # olhos31 # olhos21: blush desce ate a boca
 			_blush[i].global_transform = Transform3D(
 				Basis(bx, by, cam_dir * 0.006),
 				cheek_w.lerp(ring_c, 0.28 * shallow + 0.14 * suction) + cam_dir * 0.050 - upv * 0.012 + bx.normalized() * (-0.020 if i == 0 else 0.020)) # olhos22: blush acompanha o selo
