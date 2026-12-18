@@ -806,7 +806,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		if ccyc > 0.5:
 			cheek_suction = sin(TAU * (ccyc - 0.5))
 	var cheek_phys := _phys_value("cheek", cheek_shallow)
-	var cheek_follow := lerpf(-0.034, -0.066, clampf(cheek_phys, 0.0, 1.0)) - 0.012 * cheek_suction # 0.0.5bd bochecha cobre mandibula # 0.0.5 bochecha segue o selo fisico
+	var cheek_follow := lerpf(-0.040, -0.072, clampf(cheek_phys, 0.0, 1.0)) - 0.012 * cheek_suction # 0.0.5bd bochecha cobre mandibula # 0.0.5 bochecha segue o selo fisico
 	var corona_env := 0.0
 	if mat_name == "skin.lips" and deep_gate > 0.0:
 		var env_r: Array = []
@@ -834,7 +834,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		# Lingua da malha nao pina: pinada no raio da haste (~65 mm)
 		# ela saia sob o queixo como lamina rosa; a ponta geometrica
 		# sob a haste ja le na rasa (loop6).
-		if mat_name == "tongue" or world.distance_to(lip_c) > (0.145 if mat_name == "skin.face.003" else 0.11): # olhos23: campo ate a mandibula
+		if mat_name == "tongue" or world.distance_to(lip_c) > (0.190 if mat_name == "skin.face.003" else 0.11): # olhos23: campo ate a mandibula
 			continue
 		if mat_name == "skin.face.003" and _blow_eye_w(bones, weights, per, vi, skin):
 			continue # bochecha acompanha, olho/palpebra intactos
@@ -879,14 +879,14 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			# empurrada p/ fora com queda suave (nao so o tubo da
 			# cavidade). So face, perto da boca, sem olho (distancia
 			# ao lip_c ja limita a 0,20 m; along limita a banda).
-			if mat_name == "skin.face.003" and r < seal_r + 0.130 \
-					and along > -0.07 and along < 0.09 and r > 0.004:
-				var fall := 1.0 - smoothstep(0.015, 0.135, world.distance_to(lip_c)) # olhos23: queda pela distancia a boca, chega na silhueta
-				var bulge := 0.030 * clampf(cheek_phys, 0.0, 1.0) # 0.0.5bd massa desce p/ mandibula # 0.0.5bc bochecha cheia cobre selo - 0.010 * cheek_suction # 0.0.5 massa da bochecha ao redor do selo
+			if mat_name == "skin.face.003" and r < seal_r + 0.170 \
+					and along > -0.07 and along < 0.14 and r > 0.004:
+				var fall := 1.0 - smoothstep(0.015, 0.190, world.distance_to(lip_c)) # olhos23: queda pela distancia a boca, chega na silhueta
+				var bulge := 0.036 * lerpf(0.55, 1.0, clampf(cheek_phys, 0.0, 1.0)) # 0.0.5be massa deslocada na funda cobre mandibula # 0.0.5bd massa desce p/ mandibula # 0.0.5bc bochecha cheia cobre selo - 0.010 * cheek_suction # 0.0.5 massa da bochecha ao redor do selo
 				var lat: float = radial.dot(side)
 				# olhos31: mandibula/bochecha estreitam p/ o eixo, boca segue selada
 				var taper: float = 0.030 * fall * smoothstep(0.020, 0.120, absf(lat)) # malha38: taper suave, sem degrau na bochecha
-				disp[vi] = (radial / r - upv * 0.55) * bulge * fall + axis * cheek_follow * fall - side * signf(lat) * taper
+				disp[vi] = (radial / r - upv * 0.75) * bulge * fall + axis * cheek_follow * fall - side * signf(lat) * taper
 				pinned[vi] = 1 # olhos23: difusao achatava o bulge, silhueta nao seguia
 			continue
 		var dir := radial / r if r > 0.004 else -upv
@@ -1007,7 +1007,7 @@ func _make_unit_torus() -> ArrayMesh:
 		# massa cima/baixo, comissura fina seguindo a bochecha (contato)
 		# 0.0.5r comissura mais fina seguindo bochecha, massa cima/baixo (contato)
 		# 0.0.5y labio contato comissura fina seguindo bochecha
-		var tube := 0.006 + 0.044 * pow(absf(sa), 1.7) + 0.034 * maxf(-sa, 0.0) - 0.038 * pow(absf(ca), 3.0) # 0.0.5bd selo massa baixo cobre mandibula # 0.0.5bc selo cheio visivel perfil # 0.0.5bb HyperDeep selo cheio palido abracando haste, comissura fina # 0.0.5av comissura fina, massa baixo, contato runtime
+		var tube := 0.008 + 0.052 * pow(absf(sa), 1.7) + 0.044 * maxf(-sa, 0.0) - 0.040 * pow(absf(ca), 3.0) # 0.0.5bd selo massa baixo cobre mandibula # 0.0.5bc selo cheio visivel perfil # 0.0.5bb HyperDeep selo cheio palido abracando haste, comissura fina # 0.0.5av comissura fina, massa baixo, contato runtime
 		var center := Vector3(ca * 0.94, sa * (0.98 if sa > 0.0 else 0.90), -0.12 * pow(absf(sa), 2.0)) # 0.0.5r menos laco projetado # malha88 labios superior/inferior avancam sobre a haste (contato runtime)
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
@@ -1239,8 +1239,8 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			Basis(side * ring_r * 0.50, upv * pad_h, axis * 0.026),
 			contact_c + upv * gap)
 		_lip_pads[1].global_transform = Transform3D(
-			Basis(side * ring_r * 0.50, upv * (pad_h * 1.3), axis * 0.028),
-			contact_c - upv * gap - axis * 0.008 * shallow)
+			Basis(side * ring_r * 0.62, upv * (pad_h * 2.0), axis * 0.040),
+			contact_c - upv * (gap + 0.010) - axis * 0.008 * shallow)
 		_oral_cavity.global_transform = Transform3D(
 			Basis(side * ring_r * 0.60, upv * gap * 0.88, axis * 0.010),
 			origin + axis * 0.004)

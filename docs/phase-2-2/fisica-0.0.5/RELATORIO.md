@@ -1337,3 +1337,35 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   menor na leitura mas presente; selo ainda fio palido no
   perfil; bico inferior titjob segue; franja domo. Sem S25;
   0.1/0.0.5 abertos.
+
+## 0.0.5be — HyperDeep bochecha massa na funda, selo cheio, bunda LOWARC
+
+- Diagnostico: bulge da bochecha era multiplicado pelo canal
+  cheek (alto na rasa/succao, baixo na funda) — a massa
+  deslocada sumia justamente na funda, onde a massa marrom
+  da peca aparece sob a mandibula. Agora piso 0,55 na funda
+  (lerp 0,55-1,0 pelo canal fisico), bulge 0,030->0,036
+  descendo upv 0,75, follow -0,040/-0,072, campo alcanca
+  mandibula/pescoco (distancia 0,145->0,190, along <0,14).
+- Selo cheio no perfil: tubo 0,008+0,052 massa cima/baixo,
+  +0,044 embaixo, comissura fina; pad labio inferior maior
+  descendo p/ mandibula (pad_h x2,0, eixo 0,040). Contato
+  runtime, nao forma congelada; boca abre pelo contato.
+- Variantes Godot real: A bochecha descendo quase igual;
+  B selo cheio quase igual (selo atras da haste na camera);
+  C alcance maior quase igual; D mandibula ganho 0,14 shard
+  boca/nariz — rejeitada, cuidado com o feio; F final massa
+  na funda. Olho Claude semicerrado castanho mantido.
+- Bunda lado: LOWARC 0,098->0,112 so-z, X travado, opening
+  diff 0, frente/tras preservadas.
+- Medidas blow funda 142,0/rasa 63,5 mm lateral 0,0/0,0
+  dobra 6; ride 92,4/9,4. Diff final x base >10: funda 6062
+  rasa 3257 base 7 opening 0 titjob 137 ride 2147 ass 518.
+  PASS contact_physics, blow_grossa_xray FAILURES 0,
+  internal_anatomy, male_body_toggle, pose_registry_contract.
+  Folha scratch fisica005be folha_005be.jpg + zoom_cmpF.jpg.
+- Residual honesto: massa marrom sob a mandibula segue —
+  e pescoco (outro material, fora da cavidade face.003);
+  proxima frente estender cavidade ao material do pescoco
+  ou selo com massa cheia visivel de lado. Bico inferior
+  titjob segue; franja domo. Sem S25; 0.1/0.0.5 abertos.
