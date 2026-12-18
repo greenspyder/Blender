@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""malha62: ride camera lateral 3/4 direita (ref V30 ato2, massa dele nao cobre bunda), amazon camera moderada rosto visivel, olho/franja gaps/blush. Titjob camera frontal rejeitada (perna dele domina). malha61: camera retrato ass/titjob/amazon, blush sem disco fora da mandibula, olho largo, franja gaps, entrada menor/palida. malha60: cunha vermelha opening era canal.vaginal exposto (alpha0 opening), maos planas, entrada estreita, franja/olho/blush; THIGH_LIFT experimental off (COLOR_0>1 clampado). malha59: maos opening suaves, entrada palida, olho/franja/blush, fade delta normal morph; mancha coxa sondada (forma, residual). malha58: blush curvo/fade lateral (disco fora da mandibula fora), franja borda sobe gaps, umbigo fenda, normal coxa/pesos mao suavizados na fonte. malha57: blush X2.6/A0.20/POW0.7 (disco fora da bochecha menor na base, blow segue largo). malha55: franja borda sobe gaps M-bangs olho visivel, blush largo macio, mecha longa split, bico palido. malha54: topo franja chato/baixa (layer compensa), camera retrato peitos inteiros, olho maior, blush macio, mecha fina, bico. malha53: franja borda sobe olho visivel (M-bangs gaps), olho maior, mecha fina/curta, blush rosa. malha52: franja folha mais baixa (layer compensa), mecha cheia gaps fechados/orelha, olho/blush/bico, tronco/espinho. malha51: franja 5 clumps baixa sem pente, mecha cheia/orelha, olho/blush/bico, tronco/espinho. malha50: topo franja liso (TOP_SMOOTH), olho chato, blush largo, mecha larga. malha49: franja 6 clumps baixa, mecha split afunilando, olho/blush largos, bico/areola fonte. malha48: areola/bico gradiente COLOR_0 na fonte + topo franja chato. malha47: topo franja chato+layer alta, blush largo macio, olho largo. malha45: franja clumps em camadas (NOTCH+LAYER) + mecha afunilando; malha44 (base malha43): blush macio + olho largo + mecha afunilando na malha; franja baixa abriu escalpo (rejeitada). malha43: olho maior + mecha; cap rejeitado. Env CAP experimental default off; LOCK_SPLIT malha49 default on.
+"""malha63: titjob maos dele baixas sem aperto (aperto sobe ao contato), camera titjob longe/alta par inteiro, ride perto, amazon longe, olho/franja/blush. malha62: ride camera lateral 3/4 direita (ref V30 ato2, massa dele nao cobre bunda), amazon camera moderada rosto visivel, olho/franja gaps/blush. Titjob camera frontal rejeitada (perna dele domina). malha61: camera retrato ass/titjob/amazon, blush sem disco fora da mandibula, olho largo, franja gaps, entrada menor/palida. malha60: cunha vermelha opening era canal.vaginal exposto (alpha0 opening), maos planas, entrada estreita, franja/olho/blush; THIGH_LIFT experimental off (COLOR_0>1 clampado). malha59: maos opening suaves, entrada palida, olho/franja/blush, fade delta normal morph; mancha coxa sondada (forma, residual). malha58: blush curvo/fade lateral (disco fora da mandibula fora), franja borda sobe gaps, umbigo fenda, normal coxa/pesos mao suavizados na fonte. malha57: blush X2.6/A0.20/POW0.7 (disco fora da bochecha menor na base, blow segue largo). malha55: franja borda sobe gaps M-bangs olho visivel, blush largo macio, mecha longa split, bico palido. malha54: topo franja chato/baixa (layer compensa), camera retrato peitos inteiros, olho maior, blush macio, mecha fina, bico. malha53: franja borda sobe olho visivel (M-bangs gaps), olho maior, mecha fina/curta, blush rosa. malha52: franja folha mais baixa (layer compensa), mecha cheia gaps fechados/orelha, olho/blush/bico, tronco/espinho. malha51: franja 5 clumps baixa sem pente, mecha cheia/orelha, olho/blush/bico, tronco/espinho. malha50: topo franja liso (TOP_SMOOTH), olho chato, blush largo, mecha larga. malha49: franja 6 clumps baixa, mecha split afunilando, olho/blush largos, bico/areola fonte. malha48: areola/bico gradiente COLOR_0 na fonte + topo franja chato. malha47: topo franja chato+layer alta, blush largo macio, olho largo. malha45: franja clumps em camadas (NOTCH+LAYER) + mecha afunilando; malha44 (base malha43): blush macio + olho largo + mecha afunilando na malha; franja baixa abriu escalpo (rejeitada). malha43: olho maior + mecha; cap rejeitado. Env CAP experimental default off; LOCK_SPLIT malha49 default on.
 malha42: blush largo/mecha orelha/olho semicerrado.
 malha41: tronco/franja/olho/labio forma.
 malha40 (base malha34/35/36/39): passa remendo do rosto p/ malha GLB + estreita mandibula/bochecha.
@@ -179,7 +179,7 @@ for node in patch['nodes']:
         rest[:,0] -= rest[:,0].mean()
     rest = narrow(rest)
     if node['name'].startswith(('face_eye','face_lash','face_low','face_lid','face_limbal','face_iris','face_pupil','face_glint')):
-        c = rest.mean(0); rest = c + (rest-c)*np.array([E('EYE_X',1.56),E('EYE_Y',1.74),1.0])
+        c = rest.mean(0); rest = c + (rest-c)*np.array([E('EYE_X',1.56),E('EYE_Y',1.82),1.0])
         if 'iris' in node['name'] or 'pupil' in node['name'] or 'limbal' in node['name']:
             rest = c + (rest-c)*E('IRIS_S',1.36)
         if E('EYE_CURVE',0.022): # malha41 olho menos planar, bulge z no centro
@@ -192,7 +192,7 @@ for node in patch['nodes']:
         # escuro flutuando ao lado do rosto na base.
         rest[:,2] = 0.168 + (rest[:,2]-c[2])*0.15 - E('BLUSH_CURVE',0.020)*((rest[:,0]-c[0])/0.08)**2
         r = np.linalg.norm(rest[:,:2]-c[:2], axis=1)
-        alpha = np.power(np.clip(1.0-r/max(r.max(),1e-6),0,1), E('BLUSH_POW',1.05))*E('BLUSH_A',0.30)
+        alpha = np.power(np.clip(1.0-r/max(r.max(),1e-6),0,1), E('BLUSH_POW',1.05))*E('BLUSH_A',0.34)
         if E('BLUSH_EDGE',0.118):
             alpha *= np.clip((E('BLUSH_EDGE',0.118)-np.abs(rest[:,0]))/0.035,0,1)**0.7
         colors = np.column_stack([np.ones(len(rest)),np.ones(len(rest)),np.ones(len(rest)),alpha])
@@ -228,12 +228,12 @@ for row in range(rows):
         x = u*fw*(1-0.04*t)
         tip = (0.5+0.5*math.sin(u*11+1.3))*(0.45+0.55*(0.5+0.5*math.sin(u*4-0.7)))
         clump_c=(u+1)/2*E('CLUMPS',5)
-        notch=E('NOTCH',0.038)*(0.5+0.5*math.cos(2*math.pi*clump_c))**E('NOTCH_POW',2.2)
-        bottom = 1.682-E('FRINGE_DROP',-0.030)-0.010*au**3-0.013*corner**2-0.007*(1-au*au)-E('TIP',0.006)*tip**1.6+notch*(1-0.35*corner)
+        notch=E('NOTCH',0.042)*(0.5+0.5*math.cos(2*math.pi*clump_c))**E('NOTCH_POW',2.2)
+        bottom = 1.682-E('FRINGE_DROP',-0.034)-0.010*au**3-0.013*corner**2-0.007*(1-au*au)-E('TIP',0.006)*tip**1.6+notch*(1-0.35*corner)
         y = bottom+(E('FRINGE_H',0.106)-0.034*au*au)*t-E('FRINGE_FLAT',0.046)*t*t*(1-au*au) # malha41 domo mais chato
         # malha50 TOP_SMOOTH: variacao tip/notch da borda inferior nao pode
         # propagar ate o topo (silhueta espinhosa); amortece com t^2
-        _bs = 1.682-E('FRINGE_DROP',-0.030)-0.010*au**3-0.013*corner**2-0.007*(1-au*au)
+        _bs = 1.682-E('FRINGE_DROP',-0.034)-0.010*au**3-0.013*corner**2-0.007*(1-au*au)
         y += (_bs-bottom)*t*t*E('TOP_SMOOTH',0.85)
         clump = 0.5+0.5*math.sin(u*5.0+0.9+1.4*t)
         z = 0.184-0.038*au*au-0.034*corner*(1-t)-0.048*t*t+0.003*math.sin(t*math.pi)+E('FRINGE_Z',0.0045)*math.sin(u*math.pi*7+0.8)*(1-t)+E('CLUMP_Z',0.003)*(clump**2-0.35)*math.sin(t*math.pi)
@@ -262,7 +262,7 @@ if E('LAYER',1):  # malha45 hair cards em camadas: folha tras mais escura,
             x = u*fw*E('LAYER_W',1.03)*(1-0.04*t)
             tip = (0.5+0.5*math.sin(u*11+1.3+2.2))*(0.45+0.55*(0.5+0.5*math.sin(u*4-0.7+1.1)))
             clump_c=(u+1)/2*E('CLUMPS',5)+0.5
-            notch=E('NOTCH',0.038)*(0.5+0.5*math.cos(2*math.pi*clump_c))**E('NOTCH_POW',2.2)
+            notch=E('NOTCH',0.042)*(0.5+0.5*math.cos(2*math.pi*clump_c))**E('NOTCH_POW',2.2)
             bottom = 1.682-E('LAYER_DROP',0.016)-0.010*au**3-0.013*corner**2-0.007*(1-au*au)-E('TIP',0.006)*tip**1.6+notch*(1-0.35*corner)
             y = bottom+(E('FRINGE_H',0.106)*E('LAYER_HM',1.62)-0.034*au*au)*t-E('FRINGE_FLAT',0.046)*0.5*t*t*(1-au*au) # malha47 layer mais alta cobre escalpo c/ topo chato
             _bs = 1.682-E('LAYER_DROP',0.016)-0.010*au**3-0.013*corner**2-0.007*(1-au*au)

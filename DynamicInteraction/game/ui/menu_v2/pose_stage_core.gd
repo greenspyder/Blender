@@ -1599,10 +1599,11 @@ func _seat_male_limbs() -> void:
 		# dela e tampava a peca vertical; e o aperto nunca alcancava o
 		# seio (punho 194 mm abaixo do osso). Alvo no espaco do load
 		# (o aim translada ele -41/-83 mm depois): punho final em
-		# (+-0,30, 1,38, 0,16), sem aperto inicial; o offset do
-		# controle leva ao contato lateral no aperto cheio.
-		_ik_hand("L", Vector3(-0.30, 1.42, 0.24))
-		_ik_hand("R", Vector3(0.30, 1.42, 0.24))
+		# (+-0,27, 1,22, 0,22) malha63: maos baixas ao lado sem
+		# aperto (largas na altura do seio cruzavam o braco sobre
+		# ela); offset do controle sobe ao contato no aperto cheio.
+		_ik_hand("L", Vector3(-0.27, 1.22, 0.22))
+		_ik_hand("R", Vector3(0.27, 1.22, 0.22))
 	elif _pose_id in ["amazon", "ass"]:
 		_plant_foot_limited("L", _foot_bone_target_y())
 		_plant_foot_limited("R", _foot_bone_target_y())
