@@ -854,8 +854,9 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 				var fall := 1.0 - smoothstep(0.015, 0.135, world.distance_to(lip_c)) # olhos23: queda pela distancia a boca, chega na silhueta
 				var bulge := 0.008 * deep_frac - 0.008 * cheek_suction # olhos31: bochecha cheia sem alargar o rosto (Lucas: muito largo)
 				var lat: float = radial.dot(side)
-				# olhos31: mandibula/bochecha estreitam p/ o eixo, boca segue selada
-				var taper: float = 0.045 * fall * smoothstep(0.020, 0.095, absf(lat))
+				# A fonte GLB ja estreita mandibula/bochecha por faixa de altura.
+				# Nao somar o taper antigo: ele cria cacos na malha agora estreita.
+				var taper: float = 0.0
 				disp[vi] = (radial / r - upv * 0.35) * bulge * fall + axis * cheek_follow * fall - side * signf(lat) * taper
 				pinned[vi] = 1 # olhos23: difusao achatava o bulge, silhueta nao seguia
 			continue
