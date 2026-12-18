@@ -1370,7 +1370,7 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 				# borda inferior sobe arredondando nas laterais e
 				# mergulha no centro fechando o triangulo de pele.
 				var corner := smoothstep(0.70, 1.0, au)
-				var x := u * 0.124 * (1.0 - 0.04 * t) # olhos31: franja estreita, rosto menos largo # olhos13: mais larga, cobre escalpo # olhos12 * (1.0 - 0.16 * corner * (1.0 - t))
+				var x := u * 0.117 * (1.0 - 0.04 * t) # olhos31: franja estreita, rosto menos largo # olhos13: mais larga, cobre escalpo # olhos12 * (1.0 - 0.16 * corner * (1.0 - t))
 				# olhos15: pontas de mecha irregulares na borda (sem
 				# sulco/nervura): mergulhos assimetricos de ate ~2 mm
 				# so na borda inferior, quebrando a reta de tigela.
@@ -1418,10 +1418,10 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 				# olhos11: mecha mais larga/alta/a frente cobrindo
 				# faixa de pele da tempora e parte da orelha (ref).
 				var cy := 1.765 - 0.152 * lt # olhos28: mecha desce emoldurando a orelha como a ref # olhos18: mecha curta, sem ponta/espinho # olhos13: mecha curta, sem ponta de lamina # olhos12: mecha cobre topo da orelha
-				var cx: float = sx * (0.116 - 0.005 * lt) # olhos31: mecha fecha o rosto estreito
+				var cx: float = sx * (0.112 - 0.005 * lt) # olhos32 # olhos31: mecha fecha o rosto estreito
 				var cz := 0.060 - 0.012 * lt + 0.008 * sin(lt * PI) # olhos28: mecha mais a frente sobre a orelha
 				# olhos15: ponta da mecha afunila e arredonda (sem espinho)
-				var halfw := 0.054 * (1.0 - 0.45 * lt * lt) \
+				var halfw := 0.050 * (1.0 - 0.45 * lt * lt) \
 						* (1.0 - 0.55 * pow(smoothstep(0.68, 1.0, lt), 2.0)) # olhos31: mecha menos massa larga
 				for lk in lcols:
 					var u := -1.0 + 2.0 * float(lk) / float(lcols - 1)
@@ -3573,9 +3573,9 @@ func _build_face_draw() -> void:
 	for sx in [-1, 1]:
 		# Olhos7: abertura estreita da referencia, nao elipse/disco.
 		var eye := Vector3(0.0, -0.007, 0.0040)
-		var rx := 0.0290 # olhos29: olho maior da ref # olhos18: olho bem maior (Lucas: muito pequeno)
-		var up := 0.0056 # olhos31: olho semicerrado da ref # olhos29: semicerrado sem apagar # olhos28: amendoa mais estreita, semicerrada da ref
-		var low_h := 0.0086 # olhos31: palpebra cobre topo da iris # olhos29 # olhos28: palpebra superior cobre o topo da iris (ref), sem apagar o olho
+		var rx := 0.0310 # olhos32 olho maior rosto estreito # olhos29: olho maior da ref # olhos18: olho bem maior (Lucas: muito pequeno)
+		var up := 0.0062 # olhos32 # olhos31: olho semicerrado da ref # olhos29: semicerrado sem apagar # olhos28: amendoa mais estreita, semicerrada da ref
+		var low_h := 0.0094 # olhos32 # olhos31: palpebra cobre topo da iris # olhos29 # olhos28: palpebra superior cobre o topo da iris (ref), sem apagar o olho
 		var tilt := -float(sx) * 0.0012 # olhos11: menos inclinado/plano
 		# Base unica da orbita: cobre os recortes da malha com o tom
 		# medido na pele (254,185,161), atras de branco/iris/cilios.

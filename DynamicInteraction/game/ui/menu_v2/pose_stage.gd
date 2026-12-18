@@ -971,7 +971,7 @@ func _make_unit_torus() -> ArrayMesh:
 		var sa := sin(a)
 		# olhos24: labio inferior nao pendura
 		# olhos30: labio um pouco mais cheio no selo
-		var tube := 0.114 + 0.008 * pow(maxf(-sa, 0.0), 1.5) \
+		var tube := 0.122 + 0.008 * pow(maxf(-sa, 0.0), 1.5) \
 			 + 0.040 * maxf(sa, 0.0) - 0.042 * pow(absf(ca), 2.0) # olhos25: arco fino encostado na haste, sem crescente solto na bochecha
 		var center := Vector3(ca * 0.96, sa * (0.80 if sa > 0.0 else 0.64), 0.0) # olhos24: arco inferior recolhe ao queixo
 		var radial := Vector3(ca, sa, 0.0)
