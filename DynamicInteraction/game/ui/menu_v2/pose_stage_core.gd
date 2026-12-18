@@ -3609,8 +3609,9 @@ func _apply_player_controls() -> void:
 			_skeleton.set_bone_pose_rotation(br_idx,
 				bfr["rot"] * Quaternion(Vector3.UP, _controles.breast_turn(side, _phys_value("breast_" + side, float(_controles.breast[side]["value"])))))
 			var dent := 1.0 - 0.12 * _phys_value("hand_mass", 0.0) * _phys_value("breast_" + side, 0.0) # 0.0.5f mao-massa denta
+			var jig := 1.0 + 0.035 * _phys_value("breast_jiggle", 0.0) # 0.0.5h balanco fisico, volume conserva
 			_skeleton.set_bone_pose_scale(br_idx,
-				(bfr["scale"] as Vector3) * _controles.breast_scale(side, _phys_value("breast_" + side, float(_controles.breast[side]["value"]))) * Vector3(1.0 + (1.0 - dent) * 0.5, dent, 1.0 + (1.0 - dent) * 0.5))
+				(bfr["scale"] as Vector3) * _controles.breast_scale(side, _phys_value("breast_" + side, float(_controles.breast[side]["value"]))) * Vector3((1.0 + (1.0 - dent) * 0.5) / sqrt(jig), dent * jig, (1.0 + (1.0 - dent) * 0.5) / sqrt(jig)))
 		if _male_skeleton != null and _pose_id == "titjob":
 			_apply_male_hand_contact("breast", side)
 		elif _male_skeleton != null and _controles.opening_manual \

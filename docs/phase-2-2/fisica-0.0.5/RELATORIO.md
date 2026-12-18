@@ -239,3 +239,31 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   cantos externos no frontal; labio ainda crescente fino no
   perfil; titjob tronco/perna dele ainda no centro a direita;
   franja domo; mancha coxa opening; sistemas seguem fila.
+
+## 0.0.5h — olho equilibrado na fonte, jiggle de seio fisico
+
+- Lucas: olho grande demais. Medido: amendoa 62 mm de largura,
+  centro em +-72 mm, bulge EYE_CURVE 22 mm — oval branco saliente
+  pra fora do rosto. Variantes Godot real: A menor+bulge menor
+  (ainda oval); B amendoa 38 mm (EYE 0,62/0,92), centro +-55 mm
+  (EYE_IN 0,017), iris 0,82 (socket palido exposto); C/D socket
+  pequeno (arco preto); sonda sem cilio/sobrancelha/sombra: arco
+  preto persiste = buraco da pele do rosto; E cilio fino
+  (LASH_Y 0,45) nao era a causa; F socket tom de pele pequeno;
+  G final socket cobre o buraco em tom de pele (SOCK 0,78/1,05,
+  IN 0,010, cor 0,94/0,74/0,62) + olho B — olho menor, visivel
+  semicerrado no perfil/frontal/titjob, oval saliente e arco
+  preto quase fora. H socket com fade expos o buraco — rejeitada.
+  Defaults do bake reproduzem o GLB por md5 e61ddc54.
+- Fisica sistema restante: canal breast_jiggle subamortecido
+  (k90/c6) com alvo pela velocidade do corpo, aplicado na escala
+  do seio com volume conservado (y sobe, x/z compensam). Pose
+  segue alvo; balanco e do motor.
+- Medidas: funda 142,0 / rasa 63,5 mm, lateral 0,0/0,0, dobra
+  6 graus; ride 92,5/9,4. Testes PASS: contact_physics,
+  blow_grossa_xray, internal_anatomy, male_body_toggle,
+  pose_registry_contract.
+- Residual honesto: olho desenho planar na malha, socket oval
+  em tom de pele ainda legivel no frontal; labio crescente fino
+  no perfil; titjob tronco/perna dele no centro a direita;
+  franja domo; mancha coxa opening; sistemas seguem fila.

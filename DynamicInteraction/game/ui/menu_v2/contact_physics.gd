@@ -38,6 +38,7 @@ const CHANNELS := {
 	"hand_mass": [130.0, 20.0, 0.0, 1.0],
 	"fluid": [35.0, 6.0, 0.0, 1.0],
 	"reaction": [25.0, 8.0, 0.0, 1.0],
+	"breast_jiggle": [90.0, 6.0, -1.0, 1.0], ## 0.0.5h subamortecido: balanco do seio
 }
 
 var _x := {} ## valor fisico atual por canal
@@ -122,6 +123,7 @@ static func targets_from_contact(inp: Dictionary) -> Dictionary:
 			maxf(butt_l, maxf(butt_r, maxf(br_l, br_r)))), 0.0, 1.0),
 		# Fluido: gravidade manda no escorrimento apos o deposito.
 		"fluid": clampf(float(inp.get("fluid_amount", 0.0)), 0.0, 1.0),
+		"breast_jiggle": clampf(body_speed * 2.2, -1.0, 1.0), # alvo pela velocidade; mola oscila e assenta
 		"reaction": clampf(stim * (0.6 + 0.4 * clampf(fric / 4.0, 0.0, 1.0)), 0.0, 1.0),
 	}
 
