@@ -776,7 +776,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		var ccyc: float = float(_pose._loop_phase(_pose.frame_for_time(_time)))
 		if ccyc > 0.5:
 			cheek_suction = sin(TAU * (ccyc - 0.5))
-	var cheek_follow := lerpf(-0.004, -0.022, cheek_shallow) - 0.008 * cheek_suction # olhos22: bochecha segue o selo na retirada
+	var cheek_follow := lerpf(-0.018, -0.038, cheek_shallow) - 0.010 * cheek_suction # olhos23: mandibula/bochecha vem p/ a boca
 	var corona_env := 0.0
 	if mat_name == "skin.lips" and deep_gate > 0.0:
 		var env_r: Array = []
@@ -804,7 +804,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		# Lingua da malha nao pina: pinada no raio da haste (~65 mm)
 		# ela saia sob o queixo como lamina rosa; a ponta geometrica
 		# sob a haste ja le na rasa (loop6).
-		if mat_name == "tongue" or world.distance_to(lip_c) > 0.11:
+		if mat_name == "tongue" or world.distance_to(lip_c) > (0.145 if mat_name == "skin.face.003" else 0.11): # olhos23: campo ate a mandibula
 			continue
 		if mat_name == "skin.face.003" and _blow_eye_w(bones, weights, per, vi, skin):
 			continue # bochecha acompanha, olho/palpebra intactos
@@ -841,7 +841,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		# ~60 mm — pior 5,3-6,6 mm medido na R1).
 		if mat_name == "skin.lips" and corona_env > 0.0:
 			seal_r = maxf(seal_r, corona_env + 0.0015)
-		if mat_name == "skin.face.003" and r < seal_r + 0.012: # loop3d: exclusao larga, sem aba
+		if mat_name == "skin.face.003" and r < seal_r + 0.003: # olhos23: exclusao larga matava a bochecha (haste grossa)
 			active[vi] = 0 # loop8: fora da difusao (puxava aba pontuda marrom na funda)
 			continue
 		if r >= seal_r:
@@ -851,9 +851,10 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			# ao lip_c ja limita a 0,20 m; along limita a banda).
 			if mat_name == "skin.face.003" and r < seal_r + 0.130 \
 					and along > -0.07 and along < 0.09 and r > 0.004:
-				var fall := 1.0 - smoothstep(0.0, 0.095, r - seal_r) # olhos21: massa concentrada ao redor da boca
-				var bulge := 0.018 * deep_frac - 0.007 * cheek_suction # olhos22: cheia na funda, afunda na succao
-				disp[vi] = radial / r * bulge * fall + axis * cheek_follow * fall
+				var fall := 1.0 - smoothstep(0.015, 0.135, world.distance_to(lip_c)) # olhos23: queda pela distancia a boca, chega na silhueta
+				var bulge := 0.022 * deep_frac - 0.010 * cheek_suction # olhos23: silhueta da bochecha segue a boca
+				disp[vi] = (radial / r - upv * 0.55) * bulge * fall + axis * cheek_follow * fall # olhos23: massa desce por baixo da haste, fecha anel-mandibula
+				pinned[vi] = 1 # olhos23: difusao achatava o bulge, silhueta nao seguia
 			continue
 		var dir := radial / r if r > 0.004 else -upv
 		if mat_name == "tongue" and dir.dot(upv) > -0.15:
@@ -935,7 +936,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		# olhos22: mistura normal autorada com recalculada p/ a
 		# bochecha cheia/sugada sombrear (autorada pura = invisivel).
 		for vi in n:
-			normals[vi] = n0[vi].lerp(normals[vi], 0.15).normalized()
+			normals[vi] = n0[vi].lerp(normals[vi], 0.30).normalized() # olhos23: volume da bochecha sombreia
 	return {"v": outv, "n": normals, "b": bones, "w": weights, "n_pin": n_pin}
 
 ## Anel labial + ponta da lingua como GEOMETRIA (loop 02799cd): a
