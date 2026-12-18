@@ -215,7 +215,7 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 					nn.y += 0.10 * ((v.y - 0.935) / 0.105) * lw
 					nn.z -= 0.05 * lw
 				nn.z -= (0.30 + 0.35 * extra) * coroa * dose * soft
-				nn.y -= ((0.18 if pose_id == "opening" else 0.45) + 0.40 * extra) * dobra * dose * soft # malha58 dobra nao vira mancha na coxa
+				nn.y -= ((0.10 if pose_id == "opening" else 0.45) + 0.40 * extra) * dobra * dose * soft # 0.0.5cd mancha coxa opening mais suave # malha58 dobra nao vira mancha na coxa
 				nn.y += 0.10 * _gauss(ax, 0.10, 0.06) * _gauss(v.y, 1.05, 0.06) * dose
 				if extra > 0.0:
 					# Normais esfericas por banda: radial do centro

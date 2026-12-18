@@ -2022,3 +2022,36 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   labial cima/baixo separada, entrada badge zoom maximo,
   maos palidas, mancha coxa, franja domo menor. Sem S25;
   0.1/0.0.5 abertos.
+
+## 0.0.5cd — garganta curva baixo, mandibula recua, opening abre
+
+- Lucas: garganta curvar para baixo antes do pescoco, nao
+  para a nuca; mandibula frente estranha recuar; opening
+  abrir no meio colada no sulco; massa marrom/fio nomeados.
+  Fisica de contato runtime, nao forma congelada.
+- Variantes Godot real: A opening interior/fenda/labio mais
+  fundos — entrada le aberta no meio entre as maos; B A +
+  pele opening menos palida e normal da dobra mais suave —
+  quase igual, mancha da coxa nao moveu; C bochecha cobre
+  mais a mandibula — quase igual no blow, rejeitada como
+  frente estranha; D dobra inserida 6->9 graus comecando
+  antes (20-55 mm) e cheek_follow menor — mandibula frente
+  recua, selo rosa mais legivel, X-ray banda desce um pouco;
+  E D + centro do tubo desce 30 mm entre 65-140 mm e cauda
+  sem avanco no eixo — X-ray banda rosa curva para baixo
+  antes do pescoco, cauda roxa desce pelo pescoco sem faixa
+  horizontal ate a nuca. Final A+B+E. Erro de parse de
+  comentario inline comendo continuacao foi pego no render
+  e corrigido, comentario fora da linha da formula.
+- Medidas: blow funda 149,9 / rasa 67,2 mm, lateral
+  0,0/0,0, dobra 9; ride 92,5/9,4. PASS contact_physics
+  FAILURES 0, blow_grossa_xray FAILURES 0,
+  internal_anatomy, male_body_toggle,
+  pose_registry_contract.
+- Residual honesto: massa marrom sob a mandibula menor mas
+  presente e fio vermelho do nariz seguem (fenda/bolsa na
+  pele da fonte / DeepSeek aguardando ordem de Lucas),
+  boca arco fino sem massa labial cima/baixo separada,
+  entrada badge zoom maximo, maos palidas/fragmentadas,
+  mancha coxa, franja domo menor. Sem S25; 0.1/0.0.5
+  abertos.

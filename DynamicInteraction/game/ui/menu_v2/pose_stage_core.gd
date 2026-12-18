@@ -3235,8 +3235,8 @@ func _update_patch_lineart() -> void:
 	if _patch_lineart == null:
 		_patch_lineart = Node3D.new(); _patch_lineart.name = "PatchLineartEntrada"; add_child(_patch_lineart)
 		var skin := Color(0.94, 0.75, 0.65) # 0.0.5bw monte tom do corpo, sem borda badge # labio externo: pele levemente rosada
-		var rose := Color(0.92, 0.66, 0.60) # 0.0.5bw labio interno macio # labio interno
-		var deep := Color(0.82, 0.64, 0.60) # 0.0.5cb menos badge interior macio menos badge # 0.0.5bw interior macio menos badge # 0.0.5bu interior fundo menos badge # 0.0.5bq interior menos badge # 0.0.5bm interior escuro le aberto no meio
+		var rose := Color(0.88, 0.55, 0.52) # 0.0.5cd labio interno legivel sem badge # labio interno
+		var deep := Color(0.72, 0.48, 0.48) # 0.0.5cd interior fundo legivel # 0.0.5cb menos badge interior macio menos badge # 0.0.5bw interior macio menos badge # 0.0.5bu interior fundo menos badge # 0.0.5bq interior menos badge # 0.0.5bm interior escuro le aberto no meio
 		var line := Color(0.84, 0.66, 0.61) # 0.0.5bq lineart palida menos badge # lineart marrom-rosado da ref
 		# Interior recuado atras dos labios (profundidade da entrada).
 		_patch_interior = _patch_teardrop(0.0095, 0.027, deep) # 0.0.5bs interior abre igual ref # malha58 entrada gota estreita/alta, nao badge oval
@@ -3265,7 +3265,7 @@ func _update_patch_lineart() -> void:
 			_patch_lineart.add_child(arc)
 			_patch_lips.append([arc, 0.0, sx])
 		# Fenda central (lineart fina, alarga abrindo).
-		_patch_slit = _patch_teardrop(0.0022, 0.021, Color(0.62, 0.44, 0.46)) # 0.0.5cb fenda macia # 0.0.5bu fenda fundo
+		_patch_slit = _patch_teardrop(0.0022, 0.021, Color(0.50, 0.32, 0.36)) # 0.0.5cd fenda legivel # 0.0.5cb fenda macia # 0.0.5bu fenda fundo
 		_patch_slit.position = Vector3(0, -0.002, -0.003)
 		_patch_lineart.add_child(_patch_slit)
 		# Anus do zero: anel pequeno separado acima da entrada,
@@ -4729,7 +4729,7 @@ func _override_skin_hair_albedo() -> void:
 			if nm == "skin.001":
 				# Corpo: tom do rosto (D-N4 revisado, ver BODY_SKIN_ALBEDO_SCALE).
 				# loop15: blow sem estouro amarelo no topo do peito/clavicula.
-				scale = Vector3(1.02, 0.92, 0.94) if _pose_id == "blow_grossa" else BODY_SKIN_ALBEDO_SCALE
+				scale = Vector3(1.02, 0.92, 0.94) if _pose_id == "blow_grossa" else (Vector3(1.22, 1.02, 0.98) if _pose_id == "opening" else BODY_SKIN_ALBEDO_SCALE) # 0.0.5cd maos/corpo opening menos palidos
 				n_skin += 1
 			elif nm == "skin.face.003" or nm == "skin.face.004" or nm == "skin.lips":
 				# Lábios pálidos da referência: mesmo tratamento da pele do
