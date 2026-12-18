@@ -967,8 +967,8 @@ func _make_unit_torus() -> ArrayMesh:
 		var ca := cos(a)
 		var sa := sin(a)
 		# olhos24: labio inferior nao pendura
-		var tube := 0.135 + 0.010 * pow(maxf(-sa, 0.0), 1.5) \
-			 + 0.090 * maxf(sa, 0.0) - 0.070 * pow(absf(ca), 2.0) # olhos21: labio cheio selando, comissura afilada
+		var tube := 0.078 + 0.008 * pow(maxf(-sa, 0.0), 1.5) \
+			 + 0.034 * maxf(sa, 0.0) - 0.042 * pow(absf(ca), 2.0) # olhos25: arco fino encostado na haste, sem crescente solto na bochecha
 		var center := Vector3(ca * 0.96, sa * (0.80 if sa > 0.0 else 0.64), 0.0) # olhos24: arco inferior recolhe ao queixo
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
@@ -1083,7 +1083,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# largo e continuo bochechas+nariz, alpha maior — na base ele
 		# quase nao lia no palco.
 		var blush_shader := Shader.new()
-		blush_shader.code = "shader_type spatial;\nrender_mode unshaded, blend_mix, depth_draw_never, cull_back, fog_disabled, shadows_disabled;\nvarying vec3 lp;\nvoid vertex() { lp = VERTEX; }\nvoid fragment() { float r = length(lp.xy); ALBEDO = vec3(0.98, 0.62, 0.58); ALPHA = pow(smoothstep(1.0, 0.0, r), 1.9) * 0.42; /* olhos15: blush macio, sem oval colado */ }"
+		blush_shader.code = "shader_type spatial;\nrender_mode unshaded, blend_mix, depth_draw_never, cull_back, fog_disabled, shadows_disabled;\nvarying vec3 lp;\nvoid vertex() { lp = VERTEX; }\nvoid fragment() { float r = length(lp.xy); ALBEDO = vec3(0.98, 0.62, 0.58); ALPHA = pow(smoothstep(1.0, 0.0, r), 2.5) * 0.31; /* olhos25: gradiente macio, sem mancha dura na bochecha */ }"
 		var blush_mat := ShaderMaterial.new()
 		blush_mat.shader = blush_shader
 		blush_mat.render_priority = 10 # depois do lineart (SCREEN_TEXTURE apagava o transparente)
@@ -1163,8 +1163,8 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# boca lia pontos rosa). Agora sela no diametro local (ref 5e).
 	# Raio real da haste ~33 mm; o rmax por setor inflava p/ 72 mm
 	# (origem fora do centro) e o anel virava argola na bochecha.
-	var ring_r := clampf(shaft_r * 1.12, 0.037, 0.050) \
-		* (1.0 - 0.12 * shallow - 0.02 * suction) # olhos20: anel abraça a glande na rasa
+	var ring_r := clampf(shaft_r * 1.03, 0.034, 0.046) \
+		* (1.0 - 0.12 * shallow - 0.02 * suction) # olhos25: arco abraça a haste, sem crescente solto
 	var cam_dir0 := -axis
 	if _camera != null:
 		cam_dir0 = (_camera.global_position - origin).normalized()
@@ -1172,7 +1172,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	cam_radial0 = cam_radial0.normalized() if cam_radial0.length() > 0.2 else side
 	var ring_basis := Basis(side * ring_r * 0.97, upv * ring_r * lerpf(1.00, 1.06, shallow), # olhos19: selo fechado ao redor
 		axis * ring_r * lerpf(0.88, 1.05, shallow)) # loop9: anel encostado na bochecha, sem flutuar
-	var ring_c: Vector3 = origin.lerp(fr["lip_c"], lerpf(0.72, 0.80, shallow) + 0.05 * suction) + cam_radial0 * 0.005 # olhos24: arco encostado, nao na frente da bochecha # olhos21: arco sobre a haste sem argola
+	var ring_c: Vector3 = origin.lerp(fr["lip_c"], lerpf(0.86, 0.90, shallow) + 0.03 * suction) - cam_radial0 * 0.004 # olhos25: centro na boca, arco nao flutua na bochecha # olhos24: arco encostado, nao na frente da bochecha # olhos21: arco sobre a haste sem argola
 	var ring_proj := lerpf(-0.002, -0.014, shallow) # olhos20: sem laco na rasa # olhos19: labio na frente do selo, sem flutuar
 	_lip_ring.global_transform = Transform3D(ring_basis, ring_c + axis * ring_proj + upv * lerpf(0.002, -0.002, shallow)) # olhos24: centro sobe, sem arco no queixo # loop9: centro sobe na funda, arco superior cobre a massa marrom, arco superior cobre a massa marrom
 	if _clavicle.size() == 2 and _skeleton != null:

@@ -1380,7 +1380,7 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 				var bottom := 1.668 - 0.010 * pow(au, 3.0) \
 						- 0.013 * corner * corner \
 						- 0.007 * (1.0 - au * au) \
-						- 0.0075 * tip_dip # olhos21: pontas de mecha legiveis na borda
+						- 0.0110 * tip_dip # olhos25: pontas de mecha mais legiveis na borda
 				var y := bottom + (0.178 - 0.034 * au * au) * t # olhos24: topo sobrepoe escalpo, sem buraco # olhos15: topo mantido c/ franja baixa
 				var z := 0.184 - 0.038 * au * au - 0.034 * corner * (1.0 - t) - 0.048 * t * t \
 						+ 0.003 * sin(t * PI) + 0.0015 * sin(u * PI * 9.0) * (1.0 - t)
@@ -1389,7 +1389,7 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 				var strand := 0.76 + 0.24 * (0.5 + 0.5 * sin(u * 13.0 + t * 1.2)) # olhos19: faixas largas, sem nervura
 				# olhos15: ponta da mecha levemente mais clara na borda
 				strand *= 1.0 + 0.20 * pow(1.0 - t, 3.0) * tip_dip
-				strand *= 1.0 + 0.42 * exp(-pow((t - 0.72) * 4.5, 2.0)) # olhos19: brilho macio
+				strand *= 1.0 + 0.42 * exp(-pow((t - 0.72) * 4.5, 2.0)) # olhos19: brilho macio (olhos25: banda forte nao leu, revertida)
 				colors.append(Color(strand, strand, strand * 1.06, 1.0))
 				bones.append_array([head_bind, 0, 0, 0]); weights.append_array([1.0, 0.0, 0.0, 0.0])
 		for row in rows - 1:
@@ -1426,7 +1426,7 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 					lv.append(Vector3(cx + 0.010 * (1.0 - u * u), cy + 0.008 * u, cz + u * halfw)) # olhos12: fita lateral, nao lamina frontal
 					ln.append(Vector3(sx, 0.2, 0.25).normalized())
 					var lstrand := 0.70 + 0.30 * (0.5 + 0.5 * sin(u * 4.5 + lt * 1.0)) # olhos19: duas mechas largas
-					var lalpha := (1.0 - 0.80 * smoothstep(0.78, 1.0, lt)) * (1.0 - 0.62 * exp(-pow((u - 0.18) * 5.0, 2.0)) * (1.0 - 0.35 * lt)) # olhos19: fenda entre mechas
+					var lalpha := (1.0 - 0.80 * smoothstep(0.78, 1.0, lt)) * (1.0 - 0.62 * exp(-pow((u - 0.18) * 5.0, 2.0)) * (1.0 - 0.35 * lt)) # olhos19: fenda entre mechas (olhos25: 2a fenda expoe espinho cinza, revertida)
 					lc.append(Color(lstrand, lstrand, lstrand * 1.06, lalpha))
 					lb.append_array([head_bind, 0, 0, 0]); lw.append_array([1.0, 0.0, 0.0, 0.0])
 			for lrow in lrows - 1:
@@ -3577,7 +3577,7 @@ func _build_face_draw() -> void:
 		var tilt := -float(sx) * 0.0012 # olhos11: menos inclinado/plano
 		# Base unica da orbita: cobre os recortes da malha com o tom
 		# medido na pele (254,185,161), atras de branco/iris/cilios.
-		var socket := _face_disc(Vector3(float(sx) * 0.008, -0.007, 0.0055), 0.048 if sx < 0 else 0.044, 0.028 if sx < 0 else 0.025, Color(0.99, 0.81, 0.71))
+		var socket := _face_disc(Vector3(float(sx) * 0.008, -0.007, 0.0055), 0.048 if sx < 0 else 0.044, 0.021 if sx < 0 else 0.019, Color(0.98, 0.80, 0.71)) # olhos25: base orbital sem oval palido sob o olho
 		socket.name = "RostoBaseOrbital"; add_child(socket)
 		_front_outline["face_socket_%d" % sx] = socket
 		var almond := _face_almond(eye, rx, up, low_h, tilt, Color(0.99, 0.93, 0.89))
@@ -3626,7 +3626,7 @@ func _build_face_draw() -> void:
 		for k in 25:
 			var u := -1.0 + 2.0 * float(k) / 24.0
 			brow_pts.append(Vector3(u * 0.031, -0.0055 * (1.0 - u * u) - 0.002 * u * float(sx), 0.0)) # olhos15: arco
-		var brow_fill := _face_disc(Vector3(float(sx) * 0.014, -0.006, 0.0015), 0.047, 0.030, Color(0.99, 0.83, 0.73))
+		var brow_fill := _face_disc(Vector3(float(sx) * 0.014, -0.006, 0.0015), 0.047, 0.024, Color(0.98, 0.81, 0.72)) # olhos25
 		brow_fill.name = "RostoBaseSobrancelha"; add_child(brow_fill)
 		_front_outline["face_brow_fill_%d" % sx] = brow_fill
 		var brow := _outline_curve3d(brow_pts, 0.0036, Color(0.18, 0.11, 0.10)) # olhos19: sobrancelha legivel sob a franja
