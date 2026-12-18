@@ -4472,6 +4472,14 @@ func _update_contact_physics(delta: float) -> void:
 			var wq := _skeleton.get_bone_pose_rotation(wi)
 			_skeleton.set_bone_pose_rotation(wi,
 				wq * Quaternion(Vector3.RIGHT, 0.020 * cloth_lag))
+		# 0.0.5bk barriga fisica nas outras poses: massa mole
+		# assenta contra a velocidade do corpo, volume conserva,
+		# apoio/comprimento intactos (motor, nao pose).
+		var bjig: float = 1.0 + 0.020 * _contact_phys.value("belly_jiggle")
+		var belly_i := _skeleton.find_bone("DEF-spine.001")
+		if belly_i >= 0 and _pose_id != "blow_grossa":
+			_skeleton.set_bone_pose_scale(belly_i,
+				Vector3(1.0 / sqrt(bjig), 1.0, sqrt(bjig)))
 
 
 func _phys_value(name: String, fallback: float) -> float:

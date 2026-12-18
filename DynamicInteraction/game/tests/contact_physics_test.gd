@@ -55,6 +55,8 @@ func _initialize() -> void:
 	var still := CP.targets_from_contact({"body_speed_mps": 0.0})
 	check(float(moving["thigh_jiggle"]) > 0.4 and float(still["thigh_jiggle"]) == 0.0,
 		"coxa jiggle responde a velocidade do corpo")
+	check(float(moving["belly_jiggle"]) > 0.4 and float(still["belly_jiggle"]) == 0.0,
+		"barriga jiggle responde a velocidade do corpo")
 	# Dinamica: nasce no alvo, persegue mudanca com atraso fisico,
 	# estabiliza sem explodir e respeita limites.
 	var phys = CP.new()

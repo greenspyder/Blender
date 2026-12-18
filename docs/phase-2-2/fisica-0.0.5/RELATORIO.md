@@ -1515,3 +1515,34 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   selo ainda arco fino atras da haste, cilio shard preto,
   franja domo, bico inferior titjob. Sem S25; 0.1/0.0.5
   abertos, mais fisica nas outras poses rumo ao 0.1.
+
+## 0.0.5bk — rosto: risco era buraco da sobrancelha; barriga fisica
+
+- Lucas: boca flutuante espera Claude; ajustar outros
+  achados do rosto + mais fisica nas poses rumo ao 0.1.
+  Boca nao mexida nesta rodada.
+- Sondas: risco preto sobre o olho persistiu sem cilio
+  (bake e hide), sem malhas de cabelo, sem lineart realtime
+  (afinou), sem camada da franja (abriu escalpo); sumiu sem
+  skin.face.003/004. Causa: buraco da sobrancelha na pele
+  mostrando cabelo atras — nao era cilio shard.
+- Final C: fill RX0.034/RY0.040 fecha o buraco, franja mais
+  baixa/chata DROP-0.028 H0.046 FLAT0.070, blush macio
+  A0.11 X1.70, olho assentado Z0.140 SZ0.24 cilio
+  0.20/0.12. Risco fora funda/rasa, frontal sem oval/bege,
+  iris castanha visivel. A tubo labial quase igual e B
+  franja/blush sem ganho claro nao entraram sozinhas.
+- Fisica outras poses: canal belly_jiggle subamortecido
+  pela velocidade do corpo, aplicado DEF-spine.001 fora do
+  blow, volume conserva; teste novo PASS.
+- Plano fonte Blender limpa do rosto pos-Claude em
+  PLANO_ROSTO_FONTE_LIMPA.md.
+- Medidas blow funda 142,0/rasa 63,5 mm lateral 0,0 dobra
+  6; ride 92,4/9,4. Defaults do bake reproduzem GLB md5
+  c7f947a8. PASS contact_physics, blow_grossa_xray
+  FAILURES 0, internal_anatomy, male_body_toggle,
+  pose_registry_contract. Folha scratch fisica005bk
+  folha_005bk.jpg + zoom.
+- Residual honesto: boca flutuante/desgrudada segue
+  esperando Claude, massa marrom sob mandibula, franja
+  domo, rosto chato. Sem S25; 0.1/0.0.5 abertos.
