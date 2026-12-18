@@ -1380,7 +1380,7 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 				var bottom := 1.668 - 0.010 * pow(au, 3.0) \
 						- 0.013 * corner * corner \
 						- 0.007 * (1.0 - au * au) \
-						- 0.0048 * tip_dip # olhos19: pontas de mecha na borda
+						- 0.0075 * tip_dip # olhos21: pontas de mecha legiveis na borda
 				var y := bottom + (0.172 - 0.034 * au * au) * t # olhos15: topo mantido c/ franja baixa
 				var z := 0.184 - 0.038 * au * au - 0.034 * corner * (1.0 - t) - 0.085 * t * t \
 						+ 0.003 * sin(t * PI) + 0.0015 * sin(u * PI * 9.0) * (1.0 - t)
