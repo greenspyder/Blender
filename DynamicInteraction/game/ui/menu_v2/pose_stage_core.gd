@@ -797,7 +797,7 @@ func _setup(pose_id: String, script_path: String) -> void:
 	# pelo swing medio das coxas (smoothstep 35-85 graus vs pose base;
 	# base = peso 0, sem reconstruir malha). Pele + roupa pelo mesmo
 	# campo. Ver buttock_flexion.gd.
-	# LIMPA-OFF malha limpa v2 integrada (2026-12-15): ButtockFlexionScript.apply_to_model(_model, _skeleton, _pose_id) # buttock_flexion.gd
+	ButtockFlexionScript.apply_to_model(_model, _skeleton, _pose_id) # 0.0.5az corretivo flexao sandbox: so z, X travado
 	# Forma da boner igual a ride no posterior (Lucas 2026-12-16): so forma.
 	ButtockBonerFormaScript.apply_to_model(_model, _pose_id)
 	# Sulco legivel na luz do jogo (frente 5): normais das paredes

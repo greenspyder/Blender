@@ -62,25 +62,25 @@ static var weight_override := -1.0
 ## (secao dois-domos corrigida, edit_ass.py); a dose antiga somava
 ## sulco+AO por cima e reabria a cratera em ass/ride (peso 1).
 ## DEPTH 18->7mm, AO 0,26->0,10, normais de coroa 0,70->0,35.
-const SWING_MIN_DEG := 25.0
-const SWING_MAX_DEG := 75.0
+const SWING_MIN_DEG := 12.0
+const SWING_MAX_DEG := 45.0
 ## Direção thigh→shin no quadro da pelve na pose base (medida no
 ## palco, c7e9064; ver RELATORIO da frente). Swing = ângulo contra ela.
 const REF_THIGH_DIR := Vector3(0.0, -0.714745, 0.699385)
 
-const DEPTH := 0.011        # sulco, para dentro (+z de repouso)
+const DEPTH := 0.0        # sulco, para dentro (+z de repouso)
 const GROOVE_SIGMA := 0.024
-const LAT := 0.018          # paredes abrem lateral
+const LAT := 0.0          # paredes abrem lateral
 const WALL_X := 0.065
 const WALL_SIGMA := 0.045
 const CROWN := 0.020        # volume posterior das coroas (−z)
 const CROWN_X := 0.095
 const CROWN_SIGMA := 0.050
-const AO := 0.05            # oclusão do sulco (cor de vértice)
-const CROWN_SHADE := 0.04   # anti-lavagem local das coroas
+const AO := 0.0            # oclusão do sulco (cor de vértice)
+const CROWN_SHADE := 0.0   # anti-lavagem local das coroas
 const N_WALL := 0.30        # normal da parede para fora
 const N_CROWN := 0.35       # normal da coroa para fora
-const MAX_DISP := 0.035
+const MAX_DISP := 0.065
 ## Nadegas6 (2026-12-15, base 04eb8e2): ID pass posterior ride/ass
 ## (raycast offline sobre malha skinada do palco) mostrou a prateleira
 ## = banda sacral de repouso y 1,11-1,18 (peso coluna, z~-0,02,
@@ -92,10 +92,10 @@ const MAX_DISP := 0.035
 ## do topo sacral preenchendo o degrau, contra-escuro central na
 ## flexao. Tudo multiplicado pelo peso continuo do swing: base
 ## (swing ~0) continua sem reconstruir malha.
-const BRIDGE := 0.024       # helper transicao coluna x coxa (-z)
-const TOPARC := 0.026       # arco do topo sacral (-z, y~1,14)
-const TOPARC_X := 0.016     # abertura lateral do arco/cintura
-const LIFT := 0.55          # contra-escuro do vale na flexao
+const BRIDGE := 0.050       # helper transicao coluna x coxa (-z)
+const TOPARC := 0.040       # arco do topo sacral (-z, y~1,14)
+const TOPARC_X := 0.0     # abertura lateral do arco/cintura
+const LIFT := 0.0          # contra-escuro do vale na flexao
 
 const PANTIES_COVERED_POSES := ["base"]
 const FIELD_ROLES := ["body_011", "dress_001", "panties_001"]
@@ -147,6 +147,10 @@ static func apply_to_model(model: Node3D, skeleton: Skeleton3D, pose_id: String)
 	var result := {"weight": 0.0, "swing": {}, "moved": 0}
 	if not enabled or model == null:
 		return result
+	# 0.0.5az: so poses de flexao/perfil; base/opening/blow intactos
+	# (frente/tras perfeitas, Lucas).
+	if not (pose_id in ["ride", "ass", "amazon", "titjob"]):
+		return result
 	if model.has_meta("buttock_flexion_applied"):
 		return result
 	var swing := measure_swing(skeleton)
@@ -160,6 +164,9 @@ static func apply_to_model(model: Node3D, skeleton: Skeleton3D, pose_id: String)
 		w_mean = weight_for_swing(float(swing["mean"]))
 		w_l = weight_for_swing(float(swing.get("l", swing["mean"])))
 		w_r = weight_for_swing(float(swing.get("r", swing["mean"])))
+	# titjob ajoelhada: swing subestima a flexao do perfil (19 graus)
+	if pose_id == "titjob":
+		w_mean = maxf(w_mean, 0.65); w_l = maxf(w_l, 0.65); w_r = maxf(w_r, 0.65)
 	result["weight"] = w_mean
 	if w_mean <= 0.0 and w_l <= 0.0 and w_r <= 0.0:
 		print("[ButtockFlexion] pose %s swing medio %.1f graus: peso 0, sem efeito" \

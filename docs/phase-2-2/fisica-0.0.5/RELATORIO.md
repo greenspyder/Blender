@@ -1190,3 +1190,31 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
 - Variantes Godot real: A campo buttock_flexion metade (crown/bridge/toparc) quase nao move ride/titjob (diff 82/7px; modulo LIMPA-OFF) — revertida. B ombro forte BUTT_SHOULDER0.055 sy0.09 perfil0.042: titjob bico/prateleira pior, opening maos afundam — rejeitada, cuidado com o feio. C suave BUTT_PROFILE0.040 SHOULDER0.028 sy0.09: titjob arco menor/liso sem prateleira, ride blob menor, opening preservada — ganho modesto. D suave demais 0.034/0.020 sy0.11: opening achata, titjob pontuda — rejeitada. E final = C + labio contato tubo0.001+0.020 comissura fina (runtime). So z, x travado: frente/tras preservadas por construcao; olho Claude semicerrado mantido.
 - Defaults bake = final, reproduzem GLB md5 c962f5e6. Medidas blow funda 142,0/rasa 63,5mm lateral 0,0 dobra 6; ride 92,4/9,4. Diff final x base >10: funda 1007, rasa 713, base 382, opening 7294, titjob 2475, ride 4698, ass 8054. PASS contact_physics, blow_grossa_xray FAILURES 0, internal_anatomy, male_body_toggle, pose_registry_contract.
 - Residual honesto: ride em flexao ainda blob/prateleira (skinning da flexao, nao dose do corretivo), dobra inferior com rugas, rosto chato, franja domo, labio crescente rosa. Folha scratch fisica005ay folha_005ay.jpg. Sem S25; 0.1/0.0.5 abertos.
+
+## 0.0.5az — bunda de lado ride: corretivo de flexao do sandbox ligado, X travado
+- Lucas: bunda de lado ainda ruim (ride blob). Dose estatica do
+  bojo saturou (ax/ay); rota do sandbox soft_mass_profile_proof:
+  corretivo dirigido pelo angulo de flexao, delta so em
+  profundidade, X travado (frente/tras preservadas), helper na
+  banda de transicao coluna x coxa (4wt(1-wt), onde o LBS
+  colapsa) + arco sacral + coroa.
+- buttock_flexion.gd religado so ride/ass/amazon/titjob
+  (base/opening/blow intactos, opening diff 0); sulco/lateral/
+  AO zerados (X travado); BRIDGE0.050 TOPARC0.040 CROWN0.020
+  MAX0.065; swing 12-45 graus, titjob piso 0.65 (ajoelhada,
+  swing 19 subestima). Variantes Godot real: A campo ride/ass
+  peso1 arco ass mais redondo, titjob peso0; B gate+faixa
+  titjob 0.12 quase igual; C piso titjob arco mais cheio;
+  D final forte arco titjob mais liso/redondo, ass topo
+  redondo, ride quadril mais cheio (bunda segue atras da
+  cadeira/massa dele). Labio tubo0.001+0.016.
+- Medidas blow funda 142,0/rasa 63,5mm lateral 0,0 dobra 6;
+  ride 92,4/9,4. Diff final x base >10: titjob 10550 ride
+  27018 ass 32505 opening 0. PASS contact_physics,
+  blow_grossa_xray, internal_anatomy, male_body_toggle,
+  pose_registry_contract. Folha scratch fisica005az cmpD.jpg
+  + zoomCD.jpg.
+- Residual honesto: bico inferior do perfil titjob segue,
+  ride bunda oclusa pela cadeira/massa dele, olho Claude
+  semicerrado mantido, labio crescente rosa, franja domo.
+  Sem S25; 0.1/0.0.5 abertos.
