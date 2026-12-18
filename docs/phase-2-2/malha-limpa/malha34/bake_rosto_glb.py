@@ -185,17 +185,18 @@ for node in patch['nodes']:
     if node['name'].startswith(('face_eye','face_lash','face_low','face_lid','face_limbal','face_iris','face_pupil','face_glint')):
         c = rest.mean(0); rest = c + (rest-c)*np.array([E('EYE_X',0.64),E('EYE_Y',1.25),1.0]) # 0.0.5 olho grande/visivel
         rest[:,0] -= np.sign(c[0])*E('EYE_IN',0.020) # 0.0.5h olho p/ dentro (centro +-72mm lia saliente)
+        rest[:,2] += E('EYE_Z',0.004) # tecnica sandbox: superficie rasa com a pele, sem degrau
         if 'lash' in node['name']:
-            rest[:,0] = c[0]+(rest[:,0]-c[0])*E('LASH_X',0.55) # 0.0.5s caco externo = asa do cilio
+            rest[:,0] = c[0]+(rest[:,0]-c[0])*E('LASH_X',0.40) # 0.0.5s caco externo = asa do cilio
             rest[:,1] = c[1]+(rest[:,1]-c[1])*E('LASH_Y',0.08) # 0.0.5h cilio fino
         if 'iris' in node['name'] or 'pupil' in node['name'] or 'limbal' in node['name']:
             rest = c + (rest-c)*E('IRIS_S',1.20)
         if 'lid_shadow' in node['name']: # 0.0.5s sombra palpebra nao apaga iris
             rest[:,1] = c[1]+(rest[:,1]-c[1])*E('LID_Y',0.30)+E('LID_UP',0.016)
-        if E('EYE_CURVE',0.007): # malha41 olho menos planar, bulge z no centro
-            rr=np.linalg.norm((rest-c)[:,:2],axis=1); rest[:,2]+=E('EYE_CURVE',0.007)*np.clip(1-(rr/0.030)**2,0,1)
-        if E('EYE_WRAP',0.006): # tecnica sandbox olho: superficie curva com o rosto (plano = caco perfil)
-            rest[:,2]-=E('EYE_WRAP',0.006)*((rest[:,0]-c[0])/0.030)**2
+        if E('EYE_CURVE',0.010): # malha41 olho menos planar, bulge z no centro
+            rr=np.linalg.norm((rest-c)[:,:2],axis=1); rest[:,2]+=E('EYE_CURVE',0.010)*np.clip(1-(rr/0.030)**2,0,1)
+        if E('EYE_WRAP',0.010): # tecnica sandbox olho: superficie curva com o rosto (plano = caco perfil)
+            rest[:,2]-=E('EYE_WRAP',0.010)*((rest[:,0]-c[0])/0.030)**2
     if node['name'].startswith('Blush'):
         c = rest.mean(0); rest[:,0]=c[0]+(rest[:,0]-c[0])*E('BLUSH_X',1.40); rest[:,1]=c[1]+(rest[:,1]-c[1])*E('BLUSH_Y',1.25)
         # achata a esfera contra a bochecha: disco macio na superficie
@@ -212,9 +213,10 @@ for node in patch['nodes']:
         g['meshes'][HEAD]['primitives'].append(prim(rest, node['idx'], mat, colors))
     else:
         if 'socket' in node['name'] or 'brow_fill' in node['name']:
-            c = rest.mean(0); rest = c + (rest-c)*np.array([E('SOCK_X',0.46),E('SOCK_Y',0.44),1.0])
+            c = rest.mean(0); rest = c + (rest-c)*np.array([E('SOCK_X',0.75),E('SOCK_Y',0.62),1.0])
             rest[:,0] -= np.sign(c[0])*E('SOCK_IN',0.032) # 0.0.5h socket acompanha olho
-            node = dict(node); node['color'] = [E('SOCK_R',0.68),E('SOCK_G',0.42),E('SOCK_B',0.38),1.0]
+            rest[:,2] += E('SOCK_Z',0.004) # tecnica sandbox: recess raso, parede nao vira asa preta
+            node = dict(node); node['color'] = [E('SOCK_R',0.78),E('SOCK_G',0.54),E('SOCK_B',0.48),1.0]
             if E('SOCK_FADE',0):
                 rr = np.linalg.norm((rest-c)[:,:2]/np.maximum(np.abs(rest-c)[:,:2].max(0),1e-6),axis=1)
                 al = np.clip(1.15-rr,0,1)**1.5
