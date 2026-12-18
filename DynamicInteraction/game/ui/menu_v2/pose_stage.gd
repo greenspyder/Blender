@@ -418,6 +418,7 @@ func _blow_compress_piece(fr: Dictionary, canal_depth: float) -> void:
 		return
 	var axis: Vector3 = fr["axis"]
 	var origin: Vector3 = fr["origin"]
+	var upv: Vector3 = fr["up"]
 	var deep := clampf(canal_depth / 0.126, 0.0, 1.0)
 	var seal_amt := lerpf(0.090, 0.130, deep) # loop10 fisica selo comprime mais # rasa glande no selo, funda haste
 	var max_mm := 0.0
@@ -460,7 +461,9 @@ func _blow_compress_piece(fr: Dictionary, canal_depth: float) -> void:
 				var g_throat := exp(-pow((along - 0.085) / 0.042, 2.0)) * deep
 				var g_bulge := exp(-pow((along + 0.038) / 0.020, 2.0))
 				var g_inserted := smoothstep(-0.010, 0.050, along) * (1.0 - smoothstep(0.125, 0.165, along)) * deep
-				var frac := seal_amt * g_seal + 0.040 * g_throat + 0.420 * g_inserted - 0.022 * g_bulge # 0.0.5bs garganta comprime inserida
+				var lower := clampf(-radial.normalized().dot(upv), 0.0, 1.0)
+				# 0.0.5bv garganta comprime mais a metade inferior inserida
+				var frac := seal_amt * g_seal + 0.040 * g_throat + 0.420 * g_inserted + 0.180 * g_inserted * lower * lower - 0.022 * g_bulge
 				if absf(frac) < 0.002:
 					continue
 				var delta_w := -radial * frac

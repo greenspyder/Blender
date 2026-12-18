@@ -203,7 +203,8 @@ for node in patch['nodes']:
     if node['name'] == 'Blush2' and not E('BLUSH2',0):
         continue # 0.0.5br Blush2 entre olhos lia fio vermelho no nariz
     if node['name'].startswith('Blush'):
-        c = rest.mean(0); rest[:,0]=c[0]+(rest[:,0]-c[0])*E('BLUSH_X',1.85) # 0.0.5bu blush largo; rest[:,1]=c[1]+(rest[:,1]-c[1])*E('BLUSH_Y',1.25)
+        # 0.0.5bv blush largo; comentario fora da formula (inline anulava Y)
+        c = rest.mean(0); rest[:,0]=c[0]+(rest[:,0]-c[0])*E('BLUSH_X',1.85); rest[:,1]=c[1]+(rest[:,1]-c[1])*E('BLUSH_Y',1.25)
         # achata a esfera contra a bochecha: disco macio na superficie
         # malha58: curva p/ tras nas bordas + fade lateral -- o disco
         # plano X2.6 passava da mandibula (x ate 147mm) e lia circulo
@@ -383,11 +384,12 @@ for row in range(rows):
         tip = (0.5+0.5*math.sin(u*11+1.3))*(0.45+0.55*(0.5+0.5*math.sin(u*4-0.7)))
         clump_c=(u+1)/2*E('CLUMPS',5)
         notch=E('NOTCH',0.002)*(0.5+0.5*math.cos(2*math.pi*clump_c))**E('NOTCH_POW',2.2)
-        bottom = 1.682-E('FRINGE_DROP',-0.034) # 0.0.5bu franja baixa-0.010*au**3-0.013*corner**2-0.007*(1-au*au)-E('TIP',0.001)*tip**1.6+notch*(1-0.35*corner) # 0.0.5 franja nao cobre o olho
-        y = bottom+(E('FRINGE_H',0.043)-0.034*au*au)*t-E('FRINGE_FLAT',0.082) # 0.0.5bu domo chato*t*t*(1-au*au) # malha41 domo mais chato
+        # 0.0.5bv franja baixa/domo chato; comentarios fora das formulas
+        bottom = 1.682-E('FRINGE_DROP',-0.034)-0.010*au**3-0.013*corner**2-0.007*(1-au*au)-E('TIP',0.001)*tip**1.6+notch*(1-0.35*corner)
+        y = bottom+(E('FRINGE_H',0.043)-0.034*au*au)*t-E('FRINGE_FLAT',0.082)*t*t*(1-au*au)
         # malha50 TOP_SMOOTH: variacao tip/notch da borda inferior nao pode
         # propagar ate o topo (silhueta espinhosa); amortece com t^2
-        _bs = 1.682-E('FRINGE_DROP',-0.034) # 0.0.5bu franja baixa-0.010*au**3-0.013*corner**2-0.007*(1-au*au)
+        _bs = 1.682-E('FRINGE_DROP',-0.034)-0.010*au**3-0.013*corner**2-0.007*(1-au*au)
         y += (_bs-bottom)*t*t*E('TOP_SMOOTH',0.85)
         clump = 0.5+0.5*math.sin(u*5.0+0.9+1.4*t)
         z = 0.184-0.038*au*au-0.034*corner*(1-t)-0.048*t*t+0.003*math.sin(t*math.pi)+E('FRINGE_Z',0.002)*math.sin(u*math.pi*7+0.8)*(1-t)+E('CLUMP_Z',0.0015)*(clump**2-0.35)*math.sin(t*math.pi)
@@ -418,7 +420,8 @@ if E('LAYER',1):  # malha45 hair cards em camadas: folha tras mais escura,
             clump_c=(u+1)/2*E('CLUMPS',5)+0.5
             notch=E('NOTCH',0.002)*(0.5+0.5*math.cos(2*math.pi*clump_c))**E('NOTCH_POW',2.2)
             bottom = 1.682-E('LAYER_DROP',-0.006)-0.010*au**3-0.013*corner**2-0.007*(1-au*au)-E('TIP',0.001)*tip**1.6+notch*(1-0.35*corner)
-            y = bottom+(E('FRINGE_H',0.043)*E('LAYER_HM',3.6)-0.034*au*au)*t-E('FRINGE_FLAT',0.082) # 0.0.5bu domo chato*0.5*t*t*(1-au*au) # malha47 layer mais alta cobre escalpo c/ topo chato
+            # 0.0.5bv layer domo chato; comentario fora da formula
+            y = bottom+(E('FRINGE_H',0.043)*E('LAYER_HM',3.6)-0.034*au*au)*t-E('FRINGE_FLAT',0.082)*0.5*t*t*(1-au*au)
             _bs = 1.682-E('LAYER_DROP',-0.006)-0.010*au**3-0.013*corner**2-0.007*(1-au*au)
             y += (_bs-bottom)*t*t*E('TOP_SMOOTH',0.85)
             z = 0.184-E('LAYER_Z',0.005)-0.038*au*au-0.034*corner*(1-t)-0.048*t*t+0.003*math.sin(t*math.pi)
@@ -440,7 +443,7 @@ if E('CAP',0):  # malha43 cap de escalpo assado sob a franja: folha estendida
             corner = smoothstep(0.70,1.0,au)
             x = u*fw*E('CAP_W',1.05)*(1-0.04*max(t,0.0))
             bottom = 1.682-0.010*au**3-0.013*corner**2-0.007*(1-au*au)
-            y = bottom+(E('FRINGE_H',0.043)-0.034*au*au)*t-E('FRINGE_FLAT',0.082) # 0.0.5bu domo chato*t*t*(1-au*au)
+            y = bottom+(E('FRINGE_H',0.043)-0.034*au*au)*t-E('FRINGE_FLAT',0.082)*t*t*(1-au*au)
             z = 0.184-0.038*au*au-0.034*corner*(1-min(max(t,0.0),1.0))-0.048*t*t+0.003*math.sin(min(max(t,0.0),1.0)*math.pi)-E('CAP_ZOFF',0.008)
             cv.append([x,y,z]); cc.append([E('CAP_COL',0.35)*E('VC_R',1.05),E('CAP_COL',0.35)*E('VC_G',0.95),E('CAP_COL',0.35)*E('VC_B',1.0),1.0])
     for row in range(crows-1):

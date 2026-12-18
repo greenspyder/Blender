@@ -1829,3 +1829,33 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   nariz seguem (fenda/bolsa na pele da fonte / DeepSeek),
   boca arco fino, entrada badge zoom maximo, maos palidas,
   mancha coxa, franja domo menor. Sem S25; 0.1/0.0.5 abertos.
+
+## 0.0.5bv — blow franja venda; compressao inferior fisica
+
+- Lucas: continuar blow aqui fonte limpa fenda boca massa
+  marrom fio; vagina fisica; DeepSeek analise pronta
+  aguardando ordem, nao enviado.
+- Causa achada na folha final da bu: comentarios inline no
+  bake anulavam formulas da franja/blush (bottom/y constantes,
+  BLUSH_Y fora) — franja virou venda preta sobre os olhos e
+  escalpo aberto no blow/base, apesar do zoom da variante.
+  Comentarios movidos p/ linhas proprias; formulas restauradas
+  com DROP-0.034 FLAT0.082 BLUSH_X1.85/Y1.25. Defaults
+  reproduzem GLB md5 fcca4289.
+- Variantes Godot real: A formulas restauradas — franja volta
+  a cobrir a testa sem cobrir olhos, escalpo fechado, olho
+  castanho visivel funda/rasa/frontal; B garganta comprime
+  mais a metade inferior inserida (+0.18*lower^2, contato
+  runtime) massa marrom sob mandibula menor; C +0.30 quase
+  igual a B, moderado B mantido p/ nao achatar a peca.
+- Medidas: blow funda 142,0 / rasa 63,5 mm, lateral 0,0/0,0,
+  dobra 6; ride 92,4-92,5/9,4. Diff final x base >10:
+  funda 33.573, rasa 38.282, base 14.655 px; opening igual.
+  PASS contact_physics FAILURES 0, blow_grossa_xray
+  FAILURES 0, internal_anatomy, male_body_toggle,
+  pose_registry_contract.
+- Residual honesto: massa marrom menor mas presente, fio
+  vermelho do nariz segue, boca ainda arco fino sem massa
+  labial cima/baixo separada (fenda/bolsa na pele da fonte /
+  DeepSeek), entrada badge zoom maximo, maos palidas, mancha
+  coxa, franja domo menor. Sem S25; 0.1/0.0.5 abertos.
