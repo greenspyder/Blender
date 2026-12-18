@@ -2787,7 +2787,7 @@ func _update_blow_aim() -> void:
 		# horizontal (ref d9988248), entrada no centro dos labios,
 		# profundidade pelo engajamento e teto anatomico. O rosto
 		# nao e deformado p/ perseguir a peca; quem cede e ela.
-		caxis.y = clampf(caxis.y, -0.08, 0.02)
+		caxis.y = 0.02 # 0.0.5bz eixo contato alto: massa marrom sob mandibula menor
 		caxis = caxis.normalized()
 		var lips := _blow_lips_snapshot()
 		if lips.size() >= 8:
@@ -2798,7 +2798,7 @@ func _update_blow_aim() -> void:
 		# Lucas 2026-12-16: 54 mm lia pouco ("nem entrou"); ciclo
 		# aprofunda ate perto do teto anatomico de 60 mm, sem passar
 		# (alem dele engasgo+retracao, rosto intacto).
-		depth = lerpf(0.045, 0.145, pow(eng, 1.30)) # loop9: funda perto da base como a ref, rasa preservada
+		depth = lerpf(0.045, 0.148, pow(eng, 1.30)) # loop9: funda perto da base como a ref, rasa preservada
 	_apply_aim(entry, caxis, depth)
 
 
@@ -4349,7 +4349,7 @@ func _update_canal(delta: float) -> void:
 		# curvada inserida. Antes: profundidade 25,7 mm e lateral
 		# 23,3 mm no maximo, contra 66 mm alem dos labios.
 		var caxis: Vector3 = skin_tw["axis"]
-		caxis.y = clampf(caxis.y, -0.08, 0.02)
+		caxis.y = 0.02 # 0.0.5bz eixo contato alto: massa marrom sob mandibula menor
 		caxis = caxis.normalized()
 		var lips_s := _blow_lips_snapshot()
 		var entry_c: Vector3 = skin_tw["entry"]

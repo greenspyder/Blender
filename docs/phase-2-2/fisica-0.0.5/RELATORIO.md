@@ -1906,3 +1906,40 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   DeepSeek), boca arco fino sem massa labial separada,
   entrada badge zoom maximo, maos palidas, mancha coxa,
   franja domo menor. Sem S25; 0.1/0.0.5 abertos.
+
+## 0.0.5bz — garganta alarga, penetracao quase tudo, massa marrom menor
+
+- Lucas: massa marrom voltou; penetracao quase tudo igual a
+  referencia; garganta alargar com a peca entrando, fisica de
+  contato por diametro/profundidade, limite anatomico.
+- Medida base ad325649: funda 142,0 mm, rasa 63,5 mm,
+  lateral 0,0/0,0, dobra 6; teto garganta 150 mm. Haste
+  visivel fora da boca segue longa no quadro (pelve dele fora
+  do enquadramento), mas a profundidade ja estava perto do
+  teto; nao passar do limite anatomico.
+- Variantes Godot real: A compressao inserida 0,42->0,50,
+  metade inferior 0,18->0,26, garganta widen 5,0->9,0 mm e
+  oval y 0,62/0,72->0,68/0,80 — X-ray tubo rosa mais largo
+  ao diametro, normal quase igual. B bochecha bulge
+  0,032->0,040, follow -0,030/-0,050->-0,040/-0,065, campo
+  ate rel.upv<-0,015 — quase igual sozinha. C bolsa oral
+  maior p/ camera virou oval escuro descolado, rejeitada.
+  D profundidade maxima 0,145->0,148: funda 144,9 mm,
+  rasa 64,0 mm, dentro do teto 150. E eixo de contato
+  caxis.y fixo 0,02 (era clamp -0,08..0,02): massa marrom
+  sob a mandibula menor/clara, pixels marrons no crop da
+  bochecha 7.631->5.894 (-23%). F eixo 0,05 parecido, topo
+  mais perto do nariz, moderado E mantido.
+- Final A+B+D+E, contato runtime, nao forma congelada.
+  Folha/zoom X-ray em scratch fisica005bz-2026-12-18.
+- Medidas: blow funda 144,9 / rasa 64,0 mm, lateral
+  0,0/0,0, dobra 6; ride 92,5/9,4. PASS contact_physics
+  FAILURES 0, blow_grossa_xray FAILURES 0,
+  internal_anatomy, male_body_toggle,
+  pose_registry_contract.
+- Residual honesto: massa marrom menor mas presente, fio
+  vermelho do nariz segue, boca arco fino sem massa labial
+  cima/baixo separada (fenda/bolsa na pele da fonte /
+  DeepSeek aguardando ordem), entrada badge zoom maximo,
+  maos palidas, mancha coxa, franja domo menor. Sem S25;
+  0.1/0.0.5 abertos.

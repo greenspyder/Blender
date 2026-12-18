@@ -463,7 +463,7 @@ func _blow_compress_piece(fr: Dictionary, canal_depth: float) -> void:
 				var g_inserted := smoothstep(-0.010, 0.050, along) * (1.0 - smoothstep(0.125, 0.165, along)) * deep
 				var lower := clampf(-radial.normalized().dot(upv), 0.0, 1.0)
 				# 0.0.5bv garganta comprime mais a metade inferior inserida
-				var frac := seal_amt * g_seal + 0.040 * g_throat + 0.420 * g_inserted + 0.180 * g_inserted * lower * lower - 0.022 * g_bulge
+				var frac := seal_amt * g_seal + 0.040 * g_throat + 0.500 * g_inserted + 0.260 * g_inserted * lower * lower - 0.022 * g_bulge
 				if absf(frac) < 0.002:
 					continue
 				var delta_w := -radial * frac
@@ -582,7 +582,7 @@ func _blow_pin_ring() -> void:
 					# Ref 5e: a garganta alarga por dentro conforme a
 					# profundidade — folga fina na rasa, abrindo ate
 					# ~6 mm no fundo do engasgo (era 0,6-2,0 mm fixo).
-					var widen := 0.0008 + 0.0050 * pow(clampf(canal_depth / 0.060, 0.0, 1.0), 1.15)
+					var widen := 0.0008 + 0.0090 * pow(clampf(canal_depth / 0.060, 0.0, 1.0), 1.15)
 					# Entrada recolhida atras dos labios e tubo comprimido
 					# ao longo do eixo: o anel de entrada no plano da boca
 					# lia balao magenta no palco e a cauda autorada (240 mm)
@@ -629,7 +629,7 @@ func _blow_pin_ring() -> void:
 					# x0,50/y0,26-0,30: parede a 14-19 mm da linha
 					# central contra haste r~50 mm, dentro da peca).
 					# Topo segue mais achatado p/ nao subir ao olho.
-					var ry := tube_r * (0.62 if dy > 0.0 else 0.72)
+					var ry := tube_r * (0.68 if dy > 0.0 else 0.80)
 					var goal_c := center + side * dx * tube_r * 0.92 + upv * dy * ry
 					outv[vi] = head_xf.affine_inverse() * goal_c
 					var kc: int = 0
@@ -812,7 +812,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		if ccyc > 0.5:
 			cheek_suction = sin(TAU * (ccyc - 0.5))
 	var cheek_phys := _phys_value("cheek", cheek_shallow)
-	var cheek_follow := lerpf(-0.030, -0.050, clampf(cheek_phys, 0.0, 1.0)) - 0.012 * cheek_suction # 0.0.5bd bochecha cobre mandibula # 0.0.5 bochecha segue o selo fisico
+	var cheek_follow := lerpf(-0.040, -0.065, clampf(cheek_phys, 0.0, 1.0)) - 0.012 * cheek_suction # 0.0.5bd bochecha cobre mandibula # 0.0.5 bochecha segue o selo fisico
 	var corona_env := 0.0
 	if mat_name == "skin.lips" and deep_gate > 0.0:
 		var env_r: Array = []
@@ -886,9 +886,9 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			# cavidade). So face, perto da boca, sem olho (distancia
 			# ao lip_c ja limita a 0,20 m; along limita a banda).
 			if mat_name == "skin.face.003" and r < seal_r + 0.170 \
-					and along > -0.07 and along < 0.14 and r > 0.004 and rel.dot(upv) < -0.035: # 0.0.5bq campo abaixo da boca: fio vermelho nariz era crease do campo
-				var fall := 1.0 - smoothstep(0.015, 0.110, world.distance_to(lip_c)) # olhos23: queda pela distancia a boca, chega na silhueta
-				var bulge := 0.032 * lerpf(0.55, 1.0, clampf(cheek_phys, 0.0, 1.0)) - 0.010 * cheek_suction # 0.0.5bu termo succao restaurado (comentario inline anulava)
+					and along > -0.07 and along < 0.14 and r > 0.004 and rel.dot(upv) < -0.015: # 0.0.5bq campo abaixo da boca: fio vermelho nariz era crease do campo
+				var fall := 1.0 - smoothstep(0.015, 0.130, world.distance_to(lip_c)) # olhos23: queda pela distancia a boca, chega na silhueta
+				var bulge := 0.040 * lerpf(0.55, 1.0, clampf(cheek_phys, 0.0, 1.0)) - 0.010 * cheek_suction # 0.0.5bu termo succao restaurado (comentario inline anulava)
 				var lat: float = radial.dot(side)
 				# olhos31: mandibula/bochecha estreitam p/ o eixo, boca segue selada
 				var taper: float = 0.015 * fall * smoothstep(0.020, 0.120, absf(lat)) # malha38: taper suave, sem degrau na bochecha
