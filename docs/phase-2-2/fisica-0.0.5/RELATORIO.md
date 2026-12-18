@@ -2148,3 +2148,37 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   na pele da fonte / DeepSeek aguardando ordem), entrada
   badge zoom maximo, maos palidas, mancha coxa, franja
   domo menor, tronco diagonal. Sem S25; 0.1/0.0.5 abertos.
+
+## 0.0.5ch — bochechuda frente menor, garganta entorta peca
+
+- Lucas: reduzir bochechuda da frente (bulge/follow da
+  bochecha), labios puxados pela fisica; garganta entortar
+  a peca inserida curvando pra baixo na penetracao inteira.
+  DeepSeek detalhado preparado, aguardando ordem, nao enviado.
+- Bochecha: CHEEK_OUT 48->18 mm, JAW_OUT 25->10 mm, bulge
+  40->18, succao 10->7, cheek_follow 10-26*pull -> 4-10*pull;
+  arrasto skin.lips 10->14*pull, selo retirada 20->26*pull.
+  Tronco menos diagonal: TORSO_YAW 0,46->0,34, spine.003
+  0,42->0,32; novo canal trunk_jiggle aplicado DEF-spine.002.
+- Novo canal fisico throat_bend (mola 240 Hz, alvo por
+  profundidade+diametro do contato): garganta entorta a
+  peca inserida pra baixo (16 deg teto, piso por profundidade
+  inserida), tubo da garganta desce 55->70 mm antes do
+  pescoco, cauda sem sair pela nuca. Fora/saindo reta.
+- Opening: interior/fenda mais claros e estreitos abrindo
+  (2,20->1,70 / 3,2->2,4), dobra normal 0,10->0,04.
+- Variantes Godot real A-J lidas: A tronco frontal; B/C
+  bochecha estreita; D badge menor; E trunk jiggle; F-I
+  dobra sondada (lingua rosa exposta em I rejeitada);
+  J final dobra funda 10,4 / rasa 4,6, boca fechada na
+  glande rasa, X-ray tubo curva baixo. Folha+zoom+xray lidos.
+- Medidas: blow funda 149,9 / rasa 67,2 mm, lateral
+  0,0/0,0, dobra 10,4/4,6; ride 92,5/9,4. PASS
+  contact_physics (trunk_jiggle+throat_bend novos),
+  blow_grossa_xray FAILURES 0, internal_anatomy,
+  male_body_toggle, pose_registry_contract.
+- Residual honesto: massa marrom sob mandibula menor mas
+  presente, fio vermelho nariz segue, boca arco fino sem
+  massa labial cima/baixo separada (fenda/bolsa na pele da
+  fonte), entrada badge zoom maximo, maos palidas, mancha
+  coxa segue, franja domo menor. Sem S25; 0.1/0.0.5 abertos.

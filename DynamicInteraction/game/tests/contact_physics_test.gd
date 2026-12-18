@@ -71,10 +71,14 @@ func _initialize() -> void:
 		"quadril jiggle responde a velocidade do corpo")
 	check(float(moving["hand_jiggle"]) > 0.4 and float(still["hand_jiggle"]) == 0.0,
 		"mao jiggle responde a velocidade do corpo")
+	check(float(moving["trunk_jiggle"]) > 0.4 and float(still["trunk_jiggle"]) == 0.0,
+		"tronco jiggle responde a velocidade do corpo")
 	var garg_funda := CP.targets_from_contact({"canal": "garganta", "depth_m": 0.145, "shaft_r_m": 0.055})
 	var garg_rasa := CP.targets_from_contact({"canal": "garganta", "depth_m": 0.030, "shaft_r_m": 0.055})
 	check(float(garg_funda["throat_widen"]) > 0.9 and float(garg_rasa["throat_widen"]) < 0.5,
 		"garganta alarga com a peca entrando (fisica de contato)")
+	check(float(garg_funda["throat_bend"]) > 0.9 and float(garg_rasa["throat_bend"]) < 0.5,
+		"garganta entorta a peca inserida p/ baixo (fisica de contato)")
 	var pull_out := CP.targets_from_contact({"canal": "garganta", "depth_m": 0.090, "shaft_r_m": 0.045, "speed_mps": -0.20, "lubrication": 0.3, "friction": 2.0})
 	var push_in := CP.targets_from_contact({"canal": "garganta", "depth_m": 0.090, "shaft_r_m": 0.045, "speed_mps": 0.20, "lubrication": 0.3, "friction": 2.0})
 	var still_lip := CP.targets_from_contact({"canal": "garganta", "depth_m": 0.090, "shaft_r_m": 0.045, "speed_mps": 0.0, "lubrication": 0.3, "friction": 2.0})

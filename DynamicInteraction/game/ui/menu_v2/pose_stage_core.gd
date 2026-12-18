@@ -3236,7 +3236,7 @@ func _update_patch_lineart() -> void:
 		_patch_lineart = Node3D.new(); _patch_lineart.name = "PatchLineartEntrada"; add_child(_patch_lineart)
 		var skin := Color(0.96, 0.79, 0.68) # 0.0.5cg monte funde no corpo # 0.0.5bw monte tom do corpo, sem borda badge # labio externo: pele levemente rosada
 		var rose := Color(0.88, 0.55, 0.52) # 0.0.5cd labio interno legivel sem badge # labio interno
-		var deep := Color(0.78, 0.55, 0.52) # 0.0.5cg interior menos badge # 0.0.5cd interior fundo legivel # 0.0.5cb menos badge interior macio menos badge # 0.0.5bw interior macio menos badge # 0.0.5bu interior fundo menos badge # 0.0.5bq interior menos badge # 0.0.5bm interior escuro le aberto no meio
+		var deep := Color(0.83, 0.63, 0.59) # 0.0.5cg interior menos badge # 0.0.5cd interior fundo legivel # 0.0.5cb menos badge interior macio menos badge # 0.0.5bw interior macio menos badge # 0.0.5bu interior fundo menos badge # 0.0.5bq interior menos badge # 0.0.5bm interior escuro le aberto no meio
 		var line := Color(0.90, 0.74, 0.70) # 0.0.5bq lineart palida menos badge # lineart marrom-rosado da ref
 		# Interior recuado atras dos labios (profundidade da entrada).
 		_patch_interior = _patch_teardrop(0.0095, 0.027, deep) # 0.0.5bs interior abre igual ref # malha58 entrada gota estreita/alta, nao badge oval
@@ -3265,7 +3265,7 @@ func _update_patch_lineart() -> void:
 			_patch_lineart.add_child(arc)
 			_patch_lips.append([arc, 0.0, sx])
 		# Fenda central (lineart fina, alarga abrindo).
-		_patch_slit = _patch_teardrop(0.0022, 0.021, Color(0.58, 0.40, 0.44)) # 0.0.5cd fenda legivel # 0.0.5cb fenda macia # 0.0.5bu fenda fundo
+		_patch_slit = _patch_teardrop(0.0022, 0.021, Color(0.66, 0.48, 0.50)) # 0.0.5cd fenda legivel # 0.0.5cb fenda macia # 0.0.5bu fenda fundo
 		_patch_slit.position = Vector3(0, -0.002, -0.003)
 		_patch_lineart.add_child(_patch_slit)
 		# Anus do zero: anel pequeno separado acima da entrada,
@@ -3314,10 +3314,10 @@ func _update_patch_lineart() -> void:
 		node.position.x = float(entry[1]) + float(entry[2]) * 0.0420 * _opening_amt # 0.0.5bs labios separam fisica bandas
 		node.scale.x = 1.0 + 0.35 * _opening_amt
 	if _patch_interior != null:
-		_patch_interior.scale.x = 1.0 + 2.20 * _opening_amt # 0.0.5cg abre sem oval badge # 0.0.5bs interior abre ref
+		_patch_interior.scale.x = 1.0 + 1.70 * _opening_amt # 0.0.5cg abre sem oval badge # 0.0.5bs interior abre ref
 		_patch_interior.scale.y = 1.0 + 0.15 * _opening_amt
 	if _patch_slit != null:
-		_patch_slit.scale.x = 1.0 + 3.2 * _opening_amt # 0.0.5cg fenda sem alvo # 0.0.5bs fenda abre ref
+		_patch_slit.scale.x = 1.0 + 2.4 * _opening_amt # 0.0.5cg fenda sem alvo # 0.0.5bs fenda abre ref
 
 ## Outline frontal desenhado igual ao da entrada (Lucas 2026-12-17):
 ## boca, clavicula (saboneteira), curva inferior dos peitos, areola
@@ -3650,6 +3650,11 @@ func _apply_player_controls() -> void:
 			var hfr := _frame_bone("DEF-spine", offsets)
 			var hjig := 1.0 + 0.010 * _phys_value("hip_jiggle", 0.0) # 0.0.5bq massa do quadril fisica, volume conserva
 			_skeleton.set_bone_pose_scale(hip_idx, (hfr["scale"] as Vector3) * Vector3(hjig, 1.0, 1.0 / hjig))
+		var trunk_idx := _skeleton.find_bone("DEF-spine.002")
+		if trunk_idx >= 0:
+			var trfr := _frame_bone("DEF-spine.002", offsets)
+			var trjig := 1.0 + 0.008 * _phys_value("trunk_jiggle", 0.0) # 0.0.5ch massa do tronco fisica, volume conserva
+			_skeleton.set_bone_pose_scale(trunk_idx, (trfr["scale"] as Vector3) * Vector3(trjig, 1.0, 1.0 / trjig))
 		var hand_idx := _skeleton.find_bone("DEF-hand" + sfx)
 		if hand_idx >= 0:
 			var hfr2 := _frame_bone("DEF-hand" + sfx, offsets)
