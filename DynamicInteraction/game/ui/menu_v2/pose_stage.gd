@@ -460,7 +460,7 @@ func _blow_compress_piece(fr: Dictionary, canal_depth: float) -> void:
 				var g_throat := exp(-pow((along - 0.085) / 0.042, 2.0)) * deep
 				var g_bulge := exp(-pow((along + 0.038) / 0.020, 2.0))
 				var g_inserted := smoothstep(-0.010, 0.050, along) * (1.0 - smoothstep(0.125, 0.165, along)) * deep
-				var frac := seal_amt * g_seal + 0.040 * g_throat + 0.200 * g_inserted - 0.022 * g_bulge
+				var frac := seal_amt * g_seal + 0.040 * g_throat + 0.420 * g_inserted - 0.022 * g_bulge # 0.0.5bs garganta comprime inserida
 				if absf(frac) < 0.002:
 					continue
 				var delta_w := -radial * frac
@@ -1247,7 +1247,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			Basis(side * ring_r * 0.55, upv * (pad_h * 1.25), axis * 0.022),
 			contact_c - upv * (gap + 0.006 * mouth_phys) + cam_radial0 * ring_r * 0.16 - axis * (0.010 + 0.006 * shallow))
 		_oral_cavity.global_transform = Transform3D(
-			Basis(side * ring_r * 0.42, upv * gap * 0.55, axis * 0.014),
+			Basis(side * ring_r * 0.44, upv * gap * 0.58, axis * 0.015), # 0.0.5bs bolsa oral fenda pele legivel
 			origin + axis * 0.018 + cam_radial0 * ring_r * 0.18)
 	if _clavicle.size() == 2 and _skeleton != null:
 		for i in 2:

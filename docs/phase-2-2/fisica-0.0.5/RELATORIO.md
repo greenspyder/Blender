@@ -1754,3 +1754,30 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   franja domo, entrada badge zoom maximo. Sem S25;
   0.1/0.0.5 abertos. Proxima: vagina fisica colada no sulco
   abrindo igual referencia, ou fenda/bolsa na pele da fonte.
+
+## 0.0.5bs — vagina fisica sulco; boca bolsa/compressao
+
+- Lucas: vagina colada no sulco abrindo igual referencia
+  (bandas/maos, fisica); boca fenda na pele fonte limpa,
+  massa marrom e fio seguem nomeados. DeepSeek nao enviado.
+- Opening fisica: _opening_amt vem dos canais buttock_l/r
+  (min, mola-amortecedor contato/controle); labios separam
+  42mm/amt, interior 1+3,00x, fenda 1+4,40x, escala 0,92,
+  centro oy0,072/oz0,112 colado no sulco entre bandas;
+  maos partem com a banda (alvo +40mm no amt). Na folha de
+  tras a entrada le aberta no meio, interior escuro maior
+  entre as maos, maos na coroa das bandas.
+- Boca: compressao inserida 0,20->0,42 (garganta comprime
+  a haste inserida, contato runtime) e bolsa oral moderada
+  (0,44/0,58) — variante A bolsa grande virou oval escuro
+  na bochecha na rasa, moderada mantida. Massa marrom sob
+  a mandibula quase igual; fenda/bolsa na pele da fonte
+  segue rota nomeada, sem remendo novo.
+- Medidas: blow funda 142,0 / rasa 63,5 mm, lateral 0,0/0,0,
+  dobra 6; ride 92,5/9,4. PASS contact_physics FAILURES 0,
+  blow_grossa_xray FAILURES 0, internal_anatomy,
+  male_body_toggle, pose_registry_contract.
+- Residual honesto: entrada badge zoom maximo, anus ponto,
+  maos palidas, mancha coxa; boca arco fino, massa marrom
+  e fio vermelho do nariz seguem, franja domo. Sem S25;
+  0.1/0.0.5 abertos.
