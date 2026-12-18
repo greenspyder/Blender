@@ -3604,7 +3604,7 @@ func _apply_player_controls() -> void:
 			_skeleton.set_bone_pose_rotation(ass_idx,
 				fr["rot"] * Quaternion(Vector3.UP, _controles.buttock_roll(side, _phys_value("buttock_" + side, float(_controles.buttock[side]["value"])) if _controles.opening_manual else float(_controles.buttock[side]["value"]))))
 			# 0.0.5z perfil flexao arco (frente/tras intactos) + jiggle fisico restaurado (comentario engolia a multiplicacao)
-			var bjig := (0.87 if _pose_id in ["ride", "ass", "amazon", "titjob"] else 1.0) * (1.0 + 0.028 * _phys_value("buttock_jiggle", 0.0))
+			var bjig := (0.85 if _pose_id in ["ride", "ass", "amazon", "titjob"] else 1.0) * (1.0 + 0.028 * _phys_value("buttock_jiggle", 0.0))
 			_skeleton.set_bone_pose_scale(ass_idx, (fr["scale"] as Vector3) * Vector3(1.0 / sqrt(bjig), bjig, 1.0 / sqrt(bjig)))
 		var br_idx := _skeleton.find_bone("DEF-breast" + sfx)
 		if br_idx >= 0:

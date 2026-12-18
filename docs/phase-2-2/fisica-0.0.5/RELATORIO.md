@@ -1051,3 +1051,26 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   perfil ride/titjob bico baixo da flexao; labio crescente rosa;
   titjob braco cruza seios; franja domo; mancha coxa opening.
   Sem S25; 0.1/0.0.5 abertos.
+
+## 0.0.5aq — olho asa rosada menor/clara, bunda flexao, labio
+- Lucas: tecnica generica do Claude (anime_eye_proof) na Hibana
+  castanha; asa rosada socket; bunda flexao; labio. Variantes
+  Godot real: A parede socket menor/clara (SOCK0.88/0.56
+  WRAP0.050 cor0.80/0.56/0.50) asa rosada mais clara/menor;
+  B A + cilio menor (LASH_X0.26) + EYE_WRAP0.016 asa menor,
+  iris castanha visivel funda/rasa/frontal, sem bege oval.
+  C final = B + bunda recolhe posterior flexao 0.87->0.85 so
+  ride/ass/amazon/titjob (base/opening intactos, opening diff 0,
+  frente/tras preservadas) + labio contato tubo 0.003+0.044
+  comissura fina (runtime, nao forma congelada). Defaults bake
+  = final, md5 954b52bd reproduz GLB da variante B.
+- Medidas: funda 142,0/rasa 63,5 mm, lateral 0,0/0,0, dobra 6;
+  ride fase varia (67,8/12,6 t0 neste render). Diff final x base
+  >10: funda 2275, rasa 2931, base 1181, titjob 1430, ride 3636,
+  opening 0. PASS contact_physics, blow_grossa_xray (FAILURES 0),
+  internal_anatomy, male_body_toggle, pose_registry_contract.
+- Residual honesto: olho blow ainda estranho no perfil (asa
+  rosada menor/clara, nao fora), socket sombra presente de
+  perto; perfil ride/titjob bico baixo da flexao; labio crescente
+  rosa; titjob braco cruza seios; franja domo; mancha coxa
+  opening. Sem S25; 0.1/0.0.5 abertos.
