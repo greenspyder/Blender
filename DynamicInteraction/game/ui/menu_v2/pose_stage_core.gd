@@ -325,7 +325,9 @@ const SKIN_ALBEDO_SCALE := Vector3(0.80, 0.68, 0.62)
 ## (0,80*1,65, 0,68*1,60, 0,62*1,69) = (1,32, 1,09, 1,05). O rosto
 ## NÃO muda (mantém SKIN_ALBEDO_SCALE); o mamilo mantém a sua escala.
 const BODY_SKIN_ALBEDO_SCALE := Vector3(1.32, 1.09, 1.05)
-const HAIR_ALBEDO_SCALE := Vector3(0.82, 0.52, 0.85)
+## malha39: cabelo preto/neutro ja vem do GLB (bake malha34-37); a
+## escala lilás antiga re-roxeava a faixa do cabelo de tras. Neutra.
+const HAIR_ALBEDO_SCALE := Vector3(1.0, 1.0, 1.0)
 ## Mamilo/auréola (V-VAL-26, aparência — "Fidelidade V30"): o albedo
 ## exportado é rosa claro (skin.nipple.005 linear 0,884/0,550/0,616) e,
 ## sob a luz do palco (ambiente 1,15 + chave 0,5, V-VAL-22), ele estoura

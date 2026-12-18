@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""malha34: passa remendo do rosto p/ malha GLB + estreita mandibula/bochecha.
+"""malha39 (base malha34/35/36): passa remendo do rosto p/ malha GLB + estreita mandibula/bochecha.
 Uso: bake.py <A_estreitamento> <saida.glb>
 - olho/sobrancelha/nariz/blush desenhados (export posado) -> primitivas
   skinned no head.002 (joint DEF-spine.006), materiais rosto.* unlit
@@ -10,7 +10,8 @@ Uso: bake.py <A_estreitamento> <saida.glb>
 - estreitamento x por faixa de altura: cabeca/cabelo tras/remendos
 Fica runtime (contato): LipRing, lingua, saliva, SuckMark, garganta/canal.
 """
-import json, struct, sys, math
+import json, struct, sys, math, os
+E=lambda k,d: float(os.environ.get(k,d))
 import numpy as np
 
 WT = "/home/hatch/workspace/scratch/olhos16-2026-12-17/wt"
@@ -86,10 +87,10 @@ for mi, strength in [(HEAD,1.0),(HAIRB,0.75)]:
 # --- cabelo preto na fonte (material GLB) ---
 for m in g['materials']:
     if m.get('name') == 'hair.sam.007':
-        m['pbrMetallicRoughness']['baseColorFactor'] = [0.008,0.007,0.012,1.0]
+        m['pbrMetallicRoughness']['baseColorFactor'] = [E('HAIRF7',0.012),E('HAIRF7',0.012)*E('HAIRF7_GM',1.0),E('HAIRF7',0.012)*E('HAIRF7_BM',1.0),1.0]
         m['pbrMetallicRoughness']['roughnessFactor'] = 0.86
     if m.get('name') == 'hair.sam.009':
-        m['pbrMetallicRoughness']['baseColorFactor'] = [0.020,0.016,0.030,1.0]
+        m['pbrMetallicRoughness']['baseColorFactor'] = [E('HAIRB',0.012),E('HAIRB',0.012)*E('HAIRB_GM',1.0),E('HAIRB',0.012)*E('HAIRB_BM',1.0),1.0]
         m['pbrMetallicRoughness']['roughnessFactor'] = 0.88
     if m.get('name') == 'skin.lips':  # labio forma/cor na malha
         m['pbrMetallicRoughness']['baseColorFactor'] = [0.80,0.52,0.50,1.0]
@@ -101,7 +102,11 @@ g['meshes'][HEAD]['primitives'] = [
     if g['materials'][p['material']].get('name') not in DROP
     and not g['materials'][p['material']].get('name','').startswith('glare.')]
 
-# --- colapsa fonte hair_front no GLB (era colapso runtime olhos10) ---
+# --- fonte hair_front: colapso em repouso espalha no skinning (bandeira
+# preta ao lado da cabeca, malha39 sonda); DROP remove as primitivas
+# fonte e ficam so franja/mechas assadas abaixo ---
+if E('DROP_HAIRF_SOURCE',1):
+    g['meshes'][HAIRF]['primitives'] = []
 for p in g['meshes'][HAIRF]['primitives']:
     pos = acc(p['attributes']['POSITION'])
     pos[:] = np.column_stack([np.sign(pos[:,0])*0.07,
@@ -170,27 +175,38 @@ for node in patch['nodes']:
     if node['name'] == 'Blush2':
         rest[:,0] -= rest[:,0].mean()
     rest = narrow(rest)
+    if node['name'].startswith(('face_eye','face_lash','face_low','face_lid','face_limbal','face_iris','face_pupil','face_glint')):
+        c = rest.mean(0); rest = c + (rest-c)*np.array([E('EYE_X',1.14),E('EYE_Y',1.22),1.0])
+        if 'iris' in node['name'] or 'pupil' in node['name'] or 'limbal' in node['name']:
+            rest = c + (rest-c)*E('IRIS_S',1.12)
     if node['name'].startswith('Blush'):
         c = rest.mean(0)
         # achata a esfera contra a bochecha: disco macio na superficie
         rest[:,2] = 0.168 + (rest[:,2]-c[2])*0.15
         r = np.linalg.norm(rest[:,:2]-c[:2], axis=1)
-        alpha = np.power(np.clip(1.0-r/max(r.max(),1e-6),0,1), 1.8)*0.58
+        alpha = np.power(np.clip(1.0-r/max(r.max(),1e-6),0,1), E('BLUSH_POW',2.0))*E('BLUSH_A',0.60)
         colors = np.column_stack([np.ones(len(rest)),np.ones(len(rest)),np.ones(len(rest)),alpha])
         mat = material('rosto.blush', [0.99,0.50,0.51,1.0], blend=True)
         g['meshes'][HEAD]['primitives'].append(prim(rest, node['idx'], mat, colors))
     else:
         if 'socket' in node['name'] or 'brow_fill' in node['name']:
-            c = rest.mean(0); rest = c + (rest-c)*np.array([0.60,0.40,1.0])
-            node = dict(node); node['color'] = [0.98,0.84,0.76,1.0]
+            c = rest.mean(0); rest = c + (rest-c)*np.array([E('SOCK_X',1.0),E('SOCK_Y',0.85),1.0])
+            node = dict(node); node['color'] = [E('SOCK_R',0.97),E('SOCK_G',0.82),E('SOCK_B',0.70),1.0]
+            if E('SOCK_FADE',0):
+                rr = np.linalg.norm((rest-c)[:,:2]/np.maximum(np.abs(rest-c)[:,:2].max(0),1e-6),axis=1)
+                al = np.clip(1.15-rr,0,1)**1.5
+                cols = np.column_stack([np.ones(len(rest))]*3+[al])
+                mat = material('rosto.'+node['name'], node['color'], blend=True)
+                g['meshes'][HEAD]['primitives'].append(prim(rest, node['idx'], mat, cols))
+                continue
         mat = material('rosto.'+node['name'], node['color'])
         g['meshes'][HEAD]['primitives'].append(prim(rest, node['idx'], mat))
 
 # --- franja + mechas: formulas do runtime, agora geometria da malha ---
 def smoothstep(a,b,x):
     t = min(max((x-a)/(b-a),0.0),1.0); return t*t*(3-2*t)
-hair_mat = material('rosto.cabelo', [0.17,0.16,0.19,1.0])
-lock_mat = material('rosto.cabelo.mecha', [0.17,0.16,0.19,1.0], blend=True)
+hair_mat = material('rosto.cabelo', [E('HAIR_R',0.16),E('HAIR_G',0.15),E('HAIR_B',0.17),1.0])
+lock_mat = material('rosto.cabelo.mecha', [E('HAIR_R',0.16),E('HAIR_G',0.15),E('HAIR_B',0.17),1.0], blend=True)
 rows, cols = 18, 49
 verts=[]; colors=[]; idx=[]
 fw = 0.117*(1-A*0.5)
@@ -201,16 +217,20 @@ for row in range(rows):
         corner = smoothstep(0.70,1.0,au)
         x = u*fw*(1-0.04*t)
         tip = (0.5+0.5*math.sin(u*11+1.3))*(0.45+0.55*(0.5+0.5*math.sin(u*4-0.7)))
-        bottom = 1.682-0.010*au**3-0.013*corner**2-0.007*(1-au*au)-0.019*tip**1.6
-        y = bottom+(0.178-0.034*au*au)*t
-        z = 0.184-0.038*au*au-0.034*corner*(1-t)-0.048*t*t+0.003*math.sin(t*math.pi)+0.0045*math.sin(u*math.pi*7+0.8)*(1-t)
+        bottom = 1.682-0.010*au**3-0.013*corner**2-0.007*(1-au*au)-E('TIP',0.022)*tip**1.6
+        y = bottom+(E('FRINGE_H',0.165)-0.034*au*au)*t
+        clump = 0.5+0.5*math.sin(u*5.0+0.9+1.4*t)
+        z = 0.184-0.038*au*au-0.034*corner*(1-t)-0.048*t*t+0.003*math.sin(t*math.pi)+E('FRINGE_Z',0.0045)*math.sin(u*math.pi*7+0.8)*(1-t)+E('CLUMP_Z',0.0)*(clump**2-0.35)*math.sin(t*math.pi)
         verts.append([x,y,z])
-        strand = 0.22+1.15*(0.5+0.5*math.sin(u*13+t*1.2))
+        strand = E('STRAND_BASE',0.05)+E('STRAND_AMP',1.6)*(0.5+0.5*math.sin(u*13+t*1.2))
         strand *= 1+0.20*(1-t)**3*tip
         strand *= 1-0.22*(1-tip)**2*(1-t)**1.5
         strand *= 1+0.42*math.exp(-((t-0.72)*4.5)**2)
         strand *= 1+0.38*math.exp(-((t-0.52-0.16*u)*3.6)**2)
-        colors.append([strand*1.22, strand*0.80, strand*0.86, 1.0])
+        strand *= 1+E('BAND',0.0)*math.exp(-((t-0.66)*5.0)**2)  # angel ring
+        if E('TONES',0):  # 3 tons discretos, nao gradiente
+            strand = 0.18 if strand < 0.55 else (0.85 if strand < 1.25 else 1.75)
+        colors.append([strand*E('VC_R',1.05), strand*E('VC_G',0.95), strand*E('VC_B',1.0), 1.0])
 for row in range(rows-1):
     for k in range(cols-1):
         a = row*cols+k; idx += [a,a+1,a+cols, a+1,a+cols+1,a+cols]
@@ -219,16 +239,16 @@ for sx in (-1.0,1.0):
     lv=[]; lc=[]; li=[]; lrows,lcols = 12,9
     for lrow in range(lrows):
         lt = lrow/(lrows-1)
-        cy = 1.765-0.162*lt
-        cx = sx*(0.118*(1-A*0.6)-0.004*lt)
-        cz = (0.084 if sx>0 else 0.060)-0.012*lt+0.008*math.sin(lt*math.pi)
-        halfw = 0.058*(1-0.42*lt*lt)*(1-0.55*smoothstep(0.68,1.0,lt)**2)
+        cy = 1.765-E('LOCK_LEN',0.135)*lt
+        cx = sx*(E('LOCK_CX',0.124)*(1-A*0.6)-0.004*lt)
+        cz = ((E('LOCK_CZ',0.040)) if sx>0 else 0.060)-0.012*lt+0.008*math.sin(lt*math.pi)
+        halfw = E('LOCK_HALFW',0.046)*(1-0.42*lt*lt)*(1-0.55*smoothstep(0.68,1.0,lt)**2)
         for lk in range(lcols):
             u = -1+2*lk/(lcols-1)
             lv.append([cx+0.010*(1-u*u), cy+0.008*u-0.014*lt**6*(0.5+0.5*math.sin(u*4.5+0.6)), cz+u*halfw])
             ls = 0.22+1.15*(0.5+0.5*math.sin(u*4.5+lt))
             la = (1-0.80*smoothstep(0.78,1.0,lt))*(1-0.62*math.exp(-((u-0.18)*5)**2)*(1-0.35*lt))*(1-0.38*math.exp(-((u+0.42)*6)**2)*smoothstep(0.25,0.75,lt))
-            lc.append([ls*1.22, ls*0.80, ls*0.86, la])
+            lc.append([ls*E('VC_R',1.05), ls*E('VC_G',0.95), ls*E('VC_B',1.0), la*E('LOCK_A',1.0)])
     for lrow in range(lrows-1):
         for lk in range(lcols-1):
             a = lrow*lcols+lk; li += [a,a+1,a+lcols, a+1,a+lcols+1,a+lcols]
