@@ -1374,22 +1374,22 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 				# olhos15: pontas de mecha irregulares na borda (sem
 				# sulco/nervura): mergulhos assimetricos de ate ~2 mm
 				# so na borda inferior, quebrando a reta de tigela.
-				var tip_dip := (0.5 + 0.5 * sin(u * 17.0 + 1.3)) \
-						* (0.45 + 0.55 * (0.5 + 0.5 * sin(u * 5.0 - 0.7)))
+				var tip_dip := (0.5 + 0.5 * sin(u * 11.0 + 1.3)) \
+						* (0.45 + 0.55 * (0.5 + 0.5 * sin(u * 4.0 - 0.7))) # olhos19: mechas largas
 				# olhos15: franja mais baixa, testa menor (ref)
 				var bottom := 1.668 - 0.010 * pow(au, 3.0) \
 						- 0.013 * corner * corner \
 						- 0.007 * (1.0 - au * au) \
-						- 0.0023 * tip_dip
+						- 0.0048 * tip_dip # olhos19: pontas de mecha na borda
 				var y := bottom + (0.172 - 0.034 * au * au) * t # olhos15: topo mantido c/ franja baixa
 				var z := 0.184 - 0.038 * au * au - 0.034 * corner * (1.0 - t) - 0.085 * t * t \
 						+ 0.003 * sin(t * PI) + 0.0015 * sin(u * PI * 9.0) * (1.0 - t)
 				verts.append(Vector3(x, y, z))
 				normals.append(Vector3(u * 0.55, 0.55, 1.0).normalized())
-				var strand := 0.86 + 0.14 * (0.5 + 0.5 * sin(u * 26.0 + t * 2.5)) # olhos13: mechas na massa
+				var strand := 0.76 + 0.24 * (0.5 + 0.5 * sin(u * 13.0 + t * 1.2)) # olhos19: faixas largas, sem nervura
 				# olhos15: ponta da mecha levemente mais clara na borda
 				strand *= 1.0 + 0.20 * pow(1.0 - t, 3.0) * tip_dip
-				strand *= 1.0 + 0.55 * exp(-pow((t - 0.72) * 4.5, 2.0)) # olhos18: brilho macio do cabelo (ref), sem sulco
+				strand *= 1.0 + 0.42 * exp(-pow((t - 0.72) * 4.5, 2.0)) # olhos19: brilho macio
 				colors.append(Color(strand, strand, strand * 1.06, 1.0))
 				bones.append_array([head_bind, 0, 0, 0]); weights.append_array([1.0, 0.0, 0.0, 0.0])
 		for row in rows - 1:
@@ -1410,23 +1410,24 @@ func _shape_blow_hair_front(mi: MeshInstance3D) -> void:
 			var lv := PackedVector3Array(); var li := PackedInt32Array()
 			var lb := PackedInt32Array(); var lw := PackedFloat32Array()
 			var ln := PackedVector3Array(); var lc := PackedColorArray()
-			var lrows := 10; var lcols := 5
+			var lrows := 12; var lcols := 9 # olhos19: mecha com separacao
 			for lrow in lrows:
 				var lt := float(lrow) / float(lrows - 1)
 				# olhos11: mecha mais larga/alta/a frente cobrindo
 				# faixa de pele da tempora e parte da orelha (ref).
 				var cy := 1.765 - 0.132 * lt # olhos18: mecha curta, sem ponta/espinho # olhos13: mecha curta, sem ponta de lamina # olhos12: mecha cobre topo da orelha
 				var cx: float = sx * (0.116 - 0.005 * lt)
-				var cz := 0.042 - 0.010 * lt + 0.008 * sin(lt * PI)
+				var cz := 0.048 - 0.012 * lt + 0.008 * sin(lt * PI) # olhos19: frente cobre cunha da tempora
 				# olhos15: ponta da mecha afunila e arredonda (sem espinho)
-				var halfw := 0.050 * (1.0 - 0.45 * lt * lt) \
+				var halfw := 0.054 * (1.0 - 0.45 * lt * lt) \
 						* (1.0 - 0.55 * pow(smoothstep(0.68, 1.0, lt), 2.0))
 				for lk in lcols:
 					var u := -1.0 + 2.0 * float(lk) / float(lcols - 1)
 					lv.append(Vector3(cx + 0.010 * (1.0 - u * u), cy + 0.008 * u, cz + u * halfw)) # olhos12: fita lateral, nao lamina frontal
 					ln.append(Vector3(sx, 0.2, 0.25).normalized())
-					var lstrand := 0.86 + 0.14 * (0.5 + 0.5 * sin(u * 9.0 + lt * 1.5)) # olhos14: fio sutil
-					lc.append(Color(lstrand, lstrand, lstrand * 1.06, 1.0 - 0.80 * smoothstep(0.78, 1.0, lt))) # olhos15: ponta some suave
+					var lstrand := 0.70 + 0.30 * (0.5 + 0.5 * sin(u * 4.5 + lt * 1.0)) # olhos19: duas mechas largas
+					var lalpha := (1.0 - 0.80 * smoothstep(0.78, 1.0, lt)) * (1.0 - 0.62 * exp(-pow((u - 0.18) * 5.0, 2.0)) * (1.0 - 0.35 * lt)) # olhos19: fenda entre mechas
+					lc.append(Color(lstrand, lstrand, lstrand * 1.06, lalpha))
 					lb.append_array([head_bind, 0, 0, 0]); lw.append_array([1.0, 0.0, 0.0, 0.0])
 			for lrow in lrows - 1:
 				for lk in lcols - 1:
@@ -3628,7 +3629,9 @@ func _build_face_draw() -> void:
 		var brow_fill := _face_disc(Vector3(float(sx) * 0.014, -0.006, 0.0015), 0.047, 0.030, Color(0.99, 0.83, 0.73))
 		brow_fill.name = "RostoBaseSobrancelha"; add_child(brow_fill)
 		_front_outline["face_brow_fill_%d" % sx] = brow_fill
-		var brow := _outline_curve3d(brow_pts, 0.0032, Color(0.24, 0.16, 0.14)) # olhos15: sobrancelha macia
+		var brow := _outline_curve3d(brow_pts, 0.0036, Color(0.18, 0.11, 0.10)) # olhos19: sobrancelha legivel sob a franja
+		(brow.material_override as StandardMaterial3D).render_priority = 15
+		(brow.material_override as StandardMaterial3D).no_depth_test = true
 		brow.name = "RostoSobrancelha"; add_child(brow)
 		_front_outline["face_brow_%d" % sx] = brow
 

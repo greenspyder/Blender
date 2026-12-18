@@ -776,7 +776,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		var ccyc: float = float(_pose._loop_phase(_pose.frame_for_time(_time)))
 		if ccyc > 0.5:
 			cheek_suction = sin(TAU * (ccyc - 0.5))
-	var cheek_follow := lerpf(-0.002, -0.015, cheek_shallow) - 0.005 * cheek_suction
+	var cheek_follow := lerpf(-0.003, -0.018, cheek_shallow) - 0.007 * cheek_suction # olhos19: bochecha acompanha
 	var corona_env := 0.0
 	if mat_name == "skin.lips" and deep_gate > 0.0:
 		var env_r: Array = []
@@ -852,7 +852,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			if mat_name == "skin.face.003" and r < seal_r + 0.130 \
 					and along > -0.07 and along < 0.09 and r > 0.004:
 				var fall := 1.0 - smoothstep(0.0, 0.130, r - seal_r)
-				var bulge := 0.006 * deep_frac - 0.002 * cheek_suction # loop8: massa suave larga, sem enrugar
+				var bulge := 0.009 * deep_frac - 0.002 * cheek_suction # olhos19: bochecha cheia ao redor
 				disp[vi] = radial / r * bulge * fall + axis * cheek_follow * fall
 			continue
 		var dir := radial / r if r > 0.004 else -upv
@@ -955,15 +955,15 @@ func _make_unit_torus() -> ArrayMesh:
 	var idx := PackedInt32Array()
 	var major := 64
 	var minor := 20
-	var skin := Color(0.94, 0.76, 0.68)
-	var lip := Color(0.95, 0.79, 0.73) # palido como ref 5e/d9988248, nao vermelho (camada 2: menos saturado ainda)
-	var inner := Color(0.93, 0.73, 0.69)
+	var skin := Color(0.96, 0.78, 0.70) # olhos19: labio legivel
+	var lip := Color(0.96, 0.78, 0.72) # olhos19: rosa-palido legivel, sem vermelho
+	var inner := Color(0.92, 0.68, 0.64) # olhos19: contato interno
 	for i in major + 1:
 		var a := TAU * float(i) / float(major)
 		var ca := cos(a)
 		var sa := sin(a)
-		var tube := 0.052 + 0.046 * pow(maxf(-sa, 0.0), 1.5) \
-			 + 0.040 * maxf(sa, 0.0) - 0.026 * pow(absf(ca), 2.0) # loop3ae A: comissura afilada, sem pontinha palida
+		var tube := 0.110 + 0.090 * pow(maxf(-sa, 0.0), 1.5) \
+			 + 0.070 * maxf(sa, 0.0) - 0.055 * pow(absf(ca), 2.0) # olhos19: labio cheio, comissura afilada
 		var center := Vector3(ca * 0.96, sa * (0.80 if sa > 0.0 else 0.96), 0.0)
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
@@ -1156,17 +1156,17 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# boca lia pontos rosa). Agora sela no diametro local (ref 5e).
 	# Raio real da haste ~33 mm; o rmax por setor inflava p/ 72 mm
 	# (origem fora do centro) e o anel virava argola na bochecha.
-	var ring_r := clampf(shaft_r * 1.02, 0.034, 0.043) \
+	var ring_r := clampf(shaft_r * 1.05, 0.034, 0.046) \
 		* (1.0 - 0.03 * shallow - 0.02 * suction)
 	var cam_dir0 := -axis
 	if _camera != null:
 		cam_dir0 = (_camera.global_position - origin).normalized()
 	var cam_radial0 := cam_dir0 - axis * cam_dir0.dot(axis)
 	cam_radial0 = cam_radial0.normalized() if cam_radial0.length() > 0.2 else side
-	var ring_basis := Basis(side * ring_r * 0.94, upv * ring_r * lerpf(0.93, 0.99, shallow), # caminho 0,94/0,70-0,80: fatores levam o labio a superficie
+	var ring_basis := Basis(side * ring_r * 0.97, upv * ring_r * lerpf(0.96, 1.02, shallow), # olhos19: selo fechado ao redor
 		axis * ring_r * lerpf(0.88, 1.05, shallow)) # loop9: anel encostado na bochecha, sem flutuar
-	var ring_c: Vector3 = origin.lerp(fr["lip_c"], 0.92 + 0.05 * suction) # camada 2: centro mais junto da boca; succao acompanha a retirada
-	var ring_proj := lerpf(0.006, -0.032, shallow) # loop3ae B: comissura atras da haste na funda; + dentro, - frente
+	var ring_c: Vector3 = origin.lerp(fr["lip_c"], 0.72 + 0.05 * suction) + cam_radial0 * 0.008 # olhos19: anel no centro da haste, lado da camera
+	var ring_proj := lerpf(-0.002, -0.034, shallow) # olhos19: labio na frente do selo, sem flutuar
 	_lip_ring.global_transform = Transform3D(ring_basis, ring_c + axis * ring_proj - upv * lerpf(0.004, 0.012, shallow)) # loop9: centro sobe na funda, arco superior cobre a massa marrom, arco superior cobre a massa marrom
 	if _clavicle.size() == 2 and _skeleton != null:
 		for i in 2:
@@ -1182,10 +1182,10 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# fora do anel e cresce; no pico recolhe sob a haste (ref d9988248).
 	# Camada 2: ponta maior e mais a frente na rasa — a ponta tem de
 	# ficar visivel sob a haste (refs novas; d9988248 t=1,5 s).
-	var tongue_basis := Basis(side * (0.020 + 0.004 * shallow),
-		upv * (0.0080 + 0.0050 * shallow), axis * (0.014 + 0.012 * shallow))
-	var tongue_pos := ring_c - axis * (0.018 + 0.034 * shallow) \
-		- upv * (ring_r * lerpf(1.02, 1.28, shallow))
+	var tongue_basis := Basis(side * (0.022 + 0.005 * shallow),
+		upv * (0.0060 + 0.0090 * shallow), axis * (0.011 + 0.019 * shallow)) # olhos19: lingua recolhe na funda # olhos19: lingua sob a haste legivel
+	var tongue_pos := ring_c - axis * (0.010 + 0.042 * shallow) \
+		- upv * (ring_r * lerpf(1.05, 1.27, shallow)) # olhos19: pressiona a haste
 	_tongue_tip.global_transform = Transform3D(tongue_basis, tongue_pos)
 	var cam_dir := -axis
 	if _camera != null:
@@ -1197,9 +1197,9 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# so um pouco mais legivel que o filme base, sem placa branca.
 		var exit_saliva := _saliva[1].material_override as StandardMaterial3D
 		var exit_gloss := _saliva[0].material_override as StandardMaterial3D
-		exit_saliva.albedo_color.a = lerpf(0.070, 0.12, wet_exit) # loopdc H # loopdc C: fio legivel na funda
+		exit_saliva.albedo_color.a = lerpf(0.09, 0.14, wet_exit) # olhos19: fio legivel sem icicle
 		exit_saliva.emission_energy_multiplier = lerpf(0.025, 0.055, wet_exit)
-		exit_gloss.albedo_color.a = lerpf(0.075, 0.10, wet_exit) # loopdc C: filme molhado na funda
+		exit_gloss.albedo_color.a = lerpf(0.09, 0.12, wet_exit) # olhos19: filme molhado
 		exit_gloss.emission_energy_multiplier = lerpf(0.015, 0.035, wet_exit)
 		var lub := clampf(float(_canal_state.get("lubrication", 0.15)), 0.0, 1.0)
 		var wet := 0.45 + 0.55 * lub
@@ -1222,7 +1222,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		var strand_len := ((0.018 + 0.028 * shallow) * wet) # loopdc H: fio curto na funda + stretch * 0.6 # loopdc C
 		var thin := 1.0 - 0.4 * snap
 		_saliva[1].global_transform = Transform3D(
-			Basis(side * 0.0013 * thin, upv * strand_len * 0.5, axis * 0.0013 * thin),
+			Basis(side * 0.0018 * thin, upv * strand_len * 0.5, axis * 0.0018 * thin), # olhos19
 			ring_c - axis * (0.040 + 0.014 * shallow) + cam_radial * (ring_r * 0.94) - upv * (ring_r * 0.72 + strand_len * 0.5))
 		# 2: gota na ponta do fio (menor, junto do fio — ref: gota no
 		# labio inferior na retirada, nao blob flutuante)
@@ -1232,12 +1232,12 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		var fall := 0.016 * snap
 		var dfade := 1.0 - 0.8 * smoothstep(0.96, 0.995, cyc8)
 		_saliva[2].global_transform = Transform3D(
-			Basis(side * 0.0016 * dfade, upv * 0.0028 * dfade, axis * 0.0016 * dfade),
+			Basis(side * 0.0020 * dfade, upv * 0.0034 * dfade, axis * 0.0020 * dfade), # olhos19
 			ring_c - axis * (0.040 + 0.014 * shallow) + cam_radial * (ring_r * 0.94) - upv * (ring_r * 0.72 + strand_len + 0.005 + fall))
 		# 3: ponte fina de saliva labio->haste no canto da boca
 		var bridge_len := 0.020 + 0.030 * shallow
 		_saliva[3].global_transform = Transform3D(
-			Basis(side * 0.0032, upv * 0.0032, axis * bridge_len * 0.5),
+			Basis(side * 0.0040, upv * 0.0040, axis * bridge_len * 0.5), # olhos19: ponte labio-haste
 			ring_c - axis * (0.010 + bridge_len * 0.5) + cam_radial * (ring_r * 0.92) - upv * (ring_r * 0.38))
 		# 4: segunda faixa de brilho molhado, lado inferior da haste
 		_saliva[4].global_transform = Transform3D(
