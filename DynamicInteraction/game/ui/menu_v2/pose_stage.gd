@@ -1008,7 +1008,7 @@ func _make_unit_torus() -> ArrayMesh:
 		# 0.0.5r comissura mais fina seguindo bochecha, massa cima/baixo (contato)
 		# 0.0.5y labio contato comissura fina seguindo bochecha
 		# 0.0.5bg comissura restaurada (comentario inline anulava o termo)
-		var tube := maxf(0.004, 0.010 + 0.058 * pow(absf(sa), 1.6) + 0.062 * maxf(-sa, 0.0) - 0.046 * pow(absf(ca), 3.0))
+		var tube := maxf(0.010, 0.022 + 0.105 * pow(absf(sa), 1.6) + 0.095 * maxf(-sa, 0.0) - 0.075 * pow(absf(ca), 3.0)) # 0.0.5bh massa labial cheia: tubo 3,5mm lia fio atras da haste
 		var center := Vector3(ca * 0.94, sa * (0.98 if sa > 0.0 else 0.90), -0.12 * pow(absf(sa), 2.0)) # 0.0.5r menos laco projetado # malha88 labios superior/inferior avancam sobre a haste (contato runtime)
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
@@ -1131,7 +1131,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			pmat.roughness = 0.55
 			pad.material_override = pmat
 			pad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			pad.visible = false # 0.0.5b pads=discos rosa soltos (candB/C rejeitadas); massa vem do tubo do selo
+			pad.visible = false # 0.0.5bh pads alongados viraram ovos brancos, rejeitados; massa vem do tubo do selo
 			add_child(pad)
 			_lip_pads.append(pad)
 		_oral_cavity = MeshInstance3D.new()
@@ -1224,7 +1224,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	var ring_axis := (-upv * sin(ring_tilt) + axis * cos(ring_tilt)).normalized()
 	var ring_basis := Basis(side * ring_r * 1.02, ring_up * ring_r * lerpf(1.00, 1.04, shallow),
 		ring_axis * ring_r * lerpf(0.88, 1.05, shallow))
-	var ring_c: Vector3 = origin.lerp(fr["lip_c"], lerpf(0.83, 0.87, shallow) + 0.03 * suction) + cam_radial0 * 0.020 # 0.0.5bd selo frente da haste # 0.0.5bc centro do selo p/ camera, sem flutuar # olhos25: centro na boca, arco nao flutua na bochecha # olhos24: arco encostado, nao na frente da bochecha # olhos21: arco sobre a haste sem argola
+	var ring_c: Vector3 = origin.lerp(fr["lip_c"], lerpf(0.68, 0.74, shallow) + 0.03 * suction) + cam_radial0 * 0.055 # 0.0.5bh selo na frente da haste no perfil # 0.0.5bd selo frente da haste # 0.0.5bc centro do selo p/ camera, sem flutuar # olhos25: centro na boca, arco nao flutua na bochecha # olhos24: arco encostado, nao na frente da bochecha # olhos21: arco sobre a haste sem argola
 	var ring_proj := lerpf(-0.008, -0.018, shallow) # malha88 selo na frente do contato, acompanhando a retirada # olhos20: sem laco na rasa # olhos19: labio na frente do selo, sem flutuar
 	_lip_ring.global_transform = Transform3D(ring_basis, ring_c + axis * ring_proj + upv * lerpf(0.004, -0.001, shallow)) # 0.0.5bd # olhos24: centro sobe, sem arco no queixo # loop9: centro sobe na funda, arco superior cobre a massa marrom, arco superior cobre a massa marrom
 	# 0.0.5: pads/cavidade seguem o contato fisico (abertura,
@@ -1237,11 +1237,11 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		var pad_h := 0.008 + 0.005 * mouth_phys
 		var contact_c := origin - axis * 0.012
 		_lip_pads[0].global_transform = Transform3D(
-			Basis(side * ring_r * 0.50, upv * pad_h, axis * 0.026),
-			contact_c + upv * gap)
+			Basis(side * ring_r * 0.34, upv * (pad_h * 1.6), axis * 0.034),
+			contact_c + upv * gap + cam_radial0 * ring_r * 0.88 - axis * 0.010)
 		_lip_pads[1].global_transform = Transform3D(
-			Basis(side * ring_r * 0.62, upv * (pad_h * 2.0), axis * 0.040),
-			contact_c - upv * (gap + 0.010) - axis * 0.008 * shallow)
+			Basis(side * ring_r * 0.38, upv * (pad_h * 2.6), axis * 0.046),
+			contact_c - upv * (gap + 0.006) + cam_radial0 * ring_r * 0.88 - axis * (0.012 + 0.008 * shallow))
 		_oral_cavity.global_transform = Transform3D(
 			Basis(side * ring_r * 0.60, upv * gap * 0.88, axis * 0.010),
 			origin + axis * 0.004)

@@ -1424,3 +1424,33 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   perfil, massa marrom sob mandibula segue, bico inferior
   titjob menor/mais cheio nao fora, franja domo alto menor.
   Sem S25; 0.1/0.0.5 abertos.
+
+## 0.0.5bh — HyperDeep selo atras da haste, abertura ler
+
+- Diagnostico: tubo do selo ~3,5 mm (unidade 0.07 x raio
+  50 mm) e centro lerp 0.83 p/ lip_c dentro da bochecha —
+  anel oculto atras da haste/bochecha no perfil, so fio rosa
+  embaixo. A tubo massa cheia (0.022+0.105/0.095, comissura
+  -0.075) + cam 0.034 quase igual; B centro no contato
+  (lerp 0.68/0.74) + cam_radial 0.055: arco labial rosa
+  visivel na bochecha funda/rasa, abertura le no perfil.
+  C pads labiais alongados lado camera viraram ovos brancos
+  — rejeitados, cuidado com o feio, pads voltam ocultos.
+  Contato runtime, boca abre pelo contato medido.
+- D final = B + franja FLAT 0.058->0.064 H 0.054->0.050
+  (domo mais chato sem escalpo), olho Claude CEYE SY
+  0.64->0.60 semicerrado castanho sem oval/asa, bunda
+  LOWARC 0.126->0.140 MAX_DISP 0.085->0.095 so-z X travado
+  frente/tras preservadas. Defaults bake reproduzem GLB
+  md5 c28e89f7 (A=0.13).
+- Medidas blow funda 142,0/rasa 63,5 mm lateral 0,0/0,0
+  dobra 6; ride 92,5/9,4. Diff final x base >10: funda
+  5399 rasa 6570 base 377 opening 937 (cabelo) titjob
+  2500 ride 5851 ass 11603. PASS contact_physics,
+  blow_grossa_xray FAILURES 0, internal_anatomy,
+  male_body_toggle, pose_registry_contract. Folha scratch
+  fisica005bh folha_005bh.jpg + zoom.
+- Residual honesto: arco labial le na bochecha mas boca
+  ainda nao abre com massa cima/baixo separada pela haste;
+  massa marrom sob mandibula segue; bico inferior titjob
+  menor nao fora; franja domo. Sem S25; 0.1/0.0.5 abertos.
