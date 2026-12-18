@@ -619,3 +619,21 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   crescente rosa no perfil com fio; titjob braco dela ainda cruza
   os seios e massa dele a direita; franja domo; mancha coxa
   opening. Sem prova no S25; 0.1/0.0.5 abertos.
+
+## 0.0.5v — bege dos lados do olho casa com a pele
+
+- Lucas: olho flutuando de perto na animacao, bege dos lados
+  descolado do rosto. Era o socket em tom bege claro sobre a pele.
+- Variantes Godot real: A socket claro (0.98/0.84/0.74, SOCK_X0.92)
+  — oval palido mais visivel, rejeitada. B socket rosado de sombra
+  da pele (0.92/0.70/0.60, SOCK_X0.95) + EYE_CURVE0.004 menos bulge
+  — bege dos lados some no blush/pele, iris castanha visivel
+  funda/rasa/frontal, olho menos flutuante. C final B, defaults do
+  bake reproduzem GLB por md5 a5d59fa2.
+- Medidas: funda 142,0/rasa 63,5 mm, lateral 0,0/0,0, dobra 6;
+  ride 92,5/9,4. PASS contact_physics, blow_grossa_xray,
+  internal_anatomy, male_body_toggle, pose_registry_contract.
+- Residual honesto: olho ainda desenho planar na malha, socket
+  oval moderado de perto; labio crescente rosa no perfil; titjob
+  braco cruza seios; franja domo; mancha coxa opening. Sem prova
+  no S25; 0.1/0.0.5 abertos.

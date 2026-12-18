@@ -192,8 +192,8 @@ for node in patch['nodes']:
             rest = c + (rest-c)*E('IRIS_S',1.20)
         if 'lid_shadow' in node['name']: # 0.0.5s sombra palpebra nao apaga iris
             rest[:,1] = c[1]+(rest[:,1]-c[1])*E('LID_Y',0.30)+E('LID_UP',0.016)
-        if E('EYE_CURVE',0.008): # malha41 olho menos planar, bulge z no centro
-            rr=np.linalg.norm((rest-c)[:,:2],axis=1); rest[:,2]+=E('EYE_CURVE',0.008)*np.clip(1-(rr/0.030)**2,0,1)
+        if E('EYE_CURVE',0.004): # malha41 olho menos planar, bulge z no centro
+            rr=np.linalg.norm((rest-c)[:,:2],axis=1); rest[:,2]+=E('EYE_CURVE',0.004)*np.clip(1-(rr/0.030)**2,0,1)
     if node['name'].startswith('Blush'):
         c = rest.mean(0); rest[:,0]=c[0]+(rest[:,0]-c[0])*E('BLUSH_X',1.40); rest[:,1]=c[1]+(rest[:,1]-c[1])*E('BLUSH_Y',1.25)
         # achata a esfera contra a bochecha: disco macio na superficie
@@ -210,9 +210,9 @@ for node in patch['nodes']:
         g['meshes'][HEAD]['primitives'].append(prim(rest, node['idx'], mat, colors))
     else:
         if 'socket' in node['name'] or 'brow_fill' in node['name']:
-            c = rest.mean(0); rest = c + (rest-c)*np.array([E('SOCK_X',0.98),E('SOCK_Y',1.00),1.0])
+            c = rest.mean(0); rest = c + (rest-c)*np.array([E('SOCK_X',0.95),E('SOCK_Y',1.00),1.0])
             rest[:,0] -= np.sign(c[0])*E('SOCK_IN',0.006) # 0.0.5h socket acompanha olho
-            node = dict(node); node['color'] = [E('SOCK_R',0.95),E('SOCK_G',0.76),E('SOCK_B',0.64),1.0]
+            node = dict(node); node['color'] = [E('SOCK_R',0.92),E('SOCK_G',0.70),E('SOCK_B',0.60),1.0]
             if E('SOCK_FADE',0):
                 rr = np.linalg.norm((rest-c)[:,:2]/np.maximum(np.abs(rest-c)[:,:2].max(0),1e-6),axis=1)
                 al = np.clip(1.15-rr,0,1)**1.5
