@@ -3274,15 +3274,15 @@ func _update_patch_lineart() -> void:
 		# Anus visivel sem alvo/badge: anel unico de lineart maior e
 		# mais grosso que o anterior (sumia no palco/base), centro em
 		# tom de pele com fenda minima e crescente rosado inferior.
-		var anus_center := _patch_teardrop(0.0062, 0.0054, Color(0.96, 0.80, 0.73)) # malha60 menor/palido, sem alvo
+		var anus_center := _patch_teardrop(0.0062, 0.0054, Color(0.97, 0.83, 0.76)) # 0.0.5bo centro pele sem alvo # malha60 menor/palido, sem alvo
 		anus_center.position = Vector3(0, anus_y, 0.001)
 		_patch_lineart.add_child(anus_center)
 		var anus_in := _patch_teardrop(0.0016, 0.0030, Color(0.74, 0.55, 0.52))
 		anus_in.position = Vector3(0, anus_y, -0.001)
 		_patch_lineart.add_child(anus_in)
-		var anus_rose := _patch_arc(0, anus_y - 0.0008, 0.0066, 0.0054, PI + 0.35, TAU - 0.35, 0.0022, -0.002, Color(0.90, 0.62, 0.58))
+		var anus_rose := _patch_arc(0, anus_y - 0.0008, 0.0066, 0.0054, PI + 0.35, TAU - 0.35, 0.0016, -0.002, Color(0.92, 0.70, 0.65))
 		_patch_lineart.add_child(anus_rose)
-		var anus_ring := _patch_arc(0, anus_y, 0.0066, 0.0058, 0.0, TAU, 0.0006, -0.0025, Color(0.80, 0.64, 0.58))
+		var anus_ring := _patch_arc(0, anus_y, 0.0066, 0.0058, 0.0, TAU, 0.0004, -0.0025, Color(0.86, 0.72, 0.66))
 		_patch_lineart.add_child(anus_ring)
 	_patch_lineart.visible = (not _clothes_on) or _pose_id == "opening"
 	if not _patch_lineart.visible:
@@ -3300,7 +3300,7 @@ func _update_patch_lineart() -> void:
 	var upv := lateral.cross(post).normalized()
 	var sc := 0.80 # 0.0.5bm entrada no sulco, abre no meio
 	var oz := 0.108
-	var oy := 0.084 # 0.0.5bn lugar exato: abaixo da dobra, entre coxas (bm 0.062 alto, B 0.096 escondia) # 0.0.5bm centro no sulco (era 0.080, lugar errado)
+	var oy := 0.078 # 0.0.5bo entre sulco e dobra # 0.0.5bn lugar exato: abaixo da dobra, entre coxas (bm 0.062 alto, B 0.096 escondia) # 0.0.5bm centro no sulco (era 0.080, lugar errado)
 	var tilt := 0.15 # leve acompanhamento da pelve sem embutir a entrada (0,38 escondia)
 	var upt := (upv * cos(tilt) + post * sin(tilt)).normalized()
 	var postt := (post * cos(tilt) - upv * sin(tilt)).normalized()
@@ -3630,6 +3630,11 @@ func _apply_player_controls() -> void:
 			var ffr := _frame_bone("DEF-forearm" + sfx, offsets)
 			var fjig := 1.0 + 0.012 * _phys_value("forearm_jiggle", 0.0) # 0.0.5bn massa do antebraco fisica, volume conserva
 			_skeleton.set_bone_pose_scale(fore_idx, (ffr["scale"] as Vector3) * Vector3(fjig, 1.0, 1.0 / fjig))
+		var sh_idx := _skeleton.find_bone("DEF-shoulder" + sfx)
+		if sh_idx >= 0:
+			var sfr := _frame_bone("DEF-shoulder" + sfx, offsets)
+			var sjig := 1.0 + 0.010 * _phys_value("shoulder_jiggle", 0.0) # 0.0.5bo massa do ombro fisica, volume conserva
+			_skeleton.set_bone_pose_scale(sh_idx, (sfr["scale"] as Vector3) * Vector3(sjig, 1.0, 1.0 / sjig))
 		var calf_idx := _skeleton.find_bone("DEF-shin" + sfx)
 		if calf_idx >= 0:
 			var cfr := _frame_bone("DEF-shin" + sfx, offsets)

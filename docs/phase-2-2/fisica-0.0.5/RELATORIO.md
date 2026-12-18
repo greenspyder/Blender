@@ -1645,3 +1645,29 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   flutuante segue (fenda/bolsa fonte limpa), massa marrom
   mandibula, lagrima olho rasa, franja domo menor. Sem S25;
   0.1/0.0.5 abertos. DeepSeek/MCP ainda nao enviado.
+
+## 0.0.5bo — teto local: opening/ânus, lágrima olho, ombro físico
+
+- Lucas: vagina ainda não exatamente no lugar; melhorar nós
+  mesmos até o teto antes do DeepSeek (ainda não enviado).
+- Opening variante A: centro oy0.084->0.078 (entre sulco e
+  dobra), ânus centro tom pele, crescente/anel mais finos e
+  pálidos — menos alvo no zoom, entrada aberta no meio.
+  Quase igual na folha inteira, ganho no zoom.
+- Lágrima preta sob o olho na rasa: sondas sem cílio e sem
+  outline persiste; bake cílio menor (B), olho SY0.48/Y1.662
+  (C) quase igual, olho recuado Z0.136 (D) shard pior —
+  rejeitadas, GLB restaurado md5 74c1ca49. Residual nomeado:
+  polo inferior escuro da primitiva do olho, fonte limpa.
+- Boca flutuante segue esperando fenda/bolsa na fonte limpa
+  (técnica da prova de cabeça), sem remendo novo.
+- Mais física: canal shoulder_jiggle subamortecido pela
+  velocidade do corpo, aplicado DEF-shoulder volume conserva;
+  teste novo PASS.
+- Medidas: blow funda 142,0 / rasa 63,5 mm, lateral 0,0,
+  dobra 6°; ride 92,5/9,4. PASS contact_physics,
+  blow_grossa_xray FAILURES 0, internal_anatomy,
+  male_body_toggle, pose_registry_contract.
+- Residual honesto: entrada badge zoom máximo, mãos pálidas/
+  garra, mancha coxa, lágrima olho, boca flutuante, massa
+  marrom mandíbula, franja domo. Sem S25; 0.1/0.0.5 abertos.
