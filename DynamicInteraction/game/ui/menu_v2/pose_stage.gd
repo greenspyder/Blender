@@ -1001,14 +1001,14 @@ func _make_unit_torus() -> ArrayMesh:
 		# olhos24: labio inferior nao pendura
 		# olhos30: labio um pouco mais cheio no selo
 		# malha38: arco fino, sem fio rosa pendurado
-		var tube := 0.075 + 0.205 * pow(absf(sa), 1.7) + 0.026 * maxf(-sa, 0.0) - 0.065 * pow(absf(ca), 3.0) # 0.0.5m oval menor # 0.0.5k massa labial menos bolha, contato runtime seguindo bochecha # 0.0.5g formula restaurada (estava comentada: tubo uniforme 0,335 lia crescente rosa); massa em cima/baixo, comissura fina seguindo a bochecha
+		var tube := 0.068 + 0.185 * pow(absf(sa), 1.7) + 0.024 * maxf(-sa, 0.0) - 0.060 * pow(absf(ca), 3.0) # 0.0.5n oval menor, contato runtime # 0.0.5k massa labial menos bolha, contato runtime seguindo bochecha # 0.0.5g formula restaurada (estava comentada: tubo uniforme 0,335 lia crescente rosa); massa em cima/baixo, comissura fina seguindo a bochecha
 		var center := Vector3(ca * 0.92, sa * (0.98 if sa > 0.0 else 0.90), -0.27 * pow(absf(sa), 2.0)) # malha88 labios superior/inferior avancam sobre a haste (contato runtime)
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
 			var b := TAU * float(j) / float(minor)
 			var cb := cos(b)
 			var sb := sin(b)
-			var axial := tube * 1.00 * sb # 0.0.5m # 0.0.5k secao axial cheia moderada # loopdc F: secao achatada
+			var axial := tube * 0.92 * sb # 0.0.5n # 0.0.5k secao axial cheia moderada # loopdc F: secao achatada
 			if sb < 0.0:
 				axial *= 0.45 # achata contra o rosto, sem argola saliente
 			verts.append(center + radial * (tube * cb) + Vector3(0.0, 0.0, axial))
@@ -1253,9 +1253,9 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# Camada 2: ponta maior e mais a frente na rasa — a ponta tem de
 	# ficar visivel sob a haste (refs novas; d9988248 t=1,5 s).
 	var tongue_basis := Basis(side * (0.024 + 0.006 * shallow),
-		upv * (0.0070 + 0.0080 * shallow), axis * (0.012 + 0.018 * shallow)) # malha88 lingua sob a haste legivel # olhos19: lingua recolhe na funda # olhos19: lingua sob a haste legivel
+		upv * (0.0060 + 0.0060 * shallow), axis * (0.012 + 0.018 * shallow)) # malha88 lingua sob a haste legivel # olhos19: lingua recolhe na funda # olhos19: lingua sob a haste legivel
 	var tongue_pos := ring_c - axis * (0.010 + 0.058 * shallow) \
-		- upv * (ring_r * lerpf(1.05, 1.22, shallow)) # olhos20: lingua encaixada sob a haste # olhos19: pressiona a haste
+		- upv * (ring_r * lerpf(1.12, 1.28, shallow)) # olhos20: lingua encaixada sob a haste # olhos19: pressiona a haste
 	_tongue_tip.global_transform = Transform3D(tongue_basis, tongue_pos)
 	var cam_dir := -axis
 	if _camera != null:
@@ -1267,7 +1267,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# so um pouco mais legivel que o filme base, sem placa branca.
 		var exit_saliva := _saliva[1].material_override as StandardMaterial3D
 		var exit_gloss := _saliva[0].material_override as StandardMaterial3D
-		exit_saliva.albedo_color.a = lerpf(0.07, 0.12, wet_exit) * (0.6 + 0.4 * _phys_value("saliva", 0.5)) # olhos19: fio legivel sem icicle
+		exit_saliva.albedo_color.a = lerpf(0.05, 0.09, wet_exit) * (0.6 + 0.4 * _phys_value("saliva", 0.5)) # olhos19: fio legivel sem icicle
 		exit_saliva.emission_energy_multiplier = lerpf(0.025, 0.055, wet_exit)
 		exit_gloss.albedo_color.a = lerpf(0.03, 0.05, wet_exit) # olhos21: filme sem placa cinza
 		exit_gloss.emission_energy_multiplier = lerpf(0.015, 0.035, wet_exit)
@@ -1293,7 +1293,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# (+30 mm no pico), ROMPE no fim do ciclo (afina 40% e recolhe
 		# metade do esticamento) — d9988248 t2.8→t3.4 s.
 		var stretch := 0.030 * wet_exit * (1.0 - 0.5 * snap)
-		var strand_len := ((0.012 + 0.019 * shallow) * wet) * (1.0 + 0.30 * fluid_phys) # 0.0.5m fio curto sem icicle # 0.0.5f gravidade estica o fio # loopdc H: fio curto na funda + stretch * 0.6 # loopdc C
+		var strand_len := ((0.009 + 0.014 * shallow) * wet) * (1.0 + 0.25 * fluid_phys) # 0.0.5n fio curto sem icicle # 0.0.5f gravidade estica o fio # loopdc H: fio curto na funda + stretch * 0.6 # loopdc C
 		var thin := 1.0 - 0.4 * snap
 		_saliva[1].global_transform = Transform3D(
 			Basis(side * 0.0018 * thin, upv * strand_len * 0.5, axis * 0.0018 * thin), # olhos19
@@ -1320,7 +1320,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# 5: fio escorrendo do queixo (ref: saliva pingando do queixo)
 		# R8: acompanha a retirada (fio do queixo cresce com a haste
 		# recem-exposta e recolhe ao romper).
-		var chin_len := ((0.016 + 0.038 * shallow) * wet) + 0.012 * fluid_phys \
+		var chin_len := ((0.012 + 0.028 * shallow) * wet) + 0.010 * fluid_phys \
 			+ 0.012 * wet_exit * (1.0 - 0.5 * snap)
 		_saliva[5].global_transform = Transform3D(
 			Basis(side * 0.0012, upv * chin_len * 0.34, axis * 0.0012),
