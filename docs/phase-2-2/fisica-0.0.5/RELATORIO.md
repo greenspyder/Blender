@@ -1859,3 +1859,28 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   labial cima/baixo separada (fenda/bolsa na pele da fonte /
   DeepSeek), entrada badge zoom maximo, maos palidas, mancha
   coxa, franja domo menor. Sem S25; 0.1/0.0.5 abertos.
+
+## 0.0.5bw — blow bolsa recuada; opening menos badge; hand jiggle
+
+- Lucas: continuar blow fenda pele fonte massa marrom fio;
+  vagina badge/maos fisica; DeepSeek aguardando ordem, nao
+  enviado.
+- Variantes Godot real: A bolsa oral menor/recuada p/ lip_c
+  (0.36/0.46, lerp 0.35, cam 0.08) — oval escuro descolado
+  some funda/rasa; B monte claro (0.99/0.86/0.76) borda
+  branca badge pior, rejeitada; C monte 0.94/0.75/0.65 +
+  interior/labio macios — borda badge menor; D wrap maos
+  medial 0.050 — dedos agrupam na banda, menos garra.
+- Mais fisica: canal hand_jiggle subamortecido pela
+  velocidade do corpo, DEF-hand volume conserva; teste novo.
+- Medidas: blow funda 142,0 / rasa 63,5 mm, lateral 0,0/0,0,
+  dobra 6; ride 92,4-92,5/9,4. Diff final x base >10:
+  funda 387, rasa 635, opening 10.588, base 56 px.
+  PASS contact_physics FAILURES 0, blow_grossa_xray
+  FAILURES 0, internal_anatomy, male_body_toggle,
+  pose_registry_contract.
+- Residual honesto: massa marrom sob mandibula e fio
+  vermelho nariz seguem (fenda/bolsa na pele da fonte /
+  DeepSeek), boca arco fino sem massa labial separada,
+  entrada badge zoom maximo, maos palidas, mancha coxa,
+  franja domo menor. Sem S25; 0.1/0.0.5 abertos.

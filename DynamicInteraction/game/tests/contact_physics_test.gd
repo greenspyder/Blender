@@ -69,6 +69,8 @@ func _initialize() -> void:
 		"pescoco jiggle responde a velocidade do corpo")
 	check(float(moving["hip_jiggle"]) > 0.4 and float(still["hip_jiggle"]) == 0.0,
 		"quadril jiggle responde a velocidade do corpo")
+	check(float(moving["hand_jiggle"]) > 0.4 and float(still["hand_jiggle"]) == 0.0,
+		"mao jiggle responde a velocidade do corpo")
 	# Dinamica: nasce no alvo, persegue mudanca com atraso fisico,
 	# estabiliza sem explodir e respeita limites.
 	var phys = CP.new()

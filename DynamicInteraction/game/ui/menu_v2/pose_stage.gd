@@ -1250,8 +1250,8 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			Basis(side * ring_r * 0.55, upv * (pad_h * 1.25), axis * 0.022),
 			contact_c - upv * (gap + 0.006 * mouth_phys) + cam_radial0 * ring_r * 0.16 - axis * (0.010 + 0.006 * shallow))
 		_oral_cavity.global_transform = Transform3D(
-			Basis(side * ring_r * 0.44, upv * gap * 0.58, axis * 0.015), # 0.0.5bs bolsa oral fenda pele legivel
-			origin + axis * 0.018 + cam_radial0 * ring_r * 0.18)
+			Basis(side * ring_r * 0.36, upv * gap * 0.46, axis * 0.012),
+			origin.lerp(fr["lip_c"], 0.35) + axis * 0.010 + cam_radial0 * ring_r * 0.08) # 0.0.5bw bolsa recuada, sem oval descolado
 	if _clavicle.size() == 2 and _skeleton != null:
 		for i in 2:
 			var cheek_w := _bone_world(_skeleton, "DEF-cheek.B.L" if i == 0 else "DEF-cheek.B.R")

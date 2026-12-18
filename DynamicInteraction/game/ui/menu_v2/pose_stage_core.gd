@@ -2894,7 +2894,7 @@ func _seat_opening_hands() -> void:
 		# baixo-tras e passam ~130 mm atras da superficie. Gira DEF-hand
 		# (punho parado, palma fora) para o f_middle.01 mirar um ponto na
 		# banda, medial e a frente da coroa: dedos envolvem a banda.
-		var wrap := Vector3(sx * 0.062, target.y - 0.056, target.z + 0.042)
+		var wrap := Vector3(sx * 0.050, target.y - 0.062, target.z + 0.048) # 0.0.5bw dedos agrupam na banda, menos garra
 		for _step2 in 5:
 			_aim_bone_skel(_skeleton, "DEF-hand." + side, "DEF-f_middle.01." + side, wrap, 0.7)
 	_skeleton.force_update_all_bone_transforms()
@@ -3234,9 +3234,9 @@ func _update_patch_lineart() -> void:
 		return
 	if _patch_lineart == null:
 		_patch_lineart = Node3D.new(); _patch_lineart.name = "PatchLineartEntrada"; add_child(_patch_lineart)
-		var skin := Color(0.96, 0.79, 0.68) # labio externo: pele levemente rosada
-		var rose := Color(0.90, 0.58, 0.54) # labio interno
-		var deep := Color(0.58, 0.33, 0.35) # 0.0.5bu interior fundo menos badge # 0.0.5bq interior menos badge # 0.0.5bm interior escuro le aberto no meio
+		var skin := Color(0.94, 0.75, 0.65) # 0.0.5bw monte tom do corpo, sem borda badge # labio externo: pele levemente rosada
+		var rose := Color(0.92, 0.66, 0.60) # 0.0.5bw labio interno macio # labio interno
+		var deep := Color(0.66, 0.42, 0.42) # 0.0.5bw interior macio menos badge # 0.0.5bu interior fundo menos badge # 0.0.5bq interior menos badge # 0.0.5bm interior escuro le aberto no meio
 		var line := Color(0.84, 0.66, 0.61) # 0.0.5bq lineart palida menos badge # lineart marrom-rosado da ref
 		# Interior recuado atras dos labios (profundidade da entrada).
 		_patch_interior = _patch_teardrop(0.0095, 0.027, deep) # 0.0.5bs interior abre igual ref # malha58 entrada gota estreita/alta, nao badge oval
@@ -3650,6 +3650,11 @@ func _apply_player_controls() -> void:
 			var hfr := _frame_bone("DEF-spine", offsets)
 			var hjig := 1.0 + 0.010 * _phys_value("hip_jiggle", 0.0) # 0.0.5bq massa do quadril fisica, volume conserva
 			_skeleton.set_bone_pose_scale(hip_idx, (hfr["scale"] as Vector3) * Vector3(hjig, 1.0, 1.0 / hjig))
+		var hand_idx := _skeleton.find_bone("DEF-hand" + sfx)
+		if hand_idx >= 0:
+			var hfr2 := _frame_bone("DEF-hand" + sfx, offsets)
+			var hjig2 := 1.0 + 0.008 * _phys_value("hand_jiggle", 0.0) # 0.0.5bw massa da mao fisica, volume conserva
+			_skeleton.set_bone_pose_scale(hand_idx, (hfr2["scale"] as Vector3) * Vector3(hjig2, 1.0, 1.0 / hjig2))
 		if _male_skeleton != null and _pose_id == "titjob":
 			_apply_male_hand_contact("breast", side)
 		elif _male_skeleton != null and _controles.opening_manual \
