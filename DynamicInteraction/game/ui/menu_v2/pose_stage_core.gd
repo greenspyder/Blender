@@ -2825,7 +2825,7 @@ func _seat_opening_hands() -> void:
 		# medial/frente/baixo: palma e dedos pousam na coroa externa.
 		# Loop 9c4c4fc: alvo mais medial/alto/frente agrupou as pontas
 		# (x212-220 -> ~200mm) sobre a coroa, menos aranha.
-		var target := Vector3(sx * (0.128 + 0.008 * amt), 1.020 - 0.004 * amt, -0.115 - 0.006 * amt)
+		var target := Vector3(sx * (0.132 + 0.008 * amt), 1.020 - 0.004 * amt, -0.115 - 0.006 * amt) # malha58 palma na banda, nao sobre a entrada
 		for _step in 8:
 			_aim_bone_skel(_skeleton, "DEF-upper_arm." + side, "DEF-forearm." + side, target, 0.55)
 			_aim_bone_skel(_skeleton, "DEF-forearm." + side, "DEF-hand." + side, target, 0.7)
@@ -2834,7 +2834,7 @@ func _seat_opening_hands() -> void:
 		# baixo-tras e passam ~130 mm atras da superficie. Gira DEF-hand
 		# (punho parado, palma fora) para o f_middle.01 mirar um ponto na
 		# banda, medial e a frente da coroa: dedos envolvem a banda.
-		var wrap := Vector3(sx * 0.078, target.y - 0.060, target.z + 0.042)
+		var wrap := Vector3(sx * 0.084, target.y - 0.056, target.z + 0.042)
 		for _step2 in 5:
 			_aim_bone_skel(_skeleton, "DEF-hand." + side, "DEF-f_middle.01." + side, wrap, 0.7)
 	_skeleton.force_update_all_bone_transforms()
@@ -3179,13 +3179,13 @@ func _update_patch_lineart() -> void:
 		var deep := Color(0.82, 0.58, 0.56) # interior recuado
 		var line := Color(0.72, 0.52, 0.48) # lineart marrom-rosado da ref
 		# Interior recuado atras dos labios (profundidade da entrada).
-		_patch_interior = _patch_teardrop(0.0080, 0.022, deep)
+		_patch_interior = _patch_teardrop(0.0062, 0.024, deep) # malha58 entrada gota estreita/alta, nao badge oval
 		_patch_interior.position = Vector3(0, -0.002, 0.010)
 		_patch_lineart.add_child(_patch_interior)
 		_patch_lips = []
 		for sx in [-1.0, 1.0]:
 			# Labio externo em gota, relevo para tras (z negativo = fora).
-			var outer := _patch_mound(sx, 0.0145, 0.031, 0.0075, skin)
+			var outer := _patch_mound(sx, 0.0115, 0.034, 0.0090, skin)
 			outer.position = Vector3(sx * 0.0015, 0, -0.001)
 			_patch_lineart.add_child(outer)
 			_patch_lips.append([outer, sx * 0.0015, sx])
@@ -3194,14 +3194,14 @@ func _update_patch_lineart() -> void:
 			for k in 21:
 				var v := -1.0 + 2.0 * float(k) / 20.0
 				var prof := pow(maxf(0.0, 1.0 - v * v), 0.7)
-				pts.append(Vector2(sx * (0.0018 + 0.0022 * prof), v * 0.026))
-			var inner := _patch_curve(pts, 0.0026, -0.0045, rose)
+				pts.append(Vector2(sx * (0.0015 + 0.0018 * prof), v * 0.028))
+			var inner := _patch_curve(pts, 0.0022, -0.0045, rose)
 			_patch_lineart.add_child(inner)
 			_patch_lips.append([inner, 0.0, sx])
 			# Lineart: arco quebrado na borda externa do labio.
 			var a_from := -1.15 if sx > 0.0 else PI - 1.95
 			var a_to := 1.95 if sx > 0.0 else PI + 1.15
-			var arc := _patch_arc(sx * 0.0015, 0, 0.0155, 0.0325, a_from, a_to, 0.0007, -0.0035, line)
+			var arc := _patch_arc(sx * 0.0015, 0, 0.0125, 0.0355, a_from, a_to, 0.0005, -0.0035, line)
 			_patch_lineart.add_child(arc)
 			_patch_lips.append([arc, 0.0, sx])
 		# Fenda central (lineart fina, alarga abrindo).
@@ -3214,15 +3214,15 @@ func _update_patch_lineart() -> void:
 		# Anus visivel sem alvo/badge: anel unico de lineart maior e
 		# mais grosso que o anterior (sumia no palco/base), centro em
 		# tom de pele com fenda minima e crescente rosado inferior.
-		var anus_center := _patch_teardrop(0.0086, 0.0074, Color(0.95, 0.72, 0.66))
+		var anus_center := _patch_teardrop(0.0072, 0.0062, Color(0.96, 0.78, 0.70)) # malha58 anus visivel sem alvo
 		anus_center.position = Vector3(0, anus_y, 0.001)
 		_patch_lineart.add_child(anus_center)
-		var anus_in := _patch_teardrop(0.0026, 0.0044, Color(0.62, 0.38, 0.38))
+		var anus_in := _patch_teardrop(0.0020, 0.0036, Color(0.68, 0.46, 0.44))
 		anus_in.position = Vector3(0, anus_y, -0.001)
 		_patch_lineart.add_child(anus_in)
-		var anus_rose := _patch_arc(0, anus_y - 0.0008, 0.0078, 0.0064, PI + 0.35, TAU - 0.35, 0.0032, -0.002, Color(0.88, 0.52, 0.50))
+		var anus_rose := _patch_arc(0, anus_y - 0.0008, 0.0066, 0.0054, PI + 0.35, TAU - 0.35, 0.0022, -0.002, Color(0.90, 0.62, 0.58))
 		_patch_lineart.add_child(anus_rose)
-		var anus_ring := _patch_arc(0, anus_y, 0.0090, 0.0078, 0.0, TAU, 0.0010, -0.0025, Color(0.70, 0.50, 0.46))
+		var anus_ring := _patch_arc(0, anus_y, 0.0076, 0.0066, 0.0, TAU, 0.0008, -0.0025, Color(0.76, 0.58, 0.52))
 		_patch_lineart.add_child(anus_ring)
 	_patch_lineart.visible = (not _clothes_on) or _pose_id == "opening"
 	if not _patch_lineart.visible:
@@ -3251,13 +3251,13 @@ func _update_patch_lineart() -> void:
 	# alargam e os montes cobrem os fragmentos do patch ao lado.
 	for entry in _patch_lips:
 		var node := entry[0] as Node3D
-		node.position.x = float(entry[1]) + float(entry[2]) * 0.0090 * _opening_amt
+		node.position.x = float(entry[1]) + float(entry[2]) * 0.0070 * _opening_amt
 		node.scale.x = 1.0 + 0.35 * _opening_amt
 	if _patch_interior != null:
-		_patch_interior.scale.x = 1.0 + 1.05 * _opening_amt
+		_patch_interior.scale.x = 1.0 + 0.85 * _opening_amt
 		_patch_interior.scale.y = 1.0 + 0.15 * _opening_amt
 	if _patch_slit != null:
-		_patch_slit.scale.x = 1.0 + 1.8 * _opening_amt
+		_patch_slit.scale.x = 1.0 + 1.4 * _opening_amt
 
 ## Outline frontal desenhado igual ao da entrada (Lucas 2026-12-17):
 ## boca, clavicula (saboneteira), curva inferior dos peitos, areola

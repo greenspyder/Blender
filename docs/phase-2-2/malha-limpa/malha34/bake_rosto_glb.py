@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""malha57: blush X2.6/A0.20/POW0.7 (disco fora da bochecha menor na base, blow segue largo). malha55: franja borda sobe gaps M-bangs olho visivel, blush largo macio, mecha longa split, bico palido. malha54: topo franja chato/baixa (layer compensa), camera retrato peitos inteiros, olho maior, blush macio, mecha fina, bico. malha53: franja borda sobe olho visivel (M-bangs gaps), olho maior, mecha fina/curta, blush rosa. malha52: franja folha mais baixa (layer compensa), mecha cheia gaps fechados/orelha, olho/blush/bico, tronco/espinho. malha51: franja 5 clumps baixa sem pente, mecha cheia/orelha, olho/blush/bico, tronco/espinho. malha50: topo franja liso (TOP_SMOOTH), olho chato, blush largo, mecha larga. malha49: franja 6 clumps baixa, mecha split afunilando, olho/blush largos, bico/areola fonte. malha48: areola/bico gradiente COLOR_0 na fonte + topo franja chato. malha47: topo franja chato+layer alta, blush largo macio, olho largo. malha45: franja clumps em camadas (NOTCH+LAYER) + mecha afunilando; malha44 (base malha43): blush macio + olho largo + mecha afunilando na malha; franja baixa abriu escalpo (rejeitada). malha43: olho maior + mecha; cap rejeitado. Env CAP experimental default off; LOCK_SPLIT malha49 default on.
+"""malha58: blush curvo/fade lateral (disco fora da mandibula fora), franja borda sobe gaps, umbigo fenda, normal coxa/pesos mao suavizados na fonte. malha57: blush X2.6/A0.20/POW0.7 (disco fora da bochecha menor na base, blow segue largo). malha55: franja borda sobe gaps M-bangs olho visivel, blush largo macio, mecha longa split, bico palido. malha54: topo franja chato/baixa (layer compensa), camera retrato peitos inteiros, olho maior, blush macio, mecha fina, bico. malha53: franja borda sobe olho visivel (M-bangs gaps), olho maior, mecha fina/curta, blush rosa. malha52: franja folha mais baixa (layer compensa), mecha cheia gaps fechados/orelha, olho/blush/bico, tronco/espinho. malha51: franja 5 clumps baixa sem pente, mecha cheia/orelha, olho/blush/bico, tronco/espinho. malha50: topo franja liso (TOP_SMOOTH), olho chato, blush largo, mecha larga. malha49: franja 6 clumps baixa, mecha split afunilando, olho/blush largos, bico/areola fonte. malha48: areola/bico gradiente COLOR_0 na fonte + topo franja chato. malha47: topo franja chato+layer alta, blush largo macio, olho largo. malha45: franja clumps em camadas (NOTCH+LAYER) + mecha afunilando; malha44 (base malha43): blush macio + olho largo + mecha afunilando na malha; franja baixa abriu escalpo (rejeitada). malha43: olho maior + mecha; cap rejeitado. Env CAP experimental default off; LOCK_SPLIT malha49 default on.
 malha42: blush largo/mecha orelha/olho semicerrado.
 malha41: tronco/franja/olho/labio forma.
 malha40 (base malha34/35/36/39): passa remendo do rosto p/ malha GLB + estreita mandibula/bochecha.
@@ -185,11 +185,16 @@ for node in patch['nodes']:
         if E('EYE_CURVE',0.022): # malha41 olho menos planar, bulge z no centro
             rr=np.linalg.norm((rest-c)[:,:2],axis=1); rest[:,2]+=E('EYE_CURVE',0.022)*np.clip(1-(rr/0.030)**2,0,1)
     if node['name'].startswith('Blush'):
-        c = rest.mean(0); rest[:,0]=c[0]+(rest[:,0]-c[0])*E('BLUSH_X',2.6); rest[:,1]=c[1]+(rest[:,1]-c[1])*E('BLUSH_Y',1.15)
+        c = rest.mean(0); rest[:,0]=c[0]+(rest[:,0]-c[0])*E('BLUSH_X',1.55); rest[:,1]=c[1]+(rest[:,1]-c[1])*E('BLUSH_Y',1.25)
         # achata a esfera contra a bochecha: disco macio na superficie
-        rest[:,2] = 0.168 + (rest[:,2]-c[2])*0.15
+        # malha58: curva p/ tras nas bordas + fade lateral -- o disco
+        # plano X2.6 passava da mandibula (x ate 147mm) e lia circulo
+        # escuro flutuando ao lado do rosto na base.
+        rest[:,2] = 0.168 + (rest[:,2]-c[2])*0.15 - E('BLUSH_CURVE',0.020)*((rest[:,0]-c[0])/0.08)**2
         r = np.linalg.norm(rest[:,:2]-c[:2], axis=1)
-        alpha = np.power(np.clip(1.0-r/max(r.max(),1e-6),0,1), E('BLUSH_POW',0.7))*E('BLUSH_A',0.20)
+        alpha = np.power(np.clip(1.0-r/max(r.max(),1e-6),0,1), E('BLUSH_POW',1.05))*E('BLUSH_A',0.27)
+        if E('BLUSH_EDGE',0.135):
+            alpha *= np.clip((E('BLUSH_EDGE',0.135)-np.abs(rest[:,0]))/0.035,0,1)**0.7
         colors = np.column_stack([np.ones(len(rest)),np.ones(len(rest)),np.ones(len(rest)),alpha])
         mat = material('rosto.blush', [0.99,0.50,0.51,1.0], blend=True)
         g['meshes'][HEAD]['primitives'].append(prim(rest, node['idx'], mat, colors))
@@ -223,12 +228,12 @@ for row in range(rows):
         x = u*fw*(1-0.04*t)
         tip = (0.5+0.5*math.sin(u*11+1.3))*(0.45+0.55*(0.5+0.5*math.sin(u*4-0.7)))
         clump_c=(u+1)/2*E('CLUMPS',5)
-        notch=E('NOTCH',0.018)*(0.5+0.5*math.cos(2*math.pi*clump_c))**E('NOTCH_POW',2.2)
-        bottom = 1.682-E('FRINGE_DROP',-0.004)-0.010*au**3-0.013*corner**2-0.007*(1-au*au)-E('TIP',0.010)*tip**1.6+notch*(1-0.35*corner)
+        notch=E('NOTCH',0.022)*(0.5+0.5*math.cos(2*math.pi*clump_c))**E('NOTCH_POW',2.2)
+        bottom = 1.682-E('FRINGE_DROP',-0.011)-0.010*au**3-0.013*corner**2-0.007*(1-au*au)-E('TIP',0.006)*tip**1.6+notch*(1-0.35*corner)
         y = bottom+(E('FRINGE_H',0.106)-0.034*au*au)*t-E('FRINGE_FLAT',0.046)*t*t*(1-au*au) # malha41 domo mais chato
         # malha50 TOP_SMOOTH: variacao tip/notch da borda inferior nao pode
         # propagar ate o topo (silhueta espinhosa); amortece com t^2
-        _bs = 1.682-E('FRINGE_DROP',-0.004)-0.010*au**3-0.013*corner**2-0.007*(1-au*au)
+        _bs = 1.682-E('FRINGE_DROP',-0.011)-0.010*au**3-0.013*corner**2-0.007*(1-au*au)
         y += (_bs-bottom)*t*t*E('TOP_SMOOTH',0.85)
         clump = 0.5+0.5*math.sin(u*5.0+0.9+1.4*t)
         z = 0.184-0.038*au*au-0.034*corner*(1-t)-0.048*t*t+0.003*math.sin(t*math.pi)+E('FRINGE_Z',0.0045)*math.sin(u*math.pi*7+0.8)*(1-t)+E('CLUMP_Z',0.003)*(clump**2-0.35)*math.sin(t*math.pi)
@@ -257,8 +262,8 @@ if E('LAYER',1):  # malha45 hair cards em camadas: folha tras mais escura,
             x = u*fw*E('LAYER_W',1.03)*(1-0.04*t)
             tip = (0.5+0.5*math.sin(u*11+1.3+2.2))*(0.45+0.55*(0.5+0.5*math.sin(u*4-0.7+1.1)))
             clump_c=(u+1)/2*E('CLUMPS',5)+0.5
-            notch=E('NOTCH',0.018)*(0.5+0.5*math.cos(2*math.pi*clump_c))**E('NOTCH_POW',2.2)
-            bottom = 1.682-E('LAYER_DROP',0.016)-0.010*au**3-0.013*corner**2-0.007*(1-au*au)-E('TIP',0.010)*tip**1.6+notch*(1-0.35*corner)
+            notch=E('NOTCH',0.022)*(0.5+0.5*math.cos(2*math.pi*clump_c))**E('NOTCH_POW',2.2)
+            bottom = 1.682-E('LAYER_DROP',0.016)-0.010*au**3-0.013*corner**2-0.007*(1-au*au)-E('TIP',0.006)*tip**1.6+notch*(1-0.35*corner)
             y = bottom+(E('FRINGE_H',0.106)*E('LAYER_HM',1.62)-0.034*au*au)*t-E('FRINGE_FLAT',0.046)*0.5*t*t*(1-au*au) # malha47 layer mais alta cobre escalpo c/ topo chato
             _bs = 1.682-E('LAYER_DROP',0.016)-0.010*au**3-0.013*corner**2-0.007*(1-au*au)
             y += (_bs-bottom)*t*t*E('TOP_SMOOTH',0.85)
@@ -348,6 +353,77 @@ if E('NIP_GRAD',1):
             edg = np.array([1.02, E('NIP_EG',1.35), E('NIP_EB',1.30)])
             col = cen[None,:]*(1-t[:,None]) + edg[None,:]*t[:,None]
             pr['attributes']['COLOR_0'] = add_acc(col.astype('f4'), 'VEC3', 5126)
+
+# malha58: fonte -- umbigo era retangulo 19x32mm de 8 verts (badge
+# cinza na base); encolhe p/ fenda e clareia o material.
+if E('NAVEL_SHRINK',1.0):
+    for mesh in g['meshes']:
+        for pr in mesh['primitives']:
+            if g['materials'][pr['material']].get('name') != 'skin.navel.tint': continue
+            pos = acc(pr['attributes']['POSITION']); c = pos.mean(0)
+            pos[:,0] = c[0]+(pos[:,0]-c[0])*E('NAVEL_SX',0.45)
+            pos[:,1] = c[1]+(pos[:,1]-c[1])*E('NAVEL_SY',0.55)
+            write_acc(pr['attributes']['POSITION'], pos.astype('f4'))
+    for m in g['materials']:
+        if m.get('name') == 'skin.navel.tint':
+            m['pbrMetallicRoughness']['baseColorFactor'] = [E('NAVEL_R',0.78),E('NAVEL_G',0.55),E('NAVEL_B',0.45),1.0]
+
+# malha58: fonte -- suaviza normal da coxa interna (mancha escura na
+# opening: normal/morph, nao cor -- COLOR_0 da coxa e ~branco) e pesos
+# da mao/dedos (transicao brusca entre loops = dedo caco no LBS; queda
+# limpa em 2-3 loops, pesquisa da noite). So vizinhanca topologica.
+if E('THIGH_NORM',0.70) or E('HAND_WSMOOTH',0.28):
+    _joints = [g['nodes'][j].get('name','') for j in g['skins'][0]['joints']]
+    _hand = {i for i,n in enumerate(_joints) if any(s in n for s in ('DEF-hand','DEF-f_','DEF-thumb','DEF-palm'))}
+    for mesh in g['meshes']:
+        for pr in mesh['primitives']:
+            if g['materials'][pr['material']].get('name') != 'skin.001': continue
+            if 'indices' not in pr: continue
+            pos = acc(pr['attributes']['POSITION']); nrm = acc(pr['attributes']['NORMAL']).astype(float)
+            tri = acc(pr['indices']).ravel().astype(int).reshape(-1,3)
+            adj = [[] for _ in range(len(pos))]
+            for a,b,cc in tri:
+                adj[a] += [b,cc]; adj[b] += [a,cc]; adj[cc] += [a,b]
+            if E('THIGH_NORM',0.70):
+                mask = (pos[:,1]>E('THIGH_Y0',0.38))&(pos[:,1]<0.92)&(np.abs(pos[:,0])>0.01)&(np.abs(pos[:,0])<0.24)&(pos[:,2]<0.06)
+                avg = nrm.copy()
+                for i in np.where(mask)[0]:
+                    if adj[i]: avg[i] = nrm[adj[i]].mean(0)
+                k = E('THIGH_NORM',0.70)
+                out = nrm.copy(); out[mask] = nrm[mask]*(1-k)+avg[mask]*k
+                out /= np.maximum(1e-9,np.linalg.norm(out,axis=1,keepdims=True))
+                write_acc(pr['attributes']['NORMAL'], out.astype('f4'))
+                for tgt in pr.get('targets',[]):
+                    if 'NORMAL' not in tgt: continue
+                    dn = acc(tgt['NORMAL']).astype(float); davg = dn.copy()
+                    for i in np.where(mask)[0]:
+                        if adj[i]: davg[i] = dn[adj[i]].mean(0)
+                    dn[mask] = dn[mask]*(1-k)+davg[mask]*k
+                    write_acc(tgt['NORMAL'], dn.astype('f4'))
+            if E('HAND_WSMOOTH',0.28) and 'JOINTS_0' in pr['attributes']:
+                J = acc(pr['attributes']['JOINTS_0']).astype(int); W = acc(pr['attributes']['WEIGHTS_0']).astype(float)
+                dense = [dict() for _ in range(len(pos))]
+                for i in range(len(pos)):
+                    for kk in range(4):
+                        if W[i,kk] > 0.001: dense[i][int(J[i,kk])] = float(W[i,kk])
+                mask = np.array([any(j in _hand and w>0.2 for j,w in dense[i].items()) for i in range(len(pos))])
+                k = E('HAND_WSMOOTH',0.28); newd = [dict(d) for d in dense]
+                for i in np.where(mask)[0]:
+                    if not adj[i]: continue
+                    avg = {}
+                    for nb in adj[i]:
+                        for j,w in dense[nb].items(): avg[j] = avg.get(j,0.0)+w/len(adj[i])
+                    keys = set(dense[i])|set(avg)
+                    diff = sum(abs(dense[i].get(j,0.0)-avg.get(j,0.0)) for j in keys)/2
+                    if diff < 0.30: continue  # so transicao brusca, nao achata o dedo
+                    newd[i] = {j: dense[i].get(j,0.0)*(1-k)+avg.get(j,0.0)*k for j in keys}
+                J2 = np.zeros_like(J); W2 = np.zeros_like(W)
+                for i in range(len(pos)):
+                    top = sorted(newd[i].items(), key=lambda kv:-kv[1])[:4]
+                    s = sum(w for _,w in top) or 1.0
+                    for kk,(j,w) in enumerate(top): J2[i,kk]=j; W2[i,kk]=w/s
+                write_acc(pr['attributes']['JOINTS_0'], J2.astype('u2'))
+                write_acc(pr['attributes']['WEIGHTS_0'], W2.astype('f4'))
 
 g['buffers'][0]['byteLength'] = len(buf)
 js = json.dumps(g).encode()

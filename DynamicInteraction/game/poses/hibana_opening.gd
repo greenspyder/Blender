@@ -102,10 +102,10 @@ func sample(t: float) -> Dictionary:
 	# p/ o centro como garra fantasma (variantes renderizadas).
 	# Loop b715df4e: curl de sample negativo cancela parte do curl
 	# da base_pose; dedos leem longos/agrupados, nao cacos curtos.
-	var adduct := {"f_index": -0.05, "f_middle": 0.0, "f_ring": 0.04, "f_pinky": 0.05}
+	var adduct := {"f_index": -0.08, "f_middle": 0.0, "f_ring": 0.06, "f_pinky": 0.08} # malha58 dedos agrupados, nao leque garra
 	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
 		for seg in ["01", "02", "03"]:
-			var curl: float = {"01": 0.10, "02": 0.12, "03": 0.08}[seg]
+			var curl: float = {"01": 0.13, "02": 0.15, "03": 0.10}[seg]
 			for sfx in [".L", ".R"]:
 				var zz: float = adduct[finger] * a if seg == "01" else 0.0
 				if sfx == ".R":
@@ -115,10 +115,10 @@ func sample(t: float) -> Dictionary:
 	for seg in ["01", "02", "03"]:
 		var tcurl: float = {"01": 0.08, "02": 0.10, "03": 0.06}[seg]
 		for sfx in [".L", ".R"]:
-			out["DEF-thumb.%s%s" % [seg, sfx]] = {"rot": Vector3(tcurl * a, 0.0, (-0.30 if sfx == ".L" else 0.30) * a), "pos": Vector3.ZERO, "scale": Vector3(0.82, 0.82, 0.82)}
+			out["DEF-thumb.%s%s" % [seg, sfx]] = {"rot": Vector3(tcurl * a, 0.0, (-0.30 if sfx == ".L" else 0.30) * a), "pos": Vector3.ZERO, "scale": Vector3(0.90, 0.90, 0.90)}
 	for sfx in [".L", ".R"]:
 		if out.has("DEF-hand" + sfx):
-			out["DEF-hand" + sfx]["scale"] = Vector3(1.16, 1.16, 1.16)
+			out["DEF-hand" + sfx]["scale"] = Vector3(1.08, 1.08, 1.08) # malha58 mao forma real, 1.16 lia garra longa
 	return out
 
 func bone_names() -> Array:
