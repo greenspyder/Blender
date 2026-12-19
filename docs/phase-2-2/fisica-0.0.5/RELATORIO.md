@@ -2443,3 +2443,19 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
 - Variantes Godot real: A maos partem com a banda (alvo x 0.140+0.058amt, wrap 0.068) + interior/fenda fundos + oz 0.118 — entrada le aberta no meio entre as maos, fenda escura legivel. B pads labiais cheios no blow quase igual, revertida.
 - Medidas: funda 149.9mm rasa 67.2mm lateral 0.0 dobra 10.4/4.6. Testes minimos PASS.
 - Residual: boca arco fino/massa marrom/fio nariz (fenda pele fonte), maos palidas, mancha coxa, badge zoom maximo.
+
+## 0.0.5cu — blush vivo na fonte (centros mortos pelo fade)
+- Causa: centros do blush assimetricos (x0,142/-0,079) fora da
+  bochecha; fade de borda |x|<0,064 matava quase tudo — alpha
+  maior nao lia (sonda cs). Bake recentra +-0,048, sobe
+  +0,018, z0,152 curva0,07, X1,3/Y0,95 A0,15 edge0,088.
+  A forte (A0,22/CX0,052) tingia cabelo/mandibula, rejeitada;
+  B moderado le rosa largo frontal e no perfil blow funda/rasa
+  sem tingir cabelo. Defaults reproduzem GLB md5 12103b0b.
+- Medidas: funda 149,9 / rasa 67,2 mm, lateral 0,0/0,0,
+  dobra 10,4/4,6. PASS contact_physics, blow_grossa_xray,
+  internal_anatomy, male_body_toggle, pose_registry_contract.
+- Residual: boca arco fino/massa marrom/fio nariz (fenda pele
+  fonte), maos palidas, mancha coxa, badge zoom maximo,
+  franja domo menor, rosto chato. Diferenca ref x jogo segue
+  reconhecivel.

@@ -204,16 +204,22 @@ for node in patch['nodes']:
         continue # 0.0.5br Blush2 entre olhos lia fio vermelho no nariz
     if node['name'].startswith('Blush'):
         # 0.0.5bv blush largo; comentario fora da formula (inline anulava Y)
-        c = rest.mean(0); rest[:,0]=c[0]+(rest[:,0]-c[0])*E('BLUSH_X',1.85); rest[:,1]=c[1]+(rest[:,1]-c[1])*E('BLUSH_Y',1.25)
+        c = rest.mean(0); rest[:,0]=c[0]+(rest[:,0]-c[0])*E('BLUSH_X',1.3); rest[:,1]=c[1]+(rest[:,1]-c[1])*E('BLUSH_Y',0.95)
+        if E('BLUSH_CX',0.048):
+            # 0.0.5cu centros originais assimetricos (x0,142/-0,079) fora
+            # da bochecha e mortos pelo fade de borda: recentra +-CX
+            rest[:,0] += np.sign(c[0])*E('BLUSH_CX',0.048) - c[0]
+            c = rest.mean(0)
         # achata a esfera contra a bochecha: disco macio na superficie
         # malha58: curva p/ tras nas bordas + fade lateral -- o disco
         # plano X2.6 passava da mandibula (x ate 147mm) e lia circulo
         # escuro flutuando ao lado do rosto na base.
-        rest[:,2] = 0.168 + (rest[:,2]-c[2])*0.15 - E('BLUSH_CURVE',0.095)*((rest[:,0]-c[0])/0.08)**2
+        rest[:,1] += E('BLUSH_DY',0.018)
+        rest[:,2] = E('BLUSH_Z',0.152) + (rest[:,2]-c[2])*0.15 - E('BLUSH_CURVE',0.07)*((rest[:,0]-c[0])/0.08)**2
         r = np.linalg.norm(rest[:,:2]-c[:2], axis=1)
-        alpha = np.power(np.clip(1.0-r/max(r.max(),1e-6),0,1), E('BLUSH_POW',1.05))*E('BLUSH_A',0.14) # 0.0.5bu blush largo
-        if E('BLUSH_EDGE',0.064):
-            alpha *= np.clip((E('BLUSH_EDGE',0.064)-np.abs(rest[:,0]))/0.035,0,1)**0.7
+        alpha = np.power(np.clip(1.0-r/max(r.max(),1e-6),0,1), E('BLUSH_POW',1.05))*E('BLUSH_A',0.15) # 0.0.5bu blush largo
+        if E('BLUSH_EDGE',0.088):
+            alpha *= np.clip((E('BLUSH_EDGE',0.088)-np.abs(rest[:,0]))/0.035,0,1)**0.7
         colors = np.column_stack([np.ones(len(rest)),np.ones(len(rest)),np.ones(len(rest)),alpha])
         mat = material('rosto.blush', [0.99,0.50,0.51,1.0], blend=True)
         g['meshes'][HEAD]['primitives'].append(prim(rest, node['idx'], mat, colors))
