@@ -1590,6 +1590,15 @@ func _load_male() -> void:
 			if lbi >= 0:
 				var ls := _male_skeleton.get_bone_pose_scale(lbi)
 				_male_skeleton.set_bone_pose_scale(lbi, Vector3(ls.x * 1.15, ls.y, ls.z * 1.15)) # 0.0.5da perna dele menos palito ride/amazon
+	if _pose_id in ["ride", "amazon"]:
+		# 0.0.5ds tronco/ombro dele menos massa fundida (amazon cabeca
+		# escondida POV: o blob e tronco/ombro); pelve/peca intactas.
+		var torso_thin := 0.80 if _pose_id == "amazon" else 0.88
+		for torso_bone in ["DEF-spine.001", "DEF-spine.002", "DEF-spine.003", "DEF-spine.004", "DEF-spine.005", "DEF-shoulder.L", "DEF-shoulder.R"]:
+			var tbi2 := _male_skeleton.find_bone(torso_bone)
+			if tbi2 >= 0:
+				var ts2 := _male_skeleton.get_bone_pose_scale(tbi2)
+				_male_skeleton.set_bone_pose_scale(tbi2, Vector3(ts2.x * torso_thin, ts2.y, ts2.z * torso_thin))
 	_seat_male_limbs()
 	_hide_male_clothes()
 	_override_male_albedo()
@@ -1952,7 +1961,7 @@ func _add_titjob_chair() -> void:
 	chair.name = "TitjobChair"
 	add_child(chair)
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.30, 0.26, 0.22) # 0.0.5dq cadeira titjob recua, par manda
+	mat.albedo_color = Color(0.24, 0.21, 0.18) # 0.0.5ds cadeira titjob recua mais, par manda
 	mat.roughness = 0.85
 	# Frente 7: SEM bracos da cadeira — as maos dele nao repousam
 	# neles (nascem a +-233 mm, y 1,35, z 0,08; braco a x +-0,31,
@@ -4578,6 +4587,11 @@ func _update_contact_physics(delta: float) -> void:
 			var bi3 := _male_skeleton.find_bone(bn3)
 			if bi3 >= 0 and _male_phys_base.has(bn3):
 				_male_skeleton.set_bone_pose_rotation(bi3, (_male_phys_base[bn3]["rot"] as Quaternion) * Quaternion(Vector3.RIGHT, male_sign * male_settle))
+				# 0.0.5ds massa do tronco dele respira/assenta pelo apoio
+				# (volume conservado, base absoluta, pelve/peca intactas).
+				var tjig: float = 1.0 + 0.022 * _contact_phys.value("support")
+				var tbs: Vector3 = _male_phys_base[bn3]["scale"]
+				_male_skeleton.set_bone_pose_scale(bi3, Vector3(tbs.x * tjig, tbs.y, tbs.z / tjig))
 		for bn4 in ["DEF-thigh.L", "DEF-thigh.R", "DEF-shin.L", "DEF-shin.R"]:
 			var bi4 := _male_skeleton.find_bone(bn4)
 			if bi4 >= 0 and _male_phys_base.has(bn4):
