@@ -13,7 +13,7 @@ func _frame_camera() -> void:
 			# malha61 retrato (celular): camera de paisagem deixava o par
 			# na metade inferior com topo vazio. Fecha na mesma linha de
 			# mira so no retrato; paisagem intacta.
-			var pull_p := 0.70 if _pose_id == "ass" else (0.71 if _pose_id == "titjob" else (0.96 if _pose_id == "amazon" else 0.80)) # 0.0.5eb margem da mira vira par maior sem cortar cabelo
+			var pull_p := 0.70 if _pose_id == "ass" else (0.73 if _pose_id == "titjob" else (0.96 if _pose_id == "amazon" else 0.80)) # 0.0.5ec margem cabelo titjob sem encolher o par
 			# 0.0.5dk ride fecha mais no retrato (0,96->0,92), par maior sem cortar cabelo/cadeira.
 			# 0.0.5cz par inteiro no retrato: titjob fecha sem vazio lateral,
 			# amazon/ride recuam p/ perna/cabelo/cadeira nao cortarem.
