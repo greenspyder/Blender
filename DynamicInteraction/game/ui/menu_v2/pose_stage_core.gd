@@ -2010,10 +2010,10 @@ func _add_ride_desk() -> void:
 	desk.name = "RideDesk"
 	add_child(desk)
 	var wood := StandardMaterial3D.new()
-	wood.albedo_color = Color(0.12, 0.15, 0.23) # 0.0.5ec mesa ride menos azul dominante
+	wood.albedo_color = Color(0.09, 0.10, 0.14) # 0.0.5en mesa ride escura, par manda
 	wood.roughness = 0.85
 	var top_mat := StandardMaterial3D.new()
-	top_mat.albedo_color = Color(0.21, 0.17, 0.13) # 0.0.5ec tampo ride recua mais, par manda
+	top_mat.albedo_color = Color(0.16, 0.13, 0.10) # 0.0.5en tampo ride recua
 	top_mat.roughness = 0.8
 	var screen := StandardMaterial3D.new()
 	screen.albedo_color = Color(0.75, 0.88, 0.95)
@@ -2909,7 +2909,7 @@ func _seat_opening_hands() -> void:
 		# medial/frente/baixo: palma e dedos pousam na coroa externa.
 		# Loop 9c4c4fc: alvo mais medial/alto/frente agrupou as pontas
 		# (x212-220 -> ~200mm) sobre a coroa, menos aranha.
-		var target := Vector3(sx * (0.148 + 0.062 * amt), 1.018 - 0.004 * amt, -0.115 - 0.006 * amt) # 0.0.5dy palma lateral na banda, dedos fora da entrada
+		var target := Vector3(sx * (0.156 + 0.066 * amt), 1.014 - 0.004 * amt, -0.115 - 0.006 * amt) # 0.0.5en palma mais lateral/baixa na banda
 		for _step in 8:
 			_aim_bone_skel(_skeleton, "DEF-upper_arm." + side, "DEF-forearm." + side, target, 0.55)
 			_aim_bone_skel(_skeleton, "DEF-forearm." + side, "DEF-hand." + side, target, 0.7)
@@ -3265,7 +3265,7 @@ func _patch_sulcus(half_w: float, half_h: float, depth: float) -> MeshInstance3D
 	var verts := PackedVector3Array(); var idx := PackedInt32Array(); var cols := PackedColorArray()
 	var rose := Color(0.84, 0.50, 0.48)
 	var mid := Color(0.66, 0.36, 0.38)
-	var deep := Color(0.40, 0.21, 0.25)
+	var deep := Color(0.30, 0.14, 0.18) # 0.0.5en interior fundo, sem badge lavado
 	var nv := 41; var nu := 11
 	for j in nv:
 		var v := -1.0 + 2.0 * float(j) / float(nv - 1)
@@ -3333,7 +3333,7 @@ func _update_patch_lineart() -> void:
 		var line := Color(0.86, 0.66, 0.60) # lineart palida da borda
 		var rose := Color(0.84, 0.50, 0.48) # clitoris/capuz
 		# Sulco: canal estreito do vestibulo ao clitoris, fundo escuro.
-		_patch_interior = _patch_sulcus(0.0060, 0.0285, 0.0064)
+		_patch_interior = _patch_sulcus(0.0060, 0.0285, 0.0092) # 0.0.5en cavidade recuada
 		_patch_interior.position = Vector3(0, -0.002, 0)
 		_patch_lineart.add_child(_patch_interior)
 		_patch_lips = []
@@ -3369,15 +3369,15 @@ func _update_patch_lineart() -> void:
 		# Anus visivel sem alvo/badge: anel unico de lineart maior e
 		# mais grosso que o anterior (sumia no palco/base), centro em
 		# tom de pele com fenda minima e crescente rosado inferior.
-		var anus_center := _patch_dot(0.0062, 0.0054, Color(0.93, 0.76, 0.69)) # centro pele, sem alvo
+		var anus_center := _patch_dot(0.0056, 0.0048, Color(0.94, 0.79, 0.72)) # 0.0.5en centro pele menor, sem alvo
 		anus_center.position = Vector3(0, anus_y, 0.001)
 		_patch_lineart.add_child(anus_center)
-		var anus_in := _patch_dot(0.0016, 0.0030, Color(0.74, 0.55, 0.52))
+		var anus_in := _patch_dot(0.0012, 0.0024, Color(0.78, 0.60, 0.57)) # 0.0.5en fenda minima
 		anus_in.position = Vector3(0, anus_y, -0.001)
 		_patch_lineart.add_child(anus_in)
 		var anus_rose := _patch_arc(0, anus_y - 0.0008, 0.0066, 0.0054, PI + 0.35, TAU - 0.35, 0.0016, -0.002, Color(0.92, 0.70, 0.65))
 		_patch_lineart.add_child(anus_rose)
-		var anus_ring := _patch_arc(0, anus_y, 0.0066, 0.0058, 0.0, TAU, 0.0004, -0.0025, Color(0.86, 0.72, 0.66))
+		var anus_ring := _patch_arc(0, anus_y, 0.0060, 0.0052, 0.0, TAU, 0.00025, -0.0025, Color(0.89, 0.76, 0.70)) # 0.0.5en anel fino palido
 		_patch_lineart.add_child(anus_ring)
 	_patch_lineart.visible = (not _clothes_on) or _pose_id == "opening"
 	if not _patch_lineart.visible:

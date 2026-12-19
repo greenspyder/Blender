@@ -3499,3 +3499,27 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   menor; funda segue 150,9 mm. Titjob retrato pull 0,73->0,80: cabelo
   inteiro no quadro sem cobrir areola. Amazon camera longe+FOV e ride
   pull maior renderizadas e rejeitadas (quase igual / par menor).
+
+### 0.0.5en local (2026-12-19, sobre a899e38e)
+- Lucas confirmou executar a899e38e mesmo com aviso de seguranca. Worktree
+  limpa, captura base repetida (ruido de fase ate ~7k px amazon t25),
+  variantes A blow / B opening / C staging lidas no Godot 4.7.2 real,
+  folha base/final + zoom em
+  `~/workspace/scratch/fisica005en-2026-12-19/folha_005en.jpg`.
+- A blow: pads mais finos/largos e tom palido de pele, lingua mais
+  estreita/curta com espessura — retirada le menos pa plana. Rota dos
+  pads saturada; massa labial cheia cima/baixo segue pedindo fenda/bolsa
+  na fonte limpa (rota documentada), nao remendo novo.
+- B opening: interior do sulco mais fundo/escuro, anus menor com anel
+  fino palido (menos alvo), maos mais laterais/baixas na banda.
+- C staging: retrato titjob pull 0,80->0,84 e amazon 0,86->0,90 com mira
+  ajustada (cabeca inteira, dela em proporcao), mobiliario ride mais
+  escuro. Medidas intactas: blow funda 150,9 mm/lateral 0,0/dobra 10,4;
+  ride 92,6/9,1, t25 114,9/7,0 no limite; amazon 68,2/99,4, t25
+  67,5/62,3. PASS contact_physics, blow_grossa_xray, internal_anatomy,
+  male_body_toggle, pose_registry_contract, blow_opening_contact
+  (FAILURES 0, 0 SCRIPT ERROR).
+- Residual honesto: boca arco fino sem massa labial cheia, fio do nariz,
+  massa marrom sob mandibula; opening badge/fenda, mancha da coxa, maos
+  palidas/garra; titjob ele fundido/glande-bolha, ride ele massa
+  reclinada, amazon garra baixa/blob dele. Sem prova no S25; 0.1 aberto.
