@@ -3090,3 +3090,22 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   fundido a direita; ride ele massa reclinada sem rosto/braco
   legivel; amazon garra baixa e ele fundido. Diferenca ref x
   jogo ainda reconhecivel. Sem prova S25, 0.1/0.0.5 abertos.
+
+## 0.0.5ea — cabeca inteira no retrato, blob dele menor
+- Blow/opening nao duplicados (DeepSeek correcao dono).
+  Variantes lidas no Godot real: A pull retrato titjob
+  0,70->0,76, amazon 0,78->0,84, ride 0,80->0,84 — cabeca
+  inteira nas tres, mas par encolheu; B A + tronco dele
+  ride/amazon 0,64/0,60->0,58/0,54 (perpendicular, pelve/
+  peca intactas) — blob um pouco menor, quase igual sozinho;
+  C final B + pull intermediario titjob 0,73/amazon 0,81/
+  ride 0,82 — cabeca inteira sem perder o par grande.
+  Folha/zoom em scratch fisica005ea-2026-12-19
+  (folha_005ea, zoom_005ea, cmpA/B).
+- Medidas: ride 92,6/9,0, t25 114,9/7,0 no limite; amazon
+  68,2/99,4, t25 67,6/62,3. Testes minimos abaixo.
+- Residual honesto: titjob maos dela fragmentadas no zoom e
+  ele fundido a direita; ride ele massa reclinada sem rosto/
+  braco legivel; amazon garra baixa, cabeca dele grande no
+  primeiro plano e ele fundido. Diferenca ref x jogo ainda
+  reconhecivel. Sem prova S25, 0.1/0.0.5 abertos.
