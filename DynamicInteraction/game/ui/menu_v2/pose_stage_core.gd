@@ -120,7 +120,7 @@ const BODY_SEP := {
 	"boner": Vector3(-0.006, -0.015, -0.013),
 	"ass": Vector3(-0.087, -0.015, 0.002),
 	"cum": Vector3(-0.015, 0.005, 0.035),
-	"titjob": Vector3(0.17, 0.0, 0.13), "blow": Vector3.ZERO, "blow_grossa": Vector3.ZERO,
+	"titjob": Vector3(0.20, 0.0, 0.16), "blow": Vector3.ZERO, "blow_grossa": Vector3.ZERO,
 }
 ## Fracao do afastamento que a PECA acompanha (Lucas 2026-12-16,
 ## ride/amazon): afastar par inteiro pagava em engajamento (amazon

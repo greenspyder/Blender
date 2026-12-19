@@ -2599,3 +2599,8 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
 - Variantes Godot real: A curl dela amazon relaxado 1,55/1,85/1,65 virou apontando/espalmado, rejeitada; B curl intermediario 2,05/2,45/2,25 dedos agrupados menos gaiola; C final B + camera retrato titjob pull 0,86->0,82 e ride pull 1,10->1,02 mira y +0,14 (par/rosto maiores, sem cortar cabelo/cadeira).
 - Medidas: ride 92,4-92,5/9,4 t25 115,0/7,4 no limite; amazon 68,6/99,4 t25 67,7/62,3; base diff 37 px. Testes PASS contact_physics, blow_grossa_xray, internal_anatomy, male_body_toggle, pose_registry_contract.
 - Residual: amazon garra menor mas presente e ele fundido; ride rosto quebrado pelo cabelo e ele massa reclinada; titjob ele fundido, peca pouco legivel.
+
+## 0.0.5de — amazon/ride retrato mais perto, titjob separacao maior
+- Blow/opening nao duplicados (DeepSeek/MCP dono). Variantes no Godot real: A amazon pull 0,98->0,90 mira y 0,12->0,06, ride pull 1,02->0,96 mira y 0,14->0,10, titjob BODY_SEP (0,17,0,0,13)->(0,20,0,0,16) — par maior amazon/ride sem cortar perna/cadeira, ele mais separado na titjob. B amazon pull 0,86 cortou a perna dele e corretivo de cabelo ride x1,6 nao moveu o rosto — rejeitada, final A.
+- Medidas: ride 92,5/9,4 t25 115,0/7,4 no limite; amazon 68,6/99,4 t25 67,7/62,3. PASS contact_physics, blow_grossa_xray, internal_anatomy, male_body_toggle, pose_registry_contract (FAILURES 0).
+- Residual: amazon garra menor presente e ele fundido; ride rosto quebrado pelo cabelo e ele massa reclinada; titjob ele fundido e peca pouco legivel.
