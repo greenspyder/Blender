@@ -3371,3 +3371,61 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   rosto/braco legivel; amazon garra baixa menor mas presente
   e ele fundido/blob no primeiro plano. Diferenca ref x jogo
   ainda reconhecivel. Sem prova S25, 0.1/0.0.5 abertos.
+
+## 0.0.5el — DeepSeek 2: referencia nos olhos no blow, sulco no opening
+- Ponta conferida por `git ls-remote`: `rose/menu-v2` em
+  d45f4ce5 na abertura (local era 91a7aca4, rebase feito). Durante
+  a rodada a ponta andou para 613953cf (0.0.5dz..ei, blob/maos/
+  camera, sem tocar blow/opening): rebase refeito sobre ela,
+  alteracao local preservada por stash, e as folhas de base e de
+  escolhida foram refeitas nessa ponta. Folha real antes de
+  decidir: mesmo palco, sem UI e sem roupa, 4 fases do ciclo,
+  camera fixa por pose, recorte 2x no rosto e na entrada.
+  Referencia = olhos do Lucas, nao numero.
+- Blow, variantes lidas e rejeitadas: A pads como fitas em
+  `ring_r*0.44` (tapavam a haste, mascara palida); B pads
+  maiores em `ring_r` (bico de pato, labios 90 mm de altura);
+  C pads desligados + anel com tubo 0,16/0,28 (mascara
+  mauve sobre o rosto na funda); D anel maior 1,18 com
+  tubo 0,108 (labio fora da haste, sobra fresta de guelra).
+  Escolhida E: anel maior 1,10/1,12 com tubo 0,098/0,122
+  (face interna do labio no raio da haste: boca aberta com
+  massa em cima e embaixo, sem folha na frente), lingua
+  como lamina na face inferior com a ponta no labio
+  inferior, saliva reancorada na superficie do labio
+  inferior (nao mais fio solto), cavidade menor e mais
+  recuada.
+- Opening, variantes rejeitadas: A teardrop 25,6 mm com
+  fitas minora (virava oval badge e disco palido ao abrir);
+  B canal estreito 9,2 mm sem labio (fenda sem borda); C
+  labio em mesh unico sem canto de clitoris (sem leitura de
+  introito); D escala do canal 2,1 (pontas soltas do
+  labio). Escolhida E: canal estreito escuro com gradiente
+  profundo->rosa em 4,6 mm, labio em mesh unico rosa->pele
+  colado na borda do canal, clitoris e capuz curtos, anus
+  em anel de gradiente com centro escuro, legivel no zoom.
+- Medidas (canal_state, mesma sonda na base e na escolhida):
+  funda 128,0 mm lateral 0,9; t25 91,4/0,4; rasa 45,0/0,2;
+  retirada 66,4/0,5. Igual a base nas duas pontas (45,0/0,2 na
+  rasa e 128,0/0,9 na funda): nenhuma regressao de eixo.
+  `[selo]` da escolhida na funda e na retirada: vao_p10 -38,0
+  a -26,0 mm na haste local, anel_p10 5,1 a 16,1 mm,
+  fora_eixo 4,5 a 6,7 mm, n_cheek 0 nas quatro fases (a
+  haste nao atravessa bochecha nem nariz) e n_pin 883-1832
+  (labio na haste). Vao esticado (7,4/-3,4 mm, -3,6/-5,6 mm
+  no raw) como antes.
+- Aderencia medida no eixo: topo do fio de saliva 4,2-5,9
+  mm do labio inferior (vertice) e 2,2-4,7 mm da haste em
+  mergulho; lingua 4,2-8,3 mm da haste nas fases de
+  retirada. Nada de fio solto.
+- PASS contact_physics, blow_grossa_xray, internal_anatomy,
+  male_body_toggle, pose_registry_contract (FAILURES 0 onde
+  o teste imprime contador), rodados duas vezes: antes e
+  depois do rebase final.
+- Runner completo (`tests/run_scenetree_no_stage.sh`) andou
+  18 suites antes de ser interrompido para liberar o Godot:
+  8 PASS, 8 FAIL, 1 TIMEOUT (amostras passam;
+  falhas em suites V1 antigas de ragdoll). Sem regressao nas
+  suites do palco.
+- Residual: mao dela no opening ainda le garra/palida;
+  mancha da coxa; sem prova S25; 0.1/0.0.5 abertos.

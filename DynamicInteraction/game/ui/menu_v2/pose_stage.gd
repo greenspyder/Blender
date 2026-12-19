@@ -1018,8 +1018,8 @@ func _make_unit_torus() -> ArrayMesh:
 		# 0.0.5r comissura mais fina seguindo bochecha, massa cima/baixo (contato)
 		# 0.0.5y labio contato comissura fina seguindo bochecha
 		# 0.0.5bg comissura restaurada (comentario inline anulava o termo)
-		var tube := maxf(0.012, 0.030 + 0.130 * pow(absf(sa), 1.6) + 0.120 * maxf(-sa, 0.0) - 0.085 * pow(absf(ca), 3.0)) # 0.0.5ca massa labial cobre juncao haste/bochecha # 0.0.5bh massa labial cheia: tubo 3,5mm lia fio atras da haste
-		var center := Vector3(ca * 0.94, sa * (0.98 if sa > 0.0 else 0.90), -0.12 * pow(absf(sa), 2.0)) # 0.0.5r menos laco projetado # malha88 labios superior/inferior avancam sobre a haste (contato runtime)
+		var tube := maxf(0.010, 0.040 + 0.058 * pow(absf(sa), 1.6) + 0.082 * maxf(-sa, 0.0) - 0.030 * pow(absf(ca), 3.0)) # 0.0.5el tubo encolhido: face interna do labio no raio da haste, sem lamber o centro
+		var center := Vector3(ca * 1.10, sa * 1.12, -0.12 * pow(absf(sa), 2.0)) # 0.0.5el arco maior: labio fora da haste sem folga de guelra
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
 			var b := TAU * float(j) / float(minor)
@@ -1136,12 +1136,12 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			psph.radial_segments = 24; psph.rings = 12
 			pad.mesh = psph
 			var pmat := StandardMaterial3D.new()
-			pmat.albedo_color = Color(0.89, 0.60, 0.56) # 0.0.5dy massa labial tom pele-rosa, sem ovo
+			pmat.albedo_color = Color(0.92, 0.66, 0.60) if i == 0 else Color(0.87, 0.55, 0.52) # 0.0.5el labio com sangue, nao fita palida
 			pmat.cull_mode = BaseMaterial3D.CULL_DISABLED
 			pmat.roughness = 0.55
 			pad.material_override = pmat
 			pad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			pad.visible = true # 0.0.5dy fita labial chata visivel, massa cima/baixo da haste
+			pad.visible = false # 0.0.5el anel ja e a massa; pads testados e desligados
 			add_child(pad)
 			_lip_pads.append(pad)
 		_oral_cavity = MeshInstance3D.new()
@@ -1247,18 +1247,19 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# 0.0.5bl prova cabeca portada: labio superior ancorado no
 		# cranio, inferior segue mandibula/abertura fisica, cantos
 		# recuam; fitas chatas na pele, nao ovos nem anel solto.
-		var gap := ring_r * lerpf(0.44, 0.54, mouth_phys) # 0.0.5dy pads abracam a haste
-		var pad_h := 0.0028 + 0.0016 * mouth_phys # 0.0.5dy fita chata, nao ovo
-		var contact_c: Vector3 = (origin - axis * 0.012).lerp(fr["lip_c"], 0.55)
+		var gap := ring_r * 0.93 # 0.0.5el labio assentado NA borda do anel, sem folha na frente
+		var pad_h := 0.0055 + 0.0015 * mouth_phys # 0.0.5el rolo de labio com massa
+		var pad_len := 0.020 + 0.008 * mouth_phys
+		var contact_c: Vector3 = (origin - axis * 0.010).lerp(fr["lip_c"], 0.55) + cam_radial0 * ring_r * 0.06
 		_lip_pads[0].global_transform = Transform3D(
-			Basis(side * ring_r * 0.62, upv * pad_h, axis * 0.013),
-			contact_c + upv * gap + cam_radial0 * ring_r * 0.08 - axis * (0.002 + 0.012 * maxf(lip_pull, 0.0)))
+			Basis(side * ring_r * 0.30, upv * pad_h, axis * pad_len),
+			contact_c + upv * gap - axis * (0.002 + 0.012 * maxf(lip_pull, 0.0)))
 		_lip_pads[1].global_transform = Transform3D(
-			Basis(side * ring_r * 0.64, upv * (pad_h * 1.3), axis * 0.014),
-			contact_c - upv * (gap + 0.006 * mouth_phys) + cam_radial0 * ring_r * 0.08 - axis * (0.002 + 0.016 * maxf(lip_pull, 0.0)))
+			Basis(side * ring_r * 0.34, upv * (pad_h * 1.15), axis * (pad_len * 1.12)),
+			contact_c - upv * (gap + 0.004 * mouth_phys) - axis * (0.002 + 0.016 * maxf(lip_pull, 0.0)))
 		_oral_cavity.global_transform = Transform3D(
-			Basis(side * ring_r * 0.36, upv * gap * 0.46, axis * 0.012),
-			origin.lerp(fr["lip_c"], 0.35) + axis * 0.010 + cam_radial0 * ring_r * 0.08) # 0.0.5bw bolsa recuada, sem oval descolado
+			Basis(side * ring_r * 0.30, upv * gap * 0.34, axis * 0.012),
+			origin.lerp(fr["lip_c"], 0.35) + axis * 0.012 + cam_radial0 * ring_r * 0.06) # 0.0.5bw bolsa recuada, sem oval descolado
 	if _clavicle.size() == 2 and _skeleton != null:
 		for i in 2:
 			var cheek_w := _bone_world(_skeleton, "DEF-cheek.B.L" if i == 0 else "DEF-cheek.B.R")
@@ -1273,10 +1274,19 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# fora do anel e cresce; no pico recolhe sob a haste (ref d9988248).
 	# Camada 2: ponta maior e mais a frente na rasa — a ponta tem de
 	# ficar visivel sob a haste (refs novas; d9988248 t=1,5 s).
-	var tongue_basis := Basis(side * (0.016 + 0.004 * shallow),
-		upv * (0.0050 + 0.0050 * shallow), axis * (0.010 + 0.016 * shallow)) # 0.0.5bd # malha88 lingua sob a haste legivel # olhos19: lingua recolhe na funda # olhos19: lingua sob a haste legivel
-	var tongue_pos := ring_c - axis * (0.006 + 0.030 * shallow + 0.012 * maxf(lip_pull, 0.0)) \
-		- upv * (ring_r * lerpf(1.02, 1.10, shallow)) # 0.0.5bb lingua encaixada, sem oval solto # olhos20: lingua encaixada sob a haste # olhos19: pressiona a haste
+	# Ponta do labio inferior de verdade (vertice da pele), nao
+	# offset analitico: o anel tem raio maior que o labio.
+	var lips_now := _blow_verts("skin.lips")
+	var low := Vector3.ZERO
+	if lips_now.size() > 8:
+		low = lips_now[0]
+		for q in lips_now:
+			if q.dot(upv) < low.dot(upv):
+				low = q
+	var tongue_basis := Basis(side * (0.011 + 0.003 * shallow),
+		upv * (0.0045 + 0.0035 * shallow), axis * (0.026 + 0.010 * shallow)) # 0.0.5el lingua como lamina sob a haste, ponta no labio inferior
+	var tongue_pos := low + axis * (0.010 + 0.014 * (1.0 - shallow)) - upv * 0.004 \
+		+ cam_radial0 * (ring_r * 0.52) # 0.0.5el lingua na superficie inferior da haste, ponta no labio
 	_tongue_tip.global_transform = Transform3D(tongue_basis, tongue_pos)
 	var cam_dir := -axis
 	if _camera != null:
@@ -1323,7 +1333,9 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		var strand_side := side - gravity_dir * side.dot(gravity_dir)
 		strand_side = strand_side.normalized() if strand_side.length() > 0.2 else Vector3.RIGHT
 		var strand_axis := strand_side.cross(gravity_dir).normalized()
-		var strand_anchor := ring_c - axis * (0.034 + 0.010 * shallow) + cam_radial * (ring_r * 0.82) - upv * (ring_r * 0.72)
+		# strand_anchor: ponta real do labio inferior (vertice). O
+		# anel e maior que o labio; offset analitico pendurava no ar.
+		var strand_anchor := low + cam_radial0 * 0.002
 		_saliva[1].global_transform = Transform3D(
 			Basis(strand_side * 0.0011 * thin, gravity_dir * strand_len * 0.5, strand_axis * 0.0011 * thin),
 			strand_anchor + gravity_dir * strand_len * 0.5)
@@ -1338,10 +1350,10 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			Basis(strand_side * 0.0018 * dfade, gravity_dir * 0.0030 * dfade, strand_axis * 0.0018 * dfade),
 			strand_anchor + gravity_dir * (strand_len + 0.004 + fall))
 		# 3: ponte fina de saliva labio->haste no canto da boca
-		var bridge_len := 0.020 + 0.030 * shallow
+		var bridge_len := 0.018 + 0.026 * shallow
 		_saliva[3].global_transform = Transform3D(
-			Basis(side * 0.0011, upv * 0.0011, axis * bridge_len * 0.5), # olhos21: ponte fina, sem oval
-			ring_c - axis * (0.010 + bridge_len * 0.5) + cam_radial * (ring_r * 0.92) - upv * (ring_r * 0.38))
+			Basis(side * 0.0012, upv * 0.0012, axis * bridge_len * 0.5), # olhos21: ponte fina, sem oval
+			ring_c + axis * (bridge_len * 0.5 - 0.006) + cam_radial * (ring_r * 0.30) - upv * (ring_r * 0.40))
 		# 4: segunda faixa de brilho molhado, lado inferior da haste
 		_saliva[4].global_transform = Transform3D(
 			Basis(side * 0.0015, upv * 0.0009, axis * gloss_len * 0.28), # olhos21
