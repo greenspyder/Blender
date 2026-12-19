@@ -2990,3 +2990,29 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   ele fundido; ride ele massa reclinada sem rosto/braco legivel;
   titjob ele fundido a direita e maos dela fragmentadas no zoom.
   Sem prova S25, 0.1/0.0.5 abertos.
+
+## 0.0.5dw — verificacao DeepSeek 91a7aca4: regressao visual revertida
+- Lucas autorizou inspecionar 91a7aca4. Render Muse no Godot
+  real, sem UI e sem roupa, mesma camera/fases: base d091377a,
+  ponta 9904410e (DeepSeek 826e55d2/246ebaec + frentes locais)
+  e revertido local. Folha/zoom em scratch
+  deepseek-verify-91a7aca4-2026-12-19
+  (folha_verificacao, zoom_verificacao).
+- Leitura: DeepSeek regrediu o blow — peca cruzando
+  bochecha/nariz, boca fechada em fenda sob a haste, retirada
+  sem boca aberta/lingua/selo e fio de saliva solto; opening
+  virou fenda-badge estreita, sem ganho claro sobre a base.
+  Testes da ponta passavam, mas metrica/teste sem ganho visual
+  nao conta. Revertidos 246ebaec e 826e55d2; documentacao e
+  folhas do DeepSeek mantidas como registro, frentes locais
+  titjob/ride/amazon preservadas.
+- Medidas blow: base/revertido funda 150,9 mm lateral 0,0
+  dobra 10,4 graus, retirada 45,0/0,0; DeepSeek funda
+  118,5 mm lateral 46,4, retirada 0,0/46,3 desalinhado.
+  PASS pos-reversao: contact_physics, blow_grossa_xray,
+  internal_anatomy, male_body_toggle, pose_registry_contract
+  (FAILURES 0 onde o teste imprime contador).
+- Residual honesto: boca ainda arco fino sem massa labial
+  cima/baixo separada pela haste, opening badge no zoom,
+  maos palidas/fragmentadas e mancha da coxa. Sem prova S25,
+  0.1/0.0.5 abertos.

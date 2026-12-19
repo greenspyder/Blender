@@ -2794,17 +2794,6 @@ func _apply_aim(entry: Vector3, caxis: Vector3, depth_m: float) -> void:
 ## a variacao de profundidade do vaivem: a entrada recua ao longo do
 ## eixo (−27 mm medidos) e a glande aprofunda o mesmo tanto, teto no
 ## engasgo (GAG_DEPTH). So no blow (garganta); demais poses intactas.
-## Centro do anel labial por osso (labio superior/inferior L+R).
-func _blow_mouth_center() -> Vector3:
-	if _skeleton == null:
-		return Vector3.ZERO
-	var lt := (_bone_world(_skeleton, "DEF-lip.T.L") + _bone_world(_skeleton, "DEF-lip.T.R")) * 0.5
-	var lb := (_bone_world(_skeleton, "DEF-lip.B.L") + _bone_world(_skeleton, "DEF-lip.B.R")) * 0.5
-	if lt == Vector3.ZERO or lb == Vector3.ZERO:
-		return Vector3.ZERO
-	return (lt + lb) * 0.5
-
-
 func _update_blow_aim() -> void:
 	if not _is_blow_pose() or _aim_raw_base == Vector3.ZERO or _skeleton == null:
 		return
@@ -2824,28 +2813,16 @@ func _update_blow_aim() -> void:
 		# nao e deformado p/ perseguir a peca; quem cede e ela.
 		caxis.y = 0.02 # 0.0.5bz eixo contato alto: massa marrom sob mandibula menor
 		caxis = caxis.normalized()
-		# 0.0.5cj entrada no centro dos labios por OSSO (a media de
-		# vertices de skin.lips inclui a manga interna e subia 38 mm a
-		# entrada: a haste cruzava a bochecha por cima da boca).
-		var mouth_c := _blow_mouth_center()
-		if mouth_c != Vector3.ZERO:
-			entry = mouth_c + caxis * 0.010
-		else:
-			var lips := _blow_lips_snapshot()
-			if lips.size() >= 8:
-				entry = _vmean(lips) + caxis * 0.012
+		var lips := _blow_lips_snapshot()
+		if lips.size() >= 8:
+			entry = _vmean(lips) + caxis * 0.012
 		var eng := 0.5
 		if _pose != null and _pose.has_method("engagement_fraction") and _pose.has_method("frame_for_time"):
 			eng = clampf(float(_pose.engagement_fraction(_pose.frame_for_time(_time))), 0.0, 1.0)
 		# Lucas 2026-12-16: 54 mm lia pouco ("nem entrou"); ciclo
 		# aprofunda ate perto do teto anatomico de 60 mm, sem passar
 		# (alem dele engasgo+retracao, rosto intacto).
-		depth = lerpf(0.070, 0.200, pow(eng, 1.22)) # 0.0.5cj entrada de osso 38 mm abaixo da garganta compensada # 0.0.5cb penetracao total possivel # loop9: funda perto da base como a ref, rasa preservada
-	# 0.0.5cj a mira ja persegue a entrada por osso a cada quadro: o
-	# follow lateral acumulado (45 mm medidos no eixo dos labios)
-	# deslocava a haste do centro da boca. Zera antes de aplicar.
-	_pair_follow = Vector3.ZERO
-	_pair_axial_yield = Vector3.ZERO
+		depth = lerpf(0.045, 0.153, pow(eng, 1.22)) # 0.0.5cb penetracao total possivel # loop9: funda perto da base como a ref, rasa preservada
 	_apply_aim(entry, caxis, depth)
 
 
@@ -3281,23 +3258,18 @@ func _update_patch_lineart() -> void:
 		return
 	if _patch_lineart == null:
 		_patch_lineart = Node3D.new(); _patch_lineart.name = "PatchLineartEntrada"; add_child(_patch_lineart)
-		var skin := Color(0.945, 0.700, 0.612) # 0.0.5cj monte no tom real do corpo (lia anel claro de adesivo)
-		var rose := Color(0.876, 0.545, 0.515) # 0.0.5cd labio interno legivel sem badge # labio interno
-		var deep := Color(0.545, 0.285, 0.305) # 0.0.5cj interior menos vinho chapado
-		var line := Color(0.755, 0.500, 0.478) # 0.0.5cj lineart rosado escuro
+		var skin := Color(0.96, 0.79, 0.68) # 0.0.5cg monte funde no corpo # 0.0.5bw monte tom do corpo, sem borda badge # labio externo: pele levemente rosada
+		var rose := Color(0.88, 0.55, 0.52) # 0.0.5cd labio interno legivel sem badge # labio interno
+		var deep := Color(0.58, 0.34, 0.36) # 0.0.5cg interior menos badge # 0.0.5cd interior fundo legivel # 0.0.5cb menos badge interior macio menos badge # 0.0.5bw interior macio menos badge # 0.0.5bu interior fundo menos badge # 0.0.5bq interior menos badge # 0.0.5bm interior escuro le aberto no meio
+		var line := Color(0.90, 0.74, 0.70) # 0.0.5bq lineart palida menos badge # lineart marrom-rosado da ref
 		# Interior recuado atras dos labios (profundidade da entrada).
-		_patch_interior = _patch_teardrop(0.0100, 0.026, deep) # 0.0.5cj fenda estreita com o aberto do upstream
+		_patch_interior = _patch_teardrop(0.0095, 0.027, deep) # 0.0.5bs interior abre igual ref # malha58 entrada gota estreita/alta, nao badge oval
 		_patch_interior.position = Vector3(0, -0.002, 0.010)
 		_patch_lineart.add_child(_patch_interior)
-		var shade := Color(0.900, 0.655, 0.578) # 0.0.5cj sombra de contato sob o monte
 		_patch_lips = []
 		for sx in [-1.0, 1.0]:
-			var base_sh := _patch_mound(sx, 0.0105, 0.0350, 0.0, shade)
-			base_sh.position = Vector3(sx * 0.0015, 0, 0.0)
-			_patch_lineart.add_child(base_sh)
-			_patch_lips.append([base_sh, sx * 0.0015, sx])
 			# Labio externo em gota, relevo para tras (z negativo = fora).
-			var outer := _patch_mound(sx, 0.0096, 0.0345, 0.0100, skin) # 0.0.5cj monte menor, sulco estreito
+			var outer := _patch_mound(sx, 0.0125, 0.034, 0.0110, skin) # 0.0.5bu labio massa # 0.0.5bs labios massa colada sulco # malha60 entrada estreita, menos badge
 			outer.position = Vector3(sx * 0.0015, 0, -0.001)
 			_patch_lineart.add_child(outer)
 			_patch_lips.append([outer, sx * 0.0015, sx])
@@ -3306,40 +3278,35 @@ func _update_patch_lineart() -> void:
 			for k in 21:
 				var v := -1.0 + 2.0 * float(k) / 20.0
 				var prof := pow(maxf(0.0, 1.0 - v * v), 0.7)
-				pts.append(Vector2(sx * (0.0012 + 0.0021 * prof), v * 0.0285))
-			var inner := _patch_curve(pts, 0.0027, -0.0045, rose) # 0.0.5cj labio interno com corpo
+				pts.append(Vector2(sx * (0.0015 + 0.0018 * prof), v * 0.028))
+			var inner := _patch_curve(pts, 0.0022, -0.0045, rose)
 			_patch_lineart.add_child(inner)
 			_patch_lips.append([inner, 0.0, sx])
 			# Lineart: arco quebrado na borda externa do labio.
 			var a_from := -1.15 if sx > 0.0 else PI - 1.95
 			var a_to := 1.95 if sx > 0.0 else PI + 1.15
-			var arc := _patch_arc(sx * 0.0015, 0, 0.0102, 0.0355, a_from, a_to, 0.0003, -0.0035, line)
+			var arc := _patch_arc(sx * 0.0015, 0, 0.0115, 0.0355, a_from, a_to, 0.0003, -0.0035, line)
 			_patch_lineart.add_child(arc)
 			_patch_lips.append([arc, 0.0, sx])
 		# Fenda central (lineart fina, alarga abrindo).
-		_patch_slit = _patch_teardrop(0.0019, 0.0215, Color(0.34, 0.175, 0.195)) # 0.0.5cj fenda fina
+		_patch_slit = _patch_teardrop(0.0022, 0.021, Color(0.42, 0.24, 0.27)) # 0.0.5cd fenda legivel # 0.0.5cb fenda macia # 0.0.5bu fenda fundo
 		_patch_slit.position = Vector3(0, -0.002, -0.003)
 		_patch_lineart.add_child(_patch_slit)
-		var tone := _patch_teardrop(0.0021, 0.0175, Color(0.610, 0.330, 0.350)) # 0.0.5cj degrade interno
-		tone.position = Vector3(0, 0.0015, 0.004)
-		_patch_lineart.add_child(tone)
-		# 0.0.5cj capuz do clitoris: arco curto sobre o topo da fenda.
-		var hood := _patch_arc(0, 0.0250, 0.0046, 0.0034, PI + 0.20, TAU - 0.20, 0.0011, -0.0042, rose)
-		_patch_lineart.add_child(hood)
-		# Anus do zero: anel pequeno separado acima da entrada.
+		# Anus do zero: anel pequeno separado acima da entrada,
+		# interior escuro + crescente de lineart embaixo (ref b1).
 		var anus_y := 0.046
-		var anus_sh := _patch_teardrop(0.0056, 0.0047, Color(0.900, 0.655, 0.578))
-		anus_sh.position = Vector3(0, anus_y, 0.003)
-		_patch_lineart.add_child(anus_sh)
-		var anus_center := _patch_teardrop(0.0053, 0.0045, Color(0.905, 0.720, 0.650))
+		# Anus visivel sem alvo/badge: anel unico de lineart maior e
+		# mais grosso que o anterior (sumia no palco/base), centro em
+		# tom de pele com fenda minima e crescente rosado inferior.
+		var anus_center := _patch_teardrop(0.0062, 0.0054, Color(0.93, 0.76, 0.69)) # 0.0.5bp centro pele sem ponto branco # 0.0.5bo centro pele sem alvo # malha60 menor/palido, sem alvo
 		anus_center.position = Vector3(0, anus_y, 0.001)
 		_patch_lineart.add_child(anus_center)
-		var anus_in := _patch_teardrop(0.0014, 0.0026, Color(0.615, 0.435, 0.415))
+		var anus_in := _patch_teardrop(0.0016, 0.0030, Color(0.74, 0.55, 0.52))
 		anus_in.position = Vector3(0, anus_y, -0.001)
 		_patch_lineart.add_child(anus_in)
-		var anus_rose := _patch_arc(0, anus_y - 0.0007, 0.0057, 0.0047, PI + 0.35, TAU - 0.35, 0.0013, -0.002, Color(0.845, 0.615, 0.575))
+		var anus_rose := _patch_arc(0, anus_y - 0.0008, 0.0066, 0.0054, PI + 0.35, TAU - 0.35, 0.0016, -0.002, Color(0.92, 0.70, 0.65))
 		_patch_lineart.add_child(anus_rose)
-		var anus_ring := _patch_arc(0, anus_y, 0.0057, 0.0049, 0.0, TAU, 0.0003, -0.0025, Color(0.805, 0.575, 0.545))
+		var anus_ring := _patch_arc(0, anus_y, 0.0066, 0.0058, 0.0, TAU, 0.0004, -0.0025, Color(0.86, 0.72, 0.66))
 		_patch_lineart.add_child(anus_ring)
 	_patch_lineart.visible = (not _clothes_on) or _pose_id == "opening"
 	if not _patch_lineart.visible:
@@ -3368,13 +3335,13 @@ func _update_patch_lineart() -> void:
 	# alargam e os montes cobrem os fragmentos do patch ao lado.
 	for entry in _patch_lips:
 		var node := entry[0] as Node3D
-		node.position.x = float(entry[1]) + float(entry[2]) * 0.0260 * _opening_amt # 0.0.5bs labios separam fisica bandas
+		node.position.x = float(entry[1]) + float(entry[2]) * 0.0420 * _opening_amt # 0.0.5bs labios separam fisica bandas
 		node.scale.x = 1.0 + 0.35 * _opening_amt
 	if _patch_interior != null:
-		_patch_interior.scale.x = 1.0 + 1.35 * _opening_amt # 0.0.5cg abre sem oval badge # 0.0.5bs interior abre ref
+		_patch_interior.scale.x = 1.0 + 1.70 * _opening_amt # 0.0.5cg abre sem oval badge # 0.0.5bs interior abre ref
 		_patch_interior.scale.y = 1.0 + 0.15 * _opening_amt
 	if _patch_slit != null:
-		_patch_slit.scale.x = 1.0 + 1.90 * _opening_amt # 0.0.5cg fenda sem alvo # 0.0.5bs fenda abre ref
+		_patch_slit.scale.x = 1.0 + 2.4 * _opening_amt # 0.0.5cg fenda sem alvo # 0.0.5bs fenda abre ref
 
 ## Outline frontal desenhado igual ao da entrada (Lucas 2026-12-17):
 ## boca, clavicula (saboneteira), curva inferior dos peitos, areola
@@ -4550,7 +4517,7 @@ func _update_contact_physics(delta: float) -> void:
 			if li >= 0:
 				var q := _skeleton.get_bone_pose_rotation(li)
 				_skeleton.set_bone_pose_rotation(li,
-					q * Quaternion(Vector3.RIGHT, -0.16 * lid)) # 0.0.5cj bake ja semi-fechado: reforco do blow fica na pose
+					q * Quaternion(Vector3.RIGHT, -0.16 * lid))
 
 
 	# 0.0.5e reacao fisica aplicada: sobrancelha sobe e cabeca
