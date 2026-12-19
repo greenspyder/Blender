@@ -3066,3 +3066,27 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   zoom; titjob/ride/amazon ele fundido/massa reclinada.
   Diferenca ref x jogo ainda reconhecivel. Sem prova S25,
   0.1/0.0.5 abertos.
+
+## 0.0.5dz — blob dele menor, mobiliario recua, settle fisico apoio
+- Blow/opening nao duplicados (DeepSeek correcao dono). Variantes
+  lidas no Godot real: A bracos dela para dentro (BACK) em
+  titjob/ride/amazon espalhou/fragmentou a mao titjob e piorou a
+  garra amazon — rejeitada, cuidado com o feio; B tronco dele
+  ride/amazon 0,70/0,66->0,64/0,60, tronco titjob reclina/lean
+  1,24/-0,92->1,32/-1,00, cadeira/plataforma titjob e tampo/
+  monitor ride mais estreitos/recuados/escuros + pull retrato
+  forte — par maior e mobiliario recua, mas topo do cabelo
+  titjob apertado; C final B moderado no pull (titjob 0,72->0,70,
+  amazon 0,80->0,78, ride 0,82->0,80) + settle fisico support/
+  arm_jiggle mais presente em braco/antebraco/palma dela nas tres
+  poses. Folha/zoom em scratch fisica005dz-2026-12-19
+  (folha_005dz, zoom_005dz, cmpA/B).
+- Medidas: ride 92,6/9,1, t25 114,9/7,0 no limite; amazon
+  68,2/99,4, t25 67,6/62,3; base diff 0 px. PASS
+  contact_physics, blow_grossa_xray, internal_anatomy,
+  male_body_toggle, pose_registry_contract (FAILURES 0 onde
+  imprime contador, 0 SCRIPT ERROR no render final).
+- Residual honesto: titjob mao dela fragmentada no zoom e ele
+  fundido a direita; ride ele massa reclinada sem rosto/braco
+  legivel; amazon garra baixa e ele fundido. Diferenca ref x
+  jogo ainda reconhecivel. Sem prova S25, 0.1/0.0.5 abertos.
