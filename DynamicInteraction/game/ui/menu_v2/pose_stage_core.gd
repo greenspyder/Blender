@@ -120,7 +120,7 @@ const BODY_SEP := {
 	"boner": Vector3(-0.006, -0.015, -0.013),
 	"ass": Vector3(-0.087, -0.015, 0.002),
 	"cum": Vector3(-0.015, 0.005, 0.035),
-	"titjob": Vector3(0.29, 0.0, 0.25), "blow": Vector3.ZERO, "blow_grossa": Vector3.ZERO,
+	"titjob": Vector3(0.32, 0.0, 0.28), "blow": Vector3.ZERO, "blow_grossa": Vector3.ZERO,
 }
 ## Fracao do afastamento que a PECA acompanha (Lucas 2026-12-16,
 ## ride/amazon): afastar par inteiro pagava em engajamento (amazon
@@ -3630,8 +3630,8 @@ func _apply_player_controls() -> void:
 		if arm_idx >= 0:
 			var afr := _frame_bone("DEF-upper_arm" + sfx, offsets)
 			if _pose_id == "amazon":
-				# 0.0.5dj bracos descem p/ apoio ao lado do corpo (fonte amazon), maos longe do rosto/garra
-				_skeleton.set_bone_pose_rotation(arm_idx, afr["rot"] * Quaternion(Vector3.RIGHT, -0.48))
+				# 0.0.5dk bracos descem mais p/ apoio ao lado do corpo (fonte amazon), maos longe do rosto/garra
+				_skeleton.set_bone_pose_rotation(arm_idx, afr["rot"] * Quaternion(Vector3.RIGHT, -0.52))
 			var ajig := 1.0 + 0.015 * _phys_value("arm_jiggle", 0.0) # 0.0.5bl massa do braco fisica, volume conserva
 			_skeleton.set_bone_pose_scale(arm_idx, (afr["scale"] as Vector3) * Vector3(ajig, 1.0, 1.0 / ajig))
 		var thigh_idx := _skeleton.find_bone("DEF-thigh" + sfx)
@@ -3643,7 +3643,7 @@ func _apply_player_controls() -> void:
 		if fore_idx >= 0:
 			var ffr := _frame_bone("DEF-forearm" + sfx, offsets)
 			if _pose_id == "amazon":
-				_skeleton.set_bone_pose_rotation(fore_idx, ffr["rot"] * Quaternion(Vector3.RIGHT, -0.25))
+				_skeleton.set_bone_pose_rotation(fore_idx, ffr["rot"] * Quaternion(Vector3.RIGHT, -0.28))
 			var fjig := 1.0 + 0.012 * _phys_value("forearm_jiggle", 0.0) # 0.0.5bn massa do antebraco fisica, volume conserva
 			_skeleton.set_bone_pose_scale(fore_idx, (ffr["scale"] as Vector3) * Vector3(fjig, 1.0, 1.0 / fjig))
 		var sh_idx := _skeleton.find_bone("DEF-shoulder" + sfx)
@@ -4635,10 +4635,10 @@ func _apply_appearance_fixes() -> void:
 			var widx := _skeleton.find_bone("DEF-hand." + side)
 			if widx >= 0:
 				var wcur: Quaternion = _skeleton.get_bone_pose_rotation(widx)
-				var cup := 0.85 if _pose_id == "amazon" else 0.45 # 0.0.5df pulso em concha mais fechado
+				var cup := 0.65 if _pose_id == "amazon" else 0.45 # 0.0.5dk pulso de apoio mais plano, menos garra
 				_skeleton.set_bone_pose_rotation(widx, wcur * Quaternion(Vector3(1, 0, 0), cup))
 				var wscale: Vector3 = _skeleton.get_bone_pose_scale(widx)
-				_skeleton.set_bone_pose_scale(widx, wscale * 0.84) # 0.0.5di mao menor, menos garra/fragmento
+				_skeleton.set_bone_pose_scale(widx, wscale * (0.80 if _pose_id == "amazon" else 0.84)) # 0.0.5dk mao de apoio menor, menos fragmento
 
 
 ## Guarda-roupa V30 (D-N7): o vestido branco comprido sai — no V30 nao ha
