@@ -1576,7 +1576,7 @@ func _load_male() -> void:
 			if tbi >= 0:
 				var ts := _male_skeleton.get_bone_pose_scale(tbi)
 				# 0.0.5cw tronco/perna dele mais cheios sem dominar a janela
-				var thin := 0.90 if thin_bone.contains("spine") or thin_bone.contains("shoulder") else 0.74
+				var thin := 0.90 if thin_bone.contains("spine") or thin_bone.contains("shoulder") else 0.88 # 0.0.5cx perna dele menos palito
 				_male_skeleton.set_bone_pose_scale(tbi, Vector3(ts.x * thin, ts.y, ts.z * thin))
 	_seat_male_limbs()
 	_hide_male_clothes()
@@ -3605,9 +3605,10 @@ func _apply_player_controls() -> void:
 		if ass_idx >= 0:
 			var fr := _frame_bone("DEF-ass" + sfx, offsets)
 			_skeleton.set_bone_pose_rotation(ass_idx,
-				fr["rot"] * Quaternion(Vector3.UP, _controles.buttock_roll(side, _phys_value("buttock_" + side, float(_controles.buttock[side]["value"])) if _controles.opening_manual else float(_controles.buttock[side]["value"]))))
+				fr["rot"] * Quaternion(Vector3.UP, _controles.buttock_roll(side, _phys_value("buttock_" + side, float(_controles.buttock[side]["value"])) if _controles.opening_manual else float(_controles.buttock[side]["value"])))
+				* Quaternion(Vector3.RIGHT, 0.060 * _phys_value("buttock_jiggle", 0.0))) # 0.0.5cx balanco fisico gira a banda, nao so escala
 			# 0.0.5as corretivo flexao sandbox: delta so profundidade na fonte (X travado, frente/tras preservadas); escala do osso so jiggle fisico
-			var bjig := (1.0 if _pose_id in ["ride", "ass", "amazon", "titjob"] else 1.0) * (1.0 + 0.040 * _phys_value("buttock_jiggle", 0.0))
+			var bjig := (1.0 if _pose_id in ["ride", "ass", "amazon", "titjob"] else 1.0) * (1.0 + 0.052 * _phys_value("buttock_jiggle", 0.0))
 			_skeleton.set_bone_pose_scale(ass_idx, (fr["scale"] as Vector3) * Vector3(1.0 / sqrt(bjig), bjig, 1.0 / sqrt(bjig)))
 		var br_idx := _skeleton.find_bone("DEF-breast" + sfx)
 		if br_idx >= 0:
@@ -4594,7 +4595,15 @@ func _apply_appearance_fixes() -> void:
 	_hide_shoes()
 	# malha88: amazon curl saturou (3,25 lia gaiola de dedos); volta p/ 2,35/2,50/2,20, mao 3D menos fragmentada sem copiar desenho 2D
 	# nesta pose (indicador da pose base segue residual).
-	_curl_fingers(_skeleton, {"01": 2.15, "02": 2.65, "03": 2.45} if _pose_id == "amazon" else FINGER_CURL) # 0.0.5cj amazon: dobra distal, menos garra
+	# 0.0.5cx amazon/titjob: mao dela menos garra/apontando
+	_curl_fingers(_skeleton, {"01": 2.15, "02": 2.65, "03": 2.45} if _pose_id == "amazon" else ({"01": 0.85, "02": 1.05, "03": 0.85} if _pose_id == "titjob" else FINGER_CURL))
+	if _pose_id == "amazon":
+		for seg in ["01", "02", "03"]:
+			for side in ["L", "R"]:
+				var tidx := _skeleton.find_bone("DEF-thumb.%s.%s" % [seg, side])
+				if tidx >= 0:
+					var tcur: Quaternion = _skeleton.get_bone_pose_rotation(tidx)
+					_skeleton.set_bone_pose_rotation(tidx, tcur * Quaternion(Vector3(1, 0, 0), 0.9))
 
 
 ## Guarda-roupa V30 (D-N7): o vestido branco comprido sai — no V30 nao ha
