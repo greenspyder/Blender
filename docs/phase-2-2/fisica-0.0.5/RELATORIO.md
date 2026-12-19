@@ -2686,3 +2686,31 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   fundido; ride rosto quebrado pelo cabelo e ele massa
   reclinada; titjob ele fundido a direita e peca pouco
   legivel. Sem prova S25, 0.1/0.0.5 abertos.
+
+## 0.0.5dj — amazon bracos descem pro apoio, maos longe do rosto
+- Blow/opening nao duplicados (DeepSeek/MCP dono). Achado de
+  metodo: o render de folha desligava o _process e nao chamava
+  _apply_player_controls, entao controles/jiggle nao apareciam
+  na folha; script corrigido p/ ordem real do jogo
+  (drive -> player_controls -> canal) e base re-renderizada
+  igual. Variantes lidas no Godot real: A bracos na aparencia
+  (drive sobrescreve, quase igual); B eixo RIGHT +0,40/+0,20
+  no drive sem player_controls (quase igual); C eixo BACK
+  +0,50/+0,30 com player_controls — mao gaiola triangular,
+  rejeitada; D RIGHT +0,40/+0,20 — maos sobem pro rosto,
+  rejeitada; E RIGHT -0,40/-0,20 — bracos descem, maos longe
+  do rosto; F -0,55/-0,30 encosta demais nele; G final
+  -0,48/-0,25 em _apply_player_controls (upper_arm/forearm,
+  so amazon): maos descem em direcao ao apoio ao lado do
+  corpo da fonte amazon, rosto limpa, garra superior some da
+  frente da face. Folha/zoom em scratch fisica005dj-2026-12-18.
+- Medidas (render com player_controls): ride 92,6/9,0, t25
+  114,9/6,9 no limite; amazon 68,2/99,4, t25 67,5/62,3;
+  base diff 13 px, titjob 1 px. Diff final x base >10:
+  amazon 46.457/55.615 px. PASS contact_physics,
+  blow_grossa_xray, internal_anatomy, male_body_toggle,
+  pose_registry_contract (FAILURES 0).
+- Residual: amazon mao afastada ainda gaiola baixa e ele
+  fundido; ride rosto quebrado pelo cabelo e ele massa
+  reclinada; titjob ele fundido a direita e peca pouco
+  legivel. Sem prova S25, 0.1/0.0.5 abertos.

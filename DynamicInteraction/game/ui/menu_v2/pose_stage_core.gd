@@ -3629,6 +3629,9 @@ func _apply_player_controls() -> void:
 		var arm_idx := _skeleton.find_bone("DEF-upper_arm" + sfx)
 		if arm_idx >= 0:
 			var afr := _frame_bone("DEF-upper_arm" + sfx, offsets)
+			if _pose_id == "amazon":
+				# 0.0.5dj bracos descem p/ apoio ao lado do corpo (fonte amazon), maos longe do rosto/garra
+				_skeleton.set_bone_pose_rotation(arm_idx, afr["rot"] * Quaternion(Vector3.RIGHT, -0.48))
 			var ajig := 1.0 + 0.015 * _phys_value("arm_jiggle", 0.0) # 0.0.5bl massa do braco fisica, volume conserva
 			_skeleton.set_bone_pose_scale(arm_idx, (afr["scale"] as Vector3) * Vector3(ajig, 1.0, 1.0 / ajig))
 		var thigh_idx := _skeleton.find_bone("DEF-thigh" + sfx)
@@ -3639,6 +3642,8 @@ func _apply_player_controls() -> void:
 		var fore_idx := _skeleton.find_bone("DEF-forearm" + sfx)
 		if fore_idx >= 0:
 			var ffr := _frame_bone("DEF-forearm" + sfx, offsets)
+			if _pose_id == "amazon":
+				_skeleton.set_bone_pose_rotation(fore_idx, ffr["rot"] * Quaternion(Vector3.RIGHT, -0.25))
 			var fjig := 1.0 + 0.012 * _phys_value("forearm_jiggle", 0.0) # 0.0.5bn massa do antebraco fisica, volume conserva
 			_skeleton.set_bone_pose_scale(fore_idx, (ffr["scale"] as Vector3) * Vector3(fjig, 1.0, 1.0 / fjig))
 		var sh_idx := _skeleton.find_bone("DEF-shoulder" + sfx)
