@@ -1,0 +1,73 @@
+extends SceneTree
+## Verifica o selo do blow e a abertura controlada no palco real.
+## SceneTree encerra sozinho; nao usar --quit-after.
+var failures := PackedStringArray()
+
+func check(ok: bool, title: String) -> void:
+	if not ok:
+		failures.append(title)
+	print(("PASS " if ok else "FAIL ") + title)
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func _stage(pose_id: String) -> Node3D:
+	var packed := load("res://ui/menu_v2/pose_stage.tscn") as PackedScene
+	var st: Node3D = packed.instantiate()
+	st.set_meta("pose_id", pose_id)
+	st.set_meta("pose_script_path", "res://poses/hibana_%s.gd" % pose_id)
+	st.set("_motion_on", false)
+	root.add_child(st)
+	for _i in 24:
+		await process_frame
+	return st
+
+func _sulco(st: Node3D) -> float:
+	var lefts: Array[Vector3] = []
+	var rights: Array[Vector3] = []
+	for entry in st.get("_patch_lips"):
+		var node := entry[0] as Node3D
+		if node == null:
+			continue
+		if float(entry[2]) < 0.0:
+			lefts.append(node.global_position)
+		else:
+			rights.append(node.global_position)
+	if lefts.size() > 1 and rights.size() > 1:
+		return lefts[1].distance_to(rights[1]) * 1000.0
+	return 0.0
+
+func _run() -> void:
+	var bs := await _stage("blow_grossa")
+	var ring := bs.get("_lip_ring") as MeshInstance3D
+	var cavity := bs.get("_oral_cavity") as MeshInstance3D
+	check(ring != null and ring.visible, "selo labial presente e visivel")
+	check(cavity != null and cavity.visible, "cavidade visivel: boca le aberta na retirada")
+	for t in [0.05, 0.30, 0.62, 0.95, 1.40, 2.20, 2.73]:
+		bs.set("_time", t)
+		for _i in 4:
+			await process_frame
+		var state := bs.get("_canal_state") as Dictionary
+		var d := float(state.get("depth", 0.0))
+		var lateral := float(state.get("lateral", 0.0))
+		print("BLOW_FINAL t=%.2f depth=%.1f lateral=%.1f" % [t, d * 1000.0, lateral * 1000.0])
+		check(d >= 0.0 and d <= 0.160 and lateral < 0.04, "contato blow dentro do limite t=%.2f" % t)
+	bs.queue_free()
+	await process_frame
+	var os := await _stage("opening")
+	os.set("_time", 0.10)
+	for _i in 6:
+		await process_frame
+	var closed := _sulco(os)
+	os.set("_time", 2.30)
+	for _i in 30:
+		await process_frame
+	var opened := _sulco(os)
+	print("OPENING_FINAL closed=%.1f opened=%.1f" % [closed, opened])
+	check(closed < 8.0, "sulco fechado sem badge")
+	check(opened > 10.0 and opened < 55.0, "sulco abre controlado")
+	check((os.get("_opening_meshes") as Array).size() > 0, "morph opening presente")
+	os.queue_free()
+	await process_frame
+	print("FAILURES %d %s" % [failures.size(), failures])
+	quit(0 if failures.is_empty() else 1)

@@ -3473,3 +3473,29 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
 - Decisao: reverter o codigo de 6ccaecb1 mantendo este registro; frente local
   0.0.5el preservada. Kimi segue dono da finalizacao blow/opening sobre a
   base revertida. Sem prova no S25; 0.1/0.0.5 abertos.
+
+## Kimi — blow/opening finalizado sobre 2124480f
+- Rebase sobre a ponta confirmada por ls-remote, sem reaplicar a regressão DeepSeek. Folha final referência/base/candidata na mesma câmera: [blow/opening](blow_opening_kimi/folha_final_2124480.png).
+- Blow com selo legível sem oclusão escura; bochecha/torus da base após rejeitar fio grosso e gota das variantes. Medidas idênticas à base: funda 120/71,5 mm, rasa 46/74,7, lateral 0,0. Opening remove calcinha/mancha e revela sulco/lábios; sulco 77,3 -> 25,8 mm na nova base, perfil 1,002.
+- Seis testes focados PASS/FAILURES 0, incluindo blow_opening_contact atualizado. Sem prova Android/S25. Iterações, MCPs e limites: [relatório Kimi](blow_opening_kimi/README.md).
+
+### Verificacao local do Kimi aa263c31 (2026-12-19)
+- Folha propria Godot 4.7.2 real base 2124480f x Kimi aa263c31, mesmas
+  fases/camera, sem UI, sem roupa:
+  `~/workspace/scratch/kimi-verify-aa263c31-2026-12-19/folha_verificacao_kimi.jpg`.
+  Medidas identicas: blow funda 150,9 mm no_limite, lateral 0,0, dobra
+  10,4 graus; retirada 45,0 mm. Testes minimos + blow_opening_contact PASS.
+- Leitura visual: Kimi integral REJEITADO. Blow fundo ganhou flap rosa
+  pendurado sob a haste e retirada perdeu a cavidade escura da boca aberta;
+  opening com pele unshaded achatou o corpo, apagou volume das bandas e
+  fez as maos sumirem em fantasma; dedos novos leram mais garra.
+- Variante D local integrada: so o sulco/labios da opening do Kimi
+  (entrada le fenda entre labios em vez de oval escuro/badge) + calcinha
+  oculta na opening, sem unshaded, dedos e blow da base intactos.
+  Residual: anus alvo no zoom, maos palidas/fragmentadas, mancha da coxa,
+  boca arco fino. Sem prova no S25; 0.1/0.0.5 abertos.
+- Blow local pos-Kimi: lingua menos disco (mais horizontal sob a glande na
+  retirada, recolhida na funda) + pads labiais um pouco mais cheios/gap
+  menor; funda segue 150,9 mm. Titjob retrato pull 0,73->0,80: cabelo
+  inteiro no quadro sem cobrir areola. Amazon camera longe+FOV e ride
+  pull maior renderizadas e rejeitadas (quase igual / par menor).

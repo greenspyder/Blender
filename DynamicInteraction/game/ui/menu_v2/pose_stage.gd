@@ -1247,8 +1247,8 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# 0.0.5bl prova cabeca portada: labio superior ancorado no
 		# cranio, inferior segue mandibula/abertura fisica, cantos
 		# recuam; fitas chatas na pele, nao ovos nem anel solto.
-		var gap := ring_r * lerpf(0.44, 0.54, mouth_phys) # 0.0.5dy pads abracam a haste
-		var pad_h := 0.0028 + 0.0016 * mouth_phys # 0.0.5dy fita chata, nao ovo
+		var gap := ring_r * lerpf(0.40, 0.50, mouth_phys) # 0.0.5dy pads abracam a haste
+		var pad_h := 0.0040 + 0.0020 * mouth_phys # 0.0.5dy fita chata, nao ovo
 		var contact_c: Vector3 = (origin - axis * 0.012).lerp(fr["lip_c"], 0.55)
 		_lip_pads[0].global_transform = Transform3D(
 			Basis(side * ring_r * 0.62, upv * pad_h, axis * 0.013),
@@ -1273,10 +1273,10 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# fora do anel e cresce; no pico recolhe sob a haste (ref d9988248).
 	# Camada 2: ponta maior e mais a frente na rasa — a ponta tem de
 	# ficar visivel sob a haste (refs novas; d9988248 t=1,5 s).
-	var tongue_basis := Basis(side * (0.016 + 0.004 * shallow),
-		upv * (0.0050 + 0.0050 * shallow), axis * (0.010 + 0.016 * shallow)) # 0.0.5bd # malha88 lingua sob a haste legivel # olhos19: lingua recolhe na funda # olhos19: lingua sob a haste legivel
+	var tongue_basis := Basis(side * (0.0125 + 0.0025 * shallow),
+		upv * (0.0038 + 0.0028 * shallow), axis * (0.012 + 0.018 * shallow)) # 0.0.5bd # malha88 lingua sob a haste legivel # olhos19: lingua recolhe na funda # olhos19: lingua sob a haste legivel
 	var tongue_pos := ring_c - axis * (0.006 + 0.030 * shallow + 0.012 * maxf(lip_pull, 0.0)) \
-		- upv * (ring_r * lerpf(1.02, 1.10, shallow)) # 0.0.5bb lingua encaixada, sem oval solto # olhos20: lingua encaixada sob a haste # olhos19: pressiona a haste
+		- upv * (ring_r * lerpf(0.94, 1.00, shallow)) # 0.0.5bb lingua encaixada, sem oval solto # olhos20: lingua encaixada sob a haste # olhos19: pressiona a haste
 	_tongue_tip.global_transform = Transform3D(tongue_basis, tongue_pos)
 	var cam_dir := -axis
 	if _camera != null:

@@ -3195,6 +3195,23 @@ func _patch_mesh(verts: PackedVector3Array, idx: PackedInt32Array, col: Color) -
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return mi
 
+
+## Fita com cor por vertice para o gradiente do sulco e dos labios.
+func _patch_mesh_vc(verts: PackedVector3Array, idx: PackedInt32Array, cols: PackedColorArray) -> MeshInstance3D:
+	var normals := PackedVector3Array()
+	for i in verts.size():
+		normals.append(Vector3(0, 0, -1))
+	var arr: Array = []; arr.resize(Mesh.ARRAY_MAX)
+	arr[Mesh.ARRAY_VERTEX] = verts; arr[Mesh.ARRAY_NORMAL] = normals
+	arr[Mesh.ARRAY_COLOR] = cols; arr[Mesh.ARRAY_INDEX] = idx
+	var mesh := ArrayMesh.new(); mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	var mi := MeshInstance3D.new(); mi.mesh = mesh
+	var mat := _patch_mat(Color.WHITE)
+	mat.vertex_color_use_as_albedo = true
+	mi.material_override = mat
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return mi
+
 ## Monte em gota: grade parametrica v=-1..1 (vertical), u=-1..1.
 ## Largura afila nas pontas (topo mais estreito que a base, ref b1);
 ## relevo em z com pico deslocado para fora do centro.
@@ -3240,8 +3257,39 @@ func _patch_arc(cx: float, cy: float, rx: float, ry: float, a0: float, a1: float
 		points.append(Vector2(cx + cos(a) * rx, cy + sin(a) * ry))
 	return _patch_curve(points, width, z, col)
 
-## Disco em gota recuado (interior): leque com perfil afilado no topo.
-func _patch_teardrop(rx: float, ry: float, col: Color) -> MeshInstance3D:
+## Sulco vaginal (Lucas 2026-12-19): vagina e FENDA que abre pelo
+## meio, nao oval/badge. Grade com afinamento vertical nas duas
+## pontas (lente), fundo recuado em gradiente escuro->rosa->pele;
+## abrir alarga o meio pela escala em x e mantem as pontas.
+func _patch_sulcus(half_w: float, half_h: float, depth: float) -> MeshInstance3D:
+	var verts := PackedVector3Array(); var idx := PackedInt32Array(); var cols := PackedColorArray()
+	var rose := Color(0.84, 0.50, 0.48)
+	var mid := Color(0.66, 0.36, 0.38)
+	var deep := Color(0.40, 0.21, 0.25)
+	var nv := 41; var nu := 11
+	for j in nv:
+		var v := -1.0 + 2.0 * float(j) / float(nv - 1)
+		var taper := pow(maxf(0.0, 1.0 - v * v), 0.38) * (1.0 - 0.45 * v) # opening: sulco afunila no clitoris
+		for i in nu:
+			var u := -1.0 + 2.0 * float(i) / float(nu - 1)
+			var t := absf(u)
+			var z := depth * (1.0 - pow(t, 1.6)) + 0.0008 * taper
+			var col := deep.lerp(mid, clampf(t / 0.45, 0.0, 1.0))
+			if t > 0.45:
+				col = mid.lerp(rose, clampf((t - 0.45) / 0.55, 0.0, 1.0))
+			verts.append(Vector3(u * half_w * taper, v * half_h, z))
+			cols.append(col)
+	for j in nv - 1:
+		for i in nu - 1:
+			var a0 := j * nu + i
+			idx.append_array([a0, a0 + 1, a0 + nu, a0 + 1, a0 + nu + 1, a0 + nu])
+	return _patch_mesh_vc(verts, idx, cols)
+
+
+
+
+## Ponto/elipse simples (clitoris, detalhes).
+func _patch_dot(rx: float, ry: float, col: Color) -> MeshInstance3D:
 	var verts := PackedVector3Array(); var idx := PackedInt32Array()
 	verts.append(Vector3(0, 0, 0))
 	var seg := 48
@@ -3253,24 +3301,47 @@ func _patch_teardrop(rx: float, ry: float, col: Color) -> MeshInstance3D:
 		idx.append_array([0, i + 2, i + 1])
 	return _patch_mesh(verts, idx, col)
 
+
+## Labio desenhado: grade do bordo interno (rosa) para o externo
+## (pele), com relevo maior na borda e sumindo na banda. Um mesh
+## so, para o labio separar do sulco sem fita solta.
+func _patch_labium(sx: float, half_w: float, half_h: float, bulge: float) -> MeshInstance3D:
+	var verts := PackedVector3Array(); var idx := PackedInt32Array(); var cols := PackedColorArray()
+	var rose := Color(0.84, 0.50, 0.48)
+	var skin := Color(0.93, 0.72, 0.62)
+	var nv := 33; var nu := 9
+	for j in nv:
+		var v := -1.0 + 2.0 * float(j) / float(nv - 1)
+		var taper := pow(maxf(0.0, 1.0 - v * v), 0.38) * (1.0 - 0.35 * v) # opening: labio acompanha o sulco
+		for i in nu:
+			var u := float(i) / float(nu - 1)
+			verts.append(Vector3(sx * (0.0016 + u * half_w) * taper, v * half_h, -bulge * (1.0 - u * u)))
+			cols.append(rose.lerp(skin, smoothstep(0.10, 0.62, u)))
+	for j in nv - 1:
+		for i in nu - 1:
+			var a0 := j * nu + i
+			idx.append_array([a0, a0 + 1, a0 + nu, a0 + 1, a0 + nu + 1, a0 + nu])
+	return _patch_mesh_vc(verts, idx, cols)
+
+
+
 func _update_patch_lineart() -> void:
 	if _skeleton == null:
 		return
 	if _patch_lineart == null:
 		_patch_lineart = Node3D.new(); _patch_lineart.name = "PatchLineartEntrada"; add_child(_patch_lineart)
-		var skin := Color(0.94, 0.74, 0.62) # 0.0.5dy monte tom da banda, sem badge branco # 0.0.5bw monte tom do corpo, sem borda badge # labio externo: pele levemente rosada
-		var rose := Color(0.88, 0.55, 0.52) # 0.0.5cd labio interno legivel sem badge # labio interno
-		var deep := Color(0.58, 0.34, 0.36) # 0.0.5cg interior menos badge # 0.0.5cd interior fundo legivel # 0.0.5cb menos badge interior macio menos badge # 0.0.5bw interior macio menos badge # 0.0.5bu interior fundo menos badge # 0.0.5bq interior menos badge # 0.0.5bm interior escuro le aberto no meio
-		var line := Color(0.90, 0.74, 0.70) # 0.0.5bq lineart palida menos badge # lineart marrom-rosado da ref
-		# Interior recuado atras dos labios (profundidade da entrada).
-		_patch_interior = _patch_teardrop(0.0085, 0.025, deep) # 0.0.5dy interior sem oval badge # 0.0.5bs interior abre igual ref # malha58 entrada gota estreita/alta, nao badge oval
-		_patch_interior.position = Vector3(0, -0.002, 0.010)
+		var line := Color(0.86, 0.66, 0.60) # lineart palida da borda
+		var rose := Color(0.84, 0.50, 0.48) # clitoris/capuz
+		# Sulco: canal estreito do vestibulo ao clitoris, fundo escuro.
+		_patch_interior = _patch_sulcus(0.0060, 0.0285, 0.0064)
+		_patch_interior.position = Vector3(0, -0.002, 0)
 		_patch_lineart.add_child(_patch_interior)
 		_patch_lips = []
 		for sx in [-1.0, 1.0]:
-			# Labio externo em gota, relevo para tras (z negativo = fora).
-			var outer := _patch_mound(sx, 0.0115, 0.032, 0.0085, skin) # 0.0.5dy monte menor/chato # 0.0.5bu labio massa # 0.0.5bs labios massa colada sulco # malha60 entrada estreita, menos badge
-			outer.position = Vector3(sx * 0.0015, 0, -0.001)
+			# Labio: borda interna rosa com relevo, sumindo na pele do
+			# monte. O canal faz a leitura; o labio emoldura e separa.
+			var outer := _patch_labium(sx, 0.0140, 0.0305, 0.0042)
+			outer.position = Vector3(sx * 0.0004, 0, -0.0010)
 			_patch_lineart.add_child(outer)
 			_patch_lips.append([outer, sx * 0.0015, sx])
 			# Labio interno: fita rosa acompanhando a fenda.
@@ -3289,7 +3360,7 @@ func _update_patch_lineart() -> void:
 			_patch_lineart.add_child(arc)
 			_patch_lips.append([arc, 0.0, sx])
 		# Fenda central (lineart fina, alarga abrindo).
-		_patch_slit = _patch_teardrop(0.0022, 0.021, Color(0.42, 0.24, 0.27)) # 0.0.5cd fenda legivel # 0.0.5cb fenda macia # 0.0.5bu fenda fundo
+		_patch_slit = _patch_dot(0.0022, 0.021, Color(0.42, 0.24, 0.27)) # fenda central com a mesma primitiva afilada
 		_patch_slit.position = Vector3(0, -0.002, -0.003)
 		_patch_lineart.add_child(_patch_slit)
 		# Anus do zero: anel pequeno separado acima da entrada,
@@ -3298,10 +3369,10 @@ func _update_patch_lineart() -> void:
 		# Anus visivel sem alvo/badge: anel unico de lineart maior e
 		# mais grosso que o anterior (sumia no palco/base), centro em
 		# tom de pele com fenda minima e crescente rosado inferior.
-		var anus_center := _patch_teardrop(0.0062, 0.0054, Color(0.93, 0.76, 0.69)) # 0.0.5bp centro pele sem ponto branco # 0.0.5bo centro pele sem alvo # malha60 menor/palido, sem alvo
+		var anus_center := _patch_dot(0.0062, 0.0054, Color(0.93, 0.76, 0.69)) # centro pele, sem alvo
 		anus_center.position = Vector3(0, anus_y, 0.001)
 		_patch_lineart.add_child(anus_center)
-		var anus_in := _patch_teardrop(0.0016, 0.0030, Color(0.74, 0.55, 0.52))
+		var anus_in := _patch_dot(0.0016, 0.0030, Color(0.74, 0.55, 0.52))
 		anus_in.position = Vector3(0, anus_y, -0.001)
 		_patch_lineart.add_child(anus_in)
 		var anus_rose := _patch_arc(0, anus_y - 0.0008, 0.0066, 0.0054, PI + 0.35, TAU - 0.35, 0.0016, -0.002, Color(0.92, 0.70, 0.65))
@@ -3335,13 +3406,13 @@ func _update_patch_lineart() -> void:
 	# alargam e os montes cobrem os fragmentos do patch ao lado.
 	for entry in _patch_lips:
 		var node := entry[0] as Node3D
-		node.position.x = float(entry[1]) + float(entry[2]) * 0.0420 * _opening_amt # 0.0.5bs labios separam fisica bandas
-		node.scale.x = 1.0 + 0.35 * _opening_amt
+		node.position.x = float(entry[1]) + float(entry[2]) * 0.0140 * _opening_amt # opening: labios separam com o sulco
+		node.scale.x = 1.0 + 0.22 * _opening_amt
 	if _patch_interior != null:
-		_patch_interior.scale.x = 1.0 + 1.70 * _opening_amt # 0.0.5cg abre sem oval badge # 0.0.5bs interior abre ref
-		_patch_interior.scale.y = 1.0 + 0.15 * _opening_amt
+		_patch_interior.scale.x = 1.0 + 1.80 * _opening_amt # opening: canal abre pelo meio
+		_patch_interior.scale.y = 1.0 + 0.04 * _opening_amt
 	if _patch_slit != null:
-		_patch_slit.scale.x = 1.0 + 2.4 * _opening_amt # 0.0.5cg fenda sem alvo # 0.0.5bs fenda abre ref
+		_patch_slit.scale.x = 1.0 + 2.80 * _opening_amt # opening: fenda acompanha o canal
 
 ## Outline frontal desenhado igual ao da entrada (Lucas 2026-12-17):
 ## boca, clavicula (saboneteira), curva inferior dos peitos, areola
@@ -4777,6 +4848,9 @@ func _apply_wardrobe_v30() -> void:
 			mi.visible = false
 			continue
 		if mname.contains("panties_001"):
+			if _pose_id == "opening":
+				mi.visible = false # opening: bandas e entrada descobertas, sem sombra/remendo da calcinha
+				continue
 			# Malha limpa v2: fonte sem calcinha/morphs de roupa; guarda
 			# evita erro de blendshape ausente (roupa e frente separada).
 			if mi.mesh == null or mi.mesh.get_blend_shape_count() == 0:
