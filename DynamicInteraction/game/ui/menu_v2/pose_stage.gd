@@ -1254,14 +1254,14 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# 0.0.5bl prova cabeca portada: labio superior ancorado no
 		# cranio, inferior segue mandibula/abertura fisica, cantos
 		# recuam; fitas chatas na pele, nao ovos nem anel solto.
-		var gap := ring_r * lerpf(0.34, 0.43, mouth_phys) # 0.0.5dy pads abracam a haste
-		var pad_h := 0.0068 + 0.0030 * mouth_phys # 0.0.5en fita mais fina e larga, massa cima/baixo sem ovo
+		var gap := ring_r * lerpf(0.28, 0.36, mouth_phys) # 0.0.5dy pads abracam a haste
+		var pad_h := 0.0052 + 0.0022 * mouth_phys # 0.0.5en fita mais fina e larga, massa cima/baixo sem ovo
 		var contact_c: Vector3 = (origin - axis * 0.015).lerp(fr["lip_c"], 0.55)
 		_lip_pads[0].global_transform = Transform3D(
-			Basis(side * ring_r * 0.82, upv * pad_h, axis * 0.014),
+			Basis(side * ring_r * 1.05, upv * pad_h, axis * 0.010),
 			contact_c + upv * gap + cam_radial0 * ring_r * 0.08 - axis * (0.002 + 0.012 * maxf(lip_pull, 0.0)))
 		_lip_pads[1].global_transform = Transform3D(
-			Basis(side * ring_r * 0.84, upv * (pad_h * 1.35), axis * 0.012),
+			Basis(side * ring_r * 1.08, upv * (pad_h * 1.25), axis * 0.009),
 			contact_c - upv * (gap + 0.006 * mouth_phys) + cam_radial0 * ring_r * 0.08 - axis * (0.002 + 0.016 * maxf(lip_pull, 0.0)))
 		_oral_cavity.global_transform = Transform3D(
 			Basis(side * ring_r * 0.43, upv * gap * 0.54, axis * 0.013),
