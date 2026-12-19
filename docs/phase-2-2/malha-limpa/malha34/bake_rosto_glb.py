@@ -338,8 +338,8 @@ if E('CLAUDE_EYE',1):
                         ('brow',lambda p: np.tile([E('CEYE_BROW_R',0.55),E('CEYE_BROW_G',0.40),E('CEYE_BROW_B',0.33),1.0],(len(p),1)))]):
         _pos=_d[_name+'_pos'].astype(float).copy(); _idx=_d[_name+'_idx']
         _side=np.sign(_pos[:,0])
-        _x=_side*(E('CEYE_X',0.052)+(_pos[:,0]-_side*0.029)*E('CEYE_SX',1.06)*(E('CEYE_SOCK_SX',0.85) if _name=='socket' else 1.0))
-        _y=E('CEYE_Y',1.660)+(_pos[:,1]+0.012)*E('CEYE_SY',0.56)*(E('CEYE_SOCK_SY',0.62) if _name=='socket' else 1.0)
+        _x=_side*(E('CEYE_X',0.052)+(_pos[:,0]-_side*0.029)*E('CEYE_SX',1.18)*(E('CEYE_SOCK_SX',0.85) if _name=='socket' else 1.0))
+        _y=E('CEYE_Y',1.660)+(_pos[:,1]+0.012)*E('CEYE_SY',0.62)*(E('CEYE_SOCK_SY',0.62) if _name=='socket' else 1.0)
         _z=E('CEYE_Z',0.140)+(E('CEYE_SOCK_Z',0.0) if _name=='socket' else 0.0)+(_pos[:,2]-0.0706)*E('CEYE_SZ',0.24) \
             -E('CEYE_WRAP',0.008)*((_x-_side*E('CEYE_X',0.052))/0.017)**2
         if _name=='brow':

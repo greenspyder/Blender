@@ -2429,3 +2429,12 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   (folha_blow_deepseek, folha_opening_deepseek, zoom).
 - Custo/yield: rodada externa nao rendeu ganho visual sobre
   a base local; proxima externa so com alvo cirurgico menor.
+- Cadeia local apos reversao: blush A0,28/A0,42 quase igual
+  (alpha nao le no perfil, rejeitado); olho Claude na fonte
+  CEYE_SX 1,06->1,18 SY 0,56->0,62 le maior semicerrado sem
+  bege/asa (SX1,30 exagerado, rejeitado). Defaults do bake
+  reproduzem GLB md5 ad1e3a67. Medidas funda 149,9 / rasa
+  67,2 lateral 0,0 dobra 10,4/4,6; opening diff 0 (maos de
+  volta). PASS testes minimos. Residual: boca arco fino,
+  massa marrom/fio nariz, blush nao le, entrada badge zoom,
+  maos palidas, mancha coxa, franja domo menor.
