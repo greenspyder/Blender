@@ -3263,8 +3263,8 @@ func _patch_arc(cx: float, cy: float, rx: float, ry: float, a0: float, a1: float
 ## abrir alarga o meio pela escala em x e mantem as pontas.
 func _patch_sulcus(half_w: float, half_h: float, depth: float) -> MeshInstance3D:
 	var verts := PackedVector3Array(); var idx := PackedInt32Array(); var cols := PackedColorArray()
-	var rose := Color(0.84, 0.50, 0.48)
-	var mid := Color(0.66, 0.36, 0.38)
+	var rose := Color(0.88, 0.62, 0.56) # 0.0.5eo borda funde no sulco
+	var mid := Color(0.70, 0.42, 0.42)
 	var deep := Color(0.30, 0.14, 0.18) # 0.0.5en interior fundo, sem badge lavado
 	var nv := 41; var nu := 11
 	for j in nv:
@@ -3307,8 +3307,8 @@ func _patch_dot(rx: float, ry: float, col: Color) -> MeshInstance3D:
 ## so, para o labio separar do sulco sem fita solta.
 func _patch_labium(sx: float, half_w: float, half_h: float, bulge: float) -> MeshInstance3D:
 	var verts := PackedVector3Array(); var idx := PackedInt32Array(); var cols := PackedColorArray()
-	var rose := Color(0.84, 0.50, 0.48)
-	var skin := Color(0.93, 0.72, 0.62)
+	var rose := Color(0.86, 0.58, 0.54) # 0.0.5eo rosa pele, junta na banda
+	var skin := Color(0.95, 0.76, 0.66)
 	var nv := 33; var nu := 9
 	for j in nv:
 		var v := -1.0 + 2.0 * float(j) / float(nv - 1)
@@ -3316,7 +3316,7 @@ func _patch_labium(sx: float, half_w: float, half_h: float, bulge: float) -> Mes
 		for i in nu:
 			var u := float(i) / float(nu - 1)
 			verts.append(Vector3(sx * (0.0016 + u * half_w) * taper, v * half_h, -bulge * (1.0 - u * u)))
-			cols.append(rose.lerp(skin, smoothstep(0.10, 0.62, u)))
+			cols.append(rose.lerp(skin, smoothstep(0.06, 0.92, u))) # 0.0.5eo gradiente largo ate a pele da banda
 	for j in nv - 1:
 		for i in nu - 1:
 			var a0 := j * nu + i
@@ -3333,14 +3333,14 @@ func _update_patch_lineart() -> void:
 		var line := Color(0.86, 0.66, 0.60) # lineart palida da borda
 		var rose := Color(0.84, 0.50, 0.48) # clitoris/capuz
 		# Sulco: canal estreito do vestibulo ao clitoris, fundo escuro.
-		_patch_interior = _patch_sulcus(0.0060, 0.0285, 0.0092) # 0.0.5en cavidade recuada
-		_patch_interior.position = Vector3(0, -0.002, 0)
+		_patch_interior = _patch_sulcus(0.0062, 0.0340, 0.0092) # 0.0.5eo sulco continuo ate o anus
+		_patch_interior.position = Vector3(0, 0.003, 0) # 0.0.5eo
 		_patch_lineart.add_child(_patch_interior)
 		_patch_lips = []
 		for sx in [-1.0, 1.0]:
 			# Labio: borda interna rosa com relevo, sumindo na pele do
 			# monte. O canal faz a leitura; o labio emoldura e separa.
-			var outer := _patch_labium(sx, 0.0140, 0.0305, 0.0042)
+			var outer := _patch_labium(sx, 0.0155, 0.0345, 0.0038) # 0.0.5eo labio acompanha sulco longo sem ovo
 			outer.position = Vector3(sx * 0.0004, 0, -0.0010)
 			_patch_lineart.add_child(outer)
 			_patch_lips.append([outer, sx * 0.0015, sx])
@@ -3369,7 +3369,7 @@ func _update_patch_lineart() -> void:
 		# Anus visivel sem alvo/badge: anel unico de lineart maior e
 		# mais grosso que o anterior (sumia no palco/base), centro em
 		# tom de pele com fenda minima e crescente rosado inferior.
-		var anus_center := _patch_dot(0.0056, 0.0048, Color(0.94, 0.79, 0.72)) # 0.0.5en centro pele menor, sem alvo
+		var anus_center := _patch_dot(0.0042, 0.0036, Color(0.93, 0.75, 0.67)) # 0.0.5eo centro tom da banda, sem alvo
 		anus_center.position = Vector3(0, anus_y, 0.001)
 		_patch_lineart.add_child(anus_center)
 		var anus_in := _patch_dot(0.0012, 0.0024, Color(0.78, 0.60, 0.57)) # 0.0.5en fenda minima
@@ -3377,7 +3377,7 @@ func _update_patch_lineart() -> void:
 		_patch_lineart.add_child(anus_in)
 		var anus_rose := _patch_arc(0, anus_y - 0.0008, 0.0066, 0.0054, PI + 0.35, TAU - 0.35, 0.0016, -0.002, Color(0.92, 0.70, 0.65))
 		_patch_lineart.add_child(anus_rose)
-		var anus_ring := _patch_arc(0, anus_y, 0.0060, 0.0052, 0.0, TAU, 0.00025, -0.0025, Color(0.89, 0.76, 0.70)) # 0.0.5en anel fino palido
+		var anus_ring := _patch_arc(0, anus_y, 0.0052, 0.0044, 0.0, TAU, 0.00018, -0.0025, Color(0.92, 0.74, 0.66)) # 0.0.5eo anel quase pele
 		_patch_lineart.add_child(anus_ring)
 	_patch_lineart.visible = (not _clothes_on) or _pose_id == "opening"
 	if not _patch_lineart.visible:

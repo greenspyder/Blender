@@ -3523,3 +3523,29 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   massa marrom sob mandibula; opening badge/fenda, mancha da coxa, maos
   palidas/garra; titjob ele fundido/glande-bolha, ride ele massa
   reclinada, amazon garra baixa/blob dele. Sem prova no S25; 0.1 aberto.
+
+### 0.0.5eo local (2026-12-19, sobre 81e5ab4a)
+- Lucas autorizou 81e5ab4a e apontou no blow, entre os olhos, um
+  "nariz de gato". Sondas no Godot real escondendo LipPad/LipRing/
+  Saliva/TongueTip/OralCavity/Outline/SuckMark: o espinho rosa fica em
+  todos; sem head_* sobram so as primitivas da boca. Causa: geometria/
+  bake do nariz da fonte (ponta rosa + crease) lida no perfil, nao
+  remendo nem campo de bochecha. Gate novo no campo (pele acima de
+  -28 mm do plano da boca fora da difusao) como protecao; correcao
+  definitiva e bake/fonte do nariz, residual nomeado.
+- Opening juntando na bunda: sonda sem PatchLineart prova fonte+morph
+  com sulco raso e entrada ausente. Sulco procedural alongado
+  (half_h 28,5->34 mm, centro +3 mm) continuo ate o anus, labios com
+  gradiente largo ate a pele da banda e rosa mais pele, anus sem alvo
+  (centro tom da banda, anel quase pele). Variante labio 21 mm virou
+  ovo palido e foi moderada p/ 15,5 mm. Folha/zoom/sondas em
+  `~/workspace/scratch/fisica005eo-2026-12-19/`.
+- Staging: retrato amazon pull 0,90->0,86 e ride 0,90->0,87, par maior
+  com cabeca inteira. Medidas intactas: blow funda 150,9 mm/lateral
+  0,0/dobra 10,4, retirada 45,0-45,9; ride 92,6/9,0, t25 114,9/7,0 no
+  limite; amazon 68,2/99,4, t25 67,6/62,3. PASS contact_physics,
+  blow_grossa_xray, internal_anatomy, male_body_toggle,
+  pose_registry_contract, blow_opening_contact (0 SCRIPT ERROR).
+- Residual honesto: nariz de gato da fonte, boca arco fino, opening
+  maos palidas/garra e mancha da coxa, titjob ele fundido, ride ele
+  massa reclinada, amazon garra baixa/blob dele. Sem prova no S25.

@@ -845,6 +845,12 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			continue
 		if mat_name == "skin.face.003" and _blow_eye_w(bones, weights, per, vi, skin):
 			continue # bochecha acompanha, olho/palpebra intactos
+		# 0.0.5eo nariz de gato: difusao do campo subia do selo ate
+		# entre os olhos e esticava o crease em espinho rosa (sonda:
+		# fica sem pads/anel/saliva/lingua/cavidade; base sem espinho).
+		# Acima do plano da boca a pele nao entra no campo.
+		if mat_name == "skin.face.003" and (world - lip_c).dot(upv) > -0.028:
+			continue
 		var rel: Vector3 = world - origin
 		var along := rel.dot(axis)
 		# Labio so perto da boca: banda larga esticava o punho p/ fora;
