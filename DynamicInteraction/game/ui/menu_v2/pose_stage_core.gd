@@ -3688,11 +3688,11 @@ func _apply_player_controls() -> void:
 			if _pose_id == "ride":
 				# 0.0.5dp cabeca dela vira p/ camera: rosto limpa das
 				# barras de cabelo, rabo de cavalo legivel atras.
-				_skeleton.set_bone_pose_rotation(neck_idx, nfr["rot"] * Quaternion(Vector3.UP, 0.80 + 0.03 * _phys_value("support", 0.0)) * Quaternion(Vector3.RIGHT, -0.08)) # 0.0.5ee rosto ride 3/4 com settle fisico, olho fora das barras
+				_skeleton.set_bone_pose_rotation(neck_idx, nfr["rot"] * Quaternion(Vector3.UP, 0.90 + 0.03 * _phys_value("support", 0.0)) * Quaternion(Vector3.RIGHT, -0.08)) # 0.0.5ee rosto ride 3/4 com settle fisico, olho fora das barras
 			elif _pose_id == "amazon":
 				# 0.0.5du cabeca dela amazon vira p/ camera: rosto limpa
 				# das barras de cabelo como na ride.
-				_skeleton.set_bone_pose_rotation(neck_idx, nfr["rot"] * Quaternion(Vector3.UP, 0.76 + 0.05 * _phys_value("support", 0.0)) * Quaternion(Vector3.RIGHT, -0.05 - 0.03 * _phys_value("support", 0.0))) # 0.0.5ef rosto amazon 3/4 com settle fisico
+				_skeleton.set_bone_pose_rotation(neck_idx, nfr["rot"] * Quaternion(Vector3.UP, 0.88 + 0.05 * _phys_value("support", 0.0)) * Quaternion(Vector3.RIGHT, -0.05 - 0.03 * _phys_value("support", 0.0))) # 0.0.5ef rosto amazon 3/4 com settle fisico
 				# 0.0.5dv settle fisico pescoco amazon
 		var hip_idx := _skeleton.find_bone("DEF-spine")
 		if hip_idx >= 0:
@@ -4668,7 +4668,7 @@ func _apply_appearance_fixes() -> void:
 	# malha88: amazon curl saturou (3,25 lia gaiola de dedos); volta p/ 2,35/2,50/2,20, mao 3D menos fragmentada sem copiar desenho 2D
 	# nesta pose (indicador da pose base segue residual).
 	# 0.0.5cx amazon/titjob: mao dela menos garra/apontando
-	_curl_fingers(_skeleton, {"01": 1.38, "02": 1.72, "03": 1.46} if _pose_id == "amazon" else ({"01": 0.95, "02": 1.10, "03": 0.95} if _pose_id == "titjob" else FINGER_CURL)) # 0.0.5dl titjob mao dela relaxada/agrupada, sem gaiola/garra
+	_curl_fingers(_skeleton, {"01": 1.38, "02": 1.72, "03": 1.46} if _pose_id == "amazon" else ({"01": 1.10, "02": 1.25, "03": 1.10} if _pose_id == "titjob" else FINGER_CURL)) # 0.0.5dl titjob mao dela relaxada/agrupada, sem gaiola/garra
 	if _pose_id == "amazon":
 		for seg in ["01", "02", "03"]:
 			for side in ["L", "R"]:
