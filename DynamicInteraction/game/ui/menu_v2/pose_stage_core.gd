@@ -395,8 +395,8 @@ const PIECE_ALBEDO_SCALE := Vector3(0.46, 0.29, 0.22) # Lucas 2026-12-16: peca u
 ## Frente B (2026-12-15): pele dele mais escura (braco claro/fino lia
 ## desconectado do tronco) — linear final ~(0,35/0,19/0,11). Roupa dele
 ## removida em 92446eb fica removida; sem escala de tronco-vestuario.
-const MALE_SKIN_ALBEDO_SCALE := Vector3(0.40, 0.26, 0.20)
-const MALE_SKIN_SHADOW_ALBEDO_SCALE := Vector3(0.40, 0.33, 0.28)
+const MALE_SKIN_ALBEDO_SCALE := Vector3(0.31, 0.20, 0.155)
+const MALE_SKIN_SHADOW_ALBEDO_SCALE := Vector3(0.34, 0.28, 0.24)
 const MALE_NAILS_ALBEDO_SCALE := Vector3(0.42, 0.34, 0.34)
 const MALE_CLOTHES_DARK_SCALE := Vector3(0.055, 0.05, 0.055)
 const MALE_PANTS_DARK_SCALE := Vector3(0.11, 0.11, 0.11)
@@ -3699,6 +3699,10 @@ func _apply_player_controls() -> void:
 			var nfr := _frame_bone("DEF-spine.005", offsets)
 			var njig := 1.0 + 0.008 * _phys_value("neck_jiggle", 0.0) # 0.0.5bp massa do pescoco fisica, volume conserva
 			_skeleton.set_bone_pose_scale(neck_idx, (nfr["scale"] as Vector3) * Vector3(njig, 1.0, 1.0 / njig))
+			if _pose_id == "ride":
+				# 0.0.5dp cabeca dela vira p/ camera: rosto limpa das
+				# barras de cabelo, rabo de cavalo legivel atras.
+				_skeleton.set_bone_pose_rotation(neck_idx, nfr["rot"] * Quaternion(Vector3.UP, 0.38))
 		var hip_idx := _skeleton.find_bone("DEF-spine")
 		if hip_idx >= 0:
 			var hfr := _frame_bone("DEF-spine", offsets)
@@ -3714,6 +3718,9 @@ func _apply_player_controls() -> void:
 			var hfr2 := _frame_bone("DEF-hand" + sfx, offsets)
 			var hjig2 := 1.0 + 0.008 * _phys_value("hand_jiggle", 0.0) # 0.0.5bw massa da mao fisica, volume conserva
 			_skeleton.set_bone_pose_scale(hand_idx, (hfr2["scale"] as Vector3) * Vector3(hjig2, 1.0, 1.0 / hjig2))
+			if _pose_id == "amazon":
+				# 0.0.5dp pulso amazon: mao achata na coxa, menos garra.
+				_skeleton.set_bone_pose_rotation(hand_idx, hfr2["rot"] * Quaternion(Vector3.RIGHT, -0.50))
 		var foot_idx := _skeleton.find_bone("DEF-foot" + sfx)
 		if foot_idx >= 0:
 			var ffr2 := _frame_bone("DEF-foot" + sfx, offsets)

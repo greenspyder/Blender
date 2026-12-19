@@ -2826,3 +2826,21 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   ride rosto ainda quebrado pelo cabelo e ele massa reclinada;
   titjob ele fundido a direita/mesa dominante. Sem prova S25,
   0.1/0.0.5 abertos.
+
+## 0.0.5dp (2026-12-18 noite, sobre 9b9fd795)
+- A pele dele mais escura (scale 0,40/0,26/0,20 -> 0,31/0,20/0,155;
+  sombra 0,34/0,28/0,24): coxa/braco dele separam mais dela na
+  amazon/ride sem virar massa preta.
+- B cabeca dela na ride vira p/ camera (spine.005 UP +0,38 em
+  _apply_player_controls): rosto limpa das barras de cabelo,
+  olho e rabo de cavalo legiveis; ganho claro na folha.
+- C pulso dela na amazon (hand RIGHT -0,50): mao achata na coxa,
+  menos garra apontando.
+- D camera titjob eye (-1,55,1,68,1,58) look (-0,04,1,03,-0,09):
+  par um pouco mais centrado, mesa ainda presente a direita.
+- Medidas: ride 92,6/9,0 t25 114,9/7,0 no limite; amazon
+  68,2/99,4 t25 67,5-67,6/62,3. Blow/opening nao tocados
+  (DeepSeek/MCP dono, aguardando palavra da ponta).
+- Residual honesto: amazon ele fundido e garra baixa menor;
+  ride ele massa reclinada; titjob ele fundido a direita/mesa
+  dominante. Sem prova S25, 0.1/0.0.5 abertos.
