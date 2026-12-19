@@ -61,7 +61,7 @@ const EXTRA_PITCH_HEAD := -0.34
 ## total, distribuidos pelos 4 segmentos; a inferior 35%
 ## disso. Sem o acompanhamento a iris some sob a palpebra
 ## ("olho revirado", O2 5,39 mm la).
-const GAZE_UP_RAD := -0.285 # loop9: expressao olhar p/ cima # olhar p/ cima no limite v3; iris visivel pelo material sem estourar (ref 5e)
+const GAZE_UP_RAD := -0.16 # 0.0.5cj bake novo: -0,285 jogava a iris sob a palpebra (olho revirado) # loop9: expressao olhar p/ cima # olhar p/ cima no limite v3; iris visivel pelo material sem estourar (ref 5e)
 const LID_FOLLOW_TOP_RAD := 0.035 # 8 graus / 4 segmentos, abre
 const LID_FOLLOW_BOT_RAD := -0.012 # 35% do superior, sinal inverso
 ## Bochecha/mandibula para fora com o volume (m, por lado, no
@@ -72,7 +72,7 @@ const LID_FOLLOW_BOT_RAD := -0.012 # 35% do superior, sinal inverso
 ## do palco re-mira o par na garganta (selo nao regride).
 const STRAIGHTEN_PITCH := -0.22 # tronco mais ereto (camera nova segura a cabeca; -0,34 empurrava p/ borda)
 const BODY_LOWER_M := 0.090
-const CHEEK_OUT_M := 0.018 # bochecha cheia da ref, so por osso e sem tocar vertice
+const CHEEK_OUT_M := 0.034 # 0.0.5cj bake novo tem bochecha mais fina: contato enche mais # bochecha cheia da ref, so por osso e sem tocar vertice
 const JAW_OUT_M := 0.010
 const CHIN_OUT_M := 0.005
 ## Lingua: alem da retracao herdada, avanco da ponta sob a haste
@@ -280,7 +280,7 @@ func sample(t: float) -> Dictionary:
 	# antigo: +0,10 rad por segmento no pico de fechamento).
 	var lid_f := lid_close_fraction(frame)
 	for bone in LID_TOP_BONES:
-		_add(out, bone, Vector3(0.22 * lid_f + LID_FOLLOW_TOP_RAD, 0.0, 0.0), Vector3.ZERO) # olhos 2026-12-17: sinal invertido FECHA (o -0,22 abria a esclera triangular); +0,45 semicerra como a ref
+		_add(out, bone, Vector3(0.40 * lid_f + LID_FOLLOW_TOP_RAD, 0.0, 0.0), Vector3.ZERO) # olhos 2026-12-17: sinal invertido FECHA (o -0,22 abria a esclera triangular); +0,45 semicerra como a ref
 	for bone in LID_BOT_BONES:
 		_add(out, bone, Vector3(-0.07 * lid_f + LID_FOLLOW_BOT_RAD, 0.0, 0.0), Vector3.ZERO)
 	# Olhar p/ cima (ref d9988248/V10): iris sobe sem girar a cabeca

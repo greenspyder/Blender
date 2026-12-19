@@ -2779,6 +2779,17 @@ func _apply_aim(entry: Vector3, caxis: Vector3, depth_m: float) -> void:
 ## a variacao de profundidade do vaivem: a entrada recua ao longo do
 ## eixo (−27 mm medidos) e a glande aprofunda o mesmo tanto, teto no
 ## engasgo (GAG_DEPTH). So no blow (garganta); demais poses intactas.
+## Centro do anel labial por osso (labio superior/inferior L+R).
+func _blow_mouth_center() -> Vector3:
+	if _skeleton == null:
+		return Vector3.ZERO
+	var lt := (_bone_world(_skeleton, "DEF-lip.T.L") + _bone_world(_skeleton, "DEF-lip.T.R")) * 0.5
+	var lb := (_bone_world(_skeleton, "DEF-lip.B.L") + _bone_world(_skeleton, "DEF-lip.B.R")) * 0.5
+	if lt == Vector3.ZERO or lb == Vector3.ZERO:
+		return Vector3.ZERO
+	return (lt + lb) * 0.5
+
+
 func _update_blow_aim() -> void:
 	if not _is_blow_pose() or _aim_raw_base == Vector3.ZERO or _skeleton == null:
 		return
@@ -2798,16 +2809,28 @@ func _update_blow_aim() -> void:
 		# nao e deformado p/ perseguir a peca; quem cede e ela.
 		caxis.y = 0.02 # 0.0.5bz eixo contato alto: massa marrom sob mandibula menor
 		caxis = caxis.normalized()
-		var lips := _blow_lips_snapshot()
-		if lips.size() >= 8:
-			entry = _vmean(lips) + caxis * 0.012
+		# 0.0.5cj entrada no centro dos labios por OSSO (a media de
+		# vertices de skin.lips inclui a manga interna e subia 38 mm a
+		# entrada: a haste cruzava a bochecha por cima da boca).
+		var mouth_c := _blow_mouth_center()
+		if mouth_c != Vector3.ZERO:
+			entry = mouth_c + caxis * 0.010
+		else:
+			var lips := _blow_lips_snapshot()
+			if lips.size() >= 8:
+				entry = _vmean(lips) + caxis * 0.012
 		var eng := 0.5
 		if _pose != null and _pose.has_method("engagement_fraction") and _pose.has_method("frame_for_time"):
 			eng = clampf(float(_pose.engagement_fraction(_pose.frame_for_time(_time))), 0.0, 1.0)
 		# Lucas 2026-12-16: 54 mm lia pouco ("nem entrou"); ciclo
 		# aprofunda ate perto do teto anatomico de 60 mm, sem passar
 		# (alem dele engasgo+retracao, rosto intacto).
-		depth = lerpf(0.045, 0.153, pow(eng, 1.22)) # 0.0.5cb penetracao total possivel # loop9: funda perto da base como a ref, rasa preservada
+		depth = lerpf(0.070, 0.200, pow(eng, 1.22)) # 0.0.5cj entrada de osso 38 mm abaixo da garganta compensada # 0.0.5cb penetracao total possivel # loop9: funda perto da base como a ref, rasa preservada
+	# 0.0.5cj a mira ja persegue a entrada por osso a cada quadro: o
+	# follow lateral acumulado (45 mm medidos no eixo dos labios)
+	# deslocava a haste do centro da boca. Zera antes de aplicar.
+	_pair_follow = Vector3.ZERO
+	_pair_axial_yield = Vector3.ZERO
 	_apply_aim(entry, caxis, depth)
 
 
@@ -4478,7 +4501,7 @@ func _update_contact_physics(delta: float) -> void:
 			if li >= 0:
 				var q := _skeleton.get_bone_pose_rotation(li)
 				_skeleton.set_bone_pose_rotation(li,
-					q * Quaternion(Vector3.RIGHT, -0.16 * lid))
+					q * Quaternion(Vector3.RIGHT, -0.16 * lid)) # 0.0.5cj bake ja semi-fechado: reforco do blow fica na pose
 
 
 	# 0.0.5e reacao fisica aplicada: sobrancelha sobe e cabeca

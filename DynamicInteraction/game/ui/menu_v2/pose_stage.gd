@@ -147,6 +147,7 @@ func _seal_blow_mouth() -> void:
 	var entry_pre := _vmean(lips_pre) if lips_pre.size() >= 8 else Vector3.ZERO
 	_jaw_physics()
 	_shape_blow_lips()
+	_blow_lip_drag()
 	_press_blow_tongue()
 	_skeleton.force_update_all_bone_transforms()
 	if entry_pre != Vector3.ZERO:
@@ -167,6 +168,10 @@ func _seal_blow_mouth() -> void:
 		_penis_skeleton.force_update_all_bone_transforms()
 	_reapply_male_hands()
 	_blow_pin_ring()
+	_seat_blow_eyes()
+	_build_blow_lip_mass()
+	_update_blow_lip_mass()
+	_update_blow_iris()
 
 
 ## Fisica de contato da mandibula (V4): alvo = abertura autorada
@@ -226,6 +231,409 @@ func _shape_blow_lips() -> void:
 			_skeleton.set_bone_pose_position(i, p)
 
 
+## 0.0.5ci arrasto labial com retorno elastico: o canal lip_pull
+## (mola 240 Hz no contact_physics) ja e subamortecido — retirada
+## puxa labios pra fora (+), avanco recolhe (-). Translada os ossos
+## dos labios no eixo do contato e inverte levemente a borda; nao e
+## forma congelada, e contato por fase.
+var _blow_eyes_seated := false
+var _blow_iris: Array = []
+
+
+## 0.0.5cj olho castanho assentado (ref blow_novas): o import novo do
+## GLB traz o bake do Claude (rosto.olho.claude.eye/lash/fill) com a
+## iris castanha em cor por vertice — os discos soltos anteriores liam
+## olho de inseto e so acertavam um lado. A superficie eyes.002 (build
+## antigo) segue tratada pela textura castanha alinhada ao UV, como
+## fallback; o olho e empurrado 5 mm para dentro da orbita e achatado
+## 0,72 em Y (semicerrado) para assentar na palpebra.
+func _seat_blow_eyes() -> void:
+	if _blow_eyes_seated or _model == null or _skeleton == null:
+		return
+	_blow_eyes_seated = true
+	# 0.0.5cj: a superficie de olho do GLB tem as DUAS iris numa malha so
+	# (eyes.002, 1482 verts). A textura castanha ja provada em ddd3bcfb
+	# cobre as duas; o disco solto lia olho de inseto e so acertava um
+	# lado (o outro ficava branco/ciano). Esclera quente sem brilho de
+	# vidro e a iris vem da textura ancorada no UV da propria malha.
+	var white := StandardMaterial3D.new()
+	white.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	white.albedo_color = Color(0.90, 0.86, 0.82)
+	var iris_tex := load("res://assets/hibana_eyes_debug.png") as Texture2D
+	var brown := StandardMaterial3D.new()
+	brown.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	brown.albedo_color = Color.WHITE
+	brown.albedo_texture = iris_tex
+	brown.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
+	var gone := StandardMaterial3D.new()
+	gone.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	gone.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	gone.albedo_color = Color(1, 1, 1, 0.0)
+	for node in _model.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if mi.mesh == null or mi.skin == null:
+			continue
+		for s in mi.mesh.get_surface_count():
+			var mat := mi.mesh.surface_get_material(s)
+			if mat == null:
+				continue
+			var nm := String(mat.resource_name)
+			if nm == "eyes.002":
+				mi.set_surface_override_material(s, brown if iris_tex != null else white)
+			elif nm == "eye.white.002":
+				mi.set_surface_override_material(s, white)
+			elif nm == "glare.014":
+				mi.set_surface_override_material(s, gone)
+	for side in ["L", "R"]:
+		var eb := _bone_world(_skeleton, "DEF-eye." + side)
+		var hx := _bone_world(_skeleton, "DEF-spine.006")
+		if eb != Vector3.ZERO and hx != Vector3.ZERO:
+			var inward := (hx - eb).normalized()
+			for bn in ["DEF-eye." + side, "DEF-eye_master." + side]:
+				var bi := _skeleton.find_bone(bn)
+				if bi < 0:
+					continue
+				var bxf := _skeleton.global_transform * _skeleton.get_bone_global_pose(bi)
+				var lp := _skeleton.get_bone_pose_position(bi)
+				_skeleton.set_bone_pose_position(bi, lp + bxf.basis.inverse() * (inward * 0.0050))
+				var sc := _skeleton.get_bone_pose_scale(bi)
+				_skeleton.set_bone_pose_scale(bi, Vector3(sc.x, sc.y * 0.72, sc.z))
+			_blow_iris.append(_make_iris(side))
+
+
+func _iris_mat(col: Color) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.albedo_color = col
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	m.no_depth_test = false
+	return m
+
+
+func _disc_mesh(radius: float, seg: int) -> ArrayMesh:
+	var v := PackedVector3Array()
+	var idx := PackedInt32Array()
+	v.append(Vector3.ZERO)
+	for i in seg:
+		var a := TAU * float(i) / float(seg)
+		v.append(Vector3(cos(a) * radius, sin(a) * radius, 0.0))
+	for i in seg:
+		idx.append_array([0, 1 + i, 1 + (i + 1) % seg])
+	var arr := []
+	arr.resize(Mesh.ARRAY_MAX)
+	arr[Mesh.ARRAY_VERTEX] = v
+	arr[Mesh.ARRAY_INDEX] = idx
+	var m := ArrayMesh.new()
+	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	return m
+
+
+func _make_iris(side: String) -> Dictionary:
+	var root := Node3D.new()
+	var iris := MeshInstance3D.new()
+	iris.mesh = _disc_mesh(0.0085, 20)
+	iris.set_surface_override_material(0, _iris_mat(Color(0.33, 0.19, 0.12)))
+	root.add_child(iris)
+	var pupil := MeshInstance3D.new()
+	pupil.mesh = _disc_mesh(0.0042, 14)
+	pupil.position.z = 0.0004
+	pupil.set_surface_override_material(0, _iris_mat(Color(0.05, 0.03, 0.02)))
+	root.add_child(pupil)
+	var glint := MeshInstance3D.new()
+	glint.mesh = _disc_mesh(0.0021, 10)
+	glint.position = Vector3(-0.0034, 0.0038, 0.0008)
+	glint.set_surface_override_material(0, _iris_mat(Color(0.98, 0.98, 1.0)))
+	root.add_child(glint)
+	root.scale = Vector3(1.0, 0.55, 1.0)
+	add_child(root)
+	return {"node": root, "side": side}
+
+
+var _blow_lip_mass: Array = []
+var _blow_lip_src: Array = []
+
+
+## 0.0.5ci massa labial ancorada na malha (criterio malha/remendo:
+## contato/fisica e remendo legitimo, mas nao ovo solto). A fita e
+## construida SOBRE os vertices reais de skin.lips (metade superior e
+## inferior), extruida 2,4 mm para fora e recalculada por quadro com o
+## mesmo skinning — acompanha arrasto/inversao e preserva volume, sem
+## flutuar. Cor de labio palido da referencia.
+func _build_blow_lip_mass() -> void:
+	if not _blow_lip_mass.is_empty() or _model == null:
+		return
+	_blow_snapshot()
+	for side in [-1.0, 1.0]:
+		var sel := {}
+		for id in _blow_snap:
+			var mi := instance_from_id(id) as MeshInstance3D
+			if mi == null or not _blow_snap.has(id):
+				continue
+			var pack: Dictionary = _blow_snap[id]
+			var xf := _bind_xf(mi, _skeleton)
+			for s in pack.keys():
+				if String(pack[s]["mat"]) != "skin.lips":
+					continue
+				var v: PackedVector3Array = pack[s]["v"]
+				var b: PackedInt32Array = pack[s]["b"]
+				var w: PackedFloat32Array = pack[s]["w"]
+				var per := b.size() / maxi(v.size(), 1)
+				for vi in v.size():
+					var tw := 0.0
+					for k in per:
+						var bi := b[vi * per + k]
+						if bi >= 0 and bi < mi.skin.get_bind_count() and String(mi.skin.get_bind_name(bi)).begins_with("DEF-lip.T"):
+							tw += w[vi * per + k]
+					if tw > 0.55:
+						sel[Vector2i(int(id), s * 100000 + vi)] = tw
+				if not sel.is_empty():
+					_blow_lip_src.append({"ids": pack, "s": s, "mi_id": int(id), "side": side, "top": true})
+	for id in _blow_snap:
+		var mi2 := instance_from_id(id) as MeshInstance3D
+		if mi2 == null:
+			continue
+		var pack2: Dictionary = _blow_snap[id]
+		for s2 in pack2.keys():
+			if String(pack2[s2]["mat"]) != "skin.lips":
+				continue
+			for side2 in [-1.0, 1.0]:
+				var mi3 := MeshInstance3D.new()
+				var mat := StandardMaterial3D.new()
+				mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+				mat.albedo_color = Color(0.95, 0.72, 0.68) if side2 < 0.0 else Color(0.91, 0.66, 0.63)
+				mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+				var mesh := ArrayMesh.new()
+				mi3.mesh = mesh
+				mi3.material_override = mat
+				mi3.name = "LipMassTop" if side2 < 0.0 else "LipMassBottom"
+				mi3.visible = false # 0.0.5cj: a fita lia crista rosa solta acima da haste; o anel e o selo
+				add_child(mi3)
+				_blow_lip_mass.append({"mi": mi3, "mi_id": int(id), "s": s2, "side": side2, "mesh": mesh})
+
+
+func _update_blow_lip_mass() -> void:
+	if _blow_lip_mass.is_empty():
+		return
+	var piece := _blow_piece_verts()
+	var lips := _blow_lips_snapshot()
+	if piece.size() < 8 or lips.size() < 8:
+		return
+	var fr := _blow_frame_basis(piece, lips)
+	var origin: Vector3 = fr["origin"]
+	var side: Vector3 = fr["side"]
+	var upv: Vector3 = fr["up"]
+	var axis: Vector3 = fr["axis"]
+	for entry in _blow_lip_mass:
+		var mi := entry["mi"] as MeshInstance3D
+		var id := int(entry["mi_id"])
+		if not _blow_snap.has(id):
+			continue
+		var pack: Dictionary = _blow_snap[id]
+		var s := int(entry["s"])
+		if not pack.has(s):
+			continue
+		var owner := instance_from_id(id) as MeshInstance3D
+		if owner == null:
+			continue
+		var xf := _bind_xf(owner, _skeleton)
+		var v: PackedVector3Array = pack[s]["v"]
+		var b: PackedInt32Array = pack[s]["b"]
+		var w: PackedFloat32Array = pack[s]["w"]
+		var per := b.size() / maxi(v.size(), 1)
+		var sgn := float(entry["side"])
+		var top := sgn < 0.0
+		var pts: Array = []
+		for vi in v.size():
+			var tw := 0.0
+			for k in per:
+				var bi := b[vi * per + k]
+				if bi >= 0 and bi < owner.skin.get_bind_count() and String(owner.skin.get_bind_name(bi)).begins_with("DEF-lip.T"):
+					tw += w[vi * per + k]
+			if (top and tw < 0.55) or (not top and tw > 0.05):
+				continue
+			var wp := _blow_skin_one(v[vi], b, w, per, vi, xf)
+			var rel := wp - origin
+			var lt := rel.dot(side)
+			if lt * sgn < 0.002 or absf(lt) > 0.028:
+				continue
+			if absf(rel.dot(axis)) > 0.011: # so a banda no plano dos labios
+				continue
+			pts.append(Vector2(lt, rel.dot(upv)))
+		if pts.size() < 4:
+			mi.visible = false
+			continue
+		pts.sort_custom(func(a, b2): return a.y < b2.y)
+		var outv := PackedVector3Array()
+		var idx := PackedInt32Array()
+		var nrm := PackedVector3Array()
+		for i in pts.size():
+			var q: Vector2 = pts[i]
+			var wp2 := origin + side * q.x + upv * q.y
+			var rad := (axis * (wp2 - origin).dot(axis))
+			var outn := ((wp2 - origin) - rad).normalized()
+			var dz := -0.0016 if top else 0.0016
+			outv.append(wp2 + outn * dz)
+			outv.append(wp2 - outn * 0.0008)
+			nrm.append(Vector3.UP)
+			nrm.append(Vector3.UP)
+		for i in pts.size() - 1:
+			var a0 := i * 2
+			idx.append_array([a0, a0 + 1, a0 + 2, a0 + 1, a0 + 3, a0 + 2])
+		var arr := []
+		arr.resize(Mesh.ARRAY_MAX)
+		arr[Mesh.ARRAY_VERTEX] = outv
+		arr[Mesh.ARRAY_INDEX] = idx
+		arr[Mesh.ARRAY_NORMAL] = nrm
+		(entry["mesh"] as ArrayMesh).clear_surfaces()
+		(entry["mesh"] as ArrayMesh).add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+		mi.visible = true
+
+
+
+## Sondas internas da opening (teste): sulco entre labios internos,
+## distancia mao-pele e razao de perfil (meio/quadril). Tudo em mm.
+func _mesh_verts_world(mat_name: String) -> PackedVector3Array:
+	var out := PackedVector3Array()
+	for node in _model.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if mi.mesh == null or mi.skin == null:
+			continue
+		for s in mi.mesh.get_surface_count():
+			var m := mi.mesh.surface_get_material(s)
+			if m == null or String(m.resource_name) != mat_name:
+				continue
+			var arr := mi.mesh.surface_get_arrays(s)
+			var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+			var b: PackedInt32Array = arr[Mesh.ARRAY_BONES]
+			var w: PackedFloat32Array = arr[Mesh.ARRAY_WEIGHTS]
+			var per := b.size() / maxi(v.size(), 1)
+			var xf := _bind_xf(mi, _skeleton)
+			for vi in v.size():
+				out.append(mi.global_transform * _blow_skin_one(v[vi], b, w, per, vi, xf))
+	return out
+
+
+func _opening_sulco_mm() -> float:
+	var l := Vector3.ZERO
+	var r := Vector3.ZERO
+	for entry in _patch_lips:
+		var idx := _patch_lips.find(entry)
+		if idx % 3 != 1:
+			continue
+		var n := entry[0] as Node3D
+		if n == null:
+			continue
+		if float(entry[2]) < 0.0:
+			l = n.global_position
+		else:
+			r = n.global_position
+	if l == Vector3.ZERO or r == Vector3.ZERO:
+		return 0.0
+	return l.distance_to(r) * 1000.0
+
+
+func _skin_nearest_mm(p: Vector3, mat_name: String) -> float:
+	var best := 999.0
+	for node in _model.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if mi.mesh == null or mi.skin == null:
+			continue
+		for s in mi.mesh.get_surface_count():
+			var m := mi.mesh.surface_get_material(s)
+			if m == null or String(m.resource_name) != mat_name:
+				continue
+			var arr := mi.mesh.surface_get_arrays(s)
+			var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+			var b: PackedInt32Array = arr[Mesh.ARRAY_BONES]
+			var w: PackedFloat32Array = arr[Mesh.ARRAY_WEIGHTS]
+			var per := b.size() / maxi(v.size(), 1)
+			var xf := _bind_xf(mi, _skeleton)
+			for vi in v.size():
+				best = minf(best, p.distance_to(_blow_skin_one(v[vi], b, w, per, vi, xf)) * 1000.0)
+	return best
+
+
+func _opening_hand_gap_mm() -> float:
+	var worst := 0.0
+	for side in ["L", "R"]:
+		var w := _bone_world(_skeleton, "DEF-hand." + side)
+		if w != Vector3.ZERO:
+			worst = maxf(worst, _skin_nearest_mm(w, "skin.001"))
+	return worst
+
+
+func _opening_profile_ratio() -> float:
+	var hip := (_bone_world(_skeleton, "DEF-ass.L") + _bone_world(_skeleton, "DEF-ass.R")) * 0.5
+	var lat := (_bone_world(_skeleton, "DEF-ass.L") - _bone_world(_skeleton, "DEF-ass.R")).normalized()
+	var hi := 0.0
+	var mid := 0.0
+	var skin := _mesh_verts_world("skin.001")
+	for v in skin:
+		var q := (v - hip).dot(lat)
+		if absf((v - hip).dot(Vector3.UP) - 0.075) < 0.03:
+			hi = maxf(hi, absf(q))
+		if absf((v - hip).dot(Vector3.UP)) < 0.03:
+			mid = maxf(mid, absf(q))
+	return (mid * 2.0) / maxf(hi * 2.0, 0.001)
+
+
+func _update_blow_iris() -> void:
+	if _skeleton == null or _blow_iris.is_empty():
+		return
+	var hx := _bone_world(_skeleton, "DEF-spine.006")
+	for entry in _blow_iris:
+		var root := entry["node"] as Node3D
+		var eb := _bone_world(_skeleton, "DEF-eye." + String(entry["side"]))
+		if eb == Vector3.ZERO or hx == Vector3.ZERO:
+			root.visible = false
+			continue
+		var outw := (eb - hx).normalized()
+		var right := outw.cross(Vector3.UP)
+		if right.length() < 0.01:
+			right = Vector3.RIGHT
+		right = right.normalized()
+		var up := right.cross(outw).normalized()
+		root.visible = true
+		root.global_transform = Transform3D(Basis(right, up, -outw), eb + outw * 0.0115 + Vector3.DOWN * 0.0042)
+
+
+func _blow_lip_drag() -> void:
+	if _skeleton == null:
+		return
+	var pull := _phys_value("lip_pull", 0.0)
+	if absf(pull) < 0.008:
+		return
+	var hi := _skeleton.find_bone("DEF-spine.006")
+	if hi < 0:
+		return
+	var hxf := _skeleton.global_transform * _skeleton.get_bone_global_pose(hi)
+	var lt := _bone_world(_skeleton, "DEF-lip.T.L")
+	var lb := _bone_world(_skeleton, "DEF-lip.B.L")
+	if lt == Vector3.ZERO or lb == Vector3.ZERO:
+		return
+	var outw := (((lt + lb) * 0.5) - hxf.origin).normalized()
+	var local := hxf.basis.inverse() * outw
+	for bn in ["DEF-lip.T.L", "DEF-lip.T.R", "DEF-lip.B.L", "DEF-lip.B.R"]:
+		var i := _skeleton.find_bone(bn)
+		if i >= 0:
+			var p := _skeleton.get_bone_pose_position(i)
+			_skeleton.set_bone_pose_position(i, p + local * (0.010 * pull))
+	for bn in ["DEF-lip.T.L", "DEF-lip.T.R"]:
+		var i := _skeleton.find_bone(bn)
+		if i >= 0:
+			var q := _skeleton.get_bone_pose_rotation(i)
+			_skeleton.set_bone_pose_rotation(i, q * Quaternion(Vector3.RIGHT, 0.055 * pull))
+	for bn in ["DEF-lip.B.L", "DEF-lip.B.R"]:
+		var i := _skeleton.find_bone(bn)
+		if i >= 0:
+			var q := _skeleton.get_bone_pose_rotation(i)
+			_skeleton.set_bone_pose_rotation(i, q * Quaternion(Vector3.RIGHT, -0.030 * pull))
+	var ci := _skeleton.find_bone("DEF-chin")
+	if ci >= 0:
+		var cp := _skeleton.get_bone_pose_position(ci)
+		_skeleton.set_bone_pose_position(ci, cp + local * (0.004 * pull))
+
+
 func _press_blow_tongue() -> void:
 	if _pose == null or not _pose.has_method("lip_fraction"):
 		return
@@ -242,7 +650,18 @@ func _press_blow_tongue() -> void:
 	# junto ao labio inferior na fase rasa (medida ponta->labio 24-27 mm).
 	var p := _skeleton.get_bone_pose_position(root_i)
 	p += Vector3(0.0, -0.022 * press, -0.012 * press)
+	# 0.0.5ci jiggle secundario: a lingua tem massa e responde a
+	# peca/cabeca (canal subamortecido). Fase por segmento: a ponta
+	# atrasa e amortece, sem jitter (o canal ja e a mola).
+	var jig := _phys_value("tongue_jiggle", 0.0)
+	p += Vector3(0.012 * jig, -0.004 * jig, 0.006 * jig)
 	_skeleton.set_bone_pose_position(root_i, p)
+	for seg in ["DEF-tongue.001", "DEF-tongue.002"]:
+		var si := _skeleton.find_bone(seg)
+		if si >= 0:
+			var q := _skeleton.get_bone_pose_rotation(si)
+			var k := 1.0 if seg.ends_with("001") else 0.55
+			_skeleton.set_bone_pose_rotation(si, q * Quaternion(Vector3.RIGHT, 0.20 * jig * k))
 
 
 func _blow_snapshot() -> void:
@@ -1002,9 +1421,9 @@ func _make_unit_torus() -> ArrayMesh:
 	var idx := PackedInt32Array()
 	var major := 64
 	var minor := 20
-	var skin := Color(0.94, 0.72, 0.63) # malha88 boca aberta legivel no contato
-	var lip := Color(0.93, 0.68, 0.62) # 0.0.5b labio palido da ref # malha38: labio palido da ref # olhos30: arco labial rosa encostado na haste # olhos28: labio rosa-palido legivel no selo (ref) # olhos21: labio pele-rosa, sem fio rosa
-	var inner := Color(0.78, 0.42, 0.42) # malha88 borda interna escura: abertura le no 3D
+	var skin := Color(0.96, 0.81, 0.73) # 0.0.5cj borda pele, sem crista rosa
+	var lip := Color(0.932, 0.722, 0.690) # 0.0.5cj labio palido da ref, menos bubblegum # 0.0.5b labio palido da ref # malha38: labio palido da ref # olhos30: arco labial rosa encostado na haste # olhos28: labio rosa-palido legivel no selo (ref) # olhos21: labio pele-rosa, sem fio rosa
+	var inner := Color(0.74, 0.44, 0.43) # malha88 borda interna escura: abertura le no 3D
 	for i in major + 1:
 		var a := TAU * float(i) / float(major)
 		var ca := cos(a)
@@ -1018,7 +1437,7 @@ func _make_unit_torus() -> ArrayMesh:
 		# 0.0.5r comissura mais fina seguindo bochecha, massa cima/baixo (contato)
 		# 0.0.5y labio contato comissura fina seguindo bochecha
 		# 0.0.5bg comissura restaurada (comentario inline anulava o termo)
-		var tube := maxf(0.012, 0.030 + 0.130 * pow(absf(sa), 1.6) + 0.120 * maxf(-sa, 0.0) - 0.085 * pow(absf(ca), 3.0)) # 0.0.5ca massa labial cobre juncao haste/bochecha # 0.0.5bh massa labial cheia: tubo 3,5mm lia fio atras da haste
+		var tube := maxf(0.007, 0.018 + 0.044 * pow(absf(sa), 1.2) + 0.120 * maxf(-sa, 0.0) - 0.040 * pow(absf(ca), 3.0)) # 0.0.5cj lábio superior fino, inferior com corpo # 0.0.5ca massa labial cobre juncao haste/bochecha # 0.0.5bh massa labial cheia: tubo 3,5mm lia fio atras da haste
 		var center := Vector3(ca * 0.94, sa * (0.98 if sa > 0.0 else 0.90), -0.12 * pow(absf(sa), 2.0)) # 0.0.5r menos laco projetado # malha88 labios superior/inferior avancam sobre a haste (contato runtime)
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
@@ -1032,13 +1451,13 @@ func _make_unit_torus() -> ArrayMesh:
 			normals.append(Vector3(radial.x * cb, radial.y * cb, sb).normalized())
 			var col := lip
 			if cb > 0.35:
-				col = lip.lerp(skin, smoothstep(0.35, 1.0, cb) * 0.55)
+				col = lip.lerp(skin, smoothstep(0.35, 1.0, cb) * 0.60)
 			elif cb < -0.25:
 				col = lip.lerp(inner, smoothstep(-0.25, -1.0, cb))
-			if sa > 0.4:
-				col = col.lerp(skin, 0.12 * sa)
+			if sa > 0.2:
+				col = col.lerp(skin, 0.34 * sa) # 0.0.5cj topo quase pele: a crista rosa lia argola
 			elif sa < -0.25:
-				col = col.lerp(skin, 0.20 * -sa) # olhos24: labio inferior pele, sem fio rosa no queixo # loop8: labio superior rosa-palido legivel # labio superior palido sobre a glande (ref: labios palidos selados)
+				col = col.lerp(lip, 0.35 * -sa) # olhos24: labio inferior pele, sem fio rosa no queixo # loop8: labio superior rosa-palido legivel # labio superior palido sobre a glande (ref: labios palidos selados)
 			colors.append(col)
 	for i in major:
 		for j in minor:
@@ -1222,22 +1641,33 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# boca lia pontos rosa). Agora sela no diametro local (ref 5e).
 	# Raio real da haste ~33 mm; o rmax por setor inflava p/ 72 mm
 	# (origem fora do centro) e o anel virava argola na bochecha.
-	var ring_r := clampf(shaft_r * 1.03, 0.040, 0.054) \
+	var ring_r := clampf(shaft_r * 1.01, 0.040, 0.054) \
 		* (1.0 - 0.12 * shallow - 0.02 * suction) # olhos25: arco abraça a haste, sem crescente solto
 	var cam_dir0 := -axis
 	if _camera != null:
 		cam_dir0 = (_camera.global_position - origin).normalized()
 	var cam_radial0 := cam_dir0 - axis * cam_dir0.dot(axis)
 	cam_radial0 = cam_radial0.normalized() if cam_radial0.length() > 0.2 else side
-	var ring_tilt := 0.30 # 0.0.5bc # 0.0.5bb HyperDeep selo vira p/ camera # 0.0.5t menos gancho # 0.0.5r menos gancho p/ camera # 0.0.5q selo acompanha haste sem virar gancho p/ camera # malha88 plano do selo vira p/ camera sem soltar da haste
+	var ring_tilt := 0.20 # 0.0.5bc # 0.0.5bb HyperDeep selo vira p/ camera # 0.0.5t menos gancho # 0.0.5r menos gancho p/ camera # 0.0.5q selo acompanha haste sem virar gancho p/ camera # malha88 plano do selo vira p/ camera sem soltar da haste
 	var ring_up := (upv * cos(ring_tilt) + axis * sin(ring_tilt)).normalized()
 	var ring_axis := (-upv * sin(ring_tilt) + axis * cos(ring_tilt)).normalized()
 	var mouth_phys := _phys_value("mouth_open", 0.7) # 0.0.5bj abertura fisica escala o selo
 	var ring_basis := Basis(side * ring_r * 1.02, ring_up * ring_r * lerpf(1.00, 1.04, shallow) * lerpf(0.96, 1.06, clampf(mouth_phys, 0.0, 1.0)),
 		ring_axis * ring_r * lerpf(0.88, 1.05, shallow))
-	var ring_c: Vector3 = origin.lerp(fr["lip_c"], lerpf(0.86, 0.90, shallow) + 0.03 * suction) + cam_radial0 * 0.002 # 0.0.5bq selo colado plano labial # 0.0.5bh selo na frente da haste no perfil # 0.0.5bd selo frente da haste # 0.0.5bc centro do selo p/ camera, sem flutuar # olhos25: centro na boca, arco nao flutua na bochecha # olhos24: arco encostado, nao na frente da bochecha # olhos21: arco sobre a haste sem argola
+	var mouth_c := _blow_mouth_center()
+	var center_ref: Vector3 = mouth_c if mouth_c != Vector3.ZERO else fr["lip_c"]
+	var ring_c: Vector3 = origin.lerp(center_ref, lerpf(0.90, 0.94, shallow) + 0.03 * suction) + cam_radial0 * 0.002 # 0.0.5cj centro no anel labial de osso # 0.0.5bq selo colado plano labial # 0.0.5bh selo na frente da haste no perfil # 0.0.5bd selo frente da haste # 0.0.5bc centro do selo p/ camera, sem flutuar # olhos25: centro na boca, arco nao flutua na bochecha # olhos24: arco encostado, nao na frente da bochecha # olhos21: arco sobre a haste sem argola
 	var lip_pull := _phys_value("lip_pull", 0.0)
-	var ring_proj := -0.004 - 0.026 * maxf(lip_pull, 0.0) + 0.006 * maxf(-lip_pull, 0.0) # malha88 selo na frente do contato, acompanhando a retirada # olhos20: sem laco na rasa # olhos19: labio na frente do selo, sem flutuar
+	var ring_proj := -0.004 - 0.026 * maxf(lip_pull, 0.0) + 0.006 * maxf(-lip_pull, 0.0)
+	# 0.0.5cj peca quase fora: o anel volta ao anel labial (lia argola
+	# rosa flutuando na frente do queixo na retirada).
+	var out_frac := 1.0 - smoothstep(0.030, 0.075, depth)
+	ring_proj *= 1.0 - 0.75 * out_frac
+	var lt_b := _bone_world(_skeleton, "DEF-lip.T.L")
+	var lb_b := _bone_world(_skeleton, "DEF-lip.B.L")
+	var closed_r := maxf(0.5 * lt_b.distance_to(lb_b), 0.008) if lt_b != Vector3.ZERO and lb_b != Vector3.ZERO else ring_r * 0.6
+	ring_r = lerpf(ring_r, closed_r, out_frac * 0.85)
+	ring_c = ring_c.lerp(center_ref, 0.80 * out_frac) # malha88 selo na frente do contato, acompanhando a retirada # olhos20: sem laco na rasa # olhos19: labio na frente do selo, sem flutuar
 	_lip_ring.global_transform = Transform3D(ring_basis, ring_c + axis * ring_proj + upv * lerpf(0.008, 0.002, shallow)) # 0.0.5bd # olhos24: centro sobe, sem arco no queixo # loop9: centro sobe na funda, arco superior cobre a massa marrom, arco superior cobre a massa marrom
 	# 0.0.5: pads/cavidade seguem o contato fisico (abertura,
 	# succao na retirada, bochecha) ao redor da haste real.
@@ -1249,7 +1679,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# recuam; fitas chatas na pele, nao ovos nem anel solto.
 		var gap := ring_r * lerpf(0.52, 0.66, mouth_phys)
 		var pad_h := 0.0045 + 0.0025 * mouth_phys
-		var contact_c: Vector3 = (origin - axis * 0.012).lerp(fr["lip_c"], 0.55)
+		var contact_c: Vector3 = (origin - axis * 0.012).lerp(center_ref, 0.55)
 		_lip_pads[0].global_transform = Transform3D(
 			Basis(side * ring_r * 0.52, upv * pad_h, axis * 0.020),
 			contact_c + upv * gap + cam_radial0 * ring_r * 0.16 - axis * (0.002 + 0.012 * maxf(lip_pull, 0.0)))
@@ -1288,7 +1718,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# so um pouco mais legivel que o filme base, sem placa branca.
 		var exit_saliva := _saliva[1].material_override as StandardMaterial3D
 		var exit_gloss := _saliva[0].material_override as StandardMaterial3D
-		exit_saliva.albedo_color.a = lerpf(0.018, 0.038, wet_exit) * (0.6 + 0.4 * _phys_value("saliva", 0.5)) # 0.0.5p multiplicador restaurado
+		exit_saliva.albedo_color.a = lerpf(0.014, 0.030, wet_exit) * (0.6 + 0.4 * _phys_value("saliva", 0.5)) # 0.0.5p multiplicador restaurado
 		exit_saliva.emission_energy_multiplier = lerpf(0.010, 0.030, wet_exit)
 		exit_gloss.albedo_color.a = lerpf(0.020, 0.038, wet_exit) # olhos21: filme sem placa cinza
 		exit_gloss.emission_energy_multiplier = lerpf(0.008, 0.020, wet_exit)
@@ -1305,7 +1735,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# 5edcd3fc t4.4 s) — brilho ganha o termo da retirada.
 		var gloss_len := 0.085 + 0.045 * shallow + 0.015 * wet_exit
 		_saliva[0].global_transform = Transform3D(
-			Basis(side * 0.0016, upv * 0.0009, axis * gloss_len * 0.32), # olhos21: fio de brilho, sem oval cinza
+			Basis(side * 0.0028, upv * 0.0011, axis * gloss_len * 0.32), # olhos21: fio de brilho, sem oval cinza
 			ring_c - axis * (0.105 + gloss_len * 0.4) + upv * (ring_r * 0.18) + cam_radial * (ring_r * 0.80))
 		# 1: fio escorrendo do labio inferior pela haste (estica na retirada)
 		# Camada 2: fio mais grosso e mais curto — liga o labio a gota
