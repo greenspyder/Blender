@@ -1542,9 +1542,10 @@ func _load_male() -> void:
 	# Frente B: braco mais grosso (escala perpendicular; comprimento e
 	# cotovelo/mao intactos). Dedo nao se encurta por escala: o osso
 	# senta no volume e o fechamento e giro.
-	for arm_bone in ["DEF-upper_arm.L", "DEF-upper_arm.R", "DEF-hand.L", "DEF-hand.R"]:
+	for arm_bone in ["DEF-upper_arm.L", "DEF-upper_arm.R", "DEF-forearm.L", "DEF-forearm.R", "DEF-hand.L", "DEF-hand.R"]:
 		# 0.0.5ci ride: braco dele nao vira massa
-		var thick := (0.86 if _pose_id == "titjob" else (0.76 if _pose_id == "ride" else 1.26)) if arm_bone.contains("upper_arm") else (0.62 if _pose_id == "ride" else (0.58 if _pose_id == "titjob" else 0.79)) # 0.0.5cj ride braco sem massa
+		# 0.0.5cw ele menos emaciado: antebraco entra na escala (era palito)
+		var thick := (1.00 if _pose_id == "titjob" else (0.88 if _pose_id == "ride" else (1.05 if arm_bone.contains("forearm") else 1.26))) if arm_bone.contains("upper_arm") or arm_bone.contains("forearm") else (0.72 if _pose_id == "ride" else (0.72 if _pose_id == "titjob" else 0.79))
 		var arm_idx := _male_skeleton.find_bone(arm_bone)
 		if arm_idx >= 0:
 			var cur_scale := _male_skeleton.get_bone_pose_scale(arm_idx)
@@ -1574,7 +1575,8 @@ func _load_male() -> void:
 			var tbi := _male_skeleton.find_bone(thin_bone)
 			if tbi >= 0:
 				var ts := _male_skeleton.get_bone_pose_scale(tbi)
-				var thin := 0.78 if thin_bone.contains("spine") or thin_bone.contains("shoulder") else 0.54 # 0.0.5cj perna dele nao domina titjob
+				# 0.0.5cw tronco/perna dele mais cheios sem dominar a janela
+				var thin := 0.90 if thin_bone.contains("spine") or thin_bone.contains("shoulder") else 0.74
 				_male_skeleton.set_bone_pose_scale(tbi, Vector3(ts.x * thin, ts.y, ts.z * thin))
 	_seat_male_limbs()
 	_hide_male_clothes()
