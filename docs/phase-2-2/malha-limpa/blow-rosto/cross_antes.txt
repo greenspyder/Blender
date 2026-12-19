@@ -1,0 +1,12 @@
+t00 skin_face_003:  cruzamentos 84 verts 35 pior_mm 7.5 onde [ 0.548  0.851 -0.332] centro [ 0.52   0.848 -0.33 ]
+t00 skin_lips:  cruzamentos 18 verts 12 pior_mm 11.1 onde [ 0.485  0.83  -0.35 ] centro [ 0.512  0.834 -0.336]
+t00 canal_garganta:  cruzamentos 43 verts 15 pior_mm 4.4 onde [ 0.516  0.841 -0.319] centro [ 0.516  0.843 -0.32 ]
+t25 skin_face_003:  cruzamentos 114 verts 55 pior_mm 10.8 onde [ 0.523  0.875 -0.324] centro [ 0.502  0.846 -0.326]
+t25 skin_lips:  cruzamentos 41 verts 19 pior_mm 8.5 onde [ 0.515  0.863 -0.313] centro [ 0.513  0.876 -0.329]
+t25 canal_garganta:  cruzamentos 56 verts 21 pior_mm 6.1 onde [ 0.504  0.842 -0.307] centro [ 0.493  0.841 -0.309]
+t45 skin_face_003:  cruzamentos 179 verts 72 pior_mm 13.7 onde [ 0.517  0.839 -0.31 ] centro [ 0.505  0.845 -0.323]
+t45 skin_lips:  cruzamentos 0 verts 0 pior_mm 0.0 onde None centro None
+t45 canal_garganta:  cruzamentos 62 verts 23 pior_mm 5.7 onde [ 0.47   0.828 -0.299] centro [ 0.478  0.833 -0.299]
+t50 skin_face_003:  cruzamentos 182 verts 73 pior_mm 13.8 onde [ 0.517  0.84  -0.309] centro [ 0.504  0.845 -0.322]
+t50 skin_lips:  cruzamentos 0 verts 0 pior_mm 0.0 onde None centro None
+t50 canal_garganta:  cruzamentos 62 verts 24 pior_mm 5.7 onde [ 0.492  0.827 -0.298] centro [ 0.477  0.833 -0.298]

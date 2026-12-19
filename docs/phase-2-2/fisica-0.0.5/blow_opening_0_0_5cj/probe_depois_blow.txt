@@ -1,0 +1,223 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)
+libasound.so.2: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+libasound.so.2: cannot open shared object file: No such file or directory
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+[PoseStage] malhas de roupa: 2
+[PoseStage] base pose aplicada: 228 ossos
+[PoseStage] hair front fix aplicado (blow_grossa): 13372 verts, 19336 sem delta
+[PoseStage] aparência: 4 superfícies de pele, 4 de cabelo, 1 de mamilo com albedo corrigido
+[PoseStage] sapatos escondidos: 1
+[PoseStage] dedos enrolados: 24 ossos
+[ButtockBonerForma] blow_grossa: 21831 vertices
+[ButtockSulco] blow_grossa dose 0.80: 5867 vertices
+[RoupaFix] blow_grossa: 8622 vertices
+[PoseStage] casaco shortened=1.0 (blow_grossa)
+[PoseStage] calcinha pulled_down_blow=1.0 (blow_grossa)
+[PoseStage] opening morph: 1 malhas
+[PelvisPlaneLoader] pose blow_grossa has no pelvis patch in its source file, skipping.
+[RealtimeLineart] screen-space depth outline attached to Camera3D
+[PoseStage] cabeca do masculino escondida: 3 malhas
+[PoseStage] dedos enrolados: 24 ossos
+[PoseStage] aparência masculino: 7 superfícies de pele, 8 de roupa com albedo corrigido
+[PoseStage] maos dele filtradas: body_008 15364 triangulos
+[PoseStage] masculino carregado: 179 ossos na base
+[PoseStage] peça carregada: 15 ossos na base
+[PoseStage] eixo da peça: (0.719753, 0.670678, 0.179291) (haste 0.1072 m)
+[PoseStage] aparência peça: 2 superfície(s) de haste com albedo corrigido
+[PoseStage] canal pele garganta: entrada 52 verts, meio 130 verts
+ERROR: Resource file not found: res://assets/hibana_eyes_debug.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _seat_blow_eyes (res://ui/menu_v2/pose_stage.gd:262)
+       [1] _seal_blow_mouth (res://ui/menu_v2/pose_stage.gd:171)
+       [2] _drive_motion (res://ui/menu_v2/pose_stage_core.gd:2944)
+       [3] _setup (res://ui/menu_v2/pose_stage_core.gd:833)
+       [4] _ready (res://ui/menu_v2/pose_stage_core.gd:664)
+       [5] _run (res://tests/blow_opening_probe.gd:345)
+[PoseStage] rigidez peca blow_grossa: dobra 23.4 -> 5.2deg
+[PoseStage] aim blow_grossa: canal garganta entrada_pele (0.530116, 0.880232, -0.419982) eixo (-0.146352, -0.73486, 0.662241) glande (0.565818, 0.670089, -0.522406) -> (0.525433, 0.856717, -0.398791) delta_masc (0.240706, 0.708345, -0.105655) ang 130.2 deg
+[PoseStage] pose blow_grossa loaded
+DBGN root
+DBGN DEF-spine
+DBGN DEF-spine.001
+DBGN DEF-spine.002
+DBGN DEF-spine.003
+DBGN DEF-spine.004
+DBGB 60 59 bn=-1 bc=927
+DBGSK head_002 sk=true per=4 vv=656 bb=2624 skel=true
+DBGW maxw=0.99998474121094 n=656
+DBGW2 0.99998474121094 (0.503777, 0.889961, -0.451042)
+DBGC (0.494527, 0.877081, -0.540204) (0.503777, 0.889961, -0.451042) 656
+DBGG 0.03246209397912 0.03887063637376 qrange 0.02781486138701 0.03887063637376
+GAPB 18.6
+DBGB 7 45 bn=-1 bc=927
+DBGSK head_002 sk=true per=4 vv=749 bb=2996 skel=true
+DBGB 59 61 bn=-1 bc=927
+DBGSK head_002 sk=true per=4 vv=10777 bb=43108 skel=true
+DBGB 7 0 bn=-1 bc=927
+DBGSK head_002 sk=true per=4 vv=5122 bb=20488 skel=true
+DBGB 11 14 bn=-1 bc=15
+DBGSK penis_001 sk=true per=4 vv=3455 bb=13820 skel=true
+DBG2 mouth=(0.494527, 0.877081, -0.540204) entry=(0.517191, 0.886628, -0.442176) fwd=(0.224247, 0.09446, 0.969944) up=(0.269471, 0.937237, 0.221297) head=(0.551901, 0.876407, -0.326491)
+DBG3 lipv0=(0.503777, 0.889961, -0.451042) thv0=(0.505696, 0.870208, -0.458669) eyev0=(0.491448, 0.964174, -0.41768)
+DBG lipi=656 thn=749 ax=0.077..0.208 face=10777 eyes=5122
+M t=0.05 gap=-6.4 throat=46.6 n=134 cheek=81.1 chinadv=206.9 eye_d=0.1 tongue_lip=81.7 depth=0 piece_out=0
+DBGN root
+DBGN DEF-spine
+DBGN DEF-spine.001
+DBGN DEF-spine.002
+DBGN DEF-spine.003
+DBGN DEF-spine.004
+DBGB 7 59 bn=-1 bc=927
+DBGSK head_002 sk=true per=4 vv=656 bb=2624 skel=true
+DBGW maxw=0.99998474121094 n=656
+DBGW2 0.99998474121094 (0.505401, 0.923344, -0.45219)
+DBGC (0.500466, 0.907335, -0.535141) (0.505401, 0.923344, -0.45219) 656
+DBGG 0.02614267542958 0.04659876599908 qrange 0.02614267542958 0.04659876599908
+GAPB 21.0
+DBGB 7 45 bn=-1 bc=927
+DBGSK head_002 sk=true per=4 vv=749 bb=2996 skel=true
+DBGB 59 61 bn=-1 bc=927
+DBGSK head_002 sk=true per=4 vv=10777 bb=43108 skel=true
+DBGB 7 0 bn=-1 bc=927
+DBGSK head_002 sk=true per=4 vv=5122 bb=20488 skel=true
+DBGB 11 14 bn=-1 bc=15
+DBGSK penis_001 sk=true per=4 vv=3455 bb=13820 skel=true
+DBG2 mouth=(0.500466, 0.907335, -0.535141) entry=(0.516684, 0.908856, -0.435797) fwd=(0.161097, 0.01511, 0.986823) up=(0.281694, 0.893618, 0.349423) head=(0.54178, 0.87843, -0.321737)
+DBG3 lipv0=(0.505401, 0.923344, -0.45219) thv0=(0.473885, 0.915824, -0.481975) eyev0=(0.490685, 0.97857, -0.405606)
+DBG lipi=656 thn=749 ax=0.041..0.193 face=10777 eyes=5122
+M t=0.30 gap=-20.5 throat=70.8 n=218 cheek=84.9 chinadv=211.2 eye_d=0.4 tongue_lip=55.0 depth=78 piece_out=0
+DBGN root
+DBGN DEF-spine
+DBGN DEF-spine.001
+DBGN DEF-spine.002
+DBGN DEF-spine.003
+DBGN DEF-spine.004
+DBGB 7 59 bn=-1 bc=927
+DBGSK head_002 sk=true per=4 vv=656 bb=2624 skel=true
+DBGW maxw=0.99998474121094 n=656
+DBGW2 0.99998474121094 (0.502458, 0.92594, -0.455977)
+DBGC (0.499864, 0.903556, -0.534799) (0.502458, 0.92594, -0.455977) 656
+DBGG 0.027697077021 0.04907601326704 qrange 0.02698869630694 0.04907601326704
+GAPB 24.4
+DBGB 7 45 bn=-1 bc=927
+DBGSK head_002 sk=true per=4 vv=749 bb=2996 skel=true
+DBGB 59 61 bn=-1 bc=927
+DBGSK head_002 sk=true per=4 vv=10777 bb=43108 skel=true
+DBGB 7 0 bn=-1 bc=927
+DBGSK head_002 sk=true per=4 vv=5122 bb=20488 skel=true
+DBGB 11 14 bn=-1 bc=15
+DBGSK penis_001 sk=true per=4 vv=3455 bb=13820 skel=true
+DBG2 mouth=(0.499864, 0.903556, -0.534799) entry=(0.517313, 0.907755, -0.43585) fwd=(0.173504, 0.041754, 0.983948) up=(0.281165, 0.899221, 0.335183) head=(0.543289, 0.878237, -0.322184)
+DBG3 lipv0=(0.502458, 0.92594, -0.455977) thv0=(0.475501, 0.914573, -0.482202) eyev0=(0.490978, 0.977072, -0.406849)
+DBG lipi=656 thn=749 ax=0.039..0.192 face=10777 eyes=5122
+M t=0.62 gap=-21.4 throat=75.5 n=224 cheek=85.4 chinadv=214.2 eye_d=2.0 tongue_lip=42.4 depth=75 piece_out=0
+DBGN root
+DBGN DEF-spine
+DBGN DEF-spine.001
+DBGN DEF-spine.002
+DBGN DEF-spine.003
+DBGN DEF-spine.004
+DBGB 60 59 bn=-1 bc=927
+DBGSK head_002 sk=true per=4 vv=656 bb=2624 skel=true
+DBGW maxw=0.99998474121094 n=656
+DBGW2 0.99998474121094 (0.504104, 0.888723, -0.451056)
+DBGC (0.494692, 0.875451, -0.540017) (0.504104, 0.888723, -0.451056) 656
+DBGG 0.03258768096566 0.03934393823147 qrange 0.0283439103514 0.03934393823147
+GAPB 18.4
+DBGB 7 45 bn=-1 bc=927
+DBGSK head_002 sk=true per=4 vv=749 bb=2996 skel=true
+DBGB 59 61 bn=-1 bc=927
+DBGSK head_002 sk=true per=4 vv=10777 bb=43108 skel=true
+DBGB 7 0 bn=-1 bc=927
+DBGSK head_002 sk=true per=4 vv=5122 bb=20488 skel=true
+DBGB 11 14 bn=-1 bc=15
+DBGSK penis_001 sk=true per=4 vv=3455 bb=13820 skel=true
+DBG2 mouth=(0.494692, 0.875451, -0.540017) entry=(0.517524, 0.885621, -0.442092) fwd=(0.225911, 0.100628, 0.968937) up=(0.269217, 0.938139, 0.217755) head=(0.552477, 0.876353, -0.326472)
+DBG3 lipv0=(0.504104, 0.888723, -0.451056) thv0=(0.50601, 0.869764, -0.458672) eyev0=(0.491867, 0.963773, -0.417889)
+DBG lipi=656 thn=749 ax=0.076..0.209 face=10777 eyes=5122
+M t=0.95 gap=-6.8 throat=51.9 n=133 cheek=81.1 chinadv=206.9 eye_d=1.9 tongue_lip=87.1 depth=0 piece_out=0
+DBGN root
+DBGN DEF-spine
+DBGN DEF-spine.001
+DBGN DEF-spine.002
+DBGN DEF-spine.003
+DBGN DEF-spine.004
+DBGB 7 59 bn=-1 bc=927
+DBGSK head_002 sk=true per=4 vv=656 bb=2624 skel=true
+DBGW maxw=0.99998474121094 n=656
+DBGW2 0.99998474121094 (0.501889, 0.931314, -0.453913)
+DBGC (0.50175, 0.911085, -0.533098) (0.501889, 0.931314, -0.453913) 656
+DBGG 0.02327297441661 0.05175101011992 qrange 0.02327297441661 0.05175101011992
+GAPB 24.5
+DBGB 7 45 bn=-1 bc=927
+DBGSK head_002 sk=true per=4 vv=749 bb=2996 skel=true
+DBGB 59 61 bn=-1 bc=927
+DBGSK head_002 sk=true per=4 vv=10777 bb=43108 skel=true
+DBGB 7 0 bn=-1 bc=927
+DBGSK head_002 sk=true per=4 vv=5122 bb=20488 skel=true
+DBGB 11 14 bn=-1 bc=15
+DBGSK penis_001 sk=true per=4 vv=3455 bb=13820 skel=true
+DBG2 mouth=(0.50175, 0.911085, -0.533098) entry=(0.516935, 0.912483, -0.433739) fwd=(0.151065, 0.013915, 0.988426) up=(0.281288, 0.887384, 0.365276) head=(0.540259, 0.878974, -0.320328)
+DBG3 lipv0=(0.501889, 0.931314, -0.453913) thv0=(0.459134, 0.903809, -0.474269) eyev0=(0.490582, 0.980504, -0.403375)
+DBG lipi=656 thn=749 ax=0.044..0.201 face=10777 eyes=5122
+M t=1.40 gap=-28.5 throat=70.0 n=206 cheek=85.4 chinadv=212.9 eye_d=1.2 tongue_lip=43.1 depth=118 piece_out=0
+DBGN root
+DBGN DEF-spine
+DBGN DEF-spine.001
+DBGN DEF-spine.002
+DBGN DEF-spine.003
+DBGN DEF-spine.004
+DBGB 7 59 bn=-1 bc=927
+DBGSK head_002 sk=true per=4 vv=656 bb=2624 skel=true
+DBGW maxw=0.99998474121094 n=656
+DBGW2 0.99998474121094 (0.501504, 0.929832, -0.453666)
+DBGC (0.501603, 0.910666, -0.533334) (0.501504, 0.929832, -0.453666) 656
+DBGG 0.02416422218084 0.05110101029277 qrange 0.02416422218084 0.05110101029277
+GAPB 23.3
+DBGB 7 45 bn=-1 bc=927
+DBGSK head_002 sk=true per=4 vv=749 bb=2996 skel=true
+DBGB 59 61 bn=-1 bc=927
+DBGSK head_002 sk=true per=4 vv=10777 bb=43108 skel=true
+DBGB 7 0 bn=-1 bc=927
+DBGSK head_002 sk=true per=4 vv=5122 bb=20488 skel=true
+DBGB 11 14 bn=-1 bc=15
+DBGSK penis_001 sk=true per=4 vv=3455 bb=13820 skel=true
+DBG2 mouth=(0.501603, 0.910666, -0.533334) entry=(0.516828, 0.911869, -0.43397) fwd=(0.151445, 0.011971, 0.988393) up=(0.282062, 0.885164, 0.370034) head=(0.540355, 0.8789, -0.320503)
+DBG3 lipv0=(0.501504, 0.929832, -0.453666) thv0=(0.460129, 0.905299, -0.475694) eyev0=(0.49083, 0.980915, -0.403045)
+DBG lipi=656 thn=749 ax=0.042..0.201 face=10777 eyes=5122
+M t=2.20 gap=-26.9 throat=74.4 n=209 cheek=85.2 chinadv=212.2 eye_d=2.7 tongue_lip=43.8 depth=111 piece_out=0
+DBGN root
+DBGN DEF-spine
+DBGN DEF-spine.001
+DBGN DEF-spine.002
+DBGN DEF-spine.003
+DBGN DEF-spine.004
+DBGB 60 59 bn=-1 bc=927
+DBGSK head_002 sk=true per=4 vv=656 bb=2624 skel=true
+DBGW maxw=0.99998474121094 n=656
+DBGW2 0.99998474121094 (0.505539, 0.884235, -0.450635)
+DBGC (0.495217, 0.868395, -0.539351) (0.505539, 0.884235, -0.450635) 656
+DBGG 0.0329036526382 0.03931003436446 qrange 0.0285697132349 0.03931003436446
+GAPB 18.6
+DBGB 7 45 bn=-1 bc=927
+DBGSK head_002 sk=true per=4 vv=749 bb=2996 skel=true
+DBGB 59 61 bn=-1 bc=927
+DBGSK head_002 sk=true per=4 vv=10777 bb=43108 skel=true
+DBGB 7 0 bn=-1 bc=927
+DBGSK head_002 sk=true per=4 vv=5122 bb=20488 skel=true
+DBGB 11 14 bn=-1 bc=15
+DBGSK penis_001 sk=true per=4 vv=3455 bb=13820 skel=true
+DBG2 mouth=(0.495217, 0.868395, -0.539351) entry=(0.518778, 0.881226, -0.441959) fwd=(0.23323, 0.127018, 0.96409) up=(0.265184, 0.945508, 0.188921) head=(0.554908, 0.876109, -0.326413)
+DBG3 lipv0=(0.505539, 0.884235, -0.450635) thv0=(0.50611, 0.861697, -0.458749) eyev0=(0.492979, 0.96055, -0.419727)
+DBG lipi=656 thn=749 ax=0.075..0.205 face=10777 eyes=5122
+M t=2.73 gap=-6.4 throat=53.7 n=144 cheek=81.0 chinadv=207.1 eye_d=4.7 tongue_lip=87.1 depth=0 piece_out=0
+JIGGLE peak=2.01 settle=1.31 samples=[0.59425726067275, 1.02190033067018, 1.33465952239931, 1.58468924928457, 1.79200759157538, 1.94145611021668, 2.00527627021074, 1.96722731925547, 1.8338025547564, 1.63343397434801, 1.41068128868937, 1.21751637198031, 1.09993969090283, 1.07665604446083, 1.12852803431451, 1.2188192922622]
+PROBE_OK blow_grossa
