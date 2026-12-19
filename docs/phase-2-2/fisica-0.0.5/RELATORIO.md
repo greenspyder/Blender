@@ -2917,3 +2917,26 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   ainda fundido; ride ele massa reclinada sem rosto/braco
   legivel; titjob ele fundido a direita. Sem prova S25,
   0.1/0.0.5 abertos.
+
+## 0.0.5dt — pulso dela em concha, tronco dele ride menor, camera titjob perto
+- Blow/opening nao duplicados (DeepSeek/MCP dono, aguardando
+  palavra da ponta). Variantes lidas no Godot real: A pulso
+  titjob -0,35 cobriu uma areola (rejeitada) + pulso amazon
+  -0,80/-0,50 mao mais plana + tronco dele ride 0,88->0,82 blob
+  menor; B camera ride mais frontal mobiliario dominou e par
+  encolheu (rejeitada, cuidado com o feio), separacao amazon
+  forte quase igual; C final pulso titjob -0,15 em concha sob os
+  seios (areolas visiveis, settle support), separacao amazon
+  moderada (-0,040,-0,052,-0,102) peca na mira, settle fisico
+  support dos bracos titjob mais presente e camera titjob um
+  pouco mais perto (par maior sem cortar). Folha/zoom em scratch
+  fisica005dt-2026-12-19 (folha_005dt, zoom_005dt, cmpA/B).
+- Medidas: ride 92,6/9,0, t25 114,9/7,0 no limite; amazon
+  68,2/99,4, t25 67,5/62,3; base diff 9 px. PASS
+  contact_physics, blow_grossa_xray, internal_anatomy,
+  male_body_toggle, pose_registry_contract (FAILURES 0, 0
+  SCRIPT ERROR).
+- Residual honesto: amazon garra baixa menor mas presente e ele
+  fundido; ride ele massa reclinada sem rosto/braco legivel;
+  titjob ele fundido a direita e maos dela fragmentadas no
+  zoom. Sem prova S25, 0.1/0.0.5 abertos.
