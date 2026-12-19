@@ -116,7 +116,7 @@ const AIM_ROT_FRAC := {"blow": 1.0, "blow_grossa": 1.0, "ride": 0.0, "amazon": 1
 # vetor antigo: cruz 2841->2469, meio do ciclo continua fundido
 # (translacao pura nao fecha pernas/maos entrelacadas).
 const BODY_SEP := {
-	"ride": Vector3.ZERO, "amazon": Vector3(-0.040, -0.052, -0.102), # 0.0.5dq ele menos fundido sem soltar apoio, peca na mira
+	"ride": Vector3.ZERO, "amazon": Vector3(-0.058, -0.045, -0.122), # 0.0.5dq ele menos fundido sem soltar apoio, peca na mira
 	"boner": Vector3(-0.006, -0.015, -0.013),
 	"ass": Vector3(-0.087, -0.015, 0.002),
 	"cum": Vector3(-0.015, 0.005, 0.035),
@@ -3763,7 +3763,7 @@ func _apply_player_controls() -> void:
 			elif _pose_id == "amazon":
 				# 0.0.5du cabeca dela amazon vira p/ camera: rosto limpa
 				# das barras de cabelo como na ride.
-				_skeleton.set_bone_pose_rotation(neck_idx, nfr["rot"] * Quaternion(Vector3.UP, 0.40 + 0.03 * _phys_value("support", 0.0)) * Quaternion(Vector3.RIGHT, -0.05 - 0.03 * _phys_value("support", 0.0))) # 0.0.5es rosto amazon levanta, sem afundar nos seios 3/4 com settle fisico
+				_skeleton.set_bone_pose_rotation(neck_idx, nfr["rot"] * Quaternion(Vector3.UP, 0.20 + 0.03 * _phys_value("support", 0.0)) * Quaternion(Vector3.RIGHT, -0.05 - 0.03 * _phys_value("support", 0.0))) # 0.0.5es rosto amazon levanta, sem afundar nos seios 3/4 com settle fisico
 				# 0.0.5dv settle fisico pescoco amazon
 		var hip_idx := _skeleton.find_bone("DEF-spine")
 		if hip_idx >= 0:
@@ -4739,7 +4739,7 @@ func _apply_appearance_fixes() -> void:
 	# malha88: amazon curl saturou (3,25 lia gaiola de dedos); volta p/ 2,35/2,50/2,20, mao 3D menos fragmentada sem copiar desenho 2D
 	# nesta pose (indicador da pose base segue residual).
 	# 0.0.5cx amazon/titjob: mao dela menos garra/apontando
-	_curl_fingers(_skeleton, {"01": 1.38, "02": 1.72, "03": 1.46} if _pose_id == "amazon" else ({"01": 1.10, "02": 1.25, "03": 1.10} if _pose_id == "titjob" else FINGER_CURL)) # 0.0.5dl titjob mao dela relaxada/agrupada, sem gaiola/garra
+	_curl_fingers(_skeleton, {"01": 1.10, "02": 1.35, "03": 1.15} if _pose_id == "amazon" else ({"01": 1.10, "02": 1.25, "03": 1.10} if _pose_id == "titjob" else FINGER_CURL)) # 0.0.5dl titjob mao dela relaxada/agrupada, sem gaiola/garra
 	if _pose_id == "amazon":
 		for seg in ["01", "02", "03"]:
 			for side in ["L", "R"]:

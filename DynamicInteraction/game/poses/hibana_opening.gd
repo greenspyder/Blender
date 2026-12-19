@@ -118,7 +118,7 @@ func sample(t: float) -> Dictionary:
 			out["DEF-thumb.%s%s" % [seg, sfx]] = {"rot": Vector3(tcurl * a, 0.0, (-0.18 if sfx == ".L" else 0.18) * a), "pos": Vector3.ZERO, "scale": Vector3(0.90, 0.90, 0.90)}
 	for sfx in [".L", ".R"]:
 		if out.has("DEF-hand" + sfx):
-			out["DEF-hand" + sfx]["scale"] = Vector3(1.02, 1.02, 1.02) # malha60 menor, menos garra longa
+			out["DEF-hand" + sfx]["scale"] = Vector3(0.94, 0.94, 0.94) # malha60 menor, menos garra longa
 	return out
 
 func bone_names() -> Array:
