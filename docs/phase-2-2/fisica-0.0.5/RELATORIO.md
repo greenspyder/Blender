@@ -3423,7 +3423,7 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   o teste imprime contador), rodados duas vezes: antes e
   depois do rebase final.
 - Runner completo (`tests/run_scenetree_no_stage.sh`) andou
-  18 suites antes de ser interrompido para liberar o Godot:
+  17 suites antes de ser interrompido para liberar o Godot:
   8 PASS, 8 FAIL, 1 TIMEOUT (amostras passam;
   falhas em suites V1 antigas de ragdoll). Sem regressao nas
   suites do palco.
