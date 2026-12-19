@@ -1228,7 +1228,8 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# boca lia pontos rosa). Agora sela no diametro local (ref 5e).
 	# Raio real da haste ~33 mm; o rmax por setor inflava p/ 72 mm
 	# (origem fora do centro) e o anel virava argola na bochecha.
-	var ring_r := clampf(shaft_r * 1.03, 0.040, 0.054) \
+	# 0.0.5ep nariz de gato era arco superior do anel (raio 54mm alcancava o nariz): anel menor e achatado, selo segue pads/cavidade
+	var ring_r := clampf(shaft_r * 1.03, 0.040, 0.040) \
 		* (1.0 - 0.12 * shallow - 0.02 * suction) # olhos25: arco abraça a haste, sem crescente solto
 	var cam_dir0 := -axis
 	if _camera != null:
@@ -1239,7 +1240,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	var ring_up := (upv * cos(ring_tilt) + axis * sin(ring_tilt)).normalized()
 	var ring_axis := (-upv * sin(ring_tilt) + axis * cos(ring_tilt)).normalized()
 	var mouth_phys := _phys_value("mouth_open", 0.7) # 0.0.5bj abertura fisica escala o selo
-	var ring_basis := Basis(side * ring_r * 1.02, ring_up * ring_r * lerpf(1.00, 1.04, shallow) * lerpf(0.96, 1.06, clampf(mouth_phys, 0.0, 1.0)),
+	var ring_basis := Basis(side * ring_r * 1.02, ring_up * ring_r * 0.78 * lerpf(1.00, 1.04, shallow) * lerpf(0.96, 1.06, clampf(mouth_phys, 0.0, 1.0)),
 		ring_axis * ring_r * lerpf(0.88, 1.05, shallow))
 	var ring_c: Vector3 = origin.lerp(fr["lip_c"], lerpf(0.86, 0.90, shallow) + 0.03 * suction) + cam_radial0 * 0.002 # 0.0.5bq selo colado plano labial # 0.0.5bh selo na frente da haste no perfil # 0.0.5bd selo frente da haste # 0.0.5bc centro do selo p/ camera, sem flutuar # olhos25: centro na boca, arco nao flutua na bochecha # olhos24: arco encostado, nao na frente da bochecha # olhos21: arco sobre a haste sem argola
 	var lip_pull := _phys_value("lip_pull", 0.0)

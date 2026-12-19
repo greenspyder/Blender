@@ -346,7 +346,7 @@ if E('CLAUDE_EYE',1):
         _side=np.sign(_pos[:,0])
         _x=_side*(E('CEYE_X',0.052)+(_pos[:,0]-_side*0.029)*E('CEYE_SX',1.18)*(E('CEYE_SOCK_SX',0.85) if _name=='socket' else 1.0))
         _y=E('CEYE_Y',1.660)+(_pos[:,1]+0.012)*E('CEYE_SY',0.62)*(E('CEYE_SOCK_SY',0.62) if _name=='socket' else 1.0)
-        _z=E('CEYE_Z',0.140)+(E('CEYE_SOCK_Z',0.0) if _name=='socket' else 0.0)+(_pos[:,2]-0.0706)*E('CEYE_SZ',0.24) \
+        _z=E('CEYE_Z',0.148)+(E('CEYE_SOCK_Z',0.0) if _name=='socket' else 0.0)+(_pos[:,2]-0.0706)*E('CEYE_SZ',0.24) \
             -E('CEYE_WRAP',0.008)*((_x-_side*E('CEYE_X',0.052))/0.017)**2
         if _name=='brow':
             _y=E('CEYE_Y',1.660)+0.012+(_y-E('CEYE_Y',1.660)-0.012)*E('CEYE_BROW_SY',0.22)
@@ -364,10 +364,10 @@ if E('CLAUDE_EYE',1):
         _fv=[]; _fc=[]; _fi=[]
         for _sd in (-1,1):
             _base=len(_fv); _n=28
-            _fv.append([_sd*(E('CEYE_X',0.052)+E('CEYE_FILL_DX',0.0)),E('CEYE_Y',1.660),E('CEYE_Z',0.140)-0.004]); _fc.append([1,1,1,1])
+            _fv.append([_sd*(E('CEYE_X',0.052)+E('CEYE_FILL_DX',0.0)),E('CEYE_Y',1.660),E('CEYE_Z',0.148)-0.004]); _fc.append([1,1,1,1])
             for _i in range(_n):
                 _a=2*np.pi*_i/_n; _dx=np.cos(_a)*E('CEYE_FILL_RX',0.034); _dy=np.sin(_a)*E('CEYE_FILL_RY',0.040)
-                _fv.append([_sd*(E('CEYE_X',0.052)+E('CEYE_FILL_DX',0.0))+_dx,E('CEYE_Y',1.660)+_dy,E('CEYE_Z',0.140)-0.004-E('CEYE_WRAP',0.008)*(_dx/0.017)**2])
+                _fv.append([_sd*(E('CEYE_X',0.052)+E('CEYE_FILL_DX',0.0))+_dx,E('CEYE_Y',1.660)+_dy,E('CEYE_Z',0.148)-0.004-E('CEYE_WRAP',0.008)*(_dx/0.017)**2])
                 _fc.append([1,1,1,1])
             for _i in range(_n):
                 _fi += [_base,_base+1+_i,_base+1+(_i+1)%_n]
