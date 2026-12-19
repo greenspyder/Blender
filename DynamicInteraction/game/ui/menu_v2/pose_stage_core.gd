@@ -2886,7 +2886,7 @@ func _seat_opening_hands() -> void:
 		# medial/frente/baixo: palma e dedos pousam na coroa externa.
 		# Loop 9c4c4fc: alvo mais medial/alto/frente agrupou as pontas
 		# (x212-220 -> ~200mm) sobre a coroa, menos aranha.
-		var target := Vector3(sx * (0.132 + 0.040 * amt), 1.020 - 0.004 * amt, -0.115 - 0.006 * amt) # malha58 palma na banda, nao sobre a entrada
+		var target := Vector3(sx * (0.140 + 0.058 * amt), 1.020 - 0.004 * amt, -0.115 - 0.006 * amt) # malha58 palma na banda, nao sobre a entrada
 		for _step in 8:
 			_aim_bone_skel(_skeleton, "DEF-upper_arm." + side, "DEF-forearm." + side, target, 0.55)
 			_aim_bone_skel(_skeleton, "DEF-forearm." + side, "DEF-hand." + side, target, 0.7)
@@ -2895,7 +2895,7 @@ func _seat_opening_hands() -> void:
 		# baixo-tras e passam ~130 mm atras da superficie. Gira DEF-hand
 		# (punho parado, palma fora) para o f_middle.01 mirar um ponto na
 		# banda, medial e a frente da coroa: dedos envolvem a banda.
-		var wrap := Vector3(sx * 0.050, target.y - 0.062, target.z + 0.048) # 0.0.5bw dedos agrupam na banda, menos garra
+		var wrap := Vector3(sx * 0.068, target.y - 0.062, target.z + 0.048) # 0.0.5bw dedos agrupam na banda, menos garra
 		for _step2 in 5:
 			_aim_bone_skel(_skeleton, "DEF-hand." + side, "DEF-f_middle.01." + side, wrap, 0.7)
 	_skeleton.force_update_all_bone_transforms()
@@ -3237,7 +3237,7 @@ func _update_patch_lineart() -> void:
 		_patch_lineart = Node3D.new(); _patch_lineart.name = "PatchLineartEntrada"; add_child(_patch_lineart)
 		var skin := Color(0.96, 0.79, 0.68) # 0.0.5cg monte funde no corpo # 0.0.5bw monte tom do corpo, sem borda badge # labio externo: pele levemente rosada
 		var rose := Color(0.88, 0.55, 0.52) # 0.0.5cd labio interno legivel sem badge # labio interno
-		var deep := Color(0.83, 0.63, 0.59) # 0.0.5cg interior menos badge # 0.0.5cd interior fundo legivel # 0.0.5cb menos badge interior macio menos badge # 0.0.5bw interior macio menos badge # 0.0.5bu interior fundo menos badge # 0.0.5bq interior menos badge # 0.0.5bm interior escuro le aberto no meio
+		var deep := Color(0.58, 0.34, 0.36) # 0.0.5cg interior menos badge # 0.0.5cd interior fundo legivel # 0.0.5cb menos badge interior macio menos badge # 0.0.5bw interior macio menos badge # 0.0.5bu interior fundo menos badge # 0.0.5bq interior menos badge # 0.0.5bm interior escuro le aberto no meio
 		var line := Color(0.90, 0.74, 0.70) # 0.0.5bq lineart palida menos badge # lineart marrom-rosado da ref
 		# Interior recuado atras dos labios (profundidade da entrada).
 		_patch_interior = _patch_teardrop(0.0095, 0.027, deep) # 0.0.5bs interior abre igual ref # malha58 entrada gota estreita/alta, nao badge oval
@@ -3266,7 +3266,7 @@ func _update_patch_lineart() -> void:
 			_patch_lineart.add_child(arc)
 			_patch_lips.append([arc, 0.0, sx])
 		# Fenda central (lineart fina, alarga abrindo).
-		_patch_slit = _patch_teardrop(0.0022, 0.021, Color(0.66, 0.48, 0.50)) # 0.0.5cd fenda legivel # 0.0.5cb fenda macia # 0.0.5bu fenda fundo
+		_patch_slit = _patch_teardrop(0.0022, 0.021, Color(0.42, 0.24, 0.27)) # 0.0.5cd fenda legivel # 0.0.5cb fenda macia # 0.0.5bu fenda fundo
 		_patch_slit.position = Vector3(0, -0.002, -0.003)
 		_patch_lineart.add_child(_patch_slit)
 		# Anus do zero: anel pequeno separado acima da entrada,
@@ -3300,7 +3300,7 @@ func _update_patch_lineart() -> void:
 	post = (post - lateral * post.dot(lateral)).normalized()
 	var upv := lateral.cross(post).normalized()
 	var sc := 0.92 # 0.0.5bs entrada colada sulco escala ref
-	var oz := 0.112 # 0.0.5bs colada superficie sulco
+	var oz := 0.118 # 0.0.5bs colada superficie sulco
 	var oy := 0.072 # 0.0.5bs centro sulco entre bandas # 0.0.5bo entre sulco e dobra # 0.0.5bn lugar exato: abaixo da dobra, entre coxas (bm 0.062 alto, B 0.096 escondia) # 0.0.5bm centro no sulco (era 0.080, lugar errado)
 	var tilt := 0.15 # leve acompanhamento da pelve sem embutir a entrada (0,38 escondia)
 	var upt := (upv * cos(tilt) + post * sin(tilt)).normalized()

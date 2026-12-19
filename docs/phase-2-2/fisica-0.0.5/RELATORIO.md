@@ -2438,3 +2438,8 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   volta). PASS testes minimos. Residual: boca arco fino,
   massa marrom/fio nariz, blush nao le, entrada badge zoom,
   maos palidas, mancha coxa, franja domo menor.
+
+## 0.0.5ct — opening entrada legivel (DeepSeek rejeitado, cadeia local)
+- Variantes Godot real: A maos partem com a banda (alvo x 0.140+0.058amt, wrap 0.068) + interior/fenda fundos + oz 0.118 — entrada le aberta no meio entre as maos, fenda escura legivel. B pads labiais cheios no blow quase igual, revertida.
+- Medidas: funda 149.9mm rasa 67.2mm lateral 0.0 dobra 10.4/4.6. Testes minimos PASS.
+- Residual: boca arco fino/massa marrom/fio nariz (fenda pele fonte), maos palidas, mancha coxa, badge zoom maximo.
