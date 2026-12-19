@@ -3215,3 +3215,30 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   rosto/braco legivel; amazon garra baixa menor mas presente
   e ele fundido. Diferenca ref x jogo ainda reconhecivel.
   Sem prova S25, 0.1/0.0.5 abertos.
+
+## 0.0.5ef — cabeca dela amazon em proporcao, mao mais plana
+- Blow/opening nao duplicados (DeepSeek correcao/Kimi dono;
+  Lucas dormindo, cadeia local agente atras de agente).
+  Variantes lidas no Godot real: A retrato amazon pull
+  0,97->1,02 e mira y -0,07->-0,09, ride pull 0,88->0,86 —
+  cabeca dela amazon menor em proporcao e par sobe, ride par
+  um pouco maior; B A + tronco dele ride/amazon
+  0,39/0,34->0,35/0,30, tronco titjob reclina/lean
+  1,38/-1,08->1,44/-1,14, curl amazon
+  1,70/2,05/1,78->1,58/1,92/1,66 e mao dela amazon
+  0,62/0,68->0,58/0,64, titjob 0,74->0,70 — mao amazon mais
+  plana/menos garra no zoom, blob um pouco menor; C final B
+  + cabeca amazon UP 0,56->0,62+0,03*support e pulso amazon
+  settle support mais presente — rosto 3/4 e palma assentando
+  no apoio, ganho modesto e claro, sem feio novo. Folha/zoom
+  em scratch fisica005ef-2026-12-19 (folha_005ef, zoom_005ef,
+  cmpA/B).
+- Medidas: ride 92,6/9,1, t25 114,9/7,0 no limite; amazon
+  68,2/99,4, t25 67,6/62,3. PASS contact_physics,
+  blow_grossa_xray, internal_anatomy, male_body_toggle,
+  pose_registry_contract (FAILURES 0 onde imprime contador).
+- Residual honesto: titjob ele fundido a direita e maos dela
+  ainda fragmentadas no zoom; ride ele massa reclinada sem
+  rosto/braco legivel; amazon garra baixa menor mas presente
+  e ele fundido. Diferenca ref x jogo ainda reconhecivel.
+  Sem prova S25, 0.1/0.0.5 abertos.
