@@ -1142,7 +1142,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			psph.radial_segments = 24; psph.rings = 12
 			pad.mesh = psph
 			var pmat := StandardMaterial3D.new()
-			pmat.albedo_color = Color(0.92, 0.68, 0.62) # 0.0.5ew labio mais palido, sem bolinha rosa saturada
+			pmat.albedo_color = Color(0.94, 0.72, 0.66) # 0.0.5fa labio palido pele, sem bolinha rosa # 0.0.5ew labio mais palido, sem bolinha rosa saturada
 			pmat.cull_mode = BaseMaterial3D.CULL_DISABLED
 			pmat.roughness = 0.55
 			pad.material_override = pmat
@@ -1254,14 +1254,14 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# 0.0.5bl prova cabeca portada: labio superior ancorado no
 		# cranio, inferior segue mandibula/abertura fisica, cantos
 		# recuam; fitas chatas na pele, nao ovos nem anel solto.
-		var gap := ring_r * lerpf(0.28, 0.36, mouth_phys) # 0.0.5dy pads abracam a haste
-		var pad_h := 0.0042 + 0.0016 * mouth_phys # 0.0.5ew fita mais chata/larga, menos bolinha
+		var gap := ring_r * lerpf(0.24, 0.32, mouth_phys) # 0.0.5fa pads mais perto da haste # 0.0.5dy pads abracam a haste
+		var pad_h := 0.0036 + 0.0012 * mouth_phys # 0.0.5fa fita mais chata # 0.0.5ew fita mais chata/larga, menos bolinha
 		var contact_c: Vector3 = (origin - axis * 0.015).lerp(fr["lip_c"], 0.55)
 		_lip_pads[0].global_transform = Transform3D(
-			Basis(side * ring_r * 1.18, upv * pad_h, axis * 0.008),
+			Basis(side * ring_r * 1.28, upv * pad_h, axis * 0.008),
 			contact_c + upv * gap + cam_radial0 * ring_r * 0.08 - axis * (0.002 + 0.012 * maxf(lip_pull, 0.0)))
 		_lip_pads[1].global_transform = Transform3D(
-			Basis(side * ring_r * 1.20, upv * (pad_h * 1.25), axis * 0.0075),
+			Basis(side * ring_r * 1.30, upv * (pad_h * 1.25), axis * 0.0075),
 			contact_c - upv * (gap + 0.006 * mouth_phys) + cam_radial0 * ring_r * 0.08 - axis * (0.002 + 0.016 * maxf(lip_pull, 0.0)))
 		_oral_cavity.global_transform = Transform3D(
 			Basis(side * ring_r * 0.43, upv * gap * 0.54, axis * 0.013),
