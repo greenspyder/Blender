@@ -1009,7 +1009,7 @@ func _make_unit_torus() -> ArrayMesh:
 	var major := 64
 	var minor := 20
 	var skin := Color(0.94, 0.72, 0.63) # malha88 boca aberta legivel no contato
-	var lip := Color(0.93, 0.68, 0.62) # 0.0.5b labio palido da ref # malha38: labio palido da ref # olhos30: arco labial rosa encostado na haste # olhos28: labio rosa-palido legivel no selo (ref) # olhos21: labio pele-rosa, sem fio rosa
+	var lip := Color(0.92, 0.62, 0.58) # 0.0.5b labio palido da ref # malha38: labio palido da ref # olhos30: arco labial rosa encostado na haste # olhos28: labio rosa-palido legivel no selo (ref) # olhos21: labio pele-rosa, sem fio rosa
 	var inner := Color(0.78, 0.42, 0.42) # malha88 borda interna escura: abertura le no 3D
 	for i in major + 1:
 		var a := TAU * float(i) / float(major)
@@ -1024,7 +1024,7 @@ func _make_unit_torus() -> ArrayMesh:
 		# 0.0.5r comissura mais fina seguindo bochecha, massa cima/baixo (contato)
 		# 0.0.5y labio contato comissura fina seguindo bochecha
 		# 0.0.5bg comissura restaurada (comentario inline anulava o termo)
-		var tube := maxf(0.012, 0.030 + 0.130 * pow(absf(sa), 1.6) + 0.120 * maxf(-sa, 0.0) - 0.085 * pow(absf(ca), 3.0)) # 0.0.5ca massa labial cobre juncao haste/bochecha # 0.0.5bh massa labial cheia: tubo 3,5mm lia fio atras da haste
+		var tube := maxf(0.016, 0.038 + 0.150 * pow(absf(sa), 1.6) + 0.135 * maxf(-sa, 0.0) - 0.085 * pow(absf(ca), 3.0)) # 0.0.5ca massa labial cobre juncao haste/bochecha # 0.0.5bh massa labial cheia: tubo 3,5mm lia fio atras da haste
 		var center := Vector3(ca * 0.94, sa * (0.98 if sa > 0.0 else 0.90), -0.12 * pow(absf(sa), 2.0)) # 0.0.5r menos laco projetado # malha88 labios superior/inferior avancam sobre a haste (contato runtime)
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
@@ -1142,7 +1142,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			psph.radial_segments = 24; psph.rings = 12
 			pad.mesh = psph
 			var pmat := StandardMaterial3D.new()
-			pmat.albedo_color = Color(0.93, 0.70, 0.64) # 0.0.5en labio palido tom de pele, sem massa rosa
+			pmat.albedo_color = Color(0.92, 0.65, 0.60) # 0.0.5en labio palido tom de pele, sem massa rosa
 			pmat.cull_mode = BaseMaterial3D.CULL_DISABLED
 			pmat.roughness = 0.55
 			pad.material_override = pmat
@@ -1254,17 +1254,17 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# 0.0.5bl prova cabeca portada: labio superior ancorado no
 		# cranio, inferior segue mandibula/abertura fisica, cantos
 		# recuam; fitas chatas na pele, nao ovos nem anel solto.
-		var gap := ring_r * lerpf(0.40, 0.50, mouth_phys) # 0.0.5dy pads abracam a haste
-		var pad_h := 0.0032 + 0.0016 * mouth_phys # 0.0.5en fita mais fina e larga, massa cima/baixo sem ovo
+		var gap := ring_r * lerpf(0.38, 0.47, mouth_phys) # 0.0.5dy pads abracam a haste
+		var pad_h := 0.0048 + 0.0022 * mouth_phys # 0.0.5en fita mais fina e larga, massa cima/baixo sem ovo
 		var contact_c: Vector3 = (origin - axis * 0.012).lerp(fr["lip_c"], 0.55)
 		_lip_pads[0].global_transform = Transform3D(
-			Basis(side * ring_r * 0.80, upv * pad_h, axis * 0.013),
+			Basis(side * ring_r * 0.95, upv * pad_h, axis * 0.018),
 			contact_c + upv * gap + cam_radial0 * ring_r * 0.08 - axis * (0.002 + 0.012 * maxf(lip_pull, 0.0)))
 		_lip_pads[1].global_transform = Transform3D(
-			Basis(side * ring_r * 0.82, upv * (pad_h * 1.3), axis * 0.014),
+			Basis(side * ring_r * 0.97, upv * (pad_h * 1.35), axis * 0.019),
 			contact_c - upv * (gap + 0.006 * mouth_phys) + cam_radial0 * ring_r * 0.08 - axis * (0.002 + 0.016 * maxf(lip_pull, 0.0)))
 		_oral_cavity.global_transform = Transform3D(
-			Basis(side * ring_r * 0.36, upv * gap * 0.46, axis * 0.012),
+			Basis(side * ring_r * 0.46, upv * gap * 0.58, axis * 0.014),
 			origin.lerp(fr["lip_c"], 0.35) + axis * 0.010 + cam_radial0 * ring_r * 0.08) # 0.0.5bw bolsa recuada, sem oval descolado
 	if _clavicle.size() == 2 and _skeleton != null:
 		for i in 2:

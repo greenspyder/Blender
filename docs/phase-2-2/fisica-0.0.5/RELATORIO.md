@@ -3549,3 +3549,21 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
 - Residual honesto: nariz de gato da fonte, boca arco fino, opening
   maos palidas/garra e mancha da coxa, titjob ele fundido, ride ele
   massa reclinada, amazon garra baixa/blob dele. Sem prova no S25.
+
+## 0.0.5eq — ajuste geral do rosto (2026-12-19)
+
+Base `15be6d05` autorizada por Lucas ("rosto ainda bem ruim", boca totalmente
+estranha, sinal preto embaixo dos olhos). Variantes lidas no Godot real:
+A franja baixa ondulada cobriu o olho (rejeitada); B olho maior
+(CEYE SX1.45 SY0.85, cilio 0.50), fill maior 0.040/0.046, franja reta
+DROP-0.020, blush A0.18, estreitamento A0.19 — olho visivel semicerrado,
+testa menor, mandibula/bochecha mais estreitas; C boca forte virou ovo rosa
+destacado (rejeitada, cuidado com o feio); D final boca moderada (pads
+0.0048+0.0022, tubo do anel intermediario, cor palida) — massa cima/baixo
+mais legivel sem ovo. Bake defaults atualizados, GLB rebakeado (md5 confere
+com a variante B). Medidas intactas: funda 150,9 mm no_limite, lateral 0,0,
+dobra 10,4; ride 92,6/9,1 t25 114,9/7,0; amazon 68,2/99,4. Testes minimos
+PASS. Residual honesto: lagrima preta fina sob o olho segue (causa estrutural
+= buraco da pele, rosto do zero na fonte), boca ainda remendo procedural,
+lingua em pa, massa marrom sob a mandibula. Prompt generico de sandbox para
+a tecnica do rosto auditado fora do repo, grep de nomes do produto = 0.
