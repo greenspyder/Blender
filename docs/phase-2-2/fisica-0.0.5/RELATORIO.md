@@ -2584,3 +2584,8 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   e bico inferior da nadega; ride ele massa reclinada,
   rosto dela quebrado pelo cabelo; amazon garra/apontando
   e ele fundido seguem. Diferenca ref x jogo reconhecivel.
+
+## 0.0.5db — par maior titjob/ride/amazon, dedos amazon agrupados
+- Blow/opening nao duplicados (DeepSeek/MCP dono). Variantes lidas no Godot real: A camera amazon pull 1,16->1,04 look.y+0,10, ride 1,26->1,18 look.y+0,06 (par maior, topo vazio menor); B curl dela amazon 2,15/2,65/2,45->2,35/2,85/2,60 polegar 0,9->1,1 (dedos mais agrupados no zoom, ganho modesto); C final titjob pull 0,90->0,86 mira centrada (par/peitos maiores sem cortar cabeca).
+- Medidas: ride 92,4-92,5/9,4, t25 115,0/7,4 no limite; amazon 68,6/99,4, t25 67,7/62,3. PASS contact_physics, blow_grossa_xray, internal_anatomy, male_body_toggle, pose_registry_contract.
+- Residual: titjob ele fundido, peca pouco legivel, bico inferior da nadega; ride ele massa reclinada, rosto dela quebrado pelo cabelo; amazon garra/apontando menor mas presente, ele fundido. Sem prova S25, 0.1/0.0.5 abertos.
