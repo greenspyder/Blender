@@ -2634,3 +2634,28 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   fundido; ride rosto quebrado pelo cabelo e ele massa
   reclinada; titjob ele fundido a direita. Sem prova S25,
   0.1/0.0.5 abertos.
+
+## 0.0.5dh — titjob janela, amazon dedos, jiggle fisico
+- Blow/opening nao duplicados (DeepSeek/MCP dono). Variantes
+  lidas no Godot real: A BODY_SEP titjob (0,23,0,0,19)->
+  (0,26,0,0,22), peca na mira — corpo dele mais a
+  direita/fundo, janela entre os seios um pouco mais limpa;
+  B aducao amazon mais forte (index/middle/ring/pinky
+  +0,32/+0,10/-0,10/-0,32) + segunda falange a meia dose —
+  dedos da mao inferior mais agrupados no zoom sem gaiola;
+  C camera ride frontal (1,30,1,02,0,10) cabeca cortada e
+  mesa dominando, rejeitada; D final A+B + jiggle fisico
+  mais presente (seio gira 0,120->0,140 rad x canal,
+  nadega escala 0,052->0,060, volume conservado, forma
+  H16/frente-tras intactas) — quase igual no still, ganho
+  dinamico. Folha/zoom em scratch fisica005dh-2026-12-18.
+- Medidas: ride 92,5/9,4 t25 115,0/7,4 no limite;
+  amazon 68,6/99,4 t25 67,7/62,3; base diff 0 px. Diff
+  final x base >10: titjob 63.483, amazon 5.500/4.818,
+  ride 1.399/502 px. PASS contact_physics,
+  blow_grossa_xray, internal_anatomy, male_body_toggle,
+  pose_registry_contract (FAILURES 0).
+- Residual: amazon garra superior menor mas presente e ele
+  fundido; ride rosto quebrado pelo cabelo e ele massa
+  reclinada; titjob ele fundido a direita e peca pouco
+  legivel. Sem prova S25, 0.1/0.0.5 abertos.
