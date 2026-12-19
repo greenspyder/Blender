@@ -1593,7 +1593,7 @@ func _load_male() -> void:
 	if _pose_id in ["ride", "amazon"]:
 		# 0.0.5ds tronco/ombro dele menos massa fundida (amazon cabeca
 		# escondida POV: o blob e tronco/ombro); pelve/peca intactas.
-		var torso_thin := 0.44 if _pose_id == "amazon" else 0.49 # 0.0.5ec blob tronco dele menor ride/amazon
+		var torso_thin := 0.38 if _pose_id == "amazon" else 0.43 # 0.0.5ed blob tronco dele menor ride/amazon
 		for torso_bone in ["DEF-spine.001", "DEF-spine.002", "DEF-spine.003", "DEF-spine.004", "DEF-spine.005", "DEF-shoulder.L", "DEF-shoulder.R"]:
 			var tbi2 := _male_skeleton.find_bone(torso_bone)
 			if tbi2 >= 0:
@@ -1976,19 +1976,19 @@ func _add_titjob_chair() -> void:
 		# do primeiro plano e encosto nao vira parede atras dele.
 		[Vector3(0.16, 0.98, 0.57), Vector3(0.34, 0.05, 0.34)], # assento 0.0.5dz mais estreito/recuado
 		[Vector3(0.14, 1.22, 0.77), Vector3(0.40, 0.50, 0.05)], # encosto 0.0.5dq menos parede
-		[Vector3(-0.07, 0.50, 0.41), Vector3(0.05, 1.0, 0.05)], # perna frente L
-		[Vector3(0.35, 0.50, 0.41), Vector3(0.05, 1.0, 0.05)], # perna frente R
-		[Vector3(-0.07, 0.50, 0.77), Vector3(0.05, 1.0, 0.05)], # perna tras L
-		[Vector3(0.35, 0.50, 0.77), Vector3(0.05, 1.0, 0.05)], # perna tras R
+		[Vector3(-0.07, 0.50, 0.41), Vector3(0.035, 1.0, 0.035)], # perna frente L
+		[Vector3(0.35, 0.50, 0.41), Vector3(0.035, 1.0, 0.035)], # perna frente R
+		[Vector3(-0.07, 0.50, 0.77), Vector3(0.035, 1.0, 0.035)], # perna tras L
+		[Vector3(0.35, 0.50, 0.77), Vector3(0.035, 1.0, 0.035)], # perna tras R
 		[Vector3(0.14, 0.43, 0.36), Vector3(0.40, 0.04, 0.12)], # apoio de pes 0.0.5ec menos placa
 		# Plataforma dos joelhos dela: canelas/pes a 0,55-0,61 m no
 		# vazio (medido no palco) — tampo a 0,50 sob joelhos/canelas,
 		# atras do apoio de pes dele, sem tocar nos corpos.
 		[Vector3(0.0, 0.47, -0.20), Vector3(0.42, 0.05, 0.46)], # tampo joelhos 0.0.5ec menos plataforma
-		[Vector3(-0.28, 0.22, -0.45), Vector3(0.05, 0.44, 0.05)], # pe plataforma L
-		[Vector3(0.28, 0.22, -0.45), Vector3(0.05, 0.44, 0.05)], # pe plataforma R
-		[Vector3(-0.28, 0.22, 0.09), Vector3(0.05, 0.44, 0.05)], # pe plataforma L frente
-		[Vector3(0.28, 0.22, 0.09), Vector3(0.05, 0.44, 0.05)], # pe plataforma R frente
+		[Vector3(-0.28, 0.22, -0.45), Vector3(0.035, 0.44, 0.035)], # pe plataforma L
+		[Vector3(0.28, 0.22, -0.45), Vector3(0.035, 0.44, 0.035)], # pe plataforma R
+		[Vector3(-0.28, 0.22, 0.09), Vector3(0.035, 0.44, 0.035)], # pe plataforma L frente
+		[Vector3(0.28, 0.22, 0.09), Vector3(0.035, 0.44, 0.035)], # pe plataforma R frente
 	]
 	for part in parts:
 		var mi := MeshInstance3D.new()
@@ -4559,7 +4559,7 @@ func _update_contact_physics(delta: float) -> void:
 	# 0.0.5dr apoio fisico dele: tronco assenta no suporte e massa da
 	# perna oscila pela velocidade dela; base absoluta, pelve/peca intactas.
 	if _male_skeleton != null and _pose_id in ["titjob", "ride", "amazon"] and not _male_phys_base.is_empty():
-		var male_settle: float = _contact_phys.value("support") * (0.028 + 0.058 * clampf(_phys_body_speed, 0.0, 0.4)) # 0.0.5ec apoio dele assenta mais pela fisica
+		var male_settle: float = _contact_phys.value("support") * (0.034 + 0.064 * clampf(_phys_body_speed, 0.0, 0.4)) # 0.0.5ed apoio dele assenta mais pela fisica
 		var male_sign := -1.0 if _pose_id == "ride" else 1.0
 		for bn3 in ["DEF-spine.001", "DEF-spine.002", "DEF-spine.003"]:
 			var bi3 := _male_skeleton.find_bone(bn3)
