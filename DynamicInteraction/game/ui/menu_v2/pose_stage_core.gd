@@ -116,7 +116,7 @@ const AIM_ROT_FRAC := {"blow": 1.0, "blow_grossa": 1.0, "ride": 0.0, "amazon": 1
 # vetor antigo: cruz 2841->2469, meio do ciclo continua fundido
 # (translacao pura nao fecha pernas/maos entrelacadas).
 const BODY_SEP := {
-	"ride": Vector3.ZERO, "amazon": Vector3(-0.030, -0.050, -0.090),
+	"ride": Vector3.ZERO, "amazon": Vector3(-0.035, -0.052, -0.095), # 0.0.5dq ele menos fundido sem soltar apoio, peca na mira
 	"boner": Vector3(-0.006, -0.015, -0.013),
 	"ass": Vector3(-0.087, -0.015, 0.002),
 	"cum": Vector3(-0.015, 0.005, 0.035),
@@ -1559,11 +1559,11 @@ func _load_male() -> void:
 		for spine_bone in ["DEF-spine.001", "DEF-spine.002", "DEF-spine.003"]:
 			var sbi := _male_skeleton.find_bone(spine_bone)
 			if sbi >= 0:
-				_spin_bone(sbi, Vector3.RIGHT, 1.04) # malha84 reclina mais: tronco dele sai do centro alto
+				_spin_bone(sbi, Vector3.RIGHT, 1.10) # 0.0.5dq tronco dele recua mais da janela titjob
 				# malha77: reclina 0,96x3 + lean -0,64x3 + yaw -0,19x3 (malha76: 0,88/-0,58)
 				# abre a janela central (olho/choker/seio dela aparecem);
 				# yaw +0,16 fechava e -0,22 apontava o ombro — rejeitados.
-				_spin_bone(sbi, Vector3.BACK, -0.70) # malha84 lean mais
+				_spin_bone(sbi, Vector3.BACK, -0.76) # 0.0.5dq lean titjob sai do centro direito
 				_spin_bone(sbi, Vector3.UP, -0.19)
 		# malha77/82/83/84/85: tronco/ombro dele 0,78 (87: pernas assimetricas compensam a janela), coxa 0,68, braco 0,86/0,58 so na titjob (0,40 lia
 		# emaciado; reclina/lean compensam a janela) (escala
@@ -1685,7 +1685,7 @@ func _seat_ride_male(pel: Vector3) -> void:
 	if has_meta("ride_stage_variant"):
 		variant = int(get_meta("ride_stage_variant"))
 	if variant != 0:
-		var recline := 1.7 if variant == 2 else 1.0
+		var recline := 1.7 if variant == 2 else 1.25 # 0.0.5dq tronco ride recua, menos massa reclinada
 		for item in [["DEF-spine.001", -0.121 * recline],
 				["DEF-spine.002", -0.109 * recline],
 				["DEF-spine.003", -0.081 * recline]]:
@@ -1946,7 +1946,7 @@ func _add_titjob_chair() -> void:
 	chair.name = "TitjobChair"
 	add_child(chair)
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.42, 0.36, 0.31)
+	mat.albedo_color = Color(0.30, 0.26, 0.22) # 0.0.5dq cadeira titjob recua, par manda
 	mat.roughness = 0.85
 	# Frente 7: SEM bracos da cadeira — as maos dele nao repousam
 	# neles (nascem a +-233 mm, y 1,35, z 0,08; braco a x +-0,31,
@@ -1959,8 +1959,8 @@ func _add_titjob_chair() -> void:
 		# (+0,14/+0,11, peca fixa na mira) e encosto mais baixo
 		# (topo 1,59->1,47) — assento segue sob a pelve, mesa sai
 		# do primeiro plano e encosto nao vira parede atras dele.
-		[Vector3(0.14, 0.98, 0.55), Vector3(0.42, 0.05, 0.36)], # assento
-		[Vector3(0.14, 1.22, 0.77), Vector3(0.46, 0.50, 0.05)], # encosto
+		[Vector3(0.14, 0.98, 0.55), Vector3(0.38, 0.05, 0.36)], # assento 0.0.5dq mais estreito
+		[Vector3(0.14, 1.22, 0.77), Vector3(0.40, 0.50, 0.05)], # encosto 0.0.5dq menos parede
 		[Vector3(-0.07, 0.50, 0.41), Vector3(0.05, 1.0, 0.05)], # perna frente L
 		[Vector3(0.35, 0.50, 0.41), Vector3(0.05, 1.0, 0.05)], # perna frente R
 		[Vector3(-0.07, 0.50, 0.77), Vector3(0.05, 1.0, 0.05)], # perna tras L
@@ -1998,7 +1998,7 @@ func _add_ride_desk() -> void:
 	wood.albedo_color = Color(0.16, 0.20, 0.30)
 	wood.roughness = 0.85
 	var top_mat := StandardMaterial3D.new()
-	top_mat.albedo_color = Color(0.85, 0.72, 0.52)
+	top_mat.albedo_color = Color(0.62, 0.50, 0.36) # 0.0.5dq tampo ride menos placa amarela
 	top_mat.roughness = 0.8
 	var screen := StandardMaterial3D.new()
 	screen.albedo_color = Color(0.75, 0.88, 0.95)
@@ -3667,7 +3667,7 @@ func _apply_player_controls() -> void:
 				_skeleton.set_bone_pose_rotation(arm_idx, afr["rot"] * Quaternion(Vector3.RIGHT, (-0.44 if sfx == ".L" else -0.78) - 0.025 * _phys_value("support", 0.0) - 0.015 * _phys_value("arm_jiggle", 0.0)))
 			elif _pose_id == "titjob":
 				# 0.0.5dm/dn bracos dela descem do rosto pros seios/peca assimetricos (L-0.30/R-0.48, maos em concha sob os seios, areolas visiveis), settle support
-				_skeleton.set_bone_pose_rotation(arm_idx, afr["rot"] * Quaternion(Vector3.RIGHT, (-0.30 if sfx == ".L" else -0.48) - 0.020 * _phys_value("support", 0.0)))
+				_skeleton.set_bone_pose_rotation(arm_idx, afr["rot"] * Quaternion(Vector3.RIGHT, (-0.30 if sfx == ".L" else -0.48) - 0.030 * _phys_value("support", 0.0))) # 0.0.5dq settle fisico apoio titjob
 			var ajig := 1.0 + 0.015 * _phys_value("arm_jiggle", 0.0) # 0.0.5bl massa do braco fisica, volume conserva
 			_skeleton.set_bone_pose_scale(arm_idx, (afr["scale"] as Vector3) * Vector3(ajig, 1.0, 1.0 / ajig))
 		var thigh_idx := _skeleton.find_bone("DEF-thigh" + sfx)
@@ -3681,7 +3681,7 @@ func _apply_player_controls() -> void:
 			if _pose_id == "amazon":
 				_skeleton.set_bone_pose_rotation(fore_idx, ffr["rot"] * Quaternion(Vector3.RIGHT, (-0.22 if sfx == ".L" else -0.46) - 0.012 * _phys_value("support", 0.0)))
 			elif _pose_id == "titjob":
-				_skeleton.set_bone_pose_rotation(fore_idx, ffr["rot"] * Quaternion(Vector3.RIGHT, -0.14 if sfx == ".L" else -0.26))
+				_skeleton.set_bone_pose_rotation(fore_idx, ffr["rot"] * Quaternion(Vector3.RIGHT, (-0.16 if sfx == ".L" else -0.29) - 0.012 * _phys_value("support", 0.0))) # 0.0.5dq antebraco titjob assenta nos seios
 			var fjig := 1.0 + 0.012 * _phys_value("forearm_jiggle", 0.0) # 0.0.5bn massa do antebraco fisica, volume conserva
 			_skeleton.set_bone_pose_scale(fore_idx, (ffr["scale"] as Vector3) * Vector3(fjig, 1.0, 1.0 / fjig))
 		var sh_idx := _skeleton.find_bone("DEF-shoulder" + sfx)
@@ -3702,7 +3702,7 @@ func _apply_player_controls() -> void:
 			if _pose_id == "ride":
 				# 0.0.5dp cabeca dela vira p/ camera: rosto limpa das
 				# barras de cabelo, rabo de cavalo legivel atras.
-				_skeleton.set_bone_pose_rotation(neck_idx, nfr["rot"] * Quaternion(Vector3.UP, 0.38))
+				_skeleton.set_bone_pose_rotation(neck_idx, nfr["rot"] * Quaternion(Vector3.UP, 0.52) * Quaternion(Vector3.RIGHT, -0.06)) # 0.0.5dq rosto ride mais 3/4, olho fora das barras
 		var hip_idx := _skeleton.find_bone("DEF-spine")
 		if hip_idx >= 0:
 			var hfr := _frame_bone("DEF-spine", offsets)
@@ -3720,7 +3720,7 @@ func _apply_player_controls() -> void:
 			_skeleton.set_bone_pose_scale(hand_idx, (hfr2["scale"] as Vector3) * Vector3(hjig2, 1.0, 1.0 / hjig2))
 			if _pose_id == "amazon":
 				# 0.0.5dp pulso amazon: mao achata na coxa, menos garra.
-				_skeleton.set_bone_pose_rotation(hand_idx, hfr2["rot"] * Quaternion(Vector3.RIGHT, -0.50))
+				_skeleton.set_bone_pose_rotation(hand_idx, hfr2["rot"] * Quaternion(Vector3.RIGHT, (-0.68 if sfx == ".L" else -0.36) - 0.020 * _phys_value("support", 0.0))) # 0.0.5dq pulso amazon assimetrico + settle fisico apoio
 		var foot_idx := _skeleton.find_bone("DEF-foot" + sfx)
 		if foot_idx >= 0:
 			var ffr2 := _frame_bone("DEF-foot" + sfx, offsets)
@@ -4683,7 +4683,7 @@ func _apply_appearance_fixes() -> void:
 				var cup := 0.65 if _pose_id == "amazon" else 0.30 # 0.0.5dl pulso titjob mais plano, menos garra
 				_skeleton.set_bone_pose_rotation(widx, wcur * Quaternion(Vector3(1, 0, 0), cup))
 				var wscale: Vector3 = _skeleton.get_bone_pose_scale(widx)
-				_skeleton.set_bone_pose_scale(widx, wscale * (0.80 if _pose_id == "amazon" else 0.88)) # 0.0.5dl mao titjob legivel sem fragmento
+				_skeleton.set_bone_pose_scale(widx, wscale * ((0.76 if side == "L" else 0.82) if _pose_id == "amazon" else 0.88)) # 0.0.5dq mao amazon proxima menor, menos fragmento
 
 
 ## Guarda-roupa V30 (D-N7): o vestido branco comprido sai — no V30 nao ha
