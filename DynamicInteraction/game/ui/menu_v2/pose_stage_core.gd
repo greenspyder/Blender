@@ -1576,8 +1576,14 @@ func _load_male() -> void:
 			if tbi >= 0:
 				var ts := _male_skeleton.get_bone_pose_scale(tbi)
 				# 0.0.5cw tronco/perna dele mais cheios sem dominar a janela
-				var thin := 1.00 if thin_bone.contains("spine") or thin_bone.contains("shoulder") else 1.00 # 0.0.5cy tronco/perna dele cheios, janela pela reclina
+				var thin := 1.00 if thin_bone.contains("spine") or thin_bone.contains("shoulder") else 1.18 # 0.0.5da perna dele menos palito titjob
 				_male_skeleton.set_bone_pose_scale(tbi, Vector3(ts.x * thin, ts.y, ts.z * thin))
+	if _pose_id in ["ride", "amazon"]:
+		for leg_bone in ["DEF-thigh.L", "DEF-thigh.R", "DEF-shin.L", "DEF-shin.R"]:
+			var lbi := _male_skeleton.find_bone(leg_bone)
+			if lbi >= 0:
+				var ls := _male_skeleton.get_bone_pose_scale(lbi)
+				_male_skeleton.set_bone_pose_scale(lbi, Vector3(ls.x * 1.15, ls.y, ls.z * 1.15)) # 0.0.5da perna dele menos palito ride/amazon
 	_seat_male_limbs()
 	_hide_male_clothes()
 	_override_male_albedo()
