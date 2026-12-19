@@ -1593,7 +1593,7 @@ func _load_male() -> void:
 	if _pose_id in ["ride", "amazon"]:
 		# 0.0.5ds tronco/ombro dele menos massa fundida (amazon cabeca
 		# escondida POV: o blob e tronco/ombro); pelve/peca intactas.
-		var torso_thin := 0.54 if _pose_id == "amazon" else 0.58 # 0.0.5ea blob tronco dele menor ride/amazon
+		var torso_thin := 0.48 if _pose_id == "amazon" else 0.52 # 0.0.5eb blob tronco dele menor ride/amazon
 		for torso_bone in ["DEF-spine.001", "DEF-spine.002", "DEF-spine.003", "DEF-spine.004", "DEF-spine.005", "DEF-shoulder.L", "DEF-shoulder.R"]:
 			var tbi2 := _male_skeleton.find_bone(torso_bone)
 			if tbi2 >= 0:
@@ -3646,12 +3646,12 @@ func _apply_player_controls() -> void:
 			var afr := _frame_bone("DEF-upper_arm" + sfx, offsets)
 			if _pose_id == "amazon":
 				# 0.0.5dl/do apoio amazon assimetrico (R-0.78) + settle fisico support/arm_jiggle; garra distante longe do rosto, mao proxima nao afunda
-				_skeleton.set_bone_pose_rotation(arm_idx, afr["rot"] * Quaternion(Vector3.RIGHT, (-0.44 if sfx == ".L" else -0.78) - 0.040 * _phys_value("support", 0.0) - 0.020 * _phys_value("arm_jiggle", 0.0)))
+				_skeleton.set_bone_pose_rotation(arm_idx, afr["rot"] * Quaternion(Vector3.RIGHT, (-0.44 if sfx == ".L" else -0.78) - 0.055 * _phys_value("support", 0.0) - 0.028 * _phys_value("arm_jiggle", 0.0)))
 			elif _pose_id == "titjob":
 				# 0.0.5dm/dn bracos dela descem do rosto pros seios/peca assimetricos (L-0.30/R-0.48, maos em concha sob os seios, areolas visiveis), settle support
-				_skeleton.set_bone_pose_rotation(arm_idx, afr["rot"] * Quaternion(Vector3.RIGHT, (-0.30 if sfx == ".L" else -0.48) - 0.065 * _phys_value("support", 0.0))) # 0.0.5dq settle fisico apoio titjob
+				_skeleton.set_bone_pose_rotation(arm_idx, afr["rot"] * Quaternion(Vector3.RIGHT, (-0.30 if sfx == ".L" else -0.48) - 0.080 * _phys_value("support", 0.0))) # 0.0.5dq settle fisico apoio titjob
 			elif _pose_id == "ride":
-				_skeleton.set_bone_pose_rotation(arm_idx, afr["rot"] * Quaternion(Vector3.RIGHT, -0.22 - 0.040 * _phys_value("support", 0.0)) * Quaternion(Vector3.BACK, (0.18 if sfx == ".L" else -0.18))) # 0.0.5dx bracos ride descem/abrem pro apoio
+				_skeleton.set_bone_pose_rotation(arm_idx, afr["rot"] * Quaternion(Vector3.RIGHT, -0.22 - 0.055 * _phys_value("support", 0.0)) * Quaternion(Vector3.BACK, (0.18 if sfx == ".L" else -0.18))) # 0.0.5dx bracos ride descem/abrem pro apoio
 			var ajig := 1.0 + 0.015 * _phys_value("arm_jiggle", 0.0) # 0.0.5bl massa do braco fisica, volume conserva
 			_skeleton.set_bone_pose_scale(arm_idx, (afr["scale"] as Vector3) * Vector3(ajig, 1.0, 1.0 / ajig))
 		var thigh_idx := _skeleton.find_bone("DEF-thigh" + sfx)
@@ -3663,11 +3663,11 @@ func _apply_player_controls() -> void:
 		if fore_idx >= 0:
 			var ffr := _frame_bone("DEF-forearm" + sfx, offsets)
 			if _pose_id == "amazon":
-				_skeleton.set_bone_pose_rotation(fore_idx, ffr["rot"] * Quaternion(Vector3.RIGHT, (-0.22 if sfx == ".L" else -0.46) - 0.022 * _phys_value("support", 0.0)))
+				_skeleton.set_bone_pose_rotation(fore_idx, ffr["rot"] * Quaternion(Vector3.RIGHT, (-0.22 if sfx == ".L" else -0.46) - 0.032 * _phys_value("support", 0.0)))
 			elif _pose_id == "titjob":
-				_skeleton.set_bone_pose_rotation(fore_idx, ffr["rot"] * Quaternion(Vector3.RIGHT, (-0.16 if sfx == ".L" else -0.29) - 0.025 * _phys_value("support", 0.0))) # 0.0.5dq antebraco titjob assenta nos seios
+				_skeleton.set_bone_pose_rotation(fore_idx, ffr["rot"] * Quaternion(Vector3.RIGHT, (-0.16 if sfx == ".L" else -0.29) - 0.035 * _phys_value("support", 0.0))) # 0.0.5dq antebraco titjob assenta nos seios
 			elif _pose_id == "ride":
-				_skeleton.set_bone_pose_rotation(fore_idx, ffr["rot"] * Quaternion(Vector3.RIGHT, -0.14 - 0.022 * _phys_value("support", 0.0)) * Quaternion(Vector3.BACK, (0.12 if sfx == ".L" else -0.12))) # 0.0.5dx antebraco ride pro apoio
+				_skeleton.set_bone_pose_rotation(fore_idx, ffr["rot"] * Quaternion(Vector3.RIGHT, -0.14 - 0.032 * _phys_value("support", 0.0)) * Quaternion(Vector3.BACK, (0.12 if sfx == ".L" else -0.12))) # 0.0.5dx antebraco ride pro apoio
 			var fjig := 1.0 + 0.012 * _phys_value("forearm_jiggle", 0.0) # 0.0.5bn massa do antebraco fisica, volume conserva
 			_skeleton.set_bone_pose_scale(fore_idx, (ffr["scale"] as Vector3) * Vector3(fjig, 1.0, 1.0 / fjig))
 		var sh_idx := _skeleton.find_bone("DEF-shoulder" + sfx)
@@ -3710,10 +3710,10 @@ func _apply_player_controls() -> void:
 			_skeleton.set_bone_pose_scale(hand_idx, (hfr2["scale"] as Vector3) * Vector3(hjig2, 1.0, 1.0 / hjig2))
 			if _pose_id == "titjob":
 				# 0.0.5dt pulso titjob em concha sob os seios, dedos menos fragmentados
-				_skeleton.set_bone_pose_rotation(hand_idx, hfr2["rot"] * Quaternion(Vector3.RIGHT, -0.15 - 0.045 * _phys_value("support", 0.0)) * Quaternion(Vector3.BACK, (0.22 if sfx == ".L" else -0.22) + 0.03 * _phys_value("support", 0.0))) # 0.0.5dv palma titjob assenta sob o seio
+				_skeleton.set_bone_pose_rotation(hand_idx, hfr2["rot"] * Quaternion(Vector3.RIGHT, -0.15 - 0.058 * _phys_value("support", 0.0)) * Quaternion(Vector3.BACK, (0.22 if sfx == ".L" else -0.22) + 0.03 * _phys_value("support", 0.0))) # 0.0.5dv palma titjob assenta sob o seio
 			elif _pose_id == "amazon":
 				# 0.0.5dp pulso amazon: mao achata na coxa, menos garra.
-				_skeleton.set_bone_pose_rotation(hand_idx, hfr2["rot"] * Quaternion(Vector3.RIGHT, (-0.80 if sfx == ".L" else -0.50) - 0.045 * _phys_value("support", 0.0)) * Quaternion(Vector3.BACK, (0.30 if sfx == ".L" else -0.18) + 0.03 * _phys_value("support", 0.0))) # 0.0.5dv palma amazon assenta no apoio
+				_skeleton.set_bone_pose_rotation(hand_idx, hfr2["rot"] * Quaternion(Vector3.RIGHT, (-0.80 if sfx == ".L" else -0.50) - 0.058 * _phys_value("support", 0.0)) * Quaternion(Vector3.BACK, (0.30 if sfx == ".L" else -0.18) + 0.03 * _phys_value("support", 0.0))) # 0.0.5dv palma amazon assenta no apoio
 		var foot_idx := _skeleton.find_bone("DEF-foot" + sfx)
 		if foot_idx >= 0:
 			var ffr2 := _frame_bone("DEF-foot" + sfx, offsets)
@@ -4697,7 +4697,7 @@ func _apply_appearance_fixes() -> void:
 				var cup := 0.65 if _pose_id == "amazon" else 0.30 # 0.0.5dl pulso titjob mais plano, menos garra
 				_skeleton.set_bone_pose_rotation(widx, wcur * Quaternion(Vector3(1, 0, 0), cup))
 				var wscale: Vector3 = _skeleton.get_bone_pose_scale(widx)
-				_skeleton.set_bone_pose_scale(widx, wscale * ((0.76 if side == "L" else 0.82) if _pose_id == "amazon" else 0.88)) # 0.0.5dq mao amazon proxima menor, menos fragmento
+				_skeleton.set_bone_pose_scale(widx, wscale * ((0.70 if side == "L" else 0.76) if _pose_id == "amazon" else 0.82)) # 0.0.5eb mao dela menor, menos fragmento
 
 
 ## Guarda-roupa V30 (D-N7): o vestido branco comprido sai — no V30 nao ha
