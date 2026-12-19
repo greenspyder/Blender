@@ -3456,3 +3456,20 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   e ele fundido/blob no primeiro plano; rosto ainda oval
   palido no zoom. Diferenca ref x jogo ainda reconhecivel.
   Sem prova S25, 0.1/0.0.5 abertos.
+
+## Verificacao local da rodada DeepSeek 6ccaecb1/e642e3f1 (ponta 8d5b61c8)
+
+- Folha Godot real base 9a19b61e x ponta 8d5b61c8, mesmas fases/camera, sem UI,
+  sem roupa: `~/workspace/scratch/deepseek-verify-8d5b61c8-2026-12-19/`.
+- Medidas identicas base/ponta: blow funda 150,9 mm no_limite, lateral 0,0,
+  dobra 10,4 graus; rasa/retirada 45,0-45,9 mm. Testes minimos PASS
+  (contact_physics, blow_grossa_xray, internal_anatomy, male_body_toggle,
+  pose_registry_contract; FAILURES 0 onde imprime contador).
+- Leitura visual: regressao. Blow raso perdeu lingua horizontal legivel
+  (virou flap fino vertical) e massa labial na funda afinou com fio vermelho
+  do nariz mais visivel; opening virou fenda estreita com ponto-alvo acima,
+  pior que a entrada oval legivel da base. Maos palidas/garra e mancha da
+  coxa sem ganho.
+- Decisao: reverter o codigo de 6ccaecb1 mantendo este registro; frente local
+  0.0.5el preservada. Kimi segue dono da finalizacao blow/opening sobre a
+  base revertida. Sem prova no S25; 0.1/0.0.5 abertos.
