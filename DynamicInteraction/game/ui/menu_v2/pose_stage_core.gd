@@ -120,7 +120,7 @@ const BODY_SEP := {
 	"boner": Vector3(-0.006, -0.015, -0.013),
 	"ass": Vector3(-0.087, -0.015, 0.002),
 	"cum": Vector3(-0.015, 0.005, 0.035),
-	"titjob": Vector3(0.20, 0.0, 0.16), "blow": Vector3.ZERO, "blow_grossa": Vector3.ZERO,
+	"titjob": Vector3(0.23, 0.0, 0.19), "blow": Vector3.ZERO, "blow_grossa": Vector3.ZERO,
 }
 ## Fracao do afastamento que a PECA acompanha (Lucas 2026-12-16,
 ## ride/amazon): afastar par inteiro pagava em engajamento (amazon
@@ -4610,6 +4610,16 @@ func _apply_appearance_fixes() -> void:
 				if tidx >= 0:
 					var tcur: Quaternion = _skeleton.get_bone_pose_rotation(tidx)
 					_skeleton.set_bone_pose_rotation(tidx, tcur * Quaternion(Vector3(1, 0, 0), 0.8)) # 0.0.5df polegar menos espalmado
+	if _pose_id == "amazon":
+		# 0.0.5dg aducao agrupa os dedos sem aumentar o curl/gaiola.
+		var adduct := {"f_index": 0.20, "f_middle": 0.07, "f_ring": -0.07, "f_pinky": -0.20}
+		for finger in adduct.keys():
+			for side in ["L", "R"]:
+				var fidx := _skeleton.find_bone("DEF-%s.01.%s" % [finger, side])
+				if fidx >= 0:
+					var fcur: Quaternion = _skeleton.get_bone_pose_rotation(fidx)
+					var side_sign := 1.0 if side == "L" else -1.0
+					_skeleton.set_bone_pose_rotation(fidx, fcur * Quaternion(Vector3.BACK, float(adduct[finger]) * side_sign))
 	# 0.0.5dc pulso em concha: mao dela menos garra espalmada
 	if _pose_id in ["amazon", "titjob"]:
 		for side in ["L", "R"]:

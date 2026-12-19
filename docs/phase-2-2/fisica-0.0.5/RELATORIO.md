@@ -2609,3 +2609,28 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
 - Blow/opening nao duplicados (DeepSeek/MCP dono). Variantes no Godot real: A pulso em concha amazon 0,55->0,85/titjob 0,30->0,45 e polegar amazon 1,1->0,8 — quase igual sozinha, rota do pulso saturada; B camera titjob eye (-1,85,1,74,1,22)->(-1,55,1,68,1,45) e ride eye (1,38,0,96,-0,68)->(1,45,0,98,-0,42) — titjob peitos/areola e haste mais legiveis, ride perfil mais limpo; C final titjob eye (-1,35,1,66,1,55) — duas areolas, haste central entre os seios e rosto 3/4 legiveis, sem cadeira dominar.
 - Medidas: ride 92,5/9,4 t25 115,0/7,4 no limite; amazon 68,6/99,4 t25 67,7/62,3; base diff 55 px. PASS contact_physics, blow_grossa_xray, internal_anatomy, male_body_toggle, pose_registry_contract (FAILURES 0). Folha/zoom em scratch fisica005df-2026-12-18.
 - Residual: amazon garra menor presente e ele fundido; ride rosto quebrado pelo cabelo e ele massa reclinada; titjob ele fundido a direita. Sem prova S25, 0.1/0.0.5 abertos.
+
+## 0.0.5dg — titjob janela do par, amazon dedos agrupados
+- Blow/opening nao duplicados (DeepSeek/MCP dono). Variantes
+  lidas no Godot real: A BODY_SEP titjob (0,20,0,0,16)->
+  (0,23,0,0,19), peca fica na mira — corpo dele recua p/
+  direita/fundo, haste/janela entre os seios mais legiveis
+  sem desconexao visivel; B camera amazon perfil
+  (2,10,1,02,0,55) garra mais visivel/perna dele dominando,
+  rejeitada; C camera ride alta/lateral (1,58,1,08,-0,55)
+  par menor/massa dele dominante, rejeitada; D aducao dos
+  dedos amazon sinal inicial espalhou/cruzou no zoom,
+  rejeitada; E final A + aducao inversa
+  (index/middle/ring/pinky +0,20/+0,07/-0,07/-0,20, lado
+  espelhado) — dedos da mao inferior agrupados sem aumentar
+  curl/gaiola. Folha/zoom em scratch fisica005dg-2026-12-18.
+- Medidas: ride 92,4-92,5/9,4 t25 115,0/7,4 no limite;
+  amazon 68,6/99,4 t25 67,7/62,3; base diff 31 px. Diff
+  final x base >10: titjob 96.371, amazon 7.779/10.387,
+  ride 77/4.509 px (fase). PASS contact_physics,
+  blow_grossa_xray, internal_anatomy, male_body_toggle,
+  pose_registry_contract (FAILURES 0).
+- Residual: amazon garra superior menor mas presente e ele
+  fundido; ride rosto quebrado pelo cabelo e ele massa
+  reclinada; titjob ele fundido a direita. Sem prova S25,
+  0.1/0.0.5 abertos.
