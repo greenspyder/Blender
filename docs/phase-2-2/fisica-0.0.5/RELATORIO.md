@@ -2780,3 +2780,26 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   ainda escondido pelo cabelo e ele massa reclinada; titjob mao
   direita fragmentada e ele fundido a direita. Sem prova S25,
   0.1/0.0.5 abertos.
+
+## 0.0.5dn — titjob bracos assimetricos em concha, ride pan cabeca
+- Blow/opening nao duplicados (DeepSeek/MCP dono, aguardando
+  palavra da ponta). Variantes lidas no Godot real: A titjob
+  assimetria L-0.48/R-0.30 — mao distante solta do seio pendurada,
+  rejeitada (cuidado com o feio); B inversa L-0.30/R-0.48 +
+  antebraco L-0.14/R-0.26 — maos em concha sob os seios, duas
+  areolas visiveis, glande/haste legiveis; C camera ride longe
+  (1.60,1.02,0.10) par menor e cabeca ainda cortada, rejeitada;
+  D pan eye (1.52,1.00,0.02) look (-0.10,0.64,0.04) — perfil do
+  rosto/orelha mais no quadro; E antebraco amazon R-0.48 quase
+  igual, revertida. Final B+D. Folha/zooms em scratch
+  fisica005dn-2026-12-18 (folha_005dn, zoom_005dn,
+  zoom_titjob_AB, zoom_ride_CD, zoom_amazon_E).
+- Medidas: ride 92,6/9,0-9,1, t25 114,9/7,0 no limite; amazon
+  68,1-68,2/99,4, t25 67,5-67,6/62,3; base diff 5 px. PASS
+  contact_physics, blow_grossa_xray, internal_anatomy,
+  male_body_toggle, pose_registry_contract (FAILURES 0).
+- Residual honesto: amazon garra distante perto do rosto e ele
+  fundido; ride rosto ainda quebrado pelo cabelo/cortado a
+  esquerda e ele massa reclinada; titjob mao distante fragmentada
+  na borda e ele fundido a direita. Sem prova S25, 0.1/0.0.5
+  abertos.
