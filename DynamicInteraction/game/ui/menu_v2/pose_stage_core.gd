@@ -1545,7 +1545,7 @@ func _load_male() -> void:
 	for arm_bone in ["DEF-upper_arm.L", "DEF-upper_arm.R", "DEF-forearm.L", "DEF-forearm.R", "DEF-hand.L", "DEF-hand.R"]:
 		# 0.0.5ci ride: braco dele nao vira massa
 		# 0.0.5cw ele menos emaciado: antebraco entra na escala (era palito)
-		var thick := (1.12 if _pose_id == "titjob" else (1.00 if _pose_id == "ride" else (1.15 if arm_bone.contains("forearm") else 1.26))) if arm_bone.contains("upper_arm") or arm_bone.contains("forearm") else (0.85 if _pose_id == "ride" else (0.85 if _pose_id == "titjob" else 0.88)) # 0.0.5cy ele menos emaciado/fundido
+		var thick := (1.12 if _pose_id == "titjob" else (1.08 if _pose_id == "ride" else (1.15 if arm_bone.contains("forearm") else 1.26))) if arm_bone.contains("upper_arm") or arm_bone.contains("forearm") else (0.92 if _pose_id == "ride" else (0.85 if _pose_id == "titjob" else 0.88)) # 0.0.5dl ride braco/mao dele menos palito sem virar massa
 		var arm_idx := _male_skeleton.find_bone(arm_bone)
 		if arm_idx >= 0:
 			var cur_scale := _male_skeleton.get_bone_pose_scale(arm_idx)
@@ -3663,8 +3663,8 @@ func _apply_player_controls() -> void:
 		if arm_idx >= 0:
 			var afr := _frame_bone("DEF-upper_arm" + sfx, offsets)
 			if _pose_id == "amazon":
-				# 0.0.5dk bracos descem mais p/ apoio ao lado do corpo (fonte amazon), maos longe do rosto/garra
-				_skeleton.set_bone_pose_rotation(arm_idx, afr["rot"] * Quaternion(Vector3.RIGHT, -0.52))
+				# 0.0.5dl apoio amazon assimetrico + settle fisico support/arm_jiggle; garra distante desce, mao proxima nao afunda
+				_skeleton.set_bone_pose_rotation(arm_idx, afr["rot"] * Quaternion(Vector3.RIGHT, (-0.44 if sfx == ".L" else -0.62) - 0.025 * _phys_value("support", 0.0) - 0.015 * _phys_value("arm_jiggle", 0.0)))
 			var ajig := 1.0 + 0.015 * _phys_value("arm_jiggle", 0.0) # 0.0.5bl massa do braco fisica, volume conserva
 			_skeleton.set_bone_pose_scale(arm_idx, (afr["scale"] as Vector3) * Vector3(ajig, 1.0, 1.0 / ajig))
 		var thigh_idx := _skeleton.find_bone("DEF-thigh" + sfx)
@@ -3676,7 +3676,7 @@ func _apply_player_controls() -> void:
 		if fore_idx >= 0:
 			var ffr := _frame_bone("DEF-forearm" + sfx, offsets)
 			if _pose_id == "amazon":
-				_skeleton.set_bone_pose_rotation(fore_idx, ffr["rot"] * Quaternion(Vector3.RIGHT, -0.28))
+				_skeleton.set_bone_pose_rotation(fore_idx, ffr["rot"] * Quaternion(Vector3.RIGHT, (-0.22 if sfx == ".L" else -0.34) - 0.012 * _phys_value("support", 0.0)))
 			var fjig := 1.0 + 0.012 * _phys_value("forearm_jiggle", 0.0) # 0.0.5bn massa do antebraco fisica, volume conserva
 			_skeleton.set_bone_pose_scale(fore_idx, (ffr["scale"] as Vector3) * Vector3(fjig, 1.0, 1.0 / fjig))
 		var sh_idx := _skeleton.find_bone("DEF-shoulder" + sfx)
@@ -4640,7 +4640,7 @@ func _apply_appearance_fixes() -> void:
 	# malha88: amazon curl saturou (3,25 lia gaiola de dedos); volta p/ 2,35/2,50/2,20, mao 3D menos fragmentada sem copiar desenho 2D
 	# nesta pose (indicador da pose base segue residual).
 	# 0.0.5cx amazon/titjob: mao dela menos garra/apontando
-	_curl_fingers(_skeleton, {"01": 2.05, "02": 2.45, "03": 2.25} if _pose_id == "amazon" else ({"01": 1.15, "02": 1.35, "03": 1.15} if _pose_id == "titjob" else FINGER_CURL)) # 0.0.5cy mao dela em concha, sem gaiola/garra
+	_curl_fingers(_skeleton, {"01": 2.05, "02": 2.45, "03": 2.25} if _pose_id == "amazon" else ({"01": 0.85, "02": 1.00, "03": 0.85} if _pose_id == "titjob" else FINGER_CURL)) # 0.0.5dl titjob mao dela relaxada/agrupada, sem gaiola/garra
 	if _pose_id == "amazon":
 		for seg in ["01", "02", "03"]:
 			for side in ["L", "R"]:
@@ -4650,8 +4650,8 @@ func _apply_appearance_fixes() -> void:
 					_skeleton.set_bone_pose_rotation(tidx, tcur * Quaternion(Vector3(1, 0, 0), 0.8)) # 0.0.5df polegar menos espalmado
 	if _pose_id in ["amazon", "titjob"]:
 		# 0.0.5dg aducao agrupa os dedos sem aumentar o curl/gaiola.
-		# 0.0.5di titjob entra a meia dose; amazon ganha a ponta do dedo.
-		var adduct_scale := 1.0 if _pose_id == "amazon" else 0.55
+		# 0.0.5dl titjob aducao menor; amazon ganha a ponta do dedo.
+		var adduct_scale := 1.0 if _pose_id == "amazon" else 0.40
 		var adduct := {"f_index": 0.32, "f_middle": 0.10, "f_ring": -0.10, "f_pinky": -0.32}
 		for finger in adduct.keys():
 			for side in ["L", "R"]:
@@ -4668,10 +4668,10 @@ func _apply_appearance_fixes() -> void:
 			var widx := _skeleton.find_bone("DEF-hand." + side)
 			if widx >= 0:
 				var wcur: Quaternion = _skeleton.get_bone_pose_rotation(widx)
-				var cup := 0.65 if _pose_id == "amazon" else 0.45 # 0.0.5dk pulso de apoio mais plano, menos garra
+				var cup := 0.65 if _pose_id == "amazon" else 0.30 # 0.0.5dl pulso titjob mais plano, menos garra
 				_skeleton.set_bone_pose_rotation(widx, wcur * Quaternion(Vector3(1, 0, 0), cup))
 				var wscale: Vector3 = _skeleton.get_bone_pose_scale(widx)
-				_skeleton.set_bone_pose_scale(widx, wscale * (0.80 if _pose_id == "amazon" else 0.84)) # 0.0.5dk mao de apoio menor, menos fragmento
+				_skeleton.set_bone_pose_scale(widx, wscale * (0.80 if _pose_id == "amazon" else 0.88)) # 0.0.5dl mao titjob legivel sem fragmento
 
 
 ## Guarda-roupa V30 (D-N7): o vestido branco comprido sai — no V30 nao ha

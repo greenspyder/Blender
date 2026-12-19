@@ -2737,3 +2737,27 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   baixa e ele fundido; ride rosto quebrado pelo cabelo e
   ele massa reclinada; titjob ele fundido a direita e
   peca pouco legivel. Sem prova S25, 0.1/0.0.5 abertos.
+
+
+## 0.0.5dl — apoio amazon fisico, mao titjob relaxada, braco ride
+- Blow/opening nao duplicados (DeepSeek/MCP dono; rebase sobre
+  91a7aca4 sem conflito). Variantes lidas no Godot real: A apoio
+  amazon assimetrico L forte afundou a mao proxima na coxa,
+  rejeitada; B assimetria inversa (L -0,44/-0,22, R -0,62/-0,34)
+  baixou a garra distante sem afundar a proxima; C titjob curl
+  forte 1,45/1,70/1,45 fragmentou/apontou, rejeitada; D titjob
+  relaxada 0,85/1,00/0,85, aducao 0,40, pulso 0,30, mao 0,88 —
+  dedos agrupados e leitura mais limpa; E ride braco dele 1,08 e
+  mao 0,92, menos palito sem virar massa; F final B+D+E + settle
+  fisico do apoio amazon por support/arm_jiggle. Folha/zoom em
+  scratch fisica005dl-2026-12-18 (folha_005dl, zoom_005dl).
+- Medidas: ride 92,6/9,0-9,1, t25 114,9/7,0 no limite; amazon
+  68,1-68,2/99,4, t25 67,5-67,6/62,3; base diff 23 px. Diff final x base
+  >10: titjob 2.324, ride 18.753/14.891, amazon
+  18.353/19.566 px. PASS contact_physics, blow_grossa_xray,
+  internal_anatomy, male_body_toggle, pose_registry_contract
+  (FAILURES 0).
+- Residual honesto: amazon mao proxima ainda fragmentada/garra
+  baixa e ele fundido; ride rosto quebrado pelo cabelo e ele
+  massa reclinada; titjob ele fundido a direita e peca pouco
+  legivel. Sem prova S25, 0.1/0.0.5 abertos.
