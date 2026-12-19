@@ -2411,3 +2411,21 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   pouco legivel seguem; ride ele massa reclinada, rosto dela
   quebrado pelo cabelo; amazon garra/apontando e ele fundido
   seguem. Diferenca ref x jogo ainda reconhecivel.
+
+## 0.0.5cs — verificacao DeepSeek (a4a0840a): REJEITADO visual, revertido
+- DeepSeek empilhou sem conflito sobre fc7eb7e4 (6ae94c0d,
+  68166b25, a4a0840a). Verificado no Godot real local, mesma
+  camera/fases da base: medidas preservadas (funda 149,9 /
+  rasa 67,2 mm, lateral 0,0/0,0, dobra 10,4/4,6) e testes
+  minimos PASS, mas a folha regrediu feio: aba rosa gigante
+  na frente do rosto/olho no blow funda+rasa, olho borrado,
+  e na opening as maos dela sumiram com a entrada virando
+  fendinha sem abertura pelas bandas. Metrica sem ganho
+  visual nao conta; cuidado com o feio.
+- Revertidos os 3 commits visuais; mantido so
+  docs/phase-2-2/MCP_SETUP.md (MCPs blender/godot-ai
+  instalados/testados standalone, sem carregar na sessao CLI).
+  Folhas de verificacao em scratch verifica-deepseek-2026-12-18
+  (folha_blow_deepseek, folha_opening_deepseek, zoom).
+- Custo/yield: rodada externa nao rendeu ganho visual sobre
+  a base local; proxima externa so com alvo cirurgico menor.
