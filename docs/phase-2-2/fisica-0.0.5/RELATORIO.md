@@ -2659,3 +2659,81 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   fundido; ride rosto quebrado pelo cabelo e ele massa
   reclinada; titjob ele fundido a direita e peca pouco
   legivel. Sem prova S25, 0.1/0.0.5 abertos.
+
+## 0.0.5di — maos agrupadas, janela titjob, ride lateral, jiggle
+- Blow/opening nao duplicados (DeepSeek/MCP dono). Variantes
+  lidas no Godot real: A aducao dos dedos entra na titjob a
+  meia dose e amazon ganha o terceiro segmento — quase igual
+  sozinha; B mao dela x0,84 em amazon/titjob — garra/fragmento
+  um pouco menores no zoom; C BODY_SEP titjob
+  (0,26,0,0,22)->(0,29,0,0,25), peca na mira, e camera ride
+  eye (1,45,0,98,-0,42)->(1,52,0,98,-0,24), look
+  (-0,02,0,60,0,04)->(0,00,0,62,0,04) — ele menos fundido a
+  direita na titjob, par ride mais separado em perfil sem
+  cortar cabelo/cadeira; D final C + jiggle fisico mais
+  presente (nadega gira 0,070->0,085/escala 0,060->0,070,
+  seio gira 0,140->0,160/escala 0,070->0,080, coxa
+  0,032->0,040, volume conservado, forma H16/frente-tras
+  intactas) — ganho dinamico, still quase igual. Folha/zoom
+  em scratch fisica005di-2026-12-18.
+- Medidas: ride 92,4-92,5/9,4, t25 115,0/7,4 no limite;
+  amazon 68,6/99,4, t25 67,7/62,3; base diff 7 px. Diff
+  final x base >10: titjob 41.132, ride 259.988/264.801
+  (camera), amazon 2.009/5.661 px. PASS contact_physics,
+  blow_grossa_xray, internal_anatomy, male_body_toggle,
+  pose_registry_contract (FAILURES 0).
+- Residual: amazon garra superior menor mas presente e ele
+  fundido; ride rosto quebrado pelo cabelo e ele massa
+  reclinada; titjob ele fundido a direita e peca pouco
+  legivel. Sem prova S25, 0.1/0.0.5 abertos.
+
+## 0.0.5dj — amazon bracos descem pro apoio, maos longe do rosto
+- Blow/opening nao duplicados (DeepSeek/MCP dono). Achado de
+  metodo: o render de folha desligava o _process e nao chamava
+  _apply_player_controls, entao controles/jiggle nao apareciam
+  na folha; script corrigido p/ ordem real do jogo
+  (drive -> player_controls -> canal) e base re-renderizada
+  igual. Variantes lidas no Godot real: A bracos na aparencia
+  (drive sobrescreve, quase igual); B eixo RIGHT +0,40/+0,20
+  no drive sem player_controls (quase igual); C eixo BACK
+  +0,50/+0,30 com player_controls — mao gaiola triangular,
+  rejeitada; D RIGHT +0,40/+0,20 — maos sobem pro rosto,
+  rejeitada; E RIGHT -0,40/-0,20 — bracos descem, maos longe
+  do rosto; F -0,55/-0,30 encosta demais nele; G final
+  -0,48/-0,25 em _apply_player_controls (upper_arm/forearm,
+  so amazon): maos descem em direcao ao apoio ao lado do
+  corpo da fonte amazon, rosto limpa, garra superior some da
+  frente da face. Folha/zoom em scratch fisica005dj-2026-12-18.
+- Medidas (render com player_controls): ride 92,6/9,0, t25
+  114,9/6,9 no limite; amazon 68,2/99,4, t25 67,5/62,3;
+  base diff 13 px, titjob 1 px. Diff final x base >10:
+  amazon 46.457/55.615 px. PASS contact_physics,
+  blow_grossa_xray, internal_anatomy, male_body_toggle,
+  pose_registry_contract (FAILURES 0).
+- Residual: amazon mao afastada ainda gaiola baixa e ele
+  fundido; ride rosto quebrado pelo cabelo e ele massa
+  reclinada; titjob ele fundido a direita e peca pouco
+  legivel. Sem prova S25, 0.1/0.0.5 abertos.
+
+## 0.0.5dk — amazon apoio, titjob janela, ride retrato
+- Blow/opening nao duplicados (DeepSeek/MCP dono). Variantes
+  lidas no Godot real: A bracos amazon -0,48/-0,25 ->
+  -0,52/-0,28, maos um pouco mais baixas no apoio, quase
+  igual sozinha; B A + BODY_SEP titjob (0,29,0,0,25) ->
+  (0,32,0,0,28), peca na mira, corpo/mesa dele recuam e
+  ele le menos fundido a direita; C B + camera ride
+  retrato pull 0,96->0,92, par maior sem cortar
+  cabelo/cadeira; D final C + pulso amazon em concha
+  0,85->0,65 e mao x0,80, mao afastada menor/mais plana
+  no zoom. Nenhuma variante feia entrou. Folha/zoom em
+  scratch fisica005dk-2026-12-18.
+- Medidas: ride 92,6/9,0, t25 114,9/7,0 no limite;
+  amazon 68,2/99,4, t25 67,5/62,3; base diff 26 px.
+  Diff final x base >10: ride 161.185/159.513 (camera),
+  titjob 23.268, amazon 17.265/16.809 px. PASS
+  contact_physics, blow_grossa_xray, internal_anatomy,
+  male_body_toggle, pose_registry_contract (FAILURES 0).
+- Residual: amazon mao proxima ainda fragmentada/garra
+  baixa e ele fundido; ride rosto quebrado pelo cabelo e
+  ele massa reclinada; titjob ele fundido a direita e
+  peca pouco legivel. Sem prova S25, 0.1/0.0.5 abertos.
