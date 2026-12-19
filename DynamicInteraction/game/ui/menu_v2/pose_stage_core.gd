@@ -4602,7 +4602,7 @@ func _apply_appearance_fixes() -> void:
 	# malha88: amazon curl saturou (3,25 lia gaiola de dedos); volta p/ 2,35/2,50/2,20, mao 3D menos fragmentada sem copiar desenho 2D
 	# nesta pose (indicador da pose base segue residual).
 	# 0.0.5cx amazon/titjob: mao dela menos garra/apontando
-	_curl_fingers(_skeleton, {"01": 2.35, "02": 2.85, "03": 2.60} if _pose_id == "amazon" else ({"01": 1.15, "02": 1.35, "03": 1.15} if _pose_id == "titjob" else FINGER_CURL)) # 0.0.5cy mao dela em concha, sem gaiola/garra
+	_curl_fingers(_skeleton, {"01": 2.05, "02": 2.45, "03": 2.25} if _pose_id == "amazon" else ({"01": 1.15, "02": 1.35, "03": 1.15} if _pose_id == "titjob" else FINGER_CURL)) # 0.0.5cy mao dela em concha, sem gaiola/garra
 	if _pose_id == "amazon":
 		for seg in ["01", "02", "03"]:
 			for side in ["L", "R"]:
