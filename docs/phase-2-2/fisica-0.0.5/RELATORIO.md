@@ -2962,3 +2962,31 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   fundido; ride ele massa reclinada sem rosto/braco legivel;
   titjob ele fundido a direita e maos dela fragmentadas no
   zoom. Sem prova S25, 0.1/0.0.5 abertos.
+
+## 0.0.5dv — par maior no retrato, palma assenta, blob dele menor
+- Blow/opening nao duplicados (DeepSeek/MCP dono, aguardando
+  palavra da ponta). Variantes lidas no Godot real: A staging dele
+  (tronco ride/amazon 0,74/0,70, reclina ride 1,38, maos ride
+  laterais/baixas fora da banda, tronco/maos titjob recuam) —
+  quase igual sozinha, blob um pouco menor; B curl/adducao/pulso
+  dela relaxados fragmentaram/espalharam os dedos no zoom —
+  rejeitada, cuidado com o feio, parametros de mao restaurados;
+  C final A + cabeca ride UP 0,64/amazon 0,56 com settle support,
+  palma dela gira no eixo BACK e assenta pelo canal support
+  (titjob sob o seio, amazon no apoio), settle fisico dele mais
+  presente e pull retrato titjob 0,78/amazon 0,86/ride 0,88 —
+  par maior, areolas/peca titjob e olhos ride/amazon mais
+  legiveis, mao amazon proxima mais plana no zoom. Folha/zoom em
+  scratch fisica005dv-2026-12-19 (folha_005dv, zoom_005dv,
+  cmpA/B/C, zoom_AB).
+- Medidas: ride 92,6/9,0-9,1, t25 114,9/7,0 no limite nas
+  variantes A/B e 115,0/7,4 no internal_anatomy (captura C t25
+  imprimiu 93,5/7,5, fase instavel ja registrada); amazon
+  68,2/99,4, t25 67,5-67,6/62,3; base diff 4 px. PASS
+  contact_physics, blow_grossa_xray, internal_anatomy,
+  male_body_toggle, pose_registry_contract (FAILURES 0 onde o
+  teste imprime contador, 0 SCRIPT ERROR).
+- Residual honesto: amazon garra distante menor mas presente e
+  ele fundido; ride ele massa reclinada sem rosto/braco legivel;
+  titjob ele fundido a direita e maos dela fragmentadas no zoom.
+  Sem prova S25, 0.1/0.0.5 abertos.

@@ -1565,11 +1565,11 @@ func _load_male() -> void:
 		for spine_bone in ["DEF-spine.001", "DEF-spine.002", "DEF-spine.003"]:
 			var sbi := _male_skeleton.find_bone(spine_bone)
 			if sbi >= 0:
-				_spin_bone(sbi, Vector3.RIGHT, 1.18) # 0.0.5du tronco dele recua mais da janela titjob
+				_spin_bone(sbi, Vector3.RIGHT, 1.24) # 0.0.5dv tronco dele recua da janela titjob
 				# malha77: reclina 0,96x3 + lean -0,64x3 + yaw -0,19x3 (malha76: 0,88/-0,58)
 				# abre a janela central (olho/choker/seio dela aparecem);
 				# yaw +0,16 fechava e -0,22 apontava o ombro — rejeitados.
-				_spin_bone(sbi, Vector3.BACK, -0.84) # 0.0.5du lean titjob sai do centro direito
+				_spin_bone(sbi, Vector3.BACK, -0.92) # 0.0.5dv lean titjob sai do centro direito
 				_spin_bone(sbi, Vector3.UP, -0.19)
 		# malha77/82/83/84/85: tronco/ombro dele 0,78 (87: pernas assimetricas compensam a janela), coxa 0,68, braco 0,86/0,58 so na titjob (0,40 lia
 		# emaciado; reclina/lean compensam a janela) (escala
@@ -1593,7 +1593,7 @@ func _load_male() -> void:
 	if _pose_id in ["ride", "amazon"]:
 		# 0.0.5ds tronco/ombro dele menos massa fundida (amazon cabeca
 		# escondida POV: o blob e tronco/ombro); pelve/peca intactas.
-		var torso_thin := 0.74 if _pose_id == "amazon" else 0.77 # 0.0.5du blob tronco dele menor ride/amazon
+		var torso_thin := 0.70 if _pose_id == "amazon" else 0.74 # 0.0.5dv blob tronco dele menor ride/amazon
 		for torso_bone in ["DEF-spine.001", "DEF-spine.002", "DEF-spine.003", "DEF-spine.004", "DEF-spine.005", "DEF-shoulder.L", "DEF-shoulder.R"]:
 			var tbi2 := _male_skeleton.find_bone(torso_bone)
 			if tbi2 >= 0:
@@ -1668,8 +1668,8 @@ func _seat_male_limbs() -> void:
 		# (+-0,27, 1,22, 0,22) malha63/71: maos baixas/largas/recuadas (+-0,43/0,90/0,44) sem
 		# aperto (largas na altura do seio cruzavam o braco sobre
 		# ela); offset do controle sobe ao contato no aperto cheio.
-		_ik_hand("L", Vector3(-0.47, 0.86, 0.48)) # malha84 maos mais largas/baixas: antebraco fora do centro alto
-		_ik_hand("R", Vector3(0.47, 0.86, 0.48))
+		_ik_hand("L", Vector3(-0.52, 0.82, 0.52)) # 0.0.5dv maos dele largas/baixas fora da janela
+		_ik_hand("R", Vector3(0.52, 0.82, 0.52))
 		# malha64: joelho dobrado (canela -0,35) — perna reta longa
 		# cruzava ela; pe no apoio, pelve/peca intactos.
 		for side in ["L", "R"]:
@@ -1700,15 +1700,15 @@ func _seat_ride_male(pel: Vector3) -> void:
 	if has_meta("ride_stage_variant"):
 		variant = int(get_meta("ride_stage_variant"))
 	if variant != 0:
-		var recline := 1.7 if variant == 2 else 1.25 # 0.0.5dq tronco ride recua, menos massa reclinada
+		var recline := 1.7 if variant == 2 else 1.38 # 0.0.5dv tronco ride recua, menos massa reclinada
 		for item in [["DEF-spine.001", -0.121 * recline],
 				["DEF-spine.002", -0.109 * recline],
 				["DEF-spine.003", -0.081 * recline]]:
 			var bi := _male_skeleton.find_bone(String(item[0]))
 			if bi >= 0:
 				_spin_bone(bi, Vector3.RIGHT, float(item[1]))
-	_ik_hand("L", pel + Vector3(0.24, 0.02, 0.02))
-	_ik_hand("R", pel + Vector3(-0.24, 0.02, 0.02))
+	_ik_hand("L", pel + Vector3(0.30, -0.03, 0.04)) # 0.0.5dv apoio ride lateral/baixo, fora da banda
+	_ik_hand("R", pel + Vector3(-0.30, -0.03, 0.04))
 	if variant != 0:
 		# Giro pequeno da canela levanta a sola sem mover pelve/joelho.
 		for side in ["L", "R"]:
@@ -3717,11 +3717,11 @@ func _apply_player_controls() -> void:
 			if _pose_id == "ride":
 				# 0.0.5dp cabeca dela vira p/ camera: rosto limpa das
 				# barras de cabelo, rabo de cavalo legivel atras.
-				_skeleton.set_bone_pose_rotation(neck_idx, nfr["rot"] * Quaternion(Vector3.UP, 0.58) * Quaternion(Vector3.RIGHT, -0.08)) # 0.0.5dq rosto ride mais 3/4, olho fora das barras
+				_skeleton.set_bone_pose_rotation(neck_idx, nfr["rot"] * Quaternion(Vector3.UP, 0.64) * Quaternion(Vector3.RIGHT, -0.08)) # 0.0.5dv rosto ride 3/4, olho fora das barras
 			elif _pose_id == "amazon":
 				# 0.0.5du cabeca dela amazon vira p/ camera: rosto limpa
 				# das barras de cabelo como na ride.
-				_skeleton.set_bone_pose_rotation(neck_idx, nfr["rot"] * Quaternion(Vector3.UP, 0.50) * Quaternion(Vector3.RIGHT, -0.05 - 0.02 * _phys_value("support", 0.0))) # 0.0.5du settle fisico pescoco amazon
+				_skeleton.set_bone_pose_rotation(neck_idx, nfr["rot"] * Quaternion(Vector3.UP, 0.56) * Quaternion(Vector3.RIGHT, -0.05 - 0.03 * _phys_value("support", 0.0))) # 0.0.5dv settle fisico pescoco amazon
 		var hip_idx := _skeleton.find_bone("DEF-spine")
 		if hip_idx >= 0:
 			var hfr := _frame_bone("DEF-spine", offsets)
@@ -3739,10 +3739,10 @@ func _apply_player_controls() -> void:
 			_skeleton.set_bone_pose_scale(hand_idx, (hfr2["scale"] as Vector3) * Vector3(hjig2, 1.0, 1.0 / hjig2))
 			if _pose_id == "titjob":
 				# 0.0.5dt pulso titjob em concha sob os seios, dedos menos fragmentados
-				_skeleton.set_bone_pose_rotation(hand_idx, hfr2["rot"] * Quaternion(Vector3.RIGHT, -0.15 - 0.020 * _phys_value("support", 0.0)))
+				_skeleton.set_bone_pose_rotation(hand_idx, hfr2["rot"] * Quaternion(Vector3.RIGHT, -0.15 - 0.030 * _phys_value("support", 0.0)) * Quaternion(Vector3.BACK, (0.22 if sfx == ".L" else -0.22) + 0.03 * _phys_value("support", 0.0))) # 0.0.5dv palma titjob assenta sob o seio
 			elif _pose_id == "amazon":
 				# 0.0.5dp pulso amazon: mao achata na coxa, menos garra.
-				_skeleton.set_bone_pose_rotation(hand_idx, hfr2["rot"] * Quaternion(Vector3.RIGHT, (-0.80 if sfx == ".L" else -0.50) - 0.020 * _phys_value("support", 0.0))) # 0.0.5dq pulso amazon assimetrico + settle fisico apoio
+				_skeleton.set_bone_pose_rotation(hand_idx, hfr2["rot"] * Quaternion(Vector3.RIGHT, (-0.80 if sfx == ".L" else -0.50) - 0.030 * _phys_value("support", 0.0)) * Quaternion(Vector3.BACK, (0.30 if sfx == ".L" else -0.18) + 0.03 * _phys_value("support", 0.0))) # 0.0.5dv palma amazon assenta no apoio
 		var foot_idx := _skeleton.find_bone("DEF-foot" + sfx)
 		if foot_idx >= 0:
 			var ffr2 := _frame_bone("DEF-foot" + sfx, offsets)
@@ -4588,7 +4588,7 @@ func _update_contact_physics(delta: float) -> void:
 	# 0.0.5dr apoio fisico dele: tronco assenta no suporte e massa da
 	# perna oscila pela velocidade dela; base absoluta, pelve/peca intactas.
 	if _male_skeleton != null and _pose_id in ["titjob", "ride", "amazon"] and not _male_phys_base.is_empty():
-		var male_settle: float = _contact_phys.value("support") * (0.016 + 0.035 * clampf(_phys_body_speed, 0.0, 0.4))
+		var male_settle: float = _contact_phys.value("support") * (0.024 + 0.050 * clampf(_phys_body_speed, 0.0, 0.4)) # 0.0.5dv apoio dele assenta mais pela fisica
 		var male_sign := -1.0 if _pose_id == "ride" else 1.0
 		for bn3 in ["DEF-spine.001", "DEF-spine.002", "DEF-spine.003"]:
 			var bi3 := _male_skeleton.find_bone(bn3)
