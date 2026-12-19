@@ -1961,7 +1961,7 @@ func _add_titjob_chair() -> void:
 	chair.name = "TitjobChair"
 	add_child(chair)
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.10, 0.095, 0.09) # 0.0.5ek cadeira titjob recua, par manda
+	mat.albedo_color = Color(0.085, 0.08, 0.075) # 0.0.5ek cadeira titjob recua, par manda
 	mat.roughness = 0.85
 	# Frente 7: SEM bracos da cadeira — as maos dele nao repousam
 	# neles (nascem a +-233 mm, y 1,35, z 0,08; braco a x +-0,31,
@@ -1976,10 +1976,10 @@ func _add_titjob_chair() -> void:
 		# do primeiro plano e encosto nao vira parede atras dele.
 		[Vector3(0.16, 0.98, 0.57), Vector3(0.34, 0.05, 0.34)], # assento 0.0.5dz mais estreito/recuado
 		[Vector3(0.14, 1.22, 0.77), Vector3(0.40, 0.50, 0.05)], # encosto 0.0.5dq menos parede
-		[Vector3(-0.07, 0.50, 0.41), Vector3(0.026, 1.0, 0.026)], # perna frente L
-		[Vector3(0.35, 0.50, 0.41), Vector3(0.026, 1.0, 0.026)], # perna frente R
-		[Vector3(-0.07, 0.50, 0.77), Vector3(0.026, 1.0, 0.026)], # perna tras L
-		[Vector3(0.35, 0.50, 0.77), Vector3(0.026, 1.0, 0.026)], # perna tras R
+		[Vector3(-0.07, 0.50, 0.41), Vector3(0.020, 1.0, 0.020)], # perna frente L
+		[Vector3(0.35, 0.50, 0.41), Vector3(0.020, 1.0, 0.020)], # perna frente R
+		[Vector3(-0.07, 0.50, 0.77), Vector3(0.020, 1.0, 0.020)], # perna tras L
+		[Vector3(0.35, 0.50, 0.77), Vector3(0.020, 1.0, 0.020)], # perna tras R
 		[Vector3(0.14, 0.43, 0.36), Vector3(0.40, 0.04, 0.12)], # apoio de pes 0.0.5ec menos placa
 		# Plataforma dos joelhos dela: canelas/pes a 0,55-0,61 m no
 		# vazio (medido no palco) — tampo a 0,50 sob joelhos/canelas,
@@ -3789,11 +3789,11 @@ func _apply_player_controls() -> void:
 			if _pose_id == "ride":
 				# 0.0.5dp cabeca dela vira p/ camera: rosto limpa das
 				# barras de cabelo, rabo de cavalo legivel atras.
-				_skeleton.set_bone_pose_rotation(neck_idx, nfr["rot"] * Quaternion(Vector3.UP, 0.90 + 0.03 * _phys_value("support", 0.0)) * Quaternion(Vector3.RIGHT, -0.08)) # 0.0.5ee rosto ride 3/4 com settle fisico, olho fora das barras
+				_skeleton.set_bone_pose_rotation(neck_idx, nfr["rot"] * Quaternion(Vector3.UP, 0.82 + 0.03 * _phys_value("support", 0.0)) * Quaternion(Vector3.RIGHT, -0.08)) # 0.0.5ee rosto ride 3/4 com settle fisico, olho fora das barras
 			elif _pose_id == "amazon":
 				# 0.0.5du cabeca dela amazon vira p/ camera: rosto limpa
 				# das barras de cabelo como na ride.
-				_skeleton.set_bone_pose_rotation(neck_idx, nfr["rot"] * Quaternion(Vector3.UP, 0.82 + 0.05 * _phys_value("support", 0.0)) * Quaternion(Vector3.RIGHT, -0.05 - 0.03 * _phys_value("support", 0.0))) # 0.0.5ef rosto amazon 3/4 com settle fisico
+				_skeleton.set_bone_pose_rotation(neck_idx, nfr["rot"] * Quaternion(Vector3.UP, 0.62 + 0.05 * _phys_value("support", 0.0)) * Quaternion(Vector3.RIGHT, -0.05 - 0.03 * _phys_value("support", 0.0))) # 0.0.5ef rosto amazon 3/4 com settle fisico
 				# 0.0.5dv settle fisico pescoco amazon
 		var hip_idx := _skeleton.find_bone("DEF-spine")
 		if hip_idx >= 0:

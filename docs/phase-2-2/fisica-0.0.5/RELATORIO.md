@@ -3429,3 +3429,30 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   suites do palco.
 - Residual: mao dela no opening ainda le garra/palida;
   mancha da coxa; sem prova S25; 0.1/0.0.5 abertos.
+## 0.0.5el — cabeca dela em proporcao amazon/ride, titjob margem
+- Blow/opening nao duplicados (DeepSeek correcao/Kimi dono;
+  Lucas dormindo, cadeia local agente atras de agente).
+  Lucas julgou cabeca dela muito grande no print da direita
+  (amazon frontal oval). Variantes lidas no Godot real:
+  A pescoco amazon UP 0,82->0,62 com settle fisico support
+  + camera amazon eye (1,50,1,10,1,35)->(1,68,1,04,1,18)
+  — rosto 3/4 mais estreito, cabeca em proporcao, olhos
+  visiveis; B A + pescoco ride UP 0,90->0,72, camera ride
+  (1,70,1,06,0,18), cadeira titjob mais escura/pernas
+  0,020 e pull titjob 0,73 — ride perfil estreitou mas
+  olho sumiu no cabelo, moderado; C final B com ride UP
+  0,82 e camera (1,64,1,07,0,25) — olho ride visivel 3/4,
+  titjob margem de cabeca, amazon proporcao. Folha/zoom
+  em scratch fisica005el-2026-12-19 (folha_005el,
+  zoom_005el, cmpA/B).
+- Medidas: ride 92,6/9,1, t25 114,9/7,0 no limite
+  (captura B fase instavel 93,5 registrada); amazon
+  68,2/99,4, t25 67,6/62,3. PASS contact_physics,
+  blow_grossa_xray, internal_anatomy, male_body_toggle,
+  pose_registry_contract (FAILURES 0).
+- Residual honesto: titjob maos dela fragmentadas no zoom e
+  ele fundido a direita; ride ele massa reclinada sem
+  rosto/braco legivel; amazon garra baixa menor mas presente
+  e ele fundido/blob no primeiro plano; rosto ainda oval
+  palido no zoom. Diferenca ref x jogo ainda reconhecivel.
+  Sem prova S25, 0.1/0.0.5 abertos.
