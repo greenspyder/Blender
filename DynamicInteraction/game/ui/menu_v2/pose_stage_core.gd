@@ -3763,7 +3763,7 @@ func _apply_player_controls() -> void:
 			elif _pose_id == "amazon":
 				# 0.0.5du cabeca dela amazon vira p/ camera: rosto limpa
 				# das barras de cabelo como na ride.
-				_skeleton.set_bone_pose_rotation(neck_idx, nfr["rot"] * Quaternion(Vector3.UP, 0.62 + 0.05 * _phys_value("support", 0.0)) * Quaternion(Vector3.RIGHT, -0.05 - 0.03 * _phys_value("support", 0.0))) # 0.0.5ef rosto amazon 3/4 com settle fisico
+				_skeleton.set_bone_pose_rotation(neck_idx, nfr["rot"] * Quaternion(Vector3.UP, 0.40 + 0.03 * _phys_value("support", 0.0)) * Quaternion(Vector3.RIGHT, -0.05 - 0.03 * _phys_value("support", 0.0))) # 0.0.5es rosto amazon levanta, sem afundar nos seios 3/4 com settle fisico
 				# 0.0.5dv settle fisico pescoco amazon
 		var hip_idx := _skeleton.find_bone("DEF-spine")
 		if hip_idx >= 0:

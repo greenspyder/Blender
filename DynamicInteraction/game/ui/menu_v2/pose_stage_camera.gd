@@ -13,14 +13,16 @@ func _frame_camera() -> void:
 			# malha61 retrato (celular): camera de paisagem deixava o par
 			# na metade inferior com topo vazio. Fecha na mesma linha de
 			# mira so no retrato; paisagem intacta.
-			var pull_p := 0.70 if _pose_id == "ass" else (0.84 if _pose_id == "titjob" else (0.86 if _pose_id == "amazon" else 0.87)) # 0.0.5eo par maior amazon/ride, cabeca inteira
+			var pull_p := 0.70 if _pose_id == "ass" else (0.84 if _pose_id == "titjob" else (0.97 if _pose_id == "amazon" else 0.87)) # 0.0.5eo par maior amazon/ride, cabeca inteira
 			# 0.0.5dk ride fecha mais no retrato (0,96->0,92), par maior sem cortar cabelo/cadeira.
 			# 0.0.5cz par inteiro no retrato: titjob fecha sem vazio lateral,
 			# amazon/ride recuam p/ perna/cabelo/cadeira nao cortarem.
 			if _pose_id == "titjob":
 				look += Vector3(0.06, 0.07, 0.06) # 0.0.5eb margem do cabelo sem encolher o par
 			elif _pose_id == "amazon":
-				look.y -= 0.05 # 0.0.5en amazon sobe menos, cabeca inteira # 0.0.5ef cabeca dela amazon em proporcao, par sobe
+				look.y -= 0.13 # 0.0.5es par sobe, topo vazio some
+				_camera.fov = 44.0 # 0.0.5es amazon perspectiva achata rosto
+				look.y += 0.0 # 0.0.5en amazon sobe menos, cabeca inteira # 0.0.5ef cabeca dela amazon em proporcao, par sobe
 				# 0.0.5ee par sobe no retrato, cabeca dela em proporcao
 			elif _pose_id == "ride":
 				look += Vector3(-0.07, 0.16, 0.0) # 0.0.5ee cabeca dela sai da borda esquerda
