@@ -13,16 +13,16 @@ func _frame_camera() -> void:
 			# malha61 retrato (celular): camera de paisagem deixava o par
 			# na metade inferior com topo vazio. Fecha na mesma linha de
 			# mira so no retrato; paisagem intacta.
-			var pull_p := 0.70 if _pose_id == "ass" else (0.73 if _pose_id == "titjob" else (1.00 if _pose_id == "amazon" else 0.84)) # 0.0.5ed cabeca dela menor amazon, margem ride sem encolher o par
+			var pull_p := 0.70 if _pose_id == "ass" else (0.73 if _pose_id == "titjob" else (0.97 if _pose_id == "amazon" else 0.88)) # 0.0.5ee retrato: margem ride/amazon sem cabeca gigante
 			# 0.0.5dk ride fecha mais no retrato (0,96->0,92), par maior sem cortar cabelo/cadeira.
 			# 0.0.5cz par inteiro no retrato: titjob fecha sem vazio lateral,
 			# amazon/ride recuam p/ perna/cabelo/cadeira nao cortarem.
 			if _pose_id == "titjob":
 				look += Vector3(0.06, 0.05, 0.06) # 0.0.5eb margem do cabelo sem encolher o par
 			elif _pose_id == "amazon":
-				look.y -= 0.04 # 0.0.5eb recuo corrige cabeca grande, mira sobe o par
+				look.y -= 0.07 # 0.0.5ee par sobe no retrato, cabeca dela em proporcao
 			elif _pose_id == "ride":
-				look.y += 0.16 # 0.0.5eb margem do cabelo sem encolher o par
+				look += Vector3(-0.05, 0.16, 0.0) # 0.0.5ee cabeca dela sai da borda esquerda
 			eye = look + (eye - look) * pull_p
 		if _pose_id == "blow_grossa":
 			# GAP 1 (PLANO_GLM_BLOW_REFERENCIAS §GAP 1): composição
