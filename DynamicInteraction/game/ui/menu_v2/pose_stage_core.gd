@@ -4910,7 +4910,9 @@ func _override_skin_hair_albedo() -> void:
 				# socket sombreava preto (asa/oval) no perfil/frontal.
 				var dup_rosto := mat.duplicate() as StandardMaterial3D
 				dup_rosto.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-				dup_rosto.vertex_color_use_as_albedo = nm.begins_with("rosto.")
+				# 0.0.5ez: skin.face. tambem usa COLOR_0 (cranio pintado
+				# de cabelo na fonte; branco onde e pele, sem COLOR_0 = branco)
+				dup_rosto.vertex_color_use_as_albedo = true
 				if nm.begins_with("skin.face."):
 					# 0.0.5av: tom do rosto mais fundo (unshaded au lia
 					# palido/chato; sombreado estourou branco no blow,
