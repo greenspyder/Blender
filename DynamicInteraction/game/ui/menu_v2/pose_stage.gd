@@ -1136,12 +1136,12 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			psph.radial_segments = 24; psph.rings = 12
 			pad.mesh = psph
 			var pmat := StandardMaterial3D.new()
-			pmat.albedo_color = Color(0.90, 0.58, 0.55) # 0.0.5bi massa labial rosa, sem ovo branco/bege
+			pmat.albedo_color = Color(0.89, 0.60, 0.56) # 0.0.5dy massa labial tom pele-rosa, sem ovo
 			pmat.cull_mode = BaseMaterial3D.CULL_DISABLED
 			pmat.roughness = 0.55
 			pad.material_override = pmat
 			pad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			pad.visible = false # 0.0.5br pads ovos rosa, rejeitados
+			pad.visible = true # 0.0.5dy fita labial chata visivel, massa cima/baixo da haste
 			add_child(pad)
 			_lip_pads.append(pad)
 		_oral_cavity = MeshInstance3D.new()
@@ -1247,15 +1247,15 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# 0.0.5bl prova cabeca portada: labio superior ancorado no
 		# cranio, inferior segue mandibula/abertura fisica, cantos
 		# recuam; fitas chatas na pele, nao ovos nem anel solto.
-		var gap := ring_r * lerpf(0.52, 0.66, mouth_phys)
-		var pad_h := 0.0045 + 0.0025 * mouth_phys
+		var gap := ring_r * lerpf(0.44, 0.54, mouth_phys) # 0.0.5dy pads abracam a haste
+		var pad_h := 0.0028 + 0.0016 * mouth_phys # 0.0.5dy fita chata, nao ovo
 		var contact_c: Vector3 = (origin - axis * 0.012).lerp(fr["lip_c"], 0.55)
 		_lip_pads[0].global_transform = Transform3D(
-			Basis(side * ring_r * 0.52, upv * pad_h, axis * 0.020),
-			contact_c + upv * gap + cam_radial0 * ring_r * 0.16 - axis * (0.002 + 0.012 * maxf(lip_pull, 0.0)))
+			Basis(side * ring_r * 0.62, upv * pad_h, axis * 0.013),
+			contact_c + upv * gap + cam_radial0 * ring_r * 0.08 - axis * (0.002 + 0.012 * maxf(lip_pull, 0.0)))
 		_lip_pads[1].global_transform = Transform3D(
-			Basis(side * ring_r * 0.55, upv * (pad_h * 1.25), axis * 0.022),
-			contact_c - upv * (gap + 0.006 * mouth_phys) + cam_radial0 * ring_r * 0.16 - axis * (0.002 + 0.016 * maxf(lip_pull, 0.0)))
+			Basis(side * ring_r * 0.64, upv * (pad_h * 1.3), axis * 0.014),
+			contact_c - upv * (gap + 0.006 * mouth_phys) + cam_radial0 * ring_r * 0.08 - axis * (0.002 + 0.016 * maxf(lip_pull, 0.0)))
 		_oral_cavity.global_transform = Transform3D(
 			Basis(side * ring_r * 0.36, upv * gap * 0.46, axis * 0.012),
 			origin.lerp(fr["lip_c"], 0.35) + axis * 0.010 + cam_radial0 * ring_r * 0.08) # 0.0.5bw bolsa recuada, sem oval descolado

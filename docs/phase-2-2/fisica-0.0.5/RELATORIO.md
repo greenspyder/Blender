@@ -3037,3 +3037,32 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   ele massa reclinada sem rosto/braco legivel; titjob ele
   fundido a direita e maos dela fragmentadas no zoom. Sem
   prova S25, 0.1/0.0.5 abertos.
+
+## 0.0.5dy — local retoma blow/opening pos-reversao DeepSeek
+- DeepSeek/MCP revertido em 0.0.5dw (regressao visual); cadeia
+  local retoma blow+opening junto de titjob/ride/amazon.
+  Variantes lidas no Godot real: A pads labiais visiveis
+  achatados (fita larga/chata tom pele-rosa, gap menor
+  abracando a haste, seguidos por mouth_open/lip_pull
+  fisicos) — massa cima/baixo separada pela haste le na
+  funda/rasa sem ovo rosa nem arco solto; B A + opening
+  monte tom da banda (0,94/0,74/0,62), monte menor/chato e
+  interior mais estreito — badge branco menor na aberta;
+  C final B + maos opening alvo mais lateral na banda
+  (dedos fora da entrada) + pull retrato titjob 0,75->0,72/
+  amazon 0,83->0,80/ride 0,85->0,82, par maior sem cortar.
+  Folha/zoom em scratch fisica005dy-2026-12-19
+  (folha_005dy, zoom_005dy, cmpA/B). Nota: comentario inline
+  em continuacao de Basis quebrou parse na 1a tentativa da
+  variante A; corrigido p/ comentario em linha propria.
+- Medidas: blow funda 149,9 mm no_limite dobra 10,4, rasa
+  67,2/4,6; ride 92,6/9,0, t25 114,9/7,0 no limite; amazon
+  68,1/99,4, t25 67,6/62,3; base diff 34 px. PASS
+  contact_physics, blow_grossa_xray, internal_anatomy,
+  male_body_toggle, pose_registry_contract (FAILURES 0).
+- Residual honesto: boca massa labial ainda fina, fio rosa
+  do nariz e massa marrom sob a mandibula seguem; opening
+  maos palidas/fragmentadas, mancha da coxa e anus alvo no
+  zoom; titjob/ride/amazon ele fundido/massa reclinada.
+  Diferenca ref x jogo ainda reconhecivel. Sem prova S25,
+  0.1/0.0.5 abertos.
