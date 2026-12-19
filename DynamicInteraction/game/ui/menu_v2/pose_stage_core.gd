@@ -4609,14 +4609,14 @@ func _apply_appearance_fixes() -> void:
 				var tidx := _skeleton.find_bone("DEF-thumb.%s.%s" % [seg, side])
 				if tidx >= 0:
 					var tcur: Quaternion = _skeleton.get_bone_pose_rotation(tidx)
-					_skeleton.set_bone_pose_rotation(tidx, tcur * Quaternion(Vector3(1, 0, 0), 1.1))
+					_skeleton.set_bone_pose_rotation(tidx, tcur * Quaternion(Vector3(1, 0, 0), 0.8)) # 0.0.5df polegar menos espalmado
 	# 0.0.5dc pulso em concha: mao dela menos garra espalmada
 	if _pose_id in ["amazon", "titjob"]:
 		for side in ["L", "R"]:
 			var widx := _skeleton.find_bone("DEF-hand." + side)
 			if widx >= 0:
 				var wcur: Quaternion = _skeleton.get_bone_pose_rotation(widx)
-				var cup := 0.55 if _pose_id == "amazon" else 0.30
+				var cup := 0.85 if _pose_id == "amazon" else 0.45 # 0.0.5df pulso em concha mais fechado
 				_skeleton.set_bone_pose_rotation(widx, wcur * Quaternion(Vector3(1, 0, 0), cup))
 
 
