@@ -3717,7 +3717,7 @@ func _apply_player_controls() -> void:
 			var afr := _frame_bone("DEF-upper_arm" + sfx, offsets)
 			if _pose_id == "amazon":
 				# 0.0.5dl/do apoio amazon assimetrico (R-0.78) + settle fisico support/arm_jiggle; garra distante longe do rosto, mao proxima nao afunda
-				_skeleton.set_bone_pose_rotation(arm_idx, afr["rot"] * Quaternion(Vector3.RIGHT, (-0.44 if sfx == ".L" else -0.78) - 0.055 * _phys_value("support", 0.0) - 0.028 * _phys_value("arm_jiggle", 0.0)))
+				_skeleton.set_bone_pose_rotation(arm_idx, afr["rot"] * Quaternion(Vector3.RIGHT, (-0.60 if sfx == ".L" else -0.92) - 0.055 * _phys_value("support", 0.0) - 0.028 * _phys_value("arm_jiggle", 0.0)))
 			elif _pose_id == "titjob":
 				# 0.0.5dm/dn bracos dela descem do rosto pros seios/peca assimetricos (L-0.30/R-0.48, maos em concha sob os seios, areolas visiveis), settle support
 				_skeleton.set_bone_pose_rotation(arm_idx, afr["rot"] * Quaternion(Vector3.RIGHT, (-0.30 if sfx == ".L" else -0.48) - 0.095 * _phys_value("support", 0.0))) # 0.0.5ec settle fisico apoio titjob mais presente
@@ -3734,7 +3734,7 @@ func _apply_player_controls() -> void:
 		if fore_idx >= 0:
 			var ffr := _frame_bone("DEF-forearm" + sfx, offsets)
 			if _pose_id == "amazon":
-				_skeleton.set_bone_pose_rotation(fore_idx, ffr["rot"] * Quaternion(Vector3.RIGHT, (-0.22 if sfx == ".L" else -0.46) - 0.032 * _phys_value("support", 0.0)))
+				_skeleton.set_bone_pose_rotation(fore_idx, ffr["rot"] * Quaternion(Vector3.RIGHT, (-0.34 if sfx == ".L" else -0.58) - 0.032 * _phys_value("support", 0.0)))
 			elif _pose_id == "titjob":
 				_skeleton.set_bone_pose_rotation(fore_idx, ffr["rot"] * Quaternion(Vector3.RIGHT, (-0.16 if sfx == ".L" else -0.29) - 0.035 * _phys_value("support", 0.0))) # 0.0.5dq antebraco titjob assenta nos seios
 			elif _pose_id == "ride":
