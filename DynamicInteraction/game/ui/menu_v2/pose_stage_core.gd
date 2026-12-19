@@ -1545,7 +1545,7 @@ func _load_male() -> void:
 	for arm_bone in ["DEF-upper_arm.L", "DEF-upper_arm.R", "DEF-forearm.L", "DEF-forearm.R", "DEF-hand.L", "DEF-hand.R"]:
 		# 0.0.5ci ride: braco dele nao vira massa
 		# 0.0.5cw ele menos emaciado: antebraco entra na escala (era palito)
-		var thick := (1.00 if _pose_id == "titjob" else (0.88 if _pose_id == "ride" else (1.05 if arm_bone.contains("forearm") else 1.26))) if arm_bone.contains("upper_arm") or arm_bone.contains("forearm") else (0.72 if _pose_id == "ride" else (0.72 if _pose_id == "titjob" else 0.79))
+		var thick := (1.12 if _pose_id == "titjob" else (1.00 if _pose_id == "ride" else (1.15 if arm_bone.contains("forearm") else 1.26))) if arm_bone.contains("upper_arm") or arm_bone.contains("forearm") else (0.85 if _pose_id == "ride" else (0.85 if _pose_id == "titjob" else 0.88)) # 0.0.5cy ele menos emaciado/fundido
 		var arm_idx := _male_skeleton.find_bone(arm_bone)
 		if arm_idx >= 0:
 			var cur_scale := _male_skeleton.get_bone_pose_scale(arm_idx)
@@ -1576,7 +1576,7 @@ func _load_male() -> void:
 			if tbi >= 0:
 				var ts := _male_skeleton.get_bone_pose_scale(tbi)
 				# 0.0.5cw tronco/perna dele mais cheios sem dominar a janela
-				var thin := 0.90 if thin_bone.contains("spine") or thin_bone.contains("shoulder") else 0.88 # 0.0.5cx perna dele menos palito
+				var thin := 1.00 if thin_bone.contains("spine") or thin_bone.contains("shoulder") else 1.00 # 0.0.5cy tronco/perna dele cheios, janela pela reclina
 				_male_skeleton.set_bone_pose_scale(tbi, Vector3(ts.x * thin, ts.y, ts.z * thin))
 	_seat_male_limbs()
 	_hide_male_clothes()
@@ -3628,7 +3628,7 @@ func _apply_player_controls() -> void:
 		var thigh_idx := _skeleton.find_bone("DEF-thigh" + sfx)
 		if thigh_idx >= 0:
 			var tfr := _frame_bone("DEF-thigh" + sfx, offsets)
-			var tjig := 1.0 + 0.018 * _phys_value("thigh_jiggle", 0.0) # 0.0.5l massa da coxa fisica, comprimento/apoio intactos
+			var tjig := 1.0 + 0.032 * _phys_value("thigh_jiggle", 0.0) # 0.0.5cy coxa macia fisica mais presente # 0.0.5l massa da coxa fisica, comprimento/apoio intactos
 			_skeleton.set_bone_pose_scale(thigh_idx, (tfr["scale"] as Vector3) * Vector3(tjig, 1.0, 1.0 / tjig))
 		var fore_idx := _skeleton.find_bone("DEF-forearm" + sfx)
 		if fore_idx >= 0:
@@ -4596,7 +4596,7 @@ func _apply_appearance_fixes() -> void:
 	# malha88: amazon curl saturou (3,25 lia gaiola de dedos); volta p/ 2,35/2,50/2,20, mao 3D menos fragmentada sem copiar desenho 2D
 	# nesta pose (indicador da pose base segue residual).
 	# 0.0.5cx amazon/titjob: mao dela menos garra/apontando
-	_curl_fingers(_skeleton, {"01": 2.15, "02": 2.65, "03": 2.45} if _pose_id == "amazon" else ({"01": 0.85, "02": 1.05, "03": 0.85} if _pose_id == "titjob" else FINGER_CURL))
+	_curl_fingers(_skeleton, {"01": 2.15, "02": 2.65, "03": 2.45} if _pose_id == "amazon" else ({"01": 1.15, "02": 1.35, "03": 1.15} if _pose_id == "titjob" else FINGER_CURL)) # 0.0.5cy mao dela em concha, sem gaiola/garra
 	if _pose_id == "amazon":
 		for seg in ["01", "02", "03"]:
 			for side in ["L", "R"]:

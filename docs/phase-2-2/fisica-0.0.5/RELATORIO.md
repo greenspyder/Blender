@@ -2524,3 +2524,26 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   e ele fundido; titjob ele fundido e peca pouco legivel;
   ride ele massa reclinada, rosto dela quebrado pelo cabelo.
   Diferenca ref x jogo reconhecivel.
+
+## 0.0.5cy — ele cheio titjob/ride/amazon, mao dela titjob, coxa fisica
+- Blow/opening nao duplicados (DeepSeek/MCP dono). Variantes
+  Godot real: A ele mais cheio (braco titjob 1,12/ride 1,00,
+  antebraco amazon 1,15, mao 0,85/0,88, tronco/perna titjob
+  0,90/0,88->1,00/1,00) — tronco/perna/braco dele leem corpo
+  sem fechar a janela dela (rosto/peitos/peca legiveis);
+  B curl dela amazon menor 1,55/2,05/1,85 + polegar 0,55
+  virou esqueletico/apontando, rejeitada, cuidado com o feio
+  (erro de parse meu por comentario inline antes do fecha-
+  parenteses pego no render e corrigido); C final A + curl
+  dela titjob 1,15/1,35/1,15 (mao em concha) + thigh_jiggle
+  fisico 0,018->0,032 volume conservado. Folha/zoom em
+  scratch fisica005cy-2026-12-18 (folha_005cy, zoom_005cy).
+- Medidas: ride 92,5/9,4, t25 115,0/7,4 no limite;
+  amazon 68,6/99,4, t25 67,7/62,3; base diff 38 px. Diff
+  final x base >10: titjob 37.286, ride 10.493, amazon 2.839.
+  PASS contact_physics, blow_grossa_xray, internal_anatomy,
+  male_body_toggle, pose_registry_contract (FAILURES 0).
+- Residual honesto: titjob ele ainda fundido e peca pouco
+  legivel; ride ele massa reclinada, rosto dela quebrado
+  pelo cabelo; amazon garra/apontando e ele fundido seguem.
+  Diferenca ref x jogo reconhecivel.
