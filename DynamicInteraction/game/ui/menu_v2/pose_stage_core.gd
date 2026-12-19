@@ -556,6 +556,7 @@ var _patch_interior: MeshInstance3D = null
 var _front_outline: Dictionary = {} ## outline frontal boca/clavicula/peitos/maos (Lucas 2026-12-17)
 var _opening_amt := 0.0
 var _male_finger_base := {} ## rot base dos dedos dele (curl do palco)
+var _male_phys_base := {} ## 0.0.5dr base absoluta tronco/perna dele p/ fisica sem acumular
 ## Deslocamento do male_track (amazon/boner) neste frame: sem somar
 ## isto, reaplicar a profundidade manual apagava o acompanhamento.
 var _piece_track_offset := Vector3.ZERO
@@ -883,6 +884,11 @@ func _setup(pose_id: String, script_path: String) -> void:
 					var fi := _male_skeleton.find_bone(bn)
 					if fi >= 0 and not _male_finger_base.has(bn):
 						_male_finger_base[bn] = _male_skeleton.get_bone_pose_rotation(fi)
+		# 0.0.5dr captura absoluta p/ apoio/jiggle dele compor sem acumular.
+		for bn2 in ["DEF-spine.001", "DEF-spine.002", "DEF-spine.003", "DEF-thigh.L", "DEF-thigh.R", "DEF-shin.L", "DEF-shin.R"]:
+			var bi2 := _male_skeleton.find_bone(bn2)
+			if bi2 >= 0:
+				_male_phys_base[bn2] = {"rot": _male_skeleton.get_bone_pose_rotation(bi2), "scale": _male_skeleton.get_bone_pose_scale(bi2)}
 	_apply_xray()
 	_apply_male_body()
 	_frame_camera()
@@ -1545,7 +1551,7 @@ func _load_male() -> void:
 	for arm_bone in ["DEF-upper_arm.L", "DEF-upper_arm.R", "DEF-forearm.L", "DEF-forearm.R", "DEF-hand.L", "DEF-hand.R"]:
 		# 0.0.5ci ride: braco dele nao vira massa
 		# 0.0.5cw ele menos emaciado: antebraco entra na escala (era palito)
-		var thick := (1.12 if _pose_id == "titjob" else (1.08 if _pose_id == "ride" else (1.15 if arm_bone.contains("forearm") else 1.26))) if arm_bone.contains("upper_arm") or arm_bone.contains("forearm") else (0.92 if _pose_id == "ride" else (0.85 if _pose_id == "titjob" else 0.88)) # 0.0.5dl ride braco/mao dele menos palito sem virar massa
+		var thick := (1.12 if _pose_id == "titjob" else (1.08 if _pose_id == "ride" else (1.08 if arm_bone.contains("forearm") else 1.16))) if arm_bone.contains("upper_arm") or arm_bone.contains("forearm") else (0.92 if _pose_id == "ride" else (0.85 if _pose_id == "titjob" else 0.88)) # 0.0.5dl ride braco/mao dele menos palito sem virar massa
 		var arm_idx := _male_skeleton.find_bone(arm_bone)
 		if arm_idx >= 0:
 			var cur_scale := _male_skeleton.get_bone_pose_scale(arm_idx)
@@ -1965,11 +1971,11 @@ func _add_titjob_chair() -> void:
 		[Vector3(0.35, 0.50, 0.41), Vector3(0.05, 1.0, 0.05)], # perna frente R
 		[Vector3(-0.07, 0.50, 0.77), Vector3(0.05, 1.0, 0.05)], # perna tras L
 		[Vector3(0.35, 0.50, 0.77), Vector3(0.05, 1.0, 0.05)], # perna tras R
-		[Vector3(0.14, 0.43, 0.33), Vector3(0.54, 0.04, 0.16)], # apoio de pes
+		[Vector3(0.14, 0.43, 0.36), Vector3(0.46, 0.04, 0.14)], # apoio de pes 0.0.5dr menos placa
 		# Plataforma dos joelhos dela: canelas/pes a 0,55-0,61 m no
 		# vazio (medido no palco) — tampo a 0,50 sob joelhos/canelas,
 		# atras do apoio de pes dele, sem tocar nos corpos.
-		[Vector3(0.0, 0.47, -0.20), Vector3(0.60, 0.06, 0.62)], # tampo joelhos
+		[Vector3(0.0, 0.47, -0.20), Vector3(0.54, 0.06, 0.56)], # tampo joelhos 0.0.5dr menos plataforma
 		[Vector3(-0.28, 0.22, -0.45), Vector3(0.05, 0.44, 0.05)], # pe plataforma L
 		[Vector3(0.28, 0.22, -0.45), Vector3(0.05, 0.44, 0.05)], # pe plataforma R
 		[Vector3(-0.28, 0.22, 0.09), Vector3(0.05, 0.44, 0.05)], # pe plataforma L frente
@@ -1998,7 +2004,7 @@ func _add_ride_desk() -> void:
 	wood.albedo_color = Color(0.16, 0.20, 0.30)
 	wood.roughness = 0.85
 	var top_mat := StandardMaterial3D.new()
-	top_mat.albedo_color = Color(0.62, 0.50, 0.36) # 0.0.5dq tampo ride menos placa amarela
+	top_mat.albedo_color = Color(0.48, 0.39, 0.29) # 0.0.5dr tampo ride recua mais, par manda
 	top_mat.roughness = 0.8
 	var screen := StandardMaterial3D.new()
 	screen.albedo_color = Color(0.75, 0.88, 0.95)
@@ -2009,12 +2015,12 @@ func _add_ride_desk() -> void:
 	dark.albedo_color = Color(0.05, 0.06, 0.09)
 	dark.roughness = 0.6
 	var parts := [
-		[Vector3(0.10, 0.78, 0.52), Vector3(1.60, 0.05, 0.55), top_mat], # tampo
+		[Vector3(0.16, 0.78, 0.58), Vector3(1.42, 0.05, 0.48), top_mat], # tampo 0.0.5dr mais estreito/recuado
 		[Vector3(0.82, 0.39, 0.52), Vector3(0.06, 0.78, 0.50), wood], # lateral L
 		[Vector3(-0.62, 0.39, 0.52), Vector3(0.06, 0.78, 0.50), wood], # lateral R
 		[Vector3(0.10, 0.60, 0.76), Vector3(1.44, 0.32, 0.04), wood], # fundo
-		[Vector3(0.45, 1.06, 0.68), Vector3(0.62, 0.40, 0.04), dark], # monitor
-		[Vector3(0.45, 1.06, 0.655), Vector3(0.56, 0.34, 0.01), screen], # tela
+		[Vector3(0.50, 1.04, 0.72), Vector3(0.54, 0.34, 0.04), dark], # monitor 0.0.5dr menor/recuado
+		[Vector3(0.50, 1.04, 0.695), Vector3(0.48, 0.29, 0.01), screen], # tela 0.0.5dr
 		[Vector3(0.45, 0.83, 0.68), Vector3(0.08, 0.12, 0.04), dark], # pe monitor
 		[Vector3(0.38, 0.815, 0.42), Vector3(0.42, 0.02, 0.15), dark], # teclado
 		[Vector3(-0.48, 0.92, 0.64), Vector3(0.09, 0.19, 0.02), screen], # celular
@@ -3702,7 +3708,7 @@ func _apply_player_controls() -> void:
 			if _pose_id == "ride":
 				# 0.0.5dp cabeca dela vira p/ camera: rosto limpa das
 				# barras de cabelo, rabo de cavalo legivel atras.
-				_skeleton.set_bone_pose_rotation(neck_idx, nfr["rot"] * Quaternion(Vector3.UP, 0.52) * Quaternion(Vector3.RIGHT, -0.06)) # 0.0.5dq rosto ride mais 3/4, olho fora das barras
+				_skeleton.set_bone_pose_rotation(neck_idx, nfr["rot"] * Quaternion(Vector3.UP, 0.58) * Quaternion(Vector3.RIGHT, -0.08)) # 0.0.5dq rosto ride mais 3/4, olho fora das barras
 		var hip_idx := _skeleton.find_bone("DEF-spine")
 		if hip_idx >= 0:
 			var hfr := _frame_bone("DEF-spine", offsets)
@@ -4563,6 +4569,22 @@ func _update_contact_physics(delta: float) -> void:
 				var sq := _skeleton.get_bone_pose_rotation(si)
 				_skeleton.set_bone_pose_rotation(si,
 					sq * Quaternion(Vector3.RIGHT, settle))
+	# 0.0.5dr apoio fisico dele: tronco assenta no suporte e massa da
+	# perna oscila pela velocidade dela; base absoluta, pelve/peca intactas.
+	if _male_skeleton != null and _pose_id in ["titjob", "ride", "amazon"] and not _male_phys_base.is_empty():
+		var male_settle: float = _contact_phys.value("support") * (0.016 + 0.035 * clampf(_phys_body_speed, 0.0, 0.4))
+		var male_sign := -1.0 if _pose_id == "ride" else 1.0
+		for bn3 in ["DEF-spine.001", "DEF-spine.002", "DEF-spine.003"]:
+			var bi3 := _male_skeleton.find_bone(bn3)
+			if bi3 >= 0 and _male_phys_base.has(bn3):
+				_male_skeleton.set_bone_pose_rotation(bi3, (_male_phys_base[bn3]["rot"] as Quaternion) * Quaternion(Vector3.RIGHT, male_sign * male_settle))
+		for bn4 in ["DEF-thigh.L", "DEF-thigh.R", "DEF-shin.L", "DEF-shin.R"]:
+			var bi4 := _male_skeleton.find_bone(bn4)
+			if bi4 >= 0 and _male_phys_base.has(bn4):
+				var chan: String = "thigh_jiggle" if bn4.contains("thigh") else "calf_jiggle"
+				var mjig: float = 1.0 + 0.018 * _contact_phys.value(chan)
+				var bs: Vector3 = _male_phys_base[bn4]["scale"]
+				_male_skeleton.set_bone_pose_scale(bi4, Vector3(bs.x * mjig, bs.y, bs.z / mjig))
 	if _skeleton != null:
 		var hair_lag: float = _contact_phys.value("hair")
 		var cloth_lag: float = _contact_phys.value("cloth")
@@ -4652,19 +4674,19 @@ func _apply_appearance_fixes() -> void:
 	# malha88: amazon curl saturou (3,25 lia gaiola de dedos); volta p/ 2,35/2,50/2,20, mao 3D menos fragmentada sem copiar desenho 2D
 	# nesta pose (indicador da pose base segue residual).
 	# 0.0.5cx amazon/titjob: mao dela menos garra/apontando
-	_curl_fingers(_skeleton, {"01": 2.05, "02": 2.45, "03": 2.25} if _pose_id == "amazon" else ({"01": 0.85, "02": 1.00, "03": 0.85} if _pose_id == "titjob" else FINGER_CURL)) # 0.0.5dl titjob mao dela relaxada/agrupada, sem gaiola/garra
+	_curl_fingers(_skeleton, {"01": 2.00, "02": 2.38, "03": 2.05} if _pose_id == "amazon" else ({"01": 0.85, "02": 1.00, "03": 0.85} if _pose_id == "titjob" else FINGER_CURL)) # 0.0.5dl titjob mao dela relaxada/agrupada, sem gaiola/garra
 	if _pose_id == "amazon":
 		for seg in ["01", "02", "03"]:
 			for side in ["L", "R"]:
 				var tidx := _skeleton.find_bone("DEF-thumb.%s.%s" % [seg, side])
 				if tidx >= 0:
 					var tcur: Quaternion = _skeleton.get_bone_pose_rotation(tidx)
-					_skeleton.set_bone_pose_rotation(tidx, tcur * Quaternion(Vector3(1, 0, 0), 0.8)) # 0.0.5df polegar menos espalmado
+					_skeleton.set_bone_pose_rotation(tidx, tcur * Quaternion(Vector3(1, 0, 0), 0.65)) # 0.0.5df polegar menos espalmado
 	if _pose_id in ["amazon", "titjob"]:
 		# 0.0.5dg aducao agrupa os dedos sem aumentar o curl/gaiola.
 		# 0.0.5dl titjob aducao menor; amazon ganha a ponta do dedo.
 		var adduct_scale := 1.0 if _pose_id == "amazon" else 0.40
-		var adduct := {"f_index": 0.32, "f_middle": 0.10, "f_ring": -0.10, "f_pinky": -0.32}
+		var adduct := {"f_index": 0.35, "f_middle": 0.11, "f_ring": -0.11, "f_pinky": -0.35}
 		for finger in adduct.keys():
 			for side in ["L", "R"]:
 				for seg in ["01", "02", "03"]:

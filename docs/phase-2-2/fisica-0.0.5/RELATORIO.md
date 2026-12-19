@@ -2868,3 +2868,29 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   fundido; ride ele massa reclinada sem rosto/braco legivel;
   titjob ele fundido a direita e peca pouco legivel. Sem prova
   S25, 0.1/0.0.5 abertos.
+
+## 0.0.5dr — mobiliario recua, mao amazon plana, apoio fisico dele
+- Blow/opening nao duplicados (DeepSeek/MCP dono, aguardando
+  palavra da ponta). Variantes lidas no Godot real: A tampo/
+  monitor ride mais estreitos, escuros e recuados, plataforma/
+  apoio titjob menores e braco dele amazon 1,26/1,15 -> 1,16/1,08
+  — mesa deixa de dominar a ride, bracos dela aparecem e par manda
+  no quadro; B bracos titjob mais baixos apontaram a mao e foram
+  rejeitados (cuidado com o feio), mao amazon relaxada demais
+  espalmou; C final A + cabeca ride UP 0,52 -> 0,58, mao amazon
+  moderada (curl 2,00/2,38/2,05, polegar 0,65, aducao 0,35) e
+  fisica dele por base absoluta: tronco assenta pelo canal
+  support/velocidade do corpo e coxa/canela oscilam pelos canais
+  thigh/calf_jiggle sem acumular, pelve/peca intactas. Folha/zoom
+  em scratch fisica005dr-2026-12-18 (folha_005dr, zoom_005dr,
+  cmpA/B/C, zoom_AB).
+- Medidas: ride 92,6/9,0, t25 114,9/7,0 no limite; amazon
+  68,2/99,4, t25 67,5/62,3; base diff 0 px. Diff final x base
+  >10: titjob 37.032, ride 85.499/85.724, amazon 11.147/16.952 px.
+  PASS contact_physics, blow_grossa_xray, internal_anatomy,
+  male_body_toggle, pose_registry_contract (FAILURES 0 onde o
+  teste imprime contador).
+- Residual honesto: amazon garra baixa menor mas presente e ele
+  fundido; ride ele massa reclinada sem rosto/braco legivel;
+  titjob ele fundido a direita e peca pouco legivel. Sem prova
+  S25, 0.1/0.0.5 abertos.
