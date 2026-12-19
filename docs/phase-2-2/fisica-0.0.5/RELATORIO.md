@@ -3016,3 +3016,24 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   cima/baixo separada pela haste, opening badge no zoom,
   maos palidas/fragmentadas e mancha da coxa. Sem prova S25,
   0.1/0.0.5 abertos.
+
+## 0.0.5dx — apoio ride, blob dele menor, par maior no retrato
+- Variantes lidas no Godot real: A bracos dela abrindo em
+  titjob/ride/amazon fragmentou mao titjob e piorou garra
+  amazon — rejeitada, cuidado com o feio; B so ride (braco/
+  antebraco descem e abrem pro apoio com settle support) +
+  tronco dele amazon 0,70->0,66/ride 0,74->0,70 + cadeira
+  titjob/tampo ride mais escuros — braco ride separa do
+  tronco, mobiliario recua; C final B + pull retrato titjob
+  0,78->0,75/amazon 0,86->0,83/ride 0,88->0,85, par maior
+  sem cortar cabelo/pe. Folha/zoom em scratch
+  fisica005dw-2026-12-19 (folha_005dx, zoom_005dx, cmpA/B/C).
+- Medidas: ride 92,6-92,7/9,0, t25 115,0/7,1 no limite;
+  amazon 68,2/99,4, t25 67,6/62,3. PASS contact_physics,
+  blow_grossa_xray, internal_anatomy, male_body_toggle,
+  pose_registry_contract (FAILURES 0 onde o teste imprime
+  contador).
+- Residual honesto: amazon garra baixa e ele fundido; ride
+  ele massa reclinada sem rosto/braco legivel; titjob ele
+  fundido a direita e maos dela fragmentadas no zoom. Sem
+  prova S25, 0.1/0.0.5 abertos.

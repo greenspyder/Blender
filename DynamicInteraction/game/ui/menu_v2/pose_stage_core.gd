@@ -1593,7 +1593,7 @@ func _load_male() -> void:
 	if _pose_id in ["ride", "amazon"]:
 		# 0.0.5ds tronco/ombro dele menos massa fundida (amazon cabeca
 		# escondida POV: o blob e tronco/ombro); pelve/peca intactas.
-		var torso_thin := 0.70 if _pose_id == "amazon" else 0.74 # 0.0.5dv blob tronco dele menor ride/amazon
+		var torso_thin := 0.66 if _pose_id == "amazon" else 0.70 # 0.0.5dx blob tronco dele menor ride/amazon
 		for torso_bone in ["DEF-spine.001", "DEF-spine.002", "DEF-spine.003", "DEF-spine.004", "DEF-spine.005", "DEF-shoulder.L", "DEF-shoulder.R"]:
 			var tbi2 := _male_skeleton.find_bone(torso_bone)
 			if tbi2 >= 0:
@@ -1961,7 +1961,7 @@ func _add_titjob_chair() -> void:
 	chair.name = "TitjobChair"
 	add_child(chair)
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.24, 0.21, 0.18) # 0.0.5ds cadeira titjob recua mais, par manda
+	mat.albedo_color = Color(0.18, 0.16, 0.14) # 0.0.5dx cadeira titjob recua mais, par manda
 	mat.roughness = 0.85
 	# Frente 7: SEM bracos da cadeira — as maos dele nao repousam
 	# neles (nascem a +-233 mm, y 1,35, z 0,08; braco a x +-0,31,
@@ -2013,7 +2013,7 @@ func _add_ride_desk() -> void:
 	wood.albedo_color = Color(0.16, 0.20, 0.30)
 	wood.roughness = 0.85
 	var top_mat := StandardMaterial3D.new()
-	top_mat.albedo_color = Color(0.48, 0.39, 0.29) # 0.0.5dr tampo ride recua mais, par manda
+	top_mat.albedo_color = Color(0.34, 0.28, 0.21) # 0.0.5dx tampo ride recua mais, par manda
 	top_mat.roughness = 0.8
 	var screen := StandardMaterial3D.new()
 	screen.albedo_color = Color(0.75, 0.88, 0.95)
@@ -3650,6 +3650,8 @@ func _apply_player_controls() -> void:
 			elif _pose_id == "titjob":
 				# 0.0.5dm/dn bracos dela descem do rosto pros seios/peca assimetricos (L-0.30/R-0.48, maos em concha sob os seios, areolas visiveis), settle support
 				_skeleton.set_bone_pose_rotation(arm_idx, afr["rot"] * Quaternion(Vector3.RIGHT, (-0.30 if sfx == ".L" else -0.48) - 0.045 * _phys_value("support", 0.0))) # 0.0.5dq settle fisico apoio titjob
+			elif _pose_id == "ride":
+				_skeleton.set_bone_pose_rotation(arm_idx, afr["rot"] * Quaternion(Vector3.RIGHT, -0.22 - 0.025 * _phys_value("support", 0.0)) * Quaternion(Vector3.BACK, (0.18 if sfx == ".L" else -0.18))) # 0.0.5dx bracos ride descem/abrem pro apoio
 			var ajig := 1.0 + 0.015 * _phys_value("arm_jiggle", 0.0) # 0.0.5bl massa do braco fisica, volume conserva
 			_skeleton.set_bone_pose_scale(arm_idx, (afr["scale"] as Vector3) * Vector3(ajig, 1.0, 1.0 / ajig))
 		var thigh_idx := _skeleton.find_bone("DEF-thigh" + sfx)
@@ -3664,6 +3666,8 @@ func _apply_player_controls() -> void:
 				_skeleton.set_bone_pose_rotation(fore_idx, ffr["rot"] * Quaternion(Vector3.RIGHT, (-0.22 if sfx == ".L" else -0.46) - 0.012 * _phys_value("support", 0.0)))
 			elif _pose_id == "titjob":
 				_skeleton.set_bone_pose_rotation(fore_idx, ffr["rot"] * Quaternion(Vector3.RIGHT, (-0.16 if sfx == ".L" else -0.29) - 0.012 * _phys_value("support", 0.0))) # 0.0.5dq antebraco titjob assenta nos seios
+			elif _pose_id == "ride":
+				_skeleton.set_bone_pose_rotation(fore_idx, ffr["rot"] * Quaternion(Vector3.RIGHT, -0.14 - 0.012 * _phys_value("support", 0.0)) * Quaternion(Vector3.BACK, (0.12 if sfx == ".L" else -0.12))) # 0.0.5dx antebraco ride pro apoio
 			var fjig := 1.0 + 0.012 * _phys_value("forearm_jiggle", 0.0) # 0.0.5bn massa do antebraco fisica, volume conserva
 			_skeleton.set_bone_pose_scale(fore_idx, (ffr["scale"] as Vector3) * Vector3(fjig, 1.0, 1.0 / fjig))
 		var sh_idx := _skeleton.find_bone("DEF-shoulder" + sfx)
