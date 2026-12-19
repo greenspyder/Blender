@@ -2803,3 +2803,26 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   esquerda e ele massa reclinada; titjob mao distante fragmentada
   na borda e ele fundido a direita. Sem prova S25, 0.1/0.0.5
   abertos.
+
+## 0.0.5do — ride cabeca no quadro, amazon garra baixa/par maior, titjob mao no quadro
+- Blow/opening nao duplicados (DeepSeek/MCP dono, aguardando
+  palavra da ponta). Variantes lidas no Godot real: A camera ride
+  eye (1.66,1.06,0.14) look (-0.18,0.68,0.04) — cabeca inteira no
+  quadro, par um pouco menor; B braco distante amazon R-0.78/
+  antebraco R-0.46 — garra longe do rosto, apoio settle fisico
+  support/arm_jiggle mantido; C camera titjob eye
+  (-1.45,1.70,1.65) look (0.02,1.05,-0.09) — mao distante no
+  quadro sem fragmentar na borda, areolas/haste legiveis; D final
+  A+B+C + camera amazon eye (1.80,0.95,0.78) — par maior sem
+  cortar perna. Nenhuma variante feia entrou. Folha/zoom em
+  scratch fisica005do-2026-12-18 (folha_005do, zoom_005do).
+  Nota: quota de disco estourou no meio; limpei PNGs de variantes
+  antigas e cache .godot/imported, reimportei e rerodei ate PASS.
+- Medidas: ride 92,6/9,0-9,1, t25 114,9-115,0/7,0-7,1 no limite;
+  amazon 68,1-68,2/99,4, t25 67,6/62,3. PASS contact_physics,
+  blow_grossa_xray, internal_anatomy, male_body_toggle,
+  pose_registry_contract (FAILURES 0).
+- Residual honesto: amazon ele fundido e garra baixa presente;
+  ride rosto ainda quebrado pelo cabelo e ele massa reclinada;
+  titjob ele fundido a direita/mesa dominante. Sem prova S25,
+  0.1/0.0.5 abertos.

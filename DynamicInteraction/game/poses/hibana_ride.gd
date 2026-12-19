@@ -54,8 +54,8 @@ const LINEART_PATH := "res://assets/hibana_lineart.glb"
 # malha62: lateral 3/4 direita como a ref V30 ato 2 (folha_ride):
 # posterior aberto lia massa marrom dele cobrindo a bunda dela;
 # lateral separa o par, bunda/coxa dela e mesa legiveis.
-const CAMERA_EYE := Vector3(1.52, 1.00, 0.02) # 0.0.5dn cabeca no quadro
-const CAMERA_LOOK := Vector3(-0.10, 0.64, 0.04) # 0.0.5dn
+const CAMERA_EYE := Vector3(1.66, 1.06, 0.14) # 0.0.5do cabeca inteira no quadro
+const CAMERA_LOOK := Vector3(-0.18, 0.68, 0.04) # 0.0.5do
 
 
 func camera_eye() -> Vector3:
