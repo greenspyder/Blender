@@ -102,12 +102,12 @@ func sample(t: float) -> Dictionary:
 	# p/ o centro como garra fantasma (variantes renderizadas).
 	# Loop b715df4e: curl de sample negativo cancela parte do curl
 	# da base_pose; dedos leem longos/agrupados, nao cacos curtos.
-	var adduct := {"f_index": -0.08, "f_middle": 0.0, "f_ring": 0.06, "f_pinky": 0.08} # malha58 dedos agrupados, nao leque garra
+	var adduct := {"f_index": -0.30, "f_middle": 0.0, "f_ring": 0.20, "f_pinky": 0.30} # opening: aducao natural completa
 	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
 		for seg in ["01", "02", "03"]:
-			var curl: float = {"01": 0.04, "02": 0.05, "03": 0.03}[seg] # malha60 mao plana espalhada (ref 81)
+			var curl: float = {"01": -0.06, "02": -0.08, "03": -0.05}[seg] # opening: dedos naturais levemente curvados
 			for sfx in [".L", ".R"]:
-				var zz: float = adduct[finger] * a if seg == "01" else 0.0
+				var zz: float = adduct[finger] * opening_amount(t) if seg == "01" else 0.0
 				if sfx == ".R":
 					zz = -zz
 				out["DEF-%s.%s%s" % [finger, seg, sfx]] = {"rot": Vector3(curl * a, 0.0, zz), "pos": Vector3.ZERO}

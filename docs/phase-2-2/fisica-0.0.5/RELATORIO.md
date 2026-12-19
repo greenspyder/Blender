@@ -3473,3 +3473,8 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
 - Decisao: reverter o codigo de 6ccaecb1 mantendo este registro; frente local
   0.0.5el preservada. Kimi segue dono da finalizacao blow/opening sobre a
   base revertida. Sem prova no S25; 0.1/0.0.5 abertos.
+
+## Kimi — blow/opening finalizado sobre 2124480f
+- Rebase sobre a ponta confirmada por ls-remote, sem reaplicar a regressão DeepSeek. Folha final referência/base/candidata na mesma câmera: [blow/opening](blow_opening_kimi/folha_final_2124480.png).
+- Blow com selo legível sem oclusão escura; bochecha/torus da base após rejeitar fio grosso e gota das variantes. Medidas idênticas à base: funda 120/71,5 mm, rasa 46/74,7, lateral 0,0. Opening remove calcinha/mancha e revela sulco/lábios; sulco 77,3 -> 25,8 mm na nova base, perfil 1,002.
+- Seis testes focados PASS/FAILURES 0, incluindo blow_opening_contact atualizado. Sem prova Android/S25. Iterações, MCPs e limites: [relatório Kimi](blow_opening_kimi/README.md).
