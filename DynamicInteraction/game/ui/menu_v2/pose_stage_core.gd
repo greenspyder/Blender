@@ -120,7 +120,7 @@ const BODY_SEP := {
 	"boner": Vector3(-0.006, -0.015, -0.013),
 	"ass": Vector3(-0.087, -0.015, 0.002),
 	"cum": Vector3(-0.015, 0.005, 0.035),
-	"titjob": Vector3(0.26, 0.0, 0.22), "blow": Vector3.ZERO, "blow_grossa": Vector3.ZERO,
+	"titjob": Vector3(0.29, 0.0, 0.25), "blow": Vector3.ZERO, "blow_grossa": Vector3.ZERO,
 }
 ## Fracao do afastamento que a PECA acompanha (Lucas 2026-12-16,
 ## ride/amazon): afastar par inteiro pagava em engajamento (amazon
@@ -3612,18 +3612,18 @@ func _apply_player_controls() -> void:
 			var fr := _frame_bone("DEF-ass" + sfx, offsets)
 			_skeleton.set_bone_pose_rotation(ass_idx,
 				fr["rot"] * Quaternion(Vector3.UP, _controles.buttock_roll(side, _phys_value("buttock_" + side, float(_controles.buttock[side]["value"])) if _controles.opening_manual else float(_controles.buttock[side]["value"])))
-				* Quaternion(Vector3.RIGHT, 0.070 * _phys_value("buttock_jiggle", 0.0))) # 0.0.5cx balanco fisico gira a banda, nao so escala
+				* Quaternion(Vector3.RIGHT, 0.085 * _phys_value("buttock_jiggle", 0.0))) # 0.0.5cx balanco fisico gira a banda, nao so escala
 			# 0.0.5as corretivo flexao sandbox: delta so profundidade na fonte (X travado, frente/tras preservadas); escala do osso so jiggle fisico
-			var bjig := (1.0 if _pose_id in ["ride", "ass", "amazon", "titjob"] else 1.0) * (1.0 + 0.060 * _phys_value("buttock_jiggle", 0.0))
+			var bjig := (1.0 if _pose_id in ["ride", "ass", "amazon", "titjob"] else 1.0) * (1.0 + 0.070 * _phys_value("buttock_jiggle", 0.0))
 			_skeleton.set_bone_pose_scale(ass_idx, (fr["scale"] as Vector3) * Vector3(1.0 / sqrt(bjig), bjig, 1.0 / sqrt(bjig)))
 		var br_idx := _skeleton.find_bone("DEF-breast" + sfx)
 		if br_idx >= 0:
 			var bfr := _frame_bone("DEF-breast" + sfx, offsets)
 			_skeleton.set_bone_pose_rotation(br_idx,
 				bfr["rot"] * Quaternion(Vector3.UP, _controles.breast_turn(side, _phys_value("breast_" + side, float(_controles.breast[side]["value"]))))
-				* Quaternion(Vector3.RIGHT, 0.140 * _phys_value("breast_jiggle", 0.0))) # 0.0.5cj balanco fisico gira, nao so escala
+				* Quaternion(Vector3.RIGHT, 0.160 * _phys_value("breast_jiggle", 0.0))) # 0.0.5cj balanco fisico gira, nao so escala
 			var dent := 1.0 - 0.12 * _phys_value("hand_mass", 0.0) * _phys_value("breast_" + side, 0.0) # 0.0.5f mao-massa denta
-			var jig := 1.0 + 0.070 * _phys_value("breast_jiggle", 0.0) # 0.0.5h balanco fisico, volume conserva
+			var jig := 1.0 + 0.080 * _phys_value("breast_jiggle", 0.0) # 0.0.5h balanco fisico, volume conserva
 			_skeleton.set_bone_pose_scale(br_idx,
 				(bfr["scale"] as Vector3) * _controles.breast_scale(side, _phys_value("breast_" + side, float(_controles.breast[side]["value"]))) * Vector3((1.0 + (1.0 - dent) * 0.5) / sqrt(jig), dent * jig, (1.0 + (1.0 - dent) * 0.5) / sqrt(jig)))
 		var arm_idx := _skeleton.find_bone("DEF-upper_arm" + sfx)
@@ -3634,7 +3634,7 @@ func _apply_player_controls() -> void:
 		var thigh_idx := _skeleton.find_bone("DEF-thigh" + sfx)
 		if thigh_idx >= 0:
 			var tfr := _frame_bone("DEF-thigh" + sfx, offsets)
-			var tjig := 1.0 + 0.032 * _phys_value("thigh_jiggle", 0.0) # 0.0.5cy coxa macia fisica mais presente # 0.0.5l massa da coxa fisica, comprimento/apoio intactos
+			var tjig := 1.0 + 0.040 * _phys_value("thigh_jiggle", 0.0) # 0.0.5cy coxa macia fisica mais presente # 0.0.5l massa da coxa fisica, comprimento/apoio intactos
 			_skeleton.set_bone_pose_scale(thigh_idx, (tfr["scale"] as Vector3) * Vector3(tjig, 1.0, 1.0 / tjig))
 		var fore_idx := _skeleton.find_bone("DEF-forearm" + sfx)
 		if fore_idx >= 0:
@@ -4610,18 +4610,20 @@ func _apply_appearance_fixes() -> void:
 				if tidx >= 0:
 					var tcur: Quaternion = _skeleton.get_bone_pose_rotation(tidx)
 					_skeleton.set_bone_pose_rotation(tidx, tcur * Quaternion(Vector3(1, 0, 0), 0.8)) # 0.0.5df polegar menos espalmado
-	if _pose_id == "amazon":
+	if _pose_id in ["amazon", "titjob"]:
 		# 0.0.5dg aducao agrupa os dedos sem aumentar o curl/gaiola.
+		# 0.0.5di titjob entra a meia dose; amazon ganha a ponta do dedo.
+		var adduct_scale := 1.0 if _pose_id == "amazon" else 0.55
 		var adduct := {"f_index": 0.32, "f_middle": 0.10, "f_ring": -0.10, "f_pinky": -0.32}
 		for finger in adduct.keys():
 			for side in ["L", "R"]:
-				for seg in ["01", "02"]:
+				for seg in ["01", "02", "03"]:
 					var fidx := _skeleton.find_bone("DEF-%s.%s.%s" % [finger, seg, side])
 					if fidx >= 0:
 						var fcur: Quaternion = _skeleton.get_bone_pose_rotation(fidx)
 						var side_sign := 1.0 if side == "L" else -1.0
-						var seg_gain := 1.0 if seg == "01" else 0.5
-						_skeleton.set_bone_pose_rotation(fidx, fcur * Quaternion(Vector3.BACK, float(adduct[finger]) * seg_gain * side_sign))
+						var seg_gain := 1.0 if seg == "01" else (0.5 if seg == "02" else 0.25)
+						_skeleton.set_bone_pose_rotation(fidx, fcur * Quaternion(Vector3.BACK, float(adduct[finger]) * adduct_scale * seg_gain * side_sign))
 	# 0.0.5dc pulso em concha: mao dela menos garra espalmada
 	if _pose_id in ["amazon", "titjob"]:
 		for side in ["L", "R"]:
@@ -4630,6 +4632,8 @@ func _apply_appearance_fixes() -> void:
 				var wcur: Quaternion = _skeleton.get_bone_pose_rotation(widx)
 				var cup := 0.85 if _pose_id == "amazon" else 0.45 # 0.0.5df pulso em concha mais fechado
 				_skeleton.set_bone_pose_rotation(widx, wcur * Quaternion(Vector3(1, 0, 0), cup))
+				var wscale: Vector3 = _skeleton.get_bone_pose_scale(widx)
+				_skeleton.set_bone_pose_scale(widx, wscale * 0.84) # 0.0.5di mao menor, menos garra/fragmento
 
 
 ## Guarda-roupa V30 (D-N7): o vestido branco comprido sai — no V30 nao ha
