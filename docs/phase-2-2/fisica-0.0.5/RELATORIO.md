@@ -2547,3 +2547,21 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   legivel; ride ele massa reclinada, rosto dela quebrado
   pelo cabelo; amazon garra/apontando e ele fundido seguem.
   Diferenca ref x jogo reconhecivel.
+
+## 0.0.5cz — enquadramento retrato titjob/ride/amazon
+- Blow/opening nao duplicados (DeepSeek/MCP dono). Variantes
+  Godot real: A pull titjob 1,02->0,94, amazon 1,04->1,14,
+  ride 1,12->1,20, mira titjob +x/-y menor, amazon/ride
+  +0,02 y — par maior titjob, ride/amazon mais inteiros;
+  B final pull titjob 0,90, amazon 1,22, ride 1,26 — titjob
+  fecha sem vazio lateral, ride cabelo/cadeira inteiros,
+  amazon pe dele entra no quadro. Folha/zoom em scratch
+  fisica005cz-2026-12-18 (folha_005cz, zoom_005cz).
+- Medidas: ride 92,5/9,4, t25 115,0/7,4 no limite;
+  amazon 68,6/99,4, t25 67,7/62,3. PASS contact_physics,
+  blow_grossa_xray, internal_anatomy, male_body_toggle,
+  pose_registry_contract (FAILURES 0).
+- Residual honesto: titjob ele fundido e peca pouco legivel,
+  bico inferior da nadega; ride ele massa reclinada, rosto
+  dela quebrado pelo cabelo; amazon garra/apontando e ele
+  fundido seguem. Diferenca ref x jogo reconhecivel.
