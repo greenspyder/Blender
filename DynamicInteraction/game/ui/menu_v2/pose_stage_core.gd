@@ -1565,11 +1565,11 @@ func _load_male() -> void:
 		for spine_bone in ["DEF-spine.001", "DEF-spine.002", "DEF-spine.003"]:
 			var sbi := _male_skeleton.find_bone(spine_bone)
 			if sbi >= 0:
-				_spin_bone(sbi, Vector3.RIGHT, 1.10) # 0.0.5dq tronco dele recua mais da janela titjob
+				_spin_bone(sbi, Vector3.RIGHT, 1.18) # 0.0.5du tronco dele recua mais da janela titjob
 				# malha77: reclina 0,96x3 + lean -0,64x3 + yaw -0,19x3 (malha76: 0,88/-0,58)
 				# abre a janela central (olho/choker/seio dela aparecem);
 				# yaw +0,16 fechava e -0,22 apontava o ombro — rejeitados.
-				_spin_bone(sbi, Vector3.BACK, -0.76) # 0.0.5dq lean titjob sai do centro direito
+				_spin_bone(sbi, Vector3.BACK, -0.84) # 0.0.5du lean titjob sai do centro direito
 				_spin_bone(sbi, Vector3.UP, -0.19)
 		# malha77/82/83/84/85: tronco/ombro dele 0,78 (87: pernas assimetricas compensam a janela), coxa 0,68, braco 0,86/0,58 so na titjob (0,40 lia
 		# emaciado; reclina/lean compensam a janela) (escala
@@ -1593,7 +1593,7 @@ func _load_male() -> void:
 	if _pose_id in ["ride", "amazon"]:
 		# 0.0.5ds tronco/ombro dele menos massa fundida (amazon cabeca
 		# escondida POV: o blob e tronco/ombro); pelve/peca intactas.
-		var torso_thin := 0.80 if _pose_id == "amazon" else 0.82
+		var torso_thin := 0.74 if _pose_id == "amazon" else 0.77 # 0.0.5du blob tronco dele menor ride/amazon
 		for torso_bone in ["DEF-spine.001", "DEF-spine.002", "DEF-spine.003", "DEF-spine.004", "DEF-spine.005", "DEF-shoulder.L", "DEF-shoulder.R"]:
 			var tbi2 := _male_skeleton.find_bone(torso_bone)
 			if tbi2 >= 0:
@@ -3718,6 +3718,10 @@ func _apply_player_controls() -> void:
 				# 0.0.5dp cabeca dela vira p/ camera: rosto limpa das
 				# barras de cabelo, rabo de cavalo legivel atras.
 				_skeleton.set_bone_pose_rotation(neck_idx, nfr["rot"] * Quaternion(Vector3.UP, 0.58) * Quaternion(Vector3.RIGHT, -0.08)) # 0.0.5dq rosto ride mais 3/4, olho fora das barras
+			elif _pose_id == "amazon":
+				# 0.0.5du cabeca dela amazon vira p/ camera: rosto limpa
+				# das barras de cabelo como na ride.
+				_skeleton.set_bone_pose_rotation(neck_idx, nfr["rot"] * Quaternion(Vector3.UP, 0.50) * Quaternion(Vector3.RIGHT, -0.05 - 0.02 * _phys_value("support", 0.0))) # 0.0.5du settle fisico pescoco amazon
 		var hip_idx := _skeleton.find_bone("DEF-spine")
 		if hip_idx >= 0:
 			var hfr := _frame_bone("DEF-spine", offsets)
