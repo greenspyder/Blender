@@ -3605,16 +3605,16 @@ func _apply_player_controls() -> void:
 			_skeleton.set_bone_pose_rotation(ass_idx,
 				fr["rot"] * Quaternion(Vector3.UP, _controles.buttock_roll(side, _phys_value("buttock_" + side, float(_controles.buttock[side]["value"])) if _controles.opening_manual else float(_controles.buttock[side]["value"]))))
 			# 0.0.5as corretivo flexao sandbox: delta so profundidade na fonte (X travado, frente/tras preservadas); escala do osso so jiggle fisico
-			var bjig := (1.0 if _pose_id in ["ride", "ass", "amazon", "titjob"] else 1.0) * (1.0 + 0.028 * _phys_value("buttock_jiggle", 0.0))
+			var bjig := (1.0 if _pose_id in ["ride", "ass", "amazon", "titjob"] else 1.0) * (1.0 + 0.040 * _phys_value("buttock_jiggle", 0.0))
 			_skeleton.set_bone_pose_scale(ass_idx, (fr["scale"] as Vector3) * Vector3(1.0 / sqrt(bjig), bjig, 1.0 / sqrt(bjig)))
 		var br_idx := _skeleton.find_bone("DEF-breast" + sfx)
 		if br_idx >= 0:
 			var bfr := _frame_bone("DEF-breast" + sfx, offsets)
 			_skeleton.set_bone_pose_rotation(br_idx,
 				bfr["rot"] * Quaternion(Vector3.UP, _controles.breast_turn(side, _phys_value("breast_" + side, float(_controles.breast[side]["value"]))))
-				* Quaternion(Vector3.RIGHT, 0.085 * _phys_value("breast_jiggle", 0.0))) # 0.0.5cj balanco fisico gira, nao so escala
+				* Quaternion(Vector3.RIGHT, 0.105 * _phys_value("breast_jiggle", 0.0))) # 0.0.5cj balanco fisico gira, nao so escala
 			var dent := 1.0 - 0.12 * _phys_value("hand_mass", 0.0) * _phys_value("breast_" + side, 0.0) # 0.0.5f mao-massa denta
-			var jig := 1.0 + 0.058 * _phys_value("breast_jiggle", 0.0) # 0.0.5h balanco fisico, volume conserva
+			var jig := 1.0 + 0.070 * _phys_value("breast_jiggle", 0.0) # 0.0.5h balanco fisico, volume conserva
 			_skeleton.set_bone_pose_scale(br_idx,
 				(bfr["scale"] as Vector3) * _controles.breast_scale(side, _phys_value("breast_" + side, float(_controles.breast[side]["value"]))) * Vector3((1.0 + (1.0 - dent) * 0.5) / sqrt(jig), dent * jig, (1.0 + (1.0 - dent) * 0.5) / sqrt(jig)))
 		var arm_idx := _skeleton.find_bone("DEF-upper_arm" + sfx)

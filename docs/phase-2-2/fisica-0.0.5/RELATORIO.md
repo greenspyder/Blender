@@ -2459,3 +2459,27 @@ a pele até a entrada), híbrido de apoio (`hybrid_controller.gd`).
   fonte), maos palidas, mancha coxa, badge zoom maximo,
   franja domo menor, rosto chato. Diferenca ref x jogo segue
   reconhecivel.
+
+## 0.0.5cv — titjob/ride/amazon par inteiro, nadega arco, jiggle fisico
+- Blow/opening nao duplicados (DeepSeek/MCP no browser e dono).
+  Variantes Godot real: A camera retrato titjob pull 0,96,
+  amazon 0,92, ride 0,90 — ride aproximou demais; B titjob
+  1,02/amazon 0,98/ride 1,12 — par inteiro; C B + mira titjob
+  centrando par/peca e topo vazio menor — ele/peca saem da
+  borda direita; D amazon curl menor 1,35/1,75/1,55 virou
+  apontando/esqueletico, rejeitada; E final C + corretivo
+  vertical da nadega moderado (toparc -0,082, tuck y 0,078,
+  tuck z 0,088; so flexao, X travado, base diff 0) e jiggle
+  fisico aplicado mais presente (nadega 0,028->0,040, seio
+  gira 0,085->0,105 e escala 0,058->0,070, volume conservado,
+  forma H16 intacta). Folha/zoom em scratch
+  fisica005cv-2026-12-18 (folha_005cv, zoom_005cv).
+- Medidas: blow funda 149,9 / rasa 67,2 mm, lateral 0,0/0,0,
+  dobra 10,4/4,6; ride 92,4-92,5/9,4, t25 115,0/7,4 no
+  limite; amazon 68,6/99,4. PASS contact_physics,
+  blow_grossa_xray, internal_anatomy, male_body_toggle,
+  pose_registry_contract (FAILURES 0).
+- Residual honesto: titjob ele emaciado/fundido e peca pouco
+  legivel; ride ele massa reclinada e rosto dela quebrado pelo
+  cabelo; amazon garra/apontando e ele fundido seguem; areola
+  ainda gota no zoom. Diferenca ref x jogo reconhecivel.

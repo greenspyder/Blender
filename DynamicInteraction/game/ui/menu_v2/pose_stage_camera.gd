@@ -9,11 +9,17 @@ func _frame_camera() -> void:
 		eye = _pose.camera_eye()
 		look = _pose.camera_look()
 		var vp0 := _camera.get_viewport().get_visible_rect().size
-		if vp0.y > vp0.x and _pose_id in ["ass", "titjob", "amazon"]:
+		if vp0.y > vp0.x and _pose_id in ["ass", "titjob", "amazon", "ride"]:
 			# malha61 retrato (celular): camera de paisagem deixava o par
 			# na metade inferior com topo vazio. Fecha na mesma linha de
 			# mira so no retrato; paisagem intacta.
-			var pull_p := 0.70 if _pose_id == "ass" else (0.82 if _pose_id == "titjob" else 0.82) # 0.0.5ci titjob par inteiro, peitos sem dominar
+			var pull_p := 0.70 if _pose_id == "ass" else (1.02 if _pose_id == "titjob" else (1.04 if _pose_id == "amazon" else 1.12)) # 0.0.5cv par inteiro no retrato, sem cortar peca/maos
+			if _pose_id == "titjob":
+				look += Vector3(0.07, -0.06, 0.10) # 0.0.5cv centra par/peca, topo vazio menor
+			elif _pose_id == "amazon":
+				look.y -= 0.04 # 0.0.5cv topo vazio menor
+			elif _pose_id == "ride":
+				look.y -= 0.03 # 0.0.5cv topo vazio menor
 			eye = look + (eye - look) * pull_p
 		if _pose_id == "blow_grossa":
 			# GAP 1 (PLANO_GLM_BLOW_REFERENCIAS §GAP 1): composição

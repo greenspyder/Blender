@@ -285,10 +285,10 @@ static func _field_mesh(mi: MeshInstance3D, w_mean: float, w_l: float, w_r: floa
 			# dobra inferior sobe (squash sentado), X travado frente/tras
 			var d := Vector3(
 				sgn * (LAT * wall + TOPARC_X * toparc) * env_side,
-				(-0.070 * toparc + 0.060 * tuck) * env_side,
+				(-0.082 * toparc + 0.078 * tuck) * env_side,
 				(DEPTH * groove * env_mean - CROWN * crown * env_side \
 				- BRIDGE * bridge * env_side - TOPARC * toparc * env_side - LOWARC * lowarc * env_side) * arc_win \
-				+ 0.070 * tuck * env_side) # 0.0.5cr tuck suave: perfil sem prateleira quadrada
+				+ 0.088 * tuck * env_side) # 0.0.5cv tuck moderado: dobra fecha em arco sem bico
 			# 0.0.5co clamp suave: plato do clamp duro lia quadrado
 			var dl := d.length()
 			if dl > 0.0001:
