@@ -39,10 +39,23 @@ func _sulco(st: Node3D) -> float:
 
 func _run() -> void:
 	var bs := await _stage("blow_grossa")
-	var ring := bs.get("_lip_ring") as MeshInstance3D
-	var cavity := bs.get("_oral_cavity") as MeshInstance3D
-	check(ring != null and ring.visible, "selo labial presente e visivel")
-	check(cavity != null and cavity.visible, "cavidade visivel: boca le aberta na retirada")
+	# 0.0.5fg boca fonte fenda->bolsa: selo e a propria boca
+	# (morph boca_abre dirigido por contato + bolsa na malha);
+	# anel/pads/cavidade runtime aposentados (fio rosa/disco).
+	var boca_morph := -1.0
+	var boca_bolsa := false
+	for node in bs.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if mi.mesh is ArrayMesh:
+			for b in mi.mesh.get_blend_shape_count():
+				if String(mi.mesh.get_blend_shape_name(b)) == "boca_abre":
+					boca_morph = mi.get_blend_shape_value(b)
+			for sf in mi.mesh.get_surface_count():
+				var m := mi.mesh.surface_get_material(sf)
+				if m != null and String(m.resource_name) == "rosto.boca.bolsa":
+					boca_bolsa = true
+	check(boca_morph > 0.3, "selo labial na fonte: morph boca_abre aberto por contato")
+	check(boca_bolsa, "bolsa oral na fonte: boca le aberta na retirada")
 	for t in [0.05, 0.30, 0.62, 0.95, 1.40, 2.20, 2.73]:
 		bs.set("_time", t)
 		for _i in 4:

@@ -1147,7 +1147,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			pmat.roughness = 0.55
 			pad.material_override = pmat
 			pad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			pad.visible = true # 0.0.5dy fita labial chata visivel, massa cima/baixo da haste
+			pad.visible = false # 0.0.5fg fonte fenda/bolsa+morph substitui pads disco # 0.0.5dy fita labial chata visivel, massa cima/baixo da haste
 			add_child(pad)
 			_lip_pads.append(pad)
 		_oral_cavity = MeshInstance3D.new()
@@ -1162,7 +1162,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		cmat.roughness = 0.9
 		_oral_cavity.material_override = cmat
 		_oral_cavity.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		_oral_cavity.visible = true # 0.0.5br bolsa oral interior
+		_oral_cavity.visible = false # 0.0.5fg bolsa na fonte substitui cavidade solta # 0.0.5br bolsa oral interior
 		add_child(_oral_cavity)
 	# malha34: blush e primitiva do GLB; SuckMark fica (contato/succao).
 	if _clavicle.is_empty():
@@ -1240,6 +1240,21 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	var ring_up := (upv * cos(ring_tilt) + axis * sin(ring_tilt)).normalized()
 	var ring_axis := (-upv * sin(ring_tilt) + axis * cos(ring_tilt)).normalized()
 	var mouth_phys := _phys_value("mouth_open", 0.7) # 0.0.5bj abertura fisica escala o selo
+	# 0.0.5fg boca fonte fenda->bolsa: morph boca_abre dirigido pelo
+	# contato fisico (mouth_open), nao por fase autorada; queixo nao
+	# avanca, so o labio da fonte abre ao redor da haste.
+	if _model != null:
+		for node in _model.find_children("*", "MeshInstance3D", true, false):
+			var bmi := node as MeshInstance3D
+			if bmi.mesh == null or not (bmi.mesh is ArrayMesh):
+				continue
+			for b in bmi.mesh.get_blend_shape_count():
+				if String(bmi.mesh.get_blend_shape_name(b)) == "boca_abre":
+					bmi.set_blend_shape_value(b, clampf(mouth_phys, 0.0, 1.0))
+					# 0.0.5fg sonda: fio rosa vertical na bochecha era o
+					# arco lateral do LipRing; com a fenda/bolsa na fonte
+					# o anel sai e o selo e a propria boca.
+					_lip_ring.visible = false
 	var ring_basis := Basis(side * ring_r * 1.02, ring_up * ring_r * 0.78 * lerpf(1.00, 1.04, shallow) * lerpf(0.96, 1.06, clampf(mouth_phys, 0.0, 1.0)),
 		ring_axis * ring_r * lerpf(0.88, 1.05, shallow))
 	var ring_c: Vector3 = origin.lerp(fr["lip_c"], lerpf(0.86, 0.90, shallow) + 0.03 * suction) + cam_radial0 * 0.002 # 0.0.5bq selo colado plano labial # 0.0.5bh selo na frente da haste no perfil # 0.0.5bd selo frente da haste # 0.0.5bc centro do selo p/ camera, sem flutuar # olhos25: centro na boca, arco nao flutua na bochecha # olhos24: arco encostado, nao na frente da bochecha # olhos21: arco sobre a haste sem argola
@@ -1281,8 +1296,8 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# Camada 2: ponta maior e mais a frente na rasa — a ponta tem de
 	# ficar visivel sob a haste (refs novas; d9988248 t=1,5 s).
 	# 0.0.5en lingua estreita com espessura, sem pa plana
-	var tongue_basis := Basis(side * (0.0048 + 0.0007 * shallow),
-		upv * (0.0038 + 0.0017 * shallow), axis * (0.006 + 0.005 * shallow)) # 0.0.5ew lingua menor/chata, sem bola pendurada # 0.0.5bd # malha88 lingua sob a haste legivel # olhos19: lingua recolhe na funda # olhos19: lingua sob a haste legivel
+	var tongue_basis := Basis(side * (0.0036 + 0.0005 * shallow),
+		upv * (0.0028 + 0.0012 * shallow), axis * (0.0045 + 0.0035 * shallow)) # 0.0.5fg lingua menor, sem oval solto # 0.0.5ew lingua menor/chata, sem bola pendurada # 0.0.5bd # malha88 lingua sob a haste legivel # olhos19: lingua recolhe na funda # olhos19: lingua sob a haste legivel
 	var tongue_pos := ring_c - axis * (0.006 + 0.030 * shallow + 0.012 * maxf(lip_pull, 0.0)) \
 		- upv * (ring_r * lerpf(0.88, 0.92, shallow)) # 0.0.5bb lingua encaixada, sem oval solto # olhos20: lingua encaixada sob a haste # olhos19: pressiona a haste
 	_tongue_tip.global_transform = Transform3D(tongue_basis, tongue_pos)
@@ -1454,6 +1469,9 @@ func _blow_flush() -> void:
 		var bw: Dictionary = _blow_bw[id] if _blow_bw.has(id) else {}
 		var mesh := mi.mesh as ArrayMesh
 		var rebuilt := ArrayMesh.new()
+		rebuilt.blend_shape_mode = mesh.blend_shape_mode
+		for b in mesh.get_blend_shape_count():
+			rebuilt.add_blend_shape(mesh.get_blend_shape_name(b))
 		for s in mesh.get_surface_count():
 			var arr: Array = mesh.surface_get_arrays(s)
 			if over.has(s):
@@ -1467,7 +1485,7 @@ func _blow_flush() -> void:
 				var rec: Dictionary = bw[s]
 				arr[Mesh.ARRAY_BONES] = rec["b"]
 				arr[Mesh.ARRAY_WEIGHTS] = rec["w"]
-			rebuilt.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+			rebuilt.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr, mesh.surface_get_blend_shape_arrays(s))
 			rebuilt.surface_set_material(rebuilt.get_surface_count() - 1, mesh.surface_get_material(s))
 		mi.mesh = rebuilt
 

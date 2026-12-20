@@ -4984,6 +4984,8 @@ func _override_skin_hair_albedo() -> void:
 				dup.cull_mode = BaseMaterial3D.CULL_DISABLED
 			if nm == "skin.nipple.005":
 				dup.vertex_color_use_as_albedo = true # malha48: gradiente areola/bico no COLOR_0
+			if nm == "skin.lips":
+				dup.vertex_color_use_as_albedo = true # 0.0.5fg gradiente do rim fenda/bolsa no COLOR_0
 			if nm == "skin.001":
 				# COLOR_0 mescla cor nadega/costas/lados (2026-12-16); sem
 				# isto o importador ignora a cor por vertice da pele.
