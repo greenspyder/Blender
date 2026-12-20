@@ -1092,7 +1092,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		sph.rings = 12
 		_tongue_tip.mesh = sph
 		var tongue_mat := StandardMaterial3D.new()
-		tongue_mat.albedo_color = Color(0.88, 0.52, 0.52) # olhos20: lingua menos saturada
+		tongue_mat.albedo_color = Color(0.82, 0.50, 0.50) # 0.0.5fj menos saturada # olhos20: lingua menos saturada
 		tongue_mat.cull_mode = BaseMaterial3D.CULL_DISABLED # base (side,up,axis) determinante negativo: sem isto a esfera some
 		tongue_mat.roughness = 0.42
 		_tongue_tip.material_override = tongue_mat
@@ -1296,8 +1296,8 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# Camada 2: ponta maior e mais a frente na rasa — a ponta tem de
 	# ficar visivel sob a haste (refs novas; d9988248 t=1,5 s).
 	# 0.0.5en lingua estreita com espessura, sem pa plana
-	var tongue_basis := Basis(side * (0.0036 + 0.0005 * shallow),
-		upv * (0.0028 + 0.0012 * shallow), axis * (0.0045 + 0.0035 * shallow)) # 0.0.5fg lingua menor, sem oval solto # 0.0.5ew lingua menor/chata, sem bola pendurada # 0.0.5bd # malha88 lingua sob a haste legivel # olhos19: lingua recolhe na funda # olhos19: lingua sob a haste legivel
+	var tongue_basis := Basis(side * (0.0030 + 0.0004 * shallow),
+		upv * (0.0023 + 0.0009 * shallow), axis * (0.0038 + 0.0026 * shallow)) # 0.0.5fj lingua menor, sem pontinho rosa na retirada # 0.0.5fg lingua menor, sem oval solto # 0.0.5ew lingua menor/chata, sem bola pendurada # 0.0.5bd # malha88 lingua sob a haste legivel # olhos19: lingua recolhe na funda # olhos19: lingua sob a haste legivel
 	var tongue_pos := ring_c - axis * (0.006 + 0.030 * shallow + 0.012 * maxf(lip_pull, 0.0)) \
 		- upv * (ring_r * lerpf(0.88, 0.92, shallow)) # 0.0.5bb lingua encaixada, sem oval solto # olhos20: lingua encaixada sob a haste # olhos19: pressiona a haste
 	_tongue_tip.global_transform = Transform3D(tongue_basis, tongue_pos)
