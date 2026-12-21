@@ -1172,7 +1172,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			psph.radial_segments = 24; psph.rings = 12
 			pad.mesh = psph
 			var pmat := StandardMaterial3D.new()
-			pmat.albedo_color = Color(0.88, 0.58, 0.52) # 0.0.5hk labio rosa pele, nao bola branca # 0.0.5fb labio tom pele menos bolinha # 0.0.5fa labio palido pele, sem bolinha rosa # 0.0.5ew labio mais palido, sem bolinha rosa saturada
+			pmat.albedo_color = Color(0.82, 0.47, 0.43) # 0.0.5ia selo retirada legivel # 0.0.5hk labio rosa pele, nao bola branca # 0.0.5fb labio tom pele menos bolinha # 0.0.5fa labio palido pele, sem bolinha rosa # 0.0.5ew labio mais palido, sem bolinha rosa saturada
 			pmat.cull_mode = BaseMaterial3D.CULL_DISABLED
 			pmat.roughness = 0.55
 			pad.material_override = pmat
@@ -1303,11 +1303,11 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		var pad_h := 0.0075 + 0.0025 * mouth_phys # 0.0.5hq massa labial menor sem pontinha
 		var contact_c: Vector3 = (origin - axis * 0.010).lerp(fr["lip_c"], 0.35) - upv * 0.002 # 0.0.5hq centro sobe, labio superior sem bico
 		_lip_pads[0].global_transform = Transform3D(
-			Basis(side * ring_r * 0.95, upv * pad_h, axis * 0.007),
-			contact_c + upv * gap + cam_radial0 * ring_r * 0.02 - axis * (0.002 + 0.001 * maxf(lip_pull, 0.0))) # 0.0.5hv projecao teto 1mm
+			Basis(side * ring_r * 1.08, upv * pad_h, axis * 0.008),
+			contact_c + upv * gap + cam_radial0 * ring_r * 0.06 - axis * (0.002 + 0.001 * maxf(lip_pull, 0.0))) # 0.0.5hv projecao teto 1mm
 		_lip_pads[1].global_transform = Transform3D(
 			Basis(side * ring_r * 0.97, upv * (pad_h * 1.05), axis * 0.007),
-			contact_c - upv * (gap * 0.82 + 0.002 * mouth_phys) + cam_radial0 * ring_r * 0.02 - axis * (0.002 + 0.001 * maxf(lip_pull, 0.0))) # 0.0.5hq inferior grudado haste
+			contact_c - upv * (gap * 0.82 + 0.002 * mouth_phys) + cam_radial0 * ring_r * 0.06 - axis * (0.002 + 0.001 * maxf(lip_pull, 0.0))) # 0.0.5hq inferior grudado haste
 		_oral_cavity.global_transform = Transform3D(
 			Basis(side * ring_r * 0.98, upv * gap * 1.35, axis * 0.038), # 0.0.5hw fundo legivel sem blob atras selo
 			origin.lerp(fr["lip_c"], 0.35) + upv * 0.006 + axis * 0.014 + cam_radial0 * ring_r * 0.30) # 0.0.5hx fundo legivel estreito/alto sem blob fundo atras selo visivel perfil
