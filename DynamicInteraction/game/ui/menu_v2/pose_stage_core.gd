@@ -4422,7 +4422,30 @@ func _apply_inserted_bend() -> void:
 		# dobrar 16deg nele jogava a haste -36 mm abaixo dos labios (varando o queixo).
 		# Dobrar suavemente na porcao inserida (DEF-Bone.001) mantem a haste
 		# centrada em lip_c e curva so a ponta na garganta.
-		var use_deg := bend_deg * 0.45 if _pose_id == "blow_grossa" else bend_deg
+		var _bend_use_env := OS.get_environment("BEND_USE")
+		var _bend_use := float(_bend_use_env) if _bend_use_env != "" else 1.0 # 0.0.5ii dobra total gelatinosa
+		var use_deg := bend_deg * _bend_use if _pose_id == "blow_grossa" else bend_deg
+		var _bend_mid_env := OS.get_environment("BEND_MID")
+		var _bend_mid := float(_bend_mid_env) if _bend_mid_env != "" else 0.45 # 0.0.5ii distribuida meio+ponta
+		if _pose_id == "blow_grossa" and _bend_mid > 0.001:
+			# Dobra gelatinosa distribuida: meio da haste gira uma
+			# fracao e a ponta completa, sem vinco num osso so.
+			var mid_idx := _penis_skeleton.find_bone("DEF-Bone.002")
+			var mid_parent := _penis_skeleton.find_bone("DEF-Bone")
+			if mid_idx >= 0 and mid_parent >= 0:
+				var gseg1 := (gb1 - gb0).normalized()
+				var mid_deg := use_deg * _bend_mid
+				var desired_m := (Basis(gside, -deg_to_rad(mid_deg)) * gseg1).normalized()
+				var qd_m := Quaternion(gseg1, desired_m)
+				var parent_m := _penis_skeleton.get_bone_global_pose(mid_parent).basis.orthonormalized()
+				var rest_m := _penis_skeleton.get_bone_rest(mid_idx).basis.orthonormalized()
+				var frame_m := parent_m * rest_m
+				var q_local_m := Quaternion(frame_m.inverse() * Basis(qd_m) * frame_m)
+				_penis_skeleton.set_bone_pose_rotation(mid_idx, q_local_m * base_rot)
+				gb1 = _piece_bone_world("DEF-Bone.002")
+				gb2 = _piece_bone_world("DEF-Bone.001")
+				gseg2 = (gb2 - gb1).normalized()
+				use_deg = use_deg * (1.0 - _bend_mid)
 		var bend_idx := _penis_skeleton.find_bone("DEF-Bone.001") if _pose_id == "blow_grossa" else _piece_bend_idx
 		var parent_idx := _penis_skeleton.find_bone("DEF-Bone.002") if _pose_id == "blow_grossa" else _penis_skeleton.find_bone("DEF-Bone")
 		if bend_idx < 0 or parent_idx < 0:

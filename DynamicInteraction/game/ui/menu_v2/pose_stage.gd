@@ -406,7 +406,8 @@ func _garganta_drop(s_m: float) -> float:
 # da garganta e a haste some dentro da boca. 3/0deg expunham a
 # lingua da malha como lamina rosa (pinagem removida abaixo).
 func _garganta_bend_deg(depth_m: float) -> float:
-	return 16.0 * maxf(_phys_value("throat_bend", 0.0), smoothstep(0.030, 0.110, depth_m) * 0.65) # 0.0.5ch fisica: garganta entorta inserida, fora reta # 0.0.5bd dobra 3/4.5/5.25 sondadas: massa menor mas shard rosto e medida regride
+	var _bf := 38.4 if _pose_id == "blow_grossa" else 16.0 # 0.0.5ii garganta entorta gelatinosa, nao sai nuca
+	return _bf * maxf(_phys_value("throat_bend", 0.0), smoothstep(0.030, 0.110, depth_m) * 0.65) # 0.0.5ch fisica: garganta entorta inserida, fora reta # 0.0.5bd dobra 3/4.5/5.25 sondadas: massa menor mas shard rosto e medida regride
 
 
 ## Contato real do selo (Lucas 2026-12-17): labios/garganta comprimem
@@ -622,10 +623,13 @@ func _blow_pin_ring() -> void:
 							prof_r = lerpf(float(p0[1]), float(p1[1]), (u - float(p0[0])) / maxf(float(p1[0]) - float(p0[0]), 0.001))
 					if s_rest <= 0.140:
 						var cl := _blow_cl_at(canal_cl, s_rest * 0.98 - 0.002)
-						center = lip_c + axis * (s_rest * 0.98 - 0.002) - upv * (0.070 * smoothstep(0.035, 0.110, s_rest))
+						var _td_env := OS.get_environment("TUBE_DROP")
+						var _td := float(_td_env) if _td_env != "" else 0.110 # 0.0.5ii tubo desce pescoco
+						center = lip_c + axis * (s_rest * 0.98 - 0.002) - upv * (_td * smoothstep(0.035, 0.110, s_rest))
 						var contact_frac := smoothstep(0.010, -0.010, s_rest - canal_depth)
 						var stretch := maxf(clampf(float(cl["radius"]), 0.020, 0.062) - prof_r, 0.0) * contact_frac
-						tube_r = prof_r * 0.85 + stretch + widen * contact_frac
+						var _tr_env := OS.get_environment("TUBE_R")
+						tube_r = prof_r * (float(_tr_env) if _tr_env != "" else 0.60) + stretch + widen * contact_frac
 						# Boca do tubo nasce selando atras do labio, nao
 						# circulo cheio na frente do rosto.
 						tube_r *= 0.55 + 0.45 * smoothstep(0.0, 0.050, s_rest)
@@ -633,7 +637,7 @@ func _blow_pin_ring() -> void:
 						var d := s_rest - 0.140
 						# 0.0.5by cauda curva p/ baixo pelo pescoco: eixo 0,35
 						# jogava a ponta do tubo alem da nuca no raio-X funda.
-						center = lip_c + axis * 0.135 - upv * 0.070 \
+						center = lip_c + axis * 0.135 - upv * (float(OS.get_environment("TUBE_DROP")) if OS.get_environment("TUBE_DROP") != "" else 0.110) \
 							- upv * ((_garganta_drop(s_rest) - _garganta_drop(0.140)) * 3.20)
 						tube_r = lerpf(prof_r,
 							0.006, clampf(d / 0.100, 0.0, 1.0))
@@ -658,7 +662,8 @@ func _blow_pin_ring() -> void:
 					# x0,50/y0,26-0,30: parede a 14-19 mm da linha
 					# central contra haste r~50 mm, dentro da peca).
 					# Topo segue mais achatado p/ nao subir ao olho.
-					var ry := tube_r * (0.68 if dy > 0.0 else 0.80)
+					var _try_env := OS.get_environment("TUBE_RY")
+					var ry := tube_r * ((float(_try_env) if _try_env != "" else 0.50) if dy > 0.0 else 0.80)
 					var goal_c := center + side * dx * tube_r * 0.92 + upv * dy * ry
 					outv[vi] = head_xf.affine_inverse() * goal_c
 					var kc: int = 0
@@ -1313,14 +1318,15 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# cranio, inferior segue mandibula/abertura fisica, cantos
 		# recuam; fitas chatas na pele, nao ovos nem anel solto.
 		var gap := ring_r * lerpf(0.88, 0.96, mouth_phys) # 0.0.5hz abertura pads alvo diametro menos selo # 0.0.5hv selo no plano boca # 0.0.5hq pad inferior nao desce ao queixo (pontinha retirada)
-		var pad_h := 0.0075 + 0.0025 * mouth_phys # 0.0.5hq massa labial menor sem pontinha
+		var _padh_env := OS.get_environment("PAD_H")
+		var pad_h := (0.0075 + 0.0025 * mouth_phys) * (float(_padh_env) if _padh_env != "" else 1.6) # 0.0.5hq massa labial menor sem pontinha
 		var contact_c: Vector3 = (origin - axis * 0.010).lerp(fr["lip_c"], 0.35) - upv * 0.002 # 0.0.5hq centro sobe, labio superior sem bico
 		_lip_pads[0].global_transform = Transform3D(
-			Basis(side * ring_r * 1.08, upv * pad_h, axis * 0.008),
-			contact_c + upv * gap + cam_radial0 * ring_r * 0.06 - axis * (0.002 + 0.001 * maxf(lip_pull, 0.0))) # 0.0.5hv projecao teto 1mm
+			Basis(side * ring_r * 1.08, upv * pad_h, axis * 0.008 * (float(OS.get_environment("PAD_AXIS")) if OS.get_environment("PAD_AXIS") != "" else 1.8)),
+			contact_c + upv * gap + cam_radial0 * ring_r * (float(OS.get_environment("PAD_CAM")) if OS.get_environment("PAD_CAM") != "" else 0.22) - axis * (0.002 + 0.001 * maxf(lip_pull, 0.0))) # 0.0.5hv projecao teto 1mm
 		_lip_pads[1].global_transform = Transform3D(
-			Basis(side * ring_r * 0.97, upv * (pad_h * 1.05), axis * 0.007),
-			contact_c - upv * (gap * 0.82 + 0.002 * mouth_phys) + cam_radial0 * ring_r * 0.06 - axis * (0.002 + 0.001 * maxf(lip_pull, 0.0))) # 0.0.5hq inferior grudado haste
+			Basis(side * ring_r * 0.97, upv * (pad_h * 1.05), axis * 0.007 * (float(OS.get_environment("PAD_AXIS")) if OS.get_environment("PAD_AXIS") != "" else 1.8)),
+			contact_c - upv * (gap * 0.82 + 0.002 * mouth_phys) + cam_radial0 * ring_r * (float(OS.get_environment("PAD_CAM")) if OS.get_environment("PAD_CAM") != "" else 0.22) - axis * (0.002 + 0.001 * maxf(lip_pull, 0.0))) # 0.0.5hq inferior grudado haste
 		# 0.0.5id cavidade contida atras do selo: oval na bochecha some
 		_oral_cavity.global_transform = Transform3D(
 			Basis(side * ring_r * 0.82, upv * gap * 1.15, axis * 0.026),
