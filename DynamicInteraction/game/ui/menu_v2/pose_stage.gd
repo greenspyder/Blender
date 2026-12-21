@@ -592,21 +592,36 @@ func _blow_pin_ring() -> void:
 					# comprimido (0,85x ate 85 mm, cauda 0,14x) acabava
 					# aos 88 mm com a ponta a 142 mm. Agora acompanha a
 					# profundidade real e segue alem da ponta afinando.
+					# 0.0.5ft gap raio-X preso na garota: centro do tubo
+					# ancorado na boca dela (lip_c + eixo + queda p/
+					# pescoco), nao na linha central da peca — bins da
+					# peca faziam tubo/gap deslizarem junto na retirada.
+					# Raio autorado da garganta; so estica por contato
+					# onde a peca esta inserida (s < profundidade).
+					var prof_r := 0.052
+					var prof: Array = cdef["radius"]
+					for pi in range(prof.size() - 1):
+						var p0: Array = prof[pi]
+						var p1: Array = prof[pi + 1]
+						var u := s_rest / 0.240
+						if u >= float(p0[0]) and u <= float(p1[0]):
+							prof_r = lerpf(float(p0[1]), float(p1[1]), (u - float(p0[0])) / maxf(float(p1[0]) - float(p0[0]), 0.001))
 					if s_rest <= 0.140:
 						var cl := _blow_cl_at(canal_cl, s_rest * 0.98 - 0.002)
-						center = (cl["center"] as Vector3) - upv * (0.070 * smoothstep(0.035, 0.110, s_rest)) # 0.0.5ch tubo curva baixo antes pescoco
-						tube_r = clampf(float(cl["radius"]), 0.020, 0.062) + widen
+						center = lip_c + axis * (s_rest * 0.98 - 0.002) - upv * (0.070 * smoothstep(0.035, 0.110, s_rest))
+						var contact_frac := smoothstep(0.010, -0.010, s_rest - canal_depth)
+						var stretch := maxf(clampf(float(cl["radius"]), 0.020, 0.062) - prof_r, 0.0) * contact_frac
+						tube_r = prof_r * 0.85 + stretch + widen * contact_frac
 						# Boca do tubo nasce selando atras do labio, nao
 						# circulo cheio na frente do rosto.
 						tube_r *= 0.55 + 0.45 * smoothstep(0.0, 0.050, s_rest)
 					else:
-						var cl85 := _blow_cl_at(canal_cl, 0.135)
 						var d := s_rest - 0.140
 						# 0.0.5by cauda curva p/ baixo pelo pescoco: eixo 0,35
 						# jogava a ponta do tubo alem da nuca no raio-X funda.
-						center = (cl85["center"] as Vector3) - upv * 0.070 + axis * (d * 0.0) \
+						center = lip_c + axis * 0.135 - upv * 0.070 \
 							- upv * ((_garganta_drop(s_rest) - _garganta_drop(0.140)) * 3.20)
-						tube_r = lerpf(maxf(float(cl85["radius"]), 0.020) + widen,
+						tube_r = lerpf(prof_r,
 							0.006, clampf(d / 0.100, 0.0, 1.0))
 					# Angulo do anel preservado do tubo original: radial
 					# em relacao ao centro autorado na mesma profundidade.
@@ -905,13 +920,13 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			# empurrada p/ fora com queda suave (nao so o tubo da
 			# cavidade). So face, perto da boca, sem olho (distancia
 			# ao lip_c ja limita a 0,20 m; along limita a banda).
-			if mat_name == "skin.face.003" and r < seal_r + 0.170 \
+			if mat_name == "skin.face.003" and r < seal_r + 0.095 \
 					and along > -0.07 and along < 0.14 and r > 0.004 and rel.dot(upv) < -0.025: # 0.0.5cd campo mais abaixo, fio nariz menor # 0.0.5bq campo abaixo da boca: fio vermelho nariz era crease do campo
-				var fall := 1.0 - smoothstep(0.015, 0.130, world.distance_to(lip_c)) # olhos23: queda pela distancia a boca, chega na silhueta
-				var bulge := 0.018 * lerpf(0.55, 1.0, clampf(cheek_phys, 0.0, 1.0)) - 0.007 * cheek_suction # 0.0.5cd mandibula sem frente estranha # 0.0.5bu termo succao restaurado (comentario inline anulava)
+				var fall := 1.0 - smoothstep(0.012, 0.075, world.distance_to(lip_c)) # olhos23: queda pela distancia a boca, chega na silhueta
+				var bulge := 0.0075 * lerpf(0.55, 1.0, clampf(cheek_phys, 0.0, 1.0)) - 0.007 * cheek_suction # 0.0.5cd mandibula sem frente estranha # 0.0.5bu termo succao restaurado (comentario inline anulava)
 				var lat: float = radial.dot(side)
 				# olhos31: mandibula/bochecha estreitam p/ o eixo, boca segue selada
-				var taper: float = 0.015 * fall * smoothstep(0.020, 0.120, absf(lat)) # malha38: taper suave, sem degrau na bochecha
+				var taper: float = 0.006 * fall * smoothstep(0.020, 0.120, absf(lat)) # malha38: taper suave, sem degrau na bochecha
 				var chin_gate := smoothstep(-0.095, -0.045, rel.dot(upv))
 				disp[vi] = ((radial / r - upv * 1.0) * bulge + axis * cheek_follow) * fall * chin_gate - side * signf(lat) * taper * chin_gate
 				pinned[vi] = 1 # olhos23: difusao achatava o bulge, silhueta nao seguia
@@ -955,7 +970,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			continue
 		if disp[vi].length() > 0.35:
 			disp[vi] = disp[vi].normalized() * 0.35
-		var disp_cap := 0.011 if mat_name == "skin.lips" else (0.048 if mat_name == "skin.face.003" else 0.018) # 0.0.5bc # olhos22: bochecha acompanha sem teto curto
+		var disp_cap := 0.011 if mat_name == "skin.lips" else (0.020 if mat_name == "skin.face.003" else 0.018) # 0.0.5bc # olhos22: bochecha acompanha sem teto curto
 		if disp[vi].length() > disp_cap:
 			disp[vi] = disp[vi].normalized() * disp_cap
 		if mat_name == "skin.face.003":
