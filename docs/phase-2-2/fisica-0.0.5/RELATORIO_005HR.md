@@ -1,0 +1,5 @@
+# 0.0.5hr — blow_grossa bico perfil/recorte franja/placa/fundo
+Base cb0a9ccb (hq). Variantes A-E Godot real; B/D fortes rejeitadas (espinho branco sobre haste na funda), C franja cobre olhos rejeitada. E entra: defaults fix FACE_Z_OFFSET-0.003 NOSE_TIP_ZOFF-0.003 NOSE_ZOFF-0.002 MOUTH_OPEN_S0.62 MINT_SX1.05 FRINGE_SEP-0.7 BANG_Z0.030 LOCK_SEP/ZSEP0.085; runtime cavidade oral maior (0.90/1.28/0.026, cam_radial0.11) fundo legivel por contato. GLB md5 cf95a53a reproduz por defaults, Blender importa (17 objetos).
+Ganho: bico nariz/labio superior recua no perfil funda, recorte palido da franja fecha, placa lateral com locks/strands mais separados, selo limpo sem fita/espinho.
+Residual honesto: bico ainda le no perfil funda, fundo escuro ainda pouco legivel (haste+bochecha cobrem cavidade), placa lateral segue, bochecha plana longa, amazon ele blob.
+Medidas: funda150,9 no_limite lat0 dobra10,4 retirada45,9 ride92,6/9,0 t25 114,9/7,0 amazon68,2/99,4 t25 67,6/62,3. Testes PASS FAILURES0 (6), sem SCRIPT ERROR. Sem S25, 0.1/0.0.5 abertos.
