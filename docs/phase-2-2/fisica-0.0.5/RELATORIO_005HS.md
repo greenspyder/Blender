@@ -1,0 +1,5 @@
+# 0.0.5hs — blow_grossa bico perfil/fundo/placa/bochecha
+Base 5cd025ff (hr). Variantes A-E Godot real; A/B (FACE_Z_OFFSET -0.0045/-0.006) rejeitadas: espinho branco sobre a haste na funda. E entra nos defaults duraveis: fix NOSE_TIP_ZOFF-0.0045 SOFT_CHEEK_Z0.007 MINT_LOCK_SEP0.10 LOCK_TONE1.2; bake CHEEK_APPLE0.115 CHEEK_VOL0.10; runtime cavidade oral maior/mais pra camera por contato (0.98/gap1.52/0.030, cam_radial0.30) fundo escuro legivel na retirada sem blob preto. GLB md5 bb0d8c93 reproduz por defaults, Blender importa (14 objetos).
+Ganho: bico nariz recua levemente no perfil sem espinho, bochecha menos plana, placa lateral locks mais separados/tom, fundo escuro le na retirada, selo limpo.
+Residual honesto: bico ainda le no perfil funda, fundo na funda ainda coberto por haste/bochecha, placa lateral segue, bochecha plana longa, amazon ele blob.
+Medidas: funda150,9 no_limite lat0 dobra10,4 retirada45,9 ride92,6/9,1 t25 114,9/7,0 amazon68,2/99,4 t25 67,6/62,3. Testes PASS FAILURES0 (6), sem SCRIPT ERROR. Sem S25, 0.1/0.0.5 abertos.
