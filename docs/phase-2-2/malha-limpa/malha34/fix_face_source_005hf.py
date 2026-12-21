@@ -139,7 +139,7 @@ if ORIG_GLB and BEAK_FIX > 0.0:
     p_orig = pos[:n_orig]
     # Restore clean anime face z/x in cheek/jaw/mouth band (y < 1.662), keeping clean narrow x.
     m_z = np.clip((1.662 - opos[:, 1]) / 0.030, 0.0, 1.0) * np.clip((p_orig[:, 2] - 0.06) / 0.04, 0.0, 1.0)
-    target_z = opos[:, 2] + E("FACE_Z_OFFSET", -0.0065) # 0.0.5ia bico perfil # 0.0.5hz bico perfil # 0.0.5hr bico nariz/labio perfil recua
+    target_z = opos[:, 2] + E("FACE_Z_OFFSET", -0.0085) # 0.0.5ia bico perfil # 0.0.5hz bico perfil # 0.0.5hr bico nariz/labio perfil recua
     # Soft natural anime cheek volume centered on cheek apple (y~1.592), no lower chin pouch.
     _cv = E("SOFT_CHEEK_Z", 0.009)
     if _cv:
@@ -147,10 +147,14 @@ if ORIG_GLB and BEAK_FIX > 0.0:
             * np.exp(-0.5 * ((opos[:, 1] - 1.592) / 0.026) ** 2) \
             * np.clip((opos[:, 2] - 0.08) / 0.05, 0.0, 1.0)
         target_z = target_z + _cv * _cw
-    _cl = E("CHEEK_LOBE_Z", 0.008) # 0.0.5ib lobo bochecha/mandibula topologia
+    _cl = E("CHEEK_LOBE_Z", 0.012) # 0.0.5ib lobo bochecha/mandibula topologia
     if _cl:
         _lw = np.exp(-0.5 * ((np.abs(opos[:, 0]) - 0.038) / 0.020) ** 2) * np.exp(-0.5 * ((opos[:, 1] - 1.565) / 0.020) ** 2) * np.clip((opos[:, 2] - 0.08) / 0.05, 0.0, 1.0)
         target_z = target_z + _cl * _lw
+    _cc = E("CHEEK_CREASE_Z", 0.006)
+    if _cc:
+        _kw = np.exp(-0.5 * ((np.abs(opos[:, 0]) - 0.030) / 0.010) ** 2) * np.exp(-0.5 * ((opos[:, 1] - 1.600) / 0.018) ** 2) * np.clip((opos[:, 2] - 0.08) / 0.05, 0.0, 1.0)
+        target_z = target_z - _cc * _kw
     p_orig[:, 2] = p_orig[:, 2] * (1.0 - BEAK_FIX * m_z) + target_z * (BEAK_FIX * m_z)
     # Smoothly pull flared cheek horns back to clean anime jaw width (x ratio ~0.85).
     jaw_x_scale = E("JAW_X_SCALE", 0.85)
@@ -568,7 +572,7 @@ for p in g["meshes"][HEAD]["primitives"]:
         vp = acc(p["attributes"]["POSITION"]).astype(np.float64)
         vp[:, 1] += E("NOSE_DY", -0.005)
         nz = skin_z_at(vp[:, :2])
-        vp[:, 2] = nz + (E("NOSE_TIP_ZOFF", -0.013) if nm == "rosto.face_nose_tip" else E("NOSE_ZOFF", -0.0045))
+        vp[:, 2] = nz + (E("NOSE_TIP_ZOFF", -0.016) if nm == "rosto.face_nose_tip" else E("NOSE_ZOFF", -0.0045))
         write_acc(p["attributes"]["POSITION"], vp.astype("f4"))
         _transfer_skin_weights(p, vp)
     elif nm in ("rosto.blush", "rosto.blush.001"):
@@ -593,19 +597,21 @@ if E("REBUILD_BOCA", 1):
         _bag_mat_i = add_mat("rosto.boca.bolsa", [0.16, 0.04, 0.045, 1.0])
         _cy = E("MOUTH_CY", 1.586)
         _seg = 40
-        _sx = E("MOUTH_SX_FIX", 0.72) # 0.0.5ib abertura largura
+        _sx = E("MOUTH_SX_FIX", 0.78) # 0.0.5ib abertura largura
         _rest_sy = E("MOUTH_REST_SY_FIX", 0.07)
         _loops = [
             (0.036, 0.145, 0.1455, (1.00, 1.00, 1.00)),
             (0.031, 0.055, 0.1505, (0.99, 0.96, 0.95)),
             (0.025, 0.015, 0.1520, (0.90, 0.66, 0.62)),
+            (0.023, 0.010, 0.1485, (0.66, 0.34, 0.32)),
             (0.021, 0.006, 0.1450, (0.48, 0.18, 0.18)),
             (0.0195, 0.005, 0.1280, (0.26, 0.075, 0.08)),
             (0.0170, 0.0046, 0.1100, (0.18, 0.045, 0.05)),
+            (0.0155, 0.0036, 0.1020, (0.15, 0.040, 0.045)),
             (0.0140, 0.0040, 0.0940, (0.13, 0.035, 0.04)),
             (0.0100, 0.0032, 0.0800, (0.09, 0.025, 0.03)),
         ]
-        _open_ry = [0.030, 0.036, 0.041, 0.044, 0.042, 0.038, 0.032, 0.026]
+        _open_ry = [0.030, 0.036, 0.041, 0.043, 0.044, 0.042, 0.038, 0.035, 0.032, 0.026]
         # Transfer exact skin.face.003 mouth-rim bone weights to boca.fonte so it moves in lockstep in all poses.
         _m_skin_mask = (pos_arr[:, 2] > 0.145) & (np.abs(pos_arr[:, 0]) < 0.040) & (pos_arr[:, 1] > 1.568) & (pos_arr[:, 1] < 1.612)
         _m_skin_idx = np.where(_m_skin_mask)[0]
@@ -632,7 +638,7 @@ if E("REBUILD_BOCA", 1):
             for k in range(_seg):
                 a = 2.0 * math.pi * k / _seg
                 ca, sa = math.cos(a), math.sin(a)
-                _sp = E("MOUTH_SHAPE_P", 0.65) # 0.0.5ib boca superelipse cantos/abertura
+                _sp = E("MOUTH_SHAPE_P", 0.58) # 0.0.5ib boca superelipse cantos/abertura
                 x = math.copysign(abs(ca) ** _sp, ca) * rx * _sx
                 y = _cy + math.copysign(abs(sa) ** _sp, sa) * ry * _rest_sy * (1.10 if sa > 0 else 0.95)
                 if li <= 2:
@@ -651,7 +657,8 @@ if E("REBUILD_BOCA", 1):
                 a = 2.0 * math.pi * (i % _seg) / _seg
                 ca, sa = math.cos(a), math.sin(a)
                 prof = 1.0 - 0.45 * abs(ca) ** 2
-                target_y = _open_ry[li] * E("MOUTH_OPEN_S", 0.78) # 0.0.5hz abertura tamanho peca * (1.06 if sa > 0 else E("MOUTH_DN_OPEN", 0.55)) # 0.0.5hn abertura sem fita rosa lateral
+                _dn = E("MOUTH_UP_OPEN", 0.92) if sa > 0 else E("MOUTH_DN_OPEN", 0.78)
+                target_y = _open_ry[li] * E("MOUTH_OPEN_S", 0.82) * _dn
                 rest_y = _loops[li][1] * _rest_sy * (1.10 if sa > 0 else 0.95)
                 out_a[i, 1] = vs_a[i, 1] + sa * max(target_y - rest_y, 0.0) * prof
                 out_a[i, 0] = vs_a[i, 0] * (1.0 + E("MOUTH_OPEN_SX", 0.12) * prof)
@@ -785,10 +792,10 @@ for r in np.unique(roots):
         mv[m,0] = c[0] + (mv[m,0]-c[0])*(1.0+_ec*_eg)
         mv[m,2] = c[2] + (mv[m,2]-c[2])*(1.0+_ec*0.7*_eg)
     mv[m, 1] += _stag * h * low * low
-    _lsep = E("MINT_LOCK_SEP", 0.25) # 0.0.5hu placa locks separados
+    _lsep = E("MINT_LOCK_SEP", 0.32) # 0.0.5hu placa locks separados
     mv[m, 0] += np.sign(c[0]) * _lsep * (h - 0.3) * low
     mv[m, 2] -= E("MINT_LOCK_ZSEP", 0.10) * (h - 0.5) * low
-    _lt = E("MINT_LOCK_TAPER", 0.35) # 0.0.5ib ponta lock afunila placa
+    _lt = E("MINT_LOCK_TAPER", 0.52) # 0.0.5ib ponta lock afunila placa
     if _lt:
         mv[m, 0] = c[0] + (mv[m, 0] - c[0]) * (1.0 - _lt * low * low)
         mv[m, 2] = c[2] + (mv[m, 2] - c[2]) * (1.0 - _lt * 0.7 * low * low)
