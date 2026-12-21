@@ -839,13 +839,19 @@ func _setup(pose_id: String, script_path: String) -> void:
 	# Aim peca x canal na fase de referencia (t=0 ja dirigido: sample/
 	# tracks aplicados, canal medido na pele posada, nao no repouso).
 	_drive_motion()
+	if _is_blow_pose() and _penis_skeleton != null and ErectionModel.POSE_PARAMS.has(_pose_id):
+		_erection = ErectionModel.new()
+		_erection.reset(_pose_id)
+		_apply_erection_geometry()
+		_penis_skeleton.force_update_all_bone_transforms()
+		_piece_measure_axis()
 	_solve_pair_aim()
 	# Erecao: nasce no h0 da pose (blow murcho) e endurece no
 	# atrito; titjob nao tem canal/aim, mas a dobra rigida de
 	# referencia e capturada igual p/ interpolar com h.
 	if _pose_id == "titjob":
 		_straighten_piece()
-	if _penis_skeleton != null and ErectionModel.POSE_PARAMS.has(_pose_id):
+	if _penis_skeleton != null and ErectionModel.POSE_PARAMS.has(_pose_id) and _erection == null:
 		_erection = ErectionModel.new()
 		_erection.reset(_pose_id)
 		_apply_erection_geometry()
@@ -2295,7 +2301,7 @@ func _override_piece_albedo() -> void:
 			# Glande rosa palida fora da boca lia punho/manga na blow
 			# (folha loop-35c34b8) e mauve com B alto (loop-4ddd9fe):
 			# tom quente perto da haste, so oral.
-			var pscale := (Vector3(0.46, 0.36, 0.18) if _is_blow_pose() else Vector3(0.88, 0.80, 0.76)) if is_tip else PIECE_ALBEDO_SCALE
+			var pscale := (Vector3(0.24, 0.145, 0.11) if _is_blow_pose() else Vector3(0.88, 0.80, 0.76)) if is_tip else (Vector3(0.20, 0.115, 0.085) if _is_blow_pose() else PIECE_ALBEDO_SCALE)
 			var scaled := Color(lin.r * pscale.x, lin.g * pscale.y, lin.b * pscale.z, mat.albedo_color.a)
 			dup.albedo_color = scaled.linear_to_srgb()
 			var texs := _piece_vein_textures(is_tip)
@@ -2822,7 +2828,8 @@ func _update_blow_aim() -> void:
 		caxis = caxis.normalized()
 		var lips := _blow_lips_snapshot()
 		if lips.size() >= 8:
-			entry = _vmean(lips) + caxis * 0.012
+			var up_aim := caxis.cross(Vector3.UP).cross(caxis).normalized()
+			entry = _vmean(lips) + caxis * 0.012 - up_aim * 0.010
 		var eng := 0.5
 		if _pose != null and _pose.has_method("engagement_fraction") and _pose.has_method("frame_for_time"):
 			eng = clampf(float(_pose.engagement_fraction(_pose.frame_for_time(_time))), 0.0, 1.0)
@@ -4409,19 +4416,23 @@ func _apply_inserted_bend() -> void:
 		if gb0 == Vector3.ZERO or gb1 == Vector3.ZERO or gb2 == Vector3.ZERO:
 			return
 		var gseg2 := (gb2 - gb1).normalized()
-		# A partir da direcao distal atual (reta dura fora): girar
-		# p/ baixo so o trecho inserido. Mirar no eixo de contato
-		# endireitava a curva natural (dobra medida caia ao fundo).
-		var desired_g := (Basis(gside, -deg_to_rad(bend_deg)) * gseg2).normalized()
-		var gqd := Quaternion(gseg2, desired_g)
-		var gi0 := _penis_skeleton.find_bone("DEF-Bone")
-		if gi0 < 0:
+		# Em blow_grossa DEF-Bone.002 fica fora da boca (~120 mm antes de lip_c);
+		# dobrar 16deg nele jogava a haste -36 mm abaixo dos labios (varando o queixo).
+		# Dobrar suavemente na porcao inserida (DEF-Bone.001) mantem a haste
+		# centrada em lip_c e curva so a ponta na garganta.
+		var use_deg := bend_deg * 0.45 if _pose_id == "blow_grossa" else bend_deg
+		var bend_idx := _penis_skeleton.find_bone("DEF-Bone.001") if _pose_id == "blow_grossa" else _piece_bend_idx
+		var parent_idx := _penis_skeleton.find_bone("DEF-Bone.002") if _pose_id == "blow_grossa" else _penis_skeleton.find_bone("DEF-Bone")
+		if bend_idx < 0 or parent_idx < 0:
 			return
-		var gparent := _penis_skeleton.get_bone_global_pose(gi0).basis.orthonormalized()
-		var grest := _penis_skeleton.get_bone_rest(_piece_bend_idx).basis.orthonormalized()
+		var desired_g := (Basis(gside, -deg_to_rad(use_deg)) * gseg2).normalized()
+		var gqd := Quaternion(gseg2, desired_g)
+		var gparent := _penis_skeleton.get_bone_global_pose(parent_idx).basis.orthonormalized()
+		var grest := _penis_skeleton.get_bone_rest(bend_idx).basis.orthonormalized()
 		var gframe := gparent * grest
 		var gq_local := Quaternion(gframe.inverse() * Basis(gqd) * gframe)
-		_penis_skeleton.set_bone_pose_rotation(_piece_bend_idx, gq_local * base_rot)
+		var base_tip := _penis_base_pose.get("DEF-Bone.001", {}).get("rot", Quaternion.IDENTITY) as Quaternion if _pose_id == "blow_grossa" else base_rot
+		_penis_skeleton.set_bone_pose_rotation(bend_idx, gq_local * base_tip)
 		return
 	var ins := smoothstep(0.0, 0.045, depth)
 	if canal == "" or ins <= 0.001 or _skeleton == null:
@@ -4496,11 +4507,11 @@ func _update_canal(delta: float) -> void:
 		var caxis: Vector3 = skin_tw["axis"]
 		caxis.y = 0.02 # 0.0.5bz eixo contato alto: massa marrom sob mandibula menor
 		caxis = caxis.normalized()
+		var up_c := caxis.cross(Vector3.UP).cross(caxis).normalized()
 		var lips_s := _blow_lips_snapshot()
 		var entry_c: Vector3 = skin_tw["entry"]
 		if lips_s.size() >= 8:
-			entry_c = _vmean(lips_s) + caxis * 0.012
-		var up_c := caxis.cross(Vector3.UP).cross(caxis).normalized()
+			entry_c = _vmean(lips_s) + caxis * 0.012 - up_c * 0.010
 		var raw_c := (tip_w - entry_c).dot(caxis)
 		_mouth_signed_dist_m = -raw_c
 		_mouth_lateral_m = ((tip_w - entry_c) - caxis * raw_c).length()
@@ -4637,7 +4648,8 @@ func _update_contact_physics(delta: float) -> void:
 	if _skeleton != null:
 		var react: float = _contact_phys.value("reaction")
 		for bi in _skeleton.get_bone_count():
-			if _skeleton.get_bone_name(bi).contains("brow"):
+			var bname := _skeleton.get_bone_name(bi)
+			if bname.begins_with("DEF-brow.B."):
 				var bq := _skeleton.get_bone_pose_rotation(bi)
 				_skeleton.set_bone_pose_rotation(bi,
 					bq * Quaternion(Vector3.RIGHT, -0.10 * react))
@@ -4954,7 +4966,7 @@ func _override_skin_hair_albedo() -> void:
 			var nm := String(mat.resource_name)
 			var scale := Vector3.ZERO
 			var textured := false
-			if nm.begins_with("rosto.") or nm.begins_with("skin.face."):
+			if nm.begins_with("rosto.") or nm.begins_with("skin.face.") or nm == "skin.lips":
 				# 0.0.5au: geometria do rosto (olho do sandbox/socket/
 				# franja/blush) e unlit + cor por vertice; sem isto o
 				# socket sombreava preto (asa/oval) no perfil/frontal.
@@ -4963,7 +4975,7 @@ func _override_skin_hair_albedo() -> void:
 				# 0.0.5ez: skin.face. tambem usa COLOR_0 (cranio pintado
 				# de cabelo na fonte; branco onde e pele, sem COLOR_0 = branco)
 				dup_rosto.vertex_color_use_as_albedo = true
-				if nm.begins_with("skin.face."):
+				if nm.begins_with("skin.face.") or nm == "skin.lips":
 					# 0.0.5av: tom do rosto mais fundo (unshaded au lia
 					# palido/chato; sombreado estourou branco no blow,
 					# variante A rejeitada). Textura antiga fora (oval).
@@ -5021,7 +5033,7 @@ func _override_skin_hair_albedo() -> void:
 				scale = Vector3(1.35, 1.15, 1.10)
 			elif nm == "skin.nipple.005":
 				# V-VAL-26 aparência: ver NIPPLE_ALBEDO_SCALE.
-				scale = NIPPLE_ALBEDO_SCALE
+				scale = Vector3(0.95, 0.74, 0.74) if _pose_id == "blow_grossa" else NIPPLE_ALBEDO_SCALE
 				n_nipple += 1
 			elif nm == "hair.sam.007" or nm == "hair.sam.009":
 				scale = HAIR_ALBEDO_SCALE

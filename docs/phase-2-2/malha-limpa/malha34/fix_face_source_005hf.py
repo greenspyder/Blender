@@ -119,7 +119,7 @@ tri = acc(p0["indices"]).ravel().astype(np.int32).reshape(-1, 3)
 # Clean exposed forehead COLOR_0 (keep ear tint untouched and dark scalp high/back).
 # Optional: undo the +105.8mm cheek/muzzle beak against original hibana_original.glb.
 ORIG_GLB = os.environ.get("ORIG_GLB", "")
-BEAK_FIX = E("BEAK_FIX", 0.85)
+BEAK_FIX = E("BEAK_FIX", 0.96)
 if ORIG_GLB and BEAK_FIX > 0.0:
     od = open(ORIG_GLB, "rb").read()
     oln = struct.unpack("<I", od[12:16])[0]
@@ -134,30 +134,38 @@ if ORIG_GLB and BEAK_FIX > 0.0:
         obuf, dtype="f4", count=oa["count"] * 3,
         offset=obv.get("byteOffset", 0) + oa.get("byteOffset", 0)
     ).reshape(-1, 3).astype(np.float64)
-    assert len(opos) == len(pos), (len(opos), len(pos))
-    # Restore clean anime face z/x in cheek/jaw/mouth band (y < 1.648), keeping clean narrow x.
-    # Preserves mouth lift (y unchanged) and keeps exact match with skin.lips z[0.143,0.160].
-    m_z = np.clip((1.648 - opos[:, 1]) / 0.025, 0.0, 1.0) * np.clip((pos[:, 2] - 0.06) / 0.04, 0.0, 1.0)
-    target_z = opos[:, 2] + E("FACE_Z_OFFSET", 0.005)
-    # Soft natural anime cheek volume (max 6-12mm, never 106mm!).
-    _cv = E("SOFT_CHEEK_Z", 0.007)
+    n_orig = len(opos)
+    assert len(pos) >= n_orig, (n_orig, len(pos))
+    p_orig = pos[:n_orig]
+    # Restore clean anime face z/x in cheek/jaw/mouth band (y < 1.662), keeping clean narrow x.
+    m_z = np.clip((1.662 - opos[:, 1]) / 0.030, 0.0, 1.0) * np.clip((p_orig[:, 2] - 0.06) / 0.04, 0.0, 1.0)
+    target_z = opos[:, 2] + E("FACE_Z_OFFSET", 0.0025)
+    # Soft natural anime cheek volume centered on cheek apple (y~1.592), no lower chin pouch.
+    _cv = E("SOFT_CHEEK_Z", 0.0045)
     if _cv:
-        _cw = np.exp(-0.5 * ((np.abs(opos[:, 0]) - 0.048) / 0.025) ** 2) \
-            * np.exp(-0.5 * ((opos[:, 1] - 1.568) / 0.028) ** 2) \
+        _cw = np.exp(-0.5 * ((np.abs(opos[:, 0]) - 0.046) / 0.026) ** 2) \
+            * np.exp(-0.5 * ((opos[:, 1] - 1.592) / 0.026) ** 2) \
             * np.clip((opos[:, 2] - 0.08) / 0.05, 0.0, 1.0)
         target_z = target_z + _cv * _cw
-    pos[:, 2] = pos[:, 2] * (1.0 - BEAK_FIX * m_z) + target_z * (BEAK_FIX * m_z)
-    # Smoothly pull out the flared square cheek horns back to clean anime jaw width (x ratio ~0.86).
-    jaw_x_scale = E("JAW_X_SCALE", 0.86)
+    p_orig[:, 2] = p_orig[:, 2] * (1.0 - BEAK_FIX * m_z) + target_z * (BEAK_FIX * m_z)
+    # Smoothly pull flared cheek horns back to clean anime jaw width (x ratio ~0.85).
+    jaw_x_scale = E("JAW_X_SCALE", 0.85)
     tx_jaw = opos[:, 0] * jaw_x_scale
-    _xm = np.clip((1.635 - opos[:, 1]) / 0.025, 0.0, 1.0) * np.clip((pos[:, 2] - 0.04) / 0.05, 0.0, 1.0)
-    pos[:, 0] = pos[:, 0] * (1.0 - BEAK_FIX * _xm) + tx_jaw * (BEAK_FIX * _xm)
-    # Keep mouth vertical height cleanly aligned with skin.lips (y_orig + 0.010 lift).
-    _ym = np.clip((1.620 - opos[:, 1]) / 0.020, 0.0, 1.0) * np.clip((pos[:, 2] - 0.07) / 0.05, 0.0, 1.0)
+    _xm = np.clip((1.645 - opos[:, 1]) / 0.028, 0.0, 1.0) * np.clip((p_orig[:, 2] - 0.04) / 0.05, 0.0, 1.0)
+    p_orig[:, 0] = p_orig[:, 0] * (1.0 - BEAK_FIX * _xm) + tx_jaw * (BEAK_FIX * _xm)
+    # Keep mouth vertical height aligned with skin.lips (y_orig + 0.010 lift).
+    _ym = np.clip((1.620 - opos[:, 1]) / 0.020, 0.0, 1.0) * np.clip((p_orig[:, 2] - 0.07) / 0.05, 0.0, 1.0)
     ty = opos[:, 1] + E("MOUTH_Y_LIFT", 0.010)
     if E("BEAK_Y_FIX", 0.0) > 0.0:
-        pos[:, 1] = pos[:, 1] * (1.0 - E("BEAK_Y_FIX", 0.0) * _ym) + ty * (E("BEAK_Y_FIX", 0.0) * _ym)
+        p_orig[:, 1] = p_orig[:, 1] * (1.0 - E("BEAK_Y_FIX", 0.0) * _ym) + ty * (E("BEAK_Y_FIX", 0.0) * _ym)
+    pos[:n_orig] = p_orig
     print(f"Applied BEAK_FIX={BEAK_FIX:.2f} cheek_z_max={pos[:,2].max():.4f} soft_cheek={_cv}")
+
+# Recess skin slightly inside the eye-socket band so skin.face.003 never clips through the upper iris/lid.
+_ew_rec = np.exp(-0.5 * ((np.abs(pos[:, 0]) - 0.043) / 0.018) ** 2) \
+    * np.exp(-0.5 * ((pos[:, 1] - 1.652) / 0.013) ** 2) \
+    * np.clip((pos[:, 2] - 0.12) / 0.025, 0.0, 1.0)
+pos[:, 2] -= 0.0020 * _ew_rec
 
 _fh_clear_y = E("FOREHEAD_COLOR_Y", 1.730)
 _fh_fade_w = E("FOREHEAD_COLOR_W", 0.025)
@@ -169,7 +177,7 @@ _w_clear = np.where((np.abs(pos[:, 0]) < _fh_clear_x) & (pos[:, 1] > 1.660), _w_
                     np.where(np.abs(pos[:, 0]) < 0.086, _w_clear, 0.0))
 col = col * (1.0 - _w_clear[:, None]) + np.array([1.0, 1.0, 1.0])[None, :] * _w_clear[:, None]
 # 0.0.5hk orelha palida: sombra final na concha (gate apos clear da testa).
-_es = E('EAR_SHADE', 0.0)
+_es = E('EAR_SHADE', 0.55)
 if _es:
     _ew = np.clip((np.abs(pos[:,0])-0.078)/0.020,0,1) * np.exp(-0.5*((pos[:,1]-1.632)/0.040)**2) * np.clip((0.125-pos[:,2])/0.055,0,1)
     col *= (1.0-_es*_ew)[:,None]
@@ -311,6 +319,35 @@ for loop in raw_loops:
     print(f"Closed hole loop n={n_b} center=({cx:.4f},{cy:.4f},{cz:.4f}) is_eye={is_eye}")
 
 pos_arr = np.asarray(new_pos, dtype=np.float32)
+tri_arr = np.asarray(new_tri, dtype=np.int32)
+# Open clean mouth slit in skin.face.003 (removes center cap triangles covering boca.fonte).
+if E("MOUTH_HOLE", 1):
+    _rx_h = E("MOUTH_HOLE_RX", 0.0205)
+    _ry_h = E("MOUTH_HOLE_RY", 0.0056)
+    _cy_h = E("MOUTH_HOLE_CY", 1.5905)
+    _tc = pos_arr[tri_arr].mean(axis=1)
+    _keep = ~((_tc[:, 2] > 0.145) & (((_tc[:, 0] / _rx_h) ** 2 + ((_tc[:, 1] - _cy_h) / _ry_h) ** 2) < 1.0))
+    _removed = int((~_keep).sum())
+    tri_arr = tri_arr[_keep]
+    # Smooth sawtooth boundary vertices of the mouth hole onto the clean rim ellipse.
+    _ec = {}
+    for _a, _b, _c in tri_arr:
+        for _u, _v in ((_a, _b), (_b, _c), (_c, _a)):
+            _ek = (min(int(_u), int(_v)), max(int(_u), int(_v)))
+            _ec[_ek] = _ec.get(_ek, 0) + 1
+    _m_rim = set()
+    for (_u, _v), _cnt in _ec.items():
+        if _cnt == 1:
+            for _vi in (_u, _v):
+                _p = pos_arr[_vi]
+                if _p[2] > 0.145 and abs(_p[0]) < 0.032 and abs(_p[1] - _cy_h) < 0.014:
+                    _m_rim.add(_vi)
+    for _vi in _m_rim:
+        _px, _py = float(pos_arr[_vi, 0]), float(pos_arr[_vi, 1]) - _cy_h
+        _ang = math.atan2(_py / _ry_h, _px / _rx_h)
+        pos_arr[_vi, 0] = _rx_h * math.cos(_ang)
+        pos_arr[_vi, 1] = _cy_h + _ry_h * math.sin(_ang)
+    print(f"Opened skin.face.003 mouth slit: removed {_removed} inner tris, smoothed {len(_m_rim)} rim verts")
 assert len(pos_arr) < 65535, len(pos_arr)
 p0["attributes"]["POSITION"] = add_acc(pos_arr, "VEC3", 5126)
 p0["attributes"]["NORMAL"] = add_acc(np.asarray(new_nrm, dtype=np.float32), "VEC3", 5126)
@@ -319,8 +356,8 @@ p0["attributes"]["TEXCOORD_1"] = add_acc(np.asarray(new_uv1, dtype=np.float32), 
 p0["attributes"]["JOINTS_0"] = add_acc(np.asarray(new_jnt, dtype=np.uint16), "VEC4", 5123)
 p0["attributes"]["WEIGHTS_0"] = add_acc(np.asarray(new_wgt, dtype=np.float32), "VEC4", 5126)
 p0["attributes"]["COLOR_0"] = add_acc(np.asarray(new_col, dtype=np.float32), "VEC3", 5126)
-p0["indices"] = add_acc(np.asarray(new_tri, dtype=np.uint16).ravel(), "SCALAR", 5123)
-print(f"skin.face.003 closed_loops={closed_loops} verts {len(pos)}->{len(pos_arr)} tris {len(tri)}->{len(new_tri)}")
+p0["indices"] = add_acc(tri_arr.astype(np.uint16).ravel(), "SCALAR", 5123)
+print(f"skin.face.003 closed_loops={closed_loops} verts {len(pos)}->{len(pos_arr)} tris {len(tri)}->{len(tri_arr)}")
 
 HEAD_JOINT = 7
 
@@ -359,13 +396,13 @@ g["meshes"][HEAD]["primitives"] = [
 ]
 
 ed = np.load(EYE_NPZ)
-EYE_X = E("EYE_X", 0.0475)
-EYE_Y = E("EYE_Y", 1.658)
-EYE_SX = E("EYE_SX", 1.28)
-EYE_SY = E("EYE_SY", 0.94)
-BROW_DY = E("BROW_DY", 0.009)
-BROW_SY = E("BROW_SY", 0.14)
-BROW_SX = E("BROW_SX", 0.68)
+EYE_X = E("EYE_X", 0.0430)
+EYE_Y = E("EYE_Y", 1.648)
+EYE_SX = E("EYE_SX", 1.26)
+EYE_SY = E("EYE_SY", 0.80)
+BROW_DY = E("BROW_DY", 0.023)
+BROW_SY = E("BROW_SY", 0.26)
+BROW_SX = E("BROW_SX", 0.86)
 
 
 def eye_cols(p_raw):
@@ -374,39 +411,39 @@ def eye_cols(p_raw):
     t = p_raw[:, 1] + 0.012
     u = np.clip(s / 0.015, -1.0, 1.0)
     up = 0.024 * 0.62 * np.power(np.maximum(1.0 - u * u, 0.0), 0.55) * (1.0 + 0.12 * u) + 0.0012 * u
-    band = 1.0 - ss(0.0012, 0.0062, up - t)
-    sclera = np.array([E("SCLERA_R", 0.94), E("SCLERA_G", 0.87), E("SCLERA_B", 0.85)])
+    band = 1.0 - ss(0.0012, 0.0068, up - t)
+    sclera = np.array([E("SCLERA_R", 0.96), E("SCLERA_G", 0.88), E("SCLERA_B", 0.85)])
     c = np.tile(sclera, (len(p_raw), 1))
-    c = c * (1.0 - 0.28 * band[:, None]) + np.array([0.80, 0.60, 0.58]) * 0.28 * band[:, None]
-    t0 = E("IRIS_T0", 0.0030)
-    rx = E("IRIS_RX", 0.0092)
-    ry = E("IRIS_RY", 0.0084)
+    c = c * (1.0 - 0.34 * band[:, None]) + np.array([0.78, 0.58, 0.56]) * 0.34 * band[:, None]
+    t0 = E("IRIS_T0", 0.0018)
+    rx = E("IRIS_RX", 0.0112)
+    ry = E("IRIS_RY", 0.0108)
     dd = np.column_stack([s / rx, (t - t0) / ry])
     r = np.linalg.norm(dd, axis=1)
     v = np.clip((t - (t0 - ry)) / (2.0 * ry), 0.0, 1.0)
-    ic = np.array([0.66, 0.40, 0.22]) * (1.0 - ss(0.15, 0.88, v)[:, None]) + np.array([0.24, 0.12, 0.07]) * ss(0.15, 0.88, v)[:, None]
-    limbal = ss(0.80, 0.96, r)
-    ic = ic * (1.0 - limbal[:, None]) + np.array([0.12, 0.06, 0.04]) * limbal[:, None]
+    ic = np.array([0.62, 0.36, 0.20]) * (1.0 - ss(0.15, 0.88, v)[:, None]) + np.array([0.20, 0.10, 0.06]) * ss(0.15, 0.88, v)[:, None]
+    limbal = ss(0.78, 0.96, r)
+    ic = ic * (1.0 - limbal[:, None]) + np.array([0.10, 0.05, 0.03]) * limbal[:, None]
     iris_a = 1.0 - ss(0.92, 1.06, r)
     c = c * (1.0 - iris_a[:, None]) + ic * iris_a[:, None]
     pup_a = 1.0 - ss(0.82, 1.08, np.linalg.norm(dd / np.array([0.40, 0.48]), axis=1))
     c = c * (1.0 - pup_a[:, None]) + np.array([0.04, 0.02, 0.02]) * pup_a[:, None]
-    h1_a = 1.0 - ss(0.75, 1.15, np.linalg.norm(np.column_stack([s + 0.30 * 0.0085, t - (t0 + 0.40 * 0.0095)]), axis=1) / (0.24 * 0.0085))
-    h2_a = 1.0 - ss(0.75, 1.15, np.linalg.norm(np.column_stack([s - 0.32 * 0.0085, t - (t0 - 0.42 * 0.0095)]), axis=1) / (0.11 * 0.0085))
+    h1_a = 1.0 - ss(0.75, 1.15, np.linalg.norm(np.column_stack([s + 0.30 * 0.0095, t - (t0 + 0.40 * 0.0105)]), axis=1) / (0.25 * 0.0095))
+    h2_a = 1.0 - ss(0.75, 1.15, np.linalg.norm(np.column_stack([s - 0.32 * 0.0095, t - (t0 - 0.42 * 0.0105)]), axis=1) / (0.12 * 0.0095))
     c = c * (1.0 - h1_a[:, None]) + np.array([1.0, 1.0, 1.0]) * h1_a[:, None]
     c = c * (1.0 - h2_a[:, None]) + np.array([0.98, 0.94, 0.92]) * h2_a[:, None]
-    top_sh = 1.0 - ss(0.0005 - E("LID_COVER", 0.005), 0.0038 - E("LID_COVER", 0.005), up - t)
-    c *= (1.0 - E("LID_SHADE", 0.42) * top_sh[:, None])
+    top_sh = 1.0 - ss(0.0005 - E("LID_COVER", 0.0110), 0.0044 - E("LID_COVER", 0.0110), up - t)
+    c *= (1.0 - E("LID_SHADE", 0.65) * top_sh[:, None])
     return np.column_stack([np.clip(c, 0.0, 1.0), np.ones(len(p_raw))])
 
 
 def socket_cols(p_raw, sc):
     depth = sc[:, 1] if sc.shape[1] > 1 else np.zeros(len(p_raw))
-    c = np.tile(np.array([0.92, 0.72, 0.65]), (len(p_raw), 1))
-    return np.column_stack([c * (1.0 - 0.16 * depth[:, None]), np.ones(len(p_raw))])
+    c = np.tile(np.array([0.90, 0.68, 0.62]), (len(p_raw), 1))
+    return np.column_stack([c * (1.0 - 0.22 * depth[:, None]), np.ones(len(p_raw))])
 
 
-def make_prim(verts, idx, mat, colors=None, flat_normal=True):
+def make_prim(verts, idx, mat, colors=None, flat_normal=True, jnt_arr=None, wgt_arr=None):
     verts = np.asarray(verts, dtype="f4")
     idx = np.asarray(idx, dtype="u4").ravel()
     if flat_normal:
@@ -419,11 +456,13 @@ def make_prim(verts, idx, mat, colors=None, flat_normal=True):
             np.add.at(nrms, tri_i[:, k], fn)
         ln_ = np.linalg.norm(nrms, axis=1, keepdims=True)
         nrms = np.where(ln_ > 1e-9, nrms / np.maximum(ln_, 1e-9), np.array([0.0, 0.0, 1.0], "f4"))
+    _j = np.asarray(jnt_arr, dtype="u2") if jnt_arr is not None else np.tile([HEAD_JOINT, 0, 0, 0], (len(verts), 1)).astype("u2")
+    _w = np.asarray(wgt_arr, dtype="f4") if wgt_arr is not None else np.tile([1.0, 0.0, 0.0, 0.0], (len(verts), 1)).astype("f4")
     attrs = dict(
         POSITION=add_acc(verts, "VEC3", 5126),
         NORMAL=add_acc(nrms.astype("f4"), "VEC3", 5126),
-        JOINTS_0=add_acc(np.tile([HEAD_JOINT, 0, 0, 0], (len(verts), 1)).astype("u2"), "VEC4", 5123),
-        WEIGHTS_0=add_acc(np.tile([1.0, 0.0, 0.0, 0.0], (len(verts), 1)).astype("f4"), "VEC4", 5126),
+        JOINTS_0=add_acc(_j, "VEC4", 5123),
+        WEIGHTS_0=add_acc(_w, "VEC4", 5126),
     )
     if colors is not None:
         attrs["COLOR_0"] = add_acc(np.asarray(colors, dtype="f4"), "VEC4", 5126)
@@ -431,55 +470,212 @@ def make_prim(verts, idx, mat, colors=None, flat_normal=True):
 
 # Conform layer offsets directly above the closed skin.face.003 surface.
 for nm, z_off, mat_rgb in [
-    ("socket", 0.0014, [0.90, 0.72, 0.66, 1.0]),
-    ("eye",    0.0024, [1.0, 1.0, 1.0, 1.0]),
-    ("lash",   0.0038, [0.22, 0.14, 0.14, 1.0]),
-    ("brow",   0.0036, [1.0, 1.0, 1.0, 1.0]),
+    ("socket", 0.0022, [0.90, 0.70, 0.64, 1.0]),
+    ("eye",    0.0038, [1.0, 1.0, 1.0, 1.0]),
+    ("lash",   0.0056, [0.12, 0.07, 0.08, 1.0]),
+    ("brow",   0.0062, [1.0, 1.0, 1.0, 1.0]),
 ]:
     pr = ed[nm + "_pos"].astype(np.float64).copy()
     pi_idx = ed[nm + "_idx"]
     sd = np.sign(pr[:, 0])
-    sx_m = EYE_SX * (0.98 if nm == "socket" else (0.96 if nm == "lash" else 1.0))
+    sx_m = EYE_SX * (0.98 if nm == "socket" else (0.98 if nm == "lash" else 1.0))
     sy_m = EYE_SY * (0.96 if nm == "socket" else 1.0)
     x = sd * (EYE_X + (pr[:, 0] - sd * 0.029) * sx_m)
     y = EYE_Y + (pr[:, 1] + 0.012) * sy_m
     if nm == "lash":
-        y = EYE_Y + (y - EYE_Y) * E("LASH_SY", 0.90) + E("LASH_DY", -0.0012)
-        x = sd * EYE_X + (x - sd * EYE_X) * E("LASH_SX", 0.96)
+        y = EYE_Y + (y - EYE_Y) * E("LASH_SY", 0.94) + E("LASH_DY", -0.0006)
+        x = sd * EYE_X + (x - sd * EYE_X) * E("LASH_SX", 1.00)
     if nm == "brow":
-        cy_b = EYE_Y + BROW_DY
-        x = sd * EYE_X + (x - sd * EYE_X) * BROW_SX
-        y = cy_b + (y - (EYE_Y + 0.012 * EYE_SY)) * BROW_SY
-        u_b = np.clip((x - sd * EYE_X) / 0.018, -1.0, 1.0)
-        y = cy_b + (y - cy_b) * (1.0 - 0.55 * np.abs(u_b) ** 1.4) + 0.0020 * np.maximum(-sd * u_b, 0.0) - 0.0025 * np.maximum(sd * u_b, 0.0) ** 1.6
+        # Clean 2-row arched ribbon brow (crisp visible anime brow above eye, never 1px sliver).
+        _nb = 13
+        _bv_list, _bi_list = [], []
+        _bx0, _bx1 = EYE_X - 0.019, EYE_X + 0.022
+        _bcy = EYE_Y + BROW_DY
+        for _side in (-1.0, 1.0):
+            _base = len(_bv_list)
+            for _row in (0, 1):
+                for _k in range(_nb):
+                    _t = float(_k) / float(_nb - 1)
+                    _lx = _bx0 + (_bx1 - _bx0) * _t
+                    _arch = math.sin(_t * math.pi) * 0.0045 + (1.0 - _t) * 0.0012 - max(0.0, _t - 0.7) * 0.006
+                    _thick = (0.0032 * (1.0 - 0.65 * _t ** 1.4)) if _row == 1 else 0.0
+                    _px = _side * _lx
+                    _py = _bcy + _arch + _thick
+                    _bv_list.append([_px, _py])
+            for _k in range(_nb - 1):
+                _a = _base + _k
+                _b = _base + _nb + _k
+                if _side > 0:
+                    _bi_list += [_a, _a + 1, _b, _a + 1, _b + 1, _b]
+                else:
+                    _bi_list += [_a, _b, _a + 1, _a + 1, _b, _b + 1]
+        _bxy = np.array(_bv_list, dtype=np.float64)
+        _bz = skin_z_at(_bxy) + z_off
+        verts = np.column_stack([_bxy[:, 0], _bxy[:, 1], _bz])
+        pi_idx = np.array(_bi_list, dtype=np.int32)
+        cc = np.tile([E("BROW_R", 0.14), E("BROW_G", 0.10), E("BROW_B", 0.12), 1.0], (len(verts), 1))
+        mid = add_mat("rosto.olho.claude.brow", mat_rgb)
+        g["meshes"][HEAD]["primitives"].append(make_prim(verts, pi_idx, mid, colors=cc, flat_normal=True))
+        print(f"Conformed brow  : verts={len(verts)} x[{verts[:,0].min():.4f},{verts[:,0].max():.4f}] y[{verts[:,1].min():.4f},{verts[:,1].max():.4f}] z[{verts[:,2].min():.4f},{verts[:,2].max():.4f}]")
+        continue
     base_z = skin_z_at(np.column_stack([x, y]))
     z = base_z + z_off
     if nm == "eye":
         dx_e = (x - sd * EYE_X) / 0.019
         dy_e = (y - EYE_Y) / 0.012
-        z += E("EYE_BULGE", 0.0005) * np.clip(1.0 - dx_e * dx_e - dy_e * dy_e, 0.0, 1.0)
+        z += E("EYE_BULGE", 0.0002) * np.clip(1.0 - dx_e * dx_e - dy_e * dy_e, 0.0, 1.0)
     verts = np.column_stack([x, y, z])
     if nm == "eye":
         cc = eye_cols(pr)
     elif nm == "socket":
         cc = socket_cols(pr, ed["socket_col"])
-    elif nm == "lash":
-        cc = np.tile([0.20, 0.12, 0.12, 1.0], (len(verts), 1))
     else:
-        cc = np.tile([E("BROW_R", 0.28), E("BROW_G", 0.20), E("BROW_B", 0.24), 1.0], (len(verts), 1))
+        cc = np.tile([0.12, 0.07, 0.08, 1.0], (len(verts), 1))
     mid = add_mat("rosto.olho.claude." + nm, mat_rgb)
     g["meshes"][HEAD]["primitives"].append(make_prim(verts, pi_idx, mid, colors=cc, flat_normal=True))
     print(f"Conformed {nm:6s}: verts={len(verts)} x[{x.min():.4f},{x.max():.4f}] y[{y.min():.4f},{y.max():.4f}] z[{z.min():.4f},{z.max():.4f}]")
 
-# Re-conform nose line/tip cleanly below the eye level on the closed skin.
+# Re-conform nose line/tip and blush cleanly on the closed skin.
 for p in g["meshes"][HEAD]["primitives"]:
     nm = g["materials"][p["material"]].get("name")
     if nm in ("rosto.face_nose", "rosto.face_nose_tip"):
         vp = acc(p["attributes"]["POSITION"]).astype(np.float64)
-        vp[:, 1] += E("NOSE_DY", -0.008)
+        vp[:, 1] += E("NOSE_DY", -0.005)
         nz = skin_z_at(vp[:, :2])
-        vp[:, 2] = nz + (0.0030 if nm == "rosto.face_nose_tip" else 0.0022)
+        vp[:, 2] = nz + (0.0036 if nm == "rosto.face_nose_tip" else 0.0028)
         write_acc(p["attributes"]["POSITION"], vp.astype("f4"))
+    elif nm in ("rosto.blush", "rosto.blush.001"):
+        vp = acc(p["attributes"]["POSITION"]).astype(np.float64)
+        vp[:, 1] += E("BLUSH_DY_FIX", 0.024)
+        bz = skin_z_at(vp[:, :2])
+        vp[:, 2] = bz + 0.0018
+        write_acc(p["attributes"]["POSITION"], vp.astype("f4"))
+        m_obj = g["materials"][p["material"]]
+        m_obj["pbrMetallicRoughness"]["baseColorFactor"] = srgb2lin([0.99, 0.42, 0.46, 1.0])
+
+# Rebuild boca.fonte cleanly: neutral narrow rest slit flush on skin.face.003,
+# opening cleanly to shaft size via morph target boca_abre + dark interior bag.
+if E("REBUILD_BOCA", 1):
+    _boca_mesh_i = next((i for i, m in enumerate(g["meshes"]) if m.get("name") == "boca.fonte"), None)
+    if _boca_mesh_i is not None:
+        _lip_mat_i = next(i for i, m in enumerate(g["materials"]) if m.get("name") == "skin.lips")
+        # Neutralize baked pink tint on skin.lips so vertex COLOR_0 controls skin-to-soft-lip gradient accurately.
+        g["materials"][_lip_mat_i]["pbrMetallicRoughness"]["baseColorFactor"] = [1.0, 1.0, 1.0, 1.0]
+        _bag_mat_i = add_mat("rosto.boca.bolsa", [0.16, 0.04, 0.045, 1.0])
+        _cy = E("MOUTH_CY", 1.5905)
+        _seg = 40
+        _sx = E("MOUTH_SX_FIX", 0.68)
+        _rest_sy = E("MOUTH_REST_SY_FIX", 0.055)
+        _loops = [
+            (0.036, 0.145, 0.1455, (1.00, 1.00, 1.00)),
+            (0.031, 0.055, 0.1505, (0.99, 0.96, 0.95)),
+            (0.025, 0.015, 0.1520, (0.90, 0.66, 0.62)),
+            (0.021, 0.006, 0.1450, (0.48, 0.18, 0.18)),
+            (0.0195, 0.005, 0.1280, (0.26, 0.075, 0.08)),
+            (0.0170, 0.0046, 0.1100, (0.18, 0.045, 0.05)),
+            (0.0140, 0.0040, 0.0940, (0.13, 0.035, 0.04)),
+            (0.0100, 0.0032, 0.0800, (0.09, 0.025, 0.03)),
+        ]
+        _open_ry = [0.030, 0.036, 0.041, 0.044, 0.042, 0.038, 0.032, 0.026]
+        # Transfer exact skin.face.003 mouth-rim bone weights to boca.fonte so it moves in lockstep in all poses.
+        _m_skin_mask = (pos_arr[:, 2] > 0.145) & (np.abs(pos_arr[:, 0]) < 0.040) & (pos_arr[:, 1] > 1.568) & (pos_arr[:, 1] < 1.612)
+        _m_skin_idx = np.where(_m_skin_mask)[0]
+        _m_skin_xy = pos_arr[_m_skin_idx, :2].astype(np.float64)
+        _jnt_arr_src = np.asarray(new_jnt, dtype=np.int32)
+        _wgt_arr_src = np.asarray(new_wgt, dtype=np.float64)
+        def _b_weights(verts_list, loop0):
+            oj = np.zeros((len(verts_list), 4), dtype=np.uint16)
+            ow = np.zeros((len(verts_list), 4), dtype=np.float32)
+            for i, (vx, vy, vz) in enumerate(verts_list):
+                li = min(loop0 + i // _seg, len(_loops) - 1) if i < len(verts_list) - (1 if loop0 > 0 else 0) else len(_loops) - 1
+                if li <= 3 and len(_m_skin_idx) > 0:
+                    d2 = (_m_skin_xy[:, 0] - vx) ** 2 + (_m_skin_xy[:, 1] - vy) ** 2
+                    k_best = int(_m_skin_idx[int(np.argmin(d2))])
+                    oj[i] = _jnt_arr_src[k_best]
+                    ow[i] = _wgt_arr_src[k_best]
+                else:
+                    oj[i] = [HEAD_JOINT, 0, 0, 0]
+                    ow[i] = [1.0, 0.0, 0.0, 0.0]
+            return oj, ow
+        def _b_loop(spec, li):
+            rx, ry, z0, col_l = spec
+            out_v, out_c = [], []
+            for k in range(_seg):
+                a = 2.0 * math.pi * k / _seg
+                ca, sa = math.cos(a), math.sin(a)
+                x = ca * rx * _sx
+                y = _cy + sa * ry * _rest_sy * (1.10 if sa > 0 else 0.95)
+                if li <= 2:
+                    sz = float(skin_z_at(np.array([[x, y]]))[0])
+                    zz = sz + (0.0002 if li == 0 else (0.0004 if li == 1 else -0.0002))
+                else:
+                    zz = z0 - 0.008 * (x / max(rx * _sx, 1e-6)) ** 2 - 0.028 * max(0.0, 0.145 - z0) / 0.065
+                out_v.append([x, y, zz])
+                out_c.append([col_l[0], col_l[1], col_l[2], 1.0])
+            return out_v, out_c
+        def _b_delta(vs, loop0):
+            vs_a = np.asarray(vs, dtype=np.float64)
+            out_a = vs_a.copy()
+            for i in range(len(vs_a)):
+                li = min(loop0 + i // _seg, len(_open_ry) - 1)
+                a = 2.0 * math.pi * (i % _seg) / _seg
+                ca, sa = math.cos(a), math.sin(a)
+                prof = 1.0 - 0.45 * abs(ca) ** 2
+                target_y = _open_ry[li] * (1.06 if sa > 0 else 0.96)
+                rest_y = _loops[li][1] * _rest_sy * (1.10 if sa > 0 else 0.95)
+                out_a[i, 1] = vs_a[i, 1] + sa * max(target_y - rest_y, 0.0) * prof
+                out_a[i, 0] = vs_a[i, 0] * (1.0 + 1.05 * prof)
+                if li <= 2:
+                    out_a[i, 2] = vs_a[i, 2] - 0.002 * prof
+            return (out_a - vs_a).astype("f4")
+        def _b_band(specs, mat_i, loop0):
+            vs, cs, ix = [], [], []
+            for li_o, spec in enumerate(specs):
+                v, c = _b_loop(spec, loop0 + li_o)
+                vs += v; cs += c
+            for r in range(len(specs) - 1):
+                for k in range(_seg):
+                    a = r * _seg + k; b = r * _seg + (k + 1) % _seg
+                    ix += [a, b, a + _seg, b, b + _seg, a + _seg]
+            oj, ow = _b_weights(vs, loop0)
+            pr_b = make_prim(np.array(vs), np.array(ix), mat_i, colors=np.array(cs), flat_normal=False, jnt_arr=oj, wgt_arr=ow)
+            pr_b["targets"] = [dict(POSITION=add_acc(_b_delta(vs, loop0), "VEC3", 5126))]
+            return pr_b
+        _rim_p = _b_band(_loops[:4], _lip_mat_i, 0)
+        _bv, _bc, _bi = [], [], []
+        for li_o, spec in enumerate(_loops[3:]):
+            v, c = _b_loop(spec, 3 + li_o)
+            _bv += v; _bc += c
+        _nl = len(_loops) - 3
+        for r in range(_nl - 1):
+            for k in range(_seg):
+                a = r * _seg + k; b = r * _seg + (k + 1) % _seg
+                _bi += [a, a + _seg, b, b, a + _seg, b + _seg]
+        _cap = len(_bv)
+        _bv.append([0.0, _cy, 0.056])
+        _bc.append([0.09, 0.025, 0.03, 1.0])
+        _last = (_nl - 1) * _seg
+        for k in range(_seg):
+            _bi += [_last + k, _cap, _last + (k + 1) % _seg]
+        _bj, _bw = _b_weights(_bv, 3)
+        _bag_p = make_prim(np.array(_bv), np.array(_bi), _bag_mat_i, colors=np.array(_bc), flat_normal=False, jnt_arr=_bj, wgt_arr=_bw)
+        _bag_p["targets"] = [dict(POSITION=add_acc(_b_delta(_bv, 3), "VEC3", 5126))]
+        g["meshes"][_boca_mesh_i]["primitives"] = [_rim_p, _bag_p]
+        g["meshes"][_boca_mesh_i]["extras"] = dict(targetNames=["boca_abre"])
+        print("Rebuilt boca.fonte cleanly: neutral slit + open shaft bag")
+
+    # Retract legacy head.002 mouth/tongue/teeth/skin.lips deep behind boca.fonte so nothing pokes at rest.
+    for _pr in g["meshes"][HEAD]["primitives"]:
+        _mn = g["materials"][_pr["material"]].get("name")
+        if _mn in ("mouth", "tongue", "teeth.002", "skin.lips"):
+            _vp = acc(_pr["attributes"]["POSITION"]).astype(np.float64)
+            _c = np.array([0.0, 1.5905, 0.105 if _mn != "skin.lips" else 0.125])
+            _vp = _c + (_vp - _c) * (0.55 if _mn in ("mouth", "tongue") else (0.58 if _mn == "teeth.002" else 0.35))
+            _vp[:, 2] -= 0.018 if _mn in ("mouth", "tongue", "skin.lips") else 0.0
+            if _mn == "teeth.002":
+                _vp[:, 1] += 0.014
+                _vp[:, 2] = np.minimum(_vp[:, 2], 0.125)
+            write_acc(_pr["attributes"]["POSITION"], _vp.astype("f4"))
 
 # ---------------------------------------------------------------------------
 # 4. Rebuild rosto.cabelo.mint cleanly from cabelo_mint_cc0.glb.
@@ -506,14 +702,14 @@ mv = macc(mpr["attributes"]["POSITION"]).astype(np.float64)
 midx = macc(mpr["indices"]).ravel().astype(np.int32)
 
 mv[:, 0] *= E("MINT_SX", 1.03)
-mv[:, 1] = E("MINT_Y", 1.812) + mv[:, 1] * E("MINT_SY", 0.614)
-mv[:, 2] = E("MINT_Z", 0.044) + mv[:, 2] * E("MINT_SZ", 0.68)
+mv[:, 1] = E("MINT_Y", 1.790) + mv[:, 1] * E("MINT_SY", 0.655)
+mv[:, 2] = E("MINT_Z", 0.044) + mv[:, 2] * E("MINT_SZ", 0.69)
 
 _mt = np.clip((1.62 - mv[:, 1]) / 0.36, 0.0, 1.0)
-mv[:, 0] *= 1.0 - E("MINT_TAPER", 0.20) * _mt * _mt
-mv[:, 2] -= E("MINT_BACK_FLAT", 0.30) * _mt * np.clip(-mv[:, 2], 0.0, None)
+mv[:, 0] *= 1.0 - E("MINT_TAPER", 0.24) * _mt * _mt
+mv[:, 2] -= E("MINT_BACK_FLAT", 0.24) * _mt * np.clip(-mv[:, 2], 0.0, None)
 _fr = np.clip((mv[:, 2] - 0.08) / 0.05, 0.0, 1.0) * np.clip((mv[:, 1] - 1.66) / 0.05, 0.0, 1.0)
-mv[:, 2] += E("MINT_BANG_Z", 0.019) * _fr
+mv[:, 2] += E("MINT_BANG_Z", 0.022) * _fr
 
 par = list(range(len(mv)))
 
@@ -536,47 +732,52 @@ for a, b in zip(midx[1::3], midx[2::3]):
 roots = np.array([find(i) for i in range(len(mv))])
 lock_lum = np.ones(len(mv), dtype=np.float64)
 
-_stag = E("MINT_STAGGER", 0.160)
-_fringe_trim = E("MINT_FRINGE_TRIM", 0.055)
+_stag = E("MINT_STAGGER", 0.070)
+_fringe_trim = E("MINT_FRINGE_TRIM", 0.004)
 for r in np.unique(roots):
     m = roots == r
     if m.sum() < 40:
         continue
     c = mv[m].mean(axis=0)
     h = ((int(r) * 2654435761) % 1000) / 1000.0
-    lock_lum[m] = 1.0 + E("MINT_LOCK_TONE", 0.82) * (h - 0.5)
+    lock_lum[m] = 1.0 + E("MINT_LOCK_TONE", 0.40) * (h - 0.5)
     if c[1] > 1.66 and c[2] > 0.04:
         bw = np.clip((1.70 - mv[m, 1]) / 0.04, 0.0, 1.0)
         mv[m, 1] += _fringe_trim * h * bw * bw
-        _sep = E("MINT_FRINGE_SEP", 0.74)
+        _sep = E("MINT_FRINGE_SEP", 0.08)
         mv[m, 0] += (c[0] - mv[m, 0]) * _sep * bw * bw
-        mv[m, 2] += E("MINT_FRINGE_ZSEP", 0.036) * (h - 0.5) * bw
+        mv[m, 2] += E("MINT_FRINGE_ZSEP", 0.006) * (h - 0.5) * bw
         continue
     low = np.clip((1.62 - mv[m, 1]) / 0.30, 0.0, 1.0)
-    _ec = E('MINT_EAR_COVER', 0.0)
+    _ec = E('MINT_EAR_COVER', 0.14)
     if _ec and abs(c[0]) > 0.055 and c[1] > 1.45:
         _eg = np.exp(-0.5*((mv[m,1]-1.632)/0.055)**2)
         mv[m,0] = c[0] + (mv[m,0]-c[0])*(1.0+_ec*_eg)
         mv[m,2] = c[2] + (mv[m,2]-c[2])*(1.0+_ec*0.7*_eg)
     mv[m, 1] += _stag * h * low * low
-    _lsep = E("MINT_LOCK_SEP", 0.052)
+    _lsep = E("MINT_LOCK_SEP", 0.020)
     mv[m, 0] += np.sign(c[0]) * _lsep * (h - 0.3) * low
-    mv[m, 2] -= E("MINT_LOCK_ZSEP", 0.052) * (h - 0.5) * low
+    mv[m, 2] -= E("MINT_LOCK_ZSEP", 0.022) * (h - 0.5) * low
 
 # Clean anime hair vertex shading (low stripe amp so back hair reads sleek, not corduroy).
 ph = 0.5 + 0.5 * np.cos(mv[:, 0] * E("MINT_STRIPE_K", 120.0) + mv[:, 2] * 30.0)
 tip = np.clip((1.60 - mv[:, 1]) / 0.42, 0.0, 1.0)
 ring = np.exp(-((mv[:, 1] - E("MINT_RING_Y", 1.745)) / 0.022) ** 2) * np.clip((mv[:, 2] - 0.02) / 0.08, 0.0, 1.0)
-_sa = E("MINT_STRIPE_AMP", 0.54)
-lum = ((1.0 - _sa * 0.5) + _sa * ph) * (1.0 + 0.14 * tip) * lock_lum + E("MINT_RING_AMP", 0.30) * ring
+_sa = E("MINT_STRIPE_AMP", 0.26)
+lum = ((1.0 - _sa * 0.5) + _sa * ph) * (1.0 + 0.14 * tip) * lock_lum + E("MINT_RING_AMP", 0.22) * ring
 mvc = np.stack([lum * 0.96, lum * 0.93, lum * 1.06, np.ones(len(mv))], axis=1)
 
 hair_mat_i = add_mat(
     "rosto.cabelo.mint",
-    [E("MINT_R", 0.135), E("MINT_G", 0.108), E("MINT_B", 0.168), 1.0],
+    [E("MINT_R", 0.068), E("MINT_G", 0.055), E("MINT_B", 0.078), 1.0],
     rough=0.52, unlit=False
 )
 g["meshes"][HAIRF]["primitives"] = [make_prim(mv, midx, hair_mat_i, colors=mvc, flat_normal=False)]
+# Drop legacy chin glare dot node head.003 so it never appears on chin in base_front.
+for _n_gl in g["nodes"]:
+    if _n_gl.get("name") == "head.003" and "mesh" in _n_gl:
+        g["meshes"][_n_gl["mesh"]]["primitives"] = []
+        del _n_gl["mesh"]
 print(f"Rebuilt rosto.cabelo.mint cleanly: verts={len(mv)} x[{mv[:,0].min():.3f},{mv[:,0].max():.3f}] y[{mv[:,1].min():.3f},{mv[:,1].max():.3f}] z[{mv[:,2].min():.3f},{mv[:,2].max():.3f}]")
 
 # ---------------------------------------------------------------------------

@@ -92,7 +92,7 @@ const TONGUE_FWD_MM := 4.0 # R7 passo 3 (escada -2 mm/por passo, folha por passo
 ## dele (morph mascarado) ja tem equivalente aqui na difusao
 ## da cavidade do palco (_blow_cavity); a cavidade autorada
 ## dele confirma a rota do saco em meia ja integrada.
-const JAW_GLIDE_MM := 26.0
+const JAW_GLIDE_MM := 4.0
 const JAW_GLIDE_START_DEG := 4.0
 const JAW_GLIDE_SPAN_DEG := 26.0
 
@@ -228,10 +228,10 @@ func sample(t: float) -> Dictionary:
 	_add(out, "DEF-spine.005", Vector3(0.0, -TORSO_YAW, 0.0), Vector3.ZERO)
 	_add(out, "DEF-spine.006", Vector3(0.0, -TORSO_YAW + 0.18, 0.0), Vector3.ZERO)
 	# Peitos/ombros/bracos pendem de ORG-spine.003 (nao da cadeia
-	# DEF): sem girar o ORG, o tronco gira e os peitos ficam de
-	# perfil (medido: DEF-breast imovel com TORSO_YAW). ORG .004+
-	# e colado no DEF pelo palco, entao o rosto nao gira junto.
-	_add(out, "ORG-spine.003", Vector3(STRAIGHTEN_PITCH, 0.32, 0.0), Vector3.ZERO) # malha55 peitos alinhados ao tronco # malha53 peitos alinhados ao tronco # malha52 peitos alinhados ao tronco # malha51 peitos alinhados ao tronco # malha50 peitos alinhados ao tronco # peitos redondinhos virados p/ camera, forma H16 intacta
+	# DEF): alinhar ORG-spine.001/.002/.003 ao mesmo giro da cadeia DEF
+	# evita torcao/pico no ombro/axila e mantem os peitos de frente.
+	for org_sb in ["ORG-spine.001", "ORG-spine.002", "ORG-spine.003"]:
+		_add(out, org_sb, Vector3(STRAIGHTEN_PITCH, TORSO_YAW, 0.0), Vector3.ZERO)
 	_add(out, "DEF-spine", Vector3.ZERO, Vector3(0.0, 0.04, -BODY_LOWER_M))
 	# Boca para a grossura: labios e queixo acompanham a abertura.
 	for bone in LIP_BOT_BONES:
