@@ -148,12 +148,12 @@ static func targets_from_contact(inp: Dictionary) -> Dictionary:
 		mouth += clampf(-speed, 0.0, 0.30) * 0.35 ## succao na retirada
 		# Vao realimentado: folga demais fecha um pouco (compressao),
 		# labio pressionado abre um pouco; teto pequeno, so engajado
-		# e so com metrica sa (a atual loga -32 mm: origem fora do
-		# eixo infla o raio por setor, nao alimenta alvo nenhum).
+		# e so com metrica sa (0.0.5fs: mediana de setor do rim na
+		# linha central + morph; fora da faixa nao alimenta).
 		var gap_mm := float(inp.get("gap_p10_mm", 999.0))
-		if engaged > 0.1 and gap_mm >= -10.0 and gap_mm <= 20.0:
+		if engaged > 0.1 and gap_mm >= -6.0 and gap_mm <= 12.0:
 			mouth += clampf((MOUTH_GAP_TARGET_MM - gap_mm) \
-				/ MOUTH_APERTURE_MAX_MM, -0.06, 0.06)
+				/ MOUTH_APERTURE_MAX_MM, -0.03, 0.03)
 	var cheek := 0.0
 	if canal == "garganta":
 		cheek = clampf(engaged * 0.8 + anticip * 0.25 + clampf(-speed, 0.0, 0.3), -1.0, 1.0)

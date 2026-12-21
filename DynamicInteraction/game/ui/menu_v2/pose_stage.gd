@@ -780,6 +780,28 @@ func _blow_cl_at(cl: Array, along: float) -> Dictionary:
 ## ref d9988248, sem espinho de queixo). Lingua so radial: pressiona sob
 ## a haste. Olho nao e mapeado direto, so recebe difusao. Normais
 ## recalculadas da superficie deslocada.
+## Envelope da coroa medido da linha central real (0.0.5fs): da
+## origem fora do centro o raio inflava ~20 mm e o selo pinava
+## para um envelope que a haste nao tem.
+func _blow_corona_env(piece: PackedVector3Array, fr: Dictionary, cl: Array) -> float:
+	var axis: Vector3 = fr["axis"]
+	var origin: Vector3 = fr["origin"]
+	var env_r: Array = []
+	for pp in piece:
+		var apl: float = (pp - origin).dot(axis)
+		if apl > -0.006 and apl < 0.042:
+			var at := _blow_cl_at(cl, apl)
+			if at.is_empty():
+				continue
+			var rp: Vector3 = pp - (at["center"] as Vector3)
+			rp = rp - axis * rp.dot(axis)
+			env_r.append(rp.length())
+	if env_r.is_empty():
+		return 0.0
+	env_r.sort()
+	return float(env_r[int(float(env_r.size() - 1) * 0.98)])
+
+
 func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: PackedFloat32Array, per: int, sidx: PackedInt32Array, adj: Array, n0: PackedVector3Array, skin: Skin, head_b: int, head_xf: Transform3D, xf: Array, fr: Dictionary, rads_cache: Dictionary, piece: PackedVector3Array, mat_name: String) -> Dictionary:
 	var axis: Vector3 = fr["axis"]
 	var origin: Vector3 = fr["origin"]
@@ -816,16 +838,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 	var cheek_follow := 0.004 - 0.010 * lip_pull # 0.0.5cd mandibula frente recua # 0.0.5bd bochecha cobre mandibula # 0.0.5 bochecha segue o selo fisico
 	var corona_env := 0.0
 	if mat_name == "skin.lips" and deep_gate > 0.0:
-		var env_r: Array = []
-		for pp in piece:
-			var apl: float = (pp - origin).dot(axis)
-			if apl > -0.006 and apl < 0.042:
-				var rp: Vector3 = pp - origin
-				rp = rp - axis * apl
-				env_r.append(rp.length())
-		if not env_r.is_empty():
-			env_r.sort()
-			corona_env = float(env_r[int(float(env_r.size() - 1) * 0.98)])
+		corona_env = _blow_corona_env(piece, fr, cl) # 0.0.5fs linha central, nao origem
 	var n := src.size()
 	var worlds := PackedVector3Array()
 	worlds.resize(n)
@@ -1384,43 +1397,83 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			" profundidade_mm ", snapped(depth * 1000.0, 0.1), " rasa ", snapped(shallow, 0.01))
 
 func _blow_log_gap(rads: Array, fr: Dictionary, n_pin: int, n_cheek: int) -> void:
+	# 0.0.5fs metrica do vao corrigida: espelha o campo de contato
+	# (_blow_cavity), nao a origem/raio-maximo-de-setor antigos. A
+	# metrica velha media TODOS os verts skin.lips em +-40 mm a partir
+	# de uma origem fora do centro contra o maior raio de setor
+	# inflado: p10 -32 mm era vertice interno da boca, nao o rim
+	# selado, e nunca realimentava o alvo. Agora: linha central real
+	# da haste (centro+raio por fatia, como o pin), banda ativa do
+	# labio (+-9 mm, estendida na funda pelo envelope da coroa) e so
+	# verts do rim a +-20 mm da superficie da haste; vao = r - raio
+	# local. Positivo = folga visivel, negativo = labio dentro da
+	# haste (pressao/cruzamento), alvo do selo ~+1,5 mm.
 	var lips := _blow_verts("skin.lips")
 	var piece := _blow_piece_verts()
 	if lips.size() < 8 or piece.size() < 8:
 		return
 	var axis: Vector3 = fr["axis"]
 	var origin: Vector3 = fr["origin"]
-	var side: Vector3 = fr["side"]
-	var upv: Vector3 = fr["up"]
 	var lip_c: Vector3 = fr["lip_c"]
 	var off := lip_c - origin
 	off = off - axis * off.dot(axis)
-	var gaps: Array = []
-	var band: Array = []
+	var cl := _blow_centerline(piece, fr)
+	var deep_gate := smoothstep(0.050, 0.058, float(_canal_state.get("depth", 0.0)))
+	var corona_env := 0.0
+	if deep_gate > 0.0:
+		corona_env = _blow_corona_env(piece, fr, cl)
+	var along_min := -0.009 - 0.030 * deep_gate
+	var along_max := 0.009 + 0.029 * deep_gate
+	# Por setor angular: o selo visivel e a superficie do labio mais
+	# perto da haste vindo de fora; verts da massa/bolsa dentro do
+	# volume da haste sao tecido escondido, nao vao. Sem vert fora
+	# no setor, o vao do setor e a penetracao (negativo).
+	var side: Vector3 = fr["side"]
+	var upv: Vector3 = fr["up"]
+	var sector_gap: Array = []
+	sector_gap.resize(16)
+	var sector_in: Array = []
+	sector_in.resize(16)
+	for i in 16:
+		sector_gap[i] = 999.0
+		sector_in[i] = -999.0
+	var rim_r: Array = []
 	for p in lips:
 		var rel: Vector3 = p - origin
 		var along := rel.dot(axis)
-		if absf(along) > 0.04:
+		if along < along_min or along > along_max:
 			continue
-		var radial := rel - axis * along
+		var at := _blow_cl_at(cl, along)
+		if at.is_empty():
+			continue
+		var center: Vector3 = at["center"]
+		var radial := p - center
+		radial = radial - axis * radial.dot(axis)
 		var r := radial.length()
-		band.append(r)
+		var goal: float = float(at["radius"]) # raio local da fatia; envelope da coroa e alvo de pin, nao superficie
+		if goal < 0.01:
+			continue
+		var gap := r - goal
+		if absf(gap) > 0.030:
+			continue # longe da superficie: nao e o rim do selo
 		var ang := atan2(radial.dot(upv), radial.dot(side))
 		var ia := clampi(int(floor((ang + PI) / TAU * 16.0)), 0, 15)
-		var gr: float = float(rads[ia])
-		if gr > 0.01:
-			gaps.append(r - gr)
-	var shaft: Array = []
-	for p in piece:
-		var relp: Vector3 = p - origin
-		if absf(relp.dot(axis)) > 0.035:
-			continue
-		shaft.append((relp - axis * relp.dot(axis)).length())
-	if gaps.is_empty() or shaft.is_empty() or band.is_empty():
+		if gap >= 0.0:
+			sector_gap[ia] = minf(float(sector_gap[ia]), gap)
+		else:
+			sector_in[ia] = maxf(float(sector_in[ia]), gap)
+		rim_r.append(r)
+	var gaps: Array = []
+	for i in 16:
+		if float(sector_gap[i]) < 900.0:
+			gaps.append(float(sector_gap[i]))
+		elif float(sector_in[i]) > -900.0:
+			gaps.append(float(sector_in[i]))
+	if gaps.size() < 8:
+		_seal_gap_p10_mm = 999.0 # sem rim medivel: invalida, nao realimenta
 		return
 	gaps.sort()
-	band.sort()
-	shaft.sort()
+	rim_r.sort()
 	var frame := _time
 	var phase := -1.0
 	var frac := -1.0
@@ -1428,13 +1481,13 @@ func _blow_log_gap(rads: Array, fr: Dictionary, n_pin: int, n_cheek: int) -> voi
 		frame = _pose.frame_for_time(_time)
 		phase = _pose._loop_phase(frame)
 		frac = _pose.lip_fraction(frame)
-	var p10g: float = float(gaps[int(float(gaps.size() - 1) * 0.10)])
-	_seal_gap_p10_mm = p10g * 1000.0 ## 0.0.5fr vao p/ realimentar alvo (gated)
+	var p10g: float = float(gaps[gaps.size() / 2]) # mediana dos setores: p10 era o 2o pior setor e instabilizava o alvo
+	_seal_gap_p10_mm = p10g * 1000.0 ## 0.0.5fs vao do rim p/ realimentar alvo
 	var pior: float = float(gaps[0])
-	var anel: float = float(band[int(float(band.size() - 1) * 0.10)])
-	var p50: float = float(shaft[shaft.size() / 2])
-	var p90: float = float(shaft[int(float(shaft.size() - 1) * 0.90)])
-	print("[selo] frame ", snapped(frame, 0.1), " fase ", snapped(phase, 0.01), " frac ", snapped(frac, 0.01), " anel_p10_mm ", snapped(anel * 1000.0, 0.1), " haste_p50_mm ", snapped(p50 * 1000.0, 0.1), " haste_p90_mm ", snapped(p90 * 1000.0, 0.1), " vao_p10_mm ", snapped(p10g * 1000.0, 0.1), " vao_pior_mm ", snapped(pior * 1000.0, 0.1), " fora_eixo_mm ", snapped(off.length() * 1000.0, 0.1), " n_pin ", n_pin, " n_cheek ", n_cheek)
+	var anel: float = float(rim_r[rim_r.size() / 2])
+	var at0 := _blow_cl_at(cl, 0.0)
+	var shaft_r: float = float(at0["radius"]) if not at0.is_empty() else 0.0
+	print("[selo] frame ", snapped(frame, 0.1), " fase ", snapped(phase, 0.01), " frac ", snapped(frac, 0.01), " rim_p50_mm ", snapped(anel * 1000.0, 0.1), " haste_r_mm ", snapped(shaft_r * 1000.0, 0.1), " vao_med_mm ", snapped(p10g * 1000.0, 0.1), " vao_pior_mm ", snapped(pior * 1000.0, 0.1), " rim_n ", gaps.size(), " fora_eixo_mm ", snapped(off.length() * 1000.0, 0.1), " n_pin ", n_pin, " n_cheek ", n_cheek)
 	_blow_log_tongue()
 
 
@@ -1548,11 +1601,21 @@ func _blow_verts(mat_name: String) -> PackedVector3Array:
 			if mat == null or String(mat.resource_name) != mat_name:
 				continue
 			var arr: Array = mesh.surface_get_arrays(s)
-			var verts: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+			var verts: PackedVector3Array = (arr[Mesh.ARRAY_VERTEX] as PackedVector3Array).duplicate()
 			var bones: PackedInt32Array = arr[Mesh.ARRAY_BONES]
 			var weights: PackedFloat32Array = arr[Mesh.ARRAY_WEIGHTS]
 			if verts.is_empty() or bones.is_empty():
 				continue
+			# 0.0.5fs morph entra na leitura: sem boca_abre o rim
+			# media fechado e o vao lia -14 mm mesmo selado na tela.
+			var bs_arrays: Array = mesh.surface_get_blend_shape_arrays(s)
+			for b in mini(bs_arrays.size(), mesh.get_blend_shape_count()):
+				var bv: float = mi.get_blend_shape_value(b)
+				if absf(bv) < 0.001:
+					continue
+				var delta: PackedVector3Array = (bs_arrays[b] as Array)[Mesh.ARRAY_VERTEX]
+				for vi in mini(verts.size(), delta.size()):
+					verts[vi] += delta[vi] * bv
 			var per := bones.size() / verts.size()
 			for vi in verts.size():
 				out.append(_blow_skin_one(verts[vi], bones, weights, per, vi, xf))
