@@ -147,6 +147,10 @@ if ORIG_GLB and BEAK_FIX > 0.0:
             * np.exp(-0.5 * ((opos[:, 1] - 1.592) / 0.026) ** 2) \
             * np.clip((opos[:, 2] - 0.08) / 0.05, 0.0, 1.0)
         target_z = target_z + _cv * _cw
+    _cl = E("CHEEK_LOBE_Z", 0.008) # 0.0.5ib lobo bochecha/mandibula topologia
+    if _cl:
+        _lw = np.exp(-0.5 * ((np.abs(opos[:, 0]) - 0.038) / 0.020) ** 2) * np.exp(-0.5 * ((opos[:, 1] - 1.565) / 0.020) ** 2) * np.clip((opos[:, 2] - 0.08) / 0.05, 0.0, 1.0)
+        target_z = target_z + _cl * _lw
     p_orig[:, 2] = p_orig[:, 2] * (1.0 - BEAK_FIX * m_z) + target_z * (BEAK_FIX * m_z)
     # Smoothly pull flared cheek horns back to clean anime jaw width (x ratio ~0.85).
     jaw_x_scale = E("JAW_X_SCALE", 0.85)
@@ -589,7 +593,7 @@ if E("REBUILD_BOCA", 1):
         _bag_mat_i = add_mat("rosto.boca.bolsa", [0.16, 0.04, 0.045, 1.0])
         _cy = E("MOUTH_CY", 1.586)
         _seg = 40
-        _sx = E("MOUTH_SX_FIX", 0.60)
+        _sx = E("MOUTH_SX_FIX", 0.72) # 0.0.5ib abertura largura
         _rest_sy = E("MOUTH_REST_SY_FIX", 0.07)
         _loops = [
             (0.036, 0.145, 0.1455, (1.00, 1.00, 1.00)),
@@ -628,8 +632,9 @@ if E("REBUILD_BOCA", 1):
             for k in range(_seg):
                 a = 2.0 * math.pi * k / _seg
                 ca, sa = math.cos(a), math.sin(a)
-                x = ca * rx * _sx
-                y = _cy + sa * ry * _rest_sy * (1.10 if sa > 0 else 0.95)
+                _sp = E("MOUTH_SHAPE_P", 0.65) # 0.0.5ib boca superelipse cantos/abertura
+                x = math.copysign(abs(ca) ** _sp, ca) * rx * _sx
+                y = _cy + math.copysign(abs(sa) ** _sp, sa) * ry * _rest_sy * (1.10 if sa > 0 else 0.95)
                 if li <= 2:
                     sz = float(skin_z_at(np.array([[x, y]]))[0])
                     zz = sz + (0.0002 if li == 0 else (0.0004 if li == 1 else -0.0002))
@@ -783,6 +788,10 @@ for r in np.unique(roots):
     _lsep = E("MINT_LOCK_SEP", 0.25) # 0.0.5hu placa locks separados
     mv[m, 0] += np.sign(c[0]) * _lsep * (h - 0.3) * low
     mv[m, 2] -= E("MINT_LOCK_ZSEP", 0.10) * (h - 0.5) * low
+    _lt = E("MINT_LOCK_TAPER", 0.35) # 0.0.5ib ponta lock afunila placa
+    if _lt:
+        mv[m, 0] = c[0] + (mv[m, 0] - c[0]) * (1.0 - _lt * low * low)
+        mv[m, 2] = c[2] + (mv[m, 2] - c[2]) * (1.0 - _lt * 0.7 * low * low)
 
 # Clean anime hair vertex shading (low stripe amp so back hair reads sleek, not corduroy).
 ph = 0.5 + 0.5 * np.cos(mv[:, 0] * E("MINT_STRIPE_K", 120.0) + mv[:, 2] * 30.0)
