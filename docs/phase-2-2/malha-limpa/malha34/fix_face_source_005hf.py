@@ -658,7 +658,7 @@ if E("REBUILD_BOCA", 1):
                 ca, sa = math.cos(a), math.sin(a)
                 prof = 1.0 - 0.45 * abs(ca) ** 2
                 _dn = E("MOUTH_UP_OPEN", 0.92) if sa > 0 else E("MOUTH_DN_OPEN", 0.55) # 0.0.5ij rim abre no diametro haste
-                target_y = _open_ry[li] * E("MOUTH_OPEN_S", 0.78) * _dn
+                target_y = _open_ry[li] * E("MOUTH_OPEN_S", 0.90) * _dn # 0.0.5il fenda funda: +12,2% altura, rosto neutro intacto
                 rest_y = _loops[li][1] * _rest_sy * (1.10 if sa > 0 else 0.95)
                 out_a[i, 1] = vs_a[i, 1] + sa * max(target_y - rest_y, 0.0) * prof
                 out_a[i, 0] = vs_a[i, 0] * (1.0 + E("MOUTH_OPEN_SX", 0.12) * prof)
