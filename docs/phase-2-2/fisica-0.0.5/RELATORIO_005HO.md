@@ -1,0 +1,5 @@
+# 0.0.5ho — blow_grossa ponta rosa/franja/placa/bochecha
+Base 40a4e810 (hn). Variantes A-D Godot real; D entra nos defaults duráveis: fix MOUTH_OPEN_S0.48 DN_OPEN0.42 OPEN_SX0.12 (bolsa abre menos p/ baixo/lados, selo/fundo legíveis), MINT_Y1.778 FRINGE_SEP-0.35 (franja desce/alarga pontas, recortes testa menores), LOCK_SEP/ZSEP0.050 TONE0.85 (placa), bake CHEEK_APPLE0.095 CHEEK_VOL0.085 (bochecha menos plana). Rebake defaults reproduz final (funda md5 igual varD), GLB md5 7a275cd4, Blender importa.
+Ganho lido: ponta rosa sob haste menor funda/retirada, franja cobre recortes, bochecha mais cheia. Residual: ponta rosa pequena segue (língua), placa lateral segue, recortes menores seguem, selo ainda não perfeito.
+Medidas: blow funda 150,9mm no_limite lat0 dobra10,4; retirada45,9; ride92,6/9,1 t25 114,9/7,0; amazon68,2/99,4 t25 67,6/62,3.
+Testes PASS FAILURES0: contact_physics blow_grossa_xray internal_anatomy male_body_toggle pose_registry_contract blow_opening_contact. Sem S25, 0.1/0.0.5 abertos.

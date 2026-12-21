@@ -780,7 +780,7 @@ if E('MORPH_DN_FADE',1):
 # Bochecha: volume nos vértices da pele (gaussiana z+x na faixa da
 # bochecha) contra bochecha plana longa. Terço inferior: comprime
 # abaixo da boca (queixo curto). Tudo env, default 0 = anterior.
-if E('SCALP_PAINT',1) or E('CHEEK_VOL',0.064) or E('CHIN_SHORT',0.22):
+if E('SCALP_PAINT',1) or E('CHEEK_VOL',0.085) or E('CHIN_SHORT',0.22):
     for pr in g['meshes'][HEAD]['primitives']:
         nm = g['materials'][pr['material']].get('name')
         if nm not in ('skin.face.003','skin.face.004'): continue
@@ -794,12 +794,12 @@ if E('SCALP_PAINT',1) or E('CHEEK_VOL',0.064) or E('CHIN_SHORT',0.22):
                * np.clip((pos[:,2]-0.10)/0.05,0,1)
             _cap = E('FACE_FLAT_Z',0.156)
             pos[:,2] -= E('FACE_FLAT',0.92)*_w*np.clip(pos[:,2]-_cap,0,None)
-        if E('CHEEK_VOL',0.064) and nm == 'skin.face.003':
+        if E('CHEEK_VOL',0.085) and nm == 'skin.face.003':
             w = np.exp(-0.5*((np.abs(pos[:,0])-E('CHEEK_AX',0.060))/E('CHEEK_SX',0.035))**2) \
               * np.exp(-0.5*((pos[:,1]-E('CHEEK_Y',1.549))/E('CHEEK_SY',0.042))**2) \
               * np.clip((pos[:,2]-0.05)/0.06,0,1)
-            pos[:,2] += E('CHEEK_VOL',0.064)*w
-            pos[:,0] += np.sign(pos[:,0])*E('CHEEK_VOL',0.064)*E('CHEEK_XM',0.22)*w
+            pos[:,2] += E('CHEEK_VOL',0.085)*w
+            pos[:,0] += np.sign(pos[:,0])*E('CHEEK_VOL',0.085)*E('CHEEK_XM',0.22)*w
         if E('FACE_STRUCT',1.65) and nm == 'skin.face.003':
             # 0.0.5fv topologia/estrutura na fonte (Lucas: diminuir
             # tamanho nao basta): loops de forma nos vertices da
@@ -844,15 +844,15 @@ if E('SCALP_PAINT',1) or E('CHEEK_VOL',0.064) or E('CHIN_SHORT',0.22):
                 * np.exp(-0.5*((pos[:,1]-E('EAR_Y',1.632))/0.036)**2) \
                 * np.clip((E('EAR_Z',0.12)-pos[:,2])/E('EAR_ZW',0.05),0,1)
             pos[:,0] -= np.sign(pos[:,0])*E('EAR_FLAT',0.50)*_ew2*np.clip(np.abs(pos[:,0])-E('EAR_X0',0.085),0,None)
-        if E('CHEEK_APPLE',0.070):
+        if E('CHEEK_APPLE',0.095):
             # 0.0.5gl bochecha plana longa: maca da bochecha em
             # vertice (volume alto/frontal sob o olho), nao so
             # sombra pintada (gk) nem volume baixo (VOL).
             _ap = np.exp(-0.5*((np.abs(pos[:,0])-0.052)/0.026)**2) \
                 * np.exp(-0.5*((pos[:,1]-E('CHEEK_APPLE_Y',1.588))/0.024)**2) \
                 * np.clip((pos[:,2]-0.05)/0.07,0,1)
-            pos[:,2] += E('CHEEK_APPLE',0.070)*_ap
-            pos[:,0] += np.sign(pos[:,0])*E('CHEEK_APPLE',0.070)*0.35*_ap
+            pos[:,2] += E('CHEEK_APPLE',0.095)*_ap
+            pos[:,0] += np.sign(pos[:,0])*E('CHEEK_APPLE',0.095)*0.35*_ap
         if E('CHEEK_HOLLOW',0.044):
             # 0.0.5gm bochecha plana longa: oco em vertice sob a
             # maca (contraste de forma, nao so sombra pintada).
