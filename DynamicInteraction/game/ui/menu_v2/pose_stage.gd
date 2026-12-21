@@ -1272,7 +1272,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# (origem fora do centro) e o anel virava argola na bochecha.
 	# 0.0.5ep nariz de gato era arco superior do anel (raio 54mm alcancava o nariz): anel menor e achatado, selo segue pads/cavidade
 	# 0.0.5ie selo segue diametro medido, nao clamp fixo 40
-	var ring_r := clampf(_mouth_shaft_r_m * 1.38, 0.030, 0.040) \
+	var ring_r := clampf(_mouth_shaft_r_m * 1.18, 0.030, 0.040) \
 		* (1.0 - 0.12 * shallow - 0.02 * suction) # olhos25: arco abraça a haste, sem crescente solto
 	var cam_dir0 := -axis
 	if _camera != null:

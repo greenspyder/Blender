@@ -1092,7 +1092,7 @@ if E('MOUTH_BAG',1):
             li = min(loop0 + i//_seg, len(_open_ry)-1)
             a = 2*math.pi*(i % _seg)/_seg; ca,sa = math.cos(a),math.sin(a)
             rest = _loops[li][1]*_s*E('MOUTH_REST_SY',0.14)*(E('MOUTH_UP_SY',1.25) if sa>0 else E('MOUTH_DN_SY',0.72))
-            target = _open_ry[li]*E('MOUTH_OPEN_S',1.0)*(1.12 if sa>0 else E('MOUTH_DN_OPEN',0.82))
+            target = _open_ry[li]*E('MOUTH_OPEN_S',0.78)*(1.12 if sa>0 else E('MOUTH_DN_OPEN',0.72))
             prof = 1.0 - 0.55*abs(ca)**2
             out[i,1] = vs[i,1] + sa*max(target-rest,0.0)*prof
             out[i,0] = vs[i,0]*(1.0+E('MOUTH_OPEN_SX',0.28)*prof)
