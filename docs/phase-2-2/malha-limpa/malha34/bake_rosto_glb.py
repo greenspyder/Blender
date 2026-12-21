@@ -844,15 +844,15 @@ if E('SCALP_PAINT',1) or E('CHEEK_VOL',0.12) or E('CHIN_SHORT',0.22):
                 * np.exp(-0.5*((pos[:,1]-E('EAR_Y',1.632))/0.036)**2) \
                 * np.clip((E('EAR_Z',0.12)-pos[:,2])/E('EAR_ZW',0.05),0,1)
             pos[:,0] -= np.sign(pos[:,0])*E('EAR_FLAT',0.50)*_ew2*np.clip(np.abs(pos[:,0])-E('EAR_X0',0.085),0,None)
-        if E('CHEEK_APPLE',0.26):
+        if E('CHEEK_APPLE',0.29):
             # 0.0.5gl bochecha plana longa: maca da bochecha em
             # vertice (volume alto/frontal sob o olho), nao so
             # sombra pintada (gk) nem volume baixo (VOL).
             _ap = np.exp(-0.5*((np.abs(pos[:,0])-0.052)/0.026)**2) \
                 * np.exp(-0.5*((pos[:,1]-E('CHEEK_APPLE_Y',1.588))/0.024)**2) \
                 * np.clip((pos[:,2]-0.05)/0.07,0,1)
-            pos[:,2] += E('CHEEK_APPLE',0.26)*_ap
-            pos[:,0] += np.sign(pos[:,0])*E('CHEEK_APPLE',0.26)*0.35*_ap
+            pos[:,2] += E('CHEEK_APPLE',0.29)*_ap
+            pos[:,0] += np.sign(pos[:,0])*E('CHEEK_APPLE',0.29)*0.35*_ap
         if E('CHEEK_HOLLOW',0.044):
             # 0.0.5gm bochecha plana longa: oco em vertice sob a
             # maca (contraste de forma, nao so sombra pintada).
