@@ -72,7 +72,7 @@ func _init() -> void:
 
 ## Abertura anatomica maxima da boca em mm: alvo em mm (diametro
 ## no plano da boca menos compressao do selo) normalizado por ela.
-const MOUTH_APERTURE_MAX_MM := 105.0
+const MOUTH_APERTURE_MAX_MM := 60.0 # 0.0.5ie teto anatomico real da boca (105 saturava o canal)
 const MOUTH_SEAL_COMPRESSION_MM := 3.0
 const MOUTH_GAP_TARGET_MM := 1.5 ## vao labio-superficie desejado
 

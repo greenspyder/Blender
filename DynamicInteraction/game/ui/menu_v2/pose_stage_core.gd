@@ -546,6 +546,7 @@ var _mouth_prev_dist_m := 1.0
 var _mouth_closing_mps := 0.0 ## fechamento suavizado (positivo aproxima)
 var _seal_gap_p10_mm := 999.0 ## vao medido; 999 = sem metrica valida
 var _mouth_sensor: Dictionary = {} ## diagnostico do sensor (mm/ttc/prox)
+var _mouth_shaft_r_m := 0.0 ## 0.0.5ie raio medido no plano labial (telemetria abertura x diametro)
 var _phys_prev_depth := 0.0
 var _phys_body_prev := Vector3.ZERO
 var _phys_body_speed := 0.0
@@ -4600,7 +4601,7 @@ func _update_contact_physics(delta: float) -> void:
 	_mouth_prev_dist_m = _mouth_signed_dist_m
 	var inp := {
 		"pose_id": _pose_id, "canal": canal, "depth_m": depth,
-		"shaft_r_m": InternalAnatomy.PIECE_SHAFT_RADIUS,
+		"shaft_r_m": _mouth_shaft_r_m if canal == "garganta" and _mouth_shaft_r_m > 0.005 else InternalAnatomy.PIECE_SHAFT_RADIUS,
 		# Lateral da ponta funda e dobra da garganta, nao
 		# desalinhamento: gating usa a lateral so antes do contato.
 		"lateral_m": _mouth_lateral_m if canal == "garganta" \

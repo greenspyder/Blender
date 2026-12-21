@@ -15,7 +15,7 @@ func check(ok: bool, title: String) -> void:
 func _initialize() -> void:
 	var blow := CP.targets_from_contact({
 		"pose_id": "blow_grossa", "canal": "garganta",
-		"depth_m": 0.142, "shaft_r_m": 0.045, "lateral_m": 0.0,
+		"depth_m": 0.142, "shaft_r_m": 0.0256, "lateral_m": 0.0,
 		"speed_mps": -0.10, "lubrication": 0.6, "friction": 2.0})
 	check(float(blow["mouth_open"]) > 0.75, "boca abre pelo diametro/profundidade")
 	check(float(blow["cheek"]) > 0.5, "bochecha acompanha o selo")
@@ -79,19 +79,19 @@ func _initialize() -> void:
 		"lateral_m": 0.0, "mouth_was_open": false})
 	check(float(hyst_open["mouth_open"]) > float(hyst_closed["mouth_open"]),
 		"histerese: aberta mantem, fechada nao dispara longe")
-	check(absf(float(blow["_mouth_aperture_mm"]) - 87.0) < 0.1,
+	check(absf(float(blow["_mouth_aperture_mm"]) - 48.2) < 0.1,
 		"alvo em mm = diametro menos compressao do selo")
 	var gap_loose := CP.targets_from_contact({
-		"canal": "garganta", "depth_m": 0.142, "shaft_r_m": 0.048,
+		"canal": "garganta", "depth_m": 0.142, "shaft_r_m": 0.0256,
 		"lateral_m": 0.0, "gap_p10_mm": 8.0})
 	var gap_pressed := CP.targets_from_contact({
-		"canal": "garganta", "depth_m": 0.142, "shaft_r_m": 0.048,
+		"canal": "garganta", "depth_m": 0.142, "shaft_r_m": 0.0256,
 		"lateral_m": 0.0, "gap_p10_mm": -4.0})
 	var gap_invalid := CP.targets_from_contact({
-		"canal": "garganta", "depth_m": 0.142, "shaft_r_m": 0.048,
+		"canal": "garganta", "depth_m": 0.142, "shaft_r_m": 0.0256,
 		"lateral_m": 0.0, "gap_p10_mm": -32.0})
 	var gap_none := CP.targets_from_contact({
-		"canal": "garganta", "depth_m": 0.142, "shaft_r_m": 0.048,
+		"canal": "garganta", "depth_m": 0.142, "shaft_r_m": 0.0256,
 		"lateral_m": 0.0})
 	check(float(gap_loose["mouth_open"]) < float(gap_none["mouth_open"])
 		and float(gap_pressed["mouth_open"]) > float(gap_none["mouth_open"]),

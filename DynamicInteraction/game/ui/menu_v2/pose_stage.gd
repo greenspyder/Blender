@@ -496,6 +496,18 @@ func _blow_pin_ring() -> void:
 	if piece.size() < 8 or lips.size() < 8:
 		return
 	var fr := _blow_frame_basis(piece, lips)
+	# 0.0.5ie telemetria: raio p50 da haste no plano labial alimenta
+	# a fisica (constante 48 mm era o diametro usado como raio:
+	# abertura alvo 93 mm saturada contra diametro real ~51 mm).
+	var _tel_rads: Array = []
+	for _pv in piece:
+		var _al: float = (_pv - (fr["lip_c"] as Vector3)).dot(fr["axis"])
+		if absf(_al) < 0.012:
+			_tel_rads.append(((_pv - (fr["lip_c"] as Vector3)) - (fr["axis"] as Vector3) * _al).length())
+	if _tel_rads.size() > 8:
+		_tel_rads.sort()
+		var _r_meas: float = float(_tel_rads[_tel_rads.size() / 2])
+		_mouth_shaft_r_m = _r_meas if _mouth_shaft_r_m <= 0.005 else lerpf(_mouth_shaft_r_m, _r_meas, 0.35)
 	var rads := _blow_shaft_bins(piece, fr)
 	var rads_cache := {0: rads}
 	var axis: Vector3 = fr["axis"]
@@ -1259,7 +1271,8 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# Raio real da haste ~33 mm; o rmax por setor inflava p/ 72 mm
 	# (origem fora do centro) e o anel virava argola na bochecha.
 	# 0.0.5ep nariz de gato era arco superior do anel (raio 54mm alcancava o nariz): anel menor e achatado, selo segue pads/cavidade
-	var ring_r := clampf(shaft_r * 1.03, 0.040, 0.040) \
+	# 0.0.5ie selo segue diametro medido, nao clamp fixo 40
+	var ring_r := clampf(_mouth_shaft_r_m * 1.38, 0.030, 0.040) \
 		* (1.0 - 0.12 * shallow - 0.02 * suction) # olhos25: arco abraça a haste, sem crescente solto
 	var cam_dir0 := -axis
 	if _camera != null:
