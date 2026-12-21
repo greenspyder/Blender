@@ -139,7 +139,7 @@ if ORIG_GLB and BEAK_FIX > 0.0:
     p_orig = pos[:n_orig]
     # Restore clean anime face z/x in cheek/jaw/mouth band (y < 1.662), keeping clean narrow x.
     m_z = np.clip((1.662 - opos[:, 1]) / 0.030, 0.0, 1.0) * np.clip((p_orig[:, 2] - 0.06) / 0.04, 0.0, 1.0)
-    target_z = opos[:, 2] + E("FACE_Z_OFFSET", -0.004) # 0.0.5hr bico nariz/labio perfil recua
+    target_z = opos[:, 2] + E("FACE_Z_OFFSET", -0.005) # 0.0.5hz bico perfil # 0.0.5hr bico nariz/labio perfil recua
     # Soft natural anime cheek volume centered on cheek apple (y~1.592), no lower chin pouch.
     _cv = E("SOFT_CHEEK_Z", 0.009)
     if _cv:
@@ -564,7 +564,7 @@ for p in g["meshes"][HEAD]["primitives"]:
         vp = acc(p["attributes"]["POSITION"]).astype(np.float64)
         vp[:, 1] += E("NOSE_DY", -0.005)
         nz = skin_z_at(vp[:, :2])
-        vp[:, 2] = nz + (E("NOSE_TIP_ZOFF", -0.0095) if nm == "rosto.face_nose_tip" else E("NOSE_ZOFF", -0.0045))
+        vp[:, 2] = nz + (E("NOSE_TIP_ZOFF", -0.011) if nm == "rosto.face_nose_tip" else E("NOSE_ZOFF", -0.0045))
         write_acc(p["attributes"]["POSITION"], vp.astype("f4"))
         _transfer_skin_weights(p, vp)
     elif nm in ("rosto.blush", "rosto.blush.001"):
@@ -646,7 +646,7 @@ if E("REBUILD_BOCA", 1):
                 a = 2.0 * math.pi * (i % _seg) / _seg
                 ca, sa = math.cos(a), math.sin(a)
                 prof = 1.0 - 0.45 * abs(ca) ** 2
-                target_y = _open_ry[li] * E("MOUTH_OPEN_S", 0.62) * (1.06 if sa > 0 else E("MOUTH_DN_OPEN", 0.24)) # 0.0.5hn abertura sem fita rosa lateral
+                target_y = _open_ry[li] * E("MOUTH_OPEN_S", 0.78) # 0.0.5hz abertura tamanho peca * (1.06 if sa > 0 else E("MOUTH_DN_OPEN", 0.55)) # 0.0.5hn abertura sem fita rosa lateral
                 rest_y = _loops[li][1] * _rest_sy * (1.10 if sa > 0 else 0.95)
                 out_a[i, 1] = vs_a[i, 1] + sa * max(target_y - rest_y, 0.0) * prof
                 out_a[i, 0] = vs_a[i, 0] * (1.0 + E("MOUTH_OPEN_SX", 0.12) * prof)
@@ -765,7 +765,7 @@ for r in np.unique(roots):
         continue
     c = mv[m].mean(axis=0)
     h = ((int(r) * 2654435761) % 1000) / 1000.0
-    lock_lum[m] = 1.0 + E("MINT_LOCK_TONE", 1.8) * (h - 0.5) # 0.0.5hu placa tom por lock
+    lock_lum[m] = 1.0 + E("MINT_LOCK_TONE", 2.0) * (h - 0.5) # 0.0.5hu placa tom por lock
     if c[1] > 1.66 and c[2] > 0.04:
         bw = np.clip((1.70 - mv[m, 1]) / 0.04, 0.0, 1.0)
         mv[m, 1] += _fringe_trim * h * bw * bw
@@ -780,7 +780,7 @@ for r in np.unique(roots):
         mv[m,0] = c[0] + (mv[m,0]-c[0])*(1.0+_ec*_eg)
         mv[m,2] = c[2] + (mv[m,2]-c[2])*(1.0+_ec*0.7*_eg)
     mv[m, 1] += _stag * h * low * low
-    _lsep = E("MINT_LOCK_SEP", 0.19) # 0.0.5hu placa locks separados
+    _lsep = E("MINT_LOCK_SEP", 0.22) # 0.0.5hu placa locks separados
     mv[m, 0] += np.sign(c[0]) * _lsep * (h - 0.3) * low
     mv[m, 2] -= E("MINT_LOCK_ZSEP", 0.10) * (h - 0.5) * low
 
