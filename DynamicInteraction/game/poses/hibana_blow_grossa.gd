@@ -319,7 +319,10 @@ func describe() -> String:
 ## 2026-12-21: insercao completa visual ainda nao). Sonda: peca
 ## 270,6 mm, ponta 162,9 mm alem dos labios e 107,7 mm fora na
 ## funda — nao some por comprimento, nao por profundidade (202 mm
-## passa do limite e ainda sobram 57 mm). Escala root x0,60/0,80:
-## haste 197,9 mm, fora na funda 35,0 mm, pelve encosta no rosto.
+## passa do limite e ainda sobram 57 mm). 0.0.5hu eixos provados
+## (X diametro, Y/Z comprimento): escala autorizada x0,87/0,77,
+## haste 192,8 mm, fora na funda 29,8 mm sem encolher alem do
+## autorizado e sem avancar a pelve sobre o rosto (variantes
+## +20/+35 mm cobriam o rosto e passavam do limite, rejeitadas).
 func piece_root_scale(_time_s: float) -> Vector3:
-	return Vector3(1.74264, 1.61679, 1.61711) * Vector3(0.60, 0.80, 0.80)
+	return Vector3(1.74264, 1.61679, 1.61711) * Vector3(0.87, 0.77, 0.77)

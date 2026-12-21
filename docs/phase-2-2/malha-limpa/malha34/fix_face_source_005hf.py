@@ -564,7 +564,7 @@ for p in g["meshes"][HEAD]["primitives"]:
         vp = acc(p["attributes"]["POSITION"]).astype(np.float64)
         vp[:, 1] += E("NOSE_DY", -0.005)
         nz = skin_z_at(vp[:, :2])
-        vp[:, 2] = nz + (E("NOSE_TIP_ZOFF", -0.0045) if nm == "rosto.face_nose_tip" else E("NOSE_ZOFF", -0.002))
+        vp[:, 2] = nz + (E("NOSE_TIP_ZOFF", -0.006) if nm == "rosto.face_nose_tip" else E("NOSE_ZOFF", -0.002))
         write_acc(p["attributes"]["POSITION"], vp.astype("f4"))
         _transfer_skin_weights(p, vp)
     elif nm in ("rosto.blush", "rosto.blush.001"):
@@ -765,7 +765,7 @@ for r in np.unique(roots):
         continue
     c = mv[m].mean(axis=0)
     h = ((int(r) * 2654435761) % 1000) / 1000.0
-    lock_lum[m] = 1.0 + E("MINT_LOCK_TONE", 1.2) * (h - 0.5)
+    lock_lum[m] = 1.0 + E("MINT_LOCK_TONE", 1.4) * (h - 0.5) # 0.0.5hu placa tom por lock
     if c[1] > 1.66 and c[2] > 0.04:
         bw = np.clip((1.70 - mv[m, 1]) / 0.04, 0.0, 1.0)
         mv[m, 1] += _fringe_trim * h * bw * bw
@@ -780,7 +780,7 @@ for r in np.unique(roots):
         mv[m,0] = c[0] + (mv[m,0]-c[0])*(1.0+_ec*_eg)
         mv[m,2] = c[2] + (mv[m,2]-c[2])*(1.0+_ec*0.7*_eg)
     mv[m, 1] += _stag * h * low * low
-    _lsep = E("MINT_LOCK_SEP", 0.10)
+    _lsep = E("MINT_LOCK_SEP", 0.13) # 0.0.5hu placa locks separados
     mv[m, 0] += np.sign(c[0]) * _lsep * (h - 0.3) * low
     mv[m, 2] -= E("MINT_LOCK_ZSEP", 0.085) * (h - 0.5) * low
 
