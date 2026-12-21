@@ -139,7 +139,7 @@ if ORIG_GLB and BEAK_FIX > 0.0:
     p_orig = pos[:n_orig]
     # Restore clean anime face z/x in cheek/jaw/mouth band (y < 1.662), keeping clean narrow x.
     m_z = np.clip((1.662 - opos[:, 1]) / 0.030, 0.0, 1.0) * np.clip((p_orig[:, 2] - 0.06) / 0.04, 0.0, 1.0)
-    target_z = opos[:, 2] + E("FACE_Z_OFFSET", -0.020) # 0.0.5ia bico perfil # 0.0.5hz bico perfil # 0.0.5hr bico nariz/labio perfil recua
+    target_z = opos[:, 2] + E("FACE_Z_OFFSET", -0.022) # 0.0.5ia bico perfil # 0.0.5hz bico perfil # 0.0.5hr bico nariz/labio perfil recua
     # Soft natural anime cheek volume centered on cheek apple (y~1.592), no lower chin pouch.
     _cv = E("SOFT_CHEEK_Z", 0.011)
     if _cv:
@@ -147,7 +147,7 @@ if ORIG_GLB and BEAK_FIX > 0.0:
             * np.exp(-0.5 * ((opos[:, 1] - 1.592) / 0.026) ** 2) \
             * np.clip((opos[:, 2] - 0.08) / 0.05, 0.0, 1.0)
         target_z = target_z + _cv * _cw
-    _cl = E("CHEEK_LOBE_Z", 0.032) # 0.0.5ib lobo bochecha/mandibula topologia
+    _cl = E("CHEEK_LOBE_Z", 0.036) # 0.0.5ib lobo bochecha/mandibula topologia
     if _cl:
         _lw = np.exp(-0.5 * ((np.abs(opos[:, 0]) - 0.038) / 0.020) ** 2) * np.exp(-0.5 * ((opos[:, 1] - 1.565) / 0.020) ** 2) * np.clip((opos[:, 2] - 0.08) / 0.05, 0.0, 1.0)
         target_z = target_z + _cl * _lw
@@ -572,7 +572,7 @@ for p in g["meshes"][HEAD]["primitives"]:
         vp = acc(p["attributes"]["POSITION"]).astype(np.float64)
         vp[:, 1] += E("NOSE_DY", -0.005)
         nz = skin_z_at(vp[:, :2])
-        vp[:, 2] = nz + (E("NOSE_TIP_ZOFF", -0.040) if nm == "rosto.face_nose_tip" else E("NOSE_ZOFF", -0.0045))
+        vp[:, 2] = nz + (E("NOSE_TIP_ZOFF", -0.044) if nm == "rosto.face_nose_tip" else E("NOSE_ZOFF", -0.0045))
         write_acc(p["attributes"]["POSITION"], vp.astype("f4"))
         _transfer_skin_weights(p, vp)
     elif nm in ("rosto.blush", "rosto.blush.001"):
@@ -795,10 +795,10 @@ for r in np.unique(roots):
         mv[m,0] = c[0] + (mv[m,0]-c[0])*(1.0+_ec*_eg)
         mv[m,2] = c[2] + (mv[m,2]-c[2])*(1.0+_ec*0.7*_eg)
     mv[m, 1] += _stag * h * low * low
-    _lsep = E("MINT_LOCK_SEP", 0.58) # 0.0.5hu placa locks separados
+    _lsep = E("MINT_LOCK_SEP", 0.63) # 0.0.5hu placa locks separados
     mv[m, 0] += np.sign(c[0]) * _lsep * (h - 0.3) * low
     mv[m, 2] -= E("MINT_LOCK_ZSEP", 0.10) * (h - 0.5) * low
-    _lt = E("MINT_LOCK_TAPER", 0.78) # 0.0.5ib ponta lock afunila placa
+    _lt = E("MINT_LOCK_TAPER", 0.82) # 0.0.5ib ponta lock afunila placa
     if _lt:
         mv[m, 0] = c[0] + (mv[m, 0] - c[0]) * (1.0 - _lt * low * low)
         mv[m, 2] = c[2] + (mv[m, 2] - c[2]) * (1.0 - _lt * 0.7 * low * low)
