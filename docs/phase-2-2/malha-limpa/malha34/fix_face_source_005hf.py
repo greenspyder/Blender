@@ -587,10 +587,10 @@ if E("REBUILD_BOCA", 1):
         # Neutralize baked pink tint on skin.lips so vertex COLOR_0 controls skin-to-soft-lip gradient accurately.
         g["materials"][_lip_mat_i]["pbrMetallicRoughness"]["baseColorFactor"] = [1.0, 1.0, 1.0, 1.0]
         _bag_mat_i = add_mat("rosto.boca.bolsa", [0.16, 0.04, 0.045, 1.0])
-        _cy = E("MOUTH_CY", 1.5905)
+        _cy = E("MOUTH_CY", 1.586)
         _seg = 40
-        _sx = E("MOUTH_SX_FIX", 0.68)
-        _rest_sy = E("MOUTH_REST_SY_FIX", 0.055)
+        _sx = E("MOUTH_SX_FIX", 0.60)
+        _rest_sy = E("MOUTH_REST_SY_FIX", 0.07)
         _loops = [
             (0.036, 0.145, 0.1455, (1.00, 1.00, 1.00)),
             (0.031, 0.055, 0.1505, (0.99, 0.96, 0.95)),
@@ -646,7 +646,7 @@ if E("REBUILD_BOCA", 1):
                 a = 2.0 * math.pi * (i % _seg) / _seg
                 ca, sa = math.cos(a), math.sin(a)
                 prof = 1.0 - 0.45 * abs(ca) ** 2
-                target_y = _open_ry[li] * E("MOUTH_OPEN_S", 0.48) * (1.06 if sa > 0 else E("MOUTH_DN_OPEN", 0.42)) # 0.0.5hn abertura sem fita rosa lateral
+                target_y = _open_ry[li] * E("MOUTH_OPEN_S", 0.42) * (1.06 if sa > 0 else E("MOUTH_DN_OPEN", 0.30)) # 0.0.5hn abertura sem fita rosa lateral
                 rest_y = _loops[li][1] * _rest_sy * (1.10 if sa > 0 else 0.95)
                 out_a[i, 1] = vs_a[i, 1] + sa * max(target_y - rest_y, 0.0) * prof
                 out_a[i, 0] = vs_a[i, 0] * (1.0 + E("MOUTH_OPEN_SX", 0.12) * prof)
