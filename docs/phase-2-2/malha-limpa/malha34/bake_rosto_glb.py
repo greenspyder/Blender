@@ -917,7 +917,7 @@ if E('SCALP_PAINT',1) or E('CHEEK_VOL',0.064) or E('CHIN_SHORT',0.22):
             col = np.ones((len(pos),3))*(1-t[:,None]) + dark[None,:]*t[:,None]
             # 0.0.5gd orelha palida em C no perfil: sombra pintada
             # na pele da orelha (COLOR_0), sem mexer silhueta.
-            _et = E('EAR_TINT',0.86)
+            _et = E('EAR_TINT',0.74)
             if _et:
                 # 0.0.5gh orelha vai ate z=0,111 (medido); gate
                 # antigo z<0,055 pegava metade, cor media 0,935.
@@ -933,7 +933,7 @@ if E('SCALP_PAINT',1) or E('CHEEK_VOL',0.064) or E('CHIN_SHORT',0.22):
                     * np.exp(-0.5*((pos[:,1]-1.632)/0.026)**2) \
                     * np.clip((0.10-pos[:,2])/0.04,0,1)
                 col *= (1.0-_ei*_iw)[:,None]
-            _er = E('EAR_RIM',0.6)
+            _er = E('EAR_RIM',0.49)
             if _er:
                 # 0.0.5gn orelha placa clara: aro externo sombreado
                 # (borda da concha), leitura de orelha no perfil.
@@ -958,7 +958,7 @@ if E('SCALP_PAINT',1) or E('CHEEK_VOL',0.064) or E('CHIN_SHORT',0.22):
                     * np.exp(-0.5*((pos[:,1]-1.588)/0.009)**2) \
                     * np.clip((pos[:,2]-0.06)/0.06,0,1)
                 col *= (1.0-_mc*_mw)[:,None]
-            _ml = E('MOUTH_LINE_DARK',0.24)
+            _ml = E('MOUTH_LINE_DARK',0.20)
             if _ml:
                 # 0.0.5gp boca frontal fenda palida: linha central
                 # da boca sombreada na malha (repouso le fechada,
@@ -984,7 +984,7 @@ if E('SCALP_PAINT',1) or E('CHEEK_VOL',0.064) or E('CHIN_SHORT',0.22):
                     * np.exp(-0.5*((pos[:,1]-1.630)/0.014)**2) \
                     * np.clip((pos[:,2]-0.045)/0.04,0,1)
                 col *= (1.0-_et2*_tw2)[:,None]
-            _eh = E('EAR_HELIX',0.55)
+            _eh = E('EAR_HELIX',0.43)
             if _eh:
                 # 0.0.5gp orelha placa clara: helice superior
                 # sombreada separa topo da concha no perfil.
@@ -992,7 +992,7 @@ if E('SCALP_PAINT',1) or E('CHEEK_VOL',0.064) or E('CHIN_SHORT',0.22):
                     * np.exp(-0.5*((pos[:,1]-1.664)/0.016)**2) \
                     * np.clip((0.105-pos[:,2])/0.04,0,1)
                 col *= (1.0-_eh*_hw2)[:,None]
-            _el = E('EAR_LOBE',0.4)
+            _el = E('EAR_LOBE',0.32)
             if _el:
                 # 0.0.5go orelha placa clara: lobulo sombreado separa
                 # a parte baixa da concha no perfil.
@@ -1037,11 +1037,11 @@ if E('TONGUE_S',0.47) != 1.0:
 # haste, fisica segue runtime) e bolsa interior escura continua
 # atras (material rosto.boca.bolsa, nao escondido no blow).
 # Env default 0/1 = anterior byte-identico.
-if E('LIP_SY',1.35) != 1.0 or E('LIP_SX',0.78) != 1.0 or E('LIP_Z',0.0045):
+if E('LIP_SY',1.35) != 1.0 or E('LIP_SX',0.69) != 1.0 or E('LIP_Z',0.0045):
     for pr in g['meshes'][HEAD]['primitives']:
         if g['materials'][pr['material']].get('name') != 'skin.lips': continue
         pos = acc(pr['attributes']['POSITION']).astype(float)
-        pos[:,0] *= E('LIP_SX',0.78)
+        pos[:,0] *= E('LIP_SX',0.69)
         pos[:,1] = E('LIP_CY',1.5905) + (pos[:,1]-E('LIP_CY',1.5905))*E('LIP_SY',1.35)
         pos[:,2] += E('LIP_Z',0.0045)
         write_acc(pr['attributes']['POSITION'], pos.astype('f4'))
@@ -1072,8 +1072,8 @@ if E('MOUTH_BAG',1):
         rx,ry,z,col = spec; out=[]; cols=[]
         for k in range(_seg):
             a = 2*math.pi*k/_seg; ca,sa = math.cos(a),math.sin(a)
-            x = ca*rx*_s*E('MOUTH_SX',1.05)
-            y = _cy + sa*ry*_s*E('MOUTH_REST_SY',0.21)*(E('MOUTH_UP_SY',1.25) if sa>0 else 0.92)
+            x = ca*rx*_s*E('MOUTH_SX',0.93)
+            y = _cy + sa*ry*_s*E('MOUTH_REST_SY',0.17)*(E('MOUTH_UP_SY',1.25) if sa>0 else 0.92)
             # cantos 3.5mm abaixo da fenda: mata o sorriso (pesquisa)
             y -= E('MOUTH_CORNER_DN',0.001)*abs(ca)**3
             zz = z - 0.011*(x/max(rx*_s,1e-6))**2 + 0.0038*max(sa,0.0)
@@ -1091,7 +1091,7 @@ if E('MOUTH_BAG',1):
         for i in range(len(vs)):
             li = min(loop0 + i//_seg, len(_open_ry)-1)
             a = 2*math.pi*(i % _seg)/_seg; ca,sa = math.cos(a),math.sin(a)
-            rest = _loops[li][1]*_s*E('MOUTH_REST_SY',0.21)*(E('MOUTH_UP_SY',1.25) if sa>0 else 0.92)
+            rest = _loops[li][1]*_s*E('MOUTH_REST_SY',0.17)*(E('MOUTH_UP_SY',1.25) if sa>0 else 0.92)
             target = _open_ry[li]*E('MOUTH_OPEN_S',1.0)*(1.12 if sa>0 else 0.95)
             prof = 1.0 - 0.55*abs(ca)**2
             out[i,1] = vs[i,1] + sa*max(target-rest,0.0)*prof
@@ -1360,7 +1360,7 @@ if E('MINT_HAIR',1):
             # 0.0.5gl orelha palida visivel pelos vaos entre locks
             # laterais: lock lateral alarga na altura da orelha
             # (fecha o vao sobre ela), sem voltar a placa inteira.
-            _ec = E('MINT_EAR_COVER',0.86)
+            _ec = E('MINT_EAR_COVER',0.94)
             if _ec and abs(_c[0]) > 0.055 and _c[1] > 1.45:
                 _eg = np.exp(-0.5*((_mv[_m,1]-1.632)/0.055)**2)
                 _mv[_m,0] = _c[0] + (_mv[_m,0]-_c[0])*(1.0+_ec*_eg)

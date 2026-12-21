@@ -1297,17 +1297,17 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# 0.0.5bl prova cabeca portada: labio superior ancorado no
 		# cranio, inferior segue mandibula/abertura fisica, cantos
 		# recuam; fitas chatas na pele, nao ovos nem anel solto.
-		var gap := ring_r * lerpf(0.17, 0.24, mouth_phys) # 0.0.5hh pads grudam haste, sem arco sorriso # 0.0.5fa pads mais perto da haste # 0.0.5dy pads abracam a haste
+		var gap := ring_r * lerpf(0.12, 0.18, mouth_phys) # 0.0.5hi selo grudado sem sorriso pads grudam haste, sem arco sorriso # 0.0.5fa pads mais perto da haste # 0.0.5dy pads abracam a haste
 		var pad_h := 0.0030 + 0.0010 * mouth_phys # 0.0.5fb fita chata/larga # 0.0.5fa fita mais chata # 0.0.5ew fita mais chata/larga, menos bolinha
 		var contact_c: Vector3 = (origin - axis * 0.015).lerp(fr["lip_c"], 0.55)
 		_lip_pads[0].global_transform = Transform3D(
-			Basis(side * ring_r * 1.12, upv * pad_h, axis * 0.008),
+			Basis(side * ring_r * 1.02, upv * pad_h, axis * 0.008),
 			contact_c + upv * gap + cam_radial0 * ring_r * 0.08 - axis * (0.002 + 0.012 * maxf(lip_pull, 0.0)))
 		_lip_pads[1].global_transform = Transform3D(
-			Basis(side * ring_r * 1.14, upv * (pad_h * 1.05), axis * 0.0075),
+			Basis(side * ring_r * 1.04, upv * (pad_h * 1.05), axis * 0.0075),
 			contact_c - upv * (gap + 0.003 * mouth_phys) + cam_radial0 * ring_r * 0.08 - axis * (0.002 + 0.016 * maxf(lip_pull, 0.0)))
 		_oral_cavity.global_transform = Transform3D(
-			Basis(side * ring_r * 0.43, upv * gap * 0.54, axis * 0.013),
+			Basis(side * ring_r * 0.36, upv * gap * 0.54, axis * 0.013),
 			origin.lerp(fr["lip_c"], 0.35) + axis * 0.010 + cam_radial0 * ring_r * 0.08) # 0.0.5bw bolsa recuada, sem oval descolado
 	if _clavicle.size() == 2 and _skeleton != null:
 		for i in 2:
@@ -1324,9 +1324,9 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# Camada 2: ponta maior e mais a frente na rasa — a ponta tem de
 	# ficar visivel sob a haste (refs novas; d9988248 t=1,5 s).
 	# 0.0.5en lingua estreita com espessura, sem pa plana
-	var tongue_basis := Basis(side * (0.0030 + 0.0004 * shallow),
-		upv * (0.0018 + 0.0006 * shallow), axis * (0.0030 + 0.0016 * shallow)) # 0.0.5hh lingua menor # 0.0.5fj lingua menor, sem pontinho rosa na retirada # 0.0.5fg lingua menor, sem oval solto # 0.0.5ew lingua menor/chata, sem bola pendurada # 0.0.5bd # malha88 lingua sob a haste legivel # olhos19: lingua recolhe na funda # olhos19: lingua sob a haste legivel
-	var tongue_pos := ring_c - axis * (0.004 + 0.018 * shallow + 0.012 * maxf(lip_pull, 0.0)) \
+	var tongue_basis := Basis(side * (0.0024 + 0.0003 * shallow),
+		upv * (0.0014 + 0.0004 * shallow), axis * (0.0024 + 0.0010 * shallow)) # 0.0.5hi lingua recolhida lingua menor # 0.0.5fj lingua menor, sem pontinho rosa na retirada # 0.0.5fg lingua menor, sem oval solto # 0.0.5ew lingua menor/chata, sem bola pendurada # 0.0.5bd # malha88 lingua sob a haste legivel # olhos19: lingua recolhe na funda # olhos19: lingua sob a haste legivel
+	var tongue_pos := ring_c - axis * (0.008 + 0.012 * shallow + 0.016 * maxf(lip_pull, 0.0)) \
 		- upv * (ring_r * lerpf(0.88, 0.92, shallow)) # 0.0.5bb lingua encaixada, sem oval solto # olhos20: lingua encaixada sob a haste # olhos19: pressiona a haste
 	_tongue_tip.global_transform = Transform3D(tongue_basis, tongue_pos)
 	var cam_dir := -axis
