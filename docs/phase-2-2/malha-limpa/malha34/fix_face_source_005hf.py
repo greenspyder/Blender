@@ -531,27 +531,33 @@ for a, b in zip(midx[1::3], midx[2::3]):
 roots = np.array([find(i) for i in range(len(mv))])
 lock_lum = np.ones(len(mv), dtype=np.float64)
 
-_stag = E("MINT_STAGGER", 0.07)
-_fringe_trim = E("MINT_FRINGE_TRIM", 0.02)
+_stag = E("MINT_STAGGER", 0.095)
+_fringe_trim = E("MINT_FRINGE_TRIM", 0.032)
 for r in np.unique(roots):
     m = roots == r
     if m.sum() < 40:
         continue
     c = mv[m].mean(axis=0)
     h = ((int(r) * 2654435761) % 1000) / 1000.0
-    lock_lum[m] = 1.0 + 0.16 * (h - 0.5)
+    lock_lum[m] = 1.0 + E("MINT_LOCK_TONE", 0.38) * (h - 0.5)
     if c[1] > 1.66 and c[2] > 0.04:
         bw = np.clip((1.70 - mv[m, 1]) / 0.04, 0.0, 1.0)
         mv[m, 1] += _fringe_trim * h * bw * bw
+        _sep = E("MINT_FRINGE_SEP", 0.38)
+        mv[m, 0] += (c[0] - mv[m, 0]) * _sep * bw * bw
+        mv[m, 2] += E("MINT_FRINGE_ZSEP", 0.01) * (h - 0.5) * bw
         continue
     low = np.clip((1.62 - mv[m, 1]) / 0.30, 0.0, 1.0)
     mv[m, 1] += _stag * h * low * low
+    _lsep = E("MINT_LOCK_SEP", 0.016)
+    mv[m, 0] += np.sign(c[0]) * _lsep * (h - 0.3) * low
+    mv[m, 2] -= E("MINT_LOCK_ZSEP", 0.015) * (h - 0.5) * low
 
 # Clean anime hair vertex shading (low stripe amp so back hair reads sleek, not corduroy).
 ph = 0.5 + 0.5 * np.cos(mv[:, 0] * E("MINT_STRIPE_K", 120.0) + mv[:, 2] * 30.0)
 tip = np.clip((1.60 - mv[:, 1]) / 0.42, 0.0, 1.0)
 ring = np.exp(-((mv[:, 1] - E("MINT_RING_Y", 1.745)) / 0.022) ** 2) * np.clip((mv[:, 2] - 0.02) / 0.08, 0.0, 1.0)
-_sa = E("MINT_STRIPE_AMP", 0.16)
+_sa = E("MINT_STRIPE_AMP", 0.22)
 lum = ((1.0 - _sa * 0.5) + _sa * ph) * (1.0 + 0.14 * tip) * lock_lum + E("MINT_RING_AMP", 0.30) * ring
 mvc = np.stack([lum * 0.96, lum * 0.93, lum * 1.06, np.ones(len(mv))], axis=1)
 
