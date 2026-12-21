@@ -569,6 +569,7 @@ for p in g["meshes"][HEAD]["primitives"]:
         _transfer_skin_weights(p, vp)
     elif nm in ("rosto.blush", "rosto.blush.001"):
         vp = acc(p["attributes"]["POSITION"]).astype(np.float64)
+        vp[:, 0] *= E("BLUSH_X_SCALE", 0.80)
         vp[:, 1] += E("BLUSH_DY_FIX", 0.024)
         bz = skin_z_at(vp[:, :2])
         vp[:, 2] = bz + E("BLUSH_ZOFF", 0.0008)
