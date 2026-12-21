@@ -1,0 +1,6 @@
+# 0.0.5hn — boca na inserção: fita rosa era morph da bolsa
+Base d970f841 (hm). Sondas: esconder boca.fonte mata a fita rosa lateral; esconder língua/TongueTip não. Causa: fix reconstruía boca.fonte com morph boca_abre abrindo 44mm e expandindo x +105% — parede inferior da bolsa vazava sob a haste na funda/retirada, destruindo selo/leitura.
+Correção fonte: MOUTH_OPEN_S0.62 DN0.72 OPEN_SX0.35 no fix (defaults duráveis); língua recolhida (-10/-5mm); bolsa single-sided no core; olho semicerrado/lacrimejado EYE_SY0.62 LID0.018/0.80 esclera rosada; franja MINT_Y1.800 SEP-0.10 TRIM0; placa LOCK_SEP0.028 ZSEP0.026 TONE0.68 STAGGER0.085 STRIPE0.42. Variantes A-I no Godot real; dose na bolsa do bake não mandava (fix reconstrói).
+Ganho lido: fita rosa encolheu muito funda/retirada, selo gruda na haste, fundo escuro legível, olho semicerrado. Residual: ponta rosa pequena sob haste, recortes pálidos franja/testa seguem, placa lateral segue, bochecha plana.
+Medidas: blow funda 150,9mm no_limite lat0 dobra10,4; retirada45,9; ride92,6/9,1 t25 114,9/7,0; amazon68,2/99,4 t25 67,5/62,3.
+Testes PASS FAILURES0: contact_physics blow_grossa_xray internal_anatomy male_body_toggle pose_registry_contract blow_opening_contact. Blender importa GLB. Sem S25, 0.1/0.0.5 abertos.

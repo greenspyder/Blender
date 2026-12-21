@@ -241,7 +241,7 @@ func _press_blow_tongue() -> void:
 	# Noite R1 (refs novas): pressao um pouco maior para a ponta ler
 	# junto ao labio inferior na fase rasa (medida ponta->labio 24-27 mm).
 	var p := _skeleton.get_bone_pose_position(root_i)
-	p += Vector3(0.0, -0.022 * press, -0.012 * press)
+	p += Vector3(0.0, -0.010 * press, -0.005 * press) # 0.0.5hn lingua recolhida sob haste sem fita rosa lateral
 	_skeleton.set_bone_pose_position(root_i, p)
 
 
@@ -252,6 +252,8 @@ func _blow_snapshot() -> void:
 	for node in _model.find_children("*", "MeshInstance3D", true, false):
 		var mi := node as MeshInstance3D
 		if mi.mesh == null or mi.skin == null or not (mi.mesh is ArrayMesh):
+			continue
+		if String(mi.name).contains("boca"): # 0.0.5hn morph abre a bolsa; pin de contato esticava rim inferior em fita rosa lateral
 			continue
 		var mesh := mi.mesh as ArrayMesh
 		var pack := {}

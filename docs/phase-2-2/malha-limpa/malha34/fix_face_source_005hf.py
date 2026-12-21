@@ -399,7 +399,7 @@ ed = np.load(EYE_NPZ)
 EYE_X = E("EYE_X", 0.0430)
 EYE_Y = E("EYE_Y", 1.648)
 EYE_SX = E("EYE_SX", 1.26)
-EYE_SY = E("EYE_SY", 0.80)
+EYE_SY = E("EYE_SY", 0.62)
 BROW_DY = E("BROW_DY", 0.023)
 BROW_SY = E("BROW_SY", 0.26)
 BROW_SX = E("BROW_SX", 0.86)
@@ -412,7 +412,7 @@ def eye_cols(p_raw):
     u = np.clip(s / 0.015, -1.0, 1.0)
     up = 0.024 * 0.62 * np.power(np.maximum(1.0 - u * u, 0.0), 0.55) * (1.0 + 0.12 * u) + 0.0012 * u
     band = 1.0 - ss(0.0012, 0.0068, up - t)
-    sclera = np.array([E("SCLERA_R", 0.96), E("SCLERA_G", 0.88), E("SCLERA_B", 0.85)])
+    sclera = np.array([E("SCLERA_R", 0.96), E("SCLERA_G", 0.80), E("SCLERA_B", 0.78)])
     c = np.tile(sclera, (len(p_raw), 1))
     c = c * (1.0 - 0.34 * band[:, None]) + np.array([0.78, 0.58, 0.56]) * 0.34 * band[:, None]
     t0 = E("IRIS_T0", 0.0018)
@@ -432,8 +432,8 @@ def eye_cols(p_raw):
     h2_a = 1.0 - ss(0.75, 1.15, np.linalg.norm(np.column_stack([s - 0.32 * 0.0095, t - (t0 - 0.42 * 0.0105)]), axis=1) / (0.12 * 0.0095))
     c = c * (1.0 - h1_a[:, None]) + np.array([1.0, 1.0, 1.0]) * h1_a[:, None]
     c = c * (1.0 - h2_a[:, None]) + np.array([0.98, 0.94, 0.92]) * h2_a[:, None]
-    top_sh = 1.0 - ss(0.0005 - E("LID_COVER", 0.0110), 0.0044 - E("LID_COVER", 0.0110), up - t)
-    c *= (1.0 - E("LID_SHADE", 0.65) * top_sh[:, None])
+    top_sh = 1.0 - ss(0.0005 - E("LID_COVER", 0.018), 0.0044 - E("LID_COVER", 0.018), up - t)
+    c *= (1.0 - E("LID_SHADE", 0.80) * top_sh[:, None])
     return np.column_stack([np.clip(c, 0.0, 1.0), np.ones(len(p_raw))])
 
 
@@ -646,10 +646,10 @@ if E("REBUILD_BOCA", 1):
                 a = 2.0 * math.pi * (i % _seg) / _seg
                 ca, sa = math.cos(a), math.sin(a)
                 prof = 1.0 - 0.45 * abs(ca) ** 2
-                target_y = _open_ry[li] * (1.06 if sa > 0 else 0.96)
+                target_y = _open_ry[li] * E("MOUTH_OPEN_S", 0.62) * (1.06 if sa > 0 else E("MOUTH_DN_OPEN", 0.72)) # 0.0.5hn abertura sem fita rosa lateral
                 rest_y = _loops[li][1] * _rest_sy * (1.10 if sa > 0 else 0.95)
                 out_a[i, 1] = vs_a[i, 1] + sa * max(target_y - rest_y, 0.0) * prof
-                out_a[i, 0] = vs_a[i, 0] * (1.0 + 1.05 * prof)
+                out_a[i, 0] = vs_a[i, 0] * (1.0 + E("MOUTH_OPEN_SX", 0.35) * prof)
                 if li <= 2:
                     out_a[i, 2] = vs_a[i, 2] - 0.002 * prof
             return (out_a - vs_a).astype("f4")
@@ -757,19 +757,19 @@ for a, b in zip(midx[1::3], midx[2::3]):
 roots = np.array([find(i) for i in range(len(mv))])
 lock_lum = np.ones(len(mv), dtype=np.float64)
 
-_stag = E("MINT_STAGGER", 0.045)
-_fringe_trim = E("MINT_FRINGE_TRIM", 0.002)
+_stag = E("MINT_STAGGER", 0.085)
+_fringe_trim = E("MINT_FRINGE_TRIM", 0.0)
 for r in np.unique(roots):
     m = roots == r
     if m.sum() < 40:
         continue
     c = mv[m].mean(axis=0)
     h = ((int(r) * 2654435761) % 1000) / 1000.0
-    lock_lum[m] = 1.0 + E("MINT_LOCK_TONE", 0.40) * (h - 0.5)
+    lock_lum[m] = 1.0 + E("MINT_LOCK_TONE", 0.68) * (h - 0.5)
     if c[1] > 1.66 and c[2] > 0.04:
         bw = np.clip((1.70 - mv[m, 1]) / 0.04, 0.0, 1.0)
         mv[m, 1] += _fringe_trim * h * bw * bw
-        _sep = E("MINT_FRINGE_SEP", 0.0)
+        _sep = E("MINT_FRINGE_SEP", -0.10)
         mv[m, 0] += (c[0] - mv[m, 0]) * _sep * bw * bw
         mv[m, 2] += E("MINT_FRINGE_ZSEP", 0.0) * (h - 0.5) * bw
         continue
@@ -780,15 +780,15 @@ for r in np.unique(roots):
         mv[m,0] = c[0] + (mv[m,0]-c[0])*(1.0+_ec*_eg)
         mv[m,2] = c[2] + (mv[m,2]-c[2])*(1.0+_ec*0.7*_eg)
     mv[m, 1] += _stag * h * low * low
-    _lsep = E("MINT_LOCK_SEP", 0.008)
+    _lsep = E("MINT_LOCK_SEP", 0.028)
     mv[m, 0] += np.sign(c[0]) * _lsep * (h - 0.3) * low
-    mv[m, 2] -= E("MINT_LOCK_ZSEP", 0.010) * (h - 0.5) * low
+    mv[m, 2] -= E("MINT_LOCK_ZSEP", 0.026) * (h - 0.5) * low
 
 # Clean anime hair vertex shading (low stripe amp so back hair reads sleek, not corduroy).
 ph = 0.5 + 0.5 * np.cos(mv[:, 0] * E("MINT_STRIPE_K", 120.0) + mv[:, 2] * 30.0)
 tip = np.clip((1.60 - mv[:, 1]) / 0.42, 0.0, 1.0)
 ring = np.exp(-((mv[:, 1] - E("MINT_RING_Y", 1.745)) / 0.022) ** 2) * np.clip((mv[:, 2] - 0.02) / 0.08, 0.0, 1.0)
-_sa = E("MINT_STRIPE_AMP", 0.26)
+_sa = E("MINT_STRIPE_AMP", 0.42)
 lum = ((1.0 - _sa * 0.5) + _sa * ph) * (1.0 + 0.14 * tip) * lock_lum + E("MINT_RING_AMP", 0.22) * ring
 mvc = np.stack([lum * 0.96, lum * 0.93, lum * 1.06, np.ones(len(mv))], axis=1)
 

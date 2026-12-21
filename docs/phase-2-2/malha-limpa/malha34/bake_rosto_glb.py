@@ -1156,7 +1156,7 @@ if E('MINT_HAIR',1):
     _mpr = _mg['meshes'][0]['primitives'][0]
     _mv = _macc(_mpr['attributes']['POSITION']).astype(float)
     _mv[:,0] *= E('MINT_SX',1.0)
-    _mv[:,1] = E('MINT_Y',1.813) + _mv[:,1]*E('MINT_SY',0.59)
+    _mv[:,1] = E('MINT_Y',1.800) # 0.0.5hn franja cobre recortes testa + _mv[:,1]*E('MINT_SY',0.59)
     _mv[:,2] = E('MINT_Z',0.046) + _mv[:,2]*E('MINT_SZ',0.68)
     # 0.0.5fi mechas fita ponta rombuda/manto traseiro: afunila
     # x abaixo do queixo (ponta aponta) e achata z da massa tras.

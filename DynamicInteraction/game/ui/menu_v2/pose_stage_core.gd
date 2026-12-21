@@ -4982,7 +4982,8 @@ func _override_skin_hair_albedo() -> void:
 					# variante A rejeitada). Textura antiga fora (oval).
 					dup_rosto.albedo_color = Color(0.95, 0.77, 0.69)
 					dup_rosto.albedo_texture = null # textura trazia oval preto do olho antigo
-				dup_rosto.cull_mode = BaseMaterial3D.CULL_DISABLED
+				dup_rosto.cull_mode = BaseMaterial3D.CULL_BACK if nm.begins_with("rosto.boca.") else BaseMaterial3D.CULL_DISABLED
+				# 0.0.5hn bolsa single-sided: parede lateral nao vaza como fita rosa na insercao
 				mi.set_surface_override_material(s, dup_rosto)
 				continue
 			if nm == "skin.001":
