@@ -917,7 +917,7 @@ if E('SCALP_PAINT',1) or E('CHEEK_VOL',0.064) or E('CHIN_SHORT',0.22):
             col = np.ones((len(pos),3))*(1-t[:,None]) + dark[None,:]*t[:,None]
             # 0.0.5gd orelha palida em C no perfil: sombra pintada
             # na pele da orelha (COLOR_0), sem mexer silhueta.
-            _et = E('EAR_TINT',0.74)
+            _et = E('EAR_TINT',0.62)
             if _et:
                 # 0.0.5gh orelha vai ate z=0,111 (medido); gate
                 # antigo z<0,055 pegava metade, cor media 0,935.
@@ -1019,12 +1019,12 @@ if E('MOUTH_LIFT',0.010):
 # 0.0.5fj lingua da malha: fragmento rosa na funda provado por
 # sonda verde = primitiva tongue do GLB saturada furando o selo;
 # recolhe/escala p/ dentro da bolsa (contato segue runtime).
-if E('TONGUE_S',0.47) != 1.0:
+if E('TONGUE_S',0.37) != 1.0:
     for pr in g['meshes'][HEAD]['primitives']:
         if g['materials'][pr['material']].get('name') != 'tongue': continue
         pos = acc(pr['attributes']['POSITION']).astype(float)
         c = np.array([0.0, E('LIP_CY',1.5905), 0.115])
-        pos = c + (pos-c)*E('TONGUE_S',0.47)
+        pos = c + (pos-c)*E('TONGUE_S',0.37)
         write_acc(pr['attributes']['POSITION'], pos.astype('f4'))
 
 # 0.0.5fg boca fonte fenda->bolsa (Lucas: abertura extremamente
@@ -1061,7 +1061,7 @@ if E('MOUTH_BAG',1):
         (0.0125,0.0042,0.1020,(0.25,0.09,0.08)),
         (0.0085,0.0034,0.0900,(0.19,0.07,0.06)),
     ]
-    _mrd = E('MOUTH_RIM_DARK',0.24)
+    _mrd = E('MOUTH_RIM_DARK',0.11)
     if _mrd:
         # 0.0.5gn boca frontal fenda palida: rim interno mais
         # escuro (linha da boca le no frontal sem abrir fenda).
@@ -1073,12 +1073,12 @@ if E('MOUTH_BAG',1):
         for k in range(_seg):
             a = 2*math.pi*k/_seg; ca,sa = math.cos(a),math.sin(a)
             x = ca*rx*_s*E('MOUTH_SX',0.93)
-            y = _cy + sa*ry*_s*E('MOUTH_REST_SY',0.17)*(E('MOUTH_UP_SY',1.25) if sa>0 else 0.92)
+            y = _cy + sa*ry*_s*E('MOUTH_REST_SY',0.125)*(E('MOUTH_UP_SY',1.25) if sa>0 else E('MOUTH_DN_SY',0.75))
             # cantos 3.5mm abaixo da fenda: mata o sorriso (pesquisa)
-            y -= E('MOUTH_CORNER_DN',0.001)*abs(ca)**3
+            y -= E('MOUTH_CORNER_DN',-0.003)*abs(ca)**3
             zz = z - 0.011*(x/max(rx*_s,1e-6))**2 + 0.0038*max(sa,0.0)
             zz -= E('MOUTH_DEPTH',1)*0.030*max(0.0,(0.147-z))/0.057
-            out.append([x,y,zz]); cols.append([col[0],col[1],col[2],1.0])
+            _dp=E('MOUTH_DN_PALE',0.65)*max(-sa,0.0); _c=[col[i]*(1-_dp)+(0.95,0.74,0.68)[i]*_dp for i in range(3)]; out.append([x,y,zz]); cols.append([_c[0],_c[1],_c[2],1.0])
         return out,cols
     # morph boca_abre: repouso fenda, contato abre (runtime dirige
     # pelo mouth_open fisico; chin nunca avanca, so labio abre).
@@ -1091,8 +1091,8 @@ if E('MOUTH_BAG',1):
         for i in range(len(vs)):
             li = min(loop0 + i//_seg, len(_open_ry)-1)
             a = 2*math.pi*(i % _seg)/_seg; ca,sa = math.cos(a),math.sin(a)
-            rest = _loops[li][1]*_s*E('MOUTH_REST_SY',0.17)*(E('MOUTH_UP_SY',1.25) if sa>0 else 0.92)
-            target = _open_ry[li]*E('MOUTH_OPEN_S',1.0)*(1.12 if sa>0 else 0.95)
+            rest = _loops[li][1]*_s*E('MOUTH_REST_SY',0.125)*(E('MOUTH_UP_SY',1.25) if sa>0 else E('MOUTH_DN_SY',0.75))
+            target = _open_ry[li]*E('MOUTH_OPEN_S',1.0)*(1.12 if sa>0 else E('MOUTH_DN_OPEN',0.66))
             prof = 1.0 - 0.55*abs(ca)**2
             out[i,1] = vs[i,1] + sa*max(target-rest,0.0)*prof
             out[i,0] = vs[i,0]*(1.0+E('MOUTH_OPEN_SX',0.28)*prof)
