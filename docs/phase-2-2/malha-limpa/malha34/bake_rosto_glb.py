@@ -196,8 +196,8 @@ for node in patch['nodes']:
     if node['name'].startswith('face_nose'):
         # 0.0.5fu nariz enterrado: prim z0,149 vs pele frontal z0,165-0,178
         c = rest.mean(0)
-        rest[:,0] = c[0]+(rest[:,0]-c[0])*E('NOSE_SX',1.50)
-        rest[:,1] = c[1]+(rest[:,1]-c[1])*E('NOSE_SY',1.18)
+        rest[:,0] = c[0]+(rest[:,0]-c[0])*E('NOSE_SX',1.15) # 0.0.5id narina menor sem oval
+        rest[:,1] = c[1]+(rest[:,1]-c[1])*E('NOSE_SY',0.95)
         rest[:,2] += E('NOSE_Z',0.018)
     if node['name'].startswith(('face_eye','face_lash','face_low','face_lid','face_limbal','face_iris','face_pupil','face_glint')):
         c = rest.mean(0); rest = c + (rest-c)*np.array([E('EYE_X',0.64),E('EYE_Y',1.35),1.0]) # 0.0.5 olho grande/visivel

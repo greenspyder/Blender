@@ -1308,9 +1308,10 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		_lip_pads[1].global_transform = Transform3D(
 			Basis(side * ring_r * 0.97, upv * (pad_h * 1.05), axis * 0.007),
 			contact_c - upv * (gap * 0.82 + 0.002 * mouth_phys) + cam_radial0 * ring_r * 0.06 - axis * (0.002 + 0.001 * maxf(lip_pull, 0.0))) # 0.0.5hq inferior grudado haste
+		# 0.0.5id cavidade contida atras do selo: oval na bochecha some
 		_oral_cavity.global_transform = Transform3D(
-			Basis(side * ring_r * 0.98, upv * gap * 1.35, axis * 0.038), # 0.0.5hw fundo legivel sem blob atras selo
-			origin.lerp(fr["lip_c"], 0.35) + upv * 0.006 + axis * 0.014 + cam_radial0 * ring_r * 0.30) # 0.0.5hx fundo legivel estreito/alto sem blob fundo atras selo visivel perfil
+			Basis(side * ring_r * 0.82, upv * gap * 1.15, axis * 0.026),
+			origin.lerp(fr["lip_c"], 0.35) + upv * 0.002 + axis * 0.006 + cam_radial0 * ring_r * 0.10) # 0.0.5hx fundo legivel estreito/alto sem blob fundo atras selo visivel perfil
 	if _clavicle.size() == 2 and _skeleton != null:
 		for i in 2:
 			var cheek_w := _bone_world(_skeleton, "DEF-cheek.B.L" if i == 0 else "DEF-cheek.B.R")
