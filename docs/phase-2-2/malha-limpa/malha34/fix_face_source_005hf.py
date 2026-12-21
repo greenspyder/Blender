@@ -364,7 +364,7 @@ HEAD_JOINT = 7
 # ---------------------------------------------------------------------------
 # 2. Fast surface heightfield z(x, y) on the newly closed skin.face.003.
 # ---------------------------------------------------------------------------
-front_pts = pos_arr[(pos_arr[:, 2] > 0.115) & (pos_arr[:, 1] > 1.60) & (pos_arr[:, 1] < 1.73)].astype(np.float64)
+front_pts = pos_arr[(pos_arr[:, 2] > 0.115) & (pos_arr[:, 1] > 1.54) & (pos_arr[:, 1] < 1.73)].astype(np.float64)
 
 
 def skin_z_at(xy):
@@ -535,21 +535,45 @@ for nm, z_off, mat_rgb in [
     g["meshes"][HEAD]["primitives"].append(make_prim(verts, pi_idx, mid, colors=cc, flat_normal=True))
     print(f"Conformed {nm:6s}: verts={len(verts)} x[{x.min():.4f},{x.max():.4f}] y[{y.min():.4f},{y.max():.4f}] z[{z.min():.4f},{z.max():.4f}]")
 
-# Re-conform nose line/tip and blush cleanly on the closed skin.
+# Re-conform nose line/tip and blush cleanly on the closed skin and transfer skin.face.003 bone weights
+# so they follow facial bones in all poses (base, blow, ride, amazon) instead of floating on HEAD_JOINT.
+_src_front_mask = (pos_arr[:, 2] > 0.105) & (pos_arr[:, 1] > 1.54) & (pos_arr[:, 1] < 1.73)
+_src_front_idx = np.where(_src_front_mask)[0]
+_src_front_xy = pos_arr[_src_front_idx, :2].astype(np.float64)
+_src_jnt_all = np.asarray(new_jnt, dtype=np.uint16)
+_src_wgt_all = np.asarray(new_wgt, dtype=np.float32)
+
+def _transfer_skin_weights(prim, pts_xyz):
+    if "JOINTS_0" not in prim["attributes"] or "WEIGHTS_0" not in prim["attributes"]:
+        return
+    if len(_src_front_idx) == 0:
+        return
+    oj = np.zeros((len(pts_xyz), 4), dtype=np.uint16)
+    ow = np.zeros((len(pts_xyz), 4), dtype=np.float32)
+    for i in range(len(pts_xyz)):
+        d2 = (_src_front_xy[:, 0] - pts_xyz[i, 0]) ** 2 + (_src_front_xy[:, 1] - pts_xyz[i, 1]) ** 2
+        kb = int(_src_front_idx[int(np.argmin(d2))])
+        oj[i] = _src_jnt_all[kb]
+        ow[i] = _src_wgt_all[kb]
+    write_acc(prim["attributes"]["JOINTS_0"], oj)
+    write_acc(prim["attributes"]["WEIGHTS_0"], ow)
+
 for p in g["meshes"][HEAD]["primitives"]:
     nm = g["materials"][p["material"]].get("name")
     if nm in ("rosto.face_nose", "rosto.face_nose_tip"):
         vp = acc(p["attributes"]["POSITION"]).astype(np.float64)
         vp[:, 1] += E("NOSE_DY", -0.005)
         nz = skin_z_at(vp[:, :2])
-        vp[:, 2] = nz + (0.0036 if nm == "rosto.face_nose_tip" else 0.0028)
+        vp[:, 2] = nz + (E("NOSE_TIP_ZOFF", 0.0014) if nm == "rosto.face_nose_tip" else E("NOSE_ZOFF", 0.0010))
         write_acc(p["attributes"]["POSITION"], vp.astype("f4"))
+        _transfer_skin_weights(p, vp)
     elif nm in ("rosto.blush", "rosto.blush.001"):
         vp = acc(p["attributes"]["POSITION"]).astype(np.float64)
         vp[:, 1] += E("BLUSH_DY_FIX", 0.024)
         bz = skin_z_at(vp[:, :2])
-        vp[:, 2] = bz + 0.0018
+        vp[:, 2] = bz + E("BLUSH_ZOFF", 0.0008)
         write_acc(p["attributes"]["POSITION"], vp.astype("f4"))
+        _transfer_skin_weights(p, vp)
         m_obj = g["materials"][p["material"]]
         m_obj["pbrMetallicRoughness"]["baseColorFactor"] = srgb2lin([0.99, 0.42, 0.46, 1.0])
 
@@ -709,7 +733,7 @@ _mt = np.clip((1.62 - mv[:, 1]) / 0.36, 0.0, 1.0)
 mv[:, 0] *= 1.0 - E("MINT_TAPER", 0.24) * _mt * _mt
 mv[:, 2] -= E("MINT_BACK_FLAT", 0.24) * _mt * np.clip(-mv[:, 2], 0.0, None)
 _fr = np.clip((mv[:, 2] - 0.08) / 0.05, 0.0, 1.0) * np.clip((mv[:, 1] - 1.66) / 0.05, 0.0, 1.0)
-mv[:, 2] += E("MINT_BANG_Z", 0.022) * _fr
+mv[:, 2] += E("MINT_BANG_Z", 0.019) * _fr
 
 par = list(range(len(mv)))
 
@@ -732,8 +756,8 @@ for a, b in zip(midx[1::3], midx[2::3]):
 roots = np.array([find(i) for i in range(len(mv))])
 lock_lum = np.ones(len(mv), dtype=np.float64)
 
-_stag = E("MINT_STAGGER", 0.070)
-_fringe_trim = E("MINT_FRINGE_TRIM", 0.004)
+_stag = E("MINT_STAGGER", 0.045)
+_fringe_trim = E("MINT_FRINGE_TRIM", 0.002)
 for r in np.unique(roots):
     m = roots == r
     if m.sum() < 40:
@@ -744,9 +768,9 @@ for r in np.unique(roots):
     if c[1] > 1.66 and c[2] > 0.04:
         bw = np.clip((1.70 - mv[m, 1]) / 0.04, 0.0, 1.0)
         mv[m, 1] += _fringe_trim * h * bw * bw
-        _sep = E("MINT_FRINGE_SEP", 0.08)
+        _sep = E("MINT_FRINGE_SEP", 0.0)
         mv[m, 0] += (c[0] - mv[m, 0]) * _sep * bw * bw
-        mv[m, 2] += E("MINT_FRINGE_ZSEP", 0.006) * (h - 0.5) * bw
+        mv[m, 2] += E("MINT_FRINGE_ZSEP", 0.0) * (h - 0.5) * bw
         continue
     low = np.clip((1.62 - mv[m, 1]) / 0.30, 0.0, 1.0)
     _ec = E('MINT_EAR_COVER', 0.14)
@@ -755,9 +779,9 @@ for r in np.unique(roots):
         mv[m,0] = c[0] + (mv[m,0]-c[0])*(1.0+_ec*_eg)
         mv[m,2] = c[2] + (mv[m,2]-c[2])*(1.0+_ec*0.7*_eg)
     mv[m, 1] += _stag * h * low * low
-    _lsep = E("MINT_LOCK_SEP", 0.020)
+    _lsep = E("MINT_LOCK_SEP", 0.008)
     mv[m, 0] += np.sign(c[0]) * _lsep * (h - 0.3) * low
-    mv[m, 2] -= E("MINT_LOCK_ZSEP", 0.022) * (h - 0.5) * low
+    mv[m, 2] -= E("MINT_LOCK_ZSEP", 0.010) * (h - 0.5) * low
 
 # Clean anime hair vertex shading (low stripe amp so back hair reads sleek, not corduroy).
 ph = 0.5 + 0.5 * np.cos(mv[:, 0] * E("MINT_STRIPE_K", 120.0) + mv[:, 2] * 30.0)
