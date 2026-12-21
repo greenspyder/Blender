@@ -852,7 +852,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			cheek_suction = sin(TAU * (ccyc - 0.5))
 	var cheek_phys := _phys_value("cheek", cheek_shallow)
 	var lip_pull := _phys_value("lip_pull", 0.0)
-	var cheek_follow := 0.004 - 0.010 * lip_pull # 0.0.5cd mandibula frente recua # 0.0.5bd bochecha cobre mandibula # 0.0.5 bochecha segue o selo fisico
+	var cheek_follow := 0.0 # 0.0.5hv Claude: bochecha sem componente p/ frente # 0.0.5cd mandibula frente recua # 0.0.5bd bochecha cobre mandibula # 0.0.5 bochecha segue o selo fisico
 	var corona_env := 0.0
 	if mat_name == "skin.lips" and deep_gate > 0.0:
 		corona_env = _blow_corona_env(piece, fr, cl) # 0.0.5fs linha central, nao origem
@@ -949,7 +949,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			target = c_deep + dir * seal_r
 		disp[vi] = target - world
 		if mat_name == "skin.lips":
-			disp[vi] -= axis * (0.014 * lip_pull)
+			disp[vi] -= axis * (0.001 * lip_pull) # 0.0.5hv projecao labial teto Claude 1mm
 		pinned[vi] = 1
 	for _it in 14: # loopdc B: difusao longa suaviza aba do labio
 		var nd := disp.duplicate()
@@ -1299,18 +1299,18 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# 0.0.5bl prova cabeca portada: labio superior ancorado no
 		# cranio, inferior segue mandibula/abertura fisica, cantos
 		# recuam; fitas chatas na pele, nao ovos nem anel solto.
-		var gap := ring_r * lerpf(0.52, 0.60, mouth_phys) # 0.0.5hq pad inferior nao desce ao queixo (pontinha retirada)
+		var gap := ring_r * lerpf(0.52, 0.60, mouth_phys) * 0.90 # 0.0.5hv selo no plano boca # 0.0.5hq pad inferior nao desce ao queixo (pontinha retirada)
 		var pad_h := 0.0060 + 0.0020 * mouth_phys # 0.0.5hq massa labial menor sem pontinha
 		var contact_c: Vector3 = (origin - axis * 0.010).lerp(fr["lip_c"], 0.35) - upv * 0.002 # 0.0.5hq centro sobe, labio superior sem bico
 		_lip_pads[0].global_transform = Transform3D(
 			Basis(side * ring_r * 0.85, upv * pad_h, axis * 0.006),
-			contact_c + upv * gap + cam_radial0 * ring_r * 0.02 - axis * (0.002 + 0.012 * maxf(lip_pull, 0.0)))
+			contact_c + upv * gap + cam_radial0 * ring_r * 0.02 - axis * (0.002 + 0.001 * maxf(lip_pull, 0.0))) # 0.0.5hv projecao teto 1mm
 		_lip_pads[1].global_transform = Transform3D(
 			Basis(side * ring_r * 0.87, upv * (pad_h * 1.05), axis * 0.006),
-			contact_c - upv * (gap * 0.82 + 0.002 * mouth_phys) + cam_radial0 * ring_r * 0.02 - axis * (0.002 + 0.010 * maxf(lip_pull, 0.0))) # 0.0.5hq inferior grudado haste
+			contact_c - upv * (gap * 0.82 + 0.002 * mouth_phys) + cam_radial0 * ring_r * 0.02 - axis * (0.002 + 0.001 * maxf(lip_pull, 0.0))) # 0.0.5hq inferior grudado haste
 		_oral_cavity.global_transform = Transform3D(
-			Basis(side * ring_r * 1.04, upv * gap * 1.60, axis * 0.032), # 0.0.5hs cavidade fundo legivel perfil
-			origin.lerp(fr["lip_c"], 0.35) - upv * 0.002 + axis * 0.010 + cam_radial0 * ring_r * 0.30) # 0.0.5hs fundo visivel perfil
+			Basis(side * ring_r * 1.04, upv * gap * 1.60 * 1.15, axis * 0.032), # 0.0.5hv fundo atras selo # 0.0.5hs cavidade fundo legivel perfil
+			origin.lerp(fr["lip_c"], 0.35) - upv * 0.002 + axis * 0.014 + cam_radial0 * ring_r * 0.15) # 0.0.5hs fundo visivel perfil
 	if _clavicle.size() == 2 and _skeleton != null:
 		for i in 2:
 			var cheek_w := _bone_world(_skeleton, "DEF-cheek.B.L" if i == 0 else "DEF-cheek.B.R")
