@@ -1299,7 +1299,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# 0.0.5bl prova cabeca portada: labio superior ancorado no
 		# cranio, inferior segue mandibula/abertura fisica, cantos
 		# recuam; fitas chatas na pele, nao ovos nem anel solto.
-		var gap := ring_r * lerpf(0.52, 0.60, mouth_phys) * 0.90 # 0.0.5hv selo no plano boca # 0.0.5hq pad inferior nao desce ao queixo (pontinha retirada)
+		var gap := ring_r * lerpf(0.58, 0.68, mouth_phys) * 0.90 # 0.0.5hv selo no plano boca # 0.0.5hq pad inferior nao desce ao queixo (pontinha retirada)
 		var pad_h := 0.0075 + 0.0025 * mouth_phys # 0.0.5hq massa labial menor sem pontinha
 		var contact_c: Vector3 = (origin - axis * 0.010).lerp(fr["lip_c"], 0.35) - upv * 0.002 # 0.0.5hq centro sobe, labio superior sem bico
 		_lip_pads[0].global_transform = Transform3D(
@@ -1309,8 +1309,8 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			Basis(side * ring_r * 0.97, upv * (pad_h * 1.05), axis * 0.007),
 			contact_c - upv * (gap * 0.82 + 0.002 * mouth_phys) + cam_radial0 * ring_r * 0.02 - axis * (0.002 + 0.001 * maxf(lip_pull, 0.0))) # 0.0.5hq inferior grudado haste
 		_oral_cavity.global_transform = Transform3D(
-			Basis(side * ring_r * 0.92, upv * gap * 1.60 * 1.45, axis * 0.036), # 0.0.5hw fundo legivel sem blob atras selo
-			origin.lerp(fr["lip_c"], 0.35) - upv * 0.002 + axis * 0.014 + cam_radial0 * ring_r * 0.26) # 0.0.5hx fundo legivel estreito/alto sem blob fundo atras selo visivel perfil
+			Basis(side * ring_r * 0.98, upv * gap * 1.60 * 1.50, axis * 0.038), # 0.0.5hw fundo legivel sem blob atras selo
+			origin.lerp(fr["lip_c"], 0.35) + upv * 0.003 + axis * 0.014 + cam_radial0 * ring_r * 0.26) # 0.0.5hx fundo legivel estreito/alto sem blob fundo atras selo visivel perfil
 	if _clavicle.size() == 2 and _skeleton != null:
 		for i in 2:
 			var cheek_w := _bone_world(_skeleton, "DEF-cheek.B.L" if i == 0 else "DEF-cheek.B.R")
