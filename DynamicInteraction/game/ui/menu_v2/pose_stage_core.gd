@@ -3581,7 +3581,8 @@ func _update_front_outline() -> void:
 	var cheek_l := _bone_world(_skeleton, "DEF-cheek.B.L")
 	var cheek_r := _bone_world(_skeleton, "DEF-cheek.B.R")
 	var head_top := _bone_world(_skeleton, "DEF-spine.006")
-	var mouth_on := _pose_id != "blow" and _pose_id != "blow_grossa"
+	var has_boca_fonte := _model != null and _model.find_child("boca_fonte", true, false) != null
+	var mouth_on := (not has_boca_fonte) and _pose_id != "blow" and _pose_id != "blow_grossa"
 	for key in ["mouth", "mouth_lower"]:
 		var node := _front_outline[key] as Node3D
 		node.visible = mouth_on and lip_t != Vector3.ZERO
