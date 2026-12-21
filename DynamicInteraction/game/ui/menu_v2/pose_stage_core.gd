@@ -795,6 +795,7 @@ func _setup(pose_id: String, script_path: String) -> void:
 	# Aparência "Fidelidade V30": albedo de pele/cabelo, sapatos fora,
 	# enrolamento dos dedos. Depois da base (usa o modelo + a pose).
 	_apply_appearance_fixes()
+	_disable_hair_shadow()
 	# Redondeza das nádegas por pose (Corpo Redondo): morph analítico
 	# da pele + roupas, com peso por pose (0 = sem efeito: ass/ride).
 	# Aplica uma vez ao carregar; o skinning carrega o deslocamento.
@@ -4770,6 +4771,18 @@ func _collect_clothes_meshes() -> void:
 
 
 ## Aparência "Fidelidade V30" (D-N3/D-N4/D-N8, V-VAL-13/19/22/23).
+## 0.0.5he triangulos escuros sobre os olhos: sombra da franja
+## Mint projetada na testa (sondas: sem brow/lash/palpebra/socket/
+## escalpo persistem; sem Mint somem). Cabelo nao projeta sombra.
+func _disable_hair_shadow() -> void:
+	if _model == null:
+		return
+	for node in _model.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if String(mi.name).begins_with("hair."):
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
 func _apply_appearance_fixes() -> void:
 	_override_skin_hair_albedo()
 	_hide_shoes()
