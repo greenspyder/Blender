@@ -765,7 +765,7 @@ if E('MORPH_DN_FADE',1):
 # Bochecha: volume nos vértices da pele (gaussiana z+x na faixa da
 # bochecha) contra bochecha plana longa. Terço inferior: comprime
 # abaixo da boca (queixo curto). Tudo env, default 0 = anterior.
-if E('SCALP_PAINT',1) or E('CHEEK_VOL',0.048) or E('CHIN_SHORT',0.22):
+if E('SCALP_PAINT',1) or E('CHEEK_VOL',0.050) or E('CHIN_SHORT',0.22):
     for pr in g['meshes'][HEAD]['primitives']:
         nm = g['materials'][pr['material']].get('name')
         if nm not in ('skin.face.003','skin.face.004'): continue
@@ -779,12 +779,12 @@ if E('SCALP_PAINT',1) or E('CHEEK_VOL',0.048) or E('CHIN_SHORT',0.22):
                * np.clip((pos[:,2]-0.10)/0.05,0,1)
             _cap = E('FACE_FLAT_Z',0.156)
             pos[:,2] -= E('FACE_FLAT',0.92)*_w*np.clip(pos[:,2]-_cap,0,None)
-        if E('CHEEK_VOL',0.048) and nm == 'skin.face.003':
+        if E('CHEEK_VOL',0.050) and nm == 'skin.face.003':
             w = np.exp(-0.5*((np.abs(pos[:,0])-E('CHEEK_AX',0.060))/E('CHEEK_SX',0.035))**2) \
-              * np.exp(-0.5*((pos[:,1]-E('CHEEK_Y',1.557))/E('CHEEK_SY',0.042))**2) \
+              * np.exp(-0.5*((pos[:,1]-E('CHEEK_Y',1.555))/E('CHEEK_SY',0.042))**2) \
               * np.clip((pos[:,2]-0.05)/0.06,0,1)
-            pos[:,2] += E('CHEEK_VOL',0.048)*w
-            pos[:,0] += np.sign(pos[:,0])*E('CHEEK_VOL',0.048)*E('CHEEK_XM',0.27)*w
+            pos[:,2] += E('CHEEK_VOL',0.050)*w
+            pos[:,0] += np.sign(pos[:,0])*E('CHEEK_VOL',0.050)*E('CHEEK_XM',0.25)*w
         if E('FACE_STRUCT',1.1) and nm == 'skin.face.003':
             # 0.0.5fv topologia/estrutura na fonte (Lucas: diminuir
             # tamanho nao basta): loops de forma nos vertices da
@@ -829,7 +829,7 @@ if E('SCALP_PAINT',1) or E('CHEEK_VOL',0.048) or E('CHIN_SHORT',0.22):
             col = np.ones((len(pos),3))*(1-t[:,None]) + dark[None,:]*t[:,None]
             # 0.0.5gd orelha palida em C no perfil: sombra pintada
             # na pele da orelha (COLOR_0), sem mexer silhueta.
-            _et = E('EAR_TINT',0.24)
+            _et = E('EAR_TINT',0.35)
             if _et:
                 _ew = np.clip((np.abs(pos[:,0])-0.080)/0.022,0,1) \
                     * np.exp(-0.5*((pos[:,1]-E('EAR_Y',1.632))/0.036)**2) \
@@ -900,8 +900,8 @@ if E('MOUTH_BAG',1):
         rx,ry,z,col = spec; out=[]; cols=[]
         for k in range(_seg):
             a = 2*math.pi*k/_seg; ca,sa = math.cos(a),math.sin(a)
-            x = ca*rx*_s*E('MOUTH_SX',0.81)
-            y = _cy + sa*ry*_s*E('MOUTH_REST_SY',0.195)*(E('MOUTH_UP_SY',1.21) if sa>0 else 0.92)
+            x = ca*rx*_s*E('MOUTH_SX',0.83)
+            y = _cy + sa*ry*_s*E('MOUTH_REST_SY',0.20)*(E('MOUTH_UP_SY',1.23) if sa>0 else 0.92)
             # cantos 3.5mm abaixo da fenda: mata o sorriso (pesquisa)
             y -= E('MOUTH_CORNER_DN',0.0)*abs(ca)**3
             zz = z - 0.011*(x/max(rx*_s,1e-6))**2 + 0.0038*max(sa,0.0)
@@ -919,7 +919,7 @@ if E('MOUTH_BAG',1):
         for i in range(len(vs)):
             li = min(loop0 + i//_seg, len(_open_ry)-1)
             a = 2*math.pi*(i % _seg)/_seg; ca,sa = math.cos(a),math.sin(a)
-            rest = _loops[li][1]*_s*E('MOUTH_REST_SY',0.195)*(E('MOUTH_UP_SY',1.21) if sa>0 else 0.92)
+            rest = _loops[li][1]*_s*E('MOUTH_REST_SY',0.20)*(E('MOUTH_UP_SY',1.23) if sa>0 else 0.92)
             target = _open_ry[li]*E('MOUTH_OPEN_S',1.0)*(1.12 if sa>0 else 0.95)
             prof = 1.0 - 0.55*abs(ca)**2
             out[i,1] = vs[i,1] + sa*max(target-rest,0.0)*prof
@@ -984,7 +984,7 @@ if E('MINT_HAIR',1):
     _mpr = _mg['meshes'][0]['primitives'][0]
     _mv = _macc(_mpr['attributes']['POSITION']).astype(float)
     _mv[:,0] *= E('MINT_SX',1.0)
-    _mv[:,1] = E('MINT_Y',1.803) + _mv[:,1]*E('MINT_SY',0.64)
+    _mv[:,1] = E('MINT_Y',1.805) + _mv[:,1]*E('MINT_SY',0.63)
     _mv[:,2] = E('MINT_Z',0.046) + _mv[:,2]*E('MINT_SZ',0.68)
     # 0.0.5fi mechas fita ponta rombuda/manto traseiro: afunila
     # x abaixo do queixo (ponta aponta) e achata z da massa tras.
@@ -1023,7 +1023,7 @@ if E('MINT_HAIR',1):
         _mv[:,0] *= 1.0 - E('MINT_CLUMP_X',0.10)*_back*_low*(0.5+0.5*_ph)
     # 0.0.5fl placa lateral: borda lateral ondulada (silhueta
     # recortada em bandas, nao reta) + mecha frontal curva p/ dentro.
-    _sw = E('MINT_SIDE_WAVE',0.36)
+    _sw = E('MINT_SIDE_WAVE',0.38)
     if _sw:
         _side = np.clip((np.abs(_mv[:,0])-0.055)/0.05,0,1)
         _low2 = np.clip((1.66-_mv[:,1])/0.30,0,1)
@@ -1037,7 +1037,7 @@ if E('MINT_HAIR',1):
     # abaixo do cranio (vao real entre locks) e a ponta ganha
     # comprimento desencontrado deterministico por componente.
     # Franja/topo (centroide alto e a frente) intocados.
-    _lk = E('MINT_LOCKS',0.845)
+    _lk = E('MINT_LOCKS',0.87)
     if _lk:
         _idx = _macc(_mpr['indices']).ravel().astype(int)
         _par = list(range(len(_mv)))
@@ -1052,7 +1052,7 @@ if E('MINT_HAIR',1):
             _ra, _rb = _find(int(_a)), _find(int(_b))
             if _ra != _rb: _par[_ra] = _rb
         _root = np.array([_find(i) for i in range(len(_mv))])
-        _stag = E('MINT_LOCK_STAGGER',0.112)
+        _stag = E('MINT_LOCK_STAGGER',0.118)
         _nlock = 0
         for _r in np.unique(_root):
             _m = _root == _r
@@ -1062,16 +1062,16 @@ if E('MINT_HAIR',1):
                 # 0.0.5fv franja segmentada: cada lock da franja
                 # sobe a borda inferior por hash deterministico --
                 # borda recortada em mechas, nao reta pesada.
-                _fs = E('MINT_FRINGE_SEG',0.041)
+                _fs = E('MINT_FRINGE_SEG',0.045)
                 if _fs:
                     _h = (int(_r)*2654435761) % 1000 / 1000.0
                     _bw = np.clip((1.685-_mv[_m,1])/0.05,0,1)
                     _mv[_m,1] += _fs*_h*_bw*_bw
-                    _mv[_m,0] = _c[0] + (_mv[_m,0]-_c[0])*(1.0-E('MINT_FRINGE_SHRINK',0.45)*_bw)
+                    _mv[_m,0] = _c[0] + (_mv[_m,0]-_c[0])*(1.0-E('MINT_FRINGE_SHRINK',0.42)*_bw)
                     # 0.0.5gd ponta da franja em V: borda inferior
                     # sobe p/ as laterais do lock, centro aponta --
                     # mecha desenhada, nao dente retangular reto.
-                    _ft = E('MINT_FRINGE_TIP',0.016)
+                    _ft = E('MINT_FRINGE_TIP',0.020)
                     if _ft:
                         _dx = np.abs(_mv[_m,0]-_c[0])
                         _hw = max(_dx[_bw>0.3].max() if (_bw>0.3).any() else 0.01, 0.008)
@@ -1084,7 +1084,7 @@ if E('MINT_HAIR',1):
             _mv[_m,2] = _c[2] + (_mv[_m,2]-_c[2])*(1.0-_g)
             _h = (int(_r)*2654435761) % 1000 / 1000.0
             _mv[_m,1] += _stag*_h*_low*_low
-            _out = E('MINT_LOCK_OUT',0.0235)
+            _out = E('MINT_LOCK_OUT',0.025)
             if _out:
                 _d = np.array([_c[0], _c[2]-0.01])
                 _dn = np.linalg.norm(_d)
