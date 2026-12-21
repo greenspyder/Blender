@@ -258,7 +258,7 @@ func _blow_snapshot() -> void:
 		for s in mesh.get_surface_count():
 			var mat := mesh.surface_get_material(s)
 			var nm := String(mat.resource_name) if mat != null else ""
-			if nm != "skin.lips" and nm != "skin.face.003" and nm != "canal.garganta" and nm != "mouth" and nm != "teeth.002" and nm != "tongue" and nm != "rosto.boca.bolsa":
+			if nm != "skin.lips" and nm != "skin.face.003" and nm != "canal.garganta" and nm != "mouth" and nm != "teeth.002" and nm != "tongue":
 				continue
 			var arr: Array = mesh.surface_get_arrays(s)
 			var sidx := (arr[Mesh.ARRAY_INDEX] as PackedInt32Array).duplicate()
@@ -307,7 +307,7 @@ func _blow_lips_snapshot() -> PackedVector3Array:
 		var xf := _bind_xf(mi, _skeleton)
 		var pack: Dictionary = _blow_snap[id]
 		for s in pack.keys():
-			if String(pack[s]["mat"]) != "skin.lips" or not String(mi.name).contains("boca"):
+			if String(pack[s]["mat"]) != "skin.lips":
 				continue
 			var src: PackedVector3Array = pack[s]["v"]
 			var bones: PackedInt32Array = pack[s]["b"]
@@ -462,10 +462,8 @@ func _blow_compress_piece(fr: Dictionary, canal_depth: float) -> void:
 				var g_bulge := exp(-pow((along + 0.038) / 0.020, 2.0))
 				var g_inserted := smoothstep(-0.010, 0.050, along) * (1.0 - smoothstep(0.125, 0.165, along)) * deep
 				var lower := clampf(-radial.normalized().dot(upv), 0.0, 1.0)
-				# 0.0.5bv garganta comprime a porcao inserida dentro do pescoco/garganta
-				# (fora/selo intactos; inserida acompanha o canal sem vazar sob o queixo)
-				var g_throat_in := smoothstep(0.028, 0.070, along) * deep
-				var frac := seal_amt * g_seal + 0.040 * g_throat + 0.520 * g_throat_in + 0.260 * g_throat_in * lower * lower - 0.022 * g_bulge
+				# 0.0.5bv garganta comprime mais a metade inferior inserida
+				var frac := seal_amt * g_seal + 0.040 * g_throat + 0.500 * g_inserted + 0.260 * g_inserted * lower * lower - 0.022 * g_bulge
 				if absf(frac) < 0.002:
 					continue
 				var delta_w := -radial * frac
@@ -508,15 +506,6 @@ func _blow_pin_ring() -> void:
 	var canal_tw := _canal_skin_target("garganta")
 	var canal_depth := float(_canal_state.get("depth", 0.04))
 	_blow_compress_piece(fr, canal_depth)
-	# Atualiza morph boca_abre ANTES do _blow_cavity para ler bv exato do frame atual.
-	if _pose_id == "blow_grossa" and _model != null:
-		var m_phys := clampf(_phys_value("mouth_open", 0.7), 0.0, 1.0)
-		for bnode in _model.find_children("*", "MeshInstance3D", true, false):
-			var bmi := bnode as MeshInstance3D
-			if bmi.mesh != null and bmi.mesh is ArrayMesh:
-				for b in bmi.mesh.get_blend_shape_count():
-					if String(bmi.mesh.get_blend_shape_name(b)) == "boca_abre":
-						bmi.set_blend_shape_value(b, m_phys)
 	var n_pin := 0
 	var n_cheek := 0
 	for node in _model.find_children("*", "MeshInstance3D", true, false):
@@ -549,35 +538,7 @@ func _blow_pin_ring() -> void:
 			# Lucas 2026-12-16: nao alterar o rosto p/ caber a peca.
 			# Cavidade so labio/lingua; face/boca/dentes intocados,
 			# garganta (canal) alarga por dentro no pin abaixo.
-			var is_boca := String(mi.name).contains("boca")
-			if is_boca and _pose_id == "blow_grossa" and (mat_name == "skin.lips" or mat_name == "rosto.boca.bolsa"):
-				var bv_b := 0.0
-				var bs_delta_b := PackedVector3Array()
-				var mesh_b := mi.mesh as ArrayMesh
-				var bs_arrs_b: Array = mesh_b.surface_get_blend_shape_arrays(int(s))
-				if bs_arrs_b.size() > 0 and mesh_b.get_blend_shape_count() > 0:
-					bv_b = mi.get_blend_shape_value(0)
-					bs_delta_b = (bs_arrs_b[0] as Array)[Mesh.ARRAY_VERTEX]
-				var bcav := _blow_place_boca_fonte(src, bones, weights, per, pack[s]["idx"], head_b, head_xf, fr, rads_cache, canal_depth, mat_name, bv_b, bs_delta_b)
-				if not _blow_over.has(id):
-					_blow_over[id] = {}
-				_blow_over[id][int(s)] = {"v": bcav["v"], "n": bcav["n"]}
-				if not _blow_bw.has(id):
-					_blow_bw[id] = {}
-				_blow_bw[id][int(s)] = {"b": bcav["b"], "w": bcav["w"]}
-				n_pin += src.size()
-				continue
-			if not is_boca and (mat_name == "mouth" or mat_name == "teeth.002" or mat_name == "skin.lips"):
-				if _pose_id == "blow_grossa":
-					var cur_ov := mi.get_surface_override_material(int(s)) as StandardMaterial3D
-					if cur_ov == null or cur_ov.albedo_color.a > 0.01:
-						var hide := StandardMaterial3D.new()
-						hide.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-						hide.albedo_color = Color(0, 0, 0, 0)
-						hide.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-						mi.set_surface_override_material(int(s), hide)
-				continue
-			var is_cavity_mat := mat_name == "tongue" or mat_name == "skin.face.003"
+			var is_cavity_mat := mat_name == "tongue" or mat_name == "skin.lips" or mat_name == "skin.face.003" # loop9: bochecha propria acompanha o selo
 			if is_cavity_mat and _pose_id == "blow_grossa":
 				var cav := _blow_cavity(src, bones, weights, per, pack[s]["idx"], pack[s]["adj"], pack[s].get("n0", PackedVector3Array()), mi.skin, head_b, head_xf, xf, fr, rads_cache, piece, mat_name)
 				if not _blow_over.has(id):
@@ -587,6 +548,17 @@ func _blow_pin_ring() -> void:
 					_blow_bw[id] = {}
 				_blow_bw[id][int(s)] = {"b": cav["b"], "w": cav["w"]}
 				n_pin += int(cav["n_pin"])
+				continue
+			if mat_name == "mouth" or mat_name == "teeth.002":
+				# Interior da boca nao acompanha a peca grande e vazava
+				# placa rosa/branca pela bochecha/nuca com o rosto
+				# preservado: esconde so nesta pose, rosto intocado.
+				if _pose_id == "blow_grossa" and mi.get_surface_override_material(int(s)) == null:
+					var hide := StandardMaterial3D.new()
+					hide.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+					hide.albedo_color = Color(0, 0, 0, 0)
+					hide.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+					mi.set_surface_override_material(int(s), hide)
 				continue
 			if mat_name == "tongue":
 				continue
@@ -845,7 +817,7 @@ func _blow_corona_env(piece: PackedVector3Array, fr: Dictionary, cl: Array) -> f
 	return float(env_r[int(float(env_r.size() - 1) * 0.98)])
 
 
-func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: PackedFloat32Array, per: int, sidx: PackedInt32Array, adj: Array, n0: PackedVector3Array, skin: Skin, head_b: int, head_xf: Transform3D, xf: Array, fr: Dictionary, rads_cache: Dictionary, piece: PackedVector3Array, mat_name: String, bv: float = 0.0, bs_delta: PackedVector3Array = PackedVector3Array()) -> Dictionary:
+func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: PackedFloat32Array, per: int, sidx: PackedInt32Array, adj: Array, n0: PackedVector3Array, skin: Skin, head_b: int, head_xf: Transform3D, xf: Array, fr: Dictionary, rads_cache: Dictionary, piece: PackedVector3Array, mat_name: String) -> Dictionary:
 	var axis: Vector3 = fr["axis"]
 	var origin: Vector3 = fr["origin"]
 	var side: Vector3 = fr["side"]
@@ -891,96 +863,73 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 	pinned.resize(n)
 	var active := PackedByteArray()
 	active.resize(n)
-	var mouth_phys_cav := clampf(_phys_value("mouth_open", 0.7), 0.0, 1.0)
-	var shaft_r_cav := 0.038
-	if rads_cache.has(0) and not (rads_cache[0] as Array).is_empty():
-		var rb_c: Array = (rads_cache[0] as Array).duplicate()
-		rb_c.sort()
-		shaft_r_cav = maxf(float(rb_c[rb_c.size() / 2]), float(rb_c[int(float(rb_c.size() - 1) * 0.75)]))
-	var mouth_cavity_r := maxf(shaft_r_cav * 0.96, 0.036 * mouth_phys_cav)
-	var boca_seal_cap := maxf(shaft_r_cav + 0.0020, 0.036 * mouth_phys_cav)
 	for vi in n:
-		var rest_v := src[vi]
-		if bv > 0.001 and vi < bs_delta.size():
-			rest_v += bs_delta[vi] * bv
-		var world := _blow_skin_one(rest_v, bones, weights, per, vi, xf)
+		var world := _blow_skin_one(src[vi], bones, weights, per, vi, xf)
 		worlds[vi] = world
 		# Lingua da malha nao pina: pinada no raio da haste (~65 mm)
 		# ela saia sob o queixo como lamina rosa; a ponta geometrica
 		# sob a haste ja le na rasa (loop6).
-		if mat_name == "tongue" or world.distance_to(lip_c) > (0.190 if mat_name == "skin.face.003" else 0.14):
+		if mat_name == "tongue" or world.distance_to(lip_c) > (0.190 if mat_name == "skin.face.003" else 0.11): # olhos23: campo ate a mandibula
 			continue
 		if mat_name == "skin.face.003" and _blow_eye_w(bones, weights, per, vi, skin):
 			continue # bochecha acompanha, olho/palpebra intactos
-		# Protege nariz/olhos suavemente (sem degrau duro que cria vinco abaixo do olho).
-		var up_from_lip := (world - lip_c).dot(upv)
-		if mat_name == "skin.face.003" and up_from_lip > 0.038:
+		# 0.0.5eo nariz de gato: difusao do campo subia do selo ate
+		# entre os olhos e esticava o crease em espinho rosa (sonda:
+		# fica sem pads/anel/saliva/lingua/cavidade; base sem espinho).
+		# Acima do plano da boca a pele nao entra no campo.
+		if mat_name == "skin.face.003" and (world - lip_c).dot(upv) > -0.028:
 			continue
 		var rel: Vector3 = world - origin
 		var along := rel.dot(axis)
-		var along_min := (-0.050) if mat_name == "skin.lips" else (-0.02 if mat_name == "tongue" else (-0.040 if mat_name == "rosto.boca.bolsa" else -0.05))
-		var along_max := (0.075) if mat_name == "skin.lips" else (0.06 if mat_name == "tongue" else (0.14 if mat_name == "rosto.boca.bolsa" else 0.10))
+		# Labio so perto da boca: banda larga esticava o punho p/ fora;
+		# +/-9 mm (medido: +/-14 mm piorava o selo em todas as fases,
+		# 42/27 contra 18-20/14 cruzamentos; +/-6 mm deixava a borda
+		# externa cruzar na rasa, 48/46).
+		var along_min := (-0.009 - 0.030 * deep_gate) if mat_name == "skin.lips" else (-0.02 if mat_name == "tongue" else -0.05)
+		var along_max := (0.009 + 0.029 * deep_gate) if mat_name == "skin.lips" else (0.06 if mat_name == "tongue" else 0.10)
 		if along < along_min or along > along_max:
 			continue
 		active[vi] = 1
 		var at := _blow_cl_at(cl, along)
-		var center: Vector3 = at["center"] if not at.is_empty() else (origin + axis * along)
+		if at.is_empty():
+			continue
+		var center: Vector3 = at["center"]
 		var radial := world - center
 		radial = radial - axis * radial.dot(axis)
 		var r := radial.length()
-		var goal_r: float = float(at["radius"]) if not at.is_empty() else 0.0
-		# Na retirada, a cavidade da boca nao colapsa atras da glande: mantem
-		# abertura fisica (mouth_open) para a bolsa escura e os labios lerem sem parede de pele.
-		if along > -0.028 and along < 0.075 and mat_name != "tongue":
-			goal_r = maxf(goal_r, mouth_cavity_r)
+		var goal_r: float = float(at["radius"])
 		if goal_r < 0.01:
 			continue
+		# Labio/lingua encostam na haste (anel selado, ref d9988248);
+		# parede/bochecha/dentes mantem folga p/ nao recriar cruzamento,
+		# e a folga da parede abre com a profundidade (garganta alarga
+		# por dentro, ref 5e).
 		var deep_frac := clampf(float(_canal_state.get("depth", 0.0)) / 0.060, 0.0, 1.0)
-		var seal_off := 0.0015 if mat_name == "skin.lips" else (0.0040 if mat_name == "tongue" else 0.0010 + 0.001 * deep_frac)
+		var seal_off := 0.0015 if mat_name == "skin.lips" else (0.0040 if mat_name == "tongue" else 0.010 + 0.003 * deep_frac)
 		var seal_r := goal_r + seal_off
+		# R6: na funda o selo do labio nao fica abaixo do envelope da
+		# coroa (o plato ~68 mm atravessava a pele interna pinada a
+		# ~60 mm — pior 5,3-6,6 mm medido na R1).
 		if mat_name == "skin.lips" and corona_env > 0.0:
-			seal_r = maxf(seal_r, minf(corona_env + 0.0015, goal_r + 0.008))
-		if mat_name == "skin.face.003" and r < seal_r:
-			# Abertura oral na pele fica SEMPRE dentro da borda externa de boca.fonte (_loops[0] em r_seal+22mm)
-			# e alinhada ao raio real no plano labial (nao ao flare de 60mm da base/pelve).
-			var dist_lip := world.distance_to(lip_c)
-			if along < -0.048 or along > 0.065 or dist_lip > 0.082:
-				active[vi] = 0
-				continue
-			var r_skin_hole := minf(seal_r, boca_seal_cap + 0.0015)
-			if r >= r_skin_hole:
-				continue
-			var rloc := src[vi]
-			var lx := rloc.x / 0.0205
-			var ly := (rloc.y - 1.5905) / 0.0056
-			var lnorm := Vector2(lx, ly)
-			var dir_f := radial / r if r > 0.004 else -upv
-			if lnorm.length() > 0.05:
-				lnorm = lnorm.normalized()
-				var fside := (head_xf.basis.x - axis * head_xf.basis.x.dot(axis)).normalized()
-				var fup := (-axis).cross(fside).normalized()
-				dir_f = (fside * lnorm.x + fup * lnorm.y).normalized()
-			var target_f := center + dir_f * r_skin_hole
-			var up_lim := (lip_c - center).dot(upv) + 0.028
-			var tgt_up := (target_f - center).dot(upv)
-			if tgt_up > up_lim:
-				target_f -= upv * (tgt_up - up_lim)
-			var up_fade := 1.0 - smoothstep(0.024, 0.036, up_from_lip)
-			var d_fade := 1.0 - smoothstep(0.055, 0.082, dist_lip)
-			disp[vi] = (target_f - world) * (up_fade * d_fade)
-			if up_fade * d_fade > 0.25:
-				pinned[vi] = 1
+			seal_r = maxf(seal_r, corona_env + 0.0015)
+		if mat_name == "skin.face.003" and r < seal_r + 0.003: # olhos23: exclusao larga matava a bochecha (haste grossa)
+			active[vi] = 0 # loop8: fora da difusao (puxava aba pontuda marrom na funda; 0.0.5bc pin virou aba pontuda, rejeitado)
 			continue
 		if r >= seal_r:
+			# Bochecha cheia da referencia: massa ao redor da haste
+			# empurrada p/ fora com queda suave (nao so o tubo da
+			# cavidade). So face, perto da boca, sem olho (distancia
+			# ao lip_c ja limita a 0,20 m; along limita a banda).
 			if mat_name == "skin.face.003" and r < seal_r + 0.095 \
-					and along > -0.07 and along < 0.14 and r > 0.004 and up_from_lip < 0.016:
-				var fall := (1.0 - smoothstep(0.012, 0.075, world.distance_to(lip_c))) * (1.0 - smoothstep(-0.006, 0.016, up_from_lip))
-				var bulge := 0.0075 * lerpf(0.55, 1.0, clampf(cheek_phys, 0.0, 1.0)) - 0.007 * cheek_suction
+					and along > -0.07 and along < 0.14 and r > 0.004 and rel.dot(upv) < -0.025: # 0.0.5cd campo mais abaixo, fio nariz menor # 0.0.5bq campo abaixo da boca: fio vermelho nariz era crease do campo
+				var fall := 1.0 - smoothstep(0.012, 0.075, world.distance_to(lip_c)) # olhos23: queda pela distancia a boca, chega na silhueta
+				var bulge := 0.0075 * lerpf(0.55, 1.0, clampf(cheek_phys, 0.0, 1.0)) - 0.007 * cheek_suction # 0.0.5cd mandibula sem frente estranha # 0.0.5bu termo succao restaurado (comentario inline anulava)
 				var lat: float = radial.dot(side)
-				var taper: float = 0.006 * fall * smoothstep(0.020, 0.120, absf(lat))
-				var chin_gate := smoothstep(-0.110, -0.035, rel.dot(upv))
-				disp[vi] = ((radial / r - upv * 0.35) * bulge + axis * cheek_follow) * fall * chin_gate - side * signf(lat) * taper * chin_gate
-				pinned[vi] = 1
+				# olhos31: mandibula/bochecha estreitam p/ o eixo, boca segue selada
+				var taper: float = 0.006 * fall * smoothstep(0.020, 0.120, absf(lat)) # malha38: taper suave, sem degrau na bochecha
+				var chin_gate := smoothstep(-0.095, -0.045, rel.dot(upv))
+				disp[vi] = ((radial / r - upv * 1.0) * bulge + axis * cheek_follow) * fall * chin_gate - side * signf(lat) * taper * chin_gate
+				pinned[vi] = 1 # olhos23: difusao achatava o bulge, silhueta nao seguia
 			continue
 		var dir := radial / r if r > 0.004 else -upv
 		if mat_name == "tongue" and dir.dot(upv) > -0.15:
@@ -1017,11 +966,11 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 	var n_pin := 0
 	var inv := head_xf.affine_inverse()
 	for vi in n:
-		if bv <= 0.001 and disp[vi].length() < 0.0005:
+		if disp[vi].length() < 0.0005:
 			continue
 		if disp[vi].length() > 0.35:
 			disp[vi] = disp[vi].normalized() * 0.35
-		var disp_cap := 0.090 if (mat_name == "skin.lips" or mat_name == "rosto.boca.bolsa") else (0.065 if mat_name == "skin.face.003" else 0.032)
+		var disp_cap := 0.011 if mat_name == "skin.lips" else (0.020 if mat_name == "skin.face.003" else 0.018) # 0.0.5bc # olhos22: bochecha acompanha sem teto curto
 		if disp[vi].length() > disp_cap:
 			disp[vi] = disp[vi].normalized() * disp_cap
 		if mat_name == "skin.face.003":
@@ -1035,10 +984,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 					dom = bones[vi * per + k]
 			outv[vi] = src[vi] + (xf[dom] as Transform3D).basis.inverse() * disp[vi]
 		else:
-			var target_rest := inv * (worlds[vi] + disp[vi])
-			if bv > 0.001 and vi < bs_delta.size():
-				target_rest -= bs_delta[vi] * bv
-			outv[vi] = target_rest
+			outv[vi] = inv * (worlds[vi] + disp[vi])
 			for k in per:
 				if k == 0:
 					bones[vi * per] = head_b
@@ -1069,102 +1015,6 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		for vi in n:
 			normals[vi] = n0[vi].lerp(normals[vi], 0.10).normalized() # malha38: normal suave, sem arranhao cinza na bochecha
 	return {"v": outv, "n": normals, "b": bones, "w": weights, "n_pin": n_pin}
-
-
-## Posiciona boca.fonte (4 aneis de labio + 5 aneis de bolsa escura + fundo)
-## parametricamente ao redor do eixo da haste/boca na blow_grossa.
-## Elimina qualquer dobra ou cruzamento de triangulos na retirada e na funda.
-func _blow_place_boca_fonte(src: PackedVector3Array, bones: PackedInt32Array, weights: PackedFloat32Array, per: int, sidx: PackedInt32Array, head_b: int, head_xf: Transform3D, fr: Dictionary, rads_cache: Dictionary, canal_depth: float, mat_name: String, bv: float, bs_delta: PackedVector3Array) -> Dictionary:
-	var axis: Vector3 = fr["axis"]
-	var origin: Vector3 = fr["origin"]
-	var lip_c: Vector3 = fr["lip_c"]
-	var upv: Vector3 = fr["up"]
-	var face_side: Vector3 = (head_xf.basis.x - axis * head_xf.basis.x.dot(axis))
-	face_side = face_side.normalized() if face_side.length() > 0.1 else fr["side"]
-	var face_up := (-axis).cross(face_side).normalized()
-	var shaft_r := 0.038
-	if rads_cache.has(0) and not (rads_cache[0] as Array).is_empty():
-		var rb: Array = (rads_cache[0] as Array).duplicate()
-		rb.sort()
-		shaft_r = maxf(float(rb[rb.size() / 2]), float(rb[int(float(rb.size() - 1) * 0.75)]))
-	var lip_pull := _phys_value("lip_pull", 0.0)
-	var mouth_phys := clampf(_phys_value("mouth_open", 0.7), 0.0, 1.0)
-	var r_seal := maxf(shaft_r + 0.0020, 0.036 * mouth_phys)
-	# Centro da boca alinhado no eixo real da peca no plano labial.
-	var mouth_c := origin + axis * ((lip_c - origin).dot(axis))
-	var pull_fwd := -0.015 * maxf(lip_pull, 0.0) + 0.005 * maxf(-lip_pull, 0.0)
-	var inv := head_xf.affine_inverse()
-	var n := src.size()
-	var outv := src.duplicate()
-	var seg := 40
-	# Loops 0..3 em skin.lips; loops 3..7 + cap em rosto.boca.bolsa.
-	var bag_depth := maxf(canal_depth + 0.025, 0.072)
-	for vi in n:
-		var world_p := mouth_c
-		if mat_name == "rosto.boca.bolsa" and vi == n - 1:
-			world_p = mouth_c + axis * (bag_depth + 0.018)
-		else:
-			var li := (vi / seg) if mat_name == "skin.lips" else (3 + vi / seg)
-			var ang := TAU * float(vi % seg) / float(seg)
-			var ca := cos(ang)
-			var sa := sin(ang)
-			var rr := r_seal
-			var al := 0.0
-			if li == 0:
-				rr = r_seal + 0.0145
-				al = -0.005 + pull_fwd * 0.20
-			elif li == 1:
-				rr = r_seal + 0.0075
-				al = -0.008 + pull_fwd * 0.65
-			elif li == 2:
-				rr = r_seal + 0.0005
-				al = -0.009 + pull_fwd
-			elif li == 3:
-				rr = r_seal + 0.0020
-				al = 0.008 + pull_fwd * 0.50
-			elif li == 4:
-				rr = r_seal + 0.0040
-				al = 0.024
-			elif li == 5:
-				rr = r_seal + 0.0020
-				al = lerpf(0.036, bag_depth * 0.55, 0.5)
-			elif li == 6:
-				rr = maxf(r_seal * 0.78, 0.024)
-				al = bag_depth * 0.80
-			else:
-				rr = maxf(r_seal * 0.52, 0.016)
-				al = bag_depth
-			# Mantem topo abaixo do nariz.
-			var dy := sa * rr
-			if dy > 0.029:
-				dy = 0.029 + (dy - 0.029) * 0.25
-			world_p = mouth_c + axis * al + face_side * (ca * rr) + face_up * dy
-		var target_rest := inv * world_p
-		if bv > 0.001 and vi < bs_delta.size():
-			target_rest -= bs_delta[vi] * bv
-		outv[vi] = target_rest
-		for k in per:
-			if k == 0:
-				bones[vi * per] = head_b
-				weights[vi * per] = 1.0
-			else:
-				weights[vi * per + k] = 0.0
-	var normals := PackedVector3Array()
-	normals.resize(n)
-	for ti in range(0, sidx.size() - 2, 3):
-		var a: int = sidx[ti]
-		var b: int = sidx[ti + 1]
-		var c: int = sidx[ti + 2]
-		if a < 0 or b < 0 or c < 0 or a >= n or b >= n or c >= n:
-			continue
-		var fn := (outv[b] - outv[a]).cross(outv[c] - outv[a])
-		normals[a] += fn
-		normals[b] += fn
-		normals[c] += fn
-	for vi in n:
-		var ln := normals[vi].length()
-		normals[vi] = normals[vi] / ln if ln > 1e-9 else Vector3(0, 0, 1)
-	return {"v": outv, "n": normals, "b": bones, "w": weights}
 
 ## Anel labial + ponta da lingua como GEOMETRIA (loop 02799cd): a
 ## pinagem de vertices selava em numero (labios 0 na maioria das
@@ -1325,7 +1175,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			pmat.roughness = 0.55
 			pad.material_override = pmat
 			pad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			pad.visible = false # esferas soltas desligadas: selo e na malha real (boca.fonte + skin.lips)
+			pad.visible = true # 0.0.5hk massa labial contato volta: bolsa fonte sozinha lia sorriso sem fundo
 			add_child(pad)
 			_lip_pads.append(pad)
 		_oral_cavity = MeshInstance3D.new()
@@ -1340,7 +1190,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		cmat.roughness = 0.9
 		_oral_cavity.material_override = cmat
 		_oral_cavity.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		_oral_cavity.visible = false # esfera solta desligada: bolsa real boca.fonte faz o fundo
+		_oral_cavity.visible = true # 0.0.5hk fundo oral contato atras da glande, bolsa fonte continua na malha
 		add_child(_oral_cavity)
 	# malha34: blush e primitiva do GLB; SuckMark fica (contato/succao).
 	if _clavicle.is_empty():
@@ -1474,10 +1324,10 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# Camada 2: ponta maior e mais a frente na rasa — a ponta tem de
 	# ficar visivel sob a haste (refs novas; d9988248 t=1,5 s).
 	# 0.0.5en lingua estreita com espessura, sem pa plana
-	var tongue_basis := Basis(side * (0.0105 + 0.0025 * shallow),
-		upv * (0.0038 + 0.0014 * shallow), axis * (0.0130 + 0.0040 * shallow))
-	var tongue_pos := ring_c - axis * (0.010 + 0.012 * shallow + 0.012 * maxf(lip_pull, 0.0)) \
-		- upv * (ring_r * lerpf(0.84, 0.88, shallow))
+	var tongue_basis := Basis(side * (0.0024 + 0.0003 * shallow),
+		upv * (0.0014 + 0.0004 * shallow), axis * (0.0024 + 0.0010 * shallow)) # 0.0.5hi lingua recolhida lingua menor # 0.0.5fj lingua menor, sem pontinho rosa na retirada # 0.0.5fg lingua menor, sem oval solto # 0.0.5ew lingua menor/chata, sem bola pendurada # 0.0.5bd # malha88 lingua sob a haste legivel # olhos19: lingua recolhe na funda # olhos19: lingua sob a haste legivel
+	var tongue_pos := ring_c - axis * (0.008 + 0.012 * shallow + 0.016 * maxf(lip_pull, 0.0)) \
+		- upv * (ring_r * lerpf(0.88, 0.92, shallow)) # 0.0.5bb lingua encaixada, sem oval solto # olhos20: lingua encaixada sob a haste # olhos19: pressiona a haste
 	_tongue_tip.global_transform = Transform3D(tongue_basis, tongue_pos)
 	var cam_dir := -axis
 	if _camera != null:
@@ -1489,10 +1339,10 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# so um pouco mais legivel que o filme base, sem placa branca.
 		var exit_saliva := _saliva[1].material_override as StandardMaterial3D
 		var exit_gloss := _saliva[0].material_override as StandardMaterial3D
-		exit_saliva.albedo_color.a = lerpf(0.16, 0.34, wet_exit) * (0.6 + 0.4 * _phys_value("saliva", 0.5))
-		exit_saliva.emission_energy_multiplier = lerpf(0.08, 0.22, wet_exit)
-		exit_gloss.albedo_color.a = lerpf(0.12, 0.26, wet_exit)
-		exit_gloss.emission_energy_multiplier = lerpf(0.06, 0.16, wet_exit)
+		exit_saliva.albedo_color.a = lerpf(0.018, 0.038, wet_exit) * (0.6 + 0.4 * _phys_value("saliva", 0.5)) # 0.0.5p multiplicador restaurado
+		exit_saliva.emission_energy_multiplier = lerpf(0.010, 0.030, wet_exit)
+		exit_gloss.albedo_color.a = lerpf(0.020, 0.038, wet_exit) # olhos21: filme sem placa cinza
+		exit_gloss.emission_energy_multiplier = lerpf(0.008, 0.020, wet_exit)
 		var lub := clampf(float(_canal_state.get("lubrication", 0.15)), 0.0, 1.0)
 		# 0.0.5c: saliva/fluido sao canais fisicos (contato+gravidade),
 		# nao fase autorada: molhado segue o canal, queda segue fluido.
