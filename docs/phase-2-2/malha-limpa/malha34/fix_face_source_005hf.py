@@ -139,7 +139,7 @@ if ORIG_GLB and BEAK_FIX > 0.0:
     p_orig = pos[:n_orig]
     # Restore clean anime face z/x in cheek/jaw/mouth band (y < 1.662), keeping clean narrow x.
     m_z = np.clip((1.662 - opos[:, 1]) / 0.030, 0.0, 1.0) * np.clip((p_orig[:, 2] - 0.06) / 0.04, 0.0, 1.0)
-    target_z = opos[:, 2] + E("FACE_Z_OFFSET", 0.0025)
+    target_z = opos[:, 2] + E("FACE_Z_OFFSET", -0.0015) # 0.0.5hq perfil nariz/labio recua
     # Soft natural anime cheek volume centered on cheek apple (y~1.592), no lower chin pouch.
     _cv = E("SOFT_CHEEK_Z", 0.0045)
     if _cv:
@@ -564,7 +564,7 @@ for p in g["meshes"][HEAD]["primitives"]:
         vp = acc(p["attributes"]["POSITION"]).astype(np.float64)
         vp[:, 1] += E("NOSE_DY", -0.005)
         nz = skin_z_at(vp[:, :2])
-        vp[:, 2] = nz + (E("NOSE_TIP_ZOFF", 0.0014) if nm == "rosto.face_nose_tip" else E("NOSE_ZOFF", 0.0010))
+        vp[:, 2] = nz + (E("NOSE_TIP_ZOFF", -0.001) if nm == "rosto.face_nose_tip" else E("NOSE_ZOFF", -0.0005))
         write_acc(p["attributes"]["POSITION"], vp.astype("f4"))
         _transfer_skin_weights(p, vp)
     elif nm in ("rosto.blush", "rosto.blush.001"):
@@ -646,7 +646,7 @@ if E("REBUILD_BOCA", 1):
                 a = 2.0 * math.pi * (i % _seg) / _seg
                 ca, sa = math.cos(a), math.sin(a)
                 prof = 1.0 - 0.45 * abs(ca) ** 2
-                target_y = _open_ry[li] * E("MOUTH_OPEN_S", 0.42) * (1.06 if sa > 0 else E("MOUTH_DN_OPEN", 0.30)) # 0.0.5hn abertura sem fita rosa lateral
+                target_y = _open_ry[li] * E("MOUTH_OPEN_S", 0.56) * (1.06 if sa > 0 else E("MOUTH_DN_OPEN", 0.24)) # 0.0.5hn abertura sem fita rosa lateral
                 rest_y = _loops[li][1] * _rest_sy * (1.10 if sa > 0 else 0.95)
                 out_a[i, 1] = vs_a[i, 1] + sa * max(target_y - rest_y, 0.0) * prof
                 out_a[i, 0] = vs_a[i, 0] * (1.0 + E("MOUTH_OPEN_SX", 0.12) * prof)
@@ -734,7 +734,7 @@ _mt = np.clip((1.62 - mv[:, 1]) / 0.36, 0.0, 1.0)
 mv[:, 0] *= 1.0 - E("MINT_TAPER", 0.24) * _mt * _mt
 mv[:, 2] -= E("MINT_BACK_FLAT", 0.24) * _mt * np.clip(-mv[:, 2], 0.0, None)
 _fr = np.clip((mv[:, 2] - 0.08) / 0.05, 0.0, 1.0) * np.clip((mv[:, 1] - 1.66) / 0.05, 0.0, 1.0)
-mv[:, 2] += E("MINT_BANG_Z", 0.019) * _fr
+mv[:, 2] += E("MINT_BANG_Z", 0.024) * _fr
 
 par = list(range(len(mv)))
 
@@ -765,11 +765,11 @@ for r in np.unique(roots):
         continue
     c = mv[m].mean(axis=0)
     h = ((int(r) * 2654435761) % 1000) / 1000.0
-    lock_lum[m] = 1.0 + E("MINT_LOCK_TONE", 0.85) * (h - 0.5)
+    lock_lum[m] = 1.0 + E("MINT_LOCK_TONE", 1.05) * (h - 0.5)
     if c[1] > 1.66 and c[2] > 0.04:
         bw = np.clip((1.70 - mv[m, 1]) / 0.04, 0.0, 1.0)
         mv[m, 1] += _fringe_trim * h * bw * bw
-        _sep = E("MINT_FRINGE_SEP", -0.35)
+        _sep = E("MINT_FRINGE_SEP", -0.5)
         mv[m, 0] += (c[0] - mv[m, 0]) * _sep * bw * bw
         mv[m, 2] += E("MINT_FRINGE_ZSEP", 0.0) * (h - 0.5) * bw
         continue
@@ -780,15 +780,15 @@ for r in np.unique(roots):
         mv[m,0] = c[0] + (mv[m,0]-c[0])*(1.0+_ec*_eg)
         mv[m,2] = c[2] + (mv[m,2]-c[2])*(1.0+_ec*0.7*_eg)
     mv[m, 1] += _stag * h * low * low
-    _lsep = E("MINT_LOCK_SEP", 0.050)
+    _lsep = E("MINT_LOCK_SEP", 0.070)
     mv[m, 0] += np.sign(c[0]) * _lsep * (h - 0.3) * low
-    mv[m, 2] -= E("MINT_LOCK_ZSEP", 0.050) * (h - 0.5) * low
+    mv[m, 2] -= E("MINT_LOCK_ZSEP", 0.070) * (h - 0.5) * low
 
 # Clean anime hair vertex shading (low stripe amp so back hair reads sleek, not corduroy).
 ph = 0.5 + 0.5 * np.cos(mv[:, 0] * E("MINT_STRIPE_K", 120.0) + mv[:, 2] * 30.0)
 tip = np.clip((1.60 - mv[:, 1]) / 0.42, 0.0, 1.0)
 ring = np.exp(-((mv[:, 1] - E("MINT_RING_Y", 1.745)) / 0.022) ** 2) * np.clip((mv[:, 2] - 0.02) / 0.08, 0.0, 1.0)
-_sa = E("MINT_STRIPE_AMP", 0.42)
+_sa = E("MINT_STRIPE_AMP", 0.55)
 lum = ((1.0 - _sa * 0.5) + _sa * ph) * (1.0 + 0.14 * tip) * lock_lum + E("MINT_RING_AMP", 0.22) * ring
 mvc = np.stack([lum * 0.96, lum * 0.93, lum * 1.06, np.ones(len(mv))], axis=1)
 
