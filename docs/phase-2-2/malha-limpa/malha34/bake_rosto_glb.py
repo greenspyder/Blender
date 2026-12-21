@@ -844,22 +844,22 @@ if E('SCALP_PAINT',1) or E('CHEEK_VOL',0.064) or E('CHIN_SHORT',0.22):
                 * np.exp(-0.5*((pos[:,1]-E('EAR_Y',1.632))/0.036)**2) \
                 * np.clip((E('EAR_Z',0.12)-pos[:,2])/E('EAR_ZW',0.05),0,1)
             pos[:,0] -= np.sign(pos[:,0])*E('EAR_FLAT',0.50)*_ew2*np.clip(np.abs(pos[:,0])-E('EAR_X0',0.085),0,None)
-        if E('CHEEK_APPLE',0.063):
+        if E('CHEEK_APPLE',0.070):
             # 0.0.5gl bochecha plana longa: maca da bochecha em
             # vertice (volume alto/frontal sob o olho), nao so
             # sombra pintada (gk) nem volume baixo (VOL).
             _ap = np.exp(-0.5*((np.abs(pos[:,0])-0.052)/0.026)**2) \
                 * np.exp(-0.5*((pos[:,1]-E('CHEEK_APPLE_Y',1.588))/0.024)**2) \
                 * np.clip((pos[:,2]-0.05)/0.07,0,1)
-            pos[:,2] += E('CHEEK_APPLE',0.063)*_ap
-            pos[:,0] += np.sign(pos[:,0])*E('CHEEK_APPLE',0.063)*0.35*_ap
-        if E('CHEEK_HOLLOW',0.038):
+            pos[:,2] += E('CHEEK_APPLE',0.070)*_ap
+            pos[:,0] += np.sign(pos[:,0])*E('CHEEK_APPLE',0.070)*0.35*_ap
+        if E('CHEEK_HOLLOW',0.044):
             # 0.0.5gm bochecha plana longa: oco em vertice sob a
             # maca (contraste de forma, nao so sombra pintada).
             _ho = np.exp(-0.5*((np.abs(pos[:,0])-0.058)/0.024)**2) \
                 * np.exp(-0.5*((pos[:,1]-E('CHEEK_HOLLOW_Y',1.552))/0.018)**2) \
                 * np.clip((pos[:,2]-0.05)/0.07,0,1)
-            pos[:,2] -= E('CHEEK_HOLLOW',0.038)*_ho
+            pos[:,2] -= E('CHEEK_HOLLOW',0.044)*_ho
         if E('JAW_GROOVE',0.004):
             # 0.0.5gn bochecha plana longa: sulco da mandibula em
             # vertice (linha que separa bochecha do pescoco).
@@ -917,7 +917,7 @@ if E('SCALP_PAINT',1) or E('CHEEK_VOL',0.064) or E('CHIN_SHORT',0.22):
             col = np.ones((len(pos),3))*(1-t[:,None]) + dark[None,:]*t[:,None]
             # 0.0.5gd orelha palida em C no perfil: sombra pintada
             # na pele da orelha (COLOR_0), sem mexer silhueta.
-            _et = E('EAR_TINT',0.62)
+            _et = E('EAR_TINT',0.74)
             if _et:
                 # 0.0.5gh orelha vai ate z=0,111 (medido); gate
                 # antigo z<0,055 pegava metade, cor media 0,935.
@@ -925,7 +925,7 @@ if E('SCALP_PAINT',1) or E('CHEEK_VOL',0.064) or E('CHIN_SHORT',0.22):
                     * np.exp(-0.5*((pos[:,1]-E('EAR_Y',1.632))/0.036)**2) \
                     * np.clip((E('EAR_Z',0.12)-pos[:,2])/E('EAR_ZW',0.05),0,1)
                 col *= (1.0-_et*_ew)[:,None]
-            _ei = E('EAR_INNER',0.64)
+            _ei = E('EAR_INNER',0.70)
             if _ei:
                 # 0.0.5gm orelha clara chapada: sombra interna
                 # pintada (concha), leitura de orelha nao placa.
@@ -933,7 +933,7 @@ if E('SCALP_PAINT',1) or E('CHEEK_VOL',0.064) or E('CHIN_SHORT',0.22):
                     * np.exp(-0.5*((pos[:,1]-1.632)/0.026)**2) \
                     * np.clip((0.10-pos[:,2])/0.04,0,1)
                 col *= (1.0-_ei*_iw)[:,None]
-            _er = E('EAR_RIM',0.49)
+            _er = E('EAR_RIM',0.58)
             if _er:
                 # 0.0.5gn orelha placa clara: aro externo sombreado
                 # (borda da concha), leitura de orelha no perfil.
@@ -941,7 +941,7 @@ if E('SCALP_PAINT',1) or E('CHEEK_VOL',0.064) or E('CHIN_SHORT',0.22):
                     * np.exp(-0.5*((pos[:,1]-1.640)/0.040)**2) \
                     * np.clip((0.11-pos[:,2])/0.05,0,1)
                 col *= (1.0-_er*_rw)[:,None]
-            _cs = E('CHEEK_SHADE',0.52)
+            _cs = E('CHEEK_SHADE',0.58)
             if _cs:
                 # 0.0.5gk bochecha plana longa: sombra pintada no
                 # oco sob o zigomatico + linha da mandibula
@@ -984,7 +984,7 @@ if E('SCALP_PAINT',1) or E('CHEEK_VOL',0.064) or E('CHIN_SHORT',0.22):
                     * np.exp(-0.5*((pos[:,1]-1.630)/0.014)**2) \
                     * np.clip((pos[:,2]-0.045)/0.04,0,1)
                 col *= (1.0-_et2*_tw2)[:,None]
-            _eh = E('EAR_HELIX',0.43)
+            _eh = E('EAR_HELIX',0.50)
             if _eh:
                 # 0.0.5gp orelha placa clara: helice superior
                 # sombreada separa topo da concha no perfil.
@@ -1013,7 +1013,7 @@ if E('MOUTH_LIFT',0.010):
         pos = acc(pr['attributes']['POSITION']).astype(float)
         pos[:,1] += E('MOUTH_LIFT',0.010)
         if g['materials'][pr['material']].get('name')=='teeth.002':
-            pos[:,2] += E('TEETH_Z',-0.07)  # 0.0.5ga dentes recuados no repouso
+            pos[:,2] += E('TEETH_Z',-0.10)  # 0.0.5ga dentes recuados no repouso
         write_acc(pr['attributes']['POSITION'], pos.astype('f4'))
 
 # 0.0.5fj lingua da malha: fragmento rosa na funda provado por
@@ -1068,17 +1068,17 @@ if E('MOUTH_BAG',1):
         _loops = [(rx,ry,z,tuple(c*(1.0-_mrd) if i in (1,2) else c
                                  for c in col))
                   for i,(rx,ry,z,col) in enumerate(_loops)]
-    def _loop_verts(spec):
+    def _loop_verts(spec, li=0):
         rx,ry,z,col = spec; out=[]; cols=[]
         for k in range(_seg):
             a = 2*math.pi*k/_seg; ca,sa = math.cos(a),math.sin(a)
             x = ca*rx*_s*E('MOUTH_SX',0.93)
-            y = _cy + sa*ry*_s*E('MOUTH_REST_SY',0.125)*(E('MOUTH_UP_SY',1.25) if sa>0 else E('MOUTH_DN_SY',0.75))
+            y = _cy + sa*ry*_s*E('MOUTH_REST_SY',0.14)*(E('MOUTH_UP_SY',1.25) if sa>0 else E('MOUTH_DN_SY',0.72))
             # cantos 3.5mm abaixo da fenda: mata o sorriso (pesquisa)
             y -= E('MOUTH_CORNER_DN',-0.003)*abs(ca)**3
             zz = z - 0.011*(x/max(rx*_s,1e-6))**2 + 0.0038*max(sa,0.0)
-            zz -= E('MOUTH_DEPTH',1)*0.030*max(0.0,(0.147-z))/0.057
-            _dp=E('MOUTH_DN_PALE',0.65)*max(-sa,0.0); _c=[col[i]*(1-_dp)+(0.95,0.74,0.68)[i]*_dp for i in range(3)]; out.append([x,y,zz]); cols.append([_c[0],_c[1],_c[2],1.0])
+            zz -= E('MOUTH_DEPTH',1.35)*0.030*max(0.0,(0.147-z))/0.057
+            _dp=E('MOUTH_DN_PALE',0.35)*max(-sa,0.0)*max(0.0,1.0-li/3.0); _bd=E('MOUTH_BAG_DARK',0.35) if li>=3 else 0.0; _c=[(col[i]*(1-_dp)+(0.95,0.74,0.68)[i]*_dp)*(1.0-_bd) for i in range(3)]; out.append([x,y,zz]); cols.append([_c[0],_c[1],_c[2],1.0])
         return out,cols
     # morph boca_abre: repouso fenda, contato abre (runtime dirige
     # pelo mouth_open fisico; chin nunca avanca, so labio abre).
@@ -1091,8 +1091,8 @@ if E('MOUTH_BAG',1):
         for i in range(len(vs)):
             li = min(loop0 + i//_seg, len(_open_ry)-1)
             a = 2*math.pi*(i % _seg)/_seg; ca,sa = math.cos(a),math.sin(a)
-            rest = _loops[li][1]*_s*E('MOUTH_REST_SY',0.125)*(E('MOUTH_UP_SY',1.25) if sa>0 else E('MOUTH_DN_SY',0.75))
-            target = _open_ry[li]*E('MOUTH_OPEN_S',1.0)*(1.12 if sa>0 else E('MOUTH_DN_OPEN',0.66))
+            rest = _loops[li][1]*_s*E('MOUTH_REST_SY',0.14)*(E('MOUTH_UP_SY',1.25) if sa>0 else E('MOUTH_DN_SY',0.72))
+            target = _open_ry[li]*E('MOUTH_OPEN_S',1.0)*(1.12 if sa>0 else E('MOUTH_DN_OPEN',0.82))
             prof = 1.0 - 0.55*abs(ca)**2
             out[i,1] = vs[i,1] + sa*max(target-rest,0.0)*prof
             out[i,0] = vs[i,0]*(1.0+E('MOUTH_OPEN_SX',0.28)*prof)
@@ -1100,8 +1100,8 @@ if E('MOUTH_BAG',1):
         return (out-vs).astype('f4')
     def _band(specs, mat, loop0=0):
         vs=[]; cs=[]; ix=[]
-        for spec in specs:
-            v,c = _loop_verts(spec); vs+=v; cs+=c
+        for _li,spec in enumerate(specs):
+            v,c = _loop_verts(spec, loop0+_li); vs+=v; cs+=c
         for r in range(len(specs)-1):
             for k in range(_seg):
                 a=r*_seg+k; b=r*_seg+(k+1)%_seg
@@ -1115,14 +1115,14 @@ if E('MOUTH_BAG',1):
     # bolsa: loops 3..fim + tampa, material proprio escuro unlit
     _bag_mat = material('rosto.boca.bolsa', [0.30,0.10,0.10,1.0])
     _bv=[]; _bc=[]; _bi=[]
-    for spec in _loops[3:]:
-        v,c = _loop_verts(spec); _bv+=v; _bc+=c
+    for _li,spec in enumerate(_loops[3:]):
+        v,c = _loop_verts(spec, 3+_li); _bv+=v; _bc+=c
     _nl = len(_loops)-3
     for r in range(_nl-1):
         for k in range(_seg):
             a=r*_seg+k; b=r*_seg+(k+1)%_seg
             _bi += [a,a+_seg,b, b,a+_seg,b+_seg]
-    _cap = len(_bv); _bv.append([0.0,_cy,0.082-E('MOUTH_DEPTH',1)*0.028]); _bc.append([0.13,0.05,0.05,1.0])
+    _cap = len(_bv); _bv.append([0.0,_cy,0.082-E('MOUTH_DEPTH',1.35)*0.028]); _bc.append([0.13*(1-E('MOUTH_BAG_DARK',0.35)),0.05*(1-E('MOUTH_BAG_DARK',0.35)),0.05*(1-E('MOUTH_BAG_DARK',0.35)),1.0])
     _last = (_nl-1)*_seg
     for k in range(_seg):
         _bi += [_last+k,_cap,_last+(k+1)%_seg]

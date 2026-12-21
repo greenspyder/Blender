@@ -140,7 +140,7 @@ if ORIG_GLB and BEAK_FIX > 0.0:
     m_z = np.clip((1.648 - opos[:, 1]) / 0.025, 0.0, 1.0) * np.clip((pos[:, 2] - 0.06) / 0.04, 0.0, 1.0)
     target_z = opos[:, 2] + E("FACE_Z_OFFSET", 0.005)
     # Soft natural anime cheek volume (max 6-12mm, never 106mm!).
-    _cv = E("SOFT_CHEEK_Z", 0.004)
+    _cv = E("SOFT_CHEEK_Z", 0.007)
     if _cv:
         _cw = np.exp(-0.5 * ((np.abs(opos[:, 0]) - 0.048) / 0.025) ** 2) \
             * np.exp(-0.5 * ((opos[:, 1] - 1.568) / 0.028) ** 2) \
@@ -168,6 +168,11 @@ _w_clear = _w_clear * np.clip((pos[:, 2] - 0.075) / 0.030, 0.0, 1.0)
 _w_clear = np.where((np.abs(pos[:, 0]) < _fh_clear_x) & (pos[:, 1] > 1.660), _w_clear,
                     np.where(np.abs(pos[:, 0]) < 0.086, _w_clear, 0.0))
 col = col * (1.0 - _w_clear[:, None]) + np.array([1.0, 1.0, 1.0])[None, :] * _w_clear[:, None]
+# 0.0.5hk orelha palida: sombra final na concha (gate apos clear da testa).
+_es = E('EAR_SHADE', 0.0)
+if _es:
+    _ew = np.clip((np.abs(pos[:,0])-0.078)/0.020,0,1) * np.exp(-0.5*((pos[:,1]-1.632)/0.040)**2) * np.clip((0.125-pos[:,2])/0.055,0,1)
+    col *= (1.0-_es*_ew)[:,None]
 
 # Find TRUE geometric boundary loops (merging vertices within 0.1 mm).
 k2id = {}
@@ -505,8 +510,8 @@ mv[:, 1] = E("MINT_Y", 1.812) + mv[:, 1] * E("MINT_SY", 0.614)
 mv[:, 2] = E("MINT_Z", 0.044) + mv[:, 2] * E("MINT_SZ", 0.68)
 
 _mt = np.clip((1.62 - mv[:, 1]) / 0.36, 0.0, 1.0)
-mv[:, 0] *= 1.0 - E("MINT_TAPER", 0.24) * _mt * _mt
-mv[:, 2] -= E("MINT_BACK_FLAT", 0.36) * _mt * np.clip(-mv[:, 2], 0.0, None)
+mv[:, 0] *= 1.0 - E("MINT_TAPER", 0.20) * _mt * _mt
+mv[:, 2] -= E("MINT_BACK_FLAT", 0.30) * _mt * np.clip(-mv[:, 2], 0.0, None)
 _fr = np.clip((mv[:, 2] - 0.08) / 0.05, 0.0, 1.0) * np.clip((mv[:, 1] - 1.66) / 0.05, 0.0, 1.0)
 mv[:, 2] += E("MINT_BANG_Z", 0.019) * _fr
 
@@ -531,33 +536,38 @@ for a, b in zip(midx[1::3], midx[2::3]):
 roots = np.array([find(i) for i in range(len(mv))])
 lock_lum = np.ones(len(mv), dtype=np.float64)
 
-_stag = E("MINT_STAGGER", 0.135)
-_fringe_trim = E("MINT_FRINGE_TRIM", 0.045)
+_stag = E("MINT_STAGGER", 0.160)
+_fringe_trim = E("MINT_FRINGE_TRIM", 0.055)
 for r in np.unique(roots):
     m = roots == r
     if m.sum() < 40:
         continue
     c = mv[m].mean(axis=0)
     h = ((int(r) * 2654435761) % 1000) / 1000.0
-    lock_lum[m] = 1.0 + E("MINT_LOCK_TONE", 0.70) * (h - 0.5)
+    lock_lum[m] = 1.0 + E("MINT_LOCK_TONE", 0.82) * (h - 0.5)
     if c[1] > 1.66 and c[2] > 0.04:
         bw = np.clip((1.70 - mv[m, 1]) / 0.04, 0.0, 1.0)
         mv[m, 1] += _fringe_trim * h * bw * bw
-        _sep = E("MINT_FRINGE_SEP", 0.66)
+        _sep = E("MINT_FRINGE_SEP", 0.74)
         mv[m, 0] += (c[0] - mv[m, 0]) * _sep * bw * bw
-        mv[m, 2] += E("MINT_FRINGE_ZSEP", 0.028) * (h - 0.5) * bw
+        mv[m, 2] += E("MINT_FRINGE_ZSEP", 0.036) * (h - 0.5) * bw
         continue
     low = np.clip((1.62 - mv[m, 1]) / 0.30, 0.0, 1.0)
+    _ec = E('MINT_EAR_COVER', 0.0)
+    if _ec and abs(c[0]) > 0.055 and c[1] > 1.45:
+        _eg = np.exp(-0.5*((mv[m,1]-1.632)/0.055)**2)
+        mv[m,0] = c[0] + (mv[m,0]-c[0])*(1.0+_ec*_eg)
+        mv[m,2] = c[2] + (mv[m,2]-c[2])*(1.0+_ec*0.7*_eg)
     mv[m, 1] += _stag * h * low * low
-    _lsep = E("MINT_LOCK_SEP", 0.040)
+    _lsep = E("MINT_LOCK_SEP", 0.052)
     mv[m, 0] += np.sign(c[0]) * _lsep * (h - 0.3) * low
-    mv[m, 2] -= E("MINT_LOCK_ZSEP", 0.040) * (h - 0.5) * low
+    mv[m, 2] -= E("MINT_LOCK_ZSEP", 0.052) * (h - 0.5) * low
 
 # Clean anime hair vertex shading (low stripe amp so back hair reads sleek, not corduroy).
 ph = 0.5 + 0.5 * np.cos(mv[:, 0] * E("MINT_STRIPE_K", 120.0) + mv[:, 2] * 30.0)
 tip = np.clip((1.60 - mv[:, 1]) / 0.42, 0.0, 1.0)
 ring = np.exp(-((mv[:, 1] - E("MINT_RING_Y", 1.745)) / 0.022) ** 2) * np.clip((mv[:, 2] - 0.02) / 0.08, 0.0, 1.0)
-_sa = E("MINT_STRIPE_AMP", 0.46)
+_sa = E("MINT_STRIPE_AMP", 0.54)
 lum = ((1.0 - _sa * 0.5) + _sa * ph) * (1.0 + 0.14 * tip) * lock_lum + E("MINT_RING_AMP", 0.30) * ring
 mvc = np.stack([lum * 0.96, lum * 0.93, lum * 1.06, np.ones(len(mv))], axis=1)
 

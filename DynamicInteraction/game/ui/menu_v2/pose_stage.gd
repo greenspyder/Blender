@@ -1170,12 +1170,12 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			psph.radial_segments = 24; psph.rings = 12
 			pad.mesh = psph
 			var pmat := StandardMaterial3D.new()
-			pmat.albedo_color = Color(0.96, 0.78, 0.70) # 0.0.5fb labio tom pele menos bolinha # 0.0.5fa labio palido pele, sem bolinha rosa # 0.0.5ew labio mais palido, sem bolinha rosa saturada
+			pmat.albedo_color = Color(0.88, 0.58, 0.52) # 0.0.5hk labio rosa pele, nao bola branca # 0.0.5fb labio tom pele menos bolinha # 0.0.5fa labio palido pele, sem bolinha rosa # 0.0.5ew labio mais palido, sem bolinha rosa saturada
 			pmat.cull_mode = BaseMaterial3D.CULL_DISABLED
 			pmat.roughness = 0.55
 			pad.material_override = pmat
 			pad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			pad.visible = false # 0.0.5fg fonte fenda/bolsa+morph substitui pads disco # 0.0.5dy fita labial chata visivel, massa cima/baixo da haste
+			pad.visible = true # 0.0.5hk massa labial contato volta: bolsa fonte sozinha lia sorriso sem fundo
 			add_child(pad)
 			_lip_pads.append(pad)
 		_oral_cavity = MeshInstance3D.new()
@@ -1185,12 +1185,12 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		csph.radial_segments = 24; csph.rings = 12
 		_oral_cavity.mesh = csph
 		var cmat := StandardMaterial3D.new()
-		cmat.albedo_color = Color(0.30, 0.10, 0.10)
+		cmat.albedo_color = Color(0.16, 0.035, 0.04) # 0.0.5hk fundo escuro legivel
 		cmat.cull_mode = BaseMaterial3D.CULL_DISABLED
 		cmat.roughness = 0.9
 		_oral_cavity.material_override = cmat
 		_oral_cavity.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		_oral_cavity.visible = false # 0.0.5fg bolsa na fonte substitui cavidade solta # 0.0.5br bolsa oral interior
+		_oral_cavity.visible = true # 0.0.5hk fundo oral contato atras da glande, bolsa fonte continua na malha
 		add_child(_oral_cavity)
 	# malha34: blush e primitiva do GLB; SuckMark fica (contato/succao).
 	if _clavicle.is_empty():
@@ -1297,18 +1297,18 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# 0.0.5bl prova cabeca portada: labio superior ancorado no
 		# cranio, inferior segue mandibula/abertura fisica, cantos
 		# recuam; fitas chatas na pele, nao ovos nem anel solto.
-		var gap := ring_r * lerpf(0.12, 0.18, mouth_phys) # 0.0.5hi selo grudado sem sorriso pads grudam haste, sem arco sorriso # 0.0.5fa pads mais perto da haste # 0.0.5dy pads abracam a haste
-		var pad_h := 0.0030 + 0.0010 * mouth_phys # 0.0.5fb fita chata/larga # 0.0.5fa fita mais chata # 0.0.5ew fita mais chata/larga, menos bolinha
-		var contact_c: Vector3 = (origin - axis * 0.015).lerp(fr["lip_c"], 0.55)
+		var gap := ring_r * lerpf(0.60, 0.68, mouth_phys) # 0.0.5hk labios no raio real da haste; gap pequeno escondia pads dentro da peca e apagava fundo
+		var pad_h := 0.0055 + 0.0020 * mouth_phys # 0.0.5hk massa labial legivel sem disco
+		var contact_c: Vector3 = (origin - axis * 0.010).lerp(fr["lip_c"], 0.35) - upv * 0.008 # 0.0.5hk centro contato na haste/boca
 		_lip_pads[0].global_transform = Transform3D(
-			Basis(side * ring_r * 1.02, upv * pad_h, axis * 0.008),
-			contact_c + upv * gap + cam_radial0 * ring_r * 0.08 - axis * (0.002 + 0.012 * maxf(lip_pull, 0.0)))
+			Basis(side * ring_r * 0.85, upv * pad_h, axis * 0.006),
+			contact_c + upv * gap + cam_radial0 * ring_r * 0.02 - axis * (0.002 + 0.012 * maxf(lip_pull, 0.0)))
 		_lip_pads[1].global_transform = Transform3D(
-			Basis(side * ring_r * 1.04, upv * (pad_h * 1.05), axis * 0.0075),
-			contact_c - upv * (gap + 0.003 * mouth_phys) + cam_radial0 * ring_r * 0.08 - axis * (0.002 + 0.016 * maxf(lip_pull, 0.0)))
+			Basis(side * ring_r * 0.87, upv * (pad_h * 1.05), axis * 0.006),
+			contact_c - upv * (gap + 0.003 * mouth_phys) + cam_radial0 * ring_r * 0.02 - axis * (0.002 + 0.016 * maxf(lip_pull, 0.0)))
 		_oral_cavity.global_transform = Transform3D(
-			Basis(side * ring_r * 0.36, upv * gap * 0.54, axis * 0.013),
-			origin.lerp(fr["lip_c"], 0.35) + axis * 0.010 + cam_radial0 * ring_r * 0.08) # 0.0.5bw bolsa recuada, sem oval descolado
+			Basis(side * ring_r * 0.68, upv * gap * 0.85, axis * 0.016),
+			origin.lerp(fr["lip_c"], 0.35) - upv * 0.008 + axis * 0.015 + cam_radial0 * ring_r * 0.03)
 	if _clavicle.size() == 2 and _skeleton != null:
 		for i in 2:
 			var cheek_w := _bone_world(_skeleton, "DEF-cheek.B.L" if i == 0 else "DEF-cheek.B.R")
