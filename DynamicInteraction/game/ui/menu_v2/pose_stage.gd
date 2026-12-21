@@ -892,8 +892,13 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 	var active := PackedByteArray()
 	active.resize(n)
 	var mouth_phys_cav := clampf(_phys_value("mouth_open", 0.7), 0.0, 1.0)
-	var shaft_r_cav := float((rads_cache[0] as Array)[0]) if rads_cache.has(0) and not (rads_cache[0] as Array).is_empty() else 0.038
+	var shaft_r_cav := 0.038
+	if rads_cache.has(0) and not (rads_cache[0] as Array).is_empty():
+		var rb_c: Array = (rads_cache[0] as Array).duplicate()
+		rb_c.sort()
+		shaft_r_cav = maxf(float(rb_c[rb_c.size() / 2]), float(rb_c[int(float(rb_c.size() - 1) * 0.75)]))
 	var mouth_cavity_r := maxf(shaft_r_cav * 0.96, 0.036 * mouth_phys_cav)
+	var boca_seal_cap := maxf(shaft_r_cav + 0.0020, 0.036 * mouth_phys_cav)
 	for vi in n:
 		var rest_v := src[vi]
 		if bv > 0.001 and vi < bs_delta.size():
@@ -909,7 +914,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			continue # bochecha acompanha, olho/palpebra intactos
 		# Protege nariz/olhos suavemente (sem degrau duro que cria vinco abaixo do olho).
 		var up_from_lip := (world - lip_c).dot(upv)
-		if mat_name == "skin.face.003" and up_from_lip > 0.036:
+		if mat_name == "skin.face.003" and up_from_lip > 0.038:
 			continue
 		var rel: Vector3 = world - origin
 		var along := rel.dot(axis)
@@ -936,10 +941,14 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		if mat_name == "skin.lips" and corona_env > 0.0:
 			seal_r = maxf(seal_r, minf(corona_env + 0.0015, goal_r + 0.008))
 		if mat_name == "skin.face.003" and r < seal_r:
-			# Abertura oral na pele fica dentro da borda externa de boca.fonte (_loops[0] em r_seal+12mm)
-			# para garantir sobreposicao continua sem fresta ate o pescoco/choker.
-			if along < -0.048 or along > 0.065 or world.distance_to(lip_c) > 0.072:
+			# Abertura oral na pele fica SEMPRE dentro da borda externa de boca.fonte (_loops[0] em r_seal+22mm)
+			# e alinhada ao raio real no plano labial (nao ao flare de 60mm da base/pelve).
+			var dist_lip := world.distance_to(lip_c)
+			if along < -0.048 or along > 0.065 or dist_lip > 0.082:
 				active[vi] = 0
+				continue
+			var r_skin_hole := minf(seal_r, boca_seal_cap + 0.0015)
+			if r >= r_skin_hole:
 				continue
 			var rloc := src[vi]
 			var lx := rloc.x / 0.0205
@@ -951,14 +960,15 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 				var fside := (head_xf.basis.x - axis * head_xf.basis.x.dot(axis)).normalized()
 				var fup := (-axis).cross(fside).normalized()
 				dir_f = (fside * lnorm.x + fup * lnorm.y).normalized()
-			var target_f := center + dir_f * seal_r
-			var up_lim := (lip_c - center).dot(upv) + 0.030
+			var target_f := center + dir_f * r_skin_hole
+			var up_lim := (lip_c - center).dot(upv) + 0.028
 			var tgt_up := (target_f - center).dot(upv)
 			if tgt_up > up_lim:
 				target_f -= upv * (tgt_up - up_lim)
-			var up_fade := 1.0 - smoothstep(0.026, 0.042, up_from_lip)
-			disp[vi] = (target_f - world) * up_fade
-			if up_fade > 0.25:
+			var up_fade := 1.0 - smoothstep(0.024, 0.036, up_from_lip)
+			var d_fade := 1.0 - smoothstep(0.055, 0.082, dist_lip)
+			disp[vi] = (target_f - world) * (up_fade * d_fade)
+			if up_fade * d_fade > 0.25:
 				pinned[vi] = 1
 			continue
 		if r >= seal_r:
@@ -1072,10 +1082,14 @@ func _blow_place_boca_fonte(src: PackedVector3Array, bones: PackedInt32Array, we
 	var face_side: Vector3 = (head_xf.basis.x - axis * head_xf.basis.x.dot(axis))
 	face_side = face_side.normalized() if face_side.length() > 0.1 else fr["side"]
 	var face_up := (-axis).cross(face_side).normalized()
-	var shaft_r := float((rads_cache[0] as Array)[0]) if rads_cache.has(0) and not (rads_cache[0] as Array).is_empty() else 0.038
+	var shaft_r := 0.038
+	if rads_cache.has(0) and not (rads_cache[0] as Array).is_empty():
+		var rb: Array = (rads_cache[0] as Array).duplicate()
+		rb.sort()
+		shaft_r = maxf(float(rb[rb.size() / 2]), float(rb[int(float(rb.size() - 1) * 0.75)]))
 	var lip_pull := _phys_value("lip_pull", 0.0)
 	var mouth_phys := clampf(_phys_value("mouth_open", 0.7), 0.0, 1.0)
-	var r_seal := maxf(shaft_r + 0.0015, 0.036 * mouth_phys)
+	var r_seal := maxf(shaft_r + 0.0020, 0.036 * mouth_phys)
 	# Centro da boca alinhado no eixo real da peca no plano labial.
 	var mouth_c := origin + axis * ((lip_c - origin).dot(axis))
 	var pull_fwd := -0.015 * maxf(lip_pull, 0.0) + 0.005 * maxf(-lip_pull, 0.0)
@@ -1097,10 +1111,10 @@ func _blow_place_boca_fonte(src: PackedVector3Array, bones: PackedInt32Array, we
 			var rr := r_seal
 			var al := 0.0
 			if li == 0:
-				rr = r_seal + 0.0185
-				al = -0.004 + pull_fwd * 0.20
+				rr = r_seal + 0.0145
+				al = -0.005 + pull_fwd * 0.20
 			elif li == 1:
-				rr = r_seal + 0.0080
+				rr = r_seal + 0.0075
 				al = -0.008 + pull_fwd * 0.65
 			elif li == 2:
 				rr = r_seal + 0.0005
@@ -1122,8 +1136,8 @@ func _blow_place_boca_fonte(src: PackedVector3Array, bones: PackedInt32Array, we
 				al = bag_depth
 			# Mantem topo abaixo do nariz.
 			var dy := sa * rr
-			if dy > 0.032:
-				dy = 0.032 + (dy - 0.032) * 0.35
+			if dy > 0.029:
+				dy = 0.029 + (dy - 0.029) * 0.25
 			world_p = mouth_c + axis * al + face_side * (ca * rr) + face_up * dy
 		var target_rest := inv * world_p
 		if bv > 0.001 and vi < bs_delta.size():
