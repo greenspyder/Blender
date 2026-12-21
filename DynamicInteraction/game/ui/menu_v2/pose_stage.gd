@@ -1303,15 +1303,28 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 					# arco lateral do LipRing; com a fenda/bolsa na fonte
 					# o anel sai e o selo e a propria boca.
 					_lip_ring.visible = false
-	var ring_basis := Basis(side * ring_r * 1.02, ring_up * ring_r * 0.78 * lerpf(1.00, 1.04, shallow) * lerpf(0.96, 1.06, clampf(mouth_phys, 0.0, 1.0)),
-		ring_axis * ring_r * lerpf(0.88, 1.05, shallow))
-	var ring_c: Vector3 = origin.lerp(fr["lip_c"], lerpf(0.86, 0.90, shallow) + 0.03 * suction) + cam_radial0 * 0.002 # 0.0.5bq selo colado plano labial # 0.0.5bh selo na frente da haste no perfil # 0.0.5bd selo frente da haste # 0.0.5bc centro do selo p/ camera, sem flutuar # olhos25: centro na boca, arco nao flutua na bochecha # olhos24: arco encostado, nao na frente da bochecha # olhos21: arco sobre a haste sem argola
+	# 0.0.5ij rim estrutural: massa labial e arco ao redor do eixo
+	# da haste no plano de contato, nao elipsoides sobrepostos.
+	var rim_env := OS.get_environment("RIM_TORUS")
+	var rim_on := rim_env == "" or float(rim_env) > 0.5
+	var rim_s_env := OS.get_environment("RIM_S")
+	var rim_s := float(rim_s_env) if rim_s_env != "" else 1.0
+	var rim_basis := Basis(side * ring_r * rim_s, upv * ring_r * 0.92 * rim_s, axis * ring_r * 0.72 * rim_s)
 	var lip_pull := _phys_value("lip_pull", 0.0)
-	var ring_proj := -0.004 - 0.026 * maxf(lip_pull, 0.0) + 0.006 * maxf(-lip_pull, 0.0) # malha88 selo na frente do contato, acompanhando a retirada # olhos20: sem laco na rasa # olhos19: labio na frente do selo, sem flutuar
-	_lip_ring.global_transform = Transform3D(ring_basis, ring_c + axis * ring_proj + upv * lerpf(0.008, 0.002, shallow)) # 0.0.5bd # olhos24: centro sobe, sem arco no queixo # loop9: centro sobe na funda, arco superior cobre a massa marrom, arco superior cobre a massa marrom
+	var rim_cam_env := OS.get_environment("RIM_CAM")
+	var rim_cam := float(rim_cam_env) if rim_cam_env != "" else 0.22
+	var rim_out_env := OS.get_environment("RIM_OUT")
+	var rim_out := float(rim_out_env) if rim_out_env != "" else 0.010
+	var rim_c: Vector3 = origin - axis * (rim_out + 0.003 * maxf(lip_pull, 0.0)) + cam_radial0 * ring_r * rim_cam
+	_lip_ring.visible = rim_on
+	_lip_ring.global_transform = Transform3D(rim_basis, rim_c)
+	var ring_c: Vector3 = rim_c
+	var ring_proj := -0.004 - 0.003 * maxf(lip_pull, 0.0)
 	# 0.0.5: pads/cavidade seguem o contato fisico (abertura,
 	# succao na retirada, bochecha) ao redor da haste real.
 	if _lip_pads.size() == 2 and _oral_cavity != null:
+		for pad in _lip_pads:
+			pad.visible = not rim_on
 		# Centro no contato real da haste (origin), nao no centro
 		# dos labios dentro da bochecha (candA: oval rosa na bochecha).
 		# 0.0.5bl prova cabeca portada: labio superior ancorado no
