@@ -1,0 +1,5 @@
+# 0.0.5ht — blow_grossa insercao completa visual
+Base 4493a975 (hs). Lucas: insercao completa visual ainda nao. Sonda INSERT (Godot real): peca 270,6 mm, ponta 162,9 mm alem dos labios na funda, mas 107,7 mm de haste fora — nao some por comprimento oral, nao por profundidade/oclusao/angulo: profundidade 202 mm (varA) passa do limite anatomico (alem_do_limite) e ainda sobram 56,7 mm fora. Reducao oral autorizada x0,77/0,87 (varB) nao estava aplicada no codigo: fora cai p/ 53,1 mm. Variantes C-G lidas; F entra: piece_root_scale so na blow_grossa x0,60/0,80/0,80, haste 197,9 mm, fora na funda 35,0 mm, pelve dele encosta no rosto e a haste quase some no zoom funda.
+Ganho: leitura de insercao total na funda (base/pelve junto ao rosto, selo na boca), retirada ainda legivel.
+Residual honesto: ainda 35 mm fora (nao zero), diametro menor na retirada, bico nariz/labio no perfil, boca escura pequena na funda, placa/bochecha seguem.
+Medidas: funda150,9 no_limite lat0 dobra10,4 retirada45,9 ride92,6/9,1 t25 114,9/7,0 amazon68,2/99,4 t25 67,6/62,3. Testes PASS FAILURES0 (6), sem SCRIPT ERROR. Sem S25, 0.1/0.0.5 abertos.

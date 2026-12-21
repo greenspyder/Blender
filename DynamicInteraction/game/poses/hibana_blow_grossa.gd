@@ -314,3 +314,12 @@ func bone_names() -> Array:
 
 func describe() -> String:
 	return "blow_grossa: oral especifico p/ haste de 80-122 mm (boca alvo 96 mm rosto intacto, cabeca erguida, bochecha/mandibula abrindo caminho, lingua sob a haste, selo/deslizamento/succao em loop continuo 1,10 Hz sem a parada herdada; peca no tamanho normal duro)"
+
+## Reducao oral so nesta pose p/ penetracao total visual (Lucas
+## 2026-12-21: insercao completa visual ainda nao). Sonda: peca
+## 270,6 mm, ponta 162,9 mm alem dos labios e 107,7 mm fora na
+## funda — nao some por comprimento, nao por profundidade (202 mm
+## passa do limite e ainda sobram 57 mm). Escala root x0,60/0,80:
+## haste 197,9 mm, fora na funda 35,0 mm, pelve encosta no rosto.
+func piece_root_scale(_time_s: float) -> Vector3:
+	return Vector3(1.74264, 1.61679, 1.61711) * Vector3(0.60, 0.80, 0.80)
