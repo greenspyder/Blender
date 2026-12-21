@@ -540,6 +540,12 @@ var _blow_bw := {}
 var _piece_snap := {} ## verts originais da peca p/ compressao do selo (loop9)
 var _blow_compression_mm := 0.0
 var _contact_phys = null ## 0.0.5: sistema fisico de contato (contact_physics.gd)
+var _mouth_signed_dist_m := 1.0 ## 0.0.5fr sensor: + antes do plano da boca, - inserido
+var _mouth_lateral_m := 0.0 ## 0.0.5fr desalinhamento da ponta vs eixo da boca
+var _mouth_prev_dist_m := 1.0
+var _mouth_closing_mps := 0.0 ## fechamento suavizado (positivo aproxima)
+var _seal_gap_p10_mm := 999.0 ## vao medido; 999 = sem metrica valida
+var _mouth_sensor: Dictionary = {} ## diagnostico do sensor (mm/ttc/prox)
 var _phys_prev_depth := 0.0
 var _phys_body_prev := Vector3.ZERO
 var _phys_body_speed := 0.0
@@ -4494,7 +4500,10 @@ func _update_canal(delta: float) -> void:
 		if lips_s.size() >= 8:
 			entry_c = _vmean(lips_s) + caxis * 0.012
 		var up_c := caxis.cross(Vector3.UP).cross(caxis).normalized()
-		var depth_c := clampf((tip_w - entry_c).dot(caxis), 0.0,
+		var raw_c := (tip_w - entry_c).dot(caxis)
+		_mouth_signed_dist_m = -raw_c
+		_mouth_lateral_m = ((tip_w - entry_c) - caxis * raw_c).length()
+		var depth_c := clampf(raw_c, 0.0,
 			float(InternalAnatomy.CANALS[canal]["length"]))
 		var tip_curved := tip_w - up_c * _garganta_drop(depth_c)
 		var path_c := entry_c + caxis * depth_c - up_c * _garganta_drop(depth_c)
@@ -4504,6 +4513,9 @@ func _update_canal(delta: float) -> void:
 		var rel: Vector3 = tip_w - (skin_tw["entry"] as Vector3)
 		var ax: Vector3 = skin_tw["axis"]
 		var along := rel.dot(ax)
+		if canal == "garganta":
+			_mouth_signed_dist_m = -along
+			_mouth_lateral_m = (rel - ax * along).length()
 		ins = {"depth": clampf(along, 0.0,
 				float(InternalAnatomy.CANALS[canal]["length"])),
 			"lateral": (rel - ax * along).length(),
@@ -4567,10 +4579,23 @@ func _update_contact_physics(delta: float) -> void:
 	var authored_open := 0.0
 	if _pose != null and _pose.has_method("opening_amount"):
 		authored_open = clampf(float(_pose.opening_amount(_time)), 0.0, 1.0)
+	if delta > 0.0 and canal == "garganta":
+		var closing_raw := -(_mouth_signed_dist_m - _mouth_prev_dist_m) \
+			/ maxf(delta, 1e-4)
+		_mouth_closing_mps = lerpf(_mouth_closing_mps,
+			clampf(closing_raw, -0.6, 0.6), 0.25)
+	_mouth_prev_dist_m = _mouth_signed_dist_m
 	var inp := {
 		"pose_id": _pose_id, "canal": canal, "depth_m": depth,
 		"shaft_r_m": InternalAnatomy.PIECE_SHAFT_RADIUS,
-		"lateral_m": float(_canal_state.get("lateral", 0.0)),
+		# Lateral da ponta funda e dobra da garganta, nao
+		# desalinhamento: gating usa a lateral so antes do contato.
+		"lateral_m": _mouth_lateral_m if canal == "garganta" \
+			and depth <= 0.0 else float(_canal_state.get("lateral", 0.0)),
+		"signed_dist_m": _mouth_signed_dist_m,
+		"approach_speed_mps": _mouth_closing_mps,
+		"mouth_was_open": _contact_phys.value("mouth_open") > 0.25,
+		"gap_p10_mm": _seal_gap_p10_mm,
 		"speed_mps": clampf(signed_speed, -0.6, 0.6),
 		"lubrication": float(_canal_state.get("lubrication", 0.15)),
 		"friction": float(_canal_state.get("friction", 0.0)),
@@ -4582,8 +4607,16 @@ func _update_contact_physics(delta: float) -> void:
 		"support": 0.9 if _pose_id in ["ride", "titjob", "amazon", "ass"] else 1.0, # 0.0.5f apoio cadeira/chao medido por pose
 		"fluid_amount": float(_pose.fluid_amount(_pose.frame_for_time(_time))) if _pose != null and _pose.has_method("fluid_amount") and _pose.has_method("frame_for_time") else 0.0,
 	}
-	_contact_phys.step(maxf(delta, 1.0 / 240.0),
-		ContactPhysics.targets_from_contact(inp))
+	var targets := ContactPhysics.targets_from_contact(inp)
+	_mouth_sensor = {
+		"aperture_mm": float(targets.get("_mouth_aperture_mm", 0.0)),
+		"prox": float(targets.get("_mouth_prox", 0.0)),
+		"ttc_s": float(targets.get("_mouth_ttc_s", 99.0)),
+		"signed_dist_mm": float(targets.get("_mouth_signed_dist_mm", 0.0)),
+		"closing_mps": _mouth_closing_mps,
+		"gap_p10_mm": _seal_gap_p10_mm,
+	}
+	_contact_phys.step(maxf(delta, 1.0 / 240.0), targets)
 	# Palpebra por reacao fisica: semicerrada pelo estimulo, teto
 	# no canal (olho grande/visivel nunca apaga). Franja nao cobre:
 	# forma da franja e malha, reacao e fisica.
@@ -4682,6 +4715,10 @@ func _phys_value(name: String, fallback: float) -> float:
 
 func contact_physics_state() -> Dictionary:
 	return _contact_phys.state() if _contact_phys != null else {}
+
+
+func mouth_sensor_state() -> Dictionary:
+	return _mouth_sensor
 
 
 func canal_state() -> Dictionary:

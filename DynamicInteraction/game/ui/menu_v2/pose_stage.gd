@@ -1429,6 +1429,7 @@ func _blow_log_gap(rads: Array, fr: Dictionary, n_pin: int, n_cheek: int) -> voi
 		phase = _pose._loop_phase(frame)
 		frac = _pose.lip_fraction(frame)
 	var p10g: float = float(gaps[int(float(gaps.size() - 1) * 0.10)])
+	_seal_gap_p10_mm = p10g * 1000.0 ## 0.0.5fr vao p/ realimentar alvo (gated)
 	var pior: float = float(gaps[0])
 	var anel: float = float(band[int(float(band.size() - 1) * 0.10)])
 	var p50: float = float(shaft[shaft.size() / 2])

@@ -70,12 +70,24 @@ func _init() -> void:
 		_target[name] = 0.0
 
 
+## Abertura anatomica maxima da boca em mm: alvo em mm (diametro
+## no plano da boca menos compressao do selo) normalizado por ela.
+const MOUTH_APERTURE_MAX_MM := 105.0
+const MOUTH_SEAL_COMPRESSION_MM := 3.0
+const MOUTH_GAP_TARGET_MM := 1.5 ## vao labio-superficie desejado
+
+
 ## Alvos derivados do contato medido. inp (todos opcionais):
 ## pose_id, canal ("garganta"/"vaginal"/""), depth_m, shaft_r_m,
 ## lateral_m, speed_mps (assinada: + aprofunda, - retira),
 ## lubrication 0..1, friction, buttock_l/r 0..1 (controle),
 ## breast_l/r 0..1 (controle), body_speed_mps, support 0..1,
 ## hand_pressure 0..1, fluid_amount 0..1.
+## Sensor de aproximacao (0.0.5fr): signed_dist_m (positivo antes
+## do plano da boca, negativo inserido), approach_speed_mps
+## (fechamento positivo), mouth_was_open (histerese),
+## gap_p10_mm (vao medido; fora de -10..20 mm e metrica invalida
+## e nao realimenta).
 static func targets_from_contact(inp: Dictionary) -> Dictionary:
 	var pose_id := String(inp.get("pose_id", ""))
 	var canal := String(inp.get("canal", ""))
@@ -97,15 +109,51 @@ static func targets_from_contact(inp: Dictionary) -> Dictionary:
 	# pela fase autorada; retirada suga (fecha um pouco e projeta),
 	# avanco recolhe. Limite anatomico = clamp do canal.
 	# HyperDeep (referencia tecnica): boca ANTECIPATORIA — abre e
-	# prepara selo/bochecha/lingua/saliva pelo AVANCO medido, antes
-	# do contato fundo; retirada suga. Adaptado pro 3D: quem decide
-	# e velocidade+diametro do contato, nao fase autorada.
-	var anticip := clampf(speed, 0.0, 0.30) / 0.30 if canal == "garganta" else 0.0
+	# prepara selo/bochecha/lingua/saliva pela APROXIMACAO medida,
+	# antes do contato; retirada suga. Adaptado pro 3D: quem decide
+	# e distancia+tempo-ate-contato+alinhamento, nao fase autorada.
+	# 0.0.5fr sensor: distancia com sinal + tempo-ate-contato +
+	# gating por alinhamento + histerese. Parado a 2 cm abre pouco;
+	# lento abre tarde/perto; rapido abre antes; fora do eixo abre
+	# parcial e alem de 45 mm nao abre (bloqueia, nao sela no vazio).
+	var signed_dist := float(inp.get("signed_dist_m", -depth))
+	var closing := float(inp.get("approach_speed_mps",
+		maxf(speed, 0.0) if depth > 0.0 else 0.0))
+	var was_open := bool(inp.get("mouth_was_open", false))
+	var dist_mm := signed_dist * 1000.0
+	var ttc := dist_mm / 1000.0 / closing if closing > 0.01 and dist_mm > 0.0 else 99.0
+	var prox_range := 70.0 if was_open else 45.0 ## histerese abrir/fechar
+	var closeness := clampf(1.0 - dist_mm / prox_range, 0.0, 1.0) \
+		if dist_mm > 0.0 else 1.0
+	var time_factor := clampf(1.0 - ttc / 0.45, 0.0, 1.0) \
+		if dist_mm > 0.0 else 1.0
+	var align_gate := clampf(1.0 - lateral / 0.045, 0.0, 1.0)
+	var anticip := 0.0
+	if canal == "garganta":
+		# Sensor so antes do plano; inserido, antecipacao e o
+		# avanco medido (senao parado fundo antecipa igual rapido).
+		anticip = maxf(closeness * 0.35, time_factor) * align_gate \
+			if dist_mm > 0.0 else clampf(speed, 0.0, 0.30) / 0.30 \
+			* align_gate
+	# Alvo em mm: diametro no plano da boca menos compressao do
+	# selo, clamp anatomico; normalizado p/ o canal/morph.
+	var aperture_mm := clampf(shaft_r * 2000.0 \
+		- MOUTH_SEAL_COMPRESSION_MM, 0.0, MOUTH_APERTURE_MAX_MM)
 	var mouth := 0.0
 	if canal == "garganta":
-		mouth = clampf(0.35 + (shaft_r - 0.032) / 0.030, 0.0, 1.0) \
-			* clampf(0.25 + engaged + anticip * 0.45, 0.0, 1.0)
+		mouth = aperture_mm / MOUTH_APERTURE_MAX_MM \
+			* clampf(0.25 + engaged + anticip * 0.45, 0.0, 1.0) \
+			if depth > 0.0 else aperture_mm / MOUTH_APERTURE_MAX_MM \
+			* anticip * 0.85
 		mouth += clampf(-speed, 0.0, 0.30) * 0.35 ## succao na retirada
+		# Vao realimentado: folga demais fecha um pouco (compressao),
+		# labio pressionado abre um pouco; teto pequeno, so engajado
+		# e so com metrica sa (a atual loga -32 mm: origem fora do
+		# eixo infla o raio por setor, nao alimenta alvo nenhum).
+		var gap_mm := float(inp.get("gap_p10_mm", 999.0))
+		if engaged > 0.1 and gap_mm >= -10.0 and gap_mm <= 20.0:
+			mouth += clampf((MOUTH_GAP_TARGET_MM - gap_mm) \
+				/ MOUTH_APERTURE_MAX_MM, -0.06, 0.06)
 	var cheek := 0.0
 	if canal == "garganta":
 		cheek = clampf(engaged * 0.8 + anticip * 0.25 + clampf(-speed, 0.0, 0.3), -1.0, 1.0)
@@ -132,6 +180,10 @@ static func targets_from_contact(inp: Dictionary) -> Dictionary:
 	var br_l := clampf(maxf(breast_press, float(inp.get("breast_l", 0.0))), 0.0, 1.0)
 	var br_r := clampf(maxf(breast_press, float(inp.get("breast_r", 0.0))), 0.0, 1.0)
 	return {
+		"_mouth_aperture_mm": aperture_mm,
+		"_mouth_prox": anticip,
+		"_mouth_ttc_s": ttc,
+		"_mouth_signed_dist_mm": dist_mm,
 		"mouth_open": clampf(mouth, 0.0, 1.0),
 		"cheek": cheek,
 		"lip_pull": clampf(lip_pull, -1.0, 1.0),

@@ -39,6 +39,66 @@ func _initialize() -> void:
 		"lingua/saliva preparam pelo avanco")
 	check(float(shallow["mouth_open"]) < float(blow["mouth_open"]),
 		"boca responde ao contato, nao a fase autorada")
+	# 0.0.5fr sensor de aproximacao: distancia com sinal +
+	# tempo-ate-contato + alinhamento + histerese + alvo em mm.
+	var still_near := CP.targets_from_contact({
+		"canal": "garganta", "depth_m": 0.0, "shaft_r_m": 0.048,
+		"signed_dist_m": 0.020, "approach_speed_mps": 0.0,
+		"lateral_m": 0.0})
+	var fast_far := CP.targets_from_contact({
+		"canal": "garganta", "depth_m": 0.0, "shaft_r_m": 0.048,
+		"signed_dist_m": 0.060, "approach_speed_mps": 0.30,
+		"lateral_m": 0.0})
+	var slow_near := CP.targets_from_contact({
+		"canal": "garganta", "depth_m": 0.0, "shaft_r_m": 0.048,
+		"signed_dist_m": 0.020, "approach_speed_mps": 0.02,
+		"lateral_m": 0.0})
+	var off_axis := CP.targets_from_contact({
+		"canal": "garganta", "depth_m": 0.0, "shaft_r_m": 0.048,
+		"signed_dist_m": 0.010, "approach_speed_mps": 0.30,
+		"lateral_m": 0.040})
+	var blocked := CP.targets_from_contact({
+		"canal": "garganta", "depth_m": 0.0, "shaft_r_m": 0.048,
+		"signed_dist_m": 0.010, "approach_speed_mps": 0.30,
+		"lateral_m": 0.050})
+	check(float(still_near["mouth_open"]) > 0.05
+		and float(still_near["mouth_open"]) < 0.25,
+		"parado a 2 cm abre so um pouco (sensor)")
+	check(float(fast_far["mouth_open"]) > float(slow_near["mouth_open"]),
+		"rapido longe abre antes, lento abre tarde (tempo-ate-contato)")
+	check(float(off_axis["mouth_open"]) < float(fast_far["mouth_open"]) * 0.5
+		and float(blocked["mouth_open"]) == 0.0,
+		"fora do eixo abre parcial, alem do limite bloqueia")
+	var hyst_open := CP.targets_from_contact({
+		"canal": "garganta", "depth_m": 0.0, "shaft_r_m": 0.048,
+		"signed_dist_m": 0.055, "approach_speed_mps": 0.0,
+		"lateral_m": 0.0, "mouth_was_open": true})
+	var hyst_closed := CP.targets_from_contact({
+		"canal": "garganta", "depth_m": 0.0, "shaft_r_m": 0.048,
+		"signed_dist_m": 0.055, "approach_speed_mps": 0.0,
+		"lateral_m": 0.0, "mouth_was_open": false})
+	check(float(hyst_open["mouth_open"]) > float(hyst_closed["mouth_open"]),
+		"histerese: aberta mantem, fechada nao dispara longe")
+	check(absf(float(blow["_mouth_aperture_mm"]) - 87.0) < 0.1,
+		"alvo em mm = diametro menos compressao do selo")
+	var gap_loose := CP.targets_from_contact({
+		"canal": "garganta", "depth_m": 0.142, "shaft_r_m": 0.048,
+		"lateral_m": 0.0, "gap_p10_mm": 8.0})
+	var gap_pressed := CP.targets_from_contact({
+		"canal": "garganta", "depth_m": 0.142, "shaft_r_m": 0.048,
+		"lateral_m": 0.0, "gap_p10_mm": -4.0})
+	var gap_invalid := CP.targets_from_contact({
+		"canal": "garganta", "depth_m": 0.142, "shaft_r_m": 0.048,
+		"lateral_m": 0.0, "gap_p10_mm": -32.0})
+	var gap_none := CP.targets_from_contact({
+		"canal": "garganta", "depth_m": 0.142, "shaft_r_m": 0.048,
+		"lateral_m": 0.0})
+	check(float(gap_loose["mouth_open"]) < float(gap_none["mouth_open"])
+		and float(gap_pressed["mouth_open"]) > float(gap_none["mouth_open"]),
+		"vao realimenta: folga fecha, pressao abre")
+	check(absf(float(gap_invalid["mouth_open"])
+		- float(gap_none["mouth_open"])) < 0.0001,
+		"vao invalido nao alimenta o alvo")
 	var ride := CP.targets_from_contact({
 		"pose_id": "ride", "canal": "vaginal", "depth_m": 0.115,
 		"shaft_r_m": 0.045, "lateral_m": 0.009,
