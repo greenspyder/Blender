@@ -356,9 +356,9 @@ g["meshes"][HEAD]["primitives"] = [
 ed = np.load(EYE_NPZ)
 EYE_X = E("EYE_X", 0.0475)
 EYE_Y = E("EYE_Y", 1.658)
-EYE_SX = E("EYE_SX", 1.44)
-EYE_SY = E("EYE_SY", 1.22)
-BROW_DY = E("BROW_DY", 0.011)
+EYE_SX = E("EYE_SX", 1.28)
+EYE_SY = E("EYE_SY", 0.94)
+BROW_DY = E("BROW_DY", 0.009)
 BROW_SY = E("BROW_SY", 0.14)
 BROW_SX = E("BROW_SX", 0.68)
 
@@ -375,7 +375,7 @@ def eye_cols(p_raw):
     c = c * (1.0 - 0.28 * band[:, None]) + np.array([0.80, 0.60, 0.58]) * 0.28 * band[:, None]
     t0 = E("IRIS_T0", 0.0030)
     rx = E("IRIS_RX", 0.0092)
-    ry = E("IRIS_RY", 0.0098)
+    ry = E("IRIS_RY", 0.0084)
     dd = np.column_stack([s / rx, (t - t0) / ry])
     r = np.linalg.norm(dd, axis=1)
     v = np.clip((t - (t0 - ry)) / (2.0 * ry), 0.0, 1.0)
@@ -390,8 +390,8 @@ def eye_cols(p_raw):
     h2_a = 1.0 - ss(0.75, 1.15, np.linalg.norm(np.column_stack([s - 0.32 * 0.0085, t - (t0 - 0.42 * 0.0095)]), axis=1) / (0.11 * 0.0085))
     c = c * (1.0 - h1_a[:, None]) + np.array([1.0, 1.0, 1.0]) * h1_a[:, None]
     c = c * (1.0 - h2_a[:, None]) + np.array([0.98, 0.94, 0.92]) * h2_a[:, None]
-    top_sh = 1.0 - ss(0.0005, 0.0038, up - t)
-    c *= (1.0 - 0.20 * top_sh[:, None])
+    top_sh = 1.0 - ss(0.0005 - E("LID_COVER", 0.005), 0.0038 - E("LID_COVER", 0.005), up - t)
+    c *= (1.0 - E("LID_SHADE", 0.42) * top_sh[:, None])
     return np.column_stack([np.clip(c, 0.0, 1.0), np.ones(len(p_raw))])
 
 
@@ -439,7 +439,7 @@ for nm, z_off, mat_rgb in [
     x = sd * (EYE_X + (pr[:, 0] - sd * 0.029) * sx_m)
     y = EYE_Y + (pr[:, 1] + 0.012) * sy_m
     if nm == "lash":
-        y = EYE_Y + (y - EYE_Y) * E("LASH_SY", 0.90) + E("LASH_DY", 0.0015)
+        y = EYE_Y + (y - EYE_Y) * E("LASH_SY", 0.90) + E("LASH_DY", -0.0012)
         x = sd * EYE_X + (x - sd * EYE_X) * E("LASH_SX", 0.96)
     if nm == "brow":
         cy_b = EYE_Y + BROW_DY
@@ -452,7 +452,7 @@ for nm, z_off, mat_rgb in [
     if nm == "eye":
         dx_e = (x - sd * EYE_X) / 0.019
         dy_e = (y - EYE_Y) / 0.012
-        z += 0.0018 * np.clip(1.0 - dx_e * dx_e - dy_e * dy_e, 0.0, 1.0)
+        z += E("EYE_BULGE", 0.0005) * np.clip(1.0 - dx_e * dx_e - dy_e * dy_e, 0.0, 1.0)
     verts = np.column_stack([x, y, z])
     if nm == "eye":
         cc = eye_cols(pr)
@@ -500,12 +500,12 @@ mpr = mg["meshes"][0]["primitives"][0]
 mv = macc(mpr["attributes"]["POSITION"]).astype(np.float64)
 midx = macc(mpr["indices"]).ravel().astype(np.int32)
 
-mv[:, 0] *= E("MINT_SX", 1.01)
-mv[:, 1] = E("MINT_Y", 1.820) + mv[:, 1] * E("MINT_SY", 0.614)
+mv[:, 0] *= E("MINT_SX", 1.03)
+mv[:, 1] = E("MINT_Y", 1.812) + mv[:, 1] * E("MINT_SY", 0.614)
 mv[:, 2] = E("MINT_Z", 0.044) + mv[:, 2] * E("MINT_SZ", 0.68)
 
 _mt = np.clip((1.62 - mv[:, 1]) / 0.36, 0.0, 1.0)
-mv[:, 0] *= 1.0 - E("MINT_TAPER", 0.24) * _mt * _mt
+mv[:, 0] *= 1.0 - E("MINT_TAPER", 0.18) * _mt * _mt
 mv[:, 2] -= E("MINT_BACK_FLAT", 0.28) * _mt * np.clip(-mv[:, 2], 0.0, None)
 _fr = np.clip((mv[:, 2] - 0.08) / 0.05, 0.0, 1.0) * np.clip((mv[:, 1] - 1.66) / 0.05, 0.0, 1.0)
 mv[:, 2] += E("MINT_BANG_Z", 0.019) * _fr
@@ -531,8 +531,8 @@ for a, b in zip(midx[1::3], midx[2::3]):
 roots = np.array([find(i) for i in range(len(mv))])
 lock_lum = np.ones(len(mv), dtype=np.float64)
 
-_stag = E("MINT_STAGGER", 0.045)
-_fringe_trim = E("MINT_FRINGE_TRIM", 0.012)
+_stag = E("MINT_STAGGER", 0.07)
+_fringe_trim = E("MINT_FRINGE_TRIM", 0.02)
 for r in np.unique(roots):
     m = roots == r
     if m.sum() < 40:
@@ -551,7 +551,7 @@ for r in np.unique(roots):
 ph = 0.5 + 0.5 * np.cos(mv[:, 0] * E("MINT_STRIPE_K", 120.0) + mv[:, 2] * 30.0)
 tip = np.clip((1.60 - mv[:, 1]) / 0.42, 0.0, 1.0)
 ring = np.exp(-((mv[:, 1] - E("MINT_RING_Y", 1.745)) / 0.022) ** 2) * np.clip((mv[:, 2] - 0.02) / 0.08, 0.0, 1.0)
-_sa = E("MINT_STRIPE_AMP", 0.10)
+_sa = E("MINT_STRIPE_AMP", 0.16)
 lum = ((1.0 - _sa * 0.5) + _sa * ph) * (1.0 + 0.14 * tip) * lock_lum + E("MINT_RING_AMP", 0.30) * ring
 mvc = np.stack([lum * 0.96, lum * 0.93, lum * 1.06, np.ones(len(mv))], axis=1)
 
