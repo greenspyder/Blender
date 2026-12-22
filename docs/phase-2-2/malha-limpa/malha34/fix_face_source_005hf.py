@@ -775,6 +775,38 @@ if _cc2:
     new_nrm = list(_nn)
     print("COL_CHIN", _cc2)
 
+# Proporcao estrutural terco inferior (2026-12-22 prop2-terco):
+# sonda na fonte (88967bd7) -- coluna lateral xmax 104mm em
+# y1,600 / 99mm em y1,590 (z59-62) colapsa p/ 41mm em y1,570:
+# silhueta retangulo ate a boca + diagonal brusca; queixo frente
+# z119,6 em y1,560 com penhasco p/ z64,8 em y1,555 (prateleira);
+# terco inferior boca-queixo ~36mm vs nariz-boca 38mm. Remap de
+# proporcao (perfil linear em y, sem dose gaussiana/cor): coluna
+# lateral afunila por faixa de y, terco inferior comprime subindo
+# queixo/mandibula (centro da boca e borda do buraco intactos),
+# prateleira do queixo arredonda (frente recua, underside avanca).
+# Boca/blush conformam depois via skin_z_at. HF_PROP2=0 identico.
+_p2 = E("PROP2", 1.4) # prop2-terco default; 0 = anterior
+if _p2:
+    _pp = pos_arr.astype(np.float64)
+    _ax = np.abs(_pp[:, 0])
+    _ty = np.interp(_pp[:, 1],
+                    [1.550, 1.560, 1.570, 1.580, 1.590, 1.605, 1.620, 1.640],
+                    [0.00, 0.00, 0.02, 0.08, 0.12, 0.10, 0.02, 0.00])
+    _pp[:, 0] *= (1.0 - _p2 * _ty * ss(0.045, 0.075, _ax)
+                  * ss(0.025, 0.050, _pp[:, 2]))
+    _lift = _p2 * 0.006 * np.clip((1.574 - _pp[:, 1]) / 0.024, 0.0, 1.0) \
+        * ss(0.030, 0.070, _pp[:, 2]) * ss(1.528, 1.548, _pp[:, 1])
+    _pp[:, 1] += _lift
+    _shelf = np.clip((1.572 - _pp[:, 1]) / 0.014, 0.0, 1.0) \
+        * ss(1.542, 1.554, _pp[:, 1])
+    _pp[:, 2] -= _p2 * 0.004 * _shelf * ss(0.090, 0.115, _pp[:, 2])
+    _under = ss(1.542, 1.550, _pp[:, 1]) * (1.0 - ss(1.558, 1.566, _pp[:, 1])) \
+        * ss(0.045, 0.065, _pp[:, 2]) * (1.0 - ss(0.085, 0.105, _pp[:, 2]))
+    _pp[:, 2] += _p2 * 0.008 * _under
+    pos_arr = _pp.astype(np.float32)
+    print("PROP2", _p2, "lift_max_mm", float(_lift.max() * 1000))
+
 assert len(pos_arr) < 65535, len(pos_arr)
 p0["attributes"]["POSITION"] = add_acc(pos_arr, "VEC3", 5126)
 p0["attributes"]["NORMAL"] = add_acc(np.asarray(new_nrm, dtype=np.float32), "VEC3", 5126)

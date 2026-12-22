@@ -69,10 +69,12 @@ Três regras que mordem:
 
 ## Prova de rebake
 
-Md5 vigente do GLB da árvore (2026-12-22 coluna-queixo, seção
+Md5 vigente do GLB da árvore (2026-12-22 prop2-terco, seção
 abaixo):
-`88967bd7550bb01bf1f188c583652ed5`, 23.127.580 bytes.
-Anterior: `247446f944ab0ca471763a800cf4a97d`, 23.127.584 bytes
+`2cc67d530fe782772ba6570058873994`, 23.127.580 bytes.
+Anterior: `88967bd7550bb01bf1f188c583652ed5`, 23.127.580 bytes
+(coluna-queixo); antes dele:
+`247446f944ab0ca471763a800cf4a97d`, 23.127.584 bytes
 (parede-selo); antes dele:
 `ecf4bfcff5ba88814a25219e8c245971`, 23.127.576 bytes
 (oval-espinho); antes dele:
@@ -457,6 +459,31 @@ Rejeitadas: dose 0,7/1,0/1,4 (ganho menor, linha central quase
 igual no zoom). Residual honesto: bojo do perfil e parede rosada
 ainda presentes (menos), placa rosa menor, fenda fina sob o
 queixo na funda — melhorou, não fechou.
+
+**Proporção estrutural terço inferior (2026-12-22, folha
+prop2-terco):** sonda na fonte (`88967bd7`): coluna lateral
+xmax 104 mm em y1,600 / 99 mm em y1,590 colapsa pra 41 mm em
+y1,570 (silhueta retângulo até a boca + diagonal brusca);
+queixo frente z119,6 em y1,560 com penhasco pra z64,8 em
+y1,555 (prateleira); terço inferior ~36 mm vs nariz-boca
+38 mm. Vigente na fonte: bloco pós-COL_CHIN `HF_PROP2=1,4`
+(remap de proporção, perfil linear em y, sem dose
+gaussiana/cor: coluna lateral afunila por faixa — xmax
+104→88,6 em y1,600, 99→84,9 em y1,590 —, terço inferior
+comprime subindo queixo/mandíbula até 8,4 mm com centro da
+boca intacto, prateleira arredonda com frente recuando e
+underside avançando; boca/blush conformam depois). Gate
+A=0,22: rebake default == variante aprovada (`2cc67d53…`) e
+`HF_PROP2=0` reproduz `88967bd7…` byte-idêntico (`cmp`
+limpo). Folha: mandíbula afunila, queixo mais curto/redondo,
+perfil sem prateleira tão marcada, olho/blush/sorriso/fala/
+nariz sem regressão; blow funda 150,9 mm `no_limite`/
+retirada 45,9 mm, lateral 0,0, dobra 90/2,5°, testes
+mínimos + mixer FAILURES 0/PASS, 0 SCRIPT ERROR. Rejeitadas:
+dose 0,7/1,0 (ganho menor, retângulo ainda lê). Residual
+honesto: parede frontal rosada e bojo do perfil ainda
+presentes, placa rosa menor no repouso, underside do queixo
+ainda lê linha reta no perfil — melhorou, não fechou.
 
 **Resolvido e default (2026-12-22, folha cavidade-lobo):** o
 buraco preto era o elipsoide runtime `OralCavity` furando a
