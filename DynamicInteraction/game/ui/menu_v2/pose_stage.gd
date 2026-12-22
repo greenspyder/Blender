@@ -1454,18 +1454,16 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# o selo, retirada (45,9 mm) mantem boca.fonte e pads.
 	var deep_contain := _pose_id == "blow_grossa" and float(_canal_state.get("depth", 0.0)) > 0.090
 	if _model != null:
-		for node in _model.find_children("*", "MeshInstance3D", true, false):
-			var bmi := node as MeshInstance3D
-			if bmi.mesh == null or not (bmi.mesh is ArrayMesh):
-				continue
-			for b in bmi.mesh.get_blend_shape_count():
-				if String(bmi.mesh.get_blend_shape_name(b)) == "boca_abre":
-					bmi.visible = not deep_contain
-					bmi.set_blend_shape_value(b, clampf(mouth_phys, 0.0, 1.0))
-					# 0.0.5fg sonda: fio rosa vertical na bochecha era o
-					# arco lateral do LipRing; com a fenda/bolsa na fonte
-					# o anel sai e o selo e a propria boca.
-					_lip_ring.visible = false
+		# Mixer de expressao (facelab r3) com indice cacheado no bind:
+		# mesma escrita de antes (mouth_phys) via arbitragem
+		# max(expressao, contato) -- contato manda, expressao nunca
+		# abaixa a boca da fisica. Some a varredura find_children/quadro.
+		_expr.set_source_visible(not deep_contain)
+		_expr.apply(_expr_sinais, clampf(mouth_phys, 0.0, 1.0))
+		# 0.0.5fg sonda: fio rosa vertical na bochecha era o
+		# arco lateral do LipRing; com a fenda/bolsa na fonte
+		# o anel sai e o selo e a propria boca.
+		_lip_ring.visible = false
 	# 0.0.5ij rim estrutural: massa labial e arco ao redor do eixo
 	# da haste no plano de contato, nao elipsoides sobrepostos.
 	var rim_env := OS.get_environment("RIM_TORUS")

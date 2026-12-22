@@ -64,6 +64,7 @@ const CanalWallScript := preload("res://ui/menu_v2/canal_wall.gd")
 const Controles02 := preload("res://ui/menu_v2/controles_02.gd")
 const ErectionModel := preload("res://ui/menu_v2/erection_model.gd")
 const ContactPhysics := preload("res://ui/menu_v2/contact_physics.gd") ## 0.0.5 fisica de contato do motor
+const ExpressionMixerScript := preload("res://ui/menu_v2/hibana_expression_mixer.gd") ## mixer de expressao facelab r3 (Claude), arbitragem max com contato
 const PROFILE_PATH := "res://rig/hibana.tres"
 const MALE_PROFILE_PATH := "res://rig/male.tres"
 const PENIS_PATH := "res://assets/penis_hibana.glb"
@@ -616,6 +617,12 @@ var _aim_caxis_t0 := Vector3.ZERO
 var _dyn_pivot := Vector3.ZERO
 var _male_shift := Vector3.ZERO
 var _gag_cooldown := 0.0
+## Mixer de expressao (facelab r3): dirige o unico morph facial real
+## (boca_abre) e emite sinais lid/smile/brow/blink/gaze ainda sem
+## consumidor. Padrao neutra: na blow_grossa quem manda na boca e o
+## contato (max em _update_lip_ring), expressao nunca abaixa a fisica.
+var _expr = ExpressionMixerScript.new()
+var _expr_sinais: Dictionary = {}
 ## Camada fisica V4 (pose autorada = alvo, fisica por cima):
 ## mandibula como mola-amortecedor de contato, limite duro de
 ## abertura; garganta com teto de engasgo+retracao (GAG_DEPTH).
@@ -715,6 +722,12 @@ func _process(delta: float) -> void:
 		return
 	if _motion_on:
 		_time += delta * _motion_speed
+	# Expressao base do quadro (neutra por padrao). Na blow o selo
+	# reaplica com max(expressao, contato) em _update_lip_ring, entao
+	# isto nunca abaixa a boca que a fisica de contato abriu; fora da
+	# blow e o que faz fala/bocejo lerem no morph boca_abre.
+	_expr_sinais = _expr.step(delta)
+	_expr.apply(_expr_sinais)
 	# Drive todo frame (mesmo pausado, com o mesmo _time = congelado):
 	# os controles 0.2 compoem SOBRE a pose do frame e precisam da
 	# base fresca a cada frame, senao rolamento/giro acumulariam.
@@ -728,6 +741,17 @@ func _process(delta: float) -> void:
 	_update_gag(delta)
 	_update_camera()
 	_update_status()
+
+
+## Expressao facial (menu/fala/bocejo): preset do mixer sobre o
+## morph real boca_abre. Na blow_grossa o contato continua mandando
+## (max), expressao nunca reduz a abertura fisica.
+func set_expression(nome: String, intensidade: float = 1.0) -> void:
+	_expr.set_expression(nome, intensidade)
+
+
+func expression_signals() -> Dictionary:
+	return _expr_sinais
 
 
 func _setup(pose_id: String, script_path: String) -> void:
@@ -763,6 +787,7 @@ func _setup(pose_id: String, script_path: String) -> void:
 		_fail("Não consegui carregar a Hibana: %s" % "; ".join(errors))
 		return
 	_model = prepared["model"] as Node3D
+	_expr.bind(_model) ## cacheia boca_abre; fim da varredura find_children por quadro
 	_skeleton = prepared["skeleton"] as Skeleton3D
 	if _model == null or _skeleton == null:
 		_fail("Personagem sem modelo ou esqueleto.")
