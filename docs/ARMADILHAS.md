@@ -60,6 +60,17 @@ Se o código divergir daqui, o código manda e este documento se corrige.
 
 ## Rosto e boca (causas provadas 2026-12-21)
 
+- **NORMAL do rosto não aparece na folha:** rosto roda UNSHADED
+  + cor por vértice; sonda com NORMAL negado (prims .0–.5 de
+  `Plane.011`) deu diff ≈ 0 no render (2026-12-22). Placa/mancha
+  visível é geometria + `COLOR_0` + placas de blush/olho, não
+  normal — não gaste rodada só de normal esperando a folha mudar.
+- **Rebake por defaults ≠ GLB da árvore (2026-12-22):** rebakes
+  limpos idênticos entre si (`4236c74e…`) divergem do vigente
+  (`23693367…`, +40 bytes). Env de dose não registrada ou base
+  de scratch mudada; pare a frente de malha nesse gate, não
+  force dose (detalhe em `BAKE_MALHA.md`).
+
 - **Triângulo preto/cunha no rosto eram buracos da pele**
   (`skin.face.003/004`), não sombra nem morph. Sonda: esconder o
   elemento; defeito que fica/cresce sem remendo é malha.

@@ -38,16 +38,13 @@ python3 docs/phase-2-2/malha-limpa/malha34/bake_rosto_glb.py <A> <OUT.glb>
 ```
 
 **Lacuna honesta (2026-12-22):** o bake NÃO é reproduzível só do
-repo. `SRC`, `PATCH` e `WT` estão hardcoded no topo do script para
-caminhos absolutos de scratch da máquina onde nasceu
-(`~/workspace/scratch/malha34-2026-12-17/hibana.base.glb`,
-`.../base_92ee802e/patch_posed.json`,
-`~/workspace/scratch/olhos16-2026-12-17/wt` — este último já não
-existe). Antes de qualquer rodada de malha: versionar a base
-(`hibana.base.glb` + `patch_posed.json`) ou parametrizar os três
-caminhos por env/argv, e provar o rebake por md5. Até lá, quem roda
-o bake depende do scratch local — não declare o caminho ausente sem
-conferir `git ls-tree -r HEAD <caminho>` (sparse-checkout engana).
+repo. `SRC`/`PATCH` são parametrizáveis por `BAKE_SRC`/`BAKE_PATCH`
+(default = scratch local histórico
+`~/workspace/scratch/malha34-2026-12-17/hibana.base.glb` +
+`base_92ee802e/patch_posed.json`; o `WT` morto foi removido), mas a
+base em si não está versionada. Quem roda o bake depende do scratch
+local — não declare o caminho ausente sem conferir
+`git ls-tree -r HEAD <caminho>` (sparse-checkout engana).
 
 ## Env vars: o padrão, não a lista
 
@@ -71,17 +68,30 @@ Três regras que mordem:
 
 ## Prova de rebake
 
-Defaults devem reproduzir o GLB por md5, mas o md5 vigente NÃO
-está registrado: o `6852a3e8` do `RELATORIO_005HF.md`
-(21.823.360 bytes) foi superado — o `RELATORIO_005IK.md` registra
-rebake por defaults md5 `58630eae` (estável em 2 bakes) e depois o
-0.0.5il mudou o default `MOUTH_OPEN_S` do fix (0,78 → 0,90) e o
-GLB (21.859.648 bytes na ponta `fda54382`) sem registrar md5 novo.
-Na próxima rodada de malha: rebake sem env, confira
-`FACE_FIX etapa final aplicada` na saída, compare md5/tamanho com
-o GLB da árvore e registre aqui o md5 vigente — divergiu, pare:
-ou a base mudou, ou env vazou, ou a etapa final não rodou.
-Atualize este md5 no mesmo commit que mudar default de propósito.
+Md5 vigente do GLB da árvore (2026-12-22, ponta `1451fd61`):
+`236933674d7ca5a3c6724c37e8f934cf`, 21.859.648 bytes (última
+mudança do GLB no 0.0.5il, `5849c47b`).
+
+**Gate de reprodução REPROVADO (2026-12-22, frente D):** dois
+rebakes limpos por defaults (`A=0.13`, env vazia, `FACE_FIX etapa
+final aplicada` conferido) saíram idênticos entre si
+(md5 `4236c74ec1addf5dc82cd371146a45e2`, 21.859.688 bytes) mas
+divergem do GLB da árvore (+40 bytes, geometria diferente já no
+accessor 126). Ou o GLB da árvore nasceu com env de dose não
+registrada, ou a base do scratch mudou depois. **Frente de malha
+parada nesse gate**: não force dose pra igualar md5, não edite o
+GLB na mão. Próximo passo é achar a env/base que reproduz
+`23693367…` ou aceitar um rebake novo como base com folha
+completa comparando contra o vigente.
+
+**Sonda NORMAL (2026-12-22):** GLB-sonda com NORMAL das prims
+.0–.5 de `Plane.011` negado renderizou diff ≈ 0 contra a base
+(8 px na funda, 1 px na retirada) — o rosto roda UNSHADED + cor
+por vértice (`_override_skin_hair_albedo`), então rebake de
+NORMAL sozinho não muda a folha. Normais em cone/nariz pra
+trás/winding do olho/`boca_abre` sem NORMAL são correção de
+arquivo e pré-requisito de sombreamento futuro; ataque visual é
+material/`COLOR_0` proxy + blush, depois do gate de reprodução.
 
 ## Depois de trocar o GLB
 

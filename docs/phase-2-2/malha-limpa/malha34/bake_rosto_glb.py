@@ -16,9 +16,11 @@ import json, struct, sys, math, os
 E=lambda k,d: float(os.environ.get(k,d))
 import numpy as np
 
-WT = "/home/hatch/workspace/scratch/olhos16-2026-12-17/wt"
-SRC = "/home/hatch/workspace/scratch/malha34-2026-12-17/hibana.base.glb"
-PATCH = "/home/hatch/workspace/scratch/malha34-2026-12-17/base_92ee802e/patch_posed.json"
+# Caminhos da base parametrizaveis por env (2026-12-22, gate do
+# porte facelab); default = scratch local historico. WT nao e
+# usado no script (so definido) e a worktree antiga nao existe.
+SRC = os.environ.get("BAKE_SRC", "/home/hatch/workspace/scratch/malha34-2026-12-17/hibana.base.glb")
+PATCH = os.environ.get("BAKE_PATCH", "/home/hatch/workspace/scratch/malha34-2026-12-17/base_92ee802e/patch_posed.json")
 A = float(sys.argv[1]); OUT = sys.argv[2]
 
 d = open(SRC, 'rb').read()
