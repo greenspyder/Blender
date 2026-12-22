@@ -502,28 +502,6 @@ func _segment_bottom_y(role:String)->float:
  var col:CollisionShape3D=body.get_child(0)
  return support_coordinate(col.shape,col.global_transform,Vector3.UP)
 
-## Momento da carga do tronco que uma perna carrega: forca vertical
-## (`share` x peso do tronco) no ponto do quadril daquela perna, mais
-## `share` x o momento do tronco em torno do ponto medio dos quadris.
-func _hip_load_moment(side:String,p:Vector3,share:float)->Vector3:
- var upper:=_upper_body_roles()
- var w:=0.
- for role in upper:
-  var b:RigidBody3D=bodies.get(role)
-  if b!=null:w+=b.mass
- var hip_p:=_joint_point("thigh_"+side)
- var hip_mid:=(_joint_point("thigh_l")+_joint_point("thigh_r"))*0.5
- return (hip_p-p).cross(Vector3(0.,-gravity*w*share,0.))+_gravity_moment(hip_mid,upper)*share
-
-## Pelve sobre o assento: a pelve esta apoiada e o ponto de apoio esta
-## bem acima do chao (o assento). Sem referencia ao `seat` aqui — o
-## `active_body` nao o conhece; o limiar 0,20 m separa chao (~0) de
-## assento (~0,5).
-func _pelvis_on_seat()->bool:
- var pel:Segment=bodies.get("pelvis")
- if pel==null or not pel.grounded:return false
- return pel.support_point.y>0.20
-
 func _apply_load_torque(parent_role:String,child_role:String,tau:Vector3)->void:
  var child:RigidBody3D=bodies.get(child_role)
  if child==null:return
@@ -537,41 +515,6 @@ func _apply_load_torque(parent_role:String,child_role:String,tau:Vector3)->void:
  child.apply_torque(tau)
  var parent:RigidBody3D=bodies.get(parent_role)
  if parent!=null:parent.apply_torque(-tau)
-
-## Tornozelo limitado ao que a sola transmite: o centro de pressao
-## `r = (-tau.z, 0, tau.x) / F` e clampado ao retangulo da sola menos
-## a margem, com a lateral escalada por 0,5, e o torque e reconstruido
-## a partir do COP clampado (`mannequin.gd:1101`).
-func _apply_ankle_load_torque(side:String,tau:Vector3,load_n:float)->void:
- if load_n<=1.:return
- var foot:RigidBody3D=bodies["foot_"+side]
- var shin:RigidBody3D=bodies["shin_"+side]
- var a:=_joint_point("foot_"+side)
- var r:=Vector3(-tau.z,0.,tau.x)/load_n
- var b:=foot.global_transform.basis
- var bx:=Vector3(b.x.x,0.,b.x.z)
- var bz:=Vector3(b.z.x,0.,b.z.z)
- if bx.length_squared()<0.0001 or bz.length_squared()<0.0001:return
- bx=bx.normalized()
- bz=bz.normalized()
- var c:=foot.global_position
- var d:=Vector3(a.x+r.x-c.x,0.,a.z+r.z-c.z)
- var hx:float=maxf(profile.sole_half_width*leg-GRAVITY_COMP_COP_MARGIN,0.)*GRAVITY_COMP_COP_LATERAL
- var hz:float=maxf(profile.sole_half_length*leg-GRAVITY_COMP_COP_MARGIN,0.)
- var px:=clampf(d.dot(bx),-hx,hx)
- var pz:=clampf(d.dot(bz),-hz,hz)
- var p:=Vector3(c.x,0.,c.z)+bx*px+bz*pz
- var r2:=Vector3(p.x-a.x,0.,p.z-a.z)
- var tau2:=Vector3(r2.z*load_n,tau.y,-r2.x*load_n)
- var budget:float=settings.max_torque[groups["foot_"+side]]*clampf(float(gain.get("foot_"+side,1.)),0.,1.)
- var capped:=false
- if budget>0. and tau2.length()>budget:
-  tau2=tau2.normalized()*budget
-  capped=true
- gravity_comp_torque["foot_"+side]=tau2
- gravity_comp_capped["foot_"+side]=capped
- foot.apply_torque(tau2)
- shin.apply_torque(-tau2)
 
 func _gravity_compensation()->void:
  gravity_comp_torque.clear()

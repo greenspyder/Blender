@@ -1476,12 +1476,6 @@ func _apply_chest_fix() -> void:
 	print("[PoseStage] chest fix aplicado (%s): %d verts, %d sem delta" % [_pose_id, applied, missed])
 
 
-## Poses ajoelhadas/supinas: o corpo apoia no chão (joelhos, canelas,
-## costas), não só nos pés. As demais ficam em pé.
-func _pose_is_floor_pose() -> bool:
-	return _pose_id in ["ride", "blow", "blow_grossa", "cum"]
-
-
 ## Carrega o parceiro masculino na pose, se a pose o declara
 ## (`male_base_pose()`). Segundo `character_manager.prepare` num segundo
 ## mount (ModelMale, na identidade, como $Model), mesmo perfil do
@@ -2890,20 +2884,6 @@ func _piece_screen_axis() -> Vector2:
 	return shaft.normalized()
 
 
-## O clique agarra a peça se cair no retângulo da haste na tela (base ->
-## ponta, com margem de 40 px para ser agarrável — a peça é fina).
-func _piece_grab_at(screen_pos: Vector2) -> bool:
-	if _camera == null or _piece_axis == Vector3.ZERO:
-		return false
-	var base_w := _piece_root_w + _pair_follow + _pair_axial_yield + _aim_corr.basis * _piece_track_offset + _piece_axis * _piece_depth
-	var tip_w := _dyn_pivot + _dyn_rot * (_piece_tip_w + _pair_follow + _pair_axial_yield + _aim_corr.basis * _piece_track_offset + _piece_axis_base * _piece_depth - _dyn_pivot) if _dyn_pivot != Vector3.ZERO else _piece_tip_w + _pair_follow + _pair_axial_yield + _aim_corr.basis * _piece_track_offset + _piece_axis * _piece_depth
-	if _camera.is_position_behind(base_w) or _camera.is_position_behind(tip_w):
-		return false
-	var a := _camera.unproject_position(base_w)
-	var b := _camera.unproject_position(tip_w)
-	return Rect2(a, Vector2.ZERO).expand(b).grow(40.0).has_point(screen_pos)
-
-
 ## Pose local base de um osso (rotação + posição). Identidade quando o
 ## osso não está na postura base (ex.: pose `base`, sem base_pose()).
 func _base_of(bone_name: String) -> Dictionary:
@@ -3236,26 +3216,6 @@ func _patch_mesh_vc(verts: PackedVector3Array, idx: PackedInt32Array, cols: Pack
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return mi
 
-## Monte em gota: grade parametrica v=-1..1 (vertical), u=-1..1.
-## Largura afila nas pontas (topo mais estreito que a base, ref b1);
-## relevo em z com pico deslocado para fora do centro.
-func _patch_mound(sx: float, half_w: float, half_h: float, bulge: float, col: Color) -> MeshInstance3D:
-	var verts := PackedVector3Array(); var idx := PackedInt32Array()
-	var nv := 25; var nu := 13
-	for j in nv:
-		var v := -1.0 + 2.0 * float(j) / float(nv - 1)
-		var prof := pow(maxf(0.0, 1.0 - v * v), 0.62) * (1.0 - 0.30 * maxf(0.0, v))
-		for i in nu:
-			var u := -1.0 + 2.0 * float(i) / float(nu - 1)
-			var x: float = sx * half_w * prof * (0.5 + 0.5 * u)
-			var z := -bulge * prof * (1.0 - u * u) * (0.75 + 0.25 * sx * u)
-			verts.append(Vector3(x, v * half_h, z))
-	for j in nv - 1:
-		for i in nu - 1:
-			var a0 := j * nu + i
-			idx.append_array([a0, a0 + 1, a0 + nu, a0 + 1, a0 + nu + 1, a0 + nu])
-	return _patch_mesh(verts, idx, col)
-
 ## Fita ao longo de uma curva 2D (pontos xy), largura constante, z fixo.
 func _patch_curve(points: Array, width: float, z: float, col: Color) -> MeshInstance3D:
 	var verts := PackedVector3Array(); var idx := PackedInt32Array()
@@ -3453,28 +3413,6 @@ func _outline_curve3d(points: Array, width: float, col: Color) -> MeshInstance3D
 		if nrm.length() < 0.2:
 			nrm = tang.cross(Vector3(0, 1, 0))
 		nrm = nrm.normalized()
-		verts.append(pt - nrm * width * 0.5)
-		verts.append(pt + nrm * width * 0.5)
-	for k in points.size() - 1:
-		var a0 := k * 2
-		idx.append_array([a0, a0 + 1, a0 + 2, a0 + 1, a0 + 3, a0 + 2])
-	return _patch_mesh(verts, idx, col)
-
-
-## Fita 3D com largura por ponto: cilio grosso no meio/externo e
-## fino nos cantos, em vez do carimbo de largura constante.
-func _outline_curve3d_tapered(points: Array, widths: Array, col: Color) -> MeshInstance3D:
-	var verts := PackedVector3Array(); var idx := PackedInt32Array()
-	for k in points.size():
-		var pt: Vector3 = points[k]
-		var q: Vector3 = points[mini(k + 1, points.size() - 1)]
-		var r: Vector3 = points[maxi(k - 1, 0)]
-		var tang := (q - r).normalized()
-		var nrm := tang.cross(Vector3(0, 0, 1))
-		if nrm.length() < 0.2:
-			nrm = tang.cross(Vector3(0, 1, 0))
-		nrm = nrm.normalized()
-		var width := float(widths[k])
 		verts.append(pt - nrm * width * 0.5)
 		verts.append(pt + nrm * width * 0.5)
 	for k in points.size() - 1:

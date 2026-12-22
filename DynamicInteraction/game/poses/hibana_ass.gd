@@ -112,16 +112,6 @@ func _chan2(phase: float, amp: float, peak: float) -> float:
 func _chan_dev(phase: float, amp: float, peak: float) -> float:
 	return _chan(phase, amp, peak) - _chan(BASE_PHASE, amp, peak)
 
-## 2o harmonico (dois picos por ciclo): o dobro da frequencia.
-func _chan2_dev(phase: float, amp: float, peak: float) -> float:
-	return amp * cos(2.0 * TAU * (phase - peak)) - amp * cos(2.0 * TAU * (BASE_PHASE - peak))
-## 3o harmonico (o pulso da ass nao e senoidal: um pulso agudo +
-## repouso por ciclo; o 3o harmonico tira o residuo da coluna Z
-## de 40 mm para ~12 mm).
-func _chan3_dev(phase: float, amp: float, peak: float) -> float:
-	return amp * cos(3.0 * TAU * (phase - peak)) - amp * cos(3.0 * TAU * (BASE_PHASE - peak))
-
-
 ## Amostra do movimento no tempo t (segundos): {nome do osso: {"rot": Vector3
 ## (radianos), "pos": Vector3 (metros)}}. Offsets em torno da pose base,
 ## no espaco do esqueleto. O integrador aplica com

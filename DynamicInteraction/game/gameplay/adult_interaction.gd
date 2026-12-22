@@ -882,9 +882,6 @@ func _posed()->bool:
 func _rest()->Vector3:
 	return REST_POSED if _posed() else REST_OFFSET
 
-func _rest_tilt()->float:
-	return TILT_POSED if _posed() else REST_TILT
-
 ## Inclinação corrente da peça. Presa na posição oral ela resolve a altura fixa
 ## do tip a partir do comprimento vigente, então a ereção não mexe no quadro.
 func _tip_basis()->Basis:
