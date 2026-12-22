@@ -79,8 +79,8 @@ Se o código divergir daqui, o código manda e este documento se corrige.
 - **Queixo/mandíbula nunca avançam** pra fingir abertura; quem puxa
   os lábios na retirada é a peça, por contato. Rosto intacto
   primeiro: nunca deformar o rosto só pra inserir a peça, e além
-  do limite anatômico não entra (29,8 mm fora é decisão pendente
-  de Lucas — não encolher além do ×0,87/×0,77 autorizado).
+  do limite anatômico não entra (29,8 mm fora aceito por Lucas em
+  2026-12-22 — não encolher além do ×0,87/×0,77 autorizado).
 - **Raio-X ancorado nela, não na peça;** peça gelatinosa curvando
   inserida, reta/dura fora, visível dentro no raio-X.
 

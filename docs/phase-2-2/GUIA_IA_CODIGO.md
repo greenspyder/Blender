@@ -27,8 +27,8 @@ jogável. Foco vigente: terminar a `blow_grossa`; outras poses só regressão.
 ## Regras que não podem regredir
 
 - Medidas blow: funda 150,9 mm `no_limite`, lateral 0,0, dobra 25,0°,
-  retirada 45,9 mm, 29,8 mm fora (decisão de Lucas pendente; não
-  encolher além do autorizado ×0,87/×0,77 nem passar do limite).
+  retirada 45,9 mm, 29,8 mm fora (aceito por Lucas em 2026-12-22;
+  não encolher além do autorizado ×0,87/×0,77 nem passar do limite).
 - Rosto intacto primeiro; queixo nunca avança; olho visível/grande.
 - Silhueta/proporção/topologia = vértices da fonte; detalhe = bake;
   procedural de uma pose = remendo de teto baixo. Residual repetido,

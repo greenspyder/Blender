@@ -33,7 +33,7 @@ no mesmo tipo de commit ou declare a divergência.
 | Lateral | 0,0 mm | Desvio lateral da peça no eixo; peça recentraliza, não atravessa |
 | Dobra | 25,0° | Curvatura da peça gelatinosa inserida (reta e dura fora, curva com a garganta dentro, visível no raio-X ancorado nela) |
 | Retirada | 45,9 mm | Fase de retirada: boca acompanha/suga, bochecha afunda, lábios puxados pela peça por física; queixo/mandíbula nunca avançam |
-| Fora na funda | 29,8 mm | **Decisão de Lucas pendente** (ver abaixo) |
+| Fora na funda | 29,8 mm | **Aceito por Lucas** (2026-12-22: um pouco fora na inserção máxima não tem problema) |
 
 Lacuna honesta de glossário: relatórios antigos medem
 "profundidade 125,93 mm" na funda com definição diferente da
@@ -44,14 +44,13 @@ eras diferentes nem declare regressão/ganho só por eles. Quem
 fechar o glossário registra aqui: definição, comando/teste que
 mede e relatório que provou o valor.
 
-## Decisões pendentes (dono: Lucas)
+## Decisões (dono: Lucas)
 
-- **29,8 mm fora na funda.** Na escala autorizada da peça oral
-  (×0,87/×0,77), sobram 29,8 mm fora. Zerar exige uma de três:
-  encolher mais que o autorizado, passar do limite anatômico ou
-  cobrir o rosto. Nenhuma rodada decide isso sozinha: não encolha
-  além do autorizado nem force a inserção enquanto Lucas não
-  decidir.
+- **29,8 mm fora na funda: aceito** (Lucas, 2026-12-22 ~06:23 BRT:
+  "Um pouco fora na insercao máxima nao tem problema"). Na escala
+  autorizada da peça oral (×0,87/×0,77), sobram 29,8 mm fora e
+  isso está bem: não encolher além do autorizado nem passar do
+  limite anatômico pra zerar.
 - Prova no Galaxy S25: pendente; sem ela 0.1/0.0.5 seguem abertos.
 
 ## Residuais nomeados (não redescobrir, não generalizar entre poses)

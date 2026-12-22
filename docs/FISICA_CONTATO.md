@@ -98,7 +98,7 @@ Lista completa conferida contra `CHANNELS` na ponta `fda54382`
 
 ## Regras que não regridem
 
-- Medidas e decisão dos 29,8 mm fora: ver `ESTADO.md`. Não
+- Medidas e os 29,8 mm fora aceitos por Lucas: ver `ESTADO.md`. Não
   encolher a peça além do autorizado nem passar do limite
   anatômico pra "resolver" no canal.
 - Nada de colisão peça × corpo inteiro (performance dura):
