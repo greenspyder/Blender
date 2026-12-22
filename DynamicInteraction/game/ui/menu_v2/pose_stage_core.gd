@@ -4979,22 +4979,37 @@ func _override_skin_hair_albedo() -> void:
 			var scale := Vector3.ZERO
 			var textured := false
 			if nm.begins_with("rosto.") or nm.begins_with("skin.face.") or nm == "skin.lips":
-				# 0.0.5au: geometria do rosto (olho do sandbox/socket/
-				# franja/blush) e unlit + cor por vertice; sem isto o
-				# socket sombreava preto (asa/oval) no perfil/frontal.
+				# Cena neutra sombreada (2026-12-22): pele/labio
+				# SOMBREADOS com normais proxy elipsoide + COLOR_0
+				# quente assados na fonte (HF_FACE_SHADE no fix);
+				# unshaded lia parede rosada plana e queixo cinza.
+				# Sombrear com as normais antigas (cone ny=0,74)
+				# nao mudava a folha (sonda) e albedo 0,82 lia
+				# cinza / 1,12 estourava: vigente 0,98x tom, wrap,
+				# especular leve. Olho/blush/bolsa (rosto.*) seguem
+				# unlit + cor por vertice (socket sombreava preto).
 				var dup_rosto := mat.duplicate() as StandardMaterial3D
-				dup_rosto.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-				# 0.0.5ez: skin.face. tambem usa COLOR_0 (cranio pintado
-				# de cabelo na fonte; branco onde e pele, sem COLOR_0 = branco)
 				dup_rosto.vertex_color_use_as_albedo = true
 				if nm.begins_with("skin.face.") or nm == "skin.lips":
-					# 0.0.5av: tom do rosto mais fundo (unshaded au lia
-					# palido/chato; sombreado estourou branco no blow,
-					# variante A rejeitada). Textura antiga fora (oval).
-					dup_rosto.albedo_color = Color(0.95, 0.77, 0.69)
+					dup_rosto.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL
+					dup_rosto.diffuse_mode = BaseMaterial3D.DIFFUSE_LAMBERT_WRAP
 					dup_rosto.albedo_texture = null # textura trazia oval preto do olho antigo
-				dup_rosto.cull_mode = BaseMaterial3D.CULL_BACK if nm.begins_with("rosto.boca.") else BaseMaterial3D.CULL_DISABLED
-				# 0.0.5hn bolsa single-sided: parede lateral nao vaza como fita rosa na insercao
+					dup_rosto.cull_mode = BaseMaterial3D.CULL_DISABLED
+					if nm == "skin.lips":
+						# Albedo branco: COLOR_0 do loop manda; o tom
+						# rosa por cima saturava placa vermelha.
+						dup_rosto.albedo_color = Color(1.0, 1.0, 1.0)
+						dup_rosto.roughness = 0.8
+						dup_rosto.metallic_specular = 0.08
+					else:
+						dup_rosto.albedo_color = Color(0.95, 0.77, 0.69) * 0.98
+						dup_rosto.roughness = 0.7
+						dup_rosto.metallic_specular = 0.15
+				else:
+					dup_rosto.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+					# 0.0.5hn bolsa single-sided: parede lateral nao vaza como fita rosa na insercao
+					if nm.begins_with("rosto.boca."):
+						dup_rosto.cull_mode = BaseMaterial3D.CULL_BACK
 				mi.set_surface_override_material(s, dup_rosto)
 				continue
 			if nm == "skin.001":

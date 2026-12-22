@@ -406,6 +406,101 @@ if E("MOUTH_HOLE", 1):
         pos_arr[_vi, 0] = _rx_h * math.cos(_ang)
         pos_arr[_vi, 1] = _cy_h + _ry_h * math.sin(_ang)
     print(f"Opened skin.face.003 mouth slit: removed {_removed} inner tris, smoothed {len(_m_rim)} rim verts")
+
+# Rosto sombreado (2026-12-22, cena neutra sombreada): parede
+# rosada frontal e teto do UNSHADED + COLOR_0 cinza (bochecha
+# 0,884 cinza, queixo 0,832, testa 0,69) e sombrear com as
+# normais da fonte nao muda a folha (sonda Godot: media frontal
+# ny=0,74, cone pra cima; folha_sonda_shade ~ base mais cinza).
+# UV do rosto sobreposto (area UV total 2,13 > 1) nao permite
+# mapa SDF/textura: volume vem de normal proxy elipsoide/esfera
+# por regiao com mascara suave (padrao facelab) + COLOR_0 quente
+# rico (sombra quente r>g>b, nunca cinza) + perfil: bochecha
+# baixa/mandibula recuam, queixo/nariz avancam leve, filtro
+# recua. Runtime sombreia skin.face.*/skin.lips (pose_stage_core);
+# olho/blush/bolsa seguem unshaded. HF_FACE_SHADE=0 reproduz o
+# GLB anterior byte-identico; sub-doses p/ variante.
+_fs = E("FACE_SHADE", 1) # default vigente cena neutra sombreada; 0 = GLB anterior
+if _fs:
+    _pp = pos_arr.astype(np.float64)
+    _ax = np.abs(_pp[:, 0])
+    def _fg(cx, sx, cy, sy):
+        return np.exp(-0.5 * ((_ax - cx) / sx) ** 2) * np.exp(-0.5 * ((_pp[:, 1] - cy) / sy) ** 2)
+    def _fc(sx, cy, sy):
+        return np.exp(-0.5 * (_pp[:, 0] / sx) ** 2) * np.exp(-0.5 * ((_pp[:, 1] - cy) / sy) ** 2)
+    _front = ss(0.045, 0.095, _pp[:, 2]) * np.clip((1.755 - _pp[:, 1]) / 0.030, 0.0, 1.0)
+    # --- geometria de perfil ---
+    _fgeo = E("FACE_GEO", 1.0)
+    if _fgeo:
+        _pp[:, 2] += _fs * _fgeo * _front * (
+            -0.0060 * E("FACE_CHEEK_REC", 1.0) * _fg(0.056, 0.024, 1.574, 0.020)
+            - 0.0040 * _fg(0.062, 0.020, 1.552, 0.016)
+            + 0.0045 * E("FACE_CHIN_Z", 1.6) * _fc(0.021, 1.556, 0.013)
+            + 0.0025 * E("FACE_NOSE_Z", 1.4) * _fc(0.012, 1.624, 0.013)
+            - 0.0030 * E("FACE_PHILTRUM", 0.5) * _fc(0.016, 1.600, 0.010)
+            + 0.0030 * _fg(0.044, 0.020, 1.614, 0.019))
+        pos_arr = _pp.astype(np.float32)
+        _pp = pos_arr.astype(np.float64)
+    # --- COLOR_0 quente rico (AO falso, dose moderada: a luz
+    # sombreada ja modela; dobrar sombra suja de cinza) ---
+    _fcol = E("FACE_COLOR", 1.45)
+    if _fcol:
+        _sh = (0.15 * ss(0.048, 0.092, _ax)
+               + 0.13 * _fg(0.056, 0.023, 1.576, 0.019)
+               + 0.12 * _fg(0.052, 0.024, 1.550, 0.014)
+               + 0.10 * np.clip((1.562 - _pp[:, 1]) / 0.030, 0.0, 1.0) * ss(0.018, 0.045, _ax)
+               + 0.09 * _fg(0.072, 0.018, 1.662, 0.030)
+               + 0.05 * _fg(0.031, 0.007, 1.598, 0.018)
+               + 0.05 * _fg(0.017, 0.006, 1.614, 0.020)
+               + 0.04 * _fc(0.020, 1.562, 0.007)
+               + 0.045 * _fg(0.043, 0.020, 1.638, 0.008)
+               - 0.06 * _fg(0.042, 0.022, 1.616, 0.020)
+               - 0.05 * _fc(0.014, 1.635, 0.035)
+               - 0.04 * _fc(0.035, 1.695, 0.030)
+               - 0.05 * _fc(0.020, 1.555, 0.014))
+        _sh = np.clip(_sh, -0.07, 0.34) * _fcol
+        _tgt = np.clip(1.0 - _sh[:, None] * np.array([0.85, 1.15, 1.22])[None, :], 0.0, 1.02)
+        _col_arr = np.asarray(new_col, dtype=np.float64)
+        _dark_scalp = (_col_arr.mean(axis=1) < 0.35) & (_pp[:, 1] > 1.70)
+        _m = (_front * _fs * np.where(_dark_scalp, 0.0, 1.0))[:, None]
+        new_col = list(_col_arr * (1.0 - _m) + _tgt * _m)
+    # --- normais proxy elipsoide + esferas locais ---
+    _fproxy = E("FACE_PROXY", 0.78)
+    if _fproxy:
+        _tri = tri_arr.astype(np.int64)
+        _fn = np.cross(_pp[_tri[:, 1]] - _pp[_tri[:, 0]], _pp[_tri[:, 2]] - _pp[_tri[:, 0]])
+        _gn = np.zeros_like(_pp)
+        for _k in range(3):
+            np.add.at(_gn, _tri[:, _k], _fn)
+        _gl = np.linalg.norm(_gn, axis=1, keepdims=True)
+        _gn = np.where(_gl > 1e-12, _gn / np.maximum(_gl, 1e-12), np.array([0.0, 0.0, 1.0]))
+        _fm = (_pp[:, 2] > 0.10) & (_pp[:, 1] > 1.50) & (_pp[:, 1] < 1.72)
+        if _gn[_fm, 2].mean() < 0:
+            _gn = -_gn
+        _cen = np.array([0.0, 1.632, 0.038])
+        _rad = np.array([0.082, 0.118, 0.108])
+        _pn = (_pp - _cen) / (_rad ** 2)
+        for _cx, _cy, _cz, _sx, _sy, _w in (
+                (0.042, 1.612, 0.105, 0.026, 0.024, 0.45),   # maca
+                (0.0, 1.622, 0.128, 0.013, 0.016, 0.55),     # nariz
+                (0.0, 1.555, 0.085, 0.024, 0.018, 0.40)):    # queixo
+            _g = (np.exp(-0.5 * ((_ax - _cx) / _sx) ** 2)
+                  * np.exp(-0.5 * ((_pp[:, 1] - _cy) / _sy) ** 2) * _front)
+            _sn = _pp - np.stack([np.sign(_pp[:, 0]) * _cx, np.full(len(_pp), _cy),
+                                  np.full(len(_pp), _cz)], axis=1)
+            _sl = np.linalg.norm(_sn, axis=1, keepdims=True)
+            _sn = _sn / np.maximum(_sl, 1e-9)
+            _pn = _pn / np.maximum(np.linalg.norm(_pn, axis=1, keepdims=True), 1e-9)
+            _pn = _pn * (1.0 - (_w * _g)[:, None]) + _sn * (_w * _g)[:, None]
+        _pn = _pn / np.maximum(np.linalg.norm(_pn, axis=1, keepdims=True), 1e-9)
+        _wm = _fproxy * ss(0.0, 0.060, _pp[:, 2]) * (1.0 - ss(0.088, 0.108, _ax)) \
+            * np.clip((1.770 - _pp[:, 1]) / 0.040, 0.0, 1.0) * _fs
+        _nn = _gn * (1.0 - _wm[:, None]) + _pn * _wm[:, None]
+        _nn = _nn / np.maximum(np.linalg.norm(_nn, axis=1, keepdims=True), 1e-9)
+        new_nrm = list(_nn)
+        print("FACE_SHADE", _fs, "proxy", _fproxy, "color", _fcol, "geo", _fgeo,
+              "frontN", _nn[_fm].mean(axis=0).round(3))
+
 assert len(pos_arr) < 65535, len(pos_arr)
 p0["attributes"]["POSITION"] = add_acc(pos_arr, "VEC3", 5126)
 p0["attributes"]["NORMAL"] = add_acc(np.asarray(new_nrm, dtype=np.float32), "VEC3", 5126)
@@ -754,9 +849,10 @@ for p in g["meshes"][HEAD]["primitives"]:
                     _dx = (vp[:, 0] - _cx) / _rx
                     _dy = (vp[:, 1] - _cy) / _ry
                     _r2 = np.clip(_dx * _dx + _dy * _dy, 0.0, 1.0)
-                    _fall = (1.0 - _r2) ** E("BLUSH_FALLOFF", 2.6)
+                    _fall = (1.0 - _r2) ** E("BLUSH_FALLOFF", 3.2)
                     _bc[:, :3] = 1.0
-                    _bc[:, 3] = E("BLUSH_ALPHA_MAX", 0.30) * _fall
+                    # cena neutra sombreada: alpha 0,22/falloff 3,2 (disco lia redondo)
+                    _bc[:, 3] = E("BLUSH_ALPHA_MAX", 0.22) * _fall
                     write_acc(p["attributes"]["COLOR_0"], _bc.astype("f4"))
                     print("Blush radial cx", _cx, "cy", _cy, "rx", _rx,
                           "ry", _ry, "alpha_max", _bc[:, 3].max(),
@@ -942,7 +1038,7 @@ if E("REBUILD_BOCA", 1):
                 _pale = [(1.00,1.00,1.00),(0.92,0.48,0.46),(0.86,0.34,0.33),(0.72,0.24,0.23)]
                 # HF_MOUTH_LIP_DEEP aprofunda a cor dos loops 1-3
                 # (anel palido da cena neutra; default vigente 0,45).
-                _deep = E("MOUTH_LIP_DEEP", 0.8)
+                _deep = E("MOUTH_LIP_DEEP", 0.55) # labio sombreado c/ albedo branco: 0,8 saturava placa
                 if _deep and li in (1, 2, 3):
                     _dk = [(0.88,0.34,0.34),(0.78,0.20,0.20),(0.62,0.13,0.14)][li - 1]
                     _pale[li] = tuple(_pale[li][k] * (1.0 - _deep) + _dk[k] * _deep for k in range(3))
@@ -1095,9 +1191,12 @@ if E("REBUILD_BOCA", 1):
                 if _ts != 1.0:
                     _tc = np.array([0.0, 1.5905, 0.090])
                     _vp = _tc + (_vp - _tc) * _ts
+                _tsy = E("TONGUE_SY", 0.55) # lingua achatada, sem bolha na fala
+                if _tsy != 1.0:
+                    _vp[:, 1] = 1.5905 + (_vp[:, 1] - 1.5905) * _tsy
                 _vp[:, 1] += E("TONGUE_DY", -0.012)
                 _vp[:, 2] += E("TONGUE_DZ", 0.012)
-                _tt = [float(v) for v in os.environ.get("TONGUE_TINT", "0.62,0.30,0.30").split(",")]
+                _tt = [float(v) for v in os.environ.get("TONGUE_TINT", "0.50,0.22,0.24").split(",")]
                 g["materials"][_pr["material"]]["pbrMetallicRoughness"]["baseColorFactor"] = _tt + [1.0]
             write_acc(_pr["attributes"]["POSITION"], _vp.astype("f4"))
 

@@ -69,10 +69,11 @@ Três regras que mordem:
 
 ## Prova de rebake
 
-Md5 vigente do GLB da árvore (2026-12-22 cena neutra 4: fala
-pequena com língua legível, mandíbula desce/lábio superior fica,
-bochecha recuada): `c1195fdbb6c1434f4f75991d3dc5dec0`,
-23.127.536 bytes. Defaults novos no fix: `HF_MOUTH_UP_OPEN=0,55`,
+Md5 vigente do GLB da árvore (2026-12-22 cena neutra sombreada:
+normais proxy + COLOR_0 quente + perfil, seção abaixo):
+`fede09ec33df17e33988c34b91bb3005`, 23.127.588 bytes.
+Anterior: `c1195fdbb6c1434f4f75991d3dc5dec0`, 23.127.536 bytes
+(cena neutra 4). Defaults novos no fix: `HF_MOUTH_UP_OPEN=0,55`,
 `HF_MOUTH_DN_OPEN=0,70`, `HF_SKIN_MOUTH_UP=0`,
 `HF_MOUTH_LOOP0_TINT=1`, língua legada `HF_TONGUE_S=1,6`
 `HF_TONGUE_DY=-0,012` `HF_TONGUE_DZ=0,012` tinta 0,62/0,30/0,30,
@@ -216,6 +217,41 @@ recuados, `CHEEK_GEO=0,9`, cor 1,25 — parede frontal e focinho
 do perfil só suavizam, seguem residuais (topologia/material
 sombreado/cor rica é a próxima rota, não dose). Blow sem
 regressão na folha (funda 150,9/retirada 45,9 mm, lateral 0,0).
+
+**Cena neutra sombreada rosto/bochecha/perfil (2026-12-22, folha
+rosto-sombreado):** parede rosada frontal era teto do material:
+`skin.face.*`/`skin.lips`/`rosto.*` forçados UNSHADED no runtime
++ COLOR_0 cinza (bochecha 0,884, queixo 0,832). Sondas: sombrear
+com as normais da fonte não muda a folha (média frontal
+ny=0,74/nz=0,65, cone pra cima; sonda Godot ~base mais cinza);
+UV do rosto sobreposto (área UV total 2,13>1) não permite mapa
+SDF/textura. Vigente na fonte (`HF_FACE_SHADE=1` default no fix;
+`=0` + defaults antigos reproduz o anterior): normais proxy
+elipsoide (centro y1,632/z0,038, raios 82/118/108 mm) + esferas
+maçã/nariz/queixo com máscara suave, blend 0,78 sobre normal
+geométrica (frontal vira ny=-0,03/nz=0,80); COLOR_0 quente rico
+dose 1,45 (sombra quente r>g>b: lateral/oco sob maçã/mandíbula/
+têmpora/nasolabial/lado do nariz; luz maçã/ponte/testa/queixo —
+queixo cinza some); perfil geo dose 1,0 (bochecha baixa -6 mm,
+mandíbula -4, queixo +7,2, nariz +3,5, filtro -1,5, maçã +3).
+Runtime (`pose_stage_core._override_skin_hair_albedo`):
+`skin.face.*` sombreado per-pixel lambert-wrap, albedo
+0,95/0,77/0,69×0,98, roughness 0,7, especular 0,15;
+`skin.lips` sombreado albedo branco (COLOR_0 manda; tom rosa por
+cima saturava placa vermelha), roughness 0,8/especular 0,08;
+olho/blush/bolsa seguem unshaded. Blush alpha máx 0,22/falloff
+3,2 (disco lia redondo sobre pele modelada), lábio
+`MOUTH_LIP_DEEP=0,55`, língua achatada `TONGUE_SY=0,55` tinta
+0,50/0,22/0,24 (bolha da fala some). Rejeitadas: albedo 0,82
+(cinza), 1,12 (estoura testa/queixo), diffuse toon (mancha
+branca no queixo), geo forte 1,6+queixo 2,2 (queixo triângulo,
+focinho maior). Folha: bochecha modela, queixo/mandíbula leem,
+lábio rosa sem placa vermelha, sorriso/fala/olho semicerrado
+sem regressão; blow funda 150,9/retirada 45,9 mm lateral 0,0.
+Residual honesto: nariz frontal ainda fraco, boca de repouso
+ainda placa rosa fina, perfil com focinho + queixo longo
+diagonal, rosto largo embaixo — proporção/topologia é a
+próxima rota, não dose de cor.
 
 **Resolvido e default (2026-12-22, folha cavidade-lobo):** o
 buraco preto era o elipsoide runtime `OralCavity` furando a
