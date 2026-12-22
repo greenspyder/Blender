@@ -19,6 +19,7 @@ rodada ganha uma linha aqui na mesma rodada.
 | [`phase-2-2/APRENDIZADO_CASCA_VELHA.md`](phase-2-2/APRENDIZADO_CASCA_VELHA.md) | Provar a casca limpa antes de corretivo | Vigente |
 | [`../VALIDATION.md`](../VALIDATION.md) | Princípios de prova (baseline, medir o que aparece, verde ≠ S25) | Vigente |
 | [`RODAR_E_TESTAR.md`](RODAR_E_TESTAR.md) | Receita executável: binário, import, comando SceneTree, runner sem palco, seis mínimos | Vigente 2026-12-22 |
+| [`FOLHA.md`](FOLHA.md) | Receita da folha: montagem referência/base/atual, referências, checklist de leitura | Vigente 2026-12-22 |
 | [`phase-2-2/fisica-0.0.5/`](phase-2-2/fisica-0.0.5/) | Relatórios por rodada `RELATORIO_005*.md` + sintonia local | Cronologia; o mais recente manda no estado da frente |
 | [`phase-2-2/malha-limpa/malha34/`](phase-2-2/malha-limpa/malha34/) | Bake do rosto (`bake_rosto_glb.py`, etapa final `fix_face_source_005hf.py`) | Vigente; ver correção abaixo |
 | [`phase-2-2/reference_frames/`](phase-2-2/reference_frames/) | Referências blow e prints Blender da Hibana | Vigente; ver correção abaixo |
@@ -45,9 +46,7 @@ caminho ausente, confira `git ls-tree -r HEAD <caminho>`.
 
 1. ~~`AGENTS.md` porta + este índice~~ — feito 2026-12-21.
 2. ~~`docs/RODAR_E_TESTAR.md`~~ — feito 2026-12-22 (sobre `b15cc25c`).
-3. `docs/FOLHA.md` — receita reproduzível da folha: câmera/tempos,
-   montagem referência/base/atual, onde ficam as referências,
-   nomenclatura, checklist de leitura.
+3. ~~`docs/FOLHA.md`~~ — feito 2026-12-22, sobre `fda54382`.
 4. `docs/BAKE_MALHA.md` — bake que já está na árvore (ver correção
    acima): env vars, md5 esperado, morphs/primitivas, reimport.
 5. `docs/ESTADO.md` — ponta, foco, medidas com definição de cada
