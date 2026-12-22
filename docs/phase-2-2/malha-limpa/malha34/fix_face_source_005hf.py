@@ -212,7 +212,7 @@ if _es:
 # sugerida 0,65). Gaussianas: oco sob maca, linha da mandibula
 # (gate frontal baixo, z>30mm), nasolabial, canto da boca, vinco
 # do queixo; luz da maca negativa so compensa overlap.
-_ccol = E("CHEEK_COLOR", 1.25) # cena neutra 4: parede cinza-rosada suaviza
+_ccol = E("CHEEK_COLOR", 0.95) # rosto-maca: menos parede rosa; 1.25 = anterior
 if _ccol:
     def _g(cx, sx, cy, sy):
         return np.exp(-0.5 * ((np.abs(pos[:, 0]) - cx) / sx) ** 2) \
@@ -235,7 +235,7 @@ if _ccol:
 # rosada frontal e teto de cor proxy; volume le por silhueta/perfil:
 # maca avanca, oco sob a maca e transicao do queixo recuam, sem
 # mexer no centro da boca. HF_CHEEK_GEO=0 = default byte-identico.
-_cgeo = E("CHEEK_GEO", 0.9) # cena neutra 4: maca/oco/queixo leem mais
+_cgeo = E("CHEEK_GEO", 1.3) # rosto-maca: maca/oco mais; 0.9 = anterior
 if _cgeo:
     def _gg(cx, sx, cy, sy):
         return np.exp(-0.5 * ((np.abs(pos[:, 0]) - cx) / sx) ** 2) \
@@ -1114,11 +1114,11 @@ if _f3:
     def _g(c, w, v):
         return np.exp(-0.5 * ((v - c) / w) ** 2)
     _apple = _g(0.040, 0.019, _ax) * _g(1.620, 0.017, _pp[:, 1]) * _fr
-    _pp[:, 2] += _f3 * E("FACE3_APPLE_Z", 0.005) * _apple
+    _pp[:, 2] += _f3 * E("FACE3_APPLE_Z", 0.008) * _apple # rosto-maca; 0.005 = anterior
     _muz = _g(0.048, 0.016, _ax) * _g(1.598, 0.014, _pp[:, 1]) * _fr
-    _pp[:, 2] -= _f3 * E("FACE3_MUZZLE_Z", 0.0035) * _muz
+    _pp[:, 2] -= _f3 * E("FACE3_MUZZLE_Z", 0.0052) * _muz # rosto-maca; 0.0035 = anterior
     _col = _g(0.0, 0.011, _pp[:, 0]) * _g(1.602, 0.012, _pp[:, 1]) * _fr
-    _pp[:, 2] += _f3 * E("FACE3_COL_Z", 0.0020) * _col
+    _pp[:, 2] += _f3 * E("FACE3_COL_Z", 0.0009) * _col # rosto-maca focinho; 0.0020 = anterior
     _bridge = _g(0.0, 0.0055, _pp[:, 0]) * _g(1.650, 0.016, _pp[:, 1]) * _fr
     _tip = _g(0.0, 0.008, _pp[:, 0]) * _g(1.632, 0.007, _pp[:, 1]) * _fr
     _pp[:, 2] += _f3 * (E("FACE3_BRIDGE_Z", 0.0012) * _bridge
@@ -1130,7 +1130,7 @@ if _f3:
     _jaw = _g(0.062, 0.014, _ax) * _g(1.578, 0.016, _pp[:, 1]) \
         * ss(0.020, 0.060, _pp[:, 2])
     _pp[:, 0] -= _sg * _f3 * E("FACE3_JAW_X", 0.0030) * _jaw
-    _pp[:, 2] += _f3 * E("FACE3_JAW_Z", 0.0015) * _jaw
+    _pp[:, 2] += _f3 * E("FACE3_JAW_Z", 0.0026) * _jaw # rosto-maca; 0.0015 = anterior
     pos_arr = _pp.astype(np.float32)
     # normais geometricas misturadas p/ relevo ler na luz
     if "_tri" in globals():
@@ -1161,7 +1161,7 @@ if _p3:
     _chin = np.exp(-0.5 * (_pp[:, 0] / 0.030) ** 2) \
         * np.exp(-0.5 * ((_pp[:, 1] - 1.575) / 0.018) ** 2) \
         * ss(0.070, 0.110, _pp[:, 2])
-    _pp[:, 2] += _p3 * E("PROP3_CHIN_Z", 0.0025) * _chin
+    _pp[:, 2] += _p3 * E("PROP3_CHIN_Z", 0.0042) * _chin # rosto-maca queixo perfil; 0.0025 = anterior
     pos_arr = _pp.astype(np.float32)
     if "_tri" in globals():
         _gn = np.zeros_like(_pp)
@@ -1180,6 +1180,59 @@ if _p3:
         new_nrm = list(_nn)
     print("PROP3", _p3, "dy_boca_mm", float(_p3_dy(1.586) * 1000),
           "dy_queixo_mm", float(_p3_dy(1.560) * 1000))
+
+# Rosto-maca (2026-12-22 noite, residual pos-aa32da5: parede
+# olho-boca, focinho, placa rosa, pilares, queixo pequeno no
+# perfil). Bloco pos-PROP3 em coordenadas finais: domo da maca,
+# oco sob a maca, afunilar lateral p/ queixo redondo, queixo
+# avanca/desce leve, filtro recua (focinho), cor quente da maca
+# + sombra sob/lateral em COLOR_0, normal geometrica misturada.
+# Boca/blush conformam depois via skin_z_at. HF_FACE4=0 + envs
+# antigos reproduz aa32da5 byte-identico.
+_f4 = E("FACE4", 0.55) # default rosto-maca (1.0 queixo triangular, rejeitada); 0 = anterior
+if _f4:
+    _pp = pos_arr.astype(np.float64)
+    _ax = np.abs(_pp[:, 0]); _sg = np.sign(_pp[:, 0])
+    _fr = ss(0.055, 0.100, _pp[:, 2])
+    def _g4(cx, sx, cy, sy):
+        return np.exp(-0.5 * ((_ax - cx) / sx) ** 2) * np.exp(-0.5 * ((_pp[:, 1] - cy) / sy) ** 2)
+    def _c4(sx, cy, sy):
+        return np.exp(-0.5 * (_pp[:, 0] / sx) ** 2) * np.exp(-0.5 * ((_pp[:, 1] - cy) / sy) ** 2)
+    _apple4 = _g4(0.042, 0.020, 1.627, 0.018) * _fr
+    _hollow4 = _g4(0.048, 0.018, 1.602, 0.014) * _fr
+    _jaw4 = _g4(0.058, 0.016, 1.590, 0.020) * ss(0.020, 0.060, _pp[:, 2])
+    _chin4 = _c4(0.022, 1.580, 0.014) * _fr
+    _phil4 = _c4(0.016, 1.612, 0.011) * _fr
+    _pp[:, 2] += _f4 * (0.0040 * _apple4 - 0.0030 * _hollow4
+                        + 0.0030 * _chin4 - 0.0025 * _phil4)
+    _pp[:, 0] += _sg * _f4 * (0.0025 * _apple4 - 0.0035 * _jaw4)
+    _pp[:, 1] -= _f4 * 0.0015 * _chin4
+    pos_arr = _pp.astype(np.float32)
+    _col_arr = np.asarray(new_col, dtype=np.float64)
+    _warm = np.clip(_apple4, 0.0, 1.0) * _f4
+    _tgt = _col_arr * (1.0 - 0.10 * _warm[:, None]) \
+        + np.array([0.99, 0.76, 0.70])[None, :] * (0.10 * _warm[:, None])
+    _sh4 = np.clip(0.14 * _hollow4 + 0.10 * _jaw4, 0.0, 0.25) * _f4
+    _tgt = np.clip(_tgt * (1.0 - _sh4[:, None] * np.array([0.85, 1.12, 1.18])[None, :]), 0.0, 1.05)
+    _m4 = (_fr * np.where(_col_arr.mean(axis=1) < 0.35, 0.0, 1.0))[:, None]
+    new_col = list(_col_arr * (1.0 - _m4) + _tgt * _m4)
+    if "_tri" in globals():
+        _gn = np.zeros_like(_pp)
+        _fn = np.cross(_pp[_tri[:, 1]] - _pp[_tri[:, 0]],
+                       _pp[_tri[:, 2]] - _pp[_tri[:, 0]])
+        for _k in range(3):
+            np.add.at(_gn, _tri[:, _k], _fn)
+        _gl = np.linalg.norm(_gn, axis=1, keepdims=True)
+        _nn0 = np.asarray(new_nrm, dtype=np.float64)
+        _gn = np.where(_gl > 1e-12, _gn / np.maximum(_gl, 1e-12), _nn0)
+        _flip = np.sum(_gn * _nn0, axis=1) < 0.0
+        _gn[_flip] *= -1.0
+        _mask4 = np.clip(_apple4 + _hollow4 + _jaw4 + _chin4 + _phil4, 0.0, 1.0)
+        _nb4 = 0.5 * min(_f4, 1.0)
+        _nn = _nn0 * (1.0 - (_nb4 * _mask4)[:, None]) + _gn * (_nb4 * _mask4)[:, None]
+        _nn = _nn / np.maximum(np.linalg.norm(_nn, axis=1, keepdims=True), 1e-9)
+        new_nrm = list(_nn)
+    print("FACE4", _f4, "apple_max", float(_apple4.max()))
 
 assert len(pos_arr) < 65535, len(pos_arr)
 p0["attributes"]["POSITION"] = add_acc(pos_arr, "VEC3", 5126)
@@ -1488,10 +1541,10 @@ for p in g["meshes"][HEAD]["primitives"]:
             # do canto da boca, ref blow_novas) + alpha radial com
             # falloff suave centro->borda, sem risco.
             _sd = 1.0 if vp[:, 0].mean() >= 0 else -1.0
-            _cx = _sd * E("BLUSH_CX", 0.037)
-            _cy = E("BLUSH_CY", 1.618) + _p3_dy(1.618) # bochecha-massa: sobre a maca nova
-            _rx = E("BLUSH_RX", 0.034)
-            _ry = E("BLUSH_RY", 0.024)
+            _cx = _sd * E("BLUSH_CX", 0.042) # rosto-maca; 0.037 = anterior
+            _cy = E("BLUSH_CY", 1.624) + _p3_dy(1.618) # rosto-maca sobre a maca; 1.618 = anterior
+            _rx = E("BLUSH_RX", 0.025) # rosto-maca disco menor; 0.034 = anterior
+            _ry = E("BLUSH_RY", 0.017) # rosto-maca; 0.024 = anterior
             _u = (vp[:, 0] - vp[:, 0].min()) / max(vp[:, 0].max() - vp[:, 0].min(), 1e-9) * 2.0 - 1.0
             _v = (vp[:, 1] - vp[:, 1].min()) / max(vp[:, 1].max() - vp[:, 1].min(), 1e-9) * 2.0 - 1.0
             # Disco: comprime cantos do retangulo p/ elipse (sqrt map).
@@ -1534,10 +1587,10 @@ for p in g["meshes"][HEAD]["primitives"]:
                     _dx = (vp[:, 0] - _cx) / _rx
                     _dy = (vp[:, 1] - _cy) / _ry
                     _r2 = np.clip(_dx * _dx + _dy * _dy, 0.0, 1.0)
-                    _fall = (1.0 - _r2) ** E("BLUSH_FALLOFF", 3.2)
+                    _fall = (1.0 - _r2) ** E("BLUSH_FALLOFF", 2.3) # rosto-maca; 3.2 = anterior
                     _bc[:, :3] = 1.0
                     # cena neutra sombreada: alpha 0,22/falloff 3,2 (disco lia redondo)
-                    _bc[:, 3] = E("BLUSH_ALPHA_MAX", 0.16) * _fall # rosto-arco: massa olho-boca; 0.10 = anterior
+                    _bc[:, 3] = E("BLUSH_ALPHA_MAX", 0.20) * _fall # rosto-maca: maca concentrada; 0.16 = anterior
                     write_acc(p["attributes"]["COLOR_0"], _bc.astype("f4"))
                     print("Blush radial cx", _cx, "cy", _cy, "rx", _rx,
                           "ry", _ry, "alpha_max", _bc[:, 3].max(),
@@ -1640,7 +1693,7 @@ if E("REBUILD_BOCA", 1):
         _bag_mat_i = add_mat("rosto.boca.bolsa", [0.16 + 0.55 * _bm, 0.04 + 0.30 * _bm, 0.045 + 0.30 * _bm, 1.0])
         _cy = E("MOUTH_CY", 1.586) + _p3_dy(1.586)
         _seg = 40
-        _sx = E("MOUTH_SX_FIX", 0.64) # rosto-prop3: placa menor; 0.72 = rosto-arco
+        _sx = E("MOUTH_SX_FIX", 0.58) # rosto-maca: placa menor; 0.64 = rosto-prop3
         _rest_sy = E("MOUTH_REST_SY_FIX", 0.07)
         # Repouso graduado (2026-12-22, default vigente): fenda achatada
         # esticava p99 13,1x/57,4x no morph; meia-altura de repouso por
@@ -1653,7 +1706,7 @@ if E("REBUILD_BOCA", 1):
                     if E("MOUTH_REST_GRAD_V2", 1) else
                     [0.0102, 0.0072, 0.0042, 0.0060, 0.0140,
                      0.0160, 0.0150, 0.0130, 0.0110, 0.0080])
-        _grad_s = E("MOUTH_REST_GRAD_S", 0.80) # parede-selo: repouso mais baixo; 0.95 = anterior
+        _grad_s = E("MOUTH_REST_GRAD_S", 0.74) # rosto-maca; 0.80 = anterior
         _bag_rest_s = E("MOUTH_BAG_REST_S", 0.22) # oval-espinho: lamina da bolsa achatada no perfil; 0.32 = anterior
         _bag_rest_z = E("MOUTH_BAG_REST_Z", -0.024) - 0.0015 * _pq - 0.006 * _sc # oval-espinho: bolsa recuada, espinho vermelho some do perfil (sonda esconder bolsa); morph compensa, aberto igual; -0.009 = anterior
         # Repouso com massa (cena neutra 2a rodada): loops externos
@@ -1738,7 +1791,7 @@ if E("REBUILD_BOCA", 1):
                     # planos; almofada em z por loop (inferior mais
                     # cheio, canto afina), afastamento y do centro e
                     # arco de cupido no superior. HF_LIP_MASS=0 identico.
-                    _lm = E("LIP_MASS", 1.0) # default massa labial; 0 = anterior
+                    _lm = E("LIP_MASS", 1.45) # rosto-maca massa labial; 1.0 = anterior
                     if _lm and li in (1, 2):
                         _pil = (1.0 - abs(ca) ** 2) ** 0.7
                         zz += _lm * (0.0038 if li == 1 else 0.0028) * _pil \
@@ -1758,11 +1811,11 @@ if E("REBUILD_BOCA", 1):
                 _pale = [(1.00,1.00,1.00),(0.92,0.48,0.46),(0.86,0.34,0.33),(0.72,0.24,0.23)]
                 # HF_MOUTH_LIP_DEEP aprofunda a cor dos loops 1-3
                 # (anel palido da cena neutra; default vigente 0,45).
-                _deep = E("MOUTH_LIP_DEEP", 0.35) # oval-espinho: placa rosa menor/palida; 0.55 = anterior
+                _deep = E("MOUTH_LIP_DEEP", 0.52) # rosto-maca labio le; 0.35 = anterior
                 if _deep and li in (1, 2, 3):
                     _dk = [(0.88,0.34,0.34),(0.78,0.20,0.20),(0.62,0.13,0.14)][li - 1]
                     _pale[li] = tuple(_pale[li][k] * (1.0 - _deep) + _dk[k] * _deep for k in range(3))
-                _desat = E("MOUTH_LIP_DESAT", 0.55) # rosto-arco: labio le; 0.85 = anterior
+                _desat = E("MOUTH_LIP_DESAT", 0.32) # rosto-maca; 0.55 = anterior
                 if _desat and li in (1, 2, 3):
                     _dk2 = [(0.94, 0.66, 0.60), (0.92, 0.58, 0.52), (0.85, 0.44, 0.40)][li - 1]
                     _pale[li] = tuple(_pale[li][k] * (1.0 - _desat) + _dk2[k] * _desat for k in range(3))
@@ -1774,7 +1827,9 @@ if E("REBUILD_BOCA", 1):
                 # preta demais clareia p/ vermelho escuro legivel.
                 _lt = E("MOUTH_LOOP0_TINT", 1.0)
                 if _lt and li == 0:
-                    _cc = tuple(_cc[k] * (1.0 - _lt) + (0.96, 0.74, 0.70)[k] * _lt for k in range(3))
+                    _lsk = E("LOOP0_SKIN", 1.0) # rosto-maca: loop0 pele sem halo rosa; 0 = anterior
+                    _ltgt = tuple((0.96, 0.74, 0.70)[k] * (1.0 - _lsk) + (0.97, 0.83, 0.79)[k] * _lsk for k in range(3))
+                    _cc = tuple(_cc[k] * (1.0 - _lt) + _ltgt[k] * _lt for k in range(3))
                 _bl = E("MOUTH_BAG_LIGHT", 0.55)
                 if _bl and li >= 4:
                     _cc = tuple(_cc[k] * (1.0 - _bl) + (0.44, 0.13, 0.14)[k] * _bl for k in range(3))
@@ -1810,7 +1865,7 @@ if E("REBUILD_BOCA", 1):
                     _lff2 = (1.0 - 0.38 * _lf2 * abs(ca) ** 3) \
                         * (1.0 - 0.15 * _lf2 if sa > 0 else 1.0 + 0.02 * _lf2)
                 rest_y = _rest_half(li, _loops[li][1]) * (1.10 if sa > 0 else 0.95) * _lff2
-                _lm2 = E("LIP_MASS", 1.0)
+                _lm2 = E("LIP_MASS", 1.45)
                 if _lm2 and li in (1, 2):
                     rest_y += _lm2 * (0.0019 if li == 1 else 0.0010) \
                         * (1.0 - abs(ca) ** 2) ** 0.7 * abs(sa)
@@ -2019,7 +2074,7 @@ for r in np.unique(roots):
         continue
     c = mv[m].mean(axis=0)
     h = ((int(r) * 2654435761) % 1000) / 1000.0
-    lock_lum[m] = 1.0 + E("MINT_LOCK_TONE", 2.2) * (h - 0.5) # 0.0.5hu placa tom por lock
+    lock_lum[m] = 1.0 + E("MINT_LOCK_TONE", 0.9) * (h - 0.5) # rosto-maca: sem pilar cinza; 2.2 = anterior
     if c[1] > 1.66 and c[2] > 0.04:
         bw = np.clip((1.70 - mv[m, 1]) / 0.04, 0.0, 1.0)
         mv[m, 1] += _fringe_trim * h * bw * bw
@@ -2066,7 +2121,7 @@ if _fg3:
 # nas mechas frontais laterais: onda em x crescendo p/ baixo +
 # recuo em z sob a maca (tuck atras do plano da bochecha).
 # HF_LOCKWAVE=0 = anterior.
-_lw = E("LOCKWAVE", 1.8) # default rosto-prop3; 0 = anterior
+_lw = E("LOCKWAVE", 2.1) # rosto-maca; 1.8 = rosto-prop3
 if _lw:
     _axm = np.abs(mv[:, 0]); _sgm = np.sign(mv[:, 0])
     _side = ss(0.052, 0.075, _axm) * (1.0 - ss(0.115, 0.150, _axm)) \
@@ -2074,9 +2129,9 @@ if _lw:
     _amp = np.clip((1.660 - mv[:, 1]) / 0.200, 0.0, 1.0)
     _ph = (1.660 - mv[:, 1]) * (2.0 * np.pi / E("LOCKWAVE_PERIOD", 0.115)) \
         + _sgm * 0.7
-    mv[:, 0] += _sgm * _lw * E("LOCKWAVE_X", 0.0055) * _side * _amp * np.sin(_ph)
+    mv[:, 0] += _sgm * _lw * E("LOCKWAVE_X", 0.007) * _side * _amp * np.sin(_ph) # rosto-maca; 0.0055 = anterior
     mv[:, 2] += _lw * E("LOCKWAVE_Z", 0.0030) * _side * _amp * np.cos(_ph)
-    mv[:, 2] -= _lw * E("LOCKWAVE_RECD", 0.0075) * _side \
+    mv[:, 2] -= _lw * E("LOCKWAVE_RECD", 0.010) * _side \
         * np.clip((1.640 - mv[:, 1]) / 0.110, 0.0, 1.0)
     print("LOCKWAVE", _lw, "side_max", float(_side.max()))
 
@@ -2084,7 +2139,7 @@ if _lw:
 ph = 0.5 + 0.5 * np.cos(mv[:, 0] * E("MINT_STRIPE_K", 120.0) + mv[:, 2] * 30.0)
 tip = np.clip((1.60 - mv[:, 1]) / 0.42, 0.0, 1.0)
 ring = np.exp(-((mv[:, 1] - E("MINT_RING_Y", 1.745)) / 0.022) ** 2) * np.clip((mv[:, 2] - 0.02) / 0.08, 0.0, 1.0)
-_sa = E("MINT_STRIPE_AMP", 0.55)
+_sa = E("MINT_STRIPE_AMP", 0.38) # rosto-maca; 0.55 = anterior
 lum = ((1.0 - _sa * 0.5) + _sa * ph) * (1.0 + 0.14 * tip) * lock_lum + E("MINT_RING_AMP", 0.22) * ring
 mvc = np.stack([lum * 0.96, lum * 0.93, lum * 1.06, np.ones(len(mv))], axis=1)
 

@@ -69,7 +69,23 @@ Três regras que mordem:
 
 ## Prova de rebake
 
-Md5 vigente do GLB da árvore (2026-12-22 rosto-prop3: proporção
+Md5 vigente do GLB da árvore (2026-12-22 rosto-maca: bloco novo
+pós-PROP3 `HF_FACE4=0,55` domo/oco da maçã, afunilar lateral,
+queixo avança/desce, filtro recua, cor quente/sombra COLOR_0;
+maçã `HF_FACE3_APPLE_Z=0,008`/`HF_CHEEK_GEO=1,3`, blush
+concentrado na maçã (cx 42/cy 1,624/rx 25/ry 17 mm, alpha 0,20),
+boca sem placa (`MOUTH_SX_FIX=0,58`, `LIP_MASS=1,45`,
+desat 0,32/deep 0,52, loop0 cor de pele `HF_LOOP0_SKIN=1`),
+mechas sem pilar cinza (`MINT_LOCK_TONE=0,9`, stripe 0,38,
+`LOCKWAVE=2,1`), focinho/queixo (muzzle 5,2/coluna 0,9/
+chin_z 4,2 mm); gate A=0,22: default == v9 aprovada e envs
+antigos + `HF_FACE4=0 HF_LOOP0_SKIN=0` reproduzem `77aad15d…`
+byte-idêntico, `cmp` limpo; blow funda 150,9 mm
+`no_limite`/retirada 45,9 mm, lateral 0,0, dobra 90,0/2,5°;
+rejeitadas: FACE4=1,0 queixo triangular, lockwave forte borda
+recortada, loop0 pálido halo branco; parede/focinho residuais):
+`e1b4c4abe8174f638f4828b151652562`, 23.127.572 bytes.
+Anterior (rosto-prop3: proporção
 fonte `HF_PROP3=1,45` remap vertical ancorado no olho 1,645
 comprime terços médio/inferior — boca +11,1 mm, queixo +16,0 mm,
 nariz/blush/cavidade/dente/língua/canal sobem juntos, buraco da
