@@ -1,6 +1,6 @@
 # Armadilhas provadas ROSE (não redescobrir)
 
-Estado: vigente (2026-12-22, rascunhado sobre a ponta `fda54382`).
+Estado: vigente (2026-12-22, atualizado sobre a ponta `273851c4`).
 Dono único de: causa provada que já custou rodada e volta se ninguém
 registrar. Regra mora no documento dono do assunto (`ESTADO.md`,
 `FOLHA.md`, `BAKE_MALHA.md`, `FISICA_CONTATO.md`,
@@ -25,6 +25,11 @@ Se o código divergir daqui, o código manda e este documento se corrige.
   Auditoria de morto que apagar stub quebra o palco.
 - **Um Godot por vez, um dono por área.** Não pise em worktree de
   outro agente; frente já ativa não se duplica.
+- **Autorização de ponta não carrega entre pontas/agentes.** Aviso de
+  segurança de ponta nova exige palavra fresca de Lucas nomeando a ponta;
+  permissão permanente e autorização da ponta anterior não destravam a
+  nova. Travou: pedir rápido com a opção pronta e pivotar de frente no
+  mesmo turno, sem parar a cadeia.
 
 ## Godot, import e teste
 
@@ -38,6 +43,9 @@ Se o código divergir daqui, o código manda e este documento se corrige.
 - **Teste verde ≠ aprovado.** Sem prova no Galaxy S25, 0.1/0.0.5
   seguem abertos; métrica sem ganho visual na folha não é progresso
   (ganho externo pago integra mesmo interno, regressão visual nunca).
+- **Teste ROSE é SceneTree, não gdUnit4; empacotamento só via
+  `package_integration.py`.** Receita executável mora em
+  `RODAR_E_TESTAR.md` — guia genérico de Godot não prevalece sobre ela.
 - **Comentário inline no meio de linha de continuação**
   GDScript/Python anula fórmula/`else` em silêncio. Comentário em
   linha própria; confira render e diff.
@@ -57,6 +65,22 @@ Se o código divergir daqui, o código manda e este documento se corrige.
 - **Casca velha não se remenda:** defeito já presente no controle
   sem corretivos e ausente na fonte = reconstruir da fonte, não
   empilhar corretivo (ver `phase-2-2/APRENDIZADO_CASCA_VELHA.md`).
+
+## Malha × remendo / física × pose
+
+- **Dose saturando = ir à topologia/fonte, não aumentar a dose.**
+  Rodadas ga–hd (2026-12-21) saturaram sem ganho; o ganho veio de fechar
+  buraco na fonte (hf). Residual repetido, deslocamento que só mancha ou
+  remendo cobrindo remendo: parar o remendo e ir à fonte (critério e
+  sondas em `phase-2-2/CRITERIO_MALHA_VS_REMENDO.md`).
+- **Contato é física runtime, nunca forma congelada.** Selo labial,
+  bochecha acompanhando a boca, língua, saliva e garganta/canal
+  esticando decidem por contato; boca congelada sem ler aberta foi o
+  erro que gerou a regra (2026-12-18). Canais e regras em
+  `FISICA_CONTATO.md`.
+- **Saboneteira/clavícula procedural falhou em 3 variantes.** Não
+  repetir geometria procedural ali; rota futura é normais recalculadas
+  + lineart.
 
 ## Rosto e boca (causas provadas 2026-12-21)
 
@@ -102,7 +126,7 @@ Se o código divergir daqui, o código manda e este documento se corrige.
   opaca ocluída pela cabeça — tubo lê placa e a peça some.
   Correção é render runtime: overlay da peça sem teste de
   profundidade depois do tubo, recortado no plano da boca
-  (2026-12-22, `RELATORIO_RAIO_X_PECA_2026-12-22.md`). Se a
+  (2026-12-22, `phase-2-2/fisica-0.0.5/RELATORIO_RAIO_X_PECA_2026-12-22.md`). Se a
   peça ler fora do tubo, é desencontro de geometria/física
   exposto pelo raio-X, não defeito do overlay.
 
@@ -119,6 +143,18 @@ Se o código divergir daqui, o código manda e este documento se corrige.
 - **Folha quase igual = sem ganho visual,** mesmo com métrica
   melhor. Variante feia é rejeitada e revertida; não empilhe
   corretivo sobre rodada que a folha já julgou pior.
+- **Peça que afina sem bojo faz massa sumir.** Compressão runtime só
+  pode afinar num ponto se a pressão levar a massa pra outro, com bojo
+  compensatório visível — conservação de volume (Lucas, 2026-12-22).
+  Sonda: perfil de diâmetro medido ao longo do caminho da peça, não
+  leitura de um frame; afinamento sem bojo é defeito mesmo com a folha
+  "mais limpa".
+- **Dobra da peça é rotação distribuída por osso, não escala/shear.**
+  Escala não-uniforme ou shear no osso distorce a seção da haste e
+  quebra a conservação de volume acima. Sonda: variante de dobra 80°
+  por osso na rodada peça×tubo (2026-12-22) jogou a ponta +33,2 mm
+  lateral (`side_mm=33.2` em `v_bend80.log`, scratch
+  `peca-tubo-2026-12-22/`), esticou o segmento e foi rejeitada.
 
 ## Documentação
 
@@ -129,3 +165,23 @@ Se o código divergir daqui, o código manda e este documento se corrige.
 - **Número copiado diverge.** Medida mora em `ESTADO.md`, rigidez
   de canal mora no código, receita mora no dono dela; os outros
   documentos apontam, não copiam.
+- **Número sem definição vira regressão/ganho falso.** "Profundidade"
+  já teve definições diferentes entre relatórios (auditoria de docs
+  2026-12-21, §4.3); métrica vigente precisa de definição no dono único
+  (`ESTADO.md`), e relatório novo diz qual definição mediu.
+
+## Executores externos e custo
+
+- **Custo exibido no Cline não é confiável:** Helium mostrou US$0,0000
+  e custou R$30 reais (2026-12-21). Externa só com teto duro e commit a
+  cada ganho.
+- **Não confundir OpenCode Go (assinatura) com saldo Zen/avulso nem
+  chave Venice.** Verificar qual rota está rodando antes de afirmar
+  custo ou saldo.
+- **Nunca reiniciar Codespace/prompt em andamento sem necessidade
+  provada** — restart já queimou token (2026-12-21).
+- **Prints de entrega são do Muse no Godot real;** externo entrega só
+  código + medida reproduzível.
+- **Sandbox Claude só genérico:** nunca produto/personagem/pose/
+  referência, nem disfarçado; grep 0 de nomes do produto antes de
+  enviar; token nunca no chat.

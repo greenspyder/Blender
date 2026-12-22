@@ -1,6 +1,6 @@
 # Índice da documentação ROSE
 
-Estado: vigente (2026-12-21, criado sobre a ponta `8130701a`).
+Estado: vigente (2026-12-22, atualizado sobre a ponta `273851c4`; criado sobre `8130701a`).
 Um fato, um dono: este índice só diz onde cada assunto mora e o que
 ainda vale. Comece por [`../AGENTS.md`](../AGENTS.md).
 
@@ -24,7 +24,7 @@ rodada ganha uma linha aqui na mesma rodada.
 | [`ESTADO.md`](ESTADO.md) | Ponta/foco, medidas que não regridem, decisões pendentes, residuais | Vigente 2026-12-22 |
 | [`FISICA_CONTATO.md`](FISICA_CONTATO.md) | Física de contato runtime: canais, quem alimenta/lê, regras | Vigente 2026-12-22 |
 | [`ARMADILHAS.md`](ARMADILHAS.md) | Causas provadas: sintoma → causa → sonda (não redescobrir) | Vigente 2026-12-22 |
-| [`phase-2-2/fisica-0.0.5/`](phase-2-2/fisica-0.0.5/) | Relatórios por rodada `RELATORIO_005*.md` + sintonia local | Cronologia; o mais recente manda no estado da frente |
+| [`phase-2-2/fisica-0.0.5/`](phase-2-2/fisica-0.0.5/) | Relatórios por rodada `RELATORIO_005*.md`, `RELATORIO_RAIO_X_PECA_2026-12-22.md` + sintonia local | Cronologia; o mais recente manda no estado da frente |
 | [`phase-2-2/malha-limpa/malha34/`](phase-2-2/malha-limpa/malha34/) | Bake do rosto (`bake_rosto_glb.py`, etapa final `fix_face_source_005hf.py`) | Vigente; ver correção abaixo |
 | [`phase-2-2/reference_frames/`](phase-2-2/reference_frames/) | Referências blow e prints Blender da Hibana | Vigente; ver correção abaixo |
 | Cabeçalhos de `pose_stage_core.gd` e `contact_physics.gd` | Contrato do palco e da física de contato | Vigentes (código como doc) |
