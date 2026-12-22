@@ -414,11 +414,13 @@ func _curve_deg(depth_m: float) -> float:
 ## Centro da curva da garganta no comprimento de arco s (m a partir
 ## do plano dos labios): retorna [along, drop, phi] no referencial
 ## eixo/up dos labios. Curvatura constante entre s0 e s0+L (raio
-## L/theta ~45 mm, maior que o raio da haste: sem dobra da secao).
+## L/theta ~70 mm com L=110 mm: o L=70 mm original, raio ~45 mm,
+## lia gancho grosso com glande-bola no fundo; arco maior suaviza
+## sem mudar o angulo final de 90 graus descendo pelo pescoco).
 func _garganta_curve(s_m: float, depth_m: float) -> Array:
 	var theta := deg_to_rad(_curve_deg(depth_m))
 	var s0 := 0.020
-	var arc := 0.070
+	var arc := 0.110
 	var env_l := OS.get_environment("CURVE_L")
 	if env_l != "":
 		arc = float(env_l)
@@ -775,11 +777,23 @@ func _blow_pin_ring() -> void:
 						var contact_frac := smoothstep(0.010, -0.010, s_rest - canal_depth)
 						var shaft_r := _mouth_shaft_r_m if _mouth_shaft_r_m > 0.005 else 0.028
 						var stretch := maxf(shaft_r + 0.004 - prof_r * 0.60, 0.0) * contact_frac
-						tube_r = prof_r * 0.60 + stretch + widen * contact_frac
+						# Garganta vazia relaxa (2026-12-22): sem contato
+						# alem da ponta o tubo mantinha raio de esticado
+						# (~60 mm de diametro) e lia placa rosa descendo
+						# vazia na retirada. Repouso = fracao fina do
+						# perfil autorado; contato estica ao diametro da
+						# peca como antes. Centro segue ancorado nela.
+						var rest_env := OS.get_environment("TUBE_REST")
+						var rest_frac := float(rest_env) if rest_env != "" else 0.30
+						var stretched_r := prof_r * 0.60 + stretch + widen * contact_frac
+						tube_r = lerpf(prof_r * rest_frac, stretched_r, contact_frac)
 						tube_r *= 0.55 + 0.45 * smoothstep(0.0, 0.050, s_rest)
 					else:
 						var d := s_rest - 0.140
-						tube_r = lerpf(0.034, 0.006, clampf(d / 0.100, 0.0, 1.0))
+						var tail_env := OS.get_environment("TUBE_REST")
+						var tail_frac := float(tail_env) if tail_env != "" else 0.30
+						var tail_start := lerpf(0.034 * tail_frac / 0.60, 0.034, smoothstep(0.060, 0.140, canal_depth))
+						tube_r = lerpf(tail_start, 0.006, clampf(d / 0.100, 0.0, 1.0))
 					# Angulo do anel preservado do tubo original: radial
 					# em relacao ao centro autorado na mesma profundidade.
 					# Angulo do anel no repouso do tubo (topologia
