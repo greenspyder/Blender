@@ -1480,7 +1480,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# succao na retirada, bochecha) ao redor da haste real.
 	if _lip_pads.size() == 2 and _oral_cavity != null:
 		for pad in _lip_pads:
-			pad.visible = not rim_on
+			pad.visible = true # boca-fundo: rim sozinho enterra atras da bochecha (sonda esconder=base); massa labial pequena le o selo
 		# Centro no contato real da haste (origin), nao no centro
 		# dos labios dentro da bochecha (candA: oval rosa na bochecha).
 		# 0.0.5bl prova cabeca portada: labio superior ancorado no
@@ -1488,7 +1488,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# recuam; fitas chatas na pele, nao ovos nem anel solto.
 		var gap := ring_r * lerpf(0.88, 0.96, mouth_phys) # 0.0.5hz abertura pads alvo diametro menos selo # 0.0.5hv selo no plano boca # 0.0.5hq pad inferior nao desce ao queixo (pontinha retirada)
 		var _padh_env := OS.get_environment("PAD_H")
-		var pad_h := (0.0075 + 0.0025 * mouth_phys) * (float(_padh_env) if _padh_env != "" else 1.6) # 0.0.5hq massa labial menor sem pontinha
+		var pad_h := (0.0075 + 0.0025 * mouth_phys) * (float(_padh_env) if _padh_env != "" else 1.04) # boca-fundo: 1.6 lia cupula rosa; 1.04 le labio # 0.0.5hq massa labial menor sem pontinha
 		var contact_c: Vector3 = (origin - axis * 0.010).lerp(fr["lip_c"], 0.35) - upv * 0.002 # 0.0.5hq centro sobe, labio superior sem bico
 		_lip_pads[0].global_transform = Transform3D(
 			Basis(side * ring_r * 1.08, upv * pad_h, axis * 0.008 * (float(OS.get_environment("PAD_AXIS")) if OS.get_environment("PAD_AXIS") != "" else 1.8)),
@@ -1498,8 +1498,8 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			contact_c - upv * (gap * 0.82 + 0.002 * mouth_phys) + cam_radial0 * ring_r * (float(OS.get_environment("PAD_CAM")) if OS.get_environment("PAD_CAM") != "" else 0.22) - axis * (0.002 + 0.001 * maxf(lip_pull, 0.0))) # 0.0.5hq inferior grudado haste
 		# 0.0.5id cavidade contida atras do selo: oval na bochecha some
 		_oral_cavity.global_transform = Transform3D(
-			Basis(side * ring_r * 0.82, upv * gap * 1.15, axis * 0.026),
-			origin.lerp(fr["lip_c"], 0.35) + upv * 0.002 + axis * 0.006 + cam_radial0 * ring_r * 0.10) # 0.0.5hx fundo legivel estreito/alto sem blob fundo atras selo visivel perfil
+			Basis(side * ring_r * 0.97, upv * gap * 1.32, axis * 0.026),
+			origin.lerp(fr["lip_c"], 0.35) + upv * 0.002 + cam_radial0 * ring_r * 0.10) # boca-fundo: fundo maior e 6mm p/ fora le abertura; dose maior vazava preto na bochecha # 0.0.5hx fundo legivel estreito/alto sem blob
 	if _clavicle.size() == 2 and _skeleton != null:
 		for i in 2:
 			var cheek_w := _bone_world(_skeleton, "DEF-cheek.B.L" if i == 0 else "DEF-cheek.B.R")
