@@ -69,14 +69,18 @@ Três regras que mordem:
 
 ## Prova de rebake
 
-Md5 vigente do GLB da árvore (2026-12-22 cena neutra 3: fala larga
-interior vermelho escuro, sorriso fio sem banda, blush macio,
-geometria de bochecha/queixo): `b32d0d3d06feb77df2218f2e25b0e91f`,
-23.127.548 bytes. Defaults novos no fix: `HF_MOUTH_OPEN_SX=0,5`,
-`HF_MOUTH_OPEN_PROF=0,18`, `HF_SMILE_BAG_CLOSE=1` (sorriso fecha a
-bolsa), `HF_MOUTH_BAG_MAT_LIGHT=0,7`, `HF_TEETH_RETRACT=1`,
-`HF_SKIN_MOUTH_UP=0,006`, `HF_CHEEK_GEO=0,5`, blush alpha 0,30.
-Anterior: `0efa5ef5017879db7574d7de3e53782f`, 23.127.508 bytes
+Md5 vigente do GLB da árvore (2026-12-22 cena neutra 4: fala
+pequena com língua legível, mandíbula desce/lábio superior fica,
+bochecha recuada): `c1195fdbb6c1434f4f75991d3dc5dec0`,
+23.127.536 bytes. Defaults novos no fix: `HF_MOUTH_UP_OPEN=0,55`,
+`HF_MOUTH_DN_OPEN=0,70`, `HF_SKIN_MOUTH_UP=0`,
+`HF_MOUTH_LOOP0_TINT=1`, língua legada `HF_TONGUE_S=1,6`
+`HF_TONGUE_DY=-0,012` `HF_TONGUE_DZ=0,012` tinta 0,62/0,30/0,30,
+`HF_SOFT_CHEEK_Z=0,007`, `HF_CHEEK_LOBE_Z=0,005`,
+`HF_CHEEK_GEO=0,9`, `HF_CHEEK_COLOR=1,25`. Mixer: preset fala
+0,26 × envelope (0,45+0,75env), pico ~0,31 (era 0,52).
+Anterior: `b32d0d3d06feb77df2218f2e25b0e91f`, 23.127.548 bytes
+(cena neutra 3); antes dele: `0efa5ef5017879db7574d7de3e53782f`, 23.127.508 bytes
 (cena neutra 2); antes dele: `f370056adbdaf9685497275f562d222e`, 22.813.776 bytes
 (cena neutra 1); antes dele: `aa8f8d6d3e831fc66cf8460a1c40b806`, 22.493.852 bytes
 (lobo de bochecha baixo + cor + retreat); antes dele:
@@ -195,6 +199,23 @@ lateral 0,0). Residual: fala ainda redonda/preta com triângulo
 branco no topo, sorriso com banda preta, bochecha frontal ainda
 parede rosada (só menos), focinho menor mas presente, transição
 bochecha-queixo ainda fraca.
+
+**Cena neutra 4 boca/bochecha (2026-12-22, folha
+boca-bochecha-neutra4):** sondas esconder provaram que linha
+branca no topo da fala, arco fino acima da boca e aba clara no
+perfil eram `skin.lips` (loop externo esticado), não dente (dente
+só aparece escondendo a bolsa) e que a língua legada (11 mm,
+z 85–95 mm) não lia nada (esconder = idêntico). Causa da aba:
+morph abria pra cima (`UP 0,92 × DN 0,55`) + buraco da pele
+subindo 6 mm. Vigente: `UP 0,55/DN 0,70`, `SKIN_MOUTH_UP=0`,
+loop0 tingido cheio, língua S1,6 recuada/escura lendo no fundo
+da fala sem vazar em repouso/sorriso (S2,4 vazava bloco branco —
+rejeitada; UP 0,45/DN 0,80 no pico antigo expunha bloco de dente
+— rejeitada), mixer fala pico 0,52→0,31. Bochecha: maçã/lobo
+recuados, `CHEEK_GEO=0,9`, cor 1,25 — parede frontal e focinho
+do perfil só suavizam, seguem residuais (topologia/material
+sombreado/cor rica é a próxima rota, não dose). Blow sem
+regressão na folha (funda 150,9/retirada 45,9 mm, lateral 0,0).
 
 **Resolvido e default (2026-12-22, folha cavidade-lobo):** o
 buraco preto era o elipsoide runtime `OralCavity` furando a

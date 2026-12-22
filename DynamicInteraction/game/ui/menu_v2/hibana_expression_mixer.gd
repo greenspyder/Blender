@@ -43,7 +43,11 @@ const PRESETS := {
 	"semicerrado": {"lid_half": 0.62},
 	"sorriso": {"smile": 0.8, "lid_half": 0.25, "boca_abre": 0.03},
 	"bocejo": {"boca_abre": 0.85, "lid_half": 0.55},
-	"fala": {"boca_abre": 0.42, "smile": 0.15}, # + envelope em step()
+	# Cena neutra 4: pico 0,52 lia caverna vermelha com aba clara no
+	# perfil e linha branca no topo (folha boca-bochecha-neutra4).
+	# Fala e abertura pequena: preset 0,26 x envelope (0,45+0,75env)
+	# = pico ~0,31, vale ~0,12; lingua le no fundo sem escancarar.
+	"fala": {"boca_abre": 0.26, "smile": 0.15}, # + envelope em step()
 	"vergonha": {"lid_half": 0.6, "smile": 0.3, "boca_abre": 0.05},
 	"surpresa": {"boca_abre": 0.45, "brow_raise": 0.8, "lid_half": -0.3},
 }
@@ -156,7 +160,7 @@ func step(delta: float) -> Dictionary:
 	if _fala_ativa:
 		var env := 0.5 + 0.5 * sin(_tempo * 31.0) * sin(_tempo * 7.3)
 		out["boca_abre"] = clampf(
-			float(out.get("boca_abre", 0.0)) * (0.35 + 0.9 * env), 0.0, 1.0)
+			float(out.get("boca_abre", 0.0)) * (0.45 + 0.75 * env), 0.0, 1.0)
 	# Piscar: fecha em 0,07 s, abre em 0,12 s, intervalo 2-5 s.
 	_blink_t -= delta
 	if _blink_t <= 0.0 and _blink_phase < 0.0:

@@ -141,13 +141,13 @@ if ORIG_GLB and BEAK_FIX > 0.0:
     m_z = np.clip((1.662 - opos[:, 1]) / 0.030, 0.0, 1.0) * np.clip((p_orig[:, 2] - 0.06) / 0.04, 0.0, 1.0)
     target_z = opos[:, 2] + E("FACE_Z_OFFSET", -0.022) # 0.0.5ia bico perfil # 0.0.5hz bico perfil # 0.0.5hr bico nariz/labio perfil recua
     # Soft natural anime cheek volume centered on cheek apple (y~1.592), no lower chin pouch.
-    _cv = E("SOFT_CHEEK_Z", 0.011)
+    _cv = E("SOFT_CHEEK_Z", 0.007) # cena neutra 4: focinho perfil recua
     if _cv:
         _cw = np.exp(-0.5 * ((np.abs(opos[:, 0]) - E("SOFT_CHEEK_CX", 0.046)) / 0.026) ** 2) \
             * np.exp(-0.5 * ((opos[:, 1] - E("SOFT_CHEEK_CY", 1.605)) / 0.026) ** 2) \
             * np.clip((opos[:, 2] - 0.08) / 0.05, 0.0, 1.0)
         target_z = target_z + _cv * _cw
-    _cl = E("CHEEK_LOBE_Z", 0.009) # 0.0.5ib lobo bochecha/mandibula topologia
+    _cl = E("CHEEK_LOBE_Z", 0.005) # 0.0.5ib lobo bochecha/mandibula topologia
     if _cl:
         _lw = np.exp(-0.5 * ((np.abs(opos[:, 0]) - 0.038) / 0.020) ** 2) * np.exp(-0.5 * ((opos[:, 1] - 1.565) / 0.020) ** 2) * np.clip((opos[:, 2] - 0.08) / 0.05, 0.0, 1.0)
         target_z = target_z + _cl * _lw
@@ -198,7 +198,7 @@ if _es:
 # sugerida 0,65). Gaussianas: oco sob maca, linha da mandibula
 # (gate frontal baixo, z>30mm), nasolabial, canto da boca, vinco
 # do queixo; luz da maca negativa so compensa overlap.
-_ccol = E("CHEEK_COLOR", 1.6)
+_ccol = E("CHEEK_COLOR", 1.25) # cena neutra 4: parede cinza-rosada suaviza
 if _ccol:
     def _g(cx, sx, cy, sy):
         return np.exp(-0.5 * ((np.abs(pos[:, 0]) - cx) / sx) ** 2) \
@@ -221,7 +221,7 @@ if _ccol:
 # rosada frontal e teto de cor proxy; volume le por silhueta/perfil:
 # maca avanca, oco sob a maca e transicao do queixo recuam, sem
 # mexer no centro da boca. HF_CHEEK_GEO=0 = default byte-identico.
-_cgeo = E("CHEEK_GEO", 0.5)
+_cgeo = E("CHEEK_GEO", 0.9) # cena neutra 4: maca/oco/queixo leem mais
 if _cgeo:
     def _gg(cx, sx, cy, sy):
         return np.exp(-0.5 * ((np.abs(pos[:, 0]) - cx) / sx) ** 2) \
@@ -823,7 +823,7 @@ if E("SMILE_MORPH", 1):
 # dose da pele fica contida no mixer). Default vigente ligado.
 if E("SKIN_MOUTH_MORPH", 1):
     _sm_cy = E("SKIN_MOUTH_CY", 1.5865)
-    _sm_up = E("SKIN_MOUTH_UP", 0.006)
+    _sm_up = E("SKIN_MOUTH_UP", 0.0) # cena neutra 4: buraco da pele nao sobe (arco/aba)
     _sm_dn = E("SKIN_MOUTH_DN", 0.011)
     for p in g["meshes"][HEAD]["primitives"]:
         nm = g["materials"][p["material"]].get("name")
@@ -952,7 +952,7 @@ if E("REBUILD_BOCA", 1):
                 # fala (sonda: fica sem dente/lingua/canal/pele).
                 # HF_MOUTH_LOOP0_TINT tinge p/ pele rosada; bolsa
                 # preta demais clareia p/ vermelho escuro legivel.
-                _lt = E("MOUTH_LOOP0_TINT", 0.85)
+                _lt = E("MOUTH_LOOP0_TINT", 1.0)
                 if _lt and li == 0:
                     _cc = tuple(_cc[k] * (1.0 - _lt) + (0.96, 0.74, 0.70)[k] * _lt for k in range(3))
                 _bl = E("MOUTH_BAG_LIGHT", 0.55)
@@ -968,7 +968,7 @@ if E("REBUILD_BOCA", 1):
                 a = 2.0 * math.pi * (i % _seg) / _seg
                 ca, sa = math.cos(a), math.sin(a)
                 prof = 1.0 - E("MOUTH_OPEN_PROF", 0.18) * abs(ca) ** 2
-                _dn = E("MOUTH_UP_OPEN", 0.92) if sa > 0 else E("MOUTH_DN_OPEN", 0.55) # 0.0.5ij rim abre no diametro haste
+                _dn = E("MOUTH_UP_OPEN", 0.55) if sa > 0 else E("MOUTH_DN_OPEN", 0.70) # cena neutra 4: mandibula desce, labio sup. fica # 0.0.5ij rim abre no diametro haste
                 target_y = _open_ry[li] * E("MOUTH_OPEN_S", 0.82) * _dn # 0.0.5il fenda funda: +12,2% altura, rosto neutro intacto
                 rest_y = _rest_half(li, _loops[li][1]) * (1.10 if sa > 0 else 0.95)
                 out_a[i, 1] = vs_a[i, 1] + sa * max(target_y - rest_y, 0.0) * prof
@@ -1085,6 +1085,20 @@ if E("REBUILD_BOCA", 1):
                 # com depth). Recua/abaixa atras da bolsa.
                 _vp[:, 1] += 0.014 - 0.030 * _tr
                 _vp[:, 2] = np.minimum(_vp[:, 2], 0.125 - 0.055 * _tr)
+            if _mn == "tongue":
+                # Cena neutra 4: lingua legada (11 mm, z 85-95 mm)
+                # nao lia nada na fala (sonda esconder = identico).
+                # Defaults cena neutra 4 (S1,6, -12/+12 mm, tinta
+                # 0,62/0,30/0,30): le no fundo da fala sem vazar em
+                # repouso/sorriso (S2,4 vazava bloco branco, rejeitada).
+                _ts = E("TONGUE_S", 1.6)
+                if _ts != 1.0:
+                    _tc = np.array([0.0, 1.5905, 0.090])
+                    _vp = _tc + (_vp - _tc) * _ts
+                _vp[:, 1] += E("TONGUE_DY", -0.012)
+                _vp[:, 2] += E("TONGUE_DZ", 0.012)
+                _tt = [float(v) for v in os.environ.get("TONGUE_TINT", "0.62,0.30,0.30").split(",")]
+                g["materials"][_pr["material"]]["pbrMetallicRoughness"]["baseColorFactor"] = _tt + [1.0]
             write_acc(_pr["attributes"]["POSITION"], _vp.astype("f4"))
 
 # ---------------------------------------------------------------------------
