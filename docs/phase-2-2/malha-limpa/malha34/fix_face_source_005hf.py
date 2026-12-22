@@ -141,13 +141,13 @@ if ORIG_GLB and BEAK_FIX > 0.0:
     m_z = np.clip((1.662 - opos[:, 1]) / 0.030, 0.0, 1.0) * np.clip((p_orig[:, 2] - 0.06) / 0.04, 0.0, 1.0)
     target_z = opos[:, 2] + E("FACE_Z_OFFSET", -0.022) # 0.0.5ia bico perfil # 0.0.5hz bico perfil # 0.0.5hr bico nariz/labio perfil recua
     # Soft natural anime cheek volume centered on cheek apple (y~1.592), no lower chin pouch.
-    _cv = E("SOFT_CHEEK_Z", 0.014)
+    _cv = E("SOFT_CHEEK_Z", 0.020)
     if _cv:
         _cw = np.exp(-0.5 * ((np.abs(opos[:, 0]) - E("SOFT_CHEEK_CX", 0.046)) / 0.026) ** 2) \
-            * np.exp(-0.5 * ((opos[:, 1] - E("SOFT_CHEEK_CY", 1.592)) / 0.026) ** 2) \
+            * np.exp(-0.5 * ((opos[:, 1] - E("SOFT_CHEEK_CY", 1.605)) / 0.026) ** 2) \
             * np.clip((opos[:, 2] - 0.08) / 0.05, 0.0, 1.0)
         target_z = target_z + _cv * _cw
-    _cl = E("CHEEK_LOBE_Z", 0.024) # 0.0.5ib lobo bochecha/mandibula topologia
+    _cl = E("CHEEK_LOBE_Z", 0.018) # 0.0.5ib lobo bochecha/mandibula topologia
     if _cl:
         _lw = np.exp(-0.5 * ((np.abs(opos[:, 0]) - 0.038) / 0.020) ** 2) * np.exp(-0.5 * ((opos[:, 1] - 1.565) / 0.020) ** 2) * np.clip((opos[:, 2] - 0.08) / 0.05, 0.0, 1.0)
         target_z = target_z + _cl * _lw
@@ -198,21 +198,21 @@ if _es:
 # sugerida 0,65). Gaussianas: oco sob maca, linha da mandibula
 # (gate frontal baixo, z>30mm), nasolabial, canto da boca, vinco
 # do queixo; luz da maca negativa so compensa overlap.
-_ccol = E("CHEEK_COLOR", 0.65)
+_ccol = E("CHEEK_COLOR", 0.95)
 if _ccol:
     def _g(cx, sx, cy, sy):
         return np.exp(-0.5 * ((np.abs(pos[:, 0]) - cx) / sx) ** 2) \
             * np.exp(-0.5 * ((pos[:, 1] - cy) / sy) ** 2)
     _fr = np.clip((pos[:, 2] - 0.07) / 0.05, 0.0, 1.0)
     _fr_jaw = np.clip((pos[:, 2] - 0.03) / 0.05, 0.0, 1.0)
-    _shade = (0.16 * _g(0.055, 0.024, 1.578, 0.020)
+    _shade = (0.20 * _g(0.055, 0.024, 1.578, 0.020)
               + 0.10 * _g(0.031, 0.007, 1.598, 0.018)
               + 0.08 * _g(0.026, 0.006, 1.586, 0.008)
               + 0.10 * np.exp(-0.5 * (pos[:, 0] / 0.020) ** 2)
               * np.exp(-0.5 * ((pos[:, 1] - 1.562) / 0.007) ** 2)
               - 0.05 * _g(0.042, 0.024, 1.615, 0.022)) * _fr \
         + 0.13 * _g(0.050, 0.022, 1.552, 0.013) * _fr_jaw
-    _shade = np.clip(_shade, 0.0, 0.24) * _ccol
+    _shade = np.clip(_shade, 0.0, 0.30) * _ccol
     col = col * (1.0 - _shade[:, None] * np.array([1.0, 0.93, 0.90])[None, :])
     print("CHEEK_COLOR", _ccol, "shade max", float(_shade.max()),
           "verts>0.05", int((_shade > 0.05).sum()))
@@ -686,9 +686,9 @@ for p in g["meshes"][HEAD]["primitives"]:
             # falloff suave centro->borda, sem risco.
             _sd = 1.0 if vp[:, 0].mean() >= 0 else -1.0
             _cx = _sd * E("BLUSH_CX", 0.037)
-            _cy = E("BLUSH_CY", 1.620)
-            _rx = E("BLUSH_RX", 0.030)
-            _ry = E("BLUSH_RY", 0.021)
+            _cy = E("BLUSH_CY", 1.614)
+            _rx = E("BLUSH_RX", 0.034)
+            _ry = E("BLUSH_RY", 0.024)
             _u = (vp[:, 0] - vp[:, 0].min()) / max(vp[:, 0].max() - vp[:, 0].min(), 1e-9) * 2.0 - 1.0
             _v = (vp[:, 1] - vp[:, 1].min()) / max(vp[:, 1].max() - vp[:, 1].min(), 1e-9) * 2.0 - 1.0
             # Disco: comprime cantos do retangulo p/ elipse (sqrt map).
@@ -697,7 +697,7 @@ for p in g["meshes"][HEAD]["primitives"]:
             vp[:, 0] = _cx + _u * _k * _rx
             vp[:, 1] = _cy + _v * _k * _ry
             bz = skin_z_at(vp[:, :2])
-            vp[:, 2] = bz + E("BLUSH_ZOFF", 0.0008)
+            vp[:, 2] = bz + E("BLUSH_ZOFF", 0.0022)
             write_acc(p["attributes"]["POSITION"], vp.astype("f4"))
             _transfer_skin_weights(p, vp)
             if E("CHEEK_MORPH_FIX", 0) and E("CHEEK_MORPH", 1):
@@ -724,16 +724,16 @@ for p in g["meshes"][HEAD]["primitives"]:
                           float(np.linalg.norm(_delta, axis=1).max()))
             m_obj = g["materials"][p["material"]]
             m_obj["pbrMetallicRoughness"]["baseColorFactor"] = srgb2lin(
-                [0.98, E("BLUSH_TINT_G", 0.50), 0.52, 1.0])
+                [0.98, E("BLUSH_TINT_G", 0.60), 0.55, 1.0])
             if "COLOR_0" in p["attributes"]:
                 _bc = acc(p["attributes"]["COLOR_0"]).astype(np.float64)
                 if _bc.shape[1] == 4:
                     _dx = (vp[:, 0] - _cx) / _rx
                     _dy = (vp[:, 1] - _cy) / _ry
                     _r2 = np.clip(_dx * _dx + _dy * _dy, 0.0, 1.0)
-                    _fall = (1.0 - _r2) ** E("BLUSH_FALLOFF", 1.6)
+                    _fall = (1.0 - _r2) ** E("BLUSH_FALLOFF", 2.0)
                     _bc[:, :3] = 1.0
-                    _bc[:, 3] = E("BLUSH_ALPHA_MAX", 0.58) * _fall
+                    _bc[:, 3] = E("BLUSH_ALPHA_MAX", 0.40) * _fall
                     write_acc(p["attributes"]["COLOR_0"], _bc.astype("f4"))
                     print("Blush radial cx", _cx, "cy", _cy, "rx", _rx,
                           "ry", _ry, "alpha_max", _bc[:, 3].max(),
@@ -755,6 +755,40 @@ for p in g["meshes"][HEAD]["primitives"]:
                 if _bc.shape[1] == 4:
                     _bc[:, 3] = np.clip(_bc[:, 3] * _ba, 0.0, 1.0)
                     write_acc(p["attributes"]["COLOR_0"], _bc.astype("f4"))
+
+# Morph sorriso (2026-12-22 cena neutra): smile do mixer nao tinha
+# consumidor (sorriso lia igual a neutra na folha). Maca sobe/sai e
+# canto da pele acompanha; boca.fonte ganha o mesmo target abaixo
+# (cantos sobem/saem). Expressao, nao contato: mixer dirige pelo
+# sinal smile; contato continua mandando em boca_abre/bochecha.
+if E("SMILE_MORPH", 1):
+    _sm_up = E("SMILE_CHEEK_UP", 0.006)
+    for p in g["meshes"][HEAD]["primitives"]:
+        nm = g["materials"][p["material"]].get("name")
+        vp = acc(p["attributes"]["POSITION"]).astype(np.float64)
+        delta = np.zeros_like(vp)
+        if nm in ("skin.face.003", "rosto.blush", "rosto.blush.001"):
+            _dx = (np.abs(vp[:, 0]) - 0.042) / 0.030
+            _dy = (vp[:, 1] - 1.608) / 0.028
+            _w = np.clip(1.0 - (_dx * _dx + _dy * _dy), 0.0, 1.0)
+            _w = _w * _w * (3.0 - 2.0 * _w)
+            if nm == "skin.face.003":
+                _w = _w * ss(0.06, 0.11, vp[:, 2])
+                _cx2 = (np.abs(vp[:, 0]) - 0.030) / 0.012
+                _cy2 = (vp[:, 1] - 1.588) / 0.010
+                _wc = np.clip(1.0 - (_cx2 * _cx2 + _cy2 * _cy2), 0.0, 1.0)
+                _wc = _wc * _wc * (3.0 - 2.0 * _wc) * ss(0.10, 0.14, vp[:, 2])
+                delta[:, 1] += 0.005 * _wc
+                delta[:, 0] += np.sign(vp[:, 0]) * 0.003 * _wc
+            delta[:, 1] += _sm_up * _w
+            delta[:, 0] += np.sign(vp[:, 0]) * 0.004 * _w
+            delta[:, 2] += 0.004 * _w
+        p.setdefault("targets", []).append(
+            dict(POSITION=add_acc(delta.astype("f4"), "VEC3", 5126)))
+    _extras = g["meshes"][HEAD].setdefault("extras", {})
+    _extras.setdefault("targetNames", []).append("sorriso")
+    g["meshes"][HEAD].setdefault("weights", []).append(0.0)
+    print("Morph sorriso cabeca: cheek_up", _sm_up)
 
 # Rebuild boca.fonte cleanly: neutral narrow rest slit flush on skin.face.003,
 # opening cleanly to shaft size via morph target boca_abre + dark interior bag.
@@ -780,14 +814,21 @@ if E("REBUILD_BOCA", 1):
                     if E("MOUTH_REST_GRAD_V2", 1) else
                     [0.0102, 0.0072, 0.0042, 0.0060, 0.0140,
                      0.0160, 0.0150, 0.0130, 0.0110, 0.0080])
-        _grad_s = E("MOUTH_REST_GRAD_S", 1.0)
+        _grad_s = E("MOUTH_REST_GRAD_S", 0.68)
+        _bag_rest_s = E("MOUTH_BAG_REST_S", 0.72)
+        _bag_rest_z = E("MOUTH_BAG_REST_Z", -0.009)
         def _rest_half(li, ry):
-            return _rest_ry[li] * _grad_s if _grad else ry * _rest_sy
+            # Bolsa (li>=3) contida em repouso (sonda 2026-12-22 cena
+            # neutra: topo da bolsa 3mm acima do rim lia trapezio preto
+            # sobre a boca; some escondendo rosto.boca.bolsa). Morph
+            # abre o resto, stretch segue < p99 do graduado.
+            h = _rest_ry[li] * _grad_s if _grad else ry * _rest_sy
+            return h * _bag_rest_s if li >= 3 else h
         _loops = [
             (0.036, 0.145, 0.1455, (1.00, 1.00, 1.00)),
-            (0.031, 0.055, 0.1505, (0.99, 0.96, 0.95)),
-            (0.025, 0.015, 0.1520, (0.90, 0.66, 0.62)),
-            (0.023, 0.010, 0.1485, (0.66, 0.34, 0.32)),
+            (0.032, 0.055, 0.1505, (0.99, 0.96, 0.95)),
+            (0.027, 0.015, 0.1520, (0.90, 0.66, 0.62)),
+            (0.024, 0.010, 0.1485, (0.66, 0.34, 0.32)),
             (0.021, 0.006, 0.1450, (0.48, 0.18, 0.18)),
             (0.0195, 0.005, 0.1280, (0.26, 0.075, 0.08)),
             (0.0170, 0.0046, 0.1100, (0.18, 0.045, 0.05)),
@@ -822,7 +863,7 @@ if E("REBUILD_BOCA", 1):
             for k in range(_seg):
                 a = 2.0 * math.pi * k / _seg
                 ca, sa = math.cos(a), math.sin(a)
-                _sp = E("MOUTH_SHAPE_P", 0.50) # 0.0.5ib boca superelipse cantos/abertura
+                _sp = E("MOUTH_SHAPE_P", 0.70) # 0.0.5ib boca superelipse cantos/abertura
                 x = math.copysign(abs(ca) ** _sp, ca) * rx * _sx
                 y = _cy + math.copysign(abs(sa) ** _sp, sa) * _rest_half(li, ry) * (1.10 if sa > 0 else 0.95)
                 if li <= 2:
@@ -830,8 +871,10 @@ if E("REBUILD_BOCA", 1):
                     zz = sz + (0.0002 if li == 0 else (0.0004 if li == 1 else -0.0002))
                 else:
                     zz = z0 - 0.008 * (x / max(rx * _sx, 1e-6)) ** 2 - 0.028 * max(0.0, 0.145 - z0) / 0.065
+                    if li >= 3:
+                        zz += _bag_rest_z
                 out_v.append([x, y, zz])
-                _pale = [(1.00,1.00,1.00),(0.98,0.80,0.78),(0.95,0.62,0.60),(0.85,0.45,0.44)]
+                _pale = [(1.00,1.00,1.00),(0.92,0.48,0.46),(0.86,0.34,0.33),(0.72,0.24,0.23)]
                 _cc = _pale[li] if (E("MOUTH_LIP_PALE", 1) and li < 4) else col_l
                 out_c.append([_cc[0], _cc[1], _cc[2], 1.0])
             return out_v, out_c
@@ -858,7 +901,8 @@ if E("REBUILD_BOCA", 1):
                     out_a[i, 2] = vs_a[i, 2] + E("MOUTH_RIM_FWD", -0.002) * prof
                 else:
                     # 0.0.5ih bolsa recua atras do selo ao abrir (nao le solta no perfil)
-                    out_a[i, 2] = vs_a[i, 2] - E("MOUTH_BAG_RETREAT", 0.018) * prof * min((li - 2) / 3.0, 1.0)
+                    # compensa a contencao de repouso: aberto igual ao de antes
+                    out_a[i, 2] = vs_a[i, 2] - _bag_rest_z * prof - E("MOUTH_BAG_RETREAT", 0.018) * prof * min((li - 2) / 3.0, 1.0)
             return (out_a - vs_a).astype("f4")
         def _b_targets(vs, ix, loop0):
             d = _b_delta(vs, loop0)
@@ -873,7 +917,23 @@ if E("REBUILD_BOCA", 1):
                     return np.where(ln > 1e-9, n / np.maximum(ln, 1e-9), np.array([0, 0, 1.0], "f4"))
                 dn = (_nrms(np.asarray(vs, dtype=float) + d) - _nrms(vs)).astype("f4")
                 t["NORMAL"] = add_acc(dn, "VEC3", 5126)
-            return [t]
+            if not E("SMILE_MORPH", 1):
+                return [t]
+            vs_a = np.asarray(vs, dtype=np.float64)
+            sd = np.zeros_like(vs_a)
+            for i in range(len(vs_a)):
+                li = min(loop0 + i // _seg, len(_loops) - 1)
+                if li > 3 or (loop0 > 0 and i == len(vs_a) - 1):
+                    continue
+                a = 2.0 * math.pi * (i % _seg) / _seg
+                ca, sa = math.cos(a), math.sin(a)
+                corner = abs(ca) ** 4
+                sd[i, 1] += E("SMILE_CORNER_UP", 0.007) * corner
+                sd[i, 0] += math.copysign(E("SMILE_CORNER_OUT", 0.0035) * corner, ca)
+                if sa < -0.7:
+                    sd[i, 1] -= 0.002 * (-sa)
+            ts = dict(POSITION=add_acc(sd.astype("f4"), "VEC3", 5126))
+            return [t, ts]
         def _b_band(specs, mat_i, loop0):
             vs, cs, ix = [], [], []
             for li_o, spec in enumerate(specs):
@@ -907,7 +967,7 @@ if E("REBUILD_BOCA", 1):
         _bag_p = make_prim(np.array(_bv), np.array(_bi), _bag_mat_i, colors=np.array(_bc), flat_normal=False, jnt_arr=_bj, wgt_arr=_bw)
         _bag_p["targets"] = _b_targets(_bv, _bi, 3)
         g["meshes"][_boca_mesh_i]["primitives"] = [_rim_p, _bag_p]
-        g["meshes"][_boca_mesh_i]["extras"] = dict(targetNames=["boca_abre"])
+        g["meshes"][_boca_mesh_i]["extras"] = dict(targetNames=["boca_abre", "sorriso"] if E("SMILE_MORPH", 1) else ["boca_abre"])
         print("Rebuilt boca.fonte cleanly: neutral slit + open shaft bag")
 
     # Retract legacy head.002 mouth/tongue/teeth/skin.lips deep behind boca.fonte so nothing pokes at rest.

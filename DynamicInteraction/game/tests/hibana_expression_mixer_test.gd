@@ -1,8 +1,8 @@
 extends SceneTree
 ## Mixer de expressao (facelab r3, Claude) sobre o GLB real da arvore.
-## Morphs faciais reais: boca_abre + palpebra_semicerrada (lid_half/
-## blink com consumidor desde 2026-12-22); smile/brow/gaze seguem
-## sinais sem consumidor (residual declarado). Arbitragem com
+## Morphs faciais reais: boca_abre + palpebra_semicerrada + sorriso
+## (smile com consumidor desde 2026-12-22 cena neutra); brow/gaze
+## seguem sinais sem consumidor (residual declarado). Arbitragem com
 ## contato: max(expressao, contato) -- expressao nunca abaixa a boca
 ## que a fisica de contato abriu na blow_grossa.
 const Mixer = preload("res://ui/menu_v2/hibana_expression_mixer.gd")
@@ -30,6 +30,12 @@ func _run() -> void:
 	else:
 		failures.append("boca_abre_ausente")
 		print("FAIL boca_abre_existe")
+
+	if morphs.has("sorriso"):
+		print("PASS sorriso_existe")
+	else:
+		failures.append("sorriso_ausente")
+		print("FAIL sorriso_existe")
 
 	# Bocejo manda sozinho fora de contato.
 	m.set_expression("bocejo")

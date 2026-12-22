@@ -7,18 +7,21 @@ extends RefCounted
 ## _update_lip_ring (pose_stage.gd) aplica max(expressão, contato).
 ## lid_half/blink têm consumidor desde 2026-12-22: morph
 ## palpebra_semicerrada na fonte (olho assado tem peso zero nos
-## ossos DEF-lid.*, osso não fecha olho assado). smile/brow/gaze
-## seguem sinais sem consumidor (residual declarado).
+## ossos DEF-lid.*, osso não fecha olho assado). smile ganhou
+## consumidor 2026-12-22 (cena neutra): morph sorriso na fonte
+## (cantos da boca sobem/saem + maçã sobe, boca.fonte e Plane.011).
+## brow/gaze seguem sinais sem consumidor (residual declarado).
 ##
-## Inventário no GLB vigente: `boca_abre` (mesh boca.fonte) e
-## `palpebra_semicerrada` (mesh Plane.011, prims olho/socket/lash;
-## demais prims delta zero). Não existem morphs de sorriso ou
-## sobrancelha — inventar preset sobre morph inexistente seria
-## remendo de papel. Por isso:
-##  - `boca_abre` e `palpebra_semicerrada` são dirigidos de verdade;
-##  - `smile`, `brow_raise`, `gaze_yaw/pitch` são SINAIS sem
-##    consumidor ainda. Quem integra liga o sinal; este arquivo
-##    não finge que o morph existe.
+## Inventário no GLB vigente: `boca_abre` + `sorriso` (mesh
+## boca.fonte), `palpebra_semicerrada` + `bochecha_contato` +
+## `sorriso` (mesh Plane.011). Não existe morph de sobrancelha —
+## inventar preset sobre morph inexistente seria remendo de papel.
+## Por isso:
+##  - `boca_abre`, `palpebra_semicerrada` e `smile` (morph sorriso)
+##    são dirigidos de verdade;
+##  - `brow_raise`, `gaze_yaw/pitch` são SINAIS sem consumidor
+##    ainda. Quem integra liga o sinal; este arquivo não finge que
+##    o morph existe.
 ##
 ## Arbitragem com a física de contato (regra dura, não brigar):
 ## na blow_grossa quem manda em `boca_abre` é o contato
@@ -40,7 +43,7 @@ const PRESETS := {
 	"semicerrado": {"lid_half": 0.62},
 	"sorriso": {"smile": 0.8, "lid_half": 0.25, "boca_abre": 0.08},
 	"bocejo": {"boca_abre": 0.85, "lid_half": 0.55},
-	"fala": {"boca_abre": 0.30, "smile": 0.15}, # + envelope em step()
+	"fala": {"boca_abre": 0.42, "smile": 0.15}, # + envelope em step()
 	"vergonha": {"lid_half": 0.6, "smile": 0.3, "boca_abre": 0.05},
 	"surpresa": {"boca_abre": 0.45, "brow_raise": 0.8, "lid_half": -0.3},
 }
@@ -64,6 +67,7 @@ var _lid_mi: MeshInstance3D = null
 var _lid_idx: int = -1
 var _cheek_mi: MeshInstance3D = null
 var _cheek_idx: int = -1
+var _smile_mis: Array = [] # [MeshInstance3D, idx] boca.fonte + Plane.011
 var morphs_encontrados: PackedStringArray = []
 
 func _init() -> void:
@@ -79,6 +83,7 @@ func bind(model: Node) -> PackedStringArray:
 	_lid_idx = -1
 	_cheek_mi = null
 	_cheek_idx = -1
+	_smile_mis.clear()
 	if model == null:
 		return morphs_encontrados
 	for node in model.find_children("*", "MeshInstance3D", true, false):
@@ -97,6 +102,8 @@ func bind(model: Node) -> PackedStringArray:
 			elif nome == "bochecha_contato":
 				_cheek_mi = mi
 				_cheek_idx = b
+			elif nome == "sorriso":
+				_smile_mis.append([mi, b])
 	return morphs_encontrados
 
 func set_expression(nome: String, intensidade: float = 1.0) -> void:
@@ -170,6 +177,11 @@ func apply(sinais: Dictionary, contato_boca_abre: float = -1.0,
 	if _cheek_mi != null and _cheek_idx >= 0:
 		_cheek_mi.set_blend_shape_value(_cheek_idx,
 			clampf(contato_bochecha, 0.0, 1.0) if contato_bochecha >= 0.0 else 0.0)
+	# Sorriso: morph na fonte dirigido pelo sinal smile (expressão;
+	# contato não usa este canal, sem briga com a física).
+	var smile_v := clampf(float(sinais.get("smile", 0.0)), 0.0, 1.0)
+	for par in _smile_mis:
+		(par[0] as MeshInstance3D).set_blend_shape_value(int(par[1]), smile_v)
 	# Pálpebra: max(expressão, contato) como a boca — física manda,
 	# expressão nunca abre o olho que o contato semicerrou. Blink
 	# fecha por cima de tudo, momentâneo.

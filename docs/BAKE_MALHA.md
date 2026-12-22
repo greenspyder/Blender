@@ -69,10 +69,12 @@ Três regras que mordem:
 
 ## Prova de rebake
 
-Md5 vigente do GLB da árvore (2026-12-22, lobo de bochecha
-baixo + cor + retreat, cavidade contida no runtime):
-`aa8f8d6d3e831fc66cf8460a1c40b806`, 22.493.852 bytes.
-Anterior: `2b1649d284732849e7504393e023b6c6`, 22.493.744
+Md5 vigente do GLB da árvore (2026-12-22 cena neutra: bolsa
+contida em repouso, blush macio, morph sorriso):
+`f370056adbdaf9685497275f562d222e`, 22.813.776 bytes.
+Anterior: `aa8f8d6d3e831fc66cf8460a1c40b806`, 22.493.852 bytes
+(lobo de bochecha baixo + cor + retreat); antes dele:
+`2b1649d284732849e7504393e023b6c6`, 22.493.744
 bytes (blush radial + morph de bochecha); antes dele: `5831929d97c6a422bcb982ec69087705`, 22.179.700
 bytes (morph de pálpebra); antes dele:
 `eb7822074b6e881ce40cc8cbe37db4aa`, 21.865.512 bytes (repouso
@@ -138,6 +140,25 @@ preto triangular da cavidade na funda (persiste com `SEAL_A=0`,
 selo grande só mancha) e mancha preta no perfil oposto;
 morphfix faz o blush acompanhar mas vira mancha rosa forte com
 ponta rosa junto à boca.
+**Cena neutra boca/bochecha (2026-12-22, folha
+boca-bochecha-neutra):** trapézio preto sobre a boca era a bolsa
+`rosto.boca.bolsa` vazando acima do rim em repouso (sonda esconder:
+some sem bolsa, persiste sem nariz/blush/lineart/dentes) — bolsa
+contida em repouso (`HF_MOUTH_BAG_REST_S=0,72`,
+`HF_MOUTH_BAG_REST_Z=-0,009`, morph compensa e abre igual),
+repouso menor (`HF_MOUTH_REST_GRAD_S=0,68`, shape p 0,70), lábio
+saturado/largo nos loops 1–3. Blush: alpha máx 0,40, falloff 2,0,
+disco 34×24 mm em y1,614, zoff 2,2 mm (mancha era disco afundando
+na pele; diagonal rosa do perfil era o blush subindo a encosta do
+focinho — some com alpha macio). Maçã: `SOFT_CHEEK_Z=0,020` em
+y1,605, lobo baixo 0,018, `CHEEK_COLOR=0,95`. Morph `sorriso`
+novo na fonte (boca.fonte cantos +6,3 mm a dose 0,8, Plane.011
+maçã sobe) dirigido pelo sinal smile do mixer — sorriso lia igual
+à neutra antes. Fala preset `boca_abre` 0,30→0,42. Residual
+honesto: boca ainda fina/anel pálido em repouso, fala com interior
+pálido (banda do rim esticada + fenda da pele pequena), bochecha
+frontal ainda parede, focinho em bloco no perfil.
+
 **Resolvido e default (2026-12-22, folha cavidade-lobo):** o
 buraco preto era o elipsoide runtime `OralCavity` furando a
 parede quando o lobo baixa (sonda esconder = buraco some).
