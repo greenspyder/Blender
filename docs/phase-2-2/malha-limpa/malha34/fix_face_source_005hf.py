@@ -1083,6 +1083,60 @@ if _r2:
     pos_arr = _pp.astype(np.float32)
     print("ROUND2", _r2, "fill_max_mm", float((0.0050 * _fill).max() * 1000))
 
+
+# Rosto arco/massa (2026-12-22 noite, veredito Lucas pos-8b8ed8c:
+# parede frontal larga/vazia olho->boca, focinho perfil, nariz
+# fraco, terco inferior longo/quadrado). Bloco pos-ROUND2 na fonte:
+# maca avanca (massa vertical olho-boca, blush conforma depois),
+# focinho lateral recua, coluna central nariz->boca avanca, ponte
+# do nariz em relevo na pele, queixo comprime p/ cima (arco curto),
+# canto da mandibula arredonda p/ dentro. Default rosto-arco;
+# HF_FACE3=0 + envs antigos reproduz 6c16421f. Contato intacto.
+_f3 = E("FACE3", 1.0) # default rosto-arco; 0 = anterior
+if _f3:
+    _pp = pos_arr.astype(np.float64)
+    _ax = np.abs(_pp[:, 0]); _sg = np.sign(_pp[:, 0])
+    _fr = ss(0.070, 0.110, _pp[:, 2])
+    def _g(c, w, v):
+        return np.exp(-0.5 * ((v - c) / w) ** 2)
+    _apple = _g(0.040, 0.019, _ax) * _g(1.620, 0.017, _pp[:, 1]) * _fr
+    _pp[:, 2] += _f3 * E("FACE3_APPLE_Z", 0.005) * _apple
+    _muz = _g(0.048, 0.016, _ax) * _g(1.598, 0.014, _pp[:, 1]) * _fr
+    _pp[:, 2] -= _f3 * E("FACE3_MUZZLE_Z", 0.0035) * _muz
+    _col = _g(0.0, 0.011, _pp[:, 0]) * _g(1.602, 0.012, _pp[:, 1]) * _fr
+    _pp[:, 2] += _f3 * E("FACE3_COL_Z", 0.0020) * _col
+    _bridge = _g(0.0, 0.0055, _pp[:, 0]) * _g(1.650, 0.016, _pp[:, 1]) * _fr
+    _tip = _g(0.0, 0.008, _pp[:, 0]) * _g(1.632, 0.007, _pp[:, 1]) * _fr
+    _pp[:, 2] += _f3 * (E("FACE3_BRIDGE_Z", 0.0012) * _bridge
+                        + E("FACE3_TIP_Z", 0.0008) * _tip)
+    _chin_m = ss(0.0, 0.050, _pp[:, 2]) * (1.0 - ss(0.070, 0.090, _ax)) \
+        * ss(1.500, 1.530, _pp[:, 1]) * (1.0 - ss(1.578, 1.590, _pp[:, 1]))
+    _pp[:, 1] += _f3 * E("FACE3_CHIN_K", 0.20) \
+        * np.clip(1.586 - _pp[:, 1], 0.0, None) * _chin_m
+    _jaw = _g(0.062, 0.014, _ax) * _g(1.578, 0.016, _pp[:, 1]) \
+        * ss(0.020, 0.060, _pp[:, 2])
+    _pp[:, 0] -= _sg * _f3 * E("FACE3_JAW_X", 0.0030) * _jaw
+    _pp[:, 2] += _f3 * E("FACE3_JAW_Z", 0.0015) * _jaw
+    pos_arr = _pp.astype(np.float32)
+    # normais geometricas misturadas p/ relevo ler na luz
+    if "_tri" in globals():
+        _gn = np.zeros_like(_pp)
+        _fn = np.cross(_pp[_tri[:, 1]] - _pp[_tri[:, 0]],
+                       _pp[_tri[:, 2]] - _pp[_tri[:, 0]])
+        for _k in range(3):
+            np.add.at(_gn, _tri[:, _k], _fn)
+        _gl = np.linalg.norm(_gn, axis=1, keepdims=True)
+        _nn0 = np.asarray(new_nrm, dtype=np.float64)
+        _gn = np.where(_gl > 1e-12, _gn / np.maximum(_gl, 1e-12), _nn0)
+        _flip = np.sum(_gn * _nn0, axis=1) < 0.0
+        _gn[_flip] *= -1.0
+        _nb = E("FACE3_NBLEND", 0.55) * min(_f3, 1.0)
+        _mask = np.clip(_apple + _muz + _col + _bridge + _tip + _jaw, 0.0, 1.0)
+        _nn = _nn0 * (1.0 - (_nb * _mask)[:, None]) + _gn * (_nb * _mask)[:, None]
+        _nn = _nn / np.maximum(np.linalg.norm(_nn, axis=1, keepdims=True), 1e-9)
+        new_nrm = list(_nn)
+    print("FACE3", _f3, "apple_max_mm", float(_apple.max() * 1000) / 1000)
+
 assert len(pos_arr) < 65535, len(pos_arr)
 p0["attributes"]["POSITION"] = add_acc(pos_arr, "VEC3", 5126)
 p0["attributes"]["NORMAL"] = add_acc(np.asarray(new_nrm, dtype=np.float32), "VEC3", 5126)
@@ -1369,6 +1423,11 @@ for p in g["meshes"][HEAD]["primitives"]:
     if nm in ("rosto.face_nose", "rosto.face_nose_tip"):
         vp = acc(p["attributes"]["POSITION"]).astype(np.float64)
         vp[:, 1] += E("NOSE_DY", -0.005)
+        if E("NOSE3", 1.0):
+            # ponte: linha do nariz estica p/ cima a partir da ponta
+            _ny = 1.631 + E("NOSE_DY", -0.005)
+            vp[:, 1] = _ny + (vp[:, 1] - _ny) * E("NOSE3_SY", 1.35)
+            vp[:, 0] *= E("NOSE3_SX", 1.2)
         nz = skin_z_at(vp[:, :2])
         vp[:, 2] = nz + (E("NOSE_TIP_ZOFF", 0.0006) if nm == "rosto.face_nose_tip" else E("NOSE_ZOFF", 0.0008))
         write_acc(p["attributes"]["POSITION"], vp.astype("f4"))
@@ -1434,7 +1493,7 @@ for p in g["meshes"][HEAD]["primitives"]:
                     _fall = (1.0 - _r2) ** E("BLUSH_FALLOFF", 3.2)
                     _bc[:, :3] = 1.0
                     # cena neutra sombreada: alpha 0,22/falloff 3,2 (disco lia redondo)
-                    _bc[:, 3] = E("BLUSH_ALPHA_MAX", 0.10) * _fall # bochecha-massa: disco discreto
+                    _bc[:, 3] = E("BLUSH_ALPHA_MAX", 0.16) * _fall # rosto-arco: massa olho-boca; 0.10 = anterior
                     write_acc(p["attributes"]["COLOR_0"], _bc.astype("f4"))
                     print("Blush radial cx", _cx, "cy", _cy, "rx", _rx,
                           "ry", _ry, "alpha_max", _bc[:, 3].max(),
@@ -1537,7 +1596,7 @@ if E("REBUILD_BOCA", 1):
         _bag_mat_i = add_mat("rosto.boca.bolsa", [0.16 + 0.55 * _bm, 0.04 + 0.30 * _bm, 0.045 + 0.30 * _bm, 1.0])
         _cy = E("MOUTH_CY", 1.586)
         _seg = 40
-        _sx = E("MOUTH_SX_FIX", 0.60) # parede-selo: boca mais estreita, menos placa; 0.70 = anterior
+        _sx = E("MOUTH_SX_FIX", 0.72) # rosto-arco: boca le boca, nao placa; 0.60 = anterior
         _rest_sy = E("MOUTH_REST_SY_FIX", 0.07)
         # Repouso graduado (2026-12-22, default vigente): fenda achatada
         # esticava p99 13,1x/57,4x no morph; meia-altura de repouso por
@@ -1659,7 +1718,7 @@ if E("REBUILD_BOCA", 1):
                 if _deep and li in (1, 2, 3):
                     _dk = [(0.88,0.34,0.34),(0.78,0.20,0.20),(0.62,0.13,0.14)][li - 1]
                     _pale[li] = tuple(_pale[li][k] * (1.0 - _deep) + _dk[k] * _deep for k in range(3))
-                _desat = E("MOUTH_LIP_DESAT", 0.85) # oval-espinho: repouso rosa-pele; 0.55 = anterior
+                _desat = E("MOUTH_LIP_DESAT", 0.55) # rosto-arco: labio le; 0.85 = anterior
                 if _desat and li in (1, 2, 3):
                     _dk2 = [(0.94, 0.66, 0.60), (0.92, 0.58, 0.52), (0.85, 0.44, 0.40)][li - 1]
                     _pale[li] = tuple(_pale[li][k] * (1.0 - _desat) + _dk2[k] * _desat for k in range(3))
@@ -1907,7 +1966,7 @@ roots = np.array([find(i) for i in range(len(mv))])
 lock_lum = np.ones(len(mv), dtype=np.float64)
 
 _stag = E("MINT_STAGGER", 0.085)
-_fringe_trim = E("MINT_FRINGE_TRIM", 0.004)
+_fringe_trim = E("MINT_FRINGE_TRIM", 0.006) # rosto-arco; 0.004 = anterior
 for r in np.unique(roots):
     m = roots == r
     if m.sum() < 40:
@@ -1918,7 +1977,7 @@ for r in np.unique(roots):
     if c[1] > 1.66 and c[2] > 0.04:
         bw = np.clip((1.70 - mv[m, 1]) / 0.04, 0.0, 1.0)
         mv[m, 1] += _fringe_trim * h * bw * bw
-        _sep = E("MINT_FRINGE_SEP", -0.7)
+        _sep = E("MINT_FRINGE_SEP", 0.25) # rosto-arco: ponta de mecha afunila; -0.7 = placa anterior
         mv[m, 0] += (c[0] - mv[m, 0]) * _sep * bw * bw
         mv[m, 2] += E("MINT_FRINGE_ZSEP", 0.0) * (h - 0.5) * bw
         continue
@@ -1936,6 +1995,25 @@ for r in np.unique(roots):
     if _lt:
         mv[m, 0] = c[0] + (mv[m, 0] - c[0]) * (1.0 - _lt * low * low)
         mv[m, 2] = c[2] + (mv[m, 2] - c[2]) * (1.0 - _lt * 0.7 * low * low)
+
+
+# Franja arco/mechas (2026-12-22 noite): borda inferior em arco
+# (laterais sobem p/ tempora, centro fica), pontas de mecha em
+# dente suave, fundo da franja curva p/ frente. Default
+# rosto-arco; HF_FRINGE3=0 = anterior.
+_fg3 = E("FRINGE3", 1.0) # default rosto-arco; 0 = anterior
+if _fg3:
+    _bw = np.clip((1.720 - mv[:, 1]) / 0.055, 0.0, 1.0) ** 2 \
+        * ss(0.090, 0.130, mv[:, 2]) * ss(1.640, 1.675, mv[:, 1])
+    mv[:, 1] += _fg3 * E("FRINGE3_ARC", 0.020) \
+        * np.clip(np.abs(mv[:, 0]) / 0.090, 0.0, 1.0) ** 2.2 * _bw
+    _bw2 = np.clip((1.705 - mv[:, 1]) / 0.040, 0.0, 1.0) ** 2 \
+        * ss(0.090, 0.130, mv[:, 2]) * ss(1.640, 1.675, mv[:, 1])
+    _tooth = (0.5 + 0.5 * np.cos(mv[:, 0] * 2.0 * np.pi
+                                  / E("FRINGE3_PERIOD", 0.021))) ** 2
+    mv[:, 1] -= _fg3 * E("FRINGE3_TIP", 0.0045) * _tooth * _bw2
+    mv[:, 2] += _fg3 * E("FRINGE3_CURL_Z", 0.006) * _bw
+    print("FRINGE3", _fg3, "bw_max", float(_bw.max()))
 
 # Clean anime hair vertex shading (low stripe amp so back hair reads sleek, not corduroy).
 ph = 0.5 + 0.5 * np.cos(mv[:, 0] * E("MINT_STRIPE_K", 120.0) + mv[:, 2] * 30.0)

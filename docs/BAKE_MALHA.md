@@ -69,7 +69,21 @@ Três regras que mordem:
 
 ## Prova de rebake
 
-Md5 vigente do GLB da árvore (2026-12-22 rosto-redondo, folha
+Md5 vigente do GLB da árvore (2026-12-22 rosto-arco: franja em
+arco/mechas na fonte `HF_FRINGE3=1` arco 20 mm/dente 4,5 mm +
+`MINT_FRINGE_SEP=0,25` ponta afunila (era placa -0,7), massa
+vertical olho-boca `HF_FACE3=1` maçã +5 mm/focinho lateral
+-3,5 mm/coluna central +2 mm/ponte nariz relevo 1,2 mm +
+`HF_NOSE3=1` linha SY1,35, queixo comprime K0,20, canto
+mandíbula arredonda; boca lê boca `MOUTH_SX_FIX=0,72`
+`MOUTH_LIP_DESAT=0,55`, blush `BLUSH_ALPHA_MAX=0,16`; gate
+A=0,22: default == v3 aprovada e envs antigos reproduzem
+`6c16421f…` byte-idêntico, `cmp` limpo; blow funda 150,9 mm
+`no_limite`/retirada 45,9 mm, lateral 0,0, dobra 90,0/2,5°;
+rejeitadas: dente serrilhado 7 mm + ponte linha rosa forte,
+cabelo estreito `MINT_SX=1,0` expõe canto quadrado):
+`8d8a98b3e0fee2fc56e25e84de1202ab`, 23.127.576 bytes.
+Anterior (rosto-redondo): folha
 rosto-redondo: veredito Lucas rosto esqueletico/quadrado sobre
 `92d5812`; bloco novo pós-TOPO_COL `HF_ROUND2=1,6` — massa
 lateral macia fora+frente preenchendo o oco bochecha/mandibula,
