@@ -1,0 +1,78 @@
+# Estado vigente ROSE
+
+Estado: vigente (2026-12-22, rascunhado sobre a ponta `fda54382`).
+Este documento é o dono único de: ponta/foco, medidas que não
+regridem, decisões pendentes e residuais nomeados. Um fato, um dono —
+receita de teste mora em `RODAR_E_TESTAR.md`, folha em `FOLHA.md`,
+bake em `BAKE_MALHA.md`, código em `phase-2-2/GUIA_IA_CODIGO.md`.
+Se o código divergir daqui, o código manda: corrija este documento
+no mesmo tipo de commit ou declare a divergência.
+
+## Ponta e foco
+
+- Repo `greenspyder/Blender`, branch `rose/menu-v2`. A ponta muda a
+  cada rodada: confira `ls-remote` antes de agir; worktree velha
+  não é a ponta. (Ponta ao escrever: `fda54382`, só-de-docs.)
+- Hibana, Menu V2 (`DynamicInteraction/game/`, Godot 4.7.2).
+  V1/BUBUROSTO/Burnice: legado preservado, não é o foco.
+- Foco vigente (Lucas, 2026-12-21): terminar só a `blow_grossa`,
+  física e aparência, até igual à referência técnica adaptada ao
+  3D; `opening`/`amazon`/`ride`/`titjob` só checagem de regressão.
+- 0.1/0.0.5 abertos (~65% na última avaliação conjunta). Fecha só
+  quando Lucas julgar prints sem roupa fiéis ao lado das
+  referências na mesma pose. Sem prova no Galaxy S25, nada está
+  aprovado; teste verde e métrica sem ganho visual não contam
+  como progresso visual (ganho externo pago integra mesmo interno,
+  regressão visual nunca).
+
+## Medidas que não podem regredir (`blow_grossa`)
+
+| Medida | Valor vigente | Leitura |
+|---|---|---|
+| Funda | 150,9 mm, `no_limite` | Inserção profunda no limite anatômico; além não entra (engasgo/retração), nunca pela nuca |
+| Lateral | 0,0 mm | Desvio lateral da peça no eixo; peça recentraliza, não atravessa |
+| Dobra | 25,0° | Curvatura da peça gelatinosa inserida (reta e dura fora, curva com a garganta dentro, visível no raio-X ancorado nela) |
+| Retirada | 45,9 mm | Fase de retirada: boca acompanha/suga, bochecha afunda, lábios puxados pela peça por física; queixo/mandíbula nunca avançam |
+| Fora na funda | 29,8 mm | **Decisão de Lucas pendente** (ver abaixo) |
+
+Lacuna honesta de glossário: relatórios antigos medem
+"profundidade 125,93 mm" na funda com definição diferente da
+"funda 150,9 mm" acima. As duas definições (origem, eixo, fase do
+ciclo, onde o número é lido no código) ainda não estão escritas
+num lugar só — até estarem, não compare números de relatórios de
+eras diferentes nem declare regressão/ganho só por eles. Quem
+fechar o glossário registra aqui: definição, comando/teste que
+mede e relatório que provou o valor.
+
+## Decisões pendentes (dono: Lucas)
+
+- **29,8 mm fora na funda.** Na escala autorizada da peça oral
+  (×0,87/×0,77), sobram 29,8 mm fora. Zerar exige uma de três:
+  encolher mais que o autorizado, passar do limite anatômico ou
+  cobrir o rosto. Nenhuma rodada decide isso sozinha: não encolha
+  além do autorizado nem force a inserção enquanto Lucas não
+  decidir.
+- Prova no Galaxy S25: pendente; sem ela 0.1/0.0.5 seguem abertos.
+
+## Residuais nomeados (não redescobrir, não generalizar entre poses)
+
+- `blow_grossa`: boca/rosto quebrando na inserção (julgamento de
+  Lucas), cobertura radial aberta, bico no perfil, boca ainda
+  estreita/fenda na funda (0.0.5il: altura do rim 43,25 mm,
+  +12,2%, lábios mais legíveis, sem fechar), placa lateral,
+  bochecha plana longa, franja. Rosto intacto primeiro:
+  olho visível e grande, bochecha acompanhando a boca.
+- Fora do foco (só regressão até a `blow_grossa` fechar):
+  `opening` badge/fenda e vagina fora do meio/abrindo pouco,
+  mãos pálidas, mancha da coxa, massa sob a mandíbula, oval
+  escuro na retirada, `amazon` blob.
+- Causas já provadas moram nos relatórios
+  `phase-2-2/fisica-0.0.5/RELATORIO_005*.md` (mais recente manda)
+  e nas armadilhas do guia; não reabra causa provada sem sonda nova.
+
+## Como atualizar este documento
+
+Toda rodada que mudar ponta, medida, decisão ou residual atualiza
+a linha correspondente aqui no mesmo commit (ou no commit
+só-de-docs seguinte) e ganha uma linha no `INDEX.md`. Medida nova
+sem definição não entra: número sem origem vira regressão falsa.

@@ -13,7 +13,7 @@ o detalhe mora nos documentos linkados, não aqui.
   poses só checagem de regressão.
 - 0.1/0.0.5 abertos: sem prova no Galaxy S25, nada está aprovado.
   Teste verde e métrica sem ganho visual não contam como progresso.
-- Medidas que não regridem e decisões pendentes: ver o guia abaixo.
+- Medidas que não regridem e decisões pendentes: ver [docs/ESTADO.md](docs/ESTADO.md).
 
 ## Leia conforme a tarefa (só o que ela exigir)
 
@@ -24,6 +24,7 @@ o detalhe mora nos documentos linkados, não aqui.
 | Rodar testes / import / pacote | [docs/RODAR_E_TESTAR.md](docs/RODAR_E_TESTAR.md) |
 | Folha / validação visual | [docs/FOLHA.md](docs/FOLHA.md) |
 | Bake / malha fonte | [docs/BAKE_MALHA.md](docs/BAKE_MALHA.md) |
+| Estado, medidas, decisões pendentes | [docs/ESTADO.md](docs/ESTADO.md) |
 | Quem chama quem no Menu V2 | [ARCHITECTURE.md](ARCHITECTURE.md) (topo; «Legado V1» não conferido) |
 | Malha × remendo, casca velha | [docs/phase-2-2/CRITERIO_MALHA_VS_REMENDO.md](docs/phase-2-2/CRITERIO_MALHA_VS_REMENDO.md), [docs/phase-2-2/APRENDIZADO_CASCA_VELHA.md](docs/phase-2-2/APRENDIZADO_CASCA_VELHA.md) |
 | O que uma rodada anterior provou | `docs/phase-2-2/fisica-0.0.5/RELATORIO_005*.md` (mais recente primeiro) |
