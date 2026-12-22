@@ -69,10 +69,12 @@ Três regras que mordem:
 
 ## Prova de rebake
 
-Md5 vigente do GLB da árvore (2026-12-22 parede-selo, seção
+Md5 vigente do GLB da árvore (2026-12-22 coluna-queixo, seção
 abaixo):
-`247446f944ab0ca471763a800cf4a97d`, 23.127.584 bytes.
-Anterior: `ecf4bfcff5ba88814a25219e8c245971`, 23.127.576 bytes
+`88967bd7550bb01bf1f188c583652ed5`, 23.127.580 bytes.
+Anterior: `247446f944ab0ca471763a800cf4a97d`, 23.127.584 bytes
+(parede-selo); antes dele:
+`ecf4bfcff5ba88814a25219e8c245971`, 23.127.576 bytes
 (oval-espinho); antes dele:
 `1920dc572e314f9349b22a61b1ef2ec9`, 23.127.588 bytes
 (selo-coluna); antes dele:
@@ -430,6 +432,31 @@ dobra 90/2,5°, testes mínimos + mixer FAILURES 0, 0 SCRIPT
 ERROR. Residual honesto: bojo do perfil e parede rosada ainda
 presentes (menos), placa menor, fenda fina sob o queixo —
 melhorou, não fechou.
+
+**Coluna centro/queixo + linha labial (2026-12-22, folha
+coluna-queixo):** sonda na fonte (`247446f9`): bojo é coluna
+x40–50 z135–142 mm em y1,605–1,625 (quase nível do nariz) com
+trincheira x30 z105–119; cor maçã/filtro 1,01 estourada × parede
+0,74 × queixo 0,95; queixo centro z124 projeta 9 mm sobre o vinco
+sublabial 114,6 e quase alcança o lábio 130,2. Vigente na fonte:
+bloco pós-WALL_FORM `HF_COL_CHIN=1,8` (coluna lateral recua
+7,2 mm, vale preenche, filtro centro recua sem mover o centro da
+boca — lábio z130,2→129,4, selo runtime lê os loops e acompanha
+sem soltar —, queixo recua 4,5/alarga, vinco mental, cor comprime
+quente, normal proxy suaviza; boca/blush conformam depois) e
+`HF_LIP_LINE=2,2` (linha central de encontro mais escura/estreita
+nos loops 1–2 sem escurecer a placa). Gate A=0,22: rebake default
+== variante aprovada (`88967bd7…`) e `HF_COL_CHIN=0 HF_LIP_LINE=0`
+reproduz `247446f9…` byte-idêntico (`cmp` limpo). Folha: parede
+frontal menos rosada/estourada, maçã definida, queixo menos
+branco/apontado no perfil, linha central visível em
+repouso/sorriso, fala/olho semicerrado/blush/nariz sem regressão;
+blow funda 150,9 mm `no_limite`/retirada 45,9 mm, lateral 0,0,
+dobra 90/2,5°, testes mínimos + mixer FAILURES 0, 0 SCRIPT ERROR.
+Rejeitadas: dose 0,7/1,0/1,4 (ganho menor, linha central quase
+igual no zoom). Residual honesto: bojo do perfil e parede rosada
+ainda presentes (menos), placa rosa menor, fenda fina sob o
+queixo na funda — melhorou, não fechou.
 
 **Resolvido e default (2026-12-22, folha cavidade-lobo):** o
 buraco preto era o elipsoide runtime `OralCavity` furando a

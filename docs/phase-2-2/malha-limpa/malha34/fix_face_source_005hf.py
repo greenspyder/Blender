@@ -719,6 +719,62 @@ if _wf:
     new_nrm = list(_nn)
     print("WALL_FORM", _wf)
 
+# Coluna centro/queixo perfil (2026-12-22 coluna-queixo): sonda na
+# fonte (247446f9) -- bojo e coluna x40-50 z135-142mm em
+# y1,605-1,625 (quase nivel do nariz 156) com trincheira x30
+# z105-119; cor maca/filtro 1,01 estourada x parede 0,74 x queixo
+# 0,95; queixo centro z124 projeta 9mm sobre o vinco sublabial
+# 114,6 e quase alcanca o labio 130,2. Bloco pos-WALL_FORM:
+# coluna lateral recua, vale preenche (volume conservado), filtro
+# centro recua leve sem mover o centro da boca (selo runtime le
+# loops boca.fonte, centro fica), queixo recua/alarga, vinco
+# mental separa, cor comprime quente, normal proxy suaviza.
+# Boca/blush conformam depois via skin_z_at.
+# HF_COL_CHIN=0 identico ao anterior.
+_cc2 = E("COL_CHIN", 1.8) # coluna-queixo default; 0 = anterior
+if _cc2:
+    _pp = pos_arr.astype(np.float64)
+    _ax = np.abs(_pp[:, 0])
+    def _cg(cx, sx, cy, sy):
+        return np.exp(-0.5 * ((_ax - cx) / sx) ** 2) * np.exp(-0.5 * ((_pp[:, 1] - cy) / sy) ** 2)
+    def _ccen(sx, cy, sy):
+        return np.exp(-0.5 * (_pp[:, 0] / sx) ** 2) * np.exp(-0.5 * ((_pp[:, 1] - cy) / sy) ** 2)
+    _cfr = ss(0.040, 0.090, _pp[:, 2]) * np.clip((1.645 - _pp[:, 1]) / 0.025, 0.0, 1.0) \
+        * np.clip((_pp[:, 1] - 1.535) / 0.015, 0.0, 1.0)
+    _pp[:, 2] += _cc2 * _cfr * (
+        -0.0040 * _cg(0.046, 0.015, 1.618, 0.013)
+        - 0.0040 * _cg(0.042, 0.015, 1.600, 0.014)
+        + 0.0035 * _cg(0.029, 0.009, 1.600, 0.016)
+        + 0.0030 * _cg(0.030, 0.010, 1.588, 0.012)
+        - 0.0020 * _ccen(0.014, 1.606, 0.008)
+        - 0.0015 * _ccen(0.018, 1.573, 0.006)
+        - 0.0025 * _ccen(0.022, 1.559, 0.011)
+        + 0.0020 * _cg(0.034, 0.014, 1.565, 0.012))
+    _chin_w3 = _cg(0.018, 0.012, 1.560, 0.014) * ss(0.055, 0.090, _pp[:, 2])
+    _pp[:, 0] *= (1.0 + 0.10 * _cc2 * _chin_w3)
+    pos_arr = _pp.astype(np.float32)
+    _sh = (0.10 * _cg(0.046, 0.020, 1.618, 0.016)
+           + 0.08 * _ccen(0.016, 1.606, 0.010)
+           + 0.06 * _ccen(0.024, 1.559, 0.013)
+           - 0.16 * _cg(0.036, 0.018, 1.596, 0.016)
+           - 0.12 * _cg(0.052, 0.020, 1.582, 0.015)
+           + 0.05 * _ccen(0.020, 1.573, 0.007))
+    _sh = np.clip(_sh, -0.22, 0.16) * _cc2
+    _col_arr = np.asarray(new_col, dtype=np.float64)
+    _tgt = np.clip(_col_arr * (1.0 - _sh[:, None] * np.array([0.85, 1.15, 1.22])[None, :]), 0.0, 1.05)
+    _m = (_cfr * np.where(_col_arr.mean(axis=1) < 0.35, 0.0, 1.0))[:, None]
+    new_col = list(_col_arr * (1.0 - _m) + _tgt * _m)
+    _nn = np.asarray(new_nrm, dtype=np.float64)
+    _cen = np.array([0.0, 1.632, 0.038])
+    _rad = np.array([0.082, 0.118, 0.108])
+    _pn = (_pp - _cen) / (_rad ** 2)
+    _pn = _pn / np.maximum(np.linalg.norm(_pn, axis=1, keepdims=True), 1e-9)
+    _g = _cg(0.040, 0.026, 1.600, 0.028) * _cfr
+    _nn = _nn * (1.0 - (0.35 * _cc2 * _g)[:, None]) + _pn * (0.35 * _cc2 * _g)[:, None]
+    _nn = _nn / np.maximum(np.linalg.norm(_nn, axis=1, keepdims=True), 1e-9)
+    new_nrm = list(_nn)
+    print("COL_CHIN", _cc2)
+
 assert len(pos_arr) < 65535, len(pos_arr)
 p0["attributes"]["POSITION"] = add_acc(pos_arr, "VEC3", 5126)
 p0["attributes"]["NORMAL"] = add_acc(np.asarray(new_nrm, dtype=np.float32), "VEC3", 5126)
@@ -1298,8 +1354,14 @@ if E("REBUILD_BOCA", 1):
                 if _bl and li >= 4:
                     _cc = tuple(_cc[k] * (1.0 - _bl) + (0.44, 0.13, 0.14)[k] * _bl for k in range(3))
                 if _lf and li in (1, 2):
-                    _dkc = 0.45 * _lf * (1.0 - abs(sa)) ** 2
-                    _cc = tuple(_cc[k] * (1.0 - _dkc) + (0.62, 0.28, 0.27)[k] * _dkc for k in range(3))
+                    # Linha central labial mais marcada (2026-12-22
+                    # coluna-queixo): HF_LIP_LINE aprofunda/estreita
+                    # a linha de encontro sem escurecer a placa
+                    # inteira. =0 identico ao anterior.
+                    _ll = E("LIP_LINE", 2.2) # coluna-queixo default; 0 = anterior
+                    _dkc = (0.45 * _lf + 0.55 * _ll) * (1.0 - abs(sa)) ** (2.0 + 1.5 * _ll)
+                    _lcol = (0.62, 0.28, 0.27) if not _ll else (0.48, 0.16, 0.16)
+                    _cc = tuple(_cc[k] * (1.0 - _dkc) + _lcol[k] * _dkc for k in range(3))
                     _cnf = 0.50 * _lf * abs(ca) ** 4
                     _cc = tuple(_cc[k] * (1.0 - _cnf) + (0.95, 0.72, 0.68)[k] * _cnf for k in range(3))
                     if sa < -0.5:
