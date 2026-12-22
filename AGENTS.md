@@ -1,60 +1,67 @@
-# ROSE · instruções para agentes
+# ROSE · instruções para agentes (porta de entrada)
 
-Leia nesta ordem, e só o que a tarefa exigir:
+Estado: vigente (2026-12-21). Este arquivo só aponta; um fato, um dono —
+o detalhe mora nos documentos linkados, não aqui.
 
-1. [CHECKPOINT.md](CHECKPOINT.md) — o que está publicado e o que falta aprovar.
-2. [GUIDELINE.md](GUIDELINE.md) — o que a experiência deve parecer. Separe desejado, sugestão e decisão aprovada.
-3. [ARCHITECTURE.md](ARCHITECTURE.md) — os sistemas que a tarefa vai tocar.
-4. [VALIDATION.md](VALIDATION.md) — como provar o resultado.
-5. [TECHNICAL_DEBT.md](TECHNICAL_DEBT.md) — o que já falhou e não se repete.
+## Estado em 5 linhas
 
-Confira a branch e o commit antes de editar. A ponta publicada da integração de tecido é `rose/final-cloth-contact-integration-1.4.10` em `dc66ecb`. Não parta de `361eeab`.
+- Repo `greenspyder/Blender`, branch `rose/menu-v2`. Confira `ls-remote`
+  antes de cada rodada; worktree velha não é a ponta.
+- Hibana é a personagem, Menu V2 é o jogo (`DynamicInteraction/game/`,
+  Godot 4.7.2). V1/BUBUROSTO/Burnice são legado preservado, não o foco.
+- Foco vigente: terminar a `blow_grossa` (física + aparência); outras
+  poses só checagem de regressão.
+- 0.1/0.0.5 abertos: sem prova no Galaxy S25, nada está aprovado.
+  Teste verde e métrica sem ganho visual não contam como progresso.
+- Medidas que não regridem e decisões pendentes: ver o guia abaixo.
 
-Guias `GUIA_*`, `CHECKPOINT_1_3_*` e `DynamicInteraction/TUTORIAL_ANDROID.md` são histórico. Não instale a linha 1.4 por eles.
+## Leia conforme a tarefa (só o que ela exigir)
 
-## Escopo
+| Tarefa | Documento dono |
+|---|---|
+| Qualquer rodada de código/visual | [docs/phase-2-2/GUIA_IA_CODIGO.md](docs/phase-2-2/GUIA_IA_CODIGO.md) |
+| Mapa de toda a documentação | [docs/INDEX.md](docs/INDEX.md) |
+| Quem chama quem no Menu V2 | [ARCHITECTURE.md](ARCHITECTURE.md) (topo; «Legado V1» não conferido) |
+| Malha × remendo, casca velha | [docs/phase-2-2/CRITERIO_MALHA_VS_REMENDO.md](docs/phase-2-2/CRITERIO_MALHA_VS_REMENDO.md), [docs/phase-2-2/APRENDIZADO_CASCA_VELHA.md](docs/phase-2-2/APRENDIZADO_CASCA_VELHA.md) |
+| O que uma rodada anterior provou | `docs/phase-2-2/fisica-0.0.5/RELATORIO_005*.md` (mais recente primeiro) |
+| Princípios de validação | [VALIDATION.md](VALIDATION.md) |
+| Era 1.4.10/BUBUROSTO | [docs/HISTORICO.md](docs/HISTORICO.md) — histórico, não instrução vigente |
 
-- Faça só o que foi pedido. Não refatore ao redor. Complexidade técnica a mais não é evolução do produto.
-- Não invente sistema que [ARCHITECTURE.md](ARCHITECTURE.md) não lista. Se o código divergir do documento, o código manda. Corrija o documento no mesmo tipo de commit, ou diga a divergência.
-- BUBUROSTO é a personagem prioritária. Rosé é legada. hair11 não se troca sem pedido.
-- Android decide a experiência. PC e o Godot 4.7.2 headless servem para desenvolver. O aparelho de referência é o Samsung Galaxy S25.
-- Teste verde não aprova. A 1.4.10 está publicada e sem aceite no aparelho.
+Se o código divergir do documento, o código manda: corrija o documento
+no mesmo tipo de commit ou declare a divergência.
 
-## Arquitetura
+## Regras duras (resumo; detalhe no guia)
 
-- Active Body é a única autoridade motora do corpo. Não passar esse papel ao tecido, a um soft-body novo ou a um grip de apresentação.
-- Não alterar `cloth/xpbd.gd`, os colisores de `active_body.make_segment` nem a estrutura de corpos e juntas, sem pedido que cite o defeito medido.
-- Não chamar `_lift_pelvis`, `_lean_along`, `_lean_chest` nem `_open_thighs`.
-- Não substituir o pose importado de `EyeBone_*_A01` por identidade.
-- O botão Adulto foi removido (decisão do dono, 2026-12-07, rodada 4): o produto é só adulto; não há interruptor da peça nem modo Normal jogável.
-- Não regravar a tag nem o ZIP de `v1.4.9`, `v1.4.9.1`, `v1.4.9.2`, `v1.4.9.3` ou `v1.4.10`. Hashes no checkpoint.
-- Não repetir a correção só de borda nem a difusão por vizinhos do contato têxtil sem uma medição nova. As duas ficaram piores ou insuficientes. Ver a dívida.
+- Rosto intacto primeiro; queixo nunca avança; olho visível e grande.
+- Antes de alterar, decida: malha × remendo e física do motor × pose.
+  Contato é física em runtime, nunca forma congelada/autorada.
+- Folha antes de anunciar: render no Godot real, referência/base/atual
+  com zoom na parte julgada, folha lida inteira, defeitos nomeados.
+  Variante feia é rejeitada e revertida; folha quase igual = sem ganho.
+- Um Godot por vez; um dono por área; não pise em worktree de outro agente.
+- Testes são SceneTree, não gdUnit4. Mínimos da área no guia.
+- Bake antes de exportar GLB; editar GLB na mão não dura.
+- Não versionar `.godot`, `__pycache__`, `*.uid` solto nem sonda temporária.
+- Não regravar tag nem ZIP de `v1.4.9`–`v1.4.10`.
 
-## Branches e commits
+## Commits e pacote
 
-- Uma branch nova por edição, a partir da ponta publicada que o pedido nomear.
-- Commits pequenos. Mensagem no imperativo, em inglês.
-- Autor, sem `git config`. O prefixo vale só para o primeiro comando da linha:
+- Commits pequenos, mensagem no imperativo em inglês, push só sem
+  regressão visual/de teste, com render pós-push conferido.
+- Autor sem `git config` (o prefixo vale só para o primeiro comando):
 
 ```bash
 GIT_AUTHOR_NAME=ROSE GIT_AUTHOR_EMAIL=dev@local \
 GIT_COMMITTER_NAME=ROSE GIT_COMMITTER_EMAIL=dev@local \
-git commit -m "mensagem"
+git commit -m "message"
 ```
 
-- Não versionar `.godot`, `__pycache__`, `*.uid` solto, sonda temporária nem ferramenta de auditoria facial deixada na árvore.
-- Atualize o checkpoint quando mudar o que está publicado ou o que foi medido. O hash do ZIP entra depois do pacote, num commit que não altere o jogo, para o ZIP não mudar com o texto.
-
-## Testes e pacote
-
-Siga [VALIDATION.md](VALIDATION.md). Um processo Godot por vez no mesmo projeto. Teste de `SceneTree` encerra sozinho. Não passe `--quit-after 1` nesses scripts.
-
-O pacote sai de `DynamicInteraction/package_integration.py`, de um commit, não da árvore suja. `git archive` de `DynamicInteraction/game`, barras POSIX, sem `.godot`, `tests`, `tools`, `authoring`, `tutorial`, `.py` e `.md`. `project.godot` na raiz. Não use `Compress-Archive`.
-
-Extraia, importe com `--import --quit` e suba a cena principal. `Malformed message!` no adaptador de debug é inofensivo. O import da BUBUROSTO deve repetir `queda_labio_mm -15.8` e `verts_boca 435`.
-
-Informe commit, tamanho, SHA-256 e URL direta. Não anexe o ZIP numa release antiga. Não declare validação no Android sem o aparelho.
+- Pacote só via `DynamicInteraction/package_integration.py`, de um
+  commit limpo, nunca da árvore suja. Não declare validação no Android
+  sem o aparelho.
 
 ## Encerramento
 
-Diga o que mudou, o que ficou de limite, e se houve ou não prova no Android.
+Diga o que mudou, a prova (testes/folha/medidas), o residual e se houve
+ou não prova no S25. Atividade sem resultado não conta: se a rodada não
+rendeu, diga isso plainamente.
