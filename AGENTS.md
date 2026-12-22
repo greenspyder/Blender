@@ -23,6 +23,7 @@ o detalhe mora nos documentos linkados, não aqui.
 | Mapa de toda a documentação | [docs/INDEX.md](docs/INDEX.md) |
 | Rodar testes / import / pacote | [docs/RODAR_E_TESTAR.md](docs/RODAR_E_TESTAR.md) |
 | Folha / validação visual | [docs/FOLHA.md](docs/FOLHA.md) |
+| Bake / malha fonte | [docs/BAKE_MALHA.md](docs/BAKE_MALHA.md) |
 | Quem chama quem no Menu V2 | [ARCHITECTURE.md](ARCHITECTURE.md) (topo; «Legado V1» não conferido) |
 | Malha × remendo, casca velha | [docs/phase-2-2/CRITERIO_MALHA_VS_REMENDO.md](docs/phase-2-2/CRITERIO_MALHA_VS_REMENDO.md), [docs/phase-2-2/APRENDIZADO_CASCA_VELHA.md](docs/phase-2-2/APRENDIZADO_CASCA_VELHA.md) |
 | O que uma rodada anterior provou | `docs/phase-2-2/fisica-0.0.5/RELATORIO_005*.md` (mais recente primeiro) |
