@@ -141,17 +141,17 @@ if ORIG_GLB and BEAK_FIX > 0.0:
     m_z = np.clip((1.662 - opos[:, 1]) / 0.030, 0.0, 1.0) * np.clip((p_orig[:, 2] - 0.06) / 0.04, 0.0, 1.0)
     target_z = opos[:, 2] + E("FACE_Z_OFFSET", -0.022) # 0.0.5ia bico perfil # 0.0.5hz bico perfil # 0.0.5hr bico nariz/labio perfil recua
     # Soft natural anime cheek volume centered on cheek apple (y~1.592), no lower chin pouch.
-    _cv = E("SOFT_CHEEK_Z", 0.020)
+    _cv = E("SOFT_CHEEK_Z", 0.011)
     if _cv:
         _cw = np.exp(-0.5 * ((np.abs(opos[:, 0]) - E("SOFT_CHEEK_CX", 0.046)) / 0.026) ** 2) \
             * np.exp(-0.5 * ((opos[:, 1] - E("SOFT_CHEEK_CY", 1.605)) / 0.026) ** 2) \
             * np.clip((opos[:, 2] - 0.08) / 0.05, 0.0, 1.0)
         target_z = target_z + _cv * _cw
-    _cl = E("CHEEK_LOBE_Z", 0.018) # 0.0.5ib lobo bochecha/mandibula topologia
+    _cl = E("CHEEK_LOBE_Z", 0.009) # 0.0.5ib lobo bochecha/mandibula topologia
     if _cl:
         _lw = np.exp(-0.5 * ((np.abs(opos[:, 0]) - 0.038) / 0.020) ** 2) * np.exp(-0.5 * ((opos[:, 1] - 1.565) / 0.020) ** 2) * np.clip((opos[:, 2] - 0.08) / 0.05, 0.0, 1.0)
         target_z = target_z + _cl * _lw
-    _cc = E("CHEEK_CREASE_Z", 0.008)
+    _cc = E("CHEEK_CREASE_Z", 0.012)
     if _cc:
         _kw = np.exp(-0.5 * ((np.abs(opos[:, 0]) - 0.030) / 0.010) ** 2) * np.exp(-0.5 * ((opos[:, 1] - 1.600) / 0.018) ** 2) * np.clip((opos[:, 2] - 0.08) / 0.05, 0.0, 1.0)
         target_z = target_z - _cc * _kw
@@ -198,7 +198,7 @@ if _es:
 # sugerida 0,65). Gaussianas: oco sob maca, linha da mandibula
 # (gate frontal baixo, z>30mm), nasolabial, canto da boca, vinco
 # do queixo; luz da maca negativa so compensa overlap.
-_ccol = E("CHEEK_COLOR", 0.95)
+_ccol = E("CHEEK_COLOR", 1.25)
 if _ccol:
     def _g(cx, sx, cy, sy):
         return np.exp(-0.5 * ((np.abs(pos[:, 0]) - cx) / sx) ** 2) \
@@ -357,11 +357,17 @@ pos_arr = np.asarray(new_pos, dtype=np.float32)
 tri_arr = np.asarray(new_tri, dtype=np.int32)
 # Open clean mouth slit in skin.face.003 (removes center cap triangles covering boca.fonte).
 if E("MOUTH_HOLE", 1):
-    _rx_h = E("MOUTH_HOLE_RX", 0.0205)
-    _ry_h = E("MOUTH_HOLE_RY", 0.0056)
-    _cy_h = E("MOUTH_HOLE_CY", 1.5905)
+    _rx_h = E("MOUTH_HOLE_RX", 0.020)
+    _ry_h = E("MOUTH_HOLE_RY", 0.005)
+    _cy_h = E("MOUTH_HOLE_CY", 1.5865)
+    # Sonda cena neutra 2026-12-22 (2a rodada): z>0.145 so pegava a
+    # ponta frontal (zmax da pele na boca ~0.147); a parede da pele
+    # seguia cobrindo a boca.fonte (miolo palido no repouso, fala sem
+    # interior; some escondendo skin.face.003). HF_MOUTH_HOLE_Z baixa
+    # o corte p/ a metade frontal (default vigente cena neutra 2).
+    _z_h = E("MOUTH_HOLE_Z", 0.10)
     _tc = pos_arr[tri_arr].mean(axis=1)
-    _keep = ~((_tc[:, 2] > 0.145) & (((_tc[:, 0] / _rx_h) ** 2 + ((_tc[:, 1] - _cy_h) / _ry_h) ** 2) < 1.0))
+    _keep = ~((_tc[:, 2] > _z_h) & (((_tc[:, 0] / _rx_h) ** 2 + ((_tc[:, 1] - _cy_h) / _ry_h) ** 2) < 1.0))
     _removed = int((~_keep).sum())
     tri_arr = tri_arr[_keep]
     # Smooth sawtooth boundary vertices of the mouth hole onto the clean rim ellipse.
@@ -375,7 +381,7 @@ if E("MOUTH_HOLE", 1):
         if _cnt == 1:
             for _vi in (_u, _v):
                 _p = pos_arr[_vi]
-                if _p[2] > 0.145 and abs(_p[0]) < 0.032 and abs(_p[1] - _cy_h) < 0.014:
+                if _p[2] > _z_h and abs(_p[0]) < max(0.032, _rx_h + 0.0115) and abs(_p[1] - _cy_h) < max(0.014, _ry_h + 0.008):
                     _m_rim.add(_vi)
     for _vi in _m_rim:
         _px, _py = float(pos_arr[_vi, 0]), float(pos_arr[_vi, 1]) - _cy_h
@@ -790,6 +796,40 @@ if E("SMILE_MORPH", 1):
     g["meshes"][HEAD].setdefault("weights", []).append(0.0)
     print("Morph sorriso cabeca: cheek_up", _sm_up)
 
+# Morph boca_abre na PELE (cena neutra 2a rodada, sonda: esconder
+# skin.face.003 mostra a boca.fonte abrindo com interior escuro; com
+# a pele, a parede sem morph cobre a abertura e a fala le palida).
+# O buraco da pele acompanha a boca: borda superior sobe, inferior
+# desce (mandibula), falloff macio p/ bochecha/queixo, recuo leve
+# em z p/ nao clipar o rim. Mixer aplica o mesmo sinal em todas as
+# meshes com boca_abre (boca.fonte + Plane.011; em contato a
+# dose da pele fica contida no mixer). Default vigente ligado.
+if E("SKIN_MOUTH_MORPH", 1):
+    _sm_cy = E("SKIN_MOUTH_CY", 1.5865)
+    _sm_up = E("SKIN_MOUTH_UP", 0.015)
+    _sm_dn = E("SKIN_MOUTH_DN", 0.011)
+    for p in g["meshes"][HEAD]["primitives"]:
+        nm = g["materials"][p["material"]].get("name")
+        vp = acc(p["attributes"]["POSITION"]).astype(np.float64)
+        delta = np.zeros_like(vp)
+        if nm == "skin.face.003":
+            _dx = vp[:, 0] / E("SKIN_MOUTH_RX", 0.030)
+            _dy = (vp[:, 1] - _sm_cy) / E("SKIN_MOUTH_RY", 0.032)
+            _r2 = _dx * _dx + _dy * _dy
+            _w = np.clip(1.0 - _r2, 0.0, 1.0)
+            _w = _w * _w * (3.0 - 2.0 * _w) * ss(0.07, 0.115, vp[:, 2])
+            _side = np.where(vp[:, 1] >= _sm_cy, _sm_up, -_sm_dn)
+            # Perto da linha de encontro o deslocamento ja e cheio
+            # (borda do buraco), longe cai com o falloff.
+            delta[:, 1] += _side * _w
+            delta[:, 2] -= E("SKIN_MOUTH_BACK", 0.003) * _w
+        p.setdefault("targets", []).append(
+            dict(POSITION=add_acc(delta.astype("f4"), "VEC3", 5126)))
+    _extras = g["meshes"][HEAD].setdefault("extras", {})
+    _extras.setdefault("targetNames", []).append("boca_abre")
+    g["meshes"][HEAD].setdefault("weights", []).append(0.0)
+    print("Morph boca_abre na pele: up", _sm_up, "dn", _sm_dn)
+
 # Rebuild boca.fonte cleanly: neutral narrow rest slit flush on skin.face.003,
 # opening cleanly to shaft size via morph target boca_abre + dark interior bag.
 if E("REBUILD_BOCA", 1):
@@ -801,7 +841,7 @@ if E("REBUILD_BOCA", 1):
         _bag_mat_i = add_mat("rosto.boca.bolsa", [0.16, 0.04, 0.045, 1.0])
         _cy = E("MOUTH_CY", 1.586)
         _seg = 40
-        _sx = E("MOUTH_SX_FIX", 0.78) # 0.0.5ib abertura largura
+        _sx = E("MOUTH_SX_FIX", 0.70) # 0.0.5ib abertura largura
         _rest_sy = E("MOUTH_REST_SY_FIX", 0.07)
         # Repouso graduado (2026-12-22, default vigente): fenda achatada
         # esticava p99 13,1x/57,4x no morph; meia-altura de repouso por
@@ -814,15 +854,22 @@ if E("REBUILD_BOCA", 1):
                     if E("MOUTH_REST_GRAD_V2", 1) else
                     [0.0102, 0.0072, 0.0042, 0.0060, 0.0140,
                      0.0160, 0.0150, 0.0130, 0.0110, 0.0080])
-        _grad_s = E("MOUTH_REST_GRAD_S", 0.68)
-        _bag_rest_s = E("MOUTH_BAG_REST_S", 0.72)
+        _grad_s = E("MOUTH_REST_GRAD_S", 0.95)
+        _bag_rest_s = E("MOUTH_BAG_REST_S", 0.40)
         _bag_rest_z = E("MOUTH_BAG_REST_Z", -0.009)
+        # Repouso com massa (cena neutra 2a rodada): loops externos
+        # altos (massa labial) e internos baixos (linha de encontro)
+        # fecham o centro sem anel palido; HF_MOUTH_REST_INNER_S
+        # escala so os loops 2-3 (default vigente 0,18).
+        _inner_s = E("MOUTH_REST_INNER_S", 0.18)
         def _rest_half(li, ry):
             # Bolsa (li>=3) contida em repouso (sonda 2026-12-22 cena
             # neutra: topo da bolsa 3mm acima do rim lia trapezio preto
             # sobre a boca; some escondendo rosto.boca.bolsa). Morph
             # abre o resto, stretch segue < p99 do graduado.
             h = _rest_ry[li] * _grad_s if _grad else ry * _rest_sy
+            if li in (2, 3):
+                h = h * _inner_s
             return h * _bag_rest_s if li >= 3 else h
         _loops = [
             (0.036, 0.145, 0.1455, (1.00, 1.00, 1.00)),
@@ -875,6 +922,12 @@ if E("REBUILD_BOCA", 1):
                         zz += _bag_rest_z
                 out_v.append([x, y, zz])
                 _pale = [(1.00,1.00,1.00),(0.92,0.48,0.46),(0.86,0.34,0.33),(0.72,0.24,0.23)]
+                # HF_MOUTH_LIP_DEEP aprofunda a cor dos loops 1-3
+                # (anel palido da cena neutra; default vigente 0,45).
+                _deep = E("MOUTH_LIP_DEEP", 0.45)
+                if _deep and li in (1, 2, 3):
+                    _dk = [(0.88,0.34,0.34),(0.78,0.20,0.20),(0.62,0.13,0.14)][li - 1]
+                    _pale[li] = tuple(_pale[li][k] * (1.0 - _deep) + _dk[k] * _deep for k in range(3))
                 _cc = _pale[li] if (E("MOUTH_LIP_PALE", 1) and li < 4) else col_l
                 out_c.append([_cc[0], _cc[1], _cc[2], 1.0])
             return out_v, out_c
@@ -953,16 +1006,23 @@ if E("REBUILD_BOCA", 1):
             v, c = _b_loop(spec, 3 + li_o)
             _bv += v; _bc += c
         _nl = len(_loops) - 3
+        # HF_MOUTH_BAG_FLIP inverte o winding da bolsa (runtime forca
+        # CULL_BACK em rosto.boca.*: se a face frontal aponta p/ fora,
+        # o interior some e a fala le a parede interna palida da pele
+        # pelo buraco; default vigente ligado).
+        _bag_flip = E("MOUTH_BAG_FLIP", 1)
         for r in range(_nl - 1):
             for k in range(_seg):
                 a = r * _seg + k; b = r * _seg + (k + 1) % _seg
-                _bi += [a, a + _seg, b, b, a + _seg, b + _seg]
+                _bi += ([a, b, a + _seg, b, b + _seg, a + _seg] if _bag_flip
+                        else [a, a + _seg, b, b, a + _seg, b + _seg])
         _cap = len(_bv)
         _bv.append([0.0, _cy, 0.056])
         _bc.append([0.09, 0.025, 0.03, 1.0])
         _last = (_nl - 1) * _seg
         for k in range(_seg):
-            _bi += [_last + k, _cap, _last + (k + 1) % _seg]
+            _bi += ([_last + k, _last + (k + 1) % _seg, _cap] if _bag_flip
+                    else [_last + k, _cap, _last + (k + 1) % _seg])
         _bj, _bw = _b_weights(_bv, 3)
         _bag_p = make_prim(np.array(_bv), np.array(_bi), _bag_mat_i, colors=np.array(_bc), flat_normal=False, jnt_arr=_bj, wgt_arr=_bw)
         _bag_p["targets"] = _b_targets(_bv, _bi, 3)

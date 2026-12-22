@@ -41,7 +41,7 @@ const BLINK_DOSE := 0.9
 const PRESETS := {
 	"neutra": {},
 	"semicerrado": {"lid_half": 0.62},
-	"sorriso": {"smile": 0.8, "lid_half": 0.25, "boca_abre": 0.08},
+	"sorriso": {"smile": 0.8, "lid_half": 0.25, "boca_abre": 0.03},
 	"bocejo": {"boca_abre": 0.85, "lid_half": 0.55},
 	"fala": {"boca_abre": 0.42, "smile": 0.15}, # + envelope em step()
 	"vergonha": {"lid_half": 0.6, "smile": 0.3, "boca_abre": 0.05},
@@ -68,6 +68,7 @@ var _lid_idx: int = -1
 var _cheek_mi: MeshInstance3D = null
 var _cheek_idx: int = -1
 var _smile_mis: Array = [] # [MeshInstance3D, idx] boca.fonte + Plane.011
+var _boca_mis: Array = [] # boca.fonte + Plane.011 (pele acompanha a boca)
 var morphs_encontrados: PackedStringArray = []
 
 func _init() -> void:
@@ -84,18 +85,28 @@ func bind(model: Node) -> PackedStringArray:
 	_cheek_mi = null
 	_cheek_idx = -1
 	_smile_mis.clear()
+	_boca_mis.clear()
 	if model == null:
 		return morphs_encontrados
 	for node in model.find_children("*", "MeshInstance3D", true, false):
 		var mi := node as MeshInstance3D
 		if mi.mesh == null:
 			continue
+		var nomes_mesh: Array = []
+		for b in mi.mesh.get_blend_shape_count():
+			nomes_mesh.append(String(mi.mesh.get_blend_shape_name(b)))
 		for b in mi.mesh.get_blend_shape_count():
 			var nome := String(mi.mesh.get_blend_shape_name(b))
 			morphs_encontrados.append(nome)
 			if nome == "boca_abre":
-				_boca_mi = mi
-				_boca_idx = b
+				# Plane.011 (pele) tem palpebra_semicerrada; boca.fonte nao.
+				var eh_pele := nomes_mesh.has("palpebra_semicerrada")
+				_boca_mis.append([mi, b, eh_pele])
+				# _boca_mi e a boca.fonte (contencao na funda esconde
+				# ela); nunca a Plane.011, senao some o rosto inteiro.
+				if not eh_pele and _boca_mi == null:
+					_boca_mi = mi
+					_boca_idx = b
 			elif nome == "palpebra_semicerrada":
 				_lid_mi = mi
 				_lid_idx = b
@@ -199,7 +210,16 @@ func apply(sinais: Dictionary, contato_boca_abre: float = -1.0,
 	var final := expr
 	if contato_boca_abre >= 0.0:
 		final = maxf(expr, clampf(contato_boca_abre, 0.0, 1.0))
-	_boca_mi.set_blend_shape_value(_boca_idx, final)
+	for par in _boca_mis:
+		# Pele acompanha a boca na expressao (fala: buraco abre e o
+		# interior escuro le). Em contato (blow) quem le o selo e
+		# rim/pads/fundo: pele abrindo cheio expunha anel vermelho
+		# ao redor da haste na funda (folha cena neutra 2a rodada),
+		# entao a dose da pele fica contida quando o contato manda.
+		var dose := final
+		if bool(par[2]) and contato_boca_abre >= 0.0:
+			dose = minf(final, 0.22)
+		(par[0] as MeshInstance3D).set_blend_shape_value(int(par[1]), dose)
 	return final
 
 ## Visibilidade da malha da boca.fonte (contenção na funda da

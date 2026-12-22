@@ -69,10 +69,11 @@ Três regras que mordem:
 
 ## Prova de rebake
 
-Md5 vigente do GLB da árvore (2026-12-22 cena neutra: bolsa
-contida em repouso, blush macio, morph sorriso):
-`f370056adbdaf9685497275f562d222e`, 22.813.776 bytes.
-Anterior: `aa8f8d6d3e831fc66cf8460a1c40b806`, 22.493.852 bytes
+Md5 vigente do GLB da árvore (2026-12-22 cena neutra 2: boca com
+massa em repouso, fala com interior escuro, bochecha recuada):
+`0efa5ef5017879db7574d7de3e53782f`, 23.127.508 bytes.
+Anterior: `f370056adbdaf9685497275f562d222e`, 22.813.776 bytes
+(cena neutra 1); antes dele: `aa8f8d6d3e831fc66cf8460a1c40b806`, 22.493.852 bytes
 (lobo de bochecha baixo + cor + retreat); antes dele:
 `2b1649d284732849e7504393e023b6c6`, 22.493.744
 bytes (blush radial + morph de bochecha); antes dele: `5831929d97c6a422bcb982ec69087705`, 22.179.700
@@ -158,6 +159,37 @@ maçã sobe) dirigido pelo sinal smile do mixer — sorriso lia igual
 honesto: boca ainda fina/anel pálido em repouso, fala com interior
 pálido (banda do rim esticada + fenda da pele pequena), bochecha
 frontal ainda parede, focinho em bloco no perfil.
+
+**Cena neutra 2 boca/bochecha (2026-12-22, folha
+boca-bochecha-neutra2):** causas provadas por sonda esconder. (1)
+O buraco da boca na pele só removia triângulos com z>145 mm
+(zmax da pele na boca ~147) — a parede da pele cobria a
+`boca.fonte`: miolo pálido no repouso, fala sem interior (some
+escondendo `skin.face.003`, que mostra a boca abrindo escura).
+Corte vigente `HF_MOUTH_HOLE_Z=0,10`, buraco alinhado ao centro
+da boca (cy 1,5865, rx 20/ry 5 mm). (2) A bolsa tinha winding
+p/ fora e o runtime força `CULL_BACK` em `rosto.boca.*`: interior
+culled, fala lia a parede interna pálida da pele pelo buraco —
+`HF_MOUTH_BAG_FLIP=1`. (3) Morph `boca_abre` novo na pele
+(`HF_SKIN_MOUTH_MORPH=1`, borda do buraco sobe 15/desce 11 mm):
+mixer aplica o mesmo sinal em `boca.fonte`+`Plane.011`, mas em
+contato a dose da pele fica contida (0,22; abrindo cheio expunha
+anel vermelho ao redor da haste na funda) e `_boca_mi` da
+contenção é só a `boca.fonte` (senão some o rosto inteiro).
+Repouso com massa: loops externos altos (`GRAD_S=0,95`),
+internos na linha de encontro (`REST_INNER_S=0,18`), bolsa
+achatada atrás (`BAG_REST_S=0,40`), lábio mais fundo
+(`LIP_DEEP=0,45`), boca mais estreita (`SX=0,70`); preset
+sorriso `boca_abre` 0,08→0,03. Bochecha: maçã/lobo recuados
+(`SOFT_CHEEK_Z=0,011`, `CHEEK_LOBE_Z=0,009`, crista do focinho
+cai), vinco mais fundo (`CREASE_Z=0,012`), sombra `COLOR_0`
+1,25 (1,7 sujava de cinza — rejeitada; variantes v1/v3/v4 com
+crescente preto da bolsa também rejeitadas). Blow sem regressão
+na folha (retirada/funda ≈ base, funda 150,9/retirada 45,9 mm,
+lateral 0,0). Residual: fala ainda redonda/preta com triângulo
+branco no topo, sorriso com banda preta, bochecha frontal ainda
+parede rosada (só menos), focinho menor mas presente, transição
+bochecha-queixo ainda fraca.
 
 **Resolvido e default (2026-12-22, folha cavidade-lobo):** o
 buraco preto era o elipsoide runtime `OralCavity` furando a
