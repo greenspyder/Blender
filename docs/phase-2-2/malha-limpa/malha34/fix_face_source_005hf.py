@@ -501,6 +501,39 @@ if _fs:
         print("FACE_SHADE", _fs, "proxy", _fproxy, "color", _fcol, "geo", _fgeo,
               "frontN", _nn[_fm].mean(axis=0).round(3))
 
+# Proporcao terco inferior (2026-12-22 cena neutra rosto-proporcao):
+# residual da rodada sombreada = rosto largo embaixo/comprido,
+# perfil focinho + queixo longo diagonal. Medido na fonte (gate
+# fede09ec): largura frontal z>90mm y1,62=150 y1,59=129 y1,58=117
+# y1,57=95 y1,56=61 (taper brusco = triangulo diagonal longo),
+# queixo frontal y1,552 z115, boca y1,586 (terco inf 34mm vs
+# nariz-boca 38mm). HF_PROP dose: estreita mandibula/bochecha
+# baixa (gate |x|>30mm, borda do buraco da boca intacta), sobe
+# queixo/jaw (centro da boca intacto: lift so |x|>28mm ou
+# y<1,578), recua queixo no perfil. Boca/olho/blush/nariz
+# conformam depois sobre a pele nova (skin_z_at). 0 = identico.
+_prop = E("PROP", 1.0) # default vigente rosto-proporcao; 0 = anterior
+if _prop:
+    _pp = pos_arr.astype(np.float64)
+    _ax = np.abs(_pp[:, 0])
+    _band = ss(1.545, 1.575, _pp[:, 1]) * (1.0 - ss(1.605, 1.635, _pp[:, 1]))
+    _nar = E("PROP_NARROW", 0.10) * _prop * _band \
+        * ss(0.030, 0.055, _ax) * ss(0.030, 0.080, _pp[:, 2])
+    _pp[:, 0] *= (1.0 - _nar)
+    _lift_w = np.maximum(
+        ss(0.028, 0.045, _ax) * np.clip((1.612 - _pp[:, 1]) / 0.045, 0.0, 1.0),
+        np.clip((1.578 - _pp[:, 1]) / 0.026, 0.0, 1.0))
+    _lift_w = _lift_w * _lift_w * (3.0 - 2.0 * _lift_w) \
+        * ss(0.010, 0.050, _pp[:, 2])
+    _pp[:, 1] += E("PROP_LIFT", 0.007) * _prop * _lift_w
+    _chin = np.exp(-0.5 * (_pp[:, 0] / 0.022) ** 2) \
+        * np.exp(-0.5 * ((_pp[:, 1] - 1.558) / 0.014) ** 2) \
+        * ss(0.060, 0.100, _pp[:, 2])
+    _pp[:, 2] -= E("PROP_CHIN_REC", 0.004) * _prop * _chin
+    pos_arr = _pp.astype(np.float32)
+    print("PROP", _prop, "narrow_max", float(_nar.max()),
+          "lift_max_mm", float(E("PROP_LIFT", 0.007) * _prop * _lift_w.max() * 1000))
+
 assert len(pos_arr) < 65535, len(pos_arr)
 p0["attributes"]["POSITION"] = add_acc(pos_arr, "VEC3", 5126)
 p0["attributes"]["NORMAL"] = add_acc(np.asarray(new_nrm, dtype=np.float32), "VEC3", 5126)
@@ -788,7 +821,7 @@ for p in g["meshes"][HEAD]["primitives"]:
         vp = acc(p["attributes"]["POSITION"]).astype(np.float64)
         vp[:, 1] += E("NOSE_DY", -0.005)
         nz = skin_z_at(vp[:, :2])
-        vp[:, 2] = nz + (E("NOSE_TIP_ZOFF", -0.044) if nm == "rosto.face_nose_tip" else E("NOSE_ZOFF", -0.0045))
+        vp[:, 2] = nz + (E("NOSE_TIP_ZOFF", 0.0006) if nm == "rosto.face_nose_tip" else E("NOSE_ZOFF", 0.0008))
         write_acc(p["attributes"]["POSITION"], vp.astype("f4"))
         _transfer_skin_weights(p, vp)
     elif nm in ("rosto.blush", "rosto.blush.001"):
@@ -1030,6 +1063,14 @@ if E("REBUILD_BOCA", 1):
                 if li <= 2:
                     sz = float(skin_z_at(np.array([[x, y]]))[0])
                     zz = sz + (0.0002 if li == 0 else (0.0004 if li == 1 else -0.0002))
+                    # Massa labial em repouso (rosto-proporcao): rim
+                    # conformado plano na pele lia placa rosa fina;
+                    # bojo em z no centro (inferior mais cheio),
+                    # cantos intactos. HF_MOUTH_LIP_Z=0 identico.
+                    _lz = E("MOUTH_LIP_Z", 0.0028) # default vigente rosto-proporcao
+                    if _lz:
+                        zz += _lz * (0.25, 1.0, 0.7)[li] * abs(sa) ** 2 \
+                            * (1.15 if sa < 0 else 0.85)
                 else:
                     zz = z0 - 0.008 * (x / max(rx * _sx, 1e-6)) ** 2 - 0.028 * max(0.0, 0.145 - z0) / 0.065
                     if li >= 3:

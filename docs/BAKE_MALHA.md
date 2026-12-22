@@ -69,9 +69,11 @@ Três regras que mordem:
 
 ## Prova de rebake
 
-Md5 vigente do GLB da árvore (2026-12-22 cena neutra sombreada:
-normais proxy + COLOR_0 quente + perfil, seção abaixo):
-`fede09ec33df17e33988c34b91bb3005`, 23.127.588 bytes.
+Md5 vigente do GLB da árvore (2026-12-22 cena neutra proporção:
+terço inferior/nariz/lábio, seção abaixo):
+`8149cd7a0d41c10f1c36c85e062bd762`, 23.127.584 bytes.
+Anterior: `fede09ec33df17e33988c34b91bb3005`, 23.127.588 bytes
+(cena neutra sombreada).
 Anterior: `c1195fdbb6c1434f4f75991d3dc5dec0`, 23.127.536 bytes
 (cena neutra 4). Defaults novos no fix: `HF_MOUTH_UP_OPEN=0,55`,
 `HF_MOUTH_DN_OPEN=0,70`, `HF_SKIN_MOUTH_UP=0`,
@@ -252,6 +254,33 @@ Residual honesto: nariz frontal ainda fraco, boca de repouso
 ainda placa rosa fina, perfil com focinho + queixo longo
 diagonal, rosto largo embaixo — proporção/topologia é a
 próxima rota, não dose de cor.
+
+**Cena neutra proporção rosto (2026-12-22, folha
+rosto-proporcao):** gate antes de mexer: rebake default A=0,22
+byte-idêntico ao anterior (`fede09ec…`, `cmp` limpo). Medido na
+fonte: largura frontal (z>90 mm) y1,62=150 y1,59=129 y1,58=117
+y1,57=95 y1,56=61 mm (taper brusco = triângulo diagonal longo),
+queixo frontal y1,552 (terço inferior boca→queixo 34,1 mm),
+nariz relevo centro×lateral 8–10 mm mas decalque
+`rosto.face_nose` 4,5 mm atrás da pele e ponta 44 mm enterrada
+(causa do nariz frontal invisível), rim da boca plano conformado
+na pele (placa rosa). Vigente na fonte: `HF_PROP=1` (estreita
+mandíbula/bochecha baixa com gate |x|>30 mm — buraco da boca
+intacto —, sobe queixo/jaw 7 mm sem mover centro da boca, recua
+queixo 4 mm no perfil; largura y1,59 129→113, y1,58 117→95,
+terço inferior 34,1→27,1 mm, perfil z y1,565 119,6→114,9),
+`HF_NOSE_ZOFF=0,0008`/`HF_NOSE_TIP_ZOFF=0,0006` (linha+ponta
+sobre a pele: nariz lê frontal/¾ sem bico),
+`HF_MOUTH_LIP_Z=0,0028` (bojo labial em z, inferior mais cheio:
+repouso com massa, menos placa). Rejeitadas: `HF_PROP=1,25/1,6`
+pinça a mandíbula e expõe mancha branca sob o queixo; recuo de
+perfil extra (cheek/chin/soft) não salvou a dose forte. Folha:
+nariz legível, boca com massa, terço inferior mais curto/estreito,
+sorriso/fala/olho semicerrado/blush sem regressão; blow funda
+150,9/retirada 45,9 mm, lateral 0,0, dobra 90/2,5°. Residual
+honesto: focinho de perfil ainda presente (bochecha/massa da
+boca), bochecha frontal ainda parede rosada larga, queixo ainda
+apontado — proporção melhorou, não fechou.
 
 **Resolvido e default (2026-12-22, folha cavidade-lobo):** o
 buraco preto era o elipsoide runtime `OralCavity` furando a
