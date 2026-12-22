@@ -86,6 +86,15 @@ Se o código divergir daqui, o código manda e este documento se corrige.
 
 ## Corpo e pose
 
+- **Raio-X sem peça dentro:** tubo `canal.garganta` com
+  `no_depth_test` + prioridade alta desenha por cima da peça
+  opaca ocluída pela cabeça — tubo lê placa e a peça some.
+  Correção é render runtime: overlay da peça sem teste de
+  profundidade depois do tubo, recortado no plano da boca
+  (2026-12-22, `RELATORIO_RAIO_X_PECA_2026-12-22.md`). Se a
+  peça ler fora do tubo, é desencontro de geometria/física
+  exposto pelo raio-X, não defeito do overlay.
+
 - **`_l`/`_r` do jogo é espelhado vs esqueleto:** "l" do jogo =
   mão anatômica direita. Pegar por lado é requisito; confira o
   lado anatômico antes de dosar.

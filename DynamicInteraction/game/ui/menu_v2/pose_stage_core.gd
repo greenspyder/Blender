@@ -238,6 +238,14 @@ static var _xray_on: bool = false
 static var _xray_loaded: bool = false
 const XRAY_CONFIG_PATH := "user://menu_v2_stage.cfg"
 var _xray_button: Button = null
+## Overlay fantasma da peca no raio-X (Lucas 2026-12-22: "Nao
+## vejo a peca la dentro" — o tubo desenhado por cima cobria a
+## peca ocluida pela cabeca opaca). Copia da malha da peca com
+## shader sem teste de profundidade, recortada no plano da boca:
+## so a parte inserida pinta (teal), a de fora segue a peca
+## original opaca — sem vazar sobre o corpo dele.
+var _xray_ghosts: Array = []
+var _xray_ghost_mats: Array = []
 ## Corpo do homem (Lucas 2026-12-16): toggle esconde so o corpo
 ## dele, deixando visiveis apenas as maos e a peca (modelo
 ## separado, intocado). A pele dele e malha unica (body_008,
@@ -4541,6 +4549,10 @@ func _update_canal(delta: float) -> void:
 		_canal_wall.update(_skeleton, [_piece_bone_world("DEF-Bone"),
 			_piece_bone_world("DEF-Bone.002"),
 			_piece_bone_world("DEF-Bone.001")], wall_strength)
+	if not _xray_ghost_mats.is_empty() and canal == "garganta":
+		for gmat in _xray_ghost_mats:
+			gmat.set_shader_parameter("entry", ins.get("entry", Vector3.ZERO))
+			gmat.set_shader_parameter("axis", ins.get("axis", _piece_axis))
 	_update_contact_physics(delta)
 
 
@@ -5196,6 +5208,12 @@ func _on_xray_pressed() -> void:
 ## So a garganta: o canal vaginal mantem o material autorado
 ## (interior do opening/ride nao e raio-X). O override sobrevive
 ## ao _blow_flush (material da superficie e preservado la).
+## ON tambem poe a peca como fantasma sem teste de profundidade
+## desenhada DEPOIS do tubo (prioridade 6 > 4): a peca inserida
+## era ocluida pela cabeca opaca e o tubo por cima lia placa
+## rosa sem peca dentro (Lucas 2026-12-22). OFF restaura o
+## material original da peca — modo normal intocado. Render do
+## raio-X e runtime (fisica x pose), nao forma congelada.
 func _apply_xray() -> void:
 	_update_xray_button()
 	if _model == null:
@@ -5208,7 +5226,9 @@ func _apply_xray() -> void:
 		# So faces frontais: frente+verso empilhados liam balao
 		# magenta solido sob a boca no palco.
 		mat.cull_mode = BaseMaterial3D.CULL_BACK
-		mat.albedo_color = Color(1.0, 0.45, 0.92, 0.32)
+		# Alfa menor que os 0,32 antigos: tubo e contorno da
+		# garganta, nao placa sobre a peca.
+		mat.albedo_color = Color(1.0, 0.45, 0.92, 0.20)
 		mat.no_depth_test = true
 		mat.render_priority = 4
 	else:
@@ -5224,6 +5244,57 @@ func _apply_xray() -> void:
 			var smat := mi.mesh.surface_get_material(surf)
 			if smat != null and String(smat.resource_name) == "canal.garganta":
 				mi.set_surface_override_material(surf, mat)
+	_apply_xray_piece()
+
+
+## Peca no raio-X: overlay duplicado da malha da peca (mesmo
+## esqueleto/skin) com shader unshaded teal sem teste de
+## profundidade, prioridade acima do tubo e recorte no plano da
+## boca (uniforms entry/axis do _canal_state, atualizados no
+## _update_canal). So blow: garganta e o contexto do raio-X.
+## Desligar remove o overlay — modo normal intocado.
+func _apply_xray_piece() -> void:
+	if not _xray_on or not _is_blow_pose():
+		for ghost in _xray_ghosts:
+			if is_instance_valid(ghost):
+				ghost.queue_free()
+		_xray_ghosts.clear()
+		_xray_ghost_mats.clear()
+		return
+	if _penis == null or not _xray_ghosts.is_empty():
+		return
+	for node in _penis.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if mi == null or mi.mesh == null:
+			continue
+		var ghost := mi.duplicate() as MeshInstance3D
+		if ghost == null:
+			continue
+		ghost.name = "XrayPieceGhost"
+		ghost.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		for surf in mi.mesh.get_surface_count():
+			var smat := mi.mesh.surface_get_material(surf)
+			var mname := String(smat.resource_name) if smat != null else ""
+			var shader := Shader.new()
+			shader.code = "shader_type spatial;\n" \
+				+ "render_mode unshaded, depth_test_disabled, depth_draw_never, cull_back, fog_disabled, shadows_disabled;\n" \
+				+ "uniform vec3 entry = vec3(0.0);\n" \
+				+ "uniform vec3 axis = vec3(0.0, 0.0, 1.0);\n" \
+				+ "uniform vec3 tint = vec3(0.05, 0.75, 0.72);\n" \
+				+ "varying vec3 wp;\n" \
+				+ "void vertex() { VERTEX += NORMAL * 0.005; wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }\n" \
+				+ "void fragment() { if (dot(wp - entry, axis) < -0.004) discard; ALBEDO = tint; }\n"
+			var gmat := ShaderMaterial.new()
+			gmat.shader = shader
+			gmat.render_priority = 6
+			# Glande mais clara que a haste: ponta legivel no fundo.
+			gmat.set_shader_parameter("tint",
+				Vector3(0.35, 0.95, 0.90) if mname.begins_with("skin.coc.tip")
+				else Vector3(0.05, 0.75, 0.72))
+			ghost.set_surface_override_material(surf, gmat)
+			_xray_ghost_mats.append(gmat)
+		mi.get_parent().add_child(ghost)
+		_xray_ghosts.append(ghost)
 
 
 ## Corpo do homem: estado salvo (padrao ON = corpo visivel).

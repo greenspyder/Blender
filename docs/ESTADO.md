@@ -59,7 +59,13 @@ mede e relatório que provou o valor.
   Lucas), cobertura radial aberta, bico no perfil, boca ainda
   estreita/fenda na funda (0.0.5il: altura do rim 43,25 mm,
   +12,2%, lábios mais legíveis, sem fechar), placa lateral,
-  bochecha plana longa, franja. Rosto intacto primeiro:
+  bochecha plana longa, franja. Raio-X (2026-12-22): peça
+  inserida visível dentro (overlay teal recortado na boca,
+  tubo alfa 0,20); residual exposto é o caminho da peça
+  horizontal pela bochecha com o tubo descendo vazio pelo
+  pescoço — desencontro peça × tubo, geometria/física, não
+  render (relatório `RELATORIO_RAIO_X_PECA_2026-12-22.md`).
+  Rosto intacto primeiro:
   olho visível e grande, bochecha acompanhando a boca.
 - Fora do foco (só regressão até a `blow_grossa` fechar):
   `opening` badge/fenda e vagina fora do meio/abrindo pouco,

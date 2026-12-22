@@ -110,7 +110,11 @@ func _run() -> void:
 	# Liga pelo botao: tubo visivel e estado salvo.
 	stage.call("_on_xray_pressed")
 	check(btn.text == "Raio-X: ON", "botao vira ON")
-	check(_throat_alpha(stage) > 0.3, "garganta visivel com raio-X ON")
+	check(_throat_alpha(stage) > 0.1, "garganta visivel com raio-X ON")
+	# Peca visivel dentro (Lucas 2026-12-22): overlay fantasma
+	# existe com raio-X ON e some ao desligar.
+	check(stage.find_child("XrayPieceGhost", true, false) != null,
+		"overlay da peca presente com raio-X ON")
 	root.remove_child(stage)
 	stage.queue_free()
 	await process_frame
@@ -119,10 +123,13 @@ func _run() -> void:
 	var btn2 := stage2.get_node("CanvasLayer/RaioXButton") as Button
 	check(btn2.text == "Raio-X: ON",
 		"estado preservado na blow (%s)" % btn2.text)
-	check(_throat_alpha(stage2) > 0.3, "garganta da blow visivel (preservado)")
+	check(_throat_alpha(stage2) > 0.1, "garganta da blow visivel (preservado)")
 	stage2.call("_on_xray_pressed")
 	check(btn2.text == "Raio-X: OFF" and _throat_alpha(stage2) == 0.0,
 		"desliga de volta na blow")
+	await process_frame
+	check(stage2.find_child("XrayPieceGhost", true, false) == null,
+		"overlay da peca removido com raio-X OFF")
 	root.remove_child(stage2)
 	stage2.queue_free()
 	await process_frame
