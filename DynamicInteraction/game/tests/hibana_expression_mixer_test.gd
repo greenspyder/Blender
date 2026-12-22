@@ -1,7 +1,8 @@
 extends SceneTree
 ## Mixer de expressao (facelab r3, Claude) sobre o GLB real da arvore.
-## Unico morph facial real: boca_abre; lid/smile/brow/blink/gaze sao
-## sinais sem consumidor ainda (residual declarado). Arbitragem com
+## Morphs faciais reais: boca_abre + palpebra_semicerrada (lid_half/
+## blink com consumidor desde 2026-12-22); smile/brow/gaze seguem
+## sinais sem consumidor (residual declarado). Arbitragem com
 ## contato: max(expressao, contato) -- expressao nunca abaixa a boca
 ## que a fisica de contato abriu na blow_grossa.
 const Mixer = preload("res://ui/menu_v2/hibana_expression_mixer.gd")
@@ -110,6 +111,46 @@ func _run() -> void:
 	else:
 		failures.append("fala")
 		print("FAIL fala_envelope")
+
+	# Palpebra: morph existe e contato semicerra sem expressao abrir.
+	if morphs.has("palpebra_semicerrada"):
+		print("PASS palpebra_semicerrada_existe")
+	else:
+		failures.append("palpebra_ausente")
+		print("FAIL palpebra_semicerrada_existe")
+	var lid_mi: MeshInstance3D = null
+	var lid_idx := -1
+	for node in modelo.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if mi.mesh is ArrayMesh:
+			for b in mi.mesh.get_blend_shape_count():
+				if String(mi.mesh.get_blend_shape_name(b)) == "palpebra_semicerrada":
+					lid_mi = mi
+					lid_idx = b
+	m.set_expression("neutra")
+	for i in 120:
+		sinais = m.step(1.0 / 60.0)
+	sinais["blink"] = 0.0
+	m.apply(sinais, 0.70, 0.70)
+	var lid_contato := lid_mi.get_blend_shape_value(lid_idx) if lid_mi else -1.0
+	print("palpebra contato0.70=", lid_contato)
+	if absf(lid_contato - 0.85 * 0.70) <= 0.001:
+		print("PASS palpebra_contato_semicerra")
+	else:
+		failures.append("palpebra_contato")
+		print("FAIL palpebra_contato_semicerra")
+	m.set_expression("semicerrado")
+	for i in 120:
+		sinais = m.step(1.0 / 60.0)
+	sinais["blink"] = 0.0
+	m.apply(sinais, -1.0, 0.10)
+	var lid_expr := lid_mi.get_blend_shape_value(lid_idx) if lid_mi else -1.0
+	print("palpebra semicerrado+contato0.10=", lid_expr)
+	if absf(lid_expr - 0.85 * 0.62) <= 0.02:
+		print("PASS palpebra_expressao_sobre_contato_menor")
+	else:
+		failures.append("palpebra_expressao")
+		print("FAIL palpebra_expressao_sobre_contato_menor")
 
 	# Custo: step+apply, 6000 passos.
 	m.blend_expressions({"sorriso": 1.0, "semicerrado": 1.0})

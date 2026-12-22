@@ -1,6 +1,6 @@
 # Bake da malha fonte (Hibana)
 
-Estado: vigente (2026-12-22, repouso graduado da boca como default sobre `f07f7252`).
+Estado: vigente (2026-12-22, morph de pálpebra semicerrada como default sobre `0404664a`).
 Dono de: como `DynamicInteraction/game/assets/hibana.glb`
 (`res://assets/hibana.glb`) é gerado, o que é durável e o que
 não é reproduzível só do repo. Decisão malha×remendo mora em
@@ -69,9 +69,23 @@ Três regras que mordem:
 
 ## Prova de rebake
 
-Md5 vigente do GLB da árvore (2026-12-22, repouso graduado):
-`eb7822074b6e881ce40cc8cbe37db4aa`, 21.865.512 bytes. Anterior:
-`236933674d7ca5a3c6724c37e8f934cf`, 21.859.648 bytes (0.0.5il).
+Md5 vigente do GLB da árvore (2026-12-22, morph de pálpebra):
+`5831929d97c6a422bcb982ec69087705`, 22.179.700 bytes. Anterior:
+`eb7822074b6e881ce40cc8cbe37db4aa`, 21.865.512 bytes (repouso
+graduado); `236933674d7ca5a3c6724c37e8f934cf` (0.0.5il).
+
+**Morph `palpebra_semicerrada` (2026-12-22, default vigente):**
+olho/socket/lash assados têm peso 100% `DEF-spine.006` e zero nos
+ossos `DEF-lid.*` — osso de pálpebra não move olho assado, por isso
+semicerrado é morph na fonte (`HF_LID_MORPH=1` default no fix;
+`=0` reproduz `eb782207…` byte-idêntico, provado). Delta nas prims
+olho/socket/lash da mesh `Plane.011` (demais prims delta zero,
++314 KB), linha da pálpebra desce comprimindo a íris em cima com
+cantos quase fixos. Runtime: mixer aplica
+`max(lid_half, contato)` × 0,85 (blink 0,9 por cima); contato vem
+do `lid_close_fraction` da pose com piso 0,45 (ref semicerrada o
+ciclo inteiro). Folha: dose 0,35–0,55 semicerra com íris visível,
+0,75 apaga o olho (rejeitada); funda dose ~0,60, retirada ~0,38.
 
 **Repouso graduado da boca (2026-12-22, default vigente):** a
 fenda achatada de repouso esticava p99 13,11x/57,37x no morph

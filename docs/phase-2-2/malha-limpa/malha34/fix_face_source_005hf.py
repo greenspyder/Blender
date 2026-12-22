@@ -543,6 +543,41 @@ for nm, z_off, mat_rgb in [
     g["meshes"][HEAD]["primitives"].append(make_prim(verts, pi_idx, mid, colors=cc, flat_normal=True))
     print(f"Conformed {nm:6s}: verts={len(verts)} x[{x.min():.4f},{x.max():.4f}] y[{y.min():.4f},{y.max():.4f}] z[{z.min():.4f},{z.max():.4f}]")
 
+# Morph palpebra_semicerrada (2026-12-22): olho/socket/lash assados tem
+# peso 100% DEF-spine.006 e ZERO nos ossos DEF-lid.* -- osso de palpebra
+# nao move o olho assado, entao semicerrado e morph na fonte, dirigido
+# pelo sinal lid_half do mixer (arbitragem max com contato). Peso 1 =
+# linha da palpebra desce ate perto do centro (iris cortada/comprimida
+# em cima, cantos quase fixos); dose de leitura fica no runtime.
+# Default vigente desde 2026-12-22 (folha: dose runtime 0,35-0,55
+# semicerra com iris visivel; 0,75 apaga, rejeitada). LID_MORPH=0
+# reproduz o GLB anterior (eb782207...) byte-identico.
+if E("LID_MORPH", 1):
+    _lid_top = E("LID_MORPH_TOP", 0.85)
+    _lid_line = EYE_Y + E("LID_MORPH_LINE_DY", -0.004)
+    _lid_bot = E("LID_MORPH_BOT", 0.25)
+    _lid_z = E("LID_MORPH_Z", 0.0)
+    for p in g["meshes"][HEAD]["primitives"]:
+        nm = g["materials"][p["material"]].get("name")
+        vp = acc(p["attributes"]["POSITION"]).astype(np.float64)
+        delta = np.zeros_like(vp)
+        if nm in ("rosto.olho.claude.eye", "rosto.olho.claude.socket",
+                  "rosto.olho.claude.lash"):
+            dx = np.abs(vp[:, 0]) - EYE_X
+            wx = np.sqrt(np.clip(1.0 - (dx / 0.021) ** 2, 0.0, 1.0))
+            wx = np.maximum(wx, 0.15)
+            above = np.maximum(vp[:, 1] - _lid_line, 0.0)
+            delta[:, 1] -= _lid_top * above * wx
+            delta[:, 2] += _lid_z * np.clip(above / 0.010, 0.0, 1.0) * wx
+            if nm != "rosto.olho.claude.lash":
+                below = np.maximum((EYE_Y - 0.002) - vp[:, 1], 0.0)
+                delta[:, 1] += _lid_bot * below * wx
+        p["targets"] = [dict(POSITION=add_acc(delta.astype("f4"), "VEC3", 5126))]
+    g["meshes"][HEAD].setdefault("extras", {})["targetNames"] = ["palpebra_semicerrada"]
+    g["meshes"][HEAD]["weights"] = [0.0]
+    print("Morph palpebra_semicerrada: top", _lid_top, "line", _lid_line,
+          "bot", _lid_bot, "z", _lid_z)
+
 # Re-conform nose line/tip and blush cleanly on the closed skin and transfer skin.face.003 bone weights
 # so they follow facial bones in all poses (base, blow, ride, amazon) instead of floating on HEAD_JOINT.
 _src_front_mask = (pos_arr[:, 2] > 0.105) & (pos_arr[:, 1] > 1.54) & (pos_arr[:, 1] < 1.73)

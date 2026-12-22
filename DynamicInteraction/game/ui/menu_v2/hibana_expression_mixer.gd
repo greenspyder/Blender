@@ -5,20 +5,20 @@ extends RefCounted
 ## (md5 236933674d7ca5a3c6724c37e8f934cf, ponta 7f95d7d4).
 ## Integrado 2026-12-22 sobre dd3b0733: pose_stage_core faz bind/step,
 ## _update_lip_ring (pose_stage.gd) aplica max(expressão, contato).
-## Sinais lid/smile/brow/blink/gaze ainda SEM consumidor runtime —
-## sorriso/semicerrado não leem sem morph na fonte ou ligação no
-## sistema de olho/pálpebra (residual declarado, não ganho visual).
+## lid_half/blink têm consumidor desde 2026-12-22: morph
+## palpebra_semicerrada na fonte (olho assado tem peso zero nos
+## ossos DEF-lid.*, osso não fecha olho assado). smile/brow/gaze
+## seguem sinais sem consumidor (residual declarado).
 ##
-## Inventário provado no arquivo: o ÚNICO morph facial é `boca_abre`
-## (mesh boca.fonte, 2 primitivas). Rosto Plane.011 tem 0 morphs.
-## Não existem morphs de pálpebra, sorriso ou sobrancelha — inventar
-## preset sobre morph inexistente seria remendo de papel. Por isso:
-##  - `boca_abre` é dirigido de verdade (blend shape);
-##  - `lid_half`, `smile`, `brow_raise`, `blink`, `gaze_yaw/pitch`
-##    são SINAIS (0..1 / -1..1) para o sistema runtime que já existe
-##    (ossos DEF-lid.*/DEF-eye.* e olho procedural do pose_stage),
-##    ou para morphs futuros da fonte. Quem integra liga o sinal;
-##    este arquivo não finge que o morph existe.
+## Inventário no GLB vigente: `boca_abre` (mesh boca.fonte) e
+## `palpebra_semicerrada` (mesh Plane.011, prims olho/socket/lash;
+## demais prims delta zero). Não existem morphs de sorriso ou
+## sobrancelha — inventar preset sobre morph inexistente seria
+## remendo de papel. Por isso:
+##  - `boca_abre` e `palpebra_semicerrada` são dirigidos de verdade;
+##  - `smile`, `brow_raise`, `gaze_yaw/pitch` são SINAIS sem
+##    consumidor ainda. Quem integra liga o sinal; este arquivo
+##    não finge que o morph existe.
 ##
 ## Arbitragem com a física de contato (regra dura, não brigar):
 ## na blow_grossa quem manda em `boca_abre` é o contato
@@ -28,6 +28,11 @@ extends RefCounted
 ## Queixo nunca avança por aqui: só o morph da fonte abre.
 
 const GAZE_LIMIT_DEG := 16.0 # olhar limitado (padrão provado v3/r3)
+# Dose do morph de pálpebra: folha 2026-12-22, 0,35-0,55 semicerra
+# com íris visível e grande; 0,75 apaga o olho (rejeitada). Sinal
+# lid (expressão ou contato, máx ~0,70 na funda) escala por 0,85.
+const LID_DOSE_SCALE := 0.85
+const BLINK_DOSE := 0.9
 
 # Presets combináveis: canal -> peso. Só canais declarados acima.
 const PRESETS := {
@@ -55,6 +60,8 @@ var _rng := RandomNumberGenerator.new()
 # find_children a cada quadro — integrar com este cache).
 var _boca_mi: MeshInstance3D = null
 var _boca_idx: int = -1
+var _lid_mi: MeshInstance3D = null
+var _lid_idx: int = -1
 var morphs_encontrados: PackedStringArray = []
 
 func _init() -> void:
@@ -66,6 +73,8 @@ func bind(model: Node) -> PackedStringArray:
 	morphs_encontrados.clear()
 	_boca_mi = null
 	_boca_idx = -1
+	_lid_mi = null
+	_lid_idx = -1
 	if model == null:
 		return morphs_encontrados
 	for node in model.find_children("*", "MeshInstance3D", true, false):
@@ -78,6 +87,9 @@ func bind(model: Node) -> PackedStringArray:
 			if nome == "boca_abre":
 				_boca_mi = mi
 				_boca_idx = b
+			elif nome == "palpebra_semicerrada":
+				_lid_mi = mi
+				_lid_idx = b
 	return morphs_encontrados
 
 func set_expression(nome: String, intensidade: float = 1.0) -> void:
@@ -142,7 +154,19 @@ func step(delta: float) -> Dictionary:
 ## Aplica o morph real. contato_boca_abre >= 0 é o valor da física
 ## de contato (mouth_phys): o resultado nunca fica abaixo dele.
 ## Retorna o valor final gravado, ou -1 se bind() não achou o morph.
-func apply(sinais: Dictionary, contato_boca_abre: float = -1.0) -> float:
+func apply(sinais: Dictionary, contato_boca_abre: float = -1.0,
+		contato_lid: float = -1.0) -> float:
+	# Pálpebra: max(expressão, contato) como a boca — física manda,
+	# expressão nunca abre o olho que o contato semicerrou. Blink
+	# fecha por cima de tudo, momentâneo.
+	if _lid_mi != null and _lid_idx >= 0:
+		var lid_expr := maxf(float(sinais.get("lid_half", 0.0)), 0.0)
+		var lid_sinal := lid_expr
+		if contato_lid >= 0.0:
+			lid_sinal = maxf(lid_sinal, clampf(contato_lid, 0.0, 1.0))
+		var lid_final := maxf(LID_DOSE_SCALE * lid_sinal,
+			BLINK_DOSE * clampf(float(sinais.get("blink", 0.0)), 0.0, 1.0))
+		_lid_mi.set_blend_shape_value(_lid_idx, clampf(lid_final, 0.0, 1.0))
 	if _boca_mi == null or _boca_idx < 0:
 		return -1.0
 	var expr := clampf(float(sinais.get("boca_abre", 0.0)), 0.0, 1.0)

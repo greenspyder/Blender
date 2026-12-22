@@ -1459,7 +1459,18 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# max(expressao, contato) -- contato manda, expressao nunca
 		# abaixa a boca da fisica. Some a varredura find_children/quadro.
 		_expr.set_source_visible(not deep_contain)
-		_expr.apply(_expr_sinais, clampf(mouth_phys, 0.0, 1.0))
+		# Pálpebra semicerrada por contato: mesmo lid_close_fraction
+		# que gira os ossos DEF-lid.* na pose, agora também no morph
+		# da fonte (olho assado não segue osso). Arbitragem max no
+		# mixer: física manda, expressão nunca abre o olho.
+		var contato_lid := -1.0
+		if _pose != null and _pose.has_method("lid_close_fraction") \
+				and _pose.has_method("frame_for_time"):
+			# Piso 0,45: ref semicerrada o ciclo inteiro, inclusive
+			# na retirada (lid_close_fraction autorado cai a ~0,3).
+			contato_lid = clampf(maxf(_pose.lid_close_fraction(
+				_pose.frame_for_time(_time)), 0.45), 0.0, 1.0)
+		_expr.apply(_expr_sinais, clampf(mouth_phys, 0.0, 1.0), contato_lid)
 		# 0.0.5fg sonda: fio rosa vertical na bochecha era o
 		# arco lateral do LipRing; com a fenda/bolsa na fonte
 		# o anel sai e o selo e a propria boca.
