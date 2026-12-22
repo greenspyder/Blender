@@ -69,16 +69,25 @@ Três regras que mordem:
 
 ## Prova de rebake
 
-Md5 vigente do GLB da árvore (2026-12-22 silhueta-redonda/
-topologia-coluna: remap de largura por altura p/ contorno redondo
-macio, fluxo de Taubin soldado na coluna, massa labial por loops;
-reversões parciais dos afunilamentos que esqueletizaram —
-`HF_PROP2=0,5` era 1,4, `HF_MAT_COL=0,5` era 1,0,
-`HF_COL_CHIN=1,2` era 1,8; defaults novos `HF_SIL_ROUND=1,2`,
-`HF_TOPO_COL=1`, `HF_LIP_MASS=1`; desligar os três + voltar os
-três valores reproduz o anterior):
-`e624f949f51ffaff5b8d494a66cf0c81`, 23.127.576 bytes.
-Anterior: `8edfb55b9e5f90f620ca87908738e86a`, 23.127.580 bytes
+Md5 vigente do GLB da árvore (2026-12-22 rosto-redondo, folha
+rosto-redondo: veredito Lucas rosto esqueletico/quadrado sobre
+`92d5812`; bloco novo pós-TOPO_COL `HF_ROUND2=1,6` — massa
+lateral macia fora+frente preenchendo o oco bochecha/mandibula,
+bojo da maca alta recua, testa estreita, queixo sobe em arco e
+fundo estreita —, olho maior/mais junto/baixo
+`EYE_X=0,041 EYE_Y=1,645 EYE_SY=0,72`, boca menor/palida
+`MOUTH_SX_FIX=0,60 MOUTH_LIP_DESAT=0,85`, blush discreto
+`BLUSH_ALPHA_MAX=0,10`, cabelo sobe `MINT_Y=1,784` +
+`MINT_FRINGE_TRIM=0,004` — testa/sobrancelha aparecem; gate
+A=0,22: rebake default == variante aprovada e envs antigos
+reproduzem `e624f949…` byte-identico, `cmp` limpo; blow funda
+150,9 mm `no_limite`/retirada 45,9 mm, lateral 0,0, dobra
+90,0/2,5°; rejeitadas: boca subindo 4 mm, franja trim forte,
+reverter afunilamentos sozinho quase igual):
+`6c16421f50ee2c955a3fd8b4ba76b00c`, 23.127.576 bytes.
+Anterior: `e624f949f51ffaff5b8d494a66cf0c81`, 23.127.576 bytes
+(silhueta-redonda/topologia-coluna); antes dele:
+`8edfb55b9e5f90f620ca87908738e86a`, 23.127.580 bytes
 (material-coluna); antes dele:
 `2cc67d530fe782772ba6570058873994`, 23.127.580 bytes
 (prop2-terco); antes dele:

@@ -1044,6 +1044,45 @@ if _topo:
           "disp_med_mm", float(np.median(_disp[_w > 0.5]) * 1000) if (_w > 0.5).any() else 0.0,
           "disp_max_mm", float(_disp.max() * 1000))
 
+# Rosto redondo 2 (2026-12-22, veredito Lucas pos-92d5812: ainda
+# esqueletico/quadrado). Sonda gate e624f949: testa xmax94 >= maca
+# 93 (retangulo), parede lateral oca y1,575-1,615, queixo fundo
+# largo e plano, terco inferior longo. Bloco pos-TOPO_COL: massa
+# lateral macia (fora+frente), queixo sobe em arco (cantos mais
+# que centro, fundo estreita), testa estreita leve, bojo da maca
+# alta recua. Centro da boca/nariz intactos; boca/blush conformam
+# depois via skin_z_at. HF_ROUND2=0 identico anterior.
+_r2 = E("ROUND2", 1.6) # default rosto-redondo; 0 = anterior
+if _r2:
+    _pp = pos_arr.astype(np.float64)
+    _ax = np.abs(_pp[:, 0])
+    _sg = np.sign(_pp[:, 0])
+    # massa lateral: preenche o oco bochecha/mandibula
+    _fill = np.exp(-0.5 * ((_ax - 0.058) / 0.022) ** 2) \
+        * np.exp(-0.5 * ((_pp[:, 1] - 1.595) / 0.024) ** 2) \
+        * ss(0.035, 0.075, _pp[:, 2]) * (1.0 - ss(0.115, 0.140, _pp[:, 2]))
+    _pp[:, 0] += _sg * _r2 * 0.0050 * _fill
+    _pp[:, 2] += _r2 * 0.0030 * _fill
+    # bojo maca alta recua (some o angulo esqueletico sob o olho)
+    _bojo = np.exp(-0.5 * ((_ax - 0.055) / 0.018) ** 2) \
+        * np.exp(-0.5 * ((_pp[:, 1] - 1.628) / 0.014) ** 2) \
+        * ss(0.085, 0.115, _pp[:, 2])
+    _pp[:, 2] -= _r2 * 0.0025 * _bojo
+    _pp[:, 0] -= _sg * _r2 * 0.0020 * _bojo
+    # testa estreita: retangulo vira curva (maca = maximo)
+    _testa = ss(1.655, 1.685, _pp[:, 1]) * ss(0.045, 0.075, _ax) \
+        * ss(0.020, 0.060, _pp[:, 2])
+    _pp[:, 0] -= _sg * _r2 * 0.0040 * _testa
+    # queixo: sobe em arco, fundo estreita e arredonda
+    _qw = (1.0 - ss(1.562, 1.580, _pp[:, 1])) * ss(0.045, 0.085, _pp[:, 2]) \
+        * (1.0 - ss(0.055, 0.080, _ax))
+    _arc = np.clip(_ax / 0.042, 0.0, 1.0) ** 2
+    _pp[:, 1] += _r2 * _qw * (0.0028 + 0.0052 * _arc)
+    _pp[:, 0] -= _sg * _r2 * _qw * ss(0.018, 0.045, _ax) * 0.0040
+    _pp[:, 2] += _r2 * _qw * (1.0 - _arc) * 0.0020
+    pos_arr = _pp.astype(np.float32)
+    print("ROUND2", _r2, "fill_max_mm", float((0.0050 * _fill).max() * 1000))
+
 assert len(pos_arr) < 65535, len(pos_arr)
 p0["attributes"]["POSITION"] = add_acc(pos_arr, "VEC3", 5126)
 p0["attributes"]["NORMAL"] = add_acc(np.asarray(new_nrm, dtype=np.float32), "VEC3", 5126)
@@ -1092,10 +1131,10 @@ g["meshes"][HEAD]["primitives"] = [
 ]
 
 ed = np.load(EYE_NPZ)
-EYE_X = E("EYE_X", 0.0430)
-EYE_Y = E("EYE_Y", 1.648)
+EYE_X = E("EYE_X", 0.0410)
+EYE_Y = E("EYE_Y", 1.645)
 EYE_SX = E("EYE_SX", 1.26)
-EYE_SY = E("EYE_SY", 0.62)
+EYE_SY = E("EYE_SY", 0.72)
 BROW_DY = E("BROW_DY", 0.023)
 BROW_SY = E("BROW_SY", 0.26)
 BROW_SX = E("BROW_SX", 0.86)
@@ -1395,7 +1434,7 @@ for p in g["meshes"][HEAD]["primitives"]:
                     _fall = (1.0 - _r2) ** E("BLUSH_FALLOFF", 3.2)
                     _bc[:, :3] = 1.0
                     # cena neutra sombreada: alpha 0,22/falloff 3,2 (disco lia redondo)
-                    _bc[:, 3] = E("BLUSH_ALPHA_MAX", 0.16) * _fall # bochecha-massa: disco discreto
+                    _bc[:, 3] = E("BLUSH_ALPHA_MAX", 0.10) * _fall # bochecha-massa: disco discreto
                     write_acc(p["attributes"]["COLOR_0"], _bc.astype("f4"))
                     print("Blush radial cx", _cx, "cy", _cy, "rx", _rx,
                           "ry", _ry, "alpha_max", _bc[:, 3].max(),
@@ -1498,7 +1537,7 @@ if E("REBUILD_BOCA", 1):
         _bag_mat_i = add_mat("rosto.boca.bolsa", [0.16 + 0.55 * _bm, 0.04 + 0.30 * _bm, 0.045 + 0.30 * _bm, 1.0])
         _cy = E("MOUTH_CY", 1.586)
         _seg = 40
-        _sx = E("MOUTH_SX_FIX", 0.64) # parede-selo: boca mais estreita, menos placa; 0.70 = anterior
+        _sx = E("MOUTH_SX_FIX", 0.60) # parede-selo: boca mais estreita, menos placa; 0.70 = anterior
         _rest_sy = E("MOUTH_REST_SY_FIX", 0.07)
         # Repouso graduado (2026-12-22, default vigente): fenda achatada
         # esticava p99 13,1x/57,4x no morph; meia-altura de repouso por
@@ -1620,7 +1659,7 @@ if E("REBUILD_BOCA", 1):
                 if _deep and li in (1, 2, 3):
                     _dk = [(0.88,0.34,0.34),(0.78,0.20,0.20),(0.62,0.13,0.14)][li - 1]
                     _pale[li] = tuple(_pale[li][k] * (1.0 - _deep) + _dk[k] * _deep for k in range(3))
-                _desat = E("MOUTH_LIP_DESAT", 0.75) # oval-espinho: repouso rosa-pele; 0.55 = anterior
+                _desat = E("MOUTH_LIP_DESAT", 0.85) # oval-espinho: repouso rosa-pele; 0.55 = anterior
                 if _desat and li in (1, 2, 3):
                     _dk2 = [(0.94, 0.66, 0.60), (0.92, 0.58, 0.52), (0.85, 0.44, 0.40)][li - 1]
                     _pale[li] = tuple(_pale[li][k] * (1.0 - _desat) + _dk2[k] * _desat for k in range(3))
@@ -1837,7 +1876,7 @@ mv = macc(mpr["attributes"]["POSITION"]).astype(np.float64)
 midx = macc(mpr["indices"]).ravel().astype(np.int32)
 
 mv[:, 0] *= E("MINT_SX", 1.05)
-mv[:, 1] = E("MINT_Y", 1.778) + mv[:, 1] * E("MINT_SY", 0.655)
+mv[:, 1] = E("MINT_Y", 1.784) + mv[:, 1] * E("MINT_SY", 0.655)
 mv[:, 2] = E("MINT_Z", 0.044) + mv[:, 2] * E("MINT_SZ", 0.69)
 
 _mt = np.clip((1.62 - mv[:, 1]) / 0.36, 0.0, 1.0)
@@ -1868,7 +1907,7 @@ roots = np.array([find(i) for i in range(len(mv))])
 lock_lum = np.ones(len(mv), dtype=np.float64)
 
 _stag = E("MINT_STAGGER", 0.085)
-_fringe_trim = E("MINT_FRINGE_TRIM", 0.0)
+_fringe_trim = E("MINT_FRINGE_TRIM", 0.004)
 for r in np.unique(roots):
     m = roots == r
     if m.sum() < 40:
