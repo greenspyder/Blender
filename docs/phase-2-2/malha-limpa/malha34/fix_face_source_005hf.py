@@ -141,13 +141,13 @@ if ORIG_GLB and BEAK_FIX > 0.0:
     m_z = np.clip((1.662 - opos[:, 1]) / 0.030, 0.0, 1.0) * np.clip((p_orig[:, 2] - 0.06) / 0.04, 0.0, 1.0)
     target_z = opos[:, 2] + E("FACE_Z_OFFSET", -0.022) # 0.0.5ia bico perfil # 0.0.5hz bico perfil # 0.0.5hr bico nariz/labio perfil recua
     # Soft natural anime cheek volume centered on cheek apple (y~1.592), no lower chin pouch.
-    _cv = E("SOFT_CHEEK_Z", 0.011)
+    _cv = E("SOFT_CHEEK_Z", 0.014)
     if _cv:
         _cw = np.exp(-0.5 * ((np.abs(opos[:, 0]) - E("SOFT_CHEEK_CX", 0.046)) / 0.026) ** 2) \
             * np.exp(-0.5 * ((opos[:, 1] - E("SOFT_CHEEK_CY", 1.592)) / 0.026) ** 2) \
             * np.clip((opos[:, 2] - 0.08) / 0.05, 0.0, 1.0)
         target_z = target_z + _cv * _cw
-    _cl = E("CHEEK_LOBE_Z", 0.036) # 0.0.5ib lobo bochecha/mandibula topologia
+    _cl = E("CHEEK_LOBE_Z", 0.024) # 0.0.5ib lobo bochecha/mandibula topologia
     if _cl:
         _lw = np.exp(-0.5 * ((np.abs(opos[:, 0]) - 0.038) / 0.020) ** 2) * np.exp(-0.5 * ((opos[:, 1] - 1.565) / 0.020) ** 2) * np.clip((opos[:, 2] - 0.08) / 0.05, 0.0, 1.0)
         target_z = target_z + _cl * _lw
@@ -198,7 +198,7 @@ if _es:
 # sugerida 0,65). Gaussianas: oco sob maca, linha da mandibula
 # (gate frontal baixo, z>30mm), nasolabial, canto da boca, vinco
 # do queixo; luz da maca negativa so compensa overlap.
-_ccol = E("CHEEK_COLOR", 0.0)
+_ccol = E("CHEEK_COLOR", 0.65)
 if _ccol:
     def _g(cx, sx, cy, sy):
         return np.exp(-0.5 * ((np.abs(pos[:, 0]) - cx) / sx) ** 2) \
@@ -853,7 +853,7 @@ if E("REBUILD_BOCA", 1):
                     # (sonda 2026-12-22): no aberto recua atras do selo
                     # (HF_MOUTH_CORNER_RETREAT, 0 = default identico,
                     # sugerido 0,006); repouso intacto.
-                    out_a[i, 2] -= E("MOUTH_CORNER_RETREAT", 0.0) * abs(ca) ** 8
+                    out_a[i, 2] -= E("MOUTH_CORNER_RETREAT", 0.006) * abs(ca) ** 8
                 if li <= 2:
                     out_a[i, 2] = vs_a[i, 2] + E("MOUTH_RIM_FWD", -0.002) * prof
                 else:

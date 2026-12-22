@@ -69,9 +69,11 @@ Três regras que mordem:
 
 ## Prova de rebake
 
-Md5 vigente do GLB da árvore (2026-12-22, blush radial + morph
-de bochecha): `2b1649d284732849e7504393e023b6c6`, 22.493.744
-bytes. Anterior: `5831929d97c6a422bcb982ec69087705`, 22.179.700
+Md5 vigente do GLB da árvore (2026-12-22, lobo de bochecha
+baixo + cor + retreat, cavidade contida no runtime):
+`aa8f8d6d3e831fc66cf8460a1c40b806`, 22.493.852 bytes.
+Anterior: `2b1649d284732849e7504393e023b6c6`, 22.493.744
+bytes (blush radial + morph de bochecha); antes dele: `5831929d97c6a422bcb982ec69087705`, 22.179.700
 bytes (morph de pálpebra); antes dele:
 `eb7822074b6e881ce40cc8cbe37db4aa`, 21.865.512 bytes (repouso
 graduado); `236933674d7ca5a3c6724c37e8f934cf` (0.0.5il).
@@ -135,9 +137,19 @@ lobo 0,018/0,024/0,028 + soft cheek na maçã derruba a crista
 preto triangular da cavidade na funda (persiste com `SEAL_A=0`,
 selo grande só mancha) e mancha preta no perfil oposto;
 morphfix faz o blush acompanhar mas vira mancha rosa forte com
-ponta rosa junto à boca. Próxima rota: conter/revestir a
-cavidade exposta (runtime ou bolsa) ANTES de baixar o lobo —
-sem isso baixar o lobo troca focinho por buraco.
+ponta rosa junto à boca.
+**Resolvido e default (2026-12-22, folha cavidade-lobo):** o
+buraco preto era o elipsoide runtime `OralCavity` furando a
+parede quando o lobo baixa (sonda esconder = buraco some).
+Contenção runtime: cavidade 0,7×, recuada 12 mm no eixo, sem
+deslocamento p/ câmera (`CAV_S/CAV_IN/CAV_CAM`, defaults novos
+em `pose_stage.gd`) — base com cavidade contida sem regressão.
+Defaults da fonte: `CHEEK_LOBE_Z=0,024`, `SOFT_CHEEK_Z=0,014`,
+`CHEEK_COLOR=0,65`, `MOUTH_CORNER_RETREAT=0,006`, SEM
+`CHEEK_MORPH_FIX` (mancha). Boca lê na retirada, funda sem
+triângulo preto; residual: espinho rosa do nariz, parede da
+bochecha ainda plana, selo da funda pouco legível, blush
+diagonal forte.
 
 **Repouso graduado da boca (2026-12-22, default vigente):** a
 fenda achatada de repouso esticava p99 13,11x/57,37x no morph

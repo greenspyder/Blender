@@ -1523,9 +1523,13 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			Basis(side * ring_r * 0.97, upv * (pad_h * 1.05), axis * 0.007 * (float(OS.get_environment("PAD_AXIS")) if OS.get_environment("PAD_AXIS") != "" else 1.8)),
 			contact_c - upv * (gap * 0.82 + 0.002 * mouth_phys) + cam_radial0 * ring_r * (float(OS.get_environment("PAD_CAM")) if OS.get_environment("PAD_CAM") != "" else 0.22) - axis * (0.002 + 0.001 * maxf(lip_pull, 0.0))) # 0.0.5hq inferior grudado haste
 		# 0.0.5id cavidade contida atras do selo: oval na bochecha some
+		var cav_s := float(OS.get_environment("CAV_S")) if OS.get_environment("CAV_S") != "" else 0.7
+		var cav_in := float(OS.get_environment("CAV_IN")) if OS.get_environment("CAV_IN") != "" else 0.012
+		var cav_cam := float(OS.get_environment("CAV_CAM")) if OS.get_environment("CAV_CAM") != "" else 0.0
+		_oral_cavity.visible = OS.get_environment("CAV_HIDE") == ""
 		_oral_cavity.global_transform = Transform3D(
-			Basis(side * ring_r * 0.97, upv * gap * 1.32, axis * 0.026),
-			origin.lerp(fr["lip_c"], 0.35) + upv * 0.002 + cam_radial0 * ring_r * 0.10) # boca-fundo: fundo maior e 6mm p/ fora le abertura; dose maior vazava preto na bochecha # 0.0.5hx fundo legivel estreito/alto sem blob
+			Basis(side * ring_r * 0.97 * cav_s, upv * gap * 1.32 * cav_s, axis * 0.026),
+			origin.lerp(fr["lip_c"], 0.35) + upv * 0.002 + cam_radial0 * ring_r * cav_cam + axis * cav_in) # boca-fundo: fundo maior e 6mm p/ fora le abertura; dose maior vazava preto na bochecha # 0.0.5hx fundo legivel estreito/alto sem blob
 	# Selo labial radial de contato (2026-12-22): toro/pads/lingua
 	# ficam atras da parede plana da bochecha unshaded -- dose de
 	# rim/pad/lingua quase nao muda a folha (diff 42-1005 px) e o
