@@ -449,14 +449,19 @@ func _curve_deg(depth_m: float) -> float:
 
 ## Centro da curva da garganta no comprimento de arco s (m a partir
 ## do plano dos labios): retorna [along, drop, phi] no referencial
-## eixo/up dos labios. Curvatura constante entre s0 e s0+L (raio
-## L/theta ~70 mm com L=110 mm: o L=70 mm original, raio ~45 mm,
-## lia gancho grosso com glande-bola no fundo; arco maior suaviza
-## sem mudar o angulo final de 90 graus descendo pelo pescoco).
+## eixo/up dos labios. Curvatura constante entre s0 e s0+L.
+## Oval-espinho (2026-12-22): L=110 mm (raio ~70 mm) punha o trecho
+## inserido fora da silhueta do pescoco no perfil da funda -- arco
+## marrom sob o queixo com oval preto de fundo entre haste externa
+## e trecho inserido (sonda esconder: persiste sem cavidade/canal/
+## bolsa/pads/anel/selo/lingua, some sem a peca). L=45 mm (raio
+## ~29 mm) curva na faringe e desce dentro do pescoco: oval some,
+## retirada/frontal sem regressao, profundidade/dobra iguais.
+## L=35 mm expunha dente branco no labio inferior (rejeitado).
 func _garganta_curve(s_m: float, depth_m: float) -> Array:
 	var theta := deg_to_rad(_curve_deg(depth_m))
 	var s0 := 0.020
-	var arc := 0.110
+	var arc := 0.045 # oval-espinho; CURVE_L=0.110 = anterior
 	var env_l := OS.get_environment("CURVE_L")
 	if env_l != "":
 		arc = float(env_l)

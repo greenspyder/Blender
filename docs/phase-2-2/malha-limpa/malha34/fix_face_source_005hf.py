@@ -546,7 +546,7 @@ if _prop:
 # transicao mandibula, queixo alargado/arredondado; cor quente
 # sombra/luz acompanhando; normal proxy local maca convexa + oco
 # concavo. HF_CHEEK_MASS=0 identico ao anterior.
-_cmass = E("CHEEK_MASS", 1.2) # default vigente bochecha-massa; 0 = anterior
+_cmass = E("CHEEK_MASS", 1.5) # oval-espinho: domo/oco mais fortes quebram parede; 1.2 = anterior
 if _cmass:
     _pp = pos_arr.astype(np.float64)
     _ax = np.abs(_pp[:, 0])
@@ -596,7 +596,7 @@ if _cmass:
 # coluna boca/bochecha baixa recua, vinco mental separa, queixo
 # avanca/alarga com massa propria + transicao de mandibula, cor e
 # normal proxy do queixo acompanham. HF_PROFILE_CHIN=0 identico.
-_pq = E("PROFILE_CHIN", 1.3) # default vigente perfil-queixo; 0 = anterior
+_pq = E("PROFILE_CHIN", 1.45) # oval-espinho: queixo/coluna; 1.3 = anterior
 if _pq:
     _pp = pos_arr.astype(np.float64)
     _ax = np.abs(_pp[:, 0])
@@ -1141,8 +1141,8 @@ if E("REBUILD_BOCA", 1):
                     [0.0102, 0.0072, 0.0042, 0.0060, 0.0140,
                      0.0160, 0.0150, 0.0130, 0.0110, 0.0080])
         _grad_s = E("MOUTH_REST_GRAD_S", 0.95)
-        _bag_rest_s = E("MOUTH_BAG_REST_S", 0.32) # selo-coluna: bolsa contida
-        _bag_rest_z = E("MOUTH_BAG_REST_Z", -0.009) - 0.0015 * _pq - 0.006 * _sc # bolsa acompanha coluna
+        _bag_rest_s = E("MOUTH_BAG_REST_S", 0.22) # oval-espinho: lamina da bolsa achatada no perfil; 0.32 = anterior
+        _bag_rest_z = E("MOUTH_BAG_REST_Z", -0.024) - 0.0015 * _pq - 0.006 * _sc # oval-espinho: bolsa recuada, espinho vermelho some do perfil (sonda esconder bolsa); morph compensa, aberto igual; -0.009 = anterior
         # Repouso com massa (cena neutra 2a rodada): loops externos
         # altos (massa labial) e internos baixos (linha de encontro)
         # fecham o centro sem anel palido; HF_MOUTH_REST_INNER_S
@@ -1221,11 +1221,11 @@ if E("REBUILD_BOCA", 1):
                 _pale = [(1.00,1.00,1.00),(0.92,0.48,0.46),(0.86,0.34,0.33),(0.72,0.24,0.23)]
                 # HF_MOUTH_LIP_DEEP aprofunda a cor dos loops 1-3
                 # (anel palido da cena neutra; default vigente 0,45).
-                _deep = E("MOUTH_LIP_DEEP", 0.55) # labio sombreado c/ albedo branco: 0,8 saturava placa
+                _deep = E("MOUTH_LIP_DEEP", 0.35) # oval-espinho: placa rosa menor/palida; 0.55 = anterior
                 if _deep and li in (1, 2, 3):
                     _dk = [(0.88,0.34,0.34),(0.78,0.20,0.20),(0.62,0.13,0.14)][li - 1]
                     _pale[li] = tuple(_pale[li][k] * (1.0 - _deep) + _dk[k] * _deep for k in range(3))
-                _desat = E("MOUTH_LIP_DESAT", 0.55) # selo-coluna: repouso rosa-pele # bochecha-massa: repouso rosa saturado; mistura p/ rosa-pele
+                _desat = E("MOUTH_LIP_DESAT", 0.75) # oval-espinho: repouso rosa-pele; 0.55 = anterior
                 if _desat and li in (1, 2, 3):
                     _dk2 = [(0.94, 0.66, 0.60), (0.92, 0.58, 0.52), (0.85, 0.44, 0.40)][li - 1]
                     _pale[li] = tuple(_pale[li][k] * (1.0 - _desat) + _dk2[k] * _desat for k in range(3))

@@ -372,6 +372,34 @@ bojo do perfil ainda presente, lábio de repouso ainda placa rosa
 (menor), espinho vermelho da língua no perfil, oval preto sob o
 queixo na funda de perfil — melhorou, não fechou.
 
+**Oval/espinho (2026-12-22, folha oval-espinho):** causas por
+sonda esconder elemento a elemento. (1) Oval preto sob o queixo
+na funda de perfil NÃO era cavidade/canal/bolsa/pads/anel/selo/
+língua (persiste escondendo cada um, diff 0; some sem a peça):
+era fundo visível entre haste externa e trecho inserido, que a
+curva da garganta com arco L=110 mm (raio ~70 mm) punha fora da
+silhueta do pescoço. Runtime vigente: arco `CURVE_L` default
+0,045 m (raio ~29 mm, curva na faringe e desce dentro do
+pescoço; `CURVE_L=0.110` = anterior, 0,035 expunha dente no
+lábio inferior — rejeitado; rim/tubo/língua/selo maiores não
+preenchiam o oval — rejeitados). (2) Espinho vermelho do perfil
+neutro NÃO era língua (esconder = idêntico): era a lâmina da
+bolsa `rosto.boca.bolsa` em repouso (some escondendo a bolsa).
+Fonte vigente: `MOUTH_BAG_REST_Z=-0,024` (era -0,009; morph
+compensa, aberto igual), `MOUTH_BAG_REST_S=0,22` (0,32),
+`MOUTH_LIP_DESAT=0,75`/`MOUTH_LIP_DEEP=0,35` (placa rosa
+menor/pálida), `CHEEK_MASS=1,5`/`PROFILE_CHIN=1,45` (domo/oco
+quebram a parede, queixo/coluna). Gate A=0,22: rebake default
+== variante aprovada (`ecf4bfcf…`) e envs antigos reproduzem
+`1920dc57…` byte-idêntico (`cmp` limpo). Folha: oval vira fenda
+fina, espinho vira linha fina, fala de perfil sem lâmina,
+sorriso/fala/olho/blush sem regressão; blow funda 150,9 mm
+`no_limite`/retirada 45,9 mm, lateral 0,0, dobra 90/2,5°,
+testes mínimos + mixer FAILURES 0, 0 SCRIPT ERROR. Residual
+honesto: bojo do perfil e parede frontal rosada ainda presentes
+(menos), placa rosa menor, fenda fina sob o queixo — melhorou,
+não fechou.
+
 **Resolvido e default (2026-12-22, folha cavidade-lobo):** o
 buraco preto era o elipsoide runtime `OralCavity` furando a
 parede quando o lobo baixa (sonda esconder = buraco some).
