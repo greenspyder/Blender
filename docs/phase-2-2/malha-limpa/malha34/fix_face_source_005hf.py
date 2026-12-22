@@ -583,10 +583,11 @@ if E("LID_MORPH", 1):
 # sem bojo acompanhando a boca -- eixo errado, dose saturada. Bojo de
 # contato e morph na fonte dirigido runtime (profundidade/raio):
 # pele da bochecha + blush empurram pra fora e pra frente com falloff
-# ao redor da boca. Env-gated CHEEK_MORPH, default 0 ate folha provar.
-if E("CHEEK_MORPH", 0):
-    _ck_out = E("CHEEK_MORPH_OUT", 0.010)
-    _ck_fwd = E("CHEEK_MORPH_FWD", 0.008)
+# ao redor da boca. Default ligado 2026-12-22 (folha blush-radial:
+# dirigido runtime por profundidade via mixer, arbitragem contato).
+if E("CHEEK_MORPH", 1):
+    _ck_out = E("CHEEK_MORPH_OUT", 0.012)
+    _ck_fwd = E("CHEEK_MORPH_FWD", 0.009)
     _ck_cx = E("CHEEK_MORPH_CX", 0.038)
     _ck_cy = E("CHEEK_MORPH_CY", 1.615)
     _ck_rx = E("CHEEK_MORPH_RX", 0.028)
@@ -647,22 +648,64 @@ for p in g["meshes"][HEAD]["primitives"]:
         _transfer_skin_weights(p, vp)
     elif nm in ("rosto.blush", "rosto.blush.001"):
         vp = acc(p["attributes"]["POSITION"]).astype(np.float64)
-        vp[:, 0] *= E("BLUSH_X_SCALE", 0.80)
-        vp[:, 1] += E("BLUSH_DY_FIX", 0.024)
-        bz = skin_z_at(vp[:, :2])
-        vp[:, 2] = bz + E("BLUSH_ZOFF", 0.0008)
-        write_acc(p["attributes"]["POSITION"], vp.astype("f4"))
-        _transfer_skin_weights(p, vp)
-        m_obj = g["materials"][p["material"]]
-        m_obj["pbrMetallicRoughness"]["baseColorFactor"] = srgb2lin([0.99, 0.42, 0.46, 1.0])
-        # Alpha do blush assado: media 0,027, max 0,169 -- invisivel
-        # na folha (causa do blush ausente, 2026-12-22). Escala env.
-        _ba = E("BLUSH_ALPHA_SCALE", 1.0)
-        if _ba != 1.0 and "COLOR_0" in p["attributes"]:
-            _bc = acc(p["attributes"]["COLOR_0"]).astype(np.float64)
-            if _bc.shape[1] == 4:
-                _bc[:, 3] = np.clip(_bc[:, 3] * _ba, 0.0, 1.0)
-                write_acc(p["attributes"]["COLOR_0"], _bc.astype("f4"))
+        if E("BLUSH_RADIAL", 1):
+            # Blush radial (2026-12-22): primitiva antiga e faixa alta/
+            # estreita (44x77 mm) com alpha medio 0,027 centrado baixo
+            # (y 1,592, nivel da boca) -- x6 lia risco diagonal + mancha
+            # baixa. Redesenho na fonte: mesmo numero de vertices/indices
+            # (targets de morph seguem validos), mapa afim da bbox para
+            # disco largo macio sobre a maca (centro sob o olho, acima
+            # do canto da boca, ref blow_novas) + alpha radial com
+            # falloff suave centro->borda, sem risco.
+            _sd = 1.0 if vp[:, 0].mean() >= 0 else -1.0
+            _cx = _sd * E("BLUSH_CX", 0.037)
+            _cy = E("BLUSH_CY", 1.620)
+            _rx = E("BLUSH_RX", 0.030)
+            _ry = E("BLUSH_RY", 0.021)
+            _u = (vp[:, 0] - vp[:, 0].min()) / max(vp[:, 0].max() - vp[:, 0].min(), 1e-9) * 2.0 - 1.0
+            _v = (vp[:, 1] - vp[:, 1].min()) / max(vp[:, 1].max() - vp[:, 1].min(), 1e-9) * 2.0 - 1.0
+            # Disco: comprime cantos do retangulo p/ elipse (sqrt map).
+            _r = np.sqrt(np.clip(_u * _u + _v * _v, 0.0, None))
+            _k = np.where(_r > 1.0, 1.0 / np.maximum(_r, 1e-9), 1.0)
+            vp[:, 0] = _cx + _u * _k * _rx
+            vp[:, 1] = _cy + _v * _k * _ry
+            bz = skin_z_at(vp[:, :2])
+            vp[:, 2] = bz + E("BLUSH_ZOFF", 0.0008)
+            write_acc(p["attributes"]["POSITION"], vp.astype("f4"))
+            _transfer_skin_weights(p, vp)
+            m_obj = g["materials"][p["material"]]
+            m_obj["pbrMetallicRoughness"]["baseColorFactor"] = srgb2lin(
+                [0.98, E("BLUSH_TINT_G", 0.50), 0.52, 1.0])
+            if "COLOR_0" in p["attributes"]:
+                _bc = acc(p["attributes"]["COLOR_0"]).astype(np.float64)
+                if _bc.shape[1] == 4:
+                    _dx = (vp[:, 0] - _cx) / _rx
+                    _dy = (vp[:, 1] - _cy) / _ry
+                    _r2 = np.clip(_dx * _dx + _dy * _dy, 0.0, 1.0)
+                    _fall = (1.0 - _r2) ** E("BLUSH_FALLOFF", 1.6)
+                    _bc[:, :3] = 1.0
+                    _bc[:, 3] = E("BLUSH_ALPHA_MAX", 0.58) * _fall
+                    write_acc(p["attributes"]["COLOR_0"], _bc.astype("f4"))
+                    print("Blush radial cx", _cx, "cy", _cy, "rx", _rx,
+                          "ry", _ry, "alpha_max", _bc[:, 3].max(),
+                          "alpha_mean", _bc[:, 3].mean())
+        else:
+            vp[:, 0] *= E("BLUSH_X_SCALE", 0.80)
+            vp[:, 1] += E("BLUSH_DY_FIX", 0.024)
+            bz = skin_z_at(vp[:, :2])
+            vp[:, 2] = bz + E("BLUSH_ZOFF", 0.0008)
+            write_acc(p["attributes"]["POSITION"], vp.astype("f4"))
+            _transfer_skin_weights(p, vp)
+            m_obj = g["materials"][p["material"]]
+            m_obj["pbrMetallicRoughness"]["baseColorFactor"] = srgb2lin([0.99, 0.42, 0.46, 1.0])
+            # Alpha do blush assado: media 0,027, max 0,169 -- invisivel
+            # na folha (causa do blush ausente, 2026-12-22). Escala env.
+            _ba = E("BLUSH_ALPHA_SCALE", 1.0)
+            if _ba != 1.0 and "COLOR_0" in p["attributes"]:
+                _bc = acc(p["attributes"]["COLOR_0"]).astype(np.float64)
+                if _bc.shape[1] == 4:
+                    _bc[:, 3] = np.clip(_bc[:, 3] * _ba, 0.0, 1.0)
+                    write_acc(p["attributes"]["COLOR_0"], _bc.astype("f4"))
 
 # Rebuild boca.fonte cleanly: neutral narrow rest slit flush on skin.face.003,
 # opening cleanly to shaft size via morph target boca_abre + dark interior bag.

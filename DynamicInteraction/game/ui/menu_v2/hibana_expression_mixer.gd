@@ -62,6 +62,8 @@ var _boca_mi: MeshInstance3D = null
 var _boca_idx: int = -1
 var _lid_mi: MeshInstance3D = null
 var _lid_idx: int = -1
+var _cheek_mi: MeshInstance3D = null
+var _cheek_idx: int = -1
 var morphs_encontrados: PackedStringArray = []
 
 func _init() -> void:
@@ -75,6 +77,8 @@ func bind(model: Node) -> PackedStringArray:
 	_boca_idx = -1
 	_lid_mi = null
 	_lid_idx = -1
+	_cheek_mi = null
+	_cheek_idx = -1
 	if model == null:
 		return morphs_encontrados
 	for node in model.find_children("*", "MeshInstance3D", true, false):
@@ -90,6 +94,9 @@ func bind(model: Node) -> PackedStringArray:
 			elif nome == "palpebra_semicerrada":
 				_lid_mi = mi
 				_lid_idx = b
+			elif nome == "bochecha_contato":
+				_cheek_mi = mi
+				_cheek_idx = b
 	return morphs_encontrados
 
 func set_expression(nome: String, intensidade: float = 1.0) -> void:
@@ -155,7 +162,14 @@ func step(delta: float) -> Dictionary:
 ## de contato (mouth_phys): o resultado nunca fica abaixo dele.
 ## Retorna o valor final gravado, ou -1 se bind() não achou o morph.
 func apply(sinais: Dictionary, contato_boca_abre: float = -1.0,
-		contato_lid: float = -1.0) -> float:
+		contato_lid: float = -1.0, contato_bochecha: float = -1.0) -> float:
+	# Bochecha de contato (2026-12-22): morph na fonte dirigido pela
+	# profundidade/contato da pose (quem chama calcula), nunca por
+	# fase autorada. Sem sinal de expressao p/ bochecha: contato manda
+	# sozinho; -1 = sem contato, morph recolhe a 0.
+	if _cheek_mi != null and _cheek_idx >= 0:
+		_cheek_mi.set_blend_shape_value(_cheek_idx,
+			clampf(contato_bochecha, 0.0, 1.0) if contato_bochecha >= 0.0 else 0.0)
 	# Pálpebra: max(expressão, contato) como a boca — física manda,
 	# expressão nunca abre o olho que o contato semicerrou. Blink
 	# fecha por cima de tudo, momentâneo.

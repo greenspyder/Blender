@@ -69,8 +69,10 @@ Três regras que mordem:
 
 ## Prova de rebake
 
-Md5 vigente do GLB da árvore (2026-12-22, morph de pálpebra):
-`5831929d97c6a422bcb982ec69087705`, 22.179.700 bytes. Anterior:
+Md5 vigente do GLB da árvore (2026-12-22, blush radial + morph
+de bochecha): `2b1649d284732849e7504393e023b6c6`, 22.493.744
+bytes. Anterior: `5831929d97c6a422bcb982ec69087705`, 22.179.700
+bytes (morph de pálpebra); antes dele:
 `eb7822074b6e881ce40cc8cbe37db4aa`, 21.865.512 bytes (repouso
 graduado); `236933674d7ca5a3c6724c37e8f934cf` (0.0.5il).
 
@@ -87,19 +89,29 @@ do `lid_close_fraction` da pose com piso 0,45 (ref semicerrada o
 ciclo inteiro). Folha: dose 0,35–0,55 semicerra com íris visível,
 0,75 apaga o olho (rejeitada); funda dose ~0,60, retirada ~0,38.
 
-**Sonda bochecha/blush (2026-12-22, NÃO integrada):** morph
-`bochecha_contato` env-gated (`HF_CHEEK_MORPH=1`, default 0) move
-517 vértices da pele até 10 mm pra fora/8 mm pra frente, mas o rosto
-roda unshaded + cor por vértice: bojo geométrico sem sombreamento
-quase não lê (diff 793–1.510 px na folha, dose 1,0). Causa do blush
-ausente provada: alpha assado médio 0,027, máximo 0,169 —
-invisível. `HF_BLUSH_ALPHA_SCALE=6` faz ler, mas como risco
-diagonal + mancha baixa, não o blush largo da referência: forma/
-distribuição do alpha da primitiva é o defeito, não só a dose.
-Próximo passo: redesenhar a primitiva de blush (disco largo macio
-sobre a maçã, alpha radial) junto do morph de contato; dose de
-osso lateral (18→36 mm) já provada saturada/quadrada. Defaults
-seguem byte-idênticos (`5831929d…`).
+**Blush radial + bochecha de contato (2026-12-22, default
+vigente):** primitiva antiga era faixa 44×77 mm com alpha médio
+0,027 centrado baixo (y 1,592) — x6 lia risco diagonal + mancha
+baixa. Redesenho na fonte (`HF_BLUSH_RADIAL=1` default no fix;
+`=0` + `HF_CHEEK_MORPH=0` reproduz `5831929d…`): mesmo nº de
+vértices/índices (targets válidos), mapa afim p/ disco largo
+sobre a maçã (centro ±37 mm, y 1,620, rx 30/ry 21 mm) + alpha
+radial `(1-r²)^1,6 × 0,58` (médio 0,097, máx 0,568), tint
+0,98/0,50/0,52. Folha: lê macio e largo funda+retirada, sem
+risco/mancha. Morph `bochecha_contato` default ligado (12 mm
+fora/9 frente), dirigido runtime pelo mixer a partir da
+profundidade medida (retirada 46 mm → 0,45; funda 151 mm →
+0,85; contato manda, nunca fase). Bojo geométrico sozinho quase
+não lê unshaded — quem lê é o blush acompanhando + selo abaixo.
+**Selo labial radial de contato (runtime, `pose_stage.gd`):**
+toro/pads/língua ficam atrás da parede plana da bochecha (dose
+rim/pad/língua = diff 42–1.005 px, saturada). Disco shader de
+frente p/ câmera centrado na junção haste/bochecha (origem
+−0,85·ring_r no eixo), gradiente radial lábio→pele, raio segue
+diâmetro de contato, dose segue `mouth_phys` (`SEAL_A=0`
+desliga). Depth-off vaza faint de costas/perfil (residual);
+depth-on volta a esconder o selo (provado). Língua default
+2,2×/cam 0,35, pad 0,78 (ponta rosa do queixo menor).
 
 **Repouso graduado da boca (2026-12-22, default vigente):** a
 fenda achatada de repouso esticava p99 13,11x/57,37x no morph

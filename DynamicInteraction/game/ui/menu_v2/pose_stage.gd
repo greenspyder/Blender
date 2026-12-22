@@ -1211,6 +1211,8 @@ func _make_unit_torus() -> ArrayMesh:
 	var minor := 20
 	var bottom_env := OS.get_environment("RIM_BOTTOM")
 	var bottom_extra := float(bottom_env) if bottom_env != "" else 0.0
+	var tube_env := OS.get_environment("RIM_TUBE")
+	var tube_s := float(tube_env) if tube_env != "" else 1.0
 	var skin := Color(0.94, 0.72, 0.63) # malha88 boca aberta legivel no contato
 	var lip := Color(0.92, 0.62, 0.58) # 0.0.5b labio palido da ref # malha38: labio palido da ref # olhos30: arco labial rosa encostado na haste # olhos28: labio rosa-palido legivel no selo (ref) # olhos21: labio pele-rosa, sem fio rosa
 	var inner := Color(0.78, 0.42, 0.42) # malha88 borda interna escura: abertura le no 3D
@@ -1227,7 +1229,7 @@ func _make_unit_torus() -> ArrayMesh:
 		# 0.0.5r comissura mais fina seguindo bochecha, massa cima/baixo (contato)
 		# 0.0.5y labio contato comissura fina seguindo bochecha
 		# 0.0.5bg comissura restaurada (comentario inline anulava o termo)
-		var tube := maxf(0.016, 0.038 + 0.150 * pow(absf(sa), 1.6) + bottom_extra * maxf(-sa, 0.0) - 0.085 * pow(absf(ca), 3.0)) # 0.0.5ca massa labial cobre juncao haste/bochecha # 0.0.5bh massa labial cheia: tubo 3,5mm lia fio atras da haste
+		var tube := maxf(0.016, 0.038 + 0.150 * pow(absf(sa), 1.6) + bottom_extra * maxf(-sa, 0.0) - 0.085 * pow(absf(ca), 3.0)) * tube_s # 0.0.5ca massa labial cobre juncao haste/bochecha # 0.0.5bh massa labial cheia: tubo 3,5mm lia fio atras da haste
 		var center := Vector3(ca * 0.94, sa * (0.98 if sa > 0.0 else 0.90), -0.12 * pow(absf(sa), 2.0)) # 0.0.5r menos laco projetado # malha88 labios superior/inferior avancam sobre a haste (contato runtime)
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
@@ -1470,7 +1472,13 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			# na retirada (lid_close_fraction autorado cai a ~0,3).
 			contato_lid = clampf(maxf(_pose.lid_close_fraction(
 				_pose.frame_for_time(_time)), 0.45), 0.0, 1.0)
-		_expr.apply(_expr_sinais, clampf(mouth_phys, 0.0, 1.0), contato_lid)
+		# Bochecha acompanha o selo pelo contato: dose sobe com a
+		# profundidade medida (retirada ~46 mm -> 0,45; funda
+		# ~151 mm -> 0,85), arbitragem no mixer (contato manda).
+		var contato_bochecha := lerpf(0.45, 0.85,
+			smoothstep(0.040, 0.130, float(_canal_state.get("depth", 0.0))))
+		_expr.apply(_expr_sinais, clampf(mouth_phys, 0.0, 1.0), contato_lid,
+			contato_bochecha)
 		# 0.0.5fg sonda: fio rosa vertical na bochecha era o
 		# arco lateral do LipRing; com a fenda/bolsa na fonte
 		# o anel sai e o selo e a propria boca.
@@ -1504,7 +1512,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# recuam; fitas chatas na pele, nao ovos nem anel solto.
 		var gap := ring_r * lerpf(0.88, 0.96, mouth_phys) # 0.0.5hz abertura pads alvo diametro menos selo # 0.0.5hv selo no plano boca # 0.0.5hq pad inferior nao desce ao queixo (pontinha retirada)
 		var _padh_env := OS.get_environment("PAD_H")
-		var pad_h := (0.0075 + 0.0025 * mouth_phys) * (float(_padh_env) if _padh_env != "" else 1.04) # boca-fundo: 1.6 lia cupula rosa; 1.04 le labio # 0.0.5hq massa labial menor sem pontinha
+		var pad_h := (0.0075 + 0.0025 * mouth_phys) * (float(_padh_env) if _padh_env != "" else 0.78) # boca-fundo: 1.6 lia cupula rosa; 1.04 le labio # 0.0.5hq massa labial menor sem pontinha
 		var contact_c: Vector3 = (origin - axis * 0.010).lerp(fr["lip_c"], 0.35) - upv * 0.002 # 0.0.5hq centro sobe, labio superior sem bico
 		_lip_pads[0].global_transform = Transform3D(
 			Basis(side * ring_r * 1.08, upv * pad_h, axis * 0.008 * (float(OS.get_environment("PAD_AXIS")) if OS.get_environment("PAD_AXIS") != "" else 1.8)),
@@ -1516,6 +1524,57 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		_oral_cavity.global_transform = Transform3D(
 			Basis(side * ring_r * 0.97, upv * gap * 1.32, axis * 0.026),
 			origin.lerp(fr["lip_c"], 0.35) + upv * 0.002 + cam_radial0 * ring_r * 0.10) # boca-fundo: fundo maior e 6mm p/ fora le abertura; dose maior vazava preto na bochecha # 0.0.5hx fundo legivel estreito/alto sem blob
+	# Selo labial radial de contato (2026-12-22): toro/pads/lingua
+	# ficam atras da parede plana da bochecha unshaded -- dose de
+	# rim/pad/lingua quase nao muda a folha (diff 42-1005 px) e o
+	# selo nao le funda nem retirada. O que le na parede e cor
+	# radial (blush/marca de succao provam): disco shader centrado
+	# na entrada da haste, alpha em anel (centro livre p/ haste,
+	# pico no labio, borda some na pele), raio segue o diametro de
+	# contato (ring_r) e dose segue mouth_phys/profundidade.
+	# Default ligado 2026-12-22 (folha selo eixo 0,85); SEAL_A=0 desliga.
+	var seal_env := OS.get_environment("SEAL_A")
+	var seal_a := float(seal_env) if seal_env != "" else 0.62
+	if seal_a > 0.0:
+		if _lip_seal == null:
+			_lip_seal = MeshInstance3D.new()
+			_lip_seal.name = "LipSeal"
+			var seal_sph := SphereMesh.new()
+			seal_sph.radius = 1.0
+			seal_sph.height = 2.0
+			seal_sph.radial_segments = 32
+			seal_sph.rings = 16
+			_lip_seal.mesh = seal_sph
+			var seal_shader := Shader.new()
+			seal_shader.code = "shader_type spatial;\nrender_mode unshaded, blend_mix, depth_draw_never, depth_test_disabled, cull_disabled, fog_disabled, shadows_disabled;\nuniform float dose = 1.0;\nvarying vec3 lp;\nvoid vertex() { lp = VERTEX; }\nvoid fragment() { float r = length(lp.xy); ALBEDO = mix(vec3(0.58, 0.25, 0.25), vec3(0.93, 0.62, 0.58), smoothstep(0.10, 0.95, r)); ALPHA = pow(clamp(1.0 - r, 0.0, 1.0), 1.25) * dose; }\n"
+			var seal_mat := ShaderMaterial.new()
+			seal_mat.shader = seal_shader
+			seal_mat.render_priority = 11
+			_lip_seal.material_override = seal_mat
+			_lip_seal.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			add_child(_lip_seal)
+		var seal_s_env := OS.get_environment("SEAL_S")
+		var seal_s := float(seal_s_env) if seal_s_env != "" else 0.9
+		var seal_cam_env := OS.get_environment("SEAL_CAM")
+		var seal_cam := float(seal_cam_env) if seal_cam_env != "" else 0.0
+		# Fade por angulo: depth_test_disabled vazaria atraves da
+		# cabeca vista de tras (perfil s/final2). So le de frente p/
+		# a boca (camera do lado da haste).
+		var seal_facing := smoothstep(-0.65, -0.15, cam_dir0.dot(-axis))
+		var seal_dose := seal_a * clampf(0.45 + 0.55 * mouth_phys, 0.0, 1.0) * seal_facing
+		(_lip_seal.material_override as ShaderMaterial).set_shader_parameter("dose", seal_dose)
+		_lip_seal.visible = true
+		# Disco de frente p/ camera: eixo side aponta p/ camera nesta
+		# pose e o disco lia fenda vertical na bochecha (sonda s3/s4).
+		var seal_right := cam_dir0.cross(upv).normalized()
+		if seal_right.length() < 0.2:
+			seal_right = side
+		var seal_up := seal_right.cross(cam_dir0).normalized()
+		_lip_seal.global_transform = Transform3D(
+			Basis(seal_right * ring_r * 1.55 * seal_s, seal_up * ring_r * 1.38 * seal_s, cam_dir0 * 0.006),
+			origin - axis * ring_r * (float(OS.get_environment("SEAL_AXIS")) if OS.get_environment("SEAL_AXIS") != "" else 0.85) + cam_radial0 * ring_r * seal_cam + seal_right * ring_r * (float(OS.get_environment("SEAL_RIGHT")) if OS.get_environment("SEAL_RIGHT") != "" else 0.0) + upv * ring_r * (float(OS.get_environment("SEAL_UP")) if OS.get_environment("SEAL_UP") != "" else 0.25))
+	elif _lip_seal != null:
+		_lip_seal.visible = false
 	if _clavicle.size() == 2 and _skeleton != null:
 		for i in 2:
 			var cheek_w := _bone_world(_skeleton, "DEF-cheek.B.L" if i == 0 else "DEF-cheek.B.R")
@@ -1531,10 +1590,15 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# Camada 2: ponta maior e mais a frente na rasa — a ponta tem de
 	# ficar visivel sob a haste (refs novas; d9988248 t=1,5 s).
 	# 0.0.5en lingua estreita com espessura, sem pa plana
-	var tongue_basis := Basis(side * (0.0024 + 0.0003 * shallow),
-		upv * (0.0014 + 0.0004 * shallow), axis * (0.0024 + 0.0010 * shallow)) # 0.0.5hi lingua recolhida lingua menor # 0.0.5fj lingua menor, sem pontinho rosa na retirada # 0.0.5fg lingua menor, sem oval solto # 0.0.5ew lingua menor/chata, sem bola pendurada # 0.0.5bd # malha88 lingua sob a haste legivel # olhos19: lingua recolhe na funda # olhos19: lingua sob a haste legivel
+	var tongue_env := OS.get_environment("TONGUE_S")
+	var tongue_s := float(tongue_env) if tongue_env != "" else 2.2
+	var tongue_basis := Basis(side * (0.0024 + 0.0003 * shallow) * tongue_s,
+		upv * (0.0014 + 0.0004 * shallow) * tongue_s, axis * (0.0024 + 0.0010 * shallow) * tongue_s) # 0.0.5hi lingua recolhida lingua menor # 0.0.5fj lingua menor, sem pontinho rosa na retirada # 0.0.5fg lingua menor, sem oval solto # 0.0.5ew lingua menor/chata, sem bola pendurada # 0.0.5bd # malha88 lingua sob a haste legivel # olhos19: lingua recolhe na funda # olhos19: lingua sob a haste legivel
+	var tongue_cam_env := OS.get_environment("TONGUE_CAM")
+	var tongue_cam := float(tongue_cam_env) if tongue_cam_env != "" else 0.35
 	var tongue_pos := ring_c - axis * (0.008 + 0.012 * shallow + 0.016 * maxf(lip_pull, 0.0)) \
-		- upv * (ring_r * lerpf(0.88, 0.92, shallow)) # 0.0.5bb lingua encaixada, sem oval solto # olhos20: lingua encaixada sob a haste # olhos19: pressiona a haste
+		- upv * (ring_r * lerpf(0.88, 0.92, shallow)) \
+		+ cam_radial0 * ring_r * tongue_cam # 0.0.5bb lingua encaixada, sem oval solto # olhos20: lingua encaixada sob a haste # olhos19: pressiona a haste
 	_tongue_tip.global_transform = Transform3D(tongue_basis, tongue_pos)
 	var cam_dir := -axis
 	if _camera != null:
