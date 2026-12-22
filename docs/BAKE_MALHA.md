@@ -69,10 +69,15 @@ Três regras que mordem:
 
 ## Prova de rebake
 
-Md5 vigente do GLB da árvore (2026-12-22 cena neutra 2: boca com
-massa em repouso, fala com interior escuro, bochecha recuada):
-`0efa5ef5017879db7574d7de3e53782f`, 23.127.508 bytes.
-Anterior: `f370056adbdaf9685497275f562d222e`, 22.813.776 bytes
+Md5 vigente do GLB da árvore (2026-12-22 cena neutra 3: fala larga
+interior vermelho escuro, sorriso fio sem banda, blush macio,
+geometria de bochecha/queixo): `b32d0d3d06feb77df2218f2e25b0e91f`,
+23.127.548 bytes. Defaults novos no fix: `HF_MOUTH_OPEN_SX=0,5`,
+`HF_MOUTH_OPEN_PROF=0,18`, `HF_SMILE_BAG_CLOSE=1` (sorriso fecha a
+bolsa), `HF_MOUTH_BAG_MAT_LIGHT=0,7`, `HF_TEETH_RETRACT=1`,
+`HF_SKIN_MOUTH_UP=0,006`, `HF_CHEEK_GEO=0,5`, blush alpha 0,30.
+Anterior: `0efa5ef5017879db7574d7de3e53782f`, 23.127.508 bytes
+(cena neutra 2); antes dele: `f370056adbdaf9685497275f562d222e`, 22.813.776 bytes
 (cena neutra 1); antes dele: `aa8f8d6d3e831fc66cf8460a1c40b806`, 22.493.852 bytes
 (lobo de bochecha baixo + cor + retreat); antes dele:
 `2b1649d284732849e7504393e023b6c6`, 22.493.744

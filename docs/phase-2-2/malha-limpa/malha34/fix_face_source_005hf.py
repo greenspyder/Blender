@@ -198,7 +198,7 @@ if _es:
 # sugerida 0,65). Gaussianas: oco sob maca, linha da mandibula
 # (gate frontal baixo, z>30mm), nasolabial, canto da boca, vinco
 # do queixo; luz da maca negativa so compensa overlap.
-_ccol = E("CHEEK_COLOR", 1.25)
+_ccol = E("CHEEK_COLOR", 1.6)
 if _ccol:
     def _g(cx, sx, cy, sy):
         return np.exp(-0.5 * ((np.abs(pos[:, 0]) - cx) / sx) ** 2) \
@@ -216,6 +216,23 @@ if _ccol:
     col = col * (1.0 - _shade[:, None] * np.array([1.0, 0.93, 0.90])[None, :])
     print("CHEEK_COLOR", _ccol, "shade max", float(_shade.max()),
           "verts>0.05", int((_shade > 0.05).sum()))
+
+# Geometria da bochecha em repouso (cena neutra 3a rodada): parede
+# rosada frontal e teto de cor proxy; volume le por silhueta/perfil:
+# maca avanca, oco sob a maca e transicao do queixo recuam, sem
+# mexer no centro da boca. HF_CHEEK_GEO=0 = default byte-identico.
+_cgeo = E("CHEEK_GEO", 0.5)
+if _cgeo:
+    def _gg(cx, sx, cy, sy):
+        return np.exp(-0.5 * ((np.abs(pos[:, 0]) - cx) / sx) ** 2) \
+            * np.exp(-0.5 * ((pos[:, 1] - cy) / sy) ** 2)
+    _frg = np.clip((pos[:, 2] - 0.07) / 0.05, 0.0, 1.0)
+    pos[:, 2] += _cgeo * _frg * (
+        0.0045 * _gg(0.044, 0.020, 1.612, 0.020)
+        - 0.0035 * _gg(0.052, 0.022, 1.578, 0.018)
+        - 0.0025 * np.exp(-0.5 * (pos[:, 0] / 0.024) ** 2)
+        * np.exp(-0.5 * ((pos[:, 1] - 1.560) / 0.010) ** 2))
+    print("CHEEK_GEO", _cgeo)
 
 # Find TRUE geometric boundary loops (merging vertices within 0.1 mm).
 k2id = {}
@@ -737,9 +754,9 @@ for p in g["meshes"][HEAD]["primitives"]:
                     _dx = (vp[:, 0] - _cx) / _rx
                     _dy = (vp[:, 1] - _cy) / _ry
                     _r2 = np.clip(_dx * _dx + _dy * _dy, 0.0, 1.0)
-                    _fall = (1.0 - _r2) ** E("BLUSH_FALLOFF", 2.0)
+                    _fall = (1.0 - _r2) ** E("BLUSH_FALLOFF", 2.6)
                     _bc[:, :3] = 1.0
-                    _bc[:, 3] = E("BLUSH_ALPHA_MAX", 0.40) * _fall
+                    _bc[:, 3] = E("BLUSH_ALPHA_MAX", 0.30) * _fall
                     write_acc(p["attributes"]["COLOR_0"], _bc.astype("f4"))
                     print("Blush radial cx", _cx, "cy", _cy, "rx", _rx,
                           "ry", _ry, "alpha_max", _bc[:, 3].max(),
@@ -806,7 +823,7 @@ if E("SMILE_MORPH", 1):
 # dose da pele fica contida no mixer). Default vigente ligado.
 if E("SKIN_MOUTH_MORPH", 1):
     _sm_cy = E("SKIN_MOUTH_CY", 1.5865)
-    _sm_up = E("SKIN_MOUTH_UP", 0.015)
+    _sm_up = E("SKIN_MOUTH_UP", 0.006)
     _sm_dn = E("SKIN_MOUTH_DN", 0.011)
     for p in g["meshes"][HEAD]["primitives"]:
         nm = g["materials"][p["material"]].get("name")
@@ -822,7 +839,7 @@ if E("SKIN_MOUTH_MORPH", 1):
             # Perto da linha de encontro o deslocamento ja e cheio
             # (borda do buraco), longe cai com o falloff.
             delta[:, 1] += _side * _w
-            delta[:, 2] -= E("SKIN_MOUTH_BACK", 0.003) * _w
+            delta[:, 2] -= E("SKIN_MOUTH_BACK", 0.008) * _w
         p.setdefault("targets", []).append(
             dict(POSITION=add_acc(delta.astype("f4"), "VEC3", 5126)))
     _extras = g["meshes"][HEAD].setdefault("extras", {})
@@ -838,7 +855,8 @@ if E("REBUILD_BOCA", 1):
         _lip_mat_i = next(i for i, m in enumerate(g["materials"]) if m.get("name") == "skin.lips")
         # Neutralize baked pink tint on skin.lips so vertex COLOR_0 controls skin-to-soft-lip gradient accurately.
         g["materials"][_lip_mat_i]["pbrMetallicRoughness"]["baseColorFactor"] = [1.0, 1.0, 1.0, 1.0]
-        _bag_mat_i = add_mat("rosto.boca.bolsa", [0.16, 0.04, 0.045, 1.0])
+        _bm = E("MOUTH_BAG_MAT_LIGHT", 0.7)
+        _bag_mat_i = add_mat("rosto.boca.bolsa", [0.16 + 0.55 * _bm, 0.04 + 0.30 * _bm, 0.045 + 0.30 * _bm, 1.0])
         _cy = E("MOUTH_CY", 1.586)
         _seg = 40
         _sx = E("MOUTH_SX_FIX", 0.70) # 0.0.5ib abertura largura
@@ -924,11 +942,22 @@ if E("REBUILD_BOCA", 1):
                 _pale = [(1.00,1.00,1.00),(0.92,0.48,0.46),(0.86,0.34,0.33),(0.72,0.24,0.23)]
                 # HF_MOUTH_LIP_DEEP aprofunda a cor dos loops 1-3
                 # (anel palido da cena neutra; default vigente 0,45).
-                _deep = E("MOUTH_LIP_DEEP", 0.45)
+                _deep = E("MOUTH_LIP_DEEP", 0.8)
                 if _deep and li in (1, 2, 3):
                     _dk = [(0.88,0.34,0.34),(0.78,0.20,0.20),(0.62,0.13,0.14)][li - 1]
                     _pale[li] = tuple(_pale[li][k] * (1.0 - _deep) + _dk[k] * _deep for k in range(3))
                 _cc = _pale[li] if (E("MOUTH_LIP_PALE", 1) and li < 4) else col_l
+                # Cena neutra 3: loop externo branco puro esticava no
+                # morph e lia triangulo branco no topo interior da
+                # fala (sonda: fica sem dente/lingua/canal/pele).
+                # HF_MOUTH_LOOP0_TINT tinge p/ pele rosada; bolsa
+                # preta demais clareia p/ vermelho escuro legivel.
+                _lt = E("MOUTH_LOOP0_TINT", 0.85)
+                if _lt and li == 0:
+                    _cc = tuple(_cc[k] * (1.0 - _lt) + (0.96, 0.74, 0.70)[k] * _lt for k in range(3))
+                _bl = E("MOUTH_BAG_LIGHT", 0.55)
+                if _bl and li >= 4:
+                    _cc = tuple(_cc[k] * (1.0 - _bl) + (0.44, 0.13, 0.14)[k] * _bl for k in range(3))
                 out_c.append([_cc[0], _cc[1], _cc[2], 1.0])
             return out_v, out_c
         def _b_delta(vs, loop0):
@@ -938,12 +967,12 @@ if E("REBUILD_BOCA", 1):
                 li = min(loop0 + i // _seg, len(_open_ry) - 1)
                 a = 2.0 * math.pi * (i % _seg) / _seg
                 ca, sa = math.cos(a), math.sin(a)
-                prof = 1.0 - 0.45 * abs(ca) ** 2
+                prof = 1.0 - E("MOUTH_OPEN_PROF", 0.18) * abs(ca) ** 2
                 _dn = E("MOUTH_UP_OPEN", 0.92) if sa > 0 else E("MOUTH_DN_OPEN", 0.55) # 0.0.5ij rim abre no diametro haste
                 target_y = _open_ry[li] * E("MOUTH_OPEN_S", 0.82) * _dn # 0.0.5il fenda funda: +12,2% altura, rosto neutro intacto
                 rest_y = _rest_half(li, _loops[li][1]) * (1.10 if sa > 0 else 0.95)
                 out_a[i, 1] = vs_a[i, 1] + sa * max(target_y - rest_y, 0.0) * prof
-                out_a[i, 0] = vs_a[i, 0] * (1.0 + E("MOUTH_OPEN_SX", 0.12) * prof)
+                out_a[i, 0] = vs_a[i, 0] * (1.0 + E("MOUTH_OPEN_SX", 0.5) * prof)
                 if li <= 3:
                     # Canto da boca e lamina horizontal de 17,4mm em z
                     # (sonda 2026-12-22): no aberto recua atras do selo
@@ -985,6 +1014,16 @@ if E("REBUILD_BOCA", 1):
                 sd[i, 0] += math.copysign(E("SMILE_CORNER_OUT", 0.0035) * corner, ca)
                 if sa < -0.7:
                     sd[i, 1] -= 0.002 * (-sa)
+            # Cena neutra 3: sorriso lia banda preta (sonda: some
+            # escondendo a bolsa). Sorriso fecha a bolsa e os loops
+            # internos em vez de abrir: fio sem banda.
+            _sbc = E("SMILE_BAG_CLOSE", 1)
+            if _sbc:
+                for i in range(len(vs_a)):
+                    li = min(loop0 + i // _seg, len(_loops) - 1)
+                    if li >= 1:
+                        sd[i, 1] -= (vs_a[i, 1] - _cy) * 0.85 * _sbc
+                        sd[i, 2] -= 0.010 * _sbc
             ts = dict(POSITION=add_acc(sd.astype("f4"), "VEC3", 5126))
             return [t, ts]
         def _b_band(specs, mat_i, loop0):
@@ -1036,11 +1075,16 @@ if E("REBUILD_BOCA", 1):
         if _mn in ("mouth", "tongue", "teeth.002", "skin.lips"):
             _vp = acc(_pr["attributes"]["POSITION"]).astype(np.float64)
             _c = np.array([0.0, 1.5905, 0.105 if _mn != "skin.lips" else 0.125])
-            _vp = _c + (_vp - _c) * (0.55 if _mn in ("mouth", "tongue") else (0.58 if _mn == "teeth.002" else 0.35))
+            _tr = E("TEETH_RETRACT", 1)
+            _vp = _c + (_vp - _c) * (0.55 if _mn in ("mouth", "tongue") else ((0.58 - 0.30 * _tr) if _mn == "teeth.002" else 0.35))
             _vp[:, 2] -= 0.018 if _mn in ("mouth", "tongue", "skin.lips") else 0.0
             if _mn == "teeth.002":
-                _vp[:, 1] += 0.014
-                _vp[:, 2] = np.minimum(_vp[:, 2], 0.125)
+                # Cena neutra 3: triangulo branco no topo da fala era
+                # o dente legado (y 1,598-1,614) espiando sobre a
+                # bolsa aberta; sonda esconder nao provava (alpha
+                # com depth). Recua/abaixa atras da bolsa.
+                _vp[:, 1] += 0.014 - 0.030 * _tr
+                _vp[:, 2] = np.minimum(_vp[:, 2], 0.125 - 0.055 * _tr)
             write_acc(_pr["attributes"]["POSITION"], _vp.astype("f4"))
 
 # ---------------------------------------------------------------------------
