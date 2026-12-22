@@ -70,9 +70,11 @@ Três regras que mordem:
 ## Prova de rebake
 
 Md5 vigente do GLB da árvore (2026-12-22 cena neutra
-bochecha-massa, seção abaixo):
-`baa8a079d6dbf86f757e724d8494e21f`, 23.127.580 bytes.
-Anterior: `8149cd7a0d41c10f1c36c85e062bd762`, 23.127.584 bytes
+perfil-queixo, seção abaixo):
+`8255befabfe4a7a612121bb34d14e3f9`, 23.127.580 bytes.
+Anterior: `baa8a079d6dbf86f757e724d8494e21f`, 23.127.580 bytes
+(cena neutra bochecha-massa); antes dele:
+`8149cd7a0d41c10f1c36c85e062bd762`, 23.127.584 bytes
 (cena neutra proporção); antes dele:
 `fede09ec33df17e33988c34b91bb3005`, 23.127.588 bytes
 (cena neutra sombreada).
@@ -309,6 +311,29 @@ vermelho pendurado; blow funda 150,9/retirada 45,9 mm, lateral
 perfil ainda presente, queixo ainda apontado/recurado, parede
 frontal ainda rosada larga (menos) — bochecha melhorou, não
 fechou.
+
+**Cena neutra perfil/queixo (2026-12-22, folha
+perfil-queixo):** sonda na fonte (`baa8a079…`): lábio z141,0 em
+y1,594 vs queixo z113,9 em y1,558 (27 mm à frente), coluna x40
+z144,4 em y1,606 (focinho), queixo largura z>110 mm só 19,6 mm
+(apontado/recurado). Vigente na fonte: bloco pós-CHEEK_MASS
+`HF_PROFILE_CHIN=1,3` (bochecha baixa x±42 recua 9,1 mm, centro
+da boca só 2,0 mm — recuar 9/5 mm soltava o selo da retirada,
+rejeitadas; vinco mental, queixo avança 11,0 mm/alarga 23% com
+transição de mandíbula, cor/normal proxy do queixo; bolsa recua
+2,0 mm + canto 15,6 mm extra — sem isso vazava mancha escura da
+bolsa no perfil, sonda esconder provou —, língua/dente recuam
+2,6 mm, morph aberto compensa igual, cavidade não abre).
+Resultado medido: lábio 137,9, queixo z123,4 (gap 27→14,5 mm),
+queixo z>110 19,6→41,6 mm, coluna x40 y1,590 124,0→114,5 mm.
+Gate: default == variante aprovada e `HF_PROFILE_CHIN=0`
+reproduz `baa8a079…` byte-idêntico. Folha: perfil com queixo
+presente e focinho menor, frontal queixo redondo, sorriso/fala/
+olho/nariz/blush sem regressão; blow funda 150,9/retirada
+45,9 mm, lateral 0,0, dobra 90/2,5°, selo da retirada em anel
+mais fino que o blob da base. Residual honesto: focinho/bojo
+do perfil ainda presente, parede frontal ainda rosada larga,
+lábio de repouso ainda placa rosa — melhorou, não fechou.
 
 **Resolvido e default (2026-12-22, folha cavidade-lobo):** o
 buraco preto era o elipsoide runtime `OralCavity` furando a

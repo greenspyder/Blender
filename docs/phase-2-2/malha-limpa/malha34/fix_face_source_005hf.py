@@ -585,6 +585,54 @@ if _cmass:
     new_nrm = list(_nn)
     print("CHEEK_MASS", _cmass)
 
+# Perfil/queixo (2026-12-22 cena neutra perfil-queixo): residual da
+# bochecha-massa = focinho bojo projeta no perfil + queixo apontado/
+# recuado. Sonda na fonte (baa8a079): labio z141,0 em y1,594 vs
+# queixo z113,9 em y1,558 (27mm a frente), coluna x40 z144,4 em
+# y1,606/136,4 em y1,598 (massa baixa a frente), queixo largura
+# z>110mm so 19,6mm em y1,560. Bloco pos-CHEEK_MASS (boca/blush/
+# nariz conformam depois via skin_z_at; bolsa/lingua recuam junto
+# abaixo, morph aberto compensa igual -- cavidade nao abre):
+# coluna boca/bochecha baixa recua, vinco mental separa, queixo
+# avanca/alarga com massa propria + transicao de mandibula, cor e
+# normal proxy do queixo acompanham. HF_PROFILE_CHIN=0 identico.
+_pq = E("PROFILE_CHIN", 1.3) # default vigente perfil-queixo; 0 = anterior
+if _pq:
+    _pp = pos_arr.astype(np.float64)
+    _ax = np.abs(_pp[:, 0])
+    def _pg(cx, sx, cy, sy):
+        return np.exp(-0.5 * ((_ax - cx) / sx) ** 2) * np.exp(-0.5 * ((_pp[:, 1] - cy) / sy) ** 2)
+    def _pc(sx, cy, sy):
+        return np.exp(-0.5 * (_pp[:, 0] / sx) ** 2) * np.exp(-0.5 * ((_pp[:, 1] - cy) / sy) ** 2)
+    _pfr = ss(0.040, 0.090, _pp[:, 2]) * np.clip((1.635 - _pp[:, 1]) / 0.025, 0.0, 1.0) \
+        * np.clip((_pp[:, 1] - 1.532) / 0.015, 0.0, 1.0)
+    _pp[:, 2] += _pq * _pfr * (
+        -0.0015 * _pc(0.034, 1.592, 0.020)
+        - 0.0070 * _pg(0.042, 0.020, 1.588, 0.022)
+        - 0.0025 * _pc(0.018, 1.572, 0.006)
+        + 0.0085 * _pc(0.024, 1.560, 0.012)
+        + 0.0035 * _pg(0.034, 0.016, 1.562, 0.012))
+    _chin_w2 = _pg(0.016, 0.011, 1.560, 0.014) * ss(0.055, 0.090, _pp[:, 2])
+    _pp[:, 0] *= (1.0 + 0.18 * _pq * _chin_w2)
+    pos_arr = _pp.astype(np.float32)
+    _sh = (0.10 * _pc(0.020, 1.572, 0.007)
+           + 0.06 * _pg(0.040, 0.018, 1.578, 0.014)
+           - 0.04 * _pc(0.022, 1.558, 0.011))
+    _sh = np.clip(_sh, -0.05, 0.20) * _pq
+    _col_arr = np.asarray(new_col, dtype=np.float64)
+    _tgt = np.clip(_col_arr * (1.0 - _sh[:, None] * np.array([0.85, 1.15, 1.22])[None, :]), 0.0, 1.05)
+    _m = (_pfr * np.where(_col_arr.mean(axis=1) < 0.35, 0.0, 1.0))[:, None]
+    new_col = list(_col_arr * (1.0 - _m) + _tgt * _m)
+    _nn = np.asarray(new_nrm, dtype=np.float64)
+    _g = _pc(0.026, 1.560, 0.016) * _pfr
+    _sn = _pp - np.stack([np.zeros(len(_pp)), np.full(len(_pp), 1.560),
+                          np.full(len(_pp), 0.082)], axis=1)
+    _sn = _sn / np.maximum(np.linalg.norm(_sn, axis=1, keepdims=True), 1e-9)
+    _nn = _nn * (1.0 - (0.50 * _pq * _g)[:, None]) + _sn * (0.50 * _pq * _g)[:, None]
+    _nn = _nn / np.maximum(np.linalg.norm(_nn, axis=1, keepdims=True), 1e-9)
+    new_nrm = list(_nn)
+    print("PROFILE_CHIN", _pq)
+
 assert len(pos_arr) < 65535, len(pos_arr)
 p0["attributes"]["POSITION"] = add_acc(pos_arr, "VEC3", 5126)
 p0["attributes"]["NORMAL"] = add_acc(np.asarray(new_nrm, dtype=np.float32), "VEC3", 5126)
@@ -1054,7 +1102,7 @@ if E("REBUILD_BOCA", 1):
                      0.0160, 0.0150, 0.0130, 0.0110, 0.0080])
         _grad_s = E("MOUTH_REST_GRAD_S", 0.95)
         _bag_rest_s = E("MOUTH_BAG_REST_S", 0.40)
-        _bag_rest_z = E("MOUTH_BAG_REST_Z", -0.009)
+        _bag_rest_z = E("MOUTH_BAG_REST_Z", -0.009) - 0.0015 * _pq # perfil-queixo: bolsa acompanha coluna
         # Repouso com massa (cena neutra 2a rodada): loops externos
         # altos (massa labial) e internos baixos (linha de encontro)
         # fecham o centro sem anel palido; HF_MOUTH_REST_INNER_S
@@ -1083,7 +1131,7 @@ if E("REBUILD_BOCA", 1):
         ]
         _open_ry = [0.030, 0.036, 0.041, 0.043, 0.044, 0.042, 0.038, 0.035, 0.032, 0.026]
         # Transfer exact skin.face.003 mouth-rim bone weights to boca.fonte so it moves in lockstep in all poses.
-        _m_skin_mask = (pos_arr[:, 2] > 0.145) & (np.abs(pos_arr[:, 0]) < 0.040) & (pos_arr[:, 1] > 1.568) & (pos_arr[:, 1] < 1.612)
+        _m_skin_mask = (pos_arr[:, 2] > 0.145 - 0.010 * _pq) & (np.abs(pos_arr[:, 0]) < 0.040) & (pos_arr[:, 1] > 1.568) & (pos_arr[:, 1] < 1.612)
         _m_skin_idx = np.where(_m_skin_mask)[0]
         _m_skin_xy = pos_arr[_m_skin_idx, :2].astype(np.float64)
         _jnt_arr_src = np.asarray(new_jnt, dtype=np.int32)
@@ -1124,6 +1172,9 @@ if E("REBUILD_BOCA", 1):
                             * (1.15 if sa < 0 else 0.85)
                 else:
                     zz = z0 - 0.008 * (x / max(rx * _sx, 1e-6)) ** 2 - 0.028 * max(0.0, 0.145 - z0) / 0.065
+                    # perfil-queixo: canto da bolsa recua extra (vazava
+                    # mancha escura no perfil com a coluna recuada)
+                    zz -= 0.012 * _pq * (x / max(rx * _sx, 1e-6)) ** 2
                     if li >= 3:
                         zz += _bag_rest_z
                 out_v.append([x, y, zz])
@@ -1176,7 +1227,7 @@ if E("REBUILD_BOCA", 1):
                 else:
                     # 0.0.5ih bolsa recua atras do selo ao abrir (nao le solta no perfil)
                     # compensa a contencao de repouso: aberto igual ao de antes
-                    out_a[i, 2] = vs_a[i, 2] - _bag_rest_z * prof - E("MOUTH_BAG_RETREAT", 0.018) * prof * min((li - 2) / 3.0, 1.0)
+                    out_a[i, 2] = vs_a[i, 2] - (_bag_rest_z + 0.0015 * _pq) * prof - E("MOUTH_BAG_RETREAT", 0.018) * prof * min((li - 2) / 3.0, 1.0)
             return (out_a - vs_a).astype("f4")
         def _b_targets(vs, ix, loop0):
             d = _b_delta(vs, loop0)
@@ -1276,7 +1327,7 @@ if E("REBUILD_BOCA", 1):
                 # bolsa aberta; sonda esconder nao provava (alpha
                 # com depth). Recua/abaixa atras da bolsa.
                 _vp[:, 1] += 0.014 - 0.030 * _tr
-                _vp[:, 2] = np.minimum(_vp[:, 2], 0.125 - 0.055 * _tr)
+                _vp[:, 2] = np.minimum(_vp[:, 2], 0.125 - 0.055 * _tr) - 0.002 * _pq # perfil-queixo: dente acompanha coluna
             if _mn == "tongue":
                 # Cena neutra 4: lingua legada (11 mm, z 85-95 mm)
                 # nao lia nada na fala (sonda esconder = identico).
@@ -1291,7 +1342,7 @@ if E("REBUILD_BOCA", 1):
                 if _tsy != 1.0:
                     _vp[:, 1] = 1.5905 + (_vp[:, 1] - 1.5905) * _tsy
                 _vp[:, 1] += E("TONGUE_DY", -0.012)
-                _vp[:, 2] += E("TONGUE_DZ", 0.012)
+                _vp[:, 2] += E("TONGUE_DZ", 0.012) - 0.002 * _pq # perfil-queixo: lingua acompanha
                 _tt = [float(v) for v in os.environ.get("TONGUE_TINT", "0.50,0.22,0.24").split(",")]
                 g["materials"][_pr["material"]]["pbrMetallicRoughness"]["baseColorFactor"] = _tt + [1.0]
             write_acc(_pr["attributes"]["POSITION"], _vp.astype("f4"))
