@@ -2864,7 +2864,12 @@ func _update_blow_aim() -> void:
 		var lips := _blow_lips_snapshot()
 		if lips.size() >= 8:
 			var up_aim := caxis.cross(Vector3.UP).cross(caxis).normalized()
-			entry = _vmean(lips) + caxis * 0.012 - up_aim * 0.010
+			# SEAL_SRC: centro da boca.fonte fica ~7mm a frente do
+			# legado; AIM_COMP compensa no eixo p/ a profundidade
+			# medida nao mudar na malha atual e acompanhar o recuo
+			# da coluna na fonte (selo-coluna 2026-12-22).
+			var aim_comp := float(OS.get_environment("AIM_COMP")) if OS.get_environment("AIM_COMP") != "" else 0.0
+			entry = _vmean(lips) + caxis * (0.012 + aim_comp) - up_aim * 0.010
 		var eng := 0.5
 		if _pose != null and _pose.has_method("engagement_fraction") and _pose.has_method("frame_for_time"):
 			eng = clampf(float(_pose.engagement_fraction(_pose.frame_for_time(_time))), 0.0, 1.0)

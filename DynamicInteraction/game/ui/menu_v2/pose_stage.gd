@@ -1,5 +1,7 @@
 extends "res://ui/menu_v2/pose_stage_camera.gd"
 
+var _boca_lips_pack := {} ## cache skin.lips da boca.fonte (selo segue a fonte)
+
 ## Blow: pulso na nuca, lados de tras. Offsets no DEF-spine.006 dela,
 ## o ponto da pele mais perto de cada mao em t=0, 40 mm para fora.
 ## Antes: mao L a 142 mm da pele, R a 376 mm. A malha do braco
@@ -300,6 +302,40 @@ func _blow_lips_snapshot() -> PackedVector3Array:
 	var out := PackedVector3Array()
 	if _model == null or _skeleton == null:
 		return out
+	# Selo segue a boca FONTE (2026-12-22 selo-coluna): o snapshot
+	# legado excluia a boca.fonte (pin nao toca a bolsa) e o lip_c
+	# era o skin.lips legado retraido (media z115,4mm, fixo): recuar
+	# a coluna boca/queixo na fonte nao movia mira/selo/rim/cavidade
+	# e o selo soltava da boca (focinho nao recuava). Com SEAL_SRC,
+	# o centro vem dos loops skin.lips da boca.fonte (media z122,5mm
+	# na ponta 2a03f62); o pin de contato segue sem tocar a bolsa.
+	if OS.get_environment("SEAL_SRC") != "0": # default vigente selo-coluna; SEAL_SRC=0 = legado
+		if _boca_lips_pack.is_empty():
+			for node in _model.find_children("*", "MeshInstance3D", true, false):
+				var bmi := node as MeshInstance3D
+				if not String(bmi.name).contains("boca") or bmi.mesh == null or bmi.skin == null:
+					continue
+				for s in bmi.mesh.get_surface_count():
+					var bmat := bmi.mesh.surface_get_material(s)
+					if bmat == null or String(bmat.resource_name) != "skin.lips":
+						continue
+					var barr: Array = bmi.mesh.surface_get_arrays(s)
+					_boca_lips_pack = {"mi": bmi,
+						"v": (barr[Mesh.ARRAY_VERTEX] as PackedVector3Array).duplicate(),
+						"b": (barr[Mesh.ARRAY_BONES] as PackedInt32Array).duplicate(),
+						"w": (barr[Mesh.ARRAY_WEIGHTS] as PackedFloat32Array).duplicate()}
+		if not _boca_lips_pack.is_empty():
+			var bmi2 := _boca_lips_pack["mi"] as MeshInstance3D
+			var bxf := _bind_xf(bmi2, _skeleton)
+			var bsrc: PackedVector3Array = _boca_lips_pack["v"]
+			var bbones: PackedInt32Array = _boca_lips_pack["b"]
+			var bweights: PackedFloat32Array = _boca_lips_pack["w"]
+			var bper := bbones.size() / maxi(bsrc.size(), 1)
+			for vi in bsrc.size():
+				out.append(_blow_skin_one(bsrc[vi], bbones, bweights, bper, vi, bxf))
+			if out.size() >= 8:
+				return out
+			out.clear()
 	_blow_snapshot()
 	for node in _model.find_children("*", "MeshInstance3D", true, false):
 		var mi := node as MeshInstance3D
@@ -1526,7 +1562,8 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		var cav_s := float(OS.get_environment("CAV_S")) if OS.get_environment("CAV_S") != "" else 0.7
 		var cav_in := float(OS.get_environment("CAV_IN")) if OS.get_environment("CAV_IN") != "" else 0.012
 		var cav_cam := float(OS.get_environment("CAV_CAM")) if OS.get_environment("CAV_CAM") != "" else 0.0
-		_oral_cavity.visible = OS.get_environment("CAV_HIDE") == ""
+		_oral_cavity.visible = OS.get_environment("CAV_HIDE") == "" \
+			and not (deep_contain and OS.get_environment("CAV_DEEP_HIDE") != "0") # selo-coluna: cavidade na funda vira cunha preta; rim/selo leem
 		_oral_cavity.global_transform = Transform3D(
 			Basis(side * ring_r * 0.97 * cav_s, upv * gap * 1.32 * cav_s, axis * 0.026),
 			origin.lerp(fr["lip_c"], 0.35) + upv * 0.002 + cam_radial0 * ring_r * cav_cam + axis * cav_in) # boca-fundo: fundo maior e 6mm p/ fora le abertura; dose maior vazava preto na bochecha # 0.0.5hx fundo legivel estreito/alto sem blob

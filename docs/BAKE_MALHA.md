@@ -69,10 +69,12 @@ Três regras que mordem:
 
 ## Prova de rebake
 
-Md5 vigente do GLB da árvore (2026-12-22 cena neutra
-perfil-queixo, seção abaixo):
-`8255befabfe4a7a612121bb34d14e3f9`, 23.127.580 bytes.
-Anterior: `baa8a079d6dbf86f757e724d8494e21f`, 23.127.580 bytes
+Md5 vigente do GLB da árvore (2026-12-22 selo-coluna, seção
+abaixo):
+`1920dc572e314f9349b22a61b1ef2ec9`, 23.127.588 bytes.
+Anterior: `8255befabfe4a7a612121bb34d14e3f9`, 23.127.580 bytes
+(cena neutra perfil-queixo); antes dele:
+`baa8a079d6dbf86f757e724d8494e21f`, 23.127.580 bytes
 (cena neutra bochecha-massa); antes dele:
 `8149cd7a0d41c10f1c36c85e062bd762`, 23.127.584 bytes
 (cena neutra proporção); antes dele:
@@ -334,6 +336,41 @@ olho/nariz/blush sem regressão; blow funda 150,9/retirada
 mais fino que o blob da base. Residual honesto: focinho/bojo
 do perfil ainda presente, parede frontal ainda rosada larga,
 lábio de repouso ainda placa rosa — melhorou, não fechou.
+
+**Selo segue a coluna recuada (2026-12-22, folha selo-coluna):**
+causa do focinho que não recuava: o snapshot de lábios do runtime
+excluía a `boca.fonte` (pin não toca a bolsa) e o `lip_c` era o
+`skin.lips` legado retraído (média z115,4 mm, fixo) — mira/selo/
+rim/cavidade derivavam dele, não do centro real da boca (rim
+z137,9 mm, média z122,5 mm); recuar o centro soltava o selo.
+Vigente runtime (`pose_stage.gd`): `_blow_lips_snapshot` lê os
+loops `skin.lips` da `boca.fonte` (`SEAL_SRC=0` volta ao legado;
+pin segue sem tocar a bolsa), cavidade escondida na funda
+(`CAV_DEEP_HIDE=0` volta; com o centro na fonte ela virava cunha
+preta na funda — sonda esconder provou —, rim/selo leem e a
+retirada mantém o fundo escuro). Vigente na fonte: bloco
+pós-PROFILE_CHIN `HF_SEAL_COL=1,0` (coluna centro recua 6,5 mm,
+massa sobe pra maçã alta, parede frontal estreita/oco, vinco
+mental; bolsa/canto/dente/língua/canal/legado recuam 6,0 mm
+junto — profundidade medida não muda), lábio repouso menos placa
+(`MOUTH_LIP_DESAT=0,55`, `MOUTH_LIP_Z=0,0018`), fala não projeta
+(`MOUTH_RIM_FWD=-0,005`), língua contida (`TONGUE_S=1,35`,
+`TONGUE_DZ=0,002`, `MOUTH_BAG_REST_S=0,32`). Medido: perfil
+centro y1,598 z135,7→129,8 mm, gap lábio-queixo 12,3→7,8 mm.
+Gate: rebake default == variante aprovada (`1920dc57…`) e
+`HF_SEAL_COL=0` + envs antigos reproduz `8255befa…`
+byte-idêntico. Folha: parede frontal mais estreita com oco,
+lábio rosa-pele, perfil focinho menor, sorriso/fala/olho/nariz/
+blush sem regressão; blow retirada com boca escura legível ao
+redor da haste, funda rosto intacto, funda 150,9/retirada
+45,9 mm, lateral 0,0, dobra 90/2,5°. Rejeitadas: dose 1,3/1,6
+(oco suja, espinho vermelho no perfil), 0,8 (ganho menor),
+cavidade menor/funda (cunha preta persiste menor, retirada perde
+leitura), compensação de mira ±7 mm (profundidade ±7,0 mm; o
+centro da fonte posado já coincide no eixo). Residual honesto:
+bojo do perfil ainda presente, lábio de repouso ainda placa rosa
+(menor), espinho vermelho da língua no perfil, oval preto sob o
+queixo na funda de perfil — melhorou, não fechou.
 
 **Resolvido e default (2026-12-22, folha cavidade-lobo):** o
 buraco preto era o elipsoide runtime `OralCavity` furando a
