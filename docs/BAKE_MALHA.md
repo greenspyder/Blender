@@ -69,10 +69,12 @@ Três regras que mordem:
 
 ## Prova de rebake
 
-Md5 vigente do GLB da árvore (2026-12-22 cena neutra proporção:
-terço inferior/nariz/lábio, seção abaixo):
-`8149cd7a0d41c10f1c36c85e062bd762`, 23.127.584 bytes.
-Anterior: `fede09ec33df17e33988c34b91bb3005`, 23.127.588 bytes
+Md5 vigente do GLB da árvore (2026-12-22 cena neutra
+bochecha-massa, seção abaixo):
+`baa8a079d6dbf86f757e724d8494e21f`, 23.127.580 bytes.
+Anterior: `8149cd7a0d41c10f1c36c85e062bd762`, 23.127.584 bytes
+(cena neutra proporção); antes dele:
+`fede09ec33df17e33988c34b91bb3005`, 23.127.588 bytes
 (cena neutra sombreada).
 Anterior: `c1195fdbb6c1434f4f75991d3dc5dec0`, 23.127.536 bytes
 (cena neutra 4). Defaults novos no fix: `HF_MOUTH_UP_OPEN=0,55`,
@@ -281,6 +283,32 @@ sorriso/fala/olho semicerrado/blush sem regressão; blow funda
 honesto: focinho de perfil ainda presente (bochecha/massa da
 boca), bochecha frontal ainda parede rosada larga, queixo ainda
 apontado — proporção melhorou, não fechou.
+
+**Cena neutra bochecha-massa (2026-12-22, folha
+bochecha-massa):** dose env saturou (SOFT_CHEEK/CHEEK_GEO/
+FACE_CHEEK_REC/FACE_COLOR fortes = folha ~base, focinho pior —
+rejeitadas). Sonda na fonte: platô z x30–50 mm 134–146 mm plano
+em y1,59–1,62 + normal proxy uniforme + COLOR_0 parede 0,94 vs
+maçã 1,00 = parede rosada frontal; coluna x40 z144 mm na altura
+da boca (focinho); queixo largura z>110 mm só 18 mm (apontado);
+lábio cor média 0,835/0,396/0,383 (placa vermelha). Vigente na
+fonte: bloco novo pós-PROP `HF_CHEEK_MASS=1,2` (domo da maçã
+alto y1,618, oco sob a maçã, vale nasolabial, transição
+mandíbula, queixo alargado; cor quente sombra/luz e normal
+proxy local maçã convexa/oco côncavo acompanhando; boca/blush
+conformam depois), `HF_MOUTH_LIP_DESAT=0,4` (repouso rosa-pele
+com massa, sem placa), blush discreto sobre a maçã
+(`BLUSH_ALPHA_MAX=0,16`, `BLUSH_CY=1,618`), focinho recua
+(`SOFT_CHEEK_Z=0,004`, `CHEEK_LOBE_Z=0,002`). Gate: rebake
+default byte-idêntico à variante aprovada; env-gated com
+valores antigos reproduz `8149cd7a…` byte-idêntico. Folha:
+parede quebra (maçã clara/oco/vale), sorriso/fala/olho/nariz
+sem regressão, perfil bojo redondo em vez de bloco + lábio
+vermelho pendurado; blow funda 150,9/retirada 45,9 mm, lateral
+0,0, dobra 90/2,5°. Residual honesto: focinho/projeção do
+perfil ainda presente, queixo ainda apontado/recurado, parede
+frontal ainda rosada larga (menos) — bochecha melhorou, não
+fechou.
 
 **Resolvido e default (2026-12-22, folha cavidade-lobo):** o
 buraco preto era o elipsoide runtime `OralCavity` furando a

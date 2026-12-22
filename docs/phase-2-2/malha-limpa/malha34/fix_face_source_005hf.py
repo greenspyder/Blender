@@ -141,13 +141,13 @@ if ORIG_GLB and BEAK_FIX > 0.0:
     m_z = np.clip((1.662 - opos[:, 1]) / 0.030, 0.0, 1.0) * np.clip((p_orig[:, 2] - 0.06) / 0.04, 0.0, 1.0)
     target_z = opos[:, 2] + E("FACE_Z_OFFSET", -0.022) # 0.0.5ia bico perfil # 0.0.5hz bico perfil # 0.0.5hr bico nariz/labio perfil recua
     # Soft natural anime cheek volume centered on cheek apple (y~1.592), no lower chin pouch.
-    _cv = E("SOFT_CHEEK_Z", 0.007) # cena neutra 4: focinho perfil recua
+    _cv = E("SOFT_CHEEK_Z", 0.004) # bochecha-massa: focinho perfil recua # cena neutra 4: focinho perfil recua
     if _cv:
         _cw = np.exp(-0.5 * ((np.abs(opos[:, 0]) - E("SOFT_CHEEK_CX", 0.046)) / 0.026) ** 2) \
             * np.exp(-0.5 * ((opos[:, 1] - E("SOFT_CHEEK_CY", 1.605)) / 0.026) ** 2) \
             * np.clip((opos[:, 2] - 0.08) / 0.05, 0.0, 1.0)
         target_z = target_z + _cv * _cw
-    _cl = E("CHEEK_LOBE_Z", 0.005) # 0.0.5ib lobo bochecha/mandibula topologia
+    _cl = E("CHEEK_LOBE_Z", 0.002) # bochecha-massa # 0.0.5ib lobo bochecha/mandibula topologia
     if _cl:
         _lw = np.exp(-0.5 * ((np.abs(opos[:, 0]) - 0.038) / 0.020) ** 2) * np.exp(-0.5 * ((opos[:, 1] - 1.565) / 0.020) ** 2) * np.clip((opos[:, 2] - 0.08) / 0.05, 0.0, 1.0)
         target_z = target_z + _cl * _lw
@@ -534,6 +534,57 @@ if _prop:
     print("PROP", _prop, "narrow_max", float(_nar.max()),
           "lift_max_mm", float(E("PROP_LIFT", 0.007) * _prop * _lift_w.max() * 1000))
 
+# Massa/topologia da bochecha (2026-12-22 cena neutra bochecha-massa):
+# dose env saturou (SOFT_CHEEK/CHEEK_GEO/FACE_CHEEK_REC/FACE_COLOR
+# fortes = folha ~base, focinho ate pior). Sonda na fonte: plato
+# z x30-50mm 134-146mm plano em y1,59-1,62 + normal proxy uniforme
+# + COLOR_0 parede 0,94 vs maca 1,00 (contraste 6%) = parede rosada
+# frontal; coluna x40 z144 na altura da boca (focinho); queixo
+# largura z>110mm so 18mm em y1,56 (apontado). Bloco novo pos-PROP
+# (boca/blush/olho conformam depois via skin_z_at): domo da maca
+# alto, oco sob a maca, vale nasolabial separando massa da boca,
+# transicao mandibula, queixo alargado/arredondado; cor quente
+# sombra/luz acompanhando; normal proxy local maca convexa + oco
+# concavo. HF_CHEEK_MASS=0 identico ao anterior.
+_cmass = E("CHEEK_MASS", 1.2) # default vigente bochecha-massa; 0 = anterior
+if _cmass:
+    _pp = pos_arr.astype(np.float64)
+    _ax = np.abs(_pp[:, 0])
+    def _mg(cx, sx, cy, sy):
+        return np.exp(-0.5 * ((_ax - cx) / sx) ** 2) * np.exp(-0.5 * ((_pp[:, 1] - cy) / sy) ** 2)
+    _mfr = ss(0.045, 0.095, _pp[:, 2]) * np.clip((1.660 - _pp[:, 1]) / 0.025, 0.0, 1.0)
+    _pp[:, 2] += _cmass * _mfr * (
+        0.0060 * _mg(0.046, 0.018, 1.618, 0.014)
+        - 0.0070 * _mg(0.052, 0.020, 1.584, 0.013)
+        - 0.0040 * _mg(0.026, 0.010, 1.602, 0.016)
+        - 0.0040 * _mg(0.048, 0.018, 1.560, 0.011)
+        + 0.0020 * np.exp(-0.5 * (_pp[:, 0] / 0.018) ** 2)
+        * np.exp(-0.5 * ((_pp[:, 1] - 1.558) / 0.010) ** 2))
+    _chin_w = _mg(0.017, 0.009, 1.558, 0.011) * ss(0.060, 0.095, _pp[:, 2])
+    _pp[:, 0] *= (1.0 + 0.10 * _cmass * _chin_w)
+    pos_arr = _pp.astype(np.float32)
+    _sh = (0.16 * _mg(0.052, 0.022, 1.582, 0.015)
+           + 0.10 * _mg(0.028, 0.008, 1.598, 0.018)
+           + 0.12 * _mg(0.050, 0.020, 1.556, 0.012)
+           - 0.05 * _mg(0.046, 0.020, 1.618, 0.016))
+    _sh = np.clip(_sh, -0.06, 0.30) * _cmass
+    _col_arr = np.asarray(new_col, dtype=np.float64)
+    _tgt = np.clip(_col_arr * (1.0 - _sh[:, None] * np.array([0.85, 1.15, 1.22])[None, :]), 0.0, 1.05)
+    _m = (_mfr * np.where(_col_arr.mean(axis=1) < 0.35, 0.0, 1.0))[:, None]
+    new_col = list(_col_arr * (1.0 - _m) + _tgt * _m)
+    _nn = np.asarray(new_nrm, dtype=np.float64)
+    for _cx, _cy, _cz, _sx, _sy, _w, _sgn in (
+            (0.046, 1.618, 0.098, 0.022, 0.018, 0.55, 1.0),
+            (0.052, 1.584, 0.122, 0.024, 0.016, 0.45, -1.0)):
+        _g = _mg(_cx, _sx, _cy, _sy) * _mfr
+        _sn = _pp - np.stack([np.sign(_pp[:, 0]) * _cx, np.full(len(_pp), _cy),
+                              np.full(len(_pp), _cz)], axis=1)
+        _sn = _sgn * _sn / np.maximum(np.linalg.norm(_sn, axis=1, keepdims=True), 1e-9)
+        _nn = _nn * (1.0 - (_w * _cmass * _g)[:, None]) + _sn * (_w * _cmass * _g)[:, None]
+    _nn = _nn / np.maximum(np.linalg.norm(_nn, axis=1, keepdims=True), 1e-9)
+    new_nrm = list(_nn)
+    print("CHEEK_MASS", _cmass)
+
 assert len(pos_arr) < 65535, len(pos_arr)
 p0["attributes"]["POSITION"] = add_acc(pos_arr, "VEC3", 5126)
 p0["attributes"]["NORMAL"] = add_acc(np.asarray(new_nrm, dtype=np.float32), "VEC3", 5126)
@@ -837,7 +888,7 @@ for p in g["meshes"][HEAD]["primitives"]:
             # falloff suave centro->borda, sem risco.
             _sd = 1.0 if vp[:, 0].mean() >= 0 else -1.0
             _cx = _sd * E("BLUSH_CX", 0.037)
-            _cy = E("BLUSH_CY", 1.614)
+            _cy = E("BLUSH_CY", 1.618) # bochecha-massa: sobre a maca nova
             _rx = E("BLUSH_RX", 0.034)
             _ry = E("BLUSH_RY", 0.024)
             _u = (vp[:, 0] - vp[:, 0].min()) / max(vp[:, 0].max() - vp[:, 0].min(), 1e-9) * 2.0 - 1.0
@@ -885,7 +936,7 @@ for p in g["meshes"][HEAD]["primitives"]:
                     _fall = (1.0 - _r2) ** E("BLUSH_FALLOFF", 3.2)
                     _bc[:, :3] = 1.0
                     # cena neutra sombreada: alpha 0,22/falloff 3,2 (disco lia redondo)
-                    _bc[:, 3] = E("BLUSH_ALPHA_MAX", 0.22) * _fall
+                    _bc[:, 3] = E("BLUSH_ALPHA_MAX", 0.16) * _fall # bochecha-massa: disco discreto
                     write_acc(p["attributes"]["COLOR_0"], _bc.astype("f4"))
                     print("Blush radial cx", _cx, "cy", _cy, "rx", _rx,
                           "ry", _ry, "alpha_max", _bc[:, 3].max(),
@@ -1083,6 +1134,10 @@ if E("REBUILD_BOCA", 1):
                 if _deep and li in (1, 2, 3):
                     _dk = [(0.88,0.34,0.34),(0.78,0.20,0.20),(0.62,0.13,0.14)][li - 1]
                     _pale[li] = tuple(_pale[li][k] * (1.0 - _deep) + _dk[k] * _deep for k in range(3))
+                _desat = E("MOUTH_LIP_DESAT", 0.4) # default vigente bochecha-massa # bochecha-massa: repouso rosa saturado; mistura p/ rosa-pele
+                if _desat and li in (1, 2, 3):
+                    _dk2 = [(0.94, 0.66, 0.60), (0.92, 0.58, 0.52), (0.85, 0.44, 0.40)][li - 1]
+                    _pale[li] = tuple(_pale[li][k] * (1.0 - _desat) + _dk2[k] * _desat for k in range(3))
                 _cc = _pale[li] if (E("MOUTH_LIP_PALE", 1) and li < 4) else col_l
                 # Cena neutra 3: loop externo branco puro esticava no
                 # morph e lia triangulo branco no topo interior da
