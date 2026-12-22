@@ -106,12 +106,38 @@ não lê unshaded — quem lê é o blush acompanhando + selo abaixo.
 **Selo labial radial de contato (runtime, `pose_stage.gd`):**
 toro/pads/língua ficam atrás da parede plana da bochecha (dose
 rim/pad/língua = diff 42–1.005 px, saturada). Disco shader de
-frente p/ câmera centrado na junção haste/bochecha (origem
-−0,85·ring_r no eixo), gradiente radial lábio→pele, raio segue
-diâmetro de contato, dose segue `mouth_phys` (`SEAL_A=0`
-desliga). Depth-off vaza faint de costas/perfil (residual);
-depth-on volta a esconder o selo (provado). Língua default
-2,2×/cam 0,35, pad 0,78 (ponta rosa do queixo menor).
+frente p/ câmera centrado na junção haste/bochecha, gradiente
+radial lábio→pele, raio segue diâmetro de contato, dose segue
+`mouth_phys` (`SEAL_A=0` desliga). Depth-off vaza faint de
+costas/perfil (residual); depth-on volta a esconder o selo
+(provado). **Defaults combo1 (2026-12-22, folha boca-variantes):**
+`SEAL_A=0,35 SEAL_S=0,65 SEAL_AXIS=1,0 SEAL_UP=0`, língua
+3,5×/cam 0,7 (ponta rosa legível sob a haste na retirada), piso
+do `contato_lid` 0,8 (olho semicerrado com íris visível o ciclo
+inteiro; 1,0 apaga). Pad 0,78.
+
+**Bochecha na fonte: env-gates novos, defaults NÃO mudaram
+(2026-12-22, sonda bochecha-fonte + folha Godot real):** parede
+plana é COLOR_0 99% branco (clear da testa no fix apaga a sombra
+do bake; rosto UNSHADED só lê cor assada), focinho é o lobo
+gaussiano `HF_CHEEK_LOBE_Z=0,036` (crista z161 na altura da boca
+vs canto 154,6), canto da boca é lâmina de 17,4 mm em z, morph
+`bochecha_contato` do blush desregistrado pelo redesenho radial.
+Novos env no fix (defaults byte-idênticos provados: rebake
+A=0,22 = md5 da árvore acima, `cmp` limpo): `HF_CHEEK_COLOR`
+(sombra COLOR_0 depois do clear), `HF_SOFT_CHEEK_CX/CY`,
+`HF_MOUTH_CORNER_RETREAT` (só morph aberto),
+`HF_CHEEK_MORPH_FIX` (target do blush na posição final).
+Variantes renderizadas e **rejeitadas como default**: cor 0,65
+sozinha quase igual na folha (branco puro 99%→40%, sem leitura);
+lobo 0,018/0,024/0,028 + soft cheek na maçã derruba a crista
+(160,9→149,4/151,8) e a boca lê na retirada, mas expõe buraco
+preto triangular da cavidade na funda (persiste com `SEAL_A=0`,
+selo grande só mancha) e mancha preta no perfil oposto;
+morphfix faz o blush acompanhar mas vira mancha rosa forte com
+ponta rosa junto à boca. Próxima rota: conter/revestir a
+cavidade exposta (runtime ou bolsa) ANTES de baixar o lobo —
+sem isso baixar o lobo troca focinho por buraco.
 
 **Repouso graduado da boca (2026-12-22, default vigente):** a
 fenda achatada de repouso esticava p99 13,11x/57,37x no morph

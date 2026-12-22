@@ -1468,10 +1468,12 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		var contato_lid := -1.0
 		if _pose != null and _pose.has_method("lid_close_fraction") \
 				and _pose.has_method("frame_for_time"):
-			# Piso 0,45: ref semicerrada o ciclo inteiro, inclusive
-			# na retirada (lid_close_fraction autorado cai a ~0,3).
+			# Piso 0,8 (combo1 2026-12-22, folha boca-variantes): ref
+			# semicerrada o ciclo inteiro, inclusive na retirada
+			# (lid_close_fraction autorado cai a ~0,3); dose 0,8
+			# mantem iris visivel, 1,0 apaga o olho.
 			contato_lid = clampf(maxf(_pose.lid_close_fraction(
-				_pose.frame_for_time(_time)), 0.45), 0.0, 1.0)
+				_pose.frame_for_time(_time)), 0.8), 0.0, 1.0)
 		# Bochecha acompanha o selo pelo contato: dose sobe com a
 		# profundidade medida (retirada ~46 mm -> 0,45; funda
 		# ~151 mm -> 0,85), arbitragem no mixer (contato manda).
@@ -1532,9 +1534,10 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# na entrada da haste, alpha em anel (centro livre p/ haste,
 	# pico no labio, borda some na pele), raio segue o diametro de
 	# contato (ring_r) e dose segue mouth_phys/profundidade.
-	# Default ligado 2026-12-22 (folha selo eixo 0,85); SEAL_A=0 desliga.
+	# Default combo1 2026-12-22 (folha boca-variantes): selo menor/
+	# mais suave no eixo da haste, sem mancha na bochecha; SEAL_A=0 desliga.
 	var seal_env := OS.get_environment("SEAL_A")
-	var seal_a := float(seal_env) if seal_env != "" else 0.62
+	var seal_a := float(seal_env) if seal_env != "" else 0.35
 	if seal_a > 0.0:
 		if _lip_seal == null:
 			_lip_seal = MeshInstance3D.new()
@@ -1554,7 +1557,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			_lip_seal.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			add_child(_lip_seal)
 		var seal_s_env := OS.get_environment("SEAL_S")
-		var seal_s := float(seal_s_env) if seal_s_env != "" else 0.9
+		var seal_s := float(seal_s_env) if seal_s_env != "" else 0.65
 		var seal_cam_env := OS.get_environment("SEAL_CAM")
 		var seal_cam := float(seal_cam_env) if seal_cam_env != "" else 0.0
 		# Fade por angulo: depth_test_disabled vazaria atraves da
@@ -1572,7 +1575,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		var seal_up := seal_right.cross(cam_dir0).normalized()
 		_lip_seal.global_transform = Transform3D(
 			Basis(seal_right * ring_r * 1.55 * seal_s, seal_up * ring_r * 1.38 * seal_s, cam_dir0 * 0.006),
-			origin - axis * ring_r * (float(OS.get_environment("SEAL_AXIS")) if OS.get_environment("SEAL_AXIS") != "" else 0.85) + cam_radial0 * ring_r * seal_cam + seal_right * ring_r * (float(OS.get_environment("SEAL_RIGHT")) if OS.get_environment("SEAL_RIGHT") != "" else 0.0) + upv * ring_r * (float(OS.get_environment("SEAL_UP")) if OS.get_environment("SEAL_UP") != "" else 0.25))
+			origin - axis * ring_r * (float(OS.get_environment("SEAL_AXIS")) if OS.get_environment("SEAL_AXIS") != "" else 1.0) + cam_radial0 * ring_r * seal_cam + seal_right * ring_r * (float(OS.get_environment("SEAL_RIGHT")) if OS.get_environment("SEAL_RIGHT") != "" else 0.0) + upv * ring_r * (float(OS.get_environment("SEAL_UP")) if OS.get_environment("SEAL_UP") != "" else 0.0))
 	elif _lip_seal != null:
 		_lip_seal.visible = false
 	if _clavicle.size() == 2 and _skeleton != null:
@@ -1591,11 +1594,11 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# ficar visivel sob a haste (refs novas; d9988248 t=1,5 s).
 	# 0.0.5en lingua estreita com espessura, sem pa plana
 	var tongue_env := OS.get_environment("TONGUE_S")
-	var tongue_s := float(tongue_env) if tongue_env != "" else 2.2
+	var tongue_s := float(tongue_env) if tongue_env != "" else 3.5
 	var tongue_basis := Basis(side * (0.0024 + 0.0003 * shallow) * tongue_s,
 		upv * (0.0014 + 0.0004 * shallow) * tongue_s, axis * (0.0024 + 0.0010 * shallow) * tongue_s) # 0.0.5hi lingua recolhida lingua menor # 0.0.5fj lingua menor, sem pontinho rosa na retirada # 0.0.5fg lingua menor, sem oval solto # 0.0.5ew lingua menor/chata, sem bola pendurada # 0.0.5bd # malha88 lingua sob a haste legivel # olhos19: lingua recolhe na funda # olhos19: lingua sob a haste legivel
 	var tongue_cam_env := OS.get_environment("TONGUE_CAM")
-	var tongue_cam := float(tongue_cam_env) if tongue_cam_env != "" else 0.35
+	var tongue_cam := float(tongue_cam_env) if tongue_cam_env != "" else 0.7
 	var tongue_pos := ring_c - axis * (0.008 + 0.012 * shallow + 0.016 * maxf(lip_pull, 0.0)) \
 		- upv * (ring_r * lerpf(0.88, 0.92, shallow)) \
 		+ cam_radial0 * ring_r * tongue_cam # 0.0.5bb lingua encaixada, sem oval solto # olhos20: lingua encaixada sob a haste # olhos19: pressiona a haste

@@ -143,8 +143,8 @@ if ORIG_GLB and BEAK_FIX > 0.0:
     # Soft natural anime cheek volume centered on cheek apple (y~1.592), no lower chin pouch.
     _cv = E("SOFT_CHEEK_Z", 0.011)
     if _cv:
-        _cw = np.exp(-0.5 * ((np.abs(opos[:, 0]) - 0.046) / 0.026) ** 2) \
-            * np.exp(-0.5 * ((opos[:, 1] - 1.592) / 0.026) ** 2) \
+        _cw = np.exp(-0.5 * ((np.abs(opos[:, 0]) - E("SOFT_CHEEK_CX", 0.046)) / 0.026) ** 2) \
+            * np.exp(-0.5 * ((opos[:, 1] - E("SOFT_CHEEK_CY", 1.592)) / 0.026) ** 2) \
             * np.clip((opos[:, 2] - 0.08) / 0.05, 0.0, 1.0)
         target_z = target_z + _cv * _cw
     _cl = E("CHEEK_LOBE_Z", 0.036) # 0.0.5ib lobo bochecha/mandibula topologia
@@ -189,6 +189,33 @@ _es = E('EAR_SHADE', 0.55)
 if _es:
     _ew = np.clip((np.abs(pos[:,0])-0.078)/0.020,0,1) * np.exp(-0.5*((pos[:,1]-1.632)/0.040)**2) * np.clip((0.125-pos[:,2])/0.055,0,1)
     col *= (1.0-_es*_ew)[:,None]
+# Sombra de bochecha COLOR_0 (sonda bochecha-fonte 2026-12-22):
+# runtime do rosto e UNSHADED + vertex color, entao volume da
+# bochecha so le por COLOR_0 assado; o clear da testa acima apaga
+# a sombra que o bake pintou (99% branco puro na bochecha frontal
+# = parede plana). Pintar DEPOIS do clear, dose por env
+# (HF_CHEEK_COLOR no bake; 0 = default byte-identico, escala
+# sugerida 0,65). Gaussianas: oco sob maca, linha da mandibula
+# (gate frontal baixo, z>30mm), nasolabial, canto da boca, vinco
+# do queixo; luz da maca negativa so compensa overlap.
+_ccol = E("CHEEK_COLOR", 0.0)
+if _ccol:
+    def _g(cx, sx, cy, sy):
+        return np.exp(-0.5 * ((np.abs(pos[:, 0]) - cx) / sx) ** 2) \
+            * np.exp(-0.5 * ((pos[:, 1] - cy) / sy) ** 2)
+    _fr = np.clip((pos[:, 2] - 0.07) / 0.05, 0.0, 1.0)
+    _fr_jaw = np.clip((pos[:, 2] - 0.03) / 0.05, 0.0, 1.0)
+    _shade = (0.16 * _g(0.055, 0.024, 1.578, 0.020)
+              + 0.10 * _g(0.031, 0.007, 1.598, 0.018)
+              + 0.08 * _g(0.026, 0.006, 1.586, 0.008)
+              + 0.10 * np.exp(-0.5 * (pos[:, 0] / 0.020) ** 2)
+              * np.exp(-0.5 * ((pos[:, 1] - 1.562) / 0.007) ** 2)
+              - 0.05 * _g(0.042, 0.024, 1.615, 0.022)) * _fr \
+        + 0.13 * _g(0.050, 0.022, 1.552, 0.013) * _fr_jaw
+    _shade = np.clip(_shade, 0.0, 0.24) * _ccol
+    col = col * (1.0 - _shade[:, None] * np.array([1.0, 0.93, 0.90])[None, :])
+    print("CHEEK_COLOR", _ccol, "shade max", float(_shade.max()),
+          "verts>0.05", int((_shade > 0.05).sum()))
 
 # Find TRUE geometric boundary loops (merging vertices within 0.1 mm).
 k2id = {}
@@ -673,6 +700,28 @@ for p in g["meshes"][HEAD]["primitives"]:
             vp[:, 2] = bz + E("BLUSH_ZOFF", 0.0008)
             write_acc(p["attributes"]["POSITION"], vp.astype("f4"))
             _transfer_skin_weights(p, vp)
+            if E("CHEEK_MORPH_FIX", 0) and E("CHEEK_MORPH", 1):
+                # Morph bochecha_contato do blush desregistrado (sonda
+                # 2026-12-22): o bloco CHEEK_MORPH roda ANTES do
+                # redesenho radial, delta preso ao indice que depois
+                # se move (alpha>0,3 movia 2,1mm, invisivel 5,1mm).
+                # Reescrever o target com o mesmo campo avaliado na
+                # posicao FINAL do disco. Repouso identico.
+                _tn = g["meshes"][HEAD].get("extras", {}).get("targetNames", [])
+                if "bochecha_contato" in _tn and p.get("targets"):
+                    _ti = _tn.index("bochecha_contato")
+                    _dx = (np.abs(vp[:, 0]) - _ck_cx) / _ck_rx
+                    _dy = (vp[:, 1] - _ck_cy) / _ck_ry
+                    _w = np.clip(1.0 - (_dx * _dx + _dy * _dy), 0.0, 1.0)
+                    _w = _w * _w * (3.0 - 2.0 * _w)
+                    _delta = np.zeros_like(vp)
+                    _delta[:, 0] = np.sign(vp[:, 0]) * _ck_out * _w
+                    _delta[:, 2] = _ck_fwd * _w
+                    _delta[:, 1] = -0.002 * _w
+                    write_acc(p["targets"][_ti]["POSITION"],
+                              _delta.astype("f4"))
+                    print("CHEEK_MORPH_FIX blush delta max",
+                          float(np.linalg.norm(_delta, axis=1).max()))
             m_obj = g["materials"][p["material"]]
             m_obj["pbrMetallicRoughness"]["baseColorFactor"] = srgb2lin(
                 [0.98, E("BLUSH_TINT_G", 0.50), 0.52, 1.0])
@@ -799,6 +848,12 @@ if E("REBUILD_BOCA", 1):
                 rest_y = _rest_half(li, _loops[li][1]) * (1.10 if sa > 0 else 0.95)
                 out_a[i, 1] = vs_a[i, 1] + sa * max(target_y - rest_y, 0.0) * prof
                 out_a[i, 0] = vs_a[i, 0] * (1.0 + E("MOUTH_OPEN_SX", 0.12) * prof)
+                if li <= 3:
+                    # Canto da boca e lamina horizontal de 17,4mm em z
+                    # (sonda 2026-12-22): no aberto recua atras do selo
+                    # (HF_MOUTH_CORNER_RETREAT, 0 = default identico,
+                    # sugerido 0,006); repouso intacto.
+                    out_a[i, 2] -= E("MOUTH_CORNER_RETREAT", 0.0) * abs(ca) ** 8
                 if li <= 2:
                     out_a[i, 2] = vs_a[i, 2] + E("MOUTH_RIM_FWD", -0.002) * prof
                 else:
