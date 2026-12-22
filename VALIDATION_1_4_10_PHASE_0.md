@@ -1,3 +1,7 @@
+> Estado: histórico (era 1.4.10, etiquetado 2026-12-22 sobre
+> `fda54382`). Não é instrução vigente: comece por
+> [`AGENTS.md`](AGENTS.md) e [`docs/INDEX.md`](docs/INDEX.md).
+
 # ROSE 1.4.10 — Fase 0: validação de baseline
 
 Medição somente. Nenhum arquivo de jogo foi editado. A Fase 1 não foi iniciada.

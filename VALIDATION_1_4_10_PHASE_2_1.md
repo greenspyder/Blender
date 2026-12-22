@@ -1,3 +1,7 @@
+> Estado: histórico (era 1.4.10, etiquetado 2026-12-22 sobre
+> `fda54382`). Não é instrução vigente: comece por
+> [`AGENTS.md`](AGENTS.md) e [`docs/INDEX.md`](docs/INDEX.md).
+
 # ROSE 1.4.10 — Fase 2.1: eixo da dobradiça
 
 Estado: **parcial**. O joelho deixou de dobrar para o lado. O hotfix da BUBUROSTO continua em zero. O olhar livre caiu de 16 falhas para 2 e a apresentação voltou a passar. A fidelidade postural piorou de 4 para 11. A entrada da peça foi de 24 para 20 e a apresentação adulta de 3 para 4. Sem capturas. Sem Galaxy S25. A Fase 3 não começou. Os onze testes rodaram.

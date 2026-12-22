@@ -1,3 +1,7 @@
+> Estado: histórico (era 1.3.x, etiquetado 2026-12-22 sobre
+> `fda54382`). Não é instrução vigente: comece por
+> [`AGENTS.md`](../AGENTS.md) e [`docs/INDEX.md`](../docs/INDEX.md).
+
 # ROSE 1.3.5.1.2.3 · Universal Postural Adaptation — Checkpoint
 
 Base `5cb9d03`, branch `rose/postural-intelligence-1.3.5.1.2`.

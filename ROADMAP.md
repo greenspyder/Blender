@@ -1,3 +1,7 @@
+> Estado: histórico (era 1.4.10 → transição, etiquetado 2026-12-22 sobre
+> `fda54382`). Não é instrução vigente: comece por
+> [`AGENTS.md`](AGENTS.md) e [`docs/INDEX.md`](docs/INDEX.md).
+
 # ROSE · direção
 
 A numeração não significa etapa encerrada. Versão intermediária só avança com validação do usuário, em primeiro lugar no Android. Para a retomada específica da branch `rose/piece-initial-entry-1.4.10`, ver [NEXT_STEPS.md](NEXT_STEPS.md) e a estratégia mestre por fases em [NEXT_STEPS_3.md](NEXT_STEPS_3.md).

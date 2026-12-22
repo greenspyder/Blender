@@ -1,3 +1,7 @@
+> Estado: histórico (era 1.3.x, etiquetado 2026-12-22 sobre
+> `fda54382`). Não é instrução vigente: comece por
+> [`AGENTS.md`](../AGENTS.md) e [`docs/INDEX.md`](../docs/INDEX.md).
+
 # Rosé 1.1 · laboratório de precisão
 
 Extraia o pacote. Importe game/project.godot no Godot 4.7.2 e use F5. A cena principal é precision_lab.tscn. A 1.0 continua em dynamic.tscn; o retrato em demo.tscn. No Blender 5.1, abra src/Rose_Rig_1_1.blend. A cena 07 contém o rig novo, as cenas 05/06 os estudos anteriores e a cena 04 o clipe original.

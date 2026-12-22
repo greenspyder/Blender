@@ -1,3 +1,7 @@
+> Estado: histórico (era 1.3.x, etiquetado 2026-12-22 sobre
+> `fda54382`). Não é instrução vigente: comece por
+> [`AGENTS.md`](../../AGENTS.md) e [`docs/INDEX.md`](../../docs/INDEX.md).
+
 # ROSE 1.3.5.1.1 · Colisão do tecido e restauração do figurino
 
 Importe o ZIP ou extraia a pasta e abra `project.godot` no Godot 4.7.2. Execute a cena principal. No menu **Vestuário**, selecione o conjunto desejado. No modo de interação com vestuário, toque na superfície de uma peça visível e arraste. Para repor apenas aquela peça, toque no nome dela no catálogo. Para recompor o conjunto e suas camadas, toque no conjunto já selecionado ou em **Restaurar figurino**. A seção de resultados inclui as gravações das duas personagens, as medições de contato e as limitações em aparelho.

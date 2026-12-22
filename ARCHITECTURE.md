@@ -60,6 +60,11 @@ Não mexer nesta frente: anatomia, número de pose, malha, conteúdo adulto. Nã
 
 ## Legado V1 — não conferido
 
+> Estado: histórico (era 1.4.9.3/1.4.10, etiquetado 2026-12-22
+> sobre `fda54382`). Esta seção não é instrução vigente: comece
+> pelo topo deste arquivo, [`AGENTS.md`](AGENTS.md) e
+> [`docs/INDEX.md`](docs/INDEX.md).
+
 # ROSE · arquitetura em 1.4.9.3
 
 

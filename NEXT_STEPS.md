@@ -1,3 +1,7 @@
+> Estado: histórico (era 1.4.10 → transição, etiquetado 2026-12-22 sobre
+> `fda54382`). Não é instrução vigente: comece por
+> [`AGENTS.md`](AGENTS.md) e [`docs/INDEX.md`](docs/INDEX.md).
+
 # ROSE · próximos passos (`rose/piece-initial-entry-1.4.10`)
 
 Estado atual na branch `rose/piece-initial-entry-1.4.10` (`29853c4`). Este arquivo consolida a retomada após a migração para `core.skin`, a separação de `BUBUROSTO_ANCHORS` e a reexportação uniforme de `DynamicInteraction/game/assets/dih.glb` a partir de `Dih.blend11.blend`.

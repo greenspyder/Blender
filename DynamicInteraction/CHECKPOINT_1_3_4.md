@@ -1,3 +1,7 @@
+> Estado: histórico (era 1.3.x, etiquetado 2026-12-22 sobre
+> `fda54382`). Não é instrução vigente: comece por
+> [`AGENTS.md`](../AGENTS.md) e [`docs/INDEX.md`](../docs/INDEX.md).
+
 # Checkpoint ROSE 1.3.4
 
 Branch `rose/modular-model-integration-1.3.4` · base `e2167ed496a5976cb68898613b4eb72fa109fcc0`.

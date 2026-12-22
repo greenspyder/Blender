@@ -1,3 +1,7 @@
+> Estado: histórico (era 1.2.x, etiquetado 2026-12-22 sobre
+> `fda54382`). Não é instrução vigente: comece por
+> [`AGENTS.md`](../../AGENTS.md) e [`docs/INDEX.md`](../../docs/INDEX.md).
+
 # Rosé 1.2.1 · Mecânica corporal
 No editor Godot para Android, extraia o ZIP em uma pasta nova, importe o arquivo project.godot e execute o projeto. A cena inicial é mechanics_lab.tscn. A cena mobile_lab.tscn continua disponível para comparar a versão anterior. Godot 4.7.2 foi a versão usada nos testes.
 

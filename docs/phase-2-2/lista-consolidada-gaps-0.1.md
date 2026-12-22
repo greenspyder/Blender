@@ -1,3 +1,7 @@
+> Estado: histórico (era 2026-12-16, ponta antiga, etiquetado 2026-12-22 sobre
+> `fda54382`). Não é instrução vigente: comece por
+> [`AGENTS.md`](../../AGENTS.md) e [`docs/INDEX.md`](../../docs/INDEX.md).
+
 # Lista consolidada de gaps do 0.1
 
 Data: 2026-12-16. Ponta atual: `331c7a8` (rose/menu-v2).

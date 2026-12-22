@@ -1,3 +1,7 @@
+> Estado: histórico (era 1.4.10 → transição, etiquetado 2026-12-22 sobre
+> `fda54382`). Não é instrução vigente: comece por
+> [`AGENTS.md`](AGENTS.md) e [`docs/INDEX.md`](docs/INDEX.md).
+
 # ROSE · próximos passos detalhados e evolução de realismo (`next_steps_2`)
 
 Complemento técnico de [NEXT_STEPS.md](NEXT_STEPS.md) na branch `rose/piece-initial-entry-1.4.10` (base pós-`a8f6bd0`). Reúne o aprofundamento dos defeitos diagnosticados nos scripts e os novos requisitos de realismo (incluindo brilho/umidade da peça após penetração, contato físico, olhar/microexpressões, háptica e materiais compatíveis com GL Compatibility no Galaxy S25).

@@ -1,3 +1,7 @@
+> Estado: histórico (era 1.4.10, etiquetado 2026-12-22 sobre
+> `fda54382`). Não é instrução vigente: comece por
+> [`AGENTS.md`](AGENTS.md) e [`docs/INDEX.md`](docs/INDEX.md).
+
 # ROSE 1.4.10 — Fase 2.1.1: transições da BUBUROSTO
 
 Estado: **parcial**. A cadeira deixa de ficar em pé sobre o banco quando vem do peito ou de bruços. A superfície deixa de estacionar perto de 0,35 m, salvo a volta `prone→surface`, que para 6 mm acima da faixa. O hotfix da BUBUROSTO continua em zero, com a pelve livre em 0,020 m. O olhar livre continua nas mesmas duas falhas. Sem capturas. Sem Galaxy S25. A Fase 3 não começou.

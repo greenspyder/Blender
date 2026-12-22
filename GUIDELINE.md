@@ -1,3 +1,7 @@
+> Estado: histórico (era 1.4.10 → transição, etiquetado 2026-12-22 sobre
+> `fda54382`). Não é instrução vigente: comece por
+> [`AGENTS.md`](AGENTS.md) e [`docs/INDEX.md`](docs/INDEX.md).
+
 # ROSE · guideline de produto
 
 Referência do que a experiência deve parecer e como o corpo deve reagir. Não é o estado do código. O que existe está em [ARCHITECTURE.md](ARCHITECTURE.md). O que já falhou está em [TECHNICAL_DEBT.md](TECHNICAL_DEBT.md).

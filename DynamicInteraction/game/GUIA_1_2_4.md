@@ -1,3 +1,7 @@
+> Estado: histórico (era 1.2.x, etiquetado 2026-12-22 sobre
+> `fda54382`). Não é instrução vigente: comece por
+> [`AGENTS.md`](../../AGENTS.md) e [`docs/INDEX.md`](../../docs/INDEX.md).
+
 # Rosé 1.2.4 · Restrições e resistência
 
 Extraia o ZIP em uma pasta nova e importe `project.godot` no Godot para Android. Na tela principal, **Bancada** abre os objetos de teste, **Tecidos** abre as amostras e **Física** mostra o diagnóstico da mão ativa. **Ajustes** abre os parâmetros. **Salvar perfil** aplica o perfil às próximas execuções e às outras bancadas quando forem abertas.

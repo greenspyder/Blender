@@ -1,3 +1,7 @@
+> Estado: histórico (era 1.2.x, etiquetado 2026-12-22 sobre
+> `fda54382`). Não é instrução vigente: comece por
+> [`AGENTS.md`](../../AGENTS.md) e [`docs/INDEX.md`](../../docs/INDEX.md).
+
 # Rosé 1.2.3 · Toque e arraste
 
 Extraia o ZIP em uma pasta nova, importe `project.godot` no Godot para Android e execute o projeto. Para verificar só o controle, toque em **Teste cubo** na barra superior. **Rosé** volta para a personagem.

@@ -1,3 +1,7 @@
+> Estado: histórico (era 1.2.x, etiquetado 2026-12-22 sobre
+> `fda54382`). Não é instrução vigente: comece por
+> [`AGENTS.md`](../../AGENTS.md) e [`docs/INDEX.md`](../../docs/INDEX.md).
+
 # Rosé 1.2.6 · Retirar a camisola por cima
 
 Extraia o ZIP, importe `project.godot` no Godot para Android e execute. Selecione **Agarrar**, toque na alça junto ao ombro e puxe para cima. A alça começa a se mover, o braço daquele lado sobe primeiro e o outro acompanha conforme a peça passa pelos ombros.

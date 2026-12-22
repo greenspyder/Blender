@@ -1,3 +1,7 @@
+> Estado: histórico (era 1.2.x, etiquetado 2026-12-22 sobre
+> `fda54382`). Não é instrução vigente: comece por
+> [`AGENTS.md`](../../AGENTS.md) e [`docs/INDEX.md`](../../docs/INDEX.md).
+
 # Rosé 1.2.5 · Retirar a camisola pela alça
 
 Extraia o ZIP em uma pasta nova, importe `project.godot` no Godot para Android e execute o projeto.

@@ -1,3 +1,7 @@
+> Estado: histórico (era 1.3.x, etiquetado 2026-12-22 sobre
+> `fda54382`). Não é instrução vigente: comece por
+> [`AGENTS.md`](../AGENTS.md) e [`docs/INDEX.md`](../docs/INDEX.md).
+
 # ROSE 1.3.5 · controle corporal adaptativo
 
 Base publicada a106218. A validação da base ocorreu no Godot 4.7.2 em Linux.

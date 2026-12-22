@@ -1,3 +1,7 @@
+> Estado: histórico (era 1.3.x, etiquetado 2026-12-22 sobre
+> `fda54382`). Não é instrução vigente: comece por
+> [`AGENTS.md`](../AGENTS.md) e [`docs/INDEX.md`](../docs/INDEX.md).
+
 # ROSE 1.3.5.1.1 · Colisão corporal e recuperação do figurino
 
 Base 78216b8edb428088a15db468b9baa21a2bb59183. Escopo integral em ESCOPO_1_3_5_1_1.md.

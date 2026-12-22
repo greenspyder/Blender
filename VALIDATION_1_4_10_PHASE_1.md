@@ -1,3 +1,7 @@
+> Estado: histórico (era 1.4.10, etiquetado 2026-12-22 sobre
+> `fda54382`). Não é instrução vigente: comece por
+> [`AGENTS.md`](AGENTS.md) e [`docs/INDEX.md`](docs/INDEX.md).
+
 # ROSE 1.4.10 — Fase 1: referenciais anatômicos e âncoras
 
 Estado: **parcialmente concluída**. A referência espacial ficou definida e medida. Uma suíte que passava na Fase 0 passou a falhar, e uma asserção de encaixe oral que passava também falhou. As duas vêm de `observation.rest()` deixar de puxar o corpo para `sk`. Não foram “corrigidas” devolvendo o esqueleto numérico. A Fase 2 não começou.

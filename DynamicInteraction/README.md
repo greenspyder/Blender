@@ -1,3 +1,7 @@
+> Estado: histórico (era 1.3.x, etiquetado 2026-12-22 sobre
+> `fda54382`). Não é instrução vigente: comece por
+> [`AGENTS.md`](../AGENTS.md) e [`docs/INDEX.md`](../docs/INDEX.md).
+
 # ROSE 1.3.5.1 · Character, Physics & Stability Refinement
 
 Abra `project.godot` no Godot 4.7.2. A versão atualiza a recuperação após quedas, o figurino e a apresentação da BUBUROSTO.

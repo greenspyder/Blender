@@ -1,3 +1,7 @@
+> Estado: histórico (era 1.4.10, auditoria Phase 2.2, etiquetado 2026-12-22 sobre
+> `fda54382`). Não é instrução vigente: comece por
+> [`AGENTS.md`](../../AGENTS.md) e [`docs/INDEX.md`](../../docs/INDEX.md).
+
 # ROSE 1.4.10 — Auditoria de repositório (Phase 2.2, somente leitura)
 
 Status: **auditoria apenas — nada foi implementado, alterado, commitado,

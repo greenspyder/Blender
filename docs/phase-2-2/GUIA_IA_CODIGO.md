@@ -40,18 +40,8 @@ jogável. Foco vigente: terminar a `blow_grossa`; outras poses só regressão.
 
 ## Armadilhas provadas (não redescobrir)
 
-- Comentário inline no meio de linha de continuação GDScript/Python
-  anula fórmula/else em silêncio. Comentário em linha própria; conferir
-  render e diff.
-- Env do bake sem prefixo `HF_` não alcança a etapa final do fix.
-- Cache `.godot/imported` segura GLB velho: reimportar após trocar
-  `hibana.glb`.
-- Diâmetro usado como raio saturou a abertura da boca (0.0.5ie):
-  medir raio real no plano do lábio.
-- Raio-X ancorado nela, não na peça; peça visível dentro no raio-X.
-- "_l"/"_r" do jogo é espelhado vs esqueleto: "l" = mão anatômica direita.
-- Folha quase igual = sem ganho visual, mesmo com métrica melhor
-  (mas ganho pago integra mesmo assim, ver acima).
+Causa provada mora em [`../ARMADILHAS.md`](../ARMADILHAS.md) —
+sintoma → causa → sonda. Não duplique a lista aqui.
 
 ## Como verificar (toda rodada)
 

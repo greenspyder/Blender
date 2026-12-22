@@ -1,3 +1,7 @@
+> Estado: histórico (era 1.3.x, etiquetado 2026-12-22 sobre
+> `fda54382`). Não é instrução vigente: comece por
+> [`AGENTS.md`](../AGENTS.md) e [`docs/INDEX.md`](../docs/INDEX.md).
+
 # ROSE 1.3.5.1 · Auditoria e planejamento
 
 Base cee9b5214c9d557b0d18926fe98149b174e5744e. O escopo original está em ESCOPO_1_3_5_1.md.

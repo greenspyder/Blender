@@ -1,3 +1,7 @@
+> Estado: histórico (era 1.4.10 → transição, etiquetado 2026-12-22 sobre
+> `fda54382`). Não é instrução vigente: comece por
+> [`AGENTS.md`](AGENTS.md) e [`docs/INDEX.md`](docs/INDEX.md).
+
 # ROSE · NEXT_STEPS_3: Estratégia Mestre de Implementação
 
 **Repositório:** `greenspyder/Blender` · **Branch atual:** `rose/piece-initial-entry-1.4.10` (`d5adc7e`, pós-`29853c4`) · **Motor:** Godot 4.7.2 (`gl_compatibility`) · **Personagem prioritária:** BUBUROSTO (`rig/buburosto.tres`; Rosé `rig121.glb` legada) · **Referência alvo:** Samsung Galaxy S25.

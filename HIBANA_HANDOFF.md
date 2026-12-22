@@ -1,3 +1,7 @@
+> Estado: histórico (era 1.4.10, etiquetado 2026-12-22 sobre
+> `fda54382`). Não é instrução vigente: comece por
+> [`AGENTS.md`](AGENTS.md) e [`docs/INDEX.md`](docs/INDEX.md).
+
 # Hibana — Handoff (ROSE 1.4.10)
 
 **Date:** 2026-12-09. **Branch:** `rose/hibana-integration` (local only, not pushed). **Base:** `c04c981` on `rose/burnice-integration`. **Game revision packaged:** `e83d7fdd2a7ccd6867b3267460f538f86c2d2557`.

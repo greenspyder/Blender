@@ -1,3 +1,7 @@
+> Estado: histórico (era 1.2.x, etiquetado 2026-12-22 sobre
+> `fda54382`). Não é instrução vigente: comece por
+> [`AGENTS.md`](../../AGENTS.md) e [`docs/INDEX.md`](../../docs/INDEX.md).
+
 # Rosé 1.2.2 · Toque direto no Android
 
 Extraia o ZIP em uma pasta nova, importe project.godot e execute o projeto. A cena inicial é direct_touch.tscn. Para comparar com a versão anterior, abra mechanics_lab.tscn e execute apenas essa cena.

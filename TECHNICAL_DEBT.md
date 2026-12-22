@@ -1,3 +1,7 @@
+> Estado: histórico (era 1.4.10 → transição, etiquetado 2026-12-22 sobre
+> `fda54382`). Não é instrução vigente: comece por
+> [`AGENTS.md`](AGENTS.md) e [`docs/INDEX.md`](docs/INDEX.md).
+
 # ROSE · dívida técnica
 
 Problemas conhecidos na ponta `dc66ecb`. Hipótese não é causa comprovada. Número de Linux não é aprovação no Galaxy S25. Medições da 1.4.10 estão no [CHECKPOINT.md](CHECKPOINT.md). Método em [VALIDATION.md](VALIDATION.md).

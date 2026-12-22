@@ -1,3 +1,7 @@
+> Estado: histórico (era 1.4.10, etiquetado 2026-12-22 sobre
+> `fda54382`). Não é instrução vigente: comece por
+> [`AGENTS.md`](AGENTS.md) e [`docs/INDEX.md`](docs/INDEX.md).
+
 # Burnice — Handoff (ROSE 1.4.10)
 
 **Date:** 2026-12-08. **Branch:** `rose/burnice-integration` (on remote, GitHub `greenspyder/Blender`). **HEAD:** `883a1c2` (see git log; this doc was committed on top of it). **Last ZIP:** `ROSE_1_4_10_Phase_2_2_Candidate_6a23a24.zip` (95,862,246 bytes, 279 files, SHA-256 `510479e76124d124f5aabdffb5c428cf8fc70dea3ae48180d8a037f64fd82c04`).

@@ -1,3 +1,7 @@
+> Estado: histórico (era 1.4.10, etiquetado 2026-12-22 sobre
+> `fda54382`). Não é instrução vigente: comece por
+> [`AGENTS.md`](AGENTS.md) e [`docs/INDEX.md`](docs/INDEX.md).
+
 # ROSE 1.4.10 — Fase 2: estabilidade física e fidelidade postural
 
 Estado: **parcialmente concluída**. As seis apresentações entram apoiadas na visita direta, `rear` segura os dois pés sem Recovery, e o hotfix da BUBUROSTO continua em zero. A cadeira não chega à referência (pelve física ~0,71 m, referência 0,484 m). `postural_fidelity_test` ficou em 4 falhas, todas de repetir altura. Duas suítes que passavam na Fase 1 voltaram a falhar (`stability_observation_test`, `presentation_position_test`) e `piece_initial_entry_test` piorou de 18 para 24. Sem capturas novas. Sem Galaxy S25.

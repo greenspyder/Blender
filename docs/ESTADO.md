@@ -68,7 +68,7 @@ mede e relatório que provou o valor.
   escuro na retirada, `amazon` blob.
 - Causas já provadas moram nos relatórios
   `phase-2-2/fisica-0.0.5/RELATORIO_005*.md` (mais recente manda)
-  e nas armadilhas do guia; não reabra causa provada sem sonda nova.
+  e em [`ARMADILHAS.md`](ARMADILHAS.md); não reabra causa provada sem sonda nova.
 
 ## Como atualizar este documento
 

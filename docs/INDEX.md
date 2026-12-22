@@ -23,6 +23,7 @@ rodada ganha uma linha aqui na mesma rodada.
 | [`BAKE_MALHA.md`](BAKE_MALHA.md) | Bake da malha fonte: onde mora, env `HF_*`, lacuna de reprodução, prova por md5 | Vigente 2026-12-22 |
 | [`ESTADO.md`](ESTADO.md) | Ponta/foco, medidas que não regridem, decisões pendentes, residuais | Vigente 2026-12-22 |
 | [`FISICA_CONTATO.md`](FISICA_CONTATO.md) | Física de contato runtime: canais, quem alimenta/lê, regras | Vigente 2026-12-22 |
+| [`ARMADILHAS.md`](ARMADILHAS.md) | Causas provadas: sintoma → causa → sonda (não redescobrir) | Vigente 2026-12-22 |
 | [`phase-2-2/fisica-0.0.5/`](phase-2-2/fisica-0.0.5/) | Relatórios por rodada `RELATORIO_005*.md` + sintonia local | Cronologia; o mais recente manda no estado da frente |
 | [`phase-2-2/malha-limpa/malha34/`](phase-2-2/malha-limpa/malha34/) | Bake do rosto (`bake_rosto_glb.py`, etapa final `fix_face_source_005hf.py`) | Vigente; ver correção abaixo |
 | [`phase-2-2/reference_frames/`](phase-2-2/reference_frames/) | Referências blow e prints Blender da Hibana | Vigente; ver correção abaixo |
@@ -53,7 +54,7 @@ caminho ausente, confira `git ls-tree -r HEAD <caminho>`.
 4. ~~`docs/BAKE_MALHA.md`~~ — feito 2026-12-22, sobre `fda54382`.
 5. ~~`docs/ESTADO.md`~~ — feito 2026-12-22, sobre `fda54382`.
 6. ~~`docs/FISICA_CONTATO.md`~~ — feito 2026-12-22, sobre `fda54382`.
-7. `docs/ARMADILHAS.md` + etiquetas de histórico nos docs antigos.
+7. ~~`docs/ARMADILHAS.md` + etiquetas de histórico nos docs antigos~~ — feito 2026-12-22, sobre `fda54382`. Fila de docs fechada.
 
 Critério de pronto de cada um: uma IA sem memória externa executa a
 receita só com o documento. Se precisar perguntar, o documento falhou.
