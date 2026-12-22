@@ -186,7 +186,7 @@ const DEFAULT_DIST := 2.4
 const GROSSA_CAMERA_EYE := Vector3(-0.24, 0.99, -0.98) # loop9: peitos mais de frente/redondos
 const GROSSA_CAMERA_LOOK := Vector3(0.42, 0.81, -0.45)
 const GROSSA_CAMERA_LOOK_LAND := Vector3(0.46, 0.84, -0.45)
-const GROSSA_CAMERA_EYE_LAND := Vector3(0.00, 1.01, -0.86) # loop10 fecha paisagem, perna cortada
+const GROSSA_CAMERA_EYE_LAND := Vector3(0.04, 1.01, -0.86) # loop10 fecha paisagem, perna cortada
 
 ## N2 — olhar para trás (V15): o giro de ~180° é impossível por torção,
 ## então o botão "Olhar" muda a visão para um close frontal do rosto nas
