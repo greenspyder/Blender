@@ -1,0 +1,108 @@
+# Rodar e testar a ROSE
+
+Estado: vigente (2026-12-22, criado sobre a ponta `b15cc25c`).
+Dono da receita executável de testes. Estado/foco/medidas moram no
+[`phase-2-2/GUIA_IA_CODIGO.md`](phase-2-2/GUIA_IA_CODIGO.md); mapa de
+docs no [`INDEX.md`](INDEX.md); porta de entrada no
+[`../AGENTS.md`](../AGENTS.md).
+
+## Pré-requisitos
+
+- Branch `rose/menu-v2` do repo `greenspyder/Blender`; confira
+  `ls-remote` antes da rodada — worktree velha não é a ponta.
+- Godot **4.7.2**. Nesta máquina:
+  `~/workspace/rose-1.4.10/phase-2-1-2/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64`
+  (`--version` → `4.7.2.stable.official.ed1daf0bf`). Em outra máquina,
+  qualquer binário 4.7.2 serve; nos comandos abaixo, `$GODOT` é esse
+  caminho.
+- Projeto: `DynamicInteraction/game/` (`res://` = essa pasta).
+  Checkout sparse pode não materializar `assets/` nem `docs/` — antes
+  de declarar caminho ausente, confira `git ls-tree -r HEAD <caminho>`.
+- Um Godot por vez no mesmo projeto; um dono por área.
+
+## Import (antes do primeiro teste e após trocar GLB)
+
+`--script` **não reimporta**: o cache `.godot/imported` pode servir
+malha velha byte-idêntica depois de trocar um GLB. Após trocar
+`assets/hibana.glb` (ou outro asset), reimporte antes de testar/renderizar:
+
+```bash
+HOME=/tmp/rose-home timeout 300 "$GODOT" --headless \
+  --path DynamicInteraction/game --import
+```
+
+Não versione `.godot/`, `__pycache__` nem `*.uid` solto gerados aí.
+
+## Um teste SceneTree
+
+Testes são SceneTree, não gdUnit4: 100 arquivos `tests/*_test.gd`,
+todos com `extends SceneTree`, `quit(1)` se houver falha. Comando
+(verificado nesta ponta com `contact_physics`: exit 0, `FAILURES 0`,
+0 `SCRIPT ERROR`):
+
+```bash
+cd DynamicInteraction/game
+HOME=/tmp/rose-home timeout 180 "$GODOT" --headless --path . \
+  --audio-driver Dummy --script res://tests/contact_physics_test.gd
+```
+
+- `timeout` é obrigatório: SceneTree que erra e não chama `quit()`
+  trava a lista sem prazo.
+- `HOME=/tmp/...` isola config/cache do Godot da máquina.
+- Leitura da saída: linhas `PASS <nome>` / `FAIL <nome>`, fecho
+  `FAILURES <n>` e exit code 0 só com `FAILURES 0`. Qualquer
+  `SCRIPT ERROR` na saída reprova a rodada, mesmo com `FAILURES 0`.
+
+## Testes mínimos da área (blow/contato)
+
+Rodar os seis, um comando por teste trocando o nome do arquivo:
+
+| Teste | Arquivo |
+|---|---|
+| `contact_physics` | `tests/contact_physics_test.gd` |
+| `blow_grossa_xray` | `tests/blow_grossa_xray_test.gd` |
+| `internal_anatomy` | `tests/internal_anatomy_test.gd` |
+| `male_body_toggle` | `tests/male_body_toggle_test.gd` |
+| `pose_registry_contract` | `tests/pose_registry_contract_test.gd` |
+| `blow_opening_contact` | `tests/blow_opening_contact_test.gd` |
+
+Critério: todos PASS, `FAILURES 0`, 0 `SCRIPT ERROR`. Mexeu em outra
+área, rode também os `*_test.gd` dessa área — não há mapa completo
+área→testes além destes seis; na dúvida, o runner abaixo cobre os
+sem-palco.
+
+## Runner sem palco
+
+`tests/run_scenetree_no_stage.sh` roda os SceneTree que **não**
+instanciam o palco (primeira declaração `extends SceneTree` e fonte
+sem mencionar `pose_stage`): 89 testes nesta ponta. Atenção: dos seis
+mínimos, só `contact_physics` e `pose_registry_contract` entram nele;
+os outros quatro mencionam `pose_stage` e são pulados (`SKIP`) — o
+runner **não** substitui os seis.
+
+```bash
+cd DynamicInteraction/game
+GODOT="$GODOT" tests/run_scenetree_no_stage.sh --list   # só lista
+GODOT="$GODOT" tests/run_scenetree_no_stage.sh          # roda todos
+TIMEOUT_SECS=180 GODOT="$GODOT" tests/run_scenetree_no_stage.sh \
+  contact_physics_test.gd                               # subconjunto
+```
+
+Saída por teste `RUN`/`PASS`/`FAIL`/`TIMEOUT`/`SKIP` e fecho
+`RUNNER ran <n> failed <m>`; exit code = número de falhas (2 se nada
+rodou ou falta Godot/`timeout`).
+
+## Falhas conhecidas
+
+Nenhuma falha aceita registrada nesta ponta: se um dos seis ou do
+runner falhar, trate como regressão da rodada (ou prove, rodando na
+ponta anterior sem a sua mudança, que já falhava — e registre aqui
+com data e ponta). Teste verde ≠ aprovado: sem prova no Galaxy S25,
+0.1/0.0.5 seguem abertos, e métrica sem ganho visual na folha não
+conta como progresso.
+
+## Pacote
+
+Só via `DynamicInteraction/package_integration.py`, a partir de um
+commit limpo, nunca da árvore suja. Não declare validação no Android
+sem o aparelho.
