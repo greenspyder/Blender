@@ -394,11 +394,50 @@ func _blow_shaft_bins(piece: PackedVector3Array, fr: Dictionary, along_c := 0.0)
 ## haste + folga fina que cresce ao aprofundar (alarga), afinando
 ## depois da ponta. A peca curva junto so inserida (ver
 ## _apply_inserted_bend); fora/saindo volta reta e dura.
+## Curva da garganta dela (2026-12-22, sonda peca x tubo): a dobra
+## por osso de 25 graus deixava a ponta a along 150/drop 25 mm dos
+## labios, horizontal pela bochecha rumo a nuca, enquanto o tubo
+## caia 87-117 mm onde a peca caia 13-15 mm. A garganta de verdade
+## entra pela boca, curva na faringe e desce pelo pescoco (osso do
+## pescoco a along 60/drop 94, peito a along 43/drop 150). A peca
+## gelatinosa segue essa curva por contato em runtime (vertices,
+## secao preservada); fora/saindo volta reta. Dobra por osso com
+## escala nao-uniforme do pai gerava shear (ponta +33 mm lateral e
+## segmento 67->83 mm a 80 graus medidos), por isso a curva e por
+## vertice, nao por osso. Angulo total cresce com a profundidade.
+func _curve_deg(depth_m: float) -> float:
+	var env := OS.get_environment("CURVE_DEG")
+	var total := float(env) if env != "" else 90.0
+	return total * smoothstep(0.035, 0.145, depth_m)
+
+
+## Centro da curva da garganta no comprimento de arco s (m a partir
+## do plano dos labios): retorna [along, drop, phi] no referencial
+## eixo/up dos labios. Curvatura constante entre s0 e s0+L (raio
+## L/theta ~45 mm, maior que o raio da haste: sem dobra da secao).
+func _garganta_curve(s_m: float, depth_m: float) -> Array:
+	var theta := deg_to_rad(_curve_deg(depth_m))
+	var s0 := 0.020
+	var arc := 0.070
+	var env_l := OS.get_environment("CURVE_L")
+	if env_l != "":
+		arc = float(env_l)
+	if s_m <= s0 or theta < 0.001:
+		return [s_m, 0.0, 0.0]
+	var u := clampf((s_m - s0) / arc, 0.0, 1.0)
+	var phi := theta * u
+	var radius := arc / theta
+	var along := s0 + radius * sin(phi)
+	var drop := radius * (1.0 - cos(phi))
+	if s_m > s0 + arc:
+		var rest := s_m - s0 - arc
+		along += rest * cos(theta)
+		drop += rest * sin(theta)
+	return [along, drop, phi]
+
+
 func _garganta_drop(s_m: float) -> float:
-	if s_m <= 0.060:
-		var ang := deg_to_rad(16.0) * smoothstep(0.015, 0.045, s_m) # 0.0.5ch garganta entorta peca baixo
-		return 0.075 * sin(ang)
-	return 0.0207 + 0.060 * smoothstep(0.060, 0.180, s_m) # continuo c/ sin(16deg)*0,075
+	return float(_garganta_curve(s_m, s_m)[1])
 
 
 # Dobra 6deg (loop7 d887d09): 12deg jogava a ponta sob a mandibula
@@ -406,8 +445,106 @@ func _garganta_drop(s_m: float) -> float:
 # da garganta e a haste some dentro da boca. 3/0deg expunham a
 # lingua da malha como lamina rosa (pinagem removida abaixo).
 func _garganta_bend_deg(depth_m: float) -> float:
-	var _bf := 38.4 if _pose_id == "blow_grossa" else 16.0 # 0.0.5ii garganta entorta gelatinosa, nao sai nuca
-	return _bf * maxf(_phys_value("throat_bend", 0.0), smoothstep(0.030, 0.110, depth_m) * 0.65) # 0.0.5ch fisica: garganta entorta inserida, fora reta # 0.0.5bd dobra 3/4.5/5.25 sondadas: massa menor mas shard rosto e medida regride
+	if _pose_id == "blow_grossa":
+		# Angulo total da curva gelatinosa por contato (telemetria);
+		# a aplicacao e por vertice em _blow_curve_piece, nao por osso.
+		return _curve_deg(depth_m)
+	return 16.0 * maxf(_phys_value("throat_bend", 0.0), smoothstep(0.030, 0.110, depth_m) * 0.65)
+
+
+## Peca gelatinosa na garganta (Lucas 2026-12-22): curva descendo
+## pelo pescoco seguindo a curva dela, secao preservada e volume
+## conservado. A compressao antiga afinava o trecho inserido ate
+## 50-76% do raio (secao de ~61 mm na boca para ~17-21 mm dentro,
+## massa sumindo sem bojo). Agora a pressao do selo afina leve no
+## plano dos labios e a massa aparece no bojo logo fora da boca e
+## no bojo antes da glande; o trecho inserido mantem o diametro.
+## Fisica de contato runtime: profundidade manda na curva e nos
+## bojos; fora/saindo a peca volta reta e dura. O overlay do
+## raio-X recebe a mesma malha deformada (sem copia congelada).
+func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
+	var axis: Vector3 = fr["axis"]
+	var origin: Vector3 = fr["origin"]
+	var upv: Vector3 = fr["up"]
+	var side: Vector3 = fr["side"]
+	var contact := smoothstep(0.0, 0.040, canal_depth)
+	var deep := smoothstep(0.030, 0.140, canal_depth)
+	var max_mm := 0.0
+	for node in _penis.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if String(mi.name) == "XrayPieceGhost":
+			continue
+		if mi.mesh == null or mi.skin == null or not (mi.mesh is ArrayMesh):
+			continue
+		var id := mi.get_instance_id()
+		var mesh := mi.mesh as ArrayMesh
+		if not _piece_snap.has(id):
+			var pack := {}
+			for si in mesh.get_surface_count():
+				var arr0: Array = mesh.surface_get_arrays(si)
+				pack[si] = (arr0[Mesh.ARRAY_VERTEX] as PackedVector3Array).duplicate()
+			_piece_snap[id] = pack
+		var xf := _bind_xf(mi, _penis_skeleton)
+		var rebuilt := ArrayMesh.new()
+		for si in mesh.get_surface_count():
+			var arr: Array = mesh.surface_get_arrays(si)
+			var src: PackedVector3Array = _piece_snap[id][si]
+			var bones: PackedInt32Array = arr[Mesh.ARRAY_BONES]
+			var weights: PackedFloat32Array = arr[Mesh.ARRAY_WEIGHTS]
+			if src.is_empty() or bones.is_empty():
+				rebuilt.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+				rebuilt.surface_set_material(rebuilt.get_surface_count() - 1, mesh.surface_get_material(si))
+				continue
+			var per := bones.size() / src.size()
+			var outv := src.duplicate()
+			var outn: PackedVector3Array = (arr[Mesh.ARRAY_NORMAL] as PackedVector3Array).duplicate()
+			for vi in src.size():
+				var world := _blow_skin_one(src[vi], bones, weights, per, vi, xf)
+				var rel: Vector3 = world - origin
+				var along := rel.dot(axis)
+				if along < -0.11 or along > 0.19:
+					continue
+				var radial := rel - axis * along
+				var r_side := radial.dot(side)
+				var r_up := radial.dot(upv)
+				# Perfil de diametro com volume conservado: selo afina
+				# leve, bojo fora da boca e antes da glande compensam.
+				var f := 1.0
+				f -= 0.070 * contact * exp(-pow((along - 0.010) / 0.018, 2.0))
+				f += 0.070 * contact * exp(-pow((along + 0.035) / 0.022, 2.0))
+				f -= 0.020 * deep * smoothstep(0.030, 0.060, along) * (1.0 - smoothstep(0.100, 0.130, along))
+				f += 0.050 * deep * exp(-pow((along - 0.125) / 0.020, 2.0))
+				var curve := _garganta_curve(along, canal_depth)
+				var phi := float(curve[2])
+				var tangent := axis * cos(phi) - upv * sin(phi)
+				var normal := upv * cos(phi) + axis * sin(phi)
+				var center := origin + axis * float(curve[0]) - upv * float(curve[1])
+				var goal := center + side * r_side * f + normal * r_up * f
+				max_mm = maxf(max_mm, goal.distance_to(world) * 1000.0)
+				var dom := 0
+				var best := -1.0
+				for k in per:
+					if weights[vi * per + k] > best:
+						best = weights[vi * per + k]
+						dom = bones[vi * per + k]
+				var inv_basis := (xf[dom] as Transform3D).basis.inverse()
+				outv[vi] = src[vi] + inv_basis * (goal - world)
+				if vi < outn.size():
+					var nw := _blow_skin_one(src[vi] + outn[vi], bones, weights, per, vi, xf) - world
+					var nr := side * nw.dot(side) + normal * nw.dot(upv) + tangent * nw.dot(axis)
+					outn[vi] = (inv_basis * nr).normalized()
+			arr[Mesh.ARRAY_VERTEX] = outv
+			if not outn.is_empty():
+				arr[Mesh.ARRAY_NORMAL] = outn
+			rebuilt.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+			rebuilt.surface_set_material(rebuilt.get_surface_count() - 1, mesh.surface_get_material(si))
+		mi.mesh = rebuilt
+		for ghost in _xray_ghosts:
+			if is_instance_valid(ghost) and ghost.get_parent() == mi.get_parent():
+				(ghost as MeshInstance3D).mesh = rebuilt
+	_blow_compression_mm = max_mm
+	if has_meta("seal_log"):
+		print("[curva] desloc_mm ", snapped(max_mm, 0.1), " dobra_deg ", snapped(_curve_deg(canal_depth), 0.1), " profundidade_mm ", snapped(canal_depth * 1000.0, 0.1))
 
 
 ## Contato real do selo (Lucas 2026-12-17): labios/garganta comprimem
@@ -418,6 +555,9 @@ func _garganta_bend_deg(depth_m: float) -> float:
 ## osso dominante; snapshot original evita acumular entre frames.
 func _blow_compress_piece(fr: Dictionary, canal_depth: float) -> void:
 	if _penis == null or _penis_skeleton == null:
+		return
+	if _pose_id == "blow_grossa":
+		_blow_curve_piece(fr, canal_depth)
 		return
 	var axis: Vector3 = fr["axis"]
 	var origin: Vector3 = fr["origin"]
@@ -621,26 +761,25 @@ func _blow_pin_ring() -> void:
 						var u := s_rest / 0.240
 						if u >= float(p0[0]) and u <= float(p1[0]):
 							prof_r = lerpf(float(p0[1]), float(p1[1]), (u - float(p0[0])) / maxf(float(p1[0]) - float(p0[0]), 0.001))
+					# Centro ancorado nela (2026-12-22): curva da garganta
+					# a partir dos labios (boca -> faringe -> pescoco), a
+					# mesma anatomia que a peca gelatinosa segue por
+					# contato. Antes o centro ia reto ate along 135 mm
+					# caindo 110 mm em diagonal pelo peito, longe da peca
+					# e da garganta. Raio estica por contato onde a peca
+					# esta inserida; depois da ponta afina descendo.
+					var tcurve := _garganta_curve(s_rest, 0.151)
+					var tube_phi := float(tcurve[2])
+					center = lip_c + axis * (float(tcurve[0]) - 0.002) - upv * (float(tcurve[1]) + 0.009) - side * 0.006
 					if s_rest <= 0.140:
-						var cl := _blow_cl_at(canal_cl, s_rest * 0.98 - 0.002)
-						var _td_env := OS.get_environment("TUBE_DROP")
-						var _td := float(_td_env) if _td_env != "" else 0.110 # 0.0.5ii tubo desce pescoco
-						center = lip_c + axis * (s_rest * 0.98 - 0.002) - upv * (_td * smoothstep(0.035, 0.110, s_rest))
 						var contact_frac := smoothstep(0.010, -0.010, s_rest - canal_depth)
-						var stretch := maxf(clampf(float(cl["radius"]), 0.020, 0.062) - prof_r, 0.0) * contact_frac
-						var _tr_env := OS.get_environment("TUBE_R")
-						tube_r = prof_r * (float(_tr_env) if _tr_env != "" else 0.60) + stretch + widen * contact_frac
-						# Boca do tubo nasce selando atras do labio, nao
-						# circulo cheio na frente do rosto.
+						var shaft_r := _mouth_shaft_r_m if _mouth_shaft_r_m > 0.005 else 0.028
+						var stretch := maxf(shaft_r + 0.004 - prof_r * 0.60, 0.0) * contact_frac
+						tube_r = prof_r * 0.60 + stretch + widen * contact_frac
 						tube_r *= 0.55 + 0.45 * smoothstep(0.0, 0.050, s_rest)
 					else:
 						var d := s_rest - 0.140
-						# 0.0.5by cauda curva p/ baixo pelo pescoco: eixo 0,35
-						# jogava a ponta do tubo alem da nuca no raio-X funda.
-						center = lip_c + axis * 0.135 - upv * (float(OS.get_environment("TUBE_DROP")) if OS.get_environment("TUBE_DROP") != "" else 0.110) \
-							- upv * ((_garganta_drop(s_rest) - _garganta_drop(0.140)) * 3.20)
-						tube_r = lerpf(prof_r,
-							0.006, clampf(d / 0.100, 0.0, 1.0))
+						tube_r = lerpf(0.034, 0.006, clampf(d / 0.100, 0.0, 1.0))
 					# Angulo do anel preservado do tubo original: radial
 					# em relacao ao centro autorado na mesma profundidade.
 					# Angulo do anel no repouso do tubo (topologia
@@ -663,8 +802,9 @@ func _blow_pin_ring() -> void:
 					# central contra haste r~50 mm, dentro da peca).
 					# Topo segue mais achatado p/ nao subir ao olho.
 					var _try_env := OS.get_environment("TUBE_RY")
-					var ry := tube_r * ((float(_try_env) if _try_env != "" else 0.50) if dy > 0.0 else 0.80)
-					var goal_c := center + side * dx * tube_r * 0.92 + upv * dy * ry
+					var ry := tube_r * ((float(_try_env) if _try_env != "" else 0.98) if dy > 0.0 else 1.05)
+					var ring_up := upv * cos(tube_phi) + axis * sin(tube_phi)
+					var goal_c := center + side * dx * tube_r * 1.0 + ring_up * dy * ry
 					outv[vi] = head_xf.affine_inverse() * goal_c
 					var kc: int = 0
 					while kc < per:
@@ -1680,6 +1820,8 @@ func _blow_piece_verts() -> PackedVector3Array:
 		return out
 	for node in _penis.find_children("*", "MeshInstance3D", true, false):
 		var mi := node as MeshInstance3D
+		if String(mi.name) == "XrayPieceGhost":
+			continue
 		if mi.mesh == null or mi.skin == null or not (mi.mesh is ArrayMesh):
 			continue
 		var xf := _bind_xf(mi, _penis_skeleton)

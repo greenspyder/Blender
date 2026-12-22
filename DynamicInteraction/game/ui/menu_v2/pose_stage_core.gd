@@ -4354,6 +4354,11 @@ func _apply_inserted_bend() -> void:
 		base_rot = _piece_bend_base_rot.slerp(_piece_bend_hard_rot,
 			float(g["ease"]))
 	_penis_skeleton.set_bone_pose_rotation(_piece_bend_idx, base_rot)
+	if canal == "garganta" and _pose_id == "blow_grossa":
+		# Curva gelatinosa da grossa e por vertice (_blow_curve_piece):
+		# dobrar osso com escala nao-uniforme do pai gerava shear
+		# (ponta +33 mm lateral a 80 graus, medido 2026-12-22).
+		return
 	if canal == "garganta":
 		# Curva so inserida, junto da garganta: rasa/saindo (<=25 mm
 		# da entrada interna) reta e dura; aprofundando ate o teto
@@ -5282,7 +5287,7 @@ func _apply_xray_piece() -> void:
 				+ "uniform vec3 axis = vec3(0.0, 0.0, 1.0);\n" \
 				+ "uniform vec3 tint = vec3(0.05, 0.75, 0.72);\n" \
 				+ "varying vec3 wp;\n" \
-				+ "void vertex() { VERTEX += NORMAL * 0.005; wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }\n" \
+				+ "void vertex() { VERTEX += NORMAL * 0.002; wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }\n" \
 				+ "void fragment() { if (dot(wp - entry, axis) < -0.004) discard; ALBEDO = tint; }\n"
 			var gmat := ShaderMaterial.new()
 			gmat.shader = shader
