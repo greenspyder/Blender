@@ -807,6 +807,93 @@ if _p2:
     pos_arr = _pp.astype(np.float32)
     print("PROP2", _p2, "lift_max_mm", float(_lift.max() * 1000))
 
+# Material/coluna/underside (2026-12-22 material-coluna): sonda na
+# fonte (2cc67d53) -- parede rosada = coluna x40-50 z121-134mm em
+# y1,60-1,61 com COLOR_0 estourado 1,05/1,05 (acima de 1: placa
+# rosa sem modelagem) e normal proxy uniforme ny=-0,33/nz=0,69-0,74;
+# underside do queixo cortado reto: ymin frontal 1,5642 plano em
+# z95-120mm e penhasco z116,6 (y1,564) -> z70,5 (y1,562), triangulos
+# longos p/ a camada underside y~1,568 z60-67 = linha reta no perfil.
+# Bloco pos-PROP2: massa da coluna redistribui (coluna recua, vale
+# nasolabial preenche, maca sobe, oco sob a maca; volume conservado),
+# coluna frontal afunila em x, fundo do queixo curva (frente desce
+# mais no centro, underside desce em arco ate o pescoco), cor quente
+# rica comprimida (teto <1, sombra quente sob maca/mandibula/
+# underside, luz na maca alta), normal proxy diagonal da coluna +
+# underside p/ baixo. Boca/blush conformam depois via skin_z_at.
+# HF_MAT_COL=0 identico ao anterior.
+_mc = E("MAT_COL", 1.0) # material-coluna default; 0 = anterior
+if _mc:
+    _pp = pos_arr.astype(np.float64)
+    _ax = np.abs(_pp[:, 0])
+    def _kg(cx, sx, cy, sy):
+        return np.exp(-0.5 * ((_ax - cx) / sx) ** 2) * np.exp(-0.5 * ((_pp[:, 1] - cy) / sy) ** 2)
+    def _kcen(sx, cy, sy):
+        return np.exp(-0.5 * (_pp[:, 0] / sx) ** 2) * np.exp(-0.5 * ((_pp[:, 1] - cy) / sy) ** 2)
+    _kfr = ss(0.040, 0.090, _pp[:, 2]) * np.clip((1.650 - _pp[:, 1]) / 0.025, 0.0, 1.0) \
+        * np.clip((_pp[:, 1] - 1.535) / 0.015, 0.0, 1.0)
+    _pp[:, 2] += _mc * _kfr * (
+        -0.0060 * _kg(0.046, 0.015, 1.606, 0.014)
+        - 0.0048 * _kg(0.052, 0.016, 1.590, 0.013)
+        + 0.0035 * _kg(0.029, 0.009, 1.600, 0.016)
+        + 0.0025 * _kg(0.030, 0.010, 1.588, 0.012)
+        + 0.0020 * _kg(0.044, 0.017, 1.624, 0.011)
+        - 0.0030 * _kg(0.050, 0.017, 1.578, 0.011)
+        - 0.0015 * _kcen(0.020, 1.572, 0.006))
+    _nar3 = 0.055 * _mc * ss(0.038, 0.055, _ax) * (1.0 - ss(0.065, 0.082, _ax)) \
+        * ss(1.578, 1.592, _pp[:, 1]) * (1.0 - ss(1.614, 1.630, _pp[:, 1])) \
+        * ss(0.085, 0.110, _pp[:, 2])
+    _pp[:, 0] *= (1.0 - _nar3)
+    _ax = np.abs(_pp[:, 0])
+    # underside curvo: frente do queixo desce (centro > lados) e
+    # recua leve; camada underside (normal p/ baixo) desce em arco
+    # com pico em z~78mm, sumindo no pescoco e na frente.
+    _nn0 = np.asarray(new_nrm, dtype=np.float64)
+    _chin_front = ss(0.092, 0.110, _pp[:, 2]) * np.clip((1.580 - _pp[:, 1]) / 0.016, 0.0, 1.0) \
+        * np.clip((_pp[:, 1] - 1.552) / 0.010, 0.0, 1.0)
+    _pp[:, 1] -= _mc * 0.0032 * _chin_front * (1.0 - 0.25 * ss(0.014, 0.038, _ax))
+    _pp[:, 2] -= _mc * 0.0020 * _chin_front
+    _arc = np.sin(np.pi * np.clip((_pp[:, 2] - 0.038) / 0.062, 0.0, 1.0))
+    _under_w = _arc * ss(0.25, 0.55, -_nn0[:, 1]) \
+        * np.clip((1.582 - _pp[:, 1]) / 0.018, 0.0, 1.0) \
+        * np.clip((_pp[:, 1] - 1.540) / 0.012, 0.0, 1.0) \
+        * (1.0 - 0.45 * ss(0.030, 0.055, _ax))
+    _pp[:, 1] -= _mc * 0.0045 * _under_w
+    pos_arr = _pp.astype(np.float32)
+    # cor quente rica: comprime o estouro (>1) e poe sombra quente
+    # onde a forma nova escava; luz contida na maca alta/queixo.
+    _sh = (0.10 * _kg(0.046, 0.020, 1.604, 0.016)
+           + 0.085 * _kg(0.050, 0.020, 1.582, 0.014)
+           + 0.05 * _kg(0.040, 0.018, 1.568, 0.011)
+           + 0.05 * _kcen(0.020, 1.572, 0.007)
+           - 0.05 * _kg(0.044, 0.019, 1.624, 0.012)
+           - 0.03 * _kg(0.029, 0.010, 1.600, 0.015))
+    _sh = np.clip(_sh, -0.08, 0.24) * _mc
+    _col_arr = np.asarray(new_col, dtype=np.float64)
+    _tgt = np.clip(_col_arr * (1.0 - _sh[:, None] * np.array([0.80, 1.12, 1.20])[None, :]), 0.0, 1.05)
+    _cap = np.minimum(_tgt, np.array([0.985, 0.955, 0.945])[None, :])
+    _tgt = _tgt * 0.35 + _cap * 0.65
+    _m = (_kfr * np.where(_col_arr.mean(axis=1) < 0.35, 0.0, 1.0))[:, None]
+    _col2 = _col_arr * (1.0 - _m) + _tgt * _m
+    # underside em sombra quente (a curva le pela sombra, nao linha)
+    _uw = (_under_w * _mc)[:, None]
+    _col2 = _col2 * (1.0 - 0.22 * _uw * np.array([0.75, 1.05, 1.12])[None, :])
+    new_col = list(np.clip(_col2, 0.0, 1.05))
+    # normal proxy: coluna diagonal (fora/baixo/frente) + underside
+    _nn = _nn0.copy()
+    _g = _kg(0.044, 0.024, 1.600, 0.026) * _kfr
+    _dn = np.stack([np.sign(_pp[:, 0]) * 0.42, np.full(len(_pp), -0.38),
+                    np.full(len(_pp), 0.82)], axis=1)
+    _dn = _dn / np.maximum(np.linalg.norm(_dn, axis=1, keepdims=True), 1e-9)
+    _nn = _nn * (1.0 - (0.38 * _mc * _g)[:, None]) + _dn * (0.38 * _mc * _g)[:, None]
+    _un = np.stack([np.sign(_pp[:, 0]) * 0.22, np.full(len(_pp), -0.88),
+                    np.full(len(_pp), 0.42)], axis=1)
+    _un = _un / np.maximum(np.linalg.norm(_un, axis=1, keepdims=True), 1e-9)
+    _nn = _nn * (1.0 - (0.45 * _under_w * _mc)[:, None]) + _un * (0.45 * _under_w * _mc)[:, None]
+    _nn = _nn / np.maximum(np.linalg.norm(_nn, axis=1, keepdims=True), 1e-9)
+    new_nrm = list(_nn)
+    print("MAT_COL", _mc, "under_max_mm", float((0.0045 * _under_w).max() * 1000))
+
 assert len(pos_arr) < 65535, len(pos_arr)
 p0["attributes"]["POSITION"] = add_acc(pos_arr, "VEC3", 5126)
 p0["attributes"]["NORMAL"] = add_acc(np.asarray(new_nrm, dtype=np.float32), "VEC3", 5126)

@@ -69,10 +69,12 @@ Três regras que mordem:
 
 ## Prova de rebake
 
-Md5 vigente do GLB da árvore (2026-12-22 prop2-terco, seção
+Md5 vigente do GLB da árvore (2026-12-22 material-coluna, seção
 abaixo):
-`2cc67d530fe782772ba6570058873994`, 23.127.580 bytes.
-Anterior: `88967bd7550bb01bf1f188c583652ed5`, 23.127.580 bytes
+`8edfb55b9e5f90f620ca87908738e86a`, 23.127.580 bytes.
+Anterior: `2cc67d530fe782772ba6570058873994`, 23.127.580 bytes
+(prop2-terco); antes dele:
+`88967bd7550bb01bf1f188c583652ed5`, 23.127.580 bytes
 (coluna-queixo); antes dele:
 `247446f944ab0ca471763a800cf4a97d`, 23.127.584 bytes
 (parede-selo); antes dele:
@@ -484,6 +486,35 @@ dose 0,7/1,0 (ganho menor, retângulo ainda lê). Residual
 honesto: parede frontal rosada e bojo do perfil ainda
 presentes, placa rosa menor no repouso, underside do queixo
 ainda lê linha reta no perfil — melhorou, não fechou.
+
+**Material/coluna/underside (2026-12-22, folha
+material-coluna):** sonda na fonte (`2cc67d53`): parede rosada =
+coluna x40–50 z121–134 mm em y1,60–1,61 com `COLOR_0` estourado
+1,05/1,05 (acima de 1 = placa rosa sem modelagem) e normal proxy
+uniforme ny=-0,33/nz=0,69–0,74; underside do queixo cortado reto
+(ymin frontal 1,5642 plano em z95–120 mm, penhasco z116,6 em
+y1,564 → z70,5 em y1,562, triângulos longos p/ a camada underside
+y~1,568 z60–67 = linha reta no perfil). Vigente na fonte: bloco
+pós-PROP2 `HF_MAT_COL=1,0` (massa da coluna redistribui — coluna
+recua 6,0/4,8 mm, vale nasolabial preenche, maçã sobe, oco sob a
+maçã, volume conservado —, coluna frontal afunila 5,5% em x,
+fundo do queixo curva: frente desce 3,2 mm uniforme e underside
+desce em arco até 4,5 mm com pico em z~78 mm; cor quente rica
+comprimida com teto <1 e sombra quente sob maçã/mandíbula/
+underside; normal proxy diagonal da coluna + underside p/ baixo;
+boca/blush conformam depois). Gate A=0,22: rebake default ==
+variante aprovada (`8edfb55b…`) e `HF_MAT_COL=0` reproduz
+`2cc67d53…` byte-idêntico (`cmp` limpo). Folha: parede frontal
+modela (maçã/oco diagonal, sem placa rosa estourada), queixo
+redondo com underside curvo no perfil, sorriso/fala/olho
+semicerrado/blush/nariz sem regressão; blow funda 150,9 mm
+`no_limite`/retirada 45,9 mm, lateral 0,0, dobra 90/2,5°,
+testes mínimos + mixer FAILURES 0/PASS, 0 SCRIPT ERROR.
+Rejeitadas: dose 1,3/1,4 (queixo aponta em triângulo, sombra
+suja), 0,7 (ganho menor). Residual honesto: bojo do perfil e
+parede rosada ainda presentes (menos), placa rosa menor no
+repouso, fenda fina sob o queixo na funda — melhorou, não
+fechou.
 
 **Resolvido e default (2026-12-22, folha cavidade-lobo):** o
 buraco preto era o elipsoide runtime `OralCavity` furando a
