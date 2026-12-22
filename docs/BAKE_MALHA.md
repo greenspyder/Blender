@@ -34,7 +34,8 @@ edição manual. Contato (selo, bochecha seguindo a boca, garganta/canal)
 
 ```bash
 python3 docs/phase-2-2/malha-limpa/malha34/bake_rosto_glb.py <A> <OUT.glb>
-# A = estreitamento da mandíbula (final da malha34: 0,13)
+# A = estreitamento da mandíbula. VIGENTE: 0,22 (gate 2026-12-22
+# abaixo). 0,13 era o final da malha34 e NÃO reproduz a árvore.
 ```
 
 **Lacuna honesta (2026-12-22):** o bake NÃO é reproduzível só do
@@ -72,17 +73,22 @@ Md5 vigente do GLB da árvore (2026-12-22, ponta `1451fd61`):
 `236933674d7ca5a3c6724c37e8f934cf`, 21.859.648 bytes (última
 mudança do GLB no 0.0.5il, `5849c47b`).
 
-**Gate de reprodução REPROVADO (2026-12-22, frente D):** dois
-rebakes limpos por defaults (`A=0.13`, env vazia, `FACE_FIX etapa
-final aplicada` conferido) saíram idênticos entre si
-(md5 `4236c74ec1addf5dc82cd371146a45e2`, 21.859.688 bytes) mas
-divergem do GLB da árvore (+40 bytes, geometria diferente já no
-accessor 126). Ou o GLB da árvore nasceu com env de dose não
-registrada, ou a base do scratch mudou depois. **Frente de malha
-parada nesse gate**: não force dose pra igualar md5, não edite o
-GLB na mão. Próximo passo é achar a env/base que reproduz
-`23693367…` ou aceitar um rebake novo como base com folha
-completa comparando contra o vigente.
+**Gate de reprodução FECHADO (2026-12-22, frente A local):** a
+causa era o `A` da receita, não env nem base. Rebake limpo com
+`A=0.22`, env vazia (só `BAKE_SRC`/`BAKE_PATCH` do pacote
+verificado por md5), `FACE_FIX` ligado, sai **byte-idêntico** ao
+GLB da árvore (md5 `236933674d7ca5a3c6724c37e8f934cf`,
+21.859.648 bytes, `cmp` limpo). O `A=0.13` documentado (final da
+malha34) gera `4236c74e…`, 21.859.688 bytes: os +40 bytes são
+JSON +8 e BIN +32 (bufferView 495 +30 = +15 índices/+5 triângulos
+em `skin.face.003`, +2 de alinhamento); nós/malhas/materiais/
+skins/imagens idênticos, mas o rosto sai sistematicamente mais
+largo (razão X ≈1,13 em dentes/boca/língua/lábios, Δmáx 13,7 mm
+em `skin.face.003`) — folha A/B no Godot real confirmou
+bochecha/mandíbula largas e bico mais projetado: regressão, não
+ruído. A geração 0.0.5ik/il usou `A=0.22` sem registrar; a
+receita acima agora registra. Rebake de entrega: `A=0.22`,
+defaults, sem env de dose.
 
 **Sonda NORMAL (2026-12-22):** GLB-sonda com NORMAL das prims
 .0–.5 de `Plane.011` negado renderizou diff ≈ 0 contra a base
