@@ -1,6 +1,6 @@
 # Bake da malha fonte (Hibana)
 
-Estado: vigente (2026-12-22, rascunho sobre a ponta `fda54382`).
+Estado: vigente (2026-12-22, repouso graduado da boca como default sobre `f07f7252`).
 Dono de: como `DynamicInteraction/game/assets/hibana.glb`
 (`res://assets/hibana.glb`) é gerado, o que é durável e o que
 não é reproduzível só do repo. Decisão malha×remendo mora em
@@ -69,9 +69,25 @@ Três regras que mordem:
 
 ## Prova de rebake
 
-Md5 vigente do GLB da árvore (2026-12-22, ponta `1451fd61`):
-`236933674d7ca5a3c6724c37e8f934cf`, 21.859.648 bytes (última
-mudança do GLB no 0.0.5il, `5849c47b`).
+Md5 vigente do GLB da árvore (2026-12-22, repouso graduado):
+`eb7822074b6e881ce40cc8cbe37db4aa`, 21.865.512 bytes. Anterior:
+`236933674d7ca5a3c6724c37e8f934cf`, 21.859.648 bytes (0.0.5il).
+
+**Repouso graduado da boca (2026-12-22, default vigente):** a
+fenda achatada de repouso esticava p99 13,11x/57,37x no morph
+`boca_abre`; meia-altura de repouso por loop (rim entreaberto com
+massa labial, bolsa já tubo por dentro escondida atrás do rim)
+derruba para 4,67x/3,69x. Defaults do fix reproduzem a variante
+sem env — equivalente a `HF_MOUTH_REST_GRAD=1
+HF_MOUTH_REST_GRAD_V2=1 HF_MOUTH_OPEN_S=0.82
+HF_MOUTH_MORPH_NORMAL=1 HF_MOUTH_LIP_PALE=1` no bake `A=0.22`
+(provado: bake default == bake com env == rebake, byte-idêntico,
+md5 acima; base/patch do pacote verificado `hibana.base.glb`
+`9d53def9225b871bbbda538a928cc0a7`, `patch_posed.json`
+`9800e634cf5b7452b6141a060910be19`). Contenção runtime da
+`boca.fonte` na funda (>90 mm) CONTINUA: desocultar não ganhou
+na folha. Lábio pálido por `COLOR_0` nos loops 0–3; morph ganha
+target NORMAL.
 
 **Gate de reprodução FECHADO (2026-12-22, frente A local):** a
 causa era o `A` da receita, não env nem base. Rebake limpo com

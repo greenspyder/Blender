@@ -599,6 +599,20 @@ if E("REBUILD_BOCA", 1):
         _seg = 40
         _sx = E("MOUTH_SX_FIX", 0.78) # 0.0.5ib abertura largura
         _rest_sy = E("MOUTH_REST_SY_FIX", 0.07)
+        # Repouso graduado (2026-12-22, default vigente): fenda achatada
+        # esticava p99 13,1x/57,4x no morph; meia-altura de repouso por
+        # loop: rim entreaberto com massa labial, bolsa ja tubo por
+        # dentro (escondida atras do rim), morph abre o resto.
+        # Stretch p99 4,67x/3,69x. Receita completa em docs/BAKE_MALHA.md.
+        _grad = E("MOUTH_REST_GRAD", 1)
+        _rest_ry = ([0.0102, 0.0085, 0.0060, 0.0090, 0.0150,
+                     0.0165, 0.0155, 0.0135, 0.0115, 0.0085]
+                    if E("MOUTH_REST_GRAD_V2", 1) else
+                    [0.0102, 0.0072, 0.0042, 0.0060, 0.0140,
+                     0.0160, 0.0150, 0.0130, 0.0110, 0.0080])
+        _grad_s = E("MOUTH_REST_GRAD_S", 1.0)
+        def _rest_half(li, ry):
+            return _rest_ry[li] * _grad_s if _grad else ry * _rest_sy
         _loops = [
             (0.036, 0.145, 0.1455, (1.00, 1.00, 1.00)),
             (0.031, 0.055, 0.1505, (0.99, 0.96, 0.95)),
@@ -640,14 +654,16 @@ if E("REBUILD_BOCA", 1):
                 ca, sa = math.cos(a), math.sin(a)
                 _sp = E("MOUTH_SHAPE_P", 0.50) # 0.0.5ib boca superelipse cantos/abertura
                 x = math.copysign(abs(ca) ** _sp, ca) * rx * _sx
-                y = _cy + math.copysign(abs(sa) ** _sp, sa) * ry * _rest_sy * (1.10 if sa > 0 else 0.95)
+                y = _cy + math.copysign(abs(sa) ** _sp, sa) * _rest_half(li, ry) * (1.10 if sa > 0 else 0.95)
                 if li <= 2:
                     sz = float(skin_z_at(np.array([[x, y]]))[0])
                     zz = sz + (0.0002 if li == 0 else (0.0004 if li == 1 else -0.0002))
                 else:
                     zz = z0 - 0.008 * (x / max(rx * _sx, 1e-6)) ** 2 - 0.028 * max(0.0, 0.145 - z0) / 0.065
                 out_v.append([x, y, zz])
-                out_c.append([col_l[0], col_l[1], col_l[2], 1.0])
+                _pale = [(1.00,1.00,1.00),(0.98,0.80,0.78),(0.95,0.62,0.60),(0.85,0.45,0.44)]
+                _cc = _pale[li] if (E("MOUTH_LIP_PALE", 1) and li < 4) else col_l
+                out_c.append([_cc[0], _cc[1], _cc[2], 1.0])
             return out_v, out_c
         def _b_delta(vs, loop0):
             vs_a = np.asarray(vs, dtype=np.float64)
@@ -658,16 +674,30 @@ if E("REBUILD_BOCA", 1):
                 ca, sa = math.cos(a), math.sin(a)
                 prof = 1.0 - 0.45 * abs(ca) ** 2
                 _dn = E("MOUTH_UP_OPEN", 0.92) if sa > 0 else E("MOUTH_DN_OPEN", 0.55) # 0.0.5ij rim abre no diametro haste
-                target_y = _open_ry[li] * E("MOUTH_OPEN_S", 0.90) * _dn # 0.0.5il fenda funda: +12,2% altura, rosto neutro intacto
-                rest_y = _loops[li][1] * _rest_sy * (1.10 if sa > 0 else 0.95)
+                target_y = _open_ry[li] * E("MOUTH_OPEN_S", 0.82) * _dn # 0.0.5il fenda funda: +12,2% altura, rosto neutro intacto
+                rest_y = _rest_half(li, _loops[li][1]) * (1.10 if sa > 0 else 0.95)
                 out_a[i, 1] = vs_a[i, 1] + sa * max(target_y - rest_y, 0.0) * prof
                 out_a[i, 0] = vs_a[i, 0] * (1.0 + E("MOUTH_OPEN_SX", 0.12) * prof)
                 if li <= 2:
-                    out_a[i, 2] = vs_a[i, 2] - 0.002 * prof
+                    out_a[i, 2] = vs_a[i, 2] + E("MOUTH_RIM_FWD", -0.002) * prof
                 else:
                     # 0.0.5ih bolsa recua atras do selo ao abrir (nao le solta no perfil)
                     out_a[i, 2] = vs_a[i, 2] - E("MOUTH_BAG_RETREAT", 0.018) * prof * min((li - 2) / 3.0, 1.0)
             return (out_a - vs_a).astype("f4")
+        def _b_targets(vs, ix, loop0):
+            d = _b_delta(vs, loop0)
+            t = dict(POSITION=add_acc(d, "VEC3", 5126))
+            if E("MOUTH_MORPH_NORMAL", 1):
+                def _nrms(P):
+                    P = np.asarray(P, dtype="f4"); tri = np.asarray(ix).reshape(-1, 3)
+                    n = np.zeros_like(P)
+                    fn = np.cross(P[tri[:, 1]] - P[tri[:, 0]], P[tri[:, 2]] - P[tri[:, 0]])
+                    for k in range(3): np.add.at(n, tri[:, k], fn)
+                    ln = np.linalg.norm(n, axis=1, keepdims=True)
+                    return np.where(ln > 1e-9, n / np.maximum(ln, 1e-9), np.array([0, 0, 1.0], "f4"))
+                dn = (_nrms(np.asarray(vs, dtype=float) + d) - _nrms(vs)).astype("f4")
+                t["NORMAL"] = add_acc(dn, "VEC3", 5126)
+            return [t]
         def _b_band(specs, mat_i, loop0):
             vs, cs, ix = [], [], []
             for li_o, spec in enumerate(specs):
@@ -679,7 +709,7 @@ if E("REBUILD_BOCA", 1):
                     ix += [a, b, a + _seg, b, b + _seg, a + _seg]
             oj, ow = _b_weights(vs, loop0)
             pr_b = make_prim(np.array(vs), np.array(ix), mat_i, colors=np.array(cs), flat_normal=False, jnt_arr=oj, wgt_arr=ow)
-            pr_b["targets"] = [dict(POSITION=add_acc(_b_delta(vs, loop0), "VEC3", 5126))]
+            pr_b["targets"] = _b_targets(vs, ix, loop0)
             return pr_b
         _rim_p = _b_band(_loops[:4], _lip_mat_i, 0)
         _bv, _bc, _bi = [], [], []
@@ -699,7 +729,7 @@ if E("REBUILD_BOCA", 1):
             _bi += [_last + k, _cap, _last + (k + 1) % _seg]
         _bj, _bw = _b_weights(_bv, 3)
         _bag_p = make_prim(np.array(_bv), np.array(_bi), _bag_mat_i, colors=np.array(_bc), flat_normal=False, jnt_arr=_bj, wgt_arr=_bw)
-        _bag_p["targets"] = [dict(POSITION=add_acc(_b_delta(_bv, 3), "VEC3", 5126))]
+        _bag_p["targets"] = _b_targets(_bv, _bi, 3)
         g["meshes"][_boca_mesh_i]["primitives"] = [_rim_p, _bag_p]
         g["meshes"][_boca_mesh_i]["extras"] = dict(targetNames=["boca_abre"])
         print("Rebuilt boca.fonte cleanly: neutral slit + open shaft bag")
