@@ -1056,7 +1056,7 @@ func _make_unit_torus() -> ArrayMesh:
 	var major := 64
 	var minor := 20
 	var bottom_env := OS.get_environment("RIM_BOTTOM")
-	var bottom_extra := float(bottom_env) if bottom_env != "" else 0.065
+	var bottom_extra := float(bottom_env) if bottom_env != "" else 0.0
 	var skin := Color(0.94, 0.72, 0.63) # malha88 boca aberta legivel no contato
 	var lip := Color(0.92, 0.62, 0.58) # 0.0.5b labio palido da ref # malha38: labio palido da ref # olhos30: arco labial rosa encostado na haste # olhos28: labio rosa-palido legivel no selo (ref) # olhos21: labio pele-rosa, sem fio rosa
 	var inner := Color(0.78, 0.42, 0.42) # malha88 borda interna escura: abertura le no 3D
