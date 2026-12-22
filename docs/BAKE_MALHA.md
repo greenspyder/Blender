@@ -69,7 +69,19 @@ Três regras que mordem:
 
 ## Prova de rebake
 
-Md5 vigente do GLB da árvore (2026-12-22 rosto-arco: franja em
+Md5 vigente do GLB da árvore (2026-12-22 rosto-prop3: proporção
+fonte `HF_PROP3=1,45` remap vertical ancorado no olho 1,645
+comprime terços médio/inferior — boca +11,1 mm, queixo +16,0 mm,
+nariz/blush/cavidade/dente/língua/canal sobem juntos, buraco da
+pele sobe com a pele, queixo avança 3,6 mm —, mechas laterais
+`HF_LOCKWAVE=1,8` onda/recuo, boca menor `MOUTH_SX_FIX=0,64`;
+gate A=0,22: default == v3 aprovada e `HF_PROP3=0 HF_LOCKWAVE=0
+HF_MOUTH_SX_FIX=0,72` reproduz `8d8a98b3…` byte-idêntico, `cmp`
+limpo; blow funda 150,9 mm `no_limite`/retirada 45,9 mm, lateral
+0,0, dobra 90,0/2,5°; rejeitadas: dose 0,75/1,0 ganho menor,
+parede olho-boca e focinho seguem residuais):
+`77aad15dabc3fd8494066409eec105b1`, 23.127.588 bytes.
+Anterior (rosto-arco: franja em
 arco/mechas na fonte `HF_FRINGE3=1` arco 20 mm/dente 4,5 mm +
 `MINT_FRINGE_SEP=0,25` ponta afunila (era placa -0,7), massa
 vertical olho-boca `HF_FACE3=1` maçã +5 mm/focinho lateral

@@ -22,6 +22,20 @@ import numpy as np
 
 E = lambda k, d: float(os.environ.get(k, d))
 
+# Proporcao 3 (2026-12-22 noite, residual pos-c1e160d: parede
+# olho-boca longa, boca-queixo longo, planura frontal). Remap
+# vertical da fonte ancorado na linha do olho (1,645): comprime
+# tercos medio/inferior subindo boca/nariz/blush/cavidade/dente/
+# lingua/canal juntos (centros abaixo somam _p3_dy; buraco da
+# pele ja cortado sobe com a pele). HF_PROP3=0 (+HF_LOCKWAVE=0)
+# reproduz c1e160d byte-identico.
+_p3 = E("PROP3", 1.45) # default rosto-prop3; 0 = anterior
+def _p3_dy(y):
+    if not _p3:
+        return 0.0
+    _d = np.clip((1.645 - np.asarray(y, dtype=np.float64)) / 0.008, -30.0, 30.0)
+    return _p3 * E("PROP3_K", 0.13) * 0.008 * np.log1p(np.exp(_d))
+
 IN_GLB = sys.argv[1]
 OUT_GLB = sys.argv[2]
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -1137,6 +1151,36 @@ if _f3:
         new_nrm = list(_nn)
     print("FACE3", _f3, "apple_max_mm", float(_apple.max() * 1000) / 1000)
 
+if _p3:
+    _pp = pos_arr.astype(np.float64)
+    _mask = ss(-0.010, 0.045, _pp[:, 2]) \
+        * (0.15 + 0.85 * ss(1.540, 1.570, _pp[:, 1]))
+    _dy = _p3_dy(_pp[:, 1]) * _mask
+    _pp[:, 1] += _dy
+    # queixo/mandibula avancam leve: perfil curto sem focinho novo
+    _chin = np.exp(-0.5 * (_pp[:, 0] / 0.030) ** 2) \
+        * np.exp(-0.5 * ((_pp[:, 1] - 1.575) / 0.018) ** 2) \
+        * ss(0.070, 0.110, _pp[:, 2])
+    _pp[:, 2] += _p3 * E("PROP3_CHIN_Z", 0.0025) * _chin
+    pos_arr = _pp.astype(np.float32)
+    if "_tri" in globals():
+        _gn = np.zeros_like(_pp)
+        _fn = np.cross(_pp[_tri[:, 1]] - _pp[_tri[:, 0]],
+                       _pp[_tri[:, 2]] - _pp[_tri[:, 0]])
+        for _k in range(3):
+            np.add.at(_gn, _tri[:, _k], _fn)
+        _gl = np.linalg.norm(_gn, axis=1, keepdims=True)
+        _nn0 = np.asarray(new_nrm, dtype=np.float64)
+        _gn = np.where(_gl > 1e-12, _gn / np.maximum(_gl, 1e-12), _nn0)
+        _flip = np.sum(_gn * _nn0, axis=1) < 0.0
+        _gn[_flip] *= -1.0
+        _nb = 0.5 * min(_p3, 1.0)
+        _nn = _nn0 * (1.0 - (_nb * _mask)[:, None]) + _gn * (_nb * _mask)[:, None]
+        _nn = _nn / np.maximum(np.linalg.norm(_nn, axis=1, keepdims=True), 1e-9)
+        new_nrm = list(_nn)
+    print("PROP3", _p3, "dy_boca_mm", float(_p3_dy(1.586) * 1000),
+          "dy_queixo_mm", float(_p3_dy(1.560) * 1000))
+
 assert len(pos_arr) < 65535, len(pos_arr)
 p0["attributes"]["POSITION"] = add_acc(pos_arr, "VEC3", 5126)
 p0["attributes"]["NORMAL"] = add_acc(np.asarray(new_nrm, dtype=np.float32), "VEC3", 5126)
@@ -1370,7 +1414,7 @@ if E("CHEEK_MORPH", 1):
     _ck_out = E("CHEEK_MORPH_OUT", 0.012)
     _ck_fwd = E("CHEEK_MORPH_FWD", 0.009)
     _ck_cx = E("CHEEK_MORPH_CX", 0.038)
-    _ck_cy = E("CHEEK_MORPH_CY", 1.615)
+    _ck_cy = E("CHEEK_MORPH_CY", 1.615) + _p3_dy(1.615)
     _ck_rx = E("CHEEK_MORPH_RX", 0.028)
     _ck_ry = E("CHEEK_MORPH_RY", 0.030)
     for p in g["meshes"][HEAD]["primitives"]:
@@ -1422,10 +1466,10 @@ for p in g["meshes"][HEAD]["primitives"]:
     nm = g["materials"][p["material"]].get("name")
     if nm in ("rosto.face_nose", "rosto.face_nose_tip"):
         vp = acc(p["attributes"]["POSITION"]).astype(np.float64)
-        vp[:, 1] += E("NOSE_DY", -0.005)
+        vp[:, 1] += E("NOSE_DY", -0.005) + _p3_dy(1.631)
         if E("NOSE3", 1.0):
             # ponte: linha do nariz estica p/ cima a partir da ponta
-            _ny = 1.631 + E("NOSE_DY", -0.005)
+            _ny = 1.631 + E("NOSE_DY", -0.005) + _p3_dy(1.631)
             vp[:, 1] = _ny + (vp[:, 1] - _ny) * E("NOSE3_SY", 1.35)
             vp[:, 0] *= E("NOSE3_SX", 1.2)
         nz = skin_z_at(vp[:, :2])
@@ -1445,7 +1489,7 @@ for p in g["meshes"][HEAD]["primitives"]:
             # falloff suave centro->borda, sem risco.
             _sd = 1.0 if vp[:, 0].mean() >= 0 else -1.0
             _cx = _sd * E("BLUSH_CX", 0.037)
-            _cy = E("BLUSH_CY", 1.618) # bochecha-massa: sobre a maca nova
+            _cy = E("BLUSH_CY", 1.618) + _p3_dy(1.618) # bochecha-massa: sobre a maca nova
             _rx = E("BLUSH_RX", 0.034)
             _ry = E("BLUSH_RY", 0.024)
             _u = (vp[:, 0] - vp[:, 0].min()) / max(vp[:, 0].max() - vp[:, 0].min(), 1e-9) * 2.0 - 1.0
@@ -1529,13 +1573,13 @@ if E("SMILE_MORPH", 1):
         delta = np.zeros_like(vp)
         if nm in ("skin.face.003", "rosto.blush", "rosto.blush.001"):
             _dx = (np.abs(vp[:, 0]) - 0.042) / 0.030
-            _dy = (vp[:, 1] - 1.608) / 0.028
+            _dy = (vp[:, 1] - (1.608 + _p3_dy(1.608))) / 0.028
             _w = np.clip(1.0 - (_dx * _dx + _dy * _dy), 0.0, 1.0)
             _w = _w * _w * (3.0 - 2.0 * _w)
             if nm == "skin.face.003":
                 _w = _w * ss(0.06, 0.11, vp[:, 2])
                 _cx2 = (np.abs(vp[:, 0]) - 0.030) / 0.012
-                _cy2 = (vp[:, 1] - 1.588) / 0.010
+                _cy2 = (vp[:, 1] - (1.588 + _p3_dy(1.588))) / 0.010
                 _wc = np.clip(1.0 - (_cx2 * _cx2 + _cy2 * _cy2), 0.0, 1.0)
                 _wc = _wc * _wc * (3.0 - 2.0 * _wc) * ss(0.10, 0.14, vp[:, 2])
                 delta[:, 1] += 0.005 * _wc
@@ -1559,7 +1603,7 @@ if E("SMILE_MORPH", 1):
 # meshes com boca_abre (boca.fonte + Plane.011; em contato a
 # dose da pele fica contida no mixer). Default vigente ligado.
 if E("SKIN_MOUTH_MORPH", 1):
-    _sm_cy = E("SKIN_MOUTH_CY", 1.5865)
+    _sm_cy = E("SKIN_MOUTH_CY", 1.5865) + _p3_dy(1.5865)
     _sm_up = E("SKIN_MOUTH_UP", 0.0) # cena neutra 4: buraco da pele nao sobe (arco/aba)
     _sm_dn = E("SKIN_MOUTH_DN", 0.011)
     for p in g["meshes"][HEAD]["primitives"]:
@@ -1594,9 +1638,9 @@ if E("REBUILD_BOCA", 1):
         g["materials"][_lip_mat_i]["pbrMetallicRoughness"]["baseColorFactor"] = [1.0, 1.0, 1.0, 1.0]
         _bm = E("MOUTH_BAG_MAT_LIGHT", 0.7)
         _bag_mat_i = add_mat("rosto.boca.bolsa", [0.16 + 0.55 * _bm, 0.04 + 0.30 * _bm, 0.045 + 0.30 * _bm, 1.0])
-        _cy = E("MOUTH_CY", 1.586)
+        _cy = E("MOUTH_CY", 1.586) + _p3_dy(1.586)
         _seg = 40
-        _sx = E("MOUTH_SX_FIX", 0.72) # rosto-arco: boca le boca, nao placa; 0.60 = anterior
+        _sx = E("MOUTH_SX_FIX", 0.64) # rosto-prop3: placa menor; 0.72 = rosto-arco
         _rest_sy = E("MOUTH_REST_SY_FIX", 0.07)
         # Repouso graduado (2026-12-22, default vigente): fenda achatada
         # esticava p99 13,1x/57,4x no morph; meia-altura de repouso por
@@ -1869,11 +1913,12 @@ if E("REBUILD_BOCA", 1):
         print("Rebuilt boca.fonte cleanly: neutral slit + open shaft bag")
 
     # Retract legacy head.002 mouth/tongue/teeth/skin.lips deep behind boca.fonte so nothing pokes at rest.
-    if _sc:
+    if _sc or _p3:
         for _pr in g["meshes"][HEAD]["primitives"]:
             if g["materials"][_pr["material"]].get("name") == "canal.garganta":
                 _vp = acc(_pr["attributes"]["POSITION"]).astype(np.float64)
                 _vp[:, 2] -= 0.006 * _sc * ss(0.055, 0.105, _vp[:, 2])
+                _vp[:, 1] += _p3_dy(_vp[:, 1]) * ss(-0.010, 0.050, _vp[:, 2])
                 write_acc(_pr["attributes"]["POSITION"], _vp.astype("f4"))
                 print("SEAL_COL canal recua", _sc)
     for _pr in g["meshes"][HEAD]["primitives"]:
@@ -1908,6 +1953,7 @@ if E("REBUILD_BOCA", 1):
                 _vp[:, 2] += E("TONGUE_DZ", 0.002) - 0.002 * _pq - 0.006 * _sc # lingua acompanha coluna
                 _tt = [float(v) for v in os.environ.get("TONGUE_TINT", "0.50,0.22,0.24").split(",")]
                 g["materials"][_pr["material"]]["pbrMetallicRoughness"]["baseColorFactor"] = _tt + [1.0]
+            _vp[:, 1] += _p3_dy(1.5905) # legado sobe com a boca (PROP3)
             write_acc(_pr["attributes"]["POSITION"], _vp.astype("f4"))
 
 # ---------------------------------------------------------------------------
@@ -2014,6 +2060,25 @@ if _fg3:
     mv[:, 1] -= _fg3 * E("FRINGE3_TIP", 0.0045) * _tooth * _bw2
     mv[:, 2] += _fg3 * E("FRINGE3_CURL_Z", 0.006) * _bw
     print("FRINGE3", _fg3, "bw_max", float(_bw.max()))
+
+# Mechas laterais onda/recuo (2026-12-22 noite, residual
+# pos-c1e160d: pilares retos enquadrando o rosto). Campo suave
+# nas mechas frontais laterais: onda em x crescendo p/ baixo +
+# recuo em z sob a maca (tuck atras do plano da bochecha).
+# HF_LOCKWAVE=0 = anterior.
+_lw = E("LOCKWAVE", 1.8) # default rosto-prop3; 0 = anterior
+if _lw:
+    _axm = np.abs(mv[:, 0]); _sgm = np.sign(mv[:, 0])
+    _side = ss(0.052, 0.075, _axm) * (1.0 - ss(0.115, 0.150, _axm)) \
+        * ss(-0.010, 0.045, mv[:, 2]) * (1.0 - ss(1.640, 1.685, mv[:, 1]))
+    _amp = np.clip((1.660 - mv[:, 1]) / 0.200, 0.0, 1.0)
+    _ph = (1.660 - mv[:, 1]) * (2.0 * np.pi / E("LOCKWAVE_PERIOD", 0.115)) \
+        + _sgm * 0.7
+    mv[:, 0] += _sgm * _lw * E("LOCKWAVE_X", 0.0055) * _side * _amp * np.sin(_ph)
+    mv[:, 2] += _lw * E("LOCKWAVE_Z", 0.0030) * _side * _amp * np.cos(_ph)
+    mv[:, 2] -= _lw * E("LOCKWAVE_RECD", 0.0075) * _side \
+        * np.clip((1.640 - mv[:, 1]) / 0.110, 0.0, 1.0)
+    print("LOCKWAVE", _lw, "side_max", float(_side.max()))
 
 # Clean anime hair vertex shading (low stripe amp so back hair reads sleek, not corduroy).
 ph = 0.5 + 0.5 * np.cos(mv[:, 0] * E("MINT_STRIPE_K", 120.0) + mv[:, 2] * 30.0)
