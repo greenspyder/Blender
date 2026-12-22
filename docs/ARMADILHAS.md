@@ -108,6 +108,15 @@ Se o código divergir daqui, o código manda e este documento se corrige.
   runtime (não língua); oval escuro sob o olho era `OralCavity`
   vazando pela bochecha; boca preta solta é o morph `boca.fonte`.
   Esconder só na cena estática não prova nada — o drive recria.
+- **Espeto/lasca rosa na funda é a `boca.fonte`, não a língua:**
+  sonda esconder-elemento (2026-12-22) — esconder a superfície
+  `tongue` não muda nada; esconder o nó `boca_fonte` mata espeto e
+  lascas triangulares. `stretch` do facelab r2: morph `boca_abre`
+  estica p99 7,52x, 47 triângulos dobrados. Teto no morph
+  (0,5/0,7/0,85) não mata; contenção runtime só na funda (>90 mm,
+  pads junto, senão oval rosa na bochecha) limpa sem apagar a
+  retirada. Correção durável é topologia em anéis na fonte, atrás
+  do gate de reprodução do bake.
 - **Diâmetro usado como raio saturou a abertura** (0.0.5ie): a
   abertura segue o raio real da haste no plano do lábio, por física
   (ver `FISICA_CONTATO.md`). Confira unidade antes de dose.

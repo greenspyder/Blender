@@ -1447,6 +1447,12 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# 0.0.5fg boca fonte fenda->bolsa: morph boca_abre dirigido pelo
 	# contato fisico (mouth_open), nao por fase autorada; queixo nao
 	# avanca, so o labio da fonte abre ao redor da haste.
+	# facelab r2 (sonda stretch: boca.fonte estica p99 7,5x, 47 tri
+	# dobrados em boca_aberta): na funda (>90 mm) a bolsa da fonte
+	# vira lasca triangular + espeto rosa fora da bochecha; contencao
+	# runtime igual mouth/teeth nesta pose -- fundo escuro + rim leem
+	# o selo, retirada (45,9 mm) mantem boca.fonte e pads.
+	var deep_contain := _pose_id == "blow_grossa" and float(_canal_state.get("depth", 0.0)) > 0.090
 	if _model != null:
 		for node in _model.find_children("*", "MeshInstance3D", true, false):
 			var bmi := node as MeshInstance3D
@@ -1454,6 +1460,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 				continue
 			for b in bmi.mesh.get_blend_shape_count():
 				if String(bmi.mesh.get_blend_shape_name(b)) == "boca_abre":
+					bmi.visible = not deep_contain
 					bmi.set_blend_shape_value(b, clampf(mouth_phys, 0.0, 1.0))
 					# 0.0.5fg sonda: fio rosa vertical na bochecha era o
 					# arco lateral do LipRing; com a fenda/bolsa na fonte
@@ -1480,7 +1487,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# succao na retirada, bochecha) ao redor da haste real.
 	if _lip_pads.size() == 2 and _oral_cavity != null:
 		for pad in _lip_pads:
-			pad.visible = true # boca-fundo: rim sozinho enterra atras da bochecha (sonda esconder=base); massa labial pequena le o selo
+			pad.visible = not deep_contain # boca-fundo/facelab r2: pad na funda vira oval rosa na bochecha sem a boca.fonte; rim sozinho enterra atras da bochecha (sonda esconder=base); massa labial pequena le o selo
 		# Centro no contato real da haste (origin), nao no centro
 		# dos labios dentro da bochecha (candA: oval rosa na bochecha).
 		# 0.0.5bl prova cabeca portada: labio superior ancorado no

@@ -93,6 +93,21 @@ trás/winding do olho/`boca_abre` sem NORMAL são correção de
 arquivo e pré-requisito de sombreamento futuro; ataque visual é
 material/`COLOR_0` proxy + blush, depois do gate de reprodução.
 
+**Facelab r2 verificado aqui (2026-12-22):** import no Godot 4.7.2
+limpo (erro de tangentes/UV do r1 sumiu), `tests.tscn` 20 PASSA mas
+1 `SCRIPT ERROR` (`golden["chin"]` lido de `golden["head"]`; 2
+critérios não rodaram), driver 0,362 ms/passo medido aqui. Sondas
+novas no nosso GLB: UV rosto 99,975% sobreposto e corpo 91,8%
+(`Plane.011`/`Plane.017.1`), sem `TANGENT`, `stretch` da
+`boca.fonte` em `boca_aberta` p99 7,52x com 47 triângulos dobrados,
+`seam` rosto×corpo sem anel compartilhado. Porte na fonte (quando o
+gate fechar): boca em anéis com bolsa soldada reescalada ao nosso
+selo (abertura dele 54,2 mm interincisal; nosso eixo/raio medidos no
+runtime), morphs com NORMAL, olho/socket com winding corrigido,
+unwrap único não-espelhado antes de mapa SDF/normal. Até lá, a
+contenção runtime na funda (>90 mm) esconde `boca.fonte`+pads e o
+fundo escuro/rim leem o selo; retirada mantém a boca da fonte.
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:
