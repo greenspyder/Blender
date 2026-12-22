@@ -31,7 +31,7 @@ no mesmo tipo de commit ou declare a divergência.
 |---|---|---|
 | Funda | 150,9 mm, `no_limite` | Inserção profunda no limite anatômico; além não entra (engasgo/retração), nunca pela nuca |
 | Lateral | 0,0 mm | Desvio lateral da peça no eixo; peça recentraliza, não atravessa |
-| Dobra | 25,0° | Curvatura da peça gelatinosa inserida (reta e dura fora, curva com a garganta dentro, visível no raio-X ancorado nela) |
+| Dobra | 90,0° na funda / 2,5° na retirada | Curvatura da peça gelatinosa inserida (reta e dura fora, curva com a garganta dentro, visível no raio-X ancorado nela); medido no canal: `bend_deg` 90,0 em t=1,40 e 2,48 em t=0,95 (2026-12-22) |
 | Retirada | 45,9 mm | Fase de retirada: boca acompanha/suga, bochecha afunda, lábios puxados pela peça por física; queixo/mandíbula nunca avançam |
 | Fora na funda | 29,8 mm | **Aceito por Lucas** (2026-12-22: um pouco fora na inserção máxima não tem problema) |
 
