@@ -87,6 +87,20 @@ do `lid_close_fraction` da pose com piso 0,45 (ref semicerrada o
 ciclo inteiro). Folha: dose 0,35–0,55 semicerra com íris visível,
 0,75 apaga o olho (rejeitada); funda dose ~0,60, retirada ~0,38.
 
+**Sonda bochecha/blush (2026-12-22, NÃO integrada):** morph
+`bochecha_contato` env-gated (`HF_CHEEK_MORPH=1`, default 0) move
+517 vértices da pele até 10 mm pra fora/8 mm pra frente, mas o rosto
+roda unshaded + cor por vértice: bojo geométrico sem sombreamento
+quase não lê (diff 793–1.510 px na folha, dose 1,0). Causa do blush
+ausente provada: alpha assado médio 0,027, máximo 0,169 —
+invisível. `HF_BLUSH_ALPHA_SCALE=6` faz ler, mas como risco
+diagonal + mancha baixa, não o blush largo da referência: forma/
+distribuição do alpha da primitiva é o defeito, não só a dose.
+Próximo passo: redesenhar a primitiva de blush (disco largo macio
+sobre a maçã, alpha radial) junto do morph de contato; dose de
+osso lateral (18→36 mm) já provada saturada/quadrada. Defaults
+seguem byte-idênticos (`5831929d…`).
+
 **Repouso graduado da boca (2026-12-22, default vigente):** a
 fenda achatada de repouso esticava p99 13,11x/57,37x no morph
 `boca_abre`; meia-altura de repouso por loop (rim entreaberto com

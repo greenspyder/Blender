@@ -578,6 +578,41 @@ if E("LID_MORPH", 1):
     print("Morph palpebra_semicerrada: top", _lid_top, "line", _lid_line,
           "bot", _lid_bot, "z", _lid_z)
 
+# Morph bochecha_contato (2026-12-22, sonda): bochecha plana na folha;
+# osso DEF-cheek empurrando lateral (18->36 mm) so alarga quadrado,
+# sem bojo acompanhando a boca -- eixo errado, dose saturada. Bojo de
+# contato e morph na fonte dirigido runtime (profundidade/raio):
+# pele da bochecha + blush empurram pra fora e pra frente com falloff
+# ao redor da boca. Env-gated CHEEK_MORPH, default 0 ate folha provar.
+if E("CHEEK_MORPH", 0):
+    _ck_out = E("CHEEK_MORPH_OUT", 0.010)
+    _ck_fwd = E("CHEEK_MORPH_FWD", 0.008)
+    _ck_cx = E("CHEEK_MORPH_CX", 0.038)
+    _ck_cy = E("CHEEK_MORPH_CY", 1.615)
+    _ck_rx = E("CHEEK_MORPH_RX", 0.028)
+    _ck_ry = E("CHEEK_MORPH_RY", 0.030)
+    for p in g["meshes"][HEAD]["primitives"]:
+        nm = g["materials"][p["material"]].get("name")
+        vp = acc(p["attributes"]["POSITION"]).astype(np.float64)
+        delta = np.zeros_like(vp)
+        if nm in ("skin.face.003", "rosto.blush", "rosto.blush.001"):
+            dx = (np.abs(vp[:, 0]) - _ck_cx) / _ck_rx
+            dy = (vp[:, 1] - _ck_cy) / _ck_ry
+            r2 = dx * dx + dy * dy
+            w = np.clip(1.0 - r2, 0.0, 1.0)
+            w = w * w * (3.0 - 2.0 * w)
+            if nm == "skin.face.003":
+                w = w * ss(0.06, 0.11, vp[:, 2])
+            delta[:, 0] = np.sign(vp[:, 0]) * _ck_out * w
+            delta[:, 2] = _ck_fwd * w
+            delta[:, 1] = -0.002 * w
+        p.setdefault("targets", []).append(
+            dict(POSITION=add_acc(delta.astype("f4"), "VEC3", 5126)))
+    _extras = g["meshes"][HEAD].setdefault("extras", {})
+    _extras.setdefault("targetNames", []).append("bochecha_contato")
+    g["meshes"][HEAD].setdefault("weights", []).append(0.0)
+    print("Morph bochecha_contato: out", _ck_out, "fwd", _ck_fwd)
+
 # Re-conform nose line/tip and blush cleanly on the closed skin and transfer skin.face.003 bone weights
 # so they follow facial bones in all poses (base, blow, ride, amazon) instead of floating on HEAD_JOINT.
 _src_front_mask = (pos_arr[:, 2] > 0.105) & (pos_arr[:, 1] > 1.54) & (pos_arr[:, 1] < 1.73)
@@ -620,6 +655,14 @@ for p in g["meshes"][HEAD]["primitives"]:
         _transfer_skin_weights(p, vp)
         m_obj = g["materials"][p["material"]]
         m_obj["pbrMetallicRoughness"]["baseColorFactor"] = srgb2lin([0.99, 0.42, 0.46, 1.0])
+        # Alpha do blush assado: media 0,027, max 0,169 -- invisivel
+        # na folha (causa do blush ausente, 2026-12-22). Escala env.
+        _ba = E("BLUSH_ALPHA_SCALE", 1.0)
+        if _ba != 1.0 and "COLOR_0" in p["attributes"]:
+            _bc = acc(p["attributes"]["COLOR_0"]).astype(np.float64)
+            if _bc.shape[1] == 4:
+                _bc[:, 3] = np.clip(_bc[:, 3] * _ba, 0.0, 1.0)
+                write_acc(p["attributes"]["COLOR_0"], _bc.astype("f4"))
 
 # Rebuild boca.fonte cleanly: neutral narrow rest slit flush on skin.face.003,
 # opening cleanly to shaft size via morph target boca_abre + dark interior bag.
