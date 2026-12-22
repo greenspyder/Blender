@@ -731,7 +731,7 @@ if _wf:
 # mental separa, cor comprime quente, normal proxy suaviza.
 # Boca/blush conformam depois via skin_z_at.
 # HF_COL_CHIN=0 identico ao anterior.
-_cc2 = E("COL_CHIN", 1.8) # coluna-queixo default; 0 = anterior
+_cc2 = E("COL_CHIN", 1.2) # silhueta-redonda: 1.8 esqueletizava; 0 = anterior
 if _cc2:
     _pp = pos_arr.astype(np.float64)
     _ax = np.abs(_pp[:, 0])
@@ -786,7 +786,7 @@ if _cc2:
 # queixo/mandibula (centro da boca e borda do buraco intactos),
 # prateleira do queixo arredonda (frente recua, underside avanca).
 # Boca/blush conformam depois via skin_z_at. HF_PROP2=0 identico.
-_p2 = E("PROP2", 1.4) # prop2-terco default; 0 = anterior
+_p2 = E("PROP2", 0.5) # silhueta-redonda: 1.4 afunilava demais (esqueletico); 0 = anterior
 if _p2:
     _pp = pos_arr.astype(np.float64)
     _ax = np.abs(_pp[:, 0])
@@ -822,7 +822,7 @@ if _p2:
 # underside, luz na maca alta), normal proxy diagonal da coluna +
 # underside p/ baixo. Boca/blush conformam depois via skin_z_at.
 # HF_MAT_COL=0 identico ao anterior.
-_mc = E("MAT_COL", 1.0) # material-coluna default; 0 = anterior
+_mc = E("MAT_COL", 0.5) # silhueta-redonda: 1.0 estreitava coluna; 0 = anterior
 if _mc:
     _pp = pos_arr.astype(np.float64)
     _ax = np.abs(_pp[:, 0])
@@ -893,6 +893,156 @@ if _mc:
     _nn = _nn / np.maximum(np.linalg.norm(_nn, axis=1, keepdims=True), 1e-9)
     new_nrm = list(_nn)
     print("MAT_COL", _mc, "under_max_mm", float((0.0045 * _under_w).max() * 1000))
+
+# Silhueta redonda (2026-12-22, veredito Lucas: rosto esqueletico
+# quadrado por fora). Contorno medido 64500ab (xmax z>40mm):
+# 27mm y1,560 -> 86mm y1,590 (diagonal brusca da mandibula),
+# parede vertical 86-89mm y1,590-1,625, testa 100mm = quadrado.
+# Remap de largura por altura p/ curva anime macia: testa/olho
+# estreitam leve, maca e o maximo redondo, taper continuo ate
+# queixo pequeno; so laterais (|x|>20mm, z<115mm), centro da
+# boca/nariz intactos. HF_SIL_ROUND=0 identico anterior.
+_sil = E("SIL_ROUND", 1.2) # default silhueta-redonda; 0 = anterior
+if _sil:
+    _pp = pos_arr.astype(np.float64)
+    _ax = np.abs(_pp[:, 0])
+    _ys = np.array([1.540, 1.555, 1.565, 1.575, 1.585, 1.595,
+                    1.605, 1.615, 1.630, 1.645, 1.660, 1.675])
+    _cur = np.array([0.023, 0.024, 0.040, 0.062, 0.079, 0.088,
+                     0.087, 0.085, 0.092, 0.097, 0.100, 0.097])
+    _tgt = np.array([0.020, 0.026, 0.040, 0.055, 0.068, 0.078,
+                     0.084, 0.086, 0.088, 0.090, 0.092, 0.090])
+    _sc_y = np.interp(_pp[:, 1], _ys, _tgt / _cur)
+    _sc_y = 1.0 + (_sc_y - 1.0) * _sil
+    _lat = ss(0.020, 0.045, _ax) * (1.0 - ss(0.085, 0.120, _pp[:, 2])) \
+        * ss(1.535, 1.550, _pp[:, 1]) * (1.0 - ss(1.672, 1.690, _pp[:, 1]))
+    _new_ax = _ax * (1.0 - _lat) + np.maximum(
+        0.020 + (_ax - 0.020) * _sc_y, 0.0) * _lat
+    _pp[:, 0] = np.sign(_pp[:, 0]) * _new_ax
+    # massa macia lateral: bochecha/mandibula empurram p/ fora e
+    # frente no meio da curva (sem angulo), queixo arredonda.
+    _bulge = np.exp(-0.5 * ((_ax - 0.062) / 0.020) ** 2) \
+        * np.exp(-0.5 * ((_pp[:, 1] - 1.592) / 0.020) ** 2) \
+        * ss(0.030, 0.070, _pp[:, 2]) * (1.0 - ss(0.100, 0.130, _pp[:, 2]))
+    _pp[:, 0] += np.sign(_pp[:, 0]) * _sil * 0.0035 * _bulge
+    _pp[:, 2] += _sil * 0.0020 * _bulge
+    pos_arr = _pp.astype(np.float32)
+    print("SIL_ROUND", _sil, "scale_min", float(_sc_y.min()),
+          "scale_max", float(_sc_y.max()))
+
+# Topologia coluna/loops (2026-12-22 topologia-coluna): dose
+# gaussiana saturou (bojo perfil, parede frontal, placa labio,
+# fenda queixo). Sonda na fonte 64500ab: bochecha sem fileiras de
+# loops (1833 verts espalhados, aresta med 3,8mm, aspecto med 2,3),
+# coluna frontal sobe em diagonal (zmax x35-55: 102mm y1,585 ->
+# 131mm y1,615) e largura abre brusca (xmax 62->86mm y1,575-1,590)
+# = massa empilhada em diagonal, nao loops redistribuidos. Bloco:
+# fluxo de curvatura de Taubin sobre o grafo real da malha
+# (adjacencia dos triangulos), mascara coluna/bochecha/transicao
+# mandibula/underside, nucleo da boca e nariz fora. Componente
+# tangencial cheio (loops deslizam, arestas equalizam, massa
+# redistribui ao longo da superficie); normal assimetrico: convexo
+# (bojo) recua cheio, concavo (vale nasolabial) preenche so 35%
+# (vale nao some). Normal geometrica recalculada mistura no proxy
+# na mascara (parede de normal uniforme quebra). Boca/blush
+# conformam depois via skin_z_at; centro da boca nao move (selo
+# runtime segue o centro real). HF_TOPO_COL=0 identico anterior.
+_topo = E("TOPO_COL", 1.0) # default topologia-coluna; 0 = anterior
+if _topo:
+    _pp = pos_arr.astype(np.float64)
+    _ax = np.abs(_pp[:, 0])
+    _nn0 = np.asarray(new_nrm, dtype=np.float64)
+    _mouth_d = (_pp[:, 0] / 0.038) ** 2 + ((_pp[:, 1] - 1.586) / 0.021) ** 2
+    _w = ss(0.030, 0.075, _pp[:, 2]) \
+        * ss(1.528, 1.552, _pp[:, 1]) * (1.0 - ss(1.610, 1.626, _pp[:, 1])) \
+        * ss(0.010, 0.024, _ax) * (1.0 - ss(0.082, 0.098, _ax)) \
+        * ss(0.85, 1.65, _mouth_d)
+    # underside/queixo: mascara propria (fenda fina do queixo)
+    _wu = ss(0.25, 0.55, -_nn0[:, 1]) \
+        * np.clip((1.585 - _pp[:, 1]) / 0.018, 0.0, 1.0) \
+        * np.clip((_pp[:, 1] - 1.528) / 0.012, 0.0, 1.0) \
+        * ss(0.025, 0.060, _pp[:, 2]) * (1.0 - ss(0.055, 0.075, _ax))
+    _w = np.maximum(_w, 0.85 * _wu)
+    # olho fora: recuo da pele sob o socket abre fenda de profundidade
+    # (lineart realtime desenha risco preto, sonda v1-v8).
+    _eye_d = ((_ax - 0.043) / 0.034) ** 2 + ((_pp[:, 1] - 1.648) / 0.026) ** 2
+    _w = _w * ss(0.9, 1.9, _eye_d)
+    # solda duplicados de costura UV por posicao: sem soldar, o
+    # fluxo rasga a costura (fendas pretas sob o olho, sonda v1-v5).
+    _key = np.round(_pp * 20000.0).astype(np.int64)
+    _uniq, _wid = np.unique(_key, axis=0, return_inverse=True)
+    _wp = np.zeros((len(_uniq), 3))
+    np.add.at(_wp, _wid, _pp)
+    _wp /= np.maximum(np.bincount(_wid).astype(np.float64), 1.0)[:, None]
+    _wn = np.zeros((len(_uniq), 3))
+    np.add.at(_wn, _wid, _nn0)
+    _wn /= np.maximum(np.linalg.norm(_wn, axis=1, keepdims=True), 1e-9)
+    _ww = np.zeros(len(_uniq))
+    np.maximum.at(_ww, _wid, _w)
+    _w = _ww[_wid]
+    _tri = tri_arr.astype(np.int64)
+    _wtri = _wid[_tri]
+    _ea = np.concatenate([_wtri[:, 0], _wtri[:, 1], _wtri[:, 2],
+                          _wtri[:, 1], _wtri[:, 2], _wtri[:, 0]])
+    _eb = np.concatenate([_wtri[:, 1], _wtri[:, 2], _wtri[:, 0],
+                          _wtri[:, 0], _wtri[:, 1], _wtri[:, 2]])
+    _keep_e = _ea != _eb
+    _ea, _eb = _ea[_keep_e], _eb[_keep_e]
+    _deg = np.maximum(np.bincount(_ea, minlength=len(_wp)).astype(np.float64), 1.0)
+    # borda de buraco (olho/boca) nao desliza: aresta usada 1x marca
+    # fronteira, dilata 2 aneis e zera a mascara (sonda v1: deslize
+    # tangencial abria fendas pretas sob o olho).
+    _ekey = np.minimum(_ea, _eb).astype(np.int64) * len(_wp) + np.maximum(_ea, _eb)
+    _uk, _uc = np.unique(_ekey, return_counts=True)
+    _bnd = np.zeros(len(_wp), dtype=bool)
+    _bad = _uk[_uc == 1]
+    _bnd[_bad // len(_wp)] = True
+    _bnd[_bad % len(_wp)] = True
+    for _ in range(2):
+        _nb2 = np.zeros(len(_wp), dtype=bool)
+        np.logical_or.at(_nb2, _ea, _bnd[_eb])
+        _bnd = _bnd | _nb2
+    _ww = _ww * np.where(_bnd, 0.0, 1.0)
+    _w = _ww[_wid]
+    _iters = int(round(E("TOPO_ITERS", 40) * min(_topo, 2.0)))
+    _conc = E("TOPO_CONCAVE", 0.35)
+    _p0 = _pp.copy()
+    _wp0 = _wp.copy()
+    for _it in range(_iters):
+        _lam = 0.50 if _it % 2 == 0 else -0.53
+        _acc = np.zeros_like(_wp)
+        for _k in range(3):
+            np.add.at(_acc[:, _k], _ea, _wp[_eb, _k])
+        _lap = _acc / _deg[:, None] - _wp
+        _ln = np.sum(_lap * _wn, axis=1)
+        _tang = _lap - _ln[:, None] * _wn
+        _nscale = np.where(_ln < 0.0, 1.0, _conc)
+        _step = (E("TOPO_TANG", 0.35) * _tang + (_ln * _nscale)[:, None] * _wn) * (_lam * _ww)[:, None]
+        _wp = _wp + _step
+    _pp = _pp + (_wp - _wp0)[_wid]
+    _cap = E("TOPO_CAP_MM", 2.6) / 1000.0
+    _dv = _pp - _p0
+    _dl = np.linalg.norm(_dv, axis=1, keepdims=True)
+    _pp = _p0 + _dv * np.minimum(1.0, _cap / np.maximum(_dl, 1e-12))
+    _disp = np.linalg.norm(_pp - _p0, axis=1)
+    pos_arr = _pp.astype(np.float32)
+    # normal geometrica da malha nova mistura no proxy (mascara)
+    _gn = np.zeros_like(_pp)
+    _fn = np.cross(_pp[_tri[:, 1]] - _pp[_tri[:, 0]],
+                   _pp[_tri[:, 2]] - _pp[_tri[:, 0]])
+    for _k in range(3):
+        np.add.at(_gn, _tri[:, _k], _fn)
+    _gl = np.linalg.norm(_gn, axis=1, keepdims=True)
+    _gn = np.where(_gl > 1e-12, _gn / np.maximum(_gl, 1e-12), _nn0)
+    _flip = np.sum(_gn * _nn0, axis=1) < 0.0
+    _gn[_flip] *= -1.0
+    _nb = E("TOPO_NBLEND", 0.4) * np.clip(_topo, 0.0, 1.0)
+    _nn = _nn0 * (1.0 - (_nb * _w)[:, None]) + _gn * (_nb * _w)[:, None]
+    _nn = _nn / np.maximum(np.linalg.norm(_nn, axis=1, keepdims=True), 1e-9)
+    new_nrm = list(_nn)
+    print("TOPO_COL", _topo, "iters", _iters, "mask_max", float(_w.max()),
+          "disp_med_mm", float(np.median(_disp[_w > 0.5]) * 1000) if (_w > 0.5).any() else 0.0,
+          "disp_max_mm", float(_disp.max() * 1000))
 
 assert len(pos_arr) < 65535, len(pos_arr)
 p0["attributes"]["POSITION"] = add_acc(pos_arr, "VEC3", 5126)
@@ -1441,6 +1591,20 @@ if E("REBUILD_BOCA", 1):
                     if _lz:
                         zz += _lz * (0.25, 1.0, 0.7)[li] * abs(sa) ** 2 \
                             * (1.15 if sa < 0 else 0.85)
+                    # Massa labial por loops (2026-12-22 topologia-
+                    # coluna): placa em repouso = loops 1-2 conformados
+                    # planos; almofada em z por loop (inferior mais
+                    # cheio, canto afina), afastamento y do centro e
+                    # arco de cupido no superior. HF_LIP_MASS=0 identico.
+                    _lm = E("LIP_MASS", 1.0) # default massa labial; 0 = anterior
+                    if _lm and li in (1, 2):
+                        _pil = (1.0 - abs(ca) ** 2) ** 0.7
+                        zz += _lm * (0.0038 if li == 1 else 0.0028) * _pil \
+                            * abs(sa) ** 1.5 * (1.30 if sa < 0 else 0.75)
+                        y += _lm * (0.0019 if li == 1 else 0.0010) \
+                            * (1.0 if sa > 0 else -1.0) * _pil * abs(sa)
+                        if sa > 0:
+                            y -= _lm * 0.0013 * math.exp(-(x / 0.007) ** 2)
                 else:
                     zz = z0 - 0.008 * (x / max(rx * _sx, 1e-6)) ** 2 - 0.028 * max(0.0, 0.145 - z0) / 0.065
                     # perfil-queixo: canto da bolsa recua extra (vazava
@@ -1504,6 +1668,10 @@ if E("REBUILD_BOCA", 1):
                     _lff2 = (1.0 - 0.38 * _lf2 * abs(ca) ** 3) \
                         * (1.0 - 0.15 * _lf2 if sa > 0 else 1.0 + 0.02 * _lf2)
                 rest_y = _rest_half(li, _loops[li][1]) * (1.10 if sa > 0 else 0.95) * _lff2
+                _lm2 = E("LIP_MASS", 1.0)
+                if _lm2 and li in (1, 2):
+                    rest_y += _lm2 * (0.0019 if li == 1 else 0.0010) \
+                        * (1.0 - abs(ca) ** 2) ** 0.7 * abs(sa)
                 out_a[i, 1] = vs_a[i, 1] + sa * max(target_y - rest_y, 0.0) * prof
                 out_a[i, 0] = vs_a[i, 0] * (1.0 + E("MOUTH_OPEN_SX", 0.5) * prof)
                 if li <= 3:

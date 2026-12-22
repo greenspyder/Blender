@@ -69,10 +69,18 @@ Três regras que mordem:
 
 ## Prova de rebake
 
-Md5 vigente do GLB da árvore (2026-12-22 material-coluna, seção
-abaixo):
-`8edfb55b9e5f90f620ca87908738e86a`, 23.127.580 bytes.
-Anterior: `2cc67d530fe782772ba6570058873994`, 23.127.580 bytes
+Md5 vigente do GLB da árvore (2026-12-22 silhueta-redonda/
+topologia-coluna: remap de largura por altura p/ contorno redondo
+macio, fluxo de Taubin soldado na coluna, massa labial por loops;
+reversões parciais dos afunilamentos que esqueletizaram —
+`HF_PROP2=0,5` era 1,4, `HF_MAT_COL=0,5` era 1,0,
+`HF_COL_CHIN=1,2` era 1,8; defaults novos `HF_SIL_ROUND=1,2`,
+`HF_TOPO_COL=1`, `HF_LIP_MASS=1`; desligar os três + voltar os
+três valores reproduz o anterior):
+`e624f949f51ffaff5b8d494a66cf0c81`, 23.127.576 bytes.
+Anterior: `8edfb55b9e5f90f620ca87908738e86a`, 23.127.580 bytes
+(material-coluna); antes dele:
+`2cc67d530fe782772ba6570058873994`, 23.127.580 bytes
 (prop2-terco); antes dele:
 `88967bd7550bb01bf1f188c583652ed5`, 23.127.580 bytes
 (coluna-queixo); antes dele:
