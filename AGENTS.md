@@ -25,6 +25,7 @@ o detalhe mora nos documentos linkados, não aqui.
 | Folha / validação visual | [docs/FOLHA.md](docs/FOLHA.md) |
 | Bake / malha fonte | [docs/BAKE_MALHA.md](docs/BAKE_MALHA.md) |
 | Estado, medidas, decisões pendentes | [docs/ESTADO.md](docs/ESTADO.md) |
+| Física de contato, canais | [docs/FISICA_CONTATO.md](docs/FISICA_CONTATO.md) |
 | Quem chama quem no Menu V2 | [ARCHITECTURE.md](ARCHITECTURE.md) (topo; «Legado V1» não conferido) |
 | Malha × remendo, casca velha | [docs/phase-2-2/CRITERIO_MALHA_VS_REMENDO.md](docs/phase-2-2/CRITERIO_MALHA_VS_REMENDO.md), [docs/phase-2-2/APRENDIZADO_CASCA_VELHA.md](docs/phase-2-2/APRENDIZADO_CASCA_VELHA.md) |
 | O que uma rodada anterior provou | `docs/phase-2-2/fisica-0.0.5/RELATORIO_005*.md` (mais recente primeiro) |
