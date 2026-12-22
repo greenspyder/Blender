@@ -2343,10 +2343,7 @@ func _bone_depth_penis(idx: int) -> int:
 func _piece_bone_world(bone_name: String) -> Vector3:
 	if _penis_skeleton == null:
 		return Vector3.ZERO
-	var idx := _penis_skeleton.find_bone(bone_name)
-	if idx < 0:
-		return Vector3.ZERO
-	return (_penis_skeleton.global_transform * _penis_skeleton.get_bone_global_pose(idx)).origin
+	return _bone_world(_penis_skeleton, bone_name)
 
 
 ## Mede o eixo da haste a partir do esqueleto posado (base -> ponta) e
