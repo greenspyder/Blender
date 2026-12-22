@@ -1055,6 +1055,8 @@ func _make_unit_torus() -> ArrayMesh:
 	var idx := PackedInt32Array()
 	var major := 64
 	var minor := 20
+	var bottom_env := OS.get_environment("RIM_BOTTOM")
+	var bottom_extra := float(bottom_env) if bottom_env != "" else 0.065
 	var skin := Color(0.94, 0.72, 0.63) # malha88 boca aberta legivel no contato
 	var lip := Color(0.92, 0.62, 0.58) # 0.0.5b labio palido da ref # malha38: labio palido da ref # olhos30: arco labial rosa encostado na haste # olhos28: labio rosa-palido legivel no selo (ref) # olhos21: labio pele-rosa, sem fio rosa
 	var inner := Color(0.78, 0.42, 0.42) # malha88 borda interna escura: abertura le no 3D
@@ -1071,7 +1073,7 @@ func _make_unit_torus() -> ArrayMesh:
 		# 0.0.5r comissura mais fina seguindo bochecha, massa cima/baixo (contato)
 		# 0.0.5y labio contato comissura fina seguindo bochecha
 		# 0.0.5bg comissura restaurada (comentario inline anulava o termo)
-		var tube := maxf(0.016, 0.038 + 0.150 * pow(absf(sa), 1.6) + 0.135 * maxf(-sa, 0.0) - 0.085 * pow(absf(ca), 3.0)) # 0.0.5ca massa labial cobre juncao haste/bochecha # 0.0.5bh massa labial cheia: tubo 3,5mm lia fio atras da haste
+		var tube := maxf(0.016, 0.038 + 0.150 * pow(absf(sa), 1.6) + bottom_extra * maxf(-sa, 0.0) - 0.085 * pow(absf(ca), 3.0)) # 0.0.5ca massa labial cobre juncao haste/bochecha # 0.0.5bh massa labial cheia: tubo 3,5mm lia fio atras da haste
 		var center := Vector3(ca * 0.94, sa * (0.98 if sa > 0.0 else 0.90), -0.12 * pow(absf(sa), 2.0)) # 0.0.5r menos laco projetado # malha88 labios superior/inferior avancam sobre a haste (contato runtime)
 		var radial := Vector3(ca, sa, 0.0)
 		for j in minor + 1:
