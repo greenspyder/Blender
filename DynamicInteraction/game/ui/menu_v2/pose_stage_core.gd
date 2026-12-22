@@ -1,3 +1,15 @@
+## pose_stage_core.gd — nucleo do palco de poses (Menu V2).
+##
+## Cadeia de heranca (NAO quebrar): pose_stage_core -> pose_stage_camera
+## -> pose_stage (a cena instancia pose_stage.gd). Stubs vazios aqui
+## (_seat_blow_hands, _seal_blow_mouth, _garganta_*, _vmean) sao
+## sobrescritos em pose_stage.gd; apagar um stub quebra a chamada.
+##
+## Mapa rapido: constantes de mira/peca no topo; _setup carrega modelos;
+## _apply_base_pose aplica pose autorada; corretivos de forma
+## (_apply_*_fix); masculino e peca (_load_male/_load_penis); movimento
+## e contato ficam em pose_stage.gd + contact_physics.gd.
+## Guia completo pra IA: docs/phase-2-2/GUIA_IA_CODIGO.md
 extends Node3D
 ## Menu V2 — palco de pose (Hibana only).
 ##
@@ -936,13 +948,20 @@ func _cache_bones() -> void:
 
 ## Profundidade de um osso na hierarquia (0 = sem pai). Usada para
 ## ordenar a aplicação da postura base (pais primeiro).
-func _bone_depth(idx: int) -> int:
+## Profundidade de um osso na hierarquia (0 = raiz). Helper unico dos
+## tres esqueletos (dela/dele/peca); wrappers abaixo mantem os nomes
+## historicos usados no resto do arquivo.
+static func _bone_depth_of(skel: Skeleton3D, idx: int) -> int:
 	var depth := 0
-	var cur := _skeleton.get_bone_parent(idx)
+	var cur := skel.get_bone_parent(idx)
 	while cur >= 0:
 		depth += 1
-		cur = _skeleton.get_bone_parent(cur)
+		cur = skel.get_bone_parent(cur)
 	return depth
+
+
+func _bone_depth(idx: int) -> int:
+	return _bone_depth_of(_skeleton, idx)
 
 
 ## Aplica a postura base da pose (`base_pose()`: {osso: {"rot":
@@ -2181,12 +2200,7 @@ func _apply_male_base_pose(male_base: Dictionary) -> void:
 
 
 func _bone_depth_male(idx: int) -> int:
-	var depth := 0
-	var cur := _male_skeleton.get_bone_parent(idx)
-	while cur >= 0:
-		depth += 1
-		cur = _male_skeleton.get_bone_parent(cur)
-	return depth
+	return _bone_depth_of(_male_skeleton, idx)
 
 
 ## Roupa do masculino removida (Lucas, 2026-12-15): as malhas de
@@ -2320,12 +2334,7 @@ func _override_piece_albedo() -> void:
 
 
 func _bone_depth_penis(idx: int) -> int:
-	var depth := 0
-	var cur := _penis_skeleton.get_bone_parent(idx)
-	while cur >= 0:
-		depth += 1
-		cur = _penis_skeleton.get_bone_parent(cur)
-	return depth
+	return _bone_depth_of(_penis_skeleton, idx)
 
 
 ## Posição no mundo de um osso da peça (esqueleto posado).
