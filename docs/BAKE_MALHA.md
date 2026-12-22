@@ -69,10 +69,14 @@ Três regras que mordem:
 
 ## Prova de rebake
 
-Md5 vigente do GLB da árvore (2026-12-22 selo-coluna, seção
+Md5 vigente do GLB da árvore (2026-12-22 parede-selo, seção
 abaixo):
-`1920dc572e314f9349b22a61b1ef2ec9`, 23.127.588 bytes.
-Anterior: `8255befabfe4a7a612121bb34d14e3f9`, 23.127.580 bytes
+`247446f944ab0ca471763a800cf4a97d`, 23.127.584 bytes.
+Anterior: `ecf4bfcff5ba88814a25219e8c245971`, 23.127.576 bytes
+(oval-espinho); antes dele:
+`1920dc572e314f9349b22a61b1ef2ec9`, 23.127.588 bytes
+(selo-coluna); antes dele:
+`8255befabfe4a7a612121bb34d14e3f9`, 23.127.580 bytes
 (cena neutra perfil-queixo); antes dele:
 `baa8a079d6dbf86f757e724d8494e21f`, 23.127.580 bytes
 (cena neutra bochecha-massa); antes dele:
@@ -399,6 +403,33 @@ testes mínimos + mixer FAILURES 0, 0 SCRIPT ERROR. Residual
 honesto: bojo do perfil e parede frontal rosada ainda presentes
 (menos), placa rosa menor, fenda fina sob o queixo — melhorou,
 não fechou.
+
+**Parede/selo (2026-12-22, folha parede-selo):** sondas
+esconder: placa rosa some sem `skin.lips` (parede/oco ficam =
+pele); selo radial escondido = folha ~idêntica e dose alta vira
+mancha vermelha sobre a haste (rejeitada); arco da funda é o rim
+(diff 1.896 px). Sonda na fonte (`ecf4bfcf`): domo da maçã
+x40–50 z144–145 mm (quase nariz), vale x30 z128–134, cor maçã
+1,02 estourada × parede 0,855 × oco 0,63 — contraste de manchas
+= parede rosada + bojo; lábio oval uniforme 50 mm, cor média
+0,90/0,56/0,52. Vigente na fonte: bloco pós-SEAL_COL
+`HF_WALL_FORM=1,0` (domo desce, vale/oco preenchem — volume
+conservado —, parede recua leve, cor comprime quente, normal
+proxy suaviza; boca/blush conformam depois) e `HF_LIP_FORM=1,2`
+(canto afina, superior menor, linha central escura, canto funde
+na pele, morph aberto igual), repouso menor/estreito
+(`MOUTH_REST_GRAD_S=0,80`, `MOUTH_SX_FIX=0,64`). Runtime:
+rim do selo `RIM_S=1,25`/`RIM_OUT=0,020` (arco completo ao
+redor da haste na funda; env volta ao anterior). Gate A=0,22:
+rebake default == variante aprovada (`247446f9…`) e envs
+antigos reproduzem `ecf4bfcf…` byte-idêntico (`cmp` limpo).
+Folha: placa menor com linha central, parede frontal limpa
+(oco clareou), sorriso natural, fala abre, perfil lábio menor;
+blow funda 150,9 mm `no_limite`/retirada 45,9 mm, lateral 0,0,
+dobra 90/2,5°, testes mínimos + mixer FAILURES 0, 0 SCRIPT
+ERROR. Residual honesto: bojo do perfil e parede rosada ainda
+presentes (menos), placa menor, fenda fina sob o queixo —
+melhorou, não fechou.
 
 **Resolvido e default (2026-12-22, folha cavidade-lobo):** o
 buraco preto era o elipsoide runtime `OralCavity` furando a

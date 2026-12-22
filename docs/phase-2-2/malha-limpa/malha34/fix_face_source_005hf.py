@@ -673,6 +673,52 @@ if _sc:
     new_col = list(_col_arr * (1.0 - _m) + _tgt * _m)
     print("SEAL_COL", _sc)
 
+# Parede/bojo forma+material (2026-12-22 parede-selo): sonda na
+# fonte (ecf4bfcf) -- domo da maca x40-50 z144-145mm (quase
+# nariz 156), vale x30 z128-134 (trincheira nasolabial), parede
+# x20-40 cor 0,855 vs maca 1,02 estourada vs oco 0,63 marrom:
+# contraste de manchas = parede rosada frontal + bojo no perfil.
+# Dose dos blocos anteriores saturou; aqui redistribui: domo
+# desce, vale/oco preenchem (volume conservado), parede recua
+# leve, cor comprime p/ a media quente, normal proxy suaviza o
+# penhasco ny da parede. Boca/blush conformam depois.
+# HF_WALL_FORM=0 identico ao anterior.
+_wf = E("WALL_FORM", 1.0) # parede-selo default; 0 = anterior
+if _wf:
+    _pp = pos_arr.astype(np.float64)
+    _ax = np.abs(_pp[:, 0])
+    def _wg(cx, sx, cy, sy):
+        return np.exp(-0.5 * ((_ax - cx) / sx) ** 2) * np.exp(-0.5 * ((_pp[:, 1] - cy) / sy) ** 2)
+    _wfr = ss(0.040, 0.090, _pp[:, 2]) * np.clip((1.645 - _pp[:, 1]) / 0.025, 0.0, 1.0) \
+        * np.clip((_pp[:, 1] - 1.540) / 0.015, 0.0, 1.0)
+    _pp[:, 2] += _wf * _wfr * (
+        -0.0045 * _wg(0.046, 0.016, 1.618, 0.013)
+        + 0.0040 * _wg(0.028, 0.009, 1.600, 0.017)
+        + 0.0035 * _wg(0.052, 0.018, 1.584, 0.013)
+        - 0.0025 * _wg(0.036, 0.014, 1.596, 0.015)
+        + 0.0020 * _wg(0.044, 0.018, 1.606, 0.012))
+    pos_arr = _pp.astype(np.float32)
+    _sh = (0.06 * _wg(0.046, 0.020, 1.618, 0.016)
+           - 0.14 * _wg(0.052, 0.022, 1.582, 0.015)
+           - 0.03 * _wg(0.034, 0.016, 1.598, 0.016)
+           - 0.08 * _wg(0.048, 0.020, 1.556, 0.013)
+           + 0.03 * _wg(0.028, 0.008, 1.600, 0.018))
+    _sh = np.clip(_sh, -0.20, 0.12) * _wf
+    _col_arr = np.asarray(new_col, dtype=np.float64)
+    _tgt = np.clip(_col_arr * (1.0 - _sh[:, None] * np.array([0.85, 1.15, 1.22])[None, :]), 0.0, 1.05)
+    _m = (_wfr * np.where(_col_arr.mean(axis=1) < 0.35, 0.0, 1.0))[:, None]
+    new_col = list(_col_arr * (1.0 - _m) + _tgt * _m)
+    _nn = np.asarray(new_nrm, dtype=np.float64)
+    _cen = np.array([0.0, 1.632, 0.038])
+    _rad = np.array([0.082, 0.118, 0.108])
+    _pn = (_pp - _cen) / (_rad ** 2)
+    _pn = _pn / np.maximum(np.linalg.norm(_pn, axis=1, keepdims=True), 1e-9)
+    _g = _wg(0.040, 0.024, 1.600, 0.026) * _wfr
+    _nn = _nn * (1.0 - (0.35 * _wf * _g)[:, None]) + _pn * (0.35 * _wf * _g)[:, None]
+    _nn = _nn / np.maximum(np.linalg.norm(_nn, axis=1, keepdims=True), 1e-9)
+    new_nrm = list(_nn)
+    print("WALL_FORM", _wf)
+
 assert len(pos_arr) < 65535, len(pos_arr)
 p0["attributes"]["POSITION"] = add_acc(pos_arr, "VEC3", 5126)
 p0["attributes"]["NORMAL"] = add_acc(np.asarray(new_nrm, dtype=np.float32), "VEC3", 5126)
@@ -1127,7 +1173,7 @@ if E("REBUILD_BOCA", 1):
         _bag_mat_i = add_mat("rosto.boca.bolsa", [0.16 + 0.55 * _bm, 0.04 + 0.30 * _bm, 0.045 + 0.30 * _bm, 1.0])
         _cy = E("MOUTH_CY", 1.586)
         _seg = 40
-        _sx = E("MOUTH_SX_FIX", 0.70) # 0.0.5ib abertura largura
+        _sx = E("MOUTH_SX_FIX", 0.64) # parede-selo: boca mais estreita, menos placa; 0.70 = anterior
         _rest_sy = E("MOUTH_REST_SY_FIX", 0.07)
         # Repouso graduado (2026-12-22, default vigente): fenda achatada
         # esticava p99 13,1x/57,4x no morph; meia-altura de repouso por
@@ -1140,7 +1186,7 @@ if E("REBUILD_BOCA", 1):
                     if E("MOUTH_REST_GRAD_V2", 1) else
                     [0.0102, 0.0072, 0.0042, 0.0060, 0.0140,
                      0.0160, 0.0150, 0.0130, 0.0110, 0.0080])
-        _grad_s = E("MOUTH_REST_GRAD_S", 0.95)
+        _grad_s = E("MOUTH_REST_GRAD_S", 0.80) # parede-selo: repouso mais baixo; 0.95 = anterior
         _bag_rest_s = E("MOUTH_BAG_REST_S", 0.22) # oval-espinho: lamina da bolsa achatada no perfil; 0.32 = anterior
         _bag_rest_z = E("MOUTH_BAG_REST_Z", -0.024) - 0.0015 * _pq - 0.006 * _sc # oval-espinho: bolsa recuada, espinho vermelho some do perfil (sonda esconder bolsa); morph compensa, aberto igual; -0.009 = anterior
         # Repouso com massa (cena neutra 2a rodada): loops externos
@@ -1198,7 +1244,17 @@ if E("REBUILD_BOCA", 1):
                 ca, sa = math.cos(a), math.sin(a)
                 _sp = E("MOUTH_SHAPE_P", 0.70) # 0.0.5ib boca superelipse cantos/abertura
                 x = math.copysign(abs(ca) ** _sp, ca) * rx * _sx
-                y = _cy + math.copysign(abs(sa) ** _sp, sa) * _rest_half(li, ry) * (1.10 if sa > 0 else 0.95)
+                # Forma labial (2026-12-22 parede-selo): oval uniforme
+                # 50mm cor media 0,90/0,56/0,52 lia placa rosa (sonda
+                # esconder skin.lips: placa some, parede fica). Canto
+                # afina, superior menor que inferior, linha central
+                # escura, canto funde na pele. HF_LIP_FORM=0 identico.
+                _lf = E("LIP_FORM", 1.2) # parede-selo default; 0 = anterior
+                _lff = 1.0
+                if _lf and li in (1, 2):
+                    _lff = (1.0 - 0.38 * _lf * abs(ca) ** 3) \
+                        * (1.0 - 0.15 * _lf if sa > 0 else 1.0 + 0.02 * _lf)
+                y = _cy + math.copysign(abs(sa) ** _sp, sa) * _rest_half(li, ry) * (1.10 if sa > 0 else 0.95) * _lff
                 if li <= 2:
                     sz = float(skin_z_at(np.array([[x, y]]))[0])
                     zz = sz + (0.0002 if li == 0 else (0.0004 if li == 1 else -0.0002))
@@ -1241,6 +1297,14 @@ if E("REBUILD_BOCA", 1):
                 _bl = E("MOUTH_BAG_LIGHT", 0.55)
                 if _bl and li >= 4:
                     _cc = tuple(_cc[k] * (1.0 - _bl) + (0.44, 0.13, 0.14)[k] * _bl for k in range(3))
+                if _lf and li in (1, 2):
+                    _dkc = 0.45 * _lf * (1.0 - abs(sa)) ** 2
+                    _cc = tuple(_cc[k] * (1.0 - _dkc) + (0.62, 0.28, 0.27)[k] * _dkc for k in range(3))
+                    _cnf = 0.50 * _lf * abs(ca) ** 4
+                    _cc = tuple(_cc[k] * (1.0 - _cnf) + (0.95, 0.72, 0.68)[k] * _cnf for k in range(3))
+                    if sa < -0.5:
+                        _hl = 0.18 * _lf * (-sa - 0.5) * 2.0
+                        _cc = tuple(min(_cc[k] * (1.0 - _hl) + (0.98, 0.74, 0.70)[k] * _hl, 1.0) for k in range(3))
                 out_c.append([_cc[0], _cc[1], _cc[2], 1.0])
             return out_v, out_c
         def _b_delta(vs, loop0):
@@ -1253,7 +1317,12 @@ if E("REBUILD_BOCA", 1):
                 prof = 1.0 - E("MOUTH_OPEN_PROF", 0.18) * abs(ca) ** 2
                 _dn = E("MOUTH_UP_OPEN", 0.55) if sa > 0 else E("MOUTH_DN_OPEN", 0.70) # cena neutra 4: mandibula desce, labio sup. fica # 0.0.5ij rim abre no diametro haste
                 target_y = _open_ry[li] * E("MOUTH_OPEN_S", 0.82) * _dn # 0.0.5il fenda funda: +12,2% altura, rosto neutro intacto
-                rest_y = _rest_half(li, _loops[li][1]) * (1.10 if sa > 0 else 0.95)
+                _lf2 = E("LIP_FORM", 1.2)
+                _lff2 = 1.0
+                if _lf2 and li in (1, 2):
+                    _lff2 = (1.0 - 0.38 * _lf2 * abs(ca) ** 3) \
+                        * (1.0 - 0.15 * _lf2 if sa > 0 else 1.0 + 0.02 * _lf2)
+                rest_y = _rest_half(li, _loops[li][1]) * (1.10 if sa > 0 else 0.95) * _lff2
                 out_a[i, 1] = vs_a[i, 1] + sa * max(target_y - rest_y, 0.0) * prof
                 out_a[i, 0] = vs_a[i, 0] * (1.0 + E("MOUTH_OPEN_SX", 0.5) * prof)
                 if li <= 3:
