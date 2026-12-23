@@ -1372,7 +1372,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			drop.mesh = dsph
 			# O fio do queixo ja tem leitura forte: mantem o material original
 			# quando os fios labio->glande e a gota ganham opacidade na retirada.
-			drop.material_override = gloss_mat if i == 0 or i == 4 else (saliva_mat.duplicate() if i == 5 else saliva_mat)
+			drop.material_override = gloss_mat if i == 0 or i == 4 else (saliva_mat.duplicate() if i == 2 or i == 5 else saliva_mat)
 			drop.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			add_child(drop)
 			_saliva.append(drop)
@@ -1719,17 +1719,24 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# gotas no jogo, declarado). Dose vb/alpha remedida na folha
 		# (env SALIVA_VB/SALIVA_A p/ variante; default julgado).
 		_saliva[1].visible = false
-		_saliva[2].visible = false
+		# _saliva[2] vira a gota pendente (abaixo); _saliva[5] o pescoco.
 		if _saliva_bridge == null:
 			var vb_env := OS.get_environment("SALIVA_VB")
-			# Dose remedida na folha: hold e o teto real de volume
-			# (default 0,9 mm3 = raio 0,03 mm subpixel); hold8/vb8
-			# engrossa mas nao rompe no ciclo; hold2/vb2 rompe e
-			# renasce (medido na sequencia) -- comportamento fisico
-			# manda, leitura segue fina igual ao fio anterior.
+			# Dose remedida na folha (saliva-still 2026-12-22):
+			# hold2/vb2 zerava o filme das pontas (vb=hold: a ponte
+			# bebe o filme inteiro, pe/gota somem) e o fio media
+			# 0,06-0,11 mm de diametro na retirada = 0,2 px, invisivel
+			# no still. Variantes vb4,5/11 ainda liam ~100 px de diff
+			# (fio deitado na haste camufla); a leitura veio de
+			# hold>vb (filme nas pontas), vb25 (drool real ~0,025 ml,
+			# fio ~0,67 mm com contas), lam0,8 (drenagem capilar
+			# viscoelastica lenta: fio persiste segundos, nao 0,16 s),
+			# sag0,10 (barriga do fio sob a silhueta da haste) e a
+			# gota pendente abaixo. rc0,06 rompe antes do fio virar
+			# linha invisivel eterna.
 			_saliva_bridge = SalivaBridgeScript.new(
-				{&"vb": float(vb_env) if vb_env != "" else 2.0,
-				&"hold": 2.0})
+				{&"vb": float(vb_env) if vb_env != "" else 25.0,
+				&"hold": 34.0, &"lam": 0.8, &"rc": 0.06, &"sag": 0.10})
 			_saliva_bridge.add_bridge("labio_haste")
 			_saliva_mesh_mi = MeshInstance3D.new()
 			_saliva_mesh_mi.name = "SalivaBridge"
@@ -1739,9 +1746,15 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			bridge_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 			var alpha_env := OS.get_environment("SALIVA_A")
 			bridge_mat.albedo_color = Color(0.94, 0.99, 1.0,
-				float(alpha_env) if alpha_env != "" else 0.30)
+				float(alpha_env) if alpha_env != "" else 0.50)
 			bridge_mat.roughness = 0.03
 			bridge_mat.metallic_specular = 1.0
+			# Emissao leve igual aos outros elementos de saliva:
+			# sem ela o fio translucido some contra a haste na luz
+			# do jogo (especular sozinho nao le no still).
+			bridge_mat.emission_enabled = true
+			bridge_mat.emission = Color(0.55, 0.72, 0.85)
+			bridge_mat.emission_energy_multiplier = 0.05
 			bridge_mat.render_priority = 10
 			_saliva_mesh_mi.material_override = bridge_mat
 			_saliva_mesh_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -1749,17 +1762,24 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			# (sonda folha: dose vb14/alpha0,5 nao mudava 1 px).
 			_saliva_mesh_mi.custom_aabb = AABB(Vector3(-2, -2, -2), Vector3(4, 4, 4))
 			add_child(_saliva_mesh_mi)
-		# Ancora A = canto do labio do lado da camera (sonda folha:
-		# ancora sob a haste ficava ocluida, ponte invisivel mesmo
-		# com vb14/alpha0,5); B desliza pela superficie visivel da
-		# haste exposta na retirada.
-		var lip_corner := ring_c - axis * 0.010 + cam_radial * (ring_r * 0.95) \
-			- upv * (ring_r * 0.45)
-		var anchor_a := lip_corner * 1000.0
-		# Separacao segue shallow MEDIDO (engajamento), nao wet_exit
-		# de fase (sonda: wet_exit=0 na retirada canonica t=0,95).
-		var anchor_b := (lip_corner - axis * (0.0005 + 0.030 * shallow)
-			+ gravity_dir * (0.008 * shallow)) * 1000.0
+		# Ancora A = labio inferior sob a haste; B = parte de baixo
+		# da haste exposta. Sonda folha saliva-still: ancora no canto
+		# do labio deitava o fio sobre a superficie da haste e ele
+		# camuflava (diff ~100 px mesmo com vb200/alpha1, so a ponta
+		# aparecia sob a haste). Pendurado sob a haste, o fio le
+		# contra fundo/peito com flecha e contas, igual a ref.
+		# Na funda A e B coincidem (labio selado na haste, gap
+		# 0,5 mm < dc: nasce por contato); na retirada B desliza
+		# pela haste molhada recem-exposta seguindo shallow MEDIDO
+		# (engajamento), nao wet_exit de fase (sonda: wet_exit=0 na
+		# retirada canonica t=0,95), e desce um pouco pela gravidade
+		# (filme escorre p/ a parte de baixo da haste).
+		var lip_low := ring_c - axis * 0.006 - upv * (ring_r * 0.92) \
+			+ cam_radial * (ring_r * 0.38)
+		var anchor_a := lip_low * 1000.0
+		var anchor_b := (lip_low - axis * (0.0005 + 0.034 * shallow)
+			- cam_radial * (ring_r * 0.10 * shallow)
+			+ gravity_dir * (0.010 * shallow)) * 1000.0
 		if not _saliva_init:
 			_saliva_init = true
 			for _i in 60:
@@ -1794,15 +1814,66 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		_saliva[4].global_transform = Transform3D(
 			Basis(side * 0.0015, upv * 0.0009, axis * gloss_len * 0.28), # olhos21
 			ring_c - axis * (0.085 + gloss_len * 0.35) - upv * (ring_r * 0.30) + cam_radial * (ring_r * 0.86))
-		# 5: fio escorrendo do queixo (ref: saliva pingando do queixo)
-		# R8: acompanha a retirada (fio do queixo cresce com a haste
-		# recem-exposta e recolhe ao romper).
-		var chin_len := ((0.009 + 0.022 * shallow) * wet) + 0.010 * fluid_phys \
-			+ 0.012 * wet_exit * (1.0 - 0.5 * snap)
-		var chin_anchor := ring_c + axis * 0.012 + cam_radial * (ring_r * 0.48) - upv * (ring_r * 1.02)
+		# Gota pendente + pescoco (_saliva[2]/[5], saliva-still):
+		# o fio do queixo por fase sai; entra a gota que forma no
+		# labio inferior alimentada pelo filme (taxa segue a saliva
+		# fisica do canal), destaca quando o volume vence a retencao
+		# capilar (Vcrit ~55 mm3 p/ contato de ~2 mm: gota de
+		# ~4,7 mm, legivel no still sem virar icicle), cai so pela
+		# gravidade alongando com volume conservado e achata ao
+		# tocar o peito (queda de ~60 mm ate a superficie abaixo do
+		# queixo nesta pose, aproximacao declarada), some no filme
+		# e o ciclo recomeca. Pescoco afina conforme V->Vcrit.
+		var drop_anchor := lip_low - axis * 0.018 + cam_radial * (ring_r * 0.22)
+		var vcrit := 55.0
+		if _drop_mode == 0:
+			_drop_vol += 26.0 * saliva_phys * _face_dt
+			var r_form := pow(3.0 * _drop_vol / (4.0 * PI), 1.0 / 3.0) * 0.001
+			_drop_pos = drop_anchor + gravity_dir * (r_form * 0.85)
+			if _drop_vol >= vcrit:
+				_drop_mode = 1
+				_drop_vel = 0.0
+		elif _drop_mode == 1:
+			_drop_vel += 9.8 * _face_dt
+			_drop_pos += gravity_dir * (_drop_vel * _face_dt)
+			if _drop_pos.y < drop_anchor.y - 0.060:
+				_drop_mode = 2
+				_drop_fade = 0.0
+		else:
+			_drop_fade += _face_dt
+			if _drop_fade > 0.6:
+				_drop_mode = 0
+				_drop_vol = 4.0
+		var drop_r := pow(3.0 * _drop_vol / (4.0 * PI), 1.0 / 3.0) * 0.001
+		var drop_sy := 1.15
+		var drop_alpha := 0.55
+		if _drop_mode == 1:
+			drop_sy = 1.0 + minf(_drop_vel * 0.45, 0.75)
+		elif _drop_mode == 2:
+			drop_sy = 0.32
+			drop_alpha = 0.55 * (1.0 - _drop_fade / 0.6)
+		var drop_sxz := drop_r / sqrt(drop_sy)
+		_saliva[2].visible = _drop_vol > 6.0
+		_saliva[2].global_transform = Transform3D(
+			Basis(strand_side * drop_sxz, gravity_dir * (drop_r * drop_sy),
+				strand_axis * drop_sxz), _drop_pos)
+		var drop_mat := _saliva[2].material_override as StandardMaterial3D
+		drop_mat.albedo_color.a = drop_alpha
+		drop_mat.emission_energy_multiplier = 0.06
+		# Pescoco labio->gota so enquanto forma; afina ate romper.
+		var neck_frac := clampf(_drop_vol / vcrit, 0.0, 1.0)
+		var neck_r := lerpf(0.0011, 0.00035, neck_frac)
+		var neck_top := lip_low + cam_radial * 0.004
+		var neck_bot := _drop_pos - gravity_dir * (drop_r * drop_sy * 0.7)
+		var neck_mid := (neck_top + neck_bot) * 0.5
+		var neck_half := maxf(neck_top.distance_to(neck_bot) * 0.5, 0.0005)
+		_saliva[5].visible = _drop_mode == 0 and _drop_vol > 6.0
 		_saliva[5].global_transform = Transform3D(
-			Basis(strand_side * 0.0010, gravity_dir * chin_len * 0.34, strand_axis * 0.0010),
-			chin_anchor + gravity_dir * chin_len * 0.34)
+			Basis(strand_side * neck_r, gravity_dir * neck_half,
+				strand_axis * neck_r), neck_mid)
+		var neck_mat := _saliva[5].material_override as StandardMaterial3D
+		neck_mat.albedo_color.a = 0.50
+		neck_mat.emission_energy_multiplier = 0.05
 	if has_meta("seal_log"):
 		print("[anel] raio_mm ", snapped(ring_r * 1000.0, 0.1), " haste_mm ", snapped(shaft_r * 1000.0, 0.1),
 			" proj_mm ", snapped(ring_proj * 1000.0, 0.1),

@@ -657,6 +657,17 @@ var _mouth_init := false
 var _saliva_bridge = null
 var _saliva_mesh_mi: MeshInstance3D = null
 var _saliva_init := false
+## Gota pendente (saliva-still 2026-12-22): forma no labio inferior
+## alimentada pelo filme molhado, destaca quando o volume vence a
+## retencao capilar, cai pela gravidade alongando (volume conservado
+## no alongamento) e achata ao tocar o peito. Nada por fase autorada:
+## formacao segue saliva fisica, destaque segue volume, queda segue g.
+## Comeca com 30 mm3: a boca ja entra molhada na pose (declarado).
+var _drop_vol := 30.0 ## mm3
+var _drop_mode := 0 ## 0 formando, 1 caindo, 2 achatada no peito
+var _drop_pos := Vector3.ZERO
+var _drop_vel := 0.0 ## m/s, so gravidade
+var _drop_fade := 0.0 ## s no modo achatada
 var _face_dt := 1.0 / 60.0 ## dt do quadro p/ selo (sem dt na assinatura)
 ## Camada fisica V4 (pose autorada = alvo, fisica por cima):
 ## mandibula como mola-amortecedor de contato, limite duro de
@@ -822,6 +833,8 @@ func face_live_state() -> Dictionary:
 		st["saliva_thinnest_mm"] = float(_saliva_bridge.thinnest[0])
 		st["saliva_breaks"] = _saliva_bridge.breaks.size()
 		st["saliva_total_mm3"] = _saliva_bridge.total()
+	st["drop_vol_mm3"] = _drop_vol
+	st["drop_mode"] = _drop_mode
 	return st
 
 

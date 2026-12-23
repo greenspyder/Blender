@@ -117,9 +117,22 @@ func profile(s: int) -> PackedFloat64Array:
 	for i in _n:
 		var u := float(i) / (_n - 1)
 		var r := rad[0] if i == 0 else (rad[_n - 2] if i == _n - 1 else 0.5 * (rad[i] + rad[i - 1]))
-		var foot := minf(0.55, 0.9 * sqrt(maxf(_film[s][0], 0.0))) * exp(-u * _n / 1.1) \
-			+ minf(0.55, 0.9 * sqrt(maxf(_film[s][1], 0.0))) * exp(-(1.0 - u) * _n / 1.1)
-		out.append(minf(0.45, r) + 0.8 * foot)
+		# Teto do pe = gota do filme da ponta: filme de 2 mm3 vira
+		# gota de raio ~0,78 mm ((3V/4PI)^(1/3)); o teto antigo de
+		# 0,55 mm era dose do sandbox e achatava a gota legivel.
+		var foot := minf(0.85, 0.9 * sqrt(maxf(_film[s][0], 0.0))) * exp(-u * _n / 1.1) \
+			+ minf(0.85, 0.9 * sqrt(maxf(_film[s][1], 0.0))) * exp(-(1.0 - u) * _n / 1.1)
+		# Contas (beads-on-string): fio esticado concentra volume em
+		# gotas ao longo do comprimento e afina o pescoco entre elas
+		# -- e assim que saliva le no still, nao como tubo uniforme
+		# (tubo uniforme fino some; grosso vira icicle). So com a
+		# ponte esticada; ponte curta fica lisa.
+		var gap := _a[s].distance_to(_b[s]) if s < _a.size() else 0.0
+		var stretch := clampf((gap - 6.0) / 18.0, 0.0, 1.0)
+		var bead := exp(-pow((u - 0.38) / 0.10, 2.0)) \
+			+ 0.75 * exp(-pow((u - 0.70) / 0.09, 2.0))
+		var rr := minf(0.65, r) * (1.0 + stretch * (1.30 * bead - 0.35))
+		out.append(maxf(rr, 0.0) + 0.8 * foot)
 	return out
 
 
