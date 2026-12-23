@@ -3537,3 +3537,59 @@ if E('PATCH_CACOS', 2):
         _f.write(struct.pack('<I', len(_bin13)) + b'BIN\x00')
         _f.write(bytes(_bin13))
     print('PATCH_CACOS etapa final aplicada mode', _mode13, OUT)
+
+# min/max saem do buffer quantizado (float32/int), nao da reducao
+# float64. O BIN da arvore 0d5d318d ja coincidia com o rebake; o
+# JSON divergia na ultima casa do accessor do sulco (mesmo float32).
+# Relido do BIN, o rebake fica deterministico.
+def _canon_minmax(path):
+    _raw = open(path, 'rb').read()
+    _ln = struct.unpack('<I', _raw[12:16])[0]
+    _gj = json.loads(_raw[20:20 + _ln])
+    _boff = 20 + _ln
+    _bln = struct.unpack('<I', _raw[_boff:_boff + 4])[0]
+    _bb = _raw[_boff + 8:_boff + 8 + _bln]
+    _dt = {5120: 'i1', 5121: 'u1', 5122: '<i2', 5123: '<u2',
+           5125: '<u4', 5126: '<f4'}
+    _nc = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4,
+           'MAT2': 4, 'MAT3': 9, 'MAT4': 16}
+    for _a in _gj['accessors']:
+        if 'min' not in _a or 'bufferView' not in _a:
+            continue
+        if _a['componentType'] not in _dt or _a['type'] not in _nc:
+            continue
+        _bv = _gj['bufferViews'][_a['bufferView']]
+        _dty = np.dtype(_dt[_a['componentType']])
+        _n = _nc[_a['type']]
+        _cnt = _a['count']
+        _base = _bv.get('byteOffset', 0) + _a.get('byteOffset', 0)
+        _stride = _bv.get('byteStride', _n * _dty.itemsize)
+        _item = _n * _dty.itemsize
+        if _stride == _item:
+            _vals = np.frombuffer(_bb, dtype=_dty, count=_cnt * _n,
+                                  offset=_base).reshape(_cnt, _n)
+        else:
+            _vals = np.empty((_cnt, _n), dtype=_dty)
+            for _r in range(_cnt):
+                _o = _base + _r * _stride
+                _vals[_r] = np.frombuffer(_bb[_o:_o + _item], dtype=_dty, count=_n)
+        if _a['componentType'] == 5126:
+            _mn = [float(np.float32(v)) for v in _vals.min(0)]
+            _mx = [float(np.float32(v)) for v in _vals.max(0)]
+        else:
+            _mn = [int(v) for v in _vals.min(0)]
+            _mx = [int(v) for v in _vals.max(0)]
+        if _n == 1 and not isinstance(_a['min'], list):
+            _a['min'], _a['max'] = _mn[0], _mx[0]
+        else:
+            _a['min'], _a['max'] = _mn, _mx
+    _js = json.dumps(_gj, separators=(',', ':')).encode()
+    _js += b' ' * ((-len(_js)) % 4)
+    with open(path, 'wb') as _f:
+        _f.write(b'glTF' + struct.pack('<II', 2, 12 + 8 + len(_js) + 8 + len(_bb)))
+        _f.write(struct.pack('<I', len(_js)) + b'JSON' + _js)
+        _f.write(struct.pack('<I', len(_bb)) + b'BIN\x00')
+        _f.write(_bb)
+
+_canon_minmax(OUT)
+

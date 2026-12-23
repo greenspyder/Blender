@@ -50,6 +50,13 @@ provado na commitagem: rebake limpo `A=0,22`, env vazia, só
 defaults do repo, byte-idêntico ao GLB da árvore
 (`73392187bcbffa12094d90e488ffac21`, `cmp` limpo; md5 anterior
 `8d8a98b3…` = mesmo bake com `BUTT_ARC=0`, provado 2026-12-23).
+**min/max determinístico (2026-12-23, gate f5753017):** o rebake
+`A=0,22` tinha o mesmo BIN que `0d5d318d` e o JSON divergia na
+última casa do `min`/`max` de um accessor do sulco (mesmo
+`float32`). O bake agora relê `min`/`max` do buffer quantizado.
+Rebake duplo byte-idêntico `f575301745680b5eeb7baafc3ef82bd3`;
+BIN idêntico a `0d5d318d`; folha dois drives idêntica à da
+árvore anterior.
 **Etapa final `BUTT_ARC=1,5` (2026-12-23, nádegas perfil):** arco de
 perfil só em z por altura de repouso (x/y intocados = frente/trás
 preservadas), depois do `FACE_FIX`; `BUTT_ARC=0` é sonda.
