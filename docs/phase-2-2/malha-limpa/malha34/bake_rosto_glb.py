@@ -1892,3 +1892,117 @@ if E('BUTT_ARC2', 1):
         _f.write(struct.pack('<I', len(_bin)) + b'BIN\x00' + bytes(_bin))
     print('BUTT_ARC2 etapa final aplicada dose', _dose2,
           'verts', _moved2, OUT)
+
+# Massa da nadega y/x (2026-12-23, nadega-massa): BUTT_ARC2 so z
+# deixou amazon/ass/cum diagonal/blob -- massa alongada em y le
+# prancha diagonal no perfil flexionado (flexoff quase igual:
+# dono e forma de repouso+pose, nao campo/pesos). Aqui a banda
+# posterior comprime em y p/ o centro da coroa (yc 0,99, ky 0,30)
+# e remodela x (coroa +6mm, ombros -5mm: tras oval, sulco 0,45
+# p/ nao arrastar vagina/anus assentados). Variantes folha:
+# y0,18 e y0,18+x sutis, y0,30+x ganho claro amazon/ass perfil
+# com frente/tras preservadas, y0,42+x pinca cum/opening
+# (rejeitada). Normais da banda recalculadas (blend 0,7).
+# BUTT_MASS=0 = sonda (reproduz gate anterior e9c4cdf1).
+if E('BUTT_MASS', 1):
+    _dose3 = E('BUTT_MASS', 1)
+    _ky3 = 0.30 * _dose3
+    _kx3 = 1.0 * _dose3
+    def _smooth3(a, b, x):
+        t = min(1.0, max(0.0, (x - a) / (b - a)))
+        return t * t * (3 - 2 * t)
+    _d = open(OUT, 'rb').read()
+    _ln = struct.unpack('<I', _d[12:16])[0]
+    _g = json.loads(_d[20:20 + _ln])
+    _off = 20 + _ln
+    _bln = struct.unpack('<I', _d[_off:_off + 4])[0]
+    _bin = bytearray(_d[_off + 8:_off + 8 + _bln])
+    _COMP3 = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
+    _FMT3 = {5126: 'f', 5123: 'H', 5125: 'I', 5121: 'B', 5120: 'b'}
+    def _read3(i):
+        a = _g['accessors'][i]; bv = _g['bufferViews'][a['bufferView']]
+        comp = _COMP3[a['type']]; fmt = _FMT3[a['componentType']]
+        stride = bv.get('byteStride', comp * struct.calcsize(fmt))
+        base = bv.get('byteOffset', 0) + a.get('byteOffset', 0)
+        return [list(struct.unpack_from('<' + fmt * comp, _bin,
+                                        base + k * stride))
+                for k in range(a['count'])], base, stride
+    def _write3(base, stride, rows):
+        for k, r in enumerate(rows):
+            struct.pack_into('<' + 'f' * len(r), _bin,
+                             base + k * stride, *r)
+    _moved3 = 0
+    for _node in _g['nodes']:
+        if _node.get('name') not in ('body.011', 'dress.001',
+                                     'panties.001', 'body.010'):
+            continue
+        if 'mesh' not in _node:
+            continue
+        for _prim in _g['meshes'][_node['mesh']]['primitives']:
+            if 'NORMAL' not in _prim['attributes']:
+                continue
+            _pos, _pb, _ps = _read3(_prim['attributes']['POSITION'])
+            _nor, _nb, _ns = _read3(_prim['attributes']['NORMAL'])
+            _mv = 0
+            for _i, _p in enumerate(_pos):
+                _x, _y, _z = _p
+                if _y < 0.68 or _y > 1.30 or abs(_x) > 0.24:
+                    continue
+                _mask = (1 - _smooth3(-0.28, -0.02, _nor[_i][2])) \
+                    * (1 - _smooth3(0.19, 0.24, abs(_x))) \
+                    * _smooth3(0.68, 0.80, _y) \
+                    * (1 - _smooth3(1.18, 1.30, _y)) \
+                    * (0.45 + 0.55 * _smooth3(0.01, 0.07, abs(_x)))
+                if _mask <= 0.001:
+                    continue
+                _dy = -(_y - 0.99) * _ky3 * _mask
+                _crown = math.exp(-((_y - 0.99) / 0.13) ** 2) \
+                    * math.exp(-((abs(_x) - 0.10) / 0.06) ** 2)
+                _shoulder = (math.exp(-((_y - 0.80) / 0.09) ** 2)
+                             + math.exp(-((_y - 1.18) / 0.09) ** 2)) \
+                    * math.exp(-((abs(_x) - 0.13) / 0.07) ** 2)
+                _dx = (1 if _x >= 0 else -1) * _kx3 \
+                    * (0.006 * _crown - 0.005 * _shoulder) * _mask
+                if abs(_dy) > 1e-6 or abs(_dx) > 1e-6:
+                    _pos[_i][1] += _dy; _pos[_i][0] += _dx; _mv += 1
+            if not _mv:
+                continue
+            if 'indices' in _prim and _node.get('name') == 'body.011':
+                _idx = [q[0] for q in _read3(_prim['indices'])[0]]
+                _acc = [[0.0, 0.0, 0.0] for _ in _pos]
+                for _t in range(0, len(_idx), 3):
+                    _a, _b, _c = _idx[_t:_t + 3]
+                    _pa, _pb2, _pc = _pos[_a], _pos[_b], _pos[_c]
+                    _u = [_pb2[k] - _pa[k] for k in range(3)]
+                    _v = [_pc[k] - _pa[k] for k in range(3)]
+                    _n = [_u[1]*_v[2]-_u[2]*_v[1],
+                          _u[2]*_v[0]-_u[0]*_v[2],
+                          _u[0]*_v[1]-_u[1]*_v[0]]
+                    for _j in (_a, _b, _c):
+                        for _k in range(3):
+                            _acc[_j][_k] += _n[_k]
+                for _i, _p in enumerate(_pos):
+                    if 0.66 < _p[1] < 1.32 and abs(_p[0]) < 0.24 \
+                            and _nor[_i][2] < -0.02:
+                        _n = _acc[_i]
+                        _L = math.sqrt(sum(v * v for v in _n))
+                        if _L > 0:
+                            if sum(_n[k] * _nor[_i][k]
+                                   for k in range(3)) < 0:
+                                _n = [-v for v in _n]
+                            _m = [_nor[_i][k] * 0.3 + (_n[k] / _L) * 0.7
+                                  for k in range(3)]
+                            _L2 = math.sqrt(sum(v * v for v in _m))
+                            _nor[_i] = [v / _L2 for v in _m]
+            _write3(_pb, _ps, _pos)
+            _write3(_nb, _ns, _nor)
+            _moved3 += _mv
+    _js = _d[20:20 + _ln]
+    _bin += b'\x00' * ((4 - len(_bin) % 4) % 4)
+    _total = 12 + 8 + len(_js) + 8 + len(_bin)
+    with open(OUT, 'wb') as _f:
+        _f.write(struct.pack('<III', 0x46546C67, 2, _total))
+        _f.write(struct.pack('<I', len(_js)) + b'JSON' + _js)
+        _f.write(struct.pack('<I', len(_bin)) + b'BIN\x00' + bytes(_bin))
+    print('BUTT_MASS etapa final aplicada dose', _dose3,
+          'verts', _moved3, OUT)

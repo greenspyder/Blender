@@ -77,7 +77,14 @@ reproduz `8e1d90a9…` byte-idêntico. Pesos sondados e rejeitados
 na mesma rodada (difusão geodésica, shift p/ DEF-ass, ambos:
 perfil quase igual — diagonal é forma+pose, não transição).
 Desenho runtime segue emoldurado pela pele; contato/abertura
-seguem runtime, nunca congelados. Não declare o
+seguem runtime, nunca congelados.
+**Etapa final `BUTT_MASS=1` (2026-12-23, nadega-massa):** massa
+da banda posterior remodelada em y/x (compressao y p/ coroa
+yc 0,99 ky 0,30, coroa x +6 mm/ombros -5 mm, sulco 0,45,
+normais blend 0,7) -- amazon/ass perfil convexo mais curto,
+frente/tras preservadas; y0,18 sutil e y0,42 pinca (rejeitadas
+na folha). GLB da arvore `0c9e947ad621aa5a4ddafaa380c4c168`,
+`BUTT_MASS=0` reproduz `e9c4cdf1...` byte-identico. Não declare o
 caminho ausente sem conferir `git ls-tree -r HEAD <caminho>`
 (sparse-checkout engana).
 
