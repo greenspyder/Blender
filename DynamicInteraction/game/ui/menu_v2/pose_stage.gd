@@ -1511,9 +1511,14 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		var _padh_env := OS.get_environment("PAD_H")
 		var pad_h := (0.0075 + 0.0025 * mouth_phys) * (float(_padh_env) if _padh_env != "" else 0.35) # noite2: 0.78 lia disco rosa sobre a haste na retirada; fita fina no plano de contato le labio (folha varE)
 		var contact_c: Vector3 = (origin - axis * 0.010).lerp(fr["lip_c"], 0.35) - upv * 0.002 # 0.0.5hq centro sobe, labio superior sem bico
+		# noite3: cobertura radial superior na retirada -- so o pad
+		# superior ganha massa e desce p/ a haste (gap*0.84, folha varJ); inferior
+		# segue fita fina (dose nos dois lia disco rosa, varE/F).
+		var top_h := pad_h * (float(OS.get_environment("TOPPAD_H")) if OS.get_environment("TOPPAD_H") != "" else 2.2)
+		var top_gap := gap * (float(OS.get_environment("TOPPAD_GAP")) if OS.get_environment("TOPPAD_GAP") != "" else 0.84)
 		_lip_pads[0].global_transform = Transform3D(
-			Basis(side * ring_r * 1.08, upv * pad_h, axis * 0.008 * (float(OS.get_environment("PAD_AXIS")) if OS.get_environment("PAD_AXIS") != "" else 0.5)),
-			contact_c + upv * gap + cam_radial0 * ring_r * (float(OS.get_environment("PAD_CAM")) if OS.get_environment("PAD_CAM") != "" else 0.0) - axis * (0.002 + 0.001 * maxf(lip_pull, 0.0))) # 0.0.5hv projecao teto 1mm
+			Basis(side * ring_r * 1.08, upv * top_h, axis * 0.008 * (float(OS.get_environment("PAD_AXIS")) if OS.get_environment("PAD_AXIS") != "" else 0.5)),
+			contact_c + upv * top_gap + cam_radial0 * ring_r * (float(OS.get_environment("TOPPAD_CAM")) if OS.get_environment("TOPPAD_CAM") != "" else 0.22) - axis * (0.002 + 0.001 * maxf(lip_pull, 0.0))) # 0.0.5hv projecao teto 1mm
 		_lip_pads[1].global_transform = Transform3D(
 			Basis(side * ring_r * 0.97, upv * (pad_h * 1.05), axis * 0.007 * (float(OS.get_environment("PAD_AXIS")) if OS.get_environment("PAD_AXIS") != "" else 0.5)),
 			contact_c - upv * (gap * 0.82 + 0.002 * mouth_phys) + cam_radial0 * ring_r * (float(OS.get_environment("PAD_CAM")) if OS.get_environment("PAD_CAM") != "" else 0.0) - axis * (0.002 + 0.001 * maxf(lip_pull, 0.0))) # 0.0.5hq inferior grudado haste
