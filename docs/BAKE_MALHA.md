@@ -296,6 +296,23 @@ arvore `3d15ca58e95a506d89da2d12d8e5f49a`;
 dois sentidos, A=0,22). Residual: fenda escura canto direito
 na retirada frente/3-4, labio inferior vermelho um pouco
 pendurado na funda frente, parede olho-boca segue.
+**Degrau polo inferior amazon `POLE=1` default (2026-12-23,
+degrau-amazon, rebase sobre boca 879ae99):** sonda surf0red
+cobre ponta+furo do perfil, morphoff/flexoff/sulcooff mantem
+= prim0 fonte; envelope posterior salta y0,84 z-0,106 ->
+y0,86 z-0,155, polo esparso (2-4 verts/faixa). Etapa final
+smooth laplaciano soldado `POLE_MODE=1 POLE_ITER=16` na
+mascara polo inferior (|x|0,035-0,21, y0,74-0,97, z<-0,05;
+sulco/massa protegidos, normais recalculadas na regiao).
+Rejeitados: lift (achata), pesos coxa<->ass (ponta mais
+aguda), mascara medial (cacos no sulco). Folha: amazon
+perfil furo/degrau somem e borda arredonda, tras dobra mais
+lisa (ponta medial residual), opening/cum/ride polo mais
+redondo, frente/ass/blow ~diff 0, medidas intactas. GLB da
+arvore `56b44ae6...`; `POLE=0` reproduz `3d15ca58...`
+byte-identico (gate dois sentidos, A=0,22). Residual: ponta
+medial amazon tras, dedos contorno preto cum, lateral
+ride 22,2/amazon 16,4, cacos rosa cum.
 **Teto do relevo do sulco (2026-12-23, sulco-relief):**
 `SULCO_RELIEF` 1,6/2,2 e largura do assento `SULCO_HW`
 1,4/1,7 (novo env, default 1 = gate `ba4cfdda...`

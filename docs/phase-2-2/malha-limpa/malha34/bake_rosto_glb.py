@@ -3260,3 +3260,187 @@ if E('HIP_BRIDGE', 1):
         _f.write(bytes(_bin11))
     print('HIP_BRIDGE etapa final aplicada inset_mm',
           _inset11 * 1000, 'verts+', _added11, OUT)
+
+# Degrau polo inferior amazon (2026-12-23): ponta da nadega
+# prim0 (sonda surf0red cobre ponta+furo perfil; morphoff/
+# flexoff/sulcooff mantem). Envelope posterior salta
+# y0,84 z-0,106 -> y0,86 z-0,155, polo esparso (2-4
+# verts/faixa x0,07-0,15) = degrau/ponta na fonte exposta
+# quando a coxa flexiona na amazon. Etapa final POLE:
+# mascara polo inferior (|x|0,035-0,21, y0,76-0,97,
+# z<-0,05; sulco x<0,035 e massa y>0,97 protegidos).
+# POLE_MODE 1=smooth laplaciano soldado, 2=lift/in,
+# 3=peso coxa->DEF-ass, 4=peso ass/pelve->coxa.
+# POLE=0 reproduz o gate anterior (7f775a2d) byte-identico.
+if E('POLE', 1):
+    _mode12 = int(E('POLE_MODE', 1))
+    _d12 = open(OUT, 'rb').read()
+    _ln12 = struct.unpack('<I', _d12[12:16])[0]
+    _g12 = json.loads(_d12[20:20 + _ln12])
+    _off12 = 20 + _ln12
+    _bln12 = struct.unpack('<I', _d12[_off12:_off12 + 4])[0]
+    _bin12 = bytearray(_d12[_off12 + 8:_off12 + 8 + _bln12])
+    def _acc12(i):
+        a = _g12['accessors'][i]
+        bv = _g12['bufferViews'][a['bufferView']]
+        comp = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3,
+                'VEC4': 4}[a['type']]
+        dt = {5126: 'f4', 5123: 'u2', 5125: 'u4',
+              5121: 'u1'}[a['componentType']]
+        stride = bv.get('byteStride',
+                        comp * np.dtype(dt).itemsize)
+        base = bv.get('byteOffset', 0) + a.get('byteOffset', 0)
+        return np.lib.stride_tricks.as_strided(
+            np.frombuffer(bytes(_bin12), dtype=dt, count=1,
+                          offset=base),
+            shape=(a['count'], comp),
+            strides=(stride, np.dtype(dt).itemsize)).copy(), base, stride, dt
+    def _write12(i, rows):
+        a = _g12['accessors'][i]
+        bv = _g12['bufferViews'][a['bufferView']]
+        comp = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3,
+                'VEC4': 4}[a['type']]
+        dt = {5126: 'f4', 5123: 'u2', 5125: 'u4',
+              5121: 'u1'}[a['componentType']]
+        stride = bv.get('byteStride',
+                        comp * np.dtype(dt).itemsize)
+        base = bv.get('byteOffset', 0) + a.get('byteOffset', 0)
+        arr = np.asarray(rows).astype(dt)
+        if stride == comp * np.dtype(dt).itemsize:
+            raw = arr.tobytes()
+            _bin12[base:base + len(raw)] = raw
+        else:
+            for r in range(len(arr)):
+                raw = arr[r].tobytes()
+                o = base + r * stride
+                _bin12[o:o + len(raw)] = raw
+        if a['type'] == 'VEC3' and dt == 'f4' and 'min' in a:
+            a['min'] = [float(v) for v in arr.min(axis=0)]
+            a['max'] = [float(v) for v in arr.max(axis=0)]
+    def _ss12(a, b, x):
+        t = np.clip((x - a) / (b - a), 0.0, 1.0)
+        return t * t * (3 - 2 * t)
+    _node12 = [n for n in _g12['nodes']
+               if n.get('name') == 'body.011'][0]
+    _pr12 = _g12['meshes'][_node12['mesh']]['primitives'][0]
+    _pos12 = _acc12(_pr12['attributes']['POSITION'])[0].astype(float)
+    _nrm12 = _acc12(_pr12['attributes']['NORMAL'])[0].astype(float)
+    _jnt12 = _acc12(_pr12['attributes']['JOINTS_0'])[0].astype(int)
+    _w12 = _acc12(_pr12['attributes']['WEIGHTS_0'])[0].astype(float)
+    _idx12 = _acc12(_pr12['indices'])[0].ravel().reshape(-1, 3)
+    _joints12 = [_g12['nodes'][j].get('name')
+                 for j in _g12['skins'][0]['joints']]
+    _ax12 = np.abs(_pos12[:, 0])
+    _mask12 = (_ss12(E('POLE_X0', 0.035), E('POLE_X1', 0.055), _ax12)
+               * (1 - _ss12(0.18, 0.22, _ax12))
+               * _ss12(E('POLE_YLO', 0.74), E('POLE_YLO', 0.74) + 0.06, _pos12[:, 1])
+               * (1 - _ss12(E('POLE_Y0', 0.90),
+                            E('POLE_Y1', 0.97), _pos12[:, 1]))
+               * _ss12(E('POLE_Z0', -0.05), E('POLE_Z1', -0.10), _pos12[:, 2]))
+    _sel12 = _mask12 > 0.001
+    if _mode12 in (1, 2):
+        _new12 = _pos12.copy()
+        if _mode12 == 1:
+            _keys12 = {}
+            _rep12 = np.zeros(len(_pos12), dtype=int)
+            for _i, _q in enumerate(_pos12):
+                _rep12[_i] = _keys12.setdefault(
+                    tuple(np.round(_q, 5)), _i)
+            _nbr12 = [set() for _ in range(len(_pos12))]
+            for _a, _b, _c in _idx12:
+                _t = (_rep12[_a], _rep12[_b], _rep12[_c])
+                for _x, _y in ((_t[0], _t[1]), (_t[1], _t[2]),
+                               (_t[2], _t[0])):
+                    if _x != _y:
+                        _nbr12[_x].add(int(_y))
+                        _nbr12[_y].add(int(_x))
+            _lam12 = E('POLE_LAM', 0.5)
+            for _it in range(int(E('POLE_ITER', 16))):
+                _src12 = _new12.copy()
+                for _i in np.where(_sel12)[0]:
+                    _r = _rep12[_i]
+                    if _nbr12[_r]:
+                        _avg = _src12[list(_nbr12[_r])].mean(axis=0)
+                        _new12[_i] = _src12[_i] + (
+                            _avg - _src12[_i]) * _lam12 * _mask12[_i]
+            # solda: mesmo rep recebe mesma posicao final
+            for _i in np.where(_sel12)[0]:
+                _new12[_i] = _new12[_rep12[_i]] if _sel12[_rep12[_i]] else _new12[_i]
+        else:
+            _lift12 = E('POLE_LIFT', 0.35)
+            _in12 = E('POLE_IN', 0.15)
+            _dy12 = np.clip(0.95 - _pos12[:, 1], 0, None)
+            _new12[:, 1] += _lift12 * _dy12 * _mask12
+            _new12[:, 2] += _in12 * (-_pos12[:, 2]) * _mask12 * _ss12(0.02, 0.10, _dy12)
+        # normais recalculadas na regiao (soldadas), blend mascara
+        _fn12 = np.zeros_like(_new12)
+        _v0 = _new12[_idx12[:, 0]]; _v1 = _new12[_idx12[:, 1]]
+        _v2 = _new12[_idx12[:, 2]]
+        _cr12 = np.cross(_v1 - _v0, _v2 - _v0)
+        for _k in range(3):
+            np.add.at(_fn12, _idx12[:, _k], _cr12)
+        _lnrm12 = np.linalg.norm(_fn12, axis=1, keepdims=True)
+        _fn12 = _fn12 / np.maximum(_lnrm12, 1e-12)
+        _bad12 = (_lnrm12[:, 0] < 1e-9)
+        _fn12[_bad12] = _nrm12[_bad12]
+        _flip12 = np.sum(_fn12 * _nrm12, axis=1) < 0
+        _fn12[_flip12] *= -1
+        _nn12 = _nrm12 * (1 - _mask12[:, None]) + _fn12 * _mask12[:, None]
+        _nn12 /= np.maximum(np.linalg.norm(_nn12, axis=1, keepdims=True), 1e-12)
+        if E('POLE_RED', 0):
+            _col12 = _acc12(_pr12['attributes']['COLOR_0'])[0].astype(float)
+            _col12[_sel12] = [1, 0, 0, 1][: _col12.shape[1]]
+            _write12(_pr12['attributes']['COLOR_0'], _col12)
+        _write12(_pr12['attributes']['POSITION'], _new12)
+        _write12(_pr12['attributes']['NORMAL'], _nn12)
+        print('POLE mode', _mode12, 'verts', int(_sel12.sum()),
+              'maxdisp_mm',
+              float(np.linalg.norm(_new12 - _pos12, axis=1).max() * 1000))
+    else:
+        _amt12 = E('POLE_W', 0.6)
+        _cnt12 = 0
+        for _i in np.where(_sel12)[0]:
+            _side = 'L' if _pos12[_i, 0] > 0 else 'R'
+            if _mode12 == 3:
+                _from = ['DEF-thigh.' + _side,
+                         'DEF-thigh.' + _side + '.001']
+                _to = 'DEF-ass.' + _side
+            else:
+                _from = ['DEF-ass.' + _side, 'DEF-pelvis.' + _side,
+                         'DEF-spine']
+                _to = 'DEF-thigh.' + _side
+            _move = 0.0
+            for _s in range(4):
+                if _joints12[_jnt12[_i, _s]] in _from:
+                    _take = _w12[_i, _s] * _amt12 * _mask12[_i]
+                    _w12[_i, _s] -= _take
+                    _move += _take
+            if _move <= 0:
+                continue
+            _to_idx = _joints12.index(_to)
+            _slot = None
+            for _s in range(4):
+                if _jnt12[_i, _s] == _to_idx:
+                    _slot = _s; break
+            if _slot is None:
+                _slot = int(np.argmin(_w12[_i]))
+                _move += _w12[_i, _slot]
+                _jnt12[_i, _slot] = _to_idx
+                _w12[_i, _slot] = 0.0
+            _w12[_i, _slot] += _move
+            _s12 = _w12[_i].sum()
+            if _s12 > 0:
+                _w12[_i] /= _s12
+            _cnt12 += 1
+        _write12(_pr12['attributes']['JOINTS_0'], _jnt12)
+        _write12(_pr12['attributes']['WEIGHTS_0'], _w12)
+        print('POLE mode', _mode12, 'verts', _cnt12, 'amt', _amt12)
+    _js12 = json.dumps(_g12, separators=(',', ':')).encode()
+    _js12 += b' ' * ((-len(_js12)) % 4)
+    with open(OUT, 'wb') as _f:
+        _f.write(b'glTF' + struct.pack(
+            '<II', 2, 12 + 8 + len(_js12) + 8 + len(_bin12)))
+        _f.write(struct.pack('<I', len(_js12)) + b'JSON' + _js12)
+        _f.write(struct.pack('<I', len(_bin12)) + b'BIN\x00')
+        _f.write(bytes(_bin12))
+    print('POLE etapa final aplicada mode', _mode12, OUT)
