@@ -2258,3 +2258,116 @@ if E('BUTT_MORPH', 1.3):
         _f.write(struct.pack('<I', len(_bin)) + b'BIN\x00' + bytes(_bin))
     print('BUTT_MORPH etapa final aplicada dose', _dose4,
           'verts', _moved4, OUT, _total)
+
+# Fenda opening (2026-12-23, fenda-opening): no pico do opening
+# as bandas partem (morph opening coroa dx med 24 mm) mas o fundo
+# tingido do sulco (y0,86-0,94, |x|<8 mm, cor 0,83/0,57) fica a
+# z~+0,01, ~180 mm a frente da superficie da coroa, com delta 0:
+# sulco aberto le vazio/palido e so a ponta do desenho runtime
+# aparece sob o V (sonda lineartoff: some so a ponta). Apresentar
+# o desenho runtime (oz/escala/altura x amt, 5 variantes) vira
+# gota/badge pendurada -- teto do remendo planar, rejeitado.
+# Correcao na fonte: o delta do morph opening apresenta o fundo
+# do sulco p/ tras (dz negativo graduado, bordas partem lateral
+# sem cratera) so quando abre; fechado/contato (amt 0) intactos,
+# frente/tras/perfil preservados. OPENING_PRESENT default
+# 0,060 + OPENING_PART 0,018 (parede interna parte lateral) +
+# desenho runtime apresentando x amt (pose_stage_core): folha
+# comboA fenda legivel no pico presa na ponta do V, perfil/
+# frente limpos, t1,0 igual; fundo sozinho (0,04-0,10) sutil
+# atras, desenho dose maior vira gota. OPENING_PRESENT=0 pula
+# a etapa e reproduz o gate anterior (233973be) byte-identico.
+if E('OPENING_PRESENT', 0.060):
+    _dose5 = E('OPENING_PRESENT', 0.060)
+    def _smooth5(a, b, x):
+        t = min(1.0, max(0.0, (x - a) / (b - a)))
+        return t * t * (3 - 2 * t)
+    _d = open(OUT, 'rb').read()
+    _ln = struct.unpack('<I', _d[12:16])[0]
+    _g = json.loads(_d[20:20 + _ln])
+    _off = 20 + _ln
+    _bln = struct.unpack('<I', _d[_off:_off + 4])[0]
+    _bin = bytearray(_d[_off + 8:_off + 8 + _bln])
+    _COMP5 = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
+    _FMT5 = {5126: 'f', 5123: 'H', 5125: 'I', 5121: 'B', 5120: 'b'}
+    def _read5(i):
+        a = _g['accessors'][i]; bv = _g['bufferViews'][a['bufferView']]
+        comp = _COMP5[a['type']]; fmt = _FMT5[a['componentType']]
+        stride = bv.get('byteStride', comp * struct.calcsize(fmt))
+        base = bv.get('byteOffset', 0) + a.get('byteOffset', 0)
+        return [list(struct.unpack_from('<' + fmt * comp, _bin,
+                                        base + k * stride))
+                for k in range(a['count'])]
+    def _write5(i, rows):
+        a = _g['accessors'][i]; bv = _g['bufferViews'][a['bufferView']]
+        assert bv.get('byteStride', 12) == 12 and a['type'] == 'VEC3'
+        base = bv.get('byteOffset', 0) + a.get('byteOffset', 0)
+        flat = [v for row in rows for v in row]
+        struct.pack_into('<' + 'f' * len(flat), _bin, base, *flat)
+    _node5 = [n for n in _g['nodes'] if n.get('name') == 'body.011'][0]
+    _mesh5 = _g['meshes'][_node5['mesh']]
+    _names5 = _mesh5.get('extras', {}).get('targetNames', [])
+    _ti5 = _names5.index('opening')
+    _prim5 = _mesh5['primitives'][0]
+    _pos5 = _read5(_prim5['attributes']['POSITION'])
+    _nor5 = _read5(_prim5['attributes']['NORMAL'])
+    _delta5 = _read5(_prim5['targets'][_ti5]['POSITION'])
+    _ndelta5 = _read5(_prim5['targets'][_ti5]['NORMAL'])
+    _part5 = E('OPENING_PART', 0.018)
+    _mask5 = [0.0] * len(_pos5)
+    _moved5 = 0
+    for _i, _p in enumerate(_pos5):
+        _x, _y, _z = _p
+        _m = (1.0 - _smooth5(0.012, 0.045, abs(_x))) \
+            * _smooth5(0.815, 0.855, _y) \
+            * (1.0 - _smooth5(0.945, 0.985, _y)) \
+            * _smooth5(-0.075, -0.025, _z)
+        # parede interna parte lateral junto (bandas, sem cratera):
+        # sem isto a parede convexa fecha em crista palida sobre o
+        # fundo apresentado e a fenda segue so na ponta do V.
+        _w = _smooth5(0.008, 0.020, abs(_x)) \
+            * (1.0 - _smooth5(0.045, 0.075, abs(_x))) \
+            * _smooth5(0.82, 0.87, _y) \
+            * (1.0 - _smooth5(0.95, 1.00, _y)) \
+            * _smooth5(-0.16, -0.12, _z) \
+            * (1.0 - _smooth5(-0.01, 0.03, _z))
+        if _m <= 0.001 and _w <= 0.001:
+            continue
+        _mask5[_i] = max(_m, _w)
+        _delta5[_i][2] -= _dose5 * _m
+        _delta5[_i][0] += (1.0 if _x >= 0 else -1.0) * (0.010 * _m \
+            * _smooth5(0.004, 0.016, abs(_x)) + _part5 * _w)
+        _moved5 += 1
+    # delta de normal das faces deslocadas, so onde a mascara age
+    _idx5 = [q[0] for q in _read5(_prim5['indices'])]
+    _dpos5 = [[_pos5[i][k] + _delta5[i][k] for k in range(3)]
+              for i in range(len(_pos5))]
+    _acc5 = [[0.0, 0.0, 0.0] for _ in _pos5]
+    for _t in range(0, len(_idx5), 3):
+        _a, _b, _c = _idx5[_t:_t + 3]
+        _pa, _pb, _pc = _dpos5[_a], _dpos5[_b], _dpos5[_c]
+        _u = [_pb[k] - _pa[k] for k in range(3)]
+        _v = [_pc[k] - _pa[k] for k in range(3)]
+        _n = [_u[1]*_v[2]-_u[2]*_v[1], _u[2]*_v[0]-_u[0]*_v[2],
+              _u[0]*_v[1]-_u[1]*_v[0]]
+        for _j in (_a, _b, _c):
+            for _k in range(3):
+                _acc5[_j][_k] += _n[_k]
+    for _i in range(len(_pos5)):
+        if _mask5[_i] <= 0.01:
+            continue
+        _n = _acc5[_i]
+        _L = math.sqrt(sum(v * v for v in _n))
+        if _L > 0:
+            if sum(_n[k] * _nor5[_i][k] for k in range(3)) < 0:
+                _n = [-v for v in _n]
+            _ndelta5[_i] = [_n[k] / _L - _nor5[_i][k] for k in range(3)]
+    _write5(_prim5['targets'][_ti5]['POSITION'], _delta5)
+    _write5(_prim5['targets'][_ti5]['NORMAL'], _ndelta5)
+    _total = 12 + 8 + _ln + 8 + _bln
+    with open(OUT, 'wb') as _f:
+        _f.write(_d[:_off + 8])
+        _f.write(bytes(_bin))
+        _f.write(_d[_off + 8 + _bln:])
+    print('OPENING_PRESENT etapa final aplicada dose', _dose5,
+          'verts', _moved5, OUT, _total)

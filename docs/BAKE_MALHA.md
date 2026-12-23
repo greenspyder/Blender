@@ -155,6 +155,24 @@ liso; 1,14/1,08 sutil, 0,96 traz a linha de volta nas coroas.
 GLB da arvore `233973be32df331c585f9b673296e50f`;
 `BUTT_MORPH_TOPFADE=1,26` reproduz `3e1f0279...`
 byte-identico (gate dois sentidos).
+**Fenda do opening apresenta no morph `OPENING_PRESENT=0,060`
++ `OPENING_PART=0,018` (2026-12-23, fenda-opening):** no pico
+as bandas partem (coroa dx med 24 mm) mas o fundo tingido do
+sulco (y0,86-0,94, cor 0,83/0,57) ficava a z~+0,01 com delta
+0 -- sulco aberto vazio/palido, so a ponta do desenho sob o V
+(sonda lineartoff). Etapa final nova: delta do morph
+`opening` apresenta o fundo p/ tras (dz graduado) e a parede
+interna parte lateral (sem cratera), so ao abrir; desenho
+runtime apresenta junto x amt (escala +0,25, oz +25 mm,
+centro +10 mm no pico; fechado/contato amt 0 intactos).
+Folha comboA: fenda legivel no pico presa na ponta do V,
+perfil/frente limpos, t1,0 igual, outras poses identicas;
+fundo sozinho 0,04-0,10 sutil atras, desenho dose maior
+(oz+40/sc+0,30) vira gota pendurada. GLB da arvore
+`11c09f24e04636681476824b46bc9c7a`; `OPENING_PRESENT=0`
+reproduz `233973be...` byte-identico (gate dois sentidos).
+Residual: sulco acima da fenda segue crista palida, anus so
+ponto no zoom; proximo cacos topo coroas cum.
 **Teto do relevo do sulco (2026-12-23, sulco-relief):**
 `SULCO_RELIEF` 1,6/2,2 e largura do assento `SULCO_HW`
 1,4/1,7 (novo env, default 1 = gate `ba4cfdda...`
