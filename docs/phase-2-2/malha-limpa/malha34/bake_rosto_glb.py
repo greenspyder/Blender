@@ -2371,3 +2371,113 @@ if E('OPENING_PRESENT', 0.060):
         _f.write(_d[_off + 8 + _bln:])
     print('OPENING_PRESENT etapa final aplicada dose', _dose5,
           'verts', _moved5, OUT, _total)
+
+# Cacos topo coroas (2026-12-23, cacos-cum): a estrela facetada
+# no topo das coroas (cum/opening/amazon, persiste morphoff/
+# flexoff/sulcooff/boneroff) e a casca do tronco (body.011
+# prim1, borda inferior y0,97) cortando a prim0: no repouso ela
+# esta 3 mm dentro, mas os pesos dela (spine) divergem dos da
+# coroa (ass/thigh) na pose e ela fura a superficie. Correcao
+# na fonte/skinning: banda inferior da prim1 herda os pesos do
+# vertice prim0 mais proximo (pleno y<=1,14, fade ate 1,36) e
+# a banda traseira recolhe 8 mm ao longo da normal (fade
+# y1,08-1,24, so costas) p/ a borda ficar sob a coroa; frente/
+# tras/perfil preservados, massa conservada (so banda interna).
+# TORSO_SHELL=dose escala o recolhimento (default 1, folha
+# varD: estrela opening some, amazon/cum topo liso, ride
+# residual alto; reweight fraco 1,04-1,24 sutil, normal
+# suavizada sutil, rejeitados). TORSO_SHELL=0 pula a etapa e
+# reproduz 11c09f24 byte-identico (gate dois sentidos).
+if E('TORSO_SHELL', 1.0):
+    _dose6 = E('TORSO_SHELL', 1.0)
+    def _smooth6(a, b, x):
+        t = min(1.0, max(0.0, (x - a) / (b - a)))
+        return t * t * (3 - 2 * t)
+    _d = open(OUT, 'rb').read()
+    _ln = struct.unpack('<I', _d[12:16])[0]
+    _g = json.loads(_d[20:20 + _ln])
+    _off = 20 + _ln
+    _bln = struct.unpack('<I', _d[_off:_off + 4])[0]
+    _bin = bytearray(_d[_off + 8:_off + 8 + _bln])
+    _COMP6 = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
+    _FMT6 = {5126: 'f', 5123: 'H', 5125: 'I', 5121: 'B', 5120: 'b'}
+    def _acc6(i):
+        a = _g['accessors'][i]; bv = _g['bufferViews'][a['bufferView']]
+        comp = _COMP6[a['type']]; fmt = _FMT6[a['componentType']]
+        stride = bv.get('byteStride', comp * struct.calcsize(fmt))
+        base = bv.get('byteOffset', 0) + a.get('byteOffset', 0)
+        return comp, fmt, stride, base, a['count']
+    def _read6(i):
+        comp, fmt, stride, base, count = _acc6(i)
+        return [list(struct.unpack_from('<' + fmt * comp, _bin,
+                                        base + k * stride))
+                for k in range(count)]
+    def _write6(i, rows):
+        comp, fmt, stride, base, count = _acc6(i)
+        for k, row in enumerate(rows):
+            struct.pack_into('<' + fmt * comp, _bin,
+                             base + k * stride, *row)
+    _node6 = [n for n in _g['nodes']
+              if n.get('name') == 'body.011'][0]
+    _prims6 = _g['meshes'][_node6['mesh']]['primitives']
+    _p06, _p16 = _prims6[0], _prims6[1]
+    _pos06 = _read6(_p06['attributes']['POSITION'])
+    _nor06 = _read6(_p06['attributes']['NORMAL'])
+    _J06 = _read6(_p06['attributes']['JOINTS_0'])
+    _W06 = _read6(_p06['attributes']['WEIGHTS_0'])
+    _pos16 = _read6(_p16['attributes']['POSITION'])
+    _nor16 = _read6(_p16['attributes']['NORMAL'])
+    _J16 = _read6(_p16['attributes']['JOINTS_0'])
+    _W16 = _read6(_p16['attributes']['WEIGHTS_0'])
+    _grid6 = {}
+    for _i, _q in enumerate(_pos06):
+        if math.dist(_nor06[_i], [0, 0, 0]) > 0.5:
+            _grid6.setdefault(tuple(int(v / 0.03) for v in _q),
+                              []).append(_i)
+    def _nearest6(q):
+        best = None; bd = 9e9
+        c = tuple(int(v / 0.03) for v in q)
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                for dz in (-1, 0, 1):
+                    for i in _grid6.get((c[0] + dx, c[1] + dy,
+                                         c[2] + dz), ()):
+                        dd = math.dist(q, _pos06[i])
+                        if dd < bd:
+                            bd = dd; best = i
+        return best
+    _moved6 = 0
+    for _i, _q in enumerate(_pos16):
+        _w = 1.0 - _smooth6(1.14, 1.36, _q[1])
+        if _w > 0.01:
+            _j = _nearest6(_q)
+            if _j is not None:
+                _merged = {}
+                for _k in range(4):
+                    _merged[_J16[_i][_k]] = _merged.get(
+                        _J16[_i][_k], 0) + _W16[_i][_k] * (1 - _w)
+                    _merged[_J06[_j][_k]] = _merged.get(
+                        _J06[_j][_k], 0) + _W06[_j][_k] * _w
+                _top = sorted(_merged.items(),
+                              key=lambda kv: -kv[1])[:4]
+                _s = sum(v for _, v in _top)
+                _J16[_i] = [k for k, _ in _top] \
+                    + [0] * (4 - len(_top))
+                _W16[_i] = [v / _s for _, v in _top] \
+                    + [0.0] * (4 - len(_top))
+                _moved6 += 1
+        _tw = (1.0 - _smooth6(1.08, 1.24, _q[1])) \
+            * (1.0 - _smooth6(-0.01, 0.05, _q[2]))
+        if _tw > 0.01:
+            for _k in range(3):
+                _pos16[_i][_k] -= _nor16[_i][_k] \
+                    * 0.008 * _dose6 * _tw
+    _write6(_p16['attributes']['POSITION'], _pos16)
+    _write6(_p16['attributes']['JOINTS_0'], _J16)
+    _write6(_p16['attributes']['WEIGHTS_0'], _W16)
+    with open(OUT, 'wb') as _f:
+        _f.write(_d[:_off + 8])
+        _f.write(bytes(_bin))
+        _f.write(_d[_off + 8 + _bln:])
+    print('TORSO_SHELL etapa final aplicada dose', _dose6,
+          'verts', _moved6, OUT)

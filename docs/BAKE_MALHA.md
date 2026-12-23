@@ -173,6 +173,23 @@ fundo sozinho 0,04-0,10 sutil atras, desenho dose maior
 reproduz `233973be...` byte-identico (gate dois sentidos).
 Residual: sulco acima da fenda segue crista palida, anus so
 ponto no zoom; proximo cacos topo coroas cum.
+**Cacos topo coroas `TORSO_SHELL=1` default (2026-12-23,
+cacos-cum):** a estrela facetada no topo das coroas
+(cum/opening/amazon; persiste morphoff/flexoff/sulcooff/
+boneroff) e a casca do tronco (`body.011` prim1, borda
+inferior y0,97) cortando a prim0 -- no repouso 3 mm dentro,
+mas pesos spine dela divergem dos da coroa (ass/thigh) na
+pose e ela fura a superficie (sonda sem prim1 apaga a
+estrela e estreita a cintura). Etapa final: banda inferior
+da prim1 herda pesos do vertice prim0 mais proximo (pleno
+y<=1,14, fade 1,36; 1934 verts) + banda traseira recolhe
+8 mm na normal (fade y1,08-1,24, so costas). Folha varD:
+estrela opening some, amazon/cum topo liso, frente/blow
+preservados; reweight fraco (1,04-1,24) e normal suavizada
+sutis, rejeitados. GLB da arvore
+`9b381fa597e9c65328083f6ef6573666`; `TORSO_SHELL=0` reproduz
+`11c09f24...` byte-identico (gate dois sentidos). Residual:
+cacos altos no ride, sulco acima da fenda crista palida.
 **Teto do relevo do sulco (2026-12-23, sulco-relief):**
 `SULCO_RELIEF` 1,6/2,2 e largura do assento `SULCO_HW`
 1,4/1,7 (novo env, default 1 = gate `ba4cfdda...`
