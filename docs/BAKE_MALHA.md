@@ -131,6 +131,13 @@ cunhas rosas nas paredes; folha var c0,6 sutil, c1,2 entrou
 c2,0 so avermelha. GLB da arvore
 `ba4cfddae5640326d345eb105ca841ee`; `SULCO_CENTER_TINT=0`
 reproduz `2d6d9955...` byte-identico (gate dois sentidos).
+**Teto do relevo do sulco (2026-12-23, sulco-relief):**
+`SULCO_RELIEF` 1,6/2,2 e largura do assento `SULCO_HW`
+1,4/1,7 (novo env, default 1 = gate `ba4cfdda...`
+byte-identico) renderizaram folha quase igual a base --
+profundidade/largura do assento na fonte nao sao o gargalo
+da fenda pequena; desenho runtime fino (a009570) e abertura
+mandam. Nao repetir dose de relevo sem mudar outra camada.
 Armadilha provada: rebuild de malha sem copiar `blend_shape_mode`
 (RELATIVE do glTF) colapsa morph (delta vira posicao absoluta) --
 flexion/roundness/pose_stage_core corrigidos. Não declare o

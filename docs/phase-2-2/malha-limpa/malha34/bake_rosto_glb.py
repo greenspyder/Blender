@@ -1642,7 +1642,7 @@ if E('SULCO_LOOPS', 1):
         v = (y - 0.848) / 0.100
         taper = math.sqrt(max(0.0, 1 - (2 * v - 1) ** 2)) \
             if 0 <= v <= 1 else 0.0
-        hw = 0.0110 * (0.35 + 0.65 * taper)
+        hw = 0.0110 * E('SULCO_HW', 1) * (0.35 + 0.65 * taper) # sulco-relief-2026-12-23 largura do assento relevo/tinta; =1 reproduz gate
         u = abs(x) / max(hw, 1e-6)
         mask_y = _smooth(-0.06, 0.10, v) * (1 - _smooth(0.92, 1.10, v))
         if mask_y <= 0.001 or u > 2.2:

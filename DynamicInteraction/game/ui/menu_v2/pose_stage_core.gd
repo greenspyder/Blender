@@ -3136,9 +3136,29 @@ func _seat_opening_hands() -> void:
 		# Loop 9c4c4fc: alvo mais medial/alto/frente agrupou as pontas
 		# (x212-220 -> ~200mm) sobre a coroa, menos aranha.
 		var target := Vector3(sx * (0.158 + 0.050 * amt), 1.122 + 0.028 * amt, -0.148 - 0.004 * amt) # assento-t20-2026-12-23 alvo sobe+parte com amt (y+36/x+10/z-13mm no pico vs 6317e53): maos acompanham a banda na coroa, dedos inteiros agrupados; curl forte virou garra, revertido # maos2026-12-23 assento na coroa (y1,122/z-0,145, wrap desce 60mm): palma+d dedos agrupados na massa, sem garra no vazio; baixo demais lia punho na coxa # fonte-morph2026-12-23 pico: palma banda lateral baixa sem cotovelo/garra (lateral demais virava garra t2) # assimetrica2026-12-23 palma na banda lateral baixa (alto=punho/medial=aranha provados; moderado) # 0.0.5en palma mais lateral/baixa na banda (massa2026-12-23 medial virou aranha, revertido; posespace alto virou punho flutuante, revertido)
+		# IK dois ossos analitico com pole (sulco-relief-2026-12-23):
+		# o CCD antigo mirava so direcao e deixava o braco 100% reto
+		# (cotovelo a 0,2 mm do eixo ombro->punho, punho 62 mm alem
+		# do alvo) -- antebraco horizontal lia cunha apontada no t20
+		# tras. Alvo a ~353 mm com alcance 415: cotovelo dobra ~107 mm
+		# p/ baixo/tras/lateral (pole), punho pousa no alvo da coroa.
+		var sh_w := _bone_world(_skeleton, "DEF-upper_arm." + side)
+		var el_w := _bone_world(_skeleton, "DEF-forearm." + side)
+		var wr_w := _bone_world(_skeleton, "DEF-hand." + side)
+		var len_a := sh_w.distance_to(el_w)
+		var len_b := el_w.distance_to(wr_w)
+		var to_tgt := target - sh_w
+		var dist := clampf(to_tgt.length(), 0.05, (len_a + len_b) * 0.999)
+		var axis_w := to_tgt.normalized()
+		var proj := (len_a * len_a - len_b * len_b + dist * dist) / (2.0 * dist)
+		var height := sqrt(maxf(0.0, len_a * len_a - proj * proj))
+		var pole := Vector3(sx * 0.15, -0.75, -1.0) # folha var: lateral vira asa de galinha na frente, tras le natural
+		var pole_off := (pole - axis_w * pole.dot(axis_w)).normalized()
+		var elbow_pos := sh_w + axis_w * proj + pole_off * height
 		for _step in 8:
-			_aim_bone_skel(_skeleton, "DEF-upper_arm." + side, "DEF-forearm." + side, target, 0.55)
-			_aim_bone_skel(_skeleton, "DEF-forearm." + side, "DEF-hand." + side, target, 0.7)
+			_aim_bone_skel(_skeleton, "DEF-upper_arm." + side, "DEF-forearm." + side, elbow_pos, 0.9)
+		for _step in 8:
+			_aim_bone_skel(_skeleton, "DEF-forearm." + side, "DEF-hand." + side, target, 0.9)
 		# R10: re-aim da mao apos o IK. Sonda R4/base10: as pontas ficam a
 		# 122-160 mm da pele (sinal +, fora) porque os dedos apontam
 		# baixo-tras e passam ~130 mm atras da superficie. Gira DEF-hand
