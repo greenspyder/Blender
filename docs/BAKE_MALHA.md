@@ -190,6 +190,24 @@ sutis, rejeitados. GLB da arvore
 `9b381fa597e9c65328083f6ef6573666`; `TORSO_SHELL=0` reproduz
 `11c09f24...` byte-identico (gate dois sentidos). Residual:
 cacos altos no ride, sulco acima da fenda crista palida.
+**Cacos altos ride `SHELL_SUBDIV=1` default (2026-12-23,
+cacos-ride):** a casca prim1 e grossa (aresta mediana 14 mm
+costas/lateral y1,05-1,40 contra 2,4 mm da prim0) e le
+facetada nos flancos do ride e topo do cum perfil; sem prim1
+o prim0 por baixo e liso. Reweight estendido sutil, tuck
+10/18 mm piora (expoe a peca), rejeitados. Etapa final apos
+`TORSO_SHELL`: subdivisao midpoint 1x dos tris prim1 com
+centro y0,96-1,44 e z<0,06 (3896 tris, 3609->9635 verts;
+frente/peito intocados, atributos/morphs interpolados) +
+normais suavizadas soldadas 8 iteracoes na mascara
+costas/lateral; accessors anexados (antigos orfaos). Folha:
+ride tras flanco liso (diff>25 1533), cum perfil topo liso
+(3672), frente/blow preservados. GLB da arvore
+`a74d843a890c74af980cb7670d010dc8`; `SHELL_SUBDIV=0`
+reproduz `9b381fa5...` byte-identico (gate dois sentidos).
+Residual: peca rosa furando flanco direito do ride
+(clipping, outro dono), estrela serrilhada opening/amazon,
+sulco acima da fenda crista palida, anus ponto.
 **Teto do relevo do sulco (2026-12-23, sulco-relief):**
 `SULCO_RELIEF` 1,6/2,2 e largura do assento `SULCO_HW`
 1,4/1,7 (novo env, default 1 = gate `ba4cfdda...`

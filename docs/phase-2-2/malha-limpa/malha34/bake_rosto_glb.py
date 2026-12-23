@@ -2481,3 +2481,206 @@ if E('TORSO_SHELL', 1.0):
         _f.write(_d[_off + 8 + _bln:])
     print('TORSO_SHELL etapa final aplicada dose', _dose6,
           'verts', _moved6, OUT)
+
+# Cacos altos ride (2026-12-23, cacos-ride): a casca do tronco
+# (body.011 prim1) e grossa (aresta mediana 14 mm na regiao
+# costas/lateral y1,05-1,40 contra 2,4 mm da prim0) e le
+# facetada nos flancos do ride e no topo do cum perfil; sem
+# prim1 o prim0 por baixo e liso (sonda). Reweight estendido
+# (pleno 1,28/1,40) sutil e tuck 10/18 mm piora (expoe a peca,
+# triangulos soltos), rejeitados na folha. Correcao na fonte:
+# subdivisao midpoint 1x dos tris da prim1 com centro em
+# y0,96-1,44 e z<0,06 (frente/peito intocados; atributos e
+# morphs interpolados, pesos mesclados top4) + normais
+# suavizadas soldadas 8 iteracoes na mascara costas/lateral.
+# Accessors novos anexados ao bin (antigos ficam orfaos).
+# SHELL_SUBDIV=0 pula a etapa e reproduz 9b381fa5
+# byte-identico (gate dois sentidos).
+if E('SHELL_SUBDIV', 1.0):
+    _d7 = open(OUT, 'rb').read()
+    _ln7 = struct.unpack('<I', _d7[12:16])[0]
+    _g7 = json.loads(_d7[20:20 + _ln7])
+    _off7 = 20 + _ln7
+    _bln7 = struct.unpack('<I', _d7[_off7:_off7 + 4])[0]
+    _bin7 = bytearray(_d7[_off7 + 8:_off7 + 8 + _bln7])
+    def _acc7(i):
+        a = _g7['accessors'][i]
+        bv = _g7['bufferViews'][a['bufferView']]
+        comp = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3,
+                'VEC4': 4}[a['type']]
+        dt = {5126: 'f4', 5123: 'u2', 5125: 'u4',
+              5121: 'u1'}[a['componentType']]
+        stride = bv.get('byteStride',
+                        comp * np.dtype(dt).itemsize)
+        base = bv.get('byteOffset', 0) + a.get('byteOffset', 0)
+        return np.lib.stride_tricks.as_strided(
+            np.frombuffer(bytes(_bin7), dtype=dt, count=1,
+                          offset=base),
+            shape=(a['count'], comp),
+            strides=(stride, np.dtype(dt).itemsize)).copy()
+    def _ss7(a, b, x):
+        t = min(1.0, max(0.0, (x - a) / (b - a)))
+        return t * t * (3 - 2 * t)
+    _node7 = [n for n in _g7['nodes']
+              if n.get('name') == 'body.011'][0]
+    _pr7 = _g7['meshes'][_node7['mesh']]['primitives'][1]
+    _attrs7 = {k: (_acc7(v) if k == 'JOINTS_0'
+                   else _acc7(v).astype(float))
+               for k, v in _pr7['attributes'].items()}
+    _tgts7 = [{k: _acc7(v).astype(float)
+               for k, v in t.items()}
+              for t in _pr7['targets']]
+    _idx7 = _acc7(_pr7['indices']).ravel().reshape(-1, 3)
+    _pos7 = _attrs7['POSITION']
+    _cache7 = {}
+    _new7 = {k: [] for k in _attrs7}
+    _new7['_W'] = []
+    _newt7 = [{k: [] for k in t} for t in _tgts7]
+    def _mid7(a, b):
+        key = (min(a, b), max(a, b))
+        if key in _cache7:
+            return _cache7[key]
+        ni = len(_pos7) + len(_new7['POSITION'])
+        _cache7[key] = ni
+        for k, arr in _attrs7.items():
+            if k == 'JOINTS_0':
+                merged = {}
+                for src in (a, b):
+                    for kk in range(4):
+                        merged[int(arr[src][kk])] = merged.get(
+                            int(arr[src][kk]), 0) \
+                            + _attrs7['WEIGHTS_0'][src][kk] / 2
+                top = sorted(merged.items(),
+                             key=lambda kv: -kv[1])[:4]
+                s = sum(v for _, v in top)
+                _new7[k].append([x for x, _ in top]
+                                + [0] * (4 - len(top)))
+                _new7['_W'].append([v / s for _, v in top]
+                                   + [0] * (4 - len(top)))
+            elif k == 'WEIGHTS_0':
+                _new7[k].append(None)
+            else:
+                v = (arr[a] + arr[b]) / 2
+                if k == 'NORMAL':
+                    v = v / (np.linalg.norm(v) + 1e-9)
+                _new7[k].append(v)
+        for ti, t in enumerate(_tgts7):
+            for k, arr in t.items():
+                v = (arr[a] + arr[b]) / 2
+                if k == 'NORMAL':
+                    v = v / (np.linalg.norm(v) + 1e-9)
+                _newt7[ti][k].append(v)
+        return ni
+    _tris7 = []
+    _sub7 = 0
+    for a, b, c in _idx7:
+        cen = (_pos7[a] + _pos7[b] + _pos7[c]) / 3
+        if 0.96 < cen[1] < 1.44 and cen[2] < 0.06:
+            ab, bc, ca = _mid7(a, b), _mid7(b, c), _mid7(c, a)
+            _tris7 += [(a, ab, ca), (ab, b, bc),
+                       (ca, bc, c), (ab, bc, ca)]
+            _sub7 += 1
+        else:
+            _tris7.append((a, b, c))
+    _full7 = {}
+    for k, arr in _attrs7.items():
+        if k == 'WEIGHTS_0':
+            _full7[k] = np.vstack(
+                [arr, np.array(_new7['_W'], dtype=float)])
+        elif k == 'JOINTS_0':
+            _full7[k] = np.vstack(
+                [arr, np.array(_new7[k], dtype=int)])
+        else:
+            _full7[k] = np.vstack(
+                [arr, np.array(_new7[k], dtype=float)])
+    _fullt7 = [{k: np.vstack([t[k],
+                              np.array(_newt7[ti][k],
+                                       dtype=float)])
+                for k in t}
+               for ti, t in enumerate(_tgts7)]
+    _P7 = _full7['POSITION']
+    _N7 = _full7['NORMAL'].copy()
+    _keys7 = {}
+    _wid7 = np.zeros(len(_P7), dtype=int)
+    for i, q in enumerate(_P7):
+        kk = tuple(np.round(q, 4))
+        _wid7[i] = _keys7.setdefault(kk, len(_keys7))
+    _adj7 = [set() for _ in range(len(_keys7))]
+    for a, b, c in _tris7:
+        for x, y in ((a, b), (b, c), (c, a)):
+            _adj7[_wid7[x]].add(_wid7[y])
+            _adj7[_wid7[y]].add(_wid7[x])
+    _wn7 = np.zeros((len(_keys7), 3))
+    for i in range(len(_P7)):
+        _wn7[_wid7[i]] += _N7[i]
+    _wn7 /= np.linalg.norm(_wn7, axis=1, keepdims=True) + 1e-9
+    def _mask7(q):
+        return (1 - _ss7(1.38, 1.50, q[1])) \
+            * (1 - _ss7(0.0, 0.05, q[2])) \
+            * _ss7(0.95, 1.08, q[1])
+    _wmask7 = np.zeros(len(_keys7))
+    for i, q in enumerate(_P7):
+        _wmask7[_wid7[i]] = max(_wmask7[_wid7[i]], _mask7(q))
+    _cur7 = _wn7.copy()
+    for _ in range(8):
+        _nxt7 = _cur7.copy()
+        for i in range(len(_keys7)):
+            if _wmask7[i] > 0.01 and _adj7[i]:
+                avg = _cur7[list(_adj7[i])].mean(axis=0) \
+                    + _cur7[i]
+                avg /= np.linalg.norm(avg) + 1e-9
+                _nxt7[i] = _cur7[i] * (1 - _wmask7[i]) \
+                    + avg * _wmask7[i]
+                _nxt7[i] /= np.linalg.norm(_nxt7[i]) + 1e-9
+        _cur7 = _nxt7
+    for i, q in enumerate(_P7):
+        m = _mask7(q)
+        if m > 0.01:
+            v = _N7[i] * (1 - m) + _cur7[_wid7[i]] * m
+            _N7[i] = v / (np.linalg.norm(v) + 1e-9)
+    _full7['NORMAL'] = _N7
+    def _add7(rows, typ, ctype, dt):
+        while len(_bin7) % 4:
+            _bin7.append(0)
+        raw = np.array(rows, dtype=dt).tobytes()
+        bo = len(_bin7)
+        _bin7.extend(raw)
+        _g7['bufferViews'].append(
+            {'buffer': 0, 'byteOffset': bo,
+             'byteLength': len(raw)})
+        a = {'bufferView': len(_g7['bufferViews']) - 1,
+             'componentType': ctype, 'count': len(rows),
+             'type': typ}
+        if typ == 'VEC3' and ctype == 5126:
+            a['min'] = [float(v) for v in np.min(rows, axis=0)]
+            a['max'] = [float(v) for v in np.max(rows, axis=0)]
+        _g7['accessors'].append(a)
+        return len(_g7['accessors']) - 1
+    _comp7 = {1: 'SCALAR', 2: 'VEC2', 3: 'VEC3', 4: 'VEC4'}
+    for k in list(_pr7['attributes'].keys()):
+        arr = _full7[k]
+        if k == 'JOINTS_0':
+            _pr7['attributes'][k] = _add7(
+                arr.astype('u2'), 'VEC4', 5123, 'u2')
+        else:
+            _pr7['attributes'][k] = _add7(
+                arr.astype('f4'), _comp7[arr.shape[1]],
+                5126, 'f4')
+    for ti, t in enumerate(_pr7['targets']):
+        for k in list(t.keys()):
+            t[k] = _add7(_fullt7[ti][k].astype('f4'),
+                         'VEC3', 5126, 'f4')
+    _pr7['indices'] = _add7(
+        np.array(_tris7, dtype='u4').ravel().reshape(-1, 1),
+        'SCALAR', 5125, 'u4')
+    _g7['buffers'][0]['byteLength'] = len(_bin7)
+    _js7 = json.dumps(_g7, separators=(',', ':')).encode()
+    _js7 += b' ' * ((-len(_js7)) % 4)
+    with open(OUT, 'wb') as _f:
+        _f.write(b'glTF' + struct.pack(
+            '<II', 2, 12 + 8 + len(_js7) + 8 + len(_bin7)))
+        _f.write(struct.pack('<I', len(_js7)) + b'JSON' + _js7)
+        _f.write(struct.pack('<I', len(_bin7)) + b'BIN\x00')
+        _f.write(bytes(_bin7))
+    print('SHELL_SUBDIV etapa final aplicada tris', _sub7,
+          'verts', len(_P7), OUT)
