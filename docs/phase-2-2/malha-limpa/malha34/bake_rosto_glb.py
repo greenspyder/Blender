@@ -16,11 +16,13 @@ import json, struct, sys, math, os
 E=lambda k,d: float(os.environ.get(k,d))
 import numpy as np
 
-# Caminhos da base parametrizaveis por env (2026-12-22, gate do
-# porte facelab); default = scratch local historico. WT nao e
-# usado no script (so definido) e a worktree antiga nao existe.
-SRC = os.environ.get("BAKE_SRC", "/home/hatch/workspace/scratch/malha34-2026-12-17/hibana.base.glb")
-PATCH = os.environ.get("BAKE_PATCH", "/home/hatch/workspace/scratch/malha34-2026-12-17/base_92ee802e/patch_posed.json")
+# Caminhos da base parametrizaveis por env; default = arquivos
+# versionados ao lado deste script (2026-12-23, base commitada no
+# repo: hibana.base.glb md5 9d53def9225b871bbbda538a928cc0a7,
+# base_92ee802e/patch_posed.json md5 9800e634cf5b7452b6141a060910be19).
+_HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = os.environ.get("BAKE_SRC", os.path.join(_HERE, "hibana.base.glb"))
+PATCH = os.environ.get("BAKE_PATCH", os.path.join(_HERE, "base_92ee802e", "patch_posed.json"))
 A = float(sys.argv[1]); OUT = sys.argv[2]
 
 d = open(SRC, 'rb').read()

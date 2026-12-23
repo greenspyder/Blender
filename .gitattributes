@@ -1,3 +1,4 @@
 # Auto detect text files and perform LF normalization
 * text=auto
 blender-models/*.blend filter=lfs diff=lfs merge=lfs -text
+docs/phase-2-2/malha-limpa/malha34/hibana.base.glb binary

@@ -30,7 +30,7 @@ edição manual. Contato (selo, bochecha seguindo a boca, garganta/canal)
   doses por rodada (0.0.5gq…hh): leia a cauda antes de mexer num
   default, o valor atual já é o «final moderado» de várias rodadas.
 
-## Como rodar (e o que falta pra ser reproduzível)
+## Como rodar (reproduzível só do repo desde 2026-12-23)
 
 ```bash
 python3 docs/phase-2-2/malha-limpa/malha34/bake_rosto_glb.py <A> <OUT.glb>
@@ -38,14 +38,19 @@ python3 docs/phase-2-2/malha-limpa/malha34/bake_rosto_glb.py <A> <OUT.glb>
 # abaixo). 0,13 era o final da malha34 e NÃO reproduz a árvore.
 ```
 
-**Lacuna honesta (2026-12-22):** o bake NÃO é reproduzível só do
-repo. `SRC`/`PATCH` são parametrizáveis por `BAKE_SRC`/`BAKE_PATCH`
-(default = scratch local histórico
-`~/workspace/scratch/malha34-2026-12-17/hibana.base.glb` +
-`base_92ee802e/patch_posed.json`; o `WT` morto foi removido), mas a
-base em si não está versionada. Quem roda o bake depende do scratch
-local — não declare o caminho ausente sem conferir
-`git ls-tree -r HEAD <caminho>` (sparse-checkout engana).
+**Base versionada (2026-12-23):** o bake é reproduzível só do
+repo. A base mora ao lado do script:
+`docs/phase-2-2/malha-limpa/malha34/hibana.base.glb` (17 MB, md5
+`9d53def9225b871bbbda538a928cc0a7`) +
+`docs/phase-2-2/malha-limpa/malha34/base_92ee802e/patch_posed.json`
+(md5 `9800e634cf5b7452b6141a060910be19`). `SRC`/`PATCH` seguem
+parametrizáveis por `BAKE_SRC`/`BAKE_PATCH`; o default é relativo
+ao diretório do script, sem caminho absoluto nem scratch. Gate
+provado na commitagem: rebake limpo `A=0,22`, env vazia, só
+defaults do repo, byte-idêntico ao GLB da árvore
+(`8d8a98b3e0fee2fc56e25e84de1202ab`, `cmp` limpo). Não declare o
+caminho ausente sem conferir `git ls-tree -r HEAD <caminho>`
+(sparse-checkout engana).
 
 ## Env vars: o padrão, não a lista
 
@@ -643,4 +648,3 @@ fundo escuro/rim leem o selo; retirada mantém a boca da fonte.
 - Inventário de morphs/primitivas da fonte (`skin.face.003`,
   `boca.fonte`, `head.002`…) e quem gera cada GLB de `assets/`
   além do `hibana.glb`.
-- Base versionada + md5 conferido por rebake limpo (lacuna acima).
