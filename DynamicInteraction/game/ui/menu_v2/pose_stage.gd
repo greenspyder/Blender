@@ -1520,6 +1520,21 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# ~151 mm -> 0,85), arbitragem no mixer (contato manda).
 		var contato_bochecha := lerpf(0.45, 0.85,
 			smoothstep(0.040, 0.130, float(_canal_state.get("depth", 0.0))))
+		# Boca viva (porte r4): jaw() antes do mixer, step() depois
+		# dos pesos-alvo. Alvo da ponta = fase rasa (retirada a ponta
+		# sai sob a haste); teto por abertura e mola exata decidem o
+		# avanco real -- sem salto, queixo nunca avanca (escalar).
+		# Snap-init deterministico p/ still canonico: assenta o
+		# estado como se o ciclo ja viesse rodando.
+		if not _mouth_init:
+			_mouth_init = true
+			for _i in 30:
+				_mouth_contact.jaw(mouth_phys, 1.0 / 60.0)
+				_mouth_out = _mouth_contact.step(
+					{"tongue_out": shallow}, {}, 1.0 / 60.0)
+		_mouth_contact.jaw(mouth_phys, _face_dt)
+		_mouth_out = _mouth_contact.step(
+			{"tongue_out": shallow}, {}, _face_dt)
 		_expr.apply(_expr_sinais, clampf(mouth_phys, 0.0, 1.0), contato_lid,
 			contato_bochecha)
 		# 0.0.5fg sonda: fio rosa vertical na bochecha era o
@@ -1641,11 +1656,12 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# 0.0.5en lingua estreita com espessura, sem pa plana
 	var tongue_env := OS.get_environment("TONGUE_S")
 	var tongue_s := float(tongue_env) if tongue_env != "" else 3.5
-	var tongue_basis := Basis(side * (0.0024 + 0.0003 * shallow) * tongue_s,
-		upv * (0.0014 + 0.0004 * shallow) * tongue_s, axis * (0.0024 + 0.0010 * shallow) * tongue_s) # 0.0.5hi lingua recolhida lingua menor # 0.0.5fj lingua menor, sem pontinho rosa na retirada # 0.0.5fg lingua menor, sem oval solto # 0.0.5ew lingua menor/chata, sem bola pendurada # 0.0.5bd # malha88 lingua sob a haste legivel # olhos19: lingua recolhe na funda # olhos19: lingua sob a haste legivel
+	var tongue_out := float(_mouth_out.get("tongue_out", shallow))
+	var tongue_basis := Basis(side * (0.0024 + 0.0003 * tongue_out) * tongue_s,
+		upv * (0.0014 + 0.0004 * tongue_out) * tongue_s, axis * (0.0024 + 0.0010 * tongue_out) * tongue_s) # 0.0.5hi lingua recolhida lingua menor # 0.0.5fj lingua menor, sem pontinho rosa na retirada # 0.0.5fg lingua menor, sem oval solto # 0.0.5ew lingua menor/chata, sem bola pendurada # 0.0.5bd # malha88 lingua sob a haste legivel # olhos19: lingua recolhe na funda # olhos19: lingua sob a haste legivel
 	var tongue_cam_env := OS.get_environment("TONGUE_CAM")
 	var tongue_cam := float(tongue_cam_env) if tongue_cam_env != "" else 0.7
-	var tongue_pos := ring_c - axis * (0.008 + 0.012 * shallow + 0.016 * maxf(lip_pull, 0.0)) \
+	var tongue_pos := ring_c - axis * (0.008 + 0.012 * tongue_out + 0.016 * maxf(lip_pull, 0.0)) \
 		- upv * (ring_r * lerpf(0.88, 0.92, shallow)) \
 		+ cam_radial0 * ring_r * tongue_cam # 0.0.5bb lingua encaixada, sem oval solto # olhos20: lingua encaixada sob a haste # olhos19: pressiona a haste
 	_tongue_tip.global_transform = Transform3D(tongue_basis, tongue_pos)
@@ -1695,9 +1711,72 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		strand_side = strand_side.normalized() if strand_side.length() > 0.2 else Vector3.RIGHT
 		var strand_axis := strand_side.cross(gravity_dir).normalized()
 		var strand_anchor := ring_c - axis * (0.034 + 0.010 * shallow) + cam_radial * (ring_r * 0.82) - upv * (ring_r * 0.72)
-		_saliva[1].global_transform = Transform3D(
-			Basis(strand_side * 0.0011 * thin, gravity_dir * strand_len * 0.5, strand_axis * 0.0011 * thin),
-			strand_anchor + gravity_dir * strand_len * 0.5)
+		# Porte r4: fio+gota por fase (_saliva[1]/[2]) saem; entra a
+		# ponte fisica labio->haste exposta: nasce por contato na
+		# funda (ancoras juntas), estica/afina na retirada e rompe
+		# por raio critico -- ruptura e fisica, nao snap de fase.
+		# Volume conservado; excesso fica no filme (sem sistema de
+		# gotas no jogo, declarado). Dose vb/alpha remedida na folha
+		# (env SALIVA_VB/SALIVA_A p/ variante; default julgado).
+		_saliva[1].visible = false
+		_saliva[2].visible = false
+		if _saliva_bridge == null:
+			var vb_env := OS.get_environment("SALIVA_VB")
+			# Dose remedida na folha: hold e o teto real de volume
+			# (default 0,9 mm3 = raio 0,03 mm subpixel); hold8/vb8
+			# engrossa mas nao rompe no ciclo; hold2/vb2 rompe e
+			# renasce (medido na sequencia) -- comportamento fisico
+			# manda, leitura segue fina igual ao fio anterior.
+			_saliva_bridge = SalivaBridgeScript.new(
+				{&"vb": float(vb_env) if vb_env != "" else 2.0,
+				&"hold": 2.0})
+			_saliva_bridge.add_bridge("labio_haste")
+			_saliva_mesh_mi = MeshInstance3D.new()
+			_saliva_mesh_mi.name = "SalivaBridge"
+			_saliva_mesh_mi.mesh = ImmediateMesh.new()
+			var bridge_mat := StandardMaterial3D.new()
+			bridge_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			bridge_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+			var alpha_env := OS.get_environment("SALIVA_A")
+			bridge_mat.albedo_color = Color(0.94, 0.99, 1.0,
+				float(alpha_env) if alpha_env != "" else 0.30)
+			bridge_mat.roughness = 0.03
+			bridge_mat.metallic_specular = 1.0
+			bridge_mat.render_priority = 10
+			_saliva_mesh_mi.material_override = bridge_mat
+			_saliva_mesh_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			# ImmediateMesh sem AABB util: sem isto o tubo e culled
+			# (sonda folha: dose vb14/alpha0,5 nao mudava 1 px).
+			_saliva_mesh_mi.custom_aabb = AABB(Vector3(-2, -2, -2), Vector3(4, 4, 4))
+			add_child(_saliva_mesh_mi)
+		# Ancora A = canto do labio do lado da camera (sonda folha:
+		# ancora sob a haste ficava ocluida, ponte invisivel mesmo
+		# com vb14/alpha0,5); B desliza pela superficie visivel da
+		# haste exposta na retirada.
+		var lip_corner := ring_c - axis * 0.010 + cam_radial * (ring_r * 0.95) \
+			- upv * (ring_r * 0.45)
+		var anchor_a := lip_corner * 1000.0
+		# Separacao segue shallow MEDIDO (engajamento), nao wet_exit
+		# de fase (sonda: wet_exit=0 na retirada canonica t=0,95).
+		var anchor_b := (lip_corner - axis * (0.0005 + 0.030 * shallow)
+			+ gravity_dir * (0.008 * shallow)) * 1000.0
+		if not _saliva_init:
+			_saliva_init = true
+			for _i in 60:
+				_saliva_bridge.step(PackedVector3Array([anchor_a]),
+					PackedVector3Array([anchor_a]), 1.0 / 60.0, gravity_dir)
+		_saliva_bridge.step(PackedVector3Array([anchor_a]),
+			PackedVector3Array([anchor_b]), _face_dt, gravity_dir)
+		_saliva_bridge.build(_saliva_mesh_mi.mesh as ImmediateMesh,
+			Transform3D(Basis.from_scale(Vector3.ONE * 0.001), Vector3.ZERO))
+		if OS.get_environment("SALIVA_LOG") != "":
+			print("[saliva] mode=", _saliva_bridge.modes[0],
+				" dist_mm=", anchor_a.distance_to(anchor_b),
+				" thinnest=", _saliva_bridge.thinnest[0],
+				" surf=", (_saliva_mesh_mi.mesh as ImmediateMesh).get_surface_count(),
+				" a=", anchor_a, " b=", anchor_b,
+				" pts0=", _saliva_bridge.points(0)[0],
+				" ptsN=", _saliva_bridge.points(0)[11])
 		# 2: gota na ponta do fio (menor, junto do fio — ref: gota no
 		# labio inferior na retirada, nao blob flutuante)
 		# R8: depois do rompimento a gota solta SEGUE DESCENDO (queda
@@ -1705,9 +1784,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# novo ciclo recomeça no lábio) — d9988248 t3.4 s.
 		var fall := 0.016 * snap + 0.010 * fluid_phys * snap # gravidade do canal fluido
 		var dfade := 1.0 - 0.8 * smoothstep(0.96, 0.995, cyc8)
-		_saliva[2].global_transform = Transform3D(
-			Basis(strand_side * 0.0018 * dfade, gravity_dir * 0.0030 * dfade, strand_axis * 0.0018 * dfade),
-			strand_anchor + gravity_dir * (strand_len + 0.004 + fall))
+		# _saliva[2] (gota por fase) substituida pela ponte acima.
 		# 3: ponte fina de saliva labio->haste no canto da boca
 		var bridge_len := 0.020 + 0.030 * shallow
 		_saliva[3].global_transform = Transform3D(

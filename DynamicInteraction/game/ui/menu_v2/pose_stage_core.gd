@@ -65,6 +65,9 @@ const Controles02 := preload("res://ui/menu_v2/controles_02.gd")
 const ErectionModel := preload("res://ui/menu_v2/erection_model.gd")
 const ContactPhysics := preload("res://ui/menu_v2/contact_physics.gd") ## 0.0.5 fisica de contato do motor
 const ExpressionMixerScript := preload("res://ui/menu_v2/hibana_expression_mixer.gd") ## mixer de expressao facelab r3 (Claude), arbitragem max com contato
+const EyeLiveScript := preload("res://ui/menu_v2/eye_live.gd") ## porte r4: olhar/piscar (sinal; gaze sem consumidor, olho assado)
+const MouthContactScript := preload("res://ui/menu_v2/mouth_contact.gd") ## porte r4: mandibula/lingua por contato (canal runtime)
+const SalivaBridgeScript := preload("res://ui/menu_v2/saliva_bridge.gd") ## porte r4: ponte de saliva volume conservado
 const PROFILE_PATH := "res://rig/hibana.tres"
 const MALE_PROFILE_PATH := "res://rig/male.tres"
 const PENIS_PATH := "res://assets/penis_hibana.glb"
@@ -624,6 +627,37 @@ var _gag_cooldown := 0.0
 ## contato (max em _update_lip_ring), expressao nunca abaixa a fisica.
 var _expr = ExpressionMixerScript.new()
 var _expr_sinais: Dictionary = {}
+## Porte r4 (2026-12-22, sobre 89fee3f/rosto c1e160d intocado):
+## runtime puro, nada de GLB/bake/silhueta. Olho: eye_live manda no
+## piscar (parcial/assimetrico colapsado no morph unico
+## palpebra_semicerrada via max dos lados) e no acompanhamento da
+## palpebra ao olhar p/ baixo; gaze segue SINAL sem consumidor
+## (olho assado, sem morph/osso de olhar -- declarado, nao fingido).
+## Limite de olhar = 16 graus do mixer (dose do jogo, nao do sandbox).
+var _eye_live = EyeLiveScript.new(20261222, {&"limit": Vector2(16.0, 16.0)})
+var _eye_out: Dictionary = {}
+## Boca: mouth_contact com UM canal real do jogo, tongue_out (avanco
+## da ponta runtime sob a haste). Nao ha morph de lingua nem caixas
+## de dentes medidas na malha, entao o solver de sondas NAO liga
+## (ctx vazio); liga a mola exata da mandibula (jaw, escalar --
+## queixo nunca avanca), o teto da ponta por abertura e o sinal
+## cheek_hollow (sem consumidor: bochecha_contato ja e dirigido por
+## profundidade com dose maior; max seria papel). out_cap e dose da
+## geometria runtime existente (avanco 12 mm ja julgado em folha),
+## nao copia do sandbox: boca fechada segura a ponta, aberta libera
+## ate 0,92 do avanco atual.
+var _mouth_contact = MouthContactScript.new({
+	&"channels": ["tongue_out"], &"out_channel": 0,
+	&"out_cap": [[0.0, 0.0], [0.15, 0.10], [0.30, 0.45],
+		[0.50, 0.80], [0.70, 0.92], [1.0, 0.92]]})
+var _mouth_out: Dictionary = {}
+var _mouth_init := false
+## Saliva: ponte fisica labio->haste (substitui fio+gota por fase
+## _saliva[1]/[2]); estado e malha ImmediateMesh em pose_stage.gd.
+var _saliva_bridge = null
+var _saliva_mesh_mi: MeshInstance3D = null
+var _saliva_init := false
+var _face_dt := 1.0 / 60.0 ## dt do quadro p/ selo (sem dt na assinatura)
 ## Camada fisica V4 (pose autorada = alvo, fisica por cima):
 ## mandibula como mola-amortecedor de contato, limite duro de
 ## abertura; garganta com teto de engasgo+retracao (GAG_DEPTH).
@@ -727,7 +761,25 @@ func _process(delta: float) -> void:
 	# reaplica com max(expressao, contato) em _update_lip_ring, entao
 	# isto nunca abaixa a boca que a fisica de contato abriu; fora da
 	# blow e o que faz fala/bocejo lerem no morph boca_abre.
+	_face_dt = clampf(delta, 1.0 / 240.0, 1.0 / 20.0)
 	_expr_sinais = _expr.step(delta)
+	# Olho vivo (porte r4) depois do mixer: alvo = olhar do mixer;
+	# na blow ela olha p/ baixo (peca), palpebra acompanha. O piscar
+	# do eye_live substitui o piscar cru do mixer (intervalo natural,
+	# parcial/asimetrico); semicerrado de repouso/contato nao e
+	# apagado: arbitragem max no apply continua mandando.
+	if _is_blow_pose():
+		_eye_live.look(_expr.gaze_deg.x, -10.0)
+	else:
+		_eye_live.look(_expr.gaze_deg.x, _expr.gaze_deg.y)
+	_eye_out = _eye_live.step(delta)
+	_expr_sinais["blink"] = maxf(float(_eye_out.get("blink_l", 0.0)),
+		float(_eye_out.get("blink_r", 0.0)))
+	var lid_follow := maxf(0.0, -_eye_live.gaze.y) * 0.75 / 48.0
+	_expr_sinais["lid_half"] = maxf(
+		float(_expr_sinais.get("lid_half", 0.0)), lid_follow)
+	_expr_sinais["gaze_yaw"] = _eye_live.gaze.x / 16.0
+	_expr_sinais["gaze_pitch"] = _eye_live.gaze.y / 16.0
 	_expr.apply(_expr_sinais)
 	# Drive todo frame (mesmo pausado, com o mesmo _time = congelado):
 	# os controles 0.2 compoem SOBRE a pose do frame e precisam da
@@ -753,6 +805,24 @@ func set_expression(nome: String, intensidade: float = 1.0) -> void:
 
 func expression_signals() -> Dictionary:
 	return _expr_sinais
+
+
+## Diagnostico do porte r4 p/ folha/sonda: estado olho/boca/saliva.
+func face_live_state() -> Dictionary:
+	var st := {
+		"gaze_deg": _eye_live.gaze,
+		"blink_l": float(_eye_out.get("blink_l", 0.0)),
+		"blink_r": float(_eye_out.get("blink_r", 0.0)),
+		"jaw_open": _mouth_contact.jaw_open,
+		"tongue_out": float(_mouth_out.get("tongue_out", 0.0)),
+		"cheek_hollow": float(_mouth_out.get("cheek_hollow", 0.0)),
+	}
+	if _saliva_bridge != null:
+		st["saliva_mode"] = int(_saliva_bridge.modes[0])
+		st["saliva_thinnest_mm"] = float(_saliva_bridge.thinnest[0])
+		st["saliva_breaks"] = _saliva_bridge.breaks.size()
+		st["saliva_total_mm3"] = _saliva_bridge.total()
+	return st
 
 
 func _setup(pose_id: String, script_path: String) -> void:
