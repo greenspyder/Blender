@@ -103,9 +103,14 @@ func sample(t: float) -> Dictionary:
 	# Loop b715df4e: curl de sample negativo cancela parte do curl
 	# da base_pose; dedos leem longos/agrupados, nao cacos curtos.
 	var adduct := {"f_index": -0.13, "f_middle": 0.0, "f_ring": 0.10, "f_pinky": 0.13} # fonte-morph2026-12-23 dedos agrupados no pico, sem leque/garra # malha58 dedos agrupados, nao leque garra
+	# nadega-morph2-2026-12-23 rota nova (nao dose de aim): gradiente
+	# de curl por comprimento do dedo -- indicador longo fecha menos,
+	# mindinho curto fecha mais; pontas alinham na curva da banda em
+	# vez de garra uniforme no pico.
+	var curl_grad := {"f_index": 0.72, "f_middle": 0.90, "f_ring": 1.08, "f_pinky": 1.28}
 	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
 		for seg in ["01", "02", "03"]:
-			var curl: float = {"01": 0.07, "02": 0.07, "03": 0.03}[seg] # fonte-morph2026-12-23 ponta menos gancho no pico # posespace2026-12-23 agarre moderado (0,10/0,12 virou punho) # malha60 mao plana espalhada (ref 81)
+			var curl: float = {"01": 0.07, "02": 0.07, "03": 0.03}[seg] * curl_grad[finger] # nadega-morph2-2026-12-23 gradiente por dedo # fonte-morph2026-12-23 ponta menos gancho no pico
 			for sfx in [".L", ".R"]:
 				var zz: float = adduct[finger] * a if seg == "01" else 0.0
 				if sfx == ".R":

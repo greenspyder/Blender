@@ -98,6 +98,20 @@ centro do sulco mais fundos/estreitos na pele (parede intacta,
 anus mais pele/sem alvo), desenho runtime encurta. GLB da arvore
 `a47970916cd1f869568bf9afc31d2702`; `BUTT_MORPH=0 SULCO_DEEP=0`
 reproduz `0c9e947a...` byte-identico (gate dois sentidos).
+**Morph centro baixo + `SULCO_DEEP=1,5` (2026-12-23,
+nadega-morph2):** centro/mascara do morph parametrizados
+(`BUTT_MORPH_CY/KYUP/KYLOW/MASKX/MASKW/CROWN/TUCK/SACRAL`),
+defaults varB da folha: CY 0,87, KYUP 0,66, KYLOW 0,06, MASKX
+0,11, MASKW 0,085, CROWN 0,88, TUCK 0,72, SACRAL 1,09 -- cum
+diagonal menor, amazon ponta menor, frente preservada, bandas
+laterais, sem cratera (varA CY 0,90 sutil). `SULCO_DEEP=1,5`:
+relevo centro -7,4 mm, labios +3,9 mm na pele; desenho runtime
+encurta de novo (interior/labios/lineart/fenda), pele carrega
+meio/profundidade, anus sem alvo. GLB da arvore
+`f4580a7131908b58b09f188a87f1bcd1`; valores ef37c4a
+(CY 0,94/KYUP 0,48/KYLOW 0,16/MASKX 0,09/MASKW 0,10/CROWN
+0,95/TUCK 0,79/SACRAL 1,16 + `SULCO_DEEP=1`) reproduzem
+`a4797091...` byte-identico (gate dois sentidos).
 Armadilha provada: rebuild de malha sem copiar `blend_shape_mode`
 (RELATIVE do glTF) colapsa morph (delta vira posicao absoluta) --
 flexion/roundness/pose_stage_core corrigidos. Não declare o

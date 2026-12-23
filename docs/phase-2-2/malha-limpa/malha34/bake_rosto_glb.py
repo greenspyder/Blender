@@ -1631,7 +1631,7 @@ if E('SULCO_LOOPS', 1):
     # no meio, desenho runtime encurta), parede externa intacta
     # (tinta extra so u<1: sem cunha rosa), anus mais pele/sem alvo.
     # SULCO_DEEP=0 = formulas anteriores byte-identicas.
-    _deepd = E('SULCO_DEEP', 1)
+    _deepd = E('SULCO_DEEP', 1.5) # nadega-morph2-2026-12-23 pele carrega meio/profundidade (relevo -7,4/labios +3,9mm), desenho runtime curto; SULCO_DEEP=1 = ef37c4a
     _ANUS = (0.88 + 0.04 * _deepd, 0.66 + 0.05 * _deepd,
              0.64 + 0.04 * _deepd)
     _touched = 0
@@ -2039,6 +2039,22 @@ if E('BUTT_MASS', 1):
 # (0c9e947a) byte-identico.
 if E('BUTT_MORPH', 1.3):
     _dose4 = E('BUTT_MORPH', 1.3)
+    # nadega-morph2-2026-12-23: centro/mascara assimetrica do morph
+    # parametrizados; defaults = ef37c4a byte-identico. Centro mais
+    # baixo + ky_up maior encurta a diagonal cum/amazon sem dose
+    # maior (pinca); mascara x mais lateral protege o sulco.
+    # Defaults varB (folha zoom_AB): CY0,87 KYUP0,66 KYLOW0,06
+    # MASKX0,11 MASKW0,085 CROWN0,88 TUCK0,72 SACRAL1,09; valores
+    # ef37c4a (0,94/0,48/0,16/0,09/0,10/0,95/0,79/1,16 +
+    # SULCO_DEEP=1) reproduzem a4797091 byte-identico.
+    _cy4 = E('BUTT_MORPH_CY', 0.87)
+    _kyup4 = E('BUTT_MORPH_KYUP', 0.66)
+    _kylow4 = E('BUTT_MORPH_KYLOW', 0.06)
+    _maskx4 = E('BUTT_MORPH_MASKX', 0.11)
+    _maskw4 = E('BUTT_MORPH_MASKW', 0.085)
+    _crown4 = E('BUTT_MORPH_CROWN', 0.88)
+    _tuck4 = E('BUTT_MORPH_TUCK', 0.72)
+    _sacral4 = E('BUTT_MORPH_SACRAL', 1.09)
     def _smooth4(a, b, x):
         t = min(1.0, max(0.0, (x - a) / (b - a)))
         return t * t * (3 - 2 * t)
@@ -2097,13 +2113,13 @@ if E('BUTT_MORPH', 1.3):
                 _arc = math.sin(math.pi * min(1.0, max(0.0,
                                     (_y - 0.68) / 0.60))) ** 1.15
                 _pmask = _env * (1.0 - 0.55 * _groove) \
-                    * math.exp(-((_ax - 0.09) / 0.10) ** 2) \
+                    * math.exp(-((_ax - _maskx4) / _maskw4) ** 2) \
                     * (0.35 + 0.65 * _arc)
-                _ky = (0.48 if _y > 0.94 else 0.16) * 0.90
-                _dy = -_ky * (_y - 0.94) * _pmask
-                _dz = (-0.018 * math.exp(-((_y - 0.95) / 0.12) ** 2)
-                       + 0.0162 * math.exp(-((_y - 0.79) / 0.09) ** 2)
-                       + 0.00729 * math.exp(-((_y - 1.16) / 0.10) ** 2)) \
+                _ky = (_kyup4 if _y > _cy4 else _kylow4) * 0.90
+                _dy = -_ky * (_y - _cy4) * _pmask
+                _dz = (-0.018 * math.exp(-((_y - _crown4) / 0.12) ** 2)
+                       + 0.0162 * math.exp(-((_y - _tuck4) / 0.09) ** 2)
+                       + 0.00729 * math.exp(-((_y - _sacral4) / 0.10) ** 2)) \
                     * _pmask
                 _delta[_i] = [0.0, _dy * _dose4, _dz * _dose4]
                 if abs(_dy) > 1e-6 or abs(_dz) > 1e-6:
