@@ -110,6 +110,21 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 					# R4: fenda escura estreita (ref 81), nao blob marrom —
 					# lerp 0.96/0.24,0.07,0.08 lia mancha larga no zoom.
 					cols[i] = cc.lerp(Color(0.30, 0.09, 0.10, cc.a), 0.72 * inner)
+				# Crista palida do sulco (2026-12-23): a parede interna
+				# convexa fecha sobre o fundo apresentado e le crista
+				# clara no centro da opening (sonda sulcooff: persiste,
+				# dono e a parede da malha surf0; relevo tem teto provado).
+				# Camada cor: sombra rosada na parede alta do canyon
+				# (repouso y0,95-1,10, z tras; sem gate z/y pintava coxa
+				# interna — sonda vermelha), so opening: fechadas,
+				# contato e frente/tras das outras poses intactos.
+				# Folha: k0,55 sutil-claro, k0,80 sujo/largo, k0,68 final.
+				var crest := _gauss(v.x, 0.0, 0.023) \
+					* smoothstep(0.950, 0.985, v.y) * (1.0 - smoothstep(1.100, 1.145, v.y)) \
+					* (1.0 - smoothstep(-0.05, 0.01, v.z))
+				if crest > 0.01:
+					var ccr := cols[i]
+					cols[i] = ccr.lerp(Color(0.66, 0.42, 0.42, ccr.a), 0.68 * crest)
 				# Sombra de contato sob os dedos na coroa: mao palida
 				# flutuando vira mao pressionando (ref b1/81).
 				var contato := _gauss(ax, 0.132, 0.034) * _gauss(v.y, 0.950, 0.044) \
