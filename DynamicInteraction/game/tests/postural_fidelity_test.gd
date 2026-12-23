@@ -42,18 +42,34 @@ func pose_ok(id:String,sig:Dictionary)->bool:
 		"chest_close":return sig.feet>=1 and sig.y>0.80 and base==3
 	return false
 func settle(g,id:String,most:int)->Dictionary:
-	var last:=-999.0
+	# Estável mas fora da banda também encerra: sem isto, pose que não
+	# apoia queima o teto inteiro (840/900 frames a 60 Hz) e a suíte
+	# vira TIMEOUT do runner sem nunca imprimir as falhas. A banda de
+	# pose_ok não muda; estável-não-ok só falha mais cedo e nomeado.
+	# O mínimo de 240 frames cobre fade (0,3+0,4 s) e a transição.
+	# Calma só de y sai no meio da transição (prone direto y 0,885 com
+	# tronco ainda girando: 19 falhas contra 11) — tronco e apoio
+	# também têm de estar parados para encerrar.
+	var prev:Dictionary={}
 	var calm:=0
 	var sig:Dictionary={}
-	for _i in most:
+	for frame in most:
 		await physics_frame
 		sig=signature(g)
-		var y:float=sig.y
-		if absf(y-last)<0.002 and pose_ok(id,sig):
-			calm+=1
-			if calm>=36:return sig
-		else:calm=0
-		last=y
+		var stable:bool=not prev.is_empty() \
+			and absf(float(sig.y)-float(prev.y))<0.002 \
+			and absf(float(sig.trunk)-float(prev.trunk))<0.005 \
+			and sig.seat==prev.seat and sig.feet==prev.feet \
+			and sig.hands==prev.hands and sig.base==prev.base
+		calm=calm+1 if stable else 0
+		prev=sig
+		if pose_ok(id,sig) and calm>=36:
+			print("settle ",id," frames ",frame+1," ok")
+			return sig
+		if frame>=240 and calm>=90:
+			print("settle ",id," frames ",frame+1," estavel fora da banda")
+			return sig
+	print("settle ",id," frames ",most," teto")
 	return sig
 func run()->void:
 	var g=Game.instantiate()

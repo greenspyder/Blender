@@ -155,7 +155,24 @@ parcial de 74 testes: 31 PASS / 42 FAIL / 14 TIMEOUT / 1 morto):**
   vazia (sonda: 5 records `body_010`/`panties_001`, 0 regions).
   Corrigir é autorar regiões da Hibana com folha visual (roupa é
   0.5, fora do foco) ou aposentar o teste como legado — não
-  afrouxar o assert. Resta `postural_fidelity`.
+  afrouxar o assert. `postural_fidelity` reclassificado
+  2026-12-23 sobre `97ad328`: timeout sem erro era duração, não
+  trava — `settle` só encerrava cedo com `pose_ok`, então pose fora
+  da banda queimava o teto de 840/900 frames (45 settles; em 180 s
+  só chegava a 8/20 voltas, sem imprimir falha). As bandas são da
+  era Rose (1.4.9.3) e o perfil padrão hoje é Hibana: direta
+  `chair` sem apoio de assento, `prone` y 0,75/tronco −0,73 (banda
+  y 0,04–0,22), `low_front` y 0,88 (banda até 0,82) — assert
+  legado real, não afrouxar nem copiar banda entre personagens.
+  Correção no `settle`: estável (y, tronco e apoio parados por
+  90 frames após 240) fora da banda encerra e falha nomeado;
+  calma só de y foi rejeitada (sai no meio da transição do
+  `prone`: 19 falhas contra 11). Resultado: exit 1 em ~204 s,
+  0 `SCRIPT ERROR`, 11 falhas (só `apoia` de chair/prone/low_front;
+  dy/dtronco de repetição todos dentro). No runner padrão
+  (180 s) segue TIMEOUT por duração conhecida — isolado, usar
+  `timeout 300`. Corrigir de verdade é autorar bandas/apoio da
+  Hibana com folha, fora do foco `blow_grossa`.
 - **PASS sujo conta como defeito:** `adult_gameplay` passava com
   36 `SCRIPT ERROR` (mão Sketchfab sem `hands_vr.fbx` no sparse);
   guard em `procedural_hands.sync` (asset ausente = sem mão, sem
