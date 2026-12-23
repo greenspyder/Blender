@@ -313,6 +313,27 @@ arvore `56b44ae6...`; `POLE=0` reproduz `3d15ca58...`
 byte-identico (gate dois sentidos, A=0,22). Residual: ponta
 medial amazon tras, dedos contorno preto cum, lateral
 ride 22,2/amazon 16,4, cacos rosa cum.
+**Boca fonte rodada2 (2026-12-23, boca-fonte-local2):** sondas
+esconder-elemento/superficie provaram donos -- fenda escura =
+buraco da pele aberto alem do rx do labio (fica sem boca.fonte,
+some sem head_002); espinho branco funda = prim `skin.lips` da
+cabeca sem delta (dentes/canal/face.004/mouth/tongue sondados,
+nao sao); labio inferior pendurado = centro do alvo abaixo do
+eixo da haste. Defaults novos do morph `boca_haste`:
+`MOUTH_ANAT_DX=0,004` (push lateral da pele 10->4 mm),
+`MOUTH_ANAT_RXOUT=0,005` (loops externos 0-1 +5 mm cobrem a
+borda do buraco sem abrir o selo), `MOUTH_ANAT_CY=0,004` +
+`MOUTH_ANAT_BOT=0,90` (centro sobe, labio inferior recolhe),
+`MOUTH_ANAT_LIPS_Z=0,035` (sliver recua), dentes/mouth recuam
+mais (Y0,010/Z0,016, Z0,020). Folha base x atual mesma camera:
+fenda retirada frente/3-4 fechada (linha fina residual),
+espinho fora funda frente/perfil/3-4, labio inferior recolhido,
+neutra/sorriso diff 0, opening diff 0. Medidas: funda 151,00
+retirada 45,96 lateral 0,08/0,07 dobra 90/2,50. GLB da arvore
+`51a002299be39eedd7999c5cae58ca5c` (rebase sobre polo amazon
+`a4adb36`; boca sozinha `758c342c...`, `POLE=0` reproduz ela
+byte-identica, rebake default byte-identico, gate A=0,22). Residual: parede olho-boca longa, picos do labio
+superior na funda frente, linha fina canto direito retirada.
 **Teto do relevo do sulco (2026-12-23, sulco-relief):**
 `SULCO_RELIEF` 1,6/2,2 e largura do assento `SULCO_HW`
 1,4/1,7 (novo env, default 1 = gate `ba4cfdda...`

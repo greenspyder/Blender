@@ -1602,7 +1602,7 @@ if E("SKIN_MOUTH_MORPH", 1):
                 dh[:, 1] += np.sign(_ay) * E("MOUTH_ANAT_DY", 0.016) \
                     * np.exp(-((np.abs(_ay) - 0.006) / 0.030) ** 2) \
                     * np.exp(-(_ax / 0.045) ** 2) * _zf
-                dh[:, 0] += np.sign(_ax) * E("MOUTH_ANAT_DX", 0.010) \
+                dh[:, 0] += np.sign(_ax) * E("MOUTH_ANAT_DX", 0.004) \
                     * np.exp(-((np.abs(_ax) - 0.018) / 0.035) ** 2) \
                     * np.exp(-(_ay / 0.040) ** 2) * _zf
                 # bochecha acompanha: bojo p/ frente ao redor do selo.
@@ -1613,10 +1613,15 @@ if E("SKIN_MOUTH_MORPH", 1):
                 dh[:, 1] -= 0.008
                 dh[:, 2] -= 0.010
             elif nm == "teeth.002":
-                dh[:, 1] += 0.006
-                dh[:, 2] -= 0.008
+                dh[:, 1] += E("MOUTH_ANAT_TEETH_Y", 0.010)
+                dh[:, 2] -= E("MOUTH_ANAT_TEETH_Z", 0.016)
             elif nm == "mouth":
-                dh[:, 2] -= 0.012
+                dh[:, 2] -= E("MOUTH_ANAT_MOUTH_Z", 0.020)
+            elif nm == "skin.lips":
+                # sliver labial da cabeca (656v): sem recuo vira
+                # espinho branco sob a haste na funda (sonda
+                # hidesurf rodada2; dentes/canal/face.004 nao).
+                dh[:, 2] -= E("MOUTH_ANAT_LIPS_Z", 0.035)
             p["targets"].append(
                 dict(POSITION=add_acc(dh.astype("f4"), "VEC3", 5126)))
     _extras = g["meshes"][HEAD].setdefault("extras", {})
@@ -1927,10 +1932,19 @@ if E("REBUILD_BOCA", 1):
                         continue
                     _rxa, _rya, _za = _anat_r[li]
                     _pa = 0.85
+                    # Rodada2: RXOUT alarga so loops externos
+                    # (massa cobre a borda do buraco da pele sem
+                    # abrir o selo); CY/BOT recentram o alvo no
+                    # eixo da haste (labio inferior pendurado).
+                    _rxo = E("MOUTH_ANAT_RXOUT", 0.005) \
+                        if li <= 1 else 0.0
                     out_a[i, 0] = math.copysign(abs(ca) ** _pa, ca) \
-                        * _rxa * _anat_s
-                    _ry_side = _rya * (0.97 if sa > 0 else 1.03)
-                    out_a[i, 1] = _cy + math.copysign(abs(sa) ** _pa, sa) \
+                        * (_rxa * _anat_s + _rxo)
+                    _ry_side = _rya * (E("MOUTH_ANAT_TOP", 0.97)
+                                       if sa > 0
+                                       else E("MOUTH_ANAT_BOT", 0.90))
+                    out_a[i, 1] = _cy + E("MOUTH_ANAT_CY", 0.004) \
+                        + math.copysign(abs(sa) ** _pa, sa) \
                         * _ry_side * _anat_s
                     out_a[i, 2] = _za - (0.018 * abs(ca) ** 2 if li <= 4 else 0.0)
                 elif _seal_on:
