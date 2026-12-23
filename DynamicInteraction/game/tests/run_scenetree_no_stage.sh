@@ -2,6 +2,9 @@
 # Roda os SceneTree que nao instanciam o palco.
 # Um teste entra se a primeira declaracao e `extends SceneTree`
 # e o fonte nao menciona pose_stage.
+# Diagnostico (*_capture.gd, *_diag.gd) nao e teste: fora do glob
+# padrao (capture sem pasta de saida e FAIL garantido, diag sem
+# assert e PASS vazio). Passado como argumento, roda igual.
 # Uso, a partir de DynamicInteraction/game:
 #   GODOT=/caminho/Godot tests/run_scenetree_no_stage.sh
 #   GODOT=/caminho/Godot tests/run_scenetree_no_stage.sh --list
@@ -34,7 +37,9 @@ if [ "${1:-}" = "--list" ]; then
 	shift
 fi
 
+default_glob=0
 if [ "$#" -eq 0 ]; then
+	default_glob=1
 	set -- tests/*.gd
 fi
 
@@ -52,6 +57,14 @@ for arg in "$@"; do
 	if ! qualifies "$path"; then
 		echo "SKIP $path"
 		continue
+	fi
+	if [ "$default_glob" -eq 1 ]; then
+		case "$(basename "$path")" in
+		*_capture.gd|*_diag.gd)
+			echo "SKIP diagnostico $path"
+			continue
+			;;
+		esac
 	fi
 	if [ "$list_mode" -eq 1 ]; then
 		echo "LIST $path"

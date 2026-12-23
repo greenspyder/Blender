@@ -29,7 +29,7 @@ Cada `poses/hibana_*.gd` expõe `POSE_ID` (igual ao nome do arquivo) e `POSE_NAM
 
 `amazon_limpa` não está em `POSES` e não está em `res://poses/`. O script está em `res://archive/poses/hibana_amazon_limpa.gd`, com `POSE_ID` `amazon_limpa`. `male_base.gd` não entra no registro; o botão Male é outro caminho em `menu_v2.gd`.
 
-Prova sem palco: `tests/pose_registry_contract_test.gd`. O runner `tests/run_scenetree_no_stage.sh` lista os SceneTree cujo fonte não menciona `pose_stage` (88) e pula o resto (18 de 106 `tests/*.gd`; 93 estendem `SceneTree`, 5 citam `pose_stage`, entre eles `canal_wall_test.gd`). Cada teste tem prazo (`TIMEOUT_SECS`, padrão 180): um SceneTree que erra e não chama `quit()` não trava a lista. Na ponta `a353467` os 88 rodaram: 55 PASS, 24 FAIL, 9 TIMEOUT. As falhas são testes V1 anteriores a este corte; o prazo estourou em teste que segue imprimindo ou que aborta sem `quit()`.
+Prova sem palco: `tests/pose_registry_contract_test.gd`. O runner `tests/run_scenetree_no_stage.sh` lista os SceneTree cujo fonte não menciona `pose_stage` (87; 110 `tests/*.gd`, 97 estendem `SceneTree`, 6 citam `pose_stage`, entre eles `canal_wall_test.gd`, e 4 diagnósticos `*_capture.gd`/`*_diag.gd` ficam fora do glob padrão, só por argumento). Cada teste tem prazo (`TIMEOUT_SECS`, padrão 180): um SceneTree que erra e não chama `quit()` não trava a lista. Contagem e triagem vigentes em `docs/RODAR_E_TESTAR.md` (na ponta `a353467` os 88 de então rodaram: 55 PASS, 24 FAIL, 9 TIMEOUT — histórico, não a lista atual).
 
 ## Onde fica o parâmetro
 

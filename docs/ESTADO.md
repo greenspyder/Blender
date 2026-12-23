@@ -91,11 +91,16 @@ mede e relatório que provou o valor.
   estreita na funda frontal, massa marrom cobre a boca, mão ainda
   flutua sem corpo dele (OFF = só mãos+peça), fio fino residual do
   cabelo junto ao pescoço no perfil.
-- Runner sem palco: 91 = 36 PASS / 55 FAIL / 21 TIMEOUT
-  (2026-12-22/23) — triagem por causa em `RODAR_E_TESTAR.md`:
-  23/42 FAIL da corrida parcial são sparse sem GLB legado, 16
-  assert legado, 3 timeout/erro. Guard de asset ausente em
-  `procedural_hands.sync` zerou a cascata de `SCRIPT ERROR`.
+- Runner sem palco: corrida conhecida 91 = 36 PASS / 55 FAIL /
+  21 TIMEOUT (2026-12-22/23); lista atual 87 — os 4 diagnósticos
+  `*_capture`/`*_diag` saíram do glob padrão (só por argumento).
+  Triagem por causa em `RODAR_E_TESTAR.md`: 23/42 FAIL da corrida
+  parcial são sparse sem GLB legado, 16 assert legado, 3
+  timeout/erro reclassificados um a um (capture = diagnóstico,
+  `foundation_fit`/`postural_fidelity` = assert legado nomeado,
+  este exit 1 em ~204 s com 11 falhas, TIMEOUT no runner só por
+  duração). Guard de asset ausente em `procedural_hands.sync`
+  zerou a cascata de `SCRIPT ERROR`.
 - Massa labial ancorada no plano de contato (`53b4845`, folha
   base/atual mesma câmera, funda+retirada+perfil): pads viram fita
   fina sem deslocamento pra câmera e o rim encolhe/recua pro plano

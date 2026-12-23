@@ -35,7 +35,7 @@ Não versione `.godot/`, `__pycache__` nem `*.uid` solto gerados aí.
 
 ## Um teste SceneTree
 
-Testes são SceneTree, não gdUnit4: 100 arquivos `tests/*_test.gd`,
+Testes são SceneTree, não gdUnit4: 102 arquivos `tests/*_test.gd`,
 todos com `extends SceneTree`, `quit(1)` se houver falha. Comando
 (verificado nesta ponta com `contact_physics`: exit 0, `FAILURES 0`,
 0 `SCRIPT ERROR`):
@@ -75,8 +75,12 @@ sem-palco.
 
 `tests/run_scenetree_no_stage.sh` roda os SceneTree que **não**
 instanciam o palco (primeira declaração `extends SceneTree` e fonte
-sem mencionar `pose_stage`): 91 testes nesta ponta (corrigido
-2026-12-23: `--list` conta 91, não 89). Atenção: dos seis
+sem mencionar `pose_stage`): 87 testes nesta ponta (`--list`
+2026-12-23; eram 91 com os 4 diagnósticos `*_capture.gd`/
+`*_diag.gd` dentro do glob padrão — capture sem pasta de saída é
+FAIL garantido e diag sem assert é PASS vazio, então diagnóstico
+saiu do glob e só roda passado como argumento, `SKIP diagnostico`
+na lista). Atenção: dos seis
 mínimos, só `contact_physics` e `pose_registry_contract` entram nele;
 os outros quatro mencionam `pose_stage` e são pulados (`SKIP`) — o
 runner **não** substitui os seis.
