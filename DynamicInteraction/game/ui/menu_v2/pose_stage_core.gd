@@ -579,6 +579,7 @@ var _lip_pads: Array = [] ## 0.0.5: massas labiais superior/inferior por contato
 var _oral_cavity: MeshInstance3D = null ## 0.0.5: interior escuro da boca aberta
 var _tongue_tip: MeshInstance3D = null ## ponta da lingua geometrica sob a haste
 var _lip_seal: MeshInstance3D = null ## selo labial radial de contato sobre a bochecha (2026-12-22)
+var _lip_sleeve: MeshInstance3D = null ## manga de contato rim->rosto + fundo oral (2026-12-23, rota Lucas)
 var _saliva: Array = [] ## fios/brilho de saliva (Lucas: lubrificacao visivel igual ref)
 var _clavicle: Array = [] ## marca bochecha sugando (Lucas 2026-12-17) ## blush translucido nas bochechas (ref d9988248)
 var _patch_lineart: Node3D = null ## lineart/entrada vagina+anus (Lucas 2026-12-17)

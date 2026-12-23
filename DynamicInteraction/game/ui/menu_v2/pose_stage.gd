@@ -1251,6 +1251,102 @@ func _make_unit_torus() -> ArrayMesh:
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
 	return mesh
 
+## Manga de contato (Lucas 2026-12-23): o circulo do selo se
+## desgrudava da face (vao entre rim e bochecha, haste clipando na
+## parede) e o fundo da boca sumiu na contencao da funda. Sonda
+## local: circulo persiste sem rim/seal/lingua/pads -- e a
+## skin.lips pinada da fonte; esconder nao resolve, preencher sim.
+## Cone runtime ao redor da haste: borda interna labio no contato,
+## saia alargando ate entrar na bochecha (gradiente labio->pele),
+## tubo interno escuro atras = fundo continuo ao redor da haste.
+## Fisica de contato, nunca forma congelada; rosto/GLB intocados.
+func _make_lip_sleeve() -> ArrayMesh:
+	var flare := float(OS.get_environment("SLEEVE_FLARE")) if OS.get_environment("SLEEVE_FLARE") != "" else 0.92
+	var length_s := float(OS.get_environment("SLEEVE_LEN")) if OS.get_environment("SLEEVE_LEN") != "" else 0.88
+	var inner_s := float(OS.get_environment("SLEEVE_IN")) if OS.get_environment("SLEEVE_IN") != "" else 1.0
+	var skin := Color(0.94, 0.72, 0.63)
+	var lip := Color(0.90, 0.58, 0.54)
+	var inner := Color(0.70, 0.36, 0.36)
+	# [z ao longo do eixo (negativo = p/ fora), raio, cor, peso flare]
+	# Arruela quase no plano do rim alargando p/ a face (cone longo
+	# ao longo do eixo lia placa/lingua pendurada sob a haste na
+	# frontal -- variantes manga1-3 rejeitadas na folha).
+	var skirt := [
+		[-0.12, 0.80, inner, 0.0],
+		[-0.05, 0.96, lip, 0.15],
+		[0.03, 1.20, lip.lerp(skin, 0.5), 0.45],
+		[0.15, 1.50, skin, 0.8],
+		[0.36, 1.82, skin, 1.0],
+	]
+	var fundo := [
+		[0.02, 0.74, Color(0.32, 0.11, 0.11), 0.0],
+		[0.38, 0.81, Color(0.19, 0.06, 0.06), 0.2],
+		[0.88, 0.90, Color(0.09, 0.03, 0.03), 0.4],
+		[0.88, 0.24, Color(0.05, 0.02, 0.02), 0.0],
+	]
+	var verts := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var colors := PackedColorArray()
+	var idx := PackedInt32Array()
+	var seg := 48
+	for pi in 2:
+		if pi == 0 and OS.get_environment("SKIRT_OFF") == "1":
+			continue
+		if pi == 1 and OS.get_environment("FUNDO_OFF") == "1":
+			continue
+		var profile: Array = skirt if pi == 0 else fundo
+		var base: int = verts.size()
+		for ring in profile:
+			var z := float(ring[0]) * length_s
+			var r := float(ring[1]) * inner_s * lerpf(1.0, flare, float(ring[3]))
+			for i in seg + 1:
+				# Saia so topo/lados (arco inferior lia espinho/
+				# lingua sob a haste); fundo fecha o circulo todo.
+				var a := TAU * float(i) / float(seg)
+				var ca := cos(a)
+				var sa := sin(a)
+				# massa cima/baixo, comissura um pouco mais fina;
+				# saia inferior recolhe p/ o queixo (cone simetrico
+				# lia placa rosa pendurada sob a haste na frontal)
+				var rr := r * (1.0 + 0.05 * absf(sa) - 0.04 * absf(ca))
+				var zz := z
+				var col: Color = ring[2]
+				if pi == 0 and sa < 0.0:
+					# arco inferior colapsa p/ a haste: quem preenche
+					# e topo/lados (vao do circulo); embaixo ja ha
+					# labio inferior/pads, saia cheia lia placa/lingua
+					# arco inferior: raio externo colapsa ate a borda
+					# interna (ponta aberta da saia lia aba/espinho)
+					rr = lerpf(rr, 0.84 * inner_s, smoothstep(0.05, -0.85, sa) * float(ring[3]))
+					# borda inferior recolhe p/ dentro da face
+					# (avancada lia aba rosa sob a haste) e escurece
+					zz = lerpf(zz, 0.30 * length_s, smoothstep(0.0, -0.9, sa) * (1.0 - 0.45 * float(ring[3])))
+					col = col.lerp(inner, 0.65 * -sa)
+				# Eliptica: flare e lateral (bochecha); vertical
+				# cheio passava do queixo e lia espinho/placa.
+				var y_s := 0.94
+				if pi == 0:
+					y_s *= lerpf(1.0, 0.58, float(ring[3]))
+				verts.append(Vector3(ca * rr, sa * rr * y_s, zz))
+				normals.append(Vector3(ca, sa, -0.35).normalized())
+				col.a = 1.0 if pi == 1 else 0.0
+				colors.append(col)
+		for k in profile.size() - 1:
+			for i in seg:
+				var a0: int = base + k * (seg + 1) + i
+				var b0: int = base + (k + 1) * (seg + 1) + i
+				idx.append_array([a0, b0, a0 + 1, b0, b0 + 1, a0 + 1])
+	var arr: Array = []
+	arr.resize(Mesh.ARRAY_MAX)
+	arr[Mesh.ARRAY_VERTEX] = verts
+	arr[Mesh.ARRAY_NORMAL] = normals
+	arr[Mesh.ARRAY_COLOR] = colors
+	arr[Mesh.ARRAY_INDEX] = idx
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	return mesh
+
+
 func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	if not _is_blow_pose() or rads.is_empty():
 		return
@@ -1500,6 +1596,28 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	var rim_c: Vector3 = origin - axis * (rim_out + 0.003 * maxf(lip_pull, 0.0)) + cam_radial0 * ring_r * rim_cam
 	_lip_ring.visible = rim_on
 	_lip_ring.global_transform = Transform3D(rim_basis, rim_c)
+	# Manga rim->rosto + fundo (2026-12-23): preenche o vao onde o
+	# circulo se distancia da face; SLEEVE=0 desliga p/ sonda.
+	if _lip_sleeve == null:
+		_lip_sleeve = MeshInstance3D.new()
+		_lip_sleeve.name = "LipSleeve"
+		_lip_sleeve.mesh = _make_lip_sleeve()
+		# Saia de frente p/ camera le massa; de perfil p/ camera
+		# (frontal, eixo de lado) a arruela virava placa vertical
+		# sob a haste -- fade pelo angulo normal x vista. Fundo
+		# (alpha vertice=1) fica opaco sempre: profundidade legivel.
+		var sleeve_shader := Shader.new()
+		sleeve_shader.code = "shader_type spatial;\nrender_mode blend_mix, depth_draw_never, cull_disabled, diffuse_lambert, specular_disabled;\nvarying vec4 vc;\nvarying vec3 wn;\nvarying vec3 wp;\nvoid vertex() { vc = COLOR; wn = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz); wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }\nvoid fragment() { vec3 vdir = normalize(CAMERA_POSITION_WORLD - wp); float facing = abs(dot(normalize(wn), vdir)); float fade = smoothstep(0.18, 0.55, facing); ALBEDO = vc.rgb; ALPHA = max(vc.a, fade); ROUGHNESS = 0.75; }\n"
+		var sleeve_mat := ShaderMaterial.new()
+		sleeve_mat.shader = sleeve_shader
+		sleeve_mat.render_priority = 9
+		_lip_sleeve.material_override = sleeve_mat
+		_lip_sleeve.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(_lip_sleeve)
+	_lip_sleeve.visible = OS.get_environment("SLEEVE") != "0"
+	_lip_sleeve.global_transform = Transform3D(
+		Basis(side * ring_r, upv * ring_r * 0.92, axis * ring_r),
+		rim_c + axis * 0.004)
 	var ring_c: Vector3 = rim_c
 	var ring_proj := -0.004 - 0.003 * maxf(lip_pull, 0.0)
 	# 0.0.5: pads/cavidade seguem o contato fisico (abertura,
@@ -1533,8 +1651,8 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# 2026-12-23 bolinhas: cavidade grande/rasa lia buraco
 		# preto solto ao lado da haste na retirada (sonda cavity);
 		# menor e mais funda le fundo oral atras do selo.
-		var cav_s := float(OS.get_environment("CAV_S")) if OS.get_environment("CAV_S") != "" else 0.45
-		var cav_in := float(OS.get_environment("CAV_IN")) if OS.get_environment("CAV_IN") != "" else 0.02
+		var cav_s := float(OS.get_environment("CAV_S")) if OS.get_environment("CAV_S") != "" else 0.62 # 2026-12-23 fundo sumiu na contencao; manga enquadra, cavidade volta a ler atras do selo sem buraco solto
+		var cav_in := float(OS.get_environment("CAV_IN")) if OS.get_environment("CAV_IN") != "" else 0.012
 		var cav_cam := float(OS.get_environment("CAV_CAM")) if OS.get_environment("CAV_CAM") != "" else 0.0
 		_oral_cavity.visible = OS.get_environment("CAV_HIDE") == "" \
 			and not (deep_contain and OS.get_environment("CAV_DEEP_HIDE") != "0") # selo-coluna: cavidade na funda vira cunha preta; rim/selo leem
