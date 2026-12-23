@@ -1659,12 +1659,15 @@ if E('SULCO_LOOPS', 1):
             tgt = list(_ROSE)
         # tinta so perto do fundo do canyon (z): na parede externa
         # virava mancha vermelha na banda em cum/ass (variante A)
+        # SULCO_TINT<1 apaga cunhas rosas nas paredes (cum tras);
+        # SULCO_RELIEF>1 aprofunda sulco/labios (opening oval).
         m = mask_y * (1 - _smooth(0.95, 1.55, u)) \
-            * (0.25 + 0.75 * _smooth(-0.055, -0.015, z))
+            * (0.25 + 0.75 * _smooth(-0.055, -0.015, z)) \
+            * E('SULCO_TINT', 0.45)
         _col[i] = [_col[i][k] * (1 - m) + tgt[k] * m for k in range(3)]
         disp = (-3.5 * math.exp(-(u / 0.34) ** 2)
                 + 2.2 * math.exp(-((u - 0.88) / 0.34) ** 2)) \
-            / 1000.0 * mask_y
+            / 1000.0 * mask_y * E('SULCO_RELIEF', 1)
         _pos[i] = [p[k] + _nor[i][k] * disp for k in range(3)]
         _touched += 1
     # normais da vizinhanca a partir das faces subdivididas

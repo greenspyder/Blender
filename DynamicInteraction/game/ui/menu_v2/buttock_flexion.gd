@@ -73,7 +73,7 @@ const GROOVE_SIGMA := 0.024
 const LAT := 0.0          # paredes abrem lateral
 const WALL_X := 0.065
 const WALL_SIGMA := 0.045
-const CROWN := 0.012        # volume posterior das coroas (−z)
+const CROWN := 0.006        # volume posterior das coroas (−z)
 const CROWN_X := 0.095
 const CROWN_SIGMA := 0.050
 const AO := 0.0            # oclusão do sulco (cor de vértice)
@@ -98,11 +98,14 @@ const MAX_DISP := 0.100 # 0.0.5bh teto acompanha LOWARC # 0.0.5bg teto saturava 
 ## prateleira/bico de perfil em ride/amazon/titjob; o arco de perfil
 ## agora mora na fonte (BUTT_ARC no bake, so z). Este campo fica leve:
 ## coroa + normais p/ divisao na flexao, sem mover silhueta.
-const BRIDGE := 0.010       # helper transicao coluna x coxa (-z)
-const TOPARC := 0.012 # 0.0.5cr topo sacral em arco, sem prateleira       # arco do topo sacral (-z, y~1,14)
+## Perfil5 2026-12-23: doses pela metade (CROWN/BRIDGE/TOPARC/
+## LOWARC 12/10->6/5mm) — bico amazon/blob ass/prateleira titjob
+## menores no perfil, divisao tras mantida (folha flexhalf).
+const BRIDGE := 0.005       # helper transicao coluna x coxa (-z)
+const TOPARC := 0.006 # 0.0.5cr topo sacral em arco, sem prateleira       # arco do topo sacral (-z, y~1,14)
 const TOPARC_X := 0.0     # abertura lateral do arco/cintura
 const LIFT := 0.0          # contra-escuro do vale na flexao
-const LOWARC := 0.012 # 0.0.5bh arco inferior mais cheio X travado # 0.0.5bf arco inferior mais cheio, X travado # 0.0.5be arco inferior cheio X travado # 0.0.5bd arco inferior mais cheio, X travado # 0.0.5bc arco inferior cheio X travado # 0.0.5bb arco inferior mais cheio, X travado      # 0.0.5ba arco inferior (bico baixo), so -z, X travado
+const LOWARC := 0.006 # 0.0.5bh arco inferior mais cheio X travado # 0.0.5bf arco inferior mais cheio, X travado # 0.0.5be arco inferior cheio X travado # 0.0.5bd arco inferior mais cheio, X travado # 0.0.5bc arco inferior cheio X travado # 0.0.5bb arco inferior mais cheio, X travado      # 0.0.5ba arco inferior (bico baixo), so -z, X travado
 
 const PANTIES_COVERED_POSES := ["base"]
 const FIELD_ROLES := ["body_011", "dress_001", "panties_001"]

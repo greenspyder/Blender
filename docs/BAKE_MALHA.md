@@ -61,6 +61,13 @@ interpolados, compactação de accessors/bufferViews órfãos
 (GLB 23,1→14,1 MB, render provado igual). Rebake `A=0,22` default
 byte-idêntico ao GLB da árvore (`1ac04fd0e7fd4e8760e96e43f2fc1ad8`);
 `SULCO_LOOPS=0` reproduz o gate anterior `73392187…` byte-idêntico.
+**`SULCO_TINT=0,45` default (2026-12-23, perfil5):** tinta do sulco
+pela metade apaga as cunhas rosas nas paredes (cum trás, opening/
+titjob baixo) sem apagar a vagina da pele; GLB da árvore
+`8e1d90a942bf2f017c55eddd14170741`, `SULCO_TINT=1` reproduz
+`1ac04fd0…` e `SULCO_LOOPS=0` reproduz `73392187…` (gate dois
+sentidos). `SULCO_RELIEF` (default 1) escala o relevo; 1,9 sem
+ganho visível, rejeitado.
 Desenho runtime segue emoldurado pela pele; contato/abertura
 seguem runtime, nunca congelados. Não declare o
 caminho ausente sem conferir `git ls-tree -r HEAD <caminho>`
