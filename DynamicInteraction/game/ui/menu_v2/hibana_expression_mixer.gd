@@ -67,6 +67,7 @@ var _rng := RandomNumberGenerator.new()
 # find_children a cada quadro — integrar com este cache).
 var _boca_mi: MeshInstance3D = null
 var _boca_idx: int = -1
+var _haste_idx: int = -1 ## boca_haste na boca.fonte; -1 se o GLB nao tem
 var _lid_mi: MeshInstance3D = null
 var _lid_idx: int = -1
 var _cheek_mi: MeshInstance3D = null
@@ -84,6 +85,7 @@ func bind(model: Node) -> PackedStringArray:
 	morphs_encontrados.clear()
 	_boca_mi = null
 	_boca_idx = -1
+	_haste_idx = -1
 	_lid_mi = null
 	_lid_idx = -1
 	_cheek_mi = null
@@ -111,6 +113,10 @@ func bind(model: Node) -> PackedStringArray:
 				if not eh_pele and _boca_mi == null:
 					_boca_mi = mi
 					_boca_idx = b
+			elif nome == "boca_haste" and not nomes_mesh.has("palpebra_semicerrada"):
+				_haste_idx = b
+				if _boca_mi == null:
+					_boca_mi = mi
 			elif nome == "palpebra_semicerrada":
 				_lid_mi = mi
 				_lid_idx = b
@@ -214,14 +220,24 @@ func apply(sinais: Dictionary, contato_boca_abre: float = -1.0,
 	var final := expr
 	if contato_boca_abre >= 0.0:
 		final = maxf(expr, clampf(contato_boca_abre, 0.0, 1.0))
+	# boca_haste e o selo no raio da haste (morph separado). Somar
+	# com boca_abre rasga: em contato a fonte abre so pela haste,
+	# e a fala continua em boca_abre. Sem o morph, o contato segue
+	# em boca_abre como antes. O retorno continua o final da fala
+	# (testes do mixer), nao o peso da haste.
+	var haste_on := _haste_idx >= 0 and _boca_mi != null and contato_boca_abre >= 0.0
+	if haste_on:
+		_boca_mi.set_blend_shape_value(_haste_idx, clampf(contato_boca_abre, 0.0, 1.0))
 	for par in _boca_mis:
 		# Pele acompanha a boca na expressao (fala: buraco abre e o
 		# interior escuro le). Em contato (blow) quem le o selo e
-		# rim/pads/fundo: pele abrindo cheio expunha anel vermelho
-		# ao redor da haste na funda (folha cena neutra 2a rodada),
-		# entao a dose da pele fica contida quando o contato manda.
+		# a boca.fonte no raio da haste: pele abrindo cheio expunha
+		# anel vermelho ao redor da haste na funda, entao a dose da
+		# pele fica contida quando o contato manda.
 		var dose := final
-		if bool(par[2]) and contato_boca_abre >= 0.0:
+		if haste_on and not bool(par[2]):
+			dose = expr
+		elif bool(par[2]) and contato_boca_abre >= 0.0:
 			dose = minf(final, 0.22)
 		(par[0] as MeshInstance3D).set_blend_shape_value(int(par[1]), dose)
 	return final

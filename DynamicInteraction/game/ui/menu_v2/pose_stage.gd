@@ -174,6 +174,40 @@ func _seal_blow_mouth() -> void:
 		_penis_skeleton.force_update_all_bone_transforms()
 	_reapply_male_hands()
 	_blow_pin_ring()
+	_retire_mouth_standins()
+
+
+## Selo na fonte (boca_haste): manga/anel/pads/esfera da lingua/saliva
+## em esfera sao os tetos ja rejeitados (oval, donut, bolinha,
+## espinho). Com o morph, a boca.fonte fica visivel tambem na
+## funda — a contencao antiga escondia o lábio junto com a lasca.
+func _retire_mouth_standins() -> void:
+	if _expr == null:
+		return
+	var mi := _expr.get("_boca_mi") as MeshInstance3D
+	if mi == null or mi.mesh == null:
+		return
+	if mi.find_blend_shape_by_name("boca_haste") < 0:
+		return
+	_expr.set_source_visible(true)
+	if _lip_ring != null:
+		_lip_ring.visible = false
+	if _lip_sleeve != null:
+		_lip_sleeve.visible = false
+	if _lip_seal != null:
+		_lip_seal.visible = false
+	if _oral_cavity != null:
+		_oral_cavity.visible = false
+	if _tongue_tip != null:
+		_tongue_tip.visible = false
+	for pad in _lip_pads:
+		if pad != null:
+			pad.visible = false
+	for drop in _saliva:
+		if drop != null:
+			drop.visible = false
+	if _saliva_mesh_mi != null:
+		_saliva_mesh_mi.visible = false
 
 
 ## Fisica de contato da mandibula (V4): alvo = abertura autorada
@@ -2221,3 +2255,30 @@ func _vmean(pts: PackedVector3Array) -> Vector3:
 	for p in pts:
 		acc += p
 	return acc / float(pts.size())
+
+
+## Centro da abertura no plano labial. O loop interno (40 segmentos,
+## indices 80-119 da skin.lips da boca.fonte) e a boca anatomica.
+## A media de todos os loops fica ~5 mm abaixo, e a mira antiga
+## descia mais 10 mm em cima disso: a haste entrava no queixo.
+## O offset e perpendicular ao eixo de contato, entao a profundidade
+## medida no mesmo ponto nao muda. AIM_COMP segue so ao longo do eixo.
+func _blow_mouth_entry(caxis: Vector3) -> Vector3:
+	var lips := _blow_lips_snapshot()
+	if lips.size() < 8:
+		return Vector3.ZERO
+	var center := _vmean(lips)
+	if lips.size() >= 120:
+		var acc := Vector3.ZERO
+		for i in range(80, 120):
+			acc += lips[i]
+		center = acc / 40.0
+	var aim_comp := 0.0
+	var env := OS.get_environment("AIM_COMP")
+	if env != "":
+		aim_comp = float(env)
+	# AIM_LEGACY=1: queda de 10 mm da rodada anterior (folha base).
+	if OS.get_environment("AIM_LEGACY") == "1":
+		var up_aim := caxis.cross(Vector3.UP).cross(caxis).normalized()
+		return _vmean(lips) + caxis * (0.012 + aim_comp) - up_aim * 0.010
+	return center + caxis * (0.012 + aim_comp)

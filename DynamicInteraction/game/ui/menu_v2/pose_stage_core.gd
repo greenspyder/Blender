@@ -1879,6 +1879,10 @@ func _garganta_bend_deg(depth_m: float) -> float:
 	return 0.0
 
 
+func _blow_mouth_entry(_caxis: Vector3) -> Vector3:
+	return Vector3.ZERO
+
+
 func _vmean(pts: PackedVector3Array) -> Vector3:
 	return Vector3.ZERO
 
@@ -3040,15 +3044,12 @@ func _update_blow_aim() -> void:
 		# nao e deformado p/ perseguir a peca; quem cede e ela.
 		caxis.y = 0.02 # 0.0.5bz eixo contato alto: massa marrom sob mandibula menor
 		caxis = caxis.normalized()
-		var lips := _blow_lips_snapshot()
-		if lips.size() >= 8:
-			var up_aim := caxis.cross(Vector3.UP).cross(caxis).normalized()
-			# SEAL_SRC: centro da boca.fonte fica ~7mm a frente do
-			# legado; AIM_COMP compensa no eixo p/ a profundidade
-			# medida nao mudar na malha atual e acompanhar o recuo
-			# da coluna na fonte (selo-coluna 2026-12-22).
-			var aim_comp := float(OS.get_environment("AIM_COMP")) if OS.get_environment("AIM_COMP") != "" else 0.0
-			entry = _vmean(lips) + caxis * (0.012 + aim_comp) - up_aim * 0.010
+		# Entrada no centro da abertura (loop interno da boca.fonte),
+		# nao 10 mm abaixo da media dos labios: essa queda punha a
+		# haste no queixo, 15 mm fora da boca (folha eixo 2026-12-23).
+		var mouth_entry := _blow_mouth_entry(caxis)
+		if mouth_entry != Vector3.ZERO:
+			entry = mouth_entry
 		var eng := 0.5
 		if _pose != null and _pose.has_method("engagement_fraction") and _pose.has_method("frame_for_time"):
 			eng = clampf(float(_pose.engagement_fraction(_pose.frame_for_time(_time))), 0.0, 1.0)
@@ -4830,10 +4831,10 @@ func _update_canal(delta: float) -> void:
 		caxis.y = 0.02 # 0.0.5bz eixo contato alto: massa marrom sob mandibula menor
 		caxis = caxis.normalized()
 		var up_c := caxis.cross(Vector3.UP).cross(caxis).normalized()
-		var lips_s := _blow_lips_snapshot()
 		var entry_c: Vector3 = skin_tw["entry"]
-		if lips_s.size() >= 8:
-			entry_c = _vmean(lips_s) + caxis * 0.012 - up_c * 0.010
+		var mouth_entry := _blow_mouth_entry(caxis)
+		if mouth_entry != Vector3.ZERO:
+			entry_c = mouth_entry
 		var raw_c := (tip_w - entry_c).dot(caxis)
 		_mouth_signed_dist_m = -raw_c
 		_mouth_lateral_m = ((tip_w - entry_c) - caxis * raw_c).length()
