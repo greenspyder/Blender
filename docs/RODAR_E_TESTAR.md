@@ -177,13 +177,52 @@ parcial de 74 testes: 31 PASS / 42 FAIL / 14 TIMEOUT / 1 morto):**
   (180 s) segue TIMEOUT por duração conhecida — isolado, usar
   `timeout 300`. Corrigir de verdade é autorar bandas/apoio da
   Hibana com folha, fora do foco `blow_grossa`.
+- **Gêmeo `buburosto_postural_fidelity` (2026-12-23):** neste
+  checkout sparse ele nem chega ao settle — sem `buburosto.glb`,
+  exit 1 em ~13 s com 3 falhas nomeadas pelo guard de personagem.
+  Materializando só esse asset + `--import` (removido depois, sparse
+  restaurado): base exit 1 em 191 s, 0 `SCRIPT ERROR`, 5 falhas
+  (rear/prone em transição e perturbação). O guard copiado ao pé da
+  letra do `postural_fidelity` foi **rejeitado**: 217 s e 6 falhas —
+  exigir tronco/apoio parados na saída ok faz chair/prone queimarem
+  o teto apoiando, e estável sem joelho/peito encerra o rear aos
+  241 frames com joelho ainda a caminho. Entrou a variante: saída
+  ok original intacta (y calmo 36 + `pose_ok`, bandas idênticas) e
+  saída estável-fora-da-banda só com a assinatura inteira parada
+  (y, tronco, peito, joelhos, apoio) por 90 frames após 240.
+  Resultado em 2 corridas idênticas: exit 1 em 166 s, 0
+  `SCRIPT ERROR`, 3 falhas nomeadas (`rear` depois de
+  `chest_close`/`low_front`, `prone` depois de `rear`); 6 settles
+  ainda queimam o teto porque prone/rear oscilam sem estabilizar —
+  assert legado real da BUBUROSTO, não afrouxar banda nem copiar
+  banda entre personagens. No runner padrão segue fora do alcance
+  prático (asset do sparse + duração); isolado, `timeout 300` com o
+  asset materializado.
 - **PASS sujo conta como defeito:** `adult_gameplay` passava com
   36 `SCRIPT ERROR` (mão Sketchfab sem `hands_vr.fbx` no sparse);
   guard em `procedural_hands.sync` (asset ausente = sem mão, sem
   cascata) levou a 0 `SCRIPT ERROR` com as mesmas 2 falhas de
   assert da base sem o guard (2026-12-23). `hand_capture` idem.
-- Os 18 restantes da fatia (13 FAIL/7 TIMEOUT agregados) não foram
-  reclassificados um a um — não rerodar 18×180 s só pra rotular.
+- Os 18 restantes da fatia foram reclassificados em 2026-12-23 a
+  partir dos logs das duas fatias já rodadas (sem rerodar 18×180 s):
+  5 PASS (`stability_observation`, `surface_deprecation`,
+  `teste_controles_02`, `v4_contact_limit`, `worn_response`) e
+  13 FAIL, dos quais 7 TIMEOUT. Dos 13: **11 envolvem asset do
+  sparse ausente** — `buburosto.glb`: `s25_partner_hands` e
+  `s25_presentation` (assert + TIMEOUT, misto: não dá pra separar
+  assert legado do asset faltando sem materializar), `s25_prone_head`
+  (3 asserts, 0 `SCRIPT ERROR`, misto), `s25_piece_lateral` e
+  `s25_tremor` (falha rápida nomeada pelo guard de personagem),
+  `stability_hotfix` (boca −1,0 em 5 poses), `vitality` (TIMEOUT);
+  `rig121.glb`: `short_pull` e `strap` (cascata ~26 mil
+  `SCRIPT ERROR` + TIMEOUT), `support_response` (TIMEOUT),
+  `tissue` (293 `SCRIPT ERROR`, 3 falhas). **1 era diagnóstico**:
+  `stability_capture`, fora do glob desde `6a3d712`. **1 é assert
+  legado limpo** (0 `SCRIPT ERROR`, nenhum asset faltando):
+  `wardrobe_integration`, 3 falhas de figurino/malha (roupa é 0.5,
+  fora do foco). Ou seja: na fatia inteira não sobra FAIL novo sem
+  causa nomeada; o que resta é sparse, diagnóstico já excluído e
+  dívida legada nomeada — nenhum assert afrouxado pra rotular.
 
 ## Pacote
 

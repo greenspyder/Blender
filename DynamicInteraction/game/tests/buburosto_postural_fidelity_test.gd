@@ -127,18 +127,45 @@ func pose_ok(id:String,sig:Dictionary)->bool:
 			and sig.knee_y<0.15)
 	return false
 func settle(g,id:String,most:int)->Dictionary:
-	var last:=-999.0
-	var calm:=0
+	# Guard do gêmeo postural_fidelity (9783f15), adaptado: estável
+	# mas fora da banda também encerra, senão pose que não apoia
+	# queima o teto inteiro (840/900 frames) e a suíte vira TIMEOUT
+	# do runner sem imprimir as falhas. As bandas de pose_ok não
+	# mudam; estável-não-ok só falha mais cedo e nomeado.
+	# A saída ok é a original (y calmo 36 + pose_ok): exigir tronco/
+	# apoio parados nela fez chair/prone queimarem o teto mesmo
+	# apoiando (apoio oscila). A saída fora-da-banda exige a
+	# assinatura inteira parada (y, tronco, peito, joelhos, apoio)
+	# por 90 frames após 240: sem joelho/peito, o rear encerrava aos
+	# 241 frames com y/tronco na banda e joelho ainda a caminho,
+	# criando falha que a base não tinha.
+	var prev:Dictionary={}
+	var calm_ok:=0
+	var calm_out:=0
 	var sig:Dictionary={}
-	for _i in most:
+	for frame in most:
 		await physics_frame
 		sig=signature(g)
-		var y:float=sig.y
-		if absf(y-last)<0.002 and pose_ok(id,sig):
-			calm+=1
-			if calm>=36:return sig
-		else:calm=0
-		last=y
+		var y_calm:bool=not prev.is_empty() \
+			and absf(float(sig.y)-float(prev.y))<0.002
+		calm_ok=calm_ok+1 if y_calm and pose_ok(id,sig) else 0
+		var stable:bool=y_calm \
+			and absf(float(sig.trunk)-float(prev.trunk))<0.005 \
+			and absf(float(sig.chest_up)-float(prev.chest_up))<0.005 \
+			and absf(float(sig.knee_l)-float(prev.knee_l))<0.5 \
+			and absf(float(sig.knee_r)-float(prev.knee_r))<0.5 \
+			and absf(float(sig.knee_y)-float(prev.knee_y))<0.002 \
+			and sig.seat==prev.seat and sig.feet==prev.feet \
+			and sig.hands==prev.hands and sig.base==prev.base
+		calm_out=calm_out+1 if stable else 0
+		prev=sig
+		if calm_ok>=36:
+			print("settle ",id," frames ",frame+1," ok")
+			return sig
+		if frame>=240 and calm_out>=90:
+			print("settle ",id," frames ",frame+1," estavel fora da banda")
+			return sig
+	print("settle ",id," frames ",most," teto")
 	return sig
 func run()->void:
 	var g=Game.instantiate()
