@@ -1484,9 +1484,46 @@ func _apply_hair_front_fix() -> void:
 				# malha34: franja/mechas sao geometria do GLB (bake),
 				# visiveis em todas as poses; sem molde runtime.
 				(node as MeshInstance3D).visible = true
+				if _pose_id == "blow_grossa":
+					_shape_blow_hair_front_low(node as MeshInstance3D)
 			elif _pose_id == "blow_grossa" and (nm.contains("hair_back") or nm.contains("head_003")):
 				(node as MeshInstance3D).visible = true
 				_shape_blow_hair_back(node as MeshInstance3D)
+
+
+## noite3: mecha baixa da hair_front_004 desce fina e separada ate
+## o peito (espeto preto na folha funda/retirada). Comprime so o
+## comprimento abaixo do queixo (y<1,60 no repouso, x0,4) p/ cima, sem
+## tocar franja/mecha lateral alta nem a forma do rosto/GLB.
+func _shape_blow_hair_front_low(mi: MeshInstance3D) -> void:
+	var low_env := OS.get_environment("HAIR_LOW")
+	var low_f := float(low_env) if low_env != "" else 0.4 # folha hairD
+	var y_env := OS.get_environment("HAIR_Y")
+	var y_cut := float(y_env) if y_env != "" else 1.60
+	if low_f >= 0.999:
+		return
+	var src := mi.mesh as ArrayMesh
+	if src == null:
+		return
+	var fixed := ArrayMesh.new()
+	for b in src.get_blend_shape_count():
+		fixed.add_blend_shape(src.get_blend_shape_name(b))
+	for s in src.get_surface_count():
+		var arrays: Array = src.surface_get_arrays(s)
+		var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		for i in verts.size():
+			var v := verts[i]
+			if v.y < y_cut:
+				v.y = y_cut - (y_cut - v.y) * low_f
+			verts[i] = v
+		arrays[Mesh.ARRAY_VERTEX] = verts
+		fixed.add_surface_from_arrays(src.surface_get_primitive_type(s), arrays, src.surface_get_blend_shape_arrays(s))
+		var ns := fixed.get_surface_count() - 1
+		fixed.surface_set_material(ns, src.surface_get_material(s))
+		var snm := src.surface_get_name(s)
+		if snm != "":
+			fixed.surface_set_name(ns, snm)
+	mi.mesh = fixed
 
 
 ## Cortina/rabode cavalo da blow_grossa: ref 5e e bob curto ate
