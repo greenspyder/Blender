@@ -636,6 +636,17 @@ var _expr_sinais: Dictionary = {}
 ## Limite de olhar = 16 graus do mixer (dose do jogo, nao do sandbox).
 var _eye_live = EyeLiveScript.new(20261222, {&"limit": Vector2(16.0, 16.0)})
 var _eye_out: Dictionary = {}
+## Consumidor do gaze (gaze-2026-12-22): o olho visivel e a
+## superficie rosto.olho.claude.eye da head_002 (desenho por cor de
+## vertice, unlit; a head_009 antiga fica atras -- sonda folha
+## provou offset nela sem diff). O olhar desloca so os vertices
+## escuros (iris/pupila) sobre o branco via shader, aproximando a
+## rotacao do globo (deslocamento = sin(angulo) * raio ~12 mm,
+## teto 1,1 mm: a abertura desenhada tem ~8 mm e dose maior esvaziava o olho longe no perfil (folha)). Branco/socket/cilios/
+## palpebra nao mexem; semicerrado (morph) manda por cima. Forma
+## do rosto intocada: so a iris desliza, como olho de verdade.
+var _iris_mat: ShaderMaterial = null
+var _iris_busca_feita := false
 ## Boca: mouth_contact com UM canal real do jogo, tongue_out (avanco
 ## da ponta runtime sob a haste). Nao ha morph de lingua nem caixas
 ## de dentes medidas na malha, entao o solver de sondas NAO liga
@@ -792,6 +803,7 @@ func _process(delta: float) -> void:
 	_expr_sinais["gaze_yaw"] = _eye_live.gaze.x / 16.0
 	_expr_sinais["gaze_pitch"] = _eye_live.gaze.y / 16.0
 	_expr.apply(_expr_sinais)
+	_apply_gaze_iris()
 	# Drive todo frame (mesmo pausado, com o mesmo _time = congelado):
 	# os controles 0.2 compoem SOBRE a pose do frame e precisam da
 	# base fresca a cada frame, senao rolamento/giro acumulariam.
@@ -805,6 +817,36 @@ func _process(delta: float) -> void:
 	_update_gag(delta)
 	_update_camera()
 	_update_status()
+
+
+## Desloca a iris pelo gaze vivo (atraso/micro-sacada ja vem do
+## eye_live). Sinal local conferido na folha: yaw+ (esquerda dela)
+## move a iris p/ -x local, pitch+ (cima) p/ +y. cull_disabled e
+## obrigatorio: o olho longe e geometria espelhada (winding
+## invertido) e some com cull_back (folha gaze-2026-12-22).
+func _apply_gaze_iris() -> void:
+	if not _iris_busca_feita:
+		_iris_busca_feita = true
+		var head := find_child("head_002", true, false) as MeshInstance3D
+		if head != null and head.mesh != null:
+			for i in head.mesh.get_surface_count():
+				var m := head.mesh.surface_get_material(i)
+				if m != null and m.resource_name == "rosto.olho.claude.eye":
+					var sh := Shader.new()
+					# Olho desenhado por cor de vertice (unlit, igual
+					# ao override de aparencia): so iris/pupila
+					# (vertice escuro) deslizam; o branco fica.
+					sh.code = "shader_type spatial;\nrender_mode unshaded, cull_disabled;\nuniform vec2 gaze_off = vec2(0.0);\nvoid vertex() { float lum = dot(COLOR.rgb, vec3(0.299, 0.587, 0.114)); float w = 1.0 - smoothstep(0.35, 0.60, lum); VERTEX.xy += gaze_off * w; VERTEX.z -= dot(gaze_off, gaze_off) / 0.024 * w; }\nvoid fragment() { ALBEDO = COLOR.rgb; }\n"
+					_iris_mat = ShaderMaterial.new()
+					_iris_mat.shader = sh
+					head.set_surface_override_material(i, _iris_mat)
+					break
+	if _iris_mat == null:
+		return
+	var off := Vector2(-sin(deg_to_rad(_eye_live.gaze.x)),
+		sin(deg_to_rad(_eye_live.gaze.y))) * 0.005
+	off = off.limit_length(0.0011)
+	_iris_mat.set_shader_parameter("gaze_off", off)
 
 
 ## Expressao facial (menu/fala/bocejo): preset do mixer sobre o
