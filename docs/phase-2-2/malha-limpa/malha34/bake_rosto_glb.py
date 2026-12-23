@@ -2916,3 +2916,146 @@ if E('SHELL_CONFORM', 1.0):
         _f.write(bytes(_bin9))
         _f.write(_d9[_off9 + 8 + _bln9:])
     print('SHELL_CONFORM etapa final aplicada verts', _moved9, OUT)
+
+# Arco facetado coroa amazon (2026-12-23, arco2-amazon): sonda
+# surf1red = patch prim1 (casca tronco) sobre a coroa; surf1off
+# coroa prim0 lisa (buraco cintura); massa 0,5 mais liso que
+# 0,72 e morphoff liso = delta do morph nadega_massa amostrado
+# na casca grossa (pre-subdiv) dobra a prim1 no arco. Conform
+# mais alto (Y0 1,34/1,42, OFF -2,5mm) quase igual, rejeitado:
+# base conformada nao manda, o delta manda. Correcao na fonte:
+# delta (posicao+normal) do morph na prim1 herda o do vertice
+# prim0 mais proximo na banda costas/lateral (mesma mascara do
+# conform), opcional laplaciano soldado do delta; a casca segue
+# a coroa sem dobrar, massa da prim0 intacta. Default
+# SHELL_MORPH=1 + SHELL_MORPH_SMOOTH=24 (folha arco2: amazon
+# tras/perfil sem estrela/arco facetado, cum perfil topo liso,
+# frente/opening/ride/ass identicos); SHELL_MORPH=0 reproduz
+# 04e01c37 byte-identico (gate dois sentidos);
+# SHELL_MORPH_ZERO=1 zera o delta da casca (sonda, tambem liso
+# mas a casca nao segue a massa).
+if E('SHELL_MORPH', 1) or E('SHELL_MORPH_ZERO', 0):
+    _dose10 = E('SHELL_MORPH', 1)
+    _d10 = open(OUT, 'rb').read()
+    _ln10 = struct.unpack('<I', _d10[12:16])[0]
+    _g10 = json.loads(_d10[20:20 + _ln10])
+    _off10 = 20 + _ln10
+    _bln10 = struct.unpack('<I', _d10[_off10:_off10 + 4])[0]
+    _bin10 = bytearray(_d10[_off10 + 8:_off10 + 8 + _bln10])
+    def _acc10(i):
+        a = _g10['accessors'][i]
+        bv = _g10['bufferViews'][a['bufferView']]
+        comp = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3,
+                'VEC4': 4}[a['type']]
+        dt = {5126: 'f4', 5123: 'u2', 5125: 'u4',
+              5121: 'u1'}[a['componentType']]
+        stride = bv.get('byteStride',
+                        comp * np.dtype(dt).itemsize)
+        base = bv.get('byteOffset', 0) + a.get('byteOffset', 0)
+        return np.lib.stride_tricks.as_strided(
+            np.frombuffer(bytes(_bin10), dtype=dt, count=1,
+                          offset=base),
+            shape=(a['count'], comp),
+            strides=(stride, np.dtype(dt).itemsize)).copy(), \
+            base, stride
+    def _ss10(a, b, x):
+        t = min(1.0, max(0.0, (x - a) / (b - a)))
+        return t * t * (3 - 2 * t)
+    _node10 = [n for n in _g10['nodes']
+               if n.get('name') == 'body.011'][0]
+    _mesh10 = _g10['meshes'][_node10['mesh']]
+    _ti10 = _mesh10['extras']['targetNames'].index('nadega_massa')
+    _pr010, _pr110 = _mesh10['primitives'][:2]
+    _pos010 = _acc10(_pr010['attributes']['POSITION'])[0].astype(float)
+    _dp010 = _acc10(_pr010['targets'][_ti10]['POSITION'])[0].astype(float)
+    _dn010 = _acc10(_pr010['targets'][_ti10]['NORMAL'])[0].astype(float)
+    _grid10 = {}
+    for _i, _q in enumerate(_pos010):
+        _grid10.setdefault(tuple((_q / 0.03).astype(int)),
+                           []).append(_i)
+    def _nearest10(q):
+        best = None; bd = 9e9
+        c = (q / 0.03).astype(int)
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                for dz in (-1, 0, 1):
+                    for i in _grid10.get((c[0] + dx, c[1] + dy,
+                                          c[2] + dz), ()):
+                        dd = np.linalg.norm(q - _pos010[i])
+                        if dd < bd:
+                            bd = dd; best = i
+        return best, bd
+    _P10 = _acc10(_pr110['attributes']['POSITION'])[0].astype(float)
+    _DP10, _dpb10, _dps10 = _acc10(_pr110['targets'][_ti10]['POSITION'])
+    _DP10 = _DP10.astype(float)
+    _DN10, _dnb10, _dns10 = _acc10(_pr110['targets'][_ti10]['NORMAL'])
+    _DN10 = _DN10.astype(float)
+    _mask10 = np.zeros(len(_P10))
+    _moved10 = 0
+    for _i, _q in enumerate(_P10):
+        _m10 = (1 - _ss10(E('SHELL_MORPH_Y0', 1.22),
+                          E('SHELL_MORPH_Y1', 1.34), _q[1])) \
+            * (1 - _ss10(0.04, 0.08, _q[2])) \
+            * _ss10(0.02, 0.05, abs(_q[0]))
+        _mask10[_i] = _m10
+        if _m10 < 0.01:
+            continue
+        if E('SHELL_MORPH_ZERO', 0):
+            _DP10[_i] *= (1 - _m10)
+            _DN10[_i] *= (1 - _m10)
+            _moved10 += 1
+            continue
+        _j, _bd = _nearest10(_q)
+        if _j is None or _bd > 0.06:
+            continue
+        _w10 = _m10 * min(1.0, _dose10)
+        _DP10[_i] = _DP10[_i] * (1 - _w10) + _dp010[_j] * _w10
+        _DN10[_i] = _DN10[_i] * (1 - _w10) + _dn010[_j] * _w10
+        _moved10 += 1
+    _sm10 = int(E('SHELL_MORPH_SMOOTH', 24))
+    if _sm10:
+        _idx10 = _acc10(_pr110['indices'])[0].ravel().reshape(-1, 3)
+        _keys10 = {}
+        _wid10 = np.zeros(len(_P10), dtype=int)
+        for _i, _q in enumerate(_P10):
+            _wid10[_i] = _keys10.setdefault(
+                tuple(np.round(_q, 4)), len(_keys10))
+        _adj10 = [set() for _ in range(len(_keys10))]
+        for _a, _b, _c in _idx10:
+            for _x, _y in ((_a, _b), (_b, _c), (_c, _a)):
+                _adj10[_wid10[_x]].add(_wid10[_y])
+                _adj10[_wid10[_y]].add(_wid10[_x])
+        _wm10 = np.zeros(len(_keys10))
+        _wp10 = np.zeros((len(_keys10), 3))
+        _wn10 = np.zeros((len(_keys10), 3))
+        for _i in range(len(_P10)):
+            _wm10[_wid10[_i]] = max(_wm10[_wid10[_i]], _mask10[_i])
+            _wp10[_wid10[_i]] = _DP10[_i]
+            _wn10[_wid10[_i]] = _DN10[_i]
+        for _ in range(_sm10):
+            _np10 = _wp10.copy(); _nn10 = _wn10.copy()
+            for _i in range(len(_keys10)):
+                if _wm10[_i] > 0.01 and _adj10[_i]:
+                    _lst10 = list(_adj10[_i])
+                    _np10[_i] = _wp10[_i] * (1 - 0.5 * _wm10[_i]) \
+                        + _wp10[_lst10].mean(axis=0) * (0.5 * _wm10[_i])
+                    _nn10[_i] = _wn10[_i] * (1 - 0.5 * _wm10[_i]) \
+                        + _wn10[_lst10].mean(axis=0) * (0.5 * _wm10[_i])
+            _wp10, _wn10 = _np10, _nn10
+        for _i in range(len(_P10)):
+            if _mask10[_i] > 0.01:
+                _DP10[_i] = _wp10[_wid10[_i]]
+                _DN10[_i] = _wn10[_wid10[_i]]
+    for _arr10, _base10, _stride10 in (
+            (_DP10, _dpb10, _dps10), (_DN10, _dnb10, _dns10)):
+        for _k, _row10 in enumerate(_arr10):
+            _raw10 = np.array(_row10, dtype='f4').tobytes()
+            _bin10[_base10 + _k * _stride10:
+                   _base10 + _k * _stride10 + len(_raw10)] = _raw10
+    with open(OUT, 'wb') as _f:
+        _f.write(_d10[:_off10 + 8])
+        _f.write(bytes(_bin10))
+        _f.write(_d10[_off10 + 8 + _bln10:])
+    print('SHELL_MORPH etapa final aplicada dose', _dose10,
+          'zero', E('SHELL_MORPH_ZERO', 0), 'smooth', _sm10,
+          'verts', _moved10, OUT)

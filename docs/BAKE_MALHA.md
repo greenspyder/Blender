@@ -227,6 +227,26 @@ blow ruido <=95, medidas canal intactas. GLB da arvore
 quota cheia faz o `--import` falhar silencioso e o render julga
 cache velho (diff repetido exato) -- conferir mtime do `.scn`
 e apagar temporarios `hibana.glb-*.scn-*` do imported.
+**Arco facetado coroa `SHELL_MORPH=1` + `SHELL_MORPH_SMOOTH=24`
+default (2026-12-23, arco2-amazon):** o arco/estrela facetado
+na coroa amazon e o delta do morph `nadega_massa` amostrado na
+casca prim1 grossa (pre-subdiv) dobrando o patch sobre a coroa
+(sonda surf1red = patch; surf1off coroa prim0 lisa; massa
+0,5/morphoff lisos; conform mais alto Y0 1,34/1,42 e OFF
+-2,5 mm quase iguais, rejeitados -- base nao manda, delta
+manda). Etapa final apos `SHELL_CONFORM`: delta posicao+normal
+do morph na prim1 herda o do vertice prim0 mais proximo na
+banda costas/lateral (mascara do conform) + laplaciano soldado
+24 iteracoes do delta; massa da prim0 intacta, contato runtime
+intacto. Folha: amazon tras/perfil sem estrela/arco, cum
+perfil topo liso, frente/opening/ride/ass identicos (diff 0),
+medidas intactas. GLB da arvore
+`d4a049c64cf67d7d76d07731722823b6`; `SHELL_MORPH=0` reproduz
+`04e01c37...` byte-identico (gate dois sentidos, A=0,22).
+Residual: ponta amazon degrau, dedos contorno preto, lateral
+ride 22,2/amazon 16,4, cacos rosa cum. Armadilha: quota cheia
+faz bake/import falhar (errno 122) -- GLB/imported em /tmp,
+conferir mtime do `.scn`.
 **Teto do relevo do sulco (2026-12-23, sulco-relief):**
 `SULCO_RELIEF` 1,6/2,2 e largura do assento `SULCO_HW`
 1,4/1,7 (novo env, default 1 = gate `ba4cfdda...`
