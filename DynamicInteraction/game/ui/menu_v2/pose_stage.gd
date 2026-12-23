@@ -146,8 +146,6 @@ func _seal_blow_mouth() -> void:
 	if _skeleton == null or _penis == null or _piece_axis.length() < 0.5:
 		_reapply_male_hands()
 		return
-	# Extensão da cabeça antes da mira: a boca inclinada é o alvo.
-	_tilt_head_contact()
 	_update_blow_aim()
 	_apply_inserted_bend()
 	# 0.0.5b compensacao de mira: a abertura fisica (mandibula/
@@ -249,33 +247,6 @@ func _jaw_physics() -> void:
 			_skeleton.set_bone_pose_rotation(ji, q * Quaternion(Vector3.RIGHT, delta_rad))
 	if has_meta("seal_log"):
 		print("[fisica] mandibula alvo ", snapped(target, 0.01), " fisica ", snapped(_jaw_phys, 0.01), " delta_mrad ", snapped(delta_rad * 1000.0, 0.1))
-
-
-## Extensão da cabeça no contato fundo (El-Orbany, Woehlck, Salem,
-## Anesth Analg 2011;113:103 — extensão atlanto-occipital alinha o
-## eixo oral ao faríngeo). A pele do rosto não segue DEF-spine.006
-## (cadeia DEF); segue ORG-face, filho de ORG-spine.006. −10° em
-## RIGHT local sobe a bochecha ~15 mm e a testa recua junto; o along
-## do ponto medido não avança (25→27 mm). Giro só da mandíbula
-## serrilha. Fora da funda o peso é 0 e a pose autorada fica.
-func _tilt_head_contact() -> void:
-	if _skeleton == null or _pose_id != "blow_grossa":
-		return
-	var depth := float(_canal_state.get("depth", 0.0))
-	var seat := smoothstep(0.050, 0.140, depth)
-	if seat < 0.02:
-		return
-	var bi := _skeleton.find_bone("ORG-face")
-	if bi < 0:
-		return
-	if not has_meta("org_face_base_rot"):
-		set_meta("org_face_base_rot", _skeleton.get_bone_pose_rotation(bi))
-	var base: Quaternion = get_meta("org_face_base_rot")
-	var deg := -10.0
-	var env := OS.get_environment("HEAD_DEG")
-	if env != "":
-		deg = float(env)
-	_skeleton.set_bone_pose_rotation(bi, base * Quaternion(Vector3.RIGHT, deg_to_rad(deg * seat)))
 
 
 func _shape_blow_lips() -> void:
