@@ -62,6 +62,9 @@ func _seat_blow_hands() -> void:
 				var hand_t := _male_skeleton.find_bone("DEF-hand" + hs_t)
 				if hand_t >= 0 and _male_hand_rot.has(hs_t):
 					_male_skeleton.set_bone_pose_rotation(hand_t, _male_hand_rot[hs_t])
+				var finger_t: String = "DEF-f_middle.01." + side
+				if _male_skeleton.find_bone(finger_t) >= 0:
+					_aim_bone("DEF-hand." + side, finger_t, target + Vector3(0.0, -0.15, 0.0), float(OS.get_environment("HAND_AIM")) if OS.get_environment("HAND_AIM") != "" else 0.35)
 				if has_meta("seal_log"):
 					var wrist_t := _bone_world(_male_skeleton, "DEF-hand." + side)
 					print("[seal] mao %s coxa pulso=%s alvo=%s err=%.0fmm" % [side, str(wrist_t), str(target), wrist_t.distance_to(target) * 1000.0])
@@ -92,9 +95,11 @@ func _seat_blow_hands() -> void:
 		if hand_i >= 0 and _male_hand_rot.has(hs):
 			_male_skeleton.set_bone_pose_rotation(hand_i, _male_hand_rot[hs])
 		var finger: String = "DEF-f_middle.01." + side
-		var aim_at: Vector3 = target if use_nuca else head_g.origin
+		# noite3: mao na coxa dele mirando a cabeca dela lia garra
+		# flutuando na funda; dedos acompanham a coxa (baixo), giro leve.
+		var aim_at: Vector3 = target if use_nuca else target + Vector3(0.0, -0.15, 0.0)
 		if _male_skeleton.find_bone(finger) >= 0:
-			_aim_bone("DEF-hand." + side, finger, aim_at, 0.70)
+			_aim_bone("DEF-hand." + side, finger, aim_at, 0.70 if use_nuca else float(OS.get_environment("HAND_AIM")) if OS.get_environment("HAND_AIM") != "" else 0.35)
 		if has_meta("seal_log"):
 			var wrist := _bone_world(_male_skeleton, "DEF-hand." + side)
 			var cam_dot := 0.0
