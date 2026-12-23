@@ -1504,6 +1504,64 @@ if _f8:
     print("FACE8", _f8, "apple_max", float(_apple8.max()),
           "naso_max", float(_naso8.max()))
 
+# Silhueta anti-quadrada dose 1 (2026-12-22 noite, Lucas: rosto
+# cada vez mais quadrado). Causa medida vs facelab r4 (relatorio
+# scratch/facelab-r4-silhueta-2026-12-22): largura maxima nossa
+# na mandibula baixa (t=0,175, plato mandibula 0,87-0,91), dele
+# na maca/olho (t=0,375, plato 0,66); testa nossa plato 0,90.
+# Correcao em duas doses de ~50%: recuar so a borda lateral
+# (|x|>45mm, z baixo) nas faixas baixas, maximo sobe pra maca
+# (+1,5mm/lado no olho), testa/topo afunilam, massa redistribui
+# p/ cima (domo da maca) e banda escura da bolsa clareia. Sem
+# comprimir altura, sem mexer boca/olho. HF_FACE9=0 = 4b9d0a8.
+_f9 = E("FACE9", 1.0)
+if _f9:
+    _pp = pos_arr.astype(np.float64)
+    _ax = np.abs(_pp[:, 0]); _sg = np.sign(_pp[:, 0])
+    _ky9 = [1.560, 1.575, 1.585, 1.595, 1.605, 1.615, 1.625,
+            1.635, 1.645, 1.660, 1.680, 1.700, 1.720, 1.745, 1.772]
+    _kd9 = [0.000, 0.002, 0.005, 0.009, 0.010, 0.008, 0.004,
+            0.000, -0.0015, 0.002, 0.0035, 0.0045, 0.006,
+            0.007, 0.004]
+    _in9 = np.interp(_pp[:, 1], _ky9, _kd9)
+    _wx9 = ss(0.030, 0.055, _ax)
+    _wz9 = 1.0 - 0.75 * ss(0.095, 0.130, _pp[:, 2])
+    _pp[:, 0] -= _sg * _f9 * _in9 * _wx9 * _wz9
+    _fr9 = ss(0.055, 0.100, _pp[:, 2])
+    _apple9 = np.exp(-0.5 * ((_ax - 0.046) / 0.020) ** 2) \
+        * np.exp(-0.5 * ((_pp[:, 1] - 1.632) / 0.018) ** 2) * _fr9
+    _pp[:, 2] += _f9 * E("FACE9_APPLE_Z", 0.003) * _apple9
+    pos_arr = _pp.astype(np.float32)
+    _col9 = E("FACE9_COL", 1.0)
+    if _col9:
+        _ca = np.asarray(new_col, dtype=np.float64)
+        _band9 = np.exp(-0.5 * ((_ax - 0.055) / 0.022) ** 2) \
+            * np.exp(-0.5 * ((_pp[:, 1] - 1.600) / 0.020) ** 2) * _fr9
+        _w9 = np.clip(_band9, 0.0, 1.0) * min(_f9, 1.0) * _col9
+        _t9 = _ca * (1.0 - 0.22 * _w9[:, None]) \
+            + np.array([0.99, 0.82, 0.76])[None, :] * (0.22 * _w9[:, None])
+        _m9 = (_fr9 * np.where(_ca.mean(axis=1) < 0.35, 0.0, 1.0))[:, None]
+        new_col = list(_ca * (1.0 - _m9) + _t9 * _m9)
+    if "_tri" in globals():
+        _gn = np.zeros_like(_pp)
+        _fn = np.cross(_pp[_tri[:, 1]] - _pp[_tri[:, 0]],
+                       _pp[_tri[:, 2]] - _pp[_tri[:, 0]])
+        for _k in range(3):
+            np.add.at(_gn, _tri[:, _k], _fn)
+        _gl = np.linalg.norm(_gn, axis=1, keepdims=True)
+        _nn0 = np.asarray(new_nrm, dtype=np.float64)
+        _gn = np.where(_gl > 1e-12, _gn / np.maximum(_gl, 1e-12), _nn0)
+        _flip = np.sum(_gn * _nn0, axis=1) < 0.0
+        _gn[_flip] *= -1.0
+        _mask9 = np.clip(_wx9 * ss(1.560, 1.590, _pp[:, 1])
+                         * (1.0 - ss(1.730, 1.770, _pp[:, 1]))
+                         + _apple9, 0.0, 1.0)
+        _nb9 = 0.6 * min(_f9, 1.0)
+        _nn = _nn0 * (1.0 - (_nb9 * _mask9)[:, None]) + _gn * (_nb9 * _mask9)[:, None]
+        _nn = _nn / np.maximum(np.linalg.norm(_nn, axis=1, keepdims=True), 1e-9)
+        new_nrm = list(_nn)
+    print("FACE9", _f9, "in_max_mm", float(_in9.max() * 1000))
+
 assert len(pos_arr) < 65535, len(pos_arr)
 p0["attributes"]["POSITION"] = add_acc(pos_arr, "VEC3", 5126)
 p0["attributes"]["NORMAL"] = add_acc(np.asarray(new_nrm, dtype=np.float32), "VEC3", 5126)

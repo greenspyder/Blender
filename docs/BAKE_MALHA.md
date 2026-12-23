@@ -69,7 +69,25 @@ Três regras que mordem:
 
 ## Prova de rebake
 
-Md5 vigente do GLB da árvore (2026-12-22 rosto-maca2 anti-quadrado:
+Md5 vigente do GLB da árvore (2026-12-22 rosto-silhueta dose 1:
+Lucas julgou rosto cada vez mais quadrado; causa medida vs
+facelab r4 = largura máxima nossa na mandíbula baixa t=0,175
+platô mandíbula 0,87, dele na maçã t=0,375 platô 0,66, testa
+nossa platô 0,90. Bloco novo pós-FACE8 `HF_FACE9=1,0` dose 1
+de duas: recua só borda lateral (|x|>45 mm, z baixo) faixas
+baixas até −10 mm/lado na altura da boca, máximo sobe pra maçã
+t=0,375 (+1,5 mm/lado olho), testa/topo afunilam −2 a
+−7 mm/lado, massa redistribui p/ cima (domo maçã +3 mm z),
+banda escura da bolsa clareia; sem comprimir altura, boca/olho
+intactos. Platô mandíbula 0,87→0,83, testa 0,90→0,90 (alvos
+dose 2: ≤0,80 / ≤0,86); gate A=0,22: default == v10 aprovada
+e `HF_FACE9=0` reproduz `bf23ebbc…` byte-idêntico, `cmp` limpo;
+blow funda 150,9 mm `no_limite`/retirada 45,9 mm, lateral 0,0,
+dobra 90,0/2,48°; testes da área + mixer FAILURES 0, 0 SCRIPT
+ERROR; residuais: bolsas menores mas presentes, parede plana,
+boca oval, focinho perfil, selo pouco legível):
+`5663cd2d8840111d7c01dced0f83aa03`, 23.127.584 bytes.
+Anterior (2026-12-22 rosto-maca2 anti-quadrado:
 Lucas julgou rosto cada vez mais quadrado; causa medida =
 compressão vertical PROP3 1,45 + FACE7_DY 1,15 (altura olho-queixo
 81,1 mm em 8b8ed8c -> 59,8 mm em 108e328, largura ~190 mm igual,
