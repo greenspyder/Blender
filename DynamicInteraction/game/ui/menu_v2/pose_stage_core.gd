@@ -1907,6 +1907,10 @@ func _blow_lips_snapshot() -> PackedVector3Array:
 	return PackedVector3Array()
 
 
+func _garganta_curve(s_m: float, _depth_m: float) -> Array:
+	return [s_m, 0.0, 0.0]
+
+
 func _garganta_drop(s_m: float) -> float:
 	return 0.0
 
@@ -5022,6 +5026,8 @@ func _update_canal(delta: float) -> void:
 		_canal_wall.update(_skeleton, [_piece_bone_world("DEF-Bone"),
 			_piece_bone_world("DEF-Bone.002"),
 			_piece_bone_world("DEF-Bone.001")], wall_strength)
+	if canal == "garganta" and not _xray_ghosts.is_empty():
+		_xray_refresh_tube()
 	if not _xray_ghost_mats.is_empty() and canal == "garganta":
 		for gmat in _xray_ghost_mats:
 			gmat.set_shader_parameter("entry", ins.get("entry", Vector3.ZERO))
@@ -5744,11 +5750,10 @@ func _apply_xray() -> void:
 	_apply_xray_piece()
 
 
-## Peca no raio-X: overlay duplicado da malha da peca (mesmo
-## esqueleto/skin) com shader unshaded teal sem teste de
-## profundidade, prioridade acima do tubo e recorte no plano da
-## boca (uniforms entry/axis do _canal_state, atualizados no
-## _update_canal). So blow: garganta e o contexto do raio-X.
+## Peca no raio-X: cordao de 9 mm na curva da garganta, nao a
+## casca da haste. A casca sem teste de profundidade virava bloco
+## ciano sobre o rosto (folha 4fabbeb). Alfa 0,42 virou veu e o
+## fresnel da malha virou rabisco — os dois fora. So blow.
 ## Desligar remove o overlay — modo normal intocado.
 func _apply_xray_piece() -> void:
 	if not _xray_on or not _is_blow_pose():
@@ -5758,40 +5763,77 @@ func _apply_xray_piece() -> void:
 		_xray_ghosts.clear()
 		_xray_ghost_mats.clear()
 		return
-	if _penis == null or not _xray_ghosts.is_empty():
+	if not _xray_ghosts.is_empty():
 		return
-	for node in _penis.find_children("*", "MeshInstance3D", true, false):
-		var mi := node as MeshInstance3D
-		if mi == null or mi.mesh == null:
-			continue
-		var ghost := mi.duplicate() as MeshInstance3D
-		if ghost == null:
-			continue
-		ghost.name = "XrayPieceGhost"
-		ghost.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		for surf in mi.mesh.get_surface_count():
-			var smat := mi.mesh.surface_get_material(surf)
-			var mname := String(smat.resource_name) if smat != null else ""
-			var shader := Shader.new()
-			shader.code = "shader_type spatial;\n" \
-				+ "render_mode unshaded, depth_test_disabled, depth_draw_never, cull_back, fog_disabled, shadows_disabled;\n" \
-				+ "uniform vec3 entry = vec3(0.0);\n" \
-				+ "uniform vec3 axis = vec3(0.0, 0.0, 1.0);\n" \
-				+ "uniform vec3 tint = vec3(0.05, 0.75, 0.72);\n" \
-				+ "varying vec3 wp;\n" \
-				+ "void vertex() { VERTEX += NORMAL * 0.002; wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }\n" \
-				+ "void fragment() { if (dot(wp - entry, axis) < -0.004) discard; ALBEDO = tint; }\n"
-			var gmat := ShaderMaterial.new()
-			gmat.shader = shader
-			gmat.render_priority = 6
-			# Glande mais clara que a haste: ponta legivel no fundo.
-			gmat.set_shader_parameter("tint",
-				Vector3(0.35, 0.95, 0.90) if mname.begins_with("skin.coc.tip")
-				else Vector3(0.05, 0.75, 0.72))
-			ghost.set_surface_override_material(surf, gmat)
-			_xray_ghost_mats.append(gmat)
-		mi.get_parent().add_child(ghost)
-		_xray_ghosts.append(ghost)
+	var ghost := MeshInstance3D.new()
+	ghost.name = "XrayPieceGhost"
+	ghost.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.albedo_color = Color(0.05, 0.78, 0.74)
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mat.no_depth_test = true
+	mat.render_priority = 6
+	ghost.material_override = mat
+	ghost.top_level = true
+	ghost.mesh = _xray_tube_mesh()
+	add_child(ghost)
+	ghost.global_transform = Transform3D.IDENTITY
+	_xray_ghosts.append(ghost)
+
+
+func _xray_refresh_tube() -> void:
+	if _xray_ghosts.is_empty():
+		return
+	var ghost := _xray_ghosts[0] as MeshInstance3D
+	if is_instance_valid(ghost):
+		ghost.mesh = _xray_tube_mesh()
+
+
+func _xray_tube_mesh() -> ArrayMesh:
+	var mesh := ArrayMesh.new()
+	if _canal_state.is_empty():
+		return mesh
+	var entry: Vector3 = _canal_state.get("entry", Vector3.ZERO)
+	var axis: Vector3 = _canal_state.get("axis", Vector3(0, 0, 1))
+	if entry == Vector3.ZERO or axis.length() < 0.5:
+		return mesh
+	axis = axis.normalized()
+	var side := axis.cross(Vector3.UP)
+	if side.length() < 0.2:
+		side = axis.cross(Vector3.RIGHT)
+	side = side.normalized()
+	var upv := side.cross(axis).normalized()
+	var depth := float(_canal_state.get("depth", 0.04))
+	var length := clampf(depth, 0.02, 0.18)
+	var rings := 32
+	var sides := 8
+	var rad := 0.009
+	var verts := PackedVector3Array()
+	var idx := PackedInt32Array()
+	for i in rings:
+		var s := length * float(i) / float(rings - 1)
+		var curve: Array = _garganta_curve(s, length)
+		var phi := float(curve[2])
+		var center := entry + axis * float(curve[0]) - upv * float(curve[1])
+		var ring_up := upv * cos(phi) + axis * sin(phi)
+		for k in sides:
+			var a := TAU * float(k) / float(sides)
+			verts.append(center + side * cos(a) * rad + ring_up * sin(a) * rad)
+	for i in rings - 1:
+		for k in sides:
+			var k2 := (k + 1) % sides
+			var a := i * sides + k
+			var b := i * sides + k2
+			var c := (i + 1) * sides + k
+			var d := (i + 1) * sides + k2
+			idx.append_array(PackedInt32Array([a, c, b, b, c, d]))
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	arrays[Mesh.ARRAY_INDEX] = idx
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return mesh
 
 
 ## Corpo do homem: estado salvo (padrao ON = corpo visivel).
