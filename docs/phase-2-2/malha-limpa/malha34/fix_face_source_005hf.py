@@ -1561,8 +1561,8 @@ for p in g["meshes"][HEAD]["primitives"]:
         if E("NOSE3", 1.0):
             # ponte: linha do nariz estica p/ cima a partir da ponta
             _ny = 1.631 + E("NOSE_DY", -0.005)
-            vp[:, 1] = _ny + (vp[:, 1] - _ny) * E("NOSE3_SY", 1.35)
-            vp[:, 0] *= E("NOSE3_SX", 1.2)
+            vp[:, 1] = _ny + (vp[:, 1] - _ny) * E("NOSE3_SY", 1.1) # local5; 1,35 = anterior
+            vp[:, 0] *= E("NOSE3_SX", 0.85) # local5 gancho menor; 1,2 = anterior
         nz = skin_z_at(vp[:, :2])
         vp[:, 2] = nz + (E("NOSE_TIP_ZOFF", 0.0006) if nm == "rosto.face_nose_tip" else E("NOSE_ZOFF", 0.0008))
         write_acc(p["attributes"]["POSITION"], vp.astype("f4"))
@@ -2025,7 +2025,7 @@ if E("REBUILD_BOCA", 1):
                     # local4 LIPSOFT: loop0 palido lia lasca
                     # branca sobre o labio na neutra.
                     _l0 = (0.96, 0.74, 0.70)
-                    _sf0 = E("MOUTH_ANAT_LIPSOFT", 0.7) # local4; 0 = anterior
+                    _sf0 = E("MOUTH_ANAT_LIPSOFT", 1.0) # local5; 0,7 = local4
                     if _sf0:
                         _l0 = tuple(_l0[k] * (1.0 - _sf0)
                                     + (0.94, 0.66, 0.61)[k] * _sf0
@@ -2058,7 +2058,7 @@ if E("REBUILD_BOCA", 1):
                     # local4: paleta saturada lia placa neon na
                     # neutra e triangulo rosa na funda; macia
                     # aproxima da pele sem apagar o labio.
-                    _soft4 = E("MOUTH_ANAT_LIPSOFT", 0.7) # local4; 0 = anterior
+                    _soft4 = E("MOUTH_ANAT_LIPSOFT", 1.0) # local5; 0,7 = local4
                     if _soft4:
                         _sp4 = [(0.94, 0.60, 0.56), (0.93, 0.52, 0.49),
                                 (0.89, 0.44, 0.42)][li - 1]
@@ -2096,13 +2096,13 @@ if E("REBUILD_BOCA", 1):
                     # superior (picos rosa sobre a haste na funda
                     # eram o canto superelipse dos loops externos);
                     # centro/lado intactos, selo nao abre.
-                    _pa = E("MOUTH_ANAT_P", 1.05) # local4; 0,85 = anterior
+                    _pa = E("MOUTH_ANAT_P", 1.2) # local5; 1,05 = local4
                     # Rodada2: RXOUT alarga so loops externos
                     # (massa cobre a borda do buraco da pele sem
                     # abrir o selo); CY/BOT recentram o alvo no
                     # eixo da haste (labio inferior pendurado).
-                    _rxo = E("MOUTH_ANAT_RXOUT", 0.0035) \
-                        if li <= 1 else 0.0
+                    _rxo = E("MOUTH_ANAT_RXOUT", 0.0015) \
+                        if li <= 1 else 0.0 # local5; 0,0035 = local4
                     out_a[i, 0] = math.copysign(abs(ca) ** _pa, ca) \
                         * (_rxa * _anat_s + _rxo)
                     # local4: massa externa superior recolhe
@@ -2111,16 +2111,16 @@ if E("REBUILD_BOCA", 1):
                     # o selo nem baixar o centro.
                     _topout = 1.0
                     if sa > 0 and li <= 2:
-                        _topout = 1.0 - (1.0 - E("MOUTH_ANAT_TOPOUT", 0.88)) \
-                            * (3 - li) / 3.0
+                        _topout = 1.0 - (1.0 - E("MOUTH_ANAT_TOPOUT", 0.75)) \
+                            * (3 - li) / 3.0 # local5; 0,88 = local4
                     _ry_side = _rya * _topout * (E("MOUTH_ANAT_TOP", 0.97)
                                        if sa > 0
                                        else E("MOUTH_ANAT_BOT", 0.90))
                     out_a[i, 1] = _cy + E("MOUTH_ANAT_CY", 0.004) \
                         + math.copysign(abs(sa) ** _pa, sa) \
                         * _ry_side * _anat_s
-                    out_a[i, 2] = _za - (E("MOUTH_ANAT_CORNER_Z", 0.024)
-                                         * abs(ca) ** 2 if li <= 4 else 0.0)
+                    out_a[i, 2] = _za - (E("MOUTH_ANAT_CORNER_Z", 0.034)
+                                         * abs(ca) ** 2 if li <= 4 else 0.0) # local5; 0,024 = local4
                 elif _seal_on:
                     if loop0 > 0 and i == len(vs_a) - 1:
                         out_a[i, 0] = 0.0

@@ -402,6 +402,31 @@ HF_MOUTH_ANAT_LIPSOFT=0` == `9de4f6b2...` de `abe876a`
 byte-identico). Residual: parede ainda longa (proporcao
 intocada), ponta rosa pequena sobre a haste, linha palida do
 canto, nariz ainda gancho grafico, rosto ainda estranho.
+**Boca-fonte local5 (2026-12-23, sobre `b078c71`):**
+`NOSE3_SX=0,85 NOSE3_SY=1,1` (gancho do nariz menor, sem
+mexer posicao/proporcao), `MOUTH_ANAT_TOPOUT=0,75
+MOUTH_ANAT_P=1,2 MOUTH_ANAT_CORNER_Z=0,034
+MOUTH_ANAT_RXOUT=0,0015 MOUTH_ANAT_LIPSOFT=1,0` -- ponta/
+triangulo rosa sobre a haste na funda quase fora (frente e
+3/4), neutra mais macia, selo preservado, opening igual.
+Rejeitadas: blush alto/largo (sutil), `HF_WALL4=1,8` (sulco
+do filtro le mancha vertical na parede), sem CORNER_Z/
+RXOUT (triangulo do canto fica). Parede olho-boca segue
+longa sem tocar proporcao (proibido 22/12); linha palida do
+canto segue (geometria da dobra, nao cor). Medidas: funda
+151,05 retirada 46,01 lateral 0,14/0,14 dobra 90/2,52;
+`mouth_phys` 0,875/0,828 (era 0,896/0,762 -- alvo labial
+menor muda a leitura do contato; haste funda 28,25mm de raio
+era 29,70, retirada 26,58 era 24,39; profundidade igual).
+Testes minimos + mixer FAILURES 0, 0 SCRIPT ERROR. GLB
+`0d5d318d5491c0a42258315f5d7f1bd9`; gate A=0,22 dois
+sentidos (default == arvore; envs local4 `HF_NOSE3_SX=1.2
+HF_NOSE3_SY=1.35 HF_MOUTH_ANAT_TOPOUT=0.88
+HF_MOUTH_ANAT_P=1.05 HF_MOUTH_ANAT_CORNER_Z=0.024
+HF_MOUTH_ANAT_RXOUT=0.0035 HF_MOUTH_ANAT_LIPSOFT=0.7` ==
+`a5be3e55...` de `b078c71` byte-identico). Residual: parede
+longa, linha palida do canto, nariz ainda grafico pequeno,
+rosto ainda estranho; sem prova S25, 0.1 aberto.
 **Teto do relevo do sulco (2026-12-23, sulco-relief):**
 `SULCO_RELIEF` 1,6/2,2 e largura do assento `SULCO_HW`
 1,4/1,7 (novo env, default 1 = gate `ba4cfdda...`
