@@ -112,6 +112,17 @@ meio/profundidade, anus sem alvo. GLB da arvore
 (CY 0,94/KYUP 0,48/KYLOW 0,16/MASKX 0,09/MASKW 0,10/CROWN
 0,95/TUCK 0,79/SACRAL 1,16 + `SULCO_DEEP=1`) reproduzem
 `a4797091...` byte-identico (gate dois sentidos).
+**Massa sacral no morph (2026-12-23, nadega-sacral2):** novo
+`BUTT_MORPH_SACVOL` (volume sacral em z, gaussiana larga no
+centro `SACRAL`) troca parte do esmagamento vertical que
+facetava cum/amazon: defaults KYUP 0,38, SACRAL 1,04,
+SACVOL -0,016 (demais iguais) -- arco sacral mais cheio/liso
+no perfil, ponta amazon menor, tras sem papel amassado,
+frente/opening preservados (varA KYUP 0,50/SACVOL -0,010
+sutil; varC CY 0,90/CROWN 0,92 ponta serrilhada, rejeitadas).
+GLB da arvore `2d6d99557b652f82440bba0b741bfca8`; valores
+29c4e0a (KYUP 0,66/SACRAL 1,09/SACVOL 0) reproduzem
+`f4580a71...` byte-identico (gate dois sentidos).
 Armadilha provada: rebuild de malha sem copiar `blend_shape_mode`
 (RELATIVE do glTF) colapsa morph (delta vira posicao absoluta) --
 flexion/roundness/pose_stage_core corrigidos. Não declare o

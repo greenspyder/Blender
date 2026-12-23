@@ -2048,13 +2048,22 @@ if E('BUTT_MORPH', 1.3):
     # ef37c4a (0,94/0,48/0,16/0,09/0,10/0,95/0,79/1,16 +
     # SULCO_DEEP=1) reproduzem a4797091 byte-identico.
     _cy4 = E('BUTT_MORPH_CY', 0.87)
-    _kyup4 = E('BUTT_MORPH_KYUP', 0.66)
+    _kyup4 = E('BUTT_MORPH_KYUP', 0.38)
     _kylow4 = E('BUTT_MORPH_KYLOW', 0.06)
     _maskx4 = E('BUTT_MORPH_MASKX', 0.11)
     _maskw4 = E('BUTT_MORPH_MASKW', 0.085)
     _crown4 = E('BUTT_MORPH_CROWN', 0.88)
     _tuck4 = E('BUTT_MORPH_TUCK', 0.72)
-    _sacral4 = E('BUTT_MORPH_SACRAL', 1.09)
+    _sacral4 = E('BUTT_MORPH_SACRAL', 1.04)
+    # nadega-sacral2: massa sacral em z (negativo=volume p/ tras,
+    # gaussiana larga no centro SACRAL) troca parte do esmagamento
+    # vertical KYUP que facetava cum/amazon. Defaults varB da folha
+    # sacral2 (KYUP 0,38/SACRAL 1,04/SACVOL -0,016): cum/amazon
+    # perfil arco sacral mais cheio/liso, ponta amazon menor,
+    # tras sem papel amassado; varA sutil, varC ponta serrilhada.
+    # Valores 29c4e0a (KYUP 0,66/SACRAL 1,09/SACVOL 0) reproduzem
+    # f4580a71 byte-identico (gate dois sentidos).
+    _sacvol4 = E('BUTT_MORPH_SACVOL', -0.016)
     def _smooth4(a, b, x):
         t = min(1.0, max(0.0, (x - a) / (b - a)))
         return t * t * (3 - 2 * t)
@@ -2119,7 +2128,8 @@ if E('BUTT_MORPH', 1.3):
                 _dy = -_ky * (_y - _cy4) * _pmask
                 _dz = (-0.018 * math.exp(-((_y - _crown4) / 0.12) ** 2)
                        + 0.0162 * math.exp(-((_y - _tuck4) / 0.09) ** 2)
-                       + 0.00729 * math.exp(-((_y - _sacral4) / 0.10) ** 2)) \
+                       + 0.00729 * math.exp(-((_y - _sacral4) / 0.10) ** 2)
+                       + _sacvol4 * math.exp(-((_y - _sacral4) / 0.14) ** 2)) \
                     * _pmask
                 _delta[_i] = [0.0, _dy * _dose4, _dz * _dose4]
                 if abs(_dy) > 1e-6 or abs(_dz) > 1e-6:
