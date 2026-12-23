@@ -52,7 +52,17 @@ defaults do repo, byte-idêntico ao GLB da árvore
 `8d8a98b3…` = mesmo bake com `BUTT_ARC=0`, provado 2026-12-23).
 **Etapa final `BUTT_ARC=1,5` (2026-12-23, nádegas perfil):** arco de
 perfil só em z por altura de repouso (x/y intocados = frente/trás
-preservadas), depois do `FACE_FIX`; `BUTT_ARC=0` é sonda. Não declare o
+preservadas), depois do `FACE_FIX`; `BUTT_ARC=0` é sonda.
+**Etapa final `SULCO_LOOPS=1` (2026-12-23, vagina presa ao corpo):**
+subdivisão local (loops) da prim0 do `body.011` no canyon do sulco
+(29.191→34.141 verts, aresta central ~22→~5 mm) + relevo sulco/
+lábios + cor de vértice na própria pele, pesos/morph `opening`
+interpolados, compactação de accessors/bufferViews órfãos
+(GLB 23,1→14,1 MB, render provado igual). Rebake `A=0,22` default
+byte-idêntico ao GLB da árvore (`1ac04fd0e7fd4e8760e96e43f2fc1ad8`);
+`SULCO_LOOPS=0` reproduz o gate anterior `73392187…` byte-idêntico.
+Desenho runtime segue emoldurado pela pele; contato/abertura
+seguem runtime, nunca congelados. Não declare o
 caminho ausente sem conferir `git ls-tree -r HEAD <caminho>`
 (sparse-checkout engana).
 

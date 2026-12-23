@@ -113,8 +113,14 @@ const PIECE_RIGID_BEND_DEG := 4.0
 ## 7 na amazon, 84 na boner. Misturar traz a haste p/ cima/frente como
 ## na referencia sem sair da linha da entrada. Blow: 0 (garganta
 ## validada contra a normal da pele da boca, 20 graus).
-const AIM_AXIS_U_MIX := {"ride": 0.20, "amazon": 0.10, "ass": 0.25,
-	"boner": 0.80, "cum": 0.30}
+# 2026-12-23: a mistura era TODA a lateral residual (ponta posta no
+# eixo misturado; lateral = profundidade x seno do angulo). Sondas
+# grade 15 fases: ass 0,25->0,05 lateral media 21,4->4,6 mm (max
+# 25,0->5,1), ride 0,20->0,10 (16,2/9,3 -> 8,6/7,0), cum
+# 0,30->0,05 (11,5->1,8); amazon 0,10 ja era o otimo (0,05/0
+# piores). Folha sem regressao de leitura nem ponte diagonal.
+const AIM_AXIS_U_MIX := {"ride": 0.10, "amazon": 0.10, "ass": 0.05,
+	"boner": 0.80, "cum": 0.05}
 ## Fracao da rotacao de alinhamento aplicada (1 = eixo da haste no eixo
 ## do canal). Menor so onde alinhar tudo quebra a leitura do par.
 ## Ride 0 (loop 124aeb98, sonda tri x tri 4 fases): girar a peca p/ o
@@ -2630,6 +2636,12 @@ func _aim_rot_frac() -> float:
 	return float(AIM_ROT_FRAC.get(_pose_id, 1.0))
 
 
+func _aim_u_mix() -> float:
+	if has_meta("aim_u_mix"):
+		return float(get_meta("aim_u_mix"))
+	return float(AIM_AXIS_U_MIX.get(_pose_id, 0.0))
+
+
 func _dyn_aim_gain() -> float:
 	if has_meta("dyn_aim_gain"):
 		return float(get_meta("dyn_aim_gain"))
@@ -2948,7 +2960,7 @@ func _solve_pair_aim() -> void:
 			var body_up := (waist_w - pelvis_w).normalized()
 			if body_up.length() > 0.5:
 				caxis = caxis.slerp(body_up,
-					float(AIM_AXIS_U_MIX[_pose_id])).normalized()
+					_aim_u_mix()).normalized()
 	_aim_caxis_t0 = caxis
 	_straighten_piece()
 	var base_w := _piece_bone_world("DEF-Bone")
@@ -3324,7 +3336,7 @@ func _update_dyn_aim() -> void:
 			var body_up := (waist_w - pelvis_w).normalized()
 			if body_up.length() > 0.5:
 				caxis = caxis.slerp(body_up,
-					float(AIM_AXIS_U_MIX[_pose_id])).normalized()
+					_aim_u_mix()).normalized()
 	# Rotacao do eixo-alvo desde t=0, fracao dela aplicada a peca:
 	# em t=0 identidade (aim do solver intacto), no meio do ciclo a
 	# haste acompanha a inclinacao do canal sem mover a base.

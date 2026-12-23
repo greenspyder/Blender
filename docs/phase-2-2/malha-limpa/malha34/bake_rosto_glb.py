@@ -1535,3 +1535,244 @@ if E('BUTT_ARC', 1.5):
         _f.write(struct.pack('<I', len(_js)) + b'JSON' + _js)
         _f.write(struct.pack('<I', len(_bin)) + b'BIN\x00' + bytes(_bin))
     print('BUTT_ARC etapa final aplicada dose', _dose, 'verts', _moved, OUT)
+
+# Sulco/vagina na pele (2026-12-23, ordem de Lucas: vagina presa ao
+# corpo igual refs, nunca badge/decalque solto). Rota anterior
+# (tira skinned seguindo a superficie) leu faixa/trapezio mauve em
+# 4 variantes e foi rejeitada. Aqui e topologia de verdade na pele:
+# subdivisao local (loops) da prim0 do body.011 no canyon do sulco
+# (aresta central mediana 22 mm -> ~5 mm), relevo sulco/labios e
+# cor de vertice na propria pele (fundo escuro -> rosa -> pele),
+# pesos/morph opening interpolados. O desenho runtime continua
+# emoldurado pela pele tingida (sonda magenta provou alinhamento
+# nas paredes do canyon em opening/amazon/ass/cum/titjob); contato
+# e abertura seguem runtime (manga/selo), nunca congelados.
+# SULCO_LOOPS=0 = sonda sem a etapa (reproduz o gate anterior).
+if E('SULCO_LOOPS', 1):
+    _d = open(OUT, 'rb').read()
+    _ln = struct.unpack('<I', _d[12:16])[0]
+    _g = json.loads(_d[20:20 + _ln])
+    _off = 20 + _ln
+    _bln = struct.unpack('<I', _d[_off:_off + 4])[0]
+    _bin = _d[_off + 8:_off + 8 + _bln]
+    _COMP = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
+    _FMT = {5126: 'f', 5123: 'H', 5125: 'I', 5121: 'B', 5120: 'b'}
+    def _read_acc(i):
+        a = _g['accessors'][i]; bv = _g['bufferViews'][a['bufferView']]
+        comp = _COMP[a['type']]; fmt = _FMT[a['componentType']]
+        stride = bv.get('byteStride', comp * struct.calcsize(fmt))
+        base = bv.get('byteOffset', 0) + a.get('byteOffset', 0)
+        return [list(struct.unpack_from('<' + fmt * comp, _bin,
+                                        base + k * stride))
+                for k in range(a['count'])]
+    _node = [n for n in _g['nodes'] if n.get('name') == 'body.011'][0]
+    _prim = _g['meshes'][_node['mesh']]['primitives'][0]
+    _attrs = {k: _read_acc(v) for k, v in _prim['attributes'].items()}
+    _targets = [{k: _read_acc(v) for k, v in t.items()}
+                for t in _prim.get('targets', [])]
+    _idx = [q[0] for q in _read_acc(_prim['indices'])]
+    def _merge_joints(ja, wa, jb, wb):
+        m = {}
+        for j, w in zip(ja, wa): m[j] = m.get(j, 0) + w * 0.5
+        for j, w in zip(jb, wb): m[j] = m.get(j, 0) + w * 0.5
+        top = sorted(m.items(), key=lambda kv: -kv[1])[:4]
+        s = sum(w for _, w in top) or 1.0
+        return ([j for j, _ in top] + [0] * (4 - len(top)),
+                [w / s for _, w in top] + [0.0] * (4 - len(top)))
+    def _midpoint(a, b, cache):
+        key = (a, b) if a < b else (b, a)
+        if key in cache: return cache[key]
+        for name, arr in _attrs.items():
+            if name in ('JOINTS_0', 'WEIGHTS_0'):
+                arr.append([0, 0, 0, 0] if name == 'JOINTS_0'
+                           else [0.0] * 4)
+            else:
+                arr.append([(arr[a][i] + arr[b][i]) * 0.5
+                            for i in range(len(arr[a]))])
+        jj, ww = _merge_joints(_attrs['JOINTS_0'][a],
+                               _attrs['WEIGHTS_0'][a],
+                               _attrs['JOINTS_0'][b],
+                               _attrs['WEIGHTS_0'][b])
+        _attrs['JOINTS_0'][-1] = jj; _attrs['WEIGHTS_0'][-1] = ww
+        n = _attrs['NORMAL'][-1]
+        L = math.sqrt(sum(v * v for v in n)) or 1
+        _attrs['NORMAL'][-1] = [v / L for v in n]
+        for t in _targets:
+            for arr in t.values():
+                arr.append([(arr[a][i] + arr[b][i]) * 0.5
+                            for i in range(len(arr[a]))])
+        cache[key] = len(_attrs['POSITION']) - 1
+        return cache[key]
+    for _it in range(2):
+        _pos = _attrs['POSITION']; _cache = {}; _new_idx = []
+        for _t in range(0, len(_idx), 3):
+            a, b, c = _idx[_t:_t + 3]
+            cen = [(_pos[a][i] + _pos[b][i] + _pos[c][i]) / 3
+                   for i in range(3)]
+            if abs(cen[0]) < 0.038 and 0.795 < cen[1] < 1.005 \
+                    and cen[2] < 0.045:
+                ab = _midpoint(a, b, _cache)
+                bc = _midpoint(b, c, _cache)
+                ca = _midpoint(c, a, _cache)
+                _new_idx += [a, ab, ca, ab, b, bc, ca, bc, c,
+                             ab, bc, ca]
+            else:
+                _new_idx += [a, b, c]
+        _idx = _new_idx
+    def _smooth(a, b, x):
+        t = min(1.0, max(0.0, (x - a) / (b - a)))
+        return t * t * (3 - 2 * t)
+    _pos = _attrs['POSITION']; _col = _attrs['COLOR_0']
+    _nor = _attrs['NORMAL']
+    _DEEP = (0.52, 0.33, 0.37); _MID = (0.94, 0.63, 0.63)
+    _ROSE = (1.03, 0.83, 0.81); _ANUS = (0.88, 0.66, 0.64)
+    _touched = 0
+    for i, p in enumerate(_pos):
+        x, y, z = p
+        if z > 0.045 or y < 0.795 or y > 1.005 or abs(x) > 0.045:
+            continue
+        v = (y - 0.848) / 0.100
+        taper = math.sqrt(max(0.0, 1 - (2 * v - 1) ** 2)) \
+            if 0 <= v <= 1 else 0.0
+        hw = 0.0110 * (0.35 + 0.65 * taper)
+        u = abs(x) / max(hw, 1e-6)
+        mask_y = _smooth(-0.06, 0.10, v) * (1 - _smooth(0.92, 1.10, v))
+        if mask_y <= 0.001 or u > 2.2:
+            # anus legivel sem alvo: anel pequeno acima do sulco
+            r = math.hypot(x / 0.0075, (y - 0.962) / 0.0060)
+            if z < 0.02 and r < 1.8:
+                m = (1 - _smooth(0.55, 1.8, r)) * 0.85
+                tgt = _DEEP if r < 0.35 else _ANUS
+                _col[i] = [_col[i][k] * (1 - m) + tgt[k] * m
+                           for k in range(3)]
+                disp = -0.0016 * (1 - _smooth(0.0, 0.8, r))
+                _pos[i] = [p[k] + _nor[i][k] * disp for k in range(3)]
+                _touched += 1
+            continue
+        if u < 0.38:
+            t = u / 0.38
+            tgt = [_DEEP[k] + (_MID[k] - _DEEP[k]) * t for k in range(3)]
+        elif u < 1.0:
+            t = (u - 0.38) / 0.62
+            tgt = [_MID[k] + (_ROSE[k] - _MID[k]) * t for k in range(3)]
+        else:
+            tgt = list(_ROSE)
+        # tinta so perto do fundo do canyon (z): na parede externa
+        # virava mancha vermelha na banda em cum/ass (variante A)
+        m = mask_y * (1 - _smooth(0.95, 1.55, u)) \
+            * (0.25 + 0.75 * _smooth(-0.055, -0.015, z))
+        _col[i] = [_col[i][k] * (1 - m) + tgt[k] * m for k in range(3)]
+        disp = (-3.5 * math.exp(-(u / 0.34) ** 2)
+                + 2.2 * math.exp(-((u - 0.88) / 0.34) ** 2)) \
+            / 1000.0 * mask_y
+        _pos[i] = [p[k] + _nor[i][k] * disp for k in range(3)]
+        _touched += 1
+    # normais da vizinhanca a partir das faces subdivididas
+    _acc_n = [[0.0, 0.0, 0.0] for _ in _pos]
+    for _t in range(0, len(_idx), 3):
+        a, b, c = _idx[_t:_t + 3]
+        pa, pb, pc = _pos[a], _pos[b], _pos[c]
+        ux, uy, uz = (pb[k] - pa[k] for k in range(3))
+        vx, vy, vz = (pc[k] - pa[k] for k in range(3))
+        nx, ny, nz = uy * vz - uz * vy, uz * vx - ux * vz, \
+            ux * vy - uy * vx
+        for j in (a, b, c):
+            _acc_n[j][0] += nx; _acc_n[j][1] += ny; _acc_n[j][2] += nz
+    for i, p in enumerate(_pos):
+        if abs(p[0]) < 0.05 and 0.785 < p[1] < 1.015 and p[2] < 0.055:
+            n = _acc_n[i]; L = math.sqrt(sum(v * v for v in n))
+            if L > 0:
+                if sum(n[k] * _nor[i][k] for k in range(3)) < 0:
+                    n = [-v for v in n]
+                _nor[i] = [v / L for v in n]
+    _new_bin = bytearray(_bin)
+    def _add_accessor(rows, typ, ctype):
+        global _new_bin
+        fmt = _FMT[ctype]
+        while len(_new_bin) % 4: _new_bin.append(0)
+        offset = len(_new_bin)
+        flat = [v for row in rows for v in row]
+        _new_bin += struct.pack('<' + fmt * len(flat), *flat)
+        _g['bufferViews'].append({'buffer': 0, 'byteOffset': offset,
+                                  'byteLength': len(_new_bin) - offset})
+        acc = {'bufferView': len(_g['bufferViews']) - 1,
+               'componentType': ctype, 'count': len(rows), 'type': typ}
+        if typ == 'VEC3' and ctype == 5126:
+            acc['min'] = [min(r[k] for r in rows) for k in range(3)]
+            acc['max'] = [max(r[k] for r in rows) for k in range(3)]
+        _g['accessors'].append(acc)
+        return len(_g['accessors']) - 1
+    for name, arr in _attrs.items():
+        old = _g['accessors'][_prim['attributes'][name]]
+        _prim['attributes'][name] = _add_accessor(
+            arr, old['type'], old['componentType'])
+    for ti, t in enumerate(_targets):
+        for name, arr in t.items():
+            old = _g['accessors'][_prim['targets'][ti][name]]
+            _prim['targets'][ti][name] = _add_accessor(
+                arr, old['type'], old['componentType'])
+    _prim['indices'] = _add_accessor([[i] for i in _idx], 'SCALAR', 5125)
+    # compacta: descarta accessors/bufferViews orfaos (prim0 antiga
+    # e residuos de etapas anteriores); render provado igual
+    _used_acc = set()
+    for mesh in _g['meshes']:
+        for pr in mesh['primitives']:
+            _used_acc.update(pr['attributes'].values())
+            if 'indices' in pr: _used_acc.add(pr['indices'])
+            for t in pr.get('targets', []): _used_acc.update(t.values())
+    for sk in _g.get('skins', []):
+        if 'inverseBindMatrices' in sk:
+            _used_acc.add(sk['inverseBindMatrices'])
+    for an in _g.get('animations', []):
+        for sa in an['samplers']:
+            _used_acc.add(sa['input']); _used_acc.add(sa['output'])
+    _acc_remap = {old: new for new, old in enumerate(sorted(_used_acc))}
+    for mesh in _g['meshes']:
+        for pr in mesh['primitives']:
+            pr['attributes'] = {k: _acc_remap[v]
+                                for k, v in pr['attributes'].items()}
+            if 'indices' in pr: pr['indices'] = _acc_remap[pr['indices']]
+            for t in pr.get('targets', []):
+                for k in t: t[k] = _acc_remap[t[k]]
+    for sk in _g.get('skins', []):
+        if 'inverseBindMatrices' in sk:
+            sk['inverseBindMatrices'] = _acc_remap[sk['inverseBindMatrices']]
+    for an in _g.get('animations', []):
+        for sa in an['samplers']:
+            sa['input'] = _acc_remap[sa['input']]
+            sa['output'] = _acc_remap[sa['output']]
+    _g['accessors'] = [_g['accessors'][old] for old in sorted(_used_acc)]
+    _used = set()
+    for a in _g['accessors']:
+        if 'bufferView' in a: _used.add(a['bufferView'])
+    for im in _g.get('images', []):
+        if 'bufferView' in im: _used.add(im['bufferView'])
+    _remap = {}; _compact = bytearray()
+    for vi, bv in enumerate(_g['bufferViews']):
+        if vi not in _used: continue
+        while len(_compact) % 4: _compact.append(0)
+        _remap[vi] = len(_remap)
+        start = bv.get('byteOffset', 0)
+        chunk = _new_bin[start:start + bv['byteLength']]
+        bv = dict(bv); bv['byteOffset'] = len(_compact)
+        _compact += chunk
+        _g['bufferViews'][vi] = bv
+    _g['bufferViews'] = [_g['bufferViews'][vi]
+                         for vi in sorted(_remap, key=lambda v: _remap[v])]
+    for a in _g['accessors']:
+        if 'bufferView' in a: a['bufferView'] = _remap[a['bufferView']]
+    for im in _g.get('images', []):
+        if 'bufferView' in im: im['bufferView'] = _remap[im['bufferView']]
+    _new_bin = _compact
+    _g['buffers'][0]['byteLength'] = len(_new_bin)
+    _js = json.dumps(_g, separators=(',', ':')).encode()
+    _js += b' ' * ((4 - len(_js) % 4) % 4)
+    _new_bin += b'\x00' * ((4 - len(_new_bin) % 4) % 4)
+    _total = 12 + 8 + len(_js) + 8 + len(_new_bin)
+    with open(OUT, 'wb') as _f:
+        _f.write(struct.pack('<III', 0x46546C67, 2, _total))
+        _f.write(struct.pack('<II', len(_js), 0x4E4F534A)); _f.write(_js)
+        _f.write(struct.pack('<II', len(_new_bin), 0x004E4942))
+        _f.write(_new_bin)
+    print('SULCO_LOOPS etapa final aplicada verts', len(_pos),
+          'tris', len(_idx) // 3, 'tocados', _touched, OUT, _total)
