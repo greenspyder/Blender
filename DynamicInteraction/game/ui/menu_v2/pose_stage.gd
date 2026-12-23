@@ -1485,13 +1485,13 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	var rim_env := OS.get_environment("RIM_TORUS")
 	var rim_on := rim_env == "" or float(rim_env) > 0.5
 	var rim_s_env := OS.get_environment("RIM_S")
-	var rim_s := float(rim_s_env) if rim_s_env != "" else 1.25 # parede-selo: arco do selo le na funda; RIM_S=1.0 = anterior
+	var rim_s := float(rim_s_env) if rim_s_env != "" else 0.9 # noite2: 1.25 lia arco rosa solto acima da peca no perfil; 0.9 ancora no plano de contato (folha varE)
 	var rim_basis := Basis(side * ring_r * rim_s, upv * ring_r * 0.92 * rim_s, axis * ring_r * 0.72 * rim_s)
 	var lip_pull := _phys_value("lip_pull", 0.0)
 	var rim_cam_env := OS.get_environment("RIM_CAM")
-	var rim_cam := float(rim_cam_env) if rim_cam_env != "" else 0.22
+	var rim_cam := float(rim_cam_env) if rim_cam_env != "" else 0.0 # noite2: deslocar p/ camera soltava o arco da bochecha
 	var rim_out_env := OS.get_environment("RIM_OUT")
-	var rim_out := float(rim_out_env) if rim_out_env != "" else 0.020 # parede-selo; RIM_OUT=0.010 = anterior
+	var rim_out := float(rim_out_env) if rim_out_env != "" else 0.006 # noite2: 0.020 projetava o rim p/ fora do plano labial
 	var rim_c: Vector3 = origin - axis * (rim_out + 0.003 * maxf(lip_pull, 0.0)) + cam_radial0 * ring_r * rim_cam
 	_lip_ring.visible = rim_on
 	_lip_ring.global_transform = Transform3D(rim_basis, rim_c)
@@ -1509,14 +1509,14 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# recuam; fitas chatas na pele, nao ovos nem anel solto.
 		var gap := ring_r * lerpf(0.88, 0.96, mouth_phys) # 0.0.5hz abertura pads alvo diametro menos selo # 0.0.5hv selo no plano boca # 0.0.5hq pad inferior nao desce ao queixo (pontinha retirada)
 		var _padh_env := OS.get_environment("PAD_H")
-		var pad_h := (0.0075 + 0.0025 * mouth_phys) * (float(_padh_env) if _padh_env != "" else 0.78) # boca-fundo: 1.6 lia cupula rosa; 1.04 le labio # 0.0.5hq massa labial menor sem pontinha
+		var pad_h := (0.0075 + 0.0025 * mouth_phys) * (float(_padh_env) if _padh_env != "" else 0.35) # noite2: 0.78 lia disco rosa sobre a haste na retirada; fita fina no plano de contato le labio (folha varE)
 		var contact_c: Vector3 = (origin - axis * 0.010).lerp(fr["lip_c"], 0.35) - upv * 0.002 # 0.0.5hq centro sobe, labio superior sem bico
 		_lip_pads[0].global_transform = Transform3D(
-			Basis(side * ring_r * 1.08, upv * pad_h, axis * 0.008 * (float(OS.get_environment("PAD_AXIS")) if OS.get_environment("PAD_AXIS") != "" else 1.8)),
-			contact_c + upv * gap + cam_radial0 * ring_r * (float(OS.get_environment("PAD_CAM")) if OS.get_environment("PAD_CAM") != "" else 0.22) - axis * (0.002 + 0.001 * maxf(lip_pull, 0.0))) # 0.0.5hv projecao teto 1mm
+			Basis(side * ring_r * 1.08, upv * pad_h, axis * 0.008 * (float(OS.get_environment("PAD_AXIS")) if OS.get_environment("PAD_AXIS") != "" else 0.5)),
+			contact_c + upv * gap + cam_radial0 * ring_r * (float(OS.get_environment("PAD_CAM")) if OS.get_environment("PAD_CAM") != "" else 0.0) - axis * (0.002 + 0.001 * maxf(lip_pull, 0.0))) # 0.0.5hv projecao teto 1mm
 		_lip_pads[1].global_transform = Transform3D(
-			Basis(side * ring_r * 0.97, upv * (pad_h * 1.05), axis * 0.007 * (float(OS.get_environment("PAD_AXIS")) if OS.get_environment("PAD_AXIS") != "" else 1.8)),
-			contact_c - upv * (gap * 0.82 + 0.002 * mouth_phys) + cam_radial0 * ring_r * (float(OS.get_environment("PAD_CAM")) if OS.get_environment("PAD_CAM") != "" else 0.22) - axis * (0.002 + 0.001 * maxf(lip_pull, 0.0))) # 0.0.5hq inferior grudado haste
+			Basis(side * ring_r * 0.97, upv * (pad_h * 1.05), axis * 0.007 * (float(OS.get_environment("PAD_AXIS")) if OS.get_environment("PAD_AXIS") != "" else 0.5)),
+			contact_c - upv * (gap * 0.82 + 0.002 * mouth_phys) + cam_radial0 * ring_r * (float(OS.get_environment("PAD_CAM")) if OS.get_environment("PAD_CAM") != "" else 0.0) - axis * (0.002 + 0.001 * maxf(lip_pull, 0.0))) # 0.0.5hq inferior grudado haste
 		# 0.0.5id cavidade contida atras do selo: oval na bochecha some
 		var cav_s := float(OS.get_environment("CAV_S")) if OS.get_environment("CAV_S") != "" else 0.7
 		var cav_in := float(OS.get_environment("CAV_IN")) if OS.get_environment("CAV_IN") != "" else 0.012
