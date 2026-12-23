@@ -85,6 +85,24 @@ Contato runtime da mesma rodada: toco externo da funda
 recolhido (compressão axial 0,75 + cap radial 28 mm + centro
 labial, só profundidade; stretch 1,8/2,2 cobria mais a boca,
 rejeitados) e cordão raio-X desce 14 mm ao meio da haste.
+**`BEAUTY6` (2026-12-23, selo-toco):** anel/boca emergem sobre
+o toco recolhido (anel z +10 mm e ry ×0,94, boca z +6 mm e
+escala ×0,96, centros +3/+7 mm no morph de contato; repouso
+intacto), língua centra/recua só no morph, mucosa da bolsa
+aprofunda (crescente rosa frontal era bolsa, não língua —
+esconder língua = idêntico), parede/olho/franja/blush/nariz
+com mais relevo sem compressão/maçã/dose/afunilar. Rebake
+`A=0,22` default byte-idêntico ao GLB da árvore
+(`bf63235cac4006ac025677f0bf1afdd3`); `HF_BEAUTY6=0`
+reproduz `0e8ca96e…` byte-idêntico (gate dois sentidos).
+Contato runtime: seção centrada atravessando o plano do selo
+(`ROOT_CENTER_IN_MM=20`; 0 volta), bojo no plano
+(`SEAL_BOJO=0,10`; 0 volta) e dose funda 0,85→0,95
+(`HASTE_DEEP`; 1,0 espinhos no 3/4, rejeitado). Medidas
+151,0/46,0 mm, lateral 0,09, dobra 90/2,51; testes
+FAILURES 0. Residual: massa cobre a boca no 3/4, barra/cunha
+no perfil, crescente de mucosa frontal menor, parede longa,
+franja placa no topo, olho fenda na funda.
 **Etapa final `BUTT_ARC=1,5` (2026-12-23, nádegas perfil):** arco de
 perfil só em z por altura de repouso (x/y intocados = frente/trás
 preservadas), depois do `FACE_FIX`; `BUTT_ARC=0` é sonda.

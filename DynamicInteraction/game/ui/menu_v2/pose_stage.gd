@@ -628,11 +628,18 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					var _bk := int(floor(along / 0.01))
 					var _rad0 := (rel - axis * along).length()
 					if not _bins.has(_bk):
-						_bins[_bk] = [0, 0.0, 0, mi.skin.get_bind_name(dom)]
+						_bins[_bk] = [0, 0.0, 0, mi.skin.get_bind_name(dom), 0.0, 0.0, 0, 0.0, 0.0]
 					_bins[_bk][0] += 1
 					_bins[_bk][1] = maxf(float(_bins[_bk][1]), _rad0)
 					if is_ball[vi] == 1:
 						_bins[_bk][2] += 1
+					else:
+						var _pr: Vector3 = rel - axis * along
+						_bins[_bk][4] += _pr.dot(side)
+						_bins[_bk][5] += _pr.dot(upv)
+						_bins[_bk][6] += 1
+						_bins[_bk][7] = minf(float(_bins[_bk][7]), _pr.dot(side)) if int(_bins[_bk][6]) > 1 else _pr.dot(side)
+						_bins[_bk][8] = maxf(float(_bins[_bk][8]), _pr.dot(side)) if int(_bins[_bk][6]) > 1 else _pr.dot(side)
 				if along < -0.11 or along > 0.19:
 					continue
 				var radial := rel - axis * along
@@ -645,6 +652,13 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 				f += 0.070 * contact * exp(-pow((along + 0.035) / 0.022, 2.0))
 				f -= 0.020 * deep * smoothstep(0.030, 0.060, along) * (1.0 - smoothstep(0.100, 0.130, along))
 				f += 0.050 * deep * exp(-pow((along - 0.125) / 0.020, 2.0))
+				# Bojo no plano do selo (selo-toco): crescente de
+				# mucosa a esquerda frontal = secao menor que o
+				# anel emergido; pressao do selo enche a secao no
+				# plano (massa do toco recolhido aparece aqui).
+				# SEAL_BOJO=0 volta.
+				var _sb_env := OS.get_environment("SEAL_BOJO")
+				f += (float(_sb_env) if _sb_env != "" else 0.10) * deep * exp(-pow((along + 0.002) / 0.016, 2.0))
 				# Massa marrom 3/4 funda (sonda esconder 2026-12-23:
 				# dono = peca; sem ela anel le e lingua centra). A base
 				# externa abre em leque largo contra boca/queixo. Contato
@@ -673,17 +687,31 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 				# labial (vao rosa a esquerda frontal = secao fora do
 				# centro); inserido intacto, transicao suave no selo,
 				# mesma topologia. ROOT_STRETCH=1/ROOT_CENTER=0 volta.
-				if along < 0.0 and deep > 0.0:
+				if deep > 0.0:
 					var _rs_env := OS.get_environment("ROOT_STRETCH")
 					var _rs := float(_rs_env) if _rs_env != "" else 0.75
 					var _rc_env := OS.get_environment("ROOT_CENTER")
 					var _rc := float(_rc_env) if _rc_env != "" else 1.0
 					var _ew := deep * smoothstep(0.0, -0.030, along)
-					center += axis * along * (_rs - 1.0) * _ew
+					if along < 0.0:
+						center += axis * along * (_rs - 1.0) * _ew
+					# Centro da secao no plano do selo (2026-12-23
+					# selo-toco): SEALFRAME funda side -8,5 mm -- o
+					# centro labial e o da secao nao coincidem e o
+					# recolhimento so centrava longe do plano, entao
+					# o toco virava cunha/barra no perfil e o buraco
+					# com lingua abria a esquerda frontal. Contato
+					# centra a secao atravessando o plano (peso cheio
+					# fora, some 20 mm dentro: inserido segue a
+					# garganta), sem mover mira/profundidade.
+					# ROOT_CENTER_IN_MM=0 volta ao peso antigo.
+					var _cin_env := OS.get_environment("ROOT_CENTER_IN_MM")
+					var _cin := (float(_cin_env) if _cin_env != "" else 20.0) / 1000.0
+					var _cw := deep * smoothstep(_cin, -0.030, along)
 					var _lip_c: Vector3 = fr.get("lip_c", origin)
 					var _off := _lip_c - origin
 					_off -= axis * _off.dot(axis)
-					center += _off * _rc * _ew
+					center += _off * _rc * _cw
 				var goal := center + side * r_side * f + normal * r_up * f
 				max_mm = maxf(max_mm, goal.distance_to(world) * 1000.0)
 				var inv_basis := (xf[dom] as Transform3D).basis.inverse()
@@ -739,7 +767,7 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 		var _keys := _bins.keys()
 		_keys.sort()
 		for _bk in _keys:
-			print("BIN along_mm=", _bk * 10, " n=", _bins[_bk][0], " rmax_mm=", snapped(float(_bins[_bk][1]) * 1000.0, 1), " balls=", _bins[_bk][2], " dom0=", _bins[_bk][3])
+			print("BIN along_mm=", _bk * 10, " n=", _bins[_bk][0], " rmax_mm=", snapped(float(_bins[_bk][1]) * 1000.0, 1), " balls=", _bins[_bk][2], " dom0=", _bins[_bk][3], " cen_side_mm=", snapped(float(_bins[_bk][4]) / maxf(float(_bins[_bk][6]), 1.0) * 1000.0, 1), " cen_up_mm=", snapped(float(_bins[_bk][5]) / maxf(float(_bins[_bk][6]), 1.0) * 1000.0, 1), " side_range_mm=", snapped(float(_bins[_bk][7]) * 1000.0, 1), "/", snapped(float(_bins[_bk][8]) * 1000.0, 1))
 	_blow_compression_mm = max_mm
 	if has_meta("seal_log"):
 		print("[curva] desloc_mm ", snapped(max_mm, 0.1), " dobra_deg ", snapped(_curve_deg(canal_depth), 0.1), " profundidade_mm ", snapped(canal_depth * 1000.0, 0.1))
@@ -1760,7 +1788,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			# medida, retirada (46 mm) mantem o selo cheio.
 			# HASTE_DEEP=1 volta a dose cheia nas duas fases.
 			var deep_dose := float(OS.get_environment("HASTE_DEEP")) \
-				if OS.get_environment("HASTE_DEEP") != "" else 0.85
+				if OS.get_environment("HASTE_DEEP") != "" else 0.95 # selo-toco: anel emerge sobre o toco (0,85 donut vazio, 1,0 espinhos 3/4)
 			var mouth_dose := clampf(mouth_phys, 0.0, 1.0) * lerpf(1.0,
 				deep_dose, smoothstep(0.040, 0.130,
 					float(_canal_state.get("depth", 0.0))))

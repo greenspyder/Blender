@@ -1160,6 +1160,15 @@ if _f3:
 # difuso largo, franja mechas mais separadas. HF_BEAUTY5=0
 # reproduz o anterior byte-identico (delta zero em cada dose).
 _b5 = E("BEAUTY5", 1.0)
+# Selo sobre o toco + beleza6 (2026-12-23 selo-toco): secao funda
+# ja centrada no labio (faixa side -16/+35 mm, centro ~lip_c);
+# buraco/lingua frontal = crescente entre anel atras e a face do
+# toco recolhido projetada, massa 3/4 cobre o anel. Anel/boca
+# emergem p/ frente e fecham leve sobre a haste no morph de
+# contato; lingua centra/recua so no morph (fala intacta);
+# parede/olho/franja/blush/nariz ganham relevo sem compressao/
+# maca/dose de silhueta/afunilar. HF_BEAUTY6=0 = anterior.
+_b6 = E("BEAUTY6", 1.0)
 _w3 = E("WALL3", 1.0) # default boca-fonte-local3; 0 = anterior
 if _w3:
     _pp = pos_arr.astype(np.float64)
@@ -1180,10 +1189,10 @@ if _w3:
     _bridge3 = np.exp(-0.5 * (_pp[:, 0] / 0.007) ** 2) \
         * np.exp(-0.5 * ((_pp[:, 1] - 1.648) / 0.018) ** 2) * _fr
     _bside3 = _wg(0.012, 0.005, 1.640, 0.016)
-    _dz3 = (E("WALL3_APPLE_Z", 0.0032 + 0.0013 * _b5) * _apple3
-            - E("WALL3_HOLLOW_Z", 0.0012 + 0.0006 * _b5) * _hollow3
-            - E("WALL3_VALLEY_Z", 0.0014 + 0.0006 * _b5) * _valley3
-            + E("WALL3_BRIDGE_Z", 0.0016 + 0.0008 * _b5) * _bridge3
+    _dz3 = (E("WALL3_APPLE_Z", 0.0032 + 0.0013 * _b5 + 0.0008 * _b6) * _apple3
+            - E("WALL3_HOLLOW_Z", 0.0012 + 0.0006 * _b5 + 0.0004 * _b6) * _hollow3
+            - E("WALL3_VALLEY_Z", 0.0014 + 0.0006 * _b5 + 0.0004 * _b6) * _valley3
+            + E("WALL3_BRIDGE_Z", 0.0016 + 0.0008 * _b5 + 0.0005 * _b6) * _bridge3
             - E("WALL3_BSIDE_Z", 0.0012) * _bside3)
     _pp[:, 2] += _w3 * _dz3
     pos_arr = _pp.astype(np.float32)
@@ -1191,7 +1200,7 @@ if _w3:
     # banda lateral dura suavizada (so levanta onde esta escura)
     _ca = np.asarray(new_col, dtype=np.float64)
     # varA shade 1,0 sujava cinza; B 0,5 limpa
-    _sh3 = E("WALL3_SHADE", 0.5 + 0.15 * _b5) * np.clip(
+    _sh3 = E("WALL3_SHADE", 0.5 + 0.15 * _b5 + 0.05 * _b6) * np.clip(
         0.10 * _valley3 + 0.09 * _hollow3 + 0.07 * _bside3
         + 0.05 * _wg(0.045, 0.026, 1.652, 0.008), 0.0, 0.20)
     _ca = _ca * (1.0 - (_w3 * _sh3)[:, None]
@@ -1332,7 +1341,7 @@ ed = np.load(EYE_NPZ)
 EYE_X = E("EYE_X", 0.0410)
 EYE_Y = E("EYE_Y", 1.645)
 EYE_SX = E("EYE_SX", 1.26)
-EYE_SY = E("EYE_SY", 0.72 + 0.08 * _b5)
+EYE_SY = E("EYE_SY", 0.72 + 0.08 * _b5 + 0.04 * _b6)
 BROW_DY = E("BROW_DY", 0.023)
 BROW_SY = E("BROW_SY", 0.26)
 BROW_SX = E("BROW_SX", 0.86)
@@ -1350,7 +1359,7 @@ def eye_cols(p_raw):
     c = c * (1.0 - 0.34 * band[:, None]) + np.array([0.78, 0.58, 0.56]) * 0.34 * band[:, None]
     t0 = E("IRIS_T0", 0.0018)
     rx = E("IRIS_RX", 0.0112)
-    ry = E("IRIS_RY", 0.0108 + 0.0012 * _b5)
+    ry = E("IRIS_RY", 0.0108 + 0.0012 * _b5 + 0.0006 * _b6)
     dd = np.column_stack([s / rx, (t - t0) / ry])
     r = np.linalg.norm(dd, axis=1)
     v = np.clip((t - (t0 - ry)) / (2.0 * ry), 0.0, 1.0)
@@ -1571,7 +1580,7 @@ for p in g["meshes"][HEAD]["primitives"]:
             # ponte: linha do nariz estica p/ cima a partir da ponta
             _ny = 1.631 + E("NOSE_DY", -0.005)
             vp[:, 1] = _ny + (vp[:, 1] - _ny) * E("NOSE3_SY", 1.1) # local5; 1,35 = anterior
-            vp[:, 0] *= E("NOSE3_SX", 0.85 - 0.07 * _b5) # local5 gancho menor; 1,2 = anterior
+            vp[:, 0] *= E("NOSE3_SX", 0.85 - 0.07 * _b5 - 0.03 * _b6) # local5 gancho menor; 1,2 = anterior
         nz = skin_z_at(vp[:, :2])
         vp[:, 2] = nz + (E("NOSE_TIP_ZOFF", 0.0006) if nm == "rosto.face_nose_tip" else E("NOSE_ZOFF", 0.0008))
         write_acc(p["attributes"]["POSITION"], vp.astype("f4"))
@@ -1599,8 +1608,8 @@ for p in g["meshes"][HEAD]["primitives"]:
             _sd = 1.0 if vp[:, 0].mean() >= 0 else -1.0
             _cx = _sd * E("BLUSH_CX", 0.037)
             _cy = E("BLUSH_CY", 1.618 + 0.004 * min(_w3, 1.0)) # WALL3: sobre a maca alta
-            _rx = E("BLUSH_RX", 0.034 + 0.004 * min(_w3, 1.0) + 0.004 * _b5)
-            _ry = E("BLUSH_RY", 0.024 + 0.002 * min(_w3, 1.0) + 0.003 * _b5)
+            _rx = E("BLUSH_RX", 0.034 + 0.004 * min(_w3, 1.0) + 0.004 * _b5 + 0.002 * _b6)
+            _ry = E("BLUSH_RY", 0.024 + 0.002 * min(_w3, 1.0) + 0.003 * _b5 + 0.0015 * _b6)
             _u = (vp[:, 0] - vp[:, 0].min()) / max(vp[:, 0].max() - vp[:, 0].min(), 1e-9) * 2.0 - 1.0
             _v = (vp[:, 1] - vp[:, 1].min()) / max(vp[:, 1].max() - vp[:, 1].min(), 1e-9) * 2.0 - 1.0
             # Disco: comprime cantos do retangulo p/ elipse (sqrt map).
@@ -1643,7 +1652,7 @@ for p in g["meshes"][HEAD]["primitives"]:
                     _dx = (vp[:, 0] - _cx) / _rx
                     _dy = (vp[:, 1] - _cy) / _ry
                     _r2 = np.clip(_dx * _dx + _dy * _dy, 0.0, 1.0)
-                    _fall = (1.0 - _r2) ** E("BLUSH_FALLOFF", 3.2 - 1.0 * min(_w3, 1.0) - 0.6 * _b5)
+                    _fall = (1.0 - _r2) ** E("BLUSH_FALLOFF", 3.2 - 1.0 * min(_w3, 1.0) - 0.6 * _b5 - 0.3 * _b6)
                     _bc[:, :3] = 1.0
                     # cena neutra sombreada: alpha 0,22/falloff 3,2 (disco lia redondo)
                     _bc[:, 3] = E("BLUSH_ALPHA_MAX", 0.16 + 0.14 * min(_w3, 1.5) - 0.04 * _b5) * _fall # WALL3 alpha le sem disco
@@ -1763,8 +1772,12 @@ if E("SKIN_MOUTH_MORPH", 1):
                 _ring = np.exp(-((_q - 1.25) ** 2) / (2 * 0.55 ** 2))
                 dh[:, 2] += E("MOUTH_ANAT_CHEEK_Z", 0.004) * _ring * _zf
             elif nm == "tongue":
-                dh[:, 1] -= 0.008
-                dh[:, 2] -= 0.010
+                # lingua centra na forma sob a haste (selo-toco:
+                # triangulo rosa a esquerda frontal era lingua
+                # exposta no crescente do selo)
+                dh[:, 0] -= vp[:, 0] * 0.25 * _b6
+                dh[:, 1] -= 0.008 + 0.004 * _b6
+                dh[:, 2] -= 0.010 + 0.008 * _b6
             elif nm == "teeth.002":
                 dh[:, 1] += E("MOUTH_ANAT_TEETH_Y", 0.010)
                 dh[:, 2] -= E("MOUTH_ANAT_TEETH_Z", 0.016)
@@ -1880,7 +1893,7 @@ if E("REBUILD_BOCA", 1):
             (0.0205, 0.0220, 0.102), (0.0185, 0.0195, 0.092),
             (0.0160, 0.0165, 0.080), (0.0127, 0.0125, 0.066),
         ]
-        _anat_s = E("MOUTH_ANAT_S", 0.86) # varA 1,0 caverna; varF 0,92 labio inferior pendurado
+        _anat_s = E("MOUTH_ANAT_S", 0.86) * (1.0 - 0.04 * _b6) # varA 1,0 caverna; varF 0,92 labio inferior pendurado
         _seal_rest = [0.0075, 0.0055, 0.0032, 0.0016, 0.0014, 0.0012, 0.0010, 0.0008, 0.0006, 0.0004]
         # boca_abre (fala/bocejo): abertura humana. Peso 0,30 fica
         # fenda, nao a caverna do raio da haste.
@@ -2081,7 +2094,13 @@ if E("REBUILD_BOCA", 1):
                     # fundo continuo de mucosa: claro perto do
                     # contato, escurece so no fundo da bolsa.
                     _dk = ((li - 4) / 5.0) ** 1.6
-                    _cc = tuple((0.66, 0.30, 0.29)[k] * (1.0 - _dk)
+                    # selo-toco: crescente rosa frontal e mucosa
+                    # da bolsa (esconder lingua = identico), nao
+                    # lingua; fundo aprofunda p/ ler interior.
+                    _near = tuple((0.66, 0.30, 0.29)[k] * (1.0 - 0.35 * _b6)
+                                  + (0.46, 0.18, 0.18)[k] * 0.35 * _b6
+                                  for k in range(3))
+                    _cc = tuple(_near[k] * (1.0 - _dk)
                                 + (0.30, 0.07, 0.08)[k] * _dk
                                 for k in range(3))
                 out_c.append([_cc[0], _cc[1], _cc[2], 1.0])
@@ -2112,7 +2131,8 @@ if E("REBUILD_BOCA", 1):
                     # eixo da haste (labio inferior pendurado).
                     _rxo = E("MOUTH_ANAT_RXOUT", 0.0015) \
                         if li <= 1 else 0.0 # local5; 0,0035 = local4
-                    out_a[i, 0] = math.copysign(abs(ca) ** _pa, ca) \
+                    out_a[i, 0] = E("MOUTH_ANAT_CX", 0.003 * _b6) \
+                        + math.copysign(abs(ca) ** _pa, ca) \
                         * (_rxa * _anat_s + _rxo)
                     # local4: massa externa superior recolhe
                     # (TOPOUT<1 so loops 0-2, graduado ate o loop
@@ -2128,7 +2148,7 @@ if E("REBUILD_BOCA", 1):
                     out_a[i, 1] = _cy + E("MOUTH_ANAT_CY", 0.004) \
                         + math.copysign(abs(sa) ** _pa, sa) \
                         * _ry_side * _anat_s
-                    out_a[i, 2] = _za - (E("MOUTH_ANAT_CORNER_Z", 0.034)
+                    out_a[i, 2] = _za + (0.006 * _b6 if li <= 3 else 0.003 * _b6) - (E("MOUTH_ANAT_CORNER_Z", 0.034)
                                          * abs(ca) ** 2 if li <= 4 else 0.0) # local5; 0,024 = local4
                 elif _seal_on:
                     if loop0 > 0 and i == len(vs_a) - 1:
@@ -2329,7 +2349,7 @@ if E("REBUILD_BOCA", 1):
             (0.0091, 0.0653, 0.0280, 0.126, (0.757, 0.546, 0.506), (0.380, 0.110, 0.110)),
             (0.0084, 0.0593, 0.0260, 0.106, (0.687, 0.521, 0.482), (0.180, 0.040, 0.040)),
         ]
-        _rcx = E("MOUTH_RING_CX", -0.004)
+        _rcx = E("MOUTH_RING_CX", -0.004 + 0.007 * _b6) # selo-toco: anel sobre o crescente (sonda esconder lingua = identico: rosa e mucosa da bolsa)
         _rv, _rc, _ri, _rd = [], [], [], []
         for _li, (_rr, _rz, _ry, _rzt, _rcol, _rcolc) in enumerate(_rprof):
             for _k in range(_rseg):
@@ -2339,9 +2359,10 @@ if E("REBUILD_BOCA", 1):
                 _cf = abs(_sa) ** 1.5
                 _rc.append([_rcol[i] * (1.0 - _cf) + _rcolc[i] * _cf
                             for i in range(3)] + [1.0])
-                _ox = _rcx + _ca * _ry * 0.936
-                _oy = 1.5865 + _sa * _ry
-                _oz = _rzt - 0.020 * _ca * _ca
+                _rys = _ry * (1.0 - 0.06 * _b6)
+                _ox = _rcx + _ca * _rys * 0.936
+                _oy = 1.5865 + _sa * _rys
+                _oz = _rzt + 0.010 * _b6 - 0.020 * _ca * _ca
                 _rd.append([_ox - _rv[-1][0], _oy - _rv[-1][1], _oz - _rz])
         for _r in range(len(_rprof) - 1):
             for _k in range(_rseg):
@@ -2486,7 +2507,7 @@ for r in np.unique(roots):
     if c[1] > 1.66 and c[2] > 0.04:
         bw = np.clip((1.70 - mv[m, 1]) / 0.04, 0.0, 1.0)
         mv[m, 1] += _fringe_trim * h * bw * bw
-        _sep = E("MINT_FRINGE_SEP", 0.25 + 0.20 * min(_w3, 1.0) + 0.17 * _b5) # WALL3 mecha afunila, sem placa
+        _sep = E("MINT_FRINGE_SEP", 0.25 + 0.20 * min(_w3, 1.0) + 0.17 * _b5 + 0.08 * _b6) # WALL3 mecha afunila, sem placa
         mv[m, 0] += (c[0] - mv[m, 0]) * _sep * bw * bw
         mv[m, 2] += E("MINT_FRINGE_ZSEP", 0.0) * (h - 0.5) * bw
         continue
@@ -2519,8 +2540,8 @@ if _fg3:
     _bw2 = np.clip((1.705 - mv[:, 1]) / 0.040, 0.0, 1.0) ** 2 \
         * ss(0.090, 0.130, mv[:, 2]) * ss(1.640, 1.675, mv[:, 1])
     _tooth = (0.5 + 0.5 * np.cos(mv[:, 0] * 2.0 * np.pi
-                                  / E("FRINGE3_PERIOD", 0.021 - 0.004 * min(_w3, 1.0) - 0.003 * _b5))) ** 2
-    mv[:, 1] -= _fg3 * E("FRINGE3_TIP", 0.0045 + 0.0025 * min(_w3, 1.0) + 0.0020 * _b5) * _tooth * _bw2
+                                  / E("FRINGE3_PERIOD", 0.021 - 0.004 * min(_w3, 1.0) - 0.003 * _b5 - 0.0015 * _b6))) ** 2
+    mv[:, 1] -= _fg3 * E("FRINGE3_TIP", 0.0045 + 0.0025 * min(_w3, 1.0) + 0.0020 * _b5 + 0.0010 * _b6) * _tooth * _bw2
     mv[:, 2] += _fg3 * E("FRINGE3_CURL_Z", 0.006 + 0.003 * min(_w3, 1.0)) * _bw
     print("FRINGE3", _fg3, "bw_max", float(_bw.max()))
 
