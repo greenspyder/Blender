@@ -84,7 +84,23 @@ yc 0,99 ky 0,30, coroa x +6 mm/ombros -5 mm, sulco 0,45,
 normais blend 0,7) -- amazon/ass perfil convexo mais curto,
 frente/tras preservadas; y0,18 sutil e y0,42 pinca (rejeitadas
 na folha). GLB da arvore `0c9e947ad621aa5a4ddafaa380c4c168`,
-`BUTT_MASS=0` reproduz `e9c4cdf1...` byte-identico. Não declare o
+`BUTT_MASS=0` reproduz `e9c4cdf1...` byte-identico.
+**Morph `nadega_massa` + `SULCO_DEEP=1` (2026-12-23, fonte-morph):**
+massa assimetrica cum/amazon sai do campo runtime por pose e vira
+morph autorado na fonte (centro baixo 0,94, ky_up 0,48/ky_low 0,16
+x0,90 no delta, tuck/kz, mascara nz/sulco protegido, x intocado;
+body.011+dress.001, delta de normal das faces). Runtime so dirige
+peso (cum 1,0, amazon 0,72, resto 0); contato segue runtime.
+`BUTT_MORPH=1,3` default (folha varB: cum/amazon perfil mais
+curto/convexo, ponta menor, tras sem pinca/cratera, frente
+preservada; 1,0 replica sutil). `SULCO_DEEP=1`: relevo/tinta do
+centro do sulco mais fundos/estreitos na pele (parede intacta,
+anus mais pele/sem alvo), desenho runtime encurta. GLB da arvore
+`a47970916cd1f869568bf9afc31d2702`; `BUTT_MORPH=0 SULCO_DEEP=0`
+reproduz `0c9e947a...` byte-identico (gate dois sentidos).
+Armadilha provada: rebuild de malha sem copiar `blend_shape_mode`
+(RELATIVE do glTF) colapsa morph (delta vira posicao absoluta) --
+flexion/roundness/pose_stage_core corrigidos. Não declare o
 caminho ausente sem conferir `git ls-tree -r HEAD <caminho>`
 (sparse-checkout engana).
 

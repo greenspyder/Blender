@@ -219,6 +219,7 @@ static func _field_mesh(mi: MeshInstance3D, w_mean: float, w_l: float, w_r: floa
 	if mesh == null:
 		return 0
 	var new_mesh := ArrayMesh.new()
+	new_mesh.blend_shape_mode = mesh.blend_shape_mode # fonte-morph2026-12-23 RELATIVE do glTF: sem copiar, delta vira posicao absoluta e colapsa
 	# Blend shapes registrados ANTES das superfícies (mesmo guarda do
 	# buttock_roundness.gd: sem isto a superfície com blend some).
 	for b in mesh.get_blend_shape_count():
@@ -298,41 +299,17 @@ static func _field_mesh(mi: MeshInstance3D, w_mean: float, w_l: float, w_r: floa
 				* exp(-pow((ax - 0.085) / 0.090, 2.0))
 			# 0.0.5cr vertical do corretivo: topo sacral desce em arco e
 			# dobra inferior sobe (squash sentado), X travado frente/tras
-			# posespace2026-12-23: squash y mascarado por pose
-			# (cum prancha/amazon residual; dose global pinçou).
-			# Helper bridge ja aplicado acima; mascara nz/env +
-			# sulco protegido + janela x da coroa; x travado
-			# (frente/tras preservadas), contato nao congelado.
-			# assimetrica2026-12-23: massa assimetrica por pose
-			# (corretivo autorado mascarado, nao dose maior do
-			# squash simetrico que pinçou): centro baixo 0,94,
-			# topo sacral desce mais que a dobra sobe, ponta
-			# inferior recolhe em z (tuck) e coroa ganha volume
-			# em y 0,95 -- perfil convexo curto, x travado
-			# (frente/tras preservadas), sulco protegido,
-			# bandas laterais, nunca cratera. Contato runtime.
-			var ky_up := 0.0
-			var ky_low := 0.0
-			var kz := 0.0
-			var ztuck := 0.0
-			if pose_id == "cum":
-				ky_up = 0.48; ky_low = 0.16; kz = 0.020; ztuck = 0.018
-			elif pose_id == "amazon":
-				ky_up = 0.34; ky_low = 0.12; kz = 0.016; ztuck = 0.016
-			var pmask := env_side * (1.0 - 0.55 * groove) \
-				* exp(-pow((ax - 0.09) / 0.10, 2.0)) \
-				* (0.35 + 0.65 * arc_win)
-			var yc := 0.94
-			var ky := ky_up if p.y > yc else ky_low
-			var dy_pose := -ky * (p.y - yc) * pmask
-			var dz_pose := (-kz * exp(-pow((p.y - 0.95) / 0.12, 2.0)) \
-				+ ztuck * exp(-pow((p.y - 0.79) / 0.09, 2.0)) \
-				+ 0.45 * ztuck * exp(-pow((p.y - 1.16) / 0.10, 2.0))) * pmask
+			# nadega-fonte-morph2026-12-23: massa assimetrica cum/amazon
+			# virou morph autorado na fonte GLB (nadega_massa, centro
+			# baixo 0,94, x travado, sulco protegido; bake BUTT_MORPH).
+			# Este campo fica leve (coroa/normais), sem dy/dz por pose:
+			# corretivo runtime de uma pose tinha teto baixo. Contato
+			# segue fisica runtime, nunca congelado.
 			var d := Vector3(
 				sgn * (LAT * wall + TOPARC_X * toparc) * env_side,
-				(-0.015 * toparc + 0.015 * tuck) * env_side + dy_pose,
+				(-0.015 * toparc + 0.015 * tuck) * env_side,
 				(DEPTH * groove * env_mean - CROWN * crown * env_side \
-				- BRIDGE * bridge * env_side - TOPARC * toparc * env_side - LOWARC * lowarc * env_side) * arc_win + dz_pose \
+				- BRIDGE * bridge * env_side - TOPARC * toparc * env_side - LOWARC * lowarc * env_side) * arc_win \
 				+ 0.018 * tuck * env_side) # 0.0.5cv tuck moderado: dobra fecha em arco sem bico
 			# 0.0.5co clamp suave: plato do clamp duro lia quadrado
 			var dl := d.length()

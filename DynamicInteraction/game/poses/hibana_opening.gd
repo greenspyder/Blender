@@ -102,10 +102,10 @@ func sample(t: float) -> Dictionary:
 	# p/ o centro como garra fantasma (variantes renderizadas).
 	# Loop b715df4e: curl de sample negativo cancela parte do curl
 	# da base_pose; dedos leem longos/agrupados, nao cacos curtos.
-	var adduct := {"f_index": -0.08, "f_middle": 0.0, "f_ring": 0.06, "f_pinky": 0.08} # malha58 dedos agrupados, nao leque garra
+	var adduct := {"f_index": -0.13, "f_middle": 0.0, "f_ring": 0.10, "f_pinky": 0.13} # fonte-morph2026-12-23 dedos agrupados no pico, sem leque/garra # malha58 dedos agrupados, nao leque garra
 	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
 		for seg in ["01", "02", "03"]:
-			var curl: float = {"01": 0.07, "02": 0.08, "03": 0.05}[seg] # posespace2026-12-23 agarre moderado (0,10/0,12 virou punho) # malha60 mao plana espalhada (ref 81)
+			var curl: float = {"01": 0.07, "02": 0.07, "03": 0.03}[seg] # fonte-morph2026-12-23 ponta menos gancho no pico # posespace2026-12-23 agarre moderado (0,10/0,12 virou punho) # malha60 mao plana espalhada (ref 81)
 			for sfx in [".L", ".R"]:
 				var zz: float = adduct[finger] * a if seg == "01" else 0.0
 				if sfx == ".R":

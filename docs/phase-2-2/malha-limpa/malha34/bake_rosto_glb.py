@@ -1625,7 +1625,15 @@ if E('SULCO_LOOPS', 1):
     _pos = _attrs['POSITION']; _col = _attrs['COLOR_0']
     _nor = _attrs['NORMAL']
     _DEEP = (0.52, 0.33, 0.37); _MID = (0.94, 0.63, 0.63)
-    _ROSE = (1.03, 0.83, 0.81); _ANUS = (0.88, 0.66, 0.64)
+    _ROSE = (1.03, 0.83, 0.81)
+    # SULCO_DEEP (2026-12-23, nadega-fonte-morph): relevo/tinta do
+    # centro mais fundos e estreitos na propria pele (forma presa
+    # no meio, desenho runtime encurta), parede externa intacta
+    # (tinta extra so u<1: sem cunha rosa), anus mais pele/sem alvo.
+    # SULCO_DEEP=0 = formulas anteriores byte-identicas.
+    _deepd = E('SULCO_DEEP', 1)
+    _ANUS = (0.88 + 0.04 * _deepd, 0.66 + 0.05 * _deepd,
+             0.64 + 0.04 * _deepd)
     _touched = 0
     for i, p in enumerate(_pos):
         x, y, z = p
@@ -1642,10 +1650,11 @@ if E('SULCO_LOOPS', 1):
             r = math.hypot(x / 0.0075, (y - 0.962) / 0.0060)
             if z < 0.02 and r < 1.8:
                 m = (1 - _smooth(0.55, 1.8, r)) * 0.85
-                tgt = _DEEP if r < 0.35 else _ANUS
+                tgt = _DEEP if r < 0.35 - 0.10 * _deepd else _ANUS
                 _col[i] = [_col[i][k] * (1 - m) + tgt[k] * m
                            for k in range(3)]
-                disp = -0.0016 * (1 - _smooth(0.0, 0.8, r))
+                disp = -(0.0016 + 0.0007 * _deepd) \
+                    * (1 - _smooth(0.0, 0.8, r))
                 _pos[i] = [p[k] + _nor[i][k] * disp for k in range(3)]
                 _touched += 1
             continue
@@ -1663,10 +1672,13 @@ if E('SULCO_LOOPS', 1):
         # SULCO_RELIEF>1 aprofunda sulco/labios (opening oval).
         m = mask_y * (1 - _smooth(0.95, 1.55, u)) \
             * (0.25 + 0.75 * _smooth(-0.055, -0.015, z)) \
-            * E('SULCO_TINT', 0.45)
+            * E('SULCO_TINT', 0.45) \
+            * (1 + 0.55 * _deepd * (1 - min(u, 1.0)))
         _col[i] = [_col[i][k] * (1 - m) + tgt[k] * m for k in range(3)]
-        disp = (-3.5 * math.exp(-(u / 0.34) ** 2)
-                + 2.2 * math.exp(-((u - 0.88) / 0.34) ** 2)) \
+        disp = (-(3.5 + 2.6 * _deepd)
+                * math.exp(-(u / (0.34 - 0.04 * _deepd)) ** 2)
+                + (2.2 + 1.1 * _deepd)
+                * math.exp(-((u - 0.88) / 0.34) ** 2)) \
             / 1000.0 * mask_y * E('SULCO_RELIEF', 1)
         _pos[i] = [p[k] + _nor[i][k] * disp for k in range(3)]
         _touched += 1
@@ -2006,3 +2018,139 @@ if E('BUTT_MASS', 1):
         _f.write(struct.pack('<I', len(_bin)) + b'BIN\x00' + bytes(_bin))
     print('BUTT_MASS etapa final aplicada dose', _dose3,
           'verts', _moved3, OUT)
+
+# Morph nadega_massa (2026-12-23, nadega-fonte-morph, ordem de
+# Lucas): a massa assimetrica cum/amazon sai do campo runtime
+# (buttock_flexion dy/dz por pose = corretivo de uma pose, teto
+# baixo) e vira morph autorado na fonte GLB: centro baixo 0,94,
+# topo sacral desce mais que a dobra sobe (ky_up 0,48/ky_low
+# 0,16 x peso cum 0,90 assado no delta), ponta inferior recolhe
+# em z (tuck 18 mm), coroa ganha volume em y 0,95 (kz 20 mm),
+# sacral recolhe 0,45x tuck. Mascara nz/env + sulco protegido
+# (1-0,55 groove) + janela x da coroa; x intocado = frente/tras
+# preservadas, bandas laterais, nunca cratera. Runtime so dirige
+# o peso do morph por pose (cum 1,0, amazon 0,72, resto 0);
+# contato segue fisica runtime, nunca congelado. Dress acompanha
+# com o mesmo morph (roupa nao fica para tras). Delta de normal
+# recalculado das faces deslocadas. BUTT_MORPH=dose escala o
+# delta (default 1,3: folha varB perfil cum/amazon mais
+# curto/convexo sem pinca; 1,0 replica sutil). BUTT_MORPH=0 +
+# SULCO_DEEP=0 reproduz o gate anterior
+# (0c9e947a) byte-identico.
+if E('BUTT_MORPH', 1.3):
+    _dose4 = E('BUTT_MORPH', 1.3)
+    def _smooth4(a, b, x):
+        t = min(1.0, max(0.0, (x - a) / (b - a)))
+        return t * t * (3 - 2 * t)
+    _d = open(OUT, 'rb').read()
+    _ln = struct.unpack('<I', _d[12:16])[0]
+    _g = json.loads(_d[20:20 + _ln])
+    _off = 20 + _ln
+    _bln = struct.unpack('<I', _d[_off:_off + 4])[0]
+    _bin = bytearray(_d[_off + 8:_off + 8 + _bln])
+    _COMP4 = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
+    _FMT4 = {5126: 'f', 5123: 'H', 5125: 'I', 5121: 'B', 5120: 'b'}
+    def _read4(i):
+        a = _g['accessors'][i]; bv = _g['bufferViews'][a['bufferView']]
+        comp = _COMP4[a['type']]; fmt = _FMT4[a['componentType']]
+        stride = bv.get('byteStride', comp * struct.calcsize(fmt))
+        base = bv.get('byteOffset', 0) + a.get('byteOffset', 0)
+        return [list(struct.unpack_from('<' + fmt * comp, _bin,
+                                        base + k * stride))
+                for k in range(a['count'])]
+    def _add4(rows):
+        while len(_bin) % 4: _bin.append(0)
+        offset = len(_bin)
+        flat = [v for row in rows for v in row]
+        _bin.extend(struct.pack('<' + 'f' * len(flat), *flat))
+        _g['bufferViews'].append({'buffer': 0, 'byteOffset': offset,
+                                  'byteLength': len(_bin) - offset})
+        acc = {'bufferView': len(_g['bufferViews']) - 1,
+               'componentType': 5126, 'count': len(rows), 'type': 'VEC3',
+               'min': [min(r[k] for r in rows) for k in range(3)],
+               'max': [max(r[k] for r in rows) for k in range(3)]}
+        _g['accessors'].append(acc)
+        return len(_g['accessors']) - 1
+    _moved4 = 0
+    for _node in _g['nodes']:
+        if _node.get('name') not in ('body.011', 'dress.001'):
+            continue
+        if 'mesh' not in _node:
+            continue
+        _mesh = _g['meshes'][_node['mesh']]
+        for _prim in _mesh['primitives']:
+            _pos = _read4(_prim['attributes']['POSITION'])
+            _nor = _read4(_prim['attributes']['NORMAL'])
+            _delta = [[0.0, 0.0, 0.0] for _ in _pos]
+            for _i, _p in enumerate(_pos):
+                _x, _y, _z = _p
+                if abs(_x) >= 0.24 or _y <= 0.68 or _y >= 1.28 \
+                        or _z >= 0.02 or _nor[_i][2] >= -0.20:
+                    continue
+                _env = _smooth4(0.72, 0.84, _y) \
+                    * (1.0 - _smooth4(1.26, 1.40, _y)) \
+                    * (1.0 - _smooth4(-0.55, -0.25, _nor[_i][2]))
+                if _env <= 0.001:
+                    continue
+                _ax = abs(_x)
+                _groove = math.exp(-(_x / 0.024) ** 2)
+                _arc = math.sin(math.pi * min(1.0, max(0.0,
+                                    (_y - 0.68) / 0.60))) ** 1.15
+                _pmask = _env * (1.0 - 0.55 * _groove) \
+                    * math.exp(-((_ax - 0.09) / 0.10) ** 2) \
+                    * (0.35 + 0.65 * _arc)
+                _ky = (0.48 if _y > 0.94 else 0.16) * 0.90
+                _dy = -_ky * (_y - 0.94) * _pmask
+                _dz = (-0.018 * math.exp(-((_y - 0.95) / 0.12) ** 2)
+                       + 0.0162 * math.exp(-((_y - 0.79) / 0.09) ** 2)
+                       + 0.00729 * math.exp(-((_y - 1.16) / 0.10) ** 2)) \
+                    * _pmask
+                _delta[_i] = [0.0, _dy * _dose4, _dz * _dose4]
+                if abs(_dy) > 1e-6 or abs(_dz) > 1e-6:
+                    _moved4 += 1
+            # delta de normal: normais das faces deslocadas - atuais
+            _ndelta = [[0.0, 0.0, 0.0] for _ in _pos]
+            if 'indices' in _prim:
+                _idx = [q[0] for q in _read4(_prim['indices'])]
+                _dpos = [[_pos[i][k] + _delta[i][k] for k in range(3)]
+                         for i in range(len(_pos))]
+                _acc = [[0.0, 0.0, 0.0] for _ in _pos]
+                for _t in range(0, len(_idx), 3):
+                    _a, _b, _c = _idx[_t:_t + 3]
+                    _pa, _pb, _pc = _dpos[_a], _dpos[_b], _dpos[_c]
+                    _u = [_pb[k] - _pa[k] for k in range(3)]
+                    _v = [_pc[k] - _pa[k] for k in range(3)]
+                    _n = [_u[1]*_v[2]-_u[2]*_v[1],
+                          _u[2]*_v[0]-_u[0]*_v[2],
+                          _u[0]*_v[1]-_u[1]*_v[0]]
+                    for _j in (_a, _b, _c):
+                        for _k in range(3):
+                            _acc[_j][_k] += _n[_k]
+                for _i in range(len(_pos)):
+                    if _delta[_i] == [0.0, 0.0, 0.0]:
+                        continue
+                    _n = _acc[_i]
+                    _L = math.sqrt(sum(v * v for v in _n))
+                    if _L > 0:
+                        if sum(_n[k] * _nor[_i][k]
+                               for k in range(3)) < 0:
+                            _n = [-v for v in _n]
+                        _ndelta[_i] = [_n[k] / _L - _nor[_i][k]
+                                       for k in range(3)]
+            _prim.setdefault('targets', []).append(
+                {'POSITION': _add4(_delta), 'NORMAL': _add4(_ndelta)})
+        _extras = _mesh.setdefault('extras', {})
+        _names = _extras.setdefault('targetNames', [])
+        if 'nadega_massa' not in _names:
+            _names.append('nadega_massa')
+    _g['buffers'][0]['byteLength'] = len(_bin)
+    _js = json.dumps(_g, separators=(',', ':')).encode()
+    _js += b' ' * ((4 - len(_js) % 4) % 4)
+    _bin += b'\x00' * ((4 - len(_bin) % 4) % 4)
+    _total = 12 + 8 + len(_js) + 8 + len(_bin)
+    with open(OUT, 'wb') as _f:
+        _f.write(struct.pack('<III', 0x46546C67, 2, _total))
+        _f.write(struct.pack('<I', len(_js)) + b'JSON' + _js)
+        _f.write(struct.pack('<I', len(_bin)) + b'BIN\x00' + bytes(_bin))
+    print('BUTT_MORPH etapa final aplicada dose', _dose4,
+          'verts', _moved4, OUT, _total)

@@ -179,6 +179,7 @@ static func _morph_mesh(mi: MeshInstance3D, weight: float, trans_weight: float =
 	# nome e blend shapes de cada superficie; o Skin fica no
 	# MeshInstance3D, nao na malha, e sobrevive a troca.
 	var new_mesh := ArrayMesh.new()
+	new_mesh.blend_shape_mode = mesh.blend_shape_mode # fonte-morph2026-12-23 RELATIVE do glTF: sem copiar, delta vira posicao absoluta e colapsa
 	# Registrar os blend shapes ANTES das superficies: sem isto o
 	# add_surface_from_arrays rejeita as matrizes de blend shape
 	# ("p_blend_shapes.size() != blend_shapes.size()") e a superficie

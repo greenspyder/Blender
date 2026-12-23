@@ -330,6 +330,7 @@ var _base_pose: Dictionary = {}
 ## dele; dirigido por opening_amount(t) da pose, em sincronia com o
 ## sample(t) (maos puxam as bandas). Vazio nas outras poses.
 var _opening_meshes: Array = []
+var _nadega_massa_meshes: Array = [] ## morph nadega_massa (fonte GLB)
 ## Roupa: malhas de vestuário do perfil (upper/lower clothes), ligadas
 ## por padrão; o botão "Roupa" no canto superior direito desliga/liga.
 ## Sapatos escondidos sempre (D-N8: o V30 é descalço, f_080); acessórios
@@ -1267,6 +1268,7 @@ func _apply_amazon_buttock_fix() -> void:
 	var applied := 0
 	var missed := 0
 	var fixed := ArrayMesh.new()
+	fixed.blend_shape_mode = src.blend_shape_mode # fonte-morph2026-12-23 RELATIVE do glTF: sem copiar, delta vira posicao absoluta e colapsa
 	for b in src.get_blend_shape_count():
 		fixed.add_blend_shape(src.get_blend_shape_name(b))
 	for s in src.get_surface_count():
@@ -1452,6 +1454,7 @@ func _apply_hair_front_fix() -> void:
 		if deltas.is_empty():
 			continue
 		var fixed := ArrayMesh.new()
+		fixed.blend_shape_mode = src.blend_shape_mode # fonte-morph2026-12-23 RELATIVE do glTF: sem copiar, delta vira posicao absoluta e colapsa
 		for b in src.get_blend_shape_count():
 			fixed.add_blend_shape(src.get_blend_shape_name(b))
 		for s in src.get_surface_count():
@@ -1517,6 +1520,7 @@ func _shape_blow_hair_front_low(mi: MeshInstance3D) -> void:
 	if src == null:
 		return
 	var fixed := ArrayMesh.new()
+	fixed.blend_shape_mode = src.blend_shape_mode # fonte-morph2026-12-23 RELATIVE do glTF: sem copiar, delta vira posicao absoluta e colapsa
 	for b in src.get_blend_shape_count():
 		fixed.add_blend_shape(src.get_blend_shape_name(b))
 	for s in src.get_surface_count():
@@ -1545,6 +1549,7 @@ func _shape_blow_hair_back(mi: MeshInstance3D) -> void:
 	if src == null:
 		return
 	var fixed := ArrayMesh.new()
+	fixed.blend_shape_mode = src.blend_shape_mode # fonte-morph2026-12-23 RELATIVE do glTF: sem copiar, delta vira posicao absoluta e colapsa
 	for b in src.get_blend_shape_count():
 		fixed.add_blend_shape(src.get_blend_shape_name(b))
 	for s in src.get_surface_count():
@@ -1626,6 +1631,7 @@ func _apply_chest_fix() -> void:
 		if deltas.is_empty():
 			continue
 		var fixed := ArrayMesh.new()
+		fixed.blend_shape_mode = src.blend_shape_mode # fonte-morph2026-12-23 RELATIVE do glTF: sem copiar, delta vira posicao absoluta e colapsa
 		for b in src.get_blend_shape_count():
 			fixed.add_blend_shape(src.get_blend_shape_name(b))
 		for s in src.get_surface_count():
@@ -3129,7 +3135,7 @@ func _seat_opening_hands() -> void:
 		# medial/frente/baixo: palma e dedos pousam na coroa externa.
 		# Loop 9c4c4fc: alvo mais medial/alto/frente agrupou as pontas
 		# (x212-220 -> ~200mm) sobre a coroa, menos aranha.
-		var target := Vector3(sx * (0.150 + 0.075 * amt), 1.040 - 0.004 * amt, -0.124 - 0.006 * amt) # assimetrica2026-12-23 palma na banda lateral baixa (alto=punho/medial=aranha provados; moderado) # 0.0.5en palma mais lateral/baixa na banda (massa2026-12-23 medial virou aranha, revertido; posespace alto virou punho flutuante, revertido)
+		var target := Vector3(sx * (0.150 + 0.045 * amt), 1.040 - 0.008 * amt, -0.124 + 0.006 * amt) # fonte-morph2026-12-23 pico: palma banda lateral baixa sem cotovelo/garra (lateral demais virava garra t2) # assimetrica2026-12-23 palma na banda lateral baixa (alto=punho/medial=aranha provados; moderado) # 0.0.5en palma mais lateral/baixa na banda (massa2026-12-23 medial virou aranha, revertido; posespace alto virou punho flutuante, revertido)
 		for _step in 8:
 			_aim_bone_skel(_skeleton, "DEF-upper_arm." + side, "DEF-forearm." + side, target, 0.55)
 			_aim_bone_skel(_skeleton, "DEF-forearm." + side, "DEF-hand." + side, target, 0.7)
@@ -3138,7 +3144,7 @@ func _seat_opening_hands() -> void:
 		# baixo-tras e passam ~130 mm atras da superficie. Gira DEF-hand
 		# (punho parado, palma fora) para o f_middle.01 mirar um ponto na
 		# banda, medial e a frente da coroa: dedos envolvem a banda.
-		var wrap := Vector3(sx * 0.086, target.y - 0.046, target.z + 0.040) # assimetrica2026-12-23 dedos agrupados na banda, sem garra medial # 0.0.5bw dedos agrupam na banda, menos garra
+		var wrap := Vector3(sx * 0.096, target.y - 0.038, target.z + 0.040) # fonte-morph2026-12-23 dedos agrupados na banda, sem garra medial/baixo # assimetrica2026-12-23 dedos agrupados na banda, sem garra medial # 0.0.5bw dedos agrupam na banda, menos garra
 		for _step2 in 5:
 			_aim_bone_skel(_skeleton, "DEF-hand." + side, "DEF-f_middle.01." + side, wrap, 0.7)
 	_skeleton.force_update_all_bone_transforms()
@@ -3385,6 +3391,7 @@ func _glue_org_face_chain() -> void:
 ## preservam blendshapes) e do guarda-roupa.
 func _collect_opening_meshes() -> void:
 	_opening_meshes.clear()
+	_nadega_massa_meshes.clear()
 	# 0.2: o morph vale em toda pose (jogador abre as bandas em
 	# qualquer pose), nao so na opening dela.
 	if _model == null:
@@ -3396,7 +3403,10 @@ func _collect_opening_meshes() -> void:
 		var idx := mi.find_blend_shape_by_name("opening")
 		if idx >= 0:
 			_opening_meshes.append([mi, idx])
-	print("[PoseStage] opening morph: %d malhas" % _opening_meshes.size())
+		var midx := mi.find_blend_shape_by_name("nadega_massa")
+		if midx >= 0:
+			_nadega_massa_meshes.append([mi, midx])
+	print("[PoseStage] opening morph: %d malhas, nadega_massa: %d" % [_opening_meshes.size(), _nadega_massa_meshes.size()])
 
 
 ## Desenho do zero (Lucas 2026-12-17, refs b1/81): nada de badge
@@ -3648,14 +3658,14 @@ func _update_patch_lineart() -> void:
 		var line := Color(0.86, 0.66, 0.60) # lineart palida da borda
 		var rose := Color(0.84, 0.50, 0.48) # clitoris/capuz
 		# Sulco: canal estreito do vestibulo ao clitoris, fundo escuro.
-		_patch_interior = _patch_sulcus(0.0068, 0.0340, 0.0092) # posespace2026-12-23 curto no V, sem lingua pendurada # 0.0.5eo sulco continuo ate o anus
+		_patch_interior = _patch_sulcus(0.0068, 0.0270, 0.0092) # fonte-morph2026-12-23 curto: pele (SULCO_DEEP) carrega meio/profundidade # posespace2026-12-23 curto no V, sem lingua pendurada # 0.0.5eo sulco continuo ate o anus
 		_patch_interior.position = Vector3(0, 0.003, 0) # 0.0.5eo
 		_patch_lineart.add_child(_patch_interior)
 		_patch_lips = []
 		for sx in [-1.0, 1.0]:
 			# Labio: borda interna rosa com relevo, sumindo na pele do
 			# monte. O canal faz a leitura; o labio emoldura e separa.
-			var outer := _patch_labium(sx, 0.0155, 0.0330, 0.0038) # 0.0.5eo labio acompanha sulco longo sem ovo
+			var outer := _patch_labium(sx, 0.0155, 0.0270, 0.0038) # fonte-morph2026-12-23 labio curto preso na pele # 0.0.5eo labio acompanha sulco longo sem ovo
 			outer.position = Vector3(sx * 0.0004, 0, -0.0010)
 			_patch_lineart.add_child(outer)
 			_patch_lips.append([outer, sx * 0.0015, sx])
@@ -3664,18 +3674,18 @@ func _update_patch_lineart() -> void:
 			for k in 21:
 				var v := -1.0 + 2.0 * float(k) / 20.0
 				var prof := pow(maxf(0.0, 1.0 - v * v), 0.7)
-				pts.append(Vector2(sx * (0.0015 + 0.0018 * prof), v * 0.027))
+				pts.append(Vector2(sx * (0.0015 + 0.0018 * prof), v * 0.021)) # fonte-morph2026-12-23
 			var inner := _patch_curve(pts, 0.0022, -0.0045, rose)
 			_patch_lineart.add_child(inner)
 			_patch_lips.append([inner, 0.0, sx])
 			# Lineart: arco quebrado na borda externa do labio.
 			var a_from := -1.15 if sx > 0.0 else PI - 1.95
 			var a_to := 1.95 if sx > 0.0 else PI + 1.15
-			var arc := _patch_arc(sx * 0.0015, 0, 0.0115, 0.0345, a_from, a_to, 0.0003, -0.0035, line)
+			var arc := _patch_arc(sx * 0.0015, 0, 0.0115, 0.0280, a_from, a_to, 0.0003, -0.0035, line) # fonte-morph2026-12-23
 			_patch_lineart.add_child(arc)
 			_patch_lips.append([arc, 0.0, sx])
 		# Fenda central (lineart fina, alarga abrindo).
-		_patch_slit = _patch_dot(0.0022, 0.020, Color(0.42, 0.24, 0.27)) # fenda central com a mesma primitiva afilada
+		_patch_slit = _patch_dot(0.0022, 0.016, Color(0.42, 0.24, 0.27)) # fonte-morph2026-12-23 fenda curta # fenda central com a mesma primitiva afilada
 		_patch_slit.position = Vector3(0, -0.002, -0.003)
 		_patch_lineart.add_child(_patch_slit)
 		# Anus do zero: anel pequeno separado acima da entrada,
@@ -3692,8 +3702,9 @@ func _update_patch_lineart() -> void:
 		_patch_lineart.add_child(anus_in)
 		var anus_rose := _patch_arc(0, anus_y - 0.0008, 0.0066, 0.0054, PI + 0.35, TAU - 0.35, 0.0011, -0.002, Color(0.93, 0.74, 0.68)) # massa2026-12-23 crescente pele
 		_patch_lineart.add_child(anus_rose)
-		var anus_ring := _patch_arc(0, anus_y, 0.0052, 0.0044, 0.0, TAU, 0.00018, -0.0025, Color(0.92, 0.74, 0.66)) # 0.0.5eo anel quase pele
-		_patch_lineart.add_child(anus_ring)
+		# fonte-morph2026-12-23: sem anel fechado (lia alvo/badge);
+		# centro pele + fenda minima + crescente carregam, relevo
+		# do anus mora na pele (SULCO_DEEP).
 	_patch_lineart.visible = (not _clothes_on) or _pose_id == "opening"
 	if not _patch_lineart.visible:
 		return
@@ -3970,6 +3981,13 @@ func _apply_opening_amount(t: float) -> void:
 	_opening_amt = amt
 	for entry in _opening_meshes:
 		(entry[0] as MeshInstance3D).set_blend_shape_value(int(entry[1]), amt)
+	# nadega-fonte-morph2026-12-23: peso do morph da fonte por pose
+	# (massa assimetrica centro baixo; x travado, frente/tras
+	# preservadas). Resto 0: base/opening/ride/ass/titjob/blow
+	# intactos. Contato/abertura seguem fisica runtime.
+	var massa_w := 1.0 if _pose_id == "cum" else (0.72 if _pose_id == "amazon" else 0.0)
+	for entry in _nadega_massa_meshes:
+		(entry[0] as MeshInstance3D).set_blend_shape_value(int(entry[1]), massa_w)
 	_update_patch_lineart()
 	_update_front_outline()
 
