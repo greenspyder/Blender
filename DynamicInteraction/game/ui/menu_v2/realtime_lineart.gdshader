@@ -61,7 +61,14 @@ uniform vec4 line_color : source_color = vec4(0.0, 0.0, 0.0, 1.0);
 uniform float line_width_px : hint_range(1.0, 4.0, 0.5) = 1.5;
 // Relative depth step that counts as an edge (0.01 = 1% of the local
 // distance: ~24 mm at the 2.4 m stage distance).
-uniform float depth_threshold : hint_range(0.001, 0.2, 0.001) = 0.040;
+// 0.08 (2026-12-23): 0.04 drew black occlusion slits wherever a
+// surface lay a few cm in front of another -- partner fingers on
+// the thigh/buttock (cum perfil, opening) and buttock-fold slivers
+// (cum tras) read as black shards, not contour. Silhouettes and
+// real occlusion cliffs (step >> 8% of distance) still draw;
+// shallow contact edges are left to shading, which already
+// separates hand from skin by tone.
+uniform float depth_threshold : hint_range(0.001, 0.2, 0.001) = 0.080;
 // Far-sample baseline multiplier for the thin-feature persistence
 // test: far samples sit at +/-line_width_px * far_factor. A feature
 // thinner than ~2 * far_factor px reads as a bump, not a cliff.
