@@ -1779,3 +1779,116 @@ if E('SULCO_LOOPS', 1):
         _f.write(_new_bin)
     print('SULCO_LOOPS etapa final aplicada verts', len(_pos),
           'tris', len(_idx) // 3, 'tocados', _touched, OUT, _total)
+
+# Arco de perfil largo (2026-12-23, pesos/helper sondados e
+# rejeitados: difusao geodesica 14 iter, shift p/ DEF-ass 50% e
+# ambos = folha de perfil quase igual, tras preservada; flex/sulco
+# off idem -> diagonal e forma de repouso+pose, nao transicao de
+# peso nem campo runtime). BUTT_ARC dose 2,3/0,7 ja tinha dado
+# folha igual: mascara estreita (nz<-0,12..-0,45, |x|<0,17) nao
+# alcancava a silhueta lateral. Aqui mascara larga (nz ate -0,02,
+# |x| ate 0,24, coroa lateral cheia/sulco 0,55), curva z(y) mais
+# larga (enche ombros y0,80/1,16, recolhe pico y1,00) e normais da
+# banda recalculadas das faces (blend 0,7) -- plano diagonal lia
+# tambem pelo sombreamento. So z: x/y intocados, frente/tras
+# preservadas por construcao (folha varD: base/titjob/opening
+# perfil convexo, tras igual). In-place nos accessors apertados.
+# BUTT_ARC2=0 = sonda (reproduz gate anterior 8e1d90a9).
+if E('BUTT_ARC2', 1):
+    _dose2 = E('BUTT_ARC2', 1)
+    _pts2 = [(0.70,0),(0.76,-16),(0.80,-26),(0.84,-24),(0.88,-12),
+             (0.92,2),(0.96,9),(1.00,10),(1.04,5),(1.08,-6),
+             (1.12,-17),(1.16,-23),(1.20,-19),(1.24,-8),(1.28,0)]
+    def _dz2(y):
+        for (y0, d0), (y1, d1) in zip(_pts2, _pts2[1:]):
+            if y0 <= y <= y1:
+                t = 0.5 - 0.5 * math.cos(math.pi * (y - y0) / (y1 - y0))
+                return (d0 + (d1 - d0) * t) / 1000.0 * _dose2
+        return 0.0
+    def _smooth2(a, b, x):
+        t = min(1.0, max(0.0, (x - a) / (b - a)))
+        return t * t * (3 - 2 * t)
+    _d = open(OUT, 'rb').read()
+    _ln = struct.unpack('<I', _d[12:16])[0]
+    _g = json.loads(_d[20:20 + _ln])
+    _off = 20 + _ln
+    _bln = struct.unpack('<I', _d[_off:_off + 4])[0]
+    _bin = bytearray(_d[_off + 8:_off + 8 + _bln])
+    _COMP2 = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
+    _FMT2 = {5126: 'f', 5123: 'H', 5125: 'I', 5121: 'B', 5120: 'b'}
+    def _read2(i):
+        a = _g['accessors'][i]; bv = _g['bufferViews'][a['bufferView']]
+        comp = _COMP2[a['type']]; fmt = _FMT2[a['componentType']]
+        stride = bv.get('byteStride', comp * struct.calcsize(fmt))
+        base = bv.get('byteOffset', 0) + a.get('byteOffset', 0)
+        return [list(struct.unpack_from('<' + fmt * comp, _bin,
+                                        base + k * stride))
+                for k in range(a['count'])], base, stride
+    def _write2(base, stride, rows):
+        for k, r in enumerate(rows):
+            struct.pack_into('<' + 'f' * len(r), _bin,
+                             base + k * stride, *r)
+    _moved2 = 0
+    for _node in _g['nodes']:
+        if _node.get('name') not in ('body.011', 'dress.001',
+                                     'panties.001', 'body.010'):
+            continue
+        if 'mesh' not in _node:
+            continue
+        for _prim in _g['meshes'][_node['mesh']]['primitives']:
+            if 'NORMAL' not in _prim['attributes']:
+                continue
+            _pos, _pb, _ps = _read2(_prim['attributes']['POSITION'])
+            _nor, _nb, _ns = _read2(_prim['attributes']['NORMAL'])
+            _mv = 0
+            for _i, _p in enumerate(_pos):
+                _x, _y, _z = _p
+                if _y < 0.70 or _y > 1.28 or abs(_x) > 0.24:
+                    continue
+                _mask = (1 - _smooth2(-0.28, -0.02, _nor[_i][2])) \
+                    * (1 - _smooth2(0.19, 0.24, abs(_x))) \
+                    * (0.55 + 0.45 * _smooth2(0.01, 0.07, abs(_x)))
+                _dzz = _dz2(_y) * _mask
+                if abs(_dzz) > 1e-6:
+                    _pos[_i][2] += _dzz; _mv += 1
+            if not _mv:
+                continue
+            if 'indices' in _prim and _node.get('name') == 'body.011':
+                _idx = [q[0] for q in _read2(_prim['indices'])[0]]
+                _acc = [[0.0, 0.0, 0.0] for _ in _pos]
+                for _t in range(0, len(_idx), 3):
+                    _a, _b, _c = _idx[_t:_t + 3]
+                    _pa, _pb2, _pc = _pos[_a], _pos[_b], _pos[_c]
+                    _u = [_pb2[k] - _pa[k] for k in range(3)]
+                    _v = [_pc[k] - _pa[k] for k in range(3)]
+                    _n = [_u[1]*_v[2]-_u[2]*_v[1],
+                          _u[2]*_v[0]-_u[0]*_v[2],
+                          _u[0]*_v[1]-_u[1]*_v[0]]
+                    for _j in (_a, _b, _c):
+                        for _k in range(3):
+                            _acc[_j][_k] += _n[_k]
+                for _i, _p in enumerate(_pos):
+                    if 0.68 < _p[1] < 1.30 and abs(_p[0]) < 0.24 \
+                            and _nor[_i][2] < -0.02:
+                        _n = _acc[_i]
+                        _L = math.sqrt(sum(v * v for v in _n))
+                        if _L > 0:
+                            if sum(_n[k] * _nor[_i][k]
+                                   for k in range(3)) < 0:
+                                _n = [-v for v in _n]
+                            _m = [_nor[_i][k] * 0.3 + (_n[k] / _L) * 0.7
+                                  for k in range(3)]
+                            _L2 = math.sqrt(sum(v * v for v in _m))
+                            _nor[_i] = [v / _L2 for v in _m]
+            _write2(_pb, _ps, _pos)
+            _write2(_nb, _ns, _nor)
+            _moved2 += _mv
+    _js = _d[20:20 + _ln]
+    _bin += b'\x00' * ((4 - len(_bin) % 4) % 4)
+    _total = 12 + 8 + len(_js) + 8 + len(_bin)
+    with open(OUT, 'wb') as _f:
+        _f.write(struct.pack('<III', 0x46546C67, 2, _total))
+        _f.write(struct.pack('<I', len(_js)) + b'JSON' + _js)
+        _f.write(struct.pack('<I', len(_bin)) + b'BIN\x00' + bytes(_bin))
+    print('BUTT_ARC2 etapa final aplicada dose', _dose2,
+          'verts', _moved2, OUT)

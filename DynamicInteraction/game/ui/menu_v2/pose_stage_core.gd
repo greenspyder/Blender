@@ -3702,9 +3702,9 @@ func _update_patch_lineart() -> void:
 	var post := Vector3(0, 0, -1)
 	post = (post - lateral * post.dot(lateral)).normalized()
 	var upv := lateral.cross(post).normalized()
-	var sc := 0.92 # 0.0.5bs entrada colada sulco escala ref
-	var oz := 0.118 # 0.0.5bs colada superficie sulco
-	var oy := 0.072 # 0.0.5bs centro sulco entre bandas # 0.0.5bo entre sulco e dobra # 0.0.5bn lugar exato: abaixo da dobra, entre coxas (bm 0.062 alto, B 0.096 escondia) # 0.0.5bm centro no sulco (era 0.080, lugar errado)
+	var sc := 0.85 # pesos2026-12-23 menor: oval assentado na pele, menos badge
+	var oz := 0.104 # pesos2026-12-23 colada na superficie (era 0,118 flutuando no vao)
+	var oy := 0.048 # pesos2026-12-23 sobe p/ o V da pele entre as maos (era 0,072 no vao); 0.0.5bs centro sulco entre bandas # 0.0.5bo entre sulco e dobra # 0.0.5bn lugar exato: abaixo da dobra, entre coxas (bm 0.062 alto, B 0.096 escondia) # 0.0.5bm centro no sulco (era 0.080, lugar errado)
 	var tilt := 0.15 # leve acompanhamento da pelve sem embutir a entrada (0,38 escondia)
 	var upt := (upv * cos(tilt) + post * sin(tilt)).normalized()
 	var postt := (post * cos(tilt) - upv * sin(tilt)).normalized()

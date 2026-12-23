@@ -68,6 +68,14 @@ titjob baixo) sem apagar a vagina da pele; GLB da árvore
 `1ac04fd0…` e `SULCO_LOOPS=0` reproduz `73392187…` (gate dois
 sentidos). `SULCO_RELIEF` (default 1) escala o relevo; 1,9 sem
 ganho visível, rejeitado.
+**Etapa final `BUTT_ARC2=1` (2026-12-23, pesos/perfil):** arco de
+perfil largo só em z (máscara nz até −0,02, |x| até 0,24, coroa
+cheia/sulco 0,55, enche ombros y0,80/1,16 e recolhe pico y1,00)
++ normais da banda recalculadas das faces (blend 0,7), in-place;
+GLB da árvore `e9c4cdf104f97bbd6751a288dc3258b3`, `BUTT_ARC2=0`
+reproduz `8e1d90a9…` byte-idêntico. Pesos sondados e rejeitados
+na mesma rodada (difusão geodésica, shift p/ DEF-ass, ambos:
+perfil quase igual — diagonal é forma+pose, não transição).
 Desenho runtime segue emoldurado pela pele; contato/abertura
 seguem runtime, nunca congelados. Não declare o
 caminho ausente sem conferir `git ls-tree -r HEAD <caminho>`
