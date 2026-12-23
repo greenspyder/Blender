@@ -358,6 +358,20 @@ Medidas: funda 151,06 retirada 46,01 lateral 0,15/0,13 dobra
 rodada2 byte-identico). Residual: parede ainda longa (proporcao
 intocada), picos labio superior funda frente, linha fina canto
 direito retirada, rosto ainda estranho.
+**Cacos rosa cum (2026-12-23, PATCH_CACOS):** dono sondado
+escondendo elemento = surf3 `patch.mesh.anatomica` (folha sagital
+|x|<4,8mm, alpha MASK cutoff 0,35, franja clara especular) --
+cacos rosa ao lado da peca no cum, selo/bandas runtime intactos
+sem ela. Variantes: cutoff 0,5 sutil rejeitada; cutoff 0,65+
+dessatura virou lasca azul-acinzentada feia rejeitada; alpha 0
+na fonte (default `PATCH_CACOS=2`) cacos somem, amazon limpa,
+resto igual -- entrou. Rebase sobre parede/blush/nariz/franja
+`4723aa4` + rebake fundindo boca+nadegas: GLB
+`9de4f6b2931078d2969494ded3b643e2`; gate A=0,22 dois sentidos
+(default == arvore, `PATCH_CACOS=0` == `c3a03006...` da
+`4723aa4` byte-identico). Residual: lavanda do sulco cum
+(tinta surf0), ponta medial amazon, lateral ride 22,2,
+marcas triplas opening.
 **Teto do relevo do sulco (2026-12-23, sulco-relief):**
 `SULCO_RELIEF` 1,6/2,2 e largura do assento `SULCO_HW`
 1,4/1,7 (novo env, default 1 = gate `ba4cfdda...`

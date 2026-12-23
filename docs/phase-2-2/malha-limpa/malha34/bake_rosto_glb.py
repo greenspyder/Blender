@@ -3444,3 +3444,96 @@ if E('POLE', 1):
         _f.write(struct.pack('<I', len(_bin12)) + b'BIN\x00')
         _f.write(bytes(_bin12))
     print('POLE etapa final aplicada mode', _mode12, OUT)
+
+# Cacos rosa cum (2026-12-23, cacos-rosa): pontas rosa brilhantes
+# ao lado da peca no cum tras sao a surf3 patch.mesh.anatomica
+# (folha fina sagital |x|<4,8 mm, y0,912-0,953, alpha MASK
+# cutoff 0,35): a franja alpha 0,35-0,65 e clara (0,91/0,64/0,57)
+# e especular (specularFactor 0,8), le caco facetado; sonda
+# surf3off apaga os cacos e o selo runtime continua (bandas ao
+# lado da peca intactas), surf5 canal.vaginal diff 0 px no cum
+# (invisivel, lavanda do sulco e tinta da pele surf0). Correcao
+# na fonte: PATCH_CACOS=2 (default, folha variantes: cacos
+# somem, selo runtime intacto, amazon limpa) aposenta a
+# superficie (alpha 0); =1 cutoff 0,65+escurece/dessatura
+# virou lasca azul-acinzentada (rejeitada), =3 so cutoff 0,5
+# sutil (rejeitada). PATCH_CACOS=0 reproduz o gate
+# anterior (56b44ae6) byte-identico.
+if E('PATCH_CACOS', 2):
+    _mode13 = int(E('PATCH_CACOS', 2))
+    _d13 = open(OUT, 'rb').read()
+    _ln13 = struct.unpack('<I', _d13[12:16])[0]
+    _g13 = json.loads(_d13[20:20 + _ln13])
+    _off13 = 20 + _ln13
+    _bln13 = struct.unpack('<I', _d13[_off13:_off13 + 4])[0]
+    _bin13 = bytearray(_d13[_off13 + 8:_off13 + 8 + _bln13])
+    def _acc13(i):
+        a = _g13['accessors'][i]
+        bv = _g13['bufferViews'][a['bufferView']]
+        comp = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3,
+                'VEC4': 4}[a['type']]
+        dt = {5126: 'f4', 5123: 'u2', 5125: 'u4',
+              5121: 'u1'}[a['componentType']]
+        stride = bv.get('byteStride',
+                        comp * np.dtype(dt).itemsize)
+        base = bv.get('byteOffset', 0) + a.get('byteOffset', 0)
+        return np.lib.stride_tricks.as_strided(
+            np.frombuffer(bytes(_bin13), dtype=dt, count=1,
+                          offset=base),
+            shape=(a['count'], comp),
+            strides=(stride, np.dtype(dt).itemsize)).copy()
+    def _write13(i, rows):
+        a = _g13['accessors'][i]
+        bv = _g13['bufferViews'][a['bufferView']]
+        comp = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3,
+                'VEC4': 4}[a['type']]
+        dt = {5126: 'f4', 5123: 'u2', 5125: 'u4',
+              5121: 'u1'}[a['componentType']]
+        stride = bv.get('byteStride',
+                        comp * np.dtype(dt).itemsize)
+        base = bv.get('byteOffset', 0) + a.get('byteOffset', 0)
+        arr = np.asarray(rows).astype(dt)
+        if stride == comp * np.dtype(dt).itemsize:
+            raw = arr.tobytes()
+            _bin13[base:base + len(raw)] = raw
+        else:
+            for r in range(len(arr)):
+                raw = arr[r].tobytes()
+                o = base + r * stride
+                _bin13[o:o + len(raw)] = raw
+    _node13 = [n for n in _g13['nodes']
+               if n.get('name') == 'body.011'][0]
+    _pr13 = None
+    for _p in _g13['meshes'][_node13['mesh']]['primitives']:
+        if _g13['materials'][_p['material']].get(
+                'name') == 'patch.mesh.anatomica':
+            _pr13 = _p
+    _mat13 = _g13['materials'][_pr13['material']]
+    _col13 = _acc13(_pr13['attributes']['COLOR_0']).astype(float)
+    if _mode13 == 2:
+        _col13[:, 3] = 0.0
+    elif _mode13 == 1:
+        _lum13 = _col13[:, :3] @ np.array([0.299, 0.587, 0.114])
+        _desat13 = E('PATCH_DESAT', 0.35)
+        _col13[:, :3] = (_col13[:, :3] * (1 - _desat13)
+                         + _lum13[:, None] * _desat13) \
+            * E('PATCH_DARK', 0.82)
+        _mat13['alphaCutoff'] = E('PATCH_CUT', 0.65)
+        _mat13['pbrMetallicRoughness']['roughnessFactor'] = \
+            E('PATCH_ROUGH', 0.9)
+        _ext13 = _mat13.get('extensions', {}).get(
+            'KHR_materials_specular')
+        if _ext13 is not None:
+            _ext13['specularFactor'] = E('PATCH_SPEC', 0.25)
+    elif _mode13 == 3:
+        _mat13['alphaCutoff'] = E('PATCH_CUT', 0.5)
+    _write13(_pr13['attributes']['COLOR_0'], _col13)
+    _js13 = json.dumps(_g13, separators=(',', ':')).encode()
+    _js13 += b' ' * ((-len(_js13)) % 4)
+    with open(OUT, 'wb') as _f:
+        _f.write(b'glTF' + struct.pack(
+            '<II', 2, 12 + 8 + len(_js13) + 8 + len(_bin13)))
+        _f.write(struct.pack('<I', len(_js13)) + b'JSON' + _js13)
+        _f.write(struct.pack('<I', len(_bin13)) + b'BIN\x00')
+        _f.write(bytes(_bin13))
+    print('PATCH_CACOS etapa final aplicada mode', _mode13, OUT)

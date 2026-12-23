@@ -5464,8 +5464,10 @@ func _override_skin_hair_albedo() -> void:
 				# Filete rosa junto da entrada (base/opening): a sonda
 				# escondendo esta superficie remove o filete e o
 				# desenho procedural da entrada continua limpo, sem
-				# buraco visivel. Nas poses de contato a superficie
-				# fica, para nao perder o selo ao redor da peca.
+				# buraco visivel. 2026-12-23 (cacos-rosa): aposentada
+				# na fonte (PATCH_CACOS=2, alpha 0) -- cacos rosa ao
+				# lado da peca no cum eram ela; selo e runtime
+				# (sonda surf3off: bandas intactas). Hide = cinto.
 				var dup_patch := mat.duplicate() as StandardMaterial3D
 				dup_patch.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 				dup_patch.albedo_color = Color(0, 0, 0, 0)
