@@ -1639,6 +1639,50 @@ if E("REBUILD_BOCA", 1):
             (0.0100, 0.0032, 0.0800, (0.09, 0.025, 0.03)),
         ]
         _open_ry = [0.030, 0.036, 0.041, 0.043, 0.044, 0.042, 0.038, 0.035, 0.032, 0.026]
+        # MOUTH_SEAL: loops concêntricos. O morph glTF é linear
+        # (Khronos glTF 2.0, mesh.primitive.targets: P' = P + Σ w Δ),
+        # então a ordem radial tem de valer em todo peso, não só
+        # nos extremos — o cruzamento do loop interno invertia
+        # 39/240 tris em 0,85. Do loop 3 para dentro a seção é
+        # círculo (selo no raio da haste ~24 mm). HF_MOUTH_SEAL=0
+        # reproduz o byte anterior.
+        _seal_on = E("MOUTH_SEAL", 0) > 0.5
+        _seal_rest = [0.0075, 0.0055, 0.0032, 0.0016, 0.0014, 0.0012, 0.0010, 0.0008, 0.0006, 0.0004]
+        # boca_abre (fala/bocejo): abertura humana. Peso 0,30 fica
+        # fenda, nao a caverna do raio da haste.
+        _seal_talk = [0.0220, 0.0180, 0.0150, 0.0140, 0.0120, 0.0100, 0.0080, 0.0065, 0.0045, 0.0030]
+        # boca_haste: peso 0,85 (funda medida) cai no raio ~25 mm.
+        _seal_open = [0.0400, 0.0367, 0.0336, 0.0291, 0.0282, 0.0265, 0.0245, 0.0200, 0.0140, 0.0080]
+        # Recuo em z a partir do plano labial (m). Loop 3 é a margem
+        # interna; o fundo continua, sem o degrau de ~30 mm que
+        # dobrava o quad entre o loop 2 e o 3.
+        _seal_back = [0.0, 0.0004, 0.0014, 0.0032, 0.010, 0.016, 0.022, 0.028, 0.034, 0.040]
+        def _seal_xy(li, ca, sa, opened, which="haste"):
+            li = min(int(li), 9)
+            if not opened:
+                base = _seal_rest[li]
+            elif which == "talk":
+                base = _seal_talk[li]
+            else:
+                base = _seal_open[li]
+            if li >= 3:
+                return ca * base, sa * base
+            _spx = E("MOUTH_SHAPE_P", 0.70)
+            corner = 1.0 - 0.20 * abs(ca) ** 2
+            # Labio superior mais fino so por fora. O loop 2 tem de
+            # continuar por fora do circulo interno (loop 3) tambem
+            # no topo, senao o quad dobra.
+            if sa > 0:
+                side = 1.0 if li >= 2 else (0.94 if li == 1 else 0.88)
+            else:
+                side = 1.0
+            if opened:
+                x = math.copysign(abs(ca) ** _spx, ca) * base * 1.12
+            else:
+                rx0 = _loops[li][0]
+                x = math.copysign(abs(ca) ** _spx, ca) * rx0 * E("MOUTH_SX_FIX", 0.72)
+            y = math.copysign(abs(sa) ** _spx, sa) * base * corner * side
+            return x, y
         # Transfer exact skin.face.003 mouth-rim bone weights to boca.fonte so it moves in lockstep in all poses.
         _m_skin_mask = (pos_arr[:, 2] > 0.145 - 0.010 * _pq - 0.006 * _sc) & (np.abs(pos_arr[:, 0]) < 0.040) & (pos_arr[:, 1] > 1.568) & (pos_arr[:, 1] < 1.612)
         _m_skin_idx = np.where(_m_skin_mask)[0]
@@ -1666,7 +1710,6 @@ if E("REBUILD_BOCA", 1):
                 a = 2.0 * math.pi * k / _seg
                 ca, sa = math.cos(a), math.sin(a)
                 _sp = E("MOUTH_SHAPE_P", 0.70) # 0.0.5ib boca superelipse cantos/abertura
-                x = math.copysign(abs(ca) ** _sp, ca) * rx * _sx
                 # Forma labial (2026-12-22 parede-selo): oval uniforme
                 # 50mm cor media 0,90/0,56/0,52 lia placa rosa (sonda
                 # esconder skin.lips: placa some, parede fica). Canto
@@ -1677,7 +1720,12 @@ if E("REBUILD_BOCA", 1):
                 if _lf and li in (1, 2):
                     _lff = (1.0 - 0.38 * _lf * abs(ca) ** 3) \
                         * (1.0 - 0.15 * _lf if sa > 0 else 1.0 + 0.02 * _lf)
-                y = _cy + math.copysign(abs(sa) ** _sp, sa) * _rest_half(li, ry) * (1.10 if sa > 0 else 0.95) * _lff
+                if _seal_on:
+                    x, _yoff = _seal_xy(li, ca, sa, False)
+                    y = _cy + _yoff
+                else:
+                    x = math.copysign(abs(ca) ** _sp, ca) * rx * _sx
+                    y = _cy + math.copysign(abs(sa) ** _sp, sa) * _rest_half(li, ry) * (1.10 if sa > 0 else 0.95) * _lff
                 if li <= 2:
                     sz = float(skin_z_at(np.array([[x, y]]))[0])
                     zz = sz + (0.0002 if li == 0 else (0.0004 if li == 1 else -0.0002))
@@ -1699,10 +1747,29 @@ if E("REBUILD_BOCA", 1):
                         _pil = (1.0 - abs(ca) ** 2) ** 0.7
                         zz += _lm * (0.0038 if li == 1 else 0.0028) * _pil \
                             * abs(sa) ** 1.5 * (1.30 if sa < 0 else 0.75)
-                        y += _lm * (0.0019 if li == 1 else 0.0010) \
-                            * (1.0 if sa > 0 else -1.0) * _pil * abs(sa)
-                        if sa > 0:
-                            y -= _lm * 0.0013 * math.exp(-(x / 0.007) ** 2)
+                        if not _seal_on:
+                            y += _lm * (0.0019 if li == 1 else 0.0010) \
+                                * (1.0 if sa > 0 else -1.0) * _pil * abs(sa)
+                            if sa > 0:
+                                y -= _lm * 0.0013 * math.exp(-(x / 0.007) ** 2)
+                    if _seal_on:
+                        zz -= _seal_back[min(li, 9)]
+                elif _seal_on:
+                    # Ancora atras do vermelho (loop 2) neste angulo.
+                    # skin_z do ponto interno cai no labio saliente e
+                    # punha o loop 3 na frente do 2 (1 tri dobrado).
+                    x2, yoff2 = _seal_xy(2, ca, sa, False)
+                    sz2 = float(skin_z_at(np.array([[x2, _cy + yoff2]]))[0])
+                    bulge = 0.0
+                    _lz2 = E("MOUTH_LIP_Z", 0.0018)
+                    if _lz2:
+                        bulge += _lz2 * 0.7 * abs(sa) ** 2 * (1.15 if sa < 0 else 0.85)
+                    _lm2b = E("LIP_MASS", 1.0)
+                    if _lm2b:
+                        _pil2 = (1.0 - abs(ca) ** 2) ** 0.7
+                        bulge += _lm2b * 0.0028 * _pil2 * abs(sa) ** 1.5 * (1.30 if sa < 0 else 0.75)
+                    z_lip = sz2 - 0.0002 + bulge - _seal_back[2]
+                    zz = z_lip - (_seal_back[min(li, 9)] - _seal_back[2]) - 0.001 * abs(ca) ** 2
                 else:
                     zz = z0 - 0.008 * (x / max(rx * _sx, 1e-6)) ** 2 - 0.028 * max(0.0, 0.145 - z0) / 0.065
                     # perfil-queixo: canto da bolsa recua extra (vazava
@@ -1750,7 +1817,7 @@ if E("REBUILD_BOCA", 1):
                         _cc = tuple(min(_cc[k] * (1.0 - _hl) + (0.98, 0.74, 0.70)[k] * _hl, 1.0) for k in range(3))
                 out_c.append([_cc[0], _cc[1], _cc[2], 1.0])
             return out_v, out_c
-        def _b_delta(vs, loop0):
+        def _b_delta(vs, loop0, which="abre"):
             vs_a = np.asarray(vs, dtype=np.float64)
             out_a = vs_a.copy()
             for i in range(len(vs_a)):
@@ -1758,36 +1825,61 @@ if E("REBUILD_BOCA", 1):
                 a = 2.0 * math.pi * (i % _seg) / _seg
                 ca, sa = math.cos(a), math.sin(a)
                 prof = 1.0 - E("MOUTH_OPEN_PROF", 0.18) * abs(ca) ** 2
-                _dn = E("MOUTH_UP_OPEN", 0.55) if sa > 0 else E("MOUTH_DN_OPEN", 0.70) # cena neutra 4: mandibula desce, labio sup. fica # 0.0.5ij rim abre no diametro haste
-                target_y = _open_ry[li] * E("MOUTH_OPEN_S", 0.82) * _dn # 0.0.5il fenda funda: +12,2% altura, rosto neutro intacto
-                _lf2 = E("LIP_FORM", 1.2)
-                _lff2 = 1.0
-                if _lf2 and li in (1, 2):
-                    _lff2 = (1.0 - 0.38 * _lf2 * abs(ca) ** 3) \
-                        * (1.0 - 0.15 * _lf2 if sa > 0 else 1.0 + 0.02 * _lf2)
-                rest_y = _rest_half(li, _loops[li][1]) * (1.10 if sa > 0 else 0.95) * _lff2
-                _lm2 = E("LIP_MASS", 1.0)
-                if _lm2 and li in (1, 2):
-                    rest_y += _lm2 * (0.0019 if li == 1 else 0.0010) \
-                        * (1.0 - abs(ca) ** 2) ** 0.7 * abs(sa)
-                out_a[i, 1] = vs_a[i, 1] + sa * max(target_y - rest_y, 0.0) * prof
-                out_a[i, 0] = vs_a[i, 0] * (1.0 + E("MOUTH_OPEN_SX", 0.5) * prof)
-                if li <= 3:
-                    # Canto da boca e lamina horizontal de 17,4mm em z
-                    # (sonda 2026-12-22): no aberto recua atras do selo
-                    # (HF_MOUTH_CORNER_RETREAT, 0 = default identico,
-                    # sugerido 0,006); repouso intacto.
-                    out_a[i, 2] -= E("MOUTH_CORNER_RETREAT", 0.006) * abs(ca) ** 8
-                if li <= 2:
-                    out_a[i, 2] = vs_a[i, 2] + E("MOUTH_RIM_FWD", -0.005) * prof # selo-coluna: fala nao projeta
+                if _seal_on:
+                    if loop0 > 0 and i == len(vs_a) - 1:
+                        out_a[i, 0] = 0.0
+                        out_a[i, 1] = _cy
+                        _zscale = 1.0 if which == "haste" else 0.25
+                        out_a[i, 2] = vs_a[i, 2] - (0.0035 + 0.006) * prof * _zscale
+                        continue
+                    _which = "haste" if which == "haste" else "talk"
+                    ox, oy = _seal_xy(li, ca, sa, True, _which)
+                    out_a[i, 0] = ox
+                    out_a[i, 1] = _cy + oy
+                    _zscale = 1.0 if which == "haste" else 0.25
+                    if which == "haste" and li <= 3:
+                        # Manga ao longo do eixo (~14 mm), nao anel de
+                        # 3 mm. Loop 0 fica a frente da pele pra ler;
+                        # o fundo escuro comeca no loop 3.
+                        sleeve = (0.0025, -0.004, -0.009, -0.014)[li]
+                        out_a[i, 2] = vs_a[i, 2] + sleeve * prof
+                    else:
+                        extra = (0.0035 + 0.006 * max(li - 3, 0) / 6.0) * _zscale
+                        out_a[i, 2] = vs_a[i, 2] - extra * prof
                 else:
-                    # 0.0.5ih bolsa recua atras do selo ao abrir (nao le solta no perfil)
-                    # compensa a contencao de repouso: aberto igual ao de antes
-                    out_a[i, 2] = vs_a[i, 2] - (_bag_rest_z + 0.0015 * _pq + 0.006 * _sc) * prof - E("MOUTH_BAG_RETREAT", 0.018) * prof * min((li - 2) / 3.0, 1.0)
+                    _dn = E("MOUTH_UP_OPEN", 0.55) if sa > 0 else E("MOUTH_DN_OPEN", 0.70) # cena neutra 4: mandibula desce, labio sup. fica # 0.0.5ij rim abre no diametro haste
+                    target_y = _open_ry[li] * E("MOUTH_OPEN_S", 0.82) * _dn # 0.0.5il fenda funda: +12,2% altura, rosto neutro intacto
+                    _lf2 = E("LIP_FORM", 1.2)
+                    _lff2 = 1.0
+                    if _lf2 and li in (1, 2):
+                        _lff2 = (1.0 - 0.38 * _lf2 * abs(ca) ** 3) \
+                            * (1.0 - 0.15 * _lf2 if sa > 0 else 1.0 + 0.02 * _lf2)
+                    rest_y = _rest_half(li, _loops[li][1]) * (1.10 if sa > 0 else 0.95) * _lff2
+                    _lm2 = E("LIP_MASS", 1.0)
+                    if _lm2 and li in (1, 2):
+                        rest_y += _lm2 * (0.0019 if li == 1 else 0.0010) \
+                            * (1.0 - abs(ca) ** 2) ** 0.7 * abs(sa)
+                    out_a[i, 1] = vs_a[i, 1] + sa * max(target_y - rest_y, 0.0) * prof
+                    out_a[i, 0] = vs_a[i, 0] * (1.0 + E("MOUTH_OPEN_SX", 0.5) * prof)
+                    if li <= 3:
+                        # Canto da boca e lamina horizontal de 17,4mm em z
+                        # (sonda 2026-12-22): no aberto recua atras do selo
+                        # (HF_MOUTH_CORNER_RETREAT, 0 = default identico,
+                        # sugerido 0,006); repouso intacto.
+                        out_a[i, 2] -= E("MOUTH_CORNER_RETREAT", 0.006) * abs(ca) ** 8
+                    if li <= 2:
+                        out_a[i, 2] = vs_a[i, 2] + E("MOUTH_RIM_FWD", -0.005) * prof # selo-coluna: fala nao projeta
+                    else:
+                        # 0.0.5ih bolsa recua atras do selo ao abrir (nao le solta no perfil)
+                        # compensa a contencao de repouso: aberto igual ao de antes
+                        out_a[i, 2] = vs_a[i, 2] - (_bag_rest_z + 0.0015 * _pq + 0.006 * _sc) * prof - E("MOUTH_BAG_RETREAT", 0.018) * prof * min((li - 2) / 3.0, 1.0)
             return (out_a - vs_a).astype("f4")
         def _b_targets(vs, ix, loop0):
-            d = _b_delta(vs, loop0)
-            t = dict(POSITION=add_acc(d, "VEC3", 5126))
+            deltas = [_b_delta(vs, loop0, "abre")]
+            if _seal_on:
+                deltas.append(_b_delta(vs, loop0, "haste"))
+            built = []
+            _n0 = None
             if E("MOUTH_MORPH_NORMAL", 1):
                 def _nrms(P):
                     P = np.asarray(P, dtype="f4"); tri = np.asarray(ix).reshape(-1, 3)
@@ -1796,10 +1888,15 @@ if E("REBUILD_BOCA", 1):
                     for k in range(3): np.add.at(n, tri[:, k], fn)
                     ln = np.linalg.norm(n, axis=1, keepdims=True)
                     return np.where(ln > 1e-9, n / np.maximum(ln, 1e-9), np.array([0, 0, 1.0], "f4"))
-                dn = (_nrms(np.asarray(vs, dtype=float) + d) - _nrms(vs)).astype("f4")
-                t["NORMAL"] = add_acc(dn, "VEC3", 5126)
+                _n0 = _nrms(vs)
+            for d in deltas:
+                t = dict(POSITION=add_acc(d, "VEC3", 5126))
+                if _n0 is not None:
+                    dn = (_nrms(np.asarray(vs, dtype=float) + d) - _n0).astype("f4")
+                    t["NORMAL"] = add_acc(dn, "VEC3", 5126)
+                built.append(t)
             if not E("SMILE_MORPH", 1):
-                return [t]
+                return built
             vs_a = np.asarray(vs, dtype=np.float64)
             sd = np.zeros_like(vs_a)
             for i in range(len(vs_a)):
@@ -1820,11 +1917,17 @@ if E("REBUILD_BOCA", 1):
             if _sbc:
                 for i in range(len(vs_a)):
                     li = min(loop0 + i // _seg, len(_loops) - 1)
-                    if li >= 1:
+                    if _seal_on:
+                        if loop0 > 0 and i == len(vs_a) - 1:
+                            continue
+                        if li >= 2:
+                            sd[i, 1] -= (vs_a[i, 1] - _cy) * 0.45 * _sbc
+                        sd[i, 2] -= 0.002 * _sbc
+                    elif li >= 1:
                         sd[i, 1] -= (vs_a[i, 1] - _cy) * 0.85 * _sbc
                         sd[i, 2] -= 0.010 * _sbc
             ts = dict(POSITION=add_acc(sd.astype("f4"), "VEC3", 5126))
-            return [t, ts]
+            return built + [ts]
         def _b_band(specs, mat_i, loop0):
             vs, cs, ix = [], [], []
             for li_o, spec in enumerate(specs):
@@ -1855,7 +1958,11 @@ if E("REBUILD_BOCA", 1):
                 _bi += ([a, b, a + _seg, b, b + _seg, a + _seg] if _bag_flip
                         else [a, a + _seg, b, b, a + _seg, b + _seg])
         _cap = len(_bv)
-        _bv.append([0.0, _cy, 0.056])
+        if _seal_on:
+            _lz = float(np.mean([p[2] for p in _bv[-_seg:]]))
+            _bv.append([0.0, _cy, _lz - 0.010])
+        else:
+            _bv.append([0.0, _cy, 0.056])
         _bc.append([0.09, 0.025, 0.03, 1.0])
         _last = (_nl - 1) * _seg
         for k in range(_seg):
@@ -1865,7 +1972,33 @@ if E("REBUILD_BOCA", 1):
         _bag_p = make_prim(np.array(_bv), np.array(_bi), _bag_mat_i, colors=np.array(_bc), flat_normal=False, jnt_arr=_bj, wgt_arr=_bw)
         _bag_p["targets"] = _b_targets(_bv, _bi, 3)
         g["meshes"][_boca_mesh_i]["primitives"] = [_rim_p, _bag_p]
-        g["meshes"][_boca_mesh_i]["extras"] = dict(targetNames=["boca_abre", "sorriso"] if E("SMILE_MORPH", 1) else ["boca_abre"])
+        if _seal_on and E("SMILE_MORPH", 1):
+            _tnames = ["boca_abre", "boca_haste", "sorriso"]
+        elif _seal_on:
+            _tnames = ["boca_abre", "boca_haste"]
+        elif E("SMILE_MORPH", 1):
+            _tnames = ["boca_abre", "sorriso"]
+        else:
+            _tnames = ["boca_abre"]
+        g["meshes"][_boca_mesh_i]["extras"] = dict(targetNames=_tnames)
+        if _seal_on:
+            _gaps = []
+            for _which in ("talk", "haste"):
+                for _w in (0.0, 0.30, 0.42, 0.85, 1.0):
+                    for _k in range(_seg):
+                        _a = 2.0 * math.pi * _k / _seg
+                        _ca, _sa = math.cos(_a), math.sin(_a)
+                        _pts = []
+                        for _li in range(10):
+                            _xr, _yr = _seal_xy(_li, _ca, _sa, False)
+                            _xo, _yo = _seal_xy(_li, _ca, _sa, True, _which)
+                            _pts.append(((1 - _w) * _xr + _w * _xo, (1 - _w) * _yr + _w * _yo))
+                        for _li in range(9):
+                            _r0 = math.hypot(*_pts[_li])
+                            _r1 = math.hypot(*_pts[_li + 1])
+                            _gaps.append((_r0 - _r1, _which, _w, _li))
+            _gaps.sort()
+            print("SEAL radial gap min mm", round(_gaps[0][0] * 1000, 2), "which", _gaps[0][1], "w", _gaps[0][2], "loop", _gaps[0][3])
         print("Rebuilt boca.fonte cleanly: neutral slit + open shaft bag")
 
     # Retract legacy head.002 mouth/tongue/teeth/skin.lips deep behind boca.fonte so nothing pokes at rest.
