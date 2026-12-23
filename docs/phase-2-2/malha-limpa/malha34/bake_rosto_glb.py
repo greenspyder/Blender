@@ -2448,7 +2448,10 @@ if E('TORSO_SHELL', 1.0):
         return best
     _moved6 = 0
     for _i, _q in enumerate(_pos16):
-        _w = 1.0 - _smooth6(1.14, 1.36, _q[1])
+        # SHELL_RW_Y0/Y1: banda de reweight (default historico
+        # 1,14/1,36; coroas-lat testa pleno ate 1,30).
+        _w = 1.0 - _smooth6(E('SHELL_RW_Y0', 1.14),
+                            E('SHELL_RW_Y1', 1.36), _q[1])
         if _w > 0.01:
             _j = _nearest6(_q)
             if _j is not None:
@@ -2466,8 +2469,30 @@ if E('TORSO_SHELL', 1.0):
                 _W16[_i] = [v / _s for _, v in _top] \
                     + [0.0] * (4 - len(_top))
                 _moved6 += 1
-        _tw = (1.0 - _smooth6(1.08, 1.24, _q[1])) \
-            * (1.0 - _smooth6(-0.01, 0.05, _q[2]))
+        # SHELL_TUCK_LAT (2026-12-23, coroas-lat): a estrela
+        # serrilhada residual opening/amazon/ride e a borda
+        # LATERAL da prim1 (|x|>0,05, z~0) fora da mascara de
+        # costas (z<-0,01): no repouso so 4,7 mm dentro da
+        # prim0 (costas 11,5) e fura na flexao (sonda surf1off
+        # apaga a estrela, coroa prim0 lisa). Tuck estende p/
+        # lateral sem frente (z>0,03 fora); =0 reproduz o
+        # tuck so-costas byte-identico (gate dois sentidos).
+        _lat6 = _smooth6(0.05, 0.09, abs(_q[0])) \
+            * (1.0 - _smooth6(E('SHELL_TUCK_LAT_Z0', 0.03),
+                              E('SHELL_TUCK_LAT_Z1', 0.07), _q[2])) \
+            * E('SHELL_TUCK_LAT', 0)
+        # Folha lat1: tuck lateral so estreitou a silhueta
+        # (diff na borda), estrela intacta = verts da estrela
+        # acima do fade y1,24 na banda costas-lateral. Extensao:
+        # mascara de costas com fade y1,20-1,38 (cintura
+        # lateral z~0 fora, so costas recolhe alto).
+        _back6 = (1.0 - _smooth6(-0.01, 0.05, _q[2])) * (
+            1.0 - _smooth6(E('SHELL_TUCK_Y0', 1.20),
+                           E('SHELL_TUCK_Y1', 1.38), _q[1])) \
+            * min(1.0, E('SHELL_TUCK_LAT', 0))
+        _tw = max((1.0 - _smooth6(1.08, 1.24, _q[1])) * max(
+            1.0 - _smooth6(-0.01, 0.05, _q[2]), min(1.0, _lat6)),
+            _back6)
         if _tw > 0.01:
             for _k in range(3):
                 _pos16[_i][_k] -= _nor16[_i][_k] \
@@ -2684,3 +2709,210 @@ if E('SHELL_SUBDIV', 1.0):
         _f.write(bytes(_bin7))
     print('SHELL_SUBDIV etapa final aplicada tris', _sub7,
           'verts', len(_P7), OUT)
+
+# Estrela coroas (2026-12-23, coroas-lat): sonda surf1red mostra
+# a prim1 como patch lateral grande de borda serrilhada sobre o
+# topo das coroas (opening/amazon/ride); tuck lateral/costas-alto
+# e reweight estendido nao movem a estrela (banda da cintura
+# girando sobre a coroa na flexao, prim0 lisa por baixo na sonda
+# surf1off). Corte na fonte: apaga tris da prim1 com centro
+# y<SHELL_CUT_Y e z<0,10 (frente/barriga ficam); a borda do corte
+# fica na cintura onde a prim0 cobre costas/lateral. Default
+# 1,16; SHELL_CUT_Y=0 pula e reproduz o gate anterior.
+if E('SHELL_CUT_Y', 0):
+    _cuty8 = E('SHELL_CUT_Y', 0)
+    _d8 = open(OUT, 'rb').read()
+    _ln8 = struct.unpack('<I', _d8[12:16])[0]
+    _g8 = json.loads(_d8[20:20 + _ln8])
+    _off8 = 20 + _ln8
+    _bln8 = struct.unpack('<I', _d8[_off8:_off8 + 4])[0]
+    _bin8 = bytearray(_d8[_off8 + 8:_off8 + 8 + _bln8])
+    def _acc8(i):
+        a = _g8['accessors'][i]
+        bv = _g8['bufferViews'][a['bufferView']]
+        comp = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3,
+                'VEC4': 4}[a['type']]
+        dt = {5126: 'f4', 5123: 'u2', 5125: 'u4',
+              5121: 'u1'}[a['componentType']]
+        stride = bv.get('byteStride',
+                        comp * np.dtype(dt).itemsize)
+        base = bv.get('byteOffset', 0) + a.get('byteOffset', 0)
+        return np.lib.stride_tricks.as_strided(
+            np.frombuffer(bytes(_bin8), dtype=dt, count=1,
+                          offset=base),
+            shape=(a['count'], comp),
+            strides=(stride, np.dtype(dt).itemsize)).copy()
+    _node8 = [n for n in _g8['nodes']
+              if n.get('name') == 'body.011'][0]
+    _pr8 = _g8['meshes'][_node8['mesh']]['primitives'][1]
+    _pos8 = _acc8(_pr8['attributes']['POSITION']).astype(float)
+    _idx8 = _acc8(_pr8['indices']).ravel().reshape(-1, 3)
+    _cen8 = _pos8[_idx8].mean(axis=1)
+    _keep8 = ~((_cen8[:, 1] < _cuty8)
+               & (_cen8[:, 2] < E('SHELL_CUT_Z', 0.02)))
+    _tris8 = _idx8[_keep8]
+    while len(_bin8) % 4:
+        _bin8.append(0)
+    _raw8 = _tris8.astype('u4').tobytes()
+    _bo8 = len(_bin8)
+    _bin8.extend(_raw8)
+    _g8['bufferViews'].append(
+        {'buffer': 0, 'byteOffset': _bo8,
+         'byteLength': len(_raw8)})
+    _g8['accessors'].append(
+        {'bufferView': len(_g8['bufferViews']) - 1,
+         'componentType': 5125, 'count': int(_tris8.size),
+         'type': 'SCALAR'})
+    _pr8['indices'] = len(_g8['accessors']) - 1
+    _g8['buffers'][0]['byteLength'] = len(_bin8)
+    _js8 = json.dumps(_g8, separators=(',', ':')).encode()
+    _js8 += b' ' * ((-len(_js8)) % 4)
+    with open(OUT, 'wb') as _f:
+        _f.write(b'glTF' + struct.pack(
+            '<II', 2, 12 + 8 + len(_js8) + 8 + len(_bin8)))
+        _f.write(struct.pack('<I', len(_js8)) + b'JSON' + _js8)
+        _f.write(struct.pack('<I', len(_bin8)) + b'BIN\x00')
+        _f.write(bytes(_bin8))
+    print('SHELL_CUT etapa final aplicada y', _cuty8,
+          'tris', len(_idx8), '->', len(_tris8), OUT)
+
+# Conformar banda prim1 (2026-12-23, coroas-lat): corte abre
+# buraco preto no perfil (prim0 nao cobre o quadril lateral) --
+# rejeitado. Rota: verts prim1 da banda (y<1,22 fade 1,34,
+# z<0,08, |x|>0,03) projetam no vertice prim0 mais proximo
+# +1,5 mm na normal prim0, herdando normal e pesos dele: o
+# patch vira forma da prim0 (coroa lisa) sem buraco, borda de
+# intersecao some. SHELL_CONFORM=0 pula (gate anterior com
+# SHELL_TUCK_LAT=0).
+if E('SHELL_CONFORM', 1.0):
+    _dose9 = E('SHELL_CONFORM', 1.0)
+    _d9 = open(OUT, 'rb').read()
+    _ln9 = struct.unpack('<I', _d9[12:16])[0]
+    _g9 = json.loads(_d9[20:20 + _ln9])
+    _off9 = 20 + _ln9
+    _bln9 = struct.unpack('<I', _d9[_off9:_off9 + 4])[0]
+    _bin9 = bytearray(_d9[_off9 + 8:_off9 + 8 + _bln9])
+    def _acc9(i):
+        a = _g9['accessors'][i]
+        bv = _g9['bufferViews'][a['bufferView']]
+        comp = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3,
+                'VEC4': 4}[a['type']]
+        dt = {5126: 'f4', 5123: 'u2', 5125: 'u4',
+              5121: 'u1'}[a['componentType']]
+        stride = bv.get('byteStride',
+                        comp * np.dtype(dt).itemsize)
+        base = bv.get('byteOffset', 0) + a.get('byteOffset', 0)
+        return np.lib.stride_tricks.as_strided(
+            np.frombuffer(bytes(_bin9), dtype=dt, count=1,
+                          offset=base),
+            shape=(a['count'], comp),
+            strides=(stride, np.dtype(dt).itemsize)).copy(), \
+            base, stride, dt
+    def _ss9(a, b, x):
+        t = min(1.0, max(0.0, (x - a) / (b - a)))
+        return t * t * (3 - 2 * t)
+    _node9 = [n for n in _g9['nodes']
+              if n.get('name') == 'body.011'][0]
+    _pr09, _pr19 = _g9['meshes'][_node9['mesh']]['primitives'][:2]
+    _pos09 = _acc9(_pr09['attributes']['POSITION'])[0].astype(float)
+    _nor09 = _acc9(_pr09['attributes']['NORMAL'])[0].astype(float)
+    _J09 = _acc9(_pr09['attributes']['JOINTS_0'])[0]
+    _W09 = _acc9(_pr09['attributes']['WEIGHTS_0'])[0].astype(float)
+    _grid9 = {}
+    for _i, _q in enumerate(_pos09):
+        if np.linalg.norm(_nor09[_i]) > 0.5:
+            _grid9.setdefault(tuple(( _q / 0.03).astype(int)),
+                              []).append(_i)
+    def _nearest9(q):
+        best = None; bd = 9e9
+        c = (q / 0.03).astype(int)
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                for dz in (-1, 0, 1):
+                    for i in _grid9.get((c[0] + dx, c[1] + dy,
+                                         c[2] + dz), ()):
+                        dd = np.linalg.norm(q - _pos09[i])
+                        if dd < bd:
+                            bd = dd; best = i
+        return best, bd
+    _moved9 = 0
+    for _attr9 in ('POSITION', 'NORMAL', 'JOINTS_0', 'WEIGHTS_0'):
+        pass
+    _P9, _pb9, _ps9, _ = _acc9(_pr19['attributes']['POSITION'])
+    _P9 = _P9.astype(float)
+    _N9, _nb9, _ns9, _ = _acc9(_pr19['attributes']['NORMAL'])
+    _N9 = _N9.astype(float)
+    _J9, _jb9, _js9, _jdt9 = _acc9(_pr19['attributes']['JOINTS_0'])
+    _W9, _wb9, _ws9, _ = _acc9(_pr19['attributes']['WEIGHTS_0'])
+    _W9 = _W9.astype(float)
+    for _i, _q in enumerate(_P9):
+        _m9 = (1 - _ss9(E('SHELL_CONFORM_Y0', 1.22),
+                        E('SHELL_CONFORM_Y1', 1.34), _q[1])) \
+            * (1 - _ss9(0.04, 0.08, _q[2])) \
+            * _ss9(0.03, 0.06, abs(_q[0])) * min(1.0, _dose9)
+        if _m9 < 0.01:
+            continue
+        _j, _bd = _nearest9(_q)
+        if _j is None or _bd > 0.06:
+            continue
+        _tgt9 = _pos09[_j] + _nor09[_j] * E('SHELL_CONFORM_OFF', 0.0015)
+        _P9[_i] = _q * (1 - _m9) + _tgt9 * _m9
+        _nv9 = _N9[_i] * (1 - _m9) + _nor09[_j] * _m9
+        _N9[_i] = _nv9 / (np.linalg.norm(_nv9) + 1e-9)
+        if _m9 > 0.5:
+            _J9[_i] = _J09[_j]
+            _W9[_i] = _W09[_j]
+        _moved9 += 1
+    # Suaviza a banda conformada (ruido do vizinho mais proximo
+    # amassa a coroa amazon): laplaciano soldado por posicao,
+    # peso = mascara do conform.
+    _idx9 = _acc9(_pr19['indices'])[0].ravel().reshape(-1, 3)
+    _keys9 = {}
+    _wid9 = np.zeros(len(_P9), dtype=int)
+    for _i, _q in enumerate(_P9):
+        _wid9[_i] = _keys9.setdefault(
+            tuple(np.round(_q, 4)), len(_keys9))
+    _adj9 = [set() for _ in range(len(_keys9))]
+    for _a, _b, _c in _idx9:
+        for _x, _y in ((_a, _b), (_b, _c), (_c, _a)):
+            _adj9[_wid9[_x]].add(_wid9[_y])
+            _adj9[_wid9[_y]].add(_wid9[_x])
+    _wm9 = np.zeros(len(_keys9))
+    for _i, _q in enumerate(_P9):
+        _mm9 = (1 - _ss9(E('SHELL_CONFORM_Y0', 1.22),
+                         E('SHELL_CONFORM_Y1', 1.34), _q[1])) \
+            * (1 - _ss9(0.04, 0.08, _q[2])) \
+            * _ss9(0.03, 0.06, abs(_q[0]))
+        _wm9[_wid9[_i]] = max(_wm9[_wid9[_i]], _mm9)
+    _wp9 = np.zeros((len(_keys9), 3))
+    _wn9 = np.zeros((len(_keys9), 3))
+    for _i in range(len(_P9)):
+        _wp9[_wid9[_i]] = _P9[_i]
+        _wn9[_wid9[_i]] += _N9[_i]
+    for _ in range(int(E('SHELL_CONFORM_SMOOTH', 16))):
+        _np9 = _wp9.copy(); _nn9 = _wn9.copy()
+        for _i in range(len(_keys9)):
+            if _wm9[_i] > 0.01 and _adj9[_i]:
+                _lst9 = list(_adj9[_i])
+                _np9[_i] = _wp9[_i] * (1 - 0.5 * _wm9[_i]) \
+                    + _wp9[_lst9].mean(axis=0) * (0.5 * _wm9[_i])
+                _nn9[_i] = _wn9[_i] * (1 - 0.5 * _wm9[_i]) \
+                    + _wn9[_lst9].mean(axis=0) * (0.5 * _wm9[_i])
+        _wp9, _wn9 = _np9, _nn9
+    for _i in range(len(_P9)):
+        if _wm9[_wid9[_i]] > 0.01:
+            _P9[_i] = _wp9[_wid9[_i]]
+            _nv9 = _wn9[_wid9[_i]]
+            _N9[_i] = _nv9 / (np.linalg.norm(_nv9) + 1e-9)
+    for _arr9, _base9, _stride9, _dt9 in (
+            (_P9, _pb9, _ps9, 'f4'), (_N9, _nb9, _ns9, 'f4'),
+            (_J9, _jb9, _js9, _jdt9), (_W9, _wb9, _ws9, 'f4')):
+        for _k, _row9 in enumerate(_arr9):
+            _raw9 = np.array(_row9, dtype=_dt9).tobytes()
+            _bin9[_base9 + _k * _stride9:
+                  _base9 + _k * _stride9 + len(_raw9)] = _raw9
+    with open(OUT, 'wb') as _f:
+        _f.write(_d9[:_off9 + 8])
+        _f.write(bytes(_bin9))
+        _f.write(_d9[_off9 + 8 + _bln9:])
+    print('SHELL_CONFORM etapa final aplicada verts', _moved9, OUT)

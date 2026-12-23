@@ -208,6 +208,25 @@ reproduz `9b381fa5...` byte-identico (gate dois sentidos).
 Residual: peca rosa furando flanco direito do ride
 (clipping, outro dono), estrela serrilhada opening/amazon,
 sulco acima da fenda crista palida, anus ponto.
+**Estrela coroas `SHELL_CONFORM=1` default (2026-12-23,
+coroas-lat):** sonda pintando a prim1 de vermelho mostra patch
+lateral grande de borda serrilhada sobre o topo das coroas
+(opening/amazon/ride; persiste flexoff/sulcooff/morphoff, some
+sem prim1 com coroa prim0 lisa). Tuck lateral/costas-alto e
+reweight estendido nao movem a estrela (so estreitam silhueta);
+corte da banda (`SHELL_CUT_Y`, default 0) apaga a estrela mas
+abre buraco preto no perfil/frente -- rejeitado. Etapa final:
+verts prim1 da banda (y<1,22 fade 1,34, z<0,08, |x|>0,03;
+3593 verts) projetam no vertice prim0 mais proximo +1,5 mm na
+normal prim0 herdando normal/pesos + laplaciano soldado 16
+iteracoes (sem suavizar amassa a coroa amazon). Folha: estrela
+opening some, amazon/ride topo liso, frente/perfil sem buraco,
+blow ruido <=95, medidas canal intactas. GLB da arvore
+`04e01c375e9a91111edeb47c487dd7ca`; `SHELL_CONFORM=0` reproduz
+`a74d843a...` byte-identico (gate dois sentidos). Armadilha:
+quota cheia faz o `--import` falhar silencioso e o render julga
+cache velho (diff repetido exato) -- conferir mtime do `.scn`
+e apagar temporarios `hibana.glb-*.scn-*` do imported.
 **Teto do relevo do sulco (2026-12-23, sulco-relief):**
 `SULCO_RELIEF` 1,6/2,2 e largura do assento `SULCO_HW`
 1,4/1,7 (novo env, default 1 = gate `ba4cfdda...`
