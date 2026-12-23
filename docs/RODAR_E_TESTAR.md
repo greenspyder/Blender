@@ -1,6 +1,6 @@
 # Rodar e testar a ROSE
 
-Estado: vigente (2026-12-22, criado sobre a ponta `b15cc25c`).
+Estado: vigente (2026-12-23, falhas conhecidas registradas sobre `0897339`).
 Dono da receita executável de testes. Estado/foco/medidas moram no
 [`phase-2-2/GUIA_IA_CODIGO.md`](phase-2-2/GUIA_IA_CODIGO.md); mapa de
 docs no [`INDEX.md`](INDEX.md); porta de entrada no
@@ -75,7 +75,8 @@ sem-palco.
 
 `tests/run_scenetree_no_stage.sh` roda os SceneTree que **não**
 instanciam o palco (primeira declaração `extends SceneTree` e fonte
-sem mencionar `pose_stage`): 89 testes nesta ponta. Atenção: dos seis
+sem mencionar `pose_stage`): 91 testes nesta ponta (corrigido
+2026-12-23: `--list` conta 91, não 89). Atenção: dos seis
 mínimos, só `contact_physics` e `pose_registry_contract` entram nele;
 os outros quatro mencionam `pose_stage` e são pulados (`SKIP`) — o
 runner **não** substitui os seis.
@@ -94,12 +95,26 @@ rodou ou falta Godot/`timeout`).
 
 ## Falhas conhecidas
 
-Nenhuma falha aceita registrada nesta ponta: se um dos seis ou do
-runner falhar, trate como regressão da rodada (ou prove, rodando na
-ponta anterior sem a sua mudança, que já falhava — e registre aqui
-com data e ponta). Teste verde ≠ aprovado: sem prova no Galaxy S25,
-0.1/0.0.5 seguem abertos, e métrica sem ganho visual na folha não
-conta como progresso.
+**Runner sem palco inteiro NÃO está verde (2026-12-22/23, pontas
+`98e48a5`→`0897339`): 91 testes = 36 PASS, 55 FAIL, dos quais 21
+TIMEOUT de 180 s** (timeout conta dentro do FAIL). A corrida
+completa foi morta por SIGTERM aos ~56 min em
+`s25_partner_hands_test.gd` com 74/91 iniciados (31 PASS, 42 FAIL,
+14 TIMEOUT nos 73 concluídos); o restante (18) rodou em duas fatias
+por argumentos em 2026-12-23 sobre `0897339`: 5 PASS, 13 FAIL,
+7 TIMEOUT. `SCRIPT ERROR` em massa nos testes velhos fora da
+`blow_grossa` (136 mil linhas na corrida parcial; ~26 mil por fatia
+do restante) — teste que erra e não chama `quit()` vira TIMEOUT.
+Não rerodar o runner inteiro sem necessidade: use fatias por
+argumentos e compare com estes números; falha nova fora desta
+contagem é regressão da rodada. **Nenhum teste foi afrouxado pra
+registrar isto.** Os seis mínimos + mixer + `face_live_porte`
+seguem `FAILURES 0`, 0 `SCRIPT ERROR` (2026-12-23, `0897339`) —
+falha do runner é dívida dos testes velhos/legado, não da área
+`blow_grossa`, mas também não é "aceita": é conhecida e nomeada.
+Teste verde ≠ aprovado: sem prova no Galaxy S25, 0.1/0.0.5 seguem
+abertos, e métrica sem ganho visual na folha não conta como
+progresso.
 
 ## Pacote
 

@@ -1,6 +1,6 @@
 # Estado vigente ROSE
 
-Estado: vigente (2026-12-22 noite, atualizado sobre a ponta `53b4845`).
+Estado: vigente (2026-12-23 madrugada, atualizado sobre a ponta `0897339`).
 Este documento é o dono único de: ponta/foco, medidas que não
 regridem, decisões pendentes e residuais nomeados. Um fato, um dono —
 receita de teste mora em `RODAR_E_TESTAR.md`, folha em `FOLHA.md`,
@@ -12,7 +12,7 @@ no mesmo tipo de commit ou declare a divergência.
 
 - Repo `greenspyder/Blender`, branch `rose/menu-v2`. A ponta muda a
   cada rodada: confira `ls-remote` antes de agir; worktree velha
-  não é a ponta. (Ponta ao escrever: `53b4845`.)
+  não é a ponta. (Ponta ao escrever: `0897339`.)
 - Hibana, Menu V2 (`DynamicInteraction/game/`, Godot 4.7.2).
   V1/BUBUROSTO/Burnice: legado preservado, não é o foco.
 - Foco vigente (Lucas, 2026-12-21): terminar só a `blow_grossa`,
@@ -75,6 +75,24 @@ mede e relatório que provou o valor.
 - Selo em anel rejeitado na folha: disco radial com perfil de anel
   lê bolha sobre a haste em duas doses; selo vigente segue o disco
   suave combo1. Próxima rota do selo não é dose de disco.
+- Noite 2026-12-23 (cadeia local, rosto forma/GLB/bake intocados,
+  folha base/atual mesma câmera funda+retirada, medidas canônicas
+  intactas 150,9/45,9/0,0/90,0°/2,48°): pad superior ganha massa e
+  desce pra haste na retirada (`c890d78`, cobertura radial superior;
+  disco de selo maior só manchava a peça e dose nos dois pads lia
+  disco rosa — rejeitados); mãos do parceiro assentadas na coxa
+  miram pra baixo ao longo da coxa, não pra cabeça dela (`ae54229`,
+  garra flutuando na funda amansa); cabelo frontal baixo encurta em
+  runtime só na `blow_grossa` (`0897339`, y<1,60 ×0,4 — espeto preto
+  no peito some, bob até o pescoço; franja/mecha alta intactas).
+  Pads inferiores/língua: doses testadas (língua menor/maior/câmera,
+  pad inferior câmera/altura) sem ganho claro ou com oval rosa na
+  peça — rejeitadas, valores vigentes ficam. Residual: boca ainda
+  estreita na funda frontal, massa marrom cobre a boca, mão ainda
+  flutua sem corpo dele (OFF = só mãos+peça), fio fino residual do
+  cabelo junto ao pescoço no perfil.
+- Runner sem palco: 91 = 36 PASS / 55 FAIL / 21 TIMEOUT
+  (2026-12-22/23) — detalhe e fatias em `RODAR_E_TESTAR.md`.
 - Massa labial ancorada no plano de contato (`53b4845`, folha
   base/atual mesma câmera, funda+retirada+perfil): pads viram fita
   fina sem deslocamento pra câmera e o rim encolhe/recua pro plano
