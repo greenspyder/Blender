@@ -119,7 +119,10 @@ const PIECE_RIGID_BEND_DEG := 4.0
 # 25,0->5,1), ride 0,20->0,10 (16,2/9,3 -> 8,6/7,0), cum
 # 0,30->0,05 (11,5->1,8); amazon 0,10 ja era o otimo (0,05/0
 # piores). Folha sem regressao de leitura nem ponte diagonal.
-const AIM_AXIS_U_MIX := {"ride": 0.10, "amazon": 0.10, "ass": 0.05,
+# residuais2026-12-23: ride 0,10->0 lateral media 22,8->14,8 mm
+# (max 23,1->15,8), profundidade intacta, selo frontal central na
+# folha, sem furo tras/perfil. Amazon variantes piores na media.
+const AIM_AXIS_U_MIX := {"ride": 0.0, "amazon": 0.10, "ass": 0.05,
 	"boner": 0.80, "cum": 0.05}
 ## Fracao da rotacao de alinhamento aplicada (1 = eixo da haste no eixo
 ## do canal). Menor so onde alinhar tudo quebra a leitura do par.
@@ -3823,12 +3826,16 @@ func _update_patch_lineart() -> void:
 		contact_open = clampf((dep - 0.015) / 0.045, 0.0, 1.0) \
 			* clampf((0.050 - lat) / 0.030, 0.0, 1.0)
 	var amt := maxf(_opening_amt, contact_open * 0.9)
+	# residuais2026-12-23: 21 mm soltava os labios em marcas triplas
+	# (opening t2 sumiam atras da banda, ride/amazon crescentes soltos);
+	# 6 mm emoldura o interior preso ao sulco. Meta sobrescreve.
+	var lip_sep := float(get_meta("patch_lip_sep")) if has_meta("patch_lip_sep") else 0.0060
 	for entry in _patch_lips:
 		var node := entry[0] as Node3D
-		node.position.x = float(entry[1]) + float(entry[2]) * 0.0210 * amt # assimetrica2026-12-23 labios partem com as bandas # labios separam lateralmente, nunca cratera
+		node.position.x = float(entry[1]) + float(entry[2]) * lip_sep * amt # assimetrica2026-12-23 labios partem com as bandas # labios separam lateralmente, nunca cratera
 		node.scale.x = 1.0 + 0.22 * amt
 	if _patch_interior != null:
-		_patch_interior.scale.x = 1.0 + 1.35 * amt # assimetrica2026-12-23 profundidade legivel no meio # canal abre pelo meio
+		_patch_interior.scale.x = 1.0 + (float(get_meta("patch_int_w")) if has_meta("patch_int_w") else 0.50) # residuais2026-12-23: 1,35 lia lingua roxa pendurada; 0,50 fenda com profundidade * amt # assimetrica2026-12-23 profundidade legivel no meio # canal abre pelo meio
 		_patch_interior.scale.y = 1.0 + 0.04 * amt
 	if _patch_slit != null:
 		_patch_slit.scale.x = 1.0 + 1.60 * amt # fenda acompanha o canal
