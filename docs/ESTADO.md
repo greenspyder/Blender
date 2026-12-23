@@ -1,6 +1,6 @@
 # Estado vigente ROSE
 
-Estado: vigente (2026-12-22 noite, atualizado sobre a ponta `b6e7a50`).
+Estado: vigente (2026-12-22 noite, atualizado sobre a ponta `53b4845`).
 Este documento é o dono único de: ponta/foco, medidas que não
 regridem, decisões pendentes e residuais nomeados. Um fato, um dono —
 receita de teste mora em `RODAR_E_TESTAR.md`, folha em `FOLHA.md`,
@@ -12,7 +12,7 @@ no mesmo tipo de commit ou declare a divergência.
 
 - Repo `greenspyder/Blender`, branch `rose/menu-v2`. A ponta muda a
   cada rodada: confira `ls-remote` antes de agir; worktree velha
-  não é a ponta. (Ponta ao escrever: `b6e7a50`.)
+  não é a ponta. (Ponta ao escrever: `53b4845`.)
 - Hibana, Menu V2 (`DynamicInteraction/game/`, Godot 4.7.2).
   V1/BUBUROSTO/Burnice: legado preservado, não é o foco.
 - Foco vigente (Lucas, 2026-12-21): terminar só a `blow_grossa`,
@@ -75,6 +75,14 @@ mede e relatório que provou o valor.
 - Selo em anel rejeitado na folha: disco radial com perfil de anel
   lê bolha sobre a haste em duas doses; selo vigente segue o disco
   suave combo1. Próxima rota do selo não é dose de disco.
+- Massa labial ancorada no plano de contato (`53b4845`, folha
+  base/atual mesma câmera, funda+retirada+perfil): pads viram fita
+  fina sem deslocamento pra câmera e o rim encolhe/recua pro plano
+  labial — discos rosa sobre a haste na retirada e arco rosa solto
+  acima da peça no perfil somem; rosto/GLB intocados, medidas
+  canônicas intactas (150,9/45,9/0,0/90,0°/2,48°). Residual do
+  selo: cobertura radial superior ainda fraca na retirada e massa
+  marrom da peça cobre a boca na funda frontal.
 
 ## Residuais nomeados (não redescobrir, não generalizar entre poses)
 
