@@ -1579,9 +1579,52 @@ if E("SKIN_MOUTH_MORPH", 1):
             delta[:, 2] -= E("SKIN_MOUTH_BACK", 0.008) * _w
         p.setdefault("targets", []).append(
             dict(POSITION=add_acc(delta.astype("f4"), "VEC3", 5126)))
+        # MOUTH_ANAT (2026-12-23, boca refeita na fonte): morph
+        # boca_haste na pele -- a borda do buraco da fenda
+        # (40x10 mm) abre radialmente ate a elipse do selo e a
+        # bochecha avanca ao redor da haste (contato runtime
+        # dirige o peso; forma de repouso intacta). Sem isto a
+        # haste corta a parede da bochecha e o anel labial flutua
+        # na frente dela (teto provado das mangas/aneis runtime).
+        # Lingua desce/recua sob a haste, dentes sobem/recuam.
+        # HF_MOUTH_ANAT=0 reproduz o GLB anterior byte-identico.
+        if E("MOUTH_ANAT", 1):
+            dh = np.zeros_like(vp)
+            if nm == "skin.face.003":
+                _ax = vp[:, 0]
+                _ay = vp[:, 1] - _sm_cy
+                _zf = ss(0.055, 0.105, vp[:, 2])
+                # Push radial LIMITADO (varA proporcional ay*2,6
+                # inflou o rosto inteiro na folha): borda do buraco
+                # sobe/desce ~20 mm ate a elipse do selo, canto sai
+                # ~10 mm, falloff gaussiano -- nariz/queixo quase
+                # parados, queixo nunca avanca (so desce/abre).
+                dh[:, 1] += np.sign(_ay) * E("MOUTH_ANAT_DY", 0.016) \
+                    * np.exp(-((np.abs(_ay) - 0.006) / 0.030) ** 2) \
+                    * np.exp(-(_ax / 0.045) ** 2) * _zf
+                dh[:, 0] += np.sign(_ax) * E("MOUTH_ANAT_DX", 0.010) \
+                    * np.exp(-((np.abs(_ax) - 0.018) / 0.035) ** 2) \
+                    * np.exp(-(_ay / 0.040) ** 2) * _zf
+                # bochecha acompanha: bojo p/ frente ao redor do selo.
+                _q = np.sqrt((_ax / 0.034) ** 2 + (_ay / 0.031) ** 2)
+                _ring = np.exp(-((_q - 1.25) ** 2) / (2 * 0.55 ** 2))
+                dh[:, 2] += E("MOUTH_ANAT_CHEEK_Z", 0.004) * _ring * _zf
+            elif nm == "tongue":
+                dh[:, 1] -= 0.008
+                dh[:, 2] -= 0.010
+            elif nm == "teeth.002":
+                dh[:, 1] += 0.006
+                dh[:, 2] -= 0.008
+            elif nm == "mouth":
+                dh[:, 2] -= 0.012
+            p["targets"].append(
+                dict(POSITION=add_acc(dh.astype("f4"), "VEC3", 5126)))
     _extras = g["meshes"][HEAD].setdefault("extras", {})
     _extras.setdefault("targetNames", []).append("boca_abre")
     g["meshes"][HEAD].setdefault("weights", []).append(0.0)
+    if E("MOUTH_ANAT", 1):
+        _extras["targetNames"].append("boca_haste")
+        g["meshes"][HEAD]["weights"].append(0.0)
     print("Morph boca_abre na pele: up", _sm_up, "dn", _sm_dn)
 
 # Rebuild boca.fonte cleanly: neutral narrow rest slit flush on skin.face.003,
@@ -1593,7 +1636,13 @@ if E("REBUILD_BOCA", 1):
         # Neutralize baked pink tint on skin.lips so vertex COLOR_0 controls skin-to-soft-lip gradient accurately.
         g["materials"][_lip_mat_i]["pbrMetallicRoughness"]["baseColorFactor"] = [1.0, 1.0, 1.0, 1.0]
         _bm = E("MOUTH_BAG_MAT_LIGHT", 0.7)
-        _bag_mat_i = add_mat("rosto.boca.bolsa", [0.16 + 0.55 * _bm, 0.04 + 0.30 * _bm, 0.045 + 0.30 * _bm, 1.0])
+        if E("MOUTH_ANAT", 1) and not E("MOUTH_SEAL", 0):
+            # material claro: COLOR_0 da bolsa manda (gradiente
+            # mucosa->fundo); o fator escuro antigo multiplicava
+            # e lia caverna preta ao lado da haste.
+            _bag_mat_i = add_mat("rosto.boca.bolsa", [1.0, 1.0, 1.0, 1.0])
+        else:
+            _bag_mat_i = add_mat("rosto.boca.bolsa", [0.16 + 0.55 * _bm, 0.04 + 0.30 * _bm, 0.045 + 0.30 * _bm, 1.0])
         _cy = E("MOUTH_CY", 1.586)
         _seg = 40
         _sx = E("MOUTH_SX_FIX", 0.72) # rosto-arco: boca le boca, nao placa; 0.60 = anterior
@@ -1647,6 +1696,33 @@ if E("REBUILD_BOCA", 1):
         # círculo (selo no raio da haste ~24 mm). HF_MOUTH_SEAL=0
         # reproduz o byte anterior.
         _seal_on = E("MOUTH_SEAL", 0) > 0.5
+        # MOUTH_ANAT (2026-12-23): boca anatomica refeita na fonte.
+        # Repouso = neutra vigente intacta (linha com massa, loops
+        # 0-2 conformados); boca_abre = fala vigente; boca_haste =
+        # loops concentricos ao redor de um centro so (fenda/mira),
+        # massa labial superior/inferior por fora, margem molhada
+        # no raio da haste, bolsa continua afunilando p/ o fundo
+        # (sem caverna, donut ou anel escuro: a cor do contato e
+        # labio molhado, o escuro so aprofunda dentro da bolsa).
+        # Ordem radial dos loops vale em todo peso (interp linear
+        # de sequencias ordenadas) -- sem o cruzamento que dobrava
+        # 39/240 tris do morph antigo. HF_MOUTH_ANAT=0 = anterior.
+        _anat = E("MOUTH_ANAT", 1) > 0.5 and not _seal_on
+        # (rx, ry, z absoluto) alvo boca_haste por loop, m. Z
+        # absoluto: o canto de repouso e lamina 32 mm atras do
+        # plano labial (loop3 z 84,9 vs topo 116,3) e dz relativo
+        # lia placa vermelha vertical no perfil (folha varD).
+        # rx recolhido (varE rx cheio: parede lateral dos loops
+        # lia placa vermelha vertical no perfil, sonda esconder
+        # boca.fonte apaga) -- canto atras da borda da bochecha.
+        _anat_r = [
+            (0.0279, 0.0310, 0.126), (0.0267, 0.0295, 0.130),
+            (0.0254, 0.0280, 0.127), (0.0242, 0.0265, 0.121),
+            (0.0234, 0.0255, 0.116), (0.0221, 0.0240, 0.110),
+            (0.0205, 0.0220, 0.102), (0.0185, 0.0195, 0.092),
+            (0.0160, 0.0165, 0.080), (0.0127, 0.0125, 0.066),
+        ]
+        _anat_s = E("MOUTH_ANAT_S", 0.86) # varA 1,0 caverna; varF 0,92 labio inferior pendurado
         _seal_rest = [0.0075, 0.0055, 0.0032, 0.0016, 0.0014, 0.0012, 0.0010, 0.0008, 0.0006, 0.0004]
         # boca_abre (fala/bocejo): abertura humana. Peso 0,30 fica
         # fenda, nao a caverna do raio da haste.
@@ -1815,6 +1891,24 @@ if E("REBUILD_BOCA", 1):
                     if sa < -0.5:
                         _hl = 0.18 * _lf * (-sa - 0.5) * 2.0
                         _cc = tuple(min(_cc[k] * (1.0 - _hl) + (0.98, 0.74, 0.70)[k] * _hl, 1.0) for k in range(3))
+                if _anat and li in (1, 2, 3):
+                    # massa labial saturada + margem molhada: cor de
+                    # labio no contato, nao anel escuro de arruela
+                    # nem placa palida (varB banda fina/palida lia
+                    # caverna escura ao lado da haste).
+                    _cc = [(0.92, 0.45, 0.44), (0.90, 0.36, 0.35),
+                           (0.84, 0.32, 0.31)][li - 1]
+                    _cf = abs(ca) ** 4
+                    _cc = tuple(_cc[k] * (1.0 - 0.75 * _cf)
+                                + (0.96, 0.74, 0.68)[k] * 0.75 * _cf
+                                for k in range(3))
+                elif _anat and li >= 4:
+                    # fundo continuo de mucosa: claro perto do
+                    # contato, escurece so no fundo da bolsa.
+                    _dk = ((li - 4) / 5.0) ** 1.6
+                    _cc = tuple((0.66, 0.30, 0.29)[k] * (1.0 - _dk)
+                                + (0.30, 0.07, 0.08)[k] * _dk
+                                for k in range(3))
                 out_c.append([_cc[0], _cc[1], _cc[2], 1.0])
             return out_v, out_c
         def _b_delta(vs, loop0, which="abre"):
@@ -1825,7 +1919,21 @@ if E("REBUILD_BOCA", 1):
                 a = 2.0 * math.pi * (i % _seg) / _seg
                 ca, sa = math.cos(a), math.sin(a)
                 prof = 1.0 - E("MOUTH_OPEN_PROF", 0.18) * abs(ca) ** 2
-                if _seal_on:
+                if _anat and which == "haste":
+                    if loop0 > 0 and i == len(vs_a) - 1:
+                        out_a[i, 0] = 0.0
+                        out_a[i, 1] = _cy
+                        out_a[i, 2] = 0.040
+                        continue
+                    _rxa, _rya, _za = _anat_r[li]
+                    _pa = 0.85
+                    out_a[i, 0] = math.copysign(abs(ca) ** _pa, ca) \
+                        * _rxa * _anat_s
+                    _ry_side = _rya * (0.97 if sa > 0 else 1.03)
+                    out_a[i, 1] = _cy + math.copysign(abs(sa) ** _pa, sa) \
+                        * _ry_side * _anat_s
+                    out_a[i, 2] = _za - (0.018 * abs(ca) ** 2 if li <= 4 else 0.0)
+                elif _seal_on:
                     if loop0 > 0 and i == len(vs_a) - 1:
                         out_a[i, 0] = 0.0
                         out_a[i, 1] = _cy
@@ -1876,7 +1984,7 @@ if E("REBUILD_BOCA", 1):
             return (out_a - vs_a).astype("f4")
         def _b_targets(vs, ix, loop0):
             deltas = [_b_delta(vs, loop0, "abre")]
-            if _seal_on:
+            if _seal_on or _anat:
                 deltas.append(_b_delta(vs, loop0, "haste"))
             built = []
             _n0 = None
@@ -1972,9 +2080,9 @@ if E("REBUILD_BOCA", 1):
         _bag_p = make_prim(np.array(_bv), np.array(_bi), _bag_mat_i, colors=np.array(_bc), flat_normal=False, jnt_arr=_bj, wgt_arr=_bw)
         _bag_p["targets"] = _b_targets(_bv, _bi, 3)
         g["meshes"][_boca_mesh_i]["primitives"] = [_rim_p, _bag_p]
-        if _seal_on and E("SMILE_MORPH", 1):
+        if (_seal_on or _anat) and E("SMILE_MORPH", 1):
             _tnames = ["boca_abre", "boca_haste", "sorriso"]
-        elif _seal_on:
+        elif _seal_on or _anat:
             _tnames = ["boca_abre", "boca_haste"]
         elif E("SMILE_MORPH", 1):
             _tnames = ["boca_abre", "sorriso"]

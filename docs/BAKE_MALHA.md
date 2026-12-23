@@ -264,6 +264,38 @@ regressao visivel, medidas intactas. GLB da arvore
 byte-identico (gate dois sentidos, A=0,22). Residual: ponta
 amazon degrau, dedos contorno preto cum, lateral
 ride 22,2/amazon 16,4, cacos rosa cum.
+**Boca refeita na fonte `HF_MOUTH_ANAT=1` default
+(2026-12-23, boca-fonte-local):** repouso/fala intactos; novo
+morph `boca_haste` na `boca.fonte` (10 loops concentricos
+superelipse, ordem radial preservada em todo peso: flips
+1/240 w1,0 contra 39/240 do `boca_abre` em 0,85; rx recolhido
+e canto com fade p/ pele + recuo z -- rx cheio lia placa
+vermelha vertical no perfil, sonda esconder boca.fonte;
+`MOUTH_ANAT_S=0,86`: 1,0 caverna ao lado da haste, 0,92 labio
+inferior pendurado) + morph `boca_haste` na pele (push radial
+limitado dy16/dx10 mm gaussiano, bojo bochecha; push
+proporcional inflava o rosto, rejeitado) + lingua/dentes
+recuam. Cores: labio saturado loops1-3, bolsa gradiente
+mucosa->fundo e material da bolsa branco (fator escuro
+multiplicando COLOR_0 lia caverna). Runtime: mixer dirige
+`boca_haste` por contato (sem somar `boca_abre`), retire dos
+standins tambem apos `_refresh_blow_mouth` (refresh pos-canal
+re-escondia a fonte na funda e reabria manga/pads -- causa da
+fonte oculta deep>90), saliva runtime fora com selo na fonte,
+mira volta ao centro do loop com `boca_haste` (um centro
+fenda/loop/mira; mira na fenda media lateral 4,7 mm funda,
+no loop 0,08). Folha base x atual mesma camera: neutra/
+sorriso/fala boca legivel com massa, funda/retirada fonte
+visivel envolvendo a haste sem caverna/oval/donut/bolinha/
+barra/espinho, opening diff 0 na rodada (251 px tras = ponte
+quadril da outra cadeia). Medidas meu script: funda 151,00
+`no_limite` retirada 45,96 lateral 0,08/0,07 dobra 90/2,50
+(base mesmo script 150,83/45,83/4,64/3,80/90/2,44). GLB da
+arvore `3d15ca58e95a506d89da2d12d8e5f49a`;
+`HF_MOUTH_ANAT=0` reproduz `7f775a2d...` byte-identico (gate
+dois sentidos, A=0,22). Residual: fenda escura canto direito
+na retirada frente/3-4, labio inferior vermelho um pouco
+pendurado na funda frente, parede olho-boca segue.
 **Teto do relevo do sulco (2026-12-23, sulco-relief):**
 `SULCO_RELIEF` 1,6/2,2 e largura do assento `SULCO_HW`
 1,4/1,7 (novo env, default 1 = gate `ba4cfdda...`

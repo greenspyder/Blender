@@ -213,6 +213,8 @@ func _retire_mouth_standins() -> void:
 	for drop in _saliva:
 		if drop != null:
 			drop.visible = false
+	# Saliva: esferas e ponte sao o espinho (folha varA: V branco
+	# sob a haste); com selo na fonte, saliva runtime sai inteira.
 	if _saliva_mesh_mi != null:
 		_saliva_mesh_mi.visible = false
 
@@ -1397,6 +1399,11 @@ func _refresh_blow_mouth() -> void:
 	_blow_contact_pass = true
 	_update_lip_ring(_blow_fr, _blow_rads)
 	_blow_contact_pass = false
+	# Ordem drive->canal->morph->render: o refresh pos-canal
+	# re-escondia a boca.fonte na funda (deep_contain) e reabria
+	# manga/pads depois do retire do drive -- fonte visivel na
+	# funda exige retire tambem aqui, por ultimo.
+	_retire_mouth_standins()
 	var pele := -1.0
 	var fonte := -1.0
 	var fonte_vis := false
@@ -2323,7 +2330,15 @@ func _blow_mouth_entry(caxis: Vector3) -> Vector3:
 	# nele, deixa o buraco preto ao lado. O deslocamento e so
 	# perpendicular ao eixo — profundidade e lateral medidas no
 	# mesmo ponto nao mudam. AIM_SLIT=0 volta ao loop.
-	if OS.get_environment("AIM_SLIT") != "0":
+	# Com boca_haste (boca refeita na fonte) o anel labial e o loop:
+	# um centro so (fenda/loop/mira) e a mira volta ao loop --
+	# mira na fenda media lateral 4,7 mm na funda, no loop 0,08 mm
+	# (folha boca-fonte 2026-12-23, mesma camera/medida).
+	var _has_haste := false
+	if _model != null:
+		var _src := _model.find_child("boca_fonte", true, false) as MeshInstance3D
+		_has_haste = _src != null and _src.find_blend_shape_by_name("boca_haste") >= 0
+	if OS.get_environment("AIM_SLIT") != "0" and not _has_haste:
 		var slit := _skin_slit_center()
 		if slit != Vector3.ZERO:
 			var delta := slit - center

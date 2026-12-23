@@ -68,6 +68,7 @@ var _rng := RandomNumberGenerator.new()
 var _boca_mi: MeshInstance3D = null
 var _boca_idx: int = -1
 var _haste_idx: int = -1 ## boca_haste na boca.fonte; -1 se o GLB nao tem
+var _haste_mis: Array = [] # [MeshInstance3D, idx] boca.fonte + pele (Plane.011)
 var _lid_mi: MeshInstance3D = null
 var _lid_idx: int = -1
 var _cheek_mi: MeshInstance3D = null
@@ -86,6 +87,7 @@ func bind(model: Node) -> PackedStringArray:
 	_boca_mi = null
 	_boca_idx = -1
 	_haste_idx = -1
+	_haste_mis.clear()
 	_lid_mi = null
 	_lid_idx = -1
 	_cheek_mi = null
@@ -113,10 +115,14 @@ func bind(model: Node) -> PackedStringArray:
 				if not eh_pele and _boca_mi == null:
 					_boca_mi = mi
 					_boca_idx = b
-			elif nome == "boca_haste" and not nomes_mesh.has("palpebra_semicerrada"):
-				_haste_idx = b
-				if _boca_mi == null:
-					_boca_mi = mi
+			elif nome == "boca_haste":
+				# boca.fonte (selo) + pele (borda do buraco/bochecha
+				# acompanham); _haste_idx e so o da fonte.
+				_haste_mis.append([mi, b])
+				if not nomes_mesh.has("palpebra_semicerrada"):
+					_haste_idx = b
+					if _boca_mi == null:
+						_boca_mi = mi
 			elif nome == "palpebra_semicerrada":
 				_lid_mi = mi
 				_lid_idx = b
@@ -227,7 +233,13 @@ func apply(sinais: Dictionary, contato_boca_abre: float = -1.0,
 	# (testes do mixer), nao o peso da haste.
 	var haste_on := _haste_idx >= 0 and _boca_mi != null and contato_boca_abre >= 0.0
 	if haste_on:
-		_boca_mi.set_blend_shape_value(_haste_idx, clampf(contato_boca_abre, 0.0, 1.0))
+		# Peso do selo: contato funda ~1,0 / retirada ~0,71
+		# (aperture/60 do contact_physics); x1,15 poe a margem
+		# molhada no raio da haste nas duas fases sem somar
+		# boca_abre (somar rasga). Alvo do morph = selo real.
+		var haste_w := clampf(contato_boca_abre * 1.15, 0.0, 1.0)
+		for par in _haste_mis:
+			(par[0] as MeshInstance3D).set_blend_shape_value(int(par[1]), haste_w)
 	for par in _boca_mis:
 		# Pele acompanha a boca na expressao (fala: buraco abre e o
 		# interior escuro le). Em contato (blow) quem le o selo e
