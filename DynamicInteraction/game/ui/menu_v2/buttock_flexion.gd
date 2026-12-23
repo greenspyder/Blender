@@ -303,17 +303,31 @@ static func _field_mesh(mi: MeshInstance3D, w_mean: float, w_l: float, w_r: floa
 			# Helper bridge ja aplicado acima; mascara nz/env +
 			# sulco protegido + janela x da coroa; x travado
 			# (frente/tras preservadas), contato nao congelado.
-			var ky := 0.0
+			# assimetrica2026-12-23: massa assimetrica por pose
+			# (corretivo autorado mascarado, nao dose maior do
+			# squash simetrico que pinçou): centro baixo 0,94,
+			# topo sacral desce mais que a dobra sobe, ponta
+			# inferior recolhe em z (tuck) e coroa ganha volume
+			# em y 0,95 -- perfil convexo curto, x travado
+			# (frente/tras preservadas), sulco protegido,
+			# bandas laterais, nunca cratera. Contato runtime.
+			var ky_up := 0.0
+			var ky_low := 0.0
 			var kz := 0.0
+			var ztuck := 0.0
 			if pose_id == "cum":
-				ky = 0.28; kz = 0.014
+				ky_up = 0.48; ky_low = 0.16; kz = 0.020; ztuck = 0.018
 			elif pose_id == "amazon":
-				ky = 0.18; kz = 0.010
+				ky_up = 0.34; ky_low = 0.12; kz = 0.016; ztuck = 0.016
 			var pmask := env_side * (1.0 - 0.55 * groove) \
 				* exp(-pow((ax - 0.09) / 0.10, 2.0)) \
 				* (0.35 + 0.65 * arc_win)
-			var dy_pose := -ky * (p.y - 0.99) * pmask
-			var dz_pose := -kz * exp(-pow((p.y - 0.99) / 0.13, 2.0)) * pmask
+			var yc := 0.94
+			var ky := ky_up if p.y > yc else ky_low
+			var dy_pose := -ky * (p.y - yc) * pmask
+			var dz_pose := (-kz * exp(-pow((p.y - 0.95) / 0.12, 2.0)) \
+				+ ztuck * exp(-pow((p.y - 0.79) / 0.09, 2.0)) \
+				+ 0.45 * ztuck * exp(-pow((p.y - 1.16) / 0.10, 2.0))) * pmask
 			var d := Vector3(
 				sgn * (LAT * wall + TOPARC_X * toparc) * env_side,
 				(-0.015 * toparc + 0.015 * tuck) * env_side + dy_pose,

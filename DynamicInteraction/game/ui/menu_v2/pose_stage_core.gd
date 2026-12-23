@@ -3129,7 +3129,7 @@ func _seat_opening_hands() -> void:
 		# medial/frente/baixo: palma e dedos pousam na coroa externa.
 		# Loop 9c4c4fc: alvo mais medial/alto/frente agrupou as pontas
 		# (x212-220 -> ~200mm) sobre a coroa, menos aranha.
-		var target := Vector3(sx * (0.156 + 0.066 * amt), 1.014 - 0.004 * amt, -0.115 - 0.006 * amt) # 0.0.5en palma mais lateral/baixa na banda (massa2026-12-23 medial virou aranha, revertido; posespace alto virou punho flutuante, revertido)
+		var target := Vector3(sx * (0.150 + 0.075 * amt), 1.040 - 0.004 * amt, -0.124 - 0.006 * amt) # assimetrica2026-12-23 palma na banda lateral baixa (alto=punho/medial=aranha provados; moderado) # 0.0.5en palma mais lateral/baixa na banda (massa2026-12-23 medial virou aranha, revertido; posespace alto virou punho flutuante, revertido)
 		for _step in 8:
 			_aim_bone_skel(_skeleton, "DEF-upper_arm." + side, "DEF-forearm." + side, target, 0.55)
 			_aim_bone_skel(_skeleton, "DEF-forearm." + side, "DEF-hand." + side, target, 0.7)
@@ -3138,7 +3138,7 @@ func _seat_opening_hands() -> void:
 		# baixo-tras e passam ~130 mm atras da superficie. Gira DEF-hand
 		# (punho parado, palma fora) para o f_middle.01 mirar um ponto na
 		# banda, medial e a frente da coroa: dedos envolvem a banda.
-		var wrap := Vector3(sx * 0.068, target.y - 0.062, target.z + 0.048) # 0.0.5bw dedos agrupam na banda, menos garra
+		var wrap := Vector3(sx * 0.086, target.y - 0.046, target.z + 0.040) # assimetrica2026-12-23 dedos agrupados na banda, sem garra medial # 0.0.5bw dedos agrupam na banda, menos garra
 		for _step2 in 5:
 			_aim_bone_skel(_skeleton, "DEF-hand." + side, "DEF-f_middle.01." + side, wrap, 0.7)
 	_skeleton.force_update_all_bone_transforms()
@@ -3732,10 +3732,10 @@ func _update_patch_lineart() -> void:
 	var amt := maxf(_opening_amt, contact_open * 0.9)
 	for entry in _patch_lips:
 		var node := entry[0] as Node3D
-		node.position.x = float(entry[1]) + float(entry[2]) * 0.0170 * amt # labios separam lateralmente, nunca cratera
+		node.position.x = float(entry[1]) + float(entry[2]) * 0.0210 * amt # assimetrica2026-12-23 labios partem com as bandas # labios separam lateralmente, nunca cratera
 		node.scale.x = 1.0 + 0.22 * amt
 	if _patch_interior != null:
-		_patch_interior.scale.x = 1.0 + 1.05 * amt # canal abre pelo meio
+		_patch_interior.scale.x = 1.0 + 1.35 * amt # assimetrica2026-12-23 profundidade legivel no meio # canal abre pelo meio
 		_patch_interior.scale.y = 1.0 + 0.04 * amt
 	if _patch_slit != null:
 		_patch_slit.scale.x = 1.0 + 1.60 * amt # fenda acompanha o canal
@@ -4005,8 +4005,9 @@ func _apply_player_controls() -> void:
 		var ass_idx := _skeleton.find_bone("DEF-ass" + sfx)
 		if ass_idx >= 0:
 			var fr := _frame_bone("DEF-ass" + sfx, offsets)
+			# assimetrica2026-12-23 opening: bandas partem pelas maos, fisica por lado L/R (roll sinal medido, _l/_r espelhado ja no controles)
 			_skeleton.set_bone_pose_rotation(ass_idx,
-				fr["rot"] * Quaternion(Vector3.UP, _controles.buttock_roll(side, _phys_value("buttock_" + side, float(_controles.buttock[side]["value"])) if _controles.opening_manual else float(_controles.buttock[side]["value"])))
+				fr["rot"] * Quaternion(Vector3.UP, _controles.buttock_roll(side, _phys_value("buttock_" + side, float(_controles.buttock[side]["value"])) if (_controles.opening_manual or _pose_id == "opening") else float(_controles.buttock[side]["value"]), 1.9 if _pose_id == "opening" else 1.0))
 				* Quaternion(Vector3.RIGHT, 0.085 * _phys_value("buttock_jiggle", 0.0))) # 0.0.5cx balanco fisico gira a banda, nao so escala
 			# 0.0.5as corretivo flexao sandbox: delta so profundidade na fonte (X travado, frente/tras preservadas); escala do osso so jiggle fisico
 			var bjig := (1.0 if _pose_id in ["ride", "ass", "amazon", "titjob"] else 1.0) * (1.0 + 0.070 * _phys_value("buttock_jiggle", 0.0))
@@ -5330,7 +5331,7 @@ func _override_skin_hair_albedo() -> void:
 			if nm == "skin.001":
 				# Corpo: tom do rosto (D-N4 revisado, ver BODY_SKIN_ALBEDO_SCALE).
 				# loop15: blow sem estouro amarelo no topo do peito/clavicula.
-				scale = Vector3(1.02, 0.92, 0.94) if _pose_id == "blow_grossa" else (Vector3(1.22, 1.02, 0.98) if _pose_id == "opening" else BODY_SKIN_ALBEDO_SCALE) # 0.0.5cd maos/corpo opening menos palidos
+				scale = Vector3(1.02, 0.92, 0.94) if _pose_id == "blow_grossa" else BODY_SKIN_ALBEDO_SCALE # assimetrica2026-12-23 pele opening igual ao corpo (maos palidas)
 				n_skin += 1
 			elif nm == "skin.face.003" or nm == "skin.face.004" or nm == "skin.lips":
 				# Lábios pálidos da referência: mesmo tratamento da pele do

@@ -145,11 +145,11 @@ func opening_morph() -> float:
 ## angulo positivo move a massa abaixo do osso para -x (para DENTRO
 ## no lado L). Para a banda rolar para fora: L negativo, R positivo
 ## (o patch da frente 6 tinha o sinal invertido).
-func buttock_roll(side: String, phys_value := -1.0) -> float:
+func buttock_roll(side: String, phys_value := -1.0, amp := 1.0) -> float:
 	var sign := -1.0 if side == "l" else 1.0
 	# 0.0.5: valor fisico (mola de contato) quando o palco passa.
 	var v := phys_value if phys_value >= 0.0 else float(buttock[side]["value"])
-	return sign * 0.10 * clampf(v, 0.0, 1.0)
+	return sign * 0.10 * amp * clampf(v, 0.0, 1.0)
 
 
 ## Aperto de cada seio apos a faixa de contato (0..1).
