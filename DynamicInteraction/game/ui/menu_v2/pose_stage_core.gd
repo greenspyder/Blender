@@ -179,8 +179,11 @@ const PAIR_FOLLOW_MAX := {"blow": 0.04, "blow_grossa": 0.04, "ride": 0.12, "amaz
 ## (mesma mistura com o eixo do corpo do solver). Boner/cum 0: o
 ## eixo-alvo da boner ja e mistura forte e o follow/dyn roubava a
 ## profundidade da erecao; cum e congelada.
-const DYN_AIM_GAIN := {"blow": 0.0, "blow_grossa": 0.0, "ride": 0.0, "amazon": 0.0,
-	"ass": 0.70, "boner": 0.0, "cum": 0.0}
+# 2026-12-23: com follow/mira na mesma fonte do aim (pele do tubo),
+# ride 0,7 derruba lateral media 21,1 -> 9,3 mm (max 25,1 -> 16,1);
+# ass 0,35 equilibra max/media (0: 23,3/22,5; 0,7: 28,6/20,7).
+const DYN_AIM_GAIN := {"blow": 0.0, "blow_grossa": 0.0, "ride": 0.70, "amazon": 0.0,
+	"ass": 0.35, "boner": 0.0, "cum": 0.0}
 const GAG_DEPTH := 0.150 # loop9 Lucas: entrar tanto quanto a ref # Lucas 2026-12-16: limite anatomico, alem engasgo+retracao
 const GAG_RETRACT_M := 0.025
 const ENTRY_ALIGN_MAX_LAT := 0.035
@@ -3218,13 +3221,17 @@ func _update_pair_follow() -> void:
 	# Globais stale logo apos set_bone_pose_* (medido frente 6: sem
 	# isto a entrada lida e sempre a de t=0 e o follow fica zero).
 	_skeleton.force_update_all_bone_transforms()
-	# Fonte = target_world (osso), a mesma do aim e do canal_state:
-	# a coleta da pele do tubo (_collect_canal_skin) esta quebrada
-	# desde que o canal foi recolhido/alargado no GLB (vertice mais
-	# perto da entrada de repouso a 89 mm, ne=0 — medido frente 6),
-	# entao o aim ja cai no fallback de osso; seguir a pele aqui
-	# misturaria fontes e deslocaria o par do alvo do aim.
-	var tw := InternalAnatomy.target_world(canal, _skeleton)
+	# Fonte = pele do tubo, a MESMA do aim (_solve_pair_aim prefere
+	# _canal_skin_target) e da medida (_update_canal). Misturar com
+	# target_world (osso) arrastava o par pelo offset osso-x-pele:
+	# follow em t=0 media (88,3,-18) mm na amazon e (-43,24,-76) na
+	# ass (devia ser 0), lateral da ponta 46-100/22-82 mm no ciclo e
+	# a abertura nunca selava sem contato alinhado (2026-12-23).
+	# Fallback osso so se a coleta da pele vier vazia (ai o aim
+	# tambem caiu no osso e as fontes voltam a coincidir).
+	var tw := _canal_skin_target(canal)
+	if tw.is_empty():
+		tw = InternalAnatomy.target_world(canal, _skeleton)
 	if tw.is_empty():
 		return
 	var lateral := Vector3.ZERO
@@ -3297,7 +3304,12 @@ func _update_dyn_aim() -> void:
 	if canal == "":
 		return
 	_skeleton.force_update_all_bone_transforms()
-	var tw := InternalAnatomy.target_world(canal, _skeleton)
+	# Mesma fonte do aim/medida (pele do tubo; osso so fallback):
+	# eixo do osso divergia do eixo medido e a mira dinamica
+	# perseguia um alvo que a medida nao via (2026-12-23).
+	var tw := _canal_skin_target(canal)
+	if tw.is_empty():
+		tw = InternalAnatomy.target_world(canal, _skeleton)
 	if tw.is_empty():
 		return
 	var caxis: Vector3 = tw["axis"]
@@ -5311,7 +5323,13 @@ func _override_skin_hair_albedo() -> void:
 				n_skin += 1
 			elif nm == "skin.patch.interior" and _pose_id in ["base", "opening"]:
 				scale = Vector3(1.95, 1.80, 1.84) # interior rosa, nao vermelho saturado (ref 81)
-			elif nm == "canal.vaginal" and _pose_id in ["base", "opening"]: # malha60 cunha vermelha era o canal exposto na opening
+			elif nm == "canal.vaginal" and (InternalAnatomy.canal_for_pose(_pose_id) != "vaginal" or _pose_id in ["base", "opening"]):
+				# Sem canal vaginal na pose (base/opening/titjob/blow):
+				# parede autorada exposta lia badge/trapezio mauve
+				# frontal (titjob 2026-12-23, sonda lineartoff/patchoff
+				# nao removia). Fundo so existe com contato alinhado;
+				# nas poses vaginais quem esconde e o CanalWall.
+				# malha60: cunha vermelha era o canal exposto na opening
 				var dup_canal := mat.duplicate() as StandardMaterial3D
 				dup_canal.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 				dup_canal.albedo_color = Color(0, 0, 0, 0)
