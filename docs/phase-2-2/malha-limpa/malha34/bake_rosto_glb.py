@@ -2082,6 +2082,18 @@ if E('BUTT_MORPH', 1.3):
     # facetada, perfil arco liso; 12 sutil). SMOOTH=0 reproduz
     # ba4cfdda byte-identico (gate dois sentidos).
     _smooth4n = int(E('BUTT_MORPH_SMOOTH', 30))
+    # vinco-sacro-2026-12-23: o fade superior do _env era
+    # smooth(1,26,1,40) mas o corte duro e y>=1,28 -- delta quase
+    # cheio logo abaixo do corte e zero acima = degrau/prateleira
+    # horizontal sob o sacro no cum tras/perfil (sonda pares:
+    # massa 0 apaga, flexion/sulco off com massa 1,0 mantem;
+    # SMOOTH=80 sutil, rejeitado). TOPFADE antecipa o inicio do
+    # fade p/ o delta morrer antes do corte; 1,26 reproduz o
+    # gate anterior (3e1f0279) byte-identico. Default 1,02
+    # (folha vinco-sacro: cum tras sem prateleira sob o sacro,
+    # perfil sem dobra, amazon tras/perfil arco liso; 1,14/1,08
+    # sutil, 0,96 traz a linha de volta nas coroas).
+    _topfade4 = E('BUTT_MORPH_TOPFADE', 1.02)
     def _smooth4(a, b, x):
         t = min(1.0, max(0.0, (x - a) / (b - a)))
         return t * t * (3 - 2 * t)
@@ -2131,7 +2143,7 @@ if E('BUTT_MORPH', 1.3):
                         or _z >= 0.02 or _nor[_i][2] >= -0.20:
                     continue
                 _env = _smooth4(0.72, 0.84, _y) \
-                    * (1.0 - _smooth4(1.26, 1.40, _y)) \
+                    * (1.0 - _smooth4(_topfade4, _topfade4 + 0.14, _y)) \
                     * (1.0 - _smooth4(-0.55, -0.25, _nor[_i][2]))
                 if _env <= 0.001:
                     continue

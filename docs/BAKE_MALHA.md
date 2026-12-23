@@ -143,6 +143,18 @@ intacta): cum tras sem X, amazon tras sem estrela, perfil arco
 liso; SMOOTH=12 sutil (rejeitado). GLB da arvore
 `3e1f02798a40cc0fb7d71ff2183b37c1`; `BUTT_MORPH_SMOOTH=0`
 reproduz `ba4cfdda...` byte-identico (gate dois sentidos).
+**Fade superior do morph `BUTT_MORPH_TOPFADE=1,02` default
+(2026-12-23, vinco-sacro):** o fade superior do envelope era
+smooth(1,26,1,40) mas o corte duro e y>=1,28 -- delta quase
+cheio logo abaixo e zero acima = prateleira horizontal sob o
+sacro no cum tras/perfil (sonda pares: massa 0 apaga,
+flexion/sulco off com massa 1,0 mantem; SMOOTH=80 sutil).
+TOPFADE antecipa o fade p/ 1,02-1,16, o delta morre antes do
+corte: cum tras sem prateleira, perfil sem dobra, amazon arco
+liso; 1,14/1,08 sutil, 0,96 traz a linha de volta nas coroas.
+GLB da arvore `233973be32df331c585f9b673296e50f`;
+`BUTT_MORPH_TOPFADE=1,26` reproduz `3e1f0279...`
+byte-identico (gate dois sentidos).
 **Teto do relevo do sulco (2026-12-23, sulco-relief):**
 `SULCO_RELIEF` 1,6/2,2 e largura do assento `SULCO_HW`
 1,4/1,7 (novo env, default 1 = gate `ba4cfdda...`
