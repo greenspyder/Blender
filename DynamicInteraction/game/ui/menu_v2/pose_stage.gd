@@ -444,6 +444,13 @@ func _blow_shaft_bins(piece: PackedVector3Array, fr: Dictionary, along_c := 0.0)
 func _curve_deg(depth_m: float) -> float:
 	var env := OS.get_environment("CURVE_DEG")
 	var total := float(env) if env != "" else 90.0
+	# Blow herdada: mesmo mecanismo, dobra escalada (folha
+	# blow-herdada: curva cheia jogava a glande p/ fora do queixo,
+	# o frame da blow nao alinha o pescoco como o da grossa).
+	# 0,18 mantem a dobra na faixa da telemetria antiga (~9 graus
+	# na funda da blow) sem abrir mao do perfil de volume.
+	if _pose_id == "blow":
+		total *= 0.18
 	return total * smoothstep(0.035, 0.145, depth_m)
 
 
@@ -488,11 +495,10 @@ func _garganta_drop(s_m: float) -> float:
 # da garganta e a haste some dentro da boca. 3/0deg expunham a
 # lingua da malha como lamina rosa (pinagem removida abaixo).
 func _garganta_bend_deg(depth_m: float) -> float:
-	if _pose_id == "blow_grossa":
-		# Angulo total da curva gelatinosa por contato (telemetria);
-		# a aplicacao e por vertice em _blow_curve_piece, nao por osso.
-		return _curve_deg(depth_m)
-	return 16.0 * maxf(_phys_value("throat_bend", 0.0), smoothstep(0.030, 0.110, depth_m) * 0.65)
+	# Angulo total da curva gelatinosa por contato (telemetria das
+	# duas poses blow, mesmo mecanismo); a aplicacao e por vertice
+	# em _blow_curve_piece, nao por osso.
+	return _curve_deg(depth_m)
 
 
 ## Peca gelatinosa na garganta (Lucas 2026-12-22): curva descendo
@@ -590,85 +596,18 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 		print("[curva] desloc_mm ", snapped(max_mm, 0.1), " dobra_deg ", snapped(_curve_deg(canal_depth), 0.1), " profundidade_mm ", snapped(canal_depth * 1000.0, 0.1))
 
 
-## Contato real do selo (Lucas 2026-12-17): labios/garganta comprimem
-## levemente glande/haste onde selam, sem deformar o rosto. Perfil
-## gaussiano ao longo do eixo: aperto maximo no plano dos labios,
-## aperto menor na garganta inserida e leve volume deslocado logo
-## fora da boca. Delta radial no mundo convertido ao repouso pelo
-## osso dominante; snapshot original evita acumular entre frames.
+## Mecanismo unico das duas poses blow (padronizacao 2026-12-22):
+## a blow herdada ainda usava a compressao antiga (frac ate
+## 0,50+0,26 no trecho inserido: massa sumindo sem bojo, o defeito
+## que a conservacao de massa proibiu). Agora blow e blow_grossa
+## usam a mesma curva gelatinosa + perfil de volume conservado;
+## a dose segue a profundidade medida de cada pose e a dobra da
+## blow e escalada em _curve_deg (curva cheia expunha a glande).
 func _blow_compress_piece(fr: Dictionary, canal_depth: float) -> void:
 	if _penis == null or _penis_skeleton == null:
 		return
-	if _pose_id == "blow_grossa":
-		_blow_curve_piece(fr, canal_depth)
-		return
-	var axis: Vector3 = fr["axis"]
-	var origin: Vector3 = fr["origin"]
-	var upv: Vector3 = fr["up"]
-	var deep := clampf(canal_depth / 0.126, 0.0, 1.0)
-	var seal_amt := lerpf(0.090, 0.130, deep) # loop10 fisica selo comprime mais # rasa glande no selo, funda haste
-	var max_mm := 0.0
-	for node in _penis.find_children("*", "MeshInstance3D", true, false):
-		var mi := node as MeshInstance3D
-		if mi.mesh == null or mi.skin == null or not (mi.mesh is ArrayMesh):
-			continue
-		var id := mi.get_instance_id()
-		var mesh := mi.mesh as ArrayMesh
-		if not _piece_snap.has(id):
-			var pack := {}
-			for si in mesh.get_surface_count():
-				var arr0: Array = mesh.surface_get_arrays(si)
-				pack[si] = (arr0[Mesh.ARRAY_VERTEX] as PackedVector3Array).duplicate()
-			_piece_snap[id] = pack
-		var xf := _bind_xf(mi, _penis_skeleton)
-		var rebuilt := ArrayMesh.new()
-		for si in mesh.get_surface_count():
-			var arr: Array = mesh.surface_get_arrays(si)
-			var src: PackedVector3Array = _piece_snap[id][si]
-			var bones: PackedInt32Array = arr[Mesh.ARRAY_BONES]
-			var weights: PackedFloat32Array = arr[Mesh.ARRAY_WEIGHTS]
-			if src.is_empty() or bones.is_empty():
-				rebuilt.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
-				rebuilt.surface_set_material(rebuilt.get_surface_count() - 1, mesh.surface_get_material(si))
-				continue
-			var per := bones.size() / src.size()
-			var outv := src.duplicate()
-			for vi in src.size():
-				var world := _blow_skin_one(src[vi], bones, weights, per, vi, xf)
-				var rel: Vector3 = world - origin
-				var along := rel.dot(axis)
-				if along < -0.09 or along > 0.17:
-					continue
-				var radial := rel - axis * along
-				var r := radial.length()
-				if r < 0.008:
-					continue
-				var g_seal := exp(-pow((along - 0.012) / 0.026, 2.0))
-				var g_throat := exp(-pow((along - 0.085) / 0.042, 2.0)) * deep
-				var g_bulge := exp(-pow((along + 0.038) / 0.020, 2.0))
-				var g_inserted := smoothstep(-0.010, 0.050, along) * (1.0 - smoothstep(0.125, 0.165, along)) * deep
-				var lower := clampf(-radial.normalized().dot(upv), 0.0, 1.0)
-				# 0.0.5bv garganta comprime mais a metade inferior inserida
-				var frac := seal_amt * g_seal + 0.040 * g_throat + 0.500 * g_inserted + 0.260 * g_inserted * lower * lower - 0.022 * g_bulge
-				if absf(frac) < 0.002:
-					continue
-				var delta_w := -radial * frac
-				max_mm = maxf(max_mm, delta_w.length() * 1000.0)
-				var dom := 0
-				var best := -1.0
-				for k in per:
-					if weights[vi * per + k] > best:
-						best = weights[vi * per + k]
-						dom = bones[vi * per + k]
-				var inv_basis := (xf[dom] as Transform3D).basis.inverse()
-				outv[vi] = src[vi] + inv_basis * delta_w
-			arr[Mesh.ARRAY_VERTEX] = outv
-			rebuilt.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
-			rebuilt.surface_set_material(rebuilt.get_surface_count() - 1, mesh.surface_get_material(si))
-		mi.mesh = rebuilt
-	_blow_compression_mm = max_mm
-	if has_meta("seal_log"):
-		print("[compressao] selo_mm ", snapped(max_mm, 0.1), " fracao ", snapped(seal_amt, 0.001), " profundidade_mm ", snapped(canal_depth * 1000.0, 0.1))
+	_blow_curve_piece(fr, canal_depth)
+
 
 
 func _blow_pin_ring() -> void:
