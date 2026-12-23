@@ -3551,7 +3551,7 @@ func _patch_sulcus(half_w: float, half_h: float, depth: float) -> MeshInstance3D
 	var verts := PackedVector3Array(); var idx := PackedInt32Array(); var cols := PackedColorArray()
 	var rose := Color(0.80, 0.53, 0.50) # 2026-12-23 borda funde no sulco, sem lingua rosa
 	var mid := Color(0.60, 0.34, 0.36) # lineartfino2026-12-23
-	var deep := Color(0.40, 0.20, 0.24) # lineartfino2026-12-23 fundo legivel sem gota preta # 0.0.5en interior fundo, sem badge lavado
+	var deep := Color(0.48, 0.27, 0.30) # anus-gota2026-12-23 fundo roseo, gota nao le roxa/preta # lineartfino2026-12-23 # 0.0.5en interior fundo, sem badge lavado
 	var nv := 41; var nu := 11
 	for j in nv:
 		var v := -1.0 + 2.0 * float(j) / float(nv - 1)
@@ -3725,8 +3725,8 @@ func _update_patch_lineart() -> void:
 		var line := Color(0.86, 0.66, 0.60) # lineart palida da borda
 		var rose := Color(0.84, 0.50, 0.48) # clitoris/capuz
 		# Sulco: canal estreito do vestibulo ao clitoris, fundo escuro.
-		_patch_interior = _patch_sulcus(0.0040, 0.0210, 0.0092) # lineartfino2026-12-23 fenda fina, pele/sulco emoldura # nadega-morph2-2026-12-23 desenho curto: pele SULCO_DEEP=1,5 carrega meio/profundidade, interior so fundo # fonte-morph2026-12-23 # posespace2026-12-23 curto no V, sem lingua pendurada # 0.0.5eo sulco continuo ate o anus
-		_patch_interior.position = Vector3(0, 0.003, 0) # 0.0.5eo
+		_patch_interior = _patch_sulcus(0.0040, 0.0190, 0.0092) # anus-gota2026-12-23 interior curto assentado no sulco # lineartfino2026-12-23 fenda fina, pele/sulco emoldura # nadega-morph2-2026-12-23 desenho curto: pele SULCO_DEEP=1,5 carrega meio/profundidade, interior so fundo # fonte-morph2026-12-23 # posespace2026-12-23 curto no V, sem lingua pendurada # 0.0.5eo sulco continuo ate o anus
+		_patch_interior.position = Vector3(0, 0.007, 0) # anus-gota2026-12-23 centro sobe, ponta nao pende # 0.0.5eo
 		_patch_lineart.add_child(_patch_interior)
 		_patch_lips = []
 		for sx in [-1.0, 1.0]:
@@ -3758,17 +3758,17 @@ func _update_patch_lineart() -> void:
 		_patch_lineart.add_child(_patch_slit)
 		# Anus do zero: anel pequeno separado acima da entrada,
 		# interior escuro + crescente de lineart embaixo (ref b1).
-		var anus_y := 0.047
+		var anus_y := 0.040 # anus-gota2026-12-23 anus junto da entrada, sem ponto solto no sulco
 		# Anus visivel sem alvo/badge: anel unico de lineart maior e
 		# mais grosso que o anterior (sumia no palco/base), centro em
 		# tom de pele com fenda minima e crescente rosado inferior.
-		var anus_center := _patch_dot(0.0028, 0.0026, Color(0.90, 0.71, 0.64)) # lineartfino2026-12-23 anus sem ponto branco/alvo # massa2026-12-23 anus sem alvo cum # 0.0.5eo centro tom da banda, sem alvo
+		var anus_center := _patch_dot(0.0028, 0.0026, Color(0.72, 0.48, 0.44)) # anus-gota2026-12-23 tom do sulco sombreado (unshaded palido lia ponto branco) # lineartfino2026-12-23 # massa2026-12-23 anus sem alvo cum # 0.0.5eo centro tom da banda, sem alvo
 		anus_center.position = Vector3(0, anus_y, 0.001)
 		_patch_lineart.add_child(anus_center)
-		var anus_in := _patch_dot(0.0009, 0.0019, Color(0.84, 0.67, 0.63)) # massa2026-12-23 fenda minima suave # 0.0.5en fenda minima
+		var anus_in := _patch_dot(0.0009, 0.0019, Color(0.45, 0.26, 0.28)) # anus-gota2026-12-23 fenda escura legivel # massa2026-12-23 # 0.0.5en fenda minima
 		anus_in.position = Vector3(0, anus_y, -0.001)
 		_patch_lineart.add_child(anus_in)
-		var anus_rose := _patch_arc(0, anus_y - 0.0008, 0.0066, 0.0054, PI + 0.35, TAU - 0.35, 0.0011, -0.002, Color(0.93, 0.74, 0.68)) # massa2026-12-23 crescente pele
+		var anus_rose := _patch_arc(0, anus_y - 0.0008, 0.0066, 0.0054, PI + 0.35, TAU - 0.35, 0.0008, -0.002, Color(0.76, 0.52, 0.48)) # anus-gota2026-12-23 crescente no tom da sombra # massa2026-12-23
 		_patch_lineart.add_child(anus_rose)
 		# fonte-morph2026-12-23: sem anel fechado (lia alvo/badge);
 		# centro pele + fenda minima + crescente carregam, relevo
@@ -3795,7 +3795,7 @@ func _update_patch_lineart() -> void:
 	var _pres := _opening_amt
 	var sc := 0.85 + 0.25 * _pres # pesos2026-12-23 menor: oval assentado na pele, menos badge
 	var oz := 0.100 + 0.025 * _pres # lineartfino2026-12-23 colada na pele do sulco # pesos2026-12-23 colada na superficie (era 0,118 flutuando no vao)
-	var oy := 0.022 - 0.010 * _pres # lineartfino2026-12-23 centro sobe pro sulco, ponta nao pende no vao # posespace2026-12-23 centro no V entre bandas # pesos2026-12-23 sobe p/ o V da pele entre as maos (era 0,072 no vao); 0.0.5bs centro sulco entre bandas # 0.0.5bo entre sulco e dobra # 0.0.5bn lugar exato: abaixo da dobra, entre coxas (bm 0.062 alto, B 0.096 escondia) # 0.0.5bm centro no sulco (era 0.080, lugar errado)
+	var oy := 0.022 - 0.016 * _pres # anus-gota2026-12-23 pico sobe mais p/ fundo do sulco # lineartfino2026-12-23 centro sobe pro sulco, ponta nao pende no vao # posespace2026-12-23 centro no V entre bandas # pesos2026-12-23 sobe p/ o V da pele entre as maos (era 0,072 no vao); 0.0.5bs centro sulco entre bandas # 0.0.5bo entre sulco e dobra # 0.0.5bn lugar exato: abaixo da dobra, entre coxas (bm 0.062 alto, B 0.096 escondia) # 0.0.5bm centro no sulco (era 0.080, lugar errado)
 	var tilt := 0.15 # leve acompanhamento da pelve sem embutir a entrada (0,38 escondia)
 	var upt := (upv * cos(tilt) + post * sin(tilt)).normalized()
 	var postt := (post * cos(tilt) - upv * sin(tilt)).normalized()
