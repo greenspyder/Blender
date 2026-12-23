@@ -69,140 +69,17 @@ Três regras que mordem:
 
 ## Prova de rebake
 
-Md5 vigente do GLB da árvore (2026-12-22 rosto-silhueta dose 2:
-escala pura FACE9 1,6 deu platô mandíbula 0,776 sem esvaziar
-bochecha mas testa só 0,873; 2,0 cria degrau t.28→.33. Curva
-extra `HF_FACE9_DOSE2=1,0` dentro do bloco FACE9: mandíbula
-nível 1,6 suave (−6 mm/lado pico), testa/topo −8,5 mm/lado
-pico, maçã sai 1 mm; platô mandíbula 0,83→0,773, testa
-0,90→0,851 (alvos ≤0,80/≤0,86 batidos), máximo na maçã
-t=0,375, altura 204,0 mm intacta, bochecha cheia na folha
-dose1×d2w×d2. Gate A=0,22: default == d2 aprovada,
-`HF_FACE9_DOSE2=0` reproduz dose 1 `5663cd2d…` e
-`HF_FACE9=0` reproduz `bf23ebbc…`, `cmp` limpo nos dois;
-blow funda 150,9 mm `no_limite`/retirada 45,9 mm, lateral
-0,0, dobra 90,0/2,48°; testes da área + mixer FAILURES 0,
-0 SCRIPT ERROR; residuais: parede plana olho–boca, boca
-oval rosa, focinho perfil, bolsas, selo pouco legível):
-`4f85b2d9ffc86ac23895b3778378cedc`, 23.127.580 bytes.
-Anterior (2026-12-22 rosto-silhueta dose 1:
-Lucas julgou rosto cada vez mais quadrado; causa medida vs
-facelab r4 = largura máxima nossa na mandíbula baixa t=0,175
-platô mandíbula 0,87, dele na maçã t=0,375 platô 0,66, testa
-nossa platô 0,90. Bloco novo pós-FACE8 `HF_FACE9=1,0` dose 1
-de duas: recua só borda lateral (|x|>45 mm, z baixo) faixas
-baixas até −10 mm/lado na altura da boca, máximo sobe pra maçã
-t=0,375 (+1,5 mm/lado olho), testa/topo afunilam −2 a
-−7 mm/lado, massa redistribui p/ cima (domo maçã +3 mm z),
-banda escura da bolsa clareia; sem comprimir altura, boca/olho
-intactos. Platô mandíbula 0,87→0,83, testa 0,90→0,90 (alvos
-dose 2: ≤0,80 / ≤0,86); gate A=0,22: default == v10 aprovada
-e `HF_FACE9=0` reproduz `bf23ebbc…` byte-idêntico, `cmp` limpo;
-blow funda 150,9 mm `no_limite`/retirada 45,9 mm, lateral 0,0,
-dobra 90,0/2,48°; testes da área + mixer FAILURES 0, 0 SCRIPT
-ERROR; residuais: bolsas menores mas presentes, parede plana,
-boca oval, focinho perfil, selo pouco legível):
-`5663cd2d8840111d7c01dced0f83aa03`, 23.127.584 bytes.
-Anterior (2026-12-22 rosto-maca2 anti-quadrado:
-Lucas julgou rosto cada vez mais quadrado; causa medida =
-compressão vertical PROP3 1,45 + FACE7_DY 1,15 (altura olho-queixo
-81,1 mm em 8b8ed8c -> 59,8 mm em 108e328, largura ~190 mm igual,
-razão largura/altura 2,31 -> 3,18) + massa lateral baixa
-FACE6/7_JAW_X/CHIN_X. Reversão: `HF_PROP3=0,25`, `FACE7_DY=0,2`,
-JAW_X 0, CHIN_X 0,001, COLs menores; bloco novo FACE8 (domo da
-maçã + vale nasolabial + prateleira recua, sem massa baixa p/
-fora: LOW_X 0), boca larga/achatada (SX 0,70, GRAD_S 0,66,
-desat 0,55/deep 0,65, LINE 2,8, LOOP0_SKIN 0) e canto fundido
-(`HF_LIP_CORNER_TUCK=1,5` z+cor; sonda esconder skin.lips provou
-risquinho branco = canto claro do rim). Altura olho-queixo volta
-a 77,0 mm, razão 2,44; gate A=0,22: default == t2 aprovada e env
-antiga completa (FACE8=0 PROP3=1,45 FACE7_DY=1,15 JAW/CHIN/COL
-antigos + boca antiga) reproduz `d134b2a7…` byte-idêntico, `cmp`
-limpo nos dois sentidos; blow funda 150,9 mm `no_limite`/retirada
-45,9 mm, lateral 0,0, dobra 90,0/2,48°; testes da área + mixer
-FAILURES 0, 0 SCRIPT ERROR; residuais: bolsas de bochecha ainda
-largas/escuras, parede olho-boca ainda plana, selo pouco legível):
-`bf23ebbcbf6d98bd803872de783e40f2`, 23.127.572 bytes.
-Anterior (2026-12-22 rosto-focinho: bloco
-novo pós-FACE6 `HF_FACE7=1,0` remap vertical na fonte
-(`FACE7_DY=1,15`: boca sobe 5,5 mm, queixo 7,5 mm p/ o nariz —
-rampa focinho encurta; centros de boca/blush/nariz/morphs/
-legado/canal somam `_f7_dy`), massa lateral baixa/maçã/parede
-olho-boca com cor quente (`FACE7_COL=1,3`, `FACE7_JAW_X=0,002`;
-0,0045 prateleira hamster, rejeitada), boca com forma
-(`HF_LIP_FORM2=1,4` canto sobe/afina, cupido dois picos,
-inferior cheio, superior achatado; desat 0,65/deep 0,45 contra
-o oval rosa); gate A=0,22: default == v7 aprovada e
-`HF_FACE7=0 HF_LIP_FORM2=0 HF_MOUTH_LIP_DESAT=0,50
-HF_MOUTH_LIP_DEEP=0,62` reproduzem `daa1109c…` byte-idêntico,
-`cmp` limpo nos dois sentidos; blow funda 150,9 mm
-`no_limite`/retirada 45,9 mm, lateral 0,0, dobra 90,0/2,48°;
-testes da área + mixer FAILURES 0, 0 SCRIPT ERROR; residuais:
-parede olho-boca ainda plana no frontal, boca ainda oval rosa
-(menos), prateleira lateral leve, selo da funda pouco legível):
-`d134b2a77e7ababdcd1fc23bdf420974`, 23.127.568 bytes.
-Anterior (2026-12-22 rosto-topo: bloco novo
-pós-FACE5 `HF_FACE6=1,2` remap da curva de perfil na fonte
-(SX 0,032/KZ 1,5: rampa sob o nariz recua, massa do lábio
-inferior, queixo recua/alarga/desce em arco — reverte a prateleira
-z135>boca z120 —, massa lateral baixa p/ fora sem afunilar,
-cor/sombra da maçã COL 0,8 quebrando a parede olho-boca), boca
-larga/achatada (`MOUTH_SX_FIX=0,66`, `REST_SY=0,04`, desat
-0,50/deep 0,62) contra o oval rosa; gate A=0,22: default == v6
-aprovada e `HF_FACE6=0` + boca antiga reproduzem `a28df316…`
-byte-idêntico, `cmp` limpo nos dois sentidos; blow funda
-150,9 mm `no_limite`/retirada 45,9 mm, lateral 0,0, dobra
-90,0/2,48°; testes da área + mixer FAILURES 0, 0 SCRIPT ERROR;
-residuais: rampa ainda longa no perfil, parede olho-boca ainda
-plana no frontal, boca ainda oval rosa): `daa1109c7d6803994737a623af9b27f1`,
-23.127.568 bytes.
-Anterior (2026-12-22 rosto-perfil2: bloco
-novo pós-FACE4 `HF_FACE5=1,2` domo largo/baixo da maçã
-(apple_z 4,5 mm), rampa olho-boca recua (slope 3,0 mm; 6,0+
-boca oval frontal, rejeitado), filtro recua 6,0 mm, queixo
-avança/desce com massa larga (chin_z 7,0 mm), massa baixa da
-bochecha + canto da mandíbula sobe/entrar (arco, não triângulo);
-mechas em C `HF_LOCKCURVE=1` (x 11 mm, abraça a bochecha e a
-ponta abre; dose 1,5 cobre a bochecha, rejeitada); massa labial
-em z menor (`LIP_MASS=0,95` nos dois defaults, rest + delta do
-morph, `MOUTH_LIP_Z=0,001`) contra o focinho no perfil; gate
-A=0,22: default == v11 aprovada e `HF_FACE5=0 HF_LOCKCURVE=0
-HF_LIP_MASS=1,45 HF_MOUTH_LIP_Z=0,0018` reproduzem `e1b4c4ab…`
-byte-idêntico, `cmp` limpo nos dois sentidos; blow funda
-150,9 mm `no_limite`/retirada 45,9 mm, lateral 0,0, dobra
-90,0/2,48°; testes da área + mixer FAILURES 0, 0 SCRIPT ERROR;
-residuais: rampa do focinho e prateleira do queixo no perfil,
-parede olho-boca ainda plana, boca oval rosa no frontal):
-`a28df31679a20833f553b3563a930d18`, 23.127.572 bytes.
-Anterior (rosto-maca: bloco novo
-pós-PROP3 `HF_FACE4=0,55` domo/oco da maçã, afunilar lateral,
-queixo avança/desce, filtro recua, cor quente/sombra COLOR_0;
-maçã `HF_FACE3_APPLE_Z=0,008`/`HF_CHEEK_GEO=1,3`, blush
-concentrado na maçã (cx 42/cy 1,624/rx 25/ry 17 mm, alpha 0,20),
-boca sem placa (`MOUTH_SX_FIX=0,58`, `LIP_MASS=1,45`,
-desat 0,32/deep 0,52, loop0 cor de pele `HF_LOOP0_SKIN=1`),
-mechas sem pilar cinza (`MINT_LOCK_TONE=0,9`, stripe 0,38,
-`LOCKWAVE=2,1`), focinho/queixo (muzzle 5,2/coluna 0,9/
-chin_z 4,2 mm); gate A=0,22: default == v9 aprovada e envs
-antigos + `HF_FACE4=0 HF_LOOP0_SKIN=0` reproduzem `77aad15d…`
-byte-idêntico, `cmp` limpo; blow funda 150,9 mm
-`no_limite`/retirada 45,9 mm, lateral 0,0, dobra 90,0/2,5°;
-rejeitadas: FACE4=1,0 queixo triangular, lockwave forte borda
-recortada, loop0 pálido halo branco; parede/focinho residuais):
-`e1b4c4abe8174f638f4828b151652562`, 23.127.572 bytes.
-Anterior (rosto-prop3: proporção
-fonte `HF_PROP3=1,45` remap vertical ancorado no olho 1,645
-comprime terços médio/inferior — boca +11,1 mm, queixo +16,0 mm,
-nariz/blush/cavidade/dente/língua/canal sobem juntos, buraco da
-pele sobe com a pele, queixo avança 3,6 mm —, mechas laterais
-`HF_LOCKWAVE=1,8` onda/recuo, boca menor `MOUTH_SX_FIX=0,64`;
-gate A=0,22: default == v3 aprovada e `HF_PROP3=0 HF_LOCKWAVE=0
-HF_MOUTH_SX_FIX=0,72` reproduz `8d8a98b3…` byte-idêntico, `cmp`
-limpo; blow funda 150,9 mm `no_limite`/retirada 45,9 mm, lateral
-0,0, dobra 90,0/2,5°; rejeitadas: dose 0,75/1,0 ganho menor,
-parede olho-boca e focinho seguem residuais):
-`77aad15dabc3fd8494066409eec105b1`, 23.127.588 bytes.
-Anterior (rosto-arco: franja em
+Md5 vigente do GLB da árvore (2026-12-22 noite, REVERSÃO por
+ordem de Lucas — "você destruiu o rosto dela" sobre `b403493`:
+folha comparativa mesma câmera/luz `64500ab`×`92d5812`×
+`8b8ed8c`×`c1e160d`×`b403493` provou a atual a pior — rosto
+comprimido, bochecha rosa inchada com banda sob os olhos,
+boca minúscula no fundo do bojo, focinho em cunha no perfil;
+`c1e160d` (rosto-arco) é a menos destruída. GLB + fonte
+`fix_face_source_005hf.py` restaurados de `c1e160d`, perdendo
+as rodadas aa32da5..b403493; gate A=0,22 rebake default ==
+GLB restaurado byte-idêntico, `cmp` limpo. Descrição original
+da base restaurada a seguir. 2026-12-22 rosto-arco: franja em
 arco/mechas na fonte `HF_FRINGE3=1` arco 20 mm/dente 4,5 mm +
 `MINT_FRINGE_SEP=0,25` ponta afunila (era placa -0,7), massa
 vertical olho-boca `HF_FACE3=1` maçã +5 mm/focinho lateral
