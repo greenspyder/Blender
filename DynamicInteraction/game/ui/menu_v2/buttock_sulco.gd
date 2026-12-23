@@ -20,6 +20,8 @@ extends RefCounted
 
 # Frente 8: casaco/calcinha seguem o mesmo campo, senao a pele
 # corrigida (coroas/paredes) vaza pela roupa (fenda/slits).
+## Interruptor p/ sonda/render (antes/depois sem recompilar a pose).
+static var enabled := true
 const FIELD_ROLES := ["body_011", "dress_001", "body_010", "panties_001"]
 const DOSE := {
 	"base": 1.0, "titjob": 1.0, "opening": 0.38, "amazon": 0.9, # opening: so normais/AO do sulco, sem deslocar a casca boa
@@ -31,6 +33,8 @@ static func _gauss(v: float, c: float, s: float) -> float:
 	return exp(-0.5 * t * t)
 
 static func apply_to_model(model: Node3D, pose_id: String) -> int:
+	if not enabled:
+		return 0
 	if model == null:
 		return 0
 	if model.has_meta("buttock_sulco_applied"):
@@ -160,7 +164,7 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 			# centro e lateral, some no centro) — a reta antiga
 			# lia linha horizontal atravessando a bunda.
 			var dobra_y := 0.812 + extra * (1.50 * ax * ax - 0.012)
-			var dobra := _gauss(v.y, dobra_y, 0.026) * _gauss(ax, 0.135, 0.075)
+			var dobra := _gauss(v.y, dobra_y, 0.052) * _gauss(ax, 0.135, 0.095) # perfil2: sigma dobrado, pinca estreita lia leque diagonal
 			if pose_id == "opening":
 				# Dobra curva sob cada banda (ref b1/81): sombra da
 				# dobra quebra o plano triangular da face inferior.
@@ -168,7 +172,7 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 			if extra > 0.0:
 				dobra_y = 0.808 + 1.35 * pow(ax - 0.105, 2.0)
 				dobra = _gauss(v.y, dobra_y, 0.020) * _gauss(ax, 0.105, 0.068)
-			d.z += (0.013 + 0.012 * extra) * dobra
+			d.z += (0.006 + 0.012 * extra) * dobra # perfil2 13->6mm
 			d.y += (0.004 + 0.007 * extra) * dobra
 			# Sino baixo afunila: quadril nao funde com a coxa
 			var sino := smoothstep(0.175, 0.255, ax) \
@@ -215,7 +219,7 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 					nn.y += 0.10 * ((v.y - 0.935) / 0.105) * lw
 					nn.z -= 0.05 * lw
 				nn.z -= (0.30 + 0.35 * extra) * coroa * dose * soft
-				nn.y -= ((0.04 if pose_id == "opening" else 0.45) + 0.40 * extra) * dobra * dose * soft # 0.0.5cd mancha coxa opening mais suave # malha58 dobra nao vira mancha na coxa
+				nn.y -= ((0.04 if pose_id == "opening" else 0.18) + 0.40 * extra) * dobra * dose * soft # perfil2 0.45->0.18 # 0.0.5cd mancha coxa opening mais suave # malha58 dobra nao vira mancha na coxa
 				nn.y += 0.10 * _gauss(ax, 0.10, 0.06) * _gauss(v.y, 1.05, 0.06) * dose
 				if extra > 0.0:
 					# Normais esfericas por banda: radial do centro
@@ -228,7 +232,7 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 			if has_col:
 				var ao_k := 0.30 + 0.18 * extra
 				var ao_s := 0.024
-				var dobra_k := 0.18 + 0.02 * extra
+				var dobra_k := 0.08 + 0.02 * extra # perfil2 0.18->0.08
 				if pose_id == "opening":
 					# R4: AO central 0.55->0.35 — o disco interior do patch
 					# (vcol salmao assado) lia blob marrom escuro; ref 81 e
