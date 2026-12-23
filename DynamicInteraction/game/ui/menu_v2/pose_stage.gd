@@ -1699,7 +1699,18 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			_mouth_contact.jaw(mouth_phys, _face_dt)
 			_mouth_out = _mouth_contact.step(
 				{"tongue_out": shallow}, {}, _face_dt)
-			_expr.apply(_expr_sinais, clampf(mouth_phys, 0.0, 1.0), contato_lid,
+			# Selo segue a secao real da haste no plano labial:
+			# na funda a secao comprimida e menor e o morph cheio
+			# abria o anel alem dela (donut frontal vazio, folha
+			# selo-eixo 2026-12-23); dose cai com a profundidade
+			# medida, retirada (46 mm) mantem o selo cheio.
+			# HASTE_DEEP=1 volta a dose cheia nas duas fases.
+			var deep_dose := float(OS.get_environment("HASTE_DEEP")) \
+				if OS.get_environment("HASTE_DEEP") != "" else 0.85
+			var mouth_dose := clampf(mouth_phys, 0.0, 1.0) * lerpf(1.0,
+				deep_dose, smoothstep(0.040, 0.130,
+					float(_canal_state.get("depth", 0.0))))
+			_expr.apply(_expr_sinais, mouth_dose, contato_lid,
 				contato_bochecha)
 		# 0.0.5fg sonda: fio rosa vertical na bochecha era o
 		# arco lateral do LipRing; com a fenda/bolsa na fonte

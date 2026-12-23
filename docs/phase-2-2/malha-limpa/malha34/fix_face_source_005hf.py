@@ -2297,6 +2297,77 @@ if E("REBUILD_BOCA", 1):
             print("SEAL radial gap min mm", round(_gaps[0][0] * 1000, 2), "which", _gaps[0][1], "w", _gaps[0][2], "loop", _gaps[0][3])
         print("Rebuilt boca.fonte cleanly: neutral slit + open shaft bag")
 
+    # boca.anel (2026-12-23 selo-eixo): massa labial com topologia
+    # propria (7 loops x 48 seg) ao redor do centro do selo
+    # (-4 mm, eixo real medido na funda); repouso recolhido atras
+    # da boca.fonte (neutra intacta), morph boca_haste emerge e
+    # abre no raio da haste -- o mixer dirige pelo contato, e a
+    # dose runtime cai com a profundidade (secao funda menor:
+    # donut frontal era morph cheio alem da secao). Peso de pele
+    # rasgava o anel: rigido no osso da cabeca, material proprio.
+    # HF_MOUTH_RING=0 reproduz o GLB anterior byte-identico.
+    if E("MOUTH_RING", 1):
+        _rseg = 48
+        # (r repouso, z repouso, ry aberto, z topo aberto,
+        #  cor canto, cor centro) -- canto funde na pele, centro
+        #  labial saturado le o selo na retirada sem donut.
+        _rprof = [
+            (0.0125, 0.0629, 0.0385, 0.118, (0.960, 0.800, 0.740), (0.960, 0.781, 0.721)),
+            (0.0118, 0.0659, 0.0360, 0.128, (0.958, 0.765, 0.705), (0.950, 0.720, 0.660)),
+            (0.0110, 0.0686, 0.0338, 0.137, (0.956, 0.746, 0.688), (0.940, 0.620, 0.570)),
+            (0.0103, 0.0704, 0.0318, 0.143, (0.952, 0.731, 0.675), (0.920, 0.540, 0.500)),
+            (0.0094, 0.0692, 0.0290, 0.139, (0.876, 0.616, 0.570), (0.720, 0.310, 0.290)),
+            (0.0091, 0.0653, 0.0280, 0.126, (0.757, 0.546, 0.506), (0.380, 0.110, 0.110)),
+            (0.0084, 0.0593, 0.0260, 0.106, (0.687, 0.521, 0.482), (0.180, 0.040, 0.040)),
+        ]
+        _rcx = E("MOUTH_RING_CX", -0.004)
+        _rv, _rc, _ri, _rd = [], [], [], []
+        for _li, (_rr, _rz, _ry, _rzt, _rcol, _rcolc) in enumerate(_rprof):
+            for _k in range(_rseg):
+                _a = 2.0 * math.pi * _k / _rseg
+                _ca, _sa = math.cos(_a), math.sin(_a)
+                _rv.append([_rcx + _ca * _rr, 1.588 + _sa * _rr * 0.985, _rz])
+                _cf = abs(_sa) ** 1.5
+                _rc.append([_rcol[i] * (1.0 - _cf) + _rcolc[i] * _cf
+                            for i in range(3)] + [1.0])
+                _ox = _rcx + _ca * _ry * 0.936
+                _oy = 1.5865 + _sa * _ry
+                _oz = _rzt - 0.020 * _ca * _ca
+                _rd.append([_ox - _rv[-1][0], _oy - _rv[-1][1], _oz - _rz])
+        for _r in range(len(_rprof) - 1):
+            for _k in range(_rseg):
+                _a0 = _r * _rseg + _k
+                _b0 = _r * _rseg + (_k + 1) % _rseg
+                _ri += [_a0, _b0, _a0 + _rseg, _b0, _b0 + _rseg, _a0 + _rseg]
+        _rmat = add_mat("rosto.boca.anel", [1.0, 1.0, 1.0, 1.0],
+                        rough=0.55, unlit=False)
+        _rp = make_prim(np.array(_rv), np.array(_ri), _rmat,
+                        colors=np.array(_rc), flat_normal=False)
+        def _rnrms(P):
+            P = np.asarray(P, dtype="f4")
+            tri = np.asarray(_ri).reshape(-1, 3)
+            n = np.zeros_like(P)
+            fn = np.cross(P[tri[:, 1]] - P[tri[:, 0]],
+                          P[tri[:, 2]] - P[tri[:, 0]])
+            for k in range(3):
+                np.add.at(n, tri[:, k], fn)
+            ln = np.linalg.norm(n, axis=1, keepdims=True)
+            return np.where(ln > 1e-9, n / np.maximum(ln, 1e-9),
+                            np.array([0, 0, 1.0], "f4"))
+        _rd_a = np.asarray(_rd, dtype="f4")
+        _rp["targets"] = [dict(
+            POSITION=add_acc(_rd_a, "VEC3", 5126),
+            NORMAL=add_acc((_rnrms(np.asarray(_rv, dtype=float) + _rd_a)
+                            - _rnrms(_rv)).astype("f4"), "VEC3", 5126))]
+        g["meshes"].append(dict(name="boca.anel", primitives=[_rp],
+                                extras=dict(targetNames=["boca_haste"])))
+        _arm = next(n for n in g["nodes"]
+                    if n.get("name") == "ArmatureHibana")
+        g["nodes"].append(dict(name="boca.anel",
+                               mesh=len(g["meshes"]) - 1, skin=0))
+        _arm.setdefault("children", []).append(len(g["nodes"]) - 1)
+        print("MOUTH_RING anel loops", len(_rprof), "seg", _rseg)
+
     # Retract legacy head.002 mouth/tongue/teeth/skin.lips deep behind boca.fonte so nothing pokes at rest.
     if _sc:
         for _pr in g["meshes"][HEAD]["primitives"]:

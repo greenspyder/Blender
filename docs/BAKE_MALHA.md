@@ -57,6 +57,22 @@ defaults do repo, byte-idêntico ao GLB da árvore
 Rebake duplo byte-idêntico `f575301745680b5eeb7baafc3ef82bd3`;
 BIN idêntico a `0d5d318d`; folha dois drives idêntica à da
 árvore anterior.
+**`boca.anel` (2026-12-23, selo-eixo):** massa labial com
+topologia própria (7 loops × 48 seg, centro −4 mm = eixo real
+medido na funda, repouso recolhido atrás da `boca.fonte`,
+morph `boca_haste` emerge no raio da haste, rígida no osso da
+cabeça — peso de pele rasgava, material próprio
+`rosto.boca.anel`). Donut frontal da varG era morph cheio além
+da seção comprimida da funda, não haste fora do centro:
+deslocar a mira +11 mm centrava o `SEALFRAME` mas lateral
+0,14→10,65 mm e a massa marrom voltava a cobrir a boca.
+Correção é contato runtime: dose do morph cai com a
+profundidade medida (funda ×0,85, retirada cheia,
+`HASTE_DEEP=1` = dose cheia). Rebake `A=0,22` default
+byte-idêntico ao GLB da árvore
+(`5d2d620b8da279a8fd137b7e3e0d43de`);
+`HF_MOUTH_RING=0` reproduz `f5753017…` byte-idêntico
+(gate dois sentidos).
 **Etapa final `BUTT_ARC=1,5` (2026-12-23, nádegas perfil):** arco de
 perfil só em z por altura de repouso (x/y intocados = frente/trás
 preservadas), depois do `FACE_FIX`; `BUTT_ARC=0` é sonda.
