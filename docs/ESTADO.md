@@ -1,6 +1,6 @@
 # Estado vigente ROSE
 
-Estado: vigente (2026-12-22, rascunhado sobre a ponta `fda54382`).
+Estado: vigente (2026-12-22 noite, atualizado sobre a ponta `b6e7a50`).
 Este documento é o dono único de: ponta/foco, medidas que não
 regridem, decisões pendentes e residuais nomeados. Um fato, um dono —
 receita de teste mora em `RODAR_E_TESTAR.md`, folha em `FOLHA.md`,
@@ -12,7 +12,7 @@ no mesmo tipo de commit ou declare a divergência.
 
 - Repo `greenspyder/Blender`, branch `rose/menu-v2`. A ponta muda a
   cada rodada: confira `ls-remote` antes de agir; worktree velha
-  não é a ponta. (Ponta ao escrever: `fda54382`, só-de-docs.)
+  não é a ponta. (Ponta ao escrever: `b6e7a50`.)
 - Hibana, Menu V2 (`DynamicInteraction/game/`, Godot 4.7.2).
   V1/BUBUROSTO/Burnice: legado preservado, não é o foco.
 - Foco vigente (Lucas, 2026-12-21): terminar só a `blow_grossa`,
@@ -52,6 +52,29 @@ mede e relatório que provou o valor.
   isso está bem: não encolher além do autorizado nem passar do
   limite anatômico pra zerar.
 - Prova no Galaxy S25: pendente; sem ela 0.1/0.0.5 seguem abertos.
+
+## Noite 2026-12-22 (cadeia local, rosto forma intocado)
+
+- Rosto revertido pra base `c1e160d` depois que doses de silhueta
+  destruíram a forma (julgamento de Lucas); **nenhuma rodada de
+  forma do rosto até palavra dele — rosto fica pro Grok**. Porte
+  Claude r4 ligado em runtime (`f6517f8`): olho (piscar/pálpebra),
+  boca (língua por contato), saliva (ponte física).
+- Saliva lê no still (`b80db16`): fio com contas sob a haste +
+  gota pendente que forma pelo filme, destaca por volume capilar
+  (~55 mm³), cai pela gravidade e achata no peito. Fio deitado na
+  haste camufla (diff ~100 px mesmo extremo) — âncora é lábio
+  inferior → parte de baixo da haste exposta.
+- Gaze tem consumidor (`d6a1f79`): íris desliza sobre o branco na
+  superfície `rosto.olho.claude.eye` da `head_002` (a `head_009`
+  antiga fica atrás; shader precisa `cull_disabled`, olho longe é
+  espelhado). Teto 1,1 mm; semicerrado intacto.
+- `blow` herdada padronizada (`b6e7a50`): mesmo perfil de volume
+  conservado da `blow_grossa`, compressão antiga (massa sumindo)
+  removida; dobra escalada ×0,18 (curva cheia expunha a glande).
+- Selo em anel rejeitado na folha: disco radial com perfil de anel
+  lê bolha sobre a haste em duas doses; selo vigente segue o disco
+  suave combo1. Próxima rota do selo não é dose de disco.
 
 ## Residuais nomeados (não redescobrir, não generalizar entre poses)
 

@@ -1,6 +1,6 @@
 # Índice da documentação ROSE
 
-Estado: vigente (2026-12-22, atualizado sobre a ponta `273851c4`; criado sobre `8130701a`).
+Estado: vigente (2026-12-22, atualizado sobre a ponta `b6e7a50`; criado sobre `8130701a`).
 Um fato, um dono: este índice só diz onde cada assunto mora e o que
 ainda vale. Comece por [`../AGENTS.md`](../AGENTS.md).
 
