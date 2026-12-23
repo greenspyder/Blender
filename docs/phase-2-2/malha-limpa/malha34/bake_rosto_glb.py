@@ -3059,3 +3059,204 @@ if E('SHELL_MORPH', 1) or E('SHELL_MORPH_ZERO', 0):
     print('SHELL_MORPH etapa final aplicada dose', _dose10,
           'zero', E('SHELL_MORPH_ZERO', 0), 'smooth', _sm10,
           'verts', _moved10, OUT)
+
+# Faixas rosa laterais amazon (2026-12-23, ponta-amazon): sonda
+# surf0red mostra fenda (buraco) na prim0 no quadril lateral dos
+# dois lados; surf1off mantem a faixa e morphoff tambem = dono e
+# o corte da prim0 (borda superior y~1,02 vs componente inferior
+# y~0,95-0,98 x~0,21-0,26 (sonda vermelha: ponte na cadeia
+# costas/frente pousa acima da faixa, com espinhos, rejeitada)), coberto pela casca prim1
+# no bind e aberto na amazon quando a casca se separa; o rosa e o
+# interior double-sided visto pela fenda. Correcao na fonte:
+# ponte de pele na prim0 entre as cadeias (fileiras = cadeia de
+# costas, frente interpolada na linha de borda, attrs/pesos/
+# deltas interpolados), recuada HIP_BRIDGE_INSET mm pra ficar
+# sob a casca nas outras poses. HIP_BRIDGE=0 reproduz o gate
+# anterior (d4a049c6) byte-identico.
+if E('HIP_BRIDGE', 1):
+    _inset11 = E('HIP_BRIDGE_INSET', 4) / 1000.0
+    _d11 = open(OUT, 'rb').read()
+    _ln11 = struct.unpack('<I', _d11[12:16])[0]
+    _g11 = json.loads(_d11[20:20 + _ln11])
+    _off11 = 20 + _ln11
+    _bln11 = struct.unpack('<I', _d11[_off11:_off11 + 4])[0]
+    _bin11 = bytearray(_d11[_off11 + 8:_off11 + 8 + _bln11])
+    def _acc11(i):
+        a = _g11['accessors'][i]
+        bv = _g11['bufferViews'][a['bufferView']]
+        comp = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3,
+                'VEC4': 4}[a['type']]
+        dt = {5126: 'f4', 5123: 'u2', 5125: 'u4',
+              5121: 'u1'}[a['componentType']]
+        stride = bv.get('byteStride',
+                        comp * np.dtype(dt).itemsize)
+        base = bv.get('byteOffset', 0) + a.get('byteOffset', 0)
+        return np.lib.stride_tricks.as_strided(
+            np.frombuffer(bytes(_bin11), dtype=dt, count=1,
+                          offset=base),
+            shape=(a['count'], comp),
+            strides=(stride, np.dtype(dt).itemsize)).copy()
+    _node11 = [n for n in _g11['nodes']
+               if n.get('name') == 'body.011'][0]
+    _pr11 = _g11['meshes'][_node11['mesh']]['primitives'][0]
+    _full11 = {k: _acc11(v).astype(float)
+               for k, v in _pr11['attributes'].items()
+               if k != 'JOINTS_0'}
+    _jnt11 = _acc11(_pr11['attributes']['JOINTS_0'])
+    _tgt11 = [{k: _acc11(v).astype(float) for k, v in t.items()}
+              for t in _pr11['targets']]
+    _idx11 = _acc11(_pr11['indices']).ravel().reshape(-1, 3)
+    _pos11 = _full11['POSITION']
+    # borda soldada da prim0
+    _keys11 = {}
+    _rep11 = np.zeros(len(_pos11), dtype=int)
+    for _i, _q in enumerate(_pos11):
+        _rep11[_i] = _keys11.setdefault(
+            tuple(np.round(_q, 5)), _i)
+    _ec11 = {}
+    for _a, _b, _c in _idx11:
+        _t = (_rep11[_a], _rep11[_b], _rep11[_c])
+        if len(set(_t)) < 3:
+            continue
+        for _x, _y in ((_t[0], _t[1]), (_t[1], _t[2]),
+                       (_t[2], _t[0])):
+            _e = tuple(sorted((int(_x), int(_y))))
+            _ec11[_e] = _ec11.get(_e, 0) + 1
+    _bnd11 = set()
+    for _e, _c in _ec11.items():
+        if _c == 1:
+            _bnd11.update(_e)
+    _new11 = {k: [] for k in _full11}
+    _newj11 = []
+    _newt11 = [{k: [] for k in t} for t in _tgt11]
+    _tris11 = [tuple(int(v) for v in t) for t in _idx11]
+    _base11 = len(_pos11)
+    _added11 = 0
+    def _chain11(chain, z):
+        # interpola (pos, vertice mais proximo) da cadeia por z
+        if z <= _pos11[chain[0]][2]:
+            return _pos11[chain[0]], chain[0]
+        if z >= _pos11[chain[-1]][2]:
+            return _pos11[chain[-1]], chain[-1]
+        for _i in range(len(chain) - 1):
+            _za, _zb = _pos11[chain[_i]][2], _pos11[chain[_i + 1]][2]
+            if _za <= z <= _zb:
+                _t = (z - _za) / max(1e-9, _zb - _za)
+                return (_pos11[chain[_i]] * (1 - _t)
+                        + _pos11[chain[_i + 1]] * _t,
+                        chain[_i] if _t < 0.5 else chain[_i + 1])
+        return _pos11[chain[-1]], chain[-1]
+    for _s in (1, -1):
+        _top = sorted(
+            [v for v in _bnd11
+             if _pos11[v][0] * _s > 0.18
+             and 1.01 < _pos11[v][1] < 1.035
+             and -0.03 < _pos11[v][2] < 0.07],
+            key=lambda v: _pos11[v][2])
+        _bot = sorted(
+            [v for v in _bnd11
+             if _pos11[v][0] * _s > 0.20
+             and 0.94 < _pos11[v][1] < 0.99
+             and -0.03 < _pos11[v][2] < 0.05],
+            key=lambda v: _pos11[v][2])
+        if len(_top) < 2 or len(_bot) < 2:
+            continue
+        _rows = []
+        for _u in (0.0, 0.5, E('HIP_BRIDGE_EXTEND', 1.3)):
+            _row = []
+            for _z in (-0.02, 0.0, 0.015, 0.03, 0.05):
+                _tp, _tv = _chain11(_top, _z)
+                _bp, _bv2 = _chain11(_bot, _z)
+                _p = (_tp * (1 - _u) + _bp * _u).copy()
+                _p[0] -= _s * _inset11
+                _src = _tv if _u < 0.5 else _bv2
+                _oth = _bv2 if _u < 0.5 else _tv
+                _w = _u if _u < 0.5 else 1 - _u
+                for _k in _full11:
+                    if _k == 'POSITION':
+                        _new11[_k].append(_p)
+                    elif _k == 'NORMAL':
+                        _n = _full11[_k][_src] * (1 - _w) \
+                            + _full11[_k][_oth] * _w
+                        _new11[_k].append(
+                            _n / (np.linalg.norm(_n) + 1e-9))
+                    elif _k == 'WEIGHTS_0':
+                        _ww = _full11[_k][_src] * (1 - _w) \
+                            + _full11[_k][_oth] * _w
+                        _new11[_k].append(
+                            _ww / max(1e-9, _ww.sum()))
+                    elif _k == 'COLOR_0' and E('HIP_BRIDGE_RED', 0):
+                        _new11[_k].append(np.array([1.0, 0.0, 0.0]))
+                    else:
+                        _new11[_k].append(
+                            _full11[_k][_src] * (1 - _w)
+                            + _full11[_k][_oth] * _w)
+                _newj11.append(_jnt11[_src])
+                for _ti in range(len(_tgt11)):
+                    for _k in _tgt11[_ti]:
+                        _newt11[_ti][_k].append(
+                            _tgt11[_ti][_k][_src] * (1 - _w)
+                            + _tgt11[_ti][_k][_oth] * _w)
+                _row.append(_base11 + _added11)
+                _added11 += 1
+            _rows.append(_row)
+        for _r in range(len(_rows) - 1):
+            for _ci in range(4):
+                _a, _b = _rows[_r][_ci], _rows[_r][_ci + 1]
+                _c, _dd = _rows[_r + 1][_ci], \
+                    _rows[_r + 1][_ci + 1]
+                if _s > 0:
+                    _tris11 += [(_a, _b, _c), (_b, _dd, _c)]
+                else:
+                    _tris11 += [(_a, _c, _b), (_b, _c, _dd)]
+    def _add11(rows, typ, ctype, dt):
+        while len(_bin11) % 4:
+            _bin11.append(0)
+        raw = np.array(rows, dtype=dt).tobytes()
+        bo = len(_bin11)
+        _bin11.extend(raw)
+        _g11['bufferViews'].append(
+            {'buffer': 0, 'byteOffset': bo,
+             'byteLength': len(raw)})
+        a = {'bufferView': len(_g11['bufferViews']) - 1,
+             'componentType': ctype, 'count': len(rows),
+             'type': typ}
+        if typ == 'VEC3' and ctype == 5126:
+            a['min'] = [float(v) for v in np.min(rows, axis=0)]
+            a['max'] = [float(v) for v in np.max(rows, axis=0)]
+        _g11['accessors'].append(a)
+        return len(_g11['accessors']) - 1
+    _comp11 = {1: 'SCALAR', 2: 'VEC2', 3: 'VEC3', 4: 'VEC4'}
+    for _k in list(_pr11['attributes'].keys()):
+        if _k == 'JOINTS_0':
+            _arr = np.vstack([_jnt11,
+                              np.array(_newj11, dtype='u2')])
+            _pr11['attributes'][_k] = _add11(
+                _arr.astype('u2'), 'VEC4', 5123, 'u2')
+        else:
+            _arr = np.vstack([_full11[_k],
+                              np.array(_new11[_k])])
+            _pr11['attributes'][_k] = _add11(
+                _arr.astype('f4'), _comp11[_arr.shape[1]],
+                5126, 'f4')
+    for _ti, _t in enumerate(_pr11['targets']):
+        for _k in list(_t.keys()):
+            _arr = np.vstack([_tgt11[_ti][_k],
+                              np.array(_newt11[_ti][_k])])
+            _t[_k] = _add11(_arr.astype('f4'), 'VEC3',
+                            5126, 'f4')
+    _pr11['indices'] = _add11(
+        np.array(_tris11, dtype='u4').reshape(-1, 1),
+        'SCALAR', 5125, 'u4')
+    _g11['buffers'][0]['byteLength'] = len(_bin11)
+    _js11 = json.dumps(_g11, separators=(',', ':')).encode()
+    _js11 += b' ' * ((-len(_js11)) % 4)
+    with open(OUT, 'wb') as _f:
+        _f.write(b'glTF' + struct.pack(
+            '<II', 2, 12 + 8 + len(_js11) + 8 + len(_bin11)))
+        _f.write(struct.pack('<I', len(_js11)) + b'JSON'
+                 + _js11)
+        _f.write(struct.pack('<I', len(_bin11)) + b'BIN\x00')
+        _f.write(bytes(_bin11))
+    print('HIP_BRIDGE etapa final aplicada inset_mm',
+          _inset11 * 1000, 'verts+', _added11, OUT)

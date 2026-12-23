@@ -247,6 +247,23 @@ Residual: ponta amazon degrau, dedos contorno preto, lateral
 ride 22,2/amazon 16,4, cacos rosa cum. Armadilha: quota cheia
 faz bake/import falhar (errno 122) -- GLB/imported em /tmp,
 conferir mtime do `.scn`.
+**Faixas rosa laterais amazon `HIP_BRIDGE=1` default
+(2026-12-23, ponta-amazon):** sonda surf0red = fenda (buraco)
+na prim0 no quadril lateral dos dois lados, surf1off/morphoff
+mantem a faixa = corte da prim0 entre borda superior y~1,02 e
+componente inferior y~0,95-0,98 x~0,21-0,26, coberto pela
+casca prim1 no bind e aberto na amazon; rosa = interior
+double-sided pela fenda. Ponte de pele na prim0 (grade 3x5 por
+z, attrs/pesos/deltas interpolados, recuo
+`HIP_BRIDGE_INSET=4` mm, extensao inferior 1,3; ponte
+costas/frente pousou acima da faixa com espinhos, rejeitada;
+sonda vermelha localizou). Folha: faixas somem amazon
+tras/perfil, frente/blow diff 0, opening/ride/cum/ass sem
+regressao visivel, medidas intactas. GLB da arvore
+`7f775a2d...`; `HIP_BRIDGE=0` reproduz `d4a049c6...`
+byte-identico (gate dois sentidos, A=0,22). Residual: ponta
+amazon degrau, dedos contorno preto cum, lateral
+ride 22,2/amazon 16,4, cacos rosa cum.
 **Teto do relevo do sulco (2026-12-23, sulco-relief):**
 `SULCO_RELIEF` 1,6/2,2 e largura do assento `SULCO_HW`
 1,4/1,7 (novo env, default 1 = gate `ba4cfdda...`
