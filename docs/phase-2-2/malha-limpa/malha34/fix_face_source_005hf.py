@@ -1151,6 +1151,15 @@ if _f3:
 # luz ler a forma. Boca/olho/queixo intactos (mascaras longe do
 # centro da boca e da orbita); blush/nariz/franja abaixo gateados
 # pelo mesmo env. HF_WALL3=0 = anterior byte-identico.
+# Beleza parede/olho/nariz/blush/franja (2026-12-23 massa34):
+# parede longa ainda placa, olho fenda na funda, nariz traco,
+# blush disco fraco, franja placa. Sem compressao/maca/dose de
+# silhueta/afunilar (destruiu 22/12): so relevo+cor na parede
+# (maca/vale/oco/ponte mais legiveis), olho maior (semicerrado
+# segue morph de contato), nariz mais macio/estreito, blush
+# difuso largo, franja mechas mais separadas. HF_BEAUTY5=0
+# reproduz o anterior byte-identico (delta zero em cada dose).
+_b5 = E("BEAUTY5", 1.0)
 _w3 = E("WALL3", 1.0) # default boca-fonte-local3; 0 = anterior
 if _w3:
     _pp = pos_arr.astype(np.float64)
@@ -1171,10 +1180,10 @@ if _w3:
     _bridge3 = np.exp(-0.5 * (_pp[:, 0] / 0.007) ** 2) \
         * np.exp(-0.5 * ((_pp[:, 1] - 1.648) / 0.018) ** 2) * _fr
     _bside3 = _wg(0.012, 0.005, 1.640, 0.016)
-    _dz3 = (E("WALL3_APPLE_Z", 0.0032) * _apple3
-            - E("WALL3_HOLLOW_Z", 0.0012) * _hollow3
-            - E("WALL3_VALLEY_Z", 0.0014) * _valley3
-            + E("WALL3_BRIDGE_Z", 0.0016) * _bridge3
+    _dz3 = (E("WALL3_APPLE_Z", 0.0032 + 0.0013 * _b5) * _apple3
+            - E("WALL3_HOLLOW_Z", 0.0012 + 0.0006 * _b5) * _hollow3
+            - E("WALL3_VALLEY_Z", 0.0014 + 0.0006 * _b5) * _valley3
+            + E("WALL3_BRIDGE_Z", 0.0016 + 0.0008 * _b5) * _bridge3
             - E("WALL3_BSIDE_Z", 0.0012) * _bside3)
     _pp[:, 2] += _w3 * _dz3
     pos_arr = _pp.astype(np.float32)
@@ -1182,7 +1191,7 @@ if _w3:
     # banda lateral dura suavizada (so levanta onde esta escura)
     _ca = np.asarray(new_col, dtype=np.float64)
     # varA shade 1,0 sujava cinza; B 0,5 limpa
-    _sh3 = E("WALL3_SHADE", 0.5) * np.clip(
+    _sh3 = E("WALL3_SHADE", 0.5 + 0.15 * _b5) * np.clip(
         0.10 * _valley3 + 0.09 * _hollow3 + 0.07 * _bside3
         + 0.05 * _wg(0.045, 0.026, 1.652, 0.008), 0.0, 0.20)
     _ca = _ca * (1.0 - (_w3 * _sh3)[:, None]
@@ -1323,7 +1332,7 @@ ed = np.load(EYE_NPZ)
 EYE_X = E("EYE_X", 0.0410)
 EYE_Y = E("EYE_Y", 1.645)
 EYE_SX = E("EYE_SX", 1.26)
-EYE_SY = E("EYE_SY", 0.72)
+EYE_SY = E("EYE_SY", 0.72 + 0.08 * _b5)
 BROW_DY = E("BROW_DY", 0.023)
 BROW_SY = E("BROW_SY", 0.26)
 BROW_SX = E("BROW_SX", 0.86)
@@ -1341,7 +1350,7 @@ def eye_cols(p_raw):
     c = c * (1.0 - 0.34 * band[:, None]) + np.array([0.78, 0.58, 0.56]) * 0.34 * band[:, None]
     t0 = E("IRIS_T0", 0.0018)
     rx = E("IRIS_RX", 0.0112)
-    ry = E("IRIS_RY", 0.0108)
+    ry = E("IRIS_RY", 0.0108 + 0.0012 * _b5)
     dd = np.column_stack([s / rx, (t - t0) / ry])
     r = np.linalg.norm(dd, axis=1)
     v = np.clip((t - (t0 - ry)) / (2.0 * ry), 0.0, 1.0)
@@ -1562,7 +1571,7 @@ for p in g["meshes"][HEAD]["primitives"]:
             # ponte: linha do nariz estica p/ cima a partir da ponta
             _ny = 1.631 + E("NOSE_DY", -0.005)
             vp[:, 1] = _ny + (vp[:, 1] - _ny) * E("NOSE3_SY", 1.1) # local5; 1,35 = anterior
-            vp[:, 0] *= E("NOSE3_SX", 0.85) # local5 gancho menor; 1,2 = anterior
+            vp[:, 0] *= E("NOSE3_SX", 0.85 - 0.07 * _b5) # local5 gancho menor; 1,2 = anterior
         nz = skin_z_at(vp[:, :2])
         vp[:, 2] = nz + (E("NOSE_TIP_ZOFF", 0.0006) if nm == "rosto.face_nose_tip" else E("NOSE_ZOFF", 0.0008))
         write_acc(p["attributes"]["POSITION"], vp.astype("f4"))
@@ -1590,8 +1599,8 @@ for p in g["meshes"][HEAD]["primitives"]:
             _sd = 1.0 if vp[:, 0].mean() >= 0 else -1.0
             _cx = _sd * E("BLUSH_CX", 0.037)
             _cy = E("BLUSH_CY", 1.618 + 0.004 * min(_w3, 1.0)) # WALL3: sobre a maca alta
-            _rx = E("BLUSH_RX", 0.034 + 0.004 * min(_w3, 1.0))
-            _ry = E("BLUSH_RY", 0.024 + 0.002 * min(_w3, 1.0))
+            _rx = E("BLUSH_RX", 0.034 + 0.004 * min(_w3, 1.0) + 0.004 * _b5)
+            _ry = E("BLUSH_RY", 0.024 + 0.002 * min(_w3, 1.0) + 0.003 * _b5)
             _u = (vp[:, 0] - vp[:, 0].min()) / max(vp[:, 0].max() - vp[:, 0].min(), 1e-9) * 2.0 - 1.0
             _v = (vp[:, 1] - vp[:, 1].min()) / max(vp[:, 1].max() - vp[:, 1].min(), 1e-9) * 2.0 - 1.0
             # Disco: comprime cantos do retangulo p/ elipse (sqrt map).
@@ -1634,10 +1643,10 @@ for p in g["meshes"][HEAD]["primitives"]:
                     _dx = (vp[:, 0] - _cx) / _rx
                     _dy = (vp[:, 1] - _cy) / _ry
                     _r2 = np.clip(_dx * _dx + _dy * _dy, 0.0, 1.0)
-                    _fall = (1.0 - _r2) ** E("BLUSH_FALLOFF", 3.2 - 1.0 * min(_w3, 1.0))
+                    _fall = (1.0 - _r2) ** E("BLUSH_FALLOFF", 3.2 - 1.0 * min(_w3, 1.0) - 0.6 * _b5)
                     _bc[:, :3] = 1.0
                     # cena neutra sombreada: alpha 0,22/falloff 3,2 (disco lia redondo)
-                    _bc[:, 3] = E("BLUSH_ALPHA_MAX", 0.16 + 0.14 * min(_w3, 1.5)) * _fall # WALL3 alpha le sem disco
+                    _bc[:, 3] = E("BLUSH_ALPHA_MAX", 0.16 + 0.14 * min(_w3, 1.5) - 0.04 * _b5) * _fall # WALL3 alpha le sem disco
                     write_acc(p["attributes"]["COLOR_0"], _bc.astype("f4"))
                     print("Blush radial cx", _cx, "cy", _cy, "rx", _rx,
                           "ry", _ry, "alpha_max", _bc[:, 3].max(),
@@ -2477,7 +2486,7 @@ for r in np.unique(roots):
     if c[1] > 1.66 and c[2] > 0.04:
         bw = np.clip((1.70 - mv[m, 1]) / 0.04, 0.0, 1.0)
         mv[m, 1] += _fringe_trim * h * bw * bw
-        _sep = E("MINT_FRINGE_SEP", 0.25 + 0.20 * min(_w3, 1.0)) # WALL3 mecha afunila, sem placa
+        _sep = E("MINT_FRINGE_SEP", 0.25 + 0.20 * min(_w3, 1.0) + 0.17 * _b5) # WALL3 mecha afunila, sem placa
         mv[m, 0] += (c[0] - mv[m, 0]) * _sep * bw * bw
         mv[m, 2] += E("MINT_FRINGE_ZSEP", 0.0) * (h - 0.5) * bw
         continue
@@ -2510,8 +2519,8 @@ if _fg3:
     _bw2 = np.clip((1.705 - mv[:, 1]) / 0.040, 0.0, 1.0) ** 2 \
         * ss(0.090, 0.130, mv[:, 2]) * ss(1.640, 1.675, mv[:, 1])
     _tooth = (0.5 + 0.5 * np.cos(mv[:, 0] * 2.0 * np.pi
-                                  / E("FRINGE3_PERIOD", 0.021 - 0.004 * min(_w3, 1.0)))) ** 2
-    mv[:, 1] -= _fg3 * E("FRINGE3_TIP", 0.0045 + 0.0025 * min(_w3, 1.0)) * _tooth * _bw2
+                                  / E("FRINGE3_PERIOD", 0.021 - 0.004 * min(_w3, 1.0) - 0.003 * _b5))) ** 2
+    mv[:, 1] -= _fg3 * E("FRINGE3_TIP", 0.0045 + 0.0025 * min(_w3, 1.0) + 0.0020 * _b5) * _tooth * _bw2
     mv[:, 2] += _fg3 * E("FRINGE3_CURL_Z", 0.006 + 0.003 * min(_w3, 1.0)) * _bw
     print("FRINGE3", _fg3, "bw_max", float(_bw.max()))
 

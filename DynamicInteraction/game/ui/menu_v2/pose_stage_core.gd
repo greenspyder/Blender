@@ -5804,6 +5804,11 @@ func _xray_tube_mesh() -> ArrayMesh:
 		side = axis.cross(Vector3.RIGHT)
 	side = side.normalized()
 	var upv := side.cross(axis).normalized()
+	# Cordao pelo meio da haste: entry do canal e o plano da boca,
+	# acima do centro real da secao na funda (folha: cordao alto,
+	# fora da massa). Desce ao centro medido; XRAY_DROP_MM=0 volta.
+	var _xd_env := OS.get_environment("XRAY_DROP_MM")
+	entry -= upv * ((float(_xd_env) if _xd_env != "" else 14.0) / 1000.0)
 	var depth := float(_canal_state.get("depth", 0.04))
 	var length := clampf(depth, 0.02, 0.18)
 	var rings := 32

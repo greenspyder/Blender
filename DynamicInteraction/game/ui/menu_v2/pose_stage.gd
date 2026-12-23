@@ -566,6 +566,7 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 	var contact := smoothstep(0.0, 0.040, canal_depth)
 	var deep := smoothstep(0.030, 0.140, canal_depth)
 	var max_mm := 0.0
+	var _bins := {}
 	for node in _penis.find_children("*", "MeshInstance3D", true, false):
 		var mi := node as MeshInstance3D
 		if String(mi.name) == "XrayPieceGhost":
@@ -623,6 +624,15 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 						best = weights[vi * per + k]
 						dom = bones[vi * per + k]
 				is_ball[vi] = 1 if dom == balls_bind and balls_bind >= 0 else 0
+				if OS.get_environment("PIECE_PROBE") == "1" and canal_depth > 0.09:
+					var _bk := int(floor(along / 0.01))
+					var _rad0 := (rel - axis * along).length()
+					if not _bins.has(_bk):
+						_bins[_bk] = [0, 0.0, 0, mi.skin.get_bind_name(dom)]
+					_bins[_bk][0] += 1
+					_bins[_bk][1] = maxf(float(_bins[_bk][1]), _rad0)
+					if is_ball[vi] == 1:
+						_bins[_bk][2] += 1
 				if along < -0.11 or along > 0.19:
 					continue
 				var radial := rel - axis * along
@@ -635,11 +645,45 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 				f += 0.070 * contact * exp(-pow((along + 0.035) / 0.022, 2.0))
 				f -= 0.020 * deep * smoothstep(0.030, 0.060, along) * (1.0 - smoothstep(0.100, 0.130, along))
 				f += 0.050 * deep * exp(-pow((along - 0.125) / 0.020, 2.0))
+				# Massa marrom 3/4 funda (sonda esconder 2026-12-23:
+				# dono = peca; sem ela anel le e lingua centra). A base
+				# externa abre em leque largo contra boca/queixo. Contato
+				# recolhe so o leque alem do raio da haste, suave por
+				# profundidade/along, sem mover centro nem rasgar (mesma
+				# topologia); retirada rasa intacta. ROOT_GATHER=0 volta.
+				var _rg_env := OS.get_environment("ROOT_GATHER")
+				var _rg := float(_rg_env) if _rg_env != "" else 1.0
+				if _rg > 0.0 and along < -0.012:
+					var _rlen := Vector2(r_side, r_up).length()
+					var _cap_env := OS.get_environment("ROOT_CAP_MM")
+					var _cap := (float(_cap_env) if _cap_env != "" else 28.0) / 1000.0
+					if _rlen > _cap:
+						var _gw := _rg * deep * smoothstep(-0.012, -0.045, along)
+						f *= lerpf(1.0, _cap / _rlen, clampf(_gw, 0.0, 1.0))
 				var curve := _garganta_curve(along, canal_depth)
 				var phi := float(curve[2])
 				var tangent := axis * cos(phi) - upv * sin(phi)
 				var normal := upv * cos(phi) + axis * sin(phi)
 				var center := origin + axis * float(curve[0]) - upv * float(curve[1])
+				# Toco externo funda: comprimento fora < diametro, lia
+				# massa achatada cobrindo boca/queixo (cap radial quase
+				# nao moveu: raio ja e o da haste). Contato recolhe a
+				# massa recolhendo o toco p/ dentro (base some atras do
+				# selo, queixo livre) e centrando o trecho externo no centro
+				# labial (vao rosa a esquerda frontal = secao fora do
+				# centro); inserido intacto, transicao suave no selo,
+				# mesma topologia. ROOT_STRETCH=1/ROOT_CENTER=0 volta.
+				if along < 0.0 and deep > 0.0:
+					var _rs_env := OS.get_environment("ROOT_STRETCH")
+					var _rs := float(_rs_env) if _rs_env != "" else 0.75
+					var _rc_env := OS.get_environment("ROOT_CENTER")
+					var _rc := float(_rc_env) if _rc_env != "" else 1.0
+					var _ew := deep * smoothstep(0.0, -0.030, along)
+					center += axis * along * (_rs - 1.0) * _ew
+					var _lip_c: Vector3 = fr.get("lip_c", origin)
+					var _off := _lip_c - origin
+					_off -= axis * _off.dot(axis)
+					center += _off * _rc * _ew
 				var goal := center + side * r_side * f + normal * r_up * f
 				max_mm = maxf(max_mm, goal.distance_to(world) * 1000.0)
 				var inv_basis := (xf[dom] as Transform3D).basis.inverse()
@@ -667,8 +711,13 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 						var ia := src_idx[ti]
 						var ib := src_idx[ti + 1]
 						var ic := src_idx[ti + 2]
-						var ball3 := is_ball[ia] == 1 and is_ball[ib] == 1 and is_ball[ic] == 1
-						if not ball3:
+						var _bh_env := OS.get_environment("BALL_HIDE")
+						var _bh := int(float(_bh_env)) if _bh_env != "" else 1
+						var _nb := int(is_ball[ia]) + int(is_ball[ib]) + int(is_ball[ic])
+						# Massa 3/4: triangulos mistos balls+haste (rmax
+						# 84-104 mm do eixo) formavam lamina marrom sobre
+						# boca/queixo; all-balls escondido nao bastava.
+						if _nb < _bh:
 							nidx.append(ia)
 							nidx.append(ib)
 							nidx.append(ic)
@@ -686,6 +735,11 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 		for ghost in _xray_ghosts:
 			if is_instance_valid(ghost) and ghost.get_parent() == mi.get_parent():
 				(ghost as MeshInstance3D).mesh = rebuilt
+	if OS.get_environment("PIECE_PROBE") == "1" and canal_depth > 0.09:
+		var _keys := _bins.keys()
+		_keys.sort()
+		for _bk in _keys:
+			print("BIN along_mm=", _bk * 10, " n=", _bins[_bk][0], " rmax_mm=", snapped(float(_bins[_bk][1]) * 1000.0, 1), " balls=", _bins[_bk][2], " dom0=", _bins[_bk][3])
 	_blow_compression_mm = max_mm
 	if has_meta("seal_log"):
 		print("[curva] desloc_mm ", snapped(max_mm, 0.1), " dobra_deg ", snapped(_curve_deg(canal_depth), 0.1), " profundidade_mm ", snapped(canal_depth * 1000.0, 0.1))

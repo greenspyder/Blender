@@ -73,6 +73,18 @@ byte-idêntico ao GLB da árvore
 (`5d2d620b8da279a8fd137b7e3e0d43de`);
 `HF_MOUTH_RING=0` reproduz `f5753017…` byte-idêntico
 (gate dois sentidos).
+**`BEAUTY5` (2026-12-23, massa34-beleza):** parede relevo/cor
+mais legível (maçã/vale/oco/ponte), olho maior (semicerrado
+segue morph de contato), nariz mais macio/estreito, blush
+difuso largo, franja mechas mais separadas — sem compressão/
+maçã/dose de silhueta/afunilar. Rebake `A=0,22` default
+byte-idêntico ao GLB da árvore
+(`0e8ca96e069e1c996131b81db0ae55f5`); `HF_BEAUTY5=0`
+reproduz `5d2d620b…` byte-idêntico (gate dois sentidos).
+Contato runtime da mesma rodada: toco externo da funda
+recolhido (compressão axial 0,75 + cap radial 28 mm + centro
+labial, só profundidade; stretch 1,8/2,2 cobria mais a boca,
+rejeitados) e cordão raio-X desce 14 mm ao meio da haste.
 **Etapa final `BUTT_ARC=1,5` (2026-12-23, nádegas perfil):** arco de
 perfil só em z por altura de repouso (x/y intocados = frente/trás
 preservadas), depois do `FACE_FIX`; `BUTT_ARC=0` é sonda.
