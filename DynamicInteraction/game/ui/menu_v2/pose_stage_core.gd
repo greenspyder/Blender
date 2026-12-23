@@ -1873,6 +1873,13 @@ func _seal_blow_mouth() -> void:
 	pass
 
 
+## O drive grava o morph antes deste passo. O still (um drive + um
+## canal) lia boca_abre 0 com mouth_open 1. A folha reaplica aqui,
+## depois da fisica, e mostra o mesmo peso do jogo.
+func _refresh_blow_mouth() -> void:
+	pass
+
+
 func _blow_lips_snapshot() -> PackedVector3Array:
 	return PackedVector3Array()
 
@@ -5087,6 +5094,7 @@ func _update_contact_physics(delta: float) -> void:
 		if belly_i >= 0 and _pose_id != "blow_grossa":
 			_skeleton.set_bone_pose_scale(belly_i,
 				Vector3(1.0 / sqrt(bjig), 1.0, sqrt(bjig)))
+	_refresh_blow_mouth()
 
 
 func _phys_value(name: String, fallback: float) -> float:

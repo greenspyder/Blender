@@ -1,6 +1,13 @@
 extends "res://ui/menu_v2/pose_stage_camera.gd"
 
 var _boca_lips_pack := {} ## cache skin.lips da boca.fonte (selo segue a fonte)
+var _slit_mi: MeshInstance3D = null
+var _slit_surf := -1
+var _slit_ids: Array = []
+var _blow_fr: Dictionary = {}
+var _blow_rads: Array = []
+var _blow_contact_pass := false
+var _mouth_init_live := false
 
 ## Blow: pulso na nuca, lados de tras. Offsets no DEF-spine.006 dela,
 ## o ponto da pele mais perto de cada mao em t=0, 40 mm para fora.
@@ -1381,9 +1388,39 @@ func _make_lip_sleeve() -> ArrayMesh:
 	return mesh
 
 
+func _refresh_blow_mouth() -> void:
+	if not _is_blow_pose() or _blow_fr.is_empty() or _blow_rads.is_empty():
+		return
+	if not _mouth_init_live:
+		_mouth_init_live = true
+		_mouth_init = false
+	_blow_contact_pass = true
+	_update_lip_ring(_blow_fr, _blow_rads)
+	_blow_contact_pass = false
+	var pele := -1.0
+	var fonte := -1.0
+	var fonte_vis := false
+	if _model != null:
+		var head := _model.find_child("head_002", true, false) as MeshInstance3D
+		if head != null and head.mesh != null:
+			var hi := head.find_blend_shape_by_name("boca_abre")
+			if hi >= 0:
+				pele = head.get_blend_shape_value(hi)
+		var src := _model.find_child("boca_fonte", true, false) as MeshInstance3D
+		if src != null and src.mesh != null:
+			fonte_vis = src.visible
+			var si := src.find_blend_shape_by_name("boca_abre")
+			if si >= 0:
+				fonte = src.get_blend_shape_value(si)
+	print("ORDEM_BOCA pele=", snapped(pele, 0.001), " fonte=", snapped(fonte, 0.001),
+		" fonte_vis=", fonte_vis, " mouth=", snapped(_phys_value("mouth_open", -1.0), 0.001))
+
+
 func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	if not _is_blow_pose() or rads.is_empty():
 		return
+	_blow_fr = fr
+	_blow_rads = rads
 	var shaft_r: float = float(rads[0])
 	if shaft_r < 0.01:
 		return
@@ -1595,22 +1632,21 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		var contato_bochecha := lerpf(0.45, 0.85,
 			smoothstep(0.040, 0.130, float(_canal_state.get("depth", 0.0))))
 		# Boca viva (porte r4): jaw() antes do mixer, step() depois
-		# dos pesos-alvo. Alvo da ponta = fase rasa (retirada a ponta
-		# sai sob a haste); teto por abertura e mola exata decidem o
-		# avanco real -- sem salto, queixo nunca avanca (escalar).
-		# Snap-init deterministico p/ still canonico: assenta o
-		# estado como se o ciclo ja viesse rodando.
-		if not _mouth_init:
-			_mouth_init = true
-			for _i in 30:
-				_mouth_contact.jaw(mouth_phys, 1.0 / 60.0)
-				_mouth_out = _mouth_contact.step(
-					{"tongue_out": shallow}, {}, 1.0 / 60.0)
-		_mouth_contact.jaw(mouth_phys, _face_dt)
-		_mouth_out = _mouth_contact.step(
-			{"tongue_out": shallow}, {}, _face_dt)
-		_expr.apply(_expr_sinais, clampf(mouth_phys, 0.0, 1.0), contato_lid,
-			contato_bochecha)
+		# dos pesos-alvo. O drive chama isto antes da fisica: o
+		# morph so grava na segunda passada, depois do canal, senao
+		# o still le boca_abre 0 com mouth_open 1.
+		if _blow_contact_pass:
+			if not _mouth_init:
+				_mouth_init = true
+				for _i in 30:
+					_mouth_contact.jaw(mouth_phys, 1.0 / 60.0)
+					_mouth_out = _mouth_contact.step(
+						{"tongue_out": shallow}, {}, 1.0 / 60.0)
+			_mouth_contact.jaw(mouth_phys, _face_dt)
+			_mouth_out = _mouth_contact.step(
+				{"tongue_out": shallow}, {}, _face_dt)
+			_expr.apply(_expr_sinais, clampf(mouth_phys, 0.0, 1.0), contato_lid,
+				contato_bochecha)
 		# 0.0.5fg sonda: fio rosa vertical na bochecha era o
 		# arco lateral do LipRing; com a fenda/bolsa na fonte
 		# o anel sai e o selo e a propria boca.
@@ -2281,4 +2317,102 @@ func _blow_mouth_entry(caxis: Vector3) -> Vector3:
 	if OS.get_environment("AIM_LEGACY") == "1":
 		var up_aim := caxis.cross(Vector3.UP).cross(caxis).normalized()
 		return _vmean(lips) + caxis * (0.012 + aim_comp) - up_aim * 0.010
-	return center + caxis * (0.012 + aim_comp)
+	var entry := center + caxis * (0.012 + aim_comp)
+	# A fenda da pele e o loop da fonte nao sao o mesmo centro: na
+	# funda o loop sai ~10 mm para o lado da fenda e a haste, mirada
+	# nele, deixa o buraco preto ao lado. O deslocamento e so
+	# perpendicular ao eixo — profundidade e lateral medidas no
+	# mesmo ponto nao mudam. AIM_SLIT=0 volta ao loop.
+	if OS.get_environment("AIM_SLIT") != "0":
+		var slit := _skin_slit_center()
+		if slit != Vector3.ZERO:
+			var delta := slit - center
+			delta = delta - caxis * delta.dot(caxis)
+			entry += delta
+	return entry
+
+
+## Centro geometrico da fenda em skin.face.003 (elipse do corte,
+## nao a media dos verts — a borda de cima e mais densa e puxava
+## o centro 5 mm). Indices cacheados; so os 4 extremos sao
+## skinados por quadro.
+func _skin_slit_center() -> Vector3:
+	if _model == null or _skeleton == null:
+		return Vector3.ZERO
+	if _slit_mi == null:
+		_blow_snapshot()
+		var rx := 0.020
+		var ry := 0.005
+		var cy := 1.5865
+		for node in _model.find_children("*", "MeshInstance3D", true, false):
+			var mi := node as MeshInstance3D
+			if not _blow_snap.has(mi.get_instance_id()):
+				continue
+			var pack: Dictionary = _blow_snap[mi.get_instance_id()]
+			for s in pack.keys():
+				if String(pack[s]["mat"]) != "skin.face.003":
+					continue
+				var verts: PackedVector3Array = pack[s]["v"]
+				var idx: PackedInt32Array = pack[s]["idx"]
+				var ec := {}
+				var ti := 0
+				while ti + 2 < idx.size():
+					for e in 3:
+						var va: int = idx[ti + e]
+						var vb: int = idx[ti + (e + 1) % 3]
+						var key := "%d_%d" % [mini(va, vb), maxi(va, vb)]
+						ec[key] = int(ec.get(key, 0)) + 1
+					ti += 3
+				var rim: Array = []
+				for key in ec.keys():
+					if int(ec[key]) != 1:
+						continue
+					var parts: PackedStringArray = String(key).split("_")
+					for ps in parts:
+						var vi := int(ps)
+						if vi < 0 or vi >= verts.size() or rim.has(vi):
+							continue
+						var p: Vector3 = verts[vi]
+						var ell := (p.x / rx) * (p.x / rx) + ((p.y - cy) / ry) * ((p.y - cy) / ry)
+						if ell > 0.45 and ell < 1.8 and p.z > 0.08 and absf(p.x) < 0.028:
+							rim.append(vi)
+				if rim.size() < 8:
+					continue
+				var i_min_x := int(rim[0])
+				var i_max_x := i_min_x
+				var i_min_y := i_min_x
+				var i_max_y := i_min_x
+				for vi2 in rim:
+					var q: Vector3 = verts[vi2]
+					if q.x < verts[i_min_x].x:
+						i_min_x = vi2
+					if q.x > verts[i_max_x].x:
+						i_max_x = vi2
+					if q.y < verts[i_min_y].y:
+						i_min_y = vi2
+					if q.y > verts[i_max_y].y:
+						i_max_y = vi2
+				_slit_mi = mi
+				_slit_surf = int(s)
+				_slit_ids = [i_min_x, i_max_x, i_min_y, i_max_y]
+	if _slit_mi == null or not _blow_snap.has(_slit_mi.get_instance_id()):
+		return Vector3.ZERO
+	var pack2: Dictionary = _blow_snap[_slit_mi.get_instance_id()]
+	if not pack2.has(_slit_surf):
+		return Vector3.ZERO
+	var src: PackedVector3Array = pack2[_slit_surf]["v"]
+	var bones: PackedInt32Array = pack2[_slit_surf]["b"]
+	var weights: PackedFloat32Array = pack2[_slit_surf]["w"]
+	var xf: Array = _bind_xf(_slit_mi, _skeleton)
+	var per := bones.size() / maxi(src.size(), 1)
+	var acc := Vector3.ZERO
+	var n := 0
+	for vi3 in _slit_ids:
+		var vi4 := int(vi3)
+		if vi4 < 0 or vi4 >= src.size():
+			continue
+		acc += _blow_skin_one(src[vi4], bones, weights, per, vi4, xf)
+		n += 1
+	if n == 0:
+		return Vector3.ZERO
+	return acc / float(n)
