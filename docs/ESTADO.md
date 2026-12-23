@@ -1,6 +1,6 @@
 # Estado vigente ROSE
 
-Estado: vigente (2026-12-23 madrugada, atualizado sobre a ponta `0897339`).
+Estado: vigente (2026-12-23 madrugada, atualizado sobre a ponta `7c70064`).
 Este documento é o dono único de: ponta/foco, medidas que não
 regridem, decisões pendentes e residuais nomeados. Um fato, um dono —
 receita de teste mora em `RODAR_E_TESTAR.md`, folha em `FOLHA.md`,
@@ -12,7 +12,7 @@ no mesmo tipo de commit ou declare a divergência.
 
 - Repo `greenspyder/Blender`, branch `rose/menu-v2`. A ponta muda a
   cada rodada: confira `ls-remote` antes de agir; worktree velha
-  não é a ponta. (Ponta ao escrever: `0897339`.)
+  não é a ponta. (Ponta ao escrever: `7c70064`.)
 - Hibana, Menu V2 (`DynamicInteraction/game/`, Godot 4.7.2).
   V1/BUBUROSTO/Burnice: legado preservado, não é o foco.
 - Foco vigente (Lucas, 2026-12-21): terminar só a `blow_grossa`,
@@ -92,7 +92,10 @@ mede e relatório que provou o valor.
   flutua sem corpo dele (OFF = só mãos+peça), fio fino residual do
   cabelo junto ao pescoço no perfil.
 - Runner sem palco: 91 = 36 PASS / 55 FAIL / 21 TIMEOUT
-  (2026-12-22/23) — detalhe e fatias em `RODAR_E_TESTAR.md`.
+  (2026-12-22/23) — triagem por causa em `RODAR_E_TESTAR.md`:
+  23/42 FAIL da corrida parcial são sparse sem GLB legado, 16
+  assert legado, 3 timeout/erro. Guard de asset ausente em
+  `procedural_hands.sync` zerou a cascata de `SCRIPT ERROR`.
 - Massa labial ancorada no plano de contato (`53b4845`, folha
   base/atual mesma câmera, funda+retirada+perfil): pads viram fita
   fina sem deslocamento pra câmera e o rim encolhe/recua pro plano

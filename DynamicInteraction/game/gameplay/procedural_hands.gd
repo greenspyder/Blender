@@ -25,6 +25,10 @@ func _ready()->void:
 	name="PlayerHands"
 
 func sync(camera:Camera3D,rig,contacts:Array,dt:float)->void:
+	# Asset ausente (checkout sparse exclui assets/hands/**): sem mao
+	# visual e sem cascata de SCRIPT ERROR em Nil a cada frame. Com o
+	# asset presente o caminho e identico ao de antes.
+	if not ResourceLoader.exists(HAND_SCENE):return
 	var alive:Dictionary={}
 	var step:=1.-exp(-11.*maxf(dt,0.001))
 	for item in contacts:

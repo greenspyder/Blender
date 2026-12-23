@@ -116,6 +116,37 @@ Teste verde ≠ aprovado: sem prova no Galaxy S25, 0.1/0.0.5 seguem
 abertos, e métrica sem ganho visual na folha não conta como
 progresso.
 
+**Triagem por causa (2026-12-23, sobre `7c70064`, log da corrida
+parcial de 74 testes: 31 PASS / 42 FAIL / 14 TIMEOUT / 1 morto):**
+
+- **23/42 = checkout sparse, não regressão.** O sparse exclui de
+  propósito `assets/buburosto.glb`, `rig121.glb`, `rig11.glb`,
+  `full.glb`, `burnice*.glb` e `assets/hands/**`; teste que instancia
+  personagem legado falha no load (`Failed loading resource:
+  res://assets/<legado>.glb`) e cascata em Nil
+  (`set_blend_shape_value`/`find_bone`, ~26 mil `SCRIPT ERROR` por
+  teste, virando TIMEOUT). Por asset: `rig121` 12, `buburosto` 6,
+  `buburosto+rig121` 2, `rig11` 2, `full` 1. Rodar esses exige
+  materializar o asset no sparse — não "corrigir" o teste.
+- **16/42 = assert legado real, 0 `SCRIPT ERROR`** (física/pose
+  velha fora da `blow_grossa`): `active_integration`,
+  `active_ragdoll`, `adaptive_action`, `adult_oral_climax`,
+  `adult_position`, `adult_underdesk`, `balance`, `cloth_gameplay`,
+  `cloth_settling`, `dynamic_pose`, `gameplay`,
+  `piece_initial_entry`, `piece_size_deprecation`, `player_input`,
+  `player_interface`, `presentation_position`. Dívida nomeada;
+  só mexer com a área em foco, nunca afrouxando assert.
+- **3/42 = timeout/erro sem asset faltando:** `foundation_fit`,
+  `posture_capture` (índice 0 em Array vazia), `postural_fidelity`
+  (timeout sem erro). Investigar um por vez se a área voltar.
+- **PASS sujo conta como defeito:** `adult_gameplay` passava com
+  36 `SCRIPT ERROR` (mão Sketchfab sem `hands_vr.fbx` no sparse);
+  guard em `procedural_hands.sync` (asset ausente = sem mão, sem
+  cascata) levou a 0 `SCRIPT ERROR` com as mesmas 2 falhas de
+  assert da base sem o guard (2026-12-23). `hand_capture` idem.
+- Os 18 restantes da fatia (13 FAIL/7 TIMEOUT agregados) não foram
+  reclassificados um a um — não rerodar 18×180 s só pra rotular.
+
 ## Pacote
 
 Só via `DynamicInteraction/package_integration.py`, a partir de um
