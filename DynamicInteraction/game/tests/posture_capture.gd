@@ -40,7 +40,12 @@ func support_line(g)->String:
 		parts.append("%s:%s"%[role,who])
 	return ",".join(parts)
 func run()->void:
-	var folder:=OS.get_cmdline_user_args()[0]
+	var args:=OS.get_cmdline_user_args()
+	if args.is_empty():
+		push_error("posture_capture: informe a pasta de saída após -- (diagnóstico, não é teste)")
+		quit(2)
+		return
+	var folder:=args[0]
 	DirAccess.make_dir_recursive_absolute(folder)
 	root.size=Vector2i(640,760)
 	var g=Game.instantiate()

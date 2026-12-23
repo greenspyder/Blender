@@ -139,6 +139,23 @@ parcial de 74 testes: 31 PASS / 42 FAIL / 14 TIMEOUT / 1 morto):**
 - **3/42 = timeout/erro sem asset faltando:** `foundation_fit`,
   `posture_capture` (índice 0 em Array vazia), `postural_fidelity`
   (timeout sem erro). Investigar um por vez se a área voltar.
+  **Reclassificado 2026-12-23 sobre `babb7df`, um por vez:**
+  `posture_capture` e `stability_capture` (esta nos 18 não
+  reclassificados) são diagnóstico, não teste: liam
+  `OS.get_cmdline_user_args()[0]` sem argumento, erravam e nunca
+  chamavam `quit()` — TIMEOUT de 180 s no runner. Guard de uso
+  (pasta após `--`, senão `quit(2)`) leva a exit 2 em ~1,5 s com a
+  causa nomeada; nenhum assert afrouxado, e o runner segue contando
+  FAIL rápido, não PASS. `foundation_fit` hoje **não** dá índice 0
+  nem timeout: exit 1 em ~13 s, 0 `SCRIPT ERROR`, 2 falhas
+  (`região visível e selecionável Alça/Cós`) — assert legado real:
+  o teste espera regiões de ajuste Alça/Cós, mas o perfil padrão
+  Hibana não declara `garment_fit_regions` (só `buburosto`/`rose_131`
+  declaram, peças `Blusa`/`Calca`), então `cloth.worn.regions` nasce
+  vazia (sonda: 5 records `body_010`/`panties_001`, 0 regions).
+  Corrigir é autorar regiões da Hibana com folha visual (roupa é
+  0.5, fora do foco) ou aposentar o teste como legado — não
+  afrouxar o assert. Resta `postural_fidelity`.
 - **PASS sujo conta como defeito:** `adult_gameplay` passava com
   36 `SCRIPT ERROR` (mão Sketchfab sem `hands_vr.fbx` no sparse);
   guard em `procedural_hands.sync` (asset ausente = sem mão, sem
