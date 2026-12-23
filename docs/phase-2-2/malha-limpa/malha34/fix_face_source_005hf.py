@@ -1523,6 +1523,17 @@ if _f9:
     _kd9 = [0.000, 0.002, 0.005, 0.009, 0.010, 0.008, 0.004,
             0.000, -0.0015, 0.002, 0.0035, 0.0045, 0.006,
             0.007, 0.004]
+    # Dose 2 (2026-12-22): escala pura 1,6 deu plato mandibula
+    # 0,776 sem esvaziar bochecha, mas testa so 0,873 (alvo
+    # <=0,86) e 2,0 cria degrau t.28->.33. Curva extra: mandibula
+    # nivel 1,6 suave, testa/topo mais fortes, maca sai 1mm.
+    # HF_FACE9_DOSE2=0 + FACE9=1 reproduz dose 1 (d251832).
+    _d2 = E("FACE9_DOSE2", 1.0)
+    if _d2:
+        _kd9b = [0.000, 0.0015, 0.0035, 0.0055, 0.006, 0.005,
+                 0.0025, 0.000, -0.001, 0.004, 0.006, 0.0075,
+                 0.0085, 0.0085, 0.005]
+        _kd9 = [a + _d2 * b for a, b in zip(_kd9, _kd9b)]
     _in9 = np.interp(_pp[:, 1], _ky9, _kd9)
     _wx9 = ss(0.030, 0.055, _ax)
     _wz9 = 1.0 - 0.75 * ss(0.095, 0.130, _pp[:, 2])

@@ -69,7 +69,23 @@ Três regras que mordem:
 
 ## Prova de rebake
 
-Md5 vigente do GLB da árvore (2026-12-22 rosto-silhueta dose 1:
+Md5 vigente do GLB da árvore (2026-12-22 rosto-silhueta dose 2:
+escala pura FACE9 1,6 deu platô mandíbula 0,776 sem esvaziar
+bochecha mas testa só 0,873; 2,0 cria degrau t.28→.33. Curva
+extra `HF_FACE9_DOSE2=1,0` dentro do bloco FACE9: mandíbula
+nível 1,6 suave (−6 mm/lado pico), testa/topo −8,5 mm/lado
+pico, maçã sai 1 mm; platô mandíbula 0,83→0,773, testa
+0,90→0,851 (alvos ≤0,80/≤0,86 batidos), máximo na maçã
+t=0,375, altura 204,0 mm intacta, bochecha cheia na folha
+dose1×d2w×d2. Gate A=0,22: default == d2 aprovada,
+`HF_FACE9_DOSE2=0` reproduz dose 1 `5663cd2d…` e
+`HF_FACE9=0` reproduz `bf23ebbc…`, `cmp` limpo nos dois;
+blow funda 150,9 mm `no_limite`/retirada 45,9 mm, lateral
+0,0, dobra 90,0/2,48°; testes da área + mixer FAILURES 0,
+0 SCRIPT ERROR; residuais: parede plana olho–boca, boca
+oval rosa, focinho perfil, bolsas, selo pouco legível):
+`4f85b2d9ffc86ac23895b3778378cedc`, 23.127.580 bytes.
+Anterior (2026-12-22 rosto-silhueta dose 1:
 Lucas julgou rosto cada vez mais quadrado; causa medida vs
 facelab r4 = largura máxima nossa na mandíbula baixa t=0,175
 platô mandíbula 0,87, dele na maçã t=0,375 platô 0,66, testa
