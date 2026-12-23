@@ -110,7 +110,7 @@ func sample(t: float) -> Dictionary:
 	var curl_grad := {"f_index": 0.72, "f_middle": 0.90, "f_ring": 1.08, "f_pinky": 1.28}
 	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
 		for seg in ["01", "02", "03"]:
-			var curl: float = {"01": 0.07, "02": 0.07, "03": 0.03}[seg] * curl_grad[finger] # nadega-morph2-2026-12-23 gradiente por dedo # fonte-morph2026-12-23 ponta menos gancho no pico
+			var curl: float = {"01": 0.12, "02": 0.10, "03": 0.05}[seg] * curl_grad[finger] # nadega-morph2-2026-12-23 gradiente por dedo # fonte-morph2026-12-23 ponta menos gancho no pico
 			for sfx in [".L", ".R"]:
 				var zz: float = adduct[finger] * a if seg == "01" else 0.0
 				if sfx == ".R":
@@ -385,12 +385,12 @@ func base_pose() -> Dictionary:
 		var ch: Dictionary = BASE_POSE[bone_name].duplicate()
 		if OFF_QUATS.has(bone_name):
 			ch["rot"] = ch["rot"] * OFF_QUATS[bone_name]
-		if bone_name.begins_with("DEF-f_"):
-			var curl := 0.10
+		if bone_name.begins_with("DEF-f_"): # maos2026-12-23: sample regrava dedos e apaga FINGER_CURL do palco; curl de agarre mora aqui+sample, senao garra reta
+			var curl := 0.17
 			if bone_name.contains(".02."):
-				curl = 0.16
+				curl = 0.26
 			elif bone_name.contains(".03."):
-				curl = 0.08
+				curl = 0.14
 			ch["rot"] = ch["rot"] * Quaternion.from_euler(Vector3(curl, 0.0, 0.0))
 		out[bone_name] = ch
 	return out

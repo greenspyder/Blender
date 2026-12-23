@@ -3135,7 +3135,7 @@ func _seat_opening_hands() -> void:
 		# medial/frente/baixo: palma e dedos pousam na coroa externa.
 		# Loop 9c4c4fc: alvo mais medial/alto/frente agrupou as pontas
 		# (x212-220 -> ~200mm) sobre a coroa, menos aranha.
-		var target := Vector3(sx * (0.150 + 0.045 * amt), 1.040 - 0.008 * amt, -0.124 + 0.006 * amt) # fonte-morph2026-12-23 pico: palma banda lateral baixa sem cotovelo/garra (lateral demais virava garra t2) # assimetrica2026-12-23 palma na banda lateral baixa (alto=punho/medial=aranha provados; moderado) # 0.0.5en palma mais lateral/baixa na banda (massa2026-12-23 medial virou aranha, revertido; posespace alto virou punho flutuante, revertido)
+		var target := Vector3(sx * (0.158 + 0.040 * amt), 1.122 - 0.008 * amt, -0.145 + 0.006 * amt) # maos2026-12-23 assento na coroa (y1,122/z-0,145, wrap desce 60mm): palma+d dedos agrupados na massa, sem garra no vazio; baixo demais lia punho na coxa # fonte-morph2026-12-23 pico: palma banda lateral baixa sem cotovelo/garra (lateral demais virava garra t2) # assimetrica2026-12-23 palma na banda lateral baixa (alto=punho/medial=aranha provados; moderado) # 0.0.5en palma mais lateral/baixa na banda (massa2026-12-23 medial virou aranha, revertido; posespace alto virou punho flutuante, revertido)
 		for _step in 8:
 			_aim_bone_skel(_skeleton, "DEF-upper_arm." + side, "DEF-forearm." + side, target, 0.55)
 			_aim_bone_skel(_skeleton, "DEF-forearm." + side, "DEF-hand." + side, target, 0.7)
@@ -3144,7 +3144,7 @@ func _seat_opening_hands() -> void:
 		# baixo-tras e passam ~130 mm atras da superficie. Gira DEF-hand
 		# (punho parado, palma fora) para o f_middle.01 mirar um ponto na
 		# banda, medial e a frente da coroa: dedos envolvem a banda.
-		var wrap := Vector3(sx * 0.096, target.y - 0.038, target.z + 0.040) # fonte-morph2026-12-23 dedos agrupados na banda, sem garra medial/baixo # assimetrica2026-12-23 dedos agrupados na banda, sem garra medial # 0.0.5bw dedos agrupam na banda, menos garra
+		var wrap := Vector3(sx * 0.100, target.y - 0.060, target.z + 0.030) # fonte-morph2026-12-23 dedos agrupados na banda, sem garra medial/baixo # assimetrica2026-12-23 dedos agrupados na banda, sem garra medial # 0.0.5bw dedos agrupam na banda, menos garra
 		for _step2 in 5:
 			_aim_bone_skel(_skeleton, "DEF-hand." + side, "DEF-f_middle.01." + side, wrap, 0.7)
 	_skeleton.force_update_all_bone_transforms()
