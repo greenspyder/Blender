@@ -123,6 +123,14 @@ sutil; varC CY 0,90/CROWN 0,92 ponta serrilhada, rejeitadas).
 GLB da arvore `2d6d99557b652f82440bba0b741bfca8`; valores
 29c4e0a (KYUP 0,66/SACRAL 1,09/SACVOL 0) reproduzem
 `f4580a71...` byte-identico (gate dois sentidos).
+**Tinta do centro do sulco `SULCO_CENTER_TINT=1,2` (2026-12-23,
+sulco-tinta):** reforco de tinta so no centro (u<0,38, decaindo
+p/ a parede intacta) p/ a pele carregar a fenda/profundidade sem
+cunhas rosas nas paredes; folha var c0,6 sutil, c1,2 entrou
+(paredes internas cum/opening baixo legiveis, sem mancha/badge),
+c2,0 so avermelha. GLB da arvore
+`ba4cfddae5640326d345eb105ca841ee`; `SULCO_CENTER_TINT=0`
+reproduz `2d6d9955...` byte-identico (gate dois sentidos).
 Armadilha provada: rebuild de malha sem copiar `blend_shape_mode`
 (RELATIVE do glTF) colapsa morph (delta vira posicao absoluta) --
 flexion/roundness/pose_stage_core corrigidos. Não declare o

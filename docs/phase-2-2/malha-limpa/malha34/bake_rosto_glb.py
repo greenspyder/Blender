@@ -1670,10 +1670,17 @@ if E('SULCO_LOOPS', 1):
         # virava mancha vermelha na banda em cum/ass (variante A)
         # SULCO_TINT<1 apaga cunhas rosas nas paredes (cum tras);
         # SULCO_RELIEF>1 aprofunda sulco/labios (opening oval).
+        # SULCO_CENTER_TINT (2026-12-23, sulco-tinta): tinta do
+        # centro (u<0,38) mais funda p/ a pele carregar a fenda
+        # sem alargar p/ a parede (cunhas rosas cum/ass); parede
+        # u>=0,38 intacta. =0 reproduz 2d6d9955 byte-identico.
         m = mask_y * (1 - _smooth(0.95, 1.55, u)) \
             * (0.25 + 0.75 * _smooth(-0.055, -0.015, z)) \
             * E('SULCO_TINT', 0.45) \
-            * (1 + 0.55 * _deepd * (1 - min(u, 1.0)))
+            * (1 + 0.55 * _deepd * (1 - min(u, 1.0))) \
+            * (1 + E('SULCO_CENTER_TINT', 1.2) # sulco-tinta-2026-12-23 folha var c1,2 (c0,6 sutil, c2,0 avermelha)
+               * max(0.0, 1 - u / 0.38))
+        m = min(m, 0.97)
         _col[i] = [_col[i][k] * (1 - m) + tgt[k] * m for k in range(3)]
         disp = (-(3.5 + 2.6 * _deepd)
                 * math.exp(-(u / (0.34 - 0.04 * _deepd)) ** 2)
