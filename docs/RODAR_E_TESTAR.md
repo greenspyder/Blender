@@ -32,6 +32,10 @@ HOME=/tmp/rose-home timeout 300 "$GODOT" --headless \
 ```
 
 Não versione `.godot/`, `__pycache__` nem `*.uid` solto gerados aí.
+Restaurar o sparse depois de materializar um asset exige apagar
+também o cache `.godot/imported/<asset>.glb-*.scn/.md5`: sem isso o
+cache serve o asset removido e o teste "passa no sparse" mentindo
+(provado 2026-12-23 com `buburosto`/`rig121`).
 
 ## Um teste SceneTree
 
@@ -208,21 +212,55 @@ parcial de 74 testes: 31 PASS / 42 FAIL / 14 TIMEOUT / 1 morto):**
   5 PASS (`stability_observation`, `surface_deprecation`,
   `teste_controles_02`, `v4_contact_limit`, `worn_response`) e
   13 FAIL, dos quais 7 TIMEOUT. Dos 13: **11 envolvem asset do
-  sparse ausente** — `buburosto.glb`: `s25_partner_hands` e
-  `s25_presentation` (assert + TIMEOUT, misto: não dá pra separar
-  assert legado do asset faltando sem materializar), `s25_prone_head`
-  (3 asserts, 0 `SCRIPT ERROR`, misto), `s25_piece_lateral` e
-  `s25_tremor` (falha rápida nomeada pelo guard de personagem),
-  `stability_hotfix` (boca −1,0 em 5 poses), `vitality` (TIMEOUT);
-  `rig121.glb`: `short_pull` e `strap` (cascata ~26 mil
-  `SCRIPT ERROR` + TIMEOUT), `support_response` (TIMEOUT),
-  `tissue` (293 `SCRIPT ERROR`, 3 falhas). **1 era diagnóstico**:
-  `stability_capture`, fora do glob desde `6a3d712`. **1 é assert
-  legado limpo** (0 `SCRIPT ERROR`, nenhum asset faltando):
-  `wardrobe_integration`, 3 falhas de figurino/malha (roupa é 0.5,
-  fora do foco). Ou seja: na fatia inteira não sobra FAIL novo sem
+  sparse ausente** — `buburosto.glb`: `s25_partner_hands`,
+  `s25_presentation`, `s25_prone_head` (mistos, separados abaixo),
+  `s25_piece_lateral` e `s25_tremor` (falha rápida nomeada pelo guard
+  de personagem), `stability_hotfix` (boca −1,0 em 5 poses),
+  `vitality` (TIMEOUT); `rig121.glb`: `short_pull` e `strap`
+  (cascata ~26 mil `SCRIPT ERROR` + TIMEOUT), `support_response`
+  (TIMEOUT), `tissue` (293 `SCRIPT ERROR`, 3 falhas). **1 era
+  diagnóstico**: `stability_capture`, fora do glob desde `6a3d712`.
+  **1 era personagem errado, não assert limpo**: `wardrobe_integration`
+  (separado abaixo). Ou seja: na fatia inteira não sobra FAIL novo sem
   causa nomeada; o que resta é sparse, diagnóstico já excluído e
   dívida legada nomeada — nenhum assert afrouxado pra rotular.
+- **Mistos separados materializando `buburosto`+`rig121`+`--import`
+  (2026-12-23, sobre `0d9e7b6`; sparse e cache restaurados depois):**
+  `s25_prone_head` era só sparse — com asset PASS 5/5 em 22 s
+  (cabeça_y 0,112 m, rosto_up 0,24). `s25_partner_hands` e
+  `s25_presentation` tinham assert obsoleto + crash sem `quit()`:
+  assertavam slots `-50/-51` no prone, ramo removido de
+  `_presentation_hands()` pelo print do dono de 2026-12-07
+  (flutuantes sobre as nádegas liam como mãos no ar) — reprovar a
+  decisão não é regressão, e `presentation_position` tinha o mesmo
+  assert (restam nele 3 asserts de câmera chair/prone/stand_lean).
+  Corrigidos pra vazio (mesma classe do chest_close round 4 já nos
+  testes), com guard de personagem e, no partner, guard nomeado do
+  `hands_vr.fbx` (sparse `assets/hands/**`; antes crashava em
+  `slots[-50]` e queimava o timeout de 300 s). Resultado com asset:
+  partner exit 1 em 26 s, 0 `SCRIPT ERROR`, só a falha nomeada do
+  `hands_vr.fbx`; presentation exit 1 em 71 s (antes TIMEOUT 420 s),
+  0 `SCRIPT ERROR`, 1 falha real restante — palma real a 0,281 m do
+  grip na `low_front` (limiar 0,10 m; na oral 0,074 m PASS; 0,281 m
+  é a distância sem seguidor do comentário de `_follow_oral_grip`,
+  ou seja o seguidor não alcança na low_front — dívida nomeada, não
+  afrouxar). A variável morta `partner_hands` (só testes liam) saiu
+  de `adult_interaction.gd`. No sparse limpo os três falham nomeados
+  em 13–14 s pelo guard, 0 `SCRIPT ERROR`.
+- **`wardrobe_integration` era personagem errado (2026-12-23):** o
+  figurino arquivado `passeio` é da Rose (`compatible_characters`
+  `["rose"]`, meshes Dress/Shorts no `rig121.glb`), mas a suite não
+  selecionava personagem e rodava no inicial BUBUROSTO: 3 falhas no
+  sparse, 2 com `buburosto` materializado (a de densidade era do
+  asset), sonda mostrando `changed []`/picker 12→13 porque Dress/
+  Shorts não existem na BUBUROSTO. Selecionando a Rose (guard nomeado
+  sem `rig121`, espera de 200 frames pós-troca como nos s25): PASS
+  `Figurinos e malha · []` em 21 s, 0 `SCRIPT ERROR`, repetido com a
+  troca forçada (resposta dos materiais 0,71 mm vs limiar 0,2 mm;
+  com espera curta de 60 frames uma corrida mediu 0,159 mm e
+  reprovou — a espera faz parte da correção). No sparse limpo falha
+  nomeada em 11 s. Roupa segue 0.5, fora do foco; nenhum assert
+  afrouxado.
 
 ## Pacote
 

@@ -68,8 +68,8 @@ func run()->void:
 		check(adult._zone_radius(probe)>adult.ZONE_RADIUS,id+" alarga a zona principal")
 		# Round 3: nenhuma zona mostra mao flutuante DELA — a mao real
 		# dela vai ao alvo pelo esqueleto (ver s25_presentation_test);
-		# prone mostra as flutuantes do parceiro (V4, partner_hands on
-		# por padrao); chest_close NAO mostra maos por padrao (S25 round
+		# prone NAO mostra flutuantes (print do dono 2026-12-07, ramo
+		# removido em `_presentation_hands()`); chest_close idem (S25 round
 		# 4, decisao do dono: as duas do parceiro liam como aleatorias;
 		# pressionar e interacao opcional do usuario, nao padrao);
 		# chair e stand_lean nao mostram nenhuma (ramos legados
@@ -78,12 +78,7 @@ func run()->void:
 		if spec.zone=="oral":
 			check(adult.hand_points().is_empty(),id+" não mostra mão flutuante (a mão real dela segura a peça)")
 		elif id=="prone":
-			var pts:Array=adult.hand_points()
-			var ids:Array=[]
-			for p in pts:
-				ids.append(int(p.get("id",0)))
-			check(pts.size()==2,id+" mostra as duas mãos do parceiro (V4)")
-			check(ids.has(-50) and ids.has(-51),id+" usa os slots do parceiro (-50/-51)")
+			check(adult.hand_points().is_empty(),id+" não mostra mão de apresentação (print do dono 2026-12-07)")
 		elif id=="chest_close":
 			check(adult.hand_points().is_empty(),id+" não mostra mão por padrão (S25 round 4)")
 		else:

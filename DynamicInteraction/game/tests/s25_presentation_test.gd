@@ -63,10 +63,15 @@ func run()->void:
 	current_scene=g
 	await occupy(200)
 	if str(g.profile.character_id)!="buburosto":
-		g.select_character("buburosto")
+		check(g.select_character("buburosto"),"entra na BUBUROSTO")
 		await occupy(30)
 		g=current_scene
 		await occupy(200)
+	check(g!=null and str(g.profile.character_id)=="buburosto","a suite roda na BUBUROSTO, nunca silenciosamente em outra")
+	if g==null or str(g.profile.character_id)!="buburosto":
+		print("RESULT failures=",failures)
+		quit(1)
+		return
 	# low_front: o ramo "low" nao produz mais maos.
 	await settle(g,"low_front")
 	check(g.adult.pivot.get_parent()==g.camera,"peca engajada na low_front para o teste valer")
@@ -105,33 +110,16 @@ func run()->void:
 		var pts:Array=g.adult.hand_points()
 		print("present ",pos," hand_points().size() ",pts.size())
 		check(pts.is_empty(),pos+" sem mao de apresentacao")
-	# Round 3: prone com o parceiro on mostra as flutuantes DELE (V4,
-	# ids -50/-51) — ficam. S25 round 4: chest_close NAO mostra maos
-	# por padrao (decisao do dono — as duas do parceiro liam como
-	# aleatorias); com o parceiro off nao ha maos em nenhuma das duas.
-	for pos in ["prone"]:
-		await settle(g,pos)
-		var partner_pts:Array=g.adult.hand_points()
-		var ids:Array=[]
-		var meshes:Array=[]
-		for p in partner_pts:
-			ids.append(int(p.get("id",0)))
-			meshes.append(str(p.get("mesh","")))
-		print("present ",pos," partner_on ids ",ids," mesh ",meshes)
-		check(partner_pts.size()==2,pos+" mostra as duas maos do parceiro")
-		check(ids.has(-50) and ids.has(-51),pos+" usa os slots do parceiro (-50/-51)")
-		check(meshes[0]=="sketchfab" and meshes[1]=="sketchfab",pos+" maos do parceiro usam a malha Sketchfab")
-	await settle(g,"chest_close")
-	var chest_pts:Array=g.adult.hand_points()
-	print("present chest_close partner_on hand_points().size() ",chest_pts.size())
-	check(chest_pts.is_empty(),"chest_close sem maos por padrão (S25 round 4)")
-	g.adult.partner_hands=false
+	# Prone sem flutuantes do parceiro (print do dono 2026-12-07: sobre
+	# as nadegas, palma para a camera, liam como maos no ar — ramo
+	# removido em `_presentation_hands()`); chest_close idem (S25
+	# round 4). Os asserts antigos de ids -50/-51 no prone reprovavam
+	# a decisao e ainda crashavam em meshes[0] sem quit (TIMEOUT).
 	for pos in ["prone","chest_close"]:
 		await settle(g,pos)
-		var off_pts:Array=g.adult.hand_points()
-		print("present ",pos," partner_off hand_points().size() ",off_pts.size())
-		check(off_pts.is_empty(),pos+" sem maos dela com partner_hands off")
-	g.adult.partner_hands=true
+		var pts:Array=g.adult.hand_points()
+		print("present ",pos," hand_points().size() ",pts.size())
+		check(pts.is_empty(),pos+" sem maos de apresentacao")
 	# S25 round 4: sem peça solta — nenhuma flutuante na low_front.
 	# A segunda janela do palm_gap media o mesmo estado engajado
 	# (premissa do ciclo soltar/reatar sumiu com o detach); fica a

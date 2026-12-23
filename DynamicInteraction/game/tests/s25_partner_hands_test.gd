@@ -1,9 +1,9 @@
 extends SceneTree
-## S25 feedback item 7: migrar a mao do Sketchfab para a ROSE e ligar as
-## flutuantes por padrao. Verifica: (a) `partner_hands` nasce true; (b) na
-## pose `prone` (V4) as maos de apresentacao sao os slots do parceiro
-## (-50/-51) — chest_close NAO mostra maos por padrao (S25 round 4,
-## decisao do dono); (c) os slots -50/-51 usam a malha importada
+## S25 feedback item 7: migrar a mao do Sketchfab para a ROSE. Verifica:
+## (a) nenhuma pose mostra mao de apresentacao — prone (print do dono
+## 2026-12-07: flutuantes sobre as nadegas liam como maos no ar) e
+## chest_close (S25 round 4) tiveram os ramos removidos em
+## `_presentation_hands()`; (b) os slots -50/-51 usam a malha importada
 ## (hands_vr.fbx) — uma so mao por slot, a outra colapsada, dedos na
 ## direcao certa e curl nos ossos — e as maos dela (-40/-41) nao criam
 ## slot (round 3: nenhuma mao dela e flutuante).
@@ -51,31 +51,38 @@ func run()->void:
 	current_scene=g
 	await occupy(200)
 	if str(g.profile.character_id)!="buburosto":
-		g.select_character("buburosto")
+		check(g.select_character("buburosto"),"entra na BUBUROSTO")
 		await occupy(30)
 		g=current_scene
 		await occupy(200)
-	# (a) partner_hands nasce true.
-	print("partner partner_hands ",g.adult.partner_hands)
-	check(g.adult.partner_hands==true,"partner_hands nasce true")
-	# (b) prone usa os slots do parceiro; chest_close nao mostra maos
-	# por padrao (S25 round 4, decisao do dono).
+	check(g!=null and str(g.profile.character_id)=="buburosto","a suite roda na BUBUROSTO, nunca silenciosamente em outra")
+	if g==null or str(g.profile.character_id)!="buburosto":
+		print("RESULT failures=",failures)
+		quit(1)
+		return
+	# (a) prone/chest_close sem maos de apresentacao (decisoes do dono
+	# acima); o assert antigo de slots -50/-51 no prone era anterior a
+	# remocao do ramo e reprovava a decisao, nao uma regressao.
 	for pos in ["prone"]:
 		await settle(g,pos)
 		check(g.adult.pivot.get_parent()==g.camera,"peca engajada na "+pos+" para o teste valer")
 		var shown:Array=g.adult._presentation_hands()
-		var ids:Array=[]
-		for p in shown:
-			ids.append(int(p.get("id",0)))
-		print("partner ",pos," _presentation_hands ids ",ids)
-		check(ids.has(-50) and ids.has(-51),"poses "+pos+" usam os slots do parceiro (-50/-51)")
+		print("partner ",pos," _presentation_hands ",shown)
+		check(shown.is_empty(),pos+" sem maos de apresentacao (print do dono 2026-12-07)")
 	await settle(g,"chest_close")
 	var chest_shown:Array=g.adult._presentation_hands()
 	print("partner chest_close _presentation_hands ids ",chest_shown)
 	check(chest_shown.is_empty(),"chest_close sem maos por padrão (S25 round 4)")
 	g.queue_free()
 	await occupy(30)
-	# (c) os slots -50/-51 usam a malha importada; -40 nao cria slot.
+	# (b) os slots -50/-51 usam a malha importada; -40 nao cria slot.
+	# Sem o asset (sparse exclui assets/hands/**) o sync nao cria slot:
+	# falhar nomeado e sair, nunca crashar em slots[-50] e virar TIMEOUT.
+	if not ResourceLoader.exists("res://assets/hands/hands_vr.fbx"):
+		check(false,"asset hands_vr.fbx presente para os slots -50/-51 (sparse exclui assets/hands/**)")
+		print("RESULT failures=",failures)
+		quit(1)
+		return
 	var hands:Node3D=Hands.new()
 	root.add_child(hands)
 	for i in 30:

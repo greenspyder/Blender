@@ -50,10 +50,15 @@ func run()->void:
 	current_scene=g
 	await occupy(200)
 	if str(g.profile.character_id)!="buburosto":
-		g.select_character("buburosto")
+		check(g.select_character("buburosto"),"entra na BUBUROSTO")
 		await occupy(30)
 		g=current_scene
 		await occupy(200)
+	check(g!=null and str(g.profile.character_id)=="buburosto","a suite roda na BUBUROSTO, nunca silenciosamente em outra")
+	if g==null or str(g.profile.character_id)!="buburosto":
+		print("RESULT failures=",failures)
+		quit(1)
+		return
 	g.select_position("prone")
 	var win:Array=[]
 	for i in 1800:

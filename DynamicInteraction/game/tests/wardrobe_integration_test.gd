@@ -24,6 +24,23 @@ func garment_motion(worn)->Vector2:
 func run()->void:
     var game=Game.instantiate()
     root.add_child(game)
+    current_scene=game
+    await ticks(30)
+    # O figurino arquivado `passeio` e da Rose (compatible_characters
+    # ["rose"], meshes Dress/Shorts em rig121.glb); sem selecionar, a
+    # suite rodava no inicial (BUBUROSTO) e reprovava 2 asserts de
+    # corte/superficie que na Rose medem certos (changed 2, picker
+    # 69=69). Sem rig121 (sparse) falhar nomeado, nunca em outra.
+    if str(game.profile.character_id)!="rose":
+        check(game.select_character("rose"),"entra na Rose")
+        await ticks(30)
+        game=current_scene
+        await ticks(200)
+    check(game!=null and str(game.profile.character_id)=="rose","a suite roda na Rose, nunca silenciosamente em outra")
+    if game==null or str(game.profile.character_id)!="rose":
+        print("Figurinos e malha · ",errors)
+        quit(1)
+        return
     var cloth=game.cloth
     cloth.set_layer_enabled("short",true)
     cloth.set_layer_enabled("blusa",true)

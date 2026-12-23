@@ -2661,8 +2661,9 @@ func _set_grip_fingers(sk:Skeleton3D,shut:float,dt:float)->void:
 			var target:Quaternion=rest*Quaternion(Vector3.BACK,want)
 			sk.set_bone_pose_rotation(id,sk.get_bone_pose_rotation(id).slerp(target,rate))
 
-## Maos visuais: so as flutuantes do parceiro (prone/chest, V4/V11) e a
-## mao de toque do jogador — ambas malha Sketchfab. As maos DELA nao
+## Maos visuais: so a mao de toque do jogador, malha Sketchfab (os
+## ramos de apresentacao prone/chest foram removidos — ver historico
+## em `_presentation_hands()`). As maos DELA nao
 ## passam por aqui: a mao real dela vai ao alvo por _follow_oral_grip.
 func hand_points()->Array:
 	var result:Array=[]
@@ -2680,8 +2681,7 @@ func hand_points()->Array:
 		return result
 	# S25 round 3: nenhuma mao DELA e flutuante. A mao dela na oral e
 	# a mao real dela, levada ao alvo por _follow_oral_grip — nao ha
-	# entrada aqui para ela. So as flutuantes do parceiro (prone/chest,
-	# V4/V11, malha Sketchfab) passam por _presentation_hands().
+	# entrada aqui para ela; apresentacao nao emite mais nada.
 	return _presentation_hands()
 
 var hand_counter:=0
@@ -2691,17 +2691,8 @@ var hand_counter:=0
 ## breast_l/glute_l — que, medida na BUBUROSTO, e a mao anatomica
 ## DIREITA (a nomeacao _l/_r do jogo e espelhada em relacao ao esqueleto).
 const HAND_ID_TOUCH:=-42
-## Maos flutuantes do parceiro (N5 item 3, modo POV): ids fixos no espaco
-## de ids de mao do adulto, sem colisao com os dela (-40/-41/-42) nem com
-## os ids de toque do jogador (>=0 ou -99). Ressalva (mesma classe do D7
-## do item 2): o fallback de _hand() cunharia -50 com hand_counter=10 —
-## hoje sem call site, como no item 2; se um dia voltar a ser usado, os
-## Modo POV do titjob (V11) e do prone (V4): com partner_hands=true, nas
-## poses `chest` e `prone` as maos de apresentacao sao as flutuantes do
-## parceiro, nao as dela — mesmos alvos e curls medidos; as maos dela
-## (malha, bracos fisicos) ficam onde estao (lados/chao). Default on = POV
-## flutuante (V11/V4); V3 (maos dela) e escolha de produto (F4).
-var partner_hands:=true
+## Os ids -50/-51 (flutuantes do parceiro) sairam com os ramos de
+## apresentacao; resta o id de toque do jogador acima.
 func _hand(point:Vector3,normal:Vector3,curl:float,id:int=-1,side:String="")->Dictionary:
 	if id==-1:
 		hand_counter=(hand_counter+1)%900

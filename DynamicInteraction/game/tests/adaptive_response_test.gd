@@ -4,7 +4,7 @@ extends SceneTree
 ## procedural — ela exercitava o `pose()` da mao geometrica
 ## (dedos de CapsuleMesh, `spread`, limites de junta), mecanismo
 ## descartado por decisao do dono. O curl da malha Sketchfab (o unico
-## `pose()` que resta) e coberto por s25_partner_hands_test (c).
+## `pose()` que resta) e coberto por s25_partner_hands_test (b).
 
 func _initialize()->void:
 	var failures:PackedStringArray=[]
