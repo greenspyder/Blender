@@ -159,7 +159,7 @@ static func apply_to_model(model: Node3D, skeleton: Skeleton3D, pose_id: String)
 		return result
 	# 0.0.5az: so poses de flexao/perfil; base/opening/blow intactos
 	# (frente/tras perfeitas, Lucas).
-	if not (pose_id in ["ride", "ass", "amazon", "titjob"]):
+	if not (pose_id in ["ride", "ass", "amazon", "titjob", "cum"]):
 		return result
 	if model.has_meta("buttock_flexion_applied"):
 		return result
@@ -177,6 +177,12 @@ static func apply_to_model(model: Node3D, skeleton: Skeleton3D, pose_id: String)
 	# titjob ajoelhada: swing subestima a flexao do perfil (19 graus)
 	if pose_id == "titjob":
 		w_mean = maxf(w_mean, 0.65); w_l = maxf(w_l, 0.65); w_r = maxf(w_r, 0.65)
+	# posespace2026-12-23: cum excluida lia prancha diagonal sem
+	# corretivo; amazon swing 29,9 subestima (peso 0,56). Piso por pose.
+	if pose_id == "cum":
+		w_mean = maxf(w_mean, 0.90); w_l = maxf(w_l, 0.90); w_r = maxf(w_r, 0.90)
+	if pose_id == "amazon":
+		w_mean = maxf(w_mean, 0.85); w_l = maxf(w_l, 0.85); w_r = maxf(w_r, 0.85)
 	result["weight"] = w_mean
 	if w_mean <= 0.0 and w_l <= 0.0 and w_r <= 0.0:
 		print("[ButtockFlexion] pose %s swing medio %.1f graus: peso 0, sem efeito" \
@@ -197,7 +203,7 @@ static func apply_to_model(model: Node3D, skeleton: Skeleton3D, pose_id: String)
 			continue
 		if role == "panties_001" and not (pose_id in PANTIES_COVERED_POSES):
 			continue
-		moved += _field_mesh(mi, w_mean, w_l, w_r, role == "body_011")
+		moved += _field_mesh(mi, w_mean, w_l, w_r, role == "body_011", pose_id)
 	result["moved"] = moved
 	print("[ButtockFlexion] pose %s swing L %.1f R %.1f medio %.1f graus, peso %.2f (L %.2f R %.2f): %d vertices" \
 		% [pose_id, float(swing.get("l", -1.0)), float(swing.get("r", -1.0)),
@@ -208,7 +214,7 @@ static func apply_to_model(model: Node3D, skeleton: Skeleton3D, pose_id: String)
 ## Campo numa malha (duplicada; o recurso do GLB nunca é modificado).
 ## `with_color`: cria ARRAY_COLOR branco se faltar (pele) p/ oclusão e
 ## sombreamento da coroa; roupa só usa cor se já tiver.
-static func _field_mesh(mi: MeshInstance3D, w_mean: float, w_l: float, w_r: float, with_color: bool) -> int:
+static func _field_mesh(mi: MeshInstance3D, w_mean: float, w_l: float, w_r: float, with_color: bool, pose_id: String = "") -> int:
 	var mesh := mi.mesh as ArrayMesh
 	if mesh == null:
 		return 0
@@ -292,11 +298,27 @@ static func _field_mesh(mi: MeshInstance3D, w_mean: float, w_l: float, w_r: floa
 				* exp(-pow((ax - 0.085) / 0.090, 2.0))
 			# 0.0.5cr vertical do corretivo: topo sacral desce em arco e
 			# dobra inferior sobe (squash sentado), X travado frente/tras
+			# posespace2026-12-23: squash y mascarado por pose
+			# (cum prancha/amazon residual; dose global pinçou).
+			# Helper bridge ja aplicado acima; mascara nz/env +
+			# sulco protegido + janela x da coroa; x travado
+			# (frente/tras preservadas), contato nao congelado.
+			var ky := 0.0
+			var kz := 0.0
+			if pose_id == "cum":
+				ky = 0.28; kz = 0.014
+			elif pose_id == "amazon":
+				ky = 0.18; kz = 0.010
+			var pmask := env_side * (1.0 - 0.55 * groove) \
+				* exp(-pow((ax - 0.09) / 0.10, 2.0)) \
+				* (0.35 + 0.65 * arc_win)
+			var dy_pose := -ky * (p.y - 0.99) * pmask
+			var dz_pose := -kz * exp(-pow((p.y - 0.99) / 0.13, 2.0)) * pmask
 			var d := Vector3(
 				sgn * (LAT * wall + TOPARC_X * toparc) * env_side,
-				(-0.015 * toparc + 0.015 * tuck) * env_side,
+				(-0.015 * toparc + 0.015 * tuck) * env_side + dy_pose,
 				(DEPTH * groove * env_mean - CROWN * crown * env_side \
-				- BRIDGE * bridge * env_side - TOPARC * toparc * env_side - LOWARC * lowarc * env_side) * arc_win \
+				- BRIDGE * bridge * env_side - TOPARC * toparc * env_side - LOWARC * lowarc * env_side) * arc_win + dz_pose \
 				+ 0.018 * tuck * env_side) # 0.0.5cv tuck moderado: dobra fecha em arco sem bico
 			# 0.0.5co clamp suave: plato do clamp duro lia quadrado
 			var dl := d.length()

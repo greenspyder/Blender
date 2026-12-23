@@ -105,7 +105,7 @@ func sample(t: float) -> Dictionary:
 	var adduct := {"f_index": -0.08, "f_middle": 0.0, "f_ring": 0.06, "f_pinky": 0.08} # malha58 dedos agrupados, nao leque garra
 	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
 		for seg in ["01", "02", "03"]:
-			var curl: float = {"01": 0.04, "02": 0.05, "03": 0.03}[seg] # malha60 mao plana espalhada (ref 81)
+			var curl: float = {"01": 0.07, "02": 0.08, "03": 0.05}[seg] # posespace2026-12-23 agarre moderado (0,10/0,12 virou punho) # malha60 mao plana espalhada (ref 81)
 			for sfx in [".L", ".R"]:
 				var zz: float = adduct[finger] * a if seg == "01" else 0.0
 				if sfx == ".R":

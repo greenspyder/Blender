@@ -3128,7 +3128,7 @@ func _seat_opening_hands() -> void:
 		# medial/frente/baixo: palma e dedos pousam na coroa externa.
 		# Loop 9c4c4fc: alvo mais medial/alto/frente agrupou as pontas
 		# (x212-220 -> ~200mm) sobre a coroa, menos aranha.
-		var target := Vector3(sx * (0.156 + 0.066 * amt), 1.014 - 0.004 * amt, -0.115 - 0.006 * amt) # 0.0.5en palma mais lateral/baixa na banda (massa2026-12-23 medial virou aranha, revertido)
+		var target := Vector3(sx * (0.156 + 0.066 * amt), 1.014 - 0.004 * amt, -0.115 - 0.006 * amt) # 0.0.5en palma mais lateral/baixa na banda (massa2026-12-23 medial virou aranha, revertido; posespace alto virou punho flutuante, revertido)
 		for _step in 8:
 			_aim_bone_skel(_skeleton, "DEF-upper_arm." + side, "DEF-forearm." + side, target, 0.55)
 			_aim_bone_skel(_skeleton, "DEF-forearm." + side, "DEF-hand." + side, target, 0.7)
@@ -3647,14 +3647,14 @@ func _update_patch_lineart() -> void:
 		var line := Color(0.86, 0.66, 0.60) # lineart palida da borda
 		var rose := Color(0.84, 0.50, 0.48) # clitoris/capuz
 		# Sulco: canal estreito do vestibulo ao clitoris, fundo escuro.
-		_patch_interior = _patch_sulcus(0.0062, 0.0450, 0.0092) # 0.0.5eo sulco continuo ate o anus
+		_patch_interior = _patch_sulcus(0.0068, 0.0340, 0.0092) # posespace2026-12-23 curto no V, sem lingua pendurada # 0.0.5eo sulco continuo ate o anus
 		_patch_interior.position = Vector3(0, 0.003, 0) # 0.0.5eo
 		_patch_lineart.add_child(_patch_interior)
 		_patch_lips = []
 		for sx in [-1.0, 1.0]:
 			# Labio: borda interna rosa com relevo, sumindo na pele do
 			# monte. O canal faz a leitura; o labio emoldura e separa.
-			var outer := _patch_labium(sx, 0.0155, 0.0440, 0.0038) # 0.0.5eo labio acompanha sulco longo sem ovo
+			var outer := _patch_labium(sx, 0.0155, 0.0330, 0.0038) # 0.0.5eo labio acompanha sulco longo sem ovo
 			outer.position = Vector3(sx * 0.0004, 0, -0.0010)
 			_patch_lineart.add_child(outer)
 			_patch_lips.append([outer, sx * 0.0015, sx])
@@ -3663,23 +3663,23 @@ func _update_patch_lineart() -> void:
 			for k in 21:
 				var v := -1.0 + 2.0 * float(k) / 20.0
 				var prof := pow(maxf(0.0, 1.0 - v * v), 0.7)
-				pts.append(Vector2(sx * (0.0015 + 0.0018 * prof), v * 0.036))
+				pts.append(Vector2(sx * (0.0015 + 0.0018 * prof), v * 0.027))
 			var inner := _patch_curve(pts, 0.0022, -0.0045, rose)
 			_patch_lineart.add_child(inner)
 			_patch_lips.append([inner, 0.0, sx])
 			# Lineart: arco quebrado na borda externa do labio.
 			var a_from := -1.15 if sx > 0.0 else PI - 1.95
 			var a_to := 1.95 if sx > 0.0 else PI + 1.15
-			var arc := _patch_arc(sx * 0.0015, 0, 0.0115, 0.0455, a_from, a_to, 0.0003, -0.0035, line)
+			var arc := _patch_arc(sx * 0.0015, 0, 0.0115, 0.0345, a_from, a_to, 0.0003, -0.0035, line)
 			_patch_lineart.add_child(arc)
 			_patch_lips.append([arc, 0.0, sx])
 		# Fenda central (lineart fina, alarga abrindo).
-		_patch_slit = _patch_dot(0.0022, 0.027, Color(0.42, 0.24, 0.27)) # fenda central com a mesma primitiva afilada
+		_patch_slit = _patch_dot(0.0022, 0.020, Color(0.42, 0.24, 0.27)) # fenda central com a mesma primitiva afilada
 		_patch_slit.position = Vector3(0, -0.002, -0.003)
 		_patch_lineart.add_child(_patch_slit)
 		# Anus do zero: anel pequeno separado acima da entrada,
 		# interior escuro + crescente de lineart embaixo (ref b1).
-		var anus_y := 0.058
+		var anus_y := 0.047
 		# Anus visivel sem alvo/badge: anel unico de lineart maior e
 		# mais grosso que o anterior (sumia no palco/base), centro em
 		# tom de pele com fenda minima e crescente rosado inferior.
@@ -3709,7 +3709,7 @@ func _update_patch_lineart() -> void:
 	var upv := lateral.cross(post).normalized()
 	var sc := 0.85 # pesos2026-12-23 menor: oval assentado na pele, menos badge
 	var oz := 0.104 # pesos2026-12-23 colada na superficie (era 0,118 flutuando no vao)
-	var oy := 0.048 # pesos2026-12-23 sobe p/ o V da pele entre as maos (era 0,072 no vao); 0.0.5bs centro sulco entre bandas # 0.0.5bo entre sulco e dobra # 0.0.5bn lugar exato: abaixo da dobra, entre coxas (bm 0.062 alto, B 0.096 escondia) # 0.0.5bm centro no sulco (era 0.080, lugar errado)
+	var oy := 0.034 # posespace2026-12-23 centro no V entre bandas # pesos2026-12-23 sobe p/ o V da pele entre as maos (era 0,072 no vao); 0.0.5bs centro sulco entre bandas # 0.0.5bo entre sulco e dobra # 0.0.5bn lugar exato: abaixo da dobra, entre coxas (bm 0.062 alto, B 0.096 escondia) # 0.0.5bm centro no sulco (era 0.080, lugar errado)
 	var tilt := 0.15 # leve acompanhamento da pelve sem embutir a entrada (0,38 escondia)
 	var upt := (upv * cos(tilt) + post * sin(tilt)).normalized()
 	var postt := (post * cos(tilt) - upv * sin(tilt)).normalized()
@@ -3962,8 +3962,10 @@ func _apply_opening_amount(t: float) -> void:
 			or (_controles != null and _controles.opening_manual)):
 		var phys_open := minf(_contact_phys.value("buttock_l"),
 			_contact_phys.value("buttock_r"))
-		amt = clampf((phys_open - Controles02.OPENING_DEAD_BAND) \
-			/ (1.0 - Controles02.OPENING_DEAD_BAND), 0.0, 1.0)
+		# posespace2026-12-23: fisica soma ao ciclo dela, nao zera
+		# (amt 0 no pico = sulco fechado + desenho pendurado).
+		amt = maxf(amt, clampf((phys_open - Controles02.OPENING_DEAD_BAND) \
+			/ (1.0 - Controles02.OPENING_DEAD_BAND), 0.0, 1.0))
 	_opening_amt = amt
 	for entry in _opening_meshes:
 		(entry[0] as MeshInstance3D).set_blend_shape_value(int(entry[1]), amt)
