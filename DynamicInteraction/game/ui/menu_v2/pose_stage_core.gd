@@ -586,6 +586,7 @@ var _patch_lineart: Node3D = null ## lineart/entrada vagina+anus (Lucas 2026-12-
 var _patch_slit: MeshInstance3D = null
 var _patch_lips: Array = [] ## [no, x_base] labios externos/internos que abrem
 var _patch_interior: MeshInstance3D = null
+var _vag_sleeve: MeshInstance3D = null ## manga de contato entrada->haste + fundo (2026-12-23, igual boca)
 var _front_outline: Dictionary = {} ## outline frontal boca/clavicula/peitos/maos (Lucas 2026-12-17)
 var _opening_amt := 0.0
 var _male_finger_base := {} ## rot base dos dedos dele (curl do palco)
@@ -3446,8 +3447,8 @@ func _patch_arc(cx: float, cy: float, rx: float, ry: float, a0: float, a1: float
 ## abrir alarga o meio pela escala em x e mantem as pontas.
 func _patch_sulcus(half_w: float, half_h: float, depth: float) -> MeshInstance3D:
 	var verts := PackedVector3Array(); var idx := PackedInt32Array(); var cols := PackedColorArray()
-	var rose := Color(0.88, 0.62, 0.56) # 0.0.5eo borda funde no sulco
-	var mid := Color(0.70, 0.42, 0.42)
+	var rose := Color(0.80, 0.53, 0.50) # 2026-12-23 borda funde no sulco, sem lingua rosa
+	var mid := Color(0.52, 0.28, 0.30)
 	var deep := Color(0.30, 0.14, 0.18) # 0.0.5en interior fundo, sem badge lavado
 	var nv := 41; var nu := 11
 	for j in nv:
@@ -3508,6 +3509,107 @@ func _patch_labium(sx: float, half_w: float, half_h: float, bulge: float) -> Mes
 
 
 
+## Manga vaginal de contato (Lucas 2026-12-23, mesma rota da
+## LipSleeve da boca): saia labio->pele ligando a entrada a
+## haste sem vao/anel solto + tubo interno escuro = fundo
+## continuo ao redor da haste funda e na retirada. Fisica
+## runtime ancorada na entrada/eixo do canal medidos na pele;
+## forma/GLB intocados. Raio segue a haste (massa conservada:
+## a manga nao afina a peca, so preenche o contato).
+func _make_vag_sleeve() -> ArrayMesh:
+	var skin := Color(0.93, 0.73, 0.64)
+	var lip := Color(0.82, 0.52, 0.50)
+	var inner := Color(0.55, 0.29, 0.30)
+	# [z ao longo do eixo (negativo = p/ fora), raio, cor]
+	var skirt := [
+		[-0.18, 0.96, inner], [-0.04, 1.05, lip],
+		[0.10, 1.22, lip.lerp(skin, 0.6)], [0.30, 1.42, skin],
+	]
+	var fundo := [
+		[-0.02, 0.90, Color(0.34, 0.15, 0.16)],
+		[0.70, 0.97, Color(0.24, 0.09, 0.10)],
+		[1.55, 1.02, Color(0.13, 0.04, 0.05)],
+		[1.55, 0.30, Color(0.08, 0.02, 0.03)],
+	]
+	var verts := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var colors := PackedColorArray()
+	var idx := PackedInt32Array()
+	var seg := 48
+	for profile in [skirt, fundo]:
+		var base: int = verts.size()
+		for ring in profile:
+			for i in seg + 1:
+				var a := TAU * float(i) / float(seg)
+				var ca := cos(a)
+				var sa := sin(a)
+				# Eliptica: mais larga lateral (bandas), menos
+				# vertical (nao vira donut/placa no perfil).
+				verts.append(Vector3(ca * float(ring[1]) * 1.08,
+					sa * float(ring[1]) * 0.82, float(ring[0])))
+				normals.append(Vector3(ca, sa, -0.3).normalized())
+				colors.append(ring[2])
+		for k in profile.size() - 1:
+			for i in seg:
+				var a0: int = base + k * (seg + 1) + i
+				var b0: int = base + (k + 1) * (seg + 1) + i
+				idx.append_array([a0, b0, a0 + 1, b0, b0 + 1, a0 + 1])
+	var arr: Array = []
+	arr.resize(Mesh.ARRAY_MAX)
+	arr[Mesh.ARRAY_VERTEX] = verts
+	arr[Mesh.ARRAY_NORMAL] = normals
+	arr[Mesh.ARRAY_COLOR] = colors
+	arr[Mesh.ARRAY_INDEX] = idx
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	return mesh
+
+
+func _update_vag_sleeve(contact_open: float) -> void:
+	if _vag_sleeve == null:
+		_vag_sleeve = MeshInstance3D.new()
+		_vag_sleeve.name = "VaginalSleeve"
+		_vag_sleeve.mesh = _make_vag_sleeve()
+		var mat := StandardMaterial3D.new()
+		mat.vertex_color_use_as_albedo = true
+		mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		mat.roughness = 0.82
+		mat.metallic_specular = 0.08
+		_vag_sleeve.material_override = mat
+		_vag_sleeve.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(_vag_sleeve)
+	var show := contact_open > 0.04 and _patch_lineart != null and _patch_lineart.visible
+	_vag_sleeve.visible = show
+	if not show:
+		return
+	var entry: Vector3 = _canal_state.get("entry", Vector3.ZERO)
+	if entry == Vector3.ZERO:
+		_vag_sleeve.visible = false
+		return
+	# Ancora no cruzamento da haste com a entrada (nao no centroide
+	# do canal, que lia abajur acima da haste na cum): eixo = haste
+	# base->ponta, origem = ponto da haste mais perto da entrada.
+	var p_base := _piece_bone_world("DEF-Bone")
+	var p_tip := _piece_bone_world("DEF-Bone.001")
+	var seg := p_tip - p_base
+	if seg.length() < 0.05:
+		_vag_sleeve.visible = false
+		return
+	var axis := seg.normalized()
+	var tseg := clampf((entry - p_base).dot(axis) / seg.length(), 0.0, 1.0)
+	entry = p_base + seg * tseg
+	var side := axis.cross(Vector3.UP)
+	if side.length() < 0.2:
+		side = axis.cross(Vector3.RIGHT)
+	side = side.normalized()
+	var upv := side.cross(axis).normalized()
+	# Raio da haste no contato (medido: PIECE_SHAFT_RADIUS 48 mm
+	# e teto; manga um pouco menor p/ nao virar donut).
+	var r := 0.031 * lerpf(0.8, 1.0, contact_open)
+	var basis := Basis(side * r, upv * r, axis * r)
+	_vag_sleeve.global_transform = Transform3D(basis, entry - axis * 0.006)
+
+
 func _update_patch_lineart() -> void:
 	if _skeleton == null:
 		return
@@ -3516,14 +3618,14 @@ func _update_patch_lineart() -> void:
 		var line := Color(0.86, 0.66, 0.60) # lineart palida da borda
 		var rose := Color(0.84, 0.50, 0.48) # clitoris/capuz
 		# Sulco: canal estreito do vestibulo ao clitoris, fundo escuro.
-		_patch_interior = _patch_sulcus(0.0062, 0.0340, 0.0092) # 0.0.5eo sulco continuo ate o anus
+		_patch_interior = _patch_sulcus(0.0062, 0.0450, 0.0092) # 0.0.5eo sulco continuo ate o anus
 		_patch_interior.position = Vector3(0, 0.003, 0) # 0.0.5eo
 		_patch_lineart.add_child(_patch_interior)
 		_patch_lips = []
 		for sx in [-1.0, 1.0]:
 			# Labio: borda interna rosa com relevo, sumindo na pele do
 			# monte. O canal faz a leitura; o labio emoldura e separa.
-			var outer := _patch_labium(sx, 0.0155, 0.0345, 0.0038) # 0.0.5eo labio acompanha sulco longo sem ovo
+			var outer := _patch_labium(sx, 0.0155, 0.0440, 0.0038) # 0.0.5eo labio acompanha sulco longo sem ovo
 			outer.position = Vector3(sx * 0.0004, 0, -0.0010)
 			_patch_lineart.add_child(outer)
 			_patch_lips.append([outer, sx * 0.0015, sx])
@@ -3532,23 +3634,23 @@ func _update_patch_lineart() -> void:
 			for k in 21:
 				var v := -1.0 + 2.0 * float(k) / 20.0
 				var prof := pow(maxf(0.0, 1.0 - v * v), 0.7)
-				pts.append(Vector2(sx * (0.0015 + 0.0018 * prof), v * 0.028))
+				pts.append(Vector2(sx * (0.0015 + 0.0018 * prof), v * 0.036))
 			var inner := _patch_curve(pts, 0.0022, -0.0045, rose)
 			_patch_lineart.add_child(inner)
 			_patch_lips.append([inner, 0.0, sx])
 			# Lineart: arco quebrado na borda externa do labio.
 			var a_from := -1.15 if sx > 0.0 else PI - 1.95
 			var a_to := 1.95 if sx > 0.0 else PI + 1.15
-			var arc := _patch_arc(sx * 0.0015, 0, 0.0115, 0.0355, a_from, a_to, 0.0003, -0.0035, line)
+			var arc := _patch_arc(sx * 0.0015, 0, 0.0115, 0.0455, a_from, a_to, 0.0003, -0.0035, line)
 			_patch_lineart.add_child(arc)
 			_patch_lips.append([arc, 0.0, sx])
 		# Fenda central (lineart fina, alarga abrindo).
-		_patch_slit = _patch_dot(0.0022, 0.021, Color(0.42, 0.24, 0.27)) # fenda central com a mesma primitiva afilada
+		_patch_slit = _patch_dot(0.0022, 0.027, Color(0.42, 0.24, 0.27)) # fenda central com a mesma primitiva afilada
 		_patch_slit.position = Vector3(0, -0.002, -0.003)
 		_patch_lineart.add_child(_patch_slit)
 		# Anus do zero: anel pequeno separado acima da entrada,
 		# interior escuro + crescente de lineart embaixo (ref b1).
-		var anus_y := 0.046
+		var anus_y := 0.058
 		# Anus visivel sem alvo/badge: anel unico de lineart maior e
 		# mais grosso que o anterior (sumia no palco/base), centro em
 		# tom de pele com fenda minima e crescente rosado inferior.
@@ -3587,15 +3689,28 @@ func _update_patch_lineart() -> void:
 	# Abrir (Lucas 2026-12-17): o desenho abre junto do morph, na
 	# mesma entrada -- labios separam de verdade, interior/fenda
 	# alargam e os montes cobrem os fragmentos do patch ao lado.
+	# Abertura com peca = fisica de contato igual boca (Lucas
+	# 2026-12-23): profundidade+lateral alinhada abrem os labios
+	# ao redor da haste; retirada fecha. Sem contato alinhado
+	# (amazon lateral 46-100 mm) nao abre nem arrasta o desenho.
+	var contact_open := 0.0
+	if String(_canal_state.get("canal", "")) == "vaginal":
+		var dep := float(_canal_state.get("depth", 0.0))
+		var lat := float(_canal_state.get("lateral", 1.0))
+		contact_open = clampf((dep - 0.015) / 0.045, 0.0, 1.0) \
+			* clampf((0.050 - lat) / 0.030, 0.0, 1.0)
+	var amt := maxf(_opening_amt, contact_open * 0.9)
 	for entry in _patch_lips:
 		var node := entry[0] as Node3D
-		node.position.x = float(entry[1]) + float(entry[2]) * 0.0140 * _opening_amt # opening: labios separam com o sulco
-		node.scale.x = 1.0 + 0.22 * _opening_amt
+		node.position.x = float(entry[1]) + float(entry[2]) * 0.0170 * amt # labios separam lateralmente, nunca cratera
+		node.scale.x = 1.0 + 0.22 * amt
 	if _patch_interior != null:
-		_patch_interior.scale.x = 1.0 + 1.80 * _opening_amt # opening: canal abre pelo meio
-		_patch_interior.scale.y = 1.0 + 0.04 * _opening_amt
+		_patch_interior.scale.x = 1.0 + 1.05 * amt # canal abre pelo meio
+		_patch_interior.scale.y = 1.0 + 0.04 * amt
 	if _patch_slit != null:
-		_patch_slit.scale.x = 1.0 + 2.80 * _opening_amt # opening: fenda acompanha o canal
+		_patch_slit.scale.x = 1.0 + 1.60 * amt # fenda acompanha o canal
+		_patch_slit.visible = contact_open < 0.35 # com haste, quem fecha e a manga
+	_update_vag_sleeve(contact_open)
 
 ## Outline frontal desenhado igual ao da entrada (Lucas 2026-12-17):
 ## boca, clavicula (saboneteira), curva inferior dos peitos, areola

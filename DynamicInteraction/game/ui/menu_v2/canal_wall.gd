@@ -89,6 +89,15 @@ func setup(model: Node3D, skeleton: Skeleton3D, parent: Node) -> bool:
 			hide.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
 			hide.render_priority = -2
 			mi.set_surface_override_material(surf, hide)
+			# Copia do material: alpha segue o contato (update).
+			# Sem peca alinhada a parede autorada vazava como tubo
+			# mauve segmentado entre as coxas (amazon, lateral
+			# 46-100 mm, forca 0) -- fundo so existe com contato.
+			var wall_mat := (_material as StandardMaterial3D).duplicate() as StandardMaterial3D
+			wall_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			wall_mat.albedo_color = Color(0.52, 0.26, 0.27, 0.0)
+			wall_mat.roughness = 0.85
+			_material = wall_mat
 			_mi = MeshInstance3D.new()
 			_mi.name = "CanalVaginalContato"
 			parent.add_child(_mi)
@@ -116,6 +125,13 @@ func _build_edges() -> void:
 func update(skeleton: Skeleton3D, piece_pts: Array, strength: float) -> void:
 	if _mi == null or skeleton == null or piece_pts.size() < 3:
 		return
+	# Fundo/parede so com contato alinhado: fade pela mesma forca
+	# que deforma a parede (profundidade + lateral). Retirada rasa
+	# volta ao desenho da entrada (lineart), sem tubo solto.
+	if _material is StandardMaterial3D:
+		var a := clampf(strength * 1.6, 0.0, 1.0)
+		(_material as StandardMaterial3D).albedo_color.a = a
+	_mi.visible = strength > 0.02
 	var bone_xf: Array = []
 	bone_xf.resize(_bind_bones.size())
 	var pos := PackedVector3Array()
