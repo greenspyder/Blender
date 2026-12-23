@@ -21,6 +21,17 @@ extends RefCounted
 ## flat colors (measured output-linked RGB per file), Subdivision applied,
 ## parent cleared, identity node transform.
 ##
+## Trim 2026-12-23 (nadegas perfil rodada 3): the ride/amazon patch GLBs
+## are clipped to the core around the vaginal anchor in DEF-spine space
+## (ride r=20 mm about (-0.02,-0.165,0), 268/1432 tris kept; amazon
+## r=22 mm about (0.007,-0.034,0.046), 400/944 kept; materials, node
+## names and transforms untouched). Island-coloring probe proved the
+## full patches were invisible in front/back/low views (diff 0 vs
+## patch-off) and only leaked below the buttock in profile (ride: tab
+## of islands 0/1/2 + detached island 3; amazon: island 3 teardrop +
+## island 0 sliver). The visible central drawing is the canal's, not
+## the patch's. Cum patch untrimmed (not probed this round).
+##
 ## In the game the hips bone is a dead leaf (never posed by the stage;
 ## DEF-spine carries the pelvis), so each patch is attached to DEF-spine
 ## instead, with the transform measured in Blender at the pose's base
