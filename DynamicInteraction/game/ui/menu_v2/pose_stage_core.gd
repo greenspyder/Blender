@@ -126,7 +126,14 @@ const AIM_AXIS_U_MIX := {"ride": 0.10, "amazon": 0.10, "ass": 0.05,
 ## Ride 0 (loop 124aeb98, sonda tri x tri 4 fases): girar a peca p/ o
 ## eixo do canal piorava o contato; sem rotacao + follow 0,35 os pares
 ## peca x parede caem 351 -> 66/fase e a lateral t25 13,6 -> 9,5 mm.
-const AIM_ROT_FRAC := {"blow": 1.0, "blow_grossa": 1.0, "ride": 0.0, "amazon": 1.0,
+# 2026-12-23 clipping ride: com a casca subdividida (dce468d) a
+# glande rosa furava o flanco direito no tras t=1,0 (3068 px na
+# regiao); dono provado escondendo penis_001 (some), canal/sleeve/
+# plane nao. Alinhar a haste ao eixo (ride 1,0) + dyn 0,35 + dobra
+# inserida curvando p/ frente (BEND_U_MIX) + par 15 mm p/ frente
+# (BODY_SEP) zera o furo na folha tras/perfil/frente. A lateral da
+# ponta sobe (haste larga cobre a entrada; selo lido na folha).
+const AIM_ROT_FRAC := {"blow": 1.0, "blow_grossa": 1.0, "ride": 1.0, "amazon": 1.0,
 	"ass": 0.7, "boner": 1.0, "cum": 0.45}
 ## Afastamento do par (mundo), somado na mesma composicao do follow:
 ## masculino e peca recebem o mesmo vetor, a base nao solta. Zero ate
@@ -138,7 +145,7 @@ const AIM_ROT_FRAC := {"blow": 1.0, "blow_grossa": 1.0, "ride": 0.0, "amazon": 1
 # vetor antigo: cruz 2841->2469, meio do ciclo continua fundido
 # (translacao pura nao fecha pernas/maos entrelacadas).
 const BODY_SEP := {
-	"ride": Vector3.ZERO, "amazon": Vector3(-0.058, -0.045, -0.122), # 0.0.5dq ele menos fundido sem soltar apoio, peca na mira
+	"ride": Vector3(0.0, 0.0, 0.015), "amazon": Vector3(-0.058, -0.045, -0.122), # 0.0.5dq ele menos fundido sem soltar apoio, peca na mira
 	"boner": Vector3(-0.006, -0.015, -0.013),
 	"ass": Vector3(-0.087, -0.015, 0.002),
 	"cum": Vector3(-0.015, 0.005, 0.035),
@@ -188,8 +195,18 @@ const PAIR_FOLLOW_MAX := {"blow": 0.04, "blow_grossa": 0.04, "ride": 0.12, "amaz
 # 2026-12-23: com follow/mira na mesma fonte do aim (pele do tubo),
 # ride 0,7 derruba lateral media 21,1 -> 9,3 mm (max 25,1 -> 16,1);
 # ass 0,35 equilibra max/media (0: 23,3/22,5; 0,7: 28,6/20,7).
-const DYN_AIM_GAIN := {"blow": 0.0, "blow_grossa": 0.0, "ride": 0.70, "amazon": 0.0,
+# 2026-12-23: ride 0,70 girava a glande p/ tras no fundo do ciclo e
+# furava o flanco (dyn 1,0 piorava o furo, dyn 0 melhorava); 0,35
+# mantem parte do centramento sem varrer a glande pela casca.
+const DYN_AIM_GAIN := {"blow": 0.0, "blow_grossa": 0.0, "ride": 0.35, "amazon": 0.0,
 	"ass": 0.35, "boner": 0.0, "cum": 0.0}
+## Dobra inserida vaginal: mistura do eixo-alvo da metade distal com
+## o eixo do corpo dela (pelve->cintura). Sem entrada na tabela vale
+## o deep_axis do osso (comportamento anterior). Ride 0,5: o canal
+## curva p/ frente; mirar o eixo da pele (inclinado p/ tras no fundo
+## do ciclo) punha a glande no flanco. 0,8+ vira disco rosa na
+## frente (folha clipping-ride-2026-12-23). Meta bend_umix sobrescreve.
+const BEND_U_MIX := {"ride": 0.5}
 const GAG_DEPTH := 0.150 # loop9 Lucas: entrar tanto quanto a ref # Lucas 2026-12-16: limite anatomico, alem engasgo+retracao
 const GAG_RETRACT_M := 0.025
 const ENTRY_ALIGN_MAX_LAT := 0.035
@@ -3239,11 +3256,34 @@ func _reapply_male_hands() -> void:
 
 func _canal_depth_with_follow(follow: Vector3, entry: Vector3,
 		caxis: Vector3, sep_piece: Vector3, len_f: float) -> float:
-	var tip_full := _piece_tip_w + follow + sep_piece \
-		+ _aim_corr.basis * _piece_track_offset \
-		+ _piece_axis * _piece_depth
+	# Mesma ponta de _update_canal, prevendo a rotacao dinamica deste
+	# frame (o aim a reseta a cada drive e o dyn roda depois do
+	# follow): sem isto o limite axial subestimava a profundidade e
+	# a ride passava da capacidade (117-118 contra 115 mm medidos).
+	var dyn_rot := Basis.IDENTITY
+	var gain := _dyn_aim_gain()
+	if gain > 0.0 and _aim_caxis_t0 != Vector3.ZERO and _skeleton != null:
+		var mixed := caxis
+		if AIM_AXIS_U_MIX.has(_pose_id):
+			var pelvis_i := _skeleton.find_bone("DEF-spine")
+			var waist_i := _skeleton.find_bone("DEF-spine.002")
+			if pelvis_i >= 0 and waist_i >= 0:
+				var pelvis_w: Vector3 = (_skeleton.global_transform
+						* _skeleton.get_bone_global_pose(pelvis_i)).origin
+				var waist_w: Vector3 = (_skeleton.global_transform
+						* _skeleton.get_bone_global_pose(waist_i)).origin
+				var body_up := (waist_w - pelvis_w).normalized()
+				if body_up.length() > 0.5:
+					mixed = caxis.slerp(body_up, _aim_u_mix()).normalized()
+		dyn_rot = Basis(Quaternion.IDENTITY.slerp(
+				Quaternion(_aim_caxis_t0, mixed), gain))
+	var pivot := _piece_root_w + follow \
+			+ _aim_corr.basis * _piece_track_offset
+	var tip_full := pivot + dyn_rot * (_piece_tip_w + follow
+			+ sep_piece + _aim_corr.basis * _piece_track_offset
+			+ _piece_axis_base * _piece_depth - pivot)
 	var root_pt := _piece_root_w + follow + sep_piece \
-		+ _aim_corr.basis * _piece_track_offset
+			+ _aim_corr.basis * _piece_track_offset
 	var tip_w := root_pt + (tip_full - root_pt) * len_f
 	return (tip_w - entry).dot(caxis)
 
@@ -4824,6 +4864,15 @@ func _apply_inserted_bend() -> void:
 	var length := float(InternalAnatomy.CANALS[canal]["length"])
 	var depth01 := clampf(depth / maxf(length, 0.01), 0.0, 1.0)
 	var desired := axis.slerp(deep, depth01 * 0.85).normalized()
+	if has_meta("bend_umix") or BEND_U_MIX.has(_pose_id):
+		var pelvis_i := _skeleton.find_bone("DEF-spine")
+		var waist_i := _skeleton.find_bone("DEF-spine.002")
+		if pelvis_i >= 0 and waist_i >= 0:
+			var pelvis_w: Vector3 = (_skeleton.global_transform * _skeleton.get_bone_global_pose(pelvis_i)).origin
+			var waist_w: Vector3 = (_skeleton.global_transform * _skeleton.get_bone_global_pose(waist_i)).origin
+			var body_up := (waist_w - pelvis_w).normalized()
+			if body_up.length() > 0.5:
+				desired = axis.slerp(body_up, float(get_meta("bend_umix")) if has_meta("bend_umix") else float(BEND_U_MIX[_pose_id])).normalized()
 	var b0 := _piece_bone_world("DEF-Bone")
 	var b1 := _piece_bone_world("DEF-Bone.002")
 	var b2 := _piece_bone_world("DEF-Bone.001")
