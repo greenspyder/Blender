@@ -69,7 +69,25 @@ Três regras que mordem:
 
 ## Prova de rebake
 
-Md5 vigente do GLB da árvore (2026-12-22 rosto-topo: bloco novo
+Md5 vigente do GLB da árvore (2026-12-22 rosto-focinho: bloco
+novo pós-FACE6 `HF_FACE7=1,0` remap vertical na fonte
+(`FACE7_DY=1,15`: boca sobe 5,5 mm, queixo 7,5 mm p/ o nariz —
+rampa focinho encurta; centros de boca/blush/nariz/morphs/
+legado/canal somam `_f7_dy`), massa lateral baixa/maçã/parede
+olho-boca com cor quente (`FACE7_COL=1,3`, `FACE7_JAW_X=0,002`;
+0,0045 prateleira hamster, rejeitada), boca com forma
+(`HF_LIP_FORM2=1,4` canto sobe/afina, cupido dois picos,
+inferior cheio, superior achatado; desat 0,65/deep 0,45 contra
+o oval rosa); gate A=0,22: default == v7 aprovada e
+`HF_FACE7=0 HF_LIP_FORM2=0 HF_MOUTH_LIP_DESAT=0,50
+HF_MOUTH_LIP_DEEP=0,62` reproduzem `daa1109c…` byte-idêntico,
+`cmp` limpo nos dois sentidos; blow funda 150,9 mm
+`no_limite`/retirada 45,9 mm, lateral 0,0, dobra 90,0/2,48°;
+testes da área + mixer FAILURES 0, 0 SCRIPT ERROR; residuais:
+parede olho-boca ainda plana no frontal, boca ainda oval rosa
+(menos), prateleira lateral leve, selo da funda pouco legível):
+`d134b2a77e7ababdcd1fc23bdf420974`, 23.127.568 bytes.
+Anterior (2026-12-22 rosto-topo: bloco novo
 pós-FACE5 `HF_FACE6=1,2` remap da curva de perfil na fonte
 (SX 0,032/KZ 1,5: rampa sob o nariz recua, massa do lábio
 inferior, queixo recua/alarga/desce em arco — reverte a prateleira
