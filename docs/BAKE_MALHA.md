@@ -69,7 +69,27 @@ Três regras que mordem:
 
 ## Prova de rebake
 
-Md5 vigente do GLB da árvore (2026-12-22 rosto-focinho: bloco
+Md5 vigente do GLB da árvore (2026-12-22 rosto-maca2 anti-quadrado:
+Lucas julgou rosto cada vez mais quadrado; causa medida =
+compressão vertical PROP3 1,45 + FACE7_DY 1,15 (altura olho-queixo
+81,1 mm em 8b8ed8c -> 59,8 mm em 108e328, largura ~190 mm igual,
+razão largura/altura 2,31 -> 3,18) + massa lateral baixa
+FACE6/7_JAW_X/CHIN_X. Reversão: `HF_PROP3=0,25`, `FACE7_DY=0,2`,
+JAW_X 0, CHIN_X 0,001, COLs menores; bloco novo FACE8 (domo da
+maçã + vale nasolabial + prateleira recua, sem massa baixa p/
+fora: LOW_X 0), boca larga/achatada (SX 0,70, GRAD_S 0,66,
+desat 0,55/deep 0,65, LINE 2,8, LOOP0_SKIN 0) e canto fundido
+(`HF_LIP_CORNER_TUCK=1,5` z+cor; sonda esconder skin.lips provou
+risquinho branco = canto claro do rim). Altura olho-queixo volta
+a 77,0 mm, razão 2,44; gate A=0,22: default == t2 aprovada e env
+antiga completa (FACE8=0 PROP3=1,45 FACE7_DY=1,15 JAW/CHIN/COL
+antigos + boca antiga) reproduz `d134b2a7…` byte-idêntico, `cmp`
+limpo nos dois sentidos; blow funda 150,9 mm `no_limite`/retirada
+45,9 mm, lateral 0,0, dobra 90,0/2,48°; testes da área + mixer
+FAILURES 0, 0 SCRIPT ERROR; residuais: bolsas de bochecha ainda
+largas/escuras, parede olho-boca ainda plana, selo pouco legível):
+`bf23ebbcbf6d98bd803872de783e40f2`, 23.127.572 bytes.
+Anterior (2026-12-22 rosto-focinho: bloco
 novo pós-FACE6 `HF_FACE7=1,0` remap vertical na fonte
 (`FACE7_DY=1,15`: boca sobe 5,5 mm, queixo 7,5 mm p/ o nariz —
 rampa focinho encurta; centros de boca/blush/nariz/morphs/
