@@ -146,9 +146,8 @@ func _seal_blow_mouth() -> void:
 	if _skeleton == null or _penis == null or _piece_axis.length() < 0.5:
 		_reapply_male_hands()
 		return
-	# Mira ANTES de labios/lingua: os ossos do labio movem o anel de
-	# entrada da garganta e a remira depois deslocava a glande 5,2 mm
-	# do eixo (era 1,1 mm em d6b9831). Depois prende o anel na haste.
+	# Extensão da cabeça antes da mira: a boca inclinada é o alvo.
+	_tilt_head_contact()
 	_update_blow_aim()
 	_apply_inserted_bend()
 	# 0.0.5b compensacao de mira: a abertura fisica (mandibula/
@@ -250,6 +249,33 @@ func _jaw_physics() -> void:
 			_skeleton.set_bone_pose_rotation(ji, q * Quaternion(Vector3.RIGHT, delta_rad))
 	if has_meta("seal_log"):
 		print("[fisica] mandibula alvo ", snapped(target, 0.01), " fisica ", snapped(_jaw_phys, 0.01), " delta_mrad ", snapped(delta_rad * 1000.0, 0.1))
+
+
+## Extensão da cabeça no contato fundo (El-Orbany, Woehlck, Salem,
+## Anesth Analg 2011;113:103 — extensão atlanto-occipital alinha o
+## eixo oral ao faríngeo). A pele do rosto não segue DEF-spine.006
+## (cadeia DEF); segue ORG-face, filho de ORG-spine.006. −10° em
+## RIGHT local sobe a bochecha ~15 mm e a testa recua junto; o along
+## do ponto medido não avança (25→27 mm). Giro só da mandíbula
+## serrilha. Fora da funda o peso é 0 e a pose autorada fica.
+func _tilt_head_contact() -> void:
+	if _skeleton == null or _pose_id != "blow_grossa":
+		return
+	var depth := float(_canal_state.get("depth", 0.0))
+	var seat := smoothstep(0.050, 0.140, depth)
+	if seat < 0.02:
+		return
+	var bi := _skeleton.find_bone("ORG-face")
+	if bi < 0:
+		return
+	if not has_meta("org_face_base_rot"):
+		set_meta("org_face_base_rot", _skeleton.get_bone_pose_rotation(bi))
+	var base: Quaternion = get_meta("org_face_base_rot")
+	var deg := -10.0
+	var env := OS.get_environment("HEAD_DEG")
+	if env != "":
+		deg = float(env)
+	_skeleton.set_bone_pose_rotation(bi, base * Quaternion(Vector3.RIGHT, deg_to_rad(deg * seat)))
 
 
 func _shape_blow_lips() -> void:
@@ -505,18 +531,20 @@ func _curve_deg(depth_m: float) -> float:
 ## Centro da curva da garganta no comprimento de arco s (m a partir
 ## do plano dos labios): retorna [along, drop, phi] no referencial
 ## eixo/up dos labios. Curvatura constante entre s0 e s0+L.
-## Oval-espinho (2026-12-22): L=110 mm (raio ~70 mm) punha o trecho
-## inserido fora da silhueta do pescoco no perfil da funda -- arco
-## marrom sob o queixo com oval preto de fundo entre haste externa
-## e trecho inserido (sonda esconder: persiste sem cavidade/canal/
-## bolsa/pads/anel/selo/lingua, some sem a peca). L=45 mm (raio
-## ~29 mm) curva na faringe e desce dentro do pescoco: oval some,
-## retirada/frontal sem regressao, profundidade/dobra iguais.
-## L=35 mm expunha dente branco no labio inferior (rejeitado).
+## A orofaringe fica atrás da cavidade oral e desce no pescoço, não
+## pelo triângulo submentoniano (Radiopaedia, Oropharynx). Na funda,
+## DEF-spine.005 está em along 68 mm; s0=20 mm e L=45 mm completam
+## os 90° em along 49 mm — 19 mm à frente do pescoço, 831 vértices
+## da haste entre along 20–60 mm atravessando a pele. s0=46 mm
+## termina o arco em along 75 mm, atrás desse osso. L=45 mm permanece
+## (L=110 mm era o oval sob o queixo; L=35 mm mostrava dente).
 func _garganta_curve(s_m: float, depth_m: float) -> Array:
 	var theta := deg_to_rad(_curve_deg(depth_m))
-	var s0 := 0.020
-	var arc := 0.045 # oval-espinho; CURVE_L=0.110 = anterior
+	var s0 := 0.046
+	var env_s0 := OS.get_environment("CURVE_S0")
+	if env_s0 != "":
+		s0 = float(env_s0)
+	var arc := 0.045
 	var env_l := OS.get_environment("CURVE_L")
 	if env_l != "":
 		arc = float(env_l)
