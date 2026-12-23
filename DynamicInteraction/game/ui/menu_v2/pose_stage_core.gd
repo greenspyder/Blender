@@ -2551,7 +2551,15 @@ func _override_piece_albedo() -> void:
 			# Glande rosa palida fora da boca lia punho/manga na blow
 			# (folha loop-35c34b8) e mauve com B alto (loop-4ddd9fe):
 			# tom quente perto da haste, so oral.
-			var pscale := (Vector3(0.24, 0.145, 0.11) if _is_blow_pose() else Vector3(0.88, 0.80, 0.76)) if is_tip else (Vector3(0.20, 0.115, 0.085) if _is_blow_pose() else PIECE_ALBEDO_SCALE)
+			# Lavanda do sulco cum (2026-12-23): dono provado
+			# escondendo penis_001 (some; pintando todas as
+			# prims do body.011 nao pinta) -- e a glande
+			# inserida vista pelo vao alto do sulco, nao tinta
+			# da pele surf0. Escala antiga (0,88/0,80/0,76)
+			# deixava a glande palida lavanda sob o ambiente;
+			# aquecer/escurecer p/ rosa quente legivel sem
+			# fechar o sulco (opening intacto).
+			var pscale := (Vector3(0.24, 0.145, 0.11) if _is_blow_pose() else Vector3(0.46, 0.30, 0.24)) if is_tip else (Vector3(0.20, 0.115, 0.085) if _is_blow_pose() else PIECE_ALBEDO_SCALE)
 			var scaled := Color(lin.r * pscale.x, lin.g * pscale.y, lin.b * pscale.z, mat.albedo_color.a)
 			dup.albedo_color = scaled.linear_to_srgb()
 			var texs := _piece_vein_textures(is_tip)
