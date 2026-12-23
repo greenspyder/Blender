@@ -48,7 +48,11 @@ parametrizáveis por `BAKE_SRC`/`BAKE_PATCH`; o default é relativo
 ao diretório do script, sem caminho absoluto nem scratch. Gate
 provado na commitagem: rebake limpo `A=0,22`, env vazia, só
 defaults do repo, byte-idêntico ao GLB da árvore
-(`8d8a98b3e0fee2fc56e25e84de1202ab`, `cmp` limpo). Não declare o
+(`73392187bcbffa12094d90e488ffac21`, `cmp` limpo; md5 anterior
+`8d8a98b3…` = mesmo bake com `BUTT_ARC=0`, provado 2026-12-23).
+**Etapa final `BUTT_ARC=1,5` (2026-12-23, nádegas perfil):** arco de
+perfil só em z por altura de repouso (x/y intocados = frente/trás
+preservadas), depois do `FACE_FIX`; `BUTT_ARC=0` é sonda. Não declare o
 caminho ausente sem conferir `git ls-tree -r HEAD <caminho>`
 (sparse-checkout engana).
 

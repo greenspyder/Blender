@@ -92,11 +92,17 @@ const MAX_DISP := 0.100 # 0.0.5bh teto acompanha LOWARC # 0.0.5bg teto saturava 
 ## do topo sacral preenchendo o degrau, contra-escuro central na
 ## flexao. Tudo multiplicado pelo peso continuo do swing: base
 ## (swing ~0) continua sem reconstruir malha.
-const BRIDGE := 0.040       # helper transicao coluna x coxa (-z)
-const TOPARC := 0.075 # 0.0.5cr topo sacral em arco, sem prateleira       # arco do topo sacral (-z, y~1,14)
+## Nadegas perfil 2026-12-23: doses de inflacao derrubadas (TOPARC
+## 75->12mm, LOWARC 85->12mm, BRIDGE 40->10mm, squash/tuck ~80->15mm).
+## Sonda esconder-elemento provou que o empilhamento virava
+## prateleira/bico de perfil em ride/amazon/titjob; o arco de perfil
+## agora mora na fonte (BUTT_ARC no bake, so z). Este campo fica leve:
+## coroa + normais p/ divisao na flexao, sem mover silhueta.
+const BRIDGE := 0.010       # helper transicao coluna x coxa (-z)
+const TOPARC := 0.012 # 0.0.5cr topo sacral em arco, sem prateleira       # arco do topo sacral (-z, y~1,14)
 const TOPARC_X := 0.0     # abertura lateral do arco/cintura
 const LIFT := 0.0          # contra-escuro do vale na flexao
-const LOWARC := 0.085 # 0.0.5bh arco inferior mais cheio X travado # 0.0.5bf arco inferior mais cheio, X travado # 0.0.5be arco inferior cheio X travado # 0.0.5bd arco inferior mais cheio, X travado # 0.0.5bc arco inferior cheio X travado # 0.0.5bb arco inferior mais cheio, X travado      # 0.0.5ba arco inferior (bico baixo), so -z, X travado
+const LOWARC := 0.012 # 0.0.5bh arco inferior mais cheio X travado # 0.0.5bf arco inferior mais cheio, X travado # 0.0.5be arco inferior cheio X travado # 0.0.5bd arco inferior mais cheio, X travado # 0.0.5bc arco inferior cheio X travado # 0.0.5bb arco inferior mais cheio, X travado      # 0.0.5ba arco inferior (bico baixo), so -z, X travado
 
 const PANTIES_COVERED_POSES := ["base"]
 const FIELD_ROLES := ["body_011", "dress_001", "panties_001"]
@@ -285,10 +291,10 @@ static func _field_mesh(mi: MeshInstance3D, w_mean: float, w_l: float, w_r: floa
 			# dobra inferior sobe (squash sentado), X travado frente/tras
 			var d := Vector3(
 				sgn * (LAT * wall + TOPARC_X * toparc) * env_side,
-				(-0.082 * toparc + 0.078 * tuck) * env_side,
+				(-0.015 * toparc + 0.015 * tuck) * env_side,
 				(DEPTH * groove * env_mean - CROWN * crown * env_side \
 				- BRIDGE * bridge * env_side - TOPARC * toparc * env_side - LOWARC * lowarc * env_side) * arc_win \
-				+ 0.088 * tuck * env_side) # 0.0.5cv tuck moderado: dobra fecha em arco sem bico
+				+ 0.018 * tuck * env_side) # 0.0.5cv tuck moderado: dobra fecha em arco sem bico
 			# 0.0.5co clamp suave: plato do clamp duro lia quadrado
 			var dl := d.length()
 			if dl > 0.0001:

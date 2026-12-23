@@ -1460,3 +1460,78 @@ if E('FACE_FIX',1):
     finally:
         if os.path.exists(_tmp): os.unlink(_tmp)
     print('FACE_FIX etapa final aplicada', OUT, os.path.getsize(OUT))
+
+# Nadegas perfil (2026-12-23, ordem de Lucas): arco de perfil na fonte.
+# Defeito provado por sonda: curva de repouso diagonal/bico (coroa
+# zmin y0,80=-61mm -> y0,95=-208mm -> y1,15=-131mm) + campo de flexao
+# runtime inflando (TOPARC/LOWARC/BRIDGE) virava prateleira/bico em
+# ride/amazon/titjob. Correcao SO em z, funcao da altura de repouso,
+# mascara posterior: x/y intocados = silhuetas frente/tras (perfeitas,
+# Lucas 2026-12-18) preservadas por construcao; sulco desloca junto
+# (profundidade relativa intacta). Enche ombros inferior/superior e
+# recolhe o pico -> arco convexo. BUTT_ARC=0 = sonda sem arco.
+if E('BUTT_ARC', 1.5):
+    import math as _math
+    _dose = E('BUTT_ARC', 1.5)
+    _pts = [(0.70,0),(0.76,-10),(0.80,-18),(0.84,-20),(0.88,-12),
+            (0.915,2),(0.95,14),(0.99,15),(1.03,8),(1.07,-2),
+            (1.11,-10),(1.15,-12),(1.19,-6),(1.23,0)]
+    def _dz(y):
+        if y <= _pts[0][0] or y >= _pts[-1][0]:
+            return 0.0
+        for (y0, d0), (y1, d1) in zip(_pts, _pts[1:]):
+            if y0 <= y <= y1:
+                t = (y - y0) / (y1 - y0)
+                t = 0.5 - 0.5 * _math.cos(_math.pi * t)
+                return (d0 + (d1 - d0) * t) / 1000.0 * _dose
+        return 0.0
+    def _smooth(a, b, x):
+        t = min(1.0, max(0.0, (x - a) / (b - a)))
+        return t * t * (3 - 2 * t)
+    _d = open(OUT, 'rb').read()
+    _ln = struct.unpack('<I', _d[12:16])[0]
+    _g = json.loads(_d[20:20 + _ln])
+    _off = 20 + _ln
+    _bln = struct.unpack('<I', _d[_off:_off + 4])[0]
+    _bin = bytearray(_d[_off + 8:_off + 8 + _bln])
+    def _view(i):
+        a = _g['accessors'][i]
+        bv = _g['bufferViews'][a['bufferView']]
+        comp = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}[a['type']]
+        return a['count'], bv.get('byteStride', comp * 4), \
+            bv.get('byteOffset', 0) + a.get('byteOffset', 0)
+    _moved = 0
+    for _node in _g['nodes']:
+        if _node.get('name') not in ('body.011', 'dress.001',
+                                     'panties.001', 'body.010'):
+            continue
+        if 'mesh' not in _node:
+            continue
+        for _prim in _g['meshes'][_node['mesh']]['primitives']:
+            if 'NORMAL' not in _prim['attributes']:
+                continue
+            _n, _st, _base = _view(_prim['attributes']['POSITION'])
+            _nn, _nst, _nbase = _view(_prim['attributes']['NORMAL'])
+            for _k in range(_n):
+                _x, _y, _z = struct.unpack_from('<fff', _bin, _base + _k * _st)
+                if _y < 0.70 or _y > 1.23 or abs(_x) > 0.22:
+                    continue
+                _nx, _ny, _nz = struct.unpack_from(
+                    '<fff', _bin, _nbase + _k * _nst)
+                _mask = _smooth(-0.12, -0.45, _nz) \
+                    * (1.0 - _smooth(0.17, 0.22, abs(_x)))
+                if _mask <= 0.001:
+                    continue
+                _dzz = _dz(_y) * _mask
+                if abs(_dzz) < 1e-6:
+                    continue
+                struct.pack_into('<f', _bin, _base + _k * _st + 8, _z + _dzz)
+                _moved += 1
+    _js = _d[20:20 + _ln]
+    _bin += b'\x00' * ((4 - len(_bin) % 4) % 4)
+    _total = 12 + 8 + len(_js) + 8 + len(_bin)
+    with open(OUT, 'wb') as _f:
+        _f.write(struct.pack('<III', 0x46546C67, 2, _total))
+        _f.write(struct.pack('<I', len(_js)) + b'JSON' + _js)
+        _f.write(struct.pack('<I', len(_bin)) + b'BIN\x00' + bytes(_bin))
+    print('BUTT_ARC etapa final aplicada dose', _dose, 'verts', _moved, OUT)
