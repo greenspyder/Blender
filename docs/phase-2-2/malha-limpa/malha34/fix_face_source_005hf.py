@@ -1137,6 +1137,85 @@ if _f3:
         new_nrm = list(_nn)
     print("FACE3", _f3, "apple_max_mm", float(_apple.max() * 1000) / 1000)
 
+# Parede olho-boca forma/cor (2026-12-23 boca-fonte-local3, ordem
+# Grok): sonda na fonte d9eef1b -- plato z131-138mm x30-60mm
+# y1,615-1,645 com COLOR_0 chapado 0,93-0,99 e banda lateral dura
+# 0,80 em x60-75 = parede longa/plana; blush alpha max 0,154
+# invisivel; nariz prim 5mm escura opaca sobre pele sem ponte.
+# Bloco pos-FACE3 SEM compressao vertical/dose de silhueta/afunilar
+# (destruiu 22/12): maca alta macia avanca, vale nasolabial (curva
+# asa->canto da boca) e oco sob a maca recuam (volume conservado),
+# ponte do nariz em relevo na pele com vales laterais, cor
+# gradiente quente (sombra no vale/oco, teto <1 no plato, banda
+# lateral suavizada), normal geometrica misturada na mascara p/ a
+# luz ler a forma. Boca/olho/queixo intactos (mascaras longe do
+# centro da boca e da orbita); blush/nariz/franja abaixo gateados
+# pelo mesmo env. HF_WALL3=0 = anterior byte-identico.
+_w3 = E("WALL3", 1.0) # default boca-fonte-local3; 0 = anterior
+if _w3:
+    _pp = pos_arr.astype(np.float64)
+    _ax = np.abs(_pp[:, 0])
+    _fr = ss(0.070, 0.110, _pp[:, 2])
+    def _wg(cx, sx, cy, sy):
+        return np.exp(-0.5 * ((_ax - cx) / sx) ** 2) \
+            * np.exp(-0.5 * ((_pp[:, 1] - cy) / sy) ** 2) * _fr
+    _apple3 = _wg(0.042, 0.020, 1.628, 0.016)
+    _hollow3 = _wg(0.050, 0.022, 1.596, 0.013)
+    # vale nasolabial: distancia ao segmento asa(20mm,1,622)-canto(31mm,1,592)
+    _va = np.array([0.020, 1.622]); _vb = np.array([0.031, 1.592])
+    _vp2 = np.column_stack([_ax, _pp[:, 1]])
+    _vt = np.clip(((_vp2 - _va) @ (_vb - _va)) / float((_vb - _va) @ (_vb - _va)), 0.0, 1.0)
+    _vd = np.linalg.norm(_vp2 - (_va + _vt[:, None] * (_vb - _va)), axis=1)
+    _valley3 = np.exp(-0.5 * (_vd / 0.006) ** 2) * _fr \
+        * ss(0.0, 0.25, _vt) * (1.0 - ss(0.80, 1.0, _vt) * 0.55)
+    _bridge3 = np.exp(-0.5 * (_pp[:, 0] / 0.007) ** 2) \
+        * np.exp(-0.5 * ((_pp[:, 1] - 1.648) / 0.018) ** 2) * _fr
+    _bside3 = _wg(0.012, 0.005, 1.640, 0.016)
+    _dz3 = (E("WALL3_APPLE_Z", 0.0032) * _apple3
+            - E("WALL3_HOLLOW_Z", 0.0012) * _hollow3
+            - E("WALL3_VALLEY_Z", 0.0014) * _valley3
+            + E("WALL3_BRIDGE_Z", 0.0016) * _bridge3
+            - E("WALL3_BSIDE_Z", 0.0012) * _bside3)
+    _pp[:, 2] += _w3 * _dz3
+    pos_arr = _pp.astype(np.float32)
+    # cor: sombra quente no vale/oco/lado da ponte, teto no plato,
+    # banda lateral dura suavizada (so levanta onde esta escura)
+    _ca = np.asarray(new_col, dtype=np.float64)
+    # varA shade 1,0 sujava cinza; B 0,5 limpa
+    _sh3 = E("WALL3_SHADE", 0.5) * np.clip(
+        0.10 * _valley3 + 0.09 * _hollow3 + 0.07 * _bside3
+        + 0.05 * _wg(0.045, 0.026, 1.652, 0.008), 0.0, 0.20)
+    _ca = _ca * (1.0 - (_w3 * _sh3)[:, None]
+                 * np.array([1.0, 0.92, 0.88])[None, :])
+    _plat = _wg(0.035, 0.035, 1.630, 0.030)
+    _ca = _ca * (1.0 - (_w3 * 0.35 * _plat)[:, None]) \
+        + np.minimum(_ca, 0.99) * (_w3 * 0.35 * _plat)[:, None]
+    _band = ss(0.052, 0.068, _ax) * (1.0 - ss(0.082, 0.095, _ax)) \
+        * ss(1.585, 1.610, _pp[:, 1]) * (1.0 - ss(1.690, 1.715, _pp[:, 1])) * _fr
+    _lift = np.clip(0.92 - _ca[:, 0], 0.0, None)
+    _ca[:, 0] += _w3 * 0.55 * _band * _lift
+    _ca[:, 1] += _w3 * 0.50 * _band * np.clip(0.88 - _ca[:, 1], 0.0, None)
+    _ca[:, 2] += _w3 * 0.50 * _band * np.clip(0.86 - _ca[:, 2], 0.0, None)
+    new_col = list(_ca)
+    # normais geometricas na mascara: luz le maca/vale/ponte
+    _gn = np.zeros_like(_pp)
+    _fn = np.cross(_pp[tri_arr[:, 1]] - _pp[tri_arr[:, 0]],
+                   _pp[tri_arr[:, 2]] - _pp[tri_arr[:, 0]])
+    for _k in range(3):
+        np.add.at(_gn, tri_arr[:, _k], _fn)
+    _gl = np.linalg.norm(_gn, axis=1, keepdims=True)
+    _nn0 = np.asarray(new_nrm, dtype=np.float64)
+    _gn = np.where(_gl > 1e-12, _gn / np.maximum(_gl, 1e-12), _nn0)
+    _flip = np.sum(_gn * _nn0, axis=1) < 0.0
+    _gn[_flip] *= -1.0
+    _mask3 = np.clip(_apple3 + _hollow3 + _valley3 + _bridge3 + _bside3, 0.0, 1.0)
+    _nb3 = E("WALL3_NBLEND", 0.5) * min(_w3, 1.0)
+    _nn = _nn0 * (1.0 - (_nb3 * _mask3)[:, None]) + _gn * (_nb3 * _mask3)[:, None]
+    _nn = _nn / np.maximum(np.linalg.norm(_nn, axis=1, keepdims=True), 1e-9)
+    new_nrm = list(_nn)
+    print("WALL3", _w3, "dz_mm", float(_dz3.min() * 1000), float(_dz3.max() * 1000),
+          "shade_max", float(_sh3.max()), "band_verts", int((_band > 0.5).sum()))
+
 assert len(pos_arr) < 65535, len(pos_arr)
 p0["attributes"]["POSITION"] = add_acc(pos_arr, "VEC3", 5126)
 p0["attributes"]["NORMAL"] = add_acc(np.asarray(new_nrm, dtype=np.float32), "VEC3", 5126)
@@ -1432,6 +1511,15 @@ for p in g["meshes"][HEAD]["primitives"]:
         vp[:, 2] = nz + (E("NOSE_TIP_ZOFF", 0.0006) if nm == "rosto.face_nose_tip" else E("NOSE_ZOFF", 0.0008))
         write_acc(p["attributes"]["POSITION"], vp.astype("f4"))
         _transfer_skin_weights(p, vp)
+        if _w3:
+            # WALL3: prim do nariz funde na pele (ponte e relevo da
+            # pele acima; traco escuro opaco lia quad/stroke)
+            _nm_obj = g["materials"][p["material"]]
+            _base = [0.71, 0.35, 0.30] if nm == "rosto.face_nose" else [0.51, 0.20, 0.17]
+            _soft = [0.78, 0.52, 0.44] if nm == "rosto.face_nose" else [0.62, 0.34, 0.29]
+            _k3 = min(_w3, 1.0)
+            _nm_obj["pbrMetallicRoughness"]["baseColorFactor"] = \
+                [_base[i] + (_soft[i] - _base[i]) * _k3 for i in range(3)] + [1.0]
     elif nm in ("rosto.blush", "rosto.blush.001"):
         vp = acc(p["attributes"]["POSITION"]).astype(np.float64)
         if E("BLUSH_RADIAL", 1):
@@ -1445,9 +1533,9 @@ for p in g["meshes"][HEAD]["primitives"]:
             # falloff suave centro->borda, sem risco.
             _sd = 1.0 if vp[:, 0].mean() >= 0 else -1.0
             _cx = _sd * E("BLUSH_CX", 0.037)
-            _cy = E("BLUSH_CY", 1.618) # bochecha-massa: sobre a maca nova
-            _rx = E("BLUSH_RX", 0.034)
-            _ry = E("BLUSH_RY", 0.024)
+            _cy = E("BLUSH_CY", 1.618 + 0.004 * min(_w3, 1.0)) # WALL3: sobre a maca alta
+            _rx = E("BLUSH_RX", 0.034 + 0.004 * min(_w3, 1.0))
+            _ry = E("BLUSH_RY", 0.024 + 0.002 * min(_w3, 1.0))
             _u = (vp[:, 0] - vp[:, 0].min()) / max(vp[:, 0].max() - vp[:, 0].min(), 1e-9) * 2.0 - 1.0
             _v = (vp[:, 1] - vp[:, 1].min()) / max(vp[:, 1].max() - vp[:, 1].min(), 1e-9) * 2.0 - 1.0
             # Disco: comprime cantos do retangulo p/ elipse (sqrt map).
@@ -1483,17 +1571,17 @@ for p in g["meshes"][HEAD]["primitives"]:
                           float(np.linalg.norm(_delta, axis=1).max()))
             m_obj = g["materials"][p["material"]]
             m_obj["pbrMetallicRoughness"]["baseColorFactor"] = srgb2lin(
-                [0.98, E("BLUSH_TINT_G", 0.60), 0.55, 1.0])
+                [0.98, E("BLUSH_TINT_G", 0.60 + 0.06 * min(_w3, 1.0)), 0.55 + 0.04 * min(_w3, 1.0), 1.0])
             if "COLOR_0" in p["attributes"]:
                 _bc = acc(p["attributes"]["COLOR_0"]).astype(np.float64)
                 if _bc.shape[1] == 4:
                     _dx = (vp[:, 0] - _cx) / _rx
                     _dy = (vp[:, 1] - _cy) / _ry
                     _r2 = np.clip(_dx * _dx + _dy * _dy, 0.0, 1.0)
-                    _fall = (1.0 - _r2) ** E("BLUSH_FALLOFF", 3.2)
+                    _fall = (1.0 - _r2) ** E("BLUSH_FALLOFF", 3.2 - 1.0 * min(_w3, 1.0))
                     _bc[:, :3] = 1.0
                     # cena neutra sombreada: alpha 0,22/falloff 3,2 (disco lia redondo)
-                    _bc[:, 3] = E("BLUSH_ALPHA_MAX", 0.16) * _fall # rosto-arco: massa olho-boca; 0.10 = anterior
+                    _bc[:, 3] = E("BLUSH_ALPHA_MAX", 0.16 + 0.14 * min(_w3, 1.5)) * _fall # WALL3 alpha le sem disco
                     write_acc(p["attributes"]["COLOR_0"], _bc.astype("f4"))
                     print("Blush radial cx", _cx, "cy", _cy, "rx", _rx,
                           "ry", _ry, "alpha_max", _bc[:, 3].max(),
@@ -2232,7 +2320,7 @@ for r in np.unique(roots):
     if c[1] > 1.66 and c[2] > 0.04:
         bw = np.clip((1.70 - mv[m, 1]) / 0.04, 0.0, 1.0)
         mv[m, 1] += _fringe_trim * h * bw * bw
-        _sep = E("MINT_FRINGE_SEP", 0.25) # rosto-arco: ponta de mecha afunila; -0.7 = placa anterior
+        _sep = E("MINT_FRINGE_SEP", 0.25 + 0.20 * min(_w3, 1.0)) # WALL3 mecha afunila, sem placa
         mv[m, 0] += (c[0] - mv[m, 0]) * _sep * bw * bw
         mv[m, 2] += E("MINT_FRINGE_ZSEP", 0.0) * (h - 0.5) * bw
         continue
@@ -2265,9 +2353,9 @@ if _fg3:
     _bw2 = np.clip((1.705 - mv[:, 1]) / 0.040, 0.0, 1.0) ** 2 \
         * ss(0.090, 0.130, mv[:, 2]) * ss(1.640, 1.675, mv[:, 1])
     _tooth = (0.5 + 0.5 * np.cos(mv[:, 0] * 2.0 * np.pi
-                                  / E("FRINGE3_PERIOD", 0.021))) ** 2
-    mv[:, 1] -= _fg3 * E("FRINGE3_TIP", 0.0045) * _tooth * _bw2
-    mv[:, 2] += _fg3 * E("FRINGE3_CURL_Z", 0.006) * _bw
+                                  / E("FRINGE3_PERIOD", 0.021 - 0.004 * min(_w3, 1.0)))) ** 2
+    mv[:, 1] -= _fg3 * E("FRINGE3_TIP", 0.0045 + 0.0025 * min(_w3, 1.0)) * _tooth * _bw2
+    mv[:, 2] += _fg3 * E("FRINGE3_CURL_Z", 0.006 + 0.003 * min(_w3, 1.0)) * _bw
     print("FRINGE3", _fg3, "bw_max", float(_bw.max()))
 
 # Clean anime hair vertex shading (low stripe amp so back hair reads sleek, not corduroy).

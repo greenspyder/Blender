@@ -334,6 +334,30 @@ retirada 45,96 lateral 0,08/0,07 dobra 90/2,50. GLB da arvore
 `a4adb36`; boca sozinha `758c342c...`, `POLE=0` reproduz ela
 byte-identica, rebake default byte-identico, gate A=0,22). Residual: parede olho-boca longa, picos do labio
 superior na funda frente, linha fina canto direito retirada.
+**Parede/blush/nariz/franja fonte rodada3 (2026-12-23,
+boca-fonte-local3, ordem Grok):** sonda na fonte `d9eef1b` --
+plato z131-138mm x30-60mm y1,615-1,645, `COLOR_0` chapado
+0,93-0,99, banda lateral dura 0,80, blush alpha max 0,154
+invisivel, nariz prim 5mm escura opaca sem ponte na pele.
+Bloco novo pos-FACE3 `HF_WALL3=1` (sem compressao vertical/dose
+de silhueta/afunilar): maca alta +3,2mm, vale nasolabial
+(asa->canto) -1,4mm, oco sob maca -1,2mm (volume conservado),
+ponte do nariz em relevo na pele + vales laterais, cor
+gradiente quente (`WALL3_SHADE=0,5`; 1,0 sujava cinza,
+rejeitada), teto <1 no plato, banda lateral suavizada, normal
+geometrica misturada 0,5 na mascara; blush alpha 0,30/falloff
+2,2 sobre a maca (le macio, sem disco), material do nariz
+clareado p/ fundir na pele, franja mechas (SEP 0,45, dente
+17mm/7mm, curl 9mm). Folha base x atual mesma camera:
+neutra/sorriso/fala frente/perfil/3-4 modelam (blush, mechas,
+nariz, maca), selo funda/retirada preservado, opening diff 0.
+Medidas: funda 151,06 retirada 46,01 lateral 0,15/0,13 dobra
+90/2,52; testes minimos + mixer FAILURES 0. GLB
+`c3a0300628d4c241da90c62d155c8bfd`; gate A=0,22 dois sentidos
+(default == variante B, `HF_WALL3=0` == `51a00229...` da
+rodada2 byte-identico). Residual: parede ainda longa (proporcao
+intocada), picos labio superior funda frente, linha fina canto
+direito retirada, rosto ainda estranho.
 **Teto do relevo do sulco (2026-12-23, sulco-relief):**
 `SULCO_RELIEF` 1,6/2,2 e largura do assento `SULCO_HW`
 1,4/1,7 (novo env, default 1 = gate `ba4cfdda...`
