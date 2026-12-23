@@ -1234,6 +1234,69 @@ if _f4:
         new_nrm = list(_nn)
     print("FACE4", _f4, "apple_max", float(_apple4.max()))
 
+# Perfil/maca 2 (2026-12-22 noite, residual pos-0e7878c: focinho
+# saliente + queixo pequeno/recuado no perfil, parede plana
+# olho-boca no frontal, cantos quadrados da mandibula). Bloco
+# pos-FACE4 em coordenadas finais: domo largo/baixo da maca
+# (gradiente na parede), filtro+focinho lateral recuam, queixo
+# avanca/desce com massa larga, massa baixa da bochecha enche
+# acima do canto e o canto sobe/entrar leve (arco, nao triangulo).
+# Boca/blush/olho conformam depois via skin_z_at. Contato intacto.
+# HF_FACE5=0 = anterior byte-identico.
+_f5 = E("FACE5", 1.2) # default rosto-perfil2; 0 = anterior
+if _f5:
+    _pp = pos_arr.astype(np.float64)
+    _ax = np.abs(_pp[:, 0]); _sg = np.sign(_pp[:, 0])
+    _fr = ss(0.055, 0.100, _pp[:, 2])
+    def _g5(cx, sx, cy, sy):
+        return np.exp(-0.5 * ((_ax - cx) / sx) ** 2) * np.exp(-0.5 * ((_pp[:, 1] - cy) / sy) ** 2)
+    def _c5(sx, cy, sy):
+        return np.exp(-0.5 * (_pp[:, 0] / sx) ** 2) * np.exp(-0.5 * ((_pp[:, 1] - cy) / sy) ** 2)
+    _apple5 = _g5(0.046, 0.026, 1.620, 0.027) * _fr
+    _phil5 = _c5(0.020, 1.608, 0.013) * _fr
+    _muz5 = _g5(0.034, 0.018, 1.600, 0.014) * _fr
+    _chin5 = _c5(0.026, 1.578, 0.016) * _fr
+    _low5 = _g5(0.056, 0.020, 1.592, 0.022) * ss(0.020, 0.060, _pp[:, 2])
+    _cor5 = _g5(0.066, 0.012, 1.580, 0.012) * ss(0.020, 0.060, _pp[:, 2])
+    _slope5 = _c5(0.045, 1.614, 0.016) * _fr
+    _pp[:, 2] += _f5 * (E("FACE5_APPLE_Z", 0.0045) * _apple5
+                        - E("FACE5_SLOPE_Z", 0.003) * _slope5
+                        - E("FACE5_PHIL_Z", 0.006) * _phil5
+                        - E("FACE5_MUZ_Z", 0.0030) * _muz5
+                        + E("FACE5_CHIN_Z", 0.007) * _chin5
+                        + 0.0020 * _low5)
+    _pp[:, 0] += _sg * _f5 * (0.0020 * _apple5 + 0.0025 * _low5
+                              - 0.0020 * _cor5)
+    _pp[:, 1] += _f5 * (-E("FACE5_CHIN_DY", 0.0020) * _chin5
+                        + 0.0020 * _cor5)
+    pos_arr = _pp.astype(np.float32)
+    _col_arr = np.asarray(new_col, dtype=np.float64)
+    _warm5 = np.clip(_apple5, 0.0, 1.0) * min(_f5, 1.0)
+    _tgt5 = _col_arr * (1.0 - 0.08 * _warm5[:, None]) \
+        + np.array([0.99, 0.78, 0.72])[None, :] * (0.08 * _warm5[:, None])
+    _sh5 = np.clip(0.10 * _muz5 + 0.08 * _cor5, 0.0, 0.20) * min(_f5, 1.0)
+    _tgt5 = np.clip(_tgt5 * (1.0 - _sh5[:, None] * np.array([0.85, 1.12, 1.18])[None, :]), 0.0, 1.05)
+    _m5 = (_fr * np.where(_col_arr.mean(axis=1) < 0.35, 0.0, 1.0))[:, None]
+    new_col = list(_col_arr * (1.0 - _m5) + _tgt5 * _m5)
+    if "_tri" in globals():
+        _gn = np.zeros_like(_pp)
+        _fn = np.cross(_pp[_tri[:, 1]] - _pp[_tri[:, 0]],
+                       _pp[_tri[:, 2]] - _pp[_tri[:, 0]])
+        for _k in range(3):
+            np.add.at(_gn, _tri[:, _k], _fn)
+        _gl = np.linalg.norm(_gn, axis=1, keepdims=True)
+        _nn0 = np.asarray(new_nrm, dtype=np.float64)
+        _gn = np.where(_gl > 1e-12, _gn / np.maximum(_gl, 1e-12), _nn0)
+        _flip = np.sum(_gn * _nn0, axis=1) < 0.0
+        _gn[_flip] *= -1.0
+        _mask5 = np.clip(_apple5 + _phil5 + _muz5 + _chin5 + _low5 + _cor5, 0.0, 1.0)
+        _nb5 = 0.5 * min(_f5, 1.0)
+        _nn = _nn0 * (1.0 - (_nb5 * _mask5)[:, None]) + _gn * (_nb5 * _mask5)[:, None]
+        _nn = _nn / np.maximum(np.linalg.norm(_nn, axis=1, keepdims=True), 1e-9)
+        new_nrm = list(_nn)
+    print("FACE5", _f5, "apple_max", float(_apple5.max()),
+          "chin_max", float(_chin5.max()))
+
 assert len(pos_arr) < 65535, len(pos_arr)
 p0["attributes"]["POSITION"] = add_acc(pos_arr, "VEC3", 5126)
 p0["attributes"]["NORMAL"] = add_acc(np.asarray(new_nrm, dtype=np.float32), "VEC3", 5126)
@@ -1782,7 +1845,7 @@ if E("REBUILD_BOCA", 1):
                     # conformado plano na pele lia placa rosa fina;
                     # bojo em z no centro (inferior mais cheio),
                     # cantos intactos. HF_MOUTH_LIP_Z=0 identico.
-                    _lz = E("MOUTH_LIP_Z", 0.0018) # selo-coluna: menos placa no perfil
+                    _lz = E("MOUTH_LIP_Z", 0.001) # rosto-perfil2 focinho; 0.0018 = anterior
                     if _lz:
                         zz += _lz * (0.25, 1.0, 0.7)[li] * abs(sa) ** 2 \
                             * (1.15 if sa < 0 else 0.85)
@@ -1791,7 +1854,7 @@ if E("REBUILD_BOCA", 1):
                     # planos; almofada em z por loop (inferior mais
                     # cheio, canto afina), afastamento y do centro e
                     # arco de cupido no superior. HF_LIP_MASS=0 identico.
-                    _lm = E("LIP_MASS", 1.45) # rosto-maca massa labial; 1.0 = anterior
+                    _lm = E("LIP_MASS", 0.95) # rosto-perfil2 focinho (massa z menor); 1.45 = rosto-maca
                     if _lm and li in (1, 2):
                         _pil = (1.0 - abs(ca) ** 2) ** 0.7
                         zz += _lm * (0.0038 if li == 1 else 0.0028) * _pil \
@@ -1865,7 +1928,7 @@ if E("REBUILD_BOCA", 1):
                     _lff2 = (1.0 - 0.38 * _lf2 * abs(ca) ** 3) \
                         * (1.0 - 0.15 * _lf2 if sa > 0 else 1.0 + 0.02 * _lf2)
                 rest_y = _rest_half(li, _loops[li][1]) * (1.10 if sa > 0 else 0.95) * _lff2
-                _lm2 = E("LIP_MASS", 1.45)
+                _lm2 = E("LIP_MASS", 0.95) # rosto-perfil2; 1.45 = rosto-maca
                 if _lm2 and li in (1, 2):
                     rest_y += _lm2 * (0.0019 if li == 1 else 0.0010) \
                         * (1.0 - abs(ca) ** 2) ** 0.7 * abs(sa)
@@ -2134,6 +2197,25 @@ if _lw:
     mv[:, 2] -= _lw * E("LOCKWAVE_RECD", 0.010) * _side \
         * np.clip((1.640 - mv[:, 1]) / 0.110, 0.0, 1.0)
     print("LOCKWAVE", _lw, "side_max", float(_side.max()))
+
+# Mechas em C (2026-12-22 noite, residual pos-0e7878c: mechas
+# retas/placa no frontal). Curva de enquadramento: a mecha
+# abraça a bochecha (entra no meio, altura da maca/mandibula) e
+# a ponta abre leve p/ fora/tras embaixo -- borda interna curva,
+# nao pilar vertical. HF_LOCKCURVE=0 = anterior byte-identico.
+_lc = E("LOCKCURVE", 1.0) # default rosto-perfil2; 0 = anterior
+if _lc:
+    _axm = np.abs(mv[:, 0]); _sgm = np.sign(mv[:, 0])
+    _sidec = ss(0.052, 0.075, _axm) * (1.0 - ss(0.115, 0.150, _axm)) \
+        * ss(-0.010, 0.045, mv[:, 2]) * (1.0 - ss(1.660, 1.700, mv[:, 1]))
+    _tc = np.clip((1.665 - mv[:, 1]) / 0.240, 0.0, 1.0)
+    _bend = np.sin(np.pi * np.clip(_tc * 1.12, 0.0, 1.0))
+    mv[:, 0] -= _sgm * _lc * E("LOCKCURVE_X", 0.011) * _sidec * _bend
+    mv[:, 2] += _lc * E("LOCKCURVE_Z", 0.004) * _sidec * _bend
+    _tipc = ss(0.72, 1.0, _tc)
+    mv[:, 0] += _sgm * _lc * 0.006 * _sidec * _tipc
+    mv[:, 2] -= _lc * 0.006 * _sidec * _tipc
+    print("LOCKCURVE", _lc, "side_max", float(_sidec.max()))
 
 # Clean anime hair vertex shading (low stripe amp so back hair reads sleek, not corduroy).
 ph = 0.5 + 0.5 * np.cos(mv[:, 0] * E("MINT_STRIPE_K", 120.0) + mv[:, 2] * 30.0)

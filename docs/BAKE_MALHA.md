@@ -69,7 +69,25 @@ Três regras que mordem:
 
 ## Prova de rebake
 
-Md5 vigente do GLB da árvore (2026-12-22 rosto-maca: bloco novo
+Md5 vigente do GLB da árvore (2026-12-22 rosto-perfil2: bloco
+novo pós-FACE4 `HF_FACE5=1,2` domo largo/baixo da maçã
+(apple_z 4,5 mm), rampa olho-boca recua (slope 3,0 mm; 6,0+
+boca oval frontal, rejeitado), filtro recua 6,0 mm, queixo
+avança/desce com massa larga (chin_z 7,0 mm), massa baixa da
+bochecha + canto da mandíbula sobe/entrar (arco, não triângulo);
+mechas em C `HF_LOCKCURVE=1` (x 11 mm, abraça a bochecha e a
+ponta abre; dose 1,5 cobre a bochecha, rejeitada); massa labial
+em z menor (`LIP_MASS=0,95` nos dois defaults, rest + delta do
+morph, `MOUTH_LIP_Z=0,001`) contra o focinho no perfil; gate
+A=0,22: default == v11 aprovada e `HF_FACE5=0 HF_LOCKCURVE=0
+HF_LIP_MASS=1,45 HF_MOUTH_LIP_Z=0,0018` reproduzem `e1b4c4ab…`
+byte-idêntico, `cmp` limpo nos dois sentidos; blow funda
+150,9 mm `no_limite`/retirada 45,9 mm, lateral 0,0, dobra
+90,0/2,48°; testes da área + mixer FAILURES 0, 0 SCRIPT ERROR;
+residuais: rampa do focinho e prateleira do queixo no perfil,
+parede olho-boca ainda plana, boca oval rosa no frontal):
+`a28df31679a20833f553b3563a930d18`, 23.127.572 bytes.
+Anterior (rosto-maca: bloco novo
 pós-PROP3 `HF_FACE4=0,55` domo/oco da maçã, afunilar lateral,
 queixo avança/desce, filtro recua, cor quente/sombra COLOR_0;
 maçã `HF_FACE3_APPLE_Z=0,008`/`HF_CHEEK_GEO=1,3`, blush
