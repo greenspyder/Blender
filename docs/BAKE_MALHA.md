@@ -69,7 +69,22 @@ Três regras que mordem:
 
 ## Prova de rebake
 
-Md5 vigente do GLB da árvore (2026-12-22 rosto-perfil2: bloco
+Md5 vigente do GLB da árvore (2026-12-22 rosto-topo: bloco novo
+pós-FACE5 `HF_FACE6=1,2` remap da curva de perfil na fonte
+(SX 0,032/KZ 1,5: rampa sob o nariz recua, massa do lábio
+inferior, queixo recua/alarga/desce em arco — reverte a prateleira
+z135>boca z120 —, massa lateral baixa p/ fora sem afunilar,
+cor/sombra da maçã COL 0,8 quebrando a parede olho-boca), boca
+larga/achatada (`MOUTH_SX_FIX=0,66`, `REST_SY=0,04`, desat
+0,50/deep 0,62) contra o oval rosa; gate A=0,22: default == v6
+aprovada e `HF_FACE6=0` + boca antiga reproduzem `a28df316…`
+byte-idêntico, `cmp` limpo nos dois sentidos; blow funda
+150,9 mm `no_limite`/retirada 45,9 mm, lateral 0,0, dobra
+90,0/2,48°; testes da área + mixer FAILURES 0, 0 SCRIPT ERROR;
+residuais: rampa ainda longa no perfil, parede olho-boca ainda
+plana no frontal, boca ainda oval rosa): `daa1109c7d6803994737a623af9b27f1`,
+23.127.568 bytes.
+Anterior (2026-12-22 rosto-perfil2: bloco
 novo pós-FACE4 `HF_FACE5=1,2` domo largo/baixo da maçã
 (apple_z 4,5 mm), rampa olho-boca recua (slope 3,0 mm; 6,0+
 boca oval frontal, rejeitado), filtro recua 6,0 mm, queixo
