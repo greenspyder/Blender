@@ -1216,6 +1216,62 @@ if _w3:
     print("WALL3", _w3, "dz_mm", float(_dz3.min() * 1000), float(_dz3.max() * 1000),
           "shade_max", float(_sh3.max()), "band_verts", int((_band > 0.5).sum()))
 
+# Coluna central nariz-boca (2026-12-23 boca-fonte-local4): folha
+# 4723aa4 -- coluna lisa longa entre o gancho do nariz e a boca,
+# sem filtro; boca le placa rosa solta no fim da parede. Relevo
+# na pele: duas cristas do filtro, sulco central sombreado,
+# sombra sob a ponta do nariz e no arco de cupido. Sem mexer
+# proporcao/posicao de olho, nariz, boca ou queixo.
+# HF_WALL4=0 = anterior byte-identico.
+_w4 = E("WALL4", 1.0) # default local4
+if _w4:
+    _pp = pos_arr.astype(np.float64)
+    _ax = np.abs(_pp[:, 0])
+    _fr = ss(0.080, 0.120, _pp[:, 2])
+    def _wg4(cx, sx, cy, sy):
+        return np.exp(-0.5 * ((_ax - cx) / sx) ** 2) \
+            * np.exp(-0.5 * ((_pp[:, 1] - cy) / sy) ** 2) * _fr
+    _ridge4 = _wg4(0.0065, 0.0032, 1.607, 0.010)
+    _groove4 = np.exp(-0.5 * (_pp[:, 0] / 0.0035) ** 2) \
+        * np.exp(-0.5 * ((_pp[:, 1] - 1.607) / 0.011) ** 2) * _fr
+    _under4 = np.exp(-0.5 * (_pp[:, 0] / 0.011) ** 2) \
+        * np.exp(-0.5 * ((_pp[:, 1] - 1.621) / 0.0045) ** 2) * _fr
+    _cupid4 = np.exp(-0.5 * (_pp[:, 0] / 0.009) ** 2) \
+        * np.exp(-0.5 * ((_pp[:, 1] - 1.598) / 0.0035) ** 2) * _fr
+    _dz4 = (E("WALL4_RIDGE_Z", 0.0011) * _ridge4
+            - E("WALL4_GROOVE_Z", 0.0007) * _groove4
+            - E("WALL4_UNDER_Z", 0.0009) * _under4)
+    # local4 sonda: dz na pele perto da boca muda o contato
+    # (mouth_phys 0,896->0,870, haste afina) -- filtro entra
+    # por cor/normal, posicao intocada (ZSCALE=0).
+    _pp[:, 2] += _w4 * E("WALL4_ZSCALE", 0.0) * _dz4
+    pos_arr = _pp.astype(np.float32)
+    _ca = np.asarray(new_col, dtype=np.float64)
+    _sh4 = np.clip(0.055 * _groove4 + 0.075 * _under4
+                   + 0.045 * _cupid4, 0.0, 0.12)
+    _ca = _ca * (1.0 - (_w4 * _sh4)[:, None]
+                 * np.array([1.0, 0.92, 0.88])[None, :])
+    new_col = list(_ca)
+    _ppn = _pp.copy()
+    _ppn[:, 2] += _w4 * _dz4 # normal da forma, mesmo sem dz
+    _gn = np.zeros_like(_pp)
+    _fn = np.cross(_ppn[tri_arr[:, 1]] - _ppn[tri_arr[:, 0]],
+                   _ppn[tri_arr[:, 2]] - _ppn[tri_arr[:, 0]])
+    for _k in range(3):
+        np.add.at(_gn, tri_arr[:, _k], _fn)
+    _gl = np.linalg.norm(_gn, axis=1, keepdims=True)
+    _nn0 = np.asarray(new_nrm, dtype=np.float64)
+    _gn = np.where(_gl > 1e-12, _gn / np.maximum(_gl, 1e-12), _nn0)
+    _flip = np.sum(_gn * _nn0, axis=1) < 0.0
+    _gn[_flip] *= -1.0
+    _mask4 = np.clip(_ridge4 + _groove4 + _under4, 0.0, 1.0)
+    _nb4 = 0.5 * min(_w4, 1.0)
+    _nn = _nn0 * (1.0 - (_nb4 * _mask4)[:, None]) + _gn * (_nb4 * _mask4)[:, None]
+    _nn = _nn / np.maximum(np.linalg.norm(_nn, axis=1, keepdims=True), 1e-9)
+    new_nrm = list(_nn)
+    print("WALL4", _w4, "dz_mm", float(_dz4.min() * 1000),
+          float(_dz4.max() * 1000), "shade_max", float(_sh4.max()))
+
 assert len(pos_arr) < 65535, len(pos_arr)
 p0["attributes"]["POSITION"] = add_acc(pos_arr, "VEC3", 5126)
 p0["attributes"]["NORMAL"] = add_acc(np.asarray(new_nrm, dtype=np.float32), "VEC3", 5126)
@@ -1966,7 +2022,15 @@ if E("REBUILD_BOCA", 1):
                 # preta demais clareia p/ vermelho escuro legivel.
                 _lt = E("MOUTH_LOOP0_TINT", 1.0)
                 if _lt and li == 0:
-                    _cc = tuple(_cc[k] * (1.0 - _lt) + (0.96, 0.74, 0.70)[k] * _lt for k in range(3))
+                    # local4 LIPSOFT: loop0 palido lia lasca
+                    # branca sobre o labio na neutra.
+                    _l0 = (0.96, 0.74, 0.70)
+                    _sf0 = E("MOUTH_ANAT_LIPSOFT", 0.7) # local4; 0 = anterior
+                    if _sf0:
+                        _l0 = tuple(_l0[k] * (1.0 - _sf0)
+                                    + (0.94, 0.66, 0.61)[k] * _sf0
+                                    for k in range(3))
+                    _cc = tuple(_cc[k] * (1.0 - _lt) + _l0[k] * _lt for k in range(3))
                 _bl = E("MOUTH_BAG_LIGHT", 0.55)
                 if _bl and li >= 4:
                     _cc = tuple(_cc[k] * (1.0 - _bl) + (0.44, 0.13, 0.14)[k] * _bl for k in range(3))
@@ -1991,6 +2055,15 @@ if E("REBUILD_BOCA", 1):
                     # caverna escura ao lado da haste).
                     _cc = [(0.92, 0.45, 0.44), (0.90, 0.36, 0.35),
                            (0.84, 0.32, 0.31)][li - 1]
+                    # local4: paleta saturada lia placa neon na
+                    # neutra e triangulo rosa na funda; macia
+                    # aproxima da pele sem apagar o labio.
+                    _soft4 = E("MOUTH_ANAT_LIPSOFT", 0.7) # local4; 0 = anterior
+                    if _soft4:
+                        _sp4 = [(0.94, 0.60, 0.56), (0.93, 0.52, 0.49),
+                                (0.89, 0.44, 0.42)][li - 1]
+                        _cc = tuple(_cc[k] * (1.0 - _soft4)
+                                    + _sp4[k] * _soft4 for k in range(3))
                     _cf = abs(ca) ** 4
                     _cc = tuple(_cc[k] * (1.0 - 0.75 * _cf)
                                 + (0.96, 0.74, 0.68)[k] * 0.75 * _cf
@@ -2019,22 +2092,35 @@ if E("REBUILD_BOCA", 1):
                         out_a[i, 2] = 0.040
                         continue
                     _rxa, _rya, _za = _anat_r[li]
-                    _pa = 0.85
+                    # local4: expoente maior arredonda o canto
+                    # superior (picos rosa sobre a haste na funda
+                    # eram o canto superelipse dos loops externos);
+                    # centro/lado intactos, selo nao abre.
+                    _pa = E("MOUTH_ANAT_P", 1.05) # local4; 0,85 = anterior
                     # Rodada2: RXOUT alarga so loops externos
                     # (massa cobre a borda do buraco da pele sem
                     # abrir o selo); CY/BOT recentram o alvo no
                     # eixo da haste (labio inferior pendurado).
-                    _rxo = E("MOUTH_ANAT_RXOUT", 0.005) \
+                    _rxo = E("MOUTH_ANAT_RXOUT", 0.0035) \
                         if li <= 1 else 0.0
                     out_a[i, 0] = math.copysign(abs(ca) ** _pa, ca) \
                         * (_rxa * _anat_s + _rxo)
-                    _ry_side = _rya * (E("MOUTH_ANAT_TOP", 0.97)
+                    # local4: massa externa superior recolhe
+                    # (TOPOUT<1 so loops 0-2, graduado ate o loop
+                    # 3 do selo) -- picos sobre a haste sem abrir
+                    # o selo nem baixar o centro.
+                    _topout = 1.0
+                    if sa > 0 and li <= 2:
+                        _topout = 1.0 - (1.0 - E("MOUTH_ANAT_TOPOUT", 0.88)) \
+                            * (3 - li) / 3.0
+                    _ry_side = _rya * _topout * (E("MOUTH_ANAT_TOP", 0.97)
                                        if sa > 0
                                        else E("MOUTH_ANAT_BOT", 0.90))
                     out_a[i, 1] = _cy + E("MOUTH_ANAT_CY", 0.004) \
                         + math.copysign(abs(sa) ** _pa, sa) \
                         * _ry_side * _anat_s
-                    out_a[i, 2] = _za - (0.018 * abs(ca) ** 2 if li <= 4 else 0.0)
+                    out_a[i, 2] = _za - (E("MOUTH_ANAT_CORNER_Z", 0.024)
+                                         * abs(ca) ** 2 if li <= 4 else 0.0)
                 elif _seal_on:
                     if loop0 > 0 and i == len(vs_a) - 1:
                         out_a[i, 0] = 0.0

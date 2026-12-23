@@ -372,6 +372,36 @@ resto igual -- entrou. Rebase sobre parede/blush/nariz/franja
 `4723aa4` byte-identico). Residual: lavanda do sulco cum
 (tinta surf0), ponta medial amazon, lateral ride 22,2,
 marcas triplas opening.
+**Picos/canto/filtro rodada4 (2026-12-23, boca-fonte-local4):**
+picos rosa em W sobre a haste (funda frente) eram o canto
+superelipse dos loops externos do alvo `boca_haste` + paleta
+saturada; linha fina do canto direito (retirada) era a parede
+do canto. Defaults novos no fix: `MOUTH_ANAT_TOPOUT=0,88`
+(massa externa superior recolhe graduado ate o loop 3 do selo,
+centro/selo intactos), `MOUTH_ANAT_P=1,05` (canto arredonda),
+`MOUTH_ANAT_RXOUT=0,0035`, `MOUTH_ANAT_CORNER_Z=0,024`,
+`MOUTH_ANAT_LIPSOFT=0,7` (paleta labial macia; placa neon da
+neutra e lasca branca do loop0 somem). Coluna central:
+`HF_WALL4=1` filtro por cor/normal (cristas, sulco, sombra sob
+nariz/cupido) com `WALL4_ZSCALE=0` -- sonda provou que dz na
+pele perto da boca muda o contato (`mouth_phys` 0,896->0,870,
+haste afina 29,7->27,9mm); posicao intocada, normal da forma
+deslocada. Variantes A/B (recolher demais) perderam a leitura
+do selo no perfil e foram rejeitadas. Folha base x atual mesma
+camera: picos quase fora, linha do canto palida, selo
+preservado, neutra/sorriso/fala mais macios, opening igual.
+Medidas identicas a base: funda 151,06 retirada 46,01 lateral
+0,15/0,13 dobra 90/2,52, `mouth_phys` 0,896/0,762; testes
+minimos + mixer FAILURES 0. GLB
+`a5be3e55c836a69f80e7f3a0798c0cae` (rebase sobre `abe876a`
+cacos rosa, rebake fundindo boca+nadegas); gate A=0,22 dois
+sentidos (default == arvore; envs antigos `HF_WALL4=0
+HF_MOUTH_ANAT_TOPOUT=1 HF_MOUTH_ANAT_P=0,85
+HF_MOUTH_ANAT_CORNER_Z=0,018 HF_MOUTH_ANAT_RXOUT=0,005
+HF_MOUTH_ANAT_LIPSOFT=0` == `9de4f6b2...` de `abe876a`
+byte-identico). Residual: parede ainda longa (proporcao
+intocada), ponta rosa pequena sobre a haste, linha palida do
+canto, nariz ainda gancho grafico, rosto ainda estranho.
 **Teto do relevo do sulco (2026-12-23, sulco-relief):**
 `SULCO_RELIEF` 1,6/2,2 e largura do assento `SULCO_HW`
 1,4/1,7 (novo env, default 1 = gate `ba4cfdda...`
