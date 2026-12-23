@@ -136,7 +136,10 @@ const AIM_AXIS_U_MIX := {"ride": 0.0, "amazon": 0.10, "ass": 0.05,
 # inserida curvando p/ frente (BEND_U_MIX) + par 15 mm p/ frente
 # (BODY_SEP) zera o furo na folha tras/perfil/frente. A lateral da
 # ponta sobe (haste larga cobre a entrada; selo lido na folha).
-const AIM_ROT_FRAC := {"blow": 1.0, "blow_grossa": 1.0, "ride": 1.0, "amazon": 1.0,
+# residuais2-2026-12-23: amazon rot 1,0->0,8 lateral media
+# 10,8->10,4 max 16,4->14,4 (prof max 69,2->67,1), glande
+# frontal mais centrada, tras/perfil sem furo na folha.
+const AIM_ROT_FRAC := {"blow": 1.0, "blow_grossa": 1.0, "ride": 1.0, "amazon": 0.8,
 	"ass": 0.7, "boner": 1.0, "cum": 0.45}
 ## Afastamento do par (mundo), somado na mesma composicao do follow:
 ## masculino e peca recebem o mesmo vetor, a base nao solta. Zero ate
@@ -2562,7 +2565,7 @@ func _override_piece_albedo() -> void:
 			# deixava a glande palida lavanda sob o ambiente;
 			# aquecer/escurecer p/ rosa quente legivel sem
 			# fechar o sulco (opening intacto).
-			var pscale := (Vector3(0.24, 0.145, 0.11) if _is_blow_pose() else Vector3(0.46, 0.30, 0.24)) if is_tip else (Vector3(0.20, 0.115, 0.085) if _is_blow_pose() else PIECE_ALBEDO_SCALE)
+			var pscale := (Vector3(0.24, 0.145, 0.11) if _is_blow_pose() else Vector3(0.46, 0.30, 0.24) * (float(get_meta("glans_scale")) if has_meta("glans_scale") else 1.0)) if is_tip else (Vector3(0.20, 0.115, 0.085) if _is_blow_pose() else PIECE_ALBEDO_SCALE)
 			var scaled := Color(lin.r * pscale.x, lin.g * pscale.y, lin.b * pscale.z, mat.albedo_color.a)
 			dup.albedo_color = scaled.linear_to_srgb()
 			var texs := _piece_vein_textures(is_tip)
@@ -3366,7 +3369,9 @@ func _update_pair_follow() -> void:
 		# 115 mm de profundidade; meta de sonda fixa o ganho exato.
 		if _pose_id == "ride" and not has_meta("pair_follow_gain"):
 			var deep := clampf((depth - 0.095) / 0.020, 0.0, 1.0)
-			var deep_gain := 0.50
+			# residuais2-2026-12-23: deep 0,50->0,20 lateral
+			# media 14,8->13,2 max 16,2->16,0, folha igual.
+			var deep_gain := 0.20
 			if has_meta("ride_deep_gain"):
 				deep_gain = float(get_meta("ride_deep_gain"))
 			follow = lateral * lerpf(gain, deep_gain, deep)
@@ -3560,13 +3565,17 @@ func _patch_arc(cx: float, cy: float, rx: float, ry: float, a0: float, a1: float
 ## abrir alarga o meio pela escala em x e mantem as pontas.
 func _patch_sulcus(half_w: float, half_h: float, depth: float) -> MeshInstance3D:
 	var verts := PackedVector3Array(); var idx := PackedInt32Array(); var cols := PackedColorArray()
-	var rose := Color(0.80, 0.53, 0.50) # 2026-12-23 borda funde no sulco, sem lingua rosa
-	var mid := Color(0.60, 0.34, 0.36) # lineartfino2026-12-23
-	var deep := Color(0.48, 0.27, 0.30) # anus-gota2026-12-23 fundo roseo, gota nao le roxa/preta # lineartfino2026-12-23 # 0.0.5en interior fundo, sem badge lavado
+	# residuais2-2026-12-23: fundo quente marrom-rosa (roxo oval
+	# no zoom opening); meta patch_warm=0 reproduz anterior.
+	var warm := not has_meta("patch_warm") or float(get_meta("patch_warm")) > 0.5
+	var rose := Color(0.82, 0.52, 0.47) if warm else Color(0.80, 0.53, 0.50) # 2026-12-23 borda funde no sulco, sem lingua rosa
+	var mid := Color(0.57, 0.29, 0.27) if warm else Color(0.60, 0.34, 0.36) # lineartfino2026-12-23
+	var deep := Color(0.40, 0.18, 0.17) if warm else Color(0.48, 0.27, 0.30) # anus-gota2026-12-23 fundo roseo, gota nao le roxa/preta # lineartfino2026-12-23 # 0.0.5en interior fundo, sem badge lavado
 	var nv := 41; var nu := 11
 	for j in nv:
 		var v := -1.0 + 2.0 * float(j) / float(nv - 1)
-		var taper := pow(maxf(0.0, 1.0 - v * v), 0.38) * (0.72 - 0.28 * v) # massa2026-12-23 ponta inferior estreita (pendia no vao entre coxas)
+		var tmode := int(get_meta("patch_taper")) if has_meta("patch_taper") else 0
+		var taper := pow(maxf(0.0, 1.0 - v * v), 0.38) * ((0.72 + 0.28 * v) if tmode == 1 else (0.90 if tmode == 2 else (0.72 - 0.28 * v))) # massa2026-12-23 ponta inferior estreita (pendia no vao entre coxas)
 		for i in nu:
 			var u := -1.0 + 2.0 * float(i) / float(nu - 1)
 			var t := absf(u)
@@ -3607,8 +3616,9 @@ func _patch_dot(rx: float, ry: float, col: Color) -> MeshInstance3D:
 ## so, para o labio separar do sulco sem fita solta.
 func _patch_labium(sx: float, half_w: float, half_h: float, bulge: float) -> MeshInstance3D:
 	var verts := PackedVector3Array(); var idx := PackedInt32Array(); var cols := PackedColorArray()
-	var rose := Color(0.86, 0.58, 0.54) # 0.0.5eo rosa pele, junta na banda
-	var skin := Color(0.95, 0.76, 0.66)
+	var warm2 := not has_meta("patch_warm") or float(get_meta("patch_warm")) > 0.5
+	var rose := Color(0.81, 0.51, 0.47) if warm2 else Color(0.86, 0.58, 0.54) # 0.0.5eo rosa pele, junta na banda
+	var skin := Color(0.93, 0.72, 0.62) if warm2 else Color(0.95, 0.76, 0.66)
 	var nv := 33; var nu := 9
 	for j in nv:
 		var v := -1.0 + 2.0 * float(j) / float(nv - 1)
@@ -3835,8 +3845,11 @@ func _update_patch_lineart() -> void:
 		node.position.x = float(entry[1]) + float(entry[2]) * lip_sep * amt # assimetrica2026-12-23 labios partem com as bandas # labios separam lateralmente, nunca cratera
 		node.scale.x = 1.0 + 0.22 * amt
 	if _patch_interior != null:
-		_patch_interior.scale.x = 1.0 + (float(get_meta("patch_int_w")) if has_meta("patch_int_w") else 0.50) # residuais2026-12-23: 1,35 lia lingua roxa pendurada; 0,50 fenda com profundidade * amt # assimetrica2026-12-23 profundidade legivel no meio # canal abre pelo meio
-		_patch_interior.scale.y = 1.0 + 0.04 * amt
+		# residuais2-2026-12-23: *amt estava no comentario (largura
+		# constante 1,5 fechado); restaurar escala por abertura.
+		_patch_interior.scale.x = 1.0 + (float(get_meta("patch_int_w")) if has_meta("patch_int_w") else 0.25) * amt # residuais2026-12-23: 1,35 lia lingua; residuais2: 0,25 fenda estreita com profundidade, sem oval
+		_patch_interior.scale.y = (float(get_meta("patch_int_h")) if has_meta("patch_int_h") else 1.04) * (0.92 + 0.08 * amt)
+		_patch_interior.position.y = 0.007 + (float(get_meta("patch_int_y")) if has_meta("patch_int_y") else 0.0)
 	if _patch_slit != null:
 		_patch_slit.scale.x = 1.0 + 1.60 * amt # fenda acompanha o canal
 		_patch_slit.visible = contact_open < 0.35 # com haste, quem fecha e a manga
