@@ -2071,6 +2071,17 @@ if E('BUTT_MORPH', 1.3):
     # Valores 29c4e0a (KYUP 0,66/SACRAL 1,09/SACVOL 0) reproduzem
     # f4580a71 byte-identico (gate dois sentidos).
     _sacvol4 = E('BUTT_MORPH_SACVOL', -0.016)
+    # diagonal-cum-2026-12-23: a mascara depende do nz por vertice
+    # (normal facetada) -> delta ruidoso -> vincos diagonais/
+    # facetado no topo cum/amazon (sonda: massa 0 liso, 0,5 meio,
+    # 1,0 diagonal). Suavizacao laplaciana do campo delta sobre a
+    # topologia (duplicados por posicao fundidos) preserva o
+    # volume medio e apaga o ruido (reescala dy/dz p/ somas
+    # originais: massa conservada); default 30 (folha diagonal-
+    # cum: cum tras sem X diagonal, amazon tras sem estrela
+    # facetada, perfil arco liso; 12 sutil). SMOOTH=0 reproduz
+    # ba4cfdda byte-identico (gate dois sentidos).
+    _smooth4n = int(E('BUTT_MORPH_SMOOTH', 30))
     def _smooth4(a, b, x):
         t = min(1.0, max(0.0, (x - a) / (b - a)))
         return t * t * (3 - 2 * t)
@@ -2141,6 +2152,54 @@ if E('BUTT_MORPH', 1.3):
                 _delta[_i] = [0.0, _dy * _dose4, _dz * _dose4]
                 if abs(_dy) > 1e-6 or abs(_dz) > 1e-6:
                     _moved4 += 1
+            if _smooth4n and 'indices' in _prim:
+                _idxs = [q[0] for q in _read4(_prim['indices'])]
+                _key = {}
+                _canon = []
+                for _i, _p in enumerate(_pos):
+                    _k = (round(_p[0], 5), round(_p[1], 5),
+                          round(_p[2], 5))
+                    _canon.append(_key.setdefault(_k, _i))
+                _adj = {}
+                for _t in range(0, len(_idxs), 3):
+                    _tri = [_canon[_idxs[_t + _j]] for _j in range(3)]
+                    for _a in _tri:
+                        for _b in _tri:
+                            if _a != _b:
+                                _adj.setdefault(_a, set()).add(_b)
+                _moved = [i for i in range(len(_pos))
+                          if _delta[i] != [0.0, 0.0, 0.0]]
+                _delta0 = {i: list(_delta[i]) for i in _moved}
+                for _it in range(_smooth4n):
+                    _src = {i: _delta[i] for i in _moved}
+                    _avg = {}
+                    for _i in _moved:
+                        _ci = _canon[_i]
+                        _nb = _adj.get(_ci, ())
+                        if not _nb:
+                            continue
+                        _sum = [0.0, 0.0, 0.0]
+                        for _j in _nb:
+                            _dj = _src.get(_j, _delta[_j])
+                            for _k in range(3):
+                                _sum[_k] += _dj[_k]
+                        _avg[_i] = [_sum[_k] / len(_nb) for _k in range(3)]
+                    for _i, _av in _avg.items():
+                        _delta[_i] = [_delta[_i][_k] * 0.5 + _av[_k] * 0.5
+                                      for _k in range(3)]
+                # massa conservada: reescala dy/dz p/ somas originais
+                # (laplaciano encolhe pico/media; volume nao some)
+                for _k in (1, 2):
+                    _pre = sum(_delta0[i][_k] for i in _moved)
+                    _post = sum(_delta[i][_k] for i in _moved)
+                    if abs(_post) > 1e-9 and abs(_pre) > 1e-9:
+                        _f = _pre / _post
+                        for _i in _moved:
+                            _delta[_i][_k] *= _f
+                # duplicados de costura recebem o mesmo delta
+                for _i in _moved:
+                    _delta[_i] = list(_delta[_canon[_i]]) \
+                        if _canon[_i] in _moved else _delta[_i]
             # delta de normal: normais das faces deslocadas - atuais
             _ndelta = [[0.0, 0.0, 0.0] for _ in _pos]
             if 'indices' in _prim:

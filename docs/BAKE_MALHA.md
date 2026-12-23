@@ -131,6 +131,18 @@ cunhas rosas nas paredes; folha var c0,6 sutil, c1,2 entrou
 c2,0 so avermelha. GLB da arvore
 `ba4cfddae5640326d345eb105ca841ee`; `SULCO_CENTER_TINT=0`
 reproduz `2d6d9955...` byte-identico (gate dois sentidos).
+**Morph suave `BUTT_MORPH_SMOOTH=30` default (2026-12-23,
+diagonal-cum):** a mascara do morph depende do nz por vertice
+(normal facetada) -> delta ruidoso -> vincos diagonais em X no
+cum tras e estrela facetada na coroa amazon (sonda dono: peso
+massa 0 liso, 0,5 meio, 1,0 diagonal; flexion/sulco desligados
+nao mudam). Suavizacao laplaciana do campo delta sobre a
+topologia (duplicados fundidos por posicao) + reescala dy/dz
+p/ somas originais (massa conservada, media dy -23,3 mm
+intacta): cum tras sem X, amazon tras sem estrela, perfil arco
+liso; SMOOTH=12 sutil (rejeitado). GLB da arvore
+`3e1f02798a40cc0fb7d71ff2183b37c1`; `BUTT_MORPH_SMOOTH=0`
+reproduz `ba4cfdda...` byte-identico (gate dois sentidos).
 **Teto do relevo do sulco (2026-12-23, sulco-relief):**
 `SULCO_RELIEF` 1,6/2,2 e largura do assento `SULCO_HW`
 1,4/1,7 (novo env, default 1 = gate `ba4cfdda...`
