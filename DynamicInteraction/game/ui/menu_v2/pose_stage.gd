@@ -605,10 +605,21 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 		var mesh := mi.mesh as ArrayMesh
 		if not _piece_snap.has(id):
 			var pack := {}
+			var saved_idx := {}
 			for si in mesh.get_surface_count():
 				var arr0: Array = mesh.surface_get_arrays(si)
-				pack[si] = (arr0[Mesh.ARRAY_VERTEX] as PackedVector3Array).duplicate()
+				var v0: PackedVector3Array = arr0[Mesh.ARRAY_VERTEX]
+				pack[si] = v0.duplicate()
+				var idx0: PackedInt32Array = arr0[Mesh.ARRAY_INDEX]
+				if idx0.is_empty():
+					idx0 = PackedInt32Array()
+					for ii in v0.size():
+						idx0.append(ii)
+				else:
+					idx0 = idx0.duplicate()
+				saved_idx[si] = idx0
 			_piece_snap[id] = pack
+			mi.set_meta("piece_idx0", saved_idx)
 		var xf := _bind_xf(mi, _penis_skeleton)
 		var rebuilt := ArrayMesh.new()
 		for si in mesh.get_surface_count():
@@ -623,10 +634,24 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 			var per := bones.size() / src.size()
 			var outv := src.duplicate()
 			var outn: PackedVector3Array = (arr[Mesh.ARRAY_NORMAL] as PackedVector3Array).duplicate()
+			var is_ball := PackedByteArray()
+			is_ball.resize(src.size())
+			var balls_bind := -1
+			for bb in mi.skin.get_bind_count():
+				if mi.skin.get_bind_name(bb) == "balls.bone":
+					balls_bind = bb
+					break
 			for vi in src.size():
 				var world := _blow_skin_one(src[vi], bones, weights, per, vi, xf)
 				var rel: Vector3 = world - origin
 				var along := rel.dot(axis)
+				var dom := 0
+				var best := -1.0
+				for k in per:
+					if weights[vi * per + k] > best:
+						best = weights[vi * per + k]
+						dom = bones[vi * per + k]
+				is_ball[vi] = 1 if dom == balls_bind and balls_bind >= 0 else 0
 				if along < -0.11 or along > 0.19:
 					continue
 				var radial := rel - axis * along
@@ -646,18 +671,41 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 				var center := origin + axis * float(curve[0]) - upv * float(curve[1])
 				var goal := center + side * r_side * f + normal * r_up * f
 				max_mm = maxf(max_mm, goal.distance_to(world) * 1000.0)
-				var dom := 0
-				var best := -1.0
-				for k in per:
-					if weights[vi * per + k] > best:
-						best = weights[vi * per + k]
-						dom = bones[vi * per + k]
 				var inv_basis := (xf[dom] as Transform3D).basis.inverse()
 				outv[vi] = src[vi] + inv_basis * (goal - world)
 				if vi < outn.size():
 					var nw := _blow_skin_one(src[vi] + outn[vi], bones, weights, per, vi, xf) - world
 					var nr := side * nw.dot(side) + normal * nw.dot(upv) + tangent * nw.dot(axis)
 					outn[vi] = (inv_basis * nr).normalized()
+			# Sonda esconder (funda, dois drives): o anel marrom do
+			# terço inferior frontal é triângulo de balls.bone. A
+			# haste sozinha não cobre a bochecha. O escroto é bolsa
+			# perineal (StatPearls, Anatomy, Abdomen and Pelvis:
+			# Scrotum), não cavidade oral. Cortar a haste fora da
+			# boca deixava um toco reto — rejeitado. Tirar só o
+			# triângulo do escroto não move vértice, então não
+			# rasga. Abaixo de 90 mm (retirada) a malha volta.
+			var hide := _pose_id == "blow_grossa" and canal_depth > 0.090 and OS.get_environment("SHOW_ROOT") != "1"
+			if mi.has_meta("piece_idx0"):
+				var saved: Dictionary = mi.get_meta("piece_idx0")
+				var src_idx: PackedInt32Array = saved[si]
+				if hide:
+					var nidx := PackedInt32Array()
+					var ti := 0
+					while ti + 2 < src_idx.size():
+						var ia := src_idx[ti]
+						var ib := src_idx[ti + 1]
+						var ic := src_idx[ti + 2]
+						var ball3 := is_ball[ia] == 1 and is_ball[ib] == 1 and is_ball[ic] == 1
+						if not ball3:
+							nidx.append(ia)
+							nidx.append(ib)
+							nidx.append(ic)
+						ti += 3
+					if nidx.size() >= 3:
+						arr[Mesh.ARRAY_INDEX] = nidx
+				else:
+					arr[Mesh.ARRAY_INDEX] = src_idx
 			arr[Mesh.ARRAY_VERTEX] = outv
 			if not outn.is_empty():
 				arr[Mesh.ARRAY_NORMAL] = outn
