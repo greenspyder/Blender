@@ -723,11 +723,19 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					# frontal, cunha 3/4). Contato centra o
 					# EXTENT no labio. EXT_SIDE_MM=0 volta.
 					var _es_env := OS.get_environment("EXT_SIDE_MM")
-					var _es := (float(_es_env) if _es_env != "" else 9.5) / 1000.0
+					var _es := (float(_es_env) if _es_env != "" else 16.0) / 1000.0 # rodada888: extent centrado contem a cunha; 9.5 volta
 					center -= side * _es * _cw
 					var _eu_env := OS.get_environment("EXT_UP_MM")
 					var _eu := (float(_eu_env) if _eu_env != "" else 8.5) / 1000.0
 					center += upv * _eu * _cw
+					# SEC_IN tambem centra o extent no plato inserido
+					# (o _cw antigo morre 20 mm dentro e a secao oval
+					# deslocada furava mandibula/bochecha).
+					var _sic_env := OS.get_environment("SEC_IN")
+					var _sic := float(_sic_env) if _sic_env != "" else 0.6
+					var _pw := deep * _sic * smoothstep(-0.005, 0.020, along) \
+						* (1.0 - smoothstep(0.140, 0.180, along))
+					center += (-side * _es + upv * _eu) * _pw
 					# Toco curto funda pendura abaixo do queixo
 					# (perfil/3-4: bloco sob a boca, selo nao le):
 					# o selo labial guia a haste externa p/ o eixo
@@ -755,7 +763,14 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 				# massa pra dentro da boca). Circularizar/elipse
 				# sem rotacao = sutil, rejeitados. SEC_ROT=0/
 				# SEC_DOME=0/SEAL_BOJO=0,10/EXT_LIFT=0,45 volta.
-				var _sec_w := deep * smoothstep(0.035, -0.010, along)
+				# SEC_IN: plato inserido da redistribuicao de secao
+				# (selo/toco mantem o peso antigo; estender o fade
+				# engordava a secao no selo = bloco na boca).
+				var _sin_env := OS.get_environment("SEC_IN")
+				var _sec_in := float(_sin_env) if _sin_env != "" else 0.6 # rodada888: plato inserido; SEC_IN=0 volta
+				var _sec_w := deep * maxf(smoothstep(0.035, -0.010, along),
+					_sec_in * smoothstep(-0.005, 0.020, along)
+					* (1.0 - smoothstep(0.140, 0.180, along)))
 				var _ss_env := OS.get_environment("SEC_SIDE")
 				var _su_env := OS.get_environment("SEC_UP")
 				var _fs := lerpf(1.0, float(_ss_env) if _ss_env != "" else 1.0, _sec_w)
@@ -1301,8 +1316,27 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		# ~60 mm — pior 5,3-6,6 mm medido na R1).
 		if mat_name == "skin.lips" and corona_env > 0.0:
 			seal_r = maxf(seal_r, corona_env + 0.0015)
+		# Papada alarga acompanhando a coluna (Lucas 2026-12-24):
+		# massa sob a mandibula abre p/ fora/baixo ao redor do
+		# trecho inserido (profundidade manda, runtime), peca
+		# contida dentro dela; queixo/rosto intactos, sem avancar.
+		# PAPADA_MM=0 volta.
+		var _pap_env := OS.get_environment("PAPADA_MM")
+		var _pap := (float(_pap_env) / 1000.0) if _pap_env != "" else 0.014 # PAPADA_MM=0 volta
+		var _pap_w := 0.0
+		if mat_name == "skin.face.003" and _pap > 0.0 and rel.dot(upv) < -0.020:
+			_pap_w = deep_gate * (1.0 - smoothstep(0.030, 0.110, world.distance_to(lip_c))) \
+				* smoothstep(-0.020, -0.045, rel.dot(upv))
+		var _pap_disp := Vector3.ZERO
+		if _pap_w > 0.0:
+			var _plat: float = radial.dot(side)
+			_pap_disp = (side * signf(_plat) * 0.85 - upv * 0.55).normalized() * _pap * _pap_w
 		if mat_name == "skin.face.003" and r < seal_r + 0.003: # olhos23: exclusao larga matava a bochecha (haste grossa)
-			active[vi] = 0 # loop8: fora da difusao (puxava aba pontuda marrom na funda; 0.0.5bc pin virou aba pontuda, rejeitado)
+			if _pap_w > 0.0:
+				disp[vi] = _pap_disp
+				pinned[vi] = 1
+			else:
+				active[vi] = 0 # loop8: fora da difusao (puxava aba pontuda marrom na funda; 0.0.5bc pin virou aba pontuda, rejeitado)
 			continue
 		if r >= seal_r:
 			# Bochecha cheia da referencia: massa ao redor da haste
@@ -1312,12 +1346,13 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			if mat_name == "skin.face.003" and r < seal_r + 0.095 \
 					and along > -0.07 and along < 0.14 and r > 0.004 and rel.dot(upv) < -0.025: # 0.0.5cd campo mais abaixo, fio nariz menor # 0.0.5bq campo abaixo da boca: fio vermelho nariz era crease do campo
 				var fall := 1.0 - smoothstep(0.012, 0.075, world.distance_to(lip_c)) # olhos23: queda pela distancia a boca, chega na silhueta
-				var bulge := 0.0075 * lerpf(0.55, 1.0, clampf(cheek_phys, 0.0, 1.0)) - 0.007 * cheek_suction # 0.0.5cd mandibula sem frente estranha # 0.0.5bu termo succao restaurado (comentario inline anulava)
+				var _cb_env := OS.get_environment("CHEEK_BULGE_MM")
+				var bulge := ((float(_cb_env) / 1000.0) if _cb_env != "" else 0.0075) * lerpf(0.55, 1.0, clampf(cheek_phys, 0.0, 1.0)) - 0.007 * cheek_suction # 0.0.5cd mandibula sem frente estranha # 0.0.5bu termo succao restaurado (comentario inline anulava)
 				var lat: float = radial.dot(side)
 				# olhos31: mandibula/bochecha estreitam p/ o eixo, boca segue selada
 				var taper: float = 0.006 * fall * smoothstep(0.020, 0.120, absf(lat)) # malha38: taper suave, sem degrau na bochecha
 				var chin_gate := smoothstep(-0.095, -0.045, rel.dot(upv))
-				disp[vi] = ((radial / r - upv * 1.0) * bulge + axis * cheek_follow) * fall * chin_gate - side * signf(lat) * taper * chin_gate
+				disp[vi] = ((radial / r - upv * 1.0) * bulge + axis * cheek_follow) * fall * chin_gate - side * signf(lat) * taper * chin_gate + _pap_disp
 				pinned[vi] = 1 # olhos23: difusao achatava o bulge, silhueta nao seguia
 			continue
 		var dir := radial / r if r > 0.004 else -upv
