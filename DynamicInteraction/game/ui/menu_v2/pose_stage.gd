@@ -1352,31 +1352,51 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		if mat_name == "skin.face.003" and _pap > 0.0 and rel.dot(upv) < -0.020:
 			_pap_w = deep_gate * (1.0 - smoothstep(0.030, 0.110, world.distance_to(lip_c))) \
 				* smoothstep(-0.020, -0.045, rel.dot(upv))
+		var _cf_smooth := OS.get_environment("COL_FACE_SMOOTH") != "0"
+		var _up_rel_face := (world - lip_c).dot(upv)
 		var _pap_disp := Vector3.ZERO
 		if _pap_w > 0.0:
 			var _plat: float = radial.dot(side)
-			_pap_disp = (side * signf(_plat) * 0.85 - upv * 0.55).normalized() * _pap * _pap_w
+			# Rampa suave na linha media (sem rasgo por signf).
+			var _pslat := clampf(_plat / 0.022, -1.0, 1.0) if _cf_smooth else signf(_plat)
+			_pap_disp = (side * _pslat * 0.85 - upv * 0.55).normalized() * _pap * _pap_w
 		if mat_name == "skin.face.003" and r < seal_r + 0.003: # olhos23: exclusao larga matava a bochecha (haste grossa)
-			if _pap_w > 0.0:
+			if _pap_w > 0.0 and (not _cf_smooth or _up_rel_face <= -0.028):
 				disp[vi] = _pap_disp
 				pinned[vi] = 1
 			elif OS.get_environment("COL_FACE") != "0" and deep_gate > 0.0 and along > -0.030:
 				# Bochecha cobre a secao (Lucas 2026-12-24, lasca
 				# marrom ao lado da boca): vert de pele dentro do
 				# raio da coluna era excluido e a peca aparecia
-				# atraves da bochecha. Contato empurra a pele p/
-				# fora da secao (massa dela abre acompanhando,
-				# radial sem avancar queixo, osso dominante sem
-				# reweight, difusao dos vizinhos ativos suaviza --
-				# diferente do pin no anel da 0.0.5bc que virava
-				# aba pontuda). COL_FACE=0 volta a exclusao.
+				# atraves da bochecha. Envelope C1 (COL_FACE_SMOOTH)
+				# elimina o rasgo de 60 mm na linha media e os degraus
+				# em up/along/r (flips 209->58 na malha da fonte).
+				# COL_FACE=0 volta a exclusao; COL_FACE_SMOOTH=0 volta a37572a.
 				var _cf_env := OS.get_environment("COL_FACE_MM")
 				var _cf := (float(_cf_env) if _cf_env != "" else 6.0) / 1000.0
-				var _cdir := radial / r if r > 0.004 else (side * signf(radial.dot(side)) if absf(radial.dot(side)) > 0.001 else -upv)
-				disp[vi] = _cdir * (seal_r + _cf - r) * deep_gate + _pap_disp
-				pinned[vi] = 1
+				if _cf_smooth:
+					var _r_in := smoothstep(0.004, 0.018, r)
+					var _cdir := radial / r if r > 0.004 else -upv
+					var _up_f := 1.0 - smoothstep(-0.016, 0.012, _up_rel_face)
+					var _al_f := smoothstep(-0.030, -0.002, along) * (1.0 - smoothstep(0.075, 0.100, along))
+					disp[vi] = _cdir * (seal_r + _cf - r) * deep_gate * _up_f * _al_f * _r_in + _pap_disp
+					pinned[vi] = 1 if _r_in > 0.5 else 0
+				else:
+					var _cdir := radial / r if r > 0.004 else (side * signf(radial.dot(side)) if absf(radial.dot(side)) > 0.001 else -upv)
+					disp[vi] = _cdir * (seal_r + _cf - r) * deep_gate + _pap_disp
+					pinned[vi] = 1
 			else:
 				active[vi] = 0 # loop8: fora da difusao (puxava aba pontuda marrom na funda; 0.0.5bc pin virou aba pontuda, rejeitado)
+			continue
+		if _cf_smooth and mat_name == "skin.face.003" and OS.get_environment("COL_FACE") != "0" and deep_gate > 0.0 and _up_rel_face > -0.028 and r < seal_r + 0.025 and along > -0.030:
+			var _cf_env2 := OS.get_environment("COL_FACE_MM")
+			var _cf2 := (float(_cf_env2) if _cf_env2 != "" else 6.0) / 1000.0
+			var _cdir2 := radial / r if r > 0.004 else -upv
+			var _up_f2 := 1.0 - smoothstep(-0.016, 0.012, _up_rel_face)
+			var _al_f2 := smoothstep(-0.030, -0.002, along) * (1.0 - smoothstep(0.075, 0.100, along))
+			var _r_out := 1.0 - smoothstep(seal_r + 0.003, seal_r + 0.025, r)
+			disp[vi] = _cdir2 * _cf2 * deep_gate * _up_f2 * _al_f2 * _r_out + _pap_disp
+			pinned[vi] = 1
 			continue
 		if r >= seal_r:
 			# Bochecha cheia da referencia: massa ao redor da haste
@@ -1548,14 +1568,18 @@ func _blow_column_skin(src: PackedVector3Array, bones: PackedInt32Array, weights
 			continue
 		active[vi] = 1
 		var dir := radial / d
+		var _col_smooth := OS.get_environment("COL_SKIN_SMOOTH") != "0"
 		var push := 0.0
 		if d < alvo:
-			push = alvo - d
+			# Continuidade C0 em d == alvo: soma o bojo p/ nao abrir
+			# degrau de 6 mm na transicao entre empurrao e bojo externo.
+			push = (alvo - d) + (bojo if _col_smooth else 0.0)
 			pinned[vi] = 1
 		elif bojo > 0.0:
 			push = bojo * (1.0 - smoothstep(alvo, alvo + 0.040, d))
-		# Ponta da coluna: campo morre alem da profundidade inserida.
-		push *= deep_gate * (1.0 - smoothstep(canal_depth - 0.015, canal_depth + 0.010, s_best))
+		# Entrada/ponta da coluna: fade suave nos dois extremos (sem degrau s=8 mm).
+		var _entry_f := smoothstep(0.008, 0.022, s_best) if _col_smooth else 1.0
+		push *= deep_gate * _entry_f * (1.0 - smoothstep(canal_depth - 0.015, canal_depth + 0.010, s_best))
 		if push > 0.0004:
 			disp[vi] = dir * minf(push, cap)
 	for _it in 10:
