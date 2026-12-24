@@ -773,8 +773,8 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					* (1.0 - smoothstep(0.140, 0.180, along)))
 				var _ss_env := OS.get_environment("SEC_SIDE")
 				var _su_env := OS.get_environment("SEC_UP")
-				var _fs := lerpf(1.0, float(_ss_env) if _ss_env != "" else 1.0, _sec_w)
-				var _fu := lerpf(1.0, float(_su_env) if _su_env != "" else 1.0, _sec_w)
+				var _fs := lerpf(1.0, float(_ss_env) if _ss_env != "" else 0.82, _sec_w) # mira-2026-12-24: secao rodada 68mm larga furava bochecha (lasca); redistribuir p/ oval vertical do anel, area conservada 0,82*1,22=1,0; SEC_SIDE=1/SEC_UP=1 volta
+				var _fu := lerpf(1.0, float(_su_env) if _su_env != "" else 1.22, _sec_w)
 				var _dome_env := OS.get_environment("SEC_DOME")
 				var _dome := float(_dome_env) if _dome_env != "" else 0.6
 				if _dome > 0.0 and along < 0.0:

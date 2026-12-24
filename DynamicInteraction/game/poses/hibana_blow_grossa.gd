@@ -218,9 +218,11 @@ func sample(t: float) -> Dictionary:
 	var frac := lip_fraction(frame)
 	# Cabeca/pescoco erguidos o ciclo inteiro (nao so no pico):
 	# rosto legivel em perfil e garganta dobrando junto.
-	_add(out, "DEF-spine.004", Vector3(EXTRA_PITCH_NECK, 0.0, 0.0), Vector3(0.0, 0.01, 0.025))
-	_add(out, "DEF-spine.005", Vector3(EXTRA_PITCH_NECK * 0.5, 0.0, 0.0), Vector3.ZERO)
-	_add(out, "DEF-spine.006", Vector3(EXTRA_PITCH_HEAD, 0.0, 0.0), Vector3(0.0, 0.005, 0.015))
+	var _ps_env := OS.get_environment("PITCH_SCALE")
+	var _ps := float(_ps_env) if _ps_env != "" else 0.85 # mira-2026-12-24: pitch extra -15% alinha plano da boca ao eixo (axis lateral -0,45->-0,31, shaft_r 30,3->28,9, lasca/marrom mandibula menores na folha); PITCH_SCALE=1 volta
+	_add(out, "DEF-spine.004", Vector3(EXTRA_PITCH_NECK * _ps, 0.0, 0.0), Vector3(0.0, 0.01, 0.025))
+	_add(out, "DEF-spine.005", Vector3(EXTRA_PITCH_NECK * 0.5 * _ps, 0.0, 0.0), Vector3.ZERO)
+	_add(out, "DEF-spine.006", Vector3(EXTRA_PITCH_HEAD * _ps, 0.0, 0.0), Vector3(0.0, 0.005, 0.015))
 	for spine_bone in ["DEF-spine.001", "DEF-spine.002", "DEF-spine.003"]:
 		_add(out, spine_bone, Vector3(STRAIGHTEN_PITCH, TORSO_YAW, 0.0), Vector3.ZERO)
 	# Contra-giro do pescoco/cabeca: mantem rosto/boca no eixo dele.
