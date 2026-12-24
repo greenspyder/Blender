@@ -5051,9 +5051,13 @@ func _update_canal(delta: float) -> void:
 		# grande) nao arrastam a parede para fora da pelve.
 		var wall_strength := clampf((depth - 0.020) / 0.040, 0.0, 1.0) \
 			* clampf((0.045 - float(ins["lateral"])) / 0.020, 0.0, 1.0)
+		if OS.get_environment("CANAL_WALL") == "0":
+			wall_strength = 0.0 # sonda esconder bloco rosa amazon
 		_canal_wall.update(_skeleton, [_piece_bone_world("DEF-Bone"),
 			_piece_bone_world("DEF-Bone.002"),
-			_piece_bone_world("DEF-Bone.001")], wall_strength)
+			_piece_bone_world("DEF-Bone.001")], wall_strength,
+			ins.get("entry", Vector3.ZERO),
+			ins.get("axis", Vector3.ZERO))
 	if canal == "garganta" and not _xray_ghosts.is_empty():
 		_xray_refresh_tube()
 	if not _xray_ghost_mats.is_empty() and canal == "garganta":

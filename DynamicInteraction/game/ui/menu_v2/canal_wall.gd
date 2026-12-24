@@ -95,7 +95,10 @@ func setup(model: Node3D, skeleton: Skeleton3D, parent: Node) -> bool:
 			# 46-100 mm, forca 0) -- fundo so existe com contato.
 			var wall_mat := (_material as StandardMaterial3D).duplicate() as StandardMaterial3D
 			wall_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-			wall_mat.albedo_color = Color(0.52, 0.26, 0.27, 0.0)
+			# Cor por vertice: rgb mauve, alpha = fade pelo plano
+			# da entrada (update). Albedo branco x cor do vertice.
+			wall_mat.vertex_color_use_as_albedo = true
+			wall_mat.albedo_color = Color(1.0, 1.0, 1.0, 0.0)
 			wall_mat.roughness = 0.85
 			_material = wall_mat
 			_mi = MeshInstance3D.new()
@@ -122,7 +125,9 @@ func _build_edges() -> void:
 
 ## Deforma a parede ao redor da peca posada. piece_pts = [base, meio,
 ## ponta] no mundo; strength 0..1 (fade pela profundidade inserida).
-func update(skeleton: Skeleton3D, piece_pts: Array, strength: float) -> void:
+func update(skeleton: Skeleton3D, piece_pts: Array, strength: float,
+		entry: Vector3 = Vector3.ZERO,
+		canal_axis: Vector3 = Vector3.ZERO) -> void:
 	if _mi == null or skeleton == null or piece_pts.size() < 3:
 		return
 	# Fundo/parede so com contato alinhado: fade pela mesma forca
@@ -154,6 +159,9 @@ func update(skeleton: Skeleton3D, piece_pts: Array, strength: float) -> void:
 		pos[vi] = p / wsum if wsum > 0.0 else _verts[vi]
 	last_max_disp_mm = 0.0
 	last_moved = 0
+	var s_arr := PackedFloat32Array()
+	s_arr.resize(pos.size())
+	var s_entry := -1.0
 	if strength > 0.001:
 		var seg_len: Array = []
 		var total := 0.0
@@ -162,6 +170,24 @@ func update(skeleton: Skeleton3D, piece_pts: Array, strength: float) -> void:
 			seg_len.append(l)
 			total += l
 		if total > 0.01:
+			# s da entrada ao longo da peca: parede antes desse
+			# plano esta fora da pelve (bloco rosa amazon frente,
+			# sonda esconder CANAL_WALL=0 provou o dono) e some
+			# por alpha; fundo inserido fica. CANAL_WALL_FADE=0 volta.
+			if entry != Vector3.ZERO \
+					and OS.get_environment("CANAL_WALL_FADE") != "0":
+				var acc_e := 0.0
+				var best_de := 1e9
+				for i in range(piece_pts.size() - 1):
+					var ae: Vector3 = piece_pts[i]
+					var abe: Vector3 = (piece_pts[i + 1] as Vector3) - ae
+					var te := clampf((entry - ae).dot(abe) \
+						/ maxf(abe.length_squared(), 1e-9), 0.0, 1.0)
+					var de := entry.distance_to(ae + abe * te)
+					if de < best_de:
+						best_de = de
+						s_entry = (acc_e + te * seg_len[i]) / total
+					acc_e += seg_len[i]
 			for vi in pos.size():
 				var best_d := 1e9
 				var best_q := Vector3.ZERO
@@ -179,6 +205,7 @@ func update(skeleton: Skeleton3D, piece_pts: Array, strength: float) -> void:
 						best_q = q
 						best_s = (acc + t * seg_len[i]) / total
 					acc += seg_len[i]
+				s_arr[vi] = best_s
 				# Peso: regiao inserida; some na base e alem da ponta.
 				var peso := clampf((best_s - 0.12) / 0.25, 0.0, 1.0) \
 					* clampf((1.06 - best_s) / 0.08, 0.0, 1.0) * strength
@@ -214,7 +241,20 @@ func update(skeleton: Skeleton3D, piece_pts: Array, strength: float) -> void:
 				var k := clampf(along / 0.030, 0.0, 1.0) * strength
 				pos[vi] = pos[vi].lerp(alvo, k)
 			pos = _smooth(pos, 6, 0.4)
-	_rebuild(pos)
+	var colors := PackedColorArray()
+	colors.resize(pos.size())
+	for vi in pos.size():
+		var fade := 1.0
+		if s_entry >= 0.0:
+			fade = smoothstep(s_entry - 0.02, s_entry + 0.10, s_arr[vi])
+			# Lateral do tubo fora do plano da entrada tambem
+			# vazava (bloco amazon e a parede do tubo, nao o
+			# trecho pre-entrada): fade pelo eixo do canal.
+			if canal_axis != Vector3.ZERO:
+				var along_c := (pos[vi] - entry).dot(canal_axis.normalized())
+				fade = minf(fade, smoothstep(-0.005, 0.035, along_c))
+		colors[vi] = Color(0.36, 0.17, 0.18, fade) # fundo escuro, nao bloco rosa
+	_rebuild(pos, colors)
 
 
 func _smooth(pos: PackedVector3Array, iters: int, lam: float) -> PackedVector3Array:
@@ -237,7 +277,7 @@ func _smooth(pos: PackedVector3Array, iters: int, lam: float) -> PackedVector3Ar
 	return out
 
 
-func _rebuild(pos: PackedVector3Array) -> void:
+func _rebuild(pos: PackedVector3Array, colors: PackedColorArray) -> void:
 	var normals := PackedVector3Array()
 	normals.resize(pos.size())
 	for j in range(0, _indices.size(), 3):
@@ -256,6 +296,7 @@ func _rebuild(pos: PackedVector3Array) -> void:
 	arr[Mesh.ARRAY_VERTEX] = pos
 	arr[Mesh.ARRAY_NORMAL] = normals
 	arr[Mesh.ARRAY_TEX_UV] = _uv
+	arr[Mesh.ARRAY_COLOR] = colors
 	arr[Mesh.ARRAY_INDEX] = _indices
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
