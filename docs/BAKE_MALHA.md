@@ -207,6 +207,31 @@ byte-idêntico e `HF_FACE_OVAL_BRIDGE=0` reproduz `0494eed8…`
 FAILURES 0, 0 SCRIPT ERROR. Residual: parede olho–boca
 longa/plana, disco/lasca marrom na funda, franja dentada,
 queixo pequeno, boca repouso mancha rosa.
+**Rosto redondo bochecha+queixo (2026-12-24, residual sobre
+`cec4cdb`, ordem fresca de Lucas: bochecha/queixo nada redondos;
+refs `blow_novas` d9988248/5edcd3fc — maçã cheia convexa, curva
+contínua maçã→mandíbula→queixo redondo com massa):**
+`HF_ROUND_FACE=1` geometria pura no `fix_face_source_005hf.py`
+sobre FACE_MASS/OVAL_BRIDGE preservados: arco lateral +11,0 mm
+centrado y=1,586 (queda medida 93,6→82,0→38,7 mm em
+y=1,60/1,58/1,57), bojo frontal da maçã +6,0 mm, almofada de
+queixo desce −7,4 mm efetivo/alarga +4,5 mm (zero avanço +Z),
+borda da franja puxada ao arco FRINGE3 (lift máx. 14,6 mm);
+travas olho y≥1,642 e boca |x|≤40 mm no bojo, blush conforma
+pelo mesmo campo. Folha ref/base/atual Godot real dois drives:
+neutra bochecha mais larga/redonda e franja mais reta, funda/
+retirada rosto visivelmente mais redondo/cheio, perfil maçã
+mais convexa, opening diff 0,00% (diff>12 neutra 1,23%, funda
+2,48%, retirada 2,26%). Rejeitadas: dose fraca queixo/franja
+só (quase igual), LAT16/FWD9 (hamster/bojo). GLB da árvore
+`6e1cbbaa8d3ed0ba494d5ed10226dbd8`; rebake `A=0,22` default
+byte-idêntico e `HF_ROUND_FACE=0` reproduz `260ccb17…`
+(`cec4cdb`, gate dois sentidos). Medidas funda 151,0/retirada
+45,9 mm, lateral 0,05, dobra 90/2,49, shaft_r 28,9; testes
+mínimos+mixer 7/7 FAILURES 0, 0 SCRIPT ERROR. Residual:
+queixo ainda pequeno vs referência, parede olho–boca longa,
+disco/lasca marrom na funda, boca repouso mancha rosa,
+mãos opening garra/pálidas, lateral ride/amazon.
 **Franja fundida + repouso fino (2026-12-24, fonte98 sobre
 `98ea818`):** `MINT_FRINGE_SEP` 0,35→0,15, `FRINGE3_TIP`
 0,004→0,002, `MINT_FRINGE_TRIM` 0,003→0,0015 (dentes da franja

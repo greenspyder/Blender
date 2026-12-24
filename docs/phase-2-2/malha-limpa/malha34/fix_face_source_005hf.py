@@ -2823,6 +2823,77 @@ if E("FACE_OVAL_BRIDGE", 1.0):
               "max_dz_mm", round(float(_dz20.max() * 1000.0), 2),
               "global_zmax_delta_mm", round(float((_p20[:, 2].max() - _old_zm20) * 1000.0), 4))
 
+
+# ---------------------------------------------------------------------------
+# ROUND_FACE (2026-12-24 residual cec4cdb, ordem fresca de Lucas: bochecha/
+# queixo nada redondos; refs blow_novas d9988248/5edcd3fc: maca cheia
+# convexa, curva continua maca->mandibula->queixo redondo com massa, sem
+# diagonal reta/concava nem queixo pequeno/pontudo; adaptado ao 3D).
+# GEOMETRIA PURA na fonte (silhueta = malha): campo convexo forte sobre
+# FACE_MASS/OVAL_BRIDGE preservados. Medido cec4cdb: xmax 93,6mm y=1,60
+# caindo p/ 82,0 em 1,58 e 38,7 em 1,57 (diagonal+queixo pequeno).
+# 1) Arco lateral redondo centrado y=1,586 (preenche a queda da mandibula).
+# 2) Bojo frontal da maca (+Z, |x|~55mm y~1,605) quebrando parede plana.
+# 3) Almofada de queixo desce/alarga (zero avanco +Z do queixo).
+# 4) Borda da franja puxada ao arco FRINGE3 (dentes rasos somem).
+# Travas: olho/testa y>=1,642, boca |x|<=40mm no bojo, sem compressao
+# vertical, sem hamster (pico baixo y=1,586, nao na maca alta).
+# Blush conforma pelo mesmo campo lateral/frontal (zero cor).
+# HF_ROUND_FACE=0 reproduz cec4cdb (260ccb17) byte-identico.
+if E("ROUND_FACE", 1.0):
+    _rf_lat = E("ROUND_FACE_LAT_MM", 11.0) * 0.001
+    _rf_fwd = E("ROUND_FACE_FWD_MM", 6.0) * 0.001
+    _cf_drop = E("ROUND_FACE_CHIN_DROP_MM", 10.0) * 0.001
+    _cf_wide = E("ROUND_FACE_CHIN_WIDE_MM", 4.5) * 0.001
+    _cf_pull = E("ROUND_FACE_FRINGE_PULL", 0.62)
+    for _cp in g["meshes"][HEAD]["primitives"]:
+        _cn = g["materials"][_cp["material"]].get("name", "") if "material" in _cp else ""
+        if _cn not in ("skin.face.003", "rosto.blush"):
+            continue
+        _pp = acc(_cp["attributes"]["POSITION"]).astype(np.float64)
+        _ax = np.abs(_pp[:, 0]); _yy = _pp[:, 1]; _zz = _pp[:, 2]
+        _sgn = np.where(_pp[:, 0] >= 0.0, 1.0, -1.0)
+        # 1) arco lateral redondo
+        _dx = _sgn * _rf_lat * np.exp(-(((_yy - 1.586) / 0.019) ** 2)) \
+            * ss(0.038, 0.078, _ax) * ss(0.015, 0.065, _zz) \
+            * (1.0 - ss(1.630, 1.642, _yy))
+        # 2) bojo frontal da maca (boca/centro travados)
+        _dz = _rf_fwd * np.exp(-(((_ax - 0.055) / 0.027) ** 2)) \
+            * np.exp(-(((_yy - 1.605) / 0.022) ** 2)) * ss(0.085, 0.120, _zz)
+        _dz[(_yy >= 1.642) | (_ax <= 0.040)] = 0.0
+        _dy = np.zeros(len(_pp))
+        if _cn == "skin.face.003":
+            # 3) almofada de queixo: desce + alarga, zero +Z
+            _w = np.exp(-((_ax / 0.028) ** 2) - (((_yy - 1.556) / 0.014) ** 2)) \
+                * ss(0.030, 0.065, _zz) * (1.0 - ss(1.576, 1.584, _yy)) \
+                * ss(1.526, 1.540, _yy)
+            _dy = -_cf_drop * _w
+            _dx = _dx + _sgn * _cf_wide \
+                * np.exp(-(((_ax - 0.024) / 0.012) ** 2)) \
+                * np.exp(-(((_yy - 1.556) / 0.014) ** 2)) \
+                * ss(0.030, 0.065, _zz) * (1.0 - ss(1.576, 1.584, _yy))
+        _pp[:, 0] += _dx
+        _pp[:, 1] += _dy
+        _pp[:, 2] += _dz
+        write_acc(_cp["attributes"]["POSITION"], _pp.astype("f4"))
+        print("ROUND_FACE", _cn, "dx_max_mm", round(float(np.abs(_dx).max() * 1000.0), 2),
+              "dz_max_mm", round(float(_dz.max() * 1000.0), 2),
+              "dy_min_mm", round(float(_dy.min() * 1000.0), 2),
+              "verts", int((np.abs(_dx) + np.abs(_dz) + np.abs(_dy) > 0.0005).sum()))
+    for _hp in g["meshes"][HAIRF]["primitives"]:
+        _pp = acc(_hp["attributes"]["POSITION"]).astype(np.float64)
+        _ax = np.abs(_pp[:, 0])
+        _arc = 1.678 + 0.020 * np.clip(_ax / 0.090, 0.0, 1.0) ** 2.2
+        _m = (_pp[:, 2] > 0.100) & (_pp[:, 1] > 1.640) & (_pp[:, 1] < _arc) \
+            & (_ax < 0.095)
+        _lift = np.zeros(len(_pp))
+        _lift[_m] = (_arc[_m] - _pp[_m, 1]) * _cf_pull \
+            * ss(0.100, 0.130, _pp[_m, 2])
+        _pp[:, 1] += _lift
+        write_acc(_hp["attributes"]["POSITION"], _pp.astype("f4"))
+        print("ROUND_FACE fringe verts", int(_m.sum()),
+              "lift_max_mm", round(float(_lift.max() * 1000.0), 2))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
