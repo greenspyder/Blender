@@ -232,6 +232,26 @@ mínimos+mixer 7/7 FAILURES 0, 0 SCRIPT ERROR. Residual:
 queixo ainda pequeno vs referência, parede olho–boca longa,
 disco/lasca marrom na funda, boca repouso mancha rosa,
 mãos opening garra/pálidas, lateral ride/amazon.
+**Oval cheio terço médio (2026-12-24, round24 Helium sobre
+`381627c`, independente do round23 queixo/franja/boca — esse
+chegou só relatório, zip pendente):** `HF_FACE_MID_FULL_ROUND=1`
+geometria pura no `fix_face_source_005hf.py`: contorno externo
+do terço médio +8,0 mm/lado máx. (2395 verts `skin.face.003`,
+y≈1,628; maçã 90,4→98,3 mm em y=1,624) + volume +Z máx.
+10,32 mm atrás do plano frontal (avanço global +Z 0,0), travas
+y≤1,592/y≥1,656/|x|≤44 mm, blush conforma. Folha base/atual
+Godot real dois drives: neutra/3-4 e funda/retirada com terço
+médio visivelmente mais cheio/redondo, menos pera/sino, sem
+hamster/quadrado (diff>12 neutra frente 0,47%, funda frente
+0,96%/perfil 1,59%, retirada 0,78%, opening 0,00%). GLB da
+árvore `5c93d414798aa039cd46ffb66e717f4b`; rebake `A=0,22`
+default byte-idêntico e `HF_FACE_MID_FULL_ROUND=0` reproduz
+`6e1cbbaa…` (`381627c`, gate dois sentidos). Medidas funda
+151,0/retirada 45,9 mm, lateral 0,05, dobra 90/2,49, shaft_r
+28,9; testes mínimos+mixer 7/7 FAILURES 0, 0 SCRIPT ERROR.
+Residual: parede olho–boca longa/plana, queixo pequeno,
+disco/lasca marrom na funda, boca repouso mancha rosa, franja
+placa/dentada, mãos opening garra/pálidas.
 **Franja fundida + repouso fino (2026-12-24, fonte98 sobre
 `98ea818`):** `MINT_FRINGE_SEP` 0,35→0,15, `FRINGE3_TIP`
 0,004→0,002, `MINT_FRINGE_TRIM` 0,003→0,0015 (dentes da franja

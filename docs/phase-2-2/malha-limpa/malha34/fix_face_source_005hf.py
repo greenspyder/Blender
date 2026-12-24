@@ -2894,6 +2894,52 @@ if E("ROUND_FACE", 1.0):
         print("ROUND_FACE fringe verts", int(_m.sum()),
               "lift_max_mm", round(float(_lift.max() * 1000.0), 2))
 
+# ---------------------------------------------------------------------------
+# FACE_MID_FULL_ROUND (2026-12-24 round24, GEOMETRIA PURA sobre 381627c):
+# Move o CONTORNO EXTERNO REAL do terco medio (y=1.610..1.652) para eliminar
+# o formato pera/sino de 381627c (maca 90,3 mm vs papo 99,0 mm, degrau Z de
+# -30 mm entre y=1.600 e y=1.616). Independente do round23 (queixo/franja/boca).
+# Preserva 100% WALL8_RELAX_IT=0, EYE_RECESS, FACE_MASS, FACE_OVAL_BRIDGE,
+# ROUND_FACE, PITCH, SEC, shaft_r (zero cor/normal/blush/PAPADA/SEAL).
+# Travas 0,0000 mm: queixo/mandibula (y<=1.592), testa (y>=1.656), olhos,
+# nariz, boca (|x|<=0.044), avanco global +Z = 0,0000 mm.
+# Blush conforma pelo mesmo campo (zero cor).
+# HF_FACE_MID_FULL_ROUND=0 reproduz 381627c (6e1cbbaa) byte-identico.
+if E("FACE_MID_FULL_ROUND", 1.0):
+    _mf_dx = E("FACE_MID_ROUND_DX_MM", 8.0) * 0.001
+    _mf_dz = E("FACE_MID_ROUND_DZ_MM", 10.5) * 0.001
+    for _mp24 in g["meshes"][HEAD]["primitives"]:
+        _mn24 = g["materials"][_mp24["material"]].get("name", "") if "material" in _mp24 else ""
+        if _mn24 not in ("skin.face.003", "rosto.blush"):
+            continue
+        _p24 = acc(_mp24["attributes"]["POSITION"]).astype(np.float64)
+        _ax24 = np.abs(_p24[:, 0])
+        _yy24 = _p24[:, 1]
+        _zz24 = _p24[:, 2]
+        _sgn24 = np.where(_p24[:, 0] >= 0.0, 1.0, -1.0)
+        # 1) Alarga contorno externo do terco medio (maca/bochecha alta) p/ oval cheio
+        _gy24 = np.exp(-0.5 * ((_yy24 - 1.628) / 0.0135) ** 2)
+        _wy24 = ss(1.598, 1.612, _yy24) * (1.0 - ss(1.644, 1.656, _yy24))
+        _wx24 = ss(0.046, 0.078, _ax24)
+        _wz24 = ss(0.020, 0.052, _zz24) * (1.0 - ss(0.105, 0.130, _zz24))
+        _dx24 = _mf_dx * _gy24 * _wy24 * _wx24 * _wz24
+        # 2) Preenche o degrau de profundidade (-30 mm) na maca da bochecha (+Z atras do plano frontal)
+        _gx24 = np.exp(-0.5 * ((_ax24 - 0.064) / 0.019) ** 2)
+        _gy_z24 = np.exp(-0.5 * ((_yy24 - 1.622) / 0.013) ** 2)
+        _dz24 = _mf_dz * _gy_z24 * _gx24 * _wy24 * ss(0.044, 0.054, _ax24) * _wz24
+        _lk24 = (_yy24 <= 1.592) | (_yy24 >= 1.656) | (_ax24 <= 0.044)
+        _dx24[_lk24] = 0.0
+        _dz24[_lk24] = 0.0
+        _old_zm24 = float(_p24[:, 2].max())
+        _p24[:, 0] += _sgn24 * _dx24
+        _p24[:, 2] = np.minimum(_p24[:, 2] + _dz24, _old_zm24)
+        _mv24 = int(((_dx24 > 1e-4) | (_dz24 > 1e-4)).sum())
+        write_acc(_mp24["attributes"]["POSITION"], _p24.astype("f4"))
+        print("FACE_MID_FULL_ROUND", _mn24, "verts", _mv24,
+              "max_dx_mm", round(float(_dx24.max() * 1000.0), 2),
+              "max_dz_mm", round(float(_dz24.max() * 1000.0), 2),
+              "global_zmax_delta_mm", round(float((_p24[:, 2].max() - _old_zm24) * 1000.0), 4))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
