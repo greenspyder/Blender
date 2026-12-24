@@ -252,6 +252,20 @@ default byte-idêntico e `HF_FACE_MID_FULL_ROUND=0` reproduz
 Residual: parede olho–boca longa/plana, queixo pequeno,
 disco/lasca marrom na funda, boca repouso mancha rosa, franja
 placa/dentada, mãos opening garra/pálidas.
+**Queixo/franja/bolsa local (2026-12-24, pós-round24 sobre
+`3220777`; round23 Helium só relatório, rota refeita aqui):**
+`HF_FACE_CHIN_FRINGE=1` geometria pura: queixo desce −6,7 mm
+máx. e alarga +7,2 mm/lado (zero avanço +Z), domo da franja
+zmax 183,4→174,2 mm, borda da bolsa da boca (`boca.fonte`)
+zmax 116,3→110,8 mm atrás do lábio. Folha base/atual Godot
+real dois drives: queixo mais cheio/redondo neutra/3-4/perfil
+e funda, franja de perfil menos viseira, opening 0,00%
+(diff>12 neutra frente 0,42%/3-4 0,74%, funda frente 0,59%).
+GLB da árvore `b9abeb6958bdda20689372f3fd57cbb5`; rebake
+`A=0,22` default byte-idêntico e `HF_FACE_CHIN_FRINGE=0`
+reproduz `5c93d414…` (`3220777`, gate dois sentidos).
+Residual: parede olho–boca longa/plana, disco/lasca marrom na
+funda, boca repouso mancha rosa, franja ainda placa.
 **Franja fundida + repouso fino (2026-12-24, fonte98 sobre
 `98ea818`):** `MINT_FRINGE_SEP` 0,35→0,15, `FRINGE3_TIP`
 0,004→0,002, `MINT_FRINGE_TRIM` 0,003→0,0015 (dentes da franja

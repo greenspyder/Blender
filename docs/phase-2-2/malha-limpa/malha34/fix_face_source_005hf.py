@@ -2940,6 +2940,54 @@ if E("FACE_MID_FULL_ROUND", 1.0):
               "max_dz_mm", round(float(_dz24.max() * 1000.0), 2),
               "global_zmax_delta_mm", round(float((_p24[:, 2].max() - _old_zm24) * 1000.0), 4))
 
+# ---------------------------------------------------------------------------
+# FACE_CHIN_FRINGE (2026-12-24 local pos-round24; round23 Helium chegou so
+# relatorio, zip pendente — rota refeita aqui): queixo cheio/redondo desce
+# e alarga (zero avanco +Z), domo da franja recua, borda da bolsa da boca
+# recua atras do labio. Geometria pura; HF_FACE_CHIN_FRINGE=0 reproduz
+# 3220777 (5c93d414) byte-identico.
+if E("FACE_CHIN_FRINGE", 1.0):
+    _dose25 = E("FACE_CHIN_FRINGE_DOSE", 1.0)
+    for _mp25 in g["meshes"][HEAD]["primitives"]:
+        _mn25 = g["materials"][_mp25["material"]].get("name", "") if "material" in _mp25 else ""
+        if _mn25 == "skin.face.003":
+            _p25 = acc(_mp25["attributes"]["POSITION"]).astype(np.float64)
+            _ax25 = np.abs(_p25[:, 0]); _yy25 = _p25[:, 1]; _zz25 = _p25[:, 2]
+            _sgn25 = np.where(_p25[:, 0] >= 0.0, 1.0, -1.0)
+            _wz25 = ss(0.030, 0.065, _zz25)
+            _wy25 = ss(1.524, 1.540, _yy25) * (1.0 - ss(1.576, 1.586, _yy25))
+            _dy25 = -0.007 * _dose25 * np.exp(-((_ax25 / 0.034) ** 2)) \
+                * np.exp(-(((_yy25 - 1.554) / 0.016) ** 2)) * _wz25 * _wy25
+            _dx25 = _sgn25 * 0.009 * _dose25 \
+                * np.exp(-(((_ax25 - 0.038) / 0.020) ** 2)) \
+                * np.exp(-(((_yy25 - 1.566) / 0.014) ** 2)) * _wz25 * _wy25
+            _p25[:, 0] += _dx25
+            _p25[:, 1] += _dy25
+            write_acc(_mp25["attributes"]["POSITION"], _p25.astype("f4"))
+            print("FACE_CHIN_FRINGE chin dy_min_mm", round(float(_dy25.min() * 1000.0), 2),
+                  "dx_max_mm", round(float(np.abs(_dx25).max() * 1000.0), 2),
+                  "ymin_mm", round(float(_p25[:, 1].min() * 1000.0), 2))
+    for _mesh25 in g["meshes"]:
+        for _mp25 in _mesh25["primitives"]:
+            _mn25 = g["materials"][_mp25["material"]].get("name", "") if "material" in _mp25 else ""
+            if _mn25 != "rosto.boca.bolsa":
+                continue
+            _p25 = acc(_mp25["attributes"]["POSITION"]).astype(np.float64)
+            _dz25 = -0.0055 * _dose25 * ss(0.095, 0.110, _p25[:, 2])
+            _p25[:, 2] += _dz25
+            write_acc(_mp25["attributes"]["POSITION"], _p25.astype("f4"))
+            print("FACE_CHIN_FRINGE bag", _mesh25.get("name"),
+                  "zmax_mm", round(float(_p25[:, 2].max() * 1000.0), 2))
+    for _hp25 in g["meshes"][HAIRF]["primitives"]:
+        _p25 = acc(_hp25["attributes"]["POSITION"]).astype(np.float64)
+        _m25 = (_p25[:, 2] > 0.165) & (_p25[:, 1] > 1.665)
+        _dz25 = np.zeros(len(_p25))
+        _dz25[_m25] = -(_p25[_m25, 2] - 0.165) * 0.50 * _dose25
+        _p25[:, 2] += _dz25
+        write_acc(_hp25["attributes"]["POSITION"], _p25.astype("f4"))
+        print("FACE_CHIN_FRINGE fringe verts", int(_m25.sum()),
+              "zmax_mm", round(float(_p25[:, 2].max() * 1000.0), 2))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
