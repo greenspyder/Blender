@@ -1433,7 +1433,14 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 					# bochecha lateral cobre ate o topo da secao.
 					var _up_f := 1.0 - smoothstep(-0.016, 0.012, _up_rel_face)
 					if OS.get_environment("COL_UP_EXT") != "0":
-						_up_f = maxf(_up_f, smoothstep(0.012, 0.028, absf(radial.dot(side))))
+						# Lasca 2026-12-24: resgate lateral 12->28 mm deixava
+						# bochecha lat 16/up +5 com 20% do push (r final 22
+						# vs haste 29,7). Rampa 8->18: linha media/nariz
+						# protegidos, bochecha cobre. COL_UP_LAT0/1_MM
+						# dosam; 12/28 volta.
+						var _ul0 := OS.get_environment("COL_UP_LAT0_MM")
+						var _ul1 := OS.get_environment("COL_UP_LAT1_MM")
+						_up_f = maxf(_up_f, smoothstep((float(_ul0) if _ul0 != "" else 8.0) / 1000.0, (float(_ul1) if _ul1 != "" else 18.0) / 1000.0, absf(radial.dot(side))))
 					var _al_f := smoothstep(-0.030, -0.002, along) * (1.0 - smoothstep(0.075, 0.100, along))
 					var _cf_push := maxf(0.0, seal_r + _cf - r) if _cf_onesided else (seal_r + _cf - r)
 					disp[vi] = _cdir * _cf_push * deep_gate * _up_f * _al_f * _r_in + _pap_disp
@@ -1452,7 +1459,9 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			var _cdir2 := radial / r if r > 0.004 else -upv
 			var _up_f2 := 1.0 - smoothstep(-0.016, 0.012, _up_rel_face)
 			if OS.get_environment("COL_UP_EXT") != "0":
-				_up_f2 = maxf(_up_f2, smoothstep(0.012, 0.028, absf(radial.dot(side))))
+				var _ul0b := OS.get_environment("COL_UP_LAT0_MM")
+				var _ul1b := OS.get_environment("COL_UP_LAT1_MM")
+				_up_f2 = maxf(_up_f2, smoothstep((float(_ul0b) if _ul0b != "" else 8.0) / 1000.0, (float(_ul1b) if _ul1b != "" else 18.0) / 1000.0, absf(radial.dot(side))))
 			var _al_f2 := smoothstep(-0.030, -0.002, along) * (1.0 - smoothstep(0.075, 0.100, along))
 			var _r_out := 1.0 - smoothstep(seal_r + 0.003, seal_r + 0.025, r)
 			disp[vi] = _cdir2 * _cf2_eff * deep_gate * _up_f2 * _al_f2 * _r_out + _pap_disp
