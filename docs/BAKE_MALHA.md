@@ -172,6 +172,25 @@ Medidas funda 151,0/retirada 45,9 mm, lateral 0,05, dobra
 90/2,49; testes mínimos 7/7 FAILURES 0. Residual: parede
 olho–boca longa/plana, disco/lasca na funda, boca repouso
 mancha rosa, massa sob mandíbula.
+**Massa redonda bochecha/mandíbula (2026-12-24, sobre `fe251c1`;
+Lucas: rosto esquelético, sem reverter o round17):** `FACE_MASS`
+geometria pura no `fix_face_source_005hf.py` (zero cor; blush
+conforma pelo mesmo campo): arco lateral convexo com pico em
+y≈1,597 (dx máx. 7,7 mm; zero no queixo y≤1,572 e nas maçãs/olho
+y≥1,630 — sem quadrado, sem hamster), bojo frontal da bochecha
++Z máx. 6,3 mm (centro |x|=52 mm, y=1,612; nariz/boca/olho
+travados) e borda inferior da mandíbula −2,0 mm em arco lateral
+(queixo não avança nem desce). Variantes na folha Godot real:
+dose 0,6 sutil e 1,0 moderada rejeitadas; 1,4 (default) ganho
+claro — mandíbula/bochecha redondas e macias na neutra/3-4 e na
+funda/retirada, perfil mais cheio, olho grande intacto, opening
+diff 0,00%. GLB da árvore `0494eed8ec680fe5b58aa44051f74687`;
+rebake `A=0,22` default byte-idêntico e `HF_FACE_MASS=0`
+reproduz `e6b7d4a8…` (`fe251c1`, gate dois sentidos). Medidas
+funda 151,0/retirada 45,9 mm, lateral 0,05, dobra 90/2,49,
+shaft_r 28,9; testes mínimos+mixer FAILURES 0. Residual:
+parede olho–boca ainda longa, disco/lasca na funda, boca
+repouso mancha rosa, queixo pequeno.
 **Franja fundida + repouso fino (2026-12-24, fonte98 sobre
 `98ea818`):** `MINT_FRINGE_SEP` 0,35→0,15, `FRINGE3_TIP`
 0,004→0,002, `MINT_FRINGE_TRIM` 0,003→0,0015 (dentes da franja

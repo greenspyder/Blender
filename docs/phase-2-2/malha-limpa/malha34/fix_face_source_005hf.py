@@ -2727,6 +2727,54 @@ if E("FACE_SHAPE", 1.0):
         write_acc(_hp17["attributes"]["POSITION"], _hp.astype("f4"))
         print("FACE_SHAPE fringe_z verts", int(_hm17.sum()), "zmax_mm", round(_old_zmax, 2), "->", round(float(_hp[:, 2].max() * 1000.0), 2))
 
+# ---------------------------------------------------------------------------
+# FACE_MASS (2026-12-24, Lucas: rosto esqueletico estranho; NAO reverter o
+# round17 — taper/franja ficam). Devolve massa redonda macia a bochecha/
+# mandibula por campo convexo suave na fonte (geometria pura, zero cor):
+# 1) arco lateral convexo y~1,597 (pico) devolvendo largura onde o taper
+#    deixou a diagonal reta/concava; zero no queixo (y<=1,572), zero na
+#    macas/olho (y>=1,630) — sem quadrado (pico no meio, nao no angulo) e
+#    sem hamster (nao enche a macas alta).
+# 2) bojo frontal da bochecha (+Z, centro |x|=52mm y=1,612) quebrando a
+#    parede plana olho-boca; nariz/boca/olho travados (|x|<=28mm, y>=1,64).
+# 3) borda inferior da mandibula desce 1,5mm em arco (centro travado:
+#    queixo nao avanca nem desce; sem papada, pico lateral).
+# Blush conforma pelo MESMO campo (senao afunda na pele nova).
+# HF_FACE_MASS=0 reproduz fe251c1 (e6b7d4a8) byte-identico.
+_fm_dose = E("FACE_MASS", 1.4)  # folha: 0,6 sutil, 1,0 moderado, 1,4 ganho claro sem quadrado/hamster
+if _fm_dose:
+    for _mp in g["meshes"][HEAD]["primitives"]:
+        _mn = g["materials"][_mp["material"]].get("name", "") if "material" in _mp else ""
+        if _mn not in ("skin.face.003", "rosto.blush"):
+            continue
+        _pp = acc(_mp["attributes"]["POSITION"]).astype(np.float64)
+        _ax = np.abs(_pp[:, 0])
+        _yy = _pp[:, 1]
+        _zz = _pp[:, 2]
+        # 1) arco lateral convexo
+        _wy = ss(1.572, 1.590, _yy) * (1.0 - ss(1.608, 1.630, _yy))
+        _wx = ss(0.045, 0.075, _ax)
+        _wz = ss(0.020, 0.070, _zz)
+        _dx = np.sign(_pp[:, 0]) * 0.0055 * _fm_dose * _wy * _wx * _wz
+        # 2) bojo frontal da bochecha
+        _gy = np.exp(-((_yy - 1.612) / 0.020) ** 2)
+        _gx = np.exp(-((_ax - 0.052) / 0.026) ** 2)
+        _gz = ss(0.090, 0.120, _zz)
+        _dz = 0.0045 * _fm_dose * _gy * _gx * _gz
+        _dz[(_yy >= 1.640) | (_ax <= 0.028)] = 0.0
+        # 3) arco inferior da mandibula (lateral, centro travado)
+        _dy = -0.0015 * _fm_dose * np.exp(-((_yy - 1.582) / 0.010) ** 2) \
+            * ss(0.040, 0.070, _ax) * ss(0.030, 0.080, _zz)
+        _pp[:, 0] += _dx
+        _pp[:, 1] += _dy
+        _pp[:, 2] += _dz
+        write_acc(_mp["attributes"]["POSITION"], _pp.astype("f4"))
+        print("FACE_MASS", _mn, "dose", _fm_dose,
+              "dx_max_mm", round(float(np.abs(_dx).max() * 1000.0), 2),
+              "dz_max_mm", round(float(_dz.max() * 1000.0), 2),
+              "dy_min_mm", round(float(_dy.min() * 1000.0), 2),
+              "verts", int((np.abs(_dx) + np.abs(_dz) > 0.0005).sum()))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
