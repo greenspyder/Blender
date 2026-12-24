@@ -114,6 +114,30 @@ claro, teto da família). Rebake `A=0,22` default =
 `e6446ca0a2f753415b197767c33eea0c` (igual à variante julgada,
 diff só poeira float); `HF_BEAUTY7=0` reproduz `bf63235c…`
 byte-idêntico (gate dois sentidos).
+**`WALL5` + franja cheia (2026-12-24, rodada86 sobre `86de45a`):**
+sonda na fonte `e6446ca0` — faixa y1,57–1,60 |x|<50 mm com
+`COLOR_0` médio 0,83/0,78/0,77 (min 0,64) e normal proxy
+ny=−0,43: a luz wrap sombreava a faixa como mancha cinza larga
+ao redor da boca e a parede olho–boca lia longa/plana.
+`WALL5` levanta a faixa pra quente pálido e sobe a normal proxy
+na máscara (posição/boca/olho/queixo intactos; sem compressão/
+maçã/afunilar). Franja: `MINT_FRINGE_SEP` 0,70→0,35,
+`FRINGE3_TIP` 0,010→0,004, `MINT_FRINGE_TRIM` 0,006→0,003 —
+mechas fundem, borda inferior mais reta/cheia sem placa preta
+nem escalpo aberto. Folha base×combo mesma câmera: mancha
+cinza some (neutra/fala/3-4/retirada), boca legível, franja
+cheia, selo funda e opening intactos. Rebake `A=0,22` default
+byte-idêntico ao GLB da árvore
+(`31335e0037fac0c46ad94c2edb74cc48`); `HF_WALL5=0
+HF_MINT_FRINGE_SEP=0.70 HF_FRINGE3_TIP=0.010
+HF_MINT_FRINGE_TRIM=0.006` reproduz `e6446ca0…` byte-idêntico
+(gate dois sentidos). Medidas 151,0/46,0 mm, lateral 0,09,
+dobra 90/2,51; testes mínimos + mixer FAILURES 0. Rejeitados
+na rodada: blush ponte largo (sutil), massa 3/4 lift/dome/
+stretch (quase iguais, teto da família), dedo opening escala
+1,28 (balão + riscos pretos, revertido). Residual: parede
+longa no perfil, massa secundária sob a bochecha na funda 3/4,
+mãos opening garra fina.
 **Etapa final `BUTT_ARC=1,5` (2026-12-23, nádegas perfil):** arco de
 perfil só em z por altura de repouso (x/y intocados = frente/trás
 preservadas), depois do `FACE_FIX`; `BUTT_ARC=0` é sonda.
