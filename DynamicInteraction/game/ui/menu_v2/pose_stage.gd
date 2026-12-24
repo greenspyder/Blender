@@ -628,7 +628,7 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					var _bk := int(floor(along / 0.01))
 					var _rad0 := (rel - axis * along).length()
 					if not _bins.has(_bk):
-						_bins[_bk] = [0, 0.0, 0, mi.skin.get_bind_name(dom), 0.0, 0.0, 0, 0.0, 0.0]
+						_bins[_bk] = [0, 0.0, 0, mi.skin.get_bind_name(dom), 0.0, 0.0, 0, 0.0, 0.0, 0.0, 0.0]
 					_bins[_bk][0] += 1
 					_bins[_bk][1] = maxf(float(_bins[_bk][1]), _rad0)
 					if is_ball[vi] == 1:
@@ -640,6 +640,8 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 						_bins[_bk][6] += 1
 						_bins[_bk][7] = minf(float(_bins[_bk][7]), _pr.dot(side)) if int(_bins[_bk][6]) > 1 else _pr.dot(side)
 						_bins[_bk][8] = maxf(float(_bins[_bk][8]), _pr.dot(side)) if int(_bins[_bk][6]) > 1 else _pr.dot(side)
+						_bins[_bk][9] = minf(float(_bins[_bk][9]), _pr.dot(upv)) if int(_bins[_bk][6]) > 1 else _pr.dot(upv)
+						_bins[_bk][10] = maxf(float(_bins[_bk][10]), _pr.dot(upv)) if int(_bins[_bk][6]) > 1 else _pr.dot(upv)
 				if along < -0.11 or along > 0.19:
 					continue
 				var radial := rel - axis * along
@@ -670,7 +672,7 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 				if _rg > 0.0 and along < -0.012:
 					var _rlen := Vector2(r_side, r_up).length()
 					var _cap_env := OS.get_environment("ROOT_CAP_MM")
-					var _cap := (float(_cap_env) if _cap_env != "" else 28.0) / 1000.0
+					var _cap := (float(_cap_env) if _cap_env != "" else 23.0) / 1000.0 # residuais-finais: cap23 barra menor (20 afinava, 28 bloco)
 					if _rlen > _cap:
 						var _gw := _rg * deep * smoothstep(-0.012, -0.045, along)
 						f *= lerpf(1.0, _cap / _rlen, clampf(_gw, 0.0, 1.0))
@@ -712,6 +714,29 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					var _off := _lip_c - origin
 					_off -= axis * _off.dot(axis)
 					center += _off * _rc * _cw
+					# Extent da secao (sonda bins 2026-12-23): side
+					# -16/+35 side e -43/+26 up no plano, centro do
+					# extent +9,5 side / -8,5 up do
+					# eixo -- centrar a origem deixava a secao
+					# deslocada no anel (crescente de mucosa
+					# frontal, cunha 3/4). Contato centra o
+					# EXTENT no labio. EXT_SIDE_MM=0 volta.
+					var _es_env := OS.get_environment("EXT_SIDE_MM")
+					var _es := (float(_es_env) if _es_env != "" else 9.5) / 1000.0
+					center -= side * _es * _cw
+					var _eu_env := OS.get_environment("EXT_UP_MM")
+					var _eu := (float(_eu_env) if _eu_env != "" else 8.5) / 1000.0
+					center += upv * _eu * _cw
+					# Toco curto funda pendura abaixo do queixo
+					# (perfil/3-4: bloco sob a boca, selo nao le):
+					# o selo labial guia a haste externa p/ o eixo
+					# da boca, levantamento cresce p/ fora do
+					# plano, inserido/retirada intactos.
+					# EXT_LIFT=0 volta.
+					if along < 0.0:
+						var _el_env := OS.get_environment("EXT_LIFT")
+						var _el := float(_el_env) if _el_env != "" else 0.45
+						center += upv * _el * (-along) * _ew
 				var goal := center + side * r_side * f + normal * r_up * f
 				max_mm = maxf(max_mm, goal.distance_to(world) * 1000.0)
 				var inv_basis := (xf[dom] as Transform3D).basis.inverse()
@@ -767,7 +792,7 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 		var _keys := _bins.keys()
 		_keys.sort()
 		for _bk in _keys:
-			print("BIN along_mm=", _bk * 10, " n=", _bins[_bk][0], " rmax_mm=", snapped(float(_bins[_bk][1]) * 1000.0, 1), " balls=", _bins[_bk][2], " dom0=", _bins[_bk][3], " cen_side_mm=", snapped(float(_bins[_bk][4]) / maxf(float(_bins[_bk][6]), 1.0) * 1000.0, 1), " cen_up_mm=", snapped(float(_bins[_bk][5]) / maxf(float(_bins[_bk][6]), 1.0) * 1000.0, 1), " side_range_mm=", snapped(float(_bins[_bk][7]) * 1000.0, 1), "/", snapped(float(_bins[_bk][8]) * 1000.0, 1))
+		print("BIN along_mm=", _bk * 10, " n=", _bins[_bk][0], " rmax_mm=", snapped(float(_bins[_bk][1]) * 1000.0, 1), " balls=", _bins[_bk][2], " dom0=", _bins[_bk][3], " cen_side_mm=", snapped(float(_bins[_bk][4]) / maxf(float(_bins[_bk][6]), 1.0) * 1000.0, 1), " cen_up_mm=", snapped(float(_bins[_bk][5]) / maxf(float(_bins[_bk][6]), 1.0) * 1000.0, 1), " side_range_mm=", snapped(float(_bins[_bk][7]) * 1000.0, 1), "/", snapped(float(_bins[_bk][8]) * 1000.0, 1), " up_range_mm=", snapped(float(_bins[_bk][9]) * 1000.0, 1), "/", snapped(float(_bins[_bk][10]) * 1000.0, 1))
 	_blow_compression_mm = max_mm
 	if has_meta("seal_log"):
 		print("[curva] desloc_mm ", snapped(max_mm, 0.1), " dobra_deg ", snapped(_curve_deg(canal_depth), 0.1), " profundidade_mm ", snapped(canal_depth * 1000.0, 0.1))
