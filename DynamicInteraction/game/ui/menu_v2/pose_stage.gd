@@ -865,7 +865,23 @@ func _blow_pin_ring() -> void:
 	_blow_snapshot()
 	if _blow_snap.is_empty() or _model == null:
 		return
-	var piece := _blow_piece_verts()
+	# Mecanismo (2026-12-24 wall8): a telemetria lia a malha JA
+	# deformada pelo drive anterior (curva+secao rodada+centrada+
+	# bojo), realimentando o raio: shaft_r 28,1 mm no drive 1 ->
+	# 38,5 no 20 (haste real ~29,8), abertura/tubo/coluna dosados
+	# p/ uma haste que nao existe. Raio vem da peca ORIGINAL
+	# skinada (snapshot, estavel); a cavidade/bochecha mede a secao
+	# deformada DESTE drive depois da curva. O frame da curva fica
+	# na leitura deformada: trocar a origem p/ snapshot desloca o
+	# along +19,6 mm e quebra a calibragem da curva (folha wall8
+	# perfil: disco sob a mandibula) -- SNAP_FRAME=1 reproduz.
+	# SNAP_MEASURE=0 volta a leitura realimentada inteira.
+	var snap_measure := OS.get_environment("SNAP_MEASURE") != "0"
+	var piece := _blow_piece_verts_snap() \
+		if snap_measure and OS.get_environment("SNAP_FRAME") == "1" \
+		else _blow_piece_verts()
+	if piece.size() < 8:
+		piece = _blow_piece_verts()
 	var lips := _blow_lips_snapshot()
 	if piece.size() < 8 or lips.size() < 8:
 		return
@@ -873,8 +889,11 @@ func _blow_pin_ring() -> void:
 	# 0.0.5ie telemetria: raio p50 da haste no plano labial alimenta
 	# a fisica (constante 48 mm era o diametro usado como raio:
 	# abertura alvo 93 mm saturada contra diametro real ~51 mm).
+	var _tel_piece := _blow_piece_verts_snap() if snap_measure else piece
+	if _tel_piece.size() < 8:
+		_tel_piece = piece
 	var _tel_rads: Array = []
-	for _pv in piece:
+	for _pv in _tel_piece:
 		var _al: float = (_pv - (fr["lip_c"] as Vector3)).dot(fr["axis"])
 		if absf(_al) < 0.012:
 			_tel_rads.append(((_pv - (fr["lip_c"] as Vector3)) - (fr["axis"] as Vector3) * _al).length())
@@ -894,6 +913,15 @@ func _blow_pin_ring() -> void:
 	var canal_tw := _canal_skin_target("garganta")
 	var canal_depth := float(_canal_state.get("depth", 0.04))
 	_blow_compress_piece(fr, canal_depth)
+	if snap_measure:
+		# Cobertura/cavidade sobre a secao deformada deste drive:
+		# linha central e raio da secao rodada/centrada real, sem
+		# atraso de um quadro nem deriva acumulada.
+		var piece_def := _blow_piece_verts()
+		if piece_def.size() >= 8:
+			piece = piece_def
+			rads = _blow_shaft_bins(piece, fr)
+			rads_cache = {0: rads}
 	var n_pin := 0
 	var n_cheek := 0
 	for node in _model.find_children("*", "MeshInstance3D", true, false):
@@ -1303,7 +1331,20 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			# dela. Acima de -28 mm so entra quem esta DENTRO da
 			# secao (cobertura abaixo); fora dela active=0 p/ a
 			# difusao nao puxar crease/nariz (teto 0.0.5eo).
-			if OS.get_environment("COL_FACE") == "0" or (world - lip_c).dot(upv) > 0.012:
+			# Wall8: o topo da secao deformada mede up +36,6 mm do
+			# lip_c (extent along 0), mas o gate cortava em +12 --
+			# o canto superior-lateral da secao furava a bochecha
+			# sem cobertura (lasca). Cobertura segue o extent:
+			# acima de +12 so entra pele LATERAL (|lat|>12 mm,
+			# bochecha; linha media/nariz/crease fora, olho ja
+			# excluido por peso) ate o topo da secao + margem.
+			# COL_UP_EXT=0 volta ao corte em +12.
+			var _up_rel0 := (world - lip_c).dot(upv)
+			var _lat0 := absf((world - lip_c).dot(side))
+			var _up_ext := OS.get_environment("COL_UP_EXT") != "0" \
+				and deep_gate > 0.0 and _up_rel0 < 0.045 and _lat0 > 0.012
+			if OS.get_environment("COL_FACE") == "0" \
+					or (_up_rel0 > 0.012 and not _up_ext):
 				continue
 		var rel: Vector3 = world - origin
 		var along := rel.dot(axis)
@@ -1377,7 +1418,11 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 				if _cf_smooth:
 					var _r_in := smoothstep(0.004, 0.018, r)
 					var _cdir := radial / r if r > 0.004 else -upv
+					# Fade up so protege a linha media (crease/nariz):
+					# bochecha lateral cobre ate o topo da secao.
 					var _up_f := 1.0 - smoothstep(-0.016, 0.012, _up_rel_face)
+					if OS.get_environment("COL_UP_EXT") != "0":
+						_up_f = maxf(_up_f, smoothstep(0.012, 0.028, absf(radial.dot(side))))
 					var _al_f := smoothstep(-0.030, -0.002, along) * (1.0 - smoothstep(0.075, 0.100, along))
 					disp[vi] = _cdir * (seal_r + _cf - r) * deep_gate * _up_f * _al_f * _r_in + _pap_disp
 					pinned[vi] = 1 if _r_in > 0.5 else 0
@@ -1393,6 +1438,8 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			var _cf2 := (float(_cf_env2) if _cf_env2 != "" else -9.0) / 1000.0
 			var _cdir2 := radial / r if r > 0.004 else -upv
 			var _up_f2 := 1.0 - smoothstep(-0.016, 0.012, _up_rel_face)
+			if OS.get_environment("COL_UP_EXT") != "0":
+				_up_f2 = maxf(_up_f2, smoothstep(0.012, 0.028, absf(radial.dot(side))))
 			var _al_f2 := smoothstep(-0.030, -0.002, along) * (1.0 - smoothstep(0.075, 0.100, along))
 			var _r_out := 1.0 - smoothstep(seal_r + 0.003, seal_r + 0.025, r)
 			disp[vi] = _cdir2 * _cf2 * deep_gate * _up_f2 * _al_f2 * _r_out + _pap_disp
@@ -2707,6 +2754,35 @@ func _blow_piece_verts() -> PackedVector3Array:
 		for s in mesh.get_surface_count():
 			var arr: Array = mesh.surface_get_arrays(s)
 			var verts: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+			var bones: PackedInt32Array = arr[Mesh.ARRAY_BONES]
+			var weights: PackedFloat32Array = arr[Mesh.ARRAY_WEIGHTS]
+			if verts.is_empty() or bones.is_empty():
+				continue
+			var per := bones.size() / verts.size()
+			for vi in verts.size():
+				out.append(_blow_skin_one(verts[vi], bones, weights, per, vi, xf))
+	return out
+
+
+## Peca ORIGINAL skinada (snapshot pre-curva): mesma topologia/pesos
+## da malha atual, vertices do snapshot. Antes do primeiro drive o
+## snapshot nao existe e a malha atual ainda e a original.
+func _blow_piece_verts_snap() -> PackedVector3Array:
+	var out := PackedVector3Array()
+	if _penis == null or _penis_skeleton == null:
+		return out
+	for node in _penis.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if String(mi.name) == "XrayPieceGhost":
+			continue
+		if mi.mesh == null or mi.skin == null or not (mi.mesh is ArrayMesh):
+			continue
+		var xf := _bind_xf(mi, _penis_skeleton)
+		var mesh := mi.mesh as ArrayMesh
+		var snap: Dictionary = _piece_snap.get(mi.get_instance_id(), {})
+		for s in mesh.get_surface_count():
+			var arr: Array = mesh.surface_get_arrays(s)
+			var verts: PackedVector3Array = snap.get(s, arr[Mesh.ARRAY_VERTEX])
 			var bones: PackedInt32Array = arr[Mesh.ARRAY_BONES]
 			var weights: PackedFloat32Array = arr[Mesh.ARRAY_WEIGHTS]
 			if verts.is_empty() or bones.is_empty():
