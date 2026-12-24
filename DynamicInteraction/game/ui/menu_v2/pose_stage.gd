@@ -660,7 +660,7 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 				# plano (massa do toco recolhido aparece aqui).
 				# SEAL_BOJO=0 volta.
 				var _sb_env := OS.get_environment("SEAL_BOJO")
-				f += (float(_sb_env) if _sb_env != "" else 0.10) * deep * exp(-pow((along + 0.002) / 0.016, 2.0))
+				f += (float(_sb_env) if _sb_env != "" else 0.15) * deep * exp(-pow((along + 0.002) / 0.016, 2.0))
 				# Massa marrom 3/4 funda (sonda esconder 2026-12-23:
 				# dono = peca; sem ela anel le e lingua centra). A base
 				# externa abre em leque largo contra boca/queixo. Contato
@@ -735,9 +735,42 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					# EXT_LIFT=0 volta.
 					if along < 0.0:
 						var _el_env := OS.get_environment("EXT_LIFT")
-						var _el := float(_el_env) if _el_env != "" else 0.45
+						var _el := float(_el_env) if _el_env != "" else 0.10
 						center += upv * _el * (-along) * _ew
-				var goal := center + side * r_side * f + normal * r_up * f
+				# Mecanismo secao (massa34-mecanismo 2026-12-23):
+				# sonda bins: secao no selo mede 52x68 mm (oval
+				# alta, desce 43 mm abaixo do eixo) -- e a oval,
+				# nao o comprimento do toco, que cobre boca
+				# inferior/queixo no 3/4 (dose axial esticar/
+				# encurtar piorou). Contato do selo redistribui
+				# a secao (area conservada: SEC_SIDE*SEC_UP=1,
+				# bojo compensa a cupula externa) e a transicao
+				# externa fecha em cupula arredondada em vez de
+				# corte plano. Vencedora na folha: SEC_ROT=75
+				# (eixo maior alinhado a largura labial, area
+				# intacta) + SEC_DOME=0,6 + SEAL_BOJO=0,15 +
+				# EXT_LIFT 0,45->0,10 (lift compensava a oval
+				# pendurada; com a secao horizontal empurrava a
+				# massa pra dentro da boca). Circularizar/elipse
+				# sem rotacao = sutil, rejeitados. SEC_ROT=0/
+				# SEC_DOME=0/SEAL_BOJO=0,10/EXT_LIFT=0,45 volta.
+				var _sec_w := deep * smoothstep(0.035, -0.010, along)
+				var _ss_env := OS.get_environment("SEC_SIDE")
+				var _su_env := OS.get_environment("SEC_UP")
+				var _fs := lerpf(1.0, float(_ss_env) if _ss_env != "" else 1.0, _sec_w)
+				var _fu := lerpf(1.0, float(_su_env) if _su_env != "" else 1.0, _sec_w)
+				var _dome_env := OS.get_environment("SEC_DOME")
+				var _dome := float(_dome_env) if _dome_env != "" else 0.6
+				if _dome > 0.0 and along < 0.0:
+					var _dt := clampf(-along / 0.045, 0.0, 1.0)
+					var _df := lerpf(1.0, sqrt(maxf(0.02, 1.0 - _dt * _dt)), _dome * _sec_w)
+					_fs *= _df
+					_fu *= _df
+				var _rot_env := OS.get_environment("SEC_ROT")
+				var _rot := deg_to_rad(float(_rot_env) if _rot_env != "" else 75.0) * _sec_w
+				var _rs2 := r_side * cos(_rot) - r_up * sin(_rot)
+				var _ru2 := r_side * sin(_rot) + r_up * cos(_rot)
+				var goal := center + side * _rs2 * f * _fs + normal * _ru2 * f * _fu
 				max_mm = maxf(max_mm, goal.distance_to(world) * 1000.0)
 				var inv_basis := (xf[dom] as Transform3D).basis.inverse()
 				outv[vi] = src[vi] + inv_basis * (goal - world)
