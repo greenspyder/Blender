@@ -110,7 +110,11 @@ func sample(t: float) -> Dictionary:
 	var curl_grad := {"f_index": 0.72, "f_middle": 0.90, "f_ring": 1.08, "f_pinky": 1.28}
 	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
 		for seg in ["01", "02", "03"]:
-			var curl: float = {"01": 0.12, "02": 0.10, "03": 0.05}[seg] * curl_grad[finger] # nadega-morph2-2026-12-23 gradiente por dedo # fonte-morph2026-12-23 ponta menos gancho no pico
+			# rodada-a37572a: curl de sample NEGATIVO soma ao curl da
+			# base_pose em vez de cancelar -- dedos deitam agrupados
+			# pressionando a banda; positivo (0,12 vigente e 0,30
+			# sonda) lia garra com vao preto entre pontas na folha tras.
+			var curl: float = {"01": -0.25, "02": -0.20, "03": -0.10}[seg] * curl_grad[finger]
 			for sfx in [".L", ".R"]:
 				var zz: float = adduct[finger] * a if seg == "01" else 0.0
 				if sfx == ".R":
