@@ -1323,6 +1323,69 @@ if _w5:
     print("WALL5", _w5, "mask_max", float(_m5.max()),
           "verts", int((_m5 > 0.5).sum()))
 
+# WALL8 (2026-12-24 geometria fonte): elimina a prateleira convexa saliente
+# (y 1,620..1,630, maxStep 12,7 -> 7,8 mm, -38,6%) que fazia a parede olho-boca
+# ler longa/plana em perfil. Move vertices para rampa monotonica (-Z max 14,9 mm)
+# + relaxacao Laplaciana dentro da faixa (flips=0, inv=0). Olho, nariz, boca e
+# queixo estritamente travados em 0,00 mm; sem avanco +Z, sem compressao total,
+# sem maca hamster. HF_WALL8=0 reproduz 70b1bf6 (60cc8bfe) byte-identico.
+_w8 = E("WALL8", 1.0)
+if _w8:
+    _p0_8 = pos_arr.astype(np.float64)
+    _p8 = _p0_8.copy()
+    _eye8 = (_p0_8[:, 1] >= 1.633) & (_p0_8[:, 1] <= 1.664) & (np.abs(_p0_8[:, 0]) >= 0.012) & (np.abs(_p0_8[:, 0]) <= 0.068) & (_p0_8[:, 2] > 0.12)
+    _nose8 = (_p0_8[:, 1] >= 1.626) & (_p0_8[:, 1] <= 1.652) & (np.abs(_p0_8[:, 0]) <= 0.008) & (_p0_8[:, 2] > 0.145)
+    _mouth8 = (_p0_8[:, 1] >= 1.574) & (_p0_8[:, 1] <= 1.596) & (np.abs(_p0_8[:, 0]) <= 0.026) & (_p0_8[:, 2] > 0.08)
+    _chin8 = (_p0_8[:, 1] <= 1.574) & (_p0_8[:, 2] > 0.07)
+    _lock8 = _eye8 | _nose8 | _mouth8 | _chin8
+    _wy8 = ss(1.596, 1.614, _p8[:, 1]) * (1.0 - ss(1.627, 1.633, _p8[:, 1]))
+    _wx8 = ss(0.008, 0.016, np.abs(_p8[:, 0])) * (1.0 - ss(0.055, 0.072, np.abs(_p8[:, 0])))
+    _wz8 = ss(0.095, 0.118, _p8[:, 2])
+    _m8 = _wy8 * _wx8 * _wz8
+    _m8[_lock8] = 0.0
+    _zr8 = (0.119 + (_p8[:, 1] - 1.596) / (1.633 - 1.596) * (0.138 - 0.119)
+            - 0.008 * np.clip((np.abs(_p8[:, 0]) - 0.015) / 0.035, 0.0, 1.0))
+    _ex8 = np.maximum(0.0, _p8[:, 2] - _zr8)
+    _drop8 = _w8 * (E("WALL8_DROP_MM", 24.0) / 1000.0)
+    _p8[:, 2] -= np.minimum(_ex8, _drop8) * _m8
+    # Relax Laplaciano (12 it) dobrava a borda da mascara: rachadura fina
+    # nas duas bochechas na folha (neutra/funda/retirada). Default 0 mantem
+    # a rampa sem rachadura (verificado 2026-12-24, folha base x relax0).
+    _rit8 = int(E("WALL8_RELAX_IT", 0))
+    if _rit8 > 0:
+        _adj8 = [set() for _ in range(len(_p8))]
+        for _a8, _b8, _c8 in tri_arr:
+            _adj8[int(_a8)].update((int(_b8), int(_c8)))
+            _adj8[int(_b8)].update((int(_a8), int(_c8)))
+            _adj8[int(_c8)].update((int(_a8), int(_b8)))
+        _adj8 = [np.array(sorted(_s8), dtype=np.int32) for _s8 in _adj8]
+        _act8 = np.where((_m8 > 0.05) & ~_lock8)[0]
+        for _ in range(_rit8):
+            _np8 = _p8.copy()
+            for _vi8 in _act8:
+                _nb8 = _adj8[_vi8]
+                if len(_nb8):
+                    _avg8 = _p8[_nb8].mean(axis=0)
+                    _wr8 = 0.45 * _m8[_vi8]
+                    _np8[_vi8, 2] = min(_p8[_vi8, 2] * (1.0 - _wr8) + _avg8[2] * _wr8, _p0_8[_vi8, 2])
+                    _np8[_vi8, 1] = _p8[_vi8, 1] * (1.0 - 0.25 * _wr8) + _avg8[1] * (0.25 * _wr8)
+            _p8 = _np8
+    _p8[:, 2] = np.minimum(_p8[:, 2], _p0_8[:, 2])
+    _p8[_lock8] = _p0_8[_lock8]
+    pos_arr = _p8.astype(np.float32)
+    _fn8 = np.cross(_p8[tri_arr[:, 1]] - _p8[tri_arr[:, 0]],
+                    _p8[tri_arr[:, 2]] - _p8[tri_arr[:, 0]])
+    _nn8 = np.zeros_like(_p8)
+    for _k8 in range(3):
+        np.add.at(_nn8, tri_arr[:, _k8], _fn8)
+    _nn8 /= np.maximum(np.linalg.norm(_nn8, axis=1, keepdims=True), 1e-9)
+    _nb8f = (E("WALL8_NBLEND", 0.80) * _m8)[:, None]
+    _nout8 = np.asarray(new_nrm, dtype=np.float64) * (1.0 - _nb8f) + _nn8 * _nb8f
+    _nout8 /= np.maximum(np.linalg.norm(_nout8, axis=1, keepdims=True), 1e-9)
+    new_nrm = list(_nout8)
+    print("WALL8", _w8, "max_rec_mm", round(float((_p0_8[:, 2] - _p8[:, 2]).max() * 1000.0), 2),
+          "verts", int((_m8 > 0.25).sum()), "relax_it", _rit8)
+
 assert len(pos_arr) < 65535, len(pos_arr)
 p0["attributes"]["POSITION"] = add_acc(pos_arr, "VEC3", 5126)
 p0["attributes"]["NORMAL"] = add_acc(np.asarray(new_nrm, dtype=np.float32), "VEC3", 5126)
@@ -1519,6 +1582,24 @@ for nm, z_off, mat_rgb in [
 # Default vigente desde 2026-12-22 (folha: dose runtime 0,35-0,55
 # semicerra com iris visivel; 0,75 apaga, rejeitada). LID_MORPH=0
 # reproduz o GLB anterior (eb782207...) byte-identico.
+# EYE_RECESS (2026-12-24 padrao FaceLab r6 olho recuado):
+# Na base 70b1bf6 o globo rosto.olho.claude.eye avanca +2,49 mm alem do
+# socket (mesmo padrao do FaceLab r5: +3,39 mm). Achatar o domo frontal
+# acima de z_ref=0,140 (fator 0,55) recua a cornea p/ -0,26 mm (0,00 mm
+# alem da palpebra), mantendo folga +2,54 mm sobre skin.face.003 e
+# largura/altura X/Y 100% intactas. HF_EYE_RECESS=0 = 70b1bf6 byte-identico.
+if E("EYE_RECESS", 1):
+    _ez_ref = E("EYE_RECESS_ZREF", 0.140)
+    _ez_sc = E("EYE_RECESS_SCALE", 0.55)
+    for _ep in g["meshes"][HEAD]["primitives"]:
+        if g["materials"][_ep["material"]].get("name") == "rosto.olho.claude.eye":
+            _evp = acc(_ep["attributes"]["POSITION"]).astype(np.float64)
+            _em = _evp[:, 2] > _ez_ref
+            _evp[_em, 2] = _ez_ref + (_evp[_em, 2] - _ez_ref) * _ez_sc
+            write_acc(_ep["attributes"]["POSITION"], _evp.astype("f4"))
+            print("EYE_RECESS zref", _ez_ref, "scale", _ez_sc,
+                  "verts", int(_em.sum()), "zmax_mm", round(float(_evp[:, 2].max() * 1000.0), 2))
+
 if E("LID_MORPH", 1):
     _lid_top = E("LID_MORPH_TOP", 0.85)
     _lid_line = EYE_Y + E("LID_MORPH_LINE_DY", -0.004)

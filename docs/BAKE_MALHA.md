@@ -138,6 +138,25 @@ stretch (quase iguais, teto da família), dedo opening escala
 1,28 (balão + riscos pretos, revertido). Residual: parede
 longa no perfil, massa secundária sob a bochecha na funda 3/4,
 mãos opening garra fina.
+**Parede rampa + olho recuado (2026-12-24, Helium rota C sobre
+`2cce48c`, correção local):** `WALL8` elimina a prateleira
+convexa olho-boca (rampa monotônica, recuo máx. 15,5 mm, olho/
+nariz/boca/queixo travados 0,00 mm) e `EYE_RECESS` achata o
+domo do globo acima de z=0,140 (escala 0,55, X/Y intactos).
+Como veio (GLB `f55ad373`), o relax Laplaciano de 12 iterações
+dobrava a borda da máscara: rachadura fina nas duas bochechas
+em neutra/funda/retirada — rejeitado na folha; isolamento
+provou dono (olho sozinho limpo, WALL8 sozinho racha,
+`NBLEND=0`/dose 0,5 seguem rachando). Correção local:
+`WALL8_RELAX_IT` default 0 mantém a rampa sem rachadura.
+GLB da árvore `bdebe4be0010b585732388b86157e098`; rebake
+`A=0,22` default byte-idêntico e `HF_WALL8=0 HF_EYE_RECESS=0`
+reproduz `a6b227c1…` (gate dois sentidos). Folha base×final:
+perfil parede mais reta/menos saliente, frontal intacta, olho
+grande, funda/retirada/opening sem regressão. Medidas funda
+151,0/retirada 45,9 mm, lateral 0,05, dobra 90/2,49; testes
+mínimos 7/7 FAILURES 0. Residual: parede ainda longa, lasca
+funda, franja domo, massa mandíbula.
 **Franja fundida + repouso fino (2026-12-24, fonte98 sobre
 `98ea818`):** `MINT_FRINGE_SEP` 0,35→0,15, `FRINGE3_TIP`
 0,004→0,002, `MINT_FRINGE_TRIM` 0,003→0,0015 (dentes da franja
