@@ -3955,10 +3955,14 @@ func _build_front_outline() -> void:
 	var ck_verts := PackedVector3Array(); var ck_idx := PackedInt32Array()
 	for k in 33:
 		var a := TAU * float(k) / 32.0
-		var px := cos(a) * 0.052 # malha55 choker banda grossa encostada no pescoco (ref), nao arco fino flutuando
-		var pz := sin(a) * 0.050
-		ck_verts.append(Vector3(px, -0.011, pz))
-		ck_verts.append(Vector3(px, 0.011, pz))
+		var _ck_r := OS.get_environment("CHOKER_R_MM")
+		var _ck_h := OS.get_environment("CHOKER_H_MM")
+		var _ck_rx := (float(_ck_r) / 1000.0) if _ck_r != "" else 0.044 # ganho-alto: choker justo/fino da ref, nao retangulo flutuante
+		var _ck_hh := (float(_ck_h) / 2000.0) if _ck_h != "" else 0.0065
+		var px := cos(a) * _ck_rx
+		var pz := sin(a) * (_ck_rx - 0.002)
+		ck_verts.append(Vector3(px, -_ck_hh, pz))
+		ck_verts.append(Vector3(px, _ck_hh, pz))
 	for k in 32:
 		var a0 := k * 2
 		ck_idx.append_array([a0, a0 + 1, a0 + 2, a0 + 1, a0 + 3, a0 + 2])
@@ -5502,6 +5506,12 @@ func _override_skin_hair_albedo() -> void:
 					dup_rosto.cull_mode = BaseMaterial3D.CULL_DISABLED
 				else:
 					dup_rosto.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+					if nm == "rosto.blush":
+						# ganho-alto: blush metade do alpha; oval rosa
+						# forte lia bochecha hamster na funda.
+						var _bl_env := OS.get_environment("BLUSH_A")
+						dup_rosto.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+						dup_rosto.albedo_color = Color(1, 1, 1, float(_bl_env) if _bl_env != "" else 0.5)
 					# 0.0.5hn bolsa single-sided: parede lateral nao vaza como fita rosa na insercao
 					if nm.begins_with("rosto.boca."):
 						dup_rosto.cull_mode = BaseMaterial3D.CULL_BACK

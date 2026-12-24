@@ -1347,7 +1347,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		# contida dentro dela; queixo/rosto intactos, sem avancar.
 		# PAPADA_MM=0 volta.
 		var _pap_env := OS.get_environment("PAPADA_MM")
-		var _pap := (float(_pap_env) / 1000.0) if _pap_env != "" else 0.014 # PAPADA_MM=0 volta
+		var _pap := (float(_pap_env) / 1000.0) if _pap_env != "" else 0.007 # ganho-alto: papada metade, sem massa pontuda sob mandibula; PAPADA_MM=0 volta
 		var _pap_w := 0.0
 		if mat_name == "skin.face.003" and _pap > 0.0 and rel.dot(upv) < -0.020:
 			_pap_w = deep_gate * (1.0 - smoothstep(0.030, 0.110, world.distance_to(lip_c))) \
@@ -1373,7 +1373,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 				# em up/along/r (flips 209->58 na malha da fonte).
 				# COL_FACE=0 volta a exclusao; COL_FACE_SMOOTH=0 volta a37572a.
 				var _cf_env := OS.get_environment("COL_FACE_MM")
-				var _cf := (float(_cf_env) if _cf_env != "" else 6.0) / 1000.0
+				var _cf := (float(_cf_env) if _cf_env != "" else -9.0) / 1000.0 # ganho-alto: cobertura fina, sem tubo hamster
 				if _cf_smooth:
 					var _r_in := smoothstep(0.004, 0.018, r)
 					var _cdir := radial / r if r > 0.004 else -upv
@@ -1390,7 +1390,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			continue
 		if _cf_smooth and mat_name == "skin.face.003" and OS.get_environment("COL_FACE") != "0" and deep_gate > 0.0 and _up_rel_face > -0.028 and r < seal_r + 0.025 and along > -0.030:
 			var _cf_env2 := OS.get_environment("COL_FACE_MM")
-			var _cf2 := (float(_cf_env2) if _cf_env2 != "" else 6.0) / 1000.0
+			var _cf2 := (float(_cf_env2) if _cf_env2 != "" else -9.0) / 1000.0
 			var _cdir2 := radial / r if r > 0.004 else -upv
 			var _up_f2 := 1.0 - smoothstep(-0.016, 0.012, _up_rel_face)
 			var _al_f2 := smoothstep(-0.030, -0.002, along) * (1.0 - smoothstep(0.075, 0.100, along))
@@ -1407,7 +1407,8 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 					and along > -0.07 and along < 0.14 and r > 0.004 and rel.dot(upv) < -0.025: # 0.0.5cd campo mais abaixo, fio nariz menor # 0.0.5bq campo abaixo da boca: fio vermelho nariz era crease do campo
 				var fall := 1.0 - smoothstep(0.012, 0.075, world.distance_to(lip_c)) # olhos23: queda pela distancia a boca, chega na silhueta
 				var _cb_env := OS.get_environment("CHEEK_BULGE_MM")
-				var bulge := ((float(_cb_env) / 1000.0) if _cb_env != "" else 0.0075) * lerpf(0.55, 1.0, clampf(cheek_phys, 0.0, 1.0)) - 0.007 * cheek_suction # 0.0.5cd mandibula sem frente estranha # 0.0.5bu termo succao restaurado (comentario inline anulava)
+				# ganho-alto: bulge 7,5->3 mm, bochecha nao vira hamster
+				var bulge := ((float(_cb_env) / 1000.0) if _cb_env != "" else 0.003) * lerpf(0.55, 1.0, clampf(cheek_phys, 0.0, 1.0)) - 0.007 * cheek_suction
 				var lat: float = radial.dot(side)
 				# olhos31: mandibula/bochecha estreitam p/ o eixo, boca segue selada
 				var taper: float = 0.006 * fall * smoothstep(0.020, 0.120, absf(lat)) # malha38: taper suave, sem degrau na bochecha
