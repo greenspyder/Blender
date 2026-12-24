@@ -1785,8 +1785,15 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			# semicerrada o ciclo inteiro, inclusive na retirada
 			# (lid_close_fraction autorado cai a ~0,3); dose 0,8
 			# mantem iris visivel, 1,0 apaga o olho.
+			# nadega-beleza6-2026-12-23: meta lid_floor p/ variante
+			# (default 0,8 = comportamento atual; doc do mixer:
+			# morph 0,35-0,55 semicerra c/ iris, 0,75 apaga --
+			# piso 0,8 x dose 0,85 = 0,68 lia fenda na funda).
+			var lid_floor := float(get_meta("lid_floor")) if has_meta("lid_floor") else 0.45 # nadega-beleza6: piso 0,45/teto 0,60 semicerra c/ iris; meta 0,8/1,0 reproduz fenda anterior
 			contato_lid = clampf(maxf(_pose.lid_close_fraction(
-				_pose.frame_for_time(_time)), 0.8), 0.0, 1.0)
+				_pose.frame_for_time(_time)), lid_floor), 0.0, 1.0)
+			var lid_cap := float(get_meta("lid_cap")) if has_meta("lid_cap") else 0.60
+			contato_lid = minf(contato_lid, lid_cap)
 		# Bochecha acompanha o selo pelo contato: dose sobe com a
 		# profundidade medida (retirada ~46 mm -> 0,45; funda
 		# ~151 mm -> 0,85), arbitragem no mixer (contato manda).

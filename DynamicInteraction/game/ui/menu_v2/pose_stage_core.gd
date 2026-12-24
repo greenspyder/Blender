@@ -3623,6 +3623,14 @@ func _patch_labium(sx: float, half_w: float, half_h: float, bulge: float) -> Mes
 	var warm2 := not has_meta("patch_warm") or float(get_meta("patch_warm")) > 0.5
 	var rose := Color(0.81, 0.51, 0.47) if warm2 else Color(0.86, 0.58, 0.54) # 0.0.5eo rosa pele, junta na banda
 	var skin := Color(0.93, 0.72, 0.62) if warm2 else Color(0.95, 0.76, 0.66)
+	# nadega-beleza6-2026-12-23: labio unshaded palido lia ovo solto
+	# no zoom (pele sombreada ao redor ~0,85/0,58/0,50 sRGB).
+	# patch_lip_tone: 0 atual, 1 sombra do sulco, 2 mais fundo.
+	var ltone := int(get_meta("patch_lip_tone")) if has_meta("patch_lip_tone") else 1 # default sombra; meta 0 reproduz ovo palido anterior
+	if ltone == 1:
+		rose = Color(0.72, 0.40, 0.37); skin = Color(0.86, 0.58, 0.49)
+	elif ltone >= 2:
+		rose = Color(0.64, 0.34, 0.32); skin = Color(0.81, 0.52, 0.44)
 	var nv := 33; var nu := 9
 	for j in nv:
 		var v := -1.0 + 2.0 * float(j) / float(nv - 1)
@@ -3749,6 +3757,13 @@ func _update_patch_lineart() -> void:
 		_patch_lineart = Node3D.new(); _patch_lineart.name = "PatchLineartEntrada"; add_child(_patch_lineart)
 		var line := Color(0.86, 0.66, 0.60) # lineart palida da borda
 		var rose := Color(0.84, 0.50, 0.48) # clitoris/capuz
+		var ltone2 := int(get_meta("patch_lip_tone")) if has_meta("patch_lip_tone") else 1
+		if ltone2 == 1:
+			line = Color(0.74, 0.50, 0.45); rose = Color(0.74, 0.42, 0.40)
+		elif ltone2 >= 2:
+			line = Color(0.68, 0.44, 0.40); rose = Color(0.68, 0.36, 0.35)
+		var lip_w := float(get_meta("patch_lip_w")) if has_meta("patch_lip_w") else 0.65 # nadega-beleza6: labio estreito, sem ovo; meta 1 reproduz
+		var lip_h := float(get_meta("patch_lip_h")) if has_meta("patch_lip_h") else 0.9
 		# Sulco: canal estreito do vestibulo ao clitoris, fundo escuro.
 		_patch_interior = _patch_sulcus(0.0040, 0.0190, 0.0092) # anus-gota2026-12-23 interior curto assentado no sulco # lineartfino2026-12-23 fenda fina, pele/sulco emoldura # nadega-morph2-2026-12-23 desenho curto: pele SULCO_DEEP=1,5 carrega meio/profundidade, interior so fundo # fonte-morph2026-12-23 # posespace2026-12-23 curto no V, sem lingua pendurada # 0.0.5eo sulco continuo ate o anus
 		_patch_interior.position = Vector3(0, 0.007, 0) # anus-gota2026-12-23 centro sobe, ponta nao pende # 0.0.5eo
@@ -3757,7 +3772,7 @@ func _update_patch_lineart() -> void:
 		for sx in [-1.0, 1.0]:
 			# Labio: borda interna rosa com relevo, sumindo na pele do
 			# monte. O canal faz a leitura; o labio emoldura e separa.
-			var outer := _patch_labium(sx, 0.0095, 0.0210, 0.0038) # lineartfino2026-12-23 labio estreito preso ao sulco # nadega-morph2-2026-12-23 labio curto preso na pele, relevo da pele emoldura # fonte-morph2026-12-23 # 0.0.5eo labio acompanha sulco longo sem ovo
+			var outer := _patch_labium(sx, 0.0095 * lip_w, 0.0210 * lip_h, 0.0038) # lineartfino2026-12-23 labio estreito preso ao sulco # nadega-morph2-2026-12-23 labio curto preso na pele, relevo da pele emoldura # fonte-morph2026-12-23 # 0.0.5eo labio acompanha sulco longo sem ovo
 			outer.position = Vector3(sx * 0.0004, 0, -0.0010)
 			_patch_lineart.add_child(outer)
 			_patch_lips.append([outer, sx * 0.0015, sx])
@@ -3766,14 +3781,14 @@ func _update_patch_lineart() -> void:
 			for k in 21:
 				var v := -1.0 + 2.0 * float(k) / 20.0
 				var prof := pow(maxf(0.0, 1.0 - v * v), 0.7)
-				pts.append(Vector2(sx * (0.0012 + 0.0012 * prof), v * 0.016)) # lineartfino2026-12-23 # nadega-morph2-2026-12-23 fita interna curta
+				pts.append(Vector2(sx * (0.0012 + 0.0012 * prof), v * 0.016 * lip_h)) # lineartfino2026-12-23 # nadega-morph2-2026-12-23 fita interna curta
 			var inner := _patch_curve(pts, 0.0013, -0.0045, rose) # lineartfino2026-12-23 fita fina
 			_patch_lineart.add_child(inner)
 			_patch_lips.append([inner, 0.0, sx])
 			# Lineart: arco quebrado na borda externa do labio.
 			var a_from := -1.15 if sx > 0.0 else PI - 1.95
 			var a_to := 1.95 if sx > 0.0 else PI + 1.15
-			var arc := _patch_arc(sx * 0.0012, 0, 0.0075, 0.0220, # lineartfino2026-12-23 arco junto ao labio
+			var arc := _patch_arc(sx * 0.0012, 0, 0.0075 * lip_w, 0.0220 * lip_h, # lineartfino2026-12-23 arco junto ao labio
 				 a_from, a_to, 0.0003, -0.0035, line) # nadega-morph2-2026-12-23 lineart curta
 			_patch_lineart.add_child(arc)
 			_patch_lips.append([arc, 0.0, sx])
@@ -3843,7 +3858,7 @@ func _update_patch_lineart() -> void:
 	# residuais2026-12-23: 21 mm soltava os labios em marcas triplas
 	# (opening t2 sumiam atras da banda, ride/amazon crescentes soltos);
 	# 6 mm emoldura o interior preso ao sulco. Meta sobrescreve.
-	var lip_sep := float(get_meta("patch_lip_sep")) if has_meta("patch_lip_sep") else 0.0060
+	var lip_sep := float(get_meta("patch_lip_sep")) if has_meta("patch_lip_sep") else 0.0050 # nadega-beleza6: emoldura sem vao c/ labio estreito; meta 0,006 reproduz
 	for entry in _patch_lips:
 		var node := entry[0] as Node3D
 		node.position.x = float(entry[1]) + float(entry[2]) * lip_sep * amt # assimetrica2026-12-23 labios partem com as bandas # labios separam lateralmente, nunca cratera
@@ -3852,7 +3867,7 @@ func _update_patch_lineart() -> void:
 		# residuais2-2026-12-23: *amt estava no comentario (largura
 		# constante 1,5 fechado); restaurar escala por abertura.
 		_patch_interior.scale.x = 1.0 + (float(get_meta("patch_int_w")) if has_meta("patch_int_w") else 0.25) * amt # residuais2026-12-23: 1,35 lia lingua; residuais2: 0,25 fenda estreita com profundidade, sem oval
-		_patch_interior.scale.y = (float(get_meta("patch_int_h")) if has_meta("patch_int_h") else 1.04) * (0.92 + 0.08 * amt)
+		_patch_interior.scale.y = (float(get_meta("patch_int_h")) if has_meta("patch_int_h") else 0.85) * (0.92 + 0.08 * amt) # nadega-beleza6: interior nao pende abaixo dos labios; meta 1,04 reproduz
 		_patch_interior.position.y = 0.007 + (float(get_meta("patch_int_y")) if has_meta("patch_int_y") else 0.0)
 	if _patch_slit != null:
 		_patch_slit.scale.x = 1.0 + 1.60 * amt # fenda acompanha o canal
