@@ -1297,6 +1297,32 @@ if _w4:
     print("WALL4", _w4, "dz_mm", float(_dz4.min() * 1000),
           float(_dz4.max() * 1000), "shade_max", float(_sh4.max()))
 
+# Parede inferior cinza (2026-12-24 rodada86): sonda na fonte
+# e6446ca0 -- faixa y1,57-1,60 |x|<50mm tem COLOR_0 medio
+# 0,83/0,78/0,77 (min 0,64) e normal proxy ny=-0,43: a luz
+# sombreia a faixa como mancha cinza larga ao redor da boca na
+# neutra/retirada e a parede olho-boca le longa/plana. Cor quente
+# levantada + normal menos pra baixo so na faixa (posicao, boca,
+# olho e queixo intactos; sem compressao/maca/afunilar).
+# HF_WALL5=0 = anterior byte-identico.
+_w5 = E("WALL5", 1.0) # default rodada86
+if _w5:
+    _pp = pos_arr.astype(np.float64)
+    _m5 = (ss(1.545, 1.575, _pp[:, 1]) * (1.0 - ss(1.615, 1.640, _pp[:, 1]))
+           * (1.0 - ss(0.045, 0.065, np.abs(_pp[:, 0])))
+           * ss(0.060, 0.100, _pp[:, 2]))
+    _ca = np.asarray(new_col, dtype=np.float64)
+    _warm = np.array([1.0, 0.94, 0.91])[None, :]
+    _k5 = (_w5 * E("WALL5_LIFT", 0.55) * _m5)[:, None]
+    _ca = _ca * (1.0 - _k5) + np.maximum(_ca, _warm) * _k5
+    new_col = list(_ca)
+    _nn = np.asarray(new_nrm, dtype=np.float64)
+    _nn[:, 1] += _w5 * E("WALL5_NY", 0.28) * _m5 * np.clip(-_nn[:, 1], 0.0, 1.0)
+    _nn = _nn / np.maximum(np.linalg.norm(_nn, axis=1, keepdims=True), 1e-9)
+    new_nrm = list(_nn)
+    print("WALL5", _w5, "mask_max", float(_m5.max()),
+          "verts", int((_m5 > 0.5).sum()))
+
 assert len(pos_arr) < 65535, len(pos_arr)
 p0["attributes"]["POSITION"] = add_acc(pos_arr, "VEC3", 5126)
 p0["attributes"]["NORMAL"] = add_acc(np.asarray(new_nrm, dtype=np.float32), "VEC3", 5126)
@@ -2503,7 +2529,7 @@ roots = np.array([find(i) for i in range(len(mv))])
 lock_lum = np.ones(len(mv), dtype=np.float64)
 
 _stag = E("MINT_STAGGER", 0.085)
-_fringe_trim = E("MINT_FRINGE_TRIM", 0.006) # rosto-arco; 0.004 = anterior
+_fringe_trim = E("MINT_FRINGE_TRIM", 0.003) # rodada86 franja cheia; 0.006 = anterior
 for r in np.unique(roots):
     m = roots == r
     if m.sum() < 40:
@@ -2514,7 +2540,7 @@ for r in np.unique(roots):
     if c[1] > 1.66 and c[2] > 0.04:
         bw = np.clip((1.70 - mv[m, 1]) / 0.04, 0.0, 1.0)
         mv[m, 1] += _fringe_trim * h * bw * bw
-        _sep = E("MINT_FRINGE_SEP", 0.25 + 0.20 * min(_w3, 1.0) + 0.17 * _b5 + 0.08 * _b6) # WALL3 mecha afunila, sem placa
+        _sep = E("MINT_FRINGE_SEP", 0.35) # rodada86: SEP 0,70 dentava/gaps; 0,35 funde mecha sem placa (0,70 = anterior)
         mv[m, 0] += (c[0] - mv[m, 0]) * _sep * bw * bw
         mv[m, 2] += E("MINT_FRINGE_ZSEP", 0.0) * (h - 0.5) * bw
         continue
@@ -2548,7 +2574,7 @@ if _fg3:
         * ss(0.090, 0.130, mv[:, 2]) * ss(1.640, 1.675, mv[:, 1])
     _tooth = (0.5 + 0.5 * np.cos(mv[:, 0] * 2.0 * np.pi
                                   / E("FRINGE3_PERIOD", 0.021 - 0.004 * min(_w3, 1.0) - 0.003 * _b5 - 0.0015 * _b6))) ** 2
-    mv[:, 1] -= _fg3 * E("FRINGE3_TIP", 0.0045 + 0.0025 * min(_w3, 1.0) + 0.0020 * _b5 + 0.0010 * _b6) * _tooth * _bw2
+    mv[:, 1] -= _fg3 * E("FRINGE3_TIP", 0.004) * _tooth * _bw2 # rodada86; 0,010 anterior
     mv[:, 2] += _fg3 * E("FRINGE3_CURL_Z", 0.006 + 0.003 * min(_w3, 1.0)) * _bw
     print("FRINGE3", _fg3, "bw_max", float(_bw.max()))
 
