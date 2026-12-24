@@ -2681,6 +2681,52 @@ for _n_gl in g["nodes"]:
 print(f"Rebuilt rosto.cabelo.mint cleanly: verts={len(mv)} x[{mv[:,0].min():.3f},{mv[:,0].max():.3f}] y[{mv[:,1].min():.3f},{mv[:,1].max():.3f}] z[{mv[:,2].min():.3f},{mv[:,2].max():.3f}]")
 
 # ---------------------------------------------------------------------------
+# FACE_SHAPE (2026-12-24 round17, GEOMETRIA PURA — zero cor/normal/blush):
+# 1) Corrige assimetria X dos cilios rosto.olho.claude.lash (-4,2 mm).
+# 2) Recua o domo saliente da franja (rosto.cabelo.mint zmax 198,5 -> ~183 mm,
+#    folga natural sobre a testa 165,7 mm, tira aspecto viseira/capacete).
+# 3) Afina a silhueta em pera da bochecha/mandibula (y 1,578..1,638, |x|>40 mm)
+#    SO em X (zero avanco +Z; queixo y<=1,574, olho, nariz e boca travados
+#    em 0,00 mm). HF_FACE_SHAPE=0 reproduz 9b67c83 (bdebe4be) byte-identico.
+if E("FACE_SHAPE", 1.0):
+    _fs_taper = E("FACE_SHAPE_JAW_TAPER", 0.17)  # ate ~15 mm por lado em |x|=94 mm
+    _fs_fz_pull = E("FACE_SHAPE_FRINGE_PULL", 0.45)  # encolhe projecao alem de z=0.165
+    # 1) Centraliza cilios L/R exatamente sobre olhos/sockets (x_mid=0)
+    for _ep17 in g["meshes"][HEAD]["primitives"]:
+        _nm17 = g["materials"][_ep17["material"]].get("name", "") if "material" in _ep17 else ""
+        if _nm17 == "rosto.olho.claude.lash":
+            _lp = acc(_ep17["attributes"]["POSITION"]).astype(np.float64)
+            _lmid = 0.5 * (float(_lp[:, 0].min()) + float(_lp[:, 0].max()))
+            if abs(_lmid) > 0.0005:
+                _lp[:, 0] -= _lmid
+                write_acc(_ep17["attributes"]["POSITION"], _lp.astype("f4"))
+                print("FACE_SHAPE lash centered dx_mm", round(-_lmid * 1000.0, 2))
+        elif _nm17 == "skin.face.003":
+            _fp = acc(_ep17["attributes"]["POSITION"]).astype(np.float64)
+            _fy = _fp[:, 1]
+            _fx = np.abs(_fp[:, 0])
+            # Banda lateral mandibula/bochecha baixa (olho >=1.638, queixo <=1.574 travados)
+            _wy17 = ss(1.576, 1.598, _fy) * (1.0 - ss(1.622, 1.638, _fy))
+            _wx17 = ss(0.042, 0.088, _fx)
+            _wz17 = ss(0.025, 0.095, _fp[:, 2])
+            _m17 = _wy17 * _wx17 * _wz17
+            # Trava explicita: olho, nariz, boca, queixo 0.00 mm
+            _lock17 = (_fy <= 1.575) | (_fy >= 1.638) | (_fx <= 0.040)
+            _m17[_lock17] = 0.0
+            _dx_max = float((_fx * _fs_taper * _m17).max() * 1000.0)
+            _fp[:, 0] *= (1.0 - _fs_taper * _m17)
+            write_acc(_ep17["attributes"]["POSITION"], _fp.astype("f4"))
+            print("FACE_SHAPE jaw_taper verts", int((_m17 > 0.1).sum()), "max_dx_mm", round(_dx_max, 2))
+    # 2) Recua viseira/domo frontal da franja (preserva largura/altura e dentes)
+    for _hp17 in g["meshes"][HAIRF]["primitives"]:
+        _hp = acc(_hp17["attributes"]["POSITION"]).astype(np.float64)
+        _zref17 = 0.165
+        _hm17 = (_hp[:, 2] > _zref17) & (_hp[:, 1] > 1.655)
+        _old_zmax = float(_hp[:, 2].max() * 1000.0)
+        _hp[_hm17, 2] = _zref17 + (_hp[_hm17, 2] - _zref17) * (1.0 - _fs_fz_pull)
+        write_acc(_hp17["attributes"]["POSITION"], _hp.astype("f4"))
+        print("FACE_SHAPE fringe_z verts", int(_hm17.sum()), "zmax_mm", round(_old_zmax, 2), "->", round(float(_hp[:, 2].max() * 1000.0), 2))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

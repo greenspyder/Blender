@@ -157,6 +157,21 @@ grande, funda/retirada/opening sem regressão. Medidas funda
 151,0/retirada 45,9 mm, lateral 0,05, dobra 90/2,49; testes
 mínimos 7/7 FAILURES 0. Residual: parede ainda longa, lasca
 funda, franja domo, massa mandíbula.
+**Formato rosto round17 (2026-12-24, Helium sobre `9b67c83`):**
+`FACE_SHAPE` geometria pura no `fix_face_source_005hf.py` (zero
+cor/normal/blush): afunila bochecha/mandíbula só em X (1234
+vértices, máx. 12,07 mm; olho/nariz/boca/queixo travados),
+centraliza cílios (-4,24 mm) e recua domo da franja (zmax
+198,5→183,4 mm). GLB da árvore
+`e6b7d4a8c642eef87e93f0020e60a2b9`; rebake `A=0,22` default
+byte-idêntico e `HF_FACE_SHAPE=0` reproduz `bdebe4be…`
+(`9b67c83`, gate dois sentidos). Folha Godot real base×atual:
+mandíbula menos quadrada/mais afunilada na neutra e na funda,
+franja menos viseira, olho grande intacto, opening diff 0,00%.
+Medidas funda 151,0/retirada 45,9 mm, lateral 0,05, dobra
+90/2,49; testes mínimos 7/7 FAILURES 0. Residual: parede
+olho–boca longa/plana, disco/lasca na funda, boca repouso
+mancha rosa, massa sob mandíbula.
 **Franja fundida + repouso fino (2026-12-24, fonte98 sobre
 `98ea818`):** `MINT_FRINGE_SEP` 0,35→0,15, `FRINGE3_TIP`
 0,004→0,002, `MINT_FRINGE_TRIM` 0,003→0,0015 (dentes da franja
