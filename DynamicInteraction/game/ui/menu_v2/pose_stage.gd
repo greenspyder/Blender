@@ -308,7 +308,7 @@ func _blow_snapshot() -> void:
 		for s in mesh.get_surface_count():
 			var mat := mesh.surface_get_material(s)
 			var nm := String(mat.resource_name) if mat != null else ""
-			if nm != "skin.lips" and nm != "skin.face.003" and nm != "canal.garganta" and nm != "mouth" and nm != "teeth.002" and nm != "tongue":
+			if nm != "skin.lips" and nm != "skin.face.003" and nm != "canal.garganta" and nm != "mouth" and nm != "teeth.002" and nm != "tongue" and nm != "skin.001":
 				continue
 			var arr: Array = mesh.surface_get_arrays(s)
 			var sidx := (arr[Mesh.ARRAY_INDEX] as PackedInt32Array).duplicate()
@@ -950,6 +950,22 @@ func _blow_pin_ring() -> void:
 				continue
 			if mat_name == "tongue":
 				continue
+			if mat_name == "skin.001":
+				# Pescoco/peito acompanham a coluna inserida (Lucas
+				# 2026-12-24): sonda sem skin.001 mostra a coluna
+				# descendo fora do volume do pescoco fino -- a pele
+				# nao abria, so cobria por sorte de angulo. Campo de
+				# contato runtime empurra a pele p/ fora da curva da
+				# garganta com bojo compensatorio, deep-gated
+				# (retirada/neutra limpas). COL_SKIN=0 volta.
+				if _pose_id == "blow_grossa" and OS.get_environment("COL_SKIN") != "0":
+					var col := _blow_column_skin(src, bones, weights, per, pack[s]["idx"], pack[s]["adj"], pack[s].get("n0", PackedVector3Array()), xf, fr, canal_depth)
+					if not col.is_empty():
+						if not _blow_over.has(id):
+							_blow_over[id] = {}
+						_blow_over[id][int(s)] = {"v": col["v"], "n": col["n"]}
+						n_pin += int(col["n_pin"])
+				continue
 			if _pose_id == "blow_grossa" and not is_lip and not is_canal:
 				continue # rosto preservado: so labio sela e canal alarga
 			var outv := src.duplicate()
@@ -1282,7 +1298,13 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		# fica sem pads/anel/saliva/lingua/cavidade; base sem espinho).
 		# Acima do plano da boca a pele nao entra no campo.
 		if mat_name == "skin.face.003" and (world - lip_c).dot(upv) > -0.028:
-			continue
+			# Lasca ao lado da boca (2026-12-24): pele na altura da
+			# boca nem entrava no campo e a secao aparecia atraves
+			# dela. Acima de -28 mm so entra quem esta DENTRO da
+			# secao (cobertura abaixo); fora dela active=0 p/ a
+			# difusao nao puxar crease/nariz (teto 0.0.5eo).
+			if OS.get_environment("COL_FACE") == "0" or (world - lip_c).dot(upv) > 0.012:
+				continue
 		var rel: Vector3 = world - origin
 		var along := rel.dot(axis)
 		# Labio so perto da boca: banda larga esticava o punho p/ fora;
@@ -1316,6 +1338,9 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		# ~60 mm — pior 5,3-6,6 mm medido na R1).
 		if mat_name == "skin.lips" and corona_env > 0.0:
 			seal_r = maxf(seal_r, corona_env + 0.0015)
+		if mat_name == "skin.face.003" and (world - lip_c).dot(upv) > -0.028 and r >= seal_r + 0.025:
+			active[vi] = 0 # acima da boca e fora da secao: sem campo nem difusao
+			continue
 		# Papada alarga acompanhando a coluna (Lucas 2026-12-24):
 		# massa sob a mandibula abre p/ fora/baixo ao redor do
 		# trecho inserido (profundidade manda, runtime), peca
@@ -1334,6 +1359,21 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		if mat_name == "skin.face.003" and r < seal_r + 0.003: # olhos23: exclusao larga matava a bochecha (haste grossa)
 			if _pap_w > 0.0:
 				disp[vi] = _pap_disp
+				pinned[vi] = 1
+			elif OS.get_environment("COL_FACE") != "0" and deep_gate > 0.0 and along > -0.030:
+				# Bochecha cobre a secao (Lucas 2026-12-24, lasca
+				# marrom ao lado da boca): vert de pele dentro do
+				# raio da coluna era excluido e a peca aparecia
+				# atraves da bochecha. Contato empurra a pele p/
+				# fora da secao (massa dela abre acompanhando,
+				# radial sem avancar queixo, osso dominante sem
+				# reweight, difusao dos vizinhos ativos suaviza --
+				# diferente do pin no anel da 0.0.5bc que virava
+				# aba pontuda). COL_FACE=0 volta a exclusao.
+				var _cf_env := OS.get_environment("COL_FACE_MM")
+				var _cf := (float(_cf_env) if _cf_env != "" else 6.0) / 1000.0
+				var _cdir := radial / r if r > 0.004 else (side * signf(radial.dot(side)) if absf(radial.dot(side)) > 0.001 else -upv)
+				disp[vi] = _cdir * (seal_r + _cf - r) * deep_gate + _pap_disp
 				pinned[vi] = 1
 			else:
 				active[vi] = 0 # loop8: fora da difusao (puxava aba pontuda marrom na funda; 0.0.5bc pin virou aba pontuda, rejeitado)
@@ -1394,7 +1434,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			continue
 		if disp[vi].length() > 0.35:
 			disp[vi] = disp[vi].normalized() * 0.35
-		var disp_cap := 0.011 if mat_name == "skin.lips" else (0.020 if mat_name == "skin.face.003" else 0.018) # 0.0.5bc # olhos22: bochecha acompanha sem teto curto
+		var disp_cap := 0.011 if mat_name == "skin.lips" else ((0.030 if OS.get_environment("COL_FACE") != "0" else 0.020) if mat_name == "skin.face.003" else 0.018) # 0.0.5bc # olhos22: bochecha acompanha sem teto curto
 		if disp[vi].length() > disp_cap:
 			disp[vi] = disp[vi].normalized() * disp_cap
 		if mat_name == "skin.face.003":
@@ -1439,6 +1479,138 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		for vi in n:
 			normals[vi] = n0[vi].lerp(normals[vi], 0.10).normalized() # malha38: normal suave, sem arranhao cinza na bochecha
 	return {"v": outv, "n": normals, "b": bones, "w": weights, "n_pin": n_pin}
+
+## Campo da coluna na pele do pescoco/peito (Lucas 2026-12-24):
+## pescoco e tudo acompanham fisicamente a peca, sem clipping pra
+## fora. A coluna inserida segue a curva da garganta descendo pelo
+## pescoco; a pele (skin.001) dentro do raio da secao + folga e
+## empurrada radialmente p/ fora dela e a faixa logo fora recebe
+## bojo compensatorio (massa abre/alarga acompanhando, nao some).
+## Deep-gated: so com insercao funda; retirada (46 mm) e neutra
+## sem residuo. Queixo nao e skin.001 e o campo comeca 8 mm
+## dentro, sem avancar nada. Disp pelo osso dominante, pesos
+## intactos (reweight amassava, candD), difusao suaviza a borda.
+## COL_SKIN=0 desliga; COL_FOLGA_MM/COL_BOJO_MM/COL_CAP_MM dosam.
+func _blow_column_skin(src: PackedVector3Array, bones: PackedInt32Array, weights: PackedFloat32Array, per: int, sidx: PackedInt32Array, adj: Array, n0: PackedVector3Array, xf: Array, fr: Dictionary, canal_depth: float) -> Dictionary:
+	var deep_gate := smoothstep(0.050, 0.090, canal_depth)
+	if deep_gate <= 0.0:
+		return {}
+	var axis: Vector3 = fr["axis"]
+	var side: Vector3 = fr["side"]
+	var upv: Vector3 = fr["up"]
+	var lip_c: Vector3 = fr["lip_c"]
+	var _fol_env := OS.get_environment("COL_FOLGA_MM")
+	var folga := (float(_fol_env) if _fol_env != "" else 8.0) / 1000.0
+	var _bo_env := OS.get_environment("COL_BOJO_MM")
+	var bojo := (float(_bo_env) if _bo_env != "" else 6.0) / 1000.0
+	var _cap_env := OS.get_environment("COL_CAP_MM")
+	var cap := (float(_cap_env) if _cap_env != "" else 28.0) / 1000.0
+	var shaft_r := clampf(_mouth_shaft_r_m if _mouth_shaft_r_m > 0.005 else 0.030, 0.026, 0.042)
+	var alvo := shaft_r + folga
+	# Tabela da curva: centro da coluna por comprimento de arco s.
+	var tab_c: Array = []
+	var tab_t: Array = []
+	var s_max := canal_depth + 0.010
+	var n_tab := int(s_max / 0.005) + 1
+	for ti in n_tab:
+		var s := float(ti) * 0.005
+		var cv := _garganta_curve(s, canal_depth)
+		tab_c.append(lip_c + axis * (float(cv[0]) - 0.002) - upv * (float(cv[1]) + 0.009) - side * 0.006)
+		tab_t.append(axis * cos(float(cv[2])) - upv * sin(float(cv[2])))
+	var n := src.size()
+	var disp := PackedVector3Array()
+	disp.resize(n)
+	var active := PackedByteArray()
+	active.resize(n)
+	var pinned := PackedByteArray()
+	pinned.resize(n)
+	for vi in n:
+		if src[vi].y < 1.05:
+			continue # repouso: so pescoco/peito alto pode alcancar a coluna
+		var world := _blow_skin_one(src[vi], bones, weights, per, vi, xf)
+		if world.distance_to(lip_c) > 0.34:
+			continue
+		var best_i := -1
+		var best_d2 := 1e9
+		for ti in n_tab:
+			var d2 := world.distance_squared_to(tab_c[ti])
+			if d2 < best_d2:
+				best_d2 = d2
+				best_i = ti
+		var s_best := float(best_i) * 0.005
+		if s_best < 0.008:
+			continue # plano da boca/queixo intocado
+		var tang: Vector3 = tab_t[best_i]
+		var radial: Vector3 = world - (tab_c[best_i] as Vector3)
+		radial -= tang * radial.dot(tang)
+		var d := radial.length()
+		if d > alvo + 0.040 or d < 0.002:
+			continue
+		active[vi] = 1
+		var dir := radial / d
+		var push := 0.0
+		if d < alvo:
+			push = alvo - d
+			pinned[vi] = 1
+		elif bojo > 0.0:
+			push = bojo * (1.0 - smoothstep(alvo, alvo + 0.040, d))
+		# Ponta da coluna: campo morre alem da profundidade inserida.
+		push *= deep_gate * (1.0 - smoothstep(canal_depth - 0.015, canal_depth + 0.010, s_best))
+		if push > 0.0004:
+			disp[vi] = dir * minf(push, cap)
+	for _it in 10:
+		var nd := disp.duplicate()
+		for vi in n:
+			if active[vi] == 0 or pinned[vi] == 1:
+				continue
+			var nb: PackedInt32Array = adj[vi] if vi < adj.size() else PackedInt32Array()
+			if nb.is_empty():
+				continue
+			var acc := Vector3.ZERO
+			for vj in nb:
+				acc += disp[vj]
+			nd[vi] = disp[vi] * 0.30 + (acc / float(nb.size())) * 0.70
+		disp = nd
+	var outv := src.duplicate()
+	var n_pin := 0
+	for vi in n:
+		if disp[vi].length() < 0.0005:
+			continue
+		if disp[vi].length() > cap:
+			disp[vi] = disp[vi].normalized() * cap
+		var dom := 0
+		var best := -1.0
+		for k in per:
+			if weights[vi * per + k] > best:
+				best = weights[vi * per + k]
+				dom = bones[vi * per + k]
+		outv[vi] = src[vi] + (xf[dom] as Transform3D).basis.inverse() * disp[vi]
+		n_pin += 1
+	if n_pin == 0:
+		return {}
+	var normals := PackedVector3Array()
+	normals.resize(n)
+	for ti in range(0, sidx.size() - 2, 3):
+		var a: int = sidx[ti]
+		var b: int = sidx[ti + 1]
+		var c: int = sidx[ti + 2]
+		if a < 0 or b < 0 or c < 0 or a >= n or b >= n or c >= n:
+			continue
+		var fn := (outv[b] - outv[a]).cross(outv[c] - outv[a])
+		normals[a] += fn
+		normals[b] += fn
+		normals[c] += fn
+	for vi in n:
+		if vi < n0.size() and disp[vi].length() < 0.0005:
+			normals[vi] = n0[vi] # sem disp, sombreamento autorado intacto
+			continue
+		var ln := normals[vi].length()
+		normals[vi] = normals[vi] / ln if ln > 1e-9 else (n0[vi] if vi < n0.size() else Vector3(0, 0, 1))
+		if vi < n0.size():
+			normals[vi] = n0[vi].lerp(normals[vi], 0.35).normalized()
+	if OS.get_environment("COL_PROBE") == "1":
+		print("COL n_pin=", n_pin, " alvo_mm=", alvo * 1000.0, " depth_mm=", canal_depth * 1000.0)
+	return {"v": outv, "n": normals, "n_pin": n_pin}
 
 ## Anel labial + ponta da lingua como GEOMETRIA (loop 02799cd): a
 ## pinagem de vertices selava em numero (labios 0 na maioria das
