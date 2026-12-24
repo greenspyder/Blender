@@ -103,6 +103,17 @@ Contato runtime: seção centrada atravessando o plano do selo
 FAILURES 0. Residual: massa cobre a boca no 3/4, barra/cunha
 no perfil, crescente de mucosa frontal menor, parede longa,
 franja placa no topo, olho fenda na funda.
+**`BEAUTY7` (2026-12-23, cadeia7):** blush largo da referência
+sobe pra maçã alta (cy +10 mm), estreita leve (rx 44→42 mm,
+ry 30,5→28 mm), alpha 0,26→0,34, falloff 1,3→1,5, tom mais
+rosa — neutra/retirada leem blush, funda lê selo rosa sem
+máscara (alpha 0,45/rx 50 mm rejeitado: máscara sobre olho/
+boca; parede/franja por dose na mesma rodada sem ganho
+legível, fora; massa 3/4: 7 variantes de contato sem ganho
+claro, teto da família). Rebake `A=0,22` default =
+`e6446ca0a2f753415b197767c33eea0c` (igual à variante julgada,
+diff só poeira float); `HF_BEAUTY7=0` reproduz `bf63235c…`
+byte-idêntico (gate dois sentidos).
 **Etapa final `BUTT_ARC=1,5` (2026-12-23, nádegas perfil):** arco de
 perfil só em z por altura de repouso (x/y intocados = frente/trás
 preservadas), depois do `FACE_FIX`; `BUTT_ARC=0` é sonda.

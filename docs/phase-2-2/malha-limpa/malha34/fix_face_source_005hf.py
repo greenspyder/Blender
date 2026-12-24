@@ -1169,6 +1169,13 @@ _b5 = E("BEAUTY5", 1.0)
 # parede/olho/franja/blush/nariz ganham relevo sem compressao/
 # maca/dose de silhueta/afunilar. HF_BEAUTY6=0 = anterior.
 _b6 = E("BEAUTY6", 1.0)
+# Blush largo da referencia (2026-12-23 cadeia7): disco sobe p/
+# maca alta, estreita leve, alpha 0,26->0,34 e tom mais rosa;
+# neutra/retirada leem blush sem mascara na funda (alpha 0,45/
+# rx 50 mm rejeitado: mascara rosa sobre olho/boca). Parede/
+# franja por dose na mesma rodada: diff sem ganho legivel, fora.
+# HF_BEAUTY7=0 = anterior byte-identico.
+_b7 = E("BEAUTY7", 1.0)
 _w3 = E("WALL3", 1.0) # default boca-fonte-local3; 0 = anterior
 if _w3:
     _pp = pos_arr.astype(np.float64)
@@ -1607,9 +1614,9 @@ for p in g["meshes"][HEAD]["primitives"]:
             # falloff suave centro->borda, sem risco.
             _sd = 1.0 if vp[:, 0].mean() >= 0 else -1.0
             _cx = _sd * E("BLUSH_CX", 0.037)
-            _cy = E("BLUSH_CY", 1.618 + 0.004 * min(_w3, 1.0)) # WALL3: sobre a maca alta
-            _rx = E("BLUSH_RX", 0.034 + 0.004 * min(_w3, 1.0) + 0.004 * _b5 + 0.002 * _b6)
-            _ry = E("BLUSH_RY", 0.024 + 0.002 * min(_w3, 1.0) + 0.003 * _b5 + 0.0015 * _b6)
+            _cy = E("BLUSH_CY", 1.618 + 0.004 * min(_w3, 1.0) + 0.010 * _b7) # WALL3: sobre a maca alta
+            _rx = E("BLUSH_RX", 0.034 + 0.004 * min(_w3, 1.0) + 0.004 * _b5 + 0.002 * _b6 - 0.002 * _b7)
+            _ry = E("BLUSH_RY", 0.024 + 0.002 * min(_w3, 1.0) + 0.003 * _b5 + 0.0015 * _b6 - 0.0025 * _b7)
             _u = (vp[:, 0] - vp[:, 0].min()) / max(vp[:, 0].max() - vp[:, 0].min(), 1e-9) * 2.0 - 1.0
             _v = (vp[:, 1] - vp[:, 1].min()) / max(vp[:, 1].max() - vp[:, 1].min(), 1e-9) * 2.0 - 1.0
             # Disco: comprime cantos do retangulo p/ elipse (sqrt map).
@@ -1645,17 +1652,17 @@ for p in g["meshes"][HEAD]["primitives"]:
                           float(np.linalg.norm(_delta, axis=1).max()))
             m_obj = g["materials"][p["material"]]
             m_obj["pbrMetallicRoughness"]["baseColorFactor"] = srgb2lin(
-                [0.98, E("BLUSH_TINT_G", 0.60 + 0.06 * min(_w3, 1.0)), 0.55 + 0.04 * min(_w3, 1.0), 1.0])
+                [0.98, E("BLUSH_TINT_G", 0.60 + 0.06 * min(_w3, 1.0) - 0.08 * _b7), 0.55 + 0.04 * min(_w3, 1.0), 1.0])
             if "COLOR_0" in p["attributes"]:
                 _bc = acc(p["attributes"]["COLOR_0"]).astype(np.float64)
                 if _bc.shape[1] == 4:
                     _dx = (vp[:, 0] - _cx) / _rx
                     _dy = (vp[:, 1] - _cy) / _ry
                     _r2 = np.clip(_dx * _dx + _dy * _dy, 0.0, 1.0)
-                    _fall = (1.0 - _r2) ** E("BLUSH_FALLOFF", 3.2 - 1.0 * min(_w3, 1.0) - 0.6 * _b5 - 0.3 * _b6)
+                    _fall = (1.0 - _r2) ** E("BLUSH_FALLOFF", 3.2 - 1.0 * min(_w3, 1.0) - 0.6 * _b5 - 0.3 * _b6 + 0.2 * _b7)
                     _bc[:, :3] = 1.0
                     # cena neutra sombreada: alpha 0,22/falloff 3,2 (disco lia redondo)
-                    _bc[:, 3] = E("BLUSH_ALPHA_MAX", 0.16 + 0.14 * min(_w3, 1.5) - 0.04 * _b5) * _fall # WALL3 alpha le sem disco
+                    _bc[:, 3] = E("BLUSH_ALPHA_MAX", 0.16 + 0.14 * min(_w3, 1.5) - 0.04 * _b5 + 0.08 * _b7) * _fall # WALL3 alpha le sem disco
                     write_acc(p["attributes"]["COLOR_0"], _bc.astype("f4"))
                     print("Blush radial cx", _cx, "cy", _cy, "rx", _rx,
                           "ry", _ry, "alpha_max", _bc[:, 3].max(),
