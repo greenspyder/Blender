@@ -2988,6 +2988,55 @@ if E("FACE_CHIN_FRINGE", 1.0):
         print("FACE_CHIN_FRINGE fringe verts", int(_m25.sum()),
               "zmax_mm", round(float(_p25[:, 2].max() * 1000.0), 2))
 
+# ---------------------------------------------------------------------------
+# FACE_ROUND_WALL_ARC (2026-12-24 local sobre 7cd6193, Lucas: Helium nao
+# melhora o rosto, melhorar local): GEOMETRIA PURA na fonte. Diagnostico
+# medido: largura ja ~198 mm, mas (a) parede olho-boca plana com centro/
+# focinho ~26 mm a frente da bochecha (z centro 160 vs bochecha 134 mm em
+# y=1624) e (b) degrau de silhueta mandibula 42->75->96 mm entre
+# y=1568..1584. Rota: maca da bochecha avanca p/ frente e desce um pouco
+# (massa redonda continua ate a boca, parede encurta na leitura) + arco
+# mandibula-queixo alarga fechando o degrau. Travas: olho (y>=1652),
+# centro nariz/boca (|x|<=26 mm no dz), queixo sem avanco +Z, teto z
+# 148 mm (atras do plano nariz/testa), zero cor/normal/blush-dose (blush
+# conforma pelo mesmo campo). Contato segue runtime. HF_FACE_ROUND_WALL_ARC=0
+# reproduz 7cd6193 (b9abeb69) byte-identico.
+if E("FACE_ROUND_WALL_ARC", 1.0):
+    _dose26 = E("FACE_ROUND_WALL_DOSE", 1.0)
+    for _mp26 in g["meshes"][HEAD]["primitives"]:
+        _mn26 = g["materials"][_mp26["material"]].get("name", "") if "material" in _mp26 else ""
+        if _mn26 not in ("skin.face.003", "rosto.blush"):
+            continue
+        _p26 = acc(_mp26["attributes"]["POSITION"]).astype(np.float64)
+        _ax26 = np.abs(_p26[:, 0]); _yy26 = _p26[:, 1]; _zz26 = _p26[:, 2]
+        _sgn26 = np.where(_p26[:, 0] >= 0.0, 1.0, -1.0)
+        _wz26 = ss(0.050, 0.090, _zz26) * (1.0 - ss(0.145, 0.160, _zz26))
+        _apple26 = np.exp(-0.5 * ((_yy26 - 1.618) / 0.032) ** 2) \
+            * np.exp(-0.5 * ((_ax26 - 0.048) / 0.038) ** 2) \
+            * ss(1.578, 1.592, _yy26) * (1.0 - ss(1.628, 1.644, _yy26)) \
+            * ss(0.026, 0.040, _ax26) * _wz26
+        _dz26 = 0.004 * _dose26 * _apple26
+        _dy26 = -0.0015 * _dose26 * _apple26
+        _arc26 = np.exp(-0.5 * ((_yy26 - 1.580) / 0.017) ** 2) \
+            * np.exp(-0.5 * ((_ax26 - 0.052) / 0.030) ** 2) \
+            * ss(1.548, 1.562, _yy26) * (1.0 - ss(1.596, 1.610, _yy26)) \
+            * ss(0.022, 0.045, _ax26) * ss(0.020, 0.060, _zz26)
+        _dx26 = 0.015 * _dose26 * _arc26
+        _lk26 = (_yy26 >= 1.652)
+        _dx26[_lk26] = 0.0; _dy26[_lk26] = 0.0; _dz26[_lk26] = 0.0
+        _old26 = _p26.copy()
+        _p26[:, 0] += _sgn26 * _dx26
+        _p26[:, 1] += _dy26
+        _p26[:, 2] = np.where(_dz26 > 0.0, np.minimum(_p26[:, 2] + _dz26, 0.148), _p26[:, 2])
+        _mv26 = int((np.abs(_p26 - _old26).max(axis=1) > 1e-4).sum())
+        write_acc(_mp26["attributes"]["POSITION"], _p26.astype("f4"))
+        print("FACE_ROUND_WALL_ARC", _mn26, "verts", _mv26,
+              "max_dx_mm", round(float(_dx26.max() * 1000.0), 2),
+              "max_dz_mm", round(float((_p26[:, 2] - _old26[:, 2]).max() * 1000.0), 2),
+              "min_dy_mm", round(float(_dy26.min() * 1000.0), 2),
+              "xmax_mm", round(float(np.abs(_p26[:, 0]).max() * 1000.0), 2),
+              "zmax_mm", round(float(_p26[:, 2].max() * 1000.0), 2))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

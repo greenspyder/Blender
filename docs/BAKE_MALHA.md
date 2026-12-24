@@ -266,6 +266,27 @@ GLB da árvore `b9abeb6958bdda20689372f3fd57cbb5`; rebake
 reproduz `5c93d414…` (`3220777`, gate dois sentidos).
 Residual: parede olho–boca longa/plana, disco/lasca marrom na
 funda, boca repouso mancha rosa, franja ainda placa.
+**Parede/arco redondo local (2026-12-24, sobre `7cd6193`, Lucas:
+Helium não melhora o rosto, melhorar local):**
+`HF_FACE_ROUND_WALL_ARC=1` geometria pura no
+`fix_face_source_005hf.py`: diagnóstico medido — largura já
+~198 mm, mas parede olho–boca plana (centro/focinho ~26 mm à
+frente da bochecha em y=1624) e degrau de silhueta
+42→75→96 mm entre y=1568–1584. Arco mandíbula–queixo
++15,0 mm/lado máx. fecha o degrau (51→86→101 mm), maçã
++4,0 mm Z/−1,5 mm Y com teto z=148 mm; travas olho
+(y≥1652), centro nariz/boca no dz, queixo sem avanço +Z,
+zero cor/normal (blush conforma). Variantes rejeitadas na
+folha: maçã +16 mm Z (lobo/focinho hamster de perfil) e
++8 mm Z (vinco). Folha base/atual Godot real dois drives:
+frente/3-4/funda/retirada visivelmente mais redondas,
+opening 0,00%. GLB da árvore
+`6199281df338039c35af1efb723a2127`; rebake `A=0,22` default
+byte-idêntico e `HF_FACE_ROUND_WALL_ARC=0` reproduz
+`b9abeb69…` (`7cd6193`, gate dois sentidos). Residual:
+parede ainda longa, disco/lasca marrom na funda, boca
+repouso mancha rosa, franja placa/dentada, mãos opening
+garra/pálidas, lateral ride/amazon.
 **Franja fundida + repouso fino (2026-12-24, fonte98 sobre
 `98ea818`):** `MINT_FRINGE_SEP` 0,35→0,15, `FRINGE3_TIP`
 0,004→0,002, `MINT_FRINGE_TRIM` 0,003→0,0015 (dentes da franja
