@@ -191,6 +191,22 @@ funda 151,0/retirada 45,9 mm, lateral 0,05, dobra 90/2,49,
 shaft_r 28,9; testes mínimos+mixer FAILURES 0. Residual:
 parede olho–boca ainda longa, disco/lasca na funda, boca
 repouso mancha rosa, queixo pequeno.
+**Ponte no vinco zigomático (2026-12-24, round20 Helium sobre
+`751445f`):** `HF_FACE_OVAL_BRIDGE=1` geometria pura no
+`fix_face_source_005hf.py`: ponte lateral +X em y=1,625 (máx.
++5,80 mm, 1118 verts `skin.face.003`) + arredondamento +Z máx.
+4,29 mm atrás do plano frontal — preenche o vinco
+zigomático/esquelético entre maçã e mandíbula, silhueta mais
+oval/redonda na neutra/3-4 e na funda/retirada (folha Godot
+real dois drives, diff>12: neutra 0,69–1,25%, funda
+1,06–2,30%, retirada 0,91–2,60%, opening 0,00%). GLB da árvore
+`260ccb172cd0edd61001e3da642dcd4e`; rebake `A=0,22` default
+byte-idêntico e `HF_FACE_OVAL_BRIDGE=0` reproduz `0494eed8…`
+(`751445f`, gate dois sentidos). Medidas funda 151,0/retirada
+45,9 mm, lateral 0,05, dobra 90/2,49; testes mínimos+mixer
+FAILURES 0, 0 SCRIPT ERROR. Residual: parede olho–boca
+longa/plana, disco/lasca marrom na funda, franja dentada,
+queixo pequeno, boca repouso mancha rosa.
 **Franja fundida + repouso fino (2026-12-24, fonte98 sobre
 `98ea818`):** `MINT_FRINGE_SEP` 0,35→0,15, `FRINGE3_TIP`
 0,004→0,002, `MINT_FRINGE_TRIM` 0,003→0,0015 (dentes da franja

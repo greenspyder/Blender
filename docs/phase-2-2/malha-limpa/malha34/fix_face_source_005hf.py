@@ -2775,6 +2775,54 @@ if _fm_dose:
               "dy_min_mm", round(float(_dy.min() * 1000.0), 2),
               "verts", int((np.abs(_dx) + np.abs(_dz) > 0.0005).sum()))
 
+# ---------------------------------------------------------------------------
+# FACE_OVAL_BRIDGE (2026-12-24 round20, GEOMETRIA PURA sobre 751445f):
+# Preserva 100% FACE_MASS, FACE_SHAPE, WALL8_RELAX_IT=0, EYE_RECESS, PITCH,
+# SEC, shaft_r (zero cor/normal/blush/PAPADA/SEAL).
+# Corrige o vinco esqueletico remanescente em y=1.625 (84,8 mm entre 89,2 e
+# 91,7 mm) onde FACE_MASS decaiu em y>=1.630:
+#   1) Ponte lateral (+X) suave centrada em y=1.625 (skin.face.003 + conform
+#      em rosto.blush pelo mesmo campo, zero cor).
+#   2) Suavizacao redonda (+Z) no vale zigomatico-bucal (z < 120 mm, MUITO
+#      atras do plano frontal 153-163 mm -> avanco global +Z = 0,0000 mm).
+#   3) Travas 0,0000 mm: queixo (y<=1.575), olhos/testa (y>=1.642),
+#      nariz/boca (|x|<=0.042).
+# HF_FACE_OVAL_BRIDGE=0 reproduz 751445f (0494eed8) byte-identico.
+if E("FACE_OVAL_BRIDGE", 1.0):
+    _ob_lat_mm = E("FACE_OVAL_BRIDGE_LAT_MM", 5.8)
+    _ob_z_mm = E("FACE_OVAL_BRIDGE_Z_MM", 4.5)
+    for _mp20 in g["meshes"][HEAD]["primitives"]:
+        _mn20 = g["materials"][_mp20["material"]].get("name", "") if "material" in _mp20 else ""
+        if _mn20 not in ("skin.face.003", "rosto.blush"):
+            continue
+        _p20 = acc(_mp20["attributes"]["POSITION"]).astype(np.float64)
+        _ax20 = np.abs(_p20[:, 0])
+        _yy20 = _p20[:, 1]
+        _zz20 = _p20[:, 2]
+        _sgn20 = np.where(_p20[:, 0] >= 0.0, 1.0, -1.0)
+        # 1) Ponte lateral (+X) no vale y=1.625 (zero overwrite de FACE_MASS em y~1.597)
+        _gy20 = np.exp(-0.5 * ((_yy20 - 1.625) / 0.0085) ** 2)
+        _wy20 = ss(1.610, 1.618, _yy20) * (1.0 - ss(1.633, 1.641, _yy20))
+        _wx20 = ss(0.046, 0.080, _ax20)
+        _wz20 = ss(0.020, 0.052, _zz20) * (1.0 - ss(0.095, 0.120, _zz20))
+        _dx20 = (_ob_lat_mm * 0.001) * _gy20 * _wy20 * _wx20 * _wz20
+        # 2) Volume redondo (+Z) na transicao zigomatica atras do plano frontal
+        _gx20 = np.exp(-0.5 * ((_ax20 - 0.064) / 0.017) ** 2)
+        _dz20 = (_ob_z_mm * 0.001) * _gy20 * _gx20 * _wy20 * ss(0.042, 0.052, _ax20) * _wz20
+        # Travas explicitas: queixo, olhos/testa, nariz/boca = 0,0000 mm
+        _lk20 = (_yy20 <= 1.575) | (_yy20 >= 1.642) | (_ax20 <= 0.042)
+        _dx20[_lk20] = 0.0
+        _dz20[_lk20] = 0.0
+        _old_zm20 = float(_p20[:, 2].max())
+        _p20[:, 0] += _sgn20 * _dx20
+        _p20[:, 2] = np.minimum(_p20[:, 2] + _dz20, _old_zm20)
+        _mv20 = int(((_dx20 > 1e-4) | (_dz20 > 1e-4)).sum())
+        write_acc(_mp20["attributes"]["POSITION"], _p20.astype("f4"))
+        print("FACE_OVAL_BRIDGE", _mn20, "verts", _mv20,
+              "max_dx_mm", round(float(_dx20.max() * 1000.0), 2),
+              "max_dz_mm", round(float(_dz20.max() * 1000.0), 2),
+              "global_zmax_delta_mm", round(float((_p20[:, 2].max() - _old_zm20) * 1000.0), 4))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
