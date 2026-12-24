@@ -138,6 +138,29 @@ stretch (quase iguais, teto da família), dedo opening escala
 1,28 (balão + riscos pretos, revertido). Residual: parede
 longa no perfil, massa secundária sob a bochecha na funda 3/4,
 mãos opening garra fina.
+**Franja fundida + repouso fino (2026-12-24, fonte98 sobre
+`98ea818`):** `MINT_FRINGE_SEP` 0,35→0,15, `FRINGE3_TIP`
+0,004→0,002, `MINT_FRINGE_TRIM` 0,003→0,0015 (dentes da franja
+fundem, borda mais reta sem placa) e `MOUTH_REST_GRAD_S`
+0,80→0,66 (repouso da boca vira linha, não placa rosa larga;
+fala/funda/retirada/opening sem regressão na folha, lasca da
+funda menor). Rebake `A=0,22` default byte-idêntico ao GLB da
+árvore (`a6b227c19a88653407364a84a7f10ee6`);
+`HF_MINT_FRINGE_SEP=0.35 HF_FRINGE3_TIP=0.004
+HF_MINT_FRINGE_TRIM=0.003 HF_MOUTH_REST_GRAD_S=0.80` reproduz
+`60cc8bfe…` byte-idêntico (gate dois sentidos). Medidas funda
+151,0/retirada 45,9 mm, lateral 0,05, dobra 90/2,49; testes
+mínimos 7/7 FAILURES 0. Rejeitados na rodada: massa de
+bochecha à frente `COL_FWD_MM` 10/18 (lasca igual/maior,
+vinco), cap de quadrante da seção `SEC_QCAP_MM` 30/24 (lasca
+maior, feedback da origem), parede-prateleira dose
+`WALL3_*` +60% (neutra quase igual, selo instável), franja
+sozinha sutil, `MOUTH_REST_GRAD_S=0,55` (entalhe rosa no toco).
+Residual: lasca marrom funda frente/3-4 (teto da família:
+toco largo à frente da bochecha), parede olho-boca longa,
+marrom sob mandíbula, lateral ride ~15/amazon ~13 só métrica,
+ponta medial amazon, vão sulco cum, rosto estranho. Sem S25,
+0.1 aberto.
 **`COXA_NEUT=1` etapa final (2026-12-24, rodada27e, manchas
 vermelhas da coxa):** sonda esconder pós-drive + unshaded com/sem
 vertex color provou o dono — `COLOR_0` da `skin.001`, faixa
