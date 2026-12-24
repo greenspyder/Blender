@@ -5296,6 +5296,7 @@ func _disable_hair_shadow() -> void:
 
 
 func _apply_appearance_fixes() -> void:
+	_tint_hand_vertex_color()
 	_override_skin_hair_albedo()
 	_hide_shoes()
 	# malha88: amazon curl saturou (3,25 lia gaiola de dedos); volta p/ 2,35/2,50/2,20, mao 3D menos fragmentada sem copiar desenho 2D
@@ -5449,6 +5450,63 @@ func _apply_wardrobe_v30() -> void:
 ## Pele: skin.001 / skin.face.003 / skin.face.004 / skin.lips (bege) e
 ## skin.face.002 (textura de pele, albedo branco). Cabelo: hair.sam.007
 ## (claro, quase branco) / hair.sam.009 (escuro, lilás acinzentado).
+## Maos pálidas (opening 2026-12-24): COLOR_0 da mao nao traz o
+## tom rosado do corpo (mao 255,208,177 vs nadega 222,150,127 na
+## folha tras) e estoura branco. Tint no COLOR_0 por peso dos
+## ossos da mao/dedos, suave no pulso; HAND_TINT=1,1,1 volta.
+func _tint_hand_vertex_color() -> void:
+	if _model == null:
+		return
+	var tint := Color(0.91, 0.79, 0.79)
+	var env := OS.get_environment("HAND_TINT")
+	if env != "":
+		var parts := env.split(",")
+		if parts.size() == 3:
+			tint = Color(float(parts[0]), float(parts[1]), float(parts[2]))
+	if tint == Color.WHITE:
+		return
+	for node in _model.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if mi.mesh == null or mi.skin == null or not String(mi.name).contains("body_011"):
+			continue
+		var hand_binds := {}
+		for bi in mi.skin.get_bind_count():
+			var bn := String(mi.skin.get_bind_name(bi))
+			if bn.begins_with("DEF-hand") or bn.begins_with("DEF-f_") or bn.begins_with("DEF-thumb"):
+				hand_binds[bi] = true
+		if hand_binds.is_empty():
+			continue
+		var mesh := mi.mesh as ArrayMesh
+		if mesh == null:
+			continue
+		var new_mesh := ArrayMesh.new()
+		new_mesh.blend_shape_mode = mesh.blend_shape_mode
+		for b in mesh.get_blend_shape_count():
+			new_mesh.add_blend_shape(mesh.get_blend_shape_name(b))
+		for si in mesh.get_surface_count():
+			var arrays: Array = mesh.surface_get_arrays(si)
+			var mat := mesh.surface_get_material(si)
+			if mat != null and String(mat.resource_name) == "skin.001" and arrays[Mesh.ARRAY_COLOR] != null:
+				var colors: PackedColorArray = (arrays[Mesh.ARRAY_COLOR] as PackedColorArray).duplicate()
+				var bidx: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+				var bw: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+				var nv := colors.size()
+				var per := bidx.size() / maxi(nv, 1)
+				if per > 0:
+					for vi in nv:
+						var w := 0.0
+						for k in per:
+							if hand_binds.has(bidx[vi * per + k]):
+								w += bw[vi * per + k]
+						if w > 0.001:
+							var c := colors[vi]
+							colors[vi] = Color(c.r * lerpf(1.0, tint.r, w), c.g * lerpf(1.0, tint.g, w), c.b * lerpf(1.0, tint.b, w), c.a)
+					arrays[Mesh.ARRAY_COLOR] = colors
+			new_mesh.add_surface_from_arrays(mesh.surface_get_primitive_type(si), arrays, mesh.surface_get_blend_shape_arrays(si))
+			new_mesh.surface_set_material(new_mesh.get_surface_count() - 1, mat)
+		mi.mesh = new_mesh
+
+
 func _override_skin_hair_albedo() -> void:
 	if _model == null:
 		return
