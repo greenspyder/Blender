@@ -792,7 +792,7 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 		var _keys := _bins.keys()
 		_keys.sort()
 		for _bk in _keys:
-		print("BIN along_mm=", _bk * 10, " n=", _bins[_bk][0], " rmax_mm=", snapped(float(_bins[_bk][1]) * 1000.0, 1), " balls=", _bins[_bk][2], " dom0=", _bins[_bk][3], " cen_side_mm=", snapped(float(_bins[_bk][4]) / maxf(float(_bins[_bk][6]), 1.0) * 1000.0, 1), " cen_up_mm=", snapped(float(_bins[_bk][5]) / maxf(float(_bins[_bk][6]), 1.0) * 1000.0, 1), " side_range_mm=", snapped(float(_bins[_bk][7]) * 1000.0, 1), "/", snapped(float(_bins[_bk][8]) * 1000.0, 1), " up_range_mm=", snapped(float(_bins[_bk][9]) * 1000.0, 1), "/", snapped(float(_bins[_bk][10]) * 1000.0, 1))
+			print("BIN along_mm=", _bk * 10, " n=", _bins[_bk][0], " rmax_mm=", snapped(float(_bins[_bk][1]) * 1000.0, 1), " balls=", _bins[_bk][2], " dom0=", _bins[_bk][3], " cen_side_mm=", snapped(float(_bins[_bk][4]) / maxf(float(_bins[_bk][6]), 1.0) * 1000.0, 1), " cen_up_mm=", snapped(float(_bins[_bk][5]) / maxf(float(_bins[_bk][6]), 1.0) * 1000.0, 1), " side_range_mm=", snapped(float(_bins[_bk][7]) * 1000.0, 1), "/", snapped(float(_bins[_bk][8]) * 1000.0, 1), " up_range_mm=", snapped(float(_bins[_bk][9]) * 1000.0, 1), "/", snapped(float(_bins[_bk][10]) * 1000.0, 1))
 	_blow_compression_mm = max_mm
 	if has_meta("seal_log"):
 		print("[curva] desloc_mm ", snapped(max_mm, 0.1), " dobra_deg ", snapped(_curve_deg(canal_depth), 0.1), " profundidade_mm ", snapped(canal_depth * 1000.0, 0.1))
