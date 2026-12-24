@@ -52,6 +52,20 @@ mede e relatório que provou o valor.
   isso está bem: não encolher além do autorizado nem passar do
   limite anatômico pra zerar.
 - Prova no Galaxy S25: pendente; sem ela 0.1/0.0.5 seguem abertos.
+- **`blow` herdada DEPRECIADA (Lucas, 2026-12-24):** rosto vira
+  pra cima sozinho e a peça faz clipping sem sentido. Não
+  trabalhar nela até nova ordem; `blow_grossa` é a pose
+  principal de boca/inserção. Residuais da herdada (escroto
+  frontal na retirada, massa sob mandíbula no perfil, raio-X
+  bloco roxo) saem da fila ativa — pose fora de escopo, não
+  defeito a corrigir agora. Padronização de contato de
+  `73ada87` fica como está, sem iterar nem reverter sem ordem.
+- **Altura vagina/ânus (Lucas, 2026-12-24):** desenho runtime
+  estava dy-22 mm do meio dos ossos DEF-ass (vagina acima do
+  ânus da pele, dy-82; centroide da pele dy-161 base). Fechado
+  desce pra dy-110 (entrada do canal ride/amazon a ±6 mm),
+  ânus dy-82, separação vertical interior→ânus ~30 mm; pico
+  do `opening` apresenta no fundo do sulco como antes.
 
 ## Noite 2026-12-22 (cadeia local, rosto forma intocado)
 

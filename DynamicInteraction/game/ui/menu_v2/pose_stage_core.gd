@@ -3798,17 +3798,20 @@ func _update_patch_lineart() -> void:
 		_patch_lineart.add_child(_patch_slit)
 		# Anus do zero: anel pequeno separado acima da entrada,
 		# interior escuro + crescente de lineart embaixo (ref b1).
-		var anus_y := 0.040 # anus-gota2026-12-23 anus junto da entrada, sem ponto solto no sulco
+		var anus_y := 0.042 # vagina-altura2026-12-24 anus dy-82 do assmid = altura da pele; _update move p/ 0,040 no pico opening
 		# Anus visivel sem alvo/badge: anel unico de lineart maior e
 		# mais grosso que o anterior (sumia no palco/base), centro em
 		# tom de pele com fenda minima e crescente rosado inferior.
 		var anus_center := _patch_dot(0.0028, 0.0026, Color(0.72, 0.48, 0.44)) # anus-gota2026-12-23 tom do sulco sombreado (unshaded palido lia ponto branco) # lineartfino2026-12-23 # massa2026-12-23 anus sem alvo cum # 0.0.5eo centro tom da banda, sem alvo
 		anus_center.position = Vector3(0, anus_y, 0.001)
+		anus_center.name = "AnusCenter"
 		_patch_lineart.add_child(anus_center)
 		var anus_in := _patch_dot(0.0009, 0.0019, Color(0.45, 0.26, 0.28)) # anus-gota2026-12-23 fenda escura legivel # massa2026-12-23 # 0.0.5en fenda minima
 		anus_in.position = Vector3(0, anus_y, -0.001)
+		anus_in.name = "AnusIn"
 		_patch_lineart.add_child(anus_in)
 		var anus_rose := _patch_arc(0, anus_y - 0.0008, 0.0066, 0.0054, PI + 0.35, TAU - 0.35, 0.0008, -0.002, Color(0.76, 0.52, 0.48)) # anus-gota2026-12-23 crescente no tom da sombra # massa2026-12-23
+		anus_rose.name = "AnusRose"
 		_patch_lineart.add_child(anus_rose)
 		# fonte-morph2026-12-23: sem anel fechado (lia alvo/badge);
 		# centro pele + fenda minima + crescente carregam, relevo
@@ -3834,13 +3837,23 @@ func _update_patch_lineart() -> void:
 	# maior (oz+40/sc+0,30) virava gota pendurada -- rejeitada.
 	var _pres := _opening_amt
 	var sc := 0.85 + 0.25 * _pres # pesos2026-12-23 menor: oval assentado na pele, menos badge
-	var oz := 0.100 + 0.025 * _pres # lineartfino2026-12-23 colada na pele do sulco # pesos2026-12-23 colada na superficie (era 0,118 flutuando no vao)
-	var oy := 0.022 - 0.016 * _pres # anus-gota2026-12-23 pico sobe mais p/ fundo do sulco # lineartfino2026-12-23 centro sobe pro sulco, ponta nao pende no vao # posespace2026-12-23 centro no V entre bandas # pesos2026-12-23 sobe p/ o V da pele entre as maos (era 0,072 no vao); 0.0.5bs centro sulco entre bandas # 0.0.5bo entre sulco e dobra # 0.0.5bn lugar exato: abaixo da dobra, entre coxas (bm 0.062 alto, B 0.096 escondia) # 0.0.5bm centro no sulco (era 0.080, lugar errado)
-	var tilt := 0.15 # leve acompanhamento da pelve sem embutir a entrada (0,38 escondia)
+	var oz := (float(get_meta("patch_oz")) if has_meta("patch_oz") else 0.085) + 0.040 * _pres # vagina-altura2026-12-24 fechado colado no perineo, pico opening volta ao fundo apresentado (0,125); lineartfino2026-12-23 colada na pele do sulco # pesos2026-12-23 colada na superficie (era 0,118 flutuando no vao)
+	var _oy_closed := float(get_meta("patch_oy")) if has_meta("patch_oy") else 0.110
+	var oy := lerpf(_oy_closed, 0.006, _pres) # vagina-altura2026-12-24 Lucas: vagina na altura do anus -- desenho estava dy-22 do assmid, pele vagina dy-161/anus dy-82 (base); fechado dy-110 (entrada canal ride/amazon +-6mm), pico opening apresenta no fundo do sulco como antes (dy-6); anus-gota2026-12-23 pico sobe mais p/ fundo do sulco # lineartfino2026-12-23 centro sobe pro sulco, ponta nao pende no vao # posespace2026-12-23 centro no V entre bandas # pesos2026-12-23 sobe p/ o V da pele entre as maos (era 0,072 no vao); 0.0.5bs centro sulco entre bandas # 0.0.5bo entre sulco e dobra # 0.0.5bn lugar exato: abaixo da dobra, entre coxas (bm 0.062 alto, B 0.096 escondia) # 0.0.5bm centro no sulco (era 0.080, lugar errado)
+	var tilt := lerpf(float(get_meta("patch_tilt")) if has_meta("patch_tilt") else 0.35, 0.15, _pres) # vagina-altura2026-12-24 plano acompanha perineo fechado, fundo apresentado no opening; leve acompanhamento da pelve sem embutir a entrada (0,38 escondia)
 	var upt := (upv * cos(tilt) + post * sin(tilt)).normalized()
 	var postt := (post * cos(tilt) - upv * sin(tilt)).normalized()
 	var basis := Basis(lateral, upt, -postt).orthonormalized().scaled(Vector3(sc, sc, sc))
 	_patch_lineart.global_transform = Transform3D(basis, mid - upv * oy + post * oz)
+	# vagina-altura2026-12-24: separacao anus-vagina da pele
+	# (~30mm vertical fechado, interior->anus) sem soltar o anus do
+	# fundo apresentado no pico do opening (0,040 como antes).
+	var _anus_y := lerpf(float(get_meta("patch_anus_y")) if has_meta("patch_anus_y") else 0.042, 0.040, _pres)
+	for _an in ["AnusCenter", "AnusIn"]:
+		var _anode := _patch_lineart.get_node_or_null(_an) as Node3D
+		if _anode: _anode.position.y = _anus_y
+	var _arose := _patch_lineart.get_node_or_null("AnusRose") as Node3D
+	if _arose: _arose.position.y = _anus_y - 0.042
 	# Abrir (Lucas 2026-12-17): o desenho abre junto do morph, na
 	# mesma entrada -- labios separam de verdade, interior/fenda
 	# alargam e os montes cobrem os fragmentos do patch ao lado.
