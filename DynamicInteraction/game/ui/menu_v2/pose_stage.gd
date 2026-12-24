@@ -802,7 +802,7 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 			# boca deixava um toco reto — rejeitado. Tirar só o
 			# triângulo do escroto não move vértice, então não
 			# rasga. Abaixo de 90 mm (retirada) a malha volta.
-			var hide := _pose_id == "blow_grossa" and canal_depth > 0.090 and OS.get_environment("SHOW_ROOT") != "1"
+			var hide := _is_blow_pose() and canal_depth > 0.090 and OS.get_environment("SHOW_ROOT") != "1"
 			if mi.has_meta("piece_idx0"):
 				var saved: Dictionary = mi.get_meta("piece_idx0")
 				var src_idx: PackedInt32Array = saved[si]
@@ -927,7 +927,7 @@ func _blow_pin_ring() -> void:
 			# Cavidade so labio/lingua; face/boca/dentes intocados,
 			# garganta (canal) alarga por dentro no pin abaixo.
 			var is_cavity_mat := mat_name == "tongue" or mat_name == "skin.lips" or mat_name == "skin.face.003" # loop9: bochecha propria acompanha o selo
-			if is_cavity_mat and _pose_id == "blow_grossa":
+			if is_cavity_mat and _is_blow_pose():
 				var cav := _blow_cavity(src, bones, weights, per, pack[s]["idx"], pack[s]["adj"], pack[s].get("n0", PackedVector3Array()), mi.skin, head_b, head_xf, xf, fr, rads_cache, piece, mat_name)
 				if not _blow_over.has(id):
 					_blow_over[id] = {}
@@ -941,7 +941,7 @@ func _blow_pin_ring() -> void:
 				# Interior da boca nao acompanha a peca grande e vazava
 				# placa rosa/branca pela bochecha/nuca com o rosto
 				# preservado: esconde so nesta pose, rosto intocado.
-				if _pose_id == "blow_grossa" and mi.get_surface_override_material(int(s)) == null:
+				if _is_blow_pose() and mi.get_surface_override_material(int(s)) == null:
 					var hide := StandardMaterial3D.new()
 					hide.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 					hide.albedo_color = Color(0, 0, 0, 0)
@@ -958,7 +958,7 @@ func _blow_pin_ring() -> void:
 				# contato runtime empurra a pele p/ fora da curva da
 				# garganta com bojo compensatorio, deep-gated
 				# (retirada/neutra limpas). COL_SKIN=0 volta.
-				if _pose_id == "blow_grossa" and OS.get_environment("COL_SKIN") != "0":
+				if _is_blow_pose() and OS.get_environment("COL_SKIN") != "0":
 					var col := _blow_column_skin(src, bones, weights, per, pack[s]["idx"], pack[s]["adj"], pack[s].get("n0", PackedVector3Array()), xf, fr, canal_depth)
 					if not col.is_empty():
 						if not _blow_over.has(id):
@@ -966,7 +966,7 @@ func _blow_pin_ring() -> void:
 						_blow_over[id][int(s)] = {"v": col["v"], "n": col["n"]}
 						n_pin += int(col["n_pin"])
 				continue
-			if _pose_id == "blow_grossa" and not is_lip and not is_canal:
+			if _is_blow_pose() and not is_lip and not is_canal:
 				continue # rosto preservado: so labio sela e canal alarga
 			var outv := src.duplicate()
 			for vi in outv.size():
@@ -2008,7 +2008,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# vira lasca triangular + espeto rosa fora da bochecha; contencao
 	# runtime igual mouth/teeth nesta pose -- fundo escuro + rim leem
 	# o selo, retirada (45,9 mm) mantem boca.fonte e pads.
-	var deep_contain := _pose_id == "blow_grossa" and float(_canal_state.get("depth", 0.0)) > 0.090
+	var deep_contain := _is_blow_pose() and float(_canal_state.get("depth", 0.0)) > 0.090
 	if _model != null:
 		# Mixer de expressao (facelab r3) com indice cacheado no bind:
 		# mesma escrita de antes (mouth_phys) via arbitragem

@@ -3083,7 +3083,7 @@ func _update_blow_aim() -> void:
 	var caxis: Vector3 = tw["axis"]
 	var along := (entry - _aim_entry0).dot(_aim_axis0)
 	var depth := clampf(float(AIM_GLANDE_DEPTH["blow"]) - along, 0.018, GAG_DEPTH)
-	if _pose_id == "blow_grossa":
+	if _is_blow_pose():
 		# Contato manda, nao a garganta inclinada: o eixo da pele
 		# descia 28-47 graus e punha a haste no nariz/olho, com a
 		# boca/anel/lingua soltos embaixo. Eixo de contato quase
@@ -4832,8 +4832,8 @@ func _apply_inserted_bend() -> void:
 		base_rot = _piece_bend_base_rot.slerp(_piece_bend_hard_rot,
 			float(g["ease"]))
 	_penis_skeleton.set_bone_pose_rotation(_piece_bend_idx, base_rot)
-	if canal == "garganta" and _pose_id == "blow_grossa":
-		# Curva gelatinosa da grossa e por vertice (_blow_curve_piece):
+	if canal == "garganta" and _is_blow_pose():
+		# Curva gelatinosa oral e por vertice (_blow_curve_piece):
 		# dobrar osso com escala nao-uniforme do pai gerava shear
 		# (ponta +33 mm lateral a 80 graus, medido 2026-12-22).
 		return
@@ -4969,7 +4969,7 @@ func _update_canal(delta: float) -> void:
 	var tip_w := root_pt + (tip_full - root_pt) * len_f
 	var ins := InternalAnatomy.insertion(canal, _skeleton, tip_w)
 	var skin_tw := _canal_skin_target(canal)
-	if canal == "garganta" and _pose_id == "blow_grossa" and not skin_tw.is_empty():
+	if canal == "garganta" and _is_blow_pose() and not skin_tw.is_empty():
 		# Medida no eixo de contato que o tubo agora segue (centrado
 		# na peca, curvando p/ baixo), nao no eixo inclinado da pele
 		# autorada: entrada = centro dos labios + 12 mm, eixo quase

@@ -3591,5 +3591,54 @@ def _canon_minmax(path):
         _f.write(struct.pack('<I', len(_bb)) + b'BIN\x00')
         _f.write(_bb)
 
+# rodada27e: manchas vermelhas da coxa (Lucas) -- sonda esconder +
+# unshaded/vc provou dono COLOR_0 da skin.001: faixa central
+# pelve/coxa interna y0,85-0,97 |x|<0,09 com cor (0,82/0,56/0,57),
+# excesso vermelho 0,262 (tronco 0,0); na opening os verts centrais
+# esticam p/ a coxa interna levando o tint. Neutraliza o matiz na
+# fonte mantendo o nivel do canal R (sombra da dobra fica na luz/
+# normal). Etapa FINAL (depois de PATCH_CACOS; no meio do bake as
+# etapas de casca regeneravam a cor). COXA_NEUT=0 volta.
+if E('COXA_NEUT',1) > 0:
+    _raw14 = open(OUT,'rb').read()
+    _ln14 = struct.unpack('<I', _raw14[12:16])[0]
+    _g14 = json.loads(_raw14[20:20+_ln14])
+    _boff14 = 20+_ln14
+    _bln14 = struct.unpack('<I', _raw14[_boff14:_boff14+4])[0]
+    _bin14 = bytearray(_raw14[_boff14+8:_boff14+8+_bln14])
+    def _acc14(i):
+        _a = _g14['accessors'][i]; _bv = _g14['bufferViews'][_a['bufferView']]
+        _n = {'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4}[_a['type']]
+        return np.frombuffer(bytes(_bin14), dtype='f4', count=_a['count']*_n,
+            offset=_bv.get('byteOffset',0)+_a.get('byteOffset',0)).reshape(-1,_n), _bv
+    _moved14 = 0
+    for _mesh14 in _g14['meshes']:
+        for _pr14 in _mesh14['primitives']:
+            if _g14['materials'][_pr14['material']].get('name') != 'skin.001': continue
+            if 'COLOR_0' not in _pr14['attributes']: continue
+            _pos14, _ = _acc14(_pr14['attributes']['POSITION'])
+            _col14, _bv14 = _acc14(_pr14['attributes']['COLOR_0'])
+            _col14 = _col14[:, :3].copy().astype(float)
+            _wy = np.clip((_pos14[:,1]-E('COXA_Y0',0.72))/0.05,0,1)*np.clip((E('COXA_Y1',1.02)-_pos14[:,1])/0.04,0,1)
+            _wx = np.clip((E('COXA_X',0.17)-np.abs(_pos14[:,0]))/0.06,0,1)
+            _wz = np.clip((E('COXA_Z',0.13)-_pos14[:,2])/0.05,0,1)
+            _w14 = (_wy*_wx*_wz*E('COXA_NEUT',1))[:,None]
+            _moved14 += int((_w14[:,0] > 0.01).sum())
+            if E('COXA_MODE',1) > 0.5:
+                _tgt14 = np.repeat(_col14[:,0:1],3,axis=1)
+            else:
+                _tgt14 = np.repeat(_col14.mean(axis=1,keepdims=True),3,axis=1)
+            _col14 = _col14*(1.0-_w14) + _tgt14*_w14
+            _rawb = np.ascontiguousarray(_col14.astype('f4')).tobytes()
+            _bin14[_bv14.get('byteOffset',0):_bv14.get('byteOffset',0)+len(_rawb)] = _rawb
+    _js14 = json.dumps(_g14, separators=(',',':')).encode()
+    _js14 += b' ' * ((-len(_js14)) % 4)
+    with open(OUT,'wb') as _f:
+        _f.write(b'glTF' + struct.pack('<II',2,12+8+len(_js14)+8+len(_bin14)))
+        _f.write(struct.pack('<I',len(_js14)) + b'JSON' + _js14)
+        _f.write(struct.pack('<I',len(_bin14)) + b'BIN\x00')
+        _f.write(bytes(_bin14))
+    print('COXA_NEUT etapa final aplicada verts', _moved14, OUT)
+
 _canon_minmax(OUT)
 

@@ -138,6 +138,23 @@ stretch (quase iguais, teto da família), dedo opening escala
 1,28 (balão + riscos pretos, revertido). Residual: parede
 longa no perfil, massa secundária sob a bochecha na funda 3/4,
 mãos opening garra fina.
+**`COXA_NEUT=1` etapa final (2026-12-24, rodada27e, manchas
+vermelhas da coxa):** sonda esconder pós-drive + unshaded com/sem
+vertex color provou o dono — `COLOR_0` da `skin.001`, faixa
+central pelve/coxa interna y0,85–0,97 |x|<0,09 com cor
+0,82/0,56/0,57 (excesso vermelho 0,262; tronco 0,0, sem textura);
+patch/lineart/canal escondidos não tiravam. Na opening os verts
+centrais esticam pra coxa interna levando o tint. Etapa final
+(depois de `PATCH_CACOS`; no meio do bake as etapas de casca
+regeneravam a cor — variantes A/B quase iguais, rejeitadas)
+neutraliza o matiz mantendo o nível do canal R, máscara suave
+y0,72–1,02 |x|<0,17 z<0,13 (areola y1,35 fora). Folha
+base×final mesma câmera: faixa vermelha some na base/opening,
+entrada/frente/amazon/ass intactas; resta sombra marrom de
+forma/normal na dobra. Rebake `A=0,22` default byte-idêntico ao
+GLB da árvore (`60cc8bfedc4ffb98d5206fde53aa0d2f`);
+`COXA_NEUT=0` reproduz `31335e00…` byte-idêntico (gate dois
+sentidos).
 **Etapa final `BUTT_ARC=1,5` (2026-12-23, nádegas perfil):** arco de
 perfil só em z por altura de repouso (x/y intocados = frente/trás
 preservadas), depois do `FACE_FIX`; `BUTT_ARC=0` é sonda.
