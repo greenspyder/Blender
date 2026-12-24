@@ -5472,6 +5472,17 @@ func _override_skin_hair_albedo() -> void:
 						dup_rosto.albedo_color = Color(0.95, 0.77, 0.69) * 0.98
 						dup_rosto.roughness = 0.7
 						dup_rosto.metallic_specular = 0.15
+				elif nm == "rosto.cabelo.mint":
+					# Cabelo Mint sombreado: unshaded + albedo 0,068
+					# lia placa preta (franja sem mechas, folha
+					# d07771b); COLOR_0 traz tom por lock/stripe/ring
+					# e a luz por pixel separa as mechas.
+					dup_rosto.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL
+					dup_rosto.diffuse_mode = BaseMaterial3D.DIFFUSE_LAMBERT_WRAP
+					dup_rosto.albedo_color = Color(0.095, 0.09, 0.115)
+					dup_rosto.roughness = 0.45
+					dup_rosto.metallic_specular = 0.22
+					dup_rosto.cull_mode = BaseMaterial3D.CULL_DISABLED
 				else:
 					dup_rosto.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 					# 0.0.5hn bolsa single-sided: parede lateral nao vaza como fita rosa na insercao
