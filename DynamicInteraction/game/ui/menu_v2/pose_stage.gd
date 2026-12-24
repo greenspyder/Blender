@@ -1414,7 +1414,8 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 				# em up/along/r (flips 209->58 na malha da fonte).
 				# COL_FACE=0 volta a exclusao; COL_FACE_SMOOTH=0 volta a37572a.
 				var _cf_env := OS.get_environment("COL_FACE_MM")
-				var _cf := (float(_cf_env) if _cf_env != "" else -9.0) / 1000.0 # ganho-alto: cobertura fina, sem tubo hamster
+				var _cf := (float(_cf_env) if _cf_env != "" else 0.0) / 1000.0 # round11: cobertura sem sugar p/ dentro da haste; COL_FACE_MM=-9 volta
+				var _cf_onesided := OS.get_environment("COL_FACE_ONESIDED") != "0" # round11: padrao facelab r6 contato.gdshaderinc:59 (so empurra p/ fora); COL_FACE_ONESIDED=0 volta
 				if _cf_smooth:
 					var _r_in := smoothstep(0.004, 0.018, r)
 					var _cdir := radial / r if r > 0.004 else -upv
@@ -1424,7 +1425,8 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 					if OS.get_environment("COL_UP_EXT") != "0":
 						_up_f = maxf(_up_f, smoothstep(0.012, 0.028, absf(radial.dot(side))))
 					var _al_f := smoothstep(-0.030, -0.002, along) * (1.0 - smoothstep(0.075, 0.100, along))
-					disp[vi] = _cdir * (seal_r + _cf - r) * deep_gate * _up_f * _al_f * _r_in + _pap_disp
+					var _cf_push := maxf(0.0, seal_r + _cf - r) if _cf_onesided else (seal_r + _cf - r)
+					disp[vi] = _cdir * _cf_push * deep_gate * _up_f * _al_f * _r_in + _pap_disp
 					pinned[vi] = 1 if _r_in > 0.5 else 0
 				else:
 					var _cdir := radial / r if r > 0.004 else (side * signf(radial.dot(side)) if absf(radial.dot(side)) > 0.001 else -upv)
@@ -1435,14 +1437,15 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			continue
 		if _cf_smooth and mat_name == "skin.face.003" and OS.get_environment("COL_FACE") != "0" and deep_gate > 0.0 and _up_rel_face > -0.028 and r < seal_r + 0.025 and along > -0.030:
 			var _cf_env2 := OS.get_environment("COL_FACE_MM")
-			var _cf2 := (float(_cf_env2) if _cf_env2 != "" else -9.0) / 1000.0
+			var _cf2 := (float(_cf_env2) if _cf_env2 != "" else 0.0) / 1000.0
+			var _cf2_eff := maxf(0.0, _cf2) if OS.get_environment("COL_FACE_ONESIDED") != "0" else _cf2
 			var _cdir2 := radial / r if r > 0.004 else -upv
 			var _up_f2 := 1.0 - smoothstep(-0.016, 0.012, _up_rel_face)
 			if OS.get_environment("COL_UP_EXT") != "0":
 				_up_f2 = maxf(_up_f2, smoothstep(0.012, 0.028, absf(radial.dot(side))))
 			var _al_f2 := smoothstep(-0.030, -0.002, along) * (1.0 - smoothstep(0.075, 0.100, along))
 			var _r_out := 1.0 - smoothstep(seal_r + 0.003, seal_r + 0.025, r)
-			disp[vi] = _cdir2 * _cf2 * deep_gate * _up_f2 * _al_f2 * _r_out + _pap_disp
+			disp[vi] = _cdir2 * _cf2_eff * deep_gate * _up_f2 * _al_f2 * _r_out + _pap_disp
 			pinned[vi] = 1
 			continue
 		if r >= seal_r:
@@ -2270,7 +2273,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		var seal_up := seal_right.cross(cam_dir0).normalized()
 		_lip_seal.global_transform = Transform3D(
 			Basis(seal_right * ring_r * 1.55 * seal_s, seal_up * ring_r * 1.38 * seal_s, cam_dir0 * 0.006),
-			origin - axis * ring_r * (float(OS.get_environment("SEAL_AXIS")) if OS.get_environment("SEAL_AXIS") != "" else 1.0) + cam_radial0 * ring_r * seal_cam + seal_right * ring_r * (float(OS.get_environment("SEAL_RIGHT")) if OS.get_environment("SEAL_RIGHT") != "" else 0.0) + upv * ring_r * (float(OS.get_environment("SEAL_UP")) if OS.get_environment("SEAL_UP") != "" else 0.0))
+			origin - axis * ring_r * (float(OS.get_environment("SEAL_AXIS")) if OS.get_environment("SEAL_AXIS") != "" else 0.25) + cam_radial0 * ring_r * seal_cam + seal_right * ring_r * (float(OS.get_environment("SEAL_RIGHT")) if OS.get_environment("SEAL_RIGHT") != "" else 0.0) + upv * ring_r * (float(OS.get_environment("SEAL_UP")) if OS.get_environment("SEAL_UP") != "" else 0.0))
 	elif _lip_seal != null:
 		_lip_seal.visible = false
 	if _clavicle.size() == 2 and _skeleton != null:
