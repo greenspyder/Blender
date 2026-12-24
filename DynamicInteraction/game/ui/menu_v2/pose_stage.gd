@@ -1379,6 +1379,16 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 		# ~60 mm — pior 5,3-6,6 mm medido na R1).
 		if mat_name == "skin.lips" and corona_env > 0.0:
 			seal_r = maxf(seal_r, corona_env + 0.0015)
+		# Cobertura da bochecha: goal_r da centerline (p98 da fatia
+		# +-20 mm, peca dobrada+raiz) infla p/ 90+ mm; disp pedido
+		# ~78 mm cortado no teto de 30 mm da pele = cunha marrom ao
+		# lado do anel. Teto = shaft_r medido da peca fonte (wall8);
+		# COL_GOAL_CAP_MM=0 volta, =N sobrescreve em mm.
+		var _gc_env := OS.get_environment("COL_GOAL_CAP_MM")
+		if mat_name == "skin.face.003" and _gc_env != "0":
+			var _gc := (float(_gc_env) / 1000.0) if _gc_env != "" else _mouth_shaft_r_m
+			if _gc > 0.005:
+				seal_r = minf(seal_r, _gc + seal_off)
 		if mat_name == "skin.face.003" and (world - lip_c).dot(upv) > -0.028 and r >= seal_r + 0.025:
 			active[vi] = 0 # acima da boca e fora da secao: sem campo nem difusao
 			continue
