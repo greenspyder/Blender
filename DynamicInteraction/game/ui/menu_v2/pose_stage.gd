@@ -58,10 +58,11 @@ func _seat_blow_hands() -> void:
 		if _pose_id == "blow_grossa" and side == cam_side:
 			var thigh_w := _bone_world(_male_skeleton, "DEF-thigh." + side)
 			if thigh_w != Vector3.ZERO:
-				# Mao da camera na propria coxa dele, fora do rosto
-				# (alvo baixo/joelho inalcancavel p/ o IK: erro 349-433 mm
-				# medido; na coxa o erro fica em 48 mm).
-				target = thigh_w + Vector3(0.0, -0.06, 0.06)
+				# Mao da camera desce da coxa dele: o osso da coxa fica
+				# ao lado da cabeca dela na funda e a mao lia garra
+				# marrom flutuando atras da cabeca (folha 69fcb0b);
+				# alvo 0,60 abaixo sai do quadro do rosto.
+				target = thigh_w + Vector3(0.0, -0.60, 0.06)
 				use_nuca = false
 				for _pass_t in 2:
 					_ik_hand(side, target)
@@ -89,7 +90,7 @@ func _seat_blow_hands() -> void:
 					# flutuando ao lado da cabeca (pulso a 105 mm do alvo).
 					# Desce p/ a propria coxa, fora do rosto dela.
 					var thigh_w2 := _bone_world(_male_skeleton, "DEF-thigh." + side)
-					target = thigh_w2 + Vector3(0.0, -0.06, 0.06) if thigh_w2 != Vector3.ZERO else head_g * (old[side] as Vector3)
+					target = thigh_w2 + Vector3(0.0, -0.60, 0.06) if thigh_w2 != Vector3.ZERO else head_g * (old[side] as Vector3)
 				else:
 					target = head_g * (old[side] as Vector3)
 				for _pass2 in 2:
