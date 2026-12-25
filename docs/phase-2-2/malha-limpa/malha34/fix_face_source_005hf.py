@@ -3180,6 +3180,57 @@ if E("FACE_EYE_LOW", 1.0):
         print("FACE_EYE_LOW fringe verts", int((_w29 > 0.01).sum()),
               "dy_min_mm", round(float(_dy29.min() * 1000.0), 2))
 
+# ---------------------------------------------------------------------------
+# FACE_OVAL_CHIN_FRINGE (2026-12-25 local sobre f3b524a, Lucas autorizou
+# continuar sem parar nomeando a ponta): GEOMETRIA PURA na fonte.
+# Residual: terco inferior quadrado/caixa (largura ~204 mm em y=1590-1600
+# e ~201 mm em y=1580, queixo plano largo) + franja placa retangular.
+# Refs blow_novas: bochecha cheia preservada e taper oval so abaixo da
+# boca ate queixo macio; franja com mechas pontudas. Rota: cantos
+# mandibula/queixo recuam -20 mm/lado com peso cheio em y<=1578 e zero
+# em y>=1606 (bochecha/olho/boca intocados, centro |x|<=40 mm travado),
+# canto inferior sobe +8 mm (borda arredonda, centro do queixo nao sobe
+# nem avanca +Z) e borda da franja ganha mechas pontudas -9 mm com
+# periodo de 30 mm so na faixa da borda. Blush conforma pelo mesmo
+# campo. Zero cor/normal; contato segue runtime.
+# Rejeitados na folha: taper ate y=1600 -12/-18 mm (pinca a bochecha na
+# altura da boca, degrau), -26 mm (queixo estreito demais/prateleira).
+# HF_FACE_OVAL_CHIN_FRINGE=0 reproduz f3b524a (e6a169e4) byte-identico.
+if E("FACE_OVAL_CHIN_FRINGE", 1.0):
+    _dose30 = E("FACE_OVAL_CHIN_FRINGE_DOSE", 1.0)  # dose 1 julgada na folha (dx -20/dy +8/franja -9 mm)
+    for _mp30 in g["meshes"][HEAD]["primitives"]:
+        _mn30 = g["materials"][_mp30["material"]].get("name", "") if "material" in _mp30 else ""
+        if _mn30 not in ("skin.face.003", "rosto.blush"):
+            continue
+        _p30 = acc(_mp30["attributes"]["POSITION"]).astype(np.float64)
+        _ax30 = np.abs(_p30[:, 0]); _yy30 = _p30[:, 1]; _zz30 = _p30[:, 2]
+        _sgn30 = np.where(_p30[:, 0] >= 0.0, 1.0, -1.0)
+        _w30 = (1.0 - ss(1.578, 1.606, _yy30)) * ss(1.530, 1.550, _yy30) \
+            * ss(0.040, 0.090, _ax30) * ss(-0.020, 0.030, _zz30)
+        _dx30 = -0.020 * _dose30 * _w30
+        _wc30 = (1.0 - ss(1.560, 1.584, _yy30)) * ss(1.528, 1.548, _yy30) \
+            * ss(0.052, 0.095, _ax30) * ss(-0.020, 0.030, _zz30)
+        _dy30 = 0.008 * _dose30 * _wc30
+        _old30 = _p30.copy()
+        _p30[:, 0] += _sgn30 * _dx30
+        _p30[:, 1] += _dy30
+        write_acc(_mp30["attributes"]["POSITION"], _p30.astype("f4"))
+        print("FACE_OVAL_CHIN_FRINGE", _mn30,
+              "verts", int((np.abs(_p30 - _old30).max(axis=1) > 1e-4).sum()),
+              "min_dx_mm", round(float(_dx30.min() * 1000.0), 2),
+              "max_dy_mm", round(float(_dy30.max() * 1000.0), 2))
+    for _hp30 in g["meshes"][HAIRF]["primitives"]:
+        _p30 = acc(_hp30["attributes"]["POSITION"]).astype(np.float64)
+        _ax30 = np.abs(_p30[:, 0]); _yy30 = _p30[:, 1]; _zz30 = _p30[:, 2]
+        _edge30 = ss(0.095, 0.125, _zz30) * (1.0 - ss(1.682, 1.720, _yy30)) \
+            * ss(1.612, 1.642, _yy30) * (1.0 - ss(0.090, 0.108, _ax30))
+        _strand30 = 0.5 - 0.5 * np.cos(2.0 * np.pi * _p30[:, 0] / 0.030)
+        _dy30 = -0.009 * _dose30 * _edge30 * _strand30
+        _p30[:, 1] += _dy30
+        write_acc(_hp30["attributes"]["POSITION"], _p30.astype("f4"))
+        print("FACE_OVAL_CHIN_FRINGE fringe verts", int((_edge30 > 0.01).sum()),
+              "dy_min_mm", round(float(_dy30.min() * 1000.0), 2))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

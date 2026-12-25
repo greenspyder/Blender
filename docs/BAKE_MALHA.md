@@ -374,6 +374,40 @@ ainda presente (menor), disco/lasca marrom na funda,
 boca repouso mancha rosa, franja placa/dentada, maos
 opening garra/palidas, lateral ride/amazon. Sem S25,
 0.1 aberto.
+**Queixo oval + franja em mechas local (2026-12-25, sobre
+`f3b524a`, Lucas autorizou continuar sem parar nomeando a
+ponta):** `HF_FACE_OVAL_CHIN_FRINGE=1` geometria pura no
+bloco final do `fix_face_source_005hf.py`: residual terco
+inferior quadrado/caixa (largura ~204 mm em y=1590-1600,
+~201 mm em y=1580, queixo plano largo) + franja placa
+retangular; refs blow_novas com bochecha cheia e taper
+oval so abaixo da boca, franja com mechas pontudas. Rota:
+cantos mandibula/queixo recuam -20 mm/lado (peso cheio
+y<=1578, zero y>=1606; bochecha/olho/boca intocados,
+centro |x|<=40 mm travado, queixo sem avanco +Z), canto
+inferior sobe (max. +3,2 mm efetivos) e borda da franja
+ganha mechas pontudas -9 mm, periodo 30 mm, so na faixa
+da borda; blush conforma, zero cor/normal, contato
+runtime intacto. Rejeitados na folha: taper ate y=1600
+-12/-18 mm (pinca a bochecha na altura da boca) e
+-26 mm (queixo estreito/prateleira). Folha ref/base/atual
+Godot real dois drives, mesma camera, sem UI, body_010
+oculto: queixo/mandibula visivelmente ovais e franja sem
+placa frente/3-4/funda/retirada, olho grande/semicerrado
+intacto, opening 0,00% (diff>12 neutra 1,55%, funda
+frente 2,88%, funda 3/4 3,04%, retirada 2,77%). GLB
+`22b0ee002df648c4ecac178d15eab522`; rebake `A=0,22`
+default byte-identico (duas vezes, render igual a
+variante julgada, diff max. 0,002%) e
+`HF_FACE_OVAL_CHIN_FRINGE=0` reproduz `e6a169e4...`
+(`f3b524a`, gate dois sentidos). Medidas funda
+151,0/retirada 45,9 mm, lateral 0,05, dobra 90/2,49,
+shaft_r funda 28,9 mm intactas; testes 7/7 PASS
+FAILURES 0, 0 SCRIPT ERROR. Residual: parede olho-boca
+ainda presente (menor), disco/lasca marrom na funda,
+boca repouso mancha rosa, franja ainda dentada nas
+laterais, maos opening garra/palidas, lateral
+ride/amazon. Sem S25, 0.1 aberto.
 **Franja fundida + repouso fino (2026-12-24, fonte98 sobre
 `98ea818`):** `MINT_FRINGE_SEP` 0,35→0,15, `FRINGE3_TIP`
 0,004→0,002, `MINT_FRINGE_TRIM` 0,003→0,0015 (dentes da franja
