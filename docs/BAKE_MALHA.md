@@ -344,6 +344,36 @@ parede ainda longa (menor), disco/lasca marrom na
 funda, boca repouso mancha rosa, franja placa/dentada,
 maos opening garra/palidas, lateral ride/amazon. Sem
 S25, 0.1 aberto.
+**Olho baixo compacto local (2026-12-25, sobre `2d7264c`,
+Lucas autorizou continuar sem parar; Helium nao melhora
+o rosto, frente local):** `HF_FACE_EYE_LOW=1` geometria
+pura no bloco final do `fix_face_source_005hf.py`:
+residual parede olho-boca longa/plana, medido olho
+y=1635-1660 e boca ~1584-1600 = 46 mm de parede vazia
+(quase 2x a altura do olho); lift de massa na parede
+(dy+8/dz+5 mm) foi sutil na folha e rejeitado, maca
+alta/alargar sao tetos provados. Rota: complexo do olho
+(socket/eye/lash/brow) desce 9 mm sem escala/deformacao,
+blush desce 7 mm (bochecha corada ate perto da boca,
+como nas refs) e borda da franja desce 8 mm com peso
+suave (segue a sobrancelha, sem abrir testa); parede
+46->37 mm, boca/queixo/contato runtime intocados, zero
+cor/normal. Rejeitados: olho -6/-10 sem franja (abre
+testa), olho/franja -6/-5,5 mm (ganho menor). Folha
+ref/base/atual Godot real dois drives: rosto visivelmente
+mais curto/compacto frente/3-4/funda/retirada, olho
+grande/semicerrado intacto, opening 0,00% (diff>12
+neutra 3,59%, funda frente 5,39%, retirada 5,89%).
+GLB `e6a169e42bae58082ca97ec8a5999741`; rebake `A=0,22`
+default byte-identico (duas vezes) e `HF_FACE_EYE_LOW=0`
+reproduz `00049eef...` (`2d7264c`, gate dois sentidos).
+Medidas funda 151,0/retirada 45,9 mm, lateral 0,05,
+dobra 90/2,49, shaft_r funda 28,9 mm intactas; testes
+7/7 PASS FAILURES 0, 0 SCRIPT ERROR. Residual: parede
+ainda presente (menor), disco/lasca marrom na funda,
+boca repouso mancha rosa, franja placa/dentada, maos
+opening garra/palidas, lateral ride/amazon. Sem S25,
+0.1 aberto.
 **Franja fundida + repouso fino (2026-12-24, fonte98 sobre
 `98ea818`):** `MINT_FRINGE_SEP` 0,35→0,15, `FRINGE3_TIP`
 0,004→0,002, `MINT_FRINGE_TRIM` 0,003→0,0015 (dentes da franja

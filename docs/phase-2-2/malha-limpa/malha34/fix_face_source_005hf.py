@@ -3133,6 +3133,53 @@ if E("FACE_LOW_CHEEK", 1.0):
               "max_dy_mm", round(float(_dy28.max() * 1000.0), 2),
               "xmax_mm", round(float(np.abs(_p28[:, 0]).max() * 1000.0), 2))
 
+# ---------------------------------------------------------------------------
+# FACE_EYE_LOW (2026-12-25 local sobre 2d7264c, Lucas autorizou continuar
+# sem parar; Helium nao melhora o rosto, frente local): GEOMETRIA PURA.
+# Residual principal: parede olho-boca longa/plana. Medido na fonte:
+# olho y=1635-1660, boca ~1584-1600 -> 46 mm de parede vazia sob o olho
+# (quase 2x a altura do olho), refs blow_novas com massa curta/compacta,
+# olho semicerrado perto da franja e da bochecha cheia. Maca/lift de
+# massa e teto/sutil provado (lift dy+8/dz+5 mm na parede = folha quase
+# igual, rejeitado nesta rodada); alargar = quadrado. Rota nova:
+# reposicionar o complexo do olho (socket/eye/lash/brow) -9 mm, o blush
+# -7 mm (bochecha corada desce ate perto da boca, como nas refs) e a
+# borda da franja -8 mm com peso suave (franja segue a sobrancelha, sem
+# abrir testa). Parede olho-boca 46 -> 37 mm. Olho sem escala/deformacao
+# (grande/visivel/semicerrado intacto), boca/queixo/contato runtime
+# intocados, queixo sem avanco, zero cor/normal/blush-dose.
+# Rejeitados na folha: olho -6 sem franja (abre testa), olho -10 sem
+# franja (testa grande), olho/franja -6/-5,5 (ganho menor).
+# HF_FACE_EYE_LOW=0 reproduz 2d7264c (00049eef) byte-identico.
+if E("FACE_EYE_LOW", 1.0):
+    _dose29 = E("FACE_EYE_LOW_DOSE", 1.0)  # dose 1 julgada na folha (olho -9/franja -8/blush -7 mm)
+    for _mp29 in g["meshes"][HEAD]["primitives"]:
+        _mn29 = g["materials"][_mp29["material"]].get("name", "") if "material" in _mp29 else ""
+        if "olho" in _mn29:
+            _p29 = acc(_mp29["attributes"]["POSITION"]).astype(np.float64)
+            _p29[:, 1] += -0.009 * _dose29
+            write_acc(_mp29["attributes"]["POSITION"], _p29.astype("f4"))
+            print("FACE_EYE_LOW", _mn29, "dy_mm", round(-9.0 * _dose29, 2),
+                  "ymin_mm", round(float(_p29[:, 1].min() * 1000.0), 2),
+                  "ymax_mm", round(float(_p29[:, 1].max() * 1000.0), 2))
+        elif _mn29 == "rosto.blush":
+            _p29 = acc(_mp29["attributes"]["POSITION"]).astype(np.float64)
+            _p29[:, 1] += -0.007 * _dose29
+            write_acc(_mp29["attributes"]["POSITION"], _p29.astype("f4"))
+            print("FACE_EYE_LOW blush dy_mm", round(-7.0 * _dose29, 2),
+                  "ymin_mm", round(float(_p29[:, 1].min() * 1000.0), 2),
+                  "ymax_mm", round(float(_p29[:, 1].max() * 1000.0), 2))
+    for _hp29 in g["meshes"][HAIRF]["primitives"]:
+        _p29 = acc(_hp29["attributes"]["POSITION"]).astype(np.float64)
+        _ax29 = np.abs(_p29[:, 0]); _yy29 = _p29[:, 1]; _zz29 = _p29[:, 2]
+        _w29 = ss(0.095, 0.125, _zz29) * (1.0 - ss(1.690, 1.765, _yy29)) \
+            * ss(1.615, 1.645, _yy29) * (1.0 - ss(0.088, 0.105, _ax29))
+        _dy29 = -0.008 * _dose29 * _w29
+        _p29[:, 1] += _dy29
+        write_acc(_hp29["attributes"]["POSITION"], _p29.astype("f4"))
+        print("FACE_EYE_LOW fringe verts", int((_w29 > 0.01).sum()),
+              "dy_min_mm", round(float(_dy29.min() * 1000.0), 2))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
