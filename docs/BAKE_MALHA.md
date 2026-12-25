@@ -936,6 +936,32 @@ degrau horizontal na bochecha, fenda marrom na retirada, boca
 de repouso linha rosa, espinho de queixo no perfil, parede
 menor/plana, maos opening garra/palidas, lateral ride/amazon.
 Sem S25, 0.1 aberto, nao perfeito.
+**Oval continua 2 (2026-12-25, sobre `572d3f1` autorizado por
+Lucas: rosto amassado/achatado/degraus/nao redondo/feio; folha em
+scratch/rosto-curva-continua-2026-12-25):** diagnostico medido
+(skin.face.003, GLB `f23d8219`): xmax salta 64,9->73,1->82,4 mm
+de y1590 a y1610 (prateleira na altura da boca) e fica reto
+82-84 mm ate y1670 (lados retos); z frontal x60-75 salta
+39,8 (y1600) -> 91,4 mm (y1605), degrau horizontal.
+`HF_FACE_OVAL2=1` bloco final do fix, geometria pura zero
+cor/normal: silhueta remapeada pra oval continua (xmax alvo por
+faixa y, S=1,25, mandibula/bochecha baixa mais estreitas,
+centro/boca/olho intactos) + wrap gradual da borda da bochecha
+16 mm x (|x|/80)^2. Contato runtime intacto, queixo sem avanco.
+Folha Godot real dois drives: funda/retirada contorno inferior
+redondo sem placa quadrada, neutra/perfil/3-4 sem regressao,
+opening 0,00% (diff>12 funda frente 2,38%, funda perfil 3,36%,
+retirada frente 1,91%, neutra frente 0,72%). Rejeitadas:
+S=0,55 (sutil), S=1,0 sem/com wrap10 (ganho menor que D).
+GLB `c246acc3738f62efe4cfe8df599c7632`; rebake `A=0,22` default
+byte-identico ao julgado e `HF_FACE_OVAL2=0` reproduz
+`f23d8219...` (`572d3f1`, gate dois sentidos). Medidas funda
+151,0/retirada 45,9 mm, lateral 0,05, dobra 90/2,49, shaft_r
+funda 28,9 intactas. Residual: linha de degrau horizontal
+(banda de cor y1595), disco marrom na funda, fenda marrom na
+retirada, boca de repouso linha rosa, espinho de queixo no
+perfil, parede menor/plana, maos opening garra/palidas, lateral
+ride/amazon. Sem S25, 0.1 aberto, nao perfeito.
 **Curva continua 2 -- fundo em U + taper eliptico (2026-12-25,
 sobre `1dc7c5e` autorizado por Lucas: rosto ainda quadrado,
 pontes retas, degraus; folha em

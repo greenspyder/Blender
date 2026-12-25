@@ -4794,6 +4794,57 @@ if E("FACE_VOLUME3D", 1.0):
                   "dzmin_mm", round(float((_p54[:, 2] - _old54[:, 2]).min() * 1000), 1),
                   "dxmax_mm", round(float(np.abs(_p54[:, 0] - _old54[:, 0]).max() * 1000), 1))
 
+# FACE_OVAL2 (2026-12-25 local sobre 572d3f1, Lucas autorizou a
+# ponta; rosto amassado/achatado/degraus/nao redondo/feio).
+# Diagnostico medido (skin.face.003, GLB f23d8219): xmax salta
+# 64,9->73,1->82,4 mm de y1590 a y1610 (derivada ~0,9, prateleira
+# na altura da boca) e fica reto 82-84 mm ate y1670 (lados retos =
+# quadrado); z frontal x60-75 salta 39,8 (y1600) -> 91,4 mm
+# (y1605), penhasco/degrau horizontal; banda densa em y1595.
+# Malha fonte, geometria pura, zero cor/normal: silhueta remapeada
+# pra oval continua (xmax alvo por faixa y, derivada suave, mais
+# estreita na mandibula/bochecha baixa, centro/boca/olho intactos)
+# + wrap extra gradual da borda da bochecha (expoente 2, sem
+# penhasco). Contato segue runtime; queixo nunca avanca.
+# HF_FACE_OVAL2=0 reproduz 572d3f1 (f23d8219).
+if E("FACE_OVAL2", 1.0):
+    _s55 = E("FACE_OVAL2_S", 1.25)
+    _wrap55 = E("FACE_OVAL2_WRAP_MM", 16.0)
+    _ty55 = np.array([1550, 1560, 1570, 1580, 1590, 1600, 1610,
+                      1620, 1630, 1640, 1650, 1660, 1670, 1680, 1690],
+                     dtype=np.float64)
+    _cx55 = np.array([32.0, 36.7, 45.6, 54.4, 64.9, 73.1, 82.4,
+                      82.6, 83.7, 81.8, 81.7, 82.4, 80.9, 71.2, 62.9])
+    _tx55 = np.array([30.0, 34.0, 41.0, 48.5, 56.0, 63.0, 69.5,
+                      75.0, 78.5, 80.0, 80.0, 79.0, 76.0, 69.0, 61.0])
+    for _mp55 in g["meshes"][HEAD]["primitives"]:
+        _mn55 = g["materials"][_mp55["material"]].get("name", "") \
+            if "material" in _mp55 else ""
+        if _mn55 not in ("skin.face.003", "skin.face.004"):
+            continue
+        _p55 = acc(_mp55["attributes"]["POSITION"]).astype(np.float64)
+        _old55 = _p55.copy()
+        _mm55 = _p55 * 1000.0
+        _ax55 = np.abs(_mm55[:, 0])
+        _cur55 = np.maximum(np.interp(_mm55[:, 1], _ty55, _cx55), 1.0)
+        _tg55 = np.interp(_mm55[:, 1], _ty55, _tx55)
+        _ew55 = ss(0.15, 0.95, _ax55 / _cur55) \
+            * ss(1552, 1580, _mm55[:, 1]) \
+            * (1.0 - ss(1678, 1705, _mm55[:, 1]))
+        _p55[:, 0] *= 1.0 + _s55 * (_tg55 / _cur55 - 1.0) * _ew55
+        _ax55 = np.abs(_p55[:, 0] * 1000.0)
+        if _wrap55:
+            _p55[:, 2] -= _wrap55 / 1000.0 \
+                * np.clip(_ax55 / 80.0, 0.0, 1.1) ** 2 \
+                * ss(20, 70, _mm55[:, 2]) \
+                * ss(1575, 1605, _mm55[:, 1]) \
+                * (1.0 - ss(1645, 1680, _mm55[:, 1]))
+        if np.abs(_p55 - _old55).max() > 0:
+            write_acc(_mp55["attributes"]["POSITION"], _p55.astype("f4"))
+            print("FACE_OVAL2", _mn55, "S", _s55, "wrap", _wrap55,
+                  "dxmax_mm", round(float(np.abs(_p55[:, 0] - _old55[:, 0]).max() * 1000), 1),
+                  "dzmin_mm", round(float((_p55[:, 2] - _old55[:, 2]).min() * 1000), 1))
+
 
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
