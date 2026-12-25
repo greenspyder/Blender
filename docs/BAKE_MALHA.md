@@ -665,6 +665,35 @@ Residual: parede olho-boca menor/plana, blush pontual, disco/
 lasca marrom na funda, boca repouso mancha rosa/pequena, olho
 neutro redondo, maos opening garra/palidas, lateral
 ride/amazon. Sem S25, 0.1 aberto, nao perfeito.
+**Olho neutro semicerrado (2026-12-25, sobre `03fda2f`, Lucas
+priorizou rosto quebrado/folha inteira/sem dose sutil; so o olho
+da Round25 do Gemini, sem boca/blush R25 -- blush local ja
+resolvido):** defeitos da folha inteira: olho neutro redondo/
+arregalado, parede olho-boca plana com faixa de blush de borda
+dura, nariz invisivel de frente/pontudo no perfil, boca repouso
+rosa/pequena, queixo/mandibula quadrados, franja capacete,
+disco/lasca marrom na funda. `HF_FACE_EYE_R25=1` (dose
+`HF_FACE_EYE_R25_W=0,36`) no bloco final do
+`fix_face_source_005hf.py`: bake parcial de
+`palpebra_semicerrada` em socket/eye/lash, target escalado por
+(1-w) = pos+dp invariante, posicao fechada de contato
+preservada; geometria pura, zero cor/normal, boca/blush/contato
+runtime/queixo intocados. Altura olho 26,64->20,33 mm (socket
+21,49->16,12, lash 21,01->16,02). Folha Godot real dois drives:
+semicerrado claro frente/perfil/3-4/funda/retirada, olho grande
+marrom visivel sem torto/bege, opening 0,00% (diff>12 neutra
+frente 0,85%, perfil 0,92%, 3/4 0,84%, funda frente 1,03%,
+retirada frente 1,13%). w=0,50 rejeitado: sonolento demais,
+iris cortada. GLB `fa0ab261b42fb13d6ecad016e2dae5c3`; rebake
+`A=0,22` default byte-identico duas vezes e
+`HF_FACE_EYE_R25=0` reproduz `caf392b9...` (`03fda2f`)
+byte-identico (gate dois sentidos). Medidas funda
+151,0/retirada 45,9 mm, lateral 0,05, dobra 90/2,49, shaft_r
+funda 28,9 mm intactas (29,8 fora aceito, nao encolhido);
+testes 7/7 PASS FAILURES 0, 0 SCRIPT ERROR. Residual: parede
+plana/faixa blush, nariz, boca rosa/pequena, queixo quadrado,
+franja capacete, disco/lasca funda, maos opening, lateral
+ride/amazon. Sem S25, 0.1 aberto, nao perfeito.
 **Blush rosa de verdade (2026-12-25, sobre `97a0f1c`, Lucas
 autorizou continuar sem parar nomeando a ponta; varG julgada em
 scratch/rosto-residual-2026-12-25 e integrada):** causa do blush

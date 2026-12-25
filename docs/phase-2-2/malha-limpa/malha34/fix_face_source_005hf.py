@@ -3749,6 +3749,57 @@ if E("FACE_BLUSH_PINK", 1.0):
         print("FACE_BLUSH_PINK", _mn40, "alpha_max", round(float(_c40[:, 3].max()), 3),
               "alpha_mean", round(float(_c40[:, 3].mean()), 3))
 
+
+# FACE_EYE_R25 (2026-12-25 local sobre 03fda2f, Lucas autorizou
+# continuar nomeando a ponta; SOMENTE o olho da Round25 do Gemini
+# sobre 97a0f1c, sem boca e sem blush da R25 -- blush ja resolvido
+# local em FACE_BLUSH_PINK, boca R25 fora desta rodada): olho
+# neutro redondo/aberto vs ref semicerrada. Bake parcial de
+# palpebra_semicerrada (default 0,36) em socket/eye/lash,
+# escalando o target por (1-w): pos+dp invariante, posicao fechada
+# de contato preservada. Geometria pura, zero cor/normal/material.
+# Boca.fonte/lips, rosto.blush/COLOR_0, contato runtime e queixo
+# intocados. HF_FACE_EYE_R25=0 reproduz 03fda2f (caf392b9)
+# byte-identico; dose via HF_FACE_EYE_R25_W.
+if E("FACE_EYE_R25", 1.0):
+    _eye41_w = E("FACE_EYE_R25_W", 0.36)
+    def _eye41_read(ai):
+        a = g["accessors"][ai]
+        bv = g["bufferViews"][a["bufferView"]]
+        off = bv.get("byteOffset", 0) + a.get("byteOffset", 0)
+        return np.frombuffer(buf, dtype=np.float32, count=a["count"] * 3, offset=off).reshape(-1, 3).copy()
+    def _eye41_write(ai, arr):
+        a = g["accessors"][ai]
+        bv = g["bufferViews"][a["bufferView"]]
+        off = bv.get("byteOffset", 0) + a.get("byteOffset", 0)
+        arr32 = np.ascontiguousarray(arr, dtype=np.float32)
+        buf[off:off + arr32.nbytes] = arr32.tobytes()
+        a["min"] = [float(v) for v in arr32.min(axis=0)]
+        a["max"] = [float(v) for v in arr32.max(axis=0)]
+    _eye41_mats = {"rosto.olho.claude.socket", "rosto.olho.claude.eye", "rosto.olho.claude.lash"}
+    _m41 = g["meshes"][HEAD]
+    _tn41 = _m41.get("extras", {}).get("targetNames", [])
+    _ti41 = _tn41.index("palpebra_semicerrada") if "palpebra_semicerrada" in _tn41 else -1
+    _stats41 = []
+    if _eye41_w > 0.0 and _ti41 >= 0:
+        for _pr41 in _m41["primitives"]:
+            _mn41 = g["materials"][_pr41["material"]].get("name", "") if "material" in _pr41 else ""
+            if _mn41 not in _eye41_mats:
+                continue
+            if "targets" not in _pr41 or _ti41 >= len(_pr41["targets"]) or "POSITION" not in _pr41["targets"][_ti41]:
+                continue
+            _pos41 = _eye41_read(_pr41["attributes"]["POSITION"])
+            _dp41 = _eye41_read(_pr41["targets"][_ti41]["POSITION"])
+            _h041 = float((_pos41[:, 1].max() - _pos41[:, 1].min()) * 1000.0)
+            _shift41 = _eye41_w * _dp41
+            _pos241 = _pos41 + _shift41
+            _eye41_write(_pr41["attributes"]["POSITION"], _pos241)
+            _eye41_write(_pr41["targets"][_ti41]["POSITION"], _dp41 - _shift41)
+            _h141 = float((_pos241[:, 1].max() - _pos241[:, 1].min()) * 1000.0)
+            _stats41.append((_mn41.split(".")[-1], round(_h041, 2), round(_h141, 2),
+                             round(float(_shift41[:, 1].min() * 1000.0), 2)))
+    print("FACE_EYE_R25 w=", _eye41_w, "eye=", _stats41)
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
