@@ -314,6 +314,36 @@ SCRIPT ERROR. Residual: parede olho–boca ainda longa,
 disco/lasca marrom na funda, boca repouso mancha rosa,
 franja placa/dentada, mãos opening garra/pálidas,
 lateral ride/amazon. Sem S25, 0.1 aberto.
+**Bochecha baixa cheia local (2026-12-24, sobre
+`621a79b`, Lucas: rosto redondo pelas refs, formato no
+bake, Helium nao melhora o rosto):**
+`HF_FACE_LOW_CHEEK=1` geometria pura no
+`fix_face_source_005hf.py`: residual parede olho-boca
+longa/plana; medido olho y=1635-1660, boca ~1584-1600,
+bochecha z~142 mm vs centro/nariz z~160 mm em y=1620,
+largura ja 98-101 mm (alargar mais = quadrado) e maca
+ALTA dz e teto provado. Rota: massa da bochecha BAIXA
+junto a boca como nas refs, campo cortado y<=1632
+(abaixo do olho): dose default 1,25 = dz +10,0 mm,
+dx +7,5 mm/lado, dy +2,5 mm, trava olho y>=1632,
+centro nariz/boca |x|<=28 mm sem dz, teto z=152 mm,
+zero cor/normal (blush conforma). Dose 0,75 sutil e
+1,75 bojo/perfil pesado rejeitadas na folha. Folha
+ref/base/atual Godot real dois drives: bochecha
+visivelmente cheia/redonda frente/3-4/funda/retirada,
+parede menos plana, olho intacto sem risco branco,
+opening 0,00% (diff>12 neutra 0,87%, funda frente
+1,99%, retirada 1,63%). GLB
+`00049eef6082287f67eb678e7cb56fc5`; rebake `A=0,22`
+default byte-identico (duas vezes, igual a variante
+julgada) e `HF_FACE_LOW_CHEEK=0` reproduz
+`ca594e2b...` (`621a79b`, gate dois sentidos). Medidas
+funda 151,0/retirada 45,9 mm, lateral 0,05, dobra
+90/2,49, shaft_r funda 28,9 mm intactas. Residual:
+parede ainda longa (menor), disco/lasca marrom na
+funda, boca repouso mancha rosa, franja placa/dentada,
+maos opening garra/palidas, lateral ride/amazon. Sem
+S25, 0.1 aberto.
 **Franja fundida + repouso fino (2026-12-24, fonte98 sobre
 `98ea818`):** `MINT_FRINGE_SEP` 0,35→0,15, `FRINGE3_TIP`
 0,004→0,002, `MINT_FRINGE_TRIM` 0,003→0,0015 (dentes da franja

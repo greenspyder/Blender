@@ -3087,6 +3087,52 @@ if E("FACE_CHIN_ARC", 1.0):
               "xmax_mm", round(float(np.abs(_p27[:, 0]).max() * 1000.0), 2),
               "ymin_mm", round(float(_p27[:, 1].min() * 1000.0), 2))
 
+# ---------------------------------------------------------------------------
+# FACE_LOW_CHEEK (2026-12-24 local sobre 621a79b, Lucas: rosto redondo
+# pelas refs, formato no bake, Helium nao melhora): GEOMETRIA PURA.
+# Residual principal: parede olho-boca longa/plana. Medido: olho
+# y=1635-1660, boca ~1584-1600, bochecha z~142 mm vs centro/nariz
+# z~160 mm em y=1620, largura ja 98-101 mm em y=1580-1630 (alargar
+# mais = quadrado). Maca ALTA dz (centro y=1622) e teto provado:
+# risco branco + olho torto. Rota nova: massa da bochecha BAIXA, junto
+# a boca como nas refs (bochecha cheia ate a boca), campo cortado em
+# y<=1632 (abaixo do olho, sem cisalhar palpebra): dz +8 mm, dx +6 mm,
+# dy +2 mm (massa sobe encurtando a leitura da parede) na dose 1; default 1.25.
+# Travas: olho y>=1632 intocado, centro nariz/boca |x|<=28 mm sem dz,
+# queixo sem avanco, teto z=152 mm, zero cor/normal (blush conforma).
+# Contato segue runtime. HF_FACE_LOW_CHEEK=0 reproduz 621a79b
+# (ca594e2b) byte-identico.
+if E("FACE_LOW_CHEEK", 1.0):
+    _dose28 = E("FACE_LOW_CHEEK_DOSE", 1.25)  # dose 1.25 julgada na folha (dz 10,0/dx 7,5 mm); 0.75 sutil, 1.75 bojo/perfil pesado
+    for _mp28 in g["meshes"][HEAD]["primitives"]:
+        _mn28 = g["materials"][_mp28["material"]].get("name", "") if "material" in _mp28 else ""
+        if _mn28 not in ("skin.face.003", "rosto.blush"):
+            continue
+        _p28 = acc(_mp28["attributes"]["POSITION"]).astype(np.float64)
+        _ax28 = np.abs(_p28[:, 0]); _yy28 = _p28[:, 1]; _zz28 = _p28[:, 2]
+        _sgn28 = np.where(_p28[:, 0] >= 0.0, 1.0, -1.0)
+        _wz28 = ss(0.050, 0.090, _zz28) * (1.0 - ss(0.145, 0.160, _zz28))
+        _low28 = np.exp(-0.5 * ((_yy28 - 1.605) / 0.022) ** 2) \
+            * np.exp(-0.5 * ((_ax28 - 0.055) / 0.040) ** 2) \
+            * ss(1.572, 1.588, _yy28) * (1.0 - ss(1.616, 1.632, _yy28)) \
+            * ss(0.028, 0.042, _ax28) * _wz28
+        _dz28 = 0.008 * _dose28 * _low28
+        _dx28 = 0.006 * _dose28 * _low28
+        _dy28 = 0.002 * _dose28 * _low28
+        _lk28 = (_yy28 >= 1.632)
+        _dx28[_lk28] = 0.0; _dy28[_lk28] = 0.0; _dz28[_lk28] = 0.0
+        _old28 = _p28.copy()
+        _p28[:, 0] += _sgn28 * _dx28
+        _p28[:, 1] += _dy28
+        _p28[:, 2] = np.where(_dz28 > 0.0, np.minimum(_p28[:, 2] + _dz28, 0.152), _p28[:, 2])
+        _mv28 = int((np.abs(_p28 - _old28).max(axis=1) > 1e-4).sum())
+        write_acc(_mp28["attributes"]["POSITION"], _p28.astype("f4"))
+        print("FACE_LOW_CHEEK", _mn28, "verts", _mv28,
+              "max_dx_mm", round(float(_dx28.max() * 1000.0), 2),
+              "max_dz_mm", round(float((_p28[:, 2] - _old28[:, 2]).max() * 1000.0), 2),
+              "max_dy_mm", round(float(_dy28.max() * 1000.0), 2),
+              "xmax_mm", round(float(np.abs(_p28[:, 0]).max() * 1000.0), 2))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
