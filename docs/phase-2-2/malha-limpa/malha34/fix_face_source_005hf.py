@@ -3711,6 +3711,44 @@ if E("FACE_FRINGE_CAP", 1.0):
           "z_mm", round(float(_verts38[:, 2].min() * 1000)),
           round(float(_verts38[:, 2].max() * 1000)))
 
+# ---------------------------------------------------------------------------
+# FACE_BLUSH_PINK (2026-12-25 local sobre 97a0f1c, Lucas autorizou
+# continuar sem parar nomeando a ponta; varG julgada em
+# scratch/rosto-residual-2026-12-25): causa do blush pontual/palido
+# provada na fonte -- COLOR_0 rgb=1,1,1 no disco e o runtime
+# (pose_stage_core) usa vertex_color_use_as_albedo com albedo branco
+# alpha 0,5, entao o rosa do material era anulado e o blush lia
+# mancha branca translucida; dose de alpha so piorava a mascara
+# (varA/B/C brancas rejeitadas). Correcao na fonte: rgb do COLOR_0
+# vira o rosa linear do material (0,955/0,296/0,307), alpha em
+# plato largo 0,40*(1-r2)^0,45 (media 0,06->0,126, faixa sob o olho
+# ate o nariz como a ref, sem mascara) e disco +2 mm em Z p/ a pele
+# nao furar o plato (buracos brancos da varE). Rejeitados: D so rgb
+# (pontual), E plato sem lift (furado), F faixa 0,50/rosa forte
+# (mascara vermelha, teto BEAUTY7), H alpha original x1,3 (menor).
+# Olho/boca/contato runtime intocados, queixo nao avanca.
+# HF_FACE_BLUSH_PINK=0 reproduz 97a0f1c (05eb10c1) byte-identico.
+if E("FACE_BLUSH_PINK", 1.0):
+    for _mp40 in g["meshes"][HEAD]["primitives"]:
+        _mn40 = g["materials"][_mp40["material"]].get("name", "") if "material" in _mp40 else ""
+        if _mn40 != "rosto.blush" or "COLOR_0" not in _mp40["attributes"]:
+            continue
+        _p40 = acc(_mp40["attributes"]["POSITION"]).astype(np.float64)
+        _c40 = acc(_mp40["attributes"]["COLOR_0"]).astype(np.float64)
+        _cx40 = (_p40[:, 0].min() + _p40[:, 0].max()) / 2
+        _rx40 = (_p40[:, 0].max() - _p40[:, 0].min()) / 2
+        _cy40 = (_p40[:, 1].min() + _p40[:, 1].max()) / 2
+        _ry40 = (_p40[:, 1].max() - _p40[:, 1].min()) / 2
+        _r240 = np.clip(((_p40[:, 0] - _cx40) / _rx40) ** 2
+                        + ((_p40[:, 1] - _cy40) / _ry40) ** 2, 0, 1)
+        _c40[:, :3] = (0.955, 0.296, 0.307)
+        _c40[:, 3] = E("FACE_BLUSH_ALPHA", 0.40) * (1.0 - _r240) ** 0.45
+        _p40[:, 2] += E("FACE_BLUSH_ZLIFT", 0.002)
+        write_acc(_mp40["attributes"]["POSITION"], _p40.astype("f4"))
+        write_acc(_mp40["attributes"]["COLOR_0"], _c40.astype("f4"))
+        print("FACE_BLUSH_PINK", _mn40, "alpha_max", round(float(_c40[:, 3].max()), 3),
+              "alpha_mean", round(float(_c40[:, 3].mean()), 3))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

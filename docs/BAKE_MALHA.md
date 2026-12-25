@@ -665,6 +665,36 @@ Residual: parede olho-boca menor/plana, blush pontual, disco/
 lasca marrom na funda, boca repouso mancha rosa/pequena, olho
 neutro redondo, maos opening garra/palidas, lateral
 ride/amazon. Sem S25, 0.1 aberto, nao perfeito.
+**Blush rosa de verdade (2026-12-25, sobre `97a0f1c`, Lucas
+autorizou continuar sem parar nomeando a ponta; varG julgada em
+scratch/rosto-residual-2026-12-25 e integrada):** causa do blush
+pontual/palido provada na fonte -- COLOR_0 rgb=1,1,1 no disco e o
+runtime usa vertex_color_use_as_albedo com albedo branco alpha
+0,5, anulando o rosa do material (lia mancha branca; dose de
+alpha so piorava a mascara, varA/B/C brancas rejeitadas).
+`HF_FACE_BLUSH_PINK=1` no bloco final do
+`fix_face_source_005hf.py`: rgb do COLOR_0 vira o rosa linear do
+material (0,955/0,296/0,307), alpha em plato largo
+0,40*(1-r2)^0,45 (media 0,06->0,126, faixa sob o olho ate o nariz
+como a ref) e disco +2 mm em Z p/ a pele nao furar o plato.
+Rejeitados: D so rgb (pontual), E plato sem lift (furado
+branco), F faixa 0,50/rosa forte (mascara vermelha, teto
+BEAUTY7), H alpha original x1,3 (ganho menor). Folha ref/base/
+atual Godot real dois drives, mesma camera, body_010 oculto:
+blush rosa largo frente/perfil/3-4/funda/retirada sem mascara
+nem placa, olho grande/semicerrado intacto, opening 0,00%
+(diff>12 neutra frente 2,65%, perfil 3,34%, 3/4 2,67%, funda
+frente 2,71%, retirada frente 3,29%). GLB
+`caf392b9cd2689bba960156061a260bc`; rebake `A=0,22` default
+byte-identico duas vezes e `HF_FACE_BLUSH_PINK=0` reproduz
+`05eb10c1...` (`97a0f1c`) byte-identico (gate dois sentidos).
+Medidas funda 151,0/retirada 45,9 mm, lateral 0,05, dobra
+90/2,49, shaft_r funda 28,9 mm intactas (limite 29,8 fora
+aceito, nao encolhido); testes 7/7 PASS FAILURES 0, 0 SCRIPT
+ERROR. Residual: parede olho-boca menor/plana, disco/lasca
+marrom na funda, boca repouso mancha rosa/pequena, olho neutro
+redondo, maos opening garra/palidas, lateral ride/amazon. Sem
+S25, 0.1 aberto, nao perfeito.
 **Franja fundida + repouso fino (2026-12-24, fonte98 sobre
 `98ea818`):** `MINT_FRINGE_SEP` 0,35→0,15, `FRINGE3_TIP`
 0,004→0,002, `MINT_FRINGE_TRIM` 0,003→0,0015 (dentes da franja
