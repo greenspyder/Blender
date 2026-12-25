@@ -3993,6 +3993,170 @@ if E("FACE_CHIN_MOUTH", 1.0):
                           "verts", int((np.abs(_p43 - _old43).max(axis=1) > 1e-4).sum()),
                           "ymin_mm", round(float(_p43[:, 1].min() * 1000), 1))
 
+# ---------------------------------------------------------------------------
+# FACE_SIDE_FRAME (2026-12-25 local sobre 6393a06, Lucas autorizou
+# continuar sem parar; folha em scratch/rosto-boca-disco-2026-12-25):
+# defeitos da folha inteira: franja capacete sem moldura lateral --
+# na ref o cabelo emoldura a bochecha ate a mandibula, no jogo a
+# parede larga/palida fica exposta e o cabelo lateral cai atras do
+# ombro; boca repouso rosa/pequena, disco/lasca marrom na funda,
+# parede olho-boca plana. Massa de cabelo autorada na fonte (mesma
+# familia do cap de franja aceito, nao dose de lock nem remendo de
+# pose): painel lateral por lado seguindo a superficie da pele
+# (skin_z+9 mm), borda interna em ponta de mecha descendo ao lado
+# da bochecha, pontas periodicas na borda inferior, topo fundido
+# na massa da franja. Olho (xmax 61 mm) fora do painel (xin>=62),
+# boca/blush central/contato runtime intocados.
+# HF_FACE_SIDE_FRAME=0 reproduz 6393a06 (43185ab5) byte-identico;
+# doses _LEN (comprimento da ponta), _XIN/_XOUT (mm), _ZLIFT.
+# JULGAMENTO folha Godot real dois drives: A painel atras da
+# bochecha (ZLIFT 0) sutil 0,52% neutra frente; B LEN 1,4 barra
+# preta ate a mandibula; C XIN 66 sutil; E ZLIFT 0,04 lascas
+# pretas furando a bochecha na funda -- rejeitadas. Entra D:
+# LEN 1,2 + ZLIFT 0,025 (ponta y1530, zmax 130) -- mecha lateral
+# emoldura bochecha/mandibula frente/3-4/funda/retirada sem
+# lasca, olho/boca intactos, diff>12 neutra frente 0,80%,
+# perfil 0,46%, 3/4 0,96%, funda frente 0,34%, opening 0,00%,
+# medidas intactas. GLB e442fafb.
+if E("FACE_SIDE_FRAME", 1.0):
+    _len44 = E("FACE_SIDE_FRAME_LEN", 1.2)
+    _xin44 = E("FACE_SIDE_FRAME_XIN", 62.0) / 1000.0
+    _xout44 = E("FACE_SIDE_FRAME_XOUT", 94.0) / 1000.0
+    _skin44 = acc(g["meshes"][HEAD]["primitives"][0]["attributes"]["POSITION"]).astype(np.float64)
+    _skin44 = _skin44[_skin44[:, 2] > 0.02]
+    _hairp44 = g["meshes"][HAIRF]["primitives"][0]
+    _hair44 = acc(_hairp44["attributes"]["POSITION"]).astype(np.float64)
+    _jnt44 = acc(_hairp44["attributes"]["JOINTS_0"])
+    _wgt44 = acc(_hairp44["attributes"]["WEIGHTS_0"])
+
+    def _skin_z44(x, y):
+        _d = ((_skin44[:, 0] - x) / 0.012) ** 2 + ((_skin44[:, 1] - y) / 0.012) ** 2
+        _idx = np.argsort(_d)[:40]
+        _w = np.exp(-_d[_idx] * 2.0)
+        return float((_skin44[_idx, 2] * _w).sum() / _w.sum())
+
+    for _s44 in (1.0, -1.0):
+        _xs44 = np.linspace(_xin44, _xout44, 13)
+        _rows44 = 16
+        _verts44 = []
+        for _xa44 in _xs44:
+            _tip44 = (0.5 + 0.5 * np.cos(2.0 * np.pi * _xa44 / 0.018)) ** 1.5
+            _bot44 = 1.625 - _len44 * 0.075 * np.exp(-((_xa44 - (_xin44 + 0.006)) / 0.016) ** 2) \
+                + 0.030 * ss(_xin44 + 0.018, _xout44, _xa44) - 0.008 * _tip44
+            for _iy44 in range(_rows44):
+                _f44 = _iy44 / (_rows44 - 1)
+                _y44 = _bot44 + (1.720 - _bot44) * _f44
+                _z44 = _skin_z44(_s44 * _xa44, _y44) + 0.009 * (1.0 - 0.4 * _f44) \
+                    + 0.0015 * _tip44 * (1.0 - _f44) \
+                    + E("FACE_SIDE_FRAME_ZLIFT", 0.025) * (1.0 - 0.55 * _f44) \
+                    * (1.0 - ss(_xin44 + 0.014, _xout44, _xa44))
+                _verts44.append([_s44 * _xa44, _y44, _z44])
+        _verts44 = np.array(_verts44)
+        _rawz44 = _verts44[:, 2].copy()
+        _V44 = _verts44.reshape(len(_xs44), _rows44, 3)
+        for _ in range(3):
+            _Z44 = _V44[:, :, 2].copy()
+            _Z44[1:-1] = (_V44[:-2, :, 2] + 2 * _V44[1:-1, :, 2] + _V44[2:, :, 2]) / 4
+            _Z44[:, 1:-1] = (_V44[:, :-2, 2] + 2 * _V44[:, 1:-1, 2] + _V44[:, 2:, 2]) / 4
+            _V44[:, :, 2] = _Z44
+        _verts44 = _V44.reshape(-1, 3)
+        _verts44[:, 2] = np.maximum(_verts44[:, 2], _rawz44 - 0.001)
+        _idx44 = []
+        for _ix44 in range(len(_xs44) - 1):
+            for _iy44 in range(_rows44 - 1):
+                _a44 = _ix44 * _rows44 + _iy44
+                _b44 = (_ix44 + 1) * _rows44 + _iy44
+                _idx44 += [_a44, _b44, _a44 + 1, _b44, _b44 + 1, _a44 + 1]
+        _idx44 = np.array(_idx44, dtype=np.uint32)
+        _nrm44 = np.zeros_like(_verts44)
+        _tri44 = _verts44[_idx44.reshape(-1, 3)]
+        _fn44 = np.cross(_tri44[:, 1] - _tri44[:, 0], _tri44[:, 2] - _tri44[:, 0])
+        for _k44 in range(3):
+            np.add.at(_nrm44, _idx44.reshape(-1, 3)[:, _k44], _fn44)
+        _ln44 = np.linalg.norm(_nrm44, axis=1, keepdims=True)
+        _nrm44 = _nrm44 / np.maximum(_ln44, 1e-9)
+        if float((_nrm44 * np.array([_s44, 0.0, 0.5])).sum()) < 0:
+            _nrm44 = -_nrm44
+            _idx44 = _idx44.reshape(-1, 3)[:, ::-1].ravel()
+        _j44 = []
+        _w44 = []
+        for _v44 in _verts44:
+            _i44 = int(np.argmin(((_hair44 - _v44) ** 2).sum(1)))
+            _j44.append(_jnt44[_i44])
+            _w44.append(_wgt44[_i44])
+        g["meshes"][HAIRF]["primitives"].append(dict(
+            attributes=dict(
+                POSITION=add_acc(_verts44.astype(np.float32), "VEC3", 5126),
+                NORMAL=add_acc(_nrm44.astype(np.float32), "VEC3", 5126),
+                JOINTS_0=add_acc(np.array(_j44, dtype=np.uint16), "VEC4", 5123),
+                WEIGHTS_0=add_acc(np.array(_w44, dtype=np.float32), "VEC4", 5126),
+                COLOR_0=add_acc(np.ones((len(_verts44), 4), dtype=np.float32), "VEC4", 5126),
+            ),
+            indices=add_acc(_idx44, "SCALAR", 5125),
+            material=_hairp44["material"],
+        ))
+        print("FACE_SIDE_FRAME side", int(_s44), "len", _len44,
+              "xin_mm", round(_xin44 * 1000), "xout_mm", round(_xout44 * 1000),
+              "ymin_mm", round(float(_verts44[:, 1].min() * 1000), 1),
+              "z_mm", round(float(_verts44[:, 2].min() * 1000)),
+              round(float(_verts44[:, 2].max() * 1000)))
+
+# ---------------------------------------------------------------------------
+# FACE_SKIN_SMOOTH (2026-12-25 local sobre 6393a06, mesma folha):
+# parede olho-boca le mancha retangular rosa/branca -- COLOR_0 da
+# skin.face.003 com outliers (min 0,15, media 0,81) e o rosto roda
+# UNSHADED + cor por vertice, entao a mancha e detalhe de
+# superficie assado, nao forma: suaviza COLOR_0 espacialmente
+# (media de vizinhos em 14 mm) so na frente do rosto, sem mover
+# vertice (silhueta/selo/medidas intactos), labio/blush/olho em
+# prims proprias intocados. HF_FACE_SKIN_SMOOTH=0 reproduz
+# 6393a06 byte-identico (com SIDE_FRAME=0); dose = blend.
+if E("FACE_SKIN_SMOOTH_PCT", 0.0):
+    _blend45 = E("FACE_SKIN_SMOOTH_PCT", 0.0) / 100.0
+    _mp45 = g["meshes"][HEAD]["primitives"][0]
+    _p45 = acc(_mp45["attributes"]["POSITION"]).astype(np.float64)
+    _c45 = acc(_mp45["attributes"]["COLOR_0"]).astype(np.float64)
+    _old45 = _c45.copy()
+    _mask45 = (_p45[:, 1] > 1.525) & (_p45[:, 1] < 1.685) & (_p45[:, 2] > 0.03)
+    _idx45 = np.where(_mask45)[0]
+    _q45 = _p45[_idx45]
+    _cell45 = np.floor(_q45 / 0.012).astype(np.int64)
+    _key45 = (_cell45[:, 0] + 64) * 100000 + (_cell45[:, 1] - 100) * 1000 + (_cell45[:, 2] + 64)
+    _uk45, _inv45 = np.unique(_key45, return_inverse=True)
+    _sum45 = np.zeros((len(_uk45), _c45.shape[1]))
+    np.add.at(_sum45, _inv45, _c45[_idx45])
+    _cnt45 = np.bincount(_inv45).astype(np.float64)
+    _mean45 = _sum45 / _cnt45[:, None]
+    # media das celulas vizinhas (3x3x3) via mapa chave->linha
+    _pos45 = {int(k): i for i, k in enumerate(_uk45)}
+    _cellu45 = np.zeros((len(_uk45), 3), dtype=np.int64)
+    _cellu45[_inv45] = _cell45
+    _smu45 = _mean45.copy()
+    for _i45 in range(len(_uk45)):
+        _acc45 = _mean45[_i45] * 2.0
+        _n45 = 2.0
+        for _dx45 in (-1, 0, 1):
+            for _dy45 in (-1, 0, 1):
+                for _dz45 in (-1, 0, 1):
+                    if _dx45 == _dy45 == _dz45 == 0:
+                        continue
+                    _k45 = int((_cellu45[_i45, 0] + _dx45 + 64) * 100000
+                               + (_cellu45[_i45, 1] + _dy45 - 100) * 1000
+                               + (_cellu45[_i45, 2] + _dz45 + 64))
+                    _j45 = _pos45.get(_k45)
+                    if _j45 is not None:
+                        _acc45 += _mean45[_j45]
+                        _n45 += 1.0
+        _smu45[_i45] = _acc45 / _n45
+    _sm45 = _smu45[_inv45]
+    _c45[_idx45] = (1.0 - _blend45) * _c45[_idx45] + _blend45 * _sm45
+    write_acc(_mp45["attributes"]["COLOR_0"], _c45.astype("f4"))
+    print("FACE_SKIN_SMOOTH blend", _blend45, "verts", int(_mask45.sum()),
+          "color_min", round(float(_old45[_idx45].min()), 3),
+          "->", round(float(_c45[_idx45].min()), 3),
+          "std", round(float(_old45[_idx45].std()), 3),
+          "->", round(float(_c45[_idx45].std()), 3))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

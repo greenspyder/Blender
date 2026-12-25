@@ -700,6 +700,36 @@ Residual: queixo ainda longo/palido, boca repouso rosa/pequena,
 franja capacete, disco/lasca funda, blush agora discreto,
 maos opening, lateral ride/amazon. Sem S25, 0.1 aberto, nao
 perfeito.
+**Moldura lateral do cabelo (2026-12-25, sobre `6393a06`
+autorizado por Lucas, foco boca/disco/parede/franja, um residual):**
+defeitos da folha inteira: franja capacete sem moldura lateral
+(ref emoldura a bochecha ate a mandibula; jogo expoe parede
+larga/palida, cabelo lateral atras do ombro), boca repouso
+rosa/pequena, disco/lasca marrom na funda, parede olho-boca
+plana/manchada. Entra `HF_FACE_SIDE_FRAME=1` (bloco final do
+`fix_face_source_005hf.py`, massa de cabelo autorada na fonte,
+familia do cap aceito): painel por lado seguindo a pele
+(skin_z+9 mm), ponta de mecha interna descendo a y1530 ao lado
+da bochecha (LEN 1,2), ZLIFT 0,025 poe a mecha a frente do
+plano da bochecha (zmax 130); olho xmax 61 fora do painel
+(xin 62), boca/contato runtime intocados. Folha Godot real dois
+drives: moldura limpa frente/3-4/funda/retirada, sem lasca
+(diff>12 neutra frente 0,80%, perfil 0,46%, 3/4 0,96%, funda
+frente 0,34%, retirada frente 0,39%, opening 0,00%).
+Rejeitadas: painel atras da bochecha sutil 0,52%; LEN 1,4 barra
+preta; XIN 66 sutil; ZLIFT 0,04 lascas pretas furando a
+bochecha na funda; `HF_FACE_SKIN_SMOOTH_PCT` 65/92 (suavizar
+COLOR_0 da pele) sutil 0,07%/0,19% -- mancha e o disco de
+blush, nao a pele; default 0. GLB
+`e442fafb2447c43590e7bb386f9f9ade`; rebake `A=0,22` default
+byte-identico duas vezes e `HF_FACE_SIDE_FRAME=0` reproduz
+`43185ab5...` (`6393a06`) byte-identico (gate dois sentidos).
+Medidas funda 151,0/retirada 45,9 mm, lateral 0,05, dobra
+90/2,49, shaft_r funda 28,9 mm intactas (29,8 fora aceito, nao
+encolhido). Testes SceneTree 7/7 FAILURES 0, 0 SCRIPT ERROR.
+Residual: boca repouso rosa/pequena, disco/lasca funda, parede
+plana/manchada (blush), franja capacete residual, maos opening,
+lateral ride/amazon. Sem S25, 0.1 aberto, nao perfeito.
 **Queixo oval curto (2026-12-25, sobre `e77f4e4` autorizado
 por Lucas, foco queixo/boca/disco/parede, um residual):**
 defeitos da folha inteira: queixo longo/palido/retangular
