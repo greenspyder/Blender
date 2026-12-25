@@ -769,6 +769,42 @@ residual, perfil parede/espinho de queixo, boca repouso
 rosa/pequena, disco/lasca marrom na funda, parede/blush
 retangular, maos opening garra/palidas, lateral ride/
 amazon. Sem S25, 0.1 aberto, nao perfeito.
+**Curva continua 4 -- moldura superior + rosto curto/redondo
+(2026-12-25, sobre `b0ef18c` autorizado por Lucas: ainda rosto
+quadrado, pontes retas, degraus -- redondo; folha em
+scratch/rosto-curva4-2026-12-25):** diagnostico medido
+(skin.face.003): ombro dx/10mm +8,6/+8,7/+7,5 ate y1610 e para
+brusco +0,8/+1,6/-2,2, pinca de tempora -5,3/-8,7 y1670-1680
+com salto +2,9/+5,2 y1700-1710, parede da testa plato z143-145
+y1660-1680, franja x+-75 z158 prateleira com borda inferior
+reta, moldura lateral x54-98 reta. `HF_FACE_CURVE4=1` geometria
+pura no bloco final do `fix_face_source_005hf.py`: wrap
+cilindrico da franja (laterais recuam dz ate -30 mm com |x|^2),
+borda inferior em arco escalopado (sobe ate ~16 mm), moldura
+lateral em oval (pontas pra dentro dx ate 9,9 mm) com wrap z,
+ombro/tempora pra alvo gaussiano C-infinito faixa y1585-1735
+(dose 1,3, dx ate 10,2 mm, blush conforma), testa em arco
+convexo de perfil (recuo ate -4,7 mm medido), rosto inferior
+mais largo (+9 mm na borda, janela seno y1535-1645) e queixo
+sobe 10 mm sem avancar +Z (rosto curto/redondo). Olho/boca/
+nariz/morphs e contato runtime intocados, zero cor/normal.
+Folha Godot real dois drives: frente/3-4/perfil mais redondos,
+franja sem linha reta, olho grande semicerrado intacto,
+opening 0,00% (diff>12 neutra frente 1,91%, perfil 2,02%,
+3/4 2,14%, funda frente 2,54%, funda perfil 3,52%, retirada
+frente 2,31%). Rejeitadas: A/B/C so moldura superior sutil
+(diff 0,3-1,2%); E forte demais (bochecha hamster, xmax
+92 mm). GLB `4ddf7d3c88b774bf7716ccc144df92a4`; rebake
+`A=0,22` default byte-identico ao julgado (env da variante D
+== defaults, cmp limpo) e `HF_FACE_CURVE4=0` reproduz
+`4db0f1ba...` (`b0ef18c`, gate dois sentidos). Medidas funda
+151,0/retirada 45,9 mm, lateral 0,05, dobra 90/2,49, shaft_r
+funda 28,9 intactas (29,8 fora aceito, nao encolhido). Testes
+SceneTree 7/7 FAILURES 0, 0 SCRIPT ERROR. Residual: disco/
+lasca marrom na funda, boca de repouso rosa/pequena, blush
+retangular, perfil espinho de queixo, franja capacete
+residual, maos opening garra/palidas, lateral ride/amazon.
+Sem S25, 0.1 aberto, nao perfeito.
 **Curva continua 2 -- fundo em U + taper eliptico (2026-12-25,
 sobre `1dc7c5e` autorizado por Lucas: rosto ainda quadrado,
 pontes retas, degraus; folha em

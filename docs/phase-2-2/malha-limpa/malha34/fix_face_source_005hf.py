@@ -4475,6 +4475,126 @@ if E("FACE_CURVE3", 1.0):
                   "dymax_mm", round(float(np.abs(_p49[:, 1] - _old49[:, 1]).max() * 1000), 1),
                   "dzmin_mm", round(float((_p49[:, 2] - _old49[:, 2]).min() * 1000), 1))
 
+# ---------------------------------------------------------------------------
+# FACE_CURVE4 (2026-12-25 local sobre b0ef18c, Lucas: ainda rosto
+# quadrado, pontes retas, degraus -- redondo). Diagnostico medido
+# na fonte (skin.face.003, folha scratch/rosto-curva4-2026-12-25):
+# ombro da bochecha dx/10mm +8,6/+8,7/+7,5 ate y1610 e para brusco
+# +0,8/+1,6/-2,2 (degrau de ombro), pinca de tempora -5,3/-8,7 em
+# y1670-1680 e salto pra fora +2,9/+5,2 em y1700-1710 (degrau do
+# cranio); perfil parede da testa plato z143-145 em y1660-1680;
+# franja prim1 x+-75 z ate 158 (prateleira 13 mm a frente da pele)
+# com borda inferior reta em y~1636 = linha horizontal do capacete;
+# moldura lateral x54-98 reta vertical. Um residual: moldura
+# superior quadrada (franja+tempora+ombro). Mecanismo novo:
+# wrap cilindrico da franja (laterais recuam em z com |x|^2, a
+# frente vira cilindro, nao placa), borda inferior em arco
+# escalopado (sobe nas laterais, ondas de mecha), moldura lateral
+# curvada em oval (pontas pra dentro, meio pra fora) com wrap z,
+# ombro/tempora redistribuidos pra alvo gaussiano C-infinito so na
+# faixa y1590-1720 (janela seno, sem tocar boca/olho), testa em
+# arco convexo de perfil (recuo crescente com y). Geometria pura,
+# zero cor/normal; olho/boca/nariz/morphs e contato runtime
+# intocados, queixo nunca avanca. HF_FACE_CURVE4=0 reproduz
+# b0ef18c (4db0f1ba) byte-identico. Tambem: rosto inferior mais
+# largo (+9 mm na borda y1535-1645, janela seno) e queixo sobe
+# 10 mm (rosto curto/redondo, sem avancar +Z).
+# JULGAMENTO folha Godot real dois drives: A/B/C so moldura
+# superior sutil (diff 0,3-1,2%, rejeitadas); E forte demais
+# (bochecha hamster, xmax 92 mm, rejeitada); D default
+# (1,3/30/24/20/20/9/10) entra -- frente/3-4/perfil mais
+# redondos, franja escalopada sem linha reta, queixo curto,
+# olho grande semicerrado intacto, opening 0,00%, diff>12
+# neutra frente 1,91%, perfil 2,02%, 3/4 2,14%, funda 2,54%,
+# retirada 2,31%. GLB 4ddf7d3c. Residual: disco funda, boca
+# repouso rosa, blush retangular, perfil espinho de queixo.
+if E("FACE_CURVE4", 1.0):
+    _dose50 = E("FACE_CURVE4_DOSE", 1.3)
+    _wrap50 = E("FACE_CURVE4_FRINGE_WRAP", 30.0)
+    _arc50 = E("FACE_CURVE4_FRINGE_ARC", 24.0)
+    _frame50 = E("FACE_CURVE4_FRAME", 20.0)
+    _prof50 = E("FACE_CURVE4_PROFILE", 20.0)
+    _lower50 = E("FACE_CURVE4_LOWER", 9.0)
+    _lift50 = E("FACE_CURVE4_CHIN_LIFT", 10.0)
+    _skinp50 = g["meshes"][HEAD]["primitives"][0]
+    _skin50 = acc(_skinp50["attributes"]["POSITION"]).astype(np.float64) * 1000.0
+    _bands50 = np.arange(1525, 1785, 5, dtype=np.float64)
+    _xmax50 = np.zeros(len(_bands50))
+    for _i50, _y50 in enumerate(_bands50):
+        _m50 = (_skin50[:, 1] >= _y50) & (_skin50[:, 1] < _y50 + 5)
+        _xmax50[_i50] = np.abs(_skin50[_m50, 0]).max() if _m50.sum() > 2 else 0.0
+    _nz50 = _xmax50 > 0
+    _xmax50 = np.interp(_bands50, _bands50[_nz50], _xmax50[_nz50])
+    _xmax50 = np.convolve(np.pad(_xmax50, 3, mode="edge"),
+                          np.ones(7) / 7.0, mode="valid")
+    print("FACE_CURVE4 xmax_antes", [round(float(v), 1) for v in _xmax50[::2]])
+
+    def _target50(ymm):
+        _d50 = ymm - 1638.0
+        _sig50 = np.where(_d50 < 0, 98.0, 108.0)
+        return 82.0 * np.exp(-0.5 * (_d50 / _sig50) ** 2)
+
+    for _mp50 in g["meshes"][HEAD]["primitives"]:
+        _mn50 = g["materials"][_mp50["material"]].get("name", "") if "material" in _mp50 else ""
+        if _mn50 not in ("skin.face.003", "skin.face.004", "rosto.blush"):
+            continue
+        _p50 = acc(_mp50["attributes"]["POSITION"]).astype(np.float64)
+        _old50 = _p50.copy()
+        _ymm50 = _p50[:, 1] * 1000.0
+        _xmm50 = np.abs(_p50[:, 0] * 1000.0)
+        _xm50 = np.maximum(np.interp(_ymm50, _bands50 + 2.5, _xmax50), 1.0)
+        _tg50 = _target50(_ymm50)
+        _win50 = np.sin(np.pi * np.clip((_ymm50 - 1585.0) / 150.0, 0.0, 1.0)) ** 1.5
+        _scale50 = np.clip(1.0 + _dose50 * (_tg50 / _xm50 - 1.0), 0.90, 1.12)
+        _edge50 = np.clip(_xmm50 / _xm50, 0.0, 1.2)
+        _w50 = ss(0.30, 0.90, _edge50) * ss(-0.03, 0.03, _p50[:, 2]) * _win50
+        _p50[:, 0] *= 1.0 + (_scale50 - 1.0) * _w50
+        if _lower50:
+            _lwin50 = np.sin(np.pi * np.clip((_ymm50 - 1535.0) / 110.0, 0.0, 1.0)) ** 1.2
+            _p50[:, 0] += np.where(_p50[:, 0] >= 0.0, 1.0, -1.0) \
+                * _lower50 / 1000.0 * _lwin50 * ss(0.35, 0.95, _edge50) \
+                * ss(-0.03, 0.03, _p50[:, 2])
+        if _lift50 and _mn50 in ("skin.face.003", "skin.face.004"):
+            _p50[:, 1] += _lift50 / 1000.0 \
+                * (1.0 - ss(1552, 1608, _ymm50)) * ss(-0.04, 0.02, _p50[:, 2]) \
+                * (0.45 + 0.55 * ss(0, 45, _xmm50))
+        if _mn50 == "skin.face.003":
+            _p50[:, 2] -= _prof50 / 1000.0 * ss(1648, 1780, _ymm50) ** 1.5 \
+                * ss(0.09, 0.14, _p50[:, 2]) * (1.0 - ss(55, 80, _xmm50))
+        if np.abs(_p50 - _old50).max() > 0:
+            write_acc(_mp50["attributes"]["POSITION"], _p50.astype("f4"))
+            print("FACE_CURVE4", _mn50, "dose", _dose50,
+                  "dxmax_mm", round(float(np.abs(_p50[:, 0] - _old50[:, 0]).max() * 1000), 1),
+                  "dzmin_mm", round(float((_p50[:, 2] - _old50[:, 2]).min() * 1000), 1))
+    for _hi50, _mp50 in enumerate(g["meshes"][HAIRF]["primitives"]):
+        _p50 = acc(_mp50["attributes"]["POSITION"]).astype(np.float64)
+        _old50 = _p50.copy()
+        _ymm50 = _p50[:, 1] * 1000.0
+        _ax50 = np.abs(_p50[:, 0] * 1000.0)
+        if _hi50 == 1:
+            _u50 = np.clip(_ax50 / 75.0, 0.0, 1.15)
+            _p50[:, 2] -= _wrap50 / 1000.0 * _u50 ** 2 * ss(0.04, 0.11, _p50[:, 2])
+            _p50[:, 2] -= _prof50 / 1000.0 * ss(1648, 1780, _ymm50) ** 1.5 \
+                * ss(0.09, 0.14, _p50[:, 2]) * (1.0 - _u50 ** 2)
+            _low50 = (1.0 - ss(1652, 1715, _ymm50)) * ss(0.06, 0.12, _p50[:, 2])
+            _scall50 = 0.5 - 0.5 * np.cos(2.0 * np.pi * _p50[:, 0] * 1000.0 / 36.0)
+            _p50[:, 1] += (_arc50 * _u50 ** 2 + 0.45 * _arc50 * _scall50 * (1.0 - _u50 ** 2)) \
+                / 1000.0 * _low50
+        if _hi50 in (2, 3):
+            _t50 = np.clip((_ymm50 - 1625.0) / 100.0, -1.0, 1.0)
+            _outer50 = ss(66, 98, _ax50)
+            _p50[:, 0] -= np.where(_p50[:, 0] >= 0.0, 1.0, -1.0) \
+                * _frame50 / 1000.0 * _t50 ** 2 * _outer50
+            _p50[:, 2] -= 12.0 / 1000.0 * ss(54, 98, _ax50) ** 2 \
+                * ss(0.03, 0.09, _p50[:, 2])
+        if np.abs(_p50 - _old50).max() > 0:
+            write_acc(_mp50["attributes"]["POSITION"], _p50.astype("f4"))
+            print("FACE_CURVE4 cabelo prim", _hi50,
+                  "dxmax_mm", round(float(np.abs(_p50[:, 0] - _old50[:, 0]).max() * 1000), 1),
+                  "dymax_mm", round(float(np.abs(_p50[:, 1] - _old50[:, 1]).max() * 1000), 1),
+                  "dzmin_mm", round(float((_p50[:, 2] - _old50[:, 2]).min() * 1000), 1))
+
+
 
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
