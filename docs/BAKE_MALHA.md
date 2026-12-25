@@ -584,6 +584,34 @@ parede olho-boca plana menor, disco/lasca marrom na funda,
 boca repouso mancha rosa/pequena, franja dentada em M, maos
 opening garra/palidas, lateral ride/amazon. Sem S25, 0.1
 aberto, nao perfeito.
+**Massa do perfil reconstruida (2026-12-25, sobre `656ec44`, Lucas
+autorizou palavra fresca nomeando a ponta; varK julgada em
+scratch/rosto-midface-2026-12-25 e integrada):** `HF_FACE_MIDFACE=1`
+geometria pura no bloco final do `fix_face_source_005hf.py`, zero
+cor/normal. Medido na base `50d0f2a3`: parede centro/bochecha
+z155-162 mm em y1580-1660, labios z113, queixo z133, nariz prim
+z153 x+-5 = focinho longo no perfil, labio/queixo 40 mm atras da
+parede (dose perfil/franja <=1,5 sutil, >=suavizar franja feia: teto
+da rodada rosto-perfil3). Parede recua 28 mm em Z com largura X
+frontal preservada (redondo de frente intacto), nariz prim curto/
+largo com massa (z153->127, x*2), sobrancelha -10 Z, olho -4 Z
+(grande/semicerrado intacto), blush conforma; cabelo/franja, boca e
+contato runtime intocados, queixo nao avanca. Rejeitados: 18 mm
+(focinho residual), cabelo -12 Z (testa exposta/laco preto), testa
+-8/-14 Z (mancha coracao na testa), locks descendo (faixa preta
+ondulada). Folha ref/base/atual Godot real dois drives: focinho some
+no perfil/3-4, olho grande de frente, opening 0,00% (diff>12 neutra
+frente 1,50%, perfil 6,10%, 3/4 3,17%; funda frente 4,49%; retirada
+3/4 5,68%). GLB `3afb90fb8944ee16a1c100b3bd686379` (geometria
+identica a varK scratch `b3725c53`, maxdiff 0,0 mm); rebake `A=0,22`
+default e `HF_FACE_MIDFACE=0` reproduz `50d0f2a3...` (`656ec44`)
+byte-identico (gate dois sentidos). Medidas funda 151,0/retirada
+45,9 mm, lateral 0,05, dobra 90/2,49, shaft_r funda 28,9 mm
+intactas (limite 29,8 fora aceito, nao encolhido); testes 7/7 PASS
+FAILURES 0, 0 SCRIPT ERROR. Residual: franja dentada/vao da testa,
+parede olho-boca menor, disco/lasca marrom na funda, boca repouso
+mancha rosa/pequena, maos opening garra/palidas, lateral
+ride/amazon. Sem S25, 0.1 aberto, nao perfeito.
 **Franja fundida + repouso fino (2026-12-24, fonte98 sobre
 `98ea818`):** `MINT_FRINGE_SEP` 0,35→0,15, `FRINGE3_TIP`
 0,004→0,002, `MINT_FRINGE_TRIM` 0,003→0,0015 (dentes da franja

@@ -3553,6 +3553,47 @@ if E("FACE_ROUND3", 1.0):
                   "verts", int((np.abs(_p36 - _old36).max(axis=1) > 1e-4).sum()),
                   "xmax_mm", round(float(np.abs(_p36[:, 0]).max() * 1000.0), 2))
 
+# ---------------------------------------------------------------------------
+# FACE_MIDFACE (2026-12-25 local sobre 656ec44, Lucas autorizou palavra
+# fresca nomeando 656ec44; varK julgada em
+# scratch/rosto-midface-2026-12-25, GLB b3725c53): GEOMETRIA PURA, zero
+# cor/normal. Medido na base 50d0f2a3: parede centro/bochecha z155-162
+# em y1580-1660, labios z113, queixo z133, nariz prim z153 x+-5 mm =
+# focinho longo no perfil com labio/queixo 40 mm atras da parede (dose
+# perfil/franja <=1,5 sutil e >=suavizar franja feia, teto provado na
+# rodada rosto-perfil3). Reconstrucao da massa: parede recua 28 mm em Z
+# (largura X frontal preservada, redondo de frente intacto), nariz prim
+# curto/largo com massa (z153->127, x*2), sobrancelha -10 Z, olho -4 Z
+# (nao avanca do nariz; olho grande/semicerrado intacto), blush
+# conforma; cabelo/franja, boca e contato runtime intocados, queixo nao
+# avanca. Rejeitados: F 18 mm (focinho residual), G cabelo -12 (testa
+# exposta/laco preto), H testa -14+olho -8 (mancha coracao na testa),
+# I testa -8 (idem), J/L locks descendo (faixa preta ondulada).
+# HF_FACE_MIDFACE=0 reproduz 656ec44 (50d0f2a3) byte-identico.
+if E("FACE_MIDFACE", 1.0):
+    for _mp37 in g["meshes"][HEAD]["primitives"]:
+        _mn37 = g["materials"][_mp37["material"]].get("name", "") if "material" in _mp37 else ""
+        _p37 = acc(_mp37["attributes"]["POSITION"]).astype(np.float64)
+        _ax37 = np.abs(_p37[:, 0]); _yy37 = _p37[:, 1]; _zz37 = _p37[:, 2]
+        _old37 = _p37.copy()
+        if _mn37 in ("skin.face.003", "rosto.blush"):
+            _w37 = (1.0 - ss(0.055, 0.080, _ax37)) * ss(1.585, 1.615, _yy37) \
+                * (1.0 - ss(1.650, 1.685, _yy37)) * ss(0.110, 0.145, _zz37)
+            _p37[:, 2] -= 0.028 * _w37
+        if "nose" in _mn37:
+            _p37[:, 2] -= 0.028 * 0.95
+            _p37[:, 0] *= 2.0
+            _p37[:, 1] += 0.003
+        if "brow" in _mn37:
+            _p37[:, 2] -= 0.010
+        if "olho" in _mn37 and "brow" not in _mn37:
+            _p37[:, 2] -= 0.004
+        if np.abs(_p37 - _old37).max() > 0:
+            write_acc(_mp37["attributes"]["POSITION"], _p37.astype("f4"))
+            print("FACE_MIDFACE", _mn37,
+                  "verts", int((np.abs(_p37 - _old37).max(axis=1) > 1e-4).sum()),
+                  "zmax_mm", round(float(_p37[:, 2].max() * 1000.0), 2))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
