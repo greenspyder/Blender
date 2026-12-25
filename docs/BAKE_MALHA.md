@@ -442,6 +442,41 @@ shaft_r funda 28,9 mm intactas; testes 7/7 PASS FAILURES 0,
 (menor), disco/lasca marrom na funda, boca repouso mancha
 rosa, franja ainda dentada nas laterais, maos opening
 garra/palidas, lateral ride/amazon. Sem S25, 0.1 aberto.
+**Oval domo + bochecha baixa local (2026-12-25, sobre
+`3c3991f`, Lucas autorizou noite toda sem parar; Helium nao
+melhora o rosto, frente local):** `HF_FACE_OVAL_DOME=1`
+geometria pura no bloco final do `fix_face_source_005hf.py`:
+residual rosto nao redondo frente/perfil antes/depois da
+insercao; medido franja/testa z=167-174 mm a frente do nariz
+(160 mm) em y=1680-1740 (domo-placa vertical) e bochecha mais
+larga na boca (xmax 99 mm y=1580-1620) que no olho (92 mm
+y=1660), degrau 70->98 mm entre y=1560-1580 (caixa); refs
+blow_novas com cranio/franja oval recuando e bochecha cheia no
+olho/blush afunilando continuo ate o queixo. Rota dose 1: franja
+recua -24 mm em Z subindo (peso z>85 mm, y=1660-1760, borda
+intocada), topo do cabelo afunila -12 mm/lado, testa recua
+-13,2 mm sob a franja, bochecha baixa afunila -14 mm/lado (peso
+|x|62-92 mm, y=1562-1645, centro boca/nariz intocado); blush
+conforma, olho grande/semicerrado intacto, queixo sem avanco,
+boca.fonte/contato runtime intocados, zero cor/normal.
+Rejeitados na folha: so domo (sutil), domo -32 mm (testa
+afundada/mancha clara), preencher mandibula +9 mm (quadrado),
+taper -11 mm (ganho menor). Folha ref/base/atual Godot real dois
+drives, neutra/funda/retirada frente/perfil/3-4, mesma camera,
+sem UI, body_010 oculto: rosto visivelmente oval frente/funda/
+retirada e franja recuando no perfil, opening 0,00% (diff>12
+neutra frente 1,51%, 3/4 1,65%, funda frente 1,75%, funda
+perfil 2,76%, retirada frente 1,67%, retirada 3/4 3,05%). GLB
+`d7b23689dc51ad0d27136719335eb530`; rebake `A=0,22` default
+byte-identico (duas vezes, render igual a variante julgada) e
+`HF_FACE_OVAL_DOME=0` reproduz `54b6d23f...` (`3c3991f`, gate
+dois sentidos). Medidas funda 151,0/retirada 45,9 mm, lateral
+0,05, dobra 90/2,49, shaft_r funda 28,9 mm (limite 29,8 mm fora
+na insercao maxima aceito por Lucas) intactas; testes 7/7 PASS
+FAILURES 0, 0 SCRIPT ERROR. Residual: parede olho-boca ainda
+presente (menor), disco/lasca marrom na funda, boca repouso
+mancha rosa, franja ainda dentada nas laterais, maos opening
+garra/palidas, lateral ride/amazon. Sem S25, 0.1 aberto.
 **Franja fundida + repouso fino (2026-12-24, fonte98 sobre
 `98ea818`):** `MINT_FRINGE_SEP` 0,35→0,15, `FRINGE3_TIP`
 0,004→0,002, `MINT_FRINGE_TRIM` 0,003→0,0015 (dentes da franja

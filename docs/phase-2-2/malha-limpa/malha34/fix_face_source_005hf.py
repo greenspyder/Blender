@@ -3281,6 +3281,57 @@ if E("FACE_CHEEK_TURN_HAIR", 1.0):
               int((np.abs(_p31 - _old31).max(axis=1) > 1e-4).sum()),
               "min_dx_mm", round(float(-np.abs(_p31[:, 0] - _old31[:, 0]).max() * 1000.0), 2))
 
+# ---------------------------------------------------------------------------
+# FACE_OVAL_DOME (2026-12-25 local sobre 3c3991f, Lucas autorizou noite
+# toda sem parar; Helium nao melhora o rosto, frente local): GEOMETRIA
+# PURA na fonte. Residual: rosto nao redondo frente/perfil antes/depois
+# da insercao. Medido: franja/testa z=167-174 mm A FRENTE do nariz
+# (160 mm) em y=1680-1740 = domo-placa vertical; bochecha mais larga
+# na altura da boca (xmax 99 mm y=1580-1620) que no olho (92 mm
+# y=1660) com degrau 70->98 mm entre y=1560-1580 = caixa. Refs
+# blow_novas: cranio/franja oval recuando, bochecha cheia no olho/blush
+# afunilando continuo ate o queixo. Rota dose 1 julgada na folha
+# (varE): franja recua -24 mm em Z subindo (peso z>85 mm, y=1660-1760,
+# borda da franja intocada), topo do cabelo afunila -12 mm/lado, testa
+# recua -13,2 mm sob a franja (continuidade de perfil), bochecha baixa
+# afunila -14 mm/lado (peso |x|62-92 mm, faixa y=1562-1645, centro
+# boca/nariz intocado). Blush conforma. Olho grande/semicerrado,
+# queixo sem avanco +Z, boca.fonte/contato runtime intocados, zero
+# cor/normal. Rejeitados na folha: so domo (sutil), domo -32 mm
+# (testa afundada/mancha clara), preencher mandibula +9 mm (quadrado),
+# taper -11 mm (ganho menor que -14 mm).
+# HF_FACE_OVAL_DOME=0 reproduz 3c3991f (54b6d23f) byte-identico.
+if E("FACE_OVAL_DOME", 1.0):
+    _dose32 = E("FACE_OVAL_DOME_DOSE", 1.0)  # dose 1 julgada (domo -24/topo -12/bochecha -14 mm)
+    for _hp32 in g["meshes"][HAIRF]["primitives"]:
+        _p32 = acc(_hp32["attributes"]["POSITION"]).astype(np.float64)
+        _ax32 = np.abs(_p32[:, 0]); _yy32 = _p32[:, 1]; _zz32 = _p32[:, 2]
+        _sgn32 = np.where(_p32[:, 0] >= 0.0, 1.0, -1.0)
+        _old32 = _p32.copy()
+        _p32[:, 2] -= 0.024 * _dose32 * ss(0.085, 0.130, _zz32) * ss(1.660, 1.760, _yy32)
+        _p32[:, 0] -= _sgn32 * 0.012 * _dose32 * ss(0.082, 0.108, _ax32) \
+            * ss(1.640, 1.720, _yy32) * ss(0.0, 0.060, _zz32)
+        write_acc(_hp32["attributes"]["POSITION"], _p32.astype("f4"))
+        print("FACE_OVAL_DOME hair verts",
+              int((np.abs(_p32 - _old32).max(axis=1) > 1e-4).sum()),
+              "min_dz_mm", round(float((_p32[:, 2] - _old32[:, 2]).min() * 1000.0), 2))
+    for _mp32 in g["meshes"][HEAD]["primitives"]:
+        _mn32 = g["materials"][_mp32["material"]].get("name", "") if "material" in _mp32 else ""
+        if _mn32 not in ("skin.face.003", "rosto.blush"):
+            continue
+        _p32 = acc(_mp32["attributes"]["POSITION"]).astype(np.float64)
+        _ax32 = np.abs(_p32[:, 0]); _yy32 = _p32[:, 1]; _zz32 = _p32[:, 2]
+        _sgn32 = np.where(_p32[:, 0] >= 0.0, 1.0, -1.0)
+        _old32 = _p32.copy()
+        _p32[:, 2] -= 0.0132 * _dose32 * ss(1.685, 1.770, _yy32) * ss(0.080, 0.130, _zz32)
+        _w32 = ss(0.062, 0.092, _ax32) * ss(1.562, 1.592, _yy32) \
+            * (1.0 - ss(1.612, 1.645, _yy32)) * ss(0.020, 0.070, _zz32)
+        _p32[:, 0] -= _sgn32 * 0.014 * _dose32 * _w32
+        write_acc(_mp32["attributes"]["POSITION"], _p32.astype("f4"))
+        print("FACE_OVAL_DOME", _mn32,
+              "verts", int((np.abs(_p32 - _old32).max(axis=1) > 1e-4).sum()),
+              "xmax_mm", round(float(np.abs(_p32[:, 0]).max() * 1000.0), 2))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
