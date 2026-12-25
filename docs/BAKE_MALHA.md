@@ -700,6 +700,33 @@ Residual: queixo ainda longo/palido, boca repouso rosa/pequena,
 franja capacete, disco/lasca funda, blush agora discreto,
 maos opening, lateral ride/amazon. Sem S25, 0.1 aberto, nao
 perfeito.
+**Queixo oval curto (2026-12-25, sobre `e77f4e4` autorizado
+por Lucas, foco queixo/boca/disco/parede, um residual):**
+defeitos da folha inteira: queixo longo/palido/retangular
+(placa sob a boca), boca repouso rosa/pequena, disco/lasca
+marrom cobrindo a boca na funda, parede olho-boca menor/plana,
+franja ainda capacete, maos opening garra/palidas, lateral
+ride/amazon. Entra `HF_FACE_CHIN_MOUTH_CHIN=1,8` (bloco final
+do `fix_face_source_005hf.py`, geometria pura): parede
+mandibular abaixo de y1585 entra 14,4 mm, fundo do queixo
+sobe 14,4 mm centro/25,2 mm cantos e recua 7,2 mm Z (queixo
+nunca avanca) -- placa vira oval curto fundido frente/3-4,
+pescoço aparece; diff>12 neutra frente 1,14%, perfil 1,67%,
+3/4 1,41%, funda frente 2,33%, retirada frente 1,42%,
+opening 0,00%. Rejeitadas: dose 1,0 sutil (0,71% neutra
+frente); dose 2,6 queixo pontudo/pequeno, mandibula some no
+3/4 (perto do taper esqueletico -- teto). Boca/disco/parede
+sem dose nova nesta rodada (tetos MOUTH/parede/lasca valem).
+GLB `43185ab56dbf750a69d40561a9fae23c`; rebake `A=0,22`
+default byte-identico duas vezes e
+`HF_FACE_CHIN_MOUTH_CHIN=0` reproduz `aade4689...`
+(`e77f4e4`) byte-identico (gate dois sentidos). Medidas
+funda 151,0/retirada 45,9 mm, lateral 0,05, dobra 90/2,49,
+shaft_r funda 28,9 mm intactas (29,8 fora aceito, nao
+encolhido). Testes SceneTree 7/7 FAILURES 0, 0 SCRIPT ERROR.
+Residual: boca repouso rosa/pequena, disco/lasca funda,
+parede olho-boca menor/plana, franja capacete, maos opening,
+lateral ride/amazon. Sem S25, 0.1 aberto, nao perfeito.
 **Franja em mechas (2026-12-25, sobre `a26b401`, Lucas: rosto
 quebrado, queixo/boca ou franja/disco pelo maior ganho, um
 residual):** defeitos da folha inteira: queixo longo/palido/

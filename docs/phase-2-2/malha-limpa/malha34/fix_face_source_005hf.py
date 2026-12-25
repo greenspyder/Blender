@@ -3909,8 +3909,17 @@ if E("FACE_CHEEK_CHIN", 1.0):
 # MOUTH rejeitada: boca repouso vira mancha rosa maior, perfil
 # labio saliente, shaft_r funda 28,9->27,9 mm e lateral
 # 0,05->0,16 (mexe no drive) -- dose 0, nao repetir assim.
+# QUEIXO (2026-12-25, sobre e77f4e4, Lucas autorizou a ponta):
+# CHIN dose 1,8 entra -- parede mandibular entra 14,4 mm, fundo
+# do queixo sobe 14,4 centro/25,2 cantos, recua 7,2 Z (nunca
+# avanca); placa palida retangular vira oval curto fundido
+# frente/3-4, diff>12 neutra frente 1,14% perfil 1,67% funda
+# frente 2,33% retirada 1,42% opening 0,00%, medidas intactas.
+# Dose 1,0 sutil (0,71%); dose 2,6 rejeitada: queixo pontudo/
+# pequeno, mandibula some no 3-4 (perto do taper esqueletico).
+# HF_FACE_CHIN_MOUTH_CHIN=0 reproduz e77f4e4 (aade4689).
 if E("FACE_CHIN_MOUTH", 1.0):
-    _chin43 = E("FACE_CHIN_MOUTH_CHIN", 0.0)
+    _chin43 = E("FACE_CHIN_MOUTH_CHIN", 1.8)
     _mouth43 = E("FACE_CHIN_MOUTH_MOUTH", 0.0)
     _fringe43 = E("FACE_CHIN_MOUTH_FRINGE", 1.8)
     if _chin43:
