@@ -4899,6 +4899,43 @@ if E("FACE_DOME3D", 1.0):
                   "dxmax_mm", round(float(np.abs(_p56[:, 0] - _old56[:, 0]).max() * 1000), 1))
 
 
+# FACE_STEP (2026-12-25 local sobre 8146d3b autorizado por Lucas:
+# rosto amassado/achatado/degraus/nao redondo/feio).
+# Diagnostico medido (skin.face.003, GLB 690888b3): xmax salta
+# 61,6 (y1600) -> 74,0 mm (y1610), prateleira lateral aparece de
+# uma vez; z x55-68 salta 95,9 (y1590) -> 116,3 mm (y1600):
+# linha de degrau horizontal na bochecha. Malha fonte, geometria
+# pura, zero cor/normal: volume soma sob a prateleira (alarga a
+# bochecha baixa em rampa suave y~1598 + avanca a casca lateral
+# recuada y~1592), nada recua/achata; contato segue runtime,
+# queixo nunca avanca, olho/boca/morphs intocados.
+# HF_FACE_STEP=0 reproduz 8146d3b (690888b3).
+if E("FACE_STEP", 1.0):
+    _out57 = E("FACE_STEP_OUT_MM", 14.0)
+    _fill57 = E("FACE_STEP_FILL_MM", 22.0)
+    for _mp57 in g["meshes"][HEAD]["primitives"]:
+        _mn57 = g["materials"][_mp57["material"]].get("name", "") \
+            if "material" in _mp57 else ""
+        if _mn57 not in ("skin.face.003", "skin.face.004"):
+            continue
+        _p57 = acc(_mp57["attributes"]["POSITION"]).astype(np.float64)
+        _old57 = _p57.copy()
+        _mm57 = _p57 * 1000.0
+        _ax57 = np.abs(_mm57[:, 0])
+        _front57 = ss(0, 60, _mm57[:, 2])
+        _p57[:, 0] += np.sign(_mm57[:, 0]) * _out57 / 1000.0 \
+            * ss(28, 52, _ax57) \
+            * np.exp(-0.5 * ((_mm57[:, 1] - 1598.0) / 17.0) ** 2) \
+            * _front57
+        _p57[:, 2] += _fill57 / 1000.0 * ss(42, 60, _ax57) \
+            * np.exp(-0.5 * ((_mm57[:, 1] - 1592.0) / 14.0) ** 2) \
+            * ss(-30, 40, _mm57[:, 2])
+        if np.abs(_p57 - _old57).max() > 0:
+            write_acc(_mp57["attributes"]["POSITION"], _p57.astype("f4"))
+            print("FACE_STEP", _mn57, "out", _out57, "fill", _fill57,
+                  "dxmax_mm", round(float(np.abs(_p57[:, 0] - _old57[:, 0]).max() * 1000), 1),
+                  "dzmax_mm", round(float((_p57[:, 2] - _old57[:, 2]).max() * 1000), 1))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

@@ -2190,6 +2190,18 @@ unwrap único não-espelhado antes de mapa SDF/normal. Até lá, a
 contenção runtime na funda (>90 mm) esconde `boca.fonte`+pads e o
 fundo escuro/rim leem o selo; retirada mantém a boca da fonte.
 
+**FACE_STEP (2026-12-25 local sobre `8146d3b`, Lucas autorizou a
+ponta):** linha de degrau horizontal na bochecha — `xmax` saltava
+61,6 (y1600) → 74,0 mm (y1610) e z x55–68 saltava 95,9 → 116,3 mm
+(y1590→1600), prateleira lateral aparecendo de uma vez. Bloco final
+`HF_FACE_STEP=1` (out 14 mm rampa y~1598 + fill 22 mm y~1592,
+geometria pura, volume soma sob a prateleira, nada recua/achata)
+→ GLB `89221895`; gate dois sentidos: rebake default `A=0,22`
+byte-idêntico 2× e ao GLB julgado, `HF_FACE_STEP=0` reproduz
+`690888b3` (`8146d3b`). Folha: bochecha baixa mais cheia/redonda,
+contorno contínuo, degrau mais fraco (não sumiu); medidas/testes
+intactos. Variantes out6/fill10 e out10/fill16 ganho menor.
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:
