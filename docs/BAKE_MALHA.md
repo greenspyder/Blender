@@ -287,6 +287,33 @@ byte-idêntico e `HF_FACE_ROUND_WALL_ARC=0` reproduz
 parede ainda longa, disco/lasca marrom na funda, boca
 repouso mancha rosa, franja placa/dentada, mãos opening
 garra/pálidas, lateral ride/amazon.
+**Arco queixo–mandíbula cheio local (2026-12-24, sobre
+`e1d8e92`, Lucas autorizou sem parar):**
+`HF_FACE_CHIN_ARC=1` geometria pura no
+`fix_face_source_005hf.py`: medido queixo estreito
+(xmax 27–29 mm em y=1540–1550) vs bochecha 101 mm em
+y=1590 e degrau 60→99 mm entre y=1570–1580 — queixo
+pequeno/pontudo descolado do arco das refs. Dose 1,8:
+dx máx. 28,2 mm/lado no arco queixo–mandíbula, dy −5,3 mm,
+queixo nunca avança +Z, trava olho y≥1652, zero
+cor/normal. Maçã dz larga (+5/+8 mm, e +2 mm dose 0,4)
+REJEITADA na folha: risco branco vertical na bochecha e
+olho semicerrado torto — default `HF_FACE_CHIN_ARC_CHEEK=0`
+(teto provado da maçã à frente, não repetir). Folha
+ref/base/atual Godot real dois drives: terço inferior
+visivelmente cheio/redondo frente/3-4/funda/retirada,
+queixo fundido sem quadrado/hamster, olho intacto,
+opening 0,00% (diff>12 neutra 0,98%, funda frente 1,89%,
+retirada 0,95%). GLB `ca594e2bbb25ebcc69fee59e7056313c`;
+rebake `A=0,22` default byte-idêntico (duas vezes) e
+`HF_FACE_CHIN_ARC=0` reproduz `6199281d…` (`e1d8e92`,
+gate dois sentidos). Medidas funda 151,0/retirada
+45,9 mm, lateral 0,05, dobra 90°/2,49°, shaft_r funda
+28,9 mm intactas; testes 7/7 PASS FAILURES 0, 0
+SCRIPT ERROR. Residual: parede olho–boca ainda longa,
+disco/lasca marrom na funda, boca repouso mancha rosa,
+franja placa/dentada, mãos opening garra/pálidas,
+lateral ride/amazon. Sem S25, 0.1 aberto.
 **Franja fundida + repouso fino (2026-12-24, fonte98 sobre
 `98ea818`):** `MINT_FRINGE_SEP` 0,35→0,15, `FRINGE3_TIP`
 0,004→0,002, `MINT_FRINGE_TRIM` 0,003→0,0015 (dentes da franja

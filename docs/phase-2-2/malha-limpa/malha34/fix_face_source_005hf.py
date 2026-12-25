@@ -3037,6 +3037,56 @@ if E("FACE_ROUND_WALL_ARC", 1.0):
               "xmax_mm", round(float(np.abs(_p26[:, 0]).max() * 1000.0), 2),
               "zmax_mm", round(float(_p26[:, 2].max() * 1000.0), 2))
 
+# ---------------------------------------------------------------------------
+# FACE_CHIN_ARC_FILL (2026-12-24 local sobre e1d8e92): GEOMETRIA PURA.
+# Medido na fonte: queixo estreito (xmax 27-29 mm em y=1540-1550) vs
+# bochecha 101 mm em y=1590 e degrau de silhueta 60->99 mm entre
+# y=1570..1580 -- queixo pequeno/pontudo descolado do arco redondo das
+# refs blow_novas (massa macia fundida). Parede: centro z~158-160 vs
+# bochecha z~138-143 em y=1620-1630 (focinho ~17 mm); maca +8/+16 mm
+# estreita deu vinco/hamster, entao maca LARGA e suave (+5 mm, sigma
+# maior) foi REJEITADA na folha (risco branco vertical, olho
+# semicerrado torto) -- default CHEEK=0, dose do queixo 1.8 (dx 28,2 mm). Travas: olho y>=1652,
+# centro nariz/boca |x|<=30 mm no dz, queixo NUNCA avanca +Z (so
+# alarga/desce), teto z=150 mm, zero cor/normal (blush conforma).
+# Contato segue runtime. HF_FACE_CHIN_ARC=0 reproduz e1d8e92 (6199281d).
+if E("FACE_CHIN_ARC", 1.0):
+    _dose27 = E("FACE_CHIN_ARC_DOSE", 1.8)
+    _cdose27 = E("FACE_CHIN_ARC_CHEEK", 0.0)  # maca dz rejeitada na folha (risco branco/olho), default 0
+    for _mp27 in g["meshes"][HEAD]["primitives"]:
+        _mn27 = g["materials"][_mp27["material"]].get("name", "") if "material" in _mp27 else ""
+        if _mn27 not in ("skin.face.003", "rosto.blush"):
+            continue
+        _p27 = acc(_mp27["attributes"]["POSITION"]).astype(np.float64)
+        _ax27 = np.abs(_p27[:, 0]); _yy27 = _p27[:, 1]; _zz27 = _p27[:, 2]
+        _sgn27 = np.where(_p27[:, 0] >= 0.0, 1.0, -1.0)
+        _chin27 = np.exp(-0.5 * ((_yy27 - 1.560) / 0.018) ** 2) \
+            * np.exp(-0.5 * ((_ax27 - 0.038) / 0.028) ** 2) \
+            * ss(1.532, 1.545, _yy27) * (1.0 - ss(1.578, 1.592, _yy27)) \
+            * ss(0.015, 0.030, _ax27) * ss(0.0, 0.040, _zz27)
+        _dx27 = 0.016 * _dose27 * _chin27
+        _dy27 = -0.003 * _dose27 * _chin27
+        _wz27 = ss(0.050, 0.090, _zz27) * (1.0 - ss(0.145, 0.160, _zz27))
+        _apple27 = np.exp(-0.5 * ((_yy27 - 1.622) / 0.042) ** 2) \
+            * np.exp(-0.5 * ((_ax27 - 0.052) / 0.045) ** 2) \
+            * ss(1.585, 1.600, _yy27) * (1.0 - ss(1.645, 1.660, _yy27)) \
+            * ss(0.030, 0.045, _ax27) * _wz27
+        _dz27 = 0.005 * _cdose27 * _apple27
+        _lk27 = (_yy27 >= 1.652)
+        _dx27[_lk27] = 0.0; _dy27[_lk27] = 0.0; _dz27[_lk27] = 0.0
+        _old27 = _p27.copy()
+        _p27[:, 0] += _sgn27 * _dx27
+        _p27[:, 1] += _dy27
+        _p27[:, 2] = np.where(_dz27 > 0.0, np.minimum(_p27[:, 2] + _dz27, 0.150), _p27[:, 2])
+        _mv27 = int((np.abs(_p27 - _old27).max(axis=1) > 1e-4).sum())
+        write_acc(_mp27["attributes"]["POSITION"], _p27.astype("f4"))
+        print("FACE_CHIN_ARC_FILL", _mn27, "verts", _mv27,
+              "max_dx_mm", round(float(_dx27.max() * 1000.0), 2),
+              "max_dz_mm", round(float((_p27[:, 2] - _old27[:, 2]).max() * 1000.0), 2),
+              "min_dy_mm", round(float(_dy27.min() * 1000.0), 2),
+              "xmax_mm", round(float(np.abs(_p27[:, 0]).max() * 1000.0), 2),
+              "ymin_mm", round(float(_p27[:, 1].min() * 1000.0), 2))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
