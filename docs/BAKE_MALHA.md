@@ -730,6 +730,45 @@ encolhido). Testes SceneTree 7/7 FAILURES 0, 0 SCRIPT ERROR.
 Residual: boca repouso rosa/pequena, disco/lasca funda, parede
 plana/manchada (blush), franja capacete residual, maos opening,
 lateral ride/amazon. Sem S25, 0.1 aberto, nao perfeito.
+**Curva continua 3 -- alvo suave sem nos + wrap (2026-12-25,
+sobre `27c358b` autorizado por Lucas: ainda rosto quadrado,
+pontes retas, degraus -- redondo, curva continua; folha em
+scratch/rosto-curva3-2026-12-25):** diagnostico medido
+(skin.face.003): dx/10mm acelera +8,9/+11,0/+14,2 em
+y1580-1600 e para brusco +3,1/+2,6/+1,5 (quina da bochecha),
+plato vertical xmax 78,7-82,9 y1610-1640, plato de tempora
+xmax ~65 constante y1690-1710, fundo do queixo plano ymin
+1538 em |x|<25 com salto +22 mm em |x|30, moldura do cabelo
+reta x54-98, franja reta com ponta central em V, parede da
+bochecha plana. Mecanismo diferente de OVAL_CURVE/CURVE2:
+alvo analitico suave sem nos (gaussiana assimetrica max
+80 mm y1638; interp linear entre nos = pontes retas) como
+escala multiplicativa da secao, `HF_FACE_CURVE3=1` geometria
+pura no bloco final do `fix_face_source_005hf.py`, mais wrap
+cilindrico da bochecha (lados recuam dz ate -12 mm com
+|x|^3, blush conforma), fundo do queixo em U parabolico
+(cantos +14 mm, centro -2 mm; queixo nunca avanca +Z),
+moldura afunilando nas duas pontas (dx ate 11 mm), franja
+em arco 9 mm sem ponta em V, testa/franja recuam 10 mm em
+perfil, underside do maxilar em arco concavo 8 mm. Olho/
+boca/nariz/morphs e contato runtime intocados, zero cor/
+normal. Folha Godot real dois drives: oval continuo frente/
+3-4/retirada, quina e plato somem, sem hamster/esqueletico,
+olho grande semicerrado intacto, opening 0,00% (diff>12
+neutra frente 1,71%, perfil 1,76%, 3/4 1,79%, funda 2,28%,
+retirada 2,17%). Rejeitadas: A dose 0,7 (ganho menor), C
+dose 1,25/chin18/wrap16 (pinca na bochecha, cunha na
+tempora). GLB `4db0f1bace4962b582b93c6a147aa943`; rebake
+`A=0,22` default byte-identico duas vezes e
+`HF_FACE_CURVE3=0` reproduz `107f7e91...` (`27c358b`, gate
+dois sentidos). Medidas funda 151,0/retirada 45,9 mm,
+lateral 0,05, dobra 90/2,49, shaft_r funda 28,9 intactas
+(29,8 fora aceito, nao encolhido). Testes SceneTree 7/7
+FAILURES 0, 0 SCRIPT ERROR. Residual: franja capacete
+residual, perfil parede/espinho de queixo, boca repouso
+rosa/pequena, disco/lasca marrom na funda, parede/blush
+retangular, maos opening garra/palidas, lateral ride/
+amazon. Sem S25, 0.1 aberto, nao perfeito.
 **Curva continua 2 -- fundo em U + taper eliptico (2026-12-25,
 sobre `1dc7c5e` autorizado por Lucas: rosto ainda quadrado,
 pontes retas, degraus; folha em
