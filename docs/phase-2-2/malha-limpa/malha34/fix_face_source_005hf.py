@@ -3414,6 +3414,79 @@ if E("FACE_EYE_FRAME", 1.0):
         print("FACE_EYE_FRAME", _mn34,
               "xmax_mm", round(float(np.abs(_p34[:, 0]).max() * 1000.0), 2))
 
+# ---------------------------------------------------------------------------
+# FACE_OVAL_PROFILE (2026-12-25 local sobre 71344ed, Lucas autorizou
+# noite toda; rosto ainda nao redondo frente/perfil antes/depois da
+# insercao): GEOMETRIA PURA. Medido: testa/bochecha xmax 88-89 mm com
+# lados verticais, queixo xmax 55 mm em y=1540 (caixa), testa/franja
+# z=165-169 mm a frente do nariz (160 mm). Refs blow_novas: oval com
+# bochecha mais larga, testa/queixo afunilando e perfil em arco.
+# Dose 1,2 julgada (varF): moldura cabelo -7,2 mm/lado e franja
+# -14,4 mm Z; testa -9,6, mandibula -7,2 e queixo -18 mm/lado;
+# testa -12 mm Z; nariz -7 mm Z; arco mandibular +6 mm Z sem avancar
+# a ponta do queixo; complexo do olho escala 1,08 (sobrancelha 1,04)
+# em torno do centro de cada olho. Blush conforma; boca/contato
+# runtime intocados, zero cor/normal. Rejeitados: dose 1,0 (ganho
+# menor), 1,45 (queixo longo/estreito), olho 1,16 + arco de franja
+# (testa em M), nariz -10 + mandibula +10 Z (focinho invertido).
+# HF_FACE_OVAL_PROFILE=0 reproduz 71344ed (9915721a) byte-identico.
+if E("FACE_OVAL_PROFILE", 1.0):
+    _dose35 = E("FACE_OVAL_PROFILE_DOSE", 1.2)  # dose 1,2 julgada (varF)
+    for _hp35 in g["meshes"][HAIRF]["primitives"]:
+        _p35 = acc(_hp35["attributes"]["POSITION"]).astype(np.float64)
+        _ax35 = np.abs(_p35[:, 0]); _yy35 = _p35[:, 1]; _zz35 = _p35[:, 2]
+        _sgn35 = np.where(_p35[:, 0] >= 0.0, 1.0, -1.0)
+        _old35 = _p35.copy()
+        _p35[:, 0] -= _sgn35 * 0.006 * _dose35 * ss(0.085, 0.108, _ax35) \
+            * ss(1.560, 1.640, _yy35) * (1.0 - ss(1.700, 1.780, _yy35)) \
+            * ss(0.0, 0.050, _zz35)
+        _p35[:, 2] -= 0.012 * _dose35 * ss(1.640, 1.720, _yy35) \
+            * ss(0.100, 0.150, _zz35)
+        write_acc(_hp35["attributes"]["POSITION"], _p35.astype("f4"))
+        print("FACE_OVAL_PROFILE hair verts",
+              int((np.abs(_p35 - _old35).max(axis=1) > 1e-4).sum()))
+    for _mp35 in g["meshes"][HEAD]["primitives"]:
+        _mn35 = g["materials"][_mp35["material"]].get("name", "") if "material" in _mp35 else ""
+        _p35 = acc(_mp35["attributes"]["POSITION"]).astype(np.float64)
+        _ax35 = np.abs(_p35[:, 0]); _yy35 = _p35[:, 1]; _zz35 = _p35[:, 2]
+        _sgn35 = np.where(_p35[:, 0] >= 0.0, 1.0, -1.0)
+        _old35 = _p35.copy()
+        if _mn35 in ("skin.face.003", "rosto.blush"):
+            _fore35 = 0.008 * ss(0.065, 0.088, _ax35) \
+                * ss(1.655, 1.695, _yy35) * (1.0 - ss(1.735, 1.772, _yy35))
+            _jaw35 = 0.006 * ss(0.050, 0.075, _ax35) \
+                * ss(1.545, 1.575, _yy35) * (1.0 - ss(1.595, 1.625, _yy35))
+            _chin35 = 0.015 * ss(0.020, 0.055, _ax35) \
+                * (1.0 - ss(1.548, 1.575, _yy35)) * ss(1.520, 1.540, _yy35)
+            _p35[:, 0] -= _sgn35 * _dose35 * (_fore35 + _jaw35 + _chin35) \
+                * ss(0.0, 0.050, _zz35)
+            _p35[:, 2] -= 0.010 * _dose35 * ss(1.665, 1.720, _yy35) \
+                * ss(0.090, 0.140, _zz35)
+        if "olho" in _mn35:
+            for _side35 in (-1.0, 1.0):
+                _m35 = _sgn35 == _side35
+                if not _m35.any():
+                    continue
+                _cx35 = np.median(_p35[_m35, 0])
+                _cy35 = 1.662 if "brow" in _mn35 else 1.639
+                _k35 = 1.04 if "brow" in _mn35 else 1.08
+                _p35[_m35, 0] = _cx35 + (_p35[_m35, 0] - _cx35) * _k35
+                _p35[_m35, 1] = _cy35 + (_p35[_m35, 1] - _cy35) * _k35
+        if "nose" in _mn35:
+            _p35[:, 2] -= 0.007
+        if _mn35 == "skin.face.003":
+            _p35[:, 2] -= 0.007 * (1.0 - ss(0.012, 0.035, _ax35)) \
+                * ss(1.615, 1.640, _yy35) * (1.0 - ss(1.650, 1.675, _yy35)) \
+                * ss(0.130, 0.155, _zz35)
+            _p35[:, 2] += 0.006 * (1.0 - ss(0.035, 0.065, _ax35)) \
+                * ss(1.525, 1.555, _yy35) * (1.0 - ss(1.575, 1.605, _yy35)) \
+                * ss(0.070, 0.110, _zz35)
+        if np.abs(_p35 - _old35).max() > 0:
+            write_acc(_mp35["attributes"]["POSITION"], _p35.astype("f4"))
+            print("FACE_OVAL_PROFILE", _mn35,
+                  "verts", int((np.abs(_p35 - _old35).max(axis=1) > 1e-4).sum()),
+                  "xmax_mm", round(float(np.abs(_p35[:, 0]).max() * 1000.0), 2))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

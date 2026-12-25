@@ -529,6 +529,31 @@ ERROR. Residual: parede olho-boca ainda presente (menor),
 disco/lasca marrom na funda, boca repouso mancha rosa, franja
 dentada nas laterais, maos opening garra/palidas, lateral
 ride/amazon. Sem S25, 0.1 aberto.
+**Oval frente/perfil local (2026-12-25, sobre `71344ed`, Lucas
+autorizou noite toda; rosto ainda nao redondo antes/depois da
+insercao):** `HF_FACE_OVAL_PROFILE=1` geometria pura no bloco final
+do `fix_face_source_005hf.py`: medido testa/bochecha xmax 88-89 mm
+com lados verticais, queixo xmax 55 mm em y=1540 e testa/franja
+z=165-169 mm a frente do nariz (160 mm). Dose 1,2 julgada na folha:
+moldura cabelo -7,2 mm/lado, franja -14,4 mm Z, testa -9,6,
+mandibula -7,2 e queixo -18 mm/lado, testa -12 mm Z, nariz -7 mm Z,
+arco mandibular +6 mm Z sem avancar a ponta do queixo, olho escala
+1,08 (sobrancelha 1,04); blush conforma, boca/contato runtime
+intocados, zero cor/normal. Rejeitados: dose 1,0 (ganho menor),
+1,45 (queixo longo/estreito), olho 1,16 + arco de franja (testa em
+M), nariz -10 + mandibula +10 Z (perfil invertido). Folha ref/base/
+atual Godot real dois drives: oval claro frente/perfil/3-4 na neutra,
+funda e retirada, opening 0,00% (diff>12 neutra frente 3,00%,
+perfil 1,67%, 3/4 4,01%; funda frente 3,51%; retirada frente
+3,67%). GLB `abf791866bce39a4bf86d202a231f841`; rebake `A=0,22`
+default byte-identico (duas vezes) e `HF_FACE_OVAL_PROFILE=0`
+reproduz `9915721a...` (`71344ed`, gate dois sentidos). Medidas
+funda 151,0/retirada 45,9 mm, lateral 0,05, dobra 90/2,49,
+shaft_r funda 28,9 mm intactas; testes 7/7 PASS FAILURES 0,
+0 SCRIPT ERROR. Residual: parede olho-boca menor, disco/lasca
+marrom na funda, boca repouso mancha rosa, franja dentada nas
+laterais, maos opening garra/palidas, lateral ride/amazon. Sem
+S25, 0.1 aberto.
 **Franja fundida + repouso fino (2026-12-24, fonte98 sobre
 `98ea818`):** `MINT_FRINGE_SEP` 0,35→0,15, `FRINGE3_TIP`
 0,004→0,002, `MINT_FRINGE_TRIM` 0,003→0,0015 (dentes da franja
