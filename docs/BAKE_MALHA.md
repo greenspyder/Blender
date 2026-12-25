@@ -554,6 +554,36 @@ shaft_r funda 28,9 mm intactas; testes 7/7 PASS FAILURES 0,
 marrom na funda, boca repouso mancha rosa, franja dentada nas
 laterais, maos opening garra/palidas, lateral ride/amazon. Sem
 S25, 0.1 aberto.
+**Rosto redondo 3 local (2026-12-25, sobre `3ce10fd`, Lucas
+autorizou palavra fresca continuar na ponta sem parar; varB dose
+1,4 julgada em scratch e integrada):** `HF_FACE_ROUND3=1`
+geometria pura no bloco final do `fix_face_source_005hf.py`:
+medido tempora xmax 89 mm em y1620-1660 era o ponto mais largo
+com lados verticais (bochecha 83), queixo 44 mm em y1540
+achatado = caixa, testa z_c 162 mm a frente do nariz 153.
+Dose 1,4: tempora -15,4 mm/lado, moldura cabelo -9,8, franja
+-14 Z, testa -16,8 Z, bochecha +4,2 mm x e +9,8 Z (arco vira o
+ponto mais largo: 84 mm em y1600), mandibula -5,6, queixo
+-11,2/lado, sublabial +7 Z sem avancar a ponta do queixo,
+sobrancelha x*0,97; blush conforma, boca/contato runtime
+intocados, zero cor/normal. Rejeitados: dose 1,0 (ganho
+menor), franja retificada (pico central em M, feio), dose 1,8
+(hamster leve + queixo estreito). Folha ref/base/atual Godot
+real dois drives: oval claro frente/3-4/funda/retirada sem
+hamster/quadrado/esqueletico, opening 0,00% (diff>12 neutra
+frente 2,68%, perfil 3,21%, 3/4 3,80%; funda frente 3,76%;
+retirada frente 3,91%). GLB `50d0f2a3ed6f1b6c91a2702f9927d44c`
+(geometria identica a varB scratch `0a599f97`, maxdiff 0,0 mm);
+rebake `A=0,22` default byte-identico (duas vezes) e
+`HF_FACE_ROUND3=0` reproduz `abf79186...` (`3ce10fd`, gate dois
+sentidos). Medidas funda 151,0/retirada 45,9 mm, lateral 0,05,
+dobra 90/2,49, shaft_r funda 28,9 mm intactas (limite 29,8 fora
+aceito, nao encolhido); testes 7/7 PASS FAILURES 0, 0 SCRIPT
+ERROR. Residual: perfil nariz pontudo saliente + testa alta,
+parede olho-boca plana menor, disco/lasca marrom na funda,
+boca repouso mancha rosa/pequena, franja dentada em M, maos
+opening garra/palidas, lateral ride/amazon. Sem S25, 0.1
+aberto, nao perfeito.
 **Franja fundida + repouso fino (2026-12-24, fonte98 sobre
 `98ea818`):** `MINT_FRINGE_SEP` 0,35→0,15, `FRINGE3_TIP`
 0,004→0,002, `MINT_FRINGE_TRIM` 0,003→0,0015 (dentes da franja

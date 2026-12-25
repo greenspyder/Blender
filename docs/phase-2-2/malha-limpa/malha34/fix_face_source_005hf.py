@@ -3487,6 +3487,72 @@ if E("FACE_OVAL_PROFILE", 1.0):
                   "verts", int((np.abs(_p35 - _old35).max(axis=1) > 1e-4).sum()),
                   "xmax_mm", round(float(np.abs(_p35[:, 0]).max() * 1000.0), 2))
 
+# ---------------------------------------------------------------------------
+# FACE_ROUND3 (2026-12-25 local sobre 3ce10fd, Lucas autorizou palavra
+# fresca "continuar na ponta 3ce10fd sem parar"; varB dose 1,4 julgada
+# em scratch/rosto-redondo3-2026-12-25, GLB 0a599f97): GEOMETRIA PURA,
+# zero cor/normal. Medido na base abf79186: tempora xmax 89 mm em
+# y1620-1660 era o ponto mais largo com lados verticais (bochecha 83),
+# queixo 44 mm em y1540 achatado = caixa; testa z_c 162 mm a frente do
+# nariz 153 = testa saliente no perfil. Dose 1,4: tempora -15,4 mm/lado,
+# moldura cabelo -9,8, franja -14 Z, testa -16,8 Z, bochecha +4,2 mm x
+# e +9,8 Z (arco vira o ponto mais largo: 84 mm em y1600), mandibula
+# -5,6, queixo -11,2/lado, sublabial +7 Z sem avancar ponta do queixo,
+# sobrancelha x*0,97. Blush conforma; boca/contato runtime intocados.
+# Rejeitados: dose 1,0 ganho menor; franja retificada = pico central
+# em M (feio); dose 1,8 hamster leve + queixo estreito.
+# HF_FACE_ROUND3=0 reproduz 3ce10fd (abf79186) byte-identico.
+if E("FACE_ROUND3", 1.0):
+    _dose36 = E("FACE_ROUND3_DOSE", 1.4)  # dose 1,4 julgada (varB)
+    for _hp36 in g["meshes"][HAIRF]["primitives"]:
+        _p36 = acc(_hp36["attributes"]["POSITION"]).astype(np.float64)
+        _ax36 = np.abs(_p36[:, 0]); _yy36 = _p36[:, 1]; _zz36 = _p36[:, 2]
+        _sgn36 = np.where(_p36[:, 0] >= 0.0, 1.0, -1.0)
+        _old36 = _p36.copy()
+        _p36[:, 0] -= _sgn36 * 0.007 * _dose36 * ss(0.080, 0.102, _ax36) \
+            * ss(1.600, 1.660, _yy36) * (1.0 - ss(1.710, 1.770, _yy36)) \
+            * ss(0.02, 0.08, _zz36)
+        _p36[:, 2] -= 0.010 * _dose36 * ss(1.635, 1.700, _yy36) \
+            * ss(0.105, 0.150, _zz36)
+        write_acc(_hp36["attributes"]["POSITION"], _p36.astype("f4"))
+        print("FACE_ROUND3 hair verts",
+              int((np.abs(_p36 - _old36).max(axis=1) > 1e-4).sum()))
+    for _mp36 in g["meshes"][HEAD]["primitives"]:
+        _mn36 = g["materials"][_mp36["material"]].get("name", "") if "material" in _mp36 else ""
+        _p36 = acc(_mp36["attributes"]["POSITION"]).astype(np.float64)
+        _ax36 = np.abs(_p36[:, 0]); _yy36 = _p36[:, 1]; _zz36 = _p36[:, 2]
+        _sgn36 = np.where(_p36[:, 0] >= 0.0, 1.0, -1.0)
+        _old36 = _p36.copy()
+        if _mn36 in ("skin.face.003", "rosto.blush"):
+            _temple36 = 0.011 * ss(0.060, 0.084, _ax36) \
+                * ss(1.605, 1.645, _yy36) * (1.0 - ss(1.710, 1.755, _yy36))
+            _jaw36 = 0.004 * ss(0.048, 0.072, _ax36) \
+                * ss(1.555, 1.585, _yy36) * (1.0 - ss(1.595, 1.620, _yy36))
+            _chin36 = 0.008 * ss(0.024, 0.050, _ax36) \
+                * (1.0 - ss(1.552, 1.580, _yy36)) * ss(1.525, 1.545, _yy36)
+            _p36[:, 0] -= _sgn36 * _dose36 * (_temple36 + _jaw36 + _chin36) \
+                * ss(-0.01, 0.04, _zz36)
+            _p36[:, 0] += _sgn36 * 0.003 * _dose36 * ss(0.058, 0.080, _ax36) \
+                * ss(1.580, 1.605, _yy36) * (1.0 - ss(1.625, 1.650, _yy36)) \
+                * ss(-0.01, 0.04, _zz36)
+            _p36[:, 2] -= 0.012 * _dose36 * ss(1.660, 1.705, _yy36) \
+                * (1.0 - ss(1.740, 1.772, _yy36)) * ss(0.085, 0.135, _zz36)
+            _cheek36 = ss(0.030, 0.058, _ax36) * (1.0 - ss(0.075, 0.092, _ax36)) \
+                * ss(1.575, 1.605, _yy36) * (1.0 - ss(1.632, 1.660, _yy36)) \
+                * ss(0.06, 0.115, _zz36)
+            _p36[:, 2] += 0.007 * _dose36 * _cheek36
+            _under36 = (1.0 - ss(0.028, 0.058, _ax36)) \
+                * ss(1.545, 1.565, _yy36) * (1.0 - ss(1.580, 1.600, _yy36)) \
+                * ss(0.07, 0.115, _zz36)
+            _p36[:, 2] += 0.005 * _dose36 * _under36
+        if "olho" in _mn36 and "brow" in _mn36:
+            _p36[:, 0] *= 0.97
+        if np.abs(_p36 - _old36).max() > 0:
+            write_acc(_mp36["attributes"]["POSITION"], _p36.astype("f4"))
+            print("FACE_ROUND3", _mn36,
+                  "verts", int((np.abs(_p36 - _old36).max(axis=1) > 1e-4).sum()),
+                  "xmax_mm", round(float(np.abs(_p36[:, 0]).max() * 1000.0), 2))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
