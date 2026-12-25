@@ -3231,6 +3231,56 @@ if E("FACE_OVAL_CHIN_FRINGE", 1.0):
         print("FACE_OVAL_CHIN_FRINGE fringe verts", int((_edge30 > 0.01).sum()),
               "dy_min_mm", round(float(_dy30.min() * 1000.0), 2))
 
+# ---------------------------------------------------------------------------
+# FACE_CHEEK_TURN_HAIR (2026-12-25 local sobre 11b03e1, Lucas autorizou
+# continuar sem parar nomeando a ponta): GEOMETRIA PURA na fonte.
+# Residual: parede olho-boca plana ate a borda (z lateral 131-145 mm em
+# y=1590-1640, largura ~200 mm = placa larga) + franja/mecha lateral em
+# cortina dentada ao lado do rosto. Refs blow_novas: bochecha cheia no
+# centro e virando pra tras na borda (volume oval), cabelo emoldurando
+# junto ao rosto. Rota: borda lateral da bochecha recua -22 mm em Z e
+# -5 mm em X (peso |x|55->95 mm, faixa y=1578-1678, centro/nariz/boca/
+# olho intocados, queixo sem avanco) e mecha lateral afunila -12 mm pra
+# dentro com ponta subindo ate +4,2 mm. Blush conforma pelo mesmo campo.
+# Zero cor/normal; boca.fonte/contato runtime intocados.
+# Rejeitados na folha: bochecha -14 mm (ganho menor), -30 mm + cabelo
+# -18 mm (oco/degrau no 3/4), boca de repouso alargada nas prims
+# mouth/skin.lips (diff 0, invisivel) e boca.fonte x1,15/y1,25 (mexe no
+# selo medido: shaft_r retirada 25,3->22,8 mm, fora).
+# HF_FACE_CHEEK_TURN_HAIR=0 reproduz 11b03e1 (22b0ee00) byte-identico.
+if E("FACE_CHEEK_TURN_HAIR", 1.0):
+    _dose31 = E("FACE_CHEEK_TURN_HAIR_DOSE", 1.0)  # dose 1 julgada (bochecha dz -22/dx -5, cabelo dx -12 mm)
+    for _mp31 in g["meshes"][HEAD]["primitives"]:
+        _mn31 = g["materials"][_mp31["material"]].get("name", "") if "material" in _mp31 else ""
+        if _mn31 not in ("skin.face.003", "rosto.blush"):
+            continue
+        _p31 = acc(_mp31["attributes"]["POSITION"]).astype(np.float64)
+        _ax31 = np.abs(_p31[:, 0]); _yy31 = _p31[:, 1]; _zz31 = _p31[:, 2]
+        _sgn31 = np.where(_p31[:, 0] >= 0.0, 1.0, -1.0)
+        _w31 = ss(0.055, 0.095, _ax31) * ss(1.578, 1.600, _yy31) \
+            * (1.0 - ss(1.648, 1.678, _yy31)) * ss(0.055, 0.105, _zz31)
+        _old31 = _p31.copy()
+        _p31[:, 2] -= 0.022 * _dose31 * _w31
+        _p31[:, 0] -= _sgn31 * 0.005 * _dose31 * _w31
+        write_acc(_mp31["attributes"]["POSITION"], _p31.astype("f4"))
+        print("FACE_CHEEK_TURN_HAIR", _mn31,
+              "verts", int((np.abs(_p31 - _old31).max(axis=1) > 1e-4).sum()),
+              "min_dz_mm", round(float((_p31[:, 2] - _old31[:, 2]).min() * 1000.0), 2),
+              "xmax_mm", round(float(np.abs(_p31[:, 0]).max() * 1000.0), 2))
+    for _hp31 in g["meshes"][HAIRF]["primitives"]:
+        _p31 = acc(_hp31["attributes"]["POSITION"]).astype(np.float64)
+        _ax31 = np.abs(_p31[:, 0]); _yy31 = _p31[:, 1]; _zz31 = _p31[:, 2]
+        _sgn31 = np.where(_p31[:, 0] >= 0.0, 1.0, -1.0)
+        _w31 = ss(0.088, 0.118, _ax31) * ss(1.500, 1.560, _yy31) \
+            * (1.0 - ss(1.655, 1.700, _yy31)) * ss(0.030, 0.075, _zz31)
+        _old31 = _p31.copy()
+        _p31[:, 0] -= _sgn31 * 0.012 * _dose31 * _w31
+        _p31[:, 1] += 0.0042 * _dose31 * _w31 * (1.0 - ss(1.580, 1.640, _yy31))
+        write_acc(_hp31["attributes"]["POSITION"], _p31.astype("f4"))
+        print("FACE_CHEEK_TURN_HAIR hair verts",
+              int((np.abs(_p31 - _old31).max(axis=1) > 1e-4).sum()),
+              "min_dx_mm", round(float(-np.abs(_p31[:, 0] - _old31[:, 0]).max() * 1000.0), 2))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

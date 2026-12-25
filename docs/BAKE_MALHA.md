@@ -408,6 +408,40 @@ ainda presente (menor), disco/lasca marrom na funda,
 boca repouso mancha rosa, franja ainda dentada nas
 laterais, maos opening garra/palidas, lateral
 ride/amazon. Sem S25, 0.1 aberto.
+**Bochecha vira + mecha lateral local (2026-12-25, sobre
+`11b03e1`, Lucas autorizou continuar sem parar nomeando a
+ponta):** `HF_FACE_CHEEK_TURN_HAIR=1` geometria pura no
+bloco final do `fix_face_source_005hf.py`: residual parede
+olho-boca plana ate a borda (z lateral 131-145 mm em
+y=1590-1640, largura ~200 mm = placa larga) + mecha lateral
+em cortina dentada; refs blow_novas com bochecha cheia no
+centro virando pra tras na borda e cabelo emoldurando junto
+ao rosto. Rota: borda lateral da bochecha recua -22 mm em Z
+e -5 mm em X (peso |x|55->95 mm, faixa y=1578-1678,
+centro/nariz/boca/olho intocados, queixo sem avanco) e mecha
+lateral afunila -12 mm pra dentro, ponta sobe ate +4,2 mm;
+blush conforma, zero cor/normal, boca.fonte/contato runtime
+intocados. Rejeitados na folha: bochecha -14 mm (ganho
+menor), -30 mm + cabelo -18 mm (oco/degrau no 3/4), boca de
+repouso alargada em mouth/skin.lips (diff 0, invisivel) e
+boca.fonte x1,15/y1,25 (mexe no selo: shaft_r retirada
+25,3->22,8 mm). Folha ref/base/atual Godot real dois drives,
+mesma camera, sem UI, body_010 oculto: rosto visivelmente
+oval/menos placa e cabelo emoldurando frente/3-4/funda/
+retirada/perfil, olho grande/semicerrado intacto, opening
+0,00% (diff>12 neutra 2,29%, funda frente 2,65%, perfil
+3,18%, retirada 2,76%). GLB
+`54b6d23f39799ea5fdb6e9e6dd93a4c5`; rebake `A=0,22`
+default byte-identico (duas vezes, render igual a variante
+julgada, diff max. 0,073% na funda) e
+`HF_FACE_CHEEK_TURN_HAIR=0` reproduz `22b0ee00...`
+(`11b03e1`, gate dois sentidos). Medidas funda
+151,0/retirada 45,9 mm, lateral 0,05, dobra 90/2,49,
+shaft_r funda 28,9 mm intactas; testes 7/7 PASS FAILURES 0,
+0 SCRIPT ERROR. Residual: parede olho-boca ainda presente
+(menor), disco/lasca marrom na funda, boca repouso mancha
+rosa, franja ainda dentada nas laterais, maos opening
+garra/palidas, lateral ride/amazon. Sem S25, 0.1 aberto.
 **Franja fundida + repouso fino (2026-12-24, fonte98 sobre
 `98ea818`):** `MINT_FRINGE_SEP` 0,35→0,15, `FRINGE3_TIP`
 0,004→0,002, `MINT_FRINGE_TRIM` 0,003→0,0015 (dentes da franja
