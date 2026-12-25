@@ -3800,6 +3800,82 @@ if E("FACE_EYE_R25", 1.0):
                              round(float(_shift41[:, 1].min() * 1000.0), 2)))
     print("FACE_EYE_R25 w=", _eye41_w, "eye=", _stats41)
 
+# ---------------------------------------------------------------------------
+# FACE_CHEEK_CHIN (2026-12-25 local sobre 32eef6c, Lucas: rosto
+# quebrado, foco BOCHECHA+QUEIXO+MACA sem hamster): GEOMETRIA PURA
+# na fonte, zero cor/normal, zero +Z na maca (teto provado: risco
+# branco/olho torto/focinho). Medido na base fa0ab261: xmax por
+# faixa y1540=36 y1560=59 y1580=77 y1600=84 y1620=80 y1640=75 mm,
+# mas a folha le parede plana + terco inferior retangular palido
+# (boca y1584-1606, queixo y1532 fundo chato z133) e maca sem arco
+# continuo ate a mandibula. Reconstrucao do arco LATERAL: maca
+# +7 mm/lado em X (sino y1620, |x|40-75, sem avancar Z), bochecha
+# baixa +3,5 mm (y1585) fundindo na mandibula, canto mandibular
+# -6 mm, cantos do queixo sobem 9 mm e ponta do queixo sobe 5 mm
+# (encurta o retangulo, centro sem +Z; terco inferior recua 6 Z).
+# Nariz prim (y1633-1651, altura do olho, z120-127 atras da parede
+# z130 = invisivel) desce 22 mm/projeta +8 Z; disco do blush desce
+# 12 mm/sai 6/achata Y x0,78 e conforma pelo arco (geometria do
+# disco; alpha do COLOR_0 so suaviza a borda do detalhe de
+# superficie (0,34*(1-r2)^1,2), forma e geometria). Olho/boca/contato
+# intocados; bochecha de contato segue runtime, nao congelada.
+# HF_FACE_CHEEK_CHIN=0 reproduz 32eef6c (fa0ab261) byte-identico;
+# doses via HF_FACE_CHEEK_CHIN_DOSE (arco) e _LOWER (queixo/nariz).
+if E("FACE_CHEEK_CHIN", 1.0):
+    _dose42 = E("FACE_CHEEK_CHIN_DOSE", 1.0)
+    _low42 = E("FACE_CHEEK_CHIN_LOWER", 1.0)
+    for _mp42 in g["meshes"][HEAD]["primitives"]:
+        _mn42 = g["materials"][_mp42["material"]].get("name", "") if "material" in _mp42 else ""
+        if _mn42 not in ("skin.face.003", "rosto.blush") and "nose" not in _mn42:
+            continue
+        _p42 = acc(_mp42["attributes"]["POSITION"]).astype(np.float64)
+        _old42 = _p42.copy()
+        _ax42 = np.abs(_p42[:, 0]); _yy42 = _p42[:, 1]; _zz42 = _p42[:, 2]
+        _sgn42 = np.where(_p42[:, 0] >= 0.0, 1.0, -1.0)
+        if "nose" in _mn42:
+            _p42[:, 1] -= 0.022 * _low42
+            _p42[:, 2] += 0.008 * _low42
+            _p42[:, 0] *= 1.0 + 0.25 * _low42
+        else:
+            # arco lateral maca->bochecha baixa (X puro, zero +Z)
+            _apple42 = np.exp(-((_yy42 - 1.620) / 0.026) ** 2)
+            _lowc42 = np.exp(-((_yy42 - 1.585) / 0.024) ** 2)
+            _arc42 = (0.007 * _apple42 + 0.0035 * _lowc42) \
+                * ss(0.040, 0.075, _ax42) * ss(-0.01, 0.05, _zz42)
+            _p42[:, 0] += _sgn42 * _dose42 * _arc42
+            if _mn42 == "rosto.blush":
+                _cy42 = (_old42[:, 1].min() + _old42[:, 1].max()) / 2
+                _p42[:, 1] = _cy42 + (_old42[:, 1] - _cy42) * (1.0 - 0.22 * _low42) - 0.012 * _low42
+                _p42[:, 0] += _sgn42 * 0.006 * _low42
+                if "COLOR_0" in _mp42["attributes"]:
+                    _c42 = acc(_mp42["attributes"]["COLOR_0"]).astype(np.float64)
+                    _cx42 = (_old42[:, 0].min() + _old42[:, 0].max()) / 2
+                    _rx42 = (_old42[:, 0].max() - _old42[:, 0].min()) / 2
+                    _ry42 = (_old42[:, 1].max() - _old42[:, 1].min()) / 2
+                    _r242 = np.clip(((_old42[:, 0] - _cx42) / _rx42) ** 2
+                                    + ((_old42[:, 1] - _cy42) / _ry42) ** 2, 0, 1)
+                    _c42[:, 3] = 0.34 * (1.0 - _r242) ** 1.2
+                    write_acc(_mp42["attributes"]["COLOR_0"], _c42.astype("f4"))
+            else:
+                _jaw42 = ss(0.035, 0.065, _ax42) * ss(1.535, 1.560, _yy42) \
+                    * (1.0 - ss(1.580, 1.605, _yy42)) * ss(0.02, 0.07, _zz42)
+                _p42[:, 0] -= _sgn42 * 0.006 * _low42 * _jaw42
+                _lift42 = ss(0.018, 0.045, _ax42) * (1.0 - ss(1.545, 1.575, _yy42)) \
+                    * ss(0.02, 0.07, _zz42)
+                _p42[:, 1] += 0.009 * _low42 * _lift42
+                _tip42 = (1.0 - ss(0.020, 0.042, _ax42)) \
+                    * (1.0 - ss(1.540, 1.562, _yy42)) * ss(0.04, 0.09, _zz42)
+                _p42[:, 1] += 0.005 * _low42 * _tip42
+                _rec42 = (1.0 - ss(1.565, 1.590, _yy42)) * ss(1.530, 1.548, _yy42) \
+                    * ss(0.09, 0.125, _zz42)
+                _p42[:, 2] -= 0.006 * _low42 * _rec42
+        if np.abs(_p42 - _old42).max() > 0:
+            write_acc(_mp42["attributes"]["POSITION"], _p42.astype("f4"))
+            print("FACE_CHEEK_CHIN", _mn42, "dose", _dose42, "lower", _low42,
+                  "verts", int((np.abs(_p42 - _old42).max(axis=1) > 1e-4).sum()),
+                  "xmax_mm", round(float(np.abs(_p42[:, 0]).max() * 1000), 1),
+                  "y_mm", round(float(_p42[:, 1].min() * 1000), 1), round(float(_p42[:, 1].max() * 1000), 1))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

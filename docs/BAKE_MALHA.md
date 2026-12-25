@@ -665,6 +665,41 @@ Residual: parede olho-boca menor/plana, blush pontual, disco/
 lasca marrom na funda, boca repouso mancha rosa/pequena, olho
 neutro redondo, maos opening garra/palidas, lateral
 ride/amazon. Sem S25, 0.1 aberto, nao perfeito.
+**Bochecha+queixo+macã (2026-12-25, sobre `32eef6c`, Lucas:
+"o rosto ta quebrado", foco bochecha/queixo/maca sem hamster):**
+defeitos da folha inteira: parede plana sem arco continuo
+maca->bochecha->mandibula, terco inferior retangular palido
+(boca y1584-1606, queixo y1532 fundo chato z133), discos de
+blush de borda dura cobrindo olho-nariz (mascara), nariz prim
+y1633-1651 na altura do olho e z120-127 atras da parede z130
+(invisivel), franja capacete, disco/lasca na funda.
+`HF_FACE_CHEEK_CHIN=1` no bloco final do
+`fix_face_source_005hf.py`: arco LATERAL em X puro (zero +Z na
+maca -- teto provado risco branco/olho torto/focinho), maca
++7 mm/lado (sino y1620), bochecha baixa +3,5 mm, canto
+mandibular -6 mm, cantos do queixo sobem 9 mm, ponta do queixo
+sobe 5 mm sem avancar, terco inferior recua 6 Z; nariz desce
+22 mm/projeta +8 Z; disco do blush desce 12 mm/sai 6/achata
+Y x0,78/conforma pelo arco, alpha COLOR_0 so suaviza borda do
+detalhe (0,34*(1-r2)^1,2). Olho/boca.fonte/lips/contato
+runtime intocados (bochecha de contato segue runtime).
+Folha Godot real dois drives: rosto redondo continuo
+frente/perfil/3-4/funda/retirada, mascara some, nariz legivel,
+sem hamster/quadrado/esqueletico (diff>12 neutra frente 3,21%,
+perfil 3,40%, 3/4 3,13%, funda frente 4,50%, retirada frente
+4,85%, opening 0,00%). Rejeitados: dose arco 1,5 (bojo lateral
+hamster), taper mandibula -10/dose 1,4 (esqueletico), arco sem
+suavizar borda do blush (manchas). GLB
+`573544b6eae7f8534f0561d4d4e10e7e`; rebake `A=0,22` default
+byte-identico duas vezes e `HF_FACE_CHEEK_CHIN=0` reproduz
+`fa0ab261...` (`32eef6c`) byte-identico (gate dois sentidos).
+Medidas funda 151,0/retirada 45,9 mm, lateral 0,05, dobra
+90/2,49, shaft_r funda 28,9 mm intactas (29,8 fora aceito, nao
+encolhido); testes 7/7 PASS FAILURES 0, 0 SCRIPT ERROR.
+Residual: queixo ainda longo/palido, boca repouso rosa/pequena,
+franja capacete, disco/lasca funda, blush agora discreto,
+maos opening, lateral ride/amazon. Sem S25, 0.1 aberto, nao
+perfeito.
 **Olho neutro semicerrado (2026-12-25, sobre `03fda2f`, Lucas
 priorizou rosto quebrado/folha inteira/sem dose sutil; so o olho
 da Round25 do Gemini, sem boca/blush R25 -- blush local ja
