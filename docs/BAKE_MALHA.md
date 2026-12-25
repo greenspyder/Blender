@@ -2202,6 +2202,23 @@ byte-idêntico 2× e ao GLB julgado, `HF_FACE_STEP=0` reproduz
 contorno contínuo, degrau mais fraco (não sumiu); medidas/testes
 intactos. Variantes out6/fill10 e out10/fill16 ganho menor.
 
+**FACE_WRAP3D (2026-12-25 local sobre `5285465`, Lucas autorizou a
+ponta):** terço inferior placa trapezoidal larga/plana, cantos
+pontudos na altura da boca, degrau horizontal — z frontal
+~106–114 mm reto de x20 a x68 em y1590–1610 (seção transversal
+reta, não arco), xmax 71,5 mm em y1590 sobre queixo 56,0 mm em
+y1580. Bloco final `HF_FACE_WRAP3D=1` (wrap elipsoidal: z recua
+24 mm progressivo com |x|, canto arredonda 16 mm p/ dentro em
+curva contínua, volume +8 mm no meio da bochecha; geometria pura,
+zero cor/normal, centro/boca/nariz/olho intactos, queixo nunca
+avança, contato runtime) → GLB `3d3d8d42`; gate dois sentidos:
+rebake default `A=0,22` byte-idêntico 2× e ao GLB julgado,
+`HF_FACE_WRAP3D=0` reproduz `89221895` (`5285465`). Folha:
+cantos pontudos somem, terço inferior oval, degrau mais fraco,
+funda bochecha abraça em arco; medidas/testes intactos.
+Variantes wrap12/corner5/vol4 (sutil), wrap20/corner9/vol7
+(ganho menor), wrap28/corner13/vol10 (pinça mais) rejeitadas.
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:

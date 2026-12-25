@@ -4936,6 +4936,53 @@ if E("FACE_STEP", 1.0):
                   "dxmax_mm", round(float(np.abs(_p57[:, 0] - _old57[:, 0]).max() * 1000), 1),
                   "dzmax_mm", round(float((_p57[:, 2] - _old57[:, 2]).max() * 1000), 1))
 
+# FACE_WRAP3D (2026-12-25 local sobre 5285465 autorizado por Lucas:
+# rosto amassado/achatado/degraus/nao redondo/feio).
+# Diagnostico medido (skin.face.003, GLB 89221895): terco inferior
+# placa trapezoidal larga/plana -- z frontal ~106-114 mm reto de
+# x20 a x68 em y1590-1610 (secao transversal reta, nao arco), cantos
+# pontudos xmax71,5 em y1590 sobre queixo xmax56,0 em y1580.
+# Malha fonte, geometria pura, zero cor/normal: wrap elipsoidal --
+# z recua progressivo com |x| (arco convexo, centro/boca/nariz
+# intactos), canto da placa arredonda puxando x p/ dentro em curva
+# continua (sem taper esqueletico, sem alargar mandibula), volume
+# soma no meio da bochecha onde recuar achataria. Contato segue
+# runtime, queixo nunca avanca, olho/boca/morphs intocados.
+# HF_FACE_WRAP3D=0 reproduz 5285465 (89221895).
+if E("FACE_WRAP3D", 1.0):
+    _wrap58 = E("FACE_WRAP3D_WRAP_MM", 24.0)
+    _corner58 = E("FACE_WRAP3D_CORNER_MM", 16.0)
+    _vol58 = E("FACE_WRAP3D_VOL_MM", 8.0)
+    for _mp58 in g["meshes"][HEAD]["primitives"]:
+        _mn58 = g["materials"][_mp58["material"]].get("name", "") \
+            if "material" in _mp58 else ""
+        if _mn58 not in ("skin.face.003", "skin.face.004"):
+            continue
+        _p58 = acc(_mp58["attributes"]["POSITION"]).astype(np.float64)
+        _old58 = _p58.copy()
+        _mm58 = _p58 * 1000.0
+        _ax58 = np.abs(_mm58[:, 0])
+        _front58 = ss(55, 85, _mm58[:, 2])
+        _yw58 = ss(1562, 1588, _mm58[:, 1]) \
+            * (1.0 - ss(1632, 1662, _mm58[:, 1]))
+        _p58[:, 2] -= _wrap58 / 1000.0 * ss(22, 68, _ax58) ** 2 \
+            * _yw58 * _front58
+        _p58[:, 0] -= np.sign(_mm58[:, 0]) * _corner58 / 1000.0 \
+            * ss(46, 68, _ax58) \
+            * np.exp(-0.5 * ((_mm58[:, 1] - 1596.0) / 20.0) ** 2) \
+            * _front58
+        _p58[:, 2] += _vol58 / 1000.0 * ss(16, 34, _ax58) \
+            * (1.0 - ss(44, 62, _ax58)) \
+            * np.exp(-0.5 * ((_mm58[:, 1] - 1606.0) / 30.0) ** 2) \
+            * _front58
+        if np.abs(_p58 - _old58).max() > 0:
+            write_acc(_mp58["attributes"]["POSITION"], _p58.astype("f4"))
+            print("FACE_WRAP3D", _mn58, "wrap", _wrap58,
+                  "corner", _corner58, "vol", _vol58,
+                  "dzmin_mm", round(float((_p58[:, 2] - _old58[:, 2]).min() * 1000), 1),
+                  "dzmax_mm", round(float((_p58[:, 2] - _old58[:, 2]).max() * 1000), 1),
+                  "dxmax_mm", round(float(np.abs(_p58[:, 0] - _old58[:, 0]).max() * 1000), 1))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
