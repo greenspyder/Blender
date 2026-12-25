@@ -4157,6 +4157,108 @@ if E("FACE_SKIN_SMOOTH_PCT", 0.0):
           "std", round(float(_old45[_idx45].std()), 3),
           "->", round(float(_c45[_idx45].std()), 3))
 
+
+# ---------------------------------------------------------------------------
+# FACE_OVAL_CURVE (2026-12-25 local sobre d9d96b8, Lucas: rosto
+# ainda quadrado, pontes retas, degraus -- prioridade silhueta
+# curva continua frente e perfil, sem degrau, na fonte; folha em
+# scratch/rosto-silhueta-2026-12-25). Diagnostico medido na fonte
+# (skin.face.003 xmax/faixa Y): degrau mandibula->bochecha
+# +21,3 mm entre y1580-1590 (58,6->79,9), plato vertical
+# 90,8-91,3 em y1600-1610 (mais largo na altura da boca, nao na
+# maca), pinca de tempora -7,3 mm em y1640, queixo 28->59 lento
+# e salto; perfil parede testa/franja z153 plato y1670-1680 com
+# salto +29 mm y1640-1660. Rota geometria pura: contorno frontal
+# redistribuido pra curva oval alvo continua T(y) (max 85 mm em
+# y1625, taper progressivo tempora->maca->bochecha->mandibula->
+# queixo, sem salto): dx=(T-xmax(y))*dose com peso crescente ate
+# a borda (interior olho/boca/nariz intocado, blush conforma),
+# mais arco de recuo da franja/testa no perfil (dz<0 crescente
+# com y, so y>1650/z>100; queixo nunca avanca, boca/morphs e
+# contato runtime intocados). HF_FACE_OVAL_CURVE=0 reproduz
+# d9d96b8 (e442fafb) byte-identico; doses _DOSE/_PROFILE/
+# _FRAME (moldura lateral conforma o oval)/_CORNER (canto da
+# mandibula sobe em arco, mm)/_FRINGE_ARC (borda da franja em
+# arco, laterais sobem, mm).
+# JULGAMENTO folha Godot real dois drives: A so contorno dose1
+# e B +perfil1 ganho menor (moldura cobria o contorno); C
+# 1,35/1,4 menor que D/E; D 1,2/1,2/frame/corner14/arc12 ganho
+# claro com cunha palida na tempora; E 1,35/1,3/frame/corner18/
+# arc7 entra (default) -- oval continuo frente/perfil/3-4/
+# funda/retirada, sem quadrado/hamster/esqueletico, olho grande
+# semicerrado e blush intactos, opening 0,00%, diff>12 neutra
+# frente 1,88%, perfil 1,18%, 3/4 2,64%, funda 1,70%, retirada
+# 1,63%. Degrau maximo do contorno 21,3->9,8 mm, xmax vira sino
+# continuo max 84,3 mm em y1630 (antes plato 91,3 em y1610).
+# GLB 58e8db2f.
+if E("FACE_OVAL_CURVE", 1.0):
+    _dose47 = E("FACE_OVAL_CURVE_DOSE", 1.35)
+    _prof47 = E("FACE_OVAL_CURVE_PROFILE", 1.3)
+    _ty47 = np.array([1535, 1550, 1565, 1580, 1595, 1610, 1625,
+                      1640, 1655, 1670, 1685], dtype=np.float64)
+    _tx47 = np.array([26, 38, 50, 63, 75, 83, 85, 82, 77, 70, 62],
+                     dtype=np.float64)
+    _skinp47 = g["meshes"][HEAD]["primitives"][0]
+    _skin47 = acc(_skinp47["attributes"]["POSITION"]).astype(np.float64) * 1000.0
+    _bands47 = np.arange(1525, 1700, 5, dtype=np.float64)
+    _xmax47 = np.zeros(len(_bands47))
+    for _i47, _y47 in enumerate(_bands47):
+        _m47 = (_skin47[:, 1] >= _y47) & (_skin47[:, 1] < _y47 + 5)
+        _xmax47[_i47] = np.abs(_skin47[_m47, 0]).max() if _m47.sum() > 2 else 0.0
+    _nz47 = _xmax47 > 0
+    _xmax47 = np.interp(_bands47, _bands47[_nz47], _xmax47[_nz47])
+    _xmax47 = np.convolve(np.pad(_xmax47, 2, mode="edge"),
+                          np.ones(5) / 5.0, mode="valid")
+    print("FACE_OVAL_CURVE xmax_antes", [round(float(v), 1) for v in _xmax47[::2]])
+    for _mp47 in g["meshes"][HEAD]["primitives"]:
+        _mn47 = g["materials"][_mp47["material"]].get("name", "") if "material" in _mp47 else ""
+        if _mn47 not in ("skin.face.003", "skin.face.004", "rosto.blush"):
+            continue
+        _p47 = acc(_mp47["attributes"]["POSITION"]).astype(np.float64)
+        _old47 = _p47.copy()
+        _ymm47 = _p47[:, 1] * 1000.0
+        _xm47 = np.interp(_ymm47, _bands47 + 2.5, _xmax47)
+        _tg47 = np.interp(_ymm47, _ty47, _tx47)
+        _w47 = ss(0.45, 0.95, np.abs(_p47[:, 0] * 1000.0) / np.maximum(_xm47, 1.0)) \
+            * ss(-0.03, 0.03, _p47[:, 2]) \
+            * ss(1528, 1545, _ymm47) * (1.0 - ss(1675, 1695, _ymm47))
+        _sgn47 = np.where(_p47[:, 0] >= 0.0, 1.0, -1.0)
+        _p47[:, 0] += _sgn47 * _dose47 * (_tg47 - _xm47) / 1000.0 * _w47
+        if _mn47 == "skin.face.003":
+            _p47[:, 1] += E("FACE_OVAL_CURVE_CORNER", 18.0) / 1000.0 \
+                * ss(0.035, 0.080, np.abs(_p47[:, 0])) \
+                * (1.0 - ss(1.560, 1.615, _p47[:, 1])) * ss(0.0, 0.05, _p47[:, 2])
+        if _mn47 == "skin.face.003":
+            _p47[:, 2] -= _prof47 * 0.020 * ss(1.650, 1.760, _p47[:, 1]) \
+                * ss(0.100, 0.145, _p47[:, 2])
+        if np.abs(_p47 - _old47).max() > 0:
+            write_acc(_mp47["attributes"]["POSITION"], _p47.astype("f4"))
+            print("FACE_OVAL_CURVE", _mn47, "dose", _dose47, "profile", _prof47,
+                  "dxmax_mm", round(float(np.abs(_p47[:, 0] - _old47[:, 0]).max() * 1000), 1),
+                  "dzmin_mm", round(float((_p47[:, 2] - _old47[:, 2]).min() * 1000), 1))
+    if _prof47 or E("FACE_OVAL_CURVE_FRAME", 1.0):
+        for _hi47, _mp47 in enumerate(g["meshes"][HAIRF]["primitives"]):
+            _p47 = acc(_mp47["attributes"]["POSITION"]).astype(np.float64)
+            _old47 = _p47.copy()
+            _p47[:, 2] -= _prof47 * 0.020 * ss(1.650, 1.760, _p47[:, 1]) \
+                * ss(0.100, 0.145, _p47[:, 2])
+            if _hi47 in (2, 3) and E("FACE_OVAL_CURVE_FRAME", 1.0):
+                _ymm47 = _p47[:, 1] * 1000.0
+                _xm47 = np.interp(_ymm47, _bands47 + 2.5, _xmax47)
+                _tg47 = np.interp(_ymm47, _ty47, _tx47)
+                _w47 = ss(1528, 1545, _ymm47) * (1.0 - ss(1675, 1695, _ymm47))
+                _p47[:, 0] += np.where(_p47[:, 0] >= 0.0, 1.0, -1.0) \
+                    * _dose47 * (_tg47 - _xm47) / 1000.0 * _w47
+            if _hi47 == 1 and E("FACE_OVAL_CURVE_FRINGE_ARC", 7.0):
+                _p47[:, 1] += E("FACE_OVAL_CURVE_FRINGE_ARC", 7.0) / 1000.0 \
+                    * ss(0.020, 0.070, np.abs(_p47[:, 0])) \
+                    * (1.0 - ss(1.665, 1.720, _p47[:, 1])) * ss(0.08, 0.13, _p47[:, 2])
+            if np.abs(_p47 - _old47).max() > 0:
+                write_acc(_mp47["attributes"]["POSITION"], _p47.astype("f4"))
+                print("FACE_OVAL_CURVE cabelo dzmin_mm",
+                      round(float((_p47[:, 2] - _old47[:, 2]).min() * 1000), 1),
+                      "verts", int((np.abs(_p47 - _old47).max(axis=1) > 1e-4).sum()))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

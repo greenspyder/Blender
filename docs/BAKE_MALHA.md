@@ -730,6 +730,38 @@ encolhido). Testes SceneTree 7/7 FAILURES 0, 0 SCRIPT ERROR.
 Residual: boca repouso rosa/pequena, disco/lasca funda, parede
 plana/manchada (blush), franja capacete residual, maos opening,
 lateral ride/amazon. Sem S25, 0.1 aberto, nao perfeito.
+**Silhueta oval continua (2026-12-25, sobre `d9d96b8`, Lucas:
+rosto ainda quadrado, pontes retas, degraus -- prioridade
+silhueta curva continua frente/perfil na fonte; folha em
+scratch/rosto-silhueta-2026-12-25):** diagnostico medido
+(skin.face xmax/faixa Y): degrau mandibula->bochecha +21,3 mm
+y1580-1590, plato vertical 90,8-91,3 y1600-1610 (mais largo na
+boca), pinca tempora -7,3 y1640; perfil parede franja z153
+plato. `HF_FACE_OVAL_CURVE=1` geometria pura no bloco final do
+`fix_face_source_005hf.py`: contorno frontal redistribuido pra
+curva oval alvo T(y) (max 85 mm y1625, taper progressivo sem
+salto, peso ate a borda; olho/boca/nariz intocados, blush
+conforma), moldura lateral conforma o oval, canto da
+mandibula sobe 18 mm em arco, borda da franja em arco
+(laterais +7 mm) e franja/testa recuam em arco no perfil
+(dz ate -15,8 mm, so y>1650; queixo nunca avanca, contato
+runtime intocado). Dose 1,35/perfil 1,3. Folha Godot real dois
+drives: oval continuo frente/perfil/3-4/funda/retirada, sem
+quadrado/hamster/esqueletico, opening 0,00% (diff>12 neutra
+frente 1,88%, perfil 1,18%, 3/4 2,64%, funda 1,70%, retirada
+1,63%); degrau maximo do contorno 21,3->9,8 mm, xmax sino
+continuo max 84,3 mm y1630. Rejeitadas: so contorno/+perfil
+(moldura cobria, ganho menor), D corner14/arc12 (cunha palida
+na tempora). GLB `58e8db2f7076b4874836b1b8643c60dc`; rebake
+`A=0,22` default byte-identico duas vezes e
+`HF_FACE_OVAL_CURVE=0` reproduz `e442fafb...` (`d9d96b8`, gate
+dois sentidos). Medidas funda 151,0/retirada 45,9 mm, lateral
+0,05, dobra 90/2,49, shaft_r 28,9 intactas (29,8 fora aceito,
+nao encolhido). Testes SceneTree 7/7 FAILURES 0, 0 SCRIPT
+ERROR. Residual: boca repouso rosa/pequena, disco/lasca funda,
+parede/blush retangular, franja capacete residual, maos
+opening, lateral ride/amazon. Sem S25, 0.1 aberto, nao
+perfeito.
 **Queixo oval curto (2026-12-25, sobre `e77f4e4` autorizado
 por Lucas, foco queixo/boca/disco/parede, um residual):**
 defeitos da folha inteira: queixo longo/palido/retangular
