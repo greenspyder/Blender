@@ -730,6 +730,39 @@ encolhido). Testes SceneTree 7/7 FAILURES 0, 0 SCRIPT ERROR.
 Residual: boca repouso rosa/pequena, disco/lasca funda, parede
 plana/manchada (blush), franja capacete residual, maos opening,
 lateral ride/amazon. Sem S25, 0.1 aberto, nao perfeito.
+**Curva continua 2 -- fundo em U + taper eliptico (2026-12-25,
+sobre `1dc7c5e` autorizado por Lucas: rosto ainda quadrado,
+pontes retas, degraus; folha em
+scratch/rosto-curva2-2026-12-25):** diagnostico medido
+(skin.face.003): plato vertical xmax 81-84 mm y1600-1630,
+degrau +9,8 mm y1590->1600, queda -4,0 y1640; fundo do queixo
+trapezoidal (ymin mais baixo nos cantos |x|20=1532 que no
+centro); moldura lateral do cabelo reta vertical x54-98
+emoldurando quadrado; borda da franja reta. `HF_FACE_CURVE2=1`
+geometria pura no bloco final do `fix_face_source_005hf.py`:
+contorno redistribuido pra elipse alvo T2(y) (max 82 mm y1640,
+taper continuo forte abaixo da maca, dose 0,8; blush conforma,
+olho/boca/nariz intocados), fundo do queixo em U (cantos sobem
+20 mm em arco quadratico, centro desce 3 mm; queixo nunca
+avanca +Z), moldura lateral afunila pra ponta embaixo (escala
+0,55 rumo a borda interna, dx ate 16,1 mm), borda da franja em
+arco 10 mm com pontas de mecha. Folha Godot real dois drives:
+fundo trapezoidal vira U continuo frente/3-4/funda/retirada,
+lados curvam sem plato, sem hamster/esqueletico, olho grande
+semicerrado e blush intactos, opening 0,00% (diff>12 neutra
+frente 1,75%, perfil 1,36%, 3/4 1,97%, funda 1,84%, retirada
+1,38%). Rejeitadas: A dose 0,5 (ganho menor), C dose 1,1/
+chin26 (queixo pontudo, pinca na bochecha). GLB
+`107f7e917a4bcdb4fa4ab01769413736`; rebake `A=0,22` default
+byte-identico e `HF_FACE_CURVE2=0` reproduz `58e8db2f...`
+(`1dc7c5e`, gate dois sentidos). Medidas funda 151,0/retirada
+45,9 mm, lateral 0,05, dobra 90/2,49, shaft_r funda 28,9
+intactas (29,8 fora aceito, nao encolhido). Testes SceneTree
+7/7 FAILURES 0, 0 SCRIPT ERROR. Residual: franja capacete com
+ponta central em V, perfil queixo em espinho/parede, boca
+repouso rosa/pequena, disco/lasca marrom na funda, parede/
+blush retangular, maos opening garra/palidas, lateral
+ride/amazon. Sem S25, 0.1 aberto, nao perfeito.
 **Silhueta oval continua (2026-12-25, sobre `d9d96b8`, Lucas:
 rosto ainda quadrado, pontes retas, degraus -- prioridade
 silhueta curva continua frente/perfil na fonte; folha em

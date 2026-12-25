@@ -4259,6 +4259,103 @@ if E("FACE_OVAL_CURVE", 1.0):
                       round(float((_p47[:, 2] - _old47[:, 2]).min() * 1000), 1),
                       "verts", int((np.abs(_p47 - _old47).max(axis=1) > 1e-4).sum()))
 
+
+# ---------------------------------------------------------------------------
+# FACE_CURVE2 (2026-12-25 local sobre 1dc7c5e, Lucas: rosto ainda
+# quadrado, pontes retas, degraus -- curva continua sem degrau;
+# folha em scratch/rosto-curva2-2026-12-25). Diagnostico medido
+# na fonte (skin.face.003): plato vertical xmax 81-84 mm em
+# y1600-1630 com degrau +9,8 mm em y1590->1600 e queda -4,0 em
+# y1640; fundo do queixo trapezoidal (ymin mais baixo nos cantos
+# |x|20 =1532 que no centro, cantos |x|60-80 em y1582-1606);
+# moldura lateral do cabelo (HAIRF prim 2/3, x54-98, y1530-1720)
+# reta vertical emoldurando quadrado; borda da franja reta.
+# Rota geometria pura: (1) contorno frontal redistribuido pra
+# elipse alvo T2(y) com taper continuo forte abaixo da maca
+# (max 82 em y1640, sem plato), peso ate a borda, blush conforma,
+# olho/boca/nariz intocados; (2) fundo do queixo em U: cantos
+# sobem em arco quadratico, centro desce 3 mm -- fundo curvo,
+# queixo nunca avanca +Z; (3) moldura lateral afunila pra ponta
+# embaixo (largura escala rumo a borda interna); (4) borda da
+# franja em arco com pontas de mecha. Contato runtime intocado.
+# FACE_CURVE2=0 reproduz 1dc7c5e (58e8db2f) byte-identico.
+# JULGAMENTO folha Godot real dois drives: A dose 0,5 ganho
+# menor; C dose 1,1/chin26 queixo pontudo e pinca na bochecha,
+# rejeitada; B default (0,8/20/0,55/10) entra -- fundo
+# trapezoidal vira U continuo, lados sem plato, sem hamster/
+# esqueletico, olho/blush intactos, opening 0,00%, diff>12
+# neutra frente 1,75%, perfil 1,36%, 3/4 1,97%, funda 1,84%,
+# retirada 1,38%. GLB 107f7e91. Residual: franja capacete com
+# ponta central em V, espinho de queixo no perfil, disco funda.
+if E("FACE_CURVE2", 1.0):
+    _dose48 = E("FACE_CURVE2_DOSE", 0.8)
+    _chinu48 = E("FACE_CURVE2_CHIN_U", 20.0)
+    _frame48 = E("FACE_CURVE2_FRAME", 0.55)
+    _fringe48 = E("FACE_CURVE2_FRINGE", 10.0)
+    _ty48 = np.array([1535, 1550, 1565, 1580, 1595, 1610, 1625,
+                      1640, 1655, 1670, 1685], dtype=np.float64)
+    _tx48 = np.array([24, 34, 44, 55, 65, 74, 80, 82, 80, 74, 66],
+                     dtype=np.float64)
+    _skinp48 = g["meshes"][HEAD]["primitives"][0]
+    _skin48 = acc(_skinp48["attributes"]["POSITION"]).astype(np.float64) * 1000.0
+    _bands48 = np.arange(1525, 1700, 5, dtype=np.float64)
+    _xmax48 = np.zeros(len(_bands48))
+    for _i48, _y48 in enumerate(_bands48):
+        _m48 = (_skin48[:, 1] >= _y48) & (_skin48[:, 1] < _y48 + 5)
+        _xmax48[_i48] = np.abs(_skin48[_m48, 0]).max() if _m48.sum() > 2 else 0.0
+    _nz48 = _xmax48 > 0
+    _xmax48 = np.interp(_bands48, _bands48[_nz48], _xmax48[_nz48])
+    _xmax48 = np.convolve(np.pad(_xmax48, 2, mode="edge"),
+                          np.ones(5) / 5.0, mode="valid")
+    print("FACE_CURVE2 xmax_antes", [round(float(v), 1) for v in _xmax48[::2]])
+    for _mp48 in g["meshes"][HEAD]["primitives"]:
+        _mn48 = g["materials"][_mp48["material"]].get("name", "") if "material" in _mp48 else ""
+        if _mn48 not in ("skin.face.003", "skin.face.004", "rosto.blush"):
+            continue
+        _p48 = acc(_mp48["attributes"]["POSITION"]).astype(np.float64)
+        _old48 = _p48.copy()
+        _ymm48 = _p48[:, 1] * 1000.0
+        _xmm48 = np.abs(_p48[:, 0] * 1000.0)
+        _xm48 = np.interp(_ymm48, _bands48 + 2.5, _xmax48)
+        _tg48 = np.interp(_ymm48, _ty48, _tx48)
+        _edge48 = np.clip(_xmm48 / np.maximum(_xm48, 1.0), 0.0, 1.2)
+        _w48 = ss(0.45, 0.95, _edge48) * ss(-0.03, 0.03, _p48[:, 2]) \
+            * ss(1528, 1545, _ymm48) * (1.0 - ss(1675, 1695, _ymm48))
+        _sgn48 = np.where(_p48[:, 0] >= 0.0, 1.0, -1.0)
+        _p48[:, 0] += _sgn48 * _dose48 * (_tg48 - _xm48) / 1000.0 * _w48
+        if _mn48 in ("skin.face.003", "skin.face.004"):
+            _low48 = (1.0 - ss(1560, 1615, _ymm48)) * ss(-0.02, 0.03, _p48[:, 2])
+            _p48[:, 1] += _chinu48 / 1000.0 * np.clip(_edge48, 0, 1) ** 2.5 * _low48
+            _p48[:, 1] -= 0.003 * (1.0 - ss(0, 32, _xmm48)) \
+                * (1.0 - ss(1545, 1585, _ymm48)) * ss(0.0, 0.04, _p48[:, 2])
+        if np.abs(_p48 - _old48).max() > 0:
+            write_acc(_mp48["attributes"]["POSITION"], _p48.astype("f4"))
+            print("FACE_CURVE2", _mn48, "dose", _dose48,
+                  "dxmax_mm", round(float(np.abs(_p48[:, 0] - _old48[:, 0]).max() * 1000), 1),
+                  "dymax_mm", round(float(np.abs(_p48[:, 1] - _old48[:, 1]).max() * 1000), 1))
+    for _hi48, _mp48 in enumerate(g["meshes"][HAIRF]["primitives"]):
+        _p48 = acc(_mp48["attributes"]["POSITION"]).astype(np.float64)
+        _old48 = _p48.copy()
+        _ymm48 = _p48[:, 1] * 1000.0
+        if _hi48 in (2, 3) and _frame48:
+            _t48 = (1.0 - ss(1530, 1660, _ymm48)) ** 1.5
+            _ax48 = np.abs(_p48[:, 0] * 1000.0)
+            _new48 = 52.0 + (_ax48 - 52.0) * (1.0 - _frame48 * _t48)
+            _p48[:, 0] = np.where(_p48[:, 0] >= 0.0, 1.0, -1.0) * _new48 / 1000.0
+            _p48[:, 1] += 0.010 * _t48 * ss(70, 98, _ax48)
+        if _hi48 == 1 and _fringe48:
+            _ax48 = np.abs(_p48[:, 0] * 1000.0)
+            _low48 = 1.0 - ss(1640, 1705, _ymm48)
+            _arc48 = (_ax48 / 75.0) ** 2
+            _tip48 = np.cos(_p48[:, 0] * 1000.0 / 75.0 * np.pi * 3.0) ** 2
+            _p48[:, 1] += _fringe48 / 1000.0 * _arc48 * _low48 \
+                - 0.006 * _tip48 * _low48 * ss(0.08, 0.13, _p48[:, 2])
+        if np.abs(_p48 - _old48).max() > 0:
+            write_acc(_mp48["attributes"]["POSITION"], _p48.astype("f4"))
+            print("FACE_CURVE2 cabelo prim", _hi48,
+                  "dxmax_mm", round(float(np.abs(_p48[:, 0] - _old48[:, 0]).max() * 1000), 1),
+                  "dymax_mm", round(float(np.abs(_p48[:, 1] - _old48[:, 1]).max() * 1000), 1))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
