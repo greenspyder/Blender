@@ -3876,6 +3876,114 @@ if E("FACE_CHEEK_CHIN", 1.0):
                   "xmax_mm", round(float(np.abs(_p42[:, 0]).max() * 1000), 1),
                   "y_mm", round(float(_p42[:, 1].min() * 1000), 1), round(float(_p42[:, 1].max() * 1000), 1))
 
+# ---------------------------------------------------------------------------
+# FACE_CHIN_MOUTH (2026-12-25 local sobre a26b401, Lucas: rosto
+# quebrado -- queixo/boca/franja/disco): GEOMETRIA PURA na fonte,
+# zero cor/normal. Medido em 573544b6: parede da mandibula larga e
+# reta (xmax y1590=78 y1575=58 y1560=42 mm, frente z125-132 plana =
+# placa palida quadrada sob a boca), boca.fonte 52x14 mm le linha
+# rosa fina, borda da franja mint reta y1655-1663 sobre a
+# sobrancelha (capacete). Tres frentes com dose propria p/ julgar
+# uma por vez na folha:
+#  CHIN: parede mandibular abaixo de y1585 entra 8 mm (|x|>35, boca
+#   intocada) + fundo do queixo sobe 8 mm centro/14 mm cantos e
+#   recua 4 Z (queixo NUNCA avanca) = oval fundido, sem taper da
+#   bochecha (xmax 90 em y1605 fica).
+#  MOUTH: boca.fonte alarga x1,14, altura x1,55 em torno de y1586,
+#   labio projeta +5 Z no centro; pos+dp INVARIANTE em todos os
+#   targets (boca_abre/boca_haste/sorriso) = posicao inserida/selo
+#   identicos, so o repouso ganha massa labial legivel. Nao e o
+#   SX/SY do round25 (aquele moveu pos sem dp e quebrou o selo).
+#  FRINGE: borda frontal do cap mint desce 7 mm + pontas de mecha
+#   5 mm (periodo 36 mm) desvanecendo p/ cima -- testa/capacete
+#   encurta sem dose de lock (teto: faixa preta ondulada).
+# Contato (selo/bochecha/lingua/garganta) segue runtime, nao
+# congelado; olho semicerrado/blush rosa intocados.
+# HF_FACE_CHIN_MOUTH=0 reproduz a26b401 (573544b6) byte-identico;
+# doses HF_FACE_CHIN_MOUTH_CHIN/_MOUTH/_FRINGE.
+# JULGAMENTO folha Godot real (2026-12-25): entra SO a FRANJA
+# dose 1,8 (borda desce 12,6 mm + pontas 9 mm, testa/capacete
+# encurta frente/perfil/3-4/funda/retirada, olho intacto,
+# medidas intactas, diff>12 neutra frente 1,89%). CHIN solo
+# limpo mas ganho menor (0,71%) -- fica dose 0, proxima rodada.
+# MOUTH rejeitada: boca repouso vira mancha rosa maior, perfil
+# labio saliente, shaft_r funda 28,9->27,9 mm e lateral
+# 0,05->0,16 (mexe no drive) -- dose 0, nao repetir assim.
+if E("FACE_CHIN_MOUTH", 1.0):
+    _chin43 = E("FACE_CHIN_MOUTH_CHIN", 0.0)
+    _mouth43 = E("FACE_CHIN_MOUTH_MOUTH", 0.0)
+    _fringe43 = E("FACE_CHIN_MOUTH_FRINGE", 1.8)
+    if _chin43:
+        for _mp43 in g["meshes"][HEAD]["primitives"]:
+            _mn43 = g["materials"][_mp43["material"]].get("name", "") if "material" in _mp43 else ""
+            if _mn43 not in ("skin.face.003", "skin.face.004"):
+                continue
+            _p43 = acc(_mp43["attributes"]["POSITION"]).astype(np.float64)
+            _old43 = _p43.copy()
+            _ax43 = np.abs(_p43[:, 0]); _yy43 = _p43[:, 1]; _zz43 = _p43[:, 2]
+            _sgn43 = np.where(_p43[:, 0] >= 0.0, 1.0, -1.0)
+            if _mn43 == "skin.face.003":
+                _front43 = ss(0.03, 0.09, _zz43)
+                _narrow43 = (1.0 - ss(1.585, 1.610, _yy43)) \
+                    * ss(0.035, 0.060, _ax43) * _front43
+                _p43[:, 0] -= _sgn43 * 0.008 * _chin43 * _narrow43
+                _liftw43 = (1.0 - ss(1.555, 1.580, _yy43)) * _front43
+                _p43[:, 1] += _chin43 * (0.008 + 0.006 * ss(0.020, 0.055, _ax43)) * _liftw43
+                _p43[:, 2] -= 0.004 * _chin43 * _liftw43 * (1.0 - ss(0.020, 0.050, _ax43))
+            else:
+                _w43 = 1.0 - ss(1.530, 1.550, _yy43)
+                _p43[:, 1] += 0.006 * _chin43 * _w43
+                _p43[:, 0] *= 1.0 - 0.05 * _chin43 * _w43
+            if np.abs(_p43 - _old43).max() > 0:
+                write_acc(_mp43["attributes"]["POSITION"], _p43.astype("f4"))
+                print("FACE_CHIN_MOUTH chin", _mn43, "dose", _chin43,
+                      "verts", int((np.abs(_p43 - _old43).max(axis=1) > 1e-4).sum()),
+                      "xmax_mm", round(float(np.abs(_p43[:, 0]).max() * 1000), 1),
+                      "ymin_mm", round(float(_p43[:, 1].min() * 1000), 1))
+    if _mouth43:
+        for _mesh43 in g["meshes"]:
+            if _mesh43.get("name") not in ("boca.fonte", "Plane.011"):
+                continue
+            for _mp43 in _mesh43["primitives"]:
+                _mn43 = g["materials"][_mp43["material"]].get("name", "") if "material" in _mp43 else ""
+                if _mn43 != "skin.lips":
+                    continue
+                _p43 = acc(_mp43["attributes"]["POSITION"]).astype(np.float64)
+                _old43 = _p43.copy()
+                _cy43 = 1.586
+                _p43[:, 0] = _old43[:, 0] * (1.0 + 0.14 * _mouth43)
+                _p43[:, 1] = _cy43 + (_old43[:, 1] - _cy43) * (1.0 + 0.55 * _mouth43)
+                _p43[:, 2] = _old43[:, 2] + 0.005 * _mouth43 \
+                    * np.exp(-((_old43[:, 0]) / 0.020) ** 2) * ss(0.09, 0.125, _old43[:, 2])
+                _shift43 = _p43 - _old43
+                write_acc(_mp43["attributes"]["POSITION"], _p43.astype("f4"))
+                for _tg43 in _mp43.get("targets", []):
+                    if "POSITION" in _tg43:
+                        _dp43 = acc(_tg43["POSITION"]).astype(np.float64)
+                        write_acc(_tg43["POSITION"], (_dp43 - _shift43).astype("f4"))
+                print("FACE_CHIN_MOUTH mouth", _mesh43.get("name"), "dose", _mouth43,
+                      "w_mm", round(float((_p43[:, 0].max() - _p43[:, 0].min()) * 1000), 1),
+                      "h_mm", round(float((_p43[:, 1].max() - _p43[:, 1].min()) * 1000), 1),
+                      "zmax_mm", round(float(_p43[:, 2].max() * 1000), 1))
+    if _fringe43:
+        for _mesh43 in g["meshes"]:
+            for _mp43 in _mesh43["primitives"]:
+                _mn43 = g["materials"][_mp43["material"]].get("name", "") if "material" in _mp43 else ""
+                if _mn43 != "rosto.cabelo.mint":
+                    continue
+                _p43 = acc(_mp43["attributes"]["POSITION"]).astype(np.float64)
+                _old43 = _p43.copy()
+                _w43 = (1.0 - ss(1.660, 1.695, _old43[:, 1])) \
+                    * ss(0.10, 0.135, _old43[:, 2])
+                _tip43 = (0.5 + 0.5 * np.cos(2.0 * np.pi * _old43[:, 0] / 0.036)) ** 1.5
+                _p43[:, 1] -= _fringe43 * (0.007 + 0.005 * _tip43) * _w43
+                _p43[:, 2] += _fringe43 * 0.002 * _tip43 * _w43
+                if np.abs(_p43 - _old43).max() > 0:
+                    write_acc(_mp43["attributes"]["POSITION"], _p43.astype("f4"))
+                    print("FACE_CHIN_MOUTH fringe dose", _fringe43,
+                          "verts", int((np.abs(_p43 - _old43).max(axis=1) > 1e-4).sum()),
+                          "ymin_mm", round(float(_p43[:, 1].min() * 1000), 1))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

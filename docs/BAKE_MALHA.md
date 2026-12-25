@@ -700,6 +700,38 @@ Residual: queixo ainda longo/palido, boca repouso rosa/pequena,
 franja capacete, disco/lasca funda, blush agora discreto,
 maos opening, lateral ride/amazon. Sem S25, 0.1 aberto, nao
 perfeito.
+**Franja em mechas (2026-12-25, sobre `a26b401`, Lucas: rosto
+quebrado, queixo/boca ou franja/disco pelo maior ganho, um
+residual):** defeitos da folha inteira: queixo longo/palido/
+retangular, boca repouso rosa/pequena, franja capacete de
+borda reta, disco/lasca marrom na funda, parede olho-boca
+menor, maos opening garra/palidas, lateral ride/amazon.
+`HF_FACE_CHIN_MOUTH` bloco final do `fix_face_source_005hf.py`,
+geometria pura, tres doses julgadas separadas na folha Godot
+real (neutra frente/perfil/3-4 + funda/retirada dois drives):
+entra SO `HF_FACE_CHIN_MOUTH_FRINGE=1,8` -- borda frontal do
+cap mint desce 12,6 mm + pontas de mecha 9 mm (periodo 36 mm)
+desvanecendo pra cima, sem dose de lock; testa/capacete
+encurta frente/perfil/3-4/funda/retirada, olho semicerrado
+intacto (diff>12 neutra frente 1,89%, perfil 2,52%, funda
+frente 4,13%, retirada frente 4,16%, opening 0,00%).
+Rejeitadas: CHIN solo dose 1 (parede -8 mm, fundo sobe
+8/14 mm, recua 4 Z -- limpo, medidas intactas, mas ganho
+menor 0,71% neutra frente; dose default 0, proxima rodada);
+MOUTH dose 1 (boca.fonte x1,14/x1,55, labio +5 Z, pos+dp
+invariante -- boca repouso vira mancha rosa maior, perfil
+labio saliente, shaft_r funda 28,9->27,9 mm, lateral
+0,05->0,16; dose default 0, nao repetir assim); franja dose
+1,0 sutil demais. Contato segue runtime, nada congelado.
+GLB `aade4689c637b1763133472e9de013fc`; rebake `A=0,22`
+default byte-identico duas vezes e `HF_FACE_CHIN_MOUTH=0`
+reproduz `573544b6...` (`a26b401`) byte-identico (gate dois
+sentidos). Medidas funda 151,0/retirada 45,9 mm, lateral
+0,05, dobra 90/2,49, shaft_r funda 28,9 mm intactas (29,8
+fora aceito, nao encolhido). Residual: queixo longo/palido,
+boca repouso rosa/pequena, disco/lasca funda, parede menor,
+maos opening, lateral ride/amazon. Sem S25, 0.1 aberto, nao
+perfeito.
 **Olho neutro semicerrado (2026-12-25, sobre `03fda2f`, Lucas
 priorizou rosto quebrado/folha inteira/sem dose sutil; so o olho
 da Round25 do Gemini, sem boca/blush R25 -- blush local ja
