@@ -2219,6 +2219,25 @@ funda bochecha abraça em arco; medidas/testes intactos.
 Variantes wrap12/corner5/vol4 (sutil), wrap20/corner9/vol7
 (ganho menor), wrap28/corner13/vol10 (pinça mais) rejeitadas.
 
+**FACE_ARC3D (2026-12-25 local sobre `0ac5f30`, Lucas autorizou a
+ponta):** parede olho-boca placa frontal reta — z ~112–116 mm
+constante de x0 a x40 em y1600–1640, penhasco x50 z~94/x60
+z~59–85 (seção caixa); `xmax` salta 70,3 (y1600) → 78,5 mm
+(y1610) → 82,0 (y1630), prateleira/degrau. Bloco final
+`HF_FACE_ARC3D=1` (arco elipsoidal saturante do terço médio: z
+recua 26 mm progressivo desde x18, centro/nariz/boca/olho
+intactos; prateleira arredonda puxando x 14 mm p/ dentro e massa
+desce 10 mm em y~1628, silhueta contínua 57→61→65→67→72→73 mm
+sem salto; volume +8 mm no meio da bochecha; geometria pura, zero
+cor/normal, queixo nunca avança, contato runtime) → GLB
+`614770c9`; gate dois sentidos: rebake default `A=0,22`
+byte-idêntico 2× e ao GLB julgado, `HF_FACE_ARC3D=0` reproduz
+`3d3d8d42` (`0ac5f30`). Folha: funda bochecha oval (base
+trapézio de cantos), neutra contorno contínuo; degrau de cor
+ainda visível; medidas/testes intactos. Variantes arc16/shelf6
+(sutil), arc26/shelf10 sem drop (silhueta não movia), arc36/
+shelf18/drop14 (pinça têmpora) rejeitadas.
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:

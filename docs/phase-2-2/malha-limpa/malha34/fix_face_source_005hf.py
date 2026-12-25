@@ -4983,6 +4983,59 @@ if E("FACE_WRAP3D", 1.0):
                   "dzmax_mm", round(float((_p58[:, 2] - _old58[:, 2]).max() * 1000), 1),
                   "dxmax_mm", round(float(np.abs(_p58[:, 0] - _old58[:, 0]).max() * 1000), 1))
 
+# FACE_ARC3D (2026-12-25 local sobre 0ac5f30 autorizado por Lucas:
+# rosto amassado/achatado/degraus/nao redondo/feio).
+# Diagnostico medido (skin.face.003, GLB 3d3d8d42): parede olho-boca
+# e placa frontal reta -- z ~112-116 mm constante de x0 a x40 em
+# y1600-1640, depois penhasco x50 z~94, x60 z~59-85 (secao caixa,
+# nao arco; FACE_WRAP3D so recuava ss(22,68)^2, x40 so 3,6 mm).
+# xmax salta 70,3 (y1600) -> 78,5 mm (y1610) -> 82,0 (y1630):
+# prateleira/degrau horizontal. Malha fonte, geometria pura, zero
+# cor/normal: arco elipsoidal saturante do terco medio (z recua
+# progressivo desde x18, centro/nariz/boca/olho intactos), prateleira
+# arredonda puxando x p/ dentro em y1612-1648 (sem alargar mandibula,
+# sem taper esqueletico: volume soma no meio da bochecha). Contato
+# segue runtime, queixo nunca avanca, morphs intocados.
+# HF_FACE_ARC3D=0 reproduz 0ac5f30 (3d3d8d42).
+if E("FACE_ARC3D", 1.0):
+    _arc59 = E("FACE_ARC3D_ARC_MM", 26.0)
+    _shelf59 = E("FACE_ARC3D_SHELF_MM", 14.0)
+    _vol59 = E("FACE_ARC3D_VOL_MM", 8.0)
+    _drop59 = E("FACE_ARC3D_DROP_MM", 10.0)
+    for _mp59 in g["meshes"][HEAD]["primitives"]:
+        _mn59 = g["materials"][_mp59["material"]].get("name", "") \
+            if "material" in _mp59 else ""
+        if _mn59 not in ("skin.face.003", "skin.face.004"):
+            continue
+        _p59 = acc(_mp59["attributes"]["POSITION"]).astype(np.float64)
+        _old59 = _p59.copy()
+        _mm59 = _p59 * 1000.0
+        _ax59 = np.abs(_mm59[:, 0])
+        _front59 = ss(55, 85, _mm59[:, 2])
+        _yw59 = ss(1578, 1602, _mm59[:, 1]) \
+            * (1.0 - ss(1646, 1670, _mm59[:, 1]))
+        _arcw59 = 1.0 - np.exp(-(np.maximum(_ax59 - 18.0, 0.0) / 38.0) ** 2)
+        _p59[:, 2] -= _arc59 / 1000.0 * _arcw59 * _yw59 * _front59
+        _side59 = ss(-10, 50, _mm59[:, 2])
+        _p59[:, 0] -= np.sign(_mm59[:, 0]) * _shelf59 / 1000.0 \
+            * ss(52, 72, _ax59) \
+            * np.exp(-0.5 * ((_mm59[:, 1] - 1628.0) / 26.0) ** 2) \
+            * _side59
+        _p59[:, 1] -= _drop59 / 1000.0 * ss(48, 70, _ax59) \
+            * np.exp(-0.5 * ((_mm59[:, 1] - 1628.0) / 24.0) ** 2) \
+            * _side59
+        _p59[:, 2] += _vol59 / 1000.0 * ss(20, 36, _ax59) \
+            * (1.0 - ss(46, 64, _ax59)) \
+            * np.exp(-0.5 * ((_mm59[:, 1] - 1620.0) / 34.0) ** 2) \
+            * _front59
+        if np.abs(_p59 - _old59).max() > 0:
+            write_acc(_mp59["attributes"]["POSITION"], _p59.astype("f4"))
+            print("FACE_ARC3D", _mn59, "arc", _arc59,
+                  "shelf", _shelf59, "vol", _vol59, "drop", _drop59,
+                  "dzmin_mm", round(float((_p59[:, 2] - _old59[:, 2]).min() * 1000), 1),
+                  "dzmax_mm", round(float((_p59[:, 2] - _old59[:, 2]).max() * 1000), 1),
+                  "dxmax_mm", round(float(np.abs(_p59[:, 0] - _old59[:, 0]).max() * 1000), 1))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
