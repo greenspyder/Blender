@@ -1299,6 +1299,17 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 	var cheek_phys := _phys_value("cheek", cheek_shallow)
 	var lip_pull := _phys_value("lip_pull", 0.0)
 	var cheek_follow := 0.0 # 0.0.5hv Claude: bochecha sem componente p/ frente # 0.0.5cd mandibula frente recua # 0.0.5bd bochecha cobre mandibula # 0.0.5 bochecha segue o selo fisico
+	# Cobertura frontal da bochecha ao redor do flare (Lucas
+	# 2026-12-25: volume redondo manda, cobertura so sem achatar):
+	# a cobertura radial nao alcanca a frente do flare (disco/
+	# manchas/fenda = peca atras do anel); contato projeta a
+	# bochecha p/ frente (-axis) ao redor do anel, peso gaussiano
+	# na distancia ao selo, gate de contato inclui a retirada
+	# (45,9 mm, fora do deep_gate). Neutra intacta. COL_FWD_MM=0
+	# volta.
+	var _fwd_env := OS.get_environment("COL_FWD_MM")
+	var col_fwd := (float(_fwd_env) if _fwd_env != "" else 10.0) / 1000.0 # varI julgada; COL_FWD_MM=0 volta
+	var fwd_gate := smoothstep(0.028, 0.048, float(_canal_state.get("depth", 0.0)))
 	var corona_env := 0.0
 	if mat_name == "skin.lips" and deep_gate > 0.0:
 		corona_env = _blow_corona_env(piece, fr, cl) # 0.0.5fs linha central, nao origem
@@ -1415,7 +1426,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			if _pap_w > 0.0 and (not _cf_smooth or _up_rel_face <= -0.028):
 				disp[vi] = _pap_disp
 				pinned[vi] = 1
-			elif OS.get_environment("COL_FACE") != "0" and deep_gate > 0.0 and along > -0.030:
+			elif OS.get_environment("COL_FACE") != "0" and (deep_gate > 0.0 or col_fwd > 0.0) and along > -0.030:
 				# Bochecha cobre a secao (Lucas 2026-12-24, lasca
 				# marrom ao lado da boca): vert de pele dentro do
 				# raio da coluna era excluido e a peca aparecia
@@ -1443,7 +1454,9 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 						_up_f = maxf(_up_f, smoothstep((float(_ul0) if _ul0 != "" else 8.0) / 1000.0, (float(_ul1) if _ul1 != "" else 18.0) / 1000.0, absf(radial.dot(side))))
 					var _al_f := smoothstep(-0.030, -0.002, along) * (1.0 - smoothstep(0.075, 0.100, along))
 					var _cf_push := maxf(0.0, seal_r + _cf - r) if _cf_onesided else (seal_r + _cf - r)
-					disp[vi] = _cdir * _cf_push * deep_gate * _up_f * _al_f * _r_in + _pap_disp
+					disp[vi] = _cdir * _cf_push * deep_gate * _up_f * _al_f * _r_in + _pap_disp \
+						- axis * col_fwd * fwd_gate * _up_f * _al_f * _r_in \
+						* exp(-pow((r - seal_r) / 0.034, 2.0))
 					pinned[vi] = 1 if _r_in > 0.5 else 0
 				else:
 					var _cdir := radial / r if r > 0.004 else (side * signf(radial.dot(side)) if absf(radial.dot(side)) > 0.001 else -upv)
@@ -1452,7 +1465,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			else:
 				active[vi] = 0 # loop8: fora da difusao (puxava aba pontuda marrom na funda; 0.0.5bc pin virou aba pontuda, rejeitado)
 			continue
-		if _cf_smooth and mat_name == "skin.face.003" and OS.get_environment("COL_FACE") != "0" and deep_gate > 0.0 and _up_rel_face > -0.028 and r < seal_r + 0.025 and along > -0.030:
+		if _cf_smooth and mat_name == "skin.face.003" and OS.get_environment("COL_FACE") != "0" and (deep_gate > 0.0 or col_fwd > 0.0) and _up_rel_face > -0.028 and r < seal_r + 0.025 and along > -0.030:
 			var _cf_env2 := OS.get_environment("COL_FACE_MM")
 			var _cf2 := (float(_cf_env2) if _cf_env2 != "" else 0.0) / 1000.0
 			var _cf2_eff := maxf(0.0, _cf2) if OS.get_environment("COL_FACE_ONESIDED") != "0" else _cf2
@@ -1464,7 +1477,9 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 				_up_f2 = maxf(_up_f2, smoothstep((float(_ul0b) if _ul0b != "" else 8.0) / 1000.0, (float(_ul1b) if _ul1b != "" else 18.0) / 1000.0, absf(radial.dot(side))))
 			var _al_f2 := smoothstep(-0.030, -0.002, along) * (1.0 - smoothstep(0.075, 0.100, along))
 			var _r_out := 1.0 - smoothstep(seal_r + 0.003, seal_r + 0.025, r)
-			disp[vi] = _cdir2 * _cf2_eff * deep_gate * _up_f2 * _al_f2 * _r_out + _pap_disp
+			disp[vi] = _cdir2 * _cf2_eff * deep_gate * _up_f2 * _al_f2 * _r_out + _pap_disp \
+				- axis * col_fwd * fwd_gate * _up_f2 * _al_f2 * _r_out \
+				* exp(-pow((r - seal_r) / 0.034, 2.0))
 			pinned[vi] = 1
 			continue
 		if r >= seal_r:
@@ -1482,7 +1497,9 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 				# olhos31: mandibula/bochecha estreitam p/ o eixo, boca segue selada
 				var taper: float = 0.006 * fall * smoothstep(0.020, 0.120, absf(lat)) # malha38: taper suave, sem degrau na bochecha
 				var chin_gate := smoothstep(-0.095, -0.045, rel.dot(upv))
-				disp[vi] = ((radial / r - upv * 1.0) * bulge + axis * cheek_follow) * fall * chin_gate - side * signf(lat) * taper * chin_gate + _pap_disp
+				disp[vi] = ((radial / r - upv * 1.0) * bulge + axis * cheek_follow) * fall * chin_gate - side * signf(lat) * taper * chin_gate + _pap_disp \
+					- axis * col_fwd * fwd_gate * fall * chin_gate \
+					* exp(-pow((r - seal_r) / 0.034, 2.0))
 				pinned[vi] = 1 # olhos23: difusao achatava o bulge, silhueta nao seguia
 			continue
 		var dir := radial / r if r > 0.004 else -upv

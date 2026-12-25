@@ -4732,6 +4732,69 @@ if E("CHEEK_HAIR_CLEAR", 1.0):
 
 
 
+# FACE_VOLUME3D (2026-12-25 local sobre d6b7e5d, Lucas: rosto
+# amassado achatado estranho, degraus, nao redondo -- prioridade
+# volume redondo tridimensional curva continua sem achatar;
+# cobertura do flare so se nao achatar). Diagnostico medido na
+# fonte (skin.face.003, GLB 4fd8f06e): a frente da bochecha e uma
+# placa plana -- z frontal 115-128 mm de x0 ate x70 em y1595-1625
+# e penhasco pra 57 mm em x80 (borda/degrau); xmax salta
+# 49,6->60,7->73,2->82,1->88,3 mm de y1570 a y1610 (prateleira
+# horizontal); queixo centro z121,5 em y1570 contra z60,4 em
+# y1560 (espinho de perfil). Malha fonte, nao remendo: wrap
+# elipsoidal da casca frontal (z recua continuo com |x|^2,4,
+# centro/boca/nariz intactos, fade sob o olho y1622-1660),
+# silhueta afunila pra oval continua (alvo por faixa y, peso de
+# borda C1) e espinho do queixo recua (nunca avanca). Geometria
+# pura, zero cor/normal; olho/boca/morphs/contato runtime
+# intocados. HF_FACE_VOLUME3D=0 reproduz d6b7e5d (4fd8f06e).
+if E("FACE_VOLUME3D", 1.0):
+    _wrap54 = E("FACE_VOLUME3D_WRAP_MM", 56.0)
+    _taper54 = E("FACE_VOLUME3D_TAPER", 1.2)
+    _chin54 = E("FACE_VOLUME3D_CHIN_MM", 8.0)
+    _ty54 = np.array([1540, 1560, 1570, 1580, 1590, 1600, 1610,
+                      1620, 1630, 1640, 1650, 1660, 1680, 1700],
+                     dtype=np.float64)
+    _tx54 = np.array([27, 37, 46, 56, 66, 74, 80, 83, 84, 82,
+                      82, 81, 74, 62], dtype=np.float64)
+    for _mp54 in g["meshes"][HEAD]["primitives"]:
+        _mn54 = g["materials"][_mp54["material"]].get("name", "") \
+            if "material" in _mp54 else ""
+        if _mn54 not in ("skin.face.003", "skin.face.004"):
+            continue
+        _p54 = acc(_mp54["attributes"]["POSITION"]).astype(np.float64)
+        _old54 = _p54.copy()
+        _mm54 = _p54 * 1000.0
+        _ax54 = np.abs(_mm54[:, 0])
+        _yw54 = ss(1548, 1582, _mm54[:, 1]) \
+            * (1.0 - 0.75 * ss(1622, 1660, _mm54[:, 1])) \
+            * (1.0 - ss(1690, 1760, _mm54[:, 1]))
+        if _taper54:
+            _tg54 = np.interp(_mm54[:, 1], _ty54, _tx54)
+            _xm54 = np.maximum(np.interp(_mm54[:, 1], _ty54,
+                               np.array([27.2, 39.3, 49.6, 60.7, 73.2,
+                                         82.1, 88.3, 85.9, 86.7, 83.0,
+                                         83.3, 82.4, 68.6, 62.6])), 1.0)
+            _ew54 = ss(0.20, 1.0, _ax54 / _xm54) \
+                * ss(1545, 1575, _mm54[:, 1]) \
+                * (1.0 - ss(1655, 1700, _mm54[:, 1]))
+            _p54[:, 0] *= 1.0 + _taper54 * (_tg54 / _xm54 - 1.0) * _ew54
+            _ax54 = np.abs(_p54[:, 0] * 1000.0)
+        _u54 = np.clip(_ax54 / 85.0, 0.0, 1.15)
+        _p54[:, 2] -= _wrap54 / 1000.0 * _u54 ** 2.4 \
+            * ss(15, 65, _mm54[:, 2]) * _yw54
+        if _chin54 and _mn54 == "skin.face.003":
+            _p54[:, 2] -= _chin54 / 1000.0 \
+                * np.exp(-0.5 * ((_mm54[:, 1] - 1572.0) / 11.0) ** 2) \
+                * (1.0 - ss(10, 32, _ax54)) * ss(90, 120, _mm54[:, 2])
+        if np.abs(_p54 - _old54).max() > 0:
+            write_acc(_mp54["attributes"]["POSITION"], _p54.astype("f4"))
+            print("FACE_VOLUME3D", _mn54, "wrap", _wrap54,
+                  "taper", _taper54, "chin", _chin54,
+                  "dzmin_mm", round(float((_p54[:, 2] - _old54[:, 2]).min() * 1000), 1),
+                  "dxmax_mm", round(float(np.abs(_p54[:, 0] - _old54[:, 0]).max() * 1000), 1))
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

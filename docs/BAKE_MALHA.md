@@ -899,6 +899,43 @@ SCRIPT ERROR. Residual: disco/lasca marrom na funda, fenda
 marrom triangular na retirada 3/4, boca de repouso rosa/pequena,
 perfil espinho de queixo, maos opening garra/palidas, lateral
 ride/amazon. Sem S25, 0.1 aberto, nao perfeito.
+**Volume redondo 3D + cobertura frontal do flare (2026-12-25,
+sobre `d6b7e5d` autorizado por Lucas: rosto amassado achatado
+estranho, degraus, nao redondo -- volume redondo manda,
+cobertura so sem achatar; folha em
+scratch/bochecha-flare-2026-12-25):** diagnostico medido
+(skin.face.003, GLB `4fd8f06e`): frente da bochecha e placa
+plana (z frontal 115-128 mm de x0 a x70 em y1595-1625, penhasco
+pra 57 mm em x80), xmax salta 49,6->88,3 mm de y1570 a y1610
+(prateleira), queixo centro z121,5 em y1570 contra z60,4 em
+y1560 (espinho). `HF_FACE_VOLUME3D=1` bloco final do fix,
+geometria pura: wrap elipsoidal da casca frontal (z recua
+56 mm x |x/85|^2,4, fade sob o olho, centro/boca/nariz
+intactos), silhueta afunila pra oval continua (taper 1,2, alvo
+por faixa y), espinho do queixo recua 8 mm (nunca avanca).
+Runtime `COL_FWD_MM=10` em `_blow_cavity`: contato projeta a
+bochecha p/ frente (-axis) ao redor do anel/flare, peso
+gaussiano no selo, gate inclui retirada; neutra byte-igual a
+variante sem fwd, nada congelado em forma. Folha Godot real
+dois drives: neutra frente/perfil/3-4 oval redonda sem placa,
+funda bochecha abraca o anel com manchas menores, retirada
+redonda, opening 0,00% (diff>12 neutra frente 1,25%, perfil
+2,39%, 3/4 1,66%, funda frente 3,37%, retirada frente 2,16%).
+Rejeitadas: wrap32 sem taper (sutil), fairing laplaciano
+posicao+cor (riscos pretos na bochecha, feio), COL_FWD=20
+(degrau na bochecha), wrap64/taper1,4 (estreito demais, fenda
+retirada mais escura). GLB `f23d82193c4858d147a2f4558fd66b4e`;
+rebake `A=0,22` default byte-identico ao julgado (cmp limpo) e
+`HF_FACE_VOLUME3D=0` reproduz `4fd8f06e...` (`d6b7e5d`, gate
+dois sentidos); `COL_FWD_MM=0` volta a cobertura radial.
+Medidas funda 151,0/retirada 45,9 mm, lateral 0,05, dobra
+90/2,49, shaft_r funda 28,9 intactas (29,8 fora aceito, nao
+encolhido). Testes SceneTree 7/7 FAILURES 0, 0 SCRIPT ERROR.
+Residual: disco marrom na funda (menor, nao fechou), linha de
+degrau horizontal na bochecha, fenda marrom na retirada, boca
+de repouso linha rosa, espinho de queixo no perfil, parede
+menor/plana, maos opening garra/palidas, lateral ride/amazon.
+Sem S25, 0.1 aberto, nao perfeito.
 **Curva continua 2 -- fundo em U + taper eliptico (2026-12-25,
 sobre `1dc7c5e` autorizado por Lucas: rosto ainda quadrado,
 pontes retas, degraus; folha em
