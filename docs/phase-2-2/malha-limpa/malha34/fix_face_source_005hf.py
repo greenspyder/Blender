@@ -4695,6 +4695,43 @@ if E("FACE_FRINGE_MAIN", 1.0):
                   "dzmin_mm", round(float((_p52[:, 2] - _old52[:, 2]).min() * 1000), 1))
 
 
+# CHEEK_HAIR_CLEAR (2026-12-25 local sobre 912e8b7, Lucas: casca da
+# bochecha continua OU moldura abraca; folha: lascas pretas
+# simetricas nas bochechas neutra/3-4/funda/retirada). Sondas:
+# fairing laplaciano da faixa dobrada skin.face.003 (y1592-1600,
+# x+-65) nao remove; sem cabelo as lascas somem -- e cabelo
+# (HAIRF prim0 massa + prim2/3 mechas laterais, 375+61+61 verts na
+# caixa da bochecha z55-130) atravessando a casca por dentro, nao
+# buraco da pele (sem gap na projecao frontal, pesos/morphs dos
+# duplicados identicos). Rota moldura: cabelo lateral recua
+# atras da casca da bochecha (dz -26 mm, dx +4 mm p/ fora, campo
+# suave |x|>42, y1552-1652, z>48), franja prim1 intocada.
+# Pele/olho/boca/morphs/contato runtime intocados; rosto redondo
+# curva continua sem quadrado/hamster, queixo sem avanco.
+# HF_CHEEK_HAIR_CLEAR=0 reproduz 912e8b7 (f4e3670d).
+if E("CHEEK_HAIR_CLEAR", 1.0):
+    _dz53 = E("CHEEK_HAIR_CLEAR_DZ", -26.0)
+    _dx53 = E("CHEEK_HAIR_CLEAR_DX", 4.0)
+    for _hi53, _mp53 in enumerate(g["meshes"][HAIRF]["primitives"]):
+        if _hi53 == 1:
+            continue
+        _p53 = acc(_mp53["attributes"]["POSITION"]).astype(np.float64)
+        _old53 = _p53.copy()
+        _mm53 = _p53 * 1000.0
+        _w53 = np.clip((np.abs(_mm53[:, 0]) - 42.0) / 16.0, 0.0, 1.0) \
+            * np.clip((1652.0 - _mm53[:, 1]) / 28.0, 0.0, 1.0) \
+            * np.clip((_mm53[:, 1] - 1552.0) / 24.0, 0.0, 1.0) \
+            * np.clip((_mm53[:, 2] - 48.0) / 22.0, 0.0, 1.0)
+        _p53[:, 2] += _dz53 / 1000.0 * _w53
+        _p53[:, 0] += np.sign(_mm53[:, 0]) * _dx53 / 1000.0 * _w53
+        if np.abs(_p53 - _old53).max() > 0:
+            write_acc(_mp53["attributes"]["POSITION"], _p53.astype("f4"))
+            print("CHEEK_HAIR_CLEAR cabelo prim", _hi53, "dz", _dz53,
+                  "dx", _dx53, "moved", int((_w53 > 0.01).sum()),
+                  "dzmin_mm", round(float((_p53[:, 2] - _old53[:, 2]).min() * 1000), 1))
+
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
