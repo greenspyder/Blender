@@ -503,6 +503,32 @@ PASS FAILURES 0, 0 SCRIPT ERROR. Residual: parede olho-boca
 ainda presente (menor), disco/lasca marrom na funda, boca
 repouso mancha rosa, franja dentada nas laterais, maos opening
 garra/palidas, lateral ride/amazon. Sem S25, 0.1 aberto.
+**Olho junto + mecha de têmpora local (2026-12-25, sobre
+`f52c1e9`, Lucas autorizou noite toda sem parar; frente local):**
+`HF_FACE_EYE_FRAME=1` geometria pura no bloco final do
+`fix_face_source_005hf.py`: residual olhos afastados (borda
+externa |x|=63 mm num rosto de 89 mm) e têmpora exposta entre
+franja e mecha lateral; refs blow_novas com olho grande junto ao
+centro e mecha emoldurando a têmpora. Rota dose 1: complexo do
+olho entra -4 mm/lado sem escala/deformacao, mechas laterais da
+franja descem -12 mm junto a têmpora (peso |x|65-115 mm, z>95 mm,
+y=1640-1740); boca/queixo sem avanco e contato runtime intocados,
+zero cor/normal. Rejeitados na folha: domo extra -12 mm (sutil,
+diff <=0,16%), bojo de bochecha +7 mm (olho aperta, focinho no
+perfil), olho -6,5 mm (vesgo na funda). Folha ref/base/atual
+Godot real dois drives, neutra/funda/retirada frente/perfil/3-4:
+rosto mais compacto/emoldurado, olho grande/semicerrado intacto,
+opening 0,00% (diff>12 neutra frente 1,37%, 3/4 1,51%, funda
+frente 1,80%, retirada frente 2,03%). GLB
+`9915721ab9617509daeb5f60812531d7`; rebake `A=0,22` default
+byte-identico (duas vezes) e `HF_FACE_EYE_FRAME=0` reproduz
+`3fbfc25a...` (`f52c1e9`, gate dois sentidos). Medidas funda
+151,0/retirada 45,9 mm, lateral 0,05, dobra 90/2,49, shaft_r
+funda 28,9 mm intactas; testes 7/7 PASS FAILURES 0, 0 SCRIPT
+ERROR. Residual: parede olho-boca ainda presente (menor),
+disco/lasca marrom na funda, boca repouso mancha rosa, franja
+dentada nas laterais, maos opening garra/palidas, lateral
+ride/amazon. Sem S25, 0.1 aberto.
 **Franja fundida + repouso fino (2026-12-24, fonte98 sobre
 `98ea818`):** `MINT_FRINGE_SEP` 0,35→0,15, `FRINGE3_TIP`
 0,004→0,002, `MINT_FRINGE_TRIM` 0,003→0,0015 (dentes da franja

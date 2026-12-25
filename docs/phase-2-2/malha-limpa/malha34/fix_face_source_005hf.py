@@ -3377,6 +3377,43 @@ if E("FACE_FRAME_TEMPLE", 1.0):
               "verts", int((np.abs(_p33 - _old33).max(axis=1) > 1e-4).sum()),
               "xmax_mm", round(float(np.abs(_p33[:, 0]).max() * 1000.0), 2))
 
+# ---------------------------------------------------------------------------
+# FACE_EYE_FRAME (2026-12-25 local sobre f52c1e9, Lucas autorizou noite
+# toda sem parar; frente local): GEOMETRIA PURA. Residual: olhos
+# afastados (borda externa |x|=63 mm num rosto de 89 mm) e têmpora
+# exposta entre franja e mecha lateral; refs blow_novas com olho
+# grande junto ao centro e mecha emoldurando a têmpora. Rota dose 1
+# julgada (varP): complexo do olho entra -4 mm/lado sem escala e
+# mechas laterais da franja descem -12 mm junto a têmpora (peso
+# |x|65-115 mm, z>95 mm, y=1640-1740). Boca/queixo sem avanco e
+# contato runtime intocados, zero cor/normal. Rejeitados na folha:
+# domo extra -12 mm (sutil), bojo de bochecha +7 mm (olho aperta,
+# focinho no perfil), olho -6,5 mm (vesgo na funda).
+# HF_FACE_EYE_FRAME=0 reproduz f52c1e9 (3fbfc25a) byte-identico.
+if E("FACE_EYE_FRAME", 1.0):
+    _dose34 = E("FACE_EYE_FRAME_DOSE", 1.0)  # dose 1 julgada (olho -4/mecha -12 mm)
+    for _hp34 in g["meshes"][HAIRF]["primitives"]:
+        _p34 = acc(_hp34["attributes"]["POSITION"]).astype(np.float64)
+        _ax34 = np.abs(_p34[:, 0]); _yy34 = _p34[:, 1]; _zz34 = _p34[:, 2]
+        _w34 = ss(0.065, 0.090, _ax34) * (1.0 - ss(0.100, 0.115, _ax34)) \
+            * ss(0.095, 0.125, _zz34) * ss(1.640, 1.675, _yy34) \
+            * (1.0 - ss(1.700, 1.740, _yy34))
+        _old34 = _p34.copy()
+        _p34[:, 1] -= 0.012 * _dose34 * _w34
+        write_acc(_hp34["attributes"]["POSITION"], _p34.astype("f4"))
+        print("FACE_EYE_FRAME hair verts",
+              int((np.abs(_p34 - _old34).max(axis=1) > 1e-4).sum()))
+    for _mp34 in g["meshes"][HEAD]["primitives"]:
+        _mn34 = g["materials"][_mp34["material"]].get("name", "") if "material" in _mp34 else ""
+        if "olho" not in _mn34:
+            continue
+        _p34 = acc(_mp34["attributes"]["POSITION"]).astype(np.float64)
+        _sgn34 = np.where(_p34[:, 0] >= 0.0, 1.0, -1.0)
+        _p34[:, 0] -= _sgn34 * 0.004 * _dose34
+        write_acc(_mp34["attributes"]["POSITION"], _p34.astype("f4"))
+        print("FACE_EYE_FRAME", _mn34,
+              "xmax_mm", round(float(np.abs(_p34[:, 0]).max() * 1000.0), 2))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
