@@ -3332,6 +3332,51 @@ if E("FACE_OVAL_DOME", 1.0):
               "verts", int((np.abs(_p32 - _old32).max(axis=1) > 1e-4).sum()),
               "xmax_mm", round(float(np.abs(_p32[:, 0]).max() * 1000.0), 2))
 
+# ---------------------------------------------------------------------------
+# FACE_FRAME_TEMPLE (2026-12-25 local sobre 65e3cb4, Lucas autorizou
+# noite toda sem parar; frente local sem Helium): GEOMETRIA PURA.
+# Residual: moldura de cabelo larga na altura do olho (xmax 110 mm
+# y=1620-1640 vs rosto 95 mm) e prateleira de largura 87->95 mm entre
+# y=1600-1620 (bochecha alta/têmpora em degrau, rosto nao oval).
+# Refs blow_novas: cabelo emoldurando junto ao rosto, silhueta oval
+# continua testa->bochecha->queixo. Rota dose 1 julgada (varI):
+# mecha lateral frontal entra -14 mm/lado (peso |x|88-108 mm,
+# y=1560-1715, z>30 mm), bochecha alta/têmpora afunila -11 mm/lado
+# (peso |x|66-90 mm, y=1605-1692) e recua -12 mm em Z na borda.
+# Blush conforma; olho/boca/queixo (sem avanco) e contato runtime
+# intocados, zero cor/normal. Rejeitados: so cabelo (ganho menor),
+# cabelo -20 mm (mecha sobre a bochecha), taper -7 mm (menor).
+# HF_FACE_FRAME_TEMPLE=0 reproduz 65e3cb4 (d7b23689) byte-identico.
+if E("FACE_FRAME_TEMPLE", 1.0):
+    _dose33 = E("FACE_FRAME_TEMPLE_DOSE", 1.0)  # dose 1 julgada (cabelo -14/tempora -11/z -12 mm)
+    for _hp33 in g["meshes"][HAIRF]["primitives"]:
+        _p33 = acc(_hp33["attributes"]["POSITION"]).astype(np.float64)
+        _ax33 = np.abs(_p33[:, 0]); _yy33 = _p33[:, 1]; _zz33 = _p33[:, 2]
+        _sgn33 = np.where(_p33[:, 0] >= 0.0, 1.0, -1.0)
+        _w33 = ss(0.088, 0.108, _ax33) * ss(1.560, 1.610, _yy33) \
+            * (1.0 - ss(1.665, 1.715, _yy33)) * ss(0.030, 0.070, _zz33)
+        _old33 = _p33.copy()
+        _p33[:, 0] -= _sgn33 * 0.014 * _dose33 * _w33
+        write_acc(_hp33["attributes"]["POSITION"], _p33.astype("f4"))
+        print("FACE_FRAME_TEMPLE hair verts",
+              int((np.abs(_p33 - _old33).max(axis=1) > 1e-4).sum()))
+    for _mp33 in g["meshes"][HEAD]["primitives"]:
+        _mn33 = g["materials"][_mp33["material"]].get("name", "") if "material" in _mp33 else ""
+        if _mn33 not in ("skin.face.003", "rosto.blush"):
+            continue
+        _p33 = acc(_mp33["attributes"]["POSITION"]).astype(np.float64)
+        _ax33 = np.abs(_p33[:, 0]); _yy33 = _p33[:, 1]; _zz33 = _p33[:, 2]
+        _sgn33 = np.where(_p33[:, 0] >= 0.0, 1.0, -1.0)
+        _w33 = ss(0.066, 0.090, _ax33) * ss(1.605, 1.630, _yy33) \
+            * (1.0 - ss(1.662, 1.692, _yy33)) * ss(0.020, 0.070, _zz33)
+        _old33 = _p33.copy()
+        _p33[:, 0] -= _sgn33 * 0.011 * _dose33 * _w33
+        _p33[:, 2] -= 0.012 * _dose33 * _w33 * ss(0.075, 0.100, _ax33)
+        write_acc(_mp33["attributes"]["POSITION"], _p33.astype("f4"))
+        print("FACE_FRAME_TEMPLE", _mn33,
+              "verts", int((np.abs(_p33 - _old33).max(axis=1) > 1e-4).sum()),
+              "xmax_mm", round(float(np.abs(_p33[:, 0]).max() * 1000.0), 2))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

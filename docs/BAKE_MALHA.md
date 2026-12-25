@@ -477,6 +477,32 @@ FAILURES 0, 0 SCRIPT ERROR. Residual: parede olho-boca ainda
 presente (menor), disco/lasca marrom na funda, boca repouso
 mancha rosa, franja ainda dentada nas laterais, maos opening
 garra/palidas, lateral ride/amazon. Sem S25, 0.1 aberto.
+**Moldura + têmpora oval local (2026-12-25, sobre `65e3cb4`,
+Lucas autorizou noite toda sem parar; frente local):**
+`HF_FACE_FRAME_TEMPLE=1` geometria pura no bloco final do
+`fix_face_source_005hf.py`: residual moldura de cabelo larga na
+altura do olho (xmax 110 mm y=1620-1640 vs rosto 95 mm) e
+prateleira de largura 87->95 mm entre y=1600-1620; refs
+blow_novas com cabelo emoldurando junto ao rosto e silhueta oval
+continua. Rota dose 1: mecha lateral frontal entra -14 mm/lado
+(peso |x|88-108 mm, y=1560-1715, z>30 mm), bochecha alta/têmpora
+afunila -11 mm/lado (peso |x|66-90 mm, y=1605-1692) e recua
+-12 mm em Z na borda; blush conforma, olho/boca/queixo sem
+avanco e contato runtime intocados, zero cor/normal. Rejeitados:
+so cabelo (ganho menor), cabelo -20 mm (mecha sobre a bochecha),
+taper -7 mm (menor). Folha ref/base/atual Godot real dois drives,
+neutra/funda/retirada frente/perfil/3-4: rosto emoldurado/oval
+frente/3-4/funda/retirada, opening 0,00% (diff>12 neutra frente
+1,08%, 3/4 1,17%, funda frente 1,31%, funda perfil 1,68%,
+retirada frente 1,31%). GLB `3fbfc25a1c9b64db8810e8ffadcb49f3`;
+rebake `A=0,22` default byte-identico (duas vezes) e
+`HF_FACE_FRAME_TEMPLE=0` reproduz `d7b23689...` (`65e3cb4`, gate
+dois sentidos). Medidas funda 151,0/retirada 45,9 mm, lateral
+0,05, dobra 90/2,49, shaft_r funda 28,9 mm intactas; testes 7/7
+PASS FAILURES 0, 0 SCRIPT ERROR. Residual: parede olho-boca
+ainda presente (menor), disco/lasca marrom na funda, boca
+repouso mancha rosa, franja dentada nas laterais, maos opening
+garra/palidas, lateral ride/amazon. Sem S25, 0.1 aberto.
 **Franja fundida + repouso fino (2026-12-24, fonte98 sobre
 `98ea818`):** `MINT_FRINGE_SEP` 0,35→0,15, `FRINGE3_TIP`
 0,004→0,002, `MINT_FRINGE_TRIM` 0,003→0,0015 (dentes da franja
