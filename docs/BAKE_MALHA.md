@@ -805,6 +805,38 @@ lasca marrom na funda, boca de repouso rosa/pequena, blush
 retangular, perfil espinho de queixo, franja capacete
 residual, maos opening garra/palidas, lateral ride/amazon.
 Sem S25, 0.1 aberto, nao perfeito.
+**Blush oval assado na pele (2026-12-25, sobre `f2fbcd1`
+autorizado por Lucas: rosto redondo curva continua; folha em
+scratch/rosto-blush-oval-2026-12-25):** diagnostico medido:
+blush era placa decalque `rosto.blush` 350v/prim (97x42 mm,
+alpha pico 0,339 em x38/y1614) -- triangulacao grossa
+interpolando alpha linear = mancha retangular com bordas retas
+e degraus na neutra/funda (remendo planar). Detalhe de
+superficie e bake na malha: `HF_BLUSH_OVAL=1` bloco final do
+`fix_face_source_005hf.py`, campo oval analitico C-infinito no
+COLOR_0 da `skin.face.003` densa (dois gaussianos sob os olhos,
+centro +-36/1616, rx17,5 ry10,5 mm, tilt 0,18, dose 0,9 pico
+0,551, rosa 0,97/0,58/0,58 misturado sobre a pele), alpha da
+placa -> 0. Geometria/morphs/contato runtime intocados (blush
+segue a bochecha por skinning/morph da pele); olho/boca/nariz
+fora do campo. Folha Godot real dois drives: retangulos e
+degraus somem frente/perfil/3-4/funda/retirada, blush oval
+difuso como a referencia, olho grande semicerrado intacto,
+opening 0,00% (diff>12 neutra frente 0,85%, perfil 0,86%,
+3/4 0,82%, funda frente 2,23%, retirada frente 2,12%).
+Rejeitadas: A/B/C campo largo rx34 (mascara rosa no rosto
+inteiro), D rx19/dose1,0 (banda suave larga/forte), E
+rx16/dose0,8 (discreto demais). GLB
+`afc625c71f5614e8d58b1934a722a224`; rebake `A=0,22` default
+byte-identico duas vezes e ao julgado (cmp limpo) e
+`HF_BLUSH_OVAL=0` reproduz `4ddf7d3c...` (`f2fbcd1`, gate dois
+sentidos). Medidas funda 151,0/retirada 45,9 mm, lateral 0,05,
+dobra 90/2,49, shaft_r funda 28,9 intactas (29,8 fora aceito,
+nao encolhido). Testes SceneTree 7/7 FAILURES 0, 0 SCRIPT
+ERROR. Residual: disco/lasca marrom na funda, boca de repouso
+rosa/pequena, franja capacete residual, perfil espinho de
+queixo, maos opening garra/palidas, lateral ride/amazon. Sem
+S25, 0.1 aberto, nao perfeito.
 **Curva continua 2 -- fundo em U + taper eliptico (2026-12-25,
 sobre `1dc7c5e` autorizado por Lucas: rosto ainda quadrado,
 pontes retas, degraus; folha em

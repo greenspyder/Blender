@@ -4596,6 +4596,58 @@ if E("FACE_CURVE4", 1.0):
 
 
 
+# BLUSH_OVAL (2026-12-25 local sobre f2fbcd1, Lucas: rosto redondo
+# curva continua; folha: blush mancha retangular com bordas retas e
+# degraus na neutra/funda). Diagnostico medido: blush e placa
+# decalque rosto.blush 350v/prim (97x42 mm, alpha pico 0,339 em
+# x38/y1614) -- triangulacao grossa interpola alpha linear = facetas
+# retangulares (remendo planar). Detalhe de superficie e bake na
+# malha: campo oval analitico C-infinito no COLOR_0 da
+# skin.face.003 densa (1439v na bochecha), dois gaussianos ovais
+# sob os olhos (centro +-38/1614, rx34 ry20, tilt suave), cor rosa
+# difusa misturada sobre a pele existente; alpha da placa -> 0.
+# Geometria/morphs/contato runtime intocados (blush assado segue a
+# bochecha por skinning/morph da propria pele). Olho/boca/nariz
+# fora do campo (gaussiano ~0). HF_BLUSH_OVAL=0 reproduz f2fbcd1.
+if E("BLUSH_OVAL", 1.0):
+    _dose51 = E("BLUSH_OVAL_DOSE", 0.9)
+    _cx51 = E("BLUSH_OVAL_CX", 36.0)
+    _cy51 = E("BLUSH_OVAL_CY", 1616.0)
+    _rx51 = E("BLUSH_OVAL_RX", 17.5)
+    _ry51 = E("BLUSH_OVAL_RY", 10.5)
+    _tilt51 = E("BLUSH_OVAL_TILT", 0.18)
+    _pink51 = np.array([E("BLUSH_OVAL_R", 0.97), E("BLUSH_OVAL_G", 0.58),
+                        E("BLUSH_OVAL_B", 0.58)])
+    for _mp51 in g["meshes"][HEAD]["primitives"]:
+        _mn51 = g["materials"][_mp51["material"]].get("name", "") \
+            if "material" in _mp51 else ""
+        if _mn51 == "rosto.blush" and "COLOR_0" in _mp51["attributes"]:
+            _c51 = acc(_mp51["attributes"]["COLOR_0"]).astype(np.float64)
+            if _c51.shape[1] == 4:
+                _c51[:, 3] = 0.0
+                write_acc(_mp51["attributes"]["COLOR_0"],
+                          _c51.astype("f4"))
+                print("BLUSH_OVAL placa alpha->0", len(_c51))
+        if _mn51 != "skin.face.003" or "COLOR_0" not in _mp51["attributes"]:
+            continue
+        _p51 = acc(_mp51["attributes"]["POSITION"]).astype(np.float64) * 1000.0
+        _c51 = acc(_mp51["attributes"]["COLOR_0"]).astype(np.float64)
+        _rgb51 = _c51[:, :3].copy()
+        _a51 = np.zeros(len(_p51))
+        for _sd51 in (1.0, -1.0):
+            _dx51 = _p51[:, 0] - _sd51 * _cx51
+            _dy51 = _p51[:, 1] - _cy51 + _tilt51 * _sd51 * _dx51
+            _d51 = (_dx51 / _rx51) ** 2 + (_dy51 / _ry51) ** 2
+            _a51 = np.maximum(_a51, np.exp(-0.5 * _d51))
+        _a51 *= 0.62 * _dose51 * ss(55, 95, _p51[:, 2]) \
+            * (1.0 - ss(1642, 1658, _p51[:, 1]))
+        _rgb51 = _rgb51 * (1.0 - _a51[:, None]) + _pink51[None, :] * _a51[:, None]
+        _c51[:, :3] = _rgb51
+        write_acc(_mp51["attributes"]["COLOR_0"], _c51.astype("f4"))
+        print("BLUSH_OVAL skin dose", _dose51, "amax", round(float(_a51.max()), 3),
+              "verts_a>0.05", int((_a51 > 0.05).sum()))
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
