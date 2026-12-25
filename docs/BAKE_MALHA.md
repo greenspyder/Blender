@@ -837,6 +837,38 @@ ERROR. Residual: disco/lasca marrom na funda, boca de repouso
 rosa/pequena, franja capacete residual, perfil espinho de
 queixo, maos opening garra/palidas, lateral ride/amazon. Sem
 S25, 0.1 aberto, nao perfeito.
+**Franja principal em arco de mechas (2026-12-25, sobre
+`bcdcf46` autorizado por Lucas: rosto redondo curva continua;
+folha em scratch/rosto-residual-2026-12-25):** diagnostico
+medido: a franja capacete era a massa principal do cabelo
+(HAIRF prim0, 11992v) com borda inferior frontal RETA
+y1645-1651 em x-55..55, z155-160 -- rodadas anteriores so
+moldaram a prim1 de mechas. `HF_FACE_FRINGE_MAIN=1` bloco
+final do fix: borda da prim0 em arco (sobe 16 mm nas laterais)
++ escalope de mecha 10 mm + wrap cilindrico z -25 mm nas
+laterais, espinho central da prim1 sobe 10 mm; geometria pura,
+zero cor/normal, olho/boca/pele/morphs/contato runtime
+intocados, franja nunca desce sobre o olho. Folha Godot real
+dois drives: linha reta do capacete some frente/3-4/perfil/
+funda/retirada, testa/temporas abertas, olho grande
+semicerrado intacto, opening 0,00% (diff>12 neutra frente
+1,51%, 3/4 1,46%, perfil 0,96%, funda 2,46%, retirada 2,96%).
+Rejeitadas: arco de mandibula A/B/C (sutil a quadrado, teto
+round26), franja D (modesta) e F (testa exposta/escalpo).
+Sondas: lascas pretas da bochecha persistem sem cabelo e com
+solda de duplicados -- buracos na pele (loop de fronteira
+x+-65/y1596), rota futura costura topologica. GLB
+`f4e3670d157de290cc438663bbec68ca`; rebake `A=0,22` default
+byte-identico duas vezes e ao julgado (cmp limpo) e
+`HF_FACE_FRINGE_MAIN=0` reproduz `afc625c7...` (`bcdcf46`,
+gate dois sentidos). Medidas funda 151,0/retirada 45,9 mm,
+lateral 0,05, dobra 90/2,49, shaft_r funda 28,9 intactas
+(29,8 fora aceito, nao encolhido). Testes SceneTree 7/7
+FAILURES 0, 0 SCRIPT ERROR. Residual: disco/lasca marrom na
+funda, lascas pretas/buracos na bochecha, boca de repouso
+rosa/pequena, perfil espinho de queixo, maos opening
+garra/palidas, lateral ride/amazon. Sem S25, 0.1 aberto, nao
+perfeito.
 **Curva continua 2 -- fundo em U + taper eliptico (2026-12-25,
 sobre `1dc7c5e` autorizado por Lucas: rosto ainda quadrado,
 pontes retas, degraus; folha em

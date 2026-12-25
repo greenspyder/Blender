@@ -4648,6 +4648,53 @@ if E("BLUSH_OVAL", 1.0):
               "verts_a>0.05", int((_a51 > 0.05).sum()))
 
 
+# FACE_FRINGE_MAIN (2026-12-25 local sobre bcdcf46, Lucas: rosto
+# redondo curva continua; folha: franja capacete com borda reta e
+# espinho central). Diagnostico medido: a massa principal do
+# cabelo (HAIRF prim0, 11992v) tem borda inferior frontal RETA
+# y1645-1651 em x-55..55, z155-160 -- rodadas anteriores so
+# moldaram a prim1 de mechas (espinho central y1636), a prim0
+# ficou placa reta a frente da testa. Um residual: franja
+# capacete. Campo geometrico na prim0 frontal (|x|<70, z>90):
+# borda inferior em arco (sobe nas laterais) + escalope de
+# mecha, wrap cilindrico em z nas laterais; prim1 espinho
+# central sobe junto. Olho/boca/pele/morphs/contato intocados,
+# franja nao cobre olho (borda sobe, nunca desce).
+# HF_FACE_FRINGE_MAIN=0 reproduz bcdcf46 (afc625c7).
+if E("FACE_FRINGE_MAIN", 1.0):
+    _arc52 = E("FACE_FRINGE_MAIN_ARC", 16.0)
+    _sc52 = E("FACE_FRINGE_MAIN_SCALLOP", 10.0)
+    _wrap52 = E("FACE_FRINGE_MAIN_WRAP", 25.0)
+    _tip52 = E("FACE_FRINGE_MAIN_TIP", 10.0)
+    for _hi52, _mp52 in enumerate(g["meshes"][HAIRF]["primitives"]):
+        if _hi52 not in (0, 1):
+            continue
+        _p52 = acc(_mp52["attributes"]["POSITION"]).astype(np.float64)
+        _old52 = _p52.copy()
+        _ymm52 = _p52[:, 1] * 1000.0
+        _xmm52 = _p52[:, 0] * 1000.0
+        _ax52 = np.abs(_xmm52)
+        _u52 = np.clip(_ax52 / 65.0, 0.0, 1.15)
+        _front52 = ss(0.09, 0.13, _p52[:, 2]) * (1.0 - ss(62, 78, _ax52))
+        _low52 = (1.0 - ss(1660, 1740, _ymm52)) * _front52
+        _scall52 = 0.5 - 0.5 * np.cos(2.0 * np.pi * _xmm52 / 36.0)
+        if _hi52 == 0:
+            _p52[:, 1] += (_arc52 * _u52 ** 2
+                           + _sc52 * _scall52 * (1.0 - _u52 ** 2)) / 1000.0 * _low52
+            _p52[:, 2] -= _wrap52 / 1000.0 * _u52 ** 2 * _front52 \
+                * (1.0 - ss(1700, 1780, _ymm52))
+        else:
+            _tipw52 = (1.0 - ss(0, 22, _ax52)) * (1.0 - ss(1645, 1700, _ymm52)) \
+                * ss(0.10, 0.14, _p52[:, 2])
+            _p52[:, 1] += _tip52 / 1000.0 * _tipw52
+        if np.abs(_p52 - _old52).max() > 0:
+            write_acc(_mp52["attributes"]["POSITION"], _p52.astype("f4"))
+            print("FACE_FRINGE_MAIN cabelo prim", _hi52, "arc", _arc52,
+                  "scallop", _sc52, "wrap", _wrap52, "tip", _tip52,
+                  "dymax_mm", round(float((_p52[:, 1] - _old52[:, 1]).max() * 1000), 1),
+                  "dzmin_mm", round(float((_p52[:, 2] - _old52[:, 2]).min() * 1000), 1))
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
