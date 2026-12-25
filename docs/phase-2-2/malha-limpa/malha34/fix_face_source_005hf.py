@@ -3645,6 +3645,34 @@ if E("FACE_FRINGE_CAP", 1.0):
         _V38[:, :, 2] = _Z38
     _verts38 = _V38.reshape(-1, 3)
     _verts38[:, 2] = np.maximum(_verts38[:, 2], _rawz38 - 0.001)
+    # FACE_FRINGE_STRAND (2026-12-25 local sobre 7a9612b, Lucas autorizou
+    # continuar sem parar nomeando a ponta; varD julgada em
+    # scratch/rosto-mecha-borda-2026-12-25): borda do cap em pontas de
+    # mecha, geometria pura, zero cor. Ponta desce amp*tip (tri^1.5,
+    # periodo 24 mm) desvanecendo nas 4 primeiras linhas -- vale fica no
+    # arco atual, borda nunca sobe acima dele, vao palido nao reabre;
+    # crista Z +1,5 mm nas colunas de ponta desvanecendo em 6 linhas
+    # separa a mecha por relevo. Rejeitados na folha Godot real dois
+    # drives: A amp 4 mm (invisivel, diff 0,00%), B amp 6 sem crista
+    # (ganho menor no perfil), C amp 8/periodo 20 (serrilhada/coroa).
+    # HF_FACE_FRINGE_STRAND=0 reproduz 7a9612b (77a9c388) byte-identico.
+    if E("FACE_FRINGE_STRAND", 1.0):
+        _amp39 = E("FACE_FRINGE_STRAND_AMP", 0.006)
+        _per39 = E("FACE_FRINGE_STRAND_PER", 0.024)
+        _ridge39 = E("FACE_FRINGE_STRAND_RIDGE", 0.0015)
+        _V39 = _verts38.reshape(len(_xs38), _rows38, 3)
+        for _ix39, _x39 in enumerate(_xs38):
+            _u39 = (_x39 / _per39) % 1.0
+            _tip39 = (1.0 - abs(2.0 * _u39 - 1.0)) ** 1.5
+            for _iy39 in range(_rows38):
+                if _iy39 < 4:
+                    _V39[_ix39, _iy39, 1] -= _amp39 * _tip39 * (1.0 - _iy39 / 3.0)
+                if _iy39 < 6:
+                    _V39[_ix39, _iy39, 2] += _ridge39 * _tip39 * (1.0 - _iy39 / 5.0)
+        _verts38 = _V39.reshape(-1, 3)
+        print("FACE_FRINGE_STRAND amp_mm", round(_amp39 * 1000, 1),
+              "per_mm", round(_per39 * 1000, 1),
+              "edge_ymin_mm", round(float(_V39[:, 0, 1].min() * 1000), 1))
     _idx38 = []
     for _ix38 in range(len(_xs38) - 1):
         for _iy38 in range(_rows38 - 1):

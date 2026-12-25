@@ -637,6 +637,34 @@ PASS FAILURES 0, 0 SCRIPT ERROR. Residual: borda da franja em faixa
 reta (detalhe de mecha menor), parede olho-boca menor, disco/lasca
 marrom na funda, boca repouso mancha rosa/pequena, maos opening
 garra/palidas, lateral ride/amazon. Sem S25, 0.1 aberto, nao perfeito.
+**Borda da franja em mechas (2026-12-25, sobre `7a9612b`, Lucas
+autorizou continuar sem parar nomeando a ponta; varD julgada em
+scratch/rosto-mecha-borda-2026-12-25 e integrada):**
+`HF_FACE_FRINGE_STRAND=1` geometria pura no bloco do cap em
+`fix_face_source_005hf.py`, zero cor: ponta de mecha desce
+6 mm (tri^1.5, periodo 24 mm) desvanecendo nas 4 primeiras
+linhas -- vale fica no arco atual, borda nunca sobe acima dele,
+vao palido nao reabre -- mais crista Z +1,5 mm nas colunas de
+ponta desvanecendo em 6 linhas (separacao por relevo, nao dose
+de lock). Rejeitados na folha Godot real dois drives: A amp
+4 mm (invisivel, diff 0,00%), B amp 6 sem crista (ganho menor
+no perfil), C amp 8/periodo 20 mm (serrilhada/coroa). Folha
+ref/base/atual, mesma camera, body_010 oculto: borda deixa a
+faixa reta/capacete e le pontas de mecha frente/3-4/funda/
+retirada, sobrancelha/olho intactos, opening 0,00% (diff>12
+neutra frente 0,18%, perfil 0,22%, funda frente 0,32%,
+retirada frente 0,31%). GLB `05eb10c1555131e792cea31f5d025f80`
+(cap maxdiff ~0,0 mm vs varD scratch `27dc36b2`); rebake
+`A=0,22` default byte-identico (duas vezes) e
+`HF_FACE_FRINGE_STRAND=0` reproduz `77a9c388...` (`7a9612b`)
+byte-identico (gate dois sentidos). Medidas funda
+151,0/retirada 45,9 mm, lateral 0,05, dobra 90/2,49, shaft_r
+funda 28,9 mm intactas (limite 29,8 fora aceito, nao
+encolhido); testes 7/7 PASS FAILURES 0, 0 SCRIPT ERROR.
+Residual: parede olho-boca menor/plana, blush pontual, disco/
+lasca marrom na funda, boca repouso mancha rosa/pequena, olho
+neutro redondo, maos opening garra/palidas, lateral
+ride/amazon. Sem S25, 0.1 aberto, nao perfeito.
 **Franja fundida + repouso fino (2026-12-24, fonte98 sobre
 `98ea818`):** `MINT_FRINGE_SEP` 0,35→0,15, `FRINGE3_TIP`
 0,004→0,002, `MINT_FRINGE_TRIM` 0,003→0,0015 (dentes da franja
