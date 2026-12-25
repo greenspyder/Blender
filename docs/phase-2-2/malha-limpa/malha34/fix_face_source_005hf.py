@@ -4846,6 +4846,59 @@ if E("FACE_OVAL2", 1.0):
                   "dzmin_mm", round(float((_p55[:, 2] - _old55[:, 2]).min() * 1000), 1))
 
 
+# FACE_DOME3D (2026-12-25 local sobre e811bbe autorizado por
+# Lucas: rosto amassado/achatado/estranho, degraus, nao redondo,
+# feio -- volume redondo 3D sem achatar, sem degrau).
+# Diagnostico medido (skin.face.003, GLB c246acc3): frente da
+# bochecha x40-60 e placa vertical z~100-103 mm de y1585 a y1640;
+# lateral x60-75 nao existe a frente abaixo de y1610 e salta
+# z20,5 (y1610) -> 75,9 mm (y1615): penhasco horizontal/degrau
+# na bochecha baixa, casca lateral recuada. Malha fonte,
+# geometria pura, zero cor/normal: domo convexo da bochecha
+# (z avanca maximo no centro da bochecha, fade centro/boca/olho/
+# queixo) + preenchimento da casca lateral recuada sob o degrau
+# (z avanca onde |x| grande e y~1603) + alargamento leve da
+# bochecha baixa. Volume soma, nada achata/recua; contato segue
+# runtime, queixo nunca avanca, olho/boca/morphs intocados.
+# HF_FACE_DOME3D=0 reproduz e811bbe (c246acc3).
+if E("FACE_DOME3D", 1.0):
+    _dome56 = E("FACE_DOME3D_DOME_MM", 16.0)
+    _fill56 = E("FACE_DOME3D_FILL_MM", 30.0)
+    _out56 = E("FACE_DOME3D_OUT_MM", 5.0)
+    _outlow56 = E("FACE_DOME3D_OUTLOW_MM", 7.0)
+    _fz056 = E("FACE_DOME3D_FILL_Z0", -50.0)
+    _fz156 = E("FACE_DOME3D_FILL_Z1", 10.0)
+    for _mp56 in g["meshes"][HEAD]["primitives"]:
+        _mn56 = g["materials"][_mp56["material"]].get("name", "") \
+            if "material" in _mp56 else ""
+        if _mn56 not in ("skin.face.003", "skin.face.004"):
+            continue
+        _p56 = acc(_mp56["attributes"]["POSITION"]).astype(np.float64)
+        _old56 = _p56.copy()
+        _mm56 = _p56 * 1000.0
+        _ax56 = np.abs(_mm56[:, 0])
+        _sig56 = np.where(_mm56[:, 1] < 1620.0, 45.0, 28.0)
+        _yw56 = np.exp(-0.5 * ((_mm56[:, 1] - 1620.0) / _sig56) ** 2)
+        _lat56 = ss(25, 55, _ax56) * (1.0 - 0.35 * ss(70, 85, _ax56))
+        _front56 = ss(0, 60, _mm56[:, 2])
+        _p56[:, 2] += _dome56 / 1000.0 * _lat56 * _yw56 * _front56
+        _p56[:, 2] += _fill56 / 1000.0 * ss(45, 68, _ax56) \
+            * np.exp(-0.5 * ((_mm56[:, 1] - 1603.0) / 20.0) ** 2) \
+            * ss(_fz056, _fz156, _mm56[:, 2])
+        _p56[:, 0] += np.sign(_mm56[:, 0]) * _out56 / 1000.0 \
+            * ss(35, 70, _ax56) * _yw56 * _front56
+        _p56[:, 0] += np.sign(_mm56[:, 0]) * _outlow56 / 1000.0 \
+            * ss(30, 55, _ax56) \
+            * np.exp(-0.5 * ((_mm56[:, 1] - 1600.0) / 28.0) ** 2) \
+            * _front56
+        if np.abs(_p56 - _old56).max() > 0:
+            write_acc(_mp56["attributes"]["POSITION"], _p56.astype("f4"))
+            print("FACE_DOME3D", _mn56, "dome", _dome56,
+                  "fill", _fill56, "out", _out56, "outlow", _outlow56,
+                  "dzmax_mm", round(float((_p56[:, 2] - _old56[:, 2]).max() * 1000), 1),
+                  "dxmax_mm", round(float(np.abs(_p56[:, 0] - _old56[:, 0]).max() * 1000), 1))
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

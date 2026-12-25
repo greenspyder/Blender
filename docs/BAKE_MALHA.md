@@ -962,6 +962,41 @@ funda 28,9 intactas. Residual: linha de degrau horizontal
 retirada, boca de repouso linha rosa, espinho de queixo no
 perfil, parede menor/plana, maos opening garra/palidas, lateral
 ride/amazon. Sem S25, 0.1 aberto, nao perfeito.
+**Domo redondo 3D da bochecha (2026-12-25, sobre `e811bbe`
+autorizado por Lucas mesmo com aviso: rosto amassado/achatado/
+estranho, degraus, nao redondo, feio -- volume sem achatar;
+folha em scratch/rosto-redondo3d-2026-12-25):** diagnostico
+medido (skin.face.003, GLB `c246acc3`): frente da bochecha
+x40-60 e placa vertical z~100-103 mm de y1585 a y1640; lateral
+x60-75 so aparece a frente em y1615 (z20,5 em y1610 -> 75,9 mm),
+penhasco/degrau horizontal na bochecha baixa, casca lateral
+recuada e silhueta estreita embaixo (xmax 53,9 em y1595 ->
+72,5 mm em y1615). `HF_FACE_DOME3D=1` bloco final do fix,
+geometria pura zero cor/normal: domo convexo da bochecha
+16 mm (centro/boca/olho/queixo com fade), preenchimento da
+casca lateral recuada 30 mm em y~1603, alargamento da
+bochecha 5 mm + bochecha baixa 7 mm -- volume soma, nada
+achata/recua, queixo nunca avanca, contato runtime intacto.
+Folha Godot real dois drives: neutra frente/3-4 contorno
+inferior redondo com massa, funda bochecha abraca o anel mais
+larga/redonda, retirada 3/4 massa continua, opening 0,00%
+(diff>12 neutra frente 1,00%, perfil 1,28%, 3/4 0,96%, funda
+frente 2,52%, funda perfil 5,45%, retirada frente 2,30%,
+retirada 3/4 2,69%). Rejeitadas: A dome8/fill14/out2 (sutil),
+B dome13/fill22/out4 e C dome18/fill30/out6 (ganho menor que
+F, sem alargar a bochecha baixa), D fill30 faixa z larga
+(sonda), E = B+outlow7 (ganho menor que F). GLB
+`690888b3f791490b5905f55255ee2c15`; rebake `A=0,22` default
+byte-identico duas vezes e ao julgado (cmp limpo) e
+`HF_FACE_DOME3D=0` reproduz `c246acc3...` (`e811bbe`, gate
+dois sentidos). Medidas funda 151,0/retirada 45,9 mm, lateral
+0,05, dobra 90/2,49, shaft_r funda 28,9 intactas (29,8 fora
+aceito, nao encolhido). Residual: linha de degrau horizontal
+ainda visivel na bochecha (mais fraca), disco marrom na funda,
+fenda marrom na retirada, boca de repouso linha rosa fina,
+espinho de queixo no perfil, parede olho-boca menor/plana,
+maos opening garra/palidas, lateral ride/amazon. Sem S25, 0.1
+aberto, nao perfeito.
 **Curva continua 2 -- fundo em U + taper eliptico (2026-12-25,
 sobre `1dc7c5e` autorizado por Lucas: rosto ainda quadrado,
 pontes retas, degraus; folha em
