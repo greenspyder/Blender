@@ -612,6 +612,31 @@ FAILURES 0, 0 SCRIPT ERROR. Residual: franja dentada/vao da testa,
 parede olho-boca menor, disco/lasca marrom na funda, boca repouso
 mancha rosa/pequena, maos opening garra/palidas, lateral
 ride/amazon. Sem S25, 0.1 aberto, nao perfeito.
+**Cap de franja assado (2026-12-25, sobre `c45c423`, Lucas autorizou
+continuar sem parar; varD julgada em scratch/rosto-franja-arco-2026-12-25
+e integrada):** `HF_FACE_FRINGE_CAP=1` massa de cabelo autorada no bloco
+final do `fix_face_source_005hf.py` (rota malha43, cap de escalpo sob os
+locks; nao dose de lock: J/L faixa preta ondulada, teto provado). Medido
+na base `3afb90fb`: locks frontais z155-160 com vaos entre mechas expondo
+a testa pele z153 em toda a altura (franja dentada/vao central palido);
+ponta y1661-1667, sobrancelha y1657-1667, olho topo y1652. Cap de 406
+verts segue a testa (skin_z+9 mm, piso z apos suavizar), borda em arco
+y1660 centro -> y1674 laterais, x+-75, topo y1772, material/pesos do
+cabelo Mint; olho/sobrancelha/boca/contato runtime intocados. Rejeitados:
+A borda reta y1670+3 mm e B arco+5 mm (vao palido residual), C arco+7 mm
+(furos palidos). Folha ref/base/atual Godot real dois drives: franja
+solida em arco frente/perfil/3-4/funda/retirada, opening 0,00% (diff>12
+neutra frente 1,67%, perfil 0,75%, 3/4 1,50%; funda frente 1,72%;
+retirada frente 2,01%). GLB `77a9c388fbf368c6cad203e82fbd06f0` (cap
+identico a varD scratch `f3422376`, maxdiff 0,0 mm); rebake `A=0,22`
+default byte-identico (duas vezes) e `HF_FACE_FRINGE_CAP=0` reproduz
+`3afb90fb...` (`c45c423`) byte-identico (gate dois sentidos). Medidas
+funda 151,0/retirada 45,9 mm, lateral 0,05, dobra 90/2,49, shaft_r funda
+28,9 mm intactas (limite 29,8 fora aceito, nao encolhido); testes 7/7
+PASS FAILURES 0, 0 SCRIPT ERROR. Residual: borda da franja em faixa
+reta (detalhe de mecha menor), parede olho-boca menor, disco/lasca
+marrom na funda, boca repouso mancha rosa/pequena, maos opening
+garra/palidas, lateral ride/amazon. Sem S25, 0.1 aberto, nao perfeito.
 **Franja fundida + repouso fino (2026-12-24, fonte98 sobre
 `98ea818`):** `MINT_FRINGE_SEP` 0,35→0,15, `FRINGE3_TIP`
 0,004→0,002, `MINT_FRINGE_TRIM` 0,003→0,0015 (dentes da franja

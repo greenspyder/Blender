@@ -3594,6 +3594,95 @@ if E("FACE_MIDFACE", 1.0):
                   "verts", int((np.abs(_p37 - _old37).max(axis=1) > 1e-4).sum()),
                   "zmax_mm", round(float(_p37[:, 2].max() * 1000.0), 2))
 
+# ---------------------------------------------------------------------------
+# FACE_FRINGE_CAP (2026-12-25 local sobre c45c423, Lucas autorizou
+# continuar sem parar; varD julgada em
+# scratch/rosto-franja-arco-2026-12-25, GLB f3422376): cap de escalpo/
+# franja assado sob os locks (rota malha43), massa de cabelo autorada
+# na fonte, nao remendo de pose nem dose de lock (J/L faixa preta
+# ondulada, teto provado). Medido na base 3afb90fb: locks frontais
+# z155-160 com vaos entre mechas expondo a testa pele z153 em toda a
+# altura (franja dentada, vao central palido); ponta da franja
+# y1661-1667, sobrancelha y1657-1667, olho topo y1652. Cap de 406
+# verts segue a superficie da testa (skin_z+9 mm, piso z apos
+# suavizar), borda em arco y1660 centro -> y1674 laterais, x+-75,
+# topo y1772, mesmo material/pesos do cabelo Mint; locks na frente
+# dao o detalhe. Olho/sobrancelha/boca/contato runtime intocados.
+# Rejeitados: A borda reta y1670+3 mm (vao palido residual no topo),
+# B arco+5 mm (idem menor), C arco+7 mm (furos palidos na massa).
+# HF_FACE_FRINGE_CAP=0 reproduz c45c423 (3afb90fb) byte-identico.
+if E("FACE_FRINGE_CAP", 1.0):
+    _skin38 = acc(g["meshes"][HEAD]["primitives"][0]["attributes"]["POSITION"]).astype(np.float64)
+    _hairp38 = g["meshes"][HAIRF]["primitives"][0]
+    _hair38 = acc(_hairp38["attributes"]["POSITION"]).astype(np.float64)
+    _jnt38 = acc(_hairp38["attributes"]["JOINTS_0"])
+    _wgt38 = acc(_hairp38["attributes"]["WEIGHTS_0"])
+
+    def _skin_z38(x, y):
+        _d = ((_skin38[:, 0] - x) / 0.012) ** 2 + ((_skin38[:, 1] - y) / 0.012) ** 2
+        _idx = np.argsort(_d)[:40]
+        _w = np.exp(-_d[_idx] * 2.0)
+        return float((_skin38[_idx, 2] * _w).sum() / _w.sum())
+
+    _xs38 = np.linspace(-0.075, 0.075, 29)
+    _rows38 = 14
+    _verts38 = []
+    for _x38 in _xs38:
+        _t38 = abs(_x38) / 0.075
+        _edge38 = 1.660 + (1.674 - 1.660) * _t38 * _t38
+        for _iy38 in range(_rows38):
+            _f38 = _iy38 / (_rows38 - 1)
+            _y38 = _edge38 + (1.772 - _edge38) * _f38
+            _z38 = _skin_z38(_x38, _y38) + 0.009 * (1.0 - 0.5 * _f38)
+            _verts38.append([_x38, _y38, _z38])
+    _verts38 = np.array(_verts38)
+    _rawz38 = _verts38[:, 2].copy()
+    _V38 = _verts38.reshape(len(_xs38), _rows38, 3)
+    for _ in range(3):
+        _Z38 = _V38[:, :, 2].copy()
+        _Z38[1:-1] = (_V38[:-2, :, 2] + 2 * _V38[1:-1, :, 2] + _V38[2:, :, 2]) / 4
+        _Z38[:, 1:-1] = (_V38[:, :-2, 2] + 2 * _V38[:, 1:-1, 2] + _V38[:, 2:, 2]) / 4
+        _V38[:, :, 2] = _Z38
+    _verts38 = _V38.reshape(-1, 3)
+    _verts38[:, 2] = np.maximum(_verts38[:, 2], _rawz38 - 0.001)
+    _idx38 = []
+    for _ix38 in range(len(_xs38) - 1):
+        for _iy38 in range(_rows38 - 1):
+            _a38 = _ix38 * _rows38 + _iy38
+            _b38 = (_ix38 + 1) * _rows38 + _iy38
+            _idx38 += [_a38, _b38, _a38 + 1, _b38, _b38 + 1, _a38 + 1]
+    _idx38 = np.array(_idx38, dtype=np.uint32)
+    _nrm38 = np.zeros_like(_verts38)
+    _tri38 = _verts38[_idx38.reshape(-1, 3)]
+    _fn38 = np.cross(_tri38[:, 1] - _tri38[:, 0], _tri38[:, 2] - _tri38[:, 0])
+    for _k38 in range(3):
+        np.add.at(_nrm38, _idx38.reshape(-1, 3)[:, _k38], _fn38)
+    _ln38 = np.linalg.norm(_nrm38, axis=1, keepdims=True)
+    _nrm38 = _nrm38 / np.maximum(_ln38, 1e-9)
+    if _nrm38[:, 2].mean() < 0:
+        _nrm38 = -_nrm38
+        _idx38 = _idx38.reshape(-1, 3)[:, ::-1].ravel()
+    _j38 = []
+    _w38 = []
+    for _v38 in _verts38:
+        _i38 = int(np.argmin(((_hair38 - _v38) ** 2).sum(1)))
+        _j38.append(_jnt38[_i38])
+        _w38.append(_wgt38[_i38])
+    g["meshes"][HAIRF]["primitives"].append(dict(
+        attributes=dict(
+            POSITION=add_acc(_verts38.astype(np.float32), "VEC3", 5126),
+            NORMAL=add_acc(_nrm38.astype(np.float32), "VEC3", 5126),
+            JOINTS_0=add_acc(np.array(_j38, dtype=np.uint16), "VEC4", 5123),
+            WEIGHTS_0=add_acc(np.array(_w38, dtype=np.float32), "VEC4", 5126),
+            COLOR_0=add_acc(np.ones((len(_verts38), 4), dtype=np.float32), "VEC4", 5126),
+        ),
+        indices=add_acc(_idx38, "SCALAR", 5125),
+        material=_hairp38["material"],
+    ))
+    print("FACE_FRINGE_CAP verts", len(_verts38),
+          "z_mm", round(float(_verts38[:, 2].min() * 1000)),
+          round(float(_verts38[:, 2].max() * 1000)))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
