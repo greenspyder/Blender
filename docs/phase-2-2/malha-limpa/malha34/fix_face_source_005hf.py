@@ -10251,6 +10251,79 @@ if E("MOUTH_SEAT", 1.0):
               int((_disp118 > 2).sum()))
 
 
+# ROUND_SEAL (2026-12-26 selo-notch sobre 1249760, Lucas: rosto
+# muito estranho + "rosto ta muito fino agora", selo/notch foco,
+# HyperDeep adaptado ao 3D). Sondas pos-drive: hide=boca remove
+# o torus do selo mas disco deslocado e notch sob a mandibula
+# ficam = pele; runtime COL_FWD_MM=22 piora o notch (queixo
+# separa), PAPADA_MM=16/CHEEK_BULGE_MM=10 sutis (teto de dose).
+# Classificacao: volume/silhueta e superficie que assenta o selo
+# = malha fonte; selo/bochecha de contato seguem runtime, nada
+# congelado. Campo analitico continuo de (x,y) sobre as cascas
+# juntas (offsets preservados, sem escada): volume convexo 3D
+# de bochecha/mandibula (dx oval + dz maca/bochecha baixa, gate
+# testa y>1672 fora = sem testa larga, queixo centro/base fora
+# = nao avanca nem alarga dos lados) + monte sublabial/mandibula
+# lateral que fecha o notch e assenta a metade inferior do selo
+# numa superficie unica. boca.fonte/anel/olho intocados.
+# HF_ROUND_SEAL=0 reproduz 1249760 (34876c9f).
+if E("ROUND_SEAL", 1.0):
+    _dose119 = E("ROUND_SEAL_DOSE", 1.0)
+    for _mp119 in g["meshes"][HEAD]["primitives"]:
+        _mn119 = g["materials"][_mp119["material"]].get(
+            "name", "") if "material" in _mp119 else ""
+        if _mn119 not in ("skin.face.003", "skin.face.004",
+                          "rosto.blush"):
+            continue
+        _p119 = acc(_mp119["attributes"]["POSITION"]).astype(np.float64)
+        _mm119 = _p119 * 1000.0
+        _orig119 = _mm119.copy()
+        _ax119 = np.abs(_orig119[:, 0])
+        _y119 = _orig119[:, 1]
+        _front119 = ss(30, 65, _orig119[:, 2])
+        _dx119 = _dose119 * np.sign(_orig119[:, 0]) * (
+            3.2 * np.exp(-((_y119 - 1616.0) / 54.0) ** 2)
+            * ss(16, 40, _ax119) * (1 - ss(1672, 1705, _y119))
+            + 2.6 * np.exp(-((_ax119 - 44.0) / 20.0) ** 2
+                           - ((_y119 - 1584.0) / 40.0) ** 2)
+            * ss(1548, 1562, _y119))
+        _dz119 = _dose119 * _front119 * (
+            7.0 * np.exp(-((_ax119 - 33.0) / 25.0) ** 2
+                         - ((_y119 - 1610.0) / 36.0) ** 2)
+            + 4.5 * np.exp(-((_ax119 - 38.0) / 24.0) ** 2
+                           - ((_y119 - 1590.0) / 32.0) ** 2)
+            + 9.0 * np.exp(-((_orig119[:, 0] / 34.0) ** 2)
+                           - ((_y119 - 1576.0) / 22.0) ** 2)
+            * ss(1560, 1570, _y119)
+            * (1 - 0.45 * np.exp(
+                -((_orig119[:, 0] / 21.0) ** 2)
+                - ((_y119 - 1591.0) / 10.0) ** 2)))
+        _mm119[:, 0] += _dx119
+        _mm119[:, 2] += _dz119
+        _p2119 = _mm119 / 1000.0
+        _disp119 = np.linalg.norm(_mm119 - _orig119, axis=1)
+        write_acc(_mp119["attributes"]["POSITION"], _p2119.astype("f4"))
+        if "indices" in _mp119 and "NORMAL" in _mp119["attributes"]:
+            _idx119 = acc(_mp119["indices"]).ravel().astype(np.int64)
+            _fn119 = np.cross(_p2119[_idx119[1::3]] - _p2119[_idx119[0::3]],
+                              _p2119[_idx119[2::3]] - _p2119[_idx119[0::3]])
+            _nn119 = np.zeros_like(_p2119)
+            np.add.at(_nn119, _idx119[0::3], _fn119)
+            np.add.at(_nn119, _idx119[1::3], _fn119)
+            np.add.at(_nn119, _idx119[2::3], _fn119)
+            _ln119 = np.linalg.norm(_nn119, axis=1, keepdims=True)
+            _nn119 /= np.maximum(_ln119, 1e-12)
+            _on119 = acc(_mp119["attributes"]["NORMAL"]).astype(np.float64)
+            _use119 = (_ln119[:, 0] > 1e-9) & (_disp119 > 0.3)
+            _on119[_use119] = _nn119[_use119]
+            write_acc(_mp119["attributes"]["NORMAL"], _on119.astype("f4"))
+        print("ROUND_SEAL", _mn119, "disp_max_mm",
+              round(float(_disp119.max()), 1),
+              "xmax_mm", round(float(np.abs(_mm119[:, 0]).max()), 1),
+              "n>2mm", int((_disp119 > 2).sum()))
+
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

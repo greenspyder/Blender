@@ -3665,3 +3665,31 @@ dobra 90/2,48 shaft_r 28,53, testes 7/7 FAILURES 0. Residual:
 disco/selo assimetrico funda frente, notch funda, pontos sob
 olho, placa palida menor, flap/orelha perfil. Sem S25, 0.1
 aberto.
+
+ROUND_SEAL (2026-12-26 selo-notch sobre 1249760, Lucas: rosto
+muito estranho, selo/notch foco, HyperDeep adaptado ao 3D;
+correcao fresca "rosto ta muito fino agora"). Sondas pos-drive:
+hide=boca remove o torus do selo mas disco deslocado e notch
+sob a mandibula ficam = pele; runtime COL_FWD_MM=22 piora o
+notch (queixo separa), PAPADA_MM=16/CHEEK_BULGE_MM=10 sutis
+(teto de dose, nao repetido). Classificacao: volume/silhueta
+e superficie que assenta o selo = malha fonte; selo/bochecha
+de contato seguem runtime, nada congelado. Campo continuo de
+(x,y) sobre as cascas juntas: volume convexo 3D bochecha/
+mandibula (dx oval maximo 58,9->62,2 mm, dz maca +7/bochecha
+baixa +4,5, gate testa y>1672 fora sem testa larga, queixo
+centro/base fora sem avancar/alargar dos lados) + monte
+sublabial +9/mandibula lateral que fecha o notch e assenta a
+metade inferior do selo. boca.fonte/anel/olho intocados.
+Variantes renderizadas: dose0,7 ainda fino (xmax 61,2);
+dose1,35 enterra a boca/flap sob mandibula (xmax 63,4);
+dose1,0 entrou. GLB `19b7ba79`; gate A=0,22 rebake default
+byte-identico e HF_ROUND_SEAL=0 reproduz `34876c9f` (1249760)
+cmp limpo. Diff>12: neutra frente 0,77% perfil 1,65% 3-4
+1,24%, media frente 1,92% perfil 2,47%, funda frente 2,02%
+perfil 2,41%, retirada 2,53%, raio-X 1,26%, opening 0,00%.
+Medidas funda 151,0 media 104,7 retirada 45,9 lateral 0,02
+dobra 90/2,48 shaft_r 28,53, testes 7/7 FAILURES 0.
+Residual: disco/selo assimetrico funda frente segue (torus
+de um lado), notch menor, placa palida menor, pontos sob
+olho, boca frente pequena. Sem S25, 0.1 aberto.
