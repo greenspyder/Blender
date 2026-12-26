@@ -2520,6 +2520,25 @@ recolhida; bunda segue residual (prateleira/quadrado), rota
 futura no campo da pose/morph, nao so no repouso.
 Sem S25, 0.1 aberto.
 
+
+**ANEL_PERFIL (2026-12-26 noite local sobre `55679fd`, Lucas:
+perfil boca aberta bem feio):** sonda pos-drive esconder
+`boca_anel` some a placa rosa pendurada do perfil funda/
+retirada (arco inferior/lateral do morph `boca_haste` a
+30+ mm da bochecha), mas a frente perde o selo (disco nu).
+Bloco final: alvo do morph recolhido so no arco inferior
+(pull 34 mm, lift 12 mm, peso (abaixo/38,5)^1,5) e lateral
+inferior (side 13 mm em z, peso x^2); arco superior, repouso
+e contato runtime intactos. Variantes: so inferior 12/4,
+20/7, 34/12 = sutil (placa lateral fica); side 26 = placa
+some mas selo frontal some junto (disco nu, rejeitada);
+34/12/13 vence. -> GLB `dfaebb5f`; gate rebake byte-identico,
+`HF_ANEL_PERFIL=0` reproduz `765df830` (`55679fd`). Diff
+folha: funda perfil 1,32%, retirada perfil 0,87%, neutra e
+opening 0,00%. Medidas intactas, testes 7/7. Residual: disco
+funda frontal (selo menor), faixa horizontal da pele no
+perfil, vincos, mascara larga. Sem S25, 0.1 aberto.
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:

@@ -6250,6 +6250,58 @@ if E("BLUSH2", 1.0):
         print("BLUSH2 amax", round(float(_a72.max()), 3),
               "verts_a>0.05", int((_a72 > 0.05).sum()))
 
+# ANEL_PERFIL (2026-12-26 noite local sobre 55679fd, Lucas:
+# perfil boca aberta bem feio). Sonda pos-drive: esconder
+# boca_anel some a placa rosa pendurada do perfil funda/
+# retirada (arco inferior do morph boca_haste em z143/y1548,
+# 30+ mm a frente da bochecha), mas a frente perde o selo
+# labial (disco marrom nu). Mecanismo: recolher SO o arco
+# inferior do alvo do morph (z recua, y sobe, peso suave pelo
+# quanto abaixo do centro 1586,5), arco superior/lateral e
+# repouso intactos -- selo frontal fica, placa do perfil sai.
+# Contato segue runtime (mixer dirige boca_haste).
+# HF_ANEL_PERFIL=0 reproduz 55679fd (765df830).
+if E("ANEL_PERFIL", 1.0):
+    _pull73 = E("ANEL_PERFIL_PULL_MM", 34.0)
+    _lift73 = E("ANEL_PERFIL_LIFT_MM", 12.0)
+    for _m73 in g["meshes"]:
+        if _m73.get("name") != "boca.anel":
+            continue
+        for _mp73 in _m73["primitives"]:
+            _base73 = acc(_mp73["attributes"]["POSITION"]).astype(np.float64)
+            _tgt73 = _mp73["targets"][0]
+            _d73 = acc(_tgt73["POSITION"]).astype(np.float64)
+            _open73 = _base73 + _d73
+            _below73 = np.clip((1.5865 - _open73[:, 1]) / 0.0385, 0.0, 1.0)
+            _w73 = _below73 ** 1.5
+            _side73 = E("ANEL_PERFIL_SIDE_MM", 13.0)
+            _sx73 = np.clip(np.abs(_open73[:, 0]) / 0.036, 0.0, 1.0)
+            _sw73 = _sx73 ** 2 * (1.0 - ss(1.590, 1.630, _open73[:, 1]))
+            _d73[:, 2] -= _side73 / 1000.0 * _sw73
+            _d73[:, 2] -= _pull73 / 1000.0 * _w73
+            _d73[:, 1] += _lift73 / 1000.0 * _w73
+            write_acc(_tgt73["POSITION"], _d73.astype("f4"))
+            if "NORMAL" in _tgt73 and "indices" in _mp73:
+                _idx73 = acc(_mp73["indices"]).ravel().astype(np.int64)
+                def _nr73(P):
+                    _fn = np.cross(P[_idx73[1::3]] - P[_idx73[0::3]],
+                                   P[_idx73[2::3]] - P[_idx73[0::3]])
+                    _nn = np.zeros_like(P)
+                    np.add.at(_nn, _idx73[0::3], _fn)
+                    np.add.at(_nn, _idx73[1::3], _fn)
+                    np.add.at(_nn, _idx73[2::3], _fn)
+                    _ln = np.linalg.norm(_nn, axis=1, keepdims=True)
+                    return np.where(_ln > 1e-9,
+                                    _nn / np.maximum(_ln, 1e-12),
+                                    np.array([0.0, 0.0, 1.0]))
+                _dn73 = _nr73(_base73 + _d73) - _nr73(_base73)
+                write_acc(_tgt73["NORMAL"], _dn73.astype("f4"))
+            _new73 = _base73 + _d73
+            print("ANEL_PERFIL pull", _pull73, "lift", _lift73,
+                  "moved", int((_w73 > 0.05).sum()),
+                  "zmax_open_mm", round(float(_new73[:, 2].max() * 1000), 1),
+                  "ymin_open_mm", round(float(_new73[:, 1].min() * 1000), 1))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
