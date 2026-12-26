@@ -2500,6 +2500,21 @@ byte-identico, `HF_FACE_HEM=0` reproduz `ff381f18`. Testes
 7/7, medidas intactas. Testa palida grande, faixas da
 bochecha, disco/fenda/placa seguem. Sem S25, 0.1 aberto.
 
+**BLUSH2 (2026-12-26 noite local sobre `e936181`, desenho
+alvo: blush oval forte sob o olho):** medido pink (R-G) max
+0,112 na bochecha do GLB `f6950695` -- gaussiano BLUSH_OVAL
+(rx17,5 ry10,5, centro pre-FACE_TALL) cai entre vertices da
+malha grossa e o pico some. Bloco final pos-TALL: campo oval
+analitico no COLOR_0 da skin.face.003, centro +-42/1632,
+rx38 ry24, dose 0,55, rosa (0,98/0,52/0,55). -> GLB
+`765df830`; gate rebake byte-identico, `HF_BLUSH2=0`
+reproduz `f6950695` (`e936181`). CHEEK_SMOOTH (Laplacian
+mascarado na faixa do vinco, teto 4 mm) REJEITADO na folha:
+lagrimas pretas sob os olhos -- suavizacao da pele segue teto
+mesmo mascarada; vincos da bochecha sao loops, rota futura
+subdivisao/reconstrucao da faixa, nao suavizar. Medidas
+intactas. Sem S25, 0.1 aberto.
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:

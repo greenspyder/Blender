@@ -6212,6 +6212,44 @@ if E("FACE_HEM", 1.0):
             print("FACE_HEM prim moved", int((_lift71 > 0.5).sum()),
                   "liftmax_mm", round(float(_lift71.max()), 1))
 
+# BLUSH2 (2026-12-26 noite local sobre e936181, Lucas: desenho
+# alvo blush oval forte sob o olho; folha e936181 blush sumido).
+# Medido no GLB f6950695: pink (R-G) max 0,112 na bochecha --
+# o gaussiano BLUSH_OVAL (rx17,5 ry10,5) cai entre vertices da
+# malha grossa e o pico se perde; centro pre-FACE_TALL. Detalhe
+# de superficie = bake na malha: campo oval analitico pos-TALL
+# no COLOR_0 da skin.face.003, centro +-42/1632 (sob o olho,
+# como o alvo), rx38 ry24, tilt suave, rosa difusa sobre a pele.
+# Geometria/morphs/contato intocados. HF_BLUSH2=0 reproduz e936181.
+if E("BLUSH2", 1.0):
+    _dose72 = E("BLUSH2_DOSE", 0.55)
+    _cx72 = E("BLUSH2_CX", 42.0)
+    _cy72 = E("BLUSH2_CY", 1632.0)
+    _rx72 = E("BLUSH2_RX", 38.0)
+    _ry72 = E("BLUSH2_RY", 24.0)
+    _pink72 = np.array([0.98, 0.52, 0.55])
+    for _mp72 in g["meshes"][HEAD]["primitives"]:
+        _mn72 = g["materials"][_mp72["material"]].get("name", "") \
+            if "material" in _mp72 else ""
+        if _mn72 != "skin.face.003" or "COLOR_0" not in _mp72["attributes"]:
+            continue
+        _p72 = acc(_mp72["attributes"]["POSITION"]).astype(np.float64) * 1000.0
+        _c72 = acc(_mp72["attributes"]["COLOR_0"]).astype(np.float64)
+        _a72 = np.zeros(len(_p72))
+        for _sd72 in (1.0, -1.0):
+            _dx72 = _p72[:, 0] - _sd72 * _cx72
+            _dy72 = _p72[:, 1] - _cy72 + 0.15 * _sd72 * _dx72
+            _d72 = (_dx72 / _rx72) ** 2 + (_dy72 / _ry72) ** 2
+            _a72 = np.maximum(_a72, np.exp(-0.5 * _d72))
+        _a72 *= _dose72 * ss(40, 85, _p72[:, 2]) \
+            * (1.0 - ss(1652, 1672, _p72[:, 1])) \
+            * ss(1548, 1572, _p72[:, 1])
+        _c72[:, :3] = _c72[:, :3] * (1.0 - _a72[:, None]) \
+            + _pink72[None, :] * _a72[:, None]
+        write_acc(_mp72["attributes"]["COLOR_0"], _c72.astype("f4"))
+        print("BLUSH2 amax", round(float(_a72.max()), 3),
+              "verts_a>0.05", int((_a72 > 0.05).sum()))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
