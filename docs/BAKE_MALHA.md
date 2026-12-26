@@ -2933,6 +2933,32 @@ orelha palida 3/4, rosto ainda nao redondo, prateleira/
 linha opening, mancha coxa, maos espalhadas. Sem S25,
 0.1 aberto.
 
+**FACE_OVAL3 (2026-12-26 noite local sobre `c657d19`, Lucas:
+rosto nao redondo/amassado).** Medido `skin.face.003`: xmax
+y1600-1620=93 (bochecha) vs y1680=64 (tempora) vs y1560=56
+(mandibula baixa) -- trapezio. Massa lateral soma nos dois
+extremos (nunca taper, centro boca/queixo/olho intocados,
+`boca.fonte` nao move): tempora dx gaussiano y1695 sig42
+rampa |x|30-55 cai 85-108; mandibula baixa y1568 sig30
+rampa |x|20-45 cai 68-92; amp14, blush conforma 0,85,
+sobrancelha 0,6, normais recalculadas. Variantes base
+limpa: so tempora 16 / so mandibula 12 ganham menos; os
+dois a 14 vence (diff neutra frente 2,22% 3/4 2,47% perfil
+0,49% media frente 5,70% funda frente 6,21% perfil 2,46%
+opening 0,00%). Tetos da rodada: normais de morph (cabeca
+sutil, corpo piora placa da coxa no opening) e regularizar
+campo dos morphs da bochecha (placa segue, vinco preto
+novo) -- placa do perfil e geometria amassada do morph,
+nao normal. -> GLB `f4939993`; gate rebake A=0,22
+byte-identico, `HF_FACE_OVAL3=0` reproduz `71972ade`
+(`c657d19`) byte-identico. Medidas intactas (funda 151,0
+media 104,7 retirada 45,9 lateral 0,05 dobra 90/2,49
+shaft_r 28,87), testes 7/7. Residual: disco/selo funda,
+placa facetada bochecha perfil blow, boca repouso slab,
+orelha palida 3/4, rosto ainda nao redondo, prateleira/
+linha opening, mancha coxa, maos espalhadas. Sem S25,
+0.1 aberto.
+
 
 ## Depois de trocar o GLB
 

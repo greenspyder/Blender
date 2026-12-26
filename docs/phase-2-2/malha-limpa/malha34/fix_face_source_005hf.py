@@ -7615,6 +7615,65 @@ if E("JAW_MASS", 1.0):
               "moved", int((np.abs(_dx91) > 1).sum()))
 
 
+# FACE_OVAL3 (2026-12-26 noite local sobre c657d19, Lucas: rosto
+# nao redondo/amassado, desenho alvo distante). Medido
+# skin.face.003: xmax y1600-1620=93 (bochecha) vs y1680=64
+# (tempora) vs y1560=56 (mandibula baixa) -- trapezio: topo e
+# base estreitos, meio largo. Massa lateral soma nos dois
+# extremos (nunca taper, centro boca/queixo/olho intocados,
+# boca.fonte nao move): tempora dx gaussiano y1695 sig42
+# rampa |x|30-55 cai 85-108 frontal z>-10; mandibula baixa
+# y1568 sig30 rampa |x|20-45 cai 68-92 frontal z>-20; blush
+# conforma 0,85, sobrancelha 0,6, normais da pele
+# recalculadas. Variantes base limpa: so tempora 16 (vE) e
+# so mandibula 12 (vF) ganham menos; os dois a 14 (vG) vence
+# (diff neutra frente 2,22% 3/4 2,47% perfil 0,49% media
+# frente 5,70% funda frente 6,22% perfil 2,49% opening
+# 0,00%, shaft_r 28,87). Tetos da rodada: normais de morph
+# (cabeca sutil, corpo piora placa coxa) e regularizar campo
+# dos morphs da bochecha (vC/vD: placa segue, vinco preto
+# novo). HF_FACE_OVAL3=0 reproduz c657d19 (71972ade).
+if E("FACE_OVAL3", 1.0):
+    _amp92 = E("FACE_OVAL3_MM", 14.0)
+    for _mp92 in g["meshes"][HEAD]["primitives"]:
+        _mn92 = g["materials"][_mp92["material"]].get("name", "") \
+            if "material" in _mp92 else ""
+        _k92 = {"skin.face.003": 1.0, "rosto.blush": 0.85,
+                "rosto.olho.claude.brow": 0.6}.get(_mn92, 0.0)
+        if not _k92:
+            continue
+        _p92 = acc(_mp92["attributes"]["POSITION"]).astype(np.float64)
+        _mm92 = _p92 * 1000.0
+        _ax92 = np.abs(_mm92[:, 0])
+        _w92 = np.maximum(
+            ss(30.0, 55.0, _ax92) * (1 - ss(85.0, 108.0, _ax92))
+            * np.exp(-0.5 * ((_mm92[:, 1] - 1695.0) / 42.0) ** 2)
+            * ss(-10.0, 50.0, _mm92[:, 2]),
+            ss(20.0, 45.0, _ax92) * (1 - ss(68.0, 92.0, _ax92))
+            * np.exp(-0.5 * ((_mm92[:, 1] - 1568.0) / 30.0) ** 2)
+            * ss(-20.0, 40.0, _mm92[:, 2]))
+        _dx92 = np.sign(_mm92[:, 0]) * _amp92 * _w92 * _k92
+        _p92[:, 0] += _dx92 / 1000.0
+        write_acc(_mp92["attributes"]["POSITION"], _p92.astype("f4"))
+        if _mn92 == "skin.face.003" and "indices" in _mp92:
+            _idx92 = acc(_mp92["indices"]).ravel().astype(np.int64)
+            _tr92 = _idx92.reshape(-1, 3)
+            _fn92 = np.cross(_p92[_tr92[:, 1]] - _p92[_tr92[:, 0]],
+                             _p92[_tr92[:, 2]] - _p92[_tr92[:, 0]])
+            _nn92 = np.zeros_like(_p92)
+            for _kk92 in range(3):
+                np.add.at(_nn92, _tr92[:, _kk92], _fn92)
+            _ln92 = np.linalg.norm(_nn92, axis=1, keepdims=True)
+            _nn92 /= np.maximum(_ln92, 1e-12)
+            _on92 = acc(_mp92["attributes"]["NORMAL"]).astype(np.float64)
+            _use92 = _ln92[:, 0] > 1e-9
+            _on92[_use92] = _nn92[_use92]
+            write_acc(_mp92["attributes"]["NORMAL"], _on92.astype("f4"))
+        print("FACE_OVAL3", _mn92, "dxmax_mm",
+              round(float(np.abs(_dx92).max()), 1),
+              "moved", int((np.abs(_dx92) > 1).sum()))
+
+
 
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
