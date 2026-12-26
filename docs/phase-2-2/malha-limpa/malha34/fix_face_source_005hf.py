@@ -10517,6 +10517,78 @@ if E("FACE_FORM3", 1.0):
 
 
 
+# FACE_FORM4 (2026-12-26 rosto-formato3 sobre 7bc1a10, Lucas: rosto
+# fino de frente, perfil sem queixo, formato bonito/convincente/
+# redondo superficie unica, sem dose sutil). Medido 7bc1a10: xmax
+# 81,3 bochecha (y1605-20) mas terco inferior afunila 75 (y1575)
+# -> 62 (y1560) -> 31 (y1545): frente le fina/longa embaixo da
+# boca; queixo frente z126 em y1556, fundo y1523 z68, underside
+# lateral plana y1565-82 em todo z = sem diagonal de mandibula,
+# placa lateral frente z131-34 a so 8-10 mm atras do centro
+# (z142) = perfil placa pale, queixo nao le. Silhueta/proporcao
+# = malha fonte; contato/selo runtime. Campo continuo pele/blush
+# juntos: (1) lift do terco inferior +14 no fundo rampando a 0
+# na boca (y1586, gradiente max 0,33 = nao amassa a casca):
+# queixo sobe p/ perto da boca, rosto encurta/redonda; (2) fill
+# da mandibula +9 em y1570 (ax 25-72, bochecha/testa/base do
+# queixo fora = nao quadrada, nao alarga dos lados embaixo);
+# (3) underside lateral sobe +10 atras (diagonal queixo->angulo
+# da mandibula); (4) placa lateral frente recua 8 (ax>55) p/ o
+# centro do perfil ficar em relevo e a superficie virar curva.
+# boca.fonte/anel/labios/olho/nariz intocados; queixo nao avanca
+# (dz centro zero), mandibula nao avanca.
+# HF_FACE_FORM4=0 reproduz 7bc1a10 (9f0e2f58).
+if E("FACE_FORM4", 1.0):
+    _dose122 = E("FACE_FORM4_DOSE", 1.2)  # dose 0,8 sutil rejeitada; 1,2 entrou
+    for _mp122 in g["meshes"][HEAD]["primitives"]:
+        _mn122 = g["materials"][_mp122["material"]].get(
+            "name", "") if "material" in _mp122 else ""
+        if _mn122 not in ("skin.face.003", "skin.face.004",
+                          "rosto.blush"):
+            continue
+        _p122 = acc(_mp122["attributes"]["POSITION"]).astype(np.float64)
+        _mm122 = _p122 * 1000.0
+        _orig122 = _mm122.copy()
+        _ax122 = np.abs(_orig122[:, 0])
+        _y122 = _orig122[:, 1]
+        _z122 = _orig122[:, 2]
+        _dx122 = _dose122 * np.sign(_orig122[:, 0]) * (
+            9.0 * np.exp(-((_y122 - 1570.0) / 30.0) ** 2)
+            * ss(25, 50, _ax122) * (1 - ss(72, 84, _ax122)))
+        _dy122 = _dose122 * (
+            14.0 * (1 - ss(1523, 1586, _y122))
+            + 10.0 * ss(38, 60, _ax122) * (1 - ss(60, 95, _z122))
+            * (1 - ss(1560, 1600, _y122)))
+        _dz122 = _dose122 * (
+            -8.0 * ss(55, 75, _ax122)
+            * np.exp(-((_y122 - 1610.0) / 55.0) ** 2)
+            * ss(90, 125, _z122))
+        _mm122[:, 0] += _dx122
+        _mm122[:, 1] += _dy122
+        _mm122[:, 2] += _dz122
+        _p2122 = _mm122 / 1000.0
+        _disp122 = np.linalg.norm(_mm122 - _orig122, axis=1)
+        write_acc(_mp122["attributes"]["POSITION"], _p2122.astype("f4"))
+        if "indices" in _mp122 and "NORMAL" in _mp122["attributes"]:
+            _idx122 = acc(_mp122["indices"]).ravel().astype(np.int64)
+            _fn122 = np.cross(_p2122[_idx122[1::3]] - _p2122[_idx122[0::3]],
+                              _p2122[_idx122[2::3]] - _p2122[_idx122[0::3]])
+            _nn122 = np.zeros_like(_p2122)
+            np.add.at(_nn122, _idx122[0::3], _fn122)
+            np.add.at(_nn122, _idx122[1::3], _fn122)
+            np.add.at(_nn122, _idx122[2::3], _fn122)
+            _ln122 = np.linalg.norm(_nn122, axis=1, keepdims=True)
+            _nn122 /= np.maximum(_ln122, 1e-12)
+            _on122 = acc(_mp122["attributes"]["NORMAL"]).astype(np.float64)
+            _use122 = (_ln122[:, 0] > 1e-9) & (_disp122 > 0.3)
+            _on122[_use122] = _nn122[_use122]
+            write_acc(_mp122["attributes"]["NORMAL"], _on122.astype("f4"))
+        print("FACE_FORM4", _mn122, "disp_max_mm",
+              round(float(_disp122.max()), 1),
+              "xmax_mm", round(float(np.abs(_mm122[:, 0]).max()), 1),
+              "ymin_mm", round(float(_mm122[:, 1].min()), 1))
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

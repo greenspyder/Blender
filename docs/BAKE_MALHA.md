@@ -3751,3 +3751,31 @@ media 104,7 retirada 45,9 lateral 0,02 dobra 90/2,48
 shaft_r 28,53, testes 7/7 FAILURES 0. Residual: placa palida
 do perfil, disco/selo assimetrico funda frente, notch, boca
 frente pequena/palida, pontos sob olho. Sem S25, 0.1 aberto.
+
+FACE_FORM4 (2026-12-26 rosto-formato3 sobre 7bc1a10, Lucas:
+rosto fino de frente, perfil sem queixo, formato bonito/
+convincente/redondo superficie unica, sem dose sutil). Medido
+7bc1a10: xmax 81,3 bochecha mas terco inferior afunila 75
+(y1575)->62 (y1560)->31 (y1545) = frente fina/longa sob a
+boca; queixo frente z126 y1556, fundo y1523, underside lateral
+plana y1565-82 em todo z = sem diagonal de mandibula; placa
+lateral frente z131-34 a 8-10 mm atras do centro z142. Campo
+continuo pele/blush: lift terco inferior +14 (dose1,2: +16,8
+no fundo y1523->1540) rampando a 0 na boca y1586, fill
+mandibula +9x1,2 em y1570 (bochecha/testa/base do queixo
+fora), underside lateral sobe +10x1,2 atras (diagonal
+queixo->angulo), placa lateral frente recua 8x1,2 (centro do
+perfil em relevo). boca.fonte/anel/labios/olho/nariz
+intocados, queixo nao avanca (dz centro zero). Variantes:
+dose0,8 sutil rejeitada renderizada; dose1,2 entrou (default
+HF_FACE_FORM4_DOSE=1,2). GLB `98888b23`; gate A=0,22 rebake
+default byte-identico e HF_FACE_FORM4=0 reproduz `9f0e2f58`
+(7bc1a10) cmp limpo. Diff>12: neutra frente 0,95% perfil
+2,32% 3-4 1,30%, media frente 2,35% perfil 2,69%, funda
+frente 3,11% perfil 2,49%, retirada 2,92%, raio-X 0,78%,
+opening 0,00%. Medidas funda 151,0 media 104,7 retirada 45,9
+lateral 0,02 dobra 90/2,48 shaft_r 28,53, testes 7/7
+FAILURES 0. Residual: placa palida do perfil segue, disco/
+selo assimetrico funda frente, notch, boca frente pequena/
+palida, pontos sob olho, franja reta centro. Sem S25, 0.1
+aberto.
