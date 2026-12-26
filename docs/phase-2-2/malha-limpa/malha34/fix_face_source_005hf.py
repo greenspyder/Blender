@@ -5280,6 +5280,95 @@ if E("FACE_WALLVOL", 1.0):
               "blush", _blush62,
               "dzmax_mm", round(float((_p62[:, 2] - _old62[:, 2]).max() * 1000), 1))
 
+# FACE_SIDEWRAP (2026-12-25 local sobre f0b8ee1 autorizado por Lucas:
+# rosto amassado/achatado/degraus/nao redondo). Diagnostico medido
+# (skin.face.003, GLB 410d4dd3): parede frontal plana z132-137 mm de
+# x0 a x40 em y1580-1650 e penhasco lateral x50->60 (z126->102->68
+# em y1620; 120->78->58 em y1590) = borda legivel da placa rosa
+# (COLOR_0 g0,80-0,87 x15-60 contra centro 0,90 e testa 0,99).
+# Fonte/bake: lateral da bochecha gira pra frente em arco continuo
+# (wrap +z crescente de x36 a x68, janela y1578-1685, so frente),
+# fechando o penhasco sem mover silhueta/centro/boca/olho/queixo
+# (queixo nunca avanca); cor de superficie coadjuvante levanta o
+# rosa da placa pra perto da pele mantendo oval de blush.
+# Contato runtime intocado. HF_FACE_SIDEWRAP=0 reproduz f0b8ee1.
+if E("FACE_SIDEWRAP", 1.0):
+    _wrap63 = E("FACE_SIDEWRAP_MM", 20.0)
+    _soft63 = E("FACE_SIDEWRAP_SOFT", 0.7)
+    _dip63 = E("FACE_SIDEWRAP_DIP_MM", 0.0)
+    # Correcao Lucas 2026-12-25 22:39: rosto cada vez menor, parar de
+    # encolher/estreitar; direcao e largura e massa redonda real.
+    # WIDE soma massa pra fora (xmax cresce), nunca subtrai.
+    _wide63 = E("FACE_SIDEWRAP_WIDE_MM", 14.0)
+    for _mp63 in g["meshes"][HEAD]["primitives"]:
+        _mn63 = g["materials"][_mp63["material"]].get("name", "") \
+            if "material" in _mp63 else ""
+        if _mn63 not in ("skin.face.003", "skin.face.004"):
+            continue
+        _p63 = acc(_mp63["attributes"]["POSITION"]).astype(np.float64)
+        _old63 = _p63.copy()
+        _mm63 = _p63 * 1000.0
+        _ax63 = np.abs(_mm63[:, 0])
+        _yw63 = ss(1578, 1600, _mm63[:, 1]) \
+            * (1.0 - ss(1662, 1685, _mm63[:, 1]))
+        _front63 = ss(20, 55, _mm63[:, 2])
+        _p63[:, 2] += _wrap63 / 1000.0 * ss(36, 68, _ax63) \
+            * _yw63 * _front63
+        _p63[:, 0] += np.sign(_mm63[:, 0]) * _wide63 / 1000.0 \
+            * ss(28, 62, _ax63) \
+            * np.exp(-0.5 * ((_mm63[:, 1] - 1622.0) / 46.0) ** 2) \
+            * ss(E("FACE_SIDEWRAP_WIDE_Z0", 0.0),
+                 E("FACE_SIDEWRAP_WIDE_Z1", 50.0), _mm63[:, 2])
+        _p63[:, 2] -= _dip63 / 1000.0 \
+            * np.exp(-0.5 * ((_ax63 - 42.0) / 8.0) ** 2) \
+            * _yw63 * ss(55, 85, _mm63[:, 2])
+        if np.abs(_p63 - _old63).max() > 0:
+            write_acc(_mp63["attributes"]["POSITION"], _p63.astype("f4"))
+        if _soft63 > 0 and _mn63 == "skin.face.003" \
+                and "COLOR_0" in _mp63["attributes"]:
+            _c63 = acc(_mp63["attributes"]["COLOR_0"]).astype(np.float64)
+            _oval63 = np.exp(-0.5 * ((_ax63 - 34.0) / 20.0) ** 2
+                             - 0.5 * ((_mm63[:, 1] - 1618.0) / 25.0) ** 2)
+            _tgt63 = np.maximum(_c63[:, 1], 0.94 - 0.10 * _oval63)
+            _w63 = _soft63 * ss(1575, 1595, _mm63[:, 1]) \
+                * (1.0 - ss(1655, 1675, _mm63[:, 1])) \
+                * (1.0 - ss(60, 72, _ax63)) * ss(55, 85, _mm63[:, 2])
+            _ratio63 = np.where(_c63[:, 1] > 0.05,
+                                ((1.0 - _w63) * _c63[:, 1]
+                                 + _w63 * _tgt63) / np.maximum(_c63[:, 1], 0.05),
+                                1.0)
+            _c63[:, 1] *= _ratio63
+            if _c63.shape[1] > 2:
+                _c63[:, 2] *= np.sqrt(np.maximum(_ratio63, 0.0))
+            write_acc(_mp63["attributes"]["COLOR_0"], _c63.astype("f4"))
+        print("FACE_SIDEWRAP", _mn63, "wrap", _wrap63, "soft", _soft63,
+              "dip", _dip63, "wide", _wide63,
+              "dxmax_mm", round(float(np.abs(_p63[:, 0] - _old63[:, 0]).max() * 1000), 1),
+              "dzmin_mm", round(float((_p63[:, 2] - _old63[:, 2]).min() * 1000), 1),
+              "dzmax_mm", round(float((_p63[:, 2] - _old63[:, 2]).max() * 1000), 1))
+
+    # Bochecha mais larga/avancada expoe cabelo lateral que estava
+    # atras da casca (lascas pretas na folha E/F/H): moldura recua
+    # mais atras da casca nova e abre pra fora, franja prim1 intacta.
+    _hdz63 = E("FACE_SIDEWRAP_HAIR_DZ", -20.0)
+    _hdx63 = E("FACE_SIDEWRAP_HAIR_DX", 10.0)
+    for _hi63, _mp63 in enumerate(g["meshes"][HAIRF]["primitives"]):
+        if _hi63 == 1:
+            continue
+        _p63 = acc(_mp63["attributes"]["POSITION"]).astype(np.float64)
+        _old63 = _p63.copy()
+        _mm63 = _p63 * 1000.0
+        _w63 = ss(40, 58, np.abs(_mm63[:, 0])) \
+            * ss(1558, 1582, _mm63[:, 1]) \
+            * (1.0 - ss(1648, 1672, _mm63[:, 1])) \
+            * ss(38, 62, _mm63[:, 2])
+        _p63[:, 2] += _hdz63 / 1000.0 * _w63
+        _p63[:, 0] += np.sign(_mm63[:, 0]) * _hdx63 / 1000.0 * _w63
+        if np.abs(_p63 - _old63).max() > 0:
+            write_acc(_mp63["attributes"]["POSITION"], _p63.astype("f4"))
+            print("FACE_SIDEWRAP cabelo prim", _hi63, "dz", _hdz63,
+                  "dx", _hdx63, "moved", int((_w63 > 0.01).sum()))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

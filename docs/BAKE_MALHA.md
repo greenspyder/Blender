@@ -2298,6 +2298,26 @@ disco funda/fenda retirada/boca repouso seguem residuais.
 Variantes: moderada ganho menor, forte (dome16) aperta olho/
 projeta bochecha, geometria-só mantém placa rosa.
 
+**FACE_SIDEWRAP (2026-12-25 local sobre `f0b8ee1`, Lucas autorizou
+a ponta e corrigiu no meio: «rosto cada vez menor, formato não
+redondo, parar de encolher, largura e massa redonda real, reverter
+estreitamento»):** parede frontal plana z132–137 mm x0–40/y1580–1650
+e penhasco lateral x50→60 (z126→102→68 em y1620) = borda da placa
+rosa; `xmax` tinha caído pra 75,3 mm (era 88,3 em y1610 antes dos
+tapers). Wrap-z sozinho (14/24/34 mm) foi sutil de frente e
+rejeitado. Bloco final `HF_FACE_SIDEWRAP=1` soma massa, nunca
+subtrai: bochecha alarga +14 mm pra fora (gaussiana y1622, `xmax`
+75,3→84,7 mm), lateral gira pra frente +20 mm fechando o penhasco,
+blush da placa suaviza (superfície coadjuvante), cabelo lateral
+recua/abre atrás da casca nova (sem lasca preta); centro/boca/
+olho/queixo intactos, contato runtime. → GLB `54397386`; gate dois
+sentidos: rebake default `A=0,22` byte-idêntico 2× e ao GLB julgado,
+`HF_FACE_SIDEWRAP=0` reproduz `410d4dd3` (`f0b8ee1`). Folha: rosto
+mais largo/cheio e redondo neutra/3-4/funda/retirada, sem encolher;
+disco funda/fenda retirada/boca repouso seguem residuais.
+Variantes: wrap-só sutil, wide16 sem recuo de cabelo expõe lascas
+pretas, geometria-só mantém placa.
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:
