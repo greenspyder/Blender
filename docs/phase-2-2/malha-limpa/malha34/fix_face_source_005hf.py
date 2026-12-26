@@ -5036,6 +5036,95 @@ if E("FACE_ARC3D", 1.0):
                   "dzmax_mm", round(float((_p59[:, 2] - _old59[:, 2]).max() * 1000), 1),
                   "dxmax_mm", round(float(np.abs(_p59[:, 0] - _old59[:, 0]).max() * 1000), 1))
 
+# FACE_JAWARC (2026-12-25 local sobre f5ab81b autorizado por Lucas:
+# rosto amassado/achatado/degraus/nao redondo/feio).
+# Diagnostico medido (skin.face.003, GLB 614770c9): canto inferior da
+# bochecha e esquina de placa -- xmax 60,5 (y1590) -> 62,6 -> 66,0 ->
+# 70,2 mm (y1620) com z frontal x40 saltando 52 (y1580) -> 121 mm
+# (y1590): prateleira horizontal na altura da boca, underside do
+# queixo reto (ymin frontal 1575 plano, espinho no perfil) e faixa
+# COLOR_0 rosa com bordas horizontais duras (g 0,74-0,80 em
+# y1600-1620 contra 0,95 em y1640+, rosto unshaded = degrau de cor).
+# Tentativas fill-forward (avancar o recesso, quadrou a mandibula) e
+# esquina entrando/recuando (taper V esqueletico + lascas pretas na
+# funda) rejeitadas na folha. Malha fonte: arco convexo da esquina
+# somando massa lateral em x na altura da boca (silhueta oval sem
+# plano frontal novo: centro/boca/olho intactos, queixo nunca avanca),
+# underside desce em arco atras da ponta (queixo bola, nao espinho)
+# e o degrau de cor suaviza na vertical (detalhe de superficie
+# assado, forma vem da geometria). Contato runtime, morphs intocados.
+# HF_FACE_JAWARC=0 reproduz f5ab81b (614770c9).
+if E("FACE_JAWARC", 1.0):
+    _in60 = E("FACE_JAWARC_IN_MM", 0.0)
+    _out60 = E("FACE_JAWARC_OUT_MM", 10.0)
+    _slope60 = E("FACE_JAWARC_SLOPE_MM", 0.0)
+    _chin60 = E("FACE_JAWARC_CHIN_MM", 6.0)
+    _feather60 = E("FACE_JAWARC_FEATHER", 0.4)
+    for _mp60 in g["meshes"][HEAD]["primitives"]:
+        _mn60 = g["materials"][_mp60["material"]].get("name", "") \
+            if "material" in _mp60 else ""
+        if _mn60 not in ("skin.face.003", "skin.face.004"):
+            continue
+        _p60 = acc(_mp60["attributes"]["POSITION"]).astype(np.float64)
+        _old60 = _p60.copy()
+        _mm60 = _p60 * 1000.0
+        _ax60 = np.abs(_mm60[:, 0])
+        _p60[:, 0] -= np.sign(_mm60[:, 0]) * _in60 / 1000.0 \
+            * ss(38, 58, _ax60) \
+            * np.exp(-0.5 * ((_mm60[:, 1] - 1594.0) / 20.0) ** 2) \
+            * ss(-20, 40, _mm60[:, 2])
+        _p60[:, 0] += np.sign(_mm60[:, 0]) * _out60 / 1000.0 \
+            * ss(38, 56, _ax60) * (1.0 - ss(66, 78, _ax60)) \
+            * np.exp(-0.5 * ((_mm60[:, 1] - 1592.0) / 21.0) ** 2) \
+            * ss(-25, 35, _mm60[:, 2])
+        _p60[:, 2] -= _slope60 / 1000.0 \
+            * ss(30, 52, _ax60) * (1.0 - ss(64, 76, _ax60)) \
+            * np.exp(-0.5 * ((_mm60[:, 1] - 1600.0) / 24.0) ** 2) \
+            * ss(45, 85, _mm60[:, 2])
+        _p60[:, 1] -= _chin60 / 1000.0 \
+            * (1.0 - ss(16, 36, _ax60)) \
+            * np.exp(-0.5 * ((_mm60[:, 1] - 1578.0) / 15.0) ** 2) \
+            * ss(25, 65, _mm60[:, 2]) * (1.0 - ss(92, 118, _mm60[:, 2]))
+        if np.abs(_p60 - _old60).max() > 0:
+            write_acc(_mp60["attributes"]["POSITION"], _p60.astype("f4"))
+        if _feather60 > 0 and _mn60 == "skin.face.003" \
+                and "COLOR_0" in _mp60["attributes"]:
+            _c60 = acc(_mp60["attributes"]["COLOR_0"]).astype(np.float64)
+            _mask60 = (_mm60[:, 1] > 1555) & (_mm60[:, 1] < 1675) \
+                & (_mm60[:, 2] > 25)
+            _idx60 = np.where(_mask60)[0]
+            _cell60 = np.floor(_p60[_idx60] / 0.016).astype(np.int64)
+            _key60 = (_cell60[:, 0] + 64) * 100000 \
+                + (_cell60[:, 1] - 80) * 1000 + (_cell60[:, 2] + 64)
+            _uk60, _inv60 = np.unique(_key60, return_inverse=True)
+            _sum60 = np.zeros((len(_uk60), _c60.shape[1]))
+            np.add.at(_sum60, _inv60, _c60[_idx60])
+            _mean60 = _sum60 / np.bincount(_inv60).astype(np.float64)[:, None]
+            _pos60 = {int(k): i for i, k in enumerate(_uk60)}
+            _cellu60 = np.zeros((len(_uk60), 3), dtype=np.int64)
+            _cellu60[_inv60] = _cell60
+            _smu60 = _mean60.copy()
+            for _i60 in range(len(_uk60)):
+                _acc60 = _mean60[_i60] * 2.0
+                _n60 = 2.0
+                for _dy60 in (-1, 1):
+                    _k60 = int((_cellu60[_i60, 0] + 64) * 100000
+                               + (_cellu60[_i60, 1] + _dy60 - 80) * 1000
+                               + (_cellu60[_i60, 2] + 64))
+                    _j60 = _pos60.get(_k60)
+                    if _j60 is not None:
+                        _acc60 += _mean60[_j60]
+                        _n60 += 1.0
+                _smu60[_i60] = _acc60 / _n60
+            _c60[_idx60] = (1.0 - _feather60) * _c60[_idx60] \
+                + _feather60 * _smu60[_inv60]
+            write_acc(_mp60["attributes"]["COLOR_0"], _c60.astype("f4"))
+        print("FACE_JAWARC", _mn60, "in", _in60, "slope", _slope60,
+              "chin", _chin60, "feather", _feather60,
+              "dzmin_mm", round(float((_p60[:, 2] - _old60[:, 2]).min() * 1000), 1),
+              "dymin_mm", round(float((_p60[:, 1] - _old60[:, 1]).min() * 1000), 1),
+              "dxmax_mm", round(float(np.abs(_p60[:, 0] - _old60[:, 0]).max() * 1000), 1))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

@@ -2238,6 +2238,26 @@ ainda visível; medidas/testes intactos. Variantes arc16/shelf6
 (sutil), arc26/shelf10 sem drop (silhueta não movia), arc36/
 shelf18/drop14 (pinça têmpora) rejeitadas.
 
+**FACE_JAWARC (2026-12-25 local sobre `f5ab81b`, Lucas autorizou a
+ponta):** esquina inferior da bochecha placa/prateleira — `xmax`
+60,5 (y1590) → 70,2 mm (y1620), z frontal x40 salta 52 (y1580) →
+121 mm (y1590), underside do queixo reto (ymin 1575 plano, espinho
+no perfil), faixa `COLOR_0` rosa com bordas horizontais duras
+(g 0,74–0,80 em y1600–1620 × 0,95 em y1640+). Rejeitadas na folha:
+fill-forward do recesso (quadra a mandíbula, bloco retangular) e
+esquina entrando/recuando (taper V esquelético + lascas pretas na
+funda). Bloco final `HF_FACE_JAWARC=1` (arco convexo da esquina:
+massa lateral +10 mm em x na altura da boca sem plano frontal novo,
+underside desce 6 mm em arco atrás da ponta — queixo bola, nunca
+avança —, degrau de cor suaviza na vertical feather 0,4; centro/
+boca/olho intactos, contato runtime) → GLB `6b59f031`; gate dois
+sentidos: rebake default `A=0,22` byte-idêntico 2× e ao GLB julgado,
+`HF_FACE_JAWARC=0` reproduz `614770c9` (`f5ab81b`). Folha: esquina
+mandibular oval/convexa, queixo menos V, degrau mais fraco, funda
+bochecha oval sem lasca; medidas/testes intactos. Variantes out16
+(mandíbula pesada/trapezoidal), feather0 (≈igual), chin-only
+(sutil) rejeitadas.
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:
