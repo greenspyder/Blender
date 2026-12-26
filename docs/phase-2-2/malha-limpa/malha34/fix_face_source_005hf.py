@@ -8370,6 +8370,16 @@ if E("FACE_TONE", 1.0):
 # contato/selo seguem runtime). Morphs intocados (deltas
 # relativos). HF_FOREHEAD_TAPER=0 HF_LIP_TUCK=0 HF_CHIN_PAD=0
 # reproduz 0d76d68 (1c393c64).
+# CORRECAO Lucas 2026-12-26 ("queixo aumentou demais lados
+# cuidado reverter largura queixo"): medido, o CHIN_PAD somou
+# dx=0,0 mm em toda faixa y1525-1615 (so +Z frontal dz+7,2
+# y1535/+4,7 y1545) -- a "largura" era o ombro lateral do
+# coxim frontal (falloff cheio ate |x|16, morre em 40) lendo
+# bochechudo sob os cantos da boca. Reverte o componente
+# lateral: falloff estreito |x|6->16, presenca central/perfil
+# mantida (variante CHIN_PAD=0 apaga o queixo, rejeitada na
+# folha). HF_CHIN_PAD_X0=16 HF_CHIN_PAD_X1=40 reproduz cc1be4a
+# (b7ccea39).
 def _recompute_normals101(_mp):
     _p = acc(_mp["attributes"]["POSITION"]).astype(np.float64)
     _tr = acc(_mp["indices"]).ravel().astype(np.int64).reshape(-1, 3)
@@ -8390,6 +8400,9 @@ if E("FOREHEAD_TAPER", 1.0) or E("LIP_TUCK", 1.0) \
         if E("FOREHEAD_TAPER", 1.0) else 0.0
     _lip101 = E("LIP_TUCK_MM", 5.0) if E("LIP_TUCK", 1.0) else 0.0
     _chin101 = E("CHIN_PAD_MM", 8.0) if E("CHIN_PAD", 1.0) else 0.0
+    _chin_x0 = E("CHIN_PAD_X0", 6.0)
+    _chin_x1 = E("CHIN_PAD_X1", 16.0)
+    _chin_sy = E("CHIN_PAD_SY", 22.0)
     for _mp101 in g["meshes"][HEAD]["primitives"]:
         _mn101 = g["materials"][_mp101["material"]].get(
             "name", "") if "material" in _mp101 else ""
@@ -8408,8 +8421,8 @@ if E("FOREHEAD_TAPER", 1.0) or E("LIP_TUCK", 1.0) \
             * (1 - ss(18.0, 34.0, _ax101)) \
             * ss(85.0, 112.0, _mm101[:, 2])
         _new101[:, 2] += _chin101 * np.exp(
-            -((_mm101[:, 1] - 1538.0) / 22.0) ** 2) \
-            * (1 - ss(16.0, 40.0, _ax101)) \
+            -((_mm101[:, 1] - 1538.0) / _chin_sy) ** 2) \
+            * (1 - ss(_chin_x0, _chin_x1, _ax101)) \
             * ss(60.0, 95.0, _mm101[:, 2])
         print("FOREHEAD_TAPER/LIP_TUCK/CHIN_PAD", _mn101,
               "dxmax", round(float(np.abs(
@@ -8499,6 +8512,105 @@ if E("CORNER_SMOOTH", 1.0):
         write_acc(_t103["POSITION"],
                   (_ntgts103[_ti103] / 1000.0).astype("f4"))
     _recompute_normals101(_mp103)
+
+
+# CHEEK_NORMAL_FIX + CHEEK_MORPH_SMOOTH (2026-12-26, placa
+# rosa facetada no perfil blow media/funda = pior residual).
+# Medido na fonte pos-cc1be4a: blush primitiva alpha 0 (sonda
+# hidesurf diff 0,02% -- placa e a pele); skin.face.003 tem 77
+# componentes (casca principal 11152, interna 1537, placa
+# frontal 1149, laterais 459/451 limpas); na faixa bochecha/
+# mandibula (y1540-1660, |x|>25) 24% das normais apontam pra
+# dentro (N.radial<0, centro 0/1615/15) e o angulo entre
+# normais vizinhas tem p90 142 graus -- dominios de winding
+# virado nas cascas principal/interna = faceta/amassado no
+# perfil e vinco na costura das cascas laterais (linhas
+# bigode, borda inferior y1585). Suavizacao espacial entre
+# cascas contamina (deltas diferentes no mesmo xy, max piora)
+# e laplaciano com sinal polariza (p90 177) -- tetos, nao
+# repetir. Mecanismo: flip radial das normais viradas +
+# laplaciano topologico das normais (p90 142->6,9 graus
+# offline) e laplaciano topologico dos deltas morph
+# bochecha_contato/sorriso/boca_abre/boca_haste (boca_haste
+# edge-diff p95 2,56->1,11 mm, magnitude media preservada;
+# precedente BUTT_MORPH_SMOOTH). Centro da boca/seio |x|<18-24
+# protegido (calibracao drive/selo), olho y>1652 protegido,
+# posicao intocada, contato segue runtime (so o campo delta
+# fica suave). Na folha o MORPH_SMOOTH regrediu: tracos pretos
+# diagonais de lineart nas bochechas na media frente (sonda
+# isolada: NORMAL_FIX sozinho limpo, diff blow perfil
+# 0,83-1,03%) -- MORPH_SMOOTH fica default 0, teto provado,
+# nao ligar sem resolver o lineart. HF_CHEEK_NORMAL_FIX=0
+# reproduz o anterior (so correcao do queixo).
+def _edges104(_mp):
+    _tr = acc(_mp["indices"]).ravel().astype(np.int64).reshape(-1, 3)
+    _e = set()
+    for _a, _b in ((0, 1), (1, 2), (2, 0)):
+        for _u, _v in zip(_tr[:, _a], _tr[:, _b]):
+            _e.add((min(_u, _v), max(_u, _v)))
+    return np.array(sorted(_e), dtype=np.int64)
+if E("CHEEK_NORMAL_FIX", 1.0) or E("CHEEK_MORPH_SMOOTH", 0.0):
+    for _mp104 in g["meshes"][HEAD]["primitives"]:
+        _mn104 = g["materials"][_mp104["material"]].get(
+            "name", "") if "material" in _mp104 else ""
+        if _mn104 not in ("skin.face.003", "skin.face.004"):
+            continue
+        _mm104 = acc(_mp104["attributes"]["POSITION"]).astype(
+            np.float64) * 1000.0
+        _ax104 = np.abs(_mm104[:, 0])
+        _E104 = _edges104(_mp104)
+        if E("CHEEK_NORMAL_FIX", 1.0):
+            _band104 = (ss(18.0, 34.0, _ax104)
+                        * ss(1518.0, 1542.0, _mm104[:, 1])
+                        * (1 - ss(1652.0, 1678.0, _mm104[:, 1])))
+            _N104 = acc(_mp104["attributes"]["NORMAL"]).astype(
+                np.float64)
+            _R104 = _mm104 - np.array([0.0, 1615.0, 15.0])
+            _R104 /= np.maximum(
+                np.linalg.norm(_R104, axis=1, keepdims=True), 1e-12)
+            _flip104 = ((_N104 * _R104).sum(1) < 0) & (_band104 > 0.5)
+            _N104[_flip104] *= -1.0
+            for _it104 in range(20):
+                _acc104 = np.zeros_like(_N104)
+                _cnt104 = np.zeros(len(_mm104))
+                np.add.at(_acc104, _E104[:, 0], _N104[_E104[:, 1]])
+                np.add.at(_acc104, _E104[:, 1], _N104[_E104[:, 0]])
+                np.add.at(_cnt104, _E104[:, 0], 1)
+                np.add.at(_cnt104, _E104[:, 1], 1)
+                _avg104 = _acc104 / np.maximum(_cnt104, 1)[:, None]
+                _b104 = (0.5 * _band104)[:, None]
+                _N104 = (1 - _b104) * _N104 + _b104 * _avg104
+                _N104 /= np.maximum(
+                    np.linalg.norm(_N104, axis=1, keepdims=True),
+                    1e-12)
+            print("CHEEK_NORMAL_FIX", _mn104, "flips",
+                  int(_flip104.sum()))
+            write_acc(_mp104["attributes"]["NORMAL"],
+                      _N104.astype("f4"))
+        if E("CHEEK_MORPH_SMOOTH", 0.0) and _mn104 == "skin.face.003":
+            _band104 = (ss(24.0, 40.0, _ax104)
+                        * ss(1520.0, 1545.0, _mm104[:, 1])
+                        * (1 - ss(1645.0, 1670.0, _mm104[:, 1])))
+            for _ti104 in (1, 2, 3, 4):
+                _t104 = _mp104["targets"][_ti104]
+                _D104 = acc(_t104["POSITION"]).astype(
+                    np.float64) * 1000.0
+                _Dn104 = _D104.copy()
+                for _it104 in range(24):
+                    _acc104 = np.zeros_like(_Dn104)
+                    _cnt104 = np.zeros(len(_mm104))
+                    np.add.at(_acc104, _E104[:, 0], _Dn104[_E104[:, 1]])
+                    np.add.at(_acc104, _E104[:, 1], _Dn104[_E104[:, 0]])
+                    np.add.at(_cnt104, _E104[:, 0], 1)
+                    np.add.at(_cnt104, _E104[:, 1], 1)
+                    _avg104 = _acc104 / np.maximum(_cnt104, 1)[:, None]
+                    _b104 = (0.5 * _band104)[:, None]
+                    _Dn104 = (1 - _b104) * _Dn104 + _b104 * _avg104
+                print("CHEEK_MORPH_SMOOTH target", _ti104,
+                      "disp max mm", round(float(np.linalg.norm(
+                          _Dn104 - _D104, axis=1).max()), 2))
+                write_acc(_t104["POSITION"],
+                          (_Dn104 / 1000.0).astype("f4"))
 
 
 # 5. Validate every accessor and write output GLB.

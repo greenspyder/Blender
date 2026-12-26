@@ -3204,6 +3204,43 @@ perfil blow, linhas bigode (vinco normal/cor), labio
 prateleira boca.fonte, anel side -13,5, orelha palida,
 opening prateleira/maos. Sem S25, 0.1 aberto.
 
+CHIN_PAD estreito + CHEEK_NORMAL_FIX (2026-12-26, correcao
+de Lucas "queixo aumentou demais lados cuidado reverter
+largura queixo" + placa do perfil). Medido antes/depois
+(1c393c64 -> b7ccea39): o CHIN_PAD somou dx=0,0 mm em toda
+faixa y1525-1615, so +Z frontal (dz+7,2 y1535, +4,7 y1545)
+-- a largura julgada era o ombro lateral do coxim (falloff
+cheio ate |x|16 morrendo em 40) lendo bochechudo sob os
+cantos da boca. Revertido o componente lateral: falloff
+|x|6->16 (HF_CHIN_PAD_X0/_X1), presenca central/perfil
+mantida; CHIN_PAD=0 apaga o queixo (rejeitada na folha);
+taper/brow/lip/corner ficam. Placa rosa facetada do perfil
+blow: blush primitiva tem alpha 0 (sonda hidesurf diff
+0,02%, placa e a pele); skin.face.003 tem 77 componentes e
+na faixa bochecha/mandibula 24% das normais apontam pra
+dentro (angulo entre vizinhas p90 142 graus, dominios de
+winding virado). CHEEK_NORMAL_FIX: flip radial (centro
+0/1615/15) + laplaciano topologico das normais (p90
+142->6,9 graus), posicao/morph/contato intocados, centro da
+boca e olho protegidos. Tetos novos: suavizacao espacial
+entre cascas contamina deltas (max piora); laplaciano de
+normais com sinal polariza (p90 177); CHEEK_MORPH_SMOOTH
+(deltas laplacianos, p95 boca_haste 2,56->1,11 mm offline)
+regrediu na folha com tracos pretos diagonais de lineart
+nas bochechas -- default 0, nao ligar sem resolver lineart.
+GLB `c81c12ab`; gate A=0,22 default byte-identico,
+HF_CHEEK_NORMAL_FIX=0 reproduz `4c8a757c` (so queixo
+estreito) e +HF_CHIN_PAD_X0=16/_X1=40 reproduz `b7ccea39`
+(cc1be4a) cmp limpo. Diff base->atual neutra 0,20-0,30%,
+media perfil 0,83%, funda perfil 1,03%, retirada perfil
+1,00%, raio-X 0,35%, opening 0,00%; medidas funda 151,0
+media 104,7 retirada 45,9 lateral 0,02 dobra 90/2,48
+shaft_r 28,53, peca dentro invisivel comum/raio-X legivel,
+testes 7/7. Residual: placa geometrica (dobras da casca),
+linhas bigode, labio prateleira boca.fonte, anel side
+-13,5, orelha palida, opening prateleira/maos. Sem S25,
+0.1 aberto.
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:
