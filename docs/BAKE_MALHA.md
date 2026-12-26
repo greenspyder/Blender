@@ -3149,6 +3149,35 @@ presente no perfil (cascas/morph), labio protrui perfil, linhas
 boca-queixo, anel funda frontal, orelha palida, opening
 prateleira/linha/coxa/maos. Sem S25, 0.1 aberto.
 
+FACE_TONE (2026-12-26, Lucas: quase la redondinha muito
+bochechuda/testa larga reduzir sem perder redondo; sem queixo
+melhorar boca). Medido: COLOR_0 do rosto mediana
+0,933/0,845/0,825 contra corpo 1,0/1,0/1,0 com o mesmo albedo
+runtime -- mascara rosa mais escura que o corpo, massa rosa lia
+bochecha maior/placa. Sondas: esconder cascas laterais abre
+buraco na bochecha (sao a superficie, principal tem buraco),
+esconder placa frontal/banda boca nao tira linhas bigode,
+arco eliptico forte (Rx56) abre buraco sob a boca no 3/4,
+normais espaciais atravessando cascas 0,05-0,14%, difusao
+runtime do campo atravessando cascas 0,02%, material fosco
+0,0-0,04% -- tetos novos, nao repetir. Mecanismo: campo de
+tom de pele na fonte, COLOR_0 converge p/ pele clara da
+referencia/corpo com variacao relativa comprimida 0,45x
+(blush primitiva/labios/boca.fonte/escalpo/centro da boca
+protegidos; geometria/morph/pesos/contato intocados).
+Doses HF_FACE_TONE_AMP/_VAR. -> GLB `1c393c64`; gate A=0,22
+`HF_FACE_TONE=0` reproduz `b35d623e` (`121a356`)
+byte-identico, rebake default = arvore. Diff base->atual
+neutra frente 3,16% perfil 4,17% 3/4 4,18%, media frente
+6,67% perfil 6,76%, funda frente 6,85% perfil 7,63%,
+retirada perfil 6,47%, raio-X 1,84%, opening 0,00%.
+Medidas funda 151,0 media 104,7 retirada 45,9 lateral 0,02
+dobra 90/2,48 shaft_r 28,53, peca dentro invisivel comum/
+raio-X legivel curvando p/ baixo, testes 7/7. Residual:
+placa geometrica perfil blow, labio protrui, linhas
+boca-queixo, anel funda frontal side -13,5, orelha palida,
+opening prateleira/linha/coxa/maos. Sem S25, 0.1 aberto.
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:

@@ -8306,6 +8306,53 @@ if E("PERFIL_CASCA", 1.0):
                       int((_w99[:, 0] > 0.4).sum()))
 
 
+# FACE_TONE (2026-12-26, Lucas: quase la redondinha muito
+# bochechuda/testa larga reduzir sem perder redondo; sem queixo
+# melhorar boca). Medido: COLOR_0 do rosto (mediana
+# 0,933/0,845/0,825, banda boca verde 0,84) contra corpo
+# 1,0/1,0/1,0 com o mesmo albedo runtime -- o rosto lia mascara
+# rosa mais escura que o corpo e a massa rosa lia bochecha maior
+# (placa no perfil blow, mascara na neutra). Sondas da rodada:
+# esconder cascas laterais abre buraco (sao a superficie),
+# esconder placa frontal/banda boca nao tira linhas bigode,
+# arco eliptico forte abre buraco sob a boca, normais espaciais
+# 0,05-0,14%, difusao runtime atravessando cascas 0,02%, fosco
+# 0,0-0,04% -- forma/campo/normal sao teto nesta frente.
+# Mecanismo: campo de tom de pele na fonte -- COLOR_0 do rosto
+# converge p/ pele clara da referencia/corpo preservando
+# variacao relativa comprimida (blush primitiva, labios,
+# boca.fonte, escalpo escuro e centro da boca protegidos;
+# geometria/morph/pesos/contato intocados, queixo nao avanca).
+# Doses HF_FACE_TONE_AMP/_VAR. HF_FACE_TONE=0 reproduz
+# 121a356 (b35d623e).
+if E("FACE_TONE", 1.0):
+    _amp100 = E("FACE_TONE_AMP", 0.85)
+    _var100 = E("FACE_TONE_VAR", 0.45)
+    _mp100 = g["meshes"][HEAD]["primitives"][0]
+    assert g["materials"][_mp100["material"]].get("name") == "skin.face.003"
+    _mm100 = acc(_mp100["attributes"]["POSITION"]).astype(
+        np.float64) * 1000.0
+    _col100 = acc(_mp100["attributes"]["COLOR_0"]).astype(np.float64)
+    _mouth100 = np.exp(-((_mm100[:, 0] / 24.0) ** 2
+                         + ((_mm100[:, 1] - 1592.0) / 18.0) ** 2))
+    _w100 = (ss(1528.0, 1555.0, _mm100[:, 1])
+             * (1 - ss(1705.0, 1740.0, _mm100[:, 1]))
+             * ss(25.0, 60.0, _mm100[:, 2])
+             * (1 - np.clip(_mouth100 * 1.2, 0, 1))
+             * ss(0.55, 0.75, _col100[:, 1]))[:, None]
+    _tgt100 = np.array([0.965, 0.925, 0.905])
+    _new100 = _tgt100 + (_col100[:, :3]
+                         - np.array([0.933, 0.845, 0.825])) * _var100
+    _out100 = _col100.copy()
+    _out100[:, :3] = (_col100[:, :3] * (1 - _amp100 * _w100)
+                      + _new100 * (_amp100 * _w100))
+    write_acc(_mp100["attributes"]["COLOR_0"],
+              _out100.astype("f4"))
+    print("FACE_TONE verts w>0.5", int((_w100[:, 0] > 0.5).sum()),
+          "col change max",
+          round(float(np.abs(_out100 - _col100).max()), 3))
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
