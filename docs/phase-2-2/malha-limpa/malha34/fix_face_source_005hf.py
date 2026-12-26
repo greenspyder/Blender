@@ -6755,6 +6755,71 @@ if E("JAW_OVAL", 1.0):
                   "dymax_mm", round(float(_dy77.max()), 1),
                   "moved", int((np.abs(_dx77) > 0.5).sum()))
 
+# FACE_ZONE (2026-12-26 noite local sobre 4bb0f80, Lucas: rosto
+# horrivel/mascara, blush ate o olho, boca repouso placa sem
+# labio). Sonda: pele skin.face.003 e placa continua sobre a
+# boca (z121-130, sem buraco), anel rosa coplanar atras; prims
+# rosto.blush 62x64mm saturados + rosa assado na pele (R-B
+# 0,107 bochecha contra -0,008 testa) = mascara. Tetos desta
+# rodada: recesso da pele 18/30mm = ponto escuro/cratera
+# (rejeitado), blush 0,72 = ainda mascara. Mecanismo: prim de
+# blush recolhido 0,65 p/ oval sob o olho, rosa assado da pele
+# atenuado 0,60 p/ tom de pele, leito labial pintado no
+# COLOR_0 da pele (elipse 27x8,5 + linha da fenda) -- labio
+# legivel frente/perfil sem tocar boca.fonte (nem move nem
+# recolore; selo/medidas intactos na folha). Detalhe de
+# superficie = bake na malha; contato segue runtime.
+# HF_FACE_ZONE=0 reproduz 4bb0f80 (3011411a).
+if E("FACE_ZONE", 1.0):
+    _bs78 = E("FACE_ZONE_BLUSH_SCALE", 0.65)
+    _pa78 = E("FACE_ZONE_PINK_ATTEN", 0.60)
+    for _mp78 in g["meshes"][HEAD]["primitives"]:
+        _mn78 = g["materials"][_mp78["material"]].get("name", "") \
+            if "material" in _mp78 else ""
+        if _mn78 == "rosto.blush":
+            _p78 = acc(_mp78["attributes"]["POSITION"]).astype(np.float64)
+            _mm78 = _p78 * 1000.0
+            _cx78 = np.sign(_mm78[:, 0].mean()) * 30.0
+            _mm78[:, 0] = _cx78 + (_mm78[:, 0] - _cx78) * _bs78
+            _mm78[:, 1] = 1628.0 + (_mm78[:, 1] - 1628.0) * _bs78
+            _mp78["attributes"]["POSITION"] = add_acc(
+                (_mm78 / 1000.0).astype("f4"), "VEC3", 5126)
+            print("FACE_ZONE blush cx", _cx78, "scale", _bs78,
+                  "bbox_x", round(float(_mm78[:, 0].min()), 1),
+                  round(float(_mm78[:, 0].max()), 1),
+                  "bbox_y", round(float(_mm78[:, 1].min()), 1),
+                  round(float(_mm78[:, 1].max()), 1))
+        elif _mn78 == "skin.face.003" \
+                and "COLOR_0" in _mp78["attributes"]:
+            _mm78 = acc(_mp78["attributes"]["POSITION"]) \
+                .astype(np.float64) * 1000.0
+            _c78 = acc(_mp78["attributes"]["COLOR_0"]).astype(np.float64)
+            _pink78 = _c78[:, 0] - _c78[:, 2]
+            _region78 = ss(1540.0, 1580.0, _mm78[:, 1]) \
+                * (1.0 - ss(1660.0, 1710.0, _mm78[:, 1])) \
+                * ss(50.0, 90.0, _mm78[:, 2])
+            _k78 = np.clip((_pink78 - 0.03) / 0.10, 0.0, 1.0) \
+                * _region78 * _pa78
+            _tgt78 = np.array([0.905, 0.855, 0.835])
+            _c78[:, :3] = _c78[:, :3] * (1.0 - _k78[:, None]) \
+                + _tgt78[None, :] * _k78[:, None]
+            _e78 = (_mm78[:, 0] / 27.0) ** 2 \
+                + ((_mm78[:, 1] - 1587.0) / 8.5) ** 2
+            _w78 = (1.0 - ss(0.35, 1.0, _e78)) \
+                * ss(90.0, 110.0, _mm78[:, 2])
+            _lip78 = np.array([0.94, 0.52, 0.50])
+            _c78[:, :3] = _c78[:, :3] * (1.0 - (_w78 * 0.85)[:, None]) \
+                + _lip78[None, :] * (_w78 * 0.85)[:, None]
+            _line78 = np.exp(-((_mm78[:, 1] - 1588.5) / 1.6) ** 2) \
+                * (1.0 - ss(18.0, 26.0, np.abs(_mm78[:, 0]))) \
+                * ss(90.0, 110.0, _mm78[:, 2])
+            _c78[:, :3] *= (1.0 - 0.55 * _line78)[:, None]
+            write_acc(_mp78["attributes"]["COLOR_0"],
+                      _c78.astype("f4"))
+            print("FACE_ZONE skin pink_kmax", round(float(_k78.max()), 2),
+                  "lip_verts", int((_w78 > 0.1).sum()))
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
