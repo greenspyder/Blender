@@ -8353,6 +8353,154 @@ if E("FACE_TONE", 1.0):
           round(float(np.abs(_out100 - _col100).max()), 3))
 
 
+
+# FOREHEAD_TAPER + LIP_TUCK + CHIN_PAD (2026-12-26, Lucas:
+# quase la redondinha muito bochechuda/testa larga reduzir sem
+# perder redondo; sem queixo melhorar boca). Medido na fonte
+# pos-FACE_TONE: meia-largura skin.face.003 olho y1675:57,8
+# y1700:55,9 mas tempora alarga y1725:61,1 y1750:67,9
+# y1775:68,8 -- testa mais larga que a bochecha (66,7), flare
+# do cranio acima do olho. Silhueta = malha fonte: recolhe -X
+# so acima da sobrancelha (banda y1692-1745+, |x|>30), olho/
+# bochecha/redondo intactos, cabelo cobre a transicao.
+# Perfil: labio z120,5 x queixo z101,1 (19 mm de prateleira).
+# LIP_TUCK recolhe a pele do labio -Z 5 mm no centro (boca.
+# fonte intocada, centro nao move) e CHIN_PAD soma +Z 8 mm no
+# coxim do queixo (teto z<labios, queixo nunca avanca na peca;
+# contato/selo seguem runtime). Morphs intocados (deltas
+# relativos). HF_FOREHEAD_TAPER=0 HF_LIP_TUCK=0 HF_CHIN_PAD=0
+# reproduz 0d76d68 (1c393c64).
+def _recompute_normals101(_mp):
+    _p = acc(_mp["attributes"]["POSITION"]).astype(np.float64)
+    _tr = acc(_mp["indices"]).ravel().astype(np.int64).reshape(-1, 3)
+    _fn = np.cross(_p[_tr[:, 1]] - _p[_tr[:, 0]],
+                   _p[_tr[:, 2]] - _p[_tr[:, 0]])
+    _nn = np.zeros_like(_p)
+    for _k in range(3):
+        np.add.at(_nn, _tr[:, _k], _fn)
+    _ln = np.linalg.norm(_nn, axis=1, keepdims=True)
+    _nn /= np.maximum(_ln, 1e-12)
+    _on = acc(_mp["attributes"]["NORMAL"]).astype(np.float64)
+    _use = _ln[:, 0] > 1e-9
+    _on[_use] = _nn[_use]
+    write_acc(_mp["attributes"]["NORMAL"], _on.astype("f4"))
+if E("FOREHEAD_TAPER", 1.0) or E("LIP_TUCK", 1.0) \
+        or E("CHIN_PAD", 1.0):
+    _amp101 = E("FOREHEAD_TAPER_MM", 13.0) \
+        if E("FOREHEAD_TAPER", 1.0) else 0.0
+    _lip101 = E("LIP_TUCK_MM", 5.0) if E("LIP_TUCK", 1.0) else 0.0
+    _chin101 = E("CHIN_PAD_MM", 8.0) if E("CHIN_PAD", 1.0) else 0.0
+    for _mp101 in g["meshes"][HEAD]["primitives"]:
+        _mn101 = g["materials"][_mp101["material"]].get(
+            "name", "") if "material" in _mp101 else ""
+        if _mn101 not in ("skin.face.003", "skin.face.004"):
+            continue
+        _mm101 = acc(_mp101["attributes"]["POSITION"]).astype(
+            np.float64) * 1000.0
+        _ax101 = np.abs(_mm101[:, 0])
+        _new101 = _mm101.copy()
+        _new101[:, 0] -= np.sign(_mm101[:, 0]) * _amp101 \
+            * ss(1692.0, 1745.0, _mm101[:, 1]) \
+            * ss(30.0, 60.0, _ax101) ** 1.2 \
+            * ss(-20.0, 25.0, _mm101[:, 2])
+        _new101[:, 2] -= _lip101 * np.exp(
+            -((_mm101[:, 1] - 1578.0) / 16.0) ** 2) \
+            * (1 - ss(18.0, 34.0, _ax101)) \
+            * ss(85.0, 112.0, _mm101[:, 2])
+        _new101[:, 2] += _chin101 * np.exp(
+            -((_mm101[:, 1] - 1538.0) / 22.0) ** 2) \
+            * (1 - ss(16.0, 40.0, _ax101)) \
+            * ss(60.0, 95.0, _mm101[:, 2])
+        print("FOREHEAD_TAPER/LIP_TUCK/CHIN_PAD", _mn101,
+              "dxmax", round(float(np.abs(
+                  _new101[:, 0] - _mm101[:, 0]).max()), 1),
+              "dzmin", round(float(
+                  (_new101[:, 2] - _mm101[:, 2]).min()), 1),
+              "dzmax", round(float(
+                  (_new101[:, 2] - _mm101[:, 2]).max()), 1))
+        write_acc(_mp101["attributes"]["POSITION"],
+                  (_new101 / 1000.0).astype("f4"))
+        _recompute_normals101(_mp101)
+
+
+
+# BROW_NARROW + CORNER_SMOOTH (2026-12-26, mesma rodada).
+# Sondas: FOREHEAD_TAPER sozinho le 0,26% na neutra (cabelo
+# cobre a tempora; quem define a largura da testa exposta e a
+# sobrancelha x+-64 e a franja) e comprimir a profundidade da
+# boca.fonte (skin.lips z134->125) desloca a calibracao do
+# drive/selo runtime (shaft_r retirada 25,7->23,0, diff blow
+# 8-19%) -- teto, nao repetir. BROW_NARROW recolhe as pontas
+# da sobrancelha (x*0,90 alem de |x|20) p/ a testa ler menor
+# sem perder o redondo. CORNER_SMOOTH: linhas bigode nos
+# cantos da boca = vinco entre cascas da skin.face.003;
+# suavizacao espacial atravessando componentes so na faixa do
+# canto (y1558-1608, |x|22-68, z>55), posicao E deltas morph
+# com os mesmos pesos (laplaciano sem morph rasgava), vizinhos
+# 7 mm, blend 0,55. Contato segue runtime.
+# HF_BROW_NARROW=0 HF_CORNER_SMOOTH=0 voltam.
+if E("BROW_NARROW", 1.0):
+    _f103 = E("BROW_NARROW_F", 0.90)
+    for _mp103 in g["meshes"][HEAD]["primitives"]:
+        _mn103 = g["materials"][_mp103["material"]].get(
+            "name", "") if "material" in _mp103 else ""
+        if _mn103 != "rosto.olho.claude.brow":
+            continue
+        _mm103 = acc(_mp103["attributes"]["POSITION"]).astype(
+            np.float64) * 1000.0
+        _w103 = ss(20.0, 48.0, np.abs(_mm103[:, 0]))
+        _mm103[:, 0] *= (1 - _w103) + _w103 * _f103
+        print("BROW_NARROW xmax ->",
+              round(float(np.abs(_mm103[:, 0]).max()), 1))
+        write_acc(_mp103["attributes"]["POSITION"],
+                  (_mm103 / 1000.0).astype("f4"))
+if E("CORNER_SMOOTH", 1.0):
+    _blend103 = E("CORNER_SMOOTH_BLEND", 0.55)
+    _mp103 = g["meshes"][HEAD]["primitives"][0]
+    assert g["materials"][_mp103["material"]].get(
+        "name") == "skin.face.003"
+    _mm103 = acc(_mp103["attributes"]["POSITION"]).astype(
+        np.float64) * 1000.0
+    _ax103 = np.abs(_mm103[:, 0])
+    _band103 = (ss(1558.0, 1572.0, _mm103[:, 1])
+                * (1 - ss(1596.0, 1608.0, _mm103[:, 1]))
+                * ss(22.0, 34.0, _ax103)
+                * (1 - ss(56.0, 68.0, _ax103))
+                * ss(55.0, 75.0, _mm103[:, 2]))
+    _idx103 = np.where(_band103 > 0.01)[0]
+    from scipy.spatial import cKDTree as _KD103
+    _tree103 = _KD103(_mm103)
+    _nbrs103 = _tree103.query_ball_point(_mm103[_idx103], 7.0)
+    _new103 = _mm103.copy()
+    _tgts103 = [acc(_t["POSITION"]).astype(np.float64) * 1000.0
+                for _t in _mp103.get("targets", [])]
+    _ntgts103 = [t.copy() for t in _tgts103]
+    for _k103, _i103 in enumerate(_idx103):
+        _nb103 = np.array(_nbrs103[_k103], dtype=np.int64)
+        if len(_nb103) < 3:
+            continue
+        _d103 = np.linalg.norm(_mm103[_nb103] - _mm103[_i103],
+                               axis=1)
+        _w103 = np.exp(-(_d103 / 3.5) ** 2)
+        _w103 /= _w103.sum()
+        _b103 = _blend103 * _band103[_i103]
+        _new103[_i103] = (1 - _b103) * _mm103[_i103] \
+            + _b103 * (_w103[:, None] * _mm103[_nb103]).sum(0)
+        for _ti103 in range(len(_tgts103)):
+            _ntgts103[_ti103][_i103] = \
+                (1 - _b103) * _tgts103[_ti103][_i103] + _b103 * \
+                (_w103[:, None] * _tgts103[_ti103][_nb103]).sum(0)
+    print("CORNER_SMOOTH verts", len(_idx103), "disp max mm",
+          round(float(np.linalg.norm(
+              _new103 - _mm103, axis=1).max()), 2))
+    write_acc(_mp103["attributes"]["POSITION"],
+              (_new103 / 1000.0).astype("f4"))
+    for _ti103, _t103 in enumerate(_mp103.get("targets", [])):
+        write_acc(_t103["POSITION"],
+                  (_ntgts103[_ti103] / 1000.0).astype("f4"))
+    _recompute_normals101(_mp103)
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

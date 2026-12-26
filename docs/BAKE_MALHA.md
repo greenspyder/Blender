@@ -3178,6 +3178,32 @@ placa geometrica perfil blow, labio protrui, linhas
 boca-queixo, anel funda frontal side -13,5, orelha palida,
 opening prateleira/linha/coxa/maos. Sem S25, 0.1 aberto.
 
+FOREHEAD_TAPER+LIP_TUCK+CHIN_PAD+BROW_NARROW+CORNER_SMOOTH
+(2026-12-26, Lucas: quase la redondinha muito bochechuda/testa
+larga reduzir sem perder redondo; sem queixo melhorar boca).
+Medido: tempora skin.face.003 alarga y1700:55,9 -> y1775:68,8
+(mais larga que a bochecha 66,7); labio z120,5 x queixo
+z101,1. Recolhe -X 13 mm so acima da sobrancelha, pele do
+labio -Z 5 mm centro, coxim do queixo +Z 8 mm (teto
+z<labios), pontas da sobrancelha x*0,90 (64->57,5),
+suavizacao espacial+morph nos cantos da boca (disp max
+1,6 mm). Tetos novos: taper sozinho le 0,26% (cabelo cobre a
+tempora; testa exposta = sobrancelha/franja); comprimir a
+profundidade da boca.fonte skin.lips z134->125 desloca a
+calibracao drive/selo (shaft_r retirada 25,7->23,0, diff
+blow 8-19%) -- nao repetir; dose forte (taper20/brow0,82/
+chin13) sobrancelha curta + prateleira de mandibula,
+rejeitada. Ganho moderado/sutil na folha (neutra 0,37-0,70%,
+funda perfil 1,78%, opening 0,00%), sem regressao, medidas
+exatas funda 151,0/media 104,7/retirada 45,9/lateral 0,02/
+dobra 90/2,48/shaft_r 28,53, peca dentro invisivel comum e
+raio-X legivel curvando p/ baixo. GLB `b7ccea39`; gate
+A=0,22 default byte-identico e as cinco flags HF_*=0
+reproduzem `1c393c64` (0d76d68) cmp limpo. Residual: placa
+perfil blow, linhas bigode (vinco normal/cor), labio
+prateleira boca.fonte, anel side -13,5, orelha palida,
+opening prateleira/maos. Sem S25, 0.1 aberto.
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:
