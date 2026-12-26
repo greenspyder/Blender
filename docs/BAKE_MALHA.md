@@ -2539,6 +2539,22 @@ opening 0,00%. Medidas intactas, testes 7/7. Residual: disco
 funda frontal (selo menor), faixa horizontal da pele no
 perfil, vincos, mascara larga. Sem S25, 0.1 aberto.
 
+
+**BUTT_OPEN_ARC (2026-12-26 noite local sobre `ef74818`,
+Lucas: bunda escura/feia/quadrada, prateleira opening):**
+medido repouso zmin x40-140: 840:-144 880:-175 920:-192
+960:-199 1000:-191 1040:-189 1080:-172 (plato+paredes);
+morph opening amplifica pico p/ -209. Mecanismo no campo da
+pose (repouso virou bico em BUTT_PROFILE): alvo do morph
+`opening` redistribui z, pico y970 recua 38 mm, ombros
+875/1075 avancam 26 mm, sulco |x|<35 fora, frente/repouso
+intactos. Variantes 14/10 e 24/17 sutis; 38/26 vence
+(perfil arco continuo, bandas tras mais cheias; diff opening
+perfil 1,11%, tras 0,60%). -> GLB `1b2a0152`; gate rebake
+byte-identico, `HF_BUTT_OPEN_ARC=0` reproduz `dfaebb5f`
+(`ef74818`). Medidas intactas, testes 7/7. Residual:
+prateleira superior, maos garra/palidas, dobra. Sem S25.
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:

@@ -6302,6 +6302,37 @@ if E("ANEL_PERFIL", 1.0):
                   "zmax_open_mm", round(float(_new73[:, 2].max() * 1000), 1),
                   "ymin_open_mm", round(float(_new73[:, 1].min() * 1000), 1))
 
+# BUTT_OPEN_ARC (2026-12-26 noite local sobre ef74818, Lucas:
+# bunda escura/feia/quadrada/estranha, prateleira no perfil
+# opening). Medido skin.001 repouso zmin por banda y (x40-140):
+# 840:-144 880:-175 920:-192 960:-199 1000:-191 1040:-189
+# 1080:-172 -- plato 920-1040 com paredes; morph opening
+# amplifica o pico p/ -209. BUTT_PROFILE no repouso virou bico
+# (campo da pose amplifica). Mecanismo no campo da pose: alvo
+# do morph "opening" redistribui z -- pico recua, ombros
+# (875/1075) avancam, massa conserva, repouso/outras poses e
+# frente intactos, sulco |x|<35 fora (bandas partem lateral).
+# HF_BUTT_OPEN_ARC=0 reproduz ef74818 (dfaebb5f).
+if E("BUTT_OPEN_ARC", 1.0):
+    _peak74 = E("BUTT_OPEN_PEAK_MM", 38.0)
+    _sh74 = E("BUTT_OPEN_SHOULDER_MM", 26.0)
+    for _mp74 in g["meshes"][3]["primitives"][:1]:
+        _p74 = acc(_mp74["attributes"]["POSITION"]).astype(np.float64) * 1000.0
+        _t74 = _mp74["targets"][0]
+        _d74 = acc(_t74["POSITION"]).astype(np.float64)
+        _w74 = ss(35.0, 70.0, np.abs(_p74[:, 0])) \
+            * (1.0 - ss(140.0, 175.0, np.abs(_p74[:, 0]))) \
+            * ss(70.0, 120.0, -_p74[:, 2])
+        _g74 = lambda c, s: np.exp(-0.5 * ((_p74[:, 1] - c) / s) ** 2)
+        _dz74 = (_peak74 * _g74(970.0, 55.0)
+                 - _sh74 * (_g74(875.0, 45.0) + _g74(1075.0, 45.0))) * _w74
+        _d74[:, 2] += _dz74 / 1000.0
+        write_acc(_t74["POSITION"], _d74.astype("f4"))
+        print("BUTT_OPEN_ARC peak", _peak74, "shoulder", _sh74,
+              "moved", int((np.abs(_dz74) > 1.0).sum()),
+              "dz_mm", round(float(_dz74.min()), 1),
+              round(float(_dz74.max()), 1))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
