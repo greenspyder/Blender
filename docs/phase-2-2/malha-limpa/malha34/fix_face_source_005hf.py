@@ -8206,6 +8206,106 @@ if E("FAIXA_ZONA", 1.0):
               int((_k98[:, 0] > 0.3).sum()))
 
 
+# PERFIL_CASCA (2026-12-26, residual placa perfil blow/focinho/
+# olho saliente sobre c802b6e; Lucas: quase la redondinha,
+# reduzir sem perder redondo, sem queixo melhorar boca).
+# Medido na fonte: olho/cilio sao placa plana z125-134 de
+# |x|12 a 62, mas a pele na altura do olho recua z128 (x20)
+# -> 109 (x50) -> 73 (x60): borda lateral do olho flutua
+# 19-55 mm a frente da pele = olho fora da silhueta no perfil
+# neutro e anel branco na frente. Blush e casca z141 centro/
+# 118 em x50 sobre pele 95 = placa rosa do perfil blow.
+# Espinho central da pele z142 em y1610-1630 |x|<10, a frente
+# dos labios z134 e da testa z120 = focinho. Superficie
+# coerente, nao dose: cascas conformam a curvatura da pele
+# (recesso cresce com |x|), espinho central recolhe sob os
+# labios, parede lateral |nx|~0,9 ganha normal de domo
+# elipsoide (placa facetada vira gradiente). Boca.fonte/
+# centro/mira, queixo, contato runtime intactos; olho x/y
+# (tamanho frontal) intactos. Doses HF_CASCA_OLHO_MM (wrap),
+# _OLHO_BASE, _BLUSH_MM, _BLUSH_CENTRO, _ESPINHO_MM, _NORM.
+# HF_PERFIL_CASCA=0 reproduz c802b6e (5d4ce2a6).
+if E("PERFIL_CASCA", 1.0):
+    _olho99 = E("CASCA_OLHO_MM", 36.0)
+    _base99 = E("CASCA_OLHO_BASE", 1.5)
+    _ini99 = E("CASCA_OLHO_INI", 38.0)
+    _bl99 = E("CASCA_BLUSH_MM", 20.0)
+    _blc99 = E("CASCA_BLUSH_CENTRO", 10.0)
+    _esp99 = E("CASCA_ESPINHO_MM", 10.0)
+    for _mp99 in g["meshes"][HEAD]["primitives"]:
+        _mn99 = g["materials"][_mp99["material"]].get("name", "") \
+            if "material" in _mp99 else ""
+        if _mn99 in ("rosto.olho.claude.eye",
+                     "rosto.olho.claude.lash",
+                     "rosto.olho.claude.brow"):
+            _mm99 = acc(_mp99["attributes"]["POSITION"]).astype(
+                np.float64) * 1000.0
+            _ax99 = np.abs(_mm99[:, 0])
+            _f99 = 0.45 if _mn99.endswith("brow") else 1.0
+            _dz99 = -_f99 * (_base99 + _olho99
+                             * ss(_ini99, 64.0, _ax99) ** 1.5)
+            _mm99[:, 2] += _dz99
+            write_acc(_mp99["attributes"]["POSITION"],
+                      (_mm99 / 1000.0).astype("f4"))
+            print("PERFIL_CASCA", _mn99, "dz", round(float(
+                _dz99.min()), 1), round(float(_dz99.max()), 1),
+                "zmax", round(float(_mm99[:, 2].max()), 1))
+        elif _mn99 == "rosto.blush":
+            _mm99 = acc(_mp99["attributes"]["POSITION"]).astype(
+                np.float64) * 1000.0
+            _ax99 = np.abs(_mm99[:, 0])
+            _dz99 = -(_bl99 * ss(32.0, 62.0, _ax99) ** 1.5
+                      + _blc99 * np.exp(-0.5 * (_ax99 / 15.0) ** 2)
+                      * np.exp(-0.5 * ((_mm99[:, 1] - 1620.0)
+                                       / 17.0) ** 2))
+            _mm99[:, 2] += _dz99
+            write_acc(_mp99["attributes"]["POSITION"],
+                      (_mm99 / 1000.0).astype("f4"))
+            print("PERFIL_CASCA blush dz", round(float(
+                _dz99.min()), 1), "zmax", round(float(
+                _mm99[:, 2].max()), 1))
+        elif _mn99 == "skin.face.003":
+            _mm99 = acc(_mp99["attributes"]["POSITION"]).astype(
+                np.float64) * 1000.0
+            _ax99 = np.abs(_mm99[:, 0])
+            _dz99 = -(_esp99
+                      * np.exp(-0.5 * (_mm99[:, 0] / 10.0) ** 2)
+                      * np.exp(-0.5 * ((_mm99[:, 1] - 1618.0)
+                                       / 19.0) ** 2)
+                      * ss(105.0, 130.0, _mm99[:, 2]))
+            _mm99[:, 2] += _dz99
+            write_acc(_mp99["attributes"]["POSITION"],
+                      (_mm99 / 1000.0).astype("f4"))
+            _recompute_normals96(_mp99)
+            print("PERFIL_CASCA espinho dz", round(float(
+                _dz99.min()), 1), "verts>2mm", int(
+                (_dz99 < -2.0).sum()))
+            # parede lateral plana |nx|~0,9 = placa facetada no
+            # perfil; normal de domo elipsoide da gradiente sem
+            # mover silhueta frontal (forma fica, leitura muda).
+            _wn99 = E("CASCA_NORM", 0.85)
+            if _wn99:
+                _n99 = acc(_mp99["attributes"]["NORMAL"]).astype(
+                    np.float64)
+                _tgt99 = np.stack([_mm99[:, 0] / 62.0,
+                                   (_mm99[:, 1] - 1642.0) / 108.0,
+                                   (_mm99[:, 2] - 48.0) / 78.0],
+                                  axis=1)
+                _tgt99 /= np.maximum(np.linalg.norm(
+                    _tgt99, axis=1, keepdims=True), 1e-9)
+                _w99 = (_wn99 * ss(30.0, 52.0, _ax99)
+                        * ss(1528.0, 1560.0, _mm99[:, 1])
+                        * (1 - ss(1695.0, 1745.0, _mm99[:, 1]))
+                        * ss(-5.0, 35.0, _mm99[:, 2]))[:, None]
+                _n99 = _n99 * (1 - _w99) + _tgt99 * _w99
+                _n99 /= np.maximum(np.linalg.norm(
+                    _n99, axis=1, keepdims=True), 1e-9)
+                write_acc(_mp99["attributes"]["NORMAL"],
+                          _n99.astype("f4"))
+                print("PERFIL_CASCA normais parede verts w>0.4",
+                      int((_w99[:, 0] > 0.4).sum()))
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

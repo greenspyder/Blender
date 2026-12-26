@@ -3097,6 +3097,33 @@ boca-queixo, placa perfil blow, focinho, anel funda frontal,
 orelha palida, opening prateleira/linha/coxa/maos. Sem S25,
 0.1 aberto.
 
+PERFIL_CASCA (2026-12-26, residual placa perfil blow/focinho/
+olho saliente sobre `c802b6e`; Lucas: quase la redondinha,
+reduzir sem perder redondo, sem queixo melhorar boca).
+Medido: olho/cilio placa plana z125-134 de |x|12 a 62, pele
+na altura do olho recua z128 (x20) -> 109 (x50) -> 73 (x60),
+borda do olho flutuava 19-55 mm = olho fora da silhueta no
+perfil; blush casca z141 centro/118 em x50 sobre pele 95 =
+placa rosa do perfil blow; espinho central da pele z142 em
+y1610-1630 a frente dos labios z134/testa z120 = focinho;
+parede lateral |nx|~0,9 = placa facetada. Superficie
+coerente: cascas conformam a curvatura (olho wrap 36 mm so
+|x|>38 + base 1,5, brow 0,45x, blush lateral -20/centro -10,
+espinho -10, normais parede domo elipsoide 0,85). Boca.fonte/
+centro/mira, queixo, contato runtime intactos. Doses
+HF_CASCA_OLHO_MM/_OLHO_BASE/_OLHO_INI/_BLUSH_MM/_BLUSH_CENTRO/
+_ESPINHO_MM/_NORM. v1 wrap desde |x|26 encolheu olho frontal
+(rejeitada); v3 dose forte espinho15/blush26/norm1,0 sem
+ganho sobre v2 (teto). -> GLB `b35d623e`; gate A=0,22
+`HF_PERFIL_CASCA=0` reproduz `5d4ce2a6` (`c802b6e`)
+byte-identico, rebake default = arvore. Medidas funda 151,0
+media 104,7 retirada 45,9 lateral 0,02 dobra 90/2,48
+shaft_r 28,53, peca dentro invisivel comum/raio-X legivel,
+opening diff 0,00%, testes 7/7. Residual: placa perfil blow
+(deformacao runtime), linhas finas boca-queixo, anel funda
+frontal, orelha palida, opening prateleira/linha/coxa/maos.
+Sem S25, 0.1 aberto.
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:
