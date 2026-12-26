@@ -8105,6 +8105,107 @@ if E("MOUTH_NARROW2", 1.0):
     print("MOUTH_NARROW2 x", _fx97, "centro/z intactos")
 
 
+# FAIXA_ZONA (2026-12-26, residual faixa palida/rugas boca-queixo):
+# medido na fonte 9346fb5: fileiras densas da boca y1585-1595
+# esticam ate |x|45 com COLOR_0 rosa (g~0,52-0,71) e crista z
+# (+~10 mm sobre y1560 em x25-35), contra queixo palido g~0,89
+# abaixo e bochecha g~0,80 acima -- faixa/rugas horizontais ate a
+# bochecha (bigode), placa palida no queixo. Superficie coerente,
+# nao dose: fora dos labios (|x|>18) a crista recua em gaussiano
+# y1588 (oco suave ao lado da boca, centro/labios/mira intactos)
+# e a cor da zona vira campo de pele suave em y (rosa da fileira
+# some, queixo aquece), blush oval acima preservado (y>1612 fora).
+# Contato/morphs relativos intactos. Doses HF_FAIXA_ZONA_MM/_COR.
+# HF_FAIXA_ZONA=0 reproduz 9346fb5 (a13310bf).
+if E("FAIXA_ZONA", 1.0):
+    _dose98 = E("FAIXA_ZONA_MM", 9.0)
+    _cor98 = E("FAIXA_ZONA_COR", 0.85)
+    _mp98 = g["meshes"][HEAD]["primitives"][0]
+    assert g["materials"][_mp98["material"]].get(
+        "name") == "skin.face.003"
+    _mm98 = acc(_mp98["attributes"]["POSITION"]).astype(
+        np.float64) * 1000.0
+    _ax98 = np.abs(_mm98[:, 0])
+    _side98 = (ss(16.0, 30.0, _ax98)
+               * (1 - ss(46.0, 62.0, _ax98))
+               * ss(65.0, 95.0, _mm98[:, 2]))
+    _ridge98 = np.exp(-0.5 * ((_mm98[:, 1] - 1588.0) / 11.0) ** 2)
+    _new98 = _mm98.copy()
+    _new98[:, 2] -= _dose98 * _ridge98 * _side98
+    # placa especular queixo-boca: z frontal plano 119-122 de
+    # y1560 a 1600 le faixa palida/mancha amarela (sonda: fica sem
+    # boca/lips, cor ja harmonizada). Queixo recua (comprimento
+    # ymin e arco mandibula ficam; queixo nunca avanca na peca),
+    # labios y>1584 intactos, curvatura coerente volta.
+    _chin98 = (np.exp(-0.5 * ((_mm98[:, 1] - 1562.0) / 14.0) ** 2)
+               * (1 - ss(28.0, 48.0, _ax98))
+               * ss(75.0, 100.0, _mm98[:, 2]))
+    _new98[:, 2] -= E("FAIXA_QUEIXO_MM", 9.0) * _chin98
+    # vao y1570-1585 centro sem vertices: borda superior da placa
+    # do queixo le faixa sorridente. Borda sobe ate o labio
+    # (superficie sublabial coerente), ponta do queixo fica.
+    _lift98 = (ss(1554.0, 1576.0, _mm98[:, 1])
+               * (1 - ss(1578.0, 1590.0, _mm98[:, 1]))
+               * (1 - ss(38.0, 54.0, _ax98))
+               * ss(85.0, 105.0, _mm98[:, 2]))
+    _new98[:, 1] += E("FAIXA_LIFT_MM", 12.0) * _lift98
+    print("FAIXA_ZONA recesso mm", _dose98, "verts>1mm",
+          int(((_dose98 * _ridge98 * _side98) > 1.0).sum()),
+          "zmax zona", round(float(_mm98[:, 2].max()), 1),
+          "->", round(float(_new98[:, 2].max()), 1))
+    write_acc(_mp98["attributes"]["POSITION"],
+              (_new98 / 1000.0).astype("f4"))
+    _recompute_normals96(_mp98)
+    # normais das fileiras densas da boca nz~0,2 contra pele
+    # nz~0,9 acima: banda sombreada = faixa/rugas (medido).
+    # Campo de normal de pele suave (elipsoide frontal) fora dos
+    # labios, centro da boca intacto; forma/cor nao mudam aqui.
+    _n98 = acc(_mp98["attributes"]["NORMAL"]).astype(np.float64)
+    _tgt98 = np.stack([_new98[:, 0] / 62.0,
+                       (_new98[:, 1] - 1645.0) / 95.0,
+                       np.ones(len(_new98))], axis=1)
+    _tgt98 /= np.maximum(np.linalg.norm(_tgt98, axis=1,
+                                        keepdims=True), 1e-9)
+    _w98 = (E("FAIXA_NORM", 0.88)
+            * ss(5.0, 15.0, _ax98)
+            * (1 - ss(50.0, 64.0, _ax98))
+            * ss(1542.0, 1562.0, _new98[:, 1])
+            * (1 - ss(1604.0, 1622.0, _new98[:, 1]))
+            * ss(60.0, 90.0, _new98[:, 2]))[:, None]
+    _n98 = _n98 * (1 - _w98) + _tgt98 * _w98
+    _n98 /= np.maximum(np.linalg.norm(_n98, axis=1,
+                                      keepdims=True), 1e-9)
+    write_acc(_mp98["attributes"]["NORMAL"], _n98.astype("f4"))
+    print("FAIXA_ZONA normais verts w>0.4",
+          int((_w98[:, 0] > 0.4).sum()))
+    # placa especular: rosto fosco como a referencia (anime),
+    # roughness 0,72 lia faixa palida/mancha amarela no queixo.
+    _mat98 = g["materials"][_mp98["material"]]
+    _mat98.setdefault("pbrMetallicRoughness", {})[
+        "roughnessFactor"] = E("FAIXA_ROUGH", 1.0)
+    if "COLOR_0" in _mp98["attributes"]:
+        _c98 = acc(_mp98["attributes"]["COLOR_0"]).astype(np.float64)
+        # campo de pele suave: queixo quente -> bochecha, sem degrau
+        _t98 = ss(1545.0, 1625.0, _mm98[:, 1])[:, None]
+        _skin98 = (np.array([0.94, 0.86, 0.84])[None, :]
+                   * (1 - _t98)
+                   + np.array([0.93, 0.81, 0.80])[None, :] * _t98)
+        _zone98 = (ss(1532.0, 1552.0, _mm98[:, 1])
+                   * (1 - ss(1602.0, 1618.0, _mm98[:, 1]))
+                   * (1 - ss(52.0, 66.0, _ax98))
+                   * ss(55.0, 85.0, _mm98[:, 2]))
+        # labios centro preservados: mascara cai em |x|<16 na banda
+        _lip98 = ((1 - ss(13.0, 20.0, _ax98))
+                  * ss(1572.0, 1582.0, _mm98[:, 1])
+                  * (1 - ss(1594.0, 1604.0, _mm98[:, 1])))
+        _k98 = (_cor98 * _zone98 * (1 - _lip98))[:, None]
+        _c98[:, :3] = _c98[:, :3] * (1 - _k98) + _skin98 * _k98
+        write_acc(_mp98["attributes"]["COLOR_0"],
+                  _c98.astype("f4"))
+        print("FAIXA_ZONA cor", _cor98, "verts k>0.3",
+              int((_k98[:, 0] > 0.3).sum()))
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

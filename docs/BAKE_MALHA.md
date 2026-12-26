@@ -3074,6 +3074,29 @@ rugas boca-queixo, placa perfil blow, focinho, anel funda
 frontal deslocado (pin/centerline), orelha palida, opening
 prateleira/linha/coxa/maos. Sem S25, 0.1 aberto.
 
+FAIXA_ZONA (2026-12-26, residual faixa palida/rugas boca-queixo
+sobre `9346fb5`): sonda esconder provou dono = skin.face.003
+(fica sem boca/lips/canal). Medido: fileiras densas da boca
+y1585-1595 ate |x|45 com rosa + crista z, normais nz~0,2 contra
+pele nz~0,9, vao y1570-1585 centro sem vertices (borda da placa
+do queixo = faixa sorridente + mancha amarela). Superficie
+coerente na fonte: crista lateral recua 9 mm (gaussiano y1588,
+|xi>16), queixo recua 9 mm (comprimento/arco ficam, labios
+intactos), borda sublabial sobe 12 mm ate o labio, cor da zona
+vira campo de pele suave (labio centro preservado), normais da
+zona viram campo elipsoide frontal, material do rosto fosco
+roughness 1,0. Doses HF_FAIXA_ZONA_MM/_QUEIXO_MM/_LIFT_MM/_COR/
+_NORM/_ROUGH. Variantes so cor/recesso/normais sutil (faixa
+ficava) -- o lift que fecha o vao e o mecanismo. -> GLB
+`5d4ce2a6`; gate A=0,22 `HF_FAIXA_ZONA=0` reproduz `a13310bf`
+(`9346fb5`) byte-identico, rebake default = arvore. Medidas
+funda 151,0 media 104,7 retirada 45,9 lateral 0,02 dobra
+90/2,48 shaft_r 28,53, peca dentro invisivel comum/raio-X
+legivel, opening diff 0,00%, testes 7/7. Residual: linhas finas
+boca-queixo, placa perfil blow, focinho, anel funda frontal,
+orelha palida, opening prateleira/linha/coxa/maos. Sem S25,
+0.1 aberto.
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:
