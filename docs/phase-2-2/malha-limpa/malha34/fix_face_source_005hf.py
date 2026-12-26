@@ -9795,6 +9795,71 @@ if E("LOWER_ESCADA", 1.0):
     _lower_escada112()
 
 
+# UNIFORM_OVAL (2026-12-26, Lucas sobre da00032: "parece ter uma
+# escada agora do queixo pra bochecha de largura? Era pra estar
+# tudo uniforme"). Sonda xmax(y) skin.face.003 em da00032:
+# plato queixo 26,2@1520->30,0@1540, salto +5,1@1550, rampa
+# reta +3,6..4,9/10mm ate 62,0@1620, canto p/ plato bochecha
+# 64,8@1630-1640 = tres patamares (LOWER_ESCADA linearizou).
+# Geometria pura: remapeia xmax(y) p/ curva convexa suave
+# (Catmull-Rom nas razoes, sem canto de ancora): 34,7@1520 ->
+# 40,0@1540 -> 46,9@1560 -> 52,1@1580 -> 56,3@1600 ->
+# 60,7@1620 -> 62,6@1640, passos decrescendo 4,6->0,3,
+# patamares fundidos, boca mais estreita que bochecha, maxima
+# 64,8->62,6 (sem bochechuda/testa larga), queixo presente sem
+# avancar, blush segue. Variantes: U1/U3 ganho menor (patamar
+# fica), U4 entrou. Contato/selo runtime; boca.fonte/olho
+# intocados. HF_UNIFORM_OVAL=0 reproduz da00032 (b13491e3).
+def _uniform_oval113():
+    _ys113 = np.array([1510, 1520, 1530, 1540, 1550, 1560, 1570,
+                       1580, 1590, 1600, 1610, 1620, 1630, 1640,
+                       1655, 1670], float)
+    _cur113 = np.array([24, 26.2, 28.7, 30.0, 35.1, 38.5, 42.1,
+                        46.1, 50.1, 54.4, 59.3, 62.0, 64.8, 64.8,
+                        62.5, 57.1])
+    _tgt113 = np.array([28, 34, 38.5, 41.5, 44.5, 47.5, 50.3, 53,
+                        55.5, 57.8, 59.8, 61.2, 62.2, 62.8, 61.5,
+                        57.1])
+    _r113 = _tgt113 / _cur113
+    for _mp113 in g["meshes"][HEAD]["primitives"]:
+        _mn113 = g["materials"][_mp113["material"]].get(
+            "name", "") if "material" in _mp113 else ""
+        if _mn113 not in ("skin.face.003", "skin.face.004",
+                          "rosto.blush"):
+            continue
+        _p113 = acc(_mp113["attributes"]["POSITION"]).astype(
+            np.float64) * 1000.0
+        _x113 = np.interp(_p113[:, 1], _ys113,
+                          np.arange(len(_ys113)))
+        _i113 = np.clip(np.floor(_x113).astype(int), 0,
+                        len(_ys113) - 2)
+        _t113 = _x113 - _i113
+        _rr113 = np.concatenate([[_r113[0]], _r113, [_r113[-1]]])
+        _f113 = 0.5 * ((2 * _rr113[_i113 + 1])
+                       + (-_rr113[_i113] + _rr113[_i113 + 2]) * _t113
+                       + (2 * _rr113[_i113] - 5 * _rr113[_i113 + 1]
+                          + 4 * _rr113[_i113 + 2]
+                          - _rr113[_i113 + 3]) * _t113 ** 2
+                       + (-_rr113[_i113] + 3 * _rr113[_i113 + 1]
+                          - 3 * _rr113[_i113 + 2]
+                          + _rr113[_i113 + 3]) * _t113 ** 3)
+        _f113 = np.where(_p113[:, 1] <= _ys113[0], _r113[0],
+                         np.where(_p113[:, 1] >= _ys113[-1], 1.0,
+                                  _f113))
+        _f113 = 1 + (_f113 - 1) * ss(1504, 1518, _p113[:, 1])
+        _p2113 = _p113.copy()
+        _p2113[:, 0] = _p113[:, 0] * _f113
+        _mp113["attributes"]["POSITION"] = add_acc(
+            (_p2113 / 1000.0).astype("f4"), "VEC3", 5126)
+        print("UNIFORM_OVAL", _mn113, "xmax",
+              round(float(np.abs(_p113[:, 0]).max()), 1), "->",
+              round(float(np.abs(_p2113[:, 0]).max()), 1))
+
+
+if E("UNIFORM_OVAL", 1.0):
+    _uniform_oval113()
+
+
 
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------

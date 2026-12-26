@@ -3507,3 +3507,27 @@ lateral 0,02 dobra 90/2,48 shaft_r 28,53, testes 7/7
 FAILURES 0. Residual: notch funda, boca slab repouso,
 pontos sob olho, placa/franja inferior perfil menor, slab
 cabelo, selo assimetrico/disco. Sem S25, 0.1 aberto.
+
+UNIFORM_OVAL (2026-12-26 escada-uniforme sobre da00032, Lucas:
+"parece ter uma escada agora do queixo pra bochecha de
+largura? Era pra estar tudo uniforme"). Sonda xmax(y)
+skin.face.003 em da00032: plato queixo 26,2@1520->30,0@1540,
+salto +5,1@1550, rampa reta +3,6..4,9/10mm ate 62,0@1620,
+canto p/ plato bochecha 64,8@1630-1640 = tres patamares
+(LOWER_ESCADA linearizou). Bloco final
+fix_face_source_005hf.py: remapeia xmax(y) p/ curva convexa
+suave (Catmull-Rom nas razoes, sem canto de ancora)
+34,7@1520 -> 40,0@1540 -> 46,9@1560 -> 52,1@1580 ->
+56,3@1600 -> 60,7@1620 -> 62,6@1640, passos decrescendo,
+patamares fundidos, boca mais estreita que bochecha, maxima
+64,8->62,6, queixo presente sem avancar, blush segue.
+Variantes U1/U3 ganho menor rejeitadas; U4 entrou. GLB
+`87302c2d`; gate A=0,22 rebake default byte-identico 2x e
+HF_UNIFORM_OVAL=0 reproduz `b13491e3` (da00032) cmp limpo.
+Diff>12: neutra frente 0,91% 3-4 1,11% perfil 0,81%, blow
+frente media 1,68% funda 1,44%, perfil 0,86-1,39%, raio-X
+0,45%, opening 0,00%. Medidas funda 151,0 media 104,7
+retirada 45,9 lateral 0,02 dobra 90/2,48 shaft_r 28,53,
+testes 7/7 FAILURES 0. Residual: placa/franja perfil, boca
+slab repouso, notch funda, pontos sob olho, selo
+assimetrico/disco. Sem S25, 0.1 aberto.
