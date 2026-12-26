@@ -7924,6 +7924,101 @@ if E("FACE_SLIM", 1.0):
     write_acc(_mp95["attributes"]["NORMAL"], _on95.astype("f4"))
 
 
+# CHIN_PRESENCE + MOUTH_NARROW + FACE_SLIM2 (2026-12-26,
+# julgamento de Lucas sobre 96ed9a1: "sem queixo melhorar boca
+# bochechuda testa larga redondinha"): fonte media queixo so
+# 37 mm abaixo da boca e 18 mm recuado dos labios (soma
+# CHIN_ARC/FACE_SHORT/JAW_OVAL/FACE_SLIM). Campo terco baixo
+# desce 18 mm centro/frente, ponta +7 mm z (teto 120,8 <
+# labios 134: queixo nao avanca na peca), arco mandibula
+# alarga 5 mm; skin.face.003+.004 juntas. Boca repouso slab
+# era forma base da boca.fonte (sonda esconder; neutra
+# boca_abre=0): estreita x0,78 centro/z intactos (mira/selo;
+# x0,65 shaft_r 28,87->32,07 rejeitada, x0,78 shaft_r 28,47).
+# Slim calibracao +3 mm (total ~17, teto 20 perde redondo).
+# HF_CHIN_PRESENCE=0 HF_MOUTH_NARROW=0 HF_FACE_SLIM2=0
+# reproduz 96ed9a1 (21fb0a9e).
+def _recompute_normals96(_mp):
+    _p = acc(_mp["attributes"]["POSITION"]).astype(np.float64)
+    _tr = acc(_mp["indices"]).ravel().astype(np.int64).reshape(-1, 3)
+    _fn = np.cross(_p[_tr[:, 1]] - _p[_tr[:, 0]],
+                   _p[_tr[:, 2]] - _p[_tr[:, 0]])
+    _nn = np.zeros_like(_p)
+    for _k in range(3):
+        np.add.at(_nn, _tr[:, _k], _fn)
+    _ln = np.linalg.norm(_nn, axis=1, keepdims=True)
+    _nn /= np.maximum(_ln, 1e-12)
+    _on = acc(_mp["attributes"]["NORMAL"]).astype(np.float64)
+    _use = _ln[:, 0] > 1e-9
+    _on[_use] = _nn[_use]
+    write_acc(_mp["attributes"]["NORMAL"], _on.astype("f4"))
+if E("CHIN_PRESENCE", 1.0):
+    for _mp96 in g["meshes"][HEAD]["primitives"]:
+        _mn96 = g["materials"][_mp96["material"]].get("name", "") \
+            if "material" in _mp96 else ""
+        if _mn96 not in ("skin.face.003", "skin.face.004"):
+            continue
+        _mm96 = acc(_mp96["attributes"]["POSITION"]).astype(
+            np.float64) * 1000.0
+        _ax96 = np.abs(_mm96[:, 0])
+        _low96 = 1 - ss(1562.0, 1596.0, _mm96[:, 1])
+        _front96 = ss(-10.0, 55.0, _mm96[:, 2])
+        _cen96 = 1 - ss(26.0, 62.0, _ax96)
+        _new96 = _mm96.copy()
+        _new96[:, 1] -= 18.0 * _low96 ** 1.3 * _front96 \
+            * (0.35 + 0.65 * _cen96)
+        _new96[:, 2] += 7.0 * _low96 ** 1.5 * _cen96 \
+            * ss(70.0, 110.0, _mm96[:, 2])
+        _jaw96 = (ss(18.0, 42.0, _ax96)
+                  * (1 - ss(52.0, 72.0, _ax96))
+                  * (1 - ss(1570.0, 1605.0, _mm96[:, 1]))
+                  * ss(1520.0, 1555.0, _mm96[:, 1]) * _front96)
+        _new96[:, 0] += np.sign(_mm96[:, 0]) * 5.0 * _jaw96
+        print("CHIN_PRESENCE", _mn96, "ymin",
+              round(float(_mm96[:, 1].min()), 1), "->",
+              round(float(_new96[:, 1].min()), 1))
+        write_acc(_mp96["attributes"]["POSITION"],
+                  (_new96 / 1000.0).astype("f4"))
+        _recompute_normals96(_mp96)
+if E("MOUTH_NARROW", 1.0):
+    for _mesh96 in g["meshes"]:
+        if _mesh96.get("name") != "boca.fonte":
+            continue
+        for _mp96 in _mesh96["primitives"]:
+            _mm96 = acc(_mp96["attributes"]["POSITION"]).astype(
+                np.float64) * 1000.0
+            _mm96[:, 0] *= 0.78
+            write_acc(_mp96["attributes"]["POSITION"],
+                      (_mm96 / 1000.0).astype("f4"))
+            for _t96 in _mp96.get("targets", []):
+                _d96 = acc(_t96["POSITION"]).astype(np.float64)
+                _d96[:, 0] *= 0.78
+                write_acc(_t96["POSITION"], _d96.astype("f4"))
+    print("MOUTH_NARROW x0.78 centro/z intactos")
+if E("FACE_SLIM2", 1.0):
+    _mp96 = g["meshes"][HEAD]["primitives"][0]
+    assert g["materials"][_mp96["material"]].get(
+        "name") == "skin.face.003"
+    _mm96 = acc(_mp96["attributes"]["POSITION"]).astype(
+        np.float64) * 1000.0
+    _ax96 = np.abs(_mm96[:, 0])
+    _band96 = (ss(1528.0, 1560.0, _mm96[:, 1])
+               * (1 - ss(1728.0, 1760.0, _mm96[:, 1])))
+    _lat96 = ss(34.0, 78.0, _ax96)
+    _new96 = _mm96.copy()
+    _new96[:, 0] -= np.sign(_mm96[:, 0]) * 3.0 * _band96 \
+        * _lat96 ** 1.5
+    _cheek96 = (ss(1545.0, 1585.0, _mm96[:, 1])
+                * (1 - ss(1635.0, 1675.0, _mm96[:, 1])))
+    _new96[:, 2] -= 3.0 * 0.35 * _cheek96 * _lat96 \
+        * ss(30.0, 70.0, _mm96[:, 2])
+    print("FACE_SLIM2 +3mm xmax", round(float(_ax96.max()), 1),
+          "->", round(float(np.abs(_new96[:, 0]).max()), 1))
+    write_acc(_mp96["attributes"]["POSITION"],
+              (_new96 / 1000.0).astype("f4"))
+    _recompute_normals96(_mp96)
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

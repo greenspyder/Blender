@@ -3027,6 +3027,29 @@ boca repouso slab, focinho, orelha palida, secao externa
 ainda le disco na frente funda (parte externa real + selo),
 opening prateleira/linha/coxa/maos. Sem S25, 0.1 aberto.
 
+
+CHIN_PRESENCE + MOUTH_NARROW + FACE_SLIM2 (2026-12-26,
+julgamento de Lucas sobre `96ed9a1`: "sem queixo melhorar
+boca bochechuda testa larga redondinha"): fonte media queixo
+so 37 mm abaixo da boca e 18 mm recuado dos labios. Campo
+terco baixo desce 18 mm centro/frente (ymin 1553,7->1541,1),
+ponta +7 mm z teto 120,8 < labios 134 (queixo nao avanca na
+peca), arco mandibula +5 mm, skin.face.003+.004 juntas.
+Slab repouso era forma base da boca.fonte (sonda esconder,
+neutra boca_abre=0): estreita x0,78 centro/z intactos
+(x0,65 shaft_r 32,07 rejeitada; x0,78 shaft_r 28,47). Slim
+calibracao +3 mm (xmax 74,0->71,1; total ~17, teto 20).
+Zona boca coerente vB sutil isolada, nao entrou. -> GLB
+`404dce21`; gate A=0,22 rebake default = GLB da arvore,
+tres flags 0 reproduzem `21fb0a9e` (`96ed9a1`) byte-identico.
+Medidas funda 151,0 media 104,8 retirada 45,9 lateral 0,05
+dobra 90/2,50 shaft_r 28,47, opening diff 0,00%, testes 7/7.
+Residual: faixa palida/rugas zona boca-queixo (skin.face.003),
+placa perfil blow, focinho, secao externa funda frontal com
+selo deslocado (origin enviesado -13,7 mm lateral na funda),
+orelha palida, opening prateleira/linha/coxa/maos. Sem S25,
+0.1 aberto.
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:
