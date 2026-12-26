@@ -2358,6 +2358,22 @@ arco nariz-boca legivel, frente largura intacta; placa/faixas e
 olho escondido na funda seguem residuais. Variantes recess12
 sutil, recess28/center24 lascas pretas/fenda escura rejeitadas.
 
+**FACE_LIPFRONT (2026-12-25 local sobre `c6e1ea0`):** a placa que
+cobre o selo no perfil nao era a parede de y1632. Medido em
+`skin.face.003` do GLB `c6c12d2f`: pico no centro da boca y1588
+z136 mm, `boca.fonte` zmax 134 e `skin.lips` zmax 120. Penhasco
+do queixo y1544 z61 → y1552 z106. Bloco final `HF_FACE_LIPFRONT=1`
+so recua, xmax intacto (94,8): placa da boca recua 14 mm
+(y1588 z136→122, fonte fica 12 mm na frente), prateleira do
+queixo recua no maximo 14 mm (y1552 z106→100); ponta y1544 nao
+anda, nariz y1656 nao anda, `boca.fonte` nao move. → GLB
+`a5bdc547`; gate dois sentidos: rebake default `A=0,22`
+byte-identico 2× e ao GLB julgado, `HF_FACE_LIPFRONT=0` reproduz
+`c6c12d2f` (`c6e1ea0`). Folha: perfil neutra/aberta/funda com a
+parede atras do selo e o degrau do queixo menor; frente larga
+intacta, olho grande. Disco, fenda, barra, cunha, linha rosa e
+cordao seguem residuais.
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:

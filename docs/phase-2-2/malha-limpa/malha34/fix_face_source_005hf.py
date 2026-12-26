@@ -5563,6 +5563,54 @@ if E("FACE_PROFARC", 1.0):
             print("FACE_PROFARC cabelo prim", _hi65, "dz", -_hai65,
                   "moved", int((_w65 > 0.01).sum()))
 
+# FACE_LIPFRONT (2026-12-25 sobre c6e1ea0). Medido em skin.face.003
+# do GLB c6c12d2f: pico da parede no centro da boca y1588 z136 mm,
+# boca.fonte zmax 134 e skin.lips zmax 120 — a placa cobre o selo
+# no perfil. Penhasco do queixo y1544 z61 -> y1552 z106. Bloco final
+# so recua, nunca em X e nunca avanca a ponta: (1) placa da boca
+# |x| pequeno, y1574-1604, z>118 recua 14 mm (fonte fica na frente),
+# (2) prateleira do queixo y1550-1578 recua no maximo 14 mm em
+# direcao a um arco; ponta y<1550 intacta. boca.fonte nao move.
+# HF_FACE_LIPFRONT=0 reproduz c6c12d2f.
+if E("FACE_LIPFRONT", 1.0):
+    _plate66 = E("FACE_LIPFRONT_PLATE_MM", 14.0)
+    _shelf66 = E("FACE_LIPFRONT_SHELF_MM", 14.0)
+    for _mp66 in g["meshes"][HEAD]["primitives"]:
+        _mn66 = g["materials"][_mp66["material"]].get("name", "") \
+            if "material" in _mp66 else ""
+        if _mn66 not in ("skin.face.003", "skin.face.004"):
+            continue
+        _p66 = acc(_mp66["attributes"]["POSITION"]).astype(np.float64)
+        _old66 = _p66.copy()
+        _mm66 = _p66 * 1000.0
+        _ax66 = np.abs(_mm66[:, 0])
+        _y66 = _mm66[:, 1]
+        _z66 = _mm66[:, 2]
+        _wp66 = ss(1574.0, 1584.0, _y66) * (1.0 - ss(1592.0, 1604.0, _y66)) \
+            * (1.0 - ss(6.0, 26.0, _ax66)) * ss(118.0, 132.0, _z66)
+        _p66[:, 2] -= _plate66 / 1000.0 * _wp66
+        _t66 = np.clip((_y66 - 1550.0) / 28.0, 0.0, 1.0)
+        _ts66 = _t66 * _t66 * (3.0 - 2.0 * _t66)
+        _tgt66 = 64.0 + (128.0 - 64.0) * _ts66
+        _ex66 = np.clip(_z66 - _tgt66, 0.0, None)
+        _wc66 = ss(1550.0, 1558.0, _y66) * (1.0 - ss(1568.0, 1578.0, _y66)) \
+            * (1.0 - ss(4.0, 20.0, _ax66)) * ss(90.0, 115.0, _z66)
+        _p66[:, 2] -= np.minimum(_ex66 * 0.7, _shelf66) / 1000.0 * _wc66
+        if np.abs(_p66 - _old66).max() > 0:
+            write_acc(_mp66["attributes"]["POSITION"], _p66.astype("f4"))
+        _mmb66 = _p66 * 1000.0
+        _bands66 = []
+        for _y0 in (1552, 1560, 1576, 1588, 1600, 1656):
+            _sel = (np.abs(_mmb66[:, 0]) < 14.0) & (_mmb66[:, 1] >= _y0) \
+                & (_mmb66[:, 1] < _y0 + 4.0) & (_mmb66[:, 2] > -30.0)
+            if _sel.sum() < 4:
+                continue
+            _bands66.append("%d:%.1f" % (_y0, _mmb66[_sel, 2].max()))
+        print("FACE_LIPFRONT", _mn66,
+              "dzmin_mm", round(float((_p66[:, 2] - _old66[:, 2]).min() * 1000), 1),
+              "dxmax_mm", round(float(np.abs(_p66[:, 0] - _old66[:, 0]).max() * 1000), 1),
+              "z", " ".join(_bands66))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
