@@ -10412,6 +10412,110 @@ if E("FACE_FORM2", 1.0):
     print("FACE_FORM2 franja disp_max_mm",
           round(float(np.linalg.norm(_mm120 - _orig120, axis=1).max()), 1))
 
+# FACE_FORM3 (2026-12-26 rosto-formato2 sobre 1e35cbf, Lucas: rosto
+# ainda muito fino de frente, perfil sem queixo, formato bonito/
+# convincente/redondo, superficie unica; nao repetir dose sutil).
+# Medido 1e35cbf: xmax 70,8 (y1620) contra cabelo frente xmax
+# ~125 (y1660) = frente fina; olho externo x62 com margem de so
+# 6-9 mm ate a borda (olhos nas bordas); boca 36 mm; perfil centro
+# z: labio 134, queixo rampa 132(y1572)->115(y1556)->96(y1548)
+# ->63(y1524) = sem ponto de queixo, 28 mm atras do labio em
+# y1552; nariz z124 enterrado 13 atras do plano da bochecha
+# z137; underside lateral sobe ate y1588 em |x|60 = buraco preto
+# sob mandibula/orelha. Silhueta/proporcao = malha fonte; contato
+# runtime. Campo continuo: (1) oval pele/blush +9,5 bochecha/
+# tempora, +3,5 mandibula, testa/base do queixo fora (features e
+# franja nao alargam = margem do olho cresce); (2) maca convexa
+# +4; (3) queixo centro: gaussiana assimetrica amp22 centro
+# y1549 (sigma22 abaixo/11 acima, x sigma30, lados fora) leva a
+# frente do queixo a plato z127-131 y1552-72, atras do labio,
+# ponto legivel sem avancar mandibula nem alargar dos lados, sem
+# escada; (4) angulo da mandibula desce 9 (diagonal queixo->
+# orelha, fecha o buraco); (5) nariz +7, olho/socket/lash/brow
+# +3 assentam; (6) franja arqua +10 sobre os olhos (menos
+# capacete). boca.fonte/anel/labios intocados.
+# HF_FACE_FORM3=0 reproduz 1e35cbf (6fc2d925).
+if E("FACE_FORM3", 1.0):
+    _dose121 = E("FACE_FORM3_DOSE", 1.0)
+    for _mp121 in g["meshes"][HEAD]["primitives"]:
+        _mn121 = g["materials"][_mp121["material"]].get(
+            "name", "") if "material" in _mp121 else ""
+        if _mn121 not in ("skin.face.003", "skin.face.004",
+                          "rosto.blush",
+                          "rosto.olho.claude.eye",
+                          "rosto.olho.claude.socket",
+                          "rosto.olho.claude.lash",
+                          "rosto.olho.claude.brow",
+                          "rosto.face_nose", "rosto.face_nose_tip"):
+            continue
+        _p121 = acc(_mp121["attributes"]["POSITION"]).astype(np.float64)
+        _mm121 = _p121 * 1000.0
+        _orig121 = _mm121.copy()
+        _ax121 = np.abs(_orig121[:, 0])
+        _y121 = _orig121[:, 1]
+        if _mn121 in ("skin.face.003", "skin.face.004", "rosto.blush"):
+            _dx121 = _dose121 * np.sign(_orig121[:, 0]) * (
+                9.5 * np.exp(-((_y121 - 1618.0) / 52.0) ** 2)
+                * ss(20, 45, _ax121)
+                + 3.5 * np.exp(-((_y121 - 1582.0) / 38.0) ** 2)
+                * ss(18, 38, _ax121) * ss(1550, 1566, _y121))
+            _sig121 = np.where(_y121 < 1549.0, 22.0, 11.0)
+            _dz121 = _dose121 * (
+                4.0 * np.exp(-((_ax121 - 42.0) / 28.0) ** 2
+                             - ((_y121 - 1612.0) / 42.0) ** 2)
+                * ss(30, 65, _orig121[:, 2])
+                + 22.0 * np.exp(-((_orig121[:, 0] / 30.0) ** 2)
+                                - ((_y121 - 1549.0) / _sig121) ** 2)
+                * ss(35, 70, _orig121[:, 2]))
+            _dy121 = _dose121 * (
+                -9.0 * ss(38, 58, _ax121)
+                * (1 - ss(62, 78, _ax121))
+                * np.exp(-((_y121 - 1588.0) / 34.0) ** 2)
+                * ss(10, 45, _orig121[:, 2])
+                * (1 - ss(85, 110, _orig121[:, 2])))
+            _mm121[:, 0] += _dx121
+            _mm121[:, 1] += _dy121
+            _mm121[:, 2] += _dz121
+        elif _mn121 in ("rosto.face_nose", "rosto.face_nose_tip"):
+            _mm121[:, 2] += 7.0 * _dose121
+        else:
+            _mm121[:, 2] += 3.0 * _dose121
+        _p2121 = _mm121 / 1000.0
+        _disp121 = np.linalg.norm(_mm121 - _orig121, axis=1)
+        write_acc(_mp121["attributes"]["POSITION"], _p2121.astype("f4"))
+        if "indices" in _mp121 and "NORMAL" in _mp121["attributes"]:
+            _idx121 = acc(_mp121["indices"]).ravel().astype(np.int64)
+            _fn121 = np.cross(_p2121[_idx121[1::3]] - _p2121[_idx121[0::3]],
+                              _p2121[_idx121[2::3]] - _p2121[_idx121[0::3]])
+            _nn121 = np.zeros_like(_p2121)
+            np.add.at(_nn121, _idx121[0::3], _fn121)
+            np.add.at(_nn121, _idx121[1::3], _fn121)
+            np.add.at(_nn121, _idx121[2::3], _fn121)
+            _ln121 = np.linalg.norm(_nn121, axis=1, keepdims=True)
+            _nn121 /= np.maximum(_ln121, 1e-12)
+            _on121 = acc(_mp121["attributes"]["NORMAL"]).astype(np.float64)
+            _use121 = (_ln121[:, 0] > 1e-9) & (_disp121 > 0.3)
+            _on121[_use121] = _nn121[_use121]
+            write_acc(_mp121["attributes"]["NORMAL"], _on121.astype("f4"))
+        print("FACE_FORM3", _mn121, "disp_max_mm",
+              round(float(_disp121.max()), 1),
+              "xmax_mm", round(float(np.abs(_mm121[:, 0]).max()), 1))
+    # franja (mesh5 prim0): arco sobre os olhos, menos capacete
+    _mp121 = g["meshes"][5]["primitives"][0]
+    _p121 = acc(_mp121["attributes"]["POSITION"]).astype(np.float64)
+    _mm121 = _p121 * 1000.0
+    _orig121 = _mm121.copy()
+    _ax121 = np.abs(_orig121[:, 0])
+    _arch121 = (np.exp(-((_ax121 - 38.0) / 26.0) ** 2)
+                * (1 - ss(1675, 1710, _orig121[:, 1]))
+                * ss(70, 110, _orig121[:, 2]))
+    _mm121[:, 1] += 10.0 * _dose121 * _arch121
+    write_acc(_mp121["attributes"]["POSITION"],
+              (_mm121 / 1000.0).astype("f4"))
+    print("FACE_FORM3 franja disp_max_mm",
+          round(float(np.linalg.norm(_mm121 - _orig121, axis=1).max()), 1))
+
+
 
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------

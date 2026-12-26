@@ -3722,3 +3722,32 @@ raio-X 1,30%, opening 0,00%. Medidas funda 151,0 media
 perfil, disco/selo assimetrico funda frente, notch menor,
 pontos sob olho, boca frente pequena, franja reta. Sem
 S25, 0.1 aberto.
+
+FACE_FORM3 (2026-12-26 rosto-formato2 sobre 1e35cbf, Lucas:
+rosto ainda muito fino de frente, perfil sem queixo, formato
+bonito/convincente/redondo, superficie unica, sem dose sutil).
+Medido 1e35cbf: xmax 70,8 contra cabelo frente ~125, olho
+externo x62 com margem 6-9 mm (olhos nas bordas), boca 36 mm;
+perfil queixo rampa z132(y1572)->115(y1556)->96(y1548), 28 mm
+atras do labio em y1552, nariz z124 enterrado, underside
+lateral y1588 em |x|60 = buraco preto sob mandibula. Campo
+continuo: oval pele/blush +9,5 bochecha/tempora xmax
+70,8->81,3 e +3,5 mandibula (testa/base do queixo fora,
+features nao alargam = margem do olho cresce), maca +4,
+queixo centro gaussiana assimetrica amp22 y1549 (sigma22
+abaixo/11 acima, x sigma30) plato z127-131 atras do labio,
+ponto sem avancar mandibula/alargar lados/sem escada, angulo
+da mandibula desce 9 (diagonal, fecha o buraco), nariz +7,
+olho/socket/lash/brow +3, franja arqua +10 sobre os olhos.
+boca.fonte/anel/labios intocados. Variantes: dose0,75 ainda
+fino/queixo fraco (xmax 78,6); dose1,25 quadrada/bochechuda,
+queixo blob (xmax 84,0); dose1,0 entrou. GLB `9f0e2f58`;
+gate A=0,22 rebake default byte-identico e HF_FACE_FORM3=0
+reproduz `6fc2d925` (1e35cbf) cmp limpo. Diff>12: neutra
+frente 2,72% perfil 4,53% 3-4 3,96%, media frente 5,55%
+perfil 5,38%, funda frente 6,02% perfil 4,68%, retirada
+4,75%, raio-X 1,77%, opening 0,00%. Medidas funda 151,0
+media 104,7 retirada 45,9 lateral 0,02 dobra 90/2,48
+shaft_r 28,53, testes 7/7 FAILURES 0. Residual: placa palida
+do perfil, disco/selo assimetrico funda frente, notch, boca
+frente pequena/palida, pontos sob olho. Sem S25, 0.1 aberto.
