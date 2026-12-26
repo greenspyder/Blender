@@ -2647,6 +2647,25 @@ frente/3-4/blow; diff neutra frente 4,31%, funda frente
 Residual: placa do perfil, disco/selo funda (peca), queixo
 palido, slab cabelo. Sem S25.
 
+**FINGER_FILL (2026-12-26 noite local sobre `a700faa`, Lucas:
+maos opening garra/palidas):** dose de pose e teto provado;
+dedo fino e geometria na fonte. Bloco final: engrossa radial
+ao eixo de cada osso `DEF-f_*`/`DEF-thumb` (ancora no
+centroide ponderado dos verts do osso, DEF deslocado da malha
+no bind), k 0,75, cap radial 12-25 mm/disp 7 mm, normais
+recalculadas. Variantes: k0,4 sutil, k0,75 entrou. Tetos da
+rodada: envelope runtime setorial/radial da bochecha no disco
+da funda (5 variantes diff <=0,55%, disco intacto — massa do
+flare pende abaixo do eixo, centroide up -23..-35 mm) e arco
+da testa na fonte (parede z112 y1740-1808; cabelo cobre,
+diff <=0,61%). -> GLB `e5f69428`; gate rebake A=0,22
+byte-identico, `HF_FINGER_FILL=0` reproduz `2b156607`
+(`a700faa`). Folha: dedos mais grossos, menos palito na
+opening (diff tras 0,58%, perfil 0,20%, resto ~0). Medidas
+intactas, testes 7/7. Residual: disco/selo funda, placa
+lateral da bochecha no perfil, espinhos cintura, prateleira
+bunda, maos ainda espalhadas. Sem S25.
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:

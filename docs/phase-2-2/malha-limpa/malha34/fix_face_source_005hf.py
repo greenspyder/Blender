@@ -6893,6 +6893,110 @@ if E("CHIN_ARC", 1.0):
             print("CHIN_ARC cabelo prim", _hi79,
                   "moved", int((_up79 * _hair79 * _w79 > 1.0).sum()))
 
+# FINGER_FILL (2026-12-26 noite local sobre a700faa, Lucas:
+# maos opening garra/palidas, dedos-palito). Dose de pose e
+# teto provado (maos-opening); dedo fino e geometria na fonte:
+# engrossa radial ao eixo de cada osso DEF-f_*/DEF-thumb
+# (ancora no centroide ponderado dos verts do osso — DEF
+# deslocado da malha no bind), cap radial 12-25 mm/disp 7 mm,
+# normais recalculadas na faixa. Contato segue runtime.
+# Variantes: k0,4 sutil, k0,75 entrou (opening tras diff
+# 0,58%, resto da folha ~0). HF_FINGER_FILL=0 reproduz
+# a700faa (2b156607).
+if E("FINGER_FILL", 1.0):
+    _fk80 = E("FINGER_FILL_K", 0.75)
+    def _trs80(_n80):
+        _T80 = np.eye(4)
+        if "matrix" in _n80:
+            return np.array(_n80["matrix"]).reshape(4, 4).T
+        _x80, _y80, _z80, _w80 = _n80.get("rotation", [0, 0, 0, 1])
+        _R80 = np.array([
+            [1 - 2 * (_y80 * _y80 + _z80 * _z80),
+             2 * (_x80 * _y80 - _z80 * _w80),
+             2 * (_x80 * _z80 + _y80 * _w80)],
+            [2 * (_x80 * _y80 + _z80 * _w80),
+             1 - 2 * (_x80 * _x80 + _z80 * _z80),
+             2 * (_y80 * _z80 - _x80 * _w80)],
+            [2 * (_x80 * _z80 - _y80 * _w80),
+             2 * (_y80 * _z80 + _x80 * _w80),
+             1 - 2 * (_x80 * _x80 + _y80 * _y80)]])
+        _T80[:3, :3] = _R80 @ np.diag(_n80.get("scale", [1, 1, 1]))
+        _T80[:3, 3] = _n80.get("translation", [0, 0, 0])
+        return _T80
+    _par80 = {}
+    for _i80, _n80 in enumerate(g["nodes"]):
+        for _c80 in _n80.get("children", []):
+            _par80[_c80] = _i80
+    _glob80 = {}
+    def _G80(_i80):
+        if _i80 not in _glob80:
+            _glob80[_i80] = (_G80(_par80[_i80]) if _i80 in _par80
+                             else np.eye(4)) @ _trs80(g["nodes"][_i80])
+        return _glob80[_i80]
+    _fing80 = {}
+    for _ji80, _jn80 in enumerate(g["skins"][0]["joints"]):
+        _nm80 = g["nodes"][_jn80].get("name", "")
+        if _nm80.startswith("DEF-f_") or _nm80.startswith("DEF-thumb"):
+            _M80 = _G80(_jn80)
+            _ax80 = _M80[:3, 1] / np.linalg.norm(_M80[:3, 1])
+            _fing80[_ji80] = _ax80
+    for _mp80 in g["meshes"][3]["primitives"][:2]:
+        _mn80 = g["materials"][_mp80["material"]].get("name", "") \
+            if "material" in _mp80 else ""
+        if _mn80 != "skin.001":
+            continue
+        _p80 = acc(_mp80["attributes"]["POSITION"]).astype(np.float64)
+        _J80 = acc(_mp80["attributes"]["JOINTS_0"]).astype(int)
+        _W80 = acc(_mp80["attributes"]["WEIGHTS_0"]).astype(np.float64)
+        _disp80 = np.zeros_like(_p80)
+        _ws80 = np.zeros(len(_p80))
+        for _ji80, _ax80 in _fing80.items():
+            _w80 = np.where(_J80 == _ji80, _W80, 0).sum(1)
+            if _w80.sum() <= 0:
+                continue
+            _head80 = (_p80 * _w80[:, None]).sum(0) / _w80.sum()
+            _rel80 = _p80 - _head80
+            _al80 = _rel80 @ _ax80
+            _rad80 = _rel80 - np.outer(_al80, _ax80)
+            _rl80 = np.linalg.norm(_rad80, axis=1)
+            _gate80 = np.clip(1 - np.abs(_al80 - 0.02) / 0.035, 0, 1) \
+                * np.clip(1 - (_rl80 - 0.012) / 0.013, 0, 1)
+            _disp80 += _rad80 * (_fk80 * _w80 * _gate80)[:, None]
+            _ws80 = np.maximum(_ws80, _w80 * _gate80)
+        _dl80 = np.linalg.norm(_disp80, axis=1, keepdims=True)
+        _disp80 *= np.minimum(1, 0.007 / np.maximum(_dl80, 1e-9))
+        if np.abs(_disp80).max() <= 0:
+            continue
+        _p80 = _p80 + _disp80
+        write_acc(_mp80["attributes"]["POSITION"], _p80.astype("f4"))
+        _i80 = acc(_mp80["indices"]).ravel().reshape(-1, 3).astype(int)
+        _fn80 = np.cross(_p80[_i80[:, 1]] - _p80[_i80[:, 0]],
+                         _p80[_i80[:, 2]] - _p80[_i80[:, 0]])
+        _nn80 = np.zeros_like(_p80)
+        for _k80 in range(3):
+            np.add.at(_nn80, _i80[:, _k80], _fn80)
+        _nn80 /= np.maximum(np.linalg.norm(_nn80, axis=1,
+                                           keepdims=True), 1e-12)
+        _n80 = acc(_mp80["attributes"]["NORMAL"]).astype(np.float64)
+        _bw80 = np.clip(_ws80 * 1.6, 0, 1)[:, None]
+        _bw80b = _bw80.copy()
+        for _k80 in range(3):
+            np.maximum.at(_bw80b, _i80[:, _k80],
+                          _bw80[_i80].reshape(len(_i80), 3)
+                          .max(1)[:, None])
+        _sg80 = np.sign((_nn80 * _n80).sum(1, keepdims=True))
+        _sg80[_sg80 == 0] = 1.0
+        _n80 = _n80 * (1 - _bw80b) + _nn80 * _sg80 * _bw80b
+        _n80 /= np.maximum(np.linalg.norm(_n80, axis=1,
+                                          keepdims=True), 1e-12)
+        write_acc(_mp80["attributes"]["NORMAL"], _n80.astype("f4"))
+        print("FINGER_FILL", _mn80, "k", _fk80,
+              "moved", int((np.linalg.norm(_disp80, axis=1)
+                            > 0.001).sum()),
+              "disp_max_mm",
+              round(float(np.linalg.norm(_disp80, axis=1).max()
+                          * 1000), 1))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
