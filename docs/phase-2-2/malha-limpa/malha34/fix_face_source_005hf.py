@@ -6691,6 +6691,70 @@ if E("FACE_NARROW", 1.0):
                   "dzmax_mm", round(float(_dz76.max()), 1),
                   "moved", int((np.abs(_dx76) > 0.5).sum()))
 
+# JAW_OVAL (2026-12-26 noite local sobre 7772346, Lucas: rosto
+# amassado/nao redondo, desenho alvo oval com mandibula
+# afunilando p/ queixo pequeno redondo). Sonda disco: disco da
+# funda = a propria peca (sem penis_001 some; sem boca_anel some
+# so o crescente rosa superior; lingua/mouth/SuckMark nao mudam)
+# -- selo inferior ja recolhido pelo ANEL_PERFIL, teto conhecido.
+# Medido pos-FACE_NARROW skin.face.003 meia-largura por banda y:
+# queixo1525:46 mandibula1550:55 boca1575:67 bochecha1625:74
+# olho1675:64 -- terco baixo largo/quadrado vs alvo (afunila
+# forte abaixo da bochecha). Silhueta = malha fonte: campo -X
+# so no terco baixo (pico y1540-1590, zero na bochecha/olho),
+# cantos do fundo do queixo sobem (arco, centro intacto, queixo
+# nunca avanca), boca.fonte/olho/nariz travados (|x|<24 fora),
+# blush conforma, slab lateral do cabelo 0,5x. Morphs de contato
+# intocados (deltas relativos); contato segue runtime.
+# Campo so na superficie frontal (z45-85): sem o gate z a
+# mandibula estreitada expunha a peca na media perfil (lasca
+# marrom grande, varA/B/C rejeitadas); varD 16/10 z45-85 le
+# oval sem lasca nova alem de triangulo pequeno. HF_JAW_OVAL=0
+# reproduz 7772346 (cb7a5f51).
+if E("JAW_OVAL", 1.0):
+    _amp77 = E("JAW_OVAL_MM", 16.0)
+    _lift77 = E("JAW_OVAL_LIFT_MM", 10.0)
+    def _field77(_x, _y, _z):
+        _ax = np.abs(_x)
+        _band = (ss(1498.0, 1542.0, _y)
+                 * (1.0 - ss(1588.0, 1642.0, _y)))
+        return _amp77 * ss(24.0, 58.0, _ax) * _band \
+            * ss(E("JAW_OVAL_Z0", 45.0), E("JAW_OVAL_Z1", 85.0), _z)
+    for _mi77, _mesh77 in enumerate(g["meshes"]):
+        for _mp77 in _mesh77["primitives"]:
+            _mn77 = g["materials"][_mp77["material"]].get("name", "") \
+                if "material" in _mp77 else ""
+            _k77 = 0.0
+            if _mi77 == HEAD and _mn77 in ("skin.face.003",
+                                           "skin.face.004",
+                                           "rosto.blush"):
+                _k77 = 1.0
+            elif _mn77 == "rosto.cabelo.mint":
+                _pb77 = acc(_mp77["attributes"]["POSITION"]) * 1000.0
+                if np.abs(_pb77[:, 0]).min() > 50.0 \
+                        and _pb77[:, 1].max() < 1760.0:
+                    _k77 = 0.5
+            if not _k77:
+                continue
+            _p77 = acc(_mp77["attributes"]["POSITION"]).astype(np.float64)
+            _mm77 = _p77 * 1000.0
+            _dx77 = -np.sign(_mm77[:, 0]) * _k77 * _field77(
+                _mm77[:, 0], _mm77[:, 1], _mm77[:, 2])
+            _p77[:, 0] += _dx77 / 1000.0
+            _dy77 = np.zeros(len(_p77))
+            if _mn77 in ("skin.face.003", "skin.face.004"):
+                _dy77 = _lift77 * ss(18.0, 48.0, np.abs(_mm77[:, 0])) \
+                    * (1.0 - ss(1532.0, 1568.0, _mm77[:, 1])) \
+                    * ss(1498.0, 1520.0, _mm77[:, 1]) \
+                    * ss(0.0, 40.0, _mm77[:, 2])
+                _p77[:, 1] += _dy77 / 1000.0
+            _mp77["attributes"]["POSITION"] = add_acc(
+                _p77.astype("f4"), "VEC3", 5126)
+            print("JAW_OVAL", _mi77, _mn77, "k", _k77,
+                  "dxmax_mm", round(float(np.abs(_dx77).max()), 1),
+                  "dymax_mm", round(float(_dy77.max()), 1),
+                  "moved", int((np.abs(_dx77) > 0.5).sum()))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

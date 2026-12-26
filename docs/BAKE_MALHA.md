@@ -2594,6 +2594,29 @@ funda frente 10,86%, opening 0,00%. Medidas intactas
 testes 7/7. Residual: disco/selo funda, boca repouso slab,
 testa palida, queixo fundo largo. Sem S25.
 
+**JAW_OVAL (2026-12-26 noite local sobre `7772346`, Lucas:
+rosto nao redondo, alvo oval):** sonda pos-drive separou o
+disco da funda: e a propria peca (sem `penis_001` some; sem
+`boca_anel` some so o crescente rosa superior; lingua/mouth/
+SuckMark nao mudam) -- selo inferior ja recolhido pelo
+ANEL_PERFIL, teto conhecido, sem placa nova. Medido
+`skin.face.003` meia-largura: queixo1525:46 mandibula1550:55
+boca1575:67 bochecha1625:74. Bloco final: campo -X ate
+16 mm so no terco baixo frontal (pico y1540-1590, gate
+z45-85, zero bochecha/olho), cantos do fundo do queixo sobem
+ate 10 mm (arco, centro intacto, nunca avanca),
+boca.fonte/olho/nariz travados, blush conforma, slab cabelo
+0,5x. Sem gate z a mandibula estreitada expunha a peca na
+media perfil (lasca marrom, varA/B/C 10-22 mm rejeitadas;
+varF/G dose maior com gate z: lasca volta). -> GLB
+`3011411a`; gate rebake A=0,22 byte-identico,
+`HF_JAW_OVAL=0` reproduz `cb7a5f51` (`7772346`). Folha:
+mandibula/queixo afunilam oval sem esqueletico; diff neutra
+1,30%, media frente 2,74%, funda frente 3,02%, opening
+0,00%. Medidas intactas, testes 7/7. Residual: disco/selo
+funda (peca), boca repouso slab, blush grande, testa palida,
+triangulo marrom pequeno media perfil. Sem S25.
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:
