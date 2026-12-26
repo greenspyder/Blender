@@ -10003,6 +10003,97 @@ if E("JAW_CONNECT", 1.0):
 
 
 
+# JAW_OVAL2 (2026-12-26, Lucas sobre 66fbf72: queixo/mandibula
+# desconectados, rosto nao redondo; JAW_CONNECT foi sutil
+# 0,66-1,69% e nao contou). Sonda xmax(y) skin.face.003 em
+# 66fbf72: coluna 33,9@1540 34,9@1550 34,1@1560 36,5@1570,
+# salto 47,3@1580 48,6@1590 54,1@1600 59,4@1610 62,6@1630 =
+# queixo estreito desconectado da bochecha larga (FACE_SHORT2
+# comprimiu o terco baixo sem reconstruir a curva de largura).
+# Superficie unica: remapeia xmax(y) p/ oval convexa continua
+# (Catmull-Rom nas razoes): 35@1540 38@1550 41@1560 44@1570
+# 47,5@1580 50@1590 53@1600 56@1610 58@1620 59@1630 58,5@1640
+# 57@1650 55,5@1660 55@1670 -- preenche a coluna do queixo,
+# recolhe o pico da bochecha (buchechuda), passos ~3mm/10mm
+# decrescendo, sem plato/salto/escada. Fundo do queixo disco
+# chato vira arco: laterais do fundo sobem 10mm (centro fica,
+# queixo presente sem avancar/alargar a base). boca.fonte/
+# lips/mouth/olho intocados, contato/selo runtime.
+# HF_JAW_OVAL2=0 reproduz 66fbf72 (ac1d652a).
+if E("JAW_OVAL2", 1.0):
+    _dose116 = E("JAW_OVAL2_DOSE", 1.0)
+    _ys116 = np.array([1536, 1540, 1550, 1560, 1570, 1580, 1590,
+                       1600, 1610, 1620, 1630, 1640, 1650, 1660,
+                       1670, 1685], float)
+    _cur116 = np.array([34.5, 33.9, 34.9, 34.1, 36.5, 47.3, 48.6,
+                        54.1, 59.4, 61.3, 62.6, 62.2, 59.9, 57.3,
+                        57.2, 57.6])
+    _tgt116 = np.array([34.5, 35.0, 38.0, 41.0, 44.0, 47.5, 50.0,
+                        53.0, 56.0, 58.0, 59.0, 58.5, 57.0, 55.5,
+                        55.0, 56.0])
+    _r116 = 1 + (_tgt116 / _cur116 - 1) * _dose116
+    for _mp116 in g["meshes"][HEAD]["primitives"]:
+        _mn116 = g["materials"][_mp116["material"]].get(
+            "name", "") if "material" in _mp116 else ""
+        if _mn116 not in ("skin.face.003", "skin.face.004",
+                          "rosto.blush"):
+            continue
+        _p116 = acc(_mp116["attributes"]["POSITION"]).astype(np.float64)
+        _mm116 = _p116 * 1000.0
+        _orig116 = _mm116.copy()
+        _x116 = np.interp(_mm116[:, 1], _ys116,
+                          np.arange(len(_ys116)))
+        _i116 = np.clip(np.floor(_x116).astype(int), 0,
+                        len(_ys116) - 2)
+        _t116 = _x116 - _i116
+        _rr116 = np.concatenate([[_r116[0]], _r116, [_r116[-1]]])
+        _f116 = 0.5 * ((2 * _rr116[_i116 + 1])
+                       + (-_rr116[_i116] + _rr116[_i116 + 2]) * _t116
+                       + (2 * _rr116[_i116] - 5 * _rr116[_i116 + 1]
+                          + 4 * _rr116[_i116 + 2]
+                          - _rr116[_i116 + 3]) * _t116 ** 2
+                       + (-_rr116[_i116] + 3 * _rr116[_i116 + 1]
+                          - 3 * _rr116[_i116 + 2]
+                          + _rr116[_i116 + 3]) * _t116 ** 3)
+        _f116 = np.where(_mm116[:, 1] <= _ys116[0], _r116[0],
+                         np.where(_mm116[:, 1] >= _ys116[-1], 1.0,
+                                  _f116))
+        _mm116[:, 0] = _mm116[:, 0] * _f116
+        _arc116 = (10.0 * _dose116 * ss(10, 32, np.abs(_orig116[:, 0]))
+                   * (1 - ss(1546, 1574, _orig116[:, 1]))
+                   * ss(28, 52, _orig116[:, 2]))
+        _mm116[:, 1] += _arc116
+        _diag116 = _dose116 * (
+            -11.0 * ss(68, 102, _orig116[:, 2])
+            * (1 - ss(14, 34, np.abs(_orig116[:, 0])))
+            * (1 - ss(1558, 1586, _orig116[:, 1]))
+            + 9.0 * (1 - ss(18, 55, _orig116[:, 2]))
+            * (1 - ss(1548, 1580, _orig116[:, 1]))
+            * ss(8, 30, np.abs(_orig116[:, 0])))
+        _mm116[:, 1] += _diag116
+        _p2116 = _mm116 / 1000.0
+        _disp116 = np.linalg.norm(_mm116 - _orig116, axis=1)
+        write_acc(_mp116["attributes"]["POSITION"], _p2116.astype("f4"))
+        if "indices" in _mp116 and "NORMAL" in _mp116["attributes"]:
+            _idx116 = acc(_mp116["indices"]).ravel().astype(np.int64)
+            _fn116 = np.cross(_p2116[_idx116[1::3]] - _p2116[_idx116[0::3]],
+                              _p2116[_idx116[2::3]] - _p2116[_idx116[0::3]])
+            _nn116 = np.zeros_like(_p2116)
+            np.add.at(_nn116, _idx116[0::3], _fn116)
+            np.add.at(_nn116, _idx116[1::3], _fn116)
+            np.add.at(_nn116, _idx116[2::3], _fn116)
+            _ln116 = np.linalg.norm(_nn116, axis=1, keepdims=True)
+            _nn116 /= np.maximum(_ln116, 1e-12)
+            _on116 = acc(_mp116["attributes"]["NORMAL"]).astype(np.float64)
+            _use116 = (_ln116[:, 0] > 1e-9) & (_disp116 > 0.3)
+            _on116[_use116] = _nn116[_use116]
+            write_acc(_mp116["attributes"]["NORMAL"], _on116.astype("f4"))
+        print("JAW_OVAL2", _mn116, "xmax",
+              round(float(np.abs(_orig116[:, 0]).max()), 1), "->",
+              round(float(np.abs(_mm116[:, 0]).max()), 1),
+              "disp_max_mm", round(float(_disp116.max()), 1))
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

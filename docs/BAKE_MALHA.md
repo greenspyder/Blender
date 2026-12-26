@@ -3583,3 +3583,33 @@ dobra 90/2,48 shaft_r 28,53, testes 7/7 FAILURES 0.
 Residual: placa lateral da bochecha perfil, slab cabelo sob
 mandibula, boca slab repouso, notch funda, pontos sob olho,
 selo assimetrico/disco. Sem S25, 0.1 aberto.
+
+JAW_OVAL2 (2026-12-26 mandibula-unica sobre 66fbf72, Lucas
+autorizou a ponta: queixo/mandibula desconectados, rosto
+nao redondo; JAW_CONNECT foi sutil 0,66-1,69% e nao
+contou). Sonda xmax(y) skin.face.003 em 66fbf72: coluna
+33,9@1540 34,9@1550 34,1@1560 36,5@1570, salto 47,3@1580
+48,6@1590 54,1@1600 59,4@1610 62,6@1630 (FACE_SHORT2
+comprimiu o terco baixo sem reconstruir a curva). Bloco
+final fix_face_source_005hf.py: remapeia xmax(y) p/ oval
+convexa continua (Catmull-Rom nas razoes) 35@1540 38@1550
+41@1560 44@1570 47,5@1580 50@1590 53@1600 56@1610 58@1620
+59@1630 58,5@1640 57@1650 55,5@1660 55@1670 -- preenche a
+coluna do queixo, recolhe o pico da bochecha, sem
+plato/salto/escada; fundo do queixo disco chato vira arco
+(laterais sobem 10 mm, centro fica); diagonal do perfil
+(frente do queixo desce 11 mm, underside traseira sobe
+9 mm). boca.fonte/lips/mouth/olho intocados, contato
+runtime, queixo nao avanca nem alarga a base. Variantes:
+dose1,0 entrou; dose1,6 rejeitada (queixo pontudo/longo,
+bochecha estreita demais, menos redondo). GLB `915cc37d`;
+gate A=0,22 rebake default byte-identico e
+HF_JAW_OVAL2=0 reproduz `ac1d652a` (66fbf72) cmp limpo.
+Diff>12: neutra frente 0,85% perfil 1,08% 3-4 1,09%,
+media frente 1,30% perfil 1,96%, funda frente 1,31%
+perfil 0,99%, retirada perfil 1,07%, raio-X 0,44%,
+opening 0,00%. Medidas funda 151,0 media 104,7 retirada
+45,9 lateral 0,02 dobra 90/2,48 shaft_r 28,53. Residual:
+placa lateral da bochecha perfil, slab cabelo sob
+mandibula, boca slab repouso, notch funda, pontos sob
+olho, selo assimetrico/disco. Sem S25, 0.1 aberto.
