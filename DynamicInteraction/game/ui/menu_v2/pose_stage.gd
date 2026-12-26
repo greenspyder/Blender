@@ -415,12 +415,32 @@ func _blow_frame_basis(piece: PackedVector3Array, lips: PackedVector3Array) -> D
 			nacc += 1
 	var pcen := _vmean(piece)
 	var origin := acc / float(nacc) if nacc > 8 else pcen + axis * ((lip_c - pcen).dot(axis))
+	# Centro da secao da haste NO PLANO LABIAL (2026-12-26): a media
+	# esferica de 60 mm incluia a parte dobrada interna e enviesava
+	# o origin -13,7 mm lateral na funda (anel rosa deslocado da
+	# secao na frontal; media -5,5, retirada +4,1). Fatia fina no
+	# eixo em torno do lip_c le so o anel da haste que cruza a
+	# boca. So rim/sleeve/selo usam seal_c: trocar o origin global
+	# quebrou canal/pin (perfil funda virou lamina, folha
+	# calibra-conjunto vSlab rejeitada). SEAL_CENTER=0 = origin.
+	var seal_c := origin
+	if OS.get_environment("SEAL_CENTER") != "0":
+		var sacc := Vector3.ZERO
+		var sn := 0
+		for pp in piece:
+			var rel := pp - lip_c
+			var along := rel.dot(axis)
+			if absf(along) < 0.012 and (rel - axis * along).length() < 0.045:
+				sacc += pp
+				sn += 1
+		if sn > 8:
+			seal_c = sacc / float(sn)
 	var side := axis.cross(Vector3.UP)
 	if side.length() < 0.2:
 		side = axis.cross(Vector3.RIGHT)
 	side = side.normalized()
 	var upv := side.cross(axis).normalized()
-	return {"axis": axis, "origin": origin, "side": side, "up": upv, "lip_c": lip_c}
+	return {"axis": axis, "origin": origin, "side": side, "up": upv, "lip_c": lip_c, "seal_c": seal_c}
 
 
 func _blow_shaft_bins(piece: PackedVector3Array, fr: Dictionary, along_c := 0.0) -> Array:
@@ -1189,13 +1209,16 @@ func _blow_centerline(piece: PackedVector3Array, fr: Dictionary) -> Array:
 	var axis: Vector3 = fr["axis"]
 	var origin: Vector3 = fr["origin"]
 	var out: Array = []
+	# CL_BIN_MM: meia-largura da fatia (default 20 legado). Fatia
+	# larga mistura a parte dobrada interna no centroide da boca.
+	var cl_hw := (float(OS.get_environment("CL_BIN_MM")) / 1000.0) if OS.get_environment("CL_BIN_MM") != "" else 0.02
 	for bi in range(-5, 9):
 		var a0 := float(bi) * 0.02
 		var acc := Vector3.ZERO
 		var cnt := 0
 		for pp in piece:
 			var al := (pp - origin).dot(axis)
-			if absf(al - a0) <= 0.02:
+			if absf(al - a0) <= cl_hw:
 				acc += pp
 				cnt += 1
 		var center := origin + axis * a0
@@ -1205,7 +1228,7 @@ func _blow_centerline(piece: PackedVector3Array, fr: Dictionary) -> Array:
 		var rads: Array = []
 		for pp in piece:
 			var al2 := (pp - origin).dot(axis)
-			if absf(al2 - a0) <= 0.02:
+			if absf(al2 - a0) <= cl_hw:
 				var rad := pp - center
 				rad = rad - axis * rad.dot(axis)
 				rads.append(rad.length())
@@ -2194,7 +2217,10 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	var rim_cam := float(rim_cam_env) if rim_cam_env != "" else 0.0 # noite2: deslocar p/ camera soltava o arco da bochecha
 	var rim_out_env := OS.get_environment("RIM_OUT")
 	var rim_out := float(rim_out_env) if rim_out_env != "" else 0.006 # noite2: 0.020 projetava o rim p/ fora do plano labial
-	var rim_c: Vector3 = origin - axis * (rim_out + 0.003 * maxf(lip_pull, 0.0)) + cam_radial0 * ring_r * rim_cam
+	# Rim/sleeve/lingua/saliva ancoram em seal_c (secao real no
+	# plano labial); canal/pin seguem no origin legado.
+	var seal_c: Vector3 = fr.get("seal_c", origin)
+	var rim_c: Vector3 = seal_c - axis * (rim_out + 0.003 * maxf(lip_pull, 0.0)) + cam_radial0 * ring_r * rim_cam
 	_lip_ring.visible = rim_on
 	_lip_ring.global_transform = Transform3D(rim_basis, rim_c)
 	# Manga rim->rosto + fundo (2026-12-23): preenche o vao onde o
@@ -2309,7 +2335,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		var seal_up := seal_right.cross(cam_dir0).normalized()
 		_lip_seal.global_transform = Transform3D(
 			Basis(seal_right * ring_r * 1.55 * seal_s, seal_up * ring_r * 1.38 * seal_s, cam_dir0 * 0.006),
-			origin - axis * ring_r * (float(OS.get_environment("SEAL_AXIS")) if OS.get_environment("SEAL_AXIS") != "" else 0.25) + cam_radial0 * ring_r * seal_cam + seal_right * ring_r * (float(OS.get_environment("SEAL_RIGHT")) if OS.get_environment("SEAL_RIGHT") != "" else 0.0) + upv * ring_r * (float(OS.get_environment("SEAL_UP")) if OS.get_environment("SEAL_UP") != "" else 0.0))
+			seal_c - axis * ring_r * (float(OS.get_environment("SEAL_AXIS")) if OS.get_environment("SEAL_AXIS") != "" else 0.25) + cam_radial0 * ring_r * seal_cam + seal_right * ring_r * (float(OS.get_environment("SEAL_RIGHT")) if OS.get_environment("SEAL_RIGHT") != "" else 0.0) + upv * ring_r * (float(OS.get_environment("SEAL_UP")) if OS.get_environment("SEAL_UP") != "" else 0.0))
 	elif _lip_seal != null:
 		_lip_seal.visible = false
 	if _clavicle.size() == 2 and _skeleton != null:

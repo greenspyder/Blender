@@ -8019,6 +8019,92 @@ if E("FACE_SLIM2", 1.0):
     _recompute_normals96(_mp96)
 
 
+# CALIBRA_CONJUNTO (2026-12-26, julgamento de Lucas sobre
+# 43dcdd0: "quase la redondinha muito bochechuda/testa larga
+# reduzir sem perder redondo; sem queixo melhorar boca"):
+# slim3 diferenciado (testa 5 mm banda alta, bochecha 4 mm
+# banda media, trim frontal 0,3x; total ~20-21 mm com queixo
+# presente a proporcao segura o redondo que o slim unico de
+# 20 mm perdia; dose forte testa7/bochecha6/queixo11/boca
+# x0,88 alonga e perde o redondinho -- teto), queixo2 desce
+# +8 mm e ponta +3 mm z (teto
+# ~123,8 < labios 134), boca x0,90 sobre o x0,78 (total
+# ~0,70; centro/z intactos). Doses por env p/ variante:
+# HF_SLIM3_TESTA_MM/HF_SLIM3_BOCHECHA_MM/HF_CHIN2_MM/
+# HF_MOUTH2_X. HF_FACE_SLIM3=0 HF_CHIN2=0 HF_MOUTH_NARROW2=0
+# reproduz 43dcdd0 (404dce21).
+if E("FACE_SLIM3", 1.0):
+    _mp97 = g["meshes"][HEAD]["primitives"][0]
+    assert g["materials"][_mp97["material"]].get(
+        "name") == "skin.face.003"
+    _mm97 = acc(_mp97["attributes"]["POSITION"]).astype(
+        np.float64) * 1000.0
+    _ax97 = np.abs(_mm97[:, 0])
+    _lat97 = ss(30.0, 72.0, _ax97) ** 1.5
+    _testa97 = (ss(1635.0, 1675.0, _mm97[:, 1])
+                * (1 - ss(1728.0, 1760.0, _mm97[:, 1])))
+    _boch97 = (ss(1535.0, 1575.0, _mm97[:, 1])
+               * (1 - ss(1620.0, 1660.0, _mm97[:, 1])))
+    _dose_t97 = E("SLIM3_TESTA_MM", 5.0)
+    _dose_b97 = E("SLIM3_BOCHECHA_MM", 4.0)
+    _new97 = _mm97.copy()
+    _new97[:, 0] -= np.sign(_mm97[:, 0]) * _lat97 * (
+        _dose_t97 * _testa97 + _dose_b97 * _boch97)
+    _new97[:, 2] -= _dose_b97 * 0.3 * _boch97 * _lat97 \
+        * ss(30.0, 70.0, _mm97[:, 2])
+    print("FACE_SLIM3 testa", _dose_t97, "bochecha", _dose_b97,
+          "xmax", round(float(_ax97.max()), 1), "->",
+          round(float(np.abs(_new97[:, 0]).max()), 1))
+    write_acc(_mp97["attributes"]["POSITION"],
+              (_new97 / 1000.0).astype("f4"))
+    _recompute_normals96(_mp97)
+if E("CHIN2", 1.0):
+    _dose_c97 = E("CHIN2_MM", 8.0)
+    for _mp97 in g["meshes"][HEAD]["primitives"]:
+        _mn97 = g["materials"][_mp97["material"]].get("name", "") \
+            if "material" in _mp97 else ""
+        if _mn97 not in ("skin.face.003", "skin.face.004"):
+            continue
+        _mm97 = acc(_mp97["attributes"]["POSITION"]).astype(
+            np.float64) * 1000.0
+        _ax97 = np.abs(_mm97[:, 0])
+        _low97 = 1 - ss(1550.0, 1588.0, _mm97[:, 1])
+        _front97 = ss(-10.0, 55.0, _mm97[:, 2])
+        _cen97 = 1 - ss(24.0, 58.0, _ax97)
+        _new97 = _mm97.copy()
+        _new97[:, 1] -= _dose_c97 * _low97 ** 1.3 * _front97 \
+            * (0.35 + 0.65 * _cen97)
+        _new97[:, 2] += 3.0 * _low97 ** 1.5 * _cen97 \
+            * ss(70.0, 110.0, _mm97[:, 2])
+        _jaw97 = (ss(16.0, 38.0, _ax97)
+                  * (1 - ss(48.0, 68.0, _ax97))
+                  * (1 - ss(1560.0, 1595.0, _mm97[:, 1]))
+                  * ss(1510.0, 1545.0, _mm97[:, 1]) * _front97)
+        _new97[:, 0] += np.sign(_mm97[:, 0]) * 2.0 * _jaw97
+        print("CHIN2", _mn97, "dose", _dose_c97, "ymin",
+              round(float(_mm97[:, 1].min()), 1), "->",
+              round(float(_new97[:, 1].min()), 1))
+        write_acc(_mp97["attributes"]["POSITION"],
+                  (_new97 / 1000.0).astype("f4"))
+        _recompute_normals96(_mp97)
+if E("MOUTH_NARROW2", 1.0):
+    _fx97 = E("MOUTH2_X", 0.90)
+    for _mesh97 in g["meshes"]:
+        if _mesh97.get("name") != "boca.fonte":
+            continue
+        for _mp97 in _mesh97["primitives"]:
+            _mm97 = acc(_mp97["attributes"]["POSITION"]).astype(
+                np.float64) * 1000.0
+            _mm97[:, 0] *= _fx97
+            write_acc(_mp97["attributes"]["POSITION"],
+                      (_mm97 / 1000.0).astype("f4"))
+            for _t97 in _mp97.get("targets", []):
+                _d97 = acc(_t97["POSITION"]).astype(np.float64)
+                _d97[:, 0] *= _fx97
+                write_acc(_t97["POSITION"], _d97.astype("f4"))
+    print("MOUTH_NARROW2 x", _fx97, "centro/z intactos")
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

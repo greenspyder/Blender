@@ -3050,6 +3050,30 @@ selo deslocado (origin enviesado -13,7 mm lateral na funda),
 orelha palida, opening prateleira/linha/coxa/maos. Sem S25,
 0.1 aberto.
 
+CALIBRA_CONJUNTO (2026-12-26, julgamento de Lucas sobre
+`43dcdd0`: "quase la redondinha muito bochechuda/testa larga
+reduzir sem perder redondo; sem queixo melhorar boca"):
+FACE_SLIM3 diferenciado testa 5 mm banda alta + bochecha
+4 mm banda media (xmax 71,1->68,8), CHIN2 desce +8 mm
+(ymin 1541,1->1533,1) ponta +3 mm z sob teto 123,8 <
+labios 134, MOUTH_NARROW2 x0,90 sobre x0,78 (total ~0,70,
+centro/z intactos). Dose forte testa7/bochecha6/queixo11/
+boca x0,88 alonga e perde o redondinho -- teto. Runtime:
+rim/sleeve/selo ancoram em seal_c (centro da secao da haste
+no plano labial, fatia no eixo; SEAL_CENTER=0 volta ao
+origin); trocar o origin global quebrou canal/pin (perfil
+funda lamina) e fatia centerline CL_BIN_MM=8 nao ganhou
+(dentes mais expostos) -- tetos. Sonda esconder provou anel
+rosa funda frontal e malha pinada, nao standin runtime.
+-> GLB `a13310bf`; gate A=0,22 tres flags 0 reproduzem
+`404dce21` (`43dcdd0`) byte-identico. Medidas funda 151,0
+media 104,7 retirada 45,9 lateral 0,02 dobra 90/2,48
+shaft_r 28,53, peca dentro invisivel comum/raio-X legivel,
+opening diff 0,00%, testes 7/7. Residual: faixa palida/
+rugas boca-queixo, placa perfil blow, focinho, anel funda
+frontal deslocado (pin/centerline), orelha palida, opening
+prateleira/linha/coxa/maos. Sem S25, 0.1 aberto.
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:
