@@ -3461,3 +3461,25 @@ lateral 0,02 dobra 90/2,48 shaft_r 28,53, testes 7/7.
 Residual: boca slab repouso, notch preto funda, pontos
 sob olho, placa inferior perfil/franja sob mandibula.
 Sem S25, 0.1 aberto.
+
+LOWER_SLIM (2026-12-26 placa-inferior sobre 3d091ff, Lucas:
+rosto gordo embaixo, reduzir terco inferior sem alargar
+queixo dos lados, manter redondo). Bloco final
+fix_face_source_005hf.py: inset lateral gaussiano y1562
+sigma34, 9 mm, skin.face.003/.004, centro queixo |x|<18
+preservado, largura baixa y1540-1590 61,5->55,0 mm, maxima
+67,1->65,5, lift papada leve. Variantes: 6 mm ganho menor,
+9 mm entrou; grade inferior y1498-1556 rejeitada (fitas/
+espinhos no pescoco), tuck cascas menores sutil (<=0,28%).
+Runtime: fade COL_FWD sob o labio (dono do notch preto
+provado por sonda COL_FWD_MM=0; media 371->41 px pretos,
+funda residual). GLB `d9e1837a`; gate A=0,22 rebake
+default byte-identico 2x e HF_LOWER_SLIM=0 reproduz
+`1ddfefff` (3d091ff) cmp limpo. Diff>12: neutra frente
+0,97% 3-4 1,25% perfil 0,35%, blow frente media 2,19%
+funda 1,67%, perfil 1,14-1,46%, retirada 1,23%, raio-X
+0,50%, opening 0,00%. Medidas funda 151,0 media 104,7
+retirada 45,9 lateral 0,02 dobra 90/2,48 shaft_r 28,53,
+testes 7/7 FAILURES 0. Residual: notch funda, boca slab
+repouso, pontos sob olho, placa/franja inferior perfil,
+slab cabelo. Sem S25, 0.1 aberto.

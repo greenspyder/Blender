@@ -9701,6 +9701,43 @@ def _temple_retopo110():
 if E("TEMPLE_RETOPO", 1.0):
     _temple_retopo110()
 
+# LOWER_SLIM (2026-12-26, Lucas: rosto gordo embaixo; reduzir
+# terco inferior sem alargar queixo dos lados, manter redondo,
+# sem taper esqueletico). Geometria pura: inset lateral
+# gaussiano y1562 sigma34 (9 mm) nas cascas skin.face.003/.004,
+# centro do queixo |x|<18 preservado, largura maxima da
+# bochecha (y>1610) quase intacta (67,1->65,5), largura baixa
+# y1540-1590 61,5->55,0 mm, leve lift papada. Variantes
+# renderizadas: 6 mm ganho menor; 9 mm entrou (neutra frente/
+# 3-4 terco inferior menos gordo, queixo redondo presente,
+# blow media/funda sem esqueletizar). Contato/selo runtime;
+# boca.fonte/olho intocados. HF_LOWER_SLIM=0 reproduz 3d091ff
+# (1ddfefff). Dose: HF_LOWER_SLIM_MM.
+def _lower_slim111():
+    _mm111 = E("LOWER_SLIM_MM", 9.0)
+    for _mp111 in g["meshes"][HEAD]["primitives"]:
+        _mn111 = g["materials"][_mp111["material"]].get(
+            "name", "") if "material" in _mp111 else ""
+        if _mn111 not in ("skin.face.003", "skin.face.004"):
+            continue
+        _p111 = acc(_mp111["attributes"]["POSITION"]).astype(
+            np.float64) * 1000.0
+        _ax111 = np.abs(_p111[:, 0])
+        _w111 = (ss(18, 38, _ax111)
+                 * np.exp(-0.5 * ((_p111[:, 1] - 1562.0) / 34.0) ** 2)
+                 * (1 - 0.55 * ss(88, 112, _p111[:, 2]))
+                 * ss(1508, 1532, _p111[:, 1]))
+        _p111[:, 0] -= np.sign(_p111[:, 0]) * _mm111 * _w111
+        _p111[:, 1] += 0.18 * _mm111 * _w111 * ss(1580, 1540, _p111[:, 1])
+        _mp111["attributes"]["POSITION"] = add_acc(
+            (_p111 / 1000.0).astype("f4"), "VEC3", 5126)
+        print("LOWER_SLIM", _mn111, "moved",
+              int((_w111 > 0.05).sum()))
+
+
+if E("LOWER_SLIM", 1.0):
+    _lower_slim111()
+
 
 
 # 5. Validate every accessor and write output GLB.

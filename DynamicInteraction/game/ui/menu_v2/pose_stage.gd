@@ -1478,7 +1478,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 					var _al_f := smoothstep(-0.030, -0.002, along) * (1.0 - smoothstep(0.075, 0.100, along))
 					var _cf_push := maxf(0.0, seal_r + _cf - r) if _cf_onesided else (seal_r + _cf - r)
 					disp[vi] = _cdir * _cf_push * deep_gate * _up_f * _al_f * _r_in + _pap_disp \
-						- axis * col_fwd * fwd_gate * _up_f * _al_f * _r_in \
+						- axis * col_fwd * fwd_gate * _up_f * _al_f * _r_in * (smoothstep(-0.034, -0.020, _up_rel_face) if OS.get_environment("COL_FWD_DOWN") != "0" else 1.0) \
 						* exp(-pow((r - seal_r) / 0.034, 2.0))
 					pinned[vi] = 1 if _r_in > 0.5 else 0
 				else:
@@ -1501,7 +1501,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 			var _al_f2 := smoothstep(-0.030, -0.002, along) * (1.0 - smoothstep(0.075, 0.100, along))
 			var _r_out := 1.0 - smoothstep(seal_r + 0.003, seal_r + 0.025, r)
 			disp[vi] = _cdir2 * _cf2_eff * deep_gate * _up_f2 * _al_f2 * _r_out + _pap_disp \
-				- axis * col_fwd * fwd_gate * _up_f2 * _al_f2 * _r_out \
+				- axis * col_fwd * fwd_gate * _up_f2 * _al_f2 * _r_out * (smoothstep(-0.034, -0.020, _up_rel_face) if OS.get_environment("COL_FWD_DOWN") != "0" else 1.0) \
 				* exp(-pow((r - seal_r) / 0.034, 2.0))
 			pinned[vi] = 1
 			continue
@@ -1521,7 +1521,7 @@ func _blow_cavity(src: PackedVector3Array, bones: PackedInt32Array, weights: Pac
 				var taper: float = 0.006 * fall * smoothstep(0.020, 0.120, absf(lat)) # malha38: taper suave, sem degrau na bochecha
 				var chin_gate := smoothstep(-0.095, -0.045, rel.dot(upv))
 				disp[vi] = ((radial / r - upv * 1.0) * bulge + axis * cheek_follow) * fall * chin_gate - side * signf(lat) * taper * chin_gate + _pap_disp \
-					- axis * col_fwd * fwd_gate * fall * chin_gate \
+					- axis * col_fwd * fwd_gate * fall * chin_gate * (smoothstep(-0.034, -0.020, rel.dot(upv)) if OS.get_environment("COL_FWD_DOWN") != "0" else 1.0) \
 					* exp(-pow((r - seal_r) / 0.034, 2.0))
 				pinned[vi] = 1 # olhos23: difusao achatava o bulge, silhueta nao seguia
 			continue
