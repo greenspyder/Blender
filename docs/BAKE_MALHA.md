@@ -2887,6 +2887,30 @@ prateleira opening, mancha coxa, maos espalhadas. Sem S25,
 0.1 aberto.
 
 
+**PROFILE_ARC (2026-12-26 noite local sobre `95b774e`, Lucas:
+perfil boca aberta bem feio, placa/focinho; fila placa lateral
+bochecha perfil blow + perfil placa/focinho):** medido parede
+frontal quase vertical z120-136 testa->boca, ponta do nariz
+z110 afundada atras da parede, lips z134. Superficie coerente
+do perfil na fonte: ponta avanca 9 mm na pele (y1622), focinho
+lateral recolhe 14 mm (y1592, |x|14-78), bochecha lateral
+recolhe 8 mm (y1635), testa inclina -7 mm; centro da boca
+intocado, `boca.fonte`/lips nao movem nem recolore, queixo nao
+avanca, contato runtime intacto, blush conforma 0,9x, normais
+recalculadas. Variantes base limpa: pA 8/8/4/4 menor, pB
+12/14/8/7 nariz pontudo, pD 9/14/8/7 vence (diff neutra perfil
+1,17% frente 0,32% 3/4 0,68% media perfil 2,93% funda perfil
+3,03% opening 0,00%).
+-> GLB `354ef56e`; gate rebake A=0,22 byte-identico,
+`HF_PROFILE_ARC=0` reproduz `c0b6642e` (`95b774e`)
+byte-identico. Medidas intactas (funda 151,0 media 104,7
+retirada 45,9 lateral 0,05 dobra 90/2,49 shaft_r 28,87),
+testes 7/7. Residual: disco/selo funda, placa facetada
+bochecha perfil blow, boca repouso slab, orelha palida 3/4,
+rosto ainda nao redondo, prateleira opening, mancha coxa,
+maos espalhadas. Sem S25, 0.1 aberto.
+
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:

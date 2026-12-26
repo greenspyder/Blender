@@ -7487,6 +7487,83 @@ if E("CHEEK_ARC", 1.0):
                   "dxmax_mm", round(float(np.abs(_dx89).max()), 1))
 
 
+# PROFILE_ARC (2026-12-26 noite local sobre 95b774e, Lucas:
+# perfil boca aberta bem feio, rosto placa/focinho; fila placa
+# lateral bochecha perfil blow + perfil placa/focinho).
+# Medido pos-CHEEK_ARC skin.face.003: parede frontal quase
+# vertical z120-136 da testa (y1680-1720) a boca (y1580-1620),
+# ponta do nariz z110 afundada atras da parede, lips z134 --
+# focinho/placa, nariz nao existe no perfil. Superficie
+# coerente do perfil na malha fonte: ponta avanca 9 mm na pele
+# (gaussiana y1622 sigx13 sigy14), focinho lateral recolhe
+# 14 mm (y1592 sig26, |x|14-78), bochecha lateral recolhe
+# 8 mm (y1635 sig35, |x|30-82), testa inclina -7 mm
+# (y1675-1780); so frontal z>60. Centro da boca intocado:
+# boca.fonte/lips/mouth/dentes/lingua/canal nao movem nem
+# recolore, queixo nao avanca, selo/contato runtime intactos;
+# blush conforma 0,9x, normais da pele recalculadas. Variantes
+# da base limpa: pA 8/8/4/4 ganho menor, pB 12/14/8/7 nariz
+# pontudo, pD 9/14/8/7 vence (diff neutra perfil 1,17%
+# frente 0,32% 3/4 0,68% media perfil 2,92% funda perfil
+# 3,03% opening 0,00%, shaft_r 28,87 intacto).
+# PROFILE_ARC=0 reproduz 95b774e (c0b6642e).
+if E("PROFILE_ARC", 1.0):
+    _nose90 = E("PROFILE_ARC_NOSE", 9.0)
+    _muz90 = E("PROFILE_ARC_MUZZLE", 14.0)
+    _chk90 = E("PROFILE_ARC_CHEEK", 8.0)
+    _fore90 = E("PROFILE_ARC_FORE", 7.0)
+    def _dz90(_mm):
+        _ax90 = np.abs(_mm[:, 0])
+        _d90 = _nose90 * np.exp(-(_mm[:, 0] / 13.0) ** 2) \
+            * np.exp(-((_mm[:, 1] - 1622.0) / 14.0) ** 2)
+        _d90 -= _muz90 * ss(14.0, 34.0, _ax90) \
+            * (1 - ss(58.0, 78.0, _ax90)) \
+            * np.exp(-((_mm[:, 1] - 1592.0) / 26.0) ** 2)
+        _d90 -= _chk90 * ss(30.0, 50.0, _ax90) \
+            * (1 - ss(65.0, 82.0, _ax90)) \
+            * np.exp(-((_mm[:, 1] - 1635.0) / 35.0) ** 2)
+        _d90 -= _fore90 * ss(1675.0, 1710.0, _mm[:, 1]) \
+            * (1 - ss(1745.0, 1780.0, _mm[:, 1])) \
+            * (1 - ss(45.0, 65.0, _ax90))
+        return _d90 * ss(60.0, 95.0, _mm[:, 2])
+    for _mi90, _mesh90 in enumerate(g["meshes"]):
+        for _mp90 in _mesh90["primitives"]:
+            _mn90 = g["materials"][_mp90["material"]].get("name", "") \
+                if "material" in _mp90 else ""
+            _k90 = 0.0
+            if _mi90 == HEAD and _mn90 == "skin.face.003":
+                _k90 = 1.0
+            elif _mi90 == HEAD and _mn90 == "rosto.blush":
+                _k90 = 0.9
+            if not _k90:
+                continue
+            _p90 = acc(_mp90["attributes"]["POSITION"]).astype(np.float64)
+            _d90 = _dz90(_p90 * 1000.0) * _k90
+            _p90[:, 2] += _d90 / 1000.0
+            write_acc(_mp90["attributes"]["POSITION"],
+                      _p90.astype("f4"))
+            if _mn90 == "skin.face.003" and "indices" in _mp90:
+                _idx90 = acc(_mp90["indices"]).ravel().astype(np.int64)
+                _fn90 = np.cross(_p90[_idx90[1::3]] - _p90[_idx90[0::3]],
+                                 _p90[_idx90[2::3]] - _p90[_idx90[0::3]])
+                _nn90 = np.zeros_like(_p90)
+                np.add.at(_nn90, _idx90[0::3], _fn90)
+                np.add.at(_nn90, _idx90[1::3], _fn90)
+                np.add.at(_nn90, _idx90[2::3], _fn90)
+                _ln90 = np.linalg.norm(_nn90, axis=1, keepdims=True)
+                _nn90 /= np.maximum(_ln90, 1e-12)
+                _on90 = acc(_mp90["attributes"]["NORMAL"]).astype(np.float64)
+                _use90 = _ln90[:, 0] > 1e-9
+                _on90[_use90] = _nn90[_use90]
+                write_acc(_mp90["attributes"]["NORMAL"],
+                          _on90.astype("f4"))
+                print("PROFILE_ARC normals", int(_use90.sum()))
+            print("PROFILE_ARC", _mi90, _mn90, "k", _k90,
+                  "dzmin_mm", round(float(_d90.min()), 1),
+                  "dzmax_mm", round(float(_d90.max()), 1))
+
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
