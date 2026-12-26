@@ -2373,6 +2373,29 @@ byte-identico 2× e ao GLB julgado, `HF_FACE_LIPFRONT=0` reproduz
 parede atras do selo e o degrau do queixo menor; frente larga
 intacta, olho grande. Disco, fenda, barra, cunha, linha rosa e
 cordao seguem residuais.
+**FACE_PLATE (2026-12-25 local sobre `c6e1ea0`, Lucas autorizou a
+ponta: placa/faixas da bochecha no perfil + massa larga redonda,
+sem encolher):** bochecha concava no perfil (zmax 125,7 y1580 /
+113,5 y1620 / 131,0 y1660), faixa rosa G0,83 y1600-1630 contra
+testa G1,0, parede lateral x75-95 cinza-esverdeada escura
+(RGB 0,55/0,58/0,55 em y1660) = placa/faixas; morph
+`bochecha_contato` enchia plato +8,9z na funda; blush alpha 0
+(nao era a placa). Bloco final `HF_FACE_PLATE=1`, largura X
+intacta (`xmax` 94,8): domo convexo largo +13 mm preenchendo o
+concavo (centro x<15 e parede x>75 fora), delta do morph de
+contato escalado 0,7 no mesmo campo (alvo nao volta a plato;
+contato segue runtime), blend RGB da faixa/parede pra pele
+(0,98/0,93/0,88, so clareia; subir so G verdejava), cabelo
+lateral na altura do olho recua 18 mm. `boca.fonte` nao move,
+queixo nao avanca. Integrado sobre `8f5c87b` (FACE_LIPFRONT paralelo) → GLB
+`f7fb8dca`; gate dois sentidos: rebake default `A=0,22`
+byte-identico 2x e ao GLB julgado, `HF_FACE_PLATE=0` reproduz
+`a5bdc547` (`8f5c87b`). Folha:
+placa/faixas bem reduzidas frente/perfil/3-4, selo/disco
+intactos, olho grande marrom intacto; perfil ainda feio, olho
+escondido na funda, disco/fenda seguem residuais. Variantes
+dome7-10/faixa estreita sutis, faixa so-G mancha verde,
+hair24 sem ganho rejeitadas.
 
 ## Depois de trocar o GLB
 

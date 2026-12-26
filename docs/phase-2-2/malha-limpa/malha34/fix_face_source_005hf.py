@@ -5611,6 +5611,89 @@ if E("FACE_LIPFRONT", 1.0):
               "dxmax_mm", round(float(np.abs(_p66[:, 0] - _old66[:, 0]).max() * 1000), 1),
               "z", " ".join(_bands66))
 
+# FACE_PLATE (2026-12-25 local sobre c6e1ea0 autorizado por Lucas:
+# perfil boca aberta feio, massa larga redonda, sem encolher).
+# Diagnostico medido (skin.face.003, GLB c6c12d2f): bochecha
+# concava no perfil -- zmax 125,7 em y1580 (boca), 113,5 em y1620
+# (bochecha), 131,0 em y1660 (testa) = placa/faixas horizontais
+# com faixa rosa COLOR_0 G0,83 em y1600-1630 contra testa G1,0;
+# morph bochecha_contato enche +8,9z/+11,6x em plato y1600-1620
+# na funda e a placa volta; cabelo lateral (x56-102) cobre o olho
+# no perfil funda. Blush alpha 0 (invisivel, nao e a placa).
+# Fonte/bake, largura X intacta: (1) domo convexo largo +z
+# preenchendo o concavo (arco boca-bochecha-testa continuo, sem
+# estreitar; centro x<15 e parede lateral x>75 fora), (2) delta
+# do morph de contato reduzido no mesmo campo (alvo da funda nao
+# volta a plato; contato segue runtime), (3) faixa rosa suavizada
+# coadjuvante, (4) janela do olho: cabelo lateral na altura do
+# olho recua/abre. boca.fonte nao move, queixo nao avanca.
+# HF_FACE_PLATE=0 reproduz 8f5c87b (a5bdc547, com FACE_LIPFRONT).
+if E("FACE_PLATE", 1.0):
+    _dom66 = E("FACE_PLATE_DOME_MM", 13.0)
+    _bnd66 = E("FACE_PLATE_BAND", 0.8)
+    _hai66 = E("FACE_PLATE_HAIR_MM", 18.0)
+    _mor66 = E("FACE_PLATE_MORPH", 0.7)
+    for _mp66 in g["meshes"][HEAD]["primitives"]:
+        _mn66 = g["materials"][_mp66["material"]].get("name", "") \
+            if "material" in _mp66 else ""
+        if _mn66 not in ("skin.face.003", "skin.face.004"):
+            continue
+        _p66 = acc(_mp66["attributes"]["POSITION"]).astype(np.float64)
+        _old66 = _p66.copy()
+        _mm66 = _p66 * 1000.0
+        _ax66 = np.abs(_mm66[:, 0])
+        _w66 = ss(10, 26, _ax66) * (1.0 - ss(66, 88, _ax66)) \
+            * np.exp(-0.5 * ((_ax66 - 40.0) / 27.0) ** 2) \
+            * np.exp(-0.5 * ((_mm66[:, 1] - 1616.0) / 31.0) ** 2) \
+            * ss(55, 92, _mm66[:, 2])
+        _p66[:, 2] += _dom66 / 1000.0 * _w66
+        if np.abs(_p66 - _old66).max() > 0:
+            write_acc(_mp66["attributes"]["POSITION"], _p66.astype("f4"))
+        # Morph de contato: alvo nao volta a plato na funda.
+        _tn66 = g["meshes"][HEAD].get("extras", {}).get("targetNames", [])
+        for _ti66, _tg66 in enumerate(_mp66.get("targets", [])):
+            if _ti66 >= len(_tn66) or _tn66[_ti66] != "bochecha_contato":
+                continue
+            _d66 = acc(_tg66["POSITION"]).astype(np.float64)
+            _d66[:, 2] *= (1.0 - _mor66 * _w66)
+            write_acc(_tg66["POSITION"], _d66.astype("f4"))
+            print("FACE_PLATE morph bochecha_contato dzmin_mm",
+                  round(float(_d66[:, 2].min() * 1000), 1))
+        if _bnd66 > 0 and _mn66 == "skin.face.003" \
+                and "COLOR_0" in _mp66["attributes"]:
+            _c66 = acc(_mp66["attributes"]["COLOR_0"]).astype(np.float64)
+            # Parede lateral x75-95 e a placa do perfil (G0,58-0,76
+            # em y1620-1680): faixa alcanca a parede, sem fade em x.
+            _wb66 = _bnd66 * ss(18, 42, _ax66) \
+                * np.exp(-0.5 * ((_mm66[:, 1] - 1624.0) / 44.0) ** 2) \
+                * ss(28, 62, _mm66[:, 2])
+            # Parede lateral e cinza-esverdeada escura (RGB
+            # 0,55/0,58/0,55): blend RGB inteiro pra pele, subir so
+            # G verdeja. So clareia (max), nunca escurece.
+            _skin66 = np.array([0.98, 0.93, 0.88])
+            _tgt66 = np.maximum(_c66[:, :3], _skin66)
+            _c66[:, :3] = (1.0 - _wb66[:, None]) * _c66[:, :3] \
+                + _wb66[:, None] * _tgt66
+            write_acc(_mp66["attributes"]["COLOR_0"], _c66.astype("f4"))
+        print("FACE_PLATE", _mn66, "dome", _dom66, "band", _bnd66,
+              "dzmax_mm", round(float((_p66[:, 2] - _old66[:, 2]).max() * 1000), 1),
+              "xmax_mm", round(float(np.abs(_p66[:, 0]).max() * 1000), 1))
+    for _hi66, _mp66 in enumerate(g["meshes"][HAIRF]["primitives"]):
+        if _hi66 == 1:
+            continue
+        _p66 = acc(_mp66["attributes"]["POSITION"]).astype(np.float64)
+        _old66 = _p66.copy()
+        _mm66 = _p66 * 1000.0
+        _w66 = ss(48, 68, np.abs(_mm66[:, 0])) \
+            * np.exp(-0.5 * ((_mm66[:, 1] - 1638.0) / 27.0) ** 2) \
+            * ss(40, 72, _mm66[:, 2])
+        _p66[:, 2] -= _hai66 / 1000.0 * _w66
+        _p66[:, 0] += np.sign(_mm66[:, 0]) * _hai66 * 0.7 / 1000.0 * _w66
+        if np.abs(_p66 - _old66).max() > 0:
+            write_acc(_mp66["attributes"]["POSITION"], _p66.astype("f4"))
+            print("FACE_PLATE cabelo prim", _hi66, "dz", -_hai66,
+                  "moved", int((_w66 > 0.01).sum()))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
