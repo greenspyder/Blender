@@ -2617,6 +2617,36 @@ mandibula/queixo afunilam oval sem esqueletico; diff neutra
 funda (peca), boca repouso slab, blush grande, testa palida,
 triangulo marrom pequeno media perfil. Sem S25.
 
+**FACE_ZONE (2026-12-26 noite local sobre `4bb0f80`, Lucas:
+mascara rosa, boca repouso sem labio):** sonda: pele
+`skin.face.003` e placa continua sobre a boca (z121-130, sem
+buraco), anel `boca.fonte` rosa coplanar atras; prims
+`rosto.blush` 62x64 mm + rosa assado na pele = mascara.
+Recesso da pele 18/30 mm = cratera (teto). Bloco final: blush
+recolhido 0,65 (oval sob o olho), rosa assado atenuado 0,60,
+leito labial no COLOR_0 da pele (elipse 27x8,5 + linha da
+fenda), `boca.fonte` intocado. -> GLB `e8d46d9c` (`5cc5f9e`);
+gate rebake A=0,22 byte-identico, `HF_FACE_ZONE=0` reproduz
+`3011411a`. Medidas intactas, testes 7/7. Sem S25.
+
+**CHIN_ARC (2026-12-26 noite local sobre `5cc5f9e`, Lucas:
+rosto amassado/nao redondo, alvo oval queixo pequeno):**
+medido boca y1588 -> queixo ymin1517 = 71 mm contra boca ->
+olho 72 mm (alvo ~0,55x); FACE_TALL desceu o queixo 26 mm e
+o terco baixo virou trapezio palido longo. Bloco final:
+compressao vertical do terco baixo ancorada na boca (+20 mm
+no fundo do queixo, zero em y>=1588, `boca.fonte` nao move,
+queixo nunca avanca em z), taper lateral da mandibula 0,16,
+cabelo lateral conforma 0,4x, normais recalculadas na faixa.
+Variantes: 12 mm sutil, 28 mm pinca (queixo some). -> GLB
+`2b156607`; gate rebake A=0,22 byte-identico,
+`HF_CHIN_ARC=0` reproduz `e8d46d9c` (`5cc5f9e`). Folha:
+queixo encurta, pescoco aparece, proporcao arredonda
+frente/3-4/blow; diff neutra frente 4,31%, funda frente
+4,75%, opening 0,00%. Medidas intactas, testes 7/7.
+Residual: placa do perfil, disco/selo funda (peca), queixo
+palido, slab cabelo. Sem S25.
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:

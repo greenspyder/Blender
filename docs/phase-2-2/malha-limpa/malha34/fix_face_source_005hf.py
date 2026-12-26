@@ -6819,6 +6819,79 @@ if E("FACE_ZONE", 1.0):
             print("FACE_ZONE skin pink_kmax", round(float(_k78.max()), 2),
                   "lip_verts", int((_w78 > 0.1).sum()))
 
+# CHIN_ARC (2026-12-26 noite local sobre 5cc5f9e, Lucas: rosto
+# amassado/nao redondo, desenho alvo oval, queixo pequeno).
+# Medido pos-FACE_ZONE: boca y1588 -> queixo ymin1517 = 71 mm,
+# boca -> olho1660 = 72 mm (razao ~1,0); alvo ~0,55. FACE_TALL
+# desceu o queixo 26 mm e o terco baixo virou trapezio palido
+# longo frente/3-4/blow. Silhueta/proporcao = malha fonte:
+# compressao vertical coerente do terco baixo ancorada na boca
+# (zero em y>=1588, boca.fonte/lips/dentes/lingua/canal nao
+# movem, selo intacto, queixo nunca avanca em z), taper lateral
+# da mandibula (centro travado), cabelo lateral conforma 0,4x,
+# normais geometricas recalculadas na faixa movida. Morphs de
+# contato intocados (deltas relativos); contato segue runtime.
+# Variantes: 12mm/0,10 sutil, 28mm/0,22 pinca (queixo some,
+# pescoco fino), 20mm/0,16 entrou. HF_CHIN_ARC=0 reproduz
+# 5cc5f9e (e8d46d9c).
+if E("CHIN_ARC", 1.0):
+    _up79 = E("CHIN_ARC_UP_MM", 20.0)
+    _tap79 = E("CHIN_ARC_TAPER", 0.16)
+    _hair79 = E("CHIN_ARC_HAIR", 0.4)
+    for _mp79 in g["meshes"][HEAD]["primitives"]:
+        _mn79 = g["materials"][_mp79["material"]].get("name", "") \
+            if "material" in _mp79 else ""
+        if _mn79 not in ("skin.face.003", "skin.face.004"):
+            continue
+        _p79 = acc(_mp79["attributes"]["POSITION"]).astype(np.float64)
+        _mm79 = _p79 * 1000.0
+        _w79 = (1.0 - ss(1522.0, 1588.0, _mm79[:, 1])) \
+            * ss(-30.0, -5.0, _mm79[:, 2])
+        _dy79 = _up79 * _w79 ** 1.15
+        _tw79 = _tap79 * ss(20.0, 48.0, np.abs(_mm79[:, 0])) \
+            * (1.0 - ss(1552.0, 1606.0, _mm79[:, 1])) \
+            * ss(15.0, 55.0, _mm79[:, 2])
+        _p79[:, 1] += _dy79 / 1000.0
+        _p79[:, 0] *= (1.0 - _tw79)
+        write_acc(_mp79["attributes"]["POSITION"], _p79.astype("f4"))
+        _i79 = acc(_mp79["indices"]).ravel().reshape(-1, 3).astype(int)
+        _fn79 = np.cross(_p79[_i79[:, 1]] - _p79[_i79[:, 0]],
+                         _p79[_i79[:, 2]] - _p79[_i79[:, 0]])
+        _nn79 = np.zeros_like(_p79)
+        for _k79 in range(3):
+            np.add.at(_nn79, _i79[:, _k79], _fn79)
+        _nn79 /= np.maximum(np.linalg.norm(_nn79, axis=1,
+                                           keepdims=True), 1e-12)
+        _n79 = acc(_mp79["attributes"]["NORMAL"]).astype(np.float64)
+        _bw79 = np.clip(np.maximum(_w79, _tw79 * 3.0) * 1.4,
+                        0.0, 1.0)[:, None]
+        _bw79b = _bw79.copy()
+        for _k79 in range(3):
+            np.maximum.at(_bw79b, _i79[:, _k79],
+                          _bw79[_i79].reshape(len(_i79), 3)
+                          .max(1)[:, None])
+        _sg79 = np.sign((_nn79 * _n79).sum(1, keepdims=True))
+        _sg79[_sg79 == 0] = 1.0
+        _n79 = _n79 * (1.0 - _bw79b) + _nn79 * _sg79 * _bw79b
+        _n79 /= np.maximum(np.linalg.norm(_n79, axis=1,
+                                          keepdims=True), 1e-12)
+        write_acc(_mp79["attributes"]["NORMAL"], _n79.astype("f4"))
+        print("CHIN_ARC", _mn79, "up", _up79, "taper", _tap79,
+              "moved", int((_dy79 > 1.0).sum()),
+              "ymin", round(float(_p79[:, 1].min() * 1000.0), 1))
+    if _hair79 > 0:
+        for _hi79 in (0, 2, 3):
+            _mp79 = g["meshes"][HAIRF]["primitives"][_hi79]
+            _p79 = acc(_mp79["attributes"]["POSITION"]) \
+                .astype(np.float64)
+            _mm79 = _p79 * 1000.0
+            _w79 = (1.0 - ss(1508.0, 1595.0, _mm79[:, 1])) \
+                * ss(38.0, 62.0, np.abs(_mm79[:, 0]))
+            _p79[:, 1] += _up79 * _hair79 * _w79 / 1000.0
+            write_acc(_mp79["attributes"]["POSITION"],
+                      _p79.astype("f4"))
+            print("CHIN_ARC cabelo prim", _hi79,
+                  "moved", int((_up79 * _hair79 * _w79 > 1.0).sum()))
 
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
