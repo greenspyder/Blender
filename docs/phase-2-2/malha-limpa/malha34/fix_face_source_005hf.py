@@ -5694,6 +5694,97 @@ if E("FACE_PLATE", 1.0):
             print("FACE_PLATE cabelo prim", _hi66, "dz", -_hai66,
                   "moved", int((_w66 > 0.01).sum()))
 
+# FACE_ROUNDARC (2026-12-25 sobre 4b10e81). Medido em skin.face.003
+# do GLB f7fb8dca: penhasco do queixo y1550 z60 -> y1552 z100
+# (+40 mm em 2 mm); xmax sobe 39->53 de y1556 a y1560 e a coroa
+# fica 94,8. A franja que cobre o olho no perfil esta em z147
+# y1660 (|x|~34), fora das mascaras antigas (z<72). Bloco final
+# soma largura, nunca encolhe a coroa, queixo nao avanca, boca.fonte
+# nao move: (1) a prateleira frontal do queixo desce ate 36 mm
+# para um arco smoothstep (ponta z<70 intacta), (2) mandibula
+# baixa alarga ate +22 mm fechando o degrau, (3) lateral da
+# mandibula gira +12 mm pra frente acompanhando a boca, (4) a
+# franja da frente do olho (z>120, y~1660) recua 22 mm e sobe 12 mm.
+# HF_FACE_ROUNDARC=0 reproduz f7fb8dca.
+if E("FACE_ROUNDARC", 1.0):
+    _cap67 = E("FACE_ROUNDARC_CAP_MM", 36.0)
+    _wide67 = E("FACE_ROUNDARC_WIDE_MM", 22.0)
+    _wrap67 = E("FACE_ROUNDARC_WRAP_MM", 12.0)
+    _hdz67 = E("FACE_ROUNDARC_HAIR_DZ", -22.0)
+    _hdy67 = E("FACE_ROUNDARC_HAIR_DY", 12.0)
+    for _mp67 in g["meshes"][HEAD]["primitives"]:
+        _mn67 = g["materials"][_mp67["material"]].get("name", "") \
+            if "material" in _mp67 else ""
+        if _mn67 not in ("skin.face.003", "skin.face.004"):
+            continue
+        _p67 = acc(_mp67["attributes"]["POSITION"]).astype(np.float64)
+        _old67 = _p67.copy()
+        _mm67 = _p67 * 1000.0
+        _ax67 = np.abs(_mm67[:, 0])
+        _y67 = _mm67[:, 1]
+        _z67 = _mm67[:, 2]
+        _t67 = np.clip((_y67 - 1550.0) / 24.0, 0.0, 1.0)
+        _ts67 = _t67 * _t67 * (3.0 - 2.0 * _t67)
+        _zt67 = 62.0 + (124.0 - 62.0) * _ts67
+        _ex67 = np.clip(_z67 - _zt67, 0.0, None)
+        _wc67 = ss(1550.0, 1554.0, _y67) * (1.0 - ss(1568.0, 1578.0, _y67)) \
+            * (1.0 - ss(8.0, 46.0, _ax67)) * ss(74.0, 96.0, _z67)
+        _p67[:, 2] -= np.minimum(_ex67, _cap67) / 1000.0 * _wc67
+        _ky67 = np.array([1544, 1552, 1560, 1572, 1584, 1600, 1628, 1660], np.float64)
+        _kw67 = np.array([30, 56, 72, 86, 93, 94, 95, 80], np.float64)
+        _tgt67 = np.interp(_y67, _ky67, _kw67)
+        _bins67 = np.arange(1536.0, 1700.0, 4.0)
+        _cur67 = np.full_like(_bins67, np.nan)
+        for _bi67, _b067 in enumerate(_bins67):
+            _sel67 = (_y67 >= _b067) & (_y67 < _b067 + 4.0) & (_z67 > -20.0) & (_z67 < 180.0)
+            if _sel67.sum() > 4:
+                _cur67[_bi67] = _ax67[_sel67].max()
+        _ok67 = np.isfinite(_cur67)
+        _cury67 = np.interp(_y67, _bins67[_ok67] + 2.0, _cur67[_ok67])
+        _gap67 = np.clip(_tgt67 - _ax67, 0.0, _wide67)
+        _ratio67 = _ax67 / np.maximum(_cury67, 1.0)
+        _sh67 = ss(0.62, 0.88, _ratio67) * ss(1546.0, 1554.0, _y67) \
+            * (1.0 - ss(1584.0, 1600.0, _y67)) * ss(-10.0, 30.0, _z67)
+        _p67[:, 0] += np.sign(_mm67[:, 0]) * _gap67 / 1000.0 * _sh67
+        _zw67 = _wrap67 * np.exp(-0.5 * ((_y67 - 1572.0) / 16.0) ** 2) \
+            * ss(40.0, 58.0, _ax67) * (1.0 - ss(72.0, 88.0, _ax67)) \
+            * ss(28.0, 55.0, _z67) * (1.0 - ss(85.0, 110.0, _z67))
+        _p67[:, 2] += _zw67 / 1000.0
+        if np.abs(_p67 - _old67).max() > 0:
+            write_acc(_mp67["attributes"]["POSITION"], _p67.astype("f4"))
+        _mmb = _p67 * 1000.0
+        _bands = []
+        for _y0 in (1544, 1552, 1560, 1568, 1580, 1628):
+            _sel = (_mmb[:, 1] >= _y0) & (_mmb[:, 1] < _y0 + 4.0) \
+                & (_mmb[:, 2] > -30.0) & (_mmb[:, 2] < 190.0)
+            if _sel.sum() < 4:
+                continue
+            _c = _sel & (np.abs(_mmb[:, 0]) < 16.0)
+            _zc = _mmb[_c, 2].max() if _c.sum() >= 3 else float("nan")
+            _bands.append("%d:%.0f/%.0f" % (_y0, np.abs(_mmb[_sel, 0]).max(), _zc))
+        print("FACE_ROUNDARC", _mn67,
+              "dzmin_mm", round(float((_p67[:, 2] - _old67[:, 2]).min() * 1000), 1),
+              "dzmax_mm", round(float((_p67[:, 2] - _old67[:, 2]).max() * 1000), 1),
+              "dxmax_mm", round(float(np.abs(_p67[:, 0] - _old67[:, 0]).max() * 1000), 1),
+              "xmax_mm", round(float(np.abs(_p67[:, 0]).max() * 1000), 1),
+              "xz", " ".join(_bands))
+    for _hi67, _mp67 in enumerate(g["meshes"][HAIRF]["primitives"]):
+        if _hi67 == 1:
+            continue
+        _p67 = acc(_mp67["attributes"]["POSITION"]).astype(np.float64)
+        _old67 = _p67.copy()
+        _mm67 = _p67 * 1000.0
+        _hw67 = ss(1636.0, 1650.0, _mm67[:, 1]) * (1.0 - ss(1674.0, 1690.0, _mm67[:, 1])) \
+            * ss(8.0, 20.0, np.abs(_mm67[:, 0])) * (1.0 - ss(55.0, 75.0, np.abs(_mm67[:, 0]))) \
+            * ss(120.0, 136.0, _mm67[:, 2])
+        _p67[:, 2] += _hdz67 / 1000.0 * _hw67
+        _p67[:, 1] += _hdy67 / 1000.0 * _hw67
+        if np.abs(_p67 - _old67).max() > 0:
+            write_acc(_mp67["attributes"]["POSITION"], _p67.astype("f4"))
+            print("FACE_ROUNDARC cabelo prim", _hi67,
+                  "n", int((_hw67 > 0.4).sum()),
+                  "dz", round(float(((_p67[:, 2] - _old67[:, 2]) * 1000).min()), 1))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

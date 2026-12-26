@@ -2397,6 +2397,23 @@ escondido na funda, disco/fenda seguem residuais. Variantes
 dome7-10/faixa estreita sutis, faixa so-G mancha verde,
 hair24 sem ganho rejeitadas.
 
+**FACE_ROUNDARC (2026-12-25 local sobre `4b10e81`):** penhasco do
+queixo ainda y1550 z60 → y1552 z100; xmax 39→53 de y1556 a y1560
+com coroa 94,8; a franja que cobre o olho no perfil está em z147
+y1660, fora das máscaras antigas (z<72). Bloco final
+`HF_FACE_ROUNDARC=1` soma largura, coroa intacta (xmax 94,8):
+prateleira do queixo recua até 36 mm (y1552 z100→79, ponta y1544
+z61 não anda), mandíbula baixa alarga até +22 mm (y1552 xmax
+34→56, y1560 53→74, y1580 78→93), lateral gira +12 mm, franja da
+frente do olho recua 22 mm e sobe 12 mm. `boca.fonte` não move.
+→ GLB `2bd66619`; gate dois sentidos: rebake default `A=0,22`
+byte-idêntico 2× e ao GLB julgado, `HF_FACE_ROUNDARC=0` reproduz
+`f7fb8dca` (`4b10e81`). Folha: frente/perfil/boca aberta com
+mandíbula mais larga e o degrau do queixo menor; olho no perfil
+funda mais visível. Disco, fenda, barra, cunha, linha rosa e
+cordão seguem residuais. A dose fraca (cap 28 / wide 14) foi
+sutil e não entrou.
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:
