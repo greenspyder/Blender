@@ -2989,6 +2989,22 @@ perfil blow menor mas presente, boca repouso slab, orelha
 palida 3/4, rosto ainda nao redondo, prateleira/linha opening,
 mancha coxa, maos espalhadas. Sem S25, 0.1 aberto.
 
+
+FACE_COHERENT2 (2026-12-26 noite local sobre `423b228`): estende a
+coerencia espacial as cascas laterais (|x|>50 z<72 y1500-1676, 2880
+verts) e banda baixa/queixo (y1478-1572, 78 verts); pesos+morph
+r14 sig7, posicao r28 sig14, boca/nariz protegidos, move max
+13,1 mm media banda 4,8 mm. vB r22 sig11 sutil, vD vence (diff
+media perfil 2,12% funda perfil 1,99% retirada perfil 1,94%
+neutra 3/4 0,57% opening 0,00%). -> GLB `1ce85412`; gate rebake
+A=0,22 byte-identico, `HF_FACE_COHERENT2=0` reproduz `143ad51c`
+(`423b228`) byte-identico. Medidas intactas (funda 151,0 media
+104,7 retirada 45,9 lateral 0,05 dobra 90/2,49 shaft_r 28,87),
+testes 7/7. Residual: placa perfil blow menor mas presente,
+disco/selo funda, boca repouso slab, focinho, orelha palida,
+rosto ainda nao redondo, opening prateleira/linha/coxa/maos.
+Sem S25, 0.1 aberto.
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:

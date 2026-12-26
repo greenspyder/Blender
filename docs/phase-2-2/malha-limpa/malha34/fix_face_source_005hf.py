@@ -7783,6 +7783,100 @@ if E("FACE_COHERENT", 1.0):
 
 
 
+
+# FACE_COHERENT2 (2026-12-26 noite local sobre 423b228): estende a
+# coerencia espacial as cascas laterais (|x|>50, z<72, y1500-1676,
+# 2880 verts) e banda baixa/queixo (y1478-1572, 78 verts) fora da
+# banda frontal do FACE_COHERENT -- placa facetada do perfil blow
+# menor mas presente. Pesos+morph r14 sig7, posicao r28 sig14,
+# boca/nariz protegidos, move max 13,1mm media banda 4,8mm.
+# vB r22 sig11 sutil, vD vence (diff base: media perfil 2,12%
+# funda perfil 1,99% neutra 3/4 0,57% opening 0,00%).
+# HF_FACE_COHERENT2=0 reproduz 423b228 (143ad51c).
+if E("FACE_COHERENT2", 1.0):
+    _mp94 = g["meshes"][HEAD]["primitives"][0]
+    assert g["materials"][_mp94["material"]].get("name") == "skin.face.003"
+    _p94 = acc(_mp94["attributes"]["POSITION"]).astype(np.float64)
+    _mm94 = _p94 * 1000.0
+    _mouth94 = np.exp(-((_mm94[:, 0] / 30.0) ** 2
+                        + ((_mm94[:, 1] - 1592.0) / 24.0) ** 2))
+    _nose94 = np.exp(-((_mm94[:, 0] / 16.0) ** 2
+                       + ((_mm94[:, 1] - 1626.0) / 18.0) ** 2))
+    _prot94 = ((1 - np.clip(_mouth94 * 1.5, 0, 1))
+               * (1 - np.clip(_nose94 * 0.5, 0, 1)))
+    _low94 = (ss(1478.0, 1502.0, _mm94[:, 1])
+              * (1 - ss(1548.0, 1572.0, _mm94[:, 1]))
+              * ss(-30.0, 15.0, _mm94[:, 2]) * _prot94)
+    _lat94 = (ss(50.0, 66.0, np.abs(_mm94[:, 0]))
+              * (1 - ss(48.0, 72.0, _mm94[:, 2]))
+              * ss(1500.0, 1524.0, _mm94[:, 1])
+              * (1 - ss(1652.0, 1676.0, _mm94[:, 1])) * _prot94)
+    _mask94 = np.maximum(_low94, _lat94)
+    _sel94 = np.where(_mask94 > 0.01)[0]
+    _nbr94 = {}
+    for _s94 in range(0, len(_sel94), 512):
+        _chunk94 = _sel94[_s94:_s94 + 512]
+        _d94 = np.linalg.norm(
+            _mm94[_chunk94][:, None, :] - _mm94[None, :, :], axis=2)
+        for _r94, _i94 in enumerate(_chunk94):
+            _nb94 = np.where(_d94[_r94] <= 28.0)[0]
+            _nbr94[int(_i94)] = (_nb94, _d94[_r94][_nb94])
+
+    def _smooth94(_F94, _rad94, _sig94):
+        _out94 = _F94.copy()
+        for _i94 in _sel94:
+            _nb94, _dd94 = _nbr94[int(_i94)]
+            _keep94 = _dd94 <= _rad94
+            _nb94, _dd94 = _nb94[_keep94], _dd94[_keep94]
+            _w94 = np.exp(-0.5 * (_dd94 / _sig94) ** 2)
+            _w94 /= _w94.sum()
+            _out94[_i94] = _w94 @ _F94[_nb94]
+        return _F94 * (1 - _mask94[:, None]) + _out94 * _mask94[:, None]
+
+    _J94 = acc(_mp94["attributes"]["JOINTS_0"]).astype(int)
+    _W94 = acc(_mp94["attributes"]["WEIGHTS_0"]).astype(np.float64)
+    _bones94 = sorted(set(_J94.ravel().tolist()))
+    _bidx94 = {b: i for i, b in enumerate(_bones94)}
+    _F94 = np.zeros((len(_p94), len(_bones94)))
+    for _k94 in range(4):
+        _F94[np.arange(len(_p94)),
+             [_bidx94[j] for j in _J94[:, _k94]]] += _W94[:, _k94]
+    _F94 = _smooth94(_F94, 14.0, 7.0)
+    _F94 = np.maximum(_F94, 0)
+    _F94 /= _F94.sum(1, keepdims=True)
+    _top94 = np.argsort(-_F94, axis=1)[:, :4]
+    _Jn94 = np.array(_bones94)[_top94]
+    _Wn94 = np.take_along_axis(_F94, _top94, 1)
+    _Wn94 /= _Wn94.sum(1, keepdims=True)
+    write_acc(_mp94["attributes"]["JOINTS_0"], _Jn94.astype("u2"))
+    write_acc(_mp94["attributes"]["WEIGHTS_0"], _Wn94.astype("f4"))
+    for _t94 in _mp94["targets"]:
+        _D94 = acc(_t94["POSITION"]).astype(np.float64) * 1000.0
+        if np.abs(_D94).max() < 0.01:
+            continue
+        _D94 = _smooth94(_D94, 14.0, 7.0)
+        write_acc(_t94["POSITION"], (_D94 / 1000.0).astype("f4"))
+    _new94 = _smooth94(_mm94, 28.0, 14.0)
+    print("FACE_COHERENT2 pos move max_mm",
+          round(float(np.linalg.norm(_new94 - _mm94, axis=1).max()), 1),
+          "mask", int((_mask94 > 0.5).sum()))
+    _p94 = _new94 / 1000.0
+    write_acc(_mp94["attributes"]["POSITION"], _p94.astype("f4"))
+    _idx94 = acc(_mp94["indices"]).ravel().astype(np.int64)
+    _tr94 = _idx94.reshape(-1, 3)
+    _fn94 = np.cross(_p94[_tr94[:, 1]] - _p94[_tr94[:, 0]],
+                     _p94[_tr94[:, 2]] - _p94[_tr94[:, 0]])
+    _nn94 = np.zeros_like(_p94)
+    for _kk94 in range(3):
+        np.add.at(_nn94, _tr94[:, _kk94], _fn94)
+    _ln94 = np.linalg.norm(_nn94, axis=1, keepdims=True)
+    _nn94 /= np.maximum(_ln94, 1e-12)
+    _on94 = acc(_mp94["attributes"]["NORMAL"]).astype(np.float64)
+    _use94 = _ln94[:, 0] > 1e-9
+    _on94[_use94] = _nn94[_use94]
+    write_acc(_mp94["attributes"]["NORMAL"], _on94.astype("f4"))
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
