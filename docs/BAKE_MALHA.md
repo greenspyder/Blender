@@ -3779,3 +3779,33 @@ FAILURES 0. Residual: placa palida do perfil segue, disco/
 selo assimetrico funda frente, notch, boca frente pequena/
 palida, pontos sob olho, franja reta centro. Sem S25, 0.1
 aberto.
+
+FACE_FORM5 (2026-12-26 rosto-formato4 sobre 13d3fff, Lucas:
+rosto fino de frente, perfil sem queixo, formato bonito/
+convincente/redondo superficie unica, sem dose sutil). Medido
+13d3fff: largura ja existe (xmax 81,8 y1580-1620) mas e placa:
+parede central do terco medio z142-144 enterra nariz (ponta
+z131) e labio (z134); lateral so 7-10 mm atras do centro =
+perfil placa sem relevo; xmax igual maca/canto da mandibula
+(81,8 y1580 = 81,0 y1620) = canto quadrado, nao oval. Campo
+continuo pele/blush juntos, olho/socket/lash/brow so recuo
+lateral, nariz relevo: recuo lateral parabolico -20
+ss(18,78,|x|) banda y1615, parede central acima da boca -11
+(rampa y1582-1606, queixo/labio fora), ponte +5, nariz +8,
+oval canto -4 (y1578) maca +3 (y1632), dose1,3 default
+HF_FACE_FORM5_DOSE. Resultado xmax 84,2 (y1620) 77,8 (y1580)
+64,8 (y1560), ponta do nariz z141,1, lateral z115,7 (y1620).
+boca.fonte/anel/labios intocados, queixo nao avanca/recua.
+Variantes renderizadas: dose0,7 sutil e 1,0 menor rejeitadas;
+1,3 entrou sem cavar. GLB `fee38c72`; gate A=0,22 rebake
+default byte-identico cmp limpo e HF_FACE_FORM5=0 reproduz
+`98888b23` (13d3fff) cmp limpo. Diff>12: neutra frente 1,02%
+perfil 2,52% 3-4 1,88%, media frente 1,93% perfil 4,75%,
+funda frente 2,32% perfil 4,42%, retirada 4,06%, raio-X
+1,87%, opening 0,00%. Medidas funda 151,0 media 104,7
+retirada 45,9 lateral 0,02 dobra 90/2,48 shaft_r 28,53,
+testes 7/7 FAILURES 0. Residual: placa palida do perfil
+segue menor, disco/selo assimetrico funda frente, notch,
+boca frente pequena/palida, mancha cinza do nariz de frente,
+pontos sob olho, franja reta, buraco preto sob mandibula.
+Sem S25, 0.1 aberto.

@@ -10589,6 +10589,92 @@ if E("FACE_FORM4", 1.0):
               "ymin_mm", round(float(_mm122[:, 1].min()), 1))
 
 
+# FACE_FORM5 (2026-12-26 rosto-formato4 sobre 13d3fff, Lucas: rosto
+# fino de frente, perfil sem queixo, formato bonito/convincente/
+# redondo, superficie unica, sem dose sutil). Medido 13d3fff: a
+# largura ja existe (xmax 81,8 y1580-1620) mas e placa: parede
+# central do terco medio z142-144 (y1600-1620) enterra nariz
+# (ponta z131) e labio (z134); lateral |x|>45 so 7-10 mm atras
+# do centro (z134-136) = perfil placa pale sem relevo, nariz/
+# boca ilegiveis de frente e de perfil; xmax igual na maca e no
+# canto da mandibula (81,8 y1580 = 81,0 y1620) = canto quadrado
+# de frente/3-4, nao oval. Silhueta/curvatura = malha fonte;
+# contato/selo runtime. Campo continuo unico pele/blush juntos
+# (olho/socket/lash/brow acompanham so o recuo lateral p/ nao
+# ficarem placa orgulhosa; nariz ganha relevo): (1) recuo
+# lateral parabolico -20 ss(18,78,|x|) banda y1615 = superficie
+# convexa, centro em relevo; (2) parede central acima da boca
+# recua -11 (rampa ss(1582,1606,y): queixo/labio fora, queixo
+# nao recua nem avanca) = nariz/labio leem; (3) ponte estreita
+# +5 e nariz +8; (4) oval: canto da mandibula -4 (y1578), maca
+# +3 (y1632) = maxima sobe pra maca, taper continuo sem escada,
+# testa/base do queixo fora. boca.fonte/anel/labios intocados.
+# HF_FACE_FORM5=0 reproduz 13d3fff (98888b23).
+if E("FACE_FORM5", 1.0):
+    _dose123 = E("FACE_FORM5_DOSE", 1.3)  # 0,7 sutil, 1,0 menor; 1,3 entrou
+    for _mp123 in g["meshes"][HEAD]["primitives"]:
+        _mn123 = g["materials"][_mp123["material"]].get(
+            "name", "") if "material" in _mp123 else ""
+        if _mn123 not in ("skin.face.003", "skin.face.004",
+                          "rosto.blush",
+                          "rosto.olho.claude.eye",
+                          "rosto.olho.claude.socket",
+                          "rosto.olho.claude.lash",
+                          "rosto.olho.claude.brow",
+                          "rosto.face_nose", "rosto.face_nose_tip"):
+            continue
+        _p123 = acc(_mp123["attributes"]["POSITION"]).astype(np.float64)
+        _mm123 = _p123 * 1000.0
+        _orig123 = _mm123.copy()
+        _ax123 = np.abs(_orig123[:, 0])
+        _y123 = _orig123[:, 1]
+        _z123 = _orig123[:, 2]
+        _dzlat123 = (-20.0 * ss(18, 78, _ax123)
+                     * np.exp(-((_y123 - 1615.0) / 72.0) ** 2)
+                     * ss(55, 100, _z123))
+        if _mn123 in ("skin.face.003", "skin.face.004", "rosto.blush"):
+            _dz123 = _dose123 * (
+                _dzlat123
+                - 11.0 * np.exp(-((_orig123[:, 0] / 34.0) ** 2)
+                                - ((_y123 - 1612.0) / 48.0) ** 2)
+                * ss(100, 128, _z123) * ss(1582, 1606, _y123)
+                + 5.0 * np.exp(-((_orig123[:, 0] / 13.0) ** 2)
+                               - ((_y123 - 1630.0) / 24.0) ** 2)
+                * ss(95, 120, _z123))
+            _dx123 = _dose123 * np.sign(_orig123[:, 0]) * (
+                -4.0 * np.exp(-((_y123 - 1578.0) / 30.0) ** 2)
+                * ss(45, 75, _ax123)
+                + 3.0 * np.exp(-((_y123 - 1632.0) / 28.0) ** 2)
+                * ss(40, 70, _ax123))
+            _mm123[:, 0] += _dx123
+            _mm123[:, 2] += _dz123
+        elif _mn123 in ("rosto.face_nose", "rosto.face_nose_tip"):
+            _mm123[:, 2] += 8.0 * _dose123
+        else:
+            _mm123[:, 2] += 0.85 * _dose123 * _dzlat123
+        _p2123 = _mm123 / 1000.0
+        _disp123 = np.linalg.norm(_mm123 - _orig123, axis=1)
+        write_acc(_mp123["attributes"]["POSITION"], _p2123.astype("f4"))
+        if "indices" in _mp123 and "NORMAL" in _mp123["attributes"]:
+            _idx123 = acc(_mp123["indices"]).ravel().astype(np.int64)
+            _fn123 = np.cross(_p2123[_idx123[1::3]] - _p2123[_idx123[0::3]],
+                              _p2123[_idx123[2::3]] - _p2123[_idx123[0::3]])
+            _nn123 = np.zeros_like(_p2123)
+            np.add.at(_nn123, _idx123[0::3], _fn123)
+            np.add.at(_nn123, _idx123[1::3], _fn123)
+            np.add.at(_nn123, _idx123[2::3], _fn123)
+            _ln123 = np.linalg.norm(_nn123, axis=1, keepdims=True)
+            _nn123 /= np.maximum(_ln123, 1e-12)
+            _on123 = acc(_mp123["attributes"]["NORMAL"]).astype(np.float64)
+            _use123 = (_ln123[:, 0] > 1e-9) & (_disp123 > 0.3)
+            _on123[_use123] = _nn123[_use123]
+            write_acc(_mp123["attributes"]["NORMAL"], _on123.astype("f4"))
+        print("FACE_FORM5", _mn123, "disp_max_mm",
+              round(float(_disp123.max()), 1),
+              "xmax_mm", round(float(np.abs(_mm123[:, 0]).max()), 1),
+              "zmax_mm", round(float(_mm123[:, 2].max()), 1))
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
