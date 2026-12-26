@@ -7276,6 +7276,43 @@ if E("HAIR_SLAB", 1.0):
             print("HAIR_SLAB escalpo recua", _scalp85, "mm moved",
                   int((_w85 > 0.05).sum()))
 
+# HAIR_WINGS (2026-12-26 noite local sobre 631790d, Lucas: rosto
+# horrivel, desenho alvo distante; fila: mechas laterais jagged).
+# Medido: massa prim0 HAIRF asas x+-268 em y1400-1600 (referencia
+# cabelo ate o ombro, largura ~cabeca) + fios frontais finos
+# z55-77 y1450-1520 descendo sobre o peito (espinhos). Sonda:
+# esconder prim2/3 nao tira espinho (e prim0); recolher so /
+# encurtar so = parcial. Bloco final prim0: teto |x| 268->135 mm
+# rampa y1650-1450 (excedente comprime 0,15), pontas y<1480 sobem
+# 70 mm, fios frontais z>20 y<1520 |x|<120 sobem 90 mm e recuam
+# z 40 mm, fios z>30 y<1560 35<|x|<125 sobem mais 110 mm.
+# Rosto/olho/boca.fonte/queixo nao movem, contato runtime intacto.
+# HF_HAIR_WINGS=0 reproduz 631790d (3fe300d8).
+if E("HAIR_WINGS", 1.0):
+    _mp86 = g["meshes"][HAIRF]["primitives"][0]
+    _p86 = acc(_mp86["attributes"]["POSITION"]).astype(np.float64)
+    _mm86 = _p86 * 1000.0
+    _x86, _y86, _z86 = _mm86[:, 0].copy(), _mm86[:, 1].copy(), _mm86[:, 2].copy()
+    _w86 = 1.0 - ss(1450.0, 1650.0, _y86)
+    _teto86 = 268.0 - (268.0 - 135.0) * _w86
+    _over86 = np.abs(_x86) > _teto86
+    _x86[_over86] = np.sign(_x86[_over86]) * (
+        _teto86[_over86] + (np.abs(_x86[_over86]) - _teto86[_over86]) * 0.15)
+    _w86 = 1.0 - ss(1366.0, 1480.0, _y86)
+    _y86 = _y86 + 70.0 * _w86 * _w86
+    _m86 = (_z86 > 20.0) & (_y86 < 1520.0) & (np.abs(_x86) < 120.0)
+    _wf86 = (1.0 - ss(1366.0, 1520.0, _y86)) * _m86
+    _y86 = _y86 + 90.0 * _wf86 * _wf86
+    _z86 = _z86 - 40.0 * _wf86
+    _m86 = (_z86 > 30.0) & (_y86 < 1560.0) & (np.abs(_x86) > 35.0) \
+        & (np.abs(_x86) < 125.0)
+    _wf86 = (1.0 - ss(1420.0, 1560.0, _y86)) * _m86
+    _y86 = _y86 + 110.0 * _wf86 * _wf86
+    _p86[:, 0], _p86[:, 1], _p86[:, 2] = _x86 / 1000.0, _y86 / 1000.0, _z86 / 1000.0
+    write_acc(_mp86["attributes"]["POSITION"], _p86.astype("f4"))
+    print("HAIR_WINGS asas recolhem teto 135 fios sobem moved",
+          int(_over86.sum()))
+
 
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------

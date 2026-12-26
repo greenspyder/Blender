@@ -2793,6 +2793,30 @@ slab, mechas laterais jagged, prateleira opening, mancha
 coxa, maos espalhadas. Sem S25, 0.1 aberto.
 
 
+**HAIR_WINGS (2026-12-26 noite local sobre `631790d`, Lucas:
+rosto horrivel, desenho alvo distante; fila mechas laterais
+jagged):** medido massa prim0 HAIRF asas x+-268 mm em
+y1400-1600 (referencia cabelo ate o ombro, largura ~cabeca)
++ fios frontais finos z55-77 y1450-1520 descendo sobre o
+peito (espinhos). Sonda: esconder prim2/3 nao tira espinho
+(e prim0); recolher so / encurtar so = parcial. Bloco final
+prim0: teto |x| 268->135 mm rampa y1650-1450 (excedente
+comprime 0,15), pontas y<1480 sobem 70 mm, fios frontais
+z>20 y<1520 sobem 90 mm e recuam z 40 mm, fios z>30 y<1560
+sobem mais 110 mm. Rosto/olho/`boca.fonte`/queixo nao movem.
+Variantes: vA recolher, vB +encurtar, vC so encurtar, vD sem
+prim2/3 (espinho fica), vE fios, vF conjunto vence (diff
+neutra frente 5,37% 3/4 2,52%, media frente 4,65%/perfil
+5,92%, funda frente 4,59%, opening 0,00%). -> GLB
+`03933f67`; gate rebake A=0,22, `HF_HAIR_WINGS=0` reproduz
+`3fe300d8` (`631790d`) byte-identico. Medidas intactas
+(funda 151,0 media 104,7 retirada 45,9 lateral 0,05 dobra
+90/2,49 shaft_r 28,9), testes 7/7. Residual: disco/selo
+funda, placa bochecha perfil blow, boca repouso slab,
+orelha palida 3/4, rosto longo, prateleira opening, mancha
+coxa, maos espalhadas. Sem S25, 0.1 aberto.
+
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:
