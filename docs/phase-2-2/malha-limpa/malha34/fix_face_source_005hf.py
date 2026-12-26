@@ -7674,6 +7674,114 @@ if E("FACE_OVAL3", 1.0):
               "moved", int((np.abs(_dx92) > 1).sum()))
 
 
+# FACE_COHERENT (2026-12-26 noite local sobre b7369c7, Lucas:
+# rosto amassado/placa perfil blow). Causa medida: skin.face.003
+# nao e uma superficie -- 77 componentes, cascas sobrepostas
+# (principal 11152, placa frontal 1149 x+-64 y1588-1698 z88-145
+# sobre buraco da principal, bochechas laterais 459/451, banda
+# boca 319, banda baixa 216); cada casca deforma com pesos/morph
+# proprios e a costura le placa amassada. Sondas: COL_FACE=0 e
+# COL_FWD/BULGE/PAPADA=0 quase identicas (placa nao e campo
+# runtime), blush oculto diff 0,01%, normais autoradas = geometricas
+# (0,1 grau), pesos por adjacencia 60it regressao (fenda branca),
+# focinho -18mm sutil. Mecanismo: superficie coerente espacial --
+# harmonizar pesos de skinning + deltas de morph (gaussiana
+# espacial r14 sig7, banda y1552-1666 frontal, boca protegida) e
+# posicao (r22 sig11, boca/nariz protegidos, move max 10,9mm media
+# banda 3,6mm) atravessando cascas; normais recalculadas;
+# boca.fonte nao move nem recolore, contato segue runtime.
+# vK sig8 ganha, vL sig11 vence (diff base: neutra frente 1,12%
+# media perfil 2,61% media frente 3,48% funda frente 4,34%
+# opening 0,00%, shaft_r 28,87). HF_FACE_COHERENT=0 reproduz
+# b7369c7 (f4939993).
+if E("FACE_COHERENT", 1.0):
+    _mp93 = g["meshes"][HEAD]["primitives"][0]
+    assert g["materials"][_mp93["material"]].get("name") == "skin.face.003"
+    _p93 = acc(_mp93["attributes"]["POSITION"]).astype(np.float64)
+    _mm93 = _p93 * 1000.0
+    _mouth93 = np.exp(-((_mm93[:, 0] / 26.0) ** 2
+                        + ((_mm93[:, 1] - 1592.0) / 20.0) ** 2))
+    _mask93 = (ss(1552.0, 1572.0, _mm93[:, 1])
+               * (1 - ss(1642.0, 1666.0, _mm93[:, 1]))
+               * (1 - np.clip(_mouth93 * 1.4, 0, 1))
+               * ss(20.0, 55.0, _mm93[:, 2]))
+    _mouth93b = np.exp(-((_mm93[:, 0] / 30.0) ** 2
+                         + ((_mm93[:, 1] - 1592.0) / 24.0) ** 2))
+    _nose93 = np.exp(-((_mm93[:, 0] / 16.0) ** 2
+                       + ((_mm93[:, 1] - 1626.0) / 18.0) ** 2))
+    _mask93p = (ss(1550.0, 1570.0, _mm93[:, 1])
+                * (1 - ss(1640.0, 1664.0, _mm93[:, 1]))
+                * (1 - np.clip(_mouth93b * 1.5, 0, 1))
+                * (1 - np.clip(_nose93 * 0.5, 0, 1))
+                * ss(15.0, 50.0, _mm93[:, 2]))
+    _sel93 = np.where((_mask93 > 0.01) | (_mask93p > 0.01))[0]
+    _nbr93 = {}
+    for _s93 in range(0, len(_sel93), 512):
+        _chunk93 = _sel93[_s93:_s93 + 512]
+        _d93 = np.linalg.norm(
+            _mm93[_chunk93][:, None, :] - _mm93[None, :, :], axis=2)
+        for _r93, _i93 in enumerate(_chunk93):
+            _nb93 = np.where(_d93[_r93] <= 22.0)[0]
+            _nbr93[int(_i93)] = (_nb93, _d93[_r93][_nb93])
+
+    def _smooth93(_F93, _mask93x, _rad93, _sig93):
+        _out93 = _F93.copy()
+        for _i93 in _sel93:
+            if _mask93x[_i93] <= 0.01:
+                continue
+            _nb93, _dd93 = _nbr93[int(_i93)]
+            _keep93 = _dd93 <= _rad93
+            _nb93, _dd93 = _nb93[_keep93], _dd93[_keep93]
+            _w93 = np.exp(-0.5 * (_dd93 / _sig93) ** 2)
+            _w93 /= _w93.sum()
+            _out93[_i93] = _w93 @ _F93[_nb93]
+        return _F93 * (1 - _mask93x[:, None]) + _out93 * _mask93x[:, None]
+
+    _J93 = acc(_mp93["attributes"]["JOINTS_0"]).astype(int)
+    _W93 = acc(_mp93["attributes"]["WEIGHTS_0"]).astype(np.float64)
+    _bones93 = sorted(set(_J93.ravel().tolist()))
+    _bidx93 = {b: i for i, b in enumerate(_bones93)}
+    _F93 = np.zeros((len(_p93), len(_bones93)))
+    for _k93 in range(4):
+        _F93[np.arange(len(_p93)),
+             [_bidx93[j] for j in _J93[:, _k93]]] += _W93[:, _k93]
+    _F93 = _smooth93(_F93, _mask93, 14.0, 7.0)
+    _F93 = np.maximum(_F93, 0)
+    _F93 /= _F93.sum(1, keepdims=True)
+    _top93 = np.argsort(-_F93, axis=1)[:, :4]
+    _Jn93 = np.array(_bones93)[_top93]
+    _Wn93 = np.take_along_axis(_F93, _top93, 1)
+    _Wn93 /= _Wn93.sum(1, keepdims=True)
+    write_acc(_mp93["attributes"]["JOINTS_0"], _Jn93.astype("u2"))
+    write_acc(_mp93["attributes"]["WEIGHTS_0"], _Wn93.astype("f4"))
+    for _t93 in _mp93["targets"]:
+        _D93 = acc(_t93["POSITION"]).astype(np.float64) * 1000.0
+        if np.abs(_D93).max() < 0.01:
+            continue
+        _D93 = _smooth93(_D93, _mask93, 14.0, 7.0)
+        write_acc(_t93["POSITION"], (_D93 / 1000.0).astype("f4"))
+    _new93 = _smooth93(_mm93, _mask93p, 22.0, 11.0)
+    print("FACE_COHERENT pos move max_mm",
+          round(float(np.linalg.norm(_new93 - _mm93, axis=1).max()), 1),
+          "mask", int((_mask93 > 0.5).sum()))
+    _p93 = _new93 / 1000.0
+    write_acc(_mp93["attributes"]["POSITION"], _p93.astype("f4"))
+    _idx93 = acc(_mp93["indices"]).ravel().astype(np.int64)
+    _tr93 = _idx93.reshape(-1, 3)
+    _fn93 = np.cross(_p93[_tr93[:, 1]] - _p93[_tr93[:, 0]],
+                     _p93[_tr93[:, 2]] - _p93[_tr93[:, 0]])
+    _nn93 = np.zeros_like(_p93)
+    for _kk93 in range(3):
+        np.add.at(_nn93, _tr93[:, _kk93], _fn93)
+    _ln93 = np.linalg.norm(_nn93, axis=1, keepdims=True)
+    _nn93 /= np.maximum(_ln93, 1e-12)
+    _on93 = acc(_mp93["attributes"]["NORMAL"]).astype(np.float64)
+    _use93 = _ln93[:, 0] > 1e-9
+    _on93[_use93] = _nn93[_use93]
+    write_acc(_mp93["attributes"]["NORMAL"], _on93.astype("f4"))
+
+
+
 
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------

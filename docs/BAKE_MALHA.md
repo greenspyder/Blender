@@ -2960,6 +2960,35 @@ linha opening, mancha coxa, maos espalhadas. Sem S25,
 0.1 aberto.
 
 
+
+**FACE_COHERENT (2026-12-26 noite local sobre `b7369c7`, Lucas:
+rosto amassado/placa perfil blow).** Causa medida:
+`skin.face.003` nao e uma superficie -- 77 componentes, cascas
+sobrepostas (principal 11152, placa frontal 1149 x+-64
+y1588-1698 z88-145 sobre buraco da principal, bochechas
+laterais 459/451, banda boca 319, banda baixa 216); cada casca
+deforma com pesos/morph proprios e a costura le placa amassada.
+Sondas: `COL_FACE=0` e fwd/bulge/papada=0 quase identicas (placa
+nao e campo runtime), blush oculto diff 0,01%, normais
+autoradas = geometricas, pesos por adjacencia 60it regressao
+(fenda branca), focinho -18 mm sutil. Mecanismo: superficie
+coerente espacial atravessando cascas -- harmonizar pesos de
+skinning + deltas de morph (gaussiana espacial r14 sig7, banda
+y1552-1666 frontal, boca protegida) e posicao (r22 sig11,
+boca/nariz protegidos, move max 10,9 mm), normais recalculadas;
+`boca.fonte` nao move, contato segue runtime. Variantes base
+limpa: so harmonizar (vJ) ganha menos, +posicao sig8 (vK)
+ganha, sig11 (vL) vence (diff neutra frente 1,12% 3/4 1,36%
+media frente 3,48% perfil 2,61% funda frente 4,35% perfil
+3,24% retirada perfil 2,85% opening 0,00%). -> GLB `143ad51c`;
+gate rebake A=0,22 byte-identico, `HF_FACE_COHERENT=0` reproduz
+`f4939993` (`b7369c7`) byte-identico. Medidas intactas (funda
+151,0 media 104,7 retirada 45,9 lateral 0,05 dobra 90/2,49
+shaft_r 28,87), testes 7/7. Residual: disco/selo funda, placa
+perfil blow menor mas presente, boca repouso slab, orelha
+palida 3/4, rosto ainda nao redondo, prateleira/linha opening,
+mancha coxa, maos espalhadas. Sem S25, 0.1 aberto.
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:
