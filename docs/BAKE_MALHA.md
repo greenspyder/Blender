@@ -3314,3 +3314,32 @@ Residual: linhas bigode (dono nao e casca lateral/faixa;
 segue), dobras restantes do perfil, labio prateleira
 boca.fonte, anel side -13,5, orelha palida, opening
 prateleira/maos. Sem S25, 0.1 aberto.
+
+CORNER_RETOPO (2026-12-26, linhas bigode boca->bochecha;
+teto da rodada bigode: fenda comp0 y~1589 + leque longo
+aresta max 40 mm + cascas em camadas, dose cor/normal/
+coerencia/tuck/fusao/subdivisao nao remove sem achatar).
+Retopologia do canto como casca unica coerente no bloco
+final do fix: apaga triangulos de todas as cascas com
+centroide |x|18-49/y1584-1596/z>50 (1080 tris) e costura
+grade regular por lado (|x|15-54 passo 2,8, y1580-1600
+passo 2,5, 126 verts/lado), z por MLS linear sigma 4 mm
+das cascas 0/2/3/4/5, cor/UV/pesos/deltas morph herdados
+por gaussiana kNN (deltas suavizados na grade), normais
+geometricas misturadas 0,4 com herdada suavizada, borda
+-2 mm feather 7 sob a vizinha, interior +0,3 mm. Canto
+|x|<15, queixo (sem realargar), boca.fonte, olho e contato
+runtime intocados. Armadilha: COLOR_0 da primitiva e VEC3;
+gravar VEC4 desalinhava a cor e clareava o rosto inteiro
+(variantes A-D rejeitadas por isso, nao pela forma).
+GLB `5f2b3692`; gate A=0,22 rebake default byte-identico
+(duplo) e HF_CORNER_RETOPO=0 reproduz `8f78a0f9`
+(57ed9bf) cmp limpo. Diff base->atual neutra 0,09-0,14%,
+media frente 0,35% perfil 0,26%, funda frente 0,65%
+perfil 0,18%, retirada perfil 0,35%, raio-X 0,13%,
+opening 0,00%; bigode some na neutra/media e reduz muito
+na funda, medidas funda 151,0 media 104,7 retirada 45,9
+lateral 0,02 dobra 90/2,48 shaft_r 28,53, peca dentro
+invisivel comum/raio-X legivel, testes 7/7. Residual:
+dobras do perfil, labio prateleira boca.fonte, boca
+repouso slab, opening prateleira/maos. Sem S25, 0.1 aberto.

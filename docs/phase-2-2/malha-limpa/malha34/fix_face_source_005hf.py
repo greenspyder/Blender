@@ -8791,6 +8791,256 @@ if E("INNER_TUCK", 1.0):
               int((_sink106 * _ws106 > 0.5).sum()))
 
 
+# CORNER_RETOPO (2026-12-26, linhas bigode boca->bochecha;
+# teto provado na rodada bigode: fenda aberta comp0 y~1589
+# x+-16..43+, leque de triangulos longos aresta max 40 mm,
+# diedro p50 56/p90 165 graus, 711 normais viradas, pesos e
+# delta boca_haste descontinuos atraves da fenda; doses de
+# cor/normal/coerencia/tuck/fusao/subdivisao nao removem sem
+# achatar a bochecha). Retopologia do canto como casca unica
+# coerente na fonte: apaga os triangulos de TODAS as cascas
+# com centroide |x|18-49, y1584-1596, z>50 (1080 tris:
+# comp0 685, comp5 285, laterais 73, comp2 23, comp1 14) e
+# costura uma grade regular por lado (|x|15-54 passo 2,8,
+# y1580-1600 passo 2,5; 126 verts/lado) com z por MLS linear
+# ponderado (sigma 4 mm) das cascas 0/2/3/4/5, cor/UV/pesos/
+# deltas morph herdados por gaussiana kNN da superficie
+# original (deltas ainda suavizados na grade), normais
+# geometricas da grade misturadas 0,4 com a normal herdada
+# suavizada, borda afundando 2 mm com feather 7 mm sob a
+# superficie vizinha e interior +0,3 mm (sem buraco, sem
+# pinca no canto |x|<15 intocado, bochecha nao achata:
+# folha neutra/media/funda bigode some, tom igual).
+# Contato/selo seguem runtime (runtime le material+posicao,
+# nao indice); queixo/boca.fonte/olho intocados.
+# CORNER_RETOPO=0 reproduz 57ed9bf (8f78a0f9).
+if E("CORNER_RETOPO", 1.0):
+    for _mp107 in g["meshes"][HEAD]["primitives"]:
+        _mn107 = g["materials"][_mp107["material"]].get(
+            "name", "") if "material" in _mp107 else ""
+        if _mn107 != "skin.face.003":
+            continue
+        _p107 = acc(_mp107["attributes"]["POSITION"]).astype(
+            np.float64) * 1000.0
+        _n107 = acc(_mp107["attributes"]["NORMAL"]).astype(
+            np.float64)
+        _c107 = acc(_mp107["attributes"]["COLOR_0"]).astype(
+            np.float64)
+        _u0107 = acc(_mp107["attributes"]["TEXCOORD_0"]).astype(
+            np.float64)
+        _u1107 = acc(_mp107["attributes"]["TEXCOORD_1"]).astype(
+            np.float64)
+        _j107 = acc(_mp107["attributes"]["JOINTS_0"]).astype(int)
+        _w107 = acc(_mp107["attributes"]["WEIGHTS_0"]).astype(
+            np.float64)
+        _tr107 = acc(_mp107["indices"]).ravel().astype(
+            np.int64).reshape(-1, 3)
+        _dl107 = [acc(_t107["POSITION"]).astype(np.float64)
+                  * 1000.0 for _t107 in _mp107["targets"]]
+        _par107 = list(range(len(_p107)))
+        def _find107(_a107):
+            while _par107[_a107] != _a107:
+                _par107[_a107] = _par107[_par107[_a107]]
+                _a107 = _par107[_a107]
+            return _a107
+        for _a107, _b107, _c107x in _tr107:
+            for _u107, _v107 in ((_a107, _b107), (_b107, _c107x)):
+                _ru107, _rv107 = _find107(_u107), _find107(_v107)
+                if _ru107 != _rv107:
+                    _par107[_ru107] = _rv107
+        from collections import Counter as _Ctr107
+        _comp107 = _Ctr107(_find107(_i107)
+                           for _i107 in range(len(_p107)))
+        _roots107 = sorted(_comp107, key=lambda _r: -_comp107[_r])
+        _cid107 = np.array([
+            _roots107.index(_find107(_i107))
+            if _find107(_i107) in _roots107[:12] else 99
+            for _i107 in range(len(_p107))])
+        _cen107 = _p107[_tr107].mean(1)
+        _del107 = ((np.abs(_cen107[:, 0]) >= 18.0)
+                   & (np.abs(_cen107[:, 0]) <= 49.0)
+                   & (_cen107[:, 1] >= 1584.0)
+                   & (_cen107[:, 1] <= 1596.0)
+                   & (_cen107[:, 2] > 50.0))
+        _keep107 = _tr107[~_del107]
+        _bones107 = sorted(set(_j107.ravel().tolist()))
+        _bidx107 = {_b: _i for _i, _b in enumerate(_bones107)}
+        _F107 = np.zeros((len(_p107), len(_bones107)))
+        for _k107 in range(4):
+            _F107[np.arange(len(_p107)),
+                  [_bidx107[_j] for _j in _j107[:, _k107]]] \
+                += _w107[:, _k107]
+        from scipy.spatial import cKDTree as _KD107
+        _newp107 = []; _newn107 = []; _newc107 = []
+        _newu0107 = []; _newu1107 = []; _newF107 = []
+        _newd107 = [[] for _ in _dl107]; _newtr107 = []
+        for _side107 in (1, -1):
+            _xs107 = np.arange(15.0, 54.01, 2.8)
+            _ys107 = np.arange(1580.0, 1600.01, 2.5)
+            _nx107, _ny107 = len(_xs107), len(_ys107)
+            _src107 = np.where(
+                np.isin(_cid107, [0, 2, 3, 4, 5])
+                & (np.sign(_p107[:, 0]) == _side107)
+                & (np.abs(_p107[:, 0]) > 6)
+                & (np.abs(_p107[:, 0]) < 64)
+                & (_p107[:, 1] > 1564) & (_p107[:, 1] < 1618)
+                & (_p107[:, 2] > 42))[0]
+            _tree107 = _KD107(_p107[_src107][:, :2])
+            _gp107 = np.zeros((_ny107, _nx107, 3))
+            for _iy107, _y107 in enumerate(_ys107):
+                for _ix107, _x107 in enumerate(_xs107):
+                    _q107 = np.array([_side107 * _x107, _y107])
+                    _d107, _idx107 = _tree107.query(_q107, k=40)
+                    _ww107 = np.exp(-0.5 * (_d107 / 4.0) ** 2)
+                    _A107 = np.stack(
+                        [np.ones_like(_d107),
+                         _p107[_src107[_idx107], 0] - _q107[0],
+                         _p107[_src107[_idx107], 1] - _q107[1]], 1)
+                    _Aw107 = _A107 * _ww107[:, None]
+                    _coef107, *_ = np.linalg.lstsq(
+                        _Aw107.T @ _A107
+                        + np.diag([1e-6, 0.02, 0.02]),
+                        _Aw107.T @ _p107[_src107[_idx107], 2],
+                        rcond=None)
+                    _wavg107 = float((_ww107
+                                      * _p107[_src107[_idx107], 2]
+                                      ).sum() / _ww107.sum())
+                    _z107 = float(_coef107[0])
+                    if not np.isfinite(_z107) \
+                            or abs(_z107 - _wavg107) > 7:
+                        _z107 = _wavg107
+                    _gp107[_iy107, _ix107] = [_q107[0], _q107[1],
+                                              _z107]
+            for _it107 in range(3):
+                _z107g = _gp107[:, :, 2].copy()
+                _avg107 = (np.roll(_z107g, 1, 0)
+                           + np.roll(_z107g, -1, 0)
+                           + np.roll(_z107g, 1, 1)
+                           + np.roll(_z107g, -1, 1)) / 4
+                _gp107[1:-1, 1:-1, 2] += 0.35 * (
+                    _avg107[1:-1, 1:-1] - _z107g[1:-1, 1:-1])
+            _flat107 = _gp107.reshape(-1, 3)
+            _gt107 = []
+            for _iy107 in range(_ny107 - 1):
+                for _ix107 in range(_nx107 - 1):
+                    _a107 = _iy107 * _nx107 + _ix107
+                    _b107 = _a107 + 1
+                    _c107y = _a107 + _nx107
+                    _d107y = _c107y + 1
+                    _gt107 += ([(_a107, _c107y, _b107),
+                                (_b107, _c107y, _d107y)]
+                               if _side107 > 0 else
+                               [(_a107, _b107, _c107y),
+                                (_b107, _d107y, _c107y)])
+            _gt107 = np.array(_gt107)
+            _gn107 = np.zeros_like(_flat107)
+            _fn107 = np.cross(
+                _flat107[_gt107[:, 1]] - _flat107[_gt107[:, 0]],
+                _flat107[_gt107[:, 2]] - _flat107[_gt107[:, 0]])
+            for _k107 in range(3):
+                np.add.at(_gn107, _gt107[:, _k107], _fn107)
+            _gn107 /= np.maximum(
+                np.linalg.norm(_gn107, axis=1, keepdims=True),
+                1e-12)
+            if _gn107[:, 2].mean() < 0:
+                _gn107 = -_gn107
+                _gt107 = _gt107[:, ::-1]
+            _fx107 = np.minimum(_xs107 - 15.0, 54.0 - _xs107)
+            _fy107 = np.minimum(_ys107 - 1580.0, 1600.0 - _ys107)
+            _fd107 = np.minimum(_fx107[None, :],
+                                _fy107[:, None]).ravel()
+            _fe107 = ss(0, 7.0, _fd107)
+            _flat107 = _flat107 + _gn107 * (
+                (0.3 * _fe107 - 2.0 * (1 - _fe107))[:, None])
+            _tree3107 = _KD107(_p107[_src107])
+            _d107, _idx107 = _tree3107.query(_flat107, k=24)
+            _ww107 = np.exp(-0.5 * (_d107 / 4.0) ** 2)
+            _ww107 /= _ww107.sum(1, keepdims=True)
+            def _inh107(_V107):
+                return np.einsum('nk,nkd->nd', _ww107,
+                                 _V107[_src107[_idx107]])
+            def _gs107(_V107):
+                _G107 = _V107.reshape(_ny107, _nx107, -1).copy()
+                for _it107 in range(2):
+                    _avg107 = (np.roll(_G107, 1, 0)
+                               + np.roll(_G107, -1, 0)
+                               + np.roll(_G107, 1, 1)
+                               + np.roll(_G107, -1, 1)) / 4
+                    _G107[1:-1, 1:-1] += 0.4 * (
+                        _avg107[1:-1, 1:-1] - _G107[1:-1, 1:-1])
+                return _G107.reshape(-1, _V107.shape[1])
+            _off107 = len(_p107) + sum(len(_x) for _x in _newp107)
+            _newp107.append(_flat107)
+            _newn107.append(_inh107(_n107))
+            _newc107.append(_inh107(_c107))
+            _newu0107.append(_inh107(_u0107))
+            _newu1107.append(_inh107(_u1107))
+            _Fg107 = np.maximum(_inh107(_F107), 0)
+            _Fg107 /= _Fg107.sum(1, keepdims=True)
+            _newF107.append(_Fg107)
+            for _ti107, _D107 in enumerate(_dl107):
+                _newd107[_ti107].append(_gs107(_inh107(_D107)))
+            _newtr107.append(_gt107 + _off107)
+        _P2107 = np.vstack([_p107] + _newp107)
+        _alltr107 = np.vstack([_keep107] + _newtr107)
+        _fn107 = np.cross(
+            _P2107[_alltr107[:, 1]] - _P2107[_alltr107[:, 0]],
+            _P2107[_alltr107[:, 2]] - _P2107[_alltr107[:, 0]])
+        _gn107 = np.zeros_like(_P2107)
+        for _k107 in range(3):
+            np.add.at(_gn107, _alltr107[:, _k107], _fn107)
+        _gn107 /= np.maximum(
+            np.linalg.norm(_gn107, axis=1, keepdims=True), 1e-12)
+        _sheet107 = _gn107[len(_p107):]
+        _rad107 = _P2107[len(_p107):] - np.array([0, 1615, 15])
+        _rad107 /= np.linalg.norm(_rad107, axis=1, keepdims=True)
+        _sheet107[(_sheet107 * _rad107).sum(1) < 0] *= -1
+        _inhn107 = np.vstack(_newn107)
+        _inhn107 /= np.maximum(
+            np.linalg.norm(_inhn107, axis=1, keepdims=True), 1e-12)
+        _sheet107 = 0.6 * _sheet107 + 0.4 * _inhn107
+        _sheet107 /= np.maximum(
+            np.linalg.norm(_sheet107, axis=1, keepdims=True), 1e-12)
+        _N2107 = np.vstack([_n107, _sheet107])
+        _C2107 = np.vstack([_c107] + _newc107)
+        _U0107 = np.vstack([_u0107] + _newu0107)
+        _U1107 = np.vstack([_u1107] + _newu1107)
+        _F2107 = np.vstack([_F107] + _newF107)
+        _top107 = np.argsort(-_F2107, axis=1)[:, :4]
+        _J2107 = np.array(_bones107)[_top107]
+        _W2107 = np.take_along_axis(_F2107, _top107, 1)
+        _W2107 /= _W2107.sum(1, keepdims=True)
+        _J2107[:len(_p107)] = _j107
+        _W2107[:len(_p107)] = _w107
+        _mp107["attributes"]["POSITION"] = add_acc(
+            (_P2107 / 1000.0).astype("f4"), "VEC3", 5126)
+        _mp107["attributes"]["NORMAL"] = add_acc(
+            _N2107.astype("f4"), "VEC3", 5126)
+        _mp107["attributes"]["COLOR_0"] = add_acc(
+            _C2107.astype("f4"), "VEC3", 5126)
+        _mp107["attributes"]["TEXCOORD_0"] = add_acc(
+            _U0107.astype("f4"), "VEC2", 5126)
+        _mp107["attributes"]["TEXCOORD_1"] = add_acc(
+            _U1107.astype("f4"), "VEC2", 5126)
+        _jct107 = g["accessors"][
+            _mp107["attributes"]["JOINTS_0"]]["componentType"]
+        _jdt107 = {5121: "u1", 5123: "u2", 5125: "u4"}[_jct107]
+        _mp107["attributes"]["JOINTS_0"] = add_acc(
+            _J2107.astype(_jdt107), "VEC4", _jct107)
+        _mp107["attributes"]["WEIGHTS_0"] = add_acc(
+            _W2107.astype("f4"), "VEC4", 5126)
+        for _ti107, _t107 in enumerate(_mp107["targets"]):
+            _D2107 = np.vstack([_dl107[_ti107]]
+                               + _newd107[_ti107])
+            _t107["POSITION"] = add_acc(
+                (_D2107 / 1000.0).astype("f4"), "VEC3", 5126)
+        _mp107["indices"] = add_acc(
+            _alltr107.ravel().astype("u4"), "SCALAR", 5125)
+        print("CORNER_RETOPO deleted", int(_del107.sum()),
+              "verts", len(_p107), "->", len(_P2107),
+              "tris", len(_tr107), "->", len(_alltr107))
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
