@@ -6003,6 +6003,97 @@ if E("FACE_FORM", 1.0):
             print("FACE_FORM cabelo", _hi69, "slab", int((_slab69 > 0.4).sum()),
                   "pico", int((_peak69 > 0.4).sum()))
 
+# FACE_SIDEARC (2026-12-26 local sobre 6976823, Lucas: perfil
+# boca aberta feio, massa larga redonda sem encolher). Folha
+# base: placa inferior retangular de frente, parede lateral
+# plana com quina em penhasco (xmax 95 plano z30-75, cai a 79
+# em z90-105, y1620), slab preto de cabelo (prim0 Mint 1030
+# verts + mechas prim2/3 na zona x56-115 y1500-1630) cobrindo
+# mandibula/pescoco no perfil funda. Fonte/bake geometria
+# pura, massa soma (xmax cresce, nada estreita), boca.fonte e
+# centro do rosto nao movem, queixo nao avanca: (1) arco XZ
+# da bochecha -- rotacao em torno do eixo vertical (0,z15)
+# proporcional a |x|, a quina frontal gira pra fora/tras e a
+# secao vira arco continuo em vez de canto de caixa; (2)
+# mecha lateral baixa varrida pra tras/fora revelando o arco
+# da mandibula no perfil. Contato segue runtime.
+# Integrado sobre 41837eb (FACE_FORM paralelo, mantidos os dois);
+# HF_FACE_SIDEARC=0 HF_BUTT_DOME=0 reproduz 41837eb (b29b5588).
+if E("FACE_SIDEARC", 1.0):
+    _arc68 = E("FACE_SIDEARC_RAD", 0.14)
+    _lok68 = E("FACE_SIDEARC_LOCK_MM", 45.0)
+    _lox68 = E("FACE_SIDEARC_LOCK_X", 14.0)
+    for _mp68 in g["meshes"][HEAD]["primitives"]:
+        _mn68 = g["materials"][_mp68["material"]].get("name", "") \
+            if "material" in _mp68 else ""
+        if _mn68 not in ("skin.face.003", "skin.face.004"):
+            continue
+        _p68 = acc(_mp68["attributes"]["POSITION"]).astype(np.float64)
+        _old68 = _p68.copy()
+        _mm68 = _p68 * 1000.0
+        _ax68 = np.abs(_mm68[:, 0])
+        _sg68 = np.sign(_mm68[:, 0])
+        _th68 = _arc68 * ss(30.0, 80.0, _ax68) \
+            * np.exp(-0.5 * ((_mm68[:, 1] - 1610.0) / 58.0) ** 2) \
+            * ss(15.0, 55.0, _mm68[:, 2])
+        _zr68 = _mm68[:, 2] - 15.0
+        _nx68 = _ax68 * np.cos(_th68) + _zr68 * np.sin(_th68)
+        _nz68 = 15.0 - _ax68 * np.sin(_th68) + _zr68 * np.cos(_th68)
+        _p68[:, 0] = _sg68 * _nx68 / 1000.0
+        _p68[:, 2] = _nz68 / 1000.0
+        if np.abs(_p68 - _old68).max() > 0:
+            write_acc(_mp68["attributes"]["POSITION"], _p68.astype("f4"))
+        print("FACE_SIDEARC", _mn68, "arc", _arc68,
+              "dxmax_mm", round(float(np.abs(_p68[:, 0] - _old68[:, 0]).max() * 1000), 1),
+              "dzmin_mm", round(float((_p68[:, 2] - _old68[:, 2]).min() * 1000), 1),
+              "xmax_mm", round(float(np.abs(_p68[:, 0]).max() * 1000), 1))
+    for _hi68, _mp68 in enumerate(g["meshes"][HAIRF]["primitives"]):
+        if _hi68 == 1:
+            continue
+        _p68 = acc(_mp68["attributes"]["POSITION"]).astype(np.float64)
+        _old68 = _p68.copy()
+        _mm68 = _p68 * 1000.0
+        _w68 = ss(52.0, 78.0, np.abs(_mm68[:, 0])) \
+            * (1.0 - ss(122.0, 168.0, np.abs(_mm68[:, 0]))) \
+            * ss(1470.0, 1530.0, _mm68[:, 1]) \
+            * (1.0 - ss(1612.0, 1692.0, _mm68[:, 1])) \
+            * ss(18.0, 48.0, _mm68[:, 2])
+        _p68[:, 2] -= _lok68 / 1000.0 * _w68
+        _p68[:, 0] += np.sign(_mm68[:, 0]) * _lox68 / 1000.0 * _w68
+        if np.abs(_p68 - _old68).max() > 0:
+            write_acc(_mp68["attributes"]["POSITION"], _p68.astype("f4"))
+            print("FACE_SIDEARC cabelo prim", _hi68,
+                  "moved", int((_w68 > 0.05).sum()),
+                  "dzmin_mm", round(float((_p68[:, 2] - _old68[:, 2]).min() * 1000), 1))
+
+# BUTT_DOME (2026-12-26 local, Lucas: bunda escura feia
+# quadrada estranha). Medido skin.001: parede posterior plana
+# zmin -177..-179 constante y950-1050 (plato quadrado/escuro
+# no perfil e tras), borda inferior reta. Fonte/bake
+# geometria pura, massa soma: domo posterior por banda
+# (pico y~965, cai pra cintura e pra dobra), sulco central
+# |x|<25 fora (bandas partem lateral, nunca cratera), frente
+# intacta. HF_BUTT_DOME=0 reproduz a base.
+if E("BUTT_DOME", 1.0):
+    _bd68 = E("BUTT_DOME_MM", 22.0)
+    for _bi68, _mp68 in enumerate(g["meshes"][3]["primitives"]):
+        if _bi68 not in (0, 1):
+            continue
+        _p68 = acc(_mp68["attributes"]["POSITION"]).astype(np.float64)
+        _old68 = _p68.copy()
+        _mm68 = _p68 * 1000.0
+        _w68 = np.exp(-0.5 * ((_mm68[:, 1] - 965.0) / 62.0) ** 2) \
+            * ss(24.0, 66.0, np.abs(_mm68[:, 0])) \
+            * (1.0 - ss(148.0, 186.0, np.abs(_mm68[:, 0]))) \
+            * ss(55.0, 115.0, -_mm68[:, 2])
+        _p68[:, 2] -= _bd68 / 1000.0 * _w68
+        if np.abs(_p68 - _old68).max() > 0:
+            write_acc(_mp68["attributes"]["POSITION"], _p68.astype("f4"))
+        print("BUTT_DOME prim", _bi68, "mm", _bd68,
+              "moved", int((_w68 > 0.05).sum()),
+              "dzmin_mm", round(float((_p68[:, 2] - _old68[:, 2]).min() * 1000), 1))
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

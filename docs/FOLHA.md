@@ -34,9 +34,12 @@ Regras de comparabilidade — sem elas a folha não prova nada:
 
 - Mesma câmera, mesma luz, mesmo tempo de ciclo nas três faixas;
   mudou a câmera, a comparação recomeça (base nova).
-- Fases que a pose exige, lado a lado: na `blow_grossa`, **funda +
-  retirada** (e rasa quando a rodada mexe nela); raio-X julga com
-  referência de raio-X, não com frame normal.
+- Fases que a pose exige, lado a lado: na `blow_grossa`, **funda
+  total + penetração média (meio do curso, igual ao vídeo) +
+  retirada** (Lucas, 2026-12-26; média t1,17 ≈ 104,7 mm entre
+  retirada 45,9 e funda 151,0, mesma câmera/luz, ref/base/atual;
+  penetração média também onde aplicável nas outras poses);
+  raio-X julga com referência de raio-X, não com frame normal.
 - Corpo **sem roupa de verdade** ao validar corpo (inclui ocultar o
   casaco `body_010`); parte julgada legível e voltada à câmera —
   render que não mostra a parte não conta.
@@ -94,7 +97,7 @@ outra sem conferir naquela pose.
 ## Checklist de leitura (antes de anunciar)
 
 1. Referência, base e atual na mesma pose/câmera/luz/tempo?
-2. Zoom da parte julgada ≥ metade da largura, funda+retirada (blow)?
+2. Zoom da parte julgada ≥ metade da largura, funda+média+retirada (blow)?
 3. Corpo sem roupa de verdade, parte julgada legível?
 4. Imagem inteira lida — rosto intacto, olho visível, boca grudada
    e legível, parceiro sem fundir, nada estranho fora do zoom?

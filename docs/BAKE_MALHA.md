@@ -2447,6 +2447,26 @@ neutro e boca aberta com mandíbula/queixo mais em arco e o bico
 menor; frente muda menos (nariz e queixo). Disco, fenda, barra,
 linha rosa, faixas e cordão seguem. Não está fechado.
 
+**FACE_SIDEARC + BUTT_DOME (2026-12-26 local sobre `41837eb`,
+Lucas: perfil boca aberta feio, massa larga redonda sem encolher;
+bunda escura/quadrada):** parede lateral plana com quina em
+penhasco (xmax 95 plano z30-75, cai a 79 em z90-105) e parede
+posterior da nádega plana (zmin -177..-179 constante y950-1050).
+Blocos finais geometria pura, massa soma: arco XZ da bochecha
+(rotação 0,14 rad em torno de (0,z15), xmax 94,8→102,5, centro e
+`boca.fonte` não movem, queixo não avança) + mecha lateral baixa
+varrida pra trás 45/fora 14 (no blow o slab é corretivo runtime
+de cabelo e sobrescreve — residual) + domo posterior da nádega
+22 mm (pico y965, sulco |x|<25 fora, frente intacta). → GLB
+`e706ab49`; gate dois sentidos: rebake default `A=0,22`
+byte-idêntico 2× e ao GLB julgado, `HF_FACE_SIDEARC=0
+HF_BUTT_DOME=0` reproduz `b29b5588` (`41837eb`). Folha nova com
+penetração média (t1,17, 104,7 mm) + funda + retirada e bunda
+opening/ride/amazon/ass: bochecha larga redonda frente/3-4/perfil
+média+funda, nádega perfil mais redonda; disco, fenda, espinho,
+slab runtime, olho fio e prateleira da dobra seguem residuais.
+Medidas intactas, testes 7/7. Não perfeito, sem S25, 0.1 aberto.
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:
