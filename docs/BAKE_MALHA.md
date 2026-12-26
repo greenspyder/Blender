@@ -2413,6 +2413,25 @@ mandíbula mais larga e o degrau do queixo menor; olho no perfil
 funda mais visível. Disco, fenda, barra, cunha, linha rosa e
 cordão seguem residuais. A dose fraca (cap 28 / wide 14) foi
 sutil e não entrou.
+**FACE_PROFJAW (2026-12-25 local sobre `4b10e81`, Lucas: perfil
+com boca aberta feio, massa larga redonda sem encolher; base ja
+contem Grok `8f5c87b` FACE_LIPFRONT via rebase + FACE_PLATE):**
+sondas esconder cabelo/labios provaram que olho de perfil e fio
+(janela de cabelo back30/44 sem ganho) e a estrela rosa sob o
+disco e skin.face.003. Bloco final `HF_FACE_PROFJAW=1`: arco do
+queixo (centro recua pra curva y1540 z70 -> y1585 z118, teto
+28 mm, nunca avanca) + bola de mandibula larga 8 mm embaixo/fora
+(xmax 94,8 mm intacto, nao encolheu). Integrado por rebase sobre
+`6dcf4d6` (FACE_ROUNDARC paralelo, mantidos os dois) -> GLB
+`e81ba586`; gate dois sentidos: rebake default `A=0,22`
+byte-identico 2x e ao GLB julgado, `HF_FACE_PROFJAW=0` reproduz
+`2bd66619` (`6dcf4d6`).
+Rejeitadas: suavizar deltas boca_haste/bochecha_contato (salto
+23,7->6,5 mm mas rasgos escuros na bochecha), bola 16/26 (bloco
+retangular de frente), janela de cabelo. Folha: espinho de
+queixo do perfil funda some, mandibula larga/redonda de frente,
+selo/disco/olho intactos; perfil ainda feio (placa/faixas, disco,
+olho fio, slab de cabelo), residual honesto.
 
 ## Depois de trocar o GLB
 

@@ -5785,6 +5785,95 @@ if E("FACE_ROUNDARC", 1.0):
                   "n", int((_hw67 > 0.4).sum()),
                   "dz", round(float(((_p67[:, 2] - _old67[:, 2]) * 1000).min()), 1))
 
+# FACE_PROFJAW (2026-12-25 local sobre 4b10e81, Lucas: perfil
+# com boca aberta feio; massa larga redonda, sem encolher).
+# Base 4b10e81 ja contem Grok 8f5c87b (FACE_LIPFRONT) via
+# rebase + FACE_PLATE. Sondas: esconder cabelo nao revela o
+# olho no perfil funda (olho de perfil e fio, nao e a mecha;
+# janela de cabelo PROFEYE back30/44 sem ganho, rejeitada) e
+# esconder labios nao tira a estrela rosa de espinhos sob o
+# disco -- e skin.face.003 deformada. Medido: delta do morph
+# boca_haste inverte sinal em verts vizinhos (x+-28, y1585
+# dy-12,0 contra y1587 dy+11,7 = salto 23,7 mm numa aresta;
+# bochecha_contato salto max 11,2 mm) = espinhos da silhueta
+# do perfil funda/retirada. Fonte/bake: suavizacao laplaciana
+# dos deltas boca_haste/bochecha_contato na face inferior
+# (magnitude media preservada, contato segue runtime, selo e
+# boca.fonte nao movem, queixo nao avanca, largura intacta) +
+# bola de mandibula larga (massa soma embaixo/fora, sem
+# estreitar). Integrado sobre 6dcf4d6 (FACE_ROUNDARC paralelo):
+# HF_FACE_PROFJAW=0 reproduz 6dcf4d6 (2bd66619).
+if E("FACE_PROFJAW", 1.0):
+    _sm67 = E("FACE_PROFJAW_SMOOTH", 0.0)
+    _it67 = int(E("FACE_PROFJAW_ITERS", 10.0))
+    _bal67 = E("FACE_PROFJAW_BALL_MM", 8.0)
+    _chn67 = E("FACE_PROFJAW_CHIN_MM", 28.0)
+    for _mp67 in g["meshes"][HEAD]["primitives"]:
+        _mn67 = g["materials"][_mp67["material"]].get("name", "") \
+            if "material" in _mp67 else ""
+        if _mn67 not in ("skin.face.003", "skin.face.004"):
+            continue
+        _p67 = acc(_mp67["attributes"]["POSITION"]).astype(np.float64)
+        _old67 = _p67.copy()
+        _mm67 = _p67 * 1000.0
+        _ax67 = np.abs(_mm67[:, 0])
+        # Bola larga da mandibula: soma massa embaixo e pra fora
+        # atras da ponta do queixo (perfil redondo, sem encolher,
+        # ponta nao avanca: centro |x|<10 e z>112 fora).
+        _w67 = ss(10.0, 30.0, _ax67) * (1.0 - ss(62.0, 88.0, _ax67)) \
+            * np.exp(-0.5 * ((_mm67[:, 1] - 1562.0) / 22.0) ** 2) \
+            * ss(35.0, 70.0, _mm67[:, 2]) \
+            * (1.0 - ss(100.0, 118.0, _mm67[:, 2]))
+        if _chn67 > 0:
+            _t67 = np.clip((_mm67[:, 1] - 1540.0) / 45.0, 0.0, 1.0)
+            _tgt67 = 70.0 + 48.0 * (_t67 * _t67 * (3.0 - 2.0 * _t67))
+            _ex67 = np.clip(_mm67[:, 2] - _tgt67, 0.0, None)
+            _wc67 = (1.0 - ss(18.0, 38.0, _ax67)) \
+                * ss(1532.0, 1544.0, _mm67[:, 1]) \
+                * (1.0 - ss(1578.0, 1592.0, _mm67[:, 1]))
+            _p67[:, 2] -= np.minimum(_ex67 * 0.85, _chn67) / 1000.0 * _wc67
+        _p67[:, 1] -= _bal67 / 1000.0 * _w67
+        _p67[:, 0] += np.sign(_mm67[:, 0]) * _bal67 * 0.7 / 1000.0 * _w67
+        if np.abs(_p67 - _old67).max() > 0:
+            write_acc(_mp67["attributes"]["POSITION"], _p67.astype("f4"))
+        # Suaviza deltas de contato (adjacencia real da malha).
+        if "indices" in _mp67 and _sm67 > 0:
+            _tri67 = acc(_mp67["indices"]).ravel().astype(np.int64).reshape(-1, 3)
+            _e67 = np.vstack([_tri67[:, [0, 1]], _tri67[:, [1, 2]],
+                              _tri67[:, [2, 0]]])
+            _e67 = np.unique(np.sort(_e67, axis=1), axis=0)
+            _deg67 = np.zeros(len(_p67))
+            np.add.at(_deg67, _e67[:, 0], 1.0)
+            np.add.at(_deg67, _e67[:, 1], 1.0)
+            _deg67[_deg67 == 0] = 1.0
+            _zone67 = ((_mm67[:, 1] < 1632.0) & (_mm67[:, 2] > 15.0)
+                       & ~((_ax67 < 12.0) & (_mm67[:, 1] > 1570.0)
+                           & (_mm67[:, 1] < 1602.0))).astype(np.float64)
+            _tn67 = g["meshes"][HEAD].get("extras", {}).get("targetNames", [])
+            for _ti67, _tg67 in enumerate(_mp67.get("targets", [])):
+                if _ti67 >= len(_tn67) or _tn67[_ti67] not in (
+                        "boca_haste", "bochecha_contato"):
+                    continue
+                _d67 = acc(_tg67["POSITION"]).astype(np.float64)
+                _dold67 = _d67.copy()
+                for _ in range(_it67):
+                    _sum67 = np.zeros_like(_d67)
+                    np.add.at(_sum67, _e67[:, 0], _d67[_e67[:, 1]])
+                    np.add.at(_sum67, _e67[:, 1], _d67[_e67[:, 0]])
+                    _avg67 = _sum67 / _deg67[:, None]
+                    _d67 = _d67 + _sm67 * _zone67[:, None] * (_avg67 - _d67)
+                write_acc(_tg67["POSITION"], _d67.astype("f4"))
+                _j67 = np.linalg.norm((_d67[_e67[:, 0]] - _d67[_e67[:, 1]]) * 1000.0, axis=1)
+                _jo67 = np.linalg.norm((_dold67[_e67[:, 0]] - _dold67[_e67[:, 1]]) * 1000.0, axis=1)
+                print("FACE_PROFJAW", _mn67, _tn67[_ti67],
+                      "jumpmax_mm", round(float(_jo67.max()), 1), "->",
+                      round(float(_j67.max()), 1),
+                      "dmax_mm", round(float(np.abs(_dold67).max() * 1000), 1), "->",
+                      round(float(np.abs(_d67).max() * 1000), 1))
+        print("FACE_PROFJAW", _mn67, "ball", _bal67,
+              "dymin_mm", round(float((_p67[:, 1] - _old67[:, 1]).min() * 1000), 1),
+              "xmax_mm", round(float(np.abs(_p67[:, 0]).max() * 1000), 1))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
