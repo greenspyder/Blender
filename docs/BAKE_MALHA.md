@@ -3343,3 +3343,28 @@ lateral 0,02 dobra 90/2,48 shaft_r 28,53, peca dentro
 invisivel comum/raio-X legivel, testes 7/7. Residual:
 dobras do perfil, labio prateleira boca.fonte, boca
 repouso slab, opening prateleira/maos. Sem S25, 0.1 aberto.
+
+OPENING_BUNDA_MAOS (2026-12-26, Lucas: bunda escura/feia/
+quadrada, prateleira perfil opening, maos garra/palidas).
+Sondas: sulco runtime off nao remove prateleira; DEF-ass
+1,0 incha; morph opening base+alvo zmin y880-1080 =
+-181/-185/-179/-198/-202 (vale y960 + pico baixo y1040 =
+degrau) — BUTT_OPEN_ARC 38/26 passava do ponto. Default
+peak 15/shoulder 10: domo unico no perfil (0/0 pico baixo,
+22/14 entalhe, 55/35 beak, rejeitados). Maos: dono e
+_seat_opening_hands (palco), alvo do punho +50mm lateral/
++28mm cima com amt contra superficie da banda +2-3mm no
+morph = mao descolava em garra flutuante no pico; alvo
+segue a banda (+12/+6/-10mm), palma/dedos agrupados
+pressionando cada banda. GLB `7b502ee9`; gate A=0,22
+rebake default byte-identico e HF_BUTT_OPEN_PEAK_MM=38
+HF_BUTT_OPEN_SHOULDER_MM=26 reproduz `5f2b3692`
+(7f39922) cmp limpo. Diff abertura perfil 2,02%, tras
+0,51% (so arco; maos base->atual na folha), fechada/
+frente/neutra 0,00%, blow funda/media/retirada/raio-X
+<=0,03%; medidas funda 151,0 media 104,7 retirada 45,9
+lateral 0,02 dobra 90/2,48 shaft_r 28,53, testes 7/7.
+Residual: prateleira superior cintura->bunda e linha da
+dobra no perfil/tras, dedos ainda espalhados/palidos,
+vagina pendurada na fechada, anus pouco legivel. Sem
+S25, 0.1 aberto.

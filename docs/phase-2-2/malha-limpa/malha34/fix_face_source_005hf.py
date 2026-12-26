@@ -6314,8 +6314,8 @@ if E("ANEL_PERFIL", 1.0):
 # frente intactos, sulco |x|<35 fora (bandas partem lateral).
 # HF_BUTT_OPEN_ARC=0 reproduz ef74818 (dfaebb5f).
 if E("BUTT_OPEN_ARC", 1.0):
-    _peak74 = E("BUTT_OPEN_PEAK_MM", 38.0)
-    _sh74 = E("BUTT_OPEN_SHOULDER_MM", 26.0)
+    _peak74 = E("BUTT_OPEN_PEAK_MM", 15.0) # opening-bunda-maos2026-12-26: 38/26 passava do ponto (vale y960 -179 contra pico baixo y1040 -202 = prateleira/degrau no perfil); 15/10 domo unico, 0/0 pico baixo, 55/35 beak
+    _sh74 = E("BUTT_OPEN_SHOULDER_MM", 10.0)
     for _mp74 in g["meshes"][3]["primitives"][:1]:
         _p74 = acc(_mp74["attributes"]["POSITION"]).astype(np.float64) * 1000.0
         _t74 = _mp74["targets"][0]
