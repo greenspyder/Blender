@@ -7355,6 +7355,71 @@ if E("EYE_ALMOND", 1.0):
             print("EYE_ALMOND brow achata", _br87)
 
 
+# FACE_SHORT (2026-12-26 noite local sobre 2a42aa0, Lucas: rosto
+# horrivel/amassado, desenho alvo curto/redondo distante; fila:
+# proporcao longo/estreito do conjunto). Medido pos-EYE_ALMOND:
+# olho y1658, boca y1586 (72 mm), queixo y1523 (63 mm sob a
+# boca) -- terco inferior longo tipo focinho contra alvo curto.
+# Mecanismo conjunto, nao dose local: remap vertical coerente
+# ancorado na boca y1592 (boca.fonte/lips/dentes/lingua/canal
+# nao movem, selo/contato runtime intactos, largura intacta):
+# acima olho/sobrancelha/nariz/blush/franja/coroa descem
+# 16*tanh(dy/60), abaixo queixo/mandibula sobem
+# 13*tanh(-dy/35); cabelo acompanha o mesmo remap; normais da
+# pele recalculadas. Variantes: 12/10 ganho menor, 20/16
+# achata/alarga, 28/22 engracado rejeitado; 16/13 vence (diff
+# neutra frente 11,46% perfil 7,78% 3/4 10,98% media frente
+# 16,24% funda frente 16,47% opening 0,00%).
+# HF_FACE_SHORT=0 reproduz 2a42aa0 (40815369).
+if E("FACE_SHORT", 1.0):
+    _up88 = E("FACE_SHORT_UP_MM", 16.0)
+    _dn88 = E("FACE_SHORT_DOWN_MM", 13.0)
+    def _remap88(_p):
+        _mm = _p * 1000.0
+        _dy = _mm[:, 1] - 1592.0
+        _shift = np.where(_dy >= 0, -_up88 * np.tanh(_dy / 60.0),
+                          _dn88 * np.tanh(-_dy / 35.0))
+        _p[:, 1] = (_mm[:, 1] + _shift) / 1000.0
+        return _shift
+    _face88 = ("skin.face.003", "skin.face.004", "rosto.face_nose",
+               "rosto.face_nose_tip", "rosto.blush",
+               "rosto.olho.claude.socket", "rosto.olho.claude.eye",
+               "rosto.olho.claude.lash", "rosto.olho.claude.brow")
+    for _mp88 in g["meshes"][HEAD]["primitives"]:
+        _mn88 = g["materials"][_mp88["material"]].get("name", "") \
+            if "material" in _mp88 else ""
+        if _mn88 not in _face88:
+            continue
+        _p88 = acc(_mp88["attributes"]["POSITION"]).astype(np.float64)
+        _sh88 = _remap88(_p88)
+        write_acc(_mp88["attributes"]["POSITION"], _p88.astype("f4"))
+        if _mn88 == "skin.face.003" and "indices" in _mp88:
+            _idx88 = acc(_mp88["indices"]).ravel().astype(np.int64)
+            _fn88 = np.cross(_p88[_idx88[1::3]] - _p88[_idx88[0::3]],
+                             _p88[_idx88[2::3]] - _p88[_idx88[0::3]])
+            _nn88 = np.zeros_like(_p88)
+            np.add.at(_nn88, _idx88[0::3], _fn88)
+            np.add.at(_nn88, _idx88[1::3], _fn88)
+            np.add.at(_nn88, _idx88[2::3], _fn88)
+            _ln88 = np.linalg.norm(_nn88, axis=1, keepdims=True)
+            _nn88 /= np.maximum(_ln88, 1e-12)
+            _on88 = acc(_mp88["attributes"]["NORMAL"]).astype(np.float64)
+            _use88 = _ln88[:, 0] > 1e-9
+            _on88[_use88] = _nn88[_use88]
+            write_acc(_mp88["attributes"]["NORMAL"], _on88.astype("f4"))
+            print("FACE_SHORT normals", int(_use88.sum()))
+        print("FACE_SHORT", _mn88, "shift_mm",
+              round(float(_sh88.min()), 1), round(float(_sh88.max()), 1))
+    for _hm88 in (HAIRF, 9):
+        for _mp88 in g["meshes"][_hm88]["primitives"]:
+            _p88 = acc(_mp88["attributes"]["POSITION"]).astype(np.float64)
+            if len(_p88) == 0:
+                continue
+            _remap88(_p88)
+            write_acc(_mp88["attributes"]["POSITION"], _p88.astype("f4"))
+            print("FACE_SHORT cabelo mesh", _hm88)
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

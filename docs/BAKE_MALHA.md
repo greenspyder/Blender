@@ -2840,6 +2840,29 @@ rosto longo/estreito, prateleira opening, mancha coxa, maos
 espalhadas. Sem S25, 0.1 aberto.
 
 
+**FACE_SHORT (2026-12-26 noite local sobre `2a42aa0`, Lucas:
+rosto horrivel/amassado, desenho alvo curto/redondo distante;
+fila proporcao longo/estreito do conjunto):** medido olho
+y1658, boca y1586 (72 mm), queixo y1523 (63 mm sob a boca) --
+terco inferior longo. Remap vertical coerente ancorado na boca
+y1592 (`boca.fonte`/lips/dentes/lingua/canal nao movem,
+contato runtime intacto, largura intacta): acima
+olho/sobrancelha/nariz/blush/franja/coroa descem
+16*tanh(dy/60), abaixo queixo/mandibula sobem 13*tanh(-dy/35);
+cabelo acompanha, normais da pele recalculadas. Variantes:
+12/10 ganho menor, 20/16 achata/alarga, 28/22 engracado
+rejeitado; 16/13 vence (diff neutra frente 11,46% perfil
+7,78% 3/4 10,98% media frente 16,24% funda frente 16,47%
+opening 0,00%). -> GLB `4c3b9f70`; gate rebake A=0,22
+byte-identico, `HF_FACE_SHORT=0` reproduz `40815369`
+(`2a42aa0`) byte-identico. Medidas intactas (funda 151,0
+media 104,7 retirada 45,9 lateral 0,05 dobra 90/2,49
+shaft_r 28,9), testes 7/7. Residual: disco/selo funda, placa
+bochecha perfil blow, boca repouso slab, orelha palida 3/4,
+rosto ainda nao redondo, prateleira opening, mancha coxa,
+maos espalhadas. Sem S25, 0.1 aberto.
+
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:
