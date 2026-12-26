@@ -3483,3 +3483,27 @@ retirada 45,9 lateral 0,02 dobra 90/2,48 shaft_r 28,53,
 testes 7/7 FAILURES 0. Residual: notch funda, boca slab
 repouso, pontos sob olho, placa/franja inferior perfil,
 slab cabelo. Sem S25, 0.1 aberto.
+
+LOWER_ESCADA (2026-12-26 gordo-inferior3 sobre 36fba1a, Lucas:
+rosto gordo embaixo, perfil feio, escada largura queixo-
+bochecha uniforme curva continua sem degrau). Medido xmax(y)
+skin.face.003/.004 em 36fba1a: plato 1530-1540 (37,5->38,4),
+salto 1550 (+5,0), boca y1590 59,0 quase maxima 65,5, plato
+bochecha 1610-1640. Bloco final fix_face_source_005hf.py:
+remapeia xmax(y) por ancoras (x proporcional, centro/queixo
+preservados, maxima 65,5->64,8) p/ escada 28,7@1530 ->
+36,5@1550 -> 44,5@1570 -> 52,3@1590 -> 61,3@1610 ->
+64,8@1630, passos 2,3-4,6 mm/10mm; blush segue; recessao z
+lateral-frontal 7 mm (gauss y1558 sigma48) curva placa
+inferior do perfil sem avancar queixo. Variantes: moderada
+ganho menor, escada sem recessao perfil placa igual,
+rejeitadas. GLB `b13491e3`; gate A=0,22 rebake default
+byte-identico 2x e HF_LOWER_ESCADA=0 reproduz `d9e1837a`
+(36fba1a) cmp limpo. Diff>12: neutra frente 0,95% perfil
+0,89% 3-4 1,16%, blow frente media 1,82% funda 1,57%,
+perfil 1,16-1,70%, retirada 1,25%, raio-X 0,58%, opening
+0,00%. Medidas funda 151,0 media 104,7 retirada 45,9
+lateral 0,02 dobra 90/2,48 shaft_r 28,53, testes 7/7
+FAILURES 0. Residual: notch funda, boca slab repouso,
+pontos sob olho, placa/franja inferior perfil menor, slab
+cabelo, selo assimetrico/disco. Sem S25, 0.1 aberto.

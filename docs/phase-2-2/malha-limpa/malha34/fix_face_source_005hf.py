@@ -9738,6 +9738,62 @@ def _lower_slim111():
 if E("LOWER_SLIM", 1.0):
     _lower_slim111()
 
+# LOWER_ESCADA (2026-12-26, Lucas: rosto gordo embaixo, perfil
+# feio, "escada largura queixo bochecha uniforme curva continua
+# sem degrau"). Medido em 36fba1a (xmax skin.face.003/.004 por
+# y): plato 1530-1540 (37,5->38,4), salto 1550 (+5,0), plato
+# bochecha 1610-1640 (64,9->64,6); largura na boca y1590 59,0
+# quase a maxima 65,5 = terco inferior gordo. Geometria pura:
+# remapeia xmax(y) por ancoras para escada uniforme (x escalado
+# proporcional, centro preservado, queixo nao alarga nem avanca,
+# maxima da bochecha preservada 65,5->64,8): xmax 28,7@1530 ->
+# 36,5@1550 -> 44,5@1570 -> 52,3@1590 -> 61,3@1610 -> 64,8@1630,
+# passos 2,3-4,6 mm/10mm sem plato/salto. Blush segue o campo.
+# Perfil: recessao z lateral-frontal 7 mm (gauss y1558 sigma48,
+# |x|>18, z>65) curva a placa inferior de volta ao pescoco sem
+# avancar/recolher o centro do queixo. Variantes renderizadas:
+# moderada (ganho menor) e escada sem recessao (perfil placa
+# igual) rejeitadas; escada+recessao entrou (neutra frente/3-4
+# terco inferior visivelmente menos gordo em curva continua,
+# blow media/funda sem esqueletizar, selo igual). Contato/selo
+# runtime; boca.fonte/olho intocados. HF_LOWER_ESCADA=0
+# reproduz 36fba1a (d9e1837a). Dose: HF_LOWER_ESCADA_ZREC_MM.
+def _lower_escada112():
+    _zrec112 = E("LOWER_ESCADA_ZREC_MM", 7.0)
+    _cy112 = np.array([1515, 1525, 1535, 1545, 1555, 1565, 1575,
+                       1585, 1595, 1605, 1615, 1625, 1635, 1645,
+                       1660], float)
+    _cx112 = np.array([21.8, 40.0, 37.5, 38.4, 43.4, 47.4, 51.2,
+                       54.6, 59.0, 62.7, 64.9, 65.4, 65.5, 64.6,
+                       61.9])
+    _tx112 = np.array([16, 26, 30, 33, 36.5, 40, 44, 48, 52, 56,
+                       60, 63, 65, 64.6, 61.9], float)
+    for _mp112 in g["meshes"][HEAD]["primitives"]:
+        _mn112 = g["materials"][_mp112["material"]].get(
+            "name", "") if "material" in _mp112 else ""
+        if _mn112 not in ("skin.face.003", "skin.face.004",
+                          "rosto.blush"):
+            continue
+        _p112 = acc(_mp112["attributes"]["POSITION"]).astype(
+            np.float64) * 1000.0
+        _f112 = np.interp(_p112[:, 1], _cy112, _tx112 / _cx112,
+                          left=1.0, right=1.0)
+        _f112 = 1 + (_f112 - 1) * ss(1506, 1520, _p112[:, 1])
+        _p2112 = _p112.copy()
+        _p2112[:, 0] = _p112[:, 0] * _f112
+        _w112 = (ss(18, 38, np.abs(_p112[:, 0]))
+                 * np.exp(-0.5 * ((_p112[:, 1] - 1558.0) / 48.0) ** 2)
+                 * ss(65, 100, _p112[:, 2]))
+        _p2112[:, 2] -= _zrec112 * _w112
+        _mp112["attributes"]["POSITION"] = add_acc(
+            (_p2112 / 1000.0).astype("f4"), "VEC3", 5126)
+        print("LOWER_ESCADA", _mn112, "moved",
+              int((np.abs(_f112 - 1) > 0.01).sum()))
+
+
+if E("LOWER_ESCADA", 1.0):
+    _lower_escada112()
+
 
 
 # 5. Validate every accessor and write output GLB.
