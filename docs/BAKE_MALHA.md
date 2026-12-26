@@ -2318,6 +2318,27 @@ disco funda/fenda retirada/boca repouso seguem residuais.
 Variantes: wrap-só sutil, wide16 sem recuo de cabelo expõe lascas
 pretas, geometria-só mantém placa.
 
+**FACE_BIGROUND (2026-12-25 local sobre `c8b4e5c`, Lucas autorizou
+a ponta: «rosto cada vez menor, formato nao redondo» + prioridade
+«perfil boca aberta bem feio»):** `xmax` 84,7 mm no pico mas
+mandibula y1590 so 71,9/testa y1680 68,1, parede frontal z135-137
+constante com penhasco lateral; no perfil funda/retirada a placa
+rosa cobre a boca (labio z134 atras da parede z136), queixo
+espinho sob o disco, underside diagonal. Bloco final
+`HF_FACE_BIGROUND=1` soma massa, nunca encolhe: largura larga
+convexa +11 mm (xmax 84,7→94,8, mandibula 71,9→83,5), massa
+perioral macia +7 mm (sigma assimetrica, queixo nunca avanca),
+arco de mandibula desce 10 mm + queixo bola desce 9 mm atras da
+ponta, lateral gira +10 mm fechando o penhasco, cabelo lateral
+recua/abre; cor coadjuvante leve. `boca.fonte` NAO move: mover
+quebra mira/selo (shaft_r 28,9→29,8-30,9, variantes rejeitadas).
+→ GLB `936ed535`; gate dois sentidos: rebake default `A=0,22`
+byte-identico 2x e ao GLB julgado, `HF_FACE_BIGROUND=0` reproduz
+`54397386` (`c8b4e5c`). Folha: neutra/3-4 maior e redonda, funda
+selo preservado, perfil underside/queixo mais redondos; placa/
+disco no perfil e faixas seguem residuais. Variantes wide14-16
+retangulo/mancha, muzzle14-18 focinho/selo pior rejeitadas.
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:

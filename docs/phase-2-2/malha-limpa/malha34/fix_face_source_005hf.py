@@ -5369,6 +5369,130 @@ if E("FACE_SIDEWRAP", 1.0):
             print("FACE_SIDEWRAP cabelo prim", _hi63, "dz", _hdz63,
                   "dx", _hdx63, "moved", int((_w63 > 0.01).sum()))
 
+# FACE_BIGROUND (2026-12-25 local sobre c8b4e5c autorizado por Lucas:
+# "rosto cada vez menor, formato nao redondo" + prioridade "perfil
+# boca aberta bem feio"). Diagnostico medido (skin.face.003, GLB
+# 54397386): xmax 84,7 mm (y1630) mas mandibula y1590 so 71,9 e
+# testa y1680 68,1 = rosto pequeno/estreito fora do pico; parede
+# frontal z135-137 mm constante x0-45/y1590-1650 com penhasco
+# lateral (z@x45-60 123, z@x60-90 86-106) = placa. PERFIL boca
+# aberta: labio boca.fonte zmax 134 mm ATRAS da parede da bochecha
+# z136, entao a placa rosa cobre a boca inteira no perfil funda/
+# retirada, queixo vira espinho rosa sob o disco, sem selo legivel,
+# underside diagonal reto. Fonte/bake, SOMANDO massa (nunca
+# encolhe/estreita): (1) largura larga convexa +x gaussiana larga
+# y1618 (silhueta cresce em mandibula/bochecha/tempora), (2) massa
+# perioral macia +z centrada na boca y1588 trazendo labio/selo pra
+# FRENTE da parede da bochecha no perfil -- sigma assimetrica
+# (abaixo 13 mm: ponta do queixo y<=1560 quase nao move, queixo
+# nunca avanca; acima 20 mm: nariz intacto), boca.fonte acompanha
+# so nos verts frontais, (3) arco de mandibula desce underside
+# lateral (queixo bola, sem espinho), (4) lateral da bochecha gira
+# pra frente fechando o penhasco em arco continuo, (5) cabelo
+# lateral recua/abre atras da casca nova. Cor so coadjuvante.
+# Contato/selo segue runtime, morphs intocados.
+# HF_FACE_BIGROUND=0 reproduz c8b4e5c (54397386).
+if E("FACE_BIGROUND", 1.0):
+    _wide64 = E("FACE_BIGROUND_WIDE_MM", 11.0)
+    _muz64 = E("FACE_BIGROUND_MUZZLE_MM", 7.0)
+    _jaw64 = E("FACE_BIGROUND_JAW_MM", 10.0)
+    _wrap64 = E("FACE_BIGROUND_WRAP_MM", 10.0)
+    _soft64 = E("FACE_BIGROUND_SOFT", 0.35)
+    _boca64 = E("FACE_BIGROUND_BOCA", 0.0)
+    _chin64 = E("FACE_BIGROUND_CHIN_MM", 9.0)
+    for _mp64 in g["meshes"][HEAD]["primitives"]:
+        _mn64 = g["materials"][_mp64["material"]].get("name", "") \
+            if "material" in _mp64 else ""
+        if _mn64 not in ("skin.face.003", "skin.face.004", "skin.lips"):
+            continue
+        _p64 = acc(_mp64["attributes"]["POSITION"]).astype(np.float64)
+        _old64 = _p64.copy()
+        _mm64 = _p64 * 1000.0
+        _ax64 = np.abs(_mm64[:, 0])
+        if _mn64 != "skin.lips":
+            _p64[:, 0] += np.sign(_mm64[:, 0]) * _wide64 / 1000.0 \
+                * ss(18, 58, _ax64) \
+                * np.exp(-0.5 * ((_mm64[:, 1] - 1618.0) / 58.0) ** 2) \
+                * ss(-10, 45, _mm64[:, 2])
+            _p64[:, 2] += _wrap64 / 1000.0 * ss(48, 78, _ax64) \
+                * np.exp(-0.5 * ((_mm64[:, 1] - 1610.0) / 55.0) ** 2) \
+                * ss(20, 60, _mm64[:, 2])
+            _p64[:, 1] -= _jaw64 / 1000.0 \
+                * ss(22, 48, _ax64) * (1.0 - ss(62, 82, _ax64)) \
+                * np.exp(-0.5 * ((_mm64[:, 1] - 1578.0) / 20.0) ** 2) \
+                * ss(0, 45, _mm64[:, 2])
+        if _mn64 != "skin.lips":
+            _p64[:, 1] -= _chin64 / 1000.0 \
+                * np.exp(-0.5 * (_ax64 / 30.0) ** 2) \
+                * np.exp(-0.5 * ((_mm64[:, 1] - 1566.0) / 15.0) ** 2) \
+                * ss(15, 55, _mm64[:, 2])
+        _sig64 = np.where(_mm64[:, 1] < 1588.0, 13.0, 20.0)
+        _p64[:, 2] += _muz64 / 1000.0 \
+            * np.exp(-0.5 * (_ax64 / 30.0) ** 2) \
+            * np.exp(-0.5 * ((_mm64[:, 1] - 1588.0) / _sig64) ** 2) \
+            * ss(45, 85, _mm64[:, 2])
+        if np.abs(_p64 - _old64).max() > 0:
+            write_acc(_mp64["attributes"]["POSITION"], _p64.astype("f4"))
+        if _soft64 > 0 and _mn64 == "skin.face.003" \
+                and "COLOR_0" in _mp64["attributes"]:
+            _c64 = acc(_mp64["attributes"]["COLOR_0"]).astype(np.float64)
+            _oval64 = np.exp(-0.5 * ((_ax64 - 36.0) / 22.0) ** 2
+                             - 0.5 * ((_mm64[:, 1] - 1620.0) / 27.0) ** 2)
+            _tgt64 = np.maximum(_c64[:, 1], 0.95 - 0.10 * _oval64)
+            _w64 = _soft64 * ss(1570, 1592, _mm64[:, 1]) \
+                * (1.0 - ss(1658, 1678, _mm64[:, 1])) \
+                * ss(30, 55, _ax64) * ss(35, 70, _mm64[:, 2])
+            _ratio64 = np.where(_c64[:, 1] > 0.05,
+                                ((1.0 - _w64) * _c64[:, 1]
+                                 + _w64 * _tgt64) / np.maximum(_c64[:, 1], 0.05),
+                                1.0)
+            _c64[:, 1] *= _ratio64
+            if _c64.shape[1] > 2:
+                _c64[:, 2] *= np.sqrt(np.maximum(_ratio64, 0.0))
+            write_acc(_mp64["attributes"]["COLOR_0"], _c64.astype("f4"))
+        print("FACE_BIGROUND", _mn64, "wide", _wide64, "muzzle", _muz64,
+              "jaw", _jaw64, "wrap", _wrap64,
+              "dxmax_mm", round(float(np.abs(_p64[:, 0] - _old64[:, 0]).max() * 1000), 1),
+              "dzmax_mm", round(float((_p64[:, 2] - _old64[:, 2]).max() * 1000), 1),
+              "dymin_mm", round(float((_p64[:, 1] - _old64[:, 1]).min() * 1000), 1),
+              "xmax_mm", round(float(np.abs(_p64[:, 0]).max() * 1000), 1))
+    # boca.fonte: labio frontal acompanha a massa perioral (selo na
+    # frente da bochecha no perfil); fundo da bolsa nao move.
+    _bi64 = next((i for i, m in enumerate(g["meshes"])
+                  if m.get("name") == "boca.fonte"), None)
+    if _bi64 is not None:
+        for _mp64 in g["meshes"][_bi64]["primitives"]:
+            _p64 = acc(_mp64["attributes"]["POSITION"]).astype(np.float64)
+            _old64 = _p64.copy()
+            _mm64 = _p64 * 1000.0
+            _p64[:, 2] += _muz64 * _boca64 / 1000.0 \
+                * ss(60, 110, _mm64[:, 2]) \
+                * np.exp(-0.5 * (np.abs(_mm64[:, 0]) / 36.0) ** 2)
+            if np.abs(_p64 - _old64).max() > 0:
+                write_acc(_mp64["attributes"]["POSITION"], _p64.astype("f4"))
+            print("FACE_BIGROUND boca.fonte dzmax_mm",
+                  round(float((_p64[:, 2] - _old64[:, 2]).max() * 1000), 1),
+                  "zmax_mm", round(float(_p64[:, 2].max() * 1000), 1))
+    # Cabelo lateral atras da casca mais larga (sem lasca preta).
+    _hdz64 = E("FACE_BIGROUND_HAIR_DZ", -16.0)
+    _hdx64 = E("FACE_BIGROUND_HAIR_DX", 12.0)
+    for _hi64, _mp64 in enumerate(g["meshes"][HAIRF]["primitives"]):
+        if _hi64 == 1:
+            continue
+        _p64 = acc(_mp64["attributes"]["POSITION"]).astype(np.float64)
+        _old64 = _p64.copy()
+        _mm64 = _p64 * 1000.0
+        _w64 = ss(40, 58, np.abs(_mm64[:, 0])) \
+            * ss(1558, 1582, _mm64[:, 1]) \
+            * (1.0 - ss(1650, 1674, _mm64[:, 1])) \
+            * ss(38, 62, _mm64[:, 2])
+        _p64[:, 2] += _hdz64 / 1000.0 * _w64
+        _p64[:, 0] += np.sign(_mm64[:, 0]) * _hdx64 / 1000.0 * _w64
+        if np.abs(_p64 - _old64).max() > 0:
+            write_acc(_mp64["attributes"]["POSITION"], _p64.astype("f4"))
+            print("FACE_BIGROUND cabelo prim", _hi64, "dz", _hdz64,
+                  "dx", _hdx64, "moved", int((_w64 > 0.01).sum()))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
