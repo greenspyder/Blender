@@ -3693,3 +3693,32 @@ dobra 90/2,48 shaft_r 28,53, testes 7/7 FAILURES 0.
 Residual: disco/selo assimetrico funda frente segue (torus
 de um lado), notch menor, placa palida menor, pontos sob
 olho, boca frente pequena. Sem S25, 0.1 aberto.
+
+FACE_FORM2 (2026-12-26 rosto-formato sobre f501a00, Lucas:
+rosto fino, formato bonito e convincente; perfil sem queixo,
+queixo presente sem avancar a mandibula). Medido base: xmax
+62,2 mm mas frente le trapezio estreito -- plano da bochecha
+z141 enterra olho z128/brow z133/nariz z110 (features
+recessadas 13-31 mm), franja espinho central entre os olhos,
+queixo centro z120 sem definicao contra underside plana.
+Silhueta/proporcao = malha fonte; contato runtime. Campo
+continuo sobre cascas juntas: largura oval bochecha/tempora/
+mandibula xmax 62,2->70,8 (testa/base do queixo fora, sem
+alargar embaixo nem avancar), maca convexa dz +5, features
+olho/socket/lash/brow +9 e nariz +14 assentam na superficie,
+espinho central da franja sobe 16, queixo perfil pad central
++6 sob o labio (segue atras do labio z134) + underside
+lateral sobe 8 = diagonal/ponto de queixo sem avancar a
+mandibula. boca.fonte/anel intocados. Variantes: dose0,7
+ainda fino (xmax 68,2); dose1,35 largo/franja serrilhada
+(xmax 73,8); dose1,0 entrou. GLB `6fc2d925`; gate A=0,22
+rebake default byte-identico e HF_FACE_FORM2=0 reproduz
+`19b7ba79` (f501a00) cmp limpo. Diff>12: neutra frente
+1,96% perfil 2,85% 3-4 2,96%, media frente 4,38% perfil
+3,33%, funda frente 4,38% perfil 3,32%, retirada 2,79%,
+raio-X 1,30%, opening 0,00%. Medidas funda 151,0 media
+104,7 retirada 45,9 lateral 0,02 dobra 90/2,48 shaft_r
+28,53, testes 7/7 FAILURES 0. Residual: placa palida do
+perfil, disco/selo assimetrico funda frente, notch menor,
+pontos sob olho, boca frente pequena, franja reta. Sem
+S25, 0.1 aberto.

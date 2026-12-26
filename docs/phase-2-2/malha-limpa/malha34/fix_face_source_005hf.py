@@ -10321,7 +10321,96 @@ if E("ROUND_SEAL", 1.0):
               round(float(_disp119.max()), 1),
               "xmax_mm", round(float(np.abs(_mm119[:, 0]).max()), 1),
               "n>2mm", int((_disp119 > 2).sum()))
-
+# FACE_FORM2 (2026-12-26 rosto-formato sobre f501a00, Lucas: rosto
+# fino, precisa formato bonito e convincente; perfil sem queixo --
+# queixo presente no perfil sem avancar a mandibula). Medido base:
+# xmax 62,2 (y1620-40) mas frente le trapezio estreito: plano da
+# bochecha z141 enterra olho z128/brow z133/nariz z110 (features
+# recessadas 13-31 mm = alien), franja espinho central entre os
+# olhos, queixo centro z120 sem definicao contra underside plana.
+# Classificacao: silhueta/proporcao = malha fonte; contato runtime.
+# Campo analitico continuo sobre cascas juntas: (1) largura oval
+# bochecha/tempora/mandibula (testa fora, base do queixo fora =
+# nao alarga dos lados embaixo nem avanca); (2) maca convexa dz;
+# (3) features (olho/socket/lash/brow/nariz) avancam p/ assentar
+# na superficie, forma intacta; (4) espinho central da franja
+# sobe; (5) queixo perfil: pad central +dz sob o labio (segue
+# atras do labio z134) + underside lateral sobe = diagonal e
+# ponto de queixo legivel sem avancar mandibula. boca.fonte/anel
+# intocados. HF_FACE_FORM2=0 reproduz f501a00 (19b7ba79).
+if E("FACE_FORM2", 1.0):
+    _dose120 = E("FACE_FORM2_DOSE", 1.0)
+    for _mp120 in g["meshes"][HEAD]["primitives"]:
+        _mn120 = g["materials"][_mp120["material"]].get(
+            "name", "") if "material" in _mp120 else ""
+        if _mn120 not in ("skin.face.003", "skin.face.004",
+                          "rosto.blush", "rosto.olho.claude.eye",
+                          "rosto.olho.claude.socket",
+                          "rosto.olho.claude.lash",
+                          "rosto.olho.claude.brow",
+                          "rosto.face_nose", "rosto.face_nose_tip"):
+            continue
+        _p120 = acc(_mp120["attributes"]["POSITION"]).astype(np.float64)
+        _mm120 = _p120 * 1000.0
+        _orig120 = _mm120.copy()
+        _ax120 = np.abs(_orig120[:, 0])
+        _y120 = _orig120[:, 1]
+        if _mn120 in ("skin.face.003", "skin.face.004", "rosto.blush"):
+            _dx120 = _dose120 * np.sign(_orig120[:, 0]) * (
+                7.0 * np.exp(-((_y120 - 1628.0) / 58.0) ** 2)
+                * ss(18, 42, _ax120)
+                + 4.0 * np.exp(-((_y120 - 1588.0) / 42.0) ** 2)
+                * ss(20, 40, _ax120) * ss(1552, 1568, _y120))
+            _dz120 = _dose120 * ss(30, 65, _orig120[:, 2]) * (
+                5.0 * np.exp(-((_ax120 - 38.0) / 26.0) ** 2
+                             - ((_y120 - 1618.0) / 40.0) ** 2)
+                + 6.0 * np.exp(-((_orig120[:, 0] / 20.0) ** 2)
+                               - ((_y120 - 1562.0) / 16.0) ** 2)
+                * ss(1548, 1558, _y120))
+            _dy120 = _dose120 * (
+                8.0 * ss(22, 40, _ax120)
+                * (1 - ss(1552, 1572, _y120))
+                * ss(20, 60, _orig120[:, 2]))
+            _mm120[:, 0] += _dx120
+            _mm120[:, 1] += _dy120
+            _mm120[:, 2] += _dz120
+        elif _mn120 in ("rosto.face_nose", "rosto.face_nose_tip"):
+            _mm120[:, 2] += 14.0 * _dose120
+        else:
+            _mm120[:, 2] += 9.0 * _dose120
+        _p2120 = _mm120 / 1000.0
+        _disp120 = np.linalg.norm(_mm120 - _orig120, axis=1)
+        write_acc(_mp120["attributes"]["POSITION"], _p2120.astype("f4"))
+        if "indices" in _mp120 and "NORMAL" in _mp120["attributes"]:
+            _idx120 = acc(_mp120["indices"]).ravel().astype(np.int64)
+            _fn120 = np.cross(_p2120[_idx120[1::3]] - _p2120[_idx120[0::3]],
+                              _p2120[_idx120[2::3]] - _p2120[_idx120[0::3]])
+            _nn120 = np.zeros_like(_p2120)
+            np.add.at(_nn120, _idx120[0::3], _fn120)
+            np.add.at(_nn120, _idx120[1::3], _fn120)
+            np.add.at(_nn120, _idx120[2::3], _fn120)
+            _ln120 = np.linalg.norm(_nn120, axis=1, keepdims=True)
+            _nn120 /= np.maximum(_ln120, 1e-12)
+            _on120 = acc(_mp120["attributes"]["NORMAL"]).astype(np.float64)
+            _use120 = (_ln120[:, 0] > 1e-9) & (_disp120 > 0.3)
+            _on120[_use120] = _nn120[_use120]
+            write_acc(_mp120["attributes"]["NORMAL"], _on120.astype("f4"))
+        print("FACE_FORM2", _mn120, "disp_max_mm",
+              round(float(_disp120.max()), 1),
+              "xmax_mm", round(float(np.abs(_mm120[:, 0]).max()), 1))
+    # espinho central da franja (mesh5 prim0): sobe o centro baixo
+    _mp120 = g["meshes"][5]["primitives"][0]
+    _p120 = acc(_mp120["attributes"]["POSITION"]).astype(np.float64)
+    _mm120 = _p120 * 1000.0
+    _orig120 = _mm120.copy()
+    _spike120 = (np.exp(-((_orig120[:, 0] / 16.0) ** 2))
+                 * (1 - ss(1662, 1700, _orig120[:, 1]))
+                 * ss(60, 100, _orig120[:, 2]))
+    _mm120[:, 1] += 16.0 * _dose120 * _spike120
+    write_acc(_mp120["attributes"]["POSITION"],
+              (_mm120 / 1000.0).astype("f4"))
+    print("FACE_FORM2 franja disp_max_mm",
+          round(float(np.linalg.norm(_mm120 - _orig120, axis=1).max()), 1))
 
 
 # 5. Validate every accessor and write output GLB.
