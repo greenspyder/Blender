@@ -2746,6 +2746,28 @@ repouso slab, queixo/testa palidos, slab cabelo, prateleira
 opening, mancha coxa, maos espalhadas. Sem S25, 0.1 aberto.
 
 
+**EYE_SEAT (2026-12-26 noite local sobre `7abc77c`, Lucas:
+rosto amassado/degraus/feio, queixo/testa palidos):** medido
+prims do olho placa plana z132-135 sobre pele z115-131 (borda
+flutua 15-20 mm) = olho saltado com anel branco; sobrancelha
+prim y1686-1697 alta longe do olho; COLOR_0 testa y1720
+0,964/0,942 contra bochecha 0,919/0,829 e `skin.face.004`
+(queixo) 0,991 = parede palida/degrau. Bloco final no fix:
+socket afunda 25 mm, eye/lash recuam 5 mm e assentam,
+sobrancelha desce 14 mm, COLOR_0 testa frontal y1670-1740 e
+queixo puxam pro tom da bochecha; `boca.fonte`/lips/geometria
+do queixo nao movem. Variantes: so socket diff 0,01% (teto),
+eye-10 olho menor/triste rejeitado, conjunto vence (diff
+neutra frente 0,91% perfil 1,84%, media frente 2,06%,
+opening 0,00%). -> GLB `98d964c0`; gate rebake A=0,22,
+`HF_EYE_SEAT=0` reproduz `56ec8603` (`7abc77c`)
+byte-identico. Medidas intactas (funda 151,0 media 104,7
+retirada 45,9 lateral 0,05 shaft_r 28,9), testes 7/7.
+Residual: disco/selo funda, placa bochecha perfil blow, boca
+repouso slab, slab cabelo, prateleira opening, mancha coxa,
+maos espalhadas. Sem S25, 0.1 aberto.
+
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:

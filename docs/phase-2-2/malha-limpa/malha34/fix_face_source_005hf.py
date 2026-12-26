@@ -7175,6 +7175,59 @@ if E("NOSE_PLATE", 1.0):
                   "moved", int((_dz83 > 1.0).sum()))
 
 
+# EYE_SEAT (2026-12-26 noite local sobre 7abc77c, Lucas: rosto
+# amassado/degraus/feio, desenho alvo distante, queixo/testa
+# palidos). Medido: prims do olho sao placa plana z132-135 sobre
+# pele z115-131 (borda inferior/lateral flutua 15-20 mm) = olho
+# saltado com anel branco frente/perfil; sobrancelha prim
+# y1686-1697 alta longe do olho (referencia: baixa, perto do
+# olho semicerrado); COLOR_0 testa y1720 0,964/0,942 contra
+# bochecha 0,919/0,829 e prim skin.face.004 (queixo) 0,991 =
+# parede palida/degrau. Bloco final: socket afunda 25 mm (some,
+# sonda so socket diff 0,01% = teto), eye/lash recuam 5 mm e
+# assentam na pele (10 mm olho menor/triste, rejeitado),
+# sobrancelha desce 14 mm, COLOR_0 testa frontal (y1670-1740,
+# z>50) e queixo puxam pro tom da bochecha 0,93/0,845/0,82.
+# boca.fonte/lips/queixo geometria nao movem (queixo nunca
+# avanca), contato runtime intacto. HF_EYE_SEAT=0 reproduz
+# 7abc77c (56ec8603).
+if E("EYE_SEAT", 1.0):
+    _eye84 = E("EYE_SEAT_EYE_MM", 5.0)
+    _sock84 = E("EYE_SEAT_SOCKET_MM", 25.0)
+    _brow84 = E("EYE_SEAT_BROW_DY_MM", 14.0)
+    for _mp84 in g["meshes"][HEAD]["primitives"]:
+        _mn84 = g["materials"][_mp84["material"]].get("name", "") \
+            if "material" in _mp84 else ""
+        if _mn84 in ("rosto.olho.claude.socket",
+                     "rosto.olho.claude.eye",
+                     "rosto.olho.claude.lash",
+                     "rosto.olho.claude.brow"):
+            _p84 = acc(_mp84["attributes"]["POSITION"]).astype(np.float64)
+            if _mn84 == "rosto.olho.claude.socket":
+                _p84[:, 2] -= _sock84 / 1000.0
+            elif _mn84 == "rosto.olho.claude.brow":
+                _p84[:, 1] -= _brow84 / 1000.0
+            else:
+                _p84[:, 2] -= _eye84 / 1000.0
+            write_acc(_mp84["attributes"]["POSITION"], _p84.astype("f4"))
+            print("EYE_SEAT", _mn84)
+        elif _mn84 in ("skin.face.003", "skin.face.004") \
+                and "COLOR_0" in _mp84["attributes"]:
+            _p84 = acc(_mp84["attributes"]["POSITION"]).astype(np.float64)
+            _mm84 = _p84 * 1000.0
+            _c84 = acc(_mp84["attributes"]["COLOR_0"]).astype(np.float64)
+            if _mn84 == "skin.face.004":
+                _w84 = np.ones(len(_c84)) * 0.85
+            else:
+                _w84 = (np.clip((_mm84[:, 1] - 1670.0) / 60.0, 0, 1)
+                        * np.clip((_mm84[:, 2] - 50.0) / 50.0, 0, 1) * 0.8)
+                _w84 = np.where(_mm84[:, 1] > 1740.0, 0.0, _w84)
+            _t84 = np.array([0.93, 0.845, 0.82])
+            _c84[:, :3] = _c84[:, :3] * (1 - _w84[:, None]) + _t84 * _w84[:, None]
+            write_acc(_mp84["attributes"]["COLOR_0"], _c84.astype("f4"))
+            print("EYE_SEAT cor", _mn84, "moved", int((_w84 > 0.05).sum()))
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
