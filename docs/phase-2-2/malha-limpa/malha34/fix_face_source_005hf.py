@@ -7314,6 +7314,47 @@ if E("HAIR_WINGS", 1.0):
           int(_over86.sum()))
 
 
+# EYE_ALMOND (2026-12-26 noite local sobre a78d65b, Lucas: rosto
+# horrivel/amassado, desenho alvo distante). Medido: olho prim
+# 47x28 mm por lado (razao 1,68, redondo totalmente aberto) +
+# sobrancelha arco grosso y1672-1683 contra alvo amendoado largo
+# semicerrado (razao ~3, iris visivel, sobrancelha fina baixa).
+# Bloco final forma na fonte: socket/eye/lash comprimem y 0,70
+# em torno de 1658 e alargam x 1,05 em torno de +-37 (olho
+# 49x20, razao 2,5, iris marrom visivel grande), sobrancelha
+# achata/afina (desvio y 0,65, desce 1 mm). boca.fonte/lips/
+# queixo nao movem, morph palpebra segue runtime. Variantes:
+# 0,58 fenda sonolenta rejeitada, 0,78 ganho menor, 0,70 vence
+# (diff neutra frente 1,07% media frente 1,93% funda frente
+# 1,87% opening 0,00%). HF_EYE_ALMOND=0 reproduz a78d65b
+# (03933f67).
+if E("EYE_ALMOND", 1.0):
+    _ys87 = E("EYE_ALMOND_SY", 0.70)
+    _xs87 = E("EYE_ALMOND_SX", 1.05)
+    _br87 = E("EYE_ALMOND_BROW", 0.65)
+    for _mp87 in g["meshes"][HEAD]["primitives"]:
+        _mn87 = g["materials"][_mp87["material"]].get("name", "") \
+            if "material" in _mp87 else ""
+        if _mn87 in ("rosto.olho.claude.socket",
+                     "rosto.olho.claude.eye",
+                     "rosto.olho.claude.lash"):
+            _p87 = acc(_mp87["attributes"]["POSITION"]).astype(np.float64)
+            _mm87 = _p87 * 1000.0
+            _mm87[:, 1] = 1658.0 + (_mm87[:, 1] - 1658.0) * _ys87
+            _cx87 = np.sign(_mm87[:, 0]) * 37.0
+            _mm87[:, 0] = _cx87 + (_mm87[:, 0] - _cx87) * _xs87
+            write_acc(_mp87["attributes"]["POSITION"],
+                      (_mm87 / 1000.0).astype("f4"))
+            print("EYE_ALMOND", _mn87, "sy", _ys87, "sx", _xs87)
+        elif _mn87 == "rosto.olho.claude.brow":
+            _p87 = acc(_mp87["attributes"]["POSITION"]).astype(np.float64)
+            _mm87 = _p87 * 1000.0
+            _mm87[:, 1] = 1676.5 + (_mm87[:, 1] - 1677.5) * _br87
+            write_acc(_mp87["attributes"]["POSITION"],
+                      (_mm87 / 1000.0).astype("f4"))
+            print("EYE_ALMOND brow achata", _br87)
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

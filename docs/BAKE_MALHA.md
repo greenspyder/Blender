@@ -2817,6 +2817,29 @@ orelha palida 3/4, rosto longo, prateleira opening, mancha
 coxa, maos espalhadas. Sem S25, 0.1 aberto.
 
 
+
+**EYE_ALMOND (2026-12-26 noite local sobre `a78d65b`, Lucas:
+rosto horrivel/amassado, desenho alvo distante):** medido olho
+prim 47x28 mm por lado (razao 1,68, redondo totalmente aberto)
++ sobrancelha arco grosso y1672-1683 contra alvo amendoado
+largo semicerrado (razao ~3, iris visivel, sobrancelha fina
+baixa). Bloco final: socket/eye/lash comprimem y 0,70 em
+torno de 1658 e alargam x 1,05 em torno de +-37 (olho
+49x20, razao 2,5, iris marrom visivel grande), sobrancelha
+achata/afina (desvio y 0,65, desce 1 mm); `boca.fonte`/lips/
+queixo nao movem, morph palpebra segue runtime. Variantes:
+0,58 fenda sonolenta rejeitada, 0,78 ganho menor, 0,70 vence
+(diff neutra frente 1,07% media frente 1,93% funda frente
+1,87% opening 0,00%). -> GLB `40815369`; gate rebake A=0,22
+byte-identico, `HF_EYE_ALMOND=0` reproduz `03933f67`
+(`a78d65b`) byte-identico. Medidas intactas (funda 151,0
+media 104,7 retirada 45,9 lateral 0,05 dobra 90/2,49
+shaft_r 28,9), testes 7/7. Residual: disco/selo funda, placa
+bochecha perfil blow, boca repouso slab, orelha palida 3/4,
+rosto longo/estreito, prateleira opening, mancha coxa, maos
+espalhadas. Sem S25, 0.1 aberto.
+
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:
