@@ -9932,6 +9932,76 @@ if E("FACE_SHORT2", 1.0):
             print("FACE_SHORT2 cabelo mesh", _hm114)
 
 
+# JAW_CONNECT (2026-12-26, Lucas: queixo/mandibula desconectados
+# do rosto, rosto nao redondo como a referencia; perfil placa).
+# Medido na fonte 36ef7ad: fundo do queixo disco chato y1536-38
+# z55-67 x+-35, parede frontal salta z62@1540 -> z108@1555
+# (blob desconectado), base da mandibula horizontal y~1550 de
+# z20 a z110, canto lateral quadrado y~1570 |x|~46. Sondas:
+# sem cabelo a placa piora (dono skin.face.003), esconder
+# skin.face.004 nao muda. Campo analitico continuo (superficie
+# unica queixo->mandibula->bochecha, sem escada/plato):
+# canto da mandibula recolhe 16mm p/ dentro +0,75x p/ cima
+# (gauss y1570 s24, lado/frente), parede do queixo recua 10mm
+# (gauss y1562 s15, centro frontal; queixo nunca avanca nem
+# alarga), canto traseiro-inferior sobe 14mm (diagonal do
+# perfil). boca.fonte/lips/mouth/dentes/lingua/canal intocados,
+# contato/selo/bochecha runtime. Variantes: lift traseiro so
+# quase nada (cabelo cobre), smoothing laplaciano abre buracos
+# pretos (rejeitado), canto10/queixo7 ganho menor, canto16/
+# queixo10/lift14 entrou. HF_JAW_CONNECT=0 reproduz 36ef7ad
+# (68ce1861).
+if E("JAW_CONNECT", 1.0):
+    _corner115 = E("JAW_CONNECT_CORNER_MM", 16.0)
+    _chin115 = E("JAW_CONNECT_CHIN_MM", 10.0)
+    _lift115 = E("JAW_CONNECT_LIFT_MM", 14.0)
+    for _mp115 in g["meshes"][HEAD]["primitives"]:
+        _mn115 = g["materials"][_mp115["material"]].get("name", "") \
+            if "material" in _mp115 else ""
+        if _mn115 not in ("skin.face.003", "skin.face.004"):
+            continue
+        _p115 = acc(_mp115["attributes"]["POSITION"]).astype(np.float64)
+        _mm115 = _p115 * 1000.0
+        _orig115 = _mm115.copy()
+        _wc115 = (np.exp(-((_mm115[:, 1] - 1570.0) / 24.0) ** 2)
+                  * ss(26, 48, np.abs(_mm115[:, 0]))
+                  * ss(22, 52, _mm115[:, 2])
+                  * (1 - ss(88, 118, _mm115[:, 2])))
+        _mm115[:, 0] -= np.sign(_mm115[:, 0]) * _corner115 * _wc115
+        _mm115[:, 1] += 0.75 * _corner115 * _wc115
+        _mm115[:, 2] -= 0.25 * _corner115 * _wc115
+        _wz115 = (np.exp(-((_mm115[:, 1] - 1562.0) / 15.0) ** 2)
+                  * ss(82, 106, _mm115[:, 2])
+                  * (1 - ss(14, 42, np.abs(_mm115[:, 0]))))
+        _mm115[:, 2] -= _chin115 * _wz115
+        _mm115[:, 1] += 0.3 * _chin115 * _wz115
+        _wl115 = ((1 - ss(15, 75, _mm115[:, 2]))
+                  * (1 - ss(1545, 1595, _mm115[:, 1]))
+                  * ss(10, 35, np.abs(_mm115[:, 0])))
+        _mm115[:, 1] += _lift115 * _wl115
+        _p2115 = _mm115 / 1000.0
+        _disp115 = np.linalg.norm(_mm115 - _orig115, axis=1)
+        write_acc(_mp115["attributes"]["POSITION"], _p2115.astype("f4"))
+        if "indices" in _mp115 and "NORMAL" in _mp115["attributes"]:
+            _idx115 = acc(_mp115["indices"]).ravel().astype(np.int64)
+            _fn115 = np.cross(_p2115[_idx115[1::3]] - _p2115[_idx115[0::3]],
+                              _p2115[_idx115[2::3]] - _p2115[_idx115[0::3]])
+            _nn115 = np.zeros_like(_p2115)
+            np.add.at(_nn115, _idx115[0::3], _fn115)
+            np.add.at(_nn115, _idx115[1::3], _fn115)
+            np.add.at(_nn115, _idx115[2::3], _fn115)
+            _ln115 = np.linalg.norm(_nn115, axis=1, keepdims=True)
+            _nn115 /= np.maximum(_ln115, 1e-12)
+            _on115 = acc(_mp115["attributes"]["NORMAL"]).astype(np.float64)
+            _use115 = (_ln115[:, 0] > 1e-9) & (_disp115 > 0.3)
+            _on115[_use115] = _nn115[_use115]
+            write_acc(_mp115["attributes"]["NORMAL"], _on115.astype("f4"))
+        print("JAW_CONNECT", _mn115, "disp_max_mm",
+              round(float(_disp115.max()), 1), "n>2mm",
+              int((_disp115 > 2).sum()))
+
+
+
 
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------

@@ -3553,3 +3553,33 @@ funda 151,0 media 104,7 retirada 45,9 lateral 0,02 dobra
 placa/franja perfil, boca slab repouso, notch funda,
 pontos sob olho, selo assimetrico/disco. Sem S25, 0.1
 aberto.
+
+JAW_CONNECT (2026-12-26 mandibula-diagonal sobre 36ef7ad,
+Lucas: queixo/mandibula desconectados do rosto, rosto nao
+redondo como a referencia; perfil placa). Medido na fonte:
+fundo do queixo disco chato y1536-38 z55-67 x+-35, parede
+frontal salta z62@1540 -> z108@1555 (blob), base da
+mandibula horizontal y~1550 z20-110, canto lateral quadrado
+y~1570. Sondas pos-drive: sem cabelo a placa piora (dono
+skin.face.003), esconder skin.face.004 nao muda. Bloco final
+fix_face_source_005hf.py, campo analitico continuo
+(superficie unica queixo->mandibula->bochecha, sem escada/
+plato): canto da mandibula recolhe 16 mm p/ dentro +12 mm
+p/ cima (gauss y1570 s24), parede do queixo recua 10 mm
+(gauss y1562 s15; queixo nunca avanca nem alarga), canto
+traseiro-inferior sobe 14 mm (diagonal do perfil).
+boca.fonte/lips/mouth/dentes/lingua/canal intocados,
+contato runtime. Variantes: lift traseiro so quase nada
+(cabelo cobre), smoothing laplaciano abre buracos pretos na
+mandibula (rejeitado), canto10/queixo7 ganho menor,
+canto16/queixo10/lift14 entrou sem esqueletizar. GLB
+`ac1d652a`; gate A=0,22 rebake default byte-identico 2x e
+HF_JAW_CONNECT=0 reproduz `68ce1861` (36ef7ad) cmp limpo.
+Diff>12: neutra frente 0,73% perfil 1,17% 3-4 0,74%, media
+frente 1,14% perfil 1,24%, funda frente 1,69% perfil
+0,66%, retirada perfil 0,81%, raio-X 0,33%, opening 0,00%.
+Medidas funda 151,0 media 104,7 retirada 45,9 lateral 0,02
+dobra 90/2,48 shaft_r 28,53, testes 7/7 FAILURES 0.
+Residual: placa lateral da bochecha perfil, slab cabelo sob
+mandibula, boca slab repouso, notch funda, pontos sob olho,
+selo assimetrico/disco. Sem S25, 0.1 aberto.
