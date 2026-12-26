@@ -7135,6 +7135,46 @@ if E("BROW_SHELF", 1.0):
             print("BROW_SHELF brow recua", _brow82, "mm")
 
 
+# NOSE_PLATE (2026-12-26 noite local sobre 0b2096e, Lucas: rosto
+# amassado/degraus/feio, desenho alvo distante). Medido: nariz era
+# remendo planar -- prim rosto.face_nose fita plana 16x20 mm
+# assimetrica (x -8..+13, z~128) + tip z132-135 sobre pele fonte
+# afundada (z118-122 no centro) = retangulo branco colado no
+# rosto frente/3-4/perfil. Bloco final: placas afundam 25 mm pra
+# dentro da pele (somem) e a crista do nariz nasce na pele fonte
+# skin.face.003 (gaussiana estreita 12 mm y1634 sigx5,5 sigy15 +
+# ponta 5 mm y1620, so frontal z>90). boca.fonte/lips/olho/queixo
+# nao movem, contato runtime intacto. Variantes: so afundar =
+# vale liso; crista 8+3 sutil; 12+5 vence (ponta le no perfil/3-4,
+# frente limpa sem adesivo, como a referencia). HF_NOSE_PLATE=0
+# reproduz 0b2096e (c13d600e).
+if E("NOSE_PLATE", 1.0):
+    _ridge83 = E("NOSE_PLATE_RIDGE_MM", 12.0)
+    _tip83 = E("NOSE_PLATE_TIP_MM", 5.0)
+    _sink83 = E("NOSE_PLATE_SINK_MM", 25.0)
+    for _mp83 in g["meshes"][HEAD]["primitives"]:
+        _mn83 = g["materials"][_mp83["material"]].get("name", "") \
+            if "material" in _mp83 else ""
+        if _mn83 in ("rosto.face_nose", "rosto.face_nose_tip"):
+            _p83 = acc(_mp83["attributes"]["POSITION"]).astype(np.float64)
+            _p83[:, 2] -= _sink83 / 1000.0
+            write_acc(_mp83["attributes"]["POSITION"], _p83.astype("f4"))
+            print("NOSE_PLATE placa afunda", _mn83, _sink83, "mm")
+        elif _mn83 == "skin.face.003":
+            _p83 = acc(_mp83["attributes"]["POSITION"]).astype(np.float64)
+            _mm83 = _p83 * 1000.0
+            _dz83 = (_ridge83 * np.exp(-0.5 * (_mm83[:, 0] / 5.5) ** 2)
+                     * np.exp(-0.5 * ((_mm83[:, 1] - 1634.0) / 15.0) ** 2)
+                     + _tip83 * np.exp(-0.5 * (_mm83[:, 0] / 9.0) ** 2)
+                     * np.exp(-0.5 * ((_mm83[:, 1] - 1620.0) / 8.0) ** 2)) \
+                * (_mm83[:, 2] > 90.0)
+            _p83[:, 2] += _dz83 / 1000.0
+            write_acc(_mp83["attributes"]["POSITION"], _p83.astype("f4"))
+            print("NOSE_PLATE crista pele dz_mm",
+                  round(float(_dz83.max()), 1),
+                  "moved", int((_dz83 > 1.0).sum()))
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

@@ -2726,6 +2726,26 @@ bochecha perfil blow, slab cabelo, boca repouso, prateleira
 opening, mancha coxa, maos espalhadas. Sem S25, 0.1 aberto.
 
 
+**NOSE_PLATE (2026-12-26 noite local sobre `0b2096e`, Lucas:
+rosto feio/degraus, desenho alvo distante):** medido nariz =
+remendo planar -- prim `rosto.face_nose` fita plana 16x20 mm
+assimetrica (x -8..+13, z~128) + `rosto.face_nose_tip` z132-135
+sobre pele fonte afundada (z118-122 centro) = retangulo branco
+colado frente/3-4/perfil. Bloco final no fix: placas afundam
+25 mm pra dentro da pele e a crista nasce na pele fonte
+`skin.face.003` (gaussiana 12 mm y1634 sigx5,5 sigy15 + ponta
+5 mm y1620, so frontal z>90); `boca.fonte`/lips/olho/queixo nao
+movem. Variantes: so afundar = vale liso, crista 8+3 sutil,
+12+5 vence (adesivo some, ponta le perfil/3-4, diff neutra
+0,28-0,31%, blow 0,34-0,62%, opening 0,00%). -> GLB `56ec8603`;
+gate rebake A=0,22 byte-identico, `HF_NOSE_PLATE=0` reproduz
+`c13d600e` (`0b2096e`). Medidas intactas (funda 151,0 media
+104,7 retirada 45,9 lateral 0,05 shaft_r 28,9), testes 7/7.
+Residual: disco/selo funda, placa bochecha perfil blow, boca
+repouso slab, queixo/testa palidos, slab cabelo, prateleira
+opening, mancha coxa, maos espalhadas. Sem S25, 0.1 aberto.
+
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:
