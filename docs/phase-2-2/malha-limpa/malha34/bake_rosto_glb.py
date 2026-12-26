@@ -3715,5 +3715,81 @@ if E('THIGH_NSMOOTH', 1):
         _f.write(bytes(_bin15))
     print('THIGH_NSMOOTH etapa final aplicada faixa', int(len(_idx15)), OUT)
 
+# WAIST_ARC (2026-12-26 cintura-bunda sobre 5f672bf, Lucas: bunda
+# escura/feia/quadrada, prateleira superior cintura->bunda no perfil
+# opening). Sonda fonte skin.001 prim0 zmin por banda y20 (x<=150):
+# 1040:-189 1080:-171 1120:-150 1140:-116 1160:-93 1180:-79
+# 1200:-70 -- cliff de 57mm em 40mm de altura (y1120->1160) na BASE;
+# morph opening nao move a faixa (zmin identico y>=1080), sulco
+# runtime off nao remove, DEF-ass incha/piora (tetos da rodada
+# anterior). Dono = parede da cintura na fonte. Mecanismo: arco
+# coerente cintura->coroa so em z posterior (prim0+prim1 skin.001,
+# mesma casca), gaussiana y1165 sigma58 empurra a cintura p/ tras
+# fechando o cliff numa curva continua; coroa opcional recua
+# (gaussiana y1055). x/y intocados = frente/tras preservadas;
+# sulco/bandas/vagina abaixo da faixa intactos; morphs relativos
+# intocados. Normais por delta geometrico ponderado.
+# WAIST_ARC=0 reproduz 5f672bf (7b502ee9).
+if E('WAIST_ARC', 1):
+    _wmm16 = E('WAIST_ARC_MM', 34.0) # cintura-bunda 2026-12-26: 22 parcial (vale fica), 34 arco continuo sem bico, 22+crown10 achata a coroa
+    _cmm16 = E('WAIST_CROWN_MM', 0.0)
+    if _wmm16 or _cmm16:
+        _raw16 = open(OUT, 'rb').read()
+        _ln16 = struct.unpack('<I', _raw16[12:16])[0]
+        _g16 = json.loads(_raw16[20:20+_ln16])
+        _boff16 = 20+_ln16
+        _bln16 = struct.unpack('<I', _raw16[_boff16:_boff16+4])[0]
+        _bin16 = bytearray(_raw16[_boff16+8:_boff16+8+_bln16])
+        def _acc16(i):
+            _a = _g16['accessors'][i]; _bv = _g16['bufferViews'][_a['bufferView']]
+            _n = {'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4}[_a['type']]
+            _dt = {5126:'f4',5123:'u2',5125:'u4',5121:'u1'}[_a['componentType']]
+            return np.frombuffer(bytes(_bin16), dtype=_dt, count=_a['count']*_n,
+                offset=_bv.get('byteOffset',0)+_a.get('byteOffset',0)).reshape(-1,_n).copy()
+        def _write16(i, arr):
+            _a = _g16['accessors'][i]; _bv = _g16['bufferViews'][_a['bufferView']]
+            _rawb = np.ascontiguousarray(arr.astype('f4')).tobytes()
+            _o = _bv.get('byteOffset',0)+_a.get('byteOffset',0)
+            _bin16[_o:_o+len(_rawb)] = _rawb
+        def _ss16(a, b, x):
+            _t = np.clip((x-a)/(b-a), 0.0, 1.0)
+            return _t*_t*(3.0-2.0*_t)
+        for _pi16 in (0, 1):
+            _pr16 = _g16['meshes'][3]['primitives'][_pi16]
+            _p16 = _acc16(_pr16['attributes']['POSITION']).astype(float) * 1000.0
+            _w16 = _ss16(30.0, 80.0, -_p16[:,2]) * (1.0-_ss16(145.0, 180.0, np.abs(_p16[:,0])))
+            _dz16 = (-_wmm16*np.exp(-0.5*((_p16[:,1]-1165.0)/58.0)**2)
+                     + _cmm16*np.exp(-0.5*((_p16[:,1]-1055.0)/50.0)**2)) * _w16
+            _old16 = _p16.copy()
+            _p16[:,2] += _dz16
+            _write16(_pr16['attributes']['POSITION'], _p16/1000.0)
+            if 'NORMAL' in _pr16['attributes'] and 'indices' in _pr16:
+                _idx16 = _acc16(_pr16['indices']).ravel().astype(np.int64)
+                def _geo16(P):
+                    _fn = np.cross(P[_idx16[1::3]]-P[_idx16[0::3]],
+                                   P[_idx16[2::3]]-P[_idx16[0::3]])
+                    _nn = np.zeros_like(P)
+                    np.add.at(_nn, _idx16[0::3], _fn)
+                    np.add.at(_nn, _idx16[1::3], _fn)
+                    np.add.at(_nn, _idx16[2::3], _fn)
+                    _l = np.linalg.norm(_nn, axis=1, keepdims=True)
+                    return np.where(_l > 1e-9, _nn/np.maximum(_l, 1e-12),
+                                    np.array([0.0,0.0,1.0]))
+                _n16 = _acc16(_pr16['attributes']['NORMAL']).astype(float)
+                _env16 = np.clip(np.abs(_dz16)/max(abs(_wmm16), abs(_cmm16), 1.0), 0.0, 1.0)
+                _n16 = _n16 + (_geo16(_p16)-_geo16(_old16)) * _env16[:,None]
+                _n16 /= np.maximum(np.linalg.norm(_n16, axis=1, keepdims=True), 1e-12)
+                _write16(_pr16['attributes']['NORMAL'], _n16)
+            print('WAIST_ARC prim', _pi16, 'mm', _wmm16, 'crown', _cmm16,
+                  'moved', int((np.abs(_dz16) > 1.0).sum()),
+                  'dz', round(float(_dz16.min()),1), round(float(_dz16.max()),1))
+        _js16 = json.dumps(_g16, separators=(',',':')).encode()
+        _js16 += b' ' * ((-len(_js16)) % 4)
+        with open(OUT,'wb') as _f:
+            _f.write(b'glTF' + struct.pack('<II',2,12+8+len(_js16)+8+len(_bin16)))
+            _f.write(struct.pack('<I',len(_js16)) + b'JSON' + _js16)
+            _f.write(struct.pack('<I',len(_bin16)) + b'BIN\x00')
+            _f.write(bytes(_bin16))
+
 _canon_minmax(OUT)
 

@@ -3368,3 +3368,25 @@ Residual: prateleira superior cintura->bunda e linha da
 dobra no perfil/tras, dedos ainda espalhados/palidos,
 vagina pendurada na fechada, anus pouco legivel. Sem
 S25, 0.1 aberto.
+
+WAIST_ARC (2026-12-26 cintura-bunda sobre 5f672bf, Lucas:
+bunda escura/feia/quadrada, prateleira superior
+cintura->bunda no perfil). Sonda fonte skin.001 prim0 zmin
+por banda y20: 1040:-189 1080:-171 1120:-150 1140:-116
+1160:-93 1180:-79 1200:-70 -- cliff de 57mm em 40mm de
+altura na BASE; morph opening nao move a faixa (zmin
+identico y>=1080), sulco runtime/DEF-ass ja sondados
+(tetos). Etapa final do bake: gaussiana y1165 sigma58
+empurra a cintura posterior p/ tras (prim0+prim1, so z,
+normais por delta geometrico), default WAIST_ARC_MM=34:
+vale cintura->coroa preenche, arco continuo sem bico,
+tras mais cheia/redonda, sulco/bandas/vagina/maos
+intactos. Rejeitadas: 22 (vale fica, parcial), 22+crown10
+(coroa achata). GLB `ef6881b8`; gate A=0,22 rebake default
+byte-identico e WAIST_ARC=0 reproduz `7b502ee9` (5f672bf)
+cmp limpo. Diff>12: opening perfil 1,20%, tras 1,65%,
+frente/rosto 0,00%, blow <=0,02%; medidas funda 151,0
+media 104,7 retirada 45,9 lateral 0,02 dobra 90/2,48
+shaft_r 28,53, testes 7/7. Residual: linha da dobra sob a
+banda, dedos espalhados/palidos, vagina pendurada na
+fechada, anus pouco legivel. Sem S25, 0.1 aberto.
