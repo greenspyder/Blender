@@ -2555,6 +2555,29 @@ byte-identico, `HF_BUTT_OPEN_ARC=0` reproduz `dfaebb5f`
 (`ef74818`). Medidas intactas, testes 7/7. Residual:
 prateleira superior, maos garra/palidas, dobra. Sem S25.
 
+**CHEEK_RECON (2026-12-26 noite local sobre `aefd98a`, Lucas:
+rosto amassado/degraus/nao redondo, alvo oval continuo):**
+reconstrucao da faixa da bochecha, nao dose nem suavizacao
+(Laplacian segue teto). Medido: ondas residuais vs superficie
+analitica oscilam -2,7/+1,8/-1,4/+2,1 mm por banda y, arestas
+p90 17,5 mm aspecto p90 9,7, normais da faixa nz medio
+0,08-0,5 (streaks especulares = bigodes dos cantos da boca),
+queixo ymin reto 1522 em |x|<40. Bloco final: ajuste analitico
+simetrico z(x,y) robusto (911 verts, residuo std 2,83 mm),
+projecao so em z (alpha 0,85, teto 6 mm, boca/nariz/olho
+fora), normais analiticas da superficie (exclusao da boca
+menor que a da posicao), fundo do queixo em arco (+14 mm com
+|x|^2, centro intacto, nunca avanca), subdivisao das arestas
+>11 mm da faixa 2x (11.117->15.433 verts, novos projetados na
+superficie, atributos/morphs interpolados, influencias
+JOINTS/WEIGHTS fundidas top-4 -- sem fundir vira espinho no
+skinning). -> GLB `e7e324aa`; gate rebake byte-identico,
+`HF_CHEEK_RECON=0` reproduz `1b2a0152` (`aefd98a`). Folha:
+bigodes/vincos bem menores, bochecha lisa, queixo em arco;
+diff neutra 1,92%, funda frente 5,33%, opening 0,00%.
+Medidas intactas, testes 7/7. Residual: mascara larga, boca
+repouso slab, disco funda, testa palida. Sem S25.
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:

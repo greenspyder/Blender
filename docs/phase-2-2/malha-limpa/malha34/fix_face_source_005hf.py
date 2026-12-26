@@ -6333,6 +6333,307 @@ if E("BUTT_OPEN_ARC", 1.0):
               "dz_mm", round(float(_dz74.min()), 1),
               round(float(_dz74.max()), 1))
 
+# CHEEK_RECON (2026-12-26 noite local sobre aefd98a, Lucas: rosto
+# amassado/achatado/degraus/nao redondo, desenho alvo oval continuo).
+# Medido skin.face.003 pos-ANEL/BUTT: faixa frontal y1510-1652 tem
+# ondas residuais vs superficie analitica (media por banda y oscila
+# -2,7/+1,8/-1,4/+2,1 mm = degraus horizontais na folha), arestas
+# p90 17,5 mm aspecto p90 9,7, normais duplicadas divergem; queixo
+# ymin reto 1522 mm em |x|<40 (fundo chato, esquina quadrada).
+# Suavizacao Laplacian segue teto (lagrimas pretas). Mecanismo:
+# reconstrucao da faixa como UMA superficie coerente -- ajuste
+# analitico simetrico z(x,y) robusto sobre a faixa frontal (boca/
+# nariz/olho fora) e projecao so em z com teto, sem arrastar xy;
+# fundo do queixo vira arco (sobe com |x|^2, centro/boca intactos,
+# queixo nunca avanca). Normais geometricas recalculadas. Morphs de
+# contato intocados (deltas relativos). HF_CHEEK_RECON=0 reproduz
+# aefd98a (1b2a0152).
+if E("CHEEK_RECON", 1.0):
+    _alpha75 = E("CHEEK_RECON_ALPHA", 0.85)
+    _cap75 = E("CHEEK_RECON_CAP_MM", 6.0)
+    _chin75 = E("CHEEK_RECON_CHIN_MM", 14.0)
+    def _basis75(_x, _y):
+        _u = (_x / 100.0) ** 2
+        _v = (_y - 1580.0) / 80.0
+        return np.column_stack([np.ones_like(_u), _u, _u ** 2, _v,
+                                _v ** 2, _v ** 3, _u * _v, _u * _v ** 2,
+                                _u ** 2 * _v])
+    for _mp75 in g["meshes"][HEAD]["primitives"]:
+        _mn75 = g["materials"][_mp75["material"]].get("name", "") \
+            if "material" in _mp75 else ""
+        if _mn75 not in ("skin.face.003", "skin.face.004"):
+            continue
+        _p75 = acc(_mp75["attributes"]["POSITION"]).astype(np.float64)
+        _old75 = _p75.copy()
+        _mm75 = _p75 * 1000.0
+        _x75, _y75, _z75 = _mm75[:, 0], _mm75[:, 1], _mm75[:, 2]
+        _ax75 = np.abs(_x75)
+        # arco do fundo do queixo (as duas peles, sem costura)
+        _dy75 = _chin75 * np.minimum((_ax75 / 68.0) ** 2, 1.6) \
+            * (1.0 - ss(1548.0, 1586.0, _y75)) \
+            * ss(1502.0, 1522.0, _y75) \
+            * ss(10.0, 40.0, _z75) * (1.0 - ss(92.0, 106.0, _ax75))
+        _p75[:, 1] += _dy75 / 1000.0
+        _dz75 = np.zeros(len(_p75))
+        _an75 = None
+        _n75 = None
+        _w75 = np.zeros(len(_p75))
+        if _mn75 == "skin.face.003":
+            _mouth75 = (_x75 / 42.0) ** 2 + ((_y75 - 1592.0) / 34.0) ** 2
+            _fit75 = (_z75 > 72.0) & (_y75 > 1510.0) & (_y75 < 1652.0) \
+                & (_ax75 < 96.0) & (_mouth75 > 1.2) \
+                & ~((_ax75 < 20.0) & (_y75 > 1596.0))
+            _A75 = _basis75(_x75[_fit75], _y75[_fit75])
+            _coef75, _, _, _ = np.linalg.lstsq(_A75, _z75[_fit75],
+                                               rcond=None)
+            for _ in range(2):
+                _r75 = _z75[_fit75] - _A75 @ _coef75
+                _w75 = 1.0 / (1.0 + (_r75 / 3.0) ** 2)
+                _coef75, _, _, _ = np.linalg.lstsq(
+                    _A75 * np.sqrt(_w75)[:, None],
+                    _z75[_fit75] * np.sqrt(_w75), rcond=None)
+            _pred75 = _basis75(_x75, _y75) @ _coef75
+            _w75 = ss(1508.0, 1532.0, _y75) \
+                * (1.0 - ss(1628.0, 1652.0, _y75)) \
+                * (1.0 - ss(88.0, 100.0, _ax75)) \
+                * ss(52.0, 78.0, _z75) * ss(0.85, 1.45, _mouth75) \
+                * (1.0 - (1.0 - ss(14.0, 26.0, _ax75))
+                   * ss(1596.0, 1612.0, _y75))
+            _dz75 = _alpha75 * _w75 * np.clip(_pred75 - _z75,
+                                              -_cap75, _cap75)
+            _p75[:, 2] += _dz75 / 1000.0
+            _an75 = None
+            if E("CHEEK_RECON_NORM", 1.0):
+                # normais analiticas da superficie reconstruida:
+                # as geometricas da faixa apontam p/ baixo/lado
+                # (nz medio 0,08-0,5) = vincos de sombreamento.
+                _u75 = (_x75 / 100.0) ** 2
+                _v75 = (_y75 - 1580.0) / 80.0
+                _c75 = _coef75
+                _dudz75 = _c75[1] + 2.0 * _c75[2] * _u75 \
+                    + _c75[6] * _v75 + _c75[7] * _v75 ** 2 \
+                    + 2.0 * _c75[8] * _u75 * _v75
+                _dzdx75 = _dudz75 * 2.0 * _x75 / 10000.0
+                _dzdy75 = (_c75[3] + 2.0 * _c75[4] * _v75
+                           + 3.0 * _c75[5] * _v75 ** 2
+                           + _c75[6] * _u75 + 2.0 * _c75[7] * _u75 * _v75
+                           + _c75[8] * _u75 ** 2) / 80.0
+                _an75 = np.column_stack([-_dzdx75, -_dzdy75,
+                                         np.ones_like(_x75)])
+                _an75 /= np.linalg.norm(_an75, axis=1, keepdims=True)
+                # peso das normais: exclusao da boca menor que a da
+                # posicao (vincos-bigode vivem em x30-60/y1580-1600,
+                # dentro da elipse larga) e faixa vertical maior;
+                # posicao/selo seguem com a elipse larga.
+                _ms75 = E("CHEEK_RECON_NORM_MOUTH_R", 0.72)
+                _mouthn75 = (_x75 / (42.0 * _ms75)) ** 2 \
+                    + ((_y75 - 1592.0) / (34.0 * _ms75)) ** 2
+                _wn75 = ss(1504.0, 1526.0, _y75) \
+                    * (1.0 - ss(1652.0, 1684.0, _y75)) \
+                    * (1.0 - ss(90.0, 102.0, _ax75)) \
+                    * ss(46.0, 72.0, _z75) * ss(0.70, 1.30, _mouthn75) \
+                    * (1.0 - (1.0 - ss(14.0, 26.0, _ax75))
+                       * ss(1596.0, 1612.0, _y75))
+                _w75 = np.maximum(_w75, _wn75)
+            print("CHEEK_RECON fit n", int(_fit75.sum()),
+                  "resid_std_mm",
+                  round(float((_z75[_fit75]
+                               - _A75 @ _coef75).std()), 2))
+        if np.abs(_p75 - _old75).max() > 0:
+            write_acc(_mp75["attributes"]["POSITION"],
+                      _p75.astype("f4"))
+            if "indices" in _mp75 and "NORMAL" in _mp75["attributes"]:
+                _idx75 = acc(_mp75["indices"]).ravel().astype(np.int64)
+                _fn75 = np.cross(
+                    _p75[_idx75[1::3]] - _p75[_idx75[0::3]],
+                    _p75[_idx75[2::3]] - _p75[_idx75[0::3]])
+                _nn75 = np.zeros_like(_p75)
+                np.add.at(_nn75, _idx75[0::3], _fn75)
+                np.add.at(_nn75, _idx75[1::3], _fn75)
+                np.add.at(_nn75, _idx75[2::3], _fn75)
+                _ln75 = np.linalg.norm(_nn75, axis=1, keepdims=True)
+                _nn75 /= np.maximum(_ln75, 1e-12)
+                _on75 = acc(_mp75["attributes"]["NORMAL"]) \
+                    .astype(np.float64)
+                _use75 = _ln75[:, 0] > 1e-9
+                _on75[_use75] = _nn75[_use75]
+                if _an75 is not None:
+                    _bw75 = np.clip(_w75, 0.0, 1.0)[:, None]
+                    _on75 = _on75 * (1.0 - _bw75) + _an75 * _bw75
+                    _on75 /= np.maximum(
+                        np.linalg.norm(_on75, axis=1, keepdims=True),
+                        1e-12)
+                write_acc(_mp75["attributes"]["NORMAL"],
+                          _on75.astype("f4"))
+                _n75 = _on75
+        # subdivisao da faixa: tris longas/finas dos cantos da boca
+        # geram streaks especulares (bigodes) que normal analitica
+        # sozinha nao apaga; cortar arestas longas e projetar os
+        # vertices novos na superficie analitica reconstrui a faixa.
+        if _mn75 == "skin.face.003" and _n75 is not None \
+                and E("CHEEK_RECON_SUBDIV", 1.0):
+            _iters75 = int(E("CHEEK_RECON_SUBDIV_ITERS", 2.0))
+            _th75 = E("CHEEK_RECON_SUBDIV_MM", 11.0) / 1000.0
+            _attrs75 = {}
+            for _k75, _ai75 in _mp75["attributes"].items():
+                if _k75 == "POSITION":
+                    _attrs75[_k75] = _p75.copy()
+                elif _k75 == "NORMAL":
+                    _attrs75[_k75] = _n75.copy()
+                else:
+                    _attrs75[_k75] = acc(_ai75).astype(np.float64)
+            _tgts75 = [acc(_t75["POSITION"]).astype(np.float64)
+                       for _t75 in _mp75.get("targets", [])]
+            _tri75 = acc(_mp75["indices"]).ravel().astype(np.int64) \
+                .reshape(-1, 3)
+            for _it75 in range(_iters75):
+                _pos75 = _attrs75["POSITION"]
+                _mm75 = _pos75 * 1000.0
+                _band75 = (_mm75[:, 1] > 1498.0) & (_mm75[:, 1] < 1684.0) \
+                    & (_mm75[:, 2] > 32.0) & (np.abs(_mm75[:, 0]) < 104.0)
+                _edges75 = {}
+                def _mid75(_a75, _b75):
+                    _key75 = (min(_a75, _b75), max(_a75, _b75))
+                    if _key75 in _edges75:
+                        return _edges75[_key75]
+                    _len75 = np.linalg.norm(_pos75[_a75] - _pos75[_b75])
+                    if _len75 <= _th75 or not (_band75[_a75]
+                                               and _band75[_b75]):
+                        _edges75[_key75] = -1
+                        return -1
+                    _new75 = {}
+                    for _k75, _arr75 in _attrs75.items():
+                        if _k75 in ("JOINTS_0", "WEIGHTS_0"):
+                            continue
+                        _new75[_k75] = 0.5 * (_arr75[_a75]
+                                              + _arr75[_b75])
+                    # merge de influencias: juntas de um extremo com
+                    # pesos medios = espinho no skinning da pose.
+                    _inf75 = {}
+                    for _e75 in (_a75, _b75):
+                        for _j75, _w75v in zip(
+                                _attrs75["JOINTS_0"][_e75],
+                                _attrs75["WEIGHTS_0"][_e75]):
+                            _inf75[int(_j75)] = _inf75.get(int(_j75), 0.0) \
+                                + 0.5 * float(_w75v)
+                    _top75 = sorted(_inf75.items(),
+                                    key=lambda _kv: -_kv[1])[:4]
+                    _new75["JOINTS_0"] = np.array(
+                        [k for k, _ in _top75]
+                        + [0] * (4 - len(_top75)), dtype=np.float64)
+                    _new75["WEIGHTS_0"] = np.array(
+                        [v for _, v in _top75]
+                        + [0.0] * (4 - len(_top75)), dtype=np.float64)
+                    _mp75mm = _new75["POSITION"] * 1000.0
+                    _pred75 = float(_basis75(
+                        np.array([_mp75mm[0]]),
+                        np.array([_mp75mm[1]])) @ _coef75)
+                    _mouthn75 = (_mp75mm[0] / 30.2) ** 2 \
+                        + ((_mp75mm[1] - 1592.0) / 24.5) ** 2
+                    _wn75 = float(ss(1504.0, 1526.0, _mp75mm[1])
+                                  * (1.0 - ss(1652.0, 1684.0, _mp75mm[1]))
+                                  * (1.0 - ss(90.0, 102.0,
+                                              abs(_mp75mm[0])))
+                                  * ss(46.0, 72.0, _mp75mm[2])
+                                  * ss(0.70, 1.30, _mouthn75))
+                    if _wn75 > 0.0:
+                        _new75["POSITION"][2] = (
+                            _mp75mm[2] * (1.0 - _alpha75 * _wn75)
+                            + _pred75 * _alpha75 * _wn75) / 1000.0
+                        _u75 = (_mp75mm[0] / 100.0) ** 2
+                        _v75 = (_mp75mm[1] - 1580.0) / 80.0
+                        _c75 = _coef75
+                        _dzdx75 = (_c75[1] + 2.0 * _c75[2] * _u75
+                                   + _c75[6] * _v75
+                                   + _c75[7] * _v75 ** 2
+                                   + 2.0 * _c75[8] * _u75 * _v75) \
+                            * 2.0 * _mp75mm[0] / 10000.0
+                        _dzdy75 = (_c75[3] + 2.0 * _c75[4] * _v75
+                                   + 3.0 * _c75[5] * _v75 ** 2
+                                   + _c75[6] * _u75
+                                   + 2.0 * _c75[7] * _u75 * _v75
+                                   + _c75[8] * _u75 ** 2) / 80.0
+                        _an75v = np.array([-_dzdx75, -_dzdy75, 1.0])
+                        _an75v /= np.linalg.norm(_an75v)
+                        _new75["NORMAL"] = _new75["NORMAL"] \
+                            * (1.0 - _wn75) + _an75v * _wn75
+                    _nl75 = np.linalg.norm(_new75["NORMAL"])
+                    if _nl75 > 1e-12:
+                        _new75["NORMAL"] /= _nl75
+                    _wl75 = _new75["WEIGHTS_0"].sum()
+                    if _wl75 > 1e-12:
+                        _new75["WEIGHTS_0"] /= _wl75
+                    _idx75 = len(_attrs75["POSITION"])
+                    for _k75 in _attrs75:
+                        _attrs75[_k75] = np.vstack(
+                            [_attrs75[_k75], _new75[_k75][None, :]])
+                    for _ti75 in range(len(_tgts75)):
+                        _tgts75[_ti75] = np.vstack(
+                            [_tgts75[_ti75],
+                             (0.5 * (_tgts75[_ti75][_a75]
+                                     + _tgts75[_ti75][_b75]))[None, :]])
+                    _edges75[_key75] = _idx75
+                    return _idx75
+                _out75 = []
+                for _a75, _b75, _c75v in _tri75:
+                    _ab75 = _mid75(int(_a75), int(_b75))
+                    _bc75 = _mid75(int(_b75), int(_c75v))
+                    _ca75 = _mid75(int(_c75v), int(_a75))
+                    _a75, _b75, _c75v = int(_a75), int(_b75), int(_c75v)
+                    _n75s = (_ab75 >= 0) + (_bc75 >= 0) + (_ca75 >= 0)
+                    if _n75s == 0:
+                        _out75.append((_a75, _b75, _c75v))
+                    elif _n75s == 3:
+                        _out75 += [(_a75, _ab75, _ca75),
+                                   (_ab75, _b75, _bc75),
+                                   (_ca75, _bc75, _c75v),
+                                   (_ab75, _bc75, _ca75)]
+                    elif _ab75 >= 0 and _bc75 >= 0:
+                        _out75 += [(_a75, _ab75, _c75v),
+                                   (_ab75, _b75, _bc75),
+                                   (_ab75, _bc75, _c75v)]
+                    elif _bc75 >= 0 and _ca75 >= 0:
+                        _out75 += [(_b75, _bc75, _a75),
+                                   (_bc75, _c75v, _ca75),
+                                   (_bc75, _ca75, _a75)]
+                    elif _ca75 >= 0 and _ab75 >= 0:
+                        _out75 += [(_c75v, _ca75, _b75),
+                                   (_ca75, _a75, _ab75),
+                                   (_ca75, _ab75, _b75)]
+                    elif _ab75 >= 0:
+                        _out75 += [(_a75, _ab75, _c75v),
+                                   (_ab75, _b75, _c75v)]
+                    elif _bc75 >= 0:
+                        _out75 += [(_b75, _bc75, _a75),
+                                   (_bc75, _c75v, _a75)]
+                    else:
+                        _out75 += [(_c75v, _ca75, _b75),
+                                   (_ca75, _a75, _b75)]
+                _tri75 = np.array(_out75, dtype=np.int64)
+                print("CHEEK_RECON subdiv iter", _it75,
+                      "verts", len(_attrs75["POSITION"]),
+                      "tris", len(_tri75))
+            _kind75 = {1: "SCALAR", 2: "VEC2", 3: "VEC3", 4: "VEC4"}
+            for _k75, _arr75 in _attrs75.items():
+                _oldai75 = _mp75["attributes"][_k75]
+                _comp75 = g["accessors"][_oldai75]["componentType"]
+                _dt75 = {5126: "f4", 5123: "u2", 5125: "u4",
+                         5121: "u1"}[_comp75]
+                _mp75["attributes"][_k75] = add_acc(
+                    _arr75.astype(_dt75),
+                    _kind75[_arr75.shape[1]], _comp75)
+            for _ti75, _t75 in enumerate(_mp75.get("targets", [])):
+                _t75["POSITION"] = add_acc(_tgts75[_ti75].astype("f4"),
+                                           "VEC3", 5126)
+            _mp75["indices"] = add_acc(
+                _tri75.ravel().astype("u4").reshape(-1, 1),
+                "SCALAR", 5125)
+        print("CHEEK_RECON", _mn75, "alpha", _alpha75, "cap", _cap75,
+              "chin", _chin75, "dz_mm", round(float(_dz75.min()), 1),
+              round(float(_dz75.max()), 1),
+              "dymax_mm", round(float(_dy75.max()), 1),
+              "moved", int((np.abs(_dz75) > 0.5).sum()))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
