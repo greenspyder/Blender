@@ -3531,3 +3531,25 @@ retirada 45,9 lateral 0,02 dobra 90/2,48 shaft_r 28,53,
 testes 7/7 FAILURES 0. Residual: placa/franja perfil, boca
 slab repouso, notch funda, pontos sob olho, selo
 assimetrico/disco. Sem S25, 0.1 aberto.
+
+FACE_SHORT2 (2026-12-26 rosto-curto-perfil sobre 6670385,
+Lucas: rosto longo/gordo embaixo, perfil placa). Medido:
+olho y1645, boca y1590 (55 mm), queixo y1523 (67 mm sob a
+boca); largura maxima caiu 74,5->62,6 desde FACE_SHORT sem
+encurtar junto. Bloco final fix_face_source_005hf.py: remap
+vertical ancorado na boca y1590, acima desce 9*tanh(dy/55),
+abaixo sobe 14*tanh(-dy/32), queixo 1523->1536
+(boca->queixo 67->54), boca.fonte/lips/mouth/dentes/lingua/
+canal intocados, cabelo acompanha, normais pele
+recalculadas. Variantes: S2 7/11 ganho menor rejeitada,
+S4 9/14 entrou sem achatar. GLB `68ce1861`; gate A=0,22
+rebake default byte-identico 2x e HF_FACE_SHORT2=0
+reproduz `87302c2d` (6670385) cmp limpo. Diff>12: neutra
+frente 9,57% perfil 8,60% 3-4 9,62%, media frente 13,27%
+perfil 11,20%, funda frente 13,21% perfil 10,03%,
+retirada 10,79%, raio-X 7,46%, opening 0,00%. Medidas
+funda 151,0 media 104,7 retirada 45,9 lateral 0,02 dobra
+90/2,48 shaft_r 28,53, testes 7/7 FAILURES 0. Residual:
+placa/franja perfil, boca slab repouso, notch funda,
+pontos sob olho, selo assimetrico/disco. Sem S25, 0.1
+aberto.

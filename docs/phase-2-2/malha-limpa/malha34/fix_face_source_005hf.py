@@ -9860,6 +9860,78 @@ if E("UNIFORM_OVAL", 1.0):
     _uniform_oval113()
 
 
+# FACE_SHORT2 (2026-12-26, Lucas: rosto longo/gordo embaixo,
+# perfil placa; residual pos-UNIFORM_OVAL sobre 6670385).
+# Medido na fonte: olho y1645, boca y1590 (55 mm olho->boca),
+# queixo y1523 (67 mm boca->queixo) -- terco inferior mais
+# longo que o medio; largura maxima caiu 74,5->62,6 desde o
+# FACE_SHORT (slim/oval) sem encurtar junto = coluna longa.
+# Remap vertical coerente ancorado na boca y1590 (boca.fonte/
+# lips/mouth/dentes/lingua/canal nao movem, selo/contato
+# runtime intactos, largura intacta, queixo nao avanca nem
+# alarga): acima olho/sobrancelha/nariz/blush/franja/coroa
+# descem 9*tanh(dy/55), abaixo queixo/mandibula sobem
+# 14*tanh(-dy/32) (queixo 1523->1536, boca->queixo 67->54);
+# cabelo acompanha o mesmo remap; normais da pele
+# recalculadas. Variantes renderizadas: S2 7/11 ganho menor
+# rejeitada; S4 9/14 entrou (diff>12 neutra frente 9,57%
+# perfil 8,60% 3-4 9,62%, media frente 13,27% perfil 11,2%,
+# funda frente 13,21% perfil 10,02%, retirada 10,79%,
+# raio-X 7,47%, opening 0,00%), sem achatar/esqueletizar.
+# HF_FACE_SHORT2=0 reproduz 6670385 (87302c2d).
+if E("FACE_SHORT2", 1.0):
+    _up114 = E("FACE_SHORT2_UP_MM", 9.0)
+    _dn114 = E("FACE_SHORT2_DOWN_MM", 14.0)
+
+    def _remap114(_p):
+        _mm = _p * 1000.0
+        _dy = _mm[:, 1] - 1590.0
+        _shift = np.where(_dy >= 0, -_up114 * np.tanh(_dy / 55.0),
+                          _dn114 * np.tanh(-_dy / 32.0))
+        _p[:, 1] = (_mm[:, 1] + _shift) / 1000.0
+        return _shift
+
+    _face114 = ("skin.face.003", "skin.face.004", "rosto.face_nose",
+                "rosto.face_nose_tip", "rosto.blush",
+                "rosto.olho.claude.socket", "rosto.olho.claude.eye",
+                "rosto.olho.claude.lash", "rosto.olho.claude.brow")
+    for _mp114 in g["meshes"][HEAD]["primitives"]:
+        _mn114 = g["materials"][_mp114["material"]].get("name", "") \
+            if "material" in _mp114 else ""
+        if _mn114 not in _face114:
+            continue
+        _p114 = acc(_mp114["attributes"]["POSITION"]).astype(np.float64)
+        _sh114 = _remap114(_p114)
+        write_acc(_mp114["attributes"]["POSITION"], _p114.astype("f4"))
+        if _mn114 == "skin.face.003" and "indices" in _mp114:
+            _idx114 = acc(_mp114["indices"]).ravel().astype(np.int64)
+            _fn114 = np.cross(_p114[_idx114[1::3]] - _p114[_idx114[0::3]],
+                              _p114[_idx114[2::3]] - _p114[_idx114[0::3]])
+            _nn114 = np.zeros_like(_p114)
+            np.add.at(_nn114, _idx114[0::3], _fn114)
+            np.add.at(_nn114, _idx114[1::3], _fn114)
+            np.add.at(_nn114, _idx114[2::3], _fn114)
+            _ln114 = np.linalg.norm(_nn114, axis=1, keepdims=True)
+            _nn114 /= np.maximum(_ln114, 1e-12)
+            _on114 = acc(_mp114["attributes"]["NORMAL"]).astype(np.float64)
+            _use114 = _ln114[:, 0] > 1e-9
+            _on114[_use114] = _nn114[_use114]
+            write_acc(_mp114["attributes"]["NORMAL"], _on114.astype("f4"))
+            print("FACE_SHORT2 normals", int(_use114.sum()))
+        print("FACE_SHORT2", _mn114, "shift_mm",
+              round(float(_sh114.min()), 1), round(float(_sh114.max()), 1))
+    for _hm114 in (HAIRF, 9):
+        for _mp114 in g["meshes"][_hm114]["primitives"]:
+            if "POSITION" not in _mp114.get("attributes", {}):
+                continue
+            _p114 = acc(_mp114["attributes"]["POSITION"]).astype(np.float64)
+            if len(_p114) == 0:
+                continue
+            _remap114(_p114)
+            write_acc(_mp114["attributes"]["POSITION"], _p114.astype("f4"))
+            print("FACE_SHORT2 cabelo mesh", _hm114)
+
+
 
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
