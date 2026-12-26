@@ -72,7 +72,7 @@ const LID_FOLLOW_BOT_RAD := -0.012 # 35% do superior, sinal inverso
 ## do palco re-mira o par na garganta (selo nao regride).
 const STRAIGHTEN_PITCH := -0.22 # tronco mais ereto (camera nova segura a cabeca; -0,34 empurrava p/ borda)
 const BODY_LOWER_M := 0.090
-const CHEEK_OUT_M := 0.018 # bochecha cheia da ref, so por osso e sem tocar vertice
+const CHEEK_OUT_M := 0.008 # 2026-12-26: 18 separava cascas laterais da principal (placa perfil/hamster frente); 8 mantem redondo, CHEEK_OUT_MM=18 volta
 const JAW_OUT_M := 0.010
 const CHIN_OUT_M := 0.005
 ## Lingua: alem da retracao herdada, avanco da ponta sob a haste
@@ -265,17 +265,22 @@ func sample(t: float) -> Dictionary:
 	# Bochecha cheia tambem na fase rasa (ref): base de volume no
 	# ciclo inteiro + abertura com o engajamento, so por osso.
 	var cheek_f := 0.88 + 0.12 * frac
+	# Cascas laterais da bochecha pesam nos ossos cheek e a casca
+	# principal nao: afastar o osso separa as cascas e le placa no
+	# perfil blow (medido 2026-12-26). CHEEK_OUT_MM dosa; 18 volta.
+	var _co_env := OS.get_environment("CHEEK_OUT_MM")
+	var cheek_out_m := (float(_co_env) / 1000.0) if _co_env != "" else CHEEK_OUT_M
 	# Papada alarga acompanhando a coluna (Lucas 2026-12-24):
 	# massa bochecha/mandibula/queixo abre p/ os lados com o
 	# engajamento, peca contida dentro; PAPADA_BONE_MM=0 volta.
 	var _pap_env := OS.get_environment("PAPADA_BONE_MM")
-	var _pap_m := (float(_pap_env) / 1000.0) if _pap_env != "" else 0.010 # rodada888 papada; PAPADA_BONE_MM=0 volta
+	var _pap_m := (float(_pap_env) / 1000.0) if _pap_env != "" else 0.004 # 2026-12-26: 10 somava na separacao das cascas; 4 mantem massa contida, PAPADA_BONE_MM=10 volta
 	for side in ["L", "R"]:
 		var s := 1.0 if side == "L" else -1.0
 		_add(out, "DEF-cheek.B." + side, Vector3.ZERO,
-			Vector3(s * (CHEEK_OUT_M * cheek_f + _pap_m * frac), 0.0, 0.0))
+			Vector3(s * (cheek_out_m * cheek_f + _pap_m * frac), 0.0, 0.0))
 		_add(out, "DEF-cheek.T." + side, Vector3.ZERO,
-			Vector3(s * CHEEK_OUT_M * 0.7 * cheek_f, 0.0, 0.0))
+			Vector3(s * cheek_out_m * 0.7 * cheek_f, 0.0, 0.0))
 		_add(out, "DEF-jaw." + side, Vector3.ZERO,
 			Vector3(s * (JAW_OUT_M * cheek_f + _pap_m * 0.8 * frac), 0.0, 0.0))
 		_add(out, "DEF-chin." + side, Vector3.ZERO,

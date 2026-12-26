@@ -3124,6 +3124,31 @@ opening diff 0,00%, testes 7/7. Residual: placa perfil blow
 frontal, orelha palida, opening prateleira/linha/coxa/maos.
 Sem S25, 0.1 aberto.
 
+CHEEK_BONE_CASCA (2026-12-26, runtime sobre `e99c249`, Lucas:
+quase la redondinha muito bochechuda reduzir sem perder redondo;
+placa perfil blow). Medido na fonte: `skin.face.003` tem 107
+componentes; cascas laterais da bochecha (459/451 verts,
+x+-11..67 y1585-1651) pesam ~0,53 nos ossos DEF-cheek.T/B e a
+casca principal (11152) quase nao -- afastar cheek.B 18 mm +
+papada osso 10 mm na pose separava as cascas da principal e lia
+placa no perfil + hamster na frente. Sondas: `COL_FACE=0` muda
+3,1% perfil media mas expoe dentes/piora selo frente (cobertura
+fica); morphs boca_haste max 16,3 mm/bochecha_contato 13,6 mm
+suaves. Mecanismo fisico x pose: volume de contato fica no campo
+runtime de cobertura, osso nao separa casca -- CHEEK_OUT 18->8 mm
+e PAPADA_BONE 10->4 mm na blow_grossa (v2 0/0 rejeitada: espinho
+na orelha, massa some). Doses CHEEK_OUT_MM/PAPADA_BONE_MM;
+=18/10 volta byte-equivalente de pose. GLB intocado `b35d623e`,
+gate de bake nao se aplica (sem rebake). Diff base->atual blow
+frente funda 2,40% media 1,91%, perfil funda 0,92% media 1,00%,
+retirada perfil 0,57%, raio-X 0,45%, opening 0,00%. Medidas
+funda 151,0 media 104,7 retirada 45,9 lateral 0,02 dobra
+90/2,48 shaft_r 28,54, peca dentro invisivel comum/raio-X
+legivel. Residual: placa perfil blow menor na frente mas
+presente no perfil (cascas/morph), labio protrui perfil, linhas
+boca-queixo, anel funda frontal, orelha palida, opening
+prateleira/linha/coxa/maos. Sem S25, 0.1 aberto.
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:
