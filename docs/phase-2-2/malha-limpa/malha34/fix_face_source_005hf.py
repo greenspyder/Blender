@@ -6187,6 +6187,31 @@ if E("FACE_TALL", 1.0):
             print("FACE_TALL cabelo mesh", _hm70, "shift_mm",
                   round(float(_sh70.min()), 1), round(float(_sh70.max()), 1))
 
+# FACE_HEM (2026-12-26 noite local sobre de3904d, desenho
+# alvo: franja em arco suave com ponta central, sobrancelha
+# visivel). Medido pos-FACE_TALL: hem da franja y1671-1708 em
+# zigue-zague de ~20 mm entre bins de x, sobrancelha y1676-1687
+# coberta. Fonte/bake geometria pura: hem frontal (z>90,
+# |x|<88) levantado ate um arco so -- ponta central y1688,
+# laterais y1708 -- sem tocar coroa, mechas laterais nem rosto.
+# HF_FACE_HEM=0 reproduz de3904d (ff381f18).
+if E("FACE_HEM", 1.0):
+    _fc71 = E("FACE_HEM_CENTER_Y", 1688.0)
+    _fs71 = E("FACE_HEM_SIDE_Y", 1708.0)
+    for _mp71 in g["meshes"][HAIRF]["primitives"]:
+        _p71 = acc(_mp71["attributes"]["POSITION"]).astype(np.float64)
+        _mm71 = _p71 * 1000.0
+        _ax71 = np.abs(_mm71[:, 0])
+        _arch71 = _fs71 - (_fs71 - _fc71) * np.exp(-0.5 * (_mm71[:, 0] / 26.0) ** 2)
+        _w71 = ss(88.0, 104.0, _mm71[:, 2]) * (1.0 - ss(80.0, 92.0, _ax71)) \
+            * (1.0 - ss(1722.0, 1742.0, _mm71[:, 1]))
+        _lift71 = np.clip(_arch71 - _mm71[:, 1], 0.0, 34.0) * _w71
+        _p71[:, 1] += _lift71 / 1000.0
+        if _lift71.max() > 0:
+            write_acc(_mp71["attributes"]["POSITION"], _p71.astype("f4"))
+            print("FACE_HEM prim moved", int((_lift71 > 0.5).sum()),
+                  "liftmax_mm", round(float(_lift71.max()), 1))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

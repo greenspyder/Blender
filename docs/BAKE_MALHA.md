@@ -2490,6 +2490,16 @@ franja zigue-zague, disco funda, fenda retirada e placa do
 perfil seguem residuais. Medidas intactas, testes 7/7. Nao
 perfeito, sem S25, 0.1 aberto.
 
+
+**FACE_HEM (2026-12-26 noite local sobre `de3904d`):** hem da
+franja y1671-1708 em zigue-zague cobrindo a sobrancelha
+(y1676-1687). Bloco final: hem frontal levantado ate arco
+unico (ponta central y1688, laterais y1708), sobrancelha
+visivel como no desenho alvo. -> GLB `f6950695`; gate rebake
+byte-identico, `HF_FACE_HEM=0` reproduz `ff381f18`. Testes
+7/7, medidas intactas. Testa palida grande, faixas da
+bochecha, disco/fenda/placa seguem. Sem S25, 0.1 aberto.
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:
