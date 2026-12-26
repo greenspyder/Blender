@@ -7092,6 +7092,49 @@ if E("WAIST_SMOOTH", 1.0):
               "faixa", int(_band81.sum()), "alterados", _chg81)
 
 
+# BROW_SHELF (2026-12-26 noite local sobre 924e3fc, Lucas: rosto
+# amassado/degraus/nao redondo, olho caido, placa lateral perfil).
+# Medido skin.face.003: crista da sobrancelha zmax 148 mm em
+# y1660-1680 contra testa parede z112 (y1740-1808) = prateleira
+# de 36 mm cobrindo o topo do olho (olho y1644-1672, socket
+# z129-135 atras da crista) -- o "olho caido" era pele cobrindo.
+# Bloco final geometria pura: crista recolhe gaussiana y1678
+# (22 mm, so superficie frontal z>70, |x|<78), testa avanca
+# gaussiana y1750 (10 mm) fechando o arco testa-sobrancelha,
+# prim da sobrancelha recua 13 mm junto. boca.fonte/lips/olho/
+# queixo nao movem (queixo nunca avanca), contato runtime
+# intacto. Variantes 14/6/8 sutil, 22/10/13 vence (olho abre
+# grande assentado frente/perfil/3-4), 30/14/18 olho salta.
+# Tetos da mesma rodada: mancha coxa interna nao e COLOR_0
+# (piso 0,985 diff 0,00%), arco morph opening mais forte vira
+# bico no perfil (rejeitado). HF_BROW_SHELF=0 reproduz 924e3fc
+# (435d85ff).
+if E("BROW_SHELF", 1.0):
+    _rec82 = E("BROW_SHELF_RECESS_MM", 22.0)
+    _fore82 = E("BROW_SHELF_FORE_MM", 10.0)
+    _brow82 = E("BROW_SHELF_BROW_MM", 13.0)
+    for _mp82 in g["meshes"][HEAD]["primitives"]:
+        _mn82 = g["materials"][_mp82["material"]].get("name", "") \
+            if "material" in _mp82 else ""
+        if _mn82 in ("skin.face.003", "skin.face.004"):
+            _p82 = acc(_mp82["attributes"]["POSITION"]).astype(np.float64)
+            _mm82 = _p82 * 1000.0
+            _dz82 = (-_rec82 * np.exp(-0.5 * ((_mm82[:, 1] - 1678.0) / 30.0) ** 2)
+                     + _fore82 * np.exp(-0.5 * ((_mm82[:, 1] - 1750.0) / 55.0) ** 2)) \
+                * ss(70.0, 105.0, _mm82[:, 2]) \
+                * (1.0 - ss(62.0, 78.0, np.abs(_mm82[:, 0])))
+            _p82[:, 2] += _dz82 / 1000.0
+            write_acc(_mp82["attributes"]["POSITION"], _p82.astype("f4"))
+            print("BROW_SHELF", _mn82, "dz_mm",
+                  round(float(_dz82.min()), 1), round(float(_dz82.max()), 1),
+                  "moved", int((np.abs(_dz82) > 1.0).sum()))
+        elif _mn82 == "rosto.olho.claude.brow":
+            _p82 = acc(_mp82["attributes"]["POSITION"]).astype(np.float64)
+            _p82[:, 2] -= _brow82 / 1000.0
+            write_acc(_mp82["attributes"]["POSITION"], _p82.astype("f4"))
+            print("BROW_SHELF brow recua", _brow82, "mm")
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

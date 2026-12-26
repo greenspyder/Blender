@@ -2702,6 +2702,30 @@ grade some e a coxa arredonda (opening tras diff 2,23%, perfil
 prateleira bunda perfil, maos espalhadas, disco/selo funda,
 placa perfil rosto. Sem S25.
 
+
+**BROW_SHELF (2026-12-26 noite local sobre `924e3fc`, Lucas:
+rosto amassado/degraus/nao redondo, olho caido, placa perfil):**
+medido `skin.face.003` crista da sobrancelha zmax 148 mm em
+y1660-1680 contra testa parede z112 (y1740-1808) = prateleira
+de 36 mm cobrindo o topo do olho (olho y1644-1672 atras da
+crista) -- o olho caido era pele cobrindo. Bloco final no fix:
+crista recolhe gaussiana y1678 (22 mm, so frontal z>70,
+|x|<78), testa avanca gaussiana y1750 (10 mm), prim da
+sobrancelha recua 13 mm; `boca.fonte`/lips/olho/queixo nao
+movem. Variantes 14/6/8 sutil, 22/10/13 vence (olho abre
+grande assentado frente/perfil/3-4/media/funda, diff neutra
+frente 0,75% perfil 1,50%, opening 0,00%), 30/14/18 olho
+salta. Tetos da rodada: mancha coxa interna nao e COLOR_0
+(piso 0,985 diff 0,00% -- e sombreamento/concavidade), arco do
+morph opening mais forte vira bico no perfil (rejeitado).
+-> GLB `c13d600e`; gate rebake A=0,22 byte-identico,
+`HF_BROW_SHELF=0` reproduz `435d85ff` (`924e3fc`). Medidas
+intactas (funda 151,0 media 104,7 retirada 45,9 lateral 0,05
+shaft_r 28,9), testes 7/7. Residual: disco/selo funda, placa
+bochecha perfil blow, slab cabelo, boca repouso, prateleira
+opening, mancha coxa, maos espalhadas. Sem S25, 0.1 aberto.
+
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:
