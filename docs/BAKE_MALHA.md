@@ -2911,6 +2911,29 @@ rosto ainda nao redondo, prateleira opening, mancha coxa,
 maos espalhadas. Sem S25, 0.1 aberto.
 
 
+**JAW_MASS (2026-12-26 noite local sobre `3c2538b`, Lucas:
+rosto amassado/nao redondo, desenho alvo distante).** Medido
+`skin.face.003`: xmax y1620=82 (bochecha) vs y1580=70
+(mandibula) vs y1560=49 -- terco baixo estreito = rosto
+longo. Massa lateral soma (nunca taper): dx gaussiano
+y1598 sig34 amp14, rampa |x|25-55 cai 78-95, so frontal
+z>-20, centro da boca |x|<25 intocado (`boca.fonte`/lips/
+queixo nao movem), blush conforma 0,85, normais recalculadas.
+Variantes base limpa: 8 menor, 20 hamster, 14 vence (diff
+neutra frente 1,40% 3/4 1,99% perfil 0,22% media frente
+3,44% funda frente 3,70% opening 0,00%). Teto da rodada:
+laplaciano dobra bunda vA-vE piora linha sob a banda atras.
+-> GLB `71972ade`; gate rebake A=0,22 byte-identico,
+`HF_JAW_MASS=0` reproduz `354ef56e` (`3c2538b`)
+byte-identico (cmp limpo). Medidas intactas (funda 151,0
+media 104,7 retirada 45,9 lateral 0,05 dobra 90/2,49
+shaft_r 28,87), testes 7/7. Residual: disco/selo funda,
+placa facetada bochecha perfil blow, boca repouso slab,
+orelha palida 3/4, rosto ainda nao redondo, prateleira/
+linha opening, mancha coxa, maos espalhadas. Sem S25,
+0.1 aberto.
+
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:

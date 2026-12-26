@@ -7564,6 +7564,58 @@ if E("PROFILE_ARC", 1.0):
 
 
 
+# JAW_MASS (2026-12-26 noite local sobre 3c2538b, Lucas: rosto
+# amassado/nao redondo, desenho alvo distante). Medido
+# skin.face.003: xmax y1620=82 (bochecha) vs y1580=70
+# (mandibula) vs y1560=49 -- terco baixo estreito = rosto
+# longo. Massa lateral soma (nunca taper): dx gaussiano
+# y1598 sig34, rampa |x|25-55, cai 78-95, so frontal z>-20,
+# centro da boca |x|<25 intocado (boca.fonte/lips/queixo nao
+# movem, selo runtime intacto), blush conforma 0,85, normais
+# da pele recalculadas. Variantes base limpa: 8 menor, 20
+# hamster, 14 vence (diff neutra frente 1,40% 3/4 1,99%
+# perfil 0,22% media frente 3,44% funda frente 3,67%
+# opening 0,00%, shaft_r 28,87). Teto da rodada: laplaciano
+# dobra bunda vA-vE piora linha tras. HF_JAW_MASS=0 reproduz
+# 3c2538b (354ef56e).
+if E("JAW_MASS", 1.0):
+    _amp91 = E("JAW_MASS_MM", 14.0)
+    for _mp91 in g["meshes"][HEAD]["primitives"]:
+        _mn91 = g["materials"][_mp91["material"]].get("name", "") \
+            if "material" in _mp91 else ""
+        _k91 = 1.0 if _mn91 == "skin.face.003" else (
+            0.85 if _mn91 == "rosto.blush" else 0.0)
+        if not _k91:
+            continue
+        _p91 = acc(_mp91["attributes"]["POSITION"]).astype(np.float64)
+        _mm91 = _p91 * 1000.0
+        _ax91 = np.abs(_mm91[:, 0])
+        _w91 = (ss(25.0, 55.0, _ax91) * (1 - ss(78.0, 95.0, _ax91))
+                * np.exp(-0.5 * ((_mm91[:, 1] - 1598.0) / 34.0) ** 2)
+                * ss(-20.0, 40.0, _mm91[:, 2]))
+        _dx91 = np.sign(_mm91[:, 0]) * _amp91 * _w91 * _k91
+        _p91[:, 0] += _dx91 / 1000.0
+        write_acc(_mp91["attributes"]["POSITION"], _p91.astype("f4"))
+        if _mn91 == "skin.face.003" and "indices" in _mp91:
+            _idx91 = acc(_mp91["indices"]).ravel().astype(np.int64)
+            _tr91 = _idx91.reshape(-1, 3)
+            _fn91 = np.cross(_p91[_tr91[:, 1]] - _p91[_tr91[:, 0]],
+                             _p91[_tr91[:, 2]] - _p91[_tr91[:, 0]])
+            _nn91 = np.zeros_like(_p91)
+            for _kk91 in range(3):
+                np.add.at(_nn91, _tr91[:, _kk91], _fn91)
+            _ln91 = np.linalg.norm(_nn91, axis=1, keepdims=True)
+            _nn91 /= np.maximum(_ln91, 1e-12)
+            _on91 = acc(_mp91["attributes"]["NORMAL"]).astype(np.float64)
+            _use91 = _ln91[:, 0] > 1e-9
+            _on91[_use91] = _nn91[_use91]
+            write_acc(_mp91["attributes"]["NORMAL"], _on91.astype("f4"))
+        print("JAW_MASS", _mn91, "dxmax_mm",
+              round(float(np.abs(_dx91).max()), 1),
+              "moved", int((np.abs(_dx91) > 1).sum()))
+
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
