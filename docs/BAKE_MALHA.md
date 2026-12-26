@@ -3413,3 +3413,26 @@ frente 0,60%, opening 0,00%. Medidas funda 151,0 media
 28,53, testes 7/7. Residual: boca slab/notch preto, pontos
 sob olho, placa traseira perfil, dobra inferior bunda.
 Sem S25, 0.1 aberto.
+
+CHIN_MOUTH_RETOPO (2026-12-26 boca-slab2 sobre b461879,
+Lucas: boca melhor, queixo presente sem alargar dos lados,
+perfil feio). Dono: pele sob boca/queixo em cascas
+sobrepostas (comp5 y1534-1588, faixa rosa comp9, cantos
+comp11/12) = slab + notch preto 3-4 + queixo chato vertical
+perfil (labio pele z114-118, queixo z107-108); boca.fonte
+intocada. Bloco final fix_face_source_005hf.py: apaga tris
+|x|<=36 y1532-1600 z>=56 (2087) e costura grade
+x-42..42/y1524..1608 passo 3,5 casca unica, z MLS sigma 6
+doadores externos (sem internas brancas), queixo +9mm
+centro (nao alarga), recesso -10 sob labio, labio pele -3,
+heranca kNN, normais 0,4 herdada, borda -2 feather 9.
+Rejeitadas: B chin6/recess5 e C chin9/recess7/lip2 (ganho
+menor, mesma leitura). GLB `74adb327`; gate A=0,22 rebake
+default byte-identico e HF_CHIN_MOUTH_RETOPO=0 reproduz
+`2fdf0ab4` (b461879) cmp limpo. Diff>12: neutra perfil
+1,47% 3-4 0,88% frente 0,56%, blow perfil ~1,1%, opening
+0,00%. Medidas funda 151,0 media 104,7 retirada 45,9
+lateral 0,02 dobra 90/2,48 shaft_r 28,53, testes 7/7.
+Residual: slab rosa boca.fonte repouso, selo funda
+assimetrico/notch, pontos sob olho, placa traseira perfil.
+Sem S25, 0.1 aberto.

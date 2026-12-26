@@ -9290,6 +9290,156 @@ if E("SIDE_JAW_RETOPO", 1.0):
     _side_jaw_retopo108()
 
 
+# CHIN_MOUTH_RETOPO (2026-12-26, Lucas: boca melhor, queixo
+# presente sem alargar dos lados, perfil feio). Dono medido:
+# pele sob a boca/queixo sao cascas sobrepostas (comp5
+# y1534-1588 z47-108, comp9 faixa rosa x+-22 y1589-1597
+# z112-118, comp11/12 cantos, + grade lateral) lendo slab
+# com notch preto sob a boca no 3-4 e queixo chato vertical
+# no perfil (centro: labio z114-118, queixo z107-108 plano).
+# boca.fonte (rim z116-134) intocada: nao move/comprime/
+# recolore (teto selo). Retopologia central casca unica:
+# apaga tris skin.face.003 centroide |x|<=36, y1532-1600,
+# z>=56 (2087 tris) e costura grade x-42..42/y1524..1608
+# passo 3,5, z por MLS linear sigma 6 de doadores externos
+# (exclui cascas internas brancas comp4/8, z>42), perfil
+# autorado: queixo +9 mm gaussiano centro (sigma x17/y13,
+# nao alarga dos lados), recesso concavo -10 sob labio
+# inferior (y1570), labio pele -3 (y1591); cor/UV/pesos/
+# deltas herdados gaussiana kNN (deltas suavizados grade),
+# normais geometricas mistura 0,4 herdada, borda -2 feather
+# 9, interior +0,3. Variantes: B chin6/recess5 limpa notch;
+# C chin9/recess7/lip2 igual; D chin9/recess10/lip3 entrou
+# (neutra perfil diff 1,47%, 3-4 0,88%, frente 0,56%,
+# media/funda/retirada ~1,1%, notch 3-4 some, arco queixo
+# le no perfil). Contato/selo runtime.
+# HF_CHIN_MOUTH_RETOPO=0 reproduz b461879 (2fdf0ab4).
+# Doses: HF_CHIN_MOUTH_CHIN_MM/_RECESS_MM/_LIP_MM.
+def _chin_mouth_retopo109():
+    from collections import Counter as _Ctr109
+    from scipy.spatial import cKDTree as _KD109
+    _chin109 = E("CHIN_MOUTH_CHIN_MM", 9.0)
+    _rec109 = E("CHIN_MOUTH_RECESS_MM", 10.0)
+    _lip109 = E("CHIN_MOUTH_LIP_MM", 3.0)
+    for _mp in g["meshes"][HEAD]["primitives"]:
+        _mn = g["materials"][_mp["material"]].get("name", "") if "material" in _mp else ""
+        if _mn != "skin.face.003":
+            continue
+        p = acc(_mp["attributes"]["POSITION"]).astype(np.float64) * 1000.0
+        nrm = acc(_mp["attributes"]["NORMAL"]).astype(np.float64)
+        col = acc(_mp["attributes"]["COLOR_0"]).astype(np.float64)
+        uv0 = acc(_mp["attributes"]["TEXCOORD_0"]).astype(np.float64)
+        uv1 = acc(_mp["attributes"]["TEXCOORD_1"]).astype(np.float64)
+        J = acc(_mp["attributes"]["JOINTS_0"]).astype(int)
+        W = acc(_mp["attributes"]["WEIGHTS_0"]).astype(np.float64)
+        tris = acc(_mp["indices"]).ravel().astype(np.int64).reshape(-1, 3)
+        deltas = [acc(t["POSITION"]).astype(np.float64) * 1000.0 for t in _mp["targets"]]
+        par = list(range(len(p)))
+        def find(a):
+            while par[a] != a:
+                par[a] = par[par[a]]; a = par[a]
+            return a
+        for a, b, c in tris:
+            for u, v in ((a, b), (b, c)):
+                ru, rv = find(u), find(v)
+                if ru != rv: par[ru] = rv
+        comp = _Ctr109(find(i) for i in range(len(p)))
+        roots = sorted(comp, key=lambda r: -comp[r])
+        cid = np.array([roots.index(find(i)) if find(i) in roots[:12] else 99 for i in range(len(p))])
+        cen = p[tris].mean(1)
+        dele = (np.abs(cen[:,0]) <= 36.0) & (cen[:,1] >= 1532.0) & (cen[:,1] <= 1600.0) & (cen[:,2] >= 56.0)
+        keep = tris[~dele]
+        bones = sorted(set(J.ravel().tolist())); bidx = {b: i for i, b in enumerate(bones)}
+        F = np.zeros((len(p), len(bones)))
+        for k in range(4): F[np.arange(len(p)), [bidx[j] for j in J[:,k]]] += W[:,k]
+        xs = np.arange(-42., 42.01, 3.5); ys = np.arange(1524., 1608.01, 3.5)
+        nx, ny = len(xs), len(ys)
+        src = np.where((~np.isin(cid, [4, 8])) & (np.abs(p[:,0]) < 58) & (p[:,1] > 1504) & (p[:,1] < 1630) & (p[:,2] > 42))[0]
+        tree = _KD109(p[src][:,:2])
+        gp = np.zeros((ny, nx, 3))
+        for iy, y in enumerate(ys):
+            for ix, x in enumerate(xs):
+                d, idx = tree.query(np.array([x, y]), k=56)
+                w = np.exp(-0.5 * (d / 6.0) ** 2)
+                A = np.stack([np.ones_like(d), p[src[idx],0] - x, p[src[idx],1] - y], 1)
+                Aw = A * w[:,None]
+                coef, *_ = np.linalg.lstsq(Aw.T @ A + np.diag([1e-6, 0.02, 0.02]), Aw.T @ p[src[idx],2], rcond=None)
+                wavg = float((w * p[src[idx],2]).sum() / w.sum()); z = float(coef[0])
+                if not np.isfinite(z) or abs(z - wavg) > 9: z = wavg
+                gp[iy, ix] = [x, y, z]
+        for _ in range(3):
+            zg = gp[:,:,2].copy()
+            avg = (np.roll(zg,1,0) + np.roll(zg,-1,0) + np.roll(zg,1,1) + np.roll(zg,-1,1)) / 4
+            gp[1:-1,1:-1,2] = zg[1:-1,1:-1] + 0.35 * (avg[1:-1,1:-1] - zg[1:-1,1:-1])
+        X, Y = np.meshgrid(xs, ys)
+        fd = np.minimum(np.minimum(X + 42., 42. - X), np.minimum(Y - 1524., 1608. - Y))
+        fe = ss(0, 9.0, fd)
+        chinm = np.exp(-0.5 * ((Y - 1546) / 13) ** 2) * np.exp(-0.5 * (X / 17) ** 2)
+        recessm = np.exp(-0.5 * ((Y - 1570) / 9) ** 2) * np.exp(-0.5 * (X / 20) ** 2)
+        lipm = np.exp(-0.5 * ((Y - 1591) / 7) ** 2) * np.exp(-0.5 * (X / 22) ** 2)
+        gp[:,:,2] += (_chin109 * chinm - _rec109 * recessm - _lip109 * lipm) * fe
+        flat = gp.reshape(-1, 3)
+        gt = []
+        for iy in range(ny - 1):
+            for ix in range(nx - 1):
+                a = iy * nx + ix; b = a + 1; c = a + nx; dd = c + 1
+                gt += [(a, c, b), (b, c, dd)]
+        gt = np.array(gt)
+        gn = np.zeros_like(flat)
+        fn = np.cross(flat[gt[:,1]] - flat[gt[:,0]], flat[gt[:,2]] - flat[gt[:,0]])
+        for k in range(3): np.add.at(gn, gt[:,k], fn)
+        gn /= np.maximum(np.linalg.norm(gn, axis=1, keepdims=True), 1e-12)
+        if gn[:,2].mean() < 0: gn = -gn; gt = gt[:,::-1]
+        flat = flat + gn * ((0.3 * fe.ravel() - 2.0 * (1 - fe.ravel()))[:,None])
+        tree3 = _KD109(p[src]); d, idx = tree3.query(flat, k=24)
+        w = np.exp(-0.5 * (d / 5.0) ** 2); w /= w.sum(1, keepdims=True)
+        def inh(V): return np.einsum('nk,nkd->nd', w, V[src[idx]])
+        def gs(V):
+            G = V.reshape(ny, nx, -1).copy()
+            for _ in range(2):
+                avg = (np.roll(G,1,0) + np.roll(G,-1,0) + np.roll(G,1,1) + np.roll(G,-1,1)) / 4
+                G[1:-1,1:-1] += 0.4 * (avg[1:-1,1:-1] - G[1:-1,1:-1])
+            return G.reshape(-1, V.shape[1])
+        newp = [flat]; newn = [inh(nrm)]; newc = [inh(col)]
+        newu0 = [inh(uv0)]; newu1 = [inh(uv1)]
+        Fg = np.maximum(inh(F), 0); Fg /= Fg.sum(1, keepdims=True); newF = [Fg]
+        newd = [[gs(inh(D))] for D in deltas]
+        newtr = [gt + len(p)]
+        P2 = np.vstack([p] + newp); alltr = np.vstack([keep] + newtr)
+        fn = np.cross(P2[alltr[:,1]] - P2[alltr[:,0]], P2[alltr[:,2]] - P2[alltr[:,0]])
+        gn2 = np.zeros_like(P2)
+        for k in range(3): np.add.at(gn2, alltr[:,k], fn)
+        gn2 /= np.maximum(np.linalg.norm(gn2, axis=1, keepdims=True), 1e-12)
+        sheet = gn2[len(p):]
+        rad = P2[len(p):] - np.array([0, 1580, 10]); rad /= np.linalg.norm(rad, axis=1, keepdims=True)
+        sheet[(sheet * rad).sum(1) < 0] *= -1
+        inhn = np.vstack(newn); inhn /= np.maximum(np.linalg.norm(inhn, axis=1, keepdims=True), 1e-12)
+        sheet = 0.6 * sheet + 0.4 * inhn
+        sheet /= np.maximum(np.linalg.norm(sheet, axis=1, keepdims=True), 1e-12)
+        N2 = np.vstack([nrm, sheet]); C2 = np.vstack([col] + newc)
+        U0 = np.vstack([uv0] + newu0); U1 = np.vstack([uv1] + newu1); F2 = np.vstack([F] + newF)
+        top = np.argsort(-F2, axis=1)[:,:4]; J2 = np.array(bones)[top]
+        W2 = np.take_along_axis(F2, top, 1); W2 /= W2.sum(1, keepdims=True)
+        J2[:len(p)] = J; W2[:len(p)] = W
+        _mp["attributes"]["POSITION"] = add_acc((P2 / 1000.0).astype("f4"), "VEC3", 5126)
+        _mp["attributes"]["NORMAL"] = add_acc(N2.astype("f4"), "VEC3", 5126)
+        _mp["attributes"]["COLOR_0"] = add_acc(C2.astype("f4"), "VEC3", 5126)
+        _mp["attributes"]["TEXCOORD_0"] = add_acc(U0.astype("f4"), "VEC2", 5126)
+        _mp["attributes"]["TEXCOORD_1"] = add_acc(U1.astype("f4"), "VEC2", 5126)
+        jct = g["accessors"][_mp["attributes"]["JOINTS_0"]]["componentType"]
+        jdt = {5121: "u1", 5123: "u2", 5125: "u4"}[jct]
+        _mp["attributes"]["JOINTS_0"] = add_acc(J2.astype(jdt), "VEC4", jct)
+        _mp["attributes"]["WEIGHTS_0"] = add_acc(W2.astype("f4"), "VEC4", 5126)
+        for ti, t in enumerate(_mp["targets"]):
+            D2 = np.vstack([deltas[ti]] + newd[ti])
+            t["POSITION"] = add_acc((D2 / 1000.0).astype("f4"), "VEC3", 5126)
+        _mp["indices"] = add_acc(alltr.ravel().astype("u4"), "SCALAR", 5125)
+        print("CHIN_MOUTH_RETOPO deleted", int(dele.sum()), "verts", len(p), "->", len(P2), "tris", len(tris), "->", len(alltr))
+
+
+if E("CHIN_MOUTH_RETOPO", 1.0):
+    _chin_mouth_retopo109()
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
