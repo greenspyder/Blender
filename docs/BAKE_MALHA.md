@@ -2339,6 +2339,25 @@ selo preservado, perfil underside/queixo mais redondos; placa/
 disco no perfil e faixas seguem residuais. Variantes wide14-16
 retangulo/mancha, muzzle14-18 focinho/selo pior rejeitadas.
 
+**FACE_PROFARC (2026-12-25 local sobre `6e4256f`, Lucas autorizou
+a ponta: perfil boca aberta feio + massa larga redonda, sem
+encolher):** parede frontal z136-139 constante x15-60/y1580-1640
+com `boca.fonte` z134 atras = placa rosa cobre boca/selo no perfil
+funda/retirada; queixo z133/y1560 com penhasco pra z61/y1540 =
+espinho sob o disco; cabelo cobre o olho no perfil. Bloco final
+`HF_FACE_PROFARC=1`, largura X intacta (`xmax` 94,8, nao encolhe):
+parede da bochecha recua 20 mm fora do centro + parede central
+acima da boca recua 14 mm (arco convexo 3D, labio protrui no
+perfil), underside desce 9 mm atras da ponta, queixo recua 7 mm
+(nunca avanca), cabelo lateral na altura do olho recua 16 mm.
+`boca.fonte` nao move. → GLB `c6c12d2f`; gate dois sentidos:
+rebake default `A=0,22` byte-identico 2x e ao GLB julgado,
+`HF_FACE_PROFARC=0` reproduz `936ed535` (`6e4256f`). Folha: perfil
+funda disco/selo protrui da placa, espinho menor, neutra perfil
+arco nariz-boca legivel, frente largura intacta; placa/faixas e
+olho escondido na funda seguem residuais. Variantes recess12
+sutil, recess28/center24 lascas pretas/fenda escura rejeitadas.
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:

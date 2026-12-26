@@ -5493,6 +5493,76 @@ if E("FACE_BIGROUND", 1.0):
             print("FACE_BIGROUND cabelo prim", _hi64, "dz", _hdz64,
                   "dx", _hdx64, "moved", int((_w64 > 0.01).sum()))
 
+# FACE_PROFARC (2026-12-25 local sobre 6e4256f autorizado por Lucas:
+# perfil boca aberta feio + massa larga redonda, sem encolher).
+# Diagnostico medido (skin.face.003, GLB 936ed535): parede frontal
+# z136-139 mm constante x15-60/y1580-1640 (boca y~1586, boca.fonte
+# zmax 134 ATRAS da parede) = placa rosa cobre boca/selo no perfil
+# funda/retirada; queixo z133 em y1560 com penhasco pra z61 em
+# y1540 = espinho rosa sob o disco; cabelo lateral cobre o olho no
+# perfil. Fonte/bake, largura X INTACTA (xmax nao cai, nao
+# encolhe): (1) parede da bochecha recua em z fora do centro
+# (arco convexo 3D: centro/perioral na frente, laterais atras --
+# selo legivel no perfil, frente nao estreita), (2) underside da
+# mandibula desce atras da ponta (bola, sem diagonal/espinho),
+# (3) parede central acima da boca recua 14 mm (labio protrui no
+# perfil, arco nariz-boca), (4) ponta do queixo recua (nunca
+# avanca), (5) cabelo lateral na
+# altura do olho recua/abre (olho visivel no perfil). boca.fonte
+# NAO move (teto BIGROUND: quebra mira/selo). Contato runtime.
+# HF_FACE_PROFARC=0 reproduz 6e4256f (936ed535).
+if E("FACE_PROFARC", 1.0):
+    _rec65 = E("FACE_PROFARC_RECESS_MM", 20.0)
+    _und65 = E("FACE_PROFARC_UNDER_MM", 9.0)
+    _chb65 = E("FACE_PROFARC_CHINBACK_MM", 7.0)
+    _hai65 = E("FACE_PROFARC_HAIR_MM", 16.0)
+    _cen65 = E("FACE_PROFARC_CENTER_MM", 14.0)
+    for _mp65 in g["meshes"][HEAD]["primitives"]:
+        _mn65 = g["materials"][_mp65["material"]].get("name", "") \
+            if "material" in _mp65 else ""
+        if _mn65 not in ("skin.face.003", "skin.face.004"):
+            continue
+        _p65 = acc(_mp65["attributes"]["POSITION"]).astype(np.float64)
+        _old65 = _p65.copy()
+        _mm65 = _p65 * 1000.0
+        _ax65 = np.abs(_mm65[:, 0])
+        _p65[:, 2] -= _rec65 / 1000.0 * ss(16, 42, _ax65) \
+            * np.exp(-0.5 * ((_mm65[:, 1] - 1612.0) / 48.0) ** 2) \
+            * ss(70, 115, _mm65[:, 2])
+        _p65[:, 2] -= _cen65 / 1000.0 * (1.0 - ss(28, 55, _ax65)) \
+            * np.exp(-0.5 * ((_mm65[:, 1] - 1632.0) / 34.0) ** 2) \
+            * ss(90, 125, _mm65[:, 2])
+        _p65[:, 1] -= _und65 / 1000.0 \
+            * np.exp(-0.5 * ((_mm65[:, 1] - 1562.0) / 16.0) ** 2) \
+            * ss(25, 60, _mm65[:, 2]) * (1.0 - ss(55, 80, _ax65))
+        _p65[:, 2] -= _chb65 / 1000.0 \
+            * np.exp(-0.5 * (_ax65 / 22.0) ** 2) \
+            * np.exp(-0.5 * ((_mm65[:, 1] - 1558.0) / 14.0) ** 2) \
+            * ss(90, 125, _mm65[:, 2])
+        if np.abs(_p65 - _old65).max() > 0:
+            write_acc(_mp65["attributes"]["POSITION"], _p65.astype("f4"))
+        print("FACE_PROFARC", _mn65, "recess", _rec65, "under", _und65,
+              "chinback", _chb65,
+              "dzmin_mm", round(float((_p65[:, 2] - _old65[:, 2]).min() * 1000), 1),
+              "dymin_mm", round(float((_p65[:, 1] - _old65[:, 1]).min() * 1000), 1),
+              "xmax_mm", round(float(np.abs(_p65[:, 0]).max() * 1000), 1))
+    for _hi65, _mp65 in enumerate(g["meshes"][HAIRF]["primitives"]):
+        if _hi65 == 1:
+            continue
+        _p65 = acc(_mp65["attributes"]["POSITION"]).astype(np.float64)
+        _old65 = _p65.copy()
+        _mm65 = _p65 * 1000.0
+        _w65 = ss(35, 55, np.abs(_mm65[:, 0])) \
+            * ss(1618, 1648, _mm65[:, 1]) \
+            * (1.0 - ss(1688, 1718, _mm65[:, 1])) \
+            * ss(28, 58, _mm65[:, 2])
+        _p65[:, 2] -= _hai65 / 1000.0 * _w65
+        _p65[:, 0] += np.sign(_mm65[:, 0]) * _hai65 * 0.4 / 1000.0 * _w65
+        if np.abs(_p65 - _old65).max() > 0:
+            write_acc(_mp65["attributes"]["POSITION"], _p65.astype("f4"))
+            print("FACE_PROFARC cabelo prim", _hi65, "dz", -_hai65,
+                  "moved", int((_w65 > 0.01).sum()))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
