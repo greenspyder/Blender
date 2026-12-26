@@ -2467,6 +2467,29 @@ média+funda, nádega perfil mais redonda; disco, fenda, espinho,
 slab runtime, olho fio e prateleira da dobra seguem residuais.
 Medidas intactas, testes 7/7. Não perfeito, sem S25, 0.1 aberto.
 
+
+**FACE_TALL (2026-12-26 noite local sobre `85fc68a`, Lucas:
+rosto amassado/achatado/menor sem ficar redondo, desenho alvo
+oval; cadeia da noite, pontas autorizadas):** medido largura
+205 mm (xmax 102,5) x queixo1545->sobrancelha1662 = 117 mm,
+razao 1,78 (alvo ~0,85) — rosto CURTO demais pra largura, nao
+largo demais. Bloco final no fix: remap vertical coerente
+ancorado na boca y1592 (boca/lips/dentes/lingua/canal/
+`boca.fonte` nao movem, largura intacta, massa nao some):
+acima olho/sobrancelha/franja/coroa sobem `UP36*tanh(dy/60)`,
+abaixo queixo/mandibula descem `DOWN26*tanh(-dy/35)`, cabelo
+acompanha, normais da pele recalculadas. Olho sobe ~25 mm e
+abre, queixo desce ~23 mm. Suavizacao Taubin/Laplacian da pele
+rejeitada na folha (lagrimas pretas, buraco no perfil).
+-> GLB `ff381f18`; gate: rebake default `A=0,22` byte-identico
+2x, `HF_FACE_TALL=0` reproduz `e706ab49` (`85fc68a`). Folha
+com penetracao media t1,17 (104,7 mm) + funda/retirada +
+raio-X: oval mais alto e menos achatado frente/3-4, olho
+assentado aberto; mascara larga, faixas/loops da bochecha,
+franja zigue-zague, disco funda, fenda retirada e placa do
+perfil seguem residuais. Medidas intactas, testes 7/7. Nao
+perfeito, sem S25, 0.1 aberto.
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:

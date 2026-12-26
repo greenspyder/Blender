@@ -6094,6 +6094,99 @@ if E("BUTT_DOME", 1.0):
               "dzmin_mm", round(float((_p68[:, 2] - _old68[:, 2]).min() * 1000), 1))
 
 
+# FACE_TALL (2026-12-26 local sobre 85fc68a, Lucas: rosto
+# amassado/achatado/menor sem ficar redondo, desenho alvo oval
+# continuo). Medido: largura 205 mm (xmax 102,5) x queixo1545->
+# sobrancelha1662 = 117 mm, razao 1,78; alvo ~0,85. O rosto e
+# CURTO demais pra largura, nao largo demais: dezenas de doses
+# "sem encolher" alargaram a mascara e achataram a proporcao.
+# Uma superficie so: remap vertical coerente ancorado na boca
+# (y1592, boca/lips/dentes/lingua/canal/boca.fonte nao movem,
+# selo intacto, largura intacta, massa nao some): acima da boca
+# olho/sobrancelha/franja/coroa sobem com saturacao suave
+# (tanh), abaixo queixo/mandibula descem; cabelo acompanha o
+# mesmo remap pra franja nao cobrir o olho. Contato runtime.
+# HF_FACE_TALL=0 reproduz 85fc68a (e706ab49).
+if E("FACE_TALL", 1.0):
+    _up70 = E("FACE_TALL_UP_MM", 36.0)
+    _dn70 = E("FACE_TALL_DOWN_MM", 26.0)
+    _nm70 = E("FACE_TALL_NORM", 1.0)
+    def _remap70(_p):
+        _mm = _p * 1000.0
+        _dy = _mm[:, 1] - 1592.0
+        _shift = np.where(_dy >= 0, _up70 * np.tanh(_dy / 60.0),
+                          -_dn70 * np.tanh(-_dy / 35.0))
+        _p[:, 1] = (_mm[:, 1] + _shift) / 1000.0
+        return _shift
+    _face70 = ("skin.face.003", "skin.face.004", "rosto.face_nose",
+               "rosto.face_nose_tip", "rosto.blush",
+               "rosto.olho.claude.socket", "rosto.olho.claude.eye",
+               "rosto.olho.claude.lash", "rosto.olho.claude.brow")
+    for _mp70 in g["meshes"][HEAD]["primitives"]:
+        _mn70 = g["materials"][_mp70["material"]].get("name", "") \
+            if "material" in _mp70 else ""
+        if _mn70 not in _face70:
+            continue
+        _p70 = acc(_mp70["attributes"]["POSITION"]).astype(np.float64)
+        _sh70 = _remap70(_p70)
+        _sm70 = int(E("FACE_TALL_SMOOTH", 0.0))
+        if _sm70 and _mn70 == "skin.face.003" and "indices" in _mp70:
+            _tri70 = acc(_mp70["indices"]).ravel().astype(np.int64).reshape(-1, 3)
+            _e70 = np.unique(np.sort(np.vstack([_tri70[:, [0, 1]],
+                _tri70[:, [1, 2]], _tri70[:, [2, 0]]]), axis=1), axis=0)
+            _deg70 = np.zeros(len(_p70))
+            np.add.at(_deg70, _e70[:, 0], 1.0); np.add.at(_deg70, _e70[:, 1], 1.0)
+            _deg70[_deg70 == 0] = 1.0
+            _pre70 = _p70.copy()
+            _mm70 = _p70 * 1000.0
+            _mask70 = (ss(1490.0, 1520.0, _mm70[:, 1]) * ss(20.0, 50.0, _mm70[:, 2])
+                * (1.0 - ss(1578.0, 1588.0, _mm70[:, 1])
+                   * (1.0 - ss(1608.0, 1618.0, _mm70[:, 1]))
+                   * (1.0 - ss(26.0, 40.0, np.abs(_mm70[:, 0]))))
+                * (1.0 - ss(1632.0, 1642.0, _mm70[:, 1])
+                   * (1.0 - ss(1664.0, 1674.0, _mm70[:, 1]))
+                   * ss(10.0, 20.0, np.abs(_mm70[:, 0]))
+                   * (1.0 - ss(54.0, 64.0, np.abs(_mm70[:, 0])))))
+            for _it70 in range(_sm70):
+                for _lam70 in (0.4,):
+                    _sum70 = np.zeros_like(_p70)
+                    np.add.at(_sum70, _e70[:, 0], _p70[_e70[:, 1]])
+                    np.add.at(_sum70, _e70[:, 1], _p70[_e70[:, 0]])
+                    _avg70 = _sum70 / _deg70[:, None]
+                    _p70 = _p70 + _lam70 * _mask70[:, None] * (_avg70 - _p70)
+            _disp70 = (_p70 - _pre70) * 1000.0
+            _dl70 = np.linalg.norm(_disp70, axis=1, keepdims=True)
+            _p70 = _pre70 + _disp70 * np.minimum(1.0, 6.0 / np.maximum(_dl70, 1e-9)) / 1000.0
+            print("FACE_TALL smooth iters", _sm70, "dispmax_mm",
+                  round(float(_dl70.max()), 1))
+        write_acc(_mp70["attributes"]["POSITION"], _p70.astype("f4"))
+        if _nm70 and _mn70 == "skin.face.003" and "indices" in _mp70:
+            _idx70 = acc(_mp70["indices"]).ravel().astype(np.int64)
+            _fn70 = np.cross(_p70[_idx70[1::3]] - _p70[_idx70[0::3]],
+                             _p70[_idx70[2::3]] - _p70[_idx70[0::3]])
+            _nn70 = np.zeros_like(_p70)
+            np.add.at(_nn70, _idx70[0::3], _fn70)
+            np.add.at(_nn70, _idx70[1::3], _fn70)
+            np.add.at(_nn70, _idx70[2::3], _fn70)
+            _ln70 = np.linalg.norm(_nn70, axis=1, keepdims=True)
+            _nn70 /= np.maximum(_ln70, 1e-12)
+            _on70 = acc(_mp70["attributes"]["NORMAL"]).astype(np.float64)
+            _use70 = _ln70[:, 0] > 1e-9
+            _on70[_use70] = _nn70[_use70]
+            write_acc(_mp70["attributes"]["NORMAL"], _on70.astype("f4"))
+            print("FACE_TALL normals", int(_use70.sum()))
+        print("FACE_TALL", _mn70, "shift_mm",
+              round(float(_sh70.min()), 1), round(float(_sh70.max()), 1),
+              "y", round(float(_p70[:, 1].min() * 1000)),
+              round(float(_p70[:, 1].max() * 1000)))
+    for _hm70 in (HAIRF, 9):
+        for _mp70 in g["meshes"][_hm70]["primitives"]:
+            _p70 = acc(_mp70["attributes"]["POSITION"]).astype(np.float64)
+            _sh70 = _remap70(_p70)
+            write_acc(_mp70["attributes"]["POSITION"], _p70.astype("f4"))
+            print("FACE_TALL cabelo mesh", _hm70, "shift_mm",
+                  round(float(_sh70.min()), 1), round(float(_sh70.max()), 1))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
