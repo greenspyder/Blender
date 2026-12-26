@@ -2513,7 +2513,12 @@ mascarado na faixa do vinco, teto 4 mm) REJEITADO na folha:
 lagrimas pretas sob os olhos -- suavizacao da pele segue teto
 mesmo mascarada; vincos da bochecha sao loops, rota futura
 subdivisao/reconstrucao da faixa, nao suavizar. Medidas
-intactas. Sem S25, 0.1 aberto.
+intactas. BUTT_PROFILE (redistribuir z do repouso pra arco cosseno,
+pico preservado) REJEITADO na folha opening: perfil virou
+bico angular -- campo runtime da pose amplifica a parede
+recolhida; bunda segue residual (prateleira/quadrado), rota
+futura no campo da pose/morph, nao so no repouso.
+Sem S25, 0.1 aberto.
 
 ## Depois de trocar o GLB
 
