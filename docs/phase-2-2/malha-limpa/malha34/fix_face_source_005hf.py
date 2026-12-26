@@ -10674,6 +10674,96 @@ if E("FACE_FORM5", 1.0):
               "xmax_mm", round(float(np.abs(_mm123[:, 0]).max()), 1),
               "zmax_mm", round(float(_mm123[:, 2].max()), 1))
 
+# FACE_FORM6 (2026-12-26 rosto-formato5 sobre 5cd2674, Lucas:
+# formato bonito/convincente, fino de frente, perfil sem queixo,
+# superficie unica, sem dose sutil). Medido 5cd2674 (fee38c72):
+# ponta do queixo z132 (y1572-80) mas submental colapsa z108
+# (y1556) -> z80 (y1552) -> z70 (y1548): degrau de 52 mm em
+# 24 mm = prateleira sem transicao, perfil sem queixo e buraco
+# preto sob a mandibula (underside lateral ymin1570 z95 |x|50
+# contra centro ymin1540 z68); de frente a largura e lateral
+# (xmax 84,2) mas a frente da bochecha z>90 so chega a |x|63
+# (y1605) = fino de frente. Silhueta/curvatura = malha fonte;
+# contato/selo runtime. Campo continuo pele/blush juntos:
+# (1) preenche a curva submental +22 gauss(y1557,s15) gauss(x42)
+# janela z45-128 (ponta do queixo z132 fora: queixo nao avanca;
+# garganta profunda z<45 fora) e alonga -4 em y; (2) underside
+# lateral desce -9 e avanca +5 (|x|30-84, y1578) fechando o vao
+# preto com mandibula continua, xmax intacto; (3) frente da
+# bochecha alarga +6 so onde z>88 (banda y1612 s26, |x|22-80):
+# redondo de frente sem alargar testa nem canto. boca.fonte/
+# anel/labios/nariz intocados; v1 sem o termo (4) leu sutil nas
+# 3 doses e foi rejeitada: (4) recuo lateral extra -16
+# ss(30,84,|x|)^1.5 banda y1618 (olho/socket/lash/brow 0,85x)
+# porque a lateral z115-124 so 8-17 mm atras do centro ainda le
+# placa no perfil. Teto submental z<=124: sem ele dose1,3
+# projetava z143,8 alem da ponta do queixo (z132) = papada.
+# FACE_FORM6=0 reproduz
+# 5cd2674 (fee38c72).
+if E("FACE_FORM6", 1.0):
+    _dose124 = E("FACE_FORM6_DOSE", 1.3)  # v1 sutil rejeitada; 1,3 com teto submental entrou
+    for _mp124 in g["meshes"][HEAD]["primitives"]:
+        _mn124 = g["materials"][_mp124["material"]].get(
+            "name", "") if "material" in _mp124 else ""
+        if _mn124 not in ("skin.face.003", "skin.face.004",
+                          "rosto.blush",
+                          "rosto.olho.claude.eye",
+                          "rosto.olho.claude.socket",
+                          "rosto.olho.claude.lash",
+                          "rosto.olho.claude.brow"):
+            continue
+        _p124 = acc(_mp124["attributes"]["POSITION"]).astype(np.float64)
+        _mm124 = _p124 * 1000.0
+        _orig124 = _mm124.copy()
+        _ax124 = np.abs(_orig124[:, 0])
+        _y124 = _orig124[:, 1]
+        _z124 = _orig124[:, 2]
+        _wsub124 = (np.exp(-((_y124 - 1557.0) / 15.0) ** 2)
+                    * np.exp(-((_orig124[:, 0] / 42.0) ** 2))
+                    * ss(45, 75, _z124) * (1.0 - ss(112, 128, _z124)))
+        _wund124 = (ss(30, 55, _ax124) * (1.0 - ss(68, 84, _ax124))
+                    * np.exp(-((_y124 - 1578.0) / 20.0) ** 2)
+                    * ss(55, 90, _z124) * (1.0 - ss(118, 132, _z124)))
+        _wfront124 = (np.exp(-((_y124 - 1612.0) / 26.0) ** 2)
+                      * ss(22, 48, _ax124) * (1.0 - ss(62, 80, _ax124))
+                      * ss(88, 112, _z124))
+        _wlat124 = (-16.0 * ss(30, 84, _ax124) ** 1.5
+                    * np.exp(-((_y124 - 1618.0) / 55.0) ** 2)
+                    * ss(60, 100, _z124))
+        if _mn124 in ("skin.face.003", "skin.face.004", "rosto.blush"):
+            _dzsub124 = np.minimum(
+                _dose124 * 26.0 * _wsub124,
+                np.maximum(0.0, 124.0 - _z124))
+            _mm124[:, 2] += (_dzsub124
+                             + _dose124 * (5.0 * _wund124 + _wlat124))
+            _mm124[:, 1] += _dose124 * (-4.0 * _wsub124
+                                        - 11.0 * _wund124)
+            _mm124[:, 0] += (_dose124 * np.sign(_orig124[:, 0])
+                             * 9.0 * _wfront124)
+        else:
+            _mm124[:, 2] += 0.85 * _dose124 * _wlat124
+        _p2124 = _mm124 / 1000.0
+        _disp124 = np.linalg.norm(_mm124 - _orig124, axis=1)
+        write_acc(_mp124["attributes"]["POSITION"], _p2124.astype("f4"))
+        if "indices" in _mp124 and "NORMAL" in _mp124["attributes"]:
+            _idx124 = acc(_mp124["indices"]).ravel().astype(np.int64)
+            _fn124 = np.cross(_p2124[_idx124[1::3]] - _p2124[_idx124[0::3]],
+                              _p2124[_idx124[2::3]] - _p2124[_idx124[0::3]])
+            _nn124 = np.zeros_like(_p2124)
+            np.add.at(_nn124, _idx124[0::3], _fn124)
+            np.add.at(_nn124, _idx124[1::3], _fn124)
+            np.add.at(_nn124, _idx124[2::3], _fn124)
+            _ln124 = np.linalg.norm(_nn124, axis=1, keepdims=True)
+            _nn124 /= np.maximum(_ln124, 1e-12)
+            _on124 = acc(_mp124["attributes"]["NORMAL"]).astype(np.float64)
+            _use124 = (_ln124[:, 0] > 1e-9) & (_disp124 > 0.3)
+            _on124[_use124] = _nn124[_use124]
+            write_acc(_mp124["attributes"]["NORMAL"], _on124.astype("f4"))
+        print("FACE_FORM6", _mn124, "disp_max_mm",
+              round(float(_disp124.max()), 1),
+              "xmax_mm", round(float(np.abs(_mm124[:, 0]).max()), 1),
+              "ymin_mm", round(float(_mm124[:, 1].min()), 1))
+
 
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------

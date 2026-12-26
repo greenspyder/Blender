@@ -3809,3 +3809,34 @@ segue menor, disco/selo assimetrico funda frente, notch,
 boca frente pequena/palida, mancha cinza do nariz de frente,
 pontos sob olho, franja reta, buraco preto sob mandibula.
 Sem S25, 0.1 aberto.
+
+FACE_FORM6 (2026-12-26 rosto-formato5 sobre 5cd2674, Lucas:
+formato bonito/convincente, fino de frente, perfil sem queixo,
+superficie unica, sem dose sutil). Medido 5cd2674 (fee38c72):
+ponta do queixo z132 (y1572-80) mas submental colapsa z108
+(y1556) -> z70 (y1548), degrau de 52 mm em 24 mm = prateleira
+sem transicao, perfil sem queixo e buraco preto sob a
+mandibula; frente da bochecha z>90 so |x|63 (y1605) = fino de
+frente; lateral z115-124 so 8-17 mm atras do centro = placa.
+Campo continuo pele/blush, olho/socket/lash/brow so recuo
+lateral 0,85x: curva submental +26 gauss(y1557) com teto
+z<=124 (sem teto dose1,3 projetava z143,8 alem da ponta =
+papada; ponta intocada, queixo nao avanca), underside lateral
+-11y/+5z fechando o vao, frente da bochecha +9 so z>88,
+recuo lateral extra -16 ss(30,84,|x|)^1.5 banda y1618, dose
+1,3 default FACE_FORM6_DOSE. v1 sem recuo lateral leu sutil
+nas doses 0,7/1,0/1,3 e foi rejeitada; 0,75/1,0 menores.
+Perfil centro vira curva continua z113/124/126/132/135
+(y1549-1589) sem degrau. boca.fonte/anel/labios/nariz
+intocados. GLB `e3604598`; gate A=0,22 rebake default
+byte-identico cmp limpo e FACE_FORM6=0 reproduz `fee38c72`
+(5cd2674) cmp limpo. Diff>12: neutra frente 1,11% perfil
+2,40% 3-4 1,60%, media frente 2,64% perfil 2,83%, funda
+frente 3,44% perfil 3,10%, retirada 2,29%, raio-X 1,27%,
+opening 0,00%. Medidas funda 151,0 media 104,7 retirada 45,9
+lateral 0,02 dobra 90/2,48 shaft_r 28,53, testes 7/7
+FAILURES 0. Residual: placa palida do perfil segue menor,
+disco/selo assimetrico funda frente, notch, boca frente
+pequena/palida, mancha cinza do nariz, pontos sob olho,
+franja reta, buraco preto menor sob mandibula. Sem S25, 0.1
+aberto.
