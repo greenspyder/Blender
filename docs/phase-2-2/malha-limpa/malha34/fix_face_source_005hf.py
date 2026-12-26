@@ -5222,6 +5222,64 @@ if E("FACE_CHEEKOVAL", 1.0):
               "dzmax_mm", round(float((_p61[:, 2] - _old61[:, 2]).max() * 1000), 1),
               "dxmax_mm", round(float(np.abs(_p61[:, 0] - _old61[:, 0]).max() * 1000), 1))
 
+# FACE_WALLVOL (2026-12-25 local sobre eb2892a autorizado por Lucas:
+# placa rosa frontal legivel + degraus; rosto amassado/nao redondo).
+# Diagnostico medido (skin.face.003, GLB 327e8933): parede olho-boca
+# plana z 120-131 mm constante x0-40/y1600-1650, degrau vertical
+# +14 mm em y1650->1660 (z130->144), faixa COLOR_0 rosa retangular
+# g 0,80-0,85 y1600-1620 -> 0,91-0,93 y1630 -> 0,99 y1650 e degrau
+# lateral x45 g0,85 vs centro 0,97 = placa com linhas horizontais.
+# Fonte/bake: domo largo de volume na parede (gaussiana larga x30/
+# y1630, nao dose pontual hamster), preenchimento do vale y1652
+# (curva vertical continua ate a testa, sem degrau) e blush
+# redistribuido em oval gaussiano (superficie; forma vem do domo).
+# Centro/boca/olho/queixo intactos (queixo nunca avanca), contato
+# runtime intocado. HF_FACE_WALLVOL=0 reproduz eb2892a (327e8933).
+if E("FACE_WALLVOL", 1.0):
+    _dome62 = E("FACE_WALLVOL_DOME_MM", 12.0)
+    _step62 = E("FACE_WALLVOL_STEP_MM", 8.0)
+    _blush62 = E("FACE_WALLVOL_BLUSH", 0.85)
+    for _mp62 in g["meshes"][HEAD]["primitives"]:
+        _mn62 = g["materials"][_mp62["material"]].get("name", "") \
+            if "material" in _mp62 else ""
+        if _mn62 not in ("skin.face.003", "skin.face.004"):
+            continue
+        _p62 = acc(_mp62["attributes"]["POSITION"]).astype(np.float64)
+        _old62 = _p62.copy()
+        _mm62 = _p62 * 1000.0
+        _ax62 = np.abs(_mm62[:, 0])
+        _front62 = ss(55, 85, _mm62[:, 2])
+        _p62[:, 2] += _dome62 / 1000.0 \
+            * np.exp(-0.5 * ((_ax62 - 30.0) / 22.0) ** 2) \
+            * np.exp(-0.5 * ((_mm62[:, 1] - 1630.0) / 34.0) ** 2) \
+            * _front62
+        _p62[:, 2] += _step62 / 1000.0 \
+            * np.exp(-0.5 * ((_mm62[:, 1] - 1652.0) / 11.0) ** 2) \
+            * np.exp(-0.5 * (_ax62 / 40.0) ** 2) \
+            * _front62
+        if np.abs(_p62 - _old62).max() > 0:
+            write_acc(_mp62["attributes"]["POSITION"], _p62.astype("f4"))
+        if _blush62 > 0 and _mn62 == "skin.face.003" \
+                and "COLOR_0" in _mp62["attributes"]:
+            _c62 = acc(_mp62["attributes"]["COLOR_0"]).astype(np.float64)
+            _oval62 = np.exp(-0.5 * ((_ax62 - 34.0) / 20.0) ** 2
+                             - 0.5 * ((_mm62[:, 1] - 1618.0) / 25.0) ** 2)
+            _tgt62 = 0.97 - 0.17 * _oval62
+            _w62 = _blush62 * ss(1580, 1600, _mm62[:, 1]) \
+                * (1.0 - ss(1655, 1675, _mm62[:, 1])) \
+                * (1.0 - ss(58, 70, _ax62)) * _front62
+            _ratio62 = np.where(_c62[:, 1] > 0.05,
+                                ((1.0 - _w62) * _c62[:, 1]
+                                 + _w62 * _tgt62) / np.maximum(_c62[:, 1], 0.05),
+                                1.0)
+            _c62[:, 1] *= _ratio62
+            if _c62.shape[1] > 2:
+                _c62[:, 2] *= np.sqrt(np.maximum(_ratio62, 0.0))
+            write_acc(_mp62["attributes"]["COLOR_0"], _c62.astype("f4"))
+        print("FACE_WALLVOL", _mn62, "dome", _dome62, "step", _step62,
+              "blush", _blush62,
+              "dzmax_mm", round(float((_p62[:, 2] - _old62[:, 2]).max() * 1000), 1))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

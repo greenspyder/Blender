@@ -2279,6 +2279,25 @@ semicerrado intacto; placa rosa e linhas de degrau mais fracas mas
 visíveis; medidas/testes intactos. Variantes oval-só, arco-só e
 combo moderado ganho menor; feather é coadjuvante.
 
+**FACE_WALLVOL (2026-12-25 local sobre `eb2892a`, Lucas autorizou
+a ponta):** placa rosa frontal ainda legível + degraus — parede
+olho-boca plana (z 120–131 mm constante x0–40/y1600–1650 em
+`skin.face.003`, GLB `327e8933`), degrau vertical +14 mm em
+y1650→1660, faixa `COLOR_0` rosa retangular g 0,80–0,85
+y1600–1620 → 0,91–0,93 y1630. Bloco final `HF_FACE_WALLVOL=1`
+(domo largo de volume +12 mm gaussiana x30/y1630 — não dose
+pontual hamster; preenchimento do vale y1652 +8 mm, curva vertical
+contínua até a testa; blush redistribuído em oval gaussiano 0,85,
+superfície coadjuvante, forma vem do domo; centro/boca/olho/
+queixo intactos, contato runtime) → GLB `410d4dd3`; gate dois
+sentidos: rebake default `A=0,22` byte-idêntico 2× e ao GLB
+julgado, `HF_FACE_WALLVOL=0` reproduz `327e8933` (`eb2892a`).
+Folha: placa retangular some, blush oval, degrau horizontal some
+na frente/retirada, olho grande semicerrado intacto, sem focinho;
+disco funda/fenda retirada/boca repouso seguem residuais.
+Variantes: moderada ganho menor, forte (dome16) aperta olho/
+projeta bochecha, geometria-só mantém placa rosa.
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:
