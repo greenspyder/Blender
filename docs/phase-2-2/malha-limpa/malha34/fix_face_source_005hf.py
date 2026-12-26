@@ -9041,6 +9041,255 @@ if E("CORNER_RETOPO", 1.0):
               "tris", len(_tr107), "->", len(_alltr107))
 
 
+
+# SIDE_JAW_RETOPO (2026-12-26, Lucas: perfil feio, bochechuda,
+# queixo largo dos lados; manter redondinha). Dono: cascas
+# laterais comp3/4 (445/438 verts, x25-67 y1585-1651 z55-110)
+# + principal sobrepostas leem placa vertical com dobras no
+# perfil neutro/media/funda/retirada (mesmo teto de casca em
+# camadas do canto, CORNER_RETOPO). Retopologia lateral como
+# casca unica coerente: apaga tris de todas as cascas com
+# centroide |x|>=42, y1544-1636, z32-106 (12555 tris, maioria
+# camadas duplicadas) e costura grade regular (y1538-1642
+# passo 4, z26-112 passo 4,5) por lado com x por MLS linear
+# ponderado sigma 7,5 das cascas 0/3/4, arco de mandibula
+# autorado (inset 15 mm baixo/atras, 5 mm bochecha media --
+# queixo NAO alarga dos lados, centro do queixo intocado),
+# cor/UV/pesos/deltas morph herdados por gaussiana kNN
+# (deltas suavizados na grade), normais geometricas misturadas
+# 0,4 com herdada, borda -2 mm feather 8 sob vizinha, interior
+# +0,3. Variantes: A zona alta (y1662/z124) rasgos pretos sob
+# olho rejeitada; B jaw9/cheek3 limpa parcial; C jaw15/cheek5
+# entrou (perfil media/funda/retirada diff 3,0-3,2%, neutra
+# perfil 1,35%, frente 0,60%, opening 0,00%). Contato/selo
+# runtime, boca.fonte/olho/centro queixo intocados.
+# HF_SIDE_JAW_RETOPO=0 reproduz 00ca677 (ef6881b8).
+# Doses: HF_SIDE_JAW_MM / HF_SIDE_CHEEK_MM.
+def _side_jaw_retopo108():
+    from collections import Counter as _Ctr108
+    from scipy.spatial import cKDTree as _KD108
+    _jaw108 = E("SIDE_JAW_MM", 15.0)
+    _cheek108 = E("SIDE_CHEEK_MM", 5.0)
+    for _mp108 in g["meshes"][HEAD]["primitives"]:
+        _mn108 = g["materials"][_mp108["material"]].get(
+            "name", "") if "material" in _mp108 else ""
+        if _mn108 != "skin.face.003":
+            continue
+        _p108 = acc(_mp108["attributes"]["POSITION"]).astype(
+            np.float64) * 1000.0
+        _n108 = acc(_mp108["attributes"]["NORMAL"]).astype(np.float64)
+        _c108 = acc(_mp108["attributes"]["COLOR_0"]).astype(np.float64)
+        _u0108 = acc(_mp108["attributes"]["TEXCOORD_0"]).astype(np.float64)
+        _u1108 = acc(_mp108["attributes"]["TEXCOORD_1"]).astype(np.float64)
+        _j108 = acc(_mp108["attributes"]["JOINTS_0"]).astype(int)
+        _w108 = acc(_mp108["attributes"]["WEIGHTS_0"]).astype(np.float64)
+        _tr108 = acc(_mp108["indices"]).ravel().astype(
+            np.int64).reshape(-1, 3)
+        _dl108 = [acc(_t108["POSITION"]).astype(np.float64) * 1000.0
+                  for _t108 in _mp108["targets"]]
+        _par108 = list(range(len(_p108)))
+        def _find108(_a108):
+            while _par108[_a108] != _a108:
+                _par108[_a108] = _par108[_par108[_a108]]
+                _a108 = _par108[_a108]
+            return _a108
+        for _a108, _b108, _c108x in _tr108:
+            for _u108, _v108 in ((_a108, _b108), (_b108, _c108x)):
+                _ru108, _rv108 = _find108(_u108), _find108(_v108)
+                if _ru108 != _rv108:
+                    _par108[_ru108] = _rv108
+        _comp108 = _Ctr108(_find108(_i108) for _i108 in range(len(_p108)))
+        _roots108 = sorted(_comp108, key=lambda _r: -_comp108[_r])
+        _cid108 = np.array([
+            _roots108.index(_find108(_i108))
+            if _find108(_i108) in _roots108[:12] else 99
+            for _i108 in range(len(_p108))])
+        _cen108 = _p108[_tr108].mean(1)
+        _del108 = ((np.abs(_cen108[:, 0]) >= 42.0)
+                   & (_cen108[:, 1] >= 1544.0)
+                   & (_cen108[:, 1] <= 1636.0)
+                   & (_cen108[:, 2] >= 32.0)
+                   & (_cen108[:, 2] <= 106.0))
+        _keep108 = _tr108[~_del108]
+        _bones108 = sorted(set(_j108.ravel().tolist()))
+        _bidx108 = {_b: _i for _i, _b in enumerate(_bones108)}
+        _F108 = np.zeros((len(_p108), len(_bones108)))
+        for _k108 in range(4):
+            _F108[np.arange(len(_p108)),
+                  [_bidx108[_j] for _j in _j108[:, _k108]]] += _w108[:, _k108]
+        _newp108 = []; _newn108 = []; _newc108 = []
+        _newu0108 = []; _newu1108 = []; _newF108 = []
+        _newd108 = [[] for _ in _dl108]; _newtr108 = []
+        for _side108 in (1, -1):
+            _ys108 = np.arange(1538.0, 1642.01, 4.0)
+            _zs108 = np.arange(26.0, 112.01, 4.5)
+            _ny108, _nz108 = len(_ys108), len(_zs108)
+            _src108 = np.where(
+                np.isin(_cid108, [0, 3, 4])
+                & (np.sign(_p108[:, 0]) == _side108)
+                & (np.abs(_p108[:, 0]) > 22)
+                & (_p108[:, 1] > 1516) & (_p108[:, 1] < 1664)
+                & (_p108[:, 2] > 4) & (_p108[:, 2] < 134))[0]
+            _tree108 = _KD108(_p108[_src108][:, 1:3])
+            _gp108 = np.zeros((_ny108, _nz108, 3))
+            for _iy108, _y108 in enumerate(_ys108):
+                for _iz108, _z108 in enumerate(_zs108):
+                    _q108 = np.array([_y108, _z108])
+                    _d108, _idx108 = _tree108.query(_q108, k=48)
+                    _ww108 = np.exp(-0.5 * (_d108 / 7.5) ** 2)
+                    _A108 = np.stack(
+                        [np.ones_like(_d108),
+                         _p108[_src108[_idx108], 1] - _y108,
+                         _p108[_src108[_idx108], 2] - _z108], 1)
+                    _Aw108 = _A108 * _ww108[:, None]
+                    _coef108, *_ = np.linalg.lstsq(
+                        _Aw108.T @ _A108 + np.diag([1e-6, 0.02, 0.02]),
+                        _Aw108.T @ (_side108 * _p108[_src108[_idx108], 0]),
+                        rcond=None)
+                    _wavg108 = float((_ww108 * _side108
+                                      * _p108[_src108[_idx108], 0]).sum()
+                                     / _ww108.sum())
+                    _x108 = float(_coef108[0])
+                    if not np.isfinite(_x108) or abs(_x108 - _wavg108) > 8:
+                        _x108 = _wavg108
+                    _gp108[_iy108, _iz108] = [_side108 * _x108, _y108, _z108]
+            for _it108 in range(3):
+                _xg108 = np.abs(_gp108[:, :, 0]).copy()
+                _avg108 = (np.roll(_xg108, 1, 0) + np.roll(_xg108, -1, 0)
+                           + np.roll(_xg108, 1, 1)
+                           + np.roll(_xg108, -1, 1)) / 4
+                _gp108[1:-1, 1:-1, 0] = _side108 * (
+                    _xg108[1:-1, 1:-1]
+                    + 0.35 * (_avg108[1:-1, 1:-1] - _xg108[1:-1, 1:-1]))
+            _Y108, _Z108 = np.meshgrid(_ys108, _zs108, indexing="ij")
+            _jawm108 = (1 - ss(1552.0, 1610.0, _Y108)) * (1 - ss(62.0, 112.0, _Z108))
+            _cheekm108 = (np.exp(-0.5 * ((_Y108 - 1628.0) / 26.0) ** 2)
+                          * ss(30.0, 60.0, _Z108) * (1 - ss(104.0, 124.0, _Z108)))
+            _inset108 = _jaw108 * _jawm108 + _cheek108 * _cheekm108
+            _fd108 = np.minimum(
+                np.minimum(_Y108 - 1538.0, 1642.0 - _Y108),
+                np.minimum(_Z108 - 26.0, 112.0 - _Z108))
+            _inset108 = _inset108 * ss(0, 8.0, _fd108)
+            _gp108[:, :, 0] -= _side108 * _inset108
+            _flat108 = _gp108.reshape(-1, 3)
+            _gt108 = []
+            for _iy108 in range(_ny108 - 1):
+                for _iz108 in range(_nz108 - 1):
+                    _a108 = _iy108 * _nz108 + _iz108
+                    _b108 = _a108 + 1
+                    _c108y = _a108 + _nz108
+                    _d108y = _c108y + 1
+                    _gt108 += ([(_a108, _b108, _c108y),
+                                (_b108, _d108y, _c108y)]
+                               if _side108 > 0 else
+                               [(_a108, _c108y, _b108),
+                                (_b108, _c108y, _d108y)])
+            _gt108 = np.array(_gt108)
+            _gn108 = np.zeros_like(_flat108)
+            _fn108 = np.cross(
+                _flat108[_gt108[:, 1]] - _flat108[_gt108[:, 0]],
+                _flat108[_gt108[:, 2]] - _flat108[_gt108[:, 0]])
+            for _k108 in range(3):
+                np.add.at(_gn108, _gt108[:, _k108], _fn108)
+            _gn108 /= np.maximum(
+                np.linalg.norm(_gn108, axis=1, keepdims=True), 1e-12)
+            if _gn108[:, 0].mean() * _side108 < 0:
+                _gn108 = -_gn108
+                _gt108 = _gt108[:, ::-1]
+            _fe108 = ss(0, 8.0, _fd108).ravel()
+            _flat108 = _flat108 + _gn108 * (
+                (0.3 * _fe108 - 2.0 * (1 - _fe108))[:, None])
+            _tree3108 = _KD108(_p108[_src108])
+            _d108, _idx108 = _tree3108.query(_flat108, k=24)
+            _ww108 = np.exp(-0.5 * (_d108 / 5.0) ** 2)
+            _ww108 /= _ww108.sum(1, keepdims=True)
+            def _inh108(_V108):
+                return np.einsum("nk,nkd->nd", _ww108,
+                                 _V108[_src108[_idx108]])
+            def _gs108(_V108):
+                _G108 = _V108.reshape(_ny108, _nz108, -1).copy()
+                for _it108 in range(2):
+                    _avg108 = (np.roll(_G108, 1, 0) + np.roll(_G108, -1, 0)
+                               + np.roll(_G108, 1, 1)
+                               + np.roll(_G108, -1, 1)) / 4
+                    _G108[1:-1, 1:-1] += 0.4 * (
+                        _avg108[1:-1, 1:-1] - _G108[1:-1, 1:-1])
+                return _G108.reshape(-1, _V108.shape[1])
+            _off108 = len(_p108) + sum(len(_x) for _x in _newp108)
+            _newp108.append(_flat108)
+            _newn108.append(_inh108(_n108))
+            _newc108.append(_inh108(_c108))
+            _newu0108.append(_inh108(_u0108))
+            _newu1108.append(_inh108(_u1108))
+            _Fg108 = np.maximum(_inh108(_F108), 0)
+            _Fg108 /= _Fg108.sum(1, keepdims=True)
+            _newF108.append(_Fg108)
+            for _ti108, _D108 in enumerate(_dl108):
+                _newd108[_ti108].append(_gs108(_inh108(_D108)))
+            _newtr108.append(_gt108 + _off108)
+        _P2108 = np.vstack([_p108] + _newp108)
+        _alltr108 = np.vstack([_keep108] + _newtr108)
+        _fn108 = np.cross(
+            _P2108[_alltr108[:, 1]] - _P2108[_alltr108[:, 0]],
+            _P2108[_alltr108[:, 2]] - _P2108[_alltr108[:, 0]])
+        _gn108 = np.zeros_like(_P2108)
+        for _k108 in range(3):
+            np.add.at(_gn108, _alltr108[:, _k108], _fn108)
+        _gn108 /= np.maximum(
+            np.linalg.norm(_gn108, axis=1, keepdims=True), 1e-12)
+        _sheet108 = _gn108[len(_p108):]
+        _rad108 = _P2108[len(_p108):] - np.array([0, 1615, 15])
+        _rad108 /= np.linalg.norm(_rad108, axis=1, keepdims=True)
+        _sheet108[(_sheet108 * _rad108).sum(1) < 0] *= -1
+        _inhn108 = np.vstack(_newn108)
+        _inhn108 /= np.maximum(
+            np.linalg.norm(_inhn108, axis=1, keepdims=True), 1e-12)
+        _sheet108 = 0.6 * _sheet108 + 0.4 * _inhn108
+        _sheet108 /= np.maximum(
+            np.linalg.norm(_sheet108, axis=1, keepdims=True), 1e-12)
+        _N2108 = np.vstack([_n108, _sheet108])
+        _C2108 = np.vstack([_c108] + _newc108)
+        _U0108 = np.vstack([_u0108] + _newu0108)
+        _U1108 = np.vstack([_u1108] + _newu1108)
+        _F2108 = np.vstack([_F108] + _newF108)
+        _top108 = np.argsort(-_F2108, axis=1)[:,:4]
+        _J2108 = np.array(_bones108)[_top108]
+        _W2108 = np.take_along_axis(_F2108, _top108, 1)
+        _W2108 /= _W2108.sum(1, keepdims=True)
+        _J2108[:len(_p108)] = _j108
+        _W2108[:len(_p108)] = _w108
+        _mp108["attributes"]["POSITION"] = add_acc(
+            (_P2108 / 1000.0).astype("f4"), "VEC3", 5126)
+        _mp108["attributes"]["NORMAL"] = add_acc(
+            _N2108.astype("f4"), "VEC3", 5126)
+        _mp108["attributes"]["COLOR_0"] = add_acc(
+            _C2108.astype("f4"), "VEC3", 5126)
+        _mp108["attributes"]["TEXCOORD_0"] = add_acc(
+            _U0108.astype("f4"), "VEC2", 5126)
+        _mp108["attributes"]["TEXCOORD_1"] = add_acc(
+            _U1108.astype("f4"), "VEC2", 5126)
+        _jct108 = g["accessors"][
+            _mp108["attributes"]["JOINTS_0"]]["componentType"]
+        _jdt108 = {5121: "u1", 5123: "u2", 5125: "u4"}[_jct108]
+        _mp108["attributes"]["JOINTS_0"] = add_acc(
+            _J2108.astype(_jdt108), "VEC4", _jct108)
+        _mp108["attributes"]["WEIGHTS_0"] = add_acc(
+            _W2108.astype("f4"), "VEC4", 5126)
+        for _ti108, _t108 in enumerate(_mp108["targets"]):
+            _D2108 = np.vstack([_dl108[_ti108]] + _newd108[_ti108])
+            _t108["POSITION"] = add_acc(
+                (_D2108 / 1000.0).astype("f4"), "VEC3", 5126)
+        _mp108["indices"] = add_acc(
+            _alltr108.ravel().astype("u4"), "SCALAR", 5125)
+        print("SIDE_JAW_RETOPO deleted", int(_del108.sum()),
+              "verts", len(_p108), "->", len(_P2108),
+              "tris", len(_tr108), "->", len(_alltr108))
+
+
+if E("SIDE_JAW_RETOPO", 1.0):
+    _side_jaw_retopo108()
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

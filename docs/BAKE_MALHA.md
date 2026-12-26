@@ -3390,3 +3390,26 @@ media 104,7 retirada 45,9 lateral 0,02 dobra 90/2,48
 shaft_r 28,53, testes 7/7. Residual: linha da dobra sob a
 banda, dedos espalhados/palidos, vagina pendurada na
 fechada, anus pouco legivel. Sem S25, 0.1 aberto.
+
+SIDE_JAW_RETOPO (2026-12-26 rosto-perfil sobre 00ca677, Lucas:
+perfil feio, bochechuda, queixo largo dos lados, manter
+redondinha). Dono: cascas laterais comp3/4 + principal
+sobrepostas = placa vertical com dobras no perfil
+neutro/media/funda/retirada. Bloco final do
+fix_face_source_005hf.py: apaga tris centroide |x|>=42
+y1544-1636 z32-106 (12555, camadas duplicadas) e costura
+grade (y1538-1642 x z26-112) casca unica por lado, x por MLS
+sigma 7,5 das cascas 0/3/4, arco mandibula inset 15mm
+baixo/atras + 5mm bochecha (centro queixo intocado, nao
+alarga), cor/UV/pesos/deltas herdados kNN suavizados,
+normais geometricas 0,4 herdada, borda -2mm feather 8.
+Rejeitadas: zona alta y1662/z124 (rasgos pretos sob olho),
+jaw9/cheek3 (parcial). GLB `2fdf0ab4`; gate A=0,22 rebake
+default byte-identico e HF_SIDE_JAW_RETOPO=0 reproduz
+`ef6881b8` (00ca677) cmp limpo. Diff>12: blow perfil
+media 3,24% funda 3,15% retirada 3,01%, neutra perfil 1,35%
+frente 0,60%, opening 0,00%. Medidas funda 151,0 media
+104,7 retirada 45,9 lateral 0,02 dobra 90/2,48 shaft_r
+28,53, testes 7/7. Residual: boca slab/notch preto, pontos
+sob olho, placa traseira perfil, dobra inferior bunda.
+Sem S25, 0.1 aberto.
