@@ -5874,6 +5874,135 @@ if E("FACE_PROFJAW", 1.0):
               "dymin_mm", round(float((_p67[:, 1] - _old67[:, 1]).min() * 1000), 1),
               "xmax_mm", round(float(np.abs(_p67[:, 0]).max() * 1000), 1))
 
+# FACE_FORM (2026-12-26 sobre 6976823). Uma superficie, nao outra
+# dose. Medido no GLB e81ba586: a placa da frente (z>110) tem o
+# mesmo z de |x| 0 a 50; o olho (z 136) flutua 15 mm na frente da
+# pele (z 121); o nariz tem 4 mm de largura; a testa central e um
+# bico (z 143); a mandibula de baixo ja tem a largura da coroa.
+# Este bloco poe a casca da frente numa curva so (palpebra encontra
+# o olho, bico recua, lados viram), traz o contorno visivel pra uma
+# oval sem descer a coroa, alarga o nariz estreito e recalcula a
+# normal da pele pra luz seguir a forma. Boca, centro da boca e
+# ponta do queixo nao avancam. HF_FACE_FORM=0 reproduz e81ba586.
+if E("FACE_FORM", 1.0):
+    _zy69 = np.array([1544, 1556, 1572, 1592, 1616, 1638, 1650, 1664, 1682, 1706], np.float64)
+    _zz69 = np.array([61, 86, 108, 120, 128, 134, 140, 132, 124, 112], np.float64)
+    _xy69 = np.array([1540, 1552, 1564, 1576, 1592, 1612, 1636, 1656, 1680, 1712], np.float64)
+    _xw69 = np.array([34, 48, 62, 74, 86, 102, 102, 90, 78, 68], np.float64)
+    for _mp69 in g["meshes"][HEAD]["primitives"]:
+        _mn69 = g["materials"][_mp69["material"]].get("name", "") \
+            if "material" in _mp69 else ""
+        if _mn69 not in ("skin.face.003", "skin.face.004"):
+            continue
+        _p69 = acc(_mp69["attributes"]["POSITION"]).astype(np.float64)
+        _old69 = _p69.copy()
+        _mm69 = _p69 * 1000.0
+        _x69 = _mm69[:, 0]
+        _ax69 = np.abs(_x69)
+        _y69 = _mm69[:, 1]
+        _z69 = _mm69[:, 2]
+        _zc69 = np.interp(_y69, _zy69, _zz69)
+        _fall69 = 28.0 * np.clip(_ax69 / 82.0, 0.0, 1.0) ** 1.6
+        _zt69 = _zc69 - _fall69
+        _front69 = ss(82.0, 104.0, _z69)
+        _mouth69 = ss(1570.0, 1582.0, _y69) * (1.0 - ss(1606.0, 1618.0, _y69)) \
+            * (1.0 - ss(20.0, 34.0, _ax69))
+        _iris69 = ss(1626.0, 1634.0, _y69) * (1.0 - ss(1642.0, 1648.0, _y69)) \
+            * ss(12.0, 20.0, _ax69) * (1.0 - ss(54.0, 64.0, _ax69))
+        _dz69 = _zt69 - _z69
+        _dz69 = np.where(_y69 < 1552.0, np.minimum(_dz69, 0.0), _dz69)
+        _dz69 = np.where(_iris69 > 0.35, np.minimum(_dz69, 128.0 - _z69), _dz69)
+        _dz69 = np.clip(_dz69, -16.0, 18.0)
+        _wz69 = _front69 * (1.0 - _mouth69)
+        _p69[:, 2] += _dz69 / 1000.0 * _wz69
+        _wov69 = np.interp(_y69, _xy69, _xw69)
+        _pull69 = np.clip(_ax69 - _wov69, 0.0, 18.0) * ss(1548.0, 1558.0, _y69) \
+            * (1.0 - _mouth69)
+        _p69[:, 0] -= np.sign(_x69) * _pull69 / 1000.0
+        # Palpebra: a pele logo acima da iris avanca e desce por cima
+        # do terco superior do olho. A iris de baixo fica atras.
+        _lid69 = ss(1638.0, 1646.0, _y69) * (1.0 - ss(1654.0, 1664.0, _y69)) \
+            * ss(14.0, 22.0, _ax69) * (1.0 - ss(52.0, 62.0, _ax69)) \
+            * ss(96.0, 114.0, _z69)
+        _p69[:, 2] += 12.0 / 1000.0 * _lid69
+        _p69[:, 1] -= 7.0 / 1000.0 * _lid69
+        if np.abs(_p69 - _old69).max() > 0:
+            write_acc(_mp69["attributes"]["POSITION"], _p69.astype("f4"))
+        if "NORMAL" in _mp69["attributes"] and "indices" in _mp69 and _mn69 == "skin.face.003":
+            _idx69 = acc(_mp69["indices"]).ravel().astype(np.int64)
+            _fn69 = np.cross(_p69[_idx69[1::3]] - _p69[_idx69[0::3]],
+                             _p69[_idx69[2::3]] - _p69[_idx69[0::3]])
+            _nn69 = np.zeros_like(_p69)
+            np.add.at(_nn69, _idx69[0::3], _fn69)
+            np.add.at(_nn69, _idx69[1::3], _fn69)
+            np.add.at(_nn69, _idx69[2::3], _fn69)
+            _ln69 = np.linalg.norm(_nn69, axis=1, keepdims=True)
+            _nn69 /= np.maximum(_ln69, 1e-12)
+            _moved69 = (np.abs(_dz69) * _wz69 > 1.0) | (_pull69 > 1.0) | (_lid69 > 0.3)
+            _on69 = acc(_mp69["attributes"]["NORMAL"]).astype(np.float64)
+            # So troca onde a forma andou e a normal nova aponta pra frente.
+            _use69 = _moved69 & (_nn69[:, 2] > 0.15)
+            _on69[_use69] = _nn69[_use69]
+            write_acc(_mp69["attributes"]["NORMAL"], _on69.astype("f4"))
+            print("FACE_FORM normals", int(_use69.sum()))
+        _mmb = _p69 * 1000.0
+        _bands = []
+        for _y0 in (1544, 1556, 1576, 1616, 1648, 1672):
+            _sel = (_mmb[:, 1] >= _y0) & (_mmb[:, 1] < _y0 + 8.0) & (_mmb[:, 2] > -20.0)
+            if _sel.sum() < 6:
+                continue
+            _c = _sel & (np.abs(_mmb[:, 0]) < 12.0)
+            _zc = _mmb[_c, 2].max() if _c.sum() >= 3 else float("nan")
+            _f = _sel & (_mmb[:, 2] > 100.0)
+            _xf = np.abs(_mmb[_f, 0]).max() if _f.sum() else 0.0
+            _bands.append("%d:%.0f/%.0f/%.0f" % (_y0, np.abs(_mmb[_sel, 0]).max(), _xf, _zc))
+        print("FACE_FORM", _mn69,
+              "dz", round(float((_p69[:, 2] - _old69[:, 2]).min() * 1000), 1),
+              round(float((_p69[:, 2] - _old69[:, 2]).max() * 1000), 1),
+              "xmax", round(float(np.abs(_p69[:, 0]).max() * 1000), 1),
+              " ".join(_bands))
+    for _mp69 in g["meshes"][HEAD]["primitives"]:
+        _mn69 = g["materials"][_mp69["material"]].get("name", "") \
+            if "material" in _mp69 else ""
+        if _mn69 != "rosto.face_nose":
+            continue
+        _p69 = acc(_mp69["attributes"]["POSITION"]).astype(np.float64)
+        _p69[:, 0] *= 3.2
+        write_acc(_mp69["attributes"]["POSITION"], _p69.astype("f4"))
+        print("FACE_FORM nariz |x|", round(float(np.abs(_p69[:, 0]).max() * 1000), 1))
+    for _mp69 in g["meshes"][HEAD]["primitives"]:
+        _mn69 = g["materials"][_mp69["material"]].get("name", "") \
+            if "material" in _mp69 else ""
+        if _mn69 not in ("rosto.olho.claude.eye", "rosto.olho.claude.socket",
+                         "rosto.olho.claude.lash"):
+            continue
+        _p69 = acc(_mp69["attributes"]["POSITION"]).astype(np.float64)
+        _p69[:, 2] -= 5.0 / 1000.0
+        write_acc(_mp69["attributes"]["POSITION"], _p69.astype("f4"))
+        print("FACE_FORM assenta", _mn69)
+    for _hi69, _mp69 in enumerate(g["meshes"][HAIRF]["primitives"]):
+        if _hi69 == 1:
+            continue
+        _p69 = acc(_mp69["attributes"]["POSITION"]).astype(np.float64)
+        _mm69 = _p69 * 1000.0
+        _ax69 = np.abs(_mm69[:, 0])
+        _slab69 = ss(1528.0, 1548.0, _mm69[:, 1]) * (1.0 - ss(1604.0, 1624.0, _mm69[:, 1])) \
+            * ss(58.0, 72.0, _ax69) * (1.0 - ss(100.0, 116.0, _ax69)) \
+            * ss(20.0, 40.0, _mm69[:, 2]) * (1.0 - ss(80.0, 100.0, _mm69[:, 2]))
+        _peak69 = ss(1646.0, 1658.0, _mm69[:, 1]) * (1.0 - ss(1694.0, 1708.0, _mm69[:, 1])) \
+            * (1.0 - ss(16.0, 34.0, _ax69)) * ss(146.0, 154.0, _mm69[:, 2])
+        _arch69 = 1660.0 + 16.0 * np.clip(_ax69 / 72.0, 0.0, 1.0) ** 2
+        _hem69 = np.clip(_arch69 - _mm69[:, 1], 0.0, 14.0) / 14.0 \
+            * ss(118.0, 136.0, _mm69[:, 2]) * (1.0 - ss(68.0, 84.0, _ax69)) \
+            * ss(1638.0, 1652.0, _mm69[:, 1]) * (1.0 - ss(1688.0, 1704.0, _mm69[:, 1]))
+        _p69[:, 2] -= (18.0 * _slab69 + np.clip(_mm69[:, 2] - 142.0, 0.0, 16.0) * _peak69) / 1000.0
+        _p69[:, 1] += 14.0 / 1000.0 * _hem69
+        _p69[:, 0] += np.sign(_mm69[:, 0]) * 8.0 / 1000.0 * _slab69
+        if np.abs(_p69[:, 2] - _mm69[:, 2] / 1000.0).max() > 0:
+            write_acc(_mp69["attributes"]["POSITION"], _p69.astype("f4"))
+            print("FACE_FORM cabelo", _hi69, "slab", int((_slab69 > 0.4).sum()),
+                  "pico", int((_peak69 > 0.4).sum()))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

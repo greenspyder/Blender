@@ -2432,6 +2432,20 @@ retangular de frente), janela de cabelo. Folha: espinho de
 queixo do perfil funda some, mandibula larga/redonda de frente,
 selo/disco/olho intactos; perfil ainda feio (placa/faixas, disco,
 olho fio, slab de cabelo), residual honesto.
+**FACE_FORM (2026-12-26 sobre `6976823`, Lucas: o rosto inteiro
+está longe do desenho, máscara larga de doses empilhadas):** uma
+superfície só, não outra dose local. A placa da frente vai pra uma
+curva (pálpebra desce sobre o olho, bico da testa recua, lados
+viram), o contorno visível entra numa oval sem descer a coroa
+(xmax 94,8 mm), o nariz de 4 mm passa a 13 mm, o olho recua 5 mm
+pra assentar, a franja perde o pico central e o degrau da barra.
+Normal da pele acompanha a forma. `boca.fonte` não move, ponta do
+queixo z 61 não avança. -> GLB `b29b5588`; gate dois sentidos:
+rebake default `A=0,22` byte-idêntico 2× e ao GLB julgado,
+`HF_FACE_FORM=0` reproduz `e81ba586` (`6976823`). Folha: perfil
+neutro e boca aberta com mandíbula/queixo mais em arco e o bico
+menor; frente muda menos (nariz e queixo). Disco, fenda, barra,
+linha rosa, faixas e cordão seguem. Não está fechado.
 
 ## Depois de trocar o GLB
 
