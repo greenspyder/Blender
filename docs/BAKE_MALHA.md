@@ -2258,6 +2258,27 @@ bochecha oval sem lasca; medidas/testes intactos. Variantes out16
 (mandíbula pesada/trapezoidal), feather0 (≈igual), chin-only
 (sutil) rejeitadas.
 
+**FACE_CHEEKOVAL (2026-12-25 local sobre `b325cb1`, Lucas autorizou
+a ponta):** placa rosa frontal plana + degrau na bochecha — silhueta
+lateral em platô reto (`xmax` 72,7–74,0 mm de y1600 a y1660, lado
+vertical = quadrado), seção frontal plana (z 114–120 mm constante de
+x10 a x40 em y1600–1640), faixa `COLOR_0` rosa g 0,77–0,82 em
+y1590–1620 com borda dura em y1630 (g 0,92). Bloco final
+`HF_FACE_CHEEKOVAL=1` (pico oval da silhueta: massa +8 mm em x no
+pico y~1628, lados entram 13 mm abaixo/11 mm acima em curva
+contínua; seção frontal vira arco: z recua 26 mm saturante desde
+x30 + domo de volume +10 mm no meio da bochecha; feather de cor 2D
+0,85 apaga a borda dura — detalhe de superfície, forma vem da
+geometria; centro/boca/olho intactos, queixo nunca avança, contato
+runtime) → GLB `327e8933`; gate dois sentidos: rebake default
+`A=0,22` byte-idêntico 2× e ao GLB julgado,
+`HF_FACE_CHEEKOVAL=0` reproduz `6b59f031` (`b325cb1`). Folha:
+neutra terço inferior oval (placa retangular some), funda/retirada
+bochecha oval mais estreita sem lasca, perfil em arco, olho grande
+semicerrado intacto; placa rosa e linhas de degrau mais fracas mas
+visíveis; medidas/testes intactos. Variantes oval-só, arco-só e
+combo moderado ganho menor; feather é coadjuvante.
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:

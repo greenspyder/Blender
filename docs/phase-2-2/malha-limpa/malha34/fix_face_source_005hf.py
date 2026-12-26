@@ -5125,6 +5125,103 @@ if E("FACE_JAWARC", 1.0):
               "dymin_mm", round(float((_p60[:, 1] - _old60[:, 1]).min() * 1000), 1),
               "dxmax_mm", round(float(np.abs(_p60[:, 0] - _old60[:, 0]).max() * 1000), 1))
 
+# FACE_CHEEKOVAL (2026-12-25 local sobre b325cb1 autorizado por Lucas:
+# rosto amassado/achatado/degraus/nao redondo/feio; placa rosa frontal
+# plana + degrau de cor/geometria na bochecha).
+# Diagnostico medido (skin.face.003, GLB 6b59f031): silhueta lateral
+# em plato reto -- xmax 72,7 (y1600) 72,7 (y1610) 72,7 (y1620) 73,0
+# (y1630) 73,5 (y1640) 73,8 (y1650) 74,0 mm (y1660): lado vertical
+# reto = rosto quadrado/placa, sem pico oval. Secao frontal plana:
+# z 114-120 mm constante de x10 a x40 em y1600-1640 (parede), faixa
+# COLOR_0 rosa g 0,77-0,82 em y1590-1620 com borda dura em y1630
+# (g 0,92) = linha horizontal de degrau no unshaded. Malha fonte:
+# pico oval da silhueta (massa soma no pico y~1628, lados entram
+# acima/abaixo em curva continua -- nao taper V: centro/queixo/boca/
+# olho intactos, queixo nunca avanca), secao frontal vira arco
+# (z recua saturante desde x30 + domo de volume no meio da bochecha,
+# sem plano novo) e feather de cor 2D (x+y) apaga a borda dura da
+# faixa rosa (detalhe de superficie; forma vem da geometria).
+# Contato segue runtime, morphs intocados.
+# HF_FACE_CHEEKOVAL=0 reproduz b325cb1 (6b59f031).
+if E("FACE_CHEEKOVAL", 1.0):
+    _peak61 = E("FACE_CHEEKOVAL_PEAK_MM", 8.0)
+    _low61 = E("FACE_CHEEKOVAL_LOW_MM", 13.0)
+    _high61 = E("FACE_CHEEKOVAL_HIGH_MM", 11.0)
+    _arc61 = E("FACE_CHEEKOVAL_ARC_MM", 26.0)
+    _dome61 = E("FACE_CHEEKOVAL_DOME_MM", 10.0)
+    _feather61 = E("FACE_CHEEKOVAL_FEATHER", 0.85)
+    for _mp61 in g["meshes"][HEAD]["primitives"]:
+        _mn61 = g["materials"][_mp61["material"]].get("name", "") \
+            if "material" in _mp61 else ""
+        if _mn61 not in ("skin.face.003", "skin.face.004"):
+            continue
+        _p61 = acc(_mp61["attributes"]["POSITION"]).astype(np.float64)
+        _old61 = _p61.copy()
+        _mm61 = _p61 * 1000.0
+        _ax61 = np.abs(_mm61[:, 0])
+        _side61 = ss(-15, 45, _mm61[:, 2])
+        _p61[:, 0] += np.sign(_mm61[:, 0]) * _peak61 / 1000.0 \
+            * ss(46, 64, _ax61) * (1.0 - ss(70, 80, _ax61)) \
+            * np.exp(-0.5 * ((_mm61[:, 1] - 1628.0) / 23.0) ** 2) \
+            * _side61
+        _p61[:, 0] -= np.sign(_mm61[:, 0]) * _low61 / 1000.0 \
+            * ss(44, 62, _ax61) \
+            * np.exp(-0.5 * ((_mm61[:, 1] - 1594.0) / 17.0) ** 2) \
+            * _side61
+        _p61[:, 0] -= np.sign(_mm61[:, 0]) * _high61 / 1000.0 \
+            * ss(44, 62, _ax61) \
+            * np.exp(-0.5 * ((_mm61[:, 1] - 1664.0) / 19.0) ** 2) \
+            * _side61
+        _front61 = ss(55, 85, _mm61[:, 2])
+        _yw61 = ss(1582, 1606, _mm61[:, 1]) \
+            * (1.0 - ss(1642, 1666, _mm61[:, 1]))
+        _arcw61 = 1.0 - np.exp(-(np.maximum(_ax61 - 30.0, 0.0) / 30.0) ** 2)
+        _p61[:, 2] -= _arc61 / 1000.0 * _arcw61 * _yw61 * _front61
+        _p61[:, 2] += _dome61 / 1000.0 \
+            * np.exp(-0.5 * ((_ax61 - 32.0) / 17.0) ** 2) \
+            * np.exp(-0.5 * ((_mm61[:, 1] - 1618.0) / 32.0) ** 2) \
+            * _front61
+        if np.abs(_p61 - _old61).max() > 0:
+            write_acc(_mp61["attributes"]["POSITION"], _p61.astype("f4"))
+        if _feather61 > 0 and _mn61 == "skin.face.003" \
+                and "COLOR_0" in _mp61["attributes"]:
+            _c61 = acc(_mp61["attributes"]["COLOR_0"]).astype(np.float64)
+            _mask61 = (_mm61[:, 1] > 1555) & (_mm61[:, 1] < 1685) \
+                & (_mm61[:, 2] > 25)
+            _idx61 = np.where(_mask61)[0]
+            _cell61 = np.floor(_p61[_idx61] / 0.016).astype(np.int64)
+            _key61 = (_cell61[:, 0] + 64) * 100000 \
+                + (_cell61[:, 1] - 80) * 1000 + (_cell61[:, 2] + 64)
+            _uk61, _inv61 = np.unique(_key61, return_inverse=True)
+            _sum61 = np.zeros((len(_uk61), _c61.shape[1]))
+            np.add.at(_sum61, _inv61, _c61[_idx61])
+            _mean61 = _sum61 / np.bincount(_inv61).astype(np.float64)[:, None]
+            _pos61 = {int(k): i for i, k in enumerate(_uk61)}
+            _cellu61 = np.zeros((len(_uk61), 3), dtype=np.int64)
+            _cellu61[_inv61] = _cell61
+            _smu61 = _mean61.copy()
+            for _i61 in range(len(_uk61)):
+                _acc61 = _mean61[_i61] * 2.0
+                _n61 = 2.0
+                for _dx61, _dy61 in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                    _k61 = int((_cellu61[_i61, 0] + _dx61 + 64) * 100000
+                               + (_cellu61[_i61, 1] + _dy61 - 80) * 1000
+                               + (_cellu61[_i61, 2] + 64))
+                    _j61 = _pos61.get(_k61)
+                    if _j61 is not None:
+                        _acc61 += _mean61[_j61]
+                        _n61 += 1.0
+                _smu61[_i61] = _acc61 / _n61
+            _c61[_idx61] = (1.0 - _feather61) * _c61[_idx61] \
+                + _feather61 * _smu61[_inv61]
+            write_acc(_mp61["attributes"]["COLOR_0"], _c61.astype("f4"))
+        print("FACE_CHEEKOVAL", _mn61, "peak", _peak61, "low", _low61,
+              "high", _high61, "arc", _arc61, "dome", _dome61,
+              "feather", _feather61,
+              "dzmin_mm", round(float((_p61[:, 2] - _old61[:, 2]).min() * 1000), 1),
+              "dzmax_mm", round(float((_p61[:, 2] - _old61[:, 2]).max() * 1000), 1),
+              "dxmax_mm", round(float(np.abs(_p61[:, 0] - _old61[:, 0]).max() * 1000), 1))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
