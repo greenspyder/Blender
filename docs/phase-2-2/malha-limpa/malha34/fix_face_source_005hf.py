@@ -8669,6 +8669,128 @@ if E("FRINGE_ARC2", 1.0):
         _recompute_normals101(_mp105)
 
 
+# INNER_TUCK (2026-12-26, placa geometrica do perfil blow
+# media/funda + linhas bigode; rota nomeada era costura das
+# cascas laterais comp3/4 y1585 -- sondas provaram que nao:
+# coerencia deltas/pesos/normais + sink 1,2/2,5 mm das
+# laterais le <=0,37% e a placa fica; esconder laterais abre
+# buraco na bochecha; esconder a faixa comp5 le <=0,35% sem
+# mudar bigode). Dono provado por sonda de esconder: a casca
+# interna comp1 (1537 verts, y1533-1594, mandibula/pescoco)
+# esta coplanar/fora da principal comp0 (971/1537 verts com
+# offset radial >0, dist mediana 1,49 mm) mas com deltas
+# morph ~zero (boca_haste diff p90 0,46/max 3,71 mm) -- no
+# blow a principal se move pelo contato e a interna fica,
+# furando a superficie como placa amassada no perfil.
+# Esconder comp1 limpa o perfil (diff blow perfil
+# 0,62-0,72%, neutra <=0,25% sem buraco), mas deletar casca
+# arrisca cobertura em pose nao julgada. Mecanismo: tuck
+# coerente -- comp1 herda deltas morph/pesos/normais do
+# vizinho comp0 (feather dist 3->10 mm) e afunda 8 mm ao
+# longo da normal (feather dist 1,5->10, |x|8->20 protege
+# centro do queixo/pescoco). Sink 2/4 mm nao bastou (placa
+# fica), 8 mm iguala a sonda de esconder sem deletar.
+# Contato segue runtime; boca/queixo/olho intocados.
+# INNER_TUCK=0 reproduz 07e7530 (47b88a50).
+if E("INNER_TUCK", 1.0):
+    _sink106 = E("INNER_TUCK_MM", 8.0)
+    for _mp106 in g["meshes"][HEAD]["primitives"]:
+        _mn106 = g["materials"][_mp106["material"]].get(
+            "name", "") if "material" in _mp106 else ""
+        if _mn106 != "skin.face.003":
+            continue
+        _mm106 = acc(_mp106["attributes"]["POSITION"]).astype(
+            np.float64) * 1000.0
+        _nn106 = acc(_mp106["attributes"]["NORMAL"]).astype(
+            np.float64)
+        _tr106 = acc(_mp106["indices"]).ravel().astype(
+            np.int64).reshape(-1, 3)
+        _par106 = list(range(len(_mm106)))
+        def _find106(_a106):
+            while _par106[_a106] != _a106:
+                _par106[_a106] = _par106[_par106[_a106]]
+                _a106 = _par106[_a106]
+            return _a106
+        for _a106, _b106, _c106 in _tr106:
+            for _u106, _v106 in ((_a106, _b106), (_b106, _c106)):
+                _ru106, _rv106 = _find106(_u106), _find106(_v106)
+                if _ru106 != _rv106:
+                    _par106[_ru106] = _rv106
+        from collections import Counter as _Ctr106
+        _comp106 = _Ctr106(_find106(_i106)
+                            for _i106 in range(len(_mm106)))
+        _roots106 = sorted(_comp106, key=lambda _r: -_comp106[_r])
+        _cid106 = np.array([
+            _roots106.index(_find106(_i106))
+            if _find106(_i106) in _roots106[:10] else 99
+            for _i106 in range(len(_mm106))])
+        _lat106 = np.where(_cid106 == 1)[0]
+        _oth106 = np.where(_cid106 == 0)[0]
+        from scipy.spatial import cKDTree as _KD106
+        _dist106, _j106 = _KD106(_mm106[_oth106]).query(
+            _mm106[_lat106])
+        _nb106 = _oth106[_j106]
+        _w106 = 1 - ss(3.0, 10.0, _dist106)
+        _ws106 = ((1 - ss(1.5, 10.0, _dist106))
+                  * ss(8.0, 20.0, np.abs(_mm106[_lat106, 0])))
+        _new106 = _mm106.copy()
+        _new106[_lat106] -= (_sink106 * _ws106)[:, None] \
+            * _nn106[_lat106]
+        _nnew106 = _nn106.copy()
+        _nnew106[_lat106] = (1 - _w106)[:, None] \
+            * _nn106[_lat106] + _w106[:, None] * _nn106[_nb106]
+        _nnew106 /= np.maximum(
+            np.linalg.norm(_nnew106, axis=1, keepdims=True),
+            1e-12)
+        write_acc(_mp106["attributes"]["POSITION"],
+                  (_new106 / 1000.0).astype("f4"))
+        write_acc(_mp106["attributes"]["NORMAL"],
+                  _nnew106.astype("f4"))
+        for _t106 in _mp106.get("targets", []):
+            _d106 = acc(_t106["POSITION"]).astype(
+                np.float64) * 1000.0
+            _dn106 = _d106.copy()
+            _dn106[_lat106] = (1 - _w106)[:, None] \
+                * _d106[_lat106] + _w106[:, None] * _d106[_nb106]
+            write_acc(_t106["POSITION"],
+                      (_dn106 / 1000.0).astype("f4"))
+        _jj106 = acc(_mp106["attributes"]["JOINTS_0"]).astype(
+            np.int64)
+        _ww106 = acc(_mp106["attributes"]["WEIGHTS_0"]).astype(
+            np.float64)
+        _jn106 = _jj106.copy()
+        _wn106 = _ww106.copy()
+        for _k106, _i106 in enumerate(_lat106):
+            if _w106[_k106] < 0.01:
+                continue
+            _vec106 = {}
+            for _q106 in range(4):
+                _vec106[int(_jj106[_i106, _q106])] = \
+                    _vec106.get(int(_jj106[_i106, _q106]), 0) \
+                    + (1 - _w106[_k106]) * _ww106[_i106, _q106]
+                _vec106[int(_jj106[_nb106[_k106], _q106])] = \
+                    _vec106.get(int(_jj106[_nb106[_k106],
+                                            _q106]), 0) \
+                    + _w106[_k106] * _ww106[_nb106[_k106], _q106]
+            _top106 = sorted(_vec106.items(),
+                             key=lambda _kv: -_kv[1])[:4]
+            _s106 = sum(_v for _, _v in _top106)
+            _jn106[_i106] = [_t[0] for _t in _top106] \
+                + [0] * (4 - len(_top106))
+            _wn106[_i106] = [_t[1] / _s106 for _t in _top106] \
+                + [0] * (4 - len(_top106))
+        _jdt106 = {5121: "u1", 5123: "u2", 5125: "u4"}[
+            g["accessors"][_mp106["attributes"]["JOINTS_0"]]
+            ["componentType"]]
+        write_acc(_mp106["attributes"]["JOINTS_0"],
+                  _jn106.astype(_jdt106))
+        write_acc(_mp106["attributes"]["WEIGHTS_0"],
+                  _wn106.astype("f4"))
+        print("INNER_TUCK verts", len(_lat106), "w>0.5",
+              int((_w106 > 0.5).sum()), "sink>0.5mm",
+              int((_sink106 * _ws106 > 0.5).sum()))
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

@@ -3284,3 +3284,33 @@ side -13,5, orelha palida, opening prateleira/maos. Sem S25,
 - Inventário de morphs/primitivas da fonte (`skin.face.003`,
   `boca.fonte`, `head.002`…) e quem gera cada GLB de `assets/`
   além do `hibana.glb`.
+
+INNER_TUCK (2026-12-26, placa geometrica do perfil blow
+media/funda; rota nomeada costura das cascas laterais
+comp3/4 y1585 provada errada por sonda: coerencia
+deltas/pesos/normais + sink 1,2/2,5 mm das laterais le
+<=0,37% e a placa fica, esconder laterais abre buraco na
+bochecha, esconder faixa comp5 le <=0,35% sem mudar o
+bigode). Dono provado escondendo componentes: casca
+interna comp1 (1537 verts, y1533-1594) coplanar/fora da
+principal comp0 (971/1537 offset radial >0, dist mediana
+1,49 mm) com deltas morph ~zero (boca_haste diff p90
+0,46/max 3,71 mm) -- no blow a principal se move pelo
+contato e a interna fica furando como placa amassada;
+esconder comp1 limpa o perfil (diff 0,62-0,72%, neutra
+<=0,25% sem buraco). Mecanismo no bloco final do fix, sem
+deletar casca: comp1 herda deltas/pesos/normais do vizinho
+comp0 (feather dist 3->10 mm) e afunda 8 mm na normal
+(feather dist 1,5->10, |x|8->20 protege queixo/pescoco);
+sink 2/4 mm nao bastou. Doses HF_INNER_TUCK/_MM. GLB
+`8f78a0f9`; gate A=0,22 rebake default byte-identico e
+HF_INNER_TUCK=0 reproduz `47b88a50` (07e7530) cmp limpo.
+Diff base->atual neutra 0,06-0,08%, media perfil 0,48%,
+funda perfil 0,56%, retirada perfil 0,52%, raio-X 0,16%,
+opening 0,00%; medidas funda 151,0 media 104,7 retirada
+45,9 lateral 0,02 dobra 90/2,48 shaft_r 28,53, peca
+dentro invisivel comum/raio-X legivel, testes 7/7.
+Residual: linhas bigode (dono nao e casca lateral/faixa;
+segue), dobras restantes do perfil, labio prateleira
+boca.fonte, anel side -13,5, orelha palida, opening
+prateleira/maos. Sem S25, 0.1 aberto.
