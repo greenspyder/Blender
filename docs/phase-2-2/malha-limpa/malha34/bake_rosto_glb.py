@@ -3640,5 +3640,80 @@ if E('COXA_NEUT',1) > 0:
         _f.write(bytes(_bin14))
     print('COXA_NEUT etapa final aplicada verts', _moved14, OUT)
 
+# THIGH_NSMOOTH (2026-12-26 noite local sobre bd186ba, Lucas: coxa
+# amassada em placas opening abaixo da dobra). Sondas: zerar morph
+# opening (tudo/coxa/normal), desligar buttock_sulco, esconder
+# clothes.*, suavizar delta do morph, Taubin posicao e pesos
+# skinning coxa = placas persistem (tetos). Causa: normais
+# gravadas facetadas na triangulacao grossa da coxa posterior
+# (aresta med 9,3 mm p90 24 mm) leem placa/grade no especular.
+# Mecanismo: suaviza normais base + normal do morph opening no
+# grafo da malha skin.001 prim0, faixa posterior y0,52-1,03
+# z<-0,005 |x|<=0,27 com fade, alpha 0,6 x60 iter; forma/
+# silhueta/contato intactos. Etapa final do bake (no fix as
+# etapas seguintes sobrescrevem normais: sonda diff 0,03%).
+# Folha: grade some, coxa arredonda (opening tras diff 2,23%,
+# perfil 1,25%); prateleira sob a banda fica (geometria).
+# THIGH_NSMOOTH=0 reproduz bd186ba (f2adf29e).
+if E('THIGH_NSMOOTH', 1):
+    _raw15 = open(OUT, 'rb').read()
+    _ln15 = struct.unpack('<I', _raw15[12:16])[0]
+    _g15 = json.loads(_raw15[20:20+_ln15])
+    _boff15 = 20+_ln15
+    _bln15 = struct.unpack('<I', _raw15[_boff15:_boff15+4])[0]
+    _bin15 = bytearray(_raw15[_boff15+8:_boff15+8+_bln15])
+    def _acc15(i):
+        _a = _g15['accessors'][i]; _bv = _g15['bufferViews'][_a['bufferView']]
+        _n = {'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4}[_a['type']]
+        _dt = {5126:'f4',5123:'u2',5125:'u4',5121:'u1'}[_a['componentType']]
+        return np.frombuffer(bytes(_bin15), dtype=_dt, count=_a['count']*_n,
+            offset=_bv.get('byteOffset',0)+_a.get('byteOffset',0)).reshape(-1,_n).copy(), _bv, _a
+    def _write15(i, arr):
+        _a = _g15['accessors'][i]; _bv = _g15['bufferViews'][_a['bufferView']]
+        _rawb = np.ascontiguousarray(arr.astype('f4')).tobytes()
+        _o = _bv.get('byteOffset',0)+_a.get('byteOffset',0)
+        _bin15[_o:_o+len(_rawb)] = _rawb
+    def _ss15(a, b, x):
+        _t = np.clip((x-a)/(b-a), 0.0, 1.0)
+        return _t*_t*(3.0-2.0*_t)
+    _it15 = int(E('THIGH_NSMOOTH_ITERS', 60)); _al15 = E('THIGH_NSMOOTH_ALPHA', 0.6)
+    _pr15 = _g15['meshes'][3]['primitives'][0]
+    _p15, _, _ = _acc15(_pr15['attributes']['POSITION'])
+    _p15 = _p15.astype(float)
+    _i15, _, _ = _acc15(_pr15['indices'])
+    _i15 = _i15.ravel().reshape(-1, 3).astype(int)
+    _adj15 = [set() for _ in range(len(_p15))]
+    for _a15, _b15, _c15 in _i15:
+        _adj15[_a15].update((_b15, _c15))
+        _adj15[_b15].update((_a15, _c15))
+        _adj15[_c15].update((_a15, _b15))
+    _adj15 = [sorted(_s15) for _s15 in _adj15]
+    _w15 = (_ss15(0.52, 0.62, _p15[:,1]) * (1.0-_ss15(0.95, 1.03, _p15[:,1]))
+            * (1.0-_ss15(-0.04, -0.005, _p15[:,2]))
+            * (1.0-_ss15(0.23, 0.27, np.abs(_p15[:,0]))))
+    _idx15 = np.where(_w15 > 0.01)[0]
+    for _key15, _accid15 in (('NORMAL', _pr15['attributes']['NORMAL']),
+                             ('morph', _pr15['targets'][0]['NORMAL'])):
+        _n15, _, _ = _acc15(_accid15); _n15 = _n15.astype(float)
+        for _ in range(_it15):
+            _nn15 = _n15.copy()
+            for _i in _idx15:
+                _avg15 = _n15[_adj15[_i]].mean(0)
+                if _key15 == 'NORMAL':
+                    _avg15 = _avg15/(np.linalg.norm(_avg15)+1e-12)
+                _nn15[_i] = _n15[_i]*(1.0-_al15*_w15[_i]) + _avg15*_al15*_w15[_i]
+                if _key15 == 'NORMAL':
+                    _nn15[_i] = _nn15[_i]/(np.linalg.norm(_nn15[_i])+1e-12)
+            _n15 = _nn15
+        _write15(_accid15, _n15)
+    _js15 = json.dumps(_g15, separators=(',',':')).encode()
+    _js15 += b' ' * ((-len(_js15)) % 4)
+    with open(OUT,'wb') as _f:
+        _f.write(b'glTF' + struct.pack('<II',2,12+8+len(_js15)+8+len(_bin15)))
+        _f.write(struct.pack('<I',len(_js15)) + b'JSON' + _js15)
+        _f.write(struct.pack('<I',len(_bin15)) + b'BIN\x00')
+        _f.write(bytes(_bin15))
+    print('THIGH_NSMOOTH etapa final aplicada faixa', int(len(_idx15)), OUT)
+
 _canon_minmax(OUT)
 

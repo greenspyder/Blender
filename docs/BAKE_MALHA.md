@@ -2683,6 +2683,25 @@ Medidas intactas, testes 7/7. Residual: disco/selo funda,
 placa perfil, coxa amassada, prateleira bunda, maos
 espalhadas. Sem S25.
 
+**THIGH_NSMOOTH (2026-12-26 noite local sobre `bd186ba`, Lucas:
+coxa amassada opening):** sondas zerar morph opening
+(tudo/coxa/normal), desligar buttock_sulco, esconder clothes.*,
+suavizar delta do morph, Taubin de posicao e pesos de skinning
+da coxa = placas persistem (tetos). Causa: normais gravadas
+facetadas na triangulacao grossa da coxa posterior (aresta med
+9,3 mm, p90 24 mm) leem placa/grade no especular. Etapa final
+do bake_rosto_glb.py (no fix as etapas seguintes sobrescrevem
+normais, sonda diff 0,03%): suaviza normais base + normal do
+morph opening no grafo, faixa posterior y0,52-1,03, alpha 0,6
+x60 iter, fade nas bordas; forma/silhueta/contato intactos.
+-> GLB `435d85ff`; gate rebake A=0,22 byte-identico,
+`THIGH_NSMOOTH=0` reproduz `f2adf29e` (`bd186ba`). Folha:
+grade some e a coxa arredonda (opening tras diff 2,23%, perfil
+1,25%, resto <=0,08%); prateleira sob a banda fica
+(geometria). Medidas intactas, testes 7/7. Residual:
+prateleira bunda perfil, maos espalhadas, disco/selo funda,
+placa perfil rosto. Sem S25.
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:
