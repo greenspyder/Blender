@@ -9440,6 +9440,269 @@ def _chin_mouth_retopo109():
 if E("CHIN_MOUTH_RETOPO", 1.0):
     _chin_mouth_retopo109()
 
+# TEMPLE_RETOPO (2026-12-26, Lucas: perfil feio, testa larga;
+# manter redondinha sem bochechuda). Dono: placa traseira/
+# temporal do perfil blow = cascas comp1/2 (x+-54..65
+# y1632-1690 z34-72, cor mais escura) + comp0 lateral
+# sobrepostas com dobras/degraus acima da grade SIDE_JAW
+# (que para em y1642). Retopologia temporal casca unica:
+# apaga tris centroide |x|>=48, y1632-1696, z30-90 (6176,
+# maioria camadas densas duplicadas) e costura grade
+# y1626-1702 passo 4 / z24-96 passo 4,5 por lado, x por MLS
+# sigma 7 das cascas 0/1/2/6/8, arco temporal autorado
+# inset 7 mm (gaussiana y1672, tras) + 3 mm bochecha alta
+# -- testa nao larga, largura maxima da bochecha preservada,
+# frente intacta; cor herdada so de comp0/6/8 (comp1/2
+# escura = mancha cinza, varF rejeitada), UV/pesos/deltas
+# kNN suavizados, normais geometricas 0,4 herdada, borda
+# -2 feather 8, interior +0,3. Variantes rejeitadas na
+# rodada: harmonizar skin.face.004 (diff 0,04%), apagar
+# cascas <100 (buracos), inset mandibula/tempora dose
+# (esqueletico), grade queixo estendida ao pescoco (coluna/
+# espinho), jaw11/cheek4 (igual, dose maior). VarG entrou:
+# blow perfil diff 1,62-1,82%, neutra frente 0,15%, 3-4
+# 0,37%, placa temporal lisa em arco no perfil.
+# Contato/selo runtime; boca.fonte/olho/queixo intocados.
+# HF_TEMPLE_RETOPO=0 reproduz c9542ac (74adb327).
+# Doses: HF_TEMPLE_MM / HF_TEMPLE_CHEEK_MM.
+def _temple_retopo110():
+    from collections import Counter as _Ctr110
+    from scipy.spatial import cKDTree as _KD110
+    _jaw110 = E("TEMPLE_MM", 7.0)
+    _cheek110 = E("TEMPLE_CHEEK_MM", 3.0)
+    for _mp110 in g["meshes"][HEAD]["primitives"]:
+        _mn110 = g["materials"][_mp110["material"]].get(
+            "name", "") if "material" in _mp110 else ""
+        if _mn110 != "skin.face.003":
+            continue
+        _p110 = acc(_mp110["attributes"]["POSITION"]).astype(
+            np.float64) * 1000.0
+        _n110 = acc(_mp110["attributes"]["NORMAL"]).astype(np.float64)
+        _c110 = acc(_mp110["attributes"]["COLOR_0"]).astype(np.float64)
+        _u0110 = acc(_mp110["attributes"]["TEXCOORD_0"]).astype(np.float64)
+        _u1110 = acc(_mp110["attributes"]["TEXCOORD_1"]).astype(np.float64)
+        _j110 = acc(_mp110["attributes"]["JOINTS_0"]).astype(int)
+        _w110 = acc(_mp110["attributes"]["WEIGHTS_0"]).astype(np.float64)
+        _tr110 = acc(_mp110["indices"]).ravel().astype(
+            np.int64).reshape(-1, 3)
+        _dl110 = [acc(_t110["POSITION"]).astype(np.float64) * 1000.0
+                  for _t110 in _mp110["targets"]]
+        _par110 = list(range(len(_p110)))
+        def _find110(_a110):
+            while _par110[_a110] != _a110:
+                _par110[_a110] = _par110[_par110[_a110]]
+                _a110 = _par110[_a110]
+            return _a110
+        for _a110, _b110, _c110x in _tr110:
+            for _u110, _v110 in ((_a110, _b110), (_b110, _c110x)):
+                _ru110, _rv110 = _find110(_u110), _find110(_v110)
+                if _ru110 != _rv110:
+                    _par110[_ru110] = _rv110
+        _comp110 = _Ctr110(_find110(_i110) for _i110 in range(len(_p110)))
+        _roots110 = sorted(_comp110, key=lambda _r: -_comp110[_r])
+        _cid110 = np.array([
+            _roots110.index(_find110(_i110))
+            if _find110(_i110) in _roots110[:12] else 99
+            for _i110 in range(len(_p110))])
+        _cen110 = _p110[_tr110].mean(1)
+        _del110 = ((np.abs(_cen110[:, 0]) >= 48.0)
+                   & (_cen110[:, 1] >= 1632.0)
+                   & (_cen110[:, 1] <= 1696.0)
+                   & (_cen110[:, 2] >= 30.0)
+                   & (_cen110[:, 2] <= 90.0))
+        _keep110 = _tr110[~_del110]
+        _bones110 = sorted(set(_j110.ravel().tolist()))
+        _bidx110 = {_b: _i for _i, _b in enumerate(_bones110)}
+        _F110 = np.zeros((len(_p110), len(_bones110)))
+        for _k110 in range(4):
+            _F110[np.arange(len(_p110)),
+                  [_bidx110[_j] for _j in _j110[:, _k110]]] += _w110[:, _k110]
+        _newp110 = []; _newn110 = []; _newc110 = []
+        _newu0110 = []; _newu1110 = []; _newF110 = []
+        _newd110 = [[] for _ in _dl110]; _newtr110 = []
+        for _side110 in (1, -1):
+            _ys110 = np.arange(1626.0, 1702.01, 4.0)
+            _zs110 = np.arange(24.0, 96.01, 4.5)
+            _ny110, _nz110 = len(_ys110), len(_zs110)
+            _src110 = np.where(
+                np.isin(_cid110, [0, 1, 2, 6, 8])
+                & (np.sign(_p110[:, 0]) == _side110)
+                & (np.abs(_p110[:, 0]) > 22)
+                & (_p110[:, 1] > 1604) & (_p110[:, 1] < 1724)
+                & (_p110[:, 2] > 2) & (_p110[:, 2] < 118))[0]
+            _tree110 = _KD110(_p110[_src110][:, 1:3])
+            _gp110 = np.zeros((_ny110, _nz110, 3))
+            for _iy110, _y110 in enumerate(_ys110):
+                for _iz110, _z110 in enumerate(_zs110):
+                    _q110 = np.array([_y110, _z110])
+                    _d110, _idx110 = _tree110.query(_q110, k=48)
+                    _ww110 = np.exp(-0.5 * (_d110 / 7.0) ** 2)
+                    _A110 = np.stack(
+                        [np.ones_like(_d110),
+                         _p110[_src110[_idx110], 1] - _y110,
+                         _p110[_src110[_idx110], 2] - _z110], 1)
+                    _Aw110 = _A110 * _ww110[:, None]
+                    _coef110, *_ = np.linalg.lstsq(
+                        _Aw110.T @ _A110 + np.diag([1e-6, 0.02, 0.02]),
+                        _Aw110.T @ (_side110 * _p110[_src110[_idx110], 0]),
+                        rcond=None)
+                    _wavg110 = float((_ww110 * _side110
+                                      * _p110[_src110[_idx110], 0]).sum()
+                                     / _ww110.sum())
+                    _x110 = float(_coef110[0])
+                    if not np.isfinite(_x110) or abs(_x110 - _wavg110) > 8:
+                        _x110 = _wavg110
+                    _gp110[_iy110, _iz110] = [_side110 * _x110, _y110, _z110]
+            for _it110 in range(3):
+                _xg110 = np.abs(_gp110[:, :, 0]).copy()
+                _avg110 = (np.roll(_xg110, 1, 0) + np.roll(_xg110, -1, 0)
+                           + np.roll(_xg110, 1, 1)
+                           + np.roll(_xg110, -1, 1)) / 4
+                _gp110[1:-1, 1:-1, 0] = _side110 * (
+                    _xg110[1:-1, 1:-1]
+                    + 0.35 * (_avg110[1:-1, 1:-1] - _xg110[1:-1, 1:-1]))
+            _Y110, _Z110 = np.meshgrid(_ys110, _zs110, indexing="ij")
+            _jawm110 = (np.exp(-0.5 * ((_Y110 - 1672.0) / 36.0) ** 2)
+                        * (1 - ss(58.0, 98.0, _Z110)))
+            _cheekm110 = (np.exp(-0.5 * ((_Y110 - 1642.0) / 24.0) ** 2)
+                          * ss(24.0, 48.0, _Z110) * (1 - ss(78.0, 96.0, _Z110)))
+            _inset110 = _jaw110 * _jawm110 + _cheek110 * _cheekm110
+            _fd110 = np.minimum(
+                np.minimum(_Y110 - 1626.0, 1702.0 - _Y110),
+                np.minimum(_Z110 - 24.0, 96.0 - _Z110))
+            _inset110 = _inset110 * ss(0, 8.0, _fd110)
+            _gp110[:, :, 0] -= _side110 * _inset110
+            _flat110 = _gp110.reshape(-1, 3)
+            _gt110 = []
+            for _iy110 in range(_ny110 - 1):
+                for _iz110 in range(_nz110 - 1):
+                    _a110 = _iy110 * _nz110 + _iz110
+                    _b110 = _a110 + 1
+                    _c110y = _a110 + _nz110
+                    _d110y = _c110y + 1
+                    _gt110 += ([(_a110, _b110, _c110y),
+                                (_b110, _d110y, _c110y)]
+                               if _side110 > 0 else
+                               [(_a110, _c110y, _b110),
+                                (_b110, _c110y, _d110y)])
+            _gt110 = np.array(_gt110)
+            _gn110 = np.zeros_like(_flat110)
+            _fn110 = np.cross(
+                _flat110[_gt110[:, 1]] - _flat110[_gt110[:, 0]],
+                _flat110[_gt110[:, 2]] - _flat110[_gt110[:, 0]])
+            for _k110 in range(3):
+                np.add.at(_gn110, _gt110[:, _k110], _fn110)
+            _gn110 /= np.maximum(
+                np.linalg.norm(_gn110, axis=1, keepdims=True), 1e-12)
+            if _gn110[:, 0].mean() * _side110 < 0:
+                _gn110 = -_gn110
+                _gt110 = _gt110[:, ::-1]
+            _fe110 = ss(0, 8.0, _fd110).ravel()
+            _flat110 = _flat110 + _gn110 * (
+                (0.3 * _fe110 - 2.0 * (1 - _fe110))[:, None])
+            _tree3110 = _KD110(_p110[_src110])
+            _d110, _idx110 = _tree3110.query(_flat110, k=24)
+            _ww110 = np.exp(-0.5 * (_d110 / 5.0) ** 2)
+            _ww110 /= _ww110.sum(1, keepdims=True)
+            def _inh110(_V110):
+                return np.einsum("nk,nkd->nd", _ww110,
+                                 _V110[_src110[_idx110]])
+            def _gs110(_V110):
+                _G110 = _V110.reshape(_ny110, _nz110, -1).copy()
+                for _it110 in range(2):
+                    _avg110 = (np.roll(_G110, 1, 0) + np.roll(_G110, -1, 0)
+                               + np.roll(_G110, 1, 1)
+                               + np.roll(_G110, -1, 1)) / 4
+                    _G110[1:-1, 1:-1] += 0.4 * (
+                        _avg110[1:-1, 1:-1] - _G110[1:-1, 1:-1])
+                return _G110.reshape(-1, _V110.shape[1])
+            _off110 = len(_p110) + sum(len(_x) for _x in _newp110)
+            _newp110.append(_flat110)
+            _newn110.append(_inh110(_n110))
+            _src2110 = np.where(
+                np.isin(_cid110, [0, 6, 8])
+                & (np.sign(_p110[:, 0]) == _side110)
+                & (np.abs(_p110[:, 0]) > 22)
+                & (_p110[:, 1] > 1604) & (_p110[:, 1] < 1724)
+                & (_p110[:, 2] > 2) & (_p110[:, 2] < 118))[0]
+            _d2110, _idx2110 = _KD110(_p110[_src2110]).query(
+                _flat110, k=24)
+            _ww2110 = np.exp(-0.5 * (_d2110 / 5.0) ** 2)
+            _ww2110 /= _ww2110.sum(1, keepdims=True)
+            _newc110.append(np.einsum(
+                "nk,nkd->nd", _ww2110, _c110[_src2110[_idx2110]]))
+            _newu0110.append(_inh110(_u0110))
+            _newu1110.append(_inh110(_u1110))
+            _Fg110 = np.maximum(_inh110(_F110), 0)
+            _Fg110 /= _Fg110.sum(1, keepdims=True)
+            _newF110.append(_Fg110)
+            for _ti110, _D110 in enumerate(_dl110):
+                _newd110[_ti110].append(_gs110(_inh110(_D110)))
+            _newtr110.append(_gt110 + _off110)
+        _P2110 = np.vstack([_p110] + _newp110)
+        _alltr110 = np.vstack([_keep110] + _newtr110)
+        _fn110 = np.cross(
+            _P2110[_alltr110[:, 1]] - _P2110[_alltr110[:, 0]],
+            _P2110[_alltr110[:, 2]] - _P2110[_alltr110[:, 0]])
+        _gn110 = np.zeros_like(_P2110)
+        for _k110 in range(3):
+            np.add.at(_gn110, _alltr110[:, _k110], _fn110)
+        _gn110 /= np.maximum(
+            np.linalg.norm(_gn110, axis=1, keepdims=True), 1e-12)
+        _sheet110 = _gn110[len(_p110):]
+        _rad110 = _P2110[len(_p110):] - np.array([0, 1615, 15])
+        _rad110 /= np.linalg.norm(_rad110, axis=1, keepdims=True)
+        _sheet110[(_sheet110 * _rad110).sum(1) < 0] *= -1
+        _inhn110 = np.vstack(_newn110)
+        _inhn110 /= np.maximum(
+            np.linalg.norm(_inhn110, axis=1, keepdims=True), 1e-12)
+        _sheet110 = 0.6 * _sheet110 + 0.4 * _inhn110
+        _sheet110 /= np.maximum(
+            np.linalg.norm(_sheet110, axis=1, keepdims=True), 1e-12)
+        _N2110 = np.vstack([_n110, _sheet110])
+        _C2110 = np.vstack([_c110] + _newc110)
+        _U0110 = np.vstack([_u0110] + _newu0110)
+        _U1110 = np.vstack([_u1110] + _newu1110)
+        _F2110 = np.vstack([_F110] + _newF110)
+        _top110 = np.argsort(-_F2110, axis=1)[:,:4]
+        _J2110 = np.array(_bones110)[_top110]
+        _W2110 = np.take_along_axis(_F2110, _top110, 1)
+        _W2110 /= _W2110.sum(1, keepdims=True)
+        _J2110[:len(_p110)] = _j110
+        _W2110[:len(_p110)] = _w110
+        _mp110["attributes"]["POSITION"] = add_acc(
+            (_P2110 / 1000.0).astype("f4"), "VEC3", 5126)
+        _mp110["attributes"]["NORMAL"] = add_acc(
+            _N2110.astype("f4"), "VEC3", 5126)
+        _mp110["attributes"]["COLOR_0"] = add_acc(
+            _C2110.astype("f4"), "VEC3", 5126)
+        _mp110["attributes"]["TEXCOORD_0"] = add_acc(
+            _U0110.astype("f4"), "VEC2", 5126)
+        _mp110["attributes"]["TEXCOORD_1"] = add_acc(
+            _U1110.astype("f4"), "VEC2", 5126)
+        _jct110 = g["accessors"][
+            _mp110["attributes"]["JOINTS_0"]]["componentType"]
+        _jdt110 = {5121: "u1", 5123: "u2", 5125: "u4"}[_jct110]
+        _mp110["attributes"]["JOINTS_0"] = add_acc(
+            _J2110.astype(_jdt110), "VEC4", _jct110)
+        _mp110["attributes"]["WEIGHTS_0"] = add_acc(
+            _W2110.astype("f4"), "VEC4", 5126)
+        for _ti110, _t110 in enumerate(_mp110["targets"]):
+            _D2110 = np.vstack([_dl110[_ti110]] + _newd110[_ti110])
+            _t110["POSITION"] = add_acc(
+                (_D2110 / 1000.0).astype("f4"), "VEC3", 5126)
+        _mp110["indices"] = add_acc(
+            _alltr110.ravel().astype("u4"), "SCALAR", 5125)
+        print("TEMPLE_RETOPO deleted", int(_del110.sum()),
+              "verts", len(_p110), "->", len(_P2110),
+              "tris", len(_tr110), "->", len(_alltr110))
+
+
+if E("TEMPLE_RETOPO", 1.0):
+    _temple_retopo110()
+
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

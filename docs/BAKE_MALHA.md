@@ -3436,3 +3436,28 @@ lateral 0,02 dobra 90/2,48 shaft_r 28,53, testes 7/7.
 Residual: slab rosa boca.fonte repouso, selo funda
 assimetrico/notch, pontos sob olho, placa traseira perfil.
 Sem S25, 0.1 aberto.
+
+TEMPLE_RETOPO (2026-12-26 placa-perfil4 sobre c9542ac,
+Lucas: perfil feio, testa larga, redondinha sem bochechuda).
+Dono: placa traseira/temporal do perfil blow = cascas
+comp1/2 (x+-54..65 y1632-1690 z34-72, cor escura) + comp0
+lateral sobrepostas com dobras acima da grade SIDE_JAW.
+Bloco final fix_face_source_005hf.py: apaga tris
+|x|>=48 y1632-1696 z30-90 (6176) e costura grade
+y1626-1702/z24-96 casca unica por lado, x MLS sigma 7
+cascas 0/1/2/6/8, arco temporal inset 7mm + bochecha alta
+3mm (testa nao larga, largura maxima preservada), cor so
+de comp0/6/8 (comp1/2 = mancha cinza), heranca kNN,
+normais 0,4 herdada, borda -2 feather 8. Rejeitadas:
+harmonizar skin.face.004 (0,04%), apagar cascas <100
+(buracos), inset dose (esqueletico), grade queixo ao
+pescoco (coluna/espinho), jaw11/cheek4 (igual). GLB
+`1ddfefff`; gate A=0,22 rebake default byte-identico e
+HF_TEMPLE_RETOPO=0 reproduz `74adb327` (c9542ac) cmp
+limpo. Diff>12: blow perfil media 1,83% funda 1,78%
+retirada 1,62%, neutra frente 0,15% 3-4 0,37%, opening
+0,00%. Medidas funda 151,0 media 104,7 retirada 45,9
+lateral 0,02 dobra 90/2,48 shaft_r 28,53, testes 7/7.
+Residual: boca slab repouso, notch preto funda, pontos
+sob olho, placa inferior perfil/franja sob mandibula.
+Sem S25, 0.1 aberto.
