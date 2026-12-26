@@ -10094,6 +10094,98 @@ if E("JAW_OVAL2", 1.0):
               "disp_max_mm", round(float(_disp116.max()), 1))
 
 
+# PROFILE_SURFACE (2026-12-26 placa-perfil sobre 7478dbf, Lucas:
+# rosto muito estranho, nao redondo, queixo/mandibula desconectados;
+# ordem ampliada: superficie unica coerente + selo/contato HyperDeep).
+# Sonda pos-drive: sem cabelo (cabelo+hair) a placa lateral PIORA --
+# dono skin.face.003, nao cabelo. Medido: xmax(z) plato 57-59 mm de
+# z40 a z100 (parede lateral chata frente-tras = placa palida no
+# perfil), base da mandibula horizontal, canto traseiro quadrado.
+# Campo analitico continuo sobre a casca (superficie unica, sem
+# escada): (1) xmax vira convexo em z -- pico z~55 intacto (oval
+# frontal preservado), frente z>70 recolhe ate -20% em z110,
+# tras z<35 recolhe ate -12% em z0; bochecha vira volume redondo
+# que vira p/ a boca/testa em vez de parede. (2) underside traseira
+# da mandibula sobe +16 mm (diagonal queixo->orelha, sem plato
+# horizontal). (3) parede frontal lateral recua 8 mm em z (testa/
+# bochecha frontal em curva, centro/boca.fonte intocados).
+# boca.fonte/lips/mouth/olho intocados; selo/bochecha contato
+# runtime; queixo nao avanca nem alarga. HF_PROFILE_SURFACE=0
+# reproduz 7478dbf (915cc37d).
+if E("PROFILE_SURFACE", 1.0):
+    _dose117 = E("PROFILE_SURFACE_DOSE", 1.0)
+    for _mp117 in g["meshes"][HEAD]["primitives"]:
+        _mn117 = g["materials"][_mp117["material"]].get(
+            "name", "") if "material" in _mp117 else ""
+        if _mn117 not in ("skin.face.003", "skin.face.004",
+                          "rosto.blush"):
+            continue
+        _p117 = acc(_mp117["attributes"]["POSITION"]).astype(np.float64)
+        _mm117 = _p117 * 1000.0
+        _orig117 = _mm117.copy()
+        _ax117 = np.abs(_orig117[:, 0])
+        _band117 = (ss(1542, 1575, _orig117[:, 1])
+                    * (1 - ss(1695, 1730, _orig117[:, 1])))
+        _side117 = ss(22, 42, _ax117)
+        _taper117 = (0.20 * ss(68, 110, _orig117[:, 2])
+                     + 0.12 * (1 - ss(0, 38, _orig117[:, 2])))
+        _mm117[:, 0] = _orig117[:, 0] * (
+            1 - _dose117 * _taper117 * _side117 * _band117)
+        # silhueta do perfil (dose x sozinha leu sutil 0,46%:
+        # camera de perfil ve contorno z/y, nao largura)
+        _mm117[:, 1] += (30.0 * _dose117
+                         * (1 - ss(20, 100, _orig117[:, 2]))
+                         * ss(15, 35, _ax117)
+                         * (1 - ss(1548, 1592, _orig117[:, 1])))
+        _mm117[:, 1] += (6.0 * _dose117
+                         * ss(70, 100, _orig117[:, 2])
+                         * (1 - ss(25, 45, _ax117))
+                         * (1 - ss(1545, 1575, _orig117[:, 1])))
+        _mm117[:, 2] -= _dose117 * (
+            14.0 * ss(1650, 1720, _orig117[:, 1])
+            * ss(70, 110, _orig117[:, 2])
+            + 10.0 * ss(85, 120, _orig117[:, 2])
+            * ss(20, 40, _ax117)
+            * ss(1590, 1625, _orig117[:, 1])
+            * (1 - ss(1645, 1680, _orig117[:, 1])))
+        _p2117 = _mm117 / 1000.0
+        _disp117 = np.linalg.norm(_mm117 - _orig117, axis=1)
+        write_acc(_mp117["attributes"]["POSITION"], _p2117.astype("f4"))
+        if "indices" in _mp117 and "NORMAL" in _mp117["attributes"]:
+            _idx117 = acc(_mp117["indices"]).ravel().astype(np.int64)
+            _fn117 = np.cross(_p2117[_idx117[1::3]] - _p2117[_idx117[0::3]],
+                              _p2117[_idx117[2::3]] - _p2117[_idx117[0::3]])
+            _nn117 = np.zeros_like(_p2117)
+            np.add.at(_nn117, _idx117[0::3], _fn117)
+            np.add.at(_nn117, _idx117[1::3], _fn117)
+            np.add.at(_nn117, _idx117[2::3], _fn117)
+            _ln117 = np.linalg.norm(_nn117, axis=1, keepdims=True)
+            _nn117 /= np.maximum(_ln117, 1e-12)
+            _on117 = acc(_mp117["attributes"]["NORMAL"]).astype(np.float64)
+            _use117 = (_ln117[:, 0] > 1e-9) & (_disp117 > 0.3)
+            _on117[_use117] = _nn117[_use117]
+            write_acc(_mp117["attributes"]["NORMAL"], _on117.astype("f4"))
+        print("PROFILE_SURFACE", _mn117, "xmax",
+              round(float(np.abs(_orig117[:, 0]).max()), 1), "->",
+              round(float(np.abs(_mm117[:, 0]).max()), 1),
+              "disp_max_mm", round(float(_disp117.max()), 1))
+
+    # mechas laterais (mesh5 prim2/3): slab preto sob a mandibula
+    # no blow cobre a diagonal nova; recua p/ tras da mandibula
+    # (ref: cabelo atras da bochecha, mandibula visivel), mais embaixo.
+    for _mp117 in g["meshes"][5]["primitives"][2:4]:
+        _p117 = acc(_mp117["attributes"]["POSITION"]).astype(np.float64)
+        _mm117 = _p117 * 1000.0
+        _orig117 = _mm117.copy()
+        _low117 = 1 - ss(1580, 1680, _orig117[:, 1])
+        _mm117[:, 2] -= _dose117 * (10.0 + 26.0 * _low117)
+        _mm117[:, 0] = _orig117[:, 0] * (1 + 0.06 * _dose117 * _low117)
+        write_acc(_mp117["attributes"]["POSITION"],
+                  (_mm117 / 1000.0).astype("f4"))
+        print("PROFILE_SURFACE mecha", "disp_max_mm",
+              round(float(np.linalg.norm(_mm117 - _orig117, axis=1).max()), 1))
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

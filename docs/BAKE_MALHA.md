@@ -3613,3 +3613,30 @@ opening 0,00%. Medidas funda 151,0 media 104,7 retirada
 placa lateral da bochecha perfil, slab cabelo sob
 mandibula, boca slab repouso, notch funda, pontos sob
 olho, selo assimetrico/disco. Sem S25, 0.1 aberto.
+
+PROFILE_SURFACE (2026-12-26 placa-perfil sobre 7478dbf, Lucas
+autorizou a ponta e ampliou: rosto muito estranho, melhorar a
+forma como for preciso, superficie unica + selo/contato
+HyperDeep). Sondas pos-drive: sem cabelo a placa lateral piora
+(dono skin.face.003); slab preto sob a mandibula no blow e
+mecha lateral (mesh5 prim2/3). Medido: xmax(z) plato 57-59 mm
+z40-100 (parede chata), base da mandibula horizontal. Bloco
+final fix_face_source_005hf.py, campo continuo: xmax convexo
+em z (pico z55 intacto, frente -20% z110, tras -12% z0),
+underside da mandibula sobe 30 mm p/ tras (diagonal
+queixo->orelha), testa recua 14 mm, parede frontal lateral
+recua 10 mm, mechas laterais recuam 10-36 mm p/ tras da
+mandibula. boca.fonte/olho intocados, selo/contato runtime,
+queixo nao avanca nem alarga. Variantes: so-x dose1,0/2,2
+sutil (0,46/0,84% perfil, camera ve contorno z/y) rejeitadas;
+dose1,5 flap palido sob orelha rejeitada; v3 entrou. GLB
+`adebb41b`; gate A=0,22 rebake default byte-identico e
+HF_PROFILE_SURFACE=0 reproduz `915cc37d` (7478dbf) cmp limpo.
+Diff>12: neutra frente 1,04% perfil 2,25% 3-4 1,54%, media
+frente 1,69% perfil 3,26%, funda frente 1,82% perfil 2,66%,
+retirada perfil 2,91%, raio-X 1,71%, opening 0,00%. Medidas
+funda 151,0 media 104,7 retirada 45,9 lateral 0,02 dobra
+90/2,48 shaft_r 28,53, testes 7/7 FAILURES 0. Residual:
+placa palida segue (menor), boca slab repouso, notch funda,
+pontos sob olho, selo assimetrico/disco, flap/orelha exposta
+no perfil neutro. Sem S25, 0.1 aberto.
