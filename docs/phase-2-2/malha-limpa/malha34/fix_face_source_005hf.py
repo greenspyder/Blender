@@ -6997,6 +6997,101 @@ if E("FINGER_FILL", 1.0):
               round(float(np.linalg.norm(_disp80, axis=1).max()
                           * 1000), 1))
 
+# WAIST_SMOOTH (2026-12-26 noite local sobre 84ff071, Lucas:
+# espinhos cintura opening). Sonda skinning CPU na pose opening:
+# arestas 5-7,8x na faixa y1,12-1,16 mistura pelvis/spine/thigh
+# (peso descontínuo entre vizinhos = triângulo-espinho sobre a
+# banda). Mecanismo: suaviza pesos no grafo da malha na faixa
+# cintura/quadril (y0,88-1,24, |x|<=0,21, dominante
+# pelvis/spine/ass/thigh), alpha 0,7 x12 iter, top4
+# renormalizado; contato segue runtime, forma/silhueta intactas.
+# Variantes: faixa estreita 0,85x20 espinho some mas faceta;
+# larga 0,85x20 idem; 0,7x12 entrou (opening tras diff 0,50%,
+# perfil 0,54%, resto da folha ~0, medidas intactas).
+# HF_WAIST_SMOOTH=0 reproduz 84ff071 (e5f69428).
+if E("WAIST_SMOOTH", 1.0):
+    import collections as _col81
+    _al81 = E("WAIST_SMOOTH_ALPHA", 0.7)
+    _it81 = int(E("WAIST_SMOOTH_ITERS", 12))
+    _names81 = [g["nodes"][_j81].get("name", "")
+                for _j81 in g["skins"][0]["joints"]]
+    _allow81 = np.array([
+        any(_s81 in _n81 for _s81 in ("pelvis", "spine", "ass",
+                                      "thigh", "root"))
+        and not any(_s81 in _n81 for _s81 in (
+            "hand", "forearm", "upper_arm", "shoulder", "breast",
+            "neck", "head"))
+        for _n81 in _names81])
+    for _mp81 in g["meshes"][3]["primitives"][:2]:
+        _mn81 = g["materials"][_mp81["material"]].get("name", "") \
+            if "material" in _mp81 else ""
+        if _mn81 != "skin.001":
+            continue
+        _p81 = acc(_mp81["attributes"]["POSITION"]).astype(np.float64)
+        _J81 = acc(_mp81["attributes"]["JOINTS_0"])
+        _W81 = acc(_mp81["attributes"]["WEIGHTS_0"])
+        _J81i = _J81.astype(int)
+        _W81f = _W81.astype(np.float64)
+        _i81 = acc(_mp81["indices"]).ravel().reshape(-1, 3).astype(int)
+        _band81 = ((_p81[:, 1] >= 0.88) & (_p81[:, 1] <= 1.24)
+                   & (np.abs(_p81[:, 0]) <= 0.21))
+        _dom81 = _J81i[np.arange(len(_p81)), _W81f.argmax(1)]
+        _band81 &= _allow81[_dom81]
+        _adj81 = [set() for _ in range(len(_p81))]
+        for _a81, _b81, _c81 in _i81:
+            _adj81[_a81].update((_b81, _c81))
+            _adj81[_b81].update((_a81, _c81))
+            _adj81[_c81].update((_a81, _b81))
+        _cur81 = [dict(zip(_J81i[_i].tolist(), _W81f[_i].tolist()))
+                  for _i in range(len(_p81))]
+        _bidx81 = np.where(_band81)[0]
+        for _ in range(_it81):
+            _nxt81 = list(_cur81)
+            for _i in _bidx81:
+                _nb81 = [_cur81[_j] for _j in sorted(_adj81[_i])]
+                if not _nb81:
+                    continue
+                _avg81 = _col81.Counter()
+                for _dd81 in _nb81:
+                    for _k81, _v81 in _dd81.items():
+                        if _allow81[_k81]:
+                            _avg81[_k81] += _v81 / len(_nb81)
+                _s81 = sum(_avg81.values())
+                if _s81 <= 0:
+                    continue
+                _mix81 = _col81.Counter()
+                for _k81, _v81 in _cur81[_i].items():
+                    _mix81[_k81] += _v81 * (1 - _al81)
+                _tot81 = sum(_cur81[_i].values())
+                for _k81, _v81 in _avg81.items():
+                    _mix81[_k81] += _v81 / _s81 * _al81 * _tot81
+                _nxt81[_i] = dict(_mix81)
+            _cur81 = _nxt81
+        _J81o, _W81o = _J81i.copy(), _W81f.copy()
+        _chg81 = 0
+        for _i in _bidx81:
+            _items81 = sorted(_cur81[_i].items(),
+                              key=lambda kv: (-kv[1], kv[0]))[:4]
+            _s81 = sum(_v for _, _v in _items81)
+            if _s81 <= 0:
+                continue
+            _nj81 = [_k for _k, _ in _items81] + \
+                [_items81[0][0]] * (4 - len(_items81))
+            _nw81 = [_v / _s81 for _, _v in _items81] + \
+                [0.0] * (4 - len(_items81))
+            _old81 = dict(zip(_J81i[_i].tolist(), _W81f[_i].tolist()))
+            if max(abs(_old81.get(_k, 0) - _v)
+                   for _k, _v in zip(_nj81, _nw81)) > 0.01:
+                _chg81 += 1
+            _J81o[_i], _W81o[_i] = _nj81, _nw81
+        write_acc(_mp81["attributes"]["JOINTS_0"],
+                  _J81o.astype(_J81.dtype))
+        write_acc(_mp81["attributes"]["WEIGHTS_0"],
+                  _W81o.astype(_W81.dtype))
+        print("WAIST_SMOOTH", _mn81, "alpha", _al81, "iters", _it81,
+              "faixa", int(_band81.sum()), "alterados", _chg81)
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

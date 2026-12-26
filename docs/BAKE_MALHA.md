@@ -2666,6 +2666,23 @@ intactas, testes 7/7. Residual: disco/selo funda, placa
 lateral da bochecha no perfil, espinhos cintura, prateleira
 bunda, maos ainda espalhadas. Sem S25.
 
+**WAIST_SMOOTH (2026-12-26 noite local sobre `84ff071`, Lucas:
+espinhos cintura opening):** sonda skinning CPU na pose opening
+mediu arestas 5-7,8x na faixa y1,12-1,16 (mistura
+pelvis/spine/thigh descontínua entre vizinhos = triângulo-
+espinho sobre a banda). Bloco final: suaviza pesos no grafo da
+malha na faixa cintura/quadril (y0,88-1,24, |x|<=0,21,
+dominante pelvis/spine/ass/thigh), alpha 0,7 x12 iter, top4
+renormalizado; forma/silhueta intactas, contato runtime.
+Variantes 0,85x20 (faixa estreita/larga) tiram o espinho mas
+facetam o topo da banda. -> GLB `f2adf29e`; gate rebake A=0,22
+byte-identico, `HF_WAIST_SMOOTH=0` reproduz `e5f69428`
+(`84ff071`). Folha: espinhos da cintura somem na opening (diff
+tras 0,81%, perfil 0,30%, resto ~0), sulco/vagina intactos.
+Medidas intactas, testes 7/7. Residual: disco/selo funda,
+placa perfil, coxa amassada, prateleira bunda, maos
+espalhadas. Sem S25.
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:
