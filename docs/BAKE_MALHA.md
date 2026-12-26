@@ -2863,6 +2863,30 @@ rosto ainda nao redondo, prateleira opening, mancha coxa,
 maos espalhadas. Sem S25, 0.1 aberto.
 
 
+
+**CHEEK_ARC (2026-12-26 noite local sobre `46cdd5d`, Lucas:
+rosto nao redondo, desenho alvo bochecha larga baixa arco
+convexo; fila rosto redondo conjunto pos-FACE_SHORT):** medido
+meia-largura bochecha y1620:74,5 boca y1580:60 mandibula
+y1560:51,7 queixo y1548:33 -- contorno reto convergente
+(trapezoide). Remap multiplicativo em x pico y1595 sigma40
+amp0,20, zero olho/testa/fundo do queixo; `boca.fonte`/lips/
+mouth/dentes/lingua/canal nao movem nem recolore, contato
+runtime intacto, blush conforma, `skin.face.004` 0,6x, slab
+lateral cabelo 0,5x, normais recalculadas. Variantes base
+limpa: 0,14/1578/36 menor, 0,20/1578/36 bojo baixo,
+0,20/1595/40 vence (diff neutra frente 1,32% 3/4 1,66% media
+frente 2,83% funda frente 3,51% perfil 2,11% opening 0,00%).
+-> GLB `c0b6642e`; gate rebake A=0,22 byte-identico,
+`HF_CHEEK_ARC=0` reproduz `4c3b9f70` (`46cdd5d`) byte-identico.
+Medidas intactas (funda 151,0 media 104,7 retirada 45,9
+lateral 0,05 dobra 90/2,49 shaft_r 28,9), testes 7/7.
+Residual: disco/selo funda, placa bochecha perfil blow, boca
+repouso slab, orelha palida 3/4, rosto ainda nao redondo,
+prateleira opening, mancha coxa, maos espalhadas. Sem S25,
+0.1 aberto.
+
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:

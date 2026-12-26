@@ -7420,6 +7420,73 @@ if E("FACE_SHORT", 1.0):
             print("FACE_SHORT cabelo mesh", _hm88)
 
 
+# CHEEK_ARC (2026-12-26 noite local sobre 46cdd5d, Lucas: rosto
+# nao redondo, desenho alvo bochecha larga baixa arco convexo p/
+# queixo pequeno; fila rosto redondo conjunto pos-FACE_SHORT).
+# Medido pos-FACE_SHORT skin.face.003 meia-largura: bochecha
+# y1620:74,5 boca y1580:60 mandibula y1560:51,7 queixo y1548:33
+# -- contorno reto convergente (trapezoide), alvo e arco convexo
+# com o mais largo baixo. Silhueta = malha fonte: remap
+# multiplicativo em x, pico y1595 sigma40 amp0,20, zero no olho/
+# testa e no fundo do queixo (ss1528-1552); centro x~0 quase nao
+# desloca, boca.fonte/lips/mouth/dentes/lingua/canal nao movem
+# nem recolore, selo/contato runtime intactos, massa soma sem
+# sumir; blush conforma, skin.face.004 0,6x, slab lateral do
+# cabelo 0,5x, normais da pele recalculadas. Variantes da base
+# limpa: 0,14/1578/36 ganho menor, 0,20/1578/36 bojo baixo,
+# 0,20/1595/40 vence (diff neutra frente 1,32% 3/4 1,66% media
+# frente 2,83% funda frente 3,47% perfil 2,08% opening 0,00%).
+# HF_CHEEK_ARC=0 reproduz 46cdd5d (4c3b9f70).
+if E("CHEEK_ARC", 1.0):
+    _amp89 = E("CHEEK_ARC_AMP", 0.20)
+    _yc89 = E("CHEEK_ARC_YC", 1595.0)
+    _sig89 = E("CHEEK_ARC_SIG", 40.0)
+    def _field89(_mm):
+        return _amp89 * np.exp(-((_mm[:, 1] - _yc89) / _sig89) ** 2) \
+            * ss(1528.0, 1552.0, _mm[:, 1])
+    for _mi89, _mesh89 in enumerate(g["meshes"]):
+        for _mp89 in _mesh89["primitives"]:
+            _mn89 = g["materials"][_mp89["material"]].get("name", "") \
+                if "material" in _mp89 else ""
+            _k89 = 0.0
+            if _mi89 == HEAD and _mn89 in ("skin.face.003",
+                                           "rosto.blush"):
+                _k89 = 1.0
+            elif _mi89 == HEAD and _mn89 == "skin.face.004":
+                _k89 = 0.6
+            elif _mn89 == "rosto.cabelo.mint":
+                _pb89 = acc(_mp89["attributes"]["POSITION"]) * 1000.0
+                if np.abs(_pb89[:, 0]).min() > 50.0 \
+                        and _pb89[:, 1].max() < 1760.0:
+                    _k89 = 0.5
+            if not _k89:
+                continue
+            _p89 = acc(_mp89["attributes"]["POSITION"]).astype(np.float64)
+            _mm89 = _p89 * 1000.0
+            _dx89 = _mm89[:, 0] * _k89 * _field89(_mm89)
+            _p89[:, 0] += _dx89 / 1000.0
+            write_acc(_mp89["attributes"]["POSITION"],
+                      _p89.astype("f4"))
+            if _mn89 == "skin.face.003" and "indices" in _mp89:
+                _idx89 = acc(_mp89["indices"]).ravel().astype(np.int64)
+                _fn89 = np.cross(_p89[_idx89[1::3]] - _p89[_idx89[0::3]],
+                                 _p89[_idx89[2::3]] - _p89[_idx89[0::3]])
+                _nn89 = np.zeros_like(_p89)
+                np.add.at(_nn89, _idx89[0::3], _fn89)
+                np.add.at(_nn89, _idx89[1::3], _fn89)
+                np.add.at(_nn89, _idx89[2::3], _fn89)
+                _ln89 = np.linalg.norm(_nn89, axis=1, keepdims=True)
+                _nn89 /= np.maximum(_ln89, 1e-12)
+                _on89 = acc(_mp89["attributes"]["NORMAL"]).astype(np.float64)
+                _use89 = _ln89[:, 0] > 1e-9
+                _on89[_use89] = _nn89[_use89]
+                write_acc(_mp89["attributes"]["NORMAL"],
+                          _on89.astype("f4"))
+                print("CHEEK_ARC normals", int(_use89.sum()))
+            print("CHEEK_ARC", _mi89, _mn89, "k", _k89,
+                  "dxmax_mm", round(float(np.abs(_dx89).max()), 1))
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
