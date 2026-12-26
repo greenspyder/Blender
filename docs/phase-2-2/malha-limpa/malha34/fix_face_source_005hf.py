@@ -7228,6 +7228,55 @@ if E("EYE_SEAT", 1.0):
             print("EYE_SEAT cor", _mn84, "moved", int((_w84 > 0.05).sum()))
 
 
+# HAIR_SLAB (2026-12-26 noite local sobre c6a1078, Lucas: rosto
+# horrivel/amassado, desenho alvo distante, slab de cabelo).
+# Medido: placa retangular escura no topo da cabeca = escalpo
+# skin.face.003 y>1755 z121 a frente do cabelo z109-114 (cor
+# 0,168/0,138/0,201); faixa reta da franja = prim1 HAIRF
+# (406v, x+-75 y1688-1808) cobrindo a franja em ponta da massa
+# prim0 (borda y1689 centro, 1700-1715 laterais). Sonda
+# esconder-um-a-um: sem prim1 a ponta aparece como o alvo;
+# perfil identico. Bloco final: prim1 afunda 250 mm (some),
+# escalpo recua 35 mm atras do cabelo (campo y1742-1785,
+# z55-95, |x|<62-80), ponta central da franja prim0 desce
+# 22 mm (gaussiana x sig42, so borda frontal) encurtando a
+# testa sem cobrir olho/sobrancelha lateral. boca.fonte/lips/
+# olho/queixo nao movem, contato runtime intacto.
+# HF_HAIR_SLAB=0 reproduz c6a1078 (98d964c0).
+if E("HAIR_SLAB", 1.0):
+    _scalp85 = E("HAIR_SLAB_SCALP_MM", 35.0)
+    _tip85 = E("HAIR_SLAB_TIP_MM", 22.0)
+    for _hi85, _mp85 in enumerate(g["meshes"][HAIRF]["primitives"]):
+        _p85 = acc(_mp85["attributes"]["POSITION"]).astype(np.float64)
+        _mm85 = _p85 * 1000.0
+        if _hi85 == 1:
+            _p85[:, 2] -= 0.250
+            write_acc(_mp85["attributes"]["POSITION"], _p85.astype("f4"))
+            print("HAIR_SLAB prim1 franja placa afunda 250 mm")
+        elif _hi85 == 0:
+            _w85 = (np.exp(-0.5 * (_mm85[:, 0] / 42.0) ** 2)
+                    * ss(95.0, 130.0, _mm85[:, 2])
+                    * (1.0 - ss(1715.0, 1760.0, _mm85[:, 1]))
+                    * ss(1660.0, 1690.0, _mm85[:, 1]))
+            _p85[:, 1] -= _tip85 / 1000.0 * _w85
+            write_acc(_mp85["attributes"]["POSITION"], _p85.astype("f4"))
+            print("HAIR_SLAB ponta franja desce", _tip85, "mm moved",
+                  int((_w85 > 0.05).sum()))
+    for _mp85 in g["meshes"][HEAD]["primitives"]:
+        _mn85 = g["materials"][_mp85["material"]].get("name", "") \
+            if "material" in _mp85 else ""
+        if _mn85 == "skin.face.003":
+            _p85 = acc(_mp85["attributes"]["POSITION"]).astype(np.float64)
+            _mm85 = _p85 * 1000.0
+            _w85 = (ss(1742.0, 1785.0, _mm85[:, 1])
+                    * ss(55.0, 95.0, _mm85[:, 2])
+                    * (1.0 - ss(62.0, 80.0, np.abs(_mm85[:, 0]))))
+            _p85[:, 2] -= _scalp85 / 1000.0 * _w85
+            write_acc(_mp85["attributes"]["POSITION"], _p85.astype("f4"))
+            print("HAIR_SLAB escalpo recua", _scalp85, "mm moved",
+                  int((_w85 > 0.05).sum()))
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

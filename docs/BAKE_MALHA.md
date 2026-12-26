@@ -2768,6 +2768,31 @@ repouso slab, slab cabelo, prateleira opening, mancha coxa,
 maos espalhadas. Sem S25, 0.1 aberto.
 
 
+**HAIR_SLAB (2026-12-26 noite local sobre `c6a1078`, Lucas:
+rosto horrivel/amassado, desenho alvo distante, slab de
+cabelo):** medido placa retangular escura no topo da cabeca
+= escalpo `skin.face.003` y>1755 z121 a frente do cabelo
+z109-114 (cor 0,168/0,138/0,201); faixa reta da franja =
+prim1 HAIRF (406v, x+-75 y1688-1808) cobrindo a franja em
+ponta da massa prim0 (borda y1689 centro, 1700-1715
+laterais). Sonda esconder-um-a-um: sem prim1 a ponta
+aparece como o alvo, perfil identico. Bloco final no fix:
+prim1 afunda 250 mm, escalpo recua 35 mm atras do cabelo
+(campo y1742-1785), ponta central da franja prim0 desce
+22 mm encurtando a testa sem cobrir olho; `boca.fonte`/
+lips/olho/queixo nao movem. Variantes: so escalpo com
+prim1 = faixa reta fica; ponta sem descer = testa longa;
+conjunto vence (diff neutra frente 1,46% 3/4 1,30%, media
+frente 1,88%, funda frente 1,79%, opening 0,00%). ->
+GLB `3fe300d8`; gate rebake A=0,22, `HF_HAIR_SLAB=0`
+reproduz `98d964c0` (`c6a1078`) byte-identico. Medidas
+intactas (funda 151,0 media 104,7 retirada 45,9 lateral
+0,05 dobra 90/2,49 shaft_r 28,9), testes 7/7. Residual:
+disco/selo funda, placa bochecha perfil blow, boca repouso
+slab, mechas laterais jagged, prateleira opening, mancha
+coxa, maos espalhadas. Sem S25, 0.1 aberto.
+
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:
