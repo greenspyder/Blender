@@ -8613,6 +8613,62 @@ if E("CHEEK_NORMAL_FIX", 1.0) or E("CHEEK_MORPH_SMOOTH", 0.0):
                           (_Dn104 / 1000.0).astype("f4"))
 
 
+# FRINGE_ARC2 (2026-12-26, Lucas: testa larga, reduzir sem perder
+# redondo; taper de tempora le 0,26% porque cabelo cobre -- testa
+# exposta e definida pela borda da franja). Medido na fonte
+# d341e74 (c81c12ab): borda inferior da franja prim0 centro
+# y1653 (na sobrancelha y1658-1665), x+-35 y1670, x+-55 y1680,
+# x+-70 y1690 -- vao de testa exposta cresce pra lateral
+# (triangulos palidos entre mecha central rombuda e mechas
+# laterais longe, prim2/3 topo interno x+-50 y1727). Mecanismo:
+# arco de borda autorado -- franja lateral desce ate perto da
+# sobrancelha (campo suave em y, morre no domo), mechas laterais
+# fecham a tempora (dentro+baixo no topo interno), ponta central
+# afunila o trapezio. So cabelo; pele/olho/sobrancelha/boca/
+# queixo/contato intocados. HF_FRINGE_ARC2=0 reproduz d341e74.
+if E("FRINGE_ARC2", 1.0):
+    _dose105 = E("FRINGE_ARC2_MM", 16.0)
+    _lock105 = E("FRINGE_ARC2_LOCK_MM", 8.0)
+    _point105 = E("FRINGE_ARC2_POINT_MM", 5.0)
+    for _pi105, _mp105 in enumerate(
+            g["meshes"][HAIRF]["primitives"]):
+        _mn105 = g["materials"][_mp105["material"]].get(
+            "name", "") if "material" in _mp105 else ""
+        if _mn105 != "rosto.cabelo.mint" or _pi105 == 1:
+            continue
+        _mm105 = acc(_mp105["attributes"]["POSITION"]).astype(
+            np.float64) * 1000.0
+        _ax105 = np.abs(_mm105[:, 0])
+        _new105 = _mm105.copy()
+        if _pi105 == 0:
+            _band105 = (ss(1642.0, 1658.0, _mm105[:, 1])
+                        * (1 - ss(1722.0, 1762.0, _mm105[:, 1]))
+                        * ss(68.0, 94.0, _mm105[:, 2]))
+            _amp105 = (ss(16.0, 34.0, _ax105)
+                       * (1 - 0.55 * ss(58.0, 80.0, _ax105)))
+            _new105[:, 1] -= _dose105 * _amp105 * _band105
+            _new105[:, 1] -= _point105 \
+                * (1 - ss(2.0, 17.0, _ax105)) * _band105
+            _new105[:, 1] += 0.35 * _point105 * np.exp(
+                -((_ax105 - 21.0) / 7.0) ** 2) * _band105
+        else:
+            _w105 = (ss(1648.0, 1696.0, _mm105[:, 1])
+                     * (1 - ss(1736.0, 1776.0, _mm105[:, 1]))
+                     * ss(38.0, 68.0, _mm105[:, 2])
+                     * (1 - ss(84.0, 104.0, _ax105)))
+            _new105[:, 0] -= np.sign(_mm105[:, 0]) \
+                * _lock105 * _w105
+            _new105[:, 1] -= 0.75 * _lock105 * _w105
+        print("FRINGE_ARC2 prim", _pi105, "verts",
+              int((np.linalg.norm(_new105 - _mm105, axis=1)
+                   > 0.5).sum()), "disp max mm",
+              round(float(np.linalg.norm(
+                  _new105 - _mm105, axis=1).max()), 1))
+        write_acc(_mp105["attributes"]["POSITION"],
+                  (_new105 / 1000.0).astype("f4"))
+        _recompute_normals101(_mp105)
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

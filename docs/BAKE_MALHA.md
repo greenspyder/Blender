@@ -3241,6 +3241,33 @@ linhas bigode, labio prateleira boca.fonte, anel side
 -13,5, orelha palida, opening prateleira/maos. Sem S25,
 0.1 aberto.
 
+FRINGE_ARC2 (2026-12-26, Lucas: testa larga reduzir sem perder
+redondo; taper de tempora le 0,26% porque cabelo cobre -- testa
+exposta e definida pela borda da franja). Medido em d341e74
+(c81c12ab): borda inferior da franja centro y1653 (na
+sobrancelha y1658-1665), x+-35 y1670, x+-55 y1680, x+-70 y1690
+-- vao de testa exposta cresce pra lateral, triangulos palidos
+entre mecha central rombuda e mechas laterais longe (topo
+interno x+-50 y1727). Mecanismo no bloco final do fix, so
+cabelo: arco de borda autorado desce a franja lateral 16 mm
+ate perto da sobrancelha (campo suave em y, morre no domo),
+mechas laterais fecham a tempora (8 mm dentro + 6 baixo no
+topo interno), ponta central -5 mm afunila o trapezio.
+Pele/olho/sobrancelha/boca/queixo (sem realargar)/contato
+intocados. Doses HF_FRINGE_ARC2_MM/_LOCK_MM/_POINT_MM; dose
+forte 22/12/7 pesa na sobrancelha/olho (capacete) -- teto.
+GLB `47b88a50`; gate A=0,22 rebake default byte-identico e
+HF_FRINGE_ARC2=0 reproduz `c81c12ab` (d341e74) cmp limpo.
+Diff base->atual neutra frente 3,30% 3/4 3,74%, media frente
+4,09% perfil 3,97%, funda frente 3,81% perfil 3,83%, retirada
+perfil 4,07%, raio-X 2,58%, opening 0,00%; medidas funda
+151,0 media 104,7 retirada 45,9 lateral 0,02 dobra 90/2,48
+shaft_r 28,53, peca dentro invisivel comum e raio-X legivel
+curvando p/ baixo, testes 7/7. Residual: placa geometrica
+perfil blow, linhas bigode, labio prateleira boca.fonte, anel
+side -13,5, orelha palida, opening prateleira/maos. Sem S25,
+0.1 aberto.
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:
