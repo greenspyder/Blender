@@ -6634,6 +6634,63 @@ if E("CHEEK_RECON", 1.0):
               "dymax_mm", round(float(_dy75.max()), 1),
               "moved", int((np.abs(_dz75) > 0.5).sum()))
 
+# FACE_NARROW (2026-12-26 noite local sobre 4fe25d0, Lucas:
+# mascara larga/menor sem arredondar, desenho alvo oval estreito).
+# Medido pos-CHEEK_RECON: skin.face.003 x +-102 mm (205 largo) em
+# y1517-1808; rodadas anteriores somaram massa lateral +X
+# (FACE_MASS/OVAL_BRIDGE/ROUND_FACE/MID_FULL). Silhueta = malha
+# fonte: recolhe o contorno lateral bochecha/mandibula/queixo em
+# -X com pico no terco medio-baixo, testa menos, pescoço fora;
+# boca.fonte/olho/nariz travados (campo zero em |x|<30), blush
+# conforma pelo mesmo campo, slab lateral do cabelo acompanha
+# metade. Bojo frontal +Z opcional no meio da bochecha (volume
+# redondo sem alargar). Morphs de contato intocados (deltas
+# relativos). HF_FACE_NARROW=0 reproduz 4fe25d0 (e7e324aa).
+if E("FACE_NARROW", 1.0):
+    _amp76 = E("FACE_NARROW_MM", 28.0)
+    _bul76 = E("FACE_NARROW_BULGE_MM", 0.0)
+    def _field76(_x, _y, _z):
+        _ax = np.abs(_x)
+        _band = (ss(1496.0, 1536.0, _y)
+                 * (1.0 - 0.55 * ss(1668.0, 1740.0, _y))
+                 * (1.0 - ss(1760.0, 1810.0, _y)))
+        return _amp76 * ss(30.0, 92.0, _ax) * _band \
+            * ss(-30.0, 30.0, _z)
+    for _mi76, _mesh76 in enumerate(g["meshes"]):
+        for _mp76 in _mesh76["primitives"]:
+            _mn76 = g["materials"][_mp76["material"]].get("name", "") \
+                if "material" in _mp76 else ""
+            _k76 = 0.0
+            if _mi76 == HEAD and _mn76 in ("skin.face.003",
+                                           "skin.face.004",
+                                           "rosto.blush"):
+                _k76 = 1.0
+            elif _mn76 == "rosto.cabelo.mint":
+                _pb76 = acc(_mp76["attributes"]["POSITION"]) * 1000.0
+                if np.abs(_pb76[:, 0]).min() > 50.0 \
+                        and _pb76[:, 1].max() < 1760.0:
+                    _k76 = 0.5
+            if not _k76:
+                continue
+            _p76 = acc(_mp76["attributes"]["POSITION"]).astype(np.float64)
+            _mm76 = _p76 * 1000.0
+            _dx76 = -np.sign(_mm76[:, 0]) * _k76 * _field76(
+                _mm76[:, 0], _mm76[:, 1], _mm76[:, 2])
+            _p76[:, 0] += _dx76 / 1000.0
+            _dz76 = np.zeros(len(_p76))
+            if _bul76 and _mn76 == "skin.face.003":
+                _dz76 = _bul76 * np.exp(
+                    -((np.abs(_mm76[:, 0]) - 52.0) / 26.0) ** 2
+                    - ((_mm76[:, 1] - 1612.0) / 42.0) ** 2) \
+                    * ss(60.0, 95.0, _mm76[:, 2])
+                _p76[:, 2] += _dz76 / 1000.0
+            _mp76["attributes"]["POSITION"] = add_acc(
+                _p76.astype("f4"), "VEC3", 5126)
+            print("FACE_NARROW", _mi76, _mn76, "k", _k76,
+                  "dxmax_mm", round(float(np.abs(_dx76).max()), 1),
+                  "dzmax_mm", round(float(_dz76.max()), 1),
+                  "moved", int((np.abs(_dx76) > 0.5).sum()))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

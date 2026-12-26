@@ -2578,6 +2578,22 @@ diff neutra 1,92%, funda frente 5,33%, opening 0,00%.
 Medidas intactas, testes 7/7. Residual: mascara larga, boca
 repouso slab, disco funda, testa palida. Sem S25.
 
+**FACE_NARROW (2026-12-26 noite local sobre `4fe25d0`, Lucas:
+mascara larga, menor sem arredondar):** contorno lateral da
+fonte recolhido -X (silhueta = malha; rodadas anteriores
+somaram massa +X). Medido `skin.face.003` x +-102 mm. Bloco
+final: campo -28 mm max no terco medio-baixo (ss |x| 30-92,
+banda y1496-1810 com testa 0,45x), boca.fonte/olho/nariz
+travados, blush conforma, slab lateral do cabelo 0,5x; bojo
++Z rejeitado (sutil, +0,1% diff). -> GLB `cb7a5f51`; gate
+rebake A=0,22 byte-identico, `HF_FACE_NARROW=0` reproduz
+`e7e324aa` (`4fe25d0`). Folha: rosto menor/oval, olho
+relativamente maior, sem esqueletico; diff neutra 7,26%,
+funda frente 10,86%, opening 0,00%. Medidas intactas
+(funda 151,0/media 104,7/retirada 45,9/lateral 0,05),
+testes 7/7. Residual: disco/selo funda, boca repouso slab,
+testa palida, queixo fundo largo. Sem S25.
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:
