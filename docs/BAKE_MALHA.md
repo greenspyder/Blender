@@ -3005,6 +3005,28 @@ disco/selo funda, boca repouso slab, focinho, orelha palida,
 rosto ainda nao redondo, opening prateleira/linha/coxa/maos.
 Sem S25, 0.1 aberto.
 
+FACE_SLIM + recorte da peca (2026-12-26, julgamentos de Lucas
+sobre `712d981`: "quase la redondinha muito bochechuda",
+"testa larga tambem", "peca totalmente dentro garganta
+invisivel visao comum so raio-x"): campo oval unico
+testa/temporas+bochecha na fonte (banda y1528-1760, lateral
+|x|>34, pico 14 mm, xmax 88,0->74,0, trim frontal bochecha
+0,35x; vS3 20 mm perde o redondo, rejeitada) -> GLB
+`21fb0a9e`; gate A=0,22 rebake default = GLB da arvore,
+`HF_FACE_SLIM=0` reproduz `1ce85412` (`712d981`)
+byte-identico (cmp limpo). Runtime (pose_stage_core, so
+blow): material shader da peca recorta no plano da boca
+(entry/axis do contato) — dentro da garganta nao pinta na
+visao comum (sem disco/flare/lasca), raio-X mostra o cordao
+curvando; margem -8/-20 mm abre casca oca, margem 0 vence;
+`PIECE_CLIP=0` volta, `PIECE_CLIP_MM` ajusta margem. Peca nao
+encolhe, contato segue runtime. Medidas intactas (funda
+151,0 media 104,7 retirada 45,9 lateral 0,05 dobra 90/2,49
+shaft_r 28,87), testes 7/7. Residual: placa perfil blow,
+boca repouso slab, focinho, orelha palida, secao externa
+ainda le disco na frente funda (parte externa real + selo),
+opening prateleira/linha/coxa/maos. Sem S25, 0.1 aberto.
+
 ## Depois de trocar o GLB
 
 - Cache `.godot/imported` segura GLB velho byte-idêntico:

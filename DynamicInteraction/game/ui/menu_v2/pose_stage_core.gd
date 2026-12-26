@@ -565,6 +565,17 @@ var _piece_slider: HSlider = null
 ## Canal interno alvo da peca nesta pose (frente 5): estado medido por
 ## frame (profundidade inserida, lateral, friccao, satisfacao acumulada).
 var _canal_state: Dictionary = {}
+## Peca dentro da garganta invisivel na visao comum (Lucas
+## 2026-12-26): materiais shader da peca (so blow) recortam no
+## plano da boca (entry/axis do contato, _update_canal) — o que
+## passou do plano esta dentro e nao pinta na comum (sem disco/
+## flare/lasca fora da bochecha); no raio-X o cordao fantasma
+## mostra a parte inserida curvando. Fora da boca a peca real
+## segue opaca com o selo labial ao redor da secao. Fisica x
+## pose: contato decide dentro/fora, nada congelado em forma,
+## peca nao encolhe. PIECE_CLIP=0 volta ao material padrao;
+## PIECE_CLIP_MM ajusta a margem do plano (mm, + = mais fundo).
+var _piece_clip_mats: Array = []
 var _canal_wall = null ## parede vaginal por contato (canal_wall.gd)
 var _canal_prev_depth := 0.0
 var _canal_speed := 0.0 ## |d profundidade/dt| suavizada (m/s)
@@ -2581,9 +2592,63 @@ func _override_piece_albedo() -> void:
 			dup.roughness_texture = texs[2]
 			dup.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_RED # brilho molhado revela o relevo sem clarear a glande
 			dup.metallic_specular = 0.65 if not is_tip else 1.0 # wash branco apagava relevo no palco
-			mi.set_surface_override_material(s, dup)
+			if _is_blow_pose() and OS.get_environment("PIECE_CLIP") != "0":
+				mi.set_surface_override_material(s,
+					_piece_clip_material(dup))
+			else:
+				mi.set_surface_override_material(s, dup)
 			n_shaft += 1
 	print("[PoseStage] aparência peça: %d superfície(s) de haste com albedo corrigido" % n_shaft)
+
+
+## Material da peca na blow com recorte no plano da boca
+## (Lucas 2026-12-26): mesmo PBR do override (albedo/veia/
+## normal/roughness/specular), mais discard alem do plano
+## entry+axis do contato — dentro da garganta nao pinta na
+## visao comum, so o cordao do raio-X mostra. Uniforms
+## atualizados em _update_canal; clip_enabled 0 = peca inteira.
+func _piece_clip_material(dup: StandardMaterial3D) -> ShaderMaterial:
+	var sh := Shader.new()
+	sh.code = """shader_type spatial;
+render_mode cull_back;
+uniform vec4 albedo_color : source_color = vec4(1.0);
+uniform sampler2D albedo_texture : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D normal_texture : hint_normal, filter_linear_mipmap, repeat_enable;
+uniform float normal_scale = 1.0;
+uniform sampler2D roughness_texture : filter_linear_mipmap, repeat_enable;
+uniform float roughness = 0.9;
+uniform float specular = 0.5;
+uniform vec3 clip_entry = vec3(0.0);
+uniform vec3 clip_axis = vec3(0.0, 0.0, 1.0);
+uniform float clip_margin = 0.0;
+uniform float clip_enabled = 0.0;
+varying vec3 world_pos;
+void vertex() {
+	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+}
+void fragment() {
+	if (clip_enabled > 0.5
+			&& dot(world_pos - clip_entry, clip_axis) > clip_margin) {
+		discard;
+	}
+	ALBEDO = albedo_color.rgb * texture(albedo_texture, UV).rgb;
+	NORMAL_MAP = texture(normal_texture, UV).rgb;
+	NORMAL_MAP_DEPTH = normal_scale;
+	ROUGHNESS = roughness * texture(roughness_texture, UV).r;
+	SPECULAR = specular;
+}
+"""
+	var mat := ShaderMaterial.new()
+	mat.shader = sh
+	mat.set_shader_parameter("albedo_color", dup.albedo_color)
+	mat.set_shader_parameter("albedo_texture", dup.albedo_texture)
+	mat.set_shader_parameter("normal_texture", dup.normal_texture)
+	mat.set_shader_parameter("normal_scale", dup.normal_scale)
+	mat.set_shader_parameter("roughness_texture", dup.roughness_texture)
+	mat.set_shader_parameter("roughness", dup.roughness)
+	mat.set_shader_parameter("specular", dup.metallic_specular)
+	_piece_clip_mats.append(mat)
+	return mat
 
 
 func _bone_depth_penis(idx: int) -> int:
@@ -5068,6 +5133,19 @@ func _update_canal(delta: float) -> void:
 		for gmat in _xray_ghost_mats:
 			gmat.set_shader_parameter("entry", ins.get("entry", Vector3.ZERO))
 			gmat.set_shader_parameter("axis", ins.get("axis", _piece_axis))
+	if not _piece_clip_mats.is_empty():
+		# Plano da boca do contato: alem dele a peca esta dentro
+		# da garganta e some da visao comum (Lucas 2026-12-26).
+		var _cm_env := OS.get_environment("PIECE_CLIP_MM")
+		var _cm := (float(_cm_env) if _cm_env != "" else 0.0) / 1000.0
+		for cmat in _piece_clip_mats:
+			cmat.set_shader_parameter("clip_entry",
+				ins.get("entry", Vector3.ZERO))
+			cmat.set_shader_parameter("clip_axis",
+				(ins.get("axis", _piece_axis) as Vector3).normalized())
+			cmat.set_shader_parameter("clip_margin", _cm)
+			cmat.set_shader_parameter("clip_enabled",
+				1.0 if canal == "garganta" else 0.0)
 	_update_contact_physics(delta)
 
 

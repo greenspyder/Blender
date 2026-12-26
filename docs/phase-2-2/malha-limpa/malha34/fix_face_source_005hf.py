@@ -7877,6 +7877,53 @@ if E("FACE_COHERENT2", 1.0):
     write_acc(_mp94["attributes"]["NORMAL"], _on94.astype("f4"))
 
 
+# FACE_SLIM (2026-12-26, julgamento de Lucas sobre 712d981:
+# "quase la redondinha muito bochechuda" + "testa larga tambem"):
+# massas laterais da noite passaram do ponto. Campo oval unico
+# testa/temporas+bochecha (banda y1528-1760, lateral |x|>34,
+# pico 14 mm em |x|>=78, xmax 88,0->74,0) + trim frontal da
+# bochecha 0,35x; centro boca/nariz/olho/queixo parados, oval
+# convexo continuo preservado (nao taper esqueletico). vS3
+# 20 mm perde o redondo (estreito/longo, olho na borda) --
+# rejeitada; vS2 14 mm vence (neutra frente diff 2,35%, 3/4
+# 2,26%, funda frente 5,7% com clip da peca). Normais
+# recalculadas; boca.fonte nao move nem recolore.
+# HF_FACE_SLIM=0 reproduz 712d981 (1ce85412).
+if E("FACE_SLIM", 1.0):
+    _mp95 = g["meshes"][HEAD]["primitives"][0]
+    assert g["materials"][_mp95["material"]].get("name") == "skin.face.003"
+    _p95 = acc(_mp95["attributes"]["POSITION"]).astype(np.float64)
+    _mm95 = _p95 * 1000.0
+    _ax95 = np.abs(_mm95[:, 0])
+    _band95 = (ss(1528.0, 1560.0, _mm95[:, 1])
+               * (1 - ss(1728.0, 1760.0, _mm95[:, 1])))
+    _lat95 = ss(34.0, 78.0, _ax95)
+    _new95 = _mm95.copy()
+    _new95[:, 0] -= np.sign(_mm95[:, 0]) * 14.0 * _band95 * _lat95 ** 1.5
+    _cheek95 = (ss(1545.0, 1585.0, _mm95[:, 1])
+                * (1 - ss(1635.0, 1675.0, _mm95[:, 1])))
+    _new95[:, 2] -= 14.0 * 0.35 * _cheek95 * _lat95 * ss(30.0, 70.0, _mm95[:, 2])
+    print("FACE_SLIM move max_mm",
+          round(float(np.linalg.norm(_new95 - _mm95, axis=1).max()), 1),
+          "xmax", round(float(_ax95.max()), 1),
+          "->", round(float(np.abs(_new95[:, 0]).max()), 1))
+    _p95 = _new95 / 1000.0
+    write_acc(_mp95["attributes"]["POSITION"], _p95.astype("f4"))
+    _idx95 = acc(_mp95["indices"]).ravel().astype(np.int64)
+    _tr95 = _idx95.reshape(-1, 3)
+    _fn95 = np.cross(_p95[_tr95[:, 1]] - _p95[_tr95[:, 0]],
+                     _p95[_tr95[:, 2]] - _p95[_tr95[:, 0]])
+    _nn95 = np.zeros_like(_p95)
+    for _kk95 in range(3):
+        np.add.at(_nn95, _tr95[:, _kk95], _fn95)
+    _ln95 = np.linalg.norm(_nn95, axis=1, keepdims=True)
+    _nn95 /= np.maximum(_ln95, 1e-12)
+    _on95 = acc(_mp95["attributes"]["NORMAL"]).astype(np.float64)
+    _use95 = _ln95[:, 0] > 1e-9
+    _on95[_use95] = _nn95[_use95]
+    write_acc(_mp95["attributes"]["NORMAL"], _on95.astype("f4"))
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
