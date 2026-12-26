@@ -3640,3 +3640,28 @@ funda 151,0 media 104,7 retirada 45,9 lateral 0,02 dobra
 placa palida segue (menor), boca slab repouso, notch funda,
 pontos sob olho, selo assimetrico/disco, flap/orelha exposta
 no perfil neutro. Sem S25, 0.1 aberto.
+
+MOUTH_SEAT (2026-12-26 boca-superficie sobre 6004bf1, Lucas:
+rosto muito estranho, superficie unica + selo/contato HyperDeep).
+Sonda pos-drive: hide=boca remove o slab inteiro; dono =
+boca.fonte skin.lips z134 flutuando 16 mm a frente da pele
+(z116-118 @y1590, sublabial z101-104, queixo z103 = bico rosa
+sobre vao de 30 mm). boca.fonte nao move/comprime/recolore
+(teto selo); malha fonte: superficie perioral da pele sobe ate
+assentar a boca numa superficie unica convexa nariz->labios->
+sublabial. Campo continuo de (x,y) sobre as cascas juntas:
+monte +15 mm centro sublabial/cantos, halo +7 mm, relevo de
+rim 0,42 (dose cheia sem relevo enterrava o labio na frente),
+gate y>1548 (base do queixo nao avanca/alarga). Selo/bochecha
+contato runtime, nada congelado. Variantes: dose0,7 bico
+residual/notch maior; dose1,0 sem relevo labio palido;
+v2 entrou. GLB `34876c9f`; gate A=0,22 rebake default
+byte-identico e HF_MOUTH_SEAT=0 reproduz `adebb41b` (6004bf1)
+cmp limpo. Diff>12: neutra frente 0,28% perfil 1,41% 3-4
+0,80%, media frente 0,40% perfil 1,84%, funda frente 1,12%
+perfil 1,55%, retirada 1,76%, raio-X 0,83%, opening 0,00%.
+Medidas funda 151,0 media 104,7 retirada 45,9 lateral 0,02
+dobra 90/2,48 shaft_r 28,53, testes 7/7 FAILURES 0. Residual:
+disco/selo assimetrico funda frente, notch funda, pontos sob
+olho, placa palida menor, flap/orelha perfil. Sem S25, 0.1
+aberto.

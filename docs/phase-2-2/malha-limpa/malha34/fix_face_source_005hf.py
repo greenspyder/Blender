@@ -10186,6 +10186,71 @@ if E("PROFILE_SURFACE", 1.0):
               round(float(np.linalg.norm(_mm117 - _orig117, axis=1).max()), 1))
 
 
+# MOUTH_SEAT (2026-12-26 boca-superficie sobre 6004bf1, Lucas:
+# rosto muito estranho, superficie unica + selo/contato HyperDeep,
+# experiencia nao boa). Sonda pos-drive: hide=boca remove o slab
+# inteiro (perfil da pele liso/recuado, so dente branco); dono =
+# boca.fonte skin.lips z134 flutuando 16 mm a frente da pele no
+# mesmo y (pele z116-118 @y1590, sublabial z101-104 @y1570-80,
+# queixo z103 @y1560 = bico rosa sobre vao de 30 mm). boca.fonte
+# NAO move/comprime/recolore (teto selo provado); malha fonte:
+# a superficie perioral da pele sobe ate assentar a boca numa
+# superficie unica convexa nariz->labios->sublabial, como
+# HyperDeep (boca nasce da superficie, nao placa colada). Campo
+# analitico continuo de (x,y) sobre todas as cascas da pele
+# juntas (offsets entre cascas preservados, sem escada): monte
+# perioral +15 mm centro sublabial/cantos, +7 mm halo largo
+# filtrum/bochecha baixa; gate y>1548 (base do queixo nao
+# avanca nem alarga) e z frontal. Selo/bochecha contato seguem
+# runtime, nada congelado; olho intocado.
+# HF_MOUTH_SEAT=0 reproduz 6004bf1 (adebb41b).
+if E("MOUTH_SEAT", 1.0):
+    _dose118 = E("MOUTH_SEAT_DOSE", 1.0)
+    for _mp118 in g["meshes"][HEAD]["primitives"]:
+        _mn118 = g["materials"][_mp118["material"]].get(
+            "name", "") if "material" in _mp118 else ""
+        if _mn118 not in ("skin.face.003", "skin.face.004",
+                          "rosto.blush"):
+            continue
+        _p118 = acc(_mp118["attributes"]["POSITION"]).astype(np.float64)
+        _mm118 = _p118 * 1000.0
+        _orig118 = _mm118.copy()
+        _dz118 = _dose118 * (
+            15.0 * np.exp(-((_orig118[:, 0] / 34.0) ** 2)
+                          - ((_orig118[:, 1] - 1582.0) / 26.0) ** 2)
+            + 7.0 * np.exp(-((_orig118[:, 0] / 46.0) ** 2)
+                           - ((_orig118[:, 1] - 1596.0) / 30.0) ** 2))
+        _dz118 *= (ss(1548, 1562, _orig118[:, 1])
+                   * ss(40, 75, _orig118[:, 2])
+                   # relevo do rim: dose cheia enterrava o labio
+                   # (frente palido); faixa do labio sobe menos e
+                   # o labio segue legivel sobre o monte.
+                   * (1 - 0.42 * np.exp(
+                       -((_orig118[:, 0] / 21.0) ** 2)
+                       - ((_orig118[:, 1] - 1591.0) / 10.0) ** 2)))
+        _mm118[:, 2] += _dz118
+        _p2118 = _mm118 / 1000.0
+        _disp118 = np.linalg.norm(_mm118 - _orig118, axis=1)
+        write_acc(_mp118["attributes"]["POSITION"], _p2118.astype("f4"))
+        if "indices" in _mp118 and "NORMAL" in _mp118["attributes"]:
+            _idx118 = acc(_mp118["indices"]).ravel().astype(np.int64)
+            _fn118 = np.cross(_p2118[_idx118[1::3]] - _p2118[_idx118[0::3]],
+                              _p2118[_idx118[2::3]] - _p2118[_idx118[0::3]])
+            _nn118 = np.zeros_like(_p2118)
+            np.add.at(_nn118, _idx118[0::3], _fn118)
+            np.add.at(_nn118, _idx118[1::3], _fn118)
+            np.add.at(_nn118, _idx118[2::3], _fn118)
+            _ln118 = np.linalg.norm(_nn118, axis=1, keepdims=True)
+            _nn118 /= np.maximum(_ln118, 1e-12)
+            _on118 = acc(_mp118["attributes"]["NORMAL"]).astype(np.float64)
+            _use118 = (_ln118[:, 0] > 1e-9) & (_disp118 > 0.3)
+            _on118[_use118] = _nn118[_use118]
+            write_acc(_mp118["attributes"]["NORMAL"], _on118.astype("f4"))
+        print("MOUTH_SEAT", _mn118, "dz_max_mm",
+              round(float(_dz118.max()), 1), "n>2mm",
+              int((_disp118 > 2).sum()))
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
