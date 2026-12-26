@@ -3840,3 +3840,27 @@ disco/selo assimetrico funda frente, notch, boca frente
 pequena/palida, mancha cinza do nariz, pontos sob olho,
 franja reta, buraco preto menor sob mandibula. Sem S25, 0.1
 aberto.
+
+FACE_FORM7 (2026-12-26 rosto-formato6 sobre 9912efd, Lucas:
+formato bonito/convincente/redondo, superficie unica, fino de
+frente, perfil sem queixo, sem dose sutil). Medido 9912efd
+(e3604598): olho zmax139, brow zmax145, lash zmax144 contra
+pele central z118 em y1640 = features 21-27 mm a frente da
+superficie (focinho no perfil); nariz prim x[-8,13]
+centroide x3,7 cor 0,78/0,52/0,44 = retangulo cinza
+assimetrico de frente; olho so 16 mm de altura. Bloco final:
+olho/lash/brow recuam -14, socket -8, olho/lash/socket
+1,28x em y (1638), nariz 0,55x em x centrado -3z cor pele
+rosada, ponta 0,7x; dose 1,0 default FACE_FORM7_DOSE (0,7
+menor renderizada). boca.fonte/anel/labios/pele/queixo
+intocados. GLB efbc47e1; gate A=0,22 rebake default
+byte-identico cmp limpo e FACE_FORM7=0 reproduz e3604598
+(9912efd) cmp limpo. Diff>12: neutra frente 0,91% perfil
+1,57% 3-4 1,30%, media frente 1,25% perfil 0,69%, funda
+frente 1,21% perfil 0,64%, retirada 0,74%, raio-X 0,09%,
+opening 0,00%. Medidas funda 151,0 media 104,7 retirada
+45,9 lateral 0,02 dobra 90/2,48 shaft_r 28,53, testes 7/7
+FAILURES 0. Residual: placa palida do perfil, disco/selo
+assimetrico funda frente, notch, boca frente pequena/palida,
+pontos sob olho, franja reta, buraco preto sob mandibula.
+Sem S25, 0.1 aberto.

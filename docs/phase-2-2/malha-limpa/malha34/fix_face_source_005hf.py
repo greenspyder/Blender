@@ -10765,6 +10765,71 @@ if E("FACE_FORM6", 1.0):
               "ymin_mm", round(float(_mm124[:, 1].min()), 1))
 
 
+# FACE_FORM7 (2026-12-26 rosto-formato6 sobre 9912efd, Lucas:
+# formato bonito/convincente/redondo, superficie unica, fino de
+# frente, perfil sem queixo, sem dose sutil). Medido 9912efd
+# (e3604598): olho zmax139, brow zmax145, lash zmax144 contra
+# pele central z118 em y1640 = olho/sobrancelha 21-27 mm a
+# frente da superficie (focinho no perfil, placa montada);
+# nariz prim x[-8,13] centroide x3,7 z134-138 cor
+# 0,78/0,52/0,44 = retangulo cinza assimetrico de frente;
+# olho so 16 mm de altura (y1630-1647) numa face xmax84.
+# Silhueta/superficie = malha fonte; contato/selo runtime.
+# (1) olho/lash/brow recuam -14 e socket -8 (dose) pra
+# assentarem na superficie; (2) olho/lash/socket crescem
+# 1,28x em y em torno de 1638 (olho visivel e grande, sem
+# alargar pra borda); (3) nariz estreita 0,55x em x centrado
+# em 0, recua -3 e ganha cor de pele rosada (ponta idem,
+# 0,7x) = some o retangulo cinza, relevo de perfil fica.
+# boca.fonte/anel/labios/pele/queixo intocados.
+# FACE_FORM7=0 reproduz 9912efd (e3604598).
+if E("FACE_FORM7", 1.0):
+    _dose125 = E("FACE_FORM7_DOSE", 1.0)
+    for _mp125 in g["meshes"][HEAD]["primitives"]:
+        _mn125 = g["materials"][_mp125["material"]].get(
+            "name", "") if "material" in _mp125 else ""
+        if _mn125 not in ("rosto.olho.claude.eye",
+                          "rosto.olho.claude.socket",
+                          "rosto.olho.claude.lash",
+                          "rosto.olho.claude.brow",
+                          "rosto.face_nose", "rosto.face_nose_tip"):
+            continue
+        _p125 = acc(_mp125["attributes"]["POSITION"]).astype(np.float64)
+        _mm125 = _p125 * 1000.0
+        _orig125 = _mm125.copy()
+        if _mn125 in ("rosto.olho.claude.eye",
+                      "rosto.olho.claude.lash",
+                      "rosto.olho.claude.socket"):
+            _mm125[:, 1] = 1638.0 + (_orig125[:, 1] - 1638.0) * (
+                1.0 + 0.28 * _dose125)
+            _mm125[:, 2] -= (8.0 if "socket" in _mn125
+                             else 14.0) * _dose125
+        elif _mn125 == "rosto.olho.claude.brow":
+            _mm125[:, 2] -= 14.0 * _dose125
+            _mm125[:, 1] += 3.0 * _dose125
+        else:
+            _sx125 = 1.0 - (0.45 if _mn125 == "rosto.face_nose"
+                            else 0.30) * _dose125
+            _mm125[:, 0] = _orig125[:, 0] * _sx125
+            _mm125[:, 2] -= 3.0 * _dose125
+            _mat125 = g["materials"][_mp125["material"]]
+            _mat125.setdefault("pbrMetallicRoughness", {})[
+                "baseColorFactor"] = (
+                [0.88, 0.55, 0.48, 1.0]
+                if _mn125 == "rosto.face_nose"
+                else [0.82, 0.46, 0.42, 1.0])
+        _p2125 = _mm125 / 1000.0
+        _disp125 = np.linalg.norm(_mm125 - _orig125, axis=1)
+        write_acc(_mp125["attributes"]["POSITION"], _p2125.astype("f4"))
+        print("FACE_FORM7", _mn125, "disp_max_mm",
+              round(float(_disp125.max()), 1),
+              "xrange", round(float(_mm125[:, 0].min()), 1),
+              round(float(_mm125[:, 0].max()), 1),
+              "yrange", round(float(_mm125[:, 1].min()), 1),
+              round(float(_mm125[:, 1].max()), 1),
+              "zmax_mm", round(float(_mm125[:, 2].max()), 1))
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
