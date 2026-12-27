@@ -4047,3 +4047,30 @@ Residual: placa palida perfil alto, disco/selo
 assimetrico, notch, boca frente pequena, pontos sob
 olho, franja reta, buraco sob mandibula. Sem S25, 0.1
 aberto.
+
+FACE_MOUTH3 (2026-12-27 boca-legivel sobre 565f2b3, Lucas:
+blush/boca/formato bonito e convincente). Defeito base:
+boca neutra de frente fenda branca minuscula entre os
+blushes, sem labio legivel. Dono medido: boca.fonte
+36x15mm intocada (mover/comprimir/recolorir quebra
+mira/selo), labio de pele skin.lips so 8x5mm e campo
+labial oval unico palido do FACE_BLUSH2 sem separar
+labios/sulco. Bloco final fix_face_source_005hf.py:
+dois montes labiais na pele skin.face.003/.004 (superior
+y1591 +3,2mm, inferior y1580 +4,2mm, dose 1,0) com sulco
+central y1586 recuado -1,4mm e escurecido no COLOR_0,
+rosa labial no campo, gate z frontal, normais
+recalculadas onde deslocou; selo/bochecha contato
+runtime, queixo/olho/blush intocados. Variantes: dose
+1,35 boca larga/vermelha e bico no perfil rejeitada;
+dose 1,0 julgada: labios rosa legiveis neutra frente/3-4
+e perfil, media/funda sem regressao de selo, diff>12
+neutra frente 0,47% perfil 0,19% 3-4 0,44%, media frente
+0,15%, funda frente 0,61%, retirada perfil 0,21%,
+opening 0,00%. GLB 31cdb8f7; gate A=0,22 rebake default
+byte-identico cmp limpo e HF_FACE_MOUTH3=0 reproduz
+b160d425 (565f2b3) cmp limpo. Medidas funda 151,0 media
+104,7 retirada 45,9 lateral 0,02 dobra 90/2,48 shaft_r
+28,53, testes 7/7 FAILURES 0. Residual: placa palida
+perfil, disco/selo assimetrico, notch, pontos sob olho,
+franja reta, buraco sob mandibula. Sem S25, 0.1 aberto.

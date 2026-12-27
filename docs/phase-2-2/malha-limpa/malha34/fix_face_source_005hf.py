@@ -11332,6 +11332,84 @@ if E("FACE_BLUSH2", 1.0):
                   "verts", len(_c131))
         write_acc(_mp131["attributes"]["COLOR_0"], _c131.astype("f4"))
 
+# FACE_MOUTH3 (2026-12-27 boca-legivel sobre 565f2b3, Lucas:
+# blush/boca/formato bonito e convincente). Defeito base na
+# folha: boca neutra de frente e fenda branca minuscula entre
+# os blushes, sem labio legivel; media/funda selo le, mas a
+# boca some de frente. Dono medido 565f2b3 (b160d425):
+# boca.fonte 36x15mm (intocada -- mover/comprimir/recolorir
+# quebra mira/selo, teto provado), labio de pele da cabeca
+# (skin.lips) so 8x5mm e o campo labial do FACE_BLUSH2 e
+# oval unico palido rx20/ry9 -- nao separa labio superior/
+# inferior nem sulco central. Superficie perioral = malha
+# fonte/bake: dois montes labiais na pele (superior y1591,
+# inferior y1580, relevo z +3..4mm dose 1) com sulco central
+# y1586 recuado e escurecido no COLOR_0, campo continuo
+# sobre skin.face.003/.004 juntas, gate z frontal. Selo/
+# bochecha/papada = contato runtime, nada congelado; queixo
+# nao avanca/alarga, olho/blush intocados.
+# HF_FACE_MOUTH3=0 reproduz 565f2b3 (b160d425).
+if E("FACE_MOUTH3", 1.0):
+    _dose132 = E("FACE_MOUTH3_DOSE", 1.0)
+    _rose132 = np.array([1.03, 0.44, 0.47])
+    _dark132 = np.array([0.60, 0.24, 0.27])
+    for _mp132 in g["meshes"][HEAD]["primitives"]:
+        _mn132 = g["materials"][_mp132["material"]].get(
+            "name", "") if "material" in _mp132 else ""
+        if _mn132 not in ("skin.face.003", "skin.face.004"):
+            continue
+        _p132 = acc(_mp132["attributes"]["POSITION"]).astype(np.float64)
+        _mm132 = _p132 * 1000.0
+        _orig132 = _mm132.copy()
+        _x132 = _orig132[:, 0]
+        _y132 = _orig132[:, 1]
+        _gate132 = ss(65, 100, _orig132[:, 2])
+        _up132 = np.exp(-((_x132 / 19.0) ** 2)
+                        - ((_y132 - 1591.0) / 3.4) ** 2)
+        _lo132 = np.exp(-((_x132 / 17.0) ** 2)
+                        - ((_y132 - 1580.0) / 4.2) ** 2)
+        _gr132 = np.exp(-((_x132 / 20.0) ** 2)
+                        - ((_y132 - 1586.0) / 1.7) ** 2)
+        _dz132 = _dose132 * _gate132 * (
+            3.2 * _up132 + 4.2 * _lo132 - 1.4 * _gr132)
+        _mm132[:, 2] += _dz132
+        _p2132 = _mm132 / 1000.0
+        _disp132 = np.abs(_dz132)
+        write_acc(_mp132["attributes"]["POSITION"],
+                  _p2132.astype("f4"))
+        if "indices" in _mp132 and "NORMAL" in _mp132["attributes"]:
+            _idx132 = acc(_mp132["indices"]).ravel().astype(np.int64)
+            _fn132 = np.cross(
+                _p2132[_idx132[1::3]] - _p2132[_idx132[0::3]],
+                _p2132[_idx132[2::3]] - _p2132[_idx132[0::3]])
+            _nn132 = np.zeros_like(_p2132)
+            np.add.at(_nn132, _idx132[0::3], _fn132)
+            np.add.at(_nn132, _idx132[1::3], _fn132)
+            np.add.at(_nn132, _idx132[2::3], _fn132)
+            _ln132 = np.linalg.norm(_nn132, axis=1, keepdims=True)
+            _nn132 /= np.maximum(_ln132, 1e-12)
+            _on132 = acc(_mp132["attributes"]["NORMAL"]).astype(np.float64)
+            _use132 = (_ln132[:, 0] > 1e-9) & (_disp132 > 0.2)
+            _on132[_use132] = _nn132[_use132]
+            write_acc(_mp132["attributes"]["NORMAL"],
+                      _on132.astype("f4"))
+        if "COLOR_0" in _mp132["attributes"]:
+            _c132 = acc(_mp132["attributes"]["COLOR_0"]).astype(np.float64)
+            _la132 = np.clip(_dose132 * 0.80
+                             * np.maximum(_up132, _lo132)
+                             * _gate132, 0.0, 0.92)
+            _c132[:, :3] = _c132[:, :3] * (1.0 - _la132[:, None]) \
+                + _rose132[None, :] * _la132[:, None]
+            _ga132 = np.clip(_dose132 * 0.85 * _gr132
+                             * _gate132, 0.0, 0.92)
+            _c132[:, :3] = _c132[:, :3] * (1.0 - _ga132[:, None]) \
+                + _dark132[None, :] * _ga132[:, None]
+            write_acc(_mp132["attributes"]["COLOR_0"],
+                      _c132.astype("f4"))
+        print("FACE_MOUTH3", _mn132, "dose", _dose132,
+              "dz_max_mm", round(float(_dz132.max()), 2),
+              "n>1mm", int((_disp132 > 1).sum()))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
