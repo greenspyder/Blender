@@ -4700,3 +4700,21 @@ funda 109,6 media 95,3 retirada 41,9 lateral 0,16.
 Diff base->final neutra 8,35% media 8,76% funda 9,39%
 opening 0,32%. Testes 7/7 FAILURES 0. Residual: franja
 pesada, aba raiz frontal, blush forte. Sem S25, 0.1 aberto.
+
+FACE_ZERO16+BUTT_CREASE6 sobre 20193a2: franja M com
+entalhes |x|18/48 (franja do Gemini nao portada), blush
+difuso sem circulo forte, bochecha afina leve sem voltar
+magro; dobra inferior das nadegas recua em curva suave,
+bandas partem lateral, sulco central/frente fora. Dose
+1,4 julgada (0,6 sutil, 1,0 menor). GLB 7c3aa883, gate
+dois sentidos cmp limpo (default=final var1,4;
+HF_FACE_ZERO16=0+HF_BUTT_CREASE6=0 reproduz 20193a2
+5f2da551). Peca original shaft_r 35,1 sem encolher,
+entrada max 110: funda 109,6 media 95,3 retirada 41,9
+lateral 0,16. Diff base->final neutra 0,55% media 0,49%
+funda 0,79% retirada perfil 1,32% opening tras 0,31%
+perfil 0,38%; ciclos c2/c5 retirada diff 1,79% frente/
+1,98% perfil (baba/jitter, sem acumulo); testes 7/7
+FAILURES 0. Residual: aba raiz frontal, disco sem anel
+completo, franja ainda pesada nas laterais, sulco
+inferior ainda fraco. Sem S25, 0.1 aberto.
