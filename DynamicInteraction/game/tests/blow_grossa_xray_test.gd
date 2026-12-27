@@ -149,7 +149,7 @@ func _run() -> void:
 			"raio-X compartilha a malha deformada da peca")
 	# Endpoint maximo (Lucas 2026-12-27): funda nao vai ate as
 	# bolas; media/retirada preservadas.
-	for spec in [[0.95, 40.0, 52.0], [1.17, 98.0, 111.0], [1.4, 120.0, 140.0]]:
+	for spec in [[0.95, 40.0, 52.0], [1.17, 98.0, 111.0], [1.4, 106.0, 118.0]]:
 		for i in 6:
 			stage.set("_time", float(spec[0]))
 			stage.call("_drive_motion")

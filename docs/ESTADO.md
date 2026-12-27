@@ -29,11 +29,11 @@ no mesmo tipo de commit ou declare a divergência.
 
 | Medida | Valor vigente | Leitura |
 |---|---|---|
-| Funda | 134,0 mm (t=1,40) | Lucas 2026-12-27: "na penetracao total nao deveria entrar ate as bolas, isso é demais" — endpoint máximo recuou de 150,9 deixando haste visível antes das bolas; média 104,7 (t=1,17) e retirada 45,9 intactas, peça não encolheu. `BLOW_DEEP_MM=153` restaura o endpoint antigo p/ comparação |
+| Funda | 111,8 mm (t=1,40) | Lucas 2026-12-27: "na penetracao total nao deveria entrar ate as bolas, isso é demais" e, com funda 134,0, "Ainda ta entrando as bolas" — teto recuou 135→112 deixando haste visível clara antes das bolas (fora p25 −57→−75 mm do plano labial); média 104,7 (t=1,17) e retirada 45,9 intactas, peça não encolheu. `BLOW_DEEP_MM=135` volta ao teto anterior, `=153` ao endpoint antigo |
 | Lateral | 0,0 mm | Desvio lateral da peça no eixo; peça recentraliza, não atravessa |
 | Dobra | 90,0° na funda / 2,5° na retirada | Curvatura da peça gelatinosa inserida (reta e dura fora, curva com a garganta dentro, visível no raio-X ancorado nela); medido no canal: `bend_deg` 90,0 em t=1,40 e 2,48 em t=0,95 (2026-12-22) |
 | Retirada | 45,9 mm | Fase de retirada: boca acompanha/suga, bochecha afunda, lábios puxados pela peça por física; queixo/mandíbula nunca avançam |
-| Fora na funda | haste visível antes das bolas | Lucas 2026-12-27 corrigiu a leitura de 2026-12-22: entrar até as bolas é demais; julgar na folha/S25 se 134,0 mm é o ponto |
+| Fora na funda | haste visível antes das bolas | Lucas 2026-12-27 corrigiu a leitura de 2026-12-22: entrar até as bolas é demais; julgar na folha/S25 se 111,8 mm é o ponto |
 
 Lacuna honesta de glossário: relatórios antigos medem
 "profundidade 125,93 mm" na funda com definição diferente da
@@ -49,7 +49,7 @@ mede e relatório que provou o valor.
 - **Funda sem ir até as bolas (Lucas, 2026-12-27):** "na
   penetracao total nao deveria entrar ate as bolas, isso é
   demais" — supersede a leitura de 2026-12-22 (29,8 mm fora
-  aceito). Endpoint máximo 134,0 mm, média/retirada intactas;
+  aceito). Endpoint máximo 111,8 mm (teto 112 após "Ainda ta entrando as bolas" em 134,0), média/retirada intactas;
   não encolher além do autorizado nem passar do limite.
 - **`blow_grossa` começa parada e fora (Lucas, 2026-12-27):**
   sem animação ativa nem penetração inicial, pra ele testar a

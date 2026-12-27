@@ -3204,13 +3204,17 @@ func _update_blow_aim() -> void:
 		# aprofunda ate perto do teto anatomico de 60 mm, sem passar
 		# (alem dele engasgo+retracao, rosto intacto).
 		var depth_raw := lerpf(0.045, 0.153, pow(eng, 1.22))
-		# Lucas 2026-12-27: funda 151 mm lia ate as bolas no S25.
-		# Endpoint maximo recua deixando haste visivel antes das
-		# bolas; retirada (45,9) e media (104,7) byte-iguais, so o
+		# Lucas 2026-12-27: funda 151 mm lia ate as bolas no S25;
+		# teto 135 (funda 134,0) ainda lia "ainda ta entrando as
+		# bolas" no APK/folha. Teto 112 (funda 111,8) deixa haste
+		# visivel clara antes das bolas no quadro do jogo/perfil/
+		# frente (fora p25 -57 -> -75 mm do plano labial, nariz
+		# livre); retirada (45,9) e media (104,7) intactas, so o
 		# trecho acima da media comprime ate o teto. Peca nao
-		# encolhe, par inteiro recua pela mira. BLOW_DEEP_MM=153 volta.
+		# encolhe, par inteiro recua pela mira. BLOW_DEEP_MM=135
+		# volta ao teto anterior, =153 ao endpoint antigo.
 		var _deep_env := OS.get_environment("BLOW_DEEP_MM")
-		var deep_cap := (float(_deep_env) if _deep_env != "" else 135.0) / 1000.0
+		var deep_cap := (float(_deep_env) if _deep_env != "" else 112.0) / 1000.0
 		if deep_cap < 0.153 and depth_raw > 0.104706:
 			var _du := clampf((depth_raw - 0.104706) / (0.153 - 0.104706), 0.0, 1.0)
 			depth = 0.104706 + (deep_cap - 0.104706) * pow(_du, 0.8)
