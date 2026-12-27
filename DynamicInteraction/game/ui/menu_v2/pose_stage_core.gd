@@ -3206,18 +3206,23 @@ func _update_blow_aim() -> void:
 		var depth_raw := lerpf(0.045, 0.153, pow(eng, 1.22))
 		# Lucas 2026-12-27: funda 151 mm lia ate as bolas no S25;
 		# teto 135 (funda 134,0) ainda lia "ainda ta entrando as
-		# bolas" no APK/folha. Teto 112 (funda 111,8) deixa haste
-		# visivel clara antes das bolas no quadro do jogo/perfil/
-		# frente (fora p25 -57 -> -75 mm do plano labial, nariz
-		# livre); retirada (45,9) e media (104,7) intactas, so o
-		# trecho acima da media comprime ate o teto. Peca nao
-		# encolhe, par inteiro recua pela mira. BLOW_DEEP_MM=135
+		# bolas"; teto 112 (funda 111,8) deixou haste visivel; as
+		# 12:41 ele pediu "Pode ser uns 100 mm a funda". Teto 100
+		# com media/retirada redefinidas proporcionalmente abaixo
+		# da funda (media 104,7 -> ~93,6; retirada 45,9 -> ~41,0),
+		# trecho acima da media comprimindo ate o teto. Peca nao
+		# encolhe, par inteiro recua pela mira. BLOW_DEEP_MM=112
 		# volta ao teto anterior, =153 ao endpoint antigo.
 		var _deep_env := OS.get_environment("BLOW_DEEP_MM")
-		var deep_cap := (float(_deep_env) if _deep_env != "" else 112.0) / 1000.0
-		if deep_cap < 0.153 and depth_raw > 0.104706:
-			var _du := clampf((depth_raw - 0.104706) / (0.153 - 0.104706), 0.0, 1.0)
-			depth = 0.104706 + (deep_cap - 0.104706) * pow(_du, 0.8)
+		var deep_cap := (float(_deep_env) if _deep_env != "" else 100.0) / 1000.0
+		if deep_cap < 0.153:
+			var _dscale := minf(deep_cap / 0.1118, 1.0)
+			var _anchor := 0.104706 * _dscale
+			if depth_raw > 0.104706:
+				var _du := clampf((depth_raw - 0.104706) / (0.153 - 0.104706), 0.0, 1.0)
+				depth = _anchor + (deep_cap - _anchor) * pow(_du, 0.8)
+			else:
+				depth = depth_raw * _dscale
 		else:
 			depth = depth_raw
 	if _is_blow_pose() and _blow_entry_hold:

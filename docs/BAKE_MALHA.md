@@ -4449,3 +4449,28 @@ skin.face.003 mean 0,106/max 5,1mm sem acumulo, testes
 placa do perfil, disco sem anel, pontos sob olho, gloss
 molhado ainda discreto no perfil, cordao X segue desenho
 esquematico nao a peca. Sem S25, 0.1 aberto.
+
+**FACE_ZERO (2026-12-27, Lucas: "O rosto ta muito destruído...
+talvez ate fazer o rosto do 0 com todas as melhorias"):**
+auditoria provou a pele prim0 fragmentada em milhares de
+cascas pelas doses empilhadas (fonte tinha superficie
+continua). Bloco final substitui a pele por superficie unica
+de aneis suaves (6.912 verts, 13.632 tris, 1 componente),
+curta/redonda (largura max 156mm, queixo y1540, bochecha
+y1620), nariz/labio/queixo/maca/orbita como bojos suaves,
+blush/labio/nariz em COLOR_0; placas lips/skin.004/nariz/
+blush removidas (15->9 prims), olho/palpebra/boca/canal
+preservados e reassentados. Morphs refeitos como campos
+suaves (bochecha/sorriso/boca_abre/boca_haste), pesos so
+cabeca+mandibula. Variantes varA (boca/nariz sumidos, oval
+estreito) e varB (boca pequena) renderizadas; final boca/
+nariz legiveis sem amassado/placa/degrau. GLB 13841e86;
+rebake A=0,22 byte-identico cmp limpo e HF_FACE_ZERO=0
+reproduz 12e61cb1 (998768e) cmp limpo -- gate dois sentidos.
+Mesma rodada: funda 99,8mm (Lucas: "Pode ser uns 100 mm a
+funda"), media 93,7 retirada 41,1 proporcionais, lateral
+0,02, ciclos c2/c5 diff ~2% sem acumulo, opening diff
+0,00%, testes 7/7 FAILURES 0. Residual: boca de repouso
+pequena, nariz fraco de frente, disco sem anel labial
+completo, franja capacete, olho bravo/semicerrado, queixo
+fraco no perfil. Sem S25, 0.1 aberto.
