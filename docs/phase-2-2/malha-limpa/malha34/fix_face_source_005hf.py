@@ -12096,6 +12096,71 @@ if E("FACE_DEFAULT_FEATURES", 1.0):
               "rgb_mean", _col145.mean(0).round(3).tolist())
 
 
+# FACE_BLUSH3 (2026-12-27 rosto-default3 sobre 0e8209a,
+# Lucas: rosto estranho por default, formato bonito e
+# convincente). Defeito base na folha/zoom neutra: dois
+# circulos rosa isolados e baixos nas bochechas (leitura
+# palhaco/mascara), contra a referencia de faixa difusa
+# alta sob os olhos atravessando bochecha/nariz. Dono
+# medido: pilha de campos assados (BLUSH_OVAL dose 0,9 +
+# BLUSH2 + FACE_BLUSH2) -- mexer so no FACE_BLUSH2 via env
+# (cx26/rx24/ry10/dose0,5) deu diff neutra frente 0,014%,
+# quase igual, rejeitado. Detalhe de superficie = bake:
+# bloco final neutraliza a saturacao rosa acumulada na zona
+# da bochecha (preserva luminancia/variacao, alvo R-G pele
+# 0,055) e reaplica UM campo unico em faixa difusa alta
+# (centro |x|28/y1622, rx26 ry10, dose 0,55, rosa macio;
+# 0,45 lavado e 0,65 forte demais renderizados),
+# gate z frontal pra nao pintar a placa do perfil. Boca/
+# nariz/olho/queixo/geometria/morphs intocados; selo e
+# bochecha seguem contato runtime.
+# HF_FACE_BLUSH3=0 reproduz 0e8209a (d56a03d6).
+if E("FACE_BLUSH3", 1.0):
+    _dose146 = E("FACE_BLUSH3_DOSE", 0.55)
+    _pink146 = np.array([1.03, 0.66, 0.66])
+    for _mp146 in g["meshes"][HEAD]["primitives"]:
+        _mn146 = g["materials"][_mp146["material"]].get(
+            "name", "") if "material" in _mp146 else ""
+        if _mn146 != "skin.face.003":
+            continue
+        if "COLOR_0" not in _mp146["attributes"]:
+            continue
+        _p146 = acc(_mp146["attributes"]["POSITION"]).astype(
+            np.float64) * 1000.0
+        _c146 = acc(_mp146["attributes"]["COLOR_0"]).astype(
+            np.float64)
+        _ax146 = np.abs(_p146[:, 0])
+        _m146 = (ss(1592, 1604, _p146[:, 1])
+                 * (1.0 - ss(1634, 1648, _p146[:, 1]))
+                 * ss(4, 14, _ax146)
+                 * (1.0 - ss(56, 68, _ax146))
+                 * ss(45, 75, _p146[:, 2]))
+        _k146 = 0.92 * _m146
+        _c146[:, 1] = (_c146[:, 1] * (1.0 - _k146)
+                       + (_c146[:, 0] - 0.055) * _k146)
+        _c146[:, 2] = (_c146[:, 2] * (1.0 - _k146)
+                       + (_c146[:, 0] - 0.075) * _k146)
+        _a146 = np.zeros(len(_p146))
+        for _sd146 in (1.0, -1.0):
+            _dx146 = _p146[:, 0] - _sd146 * E(
+                "FACE_BLUSH3_CX", 28.0)
+            _dy146 = (_p146[:, 1] - E("FACE_BLUSH3_CY", 1622.0)
+                      + 0.10 * _sd146 * _dx146)
+            _d146 = ((_dx146 / E("FACE_BLUSH3_RX", 26.0)) ** 2
+                     + (_dy146 / E("FACE_BLUSH3_RY", 10.0)) ** 2)
+            _a146 = np.maximum(
+                _a146, np.exp(-0.5 * _d146 ** 1.15))
+        _a146 *= (_dose146 * ss(55, 90, _p146[:, 2])
+                  * (1.0 - ss(1640, 1656, _p146[:, 1])))
+        _c146[:, :3] = (_c146[:, :3] * (1.0 - _a146[:, None])
+                        + _pink146[None, :] * _a146[:, None])
+        write_acc(_mp146["attributes"]["COLOR_0"],
+                  _c146.astype("f4"))
+        print("FACE_BLUSH3 dose", _dose146,
+              "mask_verts>0.1", int((_m146 > 0.1).sum()),
+              "amax", round(float(_a146.max()), 3))
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

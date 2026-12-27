@@ -4396,3 +4396,28 @@ shaft_r 28,63 jitter, ciclos skin.face.003 mean
 Residual: triangulo boca, blush largo, queixo fraco,
 placa do perfil, disco sem anel, pontos sob olho.
 Sem S25, 0.1 aberto.
+
+**FACE_BLUSH3 (2026-12-27 rosto-default3 sobre 0e8209a):**
+rosto estranho por default -- dois circulos rosa isolados
+e baixos nas bochechas (palhaco/mascara) contra a faixa
+difusa alta da referencia. Dono medido: pilha de campos
+assados (BLUSH_OVAL dose 0,9 + BLUSH2 + FACE_BLUSH2);
+mexer so no FACE_BLUSH2 via env deu diff neutra frente
+0,014% (quase igual, rejeitado). Bloco final neutraliza a
+saturacao rosa acumulada na zona da bochecha preservando
+luminancia (alvo R-G pele 0,055) e reaplica um campo unico
+em faixa difusa alta (centro |x|28/y1622 rx26 ry10 dose
+0,55; 0,45 lavado e 0,65 forte renderizados e rejeitados),
+gate z frontal sem pintar a placa do perfil. Boca/nariz/
+olho/queixo/geometria/morphs intocados, contato runtime.
+Diff>12 neutra frente 1,18% perfil 1,13% 3-4 1,31%, media
+frente 1,54%, funda frente 1,61%, retirada 0,60%, xray
+0,33%, opening 0,00%. GLB 5b617c8a; rebake A=0,22
+byte-identico cmp limpo e HF_FACE_BLUSH3=0 reproduz
+d56a03d6 (0e8209a) cmp limpo. Medidas funda 151,0 media
+104,7 (t1,17) retirada 45,9 lateral 0,02 dobra 90/2,48
+shaft_r funda 28,63 jitter, ciclos skin.face.003 mean
+0,105/max 5,2mm sem acumulo, testes 7/7 FAILURES 0.
+Residual: triangulo boca, nariz barra, queixo fraco,
+placa do perfil, disco sem anel, pontos sob olho.
+Sem S25, 0.1 aberto.
