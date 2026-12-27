@@ -4162,3 +4162,26 @@ sem anel labial, aba pontuda, pontos sob olho, boca
 repouso pequena, slab menor sob mandibula, franja
 ainda com dentes leves. Sem S25, 0.1 aberto, nao
 perfeito.
+
+FACE_FRINGE_STRAND2 (2026-12-27 franja-forma3 sobre 869c346,
+Lucas: franja, formato bonito/convincente). Defeito base:
+franja capacete rombuda com dentes leves, mechas laterais
+em massa larga; referencia mechas pontudas e laterais
+estreitas. Medido 869c346 (558dca49): borda prim0
+y1640-1656 z125-130, massa lateral ate |x|188, mechas
+prim2/3 x49-114. Bloco final fix_face_source_005hf.py:
+entalhes x+-18/+-54 sobem notch10, pontas 0/+-36 descem
+tip5 sem cobrir olho, taper lateral side14 recolhe massa
+baixa; pele/olho/boca.fonte/queixo/contato intocados.
+Variantes: v1 6/3/8 sutil, v3 14/7/20 pontas espinhosas
+rejeitadas, v2 julgada. Diff>12 neutra frente 6,73%
+perfil 5,15% 3-4 5,77%, media frente 7,20%, funda
+frente 7,00%, retirada 4,92%, raio-X 1,82%, opening
+0,00%. GLB f54a74fe; gate A=0,22 rebake default
+byte-identico e HF_FACE_FRINGE_STRAND2=0 reproduz
+558dca49 (869c346). Medidas funda 151,0 media 104,7
+retirada 45,9 lateral 0,02 dobra 90/2,48 shaft_r
+28,53, testes 7/7 FAILURES 0. Residual: placa frontal
+perfil, disco sem anel labial, aba pontuda, pontos sob
+olho, boca repouso pequena, slab sob mandibula. Sem
+S25, 0.1 aberto, nao perfeito.

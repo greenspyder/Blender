@@ -11569,6 +11569,54 @@ if E("FACE_FRINGE_ARC3", 1.0):
           "dz_min_mm", round(float((_mm135[:, 2]
                                     - _orig135[:, 2]).min()), 1))
 
+
+# FACE_FRINGE_STRAND2 (2026-12-27 franja-forma3 sobre 869c346,
+# Lucas: franja, formato bonito/convincente). Defeito base
+# folha: franja capacete rombuda com dentes leves, mechas
+# laterais em massa larga; referencia mechas pontudas com
+# separacao leve e laterais estreitas emoldurando. Medido
+# 869c346 (558dca49): borda prim0 y1640-1656 z125-130,
+# massa lateral ate |x|188, mechas prim2/3 x49-114
+# y1541-1724. Bloco final: entalhes entre pontas sobem
+# (x+-18/+-54), pontas descem leve (0/+-36) sem cobrir
+# olho, taper lateral recolhe massa baixa pra dentro;
+# pele/olho/boca.fonte/queixo/contato runtime intocados.
+# HF_FACE_FRINGE_STRAND2=0 reproduz 869c346 (558dca49).
+if E("FACE_FRINGE_STRAND2", 1.0):
+    _notch136 = E("FACE_FRINGE_STRAND2_NOTCH", 10.0)
+    _tip136 = E("FACE_FRINGE_STRAND2_TIP", 5.0)
+    _side136 = E("FACE_FRINGE_STRAND2_SIDE", 14.0)
+    for _hi136 in (0, 2, 3):
+        _mp136 = g["meshes"][HAIRF]["primitives"][_hi136]
+        _mm136 = acc(_mp136["attributes"]["POSITION"]).astype(
+            np.float64) * 1000.0
+        _orig136 = _mm136.copy()
+        _ax136 = np.abs(_mm136[:, 0])
+        _y136 = _mm136[:, 1]
+        if _hi136 == 0:
+            _band136 = (ss(1634.0, 1652.0, _y136)
+                        * (1.0 - ss(1672.0, 1712.0, _y136))
+                        * (1.0 - ss(66.0, 84.0, _ax136))
+                        * ss(78.0, 98.0, _orig136[:, 2]))
+            _not136 = (np.exp(-((_ax136 - 18.0) / 6.0) ** 2)
+                       + 0.85 * np.exp(-((_ax136 - 54.0) / 6.0) ** 2))
+            _tipf136 = (np.exp(-(_ax136 / 7.0) ** 2)
+                        + 0.9 * np.exp(-((_ax136 - 36.0) / 7.0) ** 2))
+            _mm136[:, 1] += (_notch136 * _not136
+                             - _tip136 * _tipf136) * _band136
+        _tap136 = (ss(62.0, 112.0, _ax136)
+                   * (1.0 - ss(1600.0, 1700.0, _y136))
+                   * ss(1455.0, 1505.0, _y136))
+        _mm136[:, 0] -= np.sign(_mm136[:, 0]) * _side136 * _tap136
+        write_acc(_mp136["attributes"]["POSITION"],
+                  (_mm136 / 1000.0).astype("f4"))
+        _recompute_normals101(_mp136)
+        print("FACE_FRINGE_STRAND2 prim", _hi136,
+              "moved", int((np.abs(_mm136 - _orig136).max(1) > 0.5).sum()),
+              "dy", round(float((_mm136[:,1]-_orig136[:,1]).min()),1),
+              round(float((_mm136[:,1]-_orig136[:,1]).max()),1),
+              "dx_max", round(float(np.abs(_mm136[:,0]-_orig136[:,0]).max()),1))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
