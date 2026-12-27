@@ -11455,6 +11455,67 @@ if E("FACE_HAIRCOVER", 1.0):
               "dz_max_mm",
               round(float((_mm133[:, 2] - _orig133[:, 2]).max()), 1))
 
+
+# FACE_FRINGE_CONFORM (2026-12-27 franja-placa sobre 703cf3d,
+# Lucas: placa perfil, formato bonito/convincente). Defeito
+# base folha/zoom: franja em blocos retangulares com dentes,
+# triangulos de testa expostos e sobrancelha flutuando;
+# perfil capacete. Medido na fonte 703cf3d (8ed85d91): borda
+# da franja prim0 y1657-1672 (nivel sobrancelha y1654-1661,
+# olho topo y1649) mas z125-152, prateleira 25-34 mm a
+# frente da testa (pele z118 em y1660, z103 em y1700);
+# wrap anterior so recuou laterais |x|>0. Mecanismo novo:
+# conformar a casca frontal da franja a superficie da testa
+# (alvo z pele(y)+10 mm, so excesso recua, fracao dose),
+# conform sozinho (0,45/0,70/0,95) sutil rejeitado;
+# fecha vaos da borda (gap16 julgado, gap10 parcial):
+# dentes x+-36 y1656, vaos x+-24-30 y1670-75 descem ate
+# arco continuo, olho topo y1649/sobrancelha visiveis,
+# sem tocar pele/olho/boca.fonte/queixo/contato runtime.
+# HF_FACE_FRINGE_CONFORM=0 reproduz 703cf3d (8ed85d91).
+if E("FACE_FRINGE_CONFORM", 1.0):
+    _dose134 = E("FACE_FRINGE_CONFORM_DOSE", 0.7)
+    _off134 = E("FACE_FRINGE_CONFORM_OFF", 10.0)
+    _mp134 = g["meshes"][HAIRF]["primitives"][0]
+    _mm134 = acc(_mp134["attributes"]["POSITION"]).astype(
+        np.float64) * 1000.0
+    _orig134 = _mm134.copy()
+    _ax134 = np.abs(_mm134[:, 0])
+    _y134 = _mm134[:, 1]
+    _skin134 = np.interp(_y134, [1630.0, 1660.0, 1700.0,
+                                 1740.0, 1780.0, 1820.0],
+                         [122.0, 118.0, 103.0, 85.0, 72.0, 60.0])
+    _excess134 = np.clip(_mm134[:, 2] - (_skin134 + _off134),
+                         0.0, None)
+    _w134 = ((1.0 - ss(72.0, 95.0, _ax134))
+             * ss(1632.0, 1652.0, _y134)
+             * (1.0 - 0.55 * ss(1745.0, 1795.0, _y134))
+             * ss(62.0, 92.0, _mm134[:, 2]))
+    _mm134[:, 2] -= _dose134 * _excess134 * _w134
+    # Fecha os vaos entre dentes (borda sobe y1670-75 em
+    # x+-24-30 e laterais) descendo so a faixa da borda ate
+    # arco continuo ~y1658-65; centro/dentes ficam, olho
+    # topo y1649 nunca coberto.
+    _gap134 = E("FACE_FRINGE_CONFORM_GAP", 16.0)
+    _prof134 = (np.exp(-((_ax134 - 25.0) / 8.0) ** 2)
+                + 0.72 * ss(42.0, 62.0, _ax134)
+                * (1.0 - ss(68.0, 84.0, _ax134)))
+    _band134 = ((1.0 - ss(1688.0, 1732.0, _y134))
+                * ss(1640.0, 1656.0, _y134)
+                * ss(74.0, 96.0, _orig134[:, 2]))
+    _mm134[:, 1] -= _gap134 * _prof134 * _band134
+    write_acc(_mp134["attributes"]["POSITION"],
+              (_mm134 / 1000.0).astype("f4"))
+    _recompute_normals101(_mp134)
+    print("FACE_FRINGE_CONFORM dose", _dose134,
+          "moved", int((np.abs(_mm134[:, 2]
+                               - _orig134[:, 2]) > 0.5).sum()),
+          "dz_min_mm", round(float((_mm134[:, 2]
+                                    - _orig134[:, 2]).min()), 1),
+          "gap", _gap134,
+          "dy_min_mm", round(float((_mm134[:, 1]
+                                    - _orig134[:, 1]).min()), 1))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

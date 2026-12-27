@@ -4105,3 +4105,31 @@ funda 151,0 media 104,7 retirada 45,9 lateral 0,02 dobra
 placa frontal do perfil menor mas presente, disco sem anel
 labial, aba pontuda, pontos sob olho, franja reta, boca
 repouso pequena. Sem S25, 0.1 aberto, nao perfeito.
+
+FACE_FRINGE_CONFORM (2026-12-27 franja-placa sobre 703cf3d,
+Lucas: placa perfil, formato bonito/convincente). Defeito
+base: franja em blocos/dentes com triangulos de testa
+expostos e sobrancelha flutuando, capacete no perfil.
+Medido na fonte (8ed85d91): borda franja prim0 y1657-1672
+(sobrancelha y1654-1661, olho topo y1649) mas z125-152,
+prateleira 25-34 mm a frente da testa (pele z118 y1660);
+dentes x+-36 y1656, vaos x+-24-30 y1670-75. Conform z
+sozinho (dose 0,45/0,70/0,95, dz ate -24 mm) ganho sutil
+rejeitado. Bloco final fix_face_source_005hf.py: conforma
+casca frontal a testa (alvo pele(y)+10, dose 0,7, dz
+-17,7 mm, 1439 verts) + fecha vaos descendo faixa da
+borda gap16 (gap10 parcial) ate arco continuo; olho/
+sobrancelha visiveis, pele/boca.fonte/queixo/contato
+runtime intocados. Julgada: triangulos de testa fechados
+frente/3-4/media/funda, franja continua e mais perto da
+testa no perfil, diff>12 neutra frente 2,11% perfil 1,90%
+3-4 2,15%, media frente 2,61% perfil 2,60%, funda frente
+2,56% perfil 2,63%, retirada 2,55%, xray 1,61%, opening
+0,00%. GLB a0f15d8f; gate A=0,22 rebake default
+byte-identico cmp limpo e HF_FACE_FRINGE_CONFORM=0
+reproduz 8ed85d91 (703cf3d). Medidas funda 151,0 media
+104,7 retirada 45,9 lateral 0,02 dobra 90/2,48 shaft_r
+28,53, testes 7/7 FAILURES 0. Residual: placa frontal
+perfil, disco sem anel, aba pontuda, pontos sob olho,
+boca repouso pequena, slab menor sob mandibula. Sem
+S25, 0.1 aberto, nao perfeito.
