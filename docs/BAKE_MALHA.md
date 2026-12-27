@@ -4768,3 +4768,20 @@ ciclos c2/c5 retirada diff 2,07% frente/1,93% perfil
 Residual: aba raiz frontal, disco sem anel completo,
 pontas altas do cabelo, sulco inferior ainda fraco.
 Sem S25, 0.1 aberto.
+
+FACE_ZERO20+BUTT_CREASE10 sobre c0cb061: picos do cabelo
+x+-61/y1818 (orelha de gato) descem em curva mirado, boca
+neutra alarga sem mover centro do selo; dobra inferior das
+nadegas recua, bandas partem lateral, sulco central/frente
+fora. Dose 1,4 julgada (0,6/1,0 menores). GLB 64df47ee,
+gate dois sentidos cmp limpo (default=final;
+HF_FACE_ZERO20=0+HF_BUTT_CREASE10_DOSE=0 reproduz c0cb061
+324230b1). Peca original shaft_r 35,1 sem encolher, entrada
+max 110: funda 109,5 media 95,2 retirada 41,7 lateral
+0,01. Diff neutra 0,39% media 3,45% funda 3,66% retirada
+perfil 3,66% xray 1,86% opening tras 0,28% perfil 0,43%;
+ciclos c2/c5 retirada diff 2,17% frente/3,34% perfil
+(baba/jitter, sem acumulo); testes 7/7 FAILURES 0.
+Residual: aba raiz frontal, disco sem anel completo,
+picos menores do cabelo, sulco inferior ainda fraco.
+Sem S25, 0.1 aberto.
