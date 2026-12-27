@@ -4576,3 +4576,22 @@ retirada 37,1 lateral 0,14; ciclos c2/c5 diff 2,0/2,2% sem
 acumulo; testes 7/7 FAILURES 0, 0 SCRIPT ERROR. Residual:
 olho ainda bravo/semicerrado, franja pesada, disco sem anel
 completo, raiz em abas perfil. Sem S25, 0.1 aberto.
+
+**BUTT_ROUND + FACE_ZERO7 (2026-12-27 sobre a8c63f8):**
+Lucas "arrume as nadegas" + rosto em si desenho alvo.
+Nadegas: plato posterior longo y960-1120 zmin ~-190
+(prateleira/quadrado perfil, sulco fraco embaixo) --
+ombros 880/1085 recuam 10/14mm, pico 965 avanca 6mm,
+bandas partem lateral 4mm, sulco |x|<20 fora, frente
+intacta, sem cratera. Doses 0,7/1,0/1,4 renderizadas
+tras/perfil/3-4 base+opening; 1,4 julgada (domo unico
+perfil, opening pico legivel, maos ligadas sem garra).
+Rosto ZERO7: terco inferior comprime 14% abaixo da boca
+ancorada, boca menor, sobrancelha interna +3,2mm, ponta
+central franja +7mm. GLB 59937d08; gate dois sentidos
+cmp limpo (default=final; BUTT_ROUND=0+ZERO7=0 reproduz
+a8c63f8 2af3196e). Funda 89,9 media 84,4 retirada 37,1
+lateral 0,14; ciclos c2/c5 diff 1,1%; testes 7/7
+FAILURES 0. Residual: sulco inferior ainda fraco,
+perfil base com degrau alto, olho bravo, franja pesada,
+disco sem anel. Sem S25, 0.1 aberto.
