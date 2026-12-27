@@ -3918,3 +3918,43 @@ shaft_r 28,53, testes 7/7 FAILURES 0. Residual: placa palida
 do perfil segue, disco/selo assimetrico funda frente, notch,
 boca frente pequena/palida, pontos sob olho, franja reta,
 buraco preto sob mandibula. Sem S25, 0.1 aberto.
+
+FACE_FORM10 (2026-12-26 rosto-oval2 sobre ea80b31, Lucas
+20:56 "rosto meio quadrado de novo" + 21:30 "magro embaixo,
+mas melhorou" + "um olho maior que o outro, bugando apos
+penetracao, fechando um dos olhos"). Medido ea80b31
+(a484f372) xmax(y) pele: 42@1560 48@1570 50@1580 58@1590
+71@1600 81@1620-30 = salto +13/10mm + plato + terco
+inferior a 52-62% da bochecha + penhasco do canto
+(zmax bochecha 110@x50-60 -> 71@x60-70). Olho: prims e
+morph palpebra_semicerrada simetricos no GLB (dy min
+-10,16 os dois lados, morph unico 0,51 na blow); sonda
+esconder skin.face na media = olhos simetricos abertos,
+sonda lid0 abre os dois mas assimetria fica = dono e a
+pele (fill/rim do olho z127,6 a frente do olho z125,5)
+deformada por ossos/morphs de contato cobrindo um olho.
+Bloco final: remapeia secao inteira |x|>24 pra oval
+convexa continua preenchendo abaixo do salto (alvo
+46@1565 54@1575 61@1585 67@1595 73@1605, maximo nao sobe
+80@1625, apara plato/testa) + bevel do canto + underside
+sobe em curva + rim de pele do olho recua em z (elipse
+simetrica). Variantes renderizadas Godot real: v1 so
+remapeio e v2 dose1,0 (salto ficava), v3 dose0,8 e v4
+dose1,0 (olho abre, terco inferior ainda fino), v6
+dose1,2/bevel1,2/lift1,2/eye1,3 julgada (defaults
+FACE_FORM10_*). xmax v6: 48@1560 54@1570 64@1580 67@1590
+78@1600 79@1610 80@1620. Olho marrom px frente: media
+direito w32->70, funda w21->58, retirada w25->67 os dois
+simetricos, neutra igual. boca.fonte/anel intocados,
+contato runtime. GLB b13f466a; gate A=0,22 rebake default
+byte-identico cmp limpo e HF_FACE_FORM10=0 reproduz
+a484f372 (ea80b31) cmp limpo. Diff>12: neutra frente
+0,87% perfil 1,50% 3-4 1,17%, media frente 1,89% perfil
+2,20%, funda frente 2,05% perfil 2,51%, retirada 2,31%,
+raio-X 0,77%, opening 0,00%. Medidas funda 151,0 media
+104,7 retirada 45,9 lateral 0,02 dobra 90/2,48 shaft_r
+28,53, testes 7/7 FAILURES 0. Residual: placa palida do
+perfil segue, disco/selo assimetrico funda frente, notch,
+boca frente pequena/palida, pontos sob olho, franja reta,
+buraco preto sob mandibula, olho direito ainda um pouco
+menor pelo yaw da pose. Sem S25, 0.1 aberto.
