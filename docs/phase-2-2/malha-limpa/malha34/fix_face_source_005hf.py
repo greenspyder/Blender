@@ -6365,6 +6365,40 @@ if E("BUTT_ROUND", 1.0):
               round(float(_dz.max()), 1),
               "moved", int((np.abs(_dz) > 1.0).sum()))
 
+# BUTT_CREASE2 (2026-12-27 sobre af5842b, Lucas: arrume as
+# nadegas; residual sulco inferior fraco + degrau alto perfil).
+# Medido banda x40-140 zmin: 840:-103 880:-165 (salto 62mm
+# em 40 = prateleira inferior, sulco nao le) e 1120:-185
+# 1160:-147 (degrau alto 38mm). Suaviza as duas transicoes
+# em curva continua: preenche 855, recua 1135, pico 930
+# avanca leve, bandas partem lateral embaixo, sulco |x|<20
+# e frente fora, sem cratera. HF_BUTT_CREASE2=0 reproduz
+# af5842b.
+if E("BUTT_CREASE2", 1.0):
+    _bc = E("BUTT_CREASE2_DOSE", 2.0)
+    for _bi in (0, 1):
+        _mp = g["meshes"][3]["primitives"][_bi]
+        _p = acc(_mp["attributes"]["POSITION"]).astype(np.float64)
+        _mm = _p * 1000.0
+        _w = ss(35.0, 70.0, np.abs(_mm[:, 0])) \
+            * (1.0 - ss(140.0, 175.0, np.abs(_mm[:, 0]))) \
+            * ss(70.0, 120.0, -_mm[:, 2])
+        _g = lambda c, sg: np.exp(-0.5 * ((_mm[:, 1] - c) / sg) ** 2)
+        _dz = _bc * (-20.0 * _g(855.0, 38.0)
+                     + 18.0 * _g(1135.0, 42.0)
+                     - 7.0 * _g(930.0, 48.0)) * _w
+        _p[:, 2] += _dz / 1000.0
+        _dx = _bc * 3.0 * _g(900.0, 65.0) \
+            * ss(20.0, 60.0, np.abs(_mm[:, 0])) \
+            * (1.0 - ss(120.0, 170.0, np.abs(_mm[:, 0]))) \
+            * ss(70.0, 120.0, -_mm[:, 2])
+        _p[:, 0] += np.sign(_mm[:, 0]) * _dx / 1000.0
+        write_acc(_mp["attributes"]["POSITION"], _p.astype("f4"))
+        print("BUTT_CREASE2 prim", _bi, "dose", _bc,
+              "dz_mm", round(float(_dz.min()), 1),
+              round(float(_dz.max()), 1),
+              "moved", int((np.abs(_dz) > 1.0).sum()))
+
 # CHEEK_RECON (2026-12-26 noite local sobre aefd98a, Lucas: rosto
 # amassado/achatado/degraus/nao redondo, desenho alvo oval continuo).
 # Medido skin.face.003 pos-ANEL/BUTT: faixa frontal y1510-1652 tem

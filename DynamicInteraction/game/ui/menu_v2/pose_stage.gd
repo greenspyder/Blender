@@ -770,9 +770,9 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 				# Perfil de diametro com volume conservado: selo afina
 				# leve, bojo fora da boca e antes da glande compensam.
 				var f := 1.0
-				f -= 0.070 * contact * exp(-pow((along - 0.010) / 0.018, 2.0))
+				# Lucas 2026-12-27: sem afinamento no selo/dentro; massa conservada
 				f += 0.070 * contact * exp(-pow((along + 0.035) / 0.022, 2.0))
-				f -= 0.020 * deep * smoothstep(0.030, 0.060, along) * (1.0 - smoothstep(0.100, 0.130, along))
+				# sem afinamento interno (antes -2% trecho inserido)
 				f += 0.050 * deep * exp(-pow((along - 0.125) / 0.020, 2.0))
 				# Bojo no plano do selo (selo-toco): crescente de
 				# mucosa a esquerda frontal = secao menor que o

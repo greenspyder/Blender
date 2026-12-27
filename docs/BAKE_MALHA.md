@@ -4595,3 +4595,17 @@ lateral 0,14; ciclos c2/c5 diff 1,1%; testes 7/7
 FAILURES 0. Residual: sulco inferior ainda fraco,
 perfil base com degrau alto, olho bravo, franja pesada,
 disco sem anel. Sem S25, 0.1 aberto.
+
+**BUTT_CREASE2 + peca original (2026-12-27 sobre af5842b):**
+Lucas "arrume as nadegas" residual sulco fraco/degrau alto:
+banda zmin salto 62mm em 840-880 e 38mm em 1120-1160;
+suaviza transicoes dose 2,0 (0,7/1,0/1,4 menores na folha,
+diff perfil 0,98% tras 1,13% opening perfil 1,18%).
+GLB 6d1f30d5 gate cmp dois sentidos (default=final;
+BUTT_CREASE2=0 reproduz af5842b 59937d08). Lucas 15:17:
+peca diminuindo ao penetrar nao pode -- removida escala
+oral x0,87/x0,77, glande 0,975/0,93 e afinamento selo/
+interno; entrada maxima 110 (funda 109,6 media 95,3
+retirada 41,9, shaft_r 35,1 original vs 28,6 antes).
+Residual: selo/disco e aba da raiz com peca original,
+olho bravo, franja pesada. Sem S25, 0.1 aberto.

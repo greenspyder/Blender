@@ -37,7 +37,7 @@ Regras de comparabilidade — sem elas a folha não prova nada:
 - Fases que a pose exige, lado a lado: na `blow_grossa`, **funda
   total + penetração média (meio do curso, igual ao vídeo) +
   retirada** (Lucas, 2026-12-26; média t1,17 ≈ 84,3 mm entre
-  retirada 37,0 e funda 89,8 (Lucas 2026-12-27 12:55: "o penis pode entrar no maximo 90mm"; média/retirada proporcionais abaixo da funda), mesma câmera/luz, ref/base/atual;
+  retirada 41,9, média 95,3 e funda 109,6 (Lucas 2026-12-27 15:17: peca original, entrada maxima 110), mesma câmera/luz, ref/base/atual;
   penetração média também onde aplicável nas outras poses);
   raio-X julga com referência de raio-X, não com frame normal.
 - Corpo **sem roupa de verdade** ao validar corpo (inclui ocultar o

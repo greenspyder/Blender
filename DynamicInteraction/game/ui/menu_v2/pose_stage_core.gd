@@ -3215,9 +3215,9 @@ func _update_blow_aim() -> void:
 		# encolhe, par inteiro recua pela mira. BLOW_DEEP_MM=100
 		# volta ao teto anterior, =153 ao endpoint antigo.
 		var _deep_env := OS.get_environment("BLOW_DEEP_MM")
-		var deep_cap := (float(_deep_env) if _deep_env != "" else 90.0) / 1000.0
+		var deep_cap := (float(_deep_env) if _deep_env != "" else 110.0) / 1000.0 # Lucas 2026-12-27 15:17: 90 era limite de entrada, nao encolher dentro; entrada maxima 110, peca tamanho original
 		if deep_cap < 0.153:
-			var _dscale := minf(deep_cap / 0.1118, 1.0)
+			var _dscale := minf(deep_cap / 0.121, 1.0) # teto 110: media ~95, retirada ~42 proporcionais
 			var _anchor := 0.104706 * _dscale
 			if depth_raw > 0.104706:
 				var _du := clampf((depth_raw - 0.104706) / (0.153 - 0.104706), 0.0, 1.0)
@@ -4917,12 +4917,12 @@ func _apply_erection_geometry() -> void:
 		var track_s := 1.0
 		if _pose != null and _pose.has_method("penis_track"):
 			track_s = float(_pose.penis_track(_time).get("scale", 1.0))
-		var diam := float(g["diameter_factor"]) * (0.87 if _is_blow_pose() else 1.0) # 0.0.5cb oral um pouco menos grossa, garganta alarga por fisica
+		var diam := float(g["diameter_factor"]) # Lucas 2026-12-27: peca tamanho original, sem escala oral x0,87
 		# Lucas 2026-12-16: peca da blow um pouco menos comprida,
 		# como nas referencias (d9988248/V10 hurry up: haste visivel
 		# ~1,2x a altura do rosto). So comprimento, so oral: -10%,
 		# diametro/mira/profundidade/mecanismo intactos.
-		var len_f := float(g["length_factor"]) * (0.77 if _is_blow_pose() else 1.0) # 0.0.5cb oral um pouco menos comprida: penetracao quase total
+		var len_f := float(g["length_factor"]) # Lucas 2026-12-27: sem escala oral x0,77; limite e de entrada (110 mm)
 		_penis_skeleton.set_bone_pose_scale(def_idx,
 			(base_def.get("scale", Vector3.ONE) as Vector3) * track_s
 			* Vector3(diam, len_f, diam))
@@ -4939,7 +4939,7 @@ func _apply_erection_geometry() -> void:
 		# R14: 0,98/0,95 medido — degrau 5,1 -> 5,2 mm (sem ganho) e
 		# raios da glande +1,4 mm; revertido. Restante e costura de
 		# textura (asset), fora do codigo.
-		for spec in [["DEF-Bone.002", 0.975], ["DEF-Bone.001", 0.93]]:
+		for spec in [["DEF-Bone.002", 1.0], ["DEF-Bone.001", 1.0]]: # Lucas 2026-12-27: glande tamanho original, sem afinamento
 			var bidx := _penis_skeleton.find_bone(String(spec[0]))
 			if bidx < 0:
 				continue
