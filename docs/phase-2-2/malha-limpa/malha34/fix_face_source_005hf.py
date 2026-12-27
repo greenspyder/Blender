@@ -6585,6 +6585,36 @@ if E("BUTT_CREASE8", 1.0):
               round(float(_dz.max()), 1),
               "moved", int((np.abs(_dz) > 1.0).sum()))
 
+# BUTT_CREASE9 (2026-12-27 sobre c827b1f, Lucas: arrume as
+# nadegas; sulco inferior ainda fraco). Dobra y~800 recua
+# mais, pico y940 avanca, ombro y1115 recua, bandas partem
+# lateral, sulco central |x|<20 e frente fora, sem cratera.
+# HF_BUTT_CREASE9_DOSE=0 reproduz c827b1f.
+if E("BUTT_CREASE9", 1.0):
+    _bc9 = E("BUTT_CREASE9_DOSE", 1.4)
+    for _bi in (0, 1):
+        _mp = g["meshes"][3]["primitives"][_bi]
+        _p = acc(_mp["attributes"]["POSITION"]).astype(np.float64)
+        _mm = _p * 1000.0
+        _w = ss(30.0, 64.0, np.abs(_mm[:, 0])) \
+            * (1.0 - ss(138.0, 172.0, np.abs(_mm[:, 0]))) \
+            * ss(68.0, 118.0, -_mm[:, 2])
+        _g = lambda c, sg: np.exp(-0.5 * ((_mm[:, 1] - c) / sg) ** 2)
+        _dz = _bc9 * (16.0 * _g(800.0, 16.0)
+                      - 6.0 * _g(940.0, 38.0)
+                      + 8.0 * _g(1115.0, 26.0)) * _w
+        _p[:, 2] += _dz / 1000.0
+        _dx = _bc9 * 5.0 * _g(870.0, 48.0) \
+            * ss(16.0, 54.0, np.abs(_mm[:, 0])) \
+            * (1.0 - ss(118.0, 168.0, np.abs(_mm[:, 0]))) \
+            * ss(68.0, 118.0, -_mm[:, 2])
+        _p[:, 0] += np.sign(_mm[:, 0]) * _dx / 1000.0
+        write_acc(_mp["attributes"]["POSITION"], _p.astype("f4"))
+        print("BUTT_CREASE9 prim", _bi, "dose", _bc9,
+              "dz_mm", round(float(_dz.min()), 1),
+              round(float(_dz.max()), 1),
+              "moved", int((np.abs(_dz) > 1.0).sum()))
+
 # CHEEK_RECON (2026-12-26 noite local sobre aefd98a, Lucas: rosto
 # amassado/achatado/degraus/nao redondo, desenho alvo oval continuo).
 # Medido skin.face.003 pos-ANEL/BUTT: faixa frontal y1510-1652 tem
@@ -12575,6 +12605,12 @@ if E("FACE_ZERO", 1.0):
     # maca alarga e mandibula afina em curva continua, blush
     # difunde. =0 reproduz 4edb063.
     _f165 = E("FACE_ZERO18", 1.4)
+    # FACE_ZERO19 (rosto em si sobre c827b1f): pontas altas do
+    # cabelo leem orelha/espinho, franja pesada, rosto longo.
+    # Topo achata em curva, borda frontal abre, laterais sobem,
+    # terco inferior encurta ancorado na boca, maca alarga leve.
+    # =0 reproduz c827b1f.
+    _f166 = E("FACE_ZERO19", 1.4)
     _z148 = E("FACE_ZERO_Z", 0.0)
     _keys148 = np.array([
         [1540, 14, 58, 26], [1550, 34, 66, 44], [1560, 52, 70, 54],
@@ -13497,6 +13533,41 @@ if E("FACE_ZERO", 1.0):
         write_acc(_sp165["attributes"]["COLOR_0"],
                   np.clip(_sc165, 0.0, 1.0).astype("f4"))
         print("FACE_ZERO18 side-hair fringe oval diffuse-blush dose", _f165)
+    if _f166:
+        _hp166 = g["meshes"][HAIRF]["primitives"][0]
+        _hv166 = acc(_hp166["attributes"]["POSITION"]).astype("f8") * 1000.0
+        _ax166 = np.abs(_hv166[:, 0])
+        _top166 = ss(1695.0, 1760.0, _hv166[:, 1])
+        _hv166[:, 1] -= _f166 * _top166 * 16.0
+        _hv166[:, 0] *= (1.0 - 0.045 * _f166 * _top166)
+        _side166 = ss(44.0, 72.0, _ax166) * ss(1675.0, 1615.0, _hv166[:, 1]) \
+            * ss(55.0, 100.0, _hv166[:, 2])
+        _hv166[:, 1] += _f166 * _side166 * 14.0
+        _hv166[:, 0] *= (1.0 - 0.055 * _f166 * _side166)
+        _front166 = np.exp(-((_hv166[:, 1] - 1662.0) / 22.0) ** 2) \
+            * (1.0 - ss(50.0, 76.0, _ax166)) * ss(85.0, 115.0, _hv166[:, 2])
+        _hv166[:, 1] += _f166 * _front166 * 6.0
+        write_acc(_hp166["attributes"]["POSITION"],
+                  (_hv166 / 1000.0).astype("f4"))
+        _sp166 = g["meshes"][HEAD]["primitives"][0]
+        _sv166 = acc(_sp166["attributes"]["POSITION"]).astype("f8")
+        _sx166 = _sv166[:, 0] * 1000.0
+        _sy166 = _sv166[:, 1] * 1000.0
+        _sz166 = _sv166[:, 2] * 1000.0
+        _low166 = ss(1592.0, 1548.0, _sy166) * ss(55.0, 95.0, _sz166)
+        _sv166[:, 1] += _f166 * _low166 * 0.005
+        _cheek166 = np.exp(-((_sy166 - 1608.0) / 24.0) ** 2) \
+            * ss(30.0, 58.0, np.abs(_sx166))
+        _sv166[:, 0] *= (1.0 + 0.016 * _f166 * _cheek166)
+        write_acc(_sp166["attributes"]["POSITION"], _sv166.astype("f4"))
+        _sn166 = np.zeros_like(_sv166)
+        _fn166 = np.cross(_sv166[_I148[:, 1]] - _sv166[_I148[:, 0]],
+                          _sv166[_I148[:, 2]] - _sv166[_I148[:, 0]])
+        for _k in range(3):
+            np.add.at(_sn166, _I148[:, _k], _fn166)
+        _sn166 /= np.maximum(np.linalg.norm(_sn166, axis=1, keepdims=True), 1e-9)
+        write_acc(_sp166["attributes"]["NORMAL"], _sn166.astype("f4"))
+        print("FACE_ZERO19 flat-top fringe short-lower cheek dose", _f166)
     print("FACE_ZERO verts", len(_V148), "tris", len(_I148),
           "prims", len(_keep148), "w", _w148, "z", _z148,
           "morph", _dose148,

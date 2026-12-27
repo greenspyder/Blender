@@ -4751,3 +4751,20 @@ retirada diff 1,58% frente/4,66% perfil (baba/jitter, sem
 acumulo); testes 7/7 FAILURES 0. Residual: aba raiz
 frontal, disco sem anel completo, sulco inferior ainda
 fraco. Sem S25, 0.1 aberto.
+
+FACE_ZERO19+BUTT_CREASE9 sobre c827b1f: topo do cabelo
+achata, franja/laterais abrem, terco inferior encurta
+ancorado na boca, maca alarga leve; dobra inferior das
+nadegas recua mais, bandas partem lateral, sulco
+central/frente fora. Dose 1,4 julgada (0,6/1,0 menores).
+GLB 324230b1, gate dois sentidos cmp limpo (default=final;
+HF_FACE_ZERO19=0+HF_BUTT_CREASE9_DOSE=0 reproduz c827b1f
+b54b8ce9). Peca original shaft_r 35,1 sem encolher, entrada
+max 110: funda 109,6 media 95,3 retirada 41,9 lateral
+0,16. Diff neutra 2,66% media 2,86% funda 2,82% retirada
+perfil 1,96% xray 1,73% opening tras 0,24% perfil 0,35%;
+ciclos c2/c5 retirada diff 2,07% frente/1,93% perfil
+(baba/jitter, sem acumulo); testes 7/7 FAILURES 0.
+Residual: aba raiz frontal, disco sem anel completo,
+pontas altas do cabelo, sulco inferior ainda fraco.
+Sem S25, 0.1 aberto.
