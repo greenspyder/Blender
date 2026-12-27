@@ -4819,3 +4819,20 @@ ciclos c2/c5 retirada diff 1,51% frente/0,71% perfil
 Residual: aba raiz frontal, disco sem anel completo,
 olho semicerrado assimetrico, sulco inferior ainda fraco.
 Sem S25, 0.1 aberto.
+
+FACE_ZERO23+BUTT_CREASE13 sobre a72f996: maca alarga e
+mandibula afina em curva continua, blush difunde p/ pele,
+linha da boca alarga, laterais do cabelo sobem/afunilam;
+dobra inferior das nadegas recua estreita, bandas partem
+lateral, sulco central/frente fora. Dose 1,4 julgada
+(0,6/1,0 menores). GLB 65246ee9, gate dois sentidos cmp
+limpo (default=final; HF_FACE_ZERO23=0+HF_BUTT_CREASE13_DOSE=0
+reproduz a72f996 03c166f5). Peca original shaft_r 35,1 sem
+encolher, entrada max 110: funda 109,7 media 95,3 retirada
+41,9 lateral 0,19. Diff neutra 3,70% media 4,97% funda
+5,02% retirada perfil 7,15% xray 3,12% opening tras 0,40%
+perfil 0,52%; ciclos c2/c5 retirada diff 1,59% frente/4,79%
+perfil (baba/jitter, sem acumulo); testes 7/7 FAILURES 0.
+Residual: aba raiz frontal, disco sem anel completo,
+olho semicerrado assimetrico, sulco inferior ainda fraco.
+Sem S25, 0.1 aberto.
