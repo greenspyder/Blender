@@ -6645,6 +6645,36 @@ if E("BUTT_CREASE10", 1.0):
               round(float(_dz.max()), 1),
               "moved", int((np.abs(_dz) > 1.0).sum()))
 
+# BUTT_CREASE11 (2026-12-27 sobre dc74e7e, Lucas: arrume as
+# nadegas; sulco inferior ainda fraco). Dobra y~788 recua mais,
+# pico y948 avanca, ombro y1124 recua, bandas partem mais
+# lateral, sulco central |x|<20 e frente fora, sem cratera.
+# HF_BUTT_CREASE11_DOSE=0 reproduz dc74e7e.
+if E("BUTT_CREASE11", 1.0):
+    _bc11 = E("BUTT_CREASE11_DOSE", 1.4)
+    for _bi in (0, 1):
+        _mp = g["meshes"][3]["primitives"][_bi]
+        _p = acc(_mp["attributes"]["POSITION"]).astype(np.float64)
+        _mm = _p * 1000.0
+        _w = ss(30.0, 64.0, np.abs(_mm[:, 0])) \
+            * (1.0 - ss(138.0, 172.0, np.abs(_mm[:, 0]))) \
+            * ss(68.0, 118.0, -_mm[:, 2])
+        _g = lambda c, sg: np.exp(-0.5 * ((_mm[:, 1] - c) / sg) ** 2)
+        _dz = _bc11 * (20.0 * _g(788.0, 14.0)
+                       - 8.0 * _g(948.0, 42.0)
+                       + 10.0 * _g(1124.0, 24.0)) * _w
+        _p[:, 2] += _dz / 1000.0
+        _dx = _bc11 * 7.0 * _g(868.0, 54.0) \
+            * ss(16.0, 54.0, np.abs(_mm[:, 0])) \
+            * (1.0 - ss(118.0, 168.0, np.abs(_mm[:, 0]))) \
+            * ss(68.0, 118.0, -_mm[:, 2])
+        _p[:, 0] += np.sign(_mm[:, 0]) * _dx / 1000.0
+        write_acc(_mp["attributes"]["POSITION"], _p.astype("f4"))
+        print("BUTT_CREASE11 prim", _bi, "dose", _bc11,
+              "dz_mm", round(float(_dz.min()), 1),
+              round(float(_dz.max()), 1),
+              "moved", int((np.abs(_dz) > 1.0).sum()))
+
 # CHEEK_RECON (2026-12-26 noite local sobre aefd98a, Lucas: rosto
 # amassado/achatado/degraus/nao redondo, desenho alvo oval continuo).
 # Medido skin.face.003 pos-ANEL/BUTT: faixa frontal y1510-1652 tem
@@ -12646,6 +12676,11 @@ if E("FACE_ZERO", 1.0):
     # boca neutra le ponto pequeno. Pico desce em curva mirado,
     # boca alarga sem mover centro do selo. =0 reproduz c0cb061.
     _f167 = E("FACE_ZERO20", 1.4)
+    # FACE_ZERO21 (rosto em si sobre dc74e7e): picos menores do
+    # cabelo ainda leem ponta alta; boca neutra ainda pequena.
+    # Pico desce mais largo, boca alarga sem mover centro selo.
+    # =0 reproduz dc74e7e.
+    _f168 = E("FACE_ZERO21", 1.4)
     _z148 = E("FACE_ZERO_Z", 0.0)
     _keys148 = np.array([
         [1540, 14, 58, 26], [1550, 34, 66, 44], [1560, 52, 70, 54],
@@ -13643,6 +13678,45 @@ if E("FACE_ZERO", 1.0):
                       np.clip(_sc167, 0.0, 1.0).astype("f4"))
         print("FACE_ZERO20 cat-ear cap wide mouth dose", _f167,
               "spike_max", round(float(_spike167.max()), 3))
+    if _f168:
+        _hp168 = g["meshes"][HAIRF]["primitives"][0]
+        _hv168 = acc(_hp168["attributes"]["POSITION"]).astype("f8") * 1000.0
+        _ax168 = np.abs(_hv168[:, 0])
+        _spike168 = np.exp(-((_ax168 - 61.0) / 14.0) ** 2) \
+            * ss(1748.0, 1784.0, _hv168[:, 1]) \
+            * ss(38.0, 70.0, _hv168[:, 2])
+        _hv168[:, 1] -= _f168 * _spike168 * 24.0
+        _hv168[:, 0] -= np.sign(_hv168[:, 0]) * _f168 * _spike168 * 5.0
+        _hv168[:, 2] -= _f168 * _spike168 * 4.0
+        write_acc(_hp168["attributes"]["POSITION"],
+                  (_hv168 / 1000.0).astype("f4"))
+        for _mesh168, _prim168, _sx168 in ((11, 0, 0.09), (HEAD, 2, 0.07)):
+            _mp168 = g["meshes"][_mesh168]["primitives"][_prim168]
+            _mv168 = acc(_mp168["attributes"]["POSITION"]).astype("f8")
+            _mv168[:, 0] *= (1.0 + _sx168 * _f168)
+            _mv168[:, 1] = 1.586 + (_mv168[:, 1] - 1.586) \
+                * (1.0 + 0.03 * _f168)
+            write_acc(_mp168["attributes"]["POSITION"], _mv168.astype("f4"))
+            for _tg168 in _mp168.get("targets", []):
+                if "POSITION" in _tg168:
+                    _tv168 = acc(_tg168["POSITION"]).astype("f8")
+                    _tv168[:, 0] *= (1.0 + _sx168 * _f168)
+                    write_acc(_tg168["POSITION"], _tv168.astype("f4"))
+        _sp168 = g["meshes"][HEAD]["primitives"][0]
+        if "COLOR_0" in _sp168["attributes"]:
+            _sv168 = acc(_sp168["attributes"]["POSITION"]).astype("f8") * 1000.0
+            _sc168 = acc(_sp168["attributes"]["COLOR_0"]).astype("f8").copy()
+            _lip168 = np.exp(-((_sv168[:, 0] / 27.0) ** 2
+                               + ((_sv168[:, 1] - 1586.0) / 9.0) ** 2)) \
+                * ss(100.0, 122.0, _sv168[:, 2])
+            _mix168 = np.clip(0.26 * _f168 * _lip168, 0.0, 0.50)
+            _pink168 = np.array([0.84, 0.40, 0.44])
+            _sc168[:, :3] = _sc168[:, :3] * (1.0 - _mix168[:, None]) \
+                + _pink168[None, :] * _mix168[:, None]
+            write_acc(_sp168["attributes"]["COLOR_0"],
+                      np.clip(_sc168, 0.0, 1.0).astype("f4"))
+        print("FACE_ZERO21 cap spikes wide mouth dose", _f168,
+              "spike_max", round(float(_spike168.max()), 3))
     print("FACE_ZERO verts", len(_V148), "tris", len(_I148),
           "prims", len(_keep148), "w", _w148, "z", _z148,
           "morph", _dose148,

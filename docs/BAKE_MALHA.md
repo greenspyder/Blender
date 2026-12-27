@@ -4785,3 +4785,19 @@ ciclos c2/c5 retirada diff 2,17% frente/3,34% perfil
 Residual: aba raiz frontal, disco sem anel completo,
 picos menores do cabelo, sulco inferior ainda fraco.
 Sem S25, 0.1 aberto.
+
+FACE_ZERO21+BUTT_CREASE11 sobre dc74e7e: picos menores do
+cabelo descem mais largo, boca neutra alarga sem mover centro
+do selo; dobra inferior das nadegas recua, bandas partem
+lateral, sulco central/frente fora. Dose 1,4 julgada
+(0,6/1,0 menores). GLB fcec9fdf, gate dois sentidos cmp
+limpo (default=final; HF_FACE_ZERO21=0+HF_BUTT_CREASE11_DOSE=0
+reproduz dc74e7e 64df47ee). Peca original shaft_r 35,1 sem
+encolher, entrada max 110: funda 109,6 media 95,3 retirada
+41,9 lateral 0,18. Diff neutra 0,22% media 2,42% funda 1,95%
+retirada perfil 3,53% xray 1,49% opening tras 0,31% perfil
+0,53%; ciclos c2/c5 retirada diff 2,28% frente/1,55% perfil
+(baba/jitter, sem acumulo); testes 7/7 FAILURES 0.
+Residual: aba raiz frontal, disco sem anel completo,
+picos menores do cabelo, sulco inferior ainda fraco.
+Sem S25, 0.1 aberto.
