@@ -11715,6 +11715,48 @@ if E("FACE_FRINGE_SWEEP", 1.0):
                   _mm138[:, 0] - _orig138[:, 0]).max()), 1))
 
 
+# FACE_HAIR_NARROW (2026-12-27 franja-forma5 sobre
+# 616a3d8, Lucas: franja, formato bonito/convincente).
+# Defeito base folha/zoom: franja capacete reta e massa
+# lateral do cabelo em fitas largas emoldurando pesado
+# (slab sob a mandibula no perfil); referencia cabelo
+# estreito junto ao rosto. Medido 616a3d8 (3397ccb8):
+# borda franja y1652-1659 reta |x|<70, prim0 |x| max
+# 174 em y1540 e 145 em y1580 contra cabeca |x|80 --
+# massa lateral 2x a largura da cabeca. Canais em z na
+# franja (GROOVE) abrem triangulos de testa (casca ~7 mm
+# sobre a pele) e diagonal da borda (DIAG) le sutil com
+# entalhe: ambos renderizados e rejeitados nesta rodada.
+# Mecanismo: recolher a massa lateral prim0 |x|>90 pra
+# junto da cabeca, progressivo com a distancia e mais
+# forte embaixo; franja frontal/olho/brow/pele/
+# boca.fonte/queixo intocados, contato runtime.
+# HF_FACE_HAIR_NARROW=0 reproduz 616a3d8 (3397ccb8).
+# Dose: HF_FACE_HAIR_NARROW_DOSE.
+if E("FACE_HAIR_NARROW", 1.0):
+    _dose139 = E("FACE_HAIR_NARROW_DOSE", 1.0)
+    _mp139 = g["meshes"][HAIRF]["primitives"][0]
+    _mm139 = acc(_mp139["attributes"]["POSITION"]).astype(
+        np.float64) * 1000.0
+    _orig139 = _mm139.copy()
+    _ax139 = np.abs(_orig139[:, 0])
+    _y139 = _orig139[:, 1]
+    _pull139 = (np.clip(_ax139 - 90.0, 0.0, 84.0) * 0.38
+                * (1.0 - 0.55 * ss(1600.0, 1760.0, _y139))
+                * ss(1440.0, 1500.0, _y139))
+    _mm139[:, 0] -= (np.sign(_orig139[:, 0])
+                     * _dose139 * _pull139)
+    write_acc(_mp139["attributes"]["POSITION"],
+              (_mm139 / 1000.0).astype("f4"))
+    _recompute_normals101(_mp139)
+    print("FACE_HAIR_NARROW dose", _dose139,
+          "moved", int((np.abs(_mm139 - _orig139).max(1)
+                        > 0.5).sum()),
+          "dx_max", round(float(np.abs(
+              _mm139[:, 0] - _orig139[:, 0]).max()), 1),
+          "xmax", round(float(np.abs(_mm139[:, 0]).max()), 1))
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

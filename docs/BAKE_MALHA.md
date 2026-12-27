@@ -4218,3 +4218,26 @@ byte-identico, HF_FACE_FRINGE_SWEEP=0 reproduz a9320e9f
 7/7 FAILURES 0. Residual: placa perfil, disco sem anel,
 pontos sob olho, boca pequena, slab sob mandibula.
 Sem S25, 0.1 aberto.
+
+**FACE_HAIR_NARROW (2026-12-27 franja-forma5 sobre
+616a3d8):** franja capacete reta (borda y1652-1659 em
+|x|<70) e massa lateral do cabelo em fitas largas
+(prim0 |x|174 em y1540, 145 em y1580, cabeca |x|80).
+Canais em z na franja (GROOVE 0,35-1,4) abrem triangulos
+de testa -- casca ~7 mm sobre a pele -- e diagonal da
+borda (DIAG 0,7-1,4) le sutil com entalhe: renderizados
+e rejeitados. Bloco final recolhe a massa lateral prim0
+|x|>90 pra junto da cabeca (progressivo, mais forte
+embaixo, dx_max 31,9 mm, xmax 174->143); dose 0,6
+parcial e 1,4 comprimida rejeitadas, 1,0 julgada: cabelo
+estreito emoldurando, slab do perfil menor, olho
+simetrico/franja/pele/boca.fonte intocados. Diff>12
+neutra frente 4,19% perfil 3,45% 3-4 4,05%, media frente
+4,11% perfil 2,89%, funda frente 4,11% perfil 2,92%,
+retirada 2,90%, xray 1,37%, opening 0,00%. GLB
+b3776673; rebake A=0,22 byte-identico cmp limpo,
+HF_FACE_HAIR_NARROW=0 reproduz 3397ccb8 (616a3d8).
+Medidas funda 151,0 media 104,7 retirada 45,9 lateral
+0,02 dobra 90/2,48 shaft_r 28,53, testes 7/7 FAILURES 0.
+Residual: franja reta, placa perfil, disco sem anel,
+pontos sob olho, boca pequena. Sem S25, 0.1 aberto.
