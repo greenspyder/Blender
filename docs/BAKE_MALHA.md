@@ -4261,3 +4261,25 @@ Medidas funda 151,0 media 104,7 retirada 45,9 lateral 0,02
 dobra 90/2,48 shaft_r 28,53, testes 7/7 FAILURES 0.
 Residual: franja reta, placa perfil, disco sem anel,
 pontos sob olho, boca pequena. Sem S25, 0.1 aberto.
+
+**FACE_HAIR_EDGE (2026-12-27 cabelo-forma7 sobre 1cc19fc):**
+placa palida plana no perfil/3-4 com borda de cabelo quase
+vertical e orelha/blob palido sob a mecha; referencia mecha
+lateral diagonal cobrindo tempora/orelha. Medido 1cc19fc
+(123d289c): pele lateral |x|>55 y1580-1660 z8..108 xmax80,
+cabelo prim0 lateral so alcanca z61-64 em y1580-1620,
+mechas prim2/3 z0-28 embaixo. Bloco final avanca a borda
+frontal da mecha (prim0 z15..75 dz_max 30, ponta dy-10;
+prim2/3 dz_max 22), franja/olho/pele/boca.fonte/queixo
+intocados, contato runtime. Dose 0,7 parcial e 1,3 asa na
+retirada rejeitadas, 1,0 julgada: placa traseira/orelha
+cobertas, borda diagonal, olho simetrico. Diff>12 neutra
+frente 2,13% perfil 7,16% 3-4 2,38%, media frente 3,20%
+perfil 7,70%, funda frente 3,12% perfil 7,58%, retirada
+7,78%, xray 3,57%, opening 0,00%. GLB 3192cc14; rebake
+A=0,22 byte-identico cmp limpo, HF_FACE_HAIR_EDGE=0
+reproduz 123d289c (1cc19fc) cmp limpo. Medidas funda
+151,0 media 104,7 retirada 45,9 lateral 0,02 dobra
+90/2,48 shaft_r 28,53, testes 7/7 FAILURES 0. Residual:
+franja reta, placa frontal do perfil, disco sem anel,
+pontos sob olho, boca pequena. Sem S25, 0.1 aberto.

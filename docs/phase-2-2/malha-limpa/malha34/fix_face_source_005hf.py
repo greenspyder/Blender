@@ -11810,6 +11810,64 @@ if E("FACE_HAIR_TIP", 1.0):
               "ymin", round(float(_mm140[:, 1].min()), 1),
               "xmax", round(float(np.abs(_mm140[:, 0]).max()), 1))
 
+# FACE_HAIR_EDGE (2026-12-27 cabelo-forma7 sobre 1cc19fc,
+# Lucas: cabelo, formato bonito/convincente). Defeito base
+# folha/zoom: placa palida plana enorme no perfil/3-4 com
+# borda de cabelo quase vertical e orelha/blob palido sob a
+# mecha; referencia mecha lateral diagonal cobrindo
+# tempora/orelha, ponta perto da mandibula, bochecha curva
+# exposta so na frente. Medido 1cc19fc (123d289c): pele
+# lateral |x|>55 y1580-1660 z8..108 xmax80; cabelo prim0
+# lateral so alcanca z61-64 em y1580-1620 (cobre metade
+# traseira), mechas prim2/3 z0-28 embaixo subindo diagonal
+# ate z104 no topo. HAIRCOVER ja trouxe z-70..45; mecanismo
+# novo e a borda frontal da mecha (z20..75): avanca em dz
+# progressivo, ponta desce leve, sem tocar franja/olho/
+# pele/boca.fonte/queixo; selo/bochecha contato runtime.
+# HF_FACE_HAIR_EDGE=0 reproduz 1cc19fc (123d289c).
+# Dose: HF_FACE_HAIR_EDGE_DOSE.
+if E("FACE_HAIR_EDGE", 1.0):
+    _dose141 = E("FACE_HAIR_EDGE_DOSE", 1.0)
+    for _hi141 in (0, 2, 3):
+        _mp141 = g["meshes"][HAIRF]["primitives"][_hi141]
+        _mm141 = acc(_mp141["attributes"]["POSITION"]).astype(
+            np.float64) * 1000.0
+        _orig141 = _mm141.copy()
+        _ax141 = np.abs(_orig141[:, 0])
+        _y141 = _orig141[:, 1]
+        _z141 = _orig141[:, 2]
+        if _hi141 == 0:
+            _w141 = (ss(65.0, 90.0, _ax141)
+                     * (1.0 - ss(115.0, 135.0, _ax141))
+                     * ss(1540.0, 1580.0, _y141)
+                     * (1.0 - ss(1660.0, 1710.0, _y141))
+                     * ss(15.0, 45.0, _z141)
+                     * (1.0 - ss(68.0, 95.0, _z141)))
+            _mm141[:, 2] += _dose141 * 30.0 * _w141
+            _mm141[:, 1] -= (_dose141 * 10.0 * _w141
+                             * (1.0 - ss(1580.0, 1640.0, _y141)))
+            _mm141[:, 0] += (np.sign(_orig141[:, 0])
+                             * _dose141 * 4.0 * _w141)
+        else:
+            _w141 = (ss(45.0, 70.0, _ax141)
+                     * (1.0 - ss(1620.0, 1700.0, _y141))
+                     * ss(1540.0, 1570.0, _y141)
+                     * (1.0 - ss(28.0, 58.0, _z141)))
+            _mm141[:, 2] += _dose141 * 22.0 * _w141
+            _mm141[:, 1] -= _dose141 * 8.0 * _w141
+            _mm141[:, 0] += (np.sign(_orig141[:, 0])
+                             * _dose141 * 3.0 * _w141)
+        write_acc(_mp141["attributes"]["POSITION"],
+                  (_mm141 / 1000.0).astype("f4"))
+        _recompute_normals101(_mp141)
+        print("FACE_HAIR_EDGE prim", _hi141, "dose", _dose141,
+              "moved", int((np.abs(_mm141 - _orig141).max(1)
+                            > 0.5).sum()),
+              "dz_max", round(float((_mm141[:, 2]
+                                     - _orig141[:, 2]).max()), 1),
+              "dy_min", round(float((_mm141[:, 1]
+                                     - _orig141[:, 1]).min()), 1))
+
 
 
 # 5. Validate every accessor and write output GLB.
