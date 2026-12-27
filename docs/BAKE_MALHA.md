@@ -3892,3 +3892,29 @@ FAILURES 0. Residual: placa palida do perfil, disco/selo
 assimetrico funda frente, notch, boca frente pequena/palida,
 pontos sob olho, franja reta, buraco preto menor sob
 mandibula. Sem S25, 0.1 aberto.
+
+FACE_FORM9 (2026-12-26 rosto-oval sobre c0c3e2e, Lucas 20:56:
+"rosto meio quadrado de novo", oval redondo superficie unica).
+Medido c0c3e2e (82d0b347) xmax(y) bins pele: 26@1550 55@1560
+70@1580 74@1590 83@1620 = degrau +29/10mm queixo->mandibula
+que o remapeio suave FORM8 nao fechou + tercio inferior largo
+lados verticais/fundo reto + canto frente->lateral em penhasco
+(zmax bochecha 118@x50-60 ->71@x70-80) = placa quadrada.
+Bloco final: remapeia secao inteira |x|>24 pra oval convexa
+continua (maximo nao sobe, centro/boca fora) + bevel do canto
+frente lateral recua em z com |x| + fundo lateral da mandibula
+sobe suave. Variantes renderizadas Godot real: v1 so remapeio
+e v2 +bevel quase iguais a base rejeitadas, v3 +lift modesta,
+v4 dose1,35/bevel1,4/lift1,6 julgada (defaults FACE_FORM9_*).
+xmax v4: 42@1560 48@1570 50@1580 58@1590 71@1600 81@1620.
+boca.fonte/anel/olho/nariz/cabelo intocados, contato runtime.
+GLB a484f372; gate A=0,22 rebake default byte-identico cmp
+limpo e HF_FACE_FORM9=0 reproduz 82d0b347 (c0c3e2e) cmp limpo.
+Diff>12: neutra frente 1,08% perfil 1,65% 3-4 1,29%, media
+frente 2,01% perfil 2,41%, funda frente 2,27% perfil 2,50%,
+retirada 1,89%, raio-X 0,76%, opening 0,00%. Medidas funda
+151,0 media 104,7 retirada 45,9 lateral 0,02 dobra 90/2,48
+shaft_r 28,53, testes 7/7 FAILURES 0. Residual: placa palida
+do perfil segue, disco/selo assimetrico funda frente, notch,
+boca frente pequena/palida, pontos sob olho, franja reta,
+buraco preto sob mandibula. Sem S25, 0.1 aberto.

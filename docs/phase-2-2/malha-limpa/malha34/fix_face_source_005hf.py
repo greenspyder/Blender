@@ -10918,6 +10918,92 @@ if E("FACE_FORM8", 1.0):
               "ymin_mm", round(float(_mm126[:, 1].min()), 1))
 
 
+# FACE_FORM9 (2026-12-26 rosto-oval sobre c0c3e2e, Lucas 20:56:
+# "rosto meio quadrado de novo", oval redondo superficie unica).
+# Medido c0c3e2e (82d0b347) xmax(y) bins pele: 20@1540 26@1550
+# 55@1560 62@1570 70@1580 74@1590 78@1600 81@1610 83@1620-30
+# 79@1640 75@1650 = degrau +29/10mm queixo->mandibula que o
+# remapeio suave FORM8 nao fechou + tercio inferior largo
+# (74@1590 = 89% da bochecha) lados verticais/fundo reto +
+# canto frente->lateral em penhasco (zmax bochecha 118@x50-60
+# ->71@x70-80) = placa quadrada frente/3-4/perfil. Silhueta/
+# curvatura = malha fonte/bake; selo/bochecha/garganta =
+# contato runtime; boca.fonte/anel/olho/nariz/cabelo intocados.
+# Remapeia secao inteira (todo z) |x|>24 pra oval convexa de
+# inclinacao continua ~7-8/10mm alvo 30@1545 38@1555 46@1565
+# 53@1575 60@1585 66@1595 72@1605 77@1615 81@1625 82@1635
+# 80@1645 76@1655 (maximo nao sobe = sem bochechuda, centro/
+# boca fora) + bevel do canto: frente lateral recua em z com
+# |x| (curva continua, nao penhasco) + fundo da mandibula
+# lateral sobe suave (underside oval, sem base reta). Queixo
+# centro nao avanca/alarga. Variantes renderizadas: v1 so
+# remapeio e v2 +bevel quase iguais a base (rejeitadas), v3
+# +lift modesta, v4 dose1,35/bevel1,4/lift1,6 julgada (oval
+# claro frente/media, sem fino/bochechuda). FACE_FORM9=0
+# reproduz c0c3e2e (82d0b347).
+if E("FACE_FORM9", 1.0):
+    _dose127 = E("FACE_FORM9_DOSE", 1.35)
+    _bev127 = E("FACE_FORM9_BEVEL", 1.4)
+    _lift127 = E("FACE_FORM9_LIFT", 1.6)
+    _ty127 = np.array([1535., 1545., 1555., 1565., 1575., 1585.,
+                       1595., 1605., 1615., 1625., 1635., 1645.,
+                       1655., 1665., 1675.])
+    _tgt127 = np.array([18., 30., 38., 46., 53., 60., 66., 72.,
+                        77., 81., 82., 80., 76., 71., 66.])
+    _cur127 = np.array([12., 20., 34., 55., 62., 70., 74., 78.,
+                        81., 83., 83., 79., 75., 69., 63.])
+    for _mp127 in g["meshes"][HEAD]["primitives"]:
+        _mn127 = g["materials"][_mp127["material"]].get(
+            "name", "") if "material" in _mp127 else ""
+        if _mn127 not in ("skin.face.003", "skin.face.004",
+                          "rosto.blush"):
+            continue
+        _p127 = acc(_mp127["attributes"]["POSITION"]).astype(np.float64)
+        _mm127 = _p127 * 1000.0
+        _orig127 = _mm127.copy()
+        _ax127 = np.abs(_orig127[:, 0])
+        _y127 = _orig127[:, 1]
+        _z127 = _orig127[:, 2]
+        _t127 = np.interp(_y127, _ty127, _tgt127)
+        _c127 = np.interp(_y127, _ty127, _cur127)
+        _s127 = np.clip((_t127 - 24.0) / np.maximum(_c127 - 24.0, 1.0),
+                        0.30, 1.30)
+        _s127 = 1.0 - _dose127 * (1.0 - _s127)
+        _w127 = ss(24, 40, _ax127) * (1.0 - ss(1665, 1685, _y127))
+        _newax127 = 24.0 + (_ax127 - 24.0) * _s127
+        _mm127[:, 0] = np.sign(_orig127[:, 0]) * (
+            _ax127 + _w127 * (_newax127 - _ax127))
+        _axn127 = np.abs(_mm127[:, 0])
+        _yband127 = ss(1538, 1560, _y127) * (1.0 - ss(1655, 1680, _y127))
+        _wbev127 = (ss(36, 76, _axn127) ** 2 * ss(50, 95, _z127)
+                    * _yband127)
+        _mm127[:, 2] -= _dose127 * _bev127 * 17.0 * _wbev127
+        _wlift127 = (ss(34, 66, _axn127) * (1.0 - ss(1588, 1612, _y127))
+                     * ss(1542, 1562, _y127) * (1.0 - ss(88, 112, _z127)))
+        _mm127[:, 1] += _dose127 * _lift127 * 6.0 * _wlift127
+        _p2127 = _mm127 / 1000.0
+        _disp127 = np.linalg.norm(_mm127 - _orig127, axis=1)
+        write_acc(_mp127["attributes"]["POSITION"], _p2127.astype("f4"))
+        if "indices" in _mp127 and "NORMAL" in _mp127["attributes"]:
+            _idx127 = acc(_mp127["indices"]).ravel().astype(np.int64)
+            _fn127 = np.cross(_p2127[_idx127[1::3]] - _p2127[_idx127[0::3]],
+                              _p2127[_idx127[2::3]] - _p2127[_idx127[0::3]])
+            _nn127 = np.zeros_like(_p2127)
+            np.add.at(_nn127, _idx127[0::3], _fn127)
+            np.add.at(_nn127, _idx127[1::3], _fn127)
+            np.add.at(_nn127, _idx127[2::3], _fn127)
+            _ln127 = np.linalg.norm(_nn127, axis=1, keepdims=True)
+            _nn127 /= np.maximum(_ln127, 1e-12)
+            _on127 = acc(_mp127["attributes"]["NORMAL"]).astype(np.float64)
+            _use127 = (_ln127[:, 0] > 1e-9) & (_disp127 > 0.3)
+            _on127[_use127] = _nn127[_use127]
+            write_acc(_mp127["attributes"]["NORMAL"], _on127.astype("f4"))
+        print("FACE_FORM9", _mn127, "disp_max_mm",
+              round(float(_disp127.max()), 1),
+              "xmax_mm", round(float(np.abs(_mm127[:, 0]).max()), 1),
+              "ymin_mm", round(float(_mm127[:, 1].min()), 1))
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
