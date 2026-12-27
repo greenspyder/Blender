@@ -5986,6 +5986,12 @@ func _apply_xray_piece() -> void:
 	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	mat.no_depth_test = true
 	mat.render_priority = 6
+	# Volume por cor de vertice (2026-12-27): tubo unshaded chapado
+	# lia cordao esquematico; gradiente highlight/sombra + banda da
+	# coroa + borda macia leem a silhueta da peca. XRAY_VOL=0 volta.
+	if OS.get_environment("XRAY_VOL") != "0" and OS.get_environment("XRAY_WARM") != "0":
+		mat.vertex_color_use_as_albedo = true
+		mat.albedo_color = Color(1, 1, 1, 1)
 	ghost.material_override = mat
 	ghost.top_level = true
 	ghost.mesh = _xray_tube_mesh()
@@ -6023,12 +6029,14 @@ func _xray_tube_mesh() -> ArrayMesh:
 	entry -= upv * ((float(_xd_env) if _xd_env != "" else 14.0) / 1000.0)
 	var depth := float(_canal_state.get("depth", 0.04))
 	var length := clampf(depth, 0.02, 0.18)
-	var rings := 32
-	var sides := 8
+	var _xvol := OS.get_environment("XRAY_VOL") != "0"
+	var rings := 48 if _xvol else 32
+	var sides := 16 if _xvol else 8
 	var _xr_env := OS.get_environment("XRAY_RAD_MM")
-	var rad := (float(_xr_env) if _xr_env != "" else 7.5) / 1000.0
+	var rad := (float(_xr_env) if _xr_env != "" else (9.5 if _xvol else 7.5)) / 1000.0
 	var _xprof := OS.get_environment("XRAY_PROFILE") != "0"
 	var verts := PackedVector3Array()
+	var cols := PackedColorArray()
 	var idx := PackedInt32Array()
 	for i in rings:
 		var _xe_env := OS.get_environment("XRAY_EXT_MM")
@@ -6052,6 +6060,25 @@ func _xray_tube_mesh() -> ArrayMesh:
 		for k in sides:
 			var a := TAU * float(k) / float(sides)
 			verts.append(center + side * cos(a) * rr + ring_up * sin(a) * rr)
+			if _xvol:
+				# sin(a)=+1 topo (highlight quente), -1 base (sombra);
+				# |cos| alto = silhueta no perfil -> alfa menor (borda
+				# macia, centro opaco = volume). Banda escura da coroa
+				# atras do bojo e ponta mais rosada fecham a leitura
+				# de glande sem congelar forma: segue a curva runtime.
+				var top := 0.5 + 0.5 * sin(a)
+				var col := Color(0.34, 0.18, 0.14).lerp(Color(0.86, 0.55, 0.42), pow(top, 1.4))
+				if s > 0.0:
+					var tip_d2 := length - s
+					var corona := exp(-pow((tip_d2 - 0.021) / 0.004, 2.0))
+					col = col.lerp(Color(0.30, 0.15, 0.13), 0.55 * corona)
+					var glans := exp(-pow((tip_d2 - 0.008) / 0.007, 2.0))
+					col = col.lerp(Color(0.88, 0.52, 0.44), 0.45 * glans)
+				var edge := absf(cos(a))
+				col.a = lerpf(0.92, 0.38, pow(edge, 2.2))
+				if s < 0.0:
+					col.a *= lerpf(0.25, 1.0, clampf(1.0 + s / 0.035, 0.0, 1.0))
+				cols.append(col)
 	for i in rings - 1:
 		for k in sides:
 			var k2 := (k + 1) % sides
@@ -6063,6 +6090,8 @@ func _xray_tube_mesh() -> ArrayMesh:
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = verts
+	if _xvol and cols.size() == verts.size():
+		arrays[Mesh.ARRAY_COLOR] = cols
 	arrays[Mesh.ARRAY_INDEX] = idx
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	return mesh

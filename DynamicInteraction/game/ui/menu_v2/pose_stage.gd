@@ -2376,10 +2376,10 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		var exit_gloss := _saliva[0].material_override as StandardMaterial3D
 		exit_saliva.albedo_color.a = lerpf(0.018, 0.038, wet_exit) * (0.6 + 0.4 * _phys_value("saliva", 0.5)) # 0.0.5p multiplicador restaurado
 		exit_saliva.emission_energy_multiplier = lerpf(0.010, 0.030, wet_exit)
-		exit_gloss.albedo_color.a = 0.04 + 0.15 * _phys_value("saliva", 0.5) * (0.45 + 0.55 * wet_exit) # Lucas 2026-12-27: molhada legivel
+		exit_gloss.albedo_color.a = (0.05 + 0.23 * _phys_value("saliva", 0.5) * (0.45 + 0.55 * wet_exit)) if OS.get_environment("SALIVA_VOL") != "0" else 0.04 + 0.15 * _phys_value("saliva", 0.5) * (0.45 + 0.55 * wet_exit) # Lucas 2026-12-27: molhada legivel
 		exit_gloss.emission_energy_multiplier = lerpf(0.02, 0.06, wet_exit)
 		var exit_gloss2 := _saliva[4].material_override as StandardMaterial3D
-		exit_gloss2.albedo_color.a = 0.03 + 0.12 * _phys_value("saliva", 0.5) * (0.45 + 0.55 * wet_exit)
+		exit_gloss2.albedo_color.a = (0.04 + 0.18 * _phys_value("saliva", 0.5) * (0.45 + 0.55 * wet_exit)) if OS.get_environment("SALIVA_VOL") != "0" else 0.03 + 0.12 * _phys_value("saliva", 0.5) * (0.45 + 0.55 * wet_exit)
 		exit_gloss2.emission_energy_multiplier = lerpf(0.015, 0.05, wet_exit)
 		var lub := clampf(float(_canal_state.get("lubrication", 0.15)), 0.0, 1.0)
 		# 0.0.5c: saliva/fluido sao canais fisicos (contato+gravidade),
@@ -2440,6 +2440,11 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 				{&"vb": float(vb_env) if vb_env != "" else 38.0,
 				&"hold": 34.0, &"lam": 0.8, &"rc": 0.06, &"sag": 0.10})
 			_saliva_bridge.add_bridge("labio_haste")
+			# Segundo fio lateral mais curto (2026-12-27): um fio so lia
+			# V fino discreto no perfil; refs mostram fios multiplos
+			# boca->peca apos a remocao. SALIVA_2STRAND=0 volta a um.
+			if OS.get_environment("SALIVA_2STRAND") != "0":
+				_saliva_bridge.add_bridge("labio_haste_lateral")
 			_saliva_mesh_mi = MeshInstance3D.new()
 			_saliva_mesh_mi.name = "SalivaBridge"
 			_saliva_mesh_mi.mesh = ImmediateMesh.new()
@@ -2456,7 +2461,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			# do jogo (especular sozinho nao le no still).
 			bridge_mat.emission_enabled = true
 			bridge_mat.emission = Color(0.55, 0.72, 0.85)
-			bridge_mat.emission_energy_multiplier = 0.05
+			bridge_mat.emission_energy_multiplier = 0.12 if OS.get_environment("SALIVA_VOL") != "0" else 0.05
 			bridge_mat.render_priority = 10
 			_saliva_mesh_mi.material_override = bridge_mat
 			_saliva_mesh_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -2487,13 +2492,18 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		var anchor_b := (lip_low - axis * (0.0005 + _slen * shallow)
 			- cam_radial * (ring_r * 0.10 * shallow)
 			+ gravity_dir * (0.016 * shallow)) * 1000.0
+		var anchors_a := PackedVector3Array([anchor_a])
+		var anchors_b := PackedVector3Array([anchor_b])
+		if _saliva_bridge.bridge_count() > 1:
+			var lip_side := lip_low + side * (ring_r * 0.55) - upv * (ring_r * 0.18)
+			anchors_a.append(lip_side * 1000.0)
+			anchors_b.append((lip_side - axis * (0.0005 + _slen * 0.62 * shallow)
+				+ gravity_dir * (0.011 * shallow)) * 1000.0)
 		if not _saliva_init:
 			_saliva_init = true
 			for _i in 60:
-				_saliva_bridge.step(PackedVector3Array([anchor_a]),
-					PackedVector3Array([anchor_a]), 1.0 / 60.0, gravity_dir)
-		_saliva_bridge.step(PackedVector3Array([anchor_a]),
-			PackedVector3Array([anchor_b]), _face_dt, gravity_dir)
+				_saliva_bridge.step(anchors_a, anchors_a, 1.0 / 60.0, gravity_dir)
+		_saliva_bridge.step(anchors_a, anchors_b, _face_dt, gravity_dir)
 		_saliva_bridge.build(_saliva_mesh_mi.mesh as ImmediateMesh,
 			Transform3D(Basis.from_scale(Vector3.ONE * 0.001), Vector3.ZERO))
 		if OS.get_environment("SALIVA_LOG") != "":

@@ -131,7 +131,13 @@ func profile(s: int) -> PackedFloat64Array:
 		var stretch := clampf((gap - 6.0) / 18.0, 0.0, 1.0)
 		var bead := exp(-pow((u - 0.38) / 0.10, 2.0)) \
 			+ 0.75 * exp(-pow((u - 0.70) / 0.09, 2.0))
-		var rr := minf(0.65, r) * (1.0 + stretch * (1.30 * bead - 0.35))
+		var bead_k := 1.30
+		var bead_env := OS.get_environment("SALIVA_BEAD")
+		if bead_env != "":
+			bead_k = float(bead_env)
+		elif OS.get_environment("SALIVA_VOL") != "0":
+			bead_k = 2.05
+		var rr := minf(0.85, r) * (1.0 + stretch * (bead_k * bead - 0.35))
 		out.append(maxf(rr, 0.0) + 0.8 * foot)
 	return out
 
