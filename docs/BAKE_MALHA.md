@@ -4650,3 +4650,23 @@ c2/c5 retirada diff 1,2/1,0%; testes 7/7 FAILURES 0.
 Residual: aba raiz frontal, disco sem anel completo,
 franja ainda pesada, sulco inferior fraco. Sem S25,
 0.1 aberto.
+
+**FACE_ZERO10 + BUTT_CREASE3 (2026-12-27 sobre fa22c64):**
+folha neutra ainda lia rosto longo/estreito, boca larga/
+chata, franja pesada e sulco inferior fraco no opening.
+Maca/bochecha/mandibula alargam em curva continua, boca
+estreita/definida, franja menos pesada; dobra inferior
+das nadegas recua em curva suave com bandas partindo
+lateral, sulco central e frente fora, sem cratera.
+Dose 1,4 julgada (0,6 sutil, 1,0 menor). GLB 15c8c0f0,
+gate dois sentidos cmp limpo (default=final;
+HF_FACE_ZERO10=0+HF_BUTT_CREASE3=0 reproduz fa22c64
+f280e713). Peca original shaft_r 35,1 sem encolher,
+entrada max 110: funda 109,6 media 95,3 retirada 41,9
+lateral 0,16; diff neutra 1,04% media 1,18% funda 1,34%
+opening tras 0,32% perfil 0,30%; ciclos c2/c5 retirada
+diff 1,81% frente/3,16% perfil (baba/jitter, rosto
+estavel); testes 7/7 FAILURES 0. Residual: aba raiz
+frontal, disco sem anel completo, franja ainda pesada,
+sulco inferior ainda fraco, rosto ainda longo. Sem S25,
+0.1 aberto.
