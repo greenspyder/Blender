@@ -4310,3 +4310,33 @@ cmp limpo. Medidas funda 151,0 media 104,7 retirada
 7/7 FAILURES 0. Residual: placa frontal do perfil,
 disco sem anel labial, pontos sob olho, boca repouso
 pequena. Sem S25, 0.1 aberto.
+
+**FACE_HAIR_DIAGONAL (2026-12-27 placa-forma8 sobre
+2f54315):** placa frontal do perfil parede palida
+vertical testa->bochecha->mandibula, slab inferior
+retangular contra borda de cabelo quase vertical
+(cabelo prim0 lateral z90-94 em y1580-1640; parede
+x>65 normal |x| 0,85-0,88). Variantes
+FACE_PROFILE_JAWOVAL 0,7/1,0/1,3 (bordas da parede
+recolhem em |x| + fundo lateral sobe) renderizadas e
+rejeitadas: quase iguais, perfil 0,61-0,95%, placa
+segue. Bloco final avanca so a faixa inferior da
+borda da mecha em diagonal (pico y1560-1610, dz_max
+16,8 dose 0,7, ponta dy-6,3; prim2/3 dz 6,7), some
+no topo/franja; pele/olho/boca.fonte/queixo
+intocados, contato runtime. Dose 1,0/1,3 cobrem o
+olho no perfil media/funda e viram massa/asa,
+rejeitadas; 0,7 julgada: placa/slab cobertos em
+diagonal neutra/media/funda/retirada, olho visivel,
+frente intacta. Diff>12 neutra frente 1,61% perfil
+4,31% 3-4 1,79%, media frente 1,96% perfil 4,06%,
+funda frente 1,95% perfil 4,05%, retirada 4,07%,
+xray 1,51%, opening 0,00%. GLB 08436ac1; rebake
+A=0,22 byte-identico cmp limpo,
+HF_FACE_HAIR_DIAGONAL=0 reproduz f76891f3 (2f54315)
+cmp limpo. Medidas funda 151,0 media 104,7 retirada
+45,9 lateral 0,02 dobra 90/2,48 shaft_r 28,53, testes
+7/7 FAILURES 0. Residual: placa frontal menor, disco
+sem anel labial, pontos sob olho, boca repouso
+pequena, borda inferior da mecha horizontal no blow.
+Sem S25, 0.1 aberto.

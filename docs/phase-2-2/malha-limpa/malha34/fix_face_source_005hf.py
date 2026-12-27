@@ -11920,6 +11920,69 @@ if E("FACE_FRINGE_STRAND3", 1.0):
 
 
 
+# FACE_HAIR_DIAGONAL (2026-12-27 placa-forma8 sobre
+# 2f54315, Lucas: franja/placa, formato bonito/
+# convincente). Defeito base folha/zoom: placa frontal
+# do perfil parede palida vertical testa->bochecha->
+# mandibula, slab inferior retangular contra borda de
+# cabelo quase vertical; disco sem anel, pontos sob
+# olho, boca repouso pequena. Dono medido 2f54315
+# (f76891f3): parede lateral x>65 y1580-1660 normal
+# |x| 0,85-0,88; cabelo prim0 lateral |x|>55 alcanca
+# z90-94 em y1580-1640 (borda vertical), referencia
+# mecha lateral diagonal tempora->mandibula cobrindo
+# orelha/slab, bochecha frontal exposta em triangulo.
+# Variantes FACE_PROFILE_JAWOVAL 0,7/1,0/1,3 (recolher
+# bordas da parede em |x| + levantar fundo lateral)
+# renderizadas e rejeitadas: quase iguais no zoom
+# (perfil 0,61-0,95%), placa segue -- teto da dose na
+# pele. Mecanismo novo: so a faixa inferior da borda
+# da mecha avanca em diagonal (pico y1560-1610, some
+# no topo y>1660 e na franja), ponta desce leve perto
+# da mandibula; HAIR_EDGE uniforme 1,3 virou asa, aqui
+# o avanco e localizado embaixo. Dose 0,7 julgada;
+# 1,0/1,3 cobrem o olho no perfil media/funda e viram
+# massa/asa horizontal, rejeitadas renderizadas. Pele/olho/boca.fonte/
+# queixo intocados, queixo nao avanca/alarga, selo/
+# bochecha contato runtime.
+# HF_FACE_HAIR_DIAGONAL=0 reproduz 2f54315 (f76891f3).
+# Dose: HF_FACE_HAIR_DIAGONAL_DOSE.
+if E("FACE_HAIR_DIAGONAL", 1.0):
+    _dose143 = E("FACE_HAIR_DIAGONAL_DOSE", 0.7)
+    for _hi143 in (0, 2, 3):
+        _mp143 = g["meshes"][HAIRF]["primitives"][_hi143]
+        _mm143 = acc(_mp143["attributes"]["POSITION"]).astype(
+            np.float64) * 1000.0
+        _orig143 = _mm143.copy()
+        _ax143 = np.abs(_orig143[:, 0])
+        _y143 = _orig143[:, 1]
+        _z143 = _orig143[:, 2]
+        _w143 = (ss(52.0, 78.0, _ax143)
+                 * (1.0 - ss(122.0, 150.0, _ax143))
+                 * ss(1518.0, 1560.0, _y143)
+                 * (1.0 - ss(1608.0, 1662.0, _y143))
+                 * ss(32.0, 68.0, _z143)
+                 * (1.0 - ss(90.0, 112.0, _z143)))
+        _amp143 = 24.0 if _hi143 == 0 else 16.0
+        _mm143[:, 2] += _dose143 * _amp143 * _w143
+        _mm143[:, 1] -= (_dose143 * 9.0 * _w143
+                         * (1.0 - ss(1578.0, 1630.0, _y143)))
+        _mm143[:, 0] += (np.sign(_orig143[:, 0])
+                         * _dose143 * 4.0 * _w143)
+        write_acc(_mp143["attributes"]["POSITION"],
+                  (_mm143 / 1000.0).astype("f4"))
+        _recompute_normals101(_mp143)
+        print("FACE_HAIR_DIAGONAL prim", _hi143, "dose", _dose143,
+              "moved", int((np.abs(_mm143 - _orig143).max(1)
+                            > 0.5).sum()),
+              "dz_max", round(float((_mm143[:, 2]
+                                     - _orig143[:, 2]).max()), 1),
+              "dy_min", round(float((_mm143[:, 1]
+                                     - _orig143[:, 1]).min()), 1))
+
+
+
+
 
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
