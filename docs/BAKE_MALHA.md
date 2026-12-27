@@ -4133,3 +4133,32 @@ reproduz 8ed85d91 (703cf3d). Medidas funda 151,0 media
 perfil, disco sem anel, aba pontuda, pontos sob olho,
 boca repouso pequena, slab menor sob mandibula. Sem
 S25, 0.1 aberto, nao perfeito.
+
+FACE_FRINGE_ARC3 (2026-12-27 franja-forma2 sobre 10bf7c4,
+Lucas: franja, formato bonito/convincente). Defeito base:
+franja reta rombuda tipo capacete, faixa alta de testa
+palida entre borda e sobrancelha flutuando; referencia
+franja mais baixa em arco, testa curta. Medido na fonte
+(a0f15d8f): borda prim0 y1651-1662 reta |x|<70, z125-135
+centro sobre pele z118 y1660; sobrancelha y1654-1661,
+olho topo y1649. Bloco final fix_face_source_005hf.py:
+baixa faixa da borda em arco continuo (centro mais,
+pontas leves x+-36, laterais sobem, lower14) com taper
+pra cima + conforma excesso z a pele(y)+6 (conform
+0,5, dz -5,8 mm); olho visivel/simetrico, pele/olho/
+sobrancelha/boca.fonte/queixo/contato runtime
+intocados. Variantes Godot real: v1 lower9/conform0,35
+sutil rejeitada, v3 lower19/conform0,65 cobre topo do
+olho/pesada rejeitada, v2 julgada. Diff>12: neutra
+frente 1,95% perfil 1,12% 3-4 1,81%, media frente
+3,31% perfil 1,35%, funda frente 3,18% perfil 1,31%,
+retirada 1,35%, raio-X 0,62%, opening 0,00%. GLB
+558dca49; gate A=0,22 rebake default byte-identico cmp
+limpo e HF_FACE_FRINGE_ARC3=0 reproduz a0f15d8f
+(10bf7c4). Medidas funda 151,0 media 104,7 retirada
+45,9 lateral 0,02 dobra 90/2,48 shaft_r 28,53, testes
+7/7 FAILURES 0. Residual: placa frontal perfil, disco
+sem anel labial, aba pontuda, pontos sob olho, boca
+repouso pequena, slab menor sob mandibula, franja
+ainda com dentes leves. Sem S25, 0.1 aberto, nao
+perfeito.

@@ -11516,6 +11516,59 @@ if E("FACE_FRINGE_CONFORM", 1.0):
           "dy_min_mm", round(float((_mm134[:, 1]
                                     - _orig134[:, 1]).min()), 1))
 
+# FACE_FRINGE_ARC3 (2026-12-27 franja-forma2 sobre 10bf7c4,
+# Lucas: franja, formato bonito/convincente). Defeito base
+# folha/zoom: franja reta rombuda tipo capacete, faixa alta
+# de testa palida entre a borda e a sobrancelha flutuando;
+# referencia tem franja mais baixa em arco varrido cobrindo
+# parte da sobrancelha, testa curta. Medido na fonte
+# 10bf7c4 (a0f15d8f): borda prim0 y1651-1662 reta em todo
+# |x|<70, z125-135 centro (prateleira sobre pele z118 em
+# y1660); sobrancelha y1654-1661, olho topo y1649. Bloco
+# final: baixa a faixa da borda em arco continuo (centro
+# mais, pontas leves x+-36, laterais sobem) com taper pra
+# cima, e conforma o excesso z a pele(y)+6; olho nunca
+# coberto, pele/olho/sobrancelha/boca.fonte/queixo/contato
+# runtime intocados. HF_FACE_FRINGE_ARC3=0 reproduz
+# 10bf7c4 (a0f15d8f).
+if E("FACE_FRINGE_ARC3", 1.0):
+    _lower135 = E("FACE_FRINGE_ARC3_LOWER", 14.0)
+    _conf135 = E("FACE_FRINGE_ARC3_CONFORM", 0.5)
+    _mp135 = g["meshes"][HAIRF]["primitives"][0]
+    _mm135 = acc(_mp135["attributes"]["POSITION"]).astype(
+        np.float64) * 1000.0
+    _orig135 = _mm135.copy()
+    _ax135 = np.abs(_mm135[:, 0])
+    _y135 = _mm135[:, 1]
+    _arch135 = (0.35 + 0.65 * np.exp(-(_ax135 / 42.0) ** 2)
+                + 0.22 * np.exp(-((_ax135 - 36.0) / 7.0) ** 2))
+    _band135 = (ss(1636.0, 1656.0, _y135)
+                * (1.0 - ss(1685.0, 1760.0, _y135))
+                * (1.0 - ss(68.0, 88.0, _ax135))
+                * ss(72.0, 96.0, _orig135[:, 2]))
+    _mm135[:, 1] -= _lower135 * _arch135 * _band135
+    _skin135 = np.interp(_y135, [1630.0, 1660.0, 1700.0,
+                                 1740.0, 1780.0, 1820.0],
+                         [122.0, 118.0, 103.0, 85.0, 72.0, 60.0])
+    _excess135 = np.clip(_orig135[:, 2] - (_skin135 + 6.0),
+                         0.0, None)
+    _w135 = ((1.0 - ss(72.0, 95.0, _ax135))
+             * ss(1632.0, 1652.0, _y135)
+             * (1.0 - 0.55 * ss(1745.0, 1795.0, _y135))
+             * ss(62.0, 92.0, _orig135[:, 2]))
+    _mm135[:, 2] -= _conf135 * _excess135 * _w135
+    write_acc(_mp135["attributes"]["POSITION"],
+              (_mm135 / 1000.0).astype("f4"))
+    _recompute_normals101(_mp135)
+    print("FACE_FRINGE_ARC3 lower", _lower135,
+          "conform", _conf135,
+          "moved", int((np.abs(_mm135[:, 1]
+                               - _orig135[:, 1]) > 0.5).sum()),
+          "dy_min_mm", round(float((_mm135[:, 1]
+                                    - _orig135[:, 1]).min()), 1),
+          "dz_min_mm", round(float((_mm135[:, 2]
+                                    - _orig135[:, 2]).min()), 1))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
