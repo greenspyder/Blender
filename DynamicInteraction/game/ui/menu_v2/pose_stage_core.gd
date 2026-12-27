@@ -6057,9 +6057,17 @@ func _xray_tube_mesh() -> ArrayMesh:
 				rr *= 1.0 + 0.38 * exp(-pow((tip_d - 0.010) / 0.009, 2.0))
 				if tip_d < 0.006:
 					rr *= lerpf(0.30, 1.0, clampf(tip_d / 0.006, 0.0, 1.0))
+		# Secao eliptica 2026-12-27: raio circular 9,5 mm lia
+		# cordao fino no perfil contra haste real de ~28 mm;
+		# vertical 17 mm le volume na garganta sem bloco frontal.
+		# XRAY_VERT_MM=9.5 volta ao circulo.
+		var _xv_env := OS.get_environment("XRAY_VERT_MM")
+		var r_vert := (float(_xv_env) / 1000.0) if _xv_env != "" else (0.017 if _xvol else rr)
+		if _xprof and s >= 0.0:
+			r_vert *= rr / rad
 		for k in sides:
 			var a := TAU * float(k) / float(sides)
-			verts.append(center + side * cos(a) * rr + ring_up * sin(a) * rr)
+			verts.append(center + side * cos(a) * rr + ring_up * sin(a) * r_vert)
 			if _xvol:
 				# sin(a)=+1 topo (highlight quente), -1 base (sombra);
 				# |cos| alto = silhueta no perfil -> alfa menor (borda

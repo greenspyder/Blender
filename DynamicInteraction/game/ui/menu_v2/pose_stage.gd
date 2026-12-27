@@ -2436,9 +2436,15 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			# sag0,10 (barriga do fio sob a silhueta da haste) e a
 			# gota pendente abaixo. rc0,06 rompe antes do fio virar
 			# linha invisivel eterna.
+			# Flecha remedida 2026-12-27: sag 0,10 com gap ~58 mm
+			# batia no teto de 20 mm e o fio lia colchete branco
+			# angular sob a mandibula; 0,015 le fio curvo boca->haste
+			# na retirada. SALIVA_SAG=0.10 volta.
+			var sag_env := OS.get_environment("SALIVA_SAG")
 			_saliva_bridge = SalivaBridgeScript.new(
 				{&"vb": float(vb_env) if vb_env != "" else 38.0,
-				&"hold": 34.0, &"lam": 0.8, &"rc": 0.06, &"sag": 0.10})
+				&"hold": 34.0, &"lam": 0.8, &"rc": 0.06,
+				&"sag": float(sag_env) if sag_env != "" else 0.015})
 			_saliva_bridge.add_bridge("labio_haste")
 			# Segundo fio lateral mais curto (2026-12-27): um fio so lia
 			# V fino discreto no perfil; refs mostram fios multiplos
