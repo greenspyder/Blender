@@ -4801,3 +4801,21 @@ retirada perfil 3,53% xray 1,49% opening tras 0,31% perfil
 Residual: aba raiz frontal, disco sem anel completo,
 picos menores do cabelo, sulco inferior ainda fraco.
 Sem S25, 0.1 aberto.
+
+FACE_ZERO22+BUTT_CREASE12 sobre ef3c4ec: nariz ganha sombra
+lateral/ponta e linha da boca na cor da superficie unica,
+maca alarga e mandibula afina em curva continua, picos
+laterais do cabelo descem; dobra inferior das nadegas recua
+mais estreita, bandas partem lateral, sulco central/frente
+fora. Dose 1,4 julgada (0,6/1,0 menores). GLB 03c166f5,
+gate dois sentidos cmp limpo (default=final;
+HF_FACE_ZERO22=0+HF_BUTT_CREASE12_DOSE=0 reproduz ef3c4ec
+fcec9fdf). Peca original shaft_r 35,1 sem encolher, entrada
+max 110: funda 109,7 media 95,3 retirada 41,9 lateral
+0,19. Diff neutra 1,06% media 1,05% funda 1,05% retirada
+perfil 0,72% xray 0,71% opening tras 0,43% perfil 0,56%;
+ciclos c2/c5 retirada diff 1,51% frente/0,71% perfil
+(baba/jitter, sem acumulo); testes 7/7 FAILURES 0.
+Residual: aba raiz frontal, disco sem anel completo,
+olho semicerrado assimetrico, sulco inferior ainda fraco.
+Sem S25, 0.1 aberto.
