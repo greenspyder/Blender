@@ -5976,7 +5976,13 @@ func _apply_xray_piece() -> void:
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	var _xg_env := OS.get_environment("XRAY_GHOST_A")
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.albedo_color = Color(0.35, 0.85, 0.82, float(_xg_env) if _xg_env != "" else 0.8)
+	# Lucas 2026-12-27: raio-X tem que ler a peca dentro da garganta
+	# como no exemplo, nao cordao ciano esquematico. Cor quente da
+	# peca, translucida; XRAY_WARM=0 volta ao ciano.
+	if OS.get_environment("XRAY_WARM") == "0":
+		mat.albedo_color = Color(0.35, 0.85, 0.82, float(_xg_env) if _xg_env != "" else 0.8)
+	else:
+		mat.albedo_color = Color(0.62, 0.36, 0.28, float(_xg_env) if _xg_env != "" else 0.62)
 	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	mat.no_depth_test = true
 	mat.render_priority = 6
@@ -6020,7 +6026,8 @@ func _xray_tube_mesh() -> ArrayMesh:
 	var rings := 32
 	var sides := 8
 	var _xr_env := OS.get_environment("XRAY_RAD_MM")
-	var rad := (float(_xr_env) if _xr_env != "" else 5.5) / 1000.0
+	var rad := (float(_xr_env) if _xr_env != "" else 7.5) / 1000.0
+	var _xprof := OS.get_environment("XRAY_PROFILE") != "0"
 	var verts := PackedVector3Array()
 	var idx := PackedInt32Array()
 	for i in rings:
@@ -6031,9 +6038,20 @@ func _xray_tube_mesh() -> ArrayMesh:
 		var phi := float(curve[2])
 		var center := entry + axis * float(curve[0]) - upv * float(curve[1])
 		var ring_up := upv * cos(phi) + axis * sin(phi)
+		# Perfil da peca: haste, bojo da glande perto da ponta e
+		# afunilamento na ponta/extensao -- silhueta, nao tubo fino.
+		var rr := rad
+		if _xprof:
+			if s < 0.0:
+				rr *= lerpf(0.55, 1.0, clampf(1.0 + s / 0.035, 0.0, 1.0))
+			else:
+				var tip_d := length - s
+				rr *= 1.0 + 0.38 * exp(-pow((tip_d - 0.010) / 0.009, 2.0))
+				if tip_d < 0.006:
+					rr *= lerpf(0.30, 1.0, clampf(tip_d / 0.006, 0.0, 1.0))
 		for k in sides:
 			var a := TAU * float(k) / float(sides)
-			verts.append(center + side * cos(a) * rad + ring_up * sin(a) * rad)
+			verts.append(center + side * cos(a) * rr + ring_up * sin(a) * rr)
 	for i in rings - 1:
 		for k in sides:
 			var k2 := (k + 1) % sides

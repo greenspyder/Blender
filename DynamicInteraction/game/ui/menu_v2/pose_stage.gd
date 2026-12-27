@@ -2437,7 +2437,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			# gota pendente abaixo. rc0,06 rompe antes do fio virar
 			# linha invisivel eterna.
 			_saliva_bridge = SalivaBridgeScript.new(
-				{&"vb": float(vb_env) if vb_env != "" else 25.0,
+				{&"vb": float(vb_env) if vb_env != "" else 38.0,
 				&"hold": 34.0, &"lam": 0.8, &"rc": 0.06, &"sag": 0.10})
 			_saliva_bridge.add_bridge("labio_haste")
 			_saliva_mesh_mi = MeshInstance3D.new()
@@ -2448,7 +2448,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			bridge_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 			var alpha_env := OS.get_environment("SALIVA_A")
 			bridge_mat.albedo_color = Color(0.94, 0.99, 1.0,
-				float(alpha_env) if alpha_env != "" else 0.50)
+				float(alpha_env) if alpha_env != "" else 0.68)
 			bridge_mat.roughness = 0.03
 			bridge_mat.metallic_specular = 1.0
 			# Emissao leve igual aos outros elementos de saliva:
@@ -2479,9 +2479,14 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		var lip_low := ring_c - axis * 0.006 - upv * (ring_r * 0.92) \
 			+ cam_radial * (ring_r * 0.38)
 		var anchor_a := lip_low * 1000.0
-		var anchor_b := (lip_low - axis * (0.0005 + 0.034 * shallow)
+		# Lucas 2026-12-27: fio de baba grudando boca->peca apos a
+		# remocao tem que ler no perfil; ancora mais longe na haste
+		# exposta (SALIVA_LEN_MM p/ variante).
+		var _slen_env := OS.get_environment("SALIVA_LEN_MM")
+		var _slen := (float(_slen_env) if _slen_env != "" else 55.0) / 1000.0
+		var anchor_b := (lip_low - axis * (0.0005 + _slen * shallow)
 			- cam_radial * (ring_r * 0.10 * shallow)
-			+ gravity_dir * (0.010 * shallow)) * 1000.0
+			+ gravity_dir * (0.016 * shallow)) * 1000.0
 		if not _saliva_init:
 			_saliva_init = true
 			for _i in 60:
