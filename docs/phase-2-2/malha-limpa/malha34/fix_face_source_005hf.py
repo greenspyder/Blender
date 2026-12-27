@@ -11656,6 +11656,65 @@ if E("FACE_FRINGE_LIFT", 1.0):
           "dy_max", round(float((_mm137[:, 1]
                                  - _orig137[:, 1]).max()), 1))
 
+# FACE_FRINGE_SWEEP (2026-12-27 franja-forma4 sobre dc47d17,
+# Lucas: franja, formato bonito/convincente). Defeito base
+# folha/zoom: borda da franja em dentes zigzag (pontas
+# y1645 em x+-35, centro y1650, entalhes y1658-62,
+# amplitude ~15 mm) e mechas laterais em slab largo
+# (prim2/3 x49-100) emoldurando pesado; referencia franja
+# varrida macia, onda leve, mechas estreitas. Rodadas
+# baixar/subir/pontas ja oscilaram: mecanismo novo e
+# remapear a borda pra onda continua de amplitude ~6 mm
+# (alvo y(x), so faixa da borda, massa alta intacta) +
+# varredura lateral leve da faixa + taper das mechas
+# laterais recolhendo a borda externa. Pele/olho/brow/
+# boca.fonte/queixo intocados, contato runtime, olho
+# nunca coberto (alvo >= y1650, olho topo y1649).
+# HF_FACE_FRINGE_SWEEP=0 reproduz dc47d17 (a9320e9f).
+# Dose: HF_FACE_FRINGE_SWEEP_DOSE.
+if E("FACE_FRINGE_SWEEP", 1.0):
+    _dose138 = E("FACE_FRINGE_SWEEP_DOSE", 1.0)
+    for _hi138 in (0, 2, 3):
+        _mp138 = g["meshes"][HAIRF]["primitives"][_hi138]
+        _mm138 = acc(_mp138["attributes"]["POSITION"]).astype(
+            np.float64) * 1000.0
+        _orig138 = _mm138.copy()
+        _ax138 = np.abs(_orig138[:, 0])
+        _y138 = _orig138[:, 1]
+        if _hi138 == 0:
+            _tgt138 = (1659.0
+                       - 6.0 * np.exp(-((_ax138 - 35.0) / 20.0) ** 2)
+                       - 4.0 * np.exp(-(_ax138 / 16.0) ** 2)
+                       + 7.0 * ss(58.0, 82.0, _ax138))
+            _band138 = (np.exp(-((_y138 - 1656.0) / 26.0) ** 2)
+                        * (1.0 - ss(70.0, 92.0, _ax138))
+                        * ss(78.0, 100.0, _orig138[:, 2]))
+            _mm138[:, 1] += (_dose138 * (_tgt138 - _y138)
+                             * _band138)
+            _mm138[:, 0] += _dose138 * 7.0 * _band138
+            _mm138[:, 2] -= _dose138 * 3.0 * _band138
+        else:
+            _tap138 = (ss(72.0, 100.0, _ax138)
+                       * ss(1520.0, 1580.0, _y138)
+                       * (1.0 - ss(1660.0, 1730.0, _y138)))
+            _mm138[:, 0] -= (np.sign(_orig138[:, 0])
+                             * _dose138 * 11.0 * _tap138)
+            _mm138[:, 2] -= _dose138 * 6.0 * _tap138
+        write_acc(_mp138["attributes"]["POSITION"],
+                  (_mm138 / 1000.0).astype("f4"))
+        _recompute_normals101(_mp138)
+        print("FACE_FRINGE_SWEEP prim", _hi138,
+              "dose", _dose138,
+              "moved", int((np.abs(_mm138 - _orig138).max(1)
+                            > 0.5).sum()),
+              "dy", round(float((_mm138[:, 1]
+                                 - _orig138[:, 1]).min()), 1),
+              round(float((_mm138[:, 1]
+                           - _orig138[:, 1]).max()), 1),
+              "dx_max", round(float(np.abs(
+                  _mm138[:, 0] - _orig138[:, 0]).max()), 1))
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

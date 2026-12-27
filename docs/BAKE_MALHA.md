@@ -4204,3 +4204,17 @@ funda 151,0 media 104,7 retirada 45,9 lateral 0,02 dobra
 90/2,48 shaft_r 28,53, testes 7/7 FAILURES 0. Residual:
 placa perfil, disco sem anel, pontos sob olho, boca
 pequena, slab sob mandibula. Sem S25, 0.1 aberto.
+
+**FACE_FRINGE_SWEEP (2026-12-27 franja-forma4 sobre
+dc47d17):** borda da franja em dentes zigzag amplitude
+~15 mm (pontas y1645 x+-35, entalhes y1658-62) e mechas
+laterais slab x49-100. Bloco final remapeia a borda pra
+onda continua amplitude ~6 mm + varredura leve + taper
+das mechas; dose 0,6 ainda dentes e 1,4 capacete reto
+rejeitadas, 1,0 julgada. GLB 3397ccb8; rebake A=0,22
+byte-identico, HF_FACE_FRINGE_SWEEP=0 reproduz a9320e9f
+(dc47d17). Medidas funda 151,0 media 104,7 retirada
+45,9 lateral 0,02 dobra 90/2,48 shaft_r 28,53, testes
+7/7 FAILURES 0. Residual: placa perfil, disco sem anel,
+pontos sob olho, boca pequena, slab sob mandibula.
+Sem S25, 0.1 aberto.
