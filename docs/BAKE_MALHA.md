@@ -4836,3 +4836,21 @@ perfil (baba/jitter, sem acumulo); testes 7/7 FAILURES 0.
 Residual: aba raiz frontal, disco sem anel completo,
 olho semicerrado assimetrico, sulco inferior ainda fraco.
 Sem S25, 0.1 aberto.
+
+REBUILD_ZERO sobre 2225729 (Lucas 2026-12-27 19:51: "Ta tudo
+destruido faca do 0"): dose incremental parada. Campos
+FACE_ZERO3..23 (exceto ZERO4) e BUTT_DOME/ROUND/CREASE2..13
+desligados por default; superficie julgada reconstruida de
+fonte limpa num desenho unico: oval curto/redondo desenhado,
+franja M entalhes |x|20/55 + laterais afuniladas, blush difuso,
+linha da boca, nadegas domo+dobra num campo unico. Dose 1,0
+julgada (0,6 menor, 1,4 franja pontuda/dobra funda). GLB
+843cd6ea, gate dois sentidos cmp limpo (default=final;
+HF_REBUILD_ZERO=0 reproduz 2225729 65246ee9). Peca original
+sem encolher, entrada max 110: funda 109,5 media 95,2
+retirada 41,7 lateral 0,02. Diff vs 2225729 neutra 10,64%
+media 16,47% funda 15,39% retirada perfil 19,06% xray 10,24%
+opening tras 2,74% perfil 4,64%; ciclos c2/c5 sem acumulo;
+testes 7/7 FAILURES 0. Residual: aba raiz frontal, disco sem
+anel completo, franja ainda pesada, boca pequena.
+Sem S25, 0.1 aberto.

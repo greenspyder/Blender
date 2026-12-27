@@ -22,6 +22,19 @@ import numpy as np
 
 E = lambda k, d: float(os.environ.get(k, d))
 
+# REBUILD_ZERO (2026-12-27, Lucas: "Ta tudo destruido faca do 0"):
+# para dose incremental. Superficie julgada reconstruida de fonte
+# limpa num desenho unico (rosto/cabelo/nadegas abaixo); campos
+# FACE_ZERO3..23 e BUTT_* empilhados desligados por default.
+# HF_REBUILD_ZERO=0 reproduz 2225729 byte-identico.
+if float(os.environ.get("REBUILD_ZERO", 1.0)):
+    for _k in (["FACE_ZERO%d" % _i for _i in range(3, 24)]
+               + ["BUTT_DOME", "BUTT_ROUND_DOSE"]
+               + ["BUTT_CREASE%d_DOSE" % _i for _i in range(2, 14)]):
+        if _k not in ("FACE_ZERO4",):
+            os.environ.setdefault(_k, "0")
+    os.environ.setdefault("FACE_ZERO_THIN", "0.12")
+
 IN_GLB = sys.argv[1]
 OUT_GLB = sys.argv[2]
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -6735,6 +6748,33 @@ if E("BUTT_CREASE13", 1.0):
               round(float(_dz.max()), 1),
               "moved", int((np.abs(_dz) > 1.0).sum()))
 
+# REBUILD_ZERO nadegas: domo redondo + dobra inferior num campo
+# unico sobre a fonte limpa (sem BUTT_DOME/ROUND/CREASE empilhados).
+# Bandas partem lateral, sulco central e frente fora, sem cratera.
+if E("REBUILD_ZERO", 1.0):
+    _rb = E("REBUILD_DOSE", 1.0)
+    for _bi in (0, 1):
+        _mp = g["meshes"][3]["primitives"][_bi]
+        _p = acc(_mp["attributes"]["POSITION"]).astype(np.float64)
+        _mm = _p * 1000.0
+        _w = ss(28.0, 62.0, np.abs(_mm[:, 0])) \
+            * (1.0 - ss(140.0, 174.0, np.abs(_mm[:, 0]))) \
+            * ss(66.0, 116.0, -_mm[:, 2])
+        _g = lambda c, sg: np.exp(-0.5 * ((_mm[:, 1] - c) / sg) ** 2)
+        _dz = _rb * (16.0 * _g(790.0, 12.0)
+                     - 14.0 * _g(948.0, 52.0)
+                     + 8.0 * _g(1120.0, 24.0)) * _w
+        _p[:, 2] += _dz / 1000.0
+        _dx = _rb * 6.0 * _g(870.0, 55.0) \
+            * ss(16.0, 54.0, np.abs(_mm[:, 0])) \
+            * (1.0 - ss(118.0, 168.0, np.abs(_mm[:, 0]))) \
+            * ss(66.0, 116.0, -_mm[:, 2])
+        _p[:, 0] += np.sign(_mm[:, 0]) * _dx / 1000.0
+        write_acc(_mp["attributes"]["POSITION"], _p.astype("f4"))
+        print("REBUILD_ZERO butt prim", _bi, "dose", _rb,
+              "dz_mm", round(float(_dz.min()), 1),
+              round(float(_dz.max()), 1))
+
 # CHEEK_RECON (2026-12-26 noite local sobre aefd98a, Lucas: rosto
 # amassado/achatado/degraus/nao redondo, desenho alvo oval continuo).
 # Medido skin.face.003 pos-ANEL/BUTT: faixa frontal y1510-1652 tem
@@ -12753,6 +12793,7 @@ if E("FACE_ZERO", 1.0):
     # difunde p/ pele, linha da boca alarga, laterais do
     # cabelo sobem/afunilam. =0 reproduz a72f996.
     _f170 = E("FACE_ZERO23", 1.4)
+    _rb148 = E("REBUILD_ZERO", 1.0) * E("REBUILD_DOSE", 1.0)
     _z148 = E("FACE_ZERO_Z", 0.0)
     _keys148 = np.array([
         [1540, 14, 58, 26], [1550, 34, 66, 44], [1560, 52, 70, 54],
@@ -12809,6 +12850,14 @@ if E("FACE_ZERO", 1.0):
             [0.0, -1.5, -3.0, -3.0, -1.5, 1.5, 3.5, 2.5, 1.0,
              0.0, 0.0, 0.0, 0.0, 0.0])
 
+    if _rb148:
+        # desenho limpo: oval curto, maca max y1620, mandibula
+        # estreita em curva continua, testa sem alargar
+        _clean148 = np.array(
+            [16, 36, 54, 63, 67, 71, 73, 69, 65, 61, 55, 45, 32, 16],
+            float)
+        _keys148[:, 1] = _keys148[:, 1] * (1.0 - _rb148) \
+            + _clean148 * _rb148
     def _ring148(y):
         ks = _keys148
         if y <= ks[0, 0]:
@@ -13862,6 +13911,44 @@ if E("FACE_ZERO", 1.0):
                       np.clip(_sc170, 0.0, 1.0).astype("f4"))
         print("FACE_ZERO23 cheek blush mouth hair dose", _f170,
               "side_max", round(float(_side170.max()), 3))
+    if _rb148:
+        # cabelo limpo: franja M (entalhes |x|20/55 sobem, centro
+        # e laterais pontas), laterais sobem/afunilam sem capacete
+        _hp = g["meshes"][HAIRF]["primitives"][0]
+        _hv = acc(_hp["attributes"]["POSITION"]).astype("f8") * 1000.0
+        _ax = np.abs(_hv[:, 0])
+        _fringe = ss(30.0, 70.0, _hv[:, 2]) \
+            * (1.0 - ss(1662.0, 1692.0, _hv[:, 1])) \
+            * ss(1560.0, 1620.0, _hv[:, 1])
+        _notch = 11.0 * np.exp(-((_ax - 20.0) / 10.0) ** 2) \
+            + 13.0 * np.exp(-((_ax - 55.0) / 12.0) ** 2)
+        _hv[:, 1] += _rb148 * _fringe * _notch
+        _side = ss(62.0, 92.0, _ax) \
+            * (1.0 - ss(1640.0, 1700.0, _hv[:, 1])) \
+            * ss(0.0, 50.0, _hv[:, 2])
+        _hv[:, 1] += _rb148 * _side * 16.0
+        _hv[:, 0] -= np.sign(_hv[:, 0]) * _rb148 * _side * 8.0
+        write_acc(_hp["attributes"]["POSITION"],
+                  (_hv / 1000.0).astype("f4"))
+        # cor limpa: blush difuso sem circulo, linha da boca legivel
+        _sp = g["meshes"][HEAD]["primitives"][0]
+        if "COLOR_0" in _sp["attributes"]:
+            _sv = acc(_sp["attributes"]["POSITION"]).astype("f8") * 1000.0
+            _sc = acc(_sp["attributes"]["COLOR_0"]).astype("f8").copy()
+            _front = ss(95.0, 120.0, _sv[:, 2])
+            _bl = np.exp(-(((np.abs(_sv[:, 0]) - 40.0) / 22.0) ** 2
+                           + ((_sv[:, 1] - 1616.0) / 17.0) ** 2)) * _front
+            _mix = np.clip(0.38 * _rb148 * _bl, 0.0, 0.62)
+            _sc[:, :3] = _sc[:, :3] * (1.0 - _mix[:, None]) \
+                + np.array([0.99, 0.85, 0.79]) * _mix[:, None]
+            _lip = np.exp(-((_sv[:, 0] / 32.0) ** 2
+                            + ((_sv[:, 1] - 1586.0) / 4.0) ** 2)) * _front
+            _mix = np.clip(0.34 * _rb148 * _lip, 0.0, 0.58)
+            _sc[:, :3] = _sc[:, :3] * (1.0 - _mix[:, None]) \
+                + np.array([0.64, 0.28, 0.32]) * _mix[:, None]
+            write_acc(_sp["attributes"]["COLOR_0"],
+                      np.clip(_sc, 0.0, 1.0).astype("f4"))
+        print("REBUILD_ZERO face hair color dose", _rb148)
     print("FACE_ZERO verts", len(_V148), "tris", len(_I148),
           "prims", len(_keep148), "w", _w148, "z", _z148,
           "morph", _dose148,
