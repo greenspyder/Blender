@@ -4369,3 +4369,30 @@ shaft_r 28,53, 29,8 fora aceito, testes 7/7
 FAILURES 0. Residual: placa frontal menor, disco sem
 anel labial, pontos sob olho, boca repouso pequena.
 Sem S25, 0.1 aberto.
+
+**FACE_DEFAULT_FEATURES (2026-12-27 rosto-default2 sobre
+7a6a6d1):** rosto estranho por default -- mancha branca
+vertical do nariz e triangulo branco na boca na neutra.
+Dono provado por hidesurf pos-drive (sem face_nose some a
+mancha; sem skin.lips some o triangulo; teeth/mouth/
+tongue/bolsa/anel nao). Causa medida fe26c12c: prims
+rosto.face_nose/_tip (34+26 verts z131-138) e skin.lips
+legado da cabeca (656 verts 8x5mm z114-120) sem COLOR_0
+com vertex_color_use_as_albedo no runtime = branco puro.
+COLOR_0 assado nas tres prims (nariz pele->ponta rosa,
+legado rosa labial), geometria/morphs/boca.fonte/selo
+runtime intocados. Doses 0,7 sutil e 1,3 faixa vermelha
+rejeitadas; 1,0 julgada: nariz rosa/pele legivel neutra
+frente/3-4/media/funda, sem regressao. Diff>12 neutra
+frente 0,12% perfil 0,04% 3-4 0,12%, media frente
+0,07%, funda frente 0,10%, opening 0,00%. Triangulo da
+boca segue (face interior da boca.fonte; recolorir =
+teto). GLB d56a03d6; rebake A=0,22 byte-identico cmp
+limpo, HF_FACE_DEFAULT_FEATURES=0 reproduz fe26c12c
+(7a6a6d1) cmp limpo. Medidas funda 151,0 media 104,7
+(t1,17) retirada 45,9 lateral 0,02 dobra 90/2,48
+shaft_r 28,63 jitter, ciclos skin.face.003 mean
+0,105/max 5,2mm sem acumulo, testes 7/7 FAILURES 0.
+Residual: triangulo boca, blush largo, queixo fraco,
+placa do perfil, disco sem anel, pontos sob olho.
+Sem S25, 0.1 aberto.

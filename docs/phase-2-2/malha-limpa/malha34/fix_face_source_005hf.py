@@ -12040,6 +12040,61 @@ if E("FACE_HAIR_STRAND_EDGE", 1.0):
                                      - _orig144[:, 2]).min()), 1))
 
 
+# FACE_DEFAULT_FEATURES (2026-12-27 rosto-default2 sobre
+# 7a6a6d1, Lucas: rosto estranho por default, formato
+# bonito/convincente). Defeito base zoom neutra: triangulo
+# branco no centro da boca e mancha branca vertical do
+# nariz contra referencia (nariz pequeno rosa/pele, boca
+# rosa legivel sem branco). Dono provado por hidesurf
+# pos-drive: sem face_nose some a mancha, sem skin.lips
+# some o triangulo. Causa medida fe26c12c: prims
+# rosto.face_nose/_tip (34+26 verts, z131-138) e skin.lips
+# legado da cabeca (656 verts, 8x5mm, z114-120) sao as
+# unicas do rosto SEM COLOR_0; runtime liga
+# vertex_color_use_as_albedo nelas => branco puro
+# unshaded/sombreado, ignorando a cor rosa do material.
+# Detalhe de superficie = bake na malha: COLOR_0 assado
+# nas tres prims (nariz gradiente pele->ponta rosa, labio
+# legado rosa labial), geometria/morphs (boca_haste dz35
+# do legado)/boca.fonte/selo runtime intocados, queixo nao
+# avanca/alarga. HF_FACE_DEFAULT_FEATURES=0 reproduz
+# 7a6a6d1 (fe26c12c). Dose interpola branco->alvo:
+# HF_FACE_DEFAULT_FEATURES_DOSE.
+if E("FACE_DEFAULT_FEATURES", 1.0):
+    _dose145 = E("FACE_DEFAULT_FEATURES_DOSE", 1.0)
+    for _pi145 in (4, 7, 8):
+        _mp145 = g["meshes"][HEAD]["primitives"][_pi145]
+        _mn145 = g["materials"][_mp145["material"]].get("name", "")
+        assert "COLOR_0" not in _mp145["attributes"], _mn145
+        _mm145 = acc(_mp145["attributes"]["POSITION"]).astype(
+            np.float64) * 1000.0
+        if _mn145 == "skin.lips":
+            _t145 = np.clip((_mm145[:, 1] - 1588.0) / 5.0, 0, 1)
+            _col145 = (np.array([0.95, 0.62, 0.58])[None, :]
+                       * (1 - _t145[:, None])
+                       + np.array([0.93, 0.50, 0.48])[None, :]
+                       * _t145[:, None])
+        elif _mn145 == "rosto.face_nose_tip":
+            _t145 = np.clip(np.abs(_mm145[:, 0]) / 8.0, 0, 1)
+            _col145 = (np.array([0.955, 0.74, 0.70])[None, :]
+                       * (1 - _t145[:, None])
+                       + np.array([0.94, 0.68, 0.64])[None, :]
+                       * _t145[:, None])
+        else:
+            _t145 = np.clip((1630.0 - _mm145[:, 1]) / 16.0, 0, 1)
+            _col145 = (np.array([0.97, 0.86, 0.83])[None, :]
+                       * (1 - _t145[:, None])
+                       + np.array([0.955, 0.76, 0.72])[None, :]
+                       * _t145[:, None])
+        _col145 = np.clip(1.0 + _dose145 * (_col145 - 1.0), 0, 1)
+        _rgba145 = np.hstack([_col145,
+                              np.ones((len(_col145), 1))]).astype("f4")
+        _mp145["attributes"]["COLOR_0"] = add_acc(
+            _rgba145, "VEC4", 5126)
+        print("FACE_DEFAULT_FEATURES", _mn145, "dose", _dose145,
+              "verts", len(_rgba145),
+              "rgb_mean", _col145.mean(0).round(3).tolist())
+
 
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
