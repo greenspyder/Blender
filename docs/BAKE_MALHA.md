@@ -3958,3 +3958,38 @@ perfil segue, disco/selo assimetrico funda frente, notch,
 boca frente pequena/palida, pontos sob olho, franja reta,
 buraco preto sob mandibula, olho direito ainda um pouco
 menor pelo yaw da pose. Sem S25, 0.1 aberto.
+
+FACE_FORM11 (2026-12-26 rosto-olho2 sobre 82f54f4, Lucas:
+"rosto magro embaixo (mas melhorou), um olho maior que o
+outro e buga apos penetracao fechando um dos olhos, meio
+quadrado antes, formato bonito/convincente redondo/oval
+sem canto"). Medido 82f54f4 (b13f466a) xmax(y) pele:
+48@1560 54@1570 64@1580 67@1590 78@1600 80@1620 = salto
++11/10mm + terco inferior 60-84% da bochecha. Olho marrom
+px frente: neutra 67x36/76x37, media 73x40/74x30, funda
+77x38/69x27, retirada simetrica; sonda esconder skin.face
+pos-drive = 93x40/93x39 simetrico, morphs unicos
+(palpebra 0,51, bochecha_contato 0,85) = pele deformada
+por contato cobrindo olho de baixo/fora (rim superior so,
+variantes v2/v3, nao mudava altura). Bloco final: remapeia
+secao |x|>24 pra oval convexa continua preenchendo terco
+inferior (maximo nao sobe 80, testa apara, queixo centro
+nao avanca/alarga) + bevel leve + pele ao redor do olho
+recua em z em elipse larga simetrica mais forte embaixo/
+fora. Variantes Godot real: v2 dose1,0/eye5,5 e v3
+dose1,5/eye7/lid1,0 rim estreito rejeitadas (olho igual),
+v4 dose1,25/eye7/lid0,25 julgada (defaults FACE_FORM11_*):
+media 80x40/89x38, funda 79x38/83x34, xmax 54@1560
+61@1570 68@1580 70@1590 77@1600 80@1620. boca.fonte/anel
+intocados, contato runtime. GLB fffed9d6; gate A=0,22
+rebake default byte-identico cmp limpo e HF_FACE_FORM11=0
+reproduz b13f466a (82f54f4) cmp limpo. Diff>12: neutra
+frente 0,51% perfil 0,82%, media frente 1,40% perfil
+1,85%, funda frente 1,52% perfil 1,64%, retirada perfil
+1,51%, raio-X 0,44%, opening 0,00%. Medidas funda 151,0
+media 104,7 retirada 45,9 lateral 0,02 dobra 90/2,48
+shaft_r 28,53, testes 7/7 FAILURES 0. Residual: placa
+palida do perfil, disco/selo assimetrico funda frente,
+notch, boca frente pequena/palida, pontos sob olho,
+franja reta, buraco preto sob mandibula. Sem S25, 0.1
+aberto.

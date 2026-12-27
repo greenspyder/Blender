@@ -11099,6 +11099,102 @@ if E("FACE_FORM10", 1.0):
               "xmax_mm", round(float(np.abs(_mm128[:, 0]).max()), 1),
               "ymin_mm", round(float(_mm128[:, 1].min()), 1))
 
+# FACE_FORM11 (2026-12-26 rosto-olho2 sobre 82f54f4, Lucas:
+# "rosto magro embaixo (mas melhorou), um olho maior que o
+# outro e buga apos penetracao fechando um dos olhos, meio
+# quadrado antes, formato bonito/convincente redondo/oval
+# sem canto, queixo no perfil sem alargar/avancar, testa nao
+# larga, nao bochechuda, nao fino, superficie unica").
+# Medido 82f54f4 (b13f466a) xmax(y) pele: 48@1560 54@1570
+# 64@1580 67@1590 78@1600 79@1610 80@1620-30 77@1640 =
+# salto +11/10mm em 1590->1600 e terco inferior 60-84% da
+# bochecha (magro embaixo, trapezio). Olho marrom px frente:
+# neutra imgL 67x36 imgR 76x37; media 73x40 vs 74x30;
+# funda 77x38 vs 69x27; retirada 74x35 vs 78x36 simetrica.
+# Dono ja provado na FORM10 (prims/morph simetricos, sonda
+# esconder pele = simetrico): rim de pele deformado por
+# contato cobre o olho imgR so na media/funda. Silhueta e
+# assento do olho = malha fonte/bake; selo/bochecha/papada
+# = contato runtime, nunca congelado; boca.fonte/anel
+# intocados, queixo centro nao avanca nem alarga.
+# Remapeia secao inteira |x|>24 pra oval convexa de
+# inclinacao continua preenchendo o terco inferior
+# (alvo 54@1565 60@1575 66@1585 72@1595 77@1605 79@1615,
+# maximo nao sobe 80@1625 = sem bochechuda, testa apara)
+# + bevel leve do canto + pele ao redor do olho recua em z
+# (elipse larga simetrica, mais forte embaixo/fora onde a
+# bochecha de contato cobre, abertura livre nos dois lados;
+# sonda sem pele = olhos simetricos, rim superior so nao
+# bastava: perda de altura vinha de baixo). FACE_FORM11=0
+# reproduz 82f54f4 (b13f466a).
+if E("FACE_FORM11", 1.0):
+    _dose129 = E("FACE_FORM11_DOSE", 1.25)
+    _eye129 = E("FACE_FORM11_EYE", 7.0)
+    _lid129 = E("FACE_FORM11_LID", 0.25)
+    _ty129 = np.array([1535., 1545., 1555., 1565., 1575., 1585.,
+                       1595., 1605., 1615., 1625., 1635., 1645.,
+                       1655., 1665., 1675.])
+    _tgt129 = np.array([16., 26., 40., 54., 60., 66., 72., 77.,
+                        79., 80., 79., 76., 72., 67., 62.])
+    _cur129 = np.array([12., 20., 26., 48., 54., 64., 67., 78.,
+                        79., 80., 80., 77., 74., 70., 65.])
+    for _mp129 in g["meshes"][HEAD]["primitives"]:
+        _mn129 = g["materials"][_mp129["material"]].get(
+            "name", "") if "material" in _mp129 else ""
+        if _mn129 not in ("skin.face.003", "skin.face.004",
+                          "rosto.blush"):
+            continue
+        _p129 = acc(_mp129["attributes"]["POSITION"]).astype(np.float64)
+        _mm129 = _p129 * 1000.0
+        _orig129 = _mm129.copy()
+        _ax129 = np.abs(_orig129[:, 0])
+        _y129 = _orig129[:, 1]
+        _z129 = _orig129[:, 2]
+        _t129 = np.interp(_y129, _ty129, _tgt129)
+        _c129 = np.interp(_y129, _ty129, _cur129)
+        _s129 = np.clip((_t129 - 24.0) / np.maximum(_c129 - 24.0, 1.0),
+                        0.30, 1.60)
+        _s129 = 1.0 - _dose129 * (1.0 - _s129)
+        _w129 = ss(24, 40, _ax129) * (1.0 - ss(1665, 1685, _y129))
+        _newax129 = 24.0 + (_ax129 - 24.0) * _s129
+        _mm129[:, 0] = np.sign(_orig129[:, 0]) * (
+            _ax129 + _w129 * (_newax129 - _ax129))
+        _axn129 = np.abs(_mm129[:, 0])
+        _yband129 = ss(1538, 1560, _y129) * (1.0 - ss(1655, 1680, _y129))
+        _wbev129 = (ss(40, 78, _axn129) ** 2 * ss(50, 95, _z129)
+                    * _yband129)
+        _mm129[:, 2] -= _dose129 * 4.0 * _wbev129
+        if _mn129 == "skin.face.003":
+            _ex129 = (_ax129 - 42.0) / 38.0
+            _ey129 = (_y129 - 1638.0) / 30.0
+            _er129 = _ex129 ** 2 + _ey129 ** 2
+            _weye129 = (1.0 - ss(0.40, 1.25, _er129)) * ss(80, 100, _z129)
+            _up129 = ss(1638, 1660, _y129)
+            _mm129[:, 2] -= _eye129 * (1.15 - 0.55 * _up129) * _weye129
+            _mm129[:, 1] += _eye129 * _lid129 * (2.0 * _up129 - 1.0) * _weye129
+        _p2129 = _mm129 / 1000.0
+        _disp129 = np.linalg.norm(_mm129 - _orig129, axis=1)
+        write_acc(_mp129["attributes"]["POSITION"], _p2129.astype("f4"))
+        if "indices" in _mp129 and "NORMAL" in _mp129["attributes"]:
+            _idx129 = acc(_mp129["indices"]).ravel().astype(np.int64)
+            _fn129 = np.cross(_p2129[_idx129[1::3]] - _p2129[_idx129[0::3]],
+                              _p2129[_idx129[2::3]] - _p2129[_idx129[0::3]])
+            _nn129 = np.zeros_like(_p2129)
+            np.add.at(_nn129, _idx129[0::3], _fn129)
+            np.add.at(_nn129, _idx129[1::3], _fn129)
+            np.add.at(_nn129, _idx129[2::3], _fn129)
+            _ln129 = np.linalg.norm(_nn129, axis=1, keepdims=True)
+            _nn129 /= np.maximum(_ln129, 1e-12)
+            _on129 = acc(_mp129["attributes"]["NORMAL"]).astype(np.float64)
+            _use129 = (_ln129[:, 0] > 1e-9) & (_disp129 > 0.3)
+            _on129[_use129] = _nn129[_use129]
+            write_acc(_mp129["attributes"]["NORMAL"], _on129.astype("f4"))
+        print("FACE_FORM11", _mn129, "disp_max_mm",
+              round(float(_disp129.max()), 1),
+              "xmax_mm", round(float(np.abs(_mm129[:, 0]).max()), 1),
+              "ymin_mm", round(float(_mm129[:, 1].min()), 1))
+
+
 
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
