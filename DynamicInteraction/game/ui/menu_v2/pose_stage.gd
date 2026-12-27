@@ -746,7 +746,7 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					var _es := (float(_es_env) if _es_env != "" else 28.0) / 1000.0 # selo-media 2026-12-27: 24+centragem105 media cx486/funda478; 28 equilibra media483/funda473, selo rosa dos dois lados; EXT_SIDE_MM=24 volta; selo-disco 2026-12-27 sobre c390646: 16 deixava disco cx+6px funda/+15px media do meio dos olhos e notch vermelho 411px; 24 centra funda (cx~meio) e notch some com HASTE_DEEP 0,75; 16 volta
 					center -= side * _es * _cw
 					var _eu_env := OS.get_environment("EXT_UP_MM")
-					var _eu := (float(_eu_env) if _eu_env != "" else 8.5) / 1000.0
+					var _eu := (float(_eu_env) if _eu_env != "" else 3.0) / 1000.0 # disco-anel3 2026-12-27 sobre 0cfec8e: extent 5,5mm mais baixo + SEC_ROT 45 = disco media menor/redondo, nariz livre, coluna funda estreita com selo rosa dos lados; EXT_UP_MM=8.5/SEC_ROT=75 volta
 					center += upv * _eu * _cw
 					# SEC_IN tambem centra o extent no plato inserido
 					# (o _cw antigo morre 20 mm dentro e a secao oval
@@ -803,7 +803,7 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					_fs *= _df
 					_fu *= _df
 				var _rot_env := OS.get_environment("SEC_ROT")
-				var _rot := deg_to_rad(float(_rot_env) if _rot_env != "" else 75.0) * _sec_w
+				var _rot := deg_to_rad(float(_rot_env) if _rot_env != "" else 45.0) * _sec_w # disco-anel3: 75 oval deitada cobria nariz/boca; 45 redistribui diagonal (30 vira crescente/gancho funda, rejeitado)
 				var _rs2 := r_side * cos(_rot) - r_up * sin(_rot)
 				var _ru2 := r_side * sin(_rot) + r_up * cos(_rot)
 				var goal := center + side * _rs2 * f * _fs + normal * _ru2 * f * _fu
