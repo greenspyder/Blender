@@ -4241,3 +4241,23 @@ Medidas funda 151,0 media 104,7 retirada 45,9 lateral
 0,02 dobra 90/2,48 shaft_r 28,53, testes 7/7 FAILURES 0.
 Residual: franja reta, placa perfil, disco sem anel,
 pontos sob olho, boca pequena. Sem S25, 0.1 aberto.
+
+**FACE_HAIR_TIP (2026-12-27 cabelo-forma6 sobre 86989ba):**
+massa inferior do cabelo em fitas largas/longas abaixo da
+mandibula (prim0 xmax 136-143 em y1460-1580 contra cabeca
+|x|80, fundo y1467, 78 mm abaixo do queixo). Bloco final
+sobe o fundo progressivo pra fora (dy_max 52 mm), recolhe
+|x| so abaixo de y1580 (dx_max 18,5) e recua z da mecha
+frontal baixa; franja/olho/pele/boca.fonte/queixo intocados,
+contato runtime. Dose 0,7 parcial e 1,3 curta/bloco
+rejeitadas, 1,0 julgada: fitas longas somem frente/3-4,
+cabelo termina na mandibula, slab do perfil menor. Diff>12
+neutra frente 3,68% perfil 4,91% 3-4 4,11%, media frente
+2,24% perfil 4,74%, funda frente 2,38% perfil 4,72%,
+retirada 5,01%, xray 2,66%, opening 0,00%. GLB 123d289c;
+rebake A=0,22 byte-identico cmp limpo,
+HF_FACE_HAIR_TIP=0 reproduz b3776673 (86989ba) cmp limpo.
+Medidas funda 151,0 media 104,7 retirada 45,9 lateral 0,02
+dobra 90/2,48 shaft_r 28,53, testes 7/7 FAILURES 0.
+Residual: franja reta, placa perfil, disco sem anel,
+pontos sob olho, boca pequena. Sem S25, 0.1 aberto.

@@ -11757,6 +11757,61 @@ if E("FACE_HAIR_NARROW", 1.0):
           "xmax", round(float(np.abs(_mm139[:, 0]).max()), 1))
 
 
+# FACE_HAIR_TIP (2026-12-27 cabelo-forma6 sobre 86989ba,
+# Lucas: cabelo, formato bonito/convincente). Defeito base
+# folha: massa inferior do cabelo em fitas largas/longas
+# abaixo da mandibula (slab sob queixo no perfil, moldura
+# pesada de frente); referencia mechas estreitas terminando
+# perto da mandibula/gargantilha. Medido 86989ba (b3776673):
+# prim0 xmax 136-143 em y1460-1580 contra cabeca |x|80,
+# fundo y1467 (78 mm abaixo do queixo y1545), z ate 79 na
+# faixa da mandibula. NARROW maior comprimiu tudo e foi
+# rejeitado; mecanismo novo e so a ponta inferior: sobe o
+# fundo progressivo pra fora, recolhe |x| so abaixo de
+# y1580 e recua z da mecha frontal baixa; franja/olho/
+# pele/boca.fonte/queixo intocados, contato runtime.
+# HF_FACE_HAIR_TIP=0 reproduz 86989ba (b3776673).
+# Dose: HF_FACE_HAIR_TIP_DOSE.
+if E("FACE_HAIR_TIP", 1.0):
+    _dose140 = E("FACE_HAIR_TIP_DOSE", 1.0)
+    for _hi140 in (0, 2, 3):
+        _mp140 = g["meshes"][HAIRF]["primitives"][_hi140]
+        _mm140 = acc(_mp140["attributes"]["POSITION"]).astype(
+            np.float64) * 1000.0
+        _orig140 = _mm140.copy()
+        _ax140 = np.abs(_orig140[:, 0])
+        _y140 = _orig140[:, 1]
+        _low140 = (1.0 - ss(1520.0, 1610.0, _y140))
+        _out140 = ss(55.0, 110.0, _ax140)
+        if _hi140 == 0:
+            _mm140[:, 1] += (_dose140 * 52.0 * _low140
+                             * (0.35 + 0.65 * _out140))
+            _mm140[:, 0] -= (np.sign(_orig140[:, 0]) * _dose140
+                             * np.clip(_ax140 - 82.0, 0.0, 61.0)
+                             * 0.34 * _low140)
+            _mm140[:, 2] -= (_dose140 * 20.0 * _low140
+                             * _out140
+                             * ss(0.0, 55.0, _orig140[:, 2]))
+        else:
+            _mm140[:, 1] += _dose140 * 30.0 * _low140
+            _mm140[:, 0] -= (np.sign(_orig140[:, 0])
+                             * _dose140 * 8.0 * _low140)
+            _mm140[:, 2] -= _dose140 * 14.0 * _low140
+        write_acc(_mp140["attributes"]["POSITION"],
+                  (_mm140 / 1000.0).astype("f4"))
+        _recompute_normals101(_mp140)
+        print("FACE_HAIR_TIP prim", _hi140, "dose", _dose140,
+              "moved", int((np.abs(_mm140 - _orig140).max(1)
+                            > 0.5).sum()),
+              "dy_max", round(float((_mm140[:, 1]
+                                     - _orig140[:, 1]).max()), 1),
+              "dx_max", round(float(np.abs(
+                  _mm140[:, 0] - _orig140[:, 0]).max()), 1),
+              "ymin", round(float(_mm140[:, 1].min()), 1),
+              "xmax", round(float(np.abs(_mm140[:, 0]).max()), 1))
+
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
