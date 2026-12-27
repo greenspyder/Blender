@@ -4555,3 +4555,24 @@ media 84,4 retirada 37,1 lateral 0,14; ciclos c2/c5 diff
 0,31/0,80% sem acumulo; testes 7/7 FAILURES 0. Residual: olho
 ainda bravo/semicerrado, franja ainda pesada, disco sem anel
 completo, raiz em abas perfil. Sem S25, 0.1 aberto.
+
+**FACE_ZERO6 + oval Gemini renomeado (2026-12-27 sobre
+9b2cb05):** Lucas "quero melhoria no rosto em si". Patch novo
+do Gemini 2037255 (FACE_ZERO5 dele sobre c27d65f, sem empilhar
+561a407; patch=zip byte a byte nos 3 arquivos) colide de nome
+com FACE_ZERO5 local e duplica nariz/labio/queixo/franja ja
+integrados (ZERO4/ZERO5 local + SALIVA_SHELL preservada);
+ganho unico real dele = oval suave anti-degrau y1590-1620 e
+pico interno da sobrancelha mais calmo, integrados renomeados
+dentro de HF_FACE_ZERO6 (default 1,4; =0 reproduz 9b2cb05
+5d19107e cmp limpo). ZERO6 local: boca legivel de frente
+(relevo labio/fenda + cor estreita/forte), blush deixa de ser
+mascara rosa larga (sobe, afasta, enfraquece), sombra lateral
+do nariz, queixo presente, franja menos capacete. Variantes
+0/0,6/1,0/1,4 renderizadas; 0,6 sutil, 1,4 julgada sem virar
+palhaco. GLB 2af3196e; gate dois sentidos cmp limpo (default
+rebake = final; ZERO6=0 = 5d19107e). Funda 89,9 media 84,4
+retirada 37,1 lateral 0,14; ciclos c2/c5 diff 2,0/2,2% sem
+acumulo; testes 7/7 FAILURES 0, 0 SCRIPT ERROR. Residual:
+olho ainda bravo/semicerrado, franja pesada, disco sem anel
+completo, raiz em abas perfil. Sem S25, 0.1 aberto.
