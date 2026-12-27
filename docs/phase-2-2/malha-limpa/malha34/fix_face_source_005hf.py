@@ -6461,6 +6461,37 @@ if E("BUTT_CREASE4", 1.0):
               round(float(_dz.max()), 1),
               "moved", int((np.abs(_dz) > 1.0).sum()))
 
+# BUTT_CREASE5 (2026-12-27 sobre fefe734, Lucas: arrume as
+# nadegas; residual sulco inferior fraco, degrau alto perfil).
+# Dobra inferior y~830 recua em curva suave, pico y960 avanca,
+# ombro alto y1130 recua, bandas partem lateral embaixo,
+# sulco central |x|<20 e frente fora, sem cratera.
+# HF_BUTT_CREASE5=0 reproduz fefe734.
+if E("BUTT_CREASE5", 1.0):
+    _bc5 = E("BUTT_CREASE5_DOSE", 1.4)
+    for _bi in (0, 1):
+        _mp = g["meshes"][3]["primitives"][_bi]
+        _p = acc(_mp["attributes"]["POSITION"]).astype(np.float64)
+        _mm = _p * 1000.0
+        _w = ss(35.0, 70.0, np.abs(_mm[:, 0])) \
+            * (1.0 - ss(140.0, 175.0, np.abs(_mm[:, 0]))) \
+            * ss(70.0, 120.0, -_mm[:, 2])
+        _g = lambda c, sg: np.exp(-0.5 * ((_mm[:, 1] - c) / sg) ** 2)
+        _dz = _bc5 * (15.0 * _g(830.0, 24.0)
+                      - 6.0 * _g(960.0, 46.0)
+                      + 8.0 * _g(1130.0, 34.0)) * _w
+        _p[:, 2] += _dz / 1000.0
+        _dx = _bc5 * 4.0 * _g(900.0, 60.0) \
+            * ss(20.0, 60.0, np.abs(_mm[:, 0])) \
+            * (1.0 - ss(120.0, 170.0, np.abs(_mm[:, 0]))) \
+            * ss(70.0, 120.0, -_mm[:, 2])
+        _p[:, 0] += np.sign(_mm[:, 0]) * _dx / 1000.0
+        write_acc(_mp["attributes"]["POSITION"], _p.astype("f4"))
+        print("BUTT_CREASE5 prim", _bi, "dose", _bc5,
+              "dz_mm", round(float(_dz.min()), 1),
+              round(float(_dz.max()), 1),
+              "moved", int((np.abs(_dz) > 1.0).sum()))
+
 # CHEEK_RECON (2026-12-26 noite local sobre aefd98a, Lucas: rosto
 # amassado/achatado/degraus/nao redondo, desenho alvo oval continuo).
 # Medido skin.face.003 pos-ANEL/BUTT: faixa frontal y1510-1652 tem
@@ -12423,6 +12454,17 @@ if E("FACE_ZERO", 1.0):
     # inferior encurta, boca estreita, franja menos pesada.
     # =0 reproduz 762cb40. Dose escala o incremento.
     _f158 = E("FACE_ZERO11", 1.4)
+    # FACE_ZERO12 (rosto em si sobre fefe734): neutra ainda
+    # longa, franja pesada -- bochecha alarga em curva, terco
+    # inferior encurta, boca estreita, franja leve. =0 fefe734.
+    _f159 = E("FACE_ZERO12", 1.4)
+    # FACE_ZERO13/14/15 (Gemini 9bba29f sobre c27d65f, portados
+    # 2026-12-27 sobre fefe734): mochi-oval/boca arco, olho
+    # luminoso ambar, olho amendoado/bochecha macia/queixo V.
+    # =0 (com ZERO12=0/BUTT_CREASE5=0) reproduz fefe734.
+    _f160 = E("FACE_ZERO13", 1.0)
+    _f161 = E("FACE_ZERO14", 1.0)
+    _f162 = E("FACE_ZERO15", 1.0)
     _z148 = E("FACE_ZERO_Z", 0.0)
     _keys148 = np.array([
         [1540, 14, 58, 26], [1550, 34, 66, 44], [1560, 52, 70, 54],
@@ -12466,6 +12508,11 @@ if E("FACE_ZERO", 1.0):
             [0.0, 2.0, 4.0, 6.0, 7.0, 7.0, 6.0, 4.0, 2.0, 0.5,
              0.0, 0.0, 0.0, 0.0])
 
+    if _f159:
+        _keys148[:, 1] += _f159 * np.array(
+            [0.0, 2.0, 4.0, 6.0, 7.0, 7.0, 6.0, 4.0, 2.0, 0.5,
+             0.0, 0.0, 0.0, 0.0])
+
     def _ring148(y):
         ks = _keys148
         if y <= ks[0, 0]:
@@ -12488,6 +12535,8 @@ if E("FACE_ZERO", 1.0):
             _y = 1588.0 + (_y - 1588.0) * (1.0 - 0.14 * _f154)
         if _f158 and _y < 1588.0:
             _y = 1588.0 + (_y - 1588.0) * (1.0 - 0.10 * _f158)
+        if _f159 and _y < 1588.0:
+            _y = 1588.0 + (_y - 1588.0) * (1.0 - 0.10 * _f159)
         _rx, _zc, _rz = _ring148(_y)
         _rx *= _w148 * (1.0 - _t149 * (
             0.55 * math.exp(-((_y - 1615.0) / 45.0) ** 2)
@@ -12554,7 +12603,7 @@ if E("FACE_ZERO", 1.0):
     _C148 = _C148 * (1 - _bk149 * _bl148[:, None]) \
         + np.array([1.0, 0.52, 0.52]) * (_bk149 * _bl148[:, None])
     _lp148 = np.exp(-((_y148 - 1588) / (8.0 + _f149 - 2.0 * _f153)) ** 2) \
-        * np.exp(-(_x148 / (27.0 + 2.0 * _f149 - 5.0 * _f153 - 3.0 * _f154 - 4.0 * _f157 - 3.0 * _f158)) ** 2) * _front148
+        * np.exp(-(_x148 / (27.0 + 2.0 * _f149 - 5.0 * _f153 - 3.0 * _f154 - 4.0 * _f157 - 3.0 * _f158 - 3.0 * _f159)) ** 2) * _front148
     _lk149 = 0.62 + 0.10 * _f149 + 0.16 * _f153
     _C148 = _C148 * (1 - _lk149 * _lp148[:, None]) \
         + np.array([0.96, 0.38, 0.42]) * (_lk149 * _lp148[:, None])
@@ -12906,6 +12955,311 @@ if E("FACE_ZERO", 1.0):
         write_acc(_bp158["attributes"]["POSITION"],
                   _bv158.astype("f4"))
         print("FACE_ZERO11 round short face dose", _f158)
+    if _f159:
+        _hp159 = g["meshes"][HAIRF]["primitives"][0]
+        _hv159 = acc(_hp159["attributes"]["POSITION"]).astype("f8") * 1000.0
+        _edge159 = ss(1705.0, 1648.0, _hv159[:, 1]) \
+            * ss(88.0, 112.0, _hv159[:, 2]) \
+            * ss(74.0, 56.0, np.abs(_hv159[:, 0]))
+        _notch159 = 0.5 - 0.5 * np.cos(
+            2 * math.pi * _hv159[:, 0] / 24.0)
+        _hv159[:, 1] += _f159 * _edge159 * (5.0 + 12.0 * _notch159)
+        _hv159[:, 2] -= _f159 * _edge159 * 3.0
+        write_acc(_hp159["attributes"]["POSITION"],
+                  (_hv159 / 1000.0).astype("f4"))
+        _bp159 = g["meshes"][HEAD]["primitives"][-1]
+        _bv159 = acc(_bp159["attributes"]["POSITION"]).astype("f8")
+        _bv159[:, 1] += _f159 * (
+            0.0030 * np.exp(-(_bv159[:, 0] / 0.019) ** 2)
+            + 0.0018 * np.exp(-((np.abs(_bv159[:, 0]) - 0.034)
+                                / 0.014) ** 2))
+        write_acc(_bp159["attributes"]["POSITION"],
+                  _bv159.astype("f4"))
+        print("FACE_ZERO12 round short face dose", _f159)
+    if _f160:
+        _sp160 = g["meshes"][HEAD]["primitives"][0]
+        _sv160 = acc(_sp160["attributes"]["POSITION"]).astype("f8")
+        _sx0 = _sv160[:, 0] * 1000.0
+        _sy0 = _sv160[:, 1] * 1000.0
+        _sz0 = _sv160[:, 2] * 1000.0
+        _sf0 = np.clip((_sz0 - 70.0) / 48.0, 0.0, 1.0)
+
+        # 1) Re-contorno continuo mochi/oval suave abaixo dos olhos (y <= 1632)
+        #    Tira completamente a parede vertical e a quina/degrau em y=1563..1571
+        #    Mapeia o piso inferior de y=1555..1632 -> 1559..1632 (rosto mais curto/doce)
+        _m_low = _sy0 < 1632.0
+        if _m_low.any():
+            _yl = _sy0[_m_low]
+            # Encurta verticalmente o terco inferior (mais parecido com REF frente)
+            _u_y = np.clip((1632.0 - _yl) / 76.5, 0.0, 1.0)
+            _y_new = 1632.0 - 72.0 * (_u_y ** 0.96)
+            _sv160[_m_low, 1] = (_yl * (1.0 - _f160) + _y_new * _f160) / 1000.0
+
+            # Largura-alvo por superelipse continua suave (zero degrau / zero quina)
+            # Pico macio na bochecha (y=1616 -> ~70.8 mm), curva redonda ate queixo
+            _y_cur = _sv160[_m_low, 1] * 1000.0
+            _t_c = np.clip((1616.0 - _y_cur) / 56.5, 0.0, 1.0)
+            # Acima de 1616 mistura suave com a largura da tempera (66 mm em 1632)
+            _up_b = np.clip((_y_cur - 1616.0) / 16.0, 0.0, 1.0)
+            _rx_mochi = 71.0 * (np.maximum(1.0 - (_t_c ** 2.02), 0.0) ** 0.56)
+            _rx_mochi = np.maximum(_rx_mochi, 11.5)
+            _rx_target = _rx_mochi * (1.0 - _up_b) + 65.5 * _up_b
+
+            # Mede raio lateral atual por faixa Y (so escala o contorno externo, preserva centro)
+            _xl = _sx0[_m_low]
+            _zl = _sz0[_m_low]
+            _cur_rx = np.zeros_like(_yl)
+            _bins = np.linspace(1555.0, 1633.0, 26)
+            for _bi in range(len(_bins) - 1):
+                _bm = (_y_cur >= _bins[_bi]) & (_y_cur < _bins[_bi + 1]) & (_zl > 35.0)
+                if _bm.any():
+                    _rm = max(float(np.abs(_xl[_bm]).max()), 12.0)
+                    _bm_all = (_y_cur >= _bins[_bi]) & (_y_cur < _bins[_bi + 1])
+                    _cur_rx[_bm_all] = _rm
+            _cur_rx = np.maximum(_cur_rx, 12.0)
+            _ratio = np.clip(_rx_target / _cur_rx, 0.52, 1.18)
+            # Mistura suave p/ nao esticar o meio (olho/boca/nariz preservados)
+            _edge_w = np.clip(ss(10.0, 34.0, np.abs(_xl)), 0.0, 1.0)
+            _blend_x = ss(1632.0, 1618.0, _y_cur) * (0.28 + 0.72 * _edge_w)
+            _scale_x = 1.0 + (_ratio - 1.0) * _blend_x * _f160
+            _sv160[_m_low, 0] = (_xl * _scale_x) / 1000.0
+
+            # Perfil: recolhe levemente a parte mais baixa do queixo p/ curva suave
+            _ch_tuck = np.clip((1574.0 - _y_cur) / 16.0, 0.0, 1.0) ** 1.5
+            _sv160[_m_low, 2] -= 0.001 * _f160 * 3.0 * _ch_tuck * np.clip((_zl - 60.0) / 50.0, 0.0, 1.0)
+
+        # 2) Micro-escultura labial doce (almofada do labio inferior + centro suave)
+        _sx1 = _sv160[:, 0] * 1000.0
+        _sy1 = _sv160[:, 1] * 1000.0
+        _sz1 = _sv160[:, 2] * 1000.0
+        _sf1 = np.clip((_sz1 - 75.0) / 45.0, 0.0, 1.0)
+        _lp_pil = np.exp(-((_sy1 - 1587.2) / 3.4) ** 2) * np.exp(-(_sx1 / 8.0) ** 2) * _sf1
+        _sv160[:, 2] += 0.001 * _f160 * 1.4 * _lp_pil
+        _lp_up = np.exp(-((_sy1 - 1592.4) / 2.6) ** 2) * np.exp(-(_sx1 / 7.5) ** 2) * _sf1
+        _sv160[:, 2] += 0.001 * _f160 * 0.9 * _lp_up
+        write_acc(_sp160["attributes"]["POSITION"], _sv160.astype("f4"))
+
+        # Recompute smooth vertex normals (mesma convencao de winding de _I148)
+        _sn160 = np.zeros_like(_sv160)
+        _fn160 = np.cross(_sv160[_I148[:, 1]] - _sv160[_I148[:, 0]],
+                          _sv160[_I148[:, 2]] - _sv160[_I148[:, 0]])
+        for _k in range(3):
+            np.add.at(_sn160, _I148[:, _k], _fn160)
+        _sn160 /= np.maximum(np.linalg.norm(_sn160, axis=1, keepdims=True), 1e-9)
+        write_acc(_sp160["attributes"]["NORMAL"], _sn160.astype("f4"))
+
+        # 3) COLOR_0: pele pessego-creme + blush macio + BOCA BONITA EM ARCO M-BOW
+        _base_skin10 = np.array([0.948, 0.808, 0.728])
+        _C160 = np.tile(_base_skin10, (len(_sv160), 1))
+        # Blush oval macio e difuso sob os olhos (ref)
+        _bl10 = np.exp(-((_sy1 - 1618.0) / 13.0) ** 2)             * np.exp(-((np.abs(_sx1) - 35.0) / 26.0) ** 2) * _sf1
+        _C160 = _C160 * (1.0 - 0.52 * _bl10[:, None])             + np.array([0.96, 0.51, 0.47]) * (0.52 * _bl10[:, None])
+        # Ponta do nariz sutil e quente (zero barra/mustache)
+        _nt10 = np.exp(-((_sy1 - 1614.0) / 2.8) ** 2) * np.exp(-(_sx1 / 3.4) ** 2) * _sf1
+        _C160 = _C160 * (1.0 - 0.16 * _nt10[:, None])             + np.array([0.93, 0.63, 0.55]) * (0.16 * _nt10[:, None])
+
+        # Boca bonita da ref: arco de sorriso suave + labio inferior pessego-rosa + brilho
+        _ax10 = np.abs(_sx1)
+        _y_smile = 1590.0 + 1.05 * np.clip(_ax10 / 9.2, 0.0, 1.35) ** 2
+        # Upper lip soft rose M-bow (casado ao passo vertical ~2.85 mm dos vertices)
+        _y_up = _y_smile + 2.4 - 0.65 * np.exp(-(_ax10 / 2.8) ** 2)
+        _up_lip = np.exp(-((_sy1 - _y_up) / 2.4) ** 2) * np.exp(-(_ax10 / 9.8) ** 2) * _sf1
+        _C160 = _C160 * (1.0 - 0.58 * _up_lip[:, None]) \
+            + np.array([0.93, 0.45, 0.46]) * (0.58 * _up_lip[:, None])
+        # Lower lip plush coral-peach pillow (macio, cheio e bonito como na ref)
+        _y_lo = _y_smile - 2.6
+        _lo_lip = np.exp(-((_sy1 - _y_lo) / 3.6) ** 2) * np.exp(-(_ax10 / 10.2) ** 2) * _sf1
+        _C160 = _C160 * (1.0 - 0.84 * _lo_lip[:, None]) \
+            + np.array([0.95, 0.44, 0.46]) * (0.84 * _lo_lip[:, None])
+        # Warm glossy peach highlight on lower lip center (nao eh ponto branco!)
+        _hi_lip = np.exp(-((_sy1 - (_y_lo - 0.2)) / 2.0) ** 2) * np.exp(-(_ax10 / 5.0) ** 2) * _sf1
+        _C160 = _C160 * (1.0 - 0.52 * _hi_lip[:, None]) \
+            + np.array([0.99, 0.74, 0.70]) * (0.52 * _hi_lip[:, None])
+        # Crisp smiling parting line (sigma 1.75 mm p/ nao cair entre linhas de vertice!)
+        _gl10 = np.exp(-((_sy1 - _y_smile) / 1.75) ** 2) * np.exp(-(_ax10 / 10.2) ** 2) * _sf1
+        _C160 = _C160 * (1.0 - 0.86 * _gl10[:, None]) \
+            + np.array([0.48, 0.14, 0.16]) * (0.86 * _gl10[:, None])
+        write_acc(_sp160["attributes"]["COLOR_0"], _C160.astype("f4"))
+        print("FACE_ZERO13 mochi-oval-recontour pretty-M-bow-mouth glossy-lower-lip")
+    if _f161:
+        # 1) m7 p6: rosto.olho.claude.eye (5122 verts, COLOR_0 RGBA)
+        _ep161 = g["meshes"][HEAD]["primitives"][6]
+        _ev161 = acc(_ep161["attributes"]["POSITION"]).astype("f8") * 1000.0
+        _ec161 = acc(_ep161["attributes"]["COLOR_0"]).astype("f8")
+        _ex = _ev161[:, 0]
+        _ey = _ev161[:, 1]
+        _ez = _ev161[:, 2]
+
+        # Centro real de cada olho (evita deslocamento de pupila/cantos)
+        _xc = np.where(_ex >= 0.0, 37.2, -36.8)
+        _yc = 1636.3
+        _dx = _ex - _xc
+        _dy = _ey - _yc
+
+        # Iris um pouco mais larga e calma (leitura sonolenta/doce da ref)
+        _r_iris = np.sqrt((_dx / 11.0) ** 2 + (_dy / 7.8) ** 2)
+        _r_pupil = np.sqrt((_dx / 4.4) ** 2 + ((_dy - 0.1) / 4.0) ** 2)
+
+        # Esclera marfim suave (nao branco duro!) + sombra de palpebra e cantos rosados
+        _sclera = np.tile(np.array([0.960, 0.928, 0.922]), (len(_ev161), 1))
+        _lid_sh = ss(1638.5, 1644.0, _ey)
+        _sclera = _sclera * (1.0 - 0.42 * _lid_sh[:, None]) \
+            + np.array([0.62, 0.54, 0.58]) * (0.42 * _lid_sh[:, None])
+        _corner_sh = ss(11.5, 22.0, np.abs(_dx))
+        _sclera = _sclera * (1.0 - 0.42 * _corner_sh[:, None]) \
+            + np.array([0.88, 0.70, 0.68]) * (0.42 * _corner_sh[:, None])
+
+        # Iris castanho-ambar rica da referencia
+        _ty = np.clip((_dy + 7.8) / 15.6, 0.0, 1.0)
+        _col_low = np.array([0.84, 0.54, 0.27])     # ambar-mel brilhante
+        _col_mid = np.array([0.40, 0.19, 0.10])     # castanho quente
+        _col_top = np.array([0.12, 0.05, 0.035])    # espresso escuro
+
+        _w_low = np.clip(1.0 - _ty / 0.58, 0.0, 1.0) ** 1.15
+        _w_top = np.clip((_ty - 0.40) / 0.60, 0.0, 1.0) ** 1.05
+        _iris = _col_mid[None, :] * (1.0 - _w_low[:, None] - _w_top[:, None]).clip(0.0, 1.0) \
+            + _col_low[None, :] * _w_low[:, None] \
+            + _col_top[None, :] * _w_top[:, None]
+
+        # Crescente luminoso extra no fundo da iris
+        _cresc = np.exp(-((_dy + 3.4) / 2.4) ** 2) * np.exp(-(_dx / 6.0) ** 2)
+        _iris = _iris * (1.0 - 0.60 * _cresc[:, None]) \
+            + np.array([0.96, 0.68, 0.36]) * (0.60 * _cresc[:, None])
+
+        # Anel limbal escuro nitido na borda externa da iris
+        _limbus = ss(0.76, 0.96, _r_iris) * (1.0 - ss(1.00, 1.08, _r_iris))
+        _iris = _iris * (1.0 - 0.85 * _limbus[:, None]) \
+            + np.array([0.09, 0.035, 0.028]) * (0.85 * _limbus[:, None])
+
+        # Pupila nitida escura central
+        _p_mask = 1.0 - ss(0.68, 1.02, _r_pupil)
+        _iris = _iris * (1.0 - 0.94 * _p_mask[:, None]) \
+            + np.array([0.05, 0.02, 0.018]) * (0.94 * _p_mask[:, None])
+
+        # Mistura iris sobre esclera com borda antialiasada suave
+        _i_mask = 1.0 - ss(0.95, 1.06, _r_iris)
+        _eye_rgb = _sclera * (1.0 - _i_mask[:, None]) + _iris * _i_mask[:, None]
+
+        # Dois catchlights brilhantes (mesma direcao de luz em ambos os olhos)
+        _dx_l = _dx + 3.5
+        _dy_l = _dy - 2.2
+        _h1 = np.exp(-((_dx_l / 2.2) ** 2 + (_dy_l / 1.7) ** 2))
+        _dx_s = _dx - 3.0
+        _dy_s = _dy + 2.4
+        _h2 = np.exp(-((_dx_s / 1.3) ** 2 + (_dy_s / 1.05) ** 2))
+        _eye_rgb = _eye_rgb * (1.0 - 0.95 * _h1[:, None]) + np.array([1.0, 0.99, 0.97]) * (0.95 * _h1[:, None])
+        _eye_rgb = _eye_rgb * (1.0 - 0.82 * _h2[:, None]) + np.array([1.0, 0.94, 0.86]) * (0.82 * _h2[:, None])
+
+        # Aplica apenas na face frontal do olho (evita mexer em fundo interno Z < 92)
+        _front_e = ss(92.0, 105.0, _ez) * _f161
+        _ec161[:, :3] = _ec161[:, :3] * (1.0 - _front_e[:, None]) + _eye_rgb * _front_e[:, None]
+        write_acc(_ep161["attributes"]["COLOR_0"], np.clip(_ec161, 0.0, 1.0).astype("f4"))
+
+        # 2) m7 p7: cilio superior mais escuro/definido (espresso-preto suave)
+        _lp161 = g["meshes"][HEAD]["primitives"][7]
+        _lc161 = acc(_lp161["attributes"]["COLOR_0"]).astype("f8")
+        _lc161[:, :3] = _lc161[:, :3] * (1.0 - _f161) + np.array([0.045, 0.022, 0.028]) * _f161
+        write_acc(_lp161["attributes"]["COLOR_0"], _lc161.astype("f4"))
+
+        # 3) m7 p5: socket aquecido suave para casar com pele pessego-creme
+        _sk161 = g["meshes"][HEAD]["primitives"][5]
+        _sc161 = acc(_sk161["attributes"]["COLOR_0"]).astype("f8")
+        _sc161[:, :3] = _sc161[:, :3] * (1.0 - 0.55 * _f161) + np.array([0.88, 0.68, 0.60]) * (0.55 * _f161)
+        write_acc(_sk161["attributes"]["COLOR_0"], _sc161.astype("f4"))
+        print("FACE_ZERO14 luminous-amber-iris crisp-pupil dual-catchlights dark-lash")
+    if _f162:
+        # 1) Formato do rosto: bochecha mais cheia/doce + queixo em V-mochi sem quina
+        _sp162 = g["meshes"][HEAD]["primitives"][0]
+        _sv162 = acc(_sp162["attributes"]["POSITION"]).astype("f8")
+        _sx2 = _sv162[:, 0] * 1000.0
+        _sy2 = _sv162[:, 1] * 1000.0
+        _sz2 = _sv162[:, 2] * 1000.0
+        _sf2 = np.clip((_sz2 - 65.0) / 50.0, 0.0, 1.0)
+
+        # Enche suave a bochecha macia (y=1602..1624) p/ tirar aspecto murcho/estreito
+        _plump2 = np.exp(-((_sy2 - 1612.0) / 14.0) ** 2) * ss(22.0, 56.0, np.abs(_sx2))
+        _sv162[:, 0] += np.sign(_sv162[:, 0]) * 0.001 * _f162 * 4.2 * _plump2 * (0.45 + 0.55 * _sf2)
+
+        # Afina suavemente a ponta baixa do queixo e ergue quinas externas (V-mochi doce)
+        _t_ch2 = np.clip((1598.0 - _sy2) / 38.0, 0.0, 1.0) ** 1.35
+        _sv162[:, 0] *= (1.0 - 0.115 * _f162 * _t_ch2 * ss(8.0, 32.0, np.abs(_sx2)))
+        _lift_c2 = np.clip((1578.0 - _sy2) / 22.0, 0.0, 1.0) * ss(18.0, 44.0, np.abs(_sx2))
+        _sv162[:, 1] += 0.001 * _f162 * 2.8 * _lift_c2
+        write_acc(_sp162["attributes"]["POSITION"], _sv162.astype("f4"))
+
+        # Recompute smooth vertex normals (mesma convencao de winding de _I148)
+        _sn162 = np.zeros_like(_sv162)
+        _fn162 = np.cross(_sv162[_I148[:, 1]] - _sv162[_I148[:, 0]],
+                          _sv162[_I148[:, 2]] - _sv162[_I148[:, 0]])
+        for _k in range(3):
+            np.add.at(_sn162, _I148[:, _k], _fn162)
+        _sn162 /= np.maximum(np.linalg.norm(_sn162, axis=1, keepdims=True), 1e-9)
+        write_acc(_sp162["attributes"]["NORMAL"], _sn162.astype("f4"))
+
+        # 2) Olhos mais largos/amendoados e semicerrados (m7 p5 socket, p6 eye, p7 lash)
+        for _pi162 in (5, 6, 7):
+            _ep = g["meshes"][HEAD]["primitives"][_pi162]
+            _ev = acc(_ep["attributes"]["POSITION"]).astype("f8")
+            _xc_m = np.where(_ev[:, 0] >= 0.0, 0.0372, -0.0368)
+            _yc_m = 1.6363
+            # Alarga leve X (+5.5%) e calma levemente Y (-4%) p/ amendoa doce
+            _ev[:, 0] = _xc_m + (_ev[:, 0] - _xc_m) * (1.0 + 0.055 * _f162)
+            _ev[:, 1] = _yc_m + (_ev[:, 1] - _yc_m) * (1.0 - 0.04 * _f162)
+            if _pi162 == 7:
+                # Baixa leve o cilio superior p/ leitura semicerrada serena
+                _ev[:, 1] -= 0.0012 * _f162 * ss(1.6375, 1.6435, _ev[:, 1])
+            write_acc(_ep["attributes"]["POSITION"], _ev.astype("f4"))
+
+        # 3) Repinta m7 p6 (olho): faixa superior escura de cilio, cantos sem filete
+        #    branco, iris 11.6x8.1 encaixada sob a palpebra e catchlights brilhantes
+        _ep162 = g["meshes"][HEAD]["primitives"][6]
+        _ev162 = acc(_ep162["attributes"]["POSITION"]).astype("f8") * 1000.0
+        _ec162 = acc(_ep162["attributes"]["COLOR_0"]).astype("f8")
+        _ex2, _ey2, _ez2 = _ev162[:, 0], _ev162[:, 1], _ev162[:, 2]
+        _xc2 = np.where(_ex2 >= 0.0, 37.2, -36.8)
+        _yc2 = 1635.7
+        _dx2 = _ex2 - _xc2
+        _dy2 = _ey2 - _yc2
+
+        _r_ir2 = np.sqrt((_dx2 / 11.6) ** 2 + (_dy2 / 8.1) ** 2)
+        _r_pu2 = np.sqrt((_dx2 / 4.5) ** 2 + ((_dy2 - 0.1) / 4.1) ** 2)
+
+        # Esclera marfim suave + sombra forte sob palpebra + cantos rosados quentes
+        _scl2 = np.tile(np.array([0.955, 0.922, 0.916]), (len(_ev162), 1))
+        _lid_s2 = ss(1637.8, 1642.5, _ey2)
+        _scl2 = _scl2 * (1.0 - 0.56 * _lid_s2[:, None])             + np.array([0.52, 0.42, 0.45]) * (0.56 * _lid_s2[:, None])
+        _crn2 = ss(12.2, 20.5, np.abs(_dx2))
+        _scl2 = _scl2 * (1.0 - 0.72 * _crn2[:, None])             + np.array([0.84, 0.63, 0.58]) * (0.72 * _crn2[:, None])
+
+        # Iris castanho-ambar luminosa rica
+        _ty2 = np.clip((_dy2 + 8.1) / 16.2, 0.0, 1.0)
+        _w_l2 = np.clip(1.0 - _ty2 / 0.58, 0.0, 1.0) ** 1.15
+        _w_t2 = np.clip((_ty2 - 0.38) / 0.62, 0.0, 1.0) ** 1.05
+        _ir2 = np.array([0.40, 0.19, 0.10])[None, :] * np.clip(1.0 - _w_l2 - _w_t2, 0.0, 1.0)[:, None]             + np.array([0.86, 0.55, 0.27])[None, :] * _w_l2[:, None]             + np.array([0.11, 0.045, 0.03])[None, :] * _w_t2[:, None]
+        _cres2 = np.exp(-((_dy2 + 3.6) / 2.5) ** 2) * np.exp(-(_dx2 / 6.2) ** 2)
+        _ir2 = _ir2 * (1.0 - 0.62 * _cres2[:, None])             + np.array([0.97, 0.69, 0.37]) * (0.62 * _cres2[:, None])
+        _lmb2 = ss(0.76, 0.96, _r_ir2) * (1.0 - ss(1.00, 1.08, _r_ir2))
+        _ir2 = _ir2 * (1.0 - 0.88 * _lmb2[:, None])             + np.array([0.075, 0.03, 0.025]) * (0.88 * _lmb2[:, None])
+        _pu2 = 1.0 - ss(0.68, 1.02, _r_pu2)
+        _ir2 = _ir2 * (1.0 - 0.95 * _pu2[:, None])             + np.array([0.04, 0.018, 0.016]) * (0.95 * _pu2[:, None])
+
+        _im2 = 1.0 - ss(0.95, 1.06, _r_ir2)
+        _rgb2 = _scl2 * (1.0 - _im2[:, None]) + _ir2 * _im2[:, None]
+
+        # Faixa superior escura de cilio/palpebra (dá leitura grossa/serena da ref!)
+        _top_band = ss(1640.0, 1642.2, _ey2)
+        _rgb2 = _rgb2 * (1.0 - 0.88 * _top_band[:, None])             + np.array([0.055, 0.025, 0.03]) * (0.88 * _top_band[:, None])
+
+        # Dois catchlights brilhantes abaixo da faixa superior
+        _h1_2 = np.exp(-(((_dx2 + 3.6) / 2.2) ** 2 + ((_dy2 - 1.8) / 1.7) ** 2))
+        _h2_2 = np.exp(-(((_dx2 - 3.2) / 1.3) ** 2 + ((_dy2 + 2.6) / 1.05) ** 2))
+        _rgb2 = _rgb2 * (1.0 - 0.95 * _h1_2[:, None]) + np.array([1.0, 0.99, 0.97]) * (0.95 * _h1_2[:, None])
+        _rgb2 = _rgb2 * (1.0 - 0.84 * _h2_2[:, None]) + np.array([1.0, 0.94, 0.86]) * (0.84 * _h2_2[:, None])
+
+        _fe2 = ss(92.0, 105.0, _ez2) * _f162
+        _ec162[:, :3] = _ec162[:, :3] * (1.0 - _fe2[:, None]) + _rgb2 * _fe2[:, None]
+        write_acc(_ep162["attributes"]["COLOR_0"], np.clip(_ec162, 0.0, 1.0).astype("f4"))
+        print("FACE_ZERO15 almond-half-lid-eye top-lash-band plump-cheek V-mochi-chin")
     print("FACE_ZERO verts", len(_V148), "tris", len(_I148),
           "prims", len(_keep148), "w", _w148, "z", _z148,
           "morph", _dose148,

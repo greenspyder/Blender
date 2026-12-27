@@ -4689,3 +4689,14 @@ perfil 0,36%; ciclos c2/c5 retirada diff 1,21% frente/
 FAILURES 0. Residual: aba raiz frontal, disco sem anel
 completo, franja ainda pesada, sulco inferior ainda
 fraco, rosto ainda longo. Sem S25, 0.1 aberto.
+
+FACE_ZERO12+BUTT_CREASE5+FACE_ZERO13/14/15 (Gemini 9bba29f
+portado) sobre fefe734: rosto curto/redondo, mochi-oval,
+olho luminoso/amendoado, selo rosa; sulco inferior.
+GLB 5f2da551, gate dois sentidos cmp limpo (ZERO12/13/14/15=0
++BUTT_CREASE5=0 reproduz fefe734 aab87b9c; default=final).
+Peca original shaft_r 35,1 sem encolher, entrada max 110:
+funda 109,6 media 95,3 retirada 41,9 lateral 0,16.
+Diff base->final neutra 8,35% media 8,76% funda 9,39%
+opening 0,32%. Testes 7/7 FAILURES 0. Residual: franja
+pesada, aba raiz frontal, blush forte. Sem S25, 0.1 aberto.
