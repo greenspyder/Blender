@@ -4718,3 +4718,19 @@ perfil 0,38%; ciclos c2/c5 retirada diff 1,79% frente/
 FAILURES 0. Residual: aba raiz frontal, disco sem anel
 completo, franja ainda pesada nas laterais, sulco
 inferior ainda fraco. Sem S25, 0.1 aberto.
+
+FACE_ZERO17+BUTT_CREASE7 sobre e192457: laterais do cabelo
+sobem/afunilam (massa baixa |x|>52), blush difuso, mandibula
+afina leve; dobra inferior das nadegas recua forte em curva
+suave, bandas partem lateral, sulco central/frente fora.
+Dose forte 1,0 julgada (0,6/1,0/1,4 fracas com mascara velha,
+2,2 pontas de franja rejeitada). GLB d3801430, gate dois
+sentidos cmp limpo (default=final; HF_FACE_ZERO17=0+
+HF_BUTT_CREASE7_DOSE=0 reproduz e192457 7c3aa883). Peca
+original shaft_r 35,1 sem encolher, entrada max 110: funda
+109,6 media 95,3 retirada 41,9 lateral 0,16. Diff neutra
+1,04% media 1,46% funda 1,24% opening tras 0,25% perfil
+0,35%; ciclos c2/c5 retirada diff 1,24% frente/2,18% perfil
+(baba/jitter, sem acumulo); testes 7/7 FAILURES 0. Residual:
+aba raiz frontal, disco sem anel completo, sulco inferior
+ainda fraco. Sem S25, 0.1 aberto.
