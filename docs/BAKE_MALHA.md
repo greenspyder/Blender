@@ -4871,3 +4871,25 @@ xray 2,63% opening tras 0,15% perfil 0,27%; ciclos c2/c5 sem
 acumulo; testes 7/7 FAILURES 0. Residual: aba raiz frontal,
 disco sem anel completo, ponta central da franja, boca mancha,
 prateleira/maos opening, domo raio-X. Sem S25, 0.1 aberto.
+
+REBUILD_ZERO v3 sobre 5fdd007 (Lucas: "Ta tudo destruido faca
+do 0"; sem dose empilhada, desenho unico redesenhado no mesmo
+bloco): queixo/mandibula afunilam em curva unica c/ maca max
+preservada, franja sem ponta central (borda em arco continuo,
+entalhes rasos), laterais mais curtas/afuniladas, blush sem
+faixa rosa, linha da boca estreita/definida, nadegas topo
+recolhe em curva larga + dobra inferior definida campo unico.
+Dose 0,6/1,0/1,4 bakeadas+renderizadas Godot real; 1,0 julgada
+(0,6 menor; 1,4 rosto fino/franja alta). GLB 5533fa50, gate
+dois sentidos cmp limpo (default=final; HF_REBUILD_ZERO=0
+reproduz 2225729 65246ee9). Peca original sem encolher,
+entrada max 110: funda 109,5 media 95,2 retirada 41,7
+lateral 0,02 shaft_r ~35,8 funda. Diff vs 5fdd007 neutra
+3,00% media 4,92% funda 5,07% retirada perfil 4,57% xray
+2,25% opening tras 0,10% perfil 0,28%; ciclos c2/c5 retirada
+diff 0,77% frente/2,05% perfil (baba/jitter, sem acumulo);
+testes 7/7 FAILURES 0. Residual: aba raiz frontal cobre
+metade do rosto media/funda, disco sem anel labial completo,
+boca ainda mancha, blush forte no contato, opening
+prateleira/maos garra, domo raio-X nao desce. Sem S25,
+0.1 aberto.
