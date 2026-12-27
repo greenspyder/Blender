@@ -11617,6 +11617,45 @@ if E("FACE_FRINGE_STRAND2", 1.0):
               round(float((_mm136[:,1]-_orig136[:,1]).max()),1),
               "dx_max", round(float(np.abs(_mm136[:,0]-_orig136[:,0]).max()),1))
 
+
+# FACE_FRINGE_LIFT (2026-12-27 rosto-forma13 sobre 03b5c97,
+# Lucas: franja, formato bonito/convincente). Defeito base
+# folha: franja pesada reta cobrindo sobrancelha/topo do
+# olho, placa perfil, disco media/funda, boca pequena.
+# Variantes placa FACE_FORM13 renderizadas e rejeitadas
+# (quase iguais, bochecha rosa projetando). Medido 03b5c97
+# (f54a74fe): borda franja prim0 y1640-1656 z125-131 sobre
+# olho y1628-1649 e brow y1654-1661; referencia franja
+# acima da sobrancelha, olho/brow legiveis. Silhueta cabelo
+# malha fonte; contato runtime. Borda sobe em arco continuo
+# (centro mais, laterais menos, pontas preservadas pelo
+# relevo STRAND2), massa alta acompanha suave; pele/olho/
+# boca.fonte/queixo intocados, sem testa larga (laterais
+# fechadas). HF_FACE_FRINGE_LIFT=0 reproduz 03b5c97
+# (f54a74fe). Dose: HF_FACE_FRINGE_LIFT_MM.
+if E("FACE_FRINGE_LIFT", 1.0):
+    _lift137 = E("FACE_FRINGE_LIFT_MM", 12.0)
+    _mp137 = g["meshes"][HAIRF]["primitives"][0]
+    _mm137 = acc(_mp137["attributes"]["POSITION"]).astype(
+        np.float64) * 1000.0
+    _orig137 = _mm137.copy()
+    _ax137 = np.abs(_orig137[:, 0])
+    _y137 = _orig137[:, 1]
+    _band137 = (ss(1628.0, 1650.0, _y137)
+                * (1.0 - ss(1682.0, 1745.0, _y137))
+                * (1.0 - ss(58.0, 86.0, _ax137))
+                * ss(72.0, 100.0, _orig137[:, 2]))
+    _arc137 = 1.0 - 0.45 * ss(18.0, 62.0, _ax137)
+    _mm137[:, 1] += _lift137 * _arc137 * _band137
+    _mm137[:, 2] -= 0.25 * _lift137 * _arc137 * _band137
+    write_acc(_mp137["attributes"]["POSITION"],
+              (_mm137 / 1000.0).astype("f4"))
+    _recompute_normals101(_mp137)
+    print("FACE_FRINGE_LIFT moved",
+          int((np.abs(_mm137 - _orig137).max(1) > 0.5).sum()),
+          "dy_max", round(float((_mm137[:, 1]
+                                 - _orig137[:, 1]).max()), 1))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

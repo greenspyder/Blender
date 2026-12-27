@@ -4185,3 +4185,22 @@ retirada 45,9 lateral 0,02 dobra 90/2,48 shaft_r
 perfil, disco sem anel labial, aba pontuda, pontos sob
 olho, boca repouso pequena, slab sob mandibula. Sem
 S25, 0.1 aberto, nao perfeito.
+
+FACE_FRINGE_LIFT (2026-12-27 rosto-forma13 sobre 03b5c97,
+Lucas: franja, formato bonito/convincente). Defeito base:
+franja pesada reta cobrindo sobrancelha/topo do olho, placa
+perfil, disco media/funda, boca pequena. Variantes placa
+FACE_FORM13 rejeitadas (quase iguais). Medido 03b5c97
+(f54a74fe): borda franja y1640-1656 sobre olho y1628-1649
+e brow y1654-1661. Bloco final: borda sobe arco lift12
+centro, laterais menos; pele/olho/boca.fonte intocados.
+Variantes: 8 sutil, 17 testa larga rejeitadas, 12 julgada:
+brow/testa legiveis, olho simetrico. Diff>12 neutra frente
+1,79% perfil 0,95% 3-4 1,64%, media frente 2,92%, funda
+frente 2,83%, retirada 0,89%, raio-X 0,32%, opening 0,00%.
+GLB a9320e9f; gate A=0,22 rebake default byte-identico e
+HF_FACE_FRINGE_LIFT=0 reproduz f54a74fe (03b5c97). Medidas
+funda 151,0 media 104,7 retirada 45,9 lateral 0,02 dobra
+90/2,48 shaft_r 28,53, testes 7/7 FAILURES 0. Residual:
+placa perfil, disco sem anel, pontos sob olho, boca
+pequena, slab sob mandibula. Sem S25, 0.1 aberto.
