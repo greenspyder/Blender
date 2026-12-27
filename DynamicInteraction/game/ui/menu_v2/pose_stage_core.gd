@@ -635,6 +635,7 @@ var _front_outline: Dictionary = {} ## outline frontal boca/clavicula/peitos/mao
 var _opening_amt := 0.0
 var _male_finger_base := {} ## rot base dos dedos dele (curl do palco)
 var _male_phys_base := {} ## 0.0.5dr base absoluta tronco/perna dele p/ fisica sem acumular
+var _brow_seg_base := {} ## base absoluta dos segmentos de sobrancelha (reacao sem acumular)
 ## Deslocamento do male_track (amazon/boner) neste frame: sem somar
 ## isto, reaplicar a profundidade manual apagava o acompanhamento.
 var _piece_track_offset := Vector3.ZERO
@@ -5227,9 +5228,22 @@ func _update_contact_physics(delta: float) -> void:
 		for bi in _skeleton.get_bone_count():
 			var bname := _skeleton.get_bone_name(bi)
 			if bname.begins_with("DEF-brow.B."):
-				var bq := _skeleton.get_bone_pose_rotation(bi)
-				_skeleton.set_bone_pose_rotation(bi,
-					bq * Quaternion(Vector3.RIGHT, -0.10 * react))
+				# Segmentos .001+ nao sao regravados pelo drive
+				# (sample so reseta a raiz DEF-brow.B.L/R): somar
+				# q*delta a cada quadro acumulava ~0,02 rad/frame
+				# e arrastava nariz/pele em X sobre o rosto a cada
+				# penetracao (Lucas 2026-12-27). Segmento aplica
+				# absoluto da base capturada; raiz compoe sobre o
+				# drive fresco (olhar/sobrancelha autorados).
+				var delta_q := Quaternion(Vector3.RIGHT, -0.10 * react)
+				if bname == "DEF-brow.B.L" or bname == "DEF-brow.B.R":
+					_skeleton.set_bone_pose_rotation(bi,
+						_skeleton.get_bone_pose_rotation(bi) * delta_q)
+				else:
+					if not _brow_seg_base.has(bname):
+						_brow_seg_base[bname] = _skeleton.get_bone_pose_rotation(bi)
+					_skeleton.set_bone_pose_rotation(bi,
+						(_brow_seg_base[bname] as Quaternion) * delta_q)
 		var hi2 := _skeleton.find_bone("DEF-spine.006")
 		if hi2 >= 0:
 			var hq2 := _skeleton.get_bone_pose_rotation(hi2)
