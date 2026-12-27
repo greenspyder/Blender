@@ -6071,16 +6071,19 @@ void fragment() {
 	var mat := ShaderMaterial.new()
 	mat.shader = sh
 	mat.render_priority = 7
-	# Baba-xray3 2026-12-27 sobre 7554e9a: piso 0,15 sumia no
-	# perfil (peca seca, so fio); alfa 0,60 + piso 0,30 le camada
-	# translucida em volta sem lavar cinza (0,7 renderizada leu
-	# leitosa na glande). SALIVA_SHELL_A=0.36/SALIVA_SHELL_FLOOR=0.15 volta.
+	# Selo-original2 2026-12-27 sobre ac74b23: peca tamanho
+	# original (shaft_r 35,1) + alfa 0,60/piso 0,30/espessura
+	# 2,2 mm lia tubo cinza solido cobrindo a peca na retirada
+	# frente/perfil/3-4. Variantes renderizadas: shell0 seca,
+	# A 0,18/0,05/1,2 mm camada quase some, B 0,28/0,10/1,6 mm
+	# camada translucida legivel na borda/brilho sem lavar a cor
+	# original. SALIVA_SHELL_A=0.60/FLOOR=0.30/THICK=0.0022 volta.
 	var _sa_env := OS.get_environment("SALIVA_SHELL_A")
-	mat.set_shader_parameter("alpha", float(_sa_env) if _sa_env != "" else 0.60)
+	mat.set_shader_parameter("alpha", float(_sa_env) if _sa_env != "" else 0.28)
 	var _sf_env := OS.get_environment("SALIVA_SHELL_FLOOR")
-	mat.set_shader_parameter("floor_a", float(_sf_env) if _sf_env != "" else 0.30)
+	mat.set_shader_parameter("floor_a", float(_sf_env) if _sf_env != "" else 0.10)
 	var _st_env := OS.get_environment("SALIVA_SHELL_THICK")
-	mat.set_shader_parameter("thick", float(_st_env) if _st_env != "" else 0.0022)
+	mat.set_shader_parameter("thick", float(_st_env) if _st_env != "" else 0.0016)
 	_saliva_shell_mats.append(mat)
 	return mat
 

@@ -4609,3 +4609,13 @@ interno; entrada maxima 110 (funda 109,6 media 95,3
 retirada 41,9, shaft_r 35,1 original vs 28,6 antes).
 Residual: selo/disco e aba da raiz com peca original,
 olho bravo, franja pesada. Sem S25, 0.1 aberto.
+
+**SALIVA_SHELL original (2026-12-27 sobre ac74b23):** peca tamanho
+original shaft_r 35,1, entrada maxima 110 (funda 109,6 media 95,3
+retirada 41,9). Camada de baba alfa 0,60/piso 0,30/2,2mm lia tubo
+cinza solido na retirada; variantes shell0/A 0,18/0,05/1,2mm/B
+0,28/0,10/1,6mm renderizadas, B julgada (camada translucida legivel
+sem lavar a cor original). GLB intocado 6d1f30d5, gate rebake A=0,22
+cmp limpo; ciclos c2/c5 diff 1,1/1,2%; testes 7/7 FAILURES 0.
+Residual: aba raiz frontal, disco sem anel completo, olho bravo,
+franja pesada, sulco inferior fraco. Sem S25, 0.1 aberto.
