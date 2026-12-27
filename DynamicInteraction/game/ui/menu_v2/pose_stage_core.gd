@@ -6051,7 +6051,7 @@ void fragment() {
 	float fres = pow(1.0 - abs(dot(normalize(NORMAL), normalize(VIEW))), 2.0);
 	ALBEDO = vec3(0.90, 0.97, 1.0);
 	EMISSION = vec3(0.35, 0.48, 0.58) * (0.25 + 0.75 * fres);
-	ALPHA = alpha * wet * (0.35 + 0.65 * fres);
+	ALPHA = alpha * wet * (0.15 + 0.85 * fres);
 	ROUGHNESS = 0.05;
 	SPECULAR = 1.0;
 }
@@ -6117,6 +6117,7 @@ render_mode depth_test_disabled, depth_draw_never, cull_back, diffuse_lambert_wr
 uniform vec3 entry = vec3(0.0);
 uniform vec3 axis = vec3(0.0, 0.0, 1.0);
 uniform float alpha = 0.80;
+uniform float rim = 1.0;
 varying vec3 world_pos;
 void vertex() {
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -6127,9 +6128,20 @@ void fragment() {
 	}
 	float fres = pow(1.0 - abs(dot(normalize(NORMAL), normalize(VIEW))), 2.0);
 	vec3 col = mix(vec3(0.42, 0.22, 0.17), vec3(0.85, 0.52, 0.40), 0.35 + 0.65 * fres);
+	float a = alpha * (0.55 + 0.45 * fres);
+	if (rim > 0.001) {
+		// Contorno da peca real no raio-X (2026-12-27): o fresnel
+		// antigo clareava a borda e o trecho inserido lia blob
+		// salmon sem silhueta na bochecha/pescoco. Borda escura
+		// quente + centro mais translucido le a curva descendo
+		// como no exemplo, sem cordao procedural. XRAY_RIM=0 volta.
+		float edge = pow(fres, 1.5);
+		col = mix(vec3(0.62, 0.36, 0.28), vec3(0.23, 0.10, 0.08), edge * rim);
+		a = alpha * mix(0.20, 1.0, edge * rim + (1.0 - rim) * 0.55);
+	}
 	ALBEDO = col;
 	EMISSION = col * 0.35;
-	ALPHA = alpha * (0.55 + 0.45 * fres);
+	ALPHA = a;
 	ROUGHNESS = 0.9;
 }
 """
@@ -6138,6 +6150,8 @@ void fragment() {
 	mat.render_priority = 6
 	var _xa_env := OS.get_environment("XRAY_REAL_A")
 	mat.set_shader_parameter("alpha", float(_xa_env) if _xa_env != "" else 0.80)
+	var _xr_env := OS.get_environment("XRAY_RIM")
+	mat.set_shader_parameter("rim", float(_xr_env) if _xr_env != "" else 1.0)
 	if not _canal_state.is_empty():
 		mat.set_shader_parameter("entry", _canal_state.get("entry", Vector3.ZERO))
 		mat.set_shader_parameter("axis", (_canal_state.get("axis", _piece_axis) as Vector3).normalized())
