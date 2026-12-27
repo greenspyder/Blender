@@ -12244,6 +12244,10 @@ if E("FACE_ZERO", 1.0):
     # Lucas 12:55: "rosto ta meio gordinho demais" -- afina bochecha/
     # terco inferior sem voltar magro/quadrado (testa preservada).
     _t149 = E("FACE_ZERO_THIN", 0.22)
+    # FACE_ZERO3: olho menos bravo (sobrancelha/cilio arco suave),
+    # nariz sem mustache (cor narina/ponta mais leve), boca sem
+    # ponto branco (dentes/mouth recuam). =0 reproduz 2a5529d.
+    _f150 = E("FACE_ZERO3", 1.0)
     _z148 = E("FACE_ZERO_Z", 0.0)
     _keys148 = np.array([
         [1540, 14, 58, 26], [1550, 34, 66, 44], [1560, 52, 70, 54],
@@ -12251,6 +12255,13 @@ if E("FACE_ZERO", 1.0):
         [1620, 78, 70, 52], [1635, 72, 68, 50], [1650, 68, 66, 48],
         [1665, 63, 63, 46], [1685, 56, 59, 42], [1705, 46, 54, 36],
         [1725, 32, 48, 28], [1745, 16, 42, 18]], float)
+
+    if _f150:
+        # prateleira horizontal da bochecha: suaviza degrau de
+        # largura y1605/1620 sem afinar testa/queixo
+        _keys148[5, 1] -= 3.0 * _f150
+        _keys148[6, 1] -= 2.0 * _f150
+        _keys148[4, 1] += 1.5 * _f150
 
     def _ring148(y):
         ks = _keys148
@@ -12355,7 +12366,8 @@ if E("FACE_ZERO", 1.0):
     _C148 = _C148 * (1 - 0.45 * _nt148[:, None]) \
         + np.array([0.99, 0.52, 0.50]) * (0.45 * _nt148[:, None])
     # pesos: cabeca 6 + mandibula 52 no terco inferior frontal
-    _wj148 = 0.55 * ss(1605.0, 1560.0, _y148) * (0.35 + 0.65 * _front148)
+    _wj148 = (0.55 - 0.20 * _f150) * ss(1605.0, 1560.0, _y148) \
+        * (0.35 + 0.65 * _front148)
     _J148 = np.tile(np.array([6, 52, 0, 0], dtype=np.uint8), (len(_V148), 1))
     _W148 = np.stack([1 - _wj148, _wj148,
                       np.zeros(len(_V148)), np.zeros(len(_V148))], 1)
@@ -12406,6 +12418,65 @@ if E("FACE_ZERO", 1.0):
         write_acc(_bp149["attributes"]["POSITION"],
                   _bv149.astype("f4"))
         print("FACE_ZERO2 brow inner raise mm", 7.0 * _f149)
+    if _f150:
+        # sobrancelha: dentro sobe mais, fora desce leve = arco
+        # suave, sem V de brava; cilio idem (canto interno sobe)
+        _bp150 = g["meshes"][HEAD]["primitives"][-1]
+        _bv150 = acc(_bp150["attributes"]["POSITION"]).astype("f8")
+        _bv150[:, 1] += _f150 * (
+            0.005 * np.exp(-(_bv150[:, 0] / 0.022) ** 2)
+            - 0.0025 * ss(0.030, 0.055, np.abs(_bv150[:, 0])))
+        write_acc(_bp150["attributes"]["POSITION"],
+                  _bv150.astype("f4"))
+        _lp150 = g["meshes"][HEAD]["primitives"][-2]
+        _lv150 = acc(_lp150["attributes"]["POSITION"]).astype("f8")
+        _lv150[:, 1] += _f150 * (
+            0.0015 * np.exp(-((np.abs(_lv150[:, 0]) - 0.014)
+                              / 0.012) ** 2)
+            - 0.001 * ss(0.038, 0.058, np.abs(_lv150[:, 0])))
+        write_acc(_lp150["attributes"]["POSITION"],
+                  _lv150.astype("f4"))
+        # ponto branco na boca: dentes(1)/mouth(2) recuam 8/5mm
+        for _pi150, _dz150 in ((1, 0.008), (2, 0.005)):
+            _pp150 = g["meshes"][HEAD]["primitives"][_pi150]
+            _pv150 = acc(_pp150["attributes"]["POSITION"]).astype("f8")
+            _pv150[:, 2] -= _f150 * _dz150
+            write_acc(_pp150["attributes"]["POSITION"],
+                      _pv150.astype("f4"))
+        # ponto branco = boca.fonte (sonda hide=boca some, teeth
+        # nao): tinge verts claros de rosa labial, sem mover
+        for _m150 in g["meshes"]:
+            if _m150.get("name") == "boca.fonte":
+                _cp150 = _m150["primitives"][0]
+                _cc150 = acc(_cp150["attributes"]["COLOR_0"]).astype("f8")
+                _lum150 = _cc150[:, :3].mean(1)
+                _sel150 = np.clip((_lum150 - 0.55) / 0.45, 0, 1) * _f150
+                _cc150[:, :3] = _cc150[:, :3] * (1 - 0.75 * _sel150[:, None]) \
+                    + np.array([0.90, 0.38, 0.42]) * (0.75 * _sel150[:, None])
+                write_acc(_cp150["attributes"]["COLOR_0"],
+                          _cc150.astype("f4"))
+                # labio fonte protrui 6mm da superficie limpa e
+                # le ponto branco: recua so a frente (z>110)
+                _vp150 = acc(_cp150["attributes"]["POSITION"]).astype("f8")
+                _front150 = np.clip((_vp150[:, 2] - 0.110) / 0.024, 0, 1)
+                _vp150[:, 2] -= _f150 * 0.006 * _front150
+                write_acc(_cp150["attributes"]["POSITION"],
+                          _vp150.astype("f4"))
+                print("FACE_ZERO3 boca.fonte tint verts",
+                      int((_sel150 > 0.1).sum()))
+        # ponto branco e highlight especular do material skin.lips
+        # (specular 0.8/rough 0.72) no centro do labio: mata o
+        # brilho sem mover/recolorir a boca
+        for _mat150 in g["materials"]:
+            if _mat150.get("name") == "skin.lips":
+                _mat150["pbrMetallicRoughness"]["roughnessFactor"] = \
+                    0.72 + 0.26 * _f150
+                _sp150 = _mat150.get("extensions", {}).get(
+                    "KHR_materials_specular")
+                if _sp150 is not None:
+                    _sp150["specularFactor"] = 0.8 * (1.0 - 0.9 * _f150)
+                print("FACE_ZERO3 skin.lips specular off")
+        print("FACE_ZERO3 brow/lash soft, nose light, teeth back")
     print("FACE_ZERO verts", len(_V148), "tris", len(_I148),
           "prims", len(_keep148), "w", _w148, "z", _z148,
           "morph", _dose148,

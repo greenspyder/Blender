@@ -4491,3 +4491,19 @@ c2/c5 diff 0,3-1,4%, opening diff 0,00%, testes 7/7.
 Residual: ponto branco na boca, nariz fraco/mustache leve,
 olho ainda bravo, franja capacete, raiz em abas no perfil,
 disco sem anel completo. Sem S25, 0.1 aberto.
+
+**FACE_ZERO3 (2026-12-27):** residual da FACE_ZERO2 atacado na
+fonte: ponto branco da boca era o labio fonte protrui 6mm da
+superficie limpa (sonda hide=boca/skin.lips some, teeth nao) --
+frente da boca.fonte recua 6mm, cor rosa mais fundo, specular
+do skin.lips morto; sobrancelha/cilio arco suave (dose forte
+2,5 virou linha brava, rejeitada); nariz narina/ponta mais
+leve (mustache); peso mandibula 0,55->0,35 e degrau de largura
+y1605/1620 suavizado (prateleira bochecha). GLB 08acaa4a;
+rebake A=0,22 byte-identico cmp limpo e HF_FACE_ZERO3=0
+reproduz 19543a66 (2a5529d) cmp limpo -- gate dois sentidos.
+Funda 89,9 media 84,4 retirada 37,1 lateral 0,14; ciclos
+c2/c5 diff 1,4-1,8% sem acumulo; testes 7/7 FAILURES 0.
+Residual: olho ainda bravo/semicerrado, franja capacete,
+disco sem anel completo, raiz em abas perfil. Sem S25, 0.1
+aberto.
