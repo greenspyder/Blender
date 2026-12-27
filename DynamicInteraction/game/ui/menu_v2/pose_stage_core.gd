@@ -5934,7 +5934,8 @@ func _apply_xray() -> void:
 		mat.cull_mode = BaseMaterial3D.CULL_BACK
 		# Alfa menor que os 0,32 antigos: tubo e contorno da
 		# garganta, nao placa sobre a peca.
-		mat.albedo_color = Color(1.0, 0.45, 0.92, 0.20)
+		var _xa_env := OS.get_environment("XRAY_CANAL_A")
+		mat.albedo_color = Color(1.0, 0.45, 0.92, float(_xa_env) if _xa_env != "" else 0.10)
 		mat.no_depth_test = true
 		mat.render_priority = 4
 	else:
@@ -5973,7 +5974,9 @@ func _apply_xray_piece() -> void:
 	ghost.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var mat := StandardMaterial3D.new()
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.albedo_color = Color(0.05, 0.78, 0.74)
+	var _xg_env := OS.get_environment("XRAY_GHOST_A")
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.albedo_color = Color(0.35, 0.85, 0.82, float(_xg_env) if _xg_env != "" else 0.8)
 	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	mat.no_depth_test = true
 	mat.render_priority = 6
@@ -6016,11 +6019,14 @@ func _xray_tube_mesh() -> ArrayMesh:
 	var length := clampf(depth, 0.02, 0.18)
 	var rings := 32
 	var sides := 8
-	var rad := 0.009
+	var _xr_env := OS.get_environment("XRAY_RAD_MM")
+	var rad := (float(_xr_env) if _xr_env != "" else 5.5) / 1000.0
 	var verts := PackedVector3Array()
 	var idx := PackedInt32Array()
 	for i in rings:
-		var s := length * float(i) / float(rings - 1)
+		var _xe_env := OS.get_environment("XRAY_EXT_MM")
+		var _ext := (float(_xe_env) if _xe_env != "" else 35.0) / 1000.0
+		var s := -_ext + (length + _ext) * float(i) / float(rings - 1)
 		var curve: Array = _garganta_curve(s, length)
 		var phi := float(curve[2])
 		var center := entry + axis * float(curve[0]) - upv * float(curve[1])

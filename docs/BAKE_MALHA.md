@@ -4421,3 +4421,31 @@ shaft_r funda 28,63 jitter, ciclos skin.face.003 mean
 Residual: triangulo boca, nariz barra, queixo fraco,
 placa do perfil, disco sem anel, pontos sob olho.
 Sem S25, 0.1 aberto.
+
+**FACE_JAW_TUCK (2026-12-27 rosto-default4 sobre 63a4b48):**
+rosto estranho por default, residual queixo/mandibula --
+fragmentos pretos/cinza sob a mandibula no perfil neutra/
+media/funda/retirada e laterais de frente, queixo z124
+contra boca z142. Dono hidesurf pos-drive: sem
+skin.face.004 (726 verts) fragmentos somem nas 4 fases =
+casca sobreposta vazando. Bloco final recolhe a .004 pra
+dentro (x*0,82, z rumo a 35, y+10) + pad central de queixo
++6mm na .003 sem alargar lados (chin0 so tuck e chin10
+renderizados; 6 julgada). Runtime na mesma rodada: saliva
+deixa de ser escondida pelo _retire_mouth_standins (peca
+seca/sem fio -- Lucas pediu molhada + fios de baba apos
+remocao; gloss alpha por canal saliva, ponte/gota/pescoco
+visiveis no loop ciclos 2/5) e raio-X cordao 9->5,5mm
+raio, alfa 0,8, extensao 35mm ate a boca, veu canal
+0,20->0,10 (cordao grosso desconectado nao lia igual ao
+exemplo). Diff>12 neutra perfil 0,54%, media/funda/
+retirada ~1,4-1,6%, xray 8,29%, opening 0,00%. GLB
+12e61cb1; rebake A=0,22 byte-identico cmp limpo e
+HF_FACE_JAW_TUCK=0 reproduz 5b617c8a (63a4b48) cmp limpo.
+Medidas funda 151,0 media 104,7 (t1,17) retirada 45,9
+lateral 0,02 dobra 90/2,48 shaft_r 28,63 jitter, ciclos
+skin.face.003 mean 0,106/max 5,1mm sem acumulo, testes
+7/7 FAILURES 0. Residual: triangulo boca, nariz barra,
+placa do perfil, disco sem anel, pontos sob olho, gloss
+molhado ainda discreto no perfil, cordao X segue desenho
+esquematico nao a peca. Sem S25, 0.1 aberto.

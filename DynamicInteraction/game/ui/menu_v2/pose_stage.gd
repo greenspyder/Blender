@@ -208,13 +208,11 @@ func _retire_mouth_standins() -> void:
 	for pad in _lip_pads:
 		if pad != null:
 			pad.visible = false
-	for drop in _saliva:
-		if drop != null:
-			drop.visible = false
-	# Saliva: esferas e ponte sao o espinho (folha varA: V branco
-	# sob a haste); com selo na fonte, saliva runtime sai inteira.
-	if _saliva_mesh_mi != null:
-		_saliva_mesh_mi.visible = false
+	# Saliva NAO sai: Lucas 2026-12-27 pediu peca molhada apos a
+	# penetracao e fios de baba boca->peca apos a remocao. O
+	# retire escondia gloss/ponte/gota/pescoco todo frame (peca
+	# seca, sem fio); quem era espinho era a esfera _saliva[1],
+	# ja desligada no update. Ponte/gota seguem contato runtime.
 
 
 ## Fisica de contato da mandibula (V4): alvo = abertura autorada
@@ -2378,8 +2376,11 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		var exit_gloss := _saliva[0].material_override as StandardMaterial3D
 		exit_saliva.albedo_color.a = lerpf(0.018, 0.038, wet_exit) * (0.6 + 0.4 * _phys_value("saliva", 0.5)) # 0.0.5p multiplicador restaurado
 		exit_saliva.emission_energy_multiplier = lerpf(0.010, 0.030, wet_exit)
-		exit_gloss.albedo_color.a = lerpf(0.020, 0.038, wet_exit) # olhos21: filme sem placa cinza
-		exit_gloss.emission_energy_multiplier = lerpf(0.008, 0.020, wet_exit)
+		exit_gloss.albedo_color.a = 0.04 + 0.15 * _phys_value("saliva", 0.5) * (0.45 + 0.55 * wet_exit) # Lucas 2026-12-27: molhada legivel
+		exit_gloss.emission_energy_multiplier = lerpf(0.02, 0.06, wet_exit)
+		var exit_gloss2 := _saliva[4].material_override as StandardMaterial3D
+		exit_gloss2.albedo_color.a = 0.03 + 0.12 * _phys_value("saliva", 0.5) * (0.45 + 0.55 * wet_exit)
+		exit_gloss2.emission_energy_multiplier = lerpf(0.015, 0.05, wet_exit)
 		var lub := clampf(float(_canal_state.get("lubrication", 0.15)), 0.0, 1.0)
 		# 0.0.5c: saliva/fluido sao canais fisicos (contato+gravidade),
 		# nao fase autorada: molhado segue o canal, queda segue fluido.
@@ -2393,7 +2394,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# 5edcd3fc t4.4 s) — brilho ganha o termo da retirada.
 		var gloss_len := 0.085 + 0.045 * shallow + 0.015 * wet_exit
 		_saliva[0].global_transform = Transform3D(
-			Basis(side * 0.0016, upv * 0.0009, axis * gloss_len * 0.32), # olhos21: fio de brilho, sem oval cinza
+			Basis(side * 0.0040, upv * 0.0020, axis * gloss_len * 0.32), # olhos21: fio de brilho, sem oval cinza
 			ring_c - axis * (0.105 + gloss_len * 0.4) + upv * (ring_r * 0.18) + cam_radial * (ring_r * 0.80))
 		# 1: fio escorrendo do labio inferior pela haste (estica na retirada)
 		# Camada 2: fio mais grosso e mais curto — liga o labio a gota
@@ -2513,7 +2514,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			ring_c - axis * (0.010 + bridge_len * 0.5) + cam_radial * (ring_r * 0.92) - upv * (ring_r * 0.38))
 		# 4: segunda faixa de brilho molhado, lado inferior da haste
 		_saliva[4].global_transform = Transform3D(
-			Basis(side * 0.0015, upv * 0.0009, axis * gloss_len * 0.28), # olhos21
+			Basis(side * 0.0035, upv * 0.0018, axis * gloss_len * 0.28), # olhos21
 			ring_c - axis * (0.085 + gloss_len * 0.35) - upv * (ring_r * 0.30) + cam_radial * (ring_r * 0.86))
 		# Gota pendente + pescoco (_saliva[2]/[5], saliva-still):
 		# o fio do queixo por fase sai; entra a gota que forma no

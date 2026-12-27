@@ -12161,6 +12161,70 @@ if E("FACE_BLUSH3", 1.0):
               "amax", round(float(_a146.max()), 3))
 
 
+# FACE_JAW_TUCK (2026-12-27 rosto-default4 sobre 63a4b48,
+# Lucas: rosto estranho por default, formato bonito e
+# convincente; residual nomeado queixo/mandibula).
+# Defeito base folha/zoom: fragmentos pretos/cinza sob a
+# mandibula no perfil neutra/media/funda/retirada e nas
+# laterais inferiores de frente, queixo recuado 17mm atras
+# do labio (z124 y1550-60 contra boca z142) com slab plano.
+# Dono provado hidesurf pos-drive: sem skin.face.004 os
+# fragmentos somem nas quatro fases e o queixo le limpo --
+# casca sobreposta (726 verts, y1537-1601) vazando abaixo/
+# atras da skin.face.003. Silhueta/topologia = malha fonte/
+# bake, nao remendo; selo/bochecha seguem contato runtime,
+# boca.fonte/olho/nariz/cabelo intocados, queixo centro sem
+# alargar lados. Recolhe a .004 pra dentro (x*0,82, z rumo
+# a 35, y+10 abaixo de y1585) + pad central de queixo na
+# .003. HF_FACE_JAW_TUCK=0 reproduz 63a4b48 (5b617c8a).
+if E("FACE_JAW_TUCK", 1.0):
+    _dose147 = E("FACE_JAW_TUCK_DOSE", 1.0)
+    _chin147 = E("FACE_JAW_TUCK_CHIN", 6.0)
+    for _mp147 in g["meshes"][HEAD]["primitives"]:
+        _mn147 = g["materials"][_mp147["material"]].get(
+            "name", "") if "material" in _mp147 else ""
+        if _mn147 not in ("skin.face.003", "skin.face.004"):
+            continue
+        _p147 = acc(_mp147["attributes"]["POSITION"]).astype(
+            np.float64) * 1000.0
+        _orig147 = _p147.copy()
+        if _mn147 == "skin.face.004":
+            _w147 = _dose147 * (1.0 - ss(1585, 1605, _p147[:, 1]))
+            _p147[:, 0] *= (1.0 - 0.18 * _w147)
+            _p147[:, 2] += _w147 * (35.0 - _orig147[:, 2]) * 0.35
+            _p147[:, 1] += _w147 * 10.0
+        else:
+            _g147 = np.exp(-0.5 * ((_p147[:, 0] / 20.0) ** 2
+                                   + ((_p147[:, 1] - 1558.0) / 16.0) ** 2))
+            _g147 *= ss(85, 110, _p147[:, 2])
+            _p147[:, 2] += _chin147 * _g147
+        _disp147 = np.linalg.norm(_p147 - _orig147, axis=1)
+        _p2147 = _p147 / 1000.0
+        write_acc(_mp147["attributes"]["POSITION"],
+                  _p2147.astype("f4"))
+        if "indices" in _mp147 and "NORMAL" in _mp147["attributes"]:
+            _idx147 = acc(_mp147["indices"]).ravel().astype(np.int64)
+            _fn147 = np.cross(
+                _p2147[_idx147[1::3]] - _p2147[_idx147[0::3]],
+                _p2147[_idx147[2::3]] - _p2147[_idx147[0::3]])
+            _nn147 = np.zeros_like(_p2147)
+            np.add.at(_nn147, _idx147[0::3], _fn147)
+            np.add.at(_nn147, _idx147[1::3], _fn147)
+            np.add.at(_nn147, _idx147[2::3], _fn147)
+            _ln147 = np.linalg.norm(_nn147, axis=1, keepdims=True)
+            _nn147 /= np.maximum(_ln147, 1e-12)
+            _on147 = acc(_mp147["attributes"]["NORMAL"]).astype(
+                np.float64)
+            _use147 = (_ln147[:, 0] > 1e-9) & (_disp147 > 0.3)
+            _on147[_use147] = _nn147[_use147]
+            write_acc(_mp147["attributes"]["NORMAL"],
+                      _on147.astype("f4"))
+        print("FACE_JAW_TUCK", _mn147, "dose", _dose147,
+              "chin", _chin147, "disp_max_mm",
+              round(float(_disp147.max()), 1),
+              "verts>1mm", int((_disp147 > 1).sum()))
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
