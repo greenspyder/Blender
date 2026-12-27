@@ -12237,6 +12237,13 @@ if E("FACE_JAW_TUCK", 1.0):
 # HF_FACE_ZERO=0 reproduz o GLB anterior (12e61cb1).
 if E("FACE_ZERO", 1.0):
     _w148 = E("FACE_ZERO_W", 1.0)
+    # FACE_ZERO2: feicoes legiveis na superficie limpa (boca dois
+    # labios+linha, nariz ponte/ponta/narina, queixo, blush suave,
+    # sobrancelha sobe por dentro = menos brava). =0 reproduz b46408c.
+    _f149 = E("FACE_ZERO2", 1.0)
+    # Lucas 12:55: "rosto ta meio gordinho demais" -- afina bochecha/
+    # terco inferior sem voltar magro/quadrado (testa preservada).
+    _t149 = E("FACE_ZERO_THIN", 0.22)
     _z148 = E("FACE_ZERO_Z", 0.0)
     _keys148 = np.array([
         [1540, 14, 58, 26], [1550, 34, 66, 44], [1560, 52, 70, 54],
@@ -12264,7 +12271,9 @@ if E("FACE_ZERO", 1.0):
     for _iy in range(_NY148):
         _y = 1540.0 + (1745.0 - 1540.0) * _iy / (_NY148 - 1)
         _rx, _zc, _rz = _ring148(_y)
-        _rx *= _w148
+        _rx *= _w148 * (1.0 - _t149 * (
+            0.55 * math.exp(-((_y - 1615.0) / 45.0) ** 2)
+            + 0.45 * ss(1600.0, 1545.0, _y)))
         for _it in range(_NT148):
             _th = 2 * math.pi * _it / _NT148
             _s, _c = math.sin(_th), math.cos(_th)
@@ -12273,18 +12282,32 @@ if E("FACE_ZERO", 1.0):
             _z = _zc + _z148 + _rz * math.copysign(abs(_c) ** (2 / _p), _c)
             _fr = max(_c, 0.0) ** 1.5
             # nariz, labio, queixo, maca: bojos suaves na superficie
-            _z += _fr * 13.0 * math.exp(-((_y - 1614) / 13.0) ** 2) \
-                * math.exp(-(_x / 10.0) ** 2)
-            _z += _fr * 4.0 * math.exp(-((_y - 1588) / 9.0) ** 2) \
-                * math.exp(-(_x / 19.0) ** 2)
-            _z -= _fr * 7.0 * math.exp(-((_y - 1588) / 11.0) ** 2) \
+            _z += _fr * (13.0 + 4.0 * _f149) \
+                * math.exp(-((_y - 1614) / 13.0) ** 2) \
+                * math.exp(-(_x / (10.0 - _f149)) ** 2)
+            _z += _fr * _f149 * 1.5 \
+                * math.exp(-((_y - 1606) / 7.0) ** 2) \
+                * math.exp(-((abs(_x) - 13.0) / 6.0) ** 2)
+            _z += _fr * _f149 * 4.0 \
+                * math.exp(-((_y - 1632) / 12.0) ** 2) \
+                * math.exp(-(_x / 6.0) ** 2)
+            _z += _fr * (4.0 + 5.0 * _f149) \
+                * math.exp(-((_y - (1588 + 7 * _f149)) / (9.0 - 3.0 * _f149)) ** 2) \
+                * math.exp(-(_x / (19.0 + _f149)) ** 2)
+            _z += _fr * _f149 * 8.0 \
+                * math.exp(-((_y - 1580) / 7.0) ** 2) \
+                * math.exp(-(_x / 18.0) ** 2)
+            _z -= _fr * 7.0 \
+                * math.exp(-((_y - 1588) / (11.0 - 7.5 * _f149)) ** 2) \
                 * math.exp(-(_x / 24.0) ** 2)
-            _z += _fr * 5.0 * math.exp(-((_y - 1558) / 12.0) ** 2) \
+            _z += _fr * (5.0 + 4.0 * _f149) \
+                * math.exp(-((_y - 1558) / 12.0) ** 2) \
                 * math.exp(-(_x / 17.0) ** 2)
             _z += _fr * 3.0 * math.exp(-((_y - 1618) / 16.0) ** 2) \
                 * math.exp(-((abs(_x) - 38.0) / 20.0) ** 2)
             # orbita: recuo suave p/ assentar o olho preservado
-            _z -= _fr * 6.0 * math.exp(-((_y - 1638) / 12.0) ** 2) \
+            _z -= _fr * (6.0 - 2.0 * _f149) \
+                * math.exp(-((_y - 1638) / 12.0) ** 2) \
                 * math.exp(-((abs(_x) - 32.0) / 20.0) ** 2)
             _verts148.append([_x, _y, _z])
     _V148 = np.array(_verts148)
@@ -12307,14 +12330,24 @@ if E("FACE_ZERO", 1.0):
     _front148 = np.clip((_z148v - 70.0) / 45.0, 0.0, 1.0)
     # COLOR_0: pele palida + blush difuso + labio + ponta do nariz
     _C148 = np.tile(np.array([0.985, 0.885, 0.845]), (len(_V148), 1))
-    _bl148 = np.exp(-((_y148 - 1618) / 11.0) ** 2) \
+    _bl148 = np.exp(-((_y148 - (1618 - 4 * _f149)) / (11.0 + 2.0 * _f149)) ** 2) \
         * np.exp(-((np.abs(_x148) - 34.0) / 24.0) ** 2) * _front148
-    _C148 = _C148 * (1 - 0.32 * _bl148[:, None]) \
-        + np.array([1.0, 0.52, 0.52]) * (0.32 * _bl148[:, None])
-    _lp148 = np.exp(-((_y148 - 1588) / 8.0) ** 2) \
-        * np.exp(-(_x148 / 27.0) ** 2) * _front148
-    _C148 = _C148 * (1 - 0.62 * _lp148[:, None]) \
-        + np.array([0.96, 0.38, 0.42]) * (0.62 * _lp148[:, None])
+    _bk149 = 0.32 - 0.08 * _f149
+    _C148 = _C148 * (1 - _bk149 * _bl148[:, None]) \
+        + np.array([1.0, 0.52, 0.52]) * (_bk149 * _bl148[:, None])
+    _lp148 = np.exp(-((_y148 - 1588) / (8.0 + _f149)) ** 2) \
+        * np.exp(-(_x148 / (27.0 + 2.0 * _f149)) ** 2) * _front148
+    _lk149 = 0.62 + 0.10 * _f149
+    _C148 = _C148 * (1 - _lk149 * _lp148[:, None]) \
+        + np.array([0.96, 0.38, 0.42]) * (_lk149 * _lp148[:, None])
+    _gl149 = _f149 * np.exp(-((_y148 - 1588) / 2.2) ** 2) \
+        * np.exp(-(_x148 / 20.0) ** 2) * _front148
+    _C148 = _C148 * (1 - 0.40 * _gl149[:, None]) \
+        + np.array([0.55, 0.16, 0.20]) * (0.40 * _gl149[:, None])
+    _no149 = _f149 * np.exp(-((_y148 - 1604) / 3.5) ** 2) \
+        * np.exp(-((np.abs(_x148) - 9.0) / 4.0) ** 2) * _front148
+    _C148 = _C148 * (1 - 0.30 * _no149[:, None]) \
+        + np.array([0.62, 0.34, 0.30]) * (0.30 * _no149[:, None])
     _nt148 = np.exp(-((_y148 - 1612) / 7.0) ** 2) \
         * np.exp(-(_x148 / 8.0) ** 2) * _front148 \
         + 0.55 * np.exp(-((_y148 - 1624) / 14.0) ** 2) \
@@ -12365,6 +12398,14 @@ if E("FACE_ZERO", 1.0):
     _keep148 = [0, 1, 2, 3, 6, 11, 12, 13, 14]
     g["meshes"][HEAD]["primitives"] = [
         g["meshes"][HEAD]["primitives"][_i] for _i in _keep148]
+    if _f149:
+        _bp149 = g["meshes"][HEAD]["primitives"][-1]
+        _bv149 = acc(_bp149["attributes"]["POSITION"]).astype("f8")
+        _bv149[:, 1] += _f149 * (0.003 + 0.004
+                                 * np.exp(-(_bv149[:, 0] / 0.02) ** 2))
+        write_acc(_bp149["attributes"]["POSITION"],
+                  _bv149.astype("f4"))
+        print("FACE_ZERO2 brow inner raise mm", 7.0 * _f149)
     print("FACE_ZERO verts", len(_V148), "tris", len(_I148),
           "prims", len(_keep148), "w", _w148, "z", _z148,
           "morph", _dose148,

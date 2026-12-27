@@ -3209,12 +3209,13 @@ func _update_blow_aim() -> void:
 		# bolas"; teto 112 (funda 111,8) deixou haste visivel; as
 		# 12:41 ele pediu "Pode ser uns 100 mm a funda". Teto 100
 		# com media/retirada redefinidas proporcionalmente abaixo
-		# da funda (media 104,7 -> ~93,6; retirada 45,9 -> ~41,0),
-		# trecho acima da media comprimindo ate o teto. Peca nao
-		# encolhe, par inteiro recua pela mira. BLOW_DEEP_MM=112
+		# da funda (media 104,7 -> ~93,6; retirada 45,9 -> ~41,0).
+		# As 12:55: "o penis pode entrar no maximo 90mm" -- teto
+		# 90, media/retirada proporcionais abaixo. Peca nao
+		# encolhe, par inteiro recua pela mira. BLOW_DEEP_MM=100
 		# volta ao teto anterior, =153 ao endpoint antigo.
 		var _deep_env := OS.get_environment("BLOW_DEEP_MM")
-		var deep_cap := (float(_deep_env) if _deep_env != "" else 100.0) / 1000.0
+		var deep_cap := (float(_deep_env) if _deep_env != "" else 90.0) / 1000.0
 		if deep_cap < 0.153:
 			var _dscale := minf(deep_cap / 0.1118, 1.0)
 			var _anchor := 0.104706 * _dscale

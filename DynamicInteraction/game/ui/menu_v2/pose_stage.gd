@@ -927,7 +927,11 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 			# boca deixava um toco reto — rejeitado. Tirar só o
 			# triângulo do escroto não move vértice, então não
 			# rasga. Abaixo de 90 mm (retirada) a malha volta.
-			var hide := _is_blow_pose() and canal_depth > 0.090 and not _e_show_root
+			# Lucas 12:55 funda max 90mm: limiar antigo 90 escondia
+			# bolas so acima da nova funda (89,8) e o saco lia massa
+			# marrom na media/funda. Esconde a partir de 70mm (media
+			# 84,3/funda 89,8); retirada 37,0 mostra a peca inteira.
+			var hide := _is_blow_pose() and canal_depth > 0.070 and not _e_show_root
 			if mi.has_meta("piece_idx0"):
 				var saved: Dictionary = mi.get_meta("piece_idx0")
 				var src_idx: PackedInt32Array = saved[si]

@@ -29,11 +29,11 @@ no mesmo tipo de commit ou declare a divergência.
 
 | Medida | Valor vigente | Leitura |
 |---|---|---|
-| Funda | 99,8 mm (t=1,40) | Lucas 2026-12-27: sem entrar até as bolas (134,0 e 111,8 ainda demais) e às 12:41 "Pode ser uns 100 mm a funda" — teto 100, média redefinida proporcional 93,7 (t=1,17) e retirada 41,1, peça não encolheu. `BLOW_DEEP_MM=112` volta ao teto anterior, `=153` ao endpoint antigo |
+| Funda | 89,8 mm (t=1,40) | Lucas 2026-12-27: sem entrar até as bolas (134,0 e 111,8 ainda demais) e às 12:41 "Pode ser uns 100 mm a funda" — teto 90 (Lucas 12:55: "o penis pode entrar no maximo 90mm"), média proporcional 84,3 (t=1,17) e retirada 37,0, peça não encolheu. `BLOW_DEEP_MM=100` volta ao teto anterior, `=153` ao endpoint antigo |
 | Lateral | 0,0 mm | Desvio lateral da peça no eixo; peça recentraliza, não atravessa |
 | Dobra | 90,0° na funda / 2,5° na retirada | Curvatura da peça gelatinosa inserida (reta e dura fora, curva com a garganta dentro, visível no raio-X ancorado nela); medido no canal: `bend_deg` 90,0 em t=1,40 e 2,48 em t=0,95 (2026-12-22) |
-| Retirada | 41,1 mm | Fase de retirada: boca acompanha/suga, bochecha afunda, lábios puxados pela peça por física; queixo/mandíbula nunca avançam |
-| Fora na funda | haste visível antes das bolas | Lucas 2026-12-27 corrigiu a leitura de 2026-12-22: entrar até as bolas é demais; julgar na folha/S25 se 99,8 mm é o ponto |
+| Retirada | 37,0 mm | Fase de retirada: boca acompanha/suga, bochecha afunda, lábios puxados pela peça por física; queixo/mandíbula nunca avançam |
+| Fora na funda | haste visível antes das bolas | Lucas 2026-12-27 corrigiu a leitura de 2026-12-22: entrar até as bolas é demais; julgar na folha/S25 se 89,8 mm é o ponto |
 
 Lacuna honesta de glossário: relatórios antigos medem
 "profundidade 125,93 mm" na funda com definição diferente da
@@ -49,7 +49,7 @@ mede e relatório que provou o valor.
 - **Funda sem ir até as bolas (Lucas, 2026-12-27):** "na
   penetracao total nao deveria entrar ate as bolas, isso é
   demais" — supersede a leitura de 2026-12-22 (29,8 mm fora
-  aceito). Endpoint máximo 99,8 mm (teto 100, Lucas: "Pode ser uns 100 mm a funda"), média 93,7 e retirada 41,1 proporcionais;
+  aceito). Endpoint máximo 89,8 mm (teto 90, Lucas 12:55: "o penis pode entrar no maximo 90mm"), média 84,3 e retirada 37,0 proporcionais;
   não encolher além do autorizado nem passar do limite.
 - **`blow_grossa` começa parada e fora (Lucas, 2026-12-27):**
   sem animação ativa nem penetração inicial, pra ele testar a

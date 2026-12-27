@@ -4474,3 +4474,20 @@ funda"), media 93,7 retirada 41,1 proporcionais, lateral
 pequena, nariz fraco de frente, disco sem anel labial
 completo, franja capacete, olho bravo/semicerrado, queixo
 fraco no perfil. Sem S25, 0.1 aberto.
+
+**FACE_ZERO2+THIN (2026-12-27, Lucas: "Melhorou muito mas o
+rosto ta meio gordinho demais agora" + "o penis pode entrar
+no maximo 90mm"):** feicoes legiveis na superficie unica
+(dois labios+linha, nariz ponte/ponta/narina, queixo, blush
+suave, sobrancelha sobe por dentro) e afinamento bochecha/
+terco inferior FACE_ZERO_THIN=0,22 (variantes 0,10/0,16
+sutis, 0,22 julgada; testa preservada, sem voltar magro/
+quadrado). Funda 89,8 media 84,3 retirada 37,0; limiar de
+esconder bolas 90->70mm (saco lia massa marrom na media/
+funda rasa). GLB 19543a66; rebake A=0,22 byte-identico cmp
+limpo e HF_FACE_ZERO2=0 HF_FACE_ZERO_THIN=0 reproduz
+13841e86 (b46408c) cmp limpo -- gate dois sentidos. Ciclos
+c2/c5 diff 0,3-1,4%, opening diff 0,00%, testes 7/7.
+Residual: ponto branco na boca, nariz fraco/mustache leve,
+olho ainda bravo, franja capacete, raiz em abas no perfil,
+disco sem anel completo. Sem S25, 0.1 aberto.
