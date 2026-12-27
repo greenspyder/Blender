@@ -38,8 +38,14 @@ const LID_DOSE_SCALE := 0.85
 const BLINK_DOSE := 0.9
 
 # Presets combináveis: canal -> peso. Só canais declarados acima.
+# Repouso semicerrado (Lucas 2026-12-27: rosto estranho por
+# default; ninguem chamava set_expression no jogo, entao o
+# default era palpebra 0 = olho redondo arregalado contra a
+# referencia semicerrada). Neutra carrega o repouso e o mixer
+# nasce nela; contato segue max por cima, surpresa abre.
+const LID_REST := 0.50
 const PRESETS := {
-	"neutra": {},
+	"neutra": {"lid_half": LID_REST},
 	"semicerrado": {"lid_half": 0.62},
 	"sorriso": {"smile": 0.8, "lid_half": 0.25, "boca_abre": 0.03},
 	"bocejo": {"boca_abre": 0.85, "lid_half": 0.55},
@@ -79,6 +85,8 @@ var morphs_encontrados: PackedStringArray = []
 
 func _init() -> void:
 	_rng.seed = 12345
+	_current = {"lid_half": LID_REST}
+	_target = {"lid_half": LID_REST}
 
 ## Liga no modelo instanciado do GLB. Retorna os morphs achados
 ## (prova de inventário) e guarda o índice de boca_abre.
@@ -213,7 +221,12 @@ func apply(sinais: Dictionary, contato_boca_abre: float = -1.0,
 	# expressão nunca abre o olho que o contato semicerrou. Blink
 	# fecha por cima de tudo, momentâneo.
 	if _lid_mi != null and _lid_idx >= 0:
-		var lid_expr := maxf(float(sinais.get("lid_half", 0.0)), 0.0)
+		# Piso de repouso: expressao sem palpebra (fala) ou sinais
+		# velhos do drive nao reabrem o olho arregalado; so sinal
+		# negativo explicito (surpresa) abre alem do repouso.
+		var lid_sinal_expr := float(sinais.get("lid_half", LID_REST))
+		var lid_expr := lid_sinal_expr if lid_sinal_expr < 0.0 \
+			else maxf(lid_sinal_expr, LID_REST)
 		var lid_sinal := lid_expr
 		if contato_lid >= 0.0:
 			lid_sinal = maxf(lid_sinal, clampf(contato_lid, 0.0, 1.0))
