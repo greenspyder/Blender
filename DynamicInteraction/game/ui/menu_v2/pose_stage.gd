@@ -851,7 +851,7 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					var _es := (float(_es_env) if _es_env != "" else 28.0) / 1000.0 # selo-media 2026-12-27: 24+centragem105 media cx486/funda478; 28 equilibra media483/funda473, selo rosa dos dois lados; EXT_SIDE_MM=24 volta; selo-disco 2026-12-27 sobre c390646: 16 deixava disco cx+6px funda/+15px media do meio dos olhos e notch vermelho 411px; 24 centra funda (cx~meio) e notch some com HASTE_DEEP 0,75; 16 volta
 					center -= side * _es * _cw
 					var _eu_env := _e_eu
-					var _eu := (float(_eu_env) if _eu_env != "" else 0.0) / 1000.0 # disco-anel4: extent no eixo baixa o disco media e libera o nariz; EXT_UP_MM=3 volta. disco-anel3 2026-12-27 sobre 0cfec8e: extent 5,5mm mais baixo + SEC_ROT 45 = disco media menor/redondo, nariz livre, coluna funda estreita com selo rosa dos lados; EXT_UP_MM=8.5/SEC_ROT=75 volta
+					var _eu := (float(_eu_env) if _eu_env != "" else 32.0) / 1000.0 # selo-peca-original 2026-12-27 sobre 444c0ed: peca tamanho original (shaft_r 35,1) selo lia abaixo da boca/no queixo; EXT_UP 32 recentra extent nos labios media/funda perfil+frente, EXT_UP_MM=0 volta. disco-anel4: extent no eixo baixa o disco media e libera o nariz; EXT_UP_MM=3 volta. disco-anel3 2026-12-27 sobre 0cfec8e: extent 5,5mm mais baixo + SEC_ROT 45 = disco media menor/redondo, nariz livre, coluna funda estreita com selo rosa dos lados; EXT_UP_MM=8.5/SEC_ROT=75 volta
 					center += upv * _eu * _cw
 					# SEC_IN tambem centra o extent no plato inserido
 					# (o _cw antigo morre 20 mm dentro e a secao oval
