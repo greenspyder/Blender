@@ -4619,3 +4619,17 @@ sem lavar a cor original). GLB intocado 6d1f30d5, gate rebake A=0,22
 cmp limpo; ciclos c2/c5 diff 1,1/1,2%; testes 7/7 FAILURES 0.
 Residual: aba raiz frontal, disco sem anel completo, olho bravo,
 franja pesada, sulco inferior fraco. Sem S25, 0.1 aberto.
+
+**FACE_ZERO8 (2026-12-27 sobre d490bc7):** olho bravo/franja
+pesada residuais; sobrancelha interna/externa sobem em arco
+calmo, cilio interno sobe, borda da franja sobe com entalhes
+fundos, mecha lateral afunila, dose 1,4 (0,6 sutil na folha).
+GLB a3ed2310, gate dois sentidos cmp limpo (default=final;
+HF_FACE_ZERO8=0 reproduz d490bc7 6d1f30d5). Peca original
+shaft_r 35,1, entrada max 110: funda 109,6 media 95,3
+retirada 41,9 lateral 0,17; opening diff 0,00%; testes 7/7
+FAILURES 0. Sondas selo: SEC_DOME=0/ROOT_GATHER=0/
+ROOT_STRETCH=1, EXT_SIDE/UP menores e BALL_HIDE 2/3 piores
+ou iguais -- aba raiz frontal segue teto. Residual: aba
+raiz, disco sem anel completo, franja ainda pesada, sulco
+inferior fraco. Sem S25, 0.1 aberto.

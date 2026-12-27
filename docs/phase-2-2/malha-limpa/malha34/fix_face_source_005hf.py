@@ -12336,6 +12336,12 @@ if E("FACE_ZERO", 1.0):
     # boca menor/definida, sobrancelha interna sobe (menos
     # brava), ponta central da franja sobe. =0 reproduz a8c63f8.
     _f154 = E("FACE_ZERO7", 1.0)
+    # FACE_ZERO8 (rosto em si sobre d490bc7): olho bravo e
+    # franja pesada residuais -- sobrancelha interna/externa
+    # sobem em arco calmo, cilio interno sobe, borda da franja
+    # sobe com entalhes mais fundos e mecha lateral afunila.
+    # =0 reproduz d490bc7. Dose escala o incremento.
+    _f155 = E("FACE_ZERO8", 1.4)  # 0,6 sutil na folha; 1,4 julgada
     _z148 = E("FACE_ZERO_Z", 0.0)
     _keys148 = np.array([
         [1540, 14, 58, 26], [1550, 34, 66, 44], [1560, 52, 70, 54],
@@ -12691,6 +12697,45 @@ if E("FACE_ZERO", 1.0):
         write_acc(_hp154["attributes"]["POSITION"],
                   (_hv154 / 1000.0).astype("f4"))
         print("FACE_ZERO7 short lower face dose", _f154)
+    if _f155:
+        _bp155 = g["meshes"][HEAD]["primitives"][-1]
+        _bv155 = acc(_bp155["attributes"]["POSITION"]).astype("f8")
+        _bv155[:, 1] += _f155 * (
+            0.0045 * np.exp(-(_bv155[:, 0] / 0.020) ** 2)
+            + 0.0035 * np.exp(-((np.abs(_bv155[:, 0]) - 0.036)
+                                / 0.015) ** 2)
+            + 0.0025 * ss(0.038, 0.058, np.abs(_bv155[:, 0])))
+        write_acc(_bp155["attributes"]["POSITION"],
+                  _bv155.astype("f4"))
+        _lp155 = g["meshes"][HEAD]["primitives"][-2]
+        _lv155 = acc(_lp155["attributes"]["POSITION"]).astype("f8")
+        _lv155[:, 1] += _f155 * (
+            0.0025 * np.exp(-((np.abs(_lv155[:, 0]) - 0.014)
+                              / 0.013) ** 2)
+            + 0.0015 * ss(0.036, 0.056, np.abs(_lv155[:, 0])))
+        write_acc(_lp155["attributes"]["POSITION"],
+                  _lv155.astype("f4"))
+        _hp155 = g["meshes"][HAIRF]["primitives"][0]
+        _hv155 = acc(_hp155["attributes"]["POSITION"]).astype("f8") * 1000.0
+        _edge155 = ss(1705.0, 1648.0, _hv155[:, 1]) \
+            * ss(88.0, 112.0, _hv155[:, 2]) \
+            * ss(74.0, 56.0, np.abs(_hv155[:, 0]))
+        _notch155 = 0.5 - 0.5 * np.cos(
+            2 * math.pi * _hv155[:, 0] / 24.0)
+        _hv155[:, 1] += _f155 * _edge155 * (5.0 + 11.0 * _notch155)
+        _hv155[:, 2] -= _f155 * _edge155 * 3.0
+        write_acc(_hp155["attributes"]["POSITION"],
+                  (_hv155 / 1000.0).astype("f4"))
+        for _pi155 in (2, 3):
+            _sp155 = g["meshes"][HAIRF]["primitives"][_pi155]
+            _sv155 = acc(_sp155["attributes"]["POSITION"]).astype("f8")
+            _low155 = ss(1.640, 1.560, _sv155[:, 1])
+            _sv155[:, 0] -= np.sign(_sv155[:, 0]) \
+                * _f155 * 0.006 * _low155
+            _sv155[:, 2] -= _f155 * 0.003 * _low155
+            write_acc(_sp155["attributes"]["POSITION"],
+                      _sv155.astype("f4"))
+        print("FACE_ZERO8 calm brow fringe dose", _f155)
     print("FACE_ZERO verts", len(_V148), "tris", len(_I148),
           "prims", len(_keep148), "w", _w148, "z", _z148,
           "morph", _dose148,
