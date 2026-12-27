@@ -5933,9 +5933,13 @@ func _apply_xray() -> void:
 		# magenta solido sob a boca no palco.
 		mat.cull_mode = BaseMaterial3D.CULL_BACK
 		# Alfa menor que os 0,32 antigos: tubo e contorno da
-		# garganta, nao placa sobre a peca.
+		# garganta, nao placa sobre a peca. 0,10 ainda empilhava
+		# camadas do canal em veu roxo + estrela magenta no peito
+		# (folha 2026-12-27, sonda alfa0 diff xray perfil 5,31%);
+		# 0,03 mantem o contorno tenue e o fantasma le a peca.
+		# XRAY_CANAL_A=0.10 volta.
 		var _xa_env := OS.get_environment("XRAY_CANAL_A")
-		mat.albedo_color = Color(1.0, 0.45, 0.92, float(_xa_env) if _xa_env != "" else 0.10)
+		mat.albedo_color = Color(1.0, 0.45, 0.92, float(_xa_env) if _xa_env != "" else 0.03)
 		mat.no_depth_test = true
 		mat.render_priority = 4
 	else:

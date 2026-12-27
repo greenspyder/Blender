@@ -2376,10 +2376,18 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		var exit_gloss := _saliva[0].material_override as StandardMaterial3D
 		exit_saliva.albedo_color.a = lerpf(0.018, 0.038, wet_exit) * (0.6 + 0.4 * _phys_value("saliva", 0.5)) # 0.0.5p multiplicador restaurado
 		exit_saliva.emission_energy_multiplier = lerpf(0.010, 0.030, wet_exit)
-		exit_gloss.albedo_color.a = (0.05 + 0.23 * _phys_value("saliva", 0.5) * (0.45 + 0.55 * wet_exit)) if OS.get_environment("SALIVA_VOL") != "0" else 0.04 + 0.15 * _phys_value("saliva", 0.5) * (0.45 + 0.55 * wet_exit) # Lucas 2026-12-27: molhada legivel
-		exit_gloss.emission_energy_multiplier = lerpf(0.02, 0.06, wet_exit)
+		# Gloss alongado no eixo: de frente (camera no eixo da
+		# haste) ele projeta riscos cinza flutuando ao lado do
+		# rosto (sonda sem-saliva 2026-12-27, diff media 1,11%);
+		# fade por angulo mantem o molhado no perfil/3-4, onde a
+		# haste exposta le. SALIVA_GLOSS_FACE=0 volta.
+		var gloss_face := 1.0
+		if OS.get_environment("SALIVA_GLOSS_FACE") != "0":
+			gloss_face = 1.0 - smoothstep(0.45, 0.85, absf(cam_dir0.dot(axis)))
+		exit_gloss.albedo_color.a = ((0.05 + 0.23 * _phys_value("saliva", 0.5) * (0.45 + 0.55 * wet_exit)) if OS.get_environment("SALIVA_VOL") != "0" else 0.04 + 0.15 * _phys_value("saliva", 0.5) * (0.45 + 0.55 * wet_exit)) * gloss_face # Lucas 2026-12-27: molhada legivel
+		exit_gloss.emission_energy_multiplier = lerpf(0.02, 0.06, wet_exit) * gloss_face
 		var exit_gloss2 := _saliva[4].material_override as StandardMaterial3D
-		exit_gloss2.albedo_color.a = (0.04 + 0.18 * _phys_value("saliva", 0.5) * (0.45 + 0.55 * wet_exit)) if OS.get_environment("SALIVA_VOL") != "0" else 0.03 + 0.12 * _phys_value("saliva", 0.5) * (0.45 + 0.55 * wet_exit)
+		exit_gloss2.albedo_color.a = ((0.04 + 0.18 * _phys_value("saliva", 0.5) * (0.45 + 0.55 * wet_exit)) if OS.get_environment("SALIVA_VOL") != "0" else 0.03 + 0.12 * _phys_value("saliva", 0.5) * (0.45 + 0.55 * wet_exit)) * gloss_face
 		exit_gloss2.emission_energy_multiplier = lerpf(0.015, 0.05, wet_exit)
 		var lub := clampf(float(_canal_state.get("lubrication", 0.15)), 0.0, 1.0)
 		# 0.0.5c: saliva/fluido sao canais fisicos (contato+gravidade),
