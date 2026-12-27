@@ -4734,3 +4734,20 @@ original shaft_r 35,1 sem encolher, entrada max 110: funda
 (baba/jitter, sem acumulo); testes 7/7 FAILURES 0. Residual:
 aba raiz frontal, disco sem anel completo, sulco inferior
 ainda fraco. Sem S25, 0.1 aberto.
+
+FACE_ZERO18+BUTT_CREASE8 sobre 4edb063: pontas laterais do
+cabelo sobem/afunilam, borda frontal da franja abre em M,
+maca alarga e mandibula afina em curva continua, blush
+difuso; dobra inferior das nadegas recua, bandas partem
+lateral, sulco central/frente fora. Dose 1,4 julgada
+(0,6/1,0 menores). GLB b54b8ce9, gate dois sentidos cmp
+limpo (default=final; HF_FACE_ZERO18=0+
+HF_BUTT_CREASE8_DOSE=0 reproduz 4edb063 d3801430). Peca
+original shaft_r 35,1 sem encolher, entrada max 110: funda
+109,6 media 95,3 retirada 41,9 lateral 0,16. Diff neutra
+1,10% media 3,19% funda 3,06% retirada perfil 1,35%
+xray 1,20% opening tras 0,29% perfil 0,38%; ciclos c2/c5
+retirada diff 1,58% frente/4,66% perfil (baba/jitter, sem
+acumulo); testes 7/7 FAILURES 0. Residual: aba raiz
+frontal, disco sem anel completo, sulco inferior ainda
+fraco. Sem S25, 0.1 aberto.
