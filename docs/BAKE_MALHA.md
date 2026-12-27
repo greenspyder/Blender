@@ -4024,3 +4024,26 @@ funda frente, notch, boca frente pequena/palida sem blush
 (rosto.blush COLOR_0 alpha 0 medido), pontos sob olho,
 franja reta, buraco preto sob mandibula. Sem S25, 0.1
 aberto.
+
+FACE_BLUSH2 (2026-12-27 blush-boca sobre 5192345, Lucas:
+formato bonito/convincente, blush + boca legivel). Dono
+medido: placa rosto.blush COLOR_0 alpha 0 e campo oval
+assado antes das rodadas de forma lavado (R-G 0,077).
+Bloco final fix_face_source_005hf.py: campo oval analitico
+nas posicoes finais no COLOR_0 skin.face.003 (centro
+|x|34/y1613 rx19 ry11,5 dose 0,65, gate z frontal) +
+campo labial na pele + skin.lips aprofundado (lip 0,45),
+sem mover boca.fonte, geometria/morphs intocados, contato
+runtime. Variantes: v2 dose 0,8 rx23 mancha larga no
+perfil rejeitada; v3/final dose 0,65 julgada: blush oval
+rosa legivel frente/3-4/media/funda como referencia,
+diff>12 neutra frente 2,18% perfil 1,80%, media frente
+3,02%, funda frente 2,84%, opening 0,00%. GLB b160d425;
+gate A=0,22 rebake default byte-identico e
+HF_FACE_BLUSH2=0 reproduz 59c2d50b (5192345) cmp limpo.
+Medidas funda 151,0 media 104,7 retirada 45,9 lateral
+0,02 dobra 90/2,48 shaft_r 28,53, testes 7/7 FAILURES 0.
+Residual: placa palida perfil alto, disco/selo
+assimetrico, notch, boca frente pequena, pontos sob
+olho, franja reta, buraco sob mandibula. Sem S25, 0.1
+aberto.

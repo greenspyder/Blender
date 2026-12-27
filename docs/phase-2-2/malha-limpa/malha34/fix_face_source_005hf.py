@@ -11269,6 +11269,69 @@ if E("FACE_FORM12", 1.0):
               "xmax_mm", round(float(np.abs(_mm130[:, 0]).max()), 1),
               "zmax_mm", round(float(_mm130[:, 2].max()), 1))
 
+# FACE_BLUSH2 (2026-12-27 blush-boca sobre 5192345, Lucas:
+# formato bonito/convincente, blush oval suave assentado +
+# boca legivel, ganho alto). Dono medido 5192345 (59c2d50b):
+# placa rosto.blush COLOR_0 alpha 0 (BLUSH_OVAL aposentou a
+# placa) e o campo oval assado na pele ANTES das rodadas de
+# forma le lavado -- R-G bochecha 0,077 vs fundo 0,036, so
+# 11 verts com gaussiano >0,7 (posicoes finais mudaram, campo
+# ficou pra tras). Detalhe de superficie = bake na malha:
+# campo oval analitico reavaliado nas posicoes FINAIS (bloco
+# final, apos FACE_FORM12) no COLOR_0 da skin.face.003,
+# centro |x|34/y1613 rx19 ry11,5 dose 0,65 (v3; v2 dose 0,8 rx23 mancha larga no perfil rejeitada) tilt suave, plato macio
+# exp(-0,5*d^1,3), gate z frontal e teto sob o olho; rosa
+# difuso misturado sobre a pele existente (sem placa/faixa
+# dura, segue bochecha por skinning/morph da propria pele).
+# Boca legivel sem mover/comprimir/recolorir boca.fonte:
+# mesmo dono/superficie -- campo labial oval na pele ao redor
+# da boca (centro 0/1586 rx20 ry9, gate z frontal) + skin.lips
+# da cabeca aprofundado no COLOR_0; selo/bochecha/papada =
+# contato runtime, geometria/morphs/olho/queixo intocados.
+# FACE_BLUSH2=0 reproduz 5192345 (59c2d50b).
+if E("FACE_BLUSH2", 1.0):
+    _dose131 = E("FACE_BLUSH2_DOSE", 0.65)
+    _lip131 = E("FACE_BLUSH2_LIP", 0.45)
+    _pink131 = np.array([1.05, 0.60, 0.64])
+    _rose131 = np.array([1.02, 0.52, 0.55])
+    for _mp131 in g["meshes"][HEAD]["primitives"]:
+        _mn131 = g["materials"][_mp131["material"]].get(
+            "name", "") if "material" in _mp131 else ""
+        if _mn131 not in ("skin.face.003", "skin.lips"):
+            continue
+        if "COLOR_0" not in _mp131["attributes"]:
+            continue
+        _p131 = acc(_mp131["attributes"]["POSITION"]).astype(np.float64) * 1000.0
+        _c131 = acc(_mp131["attributes"]["COLOR_0"]).astype(np.float64)
+        if _mn131 == "skin.face.003":
+            _a131 = np.zeros(len(_p131))
+            for _sd131 in (1.0, -1.0):
+                _dx131 = _p131[:, 0] - _sd131 * E("FACE_BLUSH2_CX", 34.0)
+                _dy131 = _p131[:, 1] - 1613.0 + 0.16 * _sd131 * _dx131
+                _d131 = (_dx131 / E("FACE_BLUSH2_RX", 19.0)) ** 2 + (_dy131 / E("FACE_BLUSH2_RY", 11.5)) ** 2
+                _a131 = np.maximum(_a131, np.exp(-0.5 * _d131 ** 1.3))
+            _a131 *= _dose131 * ss(E("FACE_BLUSH2_Z0", 60.0), E("FACE_BLUSH2_Z1", 92.0), _p131[:, 2]) \
+                * (1.0 - ss(1638, 1654, _p131[:, 1]))
+            _c131[:, :3] = _c131[:, :3] * (1.0 - _a131[:, None]) \
+                + _pink131[None, :] * _a131[:, None]
+            _lx131 = _p131[:, 0] / 20.0
+            _ly131 = (_p131[:, 1] - 1586.0) / 9.0
+            _ld131 = _lx131 ** 2 + _ly131 ** 2
+            _la131 = _lip131 * np.exp(-0.5 * _ld131 ** 1.2) \
+                * ss(80, 105, _p131[:, 2])
+            _c131[:, :3] = _c131[:, :3] * (1.0 - _la131[:, None]) \
+                + _rose131[None, :] * _la131[:, None]
+            print("FACE_BLUSH2 pele dose", _dose131, "lip", _lip131,
+                  "amax", round(float(_a131.max()), 3),
+                  "verts_a>0.1", int((_a131 > 0.1).sum()),
+                  "lip_max", round(float(_la131.max()), 3))
+        else:
+            _c131[:, :3] = _c131[:, :3] * (1.0 - _lip131) \
+                + _rose131[None, :] * _lip131
+            print("FACE_BLUSH2 skin.lips cabeca lip", _lip131,
+                  "verts", len(_c131))
+        write_acc(_mp131["attributes"]["COLOR_0"], _c131.astype("f4"))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
