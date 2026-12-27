@@ -6051,8 +6051,9 @@ uniform float wet = 0.0;
 uniform float alpha = 0.60;
 uniform float floor_a = 0.30;
 varying vec3 world_pos;
+uniform float thick = 0.0022;
 void vertex() {
-	VERTEX += NORMAL * 0.0014 * wet;
+	VERTEX += NORMAL * thick * wet;
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
 void fragment() {
@@ -6078,6 +6079,8 @@ void fragment() {
 	mat.set_shader_parameter("alpha", float(_sa_env) if _sa_env != "" else 0.60)
 	var _sf_env := OS.get_environment("SALIVA_SHELL_FLOOR")
 	mat.set_shader_parameter("floor_a", float(_sf_env) if _sf_env != "" else 0.30)
+	var _st_env := OS.get_environment("SALIVA_SHELL_THICK")
+	mat.set_shader_parameter("thick", float(_st_env) if _st_env != "" else 0.0022)
 	_saliva_shell_mats.append(mat)
 	return mat
 
@@ -6103,7 +6106,8 @@ func _ensure_saliva_shell() -> void:
 
 
 func _update_saliva_shell(delta: float, depth: float, ins: Dictionary) -> void:
-	if depth > 0.090:
+	# Cap de funda passou para 89,9 mm (c27d65f): limiar 0.090 nunca armava a baba.
+	if depth > 0.060:
 		_saliva_was_deep = true
 	var shallow := 0.0
 	if _pose != null and _pose.has_method("engagement_fraction") and _pose.has_method("frame_for_time"):

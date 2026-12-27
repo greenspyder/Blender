@@ -4507,3 +4507,51 @@ c2/c5 diff 1,4-1,8% sem acumulo; testes 7/7 FAILURES 0.
 Residual: olho ainda bravo/semicerrado, franja capacete,
 disco sem anel completo, raiz em abas perfil. Sem S25, 0.1
 aberto.
+
+**FACE_ZERO4 + SALIVA_SHELL (2026-12-27 sobre `c27d65f`, GLB
+`08acaa4a`):** reaplicacao limpa sem duplicar o que `c27d65f`
+ja integrou (`boca.fonte` recuo/tint, specular `skin.lips`,
+suavizacao prateleira bochecha, peso mandibula `0,35`, cilio e
+dentes/mouth). Sob flag `HF_FACE_ZERO4` (default `1`; `=0`
+reproduz `08acaa4a` byte-identico) + `pose_stage_core.gd`:
+- sobrancelha `m7 p8`: `c27d65f` aprofundou queda externa para
+  `-11,03 mm`; ponta externa (`|X| 30..56 mm`) sobe `+6,00 mm`
+  -> queda `-5,03 mm` (preserva arco interno);
+- nariz / mustache: `_no149` largo marrom ainda presente em
+  `c27d65f` trocado por micro-narinas (`|X|=4,2 mm, Y=1607,5 mm`;
+  zona `|X| 7..12, Y 1600..1608` RGB `[0,915,0,738,0,702]` ->
+  `[0,985,0,835,0,801]`);
+- relevo na superficie unica: ponta nariz `140,31->144,05 mm`
+  (`+3,74`), labio inf `+2,52`, fenda `-1,19`, queixo `+2,19`;
+- `SALIVA_SHELL` (`pose_stage_core.gd`): limiar morto
+  `depth > 0.090` (nunca armava sob cap `89,9 mm`) corrigido
+  para `depth > 0.060` + `SALIVA_SHELL_THICK` default `0,0022 m`
+  (era `0,0014 m`).
+GLB `5d8e0f4786677b4c7b9b1208333cb937`; gate dois sentidos OK:
+`HF_FACE_ZERO4=0` reproduz `08acaa4a` (`cmp` limpo) e `=1`
+rebake duplo identico (`cmp` limpo). Medidas preservadas
+(`internal_anatomy_test`: `90 mm, lateral 0 mm`); testes
+SceneTree 7/7 `FAILURES 0`, `0 SCRIPT ERROR`. Residual honesto:
+franja capacete, disco sem anel labial completo, folha explicita
+real nao renderizada aqui (Muse/Lucas julgam no PC), sem S25.
+
+**FACE_ZERO5 local sobre Gemini 561a407 (2026-12-27):** patch/zip
+do Gemini conferem byte a byte (4 arquivos) e aplicam limpo sobre
+c27d65f; na folha real o ganho facial dele sozinho foi sutil
+(neutro frente diff>12 0,04%, perfil 0,21% -- nariz/labio/queixo
+um pouco mais legiveis no perfil), mas a correcao SALIVA_SHELL e
+real (limiar 0,090 nunca armava sob funda 89,9; 0,060 + espessura
+2,2mm). Lucas: "quero melhoria no rosto em si". FACE_ZERO5 local:
+terco inferior retangular/prateleira afina em curva continua
+(larguras y1550..1620 -4..-10mm, testa intacta), franja capacete
+vira mechas com entalhes, mechas laterais afunilam, sobrancelha/
+cilio internos sobem. Variantes so franja 0,6/1,0/1,4 quase
+iguais rejeitadas; forma julgada. GLB 5d19107e; gate dois sentidos
+cmp limpo (HF_FACE_ZERO5=0 reproduz GLB Gemini 5d8e0f47;
+HF_FACE_ZERO4=0+ZERO5=0 reproduz c27d65f 08acaa4a). Folha base x
+Gemini x combo: neutro frente diff 1,13%, 3/4 1,03%, media 0,50%,
+funda 0,49%, retirada perfil baba 0,61%, xray 0,28%; funda 89,9
+media 84,4 retirada 37,1 lateral 0,14; ciclos c2/c5 diff
+0,31/0,80% sem acumulo; testes 7/7 FAILURES 0. Residual: olho
+ainda bravo/semicerrado, franja ainda pesada, disco sem anel
+completo, raiz em abas perfil. Sem S25, 0.1 aberto.
