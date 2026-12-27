@@ -10830,6 +10830,94 @@ if E("FACE_FORM7", 1.0):
               "zmax_mm", round(float(_mm125[:, 2].max()), 1))
 
 
+# FACE_FORM8 (2026-12-26 rosto-formato8 sobre a77411f, Lucas:
+# oval redondo SEM CANTO, nada quadrado/base reta/escada, sem
+# fino/esqueletico nem bochechuda/testa larga). Medido a77411f
+# (efbc47e1) xmax(y) pele: 18@1545 59@1555 62@1565 65@1575
+# 77@1585 78@1595 81@1605 84@1615-1635 80@1645 = salto
+# queixo->mandibula + patamar de bochecha = canto quadrado.
+# v1 (afunila+sobe fundo) leu quadrado de novo: xmax 24@1550
+# ->59@1560, degrau pior. v2 so remapeio: xmax continuo mas
+# fundo largo/chato de frente. v3 = remapeio + afunila -10 +
+# fundo lateral sobe +5 (suave, sem degrau): remapeia |x|>30 pra oval convexa
+# continua alvo 34@1545 48@1555 55@1565 62@1575 68@1585
+# 73@1595 78@1605 81@1615 83@1625-1635 80@1645 (sem patamar,
+# maximo nao sobe = sem bochechuda; centro/boca |x|<=30 fora),
+# dose interpola o fator; submental central avanca +20 teto
+# z<=118 desce -3 = curva de queixo no perfil sem passar da
+# frente z124 (queixo presente, nao avanca/alarga).
+# boca.fonte/anel/labios/olho/nariz/cabelo intocados; selo/
+# bochecha/garganta = contato runtime. FACE_FORM8=0 reproduz
+# a77411f (efbc47e1).
+if E("FACE_FORM8", 1.0):
+    _dose126 = E("FACE_FORM8_DOSE", 1.0)
+    _ty126 = np.array([1535., 1545., 1555., 1565., 1575., 1585.,
+                       1595., 1605., 1615., 1625., 1635., 1645.,
+                       1655., 1665.])
+    _tgt126 = np.array([24., 34., 48., 55., 62., 68., 73., 78.,
+                        81., 83., 83., 80., 76., 72.])
+    _cur126 = np.array([14., 30., 59., 62., 65., 77., 78., 81.,
+                        84., 84., 84., 80., 74., 68.])
+    for _mp126 in g["meshes"][HEAD]["primitives"]:
+        _mn126 = g["materials"][_mp126["material"]].get(
+            "name", "") if "material" in _mp126 else ""
+        if _mn126 not in ("skin.face.003", "skin.face.004",
+                          "rosto.blush"):
+            continue
+        _p126 = acc(_mp126["attributes"]["POSITION"]).astype(np.float64)
+        _mm126 = _p126 * 1000.0
+        _orig126 = _mm126.copy()
+        _ax126 = np.abs(_orig126[:, 0])
+        _y126 = _orig126[:, 1]
+        _z126 = _orig126[:, 2]
+        _t126 = np.interp(_y126, _ty126, _tgt126)
+        _c126 = np.interp(_y126, _ty126, _cur126)
+        _s126 = np.clip((_t126 - 30.0) / np.maximum(_c126 - 30.0, 1.0),
+                        0.35, 1.15)
+        _s126 = 1.0 - _dose126 * (1.0 - _s126)
+        _w126 = ss(30, 48, _ax126) * (1.0 - ss(1655, 1675, _y126))
+        _newax126 = 30.0 + (_ax126 - 30.0) * _s126
+        _mm126[:, 0] = np.sign(_orig126[:, 0]) * (
+            _ax126 + _w126 * (_newax126 - _ax126))
+        _wtap126 = (np.exp(-((_y126 - 1562.0) / 30.0) ** 2)
+                    * ss(18, 45, _ax126) * (1.0 - ss(62, 82, _ax126))
+                    * ss(70, 105, _z126))
+        _wup126 = (ss(35, 65, _ax126) * (1.0 - ss(70, 84, _ax126))
+                   * np.exp(-((_y126 - 1562.0) / 20.0) ** 2)
+                   * ss(60, 95, _z126))
+        _mm126[:, 0] -= (_dose126 * np.sign(_orig126[:, 0])
+                         * 10.0 * _wtap126)
+        _mm126[:, 1] += _dose126 * 5.0 * _wup126
+        _wsub126 = (np.exp(-((_y126 - 1546.0) / 12.0) ** 2)
+                    * np.exp(-((_orig126[:, 0] / 30.0) ** 2))
+                    * ss(35, 65, _z126) * (1.0 - ss(100, 122, _z126)))
+        _mm126[:, 1] += _dose126 * (-3.0 * _wsub126)
+        _mm126[:, 2] += np.minimum(
+            _dose126 * 20.0 * _wsub126,
+            np.maximum(0.0, 118.0 - _z126))
+        _p2126 = _mm126 / 1000.0
+        _disp126 = np.linalg.norm(_mm126 - _orig126, axis=1)
+        write_acc(_mp126["attributes"]["POSITION"], _p2126.astype("f4"))
+        if "indices" in _mp126 and "NORMAL" in _mp126["attributes"]:
+            _idx126 = acc(_mp126["indices"]).ravel().astype(np.int64)
+            _fn126 = np.cross(_p2126[_idx126[1::3]] - _p2126[_idx126[0::3]],
+                              _p2126[_idx126[2::3]] - _p2126[_idx126[0::3]])
+            _nn126 = np.zeros_like(_p2126)
+            np.add.at(_nn126, _idx126[0::3], _fn126)
+            np.add.at(_nn126, _idx126[1::3], _fn126)
+            np.add.at(_nn126, _idx126[2::3], _fn126)
+            _ln126 = np.linalg.norm(_nn126, axis=1, keepdims=True)
+            _nn126 /= np.maximum(_ln126, 1e-12)
+            _on126 = acc(_mp126["attributes"]["NORMAL"]).astype(np.float64)
+            _use126 = (_ln126[:, 0] > 1e-9) & (_disp126 > 0.3)
+            _on126[_use126] = _nn126[_use126]
+            write_acc(_mp126["attributes"]["NORMAL"], _on126.astype("f4"))
+        print("FACE_FORM8", _mn126, "disp_max_mm",
+              round(float(_disp126.max()), 1),
+              "xmax_mm", round(float(np.abs(_mm126[:, 0]).max()), 1),
+              "ymin_mm", round(float(_mm126[:, 1].min()), 1))
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

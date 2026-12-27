@@ -3864,3 +3864,31 @@ FAILURES 0. Residual: placa palida do perfil, disco/selo
 assimetrico funda frente, notch, boca frente pequena/palida,
 pontos sob olho, franja reta, buraco preto sob mandibula.
 Sem S25, 0.1 aberto.
+
+FACE_FORM8 (2026-12-26 rosto-formato8 sobre a77411f, Lucas:
+oval redondo SEM CANTO, nada quadrado/base reta/escada, sem
+fino/esqueletico nem bochechuda/testa larga). Medido a77411f
+(efbc47e1) xmax(y) pele: 18@1545 59@1555 62@1565 65@1575
+77@1585 84@1615-1635 = salto queixo->mandibula + patamar de
+bochecha = canto quadrado. v1 afunila+sobe leu quadrado de
+novo (xmax 24@1550->59@1560) rejeitada; v2 so remapeio oval
+xmax continuo mas fundo largo/chato rejeitada; dose 1,4 da
+v1 queixo pontudo rejeitada. v3 julgada: remapeia |x|>30 pra
+oval convexa continua alvo 48@1555 55@1565 62@1575 68@1585
+73@1595 78@1605 81@1615 83@1625-1635 80@1645 (maximo nao
+sobe, centro/boca fora) + afunila frente -10 + fundo lateral
+sobe +5 + submental +20 teto z<=118 desce -3 (queixo presente
+sem avancar/alargar). xmax v3: 55@1560 62@1570 70@1580
+74@1590 78@1600 81@1610 83@1620-1630 79@1640, sem salto nem
+patamar. boca.fonte/anel/labios/olho/nariz/cabelo intocados,
+contato runtime. GLB 82d0b347; gate A=0,22 rebake default
+byte-identico cmp limpo e HF_FACE_FORM8=0 reproduz efbc47e1
+(a77411f) cmp limpo. Diff>12: neutra frente 1,03% perfil
+1,32% 3-4 1,22%, media frente 2,25% perfil 1,88%, funda
+frente 2,80% perfil 1,99%, retirada 1,50%, raio-X 0,82%,
+opening 0,00%. Medidas funda 151,0 media 104,7 retirada 45,9
+lateral 0,02 dobra 90/2,48 shaft_r 28,53, testes 7/7
+FAILURES 0. Residual: placa palida do perfil, disco/selo
+assimetrico funda frente, notch, boca frente pequena/palida,
+pontos sob olho, franja reta, buraco preto menor sob
+mandibula. Sem S25, 0.1 aberto.
