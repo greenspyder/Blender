@@ -12342,6 +12342,13 @@ if E("FACE_ZERO", 1.0):
     # sobe com entalhes mais fundos e mecha lateral afunila.
     # =0 reproduz d490bc7. Dose escala o incremento.
     _f155 = E("FACE_ZERO8", 1.4)  # 0,6 sutil na folha; 1,4 julgada
+    # FACE_ZERO9 (rosto em si sobre a931050): folha neutra le
+    # rosto longo/estreito, bochecha plana e olho bravo leve --
+    # maca/bochecha alargam em curva continua (sem voltar
+    # gordinho: testa/queixo quase intactos), sobrancelha/
+    # cilio internos sobem, franja menos pesada.
+    # =0 reproduz a931050. Dose escala o incremento.
+    _f156 = E("FACE_ZERO9", 1.0)
     _z148 = E("FACE_ZERO_Z", 0.0)
     _keys148 = np.array([
         [1540, 14, 58, 26], [1550, 34, 66, 44], [1560, 52, 70, 54],
@@ -12371,6 +12378,10 @@ if E("FACE_ZERO", 1.0):
     if _f154:
         _keys148[:6, 1] -= _f154 * np.array(
             [0.0, 2.0, 4.0, 5.0, 4.0, 2.0])
+    if _f156:
+        _keys148[:, 1] += _f156 * np.array(
+            [0.0, 1.0, 2.0, 3.5, 5.0, 6.0, 6.0, 5.0, 3.0, 1.5,
+             0.5, 0.0, 0.0, 0.0])
 
     def _ring148(y):
         ks = _keys148
@@ -12736,6 +12747,46 @@ if E("FACE_ZERO", 1.0):
             write_acc(_sp155["attributes"]["POSITION"],
                       _sv155.astype("f4"))
         print("FACE_ZERO8 calm brow fringe dose", _f155)
+    if _f156:
+        _bp156 = g["meshes"][HEAD]["primitives"][-1]
+        _bv156 = acc(_bp156["attributes"]["POSITION"]).astype("f8")
+        _bv156[:, 1] += _f156 * (
+            0.0035 * np.exp(-(_bv156[:, 0] / 0.019) ** 2)
+            + 0.0020 * np.exp(-((np.abs(_bv156[:, 0]) - 0.034)
+                                / 0.014) ** 2))
+        write_acc(_bp156["attributes"]["POSITION"],
+                  _bv156.astype("f4"))
+        # sonda hide=lash: o "bravo" e o cilio (linha diagonal
+        # y1653 dentro -> y1642 fora + fio baixo y1632 cruzando
+        # a iris), nao a sobrancelha (escondida na franja).
+        # Remapeia a linha do cilio p/ arco calmo acima do olho:
+        # dentro 1646, meio 1650, fora 1647; fio baixo sobe.
+        _lp156 = g["meshes"][HEAD]["primitives"][-2]
+        _lv156 = acc(_lp156["attributes"]["POSITION"]).astype("f8")
+        _ax156 = np.abs(_lv156[:, 0]) * 1000.0
+        _cur156 = np.interp(_ax156, [10, 25, 35, 45, 58],
+                            [1653, 1647, 1644, 1642, 1642])
+        _des156 = np.interp(_ax156, [10, 25, 35, 45, 58],
+                            [1646, 1649, 1650, 1649, 1647])
+        _dy156 = (_des156 - _cur156) + np.maximum(
+            0.0, 1644.0 - _lv156[:, 1] * 1000.0) * 0.8
+        _lv156[:, 1] += _f156 * _dy156 / 1000.0
+        write_acc(_lp156["attributes"]["POSITION"],
+                  _lv156.astype("f4"))
+        print("FACE_ZERO9 lash arc dy_mm", round(float(_dy156.min()), 1),
+              round(float(_dy156.max()), 1))
+        _hp156 = g["meshes"][HAIRF]["primitives"][0]
+        _hv156 = acc(_hp156["attributes"]["POSITION"]).astype("f8") * 1000.0
+        _edge156 = ss(1705.0, 1648.0, _hv156[:, 1]) \
+            * ss(88.0, 112.0, _hv156[:, 2]) \
+            * ss(74.0, 56.0, np.abs(_hv156[:, 0]))
+        _notch156 = 0.5 - 0.5 * np.cos(
+            2 * math.pi * _hv156[:, 0] / 24.0)
+        _hv156[:, 1] += _f156 * _edge156 * (3.0 + 7.0 * _notch156)
+        _hv156[:, 2] -= _f156 * _edge156 * 2.0
+        write_acc(_hp156["attributes"]["POSITION"],
+                  (_hv156 / 1000.0).astype("f4"))
+        print("FACE_ZERO9 round cheek calm eye dose", _f156)
     print("FACE_ZERO verts", len(_V148), "tris", len(_I148),
           "prims", len(_keep148), "w", _w148, "z", _z148,
           "morph", _dose148,

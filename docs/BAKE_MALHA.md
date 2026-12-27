@@ -4633,3 +4633,20 @@ ROOT_STRETCH=1, EXT_SIDE/UP menores e BALL_HIDE 2/3 piores
 ou iguais -- aba raiz frontal segue teto. Residual: aba
 raiz, disco sem anel completo, franja ainda pesada, sulco
 inferior fraco. Sem S25, 0.1 aberto.
+
+**FACE_ZERO9 (2026-12-27 sobre a931050):** sonda hide=lash
+provou que o olho bravo era o cilio (linha diagonal y1653
+dentro -> y1642 fora + fio baixo y1632 cruzando a iris),
+nao a sobrancelha escondida na franja. Remapeia o cilio
+p/ arco calmo acima do olho (dentro 1646/meio 1650/fora
+1647, fio baixo sobe), maca/bochecha alargam em curva
+continua e franja menos pesada, dose 1,0 (0,6 menor,
+1,4 cilio alto demais). GLB f280e713, gate dois sentidos
+cmp limpo (default=final; HF_FACE_ZERO9=0 reproduz
+a931050 a3ed2310). Peca original shaft_r 35,1 sem
+encolher, entrada max 110: funda 109,6 media 95,3
+retirada 41,9 lateral 0,16; opening diff 0,00%; ciclos
+c2/c5 retirada diff 1,2/1,0%; testes 7/7 FAILURES 0.
+Residual: aba raiz frontal, disco sem anel completo,
+franja ainda pesada, sulco inferior fraco. Sem S25,
+0.1 aberto.
