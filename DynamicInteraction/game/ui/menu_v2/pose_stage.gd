@@ -797,8 +797,8 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					* (1.0 - smoothstep(0.140, 0.180, along)))
 				var _ss_env := OS.get_environment("SEC_SIDE")
 				var _su_env := OS.get_environment("SEC_UP")
-				var _fs := lerpf(1.0, float(_ss_env) if _ss_env != "" else 0.92, _sec_w) # disco-anel2 2026-12-27 sobre 67b78ed: secao menos oval vertical (0,92x1,09, area ~1) + HASTE_DEEP 0,8 + SEC_DOME 0,85 = disco media menor/redondo, anel rosa emerge funda/perfil; 0,82/1,22/0,6/0,65 volta. mira-2026-12-24: secao rodada 68mm larga furava bochecha (lasca); redistribuir p/ oval vertical do anel, area conservada 0,82*1,22=1,0; SEC_SIDE=1/SEC_UP=1 volta
-				var _fu := lerpf(1.0, float(_su_env) if _su_env != "" else 1.09, _sec_w)
+				var _fs := lerpf(1.0, float(_ss_env) if _ss_env != "" else 1.05, _sec_w) # disco-anel5 2026-12-27 sobre 4a04f95: SEC_ROT30+secao 1,05x0,95+HASTE_DEEP1,0 disco media mais baixo com arco labial no topo e anel funda ao redor da coluna; SEC_ROT=45/SEC_SIDE=0.92/SEC_UP=1.09/HASTE_DEEP=0.95 volta. disco-anel2 2026-12-27 sobre 67b78ed: secao menos oval vertical (0,92x1,09, area ~1) + HASTE_DEEP 0,8 + SEC_DOME 0,85 = disco media menor/redondo, anel rosa emerge funda/perfil; 0,82/1,22/0,6/0,65 volta. mira-2026-12-24: secao rodada 68mm larga furava bochecha (lasca); redistribuir p/ oval vertical do anel, area conservada 0,82*1,22=1,0; SEC_SIDE=1/SEC_UP=1 volta
+				var _fu := lerpf(1.0, float(_su_env) if _su_env != "" else 0.95, _sec_w)
 				var _dome_env := OS.get_environment("SEC_DOME")
 				var _dome := float(_dome_env) if _dome_env != "" else 0.85 # disco-anel2: cupula externa fecha o toco sem ponta (1,0 pontudo perfil, 0,6 disco largo)
 				if _dome > 0.0 and along < 0.0:
@@ -807,7 +807,7 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					_fs *= _df
 					_fu *= _df
 				var _rot_env := OS.get_environment("SEC_ROT")
-				var _rot := deg_to_rad(float(_rot_env) if _rot_env != "" else 45.0) * _sec_w # disco-anel3: 75 oval deitada cobria nariz/boca; 45 redistribui diagonal (30 vira crescente/gancho funda, rejeitado)
+				var _rot := deg_to_rad(float(_rot_env) if _rot_env != "" else 30.0) * _sec_w # disco-anel5: 15/25 gancho funda, 35/45 disco media alto; 30 equilibra. disco-anel3: 75 oval deitada cobria nariz/boca; 45 redistribui diagonal (30 vira crescente/gancho funda, rejeitado)
 				var _rs2 := r_side * cos(_rot) - r_up * sin(_rot)
 				var _ru2 := r_side * sin(_rot) + r_up * cos(_rot)
 				var goal := center + side * _rs2 * f * _fs + normal * _ru2 * f * _fu
@@ -2199,7 +2199,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			# medida, retirada (46 mm) mantem o selo cheio.
 			# HASTE_DEEP=1 volta a dose cheia nas duas fases.
 			var deep_dose := float(OS.get_environment("HASTE_DEEP")) \
-				if OS.get_environment("HASTE_DEEP") != "" else 0.95 # disco-anel4 2026-12-27 sobre 76eb932: com SEAL_BOJO=0/EXT_UP=0 a dose 0,95 emerge o anel sem o notch de antes; 0,88/0,92 menores, HASTE_DEEP=0.80 volta. disco-anel2 2026-12-27: anel fonte enterrado a 0,65 (sonda esconder diff media/funda ~0); 0,8 emerge selo sem notch de 0,95, com secao 0,92x1,09/dome0,85. selo-media 2026-12-27: com disco centrado na media, 0,65 encolhe a ponta rosa sob o disco sem apagar o selo da funda (0,75 volta); selo-disco 2026-12-27 sobre c390646: sonda pos-drive notch = lobulo boca.fonte vazando ao lado do disco (sem fonte some, sem anel fica); 0,95 notch vermelho funda, 1,0 pior, 0,65 selo some; 0,75 + EXT_SIDE 24 notch some e selo rosa dos dois lados; 0,95 volta
+				if OS.get_environment("HASTE_DEEP") != "" else 1.0 # disco-anel5: dose cheia com secao nova emerge anel sem notch; HASTE_DEEP=0.95 volta. disco-anel4 2026-12-27 sobre 76eb932: com SEAL_BOJO=0/EXT_UP=0 a dose 0,95 emerge o anel sem o notch de antes; 0,88/0,92 menores, HASTE_DEEP=0.80 volta. disco-anel2 2026-12-27: anel fonte enterrado a 0,65 (sonda esconder diff media/funda ~0); 0,8 emerge selo sem notch de 0,95, com secao 0,92x1,09/dome0,85. selo-media 2026-12-27: com disco centrado na media, 0,65 encolhe a ponta rosa sob o disco sem apagar o selo da funda (0,75 volta); selo-disco 2026-12-27 sobre c390646: sonda pos-drive notch = lobulo boca.fonte vazando ao lado do disco (sem fonte some, sem anel fica); 0,95 notch vermelho funda, 1,0 pior, 0,65 selo some; 0,75 + EXT_SIDE 24 notch some e selo rosa dos dois lados; 0,95 volta
 			var mouth_dose := clampf(mouth_phys, 0.0, 1.0) * lerpf(1.0,
 				deep_dose, smoothstep(0.040, 0.130,
 					float(_canal_state.get("depth", 0.0))))
