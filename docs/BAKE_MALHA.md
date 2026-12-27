@@ -4670,3 +4670,22 @@ estavel); testes 7/7 FAILURES 0. Residual: aba raiz
 frontal, disco sem anel completo, franja ainda pesada,
 sulco inferior ainda fraco, rosto ainda longo. Sem S25,
 0.1 aberto.
+
+**FACE_ZERO11 + BUTT_CREASE4 (2026-12-27 sobre 762cb40):**
+folha neutra ainda lia rosto longo, boca larga/chata,
+franja pesada e sulco inferior fraco. Bochecha/mandibula
+alargam em curva continua, terco inferior encurta, boca
+estreita, franja menos pesada; dobra inferior das
+nadegas recua em curva suave com bandas partindo lateral,
+sulco central e frente fora, sem cratera. Dose 1,4
+julgada (0,6 sutil, 1,0 menor). GLB aab87b9c, gate dois
+sentidos cmp limpo (default=final; HF_FACE_ZERO11=0+
+HF_BUTT_CREASE4_DOSE=0 reproduz 762cb40 15c8c0f0). Peca
+original shaft_r 35,1 sem encolher, entrada max 110:
+funda 109,6 media 95,3 retirada 41,9 lateral 0,16; diff
+neutra 0,98% media 1,53% funda 1,80% opening tras 0,36%
+perfil 0,36%; ciclos c2/c5 retirada diff 1,21% frente/
+3,04% perfil (baba/jitter, rosto estavel); testes 7/7
+FAILURES 0. Residual: aba raiz frontal, disco sem anel
+completo, franja ainda pesada, sulco inferior ainda
+fraco, rosto ainda longo. Sem S25, 0.1 aberto.

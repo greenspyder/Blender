@@ -6430,6 +6430,37 @@ if E("BUTT_CREASE3", 1.0):
               round(float(_dz.max()), 1),
               "moved", int((np.abs(_dz) > 1.0).sum()))
 
+# BUTT_CREASE4 (2026-12-27 sobre 762cb40, Lucas: arrume as
+# nadegas; residual sulco inferior fraco, degrau alto perfil).
+# Dobra inferior y~838 recua mais em curva suave, pico y965
+# avanca, ombro alto y1125 recua, bandas partem lateral embaixo,
+# sulco central |x|<20 e frente fora, sem cratera.
+# HF_BUTT_CREASE4=0 reproduz 762cb40.
+if E("BUTT_CREASE4", 1.0):
+    _bc4 = E("BUTT_CREASE4_DOSE", 1.4)
+    for _bi in (0, 1):
+        _mp = g["meshes"][3]["primitives"][_bi]
+        _p = acc(_mp["attributes"]["POSITION"]).astype(np.float64)
+        _mm = _p * 1000.0
+        _w = ss(35.0, 70.0, np.abs(_mm[:, 0])) \
+            * (1.0 - ss(140.0, 175.0, np.abs(_mm[:, 0]))) \
+            * ss(70.0, 120.0, -_mm[:, 2])
+        _g = lambda c, sg: np.exp(-0.5 * ((_mm[:, 1] - c) / sg) ** 2)
+        _dz = _bc4 * (16.0 * _g(838.0, 26.0)
+                      - 7.0 * _g(965.0, 48.0)
+                      + 9.0 * _g(1125.0, 36.0)) * _w
+        _p[:, 2] += _dz / 1000.0
+        _dx = _bc4 * 4.5 * _g(905.0, 62.0) \
+            * ss(20.0, 60.0, np.abs(_mm[:, 0])) \
+            * (1.0 - ss(120.0, 170.0, np.abs(_mm[:, 0]))) \
+            * ss(70.0, 120.0, -_mm[:, 2])
+        _p[:, 0] += np.sign(_mm[:, 0]) * _dx / 1000.0
+        write_acc(_mp["attributes"]["POSITION"], _p.astype("f4"))
+        print("BUTT_CREASE4 prim", _bi, "dose", _bc4,
+              "dz_mm", round(float(_dz.min()), 1),
+              round(float(_dz.max()), 1),
+              "moved", int((np.abs(_dz) > 1.0).sum()))
+
 # CHEEK_RECON (2026-12-26 noite local sobre aefd98a, Lucas: rosto
 # amassado/achatado/degraus/nao redondo, desenho alvo oval continuo).
 # Medido skin.face.003 pos-ANEL/BUTT: faixa frontal y1510-1652 tem
@@ -12386,6 +12417,12 @@ if E("FACE_ZERO", 1.0):
     # boca estreita/definida, franja menos pesada.
     # =0 reproduz fa22c64. Dose escala o incremento.
     _f157 = E("FACE_ZERO10", 1.4)  # 0,6 sutil; 1,4 julgada
+    # FACE_ZERO11 (rosto em si sobre 762cb40): folha neutra
+    # ainda le rosto longo, boca larga/chata, franja pesada --
+    # bochecha/mandibula alargam em curva continua, terco
+    # inferior encurta, boca estreita, franja menos pesada.
+    # =0 reproduz 762cb40. Dose escala o incremento.
+    _f158 = E("FACE_ZERO11", 1.4)
     _z148 = E("FACE_ZERO_Z", 0.0)
     _keys148 = np.array([
         [1540, 14, 58, 26], [1550, 34, 66, 44], [1560, 52, 70, 54],
@@ -12424,6 +12461,11 @@ if E("FACE_ZERO", 1.0):
             [0.0, 1.5, 3.0, 5.0, 7.0, 8.0, 8.0, 6.0, 3.0, 1.0,
              0.0, 0.0, 0.0, 0.0])
 
+    if _f158:
+        _keys148[:, 1] += _f158 * np.array(
+            [0.0, 2.0, 4.0, 6.0, 7.0, 7.0, 6.0, 4.0, 2.0, 0.5,
+             0.0, 0.0, 0.0, 0.0])
+
     def _ring148(y):
         ks = _keys148
         if y <= ks[0, 0]:
@@ -12444,6 +12486,8 @@ if E("FACE_ZERO", 1.0):
         _y = 1540.0 + (1745.0 - 1540.0) * _iy / (_NY148 - 1)
         if _f154 and _y < 1588.0:
             _y = 1588.0 + (_y - 1588.0) * (1.0 - 0.14 * _f154)
+        if _f158 and _y < 1588.0:
+            _y = 1588.0 + (_y - 1588.0) * (1.0 - 0.10 * _f158)
         _rx, _zc, _rz = _ring148(_y)
         _rx *= _w148 * (1.0 - _t149 * (
             0.55 * math.exp(-((_y - 1615.0) / 45.0) ** 2)
@@ -12510,7 +12554,7 @@ if E("FACE_ZERO", 1.0):
     _C148 = _C148 * (1 - _bk149 * _bl148[:, None]) \
         + np.array([1.0, 0.52, 0.52]) * (_bk149 * _bl148[:, None])
     _lp148 = np.exp(-((_y148 - 1588) / (8.0 + _f149 - 2.0 * _f153)) ** 2) \
-        * np.exp(-(_x148 / (27.0 + 2.0 * _f149 - 5.0 * _f153 - 3.0 * _f154 - 4.0 * _f157)) ** 2) * _front148
+        * np.exp(-(_x148 / (27.0 + 2.0 * _f149 - 5.0 * _f153 - 3.0 * _f154 - 4.0 * _f157 - 3.0 * _f158)) ** 2) * _front148
     _lk149 = 0.62 + 0.10 * _f149 + 0.16 * _f153
     _C148 = _C148 * (1 - _lk149 * _lp148[:, None]) \
         + np.array([0.96, 0.38, 0.42]) * (_lk149 * _lp148[:, None])
@@ -12841,6 +12885,27 @@ if E("FACE_ZERO", 1.0):
         write_acc(_hp157["attributes"]["POSITION"],
                   (_hv157 / 1000.0).astype("f4"))
         print("FACE_ZERO10 round short face dose", _f157)
+    if _f158:
+        _hp158 = g["meshes"][HAIRF]["primitives"][0]
+        _hv158 = acc(_hp158["attributes"]["POSITION"]).astype("f8") * 1000.0
+        _edge158 = ss(1705.0, 1648.0, _hv158[:, 1]) \
+            * ss(88.0, 112.0, _hv158[:, 2]) \
+            * ss(74.0, 56.0, np.abs(_hv158[:, 0]))
+        _notch158 = 0.5 - 0.5 * np.cos(
+            2 * math.pi * _hv158[:, 0] / 24.0)
+        _hv158[:, 1] += _f158 * _edge158 * (5.0 + 12.0 * _notch158)
+        _hv158[:, 2] -= _f158 * _edge158 * 3.0
+        write_acc(_hp158["attributes"]["POSITION"],
+                  (_hv158 / 1000.0).astype("f4"))
+        _bp158 = g["meshes"][HEAD]["primitives"][-1]
+        _bv158 = acc(_bp158["attributes"]["POSITION"]).astype("f8")
+        _bv158[:, 1] += _f158 * (
+            0.0030 * np.exp(-(_bv158[:, 0] / 0.019) ** 2)
+            + 0.0018 * np.exp(-((np.abs(_bv158[:, 0]) - 0.034)
+                                / 0.014) ** 2))
+        write_acc(_bp158["attributes"]["POSITION"],
+                  _bv158.astype("f4"))
+        print("FACE_ZERO11 round short face dose", _f158)
     print("FACE_ZERO verts", len(_V148), "tris", len(_I148),
           "prims", len(_keep148), "w", _w148, "z", _z148,
           "morph", _dose148,
