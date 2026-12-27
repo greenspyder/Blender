@@ -4914,3 +4914,25 @@ raiz frontal cobre metade do rosto media/funda, disco sem
 anel labial completo, boca ainda mancha, blush forte no
 contato, opening prateleira/maos garra, domo raio-X nao
 desce. Sem S25, 0.1 aberto.
+
+REBUILD_ZERO v5 sobre 7ac0d95 (Lucas: "Ta tudo destruido faca
+do 0"; sem dose empilhada, desenho unico redesenhado no mesmo
+bloco): maca alarga mais e mandibula afunila em curva unica,
+franja abre mais em arco continuo sem ponta, laterais mais
+curtas/afuniladas, blush bem mais suave/lateral, linha da boca
+mais estreita/definida, nadegas topo recolhe mais em curva
+larga + dobra inferior mais definida campo unico. Dose
+0,6/1,0/1,4 bakeadas+renderizadas Godot real com reimport;
+1,0 julgada (0,6 menor; 1,4 franja espinhuda/rosto fino).
+GLB c26b7b16, gate dois sentidos cmp limpo (default=final;
+HF_REBUILD_ZERO=0 reproduz 2225729 65246ee9). Peca original
+sem encolher, entrada max 110: funda 109,5 media 95,2
+retirada 41,7 lateral 0,02 shaft_r ~35,8 funda. Diff vs
+7ac0d95 neutra 2,74% media 4,31% funda 4,29% retirada perfil
+3,74% xray 2,05% opening tras 0,13% perfil 0,23%; ciclos
+c2/c5 retirada diff 0,32% frente/1,99% perfil (baba/jitter,
+sem acumulo); testes 7/7 FAILURES 0, 0 SCRIPT ERROR.
+Residual: aba raiz frontal cobre metade do rosto media/funda,
+disco sem anel labial completo, boca ainda mancha, blush
+forte no contato, opening prateleira/maos garra, domo raio-X
+nao desce. Sem S25, 0.1 aberto.
