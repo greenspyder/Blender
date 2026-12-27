@@ -6038,7 +6038,7 @@ render_mode blend_mix, depth_draw_never, cull_back, diffuse_lambert_wrap, specul
 uniform vec3 entry = vec3(0.0);
 uniform vec3 axis = vec3(0.0, 0.0, 1.0);
 uniform float wet = 0.0;
-uniform float alpha = 0.22;
+uniform float alpha = 0.36;
 varying vec3 world_pos;
 void vertex() {
 	VERTEX += NORMAL * 0.0014 * wet;
@@ -6060,7 +6060,7 @@ void fragment() {
 	mat.shader = sh
 	mat.render_priority = 7
 	var _sa_env := OS.get_environment("SALIVA_SHELL_A")
-	mat.set_shader_parameter("alpha", float(_sa_env) if _sa_env != "" else 0.22)
+	mat.set_shader_parameter("alpha", float(_sa_env) if _sa_env != "" else 0.36)
 	_saliva_shell_mats.append(mat)
 	return mat
 
@@ -6116,7 +6116,7 @@ func _xray_piece_material() -> ShaderMaterial:
 render_mode depth_test_disabled, depth_draw_never, cull_back, diffuse_lambert_wrap, specular_disabled;
 uniform vec3 entry = vec3(0.0);
 uniform vec3 axis = vec3(0.0, 0.0, 1.0);
-uniform float alpha = 0.55;
+uniform float alpha = 0.80;
 varying vec3 world_pos;
 void vertex() {
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -6137,7 +6137,7 @@ void fragment() {
 	mat.shader = sh
 	mat.render_priority = 6
 	var _xa_env := OS.get_environment("XRAY_REAL_A")
-	mat.set_shader_parameter("alpha", float(_xa_env) if _xa_env != "" else 0.55)
+	mat.set_shader_parameter("alpha", float(_xa_env) if _xa_env != "" else 0.80)
 	if not _canal_state.is_empty():
 		mat.set_shader_parameter("entry", _canal_state.get("entry", Vector3.ZERO))
 		mat.set_shader_parameter("axis", (_canal_state.get("axis", _piece_axis) as Vector3).normalized())
