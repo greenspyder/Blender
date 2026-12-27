@@ -4340,3 +4340,32 @@ cmp limpo. Medidas funda 151,0 media 104,7 retirada
 sem anel labial, pontos sob olho, boca repouso
 pequena, borda inferior da mecha horizontal no blow.
 Sem S25, 0.1 aberto.
+
+**FACE_HAIR_STRAND_EDGE (2026-12-27 placa-forma9 sobre
+5d1e94a):** borda inferior da mecha horizontal no blow
+perfil -- asa/prateleira preta reta sobre bochecha/
+mandibula, ponta rombuda pra frente (cabelo prim0
+lateral |x|>50 fundo ymin 1519-1558 quase constante
+em z20..120, zmax 105-108 em y1520-1640; prim2/3
+fundo y1565). Mecanismo novo, nao avancar/recuar a
+borda (tetos HAIR_EDGE/DIAGONAL): entalhes ao longo
+de z na faixa inferior, vales sobem dy_max 24,0 dose
+1,0 e recuam dz-7, pontas em z~45/80/112 ficam baixas
+cobrindo o slab, some acima de y1645; pele/olho/
+boca.fonte/queixo intocados, contato runtime. Doses
+0,7 (sutil) e 1,3 (pontas espinhosas) renderizadas e
+rejeitadas; 1,0 julgada: prateleira quebrada em
+pontas de mecha media/funda/retirada/neutra perfil,
+olho visivel/simetrico, frente intacta, peca dentro
+invisivel na vista comum e curvando so no raio-X.
+Diff>12 neutra frente 1,60% perfil 3,77% 3-4 2,14%,
+media frente 1,32% perfil 4,91%, funda frente 1,33%
+perfil 4,91%, retirada 4,89%, xray 1,87%, opening
+0,00%. GLB fe26c12c; rebake A=0,22 byte-identico cmp
+limpo, HF_FACE_HAIR_STRAND_EDGE=0 reproduz 08436ac1
+(5d1e94a) cmp limpo. Medidas funda 151,0 media 104,7
+(t1,17) retirada 45,9 lateral 0,02 dobra 90/2,48
+shaft_r 28,53, 29,8 fora aceito, testes 7/7
+FAILURES 0. Residual: placa frontal menor, disco sem
+anel labial, pontos sob olho, boca repouso pequena.
+Sem S25, 0.1 aberto.

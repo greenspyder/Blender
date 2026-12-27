@@ -11984,6 +11984,63 @@ if E("FACE_HAIR_DIAGONAL", 1.0):
 
 
 
+# FACE_HAIR_STRAND_EDGE (2026-12-27 placa-forma9 sobre
+# 5d1e94a, Lucas: formato bonito/convincente, superficie
+# unica, ganho alto). Defeito base folha/zoom: borda
+# inferior da mecha horizontal no blow perfil -- asa/
+# prateleira preta reta sobre bochecha/mandibula, ponta
+# rombuda apontando pra frente; placa frontal menor,
+# disco sem anel, pontos sob olho, boca repouso
+# pequena. Dono medido 5d1e94a (08436ac1): cabelo prim0
+# lateral |x|>50 fundo ymin 1519-1558 quase constante
+# em z20..120 (prateleira), zmax 105-108 em y1520-1640;
+# prim2/3 fundo y1565 em z20-53. Referencia: mecha
+# lateral termina em pontas de mecha sobre a mandibula,
+# borda inferior recortada, nunca prateleira reta.
+# Mecanismo novo (nao avancar/recuar a borda, tetos
+# HAIR_EDGE/DIAGONAL): entalhes ao longo de z na faixa
+# inferior -- vales sobem dy ate ~22 e recuam dz leve,
+# pontas em z~45/80/112 ficam baixas cobrindo o slab;
+# some acima de y1645 (olho/franja intactos) e atras
+# de z0. Pele/olho/boca.fonte/queixo intocados, queixo
+# nao avanca/alarga, selo/bochecha contato runtime.
+# HF_FACE_HAIR_STRAND_EDGE=0 reproduz 5d1e94a (08436ac1).
+# Dose: HF_FACE_HAIR_STRAND_EDGE_DOSE.
+if E("FACE_HAIR_STRAND_EDGE", 1.0):
+    _dose144 = E("FACE_HAIR_STRAND_EDGE_DOSE", 1.0)
+    for _hi144 in (0, 2, 3):
+        _mp144 = g["meshes"][HAIRF]["primitives"][_hi144]
+        _mm144 = acc(_mp144["attributes"]["POSITION"]).astype(
+            np.float64) * 1000.0
+        _orig144 = _mm144.copy()
+        _ax144 = np.abs(_orig144[:, 0])
+        _y144 = _orig144[:, 1]
+        _z144 = _orig144[:, 2]
+        _w144 = (ss(50.0, 76.0, _ax144)
+                 * (1.0 - ss(122.0, 150.0, _ax144))
+                 * ss(1496.0, 1536.0, _y144)
+                 * (1.0 - ss(1588.0, 1648.0, _y144))
+                 * ss(-6.0, 26.0, _z144)
+                 * (1.0 - ss(108.0, 132.0, _z144)))
+        _val144 = 0.5 + 0.5 * np.cos(
+            2.0 * np.pi * (_z144 - 28.0) / 35.0)
+        _amp144 = 24.0 if _hi144 == 0 else 14.0
+        _mm144[:, 1] += _dose144 * _amp144 * _w144 * _val144
+        _mm144[:, 2] -= _dose144 * 7.0 * _w144 * _val144
+        write_acc(_mp144["attributes"]["POSITION"],
+                  (_mm144 / 1000.0).astype("f4"))
+        _recompute_normals101(_mp144)
+        print("FACE_HAIR_STRAND_EDGE prim", _hi144, "dose",
+              _dose144,
+              "moved", int((np.abs(_mm144 - _orig144).max(1)
+                            > 0.5).sum()),
+              "dy_max", round(float((_mm144[:, 1]
+                                     - _orig144[:, 1]).max()), 1),
+              "dz_min", round(float((_mm144[:, 2]
+                                     - _orig144[:, 2]).min()), 1))
+
+
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
