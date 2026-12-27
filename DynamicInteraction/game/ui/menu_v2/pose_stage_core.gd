@@ -6038,7 +6038,8 @@ render_mode blend_mix, depth_draw_never, cull_back, diffuse_lambert_wrap, specul
 uniform vec3 entry = vec3(0.0);
 uniform vec3 axis = vec3(0.0, 0.0, 1.0);
 uniform float wet = 0.0;
-uniform float alpha = 0.36;
+uniform float alpha = 0.60;
+uniform float floor_a = 0.30;
 varying vec3 world_pos;
 void vertex() {
 	VERTEX += NORMAL * 0.0014 * wet;
@@ -6050,8 +6051,8 @@ void fragment() {
 	}
 	float fres = pow(1.0 - abs(dot(normalize(NORMAL), normalize(VIEW))), 2.0);
 	ALBEDO = vec3(0.90, 0.97, 1.0);
-	EMISSION = vec3(0.35, 0.48, 0.58) * (0.25 + 0.75 * fres);
-	ALPHA = alpha * wet * (0.15 + 0.85 * fres);
+	EMISSION = vec3(0.35, 0.48, 0.58) * (0.18 + 0.82 * fres);
+	ALPHA = alpha * wet * (floor_a + (1.0 - floor_a) * fres);
 	ROUGHNESS = 0.05;
 	SPECULAR = 1.0;
 }
@@ -6059,8 +6060,14 @@ void fragment() {
 	var mat := ShaderMaterial.new()
 	mat.shader = sh
 	mat.render_priority = 7
+	# Baba-xray3 2026-12-27 sobre 7554e9a: piso 0,15 sumia no
+	# perfil (peca seca, so fio); alfa 0,60 + piso 0,30 le camada
+	# translucida em volta sem lavar cinza (0,7 renderizada leu
+	# leitosa na glande). SALIVA_SHELL_A=0.36/SALIVA_SHELL_FLOOR=0.15 volta.
 	var _sa_env := OS.get_environment("SALIVA_SHELL_A")
-	mat.set_shader_parameter("alpha", float(_sa_env) if _sa_env != "" else 0.36)
+	mat.set_shader_parameter("alpha", float(_sa_env) if _sa_env != "" else 0.60)
+	var _sf_env := OS.get_environment("SALIVA_SHELL_FLOOR")
+	mat.set_shader_parameter("floor_a", float(_sf_env) if _sf_env != "" else 0.30)
 	_saliva_shell_mats.append(mat)
 	return mat
 
@@ -6118,12 +6125,16 @@ uniform vec3 entry = vec3(0.0);
 uniform vec3 axis = vec3(0.0, 0.0, 1.0);
 uniform float alpha = 0.80;
 uniform float rim = 1.0;
+uniform float long_shade = 1.0;
 varying vec3 world_pos;
+varying vec3 world_nrm;
 void vertex() {
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	world_nrm = normalize(mat3(MODEL_MATRIX) * NORMAL);
 }
 void fragment() {
-	if (dot(world_pos - entry, axis) < 0.0) {
+	float along = dot(world_pos - entry, axis);
+	if (along < 0.0) {
 		discard;
 	}
 	float fres = pow(1.0 - abs(dot(normalize(NORMAL), normalize(VIEW))), 2.0);
@@ -6138,6 +6149,21 @@ void fragment() {
 		float edge = pow(fres, 1.5);
 		col = mix(vec3(0.62, 0.36, 0.28), vec3(0.23, 0.10, 0.08), edge * rim);
 		a = alpha * mix(0.20, 1.0, edge * rim + (1.0 - rim) * 0.55);
+		if (long_shade > 0.001) {
+			// Baba-xray3 2026-12-27 sobre 7554e9a: centro 0,20
+			// lia domo lavado sem direcao (curva s0/L e alfa do
+			// canal renderizados quase iguais/veu magenta).
+			// Sombra longitudinal da malha real: centro ganha
+			// corpo e escurece p/ a ponta, faixa de luz no topo
+			// do tubo segue a descida. XRAY_LONG=0 volta.
+			float u = clamp(along / 0.13, 0.0, 1.0);
+			float center = 1.0 - edge;
+			col = mix(col, vec3(0.30, 0.14, 0.11), center * u * 0.55 * long_shade);
+			a = alpha * mix(mix(0.20, 1.0, edge * rim + (1.0 - rim) * 0.55),
+				mix(0.52, 1.0, edge), long_shade);
+			float top = pow(max(world_nrm.y, 0.0), 3.0);
+			col += vec3(0.30, 0.20, 0.14) * top * center * long_shade;
+		}
 	}
 	ALBEDO = col;
 	EMISSION = col * 0.35;
@@ -6152,6 +6178,8 @@ void fragment() {
 	mat.set_shader_parameter("alpha", float(_xa_env) if _xa_env != "" else 0.80)
 	var _xr_env := OS.get_environment("XRAY_RIM")
 	mat.set_shader_parameter("rim", float(_xr_env) if _xr_env != "" else 1.0)
+	var _xl_env := OS.get_environment("XRAY_LONG")
+	mat.set_shader_parameter("long_shade", float(_xl_env) if _xl_env != "" else 1.0)
 	if not _canal_state.is_empty():
 		mat.set_shader_parameter("entry", _canal_state.get("entry", Vector3.ZERO))
 		mat.set_shader_parameter("axis", (_canal_state.get("axis", _piece_axis) as Vector3).normalized())
