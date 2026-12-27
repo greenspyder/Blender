@@ -29,11 +29,11 @@ no mesmo tipo de commit ou declare a divergência.
 
 | Medida | Valor vigente | Leitura |
 |---|---|---|
-| Funda | 150,9 mm, `no_limite` | Inserção profunda no limite anatômico; além não entra (engasgo/retração), nunca pela nuca |
+| Funda | 134,0 mm (t=1,40) | Lucas 2026-12-27: "na penetracao total nao deveria entrar ate as bolas, isso é demais" — endpoint máximo recuou de 150,9 deixando haste visível antes das bolas; média 104,7 (t=1,17) e retirada 45,9 intactas, peça não encolheu. `BLOW_DEEP_MM=153` restaura o endpoint antigo p/ comparação |
 | Lateral | 0,0 mm | Desvio lateral da peça no eixo; peça recentraliza, não atravessa |
 | Dobra | 90,0° na funda / 2,5° na retirada | Curvatura da peça gelatinosa inserida (reta e dura fora, curva com a garganta dentro, visível no raio-X ancorado nela); medido no canal: `bend_deg` 90,0 em t=1,40 e 2,48 em t=0,95 (2026-12-22) |
 | Retirada | 45,9 mm | Fase de retirada: boca acompanha/suga, bochecha afunda, lábios puxados pela peça por física; queixo/mandíbula nunca avançam |
-| Fora na funda | 29,8 mm | **Aceito por Lucas** (2026-12-22: um pouco fora na inserção máxima não tem problema) |
+| Fora na funda | haste visível antes das bolas | Lucas 2026-12-27 corrigiu a leitura de 2026-12-22: entrar até as bolas é demais; julgar na folha/S25 se 134,0 mm é o ponto |
 
 Lacuna honesta de glossário: relatórios antigos medem
 "profundidade 125,93 mm" na funda com definição diferente da
@@ -46,11 +46,19 @@ mede e relatório que provou o valor.
 
 ## Decisões (dono: Lucas)
 
-- **29,8 mm fora na funda: aceito** (Lucas, 2026-12-22 ~06:23 BRT:
-  "Um pouco fora na insercao máxima nao tem problema"). Na escala
-  autorizada da peça oral (×0,87/×0,77), sobram 29,8 mm fora e
-  isso está bem: não encolher além do autorizado nem passar do
-  limite anatômico pra zerar.
+- **Funda sem ir até as bolas (Lucas, 2026-12-27):** "na
+  penetracao total nao deveria entrar ate as bolas, isso é
+  demais" — supersede a leitura de 2026-12-22 (29,8 mm fora
+  aceito). Endpoint máximo 134,0 mm, média/retirada intactas;
+  não encolher além do autorizado nem passar do limite.
+- **`blow_grossa` começa parada e fora (Lucas, 2026-12-27):**
+  sem animação ativa nem penetração inicial, pra ele testar a
+  entrada; botão Animação solta o hold e a entrada rampa ~0,9 s.
+  Após a remoção, camada translúcida de baba ao redor da própria
+  peça (além dos fios boca→peça), estado molhado de contato.
+- **Raio-X mostra a peça mesmo (Lucas, 2026-12-27):** duplicata
+  irmã da malha real deformada, não cordão procedural; sonda
+  esconder fonte/fantasma provou.
 - Prova no Galaxy S25: pendente; sem ela 0.1/0.0.5 seguem abertos.
 - **`blow` herdada DEPRECIADA (Lucas, 2026-12-24):** rosto vira
   pra cima sozinho e a peça faz clipping sem sentido. Não

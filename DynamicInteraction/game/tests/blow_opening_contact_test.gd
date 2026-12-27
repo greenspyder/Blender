@@ -20,6 +20,10 @@ func _stage(pose_id: String) -> Node3D:
 	root.add_child(st)
 	for _i in 24:
 		await process_frame
+	# blow_grossa nasce parada/fora (Lucas 2026-12-27); este teste
+	# mede o ciclo, entao solta o hold como o botao Animacao faria.
+	st.set("_blow_entry_hold", false)
+	st.set("_blow_entry_ramp", 1.0)
 	return st
 
 func _sulco(st: Node3D) -> float:
@@ -39,6 +43,12 @@ func _sulco(st: Node3D) -> float:
 
 func _run() -> void:
 	var bs := await _stage("blow_grossa")
+	# Nasce parada/fora (Lucas 2026-12-27): dirige ao engajamento
+	# antes de medir o morph do selo.
+	bs.set("_time", 1.17)
+	for _i in 6:
+		bs.call("_drive_motion")
+		bs.call("_update_canal", 0.016)
 	# 0.0.5fg boca fonte fenda->bolsa: selo e a propria boca
 	# (morph boca_abre dirigido por contato + bolsa na malha);
 	# anel/pads/cavidade runtime aposentados (fio rosa/disco).

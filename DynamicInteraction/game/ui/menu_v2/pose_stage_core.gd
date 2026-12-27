@@ -333,6 +333,21 @@ var _cam_locked := false
 ## um tempo (no V30 a cabeça para antes do fluido) — com o botão o Lucas
 ## controla se ela se move ou fica parada.
 var _motion_on := true
+## Lucas 2026-12-27: blow_grossa comeca PARADA e FORA da boca p/
+## ele testar a entrada. Hold inicial segura a glande 55 mm antes
+## do plano labial; ligar "Animacao" solta o hold e a entrada
+## rampa em ~0,9 s ate a profundidade do ciclo (medidas do ciclo
+## intactas depois da rampa). Pausar no meio nao rearma o hold.
+var _blow_entry_hold := false
+var _blow_entry_ramp := 1.0
+## Camada translucida de baba ao redor da peca apos a remocao
+## (Lucas 2026-12-27): duplicata da malha real deformada, expandida
+## pela normal no shader, so no trecho fora da boca. _saliva_wet e
+## o estado molhado de contato (sobe na funda, le na retirada).
+var _saliva_shells: Array = []
+var _saliva_shell_mats: Array = []
+var _saliva_wet := 0.0
+var _saliva_was_deep := false
 ## Velocidade da animação: fator do tempo (1,0 = normal; 1,25 e 1,5 =
 ## mais rápido; 0,5 = metade; 0,25 = um quarto). O botão "Velocidade"
 ## troca entre eles. Vale para qualquer pose (a animação dela pode ser
@@ -801,6 +816,7 @@ func _ready() -> void:
 		_fail("Pose não informada.")
 		return
 	_setup(pose_id, script_path)
+	_anim_button.text = "Animação: ON" if _motion_on else "Animação: OFF"
 
 
 ## Chão do palco (apoio julgável): sem ele, poses de chão/cama
@@ -826,6 +842,8 @@ func _process(delta: float) -> void:
 		return
 	if _motion_on:
 		_time += delta * _motion_speed
+		if _blow_entry_ramp < 1.0:
+			_blow_entry_ramp = clampf(_blow_entry_ramp + delta / 0.9, 0.0, 1.0)
 	# Expressao base do quadro (neutra por padrao). Na blow o selo
 	# reaplica com max(expressao, contato) em _update_lip_ring, entao
 	# isto nunca abaixa a boca que a fisica de contato abriu; fora da
@@ -929,6 +947,11 @@ func face_live_state() -> Dictionary:
 
 func _setup(pose_id: String, script_path: String) -> void:
 	_pose_id = pose_id
+	if pose_id == "blow_grossa":
+		_motion_on = false
+		_blow_entry_hold = true
+		_blow_entry_ramp = 0.0
+		_time = 0.0
 	var script := load(script_path) as GDScript
 	if script == null:
 		_fail("Não consegui carregar a pose: %s" % script_path)
@@ -2834,7 +2857,7 @@ func _piece_glans_world(axis: Vector3, base_w: Vector3) -> Vector3:
 	var near: Array = []
 	for node in _penis.find_children("*", "MeshInstance3D", true, false):
 		var mi := node as MeshInstance3D
-		if mi.mesh == null or mi.skin == null:
+		if mi.mesh == null or mi.skin == null or String(mi.name) in ["XrayPieceGhost", "SalivaShell"]:
 			continue
 		if bone_xf.is_empty():
 			for i in mi.skin.get_bind_count():
@@ -2850,6 +2873,16 @@ func _piece_glans_world(axis: Vector3, base_w: Vector3) -> Vector3:
 			var verts: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
 			var bones: PackedInt32Array = arr[Mesh.ARRAY_BONES]
 			var weights: PackedFloat32Array = arr[Mesh.ARRAY_WEIGHTS]
+			# Perf flush in-place: surface_get_arrays devolve o rest,
+			# mas a coleta historica lia a malha deformada reconstruida
+			# pela curva. A peca nao vive em _blow_over (modelo dela):
+			# o deformado vigente e _piece_snap[id][surf]["cur"].
+			# Sem isso a mira lia o repouso e o eixo mudava na folha.
+			var _psnap: Dictionary = _piece_snap.get(mi.get_instance_id(), {})
+			if _psnap.has(surf) and (_psnap[surf] as Dictionary).has("cur"):
+				verts = _psnap[surf]["cur"]
+				bones = _psnap[surf]["b"]
+				weights = _psnap[surf]["w"]
 			if verts.is_empty() or bones.is_empty():
 				continue
 			var per := bones.size() / verts.size()
@@ -3170,7 +3203,25 @@ func _update_blow_aim() -> void:
 		# Lucas 2026-12-16: 54 mm lia pouco ("nem entrou"); ciclo
 		# aprofunda ate perto do teto anatomico de 60 mm, sem passar
 		# (alem dele engasgo+retracao, rosto intacto).
-		depth = lerpf(0.045, 0.153, pow(eng, 1.22)) # 0.0.5cb penetracao total possivel # loop9: funda perto da base como a ref, rasa preservada
+		var depth_raw := lerpf(0.045, 0.153, pow(eng, 1.22))
+		# Lucas 2026-12-27: funda 151 mm lia ate as bolas no S25.
+		# Endpoint maximo recua deixando haste visivel antes das
+		# bolas; retirada (45,9) e media (104,7) byte-iguais, so o
+		# trecho acima da media comprime ate o teto. Peca nao
+		# encolhe, par inteiro recua pela mira. BLOW_DEEP_MM=153 volta.
+		var _deep_env := OS.get_environment("BLOW_DEEP_MM")
+		var deep_cap := (float(_deep_env) if _deep_env != "" else 135.0) / 1000.0
+		if deep_cap < 0.153 and depth_raw > 0.104706:
+			var _du := clampf((depth_raw - 0.104706) / (0.153 - 0.104706), 0.0, 1.0)
+			depth = 0.104706 + (deep_cap - 0.104706) * pow(_du, 0.8)
+		else:
+			depth = depth_raw
+	if _is_blow_pose() and _blow_entry_hold:
+		depth = -0.055
+	elif _is_blow_pose() and _blow_entry_ramp < 1.0:
+		var _er := _blow_entry_ramp
+		_er = _er * _er * (3.0 - 2.0 * _er)
+		depth = lerpf(-0.055, depth, _er)
 	_apply_aim(entry, caxis, depth)
 
 
@@ -4741,6 +4792,10 @@ func _on_lock_pressed() -> void:
 ## e a personagem fica parada no quadro atual quando desligado).
 func _on_anim_pressed() -> void:
 	_motion_on = not _motion_on
+	if _motion_on and _blow_entry_hold:
+		_blow_entry_hold = false
+		_blow_entry_ramp = 0.0
+		_time = 0.0
 	_anim_button.text = "Animação: ON" if _motion_on else "Animação: OFF"
 	print("[PoseStage] animação %s" % ("ON" if _motion_on else "OFF"))
 
@@ -5128,12 +5183,12 @@ func _update_canal(delta: float) -> void:
 			_piece_bone_world("DEF-Bone.001")], wall_strength,
 			ins.get("entry", Vector3.ZERO),
 			ins.get("axis", Vector3.ZERO))
-	if canal == "garganta" and not _xray_ghosts.is_empty():
-		_xray_refresh_tube()
 	if not _xray_ghost_mats.is_empty() and canal == "garganta":
 		for gmat in _xray_ghost_mats:
 			gmat.set_shader_parameter("entry", ins.get("entry", Vector3.ZERO))
 			gmat.set_shader_parameter("axis", ins.get("axis", _piece_axis))
+	if canal == "garganta" and _is_blow_pose():
+		_update_saliva_shell(delta, depth, ins)
 	if not _piece_clip_mats.is_empty():
 		# Plano da boca do contato: alem dele a peca esta dentro
 		# da garganta e some da visao comum (Lucas 2026-12-26).
@@ -5958,13 +6013,140 @@ func _apply_xray() -> void:
 	_apply_xray_piece()
 
 
-## Peca no raio-X: cordao de 9 mm na curva da garganta, nao a
-## casca da haste. A casca sem teste de profundidade virava bloco
-## ciano sobre o rosto (folha 4fabbeb). Alfa 0,42 virou veu e o
-## fresnel da malha virou rabisco — os dois fora. So blow.
-## Desligar remove o overlay — modo normal intocado.
+## Peca no raio-X (Lucas 2026-12-27): a peca MESMO, nao cordao
+## procedural. Duplica cada MeshInstance3D da peca como irmao
+## (mesmo pai/esqueleto/skin/transform), compartilha a malha
+## deformada que _blow_curve_piece reconstrói a cada drive
+## (curva gelatinosa + secao do selo, sem copia congelada e sem
+## rebuild extra) e pinta so o trecho alem do plano da boca com
+## material translucido sem teste de profundidade. Fora da boca
+## o fantasma descarta (peca real opaca manda); dentro, na visao
+## comum a peca real ja descarta pelo clip e so o raio-X mostra.
+## Desligar remove os duplicados — modo normal intocado.
+
+## Camada de baba ao redor da peca (Lucas 2026-12-27): duplicata
+## da malha real deformada (mesma rota do raio-X, sem rebuild
+## extra), expandida 1,4 mm pela normal, translucida e brilhante,
+## so fora do plano da boca. Estado molhado e de contato: arma na
+## funda, le na retirada/remocao, seca devagar. No hold inicial
+## (antes da primeira entrada) nao ha baba. SALIVA_SHELL=0 desliga;
+## SALIVA_SHELL_A dosa o alfa p/ variante de folha.
+func _saliva_shell_material() -> ShaderMaterial:
+	var sh := Shader.new()
+	sh.code = """shader_type spatial;
+render_mode blend_mix, depth_draw_never, cull_back, diffuse_lambert_wrap, specular_schlick_ggx;
+uniform vec3 entry = vec3(0.0);
+uniform vec3 axis = vec3(0.0, 0.0, 1.0);
+uniform float wet = 0.0;
+uniform float alpha = 0.22;
+varying vec3 world_pos;
+void vertex() {
+	VERTEX += NORMAL * 0.0014 * wet;
+	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+}
+void fragment() {
+	if (dot(world_pos - entry, axis) > 0.002) {
+		discard;
+	}
+	float fres = pow(1.0 - abs(dot(normalize(NORMAL), normalize(VIEW))), 2.0);
+	ALBEDO = vec3(0.90, 0.97, 1.0);
+	EMISSION = vec3(0.35, 0.48, 0.58) * (0.25 + 0.75 * fres);
+	ALPHA = alpha * wet * (0.35 + 0.65 * fres);
+	ROUGHNESS = 0.05;
+	SPECULAR = 1.0;
+}
+"""
+	var mat := ShaderMaterial.new()
+	mat.shader = sh
+	mat.render_priority = 7
+	var _sa_env := OS.get_environment("SALIVA_SHELL_A")
+	mat.set_shader_parameter("alpha", float(_sa_env) if _sa_env != "" else 0.22)
+	_saliva_shell_mats.append(mat)
+	return mat
+
+
+func _ensure_saliva_shell() -> void:
+	if not _saliva_shells.is_empty() or _penis == null:
+		return
+	if OS.get_environment("SALIVA_SHELL") == "0":
+		return
+	var mat := _saliva_shell_material()
+	for node in _penis.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if mi == null or mi.mesh == null or String(mi.name) in ["XrayPieceGhost", "SalivaShell"]:
+			continue
+		var shell := mi.duplicate() as MeshInstance3D
+		shell.name = "SalivaShell"
+		shell.set_meta("saliva_source_id", mi.get_instance_id())
+		shell.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		shell.material_override = mat
+		shell.visible = false
+		mi.get_parent().add_child(shell)
+		_saliva_shells.append(shell)
+
+
+func _update_saliva_shell(delta: float, depth: float, ins: Dictionary) -> void:
+	if depth > 0.090:
+		_saliva_was_deep = true
+	var shallow := 0.0
+	if _pose != null and _pose.has_method("engagement_fraction") and _pose.has_method("frame_for_time"):
+		shallow = clampf(1.0 - float(_pose.engagement_fraction(_pose.frame_for_time(_time))), 0.0, 1.0)
+	var target := 0.0
+	if not _blow_entry_hold and (_saliva_was_deep or shallow > 0.5):
+		target = smoothstep(0.075, 0.045, depth)
+	if _blow_entry_hold:
+		_saliva_wet = 0.0
+		_saliva_was_deep = false
+	else:
+		_saliva_wet = clampf(maxf(_saliva_wet - delta * 0.03, target), 0.0, 1.0)
+	if _saliva_wet > 0.03:
+		_ensure_saliva_shell()
+	for shell in _saliva_shells:
+		if is_instance_valid(shell):
+			(shell as MeshInstance3D).visible = _saliva_wet > 0.03
+	for smat in _saliva_shell_mats:
+		smat.set_shader_parameter("entry", ins.get("entry", Vector3.ZERO))
+		smat.set_shader_parameter("axis", (ins.get("axis", _piece_axis) as Vector3).normalized())
+		smat.set_shader_parameter("wet", _saliva_wet)
+
+
+func _xray_piece_material() -> ShaderMaterial:
+	var sh := Shader.new()
+	sh.code = """shader_type spatial;
+render_mode depth_test_disabled, depth_draw_never, cull_back, diffuse_lambert_wrap, specular_disabled;
+uniform vec3 entry = vec3(0.0);
+uniform vec3 axis = vec3(0.0, 0.0, 1.0);
+uniform float alpha = 0.55;
+varying vec3 world_pos;
+void vertex() {
+	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+}
+void fragment() {
+	if (dot(world_pos - entry, axis) < 0.0) {
+		discard;
+	}
+	float fres = pow(1.0 - abs(dot(normalize(NORMAL), normalize(VIEW))), 2.0);
+	vec3 col = mix(vec3(0.42, 0.22, 0.17), vec3(0.85, 0.52, 0.40), 0.35 + 0.65 * fres);
+	ALBEDO = col;
+	EMISSION = col * 0.35;
+	ALPHA = alpha * (0.55 + 0.45 * fres);
+	ROUGHNESS = 0.9;
+}
+"""
+	var mat := ShaderMaterial.new()
+	mat.shader = sh
+	mat.render_priority = 6
+	var _xa_env := OS.get_environment("XRAY_REAL_A")
+	mat.set_shader_parameter("alpha", float(_xa_env) if _xa_env != "" else 0.55)
+	if not _canal_state.is_empty():
+		mat.set_shader_parameter("entry", _canal_state.get("entry", Vector3.ZERO))
+		mat.set_shader_parameter("axis", (_canal_state.get("axis", _piece_axis) as Vector3).normalized())
+	_xray_ghost_mats.append(mat)
+	return mat
+
+
 func _apply_xray_piece() -> void:
-	if not _xray_on or not _is_blow_pose():
+	if not _xray_on or not _is_blow_pose() or _penis == null:
 		for ghost in _xray_ghosts:
 			if is_instance_valid(ghost):
 				ghost.queue_free()
@@ -5973,140 +6155,19 @@ func _apply_xray_piece() -> void:
 		return
 	if not _xray_ghosts.is_empty():
 		return
-	var ghost := MeshInstance3D.new()
-	ghost.name = "XrayPieceGhost"
-	ghost.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	var _xg_env := OS.get_environment("XRAY_GHOST_A")
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	# Lucas 2026-12-27: raio-X tem que ler a peca dentro da garganta
-	# como no exemplo, nao cordao ciano esquematico. Cor quente da
-	# peca, translucida; XRAY_WARM=0 volta ao ciano.
-	if OS.get_environment("XRAY_WARM") == "0":
-		mat.albedo_color = Color(0.35, 0.85, 0.82, float(_xg_env) if _xg_env != "" else 0.8)
-	else:
-		mat.albedo_color = Color(0.62, 0.36, 0.28, float(_xg_env) if _xg_env != "" else 0.62)
-	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-	mat.no_depth_test = true
-	mat.render_priority = 6
-	# Volume por cor de vertice (2026-12-27): tubo unshaded chapado
-	# lia cordao esquematico; gradiente highlight/sombra + banda da
-	# coroa + borda macia leem a silhueta da peca. XRAY_VOL=0 volta.
-	if OS.get_environment("XRAY_VOL") != "0" and OS.get_environment("XRAY_WARM") != "0":
-		mat.vertex_color_use_as_albedo = true
-		mat.albedo_color = Color(1, 1, 1, 1)
-	ghost.material_override = mat
-	ghost.top_level = true
-	ghost.mesh = _xray_tube_mesh()
-	add_child(ghost)
-	ghost.global_transform = Transform3D.IDENTITY
-	_xray_ghosts.append(ghost)
-
-
-func _xray_refresh_tube() -> void:
-	if _xray_ghosts.is_empty():
-		return
-	var ghost := _xray_ghosts[0] as MeshInstance3D
-	if is_instance_valid(ghost):
-		ghost.mesh = _xray_tube_mesh()
-
-
-func _xray_tube_mesh() -> ArrayMesh:
-	var mesh := ArrayMesh.new()
-	if _canal_state.is_empty():
-		return mesh
-	var entry: Vector3 = _canal_state.get("entry", Vector3.ZERO)
-	var axis: Vector3 = _canal_state.get("axis", Vector3(0, 0, 1))
-	if entry == Vector3.ZERO or axis.length() < 0.5:
-		return mesh
-	axis = axis.normalized()
-	var side := axis.cross(Vector3.UP)
-	if side.length() < 0.2:
-		side = axis.cross(Vector3.RIGHT)
-	side = side.normalized()
-	var upv := side.cross(axis).normalized()
-	# Cordao pelo meio da haste: entry do canal e o plano da boca,
-	# acima do centro real da secao na funda (folha: cordao alto,
-	# fora da massa). Desce ao centro medido; XRAY_DROP_MM=0 volta.
-	var _xd_env := OS.get_environment("XRAY_DROP_MM")
-	entry -= upv * ((float(_xd_env) if _xd_env != "" else 14.0) / 1000.0)
-	var depth := float(_canal_state.get("depth", 0.04))
-	var length := clampf(depth, 0.02, 0.18)
-	var _xvol := OS.get_environment("XRAY_VOL") != "0"
-	var rings := 48 if _xvol else 32
-	var sides := 16 if _xvol else 8
-	var _xr_env := OS.get_environment("XRAY_RAD_MM")
-	var rad := (float(_xr_env) if _xr_env != "" else (9.5 if _xvol else 7.5)) / 1000.0
-	var _xprof := OS.get_environment("XRAY_PROFILE") != "0"
-	var verts := PackedVector3Array()
-	var cols := PackedColorArray()
-	var idx := PackedInt32Array()
-	for i in rings:
-		var _xe_env := OS.get_environment("XRAY_EXT_MM")
-		var _ext := (float(_xe_env) if _xe_env != "" else 35.0) / 1000.0
-		var s := -_ext + (length + _ext) * float(i) / float(rings - 1)
-		var curve: Array = _garganta_curve(s, length)
-		var phi := float(curve[2])
-		var center := entry + axis * float(curve[0]) - upv * float(curve[1])
-		var ring_up := upv * cos(phi) + axis * sin(phi)
-		# Perfil da peca: haste, bojo da glande perto da ponta e
-		# afunilamento na ponta/extensao -- silhueta, nao tubo fino.
-		var rr := rad
-		if _xprof:
-			if s < 0.0:
-				rr *= lerpf(0.55, 1.0, clampf(1.0 + s / 0.035, 0.0, 1.0))
-			else:
-				var tip_d := length - s
-				rr *= 1.0 + 0.38 * exp(-pow((tip_d - 0.010) / 0.009, 2.0))
-				if tip_d < 0.006:
-					rr *= lerpf(0.30, 1.0, clampf(tip_d / 0.006, 0.0, 1.0))
-		# Secao eliptica 2026-12-27: raio circular 9,5 mm lia
-		# cordao fino no perfil contra haste real de ~28 mm;
-		# vertical 17 mm le volume na garganta sem bloco frontal.
-		# XRAY_VERT_MM=9.5 volta ao circulo.
-		var _xv_env := OS.get_environment("XRAY_VERT_MM")
-		var r_vert := (float(_xv_env) / 1000.0) if _xv_env != "" else (0.017 if _xvol else rr)
-		if _xprof and s >= 0.0:
-			r_vert *= rr / rad
-		for k in sides:
-			var a := TAU * float(k) / float(sides)
-			verts.append(center + side * cos(a) * rr + ring_up * sin(a) * r_vert)
-			if _xvol:
-				# sin(a)=+1 topo (highlight quente), -1 base (sombra);
-				# |cos| alto = silhueta no perfil -> alfa menor (borda
-				# macia, centro opaco = volume). Banda escura da coroa
-				# atras do bojo e ponta mais rosada fecham a leitura
-				# de glande sem congelar forma: segue a curva runtime.
-				var top := 0.5 + 0.5 * sin(a)
-				var col := Color(0.34, 0.18, 0.14).lerp(Color(0.86, 0.55, 0.42), pow(top, 1.4))
-				if s > 0.0:
-					var tip_d2 := length - s
-					var corona := exp(-pow((tip_d2 - 0.021) / 0.004, 2.0))
-					col = col.lerp(Color(0.30, 0.15, 0.13), 0.55 * corona)
-					var glans := exp(-pow((tip_d2 - 0.008) / 0.007, 2.0))
-					col = col.lerp(Color(0.88, 0.52, 0.44), 0.45 * glans)
-				var edge := absf(cos(a))
-				col.a = lerpf(0.92, 0.38, pow(edge, 2.2))
-				if s < 0.0:
-					col.a *= lerpf(0.25, 1.0, clampf(1.0 + s / 0.035, 0.0, 1.0))
-				cols.append(col)
-	for i in rings - 1:
-		for k in sides:
-			var k2 := (k + 1) % sides
-			var a := i * sides + k
-			var b := i * sides + k2
-			var c := (i + 1) * sides + k
-			var d := (i + 1) * sides + k2
-			idx.append_array(PackedInt32Array([a, c, b, b, c, d]))
-	var arrays := []
-	arrays.resize(Mesh.ARRAY_MAX)
-	arrays[Mesh.ARRAY_VERTEX] = verts
-	if _xvol and cols.size() == verts.size():
-		arrays[Mesh.ARRAY_COLOR] = cols
-	arrays[Mesh.ARRAY_INDEX] = idx
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-	return mesh
+	var mat := _xray_piece_material()
+	for node in _penis.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if mi == null or mi.mesh == null or String(mi.name) in ["XrayPieceGhost", "SalivaShell"]:
+			continue
+		var ghost := mi.duplicate() as MeshInstance3D
+		ghost.name = "XrayPieceGhost"
+		ghost.set_meta("xray_source_id", mi.get_instance_id())
+		ghost.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		ghost.material_override = mat
+		ghost.visible = true
+		mi.get_parent().add_child(ghost)
+		_xray_ghosts.append(ghost)
 
 
 ## Corpo do homem: estado salvo (padrao ON = corpo visivel).

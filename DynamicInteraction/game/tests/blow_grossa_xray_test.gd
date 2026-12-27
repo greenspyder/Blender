@@ -88,6 +88,22 @@ func _run() -> void:
 	DirAccess.remove_absolute(
 		ProjectSettings.globalize_path("user://menu_v2_stage.cfg"))
 	var stage := await _make_stage("blow_grossa", -1)
+	# Lucas 2026-12-27: comeca parada e fora p/ testar a entrada;
+	# ligar Animacao solta o hold com rampa.
+	check(stage.get("_motion_on") == false and stage.get("_blow_entry_hold") == true,
+		"blow_grossa comeca parada (animacao OFF, hold de entrada)")
+	stage.call("_drive_motion")
+	stage.call("_update_canal", 0.016)
+	var st0: Dictionary = stage.call("canal_state")
+	check(float(st0.get("depth", 1.0)) <= 0.001,
+		"blow_grossa comeca fora da boca (%.1f mm)" % (float(st0.get("depth", 0.0)) * 1000.0))
+	check(float(stage.get("_saliva_wet")) == 0.0,
+		"sem baba antes da primeira entrada")
+	stage.call("_on_anim_pressed")
+	check(stage.get("_motion_on") == true and stage.get("_blow_entry_hold") == false,
+		"ligar Animacao solta a entrada")
+	stage.set("_motion_on", false)
+	stage.set("_blow_entry_ramp", 1.0)
 	stage.set("_time", 0.25)
 	stage.call("_drive_motion")
 	stage.call("_update_canal", 0.016)
@@ -113,10 +129,55 @@ func _run() -> void:
 	# Banda julgada na folha 2026-12-27: alfa 0,03 le contorno
 	# tenue; 0,10 empilhava veu/estrela magenta sobre a peca.
 	check(_throat_alpha(stage) > 0.02 and _throat_alpha(stage) < 0.05, "garganta visivel sem veu com raio-X ON")
-	# Peca visivel dentro (Lucas 2026-12-22): overlay fantasma
-	# existe com raio-X ON e some ao desligar.
-	check(stage.find_child("XrayPieceGhost", true, false) != null,
-		"overlay da peca presente com raio-X ON")
+	# Peca visivel dentro (Lucas 2026-12-27): raio-X mostra a
+	# peca MESMO (duplicado irmao compartilhando a malha real
+	# deformada), nao cordao procedural; some ao desligar.
+	var ghost := stage.find_child("XrayPieceGhost", true, false) as MeshInstance3D
+	check(ghost != null, "overlay da peca presente com raio-X ON")
+	if ghost != null:
+		var src_id := int(ghost.get_meta("xray_source_id", 0))
+		var src_mi: MeshInstance3D = null
+		for node in stage.find_children("*", "MeshInstance3D", true, false):
+			if node.get_instance_id() == src_id:
+				src_mi = node as MeshInstance3D
+		check(src_mi != null and ghost.get_parent() == src_mi.get_parent(),
+			"raio-X duplicado irmao da peca real")
+		stage.set("_time", 1.4)
+		stage.call("_drive_motion")
+		stage.call("_update_canal", 0.016)
+		check(src_mi != null and ghost.mesh == src_mi.mesh,
+			"raio-X compartilha a malha deformada da peca")
+	# Endpoint maximo (Lucas 2026-12-27): funda nao vai ate as
+	# bolas; media/retirada preservadas.
+	for spec in [[0.95, 40.0, 52.0], [1.17, 98.0, 111.0], [1.4, 120.0, 140.0]]:
+		for i in 6:
+			stage.set("_time", float(spec[0]))
+			stage.call("_drive_motion")
+			stage.call("_update_canal", 0.016)
+		var dmm := float(stage.call("canal_state").get("depth", 0.0)) * 1000.0
+		check(dmm >= float(spec[1]) and dmm <= float(spec[2]),
+			"profundidade t=%.2f em %.0f-%.0f mm (%.1f)" % [float(spec[0]), float(spec[1]), float(spec[2]), dmm])
+	# Camada de baba ao redor da peca apos remocao (Lucas
+	# 2026-12-27): duplicata irma da malha real, visivel na
+	# retirada depois da funda, estado molhado de contato.
+	for spec2 in [[1.4, 6], [0.95, 6]]:
+		for i in int(spec2[1]):
+			stage.set("_time", float(spec2[0]))
+			stage.call("_drive_motion")
+			stage.call("_update_canal", 0.016)
+	var shell := stage.find_child("SalivaShell", true, false) as MeshInstance3D
+	check(shell != null and shell.visible,
+		"camada de baba visivel na retirada apos funda")
+	check(float(stage.get("_saliva_wet")) > 0.5,
+		"estado molhado apos remocao (wet=%.2f)" % float(stage.get("_saliva_wet")))
+	if shell != null:
+		var shell_src: MeshInstance3D = null
+		for node in stage.find_children("*", "MeshInstance3D", true, false):
+			if node.get_instance_id() == int(shell.get_meta("saliva_source_id", 0)):
+				shell_src = node as MeshInstance3D
+		check(shell_src != null and shell.get_parent() == shell_src.get_parent()
+			and shell.mesh == shell_src.mesh,
+			"baba compartilha a malha deformada da peca")
 	root.remove_child(stage)
 	stage.queue_free()
 	await process_frame

@@ -84,6 +84,13 @@ Se o código divergir daqui, o código manda e este documento se corrige.
 
 ## Rosto e boca (causas provadas 2026-12-21)
 
+- **Chamada "inútil" que calibra a mira (2026-12-27):** remover
+  `_canal_skin_target("garganta")` de `_blow_pin_ring()` por
+  parecer sem uso mudou eixo/selo/folha inteira — a coleta da pele
+  do canal precisa acontecer em repouso, antes do primeiro flush
+  deformar o tubo. Otimização que muda timing de coleta não é
+  equivalência; prove diff de imagem contra a base.
+
 - **NORMAL do rosto não aparece na folha:** rosto roda UNSHADED
   + cor por vértice; sonda com NORMAL negado (prims .0–.5 de
   `Plane.011`) deu diff ≈ 0 no render (2026-12-22). Placa/mancha
