@@ -4283,3 +4283,30 @@ reproduz 123d289c (1cc19fc) cmp limpo. Medidas funda
 90/2,48 shaft_r 28,53, testes 7/7 FAILURES 0. Residual:
 franja reta, placa frontal do perfil, disco sem anel,
 pontos sob olho, boca pequena. Sem S25, 0.1 aberto.
+
+**FACE_FRINGE_STRAND3 (2026-12-27 cabelo-placa sobre
+0ae4864):** franja reta rombuda tipo capacete (borda
+y1652-1658 reta em |x|<75, z116-127, sobrancelha
+y1654-1661) e placa frontal do perfil; referencia franja
+em mechas com ponta central. LIFT/SWEEP achataram as
+pontas pra onda ~6 mm. Variantes FACE_HAIR_BACK
+0,7/1,0/1,3 renderizadas e rejeitadas (massa traseira
+oculta, diff perfil ~0-0,2%). Bloco final curva a borda
+em amplitude suave (ponta central -13, entalhes x+-32
++5, pontas laterais x+-58 -5, dz de cobertura no
+entalhe/centro, taper pra cima), sem canal em z (teto:
+abre testa), olho visivel/simetrico, pele/boca.fonte/
+queixo intocados, contato runtime. Dose 0,7 menor e
+entalhe +9 com triangulo branco de testa rejeitados;
+1,0 julgada: ponta central legivel neutra/3-4/media/
+funda sem triangulo. Diff>12 neutra frente 1,73%
+perfil 0,65% 3-4 1,45%, media frente 2,83% perfil
+0,96%, funda frente 2,65% perfil 0,88%, retirada
+1,13%, xray 0,44%, opening 0,00%. GLB f76891f3;
+rebake A=0,22 byte-identico cmp limpo,
+HF_FACE_FRINGE_STRAND3=0 reproduz 3192cc14 (0ae4864)
+cmp limpo. Medidas funda 151,0 media 104,7 retirada
+45,9 lateral 0,02 dobra 90/2,48 shaft_r 28,53, testes
+7/7 FAILURES 0. Residual: placa frontal do perfil,
+disco sem anel labial, pontos sob olho, boca repouso
+pequena. Sem S25, 0.1 aberto.

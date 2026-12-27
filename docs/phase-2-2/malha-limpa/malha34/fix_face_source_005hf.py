@@ -11868,6 +11868,57 @@ if E("FACE_HAIR_EDGE", 1.0):
               "dy_min", round(float((_mm141[:, 1]
                                      - _orig141[:, 1]).min()), 1))
 
+# FACE_FRINGE_STRAND3 (2026-12-27 cabelo-placa sobre
+# 0ae4864, Lucas: cabelo/placa, formato bonito/
+# convincente). Defeito base folha/zoom: franja reta
+# rombuda tipo capacete, borda horizontal sobre a
+# sobrancelha, placa frontal do perfil, disco sem anel,
+# boca repouso pequena. Referencia: franja em mechas com
+# ponta central e entalhes, testa curta. Medido 0ae4864
+# (3192cc14): borda prim0 y1652-1658 reta em |x|<75,
+# z116-127, sobrancelha y1654-1661, olho topo y1649.
+# LIFT/SWEEP achataram as pontas do STRAND2 pra onda de
+# ~6 mm; mecanismo e a curva da borda em amplitude maior
+# e suave (ponta central -13, entalhes x+-32 +5, pontas
+# laterais x+-58 -5), taper pra cima, sem canal em z
+# (teto: abre testa) e sem cobrir o olho. Variantes
+# FACE_HAIR_BACK 0,7/1,0/1,3 renderizadas e rejeitadas
+# antes: massa traseira oculta, diff perfil ~0-0,2%.
+# Pele/olho/sobrancelha/boca.fonte/queixo intocados,
+# contato runtime. HF_FACE_FRINGE_STRAND3=0 reproduz
+# 0ae4864 (3192cc14). Dose: HF_FACE_FRINGE_STRAND3_DOSE.
+if E("FACE_FRINGE_STRAND3", 1.0):
+    _dose142 = E("FACE_FRINGE_STRAND3_DOSE", 1.0)
+    _mp142 = g["meshes"][HAIRF]["primitives"][0]
+    _mm142 = acc(_mp142["attributes"]["POSITION"]).astype(
+        np.float64) * 1000.0
+    _orig142 = _mm142.copy()
+    _ax142 = np.abs(_orig142[:, 0])
+    _y142 = _orig142[:, 1]
+    _z142 = _orig142[:, 2]
+    _curve142 = (-13.0 * np.exp(-((_orig142[:, 0] / 18.0) ** 2))
+                 + 5.0 * np.exp(-(((_ax142 - 32.0) / 14.0) ** 2))
+                 - 5.0 * np.exp(-(((_ax142 - 58.0) / 12.0) ** 2)))
+    _w142 = (ss(80.0, 105.0, _z142)
+             * (1.0 - ss(72.0, 88.0, _ax142))
+             * ss(1620.0, 1650.0, _y142)
+             * (1.0 - ss(1700.0, 1780.0, _y142)))
+    _mm142[:, 1] += _dose142 * _curve142 * _w142
+    _mm142[:, 2] += (_dose142 * _w142
+                     * (8.0 * np.exp(-(((_ax142 - 32.0) / 16.0) ** 2))
+                        + 4.0 * np.exp(-((_orig142[:, 0] / 20.0) ** 2))))
+    write_acc(_mp142["attributes"]["POSITION"],
+              (_mm142 / 1000.0).astype("f4"))
+    _recompute_normals101(_mp142)
+    print("FACE_FRINGE_STRAND3 dose", _dose142,
+          "moved", int((np.abs(_mm142 - _orig142).max(1)
+                        > 0.5).sum()),
+          "dy_min", round(float((_mm142[:, 1]
+                                 - _orig142[:, 1]).min()), 1),
+          "dy_max", round(float((_mm142[:, 1]
+                                 - _orig142[:, 1]).max()), 1))
+
+
 
 
 # 5. Validate every accessor and write output GLB.
