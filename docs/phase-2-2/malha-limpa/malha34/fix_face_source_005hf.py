@@ -11196,6 +11196,79 @@ if E("FACE_FORM11", 1.0):
 
 
 
+# FACE_FORM12 (2026-12-27 rosto-forma12 sobre 7884492, Lucas:
+# formato bonito/convincente, ganho alto). Defeito: placa
+# palida plana enorme no perfil/3-4 testa->bochecha->
+# mandibula com canto vivo. Dono medido 7884492 (fffed9d6):
+# parede lateral x>70 plana (x medio 77,3 std 2,4 mm,
+# z 23..57, y 1620-1640) e penhasco no canto frente/lado:
+# zmax@|x| bochecha y1600-1620 = 114@50-60, 102@60-70,
+# 62@70-80; olho y1620-1640 = 90@50-60, 66@60-70. Secao
+# XZ e caixa de canto vivo, nao oval: frente chata, parede
+# chata, diagonal ingreme entre as duas = placa. Silhueta/
+# curvatura = malha fonte/bake; selo/bochecha/papada =
+# contato runtime, nunca congelado; boca.fonte/anel/olho
+# intocados (guarda eliptica do olho da FORM11), queixo
+# centro nao avanca/alarga, xmax nao sobe (sem bochechuda).
+# Campo continuo: parede lateral envolve pra frente em z
+# (convexidade frente-tras, pico no canto z~52-88, some na
+# frente z>118 e atras z<18) + canto frontal recua em |x|
+# (z 72-130, pico |x|~62-72) + borda traseira da parede
+# recua em |x| (z<48): secao vira oval convexa, xmax fica
+# no pico z~50 intacto. FACE_FORM12=0 reproduz 7884492
+# (fffed9d6).
+if E("FACE_FORM12", 1.0):
+    _dose130 = E("FACE_FORM12_DOSE", 22.0)
+    _pull130 = E("FACE_FORM12_PULL", 8.0)
+    for _mp130 in g["meshes"][HEAD]["primitives"]:
+        _mn130 = g["materials"][_mp130["material"]].get(
+            "name", "") if "material" in _mp130 else ""
+        if _mn130 not in ("skin.face.003", "skin.face.004",
+                          "rosto.blush"):
+            continue
+        _p130 = acc(_mp130["attributes"]["POSITION"]).astype(np.float64)
+        _mm130 = _p130 * 1000.0
+        _orig130 = _mm130.copy()
+        _ax130 = np.abs(_orig130[:, 0])
+        _y130 = _orig130[:, 1]
+        _z130 = _orig130[:, 2]
+        _wy130 = ss(1558, 1592, _y130) * (1.0 - ss(1658, 1692, _y130))
+        _ex130 = (_ax130 - 42.0) / 38.0
+        _ey130 = (_y130 - 1638.0) / 30.0
+        _er130 = _ex130 ** 2 + _ey130 ** 2
+        _weye130 = (1.0 - ss(0.40, 1.25, _er130)) * ss(55, 85, _z130)
+        _wx130 = ss(42, 72, _ax130) ** 1.5
+        _wz130 = ss(18, 52, _z130) * (1.0 - ss(88, 118, _z130))
+        _mm130[:, 2] += (_dose130 * _wx130 * _wz130 * _wy130
+                         * (1.0 - 0.55 * _weye130))
+        _wpx130 = ss(46, 62, _ax130) * (1.0 - ss(72, 82, _ax130))
+        _wpz130 = ss(72, 95, _z130) * (1.0 - ss(112, 130, _z130))
+        _wbx130 = ss(55, 75, _ax130) * (1.0 - ss(28, 48, _z130))
+        _dx130 = -_pull130 * (_wpx130 * _wpz130
+                              + 0.7 * _wbx130) * _wy130
+        _mm130[:, 0] = np.sign(_orig130[:, 0]) * (_ax130 + _dx130)
+        _p2130 = _mm130 / 1000.0
+        _disp130 = np.linalg.norm(_mm130 - _orig130, axis=1)
+        write_acc(_mp130["attributes"]["POSITION"], _p2130.astype("f4"))
+        if "indices" in _mp130 and "NORMAL" in _mp130["attributes"]:
+            _idx130 = acc(_mp130["indices"]).ravel().astype(np.int64)
+            _fn130 = np.cross(_p2130[_idx130[1::3]] - _p2130[_idx130[0::3]],
+                              _p2130[_idx130[2::3]] - _p2130[_idx130[0::3]])
+            _nn130 = np.zeros_like(_p2130)
+            np.add.at(_nn130, _idx130[0::3], _fn130)
+            np.add.at(_nn130, _idx130[1::3], _fn130)
+            np.add.at(_nn130, _idx130[2::3], _fn130)
+            _ln130 = np.linalg.norm(_nn130, axis=1, keepdims=True)
+            _nn130 /= np.maximum(_ln130, 1e-12)
+            _on130 = acc(_mp130["attributes"]["NORMAL"]).astype(np.float64)
+            _use130 = (_ln130[:, 0] > 1e-9) & (_disp130 > 0.3)
+            _on130[_use130] = _nn130[_use130]
+            write_acc(_mp130["attributes"]["NORMAL"], _on130.astype("f4"))
+        print("FACE_FORM12", _mn130, "disp_max_mm",
+              round(float(_disp130.max()), 1),
+              "xmax_mm", round(float(np.abs(_mm130[:, 0]).max()), 1),
+              "zmax_mm", round(float(_mm130[:, 2].max()), 1))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}

@@ -3993,3 +3993,34 @@ palida do perfil, disco/selo assimetrico funda frente,
 notch, boca frente pequena/palida, pontos sob olho,
 franja reta, buraco preto sob mandibula. Sem S25, 0.1
 aberto.
+
+FACE_FORM12 (2026-12-27 rosto-forma12 sobre 7884492, Lucas:
+formato bonito/convincente, ganho alto). Defeito: placa
+palida plana enorme no perfil/3-4 com canto vivo. Dono
+medido 7884492 (fffed9d6): parede lateral x>70 plana
+(x medio 77,3 std 2,4 mm, z 23..57 y1620-1640) e penhasco
+no canto frente/lado zmax@|x| bochecha y1600-1620 =
+114@50-60, 102@60-70, 62@70-80; secao XZ caixa de canto
+vivo, nao oval. Bloco final fix_face_source_005hf.py
+(antes da escrita do GLB): campo continuo, parede lateral
+envolve pra frente em z (convexidade frente-tras, pico
+z 52-88, some z>118/z<18, guarda eliptica do olho) + canto
+frontal recua em |x| (z 72-130) + borda traseira recua
+(z<48); xmax nao sobe (80,3, sem bochechuda), queixo centro
+nao avanca/alarga, boca.fonte/anel/olho intocados, contato
+runtime. Variantes Godot real: v1 dose12/pull4 sutil
+rejeitada (perfil neutra diff 1,58%), v2 dose22/pull8
+julgada (defaults FACE_FORM12_DOSE/PULL): placa vira banda
+curva de bochecha, diff>12 neutra frente 0,40% perfil
+2,80% 3-4 1,09%, media frente 0,75% perfil 4,77%, funda
+frente 0,84% perfil 5,46%, retirada perfil 5,10%, raio-X
+2,39%, opening 0,00%. GLB 59c2d50b; gate A=0,22 rebake
+default byte-identico cmp limpo e HF_FACE_FORM12=0
+reproduz fffed9d6 (7884492) cmp limpo. Medidas funda 151,0
+media 104,7 retirada 45,9 lateral 0,02 dobra 90/2,48
+shaft_r 28,53, testes 7/7 FAILURES 0. Residual: placa
+menor mas segue no perfil alto, disco/selo assimetrico
+funda frente, notch, boca frente pequena/palida sem blush
+(rosto.blush COLOR_0 alpha 0 medido), pontos sob olho,
+franja reta, buraco preto sob mandibula. Sem S25, 0.1
+aberto.
