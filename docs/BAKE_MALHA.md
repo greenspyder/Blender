@@ -4074,3 +4074,34 @@ b160d425 (565f2b3) cmp limpo. Medidas funda 151,0 media
 28,53, testes 7/7 FAILURES 0. Residual: placa palida
 perfil, disco/selo assimetrico, notch, pontos sob olho,
 franja reta, buraco sob mandibula. Sem S25, 0.1 aberto.
+
+FACE_HAIRCOVER (2026-12-27 placa-perfil sobre c067eaa, Lucas:
+selo centrado, formato bonito/convincente). Defeito base:
+placa palida enorme no perfil/3-4 com orelha/blob palido e
+buraco preto sob a mandibula; disco media/funda sem anel
+labial. Doses runtime do selo (HASTE_DEEP 0,5/0,85/1,0,
+SEAL_BOJO 0, SEC 0,95/1,05, EXT_UP 0 e combos) ganho sutil
+ou disco fragmentado = teto da familia, nada entrou. Sondas
+esconder: sem cabelo placa continua (skin.face.003) e
+slab/buraco somem; sem skin.face.003 placa some, slab fica;
+FORM12 dose 22->38 quase igual (leitura unshaded, nao
+secao); lift da mecha baixa vira fio pendurado e shade
+lateral sozinho sutil/sujo, rejeitados. Dono: mecha lateral
+HAIRF prim0/2/3 atras da parede lateral. Bloco final
+fix_face_source_005hf.py: campo continuo |x|55-140
+y1520-1720 z-70..85 traz a mecha pra frente dz+42 dy-16
+dx+6 (dose 30 parcial, 55 asa horizontal no perfil blow
+rejeitada); rosto/olho/boca.fonte/queixo/franja intocados,
+selo/bochecha contato runtime. Julgada: metade traseira da
+placa coberta por cabelo no perfil neutra/media/funda/
+retirada, orelha/blob e buraco somem, frente intacta,
+diff>12 neutra frente 2,71% perfil 5,97% 3-4 3,64%, media
+perfil 10,37%, funda perfil 10,06%, retirada perfil 10,10%,
+xray perfil 6,18%, opening 0,00%. GLB 8ed85d91; gate A=0,22
+rebake default byte-identico cmp limpo e
+HF_FACE_HAIRCOVER=0 reproduz 31cdb8f7 (c067eaa). Medidas
+funda 151,0 media 104,7 retirada 45,9 lateral 0,02 dobra
+90/2,48 shaft_r 28,53, testes 7/7 FAILURES 0. Residual:
+placa frontal do perfil menor mas presente, disco sem anel
+labial, aba pontuda, pontos sob olho, franja reta, boca
+repouso pequena. Sem S25, 0.1 aberto, nao perfeito.

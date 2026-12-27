@@ -11410,6 +11410,51 @@ if E("FACE_MOUTH3", 1.0):
               "dz_max_mm", round(float(_dz132.max()), 2),
               "n>1mm", int((_disp132 > 1).sum()))
 
+# FACE_HAIRCOVER (2026-12-27 placa-perfil sobre c067eaa, Lucas:
+# selo centrado, formato bonito/convincente). Defeito base:
+# placa palida enorme no perfil/3-4 (testa->bochecha->
+# mandibula) com orelha/blob palido e buraco preto sob a
+# mandibula; disco media/funda sem anel labial (doses runtime
+# haste/bojo/secao/ext-up testadas: ganho sutil ou disco
+# fragmentado, teto da familia). Sondas pos-drive/esconder:
+# sem cabelo a placa continua (skin.face.003) mas slab/buraco
+# somem; sem skin.face.003 a placa some e o slab fica; dose
+# FORM12 22->38 quase igual (leitura unshaded, nao secao);
+# lift da mecha baixa vira fio pendurado (rejeitado); shade
+# lateral sozinho sutil/sujo (rejeitado). Dono: mecha lateral
+# do cabelo (HAIRF prim0/2/3, |x|55-140 y1520-1720 z-70..85)
+# atras da parede lateral, nao cobrindo a metade traseira da
+# placa/orelha como a referencia. Bloco final: campo continuo
+# traz a mecha pra frente (dz+42, dy-16, dx+6 p/ fora), dose
+# 30 parcial, 55 asa horizontal no perfil blow rejeitada;
+# rosto/olho/boca.fonte/queixo/franja intocados, selo/
+# bochecha/papada contato runtime, queixo nunca avanca.
+# HF_FACE_HAIRCOVER=0 reproduz c067eaa (31cdb8f7).
+if E("FACE_HAIRCOVER", 1.0):
+    _dz133 = E("FACE_HAIRCOVER_DZ", 42.0)
+    _dy133 = E("FACE_HAIRCOVER_DY", -16.0)
+    _dx133 = E("FACE_HAIRCOVER_DX", 6.0)
+    for _hi133 in (0, 2, 3):
+        _mp133 = g["meshes"][HAIRF]["primitives"][_hi133]
+        _p133 = acc(_mp133["attributes"]["POSITION"]).astype(np.float64)
+        _mm133 = _p133 * 1000.0
+        _orig133 = _mm133.copy()
+        _w133 = (ss(55, 85, np.abs(_mm133[:, 0]))
+                 * (1.0 - ss(105, 140, np.abs(_mm133[:, 0])))
+                 * ss(1520, 1580, _mm133[:, 1])
+                 * (1.0 - ss(1660, 1720, _mm133[:, 1]))
+                 * (1.0 - ss(45, 85, _mm133[:, 2]))
+                 * ss(-70, -30, _mm133[:, 2]))
+        _mm133[:, 2] += _dz133 * _w133
+        _mm133[:, 1] += _dy133 * _w133
+        _mm133[:, 0] += np.sign(_mm133[:, 0]) * _dx133 * _w133
+        write_acc(_mp133["attributes"]["POSITION"],
+                  (_mm133 / 1000.0).astype("f4"))
+        print("FACE_HAIRCOVER cabelo prim", _hi133,
+              "moved", int((_w133 > 0.05).sum()),
+              "dz_max_mm",
+              round(float((_mm133[:, 2] - _orig133[:, 2]).max()), 1))
+
 # 5. Validate every accessor and write output GLB.
 # ---------------------------------------------------------------------------
 _ct = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
