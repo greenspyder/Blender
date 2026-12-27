@@ -6761,11 +6761,11 @@ if E("REBUILD_ZERO", 1.0):
             * (1.0 - ss(140.0, 174.0, np.abs(_mm[:, 0]))) \
             * ss(66.0, 116.0, -_mm[:, 2])
         _g = lambda c, sg: np.exp(-0.5 * ((_mm[:, 1] - c) / sg) ** 2)
-        _dz = _rb * (16.0 * _g(790.0, 12.0)
-                     - 14.0 * _g(948.0, 52.0)
-                     + 8.0 * _g(1120.0, 24.0)) * _w
+        _dz = _rb * (10.0 * _g(790.0, 16.0)
+                     - 18.0 * _g(948.0, 60.0)
+                     + 12.0 * _g(1120.0, 28.0)) * _w
         _p[:, 2] += _dz / 1000.0
-        _dx = _rb * 6.0 * _g(870.0, 55.0) \
+        _dx = _rb * 9.0 * _g(870.0, 55.0) \
             * ss(16.0, 54.0, np.abs(_mm[:, 0])) \
             * (1.0 - ss(118.0, 168.0, np.abs(_mm[:, 0]))) \
             * ss(66.0, 116.0, -_mm[:, 2])
@@ -12853,11 +12853,19 @@ if E("FACE_ZERO", 1.0):
     if _rb148:
         # desenho limpo: oval curto, maca max y1620, mandibula
         # estreita em curva continua, testa sem alargar
+        # v2 (sobre 27fbb39): terco inferior afina em curva
+        # continua c/ maca preservada (sem voltar magro/quadrado),
+        # queixo ganha profundidade de perfil sem avancar
         _clean148 = np.array(
-            [16, 36, 54, 63, 67, 71, 73, 69, 65, 61, 55, 45, 32, 16],
+            [12, 30, 46, 58, 64, 70, 73, 70, 66, 61, 54, 44, 31, 15],
             float)
         _keys148[:, 1] = _keys148[:, 1] * (1.0 - _rb148) \
             + _clean148 * _rb148
+        _cleanz148 = np.array(
+            [62, 69, 72, 73, 73, 72, 71, 69, 67, 64, 60, 55, 49, 42],
+            float)
+        _keys148[:, 2] = _keys148[:, 2] * (1.0 - _rb148) \
+            + _cleanz148 * _rb148
     def _ring148(y):
         ks = _keys148
         if y <= ks[0, 0]:
@@ -13920,14 +13928,14 @@ if E("FACE_ZERO", 1.0):
         _fringe = ss(30.0, 70.0, _hv[:, 2]) \
             * (1.0 - ss(1662.0, 1692.0, _hv[:, 1])) \
             * ss(1560.0, 1620.0, _hv[:, 1])
-        _notch = 11.0 * np.exp(-((_ax - 20.0) / 10.0) ** 2) \
-            + 13.0 * np.exp(-((_ax - 55.0) / 12.0) ** 2)
+        _notch = 6.0 + 16.0 * np.exp(-((_ax - 20.0) / 13.0) ** 2) \
+            + 18.0 * np.exp(-((_ax - 55.0) / 15.0) ** 2)
         _hv[:, 1] += _rb148 * _fringe * _notch
         _side = ss(62.0, 92.0, _ax) \
             * (1.0 - ss(1640.0, 1700.0, _hv[:, 1])) \
             * ss(0.0, 50.0, _hv[:, 2])
-        _hv[:, 1] += _rb148 * _side * 16.0
-        _hv[:, 0] -= np.sign(_hv[:, 0]) * _rb148 * _side * 8.0
+        _hv[:, 1] += _rb148 * _side * 24.0
+        _hv[:, 0] -= np.sign(_hv[:, 0]) * _rb148 * _side * 12.0
         write_acc(_hp["attributes"]["POSITION"],
                   (_hv / 1000.0).astype("f4"))
         # cor limpa: blush difuso sem circulo, linha da boca legivel
@@ -13936,16 +13944,16 @@ if E("FACE_ZERO", 1.0):
             _sv = acc(_sp["attributes"]["POSITION"]).astype("f8") * 1000.0
             _sc = acc(_sp["attributes"]["COLOR_0"]).astype("f8").copy()
             _front = ss(95.0, 120.0, _sv[:, 2])
-            _bl = np.exp(-(((np.abs(_sv[:, 0]) - 40.0) / 22.0) ** 2
-                           + ((_sv[:, 1] - 1616.0) / 17.0) ** 2)) * _front
-            _mix = np.clip(0.38 * _rb148 * _bl, 0.0, 0.62)
+            _bl = np.exp(-(((np.abs(_sv[:, 0]) - 40.0) / 28.0) ** 2
+                           + ((_sv[:, 1] - 1616.0) / 20.0) ** 2)) * _front
+            _mix = np.clip(0.26 * _rb148 * _bl, 0.0, 0.50)
             _sc[:, :3] = _sc[:, :3] * (1.0 - _mix[:, None]) \
                 + np.array([0.99, 0.85, 0.79]) * _mix[:, None]
-            _lip = np.exp(-((_sv[:, 0] / 32.0) ** 2
-                            + ((_sv[:, 1] - 1586.0) / 4.0) ** 2)) * _front
-            _mix = np.clip(0.34 * _rb148 * _lip, 0.0, 0.58)
+            _lip = np.exp(-((_sv[:, 0] / 36.0) ** 2
+                            + ((_sv[:, 1] - 1586.0) / 5.0) ** 2)) * _front
+            _mix = np.clip(0.50 * _rb148 * _lip, 0.0, 0.70)
             _sc[:, :3] = _sc[:, :3] * (1.0 - _mix[:, None]) \
-                + np.array([0.64, 0.28, 0.32]) * _mix[:, None]
+                + np.array([0.58, 0.24, 0.30]) * _mix[:, None]
             write_acc(_sp["attributes"]["COLOR_0"],
                       np.clip(_sc, 0.0, 1.0).astype("f4"))
         print("REBUILD_ZERO face hair color dose", _rb148)

@@ -4854,3 +4854,20 @@ opening tras 2,74% perfil 4,64%; ciclos c2/c5 sem acumulo;
 testes 7/7 FAILURES 0. Residual: aba raiz frontal, disco sem
 anel completo, franja ainda pesada, boca pequena.
 Sem S25, 0.1 aberto.
+
+REBUILD_ZERO v2 sobre 27fbb39 (Lucas: "Ta tudo destruido faca
+do 0"; sem dose empilhada, desenho unico redesenhado no mesmo
+bloco): mandibula afina em curva continua c/ maca preservada,
+queixo ganha profundidade de perfil, franja M abre testa/
+sobrancelha, laterais curtas, blush suave/largo, linha da boca
+legivel, nadegas domo+dobra campo unico mais redondo. Dose
+0,6/1,0/1,4 renderizadas; 1,0 julgada (0,6 menor, 1,4 rosto
+fino/franja pontuda). GLB 5f2ff02b, gate dois sentidos cmp
+limpo (default=final; HF_REBUILD_ZERO=0 reproduz 2225729
+65246ee9). Peca original sem encolher, entrada max 110: funda
+109,5 media 95,2 retirada 41,7 lateral 0,02. Diff vs 27fbb39
+neutra 4,01% media 6,32% funda 6,34% retirada perfil 5,47%
+xray 2,63% opening tras 0,15% perfil 0,27%; ciclos c2/c5 sem
+acumulo; testes 7/7 FAILURES 0. Residual: aba raiz frontal,
+disco sem anel completo, ponta central da franja, boca mancha,
+prateleira/maos opening, domo raio-X. Sem S25, 0.1 aberto.
