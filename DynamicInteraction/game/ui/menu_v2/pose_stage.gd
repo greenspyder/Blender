@@ -743,7 +743,7 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					# frontal, cunha 3/4). Contato centra o
 					# EXTENT no labio. EXT_SIDE_MM=0 volta.
 					var _es_env := OS.get_environment("EXT_SIDE_MM")
-					var _es := (float(_es_env) if _es_env != "" else 16.0) / 1000.0 # rodada888: extent centrado contem a cunha; 9.5 volta
+					var _es := (float(_es_env) if _es_env != "" else 24.0) / 1000.0 # selo-disco 2026-12-27 sobre c390646: 16 deixava disco cx+6px funda/+15px media do meio dos olhos e notch vermelho 411px; 24 centra funda (cx~meio) e notch some com HASTE_DEEP 0,75; 16 volta
 					center -= side * _es * _cw
 					var _eu_env := OS.get_environment("EXT_UP_MM")
 					var _eu := (float(_eu_env) if _eu_env != "" else 8.5) / 1000.0
@@ -2195,7 +2195,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			# medida, retirada (46 mm) mantem o selo cheio.
 			# HASTE_DEEP=1 volta a dose cheia nas duas fases.
 			var deep_dose := float(OS.get_environment("HASTE_DEEP")) \
-				if OS.get_environment("HASTE_DEEP") != "" else 0.95 # selo-toco: anel emerge sobre o toco (0,85 donut vazio, 1,0 espinhos 3/4)
+				if OS.get_environment("HASTE_DEEP") != "" else 0.75 # selo-disco 2026-12-27 sobre c390646: sonda pos-drive notch = lobulo boca.fonte vazando ao lado do disco (sem fonte some, sem anel fica); 0,95 notch vermelho funda, 1,0 pior, 0,65 selo some; 0,75 + EXT_SIDE 24 notch some e selo rosa dos dois lados; 0,95 volta
 			var mouth_dose := clampf(mouth_phys, 0.0, 1.0) * lerpf(1.0,
 				deep_dose, smoothstep(0.040, 0.130,
 					float(_canal_state.get("depth", 0.0))))
