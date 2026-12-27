@@ -4893,3 +4893,24 @@ metade do rosto media/funda, disco sem anel labial completo,
 boca ainda mancha, blush forte no contato, opening
 prateleira/maos garra, domo raio-X nao desce. Sem S25,
 0.1 aberto.
+
+REBUILD_ZERO v4 sobre 2c63946 (Lucas: "Ta tudo destruido faca
+do 0"; sem dose empilhada, desenho unico redesenhado no mesmo
+bloco): maca alarga e terco inferior afunila em curva unica,
+franja abre em arco continuo sem ponta, laterais mais curtas/
+afuniladas, blush bem mais suave, linha da boca estreita/
+definida, nadegas topo recolhe mais em curva larga + dobra
+inferior definida campo unico. Dose 0,6/1,0/1,4 bakeadas+
+renderizadas Godot real; 1,0 julgada (0,6 menor; 1,4 franja
+espinhuda/orelha). GLB b3fe12a4, gate dois sentidos cmp limpo
+(default=final; HF_REBUILD_ZERO=0 reproduz 2225729 65246ee9).
+Peca original sem encolher, entrada max 110: funda 109,5
+media 95,2 retirada 41,7 lateral 0,02 shaft_r ~35,8 funda.
+Diff vs 2c63946 neutra 2,84% media 4,50% funda 4,37% retirada
+perfil 3,54% xray 1,77% opening tras 0,12% perfil 0,24%;
+ciclos c2/c5 retirada diff 1,46% frente/3,15% perfil (baba/
+jitter, sem acumulo); testes 7/7 FAILURES 0. Residual: aba
+raiz frontal cobre metade do rosto media/funda, disco sem
+anel labial completo, boca ainda mancha, blush forte no
+contato, opening prateleira/maos garra, domo raio-X nao
+desce. Sem S25, 0.1 aberto.
