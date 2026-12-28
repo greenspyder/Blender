@@ -5351,3 +5351,23 @@ testes 7/7 FAILURES 0, 0 SCRIPT ERROR. Residual: aba raiz
 frontal, disco sem anel, boca mancha, blush contato,
 franja capacete, opening prateleira/garra, xray domo.
 Sem S25, 0.1 aberto.
+
+**REBUILD_ZERO v23 (2026-12-28, sobre a1af42c):** redesenho
+no mesmo bloco unico, dose REBUILD_V23=1,0 julgada na folha
+inteira (0,6 menor; 1,4 franja reta capacete rejeitada;
+baixar topo criava chifres/escalpo, removido). Franja sobe
+em arco abrindo testa, laterais curtas/afuniladas, maca
+recolhe e mandibula enche em curva unica, olho abre maior
+semicerrado, sobrancelha interna sobe, blush neutraliza.
+GLB 38afdb93, gate dois sentidos cmp limpo (default=final;
+HF_REBUILD_V23=0 reproduz a1af42c 0d39e8be;
+HF_REBUILD_ZERO=0 reproduz 2225729 65246ee9). Peca original
+sem afinar/encolher, entrada max 110: funda 109,5 media
+95,2 retirada 41,7 lateral 0,02 shaft_r 35,8, dobra
+90/88,6/2,7. Diff vs base neutra 1,78 perfil 1,27 media
+0,78 funda 0,69 retirada perfil 0,30 xray 0,71 opening
+0,00 (%); ciclos c2/c5 retirada 1,06/0,76 sem acumulo;
+testes 7/7 FAILURES 0, 0 SCRIPT ERROR. Ganho modesto mas
+legivel no zoom; residual: aba raiz frontal, disco sem
+anel, boca mancha, blush contato, franja capacete, olho
+bravo, opening prateleira/garra, xray domo. Sem S25.
