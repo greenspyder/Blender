@@ -5514,3 +5514,30 @@ disco sem anel, boca mancha, nariz fraco de frente,
 blush contato, franja capacete c/ furo no topo, risco
 preto na bochecha de perfil, opening prateleira/garra,
 xray domo. Sem S25, 0.1 aberto.
+
+**REBUILD_ZERO v30 (2026-12-28, sobre 83ef587):** redesenho
+no mesmo bloco unico, dose REBUILD_V30=1,4 julgada na folha
+inteira (0/0,6/1,0/1,4 bakeadas e renderizadas Godot real
+c/ reimport; 0,6/1,0 menores). Franja capacete c/ ponta
+central e furo no topo, olho-oculos pequeno c/ aro branco,
+sobrancelha diagonal, nariz invisivel de frente, boca
+mancha minuscula, mandibula larga retangular embaixo,
+blush faixa: terco inferior afunila forte em curva unica
+c/ maca/testa preservadas, queixo frente no perfil, franja
+centro sobe sem ponta, olho abre maior sem fechar,
+sobrancelha achata, nariz relevo/estreita c/ sombra,
+labios alargam/definem, rosa neutraliza. GLB 42fca869,
+gate dois sentidos cmp limpo (default=final;
+HF_REBUILD_V30=0 reproduz 83ef587 35359444;
+HF_REBUILD_ZERO=0 reproduz 2225729 65246ee9). Peca
+original sem afinar/encolher, entrada max 110: funda
+109,5 media 95,2 retirada 41,7 lateral 0,02 shaft_r 35,8,
+dobra 90/88,6/2,7. Diff vs base neutra 1,68 perfil 1,35
+media 2,45 funda 2,28 retirada perfil 1,59 xray 0,66
+opening 0,00 (%); ciclos c2/c5 retirada 0,84/0,96 sem
+acumulo; testes 7/7 exit 0, FAILURES 0, 0 SCRIPT ERROR.
+Ganho claro mas nao alto fechado, nomeado como tal.
+Residual: aba raiz frontal, disco sem anel, boca mancha,
+nariz fraco de frente, blush contato, franja capacete c/
+furo no topo, risco preto na bochecha de perfil, opening
+prateleira/garra, xray domo. Sem S25, 0.1 aberto.
