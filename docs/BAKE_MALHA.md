@@ -5241,6 +5241,32 @@ boca mancha, blush contato, sobrancelha brava, franja
 capacete, opening prateleira/garra, xray domo. Sem S25,
 0.1 aberto.
 
+**REBUILD_ZERO v19 (2026-12-28, sobre 02cb74d; rosto
+horroroso local):** desenho unico redesenhado no mesmo bloco
+(dose propria REBUILD_V19=1, nadegas intactas opening diff
+0,00%): oval curto/redondo (maca/mandibula largas em curva
+unica, testa estreita, queixo recolhe no perfil), franja
+abre em arco e laterais curtas/afuniladas, cartola traseira
+desce/estreita, sobrancelha interna sobe (menos brava),
+olho mais largo/semicerrado calmo, dois labios mais
+estreitos/definidos, nariz mais largo/calmo c/ sombra
+lateral, blush neutraliza. Variantes dose 0,6/1,0/1,4
+bakeadas+renderizadas Godot real com reimport; 1,0 julgada
+(0,6 menor, 1,4 gordinha/olho fechando). GLB 79ca38aa,
+gate dois sentidos cmp limpo (default=final;
+HF_REBUILD_V19=0 reproduz 02cb74d 7e597d5f;
+HF_REBUILD_ZERO=0 reproduz 2225729 65246ee9). Peca original
+sem afinar/encolher, entrada max 110: funda 109,5 media
+95,2 retirada 41,7 lateral 0,02 shaft_r 35,8, dobra
+90/88,6/2,7. Diff vs base neutra frente 1,66 perfil 1,65
+media frente 2,82 funda frente 2,68 perfil 2,03 retirada
+2,92/1,92 xray perfil 1,03 opening 0,00 (%); ciclos c2/c5
+retirada 0,94/1,04 sem acumulo; testes 7/7 FAILURES 0, 0
+SCRIPT ERROR. Residual: aba raiz frontal, disco sem anel,
+boca mancha, blush contato, sobrancelha brava, franja
+capacete, opening prateleira/garra, xray domo. Sem S25,
+0.1 aberto.
+
 ## Ambiente canonico do bake/gate (2026-12-28)
 
 Gate byte-identico so vale no ambiente canonico; fora dele
