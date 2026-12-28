@@ -47,13 +47,21 @@ static func _gauss(v: float, c: float, s: float) -> float:
 	var t := (v - c) / s
 	return exp(-0.5 * t * t)
 
-static func _thigh_blend(v: Vector3, nn: Vector3, dose: float) -> Vector3:
+# migra-v19 aresta coxa: o painel palido mora acima do envelope
+# v17 (repouso y0,88-1,0, sob a dobra) e a normal da fonte ja e
+# suave (1,3 graus vs vizinhos) — suavizar posicao rasgou a
+# casca (losangos/rasgos, rejeitado). Envelope radial estende
+# ate y1,02 com fade e forca maior so com THIGH_V19; sem ele,
+# reproduz 403294a.
+static func _thigh_blend(v: Vector3, nn: Vector3, dose: float,
+		v19: float = 0.0) -> Vector3:
 	var ax := absf(v.x)
-	if dose <= 0.0 or v.y <= 0.40 or v.y >= 0.92 \
+	var y_top := 1.02 if v19 > 0.0 else 0.92
+	if dose <= 0.0 or v.y <= 0.40 or v.y >= y_top \
 			or ax <= 0.025 or ax >= 0.21 or v.z >= 0.04:
 		return nn
 	var env := smoothstep(0.40, 0.52, v.y) \
-		* (1.0 - smoothstep(0.84, 0.92, v.y)) \
+		* (1.0 - smoothstep(0.94 if v19 > 0.0 else 0.84, y_top, v.y)) \
 		* smoothstep(0.025, 0.05, ax) \
 		* (1.0 - smoothstep(0.17, 0.21, ax)) \
 		* (1.0 - smoothstep(-0.01, 0.04, v.z))
@@ -61,8 +69,10 @@ static func _thigh_blend(v: Vector3, nn: Vector3, dose: float) -> Vector3:
 		return nn
 	var radial := Vector3(signf(v.x) * (ax - 0.088),
 		-0.10, v.z + 0.005).normalized()
-	return nn.lerp(radial,
-		clampf(0.55 * dose, 0.0, 0.85) * env).normalized()
+	var k := clampf(0.55 * dose, 0.0, 0.85)
+	if v19 > 0.0:
+		k = clampf(0.55 * dose + 0.30 * v19, 0.0, 0.95)
+	return nn.lerp(radial, k * env).normalized()
 
 static func apply_to_model(model: Node3D, pose_id: String) -> int:
 	if not enabled:
@@ -107,8 +117,14 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 			and String(mi.name).contains("body_011"):
 		thigh_dose = float(OS.get_environment("THIGH_V17_DOSE")) \
 			if OS.get_environment("THIGH_V17_DOSE") != "" else 1.0
-	var cache_key := "%s|%s|%s|%.6f|%.6f" % [
-		mesh_sig, String(mi.name), pose_id, dose, thigh_dose]
+	# THIGH_V19=0 reproduz 403294a; THIGH_V19_DOSE ajusta.
+	var thigh19_dose := 0.0
+	if OS.get_environment("THIGH_V19") != "0" \
+			and String(mi.name).contains("body_011"):
+		thigh19_dose = float(OS.get_environment("THIGH_V19_DOSE")) \
+			if OS.get_environment("THIGH_V19_DOSE") != "" else 1.0
+	var cache_key := "%s|%s|%s|%.6f|%.6f|%.6f" % [
+		mesh_sig, String(mi.name), pose_id, dose, thigh_dose, thigh19_dose]
 	if _mesh_cache.has(cache_key):
 		var hit: Array = _mesh_cache[cache_key]
 		if String(hit[0]) == mesh_sig:
@@ -151,7 +167,20 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 			var v := verts[i]
 			var ax := absf(v.x)
 			if thigh_dose > 0.0 and i < norms.size():
-				norms[i] = _thigh_blend(v, norms[i], thigh_dose)
+				norms[i] = _thigh_blend(v, norms[i], thigh_dose, thigh19_dose)
+			if thigh19_dose > 0.0 and has_col \
+					and String(mi.name).contains("body_011"):
+				# Painel palido plano sob a dobra: sombra de cor
+				# suave funde no tom sombreado ao redor (normal
+				# sozinha nao apaga a folha, folha v19).
+				var panel := _gauss(ax, 0.125, 0.058) \
+					* _gauss(v.y, 0.905, 0.075) \
+					* clampf((-v.z - 0.01) / 0.06, 0.0, 1.0)
+				if panel > 0.01:
+					var pk := 1.0 - 0.13 * thigh19_dose * panel
+					var pc := cols[i]
+					cols[i] = Color(pc.r * pk, pc.g * pk * 0.99,
+						pc.b * pk * 0.98, pc.a)
 			if ax > 0.28 or v.y < 0.74 or v.y > 1.16:
 				continue
 			# Esfera por banda (opening, Lucas insatisfeito cc2e6da):
@@ -333,7 +362,7 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 						and ba[Mesh.ARRAY_NORMAL] != null:
 					var bn: PackedVector3Array = ba[Mesh.ARRAY_NORMAL]
 					for i in mini(bn.size(), verts.size()):
-						bn[i] = _thigh_blend(verts[i], bn[i], thigh_dose)
+						bn[i] = _thigh_blend(verts[i], bn[i], thigh_dose, thigh19_dose)
 					ba[Mesh.ARRAY_NORMAL] = bn
 		if pose_id == "opening":
 			# O morph opening sobrescreve a normal base: sem girar a
