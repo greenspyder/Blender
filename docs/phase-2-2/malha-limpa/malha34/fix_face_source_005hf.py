@@ -13026,6 +13026,17 @@ if E("FACE_ZERO", 1.0):
     # o cap de escalpo v40/41 (sem abrir testa). Sem dose de
     # oval. =0 reproduz v41; ZERO=0 reproduz 2225729.
     _v42 = E("REBUILD_V42", 1.0) * (1.0 if _rb148 else 0.0)
+    # v43 (Lucas 09:50 referencia; maior diferenca seguinte):
+    # olho coruja redondo c/ iris cheia e branco nos cantos ->
+    # amendoa semicerrada assentada (alvo: larga, faixa de
+    # cilio cobrindo topo da iris, iris cortada, cantos
+    # quentes sem branco) + nariz/boca separados (ponta e
+    # narina legiveis, faixa de pele entre nariz e boca).
+    # Geometria: escala Y do olho/cilio/socket recolhe (sy
+    # tinha acumulado ~1,19), cilio desce; cor: iris amendoa
+    # repintada nas coordenadas finais. Sem dose de oval.
+    # =0 reproduz v42; ZERO=0 reproduz 2225729.
+    _v43 = E("REBUILD_V43", 1.0) * (1.0 if _rb148 else 0.0)
     _z148 = E("FACE_ZERO_Z", 0.0)
     _keys148 = np.array([
         [1540, 14, 58, 26], [1550, 34, 66, 44], [1560, 52, 70, 54],
@@ -14490,6 +14501,24 @@ if E("FACE_ZERO", 1.0):
             _mix = np.clip((0.22 * _v17 + 0.18 * _v18 + 0.22 * _v19 + 0.25 * _v20 + 0.15 * _v21) * _bl17, 0.0, 0.42 + 0.13 * min(_v20, 1.0))
             _sc[:, :3] = _sc[:, :3] * (1.0 - _mix[:, None]) \
                 + np.array([0.99, 0.86, 0.80]) * _mix[:, None]
+            # v43 nariz/boca separados: ponta c/ brilho pequeno,
+            # narinas sombra, faixa de pele entre nariz e boca
+            # neutraliza o rosa que fundia os dois.
+            _tip43 = np.exp(-((_sv[:, 0] / 4.5) ** 2
+                              + ((_sv[:, 1] - 1613.0) / 3.5) ** 2)) * _front
+            _mix = np.clip(0.35 * _v43 * _tip43, 0.0, 0.35)
+            _sc[:, :3] = _sc[:, :3] * (1.0 - _mix[:, None]) \
+                + np.array([0.99, 0.80, 0.72]) * _mix[:, None]
+            _nos43 = np.exp(-(((np.abs(_sv[:, 0]) - 6.5) / 3.0) ** 2
+                              + ((_sv[:, 1] - 1607.0) / 2.6) ** 2)) * _front
+            _mix = np.clip(0.45 * _v43 * _nos43, 0.0, 0.45)
+            _sc[:, :3] = _sc[:, :3] * (1.0 - _mix[:, None]) \
+                + np.array([0.72, 0.45, 0.42]) * _mix[:, None]
+            _gap43 = np.exp(-((_sv[:, 0] / 14.0) ** 2
+                              + ((_sv[:, 1] - 1600.0) / 4.0) ** 2)) * _front
+            _mix = np.clip(0.40 * _v43 * _gap43, 0.0, 0.40)
+            _sc[:, :3] = _sc[:, :3] * (1.0 - _mix[:, None]) \
+                + np.array([0.98, 0.84, 0.78]) * _mix[:, None]
             # v40 cap escalpo: pele sob a franja/topo escurece
             # p/ cor de cabelo, furo da franja fecha sem mover
             # franja (canal de mecha abria testa, teto v26).
@@ -14504,10 +14533,11 @@ if E("FACE_ZERO", 1.0):
         # v15 olho: fenda fechada -> olho maior/visivel semicerrado
         # (escala em torno do centro de cada olho, cilio acompanha,
         # sobrancelha sobe; dose interpola, =0 reproduz base)
-        for _pi, _sx, _sy, _dy in ((6, 1.078 + 0.030 * _v17 + 0.035 * _v18 + 0.020 * _v19 + 0.025 * _v20 + 0.020 * _v21 + 0.025 * _v22 + 0.020 * _v23 + 0.015 * _v25 - 0.020 * _v26 - 0.025 * _v27 - 0.030 * _v28 - 0.065 * _v29 + 0.050 * _v30 - 0.020 * _v31 - 0.040 * _v32 + 0.020 * _v33 - 0.090 * _v34 - 0.040 * _v35 - 0.050 * _v36 + 0.030 * _v37 - 0.040 * _v38 + 0.040 * _v39,
-                                    1.162 + 0.040 * _v17 + 0.045 * _v18 - 0.030 * _v19 - 0.020 * _v20 + 0.030 * _v21 + 0.050 * _v22 + 0.045 * _v23 + 0.020 * _v25 - 0.050 * _v26 - 0.060 * _v27 - 0.080 * _v28 - 0.075 * _v29 + 0.040 * _v30 - 0.030 * _v31 + 0.060 * _v32 + 0.050 * _v33 - 0.040 * _v34 + 0.030 * _v35 - 0.020 * _v36 + 0.030 * _v37 - 0.030 * _v38 + 0.050 * _v39, 0.36),
-                                   (7, 1.078 + 0.030 * _v17 + 0.035 * _v18 + 0.020 * _v19 + 0.025 * _v20 + 0.020 * _v21 + 0.025 * _v22 + 0.020 * _v23 + 0.015 * _v25 - 0.020 * _v26 - 0.025 * _v27 - 0.030 * _v28 - 0.065 * _v29 + 0.050 * _v30 - 0.020 * _v31 - 0.040 * _v32 + 0.020 * _v33 - 0.090 * _v34 - 0.040 * _v35 - 0.050 * _v36 + 0.030 * _v37 - 0.040 * _v38 + 0.040 * _v39,
-                                    1.108 + 0.030 * _v17 + 0.040 * _v18 - 0.020 * _v19 - 0.015 * _v20 + 0.030 * _v21 + 0.050 * _v22 + 0.040 * _v23 + 0.020 * _v25 - 0.040 * _v26 - 0.050 * _v27 - 0.070 * _v28 - 0.065 * _v29 + 0.035 * _v30 - 0.025 * _v31 + 0.050 * _v32 + 0.040 * _v33 - 0.030 * _v34 + 0.030 * _v35 - 0.020 * _v36 + 0.030 * _v37 - 0.030 * _v38 + 0.050 * _v39, 0.9),
+        for _pi, _sx, _sy, _dy in ((5, 1.0 - 0.075 * _v43, 1.0 - 0.300 * _v43, 0.36 * _v43),
+                                   (6, 1.078 + 0.030 * _v17 + 0.035 * _v18 + 0.020 * _v19 + 0.025 * _v20 + 0.020 * _v21 + 0.025 * _v22 + 0.020 * _v23 + 0.015 * _v25 - 0.020 * _v26 - 0.025 * _v27 - 0.030 * _v28 - 0.065 * _v29 + 0.050 * _v30 - 0.020 * _v31 - 0.040 * _v32 + 0.020 * _v33 - 0.090 * _v34 - 0.040 * _v35 - 0.050 * _v36 + 0.030 * _v37 - 0.040 * _v38 + 0.040 * _v39 - 0.075 * _v43,
+                                    1.162 + 0.040 * _v17 + 0.045 * _v18 - 0.030 * _v19 - 0.020 * _v20 + 0.030 * _v21 + 0.050 * _v22 + 0.045 * _v23 + 0.020 * _v25 - 0.050 * _v26 - 0.060 * _v27 - 0.080 * _v28 - 0.075 * _v29 + 0.040 * _v30 - 0.030 * _v31 + 0.060 * _v32 + 0.050 * _v33 - 0.040 * _v34 + 0.030 * _v35 - 0.020 * _v36 + 0.030 * _v37 - 0.030 * _v38 + 0.050 * _v39 - 0.340 * _v43, 0.36),
+                                   (7, 1.078 + 0.030 * _v17 + 0.035 * _v18 + 0.020 * _v19 + 0.025 * _v20 + 0.020 * _v21 + 0.025 * _v22 + 0.020 * _v23 + 0.015 * _v25 - 0.020 * _v26 - 0.025 * _v27 - 0.030 * _v28 - 0.065 * _v29 + 0.050 * _v30 - 0.020 * _v31 - 0.040 * _v32 + 0.020 * _v33 - 0.090 * _v34 - 0.040 * _v35 - 0.050 * _v36 + 0.030 * _v37 - 0.040 * _v38 + 0.040 * _v39 - 0.075 * _v43,
+                                    1.108 + 0.030 * _v17 + 0.040 * _v18 - 0.020 * _v19 - 0.015 * _v20 + 0.030 * _v21 + 0.050 * _v22 + 0.040 * _v23 + 0.020 * _v25 - 0.040 * _v26 - 0.050 * _v27 - 0.070 * _v28 - 0.065 * _v29 + 0.035 * _v30 - 0.025 * _v31 + 0.050 * _v32 + 0.040 * _v33 - 0.030 * _v34 + 0.030 * _v35 - 0.020 * _v36 + 0.030 * _v37 - 0.030 * _v38 + 0.050 * _v39 - 0.300 * _v43, 0.9 - 2.6 * _v43),
                                    (8, 1.036, 1.0 + 0.28 * _v41, 1.8)):
             _ep = g["meshes"][HEAD]["primitives"][_pi]
             _ev = acc(_ep["attributes"]["POSITION"]).astype("f8") * 1000.0
@@ -14528,6 +14558,58 @@ if E("FACE_ZERO", 1.0):
                 + _out * np.exp(-((np.abs(_ev[:, 0]) - 58.0) / 16.0) ** 2))
             write_acc(_ep["attributes"]["POSITION"],
                       (_ev / 1000.0).astype("f4"))
+
+        # v43 repintura amendoa nas coordenadas finais do olho:
+        # iris larga/baixa cortada em cima pela faixa de cilio
+        # pintada e embaixo pela linha da palpebra inferior,
+        # cantos quentes sem branco, catchlight pequeno.
+        if _v43:
+            _ep43 = g["meshes"][HEAD]["primitives"][6]
+            _ev43 = acc(_ep43["attributes"]["POSITION"]).astype("f8") * 1000.0
+            _ec43 = acc(_ep43["attributes"]["COLOR_0"]).astype("f8").copy()
+            _xc43 = np.where(_ev43[:, 0] >= 0.0, 37.2, -36.8)
+            _dx43 = _ev43[:, 0] - _xc43
+            _dy43 = _ev43[:, 1] - 1636.6
+            _ri43 = np.sqrt((_dx43 / 9.6) ** 2 + (_dy43 / 5.9) ** 2)
+            _rp43 = np.sqrt((_dx43 / 3.6) ** 2 + (_dy43 / 3.2) ** 2)
+            _scl43 = np.tile(np.array([0.94, 0.86, 0.83]), (len(_ev43), 1))
+            _cor43 = ss(8.0, 20.0, np.abs(_dx43))
+            _scl43 = _scl43 * (1.0 - 0.55 * _cor43[:, None]) \
+                + np.array([0.84, 0.62, 0.58]) * (0.55 * _cor43[:, None])
+            _ty43 = np.clip((_dy43 + 5.9) / 11.8, 0.0, 1.0)
+            _iris43 = np.tile(np.array([0.42, 0.20, 0.10]), (len(_ev43), 1))
+            _low43 = np.clip(1.0 - _ty43 / 0.55, 0.0, 1.0) ** 1.2
+            _iris43 = _iris43 * (1.0 - _low43[:, None]) \
+                + np.array([0.86, 0.55, 0.27]) * _low43[:, None]
+            _top43 = np.clip((_ty43 - 0.45) / 0.55, 0.0, 1.0)
+            _iris43 = _iris43 * (1.0 - _top43[:, None]) \
+                + np.array([0.10, 0.04, 0.03]) * _top43[:, None]
+            _lim43 = ss(0.74, 0.95, _ri43) * (1.0 - ss(1.0, 1.08, _ri43))
+            _iris43 = _iris43 * (1.0 - 0.85 * _lim43[:, None]) \
+                + np.array([0.08, 0.03, 0.025]) * (0.85 * _lim43[:, None])
+            _pm43 = 1.0 - ss(0.68, 1.02, _rp43)
+            _iris43 = _iris43 * (1.0 - 0.94 * _pm43[:, None]) \
+                + np.array([0.04, 0.018, 0.016]) * (0.94 * _pm43[:, None])
+            _im43 = 1.0 - ss(0.95, 1.06, _ri43)
+            _rgb43 = _scl43 * (1.0 - _im43[:, None]) + _iris43 * _im43[:, None]
+            # faixa de cilio superior cobrindo topo da iris
+            _band43 = ss(2.6, 4.6, _dy43) * (1.0 - ss(16.0, 23.0, np.abs(_dx43)))
+            _rgb43 = _rgb43 * (1.0 - 0.92 * _band43[:, None]) \
+                + np.array([0.05, 0.025, 0.03]) * (0.92 * _band43[:, None])
+            # linha palpebra inferior fina
+            _lowline43 = np.exp(-((_dy43 + 5.4) / 1.1) ** 2) \
+                * (1.0 - ss(13.0, 20.0, np.abs(_dx43)))
+            _rgb43 = _rgb43 * (1.0 - 0.55 * _lowline43[:, None]) \
+                + np.array([0.45, 0.25, 0.22]) * (0.55 * _lowline43[:, None])
+            _h43 = np.exp(-(((_dx43 + 3.0) / 1.8) ** 2 + ((_dy43 - 1.6) / 1.3) ** 2))
+            _rgb43 = _rgb43 * (1.0 - 0.9 * _h43[:, None]) \
+                + np.array([1.0, 0.99, 0.97]) * (0.9 * _h43[:, None])
+            _front43 = ss(92.0, 105.0, _ev43[:, 2]) * min(_v43, 1.0)
+            _ec43[:, :3] = _ec43[:, :3] * (1.0 - _front43[:, None]) \
+                + _rgb43 * _front43[:, None]
+            write_acc(_ep43["attributes"]["COLOR_0"],
+                      np.clip(_ec43, 0.0, 1.0).astype("f4"))
+            print("REBUILD_V43 almond eye repaint dose", _v43)
         print("REBUILD_ZERO face hair color dose", _rb148)
     print("FACE_ZERO verts", len(_V148), "tris", len(_I148),
           "prims", len(_keep148), "w", _w148, "z", _z148,

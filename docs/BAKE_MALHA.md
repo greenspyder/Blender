@@ -5841,3 +5841,26 @@ baba atualizado p/ criterio gradual). Residual: olho coruja,
 disco sem anel, boca mancha, nariz fraco, blush contato,
 franja ainda capacete, opening prateleira/garra, xray domo.
 Sem S25, 0.1 aberto.
+
+v43 olho-amendoa (2026-12-28, sobre b02b545): proxima maior
+diferenca da folha alvo x atual = olho redondo coruja c/ iris
+cheia e branco nos cantos (sy do olho tinha acumulado ~1,19).
+REBUILD_V43=1,0: escala Y olho/cilio/socket recolhe
+(-0,34/-0,30/-0,30), X -0,075, cilio desce 2,6 mm, iris
+amendoa repintada nas coordenadas finais (rx9,6/ry5,9, faixa
+de cilio pintada cobrindo topo, linha palpebra inferior,
+cantos quentes sem branco) + nariz/boca separados (ponta,
+narinas, faixa de pele neutralizando rosa entre os dois).
+Doses 0,6/1,0/1,4 bakeadas/renderizadas Godot real reimport;
+1,0 julgada (0,6 menor, 1,4 olho fechando/sonolento). GLB
+d9a83584, gate dois sentidos cmp limpo (default=final;
+HF_REBUILD_V43=0 reproduz b02b545 b04ef6a0; ZERO=0 reproduz
+2225729 65246ee9). Baba gradual preservada no loop (coat
+retirada c1 0,19 c2 0,36 c5 0,67; fora 30 s -0,24, 90 s
+0,15), ciclos sem acumulo. Peca original entrada max110
+funda109,5 media95,2 retirada41,7 lateral0,02 shaft_r35,8
+dobra90/88,6/2,7; diff neutra0,87 media1,62 funda1,39
+opening0,00; testes 7/7 FAILURES0 0 SCRIPT ERROR. Residual:
+disco sem anel, boca mancha, nariz ainda fraco, blush
+contato, franja capacete, sobrancelha fio, opening
+prateleira/garra, xray domo. Sem S25, 0.1 aberto.
