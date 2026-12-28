@@ -3398,6 +3398,11 @@ func _seat_opening_hands() -> void:
 		# roll 0,45 agrupa dedos p/ baixo (0,6 lateral, dose dedo
 		# OPEN_FINGERS=2 piorou). Gate OPEN_HAND_V13=0.
 		var roll := float(OS.get_environment("OPEN_HAND_ROLL")) if OS.get_environment("OPEN_HAND_ROLL") != "" else (0.45 if OS.get_environment("OPEN_HAND_V13") != "0" else 0.0)
+		# migra-v21: roll 0,62 fecha a mao em agarre (sonda 0,7 leu
+		# punho fechado na banda, 0,2 leque/garra). Gate v21.
+		if OS.get_environment("OPEN_HAND_ROLL") == "" and OS.get_environment("OPEN_FINGER_V21") != "0" and OS.get_environment("OPEN_HAND_V13") != "0":
+			var rd := float(OS.get_environment("OPEN_FINGER_V21_DOSE")) if OS.get_environment("OPEN_FINGER_V21_DOSE") != "" else 1.0
+			roll = lerpf(0.45, 0.62, clampf(rd, 0.0, 1.4))
 		if roll != 0.0:
 			var hi := _skeleton.find_bone("DEF-hand." + side)
 			if hi >= 0:
@@ -5761,6 +5766,12 @@ func _tint_hand_vertex_color() -> void:
 		if parts.size() == 3:
 			tint = Color(float(parts[0]), float(parts[1]), float(parts[2]))
 	var finger_tint := Color(0.92, 0.82, 0.82)
+	# migra-v21: dedo palido contra banda sombreada; tom pele sombra
+	# so no opening (gate OPEN_FINGER_V21=0 reproduz 7a1d7a3).
+	if _pose_id == "opening" and OS.get_environment("OPEN_FINGER_V21") != "0":
+		var td := float(OS.get_environment("OPEN_FINGER_V21_DOSE")) if OS.get_environment("OPEN_FINGER_V21_DOSE") != "" else 1.0
+		finger_tint = Color(0.92, 0.82, 0.82).lerp(Color(0.86, 0.73, 0.71), clampf(td, 0.0, 1.0) * 0.7)
+		tint = Color(0.94, 0.88, 0.88).lerp(Color(0.89, 0.79, 0.79), clampf(td, 0.0, 1.0) * 0.7)
 	var fenv := OS.get_environment("FINGER_TINT")
 	if fenv != "":
 		var fparts := fenv.split(",")

@@ -148,6 +148,15 @@ func sample(t: float) -> Dictionary:
 	# fica, 1,0 reconecta, 1,4 dedo continuo afunilado sem salsicha).
 	var fv18 := OS.get_environment("OPEN_FINGER_V18") != "0"
 	var fv18_dose := float(OS.get_environment("OPEN_FINGER_V18_DOSE")) if OS.get_environment("OPEN_FINGER_V18_DOSE") != "" else 1.4
+	# migra-v21 dedos longos/palidos em garra reta na folha 7a1d7a3:
+	# curl de pico era ~0,2 rad e a ponta lia reta descendo a coxa.
+	# Mecanismo: dobra progressiva (ponta dobra p/ dentro da banda,
+	# encurta por escorco, nao por escala) + aducao fecha o leque +
+	# base encurta um pouco (mecanismo v18, sem compor). Roll do
+	# punho sobe no palco (OPEN_HAND_ROLL default via v21).
+	# OPEN_FINGER_V21=0 reproduz 7a1d7a3; DOSE ajusta.
+	var fv21 := OS.get_environment("OPEN_FINGER_V21") != "0"
+	var fv21_dose := float(OS.get_environment("OPEN_FINGER_V21_DOSE")) if OS.get_environment("OPEN_FINGER_V21_DOSE") != "" else 1.0
 	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
 		for seg in ["01", "02", "03"]:
 			# rodada-a37572a: curl de sample NEGATIVO soma ao curl da
@@ -155,11 +164,17 @@ func sample(t: float) -> Dictionary:
 			# pressionando a banda; positivo (0,12 vigente e 0,30
 			# sonda) lia garra com vao preto entre pontas na folha tras.
 			var curl: float = {"01": -0.25, "02": -0.20, "03": -0.10}[seg] * curl_grad[finger] * (1.0 + 0.70 * open_f)
+			if fv21:
+				curl *= 1.0 + fv21_dose * {"01": 0.2, "02": 0.55, "03": 0.8}[seg] # forte (1,8/2,6) leu aranha fina no zoom, rejeitado
 			for sfx in [".L", ".R"]:
 				var zz: float = adduct[finger] * (1.0 + 0.90 * open_f) * a if seg == "01" else (adduct[finger] * 0.45 * open_f * a if seg == "02" else 0.0)
+				if fv21:
+					zz *= 1.0 + 0.3 * fv21_dose
 				if sfx == ".R":
 					zz = -zz
 				var seg_scale := fscale
+				if fv21 and seg == "01":
+					seg_scale = lerpf(fscale, 0.84, clampf(fv21_dose, 0.0, 1.4))
 				if fv18 and seg != "01":
 					seg_scale = lerpf(fscale, 1.0, fv18_dose)
 				out["DEF-%s.%s%s" % [finger, seg, sfx]] = {"rot": Vector3(curl * a, 0.0, zz), "pos": Vector3.ZERO, "scale": Vector3(seg_scale, seg_scale, seg_scale)}
