@@ -164,6 +164,12 @@ mede e relatório que provou o valor.
   iterativo 4/4/3 fazia 22 force_update de 927 ossos/quadro,
   drive opening 0,96→0,41 e process 2,09→1,31 ms/frame proxy,
   folha diff ≤0,055%, OPEN_SEAT_ANALYTIC=0 reproduz base 0 px;
+  física de contato com interior em arrays tipados em
+  2026-12-28 — dicionário por string 29 canais × 4 subpassos
+  custava step 0,140→0,029 e canal opening 0,298→~0,18
+  ms/frame proxy, mesma aritmética/ordem, folha diff 0 px;
+  parede do canal invisível (strength ≤0,02) não skinna nem
+  reconstrói, CANAL_WALL_SKIP=0 volta ao antigo;
   riscos brancos na dobra da coxa ficam sem lineart/outline/
   módulos sulco/flexão, specular/vcol e com abertura 0 —
   dono malha/normais da fonte, não overlay nem material),

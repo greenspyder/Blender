@@ -56,18 +56,34 @@ const CHANNELS := {
 	"throat_bend": [260.0, 28.0, 0.0, 1.0], ## 0.0.5ch garganta entorta a peca inserida p/ baixo
 }
 
-var _x := {} ## valor fisico atual por canal
-var _v := {} ## velocidade por canal
-var _target := {}
+## Interior em arrays tipados (perf S25): dicionario por string em
+## 29 canais x 4 subpassos/quadro custava ~0,14 ms/frame no proxy
+## local. Mesma aritmetica e ordem dos canais; API publica igual.
+var _names: Array = []
+var _index := {} ## nome -> indice
+var _k := PackedFloat64Array()
+var _c := PackedFloat64Array()
+var _lo := PackedFloat64Array()
+var _hi := PackedFloat64Array()
+var _x := PackedFloat64Array() ## valor fisico atual por canal
+var _v := PackedFloat64Array() ## velocidade por canal
+var _target := PackedFloat64Array()
 var _acc := 0.0
 var _born := false
 
 
 func _init() -> void:
 	for name in CHANNELS:
-		_x[name] = 0.0
-		_v[name] = 0.0
-		_target[name] = 0.0
+		var lim: Array = CHANNELS[name]
+		_index[name] = _names.size()
+		_names.append(name)
+		_k.append(float(lim[0]))
+		_c.append(float(lim[1]))
+		_lo.append(float(lim[2]))
+		_hi.append(float(lim[3]))
+		_x.append(0.0)
+		_v.append(0.0)
+		_target.append(0.0)
 
 
 ## Abertura anatomica maxima da boca em mm: alvo em mm (diametro
@@ -226,38 +242,36 @@ static func targets_from_contact(inp: Dictionary) -> Dictionary:
 ## Avanca o sistema: alvos novos + passo fixo 240 Hz.
 func step(delta: float, targets: Dictionary) -> void:
 	for name in targets:
-		if CHANNELS.has(name):
-			var lim: Array = CHANNELS[name]
-			_target[name] = clampf(float(targets[name]),
-				float(lim[2]), float(lim[3]))
+		var i: int = int(_index.get(name, -1))
+		if i >= 0:
+			_target[i] = clampf(float(targets[name]), _lo[i], _hi[i])
 	if not _born:
 		# Nasce no alvo (sem salto no primeiro quadro); a fisica
 		# aparece na MUDANCA de contato, nao no nascimento.
-		for name in CHANNELS:
-			_x[name] = _target[name]
+		for i in _x.size():
+			_x[i] = _target[i]
 		_born = true
 	_acc += minf(maxf(delta, 0.0), MAX_FRAME)
 	while _acc >= STEP:
 		_acc -= STEP
-		for name in CHANNELS:
-			var lim: Array = CHANNELS[name]
-			var acc := float(lim[0]) * (float(_target[name]) - float(_x[name])) \
-				- float(lim[1]) * float(_v[name])
-			_v[name] = float(_v[name]) + acc * STEP
-			_x[name] = clampf(float(_x[name]) + float(_v[name]) * STEP,
-				float(lim[2]), float(lim[3]))
+		for i in _x.size():
+			var acc := _k[i] * (_target[i] - _x[i]) - _c[i] * _v[i]
+			_v[i] = _v[i] + acc * STEP
+			_x[i] = clampf(_x[i] + _v[i] * STEP, _lo[i], _hi[i])
 
 
 func value(name: String) -> float:
-	return float(_x.get(name, 0.0))
+	var i: int = int(_index.get(name, -1))
+	return _x[i] if i >= 0 else 0.0
 
 
 func velocity(name: String) -> float:
-	return float(_v.get(name, 0.0))
+	var i: int = int(_index.get(name, -1))
+	return _v[i] if i >= 0 else 0.0
 
 
 func state() -> Dictionary:
 	var out := {}
-	for name in CHANNELS:
-		out[name] = float(_x[name])
+	for i in _names.size():
+		out[_names[i]] = _x[i]
 	return out

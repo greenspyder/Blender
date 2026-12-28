@@ -137,6 +137,14 @@ func update(skeleton: Skeleton3D, piece_pts: Array, strength: float,
 		var a := clampf(strength * 1.6, 0.0, 1.0)
 		(_material as StandardMaterial3D).albedo_color.a = a
 	_mi.visible = strength > 0.02
+	# Invisivel nao skinna nem reconstrói: opening/sem contato pagava
+	# 1153 verts + rebuild por frame pra desenhar nada (proxy local
+	# canal 0,30 ms/frame). Ao voltar o contato o proximo update
+	# reconstrói na pose vigente. CANAL_WALL_SKIP=0 volta ao antigo.
+	if strength <= 0.02 and OS.get_environment("CANAL_WALL_SKIP") != "0":
+		last_max_disp_mm = 0.0
+		last_moved = 0
+		return
 	var bone_xf: Array = []
 	bone_xf.resize(_bind_bones.size())
 	var pos := PackedVector3Array()
