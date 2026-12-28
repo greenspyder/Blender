@@ -5629,3 +5629,28 @@ frontal, disco sem anel, boca ainda mancha, nariz fraco de
 frente, blush contato, franja capacete c/ furo no topo,
 sobrancelha fio, opening prateleira/garra, xray domo. Sem
 S25, 0.1 aberto.
+
+v34 (2026-12-28, sobre 9f86455, desenho unico REBUILD_V34=1,0
+mesmo bloco; variantes 0/0,6/1,0/1,4 Godot real reimport, 0,6
+menor, 1,4 mandibula quadrada/sobrancelha fragmentada
+rejeitada): olho oval enorme c/ branco lateral, sobrancelha
+fio diagonal brava, maca bojo na altura do olho e terco
+inferior longo/estreito, franja capacete c/ furo, nariz
+invisivel de frente, boca borrao, blush contato: oval curto
+(mandibula/queixo cheios, maca recolhe, tempora volta em
+curva unica), olho recolhe sem fechar, sobrancelha achata
+em arco calmo (dentro sobe/fora desce), franja abre em arco,
+nariz recolhe/alarga, labios/linha definem, rosa neutraliza.
+GLB e60615cf, gate dois sentidos cmp limpo (default=final;
+HF_REBUILD_V34=0 reproduz 9f86455 9f6ee63d; HF_REBUILD_ZERO=0
+reproduz 2225729 65246ee9). Peca original sem afinar/
+encolher, entrada max 110: funda 109,5 media 95,2 retirada
+41,7 lateral 0,02 shaft_r 35,8, dobra 90/88,6/2,7. Diff vs
+base neutra 1,41 perfil 0,87 media 2,07 funda 2,06 retirada
+perfil 1,00 xray 0,43 opening 0,00 (%); ciclos c2/c5 retirada
+1,64/1,05 sem acumulo; testes 7/7 exit 0, FAILURES 0, 0
+SCRIPT ERROR. Ganho claro mas nao alto fechado, nomeado como
+tal. Residual: aba raiz frontal, disco sem anel, boca ainda
+mancha, nariz fraco de frente, blush contato, franja
+capacete c/ furo no topo, sobrancelha fio, opening
+prateleira/garra, xray domo. Sem S25, 0.1 aberto.
