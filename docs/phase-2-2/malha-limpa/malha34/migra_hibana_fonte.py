@@ -151,7 +151,7 @@ for cmesh in (11, 12):
     cm = cg['meshes'][cmesh]
     names = cm.get('extras',{}).get('targetNames',[])
     prims = []
-    for pr in cm['primitives']:
+    for pj, pr in enumerate(cm['primitives']):
         attrs = {}
         for k, ai in pr['attributes'].items():
             v = acc(cg, cbin, ai)
@@ -159,6 +159,15 @@ for cmesh in (11, 12):
                 v = v.copy(); v[:,0] *= SX; v[:,1] = 1.586 + (v[:,1]-1.586)*SY + DY; v[:,2] += DZ
                 # MIGRA_V4: anel cheio centrado x+5,5mm (77mm) lia oval
                 # rosa deslocado do selo; recentra na boca sem estreitar.
+                # MIGRA_V8 espinhos rosas do perfil: sonda hide
+                # pos-drive provou o dono = folha skin.lips da
+                # boca.fonte (prim0, z164-171, ~10mm a frente do
+                # plano labial z156; sem ela as lascas somem e o
+                # arco do anel sela limpo; sem boca.anel/bolsa
+                # ficam). A folha cruza a haste e emerge em lascas.
+                # Recua o delta do morph ao plano labial (repouso e
+                # lip_c/mira intactos); anel da o selo.
+                # MIGRA_V8=0 volta.
                 if cmesh == 12:
                     v[:,0] -= E('MIGRA_V4', 1)*E('MIGRA_ANEL_DX', 0.0055)
                     # Lucas 13:11 boca nao selando: anel z107-118 atras
@@ -237,6 +246,8 @@ for cmesh in (11, 12):
             elif cmesh == 11:
                 d[:,0] *= (1-v2) + v2*E('MIGRA_BOCA_MORPH_SX', 0.85)
                 d[:,1] *= (1-v2) + v2*E('MIGRA_BOCA_MORPH_SY', 0.75)
+                if pj == 0:
+                    d[:,2] -= E('MIGRA_V8', 1)*E('MIGRA_V8_DZ', 0.014)
             targets.append({'POSITION': add_acc(d, 'VEC3')})
         prims.append({'attributes':attrs,'indices':add_idx(acc(cg,cbin,pr['indices'])),
                       'material':copy_mat(pr['material']),'targets':targets})

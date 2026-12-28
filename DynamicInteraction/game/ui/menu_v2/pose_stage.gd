@@ -466,9 +466,17 @@ func _blow_lips_snapshot() -> PackedVector3Array:
 				out.append(_blow_skin_one(src[vi], bones, weights, per, vi, xf))
 	return out
 
+func _aim_center_dy() -> float:
+	# Lucas 2026-12-28 14:56: de frente a peca nao aponta o centro
+	# da boca. Centro medido: folha boca.fonte y1591 (lip_c/entrada),
+	# anel cheio y1588, labios da cabeca y1580-1583 -- mira alta.
+	# Desce entrada+lip_c juntos p/ o centro do loop. =0 volta.
+	var e := OS.get_environment("AIM_CENTER_DY_MM")
+	return (float(e) if e != "" else -6.0) / 1000.0
+
 func _blow_frame_basis(piece: PackedVector3Array, lips: PackedVector3Array) -> Dictionary:
 	var axis := _piece_axis.normalized()
-	var lip_c := _vmean(lips)
+	var lip_c := _vmean(lips) + Vector3.UP * _aim_center_dy()
 	# Origem = centro LOCAL da haste na boca. A linha do eixo global
 	# passava 50-84 mm do centro dos labios (dobra/escala da peca) e
 	# o anel pinava ao redor do centro errado, furando a bochecha.
@@ -3336,7 +3344,7 @@ func _blow_mouth_entry(caxis: Vector3) -> Vector3:
 	if OS.get_environment("AIM_LEGACY") == "1":
 		var up_aim := caxis.cross(Vector3.UP).cross(caxis).normalized()
 		return _vmean(lips) + caxis * (0.012 + aim_comp) - up_aim * 0.010
-	var entry := center + caxis * (0.012 + aim_comp)
+	var entry := center + Vector3.UP * _aim_center_dy() + caxis * (0.012 + aim_comp)
 	# A fenda da pele e o loop da fonte nao sao o mesmo centro: na
 	# funda o loop sai ~10 mm para o lado da fenda e a haste, mirada
 	# nele, deixa o buraco preto ao lado. O deslocamento e so

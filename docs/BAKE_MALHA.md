@@ -6034,3 +6034,20 @@ byte-identico. Funda 109,6/media 95,3/retirada 41,8, lateral
 neutra/opening/peitos diff 0,00%; testes 7/7 FAILURES 0.
 Residual: espinhos rosas pequenos na borda do anel no perfil,
 maos palidas opening, xray domo. Sem S25, 0.1 aberto.
+
+**MIGRA_V8 espinhos + mira centro (2026-12-28, sobre `c654b34`,
+Lucas 14:56 peca fora do centro de frente):** sonda hide pos-drive
+provou o dono das lascas rosas = folha `skin.lips` da boca.fonte
+(prim0 z164-171, a frente do plano labial z156; sem ela somem,
+sem boca.anel/bolsa ficam; suavizar delta nao removia). Delta do
+morph da folha recua 14mm em z (repouso/lip_c intactos). Mira:
+centro medido folha y1591 vs anel cheio y1588 vs labios cabeca
+y1580-1583 = mira alta; `AIM_CENTER_DY_MM=-6` default desce
+entrada+lip_c juntos (0/-3/-6/-9 na folha, -6 julgada, -9 baixo
+demais; =0 volta). Doses V8 0,6/1,0/1,4 Godot real reimport;
+1,0 julgada. Default GLB `6d54ba55`; `MIGRA_V8=0` reproduz
+`c654b34`/`e9743b3f` byte-identico. Funda 109,6/media 95,3/
+retirada 41,8, lateral 0,11; baba coat c1 0,19/c2 0,36/c5 0,67,
+fora30s -0,24; neutra/opening/peitos diff 0,00%; testes 7/7
+FAILURES 0. Residual: lascas menores na borda, maos palidas
+opening, xray domo. Sem S25, 0.1 aberto.
