@@ -6260,6 +6260,7 @@ uniform float rim = 1.0;
 uniform float long_shade = 1.0;
 uniform float curve_shade = 0.0;
 uniform float band_shade = 0.0;
+uniform float tip_red = 0.0;
 varying vec3 world_pos;
 varying vec3 world_nrm;
 void vertex() {
@@ -6311,7 +6312,11 @@ void fragment() {
 					float band = smoothstep(0.46, 0.50, ph) * (1.0 - smoothstep(0.50, 0.54, ph));
 					float tip = smoothstep(0.095, 0.130, arc_len);
 					col = mix(col, vec3(0.10, 0.03, 0.03), clamp(band * 0.70, 0.0, 1.0) * band_shade);
-					col = mix(col, vec3(0.38, 0.10, 0.12), tip * 0.75 * band_shade);
+					// Migra v12: calota vermelha lia domo de sangue
+					// solto no pescoco; ponta escurece marrom como
+					// o resto da peca. XRAY_TIP_RED=1 volta.
+					vec3 tip_col = mix(vec3(0.24, 0.13, 0.10), vec3(0.38, 0.10, 0.12), tip_red);
+					col = mix(col, tip_col, tip * 0.75 * band_shade);
 					a = clamp(a + (band * 0.35 + tip * 0.25) * band_shade, 0.0, 1.0);
 				}
 			}
@@ -6338,6 +6343,8 @@ void fragment() {
 	mat.set_shader_parameter("curve_shade", float(_xc_env) if _xc_env != "" else 1.0) # peca-continua v11: arco along+drop, raiz some e ponta descendo escurece; XRAY_CURVE=0 volta
 	var _xb_env := OS.get_environment("XRAY_BAND")
 	mat.set_shader_parameter("band_shade", float(_xb_env) if _xb_env != "" else 1.25) # faixas iso-arco + calota da ponta na malha real; XRAY_BAND=0 volta
+	var _xt_env := OS.get_environment("XRAY_TIP_RED")
+	mat.set_shader_parameter("tip_red", float(_xt_env) if _xt_env != "" else 0.0) # migra v12: ponta marrom, nao domo vermelho; XRAY_TIP_RED=1 volta
 	if not _canal_state.is_empty():
 		mat.set_shader_parameter("entry", _canal_state.get("entry", Vector3.ZERO))
 		mat.set_shader_parameter("axis", (_canal_state.get("axis", _piece_axis) as Vector3).normalized())
