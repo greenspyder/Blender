@@ -5382,7 +5382,12 @@ func _update_contact_physics(delta: float) -> void:
 	_mouth_prev_dist_m = _mouth_signed_dist_m
 	var inp := {
 		"pose_id": _pose_id, "canal": canal, "depth_m": depth,
-		"shaft_r_m": _mouth_shaft_r_m if canal == "garganta" and _mouth_shaft_r_m > 0.005 else InternalAnatomy.PIECE_SHAFT_RADIUS,
+		# ANTICIP_V22 (principio HyperDeep, sem copiar codigo/assets):
+		# antes do contato a secao medida no plano e parcial (17,5mm
+		# a 12,7mm da boca) e a abertura antecipatoria saia pela
+		# metade; a grossura que vai passar e a da peca original.
+		# Inserido, manda a secao medida (squeeze do anel).
+		"shaft_r_m": (maxf(_mouth_shaft_r_m, InternalAnatomy.PIECE_SHAFT_RADIUS) if depth <= 0.0 and OS.get_environment("ANTICIP_V22") != "0" else _mouth_shaft_r_m) if canal == "garganta" and _mouth_shaft_r_m > 0.005 else InternalAnatomy.PIECE_SHAFT_RADIUS,
 		# Lateral da ponta funda e dobra da garganta, nao
 		# desalinhamento: gating usa a lateral so antes do contato.
 		"lateral_m": _mouth_lateral_m if canal == "garganta" \

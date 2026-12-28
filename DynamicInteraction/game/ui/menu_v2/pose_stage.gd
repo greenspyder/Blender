@@ -2445,11 +2445,26 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			# selo-eixo 2026-12-23); dose cai com a profundidade
 			# medida, retirada (46 mm) mantem o selo cheio.
 			# HASTE_DEEP=1 volta a dose cheia nas duas fases.
+			# ANTICIP_V22 squeeze guiado pela grossura medida: dose
+			# cheia abria o anel alem da haste (donut palido vazio
+			# media/funda, folha migra-v22); 0,85 na media (34,2mm)
+			# abraca, funda mais grossa (38,7mm) recolhe p/ ~0,80.
+			# ANTICIP_V22=0 ou HASTE_DEEP volta ao comportamento.
+			var _v22 := OS.get_environment("ANTICIP_V22") != "0"
+			var _sq := clampf(0.85 * sqrt(0.0342 / maxf(_mouth_shaft_r_m, 0.020)), 0.78, 0.92) if _v22 else 1.0
 			var deep_dose := float(OS.get_environment("HASTE_DEEP")) \
-				if OS.get_environment("HASTE_DEEP") != "" else 1.0 # disco-anel5: dose cheia com secao nova emerge anel sem notch; HASTE_DEEP=0.95 volta. disco-anel4 2026-12-27 sobre 76eb932: com SEAL_BOJO=0/EXT_UP=0 a dose 0,95 emerge o anel sem o notch de antes; 0,88/0,92 menores, HASTE_DEEP=0.80 volta. disco-anel2 2026-12-27: anel fonte enterrado a 0,65 (sonda esconder diff media/funda ~0); 0,8 emerge selo sem notch de 0,95, com secao 0,92x1,09/dome0,85. selo-media 2026-12-27: com disco centrado na media, 0,65 encolhe a ponta rosa sob o disco sem apagar o selo da funda (0,75 volta); selo-disco 2026-12-27 sobre c390646: sonda pos-drive notch = lobulo boca.fonte vazando ao lado do disco (sem fonte some, sem anel fica); 0,95 notch vermelho funda, 1,0 pior, 0,65 selo some; 0,75 + EXT_SIDE 24 notch some e selo rosa dos dois lados; 0,95 volta
+				if OS.get_environment("HASTE_DEEP") != "" else _sq # disco-anel5: dose cheia com secao nova emerge anel sem notch; HASTE_DEEP=0.95 volta. disco-anel4 2026-12-27 sobre 76eb932: com SEAL_BOJO=0/EXT_UP=0 a dose 0,95 emerge o anel sem o notch de antes; 0,88/0,92 menores, HASTE_DEEP=0.80 volta. disco-anel2 2026-12-27: anel fonte enterrado a 0,65 (sonda esconder diff media/funda ~0); 0,8 emerge selo sem notch de 0,95, com secao 0,92x1,09/dome0,85. selo-media 2026-12-27: com disco centrado na media, 0,65 encolhe a ponta rosa sob o disco sem apagar o selo da funda (0,75 volta); selo-disco 2026-12-27 sobre c390646: sonda pos-drive notch = lobulo boca.fonte vazando ao lado do disco (sem fonte some, sem anel fica); 0,95 notch vermelho funda, 1,0 pior, 0,65 selo some; 0,75 + EXT_SIDE 24 notch some e selo rosa dos dois lados; 0,95 volta
 			var mouth_dose := clampf(mouth_phys, 0.0, 1.0) * lerpf(1.0,
 				deep_dose, smoothstep(0.040, 0.130,
 					float(_canal_state.get("depth", 0.0))))
+			# ANTICIP_V22: antes do contato a boca prepara pela
+			# proximidade medida (sensor) x grossura original;
+			# velocidade ja entra no prox via tempo-ate-contato
+			# da fisica. Fora do eixo prox=0 e nao abre no vazio.
+			if _v22 and float(_canal_state.get("depth", 0.0)) <= 0.005:
+				var _gain := float(OS.get_environment("ANTICIP_V22")) if OS.get_environment("ANTICIP_V22") != "" else 1.0
+				var _prox := float(_mouth_sensor.get("prox", 0.0))
+				mouth_dose = maxf(mouth_dose, clampf(_prox * 1.9 * _gain, 0.0, 0.65))
 			_expr.apply(_expr_sinais, mouth_dose, contato_lid,
 				contato_bochecha)
 		# 0.0.5fg sonda: fio rosa vertical na bochecha era o
