@@ -5949,3 +5949,26 @@ byte-identico. Medidas funda 109,6/media 95,3/retirada 41,8,
 lateral 0,11, testes 7/7, baba coat c1 0,19/c2 0,36/c5 0,67.
 Residual: placa de cabelo longo no perfil blow, boca oval larga,
 selo sem anel completo, opening maos palidas.
+
+**MIGRA_V2 cabelo/selo/boca/pele/olho (2026-12-28, sobre `80851fa`,
+Lucas 12:30 boca abrindo demais + rosto branco + esclera verde):**
+sonda pos-drive provou a placa do perfil = `hair.front.004`
+(mesh5, folha plana z~0,165 em toda altura, pesos queixo/
+sobrancelha); curva a folha em volta da cabeca (z recua com |x|,
+mechas abaixo do queixo recuam/abrem, franja/topo intactos).
+Morph do anel abria 132 mm (SX1,95 sobre delta largo) = oval
+larga; delta anel x0,55/y0,82, boca.fonte x0,85/y0,75, morphs
+cabeca boca_abre x0,55/boca_haste x0,70. Rosto branco: runtime
+usa COLOR_0 como albedo em skin.face.*/skin.lips e a fonte nao
+tinha COLOR_0; pintado tom da malha anterior + blush oval +
+labio rosa. Olho: texturas emit_eye_white/emit_eyes azul-
+esverdeadas recoloridas (esclera branca, iris marrom), factor
+branco. Doses 0,6/1,0/1,4 Godot real reimport; 1,0 julgada
+(0,6 placa/oval residuais, 1,4 boca fechando demais). Default
+GLB `1ff13e86`; `MIGRA_V2=0` reproduz `80851fa`/`a73a54ee`
+byte-identico, `HF_MIGRA=0` reproduz `ce271e55`. Funda
+109,6/media 95,3/retirada 41,8, lateral 0,11; baba coat
+c1 0,19/c2 0,36/c5 0,67, fora 30s -0,24; opening/peitos
+diff 0,00%; testes 7/7 FAILURES 0. Residual: anel ainda oval
+menor, rosto rosado vs corpo, iris ambar, opening maos
+palidas. Sem S25, 0.1 aberto.

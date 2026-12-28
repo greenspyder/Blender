@@ -91,6 +91,12 @@ def set_morphs(smesh, morph_deltas):
 if E('MIGRA_HEAD_MORPH', 1):
     md = {m: transfer(7, m, 7) for m in
           ['palpebra_semicerrada','bochecha_contato','sorriso','boca_abre','boca_haste']}
+    # MIGRA_V2: Lucas 12:30 boca abrindo demais na migrada; morphs de
+    # abertura transferidos por NN abrem a boca fonte alem do selo.
+    v2 = E('MIGRA_V2', 1)
+    for m, f in [('boca_abre', E('MIGRA_ABRE', 0.55)),
+                 ('boca_haste', E('MIGRA_HASTE', 0.70))]:
+        md[m] = [d*((1-v2)+v2*f) for d in md[m]]
     set_morphs(7, md)
     print("head morphs ok")
 
@@ -167,6 +173,16 @@ for cmesh in (11, 12):
         targets = []
         for t in pr.get('targets', []):
             d = acc(cg, cbin, t['POSITION']).copy(); d[:,0] *= SX; d[:,1] *= SY
+            # MIGRA_V2 selo/anel: morph do anel abria 132mm de largura
+            # (SX1,95 sobre delta ja largo) = boca oval larga sem anel
+            # fechado na boca nova; estreita o delta, centro intacto.
+            v2 = E('MIGRA_V2', 1)
+            if cmesh == 12:
+                d[:,0] *= (1-v2) + v2*E('MIGRA_ANEL_SX', 0.55)
+                d[:,1] *= (1-v2) + v2*E('MIGRA_ANEL_SY', 0.82)
+            elif cmesh == 11:
+                d[:,0] *= (1-v2) + v2*E('MIGRA_BOCA_MORPH_SX', 0.85)
+                d[:,1] *= (1-v2) + v2*E('MIGRA_BOCA_MORPH_SY', 0.75)
             targets.append({'POSITION': add_acc(d, 'VEC3')})
         prims.append({'attributes':attrs,'indices':add_idx(acc(cg,cbin,pr['indices'])),
                       'material':copy_mat(pr['material']),'targets':targets})
@@ -180,12 +196,83 @@ for cmesh in (11, 12):
     g['nodes'][root].setdefault('children', []).append(len(g['nodes'])-1)
     print("transplant", cm['name'])
 
+# ---- 5. MIGRA_V2 cabelo longo: hair.front.004 (mesh5) e folha plana
+# z~0,165 em toda altura (franja+mechas frontais num plano); no perfil
+# do blow vira placa preta sobre bochecha/boca. Curva a folha em volta
+# da cabeca: z recua com |x| e abaixo do queixo as mechas recuam e
+# abrem pra fora, liberando bochecha/selo no perfil sem encurtar o
+# cabelo nem mexer na franja central. MIGRA_V2=0 reproduz 80851fa.
+if E('MIGRA_V2', 1):
+    v2 = E('MIGRA_V2', 1)
+    for j, pr in enumerate(g['meshes'][5]['primitives']):
+        pos = acc(g, binb, pr['attributes']['POSITION'])
+        ax = np.abs(pos[:,0])
+        below = smooth(1.62, 1.44, 1.62+1.44-pos[:,1])  # 0 no queixo, 1 embaixo
+        topfade = 1 - smooth(1.66, 1.74, pos[:,1])  # franja/topo intactos
+        pos[:,2] -= v2*topfade*(E('MIGRA_HAIR_CURVE', 0.060)*(ax/0.14)**2
+                         + E('MIGRA_HAIR_BACK', 0.050)*below*(0.35+0.65*np.clip(ax/0.10,0,1)))
+        pos[:,0] *= 1 + v2*E('MIGRA_HAIR_OUT', 0.10)*below
+        write_pos(5, j, pos)
+    print("hair curve ok")
+    # Rosto branco (Lucas 12:30): runtime usa COLOR_0 como albedo em
+    # skin.face.*/skin.lips e a fonte nao tem COLOR_0 (branco default).
+    # Pinta a pele no tom da malha anterior (mediana 0,985/0,879/0,838)
+    # com blush oval e labio rosa; forma fonte intacta.
+    def paint(mesh_i, prim_j, fn):
+        pr = g['meshes'][mesh_i]['primitives'][prim_j]
+        pos = acc(g, binb, pr['attributes']['POSITION'])
+        col = fn(pos).astype('f4')
+        pr['attributes']['COLOR_0'] = add_acc(col, 'VEC4')
+    def face_col(pos):
+        base = np.tile(np.array([0.950,0.870,0.840,1.0]), (len(pos),1))
+        bl = np.exp(-0.5*(((np.abs(pos[:,0])-0.040)/0.030)**2
+                           + ((pos[:,1]-1.617)/0.022)**2))
+        bl *= smooth(0.08, 0.13, pos[:,2])
+        pink = np.array([0.96,0.62,0.60,1.0])
+        return base*(1-0.20*v2*bl[:,None]) + pink*(0.20*v2*bl[:,None])
+    paint(7, 0, face_col)
+    paint(7, 11, lambda p: np.tile(np.array([0.95,0.83,0.78,1.0]), (len(p),1)))
+    paint(7, 8, lambda p: np.tile(np.array([0.94,0.62,0.58,1.0]), (len(p),1)))
+    paint(7, 9, lambda p: np.ones((len(p),4)))
+    print("face color ok")
+    # Olho verde claro na esclera (Lucas): texturas emit_eye_white/
+    # emit_eyes sao verdes; recolorir verde->marrom na iris e
+    # dessaturar/clarear na esclera, factor branco nos dois.
+    import io
+    from PIL import Image
+    for m in g['materials']:
+        if m.get('name') in ('eyes.002','eye.white.002'):
+            m.setdefault('pbrMetallicRoughness',{})['baseColorFactor'] = [1.0,1.0,1.0,1.0]
+    for img_i, mode in [(0,'sclera'), (3,'iris')]:
+        im = g['images'][img_i]; bv = g['bufferViews'][im['bufferView']]
+        raw = bytes(binb[bv.get('byteOffset',0):bv.get('byteOffset',0)+bv['byteLength']])
+        a = np.asarray(Image.open(io.BytesIO(raw)).convert('RGBA')).astype('f4')
+        r, gg, bb = a[...,0], a[...,1], a[...,2]
+        mx = np.maximum(np.maximum(r,gg),bb); mn = np.minimum(np.minimum(r,gg),bb)
+        sat = (mx-mn > 28) & (mx > 35)  # textura azul-esverdeada da fonte
+        if mode == 'iris':
+            lum = 0.35*r+0.45*gg+0.20*bb
+            a[...,0] = np.where(sat, np.clip(lum*1.05,0,255), r)
+            a[...,1] = np.where(sat, lum*0.52, gg)
+            a[...,2] = np.where(sat, lum*0.28, bb)
+        else:
+            white = np.clip(mx*1.15+18, 0, 255)
+            a[...,0] = np.where(sat, white, r)
+            a[...,1] = np.where(sat, white*0.98, gg)
+            a[...,2] = np.where(sat, white*0.96, bb)
+        out = io.BytesIO(); Image.fromarray(a.astype('uint8')).save(out, 'PNG')
+        data = out.getvalue(); off = len(binb); binb.extend(data)
+        while len(binb) % 4: binb.append(0)
+        g['bufferViews'].append({'buffer':0,'byteOffset':off,'byteLength':len(data)})
+        im['bufferView'] = len(g['bufferViews'])-1
+    print("eye recolor ok")
+
 # identidade opcional: cabelo preto / olho marrom sobre forma fonte
 if E('MIGRA_HAIR_DARK',1):
     for m in g['materials']:
         if m.get('name','').startswith('hair.sam'):
             m.setdefault('pbrMetallicRoughness',{})['baseColorFactor']=[0.015,0.013,0.02,1.0]
-if E('MIGRA_EYE_BROWN',1):
+if E('MIGRA_EYE_BROWN',1) and not E('MIGRA_V2',1):
     for m in g['materials']:
         if m.get('name') in ('eyes.002','eye.white.002'):
             m.setdefault('pbrMetallicRoughness',{})['baseColorFactor']=[0.45,0.22,0.08,1.0]
