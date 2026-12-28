@@ -5310,3 +5310,24 @@ FAILURES 0, 0 SCRIPT ERROR. Residual: aba raiz frontal,
 disco sem anel, boca mancha, blush contato, franja
 capacete, opening prateleira/garra, xray domo. Sem S25,
 0.1 aberto.
+
+**REBUILD_ZERO v21 (2026-12-28, sobre 3b74c6a):** redesenho
+no mesmo bloco unico, dose REBUILD_V21=1,0 julgada na folha
+(0,6 menor; 1,4/2,0 abrem mancha de testa na franja).
+Maca tinha acumulado rx~96,5 contra testa 41,8 (pera larga/
+chata): maca recolhe, testa volta, mandibula afunila em
+curva unica, franja sobe em arco/laterais curtas/picos
+descem, olho abre semicerrado calmo, sobrancelha arco,
+nariz mais definido/estreito, labios estreitos, blush/
+mancha neutralizam. GLB 71af7419, gate dois sentidos cmp
+limpo (default=final; HF_REBUILD_V21=0 reproduz 3b74c6a
+a47baf8b; HF_REBUILD_ZERO=0 reproduz 2225729 65246ee9).
+Peca original sem afinar/encolher, entrada max 110: funda
+109,5 media 95,2 retirada 41,7 lateral 0,02 shaft_r 35,8,
+dobra 90/88,6/2,7. Diff vs base neutra 1,27 perfil 2,46
+media 1,70 funda 1,61 retirada perfil 2,25 xray 2,54
+opening 0,00 (%); ciclos c2/c5 retirada 1,44/1,12 sem
+acumulo; testes 7/7 FAILURES 0, 0 SCRIPT ERROR. Residual:
+aba raiz frontal, disco sem anel, boca mancha, blush
+contato, franja capacete/mancha testa, opening
+prateleira/garra, xray domo. Sem S25, 0.1 aberto.
