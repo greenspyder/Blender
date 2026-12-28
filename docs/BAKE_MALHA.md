@@ -6018,3 +6018,19 @@ Default GLB `bb6d40e8`; `MIGRA_V5=0` reproduz
 0,00%; testes 7/7 FAILURES 0. Residual: base do anel ainda
 coberta pela aba da raiz, maos palidas opening, xray domo.
 Sem S25, 0.1 aberto.
+
+**MIGRA_V7 placa rosa do perfil (2026-12-28, sobre `0ad767d`):**
+sonda hide pos-drive provou o dono = `boca_anel` (sem ele a placa
+some e o perfil limpa; sem `boca_fonte` fica; nomes Godot com
+underscore). Delta z do morph (+82mm) era calibrado p/ emergir do
+repouso pre-migracao; na fonte o repouso ja esta z115-126 (DZ48) e
+a dose ~0,85 punha o anel z~190, ~34mm a frente dos labios z156 =
+placa/donut flutuando no perfil. Delta z x0,652 (dose 0,6 de 0,58
+julgada entre 0,6/0,8/1,0/1,4: 0,8+ enterra o anel e sobra espinho
+rosa ao lado do nariz), abertura x/y intacta. Default GLB
+`e9743b3f`; `MIGRA_V7=0` reproduz `0ad767d`/`bb6d40e8`
+byte-identico. Funda 109,6/media 95,3/retirada 41,8, lateral
+0,11; baba coat c1 0,19/c2 0,36/c5 0,67, fora30s -0,24;
+neutra/opening/peitos diff 0,00%; testes 7/7 FAILURES 0.
+Residual: espinhos rosas pequenos na borda do anel no perfil,
+maos palidas opening, xray domo. Sem S25, 0.1 aberto.

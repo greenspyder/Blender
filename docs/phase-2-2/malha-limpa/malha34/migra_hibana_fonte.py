@@ -219,6 +219,21 @@ for cmesh in (11, 12):
                 v5 = E('MIGRA_V5', 1)
                 d[:,0] *= 1 + E('MIGRA_V5_DX', 0.35)*v5
                 d[:,1] *= 1 + E('MIGRA_V5_DY', 1.0)*v5
+                # MIGRA_V7 placa rosa do perfil: sonda hide pos-drive
+                # provou o dono = boca_anel (sem ele a placa some e o
+                # perfil limpa; sem boca_fonte fica). O delta z do
+                # morph (+82mm) era calibrado p/ emergir do repouso
+                # pre-migracao; na fonte o repouso ja esta z115-126
+                # (DZ48) e a dose ~0,85 punha o anel z~190, ~34mm a
+                # frente dos labios z156 = placa/donut flutuando.
+                # Escala o delta z p/ o anel cheio pousar no plano
+                # labial, abertura x/y intacta. Doses 0,6/0,8/1,0/1,4
+                # na folha: 0,6 julgada (placa some, arco labial frontal
+                # segue selando; 0,8+ enterra o anel e sobra espinho
+                # rosa ao lado do nariz). Coeficiente ja e a dose 0,6.
+                # MIGRA_V7=0 volta.
+                v7 = E('MIGRA_V7', 1)
+                d[:,2] *= 1 - E('MIGRA_V7_DZ', 0.348)*v7
             elif cmesh == 11:
                 d[:,0] *= (1-v2) + v2*E('MIGRA_BOCA_MORPH_SX', 0.85)
                 d[:,1] *= (1-v2) + v2*E('MIGRA_BOCA_MORPH_SY', 0.75)
