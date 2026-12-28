@@ -5005,3 +5005,26 @@ ERROR. Residual: aba raiz frontal cobre metade do rosto
 media/funda, disco sem anel labial completo, boca ainda
 mancha, blush forte no contato, opening prateleira/maos
 garra, domo raio-X nao desce. Sem S25, 0.1 aberto.
+
+REBUILD_ZERO v9 sobre 185dea0 (Lucas: "Ta tudo destruido faca
+do 0"; sem dose empilhada, desenho unico redesenhado no mesmo
+bloco): picos altos do cabelo descem mais em curva larga,
+franja sobe em arco com menos serrilhado, laterais mais
+curtas/afuniladas, maca preservada e mandibula afunila em
+curva unica, blush neutraliza mais p/ pele, linha da boca
+mais estreita/escura, nadegas topo recolhe mais em curva
+larga + dobra inferior mais definida campo unico. Dose
+0,6/1,0/1,4 bakeadas+renderizadas Godot real com reimport;
+1,0 julgada (0,6 menor; 1,4 olho fechando/rosto lavado).
+GLB a9826836, gate dois sentidos cmp limpo (default=final;
+HF_REBUILD_ZERO=0 reproduz 2225729 65246ee9). Peca original
+sem encolher, entrada max 110: funda 109,5 media 95,2
+retirada 41,7 lateral 0,02 shaft_r ~35,8 funda. Diff vs
+185dea0 neutra 1,55% perfil 1,33% media 1,95% funda 1,79%
+retirada perfil 1,80% xray 2,24% opening tras 0,09% perfil
+0,22%; ciclos c2/c5 retirada diff 1,48% frente/3,64% perfil
+(baba/jitter, sem acumulo); testes 7/7 FAILURES 0, 0 SCRIPT
+ERROR. Residual: aba raiz frontal cobre metade do rosto
+media/funda, disco sem anel labial completo, boca ainda
+mancha, blush forte no contato, opening prateleira/maos
+garra, domo raio-X nao desce. Sem S25, 0.1 aberto.
