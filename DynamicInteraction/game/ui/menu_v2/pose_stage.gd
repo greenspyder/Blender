@@ -831,8 +831,8 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					# along -90..-160) lia aba cobrindo metade do
 					# rosto frontal; contato recolhe so o leque
 					# alem do plano, secao/haste intactas.
-					var _cl := (float(_e_clamp) if _e_clamp != "" else 45.0) / 1000.0
-					var _clk := float(_e_clampk) if _e_clampk != "" else 0.85
+					var _cl := (float(_e_clamp) if _e_clamp != "" else 30.0) / 1000.0 # residual-donos2: clamp30 recolhe aba sem afinar secao; ROOT_CLAMP_MM=45 volta
+					var _clk := float(_e_clampk) if _e_clampk != "" else 0.95
 					if along < -_cl:
 						center += axis * (-_cl - along) * _clk * deep
 					# Centro da secao no plano do selo (2026-12-23
