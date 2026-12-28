@@ -6761,14 +6761,14 @@ if E("REBUILD_ZERO", 1.0):
             * (1.0 - ss(140.0, 174.0, np.abs(_mm[:, 0]))) \
             * ss(66.0, 116.0, -_mm[:, 2])
         _g = lambda c, sg: np.exp(-0.5 * ((_mm[:, 1] - c) / sg) ** 2)
-        # v7 (sobre a1f1f6c): perfil ainda prateleira alta e
+        # v8 (sobre 63073ba): perfil ainda prateleira alta e
         # dobra fraca; topo recolhe mais em curva larga,
         # dobra inferior recua definida, domo preservado
-        _dz = _rb * (29.0 * _g(784.0, 20.0)
-                     - 39.0 * _g(952.0, 54.0)
-                     + 34.0 * _g(1128.0, 42.0)) * _w
+        _dz = _rb * (33.0 * _g(782.0, 19.0)
+                     - 44.0 * _g(954.0, 50.0)
+                     + 38.0 * _g(1132.0, 39.0)) * _w
         _p[:, 2] += _dz / 1000.0
-        _dx = _rb * 23.0 * _g(866.0, 50.0) \
+        _dx = _rb * 26.0 * _g(864.0, 48.0) \
             * ss(16.0, 54.0, np.abs(_mm[:, 0])) \
             * (1.0 - ss(118.0, 168.0, np.abs(_mm[:, 0]))) \
             * ss(66.0, 116.0, -_mm[:, 2])
@@ -12859,17 +12859,17 @@ if E("FACE_ZERO", 1.0):
         # v2 (sobre 27fbb39): terco inferior afina em curva
         # continua c/ maca preservada (sem voltar magro/quadrado),
         # queixo ganha profundidade de perfil sem avancar
-        # v7 (sobre a1f1f6c): rosto ainda longo/estreito na
-        # moldura pesada, boca mancha, blush forte contato;
-        # maca e terco inferior mais cheios em curva unica
-        # (sem gordinho/magro/quadrado), queixo presente
+        # v8 (sobre 63073ba): rosto largo embaixo/moldura pesada,
+        # boca mancha, blush forte contato; maca preservada e
+        # mandibula afunila em curva unica (sem gordinho/magro/
+        # quadrado), queixo presente
         _clean148 = np.array(
-            [14, 30, 46, 60, 70, 79, 86, 82, 75, 67, 58, 48, 35, 17],
+            [13, 28, 44, 58, 69, 79, 86, 82, 74, 66, 57, 47, 34, 17],
             float)
         _keys148[:, 1] = _keys148[:, 1] * (1.0 - _rb148) \
             + _clean148 * _rb148
         _cleanz148 = np.array(
-            [70, 76, 78, 79, 79, 78, 77, 75, 73, 70, 65, 60, 54, 47],
+            [71, 77, 79, 80, 80, 79, 78, 76, 74, 71, 66, 61, 55, 48],
             float)
         _keys148[:, 2] = _keys148[:, 2] * (1.0 - _rb148) \
             + _cleanz148 * _rb148
@@ -13935,22 +13935,22 @@ if E("FACE_ZERO", 1.0):
         _fringe = ss(30.0, 70.0, _hv[:, 2]) \
             * (1.0 - ss(1662.0, 1692.0, _hv[:, 1])) \
             * ss(1560.0, 1620.0, _hv[:, 1])
-        # v7: franja/laterais/picos ainda pesados emoldurando o
-        # rosto; borda sobe mais em arco continuo aberto,
-        # sem ponta central, laterais mais curtas
-        _notch = 37.0 + 15.0 * np.exp(-(_ax / 17.0) ** 2) \
-            + 13.0 * np.exp(-((_ax - 25.0) / 14.0) ** 2) \
-            + 20.0 * np.exp(-((_ax - 58.0) / 16.0) ** 2)
+        # v8: franja serrilhada/laterais/picos emoldurando o
+        # rosto; borda sobe em arco continuo com menos
+        # serrilhado, sem ponta central, laterais mais curtas
+        _notch = 43.0 + 10.0 * np.exp(-(_ax / 19.0) ** 2) \
+            + 9.0 * np.exp(-((_ax - 25.0) / 16.0) ** 2) \
+            + 14.0 * np.exp(-((_ax - 58.0) / 18.0) ** 2)
         _hv[:, 1] += _rb148 * _fringe * _notch
         _side = ss(62.0, 92.0, _ax) \
             * (1.0 - ss(1640.0, 1700.0, _hv[:, 1])) \
             * ss(0.0, 50.0, _hv[:, 2])
-        _hv[:, 1] += _rb148 * _side * 72.0
-        _hv[:, 0] -= np.sign(_hv[:, 0]) * _rb148 * _side * 37.0
+        _hv[:, 1] += _rb148 * _side * 80.0
+        _hv[:, 0] -= np.sign(_hv[:, 0]) * _rb148 * _side * 41.0
         # picos altos do topo (orelha de gato) descem em curva
-        _peak = ss(1740.0, 1800.0, _hv[:, 1]) \
-            * np.exp(-((_ax - 62.0) / 24.0) ** 2)
-        _hv[:, 1] -= _rb148 * _peak * 30.0
+        _peak = ss(1720.0, 1780.0, _hv[:, 1]) \
+            * np.exp(-((_ax - 62.0) / 32.0) ** 2)
+        _hv[:, 1] -= _rb148 * _peak * 46.0
         write_acc(_hp["attributes"]["POSITION"],
                   (_hv / 1000.0).astype("f4"))
         # cor limpa: blush difuso sem circulo, linha da boca legivel
@@ -13959,20 +13959,20 @@ if E("FACE_ZERO", 1.0):
             _sv = acc(_sp["attributes"]["POSITION"]).astype("f8") * 1000.0
             _sc = acc(_sp["attributes"]["COLOR_0"]).astype("f8").copy()
             _front = ss(95.0, 120.0, _sv[:, 2])
-            # v7: blush ainda forte no contato; campo mais
-            # lateral/baixo e bem mais suave, sem faixa/circulo
-            _bl = np.exp(-(((np.abs(_sv[:, 0]) - 54.0) / 34.0) ** 2
-                           + ((_sv[:, 1] - 1602.0) / 22.0) ** 2)) * _front
-            _mix = np.clip(0.02 * _rb148 * _bl, 0.0, 0.30)
+            # v8: blush ainda forte no contato; neutraliza mais
+            # p/ pele em campo lateral/baixo, sem faixa/circulo
+            _bl = np.exp(-(((np.abs(_sv[:, 0]) - 56.0) / 38.0) ** 2
+                           + ((_sv[:, 1] - 1600.0) / 24.0) ** 2)) * _front
+            _mix = np.clip(0.08 * _rb148 * _bl, 0.0, 0.30)
             _sc[:, :3] = _sc[:, :3] * (1.0 - _mix[:, None]) \
                 + np.array([0.99, 0.85, 0.79]) * _mix[:, None]
-            # v7: boca ainda mancha; linha mais estreita e
-            # definida, centro do selo intacto
-            _lip = np.exp(-((_sv[:, 0] / 15.0) ** 2
-                            + ((_sv[:, 1] - 1586.0) / 2.3) ** 2)) * _front
-            _mix = np.clip(0.90 * _rb148 * _lip, 0.0, 0.90)
+            # v8: boca ainda mancha palida; linha mais estreita
+            # e escura, centro do selo intacto
+            _lip = np.exp(-((_sv[:, 0] / 13.0) ** 2
+                            + ((_sv[:, 1] - 1586.0) / 2.0) ** 2)) * _front
+            _mix = np.clip(0.94 * _rb148 * _lip, 0.0, 0.94)
             _sc[:, :3] = _sc[:, :3] * (1.0 - _mix[:, None]) \
-                + np.array([0.58, 0.24, 0.30]) * _mix[:, None]
+                + np.array([0.52, 0.20, 0.27]) * _mix[:, None]
             write_acc(_sp["attributes"]["COLOR_0"],
                       np.clip(_sc, 0.0, 1.0).astype("f4"))
         print("REBUILD_ZERO face hair color dose", _rb148)
