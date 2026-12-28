@@ -11,6 +11,21 @@ extends RefCounted
 
 const DOSE := 1.0
 const FIELD_ROLES := ["body_011", "dress_001"]
+## Perf S25: campo de repouso deterministico por malha+pose; cache
+## LRU pequeno evita reconstruir a malha a cada troca de pose.
+static var _mesh_cache := {}
+
+static func _mesh_signature(mesh: ArrayMesh) -> String:
+	var parts := [str(mesh.get_surface_count()),
+		str(mesh.get_blend_shape_count()),
+		str(mesh.get_aabb().position), str(mesh.get_aabb().size)]
+	for s in mesh.get_surface_count():
+		parts.append(str(mesh.surface_get_array_len(s)))
+		parts.append(str(mesh.surface_get_array_index_len(s)))
+		parts.append(mesh.surface_get_name(s))
+	for b in mesh.get_blend_shape_count():
+		parts.append(String(mesh.get_blend_shape_name(b)))
+	return "|".join(parts)
 
 static func _gauss(v: float, c: float, s: float) -> float:
 	var t := (v - c) / s
@@ -41,6 +56,16 @@ static func _field_mesh(mi: MeshInstance3D, pose_id: String) -> int:
 	var mesh := mi.mesh as ArrayMesh
 	if mesh == null:
 		return 0
+	var mesh_sig := _mesh_signature(mesh)
+	var cache_key := "%s|%s|%s" % [mesh_sig, String(mi.name), pose_id]
+	if _mesh_cache.has(cache_key):
+		var hit: Array = _mesh_cache[cache_key]
+		if String(hit[0]) == mesh_sig:
+			_mesh_cache.erase(cache_key)
+			_mesh_cache[cache_key] = hit
+			mi.mesh = hit[1] as ArrayMesh
+			return int(hit[2])
+		_mesh_cache.erase(cache_key)
 	var new_mesh := ArrayMesh.new()
 	# Sem isto o morph "opening" (RELATIVE/delta) vira NORMALIZED
 	# (absoluto) e a malha dobra de posicao ao abrir.
@@ -130,4 +155,7 @@ static func _field_mesh(mi: MeshInstance3D, pose_id: String) -> int:
 		if nm != "":
 			new_mesh.surface_set_name(ns, nm)
 	mi.mesh = new_mesh
+	_mesh_cache[cache_key] = [mesh_sig, new_mesh, moved]
+	while _mesh_cache.size() > 8:
+		_mesh_cache.erase(_mesh_cache.keys()[0])
 	return moved

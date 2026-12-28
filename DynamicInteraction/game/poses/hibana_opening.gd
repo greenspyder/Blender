@@ -68,7 +68,15 @@ func opening_amount(t: float) -> float:
 	var ph := fposmod(t * CYCLE_HZ, 1.0)
 	return 1.0 * _smooth(0.20, 0.45, ph) * (1.0 - _smooth(0.70, 0.95, ph))
 
+## Perf S25: o palco pede sample(t) duas vezes no mesmo quadro
+## (drive + controles). Cache exato por t; chamadores so leem.
+var _sample_cache_valid := false
+var _sample_cache_t := 0.0
+var _sample_cache: Dictionary = {}
+
 func sample(t: float) -> Dictionary:
+	if _sample_cache_valid and t == _sample_cache_t:
+		return _sample_cache
 	var a := opening_amount(t) * 0.62
 	var out: Dictionary = {}
 	for bone_name in OPEN_PULL.keys():
@@ -128,6 +136,9 @@ func sample(t: float) -> Dictionary:
 	for sfx in [".L", ".R"]:
 		if out.has("DEF-hand" + sfx):
 			out["DEF-hand" + sfx]["scale"] = Vector3(0.94, 0.94, 0.94) # malha60 menor, menos garra longa
+	_sample_cache_valid = true
+	_sample_cache_t = t
+	_sample_cache = out
 	return out
 
 func bone_names() -> Array:

@@ -57,6 +57,22 @@ extends RefCounted
 static var enabled := true
 ## >= 0 força o peso (sonda); -1 = peso pelo swing medido.
 static var weight_override := -1.0
+## Perf S25: campo de repouso e deterministico por malha+pose+pesos;
+## reutilizar a ArrayMesh processada evita reconstruir pele/roupa a
+## cada troca de pose. LRU pequeno limita memoria retida.
+static var _mesh_cache := {}
+
+static func _mesh_signature(mesh: ArrayMesh) -> String:
+	var parts := [str(mesh.get_surface_count()),
+		str(mesh.get_blend_shape_count()),
+		str(mesh.get_aabb().position), str(mesh.get_aabb().size)]
+	for s in mesh.get_surface_count():
+		parts.append(str(mesh.surface_get_array_len(s)))
+		parts.append(str(mesh.surface_get_array_index_len(s)))
+		parts.append(mesh.surface_get_name(s))
+	for b in mesh.get_blend_shape_count():
+		parts.append(String(mesh.get_blend_shape_name(b)))
+	return "|".join(parts)
 
 ## Recalibracao rodada5 F1 (2026-12-15): o GLB ja carrega a divisao
 ## (secao dois-domos corrigida, edit_ass.py); a dose antiga somava
@@ -218,6 +234,31 @@ static func _field_mesh(mi: MeshInstance3D, w_mean: float, w_l: float, w_r: floa
 	var mesh := mi.mesh as ArrayMesh
 	if mesh == null:
 		return 0
+	var mesh_sig := _mesh_signature(mesh)
+	var skin_parts: Array[String] = []
+	if mi.skin != null:
+		for bi in mi.skin.get_bind_count():
+			skin_parts.append(String(mi.skin.get_bind_name(bi)))
+	var skin_sig := "|".join(skin_parts)
+	var cache_key := "%s|%s|%s|%s|%.6f|%.6f|%.6f|%s" % [
+		mesh_sig, skin_sig,
+		String(mi.name), pose_id, w_mean, w_l, w_r, str(with_color)]
+	if _mesh_cache.has(cache_key):
+		var hit: Array = _mesh_cache[cache_key]
+		if String(hit[0]) == mesh_sig and String(hit[1]) == skin_sig:
+			_mesh_cache.erase(cache_key)
+			_mesh_cache[cache_key] = hit
+			mi.mesh = hit[2] as ArrayMesh
+			if bool(hit[4]):
+				for s2 in mi.mesh.get_surface_count():
+					var ov := mi.get_surface_override_material(s2)
+					if ov is StandardMaterial3D \
+							and not (ov as StandardMaterial3D).vertex_color_use_as_albedo:
+						var dm2 := (ov as StandardMaterial3D).duplicate() as StandardMaterial3D
+						dm2.vertex_color_use_as_albedo = true
+						mi.set_surface_override_material(s2, dm2)
+			return int(hit[3])
+		_mesh_cache.erase(cache_key)
 	var new_mesh := ArrayMesh.new()
 	new_mesh.blend_shape_mode = mesh.blend_shape_mode # fonte-morph2026-12-23 RELATIVE do glTF: sem copiar, delta vira posicao absoluta e colapsa
 	# Blend shapes registrados ANTES das superfícies (mesmo guarda do
@@ -370,4 +411,8 @@ static func _field_mesh(mi: MeshInstance3D, w_mean: float, w_l: float, w_r: floa
 				var dm2 := (ov as StandardMaterial3D).duplicate() as StandardMaterial3D
 				dm2.vertex_color_use_as_albedo = true
 				mi.set_surface_override_material(s2, dm2)
+	_mesh_cache[cache_key] = [mesh_sig, skin_sig,
+		new_mesh, moved, touched_color]
+	while _mesh_cache.size() > 8:
+		_mesh_cache.erase(_mesh_cache.keys()[0])
 	return moved

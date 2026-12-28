@@ -172,6 +172,17 @@ Se o código divergir daqui, o código manda e este documento se corrige.
   lateral (`side_mm=33.2` em `v_bend80.log`, scratch
   `peca-tubo-2026-12-22/`), esticou o segmento e foi rejeitada.
 
+## Performance
+
+- **Cache de malha por `get_instance_id()` não acerta entre poses:**
+  instanciar o GLB duplica os recursos de malha, então cada carga
+  nasce com ids novos e o cache de campos de repouso
+  (`buttock_*`/`roupa_fix`) reconstruía tudo mesmo assim (provado
+  2026-12-27: tempos iguais com cache por id). Chave estável é
+  assinatura da malha (superfícies, contagens, AABB, nomes de
+  superfície/blend shape) + nome do nó + pose/parâmetros, com LRU
+  pequeno pra não reter malha processada de todas as poses.
+
 ## Documentação
 
 - **Documento sem data/ponta/estado parece vigente.** Doc novo
