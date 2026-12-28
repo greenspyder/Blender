@@ -148,10 +148,12 @@ mede e relatório que provou o valor.
   olho visível e grande, bochecha acompanhando a boca.
 - Fora do foco (só regressão até a `blow_grossa` fechar):
   `opening` badge/fenda e vagina fora do meio/abrindo pouco,
-  mãos pálidas (dedos diagonais/agrupados, ponta da prateleira
+  mãos (dedos diagonais/agrupados, ponta da prateleira
   recuada e mão colada na massa no perfil em 2026-12-27;
   prateleira de perfil segue — escala DEF-ass A/B/C não move,
-  dono é morph/malha; outline dos dedos encostado quase igual),
+  dono é morph/malha; outline dos dedos encostado quase igual;
+  palma pálida era DEF-palm.* fora do tint, tint dividido
+  palma/dedos em 2026-12-28, dedos ainda separados em garra),
   mancha da coxa, massa sob a mandíbula, oval
   escuro na retirada, `amazon` blob.
 - Causas já provadas moram nos relatórios

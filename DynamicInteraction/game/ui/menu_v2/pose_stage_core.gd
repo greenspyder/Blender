@@ -5615,27 +5615,50 @@ func _apply_wardrobe_v30() -> void:
 ## tom rosado do corpo (mao 255,208,177 vs nadega 222,150,127 na
 ## folha tras) e estoura branco. Tint no COLOR_0 por peso dos
 ## ossos da mao/dedos, suave no pulso; HAND_TINT=1,1,1 volta.
+## Tint unico (2026-12-28): palma seguia palida e dedos liam
+## vermelhos em garra na folha tras do opening. Dono provado por
+## sonda de pesos: palma pesa DEF-palm.* (fora do tint) e dedos
+## peso 1. Dividido: palma/dorso (hand+palm) mais forte, dedos
+## mais suave; FINGER_TINT ajusta so os dedos.
 func _tint_hand_vertex_color() -> void:
 	if _model == null:
 		return
-	var tint := Color(0.91, 0.79, 0.79)
+	var tint := Color(0.94, 0.88, 0.88)
 	var env := OS.get_environment("HAND_TINT")
 	if env != "":
 		var parts := env.split(",")
 		if parts.size() == 3:
 			tint = Color(float(parts[0]), float(parts[1]), float(parts[2]))
-	if tint == Color.WHITE:
+	var finger_tint := Color(0.92, 0.82, 0.82)
+	var fenv := OS.get_environment("FINGER_TINT")
+	if fenv != "":
+		var fparts := fenv.split(",")
+		if fparts.size() == 3:
+			finger_tint = Color(float(fparts[0]), float(fparts[1]), float(fparts[2]))
+	var forearm_tint := Color.WHITE
+	var aenv := OS.get_environment("FOREARM_TINT")
+	if aenv != "":
+		var aparts := aenv.split(",")
+		if aparts.size() == 3:
+			forearm_tint = Color(float(aparts[0]), float(aparts[1]), float(aparts[2]))
+	if tint == Color.WHITE and finger_tint == Color.WHITE and forearm_tint == Color.WHITE:
 		return
 	for node in _model.find_children("*", "MeshInstance3D", true, false):
 		var mi := node as MeshInstance3D
 		if mi.mesh == null or mi.skin == null or not String(mi.name).contains("body_011"):
 			continue
 		var hand_binds := {}
+		var finger_binds := {}
+		var forearm_binds := {}
 		for bi in mi.skin.get_bind_count():
 			var bn := String(mi.skin.get_bind_name(bi))
-			if bn.begins_with("DEF-hand") or bn.begins_with("DEF-f_") or bn.begins_with("DEF-thumb"):
+			if bn.begins_with("DEF-hand") or bn.begins_with("DEF-palm"):
 				hand_binds[bi] = true
-		if hand_binds.is_empty():
+			elif bn.begins_with("DEF-f_") or bn.begins_with("DEF-thumb"):
+				finger_binds[bi] = true
+			elif bn.begins_with("DEF-forearm"):
+				forearm_binds[bi] = true
+		if hand_binds.is_empty() and finger_binds.is_empty() and forearm_binds.is_empty():
 			continue
 		var mesh := mi.mesh as ArrayMesh
 		if mesh == null:
@@ -5655,13 +5678,23 @@ func _tint_hand_vertex_color() -> void:
 				var per := bidx.size() / maxi(nv, 1)
 				if per > 0:
 					for vi in nv:
-						var w := 0.0
+						var wh := 0.0
+						var wf := 0.0
+						var wa := 0.0
 						for k in per:
-							if hand_binds.has(bidx[vi * per + k]):
-								w += bw[vi * per + k]
-						if w > 0.001:
+							var bi2 := bidx[vi * per + k]
+							if hand_binds.has(bi2):
+								wh += bw[vi * per + k]
+							elif finger_binds.has(bi2):
+								wf += bw[vi * per + k]
+							elif forearm_binds.has(bi2):
+								wa += bw[vi * per + k]
+						if wh + wf + wa > 0.001:
 							var c := colors[vi]
-							colors[vi] = Color(c.r * lerpf(1.0, tint.r, w), c.g * lerpf(1.0, tint.g, w), c.b * lerpf(1.0, tint.b, w), c.a)
+							var sr := lerpf(1.0, tint.r, wh) * lerpf(1.0, finger_tint.r, wf) * lerpf(1.0, forearm_tint.r, wa)
+							var sg := lerpf(1.0, tint.g, wh) * lerpf(1.0, finger_tint.g, wf) * lerpf(1.0, forearm_tint.g, wa)
+							var sb := lerpf(1.0, tint.b, wh) * lerpf(1.0, finger_tint.b, wf) * lerpf(1.0, forearm_tint.b, wa)
+							colors[vi] = Color(c.r * sr, c.g * sg, c.b * sb, c.a)
 					arrays[Mesh.ARRAY_COLOR] = colors
 			new_mesh.add_surface_from_arrays(mesh.surface_get_primitive_type(si), arrays, mesh.surface_get_blend_shape_arrays(si))
 			new_mesh.surface_set_material(new_mesh.get_surface_count() - 1, mat)
