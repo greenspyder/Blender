@@ -5795,3 +5795,24 @@ Residual: aba/espinho raiz menor, disco sem anel completo,
 boca mancha, nariz fraco, blush contato, franja capacete,
 sobrancelha fio, opening prateleira/garra, xray domo.
 Sem S25, 0.1 aberto.
+
+v41 residual-donos2 (2026-12-28, sobre a141d82, sem dose de
+oval): ROOT_CLAMP 45->30mm/k0,95 recolhe aba da raiz frontal
+sem afinar secao (clamp20 encurtava haste, BALL_HIDE 2/3
+serrilhava, ROOT_CUT55 hollow, cap36/40 e EXT6 sutis/pior,
+renderizados e rejeitados). REBUILD_V41=1,0: cap escalpo
+estende (y1658-1682, |x|58/78), labios/linha definem, sombra
+lateral nariz, blush/mancha neutralizam, sobrancelha engrossa
+(sy+0,28); doses 0,6/1,0/1,4 bakeadas/renderizadas, 1,0
+julgada (1,4 sobrancelha grossa/cap faixa preta). GLB
+3aa89a27, gate cmp limpo (default=final; HF_REBUILD_V41=0
+reproduz a141d82 0700c15b; ZERO=0 reproduz 2225729
+65246ee9). Peca original entrada max110 funda109,5 media95,2
+retirada41,7 lateral0,02 shaft_r35,8 dobra90/88,6/2,7. Diff
+neutra0,76 media1,81 funda2,10 perfil1,60 retirada0,43
+xray2,04 opening0,00 (%); ciclos c2xc5 sem acumulo visivel
+(diff saliva/jitter), testes 7/7 FAILURES0 0 SCRIPT ERROR.
+Residual: aba/espinho raiz menor, disco sem anel completo,
+boca mancha, nariz fraco de frente, blush contato, franja
+capacete, sobrancelha fio, opening prateleira/garra, xray
+domo. Sem S25, 0.1 aberto.
