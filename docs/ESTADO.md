@@ -148,7 +148,9 @@ mede e relatório que provou o valor.
   olho visível e grande, bochecha acompanhando a boca.
 - Fora do foco (só regressão até a `blow_grossa` fechar):
   `opening` badge/fenda e vagina fora do meio/abrindo pouco,
-  mãos pálidas, mancha da coxa, massa sob a mandíbula, oval
+  mãos pálidas (dedos diagonais/agrupados e ponta da prateleira
+  recuada em 2026-12-27; prateleira de perfil e garra residual
+  seguem), mancha da coxa, massa sob a mandíbula, oval
   escuro na retirada, `amazon` blob.
 - Causas já provadas moram nos relatórios
   `phase-2-2/fisica-0.0.5/RELATORIO_005*.md` (mais recente manda)

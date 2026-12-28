@@ -3324,17 +3324,17 @@ func _seat_opening_hands() -> void:
 		var pole := Vector3(sx * 0.15, -0.75, -1.0) # folha var: lateral vira asa de galinha na frente, tras le natural
 		var pole_off := (pole - axis_w * pole.dot(axis_w)).normalized()
 		var elbow_pos := sh_w + axis_w * proj + pole_off * height
-		for _step in 8:
+		for _step in 4:
 			_aim_bone_skel(_skeleton, "DEF-upper_arm." + side, "DEF-forearm." + side, elbow_pos, 0.9)
-		for _step in 8:
+		for _step in 4:
 			_aim_bone_skel(_skeleton, "DEF-forearm." + side, "DEF-hand." + side, target, 0.9)
 		# R10: re-aim da mao apos o IK. Sonda R4/base10: as pontas ficam a
 		# 122-160 mm da pele (sinal +, fora) porque os dedos apontam
 		# baixo-tras e passam ~130 mm atras da superficie. Gira DEF-hand
 		# (punho parado, palma fora) para o f_middle.01 mirar um ponto na
 		# banda, medial e a frente da coroa: dedos envolvem a banda.
-		var wrap := Vector3(sx * 0.100, target.y - 0.055, target.z + 0.025) # fonte-morph2026-12-23 dedos agrupados na banda, sem garra medial/baixo # assimetrica2026-12-23 dedos agrupados na banda, sem garra medial # 0.0.5bw dedos agrupam na banda, menos garra
-		for _step2 in 5:
+		var wrap := Vector3(sx * 0.118, target.y - 0.078, target.z + 0.010) # fonte-morph2026-12-23 dedos agrupados na banda, sem garra medial/baixo # assimetrica2026-12-23 dedos agrupados na banda, sem garra medial # 0.0.5bw dedos agrupam na banda, menos garra # opening-maos2-2026-12-27 wrap lateral/baixo: pontas x42->80mm, dedos diagonais na banda (A/B penduravam na coxa, rejeitadas); IK 4/4/3 passos = seat -30% ms, diff folha <=0,35%
+		for _step2 in 3:
 			_aim_bone_skel(_skeleton, "DEF-hand." + side, "DEF-f_middle.01." + side, wrap, 0.7)
 	_skeleton.force_update_all_bone_transforms()
 

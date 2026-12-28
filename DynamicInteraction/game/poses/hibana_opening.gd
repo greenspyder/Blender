@@ -86,7 +86,7 @@ func sample(t: float) -> Dictionary:
 	# patch (peso ass) p/ fora do sulco: vagina saiu do lugar;
 	# 0,76 mantem lados redondos e o patch no lugar (folha lida).
 	for sfx in [".L", ".R"]:
-		out["DEF-ass" + sfx] = {"rot": Vector3.ZERO, "pos": Vector3.ZERO, "scale": Vector3(0.76, 0.90, 0.76)}
+		out["DEF-ass" + sfx] = {"rot": Vector3.ZERO, "pos": Vector3.ZERO, "scale": Vector3(0.72, 0.86, 0.68)} # opening-maos2-2026-12-27 ponta da prateleira recua no perfil (sonda sulco/flex off: dono pose/escala, nao modulo); 0,80/0,94/0,84 piorou
 		out["DEF-thigh" + sfx] = {"rot": Vector3(0.0, 0.0, -0.09 if sfx == ".L" else 0.09), "pos": Vector3.ZERO, "scale": Vector3(0.92, 1.0, 0.92)}
 	for bn in ["DEF-spine.001", "DEF-spine.002"]:
 		out[bn] = {"rot": Vector3.ZERO, "pos": Vector3.ZERO, "scale": Vector3(1.02, 1.0, 1.02)}
@@ -110,7 +110,7 @@ func sample(t: float) -> Dictionary:
 	# p/ o centro como garra fantasma (variantes renderizadas).
 	# Loop b715df4e: curl de sample negativo cancela parte do curl
 	# da base_pose; dedos leem longos/agrupados, nao cacos curtos.
-	var adduct := {"f_index": -0.13, "f_middle": 0.0, "f_ring": 0.10, "f_pinky": 0.13} # fonte-morph2026-12-23 dedos agrupados no pico, sem leque/garra # malha58 dedos agrupados, nao leque garra
+	var adduct := {"f_index": -0.24, "f_middle": 0.0, "f_ring": 0.18, "f_pinky": 0.24} # fonte-morph2026-12-23 dedos agrupados no pico, sem leque/garra # malha58 dedos agrupados, nao leque garra # opening-maos2 aducao maior fecha o leque na diagonal da banda
 	# nadega-morph2-2026-12-23 rota nova (nao dose de aim): gradiente
 	# de curl por comprimento do dedo -- indicador longo fecha menos,
 	# mindinho curto fecha mais; pontas alinham na curva da banda em
