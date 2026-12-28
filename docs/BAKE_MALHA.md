@@ -5144,3 +5144,50 @@ opening 0,14/0,20; ciclos c2/c5 retirada 0,74 frente/0,87 perfil
 sem acumulo; testes 7/7 FAILURES 0, 0 SCRIPT ERROR. Residual: aba
 raiz frontal, disco sem anel, xray domo secao 70 mm, boca mancha,
 blush contato, opening prateleira/garra. Sem S25, 0.1 aberto.
+
+**REBUILD_ZERO v15 (2026-12-28, sobre 8ec4f19; Kimi parou por
+limite do Go sem commit/ganho, rosto horroroso voltou local):**
+desenho unico redesenhado no mesmo bloco — diamante longo vira
+oval curto/largo (maca 90,6, queixo redondo presente), olho
+fenda fechada vira olho marrom visivel semicerrado (escala
+prim olho/cilio/sobrancelha em torno do centro), franja sobe
+sem dobrar, blush neutraliza, linha da boca mais larga.
+Dose 0,6/1,0/1,4 bakeadas+renderizadas Godot real com
+reimport; 0,6 julgada (1,0 dobrava a franja zigzag, 1,4
+espinhuda/olho fechando) e os valores efetivos da 0,6 foram
+assados como desenho dose 1,0, nadegas intactas em 1,0.
+GLB 01b56b97, gate dois sentidos cmp limpo (default=final;
+HF_REBUILD_ZERO=0 reproduz 2225729 65246ee9). Peca original
+sem afinar/encolher, entrada max 110: funda 109,5 media 95,2
+retirada 41,7 lateral 0,02 shaft_r 35,8, dobra 90/88,6/2,7.
+Diff vs base neutra frente 6,96 perfil 8,95 media frente
+3,51 funda perfil 8,86 retirada frente 3,69 opening 0,00 (%);
+testes 7/7 FAILURES 0, 0 SCRIPT ERROR. Residual: franja
+cartola na camera blow, aba raiz frontal, disco sem anel,
+boca mancha, blush contato, opening prateleira/garra.
+Sem S25, 0.1 aberto.
+
+## Ambiente canonico do bake/gate (2026-12-28)
+
+Gate byte-identico so vale no ambiente canonico; fora dele
+1 ULP de COLOR_0 (224 bytes) ja queimou uma rodada externa
+inteira (Kimi/Codespace 2026-12-27, limite do Go gasto sem
+commit). Antes de gastar executor externo, prove o gate:
+
+- SO/libc: Linux x86_64 glibc 2.39 (container local Muse).
+- Python 3.12.3, NumPy 1.26.4. Sem outras dependencias.
+- Comando: `python3 docs/phase-2-2/malha-limpa/malha34/bake_rosto_glb.py 0.22 <OUT.glb>`
+  com env limpa (sem HF_*), a partir da raiz do repo; base e
+  patch sao os versionados ao lado do script. Duracao ~65-72 s.
+- Gate dois sentidos: default = GLB da arvore (md5 acima,
+  `cmp` limpo); `HF_REBUILD_ZERO=0` = `65246ee9` (2225729).
+  Env do fix e isolada: so `HF_*` entra, prefixo removido.
+- Se o rebake default divergir em qualquer byte (mesmo 1 ULP
+  em COLOR_0), o ambiente NAO e canonico: pare, reporte
+  Python/NumPy/libc e nao gaste rodada externa nem "corrija"
+  o GLB na mao. Troque pro ambiente canonico ou aceite gate
+  por diff quantificado nomeado antes de comecar.
+- Troca de GLB pra render exige reimport
+  (`godot --headless --path DynamicInteraction/game --import`)
+  removendo `.godot/imported/hibana.glb-*`; sem isso a cena
+  quebra com depth 0 e SCRIPT ERROR em massa.
