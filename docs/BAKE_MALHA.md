@@ -5972,3 +5972,18 @@ c1 0,19/c2 0,36/c5 0,67, fora 30s -0,24; opening/peitos
 diff 0,00%; testes 7/7 FAILURES 0. Residual: anel ainda oval
 menor, rosto rosado vs corpo, iris ambar, opening maos
 palidas. Sem S25, 0.1 aberto.
+
+**MIGRA_V3 anel redondo/rosto/iris (2026-12-28, sobre `47581af`):**
+anel cheio media 94,6x54,8mm contra haste ~71,6mm (oval
+horizontal sem selo redondo); delta anel x0,34/y1,22 pra
+~77x70mm. Rosto rosado vs corpo: base COLOR_0 menos rosa +
+blush 0,20->0,12. Iris ambar -> marrom escuro. Doses
+0,6/1,0/1,4 Godot real reimport; 1,0 julgada (0,6 menor,
+1,4 oval alta demais). Tint de mao bakeado rejeitado: COLOR_0
+e mascara do overlay e vira faixa preta no opening; tint
+runtime fica, maos palidas residual. Default GLB `8676f867`;
+`MIGRA_V3=0` reproduz `47581af`/`1ff13e86` byte-identico.
+Funda 109,6/media 95,3/retirada 41,8, lateral 0,11; baba
+coat c1 0,19/c2 0,36/c5 0,67, fora 30s -0,24; opening/
+peitos diff 0,00%. Residual: anel ainda oval rosa, boca
+mancha, maos palidas opening, xray domo. Sem S25, 0.1 aberto.

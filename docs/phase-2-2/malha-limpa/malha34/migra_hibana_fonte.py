@@ -178,8 +178,12 @@ for cmesh in (11, 12):
             # fechado na boca nova; estreita o delta, centro intacto.
             v2 = E('MIGRA_V2', 1)
             if cmesh == 12:
-                d[:,0] *= (1-v2) + v2*E('MIGRA_ANEL_SX', 0.55)
-                d[:,1] *= (1-v2) + v2*E('MIGRA_ANEL_SY', 0.82)
+                # MIGRA_V3: anel cheio media 94,6x54,8mm contra haste
+                # ~71,6mm = oval horizontal sem selo redondo; delta
+                # estreita em x e abre em y pra ~77x70mm.
+                v3 = E('MIGRA_V3', 1)
+                d[:,0] *= (1-v2) + v2*E('MIGRA_ANEL_SX', 0.55-0.21*v3)
+                d[:,1] *= (1-v2) + v2*E('MIGRA_ANEL_SY', 0.82+0.40*v3)
             elif cmesh == 11:
                 d[:,0] *= (1-v2) + v2*E('MIGRA_BOCA_MORPH_SX', 0.85)
                 d[:,1] *= (1-v2) + v2*E('MIGRA_BOCA_MORPH_SY', 0.75)
@@ -224,12 +228,16 @@ if E('MIGRA_V2', 1):
         col = fn(pos).astype('f4')
         pr['attributes']['COLOR_0'] = add_acc(col, 'VEC4')
     def face_col(pos):
-        base = np.tile(np.array([0.950,0.870,0.840,1.0]), (len(pos),1))
+        # MIGRA_V3: rosto rosado vs corpo creme; base menos rosa.
+        v3 = E('MIGRA_V3', 1)
+        base = np.tile(np.array([0.950+0.040*v3,0.870+0.060*v3,
+                                 0.840+0.050*v3,1.0]), (len(pos),1))
         bl = np.exp(-0.5*(((np.abs(pos[:,0])-0.040)/0.030)**2
                            + ((pos[:,1]-1.617)/0.022)**2))
         bl *= smooth(0.08, 0.13, pos[:,2])
         pink = np.array([0.96,0.62,0.60,1.0])
-        return base*(1-0.20*v2*bl[:,None]) + pink*(0.20*v2*bl[:,None])
+        bs = v2*(0.20-0.08*E('MIGRA_V3',1))
+        return base*(1-bs*bl[:,None]) + pink*(bs*bl[:,None])
     paint(7, 0, face_col)
     paint(7, 11, lambda p: np.tile(np.array([0.95,0.83,0.78,1.0]), (len(p),1)))
     paint(7, 8, lambda p: np.tile(np.array([0.94,0.62,0.58,1.0]), (len(p),1)))
@@ -252,9 +260,11 @@ if E('MIGRA_V2', 1):
         sat = (mx-mn > 28) & (mx > 35)  # textura azul-esverdeada da fonte
         if mode == 'iris':
             lum = 0.35*r+0.45*gg+0.20*bb
-            a[...,0] = np.where(sat, np.clip(lum*1.05,0,255), r)
-            a[...,1] = np.where(sat, lum*0.52, gg)
-            a[...,2] = np.where(sat, lum*0.28, bb)
+            # MIGRA_V3: iris ambar -> marrom escuro Hibana.
+            v3 = E('MIGRA_V3', 1)
+            a[...,0] = np.where(sat, np.clip(lum*(1.05-0.33*v3),0,255), r)
+            a[...,1] = np.where(sat, lum*(0.52-0.14*v3), gg)
+            a[...,2] = np.where(sat, lum*(0.28-0.08*v3), bb)
         else:
             white = np.clip(mx*1.15+18, 0, 255)
             a[...,0] = np.where(sat, white, r)
@@ -266,7 +276,8 @@ if E('MIGRA_V2', 1):
         g['bufferViews'].append({'buffer':0,'byteOffset':off,'byteLength':len(data)})
         im['bufferView'] = len(g['bufferViews'])-1
     print("eye recolor ok")
-
+    # maos: tint bakeado vira faixa preta no opening (COLOR_0 e
+    # mascara do overlay); tint runtime _tint_hand_vertex_color fica.
 # identidade opcional: cabelo preto / olho marrom sobre forma fonte
 if E('MIGRA_HAIR_DARK',1):
     for m in g['materials']:
