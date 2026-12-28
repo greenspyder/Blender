@@ -5392,3 +5392,26 @@ testes 7/7 FAILURES 0, 0 SCRIPT ERROR. Residual: aba raiz
 frontal, disco sem anel, boca mancha, blush contato,
 franja capacete, sobrancelha brava, opening
 prateleira/garra, xray domo. Sem S25, 0.1 aberto.
+
+**REBUILD_ZERO v25 (2026-12-28, sobre b5516d5):** redesenho
+no mesmo bloco unico, dose REBUILD_V25=1,4 julgada na folha
+inteira (0,6/1,0 menores; dentro da sobrancelha +3,5 nao
+bastou no zoom, corrigido p/ +9 com pico externo menor).
+Sobrancelha brava diagonal, franja capacete c/ furo na
+testa, nariz bico perfil/invisivel frente, boca mancha:
+dentro da sobrancelha sobe em arco calmo, franja fecha o
+furo no centro e abre nas laterais, nariz recolhe/alarga,
+mandibula enche redonda c/ maca recolhendo leve, labios
+definidos, blush neutraliza. GLB b0132185, gate dois
+sentidos cmp limpo (default=final; HF_REBUILD_V25=0
+reproduz b5516d5 3d66e6c5; HF_REBUILD_ZERO=0 reproduz
+2225729 65246ee9). Peca original sem afinar/encolher,
+entrada max 110: funda 109,5 media 95,2 retirada 41,7
+lateral 0,02 shaft_r 35,8, dobra 90/88,6/2,7. Diff vs base
+neutra 0,95 perfil 0,61 media 2,85 funda 2,47 retirada
+perfil 1,48 xray 0,86 opening 0,00 (%); ciclos c2/c5
+retirada 1,36/1,09 sem acumulo; testes 7/7 FAILURES 0,
+0 SCRIPT ERROR. Residual: aba raiz frontal, disco sem
+anel, boca mancha, blush contato, franja capacete c/
+mechas na testa, sobrancelha ainda diagonal, opening
+prateleira/garra, xray domo. Sem S25, 0.1 aberto.

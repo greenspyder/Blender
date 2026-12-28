@@ -12841,6 +12841,15 @@ if E("FACE_ZERO", 1.0):
     # abrem, sobrancelha interna sobe. =0 reproduz v23;
     # REBUILD_ZERO=0 reproduz 2225729.
     _v24 = E("REBUILD_V24", 1.0) * (1.0 if _rb148 else 0.0)
+    # v25 (sobre b5516d5, rosto horroroso): sobrancelha brava
+    # diagonal, franja capacete c/ furo na testa, nariz bico
+    # perfil/invisivel frente, boca mancha. Dentro da
+    # sobrancelha sobe em arco calmo, franja fecha o furo no
+    # centro e abre nas laterais, nariz recolhe/alarga,
+    # mandibula enche redonda c/ maca recolhendo leve, labios
+    # definidos, blush neutraliza. =0 reproduz v24;
+    # REBUILD_ZERO=0 reproduz 2225729.
+    _v25 = E("REBUILD_V25", 1.4) * (1.0 if _rb148 else 0.0)
     _z148 = E("FACE_ZERO_Z", 0.0)
     _keys148 = np.array([
         [1540, 14, 58, 26], [1550, 34, 66, 44], [1560, 52, 70, 54],
@@ -13001,6 +13010,9 @@ if E("FACE_ZERO", 1.0):
         _keys148[:, 2] += _v24 * np.array(
             [-2.0, -2.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0,
              0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
+        _keys148[:, 1] += _v25 * np.array(
+            [0.0, 2.0, 4.0, 4.0, 2.0, 0.0, -1.0, 1.0,
+             2.0, 2.0, 1.0, 0.0, 0.0, 0.0])
     def _ring148(y):
         ks = _keys148
         if y <= ks[0, 0]:
@@ -13038,10 +13050,10 @@ if E("FACE_ZERO", 1.0):
             _fr = max(_c, 0.0) ** 1.5
             # nariz, labio, queixo, maca: bojos suaves na superficie
             _z += _fr * (13.0 + 4.0 * _f149 + 3.5 * _f151 + 2.0 * _f153) \
-                * (1.0 - 0.35 * _v17 - 0.10 * _v18 - 0.15 * _v19 + 0.25 * _v20 + 0.35 * _v21 + 0.20 * _v22 - 0.38 * _v24) \
+                * (1.0 - 0.35 * _v17 - 0.10 * _v18 - 0.15 * _v19 + 0.25 * _v20 + 0.35 * _v21 + 0.20 * _v22 - 0.38 * _v24 - 0.18 * _v25) \
                 * math.exp(-((_y - 1614) / (13.0 - 3.5 * _f151)) ** 2) \
                 * math.exp(-(_x / (10.0 - _f149 - 1.8 * _f151
-                                   + 2.5 * _v17 + 2.0 * _v18 + 2.0 * _v19 - 2.0 * _v20 - 1.5 * _v21 - 1.0 * _v22 + 2.5 * _v24)) ** 2)
+                                   + 2.5 * _v17 + 2.0 * _v18 + 2.0 * _v19 - 2.0 * _v20 - 1.5 * _v21 - 1.0 * _v22 + 2.5 * _v24 + 2.0 * _v25)) ** 2)
             _z += _fr * (_f149 * 1.5 + _f151 * 0.7) \
                 * math.exp(-((_y - (1606 + 1.0 * _f151)) / (7.0 - 1.5 * _f151)) ** 2) \
                 * math.exp(-((abs(_x) - (13.0 - 3.5 * _f151)) / (6.0 - 1.5 * _f151)) ** 2)
@@ -14084,13 +14096,14 @@ if E("FACE_ZERO", 1.0):
             + _v21 * (6.0 * np.exp(-(_ax / 30.0) ** 2) + 4.0 * np.exp(-((_ax - 48.0) / 26.0) ** 2)) \
             - _v22 * (8.0 * np.exp(-(_ax / 30.0) ** 2) + 5.0 * np.exp(-((_ax - 48.0) / 26.0) ** 2)) \
             + _v23 * (10.0 * np.exp(-(_ax / 34.0) ** 2) + 6.0 * np.exp(-((_ax - 50.0) / 28.0) ** 2)) \
-            + _v24 * (3.0 * np.exp(-(_ax / 36.0) ** 2) + 2.0 * np.exp(-((_ax - 52.0) / 26.0) ** 2))
+            + _v24 * (3.0 * np.exp(-(_ax / 36.0) ** 2) + 2.0 * np.exp(-((_ax - 52.0) / 26.0) ** 2)) \
+            + _v25 * (-6.0 * np.exp(-(_ax / 28.0) ** 2) + 3.0 * np.exp(-((_ax - 50.0) / 26.0) ** 2))
         _hv[:, 1] += _rb148 * _fringe * _notch
         _side = ss(62.0, 92.0, _ax) \
             * (1.0 - ss(1640.0, 1700.0, _hv[:, 1])) \
             * ss(0.0, 50.0, _hv[:, 2])
-        _hv[:, 1] += _rb148 * _side * (54.0 + 18.0 * _v17 + 14.0 * _v18 + 10.0 * _v19 + 12.0 * _v21 + 8.0 * _v22 + 10.0 * _v23 + 12.0 * _v24)
-        _hv[:, 0] -= np.sign(_hv[:, 0]) * _rb148 * _side * (26.4 + 8.0 * _v17 + 6.0 * _v18 + 5.0 * _v19 + 6.0 * _v21 + 4.0 * _v22 + 6.0 * _v23 + 7.0 * _v24)
+        _hv[:, 1] += _rb148 * _side * (54.0 + 18.0 * _v17 + 14.0 * _v18 + 10.0 * _v19 + 12.0 * _v21 + 8.0 * _v22 + 10.0 * _v23 + 12.0 * _v24 + 8.0 * _v25)
+        _hv[:, 0] -= np.sign(_hv[:, 0]) * _rb148 * _side * (26.4 + 8.0 * _v17 + 6.0 * _v18 + 5.0 * _v19 + 6.0 * _v21 + 4.0 * _v22 + 6.0 * _v23 + 7.0 * _v24 + 4.0 * _v25)
         # picos altos do topo (orelha de gato) descem em curva
         _peak = ss(1660.0, 1750.0, _hv[:, 1]) \
             * np.exp(-((_ax - 62.0) / (70.0 + 18.0 * _v17 + 20.0 * _v18)) ** 2)
@@ -14103,8 +14116,8 @@ if E("FACE_ZERO", 1.0):
         _hp1 = g["meshes"][HAIRF]["primitives"][1]
         _hv1 = acc(_hp1["attributes"]["POSITION"]).astype("f8") * 1000.0
         _top1 = ss(1690.0, 1783.0, _hv1[:, 1])
-        _hv1[:, 1] -= (_v17 * 42.0 + _v18 * 8.0 + _v19 * 10.0 + _v21 * 12.0 - _v22 * 10.0 + _v24 * 14.0) * _top1
-        _hv1[:, 0] *= (1.0 - (0.18 * _v17 + 0.04 * _v18 + 0.05 * _v19 + 0.05 * _v21 + 0.06 * _v24) * _top1)
+        _hv1[:, 1] -= (_v17 * 42.0 + _v18 * 8.0 + _v19 * 10.0 + _v21 * 12.0 - _v22 * 10.0 + _v24 * 14.0 + _v25 * 10.0) * _top1
+        _hv1[:, 0] *= (1.0 - (0.18 * _v17 + 0.04 * _v18 + 0.05 * _v19 + 0.05 * _v21 + 0.06 * _v24 + 0.04 * _v25) * _top1)
         write_acc(_hp1["attributes"]["POSITION"],
                   (_hv1 / 1000.0).astype("f4"))
         # cor limpa: blush difuso sem circulo, linha da boca legivel
@@ -14117,7 +14130,7 @@ if E("FACE_ZERO", 1.0):
             # p/ pele em campo lateral/baixo, sem faixa/circulo
             _bl = np.exp(-(((np.abs(_sv[:, 0]) - 56.0) / 38.0) ** 2
                            + ((_sv[:, 1] - 1600.0) / 24.0) ** 2)) * _front
-            _mix = np.clip((0.33 * _rb148 + 0.15 * _v21 + 0.18 * _v23 + 0.12 * _v24) * _bl, 0.0, 0.36 + 0.12 * min(_v21, 1.0) + 0.18 * min(_v23, 1.0) + 0.12 * min(_v24, 1.0))
+            _mix = np.clip((0.33 * _rb148 + 0.15 * _v21 + 0.18 * _v23 + 0.12 * _v24 + 0.10 * _v25) * _bl, 0.0, 0.36 + 0.12 * min(_v21, 1.0) + 0.18 * min(_v23, 1.0) + 0.12 * min(_v24, 1.0) + 0.10 * min(_v25, 1.0))
             _sc[:, :3] = _sc[:, :3] * (1.0 - _mix[:, None]) \
                 + np.array([0.99, 0.85, 0.79]) * _mix[:, None]
             # v10: boca ainda mancha palida; linha mais estreita
@@ -14142,16 +14155,16 @@ if E("FACE_ZERO", 1.0):
             # v17: dois labios legiveis (campos estreitos acima/
             # abaixo da linha) + sombra lateral do nariz + blush
             # mais suave; sem mancha larga
-            for _cy17, _ry17, _k17 in ((1593.0, 4.5, 0.42 + 0.18 * _v18 + 0.20 * _v19 + 0.22 * _v20 + 0.15 * _v21),
-                                       (1579.0, 5.5, 0.48 + 0.18 * _v18 + 0.20 * _v19 + 0.22 * _v20 + 0.15 * _v21)):
-                _lf17 = np.exp(-((_sv[:, 0] / (15.0 - 2.0 * _v18 - 2.0 * _v19 - 2.0 * _v20 - 1.5 * _v21)) ** 2
+            for _cy17, _ry17, _k17 in ((1593.0, 4.5, 0.42 + 0.18 * _v18 + 0.20 * _v19 + 0.22 * _v20 + 0.15 * _v21 + 0.15 * _v25),
+                                       (1579.0, 5.5, 0.48 + 0.18 * _v18 + 0.20 * _v19 + 0.22 * _v20 + 0.15 * _v21 + 0.15 * _v25)):
+                _lf17 = np.exp(-((_sv[:, 0] / (15.0 - 2.0 * _v18 - 2.0 * _v19 - 2.0 * _v20 - 1.5 * _v21 - 1.0 * _v25)) ** 2
                                  + ((_sv[:, 1] - _cy17) / _ry17) ** 2)) * _front
                 _mix = np.clip(_k17 * _v17 * _lf17, 0.0, 0.50)
                 _sc[:, :3] = _sc[:, :3] * (1.0 - _mix[:, None]) \
                     + np.array([0.92, 0.45, 0.48]) * _mix[:, None]
             _ns17 = np.exp(-(((np.abs(_sv[:, 0]) - 12.0) / 5.0) ** 2
                              + ((_sv[:, 1] - 1610.0) / 11.0) ** 2)) * _front
-            _mix = np.clip((0.30 * _v17 + 0.15 * _v18 + 0.20 * _v19 + 0.25 * _v20 + 0.15 * _v21) * _ns17, 0.0, 0.45 + 0.10 * min(_v20, 1.0))
+            _mix = np.clip((0.30 * _v17 + 0.15 * _v18 + 0.20 * _v19 + 0.25 * _v20 + 0.15 * _v21 + 0.12 * _v25) * _ns17, 0.0, 0.45 + 0.10 * min(_v20, 1.0))
             _sc[:, :3] = _sc[:, :3] * (1.0 - _mix[:, None]) \
                 + np.array([0.84, 0.62, 0.57]) * _mix[:, None]
             _bl17 = np.exp(-(((np.abs(_sv[:, 0]) - 42.0) / 26.0) ** 2
@@ -14164,10 +14177,10 @@ if E("FACE_ZERO", 1.0):
         # v15 olho: fenda fechada -> olho maior/visivel semicerrado
         # (escala em torno do centro de cada olho, cilio acompanha,
         # sobrancelha sobe; dose interpola, =0 reproduz base)
-        for _pi, _sx, _sy, _dy in ((6, 1.078 + 0.030 * _v17 + 0.035 * _v18 + 0.020 * _v19 + 0.025 * _v20 + 0.020 * _v21 + 0.025 * _v22 + 0.020 * _v23,
-                                    1.162 + 0.040 * _v17 + 0.045 * _v18 - 0.030 * _v19 - 0.020 * _v20 + 0.030 * _v21 + 0.050 * _v22 + 0.045 * _v23, 0.36),
-                                   (7, 1.078 + 0.030 * _v17 + 0.035 * _v18 + 0.020 * _v19 + 0.025 * _v20 + 0.020 * _v21 + 0.025 * _v22 + 0.020 * _v23,
-                                    1.108 + 0.030 * _v17 + 0.040 * _v18 - 0.020 * _v19 - 0.015 * _v20 + 0.030 * _v21 + 0.050 * _v22 + 0.040 * _v23, 0.9),
+        for _pi, _sx, _sy, _dy in ((6, 1.078 + 0.030 * _v17 + 0.035 * _v18 + 0.020 * _v19 + 0.025 * _v20 + 0.020 * _v21 + 0.025 * _v22 + 0.020 * _v23 + 0.015 * _v25,
+                                    1.162 + 0.040 * _v17 + 0.045 * _v18 - 0.030 * _v19 - 0.020 * _v20 + 0.030 * _v21 + 0.050 * _v22 + 0.045 * _v23 + 0.020 * _v25, 0.36),
+                                   (7, 1.078 + 0.030 * _v17 + 0.035 * _v18 + 0.020 * _v19 + 0.025 * _v20 + 0.020 * _v21 + 0.025 * _v22 + 0.020 * _v23 + 0.015 * _v25,
+                                    1.108 + 0.030 * _v17 + 0.040 * _v18 - 0.020 * _v19 - 0.015 * _v20 + 0.030 * _v21 + 0.050 * _v22 + 0.040 * _v23 + 0.020 * _v25, 0.9),
                                    (8, 1.036, 1.0, 1.8)):
             _ep = g["meshes"][HEAD]["primitives"][_pi]
             _ev = acc(_ep["attributes"]["POSITION"]).astype("f8") * 1000.0
@@ -14178,8 +14191,8 @@ if E("FACE_ZERO", 1.0):
                       (_ev / 1000.0).astype("f4"))
         # v16 sobrancelha em arco calmo (pico no meio, dentro
         # desce leve) e cilio externo sobe: sem reta brava
-        for _pi, _amp, _in in ((8, 3.0 + 2.5 * _v17 + 2.0 * _v18 + 1.0 * _v19 - 1.0 * _v20 + 0.5 * _v21 + 1.0 * _v22 + 1.0 * _v23 + 0.5 * _v24, -1.5 + 1.2 * _v17 + 1.5 * _v18 + 2.5 * _v19 + 4.5 * _v20 + 3.0 * _v21 + 2.0 * _v22 + 3.0 * _v23 + 2.5 * _v24),
-                               (7, 1.2 + 1.8 * _v17 + 1.5 * _v18 + 0.8 * _v19 + 0.5 * _v20 + 0.5 * _v21, 1.0 * _v19 + 1.5 * _v20 + 1.0 * _v21)):
+        for _pi, _amp, _in in ((8, 3.0 + 2.5 * _v17 + 2.0 * _v18 + 1.0 * _v19 - 1.0 * _v20 + 0.5 * _v21 + 1.0 * _v22 + 1.0 * _v23 + 0.5 * _v24 - 1.0 * _v25, -1.5 + 1.2 * _v17 + 1.5 * _v18 + 2.5 * _v19 + 4.5 * _v20 + 3.0 * _v21 + 2.0 * _v22 + 3.0 * _v23 + 2.5 * _v24 + 9.0 * _v25),
+                               (7, 1.2 + 1.8 * _v17 + 1.5 * _v18 + 0.8 * _v19 + 0.5 * _v20 + 0.5 * _v21 + 0.8 * _v25, 1.0 * _v19 + 1.5 * _v20 + 1.0 * _v21 + 1.0 * _v25)):
             _ep = g["meshes"][HEAD]["primitives"][_pi]
             _ev = acc(_ep["attributes"]["POSITION"]).astype("f8") * 1000.0
             _ev[:, 1] += _rb148 * (
