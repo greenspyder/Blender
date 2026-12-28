@@ -5678,3 +5678,28 @@ disco sem anel, boca ainda mancha, nariz fraco de frente,
 blush contato, franja capacete c/ furo no topo, sobrancelha
 fragmentada, opening prateleira/garra, xray domo. Sem S25,
 0.1 aberto.
+
+v36 (2026-12-28, sobre 080aa45, desenho unico REBUILD_V36=1,0
+mesmo bloco; variantes 0/0,6/1,0/1,4 Godot real reimport, 0,6
+menor, 1,4 mandibula quadrada/sobrancelha triste rejeitada;
+primeira passada franja centro descendo criava pico viuva e
+dentro da sobrancelha descendo lia brava, corrigidos antes de
+julgar): sobrancelha fio fragmentado diagonal, franja capacete
+c/ furo de testa, olho c/ aro branco, terco inferior longo,
+boca borrao, nariz ausente: sobrancelha dentro sobe/fora desce
+em arco calmo, franja centro sobe em arco sem ponta, olho
+recolhe sem fechar, mandibula/queixo enchem curtos/redondos c/
+maca recolhendo leve, nariz recolhe/alarga, labios/linha
+definem, rosa neutraliza. GLB ae6c106c, gate dois sentidos cmp
+limpo (default=final; HF_REBUILD_V36=0 reproduz 080aa45
+603ee093; HF_REBUILD_ZERO=0 reproduz 2225729 65246ee9). Peca
+original sem afinar/encolher, entrada max 110: funda 109,5
+media 95,2 retirada 41,7 lateral 0,02 shaft_r 35,8, dobra
+90/88,6/2,7. Diff vs base neutra 1,16 perfil 0,92 media 1,65
+funda 1,64 retirada perfil 1,19 xray 0,49 opening 0,00 (%);
+ciclos c2/c5 retirada 1,58/1,20 sem acumulo; testes 7/7 exit 0,
+FAILURES 0, 0 SCRIPT ERROR. Ganho claro mas nao alto fechado,
+nomeado como tal. Residual: aba raiz frontal, disco sem anel,
+boca ainda mancha, nariz fraco de frente, blush contato,
+franja capacete c/ furo no topo, sobrancelha fio, opening
+prateleira/garra, xray domo. Sem S25, 0.1 aberto.
