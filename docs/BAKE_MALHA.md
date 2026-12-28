@@ -5541,3 +5541,33 @@ Residual: aba raiz frontal, disco sem anel, boca mancha,
 nariz fraco de frente, blush contato, franja capacete c/
 furo no topo, risco preto na bochecha de perfil, opening
 prateleira/garra, xray domo. Sem S25, 0.1 aberto.
+
+**REBUILD_ZERO v31 (2026-12-28, sobre 81fe8c0):** redesenho
+no mesmo bloco unico, dose REBUILD_V31=1,0 julgada no zoom
+e na folha inteira (0/0,6/1,0/1,4 bakeadas e renderizadas
+Godot real c/ reimport; 0,6 menor, 1,4 bojo na maca/arco
+duplo de sobrancelha rejeitada; primeira passada maca +3/
+franja centro -12 criava bojo/ponta central e foi corrigida
+antes de julgar). Sobrancelha fio solto diagonal, aro
+branco olho largo chato, nariz mancha rosa frente/bico
+perfil, boca borrao sem linha, franja capacete borda reta
+c/ furo, lados verticais/mandibula larga queixo chato:
+mandibula afunila curva unica c/ maca preservada, queixo
+redondo, testa recolhe, sobrancelha achata (dentro desce/
+fora sobe), olho semicerrado menor, nariz recolhe/estreita
+c/ mancha neutralizada, labios estreitos c/ linha forte,
+franja centro desce leve em arco, blush neutraliza. GLB
+6e364e36, gate dois sentidos cmp limpo (default=final;
+HF_REBUILD_V31=0 reproduz 81fe8c0 42fca869;
+HF_REBUILD_ZERO=0 reproduz 2225729 65246ee9). Peca original
+sem afinar/encolher, entrada max 110: funda 109,5 media
+95,2 retirada 41,7 lateral 0,02 shaft_r 35,8, dobra
+90/88,6/2,7. Diff vs base neutra 1,05 perfil 0,88 media
+1,68 funda 1,43 retirada perfil 0,96 xray 0,44 opening
+0,00 (%); ciclos c2/c5 retirada 1,96/0,47 sem acumulo;
+testes 7/7 exit 0, FAILURES 0, 0 SCRIPT ERROR. Ganho
+claro mas nao alto fechado, nomeado como tal. Residual:
+aba raiz frontal, disco sem anel, boca ainda mancha,
+nariz fraco de frente, blush contato, franja capacete c/
+furo no topo, sobrancelha fio, opening prateleira/garra,
+xray domo. Sem S25, 0.1 aberto.
