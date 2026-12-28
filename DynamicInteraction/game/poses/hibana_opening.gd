@@ -86,7 +86,7 @@ func sample(t: float) -> Dictionary:
 	# patch (peso ass) p/ fora do sulco: vagina saiu do lugar;
 	# 0,76 mantem lados redondos e o patch no lugar (folha lida).
 	for sfx in [".L", ".R"]:
-		out["DEF-ass" + sfx] = {"rot": Vector3.ZERO, "pos": Vector3.ZERO, "scale": Vector3(0.72, 0.86, 0.68)} # opening-maos2-2026-12-27 ponta da prateleira recua no perfil (sonda sulco/flex off: dono pose/escala, nao modulo); 0,80/0,94/0,84 piorou
+		out["DEF-ass" + sfx] = {"rot": Vector3.ZERO, "pos": Vector3.ZERO, "scale": Vector3(0.72, 0.86, 0.68)} # opening-maos2-2026-12-27 ponta da prateleira recua no perfil (sonda sulco/flex off: dono pose/escala, nao modulo); 0,80/0,94/0,84 piorou; opening-perf3 pitch DEF-ass +-0,15/+0,30 nao fecha prateleira e piora tras, rejeitado
 		out["DEF-thigh" + sfx] = {"rot": Vector3(0.0, 0.0, -0.09 if sfx == ".L" else 0.09), "pos": Vector3.ZERO, "scale": Vector3(0.92, 1.0, 0.92)}
 	for bn in ["DEF-spine.001", "DEF-spine.002"]:
 		out[bn] = {"rot": Vector3.ZERO, "pos": Vector3.ZERO, "scale": Vector3(1.02, 1.0, 1.02)}
@@ -121,6 +121,11 @@ func sample(t: float) -> Dictionary:
 	# mindinho curto fecha mais; pontas alinham na curva da banda em
 	# vez de garra uniforme no pico.
 	var curl_grad := {"f_index": 0.72, "f_middle": 0.90, "f_ring": 1.08, "f_pinky": 1.28}
+	# opening-perf3-2026-12-28: dedos longos em garra residual na
+	# folha d1ececf; escala por segmento encurta a ponta composta.
+	# 0,88 vira caco/blob, 0,97 quase igual, 0,94 julgada (pontas
+	# legiveis, menos garra longa). OPEN_FINGER_SCALE=1 reproduz.
+	var fscale := float(OS.get_environment("OPEN_FINGER_SCALE")) if OS.get_environment("OPEN_FINGER_SCALE") != "" else 0.94
 	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
 		for seg in ["01", "02", "03"]:
 			# rodada-a37572a: curl de sample NEGATIVO soma ao curl da
@@ -132,7 +137,7 @@ func sample(t: float) -> Dictionary:
 				var zz: float = adduct[finger] * (1.0 + 0.90 * open_f) * a if seg == "01" else (adduct[finger] * 0.45 * open_f * a if seg == "02" else 0.0)
 				if sfx == ".R":
 					zz = -zz
-				out["DEF-%s.%s%s" % [finger, seg, sfx]] = {"rot": Vector3(curl * a, 0.0, zz), "pos": Vector3.ZERO}
+				out["DEF-%s.%s%s" % [finger, seg, sfx]] = {"rot": Vector3(curl * a, 0.0, zz), "pos": Vector3.ZERO, "scale": Vector3(fscale, fscale, fscale)}
 	# Polegar opoe contra a banda (sem ele a mao le palma aberta).
 	for seg in ["01", "02", "03"]:
 		var tcurl: float = {"01": 0.05, "02": 0.06, "03": 0.04}[seg]
