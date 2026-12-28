@@ -6003,3 +6003,18 @@ byte-identico. Funda 109,6/media 95,3/retirada 41,8, lateral
 opening/peitos diff 0,00%; testes 7/7 FAILURES 0. Residual:
 selo ainda nao anel labial completo, maos palidas opening,
 xray domo. Sem S25, 0.1 aberto.
+
+**MIGRA_V5 selo completo (2026-12-28, sobre `117dded`):** dono
+medido: anel cheio 77x59mm contra haste ~71,6mm -- topo/base
+dentro da peca, so arco lateral palido lia, sem anel labial.
+Delta do morph x1,35/y2,0 fecha circulo ~87x93mm ao redor da
+haste original e COLOR_0 devolve saturacao labial. Doses
+0,6/1,0/1,4 + forte Godot real reimport; forte julgada (arco
+labial maior/rosa media+funda, perfil sem placa nova).
+Default GLB `bb6d40e8`; `MIGRA_V5=0` reproduz
+`117dded`/`edfe17d5` byte-identico. Funda 109,6/media
+95,3/retirada 41,8, lateral 0,11; baba coat c1 0,19/c2
+0,36/c5 0,67, fora30s -0,24; neutra/opening/peitos diff
+0,00%; testes 7/7 FAILURES 0. Residual: base do anel ainda
+coberta pela aba da raiz, maos palidas opening, xray domo.
+Sem S25, 0.1 aberto.

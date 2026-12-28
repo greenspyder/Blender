@@ -174,7 +174,10 @@ for cmesh in (11, 12):
                 if k == 'COLOR_0' and v4:
                     tgt = np.array([0.99,0.90,0.85,1.0]) if cmesh == 12 \
                         else np.array([0.96,0.72,0.66,1.0])
-                    f = v4*(E('MIGRA_ANEL_PALE', 0.35) if cmesh == 12
+                    # MIGRA_V5: anel palido demais lia arco de pele,
+                    # nao labio selando; devolve saturacao labial.
+                    _pale = 0.35*(1-0.55*E('MIGRA_V5', 1)) if cmesh == 12 else 0.40
+                    f = v4*(E('MIGRA_ANEL_PALE', _pale) if cmesh == 12
                             else E('MIGRA_LIP_PALE', 0.40))
                     v = v*(1-f) + tgt*f
                 attrs[k] = add_acc(v, 'VEC3' if v.shape[1]==3 else 'VEC4')
@@ -208,6 +211,14 @@ for cmesh in (11, 12):
                 v4 = E('MIGRA_V4', 1)
                 d[d[:,1] > 0, 1] *= 1 - 0.45*v4
                 d[d[:,1] < 0, 1] *= 1 + 0.10*v4
+                # MIGRA_V5 selo completo (Lucas: boca nao selando):
+                # anel cheio media 77x59mm contra haste ~71,6mm --
+                # topo/base dentro da peca, so arco lateral lia.
+                # Delta maior fecha circulo ~82x78mm ao redor da
+                # haste original, centro intacto, sem afinar peca.
+                v5 = E('MIGRA_V5', 1)
+                d[:,0] *= 1 + E('MIGRA_V5_DX', 0.35)*v5
+                d[:,1] *= 1 + E('MIGRA_V5_DY', 1.0)*v5
             elif cmesh == 11:
                 d[:,0] *= (1-v2) + v2*E('MIGRA_BOCA_MORPH_SX', 0.85)
                 d[:,1] *= (1-v2) + v2*E('MIGRA_BOCA_MORPH_SY', 0.75)
