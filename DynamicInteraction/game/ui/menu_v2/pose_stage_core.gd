@@ -4223,7 +4223,10 @@ func _update_front_outline() -> void:
 					Basis(xaxis, yaxis * len * 0.35, zaxis),
 					a + dir * 0.18 + dorsal * 0.020)
 
-func _apply_opening_amount(t: float) -> void:
+## opening-perf2-2026-12-28: lineart/outline so na chamada final do
+## frame (controles, apos o drive): a do drive era sobrescrita no
+## mesmo quadro antes do render e custava ~0,17 ms/frame (proxy).
+func _apply_opening_amount(t: float, overlays := true) -> void:
 	if _opening_meshes.is_empty():
 		return
 	# Jogador no comando apos pegar uma banda (min(L,R) apos faixa
@@ -4253,8 +4256,9 @@ func _apply_opening_amount(t: float) -> void:
 	var massa_w := 1.0 if _pose_id == "cum" else (0.72 if _pose_id == "amazon" else 0.0)
 	for entry in _nadega_massa_meshes:
 		(entry[0] as MeshInstance3D).set_blend_shape_value(int(entry[1]), massa_w)
-	_update_patch_lineart()
-	_update_front_outline()
+	if overlays:
+		_update_patch_lineart()
+		_update_front_outline()
 
 
 ## Rot/escala do frame (base * sample) de um osso, p/ compor o
@@ -4566,7 +4570,7 @@ func _drag_control_by(relative_px: Vector2) -> void:
 
 
 func _drive_motion_inner() -> void:
-	_apply_opening_amount(_time)
+	_apply_opening_amount(_time, _controles == null)
 	# 1. Poses com sample(t) (ride, amazon, ass): offsets por osso,
 	# SOMADOS à postura base (rotação: base * offset; posição: base + offset;
 	# escala: base * fator, quando o canal traz "scale" -- a escala da

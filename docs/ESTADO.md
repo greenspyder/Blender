@@ -150,7 +150,9 @@ mede e relatório que provou o valor.
   `opening` badge/fenda e vagina fora do meio/abrindo pouco,
   mãos pálidas (dedos diagonais/agrupados, ponta da prateleira
   recuada e mão colada na massa no perfil em 2026-12-27;
-  prateleira de perfil segue), mancha da coxa, massa sob a mandíbula, oval
+  prateleira de perfil segue — escala DEF-ass A/B/C não move,
+  dono é morph/malha; outline dos dedos encostado quase igual),
+  mancha da coxa, massa sob a mandíbula, oval
   escuro na retirada, `amazon` blob.
 - Causas já provadas moram nos relatórios
   `phase-2-2/fisica-0.0.5/RELATORIO_005*.md` (mais recente manda)
