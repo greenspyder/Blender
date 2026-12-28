@@ -153,7 +153,7 @@ mede e relatório que provou o valor.
   prateleira de perfil segue — escala DEF-ass A/B/C não move,
   dono é morph/malha; outline dos dedos encostado quase igual;
   palma pálida era DEF-palm.* fora do tint, tint dividido
-  palma/dedos em 2026-12-28, dedos ainda separados em garra),
+  palma/dedos em 2026-12-28; dedos agrupados via aducao/curl do sample da opening em 2026-12-28 — dose no palco diff 0,000%, sample regrava os dedos; garra residual menor),
   mancha da coxa, massa sob a mandíbula, oval
   escuro na retirada, `amazon` blob.
 - Causas já provadas moram nos relatórios

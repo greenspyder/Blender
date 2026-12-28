@@ -110,6 +110,11 @@ func sample(t: float) -> Dictionary:
 	# p/ o centro como garra fantasma (variantes renderizadas).
 	# Loop b715df4e: curl de sample negativo cancela parte do curl
 	# da base_pose; dedos leem longos/agrupados, nao cacos curtos.
+	# opening-dedos5-2026-12-28: dedos ainda separados em garra na
+	# folha d2115bb; dono e este sample (dose no palco diff 0,000%:
+	# sample regrava os dedos a cada drive). Aducao/curl/polegar
+	# mais fortes agrupando sobre a banda; OPEN_FINGERS=0 = anterior.
+	var open_f := float(OS.get_environment("OPEN_FINGERS")) if OS.get_environment("OPEN_FINGERS") != "" else 1.0
 	var adduct := {"f_index": -0.24, "f_middle": 0.0, "f_ring": 0.18, "f_pinky": 0.24} # fonte-morph2026-12-23 dedos agrupados no pico, sem leque/garra # malha58 dedos agrupados, nao leque garra # opening-maos2 aducao maior fecha o leque na diagonal da banda
 	# nadega-morph2-2026-12-23 rota nova (nao dose de aim): gradiente
 	# de curl por comprimento do dedo -- indicador longo fecha menos,
@@ -122,9 +127,9 @@ func sample(t: float) -> Dictionary:
 			# base_pose em vez de cancelar -- dedos deitam agrupados
 			# pressionando a banda; positivo (0,12 vigente e 0,30
 			# sonda) lia garra com vao preto entre pontas na folha tras.
-			var curl: float = {"01": -0.25, "02": -0.20, "03": -0.10}[seg] * curl_grad[finger]
+			var curl: float = {"01": -0.25, "02": -0.20, "03": -0.10}[seg] * curl_grad[finger] * (1.0 + 0.70 * open_f)
 			for sfx in [".L", ".R"]:
-				var zz: float = adduct[finger] * a if seg == "01" else 0.0
+				var zz: float = adduct[finger] * (1.0 + 0.90 * open_f) * a if seg == "01" else (adduct[finger] * 0.45 * open_f * a if seg == "02" else 0.0)
 				if sfx == ".R":
 					zz = -zz
 				out["DEF-%s.%s%s" % [finger, seg, sfx]] = {"rot": Vector3(curl * a, 0.0, zz), "pos": Vector3.ZERO}
@@ -132,7 +137,7 @@ func sample(t: float) -> Dictionary:
 	for seg in ["01", "02", "03"]:
 		var tcurl: float = {"01": 0.05, "02": 0.06, "03": 0.04}[seg]
 		for sfx in [".L", ".R"]:
-			out["DEF-thumb.%s%s" % [seg, sfx]] = {"rot": Vector3(tcurl * a, 0.0, (-0.18 if sfx == ".L" else 0.18) * a), "pos": Vector3.ZERO, "scale": Vector3(0.90, 0.90, 0.90)}
+			out["DEF-thumb.%s%s" % [seg, sfx]] = {"rot": Vector3(tcurl * a, 0.0, (-0.18 if sfx == ".L" else 0.18) * (1.0 + 0.50 * open_f) * a), "pos": Vector3.ZERO, "scale": Vector3(0.90, 0.90, 0.90)}
 	for sfx in [".L", ".R"]:
 		if out.has("DEF-hand" + sfx):
 			out["DEF-hand" + sfx]["scale"] = Vector3(0.94, 0.94, 0.94) # malha60 menor, menos garra longa
