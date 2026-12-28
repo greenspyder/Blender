@@ -138,6 +138,16 @@ func sample(t: float) -> Dictionary:
 	# 0,88 vira caco/blob, 0,97 quase igual, 0,94 julgada (pontas
 	# legiveis, menos garra longa). OPEN_FINGER_SCALE=1 reproduz.
 	var fscale := float(OS.get_environment("OPEN_FINGER_SCALE")) if OS.get_environment("OPEN_FINGER_SCALE") != "" else (0.90 if OS.get_environment("OPEN_HAND_V13") != "0" else 0.94)
+	# migra-v18 dedos finos segmentados: escala 0,90 POR SEGMENTO
+	# compoe (ponta 0,9^3=0,73 x mao 0,94) e a ponta le caco fino
+	# separado na folha zoom. Mecanismo novo (nao XZ, rejeitado
+	# v17 salsicha): escala acumulada uniforme -- so a base encurta,
+	# segmentos seguintes voltam a 1,0 e a espessura fica igual da
+	# base a ponta. OPEN_FINGER_V18=0 reproduz 7d211dc;
+	# OPEN_FINGER_V18_DOSE ajusta; 1,4 julgada na folha (0,6 caco
+	# fica, 1,0 reconecta, 1,4 dedo continuo afunilado sem salsicha).
+	var fv18 := OS.get_environment("OPEN_FINGER_V18") != "0"
+	var fv18_dose := float(OS.get_environment("OPEN_FINGER_V18_DOSE")) if OS.get_environment("OPEN_FINGER_V18_DOSE") != "" else 1.4
 	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
 		for seg in ["01", "02", "03"]:
 			# rodada-a37572a: curl de sample NEGATIVO soma ao curl da
@@ -149,12 +159,18 @@ func sample(t: float) -> Dictionary:
 				var zz: float = adduct[finger] * (1.0 + 0.90 * open_f) * a if seg == "01" else (adduct[finger] * 0.45 * open_f * a if seg == "02" else 0.0)
 				if sfx == ".R":
 					zz = -zz
-				out["DEF-%s.%s%s" % [finger, seg, sfx]] = {"rot": Vector3(curl * a, 0.0, zz), "pos": Vector3.ZERO, "scale": Vector3(fscale, fscale, fscale)}
+				var seg_scale := fscale
+				if fv18 and seg != "01":
+					seg_scale = lerpf(fscale, 1.0, fv18_dose)
+				out["DEF-%s.%s%s" % [finger, seg, sfx]] = {"rot": Vector3(curl * a, 0.0, zz), "pos": Vector3.ZERO, "scale": Vector3(seg_scale, seg_scale, seg_scale)}
 	# Polegar opoe contra a banda (sem ele a mao le palma aberta).
 	for seg in ["01", "02", "03"]:
 		var tcurl: float = {"01": 0.05, "02": 0.06, "03": 0.04}[seg]
 		for sfx in [".L", ".R"]:
-			out["DEF-thumb.%s%s" % [seg, sfx]] = {"rot": Vector3(tcurl * a, 0.0, (-0.18 if sfx == ".L" else 0.18) * (1.0 + 0.50 * open_f) * a), "pos": Vector3.ZERO, "scale": Vector3(0.90, 0.90, 0.90)}
+			var thumb_scale := 0.90
+			if fv18 and seg != "01":
+				thumb_scale = lerpf(0.90, 1.0, fv18_dose)
+			out["DEF-thumb.%s%s" % [seg, sfx]] = {"rot": Vector3(tcurl * a, 0.0, (-0.18 if sfx == ".L" else 0.18) * (1.0 + 0.50 * open_f) * a), "pos": Vector3.ZERO, "scale": Vector3(thumb_scale, thumb_scale, thumb_scale)}
 	for sfx in [".L", ".R"]:
 		if out.has("DEF-hand" + sfx):
 			out["DEF-hand" + sfx]["scale"] = Vector3(0.94, 0.94, 0.94) # malha60 menor, menos garra longa
