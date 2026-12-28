@@ -4936,3 +4936,26 @@ Residual: aba raiz frontal cobre metade do rosto media/funda,
 disco sem anel labial completo, boca ainda mancha, blush
 forte no contato, opening prateleira/maos garra, domo raio-X
 nao desce. Sem S25, 0.1 aberto.
+
+REBUILD_ZERO v6 sobre cf954bc (Lucas: "Ta tudo destruido faca
+do 0"; sem dose empilhada, desenho unico redesenhado no mesmo
+bloco): maca e terco inferior mais cheios em curva unica
+(rosto mais redondo sem gordinho/magro/quadrado), franja abre
+mais em arco continuo sem ponta, laterais mais curtas/
+afuniladas, blush bem mais suave/lateral, linha da boca mais
+estreita/definida, nadegas topo recolhe mais em curva larga +
+dobra inferior mais definida campo unico. Dose 0,6/1,0/1,4
+bakeadas+renderizadas Godot real com reimport; 1,0 julgada
+(0,6 menor; 1,4 gordinho/franja espinhuda).
+GLB cbbb8df4, gate dois sentidos cmp limpo (default=final;
+HF_REBUILD_ZERO=0 reproduz 2225729 65246ee9). Peca original
+sem encolher, entrada max 110: funda 109,5 media 95,2
+retirada 41,7 lateral 0,02 shaft_r ~35,8 funda. Diff vs
+cf954bc neutra 3,38% perfil 3,82% media 5,62% funda 5,60%
+retirada perfil 4,11% xray 2,36% opening tras 0,13% perfil
+0,30%; ciclos c2/c5 retirada diff 1,55% frente/2,04% perfil
+(baba/jitter, sem acumulo); testes 7/7 FAILURES 0, 0 SCRIPT
+ERROR. Residual: aba raiz frontal cobre metade do rosto
+media/funda, disco sem anel labial completo, boca ainda
+mancha, blush forte no contato, opening prateleira/maos
+garra, domo raio-X nao desce. Sem S25, 0.1 aberto.
