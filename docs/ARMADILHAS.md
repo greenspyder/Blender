@@ -174,6 +174,16 @@ Se o código divergir daqui, o código manda e este documento se corrige.
 
 ## Performance
 
+- **Captura só com `_drive_motion` mente no opening:** o drive
+  pula lineart/outline quando há controles (a chamada final é
+  `_apply_player_controls`, como no `_process` real). Folha que
+  só chama drive mostra o patch vagina/ânus na posição fechada
+  pendurado entre as coxas (gota/badge) enquanto o morph abre —
+  defeito de captura, não do jogo (provado 2026-12-28 escondendo
+  `PatchLineartEntrada` e chamando controles: desenho assenta no
+  sulco). Captura de opening chama drive + controles antes do
+  shot, igual ao frame real.
+
 - **Cache de malha por `get_instance_id()` não acerta entre poses:**
   instanciar o GLB duplica os recursos de malha, então cada carga
   nasce com ids novos e o cache de campos de repouso

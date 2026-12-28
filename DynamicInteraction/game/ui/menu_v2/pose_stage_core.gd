@@ -4120,7 +4120,7 @@ func _build_front_outline() -> void:
 				cm.radial_segments = 6
 				cyl.mesh = cm; cyl.material_override = finger_mat
 				cyl.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-				cyl.name = "OutlineDedo"; add_child(cyl)
+				cyl.name = "OutlineDedo"; cyl.visible = seg == 0; add_child(cyl)
 				_front_outline["finger_%s_%s_%d" % [side, finger, seg]] = cyl
 
 	# malha34: olho/sobrancelha/nariz sao primitivas do GLB.
@@ -4143,14 +4143,22 @@ func _update_front_outline() -> void:
 	var upv := front.cross(lateral).normalized()
 	var body_basis := Basis(lateral, upv, front).orthonormalized()
 	var unclothed := not _clothes_on
-	# Boca no frame da cabeca.
-	var lip_t := (_bone_world(_skeleton, "lip.T.L.001") + _bone_world(_skeleton, "lip.T.R.001")) * 0.5
-	var lip_b := (_bone_world(_skeleton, "lip.B.L.001") + _bone_world(_skeleton, "lip.B.R.001")) * 0.5
-	var cheek_l := _bone_world(_skeleton, "DEF-cheek.B.L")
-	var cheek_r := _bone_world(_skeleton, "DEF-cheek.B.R")
-	var head_top := _bone_world(_skeleton, "DEF-spine.006")
+	# Boca no frame da cabeca. opening-perf4-2026-12-28: com
+	# boca_fonte na malha o outline de boca nunca aparece; nao
+	# buscar os ossos do labio/bochecha todo frame.
 	var has_boca_fonte := _model != null and _model.find_child("boca_fonte", true, false) != null
 	var mouth_on := (not has_boca_fonte) and _pose_id != "blow" and _pose_id != "blow_grossa"
+	var lip_t := Vector3.ZERO
+	var lip_b := Vector3.ZERO
+	var cheek_l := Vector3.ZERO
+	var cheek_r := Vector3.ZERO
+	var head_top := Vector3.ZERO
+	if mouth_on:
+		lip_t = (_bone_world(_skeleton, "lip.T.L.001") + _bone_world(_skeleton, "lip.T.R.001")) * 0.5
+		lip_b = (_bone_world(_skeleton, "lip.B.L.001") + _bone_world(_skeleton, "lip.B.R.001")) * 0.5
+		cheek_l = _bone_world(_skeleton, "DEF-cheek.B.L")
+		cheek_r = _bone_world(_skeleton, "DEF-cheek.B.R")
+		head_top = _bone_world(_skeleton, "DEF-spine.006")
 	for key in ["mouth", "mouth_lower"]:
 		var node := _front_outline[key] as Node3D
 		node.visible = mouth_on and lip_t != Vector3.ZERO
@@ -4172,10 +4180,11 @@ func _update_front_outline() -> void:
 	for sx in [-1, 1]:
 		var clav := _front_outline["clav_%d" % sx] as Node3D
 		clav.visible = unclothed
-		clav.global_transform = Transform3D(body_basis, chest + clav_offset)
 		var cova := _front_outline["cova_%d" % sx] as Node3D
 		cova.visible = unclothed
-		cova.global_transform = Transform3D(body_basis, chest + clav_offset)
+		if unclothed:
+			clav.global_transform = Transform3D(body_basis, chest + clav_offset)
+			cova.global_transform = Transform3D(body_basis, chest + clav_offset)
 	# Choker preto continuo no eixo do pescoco (spine.005 -> .006)
 	# em todas as poses: o body_006 clothes.007 original lia como
 	# colar amarelo pontilhado na clavicula fora da blow. Na blow a
@@ -4195,20 +4204,24 @@ func _update_front_outline() -> void:
 	# Peitos ancorados no osso do bico (breast.*.002), frame do tronco.
 	for sx in [-1, 1]:
 		var side := "L" if sx > 0 else "R"
-		var nip := _bone_world(_skeleton, "breast.%s.004" % side)
-		for key in ["breast_%d" % sx]:
-			var node := _front_outline[key] as Node3D
-			node.visible = unclothed and nip != Vector3.ZERO
-			node.global_transform = Transform3D(body_basis, nip + front * 0.072) # 0.0.5cj curva na superficie
+		var node := _front_outline["breast_%d" % sx] as Node3D
+		node.visible = false
+		if unclothed:
+			var nip := _bone_world(_skeleton, "breast.%s.004" % side)
+			node.visible = nip != Vector3.ZERO
+			if node.visible:
+				node.global_transform = Transform3D(body_basis, nip + front * 0.072) # 0.0.5cj curva na superficie
 	# Dedos: dorso p/ tras nas poses de costas, p/ frente nas demais.
 	var dorsal := -front if _pose_id in ["opening", "ass", "amazon", "ride"] else front
 	for side in ["L", "R"]:
 		for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
-			for seg in 2:
+			# opening-perf4: seg 1 nasce oculto e nunca aparece;
+			# nao buscar osso nem montar chave pra ele todo frame.
+			for seg in 1:
 				var a := _bone_world(_skeleton, "DEF-%s.0%d.%s" % [finger, seg + 1, side])
 				var b := _bone_world(_skeleton, "DEF-%s.0%d.%s" % [finger, seg + 2, side])
 				var cyl := _front_outline["finger_%s_%s_%d" % [side, finger, seg]] as Node3D
-				cyl.visible = seg == 0 and a != Vector3.ZERO and b != Vector3.ZERO
+				cyl.visible = a != Vector3.ZERO and b != Vector3.ZERO
 				if not cyl.visible:
 					continue
 				var dir := b - a

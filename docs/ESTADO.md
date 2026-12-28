@@ -153,7 +153,13 @@ mede e relatório que provou o valor.
   prateleira de perfil segue — escala DEF-ass A/B/C não move,
   dono é morph/malha; outline dos dedos encostado quase igual;
   palma pálida era DEF-palm.* fora do tint, tint dividido
-  palma/dedos em 2026-12-28; dedos agrupados via aducao/curl do sample da opening em 2026-12-28 — dose no palco diff 0,000%, sample regrava os dedos; garra residual menor; escala de dedo 0,94/segmento no sample em 2026-12-28 encurta a garra longa — 0,88 caco, 0,97 quase igual; pitch DEF-ass ±0,15/+0,30 não fecha a prateleira, rejeitado),
+  palma/dedos em 2026-12-28; dedos agrupados via aducao/curl do sample da opening em 2026-12-28 — dose no palco diff 0,000%, sample regrava os dedos; garra residual menor; escala de dedo 0,94/segmento no sample em 2026-12-28 encurta a garra longa — 0,88 caco, 0,97 quase igual; pitch DEF-ass ±0,15/+0,30 não fecha a prateleira, rejeitado;
+  gota/badge entre as coxas na folha era captura sem
+  `_apply_player_controls` — overlay ficava na posição fechada
+  enquanto o morph abria; no frame real o desenho assenta no
+  sulco, variantes oy/oz mais altas afinam a fenda, rejeitadas
+  em 2026-12-28; outline frontal sem trabalho invisível
+  0,131→0,086 ms/frame proxy, equivalência 0 px),
   mancha da coxa, massa sob a mandíbula, oval
   escuro na retirada, `amazon` blob.
 - Causas já provadas moram nos relatórios
