@@ -6065,3 +6065,20 @@ byte-identico. Funda 109,6/media 95,3/retirada 41,8, lateral
 neutra/opening/peitos diff 0,00%; testes 7/7 FAILURES 0.
 Residual: linhas rosas menores na media (folha), maos palidas
 opening, xray domo. Sem S25, 0.1 aberto.
+
+**MIGRA_V10 linhas rosas na media (2026-12-28, sobre `04b64c1`):**
+sonda hide pos-drive provou o dono = folha `skin.lips` da
+boca.fonte + bolsa (sem boca_fonte somem; sem anel/lingua/
+skin.lips da cabeca ficam). Morph cheio punha a folha z170/
+x+37 assimetrico, a frente do plano labial z156 e fora da
+haste = linhas rosas ao lado na media/funda. Delta do morph
+das duas prims recua 24mm em z e estreita 0,45 em x
+(repouso/lip_c/mira intactos); anel segue selando. Doses
+0,6/1,0/1,4 + bolsa Godot real reimport; 1,0+bolsa julgada
+(linhas somem media/funda/perfil, retirada igual). Default
+GLB `599cc2be`; `MIGRA_V10=0` reproduz `04b64c1`/`b1d46f50`
+byte-identico. Funda 109,6/media 95,3/retirada 41,8,
+lateral 0,11; baba coat c1 0,19/c2 0,36/c5 0,67, fora30s
+-0,24; neutra/opening/peitos diff 0,00%; testes 7/7
+FAILURES 0. Residual: maos palidas opening, xray domo.
+Sem S25, 0.1 aberto.

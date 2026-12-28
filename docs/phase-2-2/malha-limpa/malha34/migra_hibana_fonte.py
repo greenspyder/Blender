@@ -248,6 +248,23 @@ for cmesh in (11, 12):
                 d[:,1] *= (1-v2) + v2*E('MIGRA_BOCA_MORPH_SY', 0.75)
                 if pj == 0:
                     d[:,2] -= E('MIGRA_V8', 1)*E('MIGRA_V8_DZ', 0.014)
+                    # MIGRA_V10 linhas rosas na media (2026-12-28):
+                    # sonda hide pos-drive provou o dono = folha
+                    # skin.lips da boca.fonte (sem ela somem, sem
+                    # anel/lingua/lips ficam). Morph cheio punha a
+                    # folha z170/x+37 assimetrico, a frente do plano
+                    # labial z156 e fora da haste = linhas rosas ao
+                    # lado. Recua o delta z e estreita o delta x da
+                    # folha (repouso/lip_c/mira intactos); anel sela.
+                    # Bolsa (prim1) idem: ticks rosas a direita eram dela.
+                    # MIGRA_V10=0 volta.
+                    _v10 = E('MIGRA_V10', 1)
+                    d[:,2] -= _v10*E('MIGRA_V10_DZ', 0.024)
+                    d[:,0] *= 1 - _v10*E('MIGRA_V10_SX', 0.45)
+                elif pj == 1 and E('MIGRA_V10_BOLSA', 1):
+                    _v10b = E('MIGRA_V10', 1)*E('MIGRA_V10_BOLSA', 1)
+                    d[:,2] -= _v10b*E('MIGRA_V10_DZ', 0.024)
+                    d[:,0] *= 1 - _v10b*E('MIGRA_V10_SX', 0.45)
             targets.append({'POSITION': add_acc(d, 'VEC3')})
         prims.append({'attributes':attrs,'indices':add_idx(acc(cg,cbin,pr['indices'])),
                       'material':copy_mat(pr['material']),'targets':targets})
