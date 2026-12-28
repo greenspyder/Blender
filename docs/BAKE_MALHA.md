@@ -6148,3 +6148,23 @@ lateral 0,11, peca original/110; baba coat c1 0,19/c2 0,36/c5
 FAILURES 0. Residual: placa ainda legivel no perfil, base
 esquerda do anel coberta pelo toco, aresta coxa/labio sombra.
 Sem S25, 0.1 aberto.
+
+**MIGRA_V28 placa perfil/base anel (2026-12-28, sobre `6fd8154`):**
+maior estranho da folha v27. Medido no GLB: faixa do `boca_anel`
+em dose 0,8 tinha espessura radial ~20mm e profundidade ~30mm
+(r27-49, z129-167) = placa rosa vertical no perfil. Remapeia o
+morph cheio p/ faixa radial estreita ao redor da haste original
+(R0 38mm, RK 0,55) e conforma z por angulo (laterais 161mm,
+topo/base recuados -13mm); quadrante inferior-esquerdo expande/
+avanca so ele. Doses 0,6/1,0/1,4 + z158/z163 + LL forte + RK0,55
+bakeadas/renderizadas Godot real reimport: z151 enterrava o selo,
+LL forte nao descobria a base e piorava o crescente do perfil,
+RK0,55/z161 julgada (placa some, arco labial fino segue selando
+media/funda/retirada). Default GLB `007275a4`; `MIGRA_V28=0`
+reproduz `6fd8154`/`c681accd` byte-identico (cmp). Funda 109,6/
+media 95,3/retirada 41,8, lateral 0,11, peca original/110; baba
+coat c1 0,19/c2 0,36/c5 0,67, fora30s -0,24; rosto/opening diff
+0,000%, media 1,245%, funda 1,389%, perfil 1,400%; testes 7/7
+FAILURES 0, 0 SCRIPT ERROR. Residual: base esquerda do anel
+ainda coberta pelo toco, arco fino sem circulo labial completo,
+aresta coxa/labio sombra opening. Sem S25, 0.1 aberto.

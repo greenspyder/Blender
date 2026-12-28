@@ -153,6 +153,7 @@ for cmesh in (11, 12):
     prims = []
     for pj, pr in enumerate(cm['primitives']):
         attrs = {}
+        rest_pos = None
         for k, ai in pr['attributes'].items():
             v = acc(cg, cbin, ai)
             if k == 'POSITION':
@@ -179,6 +180,7 @@ for cmesh in (11, 12):
                     # labial = halo em cima, base enterrada. Desce
                     # o repouso (delta intacto) p/ fechar em volta.
                     v[:,1] -= E('MIGRA_V24', 1)*E('MIGRA_V24_DY', 0.004)
+                rest_pos = v.copy()
                 attrs[k] = add_acc(v, 'VEC3')
             elif k in ('NORMAL','COLOR_0'):
                 # MIGRA_V4: COLOR_0 do anel (0,79/0,55/0,51) e dos labios
@@ -287,6 +289,40 @@ for cmesh in (11, 12):
                 # escalar o delta z restante x0,874. MIGRA_V27=0 volta.
                 _v27 = E('MIGRA_V27', 1)
                 d[:,2] *= 1 - _v27*E('MIGRA_V27_DZ', 0.126)
+                # MIGRA_V28 placa perfil/base anel (residual v27):
+                # faixa do anel em dose real media/funda tinha
+                # espessura radial ~20mm e profundidade ~30mm
+                # (r27-49, z129-167 em dose 0,8) = placa rosa
+                # vertical no perfil, nao labio. Remapeia o morph
+                # cheio p/ faixa radial estreita ao redor da haste
+                # original e conforma z por angulo: laterais no
+                # plano labial, topo/base recuados junto ao rosto.
+                # Quadrante inferior-esquerdo (base coberta pelo
+                # toco na frente) expande/avanca so ele. Repouso,
+                # mira e dose runtime intactos. MIGRA_V28=0 volta.
+                _v28 = E('MIGRA_V28', 1)
+                if _v28 and rest_pos is not None:
+                    _q = rest_pos + d
+                    _c = np.array([E('MIGRA_V28_CX', 0.0004),
+                                   E('MIGRA_V28_CY', 1.585)])
+                    _rel = _q[:, :2] - _c
+                    _r = np.maximum(np.linalg.norm(_rel, axis=1), 1e-6)
+                    _u = _rel / _r[:, None]
+                    _ll = (np.clip(-_u[:, 0], 0.0, 1.0)
+                           * np.clip(-_u[:, 1], 0.0, 1.0) * 4.0)
+                    _rt = (E('MIGRA_V28_R0', 0.038)
+                           + (_r - E('MIGRA_V28_RIN', 0.030))
+                           * E('MIGRA_V28_RK', 0.55)
+                           + _ll * E('MIGRA_V28_LL_R', 0.006))
+                    _qt = _q.copy()
+                    _qt[:, :2] = _c + _u * _rt[:, None]
+                    _outer = np.clip((_rt - 0.040) / 0.008, 0.0, 1.0)
+                    _qt[:, 2] = (E('MIGRA_V28_Z', 0.161)
+                                 - E('MIGRA_V28_ZVERT', 0.013)
+                                 * np.abs(_u[:, 1]) ** 2
+                                 - E('MIGRA_V28_ZOUT', 0.004) * _outer
+                                 + _ll * E('MIGRA_V28_LL_Z', 0.008))
+                    d = (_q + _v28 * (_qt - _q)) - rest_pos
             elif cmesh == 11:
                 d[:,0] *= (1-v2) + v2*E('MIGRA_BOCA_MORPH_SX', 0.85)
                 d[:,1] *= (1-v2) + v2*E('MIGRA_BOCA_MORPH_SY', 0.75)
