@@ -5126,3 +5126,21 @@ perfil sem acumulo; testes 7/7 FAILURES 0, 0 SCRIPT ERROR.
 Residual: aba raiz frontal, disco sem anel, xray ainda
 domo da secao 70 mm, boca mancha, blush contato, opening
 prateleira/garra. Sem S25, 0.1 aberto.
+
+**REBUILD_ZERO v14 (2026-12-27, sobre 04befbe):** desenho unico
+redesenhado no mesmo bloco (maca mais larga 96, mandibula afunila
+em curva unica, profundidade de perfil menor, picos-orelha descem
+peak102, blush neutraliza mais, boca estreita/escura, nadegas
+domo+dobra campo unico mais definido). Dose 0,6/1,0/1,4 bakeadas
++renderizadas Godot real com reimport; 1,4 espinhuda sobre os
+olhos e 1,0a (side126/57 peak118) piorou os picos, rejeitadas;
+final 1,0b julgada. GLB 34c69f61, gate dois sentidos cmp limpo
+(default=final; HF_REBUILD_ZERO=0 reproduz 2225729 65246ee9).
+Peca original continua sem afinar/encolher antes/dentro, entrada
+max 110: funda 109,5 media 95,2 retirada 41,7 lateral 0,02
+shaft_r 35,8, dobra 90/88,6/2,7. Diff vs 04befbe media perfil
+3,20 funda 2,89 xray 1,96 retirada 3,14 frente 3,89/3,55
+opening 0,14/0,20; ciclos c2/c5 retirada 0,74 frente/0,87 perfil
+sem acumulo; testes 7/7 FAILURES 0, 0 SCRIPT ERROR. Residual: aba
+raiz frontal, disco sem anel, xray domo secao 70 mm, boca mancha,
+blush contato, opening prateleira/garra. Sem S25, 0.1 aberto.
