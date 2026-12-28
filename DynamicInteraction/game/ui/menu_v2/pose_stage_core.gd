@@ -6222,7 +6222,7 @@ void fragment() {
 	var _xc_env := OS.get_environment("XRAY_CURVE")
 	mat.set_shader_parameter("curve_shade", float(_xc_env) if _xc_env != "" else 1.0) # peca-continua v11: arco along+drop, raiz some e ponta descendo escurece; XRAY_CURVE=0 volta
 	var _xb_env := OS.get_environment("XRAY_BAND")
-	mat.set_shader_parameter("band_shade", float(_xb_env) if _xb_env != "" else 1.0) # faixas iso-arco + calota da ponta na malha real; XRAY_BAND=0 volta
+	mat.set_shader_parameter("band_shade", float(_xb_env) if _xb_env != "" else 1.25) # faixas iso-arco + calota da ponta na malha real; XRAY_BAND=0 volta
 	if not _canal_state.is_empty():
 		mat.set_shader_parameter("entry", _canal_state.get("entry", Vector3.ZERO))
 		mat.set_shader_parameter("axis", (_canal_state.get("axis", _piece_axis) as Vector3).normalized())

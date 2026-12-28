@@ -5104,3 +5104,25 @@ testes 7/7 FAILURES 0, 0 SCRIPT ERROR. Residual: aba raiz
 frontal, disco sem anel, xray ainda domo da secao 70 mm
 (ponta mais legivel, nao igual exemplo), boca mancha, blush,
 opening prateleira/garra. Sem S25, 0.1 aberto.
+
+**REBUILD_ZERO v13 + raio-X band 1,25 (2026-12-27, sobre
+521b3a8):** desenho unico redesenhado no mesmo bloco (maca
+mais larga, mandibula afunila curva unica, blush neutraliza,
+boca estreita/escura, nadegas domo+dobra campo unico).
+Dose 0,6/1,0/1,4 bakeadas+renderizadas Godot real com
+reimport; notch72/58 rejeitados por mechas pretas sobre os
+olhos, final notch62/peak92 restaura a franja. GLB
+0a08d778, gate dois sentidos cmp limpo (default=final;
+HF_REBUILD_ZERO=0 reproduz 2225729 65246ee9). Raio-X peca
+real XRAY_BAND default 1,25 (0,6/1,0/1,4 renderizadas):
+faixas iso-arco e calota da ponta mais legiveis, sem cordao
+procedural e sem afinar. Peca original continua sem
+afinar/encolher antes/dentro, entrada max 110: funda 109,5
+media 95,2 retirada 41,7 lateral 0,02 shaft_r 35,8,
+dobra 90/88,6/2,7. Diff vs 521b3a8 media perfil 2,36
+funda 2,22 xray 1,64 retirada 2,22 frente 2,38/2,19
+opening 0,12/0,21; ciclos c2/c5 retirada 1,38 frente/0,66
+perfil sem acumulo; testes 7/7 FAILURES 0, 0 SCRIPT ERROR.
+Residual: aba raiz frontal, disco sem anel, xray ainda
+domo da secao 70 mm, boca mancha, blush contato, opening
+prateleira/garra. Sem S25, 0.1 aberto.
