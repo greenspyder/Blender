@@ -5056,3 +5056,27 @@ Residual: aba raiz frontal, disco sem anel, xray ainda domo
 na mandibula (mais baixo, ponta descendo pouco legivel),
 boca mancha, blush contato, opening prateleira/maos garra.
 Sem S25, 0.1 aberto.
+
+**REBUILD_ZERO v11 + raio-X por arco (2026-12-27, sobre
+5023a83):** desenho unico redesenhado no mesmo bloco (maca
+mais larga, mandibula afunila curva unica, franja arco sem
+ponta/serrilhado, laterais curtas, picos descem, nadegas
+domo+dobra campo unico). Dose 0,6/1,0/1,4 bakeadas+
+renderizadas Godot real com reimport; 1,0 julgada (1,4
+espinhuda). GLB 8e7aa4ac, gate dois sentidos cmp limpo
+(default=final; HF_REBUILD_ZERO=0 reproduz 2225729
+65246ee9). Raio-X peca real: sombreamento por comprimento
+de arco (along+drop) em vez de projecao reta, raiz some e
+ponta descendo escurece (XRAY_CURVE=0 volta); variantes
+curva s0/L e alfa/rim renderizadas quase iguais, domo da
+secao original 70 mm segue residual. Peca original sem
+afinar/encolher antes/dentro (bins along -10..80 rmax
+34-47, secao ~70x75), entrada max 110: funda 109,5 media
+95,2 retirada 41,7 lateral 0,02 shaft_r 35,8 funda, dobra
+90/88,6/2,7. Diff vs 5023a83 media perfil 2,31 funda 2,09
+xray 4,47 retirada 2,29 frente 4,63 opening 0,09/0,21;
+ciclos c2/c5 retirada 0,96 frente/1,44 perfil sem acumulo;
+testes 7/7 FAILURES 0, 0 SCRIPT ERROR. Residual: aba raiz
+frontal, disco sem anel, xray domo mandibula ponta pouco
+legivel, boca mancha, blush, opening prateleira/garra.
+Sem S25, 0.1 aberto.
