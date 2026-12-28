@@ -6133,3 +6133,18 @@ original/110; baba coat c1 0,19/c2 0,36/c5 0,67, fora30s
 Residual: anel ainda nao e circulo perfeito (base esquerda
 coberta pelo toco), aresta coxa/labio sombra opening.
 Sem S25, 0.1 aberto.
+
+**MIGRA_V27 placa rosa do perfil (2026-12-28, sobre `9c4328c`):**
+maior estranho da folha v26. Sonda hide pos-drive dono=`boca_anel`
+(sem ele perfil limpa, sem `boca_fonte` placa fica). Recuar so o
+arco inferior (0,6/1,0/1,4) nao moveu; placa e o delta z inteiro.
+`MIGRA_V7_DZ` 0,43 julgada (placa afina, selo frontal media
+preservado; 0,55 perfil limpo mas anel enterrado/selo some,
+rejeitada) = escalar delta z restante x0,874 no bloco MIGRA_V27.
+Default GLB `c681accd`; `MIGRA_V27=0` reproduz `9c4328c`/`cf0e0280`
+byte-identico (cmp). Funda 109,6/media 95,3/retirada 41,8,
+lateral 0,11, peca original/110; baba coat c1 0,19/c2 0,36/c5
+0,67, fora30s -0,24; opening/rosto diff 0,000%; testes 7/7
+FAILURES 0. Residual: placa ainda legivel no perfil, base
+esquerda do anel coberta pelo toco, aresta coxa/labio sombra.
+Sem S25, 0.1 aberto.

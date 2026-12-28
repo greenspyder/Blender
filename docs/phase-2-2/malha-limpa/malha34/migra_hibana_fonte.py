@@ -276,6 +276,17 @@ for cmesh in (11, 12):
                 _low = np.clip(-d[:,1]/0.040, 0.0, 1.0)
                 d[:,2] += _v25*E('MIGRA_V25_DZ', 0.0196)*_low
                 d[d[:,1] < 0, 1] *= 1 + E('MIGRA_V25_DY', 0.14)*_v25
+                # MIGRA_V27 placa rosa do perfil (maior estranho
+                # folha v26): sonda hide pos-drive dono=boca_anel
+                # (sem ele perfil limpa, sem boca_fonte placa fica).
+                # Recuar so o arco inferior (doses 0,6/1,0/1,4)
+                # nao moveu: placa e o delta z inteiro do anel.
+                # MIGRA_V7_DZ 0,43 julgada (placa afina, selo
+                # frontal media preservado; 0,55 perfil limpo mas
+                # anel enterrado/selo some, rejeitada). Equivale a
+                # escalar o delta z restante x0,874. MIGRA_V27=0 volta.
+                _v27 = E('MIGRA_V27', 1)
+                d[:,2] *= 1 - _v27*E('MIGRA_V27_DZ', 0.126)
             elif cmesh == 11:
                 d[:,0] *= (1-v2) + v2*E('MIGRA_BOCA_MORPH_SX', 0.85)
                 d[:,1] *= (1-v2) + v2*E('MIGRA_BOCA_MORPH_SY', 0.75)
