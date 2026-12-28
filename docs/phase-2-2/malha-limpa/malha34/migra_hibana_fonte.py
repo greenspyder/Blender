@@ -352,6 +352,21 @@ if E('MIGRA_V2', 1):
     print("eye recolor ok")
     # maos: tint bakeado vira faixa preta no opening (COLOR_0 e
     # mascara do overlay); tint runtime _tint_hand_vertex_color fica.
+# MIGRA_V9 lasca rosa ao lado da haste (2026-12-28): sonda hide
+# pos-drive provou o dono = lingua da cabeca (mesh7 prim7 tongue,
+# 82mm de largura contra haste ~72mm; hide boca.fonte/anel/skin.lips
+# a lasca fica, hidesurf=tongue some na funda de frente). Lingua
+# fonte larga demais p/ a boca migrada: estreita em x, recua e
+# desce p/ ficar sob a haste sem vazar lateral. Mira/selo/baba
+# intactos (lip_c vem da folha boca.fonte). MIGRA_V9=0 volta.
+if E('MIGRA_V9', 1):
+    v9 = E('MIGRA_V9', 1)
+    _tp = acc(g, binb, g['meshes'][7]['primitives'][7]['attributes']['POSITION'])
+    _tp[:,0] *= 1 - E('MIGRA_V9_SX', 0.30)*v9
+    _tp[:,1] -= E('MIGRA_V9_DY', 0.004)*v9
+    _tp[:,2] -= E('MIGRA_V9_DZ', 0.010)*v9
+    write_pos(7, 7, _tp)
+    print("tongue v9 ok")
 # identidade opcional: cabelo preto / olho marrom sobre forma fonte
 if E('MIGRA_HAIR_DARK',1):
     for m in g['materials']:

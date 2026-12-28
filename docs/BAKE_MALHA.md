@@ -6051,3 +6051,17 @@ retirada 41,8, lateral 0,11; baba coat c1 0,19/c2 0,36/c5 0,67,
 fora30s -0,24; neutra/opening/peitos diff 0,00%; testes 7/7
 FAILURES 0. Residual: lascas menores na borda, maos palidas
 opening, xray domo. Sem S25, 0.1 aberto.
+
+**MIGRA_V9 lasca rosa = lingua (2026-12-28, sobre `e19cc24`):**
+sonda hide pos-drive provou o dono da lasca rosa ao lado da haste
+na funda de frente = lingua da cabeca (mesh7 prim7 tongue, 82mm
+contra haste ~72mm; hide boca.fonte/anel/skin.lips a lasca fica,
+hidesurf=tongue some; recuar delta da folha/estreitar morph nao
+removia). Lingua estreita x0,70, recua 10mm e desce 4mm sob a
+haste. Doses 0,6/1,0/1,4 Godot real reimport; 1,0 julgada.
+Default GLB `b1d46f50`; `MIGRA_V9=0` reproduz `e19cc24`/`6d54ba55`
+byte-identico. Funda 109,6/media 95,3/retirada 41,8, lateral
+0,11; baba coat c1 0,19/c2 0,36/c5 0,67, fora30s -0,24;
+neutra/opening/peitos diff 0,00%; testes 7/7 FAILURES 0.
+Residual: linhas rosas menores na media (folha), maos palidas
+opening, xray domo. Sem S25, 0.1 aberto.
