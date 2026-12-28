@@ -5371,3 +5371,24 @@ testes 7/7 FAILURES 0, 0 SCRIPT ERROR. Ganho modesto mas
 legivel no zoom; residual: aba raiz frontal, disco sem
 anel, boca mancha, blush contato, franja capacete, olho
 bravo, opening prateleira/garra, xray domo. Sem S25.
+
+**REBUILD_ZERO v24 (2026-12-28, sobre 4b1d12c):** redesenho
+no mesmo bloco unico, dose REBUILD_V24=1,0 julgada na folha
+inteira (0,6 menor; 1,4 estreita/brava rejeitada; franja
+subindo demais expunha testa, reduzida). Retangulo longo
+(rx 58-79 de y1560 a 1650) vira oval: max so na maca,
+afunila forte p/ queixo e testa em curva unica, nariz
+recolhe/alarga sem bico, topo/laterais descem/afunilam,
+sobrancelha interna sobe, blush neutraliza. GLB 3d66e6c5,
+gate dois sentidos cmp limpo (default=final;
+HF_REBUILD_V24=0 reproduz 4b1d12c 38afdb93;
+HF_REBUILD_ZERO=0 reproduz 2225729 65246ee9). Peca original
+sem afinar/encolher, entrada max 110: funda 109,5 media
+95,2 retirada 41,7 lateral 0,02 shaft_r 35,8, dobra
+90/88,6/2,7. Diff vs base neutra 1,61 perfil 1,28 media
+2,30 funda 2,09 retirada perfil 1,35 xray 0,69 opening
+0,00 (%); ciclos c2/c5 retirada 2,07/0,89 sem acumulo;
+testes 7/7 FAILURES 0, 0 SCRIPT ERROR. Residual: aba raiz
+frontal, disco sem anel, boca mancha, blush contato,
+franja capacete, sobrancelha brava, opening
+prateleira/garra, xray domo. Sem S25, 0.1 aberto.
