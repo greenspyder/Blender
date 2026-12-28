@@ -348,6 +348,10 @@ var _saliva_shells: Array = []
 var _saliva_shell_mats: Array = []
 var _saliva_wet := 0.0
 var _saliva_was_deep := false
+## Acumulo da camada (Lucas 2026-12-28): aparece aos poucos por
+## penetracao (1a pouco visivel, cada outra mais) e some apos
+## tempo fora da boca, bem mais lento que aparecer.
+var _saliva_coat := 0.0
 ## Velocidade da animação: fator do tempo (1,0 = normal; 1,25 e 1,5 =
 ## mais rápido; 0,5 = metade; 0,25 = um quarto). O botão "Velocidade"
 ## troca entre eles. Vale para qualquer pose (a animação dela pode ser
@@ -6210,9 +6214,22 @@ func _update_saliva_shell(delta: float, depth: float, ins: Dictionary) -> void:
 		target = smoothstep(0.075, 0.045, depth)
 	if _blow_entry_hold:
 		_saliva_wet = 0.0
+		_saliva_coat = 0.0
 		_saliva_was_deep = false
-	else:
+	elif OS.get_environment("SALIVA_COAT") == "0":
 		_saliva_wet = clampf(maxf(_saliva_wet - delta * 0.03, target), 0.0, 1.0)
+	else:
+		# Contato dentro (>60 mm) acumula exponencial: cada
+		# penetracao soma ~1/3 do que falta (1a pouco visivel,
+		# ciclos seguintes mais). Fora da boca (<20 mm) seca a
+		# 0,008/s -- ~40x mais lento que acumular; entre 20-60
+		# (retirada) a camada le sem secar. SALIVA_COAT=0 volta
+		# ao salto instantaneo anterior.
+		if depth > 0.060:
+			_saliva_coat += (1.0 - _saliva_coat) * (1.0 - exp(-delta * 0.35))
+		elif depth < 0.020:
+			_saliva_coat = maxf(_saliva_coat - delta * 0.008, 0.0)
+		_saliva_wet = clampf(_saliva_coat * target, 0.0, 1.0)
 	if _saliva_wet > 0.03:
 		_ensure_saliva_shell()
 	for shell in _saliva_shells:

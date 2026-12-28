@@ -168,8 +168,27 @@ func _run() -> void:
 	var shell := stage.find_child("SalivaShell", true, false) as MeshInstance3D
 	check(shell != null and shell.visible,
 		"camada de baba visivel na retirada apos funda")
-	check(float(stage.get("_saliva_wet")) > 0.5,
-		"estado molhado apos remocao (wet=%.2f)" % float(stage.get("_saliva_wet")))
+	# Lucas 2026-12-28: camada aparece aos poucos por
+	# penetracao (1a pouco visivel, cada outra mais) e some
+	# fora da boca bem mais lento que aparecer.
+	var wet1 := float(stage.get("_saliva_wet"))
+	check(wet1 > 0.03 and wet1 < 0.5,
+		"baba 1a penetracao pouco visivel (wet=%.2f)" % wet1)
+	for spec3 in [[1.4, 60], [0.95, 6]]:
+		for i in int(spec3[1]):
+			stage.set("_time", float(spec3[0]))
+			stage.call("_drive_motion")
+			stage.call("_update_canal", 0.016)
+	var wet2 := float(stage.get("_saliva_wet"))
+	check(wet2 > wet1 + 0.15,
+		"baba acumula com penetracoes (wet %.2f -> %.2f)" % [wet1, wet2])
+	var coat0 := float(stage.get("_saliva_coat"))
+	for i in 30:
+		stage.call("_update_saliva_shell", 1.0, 0.0,
+			{"entry": Vector3.ZERO, "axis": Vector3(0, 0, 1)})
+	var coat30 := float(stage.get("_saliva_coat"))
+	check(coat30 > coat0 - 0.30 and coat30 > 0.05,
+		"baba some devagar fora da boca (coat %.2f -> %.2f em 30 s)" % [coat0, coat30])
 	if shell != null:
 		var shell_src: MeshInstance3D = null
 		for node in stage.find_children("*", "MeshInstance3D", true, false):

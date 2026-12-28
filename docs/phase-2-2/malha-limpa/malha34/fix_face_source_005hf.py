@@ -13015,6 +13015,17 @@ if E("FACE_ZERO", 1.0):
     # estende, labios/linha definem, sombra nariz, blush
     # neutraliza, sobrancelha engrossa. =0 reproduz v40.
     _v41 = E("REBUILD_V41", 1.0) * (1.0 if _rb148 else 0.0)
+    # v42 (Lucas 09:50 "ainda tem algo estranho no rosto, olhe
+    # a referencia"): folha alvo x atual nomeou a moldura de
+    # cabelo como maior estranheza -- alvo franja lisa c/ ponta
+    # central e laterais longas retas emoldurando ate a
+    # mandibula; atual capacete/cartola c/ laterais curtas
+    # desfiadas. Causa acumulada: _side subiu ~146 mm e
+    # estreitou ~62 mm nas v17-v25. v42 devolve parte: laterais
+    # descem emoldurando, ponta central da franja desce sobre
+    # o cap de escalpo v40/41 (sem abrir testa). Sem dose de
+    # oval. =0 reproduz v41; ZERO=0 reproduz 2225729.
+    _v42 = E("REBUILD_V42", 1.0) * (1.0 if _rb148 else 0.0)
     _z148 = E("FACE_ZERO_Z", 0.0)
     _keys148 = np.array([
         [1540, 14, 58, 26], [1550, 34, 66, 44], [1560, 52, 70, 54],
@@ -14403,13 +14414,14 @@ if E("FACE_ZERO", 1.0):
             + _v36 * (6.0 * np.exp(-(_ax / 34.0) ** 2) + 3.0 * np.exp(-((_ax - 56.0) / 24.0) ** 2)) \
             + _v37 * (-6.0 * np.exp(-(_ax / 38.0) ** 2) + 2.0 * np.exp(-((_ax - 56.0) / 24.0) ** 2)) \
             + _v38 * (4.0 * np.exp(-(_ax / 36.0) ** 2) + 1.0 * np.exp(-((_ax - 56.0) / 24.0) ** 2)) \
-            + _v39 * (-6.0 * np.exp(-(_ax / 40.0) ** 2) + 2.0 * np.exp(-((_ax - 56.0) / 24.0) ** 2))
+            + _v39 * (-6.0 * np.exp(-(_ax / 40.0) ** 2) + 2.0 * np.exp(-((_ax - 56.0) / 24.0) ** 2)) \
+            + _v42 * (-16.0 * np.exp(-(_ax / 26.0) ** 2) - 6.0 * np.exp(-((_ax - 52.0) / 22.0) ** 2))
         _hv[:, 1] += _rb148 * _fringe * _notch
         _side = ss(62.0, 92.0, _ax) \
             * (1.0 - ss(1640.0, 1700.0, _hv[:, 1])) \
             * ss(0.0, 50.0, _hv[:, 2])
-        _hv[:, 1] += _rb148 * _side * (54.0 + 18.0 * _v17 + 14.0 * _v18 + 10.0 * _v19 + 12.0 * _v21 + 8.0 * _v22 + 10.0 * _v23 + 12.0 * _v24 + 8.0 * _v25 + 0.0 * _v26 + 0.0 * _v32)
-        _hv[:, 0] -= np.sign(_hv[:, 0]) * _rb148 * _side * (26.4 + 8.0 * _v17 + 6.0 * _v18 + 5.0 * _v19 + 6.0 * _v21 + 4.0 * _v22 + 6.0 * _v23 + 7.0 * _v24 + 4.0 * _v25 + 0.0 * _v26 + 0.0 * _v32)
+        _hv[:, 1] += _rb148 * _side * (54.0 + 18.0 * _v17 + 14.0 * _v18 + 10.0 * _v19 + 12.0 * _v21 + 8.0 * _v22 + 10.0 * _v23 + 12.0 * _v24 + 8.0 * _v25 + 0.0 * _v26 + 0.0 * _v32 - 58.0 * _v42)
+        _hv[:, 0] -= np.sign(_hv[:, 0]) * _rb148 * _side * (26.4 + 8.0 * _v17 + 6.0 * _v18 + 5.0 * _v19 + 6.0 * _v21 + 4.0 * _v22 + 6.0 * _v23 + 7.0 * _v24 + 4.0 * _v25 + 0.0 * _v26 + 0.0 * _v32 - 14.0 * _v42)
         # picos altos do topo (orelha de gato) descem em curva
         _peak = ss(1660.0, 1750.0, _hv[:, 1]) \
             * np.exp(-((_ax - 62.0) / (70.0 + 18.0 * _v17 + 20.0 * _v18)) ** 2)

@@ -673,6 +673,7 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 	var _e_cut := OS.get_environment("ROOT_CUT_MM")
 	var _e_clamp := OS.get_environment("ROOT_CLAMP_MM")
 	var _e_clampk := OS.get_environment("ROOT_CLAMP_K")
+	var _e_fan := OS.get_environment("ROOT_FAN_MM")
 	var max_mm := 0.0
 	var _bins := {}
 	for node in _penis.find_children("*", "MeshInstance3D", true, false):
@@ -803,6 +804,11 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					var _rlen := Vector2(r_side, r_up).length()
 					var _cap_env := _e_cap
 					var _cap := (float(_cap_env) if _cap_env != "" else 46.0) / 1000.0 # peca-continua: cap23 afinava haste original r35 antes de entrar; 46 so recolhe leque extremo da raiz
+					# residual-donos3: clamp axial virava o leque em placa/vela frontal;
+					# recolhimento radial do leque cresce longe do selo (along -45..-110)
+					# ate o raio da haste, sem afinar a secao no selo. ROOT_FAN_MM=46 volta.
+					var _fan := (float(_e_fan) if _e_fan != "" else 36.0) / 1000.0 # residual-donos3: fan36/clamp60 julgados na folha (vela menor, haste externa redonda); ROOT_FAN_MM=46/ROOT_CLAMP_MM=30 volta
+					_cap = lerpf(_cap, _fan, smoothstep(-0.045, -0.110, along))
 					if _rlen > _cap:
 						var _gw := _rg * deep * smoothstep(-0.012, -0.045, along)
 						f *= lerpf(1.0, _cap / _rlen, clampf(_gw, 0.0, 1.0))
@@ -831,7 +837,7 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					# along -90..-160) lia aba cobrindo metade do
 					# rosto frontal; contato recolhe so o leque
 					# alem do plano, secao/haste intactas.
-					var _cl := (float(_e_clamp) if _e_clamp != "" else 30.0) / 1000.0 # residual-donos2: clamp30 recolhe aba sem afinar secao; ROOT_CLAMP_MM=45 volta
+					var _cl := (float(_e_clamp) if _e_clamp != "" else 60.0) / 1000.0 # residual-donos3: c/ fan radial o clamp axial afrouxa p/ 60 (vela vira haste); ROOT_CLAMP_MM=30 volta
 					var _clk := float(_e_clampk) if _e_clampk != "" else 0.95
 					if along < -_cl:
 						center += axis * (-_cl - along) * _clk * deep

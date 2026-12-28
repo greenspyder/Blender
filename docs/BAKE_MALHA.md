@@ -5816,3 +5816,28 @@ Residual: aba/espinho raiz menor, disco sem anel completo,
 boca mancha, nariz fraco de frente, blush contato, franja
 capacete, sobrancelha fio, opening prateleira/garra, xray
 domo. Sem S25, 0.1 aberto.
+
+v42 residual-donos3 (2026-12-28, sobre 4a94096): Lucas "ainda
+tem algo estranho no rosto, olhe a referencia" -- folha alvo x
+atual nomeou 5 diferencas (moldura cabelo capacete/laterais
+curtas, olho redondo coruja, rosto largo/queixo fraco, nariz
+ausente/boca borrao, blush mascara); maior = moldura: _side
+acumulou +146 mm de subida e -62 mm de largura nas v17-v25.
+REBUILD_V42=1,0 devolve laterais descendo emoldurando (-58 mm
+de subida, +14 mm largura) e ponta central da franja descendo
+sobre o cap v40/41; doses 0,6/1,0/1,4 bakeadas/renderizadas,
+1,0 julgada (1,4 ponta baixa/lateral cobre bochecha). GLB
+b04ef6a0, gate cmp limpo (HF_REBUILD_V42=0 reproduz 4a94096
+3aa89a27; ZERO=0 reproduz 2225729 65246ee9). Runtime: leque
+da raiz recolhe radial (ROOT_FAN_MM 36 longe do selo, clamp
+axial 60; fan38c30/fan36c45/fan40c45/fan36c75/fan34c60
+renderizados, fan36c60 julgado) sem afinar secao; baba acumula
+por penetracao (_saliva_coat exponencial >60 mm: retirada
+c1 0,19 c2 0,36 c5 0,67) e seca fora da boca a 0,008/s
+(30 s: -0,24), SALIVA_COAT=0 volta. Peca original entrada
+max110 funda109,5 media95,2 retirada41,7 lateral0,02
+shaft_r35,8 dobra90/88,6/2,7; testes 7/7 FAILURES0 (teste
+baba atualizado p/ criterio gradual). Residual: olho coruja,
+disco sem anel, boca mancha, nariz fraco, blush contato,
+franja ainda capacete, opening prateleira/garra, xray domo.
+Sem S25, 0.1 aberto.
