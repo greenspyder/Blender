@@ -6102,3 +6102,20 @@ opening/peitos diff 0,00%; testes 7/7 FAILURES 0. Residual:
 anel ainda nao e circulo labial perfeito (base coberta pela
 haste/raiz), aresta coxa/labio sombra opening. Sem S25, 0.1
 aberto.
+
+**MIGRA_V25 base do anel coberta (2026-12-28, sobre `2b7cb34`):**
+topo/laterais do anel liam selo, arco inferior ficava atras do
+toco externo. Lift maior (0,45-0,65) subia a haste p/ o olho,
+fan24 afinava (rejeitados na folha). Bake: so o arco inferior
+do delta avanca ao plano labial (+19,6mm no fundo) e abre p/
+baixo (+14%), topo intacto sem donut; runtime clamp axial da
+raiz 60->30mm encurta o toco. Doses bake 0,6/1,0/1,4 Godot real
+reimport; 1,4 + clamp30 julgada (base emerge media/funda,
+perfil sem placa, retirada igual). Default GLB `cf0e0280`;
+`MIGRA_V25=0` reproduz `2b7cb34`/`82909084` byte-identico (cmp),
+`ROOT_CLAMP_MM=60` volta. Funda 109,6/media 95,3/retirada 41,8,
+lateral 0,11, peca original/110; baba coat c1 0,19/c2 0,37/
+c5 0,67, fora30s -0,24; opening diff 0,000%; testes 7/7
+FAILURES 0. Residual: anel ainda nao e circulo perfeito (base
+parcial na media), aresta coxa/labio sombra opening. Sem S25,
+0.1 aberto.

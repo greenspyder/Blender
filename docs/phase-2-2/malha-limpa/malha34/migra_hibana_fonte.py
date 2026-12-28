@@ -264,6 +264,18 @@ for cmesh in (11, 12):
                 _v24 = E('MIGRA_V24', 1)
                 d[:,0] *= 1 + E('MIGRA_V24_DX', 0.10)*_v24
                 d[:,1] *= 1 + E('MIGRA_V24_DY2', 0.14)*_v24
+                # MIGRA_V25 base do anel coberta (residual v24): topo/
+                # laterais leem selo, arco inferior fica atras do toco
+                # externo (plano do anel atras da haste na base).
+                # Avanca so o arco inferior do delta ao plano labial
+                # e abre a base p/ baixo, sem donut (topo intacto).
+                # Doses 0,6/1,0/1,4 na folha: 1,4 julgada (base emerge
+                # funda, perfil sem placa); coeficientes ja sao a dose.
+                # MIGRA_V25=0 volta.
+                _v25 = E('MIGRA_V25', 1)
+                _low = np.clip(-d[:,1]/0.040, 0.0, 1.0)
+                d[:,2] += _v25*E('MIGRA_V25_DZ', 0.0196)*_low
+                d[d[:,1] < 0, 1] *= 1 + E('MIGRA_V25_DY', 0.14)*_v25
             elif cmesh == 11:
                 d[:,0] *= (1-v2) + v2*E('MIGRA_BOCA_MORPH_SX', 0.85)
                 d[:,1] *= (1-v2) + v2*E('MIGRA_BOCA_MORPH_SY', 0.75)
