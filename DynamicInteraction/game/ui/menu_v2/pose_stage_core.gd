@@ -3987,7 +3987,15 @@ func _update_patch_lineart() -> void:
 			_patch_lineart.add_child(arc)
 			_patch_lips.append([arc, 0.0, sx])
 		# Fenda central (lineart fina, alarga abrindo).
-		_patch_slit = _patch_dot(0.0012, 0.012, Color(0.48, 0.28, 0.31)) # lineartfino2026-12-23 fenda fina # nadega-morph2-2026-12-23 fenda curta, pele carrega # fenda central com a mesma primitiva afilada
+		# migra-v15: oval roxa no zoom era esta fenda (rx1,2 x2,6 no
+		# pico, tom roxo) cobrindo o interior quente. Fenda estreita/
+		# curta/marrom-rosa; OPEN_VAG_V15=0 reproduz bc2be8e.
+		var _v15 := OS.get_environment("OPEN_VAG_V15") != "0"
+		var _sdose := float(OS.get_environment("OPEN_SLIT_DOSE")) if OS.get_environment("OPEN_SLIT_DOSE") != "" else 1.0
+		if _v15:
+			_patch_slit = _patch_dot(lerpf(0.0012, 0.0007, _sdose), lerpf(0.012, 0.0095, _sdose), Color(0.48, 0.28, 0.31).lerp(Color(0.36, 0.16, 0.15), _sdose))
+		else:
+			_patch_slit = _patch_dot(0.0012, 0.012, Color(0.48, 0.28, 0.31))
 		_patch_slit.position = Vector3(0, -0.002, -0.003)
 		_patch_lineart.add_child(_patch_slit)
 		# Anus do zero: anel pequeno separado acima da entrada,
@@ -4065,7 +4073,7 @@ func _update_patch_lineart() -> void:
 	# residuais2026-12-23: 21 mm soltava os labios em marcas triplas
 	# (opening t2 sumiam atras da banda, ride/amazon crescentes soltos);
 	# 6 mm emoldura o interior preso ao sulco. Meta sobrescreve.
-	var lip_sep := float(get_meta("patch_lip_sep")) if has_meta("patch_lip_sep") else 0.0050 # nadega-beleza6: emoldura sem vao c/ labio estreito; meta 0,006 reproduz
+	var lip_sep := float(get_meta("patch_lip_sep")) if has_meta("patch_lip_sep") else 0.0050 # migra-v15: 0,0035 quebrava sulco abre controlado (7,7<10mm) e ganho era da fenda
 	for entry in _patch_lips:
 		var node := entry[0] as Node3D
 		node.position.x = float(entry[1]) + float(entry[2]) * lip_sep * amt # assimetrica2026-12-23 labios partem com as bandas # labios separam lateralmente, nunca cratera
@@ -4073,11 +4081,11 @@ func _update_patch_lineart() -> void:
 	if _patch_interior != null:
 		# residuais2-2026-12-23: *amt estava no comentario (largura
 		# constante 1,5 fechado); restaurar escala por abertura.
-		_patch_interior.scale.x = 1.0 + (float(get_meta("patch_int_w")) if has_meta("patch_int_w") else 0.25) * amt # residuais2026-12-23: 1,35 lia lingua; residuais2: 0,25 fenda estreita com profundidade, sem oval
+		_patch_interior.scale.x = 1.0 + (float(get_meta("patch_int_w")) if has_meta("patch_int_w") else (0.10 if OS.get_environment("OPEN_VAG_V15") != "0" else 0.25)) * amt # migra-v15 interior nao alarga p/ oval
 		_patch_interior.scale.y = (float(get_meta("patch_int_h")) if has_meta("patch_int_h") else 0.85) * (0.92 + 0.08 * amt) # nadega-beleza6: interior nao pende abaixo dos labios; meta 1,04 reproduz
 		_patch_interior.position.y = 0.007 + (float(get_meta("patch_int_y")) if has_meta("patch_int_y") else 0.0)
 	if _patch_slit != null:
-		_patch_slit.scale.x = 1.0 + 1.60 * amt # fenda acompanha o canal
+		_patch_slit.scale.x = 1.0 + (0.80 if OS.get_environment("OPEN_VAG_V15") != "0" else 1.60) * amt # migra-v15 fenda nao vira oval no pico
 		_patch_slit.visible = contact_open < 0.35 # com haste, quem fecha e a manga
 	_update_vag_sleeve(contact_open)
 
