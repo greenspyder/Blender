@@ -5886,3 +5886,24 @@ xray0,35 opening0,00; testes 7/7 FAILURES0 0 SCRIPT ERROR.
 Residual: disco sem anel, boca ainda pequena/palida, nariz
 fraco, blush contato, franja capacete, sobrancelha fio,
 opening prateleira/garra, xray domo. Sem S25, 0.1 aberto.
+
+v45 cabelo-moldura (2026-12-28, sobre a7e2dd9): maior
+estranho restante da folha alvo x atual = moldura do cabelo
+capacete/cartola, laterais curtas desfiadas. REBUILD_V45=1,0
+devolve laterais descendo retas emoldurando ate a mandibula
+(_side -40mm subida/-10mm estreitamento acumulados); baixar
+topo/picos/cartola abria oval escuro no topo e foi zerado.
+Doses 0,6/1,0/1,4 Godot real reimport; 1,0 julgada. Lucas
+11:10: referencia 3D de formato = a propria Hibana fonte
+neutra (base limpa), boca abrindo/funcionando no jogo; folha
+fonte x atual mesma camera em scratch cabelo-moldura --
+fonte tem laterais longas, rosto mais largo/redondo, olho
+grande; recuperar esse formato sem perder boca/selo/contato/
+baba gradual/peca 110. GLB 39c6554f, gate V45=0 reproduz
+a7e2dd9 37b67543, ZERO=0 reproduz 2225729 65246ee9. Peca
+original max110 funda109,5 media95,2 retirada41,7 lateral
+0,02 shaft_r35,8 dobra90/88,6/2,7; diff neutra1,53 media
+2,41 funda2,32 perfil3,79 retirada4,10 xray1,75 opening0,00.
+Residual: disco sem anel, boca mancha, nariz fraco, blush
+contato, franja capacete, sobrancelha fio, opening
+prateleira/garra, xray domo. Sem S25, 0.1 aberto.

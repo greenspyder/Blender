@@ -13048,6 +13048,16 @@ if E("FACE_ZERO", 1.0):
     # + linha. Nariz alarga leve em geometria. Sem dose de
     # oval. =0 reproduz v43; ZERO=0 reproduz 2225729.
     _v44 = E("REBUILD_V44", 1.0) * (1.0 if _rb148 else 0.0)
+    # v45 (sobre a7e2dd9, folha alvo x atual): maior estranho
+    # restante = moldura do cabelo ainda capacete/cartola --
+    # topo alto em massa, franja serrilhada, laterais curtas
+    # desfiadas; alvo: domo liso rente, franja lisa c/ ponta
+    # central, laterais longas retas ate a mandibula. v42
+    # devolveu so parte (_side ainda +88mm/-48mm acumulados).
+    # v45 devolve mais laterais descendo retas, topo/picos e
+    # cartola traseira descem/estreitam, franja arco liso.
+    # Sem dose de oval. =0 reproduz v44; ZERO=0 reproduz 2225729.
+    _v45 = E("REBUILD_V45", 1.0) * (1.0 if _rb148 else 0.0)
     _z148 = E("FACE_ZERO_Z", 0.0)
     _keys148 = np.array([
         [1540, 14, 58, 26], [1550, 34, 66, 44], [1560, 52, 70, 54],
@@ -14437,17 +14447,18 @@ if E("FACE_ZERO", 1.0):
             + _v37 * (-6.0 * np.exp(-(_ax / 38.0) ** 2) + 2.0 * np.exp(-((_ax - 56.0) / 24.0) ** 2)) \
             + _v38 * (4.0 * np.exp(-(_ax / 36.0) ** 2) + 1.0 * np.exp(-((_ax - 56.0) / 24.0) ** 2)) \
             + _v39 * (-6.0 * np.exp(-(_ax / 40.0) ** 2) + 2.0 * np.exp(-((_ax - 56.0) / 24.0) ** 2)) \
-            + _v42 * (-16.0 * np.exp(-(_ax / 26.0) ** 2) - 6.0 * np.exp(-((_ax - 52.0) / 22.0) ** 2))
+            + _v42 * (-16.0 * np.exp(-(_ax / 26.0) ** 2) - 6.0 * np.exp(-((_ax - 52.0) / 22.0) ** 2)) \
+            + _v45 * (2.0 * np.exp(-(_ax / 30.0) ** 2) + 0.0 * np.exp(-((_ax - 50.0) / 26.0) ** 2))
         _hv[:, 1] += _rb148 * _fringe * _notch
         _side = ss(62.0, 92.0, _ax) \
             * (1.0 - ss(1640.0, 1700.0, _hv[:, 1])) \
             * ss(0.0, 50.0, _hv[:, 2])
-        _hv[:, 1] += _rb148 * _side * (54.0 + 18.0 * _v17 + 14.0 * _v18 + 10.0 * _v19 + 12.0 * _v21 + 8.0 * _v22 + 10.0 * _v23 + 12.0 * _v24 + 8.0 * _v25 + 0.0 * _v26 + 0.0 * _v32 - 58.0 * _v42)
-        _hv[:, 0] -= np.sign(_hv[:, 0]) * _rb148 * _side * (26.4 + 8.0 * _v17 + 6.0 * _v18 + 5.0 * _v19 + 6.0 * _v21 + 4.0 * _v22 + 6.0 * _v23 + 7.0 * _v24 + 4.0 * _v25 + 0.0 * _v26 + 0.0 * _v32 - 14.0 * _v42)
+        _hv[:, 1] += _rb148 * _side * (54.0 + 18.0 * _v17 + 14.0 * _v18 + 10.0 * _v19 + 12.0 * _v21 + 8.0 * _v22 + 10.0 * _v23 + 12.0 * _v24 + 8.0 * _v25 + 0.0 * _v26 + 0.0 * _v32 - 58.0 * _v42 - 40.0 * _v45)
+        _hv[:, 0] -= np.sign(_hv[:, 0]) * _rb148 * _side * (26.4 + 8.0 * _v17 + 6.0 * _v18 + 5.0 * _v19 + 6.0 * _v21 + 4.0 * _v22 + 6.0 * _v23 + 7.0 * _v24 + 4.0 * _v25 + 0.0 * _v26 + 0.0 * _v32 - 14.0 * _v42 - 10.0 * _v45)
         # picos altos do topo (orelha de gato) descem em curva
         _peak = ss(1660.0, 1750.0, _hv[:, 1]) \
             * np.exp(-((_ax - 62.0) / (70.0 + 18.0 * _v17 + 20.0 * _v18)) ** 2)
-        _hv[:, 1] -= _rb148 * _peak * (49.2 + 8.0 * _v17 + 10.0 * _v21 - 6.0 * _v22 + 0.0 * _v26 + 0.0 * _v32)
+        _hv[:, 1] -= _rb148 * _peak * (49.2 + 8.0 * _v17 + 10.0 * _v21 - 6.0 * _v22 + 0.0 * _v26 + 0.0 * _v32 + 0.0 * _v45)
         write_acc(_hp["attributes"]["POSITION"],
                   (_hv / 1000.0).astype("f4"))
         # v17 cartola: massa traseira (prim1, topo plano y1783
@@ -14456,8 +14467,8 @@ if E("FACE_ZERO", 1.0):
         _hp1 = g["meshes"][HAIRF]["primitives"][1]
         _hv1 = acc(_hp1["attributes"]["POSITION"]).astype("f8") * 1000.0
         _top1 = ss(1690.0, 1783.0, _hv1[:, 1])
-        _hv1[:, 1] -= (_v17 * 42.0 + _v18 * 8.0 + _v19 * 10.0 + _v21 * 12.0 - _v22 * 10.0 + _v24 * 14.0 + _v25 * 10.0 + _v26 * 0.0 + _v32 * 0.0) * _top1
-        _hv1[:, 0] *= (1.0 - (0.18 * _v17 + 0.04 * _v18 + 0.05 * _v19 + 0.05 * _v21 + 0.06 * _v24 + 0.04 * _v25 + 0.0 * _v26 + 0.0 * _v32) * _top1)
+        _hv1[:, 1] -= (_v17 * 42.0 + _v18 * 8.0 + _v19 * 10.0 + _v21 * 12.0 - _v22 * 10.0 + _v24 * 14.0 + _v25 * 10.0 + _v26 * 0.0 + _v32 * 0.0 + _v45 * 0.0) * _top1
+        _hv1[:, 0] *= (1.0 - (0.18 * _v17 + 0.04 * _v18 + 0.05 * _v19 + 0.05 * _v21 + 0.06 * _v24 + 0.04 * _v25 + 0.0 * _v26 + 0.0 * _v32 + 0.0 * _v45) * _top1)
         write_acc(_hp1["attributes"]["POSITION"],
                   (_hv1 / 1000.0).astype("f4"))
         # cor limpa: blush difuso sem circulo, linha da boca legivel
