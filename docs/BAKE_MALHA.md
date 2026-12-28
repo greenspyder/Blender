@@ -5440,3 +5440,25 @@ Residual: aba raiz frontal, disco sem anel, boca mancha,
 blush contato, franja capacete c/ mechas na testa,
 sobrancelha ainda diagonal, opening prateleira/garra,
 xray domo. Sem S25, 0.1 aberto.
+
+**REBUILD_ZERO v27 (2026-12-28, sobre 0dbb2f3):** redesenho
+no mesmo bloco unico, dose REBUILD_V27=1,4 julgada na folha
+inteira (0/0,6/1,0/1,4 bakeadas e renderizadas Godot real
+c/ reimport; 0,6/1,0 menores). Olho oval enorme/sobrancelha
+diagonal, terco inferior longo, franja capacete c/ furo,
+boca/nariz mancha: olho recolhe sem fechar, sobrancelha
+achata em arco, mandibula/maca enchem redondas e testa
+recolhe em curva unica, franja centro fecha o furo,
+labios/nariz definem, rosa neutraliza. GLB 0f414134, gate
+dois sentidos cmp limpo (default=final; HF_REBUILD_V27=0
+reproduz 0dbb2f3 755cb63a; HF_REBUILD_ZERO=0 reproduz
+2225729 65246ee9). Peca original sem afinar/encolher,
+entrada max 110: funda 109,5 media 95,2 retirada 41,7
+lateral 0,02 shaft_r 35,8, dobra 90/88,6/2,7. Diff vs base
+neutra 1,42 perfil 1,28 media 2,14 funda 2,06 retirada
+perfil 1,26 xray 0,57 opening 0,00 (%); ciclos c2/c5
+retirada 1,44/2,66 sem acumulo; testes 7/7 exit 0,
+FAILURES 0, 0 SCRIPT ERROR. Ganho modesto mas legivel.
+Residual: aba raiz frontal, disco sem anel, boca mancha,
+blush contato, franja capacete, sobrancelha ainda diagonal,
+opening prateleira/garra, xray domo. Sem S25, 0.1 aberto.
