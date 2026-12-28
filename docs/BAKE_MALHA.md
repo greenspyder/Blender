@@ -5331,3 +5331,23 @@ acumulo; testes 7/7 FAILURES 0, 0 SCRIPT ERROR. Residual:
 aba raiz frontal, disco sem anel, boca mancha, blush
 contato, franja capacete/mancha testa, opening
 prateleira/garra, xray domo. Sem S25, 0.1 aberto.
+
+**REBUILD_ZERO v22 (2026-12-28, sobre e49de17):** redesenho
+no mesmo bloco unico, dose REBUILD_V22=1,4 julgada na folha
+(0,6/1,0 menores). Pera larga segue, franja capacete c/
+mancha de testa, olho fenda brava: maca recolhe forte,
+testa volta, mandibula afunila em curva unica, franja desce
+fechando a mancha, laterais curtas, olho abre maior
+semicerrado, sobrancelha arco calmo, nariz mais definido.
+GLB 0d39e8be, gate dois sentidos cmp limpo (default=final;
+HF_REBUILD_V22=0 reproduz e49de17 71af7419;
+HF_REBUILD_ZERO=0 reproduz 2225729 65246ee9). Peca original
+sem afinar/encolher, entrada max 110: funda 109,5 media
+95,2 retirada 41,7 lateral 0,02 shaft_r 35,8, dobra
+90/88,6/2,7. Diff vs base neutra 1,51 perfil 1,31 media
+5,31 funda 4,99 retirada perfil 2,60 xray 2,69 opening
+0,00 (%); ciclos c2/c5 retirada 1,24/0,81 sem acumulo;
+testes 7/7 FAILURES 0, 0 SCRIPT ERROR. Residual: aba raiz
+frontal, disco sem anel, boca mancha, blush contato,
+franja capacete, opening prateleira/garra, xray domo.
+Sem S25, 0.1 aberto.
