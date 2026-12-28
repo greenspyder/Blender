@@ -3839,6 +3839,16 @@ func _patch_labium(sx: float, half_w: float, half_h: float, bulge: float) -> Mes
 		rose = rose.lerp(Color(0.76, 0.47, 0.42), clampf(dose, 0.0, 1.4) * 0.7)
 		skin = skin.lerp(Color(0.90, 0.66, 0.56), clampf(dose, 0.0, 1.4) * 0.7)
 		half_w *= 1.0 - 0.16 * clampf(dose, 0.0, 1.4)
+	# migra-v20: contorno palido vertical = banda externa unshaded
+	# mais clara que a pele sombreada + arco lineart. Labio vira
+	# sulco sombreado: tom da sombra, alfa some cedo no bordo.
+	# OPEN_LIP_V20=0 reproduz 220b760; OPEN_LIP_V20_DOSE ajusta.
+	var v20 := OS.get_environment("OPEN_LIP_V20") != "0"
+	var dose20 := float(OS.get_environment("OPEN_LIP_V20_DOSE")) if OS.get_environment("OPEN_LIP_V20_DOSE") != "" else 1.0
+	if v20:
+		var k20 := clampf(dose20, 0.0, 1.4)
+		rose = rose.lerp(Color(0.70, 0.42, 0.39), k20 * 0.75)
+		skin = skin.lerp(Color(0.83, 0.55, 0.47), k20 * 0.85)
 	var nv := 33; var nu := 9
 	for j in nv:
 		var v := -1.0 + 2.0 * float(j) / float(nv - 1)
@@ -3852,6 +3862,9 @@ func _patch_labium(sx: float, half_w: float, half_h: float, bulge: float) -> Mes
 			if v16:
 				var fade := smoothstep(0.30, 0.98, u) * clampf(dose, 0.0, 1.4)
 				lc.a = clampf(1.0 - fade, 0.0, 1.0) * (1.0 - ltip * ltip * 0.75 * clampf(dose, 0.0, 1.0))
+			if v20:
+				var fade20 := smoothstep(0.12, 0.72, u) * clampf(dose20, 0.0, 1.4)
+				lc.a *= clampf(1.0 - fade20, 0.0, 1.0) * (1.0 - 0.45 * clampf(dose20, 0.0, 1.0))
 			cols.append(lc)
 	for j in nv - 1:
 		for i in nu - 1:
@@ -3980,6 +3993,12 @@ func _update_patch_lineart() -> void:
 			var ldose := float(OS.get_environment("OPEN_LIP_DOSE")) if OS.get_environment("OPEN_LIP_DOSE") != "" else 1.0
 			rose = rose.lerp(Color(0.72, 0.42, 0.38, 0.45), clampf(ldose, 0.0, 1.4) * 0.8)
 			line = line.lerp(Color(0.82, 0.58, 0.50, 0.30), clampf(ldose, 0.0, 1.4) * 0.8)
+		if OS.get_environment("OPEN_LIP_V20") != "0":
+			# migra-v20: arco/fita internos nao desenham capsula.
+			var d20 := float(OS.get_environment("OPEN_LIP_V20_DOSE")) if OS.get_environment("OPEN_LIP_V20_DOSE") != "" else 1.0
+			var kk := clampf(d20, 0.0, 1.4)
+			rose = rose.lerp(Color(0.66, 0.38, 0.36, 0.22), kk * 0.85)
+			line = line.lerp(Color(0.70, 0.44, 0.40, 0.10), kk * 0.9)
 		var lip_w := float(get_meta("patch_lip_w")) if has_meta("patch_lip_w") else 0.65 # nadega-beleza6: labio estreito, sem ovo; meta 1 reproduz
 		var lip_h := float(get_meta("patch_lip_h")) if has_meta("patch_lip_h") else 0.9
 		# Sulco: canal estreito do vestibulo ao clitoris, fundo escuro.
