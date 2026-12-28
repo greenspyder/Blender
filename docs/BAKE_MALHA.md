@@ -5485,3 +5485,32 @@ Ganho modesto mas legivel, nomeado como tal. Residual: aba
 raiz frontal, disco sem anel, boca mancha, blush contato,
 franja capacete, sobrancelha ainda diagonal, opening
 prateleira/garra, xray domo. Sem S25, 0.1 aberto.
+
+**REBUILD_ZERO v29 (2026-12-28, sobre 29a2f8b):** redesenho
+no mesmo bloco unico, dose REBUILD_V29=1,4 julgada na folha
+inteira (0/0,6/1,0/1,4 bakeadas e renderizadas Godot real
+c/ reimport; 0,6/1,0 menores; passada mais fraca tambem
+renderizada e superada). Sobrancelha c/ pico no centro
+(dentro subiu demais nas rodadas), franja c/ ponta central
+preta, olho-oculos c/ aro branco, mandibula retangular,
+queixo recuado no perfil, boca minuscula (campo labial
+~4 mm), nariz invisivel: dentro da sobrancelha desce e
+fora sobe (arco calmo), franja centro sobe em arco sem
+ponta, olho recolhe sem fechar, terco inferior afunila em
+curva unica c/ maca preservada, queixo ganha frente no
+perfil sem avancar boca/selo, labios alargam, nariz ganha
+relevo/estreita, rosa neutraliza. GLB 35359444, gate dois
+sentidos cmp limpo (default=final; HF_REBUILD_V29=0
+reproduz 29a2f8b 589a7be7; HF_REBUILD_ZERO=0 reproduz
+2225729 65246ee9). Peca original sem afinar/encolher,
+entrada max 110: funda 109,5 media 95,2 retirada 41,7
+lateral 0,02 shaft_r 35,8, dobra 90/88,6/2,7. Diff vs
+base neutra 2,33 perfil 2,18 media 3,43 funda 3,20
+retirada perfil 2,19 xray 1,02 opening 0,00 (%); ciclos
+c2/c5 retirada 1,39/2,25 sem acumulo; testes 7/7 exit 0,
+FAILURES 0, 0 SCRIPT ERROR. Ganho claro mas nao alto
+fechado, nomeado como tal. Residual: aba raiz frontal,
+disco sem anel, boca mancha, nariz fraco de frente,
+blush contato, franja capacete c/ furo no topo, risco
+preto na bochecha de perfil, opening prateleira/garra,
+xray domo. Sem S25, 0.1 aberto.
