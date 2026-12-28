@@ -5214,6 +5214,33 @@ ERROR. Residual: aba raiz frontal, disco sem anel, blush
 contato, franja capacete lateral, opening prateleira/garra,
 xray domo. Sem S25, 0.1 aberto.
 
+
+**REBUILD_ZERO v18 (2026-12-28, sobre 64e0349; rosto
+horroroso local):** desenho unico redesenhado no mesmo bloco
+(dose propria REBUILD_V18=1, nadegas intactas opening diff
+0,00%): mandibula afunila em curva unica c/ maca preservada,
+prateleira do queixo no perfil recolhe, franja M c/ ponta
+central leve e entalhes, laterais mais curtas/afuniladas,
+olho maior, sobrancelha/cilio em arco, dois labios mais
+estreitos/definidos, nariz mais largo c/ sombra lateral,
+blush mais suave. Variantes dose 0,6/1,0/1,4 bakeadas+
+renderizadas Godot real com reimport; 1,0 julgada (0,6 menor,
+1,4 furo na testa/sobrancelha brava; franja subindo e topo
+descendo abriam oval de testa, desacoplado). GLB 7e597d5f,
+gate dois sentidos cmp limpo (default=final;
+HF_REBUILD_V18=0 reproduz 64e0349 ff979597;
+HF_REBUILD_ZERO=0 reproduz 2225729 65246ee9). Peca original
+sem afinar/encolher, entrada max 110: funda 109,5 media
+95,2 retirada 41,7 lateral 0,02 shaft_r 35,8, dobra
+90/88,6/2,7. Diff vs base neutra frente 2,01 perfil 2,63
+media frente 3,27 funda frente 3,00 perfil 3,15 retirada
+3,05/3,08 xray perfil 2,17 opening 0,00 (%); ciclos c2/c5
+retirada 1,39/0,45 sem acumulo; testes 7/7 FAILURES 0, 0
+SCRIPT ERROR. Residual: aba raiz frontal, disco sem anel,
+boca mancha, blush contato, sobrancelha brava, franja
+capacete, opening prateleira/garra, xray domo. Sem S25,
+0.1 aberto.
+
 ## Ambiente canonico do bake/gate (2026-12-28)
 
 Gate byte-identico so vale no ambiente canonico; fora dele
