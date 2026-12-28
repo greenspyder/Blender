@@ -6082,3 +6082,23 @@ lateral 0,11; baba coat c1 0,19/c2 0,36/c5 0,67, fora30s
 -0,24; neutra/opening/peitos diff 0,00%; testes 7/7
 FAILURES 0. Residual: maos palidas opening, xray domo.
 Sem S25, 0.1 aberto.
+
+**MIGRA_V24+SEAL_V24 selo arcos sem anel completo (2026-12-28,
+sobre `abf9bda`):** sonda hide pos-drive provou os arcos =
+`boca_anel` (sem ele somem media/funda/perfil). Raio mediano do
+anel na dose real media 32,5mm/funda 31mm dentro da haste
+34,2/38,7mm = so laterais emergiam; squeeze v22 encolhia a dose
+na haste grossa. Bake: centro do anel desce 4mm, delta radial
+x+10%/y+14%, COLOR_0 satura p/ labio (dose cheia lia donut
+palido). Runtime `SEAL_V24`: dose sobe com a grossura medida,
+coeficiente 0,6 = dose julgada (0,3 fraca, 1,0 donut rosa oval
+rejeitada). Doses bake 0,6/1,0/1,4 + runtime 0/0,3/0,6/1,0
+Godot real reimport; bake 1,0 + runtime julgada. Default GLB
+`82909084`; `MIGRA_V24=0` reproduz `abf9bda`/`599cc2be`
+byte-identico (cmp), `SEAL_V24=0` volta ao squeeze. Funda
+109,6/media 95,3/retirada 41,8, lateral 0,11, peca original/110;
+baba coat c1 0,19/c2 0,36/c5 0,67, fora30s -0,24; rosto/
+opening/peitos diff 0,00%; testes 7/7 FAILURES 0. Residual:
+anel ainda nao e circulo labial perfeito (base coberta pela
+haste/raiz), aresta coxa/labio sombra opening. Sem S25, 0.1
+aberto.

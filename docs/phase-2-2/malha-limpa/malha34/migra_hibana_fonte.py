@@ -174,6 +174,11 @@ for cmesh in (11, 12):
                     # dos labios fonte z138-156 = vao entre labio e
                     # haste; avanca o anel ao plano labial.
                     v[:,2] += E('MIGRA_V4', 1)*E('MIGRA_ANEL_DZ', 0.008)
+                    # MIGRA_V24 selo arcos sem anel completo: centro
+                    # do anel y1590 acima do eixo da haste no plano
+                    # labial = halo em cima, base enterrada. Desce
+                    # o repouso (delta intacto) p/ fechar em volta.
+                    v[:,1] -= E('MIGRA_V24', 1)*E('MIGRA_V24_DY', 0.004)
                 attrs[k] = add_acc(v, 'VEC3')
             elif k in ('NORMAL','COLOR_0'):
                 # MIGRA_V4: COLOR_0 do anel (0,79/0,55/0,51) e dos labios
@@ -189,6 +194,14 @@ for cmesh in (11, 12):
                     f = v4*(E('MIGRA_ANEL_PALE', _pale) if cmesh == 12
                             else E('MIGRA_LIP_PALE', 0.40))
                     v = v*(1-f) + tgt*f
+                    # MIGRA_V24: anel palido lia halo de pele/donut
+                    # quando a dose fecha o topo; satura p/ labio
+                    # p/ o circulo ler selo, nao argola de pele.
+                    if cmesh == 12:
+                        _v24 = E('MIGRA_V24', 1)
+                        _lip = np.array([0.84,0.44,0.42,1.0])[:v.shape[1]]
+                        _f24 = _v24*E('MIGRA_V24_LIP', 0.38)
+                        v = v*(1-_f24) + _lip*_f24
                 attrs[k] = add_acc(v, 'VEC3' if v.shape[1]==3 else 'VEC4')
             elif k == 'JOINTS_0':
                 off = len(binb); raw = np.ascontiguousarray(v, dtype='u1')
@@ -243,6 +256,14 @@ for cmesh in (11, 12):
                 # MIGRA_V7=0 volta.
                 v7 = E('MIGRA_V7', 1)
                 d[:,2] *= 1 - E('MIGRA_V7_DZ', 0.348)*v7
+                # MIGRA_V24: raio mediano do anel na dose real
+                # (media 0,744: 32,5mm; funda 0,679: 31mm) ficava
+                # dentro da haste (34,2/38,7mm) = so arcos laterais
+                # emergiam. Delta radial maior fecha o circulo sem
+                # subir dose da pele/fonte. MIGRA_V24=0 volta.
+                _v24 = E('MIGRA_V24', 1)
+                d[:,0] *= 1 + E('MIGRA_V24_DX', 0.10)*_v24
+                d[:,1] *= 1 + E('MIGRA_V24_DY2', 0.14)*_v24
             elif cmesh == 11:
                 d[:,0] *= (1-v2) + v2*E('MIGRA_BOCA_MORPH_SX', 0.85)
                 d[:,1] *= (1-v2) + v2*E('MIGRA_BOCA_MORPH_SY', 0.75)

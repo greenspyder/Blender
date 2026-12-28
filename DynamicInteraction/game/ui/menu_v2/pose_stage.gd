@@ -2452,6 +2452,21 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			# ANTICIP_V22=0 ou HASTE_DEEP volta ao comportamento.
 			var _v22 := OS.get_environment("ANTICIP_V22") != "0"
 			var _sq := clampf(0.85 * sqrt(0.0342 / maxf(_mouth_shaft_r_m, 0.020)), 0.78, 0.92) if _v22 else 1.0
+			# SEAL_V24 selo arcos sem anel completo: squeeze v22
+			# encolhia a dose justamente na haste grossa e o raio
+			# mediano do anel (31-32,5mm) ficava dentro da peca
+			# (34,2 media/38,7 funda) = so arcos laterais. Dose
+			# sobe com a grossura medida p/ o anel fechar em volta
+			# (cor labial MIGRA_V24 evita halo/donut palido).
+			# SEAL_V24=0 volta ao squeeze v22/v23. Doses na folha
+			# migra-v24: 0,3 arco fraco, 0,6 julgada (topo/lado/
+			# base leem anel sem donut), 1,0 donut rosa oval;
+			# coeficiente 0,6 faz o default 1,0 = dose julgada.
+			var _v24 := float(OS.get_environment("SEAL_V24")) \
+				if OS.get_environment("SEAL_V24") != "" else 1.0
+			if _v24 != 0.0:
+				var _boost := clampf(1.08 * sqrt(maxf(_mouth_shaft_r_m, 0.020) / 0.0342), 0.98, 1.20)
+				_sq = lerpf(_sq, _boost, clampf(_v24, 0.0, 1.4) * 0.6)
 			var deep_dose := float(OS.get_environment("HASTE_DEEP")) \
 				if OS.get_environment("HASTE_DEEP") != "" else _sq # disco-anel5: dose cheia com secao nova emerge anel sem notch; HASTE_DEEP=0.95 volta. disco-anel4 2026-12-27 sobre 76eb932: com SEAL_BOJO=0/EXT_UP=0 a dose 0,95 emerge o anel sem o notch de antes; 0,88/0,92 menores, HASTE_DEEP=0.80 volta. disco-anel2 2026-12-27: anel fonte enterrado a 0,65 (sonda esconder diff media/funda ~0); 0,8 emerge selo sem notch de 0,95, com secao 0,92x1,09/dome0,85. selo-media 2026-12-27: com disco centrado na media, 0,65 encolhe a ponta rosa sob o disco sem apagar o selo da funda (0,75 volta); selo-disco 2026-12-27 sobre c390646: sonda pos-drive notch = lobulo boca.fonte vazando ao lado do disco (sem fonte some, sem anel fica); 0,95 notch vermelho funda, 1,0 pior, 0,65 selo some; 0,75 + EXT_SIDE 24 notch some e selo rosa dos dois lados; 0,95 volta
 			var mouth_dose := clampf(mouth_phys, 0.0, 1.0) * lerpf(1.0,
