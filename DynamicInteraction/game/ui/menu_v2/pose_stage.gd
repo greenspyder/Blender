@@ -889,7 +889,7 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					# EXT_LIFT=0 volta.
 					if along < 0.0:
 						var _el_env := _e_el
-						var _el := float(_el_env) if _el_env != "" else 0.10
+						var _el := float(_el_env) if _el_env != "" else 0.32 # migra-v6: boca migrada, lift 0,32 descobre base do anel da aba da raiz sem afinar; 0,25 menor, 0,4 haste sobe demais, EXT_LIFT=0.10 volta
 						center += upv * _el * (-along) * _ew
 				# Mecanismo secao (massa34-mecanismo 2026-12-23):
 				# sonda bins: secao no selo mede 52x68 mm (oval
