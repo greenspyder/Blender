@@ -670,6 +670,9 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 	var _e_rot := OS.get_environment("SEC_ROT")
 	var _e_show_root := OS.get_environment("SHOW_ROOT") == "1"
 	var _e_bh := OS.get_environment("BALL_HIDE")
+	var _e_cut := OS.get_environment("ROOT_CUT_MM")
+	var _e_clamp := OS.get_environment("ROOT_CLAMP_MM")
+	var _e_clampk := OS.get_environment("ROOT_CLAMP_K")
 	var max_mm := 0.0
 	var _bins := {}
 	for node in _penis.find_children("*", "MeshInstance3D", true, false):
@@ -734,6 +737,8 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 				continue
 			var per := bones.size() / src.size()
 			var outv := src.duplicate()
+			var alongs := PackedFloat32Array()
+			alongs.resize(src.size())
 			var outn: PackedVector3Array = (spack["n"] as PackedVector3Array).duplicate()
 			var is_ball: PackedByteArray = spack["ball"]
 			var dom_arr: PackedInt32Array = spack["dom"]
@@ -743,6 +748,7 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 				var world := _blow_skin_one(src[vi], bones, weights, per, vi, xf)
 				var rel: Vector3 = world - origin
 				var along := rel.dot(axis)
+				alongs[vi] = along
 				var dom: int = dom_arr[vi]
 				if _e_probe and canal_depth > 0.09:
 					var _bk := int(floor(along / 0.01))
@@ -821,6 +827,14 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					var _ew := deep * smoothstep(0.0, -0.030, along)
 					if along < 0.0:
 						center += axis * along * (_rs - 1.0) * _ew
+					# residual-donos: leque da raiz (triangulos longos
+					# along -90..-160) lia aba cobrindo metade do
+					# rosto frontal; contato recolhe so o leque
+					# alem do plano, secao/haste intactas.
+					var _cl := (float(_e_clamp) if _e_clamp != "" else 45.0) / 1000.0
+					var _clk := float(_e_clampk) if _e_clampk != "" else 0.85
+					if along < -_cl:
+						center += axis * (-_cl - along) * _clk * deep
 					# Centro da secao no plano do selo (2026-12-23
 					# selo-toco): SEALFRAME funda side -8,5 mm -- o
 					# centro labial e o da secao nao coincidem e o
@@ -848,10 +862,10 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					# frontal, cunha 3/4). Contato centra o
 					# EXTENT no labio. EXT_SIDE_MM=0 volta.
 					var _es_env := _e_es
-					var _es := (float(_es_env) if _es_env != "" else 12.0) / 1000.0 # peca-continua: offset 28/32 deslocava secao e ponta p/ cima; 12/14 centra sem desprender
+					var _es := (float(_es_env) if _es_env != "" else 0.0) / 1000.0 # residual-donos: EXT 12/14 subia secao p/ olho/nariz; 0 centra no labio, EXT_SIDE_MM=12 volta
 					center -= side * _es * _cw
 					var _eu_env := _e_eu
-					var _eu := (float(_eu_env) if _eu_env != "" else 14.0) / 1000.0 # peca-continua (ver EXT_SIDE)
+					var _eu := (float(_eu_env) if _eu_env != "" else 0.0) / 1000.0 # residual-donos (ver EXT_SIDE); EXT_UP_MM=14 volta
 					center += upv * _eu * _cw
 					# SEC_IN tambem centra o extent no plato inserido
 					# (o _cw antigo morre 20 mm dentro e a secao oval
@@ -948,7 +962,9 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 						# Massa 3/4: triangulos mistos balls+haste (rmax
 						# 84-104 mm do eixo) formavam lamina marrom sobre
 						# boca/queixo; all-balls escondido nao bastava.
-						if _nb < _bh:
+						var _cut := (float(_e_cut) if _e_cut != "" else 0.0) / 1000.0
+						var _root_far := _cut > 0.0 and (alongs[ia] < -_cut or alongs[ib] < -_cut or alongs[ic] < -_cut)
+						if _nb < _bh and not _root_far:
 							nidx.append(ia)
 							nidx.append(ib)
 							nidx.append(ic)

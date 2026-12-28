@@ -5775,3 +5775,23 @@ nomeado como tal. Residual: aba raiz frontal, disco sem anel,
 boca ainda mancha, nariz fraco de frente, blush contato,
 franja capacete c/ furo no topo, sobrancelha fio, opening
 prateleira/garra, xray domo. Sem S25, 0.1 aberto.
+
+v40 residual-donos (2026-12-28, sobre cf34c7d, sem dose de
+oval): aba raiz/disco era EXT_SIDE/UP 12/14 subindo a secao
+original p/ olho/nariz + leque da raiz; EXT 0/0 centra o
+disco sob os labios (olhos livres media/funda), ROOT_CLAMP
+45mm/k0,85 recolhe leque alem do plano sem afinar secao.
+Cap 38/42, lift0,35, gather0, EXT20 e ROOT_CUT 70/90
+renderizados e rejeitados (quase iguais/pior/hollow).
+Cap de escalpo assado REBUILD_V40=1,0 (pele y1672-1692 sob
+franja -> cor cabelo) fecha furo claro do topo sem mover
+franja. GLB 0700c15b, gate cmp limpo (default=final;
+HF_REBUILD_V40=0 reproduz cf34c7d e8d26871; ZERO=0
+reproduz 2225729 65246ee9). Peca original entrada max110
+funda109,5 media95,2 retirada41,7 lateral0,02 shaft_r35,8
+dobra90/88,6/2,7. Diff media frente5,69 funda6,32 perfil
+4,95 retirada0,98 xray7,38 opening0,00 (%). Testes7/7.
+Residual: aba/espinho raiz menor, disco sem anel completo,
+boca mancha, nariz fraco, blush contato, franja capacete,
+sobrancelha fio, opening prateleira/garra, xray domo.
+Sem S25, 0.1 aberto.

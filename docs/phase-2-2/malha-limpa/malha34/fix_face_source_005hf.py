@@ -13007,6 +13007,10 @@ if E("FACE_ZERO", 1.0):
     # nariz recolhe/estreita, labios/linha definem, rosa
     # neutraliza. =0 reproduz v38; ZERO=0 reproduz 2225729.
     _v39 = E("REBUILD_V39", 1.0) * (1.0 if _rb148 else 0.0)
+    # v40 residual-donos: cap de escalpo assado sob a franja
+    # (furo claro no topo lia pele); sem dose de oval.
+    # =0 reproduz v39; ZERO=0 reproduz 2225729.
+    _v40 = E("REBUILD_V40", 1.0) * (1.0 if _rb148 else 0.0)
     _z148 = E("FACE_ZERO_Z", 0.0)
     _keys148 = np.array([
         [1540, 14, 58, 26], [1550, 34, 66, 44], [1560, 52, 70, 54],
@@ -14470,6 +14474,15 @@ if E("FACE_ZERO", 1.0):
             _mix = np.clip((0.22 * _v17 + 0.18 * _v18 + 0.22 * _v19 + 0.25 * _v20 + 0.15 * _v21) * _bl17, 0.0, 0.42 + 0.13 * min(_v20, 1.0))
             _sc[:, :3] = _sc[:, :3] * (1.0 - _mix[:, None]) \
                 + np.array([0.99, 0.86, 0.80]) * _mix[:, None]
+            # v40 cap escalpo: pele sob a franja/topo escurece
+            # p/ cor de cabelo, furo da franja fecha sem mover
+            # franja (canal de mecha abria testa, teto v26).
+            _cap40 = ss(1672.0, 1692.0, _sv[:, 1]) \
+                * ss(20.0, 55.0, _sv[:, 2]) \
+                * (1.0 - ss(48.0, 68.0, np.abs(_sv[:, 0])))
+            _mix = np.clip(_v40 * _cap40, 0.0, 1.0)
+            _sc[:, :3] = _sc[:, :3] * (1.0 - _mix[:, None]) \
+                + np.array([0.04, 0.04, 0.08]) * _mix[:, None]
             write_acc(_sp["attributes"]["COLOR_0"],
                       np.clip(_sc, 0.0, 1.0).astype("f4"))
         # v15 olho: fenda fechada -> olho maior/visivel semicerrado
