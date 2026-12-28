@@ -5727,8 +5727,16 @@ func _tint_hand_vertex_color() -> void:
 		for si in mesh.get_surface_count():
 			var arrays: Array = mesh.surface_get_arrays(si)
 			var mat := mesh.surface_get_material(si)
-			if mat != null and String(mat.resource_name) == "skin.001" and arrays[Mesh.ARRAY_COLOR] != null:
-				var colors: PackedColorArray = (arrays[Mesh.ARRAY_COLOR] as PackedColorArray).duplicate()
+			if mat != null and String(mat.resource_name) == "skin.001":
+				# Migracao Hibana fonte: importador descarta COLOR_0 da
+				# skin, tint era no-op e maos seguiam palidas no opening.
+				# Recria branco; sulco/AO leem e multiplicam depois.
+				var colors := PackedColorArray()
+				if arrays[Mesh.ARRAY_COLOR] != null:
+					colors = (arrays[Mesh.ARRAY_COLOR] as PackedColorArray).duplicate()
+				else:
+					colors.resize((arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size())
+					colors.fill(Color.WHITE)
 				var bidx: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
 				var bw: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
 				var nv := colors.size()
