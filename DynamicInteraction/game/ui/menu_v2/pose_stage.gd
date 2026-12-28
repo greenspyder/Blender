@@ -2461,12 +2461,23 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			# proximidade medida (sensor) x grossura original;
 			# velocidade ja entra no prox via tempo-ate-contato
 			# da fisica. Fora do eixo prox=0 e nao abre no vazio.
+			# ANTICIP_V23: teto pele 0,22 travava a abertura na
+			# aproximacao (so o anel abria, labio ficava fenda);
+			# antes do contato pele acompanha prox, em contato
+			# volta 0,22. Dose sobe teto 0,65->0,80.
+			var _v23 := float(OS.get_environment("ANTICIP_V23")) \
+				if OS.get_environment("ANTICIP_V23") != "" else 1.0
+			var _pele_cap := 0.22
 			if _v22 and float(_canal_state.get("depth", 0.0)) <= 0.005:
 				var _gain := float(OS.get_environment("ANTICIP_V22")) if OS.get_environment("ANTICIP_V22") != "" else 1.0
 				var _prox := float(_mouth_sensor.get("prox", 0.0))
-				mouth_dose = maxf(mouth_dose, clampf(_prox * 1.9 * _gain, 0.0, 0.65))
+				mouth_dose = maxf(mouth_dose, clampf(_prox
+					* lerpf(1.9, 3.2, clampf(_v23, 0.0, 1.4)) * _gain,
+					0.0, lerpf(0.65, 0.85, clampf(_v23, 0.0, 1.4))))
+				_pele_cap = lerpf(0.22, 0.22 + 0.55 * clampf(_prox * 2.6, 0.0, 1.0),
+					clampf(_v23, 0.0, 1.4))
 			_expr.apply(_expr_sinais, mouth_dose, contato_lid,
-				contato_bochecha)
+				contato_bochecha, _pele_cap)
 		# 0.0.5fg sonda: fio rosa vertical na bochecha era o
 		# arco lateral do LipRing; com a fenda/bolsa na fonte
 		# o anel sai e o selo e a propria boca.

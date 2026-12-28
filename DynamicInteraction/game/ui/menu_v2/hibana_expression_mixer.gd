@@ -204,7 +204,8 @@ func step(delta: float) -> Dictionary:
 ## de contato (mouth_phys): o resultado nunca fica abaixo dele.
 ## Retorna o valor final gravado, ou -1 se bind() não achou o morph.
 func apply(sinais: Dictionary, contato_boca_abre: float = -1.0,
-		contato_lid: float = -1.0, contato_bochecha: float = -1.0) -> float:
+		contato_lid: float = -1.0, contato_bochecha: float = -1.0,
+		pele_cap: float = 0.22) -> float:
 	# Bochecha de contato (2026-12-22): morph na fonte dirigido pela
 	# profundidade/contato da pose (quem chama calcula), nunca por
 	# fase autorada. Sem sinal de expressao p/ bochecha: contato manda
@@ -250,7 +251,12 @@ func apply(sinais: Dictionary, contato_boca_abre: float = -1.0,
 		# (aperture/60 do contact_physics); x1,15 poe a margem
 		# molhada no raio da haste nas duas fases sem somar
 		# boca_abre (somar rasga). Alvo do morph = selo real.
-		var haste_w := clampf(contato_boca_abre * 1.15, 0.0, 1.0)
+		# ANTICIP_V23: x1,15 desfazia o squeeze v22 (0,85x1,15=0,98
+		# na media = donut alem da haste); dose 1,0 baixa p/ x1,0.
+		var _v23 := float(OS.get_environment("ANTICIP_V23")) \
+			if OS.get_environment("ANTICIP_V23") != "" else 1.0
+		var haste_w := clampf(contato_boca_abre * lerpf(1.15, 1.0,
+			clampf(_v23, 0.0, 1.4)), 0.0, 1.0)
 		for par in _haste_mis:
 			(par[0] as MeshInstance3D).set_blend_shape_value(int(par[1]), haste_w)
 	for par in _boca_mis:
@@ -263,7 +269,7 @@ func apply(sinais: Dictionary, contato_boca_abre: float = -1.0,
 		if haste_on and not bool(par[2]):
 			dose = expr
 		elif bool(par[2]) and contato_boca_abre >= 0.0:
-			dose = minf(final, 0.22)
+			dose = minf(final, pele_cap)
 		(par[0] as MeshInstance3D).set_blend_shape_value(int(par[1]), dose)
 	return final
 
