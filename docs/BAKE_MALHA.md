@@ -6119,3 +6119,17 @@ c5 0,67, fora30s -0,24; opening diff 0,000%; testes 7/7
 FAILURES 0. Residual: anel ainda nao e circulo perfeito (base
 parcial na media), aresta coxa/labio sombra opening. Sem S25,
 0.1 aberto.
+
+**SEAL_V26 base parcial na media (2026-12-28, sobre `079a65e`):**
+runtime, GLB intocado `cf0e0280`. Clamp15/lift0,42 sem ganho
+visivel; dose do selo 1,15/1,25/1,4 na folha Godot real:
+1,25 fecha topo/base do anel na media/funda sem donut grosso
+(1,4 donut), retirada/perfil iguais. Coeficiente 0,6->0,75
+(default = dose 1,25); `SEAL_V24=0,8` volta a dose v24/v25
+(gate diff vs base <=0,18% jitter), `SEAL_V24=0` squeeze.
+Funda 109,6/media 95,3/retirada 41,8, lateral 0,11, peca
+original/110; baba coat c1 0,19/c2 0,36/c5 0,67, fora30s
+-0,24; opening/rosto diff 0,000%; testes 7/7 FAILURES 0.
+Residual: anel ainda nao e circulo perfeito (base esquerda
+coberta pelo toco), aresta coxa/labio sombra opening.
+Sem S25, 0.1 aberto.
