@@ -5987,3 +5987,19 @@ Funda 109,6/media 95,3/retirada 41,8, lateral 0,11; baba
 coat c1 0,19/c2 0,36/c5 0,67, fora 30s -0,24; opening/
 peitos diff 0,00%. Residual: anel ainda oval rosa, boca
 mancha, maos palidas opening, xray domo. Sem S25, 0.1 aberto.
+
+**MIGRA_V4 selo/anel/boca (2026-12-28, sobre `4fb1736`, Lucas
+13:11 boca nao selando):** dono: morph do anel abria pra cima
+(centro y1598 vs labio y1580, 77x70mm, x+5,5) = oval rosa acima
+da haste com vao; anel z107-118 atras dos labios z138-156.
+Topo do morph recolhe x0,55/base desce x1,10, recentra
+x-5,5mm, avanca z+8mm (z+24 virou placa branca no perfil,
+rejeitado), COLOR_0 anel/labios dessaturado, labio fonte com
+linha central em vez de mancha plana. Doses 0,6/1,0/1,4 Godot
+real reimport; 1,0 julgada (1,4 anel pequeno/palido). Default
+GLB `edfe17d5`; `MIGRA_V4=0` reproduz `4fb1736`/`8676f867`
+byte-identico. Funda 109,6/media 95,3/retirada 41,8, lateral
+0,11; baba coat c1 0,19/c2 0,36/c5 0,67, fora30s -0,24;
+opening/peitos diff 0,00%; testes 7/7 FAILURES 0. Residual:
+selo ainda nao anel labial completo, maos palidas opening,
+xray domo. Sem S25, 0.1 aberto.

@@ -157,8 +157,26 @@ for cmesh in (11, 12):
             v = acc(cg, cbin, ai)
             if k == 'POSITION':
                 v = v.copy(); v[:,0] *= SX; v[:,1] = 1.586 + (v[:,1]-1.586)*SY + DY; v[:,2] += DZ
+                # MIGRA_V4: anel cheio centrado x+5,5mm (77mm) lia oval
+                # rosa deslocado do selo; recentra na boca sem estreitar.
+                if cmesh == 12:
+                    v[:,0] -= E('MIGRA_V4', 1)*E('MIGRA_ANEL_DX', 0.0055)
+                    # Lucas 13:11 boca nao selando: anel z107-118 atras
+                    # dos labios fonte z138-156 = vao entre labio e
+                    # haste; avanca o anel ao plano labial.
+                    v[:,2] += E('MIGRA_V4', 1)*E('MIGRA_ANEL_DZ', 0.008)
                 attrs[k] = add_acc(v, 'VEC3')
             elif k in ('NORMAL','COLOR_0'):
+                # MIGRA_V4: COLOR_0 do anel (0,79/0,55/0,51) e dos labios
+                # da boca.fonte saturados contra pele creme = oval rosa;
+                # dessatura pra tom de pele/labio palido, forma intacta.
+                v4 = E('MIGRA_V4', 1)
+                if k == 'COLOR_0' and v4:
+                    tgt = np.array([0.99,0.90,0.85,1.0]) if cmesh == 12 \
+                        else np.array([0.96,0.72,0.66,1.0])
+                    f = v4*(E('MIGRA_ANEL_PALE', 0.35) if cmesh == 12
+                            else E('MIGRA_LIP_PALE', 0.40))
+                    v = v*(1-f) + tgt*f
                 attrs[k] = add_acc(v, 'VEC3' if v.shape[1]==3 else 'VEC4')
             elif k == 'JOINTS_0':
                 off = len(binb); raw = np.ascontiguousarray(v, dtype='u1')
@@ -184,6 +202,12 @@ for cmesh in (11, 12):
                 v3 = E('MIGRA_V3', 1)
                 d[:,0] *= (1-v2) + v2*E('MIGRA_ANEL_SX', 0.55-0.21*v3)
                 d[:,1] *= (1-v2) + v2*E('MIGRA_ANEL_SY', 0.82+0.40*v3)
+                # MIGRA_V4 selo: morph abria pra cima (centro y1598 vs
+                # labio y1580) = oval acima da haste com vao em cima;
+                # topo recolhe, base desce, centro volta ao labio.
+                v4 = E('MIGRA_V4', 1)
+                d[d[:,1] > 0, 1] *= 1 - 0.45*v4
+                d[d[:,1] < 0, 1] *= 1 + 0.10*v4
             elif cmesh == 11:
                 d[:,0] *= (1-v2) + v2*E('MIGRA_BOCA_MORPH_SX', 0.85)
                 d[:,1] *= (1-v2) + v2*E('MIGRA_BOCA_MORPH_SY', 0.75)
@@ -240,7 +264,20 @@ if E('MIGRA_V2', 1):
         return base*(1-bs*bl[:,None]) + pink*(bs*bl[:,None])
     paint(7, 0, face_col)
     paint(7, 11, lambda p: np.tile(np.array([0.95,0.83,0.78,1.0]), (len(p),1)))
-    paint(7, 8, lambda p: np.tile(np.array([0.94,0.62,0.58,1.0]), (len(p),1)))
+    def lip_col(pos):
+        # MIGRA_V4: labio fonte pintado rosa plano 50x11mm = boca
+        # mancha no neutro; linha central escura + bordas pele.
+        v4 = E('MIGRA_V4', 1)
+        flat = np.tile(np.array([0.94,0.62,0.58,1.0]), (len(pos),1))
+        if not v4:
+            return flat
+        line = np.exp(-0.5*((pos[:,1]-1.5805)/0.0018)**2)
+        edge = smooth(0.016, 0.025, np.abs(pos[:,0]))
+        col = np.tile(np.array([0.97,0.78,0.72,1.0]), (len(pos),1))
+        col = col*(1-0.75*line[:,None]) + np.array([0.72,0.38,0.36,1.0])*(0.75*line[:,None])
+        col = col*(1-0.8*edge[:,None]) + np.array([0.99,0.91,0.86,1.0])*(0.8*edge[:,None])
+        return flat*(1-v4) + col*v4
+    paint(7, 8, lip_col)
     paint(7, 9, lambda p: np.ones((len(p),4)))
     print("face color ok")
     # Olho verde claro na esclera (Lucas): texturas emit_eye_white/
