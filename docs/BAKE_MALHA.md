@@ -5936,3 +5936,16 @@ testes 7/7 FAILURES0 0 SCRIPT ERROR. Residual: ainda longe
 da fonte (cabelo preto curto, olho marrom pequeno), disco
 sem anel, boca mancha, franja capacete, opening prateleira/
 garra, xray domo. Sem S25, 0.1 aberto.
+
+**MIGRACAO HIBANA FONTE (2026-12-28, ordem de Lucas):** etapa final
+`migra_hibana_fonte.py` no fim do bake: forma da `hibana.base.glb`
+intacta (rosto/cabelo longo/peitos/opening da fonte) + funcional
+transplantado do GLB pre-migracao (boca.fonte/anel DZ48/SX1,95/DY5
+julgados na folha, morphs cabeca/nadega/opening por NN, delta de
+repouso peito H16/nadega mascarado, cabelo preto/olho marrom).
+Garganta/canal/selo/baba gradual sao runtime e portam. Default
+`a73a54ee`; `HF_MIGRA=0` reproduz `ad4d319`/`ce271e55`
+byte-identico. Medidas funda 109,6/media 95,3/retirada 41,8,
+lateral 0,11, testes 7/7, baba coat c1 0,19/c2 0,36/c5 0,67.
+Residual: placa de cabelo longo no perfil blow, boca oval larga,
+selo sem anel completo, opening maos palidas.

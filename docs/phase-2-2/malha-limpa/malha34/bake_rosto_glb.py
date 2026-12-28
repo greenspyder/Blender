@@ -3793,3 +3793,16 @@ if E('WAIST_ARC', 1):
 
 _canon_minmax(OUT)
 
+
+# MIGRACAO HIBANA FONTE (2026-12-28, ordem de Lucas: migrar de verdade
+# pro modelo da Hibana e adicionar o que falta). Etapa final: forma da
+# fonte intacta + funcional transplantado do GLB pre-migracao
+# (boca.fonte/anel, morphs cabeca/nadega/opening, delta peito H16/
+# nadega). HF_MIGRA=0 reproduz o GLB anterior (ad4d319/ce271e55).
+if float(os.environ.get('HF_MIGRA', 1)):
+    import subprocess as _sp
+    _migra = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                          'migra_hibana_fonte.py')
+    _env = dict(os.environ); _env['MIGRA_CUR'] = os.path.abspath(OUT)
+    _sp.run([sys.executable, _migra, os.path.abspath(OUT)], env=_env, check=True)
+    _canon_minmax(OUT)
