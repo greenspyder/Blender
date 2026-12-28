@@ -13037,6 +13037,17 @@ if E("FACE_ZERO", 1.0):
     # repintada nas coordenadas finais. Sem dose de oval.
     # =0 reproduz v42; ZERO=0 reproduz 2225729.
     _v43 = E("REBUILD_V43", 1.0) * (1.0 if _rb148 else 0.0)
+    # v44 (sobre 94c863b, folha alvo x atual): proxima maior
+    # diferenca = nariz/boca fundidos numa mascara rosa e
+    # blush faixa no contato. Causa: pintura COLOR_0
+    # acumulada (blush/nariz/labio fortes na base + dezenas
+    # de neutralizacoes parciais). v44 repinta a zona frontal
+    # num desenho unico: pele limpa, blush oval lateral sob
+    # o olho, nariz pequeno (ponta/narinas/sombra lateral),
+    # faixa de pele entre nariz e boca, dois labios estreitos
+    # + linha. Nariz alarga leve em geometria. Sem dose de
+    # oval. =0 reproduz v43; ZERO=0 reproduz 2225729.
+    _v44 = E("REBUILD_V44", 1.0) * (1.0 if _rb148 else 0.0)
     _z148 = E("FACE_ZERO_Z", 0.0)
     _keys148 = np.array([
         [1540, 14, 58, 26], [1550, 34, 66, 44], [1560, 52, 70, 54],
@@ -13364,10 +13375,10 @@ if E("FACE_ZERO", 1.0):
             _fr = max(_c, 0.0) ** 1.5
             # nariz, labio, queixo, maca: bojos suaves na superficie
             _z += _fr * (13.0 + 4.0 * _f149 + 3.5 * _f151 + 2.0 * _f153) \
-                * (1.0 - 0.35 * _v17 - 0.10 * _v18 - 0.15 * _v19 + 0.25 * _v20 + 0.35 * _v21 + 0.20 * _v22 - 0.38 * _v24 - 0.18 * _v25 - 0.12 * _v26 - 0.10 * _v27 - 0.12 * _v28  + 0.30 * _v29 + 0.20 * _v30 - 0.25 * _v31 - 0.20 * _v32 + 0.15 * _v33 - 0.10 * _v34 + 0.15 * _v35 - 0.15 * _v36 + 0.10 * _v37 + 0.12 * _v38 - 0.10 * _v39) \
+                * (1.0 - 0.35 * _v17 - 0.10 * _v18 - 0.15 * _v19 + 0.25 * _v20 + 0.35 * _v21 + 0.20 * _v22 - 0.38 * _v24 - 0.18 * _v25 - 0.12 * _v26 - 0.10 * _v27 - 0.12 * _v28  + 0.30 * _v29 + 0.20 * _v30 - 0.25 * _v31 - 0.20 * _v32 + 0.15 * _v33 - 0.10 * _v34 + 0.15 * _v35 - 0.15 * _v36 + 0.10 * _v37 + 0.12 * _v38 - 0.10 * _v39 + 0.10 * _v44) \
                 * math.exp(-((_y - 1614) / (13.0 - 3.5 * _f151)) ** 2) \
                 * math.exp(-(_x / (10.0 - _f149 - 1.8 * _f151
-                                   + 2.5 * _v17 + 2.0 * _v18 + 2.0 * _v19 - 2.0 * _v20 - 1.5 * _v21 - 1.0 * _v22 + 2.5 * _v24 + 2.0 * _v25 + 1.5 * _v26 + 1.0 * _v27 + 1.2 * _v28 - 3.0 * _v29 - 2.5 * _v30 - 2.0 * _v31 - 1.5 * _v32 - 1.0 * _v33 + 1.5 * _v34 - 2.0 * _v35 + 1.0 * _v36 - 1.0 * _v37 - 1.0 * _v38 - 1.0 * _v39)) ** 2)
+                                   + 2.5 * _v17 + 2.0 * _v18 + 2.0 * _v19 - 2.0 * _v20 - 1.5 * _v21 - 1.0 * _v22 + 2.5 * _v24 + 2.0 * _v25 + 1.5 * _v26 + 1.0 * _v27 + 1.2 * _v28 - 3.0 * _v29 - 2.5 * _v30 - 2.0 * _v31 - 1.5 * _v32 - 1.0 * _v33 + 1.5 * _v34 - 2.0 * _v35 + 1.0 * _v36 - 1.0 * _v37 - 1.0 * _v38 - 1.0 * _v39 + 3.0 * _v44)) ** 2)
             _z += _fr * (_f149 * 1.5 + _f151 * 0.7) \
                 * math.exp(-((_y - (1606 + 1.0 * _f151)) / (7.0 - 1.5 * _f151)) ** 2) \
                 * math.exp(-((abs(_x) - (13.0 - 3.5 * _f151)) / (6.0 - 1.5 * _f151)) ** 2)
@@ -14519,6 +14530,45 @@ if E("FACE_ZERO", 1.0):
             _mix = np.clip(0.40 * _v43 * _gap43, 0.0, 0.40)
             _sc[:, :3] = _sc[:, :3] * (1.0 - _mix[:, None]) \
                 + np.array([0.98, 0.84, 0.78]) * _mix[:, None]
+            if _v44:
+                # v44 repintura unica da zona frontal (ver _v44)
+                _d44 = min(_v44, 1.4)
+                _ks44 = 0.7 + 0.3 * _d44
+                _zone44 = _front * ss(1558.0, 1572.0, _sv[:, 1]) \
+                    * (1.0 - ss(1636.0, 1650.0, _sv[:, 1])) \
+                    * (1.0 - ss(68.0, 82.0, np.abs(_sv[:, 0])))
+                _new44 = np.tile(np.array([0.985, 0.885, 0.845]),
+                                 (len(_sv), 1))
+                for _cx44, _rx44, _cy44, _ry44, _k44, _col44 in (
+                        (40.0, 19.0, 1617.0, 9.5, 0.32,
+                         [1.0, 0.58, 0.58]),
+                        (10.5, 3.0, 1612.0, 10.0, 0.18,
+                         [0.86, 0.66, 0.60]),
+                        (0.0, 4.0, 1613.0, 3.0, 0.35,
+                         [1.0, 0.88, 0.80]),
+                        (5.5, 2.4, 1606.5, 2.0, 0.50,
+                         [0.66, 0.40, 0.38]),
+                        (0.0, 8.0, 1603.0, 2.0, 0.15,
+                         [0.88, 0.68, 0.62]),
+                        (0.0, 13.0, 1592.0, 3.2, 0.55,
+                         [0.93, 0.50, 0.52]),
+                        (0.0, 12.0, 1580.0, 4.2, 0.60,
+                         [0.95, 0.55, 0.55]),
+                        (0.0, 14.5, 1586.3, 2.0, 0.85,
+                         [0.45, 0.16, 0.22]),
+                        (0.0, 10.0, 1572.0, 3.0, 0.10,
+                         [0.90, 0.72, 0.66])):
+                    _f44 = np.exp(
+                        -(((np.abs(_sv[:, 0]) - _cx44) / _rx44) ** 2
+                          + ((_sv[:, 1] - _cy44) / _ry44) ** 2))
+                    _m44 = np.clip(_k44 * _ks44 * _f44, 0.0, 0.85)
+                    _new44 = _new44 * (1.0 - _m44[:, None]) \
+                        + np.array(_col44) * _m44[:, None]
+                _m44 = np.clip(_v44, 0.0, 1.0) * _zone44
+                _sc[:, :3] = _sc[:, :3] * (1.0 - _m44[:, None]) \
+                    + _new44 * _m44[:, None]
+                print("REBUILD_V44 nose mouth blush repaint dose",
+                      _v44)
             # v40 cap escalpo: pele sob a franja/topo escurece
             # p/ cor de cabelo, furo da franja fecha sem mover
             # franja (canal de mecha abria testa, teto v26).

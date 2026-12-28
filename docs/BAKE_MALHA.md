@@ -5864,3 +5864,25 @@ opening0,00; testes 7/7 FAILURES0 0 SCRIPT ERROR. Residual:
 disco sem anel, boca mancha, nariz ainda fraco, blush
 contato, franja capacete, sobrancelha fio, opening
 prateleira/garra, xray domo. Sem S25, 0.1 aberto.
+
+v44 nariz-boca-blush (2026-12-28, sobre 94c863b): proxima
+maior diferenca da folha alvo x atual = nariz/boca fundidos
+numa mascara rosa e blush faixa no contato (pintura COLOR_0
+acumulada + neutralizacoes parciais). REBUILD_V44=1,0
+repinta a zona frontal num desenho unico: pele limpa,
+blush oval lateral sob o olho (|x|40/y1617), nariz pequeno
+(ponta/narinas/sombra lateral, alarga leve em geometria),
+faixa de pele entre nariz e boca, dois labios estreitos +
+linha forte. Doses 0,6/1,0/1,4 bakeadas/renderizadas Godot
+real reimport; 1,0 julgada (0,6 menor, 1,4 blush mascara
+voltando). GLB 37b67543, gate dois sentidos cmp limpo
+(default=final; HF_REBUILD_V44=0 reproduz 94c863b d9a83584;
+ZERO=0 reproduz 2225729 65246ee9). Baba gradual preservada
+no loop (coat retirada c1 0,19 c2 0,36 c5 0,67), ciclos sem
+acumulo. Peca original entrada max110 funda109,5 media95,2
+retirada41,7 lateral0,02 shaft_r35,8 dobra90/88,6/2,7;
+diff neutra1,65 media1,60 funda1,50 perfil0,74 retirada0,53
+xray0,35 opening0,00; testes 7/7 FAILURES0 0 SCRIPT ERROR.
+Residual: disco sem anel, boca ainda pequena/palida, nariz
+fraco, blush contato, franja capacete, sobrancelha fio,
+opening prateleira/garra, xray domo. Sem S25, 0.1 aberto.
