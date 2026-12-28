@@ -5189,6 +5189,31 @@ camera blow, aba raiz frontal, disco sem anel, boca mancha,
 blush contato, opening prateleira/garra, xray domo.
 Sem S25, 0.1 aberto.
 
+**REBUILD_ZERO v17 (2026-12-28, sobre c7fdc1e; rosto
+horroroso local):** desenho unico redesenhado no mesmo bloco
+(dose propria REBUILD_V17=1, nadegas intactas opening diff
+0,00%): queixo/mandibula mais cheios em curva unica, testa
+estreita, queixo de perfil presente (+12 mm frente embaixo
+sem avancar boca), nariz menos bico e mais largo c/ sombra
+lateral, dois labios estreitos legiveis sem mancha, olho
+maior calmo (sobrancelha arco, cilio externo sobe), franja
+sem ponta central, laterais curtas, cartola traseira
+(prim1 topo plano) desce/estreita. Variantes dose
+0,6/1,0/1,4 bakeadas+renderizadas Godot real com reimport;
+1,0 julgada apos desacoplar franja/pick (1,4 testa aberta,
+0,6 menor). GLB ff979597, gate dois sentidos cmp limpo
+(default=final; HF_REBUILD_V17=0 reproduz c7fdc1e 2e165e08;
+HF_REBUILD_ZERO=0 reproduz 2225729 65246ee9). Peca original
+sem afinar/encolher, entrada max 110: funda 109,5 media
+95,2 retirada 41,7 lateral 0,02 shaft_r 35,8, dobra
+90/88,6/2,7. Diff vs base neutra frente 4,07 perfil 4,63
+media frente 2,68 funda perfil 3,21 retirada frente 3,37
+xray perfil 4,26 opening 0,00 (%); ciclos c2/c5 retirada
+1,49/1,02 sem acumulo; testes 7/7 FAILURES 0, 0 SCRIPT
+ERROR. Residual: aba raiz frontal, disco sem anel, blush
+contato, franja capacete lateral, opening prateleira/garra,
+xray domo. Sem S25, 0.1 aberto.
+
 ## Ambiente canonico do bake/gate (2026-12-28)
 
 Gate byte-identico so vale no ambiente canonico; fora dele
