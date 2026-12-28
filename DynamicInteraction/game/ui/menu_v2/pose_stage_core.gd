@@ -2226,6 +2226,34 @@ func _aim_bone_skel(skel: Skeleton3D, bone_name: String, child_name: String, tar
 	skel.force_update_all_bone_transforms()
 
 
+## Aim analitico de um passo (opening seat, 2026-12-28): o iterativo
+## 4/4/3 chamava force_update_all_bone_transforms (927 ossos) 22x por
+## quadro. Um passo com o ganho total equivalente (1-(1-g)^n, teto
+## n*0,35 rad) e force so entre estagios da cadeia: mesma leitura na
+## folha, seat/drive bem mais baratos (proxy local). Quem chama decide
+## o force entre ossos dependentes.
+func _aim_bone_once(skel: Skeleton3D, bone_name: String, child_name: String, target: Vector3, frac: float, max_ang: float) -> void:
+	if skel == null:
+		return
+	var bi := skel.find_bone(bone_name)
+	var ci := skel.find_bone(child_name)
+	if bi < 0 or ci < 0:
+		return
+	var origin: Vector3 = skel.to_global(skel.get_bone_global_pose(bi).origin)
+	var child: Vector3 = skel.to_global(skel.get_bone_global_pose(ci).origin)
+	var cur := child - origin
+	var want := target - origin
+	if cur.length() < 0.02 or want.length() < 0.02:
+		return
+	var axis := cur.normalized().cross(want.normalized())
+	if axis.length() < 0.0001:
+		return
+	var ang := clampf(cur.angle_to(want) * frac, -max_ang, max_ang)
+	var g: Transform3D = skel.get_bone_global_pose(bi)
+	var local_axis: Vector3 = (g.basis.inverse() * (skel.global_transform.basis.inverse() * axis.normalized())).normalized()
+	skel.set_bone_pose_rotation(bi, skel.get_bone_pose_rotation(bi) * Quaternion(local_axis, ang))
+
+
 ## Cama do blow (frente 4): com o aim, a pelve dele sobe p/ a altura
 ## da boca dela (delta +21 cm) e o corpo reclinado flutuava. Plataforma
 ## sob o quadril/tronco dele (topo y=0,44, pelve dele em y~0,57 apos o
@@ -3324,18 +3352,30 @@ func _seat_opening_hands() -> void:
 		var pole := Vector3(sx * 0.15, -0.75, -1.0) # folha var: lateral vira asa de galinha na frente, tras le natural
 		var pole_off := (pole - axis_w * pole.dot(axis_w)).normalized()
 		var elbow_pos := sh_w + axis_w * proj + pole_off * height
-		for _step in 4:
-			_aim_bone_skel(_skeleton, "DEF-upper_arm." + side, "DEF-forearm." + side, elbow_pos, 0.9)
-		for _step in 4:
-			_aim_bone_skel(_skeleton, "DEF-forearm." + side, "DEF-hand." + side, target, 0.9)
+		if OS.get_environment("OPEN_SEAT_ANALYTIC") == "0":
+			for _step in 4:
+				_aim_bone_skel(_skeleton, "DEF-upper_arm." + side, "DEF-forearm." + side, elbow_pos, 0.9)
+			for _step in 4:
+				_aim_bone_skel(_skeleton, "DEF-forearm." + side, "DEF-hand." + side, target, 0.9)
+		else:
+			# Ganho total do iterativo 4x0,9: 1-0,1^4; teto 4*0,35.
+			_aim_bone_once(_skeleton, "DEF-upper_arm." + side, "DEF-forearm." + side, elbow_pos, 0.9999, 1.4)
+			_skeleton.force_update_all_bone_transforms()
+			_aim_bone_once(_skeleton, "DEF-forearm." + side, "DEF-hand." + side, target, 0.9999, 1.4)
+			_skeleton.force_update_all_bone_transforms()
 		# R10: re-aim da mao apos o IK. Sonda R4/base10: as pontas ficam a
 		# 122-160 mm da pele (sinal +, fora) porque os dedos apontam
 		# baixo-tras e passam ~130 mm atras da superficie. Gira DEF-hand
 		# (punho parado, palma fora) para o f_middle.01 mirar um ponto na
 		# banda, medial e a frente da coroa: dedos envolvem a banda.
 		var wrap := Vector3(sx * 0.118, target.y - 0.078, target.z + 0.040) # opening-maos3-2026-12-27 wrap p/ frente: mao cola na massa no perfil, dedos agrupados atras (E enterrava, F quase igual) # fonte-morph2026-12-23 dedos agrupados na banda, sem garra medial/baixo # assimetrica2026-12-23 dedos agrupados na banda, sem garra medial # 0.0.5bw dedos agrupam na banda, menos garra # opening-maos2-2026-12-27 wrap lateral/baixo: pontas x42->80mm, dedos diagonais na banda (A/B penduravam na coxa, rejeitadas); IK 4/4/3 passos = seat -30% ms, diff folha <=0,35%
-		for _step2 in 3:
-			_aim_bone_skel(_skeleton, "DEF-hand." + side, "DEF-f_middle.01." + side, wrap, 0.7)
+		if OS.get_environment("OPEN_SEAT_ANALYTIC") == "0":
+			for _step2 in 3:
+				_aim_bone_skel(_skeleton, "DEF-hand." + side, "DEF-f_middle.01." + side, wrap, 0.7)
+		else:
+			# Ganho total do iterativo 3x0,7: 1-0,3^3; teto 3*0,35.
+			_aim_bone_once(_skeleton, "DEF-hand." + side, "DEF-f_middle.01." + side, wrap, 0.973, 1.05)
+			_skeleton.force_update_all_bone_transforms()
 	_skeleton.force_update_all_bone_transforms()
 
 

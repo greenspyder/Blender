@@ -159,7 +159,14 @@ mede e relatório que provou o valor.
   enquanto o morph abria; no frame real o desenho assenta no
   sulco, variantes oy/oz mais altas afinam a fenda, rejeitadas
   em 2026-12-28; outline frontal sem trabalho invisível
-  0,131→0,086 ms/frame proxy, equivalência 0 px),
+  0,131→0,086 ms/frame proxy, equivalência 0 px;
+  seat das mãos analítico 1 passo/osso em 2026-12-28 —
+  iterativo 4/4/3 fazia 22 force_update de 927 ossos/quadro,
+  drive opening 0,96→0,41 e process 2,09→1,31 ms/frame proxy,
+  folha diff ≤0,055%, OPEN_SEAT_ANALYTIC=0 reproduz base 0 px;
+  riscos brancos na dobra da coxa ficam sem lineart/outline/
+  módulos sulco/flexão, specular/vcol e com abertura 0 —
+  dono malha/normais da fonte, não overlay nem material),
   mancha da coxa, massa sob a mandíbula, oval
   escuro na retirada, `amazon` blob.
 - Causas já provadas moram nos relatórios
