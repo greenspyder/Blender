@@ -5167,6 +5167,28 @@ cartola na camera blow, aba raiz frontal, disco sem anel,
 boca mancha, blush contato, opening prateleira/garra.
 Sem S25, 0.1 aberto.
 
+**REBUILD_ZERO v16 (2026-12-28, sobre 58d345e; rosto
+horroroso local):** desenho unico redesenhado no mesmo bloco —
+secao superelipse mais redonda (p 2,25->2,07 efetivo) e rz
+limpo menor contra perfil placa rosa, oval mais curto/redondo,
+franja em arco sem zigzag/cartola menor, laterais/picos mais
+baixos, sobrancelha em arco calmo + cilio externo sobe, blush/
+boca/nariz sem mancha (linha da boca fica). Dose 0,6/1,0/1,4
+bakeadas+renderizadas Godot real com reimport; 0,6 julgada
+(1,0 abria triangulo na testa, 1,4 espinhuda) e valores
+efetivos da 0,6 assados como dose 1,0, nadegas intactas
+(opening diff 0,00%). GLB 2e165e08, gate dois sentidos cmp
+limpo (default=final; HF_REBUILD_ZERO=0 reproduz 2225729
+65246ee9). Peca original sem afinar/encolher, entrada max
+110: funda 109,5 media 95,2 retirada 41,7 lateral 0,02
+shaft_r 35,8, dobra 90/88,6/2,7. Diff vs base neutra frente
+4,69 perfil 5,61 media perfil 6,50 funda perfil 6,35 xray
+4,46 retirada perfil 6,18 opening 0,00 (%); testes 7/7
+FAILURES 0, 0 SCRIPT ERROR. Residual: franja cartola na
+camera blow, aba raiz frontal, disco sem anel, boca mancha,
+blush contato, opening prateleira/garra, xray domo.
+Sem S25, 0.1 aberto.
+
 ## Ambiente canonico do bake/gate (2026-12-28)
 
 Gate byte-identico so vale no ambiente canonico; fora dele

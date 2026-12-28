@@ -12869,16 +12869,29 @@ if E("FACE_ZERO", 1.0):
         # (valores efetivos da dose 0,6 julgada na folha:
         # 1,0 dobrava a franja, 1,4 espinhuda/olho fechando)
         # presente, maca larga sem gordinho, testa sem alargar
+        # v16 (sobre 58d345e, rosto horroroso): perfil placa rosa,
+        # franja cartola/zigzag, sobrancelha reta brava, boca/
+        # blush/nariz mancha. Oval mais curto/redondo (maca um
+        # pouco menor, queixo/mandibula mais cheios em curva),
+        # profundidade de perfil menor (rz limpo abaixo).
+        # Dose 0,6 julgada na folha (1,0 abria triangulo na
+        # testa, 1,4 espinhuda); valores efetivos da 0,6
+        # assados como dose 1,0, nadegas intactas.
         _clean148 = np.array(
-            [13.4, 30.4, 48.4, 62.8, 73.6, 84, 90.6, 83.4, 74.6, 65.4, 56, 45.4, 32, 14.8],
+            [15.2, 34.0, 52.0, 64.6, 73.0, 80.4, 84.0, 77.4, 70.4, 63.0, 54.8, 44.8, 31.4, 14.8],
             float)
         _keys148[:, 1] = _keys148[:, 1] * (1.0 - _rb148) \
             + _clean148 * _rb148
         _cleanz148 = np.array(
-            [66.4, 73.2, 76.6, 78, 78, 77, 76, 74.6, 72.6, 69.6, 65, 60, 54, 47.4],
+            [63.04, 70.32, 73.96, 75.6, 75.6, 74.6, 73.6, 71.96, 69.96, 66.96, 62.6, 57.6, 51.6, 45.24],
             float)
         _keys148[:, 2] = _keys148[:, 2] * (1.0 - _rb148) \
             + _cleanz148 * _rb148
+        _cleanrz148 = np.array(
+            [24.8, 41.6, 50.4, 52.4, 51.6, 50.6, 49.6, 47.6, 45.6, 43.6, 39.6, 33.6, 25.6, 16.8],
+            float)
+        _keys148[:, 3] = _keys148[:, 3] * (1.0 - _rb148) \
+            + _cleanrz148 * _rb148
     def _ring148(y):
         ks = _keys148
         if y <= ks[0, 0]:
@@ -12910,7 +12923,7 @@ if E("FACE_ZERO", 1.0):
         for _it in range(_NT148):
             _th = 2 * math.pi * _it / _NT148
             _s, _c = math.sin(_th), math.cos(_th)
-            _p = 2.25
+            _p = 2.25 - 0.18 * _rb148  # v16 secao redonda, sem placa
             _x = _rx * math.copysign(abs(_s) ** (2 / _p), _s)
             _z = _zc + _z148 + _rz * math.copysign(abs(_c) ** (2 / _p), _c)
             _fr = max(_c, 0.0) ** 1.5
@@ -13946,19 +13959,18 @@ if E("FACE_ZERO", 1.0):
         # serrilhado, sem ponta central, laterais mais curtas
         # v15: franja zigzag preta sobre a sobrancelha -> borda
         # sobe mais em arco continuo, testa/sobrancelha legiveis
-        _notch = 45.6 + 1.8 * np.exp(-(_ax / 30.0) ** 2) \
-            + 1.2 * np.exp(-((_ax - 25.0) / 26.0) ** 2) \
-            + 3.0 * np.exp(-((_ax - 58.0) / 28.0) ** 2)
+        _notch = 19.8 + 4.2 * np.exp(-((_ax - 40.0) / 34.0) ** 2) \
+            - 1.8 * np.exp(-(_ax / 22.0) ** 2)
         _hv[:, 1] += _rb148 * _fringe * _notch
         _side = ss(62.0, 92.0, _ax) \
             * (1.0 - ss(1640.0, 1700.0, _hv[:, 1])) \
             * ss(0.0, 50.0, _hv[:, 2])
-        _hv[:, 1] += _rb148 * _side * 74.4
-        _hv[:, 0] -= np.sign(_hv[:, 0]) * _rb148 * _side * 37.8
+        _hv[:, 1] += _rb148 * _side * 54.0
+        _hv[:, 0] -= np.sign(_hv[:, 0]) * _rb148 * _side * 26.4
         # picos altos do topo (orelha de gato) descem em curva
         _peak = ss(1660.0, 1750.0, _hv[:, 1]) \
-            * np.exp(-((_ax - 62.0) / 54.0) ** 2)
-        _hv[:, 1] -= _rb148 * _peak * 67.2
+            * np.exp(-((_ax - 62.0) / 70.0) ** 2)
+        _hv[:, 1] -= _rb148 * _peak * 49.2
         write_acc(_hp["attributes"]["POSITION"],
                   (_hv / 1000.0).astype("f4"))
         # cor limpa: blush difuso sem circulo, linha da boca legivel
@@ -13971,14 +13983,26 @@ if E("FACE_ZERO", 1.0):
             # p/ pele em campo lateral/baixo, sem faixa/circulo
             _bl = np.exp(-(((np.abs(_sv[:, 0]) - 56.0) / 38.0) ** 2
                            + ((_sv[:, 1] - 1600.0) / 24.0) ** 2)) * _front
-            _mix = np.clip(0.33 * _rb148 * _bl, 0.0, 0.40)
+            _mix = np.clip(0.33 * _rb148 * _bl, 0.0, 0.36)
             _sc[:, :3] = _sc[:, :3] * (1.0 - _mix[:, None]) \
                 + np.array([0.99, 0.85, 0.79]) * _mix[:, None]
             # v10: boca ainda mancha palida; linha mais estreita
             # e escura, centro do selo intacto
-            _lip = np.exp(-((_sv[:, 0] / 14.0) ** 2
+            # v16: neutraliza mancha labial larga, linha fica
+            _stain = np.exp(-((_sv[:, 0] / 30.0) ** 2
+                              + ((_sv[:, 1] - 1588.0) / 10.0) ** 2)) * _front
+            _mix = np.clip(0.27 * _rb148 * _stain, 0.0, 0.30)
+            _sc[:, :3] = _sc[:, :3] * (1.0 - _mix[:, None]) \
+                + np.array([0.99, 0.86, 0.80]) * _mix[:, None]
+            # v16: ponta do nariz rosa mancha -> pele + sombra lateral
+            _nose = np.exp(-((_sv[:, 0] / 13.0) ** 2
+                             + ((_sv[:, 1] - 1616.0) / 13.0) ** 2)) * _front
+            _mix = np.clip(0.24 * _rb148 * _nose, 0.0, 0.27)
+            _sc[:, :3] = _sc[:, :3] * (1.0 - _mix[:, None]) \
+                + np.array([0.99, 0.87, 0.81]) * _mix[:, None]
+            _lip = np.exp(-((_sv[:, 0] / 20.0) ** 2
                             + ((_sv[:, 1] - 1586.0) / 2.2) ** 2)) * _front
-            _mix = np.clip(0.53 * _rb148 * _lip, 0.0, 0.53)
+            _mix = np.clip(0.318 * _rb148 * _lip, 0.0, 0.318)
             _sc[:, :3] = _sc[:, :3] * (1.0 - _mix[:, None]) \
                 + np.array([0.40, 0.13, 0.20]) * _mix[:, None]
             write_acc(_sp["attributes"]["COLOR_0"],
@@ -13986,14 +14010,24 @@ if E("FACE_ZERO", 1.0):
         # v15 olho: fenda fechada -> olho maior/visivel semicerrado
         # (escala em torno do centro de cada olho, cilio acompanha,
         # sobrancelha sobe; dose interpola, =0 reproduz base)
-        for _pi, _sx, _sy, _dy in ((6, 1.13, 1.27, 0.6),
-                                   (7, 1.13, 1.18, 1.5),
-                                   (8, 1.06, 1.0, 3.0)):
+        for _pi, _sx, _sy, _dy in ((6, 1.078, 1.162, 0.36),
+                                   (7, 1.078, 1.108, 0.9),
+                                   (8, 1.036, 1.0, 1.8)):
             _ep = g["meshes"][HEAD]["primitives"][_pi]
             _ev = acc(_ep["attributes"]["POSITION"]).astype("f8") * 1000.0
             _xc = np.where(_ev[:, 0] >= 0.0, 37.2, -36.8)
             _ev[:, 0] = _xc + (_ev[:, 0] - _xc) * (1.0 + (_sx - 1.0) * _rb148)
             _ev[:, 1] = 1636.3 + (_ev[:, 1] - 1636.3) * (1.0 + (_sy - 1.0) * _rb148) + _dy * _rb148
+            write_acc(_ep["attributes"]["POSITION"],
+                      (_ev / 1000.0).astype("f4"))
+        # v16 sobrancelha em arco calmo (pico no meio, dentro
+        # desce leve) e cilio externo sobe: sem reta brava
+        for _pi, _amp, _in in ((8, 3.0, -1.5), (7, 1.2, 0.0)):
+            _ep = g["meshes"][HEAD]["primitives"][_pi]
+            _ev = acc(_ep["attributes"]["POSITION"]).astype("f8") * 1000.0
+            _ev[:, 1] += _rb148 * (
+                _amp * np.exp(-((np.abs(_ev[:, 0]) - 37.0) / 20.0) ** 2)
+                + _in * np.exp(-(_ev[:, 0] / 18.0) ** 2))
             write_acc(_ep["attributes"]["POSITION"],
                       (_ev / 1000.0).astype("f4"))
         print("REBUILD_ZERO face hair color dose", _rb148)
