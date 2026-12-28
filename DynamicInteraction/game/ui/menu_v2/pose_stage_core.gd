@@ -3337,6 +3337,13 @@ func _seat_opening_hands() -> void:
 		# Loop 9c4c4fc: alvo mais medial/alto/frente agrupou as pontas
 		# (x212-220 -> ~200mm) sobre a coroa, menos aranha.
 		var target := Vector3(sx * (0.158 + 0.012 * amt), 1.122 + 0.006 * amt, -0.132 - 0.010 * amt) # opening-bunda-maos2026-12-26 punho segue a banda (morph move a superficie +2-3mm lateral; +50/+28mm descolava a mao em garra flutuante no pico) # assento-t20-2026-12-23 alvo sobe+parte com amt (y+36/x+10/z-13mm no pico vs 6317e53): maos acompanham a banda na coroa, dedos inteiros agrupados; curl forte virou garra, revertido # maos2026-12-23 assento na coroa (y1,122/z-0,145, wrap desce 60mm): palma+d dedos agrupados na massa, sem garra no vazio; baixo demais lia punho na coxa # fonte-morph2026-12-23 pico: palma banda lateral baixa sem cotovelo/garra (lateral demais virava garra t2) # assimetrica2026-12-23 palma na banda lateral baixa (alto=punho/medial=aranha provados; moderado) # 0.0.5en palma mais lateral/baixa na banda (massa2026-12-23 medial virou aranha, revertido; posespace alto virou punho flutuante, revertido)
+		# migra-v13: roll do punho jogava a mao lateral; assento
+		# medial/alto compensa. OPEN_HAND_V13=0 reproduz 8e440e3.
+		var v13 := OS.get_environment("OPEN_HAND_V13") != "0"
+		target.x += sx * (float(OS.get_environment("OPEN_SEAT_DX")) if OS.get_environment("OPEN_SEAT_DX") != "" else (-0.035 if v13 else 0.0))
+		target.y += float(OS.get_environment("OPEN_SEAT_DY")) if OS.get_environment("OPEN_SEAT_DY") != "" else (0.02 if v13 else 0.0)
+		if OS.get_environment("OPEN_SEAT_DZ") != "":
+			target.z += float(OS.get_environment("OPEN_SEAT_DZ"))
 		# IK dois ossos analitico com pole (sulco-relief-2026-12-23):
 		# o CCD antigo mirava so direcao e deixava o braco 100% reto
 		# (cotovelo a 0,2 mm do eixo ombro->punho, punho 62 mm alem
@@ -3373,6 +3380,13 @@ func _seat_opening_hands() -> void:
 		# (punho parado, palma fora) para o f_middle.01 mirar um ponto na
 		# banda, medial e a frente da coroa: dedos envolvem a banda.
 		var wrap := Vector3(sx * 0.118, target.y - 0.078, target.z + 0.040) # opening-maos3-2026-12-27 wrap p/ frente: mao cola na massa no perfil, dedos agrupados atras (E enterrava, F quase igual) # fonte-morph2026-12-23 dedos agrupados na banda, sem garra medial/baixo # assimetrica2026-12-23 dedos agrupados na banda, sem garra medial # 0.0.5bw dedos agrupam na banda, menos garra # opening-maos2-2026-12-27 wrap lateral/baixo: pontas x42->80mm, dedos diagonais na banda (A/B penduravam na coxa, rejeitadas); IK 4/4/3 passos = seat -30% ms, diff folha <=0,35%
+		# migra-v13: sonda env wrap/roll (default = vigente, gate).
+		if OS.get_environment("OPEN_WRAP_X") != "":
+			wrap.x = sx * float(OS.get_environment("OPEN_WRAP_X"))
+		if OS.get_environment("OPEN_WRAP_DY") != "":
+			wrap.y = target.y + float(OS.get_environment("OPEN_WRAP_DY"))
+		if OS.get_environment("OPEN_WRAP_DZ") != "":
+			wrap.z = target.z + float(OS.get_environment("OPEN_WRAP_DZ"))
 		if OS.get_environment("OPEN_SEAT_ANALYTIC") == "0":
 			for _step2 in 3:
 				_aim_bone_skel(_skeleton, "DEF-hand." + side, "DEF-f_middle.01." + side, wrap, 0.7)
@@ -3380,6 +3394,15 @@ func _seat_opening_hands() -> void:
 			# Ganho total do iterativo 3x0,7: 1-0,3^3; teto 3*0,35.
 			_aim_bone_once(_skeleton, "DEF-hand." + side, "DEF-f_middle.01." + side, wrap, 0.973, 1.05)
 			_skeleton.force_update_all_bone_transforms()
+		# migra-v13: palma plana p/ camera lia garra horizontal;
+		# roll 0,45 agrupa dedos p/ baixo (0,6 lateral, dose dedo
+		# OPEN_FINGERS=2 piorou). Gate OPEN_HAND_V13=0.
+		var roll := float(OS.get_environment("OPEN_HAND_ROLL")) if OS.get_environment("OPEN_HAND_ROLL") != "" else (0.45 if OS.get_environment("OPEN_HAND_V13") != "0" else 0.0)
+		if roll != 0.0:
+			var hi := _skeleton.find_bone("DEF-hand." + side)
+			if hi >= 0:
+				_skeleton.set_bone_pose_rotation(hi, _skeleton.get_bone_pose_rotation(hi) * Quaternion(Vector3.UP, roll * sx))
+				_skeleton.force_update_all_bone_transforms()
 	_skeleton.force_update_all_bone_transforms()
 
 

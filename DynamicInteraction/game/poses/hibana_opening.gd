@@ -85,8 +85,13 @@ func sample(t: float) -> Dictionary:
 	# menos fina. Escala local dos ossos. DEF-ass 0,64 encolhia o
 	# patch (peso ass) p/ fora do sulco: vagina saiu do lugar;
 	# 0,76 mantem lados redondos e o patch no lugar (folha lida).
+	var ass_s := Vector3(0.72, 0.86, 0.68)
+	if OS.get_environment("OPEN_ASS_SCALE") != "":
+		var p := OS.get_environment("OPEN_ASS_SCALE").split(",")
+		if p.size() == 3:
+			ass_s = Vector3(float(p[0]), float(p[1]), float(p[2]))
 	for sfx in [".L", ".R"]:
-		out["DEF-ass" + sfx] = {"rot": Vector3.ZERO, "pos": Vector3.ZERO, "scale": Vector3(0.72, 0.86, 0.68)} # opening-maos2-2026-12-27 ponta da prateleira recua no perfil (sonda sulco/flex off: dono pose/escala, nao modulo); 0,80/0,94/0,84 piorou; opening-perf3 pitch DEF-ass +-0,15/+0,30 nao fecha prateleira e piora tras, rejeitado
+		out["DEF-ass" + sfx] = {"rot": Vector3.ZERO, "pos": Vector3.ZERO, "scale": ass_s} # opening-maos2-2026-12-27 ponta da prateleira recua no perfil (sonda sulco/flex off: dono pose/escala, nao modulo); 0,80/0,94/0,84 piorou; opening-perf3 pitch DEF-ass +-0,15/+0,30 nao fecha prateleira e piora tras, rejeitado
 		out["DEF-thigh" + sfx] = {"rot": Vector3(0.0, 0.0, -0.09 if sfx == ".L" else 0.09), "pos": Vector3.ZERO, "scale": Vector3(0.92, 1.0, 0.92)}
 	for bn in ["DEF-spine.001", "DEF-spine.002"]:
 		out[bn] = {"rot": Vector3.ZERO, "pos": Vector3.ZERO, "scale": Vector3(1.02, 1.0, 1.02)}
@@ -114,7 +119,9 @@ func sample(t: float) -> Dictionary:
 	# folha d2115bb; dono e este sample (dose no palco diff 0,000%:
 	# sample regrava os dedos a cada drive). Aducao/curl/polegar
 	# mais fortes agrupando sobre a banda; OPEN_FINGERS=0 = anterior.
-	var open_f := float(OS.get_environment("OPEN_FINGERS")) if OS.get_environment("OPEN_FINGERS") != "" else 1.0
+	# migra-v13: com roll do punho, curl/adducao 0,5 + escala 0,90
+	# agrupam sem garra; OPEN_HAND_V13=0 reproduz 8e440e3.
+	var open_f := float(OS.get_environment("OPEN_FINGERS")) if OS.get_environment("OPEN_FINGERS") != "" else (0.5 if OS.get_environment("OPEN_HAND_V13") != "0" else 1.0)
 	var adduct := {"f_index": -0.24, "f_middle": 0.0, "f_ring": 0.18, "f_pinky": 0.24} # fonte-morph2026-12-23 dedos agrupados no pico, sem leque/garra # malha58 dedos agrupados, nao leque garra # opening-maos2 aducao maior fecha o leque na diagonal da banda
 	# nadega-morph2-2026-12-23 rota nova (nao dose de aim): gradiente
 	# de curl por comprimento do dedo -- indicador longo fecha menos,
@@ -125,7 +132,7 @@ func sample(t: float) -> Dictionary:
 	# folha d1ececf; escala por segmento encurta a ponta composta.
 	# 0,88 vira caco/blob, 0,97 quase igual, 0,94 julgada (pontas
 	# legiveis, menos garra longa). OPEN_FINGER_SCALE=1 reproduz.
-	var fscale := float(OS.get_environment("OPEN_FINGER_SCALE")) if OS.get_environment("OPEN_FINGER_SCALE") != "" else 0.94
+	var fscale := float(OS.get_environment("OPEN_FINGER_SCALE")) if OS.get_environment("OPEN_FINGER_SCALE") != "" else (0.90 if OS.get_environment("OPEN_HAND_V13") != "0" else 0.94)
 	for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
 		for seg in ["01", "02", "03"]:
 			# rodada-a37572a: curl de sample NEGATIVO soma ao curl da
