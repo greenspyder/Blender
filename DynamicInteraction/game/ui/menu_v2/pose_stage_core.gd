@@ -6143,6 +6143,7 @@ uniform vec3 axis = vec3(0.0, 0.0, 1.0);
 uniform float alpha = 0.80;
 uniform float rim = 1.0;
 uniform float long_shade = 1.0;
+uniform float curve_shade = 0.0;
 varying vec3 world_pos;
 varying vec3 world_nrm;
 void vertex() {
@@ -6173,11 +6174,18 @@ void fragment() {
 			// Sombra longitudinal da malha real: centro ganha
 			// corpo e escurece p/ a ponta, faixa de luz no topo
 			// do tubo segue a descida. XRAY_LONG=0 volta.
-			float u = clamp(along / 0.13, 0.0, 1.0);
+			float drop = max(entry.y - world_pos.y, 0.0);
+			float u = clamp(mix(along, along + drop, curve_shade) / 0.13, 0.0, 1.0);
 			float center = 1.0 - edge;
 			col = mix(col, vec3(0.30, 0.14, 0.11), center * u * 0.55 * long_shade);
 			a = alpha * mix(mix(0.20, 1.0, edge * rim + (1.0 - rim) * 0.55),
 				mix(0.52, 1.0, edge), long_shade);
+			if (curve_shade > 0.001) {
+				float arc_len = along + drop;
+				float root_fade = mix(0.30, 1.0, smoothstep(0.0, 0.055, arc_len));
+				a *= mix(1.0, root_fade, curve_shade);
+				col = mix(col, vec3(0.16, 0.06, 0.05), smoothstep(0.075, 0.125, arc_len) * 0.65 * curve_shade);
+			}
 			float top = pow(max(world_nrm.y, 0.0), 3.0);
 			col += vec3(0.30, 0.20, 0.14) * top * center * long_shade;
 		}
@@ -6197,6 +6205,8 @@ void fragment() {
 	mat.set_shader_parameter("rim", float(_xr_env) if _xr_env != "" else 1.0)
 	var _xl_env := OS.get_environment("XRAY_LONG")
 	mat.set_shader_parameter("long_shade", float(_xl_env) if _xl_env != "" else 1.0)
+	var _xc_env := OS.get_environment("XRAY_CURVE")
+	mat.set_shader_parameter("curve_shade", float(_xc_env) if _xc_env != "" else 1.0) # peca-continua v11: arco along+drop, raiz some e ponta descendo escurece; XRAY_CURVE=0 volta
 	if not _canal_state.is_empty():
 		mat.set_shader_parameter("entry", _canal_state.get("entry", Vector3.ZERO))
 		mat.set_shader_parameter("axis", (_canal_state.get("axis", _piece_axis) as Vector3).normalized())
