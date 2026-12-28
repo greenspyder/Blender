@@ -85,7 +85,12 @@ func sample(t: float) -> Dictionary:
 	# menos fina. Escala local dos ossos. DEF-ass 0,64 encolhia o
 	# patch (peso ass) p/ fora do sulco: vagina saiu do lugar;
 	# 0,76 mantem lados redondos e o patch no lugar (folha lida).
-	var ass_s := Vector3(0.72, 0.86, 0.68)
+	# migra-v14: fonte migrada com escala 0,72/0,86/0,68 lia
+	# prateleira no perfil e bandas murchas; 0,85/0,95/0,85
+	# arredonda sem soltar maos/vagina (folha com controles,
+	# sem controles o patch/escala nao atualizam e a folha mente).
+	# OPEN_ASS_V14=0 reproduz b15fe57.
+	var ass_s := Vector3(0.85, 0.95, 0.85) if OS.get_environment("OPEN_ASS_V14") != "0" else Vector3(0.72, 0.86, 0.68)
 	if OS.get_environment("OPEN_ASS_SCALE") != "":
 		var p := OS.get_environment("OPEN_ASS_SCALE").split(",")
 		if p.size() == 3:
