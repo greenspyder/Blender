@@ -5291,3 +5291,22 @@ commit). Antes de gastar executor externo, prove o gate:
   (`godot --headless --path DynamicInteraction/game --import`)
   removendo `.godot/imported/hibana.glb-*`; sem isso a cena
   quebra com depth 0 e SCRIPT ERROR em massa.
+
+**REBUILD_ZERO v20 (2026-12-28, sobre fbcff53):** redesenho
+no mesmo bloco unico, dose REBUILD_V20=2,0 julgada na folha
+(0,6/1,0 menores; cabelo v20 abria triangulo na testa e foi
+zerado). Oval curto/redondo, sobrancelha em arco calmo
+(dentro sobe), olho largo/semicerrado, labios estreitos/
+definidos, nariz com sombra, blush neutraliza. GLB
+a47baf8b, gate dois sentidos cmp limpo (default=final;
+HF_REBUILD_V20=0 reproduz fbcff53 79ca38aa;
+HF_REBUILD_ZERO=0 reproduz 2225729 65246ee9). Peca original
+sem afinar/encolher, entrada max 110: funda 109,5 media
+95,2 retirada 41,7 lateral 0,02 shaft_r 35,8, dobra
+90/88,6/2,7. Diff vs base neutra 1,52 media 0,54 funda
+0,52 retirada perfil 0,31 xray 0,83 opening 0,00 (%);
+ciclos c2/c5 retirada 1,64/0,80 sem acumulo; testes 7/7
+FAILURES 0, 0 SCRIPT ERROR. Residual: aba raiz frontal,
+disco sem anel, boca mancha, blush contato, franja
+capacete, opening prateleira/garra, xray domo. Sem S25,
+0.1 aberto.
