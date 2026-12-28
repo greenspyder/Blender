@@ -5028,3 +5028,31 @@ ERROR. Residual: aba raiz frontal cobre metade do rosto
 media/funda, disco sem anel labial completo, boca ainda
 mancha, blush forte no contato, opening prateleira/maos
 garra, domo raio-X nao desce. Sem S25, 0.1 aberto.
+
+REBUILD_ZERO v10 + peca continua sobre f0a1783 (Lucas
+2026-12-27: "Ta tudo destruido faca do 0" e 21:56 penetracao
+estranha, peca afinando antes de entrar, desprendendo dentro e
+indo pro cerebro): desenho unico redesenhado (picos/franja/
+laterais descem/abrem, maca larga e mandibula afunila, blush
+suave, boca estreita, nadegas domo+dobra campo unico).
+Donos do afinamento/desprendimento no runtime: ROOT_CAP 23 mm
+contra haste r35, SEC_DOME 0,85, ROOT_STRETCH 0,75, secao
+1,05x0,95 rodada 30 graus e offset EXT 28/32 mm deslocando
+centro/ponta p/ cima; curva saturava em 145 mm com s0 46/L45,
+ponta na bochecha com entrada max 110. Defaults novos: cap
+46 (so leque extremo), dome 0, stretch 1, secao 1x1 sem giro,
+EXT 12/14, ROOT_CENTER 0, sem bojos, curva 90 graus satura
+em 100 mm, s0 20/L35 descendo antes do pescoco. Dose
+0,6/1,0/1,4 bakeadas+renderizadas Godot real com reimport;
+1,0 julgada. GLB a86d8975, gate dois sentidos cmp limpo
+(default=final; HF_REBUILD_ZERO=0 reproduz 2225729 65246ee9).
+Peca original sem encolher, entrada max 110: funda 109,5
+media 95,2 retirada 41,7 lateral 0,02 shaft_r ~35,8 funda,
+dobra 90/88,6/2,7 graus. Diff vs f0a1783 neutra 2,24
+media perfil 7,69 funda 8,72 xray 12,32 retirada 2,70
+opening 0,13/0,23 (%); ciclos c2/c5 retirada perfil diff
+1,72 sem acumulo; testes 7/7 FAILURES 0, 0 SCRIPT ERROR.
+Residual: aba raiz frontal, disco sem anel, xray ainda domo
+na mandibula (mais baixo, ponta descendo pouco legivel),
+boca mancha, blush contato, opening prateleira/maos garra.
+Sem S25, 0.1 aberto.

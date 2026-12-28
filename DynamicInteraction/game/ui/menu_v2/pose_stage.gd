@@ -582,7 +582,7 @@ func _curve_deg(depth_m: float) -> float:
 	# na funda da blow) sem abrir mao do perfil de volume.
 	if _pose_id == "blow":
 		total *= 0.18
-	return total * smoothstep(0.035, 0.145, depth_m)
+	return total * smoothstep(0.035, 0.100, depth_m) # peca-continua 2026-12-27: entrada max 110 completa a curva descendo; saturar em 145 deixava ponta na bochecha/cerebro
 
 
 ## Centro da curva da garganta no comprimento de arco s (m a partir
@@ -597,11 +597,11 @@ func _curve_deg(depth_m: float) -> float:
 ## (L=110 mm era o oval sob o queixo; L=35 mm mostrava dente).
 func _garganta_curve(s_m: float, depth_m: float) -> Array:
 	var theta := deg_to_rad(_curve_deg(depth_m))
-	var s0 := 0.046
+	var s0 := 0.020 # peca-continua: curva comeca atras da cavidade oral e desce antes do pescoco
 	var env_s0 := OS.get_environment("CURVE_S0")
 	if env_s0 != "":
 		s0 = float(env_s0)
-	var arc := 0.045
+	var arc := 0.035
 	var env_l := OS.get_environment("CURVE_L")
 	if env_l != "":
 		arc = float(env_l)
@@ -771,9 +771,9 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 				# leve, bojo fora da boca e antes da glande compensam.
 				var f := 1.0
 				# Lucas 2026-12-27: sem afinamento no selo/dentro; massa conservada
-				f += 0.070 * contact * exp(-pow((along + 0.035) / 0.022, 2.0))
+				f += 0.0 * contact * exp(-pow((along + 0.035) / 0.022, 2.0)) # sem bojo/afinamento: diametro original continuo
 				# sem afinamento interno (antes -2% trecho inserido)
-				f += 0.050 * deep * exp(-pow((along - 0.125) / 0.020, 2.0))
+				f += 0.0 * deep * exp(-pow((along - 0.125) / 0.020, 2.0))
 				# Bojo no plano do selo (selo-toco): crescente de
 				# mucosa a esquerda frontal = secao menor que o
 				# anel emergido; pressao do selo enche a secao no
@@ -796,7 +796,7 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 				if _rg > 0.0 and along < -0.012:
 					var _rlen := Vector2(r_side, r_up).length()
 					var _cap_env := _e_cap
-					var _cap := (float(_cap_env) if _cap_env != "" else 23.0) / 1000.0 # residuais-finais: cap23 barra menor (20 afinava, 28 bloco)
+					var _cap := (float(_cap_env) if _cap_env != "" else 46.0) / 1000.0 # peca-continua: cap23 afinava haste original r35 antes de entrar; 46 so recolhe leque extremo da raiz
 					if _rlen > _cap:
 						var _gw := _rg * deep * smoothstep(-0.012, -0.045, along)
 						f *= lerpf(1.0, _cap / _rlen, clampf(_gw, 0.0, 1.0))
@@ -815,9 +815,9 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 				# mesma topologia. ROOT_STRETCH=1/ROOT_CENTER=0 volta.
 				if deep > 0.0:
 					var _rs_env := _e_rs
-					var _rs := float(_rs_env) if _rs_env != "" else 0.75
+					var _rs := float(_rs_env) if _rs_env != "" else 1.0 # sem encurtar toco: peca continua presa
 					var _rc_env := _e_rc
-					var _rc := float(_rc_env) if _rc_env != "" else 1.0
+					var _rc := float(_rc_env) if _rc_env != "" else 0.0 # sem deslocar centro: desprendimento interno
 					var _ew := deep * smoothstep(0.0, -0.030, along)
 					if along < 0.0:
 						center += axis * along * (_rs - 1.0) * _ew
@@ -848,10 +848,10 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					# frontal, cunha 3/4). Contato centra o
 					# EXTENT no labio. EXT_SIDE_MM=0 volta.
 					var _es_env := _e_es
-					var _es := (float(_es_env) if _es_env != "" else 28.0) / 1000.0 # selo-media 2026-12-27: 24+centragem105 media cx486/funda478; 28 equilibra media483/funda473, selo rosa dos dois lados; EXT_SIDE_MM=24 volta; selo-disco 2026-12-27 sobre c390646: 16 deixava disco cx+6px funda/+15px media do meio dos olhos e notch vermelho 411px; 24 centra funda (cx~meio) e notch some com HASTE_DEEP 0,75; 16 volta
+					var _es := (float(_es_env) if _es_env != "" else 12.0) / 1000.0 # peca-continua: offset 28/32 deslocava secao e ponta p/ cima; 12/14 centra sem desprender
 					center -= side * _es * _cw
 					var _eu_env := _e_eu
-					var _eu := (float(_eu_env) if _eu_env != "" else 32.0) / 1000.0 # selo-peca-original 2026-12-27 sobre 444c0ed: peca tamanho original (shaft_r 35,1) selo lia abaixo da boca/no queixo; EXT_UP 32 recentra extent nos labios media/funda perfil+frente, EXT_UP_MM=0 volta. disco-anel4: extent no eixo baixa o disco media e libera o nariz; EXT_UP_MM=3 volta. disco-anel3 2026-12-27 sobre 0cfec8e: extent 5,5mm mais baixo + SEC_ROT 45 = disco media menor/redondo, nariz livre, coluna funda estreita com selo rosa dos lados; EXT_UP_MM=8.5/SEC_ROT=75 volta
+					var _eu := (float(_eu_env) if _eu_env != "" else 14.0) / 1000.0 # peca-continua (ver EXT_SIDE)
 					center += upv * _eu * _cw
 					# SEC_IN tambem centra o extent no plato inserido
 					# (o _cw antigo morre 20 mm dentro e a secao oval
@@ -898,17 +898,17 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					* (1.0 - smoothstep(0.140, 0.180, along)))
 				var _ss_env := _e_ss
 				var _su_env := _e_su
-				var _fs := lerpf(1.0, float(_ss_env) if _ss_env != "" else 1.05, _sec_w) # disco-anel5 2026-12-27 sobre 4a04f95: SEC_ROT30+secao 1,05x0,95+HASTE_DEEP1,0 disco media mais baixo com arco labial no topo e anel funda ao redor da coluna; SEC_ROT=45/SEC_SIDE=0.92/SEC_UP=1.09/HASTE_DEEP=0.95 volta. disco-anel2 2026-12-27 sobre 67b78ed: secao menos oval vertical (0,92x1,09, area ~1) + HASTE_DEEP 0,8 + SEC_DOME 0,85 = disco media menor/redondo, anel rosa emerge funda/perfil; 0,82/1,22/0,6/0,65 volta. mira-2026-12-24: secao rodada 68mm larga furava bochecha (lasca); redistribuir p/ oval vertical do anel, area conservada 0,82*1,22=1,0; SEC_SIDE=1/SEC_UP=1 volta
-				var _fu := lerpf(1.0, float(_su_env) if _su_env != "" else 0.95, _sec_w)
+				var _fs := lerpf(1.0, float(_ss_env) if _ss_env != "" else 1.0, _sec_w) # peca-continua: secao original sem redistribuir/afinar
+				var _fu := lerpf(1.0, float(_su_env) if _su_env != "" else 1.0, _sec_w)
 				var _dome_env := _e_dome
-				var _dome := float(_dome_env) if _dome_env != "" else 0.85 # disco-anel2: cupula externa fecha o toco sem ponta (1,0 pontudo perfil, 0,6 disco largo)
+				var _dome := float(_dome_env) if _dome_env != "" else 0.0 # peca-continua: cupula afinava antes de entrar
 				if _dome > 0.0 and along < 0.0:
 					var _dt := clampf(-along / 0.045, 0.0, 1.0)
 					var _df := lerpf(1.0, sqrt(maxf(0.02, 1.0 - _dt * _dt)), _dome * _sec_w)
 					_fs *= _df
 					_fu *= _df
 				var _rot_env := _e_rot
-				var _rot := deg_to_rad(float(_rot_env) if _rot_env != "" else 30.0) * _sec_w # disco-anel5: 15/25 gancho funda, 35/45 disco media alto; 30 equilibra. disco-anel3: 75 oval deitada cobria nariz/boca; 45 redistribui diagonal (30 vira crescente/gancho funda, rejeitado)
+				var _rot := deg_to_rad(float(_rot_env) if _rot_env != "" else 0.0) * _sec_w # peca-continua: sem girar secao
 				var _rs2 := r_side * cos(_rot) - r_up * sin(_rot)
 				var _ru2 := r_side * sin(_rot) + r_up * cos(_rot)
 				var goal := center + side * _rs2 * f * _fs + normal * _ru2 * f * _fu
