@@ -5080,3 +5080,27 @@ testes 7/7 FAILURES 0, 0 SCRIPT ERROR. Residual: aba raiz
 frontal, disco sem anel, xray domo mandibula ponta pouco
 legivel, boca mancha, blush, opening prateleira/garra.
 Sem S25, 0.1 aberto.
+
+**REBUILD_ZERO v12 + raio-X faixas iso-arco (2026-12-27, sobre
+26eecbc):** desenho unico redesenhado no mesmo bloco (maca
+mais larga, mandibula afunila curva unica, franja arco abre
+mais sem ponta/serrilhado, laterais curtas, picos descem,
+nadegas domo+dobra campo unico). Dose 0,6/1,0/1,4 bakeadas
+(HF_REBUILD_DOSE)+renderizadas Godot real com reimport; 1,0
+julgada (0,6 menor; 1,4 franja espinhuda sobre os olhos).
+GLB 2d88dda1, gate dois sentidos cmp limpo (default=final;
+HF_REBUILD_ZERO=0 reproduz 2225729 65246ee9). Raio-X peca
+real: faixas iso-arco escuras a cada ~26 mm de arco
+(along+drop) + calota da ponta avermelhada + centro mais
+translucido mostram a descida sem cordao procedural e sem
+afinar a peca (XRAY_BAND=0 volta; variantes 0/0,6/1,0/1,4 e
+faixa larga renderizadas, 1,0 julgada). Peca original sem
+afinar/encolher antes/dentro, entrada max 110: funda 109,5
+media 95,2 retirada 41,7 lateral 0,02 shaft_r 35,8 funda,
+dobra 90/88,6/2,7. Diff vs 26eecbc media perfil 3,74 funda
+3,58 xray 5,58 retirada 3,60 frente 5,28 opening 0,10/0,20;
+ciclos c2/c5 retirada 0,86 frente/0,69 perfil sem acumulo;
+testes 7/7 FAILURES 0, 0 SCRIPT ERROR. Residual: aba raiz
+frontal, disco sem anel, xray ainda domo da secao 70 mm
+(ponta mais legivel, nao igual exemplo), boca mancha, blush,
+opening prateleira/garra. Sem S25, 0.1 aberto.

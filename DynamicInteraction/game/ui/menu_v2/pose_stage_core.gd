@@ -6144,6 +6144,7 @@ uniform float alpha = 0.80;
 uniform float rim = 1.0;
 uniform float long_shade = 1.0;
 uniform float curve_shade = 0.0;
+uniform float band_shade = 0.0;
 varying vec3 world_pos;
 varying vec3 world_nrm;
 void vertex() {
@@ -6179,12 +6180,25 @@ void fragment() {
 			float center = 1.0 - edge;
 			col = mix(col, vec3(0.30, 0.14, 0.11), center * u * 0.55 * long_shade);
 			a = alpha * mix(mix(0.20, 1.0, edge * rim + (1.0 - rim) * 0.55),
-				mix(0.52, 1.0, edge), long_shade);
+				mix(mix(0.52, 0.30, clamp(band_shade, 0.0, 1.0)), 1.0, edge), long_shade);
 			if (curve_shade > 0.001) {
 				float arc_len = along + drop;
 				float root_fade = mix(0.30, 1.0, smoothstep(0.0, 0.055, arc_len));
 				a *= mix(1.0, root_fade, curve_shade);
 				col = mix(col, vec3(0.16, 0.06, 0.05), smoothstep(0.075, 0.125, arc_len) * 0.65 * curve_shade);
+				if (band_shade > 0.001) {
+					// Faixas iso-arco na malha real (2026-12-27):
+					// tubo grosso dobrado lia domo sem direcao; aneis
+					// escuros a cada ~18 mm de arco + calota da ponta
+					// mostram a descida sem cordao procedural e sem
+					// afinar a peca. XRAY_BAND=0 volta.
+					float ph = fract(arc_len / 0.026);
+					float band = smoothstep(0.46, 0.50, ph) * (1.0 - smoothstep(0.50, 0.54, ph));
+					float tip = smoothstep(0.095, 0.130, arc_len);
+					col = mix(col, vec3(0.10, 0.03, 0.03), clamp(band * 0.70, 0.0, 1.0) * band_shade);
+					col = mix(col, vec3(0.38, 0.10, 0.12), tip * 0.75 * band_shade);
+					a = clamp(a + (band * 0.35 + tip * 0.25) * band_shade, 0.0, 1.0);
+				}
 			}
 			float top = pow(max(world_nrm.y, 0.0), 3.0);
 			col += vec3(0.30, 0.20, 0.14) * top * center * long_shade;
@@ -6207,6 +6221,8 @@ void fragment() {
 	mat.set_shader_parameter("long_shade", float(_xl_env) if _xl_env != "" else 1.0)
 	var _xc_env := OS.get_environment("XRAY_CURVE")
 	mat.set_shader_parameter("curve_shade", float(_xc_env) if _xc_env != "" else 1.0) # peca-continua v11: arco along+drop, raiz some e ponta descendo escurece; XRAY_CURVE=0 volta
+	var _xb_env := OS.get_environment("XRAY_BAND")
+	mat.set_shader_parameter("band_shade", float(_xb_env) if _xb_env != "" else 1.0) # faixas iso-arco + calota da ponta na malha real; XRAY_BAND=0 volta
 	if not _canal_state.is_empty():
 		mat.set_shader_parameter("entry", _canal_state.get("entry", Vector3.ZERO))
 		mat.set_shader_parameter("axis", (_canal_state.get("axis", _piece_axis) as Vector3).normalized())
