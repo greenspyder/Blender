@@ -3701,6 +3701,8 @@ func _patch_mat(col: Color, rough: float = 0.6) -> StandardMaterial3D:
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = col; mat.cull_mode = BaseMaterial3D.CULL_DISABLED; mat.roughness = rough
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED # tom exato da ref, luz do palco lavava p/ branco
+	if col.a < 0.999:
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	return mat
 
 func _patch_mesh(verts: PackedVector3Array, idx: PackedInt32Array, col: Color) -> MeshInstance3D:
@@ -3717,7 +3719,7 @@ func _patch_mesh(verts: PackedVector3Array, idx: PackedInt32Array, col: Color) -
 
 
 ## Fita com cor por vertice para o gradiente do sulco e dos labios.
-func _patch_mesh_vc(verts: PackedVector3Array, idx: PackedInt32Array, cols: PackedColorArray) -> MeshInstance3D:
+func _patch_mesh_vc(verts: PackedVector3Array, idx: PackedInt32Array, cols: PackedColorArray, alpha_fade: bool = false) -> MeshInstance3D:
 	var normals := PackedVector3Array()
 	for i in verts.size():
 		normals.append(Vector3(0, 0, -1))
@@ -3728,6 +3730,8 @@ func _patch_mesh_vc(verts: PackedVector3Array, idx: PackedInt32Array, cols: Pack
 	var mi := MeshInstance3D.new(); mi.mesh = mesh
 	var mat := _patch_mat(Color.WHITE)
 	mat.vertex_color_use_as_albedo = true
+	if alpha_fade:
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	mi.material_override = mat
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return mi
@@ -3825,6 +3829,16 @@ func _patch_labium(sx: float, half_w: float, half_h: float, bulge: float) -> Mes
 		rose = Color(0.72, 0.40, 0.37); skin = Color(0.86, 0.58, 0.49)
 	elif ltone >= 2:
 		rose = Color(0.64, 0.34, 0.32); skin = Color(0.81, 0.52, 0.44)
+	# migra-v16: placa rosa vertical = bordo externo duro unshaded
+	# sobre pele sombreada. Borda/pontas fundem por alfa, tom vira
+	# sombra de pele e largura recolhe; separacao intacta.
+	# OPEN_LIP_V16=0 reproduz 209236d.
+	var v16 := OS.get_environment("OPEN_LIP_V16") != "0"
+	var dose := float(OS.get_environment("OPEN_LIP_DOSE")) if OS.get_environment("OPEN_LIP_DOSE") != "" else 1.0
+	if v16:
+		rose = rose.lerp(Color(0.76, 0.47, 0.42), clampf(dose, 0.0, 1.4) * 0.7)
+		skin = skin.lerp(Color(0.90, 0.66, 0.56), clampf(dose, 0.0, 1.4) * 0.7)
+		half_w *= 1.0 - 0.16 * clampf(dose, 0.0, 1.4)
 	var nv := 33; var nu := 9
 	for j in nv:
 		var v := -1.0 + 2.0 * float(j) / float(nv - 1)
@@ -3834,12 +3848,16 @@ func _patch_labium(sx: float, half_w: float, half_h: float, bulge: float) -> Mes
 			verts.append(Vector3(sx * (0.0016 + u * half_w) * taper, v * half_h, -bulge * (1.0 - u * u)))
 			var lc := rose.lerp(skin, smoothstep(0.06, 0.92, u))
 			var ltip := clampf((absf(v) - 0.70) / 0.30, 0.0, 1.0)
-			cols.append(lc.lerp(skin, ltip * ltip * 0.9)) # massa2026-12-23 ponta funde na banda
+			lc = lc.lerp(skin, ltip * ltip * 0.9) # massa2026-12-23 ponta funde na banda
+			if v16:
+				var fade := smoothstep(0.30, 0.98, u) * clampf(dose, 0.0, 1.4)
+				lc.a = clampf(1.0 - fade, 0.0, 1.0) * (1.0 - ltip * ltip * 0.75 * clampf(dose, 0.0, 1.0))
+			cols.append(lc)
 	for j in nv - 1:
 		for i in nu - 1:
 			var a0 := j * nu + i
 			idx.append_array([a0, a0 + 1, a0 + nu, a0 + 1, a0 + nu + 1, a0 + nu])
-	return _patch_mesh_vc(verts, idx, cols)
+	return _patch_mesh_vc(verts, idx, cols, v16)
 
 
 
@@ -3956,6 +3974,12 @@ func _update_patch_lineart() -> void:
 			line = Color(0.74, 0.50, 0.45); rose = Color(0.74, 0.42, 0.40)
 		elif ltone2 >= 2:
 			line = Color(0.68, 0.44, 0.40); rose = Color(0.68, 0.36, 0.35)
+		if OS.get_environment("OPEN_LIP_V16") != "0":
+			# migra-v16: fita interna/arco reforcavam a placa; viram
+			# sombra translucida junto da fenda.
+			var ldose := float(OS.get_environment("OPEN_LIP_DOSE")) if OS.get_environment("OPEN_LIP_DOSE") != "" else 1.0
+			rose = rose.lerp(Color(0.72, 0.42, 0.38, 0.45), clampf(ldose, 0.0, 1.4) * 0.8)
+			line = line.lerp(Color(0.82, 0.58, 0.50, 0.30), clampf(ldose, 0.0, 1.4) * 0.8)
 		var lip_w := float(get_meta("patch_lip_w")) if has_meta("patch_lip_w") else 0.65 # nadega-beleza6: labio estreito, sem ovo; meta 1 reproduz
 		var lip_h := float(get_meta("patch_lip_h")) if has_meta("patch_lip_h") else 0.9
 		# Sulco: canal estreito do vestibulo ao clitoris, fundo escuro.
