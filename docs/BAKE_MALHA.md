@@ -5654,3 +5654,27 @@ tal. Residual: aba raiz frontal, disco sem anel, boca ainda
 mancha, nariz fraco de frente, blush contato, franja
 capacete c/ furo no topo, sobrancelha fio, opening
 prateleira/garra, xray domo. Sem S25, 0.1 aberto.
+
+v35 (2026-12-28, sobre aae12d5, desenho unico REBUILD_V35=1,0
+mesmo bloco; variantes 0/0,6/1,0/1,4 Godot real reimport, 0,6
+menor, 1,4 queixo pontudo/estreito rejeitada): mandibula
+retangular de lados verticais e queixo chato/largo, degrau de
+maca, sobrancelha fragmentada diagonal, olho c/ branco
+lateral, franja capacete c/ furo no topo, nariz ausente, boca
+borrao: terco inferior afunila em curva unica c/ maca
+preservada e queixo redondo, franja fecha o furo no centro,
+olho mais redondo, sobrancelha achata, nariz relevo/estreita,
+labios/linha definem, rosa neutraliza. GLB 603ee093, gate dois
+sentidos cmp limpo (default=final; HF_REBUILD_V35=0 reproduz
+aae12d5 e60615cf; HF_REBUILD_ZERO=0 reproduz 2225729
+65246ee9). Peca original sem afinar/encolher, entrada max 110:
+funda 109,5 media 95,2 retirada 41,7 lateral 0,02 shaft_r
+35,8, dobra 90/88,6/2,7. Diff vs base neutra 1,00 perfil 0,86
+media 1,47 funda 1,36 retirada perfil 1,06 xray 0,47 opening
+0,00 (%); ciclos c2/c5 retirada 1,14/0,65 sem acumulo; testes
+7/7 exit 0, FAILURES 0, 0 SCRIPT ERROR. Ganho claro mas nao
+alto fechado, nomeado como tal. Residual: aba raiz frontal,
+disco sem anel, boca ainda mancha, nariz fraco de frente,
+blush contato, franja capacete c/ furo no topo, sobrancelha
+fragmentada, opening prateleira/garra, xray domo. Sem S25,
+0.1 aberto.
