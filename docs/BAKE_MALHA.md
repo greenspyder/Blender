@@ -5907,3 +5907,32 @@ original max110 funda109,5 media95,2 retirada41,7 lateral
 Residual: disco sem anel, boca mancha, nariz fraco, blush
 contato, franja capacete, sobrancelha fio, opening
 prateleira/garra, xray domo. Sem S25, 0.1 aberto.
+
+v46 hibana-fonte (2026-12-28, sobre 9d582c2): Lucas 11:10/
+11:22 alvo 3D = propria Hibana fonte, proposta migrar pro
+modelo dela + garganta/abertura. Folha fonte x atual mesma
+camera (scratch hibana-fonte-v46): fonte ganha rosto largo/
+redondo, olho grande azul, cabelo branco longo, boca abre;
+perde selo centrado (disco fora do centro, laminas de cabelo
+clipam), opening (bandas nao partem, sem sulco/vagina,
+maos nao abrem; perfil liso sem prateleira) e peitos H16
+(fonte menor, bico ponto rosa; atual maior/redondo estacionado).
+Inventario migracao: fonte 939 nodes/37 prims/17,1MB tem
+shortened/opening/pulled_down; falta nadega_massa, morphs
+cabeca (palpebra/bochecha/sorriso/boca_abre/boca_haste),
+boca.fonte/anel, morphs pelve -- portar = refazer bake
+inteiro sobre fonte (garganta/canal/selo/baba sao runtime,
+portam; morphs/malhas autoradas nao). Nao integrado como
+migracao: folha perde opening/peitos/selo. Passo seguro
+v46 REBUILD_V46=1,0 recupera largura/redondo/olho da fonte
+no bloco atual sem tocar boca; doses 0,6/1,0/1,4 Godot real,
+1,0 julgada. GLB ce271e55 gate V46=0 reproduz 9d582c2
+39c6554f, ZERO=0 reproduz 2225729 65246ee9. Baba gradual
+coat c1 0,19 c2 0,36 c5 0,67 fora30s -0,24. Peca original
+max110 funda109,5 media95,2 retirada41,7 lateral0,02
+shaft_r35,8 dobra90/88,6/2,7; diff neutra1,39 media2,50
+funda2,34 perfil1,89 retirada2,27 xray0,84 opening0,00;
+testes 7/7 FAILURES0 0 SCRIPT ERROR. Residual: ainda longe
+da fonte (cabelo preto curto, olho marrom pequeno), disco
+sem anel, boca mancha, franja capacete, opening prateleira/
+garra, xray domo. Sem S25, 0.1 aberto.
