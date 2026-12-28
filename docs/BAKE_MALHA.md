@@ -5601,3 +5601,31 @@ frontal, disco sem anel, boca ainda mancha, nariz fraco de
 frente, blush contato, franja capacete c/ furo no topo,
 sobrancelha fio, opening prateleira/garra, xray domo. Sem
 S25, 0.1 aberto.
+
+v33 (2026-12-28, sobre 31457e8, desenho unico REBUILD_V33=1,0
+mesmo bloco; variantes 0/0,6/1,0/1,4 Godot real reimport, 0,6
+menor, 1,4 sobrancelha diagonal/ponta franja rejeitada; 1a
+passada dentro sobrancelha -10 virava V brava, corrigido p/
+-4 antes de julgar): afunilamentos deixaram terco inferior
+longo/estreito e rosto comprido, olho meia-lua achatado,
+sobrancelha fio alta, franja capacete c/ furo, nariz
+invisivel de frente, boca borrao, blush contato: mandibula/
+queixo enchem em curva unica (curto/redondo sem gordinho),
+testa recolhe leve, olho abre mais redondo, sobrancelha
+desce em arco calmo, franja centro desce largo fechando o
+furo, nariz ganha relevo, labios/linha definem, rosa
+neutraliza. Termos topo/laterais cabelo seguem zerados
+(teto escalpo). GLB 9f6ee63d, gate dois sentidos cmp limpo
+(default=final; HF_REBUILD_V33=0 reproduz 31457e8 7097f4cd;
+HF_REBUILD_ZERO=0 reproduz 2225729 65246ee9). Peca original
+sem afinar/encolher, entrada max 110: funda 109,5 media
+95,2 retirada 41,7 lateral 0,02 shaft_r 35,8, dobra
+90/88,6/2,7. Diff vs base neutra 1,07 perfil 0,93 media
+1,74 funda 1,51 retirada perfil 0,90 xray 0,41 opening
+0,00 (%); ciclos c2/c5 retirada 1,61/0,40 sem acumulo;
+testes 7/7 exit 0, FAILURES 0, 0 SCRIPT ERROR. Ganho claro
+mas nao alto fechado, nomeado como tal. Residual: aba raiz
+frontal, disco sem anel, boca ainda mancha, nariz fraco de
+frente, blush contato, franja capacete c/ furo no topo,
+sobrancelha fio, opening prateleira/garra, xray domo. Sem
+S25, 0.1 aberto.
