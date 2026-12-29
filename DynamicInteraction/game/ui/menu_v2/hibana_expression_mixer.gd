@@ -231,7 +231,12 @@ func apply(sinais: Dictionary, contato_boca_abre: float = -1.0,
 		var lid_sinal := lid_expr
 		if contato_lid >= 0.0:
 			lid_sinal = maxf(lid_sinal, clampf(contato_lid, 0.0, 1.0))
-		var lid_final := maxf(LID_DOSE_SCALE * lid_sinal,
+		# migra-v61: morph em dose 0,85 derretia o topo da iris e
+		# lascava branco no perfil; 0,45 mantem semicerrado com
+		# iris redonda (folha doses). LID_DOSE_V61=0.85 volta.
+		var lid_scale := float(OS.get_environment("LID_DOSE_V61")) \
+			if OS.get_environment("LID_DOSE_V61") != "" else 0.45
+		var lid_final := maxf(lid_scale * lid_sinal,
 			BLINK_DOSE * clampf(float(sinais.get("blink", 0.0)), 0.0, 1.0))
 		_lid_mi.set_blend_shape_value(_lid_idx, clampf(lid_final, 0.0, 1.0))
 	if _boca_mi == null or _boca_idx < 0:

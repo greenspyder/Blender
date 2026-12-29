@@ -140,7 +140,7 @@ func _run() -> void:
 	m.apply(sinais, 0.70, 0.70)
 	var lid_contato := lid_mi.get_blend_shape_value(lid_idx) if lid_mi else -1.0
 	print("palpebra contato0.70=", lid_contato)
-	if absf(lid_contato - 0.85 * 0.70) <= 0.001:
+	if absf(lid_contato - 0.45 * 0.70) <= 0.001:
 		print("PASS palpebra_contato_semicerra")
 	else:
 		failures.append("palpebra_contato")
@@ -152,7 +152,7 @@ func _run() -> void:
 	m.apply(sinais, -1.0, 0.10)
 	var lid_expr := lid_mi.get_blend_shape_value(lid_idx) if lid_mi else -1.0
 	print("palpebra semicerrado+contato0.10=", lid_expr)
-	if absf(lid_expr - 0.85 * 0.62) <= 0.02:
+	if absf(lid_expr - 0.45 * 0.62) <= 0.02:
 		print("PASS palpebra_expressao_sobre_contato_menor")
 	else:
 		failures.append("palpebra_expressao")
