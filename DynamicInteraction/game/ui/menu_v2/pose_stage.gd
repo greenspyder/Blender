@@ -152,7 +152,7 @@ func _seat_blow_grip_hands() -> void:
 	var upv: Vector3 = side_v.normalized().cross(axis).normalized()
 	var curl_dose := float(OS.get_environment("BLOW_GRIP_CURL")) if OS.get_environment("BLOW_GRIP_CURL") != "" else 1.25
 	for side in sides:
-		var dist_mm := float(OS.get_environment("BLOW_GRIP_DIST_" + side)) if OS.get_environment("BLOW_GRIP_DIST_" + side) != "" else (70.0 if side == "R" else 100.0)
+		var dist_mm := float(OS.get_environment("BLOW_GRIP_DIST_" + side)) if OS.get_environment("BLOW_GRIP_DIST_" + side) != "" else (45.0 if side == "R" else 70.0) # migra-v51: maos sobem pra junto da boca (HyperDeep) e as linhas de dedo somem do peito na media/funda; BLOW_GRIP_DIST_L=100 BLOW_GRIP_DIST_R=70 volta
 		var follow := float(OS.get_environment("BLOW_GRIP_FOLLOW")) if OS.get_environment("BLOW_GRIP_FOLLOW") != "" else 0.15
 		dist_mm += clampf(0.110 - float(_canal_state.get("depth", 0.110)), 0.0, 0.090) * 1000.0 * follow
 		var grip_c := seal_c - axis * (dist_mm / 1000.0)
