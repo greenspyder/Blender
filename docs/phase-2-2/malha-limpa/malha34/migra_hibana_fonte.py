@@ -317,7 +317,17 @@ for cmesh in (11, 12):
                     _qt = _q.copy()
                     _qt[:, :2] = _c + _u * _rt[:, None]
                     _outer = np.clip((_rt - 0.040) / 0.008, 0.0, 1.0)
-                    _qt[:, 2] = (E('MIGRA_V28_Z', 0.161)
+                    # MIGRA_V29 base esquerda/arco fino (residual
+                    # v28): so o arco direito lia selo; esquerda/
+                    # base atras do toco diagonal. Expandir so o
+                    # quadrante LL (LL_R 12/18) nao descobria e
+                    # LL18 virava loop rosa sob o queixo no perfil;
+                    # R0 42 engrossava o arco. Avancar o plano do
+                    # anel z161->169 emerge esquerda/topo/base e
+                    # fecha o circulo; z175 traz linha rosa no
+                    # perfil, rejeitada. MIGRA_V29=0 volta z161.
+                    _z29 = 0.161 + E('MIGRA_V29', 1) * 0.008
+                    _qt[:, 2] = (E('MIGRA_V28_Z', _z29)
                                  - E('MIGRA_V28_ZVERT', 0.013)
                                  * np.abs(_u[:, 1]) ** 2
                                  - E('MIGRA_V28_ZOUT', 0.004) * _outer
