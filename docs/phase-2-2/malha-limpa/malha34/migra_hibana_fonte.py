@@ -136,15 +136,15 @@ if E('MIGRA_HEAD_MORPH', 1):
         t = np.clip((x-a)/(b-a), 0, 1); return t*t*(3-2*t)
     _C45 = np.array([E('MIGRA_V45_CX', 0.0), E('MIGRA_V45_CY', 1.583)])
     for _pj in (0, 6, 8):
-        _RX45 = E('MIGRA_V45_RX', 0.027); _RY45 = E('MIGRA_V45_RY', 0.031)
+        _RX45 = E('MIGRA_V45_RX', 0.032); _RY45 = E('MIGRA_V45_RY', 0.042) # migra-v62 Lucas: boca nem parece abrir; loop maior le abertura frente/perfil (gate RX27/RY31/LIP0,5/SKIN0,5/MOUTH0,5/ZWRAP0,45/BULGE0,006 volta)
         _dose45 = _v45
         if _v46 and _pj == 8:
-            _RX45 = E('MIGRA_V46_RX', 0.027); _RY45 = E('MIGRA_V46_RY', 0.031)
-            _dose45 = E('MIGRA_V46_LIP', 0.5)
+            _RX45 = E('MIGRA_V46_RX', 0.032); _RY45 = E('MIGRA_V46_RY', 0.042)
+            _dose45 = E('MIGRA_V46_LIP', 0.9)
         elif _v46 and _pj == 6:
-            _dose45 = E('MIGRA_V46_MOUTH', 0.5)
+            _dose45 = E('MIGRA_V46_MOUTH', 0.9)
         elif _v46 and _pj == 0:
-            _dose45 = E('MIGRA_V46_SKIN', 0.5)
+            _dose45 = E('MIGRA_V46_SKIN', 0.7)
         _pos = acc(g, binb, g['meshes'][7]['primitives'][_pj]
                    ['attributes']['POSITION'])
         _rel = _pos[:, :2] - _C45
@@ -152,7 +152,7 @@ if E('MIGRA_HEAD_MORPH', 1):
         _u = _rel / _r[:, None]
         _rt = 1.0/np.sqrt((_u[:, 0]/_RX45)**2 + (_u[:, 1]/_RY45)**2)
         _inner = np.clip(_rt - _r, 0.0, None)
-        _bulge = (E('MIGRA_V45_BULGE', 0.006)
+        _bulge = (E('MIGRA_V45_BULGE', 0.010)
                   * np.exp(-((_r-_rt)/E('MIGRA_V45_SIGMA', 0.022))**2)
                   * _s45(0.0, 0.012, _r-_rt))
         _dr = _inner + _bulge
@@ -164,7 +164,7 @@ if E('MIGRA_HEAD_MORPH', 1):
         _rad = np.zeros_like(_pos)
         _rad[:, :2] = _u * (_dr*_gate)[:, None]
         _rad[:, 2] = (-(_pos[:, 2]-E('MIGRA_V45_ZC', 0.130))
-                      * E('MIGRA_V45_ZWRAP', 0.45)
+                      * E('MIGRA_V45_ZWRAP', 1.2)
                       * np.clip(_inner/_rt, 0, 1) * _gate)
         _old = md['boca_haste'][_pj]
         md['boca_haste'][_pj] = _old*(1-_dose45) + _rad*_dose45
