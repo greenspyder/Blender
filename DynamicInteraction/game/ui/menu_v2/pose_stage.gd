@@ -228,7 +228,7 @@ func _seat_blow_grip_hands() -> void:
 			if idx2 >= 0:
 				var base_rot2: Quaternion = _base_of(bn2)["rot"]
 				_skeleton.set_bone_pose_rotation(idx2, base_rot2 * Quaternion(Vector3.RIGHT, 0.45 * curl_dose * clampf(dose, 0.0, 1.0)))
-		var hand_scale := float(OS.get_environment("BLOW_GRIP_HAND_SCALE")) if OS.get_environment("BLOW_GRIP_HAND_SCALE") != "" else 0.72
+		var hand_scale := float(OS.get_environment("BLOW_GRIP_HAND_SCALE")) if OS.get_environment("BLOW_GRIP_HAND_SCALE") != "" else 0.5 # migra-v52: mao menor some as linhas de dedo da mao L sobre o peito na retirada/media, perfil segue segurando sob a haste (0.72 volta, 0.6 ainda deixava linhas)
 		var hidx := _skeleton.find_bone("DEF-hand." + side)
 		if hidx >= 0:
 			var base_scale: Vector3 = _base_of("DEF-hand." + side).get("scale", Vector3.ONE)
