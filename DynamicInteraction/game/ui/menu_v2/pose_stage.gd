@@ -2845,9 +2845,26 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# R8: a haste recem-exposta na retirada sai molhada (ref
 		# 5edcd3fc t4.4 s) — brilho ganha o termo da retirada.
 		var gloss_len := 0.085 + 0.045 * shallow + 0.015 * wet_exit
+		# migra-v56: ancora fixa a 105mm punha o brilho alem do toco
+		# curto media/funda = riscos cinza flutuando no perfil/3-4
+		# (sonda hide=saliva diff 0,39/0,74%). Brilho segue o trecho
+		# exposto: perto/curto na funda, longe/longo na retirada.
+		# SALIVA_GLOSS_V56=0 volta.
+		var gloss_off := 0.105
+		var gloss_rad := 0.80
+		var gloss_w := 0.0040
+		if OS.get_environment("SALIVA_GLOSS_V56") != "0":
+			var exposed := clampf(shallow + wet_exit, 0.0, 1.0)
+			gloss_off = lerpf(0.040, 0.105, exposed)
+			gloss_len *= lerpf(0.45, 1.0, exposed)
+			# Elipsoide a 0,80*ring_r do centro flutuava ao lado da
+			# haste (sonda hide=saliva0 diff perfil 0,21/3-4 0,35%):
+			# cola na superficie e afina na media/funda.
+			gloss_rad = lerpf(0.42, 0.80, exposed)
+			gloss_w = lerpf(0.0022, 0.0040, exposed)
 		_saliva[0].global_transform = Transform3D(
-			Basis(side * 0.0040, upv * 0.0020, axis * gloss_len * 0.32), # olhos21: fio de brilho, sem oval cinza
-			ring_c - axis * (0.105 + gloss_len * 0.4) + upv * (ring_r * 0.18) + cam_radial * (ring_r * 0.80))
+			Basis(side * gloss_w, upv * 0.0020, axis * gloss_len * 0.32), # olhos21: fio de brilho, sem oval cinza
+			ring_c - axis * (gloss_off + gloss_len * 0.4) + upv * (ring_r * 0.18) + cam_radial * (ring_r * gloss_rad))
 		# 1: fio escorrendo do labio inferior pela haste (estica na retirada)
 		# Camada 2: fio mais grosso e mais curto — liga o labio a gota
 		# sem o fio invisivel que deixava a gota solta no ar.
@@ -2989,7 +3006,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# 4: segunda faixa de brilho molhado, lado inferior da haste
 		_saliva[4].global_transform = Transform3D(
 			Basis(side * 0.0035, upv * 0.0018, axis * gloss_len * 0.28), # olhos21
-			ring_c - axis * (0.085 + gloss_len * 0.35) - upv * (ring_r * 0.30) + cam_radial * (ring_r * 0.86))
+			ring_c - axis * ((gloss_off - 0.020) + gloss_len * 0.35) - upv * (ring_r * 0.30) + cam_radial * (ring_r * (gloss_rad + 0.06)))
 		# Gota pendente + pescoco (_saliva[2]/[5], saliva-still):
 		# o fio do queixo por fase sai; entra a gota que forma no
 		# labio inferior alimentada pelo filme (taxa segue a saliva
