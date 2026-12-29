@@ -316,8 +316,8 @@ func _retire_mouth_standins() -> void:
 	if mi.find_blend_shape_by_name("boca_haste") < 0:
 		return
 	_expr.set_source_visible(true)
-	if _lip_ring != null:
-		_lip_ring.visible = false
+	if _lip_ring != null and OS.get_environment("V63_RIM") == "0":
+		_lip_ring.visible = false # v63: V63_RIM=1 mantem rim labial na frente do cilindro
 	if _lip_sleeve != null:
 		_lip_sleeve.visible = false
 	if _lip_seal != null:
@@ -2634,13 +2634,13 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	var rim_env := OS.get_environment("RIM_TORUS")
 	var rim_on := rim_env == "" or float(rim_env) > 0.5
 	var rim_s_env := OS.get_environment("RIM_S")
-	var rim_s := float(rim_s_env) if rim_s_env != "" else 0.72 # noite2: 1.25 lia arco rosa solto; 2026-12-23: 0.9 ainda lia oval rosa na funda perfil, 0.72 ancora no contato (sonda ring, folha cand2)
+	var rim_s := float(rim_s_env) if rim_s_env != "" else 0.85 # v63 rim labial frente cilindro; RIM_S=0.72 volta # noite2: 1.25 lia arco rosa solto; 2026-12-23: 0.9 ainda lia oval rosa na funda perfil, 0.72 ancora no contato (sonda ring, folha cand2)
 	var rim_basis := Basis(side * ring_r * rim_s, upv * ring_r * 0.92 * rim_s, axis * ring_r * 0.72 * rim_s)
 	var lip_pull := _phys_value("lip_pull", 0.0)
 	var rim_cam_env := OS.get_environment("RIM_CAM")
 	var rim_cam := float(rim_cam_env) if rim_cam_env != "" else 0.0 # noite2: deslocar p/ camera soltava o arco da bochecha
 	var rim_out_env := OS.get_environment("RIM_OUT")
-	var rim_out := float(rim_out_env) if rim_out_env != "" else 0.006 # noite2: 0.020 projetava o rim p/ fora do plano labial
+	var rim_out := float(rim_out_env) if rim_out_env != "" else 0.018 # v63; RIM_OUT=0.006 volta # noite2: 0.020 projetava o rim p/ fora do plano labial
 	# Rim/sleeve/lingua/saliva ancoram em seal_c (secao real no
 	# plano labial); canal/pin seguem no origin legado.
 	var seal_c: Vector3 = fr.get("seal_c", origin)

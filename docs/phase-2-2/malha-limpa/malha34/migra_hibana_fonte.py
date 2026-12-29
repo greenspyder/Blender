@@ -166,6 +166,9 @@ if E('MIGRA_HEAD_MORPH', 1):
         _rad[:, 2] = (-(_pos[:, 2]-E('MIGRA_V45_ZC', 0.130))
                       * E('MIGRA_V45_ZWRAP', 1.2)
                       * np.clip(_inner/_rt, 0, 1) * _gate)
+        if _pj == 8: # v63: labio na frente do cilindro (borda da haste)
+            _rad[:, 2] += (E('MIGRA_V63_LIPZFWD', 0.020) # v63 julgada folha_combo; =0 volta
+                           * np.clip(_inner/_rt, 0, 1))
         _old = md['boca_haste'][_pj]
         md['boca_haste'][_pj] = _old*(1-_dose45) + _rad*_dose45
         print(f"v45 prim{_pj} maxrad={np.linalg.norm(_rad,axis=1).max()*1000:.1f}mm "
@@ -679,10 +682,10 @@ if E('MIGRA_V62', 1):
     _rim62 = _ss62(0.002, 0.010, _r62) * (1.0 - _ss62(0.010, 0.018, _r62))
     _roll62 = _ss62(0.008, 0.016, _r62) * (1.0 - _ss62(0.028, 0.042, _r62))
     _dr62 = (np.clip(_rt62 - _r62, 0.0, 0.024) * _rim62
-             + np.clip(0.031 - _r62, 0.0, 0.020) * _roll62)
+             + np.clip(E('MIGRA_V63_ROLL_R', 0.031) - _r62, 0.0, 0.020) * _roll62)
     _gate62 = _ss62(0.08, 0.11, _pos62[:, 2]) * (1.0 - _ss62(0.160, 0.172, _pos62[:, 2]))
     _gate62 *= (1.0 - _ss62(1.608, 1.626, _pos62[:, 1])) * _ss62(1.550, 1.562, _pos62[:, 1])
-    _dz62 = 0.010 * _roll62 * _gate62
+    _dz62 = E('MIGRA_V63_ROLLZ', 0.025) * _roll62 * _gate62 # v63; =0.010 volta
     _d62 = np.zeros_like(_pos62)
     _d62[:, 0] = _u62[:, 0] * _dr62 * _gate62
     _d62[:, 1] = _u62[:, 1] * _dr62 * _gate62
