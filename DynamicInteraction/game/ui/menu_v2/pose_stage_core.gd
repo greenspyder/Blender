@@ -1588,10 +1588,20 @@ func _shape_blow_hair_front_low(mi: MeshInstance3D) -> void:
 	for s in src.get_surface_count():
 		var arrays: Array = src.surface_get_arrays(s)
 		var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var tuck_env := OS.get_environment("HAIR_LOW_TUCK")
+		var tuck := float(tuck_env) if tuck_env != "" else 1.0 # migra-v35 julgada; HAIR_LOW_TUCK=0 volta
 		for i in verts.size():
 			var v := verts[i]
 			if v.y < y_cut:
-				v.y = y_cut - (y_cut - v.y) * low_f
+				var below := y_cut - v.y
+				v.y = y_cut - below * low_f
+				if tuck > 0.0:
+					# migra-v35: comprimir so Y deitava a mecha baixa
+					# em fita preta horizontal no perfil; recolhe
+					# tambem x/z p/ tras do pescoco conforme desce.
+					var w := clampf(below / 0.220, 0.0, 1.0) * clampf(tuck, 0.0, 1.4)
+					v.x *= 1.0 - 0.45 * clampf(w, 0.0, 1.0)
+					v.z -= 0.085 * clampf(w, 0.0, 1.0)
 			verts[i] = v
 		arrays[Mesh.ARRAY_VERTEX] = verts
 		fixed.add_surface_from_arrays(src.surface_get_primitive_type(s), arrays, src.surface_get_blend_shape_arrays(s))
