@@ -5449,11 +5449,13 @@ func _update_contact_physics(delta: float) -> void:
 	if _skeleton != null:
 		var lid: float = _contact_phys.value("eyelid")
 		# migra-v43 (HyperDeep): olho fecha so no fundo do curso.
-		# Sinal + abria/expoe esclera; -0,2 desce a pele sobre a
-		# iris so com profundidade >90 mm (fora/media/retirada
-		# mantem o olho da base; -0,45/-0,9 lasca branca na funda).
-		# LID_ROT=0.16 volta ao comportamento anterior em tudo.
-		var lid_rot := float(OS.get_environment("LID_ROT")) if OS.get_environment("LID_ROT") != "" else lerpf(0.16, -0.2, smoothstep(0.090, 0.110, float(_canal_state.get("depth", 0.0)))) if _pose_id == "blow_grossa" else 0.16
+		# migra-v54: a inversao do osso p/ -0,2 na funda lascava
+		# o olho (iris em boto marrom, esclera em lascas na folha);
+		# 0/-0,08 idem. Sem inversao o morph semicerrado fecha
+		# limpo na funda e media/retirada nao mudam.
+		# LID_ROT_DEEP=-0.2 volta a inversao da v43.
+		var _lid_deep := float(OS.get_environment("LID_ROT_DEEP")) if OS.get_environment("LID_ROT_DEEP") != "" else 0.16
+		var lid_rot := float(OS.get_environment("LID_ROT")) if OS.get_environment("LID_ROT") != "" else lerpf(0.16, _lid_deep, smoothstep(0.090, 0.110, float(_canal_state.get("depth", 0.0)))) if _pose_id == "blow_grossa" else 0.16
 		for bn in ["DEF-lid.T.L", "DEF-lid.T.R"]:
 			var li := _skeleton.find_bone(bn)
 			if li >= 0:
