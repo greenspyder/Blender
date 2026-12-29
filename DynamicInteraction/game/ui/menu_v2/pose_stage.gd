@@ -2830,6 +2830,15 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		var saliva_phys := _phys_value("saliva", lub)
 		var fluid_phys := _phys_value("fluid", 0.0)
 		var wet := 0.35 + 0.65 * saliva_phys
+		# migra-v55: fio/gota so na retirada/rasa; na media/funda os
+		# ganchos brancos flutuavam soltos sob a haste (folha v54
+		# perfil). Brilho/camada gradual (gloss) intacto; fio nasce
+		# por contato na retirada, igual HyperDeep (brilho antes
+		# de fio). SALIVA_HOOK_V55=0 volta.
+		var hook_gate := 1.0
+		if OS.get_environment("SALIVA_HOOK_V55") != "0":
+			hook_gate = clampf(maxf(wet_exit,
+				smoothstep(0.35, 0.75, shallow)), 0.0, 1.0)
 		# 0: brilho molhado ao longo da haste fora da boca (lubrificacao)
 		# Camada 2 (refs novas): brilho mais longo e mais fraco — filme
 		# de sheen continuo, nao ovals brancos no zoom.
@@ -2953,6 +2962,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			for _i in 60:
 				_saliva_bridge.step(anchors_a, anchors_a, 1.0 / 60.0, gravity_dir)
 		_saliva_bridge.step(anchors_a, anchors_b, _face_dt, gravity_dir)
+		(_saliva_mesh_mi.material_override as StandardMaterial3D).albedo_color.a = (float(OS.get_environment("SALIVA_A")) if OS.get_environment("SALIVA_A") != "" else 0.68) * (0.08 + 0.92 * hook_gate)
 		_saliva_bridge.build(_saliva_mesh_mi.mesh as ImmediateMesh,
 			Transform3D(Basis.from_scale(Vector3.ONE * 0.001), Vector3.ZERO))
 		if OS.get_environment("SALIVA_LOG") != "":
@@ -3012,12 +3022,12 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 				_drop_vol = 4.0
 		var drop_r := pow(3.0 * _drop_vol / (4.0 * PI), 1.0 / 3.0) * 0.001
 		var drop_sy := 1.15
-		var drop_alpha := 0.55
+		var drop_alpha := 0.55 * hook_gate
 		if _drop_mode == 1:
 			drop_sy = 1.0 + minf(_drop_vel * 0.45, 0.75)
 		elif _drop_mode == 2:
 			drop_sy = 0.32
-			drop_alpha = 0.55 * (1.0 - _drop_fade / 0.6)
+			drop_alpha = 0.55 * hook_gate * (1.0 - _drop_fade / 0.6)
 		var drop_sxz := drop_r / sqrt(drop_sy)
 		_saliva[2].visible = _drop_vol > 6.0
 		_saliva[2].global_transform = Transform3D(
@@ -3038,7 +3048,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			Basis(strand_side * neck_r, gravity_dir * neck_half,
 				strand_axis * neck_r), neck_mid)
 		var neck_mat := _saliva[5].material_override as StandardMaterial3D
-		neck_mat.albedo_color.a = 0.50
+		neck_mat.albedo_color.a = 0.50 * hook_gate
 		neck_mat.emission_energy_multiplier = 0.05
 	if has_meta("seal_log"):
 		print("[anel] raio_mm ", snapped(ring_r * 1000.0, 0.1), " haste_mm ", snapped(shaft_r * 1000.0, 0.1),
