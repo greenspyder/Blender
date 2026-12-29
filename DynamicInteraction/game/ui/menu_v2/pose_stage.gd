@@ -174,7 +174,10 @@ func _seat_blow_grip_hands() -> void:
 		var axis_w := to_tgt.normalized()
 		var proj := (len_a * len_a - len_b * len_b + dist * dist) / (2.0 * dist)
 		var height := sqrt(maxf(0.0, len_a * len_a - proj * proj))
-		var pole := Vector3(sx * (float(OS.get_environment("BLOW_GRIP_POLE_X")) if OS.get_environment("BLOW_GRIP_POLE_X") != "" else 1.1), -1.0, -0.25)
+		var pole_x_env := OS.get_environment("BLOW_GRIP_POLE_X_" + side)
+		if pole_x_env == "":
+			pole_x_env = OS.get_environment("BLOW_GRIP_POLE_X")
+		var pole := Vector3(sx * (float(pole_x_env) if pole_x_env != "" else (2.2 if side == "L" else 1.1)), -1.0, -0.25) # migra-v49: cotovelo L pra fora some o bloco palido do antebraco com tracos pretos na media/funda (BLOW_GRIP_POLE_X_L=1.1 volta)
 		var pole_off := (pole - axis_w * pole.dot(axis_w)).normalized()
 		var elbow_pos := sh_w + axis_w * proj + pole_off * height
 		_aim_bone_once(_skeleton, "DEF-upper_arm." + side, "DEF-forearm." + side, elbow_pos, 0.9999, 1.4)
@@ -206,7 +209,7 @@ func _seat_blow_grip_hands() -> void:
 					var seg_gain := 1.0 if seg == "01" else (0.5 if seg == "02" else 0.25)
 					var side_sign := 1.0 if side == "L" else -1.0
 					_skeleton.set_bone_pose_rotation(idx, base_rot * Quaternion(Vector3.RIGHT, float(curl[seg]) * curl_dose * (float(OS.get_environment("BLOW_GRIP_CURL_SIGN")) if OS.get_environment("BLOW_GRIP_CURL_SIGN") != "" else -1.0) * clampf(dose, 0.0, 1.0)) * Quaternion(Vector3.BACK, float(adduct[finger]) * adduct_dose * seg_gain * side_sign))
-		var fscale := float(OS.get_environment("BLOW_GRIP_FINGER_SCALE")) if OS.get_environment("BLOW_GRIP_FINGER_SCALE") != "" else 0.3 # migra-v48: dedo mais curto some a linha rosa longa na retirada (0.4 volta); migra-v43: dedo curto nao vira aranha na retirada segurando (0.65 aranha, folha v43); migra-v41: 0.8 deixava dedo diagonal sobre o peito; 0.65 enrola curto, gate =0.8
+		var fscale := float(OS.get_environment("BLOW_GRIP_FINGER_SCALE")) if OS.get_environment("BLOW_GRIP_FINGER_SCALE") != "" else 0.18 # migra-v49: dedo mais curto some as linhas rosas do peito com o pole L novo (0.3 volta); migra-v48: dedo mais curto some a linha rosa longa na retirada (0.4 volta); migra-v43: dedo curto nao vira aranha na retirada segurando (0.65 aranha, folha v43); migra-v41: 0.8 deixava dedo diagonal sobre o peito; 0.65 enrola curto, gate =0.8
 		# migra-v42: escala uniforme afinava o dedo junto (palito rosa sobre a
 		# haste). Comprimento (Y do osso) segue fscale; grossura (XZ) 0.95:
 		# dedos grossos enrolam atras da haste, pontas espiando do outro
