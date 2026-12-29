@@ -318,8 +318,8 @@ func _retire_mouth_standins() -> void:
 	_expr.set_source_visible(true)
 	if _lip_ring != null and OS.get_environment("V63_RIM") == "0":
 		_lip_ring.visible = false # v63: V63_RIM=1 mantem rim labial na frente do cilindro
-	if _lip_sleeve != null:
-		_lip_sleeve.visible = false
+	if _lip_sleeve != null and OS.get_environment("V64_SLEEVE") == "0":
+		_lip_sleeve.visible = false # v64 manga pele haste julgada folha_s6; V64_SLEEVE=0 volta
 	if _lip_seal != null:
 		_lip_seal.visible = false
 	if _oral_cavity != null:
@@ -2223,6 +2223,19 @@ func _make_lip_sleeve() -> ArrayMesh:
 		[0.15, 1.50, skin, 0.8],
 		[0.36, 1.82, skin, 1.0],
 	]
+	if OS.get_environment("V64_SLEEVE") != "0":
+		# v64: manga curta de pele/labio ao longo da haste p/ fora
+		# (camera), afunilando ate encostar na haste; massa topo/base.
+		var _l64 := float(OS.get_environment("V64_LEN")) if OS.get_environment("V64_LEN") != "" else 0.65
+		var _r64 := float(OS.get_environment("V64_R")) if OS.get_environment("V64_R") != "" else 1.12
+		skirt = [
+			[0.10, 1.10 * _r64, skin, 0.0],
+			[0.0, 1.04 * _r64, lip.lerp(skin, 0.35), 0.0],
+			[-0.22 * _l64, 0.99 * _r64, lip, 0.0],
+			[-0.48 * _l64, 0.93 * _r64, lip.lerp(skin, 0.45), 0.0],
+			[-0.78 * _l64, 0.875 * _r64, skin, 0.0],
+			[-1.0 * _l64, 0.855 * _r64, skin, 0.0],
+		]
 	var fundo := [
 		[0.02, 0.74, Color(0.32, 0.11, 0.11), 0.0],
 		[0.38, 0.81, Color(0.19, 0.06, 0.06), 0.2],
@@ -2237,7 +2250,7 @@ func _make_lip_sleeve() -> ArrayMesh:
 	for pi in 2:
 		if pi == 0 and OS.get_environment("SKIRT_OFF") == "1":
 			continue
-		if pi == 1 and OS.get_environment("FUNDO_OFF") == "1":
+		if pi == 1 and (OS.get_environment("FUNDO_OFF") == "1" or OS.get_environment("V64_SLEEVE") != "0"):
 			continue
 		var profile: Array = skirt if pi == 0 else fundo
 		var base: int = verts.size()
@@ -2254,9 +2267,11 @@ func _make_lip_sleeve() -> ArrayMesh:
 				# saia inferior recolhe p/ o queixo (cone simetrico
 				# lia placa rosa pendurada sob a haste na frontal)
 				var rr := r * (1.0 + 0.05 * absf(sa) - 0.04 * absf(ca))
+				if OS.get_environment("V64_SLEEVE") != "0":
+					rr = r * (1.0 + 0.10 * absf(sa) - 0.05 * absf(ca))
 				var zz := z
 				var col: Color = ring[2]
-				if pi == 0 and sa < 0.0:
+				if pi == 0 and sa < 0.0 and OS.get_environment("V64_SLEEVE") == "0":
 					# arco inferior colapsa p/ a haste: quem preenche
 					# e topo/lados (vao do circulo); embaixo ja ha
 					# labio inferior/pads, saia cheia lia placa/lingua
@@ -2274,7 +2289,7 @@ func _make_lip_sleeve() -> ArrayMesh:
 					y_s *= lerpf(1.0, 0.58, float(ring[3]))
 				verts.append(Vector3(ca * rr, sa * rr * y_s, zz))
 				normals.append(Vector3(ca, sa, -0.35).normalized())
-				col.a = 1.0 if pi == 1 else 0.0
+				col.a = 1.0 if (pi == 1 or OS.get_environment("V64_SLEEVE") != "0") else 0.0
 				colors.append(col)
 		for k in profile.size() - 1:
 			for i in seg:
@@ -2678,10 +2693,11 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# sob a haste -- fade pelo angulo normal x vista. Fundo
 		# (alpha vertice=1) fica opaco sempre: profundidade legivel.
 		var sleeve_shader := Shader.new()
-		sleeve_shader.code = "shader_type spatial;\nrender_mode blend_mix, depth_draw_never, cull_disabled, diffuse_lambert, specular_disabled;\nvarying vec4 vc;\nvarying vec3 wn;\nvarying vec3 wp;\nvoid vertex() { vc = COLOR; wn = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz); wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }\nvoid fragment() { vec3 vdir = normalize(CAMERA_POSITION_WORLD - wp); float facing = abs(dot(normalize(wn), vdir)); float fade = smoothstep(0.18, 0.55, facing); ALBEDO = vc.rgb; ALPHA = max(vc.a, fade); ROUGHNESS = 0.75; }\n"
+		sleeve_shader.code = "shader_type spatial;\nrender_mode blend_mix, depth_draw_never, cull_disabled, diffuse_lambert, specular_disabled;\nuniform float v64 = 0.0;\nvarying vec4 vc;\nvarying vec3 wn;\nvarying vec3 wp;\nvarying vec3 ax;\nvoid vertex() { vc = COLOR; wn = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz); wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; ax = normalize((MODEL_MATRIX * vec4(0.0, 0.0, 1.0, 0.0)).xyz); }\nvoid fragment() { vec3 vdir = normalize(CAMERA_POSITION_WORLD - wp); float facing = abs(dot(normalize(wn), vdir)); float fade = smoothstep(0.18, 0.55, facing); float axfade = mix(1.0, smoothstep(0.55, 0.75, abs(dot(ax, vdir))), v64); ALBEDO = vc.rgb; ALPHA = max(vc.a, fade) * axfade; ROUGHNESS = 0.75; }\n"
 		var sleeve_mat := ShaderMaterial.new()
 		sleeve_mat.shader = sleeve_shader
 		sleeve_mat.render_priority = 9
+		sleeve_mat.set_shader_parameter("v64", 1.0 if OS.get_environment("V64_SLEEVE") != "0" else 0.0)
 		_lip_sleeve.material_override = sleeve_mat
 		_lip_sleeve.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(_lip_sleeve)
