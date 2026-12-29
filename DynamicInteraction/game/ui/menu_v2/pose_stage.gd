@@ -2226,15 +2226,13 @@ func _make_lip_sleeve() -> ArrayMesh:
 	if OS.get_environment("V64_SLEEVE") != "0":
 		# v64: manga curta de pele/labio ao longo da haste p/ fora
 		# (camera), afunilando ate encostar na haste; massa topo/base.
-		var _l64 := float(OS.get_environment("V64_LEN")) if OS.get_environment("V64_LEN") != "" else 0.65
-		var _r64 := float(OS.get_environment("V64_R")) if OS.get_environment("V64_R") != "" else 1.12
+		var _l64 := float(OS.get_environment("V64_LEN")) if OS.get_environment("V64_LEN") != "" else 0.30
+		var _r64 := float(OS.get_environment("V64_R")) if OS.get_environment("V64_R") != "" else 1.26
 		skirt = [
-			[0.10, 1.10 * _r64, skin, 0.0],
-			[0.0, 1.04 * _r64, lip.lerp(skin, 0.35), 0.0],
-			[-0.22 * _l64, 0.99 * _r64, lip, 0.0],
-			[-0.48 * _l64, 0.93 * _r64, lip.lerp(skin, 0.45), 0.0],
-			[-0.78 * _l64, 0.875 * _r64, skin, 0.0],
-			[-1.0 * _l64, 0.855 * _r64, skin, 0.0],
+			[0.05, 1.02 * _r64, skin, 0.0],
+			[0.0, 1.00 * _r64, lip.lerp(skin, 0.25), 0.0],
+			[-0.45 * _l64, 0.97 * _r64, lip, 0.0],
+			[-1.0 * _l64, 0.94 * _r64, skin, 0.0],
 		]
 	var fundo := [
 		[0.02, 0.74, Color(0.32, 0.11, 0.11), 0.0],
@@ -2268,7 +2266,7 @@ func _make_lip_sleeve() -> ArrayMesh:
 				# lia placa rosa pendurada sob a haste na frontal)
 				var rr := r * (1.0 + 0.05 * absf(sa) - 0.04 * absf(ca))
 				if OS.get_environment("V64_SLEEVE") != "0":
-					rr = r * (1.0 + 0.10 * absf(sa) - 0.05 * absf(ca))
+					rr = r
 				var zz := z
 				var col: Color = ring[2]
 				if pi == 0 and sa < 0.0 and OS.get_environment("V64_SLEEVE") == "0":
@@ -2287,6 +2285,10 @@ func _make_lip_sleeve() -> ArrayMesh:
 				var y_s := 0.94
 				if pi == 0:
 					y_s *= lerpf(1.0, 0.58, float(ring[3]))
+				# V64: a base Y*0.92 achatava o circulo e a haste
+				# furava topo/base. 1/0.92 deixa redondo no mundo.
+				if OS.get_environment("V64_SLEEVE") != "0" and pi == 0:
+					y_s = 1.0 / 0.92
 				verts.append(Vector3(ca * rr, sa * rr * y_s, zz))
 				normals.append(Vector3(ca, sa, -0.35).normalized())
 				col.a = 1.0 if (pi == 1 or OS.get_environment("V64_SLEEVE") != "0") else 0.0
@@ -2693,7 +2695,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# sob a haste -- fade pelo angulo normal x vista. Fundo
 		# (alpha vertice=1) fica opaco sempre: profundidade legivel.
 		var sleeve_shader := Shader.new()
-		sleeve_shader.code = "shader_type spatial;\nrender_mode blend_mix, depth_draw_never, cull_disabled, diffuse_lambert, specular_disabled;\nuniform float v64 = 0.0;\nvarying vec4 vc;\nvarying vec3 wn;\nvarying vec3 wp;\nvarying vec3 ax;\nvoid vertex() { vc = COLOR; wn = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz); wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; ax = normalize((MODEL_MATRIX * vec4(0.0, 0.0, 1.0, 0.0)).xyz); }\nvoid fragment() { vec3 vdir = normalize(CAMERA_POSITION_WORLD - wp); float facing = abs(dot(normalize(wn), vdir)); float fade = smoothstep(0.18, 0.55, facing); float axfade = mix(1.0, smoothstep(0.55, 0.75, abs(dot(ax, vdir))), v64); ALBEDO = vc.rgb; ALPHA = max(vc.a, fade) * axfade; ROUGHNESS = 0.75; }\n"
+		sleeve_shader.code = "shader_type spatial;\nrender_mode blend_mix, depth_draw_never, cull_disabled, diffuse_lambert, specular_disabled;\nuniform float v64 = 0.0;\nuniform float dose = 1.0;\nvarying vec4 vc;\nvarying vec3 wn;\nvarying vec3 wp;\nvarying vec3 ax;\nvoid vertex() { vc = COLOR; wn = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz); wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; ax = normalize((MODEL_MATRIX * vec4(0.0, 0.0, 1.0, 0.0)).xyz); }\nvoid fragment() { vec3 vdir = normalize(CAMERA_POSITION_WORLD - wp); float facing = abs(dot(normalize(wn), vdir)); float fade = smoothstep(0.18, 0.55, facing); float axfade = mix(1.0, smoothstep(0.55, 0.75, abs(dot(ax, vdir))), v64); ALBEDO = vc.rgb; ALPHA = max(vc.a, fade) * axfade * dose; ROUGHNESS = 0.75; }\n"
 		var sleeve_mat := ShaderMaterial.new()
 		sleeve_mat.shader = sleeve_shader
 		sleeve_mat.render_priority = 9
@@ -2705,6 +2707,11 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	_lip_sleeve.global_transform = Transform3D(
 		Basis(side * ring_r, upv * ring_r * 0.92, axis * ring_r),
 		rim_c + axis * 0.004)
+	if _lip_sleeve.material_override is ShaderMaterial:
+		var _sleeve_dose := 1.0
+		if OS.get_environment("V64_SLEEVE") != "0":
+			_sleeve_dose = smoothstep(0.052, 0.088, float(_canal_state.get("depth", 0.0)))
+		(_lip_sleeve.material_override as ShaderMaterial).set_shader_parameter("dose", _sleeve_dose)
 	var ring_c: Vector3 = rim_c
 	var ring_proj := -0.004 - 0.003 * maxf(lip_pull, 0.0)
 	# 0.0.5: pads/cavidade seguem o contato fisico (abertura,
