@@ -968,7 +968,7 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					# rosto frontal; contato recolhe so o leque
 					# alem do plano, secao/haste intactas.
 					var _cl := (float(_e_clamp) if _e_clamp != "" else 90.0) / 1000.0 # migra-v50: clamp90+range140 toco funda horizontal sem espinho (60 rasga, 75 espinho longo); migra-v34 clamp75; ROOT_CLAMP_MM=75 volta
-					var _clk := float(_e_clampk) if _e_clampk != "" else 3.2 # migra-v62: K3,2+fan11 (gate acima); migra-v60: K2,5+fan18 capa/espinho mais curtos media/funda sem haste dupla (K2,3/2,7/3,0 renderizadas, clamp80 racha dupla, range150 rasga externa); ROOT_CLAMP_K=2.1 ROOT_FAN_MM=25.2 volta; migra-v59: com peca 70% o leque dobra mais sem rachar (2,0/2,1 renderizadas, capa/espinho encurtam media/funda, retirada/opening/neutra diff 0; 2,2 rachava a 100%); ROOT_CLAMP_K=1.8 volta; migra-v53 1,8
+					var _clk := float(_e_clampk) if _e_clampk != "" else 6.0 # migra-v67: K6,0 capa/espinho do toco mais curtos media/funda/perfil/3q sem rachar (K4,5 menor, K8,0 notch perfil, fan7/clamp70/mao maior rejeitados folha); ROOT_CLAMP_K=3.2 volta; migra-v62: K3,2+fan11 (gate acima); migra-v60: K2,5+fan18 capa/espinho mais curtos media/funda sem haste dupla (K2,3/2,7/3,0 renderizadas, clamp80 racha dupla, range150 rasga externa); ROOT_CLAMP_K=2.1 ROOT_FAN_MM=25.2 volta; migra-v59: com peca 70% o leque dobra mais sem rachar (2,0/2,1 renderizadas, capa/espinho encurtam media/funda, retirada/opening/neutra diff 0; 2,2 rachava a 100%); ROOT_CLAMP_K=1.8 volta; migra-v53 1,8
 					if along < -_cl:
 						center += axis * (-_cl - along) * _clk * deep
 					# Centro da secao no plano do selo (2026-12-23
