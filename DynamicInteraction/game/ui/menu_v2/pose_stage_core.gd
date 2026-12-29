@@ -3355,10 +3355,21 @@ func _seat_opening_hands() -> void:
 		# poe palma/dedos sobre a banda; dose 1,4 cruza no centro e
 		# 0,6 ainda pendura. OPEN_SEAT_V33=0 reproduz 69bedb6.
 		var v33_dose := float(OS.get_environment("OPEN_SEAT_V33")) if OS.get_environment("OPEN_SEAT_V33") != "" else 1.0
-		target.x += sx * (float(OS.get_environment("OPEN_SEAT_DX")) if OS.get_environment("OPEN_SEAT_DX") != "" else (lerpf(-0.035, -0.055, v33_dose) if v13 else 0.0))
+		# migra-v38: assento v33 medial demais lia dedos longos na
+		# diagonal sobre a banda. Recuar o alvo p/ dx -20 mm e
+		# z -10 mm poe palma na coroa externa e dedos horizontais
+		# agarrando, sem soltar no perfil; dx -10 sobe/cruza no
+		# topo e dx -30/-40 volta a diagonal longa. OPEN_SEAT_V38=0
+		# reproduz db27773; OPEN_SEAT_DX/DZ seguem sobrescrevendo.
+		var v38_dose := float(OS.get_environment("OPEN_SEAT_V38")) if OS.get_environment("OPEN_SEAT_V38") != "" else 1.0
+		var seat_dx := lerpf(-0.035, -0.055, v33_dose)
+		seat_dx = lerpf(seat_dx, -0.020, clampf(v38_dose, 0.0, 1.0)) if v13 else seat_dx
+		target.x += sx * (float(OS.get_environment("OPEN_SEAT_DX")) if OS.get_environment("OPEN_SEAT_DX") != "" else (seat_dx if v13 else 0.0))
 		target.y += float(OS.get_environment("OPEN_SEAT_DY")) if OS.get_environment("OPEN_SEAT_DY") != "" else (lerpf(0.02, 0.04, v33_dose) if v13 else 0.0)
 		if OS.get_environment("OPEN_SEAT_DZ") != "":
 			target.z += float(OS.get_environment("OPEN_SEAT_DZ"))
+		elif v13:
+			target.z += lerpf(0.0, -0.010, clampf(v38_dose, 0.0, 1.0))
 		# IK dois ossos analitico com pole (sulco-relief-2026-12-23):
 		# o CCD antigo mirava so direcao e deixava o braco 100% reto
 		# (cotovelo a 0,2 mm do eixo ombro->punho, punho 62 mm alem
