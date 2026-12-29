@@ -3340,8 +3340,13 @@ func _seat_opening_hands() -> void:
 		# migra-v13: roll do punho jogava a mao lateral; assento
 		# medial/alto compensa. OPEN_HAND_V13=0 reproduz 8e440e3.
 		var v13 := OS.get_environment("OPEN_HAND_V13") != "0"
-		target.x += sx * (float(OS.get_environment("OPEN_SEAT_DX")) if OS.get_environment("OPEN_SEAT_DX") != "" else (-0.035 if v13 else 0.0))
-		target.y += float(OS.get_environment("OPEN_SEAT_DY")) if OS.get_environment("OPEN_SEAT_DY") != "" else (0.02 if v13 else 0.0)
+		# migra-v33: maos pendiam ao lado das coxas no pico (amt 1,0),
+		# sem agarrar as bandas. Assento medial/alto + wrap medial/alto
+		# poe palma/dedos sobre a banda; dose 1,4 cruza no centro e
+		# 0,6 ainda pendura. OPEN_SEAT_V33=0 reproduz 69bedb6.
+		var v33_dose := float(OS.get_environment("OPEN_SEAT_V33")) if OS.get_environment("OPEN_SEAT_V33") != "" else 1.0
+		target.x += sx * (float(OS.get_environment("OPEN_SEAT_DX")) if OS.get_environment("OPEN_SEAT_DX") != "" else (lerpf(-0.035, -0.055, v33_dose) if v13 else 0.0))
+		target.y += float(OS.get_environment("OPEN_SEAT_DY")) if OS.get_environment("OPEN_SEAT_DY") != "" else (lerpf(0.02, 0.04, v33_dose) if v13 else 0.0)
 		if OS.get_environment("OPEN_SEAT_DZ") != "":
 			target.z += float(OS.get_environment("OPEN_SEAT_DZ"))
 		# IK dois ossos analitico com pole (sulco-relief-2026-12-23):
@@ -3379,7 +3384,7 @@ func _seat_opening_hands() -> void:
 		# baixo-tras e passam ~130 mm atras da superficie. Gira DEF-hand
 		# (punho parado, palma fora) para o f_middle.01 mirar um ponto na
 		# banda, medial e a frente da coroa: dedos envolvem a banda.
-		var wrap := Vector3(sx * 0.118, target.y - 0.078, target.z + 0.040) # opening-maos3-2026-12-27 wrap p/ frente: mao cola na massa no perfil, dedos agrupados atras (E enterrava, F quase igual) # fonte-morph2026-12-23 dedos agrupados na banda, sem garra medial/baixo # assimetrica2026-12-23 dedos agrupados na banda, sem garra medial # 0.0.5bw dedos agrupam na banda, menos garra # opening-maos2-2026-12-27 wrap lateral/baixo: pontas x42->80mm, dedos diagonais na banda (A/B penduravam na coxa, rejeitadas); IK 4/4/3 passos = seat -30% ms, diff folha <=0,35%
+		var wrap := Vector3(sx * lerpf(0.118, 0.090, v33_dose), target.y + lerpf(-0.078, -0.040, v33_dose), target.z + lerpf(0.040, 0.020, v33_dose)) # migra-v33 wrap medial/alto: dedos sobre a banda, nao pendurados na coxa # opening-maos3-2026-12-27 wrap p/ frente: mao cola na massa no perfil, dedos agrupados atras (E enterrava, F quase igual) # fonte-morph2026-12-23 dedos agrupados na banda, sem garra medial/baixo # assimetrica2026-12-23 dedos agrupados na banda, sem garra medial # 0.0.5bw dedos agrupam na banda, menos garra # opening-maos2-2026-12-27 wrap lateral/baixo: pontas x42->80mm, dedos diagonais na banda (A/B penduravam na coxa, rejeitadas); IK 4/4/3 passos = seat -30% ms, diff folha <=0,35%
 		# migra-v13: sonda env wrap/roll (default = vigente, gate).
 		if OS.get_environment("OPEN_WRAP_X") != "":
 			wrap.x = sx * float(OS.get_environment("OPEN_WRAP_X"))
