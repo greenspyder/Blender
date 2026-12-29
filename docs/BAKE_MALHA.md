@@ -6168,3 +6168,19 @@ coat c1 0,19/c2 0,36/c5 0,67, fora30s -0,24; rosto/opening diff
 FAILURES 0, 0 SCRIPT ERROR. Residual: base esquerda do anel
 ainda coberta pelo toco, arco fino sem circulo labial completo,
 aresta coxa/labio sombra opening. Sem S25, 0.1 aberto.
+
+**MIGRA_V29 base esquerda do anel (2026-12-28, sobre `2c4d463`):**
+so o arco direito lia selo; esquerda/base atras do toco diagonal.
+Expandir so o quadrante inferior-esquerdo (LL_R 12/18) nao
+descobria e LL18 virava loop rosa sob o queixo no perfil; R0 42
+engrossava o arco. Avancar o plano do anel z161->169 no bloco
+v28 emerge esquerda/topo/base e fecha o circulo na media/funda/
+retirada, perfil sem placa; z175 traz linha rosa no perfil,
+rejeitada. Default GLB `165f5e82`; `MIGRA_V29=0` reproduz
+`2c4d463`/`007275a4` byte-identico (cmp). Funda 109,6/media
+95,3/retirada 41,8, lateral 0,11, peca original/110; baba coat
+c1 0,19/c2 0,36/c5 0,67, fora30s -0,24; rosto/opening diff
+0,000%, media 0,667%, funda 0,633%, perfil 0,622%; testes 7/7
+FAILURES 0, 0 SCRIPT ERROR. Residual: arco ainda fino, base
+parcialmente atras da haste, aresta coxa/labio sombra opening.
+Sem S25, 0.1 aberto.
