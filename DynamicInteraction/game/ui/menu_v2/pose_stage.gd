@@ -120,6 +120,99 @@ func _seat_blow_hands() -> void:
 			print("[mao] ", side, " nuca ", use_nuca, " pulso_alvo_mm ", snapped(wrist.distance_to(target) * 1000.0, 1.0), " para_cam_mm ", snapped(cam_dot * 1000.0, 1.0))
 
 
+## migra-v39: maos DELA segurando a peca no blow_grossa (conferido
+## HyperDeep: mao guia/segura a base, nao flutua). Bracos dela
+## pendiam ao lado do corpo e a haste externa lia tubo flutuando.
+## IK analitico dois ossos (mesmo padrao opening) mirando o punho
+## sob a haste externa, palma embaixo, dedos enrolando por cima;
+## centro do agarre segue a haste no ciclo (contato runtime, nao
+## forma congelada). BLOW_GRIP_V39=0 reproduz 1e24f05.
+func _seat_blow_grip_hands() -> void:
+	if _pose_id != "blow_grossa" or _skeleton == null or _piece_axis.length() < 0.5:
+		return
+	var dose := float(OS.get_environment("BLOW_GRIP_V39")) if OS.get_environment("BLOW_GRIP_V39") != "" else 1.0
+	if dose <= 0.0:
+		return
+	var sides_env := OS.get_environment("BLOW_GRIP_SIDES")
+	var sides: Array = ["L"] if sides_env == "" else sides_env.split(",") # R cruzava o peito em massa (folha v39), rejeitada
+	var axis: Vector3 = _piece_axis.normalized()
+	var lips := _blow_lips_snapshot()
+	if lips.size() < 8:
+		return
+	var seal_c: Vector3 = _vmean(lips) + Vector3.UP * _aim_center_dy()
+	var side_v := axis.cross(Vector3.UP)
+	if side_v.length() < 0.2:
+		side_v = axis.cross(Vector3.RIGHT)
+	var upv: Vector3 = side_v.normalized().cross(axis).normalized()
+	var curl_dose := float(OS.get_environment("BLOW_GRIP_CURL")) if OS.get_environment("BLOW_GRIP_CURL") != "" else 1.25
+	for side in sides:
+		var dist_mm := float(OS.get_environment("BLOW_GRIP_DIST_" + side)) if OS.get_environment("BLOW_GRIP_DIST_" + side) != "" else (138.0 if side == "R" else 100.0)
+		var grip_c := seal_c - axis * (dist_mm / 1000.0)
+		var sh_w := _bone_world(_skeleton, "DEF-upper_arm." + side)
+		var el_w := _bone_world(_skeleton, "DEF-forearm." + side)
+		var wr_w := _bone_world(_skeleton, "DEF-hand." + side)
+		if sh_w == Vector3.ZERO or wr_w == Vector3.ZERO:
+			continue
+		var sx := 1.0 if sh_w.x >= grip_c.x else -1.0
+		var below_mm := float(OS.get_environment("BLOW_GRIP_BELOW_MM")) if OS.get_environment("BLOW_GRIP_BELOW_MM") != "" else 30.0
+		var out_mm := float(OS.get_environment("BLOW_GRIP_OUT_MM")) if OS.get_environment("BLOW_GRIP_OUT_MM") != "" else 42.0
+		var fwd_mm := float(OS.get_environment("BLOW_GRIP_FWD_MM")) if OS.get_environment("BLOW_GRIP_FWD_MM") != "" else 34.0
+		var target := grip_c - upv * (below_mm / 1000.0) + Vector3(sx * out_mm / 1000.0, 0.0, 0.0) - axis * (fwd_mm / 1000.0)
+		target = wr_w.lerp(target, clampf(dose, 0.0, 1.0))
+		var len_a := sh_w.distance_to(el_w)
+		var len_b := el_w.distance_to(wr_w)
+		var to_tgt := target - sh_w
+		var dist := clampf(to_tgt.length(), 0.05, (len_a + len_b) * 0.999)
+		var axis_w := to_tgt.normalized()
+		var proj := (len_a * len_a - len_b * len_b + dist * dist) / (2.0 * dist)
+		var height := sqrt(maxf(0.0, len_a * len_a - proj * proj))
+		var pole := Vector3(sx * (float(OS.get_environment("BLOW_GRIP_POLE_X")) if OS.get_environment("BLOW_GRIP_POLE_X") != "" else 1.1), -1.0, -0.25)
+		var pole_off := (pole - axis_w * pole.dot(axis_w)).normalized()
+		var elbow_pos := sh_w + axis_w * proj + pole_off * height
+		_aim_bone_once(_skeleton, "DEF-upper_arm." + side, "DEF-forearm." + side, elbow_pos, 0.9999, 1.4)
+		_skeleton.force_update_all_bone_transforms()
+		_aim_bone_once(_skeleton, "DEF-forearm." + side, "DEF-hand." + side, target, 0.9999, 1.4)
+		_skeleton.force_update_all_bone_transforms()
+		# Dedos por cima da haste: f_middle mira o topo do agarre e o
+		# curl absoluto (base * curl, sem acumular) fecha em volta.
+		var wrap_dx := float(OS.get_environment("BLOW_GRIP_WRAP_DX_MM")) if OS.get_environment("BLOW_GRIP_WRAP_DX_MM") != "" else -60.0
+		var wrap_dy := float(OS.get_environment("BLOW_GRIP_WRAP_DY_MM")) if OS.get_environment("BLOW_GRIP_WRAP_DY_MM") != "" else 38.0
+		var wrap := grip_c + upv * (wrap_dy / 1000.0) - axis * 0.010 + Vector3(sx * wrap_dx / 1000.0, 0.0, 0.0)
+		_aim_bone_once(_skeleton, "DEF-hand." + side, "DEF-f_middle.01." + side, wrap, 0.973, 1.05)
+		_skeleton.force_update_all_bone_transforms()
+		var curl := {"01": 0.85, "02": 1.05, "03": 0.85}
+		var roll := float(OS.get_environment("BLOW_GRIP_ROLL")) if OS.get_environment("BLOW_GRIP_ROLL") != "" else -0.7
+		if roll != 0.0:
+			var ridx := _skeleton.find_bone("DEF-hand." + side)
+			if ridx >= 0:
+				_skeleton.set_bone_pose_rotation(ridx, _skeleton.get_bone_pose_rotation(ridx) * Quaternion(Vector3.UP, roll * (1.0 if side == "L" else -1.0)))
+				_skeleton.force_update_all_bone_transforms()
+		var adduct := {"f_index": 0.35, "f_middle": 0.11, "f_ring": -0.11, "f_pinky": -0.35}
+		var adduct_dose := float(OS.get_environment("BLOW_GRIP_ADDUCT")) if OS.get_environment("BLOW_GRIP_ADDUCT") != "" else 0.0
+		for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
+			for seg in ["01", "02", "03"]:
+				var bn := "DEF-%s.%s.%s" % [finger, seg, side]
+				var idx := _skeleton.find_bone(bn)
+				if idx >= 0:
+					var base_rot: Quaternion = _base_of(bn)["rot"]
+					var seg_gain := 1.0 if seg == "01" else (0.5 if seg == "02" else 0.25)
+					var side_sign := 1.0 if side == "L" else -1.0
+					_skeleton.set_bone_pose_rotation(idx, base_rot * Quaternion(Vector3.RIGHT, float(curl[seg]) * curl_dose * clampf(dose, 0.0, 1.0)) * Quaternion(Vector3.BACK, float(adduct[finger]) * adduct_dose * seg_gain * side_sign))
+		for seg in ["01", "02", "03"]:
+			var bn2 := "DEF-thumb.%s.%s" % [seg, side]
+			var idx2 := _skeleton.find_bone(bn2)
+			if idx2 >= 0:
+				var base_rot2: Quaternion = _base_of(bn2)["rot"]
+				_skeleton.set_bone_pose_rotation(idx2, base_rot2 * Quaternion(Vector3.RIGHT, 0.45 * curl_dose * clampf(dose, 0.0, 1.0)))
+		var hand_scale := float(OS.get_environment("BLOW_GRIP_HAND_SCALE")) if OS.get_environment("BLOW_GRIP_HAND_SCALE") != "" else 0.72
+		var hidx := _skeleton.find_bone("DEF-hand." + side)
+		if hidx >= 0:
+			var base_scale: Vector3 = _base_of("DEF-hand." + side).get("scale", Vector3.ONE)
+			_skeleton.set_bone_pose_scale(hidx, base_scale * lerpf(1.0, hand_scale, clampf(dose, 0.0, 1.0)))
+		if has_meta("seal_log"):
+			print("[grip] ", side, " grip_c=", grip_c, " punho=", _bone_world(_skeleton, "DEF-hand." + side), " alvo=", target)
+	_skeleton.force_update_all_bone_transforms()
+
 func _arm_rot_save(side: String) -> Dictionary:
 	var out := {}
 	if _male_skeleton == null:
@@ -181,6 +274,7 @@ func _seal_blow_mouth() -> void:
 	if _penis_skeleton != null:
 		_penis_skeleton.force_update_all_bone_transforms()
 	_reapply_male_hands()
+	_seat_blow_grip_hands()
 	_blow_pin_ring()
 	_retire_mouth_standins()
 
