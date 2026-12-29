@@ -2210,7 +2210,7 @@ func _make_lip_sleeve() -> ArrayMesh:
 	var length_s := float(OS.get_environment("SLEEVE_LEN")) if OS.get_environment("SLEEVE_LEN") != "" else 0.88
 	var inner_s := float(OS.get_environment("SLEEVE_IN")) if OS.get_environment("SLEEVE_IN") != "" else 1.0
 	var skin := Color(0.94, 0.72, 0.63)
-	var lip := Color(0.90, 0.58, 0.54)
+	var lip := Color(0.90, 0.58, 0.54).lerp(Color(0.62, 0.28, 0.30), clampf(float(OS.get_environment("V66_LIPK")) if OS.get_environment("V66_LIPK") != "" else 0.85, 0.0, 1.0)) # v66 labio legivel frente sobre manga Grok; V66_LIPK=0 volta
 	var inner := Color(0.70, 0.36, 0.36)
 	# [z ao longo do eixo (negativo = p/ fora), raio, cor, peso flare]
 	# Arruela quase no plano do rim alargando p/ a face (cone longo
