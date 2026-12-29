@@ -3426,9 +3426,11 @@ func _seat_opening_hands() -> void:
 		var roll := float(OS.get_environment("OPEN_HAND_ROLL")) if OS.get_environment("OPEN_HAND_ROLL") != "" else (0.45 if OS.get_environment("OPEN_HAND_V13") != "0" else 0.0)
 		# migra-v21: roll 0,62 fecha a mao em agarre (sonda 0,7 leu
 		# punho fechado na banda, 0,2 leque/garra). Gate v21.
+		# migra-v68: roll 0,78 agrupa os dedos horizontais na banda
+		# (0,9 punho, escala de dedo segmentava). OPEN_HAND_ROLL=0.62 volta.
 		if OS.get_environment("OPEN_HAND_ROLL") == "" and OS.get_environment("OPEN_FINGER_V21") != "0" and OS.get_environment("OPEN_HAND_V13") != "0":
 			var rd := float(OS.get_environment("OPEN_FINGER_V21_DOSE")) if OS.get_environment("OPEN_FINGER_V21_DOSE") != "" else 1.0
-			roll = lerpf(0.45, 0.62, clampf(rd, 0.0, 1.4))
+			roll = lerpf(0.45, 0.78, clampf(rd, 0.0, 1.4))
 		if roll != 0.0:
 			var hi := _skeleton.find_bone("DEF-hand." + side)
 			if hi >= 0:
