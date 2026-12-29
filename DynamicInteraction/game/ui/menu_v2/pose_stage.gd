@@ -131,6 +131,8 @@ func _seat_blow_grip_hands() -> void:
 	if _pose_id != "blow_grossa" or _skeleton == null or _piece_axis.length() < 0.5:
 		return
 	var dose := float(OS.get_environment("BLOW_GRIP_V39")) if OS.get_environment("BLOW_GRIP_V39") != "" else 1.0
+	if OS.get_environment("BLOW_GRIP_DEPTH_GATE") != "0":
+		dose *= smoothstep(0.025, 0.075, float(_canal_state.get("depth", 0.110)))
 	if dose <= 0.0:
 		return
 	var sides_env := OS.get_environment("BLOW_GRIP_SIDES")
@@ -147,6 +149,8 @@ func _seat_blow_grip_hands() -> void:
 	var curl_dose := float(OS.get_environment("BLOW_GRIP_CURL")) if OS.get_environment("BLOW_GRIP_CURL") != "" else 1.25
 	for side in sides:
 		var dist_mm := float(OS.get_environment("BLOW_GRIP_DIST_" + side)) if OS.get_environment("BLOW_GRIP_DIST_" + side) != "" else (138.0 if side == "R" else 100.0)
+		var follow := float(OS.get_environment("BLOW_GRIP_FOLLOW")) if OS.get_environment("BLOW_GRIP_FOLLOW") != "" else 0.6
+		dist_mm += clampf(0.110 - float(_canal_state.get("depth", 0.110)), 0.0, 0.090) * 1000.0 * follow
 		var grip_c := seal_c - axis * (dist_mm / 1000.0)
 		var sh_w := _bone_world(_skeleton, "DEF-upper_arm." + side)
 		var el_w := _bone_world(_skeleton, "DEF-forearm." + side)
@@ -197,7 +201,13 @@ func _seat_blow_grip_hands() -> void:
 					var base_rot: Quaternion = _base_of(bn)["rot"]
 					var seg_gain := 1.0 if seg == "01" else (0.5 if seg == "02" else 0.25)
 					var side_sign := 1.0 if side == "L" else -1.0
-					_skeleton.set_bone_pose_rotation(idx, base_rot * Quaternion(Vector3.RIGHT, float(curl[seg]) * curl_dose * clampf(dose, 0.0, 1.0)) * Quaternion(Vector3.BACK, float(adduct[finger]) * adduct_dose * seg_gain * side_sign))
+					_skeleton.set_bone_pose_rotation(idx, base_rot * Quaternion(Vector3.RIGHT, float(curl[seg]) * curl_dose * (float(OS.get_environment("BLOW_GRIP_CURL_SIGN")) if OS.get_environment("BLOW_GRIP_CURL_SIGN") != "" else -1.0) * clampf(dose, 0.0, 1.0)) * Quaternion(Vector3.BACK, float(adduct[finger]) * adduct_dose * seg_gain * side_sign))
+		var fscale := float(OS.get_environment("BLOW_GRIP_FINGER_SCALE")) if OS.get_environment("BLOW_GRIP_FINGER_SCALE") != "" else 0.8
+		if fscale != 1.0:
+			for finger2 in ["f_index", "f_middle", "f_ring", "f_pinky", "thumb"]:
+				var fidx := _skeleton.find_bone("DEF-%s.01.%s" % [finger2, side])
+				if fidx >= 0:
+					_skeleton.set_bone_pose_scale(fidx, _base_of("DEF-%s.01.%s" % [finger2, side]).get("scale", Vector3.ONE) * fscale)
 		for seg in ["01", "02", "03"]:
 			var bn2 := "DEF-thumb.%s.%s" % [seg, side]
 			var idx2 := _skeleton.find_bone(bn2)
