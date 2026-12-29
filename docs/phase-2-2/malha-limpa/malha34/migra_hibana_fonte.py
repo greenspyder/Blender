@@ -474,6 +474,23 @@ if E('MIGRA_V9', 1):
     _tp[:,2] -= E('MIGRA_V9_DZ', 0.010)*v9
     write_pos(7, 7, _tp)
     print("tongue v9 ok")
+# MIGRA_V30 glare deslocado (2026-12-28): sonda hidesurf=glare
+# provou os pontos amarelos sob os olhos e no queixo. O glare da
+# cabeca (mesh7 prim1) mora y1,637, 25mm abaixo da iris y1,662;
+# mesh8 e um ponto solto no queixo y1,577. Sobe o brilho p/
+# p/ dentro da iris nao moveu na folha (skinning puxa de
+# volta, doses dy18/25/32 renderizadas); iris ja tem brilho
+# proprio, entao recua o glare atras da pele junto do queixo.
+# MIGRA_V30=0 volta.
+if E('MIGRA_V30', 1):
+    v30 = E('MIGRA_V30', 1)
+    _gp = acc(g, binb, g['meshes'][7]['primitives'][1]['attributes']['POSITION'])
+    _gp[:,2] -= E('MIGRA_V30_DZ', 0.030)*v30
+    write_pos(7, 1, _gp)
+    _g8 = acc(g, binb, g['meshes'][8]['primitives'][0]['attributes']['POSITION'])
+    _g8[:,2] -= E('MIGRA_V30_DZ8', 0.030)*v30
+    write_pos(8, 0, _g8)
+    print("glare v30 ok")
 # identidade opcional: cabelo preto / olho marrom sobre forma fonte
 if E('MIGRA_HAIR_DARK',1):
     for m in g['materials']:
