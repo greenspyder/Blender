@@ -196,7 +196,7 @@ func _seat_blow_grip_hands() -> void:
 				_skeleton.set_bone_pose_rotation(ridx, _skeleton.get_bone_pose_rotation(ridx) * Quaternion(Vector3.UP, roll * (1.0 if side == "L" else -1.0)))
 				_skeleton.force_update_all_bone_transforms()
 		var adduct := {"f_index": 0.35, "f_middle": 0.11, "f_ring": -0.11, "f_pinky": -0.35}
-		var adduct_dose := float(OS.get_environment("BLOW_GRIP_ADDUCT")) if OS.get_environment("BLOW_GRIP_ADDUCT") != "" else 0.0
+		var adduct_dose := float(OS.get_environment("BLOW_GRIP_ADDUCT")) if OS.get_environment("BLOW_GRIP_ADDUCT") != "" else 0.6 # migra-v47: dedos agrupados somem as linhas rosas sobre o peito na media/funda (BLOW_GRIP_ADDUCT=0 volta)
 		for finger in ["f_index", "f_middle", "f_ring", "f_pinky"]:
 			for seg in ["01", "02", "03"]:
 				var bn := "DEF-%s.%s.%s" % [finger, seg, side]
