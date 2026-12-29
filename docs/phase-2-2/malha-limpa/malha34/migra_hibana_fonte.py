@@ -114,11 +114,37 @@ if E('MIGRA_HEAD_MORPH', 1):
     # zerado no transplante, repouso/lip_c intactos). MIGRA_V45=0
     # volta byte-identico.
     _v45 = E('MIGRA_V45', 0.5) # folha v45: 1,0 morph pele sozinho le W rosa sem furo (pele sem topologia de abertura) + espetos perfil; 0,5 julgada (pele abre meio, anel meio), 0 volta
+    # MIGRA_V46 circulo labial completo sem topologia de abertura
+    # (residual v45: tick rosa a direita, sem circulo). Medido no
+    # GLB c146f1d: morph cheio poe labio (prim8) x+-26,2mm mas
+    # y so +-18,1mm do centro -- arcos topo/base ficam DENTRO da
+    # haste 70% (raio 24 media/27 funda), so o tick lateral
+    # emerge. Pele (prim0) em dose cheia le W sem furo, entao a
+    # rota nao e dose global. Folha v46a/b/c: labio prim8 dose
+    # 1,0/0,8/0,65 com Ry36/34/40 vira fita rosa rasgada no
+    # perfil/retirada (tira fina esticada radial) -- rejeitado.
+    # Anel em elipse alta Rx28/Ry31 (v46d/e) vira halo rosa
+    # solto na bochecha -- rejeitado. Rota julgada (v46k): anel
+    # aposentado de vez (delta zerado + repouso recuado, sonda
+    # hide provou dono do loop rosa do perfil), folha meio como
+    # na v45, selo so no morph radial da pele/labio. Circulo
+    # completo nao fecha sem topologia de abertura: arcos
+    # topo/base seguem dentro da haste, residual nomeado.
+    # MIGRA_V46=0 volta.
+    _v46 = E('MIGRA_V46', 1)
     def _s45(a, b, x):
         t = np.clip((x-a)/(b-a), 0, 1); return t*t*(3-2*t)
     _C45 = np.array([E('MIGRA_V45_CX', 0.0), E('MIGRA_V45_CY', 1.583)])
-    _RX45 = E('MIGRA_V45_RX', 0.027); _RY45 = E('MIGRA_V45_RY', 0.031)
     for _pj in (0, 6, 8):
+        _RX45 = E('MIGRA_V45_RX', 0.027); _RY45 = E('MIGRA_V45_RY', 0.031)
+        _dose45 = _v45
+        if _v46 and _pj == 8:
+            _RX45 = E('MIGRA_V46_RX', 0.027); _RY45 = E('MIGRA_V46_RY', 0.031)
+            _dose45 = E('MIGRA_V46_LIP', 0.5)
+        elif _v46 and _pj == 6:
+            _dose45 = E('MIGRA_V46_MOUTH', 0.5)
+        elif _v46 and _pj == 0:
+            _dose45 = E('MIGRA_V46_SKIN', 0.5)
         _pos = acc(g, binb, g['meshes'][7]['primitives'][_pj]
                    ['attributes']['POSITION'])
         _rel = _pos[:, :2] - _C45
@@ -141,7 +167,7 @@ if E('MIGRA_HEAD_MORPH', 1):
                       * E('MIGRA_V45_ZWRAP', 0.45)
                       * np.clip(_inner/_rt, 0, 1) * _gate)
         _old = md['boca_haste'][_pj]
-        md['boca_haste'][_pj] = _old*(1-_v45) + _rad*_v45
+        md['boca_haste'][_pj] = _old*(1-_dose45) + _rad*_dose45
         print(f"v45 prim{_pj} maxrad={np.linalg.norm(_rad,axis=1).max()*1000:.1f}mm "
               f"moved={int((np.linalg.norm(_rad,axis=1)>0.001).sum())}")
     set_morphs(7, md)
@@ -227,6 +253,14 @@ for cmesh in (11, 12):
                     # labial = halo em cima, base enterrada. Desce
                     # o repouso (delta intacto) p/ fechar em volta.
                     v[:,1] -= E('MIGRA_V24', 1)*E('MIGRA_V24_DY', 0.004)
+                # MIGRA_V46: anel/folha aposentados de vez -- delta
+                # zerado nao basta, o repouso emerge rosa ao lado da
+                # haste (folha v46h); recua o repouso p/ dentro da
+                # cabeca. So o anel: lip_c/mira vem do repouso da
+                # folha boca.fonte (SEAL_SRC), recuar ela move a
+                # mira/camera (folha v46i, rejeitada).
+                if E('MIGRA_V46', 1) and cmesh == 12:
+                    v[:, 2] -= E('MIGRA_V46_RECEDE', 0.060)
                 rest_pos = v.copy()
                 attrs[k] = add_acc(v, 'VEC3')
             elif k in ('NORMAL','COLOR_0'):
@@ -372,6 +406,14 @@ for cmesh in (11, 12):
                            + (_r - E('MIGRA_V28_RIN', 0.030))
                            * E('MIGRA_V28_RK', 0.55 - 0.40*_v44)
                            + _ll * E('MIGRA_V28_LL_R', 0.006))
+                    if E('MIGRA_V46', 1):
+                        # elipse alta: topo/base fora da haste 70%
+                        _ell = 1.0/np.sqrt(
+                            (_u[:, 0]/E('MIGRA_V46_RING_RX', 0.028))**2
+                            + (_u[:, 1]/E('MIGRA_V46_RING_RY', 0.031))**2)
+                        _rt = (_ell + (_r - E('MIGRA_V28_RIN', 0.030))
+                               * E('MIGRA_V28_RK', 0.55 - 0.40*_v44)
+                               + _ll * E('MIGRA_V28_LL_R', 0.006))
                     _qt = _q.copy()
                     _qt[:, :2] = _c + _u * _rt[:, None]
                     _outer = np.clip((_rt - 0.040) / 0.008, 0.0, 1.0)
@@ -419,7 +461,14 @@ for cmesh in (11, 12):
             # (lip_c/mira vem do repouso da folha). MIGRA_V45=0 volta.
             if _ti < len(names) and names[_ti] == 'boca_haste' \
                     and (cmesh == 12 or (cmesh == 11 and pj == 0)):
-                d = d * (1 - E('MIGRA_V45', 0.5))
+                # MIGRA_V46: folha aposenta de vez; anel fica e
+                # fecha o circulo pela elipse alta abaixo.
+                if E('MIGRA_V46', 1):
+                    _ret = E('MIGRA_V46_RING_RETIRE', 1.0) if cmesh == 12 \
+                        else E('MIGRA_V46_RETIRE', 0.5)
+                else:
+                    _ret = E('MIGRA_V45', 0.5)
+                d = d * (1 - _ret)
             targets.append({'POSITION': add_acc(d, 'VEC3')})
         prims.append({'attributes':attrs,'indices':add_idx(acc(cg,cbin,pr['indices'])),
                       'material':copy_mat(pr['material']),'targets':targets})
