@@ -211,7 +211,14 @@ if E('MIGRA_BUTT', 1):
 
 # ---- 4. transplante boca.fonte/anel reposicionados na boca da fonte ----
 # boca fonte: labios z max 0.156, centro y~1.580; boca vigente centro z~0.11
-DZ = E('MIGRA_BOCA_DZ', 0.048); SX = E('MIGRA_BOCA_SX', 1.95)  # julgados na folha 2026-12-28
+DZ = E('MIGRA_BOCA_DZ', 0.048)
+# MIGRA_V58: SX1,95 da migracao alargava a folha labial p/ placa
+# rosa larga na neutra (boca de pato, folha v58); sonda
+# hidesurf=skin.lips provou o dono. SX1,6/1,3/1,0 bakeadas e
+# renderizadas: 1,3 julgada (boca estreita de fonte, media/
+# funda iguais, abertura 0,000%); 1,0 estreita demais c/ cantos
+# brancos. MIGRA_BOCA_SX=1.95 volta byte-identico.
+SX = E('MIGRA_BOCA_SX', 1.3)
 DY = E('MIGRA_BOCA_DY', 0.005); SY = E('MIGRA_BOCA_SY', 1.0)
 mat_map = {}
 def copy_mat(ci):
