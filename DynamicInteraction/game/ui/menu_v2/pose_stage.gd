@@ -2625,6 +2625,26 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 					clampf(_v23, 0.0, 1.4))
 			_expr.apply(_expr_sinais, mouth_dose, contato_lid,
 				contato_bochecha, _pele_cap)
+			# Manga curta (MIGRA_V65): pele na borda da haste, so
+			# com a peca fundo. Retirada (~41mm) e neutra ficam 0
+			# — sem tubo no perfil raso. MANGA_W força a dose.
+			var _manga_w := smoothstep(0.058, 0.092,
+				float(_canal_state.get("depth", 0.0)))
+			if OS.get_environment("MANGA_W") != "":
+				_manga_w = clampf(float(OS.get_environment("MANGA_W")), 0.0, 1.0)
+			if not has_meta("_manga_mis"):
+				var _found: Array = []
+				if _model != null:
+					for _mn in _model.find_children("*", "MeshInstance3D", true, false):
+						var _mmi := _mn as MeshInstance3D
+						if _mmi.mesh == null:
+							continue
+						var _mbi := _mmi.find_blend_shape_by_name("boca_manga")
+						if _mbi >= 0:
+							_found.append([_mmi, _mbi])
+				set_meta("_manga_mis", _found)
+			for _mp in get_meta("_manga_mis"):
+				(_mp[0] as MeshInstance3D).set_blend_shape_value(int(_mp[1]), _manga_w)
 		# 0.0.5fg sonda: fio rosa vertical na bochecha era o
 		# arco lateral do LipRing; com a fenda/bolsa na fonte
 		# o anel sai e o selo e a propria boca.

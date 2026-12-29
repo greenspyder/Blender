@@ -692,6 +692,44 @@ if E('MIGRA_V62', 1):
     _d62[:, 2] = np.where(_pos62[:, 1] < 1.560, np.minimum(_dz62, 0.0), _dz62)
     _pr62['targets'][_hi62]['POSITION'] = add_acc(_d62.astype(np.float32), 'VEC3')
     print("v62 slit", int(_cross62.sum()), "moved", int((np.linalg.norm(_d62, axis=1) > 0.002).sum()))
+# MIGRA_V65 manga curta (2026-12-29). O anel no plano da boca
+# nao aparece no centro da funda: a haste cobre. A manga anda
+# 4mm ao longo da haste, para a camera, e fecha o raio em 34mm
+# so na borda labial. 9mm no perfil virava tubo; 4mm fica labio.
+# Peso runtime pela profundidade: funda/media 1, retirada e
+# neutra 0. Queixo abaixo de y 1,545 nao avanca.
+# MIGRA_V65=0 reproduz 32bad0f1.
+if E('MIGRA_V65', 1):
+    def _ss65(a, b, x):
+        t = np.clip((x - a) / max(b - a, 1e-9), 0.0, 1.0)
+        return t * t * (3.0 - 2.0 * t)
+    _m65 = g['meshes'][7]
+    _pr65 = _m65['primitives'][0]
+    _p65 = acc(g, binb, _pr65['attributes']['POSITION']).astype(np.float64)
+    _rel65 = _p65[:, :2] - np.array([0.0, 1.583])
+    _r65 = np.linalg.norm(_rel65, axis=1)
+    _u65 = _rel65 / np.maximum(_r65, 1e-6)[:, None]
+    _w65 = _ss65(0.006, 0.014, _r65) * (1.0 - _ss65(0.032, 0.046, _r65))
+    _w65 *= _ss65(0.07, 0.11, _p65[:, 2]) * (1.0 - _ss65(0.168, 0.188, _p65[:, 2]))
+    _w65 *= _ss65(1.546, 1.556, _p65[:, 1]) * (1.0 - _ss65(1.616, 1.634, _p65[:, 1]))
+    _dr65 = np.clip(0.034 - _r65, -0.002, 0.006) * _w65
+    _dz65 = np.where(_p65[:, 1] < 1.545, 0.0, 0.004 * _w65)
+    _d65 = np.zeros_like(_p65)
+    _d65[:, 0] = _u65[:, 0] * _dr65
+    _d65[:, 1] = _u65[:, 1] * _dr65
+    _d65[:, 2] = _dz65
+    for _j65, _prim65 in enumerate(_m65['primitives']):
+        if _j65 == 0:
+            _dj = _d65
+        else:
+            _n65 = acc(g, binb, _prim65['attributes']['POSITION']).shape[0]
+            _dj = np.zeros((_n65, 3), np.float32)
+        _prim65['targets'].append({'POSITION': add_acc(_dj.astype(np.float32), 'VEC3')})
+    _m65.setdefault('extras', {}).setdefault('targetNames', []).append('boca_manga')
+    for _n65 in g['nodes']:
+        if _n65.get('mesh') == 7 and 'weights' in _n65:
+            _n65['weights'].append(0.0)
+    print("v65 manga", int((_w65 > 0.4).sum()), "zmax", round(float(_dz65.max()) * 1000, 1))
 # identidade opcional: cabelo preto / olho marrom sobre forma fonte
 if E('MIGRA_HAIR_DARK',1):
     for m in g['materials']:
