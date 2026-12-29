@@ -202,7 +202,17 @@ for cmesh in (11, 12):
                     if cmesh == 12:
                         _v24 = E('MIGRA_V24', 1)
                         _lip = np.array([0.84,0.44,0.42,1.0])[:v.shape[1]]
-                        _f24 = _v24*E('MIGRA_V24_LIP', 0.38)
+                        # MIGRA_V44 parenteses rosa na bochecha
+                        # (maior estranho folha v43): sonda hide
+                        # dono=boca_anel; R0/cor sozinhos nao movem,
+                        # faixa larga (RK0,55) punha a borda externa
+                        # longe da haste = arco rosa solto. RK0,15 +
+                        # R0 36mm + labio 0,20: arco vira linha
+                        # labial fina abracando a haste media/funda/
+                        # retirada, perfil igual. MIGRA_V44=0 volta.
+                        _v44 = E('MIGRA_V44', 1)
+                        _f24 = _v24*E('MIGRA_V24_LIP',
+                                      0.38 - 0.18*_v44)
                         v = v*(1-_f24) + _lip*_f24
                 attrs[k] = add_acc(v, 'VEC3' if v.shape[1]==3 else 'VEC4')
             elif k == 'JOINTS_0':
@@ -310,9 +320,10 @@ for cmesh in (11, 12):
                     _u = _rel / _r[:, None]
                     _ll = (np.clip(-_u[:, 0], 0.0, 1.0)
                            * np.clip(-_u[:, 1], 0.0, 1.0) * 4.0)
-                    _rt = (E('MIGRA_V28_R0', 0.038)
+                    _v44 = E('MIGRA_V44', 1)  # ver MIGRA_V44 acima
+                    _rt = (E('MIGRA_V28_R0', 0.038 - 0.002*_v44)
                            + (_r - E('MIGRA_V28_RIN', 0.030))
-                           * E('MIGRA_V28_RK', 0.55)
+                           * E('MIGRA_V28_RK', 0.55 - 0.40*_v44)
                            + _ll * E('MIGRA_V28_LL_R', 0.006))
                     _qt = _q.copy()
                     _qt[:, :2] = _c + _u * _rt[:, None]
