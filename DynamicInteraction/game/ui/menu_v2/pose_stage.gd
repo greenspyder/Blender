@@ -2268,6 +2268,13 @@ func _make_lip_sleeve() -> ArrayMesh:
 				if OS.get_environment("V64_SLEEVE") != "0":
 					rr = r
 				var zz := z
+				if OS.get_environment("V64_SLEEVE") != "0" and ca < 0.0:
+					# Esquerda da camera (-side, ca<0) e o vao:
+					# a haste cobre esse arco. Raio um pouco maior
+					# e uns mm pra frente fecham sem arco na bochecha.
+					var _k := smoothstep(0.05, -0.75, ca)
+					rr = r * lerpf(1.0, 1.38, _k)
+					zz -= 0.42 * _k
 				var col: Color = ring[2]
 				if pi == 0 and sa < 0.0 and OS.get_environment("V64_SLEEVE") == "0":
 					# arco inferior colapsa p/ a haste: quem preenche
@@ -2706,11 +2713,11 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	_lip_sleeve.visible = OS.get_environment("SLEEVE") != "0"
 	_lip_sleeve.global_transform = Transform3D(
 		Basis(side * ring_r, upv * ring_r * 0.92, axis * ring_r),
-		rim_c + axis * 0.004)
+		rim_c + axis * 0.004 - side * ring_r * 0.16)
 	if _lip_sleeve.material_override is ShaderMaterial:
 		var _sleeve_dose := 1.0
 		if OS.get_environment("V64_SLEEVE") != "0":
-			_sleeve_dose = smoothstep(0.052, 0.088, float(_canal_state.get("depth", 0.0)))
+			_sleeve_dose = lerpf(0.62, 1.0, smoothstep(0.050, 0.090, float(_canal_state.get("depth", 0.0))))
 		(_lip_sleeve.material_override as ShaderMaterial).set_shader_parameter("dose", _sleeve_dose)
 	var ring_c: Vector3 = rim_c
 	var ring_proj := -0.004 - 0.003 * maxf(lip_pull, 0.0)
