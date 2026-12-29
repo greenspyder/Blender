@@ -131,12 +131,16 @@ func _seat_blow_grip_hands() -> void:
 	if _pose_id != "blow_grossa" or _skeleton == null or _piece_axis.length() < 0.5:
 		return
 	var dose := float(OS.get_environment("BLOW_GRIP_V39")) if OS.get_environment("BLOW_GRIP_V39") != "" else 1.0
-	if OS.get_environment("BLOW_GRIP_DEPTH_GATE") != "0":
+	# migra-v43 (HyperDeep observado): as duas maos seguram o ciclo
+	# todo, descem segurando na retirada, nunca soltam. Gate antigo
+	# (dose cai na retirada) so com BLOW_GRIP_DEPTH_GATE=1 (reproduz
+	# a base 205ae7d junto de SIDES=L/FOLLOW=0.6/FINGER_SCALE=0.65).
+	if OS.get_environment("BLOW_GRIP_DEPTH_GATE") == "1":
 		dose *= smoothstep(0.025, 0.075, float(_canal_state.get("depth", 0.110)))
 	if dose <= 0.0:
 		return
 	var sides_env := OS.get_environment("BLOW_GRIP_SIDES")
-	var sides: Array = ["L"] if sides_env == "" else sides_env.split(",") # R cruzava o peito em massa (folha v39), rejeitada
+	var sides: Array = ["L", "R"] if sides_env == "" else sides_env.split(",") # migra-v43: R a 70 mm escalonada sob a L (138 cruzava/sumia, folha v39/v43)
 	var axis: Vector3 = _piece_axis.normalized()
 	var lips := _blow_lips_snapshot()
 	if lips.size() < 8:
@@ -148,8 +152,8 @@ func _seat_blow_grip_hands() -> void:
 	var upv: Vector3 = side_v.normalized().cross(axis).normalized()
 	var curl_dose := float(OS.get_environment("BLOW_GRIP_CURL")) if OS.get_environment("BLOW_GRIP_CURL") != "" else 1.25
 	for side in sides:
-		var dist_mm := float(OS.get_environment("BLOW_GRIP_DIST_" + side)) if OS.get_environment("BLOW_GRIP_DIST_" + side) != "" else (138.0 if side == "R" else 100.0)
-		var follow := float(OS.get_environment("BLOW_GRIP_FOLLOW")) if OS.get_environment("BLOW_GRIP_FOLLOW") != "" else 0.6
+		var dist_mm := float(OS.get_environment("BLOW_GRIP_DIST_" + side)) if OS.get_environment("BLOW_GRIP_DIST_" + side) != "" else (70.0 if side == "R" else 100.0)
+		var follow := float(OS.get_environment("BLOW_GRIP_FOLLOW")) if OS.get_environment("BLOW_GRIP_FOLLOW") != "" else 0.15
 		dist_mm += clampf(0.110 - float(_canal_state.get("depth", 0.110)), 0.0, 0.090) * 1000.0 * follow
 		var grip_c := seal_c - axis * (dist_mm / 1000.0)
 		var sh_w := _bone_world(_skeleton, "DEF-upper_arm." + side)
@@ -202,7 +206,7 @@ func _seat_blow_grip_hands() -> void:
 					var seg_gain := 1.0 if seg == "01" else (0.5 if seg == "02" else 0.25)
 					var side_sign := 1.0 if side == "L" else -1.0
 					_skeleton.set_bone_pose_rotation(idx, base_rot * Quaternion(Vector3.RIGHT, float(curl[seg]) * curl_dose * (float(OS.get_environment("BLOW_GRIP_CURL_SIGN")) if OS.get_environment("BLOW_GRIP_CURL_SIGN") != "" else -1.0) * clampf(dose, 0.0, 1.0)) * Quaternion(Vector3.BACK, float(adduct[finger]) * adduct_dose * seg_gain * side_sign))
-		var fscale := float(OS.get_environment("BLOW_GRIP_FINGER_SCALE")) if OS.get_environment("BLOW_GRIP_FINGER_SCALE") != "" else 0.65 # migra-v41: 0.8 deixava dedo diagonal sobre o peito; 0.65 enrola curto, gate =0.8
+		var fscale := float(OS.get_environment("BLOW_GRIP_FINGER_SCALE")) if OS.get_environment("BLOW_GRIP_FINGER_SCALE") != "" else 0.4 # migra-v43: dedo curto nao vira aranha na retirada segurando (0.65 aranha, folha v43); migra-v41: 0.8 deixava dedo diagonal sobre o peito; 0.65 enrola curto, gate =0.8
 		# migra-v42: escala uniforme afinava o dedo junto (palito rosa sobre a
 		# haste). Comprimento (Y do osso) segue fscale; grossura (XZ) 0.95:
 		# dedos grossos enrolam atras da haste, pontas espiando do outro
@@ -2531,6 +2535,13 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 				_pose.frame_for_time(_time)), lid_floor), 0.0, 1.0)
 			var lid_cap := float(get_meta("lid_cap")) if has_meta("lid_cap") else 0.60
 			contato_lid = minf(contato_lid, lid_cap)
+			# migra-v43 (HyperDeep observado): olho fecha so no fundo
+			# do curso (limiar de profundidade medida, nao fase) e
+			# reabre na retirada. LID_DEEP=0.6 reproduz a base.
+			if _pose_id == "blow_grossa":
+				var lid_deep := float(OS.get_environment("LID_DEEP")) if OS.get_environment("LID_DEEP") != "" else 0.9
+				contato_lid = maxf(contato_lid, lerpf(lid_cap, lid_deep,
+					smoothstep(0.090, 0.110, float(_canal_state.get("depth", 0.0)))))
 		# Bochecha acompanha o selo pelo contato: dose sobe com a
 		# profundidade medida (retirada ~46 mm -> 0,45; funda
 		# ~151 mm -> 0,85), arbitragem no mixer (contato manda).

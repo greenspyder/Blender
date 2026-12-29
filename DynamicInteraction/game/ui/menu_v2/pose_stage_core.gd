@@ -5448,12 +5448,18 @@ func _update_contact_physics(delta: float) -> void:
 	# forma da franja e malha, reacao e fisica.
 	if _skeleton != null:
 		var lid: float = _contact_phys.value("eyelid")
+		# migra-v43 (HyperDeep): olho fecha so no fundo do curso.
+		# Sinal + abria/expoe esclera; -0,2 desce a pele sobre a
+		# iris so com profundidade >90 mm (fora/media/retirada
+		# mantem o olho da base; -0,45/-0,9 lasca branca na funda).
+		# LID_ROT=0.16 volta ao comportamento anterior em tudo.
+		var lid_rot := float(OS.get_environment("LID_ROT")) if OS.get_environment("LID_ROT") != "" else lerpf(0.16, -0.2, smoothstep(0.090, 0.110, float(_canal_state.get("depth", 0.0)))) if _pose_id == "blow_grossa" else 0.16
 		for bn in ["DEF-lid.T.L", "DEF-lid.T.R"]:
 			var li := _skeleton.find_bone(bn)
 			if li >= 0:
 				var q := _skeleton.get_bone_pose_rotation(li)
 				_skeleton.set_bone_pose_rotation(li,
-					q * Quaternion(Vector3.RIGHT, -0.16 * lid))
+					q * Quaternion(Vector3.RIGHT, -lid_rot * lid))
 
 
 	# 0.0.5e reacao fisica aplicada: sobrancelha sobe e cabeca

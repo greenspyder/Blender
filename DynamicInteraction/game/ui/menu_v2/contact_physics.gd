@@ -207,7 +207,10 @@ static func targets_from_contact(inp: Dictionary) -> Dictionary:
 		"saliva": clampf(lub * 0.7 + engaged * 0.3 + anticip * 0.15, 0.0, 1.0),
 		# Palpebra: semicerrada pela reacao, nunca apagada (olho
 		# visivel e regra): teto 0,72 do fechamento.
-		"eyelid": clampf(0.16 + stim * 0.34, 0.0, 0.50), # 0.0.5c olho visivel: semicerrado sem virar fenda
+		# migra-v43 (HyperDeep): fecha so no fundo do curso por
+		# limiar de profundidade, reabre na retirada; teto 0,72
+		# do teste (olho nao apaga fora da funda). LID_DEEP_PHYS=0 volta.
+		"eyelid": clampf(0.16 + stim * 0.34 + (smoothstep(0.090, 0.110, depth) * 0.36 * (float(OS.get_environment("LID_DEEP_PHYS")) if OS.get_environment("LID_DEEP_PHYS") != "" else 1.0) if canal == "garganta" else 0.0), 0.0, 0.72),
 		"buttock_l": butt_l,
 		"buttock_r": butt_r,
 		"breast_l": br_l,
