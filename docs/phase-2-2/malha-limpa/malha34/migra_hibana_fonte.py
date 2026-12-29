@@ -97,6 +97,53 @@ if E('MIGRA_HEAD_MORPH', 1):
     for m, f in [('boca_abre', E('MIGRA_ABRE', 0.55)),
                  ('boca_haste', E('MIGRA_HASTE', 0.70))]:
         md[m] = [d*((1-v2)+v2*f) for d in md[m]]
+    # MIGRA_V45 selo na pele da fonte (Lucas 2026-12-29: por que o
+    # modelo nao abre a boca nessa largura por si, se modelos
+    # Blender abrem?). Medido: boca_haste transferido por NN movia
+    # no maximo 7,1mm na pele (prim0) e 7,3mm nos labios (prim8)
+    # contra raio de haste 34-39mm -- nunca foi autorado na fonte,
+    # por isso a placa boca.fonte + anel boca.anel compensavam.
+    # Rota fonte: morph corretivo radial no loop labial da propria
+    # pele (prim0 skin.face, prim8 skin.lips, prim6 mouth): alvo
+    # eliptico Rx27/Ry31mm no peso 1 (Lucas 2026-12-29 escolheu
+    # peca 70% do diametro: raio labial ~24mm; dose runtime ~0,84
+    # poe o loop em ~27mm abraçando a haste), bojo
+    # gaussiano fora do alvo p/ a massa deslocada nao virar cratera,
+    # z recolhe p/ o labio enrolar na haste, nariz protegido por
+    # janela de z. Anel/folha aposentados no morph (delta haste
+    # zerado no transplante, repouso/lip_c intactos). MIGRA_V45=0
+    # volta byte-identico.
+    _v45 = E('MIGRA_V45', 0.5) # folha v45: 1,0 morph pele sozinho le W rosa sem furo (pele sem topologia de abertura) + espetos perfil; 0,5 julgada (pele abre meio, anel meio), 0 volta
+    def _s45(a, b, x):
+        t = np.clip((x-a)/(b-a), 0, 1); return t*t*(3-2*t)
+    _C45 = np.array([E('MIGRA_V45_CX', 0.0), E('MIGRA_V45_CY', 1.583)])
+    _RX45 = E('MIGRA_V45_RX', 0.027); _RY45 = E('MIGRA_V45_RY', 0.031)
+    for _pj in (0, 6, 8):
+        _pos = acc(g, binb, g['meshes'][7]['primitives'][_pj]
+                   ['attributes']['POSITION'])
+        _rel = _pos[:, :2] - _C45
+        _r = np.maximum(np.linalg.norm(_rel, axis=1), 1e-6)
+        _u = _rel / _r[:, None]
+        _rt = 1.0/np.sqrt((_u[:, 0]/_RX45)**2 + (_u[:, 1]/_RY45)**2)
+        _inner = np.clip(_rt - _r, 0.0, None)
+        _bulge = (E('MIGRA_V45_BULGE', 0.006)
+                  * np.exp(-((_r-_rt)/E('MIGRA_V45_SIGMA', 0.022))**2)
+                  * _s45(0.0, 0.012, _r-_rt))
+        _dr = _inner + _bulge
+        _gate = (1 - _s45(0.085, 0.115, _r)) \
+            * _s45(0.035, 0.085, _pos[:, 2]) \
+            * (1 - 0.75*_s45(0.160, 0.175, _pos[:, 2]))
+        if _pj == 8:
+            _gate = np.ones(len(_pos))
+        _rad = np.zeros_like(_pos)
+        _rad[:, :2] = _u * (_dr*_gate)[:, None]
+        _rad[:, 2] = (-(_pos[:, 2]-E('MIGRA_V45_ZC', 0.130))
+                      * E('MIGRA_V45_ZWRAP', 0.45)
+                      * np.clip(_inner/_rt, 0, 1) * _gate)
+        _old = md['boca_haste'][_pj]
+        md['boca_haste'][_pj] = _old*(1-_v45) + _rad*_v45
+        print(f"v45 prim{_pj} maxrad={np.linalg.norm(_rad,axis=1).max()*1000:.1f}mm "
+              f"moved={int((np.linalg.norm(_rad,axis=1)>0.001).sum())}")
     set_morphs(7, md)
     print("head morphs ok")
 
@@ -226,7 +273,7 @@ for cmesh in (11, 12):
             elif k == 'WEIGHTS_0':
                 attrs[k] = add_acc(v, 'VEC4')
         targets = []
-        for t in pr.get('targets', []):
+        for _ti, t in enumerate(pr.get('targets', [])):
             d = acc(cg, cbin, t['POSITION']).copy(); d[:,0] *= SX; d[:,1] *= SY
             # MIGRA_V2 selo/anel: morph do anel abria 132mm de largura
             # (SX1,95 sobre delta ja largo) = boca oval larga sem anel
@@ -366,6 +413,13 @@ for cmesh in (11, 12):
                     _v10b = E('MIGRA_V10', 1)*E('MIGRA_V10_BOLSA', 1)
                     d[:,2] -= _v10b*E('MIGRA_V10_DZ', 0.024)
                     d[:,0] *= 1 - _v10b*E('MIGRA_V10_SX', 0.45)
+            # MIGRA_V45: selo migrou p/ pele da fonte (morph radial
+            # acima); anel (mesh12) e folha boca.fonte (mesh11 prim0)
+            # aposentados -- delta boca_haste zerado, repouso intacto
+            # (lip_c/mira vem do repouso da folha). MIGRA_V45=0 volta.
+            if _ti < len(names) and names[_ti] == 'boca_haste' \
+                    and (cmesh == 12 or (cmesh == 11 and pj == 0)):
+                d = d * (1 - E('MIGRA_V45', 0.5))
             targets.append({'POSITION': add_acc(d, 'VEC3')})
         prims.append({'attributes':attrs,'indices':add_idx(acc(cg,cbin,pr['indices'])),
                       'material':copy_mat(pr['material']),'targets':targets})

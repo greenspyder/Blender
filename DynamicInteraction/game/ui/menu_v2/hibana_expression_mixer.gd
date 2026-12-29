@@ -255,7 +255,13 @@ func apply(sinais: Dictionary, contato_boca_abre: float = -1.0,
 		# na media = donut alem da haste); dose 1,0 baixa p/ x1,0.
 		var _v23 := float(OS.get_environment("ANTICIP_V23")) \
 			if OS.get_environment("ANTICIP_V23") != "" else 1.0
-		var haste_w := clampf(contato_boca_abre * lerpf(1.15, 1.0,
+		# migra-v45: selo e o morph radial na pele (placa/anel
+		# aposentados no bake) e a peca e 70% do diametro; a dose
+		# antiga (mouth_phys ~0,63 media) punha o loop labial
+		# dentro da haste (so tick rosa). x1,45 poe o loop ~28mm
+		# abraçando o raio 24mm media/funda. HASTE_W_SCALE=1 volta.
+		var _hws := float(OS.get_environment("HASTE_W_SCALE")) if OS.get_environment("HASTE_W_SCALE") != "" else 1.45
+		var haste_w := clampf(contato_boca_abre * _hws * lerpf(1.15, 1.0,
 			clampf(_v23, 0.0, 1.4)), 0.0, 1.0)
 		for par in _haste_mis:
 			(par[0] as MeshInstance3D).set_blend_shape_value(int(par[1]), haste_w)

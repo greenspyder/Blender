@@ -162,8 +162,8 @@ func _seat_blow_grip_hands() -> void:
 		if sh_w == Vector3.ZERO or wr_w == Vector3.ZERO:
 			continue
 		var sx := 1.0 if sh_w.x >= grip_c.x else -1.0
-		var below_mm := float(OS.get_environment("BLOW_GRIP_BELOW_MM")) if OS.get_environment("BLOW_GRIP_BELOW_MM") != "" else 30.0
-		var out_mm := float(OS.get_environment("BLOW_GRIP_OUT_MM")) if OS.get_environment("BLOW_GRIP_OUT_MM") != "" else 42.0
+		var below_mm := float(OS.get_environment("BLOW_GRIP_BELOW_MM")) if OS.get_environment("BLOW_GRIP_BELOW_MM") != "" else 22.0 # migra-v45 haste 70%: punho sob raio menor (BLOW_GRIP_BELOW_MM=30 volta)
+		var out_mm := float(OS.get_environment("BLOW_GRIP_OUT_MM")) if OS.get_environment("BLOW_GRIP_OUT_MM") != "" else 36.0 # migra-v45 (BLOW_GRIP_OUT_MM=42 volta)
 		var fwd_mm := float(OS.get_environment("BLOW_GRIP_FWD_MM")) if OS.get_environment("BLOW_GRIP_FWD_MM") != "" else 34.0
 		var target := grip_c - upv * (below_mm / 1000.0) + Vector3(sx * out_mm / 1000.0, 0.0, 0.0) - axis * (fwd_mm / 1000.0)
 		target = wr_w.lerp(target, clampf(dose, 0.0, 1.0))
@@ -183,8 +183,8 @@ func _seat_blow_grip_hands() -> void:
 		_skeleton.force_update_all_bone_transforms()
 		# Dedos por cima da haste: f_middle mira o topo do agarre e o
 		# curl absoluto (base * curl, sem acumular) fecha em volta.
-		var wrap_dx := float(OS.get_environment("BLOW_GRIP_WRAP_DX_MM")) if OS.get_environment("BLOW_GRIP_WRAP_DX_MM") != "" else -60.0
-		var wrap_dy := float(OS.get_environment("BLOW_GRIP_WRAP_DY_MM")) if OS.get_environment("BLOW_GRIP_WRAP_DY_MM") != "" else 38.0
+		var wrap_dx := float(OS.get_environment("BLOW_GRIP_WRAP_DX_MM")) if OS.get_environment("BLOW_GRIP_WRAP_DX_MM") != "" else -48.0 # migra-v45 (BLOW_GRIP_WRAP_DX_MM=-60 volta)
+		var wrap_dy := float(OS.get_environment("BLOW_GRIP_WRAP_DY_MM")) if OS.get_environment("BLOW_GRIP_WRAP_DY_MM") != "" else 28.0 # migra-v45 (BLOW_GRIP_WRAP_DY_MM=38 volta)
 		var wrap := grip_c + upv * (wrap_dy / 1000.0) - axis * 0.010 + Vector3(sx * wrap_dx / 1000.0, 0.0, 0.0)
 		_aim_bone_once(_skeleton, "DEF-hand." + side, "DEF-f_middle.01." + side, wrap, 0.973, 1.05)
 		_skeleton.force_update_all_bone_transforms()
@@ -797,6 +797,8 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 	var _e_clamp := OS.get_environment("ROOT_CLAMP_MM")
 	var _e_clampk := OS.get_environment("ROOT_CLAMP_K")
 	var _e_fan := OS.get_environment("ROOT_FAN_MM")
+	var _e_diam := OS.get_environment("PIECE_DIAM")
+	var _diam := float(_e_diam) if _e_diam != "" else 0.7 # Lucas 2026-12-29: peca 70% do diametro (folha diam julgada), comprimento/entrada 110 mantidos; PIECE_DIAM=1 volta ao original
 	var max_mm := 0.0
 	var _bins := {}
 	for node in _penis.find_children("*", "MeshInstance3D", true, false):
@@ -895,8 +897,8 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 				if along < -0.11 or along > 0.19:
 					continue
 				var radial := rel - axis * along
-				var r_side := radial.dot(side)
-				var r_up := radial.dot(upv)
+				var r_side := radial.dot(side) * _diam
+				var r_up := radial.dot(upv) * _diam
 				# Perfil de diametro com volume conservado: selo afina
 				# leve, bojo fora da boca e antes da glande compensam.
 				var f := 1.0
@@ -926,11 +928,11 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 				if _rg > 0.0 and along < -0.012:
 					var _rlen := Vector2(r_side, r_up).length()
 					var _cap_env := _e_cap
-					var _cap := (float(_cap_env) if _cap_env != "" else 46.0) / 1000.0 # peca-continua: cap23 afinava haste original r35 antes de entrar; 46 so recolhe leque extremo da raiz
+					var _cap := (float(_cap_env) if _cap_env != "" else 46.0 * _diam) / 1000.0 # peca-continua: cap23 afinava haste original r35 antes de entrar; 46 so recolhe leque extremo da raiz
 					# residual-donos3: clamp axial virava o leque em placa/vela frontal;
 					# recolhimento radial do leque cresce longe do selo (along -45..-110)
 					# ate o raio da haste, sem afinar a secao no selo. ROOT_FAN_MM=46 volta.
-					var _fan := (float(_e_fan) if _e_fan != "" else 36.0) / 1000.0 # residual-donos3: fan36/clamp60 julgados na folha (vela menor, haste externa redonda); ROOT_FAN_MM=46/ROOT_CLAMP_MM=30 volta
+					var _fan := (float(_e_fan) if _e_fan != "" else 36.0 * _diam) / 1000.0 # residual-donos3: fan36/clamp60 julgados na folha (vela menor, haste externa redonda); ROOT_FAN_MM=46/ROOT_CLAMP_MM=30 volta
 					_cap = lerpf(_cap, _fan, smoothstep(-0.045, -0.110, along))
 					if _rlen > _cap:
 						var _gw := _rg * deep * smoothstep(-0.012, -0.045, along)
@@ -991,10 +993,10 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					# frontal, cunha 3/4). Contato centra o
 					# EXTENT no labio. EXT_SIDE_MM=0 volta.
 					var _es_env := _e_es
-					var _es := (float(_es_env) if _es_env != "" else -12.0) / 1000.0 # migra-v36: EXT_SIDE -12 centra a secao no anel migrado e descobre arco esquerdo media/funda; -8 menor, -16 desloca demais, EXT_SIDE_MM=0 volta
+					var _es := (float(_es_env) if _es_env != "" else -12.0 * _diam) / 1000.0 # migra-v36: EXT_SIDE -12 centra a secao no anel migrado e descobre arco esquerdo media/funda; -8 menor, -16 desloca demais, EXT_SIDE_MM=0 volta
 					center -= side * _es * _cw
 					var _eu_env := _e_eu
-					var _eu := (float(_eu_env) if _eu_env != "" else 10.0) / 1000.0 # migra-v37: EXT_UP 10 centra o extent vertical (up -51/+25) e arredonda a aba pontuda do toco media/funda sem cobrir arco esquerdo; 14/18 sobem a mira e cobrem o arco, EXT_UP_MM=0 volta
+					var _eu := (float(_eu_env) if _eu_env != "" else 10.0 * _diam) / 1000.0 # migra-v37: EXT_UP 10 centra o extent vertical (up -51/+25) e arredonda a aba pontuda do toco media/funda sem cobrir arco esquerdo; 14/18 sobem a mira e cobrem o arco, EXT_UP_MM=0 volta
 					center += upv * _eu * _cw
 					# SEC_IN tambem centra o extent no plato inserido
 					# (o _cw antigo morre 20 mm dentro e a secao oval
@@ -1179,7 +1181,7 @@ func _blow_pin_ring() -> void:
 			_tel_rads.append(((_pv - (fr["lip_c"] as Vector3)) - (fr["axis"] as Vector3) * _al).length())
 	if _tel_rads.size() > 8:
 		_tel_rads.sort()
-		var _r_meas: float = float(_tel_rads[_tel_rads.size() / 2])
+		var _r_meas: float = float(_tel_rads[_tel_rads.size() / 2]) * (float(OS.get_environment("PIECE_DIAM")) if OS.get_environment("PIECE_DIAM") != "" else 0.7) # migra-v45: raio medido acompanha o diametro 70%
 		_mouth_shaft_r_m = _r_meas if _mouth_shaft_r_m <= 0.005 else lerpf(_mouth_shaft_r_m, _r_meas, 0.35)
 	var rads := _blow_shaft_bins(piece, fr)
 	var rads_cache := {0: rads}
@@ -1966,7 +1968,7 @@ func _blow_column_skin(src: PackedVector3Array, bones: PackedInt32Array, weights
 	var bojo := (float(_bo_env) if _bo_env != "" else 6.0) / 1000.0
 	var _cap_env := OS.get_environment("COL_CAP_MM")
 	var cap := (float(_cap_env) if _cap_env != "" else 28.0) / 1000.0
-	var shaft_r := clampf(_mouth_shaft_r_m if _mouth_shaft_r_m > 0.005 else 0.030, 0.026, 0.042)
+	var shaft_r := clampf(_mouth_shaft_r_m if _mouth_shaft_r_m > 0.005 else 0.030, 0.026 * (float(OS.get_environment("PIECE_DIAM")) if OS.get_environment("PIECE_DIAM") != "" else 0.7), 0.042)
 	var alvo := shaft_r + folga
 	# Tabela da curva: centro da coluna por comprimento de arco s.
 	var tab_c := PackedVector3Array()
@@ -2489,7 +2491,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 	# (origem fora do centro) e o anel virava argola na bochecha.
 	# 0.0.5ep nariz de gato era arco superior do anel (raio 54mm alcancava o nariz): anel menor e achatado, selo segue pads/cavidade
 	# 0.0.5ie selo segue diametro medido, nao clamp fixo 40
-	var ring_r := clampf(_mouth_shaft_r_m * 1.18, 0.030, 0.040) \
+	var ring_r := clampf(_mouth_shaft_r_m * 1.18, 0.030 * (float(OS.get_environment("PIECE_DIAM")) if OS.get_environment("PIECE_DIAM") != "" else 0.7), 0.040) \
 		* (1.0 - 0.12 * shallow - 0.02 * suction) # olhos25: arco abraça a haste, sem crescente solto
 	var cam_dir0 := -axis
 	if _camera != null:
@@ -2607,14 +2609,14 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			# volta 0,22. Dose sobe teto 0,65->0,80.
 			var _v23 := float(OS.get_environment("ANTICIP_V23")) \
 				if OS.get_environment("ANTICIP_V23") != "" else 1.0
-			var _pele_cap := 0.22
+			var _pele_cap := float(OS.get_environment("PELE_CAP")) if OS.get_environment("PELE_CAP") != "" else 0.22 # migra-v45: teto boca_abre na pele mantido (1,0 distorcia); selo e boca_haste
 			if _v22 and float(_canal_state.get("depth", 0.0)) <= 0.005:
 				var _gain := float(OS.get_environment("ANTICIP_V22")) if OS.get_environment("ANTICIP_V22") != "" else 1.0
 				var _prox := float(_mouth_sensor.get("prox", 0.0))
 				mouth_dose = maxf(mouth_dose, clampf(_prox
 					* lerpf(1.9, 3.2, clampf(_v23, 0.0, 1.4)) * _gain,
 					0.0, lerpf(0.65, 0.85, clampf(_v23, 0.0, 1.4))))
-				_pele_cap = lerpf(0.22, 0.22 + 0.55 * clampf(_prox * 2.6, 0.0, 1.0),
+				_pele_cap = lerpf(_pele_cap, _pele_cap + 0.55 * clampf(_prox * 2.6, 0.0, 1.0),
 					clampf(_v23, 0.0, 1.4))
 			_expr.apply(_expr_sinais, mouth_dose, contato_lid,
 				contato_bochecha, _pele_cap)
