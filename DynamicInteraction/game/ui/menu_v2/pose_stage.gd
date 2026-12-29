@@ -876,7 +876,7 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					# frontal, cunha 3/4). Contato centra o
 					# EXTENT no labio. EXT_SIDE_MM=0 volta.
 					var _es_env := _e_es
-					var _es := (float(_es_env) if _es_env != "" else 0.0) / 1000.0 # residual-donos: EXT 12/14 subia secao p/ olho/nariz; 0 centra no labio, EXT_SIDE_MM=12 volta
+					var _es := (float(_es_env) if _es_env != "" else -12.0) / 1000.0 # migra-v36: EXT_SIDE -12 centra a secao no anel migrado e descobre arco esquerdo media/funda; -8 menor, -16 desloca demais, EXT_SIDE_MM=0 volta
 					center -= side * _es * _cw
 					var _eu_env := _e_eu
 					var _eu := (float(_eu_env) if _eu_env != "" else 0.0) / 1000.0 # residual-donos (ver EXT_SIDE); EXT_UP_MM=14 volta
