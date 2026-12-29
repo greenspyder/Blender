@@ -645,6 +645,50 @@ if E('MIGRA_V31', 1):
     _tp[:,2] -= E('MIGRA_V31_DZ', 0.025)*v31
     write_pos(7, 7, _tp)
     print("tongue v31 ok")
+# MIGRA_V62 abertura de verdade (2026-12-29, Lucas: a boca nem
+# parece abrir; topo e base do labio enterrados porque a pele nao
+# tem topologia de abertura). A fenda corta so os triangulos que
+# cruzam a linha da boca (48, altura <6mm): repouso continua uma
+# linha. O morph boca_haste leva a borda da fenda pra DENTRO da
+# haste (Rx22/Ry24, haste ~24-26mm) e o anel seguinte rola 10mm
+# pra frente em r~31mm, o labio visivel em volta. Nao e placa,
+# anel desenhado nem caverna (a fenda fica tampada pela haste).
+# Queixo nao avanca. MIGRA_V62=0 volta byte-identico.
+if E('MIGRA_V62', 1):
+    def _ss62(a, b, x):
+        t = np.clip((x - a) / max(b - a, 1e-9), 0.0, 1.0)
+        return t * t * (3.0 - 2.0 * t)
+    _cy62 = E('MIGRA_V62_CY', 1.583)
+    _rx62 = E('MIGRA_V62_RX', 0.022)
+    _ry62 = E('MIGRA_V62_RY', 0.024)
+    _m62 = g['meshes'][7]
+    _hi62 = _m62['extras']['targetNames'].index('boca_haste')
+    _pr62 = _m62['primitives'][0]
+    _pos62 = acc(g, binb, _pr62['attributes']['POSITION']).astype(np.float64)
+    _idx62 = acc(g, binb, _pr62['indices']).ravel().astype(np.int64).reshape(-1, 3)
+    _ys62, _xs62, _zs62 = _pos62[_idx62, 1], _pos62[_idx62, 0], _pos62[_idx62, 2]
+    _cross62 = ((_ys62.min(1) < _cy62) & (_ys62.max(1) > _cy62)
+                & (np.abs(_xs62).max(1) < 0.020) & (_zs62.mean(1) > 0.10)
+                & ((_ys62.max(1) - _ys62.min(1)) < 0.006))
+    _keep62 = _idx62[~_cross62].reshape(-1).astype(np.uint32)
+    _pr62['indices'] = add_idx(_keep62)
+    _rel62 = _pos62[:, :2] - np.array([0.0, _cy62])
+    _r62 = np.linalg.norm(_rel62, axis=1)
+    _u62 = _rel62 / np.maximum(_r62, 1e-6)[:, None]
+    _rt62 = 1.0 / np.sqrt((_u62[:, 0] / _rx62) ** 2 + (_u62[:, 1] / _ry62) ** 2)
+    _rim62 = _ss62(0.002, 0.010, _r62) * (1.0 - _ss62(0.010, 0.018, _r62))
+    _roll62 = _ss62(0.008, 0.016, _r62) * (1.0 - _ss62(0.028, 0.042, _r62))
+    _dr62 = (np.clip(_rt62 - _r62, 0.0, 0.024) * _rim62
+             + np.clip(0.031 - _r62, 0.0, 0.020) * _roll62)
+    _gate62 = _ss62(0.08, 0.11, _pos62[:, 2]) * (1.0 - _ss62(0.160, 0.172, _pos62[:, 2]))
+    _gate62 *= (1.0 - _ss62(1.608, 1.626, _pos62[:, 1])) * _ss62(1.550, 1.562, _pos62[:, 1])
+    _dz62 = 0.010 * _roll62 * _gate62
+    _d62 = np.zeros_like(_pos62)
+    _d62[:, 0] = _u62[:, 0] * _dr62 * _gate62
+    _d62[:, 1] = _u62[:, 1] * _dr62 * _gate62
+    _d62[:, 2] = np.where(_pos62[:, 1] < 1.560, np.minimum(_dz62, 0.0), _dz62)
+    _pr62['targets'][_hi62]['POSITION'] = add_acc(_d62.astype(np.float32), 'VEC3')
+    print("v62 slit", int(_cross62.sum()), "moved", int((np.linalg.norm(_d62, axis=1) > 0.002).sum()))
 # identidade opcional: cabelo preto / olho marrom sobre forma fonte
 if E('MIGRA_HAIR_DARK',1):
     for m in g['materials']:

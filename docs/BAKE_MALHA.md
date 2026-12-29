@@ -6184,3 +6184,20 @@ c1 0,19/c2 0,36/c5 0,67, fora30s -0,24; rosto/opening diff
 FAILURES 0, 0 SCRIPT ERROR. Residual: arco ainda fino, base
 parcialmente atras da haste, aresta coxa/labio sombra opening.
 Sem S25, 0.1 aberto.
+
+**MIGRA_V62 fenda labial (2026-12-29, sobre `0a55492`, Lucas: a
+boca nem parece abrir):** a pele nao tinha topologia de abertura,
+topo e base do labio ficavam dentro da haste. Corta os 48
+triangulos que cruzam a linha da boca (altura <6 mm; o repouso
+continua uma linha) e o morph `boca_haste` leva a borda pra
+dentro da haste (Rx 22 / Ry 24 mm) com o anel seguinte rolando
+10 mm pra frente. Nao e placa, anel desenhado nem caverna. GLB
+`539a2883`; `MIGRA_V62=0` reproduz o GLB da ponta byte-identico,
+rebake default byte-identico 2x. Folha Godot real, mesma camera,
+funda 109,3 / media 95,0 / retirada 40,8, lateral 0,0-0,1, dobra
+90/88,5/2,0: de frente a media e a funda leem abertura com labio
+em volta da haste; a retirada nao vira caverna de dentes. Perfil
+da funda muda menos. Queixo nao avanca. Residual: circulo ainda
+nao e um lacre perfeito, perfil segue com dentes/espinho, itens
+2-6 desta frente (capa do toco, maos, olho em lascas, faceta da
+coxa, espinho da folha neutra) nao entraram. Sem S25, 0.1 aberto.
