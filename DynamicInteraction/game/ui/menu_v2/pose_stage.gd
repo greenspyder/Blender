@@ -203,11 +203,18 @@ func _seat_blow_grip_hands() -> void:
 					var side_sign := 1.0 if side == "L" else -1.0
 					_skeleton.set_bone_pose_rotation(idx, base_rot * Quaternion(Vector3.RIGHT, float(curl[seg]) * curl_dose * (float(OS.get_environment("BLOW_GRIP_CURL_SIGN")) if OS.get_environment("BLOW_GRIP_CURL_SIGN") != "" else -1.0) * clampf(dose, 0.0, 1.0)) * Quaternion(Vector3.BACK, float(adduct[finger]) * adduct_dose * seg_gain * side_sign))
 		var fscale := float(OS.get_environment("BLOW_GRIP_FINGER_SCALE")) if OS.get_environment("BLOW_GRIP_FINGER_SCALE") != "" else 0.65 # migra-v41: 0.8 deixava dedo diagonal sobre o peito; 0.65 enrola curto, gate =0.8
-		if fscale != 1.0:
+		# migra-v42: escala uniforme afinava o dedo junto (palito rosa sobre a
+		# haste). Comprimento (Y do osso) segue fscale; grossura (XZ) 0.95:
+		# dedos grossos enrolam atras da haste, pontas espiando do outro
+		# lado; 1.1/1.3 vira luva, curl 1.5 volta o palito. Gate XZ=0.65
+		# (= fscale) reproduz a v41/ab45b13.
+		var fxz := float(OS.get_environment("BLOW_GRIP_FINGER_XZ")) if OS.get_environment("BLOW_GRIP_FINGER_XZ") != "" else 0.95
+		if fscale != 1.0 or fxz != 1.0:
 			for finger2 in ["f_index", "f_middle", "f_ring", "f_pinky", "thumb"]:
 				var fidx := _skeleton.find_bone("DEF-%s.01.%s" % [finger2, side])
 				if fidx >= 0:
-					_skeleton.set_bone_pose_scale(fidx, _base_of("DEF-%s.01.%s" % [finger2, side]).get("scale", Vector3.ONE) * fscale)
+					var fbase: Vector3 = _base_of("DEF-%s.01.%s" % [finger2, side]).get("scale", Vector3.ONE)
+					_skeleton.set_bone_pose_scale(fidx, Vector3(fbase.x * fxz, fbase.y * fscale, fbase.z * fxz))
 		for seg in ["01", "02", "03"]:
 			var bn2 := "DEF-thumb.%s.%s" % [seg, side]
 			var idx2 := _skeleton.find_bone(bn2)
