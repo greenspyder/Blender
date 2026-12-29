@@ -798,6 +798,7 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 	var _e_bh := OS.get_environment("BALL_HIDE")
 	var _e_cut := OS.get_environment("ROOT_CUT_MM")
 	var _e_clamp := OS.get_environment("ROOT_CLAMP_MM")
+	var _e_rrange := OS.get_environment("ROOT_RANGE_MM")
 	var _e_clampk := OS.get_environment("ROOT_CLAMP_K")
 	var _e_fan := OS.get_environment("ROOT_FAN_MM")
 	var _e_diam := OS.get_environment("PIECE_DIAM")
@@ -897,7 +898,8 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 						_bins[_bk][8] = maxf(float(_bins[_bk][8]), _pr.dot(side)) if int(_bins[_bk][6]) > 1 else _pr.dot(side)
 						_bins[_bk][9] = minf(float(_bins[_bk][9]), _pr.dot(upv)) if int(_bins[_bk][6]) > 1 else _pr.dot(upv)
 						_bins[_bk][10] = maxf(float(_bins[_bk][10]), _pr.dot(upv)) if int(_bins[_bk][6]) > 1 else _pr.dot(upv)
-				if along < -0.11 or along > 0.19:
+				var _rrange := (float(_e_rrange) if _e_rrange != "" else 140.0) / 1000.0 # migra-v50: raiz alem de -110 fora da deformacao virava capa triangular; range140 recolhe o leque (145/150 rasga some a externa, ROOT_RANGE_MM=110 volta)
+				if along < -_rrange or along > 0.19:
 					continue
 				var radial := rel - axis * along
 				var r_side := radial.dot(side) * _diam
@@ -965,7 +967,7 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					# along -90..-160) lia aba cobrindo metade do
 					# rosto frontal; contato recolhe so o leque
 					# alem do plano, secao/haste intactas.
-					var _cl := (float(_e_clamp) if _e_clamp != "" else 75.0) / 1000.0 # migra-v34: clamp75 descobre arco esquerdo do anel na funda e arredonda o toco sem piorar media/perfil; ROOT_CLAMP_MM=30 volta
+					var _cl := (float(_e_clamp) if _e_clamp != "" else 90.0) / 1000.0 # migra-v50: clamp90+range140 toco funda horizontal sem espinho (60 rasga, 75 espinho longo); migra-v34 clamp75; ROOT_CLAMP_MM=75 volta
 					var _clk := float(_e_clampk) if _e_clampk != "" else 0.95
 					if along < -_cl:
 						center += axis * (-_cl - along) * _clk * deep
