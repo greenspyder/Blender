@@ -845,7 +845,7 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					# along -90..-160) lia aba cobrindo metade do
 					# rosto frontal; contato recolhe so o leque
 					# alem do plano, secao/haste intactas.
-					var _cl := (float(_e_clamp) if _e_clamp != "" else 30.0) / 1000.0 # migra-v25: clamp30 + arco inferior avancado descobre base do anel funda sem placa perfil; ROOT_CLAMP_MM=60 volta
+					var _cl := (float(_e_clamp) if _e_clamp != "" else 75.0) / 1000.0 # migra-v34: clamp75 descobre arco esquerdo do anel na funda e arredonda o toco sem piorar media/perfil; ROOT_CLAMP_MM=30 volta
 					var _clk := float(_e_clampk) if _e_clampk != "" else 0.95
 					if along < -_cl:
 						center += axis * (-_cl - along) * _clk * deep
