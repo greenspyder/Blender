@@ -491,6 +491,20 @@ if E('MIGRA_V30', 1):
     _g8[:,2] -= E('MIGRA_V30_DZ8', 0.030)*v30
     write_pos(8, 0, _g8)
     print("glare v30 ok")
+# MIGRA_V31 lingua pendurada no perfil (2026-12-28): toco/aba
+# esquerda e teto de dose (clamp/fan/lift/bend/cut/rhide
+# renderizados sem ganho ou piores); maior estranho tratavel =
+# blob rosa da lingua sob o queixo no perfil funda, dono provado
+# hidesurf=tongue. Recua/sobe/estreita a lingua p/ dentro da
+# boca sob a haste. MIGRA_V31=0 volta.
+if E('MIGRA_V31', 1):
+    v31 = E('MIGRA_V31', 1)
+    _tp = acc(g, binb, g['meshes'][7]['primitives'][7]['attributes']['POSITION'])
+    _tp[:,0] *= 1 - E('MIGRA_V31_SX', 0.2143)*v31
+    _tp[:,1] += E('MIGRA_V31_DY', 0.010)*v31
+    _tp[:,2] -= E('MIGRA_V31_DZ', 0.025)*v31
+    write_pos(7, 7, _tp)
+    print("tongue v31 ok")
 # identidade opcional: cabelo preto / olho marrom sobre forma fonte
 if E('MIGRA_HAIR_DARK',1):
     for m in g['materials']:
