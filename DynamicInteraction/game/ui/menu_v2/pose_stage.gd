@@ -937,7 +937,7 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					# residual-donos3: clamp axial virava o leque em placa/vela frontal;
 					# recolhimento radial do leque cresce longe do selo (along -45..-110)
 					# ate o raio da haste, sem afinar a secao no selo. ROOT_FAN_MM=46 volta.
-					var _fan := (float(_e_fan) if _e_fan != "" else 36.0 * _diam) / 1000.0 # residual-donos3: fan36/clamp60 julgados na folha (vela menor, haste externa redonda); ROOT_FAN_MM=46/ROOT_CLAMP_MM=30 volta
+					var _fan := (float(_e_fan) if _e_fan != "" else 25.7 * _diam) / 1000.0 # migra-v60: fan18mm a 70% estreita capa do toco media/funda/3q sem rachar (fan13 quase igual, gather1,6 nao move); ROOT_FAN_MM=25.2 volta; residual-donos3 fan36
 					_cap = lerpf(_cap, _fan, smoothstep(-0.045, -0.110, along))
 					if _rlen > _cap:
 						var _gw := _rg * deep * smoothstep(-0.012, -0.045, along)
@@ -968,7 +968,7 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					# rosto frontal; contato recolhe so o leque
 					# alem do plano, secao/haste intactas.
 					var _cl := (float(_e_clamp) if _e_clamp != "" else 90.0) / 1000.0 # migra-v50: clamp90+range140 toco funda horizontal sem espinho (60 rasga, 75 espinho longo); migra-v34 clamp75; ROOT_CLAMP_MM=75 volta
-					var _clk := float(_e_clampk) if _e_clampk != "" else 2.1 # migra-v59: com peca 70% o leque dobra mais sem rachar (2,0/2,1 renderizadas, capa/espinho encurtam media/funda, retirada/opening/neutra diff 0; 2,2 rachava a 100%); ROOT_CLAMP_K=1.8 volta; migra-v53 1,8
+					var _clk := float(_e_clampk) if _e_clampk != "" else 2.5 # migra-v60: K2,5+fan18 capa/espinho mais curtos media/funda sem haste dupla (K2,3/2,7/3,0 renderizadas, clamp80 racha dupla, range150 rasga externa); ROOT_CLAMP_K=2.1 ROOT_FAN_MM=25.2 volta; migra-v59: com peca 70% o leque dobra mais sem rachar (2,0/2,1 renderizadas, capa/espinho encurtam media/funda, retirada/opening/neutra diff 0; 2,2 rachava a 100%); ROOT_CLAMP_K=1.8 volta; migra-v53 1,8
 					if along < -_cl:
 						center += axis * (-_cl - along) * _clk * deep
 					# Centro da secao no plano do selo (2026-12-23
