@@ -968,7 +968,7 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					# rosto frontal; contato recolhe so o leque
 					# alem do plano, secao/haste intactas.
 					var _cl := (float(_e_clamp) if _e_clamp != "" else 90.0) / 1000.0 # migra-v50: clamp90+range140 toco funda horizontal sem espinho (60 rasga, 75 espinho longo); migra-v34 clamp75; ROOT_CLAMP_MM=75 volta
-					var _clk := float(_e_clampk) if _e_clampk != "" else 0.95
+					var _clk := float(_e_clampk) if _e_clampk != "" else 1.8 # migra-v53: leque da raiz dobra de volta encurtando a capa triangular media/funda (2,2 racha em haste dupla na funda, ROOT_CLAMP_K=0.95 volta)
 					if along < -_cl:
 						center += axis * (-_cl - along) * _clk * deep
 					# Centro da secao no plano do selo (2026-12-23
