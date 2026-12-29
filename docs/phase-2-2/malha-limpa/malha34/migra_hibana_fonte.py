@@ -261,6 +261,25 @@ for cmesh in (11, 12):
                 # mira/camera (folha v46i, rejeitada).
                 if E('MIGRA_V46', 1) and cmesh == 12:
                     v[:, 2] -= E('MIGRA_V46_RECEDE', 0.060)
+                # MIGRA_V57 espinho rosa no perfil neutro: sonda
+                # hide=boca_fonte provou o dono = folha labial
+                # (prim0, labio superior); medido z max 0,182
+                # contra plano facial ~0,156 = protrui 26mm, de
+                # perfil vira espinho horizontal. Recuar a folha
+                # inteira (DZ38/28 renderizadas) move
+                # lip_c/mira/camera; curvar bordas (wrap6/12)
+                # nao move o espinho (ele e o centro). Comprime
+                # so a profundidade da folha em volta do plano
+                # labial: z = zc + (z-zc)*ZK. ZK0,6 julgada
+                # (espinho cai pela metade no perfil neutro,
+                # labio de frente intacto, funda integra);
+                # ZK0,55/0,5/0,35 apagam o espinho mas cruzam
+                # um limiar de mira e a funda vira fita oca
+                # (folha v57, rejeitadas). MIGRA_V57_ZK=1 volta.
+                if cmesh == 11 and pj == 0:
+                    _zc57 = E('MIGRA_V57_ZC', 0.156)
+                    v[:, 2] = _zc57 + (v[:, 2] - _zc57) \
+                        * E('MIGRA_V57_ZK', 0.6)
                 rest_pos = v.copy()
                 attrs[k] = add_acc(v, 'VEC3')
             elif k in ('NORMAL','COLOR_0'):
