@@ -118,11 +118,16 @@ static func _field_mesh(mi: MeshInstance3D, dose: float, pose_id: String = "") -
 		thigh_dose = float(OS.get_environment("THIGH_V17_DOSE")) \
 			if OS.get_environment("THIGH_V17_DOSE") != "" else 1.0
 	# THIGH_V19=0 reproduz 403294a; THIGH_V19_DOSE ajusta.
+	# migra-v32: aresta diagonal da coxa ainda legivel no zoom
+	# opening/base; dose 1,6 funde o painel sem sujar (2,2 suja),
+	# fita preta do cabelo e teto de dose (mesh5/6 renderizados
+	# recuando/avancando: piora ou perde moldura frontal).
+	# THIGH_V19_DOSE=1 reproduz f868789.
 	var thigh19_dose := 0.0
 	if OS.get_environment("THIGH_V19") != "0" \
 			and String(mi.name).contains("body_011"):
 		thigh19_dose = float(OS.get_environment("THIGH_V19_DOSE")) \
-			if OS.get_environment("THIGH_V19_DOSE") != "" else 1.0
+			if OS.get_environment("THIGH_V19_DOSE") != "" else 1.6
 	var cache_key := "%s|%s|%s|%.6f|%.6f|%.6f" % [
 		mesh_sig, String(mi.name), pose_id, dose, thigh_dose, thigh19_dose]
 	if _mesh_cache.has(cache_key):
