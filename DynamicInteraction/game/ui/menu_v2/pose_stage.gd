@@ -937,7 +937,7 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					# residual-donos3: clamp axial virava o leque em placa/vela frontal;
 					# recolhimento radial do leque cresce longe do selo (along -45..-110)
 					# ate o raio da haste, sem afinar a secao no selo. ROOT_FAN_MM=46 volta.
-					var _fan := (float(_e_fan) if _e_fan != "" else 15.7 * _diam) / 1000.0 # migra-v62: fan11mm+K3,2 a 70% encurta espinho/capa funda/media/perfil/3q sem rachar (fan14/K2,8 menor, mao maior volta linha dedo, thigh2,2/3,0 nao move faceta); ROOT_FAN_MM=18 ROOT_CLAMP_K=2.5 volta; migra-v60: fan18mm a 70% estreita capa do toco media/funda/3q sem rachar (fan13 quase igual, gather1,6 nao move); ROOT_FAN_MM=25.2 volta; residual-donos3 fan36
+					var _fan := (float(_e_fan) if _e_fan != "" else 7.14 * _diam) / 1000.0 # migra-v69: fan5mm+K8 capa/espinho toco mais estreitos/curtos media/funda sem notch novo perfil (K10/combo10 perfil rasga, cap28/fan5 sozinhos quase nao movem); ROOT_FAN_MM=11 ROOT_CLAMP_K=6 volta; migra-v62: fan11mm+K3,2 a 70% encurta espinho/capa funda/media/perfil/3q sem rachar (fan14/K2,8 menor, mao maior volta linha dedo, thigh2,2/3,0 nao move faceta); ROOT_FAN_MM=18 ROOT_CLAMP_K=2.5 volta; migra-v60: fan18mm a 70% estreita capa do toco media/funda/3q sem rachar (fan13 quase igual, gather1,6 nao move); ROOT_FAN_MM=25.2 volta; residual-donos3 fan36
 					_cap = lerpf(_cap, _fan, smoothstep(-0.045, -0.110, along))
 					if _rlen > _cap:
 						var _gw := _rg * deep * smoothstep(-0.012, -0.045, along)
@@ -968,7 +968,7 @@ func _blow_curve_piece(fr: Dictionary, canal_depth: float) -> void:
 					# rosto frontal; contato recolhe so o leque
 					# alem do plano, secao/haste intactas.
 					var _cl := (float(_e_clamp) if _e_clamp != "" else 90.0) / 1000.0 # migra-v50: clamp90+range140 toco funda horizontal sem espinho (60 rasga, 75 espinho longo); migra-v34 clamp75; ROOT_CLAMP_MM=75 volta
-					var _clk := float(_e_clampk) if _e_clampk != "" else 6.0 # migra-v67: K6,0 capa/espinho do toco mais curtos media/funda/perfil/3q sem rachar (K4,5 menor, K8,0 notch perfil, fan7/clamp70/mao maior rejeitados folha); ROOT_CLAMP_K=3.2 volta; migra-v62: K3,2+fan11 (gate acima); migra-v60: K2,5+fan18 capa/espinho mais curtos media/funda sem haste dupla (K2,3/2,7/3,0 renderizadas, clamp80 racha dupla, range150 rasga externa); ROOT_CLAMP_K=2.1 ROOT_FAN_MM=25.2 volta; migra-v59: com peca 70% o leque dobra mais sem rachar (2,0/2,1 renderizadas, capa/espinho encurtam media/funda, retirada/opening/neutra diff 0; 2,2 rachava a 100%); ROOT_CLAMP_K=1.8 volta; migra-v53 1,8
+					var _clk := float(_e_clampk) if _e_clampk != "" else 8.0 # migra-v69: K8+fan5 (gate acima); migra-v67: K6,0 capa/espinho do toco mais curtos media/funda/perfil/3q sem rachar (K4,5 menor, K8,0 notch perfil, fan7/clamp70/mao maior rejeitados folha); ROOT_CLAMP_K=3.2 volta; migra-v62: K3,2+fan11 (gate acima); migra-v60: K2,5+fan18 capa/espinho mais curtos media/funda sem haste dupla (K2,3/2,7/3,0 renderizadas, clamp80 racha dupla, range150 rasga externa); ROOT_CLAMP_K=2.1 ROOT_FAN_MM=25.2 volta; migra-v59: com peca 70% o leque dobra mais sem rachar (2,0/2,1 renderizadas, capa/espinho encurtam media/funda, retirada/opening/neutra diff 0; 2,2 rachava a 100%); ROOT_CLAMP_K=1.8 volta; migra-v53 1,8
 					if along < -_cl:
 						center += axis * (-_cl - along) * _clk * deep
 					# Centro da secao no plano do selo (2026-12-23
