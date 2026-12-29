@@ -206,13 +206,13 @@ func _seat_blow_grip_hands() -> void:
 					var seg_gain := 1.0 if seg == "01" else (0.5 if seg == "02" else 0.25)
 					var side_sign := 1.0 if side == "L" else -1.0
 					_skeleton.set_bone_pose_rotation(idx, base_rot * Quaternion(Vector3.RIGHT, float(curl[seg]) * curl_dose * (float(OS.get_environment("BLOW_GRIP_CURL_SIGN")) if OS.get_environment("BLOW_GRIP_CURL_SIGN") != "" else -1.0) * clampf(dose, 0.0, 1.0)) * Quaternion(Vector3.BACK, float(adduct[finger]) * adduct_dose * seg_gain * side_sign))
-		var fscale := float(OS.get_environment("BLOW_GRIP_FINGER_SCALE")) if OS.get_environment("BLOW_GRIP_FINGER_SCALE") != "" else 0.4 # migra-v43: dedo curto nao vira aranha na retirada segurando (0.65 aranha, folha v43); migra-v41: 0.8 deixava dedo diagonal sobre o peito; 0.65 enrola curto, gate =0.8
+		var fscale := float(OS.get_environment("BLOW_GRIP_FINGER_SCALE")) if OS.get_environment("BLOW_GRIP_FINGER_SCALE") != "" else 0.3 # migra-v48: dedo mais curto some a linha rosa longa na retirada (0.4 volta); migra-v43: dedo curto nao vira aranha na retirada segurando (0.65 aranha, folha v43); migra-v41: 0.8 deixava dedo diagonal sobre o peito; 0.65 enrola curto, gate =0.8
 		# migra-v42: escala uniforme afinava o dedo junto (palito rosa sobre a
 		# haste). Comprimento (Y do osso) segue fscale; grossura (XZ) 0.95:
 		# dedos grossos enrolam atras da haste, pontas espiando do outro
 		# lado; 1.1/1.3 vira luva, curl 1.5 volta o palito. Gate XZ=0.65
 		# (= fscale) reproduz a v41/ab45b13.
-		var fxz := float(OS.get_environment("BLOW_GRIP_FINGER_XZ")) if OS.get_environment("BLOW_GRIP_FINGER_XZ") != "" else 0.95
+		var fxz := float(OS.get_environment("BLOW_GRIP_FINGER_XZ")) if OS.get_environment("BLOW_GRIP_FINGER_XZ") != "" else 0.95 # migra-v48: XZ 1.1 engrossava as linhas do peito na media/funda, rejeitado na folha
 		if fscale != 1.0 or fxz != 1.0:
 			for finger2 in ["f_index", "f_middle", "f_ring", "f_pinky", "thumb"]:
 				var fidx := _skeleton.find_bone("DEF-%s.01.%s" % [finger2, side])
@@ -2882,7 +2882,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 			_saliva_bridge = SalivaBridgeScript.new(
 				{&"vb": float(vb_env) if vb_env != "" else 38.0,
 				&"hold": 34.0, &"lam": 0.8, &"rc": 0.06,
-				&"sag": float(sag_env) if sag_env != "" else 0.015})
+				&"sag": float(sag_env) if sag_env != "" else 0.005}) # migra-v48: flecha menor, fio nao le gancho branco no perfil (SALIVA_SAG=0.015 volta)
 			_saliva_bridge.add_bridge("labio_haste")
 			# Segundo fio lateral mais curto (2026-12-27): um fio so lia
 			# V fino discreto no perfil; refs mostram fios multiplos
@@ -2932,7 +2932,7 @@ func _update_lip_ring(fr: Dictionary, rads: Array) -> void:
 		# remocao tem que ler no perfil; ancora mais longe na haste
 		# exposta (SALIVA_LEN_MM p/ variante).
 		var _slen_env := OS.get_environment("SALIVA_LEN_MM")
-		var _slen := (float(_slen_env) if _slen_env != "" else 55.0) / 1000.0
+		var _slen := (float(_slen_env) if _slen_env != "" else 40.0) / 1000.0 # migra-v48: ancora mais perto, arco menor na retirada (SALIVA_LEN_MM=55 volta)
 		var anchor_b := (lip_low - axis * (0.0005 + _slen * shallow)
 			- cam_radial * (ring_r * 0.10 * shallow)
 			+ gravity_dir * (0.016 * shallow)) * 1000.0
